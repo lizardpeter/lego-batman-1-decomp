@@ -1,0 +1,14 @@
+game
+demo
+orig/*.exe
+/ghidra/
+.venv/
+/toolchain/
+/build/
+/orig/donors/
+# reference repos are local clones; saga and saga-pc are pinned submodules
+/ref/*
+!/ref/saga
+!/ref/saga-pc
+__pycache__/
+/play/

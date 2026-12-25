@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- LB1 progress site: tools/progress.py --write copies site/ and adds
+     data.json next to this file; app.js draws everything from it. Published
+     by .github/workflows/progress.yml. To look at it locally:
+       make progress && python3 -m http.server -d build/site -->
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LB1 · LEGO Batman: The Videogame decompilation</title>
+<meta name="description" content="Progress of LB1, an unofficial byte-matching decompilation of LEGO Batman: The Videogame (2008, Windows): every function, how close it is, and what to match next.">
+<meta property="og:title" content="LB1 · LEGO Batman: The Videogame decompilation">
+<meta property="og:description" content="An unofficial fan project: C and C++ that compiles to the exact bytes of the 2008 Windows game. See every function on the map.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="preload" href="vendor/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="how.css">
+<script>
+  document.documentElement.classList.remove("nojs");
+  // data.json is the biggest download: ask for it before the scripts that draw it
+  window.dataReq = fetch("data.json", { cache: "no-cache" });
+</script>
+<script defer src="vendor/d3.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="how.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="LB1, top of page">LB1</a>
+  <nav aria-label="Sections">
+    <a href="#map">Map</a>
+    <a href="#progress">Progress</a>
+    <a href="#stubs">Stubs</a>
+    <a href="#how">How it works</a>
+    <a href="#start">Start here</a>
+    <a href="#faq">FAQ</a>
+    <a href="#credits">Credits</a>
+  </nav>
+  <a class="gh" href="https://github.com/wasdhjklxyz/lb1">GitHub ↗</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="scene" aria-hidden="true">
+    <svg id="sky" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice"></svg>
+    <div id="twinkles"></div>
+    <div class="beam"></div>
+    <div class="beam b2"></div>
+    <div id="skyline"></div>
+    <div id="air"></div>
+  </div>
+  <div class="wrap hero-in">
+    <p class="kicker">unofficial fan project</p>
+    <h1><em>LEGO Batman: <i>The Videogame (2008)</i></em><small>byte-matching decompilation</small></h1>
+
+    <div class="meter">
+      <div class="pct"><span class="num"><span id="pct">0.00</span><i id="pctw" aria-hidden="true">0.00</i></span><small>%</small></div>
+      <div class="meter-r">
+        <p class="pct-what"><b id="bytes">…</b> bytes of game code are byte-identical. <span id="trend"></span></p>
+        <div class="bar reveal" id="bar" role="img" aria-label="Progress"></div>
+        <div class="key"><span><i class="k-m"></i>matched</span><span><i class="k-s"></i>written, not exact yet</span><span><i></i>to do</span><span id="gen"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<div class="wrap"><dl class="stats" id="stats"></dl></div>
+
+<section class="block wrap" id="map">
+  <h2 class="reveal">The <i>map</i></h2>
+  <p class="sub reveal">Every function found in the game's own code. <span class="by-mouse">Scroll to zoom, drag to pan, click one to pin it.</span><span class="by-touch">Pinch to zoom, then drag to pan. Tap one to pin it.</span></p>
+  <div class="mapbar reveal">
+    <div class="seg" id="view" role="tablist">
+      <span class="pill"></span>
+      <button type="button" data-v="addr" class="on" role="tab">Address map</button>
+      <button type="button" data-v="tree" role="tab">Function sizes</button>
+      <button type="button" data-v="exe" role="tab">LEGOBatman<wbr>.exe</button>
+    </div>
+    <div class="seg" id="mode">
+      <span class="pill"></span>
+      <button type="button" data-v="match" class="on">Match %</button>
+      <button type="button" data-v="status">Status</button>
+    </div>
+    <label class="find"><span class="sr">Find</span><input id="q" type="search" placeholder="Name, file or address" autocomplete="off" spellcheck="false"><output id="qn"></output></label>
+    <label class="chk"><input type="checkbox" id="labels" checked> Labels</label>
+    <div class="zoom"><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zr">Reset</button></div>
+  </div>
+  <div class="mapwrap reveal">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="cv"></canvas>
+        <div class="chip-filter" id="chip"><span></span><button type="button" aria-label="Clear filter">×</button></div>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="tree" aria-label="Source files">
+      <header>
+        <div><h3>Source files</h3><button type="button" class="mini" id="all">All</button><button type="button" class="mini" id="none">None</button></div>
+        <input id="fq" type="search" placeholder="Filter files" autocomplete="off" spellcheck="false">
+      </header>
+      <div id="files"></div>
+    </aside>
+  </div>
+  <div id="detail" aria-live="polite"></div>
+  <div id="exeview">
+    <p class="sub" id="exesub"></p>
+    <div class="panel reveal"><h3>The file, front to back</h3><div class="filemap" id="filemap"></div><div class="filesecs" id="filesecs"></div></div>
+    <div class="two">
+      <div class="panel reveal"><h3>First: it runs from our source</h3><div id="torun"></div></div>
+      <div class="panel reveal"><h3>Then: the file's hash is the original's</h3><div id="tosame"></div></div>
+    </div>
+    <details class="panel"><summary>Every part of the file</summary><div id="filetable"></div></details>
+  </div>
+</section>
+
+<section class="block wrap" id="progress">
+  <h2 class="reveal">The <i>climb</i></h2>
+  <p class="sub reveal">Share of the game's code matched over time, and where it lives. Click a library to see it on the map.</p>
+  <div class="two">
+    <div class="panel reveal"><h3>Matched over time, % of today's bytes</h3><svg id="chart"></svg></div>
+    <div class="panel reveal"><h3>By library</h3><div id="libs"></div></div>
+  </div>
+  <div class="two">
+    <div class="panel reveal"><h3>By what the code does</h3><div id="areas"></div></div>
+    <div class="panel reveal"><h3>Recently matched</h3><div id="recent"></div></div>
+  </div>
+</section>
+
+
+<section class="block wrap" id="stubs">
+  <h2 class="reveal">The <i>stubs</i></h2>
+  <p class="sub reveal" id="stubsub"></p>
+  <div class="panel reveal" id="blks"></div>
+</section>
+
+<section class="block wrap" id="how">
+  <h2 class="reveal">How it <i>works</i></h2>
+  <p class="sub reveal">A game ships as machine code. LB1 writes new C++ that the original compiler turns back into exactly the same bytes. Try it on three small functions.</p>
+  <div class="panel reveal" id="demo">
+    <div id="levels" role="group" aria-label="Puzzles"></div>
+    <p class="task"><b>Change the yellow words in the code</b> until your output is the same as the target.</p>
+    <div class="bench">
+      <pre id="src" aria-label="Your code"></pre>
+      <div id="verdict" aria-live="polite"></div>
+    </div>
+    <div class="sides">
+      <div><h3>Target</h3><ol id="target"></ol></div>
+      <div><h3>Your output</h3><ol id="yours"></ol></div>
+    </div>
+    <p class="note">Lines with no colour are the same whatever you pick. This is real output of Visual C++ 2005 SP1, the compiler the game was built with, for small functions made up for this page. None of them is from the game.</p>
+  </div>
+</section>
+
+<section class="block wrap" id="start">
+  <h2 class="reveal">Start <i>here</i></h2>
+  <p class="sub reveal">The functions most ready to match right now: everything they call is already matched.</p>
+  <div class="start">
+    <div class="panel how reveal">
+      <h3>Four steps</h3>
+      <ol class="steps">
+        <li><b>Set up</b><p>Bring your own copy of the game, then follow <a href="https://github.com/wasdhjklxyz/lb1/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p></li>
+        <li><b>Pick a function</b><p>See what is ready, then everything known about one.</p><pre>make next
+make brief FUNC=0x…</pre></li>
+        <li><b>Match it</b><p>Put it in its file, write it, and check until it says matched.</p><pre>make new FUNC=0x…
+make match FUNC=0x…</pre></li>
+        <li><b>Open a pull request</b><p>If it only touches <code>src/</code> and <code>brain/</code> and CI is green, it merges itself.</p></li>
+      </ol>
+      <h3 class="claim-h">What is a claim?</h3>
+      <p class="claim">A claim is a short issue that says "I'm working on this", so two people don't match the same function. It names the functions, address ranges or files you are taking and shows each on the map here until it is done or the claim closes. It is a notice, not a lock: a pull request is welcome either way. Not sure where to begin? Claim something small, or just open a pull request.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/wasdhjklxyz/lb1/issues/new?template=claim.yml">Claim something</a>
+        <a class="btn ghost" href="todo.md">Full todo list</a>
+        <a class="btn ghost" href="https://github.com/wasdhjklxyz/lb1/blob/main/AGENTS.md">For AI agents</a>
+      </div>
+    </div>
+    <div class="panel ready reveal"><h3>Most ready</h3><div id="next"></div></div>
+  </div>
+</section>
+
+<section class="block wrap" id="faq">
+  <h2 class="reveal">Common <i>questions</i></h2>
+  <div class="panel faq reveal">
+    <details>
+      <summary>What is a matching decompilation?</summary>
+      <p>C and C++ written from scratch that the game's original compiler turns back into exactly the same bytes as the game. <a href="#how">See how it works, with a puzzle.</a></p>
+    </details>
+    <details>
+      <summary>Can I play it? Is it a PC port?</summary>
+      <p>No. There is nothing to download and play, and it is not a port or a remake. It is a study of how the 2008 game works. The goal is all of <code>LEGOBatman.exe</code> from source, until its hash is the original's.</p>
+    </details>
+    <details>
+      <summary>Do you share the game or its files?</summary>
+      <p>No. No game code, assets or binaries are here or in the repository. To build or check anything you need your own copy.</p>
+    </details>
+    <details>
+      <summary>Which version of the game is it?</summary>
+      <p>The Windows release on Steam. The GOG version's exe is a different build and <a href="https://github.com/wasdhjklxyz/lb1/issues/341">is not supported yet</a>.</p>
+    </details>
+    <details>
+      <summary>Is AI used?</summary>
+      <p>Yes, a lot. Much of the code is written by AI agents working for the people in the credits below, and the table there says which models their pull requests name. Whoever writes it, a function counts only if the compiler gives the original's bytes.</p>
+    </details>
+    <details>
+      <summary>How do you know a match is real?</summary>
+      <p>An automated check compiles every change and compares the bytes, call targets and constants with <a href="https://github.com/wasdhjklxyz/lb1/blob/main/docs/manifest.md">fingerprints of the original</a>; it needs no copy of the game. Code that only behaves the same is marked a stub and not counted, and hand-written assembly is refused, apart from a few pinned functions that were assembly in the game's own source. It proves the bytes, not the names: those are best guesses until something in the game says so.</p>
+    </details>
+    <details>
+      <summary>How can I help?</summary>
+      <p>Pick one of the <a href="#start">functions most ready to match</a>, or take on a <a href="#stubs">stub</a>. A near miss is still worth sending.</p>
+    </details>
+  </div>
+</section>
+
+<section class="block wrap" id="credits">
+  <h2 class="reveal">Thank <i>you</i></h2>
+  <p class="sub reveal">This project stands on other people's work.</p>
+  <div class="saga reveal">
+    <div class="tk">saga</div>
+    <p><b>Huge thanks to <a href="https://github.com/opensagadev/saga">saga</a></b>, the LEGO® Star Wars™: The Complete Saga decompilation. It turns out to be built from the same code tree as this game, and a lot of what is here stands on their work. Its PC sibling <a href="https://github.com/opensagadev/saga-pc">saga-pc</a> uses our exact compiler and flags, so its matched engine code is the first place we look. This page borrows the idea of their <a href="https://opensaga.dev/progress/">progress map</a> too. Everyone else is in <a href="https://github.com/wasdhjklxyz/lb1/blob/main/docs/credits.md">docs/credits.md</a>.</p>
+  </div>
+  <div class="panel reveal" id="board"></div>
+  <div class="crew reveal" id="crew"></div>
+  <div class="fine reveal">
+    <div><b>Not affiliated</b>Not affiliated with, endorsed by, or sponsored by TT Games, Warner Bros., DC, or the LEGO Group. LEGO® is a trademark of the LEGO Group; BATMAN™ and related names are trademarks of DC. They are named here only to say which game this is.</div>
+    <div><b>No game files</b>No game code, assets or binaries are distributed here or in the repository. The original game remains the property of its owners; to build or check anything you need your own copy.</div>
+    <div><b>What is on this page</b>Function names, addresses and sizes, and nothing from the game's art, music or text. The night sky, the city, the helicopters and the three figures on its roofs are drawn for this page. Charts by <a href="https://d3js.org">D3</a> (ISC), lettering in <a href="https://fonts.google.com/specimen/Anton">Anton</a> (OFL). Contributors' pictures come from GitHub.</div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span id="foot">LB1</span><span>An independent, educational preservation project. <a href="https://github.com/wasdhjklxyz/lb1/blob/main/LICENSE">GPL-3.0</a> for the code we wrote.</span></div></footer>
+
+<div id="tip"></div>
+<noscript><p class="err">This page draws itself with JavaScript. The plain list is in <a href="todo.md">todo.md</a>.</p></noscript>
+</body>
+</html>

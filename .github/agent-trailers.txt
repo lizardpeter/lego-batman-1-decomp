@@ -1,0 +1,6 @@
+# The site credits (tools/progress.py) a model for each Co-Authored-By or
+# Generated-by line of a commit message on main that matches one of these
+# (case-insensitive regex, one per line). Add your tool's.
+^co-authored-by:.*(claude|anthropic|copilot|cursor|codex|openai|gemini|devin|aider|codeium|windsurf|amp)
+^generated-by:
+generated with \[?claude code

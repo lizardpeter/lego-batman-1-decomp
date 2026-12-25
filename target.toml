@@ -1,0 +1,51 @@
+# What this repo reverses. Originals are never committed; every tool verifies the hash before use.
+
+project = "lb1"
+title = "LEGO Batman: The Videogame (PC, Steam)"
+r2_public = "https://r2.houseofkublai.com/"
+ghidra = "12.2"
+compiler = "VC8 SP1 (cl 14.00.50727.762), x86, /O2 /Oy /GS /EHsc /MT /Gd /Gy, no LTCG, no PGO"
+# Where the matched source comes from (docs/upstream.md)
+upstream = "https://github.com/wasdhjklxyz/lb1"
+upstream_commit = "f518d86b9919fde07c95dc2ef5444ea4719dcadf"
+
+# kind: "retail"    = the target
+#       "reference" = has symbols
+#       "related"   = no symbols but helpful
+# `key` is the file's place in R2. A build without one has not been uploaded. Hashes are upstream's (docs/recon.md,
+# docs/credits.md); sha1 where that is what upstream pinned.
+
+# Relinked by TT on 2025-07-04 from c:\TT\legobatman1_clean\Batman_Resub2; same source and compiler as 2008. No DRM.
+[[build]]
+id = "LEGOBatman"
+kind = "retail"
+architecture = "x86"
+image_base = 0x00400000
+timestamp = "2025-07-04T10:47:41Z"
+pdb_path = 'c:\TT\legobatman1_clean\Batman_Resub2\batman\PC_Final\LEGOBatman.pdb'
+pdb_guid = "4085DF94-DFFE-493A-B354-9E39F6D72547"
+pdb_age = 1
+exe = { key = "lego-batman-1/exes/LEGOBatman.exe", sha1 = "ed6c37c5b896c0b91d90ebeebfe770c9a9630d32", path = "orig/LEGOBatman.exe" }
+
+# The 2009 Mac port (Feral), shipped with its symbols: where the names come from (tools/macnames.py). GCC, so names,
+# classes and layouts carry over and bytes do not.
+[[build]]
+id = "mac-1.0.1"
+kind = "reference"
+architecture = "x86"
+exe = { sha256 = "0eea1a078d22b15cfd281ef7f8b238c7527b016edccd1314638dbf87b74b83fe", path = "orig/donors/mac/LEGO Batman" }
+
+# October 2008 demo: same compiler, unpacked, with the debug menu retail strips
+[[build]]
+id = "LEGOBatmanDemo"
+kind = "related"
+architecture = "x86"
+exe = { sha1 = "0a277aaa27e8769487d70b513a44354b5396fc09", path = "orig/LEGOBatmanDemo.exe" }
+
+# The original 2008-09-05 build, inside SteamStub v2
+[[build]]
+id = "testapp"
+kind = "related"
+architecture = "x86"
+protection = "SteamStub v2"
+exe = { sha1 = "72c6d7357b0d40c3bdaee8646a53b7d694052f92", path = "orig/testapp.exe" }
