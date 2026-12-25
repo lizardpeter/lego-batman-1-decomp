@@ -147,7 +147,8 @@ unsigned int Unk_GetByte16_005d4830(const unsigned char *p) { return p[0x16]; }
 struct IDISPLAY;
 class InteractiveDisplayManager {
 public:
-  static IDISPLAY *IsDisplayOfClassInteractiveMode(char const *name);
+  static class InteractiveDisplay *
+  IsDisplayOfClassInteractiveMode(char const *name);
 };
 f32 CurrentHintAlpha(void);
 void Text_ExpandAllButtonStrings(char *src, char *dst);
@@ -194,8 +195,8 @@ void DrawHint_005d4840(HINT *hint, i32 max_lines) {
   i32 green;
   i32 blue;
   char expanded[1024];
-  if (InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
-          "ShopComputer") ||
+  if (((IDISPLAY *)InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
+          "ShopComputer")) ||
       hint == NULL || g_unk00a97d70 != 0.0f) {
     return;
   }

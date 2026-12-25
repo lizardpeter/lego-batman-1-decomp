@@ -347,7 +347,7 @@ struct SoundQueue {
   SqSound *factory;              // 0x3fc
 
   SoundQueue(SqSound *factory_value, i32 mode);
-  u32 Run();
+  u32 FUN_00539c00();
   i32 FillBuffer(i32 bytes, u32 flags);
   i32 CreateBuffer(const SqFormat *format);
 };
@@ -775,7 +775,7 @@ extern u32(__stdcall *g_unk02a17960)(i32, void *, i32, i32);
 extern void(__stdcall *g_unk02a1795c)(i32);
 
 // FUNCTION: LEGOBATMAN 0x00539c00
-u32 SoundQueue::Run() {
+u32 SoundQueue::FUN_00539c00() {
   i32 quitting = 0;
   i32 command_arg;
   do {
@@ -969,7 +969,7 @@ u32 SoundQueue::Run() {
 
 // FUNCTION: LEGOBATMAN 0x0053a160
 static u32 __stdcall SoundQueueThread(void *context) {
-  return ((SoundQueue *)context)->Run();
+  return ((SoundQueue *)context)->FUN_00539c00();
 }
 
 static i32 g_unk009e7c18;

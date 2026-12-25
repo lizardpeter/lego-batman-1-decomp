@@ -70,20 +70,124 @@ struct COLLECTID {              // size 0x1c
   }; // 0x0c
 };
 
-struct ChainOwnerB {
-  i32 count;
-  i32 peak;
-  i32 flag8;
-  i32 bucket_count[0x8b];
-  u8 pad_0x238[0x20];
-  ChainNodeB *bucket[0x8b];
-  char *Alloc(i32 size, i32 clear, i32 a3, i32 a4);
-  char *Fn590df0(i32 size);
-  void Fn591f90(i32 n);
+struct ChainNode {
+  ChainNode *next;
+};
+
+struct FreeNode00590df0;
+struct Unk005912b0Link;
+struct GMemPool {
+  i32 count; // 0x0
+  union {
+    FreeNode00590df0 *tail; // 0x4
+    i32 peak;               // 0x4
+  };
+  union {
+    FreeNode00590df0 *head; // 0x8
+    i32 flag8;              // 0x8
+  };
+  union {
+    struct {
+      i32 bucket_count[0x8b]; // 0xc
+      u8 pad238_bucket_count[0x254 - 0x238];
+      char flag; // 0x254
+    };
+    i32 counts[0x93]; // 0xc
+    struct {
+      u8 padc_bucket_count[0x254 - 0xc];
+      u8 enabled; // 0x254
+    };
+  };
+  union {
+    struct {
+      ChainNode *bucket_258[0x8b]; // 0x258
+      Unk005912b0Link *head_484;   // 0x484
+      Unk005912b0Link *cur;        // 0x488
+      Unk005912b0Link *sub;        // 0x48c
+    };
+    ChainNodeB *bucket[0x8b];     // 0x258
+    void *lists[0x8b];            // 0x258
+    void *buckets[0x238 / 4 + 1]; // 0x258
+  };
+  char *FUN_00589260(i32 size, i32 clear, i32 a3, i32 a4);
+  char *FUN_00590df0(i32 size);
+  void Reset(i32 n);
   void Link(char *arg, u32 mask, i32 val, i32 set);
   void Unlink(char *arg, i32 unused);
-  i32 Fn590ca0(ChainNodeB *node, i32 size);
+  i32 Overflow(char *node, i32 size);
   void Release(ChainNodeB *node, i32 size, char keep);
+  // Release with a constant size, as inlined into the pool deletes.
+  __forceinline void Free(void *p, i32 size) {
+    if (p != 0) {
+      Unlink((char *)p, size);
+      i32 index = (size - 1) / 32;
+      ((ChainNode *)p)->next = bucket_258[index];
+      bucket_258[index] = (ChainNode *)p;
+      count++;
+      bucket_count[index]++;
+    }
+  }
+  // Free() of one 0x120-byte BugPitData: bucket 8.
+  __forceinline void DeleteData(void *p) {
+    if (!p) {
+      return;
+    }
+    ((GMemPool *)this)->Unlink((char *)p, 0x120);
+    void **head = &lists[8];
+    *(void **)p = *head;
+    *head = p;
+    count++;
+    counts[8]++;
+  }
+  __forceinline void FreeRounded(void *p, i32 n) {
+    if (!p) {
+      return;
+    }
+    i32 rounded = ((((n - 1) > 0 ? n - 1 : 0) / 32) + 1) * 32;
+    i32 bucket = (rounded - 1 > 0 ? rounded - 1 : 0) / 32;
+    ((GMemPool *)this)->Unlink((char *)p, rounded);
+    if (bucket < 0x8b) {
+      *(void **)p = lists[bucket];
+      lists[bucket] = p;
+      count++;
+      counts[bucket]++;
+    } else {
+      i32 r = Overflow((char *)p, rounded);
+      if (r > peak) {
+        peak = r;
+      }
+    }
+  }
+  // Free() of one 0x60-byte node: bucket 2.
+  __forceinline void DeleteNode(void *p) {
+    if (!p) {
+      return;
+    }
+    ((GMemPool *)this)->Unlink((char *)p, 0x60);
+    void **head = &lists[2];
+    *(void **)p = *head;
+    *head = p;
+    count++;
+    counts[2]++;
+  }
+  void Drop(char *t) {
+    Unlink(t, 0x6fc0);
+    i32 r = Overflow(t, 0x6fc0);
+    if (r > *(i32 *)((char *)this + 4)) {
+      *(i32 *)((char *)this + 4) = r;
+    }
+  }
+  int Bit() {
+    if (flag)
+      return 0x10;
+    return 0;
+  }
+  int Bit2() {
+    if (flag)
+      return 0x10;
+    return 0;
+  }
+  void WalkChain();
 };
 
 struct FADETYPE {

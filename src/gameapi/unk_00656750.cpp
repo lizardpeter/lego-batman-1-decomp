@@ -102,23 +102,36 @@ struct NUMTL_P {
   f32 f70;
 };
 
-struct Lightning006567d0 {
-  char b0;
-  u8 flags1;
-  char b2;
-  char b3;
-  u32 d4;
-  char pad8[0xc0];
-  char padc8[0x308];
-  f32 f3d0;
-  char pad3d4[8];
-  NUMTL_P *m3dc;
-  NUMTL_P *m3e0;
-  void Init();
+struct Entry00656a10 {
+  void *id;
+  Special00656990 sp;
+  u32 pad[2];
+};
+struct LightningManager {
+  char b0;         // 0x0
+  u8 flags1;       // 0x1
+  char b2;         // 0x2
+  char b3;         // 0x3
+  u32 d4;          // 0x4
+  char pad8[0xc0]; // 0x8
+  union {
+    char padc8[0x308]; // 0xc8
+    struct {
+      u8 padc8_padc8[0xcc - 0xc8];
+      Entry00656a10 e[32]; // 0xcc
+    };
+  };
+  f32 f3d0; // 0x3d0
+  u8 pad3d4[0x3dc - 0x3d4];
+  NUMTL_P *m3dc; // 0x3dc
+  NUMTL_P *m3e0; // 0x3e0
+  void FUN_006567d0();
+  int Add(void *id, Special00656990 *sp);
+  int AddId(void *id);
 };
 
 // FUNCTION: LEGOBATMAN 0x006567d0
-void Lightning006567d0::Init() {
+void LightningManager::FUN_006567d0() {
   Colour006567d0 white;
   f3d0 = 0.0f;
   b0 = 0;
@@ -201,41 +214,25 @@ struct Obj00656ba0 {
 };
 extern i32 g_unk00967214;
 
-struct Entry00656a10 {
-  void *id;
-  Special00656990 sp;
-  u32 pad[2];
-};
-
-struct List00656a10 {
-  char pad0[3];
-  char count;
-  char pad1[0xc8];
-  Entry00656a10 e[32];
-
-  int Add(void *id, Special00656990 *sp);
-  int AddId(void *id);
-};
-
 // FUNCTION: LEGOBATMAN 0x006569e0
-int List00656a10::AddId(void *id) {
-  if (count >= 32) {
+int LightningManager::AddId(void *id) {
+  if (b3 >= 32) {
     return 0;
   }
-  e[count].id = id;
-  count += 1;
+  e[b3].id = id;
+  b3 += 1;
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x00656a10
-int List00656a10::Add(void *id, Special00656990 *sp) {
-  if (count >= 32) {
+int LightningManager::Add(void *id, Special00656990 *sp) {
+  if (b3 >= 32) {
     return 0;
   }
-  e[count].id = id;
-  e[count].sp = *sp;
+  e[b3].id = id;
+  e[b3].sp = *sp;
   NuSpecialSetVisibility(sp, 0);
-  count += 1;
+  b3 += 1;
   return 1;
 }
 

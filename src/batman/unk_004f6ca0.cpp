@@ -60,13 +60,25 @@ struct SpecialE {
   i32 i40;
   char pad44[0xc];
 };
-struct SpecialInit {
-  char pad0[0x10];
-  SpecialE e[16];
-  char pad510[4];
-  f32 f514, f518, f51c, f520, f524, f528, f52c, f530, f534, f538, f53c, f540,
-      f544;
-  SpecialInit();
+struct WorldMapInfo {
+  u8 pad0[0x10 - 0x0];
+  SpecialE e[16]; // 0x10
+  u8 pad510[0x514 - 0x510];
+  f32 f514;           // 0x514
+  f32 f518;           // 0x518
+  f32 f51c;           // 0x51c
+  f32 f520;           // 0x520
+  f32 f524;           // 0x524
+  f32 pointer_radius; // 0x528
+  f32 f52c;           // 0x52c
+  f32 f530;           // 0x530
+  f32 f534;           // 0x534
+  f32 f538;           // 0x538
+  f32 f53c;           // 0x53c
+  f32 f540;           // 0x540
+  f32 f544;           // 0x544
+  u8 pad548[0x554 - 0x548];
+  WorldMapInfo();
 };
 extern f32 g_unk008515b0, g_unk00851108, g_unk0085d410, g_unk0085d418,
     g_unk0085d41c, g_unk00859ad4, g_unk00944260;
@@ -150,7 +162,7 @@ Unk_004f44f0_s::Unk_004f44f0_s() {
 }
 
 // FUNCTION: LEGOBATMAN 0x004f4540
-SpecialInit::SpecialInit() {
+WorldMapInfo::WorldMapInfo() {
   f32 zero = 0.0f;
   f32 twenty = 20.0f;
   f32 one = 1.0f;
@@ -179,7 +191,7 @@ SpecialInit::SpecialInit() {
   f520 = g_unk00851108;
   f524 = g_unk0085d410;
   f514 = one;
-  f528 = g_unk00944260;
+  pointer_radius = g_unk00944260;
   f52c = g_unk00859ad4;
   f530 = one;
   f540 = one;
@@ -1335,12 +1347,6 @@ struct VuVec {
 };
 
 // Mac: WorldMapInfo (0x554 bytes on both), constructed in WorldMapBase.
-struct WorldMapInfo {
-  WorldMapInfo();
-  u8 pad000[0x528];
-  f32 pointer_radius; // 0x528
-  u8 pad52c[0x554 - 0x52c];
-};
 
 // Slot order from the PC vtable at 0x0085d75c; names of the inline ones from
 // the Mac emission order (ActivateLevel, GetDoesLevelLoadRender,
@@ -1451,7 +1457,8 @@ public:
   virtual i32 IsCameraTarget() const;
   virtual i32 RenderWhenPaused() const;
 
-  void InitializePerm(i32 type, variptr_u *buf, variptr_u *end);
+  enum SecurityCameraType {};
+  void InitializePerm(SecurityCameraType type, variptr_u *buf, variptr_u *end);
   u8 pad33c[0x3ec - 0x33c];
   i32 kind; // 0x3ec
 };
@@ -1866,8 +1873,10 @@ void LoadPerm2(void) {
     cams[i] = new ((void *)PERMPTR) SecurityCamera();
     PERMPTR += 0x410;
   }
-  cams[0]->InitializePerm(1, &things_buffer, &things_buffer_end);
-  cams[1]->InitializePerm(2, &things_buffer, &things_buffer_end);
+  cams[0]->InitializePerm((SecurityCamera::SecurityCameraType)1, &things_buffer,
+                          &things_buffer_end);
+  cams[1]->InitializePerm((SecurityCamera::SecurityCameraType)2, &things_buffer,
+                          &things_buffer_end);
   for (i = 0; i < 2; i++)
     InteractiveDisplayManager::AddDisplay(cams[i]);
   PERMALIGN;

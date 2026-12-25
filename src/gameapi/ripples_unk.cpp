@@ -578,9 +578,9 @@ int NuAToI(const char *s);
 // WORLDINFO +0x53b4
 class LightningManager {
 public:
-  void Unk00656a10(i32 frame, nuhspecial_s *special);
+  i32 Add(void *frame, struct Special00656990 *special);
   LightningManager();
-  void Init();
+  void FUN_006567d0();
   static void Lightning_Configure(WORLDINFO_s *world, char *buffer);
 
   u8 pad0[3];
@@ -609,7 +609,7 @@ void LMC_AddCutSceneStrike(NUFPAR *parser) {
   if (frame != -1) {
     if (special_name != NULL) {
       NuSpecialFind(world->scn140, &special, special_name, 0);
-      LM_OF(world)->Unk00656a10(frame, &special);
+      LM_OF(world)->Add((void *)frame, (Special00656990 *)&special);
       return;
     }
     LightningManager *lm = LM_OF(world);
@@ -631,7 +631,7 @@ struct LightningMtlView {
 };
 
 // FUNCTION: LEGOBATMAN 0x00657260
-LightningManager::LightningManager() { Init(); }
+LightningManager::LightningManager() { FUN_006567d0(); }
 
 // FUNCTION: LEGOBATMAN 0x00657270
 void LightningMtlView::DestroyMtls() {
@@ -654,7 +654,7 @@ void LightningManager::Lightning_Configure(WORLDINFO_s *world, char *buffer) {
           if (NuStrICmp(parser->word_buf, "lightning_start") == 0) {
             LightningManager *lm = (LightningManager *)GameBufferAlloc(
                 &world->buf104, &world->bufEnd108, 0x3e4);
-            LM_OF(world) = lm != NULL ? (lm->Init(), lm) : NULL;
+            LM_OF(world) = lm != NULL ? (lm->FUN_006567d0(), lm) : NULL;
           } else if (NuStrICmp(parser->word_buf, "lightning_end") == 0) {
             break;
           } else if (LM_OF(world) != NULL) {

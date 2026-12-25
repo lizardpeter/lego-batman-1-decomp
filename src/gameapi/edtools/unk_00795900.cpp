@@ -393,14 +393,14 @@ struct ChainNodeB {
   ChainNodeB *next;
 };
 static __forceinline i32 PoolMax(i32 a, i32 b) { return a > b ? a : b; }
-struct ChainOwnerB {
+struct GMemPool {
   i32 count;              // 0x00
   i32 peak;               // 0x04
   i32 flag8;              // 0x08
   i32 bucket_count[0x8b]; // 0x0c
   u8 pad_0x238[0x20];
   ChainNodeB *bucket[0x8b]; // 0x258
-  char *Alloc(i32 size, i32 clear, i32 a3, i32 a4);
+  char *FUN_00589260(i32 size, i32 clear, i32 a3, i32 a4);
   void Unlink(char *arg, i32 unused);
   void Release(ChainNodeB *node, i32 size, char keep);
 
@@ -419,15 +419,15 @@ struct ChainOwnerB {
   // A string block with its capacity (rounded up to 32) in the first byte.
   __forceinline void AllocString(char *&out, i32 size) {
     i32 last = PoolMax(size - 1, 0);
-    out = Alloc(size, 1,
-                (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
-                      "\\edlevel\\edstring.cpp",
-                0x28);
+    out = FUN_00589260(size, 1,
+                       (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
+                             "\\edlevel\\edstring.cpp",
+                       0x28);
     *out = (char)((last / 32 + 1) * 32);
   }
 };
 // GLOBAL: LEGOBATMAN 0x02a125cc
-extern ChainOwnerB *g_unk02a125cc;
+extern GMemPool *g_unk02a125cc;
 
 struct Unk_00795f40_s {
   u8 unk_00[0x30];
@@ -441,7 +441,7 @@ i32 Unk_00795f40_s::Get() { return value; }
 // Pool news of the editor classes, tagged with the class name.
 // FUNCTION: LEGOBATMAN 0x00795f50
 void *Unk_00795f50(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "EdViewItem", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00795f70
@@ -449,7 +449,7 @@ void Unk_00795f70(void *p) { g_unk02a125cc->Free(p, 0x20); }
 
 // FUNCTION: LEGOBATMAN 0x00795fb0
 void *Unk_00795fb0(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "EdView", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
 }
 
 // Pool delete of a 0x60-byte class.
@@ -728,7 +728,7 @@ Unk_InterfaceDtorA::~Unk_InterfaceDtorA() {}
 
 // FUNCTION: LEGOBATMAN 0x007962b0
 void *Unk_007962b0(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SplinePointBlock", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplinePointBlock", 0);
 }
 
 // Pool delete of a 0x20-byte class.
@@ -763,7 +763,7 @@ void Unk_00796310_s::Set(i32 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x00796320
 void *Unk_00796320(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SplineKnot", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineKnot", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00796340
@@ -771,7 +771,7 @@ void Unk_00796340(void *p) { g_unk02a125cc->Free(p, 0x60); }
 
 // FUNCTION: LEGOBATMAN 0x00796380
 void *Unk_00796380(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SplineObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x007963a0
@@ -841,7 +841,7 @@ public:
 
 // FUNCTION: LEGOBATMAN 0x007964a0
 void *Unk_007964a0(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SceneObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneObject", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x007964c0
@@ -858,7 +858,7 @@ i32 Unk_00796500_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00796510
 void *Unk_00796510(i32 size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SceneInstance", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneInstance", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00796530
@@ -1612,7 +1612,7 @@ Unk00798d40String::~Unk00798d40String() {
 
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00798d60
-void EdString::Set(const char *value) {
+void EdString::Assign(const char *value) {
   if (value != NULL) {
     u32 size = NuStrLen(value) + 2;
     if (data != NULL && size > *(u8 *)data) {

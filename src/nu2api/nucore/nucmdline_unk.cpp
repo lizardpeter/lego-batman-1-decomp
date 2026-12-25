@@ -86,7 +86,7 @@ void NuPortalInit(void);
 void NuTexUnk006e6ba0(void); // NuWaterReset
 extern "C" void NuKeyboardRead(void);
 // GLOBAL: LEGOBATMAN 0x029e6380
-extern NuShadowLightManagerUnk nuspecial_shadow_manager;
+extern InstSurfSlots nuspecial_shadow_manager;
 
 // FUNCTION: LEGOBATMAN 0x006d52f0
 void NuFrameBegin(void) {
@@ -96,7 +96,7 @@ void NuFrameBegin(void) {
   NuMouseRead();
   NuKeyboardRead();
   NuOcclusionManagerBeginFrame();
-  nuspecial_shadow_manager.ResetUnk0070a470();
+  nuspecial_shadow_manager.Reset();
 }
 
 // FUNCTION: LEGOBATMAN 0x006d5420
@@ -121,7 +121,8 @@ void PrintStartupString(int colour, char *fmt, ...) {
   NuQFntSet((vufnt_s *)g_unk029f3f30);
   NuQFntSetColour((vufnt_s *)g_unk029f3f30, colour);
   NuQFntSetScale((vufnt_s *)g_unk029f3f30, 0.7f, 0.7f);
-  NuQFntPrintEx((vufnt_s *)g_unk029f3f30, 0x140, g_nuStartupStringY * 8, 0x10, buf);
+  NuQFntPrintEx((vufnt_s *)g_unk029f3f30, 0x140, g_nuStartupStringY * 8, 0x10,
+                buf);
   NuQFntPopPrintMode();
   NuQFntPopCoordinateSystem();
   g_nuStartupStringY += 0x14;

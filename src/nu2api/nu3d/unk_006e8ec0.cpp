@@ -6,15 +6,40 @@
 
 #include "pc/nutex_pc_api.h"
 
+struct CD3DCore {
+  u8 pad_0x0[0x1];
+  int SaveBackBufferAsBMPInMemory(int width, int height, void **bitmap);
+  void FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
+                    char flag);
+  void FUN_0052b200();
+  void DrawGrid();
+  void FUN_0052b2f0(char flag);
+  void FUN_0052b3f0(char flag);
+};
+
 struct nueffecttex_s;
 
 // GLOBAL: LEGOBATMAN 0x029dcc08
 extern nueffecttex_s *g_unk029dcc08; // the back buffer's effect texture
 
 // A render-target attachment (unknown class) embedded in the PC filters.
-struct NUATTACH_s {
-  void Unk006e85e0(nueffecttex_s *tex, i32 a, i32 b); // attach
-  void Unk006e8580();                                 // release
+struct PC_EFFECT_TEXTURE;
+struct PC_SURFACE_OBJ;
+struct PC_EFFECT_SURFACE {
+  PC_EFFECT_TEXTURE *texture; // 0x0
+  u8 owns_texture;            // 0x4
+  u8 pad5[0x8 - 0x5];
+  PC_SURFACE_OBJ *surface; // 0x8
+  u16 level;               // 0xc
+  u8 pade[0x10 - 0xe];
+  i32 face;   // 0x10
+  u16 width;  // 0x14
+  u16 height; // 0x16
+  void AttachTex2D(struct PC_EFFECT_TEXTURE *tex, u32 a, char b);
+  void Reset();
+  void CopyFrom(PC_EFFECT_SURFACE *source);
+  static void ReleaseResources();
+  static void RestoreResources();
 };
 
 struct NuPostFilterGen {
@@ -41,7 +66,7 @@ struct NuEdgeAAFilter : NuEdgeAAFilterGen {
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
 
-  NUATTACH_s attachment; // 0x0c
+  PC_EFFECT_SURFACE attachment; // 0x0c
 };
 
 struct PC_SURFACE_OBJ;
@@ -78,24 +103,8 @@ struct PC_EFFECT_TEXTURE {
   char pad2c[4];
   i32 stamp;
 };
-struct PC_EFFECT_SURFACE {
-  PC_EFFECT_TEXTURE *texture;
-  u8 owns_texture;
-  u8 pad5[3];
-  PC_SURFACE_OBJ *surface;
-  u16 level;
-  u8 padE[2];
-  i32 face;
-  u16 width;
-  u16 height;
-  void Reset();
-  void Set(PC_EFFECT_TEXTURE *tex, u32 lvl, char owns);
-  void CopyFrom(PC_EFFECT_SURFACE *source);
-  static void ReleaseResources();
-  static void RestoreResources();
-};
 
-extern CD3DCoreGrabView g_d3dCoreGrab;
+extern CD3DCore g_d3dCoreGrab;
 
 struct Unk6e4dd0Tex;
 extern void PCGraphicsResizeEffectTexture(Unk6e4dd0Tex *texture, i32 width,
@@ -136,7 +145,7 @@ void FUN_006e83b0(u32 width, u32 height) {
 void FUN_006e84a0() { g_d3dCoreGrab.FUN_0052b200(); }
 
 // FUNCTION: LEGOBATMAN 0x006e84b0
-void FUN_006e84b0() { g_d3dCoreGrab.FUN_0052b2a0(); }
+void FUN_006e84b0() { g_d3dCoreGrab.DrawGrid(); }
 
 // FUNCTION: LEGOBATMAN 0x006e84c0
 void FUN_006e84c0(char flag) { g_d3dCoreGrab.FUN_0052b2f0(flag); }
@@ -200,7 +209,8 @@ void PC_EFFECT_SURFACE::Reset() {
 extern i32 g_unk00adf68c;
 
 // FUNCTION: LEGOBATMAN 0x006e85e0
-void PC_EFFECT_SURFACE::Set(PC_EFFECT_TEXTURE *tex, u32 lvl, char owns) {
+void PC_EFFECT_SURFACE::AttachTex2D(PC_EFFECT_TEXTURE *tex, u32 lvl,
+                                    char owns) {
   if (texture == tex && level == lvl)
     return;
   Reset();
@@ -348,7 +358,7 @@ static __forceinline void Unk6e8810ReleaseTex(Unk6e4dd0Tex *t) {
   FUN_006e4eb0(t, t->w, t->h, t->fc, t->f18, t->f1c, t->f14);
 }
 
-struct Unk6e8810Obj {
+struct Unk6ff9c0Obj {
   char pad0[0xc];
   Unk6e4dd0Tex *t0c;
   Unk6e4dd0Tex *t10;
@@ -358,7 +368,7 @@ struct Unk6e8810Obj {
 };
 
 // FUNCTION: LEGOBATMAN 0x006e8810
-void Unk6e8810Obj::FUN_006e8810(i32, i32) {
+void Unk6ff9c0Obj::FUN_006e8810(i32, i32) {
   i32 i;
   if (g_unk009d1020 != 0) {
     for (i = 0; i < g_unk00897c00; i++) {
@@ -478,13 +488,13 @@ void __stdcall Unk_006e8eb0(i32 a, i32 b) {}
 // FUNCTION: LEGOBATMAN 0x006e8ec0
 void NuEdgeAAFilter::initTextureResources(i32 width, i32 height) {
   NuEdgeAAFilterGen::initTextureResources(width, height);
-  attachment.Unk006e85e0(g_unk029dcc08, 0, 0);
+  attachment.AttachTex2D((PC_EFFECT_TEXTURE *)g_unk029dcc08, 0, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e8ef0
 void NuEdgeAAFilter::destroyTextureResources() {
   NuEdgeAAFilterGen::destroyTextureResources();
-  attachment.Unk006e8580();
+  attachment.Reset();
 }
 
 // FUNCTION: LEGOBATMAN 0x006e8f10

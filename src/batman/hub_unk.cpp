@@ -472,12 +472,16 @@ extern i32 g_unk009c9f68;
 extern i32 g_unk009ca990;
 extern f32 g_unk00a97d74;
 void BackupMenu(void);
-enum HubFadeType { HUBFADE_3 = 3, HUBFADE_6 = 6 };
-struct HubFadeSystem {
-  i32 SetFade(HubFadeType const &type, u32 frames);
+static __forceinline FADETYPE MakeFadeType(i32 value) {
+  FADETYPE type;
+  type.type = value;
+  return type;
+}
+struct FadeSystem {
+  i32 SetFade(FADETYPE const &type, u32 frames);
   void SetStage(char stage);
 };
-extern HubFadeSystem g_unk00a97d6c;
+extern FadeSystem g_unk00a97d6c;
 
 // FUNCTION: LEGOBATMAN 0x004930a0
 void Hub_StartLevelEntry(char *level) {
@@ -500,7 +504,7 @@ void Hub_StartLevelEntry(char *level) {
     }
   } else {
     g_unk009ca990 = 1;
-    HubFadeType t = HUBFADE_6;
+    FADETYPE t = {6};
     g_unk00a97d6c.SetFade(t, 2);
     g_unk00a97d6c.SetStage(2);
     g_unk00a97d74 = 1.0f;
@@ -980,7 +984,7 @@ extern i32 g_unk009c910c;
 extern i32 g_unk009c96f4;
 
 struct Customiser {
-  static i32 LoadAll(WORLDINFO_s *);
+  static void LoadAll(WORLDINFO_s *);
   static void Draw3D();
 };
 
@@ -1802,7 +1806,8 @@ void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
 struct InteractiveDisplay;
 struct HubWmDisp;
 struct InteractiveDisplayManager {
-  static HubWmDisp *IsDisplayOfClassInteractiveMode(char const *name);
+  static class InteractiveDisplay *
+  IsDisplayOfClassInteractiveMode(char const *name);
   static InteractiveDisplay *IsDisplayOfClassPresent(char const *name);
 };
 
@@ -2758,7 +2763,8 @@ void Unk_00499250(void) {
   }
   if (g_unk009c5870 == 0) {
     HubWmDisp *disp =
-        InteractiveDisplayManager::IsDisplayOfClassInteractiveMode("WorldMap");
+        (HubWmDisp *)InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
+            "WorldMap");
     HubWmArea *sel = disp != 0 ? disp->sel : 0;
     if (sel != g_unk009c9768) {
       if (g_unk009c98cc != 1 && g_unk009c98d0 == 0.0f) {
@@ -6509,7 +6515,7 @@ void Unk_004a1e10(void) {
       i32 confirm = g_unk00aca68c;
       i32 cancel = g_unk00aca690;
       if (confirm != 0) {
-        HubWmDisp *disp =
+        HubWmDisp *disp = (HubWmDisp *)
             InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
                 "WorldMap");
         HubWmArea *sel;
@@ -6743,7 +6749,7 @@ void HubUpdateSelectMode(void) {
     g_unk00ab0894 = 1;
     g_unk00aca89c = (char *)Area_FindNextPlayLevel(hub_new_level);
     g_unk009ca990 = 1;
-    g_unk00a97d6c.SetFade(HUBFADE_3, 0);
+    g_unk00a97d6c.SetFade(MakeFadeType(3), 0);
     g_unk0095f834 = 0;
     return;
   }

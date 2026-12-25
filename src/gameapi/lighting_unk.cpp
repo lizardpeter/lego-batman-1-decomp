@@ -97,7 +97,7 @@ void Unk_InlineUser_0063daa0(NUVEC *ambient) {
 }
 #pragma inline_depth()
 
-extern NuShadowLightManagerUnk nuspecial_shadow_manager;
+extern InstSurfSlots nuspecial_shadow_manager;
 struct Unk_0063dda0Obj {
   char pad0[6];
   char on;
@@ -161,12 +161,12 @@ void Unk0063dc40Light::SetOrthoProjection(f32 left, f32 right, f32 bottom,
                      near_plane, far_plane);
 }
 
-struct Unk63dc90Obj {
+struct PcShadowLight00705430 {
   void SetParam(i32 id, f32 v);
 };
 
 // FUNCTION: LEGOBATMAN 0x0063dc90
-void Unk63dc90Obj::SetParam(i32 id, f32 v) {
+void PcShadowLight00705430::SetParam(i32 id, f32 v) {
   char *p = (char *)this;
   switch (id) {
   case 0:
@@ -217,7 +217,7 @@ void Unk63dc90Obj::SetParam(i32 id, f32 v) {
 // FUNCTION: LEGOBATMAN 0x0063dda0
 void Unk_0063dda0Obj::Activate(i32 value) {
   if (on) {
-    nuspecial_shadow_manager.AddUnk0070a420(this);
+    nuspecial_shadow_manager.AddLight((InstSurfSlot *)this);
     v = value;
     g_unk029f2b68 = 1;
   }
@@ -981,7 +981,7 @@ struct ShadowWorld_s {
 };
 
 #define SHADOW_WORLD ((ShadowWorld_s *)WORLD)
-#define SHADOW_LIGHT ((Unk63dc90Obj *)PCShadowCurrentLight)
+#define SHADOW_LIGHT ((PcShadowLight00705430 *)PCShadowCurrentLight)
 
 struct Unk736ba0 {
   void FUN_00736ba0(void *camera, f32 *splits, i32 count);
@@ -1154,8 +1154,8 @@ void ShadowLightSetFlag(ShadowObjView *obj) {
   }
 }
 
-struct Shadow73b470View {
-  void FUN_0073b470(void *p);
+struct Unk73b470Shadows {
+  void FUN_0073b470(struct Unk73b470Scene *p);
 };
 int NuSpecialSetClipping(int enabled, int state);
 void NuSpecialClearShadowLights(void);
@@ -1175,7 +1175,8 @@ void FUN_0063faa0(i32) {
     NuRndrBeginScene(1);
     ((Unk_0063dda0Obj *)PCShadowCurrentLight)->Activate(0);
     if (WORLD->p140 != NULL) {
-      ((Shadow73b470View *)PCShadowCurrentLight)->FUN_0073b470(WORLD->p140);
+      ((Unk73b470Shadows *)PCShadowCurrentLight)
+          ->FUN_0073b470((Unk73b470Scene *)WORLD->p140);
     }
     NuSpecialSetClipping(0, old);
     NuRndrEndScene();

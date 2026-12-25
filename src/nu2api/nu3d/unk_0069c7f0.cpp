@@ -440,7 +440,9 @@ public:
 
 class ShaderBuildView {
 public:
-  void *compile(void *a, void *b, void *c, i32 flags, void *d);
+  struct SCPNode *compile(const char *a, i32 b,
+                          struct ShaderCompilerBufferAllocator *c, i32 flags,
+                          struct SCPArena *d);
   char pad0[0x208];
   void *result;
   char pad20c[0xca0 - 0x20c];
@@ -451,7 +453,9 @@ public:
 
 // FUNCTION: LEGOBATMAN 0x0069ae80
 bool ShaderBuildView::compileInto(void *a, void *b) {
-  result = compile(a, b, buf_ca0, 0x10400, buf_cb0);
+  result = (void *)compile((const char *)a, (i32)b,
+                           (ShaderCompilerBufferAllocator *)buf_ca0, 0x10400,
+                           (SCPArena *)buf_cb0);
   return result != 0;
 }
 

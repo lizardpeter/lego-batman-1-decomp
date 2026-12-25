@@ -25,10 +25,7 @@ struct Unk0058f4b0Set {
 
 extern RTL_LIGHT *g_Unk00a37420;
 
-struct Unk58f350ChainOwner {
-  char *Alloc(i32 size, i32 clear, i32 a3, i32 a4);
-};
-extern Unk58f350ChainOwner *g_unk02a125cc;
+extern GMemPool *g_unk02a125cc;
 extern signed char g_unk02a125bf;
 extern f32 g_unk0095e228;
 struct Unk58f350IV3 {
@@ -87,7 +84,7 @@ static inline Unk58f350Light *rtlAlloc(void) {
 Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
   i32 slot = g_unk02a125bf;
   if (slots[slot] == 0) {
-    slots[slot] = (RTL_LIGHT *)g_unk02a125cc->Alloc(
+    slots[slot] = (RTL_LIGHT *)g_unk02a125cc->FUN_00589260(
         0x6fac, 1,
         (i32) "c:\\tt\\legobatman1_clean\\batman_"
               "resub2\\gameapi\\rtl\\rtleditor.cpp",

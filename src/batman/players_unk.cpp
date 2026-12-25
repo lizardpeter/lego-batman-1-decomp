@@ -5314,13 +5314,13 @@ void *InteractiveDisplay::GetFirstSpecialMaterial(nugscn_s *scene, char *name) {
   return NuSpecialGetMtl(&special, 0);
 }
 
-class DynamicTextureManager {
+class HiresTextureManager {
 public:
-  u16 Unk0067aae0(char *name, WORLDINFO_s *world);
+  i32 GetTexture_Internal(char *name, WORLDINFO_s *world);
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad2d78
-extern DynamicTextureManager g_unk00ad2d78;
+extern HiresTextureManager g_unk00ad2d78;
 
 void NuMtlUpdate(IDMTL_s *mtl);
 
@@ -5957,7 +5957,7 @@ void InteractiveDisplay::Unk005c5660(f32 *pts, i32 count, i32 p3, f32 width,
 
 class DynamicMaterialManager {
 public:
-  void *GetMaterial(char const *a, char const *b, int c);
+  struct numtl_s *GetMaterial(char const *a, char const *b, int c);
   static i32 IsDynamicMaterial(numtl_s *mtl);
 };
 
@@ -6422,16 +6422,16 @@ void InteractiveDisplay::InitializePerm(char *name, variptr_u *buf,
 void InteractiveDisplay::InitializeLevel(WORLDINFO_s *world) {
   if (NuStrICmp((char *)world, level_name) == 0) {
     if (GetUsesInterlacePattern() && interlace_mtl != 0) {
-      interlace_mtl->tid = g_unk00ad2d78.Unk0067aae0(
+      interlace_mtl->tid = g_unk00ad2d78.GetTexture_Internal(
           "stuff/interactivedisplay/common/interlacepattern", world);
       NuMtlUpdate(interlace_mtl);
     }
     if (mtl_a != 0) {
-      mtl_a->tid = g_unk00ad2d78.Unk0067aae0(texture_name_a, world);
+      mtl_a->tid = g_unk00ad2d78.GetTexture_Internal(texture_name_a, world);
       NuMtlUpdate(mtl_a);
     }
     if (mtl_b != 0) {
-      mtl_b->tid = g_unk00ad2d78.Unk0067aae0(texture_name_b, world);
+      mtl_b->tid = g_unk00ad2d78.GetTexture_Internal(texture_name_b, world);
       NuMtlUpdate(mtl_b);
     }
     i224 = 0;

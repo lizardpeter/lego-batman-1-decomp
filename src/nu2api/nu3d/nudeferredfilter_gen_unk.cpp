@@ -2,7 +2,6 @@
 // NuDeferredFilterGen.h, nupostfilter_generic.cpp). PC layout; file name by
 // analogy with the nuprocesscolourfilter_gen.cpp anchor; unproven.
 
-
 #include "../nucore/common.h"
 #include "../nucore/nuapi_unk.h"
 
@@ -184,7 +183,7 @@ void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
 void FUN_006e84a0();
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
-struct CD3DCoreView {
+struct CD3DCore {
   void FUN_0052bb00(char a, char b, i32 mode);
 };
 
@@ -193,7 +192,7 @@ extern char g_unk0094e324;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x009d08d0
-extern CD3DCoreView g_d3dCoreGrab;
+extern CD3DCore g_d3dCoreGrab;
 // GLOBAL: LEGOBATMAN 0x00851018
 extern f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x00851088

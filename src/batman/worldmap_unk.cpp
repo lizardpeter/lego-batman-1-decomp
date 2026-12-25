@@ -143,7 +143,7 @@ public:
 struct numtl_s;
 class DynamicMaterialManager {
 public:
-  void *GetMaterial(char const *a, char const *b, int c);
+  struct numtl_s *GetMaterial(char const *a, char const *b, int c);
   static i32 IsDynamicMaterial(numtl_s *mtl);
 };
 

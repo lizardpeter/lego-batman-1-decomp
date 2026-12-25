@@ -3859,12 +3859,12 @@ extern "C" i32 NuRndrSwapScreenEx(i32 mode, void (*callback)(void));
 void NuPadUpdatePads(void);
 f32 NuPostEffectTiming(int *grab);
 extern "C" void NuScreenDump(void);
-class NuRndrFrameLightsUnk {
+class InstSurfSlots {
 public:
-  void ResetUnk0070a470();
+  void Reset();
 };
 // GLOBAL: LEGOBATMAN 0x029e6380
-extern NuRndrFrameLightsUnk nuspecial_shadow_manager;
+extern InstSurfSlots nuspecial_shadow_manager;
 
 // GLOBAL: LEGOBATMAN 0x0099f2a8
 static f32 g_configMsgTime = 6.0f;
@@ -3974,7 +3974,7 @@ f32 NuFrameEnd(void) {
   if (g_unk029f3ee4 == 0.0f)
     nuapi.unk4c += nuapi.frametime;
   NuScreenDump();
-  nuspecial_shadow_manager.ResetUnk0070a470();
+  nuspecial_shadow_manager.Reset();
   return nuapi.frametime;
 }
 

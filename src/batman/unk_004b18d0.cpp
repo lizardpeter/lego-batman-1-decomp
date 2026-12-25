@@ -444,7 +444,7 @@ extern u32 g_unk0094c070;
 // GLOBAL: LEGOBATMAN 0x009d0efc
 extern u32 g_unk009d0efc;
 
-struct PcCfgLoadView {
+struct PcSettings {
   char pad000[0x440];
   i32 sfx_volume;    // 0x440
   i32 music_volume;  // 0x444
@@ -458,7 +458,7 @@ struct PcCfgLoadView {
   void FUN_00524330();
 };
 // GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcCfgLoadView g_PCSettings;
+extern PcSettings g_PCSettings;
 
 static inline u32 Unk_004b2300_State() {
   return g_unk0094c070 == 3 ? g_unk009d0efc : g_unk0094c070;

@@ -19,6 +19,18 @@
 #include "../unk_00528e10_api.h"
 #include "nutex_pc_api.h"
 
+struct CD3DCore {
+  i32 FUN_0052afb0();
+  void SetViewport(const struct _D3DVIEWPORT9 *vp);
+  void FUN_0052af60();
+  i32 SaveBackBufferAsBMPInMemory(i32 width, i32 height, void **bitmap);
+  void FUN_0052b1c0();
+  void FUN_0052b0e0(char flag);
+  void FUN_0052bb00(char a, char b, i32 mode);
+  void FUN_0052d240(struct GRAPHICS_RENDER_TEXTURE *obj);
+  void FUN_0052d320(struct GRAPHICS_RENDER_TEXTURE *obj);
+};
+
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
 typedef struct numoviegrabinfo_s {
@@ -732,7 +744,7 @@ void NuMovieGrabDetachFrameBuffer(NUMOVIEGRABINFO *info) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
-extern CD3DCoreGrab g_d3dCoreGrab;
+extern CD3DCore g_d3dCoreGrab;
 
 // Grabs the back buffer as a .bmp image and copies its pixels out.
 // FUNCTION: LEGOBATMAN 0x006ea2d0
@@ -742,7 +754,8 @@ i32 NuMovieGrabGetFrame(NUMOVIEGRABINFO *info) {
   i32 width = info->width;
   i32 height = info->height;
   u8 *bitmap = 0;
-  i32 size = g_d3dCoreGrab.SaveBackBufferAsBMPInMemory(width, height, &bitmap);
+  i32 size = g_d3dCoreGrab.SaveBackBufferAsBMPInMemory(width, height,
+                                                       (void **)&bitmap);
   if (size == *(i32 *)(bitmap + 2)) {
     u8 *pixels = bitmap + 0x36;
     if (info->bpp == 4) {
@@ -859,11 +872,6 @@ struct Unk006ea520Obj {
 extern i32 g_unk_009a2194;
 extern Unk006ea520Obj *g_unk029dcc08;
 
-struct Unk006ea4b0Grab {
-  void FUN_0052d240(Unk006ea520Obj *obj);
-  void FUN_0052d320(Unk006ea520Obj *obj);
-};
-
 // FUNCTION: LEGOBATMAN 0x006ea4b0
 void FUN_006ea4b0(Unk006ea520Obj *obj) {
   switch (g_unk_029dcc24) {
@@ -871,12 +879,12 @@ void FUN_006ea4b0(Unk006ea520Obj *obj) {
   case 2:
     if (obj != 0)
       obj->f30 = g_unk_00adf68c;
-    ((Unk006ea4b0Grab *)&g_d3dCoreGrab)->FUN_0052d240(obj);
+    ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052d240((GRAPHICS_RENDER_TEXTURE *)obj);
     return;
   case 3:
     if (obj != 0)
       obj->f30 = g_unk_00adf68c;
-    ((Unk006ea4b0Grab *)&g_d3dCoreGrab)->FUN_0052d320(obj);
+    ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052d320((GRAPHICS_RENDER_TEXTURE *)obj);
     return;
   case 4:
     Unk_006e40d0(obj);
@@ -924,11 +932,11 @@ void Unk_006ea580(i32 *width, i32 *height) {
   *width = 0;
 }
 
-struct PcEffSurfReset {
+struct PC_EFFECT_SURFACE {
   void Reset();
 };
-extern PcEffSurfReset g_unk_029dddd0;
-extern PcEffSurfReset g_unk_029ddd94;
+extern PC_EFFECT_SURFACE g_unk_029dddd0;
+extern PC_EFFECT_SURFACE g_unk_029ddd94;
 
 // FUNCTION: LEGOBATMAN 0x006ea5f0
 void FUN_006ea5f0(void) {

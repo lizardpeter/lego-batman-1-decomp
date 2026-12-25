@@ -114,7 +114,7 @@ struct EdString { // size 0x4
 
   EdString() : data(NULL) {}
 
-  void Set(const char *value);
+  void Assign(const char *value);
   ~EdString();
   i32 RoundedCapacity(i32 size);
   char *GetText();
@@ -142,7 +142,7 @@ public:
 
   virtual const char *GetName() const;
 
-  virtual void SetName(const char *value) { name.Set(value); }
+  virtual void SetName(const char *value) { name.Assign(value); }
 
   virtual f32 GetRadius() const { return 1.0f; }
 

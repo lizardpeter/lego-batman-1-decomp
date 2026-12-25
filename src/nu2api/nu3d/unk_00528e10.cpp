@@ -1,8 +1,8 @@
 // nu2api/nu3d/unk_00528e10.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
-#include "unk_00528e10_api.h"
 #include "../../batman/unk_0051e910_api.h"
+#include "unk_00528e10_api.h"
 
 #include "../nu2api_types.h"
 #include "../nucore/nuapi_unk.h"
@@ -43,22 +43,22 @@ extern f32 pc_aspect_3;
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 
-struct Unk00528e60Console {
-  void Initialize();
-};
-struct Unk00528e60Core {
+struct CD3DCore {
   void FUN_0052e2d0();
   void FUN_0052ada0();
   void FUN_0052d040();
   void FUN_0052e160();
+  void SetNextDisplayMode(unsigned int width, unsigned int height,
+                          unsigned int depth);
+  void BuildDeviceFromResolution(i32 reposition);
 };
 struct Unk00528e60Obj {
   void FUN_00523ea0(i32 a, i32 b);
 };
 extern char g_unk_0094c078;
 extern i32 g_unk_009d58f4;
-extern Unk00528e60Console g_nuConsole;
-extern Unk00528e60Core g_d3dCoreGrab;
+extern CNuConsole g_nuConsole;
+extern CD3DCore g_d3dCoreGrab;
 extern Unk00528e60Obj g_unk_009d0888;
 void FUN_006ef490(void);
 
@@ -160,12 +160,6 @@ void FUN_00528eb0(i32) {
   Unk_006e6320();
 }
 
-class CD3DCore {
-public:
-  void SetNextDisplayMode(unsigned int width, unsigned int height,
-                          unsigned int depth);
-  void BuildDeviceFromResolution(i32 reposition);
-};
 extern u8 g_unk009d0f34;
 
 // FUNCTION: LEGOBATMAN 0x00528f70
@@ -528,11 +522,11 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
 
 extern i32 pc_value_009d5900;
 
-struct KbOwnerView {
-  i32 SetMouseCooperative(i32 value);
+struct NuKeyboardOwner {
+  i32 SetMouseExclusive(i32 value);
   void FUN_0051eb40();
 };
-extern KbOwnerView g_unk009d0888;
+extern NuKeyboardOwner g_unk009d0888;
 
 struct GammaRampView {
   unsigned short red[256];
@@ -660,7 +654,7 @@ i32 FUN_00529bb0(void) {
 
 // FUNCTION: LEGOBATMAN 0x00529bc0
 extern "C" i32 NudxInput_SetMouseExclusive(i32 value) {
-  return g_unk009d0888.SetMouseCooperative(value);
+  return g_unk009d0888.SetMouseExclusive(value);
 }
 
 // FUNCTION: LEGOBATMAN 0x00529bf0

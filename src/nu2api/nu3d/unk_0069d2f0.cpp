@@ -75,7 +75,7 @@ void Unk_BadAllocUser_unk_0069d2f0(const char *message) {
 // FUNCTION: LEGOBATMAN 0x0069d410
 void ShaderCompilerBufferAllocator::AppendSlice(
     const ShaderLexicalSlice &slice) {
-  AppendBytes(slice.begin, slice.length);
+  append(slice.begin, slice.length);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -83,7 +83,7 @@ void ShaderCompilerBufferAllocator::AppendSlice(
 // FUNCTION: LEGOBATMAN 0x0069d430
 ShaderCompilerBufferAllocator &
 ShaderCompilerBufferAllocator::operator<<(const ShaderLexicalSlice &slice) {
-  AppendBytes(slice.begin, slice.length);
+  append(slice.begin, slice.length);
   return *this;
 }
 
@@ -254,11 +254,11 @@ void ShaderCompilerParser::SetIncludeDirectories(const char *src) {
 bool ShaderCompilerParser::ReadLine(const ShaderCompilerBufferAllocator *text,
                                     i32 *position,
                                     ShaderCompilerBufferAllocator *line) {
-  if (*position >= text->length) {
+  if (*position >= text->len) {
     return false;
   }
   const char *c = text->data + *position;
-  const char *end = text->data + text->length;
+  const char *end = text->data + text->len;
   i32 count = 0;
   while (c < end) {
     ++count;
@@ -267,7 +267,7 @@ bool ShaderCompilerParser::ReadLine(const ShaderCompilerBufferAllocator *text,
     }
     ++c;
   }
-  line->AppendBytes(text->data + *position, count);
+  line->append(text->data + *position, count);
   *position += count;
   return true;
 }
@@ -277,7 +277,7 @@ bool ShaderCompilerParser::ReadLine(const ShaderCompilerBufferAllocator *text,
 // FUNCTION: LEGOBATMAN 0x0069d760
 extern "C" bool ShaderLineIsDirective(ShaderCompilerBufferAllocator *line,
                                       i32 *position) {
-  for (i32 i = 0; i < line->length; ++i) {
+  for (i32 i = 0; i < line->len; ++i) {
     u8 c = line->data[i];
     if (c != ' ' && c != '\t') {
       if (c == '#') {
@@ -294,7 +294,7 @@ extern "C" bool ShaderLineIsDirective(ShaderCompilerBufferAllocator *line,
 // FUNCTION: LEGOBATMAN 0x0069d7a0
 void ShaderCompilerParser::AppendTextLine(
     const ShaderCompilerBufferAllocator &line) {
-  text.AppendBytes(line.data, line.length);
+  text.append(line.data, line.len);
 }
 
 // name is a pairing hint (saga-pc-guess): verify

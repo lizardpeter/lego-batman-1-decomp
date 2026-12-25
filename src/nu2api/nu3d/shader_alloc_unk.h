@@ -3,6 +3,7 @@
 // nu3d shader builder translation units.
 
 #include "../nucore/common.h"
+#include "nu3d_types.h"
 
 struct ShaderLexicalSlice;
 
@@ -25,38 +26,4 @@ struct VirtualStackAllocator { // size 0x10
     cursor = memory + size;
     return memory;
   }
-};
-
-struct ShaderCompilerBufferAllocator { // size 0x10
-  char *data;                          // 0x0
-  i32 length;                          // 0x4
-  i32 capacity;                        // 0x8
-  u8 owns_memory;                      // 0xc
-  ShaderCompilerBufferAllocator(i32 size, bool owns);
-  ShaderCompilerBufferAllocator(VirtualStackAllocator &memory, i32 size);
-  ~ShaderCompilerBufferAllocator();
-  char *CopyTerminated();
-  void Resize(i32 size);
-  void AppendBytes(const char *source, i32 count);
-  i32 Find(const char *text, i32 start);
-  bool MatchesAt(i32 start, const char *text);
-  void OverwriteText(i32 start, const char *text);
-  void WriteBytes(i32 offset, const void *source, i32 count);
-  void AppendText(const char *);
-  void Append(const char *str);
-  ShaderCompilerBufferAllocator &AppendStr(const char *str);
-  ShaderCompilerBufferAllocator &operator<<(const char *);
-  ShaderCompilerBufferAllocator &operator<<(i32);
-  void AppendInt(i32);
-  void AppendSlice(const ShaderLexicalSlice &slice);
-  ShaderCompilerBufferAllocator &operator<<(const ShaderLexicalSlice &slice);
-  void AppendChar(char value);
-  char *TerminatedText();
-  void SetLength(i32 new_length);
-
-  i32 GetLength() { return length; }
-
-  char *GetData() { return data; }
-
-  void Clear() { length = 0; }
 };

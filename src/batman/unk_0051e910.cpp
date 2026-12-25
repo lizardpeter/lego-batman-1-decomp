@@ -342,7 +342,7 @@ struct XIRecordView {
   u32 left_trigger;
   u32 right_trigger;
 };
-struct XIRuntimeView {
+struct RsRuntimeFn {
   void InitXInputCaps(const XICapsView *caps, XIRecordView *record);
   void FUN_0051da90(i16 *x, i16 *y);
 };
@@ -483,8 +483,7 @@ void Unk_0051d7f0_s::Set(i32 v) { value = v; }
 i32 __stdcall Unk_0051d9a0(i32 a) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x0051d9b0
-void XIRuntimeView::InitXInputCaps(const XICapsView *caps,
-                                   XIRecordView *record) {
+void RsRuntimeFn::InitXInputCaps(const XICapsView *caps, XIRecordView *record) {
   record->pov_count = 0;
   record->button_count = 0;
   record->axis_count = 5;
@@ -536,7 +535,7 @@ static inline void PadAbs2(f32 a, f32 b, f32 &abs_a, f32 &abs_b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0051da90
-void XIRuntimeView::FUN_0051da90(i16 *x, i16 *y) {
+void RsRuntimeFn::FUN_0051da90(i16 *x, i16 *y) {
   f32 vx = (f32)*x;
   f32 vy = (f32)*y;
   f32 ay;
@@ -1205,20 +1204,22 @@ extern void *g_hwnd_0ad31c4;
 
 struct ShutCom;
 struct NuKeyboardOwner {
-  char pad0[0x20];
-  MouseDevice *mouse;
-  ShutCom *keyboard;
-  char padk[0x30 - 0x28];
-  ShutCom *factory;
-  i32 mouse_axes;
-  i32 mouse_buttons;
-  i32 mouse_cooperative;
-  u8 mouse_enabled;
+  u8 pad0[0x20 - 0x0];
+  MouseDevice *mouse; // 0x20
+  ShutCom *keyboard;  // 0x24
+  u8 pad28[0x30 - 0x28];
+  ShutCom *factory;      // 0x30
+  i32 mouse_axes;        // 0x34
+  i32 mouse_buttons;     // 0x38
+  i32 mouse_cooperative; // 0x3c
+  u8 mouse_enabled;      // 0x40
+  u8 pad41[0x44 - 0x41];
   i32 GetMouseCaps(i32 *axes, i32 *buttons);
-  i32 SetMouseCooperative(i32 value);
+  i32 SetMouseExclusive(i32 value);
   struct PC_DI_MOUSE_STATE *PollMouse();
   void Shutdown();
   i32 HasDevice();
+  void FUN_0051eb40();
 };
 
 // FUNCTION: LEGOBATMAN 0x0051e920
@@ -1234,7 +1235,7 @@ i32 NuKeyboardOwner::GetMouseCaps(i32 *axes, i32 *buttons) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0051e960
-i32 NuKeyboardOwner::SetMouseCooperative(i32 value) {
+i32 NuKeyboardOwner::SetMouseExclusive(i32 value) {
   i32 previous = mouse_cooperative;
   if (previous == value) {
     return value;
@@ -1279,7 +1280,7 @@ PC_DI_MOUSE_STATE *NuKeyboardOwner::PollMouse() {
     mouse->methods->acquire(mouse);
     i32 old = mouse_cooperative;
     mouse_cooperative = old == 0;
-    SetMouseCooperative(old);
+    SetMouseExclusive(old);
     return 0;
   }
   PcMouseSampleIndex ^= 1;
@@ -1349,12 +1350,8 @@ void *Unk0051eb10View::ScalarDelete(u32 flags) {
   return this;
 }
 
-struct KbOwnerView {
-  void FUN_0051eb40();
-};
-
 // FUNCTION: LEGOBATMAN 0x0051eb40
-void KbOwnerView::FUN_0051eb40() {}
+void NuKeyboardOwner::FUN_0051eb40() {}
 
 // FUNCTION: LEGOBATMAN 0x0051eb50
 void Unk0051e910::Set(float a, int b) {
@@ -3874,9 +3871,6 @@ struct RsRuntime {
   char p0[0x4e34];
   RsDevice devices[14];
 };
-struct RsRuntimeFn {
-  void InitXInputCaps(const XICapsView *caps, XIRecordView *record);
-};
 struct RsOwner {
   char p0[0xc];
   i32 device_count;
@@ -4140,7 +4134,7 @@ i32 pcfull::PC_INPUT_RUNTIME::SampleDevice(i32 port,
       devices[port].capabilities_valid =
           XInputGetCapabilities(port, 1, &caps) == 0;
       if (devices[port].capabilities_valid) {
-        ((XIRuntimeView *)this)
+        ((RsRuntimeFn *)this)
             ->InitXInputCaps((const XICapsView *)&caps,
                              (XIRecordView *)&devices[port]);
       }
@@ -4172,8 +4166,8 @@ i32 pcfull::PC_INPUT_RUNTIME::SampleDevice(i32 port,
     sample->axes[4] = (i16)-state.gamepad.thumb_ry;
     sample->axes[6] = (i16)((u16)state.gamepad.left_trigger << 7);
     sample->axes[7] = (i16)((u16)state.gamepad.right_trigger << 7);
-    ((XIRuntimeView *)this)->FUN_0051da90(&sample->axes[0], &sample->axes[1]);
-    ((XIRuntimeView *)this)->FUN_0051da90(&sample->axes[3], &sample->axes[4]);
+    ((RsRuntimeFn *)this)->FUN_0051da90(&sample->axes[0], &sample->axes[1]);
+    ((RsRuntimeFn *)this)->FUN_0051da90(&sample->axes[3], &sample->axes[4]);
   } else {
     MouseDevice *device = (MouseDevice *)devices[port].device;
     if (device == NULL) {
@@ -5050,7 +5044,7 @@ i32 __stdcall DIEnumDevicesCallback(const DiInstance *instance, void *unused) {
     devices[port].deadzone = 64;
     pcfull::PC_XINPUT_CAPABILITIES capabilities;
     if (XInputGetCapabilities(port, 1, &capabilities) == 0) {
-      ((XIRuntimeView *)state)
+      ((RsRuntimeFn *)state)
           ->InitXInputCaps((XICapsView *)&capabilities,
                            (XIRecordView *)&devices[port]);
       if (devices[port].button_count == 10 && devices[port].axis_count == 5 &&
@@ -5834,10 +5828,81 @@ struct PCSettingsView {
   void SetFlag(bool v);
 };
 
-struct PCSettingsView2 {
-  char pad0[0x430];
-  i32 v430;
+struct PcSettings {
+  i32 f0;           // 0x0
+  char path[0x400]; // 0x4
+  union {
+    const char *p404; // 0x404
+    void *p404_404;   // 0x404
+  };
+  u8 f408; // 0x408
+  u8 pad409[0x40c - 0x409];
+  i32 f40c; // 0x40c
+  i32 f410; // 0x410
+  i32 f414; // 0x414
+  i32 f418; // 0x418
+  i32 f41c; // 0x41c
+  i32 f420; // 0x420
+  i32 f424; // 0x424
+  u8 f428;  // 0x428
+  u8 pad429[0x42c - 0x429];
+  i32 f42c; // 0x42c
+  i32 f430; // 0x430
+  i32 f434; // 0x434
+  u8 f438;  // 0x438
+  u8 f439;  // 0x439
+  u8 pad43a[0x43c - 0x43a];
+  i32 f43c; // 0x43c
+  i32 f440; // 0x440
+  i32 f444; // 0x444
+  i32 f448; // 0x448
+  u8 f44c;  // 0x44c
+  u8 pad44d[0x450 - 0x44d];
+  i32 f450; // 0x450
+  u8 f454;  // 0x454
+  u8 f455;  // 0x455
+  u8 f456;  // 0x456
+  u8 f457;  // 0x457
+  u8 f458;  // 0x458
+  u8 f459;  // 0x459
+  u8 f45a;  // 0x45a
+  u8 pad45b[0x45c - 0x45b];
+  i32 f45c; // 0x45c
+  i32 f460; // 0x460
+  u8 f464;  // 0x464
+  u8 pad465[0x468 - 0x465];
+  i32 f468; // 0x468
+  i32 f46c; // 0x46c
+  u8 f470;  // 0x470
+  u8 f471;  // 0x471
+  u8 f472;  // 0x472
+  u8 f473;  // 0x473
+  u8 f474;  // 0x474
+  u8 f475;  // 0x475
+  u8 f476;  // 0x476
+  u8 f477;  // 0x477
+  u8 f478;  // 0x478
+  u8 f479;  // 0x479
+  u8 f47a;  // 0x47a
+  u8 f47b;  // 0x47b
+  u8 f47c;  // 0x47c
+  u8 f47d;  // 0x47d
+  u8 f47e;  // 0x47e
+  u8 pad47f[0x480 - 0x47f];
+  i32 f480; // 0x480
+  i32 f484; // 0x484
+  u8 f488;  // 0x488
+  u8 pad489[0x48c - 0x489];
+  i32 f48c; // 0x48c
+  u8 f490;  // 0x490
+  u8 pad491[0x494 - 0x491];
   void SetV(i32 v);
+  void Validate();
+  void FUN_00524140();
+  void FUN_00524330();
+  void FUN_00524df0();
+  PcSettings();
+  void FUN_00524d80(void *a, bool b, u8 c);
 };
 extern i32 g_unk0094c070;
 extern i32 g_unk009d0efc;
@@ -5876,8 +5941,8 @@ u8 Unk_00524120_s::Get(i32 mode) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005246d0
-void PCSettingsView2::SetV(i32 v) {
-  v430 = v;
+void PcSettings::SetV(i32 v) {
+  f430 = v;
   i32 t = g_unk0094c070;
   if (t == 3)
     t = g_unk009d0efc;
@@ -6073,35 +6138,8 @@ extern i32 g_unk009d0ed8;
 extern i32 g_unk009d0edc;
 extern i32 g_unk009d0ee0;
 
-struct UnkSettingsClamp {
-  char pad0[0x40c];
-  i32 f40c;
-  i32 f410;
-  i32 f414;
-  i32 f418;
-  char pad41c[8];
-  i32 f424;
-  char pad428[4];
-  i32 f42c;
-  i32 f430;
-  i32 f434;
-  char pad438[8];
-  i32 f440;
-  i32 f444;
-  i32 f448;
-  char pad44c[0x10];
-  i32 f45c;
-  i32 f460;
-  char pad464[4];
-  i32 f468;
-  i32 f46c;
-  char pad470[0x10];
-  i32 f480;
-  void Validate();
-};
-
 // FUNCTION: LEGOBATMAN 0x00524b70
-void UnkSettingsClamp::Validate() {
+void PcSettings::Validate() {
   if (f40c <= 0)
     f40c = g_unk009d0ed8;
   if (f410 <= 0)
@@ -6136,71 +6174,8 @@ void UnkSettingsClamp::Validate() {
     f480 = 0;
 }
 
-struct PcCfgLoadView {
-  char pad0[4];
-  char path[0x400];
-  const char *p404;
-  u8 f408;
-  char pad409[3];
-  i32 f40c;
-  i32 f410;
-  i32 f414;
-  i32 f418;
-  i32 f41c;
-  i32 f420;
-  i32 f424;
-  u8 f428;
-  char pad429[3];
-  i32 f42c;
-  i32 f430;
-  i32 f434;
-  u8 f438;
-  u8 f439;
-  char pad43a[2];
-  i32 f43c;
-  i32 f440;
-  i32 f444;
-  i32 f448;
-  u8 f44c;
-  char pad44d[3];
-  i32 f450;
-  u8 f454;
-  u8 f455;
-  char pad456;
-  u8 f457;
-  char pad458[2];
-  u8 f45a;
-  char pad45b;
-  i32 f45c;
-  i32 f460;
-  u8 f464;
-  char pad465[3];
-  i32 f468;
-  i32 f46c;
-  char pad470[2];
-  u8 f472;
-  char pad473;
-  u8 f474;
-  char pad475;
-  u8 f476;
-  char pad477;
-  u8 f478;
-  char pad479;
-  u8 f47a;
-  u8 f47b;
-  u8 f47c;
-  char pad47d;
-  u8 f47e;
-  char pad47f;
-  i32 f480;
-  void FUN_00524140();
-  void FUN_00524330();
-  void FUN_00524b70();
-  void FUN_00524df0();
-};
-
 // FUNCTION: LEGOBATMAN 0x00524ce0
-void FUN_00524ce0(void) { ((PcCfgLoadView *)&g_PCSettings)->FUN_00524330(); }
+void FUN_00524ce0(void) { ((PcSettings *)&g_PCSettings)->FUN_00524330(); }
 
 // FUNCTION: LEGOBATMAN 0x00524cf0
 extern "C" i32 PCSettingsUseHires(void) { return g_unk0094c0bb != 0; }
@@ -6208,45 +6183,9 @@ extern "C" i32 PCSettingsUseHires(void) { return g_unk0094c0bb != 0; }
 #include <string.h>
 
 void PcCreateUserFolder(char *path);
-struct PcCfgView {
-  i32 f0;
-  char path[0x400];
-  void *p404;
-  u8 f408;
-  char pad409[0x43c - 0x409];
-  i32 f43c;
-  char pad440[0x456 - 0x440];
-  u8 f456;
-  char pad457;
-  u8 f458;
-  u8 f459;
-  char pad45a[0x470 - 0x45a];
-  u8 f470;
-  u8 f471;
-  char pad472;
-  u8 f473;
-  char pad474;
-  u8 f475;
-  char pad476;
-  u8 f477;
-  char pad478;
-  u8 f479;
-  char pad47a[0x47d - 0x47a];
-  u8 f47d;
-  u8 f47e;
-  char pad47f[0x484 - 0x47f];
-  i32 f484;
-  u8 f488;
-  char pad489[0x48c - 0x489];
-  i32 f48c;
-  u8 f490;
-  PcCfgView();
-  void FUN_00524140();
-  void FUN_00524d80(void *a, bool b, u8 c);
-};
 
 // FUNCTION: LEGOBATMAN 0x00524d00
-PcCfgView::PcCfgView() {
+PcSettings::PcSettings() {
   f0 = -1;
   f43c = 1;
   f408 = 0;
@@ -6268,13 +6207,13 @@ PcCfgView::PcCfgView() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00524d80
-void PcCfgView::FUN_00524d80(void *a, bool b, u8 c) {
+void PcSettings::FUN_00524d80(void *a, bool b, u8 c) {
   f408 = c;
   if (!c) {
     PcCreateUserFolder(path);
     strcat(path, "pcconfig.txt");
   }
-  p404 = a;
+  p404_404 = a;
   f47e = b;
   FUN_00524140();
 }
@@ -6290,7 +6229,7 @@ extern i32 g_unk0094bb90; // config file version
 
 // Writes the settings back to the config file (and the Hires registry value).
 // FUNCTION: LEGOBATMAN 0x00524330
-void PcCfgLoadView::FUN_00524330() {
+void PcSettings::FUN_00524330() {
   char buf[0x100];
   HKEY key;
   i32 value;
@@ -6347,7 +6286,7 @@ void PcCfgLoadView::FUN_00524330() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00524df0
-void PcCfgLoadView::FUN_00524df0() {
+void PcSettings::FUN_00524df0() {
   char buf[0x104];
   HKEY key;
   unsigned long size;
@@ -6389,7 +6328,7 @@ void PcCfgLoadView::FUN_00524df0() {
       RegCloseKey(key);
     }
   }
-  FUN_00524b70();
+  Validate();
 }
 
 struct CD3DCore {
@@ -6399,66 +6338,8 @@ struct CD3DCore {
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCore g_d3dCoreGrab;
 
-struct PcCfgDefaultsView {
-  char pad0[0x404];
-  const char *p404;
-  char pad408[0x40c - 0x408];
-  i32 f40c;
-  i32 f410;
-  i32 f414;
-  i32 f418;
-  i32 f41c;
-  i32 f420;
-  i32 f424;
-  u8 f428;
-  char pad429[3];
-  i32 f42c;
-  i32 f430;
-  i32 f434;
-  u8 f438;
-  u8 f439;
-  char pad43a[2];
-  i32 f43c;
-  i32 f440;
-  i32 f444;
-  i32 f448;
-  u8 f44c;
-  char pad44d[3];
-  i32 f450;
-  u8 f454;
-  u8 f455;
-  char pad456;
-  u8 f457;
-  char pad458[2];
-  u8 f45a;
-  char pad45b;
-  i32 f45c;
-  i32 f460;
-  u8 f464;
-  char pad465[3];
-  i32 f468;
-  i32 f46c;
-  char pad470[2];
-  u8 f472;
-  char pad473;
-  u8 f474;
-  char pad475;
-  u8 f476;
-  char pad477;
-  u8 f478;
-  char pad479;
-  u8 f47a;
-  u8 f47b;
-  u8 f47c;
-  char pad47d;
-  u8 f47e;
-  char pad47f;
-  i32 f480;
-  void FUN_00524140();
-};
-
 // FUNCTION: LEGOBATMAN 0x00524140
-void PcCfgDefaultsView::FUN_00524140() {
+void PcSettings::FUN_00524140() {
   char buf[0x100];
   HKEY key;
   unsigned long size;

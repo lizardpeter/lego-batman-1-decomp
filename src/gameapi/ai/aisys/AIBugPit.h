@@ -5,6 +5,7 @@
 // until the harness can address instantiations.
 
 #pragma once
+#include "../../gameapi_types.h"
 
 struct __declspec(align(16)) AIVec {
   float x;
@@ -17,9 +18,6 @@ struct __declspec(align(16)) AIVec {
 };
 
 // Allocator object at 0x00ad4388; only Free is known.
-struct GMemPool {
-  void Free(void *p, int size, int flags);
-};
 
 // GLOBAL: LEGOBATMAN 0x00ad4388
 extern GMemPool *g_memPool;

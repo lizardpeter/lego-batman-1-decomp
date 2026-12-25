@@ -306,21 +306,51 @@ union EdFlags {
 };
 
 // LB1 theRegistry class table entry, 0x28 bytes.
-struct EdClassEntry {
-  char *name; // 0x00
+struct EdMember;
+struct EdRegistry;
+class EdStream;
+struct EdClass {
+  char *name; // 0x0
   union {
-    i32 flags; // 0x04
-    EdFlagBits flag_bits;
+    union {
+      i32 flags;
+      EdFlagBits flag_bits;
+    }; // 0x4
+    union {
+      i32 flags;
+      EdFlagBits flag_bits;
+    }; // 0x4
   };
-  u32 unknown_08;         // 0x08
-  u32 members[6];         // 0x0c
+  u32 unknown_08; // 0x8
+  union {
+    struct {
+      CSList<EdRef> members_c; // 0xc
+      u32 unknown_18[3];       // 0x18
+    };
+    u32 members[6]; // 0xc
+  };
   void *object_interface; // 0x24
-
   void AddType(EdRef *member);
+  void Serialise(EdStream &stream, i32 *class_mapping);
+  void SerialiseObject(EdStream &stream, void *object, EdClass *stream_class,
+                       EdRegistry *source);
+  EdRef *FindTypeRef(char *member_name, i32 recursive);
+  i32 FindMember(EdMember *result, void *object, i32 attributes, i32 recursive);
+  i32 GetStreamClasses(EdStream &stream, i32 *stream_classes, i32 &count,
+                       i32 capacity);
+  void SerialiseObject(EdStream &stream, void *object);
+  void CopyObject(void *destination, void *source);
+  void *FindObject(char *object_name);
+  i32 FUN_007a0680(void *object, i32 attribute, i32 requested_type, void *data,
+                   i32 data_size);
+  i32 ForwardAttributeData(void *object, i32 attribute, i32 requested_type,
+                           void *data, i32 data_size);
+  i32 GetAttributeData(void *object, i32 attribute, i32 requested_type,
+                       void *data, i32 data_size);
 };
 
 // GLOBAL: LEGOBATMAN 0x009a930c
-extern EdClassEntry *g_unk009a930c; // theRegistry.classes
+extern EdClass *g_unk009a930c; // theRegistry.classes
 // GLOBAL: LEGOBATMAN 0x009a9330
 extern i32 g_unk009a9330; // theRegistry.class_count
 // GLOBAL: LEGOBATMAN 0x02a12614
@@ -446,23 +476,23 @@ void SceneObjectHelper::ClearScene() {
 }
 
 // GLOBAL: LEGOBATMAN 0x02a125cc
-extern ChainOwnerB *g_unk02a125cc;
+extern GMemPool *g_unk02a125cc;
 
 void *SceneObject::operator new(size_t size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SceneObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneObject", 0);
 }
 
 inline void *SceneInstance::operator new(size_t size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "SceneInstance", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneInstance", 0);
 }
 
 inline void *EdRefConstruct::operator new(size_t size) {
-  return g_unk02a125cc->Alloc(size, 1, (i32) "EdRef", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdRef", 0);
 }
 
 // The pool as the class deletes use it: returns a block of an already rounded
 // size to the free list for that size.
-struct ScenePool : public ChainOwnerB {
+struct ScenePool : public GMemPool {
   __forceinline void Free(void *memory, i32 size) {
     i32 slot = (size - 1) / 32;
     Unlink((char *)memory, size);
@@ -471,7 +501,7 @@ struct ScenePool : public ChainOwnerB {
     count += 1;
     bucket_count[slot] += 1;
   }
-  // ChainOwnerB::Release, inlined with the size rounded at run time.
+  // GMemPool::Release, inlined with the size rounded at run time.
   __forceinline void ReleaseBlock(void *memory, i32 size) {
     if (memory == NULL) {
       return;
@@ -486,7 +516,7 @@ struct ScenePool : public ChainOwnerB {
       bucket_count[slot]++;
       return;
     }
-    i32 used = Fn590ca0((ChainNodeB *)memory, rounded);
+    i32 used = Overflow((char *)memory, rounded);
     if (used > peak) {
       peak = used;
     }
@@ -537,7 +567,7 @@ void SceneObjectHelper::LoadSlot(u32 slot) {
   }
   i32 count = NuGScnNumSpecials(scene);
   slots_9c[slot] = count;
-  slots_1c[slot] = (u32)g_unk02a125cc->Alloc(
+  slots_1c[slot] = (u32)g_unk02a125cc->FUN_00589260(
       count * 4, 1,
       (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\edlevel\\"
             "edspecial.cpp",
@@ -597,7 +627,7 @@ struct EdRegistry { // size 0x60
   i32 unknown_0c;
   u32 unknown_10[2];
   EdType *types;           // 0x18
-  EdClassEntry *classes;   // 0x1c
+  EdClass *classes;        // 0x1c
   EdNameMapping *mappings; // 0x20
   u32 unknown_24[5];
   i32 type_count; // 0x38
@@ -642,7 +672,7 @@ struct EdRegistry { // size 0x60
                           i32 index, i32 context, i32 flags);
   void *CreateObject(struct EdClassInterface *object_interface, void *source,
                      i32 index, i32 guid, i32 flags); // 0x79da20
-  void *Unk_007a06d0(struct EdClassInterface *object_interface, void *source,
+  void *FUN_007a06d0(struct EdClassInterface *object_interface, void *source,
                      i32 flags);
 };
 
@@ -759,7 +789,7 @@ class SplineObject;
 
 struct SplineKnot : public CSListLink<SplineKnot> { // size 0x50
   static void *operator new(size_t size) {
-    return g_unk02a125cc->Alloc(size, 1, (i32) "SplineKnot", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineKnot", 0);
   }
 
   static void operator delete(void *memory);
@@ -787,7 +817,7 @@ struct SplineKnotList : public CSList<SplineKnot> {
 class SplinePointBlock : public CSListLink<SplinePointBlock> { // size 0x18
 public:
   static void *operator new(size_t size) {
-    return g_unk02a125cc->Alloc(size, 1, (i32) "SplinePointBlock", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplinePointBlock", 0);
   }
 
   SplinePointBlock();
@@ -825,8 +855,8 @@ struct SplinePointList : public CSList<SplinePointBlock> {
 
 f32 BezierLineLength(VuVec &start, VuVec &first_control, VuVec &end,
                      VuVec &second_control);
-i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control,
-                   VuVec &end, VuVec &second_control, f32 t);
+i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control, VuVec &end,
+                  VuVec &second_control, f32 t);
 
 class SplineObject { // size unknown
 public:
@@ -1081,65 +1111,36 @@ struct EdMember { // size 0x8
 
 struct EdClass;
 
-struct EdClass { // size 0x28
-  char *name;
-  union {
-    i32 flags;
-    EdFlagBits flag_bits;
-  };
-  u32 unknown_08;
-  CSList<EdRef> members;  // 0x0c
-  u32 unknown_18[3];      // 0x18
-  void *object_interface; // 0x24
-
-  void Serialise(EdStream &stream, i32 *class_mapping);
-  void SerialiseObject(EdStream &stream, void *object, EdClass *stream_class,
-                       EdRegistry *source);
-  void AddType(EdRef *member);
-  EdRef *FindTypeRef(char *member_name, i32 recursive);
-  i32 FindMember(EdMember *result, void *object, i32 attributes, i32 recursive);
-  i32 GetStreamClasses(EdStream &stream, i32 *stream_classes, i32 &count,
-                       i32 capacity);
-  void SerialiseObject(EdStream &stream, void *object);
-  void CopyObject(void *destination, void *source);
-  void *FindObject(char *object_name);
-  i32 Unk_007a0680(void *object, i32 attribute, i32 requested_type, void *data,
-                   i32 data_size);
-
-  // saga-pc's EdClass::GetAttributeData with 0x7994f0 left out of line.
-  __forceinline i32 ForwardAttributeData(void *object, i32 attribute,
-                                         i32 requested_type, void *data,
-                                         i32 data_size) {
-    EdMember member;
-    if (FindMember(&member, object, attribute, 1)) {
-      return member.GetAttributeValue(attribute, requested_type, data,
-                                      data_size);
-    }
-    return 0;
+__forceinline i32 EdClass::ForwardAttributeData(void *object, i32 attribute,
+                                                i32 requested_type, void *data,
+                                                i32 data_size) {
+  EdMember member;
+  if (FindMember(&member, object, attribute, 1)) {
+    return member.GetAttributeValue(attribute, requested_type, data, data_size);
   }
+  return 0;
+}
 
-  __forceinline i32 GetAttributeData(void *object, i32 attribute,
-                                     i32 requested_type, void *data,
-                                     i32 data_size) {
-    EdMember member;
-    if (FindMember(&member, object, attribute, 1)) {
-      EdRef *reference = (EdRef *)member.reference;
-      if ((reference->attributes & attribute) != 0) {
-        // Attribute 8 asks a matrix member for its translation.
-        if ((attribute & 8) != 0) {
-          __declspec(align(16)) NUMTX matrix;
-          reference->GetMemberData(member.object, requested_type, &matrix, 0);
-          memcpy(data, &matrix.m30, 4 * sizeof(float));
-          return 1;
-        }
-        reference->GetMemberData(member.object, requested_type, data,
-                                 data_size);
+__forceinline i32 EdClass::GetAttributeData(void *object, i32 attribute,
+                                            i32 requested_type, void *data,
+                                            i32 data_size) {
+  EdMember member;
+  if (FindMember(&member, object, attribute, 1)) {
+    EdRef *reference = (EdRef *)member.reference;
+    if ((reference->attributes & attribute) != 0) {
+      // Attribute 8 asks a matrix member for its translation.
+      if ((attribute & 8) != 0) {
+        __declspec(align(16)) NUMTX matrix;
+        reference->GetMemberData(member.object, requested_type, &matrix, 0);
+        memcpy(data, &matrix.m30, 4 * sizeof(float));
         return 1;
       }
+      reference->GetMemberData(member.object, requested_type, data, data_size);
+      return 1;
     }
-    return 0;
   }
-};
+  return 0;
+}
 
 struct ClassObject { // size 0xc
   EdClass *ed_class;
@@ -1312,8 +1313,8 @@ void SceneObjectSubSystemView::SubRender() {
 // FUNCTION: LEGOBATMAN 0x0079ebe0
 __declspec(noinline) SplinePointBlock::SplinePointBlock() {
   capacity = 16;
-  points = (VuVec *)g_unk02a125cc->Alloc(capacity * sizeof(VuVec), 1,
-                                         EDSPLINE_FILE, 0x105);
+  points = (VuVec *)g_unk02a125cc->FUN_00589260(capacity * sizeof(VuVec), 1,
+                                                EDSPLINE_FILE, 0x105);
 }
 
 // SYNTHETIC: LEGOBATMAN 0x0079ec30 SplinePointBlock::`scalar deleting destructor'
@@ -1321,8 +1322,8 @@ __declspec(noinline) SplinePointBlock::SplinePointBlock() {
 // FUNCTION: LEGOBATMAN 0x0079ec90
 SplinePointBlock::SplinePointBlock(i32 requested_capacity) {
   capacity = requested_capacity;
-  points = (VuVec *)g_unk02a125cc->Alloc(requested_capacity * sizeof(VuVec), 1,
-                                         EDSPLINE_FILE, 0x10b);
+  points = (VuVec *)g_unk02a125cc->FUN_00589260(
+      requested_capacity * sizeof(VuVec), 1, EDSPLINE_FILE, 0x10b);
 }
 
 // FUNCTION: LEGOBATMAN 0x0079ece0
@@ -1915,7 +1916,7 @@ void *SplineHelper::GetNextObject(void *current) {
 // EdPlaceableDerived::EdPlaceableDerived.
 struct EdPlaceableDerived {
   static void *operator new(size_t size) {
-    return g_unk02a125cc->Alloc(size, 1, (i32) "SplineObject", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
   }
   EdPlaceableDerived() throw();
   u32 unknown_00[0x60 / 4];
@@ -2249,14 +2250,14 @@ void EdSystem::Unk_007a0660() {
 }
 
 // FUNCTION: LEGOBATMAN 0x007a0680
-i32 EdClass::Unk_007a0680(void *object, i32 attribute, i32 requested_type,
+i32 EdClass::FUN_007a0680(void *object, i32 attribute, i32 requested_type,
                           void *data, i32 data_size) {
   return ForwardAttributeData(object, attribute, requested_type, data,
                               data_size);
 }
 
 // FUNCTION: LEGOBATMAN 0x007a06d0
-void *EdRegistry::Unk_007a06d0(EdClassInterface *object_interface, void *source,
+void *EdRegistry::FUN_007a06d0(EdClassInterface *object_interface, void *source,
                                i32 flags) {
   return CreateObject(object_interface, source, 4, 0, flags);
 }
@@ -2275,7 +2276,7 @@ i32 ClassObject::GetAttributeData(i32 attribute, i32 requested_type, void *data,
 
 struct EdViewItem : public CSListLink<EdViewItem> { // size 0x20
   static void *operator new(size_t size) {
-    return g_unk02a125cc->Alloc(size, 1, (i32) "EdViewItem", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
   }
 
   EdViewItem() : unknown_14(0), unknown_18(0), unknown_1c(0) {}
@@ -2296,7 +2297,7 @@ struct EdViewString : public EdString {
 
 struct EdView : public CSListLink<EdView> { // size 0x54
   static void *operator new(size_t size) {
-    return g_unk02a125cc->Alloc(size, 1, (i32) "EdView", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
   }
 
   EdView();
@@ -2438,16 +2439,14 @@ void ClassObject::Set(char *name) {
   NuStrCpy(object_name, separator + 1);
   ed_class = (EdClass *)g_unk009a92f0.FindTable1cEntry(class_name);
   if (ed_class == NULL || !(ed_class->flags & 2) ||
-      ((EdClassEntry *)ed_class)->object_interface == NULL) {
+      ((EdClass *)ed_class)->object_interface == NULL) {
     return;
   }
-  for (object =
-           ((EdObjectWalkView *)((EdClassEntry *)ed_class)->object_interface)
-               ->GetNextObject(NULL);
+  for (object = ((EdObjectWalkView *)((EdClass *)ed_class)->object_interface)
+                    ->GetNextObject(NULL);
        object != NULL;
-       object =
-           ((EdObjectWalkView *)((EdClassEntry *)ed_class)->object_interface)
-               ->GetNextObject(object)) {
+       object = ((EdObjectWalkView *)((EdClass *)ed_class)->object_interface)
+                    ->GetNextObject(object)) {
     if (ed_class->FindMember(&member, object, 2, 1)) {
       EdMemberGetValue(member, 2, g_unk02a125f0, candidate_name,
                        sizeof(candidate_name));
@@ -2749,7 +2748,7 @@ i32 LevelEditor::WriteStream(EdFileOutputStream &stream) {
 // FUNCTION: LEGOBATMAN 0x007a11e0
 void PlaceableHelperView::Initialise() {
   i32 class_index = g_unk009a9330++;
-  EdClassEntry *object_class = &g_unk009a930c[class_index];
+  EdClass *object_class = &g_unk009a930c[class_index];
   object_class->name = "Placeable";
   object_class->object_interface = NULL;
   object_class->flags = 0;
@@ -2874,7 +2873,7 @@ extern i32 g_unk02a125d8;
 extern i32 g_unk02a125e0;
 
 static inline i32 EdStreamIncludesClass(EdStream &stream,
-                                        EdClassEntry *object_class) {
+                                        EdClass *object_class) {
   i32 result = 1;
   if (stream.flag_bits.not_in_state) {
     if (object_class->flag_bits.not_in_state) {
@@ -2969,7 +2968,7 @@ void EdRegistry::GetStreamClassMapping(EdStream &stream, i32 *mapping,
   i32 used_classes[64];
   memset(used_classes, 0, sizeof(used_classes));
   for (i32 index = 0; index < class_count; index++) {
-    EdClassEntry *object_class = &classes[index];
+    EdClass *object_class = &classes[index];
     if (!EdStreamIncludesClass(stream, object_class)) {
       continue;
     }
@@ -3064,7 +3063,7 @@ void EdRegistry::DefunctObject(EdDefunctInterfaceView *object_interface,
 // FUNCTION: LEGOBATMAN 0x007a2140
 void *EdClass::FindObject(char *object_name) {
   // LB1's class entry keeps the object interface at 0x24.
-  EdClassEntry *entry = (EdClassEntry *)this;
+  EdClass *entry = (EdClass *)this;
   for (void *object =
            ((EdObjectWalkView *)entry->object_interface)->GetNextObject(NULL);
        object != NULL; object = ((EdObjectWalkView *)entry->object_interface)
@@ -3126,7 +3125,7 @@ void EdClass::Serialise(EdStream &stream, i32 *class_mapping) {
   }
   if (stream.mode == 2) {
     count = 0;
-    for (EdRef *member = members.First(); member != NULL;
+    for (EdRef *member = members_c.First(); member != NULL;
          member = member->next) {
       if (!EdStreamIncludesMember(stream, member, class_mapping)) {
         continue;
@@ -3134,7 +3133,7 @@ void EdClass::Serialise(EdStream &stream, i32 *class_mapping) {
       count++;
     }
     stream.SerialiseBuffer(&count, sizeof(count), 1);
-    for (EdRef *member = members.First(); member != NULL;
+    for (EdRef *member = members_c.First(); member != NULL;
          member = member->next) {
       if (!EdStreamIncludesMember(stream, member, class_mapping)) {
         continue;
@@ -3212,7 +3211,7 @@ void EdClass::SerialiseObject(EdStream &stream, void *object,
   }
   if (object != NULL) {
     u8 data[256];
-    for (EdRef *stream_member = stream_class->members.first;
+    for (EdRef *stream_member = stream_class->members_c.first;
          stream_member != NULL; stream_member = stream_member->next) {
       EdRef *member = FindTypeRef(stream_member->name, 0);
       if (member != NULL) {
@@ -3306,7 +3305,7 @@ extern f32 g_unk009a9234; // saga: SplineMinStep
 // FUNCTION: LEGOBATMAN 0x007a2310
 void SceneObjectHelper::Initialise() {
   i32 class_index = g_unk009a9330++;
-  EdClassEntry *object_class = &g_unk009a930c[class_index];
+  EdClass *object_class = &g_unk009a930c[class_index];
   object_class->name = "SceneObject";
   object_class->object_interface = this;
   object_class->flags = 0x100;
@@ -3461,19 +3460,19 @@ struct EdClassAddStandIn : EdClass {
 // Out of class: VC8 takes no register summary from an inline function.
 __declspec(noinline) void EdClassAddStandIn::AddType(EdRef *member) {
   member->next = NULL;
-  member->previous = members.last;
-  if (members.last != NULL) {
-    members.last->next = member;
+  member->previous = members_c.last;
+  if (members_c.last != NULL) {
+    members_c.last->next = member;
   }
-  if (members.first == NULL) {
-    members.first = member;
+  if (members_c.first == NULL) {
+    members_c.first = member;
   }
-  members.last = member;
-  members.count++;
+  members_c.last = member;
+  members_c.count++;
   flags |= member->attributes & 0x17a;
   if (member->attributes & 0x80000000) {
     i32 id = member->type_id;
-    EdClassEntry *member_class =
+    EdClass *member_class =
         id >= 0 && id < g_unk009a9330 ? &g_unk009a930c[id] : NULL;
     flags |= member_class->flags & 0x17a;
   }
@@ -3869,7 +3868,7 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
   if (stream.mode == 2) {
     count = 0;
     for (index = 0; index < class_count; index++) {
-      EdClassEntry *object_class = &classes[index];
+      EdClass *object_class = &classes[index];
       if (object_class->object_interface == NULL) {
         continue;
       }
@@ -3884,7 +3883,7 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
       if (object_class->object_interface == NULL) {
         continue;
       }
-      if (!EdStreamIncludesClass(stream, (EdClassEntry *)object_class)) {
+      if (!EdStreamIncludesClass(stream, (EdClass *)object_class)) {
         continue;
       }
       stream.BeginBlock("ObjectList");

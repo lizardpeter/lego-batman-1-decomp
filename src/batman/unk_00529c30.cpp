@@ -18,22 +18,22 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
   g_unk009d5900 = 0;
 }
 
-struct CNuConsoleView {
-  void CloseOutputUnk0052e540();
+struct CNuConsole {
+  void FUN_0052e540();
 };
-struct KbView {
+struct NuKeyboardOwner {
   void Shutdown();
 };
-struct CoreView {
+struct CD3DCore {
   void FUN_0052c160();
 };
-extern CNuConsoleView g_nuConsole;
-extern KbView g_unk009d0888;
-extern CoreView g_d3dCoreGrab;
+extern CNuConsole g_nuConsole;
+extern NuKeyboardOwner g_unk009d0888;
+extern CD3DCore g_d3dCoreGrab;
 
 // FUNCTION: LEGOBATMAN 0x00529c60
 void PcDestroyPlatform(void) {
-  g_nuConsole.CloseOutputUnk0052e540();
+  g_nuConsole.FUN_0052e540();
   g_unk009d0888.Shutdown();
   FUN_00528eb0(0);
   g_d3dCoreGrab.FUN_0052c160();

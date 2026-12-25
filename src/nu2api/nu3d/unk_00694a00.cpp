@@ -88,7 +88,7 @@ struct PC_SHADER_PARAMETER_LOCAL {
                                  const f32 *values);
   void SetValues(i32 first_element, i32 count, const f32 *values);
   void SetClassValues(i32 first_element, i32 count, const f32 *values);
-  void FUN_00694140(i32 first_element, i32 count, const f32 *values);
+  void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
   void FUN_006943b0(i32 first_element, i32 count, const f32 *values);
 };
 
@@ -109,7 +109,7 @@ void PC_SHADER_PARAMETER_LOCAL::SetValuesByType(i32 first_element, i32 count,
     p->SetClassValues(first_element, count, values);
     return;
   case 3:
-    p->FUN_00694140(first_element, count, values);
+    p->SetMatrixValues(first_element, count, values);
     return;
   case 4:
     return;
@@ -331,7 +331,7 @@ void ShaderParamSetValuesByIndex(ShaderParamTableView *table, i32 index,
       p->SetClassValues(first_element, count, values);
       return;
     case 3:
-      p->FUN_00694140(first_element, count, values);
+      p->SetMatrixValues(first_element, count, values);
       return;
     case 4:
       return;
