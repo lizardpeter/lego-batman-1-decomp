@@ -1273,7 +1273,8 @@ extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 void FUN_00692d70(i32 a, i32 b, i32 c, numtx_s *m);
 void FUN_006ea560(char flag);
 void FUN_006e84c0(char flag);
-void FUN_006e84e0(f32 *p, f32 x, f32 y, f32 z, f32 w, i32 b);
+void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
+                  char flag);
 
 // GLOBAL: LEGOBATMAN 0x0094e324
 extern char g_unk0094e324;

@@ -253,7 +253,8 @@ void FUN_006f4a80(Unk006f4a80Tex *color, Unk006f4a80Tex *depth, u32 level);
 void NuMovieGrabClear(u32 flags, u32 color, f32 z);
 void FUN_006ea560(char flag);
 void FUN_00692d70(i32 a, i32 b, i32 c, i32 d);
-void FUN_006e84e0(i32 a, f32 x, f32 y, f32 z, f32 w, bool b);
+void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
+                  char flag);
 void PCGraphicsEffectTextureSetWrapFields(UnkRenderTexWrap *texture, i32 first,
                                           i32 second);
 void PCGraphicsEffectTextureSetSamplerExtra(UnkGraphicsRenderTexture *texture,
@@ -333,7 +334,7 @@ void NuDeferredFilterGen::FUN_007082f0(DeferredLight7082f0 *light, bool first,
     PCDeviceSetRenderState(0x3b, 0xff);
     Nu3dSetShaders(g_unk029f3e50);
     FUN_00692d70(0x11, 0, 1, (i32)&numtx_identity);
-    FUN_006e84e0((i32)light->f58, light->f48, light->f50, light->f4c,
+    FUN_006e84e0((f32 *)light->f58, light->f48, light->f50, light->f4c,
                  light->f44, false);
     FUN_006ea560(0);
   }
@@ -417,7 +418,7 @@ void NuDeferredFilterGen::FUN_007082f0(DeferredLight7082f0 *light, bool first,
     PCDeviceSetRenderState(0x16, 2);
     FUN_00706c90((char *)light, shaders);
     FUN_00692d70(0x11, 0, 1, (i32)&numtx_identity);
-    FUN_006e84e0((i32)light->f58, light->f48, light->f50, light->f4c,
+    FUN_006e84e0((f32 *)light->f58, light->f48, light->f50, light->f4c,
                  light->f44, use_stencil);
     PCDeviceSetRenderState(0x16, 1);
     DeferredSetOpaqueState();

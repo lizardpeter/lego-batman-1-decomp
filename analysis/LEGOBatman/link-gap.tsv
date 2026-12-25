@@ -1002,7 +1002,7 @@ symbol	kind
 ?FUN_0052b2a0@CD3DCoreGrabView@@QAEXXZ	function
 ?FUN_0052b2f0@CD3DCoreGrabView@@QAEXD@Z	function
 ?FUN_0052b3f0@CD3DCoreGrabView@@QAEXD@Z	function
-?FUN_0052b470@CD3DCoreGrabView@@QAEXHMMMMH@Z	function
+?FUN_0052b470@CD3DCoreGrabView@@QAEXPAMMMMMD@Z	function
 ?FUN_0052b750@CD3DCoreGrab@@QAEXPBX@Z	function
 ?FUN_0052bb00@CD3DCoreB@@QAEXDDH@Z	function
 ?FUN_0052bb00@CD3DCoreGrab@@QAEXDDH@Z	function
@@ -1381,8 +1381,6 @@ symbol	kind
 ?FUN_006e6920@@YAXPAUUnk6f0520Entry@@PAXIPAPAX@Z	declared
 ?FUN_006e6fc0@@YAXXZ	function
 ?FUN_006e7280@@YAXPAX0@Z	declared
-?FUN_006e84e0@@YAXHMMMM_N@Z	declared
-?FUN_006e84e0@@YAXPAMMMMMH@Z	declared
 ?FUN_006e8fc0@@YAXHHHP6GHPAX@Z@Z	function
 ?FUN_006e9250@@YAHPAXPAH@Z	declared
 ?FUN_006e9280@@YAHPAX@Z	declared
@@ -2530,7 +2528,6 @@ symbol	kind
 ?NuPadInitPS@@YAXPAUNuPad@@@Z	function
 ?NuPadOpen@@YAPAUNUPAD@@HH@Z	declared
 ?NuPadOpenPS@@YAXPAUnupad_s@@@Z	declared
-?NuPadSetMotors@@YAXPAXHH@Z	declared
 ?NuPartSetSeed@@YAXH@Z	declared
 ?NuPlnDist@@YAMPAUBugPitVec4@@0@Z	declared
 ?NuPortalCamera@@3PAUnucamera_s@@A	data
@@ -3376,7 +3373,6 @@ symbol	kind
 ?Unk0051f530@@YAXH@Z	function
 ?Unk0051f900@@YAXXZ	function
 ?Unk00522550@@YAHH@Z	function
-?Unk00522610@@YAXH@Z	function
 ?Unk00522720@@YAXPAXH@Z	function
 ?Unk00524070@@YAEHPAE0000000PAI0PAH@Z	function
 ?Unk00524cf0@@YAHXZ	function

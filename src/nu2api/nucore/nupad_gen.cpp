@@ -799,7 +799,7 @@ unsigned char *NuUTF8CharFromUnicode(unsigned char *dst, unsigned short c) {
 
 // --- probably nupad proper ---------------------------------------------------
 
-void Unk00522610(int);
+extern "C" void NuPadSetMotorsPS(i32 port, i32 motor0, i32 motor1);
 
 // GLOBAL: LEGOBATMAN 0x0099f2d8
 int g_nuPadUnk099f2d8 = -1;
@@ -826,17 +826,17 @@ void NuPadUnk006d57e0(int slot, int state) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d6100
-void NuPadSetMotors(int *slot) {
+extern "C" void NuPadSetMotors(int *slot, i32 motor0, i32 motor1) {
   if (g_nuPadUnk0b038f4) {
     int pad = *slot;
     if (g_nuPads[pad].connected) {
-      Unk00522610(pad);
+      NuPadSetMotorsPS(pad, motor0, motor1);
       return;
     }
   }
   int pad = g_nuPadUnk0aecb64[*slot].value;
   if (pad != -1)
-    Unk00522610(pad);
+    NuPadSetMotorsPS(pad, motor0, motor1);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d6150

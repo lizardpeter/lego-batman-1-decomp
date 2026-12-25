@@ -143,8 +143,9 @@ void FUN_006e84c0(char flag) { g_d3dCoreGrab.FUN_0052b2f0(flag); }
 void FUN_006e84d0(char flag) { g_d3dCoreGrab.FUN_0052b3f0(flag); }
 
 // FUNCTION: LEGOBATMAN 0x006e84e0
-void FUN_006e84e0(i32 a, f32 x, f32 y, f32 z, f32 w, i32 b) {
-  g_d3dCoreGrab.FUN_0052b470(a, x, y, z, w, b);
+void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
+                  char flag) {
+  g_d3dCoreGrab.FUN_0052b470(mtx, fov, width, depth, farDepth, flag);
 }
 
 struct Unk006e8540Obj {
