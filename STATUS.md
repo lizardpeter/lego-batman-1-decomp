@@ -32,9 +32,9 @@ A link of the objects from `src/` leaves 10,916 symbols undefined ([list](analys
 
 | kind | symbols | what it takes |
 |---|---:|---|
-| data | 8,188 | define the variable, with its original value |
-| declared differently | 1,483 | one declaration, in a shared header |
-| function | 1,212 | point the caller at the function's name in `src/`, or write it |
+| data | 8,059 | define the variable, with its original value |
+| declared differently | 1,563 | one declaration, in a shared header |
+| function | 1,261 | point the caller at the function's name in `src/`, or write it |
 | import | 33 | declare it as the library does, or add the import library |
 
 The same variable or function under two declarations is two symbols here, so the number of things to fix is lower.
