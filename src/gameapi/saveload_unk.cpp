@@ -1719,7 +1719,7 @@ extern u8 g_unk0094c0bb;
 extern u8 g_unk0094c0bc;
 
 struct CD3DCore {
-  char HaveVideoChangesPending();
+  bool HaveVideoChangesPending();
   void FUN_0052a890();
   void FUN_0052a9a0();
   void FUN_0052aab0();
@@ -1728,11 +1728,9 @@ struct CD3DCore {
   void SetNextDisplayMode(unsigned int width, unsigned int height,
                           unsigned int depth);
   void BuildDeviceFromResolution(i32 reposition);
-};
-struct CD3DCoreRes : CD3DCore {
   void FUN_0052e230();
 };
-struct PC_DEVICE_BACKEND : CD3DCoreRes {
+struct PC_DEVICE_BACKEND : CD3DCore {
   bool SupportsMultisample(i32 type);
 };
 // GLOBAL: LEGOBATMAN 0x009d08d0
@@ -1769,11 +1767,11 @@ extern u8 g_unk0094c0bd;
 
 i32 MenuCanChangeMultisample(void);
 i32 MenuCanChangeShadows(void);
-struct PcCfgDefaultsView {
+struct PcSettings {
   void FUN_00524140();
 };
 // GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcCfgDefaultsView g_unk0094bc40;
+extern PcSettings g_unk0094bc40;
 // GLOBAL: LEGOBATMAN 0x0094c0c0
 extern i32 g_unk0094c0c0;
 // GLOBAL: LEGOBATMAN 0x0094c04c

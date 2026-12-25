@@ -105,6 +105,18 @@ struct NuPostFilterGen {
 #include "../../numath/numtx.h"
 #include "../../numath/numtx_api.h"
 
+class CD3DCore {
+public:
+  u8 pad_0x0[0x1];
+  i32 FUN_0052afb0();
+  void SetViewport(const struct _D3DVIEWPORT9 *vp);
+  void FUN_0052af60();
+  i32 SaveBackBufferAsBMPInMemory(i32 width, i32 height, void **bitmap);
+  void FUN_0052b1c0();
+  void FUN_0052b0e0(char flag);
+  void FUN_0052bb00(char a, char b, i32 mode);
+};
+
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006e4320
@@ -191,16 +203,16 @@ struct Unk_006e4440_s {
 // FUNCTION: LEGOBATMAN 0x006e4440
 i32 Unk_006e4440_s::Get() { return value; }
 
-struct PC_DEVICE_BACKEND { // size 0x700
-  u8 unk_00[0x638];
-  i32 multisample_index; // 0x638
-  u8 unk_63c[4];
-  i32 multisample_quality[5]; // 0x640
-  u8 unk_654[0x90];
+struct PC_DEVICE_BACKEND {
+  u8 unk_00[0x638];                  // 0x0
+  i32 multisample_index;             // 0x638
+  u8 unk_63c[4];                     // 0x63c
+  i32 multisample_quality[5];        // 0x640
+  u8 unk_654[0x90];                  // 0x654
   IDirect3DVertexDeclaration9 *decl; // 0x6e4
-
   i32 GetMultisampleQuality();
-  void Unk_006e44f0();
+  void FUN_006e44f0();
+  u32 GetMultisampleType();
 };
 
 // FUNCTION: LEGOBATMAN 0x006e4450
@@ -288,7 +300,7 @@ u8 Unk_006e44e0_s::Get() { return value; }
 extern "C" void PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl);
 
 // FUNCTION: LEGOBATMAN 0x006e44f0
-void PC_DEVICE_BACKEND::Unk_006e44f0() { PCDeviceSetVertexDeclaration(decl); }
+void PC_DEVICE_BACKEND::FUN_006e44f0() { PCDeviceSetVertexDeclaration(decl); }
 
 struct Unk_006e4500_s {
   char *name;
@@ -738,13 +750,7 @@ NuTexUnk006e6880Tex *NuTextureGetDimensions(i32 tex_id);
 
 extern i32 g_menuMultisampleMode;
 extern i32 g_menuMultisampleLevels[5];
-struct Unk6e4eb0Backend {
-  u32 GetMultisampleType();
-  u32 GetMultisampleQuality() {
-    return g_menuMultisampleLevels[g_menuMultisampleMode];
-  }
-};
-extern Unk6e4eb0Backend g_d3dCoreGrab;
+extern PC_DEVICE_BACKEND g_d3dCoreGrab;
 extern "C" void PCDeviceCreateDepthSurface(u32 width, u32 height, i32 format,
                                            i32 multisample, u32 quality,
                                            BOOL discard, void **surface,

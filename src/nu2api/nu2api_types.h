@@ -5,36 +5,35 @@
 struct numtl_s;
 struct nushadermtldesc_s;
 
-class CNuConsole {
-public:
-  u8 active;
-  u8 debug_enabled;
-  u8 pad_0x2[0xe];
-  i32 i10;
-  i32 i14;
-  i32 i18;
-  i32 font_size;
-  char font[0x80];
-  u32 colours[5];
-  i32 *pb4;
-  f32 fb8;
-  f32 fbc;
-  f32 fc0;
-  f32 fc4;
-  u8 pad_0xc8[0x438];
-  void *output;
-  u8 output_enabled;
-  u8 pad_0x505[0x3];
+struct CNuConsole {
+  u8 active;        // 0x0
+  u8 debug_enabled; // 0x1
+  u8 pad2[0x10 - 0x2];
+  i32 i10;         // 0x10
+  i32 i14;         // 0x14
+  i32 i18;         // 0x18
+  i32 font_size;   // 0x1c
+  char font[0x80]; // 0x20
+  u32 colours[5];  // 0xa0
+  i32 *pb4;        // 0xb4
+  f32 fb8;         // 0xb8
+  f32 fbc;         // 0xbc
+  f32 fc0;         // 0xc0
+  f32 fc4;         // 0xc4
+  u8 padc8[0x500 - 0xc8];
+  void *output;      // 0x500
+  u8 output_enabled; // 0x504
+  u8 pad505[0x508 - 0x505];
   void SendError(char *fmt, ...);
   void SendDebugText(char *fmt, ...);
   void ExitNow(char *fmt, ...);
   void SendWarning(char *fmt, ...);
   void SendD3DWarning(long hr, char *fmt, ...);
-  void ResetFontUnk0052e580();
-  void Unk0052e8e0();
+  void FUN_0052e580();
+  void FUN_0052e8e0();
   void Initialize();
-  void CloseOutputUnk0052e540();
-  void CloseOutputUnk0052fcf0();
+  void FUN_0052e540();
+  void FUN_0052fcf0();
 };
 
 typedef struct PC_VIEWPORT { // size 0x18
@@ -46,21 +45,48 @@ typedef struct PC_VIEWPORT { // size 0x18
   f32 max_z;                 // 0x14
 } PC_VIEWPORT;
 
-class ShaderMtlDescFilter {
-public:
-  i32 p0;
-  i32 p1;
-  i32 p2;
-  i32 p3;
-  i32 p4;
-  i32 p5;
-  i32 p6;
-  i32 p7;
+struct Unk693340Desc;
+struct Unk693340Mtl;
+struct ShaderMtlDescFilter {
+  union {
+    Unk693340Desc *desc; // 0x0
+    i32 p0;              // 0x0
+  };
+  union {
+    Unk693340Mtl *mtl; // 0x4
+    i32 p1;            // 0x4
+  };
+  i32 f8; // 0x8
+  i32 a;  // 0xc
+  union {
+    struct {
+      u8 b10; // 0x10
+      u8 b11; // 0x11
+      u8 b12; // 0x12
+      u8 b13; // 0x13
+    };
+    i32 p4; // 0x10
+  };
+  union {
+    struct {
+      u8 b14; // 0x14
+      u8 b15; // 0x15
+      u8 b16; // 0x16
+      u8 b17; // 0x17
+    };
+    i32 p5; // 0x14
+  };
+  union {
+    u8 b18; // 0x18
+    i32 p6; // 0x18
+  };
+  i32 b; // 0x1c
   ShaderMtlDescFilter(nushadermtldesc_s const *desc, numtl_s const *mtl, i32 a,
                       i32 b) {
-    Init(desc, mtl, a, b);
+    FUN_00693340(desc, mtl, a, b);
   }
-  void Init(nushadermtldesc_s const *desc, numtl_s const *mtl, i32 a, i32 b);
+  void FUN_00693340(nushadermtldesc_s const *desc, numtl_s const *mtl, i32 a,
+                    i32 b);
 };
 
 typedef struct nuvpcurrent_s { // size 0x40

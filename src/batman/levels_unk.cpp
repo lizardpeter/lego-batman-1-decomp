@@ -3740,7 +3740,7 @@ struct numtl_s;
 class DynamicMaterialManager {
 public:
   static i32 IsDynamicMaterial(numtl_s *mtl);
-  void *GetMaterial(char const *a, char const *b, int c);
+  struct numtl_s *GetMaterial(char const *a, char const *b, int c);
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad2af8
@@ -3759,7 +3759,7 @@ public:
   void ActivateLevel(WORLDINFO_s *world);
   void InitializeLevel(WORLDINFO_s *world);
   void DumpLevel(WORLDINFO_s *world);
-  void Update(f32 dt);
+  void FUN_00513690(f32 dt);
   static i32 AllowPlayerDropOut();
   static f32 FUN_00512f20();
   static i32 AreVillainLevelsAvailable();
@@ -4114,7 +4114,7 @@ void VuMtx::FUN_005133e0() { NuMtxCopyInline(m, g_unk00969630); }
 
 // FUNCTION: LEGOBATMAN 0x005133f0
 void *FUN_005133f0(const char *a, const char *b, int c) {
-  return g_dynamicMaterialManager.GetMaterial(a, b, c);
+  return (void *)g_dynamicMaterialManager.GetMaterial(a, b, c);
 }
 
 class HiresTextureManager {
@@ -4151,9 +4151,9 @@ void SecurityCamera::InitializePerm(SecurityCameraType type, variptr_u *buffer,
       NuStrCpy(transition_name, "transition_monitor2");
     p3d0 = g_unk00960684;
   }
-  mtl3f4 = g_dynamicMaterialManager.GetMaterial(
+  mtl3f4 = (void *)g_dynamicMaterialManager.GetMaterial(
       "Stuff\\interactivedisplay\\securitycamera\\icon_play", level_name, 4);
-  mtl3f0 = g_dynamicMaterialManager.GetMaterial(NULL, level_name, 3);
+  mtl3f0 = (void *)g_dynamicMaterialManager.GetMaterial(NULL, level_name, 3);
   InteractiveDisplayBase::InitializePerm("", buffer, buffer_end);
   b3f8 = 0;
   lever = NULL;
@@ -4282,7 +4282,7 @@ i32 Unk006004d0(char *class_name);
 void *Unk00600530(char *class_name, i32 index);
 
 struct SHOPMENU_s {
-  void Unk00511aa0(WORLDINFO_s *world, i32 a2, i32 a3);
+  void FUN_00511aa0(struct Unk00511aa0Arena *world, i32 a2, u32 a3);
   void SetIcon(i32 index, void *icon) { icons[index] = icon; }
   void ResetScroll() {
     f1c = 1.0f;
@@ -4651,7 +4651,7 @@ extern i32 g_unk009cf578[2];
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
 // FUNCTION: LEGOBATMAN 0x00513690
-void SecurityCamera::Update(f32 dt) {
+void SecurityCamera::FUN_00513690(f32 dt) {
   m_noFocusCameraTime = m_noFocusCameraTime + dt;
   i32 on = kind == 2 || (kind == 1 && AreVillainLevelsAvailable() != 0);
   i32 full = p3d4 && p3d8 && p3dc && p3e0;
@@ -4822,7 +4822,7 @@ void ShopComputer::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
     mtls[i] = (SCMTL_s *)g_dynamicMaterialManager.GetMaterial(mtl_name,
                                                               level_name, 3);
   }
-  mtl384 = g_dynamicMaterialManager.GetMaterial(0, 0, 4);
+  mtl384 = (void *)g_dynamicMaterialManager.GetMaterial(0, 0, 4);
   f4a8 = 0.5f;
   icons_scene = 0;
   menu = menu_data;
@@ -5118,7 +5118,7 @@ void ShopComputer::LoadSettings(char *name) {
 void ShopComputer::InitializeLevel(WORLDINFO_s *world) {
   InteractiveDisplay::InitializeLevel(world);
   if (NuStrICmp((char *)world, level_name) == 0) {
-    menu_data[0].Unk00511aa0(world, 6, 0);
+    menu_data[0].FUN_00511aa0((Unk00511aa0Arena *)world, 6, 0);
     i32 plane = NuMtlSetCurrentRenderPlane(3);
     icons_scene = NuGScnRead(
         &world->buf104, world->bufEnd108,
@@ -5142,12 +5142,17 @@ void ShopComputer::InitializeLevel(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x00514d10
 void ShopComputer::ActivateLevel(WORLDINFO_s *world) {
   if (NuStrICmp((char *)world, level_name) == 0 && i4c8++ == 0) {
-    menu_data[1].Unk00511aa0(world, Unk004e8d00(0, (char *)world), 0);
-    menu_data[2].Unk00511aa0(world, Unk004e8d00(1, (char *)world), 0);
-    menu_data[3].Unk00511aa0(world, Unk004e8d00(2, (char *)world), 0);
-    menu_data[4].Unk00511aa0(world, 0, 0);
-    menu_data[5].Unk00511aa0(world, Unk004e8d00(4, (char *)world), 0);
-    menu_data[6].Unk00511aa0(world, Unk004e8d00(5, (char *)world), 0);
+    menu_data[1].FUN_00511aa0((Unk00511aa0Arena *)world,
+                              Unk004e8d00(0, (char *)world), 0);
+    menu_data[2].FUN_00511aa0((Unk00511aa0Arena *)world,
+                              Unk004e8d00(1, (char *)world), 0);
+    menu_data[3].FUN_00511aa0((Unk00511aa0Arena *)world,
+                              Unk004e8d00(2, (char *)world), 0);
+    menu_data[4].FUN_00511aa0((Unk00511aa0Arena *)world, 0, 0);
+    menu_data[5].FUN_00511aa0((Unk00511aa0Arena *)world,
+                              Unk004e8d00(4, (char *)world), 0);
+    menu_data[6].FUN_00511aa0((Unk00511aa0Arena *)world,
+                              Unk004e8d00(5, (char *)world), 0);
     for (i32 i = 0; i < 6; i++) {
       for (i32 j = 0; j < Unk004e8d00(i, (char *)world); j++) {
         char name[32];

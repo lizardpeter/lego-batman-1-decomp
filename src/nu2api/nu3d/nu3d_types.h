@@ -56,17 +56,6 @@ typedef struct BURN_PARAMETERS { // size 0x54
   f32 source_fade_end;           // 0x50
 } BURN_PARAMETERS;
 
-struct CD3DCoreGrabView {
-  u8 pad_0x0[0x1];
-  int SaveBackBufferAsBMPInMemory(int width, int height, void **bitmap);
-  void FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
-                    char flag);
-  void FUN_0052b200();
-  void FUN_0052b2a0();
-  void FUN_0052b2f0(char flag);
-  void FUN_0052b3f0(char flag);
-};
-
 typedef struct FRAME_PAD {      // size 0xa4
   i32 device;                   // 0x00
   i32 slot;                     // 0x04
@@ -132,11 +121,11 @@ typedef struct FRAME_PAD {      // size 0xa4
 } FRAME_PAD;
 
 struct InstSurfSlots {
-  InstSurfSlot *first;
-  InstSurfSlot *items[32];
-  i32 count;
-  void ReleaseAll();
-  bool Add(InstSurfSlot *slot);
+  InstSurfSlot *first;     // 0x0
+  InstSurfSlot *items[32]; // 0x4
+  i32 count;               // 0x84
+  void Reset();
+  bool AddLight(InstSurfSlot *slot);
 };
 
 typedef struct NUANGVEC { // size 0xc
@@ -219,11 +208,9 @@ struct NuDataPortEntry {
   i32 refs; // 0x08
 };
 
-class NuDataPortManager {
-public:
+struct NuDataPortManager {
+  NuDataPortEntry ports[1]; // 0x0
   i32 registerPort(char const *name, void *data);
-
-  NuDataPortEntry ports[1];
 };
 
 struct NuDynamicLight {
@@ -237,26 +224,23 @@ struct NuInstSurfGeom {
   static i32 DestroyPS();
 };
 
-class NuShadowLightManagerUnk {
-public:
-  u8 pad_0x0[0x1];
-  void AddUnk0070a420(void *light);
-  void AddUnk0070a420(nulight_s *light);
-  void ResetUnk0070a470();
-};
-
 typedef struct PC_TEXTURE_ANIM_LIST {    // size 0xc
   void *first;                           // 0x0
   struct PC_TEXTURE_ANIM_LIST *next;     // 0x4
   struct PC_TEXTURE_ANIM_LIST *previous; // 0x8
 } PC_TEXTURE_ANIM_LIST;
 
+struct Named698350;
 struct ShaderCompilerDictionary {
-  u8 pad_0x0[0x1];
+  Named698350 *items[0x15e]; // 0x0
+  i32 count;                 // 0x578
+  u8 pad57c[0xa38 - 0x57c];
+  char *pool; // 0xa38
   void AppendConditionText(ShaderConditionNode *node, char *buffer);
   bool EvaluateCondition(ShaderConditionNode *node, i32 *result);
-  ShaderMacroDefinition *FindDefinition(const char *name);
+  struct Named698350 *Find(const char *name);
   bool IsNumericToken(const char *s);
+  void Remove(const char *name);
 };
 
 struct ShaderLexicalSlice { // size 0x8
@@ -275,10 +259,37 @@ struct ShaderLexicalSlice { // size 0x8
   bool NotEquals(const char *text);
 };
 
-struct Unk_00699f20 {
-  u8 pad_0x0[0x10];
-  void FUN_00699f20(const char *s);
-  void AppendBytes(const char *, i32);
+struct ShaderCompilerBufferAllocator {
+  char *data;     // 0x0
+  i32 len;        // 0x4
+  i32 cap;        // 0x8
+  u8 owns_memory; // 0xc
+  void append(const char *s);
+  void append(const char *, i32);
+  ShaderCompilerBufferAllocator(i32 size, bool owns);
+  ShaderCompilerBufferAllocator(VirtualStackAllocator &memory, i32 size);
+  ~ShaderCompilerBufferAllocator();
+  char *CopyTerminated();
+  void Resize(i32 size);
+  i32 Find(const char *text, i32 start);
+  bool MatchesAt(i32 start, const char *text);
+  void OverwriteText(i32 start, const char *text);
+  void WriteBytes(i32 offset, const void *source, i32 count);
+  void AppendText(const char *);
+  ShaderCompilerBufferAllocator &AppendStr(const char *str);
+  ShaderCompilerBufferAllocator &operator<<(const char *);
+  ShaderCompilerBufferAllocator &operator<<(i32);
+  void AppendInt(i32);
+  void AppendSlice(const ShaderLexicalSlice &slice);
+  ShaderCompilerBufferAllocator &operator<<(const ShaderLexicalSlice &slice);
+  void AppendChar(char value);
+  char *TerminatedText();
+  void SetLength(i32 new_length);
+  i32 GetLength() { return len; }
+  char *GetData() { return data; }
+  void Clear() { len = 0; }
+  void append(i32 v);
+  ShaderCompilerBufferAllocator &FUN_00697bb0(i32 v);
 };
 
 typedef struct vucharidx_s { // size 0x4

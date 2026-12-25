@@ -27,7 +27,7 @@
 #pragma optimize("", on)
 extern char *g_unk00a37420;
 
-extern ChainOwnerB *g_unk02a125cc;
+extern GMemPool *g_unk02a125cc;
 extern char g_unk02a125bf;
 extern i32 nuvec_zero[3];
 
@@ -62,10 +62,10 @@ static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
   i32 slot = g_unk02a125bf;
   if (g_unk0095e39c[slot] == 0) {
     g_unk0095e39c[slot] =
-        g_unk02a125cc->Alloc(0x6fac, 1,
-                             (i32) "c:\\tt\\legobatman1_clean\\batman_"
-                                   "resub2\\gameapi\\rtl\\rtleditor.cpp",
-                             0x16d);
+        g_unk02a125cc->FUN_00589260(0x6fac, 1,
+                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
+                                    0x16d);
     *(i32 *)(g_unk0095e39c[slot] + 0x4f84) = 0;
   }
   g_unk00a37420 = g_unk0095e39c[slot];
@@ -503,8 +503,8 @@ i32 NuStreamProcessManager_Initialize(u32 count) {
   g_unk00a375d0 = 1;
   g_unk00a93e08 = count;
   for (u32 i = 0; i < count; i++) {
-    g_unk00a93dfc[i] =
-        NuThreadCreate((unsigned long(__stdcall *)(void *))Unk_0058fd30, &g_unk00a93dfc[i], 1);
+    g_unk00a93dfc[i] = NuThreadCreate(
+        (unsigned long(__stdcall *)(void *))Unk_0058fd30, &g_unk00a93dfc[i], 1);
   }
   g_unk00a93e0c = g_unk02a17974(0, 0, 8, 0);
   printf("Initialized NuStreamProcessManager [%ukB]", 0x172);
@@ -1218,28 +1218,8 @@ struct FreeNode00590df0 {
 };
 extern char g_unk00868040[];
 
-struct Alloc00590df0 {
-  char pad0[4];
-  FreeNode00590df0 *tail;
-  FreeNode00590df0 *head;
-  char pad0c[0x248];
-  char flag;
-  int Bit() {
-    if (flag)
-      return 0x10;
-    return 0;
-  }
-  int Bit2() {
-    if (flag)
-      return 0x10;
-    return 0;
-  }
-  char *Alloc(i32 n);
-  i32 Free(char *ptr, i32 n);
-};
-
 // FUNCTION: LEGOBATMAN 0x00590ca0
-i32 Alloc00590df0::Free(char *ptr, i32 n) {
+i32 GMemPool::Overflow(char *ptr, i32 n) {
   FreeNode00590df0 *cur = head;
   i32 m = n - 1 > 0 ? n - 1 : 0;
   i32 b1 = Bit();
@@ -1306,7 +1286,7 @@ i32 Alloc00590df0::Free(char *ptr, i32 n) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00590df0
-char *Alloc00590df0::Alloc(i32 n) {
+char *GMemPool::FUN_00590df0(i32 n) {
   i32 m = n - 1 > 0 ? n - 1 : 0;
   i32 b1 = Bit();
   u32 size = (b1 + ((m / 32) + 1) * 16) * 2 + Bit2();
@@ -1792,16 +1772,6 @@ void UnkList00591df0::Clear() {
   tail = 0;
 }
 
-struct UnkPool00591f90 {
-  int used;
-  int peak;
-  int pad8;
-  int counts[147]; // 0x0c, one per bucket
-  void *buckets[0x238 / 4 + 1];
-  int FUN_00590ca0(void *p, int sz);
-  void Free(int n);
-};
-
 struct Unk_00591e40_s {
   i32 value; // 0x0
   i32 Get();
@@ -1898,16 +1868,16 @@ void UnkList00591df0::InsertAfter(UnkListObj *entry, UnkListObj *position) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00591f90
-void UnkPool00591f90::Free(int n) {
+void GMemPool::Reset(int n) {
   int i = 0;
   for (int k = 0; k < 139; k++) {
     while (buckets[k]) {
       void *p = buckets[k];
       buckets[k] = *(void **)p;
-      int r = FUN_00590ca0(p, (k + 1) * 0x20);
+      int r = Overflow((char *)p, (k + 1) * 0x20);
       if (r > peak)
         peak = r;
-      used--;
+      count--;
       counts[k]--;
       if (++i == n)
         break;
@@ -2234,20 +2204,10 @@ void Unk_InlineUser_unk_005912b0(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct ChainNode {
+struct Unk005912b0Link {
   char pad0[8];
-  ChainNode *next;
-  ChainNode *prev;
-};
-struct ChainOwner {
-  char pad0[0x254];
-  u8 enabled;
-  char pad255[0x484 - 0x255];
-  ChainNode *head;
-  ChainNode *cur;
-  ChainNode *sub;
-  void WalkChain();
-  void Unlink(char *arg, i32 unused);
+  Unk005912b0Link *next;
+  Unk005912b0Link *prev;
 };
 extern i32 g_unk00a93ff8;
 
@@ -2377,12 +2337,12 @@ Unk005926a0Str::Unk005926a0Str(const Unk005926a0Str &o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00592740
-void ChainOwner::WalkChain() {
+void GMemPool::WalkChain() {
   if (enabled && g_unk00a93ff8) {
-    ChainNode *node = head;
+    Unk005912b0Link *node = head_484;
     while (node) {
       cur = node;
-      ChainNode *n = node->next;
+      Unk005912b0Link *n = node->next;
       while (n) {
         sub = n;
         n = n->next;
@@ -2439,12 +2399,8 @@ struct ChainNodeW {
   u32 low : 31;
   u32 hi : 1;
   i32 val;
-  ChainNode *next;
-  ChainNode *prev;
-};
-
-struct ChainOwner2 : ChainOwner {
-  void Link(char *arg, u32 mask, i32 val, i32 set);
+  Unk005912b0Link *next;
+  Unk005912b0Link *prev;
 };
 
 struct Unk005929c0Node {
@@ -2458,10 +2414,10 @@ struct Unk005929c0Node {
 };
 
 struct Unk005929c0List {
-  char pad0[0x3c];
-  Unk005929c0Node *head;
-  Unk005929c0Node *tail;
-  int count;
+  u8 pad0[0x3c - 0x0];
+  Unk005929c0Node *head; // 0x3c
+  Unk005929c0Node *tail; // 0x40
+  int count;             // 0x44
   Unk005929c0Node *Add(void *a);
   Unk005929c0Node *AddNode(void *a);
 };
@@ -2681,10 +2637,6 @@ struct Unk00592d30Key {
   const char *name;
 };
 struct Unk00592d30Obj;
-struct Unk00592d30Lookup {
-  Unk00592d30Node *Find(void *a);
-  Unk005929c0Node *Add(void *a);
-};
 struct Unk00592d30Obj {
   virtual void v0();
   virtual void v1();
@@ -2706,7 +2658,7 @@ Unk00592d30Node *Unk00592d30Obj::Get(Unk00592d30Key *k, Unk005929c0List *list) {
   Unk00592d30Node *n;
   void *r = Lookup(k, 0);
   if (r) {
-    n = ((Unk00592d30Lookup *)list)->Find(r);
+    n = (Unk00592d30Node *)((Unk005929c0List *)list)->AddNode(r);
     if (n) {
       goto done;
     }
@@ -2791,7 +2743,7 @@ void Unk00592f50Obj::Set(const char *s) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00592fb0
-void ChainOwner2::Link(char *arg, u32 mask, i32 val, i32 set) {
+void GMemPool::Link(char *arg, u32 mask, i32 val, i32 set) {
   if (enabled) {
     ChainNodeW *node = (ChainNodeW *)(arg - 0x20);
     node->low = mask;
@@ -2801,21 +2753,21 @@ void ChainOwner2::Link(char *arg, u32 mask, i32 val, i32 set) {
     } else {
       node->hi = 0;
     }
-    node->next = head;
+    node->next = head_484;
     node->prev = 0;
-    if (head) {
-      head->prev = (ChainNode *)node;
+    if (head_484) {
+      head_484->prev = (Unk005912b0Link *)node;
     }
-    head = (ChainNode *)node;
+    head_484 = (Unk005912b0Link *)node;
     WalkChain();
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00593020
-void ChainOwner::Unlink(char *arg, i32 unused) {
+void GMemPool::Unlink(char *arg, i32 unused) {
   if (enabled) {
-    ChainNode *next = *(ChainNode **)(arg - 0x18);
-    ChainNode *node = (ChainNode *)(arg - 0x20);
+    Unk005912b0Link *next = *(Unk005912b0Link **)(arg - 0x18);
+    Unk005912b0Link *node = (Unk005912b0Link *)(arg - 0x20);
     if (next) {
       next->prev = node->prev;
     }
@@ -2824,7 +2776,7 @@ void ChainOwner::Unlink(char *arg, i32 unused) {
       cur = node;
       WalkChain();
     } else {
-      head = node->next;
+      head_484 = node->next;
       cur = node;
       WalkChain();
     }

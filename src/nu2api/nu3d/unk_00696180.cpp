@@ -1247,16 +1247,16 @@ struct ShaderCompilerState {
 
 // FUNCTION: LEGOBATMAN 0x00697b00
 void ShaderCompilerBufferAllocator::AppendChar(char value) {
-  if (length + 1 > capacity) {
-    Resize((3 * (length + 1)) / 2);
+  if (len + 1 > cap) {
+    Resize((3 * (len + 1)) / 2);
   }
-  data[length] = value;
-  ++length;
+  data[len] = value;
+  ++len;
 }
 
 // FUNCTION: LEGOBATMAN 0x00697b40
 char *ShaderCompilerBufferAllocator::TerminatedText() {
-  if (length > 0 && data[length - 1] != 0) {
+  if (len > 0 && data[len - 1] != 0) {
     AppendChar(0);
   }
   return data;
@@ -1265,18 +1265,14 @@ char *ShaderCompilerBufferAllocator::TerminatedText() {
 // FUNCTION: LEGOBATMAN 0x00697b90
 ShaderCompilerBufferAllocator &
 ShaderCompilerBufferAllocator::AppendStr(const char *str) {
-  Append(str);
+  append(str);
   return *this;
 }
 
-struct Unk_00699f50 {
-  void FUN_00699f50(i32 v);
-  Unk_00699f50 &FUN_00697bb0(i32 v);
-};
-
 // FUNCTION: LEGOBATMAN 0x00697bb0
-Unk_00699f50 &Unk_00699f50::FUN_00697bb0(i32 v) {
-  FUN_00699f50(v);
+ShaderCompilerBufferAllocator &
+ShaderCompilerBufferAllocator::FUN_00697bb0(i32 v) {
+  append(v);
   return *this;
 }
 
@@ -1447,22 +1443,22 @@ struct Unk00697fb0Entry {
 struct Unk00697fb0List {
   Unk00697fb0Entry *items[0x15e];
   i32 count;
-  void FUN_00697fb0(Unk_00699f20 *out);
+  void FUN_00697fb0(ShaderCompilerBufferAllocator *out);
 };
 
 // FUNCTION: LEGOBATMAN 0x00697fb0
-void Unk00697fb0List::FUN_00697fb0(Unk_00699f20 *out) {
+void Unk00697fb0List::FUN_00697fb0(ShaderCompilerBufferAllocator *out) {
   Unk00697fb0Entry **cursor = items;
   Unk00697fb0Entry **end = items + count;
   for (; cursor != end; ++cursor) {
     Unk00697fb0Entry *definition = *cursor;
     if (definition->enabled != 0) {
       const char *value = definition->value != NULL ? definition->value : "";
-      out->FUN_00699f20("#define ");
-      out->FUN_00699f20(definition->name);
-      out->FUN_00699f20(" ");
-      out->FUN_00699f20(value);
-      out->FUN_00699f20("\r\n");
+      out->append("#define ");
+      out->append(definition->name);
+      out->append(" ");
+      out->append(value);
+      out->append("\r\n");
     }
   }
 }
@@ -1548,32 +1544,25 @@ struct Named698350 {
   char *name;
 };
 
-struct Table698350 {
-  Named698350 *items[0x15e];
-  i32 count;
-  Named698350 *Find(const char *name);
-  void Remove(const char *name);
-};
-
 // FUNCTION: LEGOBATMAN 0x006981a0
 const char *PreInterpretor::getDefineMarker(const Variable &v) {
-  a7c.length = 0;
+  a7c.len = 0;
   switch (v.type) {
   case 0x1004:
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20("USE_");
+    ((ShaderCompilerBufferAllocator *)&a7c)->append("USE_");
     a7c.AppendStr(v.name);
     break;
   case 0x2002:
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20("USE_");
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20(v.name);
+    ((ShaderCompilerBufferAllocator *)&a7c)->append("USE_");
+    ((ShaderCompilerBufferAllocator *)&a7c)->append(v.name);
     break;
   case 0x2010:
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20("USE_attribute_");
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20(v.name);
+    ((ShaderCompilerBufferAllocator *)&a7c)->append("USE_attribute_");
+    ((ShaderCompilerBufferAllocator *)&a7c)->append(v.name);
     break;
   case 0x3008:
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20("USE_");
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20(v.name);
+    ((ShaderCompilerBufferAllocator *)&a7c)->append("USE_");
+    ((ShaderCompilerBufferAllocator *)&a7c)->append(v.name);
     break;
   case 0x1020:
   case 0x2020:
@@ -1581,15 +1570,15 @@ const char *PreInterpretor::getDefineMarker(const Variable &v) {
   case 0x5020:
   case 0x6020:
   case 0x7020:
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20("USE_uniform_");
-    ((Unk_00699f20 *)&a7c)->FUN_00699f20(v.name);
+    ((ShaderCompilerBufferAllocator *)&a7c)->append("USE_uniform_");
+    ((ShaderCompilerBufferAllocator *)&a7c)->append(v.name);
     break;
   }
   return a7c.TerminatedText();
 }
 
 // FUNCTION: LEGOBATMAN 0x006982e0
-void Table698350::Remove(const char *name) {
+void ShaderCompilerDictionary::Remove(const char *name) {
   i32 i;
   for (i = 0; i < count; ++i) {
     if (strcmp(items[i]->name, name) == 0) {
@@ -1603,7 +1592,7 @@ void Table698350::Remove(const char *name) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00698350
-Named698350 *Table698350::Find(const char *name) {
+Named698350 *ShaderCompilerDictionary::Find(const char *name) {
   for (i32 i = 0; i < count; i++) {
     if (strcmp(items[i]->name, name) == 0) {
       return items[i];

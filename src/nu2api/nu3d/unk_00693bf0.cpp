@@ -246,18 +246,18 @@ struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
 struct nushadermtldesc_s;
 struct numtl_s;
 // Defined in nuvec4_unk.cpp.
-struct Unk693340Filter {
+struct ShaderMtlDescFilter {
   u32 unk_00[8];
-  void Init(nushadermtldesc_s const *desc, numtl_s const *mtl, i32 flags,
-            i32 variant);
+  void FUN_00693340(nushadermtldesc_s const *desc, numtl_s const *mtl,
+                    i32 flags, i32 variant);
 };
 
 // FUNCTION: LEGOBATMAN 0x00694070
 void FUN_00694070(u32 *key, nushadermtldesc_s const *desc,
                   numtl_s const *material, i32 flags, i32 variant,
                   i32 pixel_stage) {
-  Unk693340Filter filter;
-  filter.Init(desc, material, flags, variant);
+  ShaderMtlDescFilter filter;
+  filter.FUN_00693340(desc, material, flags, variant);
   FUN_00693c70(key, (PC_SHADER_MATERIAL_FILTER *)&filter, pixel_stage);
 }
 

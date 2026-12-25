@@ -2428,14 +2428,16 @@ i32 NuDisplayListAddRenderScene(void) {
 
 // A filter's destructor: the four data ports of NuMotionFilterGen's layout,
 // then the base vtable.
-struct Obj734e20 {
-  void *vtbl;
-  i32 pad4;
-  NuDataPort<NuFramebuffer *> out_framebuffer;
-  NuDataPort<NuProxyAttachment *> color_buffer;
-  NuDataPort<NuProxyAttachment *> velocity_buffer;
-  NuDataPort<NuProxyAttachment *> depth_buffer;
+struct Unk7386c0 {
+  void *vtbl; // 0x0
+  u8 pad4[0x8 - 0x4];
+  NuDataPort<NuFramebuffer *> out_framebuffer;     // 0x8
+  NuDataPort<NuProxyAttachment *> color_buffer;    // 0x10
+  NuDataPort<NuProxyAttachment *> velocity_buffer; // 0x18
+  NuDataPort<NuProxyAttachment *> depth_buffer;    // 0x20
   void Release();
+  Unk7386c0 *FUN_007386c0(unsigned int flags);
+  Unk7386c0 *FUN_00738b70(unsigned int flags);
 };
 
 extern void *DAT_0089766c;
@@ -2487,15 +2489,11 @@ struct Unk734c60Entry {
   i32 a, b, count;
 };
 
-struct Unk734c60Table {
-  i32 FUN_007022b0(const char *name, i32 value);
-};
-
 struct Unk734c60Holder {
   i32 idx;
   Unk734c60Entry *entries;
-  void Set(const char *name, i32 value, Unk734c60Table *table);
-  void Set2(const char *name, i32 value, Unk734c60Table *table);
+  void Set(const char *name, void *value, NuDataPortManager *table);
+  void Set2(const char *name, void *value, NuDataPortManager *table);
   void Release();
   void Release2();
 };
@@ -3598,14 +3596,15 @@ void Unk734c60Holder::Release() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00734c60
-void Unk734c60Holder::Set(const char *name, i32 value, Unk734c60Table *table) {
+void Unk734c60Holder::Set(const char *name, void *value,
+                          NuDataPortManager *table) {
   if (idx >= 0) {
     Unk734c60Entry *e = &entries[idx];
     e->count--;
     e = entries + idx;
   }
   entries = (Unk734c60Entry *)table;
-  idx = table->FUN_007022b0(name, value);
+  idx = table->registerPort(name, value);
 }
 
 // FUNCTION: LEGOBATMAN 0x00734ca0
@@ -3618,14 +3617,15 @@ void Unk734c60Holder::Release2() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00734cc0
-void Unk734c60Holder::Set2(const char *name, i32 value, Unk734c60Table *table) {
+void Unk734c60Holder::Set2(const char *name, void *value,
+                           NuDataPortManager *table) {
   if (idx >= 0) {
     Unk734c60Entry *e = &entries[idx];
     e->count--;
     e = entries + idx;
   }
   entries = (Unk734c60Entry *)table;
-  idx = table->FUN_007022b0(name, value);
+  idx = table->registerPort(name, value);
 }
 // FUNCTION: LEGOBATMAN 0x00734d00
 void *Pool00734d00::Alloc() {
@@ -3657,7 +3657,7 @@ NuMotionFilterGen::NuMotionFilterGen()
     : enabled(false), fb0(0.0f), fb4(0.0f), fb8(1.0f) {}
 
 // FUNCTION: LEGOBATMAN 0x00734e20
-void Obj734e20::Release() {
+void Unk7386c0::Release() {
   depth_buffer.~NuDataPort();
   velocity_buffer.~NuDataPort();
   color_buffer.~NuDataPort();
@@ -3719,7 +3719,7 @@ struct OccluderSet { // size 0xa0
   static struct numtl_s *ms_pZOnlyMtl3D;
   static struct numtl_s *ms_pZOnlyMtl2D;
   static struct numtl_s *ms_pAlphaMtl2D;
-  void Init(u32, VARIPTR *, VARIPTR);
+  void FUN_0072a940(u32, VARIPTR *, VARIPTR);
   struct PC_OCCLUDER_RECORD *occluders; // 0x00
   u32 *indices;                         // 0x04
   u32 capacity;                         // 0x08
@@ -3780,8 +3780,8 @@ struct OcclusionManager { // size 0x170
 // FUNCTION: LEGOBATMAN 0x00734fb0
 void OcclusionManager::Init(u32 capacity, VARIPTR *buffer, VARIPTR buffer_end) {
   if (capacity != 0) {
-    sets[0].Init(capacity, buffer, buffer_end);
-    sets[1].Init(capacity, buffer, buffer_end);
+    sets[0].FUN_0072a940(capacity, buffer, buffer_end);
+    sets[1].FUN_0072a940(capacity, buffer, buffer_end);
     occluder_dot_threshold = 0.3f;
     building_set = &sets[0];
     current_set = &sets[1];
@@ -3854,9 +3854,21 @@ extern "C" i32 NuOcclusionManagerIsOccludedOBB(const NUVEC *minimum,
   return g_OcclusionManager.IsOccludedOBB(minimum, maximum, matrix) ? 1 : 0;
 }
 
-struct FrustumSub00736e20 {
-  u32 pad[0x2d0 / 4];
-  void FUN_0072b080(void *mem, VARIPTR end);
+struct Unk72b080 {
+  NUMTX view;       // 0x0
+  NUMTX projection; // 0x40
+  NUMTX viewproj;   // 0x80
+  u8 padc0[0xe0 - 0xc0];
+  NUVEC4 corners[10]; // 0xe0
+  NUVEC4 planes[12];  // 0x180
+  i32 plane_count;    // 0x240
+  u8 pad244[0x250 - 0x244];
+  NUVEC4 far_plane; // 0x250
+  NUVEC4 center;    // 0x260
+  NUVEC4 endpoint;  // 0x270
+  f32 radius;       // 0x280
+  u8 pad284[0x2d0 - 0x284];
+  void FUN_0072b080(u32 *mem, VARIPTR end);
 };
 // Light-like object: mode 0/1 use the sub-object array at +0x180, mode 2 the
 // matrices and planes that overlap it.
@@ -3880,7 +3892,7 @@ struct Frustum00736e20 {
   NUMTX m120;
   u32 pad160[8];
   union {
-    FrustumSub00736e20 subs[6];
+    Unk72b080 subs[6];
     struct {
       NUMTX m180;
       NUMTX m1c0;
@@ -3911,22 +3923,6 @@ extern i32 g_unk00adf71c;
 void FUN_006889b0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar);
 
 // One cascade of the light below, saga NURNDRLIGHTRECORD.
-struct Unk72b080 {
-  NUMTX view;       // 0x000
-  NUMTX projection; // 0x040
-  NUMTX viewproj;   // 0x080
-  u32 padc0[8];
-  NUVEC4 corners[10]; // 0x0e0
-  NUVEC4 planes[12];  // 0x180
-  i32 plane_count;    // 0x240
-  u32 pad244[3];
-  NUVEC4 far_plane; // 0x250
-  NUVEC4 center;    // 0x260
-  NUVEC4 endpoint;  // 0x270
-  f32 radius;       // 0x280
-  u32 pad284[0x4c / 4];
-  void Init(u32 *mem, u32 end);
-};
 
 // Same object as Frustum00736e20, seen as saga PC_SPECIAL_SHADOW_LIGHT.
 struct Unk736ba0 {
@@ -3964,11 +3960,12 @@ void Unk736ba0::FUN_00736ba0(void *camera_ptr, f32 *splits, i32 count) {
   *(u32 *)g_unk029f3d18 = (*(u32 *)g_unk029f3d18 + 15) & ~15u;
   f32 near_clip = camera->near_clip;
   u32 *mem = (u32 *)g_unk029f3d18;
-  u32 end = g_unk029ee87c;
+  VARIPTR end;
+  end.addr = g_unk029ee87c;
   f32 far_clip = camera->far_clip;
   for (i32 j = 0; j < cascades; ++j) {
     Unk72b080 &set = sets[j];
-    set.Init(mem, end);
+    set.FUN_0072b080(mem, end);
     camera->near_clip = splits[j];
     camera->far_clip = splits[j + 1];
     PostShadowComputeFrustumCube(camera, set.corners, &set.far_plane);
@@ -4017,7 +4014,7 @@ void Frustum00736e20::FUN_00736e20() {
   ((VARIPTR *)g_unk029f3d18)->addr =
       (((VARIPTR *)g_unk029f3d18)->addr + 15) & ~15;
   VARIPTR end = *(VARIPTR *)&g_unk029ee87c;
-  subs[0].FUN_0072b080(g_unk029f3d18, end);
+  subs[0].FUN_0072b080((u32 *)g_unk029f3d18, end);
   NuMtxMulH(&t, &m0e0, &m120);
   NuMtxTranspose(&t, &t);
   count = 6;
@@ -4093,9 +4090,9 @@ void Frustum00736e20::FUN_00737020() {
       VARIPTR g2 = *(VARIPTR *)&g_unk029ee87c;
       i32 i = 0;
       if (i1260 != 0) {
-        FrustumSub00736e20 *s = &subs[0];
+        Unk72b080 *s = &subs[0];
         do {
-          s->FUN_0072b080(g, g2);
+          s->FUN_0072b080((u32 *)g, g2);
           i++;
           s++;
         } while (i != i1260);
@@ -4122,9 +4119,9 @@ void Frustum00736e20::FUN_00737020() {
     VARIPTR g2 = *(VARIPTR *)&g_unk029ee87c;
     i32 i = 0;
     if (i1260 != 0) {
-      FrustumSub00736e20 *s = &subs[0];
+      Unk72b080 *s = &subs[0];
       do {
-        s->FUN_0072b080(g, g2);
+        s->FUN_0072b080((u32 *)g, g2);
         i++;
         s++;
       } while (i != i1260);
@@ -4731,11 +4728,6 @@ extern "C" void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, ANI3_HEADER *animation,
                        time, override_count, overrides, matrices, NULL, NULL);
 }
 
-struct Unk7386c0 {
-  void FUN_00734e20();
-  Unk7386c0 *FUN_007386c0(unsigned int flags);
-};
-
 extern void FUN_0073d2ca(void *p);
 
 extern void NuRndrEndScene(void);
@@ -5156,7 +5148,7 @@ void *FUN_007386b0(void *unused, Pool00734d00 *pool) { return pool->Alloc(); }
 
 // FUNCTION: LEGOBATMAN 0x007386c0
 Unk7386c0 *Unk7386c0::FUN_007386c0(unsigned int flags) {
-  FUN_00734e20();
+  Release();
   if (flags & 1) {
     FUN_0073d2ca(this);
   }
@@ -5422,14 +5414,9 @@ void FUN_007386e0(u32 flags, u32 *time, i32 arg2) {
   g_unk029f3e00 = 0;
 }
 
-struct Unk738b70 {
-  void FUN_00734e20();
-  Unk738b70 *FUN_00738b70(unsigned int flags);
-};
-
 // FUNCTION: LEGOBATMAN 0x00738b70
-Unk738b70 *Unk738b70::FUN_00738b70(unsigned int flags) {
-  FUN_00734e20();
+Unk7386c0 *Unk7386c0::FUN_00738b70(unsigned int flags) {
+  Release();
   if (flags & 1) {
     FUN_0073d2ca(this);
   }
@@ -5440,18 +5427,17 @@ extern f32 g_unk008570a4;
 extern Pool00734d00 g_pool029f5580;
 
 struct Unk738fb0 {
-  char pad0[0xc0];
-  f32 f0c0;
-  f32 f0c4;
-  char pad1[8];
-  f32 f0d0;
-  char pad2[0x240 - 0xd4];
-  i32 f240;
-  char pad3[0x284 - 0x244];
-  i32 e[2];
-  char padx[4];
-  char pad4[0x2cc - 0x290];
-  i32 f2cc;
+  u8 pad0[0xc0 - 0x0];
+  f32 f0c0; // 0xc0
+  f32 f0c4; // 0xc4
+  u8 padc8[0xd0 - 0xc8];
+  f32 f0d0; // 0xd0
+  u8 padd4[0x240 - 0xd4];
+  i32 f240; // 0x240
+  u8 pad244[0x284 - 0x244];
+  i32 e[2]; // 0x284
+  u8 pad28c[0x2cc - 0x28c];
+  i32 f2cc; // 0x2cc
   Unk738fb0 *FUN_00738fb0();
 };
 
@@ -5989,8 +5975,7 @@ int ClipLight738e60::FUN_00735180(ClipV4 *a, ClipV4 *b) {
               &light->items[best].proj);
     *g_unk029f3d18 = (u32 *)(((u32)*g_unk029f3d18 + 15) & ~15);
     VARIPTR end = *(VARIPTR *)&g_unk029ee87c;
-    ((FrustumSub00736e20 *)&light->items[best])
-        ->FUN_0072b080(g_unk029f3d18, end);
+    ((Unk72b080 *)&light->items[best])->FUN_0072b080((u32 *)g_unk029f3d18, end);
     light->items[best].fc0 = g_unk009a2338;
     light->items[best].fc4 = g_unk009a233c;
   } else {
@@ -6152,7 +6137,7 @@ int ClipLight738e60::FUN_00736250(ClipV4 *a, ClipV4 *b) {
     NuMtxMulH((numtx_s *)(it + 0x80), (numtx_s *)it, (numtx_s *)(it + 0x40));
     *g_unk029f3d18 = (u32 *)(((u32)*g_unk029f3d18 + 15) & ~15);
     VARIPTR end = *(VARIPTR *)&g_unk029ee87c;
-    ((FrustumSub00736e20 *)it)->FUN_0072b080(g_unk029f3d18, end);
+    ((Unk72b080 *)it)->FUN_0072b080((u32 *)g_unk029f3d18, end);
     *(f32 *)(it + 0xc0) = g_unk009a2338;
     *(f32 *)(it + 0xc4) = g_unk009a233c;
   } else if (refit) {
@@ -6684,11 +6669,24 @@ struct Set00739780 {
   i32 count;
   i32 *sets;
 };
-struct Pass00739780 {
-  char pad00[0x20];
-  void *depth[2];
-  void *color[2];
+struct Unk0073a920Item;
+struct NuDeferredFilterGen {
+  u8 pad0[0xc - 0x0];
+  int f0c; // 0xc
+  int f10; // 0x10
+  int f14; // 0x14
+  u8 pad18[0x20 - 0x18];
+  void *depth[2]; // 0x20
+  void *color[2]; // 0x28
+  u8 pad30[0x48 - 0x30];
+  Unk0073a920Item *f48;   // 0x48
+  Unk0073a920Item **list; // 0x4c
+  int count;              // 0x50
   void FUN_00739780(Set00739780 *set);
+  void FUN_0073b9c0();
+  void FUN_007082f0(struct DeferredLight7082f0 *item, bool first,
+                    struct nueffecttex_s *a, struct nueffecttex_s *b);
+  int FUN_0073a920(int a, int b);
 };
 // GLOBAL: LEGOBATMAN 0x00b109d0
 extern M16_00739780 g_unkb109d0;
@@ -6704,7 +6702,7 @@ void FUN_006ea560(char flag);
 void NuMovieGrabClear(u32 flags, u32 color, f32 z);
 
 // FUNCTION: LEGOBATMAN 0x00739780
-void Pass00739780::FUN_00739780(Set00739780 *set) {
+void NuDeferredFilterGen::FUN_00739780(Set00739780 *set) {
   M16_00739780 saved_a = g_unkb109d0;
   M16_00739780 saved_b = g_unk029965b0;
   Set00739780 *set_local = set;
@@ -7529,15 +7527,12 @@ struct Unk0073a5b0 {
   char sub[6][0x2d0];
   Unk0073a5b0 *Init();
 };
-struct Unk00738fb0 {
-  void Init();
-};
 
 // FUNCTION: LEGOBATMAN 0x0073a5b0
 Unk0073a5b0 *Unk0073a5b0::Init() {
   char *p = sub[0];
   for (int i = 5; i >= 0; i--) {
-    ((Unk00738fb0 *)p)->Init();
+    ((Unk738fb0 *)p)->FUN_00738fb0();
     p += 0x2d0;
   }
   return this;
@@ -7723,23 +7718,9 @@ struct Unk0073a920Item {
   char flag5;
 };
 extern int g_unk00b09808[32];
-struct Unk0073a920 {
-  char pad0[0xc];
-  int f0c;
-  int f10;
-  int f14;
-  char pad18[0x30];
-  Unk0073a920Item *f48;
-  Unk0073a920Item **list;
-  int count;
-  void FUN_00739780(Unk0073a920Item *item);
-  void FUN_0073b9c0();
-  void FUN_007082f0(Unk0073a920Item *item, bool first, int a, int b);
-  int Run(int a, int b);
-};
 
 // FUNCTION: LEGOBATMAN 0x0073a920
-int Unk0073a920::Run(int a, int b) {
+int NuDeferredFilterGen::FUN_0073a920(int a, int b) {
   int i;
   int n;
   int total;
@@ -7761,14 +7742,16 @@ int Unk0073a920::Run(int a, int b) {
   f14 = (total % 2) ? f0c : f10;
   n = 0;
   if (first) {
-    FUN_00739780(first);
-    FUN_007082f0(f48, 1, a, b);
+    FUN_00739780((Set00739780 *)first);
+    FUN_007082f0((DeferredLight7082f0 *)f48, 1, (nueffecttex_s *)a,
+                 (nueffecttex_s *)b);
     n = 1;
   }
   for (i = 0; i != count; i++) {
     if (list[i]->flag5) {
-      FUN_00739780(list[i]);
-      FUN_007082f0(list[i], n == 0, a, b);
+      FUN_00739780((Set00739780 *)list[i]);
+      FUN_007082f0((DeferredLight7082f0 *)list[i], n == 0, (nueffecttex_s *)a,
+                   (nueffecttex_s *)b);
       n++;
     }
   }
@@ -8583,7 +8566,7 @@ void Unk73b470Shadows::FUN_0073b470(Unk73b470Scene *scene) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0073b9c0
-void Unk0073a920::FUN_0073b9c0() {
+void NuDeferredFilterGen::FUN_0073b9c0() {
   PCEffectTexView *tex = g_unk009d0fbc;
   i32 mode = g_unk029dcc24;
   UnkRenderTexFilter *b = g_unk009d0fc4;
@@ -8591,7 +8574,7 @@ void Unk0073a920::FUN_0073b9c0() {
   UnkRenderTexFilter *c = g_unk009d0ff8 != 0 ? g_unk009d0ff8 : g_unk009d0fc8;
   i32 width;
   NuMovieGrabClear(0x800, 0, 1.0f);
-  char ok = (char)Run((i32)a, (i32)c);
+  char ok = (char)FUN_0073a920((i32)a, (i32)c);
   FUN_006f49e0(mode);
   if (mode == 3) {
     Nu3dSetShaders(g_unk029f3e2c);

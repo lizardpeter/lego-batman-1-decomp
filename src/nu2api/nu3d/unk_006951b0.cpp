@@ -215,13 +215,13 @@ void FUN_00693b10(u32 *out, u32 a, u32 b);
 // from saga-pc nu3d/nushaderobject_access.h (AllocateSlot, a header template
 // member): the caller sees that `out_index` does not escape. Matched copy in
 // numath/nuvec4_unk.cpp.
-struct Unk00692f20Mgr {
+struct ShaderSlotsRetr {
   char pad0[4];
   NuShaderObject slots[1000];
   int cur; // 0x163784
-  Obj00694660 *Alloc(int *out_index);
+  Obj00694660 *FUN_00692f20(int *out_index);
 };
-inline Obj00694660 *Unk00692f20Mgr::Alloc(int *out_index) {
+inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].refs <= 0) {
@@ -267,7 +267,7 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
     index = shader->GetMarker();
     shader->ShaderUnInit();
   } else {
-    shader = (NuShaderObject *)((Unk00692f20Mgr *)this)->Alloc(&index);
+    shader = (NuShaderObject *)((ShaderSlotsRetr *)this)->FUN_00692f20(&index);
   }
   PCShaderObjectInitHLSLPc((struct nushaderobject_s *)shader, &key, index,
                            vertex_text, vertex_length, pixel_text, pixel_length,

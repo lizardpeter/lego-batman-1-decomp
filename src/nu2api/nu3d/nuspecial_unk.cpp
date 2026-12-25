@@ -868,7 +868,7 @@ struct nulight_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x029e6380
-extern NuShadowLightManagerUnk nuspecial_shadow_manager;
+extern InstSurfSlots nuspecial_shadow_manager;
 
 // GLOBAL: LEGOBATMAN 0x029e6514
 extern int nuspecial_nshadowlights;
@@ -889,7 +889,7 @@ void NuSpecialAddShadowLight(nulight_s *light) {
     light->shadow_active = 1;
     nuspecial_shadowlights[nuspecial_nshadowlights++] = light;
     nuspecial_shadowLightHaveClipOverrides = 0;
-    nuspecial_shadow_manager.AddUnk0070a420(light);
+    nuspecial_shadow_manager.AddLight((InstSurfSlot *)light);
   }
 }
 

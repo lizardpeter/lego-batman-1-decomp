@@ -336,7 +336,7 @@ InstSurfEntry44 *FUN_0070a3e0(void *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070a420
-bool InstSurfSlots::Add(InstSurfSlot *slot) {
+bool InstSurfSlots::AddLight(InstSurfSlot *slot) {
   if (slot != NULL && slot->owner == 0 && slot->b4 != 0) {
     bool ok = true;
     if (slot->x0 == NULL) {
@@ -351,7 +351,7 @@ bool InstSurfSlots::Add(InstSurfSlot *slot) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070a470
-void InstSurfSlots::ReleaseAll() {
+void InstSurfSlots::Reset() {
   i32 i;
   if (first != NULL) {
     first->owner = NULL;

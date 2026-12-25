@@ -20,6 +20,18 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "pc/d3dCore_api.h"
 
+class CD3DCore {
+public:
+  u8 pad_0x0[0x1];
+  i32 FUN_0052afb0();
+  void SetViewport(const struct _D3DVIEWPORT9 *vp);
+  void FUN_0052af60();
+  i32 SaveBackBufferAsBMPInMemory(i32 width, i32 height, void **bitmap);
+  void FUN_0052b1c0();
+  void FUN_0052b0e0(char flag);
+  void FUN_0052bb00(char a, char b, i32 mode);
+};
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0052e510
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -44,7 +56,7 @@ struct Unk_0052e530_s {
 Unk_0052e530_s *Unk_0052e530_s::Get() { return this; }
 
 // FUNCTION: LEGOBATMAN 0x0052e540
-void CNuConsole::CloseOutputUnk0052e540() {
+void CNuConsole::FUN_0052e540() {
   if (active) {
     active = 0;
     if (output_enabled) {
@@ -243,7 +255,7 @@ void CNuConsole::SendD3DWarning(long hr, char *fmt, ...) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0052e580
-void CNuConsole::ResetFontUnk0052e580() {
+void CNuConsole::FUN_0052e580() {
   i14 = -1;
   i10 = -1;
   i18 = -1;
@@ -282,7 +294,7 @@ static void DebugPoint(PC_NATIVE_DEBUG_VERTEX *vertex, f32 x, f32 y) {
   DebugPoint(&(vertex)[5], left, bottom)
 
 // FUNCTION: LEGOBATMAN 0x0052e8e0
-void CNuConsole::Unk0052e8e0() {
+void CNuConsole::FUN_0052e8e0() {
   PC_NATIVE_DEBUG_STATE *self = (PC_NATIVE_DEBUG_STATE *)this;
   PC_NATIVE_DEBUG_VERTEX *vertex = self->vertices;
   DEBUG_RECT(&vertex[0], self->left + 1, self->top + 1, self->right,
@@ -343,7 +355,7 @@ PC_NATIVE_DEBUG_STATE::PC_NATIVE_DEBUG_STATE() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0052fcf0
-void CNuConsole::CloseOutputUnk0052fcf0() {
+void CNuConsole::FUN_0052fcf0() {
   if (active) {
     active = 0;
     if (output_enabled) {
@@ -360,9 +372,9 @@ void CNuConsole::Initialize() {
   fbc = 100.0f;
   fc0 = 600.0f;
   fc4 = 500.0f;
-  ResetFontUnk0052e580();
+  FUN_0052e580();
   pb4 = &i10;
-  Unk0052e8e0();
+  FUN_0052e8e0();
   if (output_enabled) {
     sprintf(path, "Log.txt");
     output = (void *)NuFileOpen(path, 1);
@@ -486,7 +498,7 @@ void Unk_0052fed0(void) {}
 // FUNCTION: LEGOBATMAN 0x0052fee0
 i32 FUN_0052fee0() { return g_unk009d08d8 == 0; }
 
-extern CD3DCoreGrab g_d3dCoreGrab;
+extern CD3DCore g_d3dCoreGrab;
 extern PC_DEVICE_STATE_CACHE g_unk009d6978_cache;
 
 // FUNCTION: LEGOBATMAN 0x0052fef0
@@ -1212,7 +1224,7 @@ extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
 // FUNCTION: LEGOBATMAN 0x00531110
 extern "C" void NuVpSubmit(const void *viewport) {
   if (viewport != NULL) {
-    g_d3dCoreGrab.FUN_0052b750(viewport);
+    g_d3dCoreGrab.SetViewport((const _D3DVIEWPORT9 *)viewport);
   }
 }
 

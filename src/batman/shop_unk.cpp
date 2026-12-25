@@ -3693,7 +3693,7 @@ i32 FUN_004ef8e0(i32 x) {
 }
 
 struct InteractiveDisplayManager {
-  static void *IsDisplayOfClassRegistered(char const *name);
+  static class InteractiveDisplay *IsDisplayOfClassRegistered(char const *name);
 };
 extern i32 g_unk009ccd14;
 extern i32 g_unk009ccce8;
@@ -3711,8 +3711,8 @@ void FUN_004efba0(char *w) {
   if (p == 0) {
     return;
   }
-  if (InteractiveDisplayManager::IsDisplayOfClassRegistered("ShopComputer") !=
-      0) {
+  if ((void *)InteractiveDisplayManager::IsDisplayOfClassRegistered(
+          "ShopComputer") != 0) {
     return;
   }
   if (g_unk009ccd14 != 0) {

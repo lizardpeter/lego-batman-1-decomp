@@ -218,12 +218,12 @@ static inline bool IsDigitChar(char c) {
 bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
                                        i32 *cursor, ShaderLexicalSlice *slice) {
   const char *p = input->data + *cursor;
-  while (*cursor < input->length &&
+  while (*cursor < input->len &&
          ShaderLexicalClasses[(u8)*p] == SHADER_CHAR_BLANK) {
     ++*cursor;
     ++p;
   }
-  if (*cursor >= input->length) {
+  if (*cursor >= input->len) {
     return false;
   }
   slice->begin = p;
@@ -234,7 +234,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
     do {
       ++*cursor;
       ++p;
-    } while (*cursor < input->length &&
+    } while (*cursor < input->len &&
              (ShaderLexicalClasses[(u8)*p] &
               (SHADER_CHAR_IDENTIFIER | SHADER_CHAR_DIGIT)) != 0);
     slice->length = *cursor - first;
@@ -245,7 +245,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
     do {
       ++*cursor;
       ++p;
-    } while (*cursor < input->length && IsDigitChar(*p));
+    } while (*cursor < input->len && IsDigitChar(*p));
     slice->length = *cursor - first;
     return true;
   }
@@ -256,7 +256,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
   }
   if (token == '&') {
     *cursor = first + 1;
-    if (*cursor < input->length && (u8)p[1] == token) {
+    if (*cursor < input->len && (u8)p[1] == token) {
       ++*cursor;
     }
     slice->length = *cursor - first;
@@ -264,7 +264,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
   }
   if (token == '|') {
     *cursor = first + 1;
-    if (*cursor < input->length && (u8)p[1] == token) {
+    if (*cursor < input->len && (u8)p[1] == token) {
       ++*cursor;
     }
     slice->length = *cursor - first;
@@ -272,7 +272,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
   }
   if (token == '<') {
     *cursor = first + 1;
-    if (*cursor < input->length && (u8)p[1] == '=') {
+    if (*cursor < input->len && (u8)p[1] == '=') {
       ++*cursor;
     }
     slice->length = *cursor - first;
@@ -280,7 +280,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
   }
   if (token == '>') {
     *cursor = first + 1;
-    if (*cursor < input->length && (u8)p[1] == '=') {
+    if (*cursor < input->len && (u8)p[1] == '=') {
       ++*cursor;
     }
     slice->length = *cursor - first;
@@ -288,7 +288,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
   }
   if (token == '=') {
     *cursor = first + 1;
-    if (*cursor < input->length && (u8)p[1] == '=') {
+    if (*cursor < input->len && (u8)p[1] == '=') {
       ++*cursor;
     }
     slice->length = *cursor - first;
@@ -301,7 +301,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
   }
   if (token == '!') {
     *cursor = first + 1;
-    if (*cursor < input->length && (u8)p[1] == '=') {
+    if (*cursor < input->len && (u8)p[1] == '=') {
       ++*cursor;
     }
     slice->length = *cursor - first;
@@ -311,7 +311,7 @@ bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
     do {
       ++*cursor;
       ++p;
-    } while (*cursor < input->length && *p != '"');
+    } while (*cursor < input->len && *p != '"');
     slice->length = *cursor - first;
     return true;
   }

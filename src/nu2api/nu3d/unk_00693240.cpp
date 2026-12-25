@@ -35,15 +35,6 @@ public:
 
 // Layout of ShaderMtlDescFilter (0x20 B); the shared header only models it as
 // eight words.
-struct Unk693340Filter {
-  Unk693340Desc *desc; // 0x00
-  Unk693340Mtl *mtl;   // 0x04
-  i32 f8;              // 0x08
-  i32 a;               // 0x0c
-  u8 b10, b11, b12, b13, b14, b15, b16, b17, b18;
-  u8 pad19[3];
-  i32 b; // 0x1c
-};
 
 // FUNCTION: LEGOBATMAN 0x00693240
 bool PC_SHADER_MATERIAL_FILTER::HasVertexRaw() {
@@ -132,9 +123,9 @@ struct Unk693340Mtl {
 };
 
 // FUNCTION: LEGOBATMAN 0x00693340
-void ShaderMtlDescFilter::Init(nushadermtldesc_s const *desc_,
-                               numtl_s const *mtl_, i32 a, i32 b) {
-  Unk693340Filter *f = (Unk693340Filter *)this;
+void ShaderMtlDescFilter::FUN_00693340(nushadermtldesc_s const *desc_,
+                                       numtl_s const *mtl_, i32 a, i32 b) {
+  ShaderMtlDescFilter *f = (ShaderMtlDescFilter *)this;
   Unk693340Desc *desc = (Unk693340Desc *)desc_;
   Unk693340Mtl *mtl = (Unk693340Mtl *)mtl_;
   f->desc = desc;

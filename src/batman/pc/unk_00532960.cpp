@@ -25,7 +25,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00532960(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct Unk_005329c0 {
+struct Unk005329c0View {
   i32 FUN_005329c0();
   char pad[0x475];
   u8 a;
@@ -65,7 +65,7 @@ i32 Unk_00532990_s::Get() {
 u8 Unk_005329b0_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x005329c0
-i32 Unk_005329c0::FUN_005329c0() {
+i32 Unk005329c0View::FUN_005329c0() {
   if (b && a)
     return 1;
   return 0;
@@ -335,12 +335,12 @@ struct Unk532ee0Message {
   i32 type;
   const char *text;
 };
-struct Unk532ee0Core {
+struct CD3DCore {
   void SetNextDisplayMode(u32 width, u32 height, u32 depth);
-  char HaveVideoChangesPending();
+  bool HaveVideoChangesPending();
   void BuildDeviceFromResolution(i32 flag);
 };
-struct Unk532ee0Settings {
+struct PcSettings {
   void SetV(i32 v);
   void FUN_00524330();
 };
@@ -349,9 +349,9 @@ extern "C" void oaInitMessage(Unk532ee0Message *message);
 extern "C" i32 oaSendSignal(i32 signal, Unk532ee0Message *message);
 extern "C" void PcQuitToWindows(void);
 // GLOBAL: LEGOBATMAN 0x009d08d0
-extern Unk532ee0Core g_unk009d08d0;
+extern CD3DCore g_unk009d08d0;
 // GLOBAL: LEGOBATMAN 0x0094bc40
-extern Unk532ee0Settings g_unk0094bc40;
+extern PcSettings g_unk0094bc40;
 // GLOBAL: LEGOBATMAN 0x0094c064
 extern u32 g_unk0094c064;
 // GLOBAL: LEGOBATMAN 0x009d0f3c

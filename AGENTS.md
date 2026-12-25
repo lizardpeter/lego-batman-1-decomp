@@ -68,6 +68,10 @@ What the declaration says, by what decides it:
 
 A cast between two struct pointers at a call means the caller still has its own partial copy of the struct.
 
+A class has one name everywhere and at most one definition per file, with every method that file calls. Files may still
+have copies of different completeness, until each class is in a shared header (`docs/roadmap.md`, step 2). When a view
+has fields that the class already has, merge by offset; where two types are read at one offset, use an anonymous union.
+
 Two things here change code that doesn't look related, so check the whole tree after touching a header: the order of
 includes, and a callee that becomes visible in its caller's file and gets inlined. The second means the original had
 them in different files.

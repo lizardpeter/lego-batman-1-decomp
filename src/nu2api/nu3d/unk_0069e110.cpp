@@ -5,6 +5,7 @@
 
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+#include "nu3d_types.h"
 #include "shader_alloc_unk.h"
 #include <memory>
 #include <string>
@@ -453,21 +454,68 @@ struct ShaderParsePool {
   char pad0[4];
   u32 cur;
 };
-struct ShaderParseStack {
-  char pad0[0x114];
-  ShaderParseNode *first;
-  u32 *link;
-  ShaderParsePool *pool;
-  char pad1[0x134 - 0x120];
-  ShaderParseNode *stack[1];
-  char pad2[0x2c4 - 0x138];
-  i32 depth;
-  ShaderParseNode *stack2[1];
-  char pad3[0x458 - 0x2cc];
-  i32 depth2;
+struct ShaderParseBig;
+struct ShaderParseStr;
+struct ShaderParserNode;
+struct ShaderCompilerParser {
+  char include_directories[0x100];             // 0x0
+  std::vector<ShaderParserInclude *> includes; // 0x100
+  u8 lexical_state[0x114 - 0x110];             // 0x110
+  union {
+    ShaderParseBig *first_114_ShaderParseBig; // 0x114
+    ShaderParseNode *first;                   // 0x114
+    ShaderParseStr *first_114;                // 0x114
+    ShaderParserNode *head;                   // 0x114
+  };
+  union {
+    ShaderParserNode **tail; // 0x118
+    u32 *link;               // 0x118
+  };
+  union {
+    ShaderParsePool *pool;        // 0x11c
+    VirtualStackAllocator *arena; // 0x11c
+  };
+  u8 emit_text; // 0x120
+  u8 pad121[0x124 - 0x121];
+  ShaderCompilerBufferAllocator alloc124; // 0x124
+  union {
+    ShaderParseNode *stack[1];                       // 0x134
+    ShaderParserNode *branches[(0x2c4 - 0x134) / 4]; // 0x134
+  };
+  i32 branch_count; // 0x2c4
+  union {
+    ShaderParseNode *stack2[1];                    // 0x2c8
+    ShaderParserNode *scopes[(0x458 - 0x2c8) / 4]; // 0x2c8
+  };
+  i32 depth2; // 0x458
   void FlushText();
   void PushNode(u32 arg);
   void PushNode2(u32 arg);
+  void PushStr(const char *s1, const char *s2);
+  void PushBig(u32 a1, u32 a2, u32 a3, const char *s1, u32 a5, const char *s2,
+               u32 a7, u32 a8);
+  ShaderCompilerParser();
+  ~ShaderCompilerParser();
+  void ClearIncludes();
+  void BeginElse();
+  void AddFlagNode(u8 flag);
+  void AddValueNode(int value);
+  void AddTextNode(const char *text);
+  void AddCmdNode(int a, int b, const char *text);
+  void EndIf();
+  bool NextIncludeDirectory(const char *paths, i32 *cursor, char *directory);
+  ShaderCompilerBufferAllocator *LoadInclude(const char *name);
+  void processDirective(ShaderCompilerBufferAllocator *input, i32 *cursor);
+  void processPragma(ShaderCompilerBufferAllocator *input, i32 *cursor);
+  u32 ParseExpression(ShaderCompilerBufferAllocator *input, i32 *cursor);
+  bool ReadLine(const ShaderCompilerBufferAllocator *text, i32 *position,
+                ShaderCompilerBufferAllocator *line);
+  void AppendTextLine(const ShaderCompilerBufferAllocator &line) {
+    alloc124.append(line.data, line.len);
+  }
+  void LoadSourceLines(ShaderCompilerBufferAllocator *input, i32 offset);
+  ShaderParserNode *Parse(ShaderCompilerBufferAllocator *input, i32 offset,
+                          u8 emit, VirtualStackAllocator *memory);
 };
 
 // FUNCTION: LEGOBATMAN 0x0069e550
@@ -507,9 +555,9 @@ std::_Uninitialized_copy<Unk_0069e640Elem **, Unk_0069e640Elem **,
     std::allocator<Unk_0069e640Elem *> &);
 
 // FUNCTION: LEGOBATMAN 0x0069e920
-void ShaderParseStack::PushNode(u32 arg) {
+void ShaderCompilerParser::PushNode(u32 arg) {
   FlushText();
-  link = (u32 *)((char *)stack[depth - 1] + 0xc);
+  link = (u32 *)((char *)stack[branch_count - 1] + 0xc);
   ShaderParsePool *p = pool;
   u32 a = (p->cur + 3) & ~3u;
   p->cur = a + 0x14;
@@ -531,13 +579,13 @@ void ShaderParseStack::PushNode(u32 arg) {
     *link = (u32)n;
     link = (u32 *)((char *)n + 4);
   }
-  stack[depth] = n;
-  depth += 1;
+  stack[branch_count] = n;
+  branch_count += 1;
   link = (u32 *)((char *)n + 8);
 }
 
 // FUNCTION: LEGOBATMAN 0x0069e860
-void ShaderParseStack::PushNode2(u32 arg) {
+void ShaderCompilerParser::PushNode2(u32 arg) {
   FlushText();
   ShaderParsePool *p = pool;
   u32 a = (p->cur + 3) & ~3u;
@@ -560,8 +608,8 @@ void ShaderParseStack::PushNode2(u32 arg) {
     *link = (u32)n;
     link = (u32 *)((char *)n + 4);
   }
-  stack[depth] = n;
-  depth += 1;
+  stack[branch_count] = n;
+  branch_count += 1;
   stack2[depth2] = n;
   depth2 += 1;
   link = (u32 *)((char *)n + 8);
@@ -574,17 +622,9 @@ struct ShaderParseStr {
   char *a;
   char *b;
 };
-struct ShaderParseStrOwner {
-  char pad0[0x114];
-  ShaderParseStr *first;
-  u32 *link;
-  ShaderParsePool *pool;
-  void FlushText();
-  void PushStr(const char *s1, const char *s2);
-};
 
 // FUNCTION: LEGOBATMAN 0x0069e740
-void ShaderParseStrOwner::PushStr(const char *s1, const char *s2) {
+void ShaderCompilerParser::PushStr(const char *s1, const char *s2) {
   FlushText();
   char *a = ShaderCloneArenaString(s1, (VirtualStackAllocator *)pool);
   char *b;
@@ -607,7 +647,7 @@ void ShaderParseStrOwner::PushStr(const char *s1, const char *s2) {
     n = 0;
   }
   if (link == 0) {
-    first = n;
+    first_114 = n;
     link = (u32 *)((char *)n + 4);
   } else {
     *link = (u32)n;
@@ -622,19 +662,10 @@ struct ShaderParseBig {
   char *s2;
   u32 w8, w9;
 };
-struct ShaderParseBigOwner {
-  char pad0[0x114];
-  ShaderParseBig *first;
-  u32 *link;
-  ShaderParsePool *pool;
-  void FlushText();
-  void PushBig(u32 a1, u32 a2, u32 a3, const char *s1, u32 a5, const char *s2,
-               u32 a7, u32 a8);
-};
 
 // FUNCTION: LEGOBATMAN 0x0069eb40
-void ShaderParseBigOwner::PushBig(u32 a1, u32 a2, u32 a3, const char *s1,
-                                  u32 a5, const char *s2, u32 a7, u32 a8) {
+void ShaderCompilerParser::PushBig(u32 a1, u32 a2, u32 a3, const char *s1,
+                                   u32 a5, const char *s2, u32 a7, u32 a8) {
   FlushText();
   char *a;
   a = ShaderCloneArenaString(s1, (VirtualStackAllocator *)pool);
@@ -664,7 +695,7 @@ void ShaderParseBigOwner::PushBig(u32 a1, u32 a2, u32 a3, const char *s1,
     n = 0;
   }
   if (link == 0) {
-    first = n;
+    first_114_ShaderParseBig = n;
     link = (u32 *)((char *)n + 4);
   } else {
     *link = (u32)n;
@@ -1041,18 +1072,6 @@ struct ShaderParserInclude {
   ShaderParserInclude *Destroy(u32 flags);
 };
 
-struct ShaderLexicalSlice {
-  const char *begin; // 0x0
-  i32 length;        // 0x4
-
-  ShaderLexicalSlice(const char *b, i32 n) : begin(b), length(n) {}
-  bool Equals(const char *text);
-  bool StartsWith(const char *text);
-  i32 AsInteger(i32 skipped_prefix);
-  char *HeapCopy();
-  char *ArenaCopy(VirtualStackAllocator *arena);
-};
-
 struct ShaderLexicalReader {
   bool Next(ShaderCompilerBufferAllocator *input, i32 *cursor,
             ShaderLexicalSlice *slice);
@@ -1093,46 +1112,6 @@ struct ShaderParserNode {
   ShaderParserNode *next;
 };
 struct VirtualStackAllocator;
-class ShaderCompilerParser { // size 0x45c
-public:
-  char include_directories[0x100];             // 0x000
-  std::vector<ShaderParserInclude *> includes; // 0x100
-  u8 lexical_state[0x114 - 0x110];             // 0x110
-  ShaderParserNode *head;                      // 0x114
-  ShaderParserNode **tail;                     // 0x118
-  VirtualStackAllocator *arena;                // 0x11c
-  u8 emit_text;                                // 0x120
-  u8 pad121[3];
-  ShaderCompilerBufferAllocator alloc124;          // 0x124
-  ShaderParserNode *branches[(0x2c4 - 0x134) / 4]; // 0x134
-  i32 branch_count;
-  ShaderParserNode *scopes[(0x458 - 0x2c8) / 4]; // 0x2c8
-  i32 scope_count;
-
-  ShaderCompilerParser();
-  ~ShaderCompilerParser();
-  void ClearIncludes();
-  void FlushText();
-  void BeginElse();
-  void AddFlagNode(u8 flag);
-  void AddValueNode(int value);
-  void AddTextNode(const char *text);
-  void AddCmdNode(int a, int b, const char *text);
-  void EndIf();
-  bool NextIncludeDirectory(const char *paths, i32 *cursor, char *directory);
-  ShaderCompilerBufferAllocator *LoadInclude(const char *name);
-  void ProcessDirective(ShaderCompilerBufferAllocator *input, i32 *cursor);
-  void ParseDeclaration(ShaderCompilerBufferAllocator *input, i32 *cursor);
-  u32 ParseExpression(ShaderCompilerBufferAllocator *input, i32 *cursor);
-  bool ReadLine(const ShaderCompilerBufferAllocator *text, i32 *position,
-                ShaderCompilerBufferAllocator *line);
-  void AppendTextLine(const ShaderCompilerBufferAllocator &line) {
-    alloc124.AppendBytes(line.data, line.length);
-  }
-  void LoadSourceLines(ShaderCompilerBufferAllocator *input, i32 offset);
-  ShaderParserNode *Parse(ShaderCompilerBufferAllocator *input, i32 offset,
-                          u8 emit, VirtualStackAllocator *memory);
-};
 
 // FUNCTION: LEGOBATMAN 0x0069e900
 void ShaderCompilerParser::BeginElse() {
@@ -1144,12 +1123,12 @@ void ShaderCompilerParser::BeginElse() {
 // FUNCTION: LEGOBATMAN 0x0069e9c0
 void ShaderCompilerParser::EndIf() {
   FlushText();
-  while (branches[branch_count - 1] != scopes[scope_count - 1]) {
+  while (branches[branch_count - 1] != scopes[depth2 - 1]) {
     --branch_count;
   }
   --branch_count;
   tail = &branches[branch_count]->next;
-  --scope_count;
+  --depth2;
 }
 
 struct ShaderParserTextNode {
@@ -1410,8 +1389,8 @@ std::_Uninitialized_move<Unk_0069f260Elem **, Unk_0069f260Elem **,
 
 // from saga-pc nu2api/shader_parser.cpp
 // FUNCTION: LEGOBATMAN 0x0069f350
-void ShaderCompilerParser::ParseDeclaration(
-    ShaderCompilerBufferAllocator *input, i32 *cursor) {
+void ShaderCompilerParser::processPragma(ShaderCompilerBufferAllocator *input,
+                                         i32 *cursor) {
   char temporary[200];
   VirtualStackAllocator memory(temporary, sizeof(temporary));
   i32 count = -1;
@@ -1671,7 +1650,7 @@ void ShaderCompilerParser::ParseDeclaration(
       break;
     case 21:
       if (token.Equals(")")) {
-        ((ShaderParseBigOwner *)this)
+        ((ShaderCompilerParser *)this)
             ->PushBig(flags, type, count, name, semantic, custom, vertex,
                       pixel);
       }
@@ -1751,11 +1730,11 @@ void ShaderCompilerParser::FlushText() {
 bool ShaderCompilerParser::ReadLine(const ShaderCompilerBufferAllocator *text,
                                     i32 *position,
                                     ShaderCompilerBufferAllocator *line) {
-  if (*position >= text->length) {
+  if (*position >= text->len) {
     return false;
   }
   const char *c = text->data + *position;
-  const char *end = text->data + text->length;
+  const char *end = text->data + text->len;
   i32 count = 0;
   while (c < end) {
     ++count;
@@ -1765,14 +1744,14 @@ bool ShaderCompilerParser::ReadLine(const ShaderCompilerBufferAllocator *text,
     ++c;
   }
   const char *source = text->data;
-  line->AppendBytes(source + *position, count);
+  line->append(source + *position, count);
   *position += count;
   return true;
 }
 
 static bool ShaderLineIsDirective(ShaderCompilerBufferAllocator *line,
                                   i32 *position) {
-  for (i32 i = 0; i < line->length; ++i) {
+  for (i32 i = 0; i < line->len; ++i) {
     u8 c = line->data[i];
     if (c != ' ' && c != '\t') {
       if (c == '#') {
@@ -1796,11 +1775,11 @@ void ShaderCompilerParser::LoadSourceLines(ShaderCompilerBufferAllocator *input,
     i32 cursor = 0;
     if (ShaderLineIsDirective(&line, &cursor)) {
       ++cursor;
-      ProcessDirective(&line, &cursor);
+      processDirective(&line, &cursor);
     } else if (emit_text != 0) {
       AppendTextLine(line);
     }
-    line.length = 0;
+    line.len = 0;
   }
 }
 
@@ -1813,7 +1792,7 @@ ShaderCompilerParser::Parse(ShaderCompilerBufferAllocator *input, i32 offset,
   head = NULL;
   tail = NULL;
   branch_count = 0;
-  scope_count = 0;
+  depth2 = 0;
   LoadSourceLines(input, offset);
   FlushText();
   ShaderParserNode *result = head;
@@ -2278,7 +2257,7 @@ ShaderCompilerParser::ShaderCompilerParser()
   memset(branches, 0, 0x190);
   branch_count = 0;
   memset(scopes, 0, 0x190);
-  scope_count = 0;
+  depth2 = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006a0b70
@@ -2336,19 +2315,19 @@ ShaderCompilerParser::LoadInclude(const char *name) {
   }
   ShaderParserInclude *include = new ShaderParserInclude(_strdup(name), size);
   ShaderCompilerBufferAllocator *buffer = &include->text;
-  if (buffer->capacity < size) {
+  if (buffer->cap < size) {
     buffer->Resize(size);
   }
-  buffer->length = size;
+  buffer->len = size;
   includes.push_back(include);
-  NuFileRead(file, buffer->data, include->text.length);
+  NuFileRead(file, buffer->data, include->text.len);
   NuFileClose(file);
   return buffer;
 }
 
 // from saga-pc nu2api/shader_parser.cpp
 // FUNCTION: LEGOBATMAN 0x006a0de0
-void ShaderCompilerParser::ProcessDirective(
+void ShaderCompilerParser::processDirective(
     ShaderCompilerBufferAllocator *input, i32 *cursor) {
   __declspec(align(8)) char temporary[200];
   VirtualStackAllocator memory(temporary, sizeof(temporary));
@@ -2370,16 +2349,18 @@ void ShaderCompilerParser::ProcessDirective(
       } else if (token.Equals("include")) {
         state = 4;
       } else if (token.Equals("pragma")) {
-        ParseDeclaration(input, cursor);
+        processPragma(input, cursor);
         state = 5;
       } else if (token.Equals("if")) {
-        ((ShaderParseStack *)this)->PushNode2(ParseExpression(input, cursor));
+        ((ShaderCompilerParser *)this)
+            ->PushNode2(ParseExpression(input, cursor));
         state = 5;
       } else if (token.Equals("else")) {
         BeginElse();
         state = 5;
       } else if (token.Equals("elif")) {
-        ((ShaderParseStack *)this)->PushNode(ParseExpression(input, cursor));
+        ((ShaderCompilerParser *)this)
+            ->PushNode(ParseExpression(input, cursor));
         state = 5;
       } else if (token.Equals("endif")) {
         EndIf();
@@ -2393,7 +2374,7 @@ void ShaderCompilerParser::ProcessDirective(
       state = 2;
       break;
     case 2:
-      ((ShaderParseStrOwner *)this)->PushStr(name, token.ArenaCopy(&memory));
+      ((ShaderCompilerParser *)this)->PushStr(name, token.ArenaCopy(&memory));
       state = 5;
       break;
     case 3:
@@ -2413,7 +2394,7 @@ void ShaderCompilerParser::ProcessDirective(
     }
   }
   if (state == 2) {
-    ((ShaderParseStrOwner *)this)->PushStr(name, NULL);
+    ((ShaderCompilerParser *)this)->PushStr(name, NULL);
   }
 }
 

@@ -95,12 +95,12 @@ void Unk_006c9050(i32 v) {
   NuMtxSetIdentity(&g_unk00ad75f0);
 }
 
-struct Unk006c9ca0Alloc;
+struct GMemPool;
 // GLOBAL: LEGOBATMAN 0x00ad7584
-extern Unk006c9ca0Alloc *g_unk00ad7584_6c9ca0;
+extern GMemPool *g_unk00ad7584_6c9ca0;
 
 // FUNCTION: LEGOBATMAN 0x006c9080
-void Unk_006c9080(Unk006c9ca0Alloc *alloc) { g_unk00ad7584_6c9ca0 = alloc; }
+void Unk_006c9080(GMemPool *alloc) { g_unk00ad7584_6c9ca0 = alloc; }
 
 // GLOBAL: LEGOBATMAN 0x00ad7520
 extern i32 g_unk00ad7520;
@@ -970,8 +970,8 @@ void Unk_InlineUser_006c9c40(Unk006c9c40CutScene *cs, f32 *mtx) {
   NuGCutSceneUpdateMtx(cs, mtx);
 }
 
-struct Unk006c9ca0Alloc {
-  void *Alloc(i32 size, i32 flags, const char *file, i32 line);
+struct GMemPool {
+  char *FUN_00589260(i32 size, i32 flags, i32 file, i32 line);
 };
 
 struct Unk006c9ca0Out {
@@ -994,16 +994,16 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
       *arena += *count * 4;
       memset((void *)out->data, 0, *count * 4);
     } else {
-      out = (Unk006c9ca0Out *)g_unk00ad7584_6c9ca0->Alloc(
+      out = (Unk006c9ca0Out *)g_unk00ad7584_6c9ca0->FUN_00589260(
           0x10, 1,
-          "c:\\tt\\legobatman1_clean\\batman_"
-          "resub2\\gameapi\\cutscene\\gcutscn."
-          "cpp",
+          (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                "resub2\\gameapi\\cutscene\\gcutscn."
+                "cpp",
           0xbb4);
-      out->data = (u32)g_unk00ad7584_6c9ca0->Alloc(
+      out->data = (u32)g_unk00ad7584_6c9ca0->FUN_00589260(
           *count * 4, 1,
-          "c:\\tt\\legobatman1_clean\\batman_"
-          "resub2\\gameapi\\cutscene\\gcutscn.cpp",
+          (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                "resub2\\gameapi\\cutscene\\gcutscn.cpp",
           0xbb5);
     }
   }

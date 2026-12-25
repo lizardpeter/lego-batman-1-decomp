@@ -677,12 +677,26 @@ struct Unk00692f20Slot {
   int pad5ac;
 };
 
-struct Unk00692f20Mgr {
-  char pad0[4];
-  Unk00692f20Slot slots[1000];
+struct ShaderSlotEntry {
+  i32 unk0;
+  i32 refcount;
+  u32 key;
+  char pad[0x5b0 - 12];
+};
+struct ShaderSlotsRetr {
+  union {
+    ShaderSlotEntry entries[1000]; // 0x4
+    Unk00692f20Slot slots[1000];   // 0x4
+  };
   int cur;                // 0x163784
   Unk00692f20Slot *bound; // 0x163788
-  Obj00694660 *Alloc(int *out_index);
+  virtual void v0();
+  virtual bool v1(ShaderMtlDescFilter *filter, char c, ShaderSlotEntry *slot,
+                  u32 key);
+  virtual void v2(nushadermtldesc_s const *desc, numtl_s const *mtl);
+  struct Obj00694660 *FUN_00692f20(i32 *out);
+  ShaderSlotEntry *Retrieve(nushadermtldesc_s const *desc, numtl_s const *mtl,
+                            i32 a, i32 b, char c);
   void DestroyShaders();
   void BindShader(Unk00692f20Slot *slot);
   Unk00692f20Slot *FindShader(const u32 *key);
@@ -711,7 +725,7 @@ struct PC_SHADER_LAYER_WORD {
 };
 
 struct ShaderManagerHLSL {
-  ShaderManagerHLSL(NuPadUnk006d7400 &a) throw();
+  ShaderManagerHLSL(struct VirtualStackAllocator &a) throw();
   void BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                               const char *vertex_text, i32 vertex_length,
                               const char *pixel_text, i32 pixel_length);
@@ -762,7 +776,8 @@ void FUN_00692c70(char **mem, char *end) {
   a.cur = (char *)((unsigned long)(a.cur + 0xf) & 0xfffffff0);
   char *p = a.cur;
   a.cur += 0x1637b0;
-  ShaderManagerHLSL *r = p ? new (p, 0) ShaderManagerHLSL(a) : 0;
+  ShaderManagerHLSL *r =
+      p ? new (p, 0) ShaderManagerHLSL((VirtualStackAllocator &)a) : 0;
   *mem += a.cur - a.start;
   g_unk00ad3c1c_sm = r;
 }
@@ -789,7 +804,7 @@ void __stdcall Unk_00692dc0(i32 a, i32 b, i32 c) {}
 void __stdcall ReleaseShader(Unk00693010Shader *shader) { --shader->ref_count; }
 
 // FUNCTION: LEGOBATMAN 0x00692de0
-void Unk00692f20Mgr::DestroyShaders() {
+void ShaderSlotsRetr::DestroyShaders() {
   Unk00692f20Slot *slot = slots;
   for (i32 i = 0; i < 1000; ++i, ++slot) {
     if (slot->marker >= 0) {
@@ -799,7 +814,7 @@ void Unk00692f20Mgr::DestroyShaders() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692e10
-void Unk00692f20Mgr::DestroyShader(u32 index) {
+void ShaderSlotsRetr::DestroyShader(u32 index) {
   if (index <= 999) {
     Unk00692f20Slot *slot = &slots[index];
     if (slot->marker >= 0) {
@@ -827,7 +842,7 @@ struct Unk_00692e50_s {
 i32 Unk_00692e50_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00692e60
-Unk00692f20Slot *Unk00692f20Mgr::GetShader(u32 index) {
+Unk00692f20Slot *ShaderSlotsRetr::GetShader(u32 index) {
   if (index <= 1000) {
     return &slots[index];
   }
@@ -835,7 +850,7 @@ Unk00692f20Slot *Unk00692f20Mgr::GetShader(u32 index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692e80
-void Unk00692f20Mgr::BindShader(Unk00692f20Slot *slot) {
+void ShaderSlotsRetr::BindShader(Unk00692f20Slot *slot) {
   if (bound == slot) {
     return;
   }
@@ -856,7 +871,7 @@ void Unk_00692ec0(f32 value) { g_unk00969f00 = value; }
 f32 Unk_00692ed0(void) { return g_unk00969f00; }
 
 // FUNCTION: LEGOBATMAN 0x00692ee0
-Unk00692f20Slot *Unk00692f20Mgr::FindShader(const u32 *key) {
+Unk00692f20Slot *ShaderSlotsRetr::FindShader(const u32 *key) {
   for (i32 i = 0; i < 1000; ++i) {
     if (*key == slots[i].key) {
       return &slots[i];
@@ -866,7 +881,7 @@ Unk00692f20Slot *Unk00692f20Mgr::FindShader(const u32 *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692f20
-Obj00694660 *Unk00692f20Mgr::Alloc(int *out_index) {
+Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].count <= 0) {
@@ -904,7 +919,7 @@ void Unk_InlineUser_00692fa0(NUVEC4 *out, f32 *v) {
 
 // FUNCTION: LEGOBATMAN 0x00692fc0
 void FUN_00692fc0(void) {
-  ((Unk00692f20Mgr *)g_unk00ad3c1c_sm)->DestroyShaders();
+  ((ShaderSlotsRetr *)g_unk00ad3c1c_sm)->DestroyShaders();
   g_unk00ad3c1c_sm = 0;
 }
 
@@ -929,7 +944,7 @@ void FUN_00693050(u32 index) {
 
 // FUNCTION: LEGOBATMAN 0x00693020
 void FUN_00693020(void) {
-  ((Unk00692f20Mgr *)g_unk00ad3c1c_sm)->DestroyShaders();
+  ((ShaderSlotsRetr *)g_unk00ad3c1c_sm)->DestroyShaders();
 }
 
 // FUNCTION: LEGOBATMAN 0x00693080
@@ -943,40 +958,31 @@ extern char *g_unk00ad3c1c;
 // FUNCTION: LEGOBATMAN 0x006930a0
 char *FUN_006930a0(void) { return *(char **)(g_unk00ad3c1c + 0x163788); }
 
-struct Unk006954e0Obj {
-  void FUN_006954e0(i32 a, i32 b);
+struct Unk695430Mgr {
+  void FUN_006954e0(u32 a, f32 *b);
+  void FUN_00695610(u32 a, u32 b, f32 *c);
+  void FUN_00695760(u32 a, u32 b, i32 c, f32 *d);
+  void FUN_00695920(u32 a, u32 b, i32 c, f32 *d);
 };
 
 // FUNCTION: LEGOBATMAN 0x00692d10
 void FUN_00692d10(i32 id, void *data) {
-  ((Unk006954e0Obj *)g_unk00ad3c1c)->FUN_006954e0(id, (i32)data);
+  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_006954e0(id, (f32 *)data);
 }
-
-struct Unk00695610Obj {
-  void FUN_00695610(i32 a, i32 b, i32 c);
-};
 
 // FUNCTION: LEGOBATMAN 0x00692d30
 void FUN_00692d30(i32 a, i32 b, i32 c) {
-  ((Unk00695610Obj *)g_unk00ad3c1c)->FUN_00695610(a, b, c);
+  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_00695610(a, b, (f32 *)c);
 }
-
-struct Unk00695760Obj {
-  void FUN_00695760(i32 a, i32 b, i32 c, i32 d);
-};
 
 // FUNCTION: LEGOBATMAN 0x00692d50
 void FUN_00692d50(i32 a, i32 b, i32 c, i32 d) {
-  ((Unk00695760Obj *)g_unk00ad3c1c)->FUN_00695760(a, b, c, d);
+  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_00695760(a, b, c, (f32 *)d);
 }
-
-struct Unk00695920Obj {
-  void FUN_00695920(i32 a, i32 b, i32 c, i32 d);
-};
 
 // FUNCTION: LEGOBATMAN 0x00692d70
 void FUN_00692d70(i32 a, i32 b, i32 c, i32 d) {
-  ((Unk00695920Obj *)g_unk00ad3c1c)->FUN_00695920(a, b, c, d);
+  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_00695920(a, b, c, (f32 *)d);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d90
@@ -1020,30 +1026,10 @@ void Unk_00693110(f32 value) { g_unk00969f00 = value; }
 // FUNCTION: LEGOBATMAN 0x00693120
 f32 NuVec4Unk00969f00(void) { return g_nuvec4Unk00969f00; }
 
-struct PcShaderSlotsView {
-  void *Retrieve(const void *desc, const void *mtl, i32 a, i32 b, bool c);
-};
-extern PcShaderSlotsView *PCShaderSlots;
+extern ShaderSlotsRetr *PCShaderSlots;
 
 struct nushadermtldesc_s;
 struct numtl_s;
-struct ShaderSlotEntry {
-  i32 unk0;
-  i32 refcount;
-  u32 key;
-  char pad[0x5b0 - 12];
-};
-class ShaderSlotsRetr {
-public:
-  virtual void v0();
-  virtual bool v1(ShaderMtlDescFilter *filter, char c, ShaderSlotEntry *slot,
-                  u32 key);
-  virtual void v2(nushadermtldesc_s const *desc, numtl_s const *mtl);
-  ShaderSlotEntry entries[1000];
-  ShaderSlotEntry *FUN_00692f20(u32 *out);
-  ShaderSlotEntry *Retrieve(nushadermtldesc_s const *desc, numtl_s const *mtl,
-                            i32 a, i32 b, char c);
-};
 
 // FUNCTION: LEGOBATMAN 0x00693130
 ShaderSlotEntry *ShaderSlotsRetr::Retrieve(nushadermtldesc_s const *desc,
@@ -1067,7 +1053,7 @@ ShaderSlotEntry *ShaderSlotsRetr::Retrieve(nushadermtldesc_s const *desc,
       break;
     }
   }
-  slot = self->FUN_00692f20(&out);
+  slot = (ShaderSlotEntry *)self->FUN_00692f20((i32 *)&out);
   if (self->v1(&filter, c, slot, out)) {
     slot->refcount++;
     return slot;
@@ -1078,12 +1064,15 @@ ShaderSlotEntry *ShaderSlotsRetr::Retrieve(nushadermtldesc_s const *desc,
 // FUNCTION: LEGOBATMAN 0x00693200
 extern "C" void *NuShaderManagerRetrieveShader(const void *desc,
                                                const void *material) {
-  return PCShaderSlots->Retrieve(desc, material, 0, 0, false);
+  return (void *)PCShaderSlots->Retrieve(
+      (const nushadermtldesc_s *)desc, (const numtl_s *)material, 0, 0, false);
 }
 
 // FUNCTION: LEGOBATMAN 0x00693220
 extern "C" void *NuShaderManagerRetrieveShaderVariant(const void *desc,
                                                       const void *material,
                                                       i32 variant) {
-  return PCShaderSlots->Retrieve(desc, material, variant, 0, false);
+  return (void *)PCShaderSlots->Retrieve((const nushadermtldesc_s *)desc,
+                                         (const numtl_s *)material, variant, 0,
+                                         false);
 }

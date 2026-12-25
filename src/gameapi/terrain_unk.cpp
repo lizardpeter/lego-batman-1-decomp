@@ -73,6 +73,7 @@ struct APIOBJECTSYS_s {
 
 struct LightningMtlView {
   void DestroyMtls();
+  LightningMtlView *FUN_005c8340(int a);
 };
 
 typedef struct PORTALDOOR_s {
@@ -241,10 +242,6 @@ struct World005c8350 {
 extern i32 g_unk00963190;
 i32 InsideLineXZ(f32 x, f32 z, f32 x0, f32 z0, f32 x1, f32 z1);
 
-struct Obj005c8340 {
-  void Destroy();
-  Obj005c8340 *Fn(int a);
-};
 void FUN_00657270(void);
 
 struct WorldScene110 {
@@ -275,8 +272,8 @@ void FUN_005c82d0(WorldView140 *w) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005c8340
-Obj005c8340 *Obj005c8340::Fn(int a) {
-  Destroy();
+LightningMtlView *LightningMtlView::FUN_005c8340(int a) {
+  DestroyMtls();
   return this;
 }
 

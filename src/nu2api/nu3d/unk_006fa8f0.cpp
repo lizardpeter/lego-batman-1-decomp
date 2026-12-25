@@ -2,6 +2,8 @@
 // after NuPostFilter::copy/blur7x7): NuDeferredFilter (RTTI vtable 0x89835c),
 // the PC NuDeferredFilterGen.
 
+#include "unk_006fa8f0_api.h"
+
 #include "../nucore/common.h"
 #include "../numath/nuvec4_state.h"
 #include "nucamera.h"
@@ -153,29 +155,21 @@ struct D3DVIEWPORT9 {
   f32 MaxZ;
 };
 
+struct GRAPHICS_RENDER_TEXTURE;
 struct CD3DCore {
   void FUN_0052b0e0(char flag);
   void FUN_0052d040();
   void FUN_0052ddc0(char skip);
   void FUN_0052df40(u32 color);
+  void FUN_0052d320(GRAPHICS_RENDER_TEXTURE *texture);
+  void FUN_0052d240(GRAPHICS_RENDER_TEXTURE *texture);
+  void FUN_0052e170(const RECT *a, const RECT *b, HWND c, const RGNDATA *d);
 };
 
 struct GRAPHICS_RENDER_TEXTURE {
   u8 pad0[0x30];
   u32 f30;
   u32 f34;
-};
-
-struct CD3DCoreStretch {
-  void FUN_0052d320(GRAPHICS_RENDER_TEXTURE *texture);
-};
-
-struct CD3DCoreStretch2 {
-  void FUN_0052d240(GRAPHICS_RENDER_TEXTURE *texture);
-};
-
-struct CD3DCorePresent {
-  void FUN_0052e170(const RECT *a, const RECT *b, HWND c, const RGNDATA *d);
 };
 
 struct NUNATIVETEX {
@@ -634,11 +628,11 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
           case 1:
           case 2:
             target->f30 = g_unk00adf68c;
-            ((CD3DCoreStretch2 *)&g_d3dCoreGrab)->FUN_0052d240(target);
+            ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052d240(target);
             break;
           case 3:
             target->f30 = g_unk00adf68c;
-            ((CD3DCoreStretch *)&g_d3dCoreGrab)->FUN_0052d320(target);
+            ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052d320(target);
             break;
           case 4:
             Unk_006e40d0();
@@ -656,7 +650,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     g_unk029dcd08();
   FUN_00530350();
   PcInputEndFrame();
-  ((CD3DCorePresent *)&g_d3dCoreGrab)->FUN_0052e170(0, 0, 0, 0);
+  ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052e170(0, 0, 0, 0);
   NudxFw_D3DEndCriticalSection();
   NudxInput_Clearflags();
   NuTimeBarSlotEnd(-1, 4);

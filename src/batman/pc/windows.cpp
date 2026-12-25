@@ -99,11 +99,11 @@ extern "C" void PCRenderMouseCursor(f32 size) {
 // FUNCTION: LEGOBATMAN 0x00527ef0
 extern "C" const char *GetPCStartupMessage(void) { return NULL; }
 
-struct PcSettingsSaveView {
+struct PcSettings {
   void FUN_00524330();
 };
 // GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcSettingsSaveView g_PCSettings;
+extern PcSettings g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 extern void *g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009d1380

@@ -128,9 +128,46 @@ void SetUnk029f3e1c_v(i32 v) {
   }
 }
 
-struct Zero5_00704280 {
-  i32 a, b, c, d, e;
-  Zero5_00704280();
+struct OccluderSet {
+  union {
+    struct PC_OCCLUDER_RECORD *occluders; // 0x0
+    i32 a;                                // 0x0
+  };
+  union {
+    i32 b;        // 0x4
+    u32 *indices; // 0x4
+  };
+  union {
+    i32 c;        // 0x8
+    u32 capacity; // 0x8
+  };
+  union {
+    i32 d;     // 0xc
+    u32 count; // 0xc
+  };
+  union {
+    i32 e;           // 0x10
+    u32 valid_count; // 0x10
+  };
+  bool queries_prepared;   // 0x14
+  u8 unknown_15[11];       // 0x15
+  NUMTX projection_matrix; // 0x20
+  NUMTX query_matrix;      // 0x60
+  OccluderSet();
+  ~OccluderSet();
+  void FUN_0072a940(u32, VARIPTR *, VARIPTR);
+  bool IsOccludedOBB(const NUVEC *, const NUVEC *, const NUMTX *);
+  void AddOccluder(const NUVEC *, const NUVEC *, const NUVEC *, const NUVEC *);
+  void RenderOccluders(bool) const;
+  void OnCameraSet();
+  bool IsOccludedSphere(const NUVEC *, f32);
+  void PrepareForQueries(const NUMTX *, const NUMTX *);
+  static i32 SortByDepth(const void *, const void *);
+  u32 GetCount();
+  u32 GetCapacity();
+  bool QueriesPrepared();
+  void ResetQueries();
+  void Clear();
 };
 
 struct Unk_007041d0_s {
@@ -181,38 +218,9 @@ void Unk_00704260_s::Set(u8 v) { value = v; }
 void Unk_00704270(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00704280
-Zero5_00704280::Zero5_00704280() : a(0), b(0), c(0), d(0), e(0) {}
+OccluderSet::OccluderSet() : a(0), b(0), c(0), d(0), e(0) {}
 
 // TCS layout, from saga-pc legoapi/legoapi_types.h
-struct OccluderSet { // size 0xa0
-  OccluderSet();
-  ~OccluderSet();
-  static struct numtl_s *ms_pZOnlyMtl3D;
-  static struct numtl_s *ms_pZOnlyMtl2D;
-  static struct numtl_s *ms_pAlphaMtl2D;
-  void Init(u32, VARIPTR *, VARIPTR);
-  struct PC_OCCLUDER_RECORD *occluders; // 0x00
-  u32 *indices;                         // 0x04
-  u32 capacity;                         // 0x08
-  u32 count;                            // 0x0c
-  u32 valid_count;                      // 0x10
-  bool queries_prepared;                // 0x14
-  u8 unknown_15[11];                    // 0x15
-  NUMTX projection_matrix;              // 0x20
-  NUMTX query_matrix;                   // 0x60
-  bool IsOccludedOBB(const NUVEC *, const NUVEC *, const NUMTX *);
-  void AddOccluder(const NUVEC *, const NUVEC *, const NUVEC *, const NUVEC *);
-  void RenderOccluders(bool) const;
-  void OnCameraSet();
-  bool IsOccludedSphere(const NUVEC *, f32);
-  void PrepareForQueries(const NUMTX *, const NUMTX *);
-  static i32 SortByDepth(const void *, const void *);
-  u32 GetCount();
-  u32 GetCapacity();
-  bool QueriesPrepared();
-  void ResetQueries();
-  void Clear();
-};
 
 struct PC_OCCLUDER_RECORD { // size 0xa0
   NUVEC4 vertices[4];       // 0x00
@@ -289,7 +297,7 @@ struct Cam00705500 {
 };
 
 struct PcShadowLight00705430 {
-  void SetParameterf(i32 parameter, f32 value);
+  void SetParam(i32 parameter, f32 value);
 };
 
 // GLOBAL: LEGOBATMAN 0x029f44d0
@@ -553,7 +561,7 @@ u8 *Unk_00705420(u8 *p) { return p + 0xe0; }
 // FUNCTION: LEGOBATMAN 0x00705430
 extern "C" void NuDynamicLightSetParameterf(PcShadowLight00705430 *light,
                                             i32 parameter, f32 value) {
-  light->SetParameterf(parameter, value);
+  light->SetParam(parameter, value);
 }
 
 struct NuPostFilterParams_fee10 {
@@ -3030,7 +3038,8 @@ static inline void OccluderMtlUpdate(struct numtl_s *material) {
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0072a940
-void OccluderSet::Init(u32 max_occluders, VARIPTR *buffer, VARIPTR buffer_end) {
+void OccluderSet::FUN_0072a940(u32 max_occluders, VARIPTR *buffer,
+                               VARIPTR buffer_end) {
   capacity = max_occluders;
   count = 0;
   valid_count = 0;
@@ -3257,7 +3266,7 @@ void NuOcclusionManagerRenderZPass(void) {
 // FUNCTION: LEGOBATMAN 0x0072afa0
 void NuShadowSlotAdd(ShadowSlotView *slot, int value) {
   if (slot->flag) {
-    nuspecial_shadow_manager.Add((InstSurfSlot *)slot);
+    nuspecial_shadow_manager.AddLight((InstSurfSlot *)slot);
     slot->value = value;
     g_ShadowDirty = 1;
   }

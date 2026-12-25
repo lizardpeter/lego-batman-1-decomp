@@ -22,10 +22,8 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00524ff0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct PcCfgView {
+struct PcSettings {
   void FUN_00524d80(void *a, bool b, u8 c);
-};
-struct PcCfgLoadView {
   void FUN_00524df0();
   void FUN_00524330();
 };
@@ -36,7 +34,7 @@ public:
 struct NUPAD;
 
 // GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcCfgLoadView g_PCSettings;
+extern PcSettings g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCore g_unk009d08d0;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
@@ -603,7 +601,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
     PcRegisterSaveFolder(publisher, game_title, title, parameter33);
   }
   g_unk009d08d0.PreInitialize();
-  ((PcCfgView *)&g_PCSettings)
+  ((PcSettings *)&g_PCSettings)
       ->FUN_00524d80((void *)registry_key, windowed == 1, flag);
   g_PCSettings.FUN_00524df0();
   if (flags == 0) {
@@ -744,8 +742,8 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   FUN_0072dc80((i32)buffer, end->addr);
   NuAnimInit(animation_count, buffer, *end);
   if (sound_enabled != 0) {
-    NuSoundInitV(buffer, *end, stream_channels, 1, sound_a, 2,
-                 sound_b, 3, reverb_a, 4, reverb_b, 0);
+    NuSoundInitV(buffer, *end, stream_channels, 1, sound_a, 2, sound_b, 3,
+                 reverb_a, 4, reverb_b, 0);
   }
   if (sound_a != 0 && sound_c != 0 && sound_d != 0) {
     NuSoundUnk00535970(sound_c, sound_d);

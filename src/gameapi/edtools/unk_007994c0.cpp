@@ -135,11 +135,11 @@ struct EdRegistry {
       return &((EdClass *)table_1c)[id];
     return 0;
   }
-  EdClass *Unk_00799b70(i32 id);
+  EdClass *FUN_00799b70(i32 id);
   void ClassIFaceRender(i32 class_id, void *object, i32 flags);
-  void Unk_00799c00(i32 class_id, void *object, i32 flags);
-  void Unk_00799bd0(EdClass *object_class, void *object, i32 flags);
-  void Unk_00799c40(EdClass *object_class, void *object, i32 flags);
+  void FUN_00799c00(i32 class_id, void *object, i32 flags);
+  void FUN_00799bd0(EdClass *object_class, void *object, i32 flags);
+  void FUN_00799c40(EdClass *object_class, void *object, i32 flags);
   i32 AddTable18Entry(u32 a, u32 b, u32 c, u32 d);
   u8 *GetTable14Entry(i32 index);
   u8 *GetTable18Entry(i32 index);
@@ -488,7 +488,7 @@ u8 *EdRegistry::FindTable1cEntry(char *name) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00799b70
-EdClass *EdRegistry::Unk_00799b70(i32 id) { return GetClass(id); }
+EdClass *EdRegistry::FUN_00799b70(i32 id) { return GetClass(id); }
 
 // saga: EdRegistry::ClassIFaceRender
 // FUNCTION: LEGOBATMAN 0x00799b90
@@ -501,7 +501,7 @@ void EdRegistry::ClassIFaceRender(i32 class_id, void *object, i32 flags) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00799bd0
-void EdRegistry::Unk_00799bd0(EdClass *object_class, void *object, i32 flags) {
+void EdRegistry::FUN_00799bd0(EdClass *object_class, void *object, i32 flags) {
   if (object_class != NULL && object_class->object_interface != NULL) {
     ((EdClassRenderSlots *)object_class->object_interface)
         ->Render(object, flags);
@@ -509,7 +509,7 @@ void EdRegistry::Unk_00799bd0(EdClass *object_class, void *object, i32 flags) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00799c00
-void EdRegistry::Unk_00799c00(i32 class_id, void *object, i32 flags) {
+void EdRegistry::FUN_00799c00(i32 class_id, void *object, i32 flags) {
   EdClass *object_class = GetClass(class_id);
   if (object_class != NULL && object_class->object_interface != NULL) {
     ((EdClassRenderSlots *)object_class->object_interface)
@@ -518,7 +518,7 @@ void EdRegistry::Unk_00799c00(i32 class_id, void *object, i32 flags) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00799c40
-void EdRegistry::Unk_00799c40(EdClass *object_class, void *object, i32 flags) {
+void EdRegistry::FUN_00799c40(EdClass *object_class, void *object, i32 flags) {
   if (object_class != NULL && object_class->object_interface != NULL) {
     ((EdClassRenderSlots *)object_class->object_interface)
         ->Unk_Slot14(object, flags);
@@ -1139,7 +1139,7 @@ void Unk_0079b0a0(void) {}
 void Unk_0079b0b0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x02a125cc
-extern ChainOwnerB *g_unk02a125cc;
+extern GMemPool *g_unk02a125cc;
 
 // GLOBAL: LEGOBATMAN 0x0090ae98
 extern char g_unk0090ae98[];
@@ -2870,7 +2870,7 @@ struct Unk_0079c7c0_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x0079c7c0
-void Unk_0079c7c0_s::SetName(const char *value) { name.Set(value); }
+void Unk_0079c7c0_s::SetName(const char *value) { name.Assign(value); }
 
 // GLOBAL: LEGOBATMAN 0x0090aca8
 extern char g_unk0090aca8[];
@@ -2972,7 +2972,7 @@ PlaceableDtorView::~PlaceableDtorView() {}
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x0079c930
-void Placeable::SetParams(const char *value) { params.Set(value); }
+void Placeable::SetParams(const char *value) { params.Assign(value); }
 
 struct SplinePointBlock {
   virtual ~SplinePointBlock();
@@ -2994,7 +2994,9 @@ struct EdIdentityCopy {
 };
 
 // FUNCTION: LEGOBATMAN 0x0079c940
-void PlaceableInlineView::Unk_0079c940(const char *value) { name.Set(value); }
+void PlaceableInlineView::Unk_0079c940(const char *value) {
+  name.Assign(value);
+}
 
 // FUNCTION: LEGOBATMAN 0x0079c950
 void EdIdentityCopy::CopyIdentityA(f32 *dst) {
@@ -3054,9 +3056,9 @@ static inline void EdPoolPush(ChainNodeB **head, ChainNodeB *node) {
   *head = node;
 }
 
-// ChainOwnerB::Release with the 0x60-byte bucket (index 2) of SplineKnot and
+// GMemPool::Release with the 0x60-byte bucket (index 2) of SplineKnot and
 // SplineObject folded in.
-static inline void EdPoolDelete(ChainOwnerB *pool, void *memory) {
+static inline void EdPoolDelete(GMemPool *pool, void *memory) {
   if (memory == NULL)
     return;
   pool->Unlink((char *)memory, 0x60);
@@ -3439,7 +3441,7 @@ struct ViewListItem : ViewLink {
   ViewItemList list; // 0x14
   ViewListItem();
   static void *operator new(size_t size) {
-    return g_unk02a125cc->Alloc(size, 1, (i32) "EdViewItem", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
   }
 };
 
@@ -3460,7 +3462,7 @@ ViewListItem::ViewListItem() {}
 // FUNCTION: LEGOBATMAN 0x0079cf40
 void ViewStackOwner::AddItem(char *text) {
   ViewListItem *item = new ViewListItem;
-  item->name.Set(text);
+  item->name.Assign(text);
   ViewItemList *list = &items[count - 1]->list;
   item->next = NULL;
   item->previous = (ViewLink *)list->last;

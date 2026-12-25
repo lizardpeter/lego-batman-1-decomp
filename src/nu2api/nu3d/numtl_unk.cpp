@@ -2288,14 +2288,14 @@ struct Unk72b080 {
   Unk6eaf10 *srcs[2];
   char pad294[0x2cc - 0x294];
   i32 f2cc;
-  void Init(u32 *mem, u32 end);
+  void FUN_0072b080(u32 *mem, VARIPTR end);
 };
 
 // FUNCTION: LEGOBATMAN 0x0072b070
 void Unk_0072b070(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0072b080
-void Unk72b080::Init(u32 *mem, u32 end) {
+void Unk72b080::FUN_0072b080(u32 *mem, VARIPTR end) {
   f2cc = 0;
   u8 *hdr = (u8 *)((*mem + 0xf) & 0xfffffff0);
   *mem = ((*mem + 0xf) & 0xfffffff0) + 0x20;
