@@ -1597,7 +1597,9 @@
 0094c078	-	?g_unk_0094c078@@3DA	.data	-
 0094c079	-	?g_unk0094c079@@3EA	.data	-
 0094c07c	-	?g_unk0094c07c@@3HA	.data	-
+0094c096	-	?g_unk0094c096@@3DA	.data	-
 0094c096	-	?g_unk0094c096@@3EA	.data	-
+0094c097	-	?g_unk0094c097@@3DA	.data	-
 0094c097	-	?g_unk0094c097@@3EA	.data	-
 0094c097	-	?g_unk0094c097b@@3EA	.data	-
 0094c098	-	?g_unk0094c098@@3EA	.data	-
@@ -5074,15 +5076,18 @@
 009d0fc8	-	?g_unk009d0fc8@@3PAUUnk6f3d80Tex@@A	.bss	-
 009d0fc8	-	?g_unk009d0fc8@@3PAUUnkGraphicsRenderTexture@@A	.bss	-
 009d0fc8	-	?g_unk009d0fc8@@3PAUUnkRenderTexFilter@@A	.bss	-
+009d0fc8	-	?g_unk009d0fc8_tex@@3PAUUnk6f5590Tex@@A	.bss	-
 009d0ff8	-	?g_unk009d0ff8@@3HA	.bss	-
 009d0ff8	-	?g_unk009d0ff8@@3PAUUnk6f3d80Tex@@A	.bss	-
 009d0ff8	-	?g_unk009d0ff8@@3PAUUnkGraphicsRenderTexture@@A	.bss	-
 009d0ff8	-	?g_unk009d0ff8@@3PAUUnkRenderTexFilter@@A	.bss	-
+009d0ff8	-	?g_unk009d0ff8_tex@@3PAUUnk6f5590Tex@@A	.bss	-
 009d1014	-	?g_unk009d1014@@3HA	.bss	-
 009d1018	-	?g_unk009d1018@@3HA	.bss	-
 009d101c	-	?g_unk009d101c@@3HA	.bss	-
 009d1020	-	?g_unk009d1020@@3DA	.bss	-
 009d1020	-	?g_unk009d1020@@3EA	.bss	-
+009d1021	-	?g_unk009d1021@@3DA	.bss	-
 009d1021	-	?g_unk009d1021@@3EA	.bss	-
 009d1024	-	?g_unk009d1024@@3PAHA	.bss	-
 009d104c	-	?g_unk009d104c@@3HA	.bss	-
@@ -8512,6 +8517,7 @@
 029dcbe8	4	?g_nutex_029dcbe8@@3PAUIUnknown@@A	.bss	src/nu2api/nu3d/pc/nutex_pc.cpp
 029dcbec	-	?g_nutex_029dcbec@@3PAUIDirect3DVertexShader9@@A	.bss	-
 029dcbec	4	?g_nutex_029dcbec@@3PAXA	.bss	src/nu2api/nu3d/pc/nutex_pc.cpp
+029dcbec	-	?g_unk029dcbec@@3PAXA	.bss	-
 029dcbf0	-	?g_nutex_029dcbf0@@3PAUIDirect3DPixelShader9@@A	.bss	-
 029dcbf0	4	?g_nutex_029dcbf0@@3PAXA	.bss	src/nu2api/nu3d/pc/nutex_pc.cpp
 029dcbf4	-	?g_rndr_29dcbf4@@3HA	.bss	-
@@ -8635,7 +8641,9 @@
 029dcd78	-	?g_unk029dcd78@@3HA	.bss	-
 029dcd78	-	?g_unk029dcd78@@3PAXA	.bss	-
 029dcd7c	-	?g_unk029dcd7c@@3HA	.bss	-
+029dcd7c	-	?g_unk029dcd7c_shaders@@3PAXA	.bss	-
 029dcd80	-	?g_unk029dcd80@@3HA	.bss	-
+029dcd80	-	?g_unk029dcd80_shaders@@3PAUUnk6f5590Shaders@@A	.bss	-
 029dcd84	-	?g_unk029dcd84@@3HA	.bss	-
 029dcd84	-	?g_unk029dcd84@@3PAXA	.bss	-
 029dcd88	-	?g_unk029dcd88@@3HA	.bss	-

@@ -5214,7 +5214,7 @@ addr	size	status	named	counted	name	file
 00592930	139	matches	yes	yes	Unk005929c0List::AddNode	src/gameapi/unk_005912b0.cpp
 005929c0	79	matches	yes	yes	Unk005929c0List::Add	src/gameapi/unk_005912b0.cpp
 00592a10	227	matches	yes	yes	Unk5924b0Node::Attach	src/gameapi/unk_005912b0.cpp
-00592b00	487	compiles	no	yes	Unk00592df0Obj::FUN_00592b00	src/gameapi/unk_005912b0.cpp
+00592b00	487	matches	no	yes	Unk00592df0Obj::FUN_00592b00	src/gameapi/unk_005912b0.cpp
 00592cf0	27	matches	yes	yes	Unk00592df0Obj::ReadFloat	src/gameapi/unk_005912b0.cpp
 00592d10	27	matches	yes	yes	Unk00592df0Obj::ReadInt	src/gameapi/unk_005912b0.cpp
 00592d30	112	matches	yes	yes	Unk00592d30Obj::Get	src/gameapi/unk_005912b0.cpp
@@ -8992,7 +8992,7 @@ addr	size	status	named	counted	name	file
 00669280	636	matches	no	yes	FlockRayBox_00669280	src/gameapi/gizflock_unk.cpp
 00669500	285	matches	no	yes	FlockRayBox2_00669500	src/gameapi/gizflock_unk.cpp
 00669620	183	matches	no	yes	FlockBounce_00669620	src/gameapi/gizflock_unk.cpp
-006696e0	5613	compiles	no	yes	FUN_006696e0	src/gameapi/gizflock_unk.cpp
+006696e0	5613	matches	no	yes	FUN_006696e0	src/gameapi/gizflock_unk.cpp
 0066acd0	69	matches	no	yes	FUN_0066acd0	src/gameapi/gizflock_unk.cpp
 0066ad20	50	matches	no	yes	FUN_0066ad20	src/gameapi/gizflock_unk.cpp
 0066ad60	1685	matches	no	yes	FUN_0066ad60	src/gameapi/gizflock_unk.cpp

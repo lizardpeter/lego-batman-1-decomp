@@ -33,7 +33,7 @@ bytes	.bss	all	33916048	234542
 sym	data	library	109
 sym	data	missing	7767
 sym	data	ours	1090
-sym	data	spelled	294
+sym	data	spelled	295
 sym	function	library	102
 sym	function	missing	522
 sym	function	ours	5399
