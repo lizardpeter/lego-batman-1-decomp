@@ -6498,7 +6498,7 @@ addr	size	status	named	counted	name	file
 005dbc10	150	matches	yes	yes	GizmoBlowupGenShadowMatrix	src/gameapi/gizmoblowups_unk.cpp
 005dbcb0	165	matches	yes	yes	GizmoBlowup_FindType	src/gameapi/gizmoblowups_unk.cpp
 005dbd60	17	matches	yes	yes	gizmoblowup_PreLoad	src/gameapi/gizmoblowups_unk.cpp
-005dbd80	4672	matches	yes	yes	gizmoblowup_Load	src/gameapi/gizmoblowups_unk.cpp
+005dbd80	4698	matches	yes	yes	gizmoblowup_Load	src/gameapi/gizmoblowups_unk.cpp
 005dcfe0	608	matches	no	yes	FUN_005dcfe0	src/gameapi/gizmoblowups_unk.cpp
 005dd240	852	matches	yes	yes	GizmoBlowUpOpponent	src/gameapi/gizmoblowups_unk.cpp
 005dd5a0	1098	matches	yes	yes	GizmoBlowUp_Hit	src/gameapi/gizmoblowups_unk.cpp
@@ -12669,7 +12669,7 @@ addr	size	status	named	counted	name	file
 006f50d0	968	matches	no	yes	Unk_006f50d0	src/nu2api/nu3d/unk_006f3b70.cpp
 006f54a0	87	matches	yes	yes	PCFogSetMode	src/nu2api/nu3d/unk_006f3b70.cpp
 006f5500	136	matches	no	yes	NuDebrisViewportInit_006f5500	src/nu2api/nu3d/unk_006f3b70.cpp
-006f5590	1140	compiles	no	yes	FUN_006f5590	src/nu2api/nu3d/unk_006f3b70.cpp
+006f5590	1140	matches	no	yes	FUN_006f5590	src/nu2api/nu3d/unk_006f3b70.cpp
 006f5a10	70	matches	yes	yes	NuInitDebrisRenderer	src/nu2api/nu3d/unk_006f3b70.cpp
 006f5a60	178	matches	yes	yes	AddParticleGroupToDisplayList	src/nu2api/nu3d/unk_006f3b70.cpp
 006f5b20	416	matches	no	yes	FUN_006f5b20	src/nu2api/nu3d/unk_006f3b70.cpp
@@ -13978,7 +13978,7 @@ addr	size	status	named	counted	name	file
 007317d0	379	matches	no	yes	FUN_007317d0	src/nu2api/nu3d/unk_00734e80.cpp
 00731950	241	matches	no	yes	FUN_00731950	src/nu2api/nu3d/unk_00734e80.cpp
 00731a50	277	matches	no	yes	FUN_00731a50	src/nu2api/nu3d/unk_00734e80.cpp
-00731b70	1708	compiles	no	yes	FUN_00731b70	src/nu2api/nu3d/unk_00734e80.cpp
+00731b70	1708	matches	no	yes	FUN_00731b70	src/nu2api/nu3d/unk_00734e80.cpp
 00732220	751	matches	no	yes	FUN_00732220	src/nu2api/nu3d/unk_00734e80.cpp
 00732510	25	matches	yes	yes	_NuGScnRead	src/nu2api/nu3d/unk_00734e80.cpp
 00732530	136	matches	no	yes	FUN_00732530	src/nu2api/nu3d/unk_00734e80.cpp

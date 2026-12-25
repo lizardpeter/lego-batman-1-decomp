@@ -7,7 +7,7 @@ ghidra = "12.2"
 compiler = "VC8 SP1 (cl 14.00.50727.762), x86, /O2 /Oy /GS /EHsc /MT /Gd /Gy, no LTCG, no PGO"
 # Where the matched source comes from (docs/upstream.md)
 upstream = "https://github.com/wasdhjklxyz/lb1"
-upstream_commit = "f518d86b9919fde07c95dc2ef5444ea4719dcadf"
+upstream_commit = "db9632972817a57e1bbc94991e7438f5b42aef55"
 
 # kind: "retail"    = the target
 #       "reference" = has symbols

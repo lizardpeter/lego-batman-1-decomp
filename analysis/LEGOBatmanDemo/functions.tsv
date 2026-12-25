@@ -5586,7 +5586,7 @@ symbol	file	size	result	demo_addr
 ?FUN_006f4b90@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	247	placed	006f7460
 ?FUN_006f4c90@@YAXHH@Z	nu2api/nu3d/unk_006f3b70.cpp	103	placed	006f7560
 ?FUN_006f4d60@@YAXPAUPartList_s@@PAX@Z	nu2api/nu3d/unk_006f3b70.cpp	778	placed	006f7630
-?FUN_006f5590@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1140	differs	-
+?FUN_006f5590@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1140	placed	006f7e60
 ?FUN_006f5b20@@YAXIIPAUPrimMtl@@@Z	nu2api/nu3d/unk_006f3b70.cpp	416	placed	006f83f0
 ?FUN_006f5cc0@@YAXIIPAUPrimMtl@@PAUDLMtx@@@Z	nu2api/nu3d/unk_006f3b70.cpp	410	placed	006f8590
 ?FUN_006f5e60@@YAXPAUUnk6f5e60Obj@@@Z	nu2api/nu3d/unk_006f3b70.cpp	1445	placed	006f8730
@@ -5726,7 +5726,7 @@ symbol	file	size	result	demo_addr
 ?FUN_00719950@@YAHPAUUnk719950Table@@PAE1M@Z	nu2api/nuportal_unk.cpp	214	placed	0071c230
 ?FUN_00719db0@@YAXPAUNUHGOBJ_EVAL@@PAUnumtx_s@@1@Z	nu2api/nuportal_unk.cpp	270	placed	0071c690
 ?FUN_0071a010@@YAHH@Z	nu2api/nuportal_unk.cpp	16	several	-
-?FUN_0071a020@@YAHH@Z	nu2api/nuportal_unk.cpp	16	several	-
+?FUN_0071a020@@YAHH@Z	nu2api/nuportal_unk.cpp	16	placed	0071c900
 ?FUN_0071a030@@YAPAUUnk0071a1c0Node@@PAU1@PADPAHPAM@Z	nu2api/nuportal_unk.cpp	265	placed	0071c910
 ?FUN_0071a140@@YAPAUUnk0071a1c0Node@@PAU1@HPAH@Z	nu2api/nuportal_unk.cpp	71	placed	0071ca20
 ?FUN_0071a190@@YAHPAUUnk0071a1c0Node@@@Z	nu2api/nuportal_unk.cpp	46	placed	0071ca70
@@ -5848,7 +5848,7 @@ symbol	file	size	result	demo_addr
 ?FUN_007317d0@@YAXPAUUnk007317d0Scene@@@Z	nu2api/nu3d/unk_00734e80.cpp	379	placed	007340b0
 ?FUN_00731950@@YAHPAUUnk00731950List@@H@Z	nu2api/nu3d/unk_00734e80.cpp	241	placed	00734230
 ?FUN_00731a50@@YAXPAUUnk00731950List@@@Z	nu2api/nu3d/unk_00734e80.cpp	277	placed	00734330
-?FUN_00731b70@@YAPAUUnk00731b70Scene@@PADPAITvariptr_u@@1@Z	nu2api/nu3d/unk_00734e80.cpp	1708	differs	-
+?FUN_00731b70@@YAPAUUnk00731b70Scene@@PADPAITvariptr_u@@1@Z	nu2api/nu3d/unk_00734e80.cpp	1708	placed	00734450
 ?FUN_00732220@@YAPAUUnk00731b70Scene@@PAU1@PAI@Z	nu2api/nu3d/unk_00734e80.cpp	751	placed	00734b00
 ?FUN_00732530@@YAPAUUnk00732530Obj@@PADPAITvariptr_u@@@Z	nu2api/nu3d/unk_00734e80.cpp	136	placed	00734e10
 ?FUN_007326a0@@YAPAUUnk00731b70Scene@@PAI@Z	nu2api/nu3d/unk_00734e80.cpp	20	placed	00734f80
@@ -8990,7 +8990,7 @@ symbol	file	size	result	demo_addr
 ?NuFileReadInt@@YAHH@Z	nu2api/nufile/nufile_unk.cpp	26	placed	006e1330
 ?NuFileReadShort@@YAFH@Z	nu2api/nufile/nufile_unk.cpp	27	several	-
 ?NuFileReadUnsignedChar@@YAEH@Z	nu2api/nufile/nufile_unk.cpp	31	placed	006e13d0
-?NuFileReadUnsignedInt@@YAIH@Z	nu2api/nufile/nufile_unk.cpp	26	several	-
+?NuFileReadUnsignedInt@@YAIH@Z	nu2api/nufile/nufile_unk.cpp	26	placed	006e1350
 ?NuFileReadUnsignedShort@@YAGH@Z	nu2api/nufile/nufile_unk.cpp	27	several	-
 ?NuFileReadWChar@@YAGH@Z	nu2api/nucore/nupad_gen.cpp	35	placed	006e13f0
 ?NuFileRefreshDevices@@YAHPAPAUNUFILEDEVICE@@@Z	nu2api/nucore/nupad_gen.cpp	58	placed	006d56b0
