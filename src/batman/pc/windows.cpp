@@ -3,7 +3,13 @@
 #include "windows_api.h"
 
 #include "../../nu2api/nucore/common.h"
+#include "../cd3dinput.h"
+#include <objbase.h>
+#include <stdlib.h>
 #include <string.h>
+#include <windows.h>
+
+#include <dbt.h>
 
 #include "../../nu2api/nu3d/numtl_unk_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
@@ -105,30 +111,12 @@ struct PcSettings {
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern PcSettings g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
-extern void *g_hwnd_0ad31c4;
+extern HWND g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009d1380
 extern u32 g_pcScreenSaverEnabled;
-struct PC_STICKYKEYS_V {
-  u32 cbSize;
-  u32 dwFlags;
-};
-struct PC_FILTERKEYS_V {
-  u32 cbSize;
-  u32 dwFlags;
-  u32 iWaitMSec;
-  u32 iDelayMSec;
-  u32 iRepeatMSec;
-  u32 iBounceMSec;
-};
-extern PC_STICKYKEYS_V PcStickyKeys;
-extern PC_STICKYKEYS_V PcToggleKeys;
-extern PC_FILTERKEYS_V PcFilterKeys;
-__declspec(dllimport) i32 __stdcall DestroyWindow(void *hwnd);
-__declspec(dllimport) void __stdcall CoUninitialize(void);
-__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param,
-                                                          void *data,
-                                                          u32 flags);
-__declspec(dllimport) u32 __stdcall SetThreadExecutionState(u32 flags);
+extern STICKYKEYS PcStickyKeys;
+extern TOGGLEKEYS PcToggleKeys;
+extern FILTERKEYS PcFilterKeys;
 void NudxFw_ReleaseThumbnailScreenshotData();
 void NuRndrShutdown_00528ea0(void);
 void PcDestroyPlatform(void);
@@ -142,12 +130,16 @@ extern "C" __declspec(noinline) void FUN_00527f00(void) {
   NuRndrShutdown_00528ea0();
   PcDestroyPlatform();
   CoUninitialize();
-  SystemParametersInfoA(0x11, g_pcScreenSaverEnabled, 0, 2);
-  SystemParametersInfoA(0x3b, 8, &PcStickyKeys, 0);
-  SystemParametersInfoA(0x35, 8, &PcToggleKeys, 0);
-  SystemParametersInfoA(0x33, 0x18, &PcFilterKeys, 0);
+  SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_pcScreenSaverEnabled, 0,
+                        SPIF_SENDCHANGE);
+  SystemParametersInfoA(SPI_SETSTICKYKEYS, sizeof(PcStickyKeys), &PcStickyKeys,
+                        0);
+  SystemParametersInfoA(SPI_SETTOGGLEKEYS, sizeof(PcToggleKeys), &PcToggleKeys,
+                        0);
+  SystemParametersInfoA(SPI_SETFILTERKEYS, sizeof(PcFilterKeys), &PcFilterKeys,
+                        0);
   RelaunchMediaCenterIfNecessary();
-  SetThreadExecutionState(0x80000000);
+  SetThreadExecutionState(ES_CONTINUOUS);
 }
 
 extern void *g_hinst_00ad31c0;
@@ -167,13 +159,18 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
                                       i32 ncmdshow) {
   g_hinst_00ad31c0 = hinst;
   g_ncmdshow_00ad31c8 = ncmdshow;
-  SystemParametersInfoA(0x3a, 8, &PcStickyKeys, 0);
-  SystemParametersInfoA(0x34, 8, &PcToggleKeys, 0);
-  SystemParametersInfoA(0x32, 0x18, &PcFilterKeys, 0);
+  SystemParametersInfoA(SPI_GETSTICKYKEYS, sizeof(PcStickyKeys), &PcStickyKeys,
+                        0);
+  SystemParametersInfoA(SPI_GETTOGGLEKEYS, sizeof(PcToggleKeys), &PcToggleKeys,
+                        0);
+  SystemParametersInfoA(SPI_GETFILTERKEYS, sizeof(PcFilterKeys), &PcFilterKeys,
+                        0);
   SetAccessibility(0);
-  SystemParametersInfoA(0x10, 0, &g_pcScreenSaverEnabled, 2);
-  SystemParametersInfoA(0x11, 0, 0, 2);
-  SetThreadExecutionState(0x80000003);
+  SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0, &g_pcScreenSaverEnabled,
+                        SPIF_SENDCHANGE);
+  SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, 0, 0, SPIF_SENDCHANGE);
+  SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED |
+                          ES_DISPLAY_REQUIRED);
   CpuDetectFeatures();
   g_fn_02a17d80(0, 2);
   NuLanguageSet(2);
@@ -187,7 +184,6 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
 }
 
 extern "C" void FUN_00527f00(void);
-extern "C" __declspec(noreturn) void exit(int);
 // from saga-pc nu2api/pc_window.cpp
 // FUNCTION: LEGOBATMAN 0x00528050
 extern "C" void PcQuitToWindows(void) {
@@ -195,11 +191,8 @@ extern "C" void PcQuitToWindows(void) {
   exit(0);
 }
 
-typedef i32(__cdecl *PcWindowCallback)(void *hwnd, u32 msg, u32 wparam,
+typedef i32(__cdecl *PcWindowCallback)(HWND hwnd, u32 msg, u32 wparam,
                                        u32 lparam, i32 *handled);
-struct Unk0051e910 {
-  void Set(float a, int b);
-};
 // GLOBAL: LEGOBATMAN 0x009d10e8
 extern PcWindowCallback g_pcWindowCallbacks[];
 // GLOBAL: LEGOBATMAN 0x009d137c
@@ -227,25 +220,19 @@ extern f32 g_pcMouseY;
 // GLOBAL: LEGOBATMAN 0x009d1370
 extern i32 g_unk009d1370;
 // GLOBAL: LEGOBATMAN 0x009d1170
-extern void *g_unk009d1170;
-// GLOBAL: LEGOBATMAN 0x009d0888
-extern Unk0051e910 nu_keyboard_owner;
+extern HCURSOR g_unk009d1170;
 // GLOBAL: LEGOBATMAN 0x00851120
 extern f32 g_unk00851120;
 // GLOBAL: LEGOBATMAN 0x00850fe4
 extern f32 g_unk00850fe4;
-__declspec(dllimport) void __stdcall PostQuitMessage(i32 code);
-__declspec(dllimport) i32 __stdcall DefWindowProcA(void *hwnd, u32 msg,
-                                                   u32 wparam, u32 lparam);
-__declspec(dllimport) void *__stdcall SetCursor(void *cursor);
-extern "C" __declspec(noreturn) void __cdecl _exit(int);
 i32 FUN_0052fee0();
 extern "C" i32 PCDeviceShowCursor(i32 show);
 extern "C" void PcKeyUp(i32 scan_code);
 extern "C" void PcKeyDown(i32 scan_code);
 
 // FUNCTION: LEGOBATMAN 0x00528060
-i32 __stdcall FUN_00528060(void *hwnd, u32 msg, u32 wparam, u32 lparam) {
+LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
+                              LPARAM lparam) {
   for (i32 i = 0; i < g_pcWindowCallbackCount; i++) {
     i32 handled = 0;
     i32 r = g_pcWindowCallbacks[i](hwnd, msg, wparam, lparam, &handled);
@@ -254,40 +241,40 @@ i32 __stdcall FUN_00528060(void *hwnd, u32 msg, u32 wparam, u32 lparam) {
     }
   }
   switch (msg) {
-  case 8:
+  case WM_KILLFOCUS:
     g_unk0094d3a0 = 0;
     return 0;
-  case 3: {
+  case WM_MOVE: {
     u32 w = (u16)lparam;
-    u32 h = lparam >> 16;
+    u32 h = (u32)lparam >> 16;
     g_pcClientX = w;
     g_pcClientY = h;
   }
     return 0;
-  case 5: {
+  case WM_SIZE: {
     u32 w = (u16)lparam;
-    u32 h = lparam >> 16;
+    u32 h = (u32)lparam >> 16;
     g_unk0094d3c0 = w;
     g_unk0094d3c4 = h;
     g_unk0094c054 = w;
     g_unk0094c058 = h;
   }
     return 0;
-  case 2:
+  case WM_DESTROY:
     g_unk00ad31bc = 1;
     PostQuitMessage(0);
     return 0;
-  case 0x10:
+  case WM_CLOSE:
     g_unk00ad31bc = 1;
     FUN_00527f00();
     _exit(0);
-  case 0x1c:
+  case WM_ACTIVATEAPP:
     if (wparam == 0) {
       wparam = 0;
     } else {
       wparam = 1;
     }
-  case 6:
+  case WM_ACTIVATE:
     if ((u16)wparam != 0) {
       g_unk0094d3a0 = 1;
       if (FUN_0052fee0()) {
@@ -304,7 +291,7 @@ i32 __stdcall FUN_00528060(void *hwnd, u32 msg, u32 wparam, u32 lparam) {
     }
     g_unk0094d3a0 = 0;
     return 0;
-  case 0x20:
+  case WM_SETCURSOR:
     if (FUN_0052fee0()) {
       return 0;
     }
@@ -316,80 +303,34 @@ i32 __stdcall FUN_00528060(void *hwnd, u32 msg, u32 wparam, u32 lparam) {
     SetCursor(0);
     PCDeviceShowCursor(0);
     return 0;
-  case 0x101:
+  case WM_KEYUP:
     PcKeyUp((i32)(((i32)lparam >> 1 & 0xff80ffff) | lparam) >> 16 & 0xff);
     return 0;
-  case 0x100:
+  case WM_KEYDOWN:
     PcKeyDown((i32)(((i32)lparam >> 1 & 0xff80ffff) | lparam) >> 16 & 0xff);
     return 0;
   default:
     return DefWindowProcA(hwnd, msg, wparam, lparam);
-  case 0x281:
-    return DefWindowProcA(hwnd, 0x281, wparam, 0);
-  case 0x219:
-    if (wparam == 7 || wparam == 0x8000) {
-      nu_keyboard_owner.Set(g_unk00851120, 3);
+  case WM_IME_SETCONTEXT:
+    return DefWindowProcA(hwnd, WM_IME_SETCONTEXT, wparam, 0);
+  case WM_DEVICECHANGE:
+    if (wparam == DBT_DEVNODES_CHANGED || wparam == DBT_DEVICEARRIVAL) {
+      d3dInput.ResetDetectionTimer(g_unk00851120, 3);
     }
-  case 0x104:
+  case WM_SYSKEYDOWN:
     return 1;
-  case 0x200:
+  case WM_MOUSEMOVE:
     g_pcMouseX = (f32)(u16)lparam / (f32)g_unk0094d3c0;
-    g_pcMouseY = (f32)(u16)(lparam >> 16) / (f32)g_unk0094d3c4;
+    g_pcMouseY = (f32)(u16)((u32)lparam >> 16) / (f32)g_unk0094d3c4;
     return 0;
   }
 }
 
-struct HINSTANCE__;
-struct HWND__;
-struct PC_WNDCLASSEXA {
-  u32 cbSize;
-  u32 style;
-  i32(__stdcall *lpfnWndProc)(void *hwnd, u32 msg, u32 wparam, u32 lparam);
-  i32 cbClsExtra;
-  i32 cbWndExtra;
-  HINSTANCE__ *hInstance;
-  void *hIcon;
-  void *hCursor;
-  void *hbrBackground;
-  const char *lpszMenuName;
-  const char *lpszClassName;
-  void *hIconSm;
-};
-struct PC_MSG {
-  u32 data[7];
-};
-struct PC_RECT {
-  i32 left;
-  i32 top;
-  i32 right;
-  i32 bottom;
-};
-__declspec(dllimport) void *__stdcall LoadIconA(HINSTANCE__ *instance,
-                                                const char *name);
-__declspec(dllimport) void *__stdcall LoadCursorA(HINSTANCE__ *instance,
-                                                  const char *name);
-__declspec(dllimport)
-u16 __stdcall RegisterClassExA(const PC_WNDCLASSEXA *window_class);
-__declspec(dllimport) i32 __stdcall MessageBoxA(HWND__ *hwnd, const char *text,
-                                                const char *caption, u32 type);
-__declspec(dllimport) i32 __stdcall AdjustWindowRect(PC_RECT *rect, u32 style,
-                                                     i32 menu);
-__declspec(dllimport)
-HWND__ *__stdcall CreateWindowExA(u32 ex_style, const char *class_name,
-                                  const char *window_name, u32 style, i32 x,
-                                  i32 y, i32 width, i32 height, HWND__ *parent,
-                                  void *menu, HINSTANCE__ *instance,
-                                  void *param);
-__declspec(dllimport) i32 __stdcall ShowWindow(HWND__ *hwnd, i32 show);
-__declspec(dllimport) i32 __stdcall UpdateWindow(HWND__ *hwnd);
-__declspec(dllimport) i32 __stdcall SendMessageA(HWND__ *hwnd, u32 msg,
-                                                 u32 wparam, void *lparam);
-extern "C" void *memset(void *dst, int value, unsigned int size);
-i32 NuPCCreateWindowFromHWnd(HWND__ *hwnd, i32 show);
+i32 NuPCCreateWindowFromHWnd(HWND hwnd, i32 show);
 // GLOBAL: LEGOBATMAN 0x009d1154
-extern PC_WNDCLASSEXA g_pcWindowClass;
+extern WNDCLASSEXA g_pcWindowClass;
 // GLOBAL: LEGOBATMAN 0x009d1184
-extern PC_MSG g_pcWindowMessage;
+extern MSG g_pcWindowMessage;
 // GLOBAL: LEGOBATMAN 0x009d0a30
 extern i32 g_unk009d0a30;
 // GLOBAL: LEGOBATMAN 0x009d0ed8
@@ -405,27 +346,27 @@ extern i32 g_unk0094d3a4;
 
 // from saga-pc nu2api/pc_window.cpp (CreateGameWindow)
 // FUNCTION: LEGOBATMAN 0x00528460
-i32 NuPCCreateWindow(HINSTANCE__ *instance, i32 show, i32 icon_resource) {
-  void *icon = LoadIconA(instance, (const char *)(u32)(u16)icon_resource);
+i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
+  HICON icon = LoadIconA(instance, MAKEINTRESOURCEA(icon_resource));
   memset(&g_pcWindowMessage, 0, sizeof(g_pcWindowMessage));
   g_pcWindowClass.cbSize = sizeof(g_pcWindowClass);
-  g_pcWindowClass.style = 3;
+  g_pcWindowClass.style = CS_HREDRAW | CS_VREDRAW;
   g_pcWindowClass.lpfnWndProc = FUN_00528060;
   g_pcWindowClass.cbClsExtra = 0;
   g_pcWindowClass.cbWndExtra = 0;
   g_pcWindowClass.hInstance = instance;
   g_pcWindowClass.hIcon = icon;
   g_pcWindowClass.hIconSm = icon;
-  g_pcWindowClass.hCursor = LoadCursorA(0, (const char *)0x7f00);
-  g_pcWindowClass.hbrBackground = (void *)6;
+  g_pcWindowClass.hCursor = LoadCursorA(0, (const char *)IDC_ARROW);
+  g_pcWindowClass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
   g_pcWindowClass.lpszMenuName = 0;
   g_pcWindowClass.lpszClassName = "TTalesWindow";
   if (!RegisterClassExA(&g_pcWindowClass)) {
-    MessageBoxA(0, "Window Registration Failed!", "Error!", 0x30);
+    MessageBoxA(0, "Window Registration Failed!", "Error!", MB_ICONWARNING);
     return 0;
   }
-  u32 style = g_unk009d0a30 == 1 ? 0xcf0000 : 0x90000000;
-  PC_RECT rect;
+  u32 style = g_unk009d0a30 == 1 ? WS_OVERLAPPEDWINDOW : WS_POPUP | WS_VISIBLE;
+  RECT rect;
   rect.left = g_unk0094c05c;
   rect.top = g_unk0094c060;
   i32 width = g_unk0094c054;
@@ -441,11 +382,11 @@ i32 NuPCCreateWindow(HINSTANCE__ *instance, i32 show, i32 icon_resource) {
   AdjustWindowRect(&rect, style, 0);
   rect.right -= rect.left;
   rect.bottom -= rect.top;
-  HWND__ *window = CreateWindowExA(
-      0, "TTalesWindow", (const char *)g_unk0094d3a4, style, rect.left,
-      rect.top, rect.right, rect.bottom, 0, 0, instance, 0);
+  HWND window = CreateWindowExA(0, "TTalesWindow", (const char *)g_unk0094d3a4,
+                                style, rect.left, rect.top, rect.right,
+                                rect.bottom, 0, 0, instance, 0);
   if (!window) {
-    MessageBoxA(window, "Window Creation Failed!", "Error!", 0x30);
+    MessageBoxA(window, "Window Creation Failed!", "Error!", MB_ICONWARNING);
     return 0;
   }
   i32 result = NuPCCreateWindowFromHWnd(window, show);
@@ -453,8 +394,8 @@ i32 NuPCCreateWindow(HINSTANCE__ *instance, i32 show, i32 icon_resource) {
     ShowWindow(window, show);
     UpdateWindow(window);
   }
-  SendMessageA(window, 0x80, 1, icon);
-  SendMessageA(window, 0x80, 0, icon);
+  SendMessageA(window, WM_SETICON, ICON_BIG, (LPARAM)icon);
+  SendMessageA(window, WM_SETICON, ICON_SMALL, (LPARAM)icon);
   return result;
 }
 

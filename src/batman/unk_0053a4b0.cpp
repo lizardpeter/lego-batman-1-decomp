@@ -122,17 +122,77 @@ extern void(__stdcall *g_unk02a17938)(void *);
 
 struct SqSoundBuffer;
 
-struct Unk539a10 {
-  char pad0[8];
-  volatile i32 mode;
-  char pad0c[0x54 - 0xc];
-  SqSoundBuffer *sub;
-  char pad58[0x88 - 0x58];
-  char lock88[0x18];
-  char locka0[0x3f4 - 0xa0];
-  i32 flag3f4;
+struct Unk539930Sub;
+struct Unk539b10Del;
+struct Unk539b10Obj;
+struct UnkNuSoundObj {
+  i32 state; // 0x0
+  u8 pad4[0x8 - 0x4];
+  union {
+    i32 mode_8;        // 0x8
+    volatile i32 mode; // 0x8
+  };
+  i32 f0c;          // 0xc
+  volatile i32 f10; // 0x10
+  volatile i32 f14; // 0x14
+  u8 pad18[0x54 - 0x18];
+  union {
+    SqSoundBuffer *sub;   // 0x54
+    Unk539930Sub *sub_54; // 0x54
+    Unk539b10Obj *obj54;  // 0x54
+  };
+  i32 f58; // 0x58
+  i32 h5c; // 0x5c
+  union {
+    i32 h60;     // 0x60
+    void *event; // 0x60
+  };
+  void *p64; // 0x64
+  i32 f68;   // 0x68
+  u8 pad6c[0x70 - 0x6c];
+  union {
+    struct {
+      char lock70[0x18]; // 0x70
+      char lock88[0x18]; // 0x88
+      char cs_a0[1];     // 0xa0
+      u8 pada1_lock70[0xb8 - 0xa1];
+      i32 items_b8[0x20]; // 0xb8
+      i32 extra[0x20];    // 0x138
+      i32 count;          // 0x1b8
+      i32 head;           // 0x1bc
+      i32 tail;           // 0x1c0
+      u8 pad1c4_lock70[0x1dc - 0x1c4];
+      Unk539b10Del *p1dc; // 0x1dc
+      char name[0x104];   // 0x1e0
+      u8 pad2e4_lock70[0x3ec - 0x2e4];
+      f32 value; // 0x3ec
+    };
+    struct {
+      char cs[0x48];   // 0x70
+      i32 items[0x40]; // 0xb8
+    };
+    struct {
+      u8 pad70_lock70[0xa0 - 0x70];
+      char locka0_a0[0x1dc - 0xa0]; // 0xa0
+    };
+    struct {
+      u8 pad70_lock70[0xa0 - 0x70];
+      char locka0[0x3f4 - 0xa0]; // 0xa0
+    };
+  };
+  i32 flag3f4; // 0x3f4
   void Unlock();
   void Release();
+  int SetValue(i32 v);
+  bool Contains(i32 v);
+  i32 Push(i32 a, i32 b);
+  i32 FUN_005398d0();
+  i32 FUN_00539860(const char *s, f32 v);
+  i32 FUN_005398f0();
+  i32 FUN_00539910();
+  i32 FUN_005398b0(i32 b);
+  int GetStatus();
+  void Shutdown();
 };
 
 struct Unk539990 {
@@ -151,24 +211,6 @@ struct Unk539930SubVtbl {
 struct Unk539930Sub {
   Unk539930SubVtbl *vtbl;
 };
-struct Unk539930 {
-  char pad0[0x10];
-  volatile i32 f10;
-  volatile i32 f14;
-  char pad18[0x54 - 0x18];
-  Unk539930Sub *sub;
-  char pad58[0xa0 - 0x58];
-  char cs[1];
-  int SetValue(i32 v);
-};
-
-struct Unk539480 {
-  char pad0[0x70];
-  char cs[0x48];
-  i32 items[0x40];
-  i32 count;
-  bool Contains(i32 v);
-};
 
 struct Unk539420 {
   char pad0[0x70];
@@ -182,27 +224,14 @@ struct Unk539420 {
 
 extern void(__stdcall *g_unk02a17950)(void *);
 
-struct Unk5393a0 {
-  char pad0[0x60];
-  void *event;
-  char pad64[0x70 - 0x64];
-  char cs[0x48];
-  i32 items[0x20];
-  i32 extra[0x20];
-  i32 count;
-  i32 head;
-  i32 tail;
-  i32 Push(i32 a, i32 b);
-};
-
 extern char g_unk008a6ad4[];
 
 // FUNCTION: LEGOBATMAN 0x005393a0
-i32 Unk5393a0::Push(i32 a, i32 b) {
+i32 UnkNuSoundObj::Push(i32 a, i32 b) {
   i32 r = 0;
   g_unk02a17938(cs);
   if (count < 0x20) {
-    items[tail] = a;
+    items_b8[tail] = a;
     extra[tail] = b;
     r = 1;
     tail = (tail + 1) & 0x1f;
@@ -232,7 +261,7 @@ i32 Unk539420::Pop(i32 *out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00539480
-bool Unk539480::Contains(i32 v) {
+bool UnkNuSoundObj::Contains(i32 v) {
   bool found = false;
   g_unk02a17938(cs);
   for (i32 i = 0; i != count; i++) {
@@ -514,20 +543,8 @@ i32 SoundQueue::FillBuffer(i32 bytes, u32 flags) {
   return filled;
 }
 
-struct Unk5398d0 : Unk5393a0 {
-  i32 Fn();
-};
-
-struct Unk539860 : Unk5393a0 {
-  char pad1c4[0x1e0 - 0x1c4];
-  char name[0x104];
-  char pad2e4[0x3ec - 0x2e4];
-  f32 value;
-  i32 Fn(const char *s, f32 v);
-};
-
 // FUNCTION: LEGOBATMAN 0x00539860
-i32 Unk539860::Fn(const char *s, f32 v) {
+i32 UnkNuSoundObj::FUN_00539860(const char *s, f32 v) {
   if (this == 0)
     return 0;
   if (*(i32 *)this == 0)
@@ -538,7 +555,7 @@ i32 Unk539860::Fn(const char *s, f32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005398d0
-i32 Unk5398d0::Fn() {
+i32 UnkNuSoundObj::FUN_005398d0() {
   if (this == 0)
     return 0;
   if (*(i32 *)this == 0)
@@ -546,12 +563,8 @@ i32 Unk5398d0::Fn() {
   return Push(3, 0);
 }
 
-struct Unk5398f0 : Unk5393a0 {
-  i32 Fn();
-};
-
 // FUNCTION: LEGOBATMAN 0x005398f0
-i32 Unk5398f0::Fn() {
+i32 UnkNuSoundObj::FUN_005398f0() {
   if (this == 0)
     return 0;
   if (*(i32 *)this == 0)
@@ -559,12 +572,8 @@ i32 Unk5398f0::Fn() {
   return Push(4, 0);
 }
 
-struct Unk539910 : Unk5393a0 {
-  i32 Fn();
-};
-
 // FUNCTION: LEGOBATMAN 0x00539910
-i32 Unk539910::Fn() {
+i32 UnkNuSoundObj::FUN_00539910() {
   if (this == 0)
     return 0;
   if (*(i32 *)this == 0)
@@ -572,12 +581,8 @@ i32 Unk539910::Fn() {
   return Push(5, 0);
 }
 
-struct Unk5398b0 : Unk5393a0 {
-  i32 Fn(i32 b);
-};
-
 // FUNCTION: LEGOBATMAN 0x005398b0
-i32 Unk5398b0::Fn(i32 b) {
+i32 UnkNuSoundObj::FUN_005398b0(i32 b) {
   if (this == 0)
     return 0;
   if (*(i32 *)this == 0)
@@ -586,19 +591,19 @@ i32 Unk5398b0::Fn(i32 b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00539930
-int Unk539930::SetValue(i32 v) {
+int UnkNuSoundObj::SetValue(i32 v) {
   if (this == NULL) {
     return 0;
   }
   f14;
-  g_unk02a17938(cs);
-  Unk539930Sub *s = sub;
+  g_unk02a17938(cs_a0);
+  Unk539930Sub *s = sub_54;
   f10 = v;
   if (s != NULL) {
-    s->vtbl->slot3c(sub, f10);
+    s->vtbl->slot3c(sub_54, f10);
     f14 = f10;
   }
-  g_unk02a17934(cs);
+  g_unk02a17934(cs_a0);
   return 1;
 }
 
@@ -616,27 +621,20 @@ int Unk539990::Check() {
   return 0;
 }
 
-struct Unk5399c0 {
-  char pad0[8];
-  i32 mode;
-  i32 f0c;
-  int Calc();
-};
-
 // FUNCTION: LEGOBATMAN 0x005399c0
-int Unk5399c0::Calc() {
+int UnkNuSoundObj::GetStatus() {
   if (this == NULL)
     return 0;
-  if (((Unk539480 *)this)->Contains(3))
+  if (((UnkNuSoundObj *)this)->Contains(3))
     return 2;
-  volatile i32 *pm = &mode;
+  volatile i32 *pm = &mode_8;
   if (*pm == 2 || (*pm == 3 && f0c != 0))
     return 1;
   return ((Unk539990 *)this)->Check() ? 0 : 2;
 }
 
 // FUNCTION: LEGOBATMAN 0x00539a10
-void Unk539a10::Unlock() {
+void UnkNuSoundObj::Unlock() {
   if (this != NULL) {
     EnterCriticalSection((CRITICAL_SECTION *)lock88);
     EnterCriticalSection((CRITICAL_SECTION *)locka0);
@@ -659,7 +657,7 @@ struct Unk539ac0 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00539a60
-void Unk539a10::Release() {
+void UnkNuSoundObj::Release() {
   if (this != NULL && flag3f4 != 0) {
     EnterCriticalSection((CRITICAL_SECTION *)locka0);
     if (mode == 2 && sub != NULL) {
@@ -701,36 +699,18 @@ struct Unk539b10Obj {
 struct Unk539b10Del {
   virtual ~Unk539b10Del();
 };
-struct Unk539b10 {
-  i32 state;
-  char pad4[0x54 - 4];
-  Unk539b10Obj *obj54;
-  i32 f58;
-  i32 h5c;
-  i32 h60;
-  void *p64;
-  i32 f68;
-  char pad6c[4];
-  char lock70[0x18];
-  char lock88[0x18];
-  char locka0[0x1dc - 0xa0];
-  Unk539b10Del *p1dc;
-  char pad1e0[0x3f4 - 0x1e0];
-  i32 flag3f4;
-  void Shutdown();
-};
 
 // FUNCTION: LEGOBATMAN 0x00539b10
-void Unk539b10::Shutdown() {
+void UnkNuSoundObj::Shutdown() {
   if (this != NULL) {
     if (state != 0) {
       if (flag3f4 != 0) {
-        ((Unk539a10 *)this)->Release();
+        ((UnkNuSoundObj *)this)->Release();
       }
       if (state != 0) {
-        ((Unk5393a0 *)this)->Push(3, 0);
+        ((UnkNuSoundObj *)this)->Push(3, 0);
       }
-      ((Unk5393a0 *)this)->Push(6, 0);
+      ((UnkNuSoundObj *)this)->Push(6, 0);
       if (f68 != 0) {
         void(__stdcall * sleep)(i32) = g_unk02a1790c;
         do {
@@ -743,7 +723,7 @@ void Unk539b10::Shutdown() {
     }
     void(__stdcall * del)(void *) = g_unk02a17958;
     p1dc = NULL;
-    del(locka0);
+    del(locka0_a0);
     del(lock88);
     del(lock70);
     void(__stdcall * close)(i32) = g_unk02a17954;

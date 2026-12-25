@@ -820,8 +820,8 @@ i32 PC_CtrlConfigGetPlayerPort(i32 player) {
   return pc_ctrl_port[player];
 }
 
-extern "C" struct PC_INPUT_CONFIG *PcInput_FindConfig(u8 mask, i32 port,
-                                                      i32 key);
+extern "C" struct KNOWNJOYPADMAPPINGS *PcInput_FindConfig(u8 mask, i32 port,
+                                                          i32 key);
 extern "C" i32 PcInput_GetValue_0051ff80();
 extern "C" i32 PcInputIsMouseDevice(i32 port);
 extern "C" i32 PcInputIsJoystickDevice(i32 port);

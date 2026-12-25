@@ -10,6 +10,7 @@
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 
+#include "../../batman/cd3dinput.h"
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/unk_004091a0_api.h"
 #include "../numath/nutrig_gen_api.h"
@@ -52,14 +53,10 @@ struct CD3DCore {
                           unsigned int depth);
   void BuildDeviceFromResolution(i32 reposition);
 };
-struct Unk00528e60Obj {
-  void FUN_00523ea0(i32 a, i32 b);
-};
 extern char g_unk_0094c078;
 extern i32 g_unk_009d58f4;
 extern CNuConsole g_nuConsole;
 extern CD3DCore g_d3dCoreGrab;
-extern Unk00528e60Obj g_unk_009d0888;
 void FUN_006ef490(void);
 
 struct Unk_00528e30_s {
@@ -95,7 +92,7 @@ void FUN_00528e60(i32 a, i32 b) {
     g_unk_009d58f4 = NuThreadCreateCriticalSection();
   }
   g_d3dCoreGrab.FUN_0052e2d0();
-  g_unk_009d0888.FUN_00523ea0(a, b);
+  d3dInput.Initialize((HWND)a, (HINSTANCE)b);
   FUN_006ef490();
   g_nuConsole.Initialize();
 }
@@ -522,12 +519,6 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
 
 extern i32 pc_value_009d5900;
 
-struct NuKeyboardOwner {
-  i32 SetMouseExclusive(i32 value);
-  void FUN_0051eb40();
-};
-extern NuKeyboardOwner g_unk009d0888;
-
 struct GammaRampView {
   unsigned short red[256];
   unsigned short green[256];
@@ -639,7 +630,7 @@ PCTextureGetLevelDesc(PC_TEXTURE_RESOURCE *texture, u32 level) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00529b90
-void FUN_00529b90(void) { g_unk009d0888.FUN_0051eb40(); }
+void FUN_00529b90(void) { d3dInput.ReInitialize(); }
 
 // FUNCTION: LEGOBATMAN 0x00529ba0
 void Unk_00529ba0(void) {}
@@ -654,7 +645,7 @@ i32 FUN_00529bb0(void) {
 
 // FUNCTION: LEGOBATMAN 0x00529bc0
 extern "C" i32 NudxInput_SetMouseExclusive(i32 value) {
-  return g_unk009d0888.SetMouseExclusive(value);
+  return d3dInput.SetMouseExclusive(value);
 }
 
 // FUNCTION: LEGOBATMAN 0x00529bf0

@@ -62,30 +62,12 @@ void PC_WINDOW_OPTIONS::SetWindowX(i32 value) { window_x = value; }
 // FUNCTION: LEGOBATMAN 0x00526360
 void PC_WINDOW_OPTIONS::SetWindowY(i32 value) { window_y = value; }
 
-struct PC_STICKYKEYS { // size 0x8
-  u32 cbSize;
-  u32 dwFlags;
-};
-
-struct PC_FILTERKEYS { // size 0x18
-  u32 cbSize;
-  u32 dwFlags;
-  u32 iWaitMSec;
-  u32 iDelayMSec;
-  u32 iRepeatMSec;
-  u32 iBounceMSec;
-};
-
-__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param,
-                                                          void *data,
-                                                          u32 flags);
-
 // GLOBAL: LEGOBATMAN 0x0094d3cc
-PC_STICKYKEYS PcStickyKeys = {sizeof(PC_STICKYKEYS)};
+STICKYKEYS PcStickyKeys = {sizeof(STICKYKEYS)};
 // GLOBAL: LEGOBATMAN 0x0094d3d4
-PC_STICKYKEYS PcToggleKeys = {sizeof(PC_STICKYKEYS)};
+TOGGLEKEYS PcToggleKeys = {sizeof(TOGGLEKEYS)};
 // GLOBAL: LEGOBATMAN 0x0094d3dc
-PC_FILTERKEYS PcFilterKeys = {sizeof(PC_FILTERKEYS)};
+FILTERKEYS PcFilterKeys = {sizeof(FILTERKEYS)};
 
 struct Unk_00526370_s {
   u8 unk_00[0x484];
@@ -132,17 +114,17 @@ extern "C" void SetAccessibility(u8 restore) {
     SystemParametersInfoA(0x35, sizeof(PcToggleKeys), &PcToggleKeys, 0);
     SystemParametersInfoA(0x33, sizeof(PcFilterKeys), &PcFilterKeys, 0);
   } else {
-    PC_STICKYKEYS sticky = PcStickyKeys;
+    STICKYKEYS sticky = PcStickyKeys;
     if (!(sticky.dwFlags & 1)) {
       sticky.dwFlags &= ~12;
       SystemParametersInfoA(0x3b, sizeof(sticky), &sticky, 0);
     }
-    PC_STICKYKEYS toggle = PcToggleKeys;
+    TOGGLEKEYS toggle = PcToggleKeys;
     if (!(toggle.dwFlags & 1)) {
       toggle.dwFlags &= ~12;
       SystemParametersInfoA(0x35, sizeof(toggle), &toggle, 0);
     }
-    PC_FILTERKEYS filter = PcFilterKeys;
+    FILTERKEYS filter = PcFilterKeys;
     if (!(filter.dwFlags & 1)) {
       filter.dwFlags &= ~12;
       SystemParametersInfoA(0x33, sizeof(filter), &filter, 0);
