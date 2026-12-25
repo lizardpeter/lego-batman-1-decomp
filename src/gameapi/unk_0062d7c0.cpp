@@ -1,10 +1,20 @@
 // gameapi/unk_0062d7c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0062d7c0_api.h"
+
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../batman/levels_unk_api.h"
+#include "../batman/text_unk_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "characters_unk_api.h"
+#include "unk_0062bf50_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0062d7c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -45,21 +55,12 @@ struct MISSIONSYS_s {
 };
 typedef struct MISSIONSYS_s MISSIONSYS;
 
-void ResetTimer(TIMER_s *, float);
-
 void Cheats_TurnOff(i32 cheat);
 
 #include "../nu2api/nufile/nufpar.h"
 #include <string.h>
 i32 NuFParGetWord(NUFPAR *parser);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-i32 CharIDFromName(char *name);
 struct LEVELDATA_s;
-LEVELDATA_s *Level_FindByName(char *name, i32 *idx_out);
-void Unk_0062d7b0(char *file);
 // FUNCTION: LEGOBATMAN 0x0062d7e0
 MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
                                VARIPTR *buffer_end, MISSIONSAVE *save) {
@@ -137,7 +138,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
       }
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (temporary.count <= 0) {
     return 0;
   }

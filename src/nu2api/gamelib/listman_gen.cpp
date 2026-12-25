@@ -1,5 +1,9 @@
+#include "listman_gen_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include <stddef.h>
+
+#include "../nucore/numem_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0067dce0
@@ -31,7 +35,6 @@ struct nulst_s {
 };
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-extern "C" void NuMemFreeFn(void *p, const char *file, int line);
 
 // GLOBAL: LEGOBATMAN 0x009d5824
 extern int nu_current_thread_id;
@@ -150,7 +153,7 @@ nulstnode_s *NuLstAllocHead(nulst_s *list) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067dec0
-nulstnode_s *NuLstAllocTail(nulst_s *list) {
+extern "C" nulstnode_s *NuLstAllocTail(nulst_s *list) {
   nulstnode_s *node;
 
   if (list->free != NULL) {
@@ -271,7 +274,7 @@ nulstnode_s *NuLstAllocAfter(nulstnode_s *anchor) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067e080
-void NuLstFree(nulstnode_s *node) {
+extern "C" void NuLstFree(nulstnode_s *node) {
   nulst_s *list;
 
   --node;
@@ -296,7 +299,7 @@ void NuLstFree(nulstnode_s *node) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067e0f0
-nulstnode_s *NuLstGetByIdx(nulst_s *list, int index) {
+extern "C" nulstnode_s *NuLstGetByIdx(nulst_s *list, int index) {
   nulstnode_s *node = (nulstnode_s *)((unsigned char *)(list + 1) +
                                       (short)list->element_size_total * index);
   return node->used ? node + 1 : NULL;
@@ -304,7 +307,7 @@ nulstnode_s *NuLstGetByIdx(nulst_s *list, int index) {
 
 // Body from ref/saga/src/nu2api/nucore/nulst.cpp (NuLstGetNext).
 // FUNCTION: LEGOBATMAN 0x0067e110
-nulstnode_s *NuLstGetNext(nulst_s *list, nulstnode_s *node) {
+extern "C" nulstnode_s *NuLstGetNext(nulst_s *list, nulstnode_s *node) {
   if (node) {
     node--;
     if (node->next)

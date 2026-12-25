@@ -1,6 +1,8 @@
 // gameapi/unk_0066ddd0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0066ddd0_api.h"
+
 #include "../nu2api/nu2api_types.h"
 #include "../nu2api/nu3d/nurndr_dbg.h"
 #include "../nu2api/numath/nuinline_unk.h"

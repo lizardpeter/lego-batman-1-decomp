@@ -1,5 +1,7 @@
 // gameapi/cheats_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "cheats_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -8,6 +10,11 @@
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "menu_unk.h"
+
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "gamemessages_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "saveload_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005ce6f0
@@ -181,14 +188,8 @@ extern i16 POWERUP_TEXTID;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
-void NewRumble(nupad_s *pad, float strength, i32 frames);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
 void GameCam_HitRoll(void);
-void *AddGameMessage(char *text, nuvec_s *position, float scale,
-                     nuvec_s *target_position, float target_scale,
-                     unsigned char red, unsigned char green, unsigned char blue,
-                     u32 flags, float duration);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x005ceb80
 void Cheat_StartPowerUp(nuvec_s *position, GameObject_s *object) {
@@ -235,9 +236,6 @@ i32 Cheat_PowerUpActive(i32 index) {
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void ConstantRumble(GameObject_s *object, f32 a, f32 b);
 
 // FUNCTION: LEGOBATMAN 0x005ced30
 void Cheats_UpdatePowerUp005ced30(void) {
@@ -314,7 +312,6 @@ typedef struct CHEATMENU_s {
   i32 cancel;  // 0x68
 } CHEATMENU_s;
 
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 i32 GameAudio_GetSfxId(i32 sfx);
 void Players_UpdateHitPoints(void);
 void BackupMenu(void);
@@ -379,8 +376,6 @@ i32 Cheat_GetRealRedBrickIndex(i32 slot, i32 flag) {
   }
   return slot;
 }
-
-void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha);
 
 // GLOBAL: LEGOBATMAN 0x00960b18
 extern f32 g_unk00960b18;

@@ -1,8 +1,35 @@
 // batman/unk_004aed90.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004aed90_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/bolts_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gizturret_unk_api.h"
+#include "../gameapi/lighting_unk_api.h"
+#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/screen_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_00584780_api.h"
+#include "../gameapi/unk_00603a30_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/unk_006573a0_api.h"
+#include "../gameapi/unk_006632e0_api.h"
+#include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "nuwin32_unk_api.h"
+#include "pc/nusound_api.h"
+#include "unk_00431950_api.h"
+#include "unk_004395a0_api.h"
+#include "unk_004dbbc0_api.h"
+#include "unk_0067b780_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004aed90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -420,19 +447,14 @@ void GameAISysStartFrame(Ai446990Sys *system);
 void FUN_0048e060(void);
 void DoInput(WORLDINFO_s *world);
 i32 MenuAutosaveBusyCheck(void);
-menu_s *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused);
 void PauseGame(i32 pad_index);
-void Unk_00535a80(i32 dolby_surround, i32 a);
 void NuSound3Update();
 void UpdateLevelSfx(WORLDINFO_s *world, i32 paused);
-void Unk_00535b90(void *pad0, void *pad1);
-void Unk_00535b80(f32 frame_time);
 void SoundUpdate(f32 frame_time);
 void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options);
 void SetUnk009a7284(f32 v);
 void SetUnk009a6dd8(u16 v);
 void SetUnk029f3f84(i32 v);
-void FUN_006f1e80(NUCAMERA *cam);
 void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons);
 void UpdateCoinPacket(COINPACKET_s *packet, i32 active, i32 player_index);
 void FUN_005836a0(i32 a);
@@ -445,11 +467,8 @@ void SockSlotsFixup(SockOwnerView *owner);
 void TerrainPlatformOldUpdate(void);
 void ProcessGizFlow(GIZFLOW *system, f32 delta_time);
 void FUN_00448540(Ai447fb0System *system);
-void FUN_00738160(void *scene, f32 delta);
-void GameAnimSys_Update(GAMEANIMSYS *system);
 void edanimUpdateObjects(f32 elapsed);
 void NuWindUpdateArray(NuWVec **positions);
-void NuFadeObjUpdateArray(FadePos **positions);
 void FUN_0058e6f0(RtlUpdView *view, f32 v);
 void FUN_006391b0(Unk639100Sys *sys);
 void FUN_006374f0(i32 a, i32 b);
@@ -460,8 +479,6 @@ void Grabber_Update(GRVWorld *world);
 void FUN_006595f0(TRAFFICANIMSYS_s *system);
 void FUN_00658990(BDSYS_s *sys);
 void GizmoSysEarlyUpdate(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
-void PartsRunCallback_005845c0(f32 frame_time);
-extern "C" void TerrainPlatformNewUpdate(void);
 void UpdateSpecialSfx(SpecialSfxWorld *world);
 void Teleports_ClearE8(WORLDINFO_s *world);
 void FUN_005f0420(void);
@@ -469,16 +486,13 @@ void FUN_0043acd0(void);
 void UpdateGameObjects(WORLDINFO_s *world);
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *packet);
 void ResetShoveSystem(void);
-i32 Cheat_IsOn(CHEAT_s *cheat);
 void FloorTarget_Update(void);
 void FUN_006428f0(i32 flag, f32 s);
 void FUN_0066cfc0(WORLDINFO_s *world);
-void Pulses_Update(LEVEL_SFX_PULSE *system);
 void FUN_005d6000(void *world);
 void FUN_00410fe0(char *pl);
 void UpdateCables();
 void FUN_0060ef10(Unk0060ef10Obj *obj);
-void FUN_005ec120(World004afd60 *world);
 void UpdateParts(f32 time);
 void UpdateExplosions(void);
 void FUN_006381c0(i32 effect0, i32 effect1, i32 count);
@@ -601,22 +615,17 @@ void NuFadeObjDraw(void);
 void FUN_0061b7f0(char *w);
 void FUN_0071de90(i32 material);
 void FUN_007228d0(i32 paused);
-void ScreenSpecialsDrawJitter(f32 alpha, i32 flag);
 void Unk_006ed480(void);
 void Unk_SetGlobal_00560b50(i32 v);
 void DrawRippleSet(RIPPLE_SET *set);
-void Unk004374c0(World004afd60 *world);
 void FUN_0063f0f0(void);
 void TextNoOp(void);
 void FUN_00439fd0(void *view);
 void Unk_0058cbf0(void);
 void NuRndrEndScene(void);
-void FUN_0063faa0(i32 paused);
-void NuRndrFx(i32 paused, nuvec_s *position);
 void UpdateDebrisRenderStackPriority(void);
 void SortDebrisRenderStack(void);
 void DebrisDraw(i32 unused, i32 pass);
-void FUN_00737e10(i32 v);
 void FUN_0057f3e0(void);
 void Unk004198d0(void);
 
@@ -741,7 +750,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     SetUnk009a6dd8(2);
     SetUnk029f3f84(1);
     pNuCam->mtx = GameCam->render_mtx;
-    FUN_006f1e80((NUCAMERA *)pNuCam);
+    NuCameraSet((nucamera_s *)pNuCam);
     FUN_004b3560(GamePad, 1);
     for (i = 0; i < 2; ++i) {
       object = Player[i];
@@ -772,13 +781,13 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
       FUN_00448540((Ai447fb0System *)world->ai_path_cnx_control_sys);
     }
     if (world->current_gscn != 0) {
-      FUN_00738160(world->current_gscn, FRAMETIME * 60.0f);
+      NuGScnUpdate((NUGSCN_s *)world->current_gscn, FRAMETIME * 60.0f);
     }
-    GameAnimSys_Update(world->game_anim_sys);
+    GameAnimSys_Update((GAMEANIMSYS_s *)world->game_anim_sys);
     edanimUpdateObjects(FRAMETIME);
     if (Grass_Available != 0) {
       NuWindUpdateArray((NuWVec **)wind_objects);
-      NuFadeObjUpdateArray((FadePos **)wind_objects);
+      NuFadeObjUpdateArray((nuvec_s **)wind_objects);
     }
     FUN_0058e6f0((RtlUpdView *)world->rtl_set, FRAMETIME);
     FUN_006391b0((Unk639100Sys *)world->f2bec);
@@ -827,12 +836,12 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
       FloorTarget_Update();
       FUN_006428f0(g_unk00ac73a8, g_unk009c3500);
       FUN_0066cfc0((WORLDINFO_s *)world);
-      Pulses_Update((LEVEL_SFX_PULSE *)world->pulses_sys);
+      Pulses_Update((level_sfx_pulse_prefix_s *)world->pulses_sys);
       FUN_005d6000(world);
       FUN_00410fe0((char *)world);
       UpdateCables();
       FUN_0060ef10((Unk0060ef10Obj *)world);
-      FUN_005ec120(world);
+      Bolts_Update((BTWorld_s *)world);
       UpdateParts(FRAMETIME);
       if (brickimpactwait > 0.0f) {
         brickimpactwait -= FRAMETIME;
@@ -1264,7 +1273,6 @@ i32 FUN_00674a00(const char *name, void *buffer, void **end, f32 frameTime,
 void Unk004091f0(void);
 void Areas_OpenAll(i32 flag);
 void Hub_MakeModelList(AREADATA_s *area);
-void FUN_00434630();
 void NuFrameBegin(void);
 f32 NuFrameEnd(void);
 void SetUnk00ad2590(u8 v);
@@ -1272,13 +1280,9 @@ void SetUnk00ad2594(u16 v);
 void ResetAndInitGameAISys(void);
 void InitObstacleCallbacks(void);
 extern "C" void NuMemDumpFn(int min_size);
-void Unk_InitPool663300(Unk663300Pool *p);
 void Unk_ClearListF28(char *obj);
-GIZAIMESSAGE_s *CheckGizAIMessage(GIZAIMESSAGESYS_s *sys, char const *name,
-                                  GIZAIMESSAGE_s *message);
 void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,
                                    i32 n);
-void Mission_Clear(MISSIONSYS_s *ms);
 i32 FUN_0059f0a0(i32 force);
 void CharacterBitsClear();
 void FUN_004ac000(void);
@@ -1290,9 +1294,7 @@ void FUN_00437280();
 void DebrisGlassInit(void);
 void CableInitScale(void);
 void InitSnakes(WORLDINFO_s *world);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void FUN_004785a0(char *obj);
-int FUN_00534c70(int v);
 void FUN_004abda0(void);
 void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag);
 void legoSetMusicVolume(float v);
@@ -1303,19 +1305,14 @@ void edgraStopPage(i8 page);
 void FUN_005f7b30(Unk005f7b30View *a);
 void FUN_005f7b50(Unk005f7b30View *a);
 void ClearPause();
-void NuPause(i32 paused);
 void CheckResetBits();
 void RestoreGameCut(void);
 void NuVideoRollingFrameRateReset(void);
 void CutScenes_BGLoadManager();
-i32 NuProcessSystemEvents(void);
 extern "C" void NuIsRenderingPossible();
 int NuVideoGetSwapMode(void);
-void NuTimeBarSlotReset(i32 set, i32 slot);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
 void SetDebrisF32(f32 v);
 i32 GetMenuID();
-void Unk_SetPanel3DMul_004e0cc0(i32 flag);
 i32 CutScene_PlayingOrRequested(void *cutscene);
 void EndChallenge(i32 mode, i32 b);
 void FUN_005a5020(i32 widescreen);
@@ -1328,11 +1325,9 @@ void FUN_004e2520(void);
 void FUN_0061e4a0();
 void LightList_DestroyAll(LightList005f2830 *list);
 void ViewCamSetActive(void *cam, i32 flag);
-void Unk_00535b70(void);
 void Unk_00528a10(void);
 void FUN_00642510(UnkWorldPage2 *w);
 void CutScenes_Stop(cutsys_s *system);
-void Unk_00535a00(void);
 struct CreditsObj_s;
 void CreditsObjRelease(CreditsObj_s *obj);
 void FUN_00637cf0(void);
@@ -1397,8 +1392,8 @@ i32 Batte_main(i32 argc, char **argv) {
     saved_world = g_unk00960894;
     g_unk00960894 = 0;
     PLAYERCOUNT = 0;
-    ((i32 (*)(const char *, void *, void **, f32, i32 (*)(void), f32,
-              i32))FUN_00674a00)(
+    ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32,
+             i32))FUN_00674a00)(
         g_unk00936e80[0].name, &g_unk00a958bc, (void **)&g_unk00a958c0,
         g_unk00a95fe4, 0, (f32)(g_unk009c59cc->options.music_volume / 10.0),
         g_unk009c59cc->options.widescreen);
@@ -1441,7 +1436,7 @@ i32 Batte_main(i32 argc, char **argv) {
     g_unk00ab0884 = 0;
     FreePlay = 0;
   }
-  FUN_00434630();
+  ReCalculateCompletionPoints();
   NuFrameBegin();
   NuFrameEnd();
   if (g_unk00936e34 != 0) {
@@ -1472,7 +1467,7 @@ i32 Batte_main(i32 argc, char **argv) {
     }
     if (g_unk009629c4 != -1 && g_unk009629c4 != g_unk00aca34c) {
       if (gizaimessagesys != 0) {
-        Unk_InitPool663300((Unk663300Pool *)gizaimessagesys);
+        ResetGizAIMessageSys((Unk663300Pool *)gizaimessagesys);
       }
     } else if (g_unk00aca570 != 0 && gizaimessagesys != 0) {
       Unk_ClearListF28((char *)gizaimessagesys);
@@ -1521,7 +1516,7 @@ i32 Batte_main(i32 argc, char **argv) {
     }
     memset(Player, 0, sizeof(Player));
     if (g_unk009686d4 != -1 && g_unk00a958bc == g_unk00a958b8) {
-      ((i32 (*)(const char *, void *, void **, f32, i32 (*)(void), f32, i32))
+      ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32, i32))
            FUN_00674a00)(g_unk00936e80[g_unk009686d4].name, &g_unk00a958bc,
                          (void **)&g_unk00a958c0, g_unk00a95fe4, 0,
                          (f32)g_unk009c59cc->options.music_volume / 10.0,
@@ -1552,7 +1547,7 @@ i32 Batte_main(i32 argc, char **argv) {
     g_unk00ad0bc8 = 1;
     music_man.SetFader(1.0f, 0.0f);
     g_unk009cae34 = 0;
-    FUN_00534c70(0);
+    NuSound3SetReverb(0);
     if ((g_unk009629c4 != -1 && g_unk009629c4 != g_unk00aca34c) ||
         g_unk00aca570 != 0) {
       FUN_004abda0();
@@ -1635,9 +1630,8 @@ i32 Batte_main(i32 argc, char **argv) {
         NuTimeBarSlotReset(0, 0xf);
         NuTimeBarSlotBegin(0, 0xf, (i32) "frmtmr");
         SetDebrisF32(FRAMETIME);
-        Unk_SetPanel3DMul_004e0cc0(GetMenuID() == 4
-                                       ? g_unk009c59f0.widescreen
-                                       : g_unk009c59cc->options.widescreen);
+        InitPanel(GetMenuID() == 4 ? g_unk009c59f0.widescreen
+                                   : g_unk009c59cc->options.widescreen);
         saved_frametime = FRAMETIME;
         g_unk00ab0944 = 0;
         if ((g_unk00ab39dc == -1 || g_unk00acafd0 == 0) && g_unk00a97d30 == 0) {
@@ -1726,7 +1720,7 @@ i32 Batte_main(i32 argc, char **argv) {
         FinishLoop(2);
       }
       g_unk0095f834 = 1;
-      Unk_00535b70();
+      NuSound3StopRumble();
       Unk_00528a10();
       if (g_unk00960894->page_grass != -1) {
         edgraStopPage((u8)g_unk00960894->page_grass);
@@ -1735,7 +1729,7 @@ i32 Batte_main(i32 argc, char **argv) {
       FUN_00642510((UnkWorldPage2 *)g_unk00960894);
       CutScenes_Stop(g_unk00960894->cutscene_sys);
       if (g_unk00a28b4c == 0) {
-        Unk_00535a00();
+        NuSound3FlushLoops();
         NuSound3Update();
       }
       CreditsObjRelease((CreditsObj_s *)g_unk00960894);
@@ -1872,7 +1866,7 @@ i32 Batte_main(i32 argc, char **argv) {
       }
       Hub_MakeModelList((AREADATA_s *)&g_unk00aca554[g_unk009629c4]);
     }
-    Unk_00535b70();
+    NuSound3StopRumble();
     FreeGameObjectLights();
     FUN_004a9b20();
     if (g_unk009cabf0 != 0) {

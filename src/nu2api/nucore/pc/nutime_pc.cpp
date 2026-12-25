@@ -1,16 +1,17 @@
 // nu2api/nucore/pc/nutime_pc.cpp: the QueryPerformanceCounter layer under
 // nutime.cpp (saga's nutime_android.c names the *PS entry points).
 
+#include "nutime_pc_api.h"
+
 #include "../common.h"
 #include <windows.h>
+
+#include "../nutime_unk_api.h"
 
 typedef struct nutime_s {
   u32 low;
   i32 high;
 } NUTIME;
-
-void NuTimeGet(NUTIME *t);
-float NuTimeSeconds(NUTIME *t);
 
 // FUNCTION: LEGOBATMAN 0x006e3b30
 extern "C" unsigned int NuTimeGetTime(void) {
@@ -26,7 +27,7 @@ extern LARGE_INTEGER g_nuTimeFrequency;
 
 // Ticks since NuTimeInitPS, wrapping past the 63-bit limit.
 // FUNCTION: LEGOBATMAN 0x006e3b80
-void NuTimeGetTicksPS(u32 *low, u32 *high) {
+extern "C" void NuTimeGetTicksPS(u32 *low, u32 *high) {
   LARGE_INTEGER counter;
   QueryPerformanceCounter(&counter);
   if (counter.QuadPart > g_nuTimeStart.QuadPart) {
@@ -75,4 +76,4 @@ void NuLanguageSetPS(void) {}
 void NuRegionSetPS(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e3cb0
-i32 NuLanguageConsoleSelectable(void) { return 1; }
+extern "C" i32 NuLanguageConsoleSelectable(i32 *) { return 1; }

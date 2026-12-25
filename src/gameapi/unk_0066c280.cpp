@@ -1,10 +1,27 @@
 // gameapi/unk_0066c280.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0066c280_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+
+#include "../batman/aiconditions_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_004db8b0_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_0062bf50_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0066c280
 static f32 NuFabs(f32 f);
@@ -69,7 +86,6 @@ typedef struct TELEPORTPROGRESS_s {
   u32 visible[1]; // 0x04
 } TELEPORTPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 // GLOBAL: LEGOBATMAN 0x00967e74
@@ -88,7 +104,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u16 EdFileReadUnsignedShort(void);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
@@ -305,16 +320,13 @@ void Teleports_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-void Unk005b2480(WORLDINFO_s *world, nuvec_s *pos, i32 rx, i32 rz, f32 scale,
-                 f32 alpha, i32 a, i32 b);
 // GLOBAL: LEGOBATMAN 0x00967f30
 extern nuvec_s g_unk00967f30;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s g_unkab056c;
 
 // FUNCTION: LEGOBATMAN 0x0066ca00
-void FUN_0066ca00(WORLDINFO_s *world) {
+void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
   TELEPORT *t = world->teleports;
   numtx_s m;
   nuvec_s p;
@@ -340,10 +352,11 @@ void FUN_0066ca00(WORLDINFO_s *world) {
           NuSpecialDrawAt(&(&t->special_cc)[k], &m);
         }
         if (t->f174 > 0.0f) {
-          Unk005b2480(world, &t->v40, t->s16c, t->s170, t->f174, 1.0f, -1, -1);
+          FloorTarget_Draw(world, &t->v40, t->s16c, t->s170, t->f174, 1.0f, -1,
+                           -1);
           if ((*(u8 *)&t->sae & 1) == 0) {
-            Unk005b2480(world, &t->v64, t->s16e, t->s172, t->f174, 1.0f, -1,
-                        -1);
+            FloorTarget_Draw(world, &t->v64, t->s16e, t->s172, t->f174, 1.0f,
+                             -1, -1);
           }
         }
       }
@@ -355,8 +368,6 @@ void FUN_0066ca00(WORLDINFO_s *world) {
 extern WORLDINFO_s *WORLD;
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x00ad2614
 extern i32 g_unk00ad2614;
 
@@ -467,7 +478,6 @@ static void FUN_0066ce30(Obj0066ce30 *o, i32 *a, i32 *b) {
 }
 
 struct CHARACTERMODEL_s;
-f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 animation);
 
 // GLOBAL: LEGOBATMAN 0x00851400
 extern const f32 g_unk00851400;
@@ -510,7 +520,6 @@ extern char *GAMEOBJECTS_unk;
 extern "C++" u16 SeekRot(u16 cur, u16 tgt, f32 rate);
 extern f32 SeekLinearF(f32 cur, f32 tgt, f32 step);
 extern i32 NuSpecialExistsFn(void *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 static inline void SpinPanel(u16 *rot, nuhspecial_s *sp, numtx_s *m) {
   *rot = SeekRot(*rot, rot[2], 5.0f);
@@ -552,7 +561,7 @@ void FUN_0066cfc0(WORLDINFO_s *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0066d180
-void Unk_0066d180(void) {}
+void Unk_0066d180(GameObject_s *) {}
 
 struct GameObject_s;
 struct ANIMPACKET_s;
@@ -572,22 +581,11 @@ extern i16 g_unk00961a48;
 extern i32 g_unk00960544;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *g_unk0095f624;
-i32 SuperWeirdo(GameObject_s *object);
 i32 NuAtan2D(f32 dx, f32 dy);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
-i32 CurrentAnim(ANIMPACKET_s *packet);
-void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-void PlayGruntSfx(GameObject_s *object);
 bool IsUnk0062bf50Clear(Unk0062bf50 *p);
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
-void FUN_0062c880(char *obj, i32 item, i32 flag);
-void FUN_004013ca(void *a, void *b, i32 c);
-i32 Unk_objInNetWaitContext004019ba(void *obj, i32 context);
-i32 ObjLandReady(char *obj);
 void Hint_SetComplete(i32 id);
-char *FUN_0066cc20(char *o, f32 d, void *t);
 extern nuvec_s g_unkab056c;
 
 #define O66D(T, off) (*(T *)(o + (off)))
@@ -690,7 +688,7 @@ void FUN_0066d190(char *o, i32 arg2) {
           O66D(f32, 0x98c) = 0.0f;
           O66D(i8, 0x9db) = (i8)0xff;
           done = 1;
-          FUN_004013ca(o, o + 0x80, 0);
+          AiSetAlert((AiAlertObj *)o, (nuvec_s *)(o + 0x80), 0);
         }
       }
       blend = 1.0f - O66D(f32, 0x98c) / O66D(f32, 0x998);
@@ -743,23 +741,23 @@ void FUN_0066d190(char *o, i32 arg2) {
       return;
     if (!ObjLandReady(o)) {
       if (g_unk009604a4 == -1 || O66D(i8, 0x9db) != g_unk009604a4) {
-        if (!Unk_objInNetWaitContext004019ba(o, g_unk00960544))
+        if (!NetCharMatches((NetCharView *)o, g_unk00960544))
           return;
       }
     }
-    if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
-                                                          0x23)) {
-      char *r = FUN_0066cc20(o, 0.0f, 0);
+    if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
+                                                         0x23)) {
+      char *r = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, 0);
       if (r)
         FUN_0062c880(o, (i32)r, 0x23);
     }
     target = FUN_0062c540((Unk0062c540Obj *)o);
     if (!target)
       return;
-    tgt = FUN_0066cc20(o, 0.0f, target);
+    tgt = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, (TELEPORT_s *)target);
     if (!tgt)
       return;
-    if (Unk_objInNetWaitContext004019ba(o, g_unk00960544)) {
+    if (NetCharMatches((NetCharView *)o, g_unk00960544)) {
       f32 rem = O66D(f32, 0x98c) - FRAMETIME;
       O66D(f32, 0x98c) = rem;
       if (rem <= 0.0f) {
@@ -767,7 +765,7 @@ void FUN_0066d190(char *o, i32 arg2) {
         O66D(i32, 0x9c4) = 0;
       }
     }
-    if (!arg2 && !(Unk_objInNetWaitContext004019ba(o, g_unk00960544) &&
+    if (!arg2 && !(NetCharMatches((NetCharView *)o, g_unk00960544) &&
                    O66D(i32, 0x9c4))) {
       if (O66D(u8, 0x1fc) & 0x80)
         O66D(u32, 0x1310) |= 0x80;
@@ -972,7 +970,6 @@ i32 Teleport_GetVisibility(GIZMO *gizmo) {
   return 0;
 }
 
-void Teleports_Draw(void *world, void *unused, f32 dt);
 void Teleports_Reset(void *world, void *unused, void *progress);
 i32 Teleports_Load(void *world, void *unused);
 
@@ -989,7 +986,7 @@ ADDGIZMOTYPE *Teleport_RegisterGizmo(i32 type_id) {
   addtype.fns.add_gizmos_fn = Teleport_AddGizmos;
   addtype.fns.early_update_fn = NULL;
   addtype.fns.late_update_fn = NULL;
-  addtype.fns.draw_fn = Teleports_Draw;
+  addtype.fns.draw_fn = (void (*)(void *, void *, f32))Teleports_Draw;
   addtype.fns.panel_draw_fn = NULL;
   addtype.fns.get_gizmo_name_fn = Teleport_GetGizmoName;
   addtype.fns.get_output_fn = Teleport_GetOutput;

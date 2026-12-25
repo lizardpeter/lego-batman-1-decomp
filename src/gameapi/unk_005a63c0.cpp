@@ -1,9 +1,13 @@
 // gameapi/unk_005a63c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005a63c0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
+
+#include "../nu2api/numusic/sfx_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005a63c0
 static f32 NuFabs(f32 f);

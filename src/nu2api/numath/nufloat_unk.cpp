@@ -2,6 +2,8 @@
 // and NuVec4MtxTransformVU0 (0x00691db0) yet is not inlined into either, so it
 // is its own TU.
 
+#include "nufloat_unk_api.h"
+
 #include <math.h>
 
 #include "../nucore/common.h"
@@ -27,10 +29,10 @@ f32 NuFrsqrt(f32 f) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00691b90
-f32 NuFmax(f32 a, f32 b) { return a > b ? a : b; }
+extern "C" f32 NuFmax(f32 a, f32 b) { return a > b ? a : b; }
 
 // FUNCTION: LEGOBATMAN 0x00691bc0
-f32 NuFmin(f32 a, f32 b) { return a < b ? a : b; }
+extern "C" f32 NuFmin(f32 a, f32 b) { return a < b ? a : b; }
 
 // Plain sqrtf; no Mac counterpart (inlined there).
 // FUNCTION: LEGOBATMAN 0x00691bf0

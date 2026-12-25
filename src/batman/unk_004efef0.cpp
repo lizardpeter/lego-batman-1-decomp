@@ -1,6 +1,8 @@
 // batman/unk_004efef0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004efef0_api.h"
+
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -9,6 +11,20 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_004db8b0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004efef0
 static f32 NuSinApprox(i32 angle);
@@ -77,18 +93,15 @@ typedef struct SIGNALPROGRESS_s {
   u32 visible_mask;      // 0x24
 } SIGNALPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u8 EdFileReadUnsignedChar(void);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-struct GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name);
 
 // FUNCTION: LEGOBATMAN 0x004f0100
 i32 Signals_Load(void *world_ptr, void *unused) {
@@ -163,7 +176,6 @@ struct PickupHolder_s {
   char *items;
   i32 count;
 };
-extern "C" i16 NewPlatPickupInst(void *object, i32 type);
 
 // FUNCTION: LEGOBATMAN 0x004f0440
 void Signals_InitTerrain(PickupHolder_s *w) {
@@ -203,9 +215,6 @@ i32 Signal_ActivateRev(GIZMO *gizmo, i32 active, i32 reverse) {
   signal->active = active == 0;
   return 1;
 }
-
-extern "C" i16 NewPlatPickupInst(void *m, i32 type);
-extern "C" i32 DeletePlatinst(i32 index);
 
 // FUNCTION: LEGOBATMAN 0x004f05a0
 static void Signal_SetVisibility(SIGNAL *signal, i32 visible) {
@@ -264,7 +273,6 @@ extern const f32 g_unk0085d328;
 
 extern char *Unk_FindItemByByte19(char key);
 extern "C" void NewTerrPlatformsOff(void);
-void FUN_00684ad0(nuvec_s *out, nuvec_s *in, i32 a);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
@@ -302,7 +310,7 @@ static void FUN_004f0700(SIGNAL *s) {
   }
   s->f78 = 0.85f;
   s->f7c = 1.0f;
-  FUN_00684ad0(&s->v80, &g_unk0095fd20, s->ang6c);
+  NuVecRotateZ(&s->v80, &g_unk0095fd20, s->ang6c);
   NuVecRotateX(&s->v80, &s->v80, s->ang6a);
   NuVecScale(&s->v90, &s->v80, 0.6f);
   NuVecAdd(&s->v90, &s->v90, &s->position);
@@ -347,7 +355,7 @@ struct Unk4f0970Sig {
 };
 
 // FUNCTION: LEGOBATMAN 0x004f0970
-void FUN_004f0970(PickupHolder_s *w, i32 unused, char *data) {
+void Signals_Reset(PickupHolder_s *w, i32 unused, char *data) {
   char *s;
   i32 i;
   if (w == NULL) {
@@ -479,7 +487,6 @@ void Signals_EarlyUpdate(void *world_info, void *unused, f32 dt) {
 
 struct MINIANIMPACKET_s;
 struct CHARACTERMODEL_s;
-void ResetMiniAnimPacket(MINIANIMPACKET_s *packet, i32 animation);
 void SetMiniAnimTimeRandom(CHARACTERMODEL_s *model, MINIANIMPACKET_s *packet);
 struct SignalCharModelInner {
   char pad0[0x550];
@@ -525,12 +532,9 @@ extern char *g_unk00ab3960[8];
 extern "C" i32 qrand(void);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-void UpdateMiniAnimPacket(CHARACTERMODEL_s *model,
-                          MINIANIMPACKET_s *mini_packet, f32 frame_step,
-                          f32 movement_speed, f32 blend_step);
 
 // FUNCTION: LEGOBATMAN 0x004f0db0
-void FUN_004f0db0(WORLDINFO_s *world) {
+void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
   SIGNAL *s = world->signals;
   i32 i = 0;
   if (world->signal_count > 0) {
@@ -592,16 +596,18 @@ void FUN_004f0db0(WORLDINFO_s *world) {
           if (s->b74 == 'b') {
             i16 m = apicharsys->model_ids[g_unk009363bc];
             if (m != -1) {
-              UpdateMiniAnimPacket((CHARACTERMODEL_s *)&apicharsys->models[m],
-                                   (MINIANIMPACKET_s *)((char *)s + 0x3ac),
-                                   FRAMETIME * 30.0, 1.0f, FRAMETIME);
+              UpdateMiniAnimPacket(
+                  (CHARACTER_MODEL_LAYERS *)&apicharsys->models[m],
+                  (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
+                  1.0f, FRAMETIME);
             }
           } else if (s->b74 == 'r') {
             i16 m = apicharsys->model_ids[g_unk009363c0];
             if (m != -1) {
-              UpdateMiniAnimPacket((CHARACTERMODEL_s *)&apicharsys->models[m],
-                                   (MINIANIMPACKET_s *)((char *)s + 0x3ac),
-                                   FRAMETIME * 30.0, 1.0f, FRAMETIME);
+              UpdateMiniAnimPacket(
+                  (CHARACTER_MODEL_LAYERS *)&apicharsys->models[m],
+                  (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
+                  1.0f, FRAMETIME);
             }
           }
         }
@@ -672,7 +678,6 @@ char *FindPickupByName(PickupHolder_s *w, char *name) {
   return NULL;
 }
 
-int NuSpecialDrawAtAlpha(nuhspecial_s *sp, numtx_s *mtx, f32 alpha);
 extern f32 g_unk00a96020;
 extern WORLDINFO_s *g_unk00960894;
 
@@ -722,8 +727,6 @@ extern i16 g_unk009364e8;
 extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *g_unk00960894;
-void AnimPacket_MiniToFull(MINIANIMPACKET_s *mini, Unk4f1550Anim *packet);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 i32 FUN_00401c58(char *model, void *animation, numtx_s *matrix,
                  numtx_s *secondary, numtx_s *reflection, numtx_s *aux,
                  char *object, u32 flags, void *character_data);
@@ -812,7 +815,8 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
   NuMtxTranslate((numtx_s *)&m, &pos);
   sv.x = sv.y = sv.z = scale;
   NuMtxPreScale((numtx_s *)&m, &sv);
-  AnimPacket_MiniToFull((MINIANIMPACKET_s *)((char *)s + 0x3ac), &anim);
+  AnimPacket_MiniToFull((MINIANIMPACKET_s *)((char *)s + 0x3ac),
+                        (ANIMPACKET_s *)&anim);
   switch (*(i8 *)((char *)s + 0x76)) {
   case 1:
   case 4:
@@ -857,7 +861,6 @@ struct Unk4f1a00Blowup {
   u32 flags;
 };
 void FUN_0063de30(void *a, f32 b);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x004f1a00
 static void Signals_Draw(void *world, void *unused, f32 dt) {
@@ -1009,10 +1012,8 @@ void Signals_ClearProgress(void *world, void *progress_data) {
   }
 }
 
-void Signals_LateUpdate(void *world, void *unused, f32 dt);
 static void Signals_Draw(void *world, void *unused, f32 dt);
 void Signals_StoreProgress(void *world, void *unused, void *progress);
-void Signals_Reset(void *world, void *unused, void *progress);
 i32 Signals_Load(void *world, void *unused);
 
 struct SignalWorldView {
@@ -1071,7 +1072,8 @@ ADDGIZMOTYPE *Signals_RegisterGizmo(i32 type_id) {
   addtype.fns.get_max_gizmos_fn = Signals_GetMaxGizmos;
   addtype.fns.add_gizmos_fn = Signals_AddGizmos;
   addtype.fns.early_update_fn = Signals_EarlyUpdate;
-  addtype.fns.late_update_fn = Signals_LateUpdate;
+  addtype.fns.late_update_fn =
+      (void (*)(void *, void *, f32))Signals_LateUpdate;
   addtype.fns.draw_fn = Signals_Draw;
   addtype.fns.panel_draw_fn = NULL;
   addtype.fns.get_gizmo_name_fn = Signal_GetGizmoName;
@@ -1090,7 +1092,7 @@ ADDGIZMOTYPE *Signals_RegisterGizmo(i32 type_id) {
   addtype.fns.allocate_progress_data_fn = Signals_AllocateProgressData;
   addtype.fns.clear_progress_fn = Signals_ClearProgress;
   addtype.fns.store_progress_fn = Signals_StoreProgress;
-  addtype.fns.reset_fn = Signals_Reset;
+  addtype.fns.reset_fn = (void (*)(void *, void *, void *))Signals_Reset;
   addtype.fns.reserve_buffer_space_fn = Signals_ReserveBufferSpace;
   addtype.fns.load_fn = Signals_Load;
   addtype.fns.pre_load_fn = NULL;
@@ -1151,18 +1153,9 @@ static i32 PlayerTargetCheck(PlayerCheckA *a, PlayerCheckB *b) {
 }
 
 struct ANIMPACKET_s;
-extern "C" f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target,
-                            i32 source);
-extern "C" f32 AnimListFrame(CHARACTERMODEL_s *model, i32 animation, i32 frame);
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
 struct NetCharView;
-i32 NetCharMatches(NetCharView *p, i32 v);
 void Unk005cf920(char *obj);
 struct nupad_s;
-void NewRumble(nupad_s *pad, float strength, i32);
-void NewBuzz(nupad_s *pad, float duration, i32);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 struct SignalSuit {
   u8 pad0[0x44];

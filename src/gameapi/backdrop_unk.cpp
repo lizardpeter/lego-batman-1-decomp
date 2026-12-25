@@ -7,19 +7,24 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nulist_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "utilities_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00657e40
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef struct nufpar_s NUFPAR;
 
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-
 #include "../nu2api/nu3d/nuhspecial.h"
 
 i32 NuFParGetWord(NUFPAR *parser);
-char *NuSpecialGetName(nuhspecial_s *sp);
 
 struct BDPIECE_s {
   nuhspecial_s special;        // 0x00
@@ -210,13 +215,7 @@ i32 BackdropIsCurrentPlatform(NUFPAR *parser) {
   return n == 0;
 }
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParPopCom(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 // GLOBAL: LEGOBATMAN 0x009673a8
 extern char g_unk009673a8[];
 // GLOBAL: LEGOBATMAN 0x00967410
@@ -240,7 +239,7 @@ void BackdropSys_Configure(BDWORLD_s *world, char *config) {
   g_unk00ad1c04 = world;
   g_unk00ad1c00 = 0;
   g_unk00ad1bfc = 0;
-  NuFParPushCom(parser, g_unk009673a8);
+  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk009673a8);
   i32 inside = 0;
   while (NuFParGetLine(parser)) {
     if (NuFParGetWord(parser)) {
@@ -261,12 +260,12 @@ void BackdropSys_Configure(BDWORLD_s *world, char *config) {
       }
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   parser = NuFParCreateMem("backdrop", config, 0xffff);
   if (parser == 0) {
     return;
   }
-  NuFParPushCom(parser, g_unk00967410);
+  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk00967410);
   inside = 0;
   i32 n = 0;
   while (NuFParGetLine(parser)) {
@@ -285,13 +284,12 @@ void BackdropSys_Configure(BDWORLD_s *world, char *config) {
     }
   }
   NuFParPopCom(parser);
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   g_unk00ad1c04 = 0;
 }
 
 struct NULISTLNK;
 struct NULISTHDR;
-extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
 extern "C" void *memset(void *dest, int c, unsigned int n);
 #pragma intrinsic(memset)
 
@@ -303,7 +301,7 @@ void Backdrop_initLists(u8 *obj) {
     u8 *p = obj;
     i32 i = 0x20;
     do {
-      NuListAppend(list, (NULISTLNK *)p);
+      NuListAppend((nulisthdr_s *)list, (nulistlnk_s *)p);
       p += 0x50;
       i--;
     } while (i != 0);
@@ -318,11 +316,7 @@ void Backdrop_initLists(u8 *obj) {
 }
 
 extern "C" NULISTLNK *NuListGetHead(NULISTHDR *list);
-extern "C" NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
 extern "C" NULISTLNK *NuListGetTail(NULISTHDR *list);
-extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
-extern "C" i32 NuSpecialDrawAt(void *sp, void *mtx);
-extern "C" void NuSpecialGetBounds(nuhspecial_s *special, void *min, void *max);
 i32 qrand(void);
 
 #include "../nu2api/numath/nuvec.h"
@@ -438,9 +432,9 @@ static BDNODE_s *FUN_006584f0(BACKDROP_s *bd, BDSYS_s *sys) {
     } else if (mode == 5) {
       pos.z = (size + prev_size) * 0.5 + pos.z;
     }
-    NuListRemove((NULISTHDR *)((u8 *)sys + 0x3160), (NULISTLNK *)node);
+    NuListRemove((nulisthdr_s *)((u8 *)sys + 0x3160), (nulistlnk_s *)node);
     memset(node, 0, 0x50);
-    NuListAppend(list, (NULISTLNK *)node);
+    NuListAppend((nulisthdr_s *)list, (nulistlnk_s *)node);
     nuvec_s t;
     mode = *(i32 *)((u8 *)sys + 0x316c);
     if (mode == 0 || mode == 1) {
@@ -466,10 +460,10 @@ static BDNODE_s *FUN_006584f0(BACKDROP_s *bd, BDSYS_s *sys) {
 // FUNCTION: LEGOBATMAN 0x00658950
 static void FUN_00658950(BDSYS_s *sys, BDNODE_s *node) {
   if (sys != 0 && node != 0) {
-    NuListRemove((NULISTHDR *)((u8 *)node->backdrop + 0x4b0),
-                 (NULISTLNK *)node);
+    NuListRemove((nulisthdr_s *)((u8 *)node->backdrop + 0x4b0),
+                 (nulistlnk_s *)node);
     node->next = 0;
-    NuListAppend((NULISTHDR *)((u8 *)sys + 0x3160), (NULISTLNK *)node);
+    NuListAppend((nulisthdr_s *)((u8 *)sys + 0x3160), (nulistlnk_s *)node);
   }
 }
 
@@ -506,7 +500,8 @@ void FUN_00658990(BDSYS_s *sys) {
     BDNODE_s *node = (BDNODE_s *)NuListGetHead(list);
     BDNODE_s *next;
     for (; node != 0; node = next) {
-      next = (BDNODE_s *)NuListGetNext(list, (NULISTLNK *)node);
+      next =
+          (BDNODE_s *)NuListGetNext((nulisthdr_s *)list, (nulistlnk_s *)node);
       BACKDROP_s *nbd = node->backdrop;
       node->m[12] = nbd->velx * g_unk00a95fe0 + node->m[12];
       node->m[13] = nbd->vely * g_unk00a95fe0 + node->m[13];
@@ -591,8 +586,11 @@ void Unk00658dc0(u8 *obj) {
   if (obj) {
     for (i32 i = 0; i < *(i32 *)(obj + 0x3168); i++) {
       NULISTHDR *list = (NULISTHDR *)(obj + 0xeb0 + i * 0x4ec);
-      for (NULISTLNK *n = NuListGetHead(list); n; n = NuListGetNext(list, n)) {
-        NuSpecialDrawAt(*(void **)((u8 *)n + 8), (u8 *)n + 0x10);
+      for (NULISTLNK *n = NuListGetHead(list); n;
+           n = (NULISTLNK *)NuListGetNext((nulisthdr_s *)list,
+                                          (nulistlnk_s *)n)) {
+        NuSpecialDrawAt((nuhspecial_s *)*(void **)((u8 *)n + 8),
+                        (numtx_s *)((u8 *)n + 0x10));
       }
     }
   }

@@ -1,6 +1,8 @@
 // batman/, file unknown: AI script Condition_* parsers
 // (0x0044da30..0x00452120).
 
+#include "aiconditions_unk_api.h"
+
 #include "../gameapi/ai/ai_types.h"
 #include "../gameapi/ai/aisys_alloc.h"
 #include "../gameapi/ai/aisys_unk.h"
@@ -19,6 +21,47 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
+
+#include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/carrying_unk_api.h"
+#include "../gameapi/characters_unk_api.h"
+#include "../gameapi/cutscene_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gizflow_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/gizturret_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_0058b6d0_api.h"
+#include "../gameapi/unk_005caa40_api.h"
+#include "../gameapi/unk_005d4570_api.h"
+#include "../gameapi/unk_005e20c0_api.h"
+#include "../gameapi/unk_00642690_api.h"
+#include "../gameapi/unk_00663840_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/gamelib/unk_0067e270_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nulist_unk_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "gizactions_unk_api.h"
+#include "hub_unk_api.h"
+#include "move_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_004117f0_api.h"
+#include "unk_00415b90_api.h"
+#include "unk_0041d1c0_api.h"
+#include "unk_0042dc90_api.h"
+#include "unk_005a63c0_api.h"
+#include "unk_005be5b0_api.h"
 
 static i32 AtOnce_maxAttackers = 1;
 
@@ -932,7 +975,6 @@ struct Ai2DObj {
   u8 pad262[2];
   Ai2DObj *collision_link; // 0x264
 };
-i32 NuAngSub(i32 a, i32 b);
 i32 NuAngAdd(i32 a, i32 b);
 i32 FUN_0073c990(f32 v);
 // GLOBAL: LEGOBATMAN 0x0099e294
@@ -984,7 +1026,6 @@ static void CreatureInteractionOrbit(Ai2DObj *object, nuvec_s *difference,
 }
 
 extern f32 g_unk0099e29c; // antinode_time
-void FUN_006a85a0(void *system, i32 count, Ai2DObj **objects, i32 *immovable);
 
 // FUNCTION: LEGOBATMAN 0x00445900
 void GameCreatureInteraction2D(void *system, i32 object_count,
@@ -1095,7 +1136,8 @@ void GameCreatureInteraction2D(void *system, i32 object_count,
       }
     }
   }
-  FUN_006a85a0(system, object_count, objects, immovable);
+  FUN_006a85a0((AISYSV *)system, object_count, (APIOBJECT_s **)objects,
+               immovable);
 }
 
 static inline i32 EntryReverse(Ai445Entry *e) {
@@ -1163,8 +1205,6 @@ struct WallShuffleObj {
   u8 pad9dc[0x1414 - 0x9dc];
   u32 flags_1414; // 0x1414
 };
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 // GLOBAL: LEGOBATMAN 0x00aca1f0
 extern u32 g_unk00aca1f0;
 // GLOBAL: LEGOBATMAN 0x009623b4
@@ -1480,9 +1520,6 @@ struct Ai446990Sys {
   u8 pad248[0x1690 - 0x248];
   u8 next_area_check; // 0x1690
 };
-void FUN_006a9f40(Ai446990Sys *system, Ai446990Path *path, u8 *node);
-void FUN_006b9ae0(Ai446990Sys *system, void *a, void *b, void *processor,
-                  f32 frametime);
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1517,12 +1554,14 @@ void GameAISysStartFrame(Ai446990Sys *system) {
         node = system->path_sys->paths[path_index]->nodes +
                connection[0x10] * 0x5c;
         if (node[0x2a] != 0) {
-          FUN_006a9f40(system, system->path_sys->paths[path_index], node);
+          AIPathNodeUpdatePos(system,
+                              (AIPATH *)system->path_sys->paths[path_index],
+                              (AIPATHNODE *)node);
         }
         path = system->path_sys->paths[path_index];
         node = path->nodes + connection[0x11] * 0x5c;
         if (node[0x2a] != 0) {
-          FUN_006a9f40(system, path, node);
+          AIPathNodeUpdatePos(system, (AIPATH *)path, (AIPATHNODE *)node);
         }
       }
     }
@@ -1538,7 +1577,8 @@ void GameAISysStartFrame(Ai446990Sys *system) {
        ++script_index) {
     u8 *processor = g_unk00960894->processors + script_index * 0xdc;
     if ((processor[0x60] & 2) == 0) {
-      FUN_006b9ae0(system, NULL, NULL, processor + 0x10, FRAMETIME);
+      AIScriptProcess((AISYS *)system, NULL, NULL,
+                      (AISCRIPTPROCESS_s *)(processor + 0x10), FRAMETIME);
     }
   }
 }
@@ -1736,7 +1776,6 @@ struct UnkTargetView {
 };
 
 extern i32 g_unkac74ec;
-void Batman_GameAISysInit(void);
 
 struct CharItemsView {
   char pad0[0x1cc];
@@ -1751,7 +1790,6 @@ struct CharItemsSys {
   char pad0[0x20];
   CharItemsEntry *chars;
 };
-extern "C" const char *PlayerItemType_FindFromIx(i32 ix);
 
 // Name of one of a character's items (the item type starts with its name).
 // FUNCTION: LEGOBATMAN 0x00447180
@@ -1760,7 +1798,7 @@ static const char *FUN_00447180(i32 charidx, i16 item) {
     return "NONE";
   }
   if (charidx < CHARCOUNT && item < 5) {
-    const char *name = PlayerItemType_FindFromIx(
+    const char *name = (const char *)PlayerItemType_FindFromIx(
         ((CharItemsSys *)apicharsys)->chars[charidx].data->items[item]);
     if (name != NULL) {
       return name;
@@ -1777,7 +1815,7 @@ i16 FindCharItemByName(i32 charidx, const char *name) {
   if (charidx < CHARCOUNT && name != NULL) {
     i16 i = 0;
     do {
-      const char *temp4 = PlayerItemType_FindFromIx(
+      const char *temp4 = (const char *)PlayerItemType_FindFromIx(
           ((CharItemsSys *)apicharsys)->chars[charidx].data->items[i]);
       if (NuStrICmp(name, temp4) == 0) {
         return i;
@@ -1878,8 +1916,6 @@ struct GameObject_s;
 struct nuvec_s;
 extern "C++" i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32,
                               i32);
-extern "C++" u32 Techno_GetFlag25(void *t);
-extern "C++" void FUN_00426fd0(void *o);
 // GLOBAL: LEGOBATMAN 0x00851120
 static const f32 g_851120 = 2.0f;
 extern f32 g_8510a4;
@@ -1890,7 +1926,7 @@ i32 FUN_00447990(char *ai) {
   if (*(u8 *)(ai + 0x257) == 0 && !(*(u8 *)(*(char **)(ai + 4) + 0x166) & 1) &&
       (*(u32 *)(ai + 0x1fc) & 0x2000) &&
       !(*(u32 *)(*(char **)(ai + 0x54) + 4) & 0x400000) &&
-      !Techno_GetFlag25(*(void **)ai)) {
+      !Techno_GetFlag25((TechnoFlagView *)*(void **)ai)) {
     if (*(u8 *)(*(char **)ai + 0x9db) != 0x2b &&
         *(u32 *)(*(char **)ai + 0x1158) == 0 &&
         *(f32 *)(ai + 0x1d8) > g_851120 && (*(u32 *)(ai + 0x1fc) & 0x2000)) {
@@ -1902,7 +1938,7 @@ i32 FUN_00447990(char *ai) {
       *(nuvec_s *)(ai + 0x8c) = *(nuvec_s *)(ai + 0x1cc);
       *(nuvec_s *)(ai + 0x5c) = *(nuvec_s *)(ai + 0x1cc);
       *(nuvec_s *)(ai + 0x68) = *(nuvec_s *)&g_ab056c;
-      FUN_00426fd0(*(void **)ai);
+      ResetPlayerMoves((char *)*(void **)ai);
       *(f32 *)(ai + 0x1d8) = 0.0f;
     }
   }
@@ -1910,9 +1946,6 @@ i32 FUN_00447990(char *ai) {
 }
 
 extern nuvec_s v000;
-extern "C++" void SnapCreaturePos(GameObject_s *object, nuvec_s *position,
-                                  i32 angle, AIPATHINFO *path_info,
-                                  i32 set_on_surface);
 
 // FUNCTION: LEGOBATMAN 0x00447b20
 static i32 AIBigJumpToDestination(char *ai, nuvec_s *destination) {
@@ -1926,7 +1959,7 @@ static i32 AIBigJumpToDestination(char *ai, nuvec_s *destination) {
       *(nuvec_s *)(ai + 0x8c) = *destination;
       *(nuvec_s *)(ai + 0x5c) = *destination;
       *(nuvec_s *)(ai + 0x68) = v000;
-      FUN_00426fd0(*(void **)ai);
+      ResetPlayerMoves((char *)*(void **)ai);
       *(f32 *)(ai + 0x1d8) = 0.0f;
     }
   }
@@ -2000,8 +2033,6 @@ static f32 FUN_00447500(i32 id);
 static f32 FUN_00447530(i32 id);
 static i32 GameFindAlternativeSpecialObject(AISYS_s *system,
                                             nuhspecial_s *special);
-void FUN_00401884();
-void FUN_0040180c();
 void FUN_00401ffa();
 void FUN_004012b7();
 struct GameObject_s;
@@ -2063,7 +2094,7 @@ void FUN_00447d00() {
   FUN_006a6180((void *)FUN_004472a0);
   FUN_006a6190((void *)FUN_00447300);
   FUN_006a61b0((void *)FUN_00447330);
-  FUN_006a61c0((void *)FUN_0040180c);
+  FUN_006a61c0((void *)FUN_0041e3e0);
   FUN_006a61d0((void *)GetCharacterGoalSpeed);
   FUN_006a6260((void *)FUN_004474a0);
   FUN_006a6270((void *)FUN_004474d0);
@@ -2089,7 +2120,7 @@ void FUN_00447d00() {
   g_unk00ad68d4 = 0.0f;
   SetScriptErrorLevel(1);
   g_unkac74ec = 0;
-  FUN_00401884();
+  Batman_GameAISysInit();
   SecurityDoorType_SetTable(g_unk00937be0);
 }
 
@@ -2113,8 +2144,6 @@ void UnkAIReset(UnkAIResetView *o) {
 
 struct NuListHdrView;
 struct NuListLnkView;
-void NuListAppend(NuListHdrView *list, NuListLnkView *node);
-void NuListRemove(NuListHdrView *list, NuListLnkView *node);
 
 struct Unk447f30Slot {
   NULISTLNK links; // 0x0
@@ -2128,7 +2157,7 @@ struct Unk447f30View {
 };
 
 // FUNCTION: LEGOBATMAN 0x00447f30
-void FUN_00447f30(Unk447f30View *system) {
+void AIPathCnxControlSysReset(Unk447f30View *system) {
   i32 index;
   if (system == NULL) {
     return;
@@ -2137,8 +2166,8 @@ void FUN_00447f30(Unk447f30View *system) {
   memset(&system->active, 0, sizeof(system->active));
   memset(system->controllers, 0, (u32)system->capacity * sizeof(Unk447f30Slot));
   for (index = 0; index < system->capacity; ++index) {
-    NuListAppend((NuListHdrView *)&system->available,
-                 (NuListLnkView *)&system->controllers[index].links);
+    NuListAppend((nulisthdr_s *)&system->available,
+                 (nulistlnk_s *)&system->controllers[index].links);
   }
 }
 
@@ -2176,12 +2205,8 @@ struct Ai447fb0Controller {
 struct cutsys_s;
 struct Unk005cab70Obj;
 struct GIZDIG_s;
-void *AIPAthFindPathCnx(AISYS_s *sys, struct AIPATH_s *path, char *from,
-                        char *to, i32 *dir);
 void *CutScene_FindInst(cutsys_s *system, char *name);
-char *FUN_005cab70(Unk005cab70Obj *obj, const char *name);
 GIZDIG_s *GizDigs_FindDig(WORLDINFO_s *world, char *name);
-void *FlowBoxFindByName(void *flow, char *name);
 extern "C" i32 NuSpecialExistsFn(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x0093e144
 extern i32 force_gizmotype_id;
@@ -2245,7 +2270,8 @@ Ai447fb0Controller *FUN_00447fb0(Ai447fb0System *system, Ai447fb0Ai *ai,
         }
         break;
       case 6:
-        target = FlowBoxFindByName(g_unk00960894->p2b10, target_name);
+        target =
+            FlowBoxFindByName((GIZFLOW *)g_unk00960894->p2b10, target_name);
         break;
       case 7:
         gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c, force_gizmotype_id,
@@ -2281,10 +2307,9 @@ Ai447fb0Controller *FUN_00447fb0(Ai447fb0System *system, Ai447fb0Ai *ai,
         target_type == 5 || target_type == 12) {
       controller = (Ai447fb0Controller *)NuListGetHead(&system->available);
       if (controller != NULL) {
-        NuListRemove((NuListHdrView *)&system->available,
-                     (NuListLnkView *)controller);
-        NuListAppend((NuListHdrView *)&system->active,
-                     (NuListLnkView *)controller);
+        NuListRemove((nulisthdr_s *)&system->available,
+                     (nulistlnk_s *)controller);
+        NuListAppend((nulisthdr_s *)&system->active, (nulistlnk_s *)controller);
         for (index = 0; index < ai->path_sys->count; ++index) {
           if (ai->path_sys->paths[index] == path) {
             controller->path_index = index;
@@ -2311,9 +2336,9 @@ Ai447fb0Controller *FUN_00447fb0(Ai447fb0System *system, Ai447fb0Ai *ai,
 // FUNCTION: LEGOBATMAN 0x00448390
 void FUN_00448390(char *owner, char *node) {
   if (owner != NULL && node != NULL) {
-    NuListRemove((NuListHdrView *)(owner + 0x10), (NuListLnkView *)node);
+    NuListRemove((nulisthdr_s *)(owner + 0x10), (nulistlnk_s *)node);
     memset(node, 0, 0xa8);
-    NuListAppend((NuListHdrView *)(owner + 8), (NuListLnkView *)node);
+    NuListAppend((nulisthdr_s *)(owner + 8), (nulistlnk_s *)node);
   }
 }
 
@@ -2326,8 +2351,6 @@ struct Unk4483e0Anim {
   u8 pad0[0x5c];
   u16 index;
 };
-extern "C++" void *NuSpecialGetInstAnim(void *sp);
-extern "C" float NuAnimEndFrame_0070b990(void *animation_data);
 extern float g_unk009c5b50[];
 
 // FUNCTION: LEGOBATMAN 0x004483e0
@@ -2350,11 +2373,12 @@ void FUN_004483e0(char *o, i32 first, i32 last) {
     break;
   case 0: {
     Unk4483e0Special **sp = (Unk4483e0Special **)(o + 0xc);
-    Unk4483e0Anim *anim = (Unk4483e0Anim *)NuSpecialGetInstAnim(sp);
+    Unk4483e0Anim *anim =
+        (Unk4483e0Anim *)NuSpecialGetInstAnim((nuhspecial_s *)sp);
     if (anim != NULL) {
       void *data = (*sp)->anims[anim->index];
       if (data != NULL) {
-        n = (i32)NuAnimEndFrame_0070b990(data);
+        n = (i32)NuAnimEndFrameOld(data);
         if (n > 0x400) {
           n = 0x400;
         }
@@ -2446,9 +2470,6 @@ struct Ai448540Obstacle {
 struct GIZMOSYS_s;
 struct GIZMO_s;
 struct Giz004875b0;
-i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
-i32 Giz_Check_004875b0(Giz004875b0 *g);
-extern "C++" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
 extern float g_unk009c5fe0[];
 
 // Updates which path connections the controllers have opened (saga-pc
@@ -2477,10 +2498,10 @@ void FUN_00448540(Ai447fb0System *system) {
         break;
       }
       Unk4483e0Special **sp = &controller->special;
-      animation = (Ai448540Instance *)NuSpecialGetInstAnim(sp);
+      animation = (Ai448540Instance *)NuSpecialGetInstAnim((nuhspecial_s *)sp);
       if (animation != NULL && (*sp)->anims[animation->index] != NULL) {
         void *data = (*sp)->anims[animation->index];
-        end = (i32)NuAnimEndFrame_0070b990(data);
+        end = (i32)NuAnimEndFrameOld(data);
         if (end > 1024) {
           end = 1024;
         }
@@ -2562,7 +2583,7 @@ void FUN_00448540(Ai447fb0System *system) {
       active = controller->on_frames[frame / 32] & (1 << (frame % 32));
       break;
     case 7:
-      if (Giz_Check_004875b0((Giz004875b0 *)controller->target) == 0) {
+      if (GizForce_Complete((Giz004875b0 *)controller->target) == 0) {
         active = 0;
       }
       break;
@@ -2627,7 +2648,7 @@ void FUN_00448540(Ai447fb0System *system) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004489b0
-i32 Unk_IsPlayerSlotTarget(UnkPlayerSlotView *obj, UnkTargetView *target) {
+i32 oneAtOnce_CanAttack(UnkPlayerSlotView *obj, UnkTargetView *target) {
   if (obj == NULL) {
     return 0;
   }
@@ -2682,7 +2703,7 @@ extern f32 g_unk0093af80;
 extern f32 g_unk0093af84;
 
 // FUNCTION: LEGOBATMAN 0x00448a10
-f32 FUN_00448a10(Unk448a10Owner *owner) {
+f32 oneAtOnce_GetHoldRange(Unk448a10Owner *owner) {
   i32 n = 0;
   i32 row = 0;
   i32 group = owner->inner->group;
@@ -2744,8 +2765,6 @@ typedef struct ai_control_system_s { // size 0x18
   NULISTHDR available;               // 0x08
   NULISTHDR active;                  // 0x10
 } AI_CONTROL_SYSTEM;
-
-void AIPathCnxControlSysReset(AI_CONTROL_SYSTEM *);
 
 extern f32 g_unk0093af80;
 
@@ -2817,7 +2836,7 @@ void *AIPathCnxControlSysCreate(VARIPTR *buffer, VARIPTR *end, i32 count) {
         buffer, end, (u32)count * sizeof(AI_CONTROL_SLOT));
     if (system->controllers != NULL) {
       system->capacity = count;
-      AIPathCnxControlSysReset(system);
+      AIPathCnxControlSysReset((Unk447f30View *)system);
     }
   }
   return system;
@@ -2837,8 +2856,6 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x0044c580
 static f32 NuFdiv(f32 a, f32 b);
-
-i32 NuAngSub(i32 a, i32 b);
 
 // 0x44-byte AI locators (AISYS_s +0x234).
 struct AILocator44_s {
@@ -3012,20 +3029,9 @@ struct LEVELSCRIPTPROCESS_s {
   u8 padc0[0xdc - 0xc0];
 };
 
-void AISysSetLevelPath(AISYS_s *sys, void *path);
-AISCRIPT *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 a,
-                       i32 b);
-void AIScriptProcessorInit(AISYS_s *sys, void *ai, void *process, void *a,
-                           char *name, void *c, i32 d, void *script,
-                           void *state);
 void LevelScriptReStoreProgress(WORLDINFO_s *world,
                                 LEVELSCRIPTPROCESS_s *process);
-void AISysResetPathCnxs(AISYS_s *sys);
-void AIPathCnxControlSysReset(void *sys);
-void AIPathCnxHelperSysReset(WORLDINFO_s *world, void *sys);
-void InitAICreatures(AISYS_s *sys);
 void ResetAICreatures(AISYS_s *sys);
-void GizmoSysUnk005bd480(GIZMOSYS_s *gizmo_sys, void *p, WORLDINFO_s *world);
 
 // GLOBAL: LEGOBATMAN 0x0093b104
 extern i32 g_unk0093b104;
@@ -3043,8 +3049,6 @@ typedef struct AIPROCESSORGIZMO_s {
 
 // GLOBAL: LEGOBATMAN 0x0093b0a8
 extern char AIProcessor_OutputName[];
-
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 
 // FUNCTION: LEGOBATMAN 0x00448bc0
 void oneAtOnce_MaintainArray(void) {
@@ -3352,9 +3356,7 @@ extern "C++" void FUN_00427150(struct Unk432c60Obj *obj);
 extern "C++" void FUN_005f52c0(GameObject_s *obj, i32 current);
 extern "C++" void InitSurfaceInfo(GameObject_s *obj);
 extern "C++" i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
-extern "C++" void FUN_004b8eb0(GameObject_s *obj);
 extern "C++" void FUN_004d9290(struct Unk4d9290 *o);
-extern "C++" int RtlDynamicAllocUnk(void);
 extern "C++" i32 rtlDynamicSetType(i32 id, i32 type);
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" void AISysCharacterSetPath(struct AIPACKET *packet,
@@ -3370,21 +3372,9 @@ extern "C++" void ComplexSockPosition(struct SOCKSYS *sock_sys, NUVEC *position,
                                       i32 prior_sock, i32 prior_segment,
                                       struct SOCKPOSITION *result);
 extern "C++" void ComplexSockAngles(struct SOCKROT *angles);
-extern "C++" void AISysCharacterSetPathCnx(struct AIPACKET *packet,
-                                           NUVEC *position,
-                                           struct AIPATHCNX *connection,
-                                           i32 direction);
 extern "C++" void InitSplinePosition(struct SPLINEPOS_s *position,
                                      struct nugspline_s *spline, f32 distance,
                                      i32 looping);
-extern "C++" void PointAlongSpline(struct nugspline_s *spline, f32 along,
-                                   NUVEC *position, u16 *angle, u16 *pitch,
-                                   i32 looping);
-extern "C" void _AIScriptProcessorInit(void *, void *, void *, int, int, int,
-                                       int, void *, void *);
-extern "C++" void GetTopBot(GameObject_s *object);
-extern "C++" void GameObjectDimensions(GameObject_s *object);
-extern "C++" void GameObjectOrigin(GameObject_s *object);
 extern "C++" void PortalGameObject(GameObject_s *object, i32 enabled,
                                    i32 update_room, i16 room,
                                    struct nugscn_s *scene);
@@ -3396,12 +3386,13 @@ PlayerItems_AddItem(GameObject_s *obj, struct PLAYERITEMTYPE_s *type,
                     i32 def, f32 f);
 
 // FUNCTION: LEGOBATMAN 0x00448f80
-GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           struct nugspline_s *spline, NUVEC *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           struct PLAYERITEMTYPE_s *item) {
+GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
+                                 char *script_name, DynPathInfo *path_info,
+                                 DynGroup *group, i32 set_on_surface,
+                                 struct nugspline_s *spline,
+                                 NUVEC *spline_offset, i32 spline_mode,
+                                 i32 creature_set,
+                                 struct PLAYERITEMTYPE_s *item) {
   GameObject_s *obj;
   DynCreature *object;
   NUVEC point;
@@ -3523,7 +3514,7 @@ GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
         NuVecAdd(&object->position, &object->position, &offset);
       }
     }
-    FUN_00426fd0(object);
+    ResetPlayerMoves((char *)object);
     object->collision_position = object->position;
     object->initial_position = object->collision_position;
     plr_lastpos = object->collision_position;
@@ -3592,9 +3583,10 @@ GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
             0xff, object->ground_flags);
       }
     }
-    _AIScriptProcessorInit(((DynWorld *)g_unk00960894)->ai_sys,
-                           &object->ai_packet, &object->ai_packet, 0,
-                           (int)script_name, 0, 1, NULL, NULL);
+    AIScriptProcessorInit((AISYS_s *)((DynWorld *)g_unk00960894)->ai_sys,
+                          (AIPACKET_s *)&object->ai_packet,
+                          (AISCRIPTPROCESS_s *)&object->ai_packet, 0,
+                          (char *)script_name, 0, 1, NULL, NULL);
     object->previous_floor_height = 2000000.0f;
     if (object->group != NULL) {
       object->group->member_is_alive |=
@@ -3619,7 +3611,7 @@ GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
       object->creature_set = (u8)creature_set;
       ++g_unk009c5b57[creature_set];
     }
-    object->dynamic_light_id = RtlDynamicAllocUnk();
+    object->dynamic_light_id = rtlDynamicAlloc();
     if (object->dynamic_light_id != -1) {
       rtlDynamicSetType(object->dynamic_light_id, 2);
       rtlDynamicEnable(object->dynamic_light_id, 0);
@@ -4029,16 +4021,11 @@ struct BoltTypeKw_s {
   f32 lifetime; // 0x14
 };
 BoltTypeKw_s *BoltType_FindByID(i32 id, struct BTWorld_s *world);
-i32 PlayerItems_GetSlotValue(struct Unk415bc0Obj *obj, i32 fallback);
 i32 Unk_FindItemIndex(char *item);
-void ResetPlayerMoves(char *object);
-i32 Unk_00499190();
-void SetUnk4c0dc0F988(struct Unk4c0dc0View *p, f32 v);
 void APIObjectLOSChecks(struct APIOBJECTSYS_s *system, i32 checks,
                         i32 source_count, struct APIOBJECT_s **sources,
                         i32 target_count, struct APIOBJECT_s **targets,
                         f32 ray_step);
-i32 AddGameDebris(struct APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 void SetObjAsHeadTarget(GameObject_s *object, GameObject_s *target,
                         i32 priority, f32 weight, f32 a, f32 b);
 void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound);
@@ -4483,13 +4470,14 @@ void FUN_00449ff0(void) {
     }
     if ((object->flags_1fc & 0x80) != 0) {
       if ((object->flags_1418 & 0x8000) != 0) {
-        FUN_006b9ae0((Ai446990Sys *)GAME_AI_WORLD->ai_sys, object,
-                     &object->ai_packet, &object->ai_packet, FRAMETIME);
+        AIScriptProcess((AISYS *)GAME_AI_WORLD->ai_sys, (APIOBJECT_s *)object,
+                        (AIPACKET *)&object->ai_packet,
+                        (AISCRIPTPROCESS_s *)&object->ai_packet, FRAMETIME);
       }
     } else {
       if (object->character_context == 0x5d) {
-        SetUnk4c0dc0F988((struct Unk4c0dc0View *)object,
-                         object->ai_packet.movement_destination_y);
+        SetBallooningHeight((struct Unk4c0dc0View *)object,
+                            object->ai_packet.movement_destination_y);
       }
       if (object->player_index != -1 && object->jump_variant_state != 0 &&
           (object->ai_packet.capabilities & g_unk00ab0814) == 0) {
@@ -4875,7 +4863,7 @@ void GameAISysReset(AISYS_s *system) {
   if (system == NULL)
     return;
 
-  AISysSetLevelPath(system, NULL);
+  AISysSetLevelPath((Unk6a63a0Obj *)system, NULL);
 
   g_unk00960894->processor_count = 0;
   for (i32 script_index = 0; script_index < 32; ++script_index) {
@@ -4888,11 +4876,12 @@ void GameAISysReset(AISYS_s *system) {
     if (AIScriptFind(g_unk00960894->aiSys2bf8, script_name, 0, 1, 0) == NULL)
       continue;
 
-    AIScriptProcessorInit(system, NULL,
-                          ((LEVELSCRIPTPROCESS_s *)g_unk00960894
-                               ->processors)[g_unk00960894->processor_count]
-                              .processor,
-                          NULL, script_name, NULL, 0, NULL, NULL);
+    AIScriptProcessorInit(
+        system, NULL,
+        (AISCRIPTPROCESS_s *)((LEVELSCRIPTPROCESS_s *)g_unk00960894
+                                  ->processors)[g_unk00960894->processor_count]
+            .processor,
+        NULL, script_name, NULL, 0, NULL, NULL);
     NuStrCpy(((LEVELSCRIPTPROCESS_s *)
                   g_unk00960894->processors)[g_unk00960894->processor_count]
                  .name,
@@ -4903,19 +4892,18 @@ void GameAISysReset(AISYS_s *system) {
     ++g_unk00960894->processor_count;
   }
 
-  AISysResetPathCnxs(system);
-  AIPathCnxControlSysReset(g_unk00960894->ai_path_cnx_control_sys);
-  AIPathCnxHelperSysReset(g_unk00960894, g_unk00960894->ai_path_cnx_helper_sys);
-  InitAICreatures(system);
+  AiApplyMask((AiMaskOwner *)system);
+  AIPathCnxControlSysReset(
+      (Unk447f30View *)g_unk00960894->ai_path_cnx_control_sys);
+  AIPathCnxHelperSysReset(
+      g_unk00960894, (Unk5e2130Buf *)g_unk00960894->ai_path_cnx_helper_sys);
+  InitAICreatures((Unk0042AiSys *)system);
   ResetAICreatures(system);
   if (g_unk00960894->processor_count != 0)
-    GizmoSysUnk005bd480(g_unk00960894->gizmoSys2b0c, g_unk00960894->p2b10,
-                        g_unk00960894);
+    GizmoSysAddGizmos(g_unk00960894->gizmoSys2b0c,
+                      (GIZFLOW_s *)g_unk00960894->p2b10, g_unk00960894);
   g_unk0093b108 = g_unk0093b104 = -1;
 }
-
-i32 LineIntersectSphere(nuvec_s *origin, nuvec_s *direction, nuvec_s *center,
-                        f32 radius_squared, f32 *distance_squared);
 
 struct TeleportNodeView {
   u8 pad0[4];
@@ -4941,8 +4929,6 @@ extern i16 g_unk00936558;
 extern f32 drop_back_in_timer;
 i32 NuCameraClipTestSphere(nuvec_s *pos, f32 radius, numtx_s *mtx);
 extern "C++" i32 FUN_0064b500(GameObject_s *obj, nuvec_s *pos);
-void Player_ClearContext(GameObject_s *object, i32 mode);
-void Player_ResetContexts(GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x0044c150
 i32 FUN_0044c150(GameObject_s *object, TeleportNodeView *node, i32 tightrope,
@@ -5092,7 +5078,6 @@ struct AILOCATOR {
   nuvec_s position;
 };
 
-i16 NuPortalWhichRoom(nugscn_s *, nuvec_s *);
 i32 qrand(void);
 
 // FUNCTION: LEGOBATMAN 0x0044caf0
@@ -5126,8 +5111,8 @@ AILOCATOR *LocalGetRandomLocator(AILOCATOR **locators, i32 count,
       if (clip_radius > 0.0f) {
         if (NuCameraClipTestSphere(&locators[i]->position, clip_radius,
                                    &numtx_identity) == 0) {
-          const i16 room =
-              NuPortalWhichRoom(g_unk00960894->scn140, &locators[i]->position);
+          const i16 room = NuPortalWhichRoom((NUGSCN_s *)g_unk00960894->scn140,
+                                             &locators[i]->position);
           valid = 0;
           if (room >= 0 && g_unk00960894->p2ad8[room] == 0) {
             valid = 1;
@@ -5272,8 +5257,6 @@ struct AISysPlayer1_s {
   GameObject_s *player_2; // 0x169c
 };
 
-i32 ObjHitObj_Flags(GameObject_s *object);
-
 // FUNCTION: LEGOBATMAN 0x0044db10
 f32 Condition_BeenHitBy(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char *str, void *data) {
@@ -5403,8 +5386,6 @@ struct GIZFORCE_s {
   u32 runtime_flags; // 0xa0
 };
 
-i32 GizForce_GameObjUsingForce(GameObject_s *object, GIZFORCE_s *force);
-
 // FUNCTION: LEGOBATMAN 0x0044ddc0
 void *Condition_UsingForceInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   GIZMO_s *gizmo =
@@ -5415,7 +5396,8 @@ void *Condition_UsingForceInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
 // FUNCTION: LEGOBATMAN 0x0044de00
 f32 Condition_UsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char *str, void *argument) {
-  if (GizForce_GameObjUsingForce(packet->pd0->obj, (GIZFORCE_s *)argument) != 0)
+  if (GizForce_GameObjUsingForce((Unk487630View *)packet->pd0->obj,
+                                 (GIZFORCE_s *)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -5423,7 +5405,8 @@ f32 Condition_UsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x0044de30
 f32 Condition_PlayerUsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                AIPACKET_s *packet, char *str, void *argument) {
-  if (GizForce_GameObjUsingForce(player, (GIZFORCE_s *)argument) != 0)
+  if (GizForce_GameObjUsingForce((Unk487630View *)player,
+                                 (GIZFORCE_s *)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -5433,9 +5416,9 @@ f32 Condition_EitherPlayerUsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                      AIPACKET_s *packet, char *str,
                                      void *argument) {
   GIZFORCE_s *force = (GIZFORCE_s *)argument;
-  if (GizForce_GameObjUsingForce(player, force) != 0)
+  if (GizForce_GameObjUsingForce((Unk487630View *)player, force) != 0)
     return 1.0f;
-  if (GizForce_GameObjUsingForce(player2, force) != 0)
+  if (GizForce_GameObjUsingForce((Unk487630View *)player2, force) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -5781,8 +5764,6 @@ f32 Condition_EitherPlayerOnLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   return 0.0f;
 }
-i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
-void *AIPathFindLocatorSet(AISYS_s *sys, char *name);
 
 // parked (no annotation, does not compile): LEGOBATMAN 0x0044cfb0
 // does not compile yet: C2143: syntax error : missing ';' before '*'
@@ -6220,7 +6201,6 @@ void *Condition_IsVisibleInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   return name;
 }
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x0044d680
@@ -6412,9 +6392,7 @@ f32 Condition_OpponentRangeY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1.0e9f;
 }
 
-i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
 i32 GizmoGetVisibility(GIZMOSYS_s *sys, GIZMO_s *gizmo);
-struct FLOWBOX *FlowBoxFindByName(struct GIZFLOW *system, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00451ec0
 void *Condition_GizmoOutputInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
@@ -6477,7 +6455,8 @@ f32 Condition_GizmoVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x004520c0
 void *Condition_FlowBoxCompleteInit(AISYS_s *sys, char *name,
                                     AISCRIPT_s *script) {
-  return name != NULL ? FlowBoxFindByName(g_unk00960894->p2b10, name) : NULL;
+  return name != NULL ? FlowBoxFindByName((GIZFLOW *)g_unk00960894->p2b10, name)
+                      : NULL;
 }
 
 struct FLOWBOX_s {
@@ -6552,7 +6531,6 @@ f32 Condition_AnimSpeedMul(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 Unk_WorldInfo5220Entry *GizmoPickup_FindByName(WORLDINFO_s *world, char *name);
-i32 GizmoPickup_BeenTurnedOn(void *pickup);
 
 // FUNCTION: LEGOBATMAN 0x00452370
 void *Condition_PickupBeenTurnedOnInit(AISYS_s *sys, char *name,
@@ -6565,7 +6543,7 @@ f32 Condition_PickupBeenTurnedOn(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                  AIPACKET_s *packet, char *str,
                                  void *argument) {
   if (argument != NULL)
-    return (f32)GizmoPickup_BeenTurnedOn(argument);
+    return (f32)GizmoPickup_BeenTurnedOn((Unk_WorldInfo5220Entry *)argument);
   return 0.0f;
 }
 
@@ -6610,13 +6588,10 @@ f32 Condition_MusicOn(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-void *CharIDFromName(char *name);
-struct APICHARACTERMODEL *APICharacterLoaded(i32 character_id);
-
 // FUNCTION: LEGOBATMAN 0x00452440
 void *Condition_CharacterLoadedInit(AISYS_s *sys, char *argument,
                                     AISCRIPT_s *script) {
-  return argument != NULL ? CharIDFromName(argument) : NULL;
+  return argument != NULL ? (void *)CharIDFromName(argument) : NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x00452460
@@ -6626,8 +6601,6 @@ f32 Condition_CharacterLoaded(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     return 1.0f;
   return 0.0f;
 }
-
-AREADATA *Area_FindByName(char *name, i32 *indexDest);
 
 // FUNCTION: LEGOBATMAN 0x00452530
 void *Condition_AreaCompleteInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
@@ -6707,20 +6680,14 @@ f32 Condition_NetworkGameOnGoing(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0;
 }
 
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-void *GizmoBlowUpTypeFind005dbcb0(char *name, WORLDINFO_s *world);
-
 // FUNCTION: LEGOBATMAN 0x00452740
 void *Condition_EitherPlayerSuperCarryingInit(AISYS_s *sys, char *name,
                                               AISCRIPT_s *script) {
   char *type;
   if (name != NULL && (type = NuStrIStr(name, "type=")) != NULL)
-    return GizmoBlowUpTypeFind005dbcb0(type + 5, WorldInfo_CurrentlyActive());
+    return GizmoBlowup_FindType(type + 5, WorldInfo_CurrentlyActive());
   return NULL;
 }
-
-void *SuperCarry_CarryingType(GameObject_s *object, void *type);
-i32 SuperCarry_Carrying(GameObject_s *object);
 
 // GLOBAL: LEGOBATMAN 0x00960500
 extern i32 g_unk00960500;
@@ -6732,7 +6699,8 @@ f32 Condition_EitherPlayerSuperCarrying(AISYS_s *sys,
                                         void *data) {
   for (i32 i = 0; i < 2; i++) {
     if (Player[i] != NULL && (Player[i]->flags1fc & 0x80) &&
-        (data != NULL ? (i32)SuperCarry_CarryingType(Player[i], data)
+        (data != NULL ? (i32)SuperCarry_CarryingType(Player[i],
+                                                     (GIZMOBLOWUPTYPE_s *)data)
                       : SuperCarry_Carrying(Player[i])) != 0 &&
         g_unk00960500 != -1 && Player[i]->b9d9 != g_unk00960500)
       return 1.0f;
@@ -6752,28 +6720,24 @@ f32 Condition_IsContextAnimationFinished(AISYS_s *sys,
   return 0.0f;
 }
 
-f32 *ContextAnimFrame0059b3c0(void *anim, i32 context, i32 a, i32 b);
-
 // FUNCTION: LEGOBATMAN 0x00452860
 f32 Condition_ContextAnimationFrame(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char *str, void *data) {
   if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL) {
     GameObject_s *object = packet->pd0->obj;
     f32 *frame =
-        ContextAnimFrame0059b3c0((char *)object + 8, object->s9d0, 1, 0);
+        AnimPlaying((ANIMPACKET_s *)((char *)object + 8), object->s9d0, 1, 0);
     if (frame != NULL)
       return *frame;
   }
   return 0.0f;
 }
 
-i32 RideObject_On00663df0(GameObject_s *object);
-
 // FUNCTION: LEGOBATMAN 0x004528b0
 f32 Condition_OnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char *str, void *data) {
   if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL &&
-      RideObject_On00663df0(packet->pd0->obj) != 0)
+      (i32)RideObject_FindByObj(packet->pd0->obj) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -6782,7 +6746,7 @@ f32 Condition_OnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_AnyPartyOnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char *str, void *data) {
   for (i32 i = 0; i < 8; i++) {
-    if (Player[i] != NULL && RideObject_On00663df0(Player[i]) != 0)
+    if (Player[i] != NULL && (i32)RideObject_FindByObj(Player[i]) != 0)
       return 1.0f;
   }
   return 0.0f;
@@ -6797,16 +6761,13 @@ f32 Condition_NumberOfActiveSwords(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return g_unk009ccafd;
 }
 
-i16 PlayerItemType_FindIndex005ee0f0(char *name);
-void *PlayerItemType_Get005ee1a0(i32 index);
-
 // FUNCTION: LEGOBATMAN 0x00452950
 void *Condition_IsCarryingPlayerItemInit(AISYS_s *sys, char *name,
                                          AISCRIPT_s *script) {
   if (name != NULL) {
-    i32 index = PlayerItemType_FindIndex005ee0f0(name);
+    i32 index = PlayerItemType_FindIXFromName(name);
     if (index != -1)
-      return PlayerItemType_Get005ee1a0(index);
+      return PlayerItemType_FindFromIx(index);
   }
   return NULL;
 }
@@ -6874,15 +6835,14 @@ struct AISysPathFind_s {
   AIPATHFIND_s *pathfind; // 0x21c
 };
 
-AIPATHNODE_s *AIPathFindNode(AISYS_s *sys, AIPATHSET_s *set, char *name);
-
 // FUNCTION: LEGOBATMAN 0x00452a80
 void *Condition_CanGetToNodeInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   AIPATHNODE_s *node;
   if (sys != NULL && ((AISysPathFind_s *)sys)->pathfind != NULL &&
       ((AISysPathFind_s *)sys)->pathfind->set != NULL &&
-      (node = AIPathFindNode(sys, ((AISysPathFind_s *)sys)->pathfind->set,
-                             name)) != NULL)
+      (node = AIPathFindNode(
+           sys, (AIPATH_s *)((AISysPathFind_s *)sys)->pathfind->set, name)) !=
+          NULL)
     return (void *)(node - ((AISysPathFind_s *)sys)->pathfind->set->nodes);
   return (void *)-1;
 }
@@ -6966,8 +6926,6 @@ f32 Condition_AlertRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return range;
 }
 
-void *AIPathFindLocatorSet(AISYS_s *sys, char *name);
-
 // FUNCTION: LEGOBATMAN 0x00452de0
 void *Condition_LocatorSetIsInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   return name != NULL ? AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, name)
@@ -7028,8 +6986,6 @@ f32 Condition_OpponentIsAVehicle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     return 1.0f;
   return 0.0f;
 }
-
-AIAREA_s *AISysFindArea(AISYS_s *sys, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00452fd0
 void *Condition_NeutralInTriggerAreaInit(AISYS_s *sys, char *name,
@@ -7194,7 +7150,6 @@ f32 Condition_ScriptParam(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 i32 NuSpecialExistsFn(nuhspecial_s *special);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x0044fff0
 void *Condition_AnimationFinishedInit(AISYS_s *sys, char *name,
@@ -7204,8 +7159,6 @@ void *Condition_AnimationFinishedInit(AISYS_s *sys, char *name,
   return NuSpecialExistsFn(&special) != 0 ? NuSpecialGetInstAnim(&special)
                                           : NULL;
 }
-
-float NuAnimEndFrameOld(void *data);
 
 // FUNCTION: LEGOBATMAN 0x00450050
 f32 Condition_AnimationFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -7238,7 +7191,6 @@ f32 Condition_RigidAnimFrame(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1.0f;
 }
 
-void *CutScene_Find(void *cutscene_sys, char *name);
 i32 instNuGCutSceneIsFinished(void *instance);
 
 struct CUTINFO_s {
@@ -7249,7 +7201,7 @@ struct CUTINFO_s {
 // FUNCTION: LEGOBATMAN 0x00450140
 void *Condition_CutSceneStartedInit(AISYS_s *sys, char *name,
                                     AISCRIPT_s *script) {
-  return CutScene_Find(g_unk00960894->cutscene_sys, name);
+  return CutScene_Find((cutsys_s *)g_unk00960894->cutscene_sys, name);
 }
 
 // FUNCTION: LEGOBATMAN 0x00450170
@@ -7264,7 +7216,7 @@ f32 Condition_CutSceneStarted(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x004501a0
 void *Condition_CutSceneFinishedInit(AISYS_s *sys, char *name,
                                      AISCRIPT_s *script) {
-  return CutScene_Find(g_unk00960894->cutscene_sys, name);
+  return CutScene_Find((cutsys_s *)g_unk00960894->cutscene_sys, name);
 }
 
 // FUNCTION: LEGOBATMAN 0x004501d0
@@ -7280,7 +7232,7 @@ f32 Condition_CutSceneFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x00450200
 void *Condition_CutSceneExistsInit(AISYS_s *sys, char *name,
                                    AISCRIPT_s *script) {
-  return CutScene_Find(g_unk00960894->cutscene_sys, name);
+  return CutScene_Find((cutsys_s *)g_unk00960894->cutscene_sys, name);
 }
 
 // FUNCTION: LEGOBATMAN 0x00450230
@@ -7294,7 +7246,7 @@ f32 Condition_CutSceneExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x00450240
 void *Condition_CutScenePlayingInit(AISYS_s *sys, char *name,
                                     AISCRIPT_s *script) {
-  return CutScene_Find(g_unk00960894->cutscene_sys, name);
+  return CutScene_Find((cutsys_s *)g_unk00960894->cutscene_sys, name);
 }
 
 // FUNCTION: LEGOBATMAN 0x00450270
@@ -7311,8 +7263,6 @@ struct SOCKSYS_s {
   SOCK184_s *sock; // 0x00
 };
 
-void *FindSock(SOCKSYS_s *sys, char *name);
-
 // FUNCTION: LEGOBATMAN 0x00450280
 void *Condition_PlayerInSockInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   return FindSock(g_unk00960894->sock_sys, name);
@@ -7327,8 +7277,6 @@ f32 Condition_PlayerInSock(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-f32 MidDistanceFromSockStart(struct SOCKSYS_s *sys, u8 *pos);
-
 // FUNCTION: LEGOBATMAN 0x00450300
 f32 Condition_SockDistanceToPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char *str, void *data) {
@@ -7336,9 +7284,9 @@ f32 Condition_SockDistanceToPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     GameObject_s *obj = packet->pd0->obj;
     if (player->sock_id != -1 && player->sock_id == obj->sock_id)
       return MidDistanceFromSockStart(g_unk00960894->sock_sys,
-                                      &player->sock_pos870) -
+                                      (SOCKPOSITION_s *)&player->sock_pos870) -
              MidDistanceFromSockStart(g_unk00960894->sock_sys,
-                                      &obj->sock_pos870);
+                                      (SOCKPOSITION_s *)&obj->sock_pos870);
   }
   return 0.0f;
 }
@@ -7352,10 +7300,11 @@ f32 Condition_SockDistanceToOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     GameObject_s *opponent = packet->pe4->obj;
     if (obj != NULL && opponent != NULL && opponent->sock_id != -1 &&
         opponent->sock_id == obj->sock_id)
-      return MidDistanceFromSockStart(g_unk00960894->sock_sys,
-                                      &opponent->sock_pos870) -
+      return MidDistanceFromSockStart(
+                 g_unk00960894->sock_sys,
+                 (SOCKPOSITION_s *)&opponent->sock_pos870) -
              MidDistanceFromSockStart(g_unk00960894->sock_sys,
-                                      &obj->sock_pos870);
+                                      (SOCKPOSITION_s *)&obj->sock_pos870);
   }
   return 0.0f;
 }
@@ -7420,8 +7369,6 @@ f32 Condition_FinishedSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 i32 Hint_CurrentId(void);
-i32 Hint_Available(i32 id);
-i32 Hint_Complete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x00450620
 f32 Condition_CurrentHintId(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -7438,7 +7385,7 @@ void *Condition_HintAvailableInit(AISYS_s *sys, char *argument,
 // FUNCTION: LEGOBATMAN 0x00450660
 f32 Condition_HintAvailable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && Hint_Available((i32)argument) != 0)
+  if (argument != NULL && Hint_isAvailable((i32)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -7446,7 +7393,7 @@ f32 Condition_HintAvailable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x00450690
 f32 Condition_HintComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && Hint_Complete((i32)argument) != 0)
+  if (argument != NULL && Hint_isComplete((i32)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -7739,14 +7686,12 @@ void *Condition_CharacterTypeExistsInit(AISYS_s *system, char *name,
   return (void *)-1;
 }
 
-i32 Hub_GetRandomCharType(void);
-
 // FUNCTION: LEGOBATMAN 0x00451470
 f32 Condition_CharacterTypeExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                   AIPACKET_s *packet, char *str, void *data) {
   i32 i;
   if (!NuStrICmp(str, "RandomMap"))
-    return Hub_GetRandomCharType() > -1 ? 0.0f : 1.0f;
+    return Hub_FindFreeCharacter() > -1 ? 0.0f : 1.0f;
   if ((i32)data < 0)
     return 0.0f;
   for (i = 0; i < HIGHGAMEOBJECT; i++)
@@ -7762,9 +7707,6 @@ extern i32 g_unk00960a3c;
 // GLOBAL: LEGOBATMAN 0x009656d8
 extern i32 g_unk009656d8;
 extern i32 blowup_gizmotype_id;
-
-i32 GizForce_Complete(GIZFORCE_s *force);
-i32 GizForce_AnimComplete(GIZFORCE_s *force);
 
 // FUNCTION: LEGOBATMAN 0x0044e480
 void *Condition_LeverActiveInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
@@ -7805,7 +7747,7 @@ void *Condition_ForceCompleteInit(AISYS_s *sys, char *name,
 // FUNCTION: LEGOBATMAN 0x0044e540
 f32 Condition_ForceComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && GizForce_Complete((GIZFORCE_s *)argument) != 0)
+  if (argument != NULL && GizForce_Complete((Giz004875b0 *)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -7813,7 +7755,7 @@ f32 Condition_ForceComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x0044e570
 f32 Condition_ForceFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && GizForce_AnimComplete((GIZFORCE_s *)argument) != 0)
+  if (argument != NULL && GizForce_AnimComplete((char *)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -8079,9 +8021,6 @@ f32 Condition_PlayerOnElephantInWater(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // GLOBAL: LEGOBATMAN 0x009f78f4
 extern void *CurTerr;
 
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
-extern "C" i32 FindPlatInst(i32 instance);
-
 // FUNCTION: LEGOBATMAN 0x0044eaa0
 void *Condition_OnObjectInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   nuhspecial_s special;
@@ -8205,14 +8144,12 @@ f32 Condition_LocatorOnScreen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-i32 ObjBlocking(GameObject_s *object);
-
 // FUNCTION: LEGOBATMAN 0x0044ef40
 f32 Condition_Blocking(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->pd0 != NULL) {
     GameObject_s *object = packet->pd0->obj;
-    if (object != NULL && ObjBlocking(object) != 0)
+    if (object != NULL && Jump_CheckFlags((FlagView *)object) != 0)
       return 1.0f;
   }
   return 0.0f;
@@ -8986,7 +8923,6 @@ f32 Condition_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 extern GameObject_s *Player[8];
-i32 SuperCarry_FindCoopCarryByObj(GameObject_s *obj);
 
 // FUNCTION: LEGOBATMAN 0x00450a50
 f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -8997,7 +8933,7 @@ f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     GameObject_s *other = Obj;
     if (packet->pd0->obj == other)
       other++;
-    if (SuperCarry_FindCoopCarryByObj(other) != 0)
+    if ((i32)SuperCarry_FindCoopCarryByObj(other) != 0)
       return 1.0f;
   }
   return 0.0f;
@@ -9244,8 +9180,6 @@ f32 Condition_TakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
 
-unsigned __int64 PlayerItems_GetAllCarriedItemFlags(GameObject_s *obj);
-
 // FUNCTION: LEGOBATMAN 0x0044d210
 // second PlayerItems_GetAllCarriedItemFlags argument goes through ecx/edx in
 // the original, eax/ecx here (2 tries)
@@ -9358,10 +9292,6 @@ struct ThrowItemNode {
 };
 struct Unk5f1330Obj;
 struct Unk5f1330Mid;
-Unk5f1330Mid *PlayerItems_CurrentItem(Unk5f1330Obj *p);
-i16 PlayerItemType_FindIXFromName(char *name);
-f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                 f32 end_frame, i32 subtract_blend_out);
 // GLOBAL: LEGOBATMAN 0x00960550
 extern i32 g_unk00960550;
 // GLOBAL: LEGOBATMAN 0x008510a4

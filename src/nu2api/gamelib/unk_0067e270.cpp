@@ -1,12 +1,22 @@
 // nu2api/gamelib/unk_0067e270.cpp: TU of unknown name, found by its
 // header-static copies (the functions after them are not matched yet).
 
+#include "unk_0067e270_api.h"
+
 #include "../nucore/nustring.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig.h"
 #include "../numath/nutrig_unk.h"
 #include <math.h>
 #include <string.h>
+
+#include "../../gameapi/gamelib/terrain_api.h"
+#include "../nu3d/nuspecial_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
+#include "../nufile/nufpar_unk_api.h"
+#include "../numath/numaths_unk_api.h"
+#include "../numath/nuvec4_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067e270
 static f32 NuFabs(f32 f);
@@ -168,14 +178,9 @@ typedef struct SOCKSYS_s {
 
 typedef struct nugscn_s NUGSCN;
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
-void NuFParDestroy(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x02a14dcc
 extern NUGSCN *sockpar_scene;
@@ -332,7 +337,6 @@ static const char *tSockLATERAL = "sock_lateral_";
 static const char *tSockTRACKIN = "sock_trackin_";
 // GLOBAL: LEGOBATMAN 0x009693ec
 static const char *tSockLIMIT = "sock_limit_";
-NUGSPLINE *NuSplineFind(NUGSCN *scene, char *name);
 void Unk_0067e260(void);
 #define SOCK_FLAG_NO_CD 1
 
@@ -849,8 +853,8 @@ static f32 BestSockPosition(SOCKSYS *sock_sys, NUVEC *point,
 }
 
 // FUNCTION: LEGOBATMAN 0x0067f890
-void MoveSockPosition(SOCKSYS *system, SOCKPOSITION *source, f32 distance,
-                      SOCKPOSITION *result) {
+extern "C" void MoveSockPosition(SOCKSYS *system, SOCKPOSITION *source,
+                                 f32 distance, SOCKPOSITION *result) {
   i32 direction;
   i32 length;
   NUVEC *from;
@@ -1035,8 +1039,8 @@ void ComplexSockAngles(SOCKROT *angles) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067fdf0
-void SetSockPostion(SOCKSYS *system, SOCKPOSITION *position, u32 index,
-                    i32 segment, f32 fraction) {
+extern "C" void SetSockPostion(SOCKSYS *system, SOCKPOSITION *position,
+                               u32 index, i32 segment, f32 fraction) {
   SOCK *sock;
   i32 length;
 
@@ -1096,7 +1100,8 @@ i32 SockBitSet(SOCK *sock, i32 index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067ff50
-f32 MidDistanceFromSockStart(SOCKSYS *system, SOCKPOSITION *position) {
+extern "C" f32 MidDistanceFromSockStart(SOCKSYS *system,
+                                        SOCKPOSITION *position) {
   if (system != NULL && position->sock_index != -1) {
     SOCKSEGMENT *segment;
 
@@ -1107,7 +1112,7 @@ f32 MidDistanceFromSockStart(SOCKSYS *system, SOCKPOSITION *position) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067ff90
-SOCK *FindSock(SOCKSYS *sys, char *name) {
+extern "C" SOCK *FindSock(SOCKSYS *sys, char *name) {
   if (sys != NULL) {
     SOCK *sock = sys->socks;
     i32 index;
@@ -1687,7 +1692,7 @@ extern "C" void SockSys_Configure(SOCKSYS *sock_sys, char *config, i32 unused,
       }
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
 }
 
 struct Unk681ca0Sock {
@@ -1769,8 +1774,6 @@ f32 CalculateDistanceToNearestSide(NUVEC *position, SOCKPOSITION *resolved,
   return distance > 0.0f ? NuFsqrt(distance) : 0.0f;
 }
 
-f32 FUN_00692770(NUVEC *v);
-
 // FUNCTION: LEGOBATMAN 0x00681040
 f32 CalculateDistanceToNearestEnd(NUVEC *position, SOCKPOSITION *resolved,
                                   i32 unused, SOCKSYS *system) {
@@ -1820,26 +1823,26 @@ f32 CalculateDistanceToNearestEnd(NUVEC *position, SOCKPOSITION *resolved,
   c.y = d.y = 0.0f;
   start_distance = FUN_0067e5f0(position, first_a, first_b);
   NuVecSub(&temporary, &flat, &a);
-  length = FUN_00692770(&temporary);
+  length = NuVecMagVU0(&temporary);
   magnitude.bits = *(u32 *)&length & 0x7fffffffu;
   along = NuFsqrt(magnitude.value * magnitude.value -
                   start_distance * start_distance);
   NuVecSub(&edge0, &b, &a);
   edge0.y = 0.0f;
-  ratio = along / FUN_00692770(&edge0);
+  ratio = along / NuVecMagVU0(&edge0);
   scaled0.x = edge0.x * ratio;
   scaled0.y = edge0.y * ratio;
   scaled0.z = edge0.z * ratio;
   NuVecAdd(&projected0, &a, &scaled0);
   end_distance = FUN_0067e5f0(position, last_a, last_b);
   NuVecSub(&end_temporary, &flat, &c);
-  end_length = FUN_00692770(&end_temporary);
+  end_length = NuVecMagVU0(&end_temporary);
   end_magnitude.bits = *(u32 *)&end_length & 0x7fffffffu;
   end_along = NuFsqrt(end_magnitude.value * end_magnitude.value -
                       end_distance * end_distance);
   NuVecSub(&edge1, &d, &c);
   edge1.y = 0.0f;
-  ratio = end_along / FUN_00692770(&edge1);
+  ratio = end_along / NuVecMagVU0(&edge1);
   scaled1.x = edge1.x * ratio;
   scaled1.y = edge1.y * ratio;
   scaled1.z = edge1.z * ratio;
@@ -1897,10 +1900,7 @@ void FUN_006814b0(Unk681ca0Sock **socks) {
   }
 }
 
-void NuMtxToQuat(NUMTX *m, NUQUAT *out);
-void NuQuatToMtx(NUQUAT *quat, NUMTX *out);
 void NuQuatLerp(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t);
-void NuQuatSlerp(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t);
 void NuQuatCubicInterpolation(NUQUAT *out, NUQUAT *q0, NUQUAT *q1, NUQUAT *q2,
                               NUQUAT *q3, f32 t);
 void NuQuatHermiteInterpolation(NUQUAT *out, NUQUAT *q0, NUQUAT *q1, NUQUAT *q2,
@@ -2109,7 +2109,8 @@ void SockSysSetObjectVisibility(SOCKSYS *system, i32 index, i32 visible) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00681d60
-void SockSys_GenerateData(SOCKSYS *sock_sys, VARIPTR *buf, VARIPTR buf_end) {
+extern "C" void SockSys_GenerateData(SOCKSYS *sock_sys, VARIPTR *buf,
+                                     VARIPTR buf_end) {
   SOCK *sock;
   i32 sock_index;
 
@@ -2416,8 +2417,6 @@ retry:
   memcpy(TempSLoc, result, sizeof(TempSLoc));
 }
 
-extern "C" f32 NewShadow(NUVEC *position, f32 a, f32 height, i32 terrain_mask);
-
 static f32 SockFabs(f32 f) {
   f32 rv;
 
@@ -2426,12 +2425,14 @@ static f32 SockFabs(f32 f) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006826d0
-i32 SockSysCamera(SOCKSYS *sock_sys, NUVEC *fallback_camera_position,
-                  i32 socket_changed, NUVEC *player_camera_positions,
-                  NUVEC *player_positions, i32 player_count,
-                  SOCKPOSITION *camera_socket_position, NUVEC *camera_position,
-                  NUVEC *camera_target, f32 *overlap_blend, f32 *position_seek,
-                  f32 *angle_seek, f32 *camera_shake, f32 *separation_scale) {
+extern "C" i32 SockSysCamera(SOCKSYS *sock_sys, NUVEC *fallback_camera_position,
+                             i32 socket_changed, NUVEC *player_camera_positions,
+                             NUVEC *player_positions, i32 player_count,
+                             SOCKPOSITION *camera_socket_position,
+                             NUVEC *camera_position, NUVEC *camera_target,
+                             f32 *overlap_blend, f32 *position_seek,
+                             f32 *angle_seek, f32 *camera_shake,
+                             f32 *separation_scale) {
   NUVEC average_camera_position;
   NUVEC average_player_position;
   NUVEC accumulated_target;

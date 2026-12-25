@@ -6,6 +6,12 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "hub_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00511ea0
 static f32 NuFabs(f32 f);
@@ -25,7 +31,6 @@ union variptr_u;
 
 #include "../nu2api/nu3d/numtl.h"
 
-NUMTL *NuMtlCreateEx3D(i32 count, u32 plane);
 void NuMtlUpdate(NUMTL *mtl);
 
 // Slot order from the PC vtable at 0x0085d75c (src/batman/unk_004f6ca0.cpp).
@@ -121,14 +126,10 @@ struct Unk512150Save {
   char pad0[0x7be4];
   f32 f7be4;
 };
-i32 Unk_CheckWorld401b72(WORLDINFO_s *w);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 float NuRandFloat(void);
 u32 NuRandInt(void);
 float NuFmod(float a, float b);
 void GameCam_NewShake(void *camera, f32 amount, f32 duration, f32 extra);
-void GetUnk716ae0(Unk512150Vec *out);
-void GameAudio_PlaySfx(i32 sfx, Unk512150Vec *position, i32 flags, i32 volume);
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern void *GameCam;
 // GLOBAL: LEGOBATMAN 0x009c59cc
@@ -141,7 +142,7 @@ void LightFlickerOverlay::Update(f32 dt) {
   InteractiveDisplay::Update(dt);
   f234 = 0.0f;
   f34c += dt;
-  if (Unk_CheckWorld401b72(WorldInfo_CurrentlyActive()) == 0) {
+  if (Hub_CheckPlayerFlag((HubObjView *)WorldInfo_CurrentlyActive()) == 0) {
     return;
   }
   f32 v = 0.0f;
@@ -168,7 +169,7 @@ void LightFlickerOverlay::Update(f32 dt) {
       f348 = b * (f64)0.1f + (f64)0.1f;
       GameCam_NewShake(GameCam, f348 * 4.0, a * 1.5, 3.0f);
       __declspec(align(16)) Unk512150Vec pos = g_945a70;
-      GetUnk716ae0(&pos);
+      GetUnk716ae0((nuvec_s *)&pos);
       i32 r = NuRandInt();
       f32 cosine = NuSinApprox(r + 0x4000);
       f32 sine = NuSinApprox(r);
@@ -176,7 +177,7 @@ void LightFlickerOverlay::Update(f32 dt) {
       NuVec4Set(&d.x, sine, 0.0f, cosine, 1.0f);
       NuVecScaleInline(&d.x, &d.x, (f64)0.2f / f348);
       NuVecAddInline(&pos.x, &pos.x, &d.x);
-      GameAudio_PlaySfx(0x83, &pos, 0, 0);
+      GameAudio_PlaySfx(0x83, (nuvec_s *)&pos, 0, 0);
     }
   }
   f32 w = (NuSinApprox((i32)(NuFmod(g_9c59cc->f7be4 * 35.0, 360.0f) *

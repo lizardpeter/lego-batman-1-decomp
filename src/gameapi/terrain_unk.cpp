@@ -1,5 +1,7 @@
 // gameapi/terrain_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "terrain_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -9,6 +11,23 @@
 #include "gamelib/terrain_init.h"
 #include <stdio.h>
 #include <string.h>
+
+#include "../batman/credits_unk_api.h"
+#include "../batman/text_unk_api.h"
+#include "../batman/unk_0042dc90_api.h"
+#include "../batman/unk_004e3870_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/unk_00528e10_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "area_unk_api.h"
+#include "customiser_unk_api.h"
+#include "cutscene_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gameobjects_unk_api.h"
+#include "menu_unk_api.h"
+#include "parts_unk_api.h"
+#include "unk_005e23d0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005c8060
@@ -127,7 +146,6 @@ struct WorldScene_s {
 };
 
 i32 NuFileExists(char *name);
-i32 edanimLoadPage(char *path, void *scene, i32 unk);
 
 // GLOBAL: LEGOBATMAN 0x00ab39e8
 extern WORLDINFO WorldInfo[]; // 0xa790 bytes in all
@@ -198,8 +216,8 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
     char path[256];
     sprintf(path, "%s.anm", world->config_file);
     if (NuFileExists(path)) {
-      world->page_anim =
-          edanimLoadPage(path, world->current_gscn, world->page_pp);
+      world->page_anim = edanimLoadPage(path, (NUGSCN_s *)world->current_gscn,
+                                        (void *)world->page_pp);
     }
   }
 }
@@ -219,8 +237,6 @@ struct World005c8350 {
 };
 extern i32 g_unk00963190;
 i32 InsideLineXZ(f32 x, f32 z, f32 x0, f32 z0, f32 x1, f32 z1);
-i32 Players_AveragePos(struct nuvec_s *position,
-                       struct SOCKPOSITION_s *socket_position);
 
 struct Obj005c8340 {
   void Destroy();
@@ -238,7 +254,6 @@ struct WorldView140 {
 };
 extern i32 g_unk00acb764;
 void NuPortalInit(void);
-void FUN_00731560(WorldScene110 *);
 void FUN_006f04f0(WorldScene110 *);
 
 // FUNCTION: LEGOBATMAN 0x005c82d0
@@ -246,7 +261,7 @@ void FUN_005c82d0(WorldView140 *w) {
   if (w->scene != 0) {
     if (g_unk00acb764 == 0 && w->scene->f110 == 0) {
       NuPortalInit();
-      FUN_00731560(w->scene);
+      NuPortalVisibility((PortalScene *)w->scene);
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
     FUN_006f04f0(w->scene);
@@ -304,8 +319,6 @@ struct LevelLoad_unk {
 
 i32 Door_DestinationLevel(DOOR_s *door);
 i32 InStory(void);
-LEVELDATA_s *Area_FindStatusLevel(AREADATA_s *area, i32 *index);
-void *CutScenePlayer_Active(void);
 
 // GLOBAL: LEGOBATMAN 0x009608a0
 extern i32 g_unk009608a0;
@@ -506,9 +519,6 @@ void LoadTerrainFile(WORLDINFO *world) {
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
 
-i32 edgraLoadPage(char *path, void *scene, void *terrain, u32 *buffer,
-                  void **buffer_end);
-
 // FUNCTION: LEGOBATMAN 0x005c8f30
 void LoadGrassFile(WORLDINFO *world) {
   char path[256];
@@ -517,9 +527,9 @@ void LoadGrassFile(WORLDINFO *world) {
   if (Grass_Available) {
     sprintf(path, "%s.gra", world->config_file);
     if (NuFileExists(path)) {
-      world->page_grass =
-          edgraLoadPage(path, world->current_gscn, world->terrain,
-                        &world->giz_buffer, &world->giz_buffer_end);
+      world->page_grass = edgraLoadPage(
+          path, (nugscn_s *)world->current_gscn, world->terrain,
+          (variptr_u *)&world->giz_buffer, &world->giz_buffer_end);
     }
   }
 }
@@ -548,7 +558,6 @@ struct Unk5e30f0World;
 struct TIMER_s;
 
 i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
-void FUN_00612c20(CustOwner00612c20 *owner);
 class InteractiveDisplayManager {
 public:
   static void ActivateLevel(WORLDINFO_s *world);
@@ -561,9 +570,6 @@ void CharacterMiniKits_Dump(Unk647660Obj *o);
 void FUN_00648040(Unk00648040Obj *o);
 void CharScenes_LevelDump(CSWORLD_s *world);
 void CutScenes_Destroy(cutsys_s *system);
-void NuGScnRemove(Unk007325c0Obj *obj);
-void FUN_005819e0(i8 page);
-void FUN_00581b20(i8 page);
 void edpartStopPage(char page);
 void FUN_00585e20(char page);
 void edgraStopPage(i8 page);
@@ -577,7 +583,6 @@ void FUN_00656610(RippleMtlOwner *owner);
 void ShadowLightSetFlag(ShadowObjView *obj);
 void GizmoPickups_SetAreaGlobals(WORLDINFO_s *world);
 extern "C" void SfxBitsCopyGlobalToGlobal(void);
-void FUN_00401370(i32 a);
 void NuSound3Update();
 void FUN_005818d0(i32 page);
 void edpartStartPage(char page);
@@ -586,25 +591,19 @@ extern "C" void TerrainSetCur(void *terrain);
 extern "C" void TerrSetPlatScanDist(f32 dist);
 void edgraStartPage(i8 page);
 void TerrainPlatformOldUpdate(void);
-void TerrainPlatformNewUpdate(void);
 extern "C" void TerrainSetWallDeflectYScale(f32 scale);
 void LevObj_FixUpPlatIDs(WORLDINFO_s *scene);
 void Unk_006ece40(void);
-void FUN_00738160(void *scene, f32 t);
 void FUN_00663910(void);
 void BoltSys_FixUpBoltTypes(BTWorld_s *world);
 void Doors_Init(WORLDINFO_s *world);
 void Players_InitPositions(WORLDINFO_s *world);
 void ClearGameObjects(APIOBJECTSYS_s *api_object_sys);
-void FUN_005e30f0(WORLDINFO_s *w, u32 *buffer, void **buffer_end);
 void FUN_005edf00(BTWorld_s *world);
-void FUN_0040210d(void);
 i32 rtlResetDynamic(void);
 void SetPartRTLSet(u32 rtl_set);
 void FUN_005f98d0(char *obj);
 void MenuReset(void);
-extern "C" void NewMenuBatte(i32 a, i32 b, i32 c);
-void ResetTimer(TIMER_s *timer, f32 reset_time);
 void InitGameObjectLights(void);
 void ResetLevSfx(WORLDINFO_s *world);
 
@@ -658,7 +657,6 @@ extern int g_unk00940f40;
 extern char g_unk00ab8db0[];
 
 void WorldInfo_Init(WORLDINFO *);
-void FUN_005c93b0(WORLDINFO *world);
 
 // from saga-pc legoapi/worldinfo.cpp WorldInfo_Init
 // FUNCTION: LEGOBATMAN 0x005c8fd0
@@ -681,7 +679,7 @@ void WorldInfo_Init(WORLDINFO *world) {
   ShadowLightSetFlag((ShadowObjView *)world);
   GizmoPickups_SetAreaGlobals(world);
   SfxBitsCopyGlobalToGlobal();
-  FUN_00401370((i32)world);
+  SetLevelSfxBits((WORLDINFO_s *)world);
   g_unk00ab089c |= 1;
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
@@ -711,7 +709,7 @@ void WorldInfo_Init(WORLDINFO *world) {
   Unk_006ece40();
   TerrainPlatformOldUpdate();
   if (world->current_gscn != NULL) {
-    FUN_00738160(world->current_gscn, 0.0f);
+    NuGScnUpdate((NUGSCN_s *)world->current_gscn, 0.0f);
   }
   TerrainPlatformNewUpdate();
   if (g_unk00a28b4c == 0) {
@@ -731,9 +729,10 @@ void WorldInfo_Init(WORLDINFO *world) {
   Players_InitPositions(world);
   g_unk00ab364c = world->object_sys->objects;
   ClearGameObjects(world->object_sys);
-  FUN_005e30f0(world, &world->giz_buffer, &world->giz_buffer_end);
+  FUN_005e30f0((Unk5e30f0World *)world, &world->giz_buffer,
+               &world->giz_buffer_end);
   FUN_005edf00((BTWorld_s *)world);
-  FUN_0040210d();
+  Players_Init();
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
   }
@@ -803,7 +802,7 @@ void WorldInfo_Init(WORLDINFO *world) {
 
 // from saga-pc legoapi/worldinfo.cpp WorldInfo_Dump
 // FUNCTION: LEGOBATMAN 0x005c93b0
-void FUN_005c93b0(WORLDINFO *world) {
+void WorldInfo_Dump(WORLDINFO *world) {
   if (world->unk110 == 0) {
     return;
   }
@@ -837,8 +836,8 @@ void FUN_005c93b0(WORLDINFO *world) {
     world->icons_scene = NULL;
   }
   if (world->page_pp != -1) {
-    FUN_005819e0((i8)(u8)world->page_pp);
-    FUN_00581b20((i8)(u8)world->page_pp);
+    edppStopPage((i8)(u8)world->page_pp);
+    edppClearPage((i8)(u8)world->page_pp);
   }
   if (world->page_part != -1) {
     edpartStopPage((u8)world->page_part);
@@ -856,8 +855,8 @@ void FUN_005c93b0(WORLDINFO *world) {
   if (g_unk00940f40 == 0) {
     for (i32 i = 2; i < 8; ++i) {
       if (g_unk00a0fa1c[i] != 0) {
-        FUN_005819e0((i8)i);
-        FUN_00581b20((i8)i);
+        edppStopPage((i8)i);
+        edppClearPage((i8)i);
       }
     }
     for (i32 j = 1; j < 8; ++j) {
@@ -904,12 +903,12 @@ i32 FUN_005c9620(WORLDINFO *world, i32 level_index) {
       g_unk009cae34 == 0) {
     return 0;
   }
-  FUN_005c93b0(world);
+  WorldInfo_Dump(world);
   if (g_unk009cae34 != 0) {
     WORLDINFO *other =
         world == &WorldInfo[0] ? (WORLDINFO *)g_unk00ab8db0 : &WorldInfo[0];
     if (other->loaded != 0 && other->level_idx == level_index) {
-      FUN_005c93b0(other);
+      WorldInfo_Dump(other);
     }
   }
   u32 start = world->buffer_start;
@@ -968,11 +967,8 @@ void WorldInfo_ClearAllIfScreenFaded(void) {
   }
 }
 
-extern void NudxFw_D3DBeginCriticalSection(void);
-extern void NudxFw_D3DEndCriticalSection(void);
 extern void PCDeviceSetDefaultRenderStates(void);
 extern i32 FUN_005fa160(i32 area);
-void FUN_00401866(void *w);
 // FUNCTION: LEGOBATMAN 0x005c9860
 void FUN_005c9860(void) {
   NudxFw_D3DBeginCriticalSection();
@@ -989,7 +985,7 @@ void FUN_005c9860(void) {
   }
   if (FUN_005c9620(LWORLD, g_unk00ab39d0.target) != 0) {
     g_unk00ab39d0.current = g_unk00ab39d0.target;
-    FUN_00401866(LWORLD);
+    WorldInfo_Load(LWORLD);
   }
   g_unk00ab39d0.current = -1;
   if (*(i32 *)((char *)LWORLD + 0x114) != 0) {

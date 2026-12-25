@@ -1,6 +1,8 @@
 // gameapi/unk_005d4570.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005d4570_api.h"
+
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -8,6 +10,12 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "area_unk.h"
 #include "gameapi_types.h"
+
+#include "../batman/shop_unk_api.h"
+#include "../batman/unk_005bd720_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "terrain_unk_api.h"
+#include "unk_0063feb0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005d4570
 static f32 NuSinApprox(i32 angle);
@@ -456,10 +464,6 @@ void Hint_Draw(i32 viewport) {
   }
 }
 
-void Hint_SetHint(HINT *, i32, i32);
-
-HINT *Hint_FindHint(i32);
-
 extern char **TTab;
 
 extern float g_HintFloat_00ac6f38;
@@ -503,9 +507,6 @@ struct Sel005d5150 {
   void *p;
 };
 extern char *Game_AreaSave;
-i32 Game_100PercentComplete();
-int CollectIDUnlocked(int);
-int FUN_0040189d();
 
 // FUNCTION: LEGOBATMAN 0x005d5150
 int FUN_005d5150(Sel005d5150 *s) {
@@ -522,7 +523,7 @@ int FUN_005d5150(Sel005d5150 *s) {
   } else if (k == 2) {
     unsigned short *q = (unsigned short *)s->p;
     if (q != 0 && *q != 0xffff) {
-      if (CollectIDUnlocked((short)*q) == 0) {
+      if ((i32)CollectIDUnlocked((short)*q) == 0) {
         return 0;
       }
     }
@@ -534,7 +535,7 @@ int FUN_005d5150(Sel005d5150 *s) {
     if (Game_100PercentComplete() == 0) {
       return 0;
     }
-    if (FUN_0040189d() == 0) {
+    if (FUN_004e5a30() == 0) {
       return 0;
     }
   }
@@ -543,7 +544,7 @@ int FUN_005d5150(Sel005d5150 *s) {
 // write it here
 
 // FUNCTION: LEGOBATMAN 0x005d51e0
-void FUN_005d51e0(Unk5d51e0Hint *h, i32 force, i32 arg3) {
+void Hint_SetHint(Unk5d51e0Hint *h, i32 force, i32 arg3) {
   if (g_unk00ac6f24 != NULL && (Unk5d51e0Hint *)g_unk00ac6f24 == h) {
     return;
   }
@@ -591,7 +592,7 @@ void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed) {
   }
   hint = Hint_FindHint(hint_id);
   if (hint != NULL) {
-    Hint_SetHint(hint, force, allow_completed);
+    Hint_SetHint((Unk5d51e0Hint *)hint, force, allow_completed);
   }
 }
 
@@ -623,7 +624,6 @@ void Unk_005d5330(Unk005d5330View *h) {
 struct MISSIONSYS_s;
 struct MISSIONDATA_s;
 MISSIONDATA_s *Mission_Active(MISSIONSYS_s *ms);
-WORLDINFO_s *WorldInfo_CurrentlyActive();
 i32 GetMenuID();
 float SeekLinearF(float current, float target, float step);
 
@@ -688,7 +688,7 @@ void FUN_005d5360(f32 elapsed) {
         ++hint;
         continue;
       }
-      FUN_005d51e0((Unk5d51e0Hint *)hint, 0, 0);
+      Hint_SetHint((Unk5d51e0Hint *)hint, 0, 0);
     }
     ++hint;
   }

@@ -1,11 +1,17 @@
 // batman/unk_0067b780.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0067b780_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067b780
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -50,7 +56,6 @@ extern i32 NuFadeObjWave;
 
 extern "C" struct TERRSET *TerrainGetCur(void);
 extern "C" void TerrainSetCur(void *terrain);
-extern "C" i32 DeletePlatinst(i32 index);
 
 // from saga-pc nu2api/nuobject.c
 // FUNCTION: LEGOBATMAN 0x0067b7a0
@@ -158,7 +163,6 @@ struct FadeSpecial {
 extern i32 NuFadeObjEnabled;
 extern FadeGrpView *NuFadeObjCurGrp;
 extern f32 FadeCamX, FadeCamY, FadeCamZ;
-extern "C" i32 NuSpecialDrawAt(FadeSpecial *sp, numtx_s *mtx);
 
 struct FadeDispSpecial {
   u8 pad[0xc0];
@@ -193,11 +197,10 @@ struct FadeGrpFull {
 extern f32 g_unk009f7a44;
 extern f32 g_unk009f7a48;
 extern f32 g_unk009f7a4c;
-f32 NewShadow(void *position, f32 a, f32 height, i32 terrain_mask);
 
 // FUNCTION: LEGOBATMAN 0x0067b920
 f32 *FUN_0067b920(f32 *out, void *pos) {
-  out[1] = NewShadow(pos, 0.0f, 5.0f, 0);
+  out[1] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
   out[0] = (f32)NuAtan2D(g_unk009f7a4c, g_unk009f7a48);
   out[2] =
       -(f32)NuAtan2D(g_unk009f7a44, NuFsqrt(g_unk009f7a4c * g_unk009f7a4c +
@@ -208,7 +211,7 @@ f32 *FUN_0067b920(f32 *out, void *pos) {
 // FUNCTION: LEGOBATMAN 0x0067b9c0
 void FUN_0067b9c0(f32 *m) {
   f32 *pos = m + 12;
-  m[13] = NewShadow(pos, 0.0f, 5.0f, 0);
+  m[13] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
   f32 rot[4];
   rot[0] = (f32)NuAtan2D(g_unk009f7a4c, g_unk009f7a48);
   rot[2] =
@@ -229,9 +232,10 @@ void FUN_0067b9c0(f32 *m) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067bac0
-FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source, numtx_s *matrices,
-                                i16 count, f32 near_distance, f32 far_distance,
-                                i32 flags) {
+extern "C" FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source,
+                                           numtx_s *matrices, i16 count,
+                                           f32 near_distance, f32 far_distance,
+                                           i32 flags) {
   FadeGrpFull *group;
   numtx_s *matrix = matrices;
   i16 *platform;
@@ -300,11 +304,10 @@ FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source, numtx_s *matrices,
 }
 
 #include "../nu2api/numath/nuvec.h"
-extern "C" i32 NewPlatInst(void *object, i32 instance);
 extern "C" void PlatInstRotate(i32 index, i32 rotate);
 // FUNCTION: LEGOBATMAN 0x0067bce0
 // from saga-pc nu2api/nuobject.c
-void NuFadeObjUpdateArray(nuvec_s **positions) {
+extern "C" void NuFadeObjUpdateArray(nuvec_s **positions) {
   i32 i;
   i32 g;
   i32 p;
@@ -413,7 +416,7 @@ void NuFadeObjDraw(void) {
           }
           special.scene = group->scene;
           special.special = group->special;
-          if (NuSpecialDrawAt(&special, matrix)) {
+          if (NuSpecialDrawAt((nuhspecial_s *)&special, matrix)) {
             group->drawn = 1;
           }
         }

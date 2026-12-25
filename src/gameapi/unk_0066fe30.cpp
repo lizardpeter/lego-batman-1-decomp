@@ -7,6 +7,11 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "terrain_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0066fe30
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -32,13 +37,10 @@ typedef struct GIZTIMER_s {
   char name[0x10]; // 0x0c
 } GIZTIMER;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 extern "C" i32 EdFileReadInt(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" u16 EdFileReadUnsignedShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
-WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 
 // GLOBAL: LEGOBATMAN 0x00968338
 i32 giztimer_gizmotype_id = -1;

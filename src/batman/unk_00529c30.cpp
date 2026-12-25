@@ -4,7 +4,9 @@
 #include "batman_types.h"
 #include <stddef.h>
 
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "unk_004091a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00529c30
 void NudxFw_ReleaseThumbnailScreenshotData() {
@@ -53,14 +55,12 @@ extern Unk529c90Obj *g_unk029f3e18;
 extern int g_unk029f3f74;
 extern int g_unk029f3f78;
 void FUN_006ff9c0();
-void FUN_006e53d0(int a);
 void Unk_006ea610(void);
 void PCFMVRestoreVideoResources();
 void FUN_006ef490(void);
 void MovieReleaseTextureAndFinish();
 void FUN_006ee350(void);
 void Unk_00560a20(void);
-void FUN_004020e5(void);
 void NuTexUnk006e6330();
 void NuGScnRestoreDynamicBuffers(void);
 void PCDeviceSetDefaultRenderStates(void);
@@ -83,7 +83,7 @@ void FUN_00529c90(int mode) {
   MovieReleaseTextureAndFinish();
   FUN_006ee350();
   Unk_00560a20();
-  FUN_004020e5();
+  ReturnZero_004091d0();
   NuTexUnk006e6330();
   NuGScnRestoreDynamicBuffers();
   PCDeviceSetDefaultRenderStates();

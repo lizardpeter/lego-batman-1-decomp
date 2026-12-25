@@ -1,0 +1,63 @@
+#pragma once
+// What other files use of batman/move_unk.cpp.
+
+#include "../nu2api/nucore/common.h"
+
+struct FlagView;
+struct GameObject_s;
+struct JObj;
+struct JumpLinkA;
+struct JumpLinkB;
+struct JumpLinkView;
+struct Unk4b8690Obj;
+struct Unk4bc530Obj;
+struct Unk4bf8c0Obj;
+struct Unk4bfe50Obj;
+struct Unk4c0dc0View;
+struct Unk4c0de0Obj;
+struct Unk4c51b0;
+struct Unk4c51e0;
+struct Unk4c52d0;
+struct Unk4c6980Obj;
+struct Unk4c6e90Obj;
+struct Unk4c6fa0Obj;
+struct Unk4d1100Obj;
+struct numtx_s;
+struct nuvec_s;
+
+f32 FUN_004b8690(Unk4b8690Obj *o);
+f32 FUN_004b87f0(char *p);
+f32 FUN_004b8940(JObj *o, f32 *out);
+void FUN_004b8c10(GameObject_s *go, i32 reset);
+void FUN_004b8eb0(GameObject_s *go);
+f32 FUN_004ba060(GameObject_s *go, f32 x);
+void CurrentStart(Unk4bc530Obj *o, i32 a, i32 b);
+void FUN_004bc680(GameObject_s *go);
+void FUN_004bd190(JumpLinkA *a, JumpLinkB *b, u16 i, i16 j);
+void JumpLinkClear(JumpLinkView *a, JumpLinkView *b);
+void FUN_004be180(JObj *object, numtx_s *m);
+void ReleaseEat(Unk4bf8c0Obj *o);
+void GrabVictim(char *o, i32 v);
+void EatVictim(Unk4bfe50Obj *o);
+JObj *ObjOpponent(JObj *object, f32 range, f32 extra_radius,
+                  i32 allow_untargeted, i32 mode, i32 player_filter);
+JObj *FUN_004c0630(JObj *object, f32 range, i32 arc);
+void SetBallooningHeight(Unk4c0dc0View *p, f32 v);
+void LetGoOfBalloon(Unk4c0de0Obj *o);
+i32 FUN_004c1a90(JObj *o);
+u32 Jump_CheckFlags(FlagView *o);
+void Jump_CalcLaunchVel(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav);
+void Unk4c51b0_Clear(Unk4c51b0 *p);
+void FUN_004c51e0(Unk4c51e0 *p);
+void FUN_004c52d0(Unk4c52d0 *p);
+void Unk_ResetJumpCamera(Unk4c6980Obj *obj, i32);
+void ForceLightning_Origin(Unk4c6e90Obj *obj, f32 *out, f32 *p);
+void FUN_004c6fa0(Unk4c6fa0Obj *obj, i32 arg);
+void ClearForceBack(void);
+void DrawForceGlowSprite(nuvec_s *position, f32 radius, i32 model, f32 alpha,
+                         void *);
+void FUN_004cc1e0(GameObject_s *object, i32 flag, f32);
+void ApplyGravity(void *obj, f32 *gravity, f32 hover_height, f32 seek_rate,
+                  f32 *ground_height);
+void FUN_004d1100(Unk4d1100Obj *object);
+void Move_DEFAULT(GameObject_s *object);

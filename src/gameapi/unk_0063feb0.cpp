@@ -1,6 +1,8 @@
 // gameapi/unk_0063feb0.cpp: character collection; TU of unknown name, found by
 // its header-static copies.
 
+#include "unk_0063feb0_api.h"
+
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
@@ -8,6 +10,17 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include <string.h>
+
+#include "../batman/unk_005bd720_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "area_unk_api.h"
+#include "carrying_unk_api.h"
+#include "characters_unk_api.h"
+#include "unk_00648950_api.h"
+
+struct AREADATA;
 
 // FUNCTION: LEGOBATMAN 0x0063feb0
 static f32 NuSinApprox(i32 angle);
@@ -72,13 +85,7 @@ struct CollectCfg_s {
 };
 
 extern "C" int abs(int);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-i32 CharIDFromName(char *name);
-struct AREADATA *Area_FindByName(char *name, i32 *indexDest);
 void CollectionConfigDiagnostic(char *file, ...);
 extern i32 g_unk00ad0bf8;
 
@@ -125,7 +132,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
         entry->type = 1;
       } else if (NuStrICmp(parser->word_buf, "area_complete") == 0) {
         if (NuFParGetWord(parser) != 0 &&
-            Area_FindByName(parser->word_buf, &area) != 0) {
+            (AREADATA *)Area_FindByName(parser->word_buf, &area) != 0) {
           entry->type = 2;
           entry->area_index = (u8)area;
         }
@@ -177,7 +184,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
       ++g_unk00ad0bf0;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (g_unk00ad0bf0 > 0) {
     buffer->void_ptr = entry;
   } else {
@@ -335,9 +342,6 @@ struct CompletionView {
   char pad0[2];
   u8 b2;
 };
-extern "C" i32 FUN_00648e40(u8 mask, i32 *total);
-extern "C" i32 AllMiniKitsDone(char *p, u32 mask);
-extern "C" i32 Game_100PercentComplete();
 // GLOBAL: LEGOBATMAN 0x00aca594
 extern AREASAVE_s *Game_AreaSave;
 extern CompletionView *Game_CompletionSave;
@@ -475,7 +479,7 @@ i32 FUN_00640950(i32 a, u32 mask) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006409e0
-i32 FUN_006409e0(i32 id) {
+i32 AddToCollection(i32 id) {
   if (id > 0 && id < CHARCOUNT && Unk_InList(id) != -1 &&
       Collection_Got(id) == 0) {
     if (Game_CharacterSave != 0) {
@@ -486,8 +490,6 @@ i32 FUN_006409e0(i32 id) {
   }
   return 0;
 }
-
-i32 AddToCollection(i32);
 
 // from saga-pc legoapi/collection.cpp
 // FUNCTION: LEGOBATMAN 0x00640a50
@@ -509,7 +511,7 @@ struct Unk640aa0List {
 
 // FUNCTION: LEGOBATMAN 0x00640aa0
 i32 FUN_00640aa0(Unk640aa0List *list, u32 mask, u32 value, i16 *out, i32 *first,
-                 i32 *second) {
+                 i32 *second, i32) {
   i32 n = 0;
   if (first != NULL) {
     *first = -1;
@@ -587,11 +589,7 @@ struct Unk00640b80Collection {
 
 struct APICHARACTERMODELLIST_s;
 struct IconDrawName;
-i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id, i32 *out_index);
 float NuFmod(float a, float b);
-void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
-                  nuhspecial_s *special);
 
 // from saga-pc legoapi/collection.cpp Collection_Draw
 // FUNCTION: LEGOBATMAN 0x00640b80

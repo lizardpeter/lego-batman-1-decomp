@@ -4,6 +4,8 @@
 #include "../nucore/common.h"
 #include "nu3d_types.h"
 
+#include "pc/nutex_pc_api.h"
+
 struct nueffecttex_s;
 
 // GLOBAL: LEGOBATMAN 0x029dcc08
@@ -165,7 +167,6 @@ void __fastcall Unk_006e8550(void **self) { *self = NuPostFilterGen_vtable; }
 // FUNCTION: LEGOBATMAN 0x006e8570
 void __stdcall Unk_006e8570(int a, int b) {}
 
-extern void NuEffectTexDestroy(PC_EFFECT_TEXTURE *tex);
 extern void FUN_006ffb50();
 // GLOBAL: LEGOBATMAN 0x029dcc0c
 extern nueffecttex_s *g_unk029dcc0c;
@@ -173,8 +174,8 @@ extern nueffecttex_s *g_unk029dcc0c;
 // FUNCTION: LEGOBATMAN 0x006e8480
 void FUN_006e8480() {
   FUN_006ffb50();
-  NuEffectTexDestroy((PC_EFFECT_TEXTURE *)g_unk029dcc08);
-  NuEffectTexDestroy((PC_EFFECT_TEXTURE *)g_unk029dcc0c);
+  NuEffectTexDestroy((Unk6e47f0Tex *)g_unk029dcc08);
+  NuEffectTexDestroy((Unk6e47f0Tex *)g_unk029dcc0c);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e8580
@@ -187,7 +188,7 @@ void PC_EFFECT_SURFACE::Reset() {
     surface = 0;
   }
   if (texture != 0 && owns_texture) {
-    NuEffectTexDestroy(texture);
+    NuEffectTexDestroy((Unk6e47f0Tex *)texture);
   }
   texture = 0;
   owns_texture = 0;
@@ -323,8 +324,6 @@ struct Unk6e4dd0Tex {
   i32 f30;
   i32 f34;
 };
-void FUN_006e4eb0(Unk6e4dd0Tex *t, i32 w, i32 h, i32 levels, i32 a, i32 b,
-                  i32 format);
 // GLOBAL: LEGOBATMAN 0x009d1020
 extern u8 g_unk009d1020;
 // GLOBAL: LEGOBATMAN 0x00897c00

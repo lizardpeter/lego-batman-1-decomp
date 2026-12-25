@@ -8,6 +8,11 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "characters_unk_api.h"
+#include "utilities_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006207a0
 static f32 NuFabs(f32 f);
@@ -51,11 +56,7 @@ char *GCData_FindName(char *name) {
 }
 
 #include "../nu2api/nufile/nufpar.h"
-NUFPAR *NuFParOpen(int file_handle);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-void NuFParClose(NUFPAR *parser);
-void *GameBufferAlloc(void *buf, void *buf_end, i32 size);
 
 // FUNCTION: LEGOBATMAN 0x00620950
 void FUN_00620950(char *path, void *buf, void *buf_end) {
@@ -76,14 +77,16 @@ void FUN_00620950(char *path, void *buf, void *buf_end) {
     }
     NuFParClose(parser);
     if (count != 0) {
-      DefinedLocatorNames = (char **)GameBufferAlloc(buf, buf_end, count * 4);
+      DefinedLocatorNames = (char **)GameBufferAlloc(
+          (variptr_u *)buf, (variptr_u *)buf_end, count * 4);
       if (DefinedLocatorNames != 0) {
         parser = NuFParOpen(file);
         if (parser != 0) {
           DefinedLocatorCount = 0;
           while (NuFParGetLine(parser) != 0) {
             if (NuFParGetWord(parser) != 0 && DefinedLocatorCount < count) {
-              char *s = (char *)GameBufferAlloc(buf, buf_end,
+              char *s = (char *)GameBufferAlloc((variptr_u *)buf,
+                                                (variptr_u *)buf_end,
                                                 NuStrLen(parser->word_buf) + 1);
               DefinedLocatorNames[DefinedLocatorCount] = s;
               NuStrCpy(s, parser->word_buf);
@@ -109,10 +112,7 @@ i16 DefinedLocators_FindIX(char *name) {
   return -1;
 }
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-void NuFParDestroy(NUFPAR *parser);
 i32 Text_StripComments(char *text, char *destination, i32 separators);
-i32 CharIDFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00620b00
 char *DefinedLocator_GetName(i16 i) {
@@ -142,11 +142,11 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
           *char_id = CharIDFromName(filename);
         }
       } else if (result != 0) {
-        NuFParDestroy(parser);
+        NuFParDestroy((NuPadUnk006dd5b0 *)parser);
         return 2;
       }
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
   return result;
 }

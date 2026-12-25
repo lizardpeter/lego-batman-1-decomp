@@ -1,10 +1,26 @@
 // batman/unk_00430b90.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00430b90_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "batman_types.h"
+
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "creaturecrate_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00430b90
 static f32 NuSinApprox(i32 angle);
@@ -25,15 +41,7 @@ void Unk_InlineUser_00430b90(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nurand.h"
 
 struct CHEAT_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
-i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
-void ReleaseTakeOver(GameObject_s *obj, i32 a);
-void ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
-void FUN_0043de90(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
-                  f32 vertical_scale, i32 use_reset_velocity, u16 *angle,
-                  f32 amp);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-void AddMiscPickups(nuvec_s *pos, i32 d, i32 type, i32 b, i32 e);
 void Hint_SetComplete(i32 id);
 
 // GLOBAL: LEGOBATMAN 0x009372f0
@@ -80,7 +88,7 @@ i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
     if (obj->f1534 > 0.0f || (obj->flags1410 & 0x4000000) != 0) {
       ObjHitObj(attacker, obj, 1, 0, 0, 1);
     } else {
-      FUN_0043de90(obj, -1, -1, 1, 0.0f, 0, 0, 0.0f);
+      KillParts(obj, -1, -1, 1, 0.0f, 0, 0, 0.0f);
       KillGameObject(obj, 2, 0);
       PlaySfxById(GetSfxId("FreezeGun_Hit"), &obj->v80);
     }
@@ -129,7 +137,6 @@ extern GameObject_s *player;
 extern GameObject_s *player2;
 
 union variptr_u;
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 
 struct Sys004316f0 {
   i32 count;
@@ -157,7 +164,6 @@ struct Src00430f60 {
   f32 pos[3];
   f32 pad3c;
 };
-void GameAudio_PlaySfx(i32 sfx, void *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x00430f60
 i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
@@ -169,7 +175,7 @@ i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
         p->sfx_played = 0;
         *(Src00430f60 *)p = *src;
         p->f40 = 0.0f;
-        GameAudio_PlaySfx(0xb9, src->pos, 0, 0);
+        GameAudio_PlaySfx(0xb9, (nuvec_s *)src->pos, 0, 0);
         return 1;
       }
     }
@@ -186,9 +192,6 @@ struct World00430ff0 {
 };
 extern World00430ff0 *WORLD;
 extern f32 g_unk0085241c;
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, Slot00430f60 *m);
-void FUN_00686340(numtx_s *m, i32 angle);
-void AddPartDebris(void *sys, i32 index, f32 *position);
 
 // FUNCTION: LEGOBATMAN 0x00430ff0
 void FUN_00430ff0(List00430f60 *l, f32 dt) {
@@ -205,19 +208,19 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
           v.x = -1.0f;
           v.y = g_unk0085241c;
           v.z = 0.0f;
-          NuVecMtxRotate(&v, &v, p);
+          NuVecMtxRotate(&v, &v, (numtx_s *)p);
           m = *(numtx_s *)p;
-          FUN_00686340(&m, 0x4000);
+          NuMtxPreRotateZ(&m, 0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris(WORLD->debris, 3, &m.m30);
+          AddPartDebris((partdebrissys_s *)WORLD->debris, 3, (nuvec_s *)&m.m30);
           v.x = 1.0f;
           v.y = g_unk0085241c;
           v.z = 0.0f;
-          NuVecMtxRotate(&v, &v, p);
+          NuVecMtxRotate(&v, &v, (numtx_s *)p);
           m = *(numtx_s *)p;
-          FUN_00686340(&m, -0x4000);
+          NuMtxPreRotateZ(&m, -0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris(WORLD->debris, 3, &m.m30);
+          AddPartDebris((partdebrissys_s *)WORLD->debris, 3, (nuvec_s *)&m.m30);
         }
       }
     }
@@ -238,10 +241,6 @@ struct World00431190 {
   char pad13c[0x2b04 - 0x13c];
   u8 *special;
 };
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, f32 *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
-i32 NuSpecialDrawAt(void *sp, void *mtx);
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00431190
@@ -299,31 +298,33 @@ void FUN_00431190(List00430f60 *l) {
         v.x = -b;
         v.y = a;
         v.z = 0.0f;
-        NuVecMtxRotate(&v, &v, p);
+        NuVecMtxRotate(&v, &v, (numtx_s *)p);
         m = *(numtx_s *)p;
-        FUN_00686340(&m, ang);
+        NuMtxPreRotateZ(&m, ang);
         NuMtxTranslate(&m, &v);
-        NuSpecialDrawAt(((World00431190 *)WORLD)->special + 0x450, &m);
+        NuSpecialDrawAt(
+            (nuhspecial_s *)(((World00431190 *)WORLD)->special + 0x450), &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)WORLD)->fx->eff->effect, &m.m30, 0x43,
-              FRAMETIME, 0, 0, 0);
+              ((World00431190 *)WORLD)->fx->eff->effect, (nuvec_s *)&m.m30,
+              0x43, FRAMETIME, 0, 0, 0);
         }
         v.x = b;
         v.y = a;
         v.z = 0.0f;
-        NuVecMtxRotate(&v, &v, p);
+        NuVecMtxRotate(&v, &v, (numtx_s *)p);
         m = *(numtx_s *)p;
-        FUN_00686340(&m, -ang);
+        NuMtxPreRotateZ(&m, -ang);
         NuMtxTranslate(&m, &v);
-        NuSpecialDrawAt(((World00431190 *)WORLD)->special + 0x460, &m);
+        NuSpecialDrawAt(
+            (nuhspecial_s *)(((World00431190 *)WORLD)->special + 0x460), &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)WORLD)->fx->eff->effect, &m.m30, 0x43,
-              FRAMETIME, 0, 0, 0);
+              ((World00431190 *)WORLD)->fx->eff->effect, (nuvec_s *)&m.m30,
+              0x43, FRAMETIME, 0, 0, 0);
         }
         if (sfx) {
-          GameAudio_PlaySfx(0xb9, &m.m30, 0, 0);
+          GameAudio_PlaySfx(0xb9, (nuvec_s *)&m.m30, 0, 0);
         }
       }
     }
@@ -356,11 +357,7 @@ i32 Unk_PlayerHasPickupType(void) {
 }
 
 extern f32 FRAMETIME;
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, f32 *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
 void Hint_SetComplete(i32 id);
-void FUN_004022b1(i32 a, void *b);
 
 // FUNCTION: LEGOBATMAN 0x004317e0
 void FUN_004317e0(char *obj, f32 dt) {
@@ -379,15 +376,16 @@ void FUN_004317e0(char *obj, f32 dt) {
   }
   f32 *pos = (f32 *)(obj + 0x80);
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)(*(char **)((char *)WORLD + 0x138) + 8) + 0x640), pos,
-      0x39, FRAMETIME, 0, 0, 0);
+      *(i32 *)(*(char **)(*(char **)((char *)WORLD + 0x138) + 8) + 0x640),
+      (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
   if (*(f32 *)(obj + 0x988) < 0.0f) {
     if (obj[0x9db] == 0x1e)
       obj[0x9db] = (char)0xff;
     *(u32 *)(obj + 0x1418) &= 0xffffbfff;
-    FUN_004022b1(*(i32 *)((char *)WORLD + 0x5300), obj + 0xb8);
+    List00430f60Add((List00430f60 *)*(i32 *)((char *)WORLD + 0x5300),
+                    (Src00430f60 *)(obj + 0xb8));
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(char **)(*(char **)((char *)WORLD + 0x138) + 8) + 0x62c),
-        pos, 0x43, FRAMETIME, 0, 0, 0);
+        (nuvec_s *)pos, 0x43, FRAMETIME, 0, 0, 0);
   }
 }

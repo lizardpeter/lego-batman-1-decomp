@@ -1,6 +1,8 @@
 // batman/unk_0040a860.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0040a860_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -10,6 +12,25 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/saveload_unk_api.h"
+#include "../gameapi/screen_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005c9ac0_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0040a860
 static f32 NuFabs(f32 f);
@@ -78,7 +99,6 @@ typedef struct ATTRACTOPROGRESS_s {
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 typedef struct GIZMOSYS_s GIZMOSYS;
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 
 // GLOBAL: LEGOBATMAN 0x0093578c
 static char *Attracto_OutputName = "Filled";
@@ -88,7 +108,6 @@ extern "C" i16 EdFileReadShort(void);
 extern "C" u8 EdFileReadUnsignedChar(void);
 extern "C" char EdFileReadChar(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 // FUNCTION: LEGOBATMAN 0x0040a9a0
 i32 Attractos_Load(void *context, void *unused) {
@@ -116,8 +135,6 @@ i32 Attractos_Load(void *context, void *unused) {
   }
   return 0;
 }
-
-extern "C" i16 NewPlatPickupInst(numtx_s *m, i32 type);
 
 // FUNCTION: LEGOBATMAN 0x0040aab0
 void Attractos_InitTerrain(WORLDINFO_s *world) {
@@ -149,9 +166,6 @@ void Attracto_Activate(GIZMO *gizmo, i32 active) {
 }
 
 struct nuhspecial_s;
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
-extern "C" i32 FindPlatInst(i32 instance);
-extern "C" i32 DeletePlatinst(i32 index);
 
 // FUNCTION: LEGOBATMAN 0x0040aba0
 void Attracto_SetVisibility(GIZMO *gizmo, i32 visible) {
@@ -248,7 +262,6 @@ extern i32 g_unk00960a28;
 extern i16 g_unk00960a2c[];
 
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-i32 AddGameDebris(void *system, i32 type, nuvec_s *position);
 void NuVecMtxTranslate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 
 // FUNCTION: LEGOBATMAN 0x0040ae90
@@ -279,7 +292,7 @@ void Attractos_Update(void *context, void *unused, f32 dt) {
               (1.0f -
                NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
           NuVecMtxTranslate(&pos, &pos, &attracto->transform);
-          AddGameDebris(world->p138,
+          AddGameDebris((APIDEBRISSYS_s *)world->p138,
                         g_unk00960a2c[qrand() / (0xffff / g_unk00960a28 + 1)],
                         &pos);
           attracto->collected_count--;
@@ -343,12 +356,6 @@ extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x00a96078
 extern f32 g_unk00a96078;
 
-i32 NuSpecialDrawAt(void *special, numtx_s *mtx);
-void Unk005b2480(WORLDINFO_s *world, nuvec_s *pos, i32 angle_z, i32 angle_x,
-                 f32 scale, f32 alpha, i32 a, i32 b);
-void Unk006c3d00(VUFNT *font, char *text, f32 a, f32 b, f32 c, f32 d, f32 e,
-                 i32 f, u32 colour, numtx_s *mtx, i32 g);
-
 // FUNCTION: LEGOBATMAN 0x0040b3c0
 void Attractos_Draw(void *context, void *unused, f32 dt) {
   WORLDINFO_s *world = (WORLDINFO_s *)context;
@@ -367,8 +374,9 @@ void Attractos_Draw(void *context, void *unused, f32 dt) {
     numtx_s m = attracto->transform;
     attracto->drawn = NuSpecialDrawAt(&world->lev_objs[55].special, &m);
     if (!attracto->filled && attracto->active && attracto->scale > 0.0f)
-      Unk005b2480(world, &attracto->active_position, attracto->ground_angle_z,
-                  attracto->ground_angle_x, attracto->scale, 1.0f, -1, -1);
+      FloorTarget_Draw(world, &attracto->active_position,
+                       attracto->ground_angle_z, attracto->ground_angle_x,
+                       attracto->scale, 1.0f, -1, -1);
     if (attracto->visible && attracto->active && !attracto->filled) {
       char text[16];
       i32 remaining = attracto->capacity - attracto->collected_count;
@@ -378,11 +386,11 @@ void Attractos_Draw(void *context, void *unused, f32 dt) {
         NuSPrintf(text, "0%i", remaining);
       numtx_s text_mtx = attracto->transform;
       NuMtxPreRotateY(&text_mtx, 0x8000);
-      Unk006c3d00(InteractiveDisplayQFont3DZ, text, 0.0002f, 0.52f, -0.35f,
-                  0.75f, 0.75f, 0,
-                  ((u8)((g_unk00a96078 * 0.2f + 0.6f) * 128.0f) << 24) |
-                      0xffffff,
-                  &text_mtx, 0);
+      MatrixText(InteractiveDisplayQFont3DZ, (u8 *)text, 0.0002f, 0.52f, -0.35f,
+                 0.75f, 0.75f, 0,
+                 ((u8)((g_unk00a96078 * 0.2f + 0.6f) * 128.0f) << 24) |
+                     0xffffff,
+                 &text_mtx, 0);
     }
     f32 t = g_unk00a96020;
     i32 shard = attracto->f62;
@@ -603,8 +611,6 @@ struct Unk0040c0d0Shard {
 // GLOBAL: LEGOBATMAN 0x0009be5dc
 extern i32 g_unk009be5dc;
 u64 Cheats_CheckFlags(u64 flags);
-i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement, f32 radius,
-                         f32 scale_y, i32 flags, i32 mask);
 
 // FUNCTION: LEGOBATMAN 0x0040c0d0
 static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
@@ -743,11 +749,8 @@ struct Unk0040c920Obj {
 };
 
 extern u32 v000[3];
-void NuCameraTransformScreenClip(f32 *screen, f32 *world, i32 count,
-                                 void *clip);
 
 struct WORLDINFO_s;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 struct Unk40c450Obj {
   u16 id;
 };
@@ -832,11 +835,6 @@ struct Unk40c550Obj {
 
 // GLOBAL: LEGOBATMAN 0x00851344
 extern const f32 g_unk00851344;
-void NuQuatSlerp(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t);
-void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos,
-                nuvec_s *dir, u32 col, f32 endw, f32 len);
-void NuMtxToQuat(numtx_s *m, NUQUAT *q);
-void NuQuatToMtx(NUQUAT *quat, numtx_s *out);
 
 // FUNCTION: LEGOBATMAN 0x0040c550
 void FUN_0040c550(Unk40c550Obj *obj) {
@@ -900,7 +898,7 @@ void FUN_0040c550(Unk40c550Obj *obj) {
                    ((i64)(qrand() * 0.0019531548023223877) << 24) | 0xf0, 0.2f,
                    len = NuVecDist(p, &top, &d));
       }
-      NuSpecialDrawAt(&entry->special, &mtx);
+      NuSpecialDrawAt((nuhspecial_s *)&entry->special, &mtx);
     }
   }
 }
@@ -909,7 +907,7 @@ void FUN_0040c550(Unk40c550Obj *obj) {
 static void FUN_0040c920(Unk0040c920Obj *obj) {
   u32 tmp[3];
   Unk0040c390((Unk0040c390Obj *)obj, tmp);
-  NuCameraTransformScreenClip(obj->screen, (f32 *)tmp, 1, 0);
+  NuCameraTransformScreenClip((nuvec_s *)obj->screen, (nuvec_s *)tmp, 1, 0);
   obj->screen[2] = 1.0f;
   obj->v[0] = v000[0];
   obj->v[1] = v000[1];
@@ -917,7 +915,6 @@ static void FUN_0040c920(Unk0040c920Obj *obj) {
 }
 
 extern f32 f_851364;
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 struct Unk0040c990Obj {
   char pad0[0x80];
@@ -950,19 +947,11 @@ static void FUN_0040c990(Unk0040c990Obj *obj) {
 
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
-i32 AnimPlaying(void *packet, i32 animation, i32 target, i32 source);
 void NewBuzzFrames(void *pad, i32 frames, i32 c);
 void Hint_SetComplete(i32 id);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-i32 ObjLandReady(char *obj);
 u64 Cheats_CheckFlags(u64 flags);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void Shard_Collect(void *shard, void *obj);
-void NewRumble(void *pad, f32 strength, i32 frames);
-void KeepPointOnScreen(void *position, void *velocity);
-void *AddGameMessage(char *text, nuvec_s *position, f32 scale,
-                     nuvec_s *target_position, f32 target_scale, u8 red,
-                     u8 green, u8 blue, u32 flags, f32 duration);
 void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name);
 char g_unk008514a4[];
 
@@ -1050,7 +1039,8 @@ void FUN_0040ca00(WORLDINFO_s *world, Unk0040ca00Obj *obj) {
   if (obj->state == 0x53) {
     GameAudio_PlaySfx(0xb1, &obj->pos, 0, 0);
     if (obj->model->animations[obj->animation] == NULL ||
-        AnimPlaying(obj->anim_packet, obj->animation, 1, 0)) {
+        ((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
+                          0))) {
       if (obj->pad->held & g_unk0095f730) {
         obj->f98c += FRAMETIME;
         obj->f998 -= FRAMETIME;
@@ -1096,7 +1086,8 @@ void FUN_0040ca00(WORLDINFO_s *world, Unk0040ca00Obj *obj) {
       obj->b9d9 = 1;
     } else {
       if (obj->model->animations[obj->animation] == NULL ||
-          AnimPlaying(obj->anim_packet, obj->animation, 1, 0)) {
+          ((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
+                            0))) {
         obj->f98c += FRAMETIME;
         x = obj->pad->stick_x * 1.25;
         y = obj->pad->stick_y * 1.25;
@@ -1123,11 +1114,11 @@ void FUN_0040ca00(WORLDINFO_s *world, Unk0040ca00Obj *obj) {
           if (ParticlesPerSecond(Cheats_CheckFlags(0x80000000) != 0 ? 10.0f
                                                                     : 3.0f,
                                  FRAMETIME) > 0) {
-            Shard_Collect(shard, obj);
+            Shard_Collect((SHARD_s *)shard, (GameObject_s *)obj);
           } else {
             shard->f3c_5 = 1;
-            NewRumble(obj->pad->pad, qrand() * 1.5259021893143654e-05 * 0.25,
-                      0);
+            NewRumble((nupad_s *)obj->pad->pad,
+                      qrand() * 1.5259021893143654e-05 * 0.25, 0);
           }
         }
       }

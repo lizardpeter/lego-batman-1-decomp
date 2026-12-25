@@ -1,6 +1,8 @@
 // batman/unk_005262c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005262c0_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -10,6 +12,8 @@
 #include <stddef.h>
 #include <string.h>
 #include <windows.h>
+
+#include "../nu2api/nucore/nupad_gen_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005262c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -72,8 +76,9 @@ struct PC_FILTERKEYS { // size 0x18
   u32 iBounceMSec;
 };
 
-__declspec(dllimport) i32 __stdcall
-SystemParametersInfoA(u32 action, u32 param, void *data, u32 flags);
+__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param,
+                                                          void *data,
+                                                          u32 flags);
 
 // GLOBAL: LEGOBATMAN 0x0094d3cc
 PC_STICKYKEYS PcStickyKeys = {sizeof(PC_STICKYKEYS)};
@@ -149,9 +154,7 @@ extern "C" void SetAccessibility(u8 restore) {
 extern u32 g_unk009d1374;
 // GLOBAL: LEGOBATMAN 0x009d1378
 extern u32 g_unk009d1378;
-void NuLanguageSet(int value);
 void NuRegionSet(int value);
-int NuLanguageGet(void);
 
 // saga-pc PcNativeSelectLanguage; the caller (nutime_pc.cpp) declares the
 // argument as i32, it is really the registry configuration name.
@@ -443,7 +446,6 @@ extern const GUID PcPlatformPolicyClassId;
 extern const GUID PcPlatformPolicyInterfaceId;
 extern char PcExecutableFilename[];
 extern HWND g_hwnd_0ad31c4;
-int NuLanguageGet(void);
 
 // FUNCTION: LEGOBATMAN 0x00526e40
 extern "C" BOOL PcIsWindowsVistaOrLater(void) {

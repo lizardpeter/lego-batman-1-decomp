@@ -3,9 +3,13 @@
 // Classes and slot order from RTTI (NuPostFilterGen vtable 0x89766c) and
 // saga's NuPostFilterGen.h.
 
+#include "unk_006fcad0_api.h"
+
 #include "../nucore/common.h"
 
 #include <stdarg.h>
+
+#include "numainfilter_gen_unk_api.h"
 
 i32 Unk006fc180(i32 count, va_list shaders); // creates a program
 
@@ -165,11 +169,10 @@ extern i32 g_unk029dcbf8;
 extern i32 g_unk029dcbfc;
 extern i32 g_unk029dcc00;
 extern i32 g_unk029dcc04;
-void Unk006ffb40(void);
 
 // FUNCTION: LEGOBATMAN 0x006fc350
-void InitPostFilterPrograms(void) {
-  Unk006ffb40();
+void InitPostFilterPrograms(u32 *, i32, u32, u32) {
+  Unk_006ffb40();
   g_unk029f3e2c = Unk006fc310(2, g_unk00873120, g_unk00873640);
   g_unk029f3e3c = 0;
   g_unk029f3e44 = 0;

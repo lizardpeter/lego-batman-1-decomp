@@ -1,9 +1,17 @@
 // gameapi/unk_00636e70.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00636e70_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+
+#include "../batman/players_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "gizflock_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "terrain_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00636e70
 static f32 NuSinApprox(i32 angle);
@@ -70,8 +78,6 @@ struct Unk636f40World {
 };
 extern i32 g_unk00acde90;
 extern Unk006370f0Ent g_unk00acda50[];
-Unk636f40World *WorldInfo_CurrentlyActive(void);
-void *GizFlock_AddDynamicAntinodeSphere(void *o, void *src, f32 r);
 
 // FUNCTION: LEGOBATMAN 0x00636f40
 void FUN_00636f40(f32 *pos, f32 r) {
@@ -86,9 +92,10 @@ void FUN_00636f40(f32 *pos, f32 r) {
       g_unk00acde90 = i + 1;
       g_unk00acda50[i].r2 = r2;
     }
-    Unk636f40World *w = WorldInfo_CurrentlyActive();
+    Unk636f40World *w = (Unk636f40World *)WorldInfo_CurrentlyActive();
     if (w != 0) {
-      GizFlock_AddDynamicAntinodeSphere(w, pos, r);
+      GizFlock_AddDynamicAntinodeSphere((Owner006663a0 *)w,
+                                        (Entry006663a0 *)pos, r);
     }
     Unk636f40Aux *a = w->aux;
     if (a != 0) {
@@ -203,9 +210,7 @@ void Unk006371b0::Update() {
 }
 
 struct GameObject_s;
-void Player_ClearContext(struct GameObject_s *obj, i32 mode);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-unsigned __int64 PlayerItems_GetAllCarriedItemFlags(Unk00637080Obj *object);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 
 struct Unk637200Info {
@@ -278,7 +283,7 @@ void FUN_00637200(Unk637200Obj *o) {
   }
   i32 slot = o->slot;
   if (slot == id) {
-    if (PlayerItems_GetAllCarriedItemFlags((Unk00637080Obj *)o) & 0x80) {
+    if (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)o) & 0x80) {
       Unk_005f40d0((u8 *)o, 0x80, 0, 0, 1);
       // Written in both arms: c2 counts both stores before merging them.
       o->slot = -1;
@@ -296,7 +301,7 @@ void FUN_00637200(Unk637200Obj *o) {
       (g_unk00960544 == -1 || slot != g_unk00960544) &&
       (g_unk009604a0 == -1 || slot != g_unk009604a0) &&
       (g_unk00960574 == -1 || slot != g_unk00960574) && near != 0) {
-    if ((PlayerItems_GetAllCarriedItemFlags((Unk00637080Obj *)o) & 0x80) != 0) {
+    if ((PlayerItems_GetAllCarriedItemFlags((GameObject_s *)o) & 0x80) != 0) {
       Unk_005f40d0((u8 *)o, 0x80, 0, 0, 1);
       return;
     }
@@ -337,7 +342,6 @@ struct Unk00637430Obj {
   char pad1444[4];
   f32 f1448;
 };
-f32 AnimSpeedZ(void *model, i32 animation);
 
 // FUNCTION: LEGOBATMAN 0x00637430
 i32 FUN_00637430(Unk00637430Obj *o) {
@@ -345,7 +349,7 @@ i32 FUN_00637430(Unk00637430Obj *o) {
   u16 a = o->anim;
   if ((i16)a != -1 && o->model->tab[(i16)o->anim] != 0) {
     Unk00637430Model *m = o->model;
-    speed = AnimSpeedZ(m, (i16)o->anim);
+    speed = AnimSpeedZ((CHARACTERMODEL_s *)m, (i16)o->anim);
   } else if (o->anim == (u16)g_unk00961a68) {
     speed = o->mid->in24->fac;
   } else {
@@ -392,7 +396,6 @@ extern Unk006374f0Obj *g_unk00ab364c;
 extern i32 g_unk00acde90;
 extern i32 g_unk00acde94;
 extern f32 g_unk0085158c;
-unsigned __int64 PlayerItems_GetAllCarriedItemFlags(Unk006374f0Obj *object);
 
 // FUNCTION: LEGOBATMAN 0x006374f0
 void FUN_006374f0(i32 a, i32 b) {
@@ -402,7 +405,7 @@ void FUN_006374f0(i32 a, i32 b) {
   g_unk00acde94 = 0;
   for (; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->flags & 1) && (o->flags & 0x1000)) {
-      if (PlayerItems_GetAllCarriedItemFlags(o) & 0x80) {
+      if (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)o) & 0x80) {
         FUN_00636f40(o->pos, 1.0f);
       }
       if (o->slot == a) {

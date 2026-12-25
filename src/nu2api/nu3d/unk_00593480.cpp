@@ -1,10 +1,17 @@
 // nu2api/nu3d/unk_00593480.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00593480_api.h"
+
 #include "../nucore/common.h"
 #include "../nucore/nuthread.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+
+#include "../nucore/nupad_gen_api.h"
+#include "../nucore/nutime_unk_api.h"
+#include "numtl_unk_api.h"
+#include "unk_006fa8f0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00593480
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -68,17 +75,15 @@ struct Unk593ff0 {
 extern Unk5934Mtl *g_unk00a94000;
 // GLOBAL: LEGOBATMAN 0x00a94004
 extern Unk593ff0 g_unk00a94004[2];
-Unk5934Mtl *NuMtlCreateEx(i32 count, u32 plane);
-Unk5934Mtl *NuMtlCreateEx3D(i32 count, u32 plane);
 void NuMtlUpdate(Unk5934Mtl *mtl);
 
 // FUNCTION: LEGOBATMAN 0x005934c0
 void FUN_005934c0(void) {
   g_unk00a94004[0].open = 0;
   g_unk00a94004[1].open = 0;
-  g_unk00a94000 = NuMtlCreateEx(1, 10);
-  g_unk00a94004[0].mtl = NuMtlCreateEx3D(1, 10);
-  g_unk00a94004[1].mtl = NuMtlCreateEx3D(1, 10);
+  g_unk00a94000 = (Unk5934Mtl *)NuMtlCreateEx(1, 10);
+  g_unk00a94004[0].mtl = (Unk5934Mtl *)NuMtlCreateEx3D(1, 10);
+  g_unk00a94004[1].mtl = (Unk5934Mtl *)NuMtlCreateEx3D(1, 10);
   for (i32 i = 0; i < 3; i++) {
     Unk5934Mtl *g = g_unk00a94000;
     Unk5934Mtl *m;
@@ -139,21 +144,13 @@ bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream, FmvSlot18 **slot);
 
 void NuSoundMgrStopAllWait(i32 wait);
 char *NuStrIStr(char *text, char *substring);
-i32 NuStrCpy(char *dst, const char *src);
 char *NuStrRChr(char *s, char c);
-i32 NuStrICmp(const char *a, const char *b);
 extern "C" i32 NuFileExtConvert(char *dest, char *path, i32 size);
 i32 NuFileExists(char *name);
-i32 NuVideoGetAspect(void);
 i32 NuVideoSetSwapMode(i32 mode);
 void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
-i32 NuRndrSwapScreen(i32 mode);
-void NuTimeGet(NUTIME *t);
-void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b);
-f32 NuTimeSeconds(NUTIME *t);
-i32 NuLanguageGet(void);
 void NuPadUpdatePads(void);
 void FUN_00594f50(f32 dt);
 void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,

@@ -10,6 +10,8 @@
 #include <vector>
 #include <xmemory>
 
+#include "../nucore/nupad_gen_api.h"
+
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 struct ShaderIterDeref {
@@ -2288,11 +2290,6 @@ void PtrVecPushBack::push_back(int *const &val) {
     insert(End(), val);
   }
 }
-
-extern "C" i64 NuFileOpenSize(i32 id);
-int NuFileOpen(char *path, int mode);
-int NuFileRead(int file, void *buf, int size);
-void NuFileClose(int file);
 
 // The original sees this body here: `cursor`'s slot is free after the calls.
 bool ShaderCompilerParser::NextIncludeDirectory(const char *paths, i32 *cursor,

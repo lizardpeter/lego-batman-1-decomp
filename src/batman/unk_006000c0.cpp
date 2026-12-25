@@ -6,6 +6,9 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include <string.h>
 
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00600050
 static f32 NuFabs(f32 f);
@@ -95,7 +98,6 @@ void Unk0067aaa0(WORLDINFO_s *world);
 
 void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene();
-void Unk006ef3d0(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
 
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 g_unk029dcd40; // coordinate-system stack depth
@@ -325,7 +327,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
   if (scene)
     NuRndrBeginScene(1);
   g_unk029dcd40++;
-  Unk006ef3d0(1);
+  FUN_006ef3d0(1);
   for (i32 i = 0; i < m_oSingleton.count; i++) {
     if (m_oSingleton.displays[i] != 0 &&
         ((Paused == 0 && m_oSingleton.i60 == 0) ||
@@ -334,7 +336,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
       m_oSingleton.displays[i]->Render();
   }
   g_unk029dcd40--;
-  Unk006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
   if (scene)
     NuRndrEndScene();
   m_oSingleton.i60 = Paused;

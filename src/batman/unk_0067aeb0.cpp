@@ -1,11 +1,17 @@
 // batman/unk_0067aeb0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0067aeb0_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+
+#include "../nu2api/nu3d/unk_00528e10_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/pc/nufile_pc_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067aeb0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -17,8 +23,6 @@ void Unk_InlineUser_0067aeb0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stddef.h>
 
 #include <stdio.h>
-
-extern char *fullslotname(i32);
 
 extern i32 saveload_slotcode[6];
 
@@ -40,7 +44,6 @@ char *slotname(i32 slot) {
 extern char g_savePath1[];
 extern char g_savePath2[];
 extern void PcCreateUserFolder(char *path);
-extern void _NuFileCreateDir(char *path);
 
 // FUNCTION: LEGOBATMAN 0x0067af00
 char *FUN_0067af00(void) {
@@ -58,14 +61,14 @@ void FUN_0067af40(i32 slot) {
   do {
     g_savePath2[i] = g_savePath1[i];
   } while (g_savePath1[i++] != 0);
-  _NuFileCreateDir(g_savePath2);
+  NuFileCreateDir(g_savePath2);
 }
 
 extern char g_savePath3[];
 extern char g_saveGameName[];
 
 // FUNCTION: LEGOBATMAN 0x0067afa0
-char *FUN_0067afa0(i32 slot) {
+char *fullslotname(i32 slot) {
   i32 i;
   PcCreateUserFolder(g_savePath1);
   strcat(g_savePath1, "Saved Games");
@@ -195,9 +198,6 @@ struct PC_SAVE_HEADER {
   WCHAR date_time[1024];        // 0x1828
 };
 
-extern "C++" i32 FUN_00529c10(void);
-extern "C++" void *FUN_00529c20(void);
-
 // FUNCTION: LEGOBATMAN 0x0067b270
 i32 PCSaveSlot(i32 slot, void *buffer, i32 size, u32 hash) {
   PC_SAVE_HEADER header;
@@ -208,7 +208,7 @@ i32 PCSaveSlot(i32 slot, void *buffer, i32 size, u32 hash) {
   if (saveload_slotused[slot] == 0) {
     FUN_0067af40(slot);
   }
-  name = FUN_0067afa0(slot);
+  name = fullslotname(slot);
   file = fopen(name, "wb");
   memset(&header, 0, sizeof(header));
   header.magic = 0x52474d48;
@@ -216,7 +216,7 @@ i32 PCSaveSlot(i32 slot, void *buffer, i32 size, u32 hash) {
   header.size = sizeof(header);
   header.reserved_0c = 0;
   header.reserved_10 = 0;
-  header.api_data_size = FUN_00529c10();
+  header.api_data_size = PcGetValue009d5900();
   NuMemCpy(header.metadata, g_unk009d1340, 16);
   header.reserved_caption[0] = 0;
   GetDateFormatA(LOCALE_USER_DEFAULT, 0, NULL, NULL, date_time, 64);
@@ -228,8 +228,8 @@ i32 PCSaveSlot(i32 slot, void *buffer, i32 size, u32 hash) {
   sprintf(date_time, "Save Slot %d", slot);
   MultiByteToWideChar(0, 0, date_time, 1024, header.slot_caption, 1024);
   fwrite(&header, sizeof(header), 1, file);
-  if (FUN_00529c20() != NULL) {
-    fwrite(FUN_00529c20(), FUN_00529c10(), 1, file);
+  if ((void *)PcGetValue009d58fc() != NULL) {
+    fwrite(((void *)PcGetValue009d58fc()), PcGetValue009d5900(), 1, file);
   }
   fwrite(buffer, size, 1, file);
   fwrite(&hash, 4, 1, file);

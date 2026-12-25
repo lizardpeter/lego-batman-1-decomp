@@ -1,6 +1,8 @@
 // nu2api/nu3d/nucamera_gen.cpp: __FILE__ anchor at 0x007151e0
 // (NuCameraDestroy).
 
+#include "nucamera_gen_api.h"
+
 #include "../nu2api_types.h"
 #include "../numath/nufloat.h"
 #include "../numath/numtx.h"
@@ -10,12 +12,15 @@
 
 #include "nucamera.h"
 
+#include "../nucore/numem_unk_api.h"
+#include "../numath/nuvec4_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
+#include "unk_006f3b70_api.h"
+
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
-
 // FUNCTION: LEGOBATMAN 0x00715180
-NUCAMERA *NuCameraCreate() {
+extern "C" NUCAMERA *NuCameraCreate() {
   NUCAMERA *cam = (NUCAMERA *)NuMemAllocFn(sizeof(NUCAMERA), __FILE__, 0x12a);
 
   NuMtxSetIdentity(&cam->mtx);
@@ -66,8 +71,6 @@ typedef struct nuvisiboxtree_s { // size 0x1c
   NUVISIBOXTREENODE *nodes;      // 0x18
 } NUVISIBOXTREE;
 
-i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
-
 f32 NuAtan2DAF(f32 dx, f32 dy);
 
 #include <float.h>
@@ -84,8 +87,6 @@ typedef struct nucamerareflect_s { // size 0x84
   NUMTX mtx;                       // 0x04
   u32 unknown_44[16];              // 0x44
 } NUCAMERAREFLECT;
-
-void NuCameraSet(NUCAMERA *camera);
 
 extern NUCAMERAREFLECT global_reflect;
 
@@ -447,7 +448,7 @@ void NuCameraSetAxes(NUVEC *axes) { cam_axes = *axes; }
 void Unk_00716370(NUVEC *out) { *out = cam_axes; }
 
 // FUNCTION: LEGOBATMAN 0x00716390
-NUVEC *NuCameraGetAxes(void) { return &cam_axes; }
+extern "C" NUVEC *NuCameraGetAxes(void) { return &cam_axes; }
 
 // FUNCTION: LEGOBATMAN 0x007163a0
 NUVEC *NuCameraGetAxes2(void) { return &cam_axes; }
@@ -462,7 +463,7 @@ NUMTX *NuCameraGetScissorMtx(void) { return &vpc_sci_mtx; }
 extern u8 g_unk009a6f50[];
 
 // FUNCTION: LEGOBATMAN 0x007163d0
-u8 *Unk_007163d0(void) { return g_unk009a6f50; }
+extern "C" u8 *NuCameraGetClippingMtx(void) { return g_unk009a6f50; }
 
 // GLOBAL: LEGOBATMAN 0x009a6f90
 extern u8 g_unk009a6f90[];
@@ -607,8 +608,8 @@ extern nuvec_s g_unk029f3d50;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00716660
-void NuCameraTransformScreenClip(NUVEC *screen, NUVEC *world, i32 count,
-                                 NUMTX *matrix) {
+extern "C" void NuCameraTransformScreenClip(NUVEC *screen, NUVEC *world,
+                                            i32 count, NUMTX *matrix) {
   NUMTX transform;
   NUVEC *end = world + count;
   if (matrix != NULL) {
@@ -675,7 +676,6 @@ extern "C" void NuCameraTransformScreenVU0(NUVEC4 *screen, NUVEC4 *world,
 
 extern f32 g_unk029f3d70;
 extern NUMTX g_unk009a7150;
-void NuVec4MtxTransform(NUVEC4 *out, const NUVEC *v, const NUMTX *m);
 
 // FUNCTION: LEGOBATMAN 0x00716860
 i32 NuCameraClipTestSphere(NUVEC *v, f32 r, NUMTX *m) {
@@ -741,13 +741,13 @@ int FUN_00716930(NUVEC *pts, int count, NUMTX *m) {
 
 // FUNCTION: LEGOBATMAN 0x00716a40
 i32 Unk_00716a40(const void *a) {
-  return ((i32 (*)(const void *, const void *))Unk_00691d00)(
-             a, g_unk009a7050) == 0;
+  return ((i32(*)(const void *, const void *))Unk_00691d00)(a, g_unk009a7050) ==
+         0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00716a60
 i32 Unk_00716a60(const void *a) {
-  return ((i32 (*)(const void *, const void *))Unk_00691d00)(
+  return ((i32(*)(const void *, const void *))Unk_00691d00)(
              a, &g_unk009a7010) == 0;
 }
 
@@ -779,7 +779,6 @@ struct Cam716b20 {
 extern Cam716b20 g_cam29f2de0;
 extern Cam716b20 g_cam29f3d90;
 extern Cam716b20 *g_cam29f3fb8;
-void FUN_006f1e80(i32 a);
 
 // FUNCTION: LEGOBATMAN 0x00716b20
 void SetCameraUnk716b20(Cam716b20 *cam) {
@@ -788,7 +787,7 @@ void SetCameraUnk716b20(Cam716b20 *cam) {
   }
   if (cam != 0) {
     g_cam29f3d90 = *(Cam716b20 *)&global_camera;
-    FUN_006f1e80((i32)&g_cam29f2de0);
+    NuCameraSet((nucamera_s *)&g_cam29f2de0);
   }
   g_cam29f3fb8 = cam;
 }
@@ -796,21 +795,22 @@ void SetCameraUnk716b20(Cam716b20 *cam) {
 // FUNCTION: LEGOBATMAN 0x00716b80
 void Unk_00716b80(void) {
   if ((i32)g_cam29f3fb8 == 1) {
-    FUN_006f1e80((i32)&g_cam29f3d90);
+    NuCameraSet((nucamera_s *)&g_cam29f3d90);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00716ba0
 void Unk_00716ba0(void) {
   if ((i32)g_cam29f3fb8 == 1) {
-    FUN_006f1e80((i32)&g_cam29f2de0);
+    NuCameraSet((nucamera_s *)&g_cam29f2de0);
   }
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00716bc0
-i32 NuCameraClipTestExtentsAxisAligned(nuvec_s *center, nuvec_s *extent,
-                                       f32 far_clip) {
+extern "C" i32 NuCameraClipTestExtentsAxisAligned(nuvec_s *center,
+                                                  nuvec_s *extent,
+                                                  f32 far_clip) {
   struct __declspec(align(16)) BoundProjection {
     nuvec_s sides;
     f32 fourth;
@@ -883,7 +883,7 @@ f32 NuCameraFocalLenToFOV(f32 focal_length) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00716f20
-f32 NuCameraFOVToFocalLen(f32 fov) {
+extern "C" f32 NuCameraFOVToFocalLen(f32 fov) {
   fov = (f32)(fov * 0.5);
   f32 s = NuSinApprox((i32)(fov * 10430.3779296875));
   return (f32)(17.5 /

@@ -6,6 +6,9 @@
 #include "area_unk.h"
 #include "gizmo_unk.h"
 
+#include "../batman/players_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0066f570
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -38,11 +41,9 @@ typedef struct EDGIZSHADOW_s {
   i32 preset;        // 0x38
 } EDGIZSHADOW;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 extern "C" char EdFileReadChar(void);
 extern "C" i32 EdFileReadInt(void);
 extern "C" f32 EdFileReadFloat(void);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 // FUNCTION: LEGOBATMAN 0x0066f590
 i32 edGizShadow_GetMaxGizmos(void *world) { return 1; }

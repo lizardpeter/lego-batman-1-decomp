@@ -12,6 +12,9 @@
 #include <string.h>
 #include <windows.h>
 
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0053ab10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -255,7 +258,6 @@ struct ov_callbacks_s {
 int ov_open_callbacks(void *f, OggVorbis_File *vf, char *initial, long ibytes,
                       ov_callbacks_s callbacks);
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-extern "C" void NuMemFreeFn(void *p, const char *file, int line);
 struct vorbis_info_s {
   i32 version;
   i32 channels;

@@ -2,6 +2,8 @@
 // 0x006d25c0.., NuHeapCreate, NuHeapAllocAlignedNamed, NuHeapFree,
 // NuHeapDestroy, the stats getters); the PC heap adds a critical section.
 
+#include "nuheap_unk_api.h"
+
 #include "common.h"
 #include <stddef.h>
 

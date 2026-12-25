@@ -2,6 +2,8 @@
 // (0x006ceef0) and nupad_gen.cpp (0x006d5700).
 // adapted from saga nu2api/nucore/nulist.cpp
 
+#include "nulist_unk_api.h"
+
 #include "nulist.h"
 
 #include <stddef.h>

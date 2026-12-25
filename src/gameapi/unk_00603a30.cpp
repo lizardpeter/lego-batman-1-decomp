@@ -1,8 +1,19 @@
 // gameapi/unk_00603a30.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00603a30_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nulist_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "grabber_unk_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00603a30
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -97,26 +108,15 @@ GAMEANIMSYSPROGRESS gameanimsysprogress;
 // GLOBAL: LEGOBATMAN 0x00aca6ac
 i32 g_unk00aca6ac;
 
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
-extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
 void NuSpecialSetNoVisiTest(nuhspecial_s *special, i32 enabled);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-struct numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
-void NuSpecialSetDrawMtx(nuhspecial_s *sp, struct numtx_s *mtx);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-i32 MatrixReflection(numtx_s *mtx, i32 axis, f32 plane, f32 y, numtx_s *out);
 extern "C" void NuRndrStartReflectionRender(i32 a);
 extern "C" void NuRndrEndReflectionRender(void);
-void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flag);
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
-void EvalAnim2(nuhspecial_s *special, f32 frame);
 
 // FUNCTION: LEGOBATMAN 0x00603a50
 void GameAnimSys_AllocateLevelProgressData(variptr_u *buf, variptr_u *buf_end,
@@ -331,11 +331,7 @@ void GameAnimSet_GetFrameRangeUnk00603ea0(GAMEANIMSET *set) {
 }
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 i32 NuSpecialGetNoVisiTestFn(nuhspecial_s *sp);
-f32 NuSpecialGetAnimEndFrame(nuhspecial_s *sp);
-char *NuSpecialGetName(nuhspecial_s *sp);
-void FUN_00603a20(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00603f10
 GAMEANIMOBJ *GameAnimSet_AddObject(GAMEANIMSET *set, nuhspecial_s *sp,
@@ -375,7 +371,7 @@ GAMEANIMOBJ *GameAnimSet_AddObject(GAMEANIMSET *set, nuhspecial_s *sp,
         obj->animation = ((void **)*(
             char **)((char *)obj->special.scene +
                      0x54))[*(u16 *)((char *)obj->instance_anim + 0x5c)];
-        end_frame = NuSpecialGetAnimEndFrame(&obj->special);
+        end_frame = NuSpecialGetAnimEndFrame((SpecialEndView *)&obj->special);
         if (end_frame > 0.0f) {
           if (end > end_frame)
             obj->end_frame = end_frame;
@@ -393,7 +389,7 @@ GAMEANIMOBJ *GameAnimSet_AddObject(GAMEANIMSET *set, nuhspecial_s *sp,
         } else {
           char *name = NuSpecialGetName(&obj->special);
           if (name != NULL)
-            FUN_00603a20(name);
+            Unk_00603a20(name);
         }
       }
       if (update_range)
@@ -538,7 +534,6 @@ i32 GameAnimSet_GetAveragePos(GAMEANIMSET *set, nuvec_s *position,
   return 1;
 }
 
-void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius);
 extern "C" f32 NuFsqrt(f32 f);
 
 // FUNCTION: LEGOBATMAN 0x00604320
@@ -961,7 +956,7 @@ void GameAnimSet_SetOffset(GAMEANIMSET *set, nuvec_s *offset) {
     matrix.m30 += offset->x;
     matrix.m31 += offset->y;
     matrix.m32 += offset->z;
-    NuSpecialSetDrawMtx(&obj->special, &matrix);
+    NuSpecialSetDrawMtx((SetMtxSpecial *)&obj->special, (SetMtxM *)&matrix);
   }
 }
 
@@ -1150,21 +1145,15 @@ void GameAnimSys_ReStoreProgress(GAMEANIMSYS *system, i32 index) {
   }
 }
 
-i32 Gizmo_FindNuSpecial(void *scene, nuhspecial_s *special, char *name,
-                        i32 report, void *ptr, char *prefix, char *suffix);
-void *Unk00603f10(void *anim_set, nuhspecial_s *special, f32 a, f32 b, i32 c,
-                  i32 d);
-
 // FUNCTION: LEGOBATMAN 0x00605570
 void *FUN_00605570(void *set, void *scene, char *name, f32 a, f32 b, i32 c,
                    void *ptr, char *prefix, char *suffix, i32 d) {
   nuhspecial_s special;
-  if (set && Gizmo_FindNuSpecial(scene, &special, name, 1, ptr, prefix, suffix))
-    return Unk00603f10(set, &special, a, b, c, d);
+  if (set && Gizmo_FindNuSpecial((nugscn_s *)scene, &special, name, 1,
+                                 (GIZMOSYS_s *)ptr, prefix, suffix))
+    return GameAnimSet_AddObject((GAMEANIMSET_s *)set, &special, a, b, c, d);
   return 0;
 }
-
-int NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 
 // FUNCTION: LEGOBATMAN 0x006055e0
 void GameAnimSet_RemoveSpecial(GAMEANIMSET *set, nuhspecial_s *special) {

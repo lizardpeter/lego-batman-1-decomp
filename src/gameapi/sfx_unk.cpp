@@ -1,5 +1,7 @@
 // gameapi/sfx_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "sfx_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -9,6 +11,21 @@
 #include "gameapi_types.h"
 #include <stdio.h>
 #include <string.h>
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "characters_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "unk_00631020_api.h"
+#include "unk_0065c4a0_api.h"
+#include "unk_00674d10_api.h"
 
 typedef struct WORLDINFO_s {
   unsigned char pad0[0x80];
@@ -24,16 +41,12 @@ typedef struct WORLDINFO_s {
 } WORLDINFO;
 
 i32 NuFileExists(char *name);
-void SpecialSfxLoad(char *path, WORLDINFO *world);
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 
 #include "../nu2api/numath/numtx.h"
-
-void AddVariableShotDebrisEffectTimed5(i32, NUVEC *, NUVEC *, NUVEC *, i32, f32,
-                                       NUMTX *, NUMTX *, u16, i8);
 
 extern f32 debris_time_increment;
 
@@ -107,10 +120,8 @@ struct SpEff {
   f32 trail_time;
 };
 float NuRandFloatSeeded(unsigned int *seed);
-void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 a);
 void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
-void FUN_006eea60(SpEff *);
 extern i32 g_unk_0095dedc;
 
 #include "../nu2api/numusic/debris_types.h"
@@ -194,7 +205,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
   }
 
   if (effect->native_data == 0) {
-    FUN_006eea60(effect);
+    FUN_006eea60((debris_info_s *)effect);
   }
   return particle;
 }
@@ -213,7 +224,6 @@ extern i32 debrischunks;
 // GLOBAL: LEGOBATMAN 0x0095dec8
 extern i32 debrischunksglass;
 void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
 void AddChunkControlToStack(DEBRIS_CHUNK_CONTROL *control,
                             DEBRIS_CHUNK_CONTROL **stack);
 
@@ -336,7 +346,7 @@ DEBRISPARTICLE *GenDebIndexBounceY(DEBRISKEY *key, DEBRIS_INFO *effect,
   particle->momentum.y += key->momentum.y;
   particle->momentum.z += key->momentum.z;
   if (effect->native_data == NULL) {
-    FUN_006eea60((SpEff *)effect);
+    FUN_006eea60((debris_info_s *)effect);
   }
   return particle;
 }
@@ -443,7 +453,7 @@ DEBRISPARTICLE *GenDebIndexBounceXZ(DEBRISKEY *key, DEBRIS_INFO *effect,
   particle->momentum.y += key->momentum.y;
   particle->momentum.z += key->momentum.z;
   if (effect->native_data == NULL) {
-    FUN_006eea60((SpEff *)effect);
+    FUN_006eea60((debris_info_s *)effect);
   }
   return particle;
 }
@@ -487,8 +497,6 @@ struct CopyMtl {
   u8 pad9a[0x1f0 - 0x9a];
   u32 vertex_format; // 0x1f0
 };
-CopyMtl *NuMtlCreate3D(i32 count);
-CopyMtl *NuMtlCreateEx3D(i32 count, u32 plane);
 void NuMtlUpdate(CopyMtl *mtl);
 CopyMtl *CreateCopyMat(CopyMtl *source, i32 enable_uv_mode, i32 alpha_mode,
                        i32 depth_mode, i32 filter_mode);
@@ -503,7 +511,7 @@ CreateCopyMatInline(CopyMtl *source, i32 enable_uv_mode, i32 alpha_mode,
   if (source == NULL) {
     return NULL;
   }
-  material = NuMtlCreate3D(1);
+  material = (CopyMtl *)NuMtlCreate3D(1);
   material->dx = 1.0f;
   material->dy = 1.0f;
   material->dz = 1.0f;
@@ -530,7 +538,7 @@ CreateAlphaBlendTexture(variptr_u *buffer, variptr_u buffer_end, char *name,
                         i32 sort_priority, i32 depth_mode) {
   i32 texture_id = NuTexRead(name, buffer, buffer_end);
   buffer->addr = (buffer->addr + 15) & ~15;
-  CopyMtl *material = NuMtlCreate3D(1);
+  CopyMtl *material = (CopyMtl *)NuMtlCreate3D(1);
   material->dx = 1.0f;
   material->dy = 1.0f;
   material->dz = 1.0f;
@@ -691,9 +699,6 @@ void DebrisTrashableSetup(VARIPTR *buffer, VARIPTR *end) {
   }
 }
 
-void NuMtxSetIdentity(NUMTX *m);
-void NuMtxRotateX(NUMTX *m, i32 a);
-
 // FUNCTION: LEGOBATMAN 0x0057a450
 void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
                   VARIPTR trash_end, char *texture_name, i32 chunk_count,
@@ -782,7 +787,7 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   DebMat[2]->tex = texture_id;
   DebMat[1]->tex = texture_id;
   DebMat[0]->tex = texture_id;
-  DebMat[7] = NuMtlCreateEx3D(1, 2);
+  DebMat[7] = (CopyMtl *)NuMtlCreateEx3D(1, 2);
   DebMat[7]->dx = 1.0f;
   DebMat[7]->dy = 1.0f;
   DebMat[7]->dz = 1.0f;
@@ -876,11 +881,10 @@ extern i32 freedebchkptr;
 extern f32 globaltime;
 // GLOBAL: LEGOBATMAN 0x00a28c7c
 extern f32 panelglobaltime;
-void FUN_0055d150(DEBRIS_RENDER_CHUNK *chunk, DEBRIS_RENDER_CHUNK **stack);
 void LinkDmaParticalSets(debris_particle_chunk_s **chunks, i32 count);
 
 // FUNCTION: LEGOBATMAN 0x0057af60
-void DebReAlloc2(DEBRISKEY *key) {
+extern "C" void DebReAlloc2(DEBRISKEY *key) {
   DEBRIS_INFO *effect = debtab[key->effect_index];
   i32 extra = key->previous_allocated_chunk_count - key->allocated_chunk_count;
   i32 i;
@@ -914,8 +918,9 @@ void DebReAlloc2(DEBRISKEY *key) {
             ParticleChunkToRender[i].key = key;
             ParticleChunkToRender[i].render_priority = key->render_priority;
             if (key->visible != 0) {
-              FUN_0055d150(&ParticleChunkToRender[i],
-                           &ParticleChunkRenderStack[effect->time_group]);
+              AddChunkToRenderStack(
+                  &ParticleChunkToRender[i],
+                  &ParticleChunkRenderStack[effect->time_group]);
             }
             break;
           }
@@ -953,8 +958,9 @@ void DebReAlloc2(DEBRISKEY *key) {
             ParticleChunkToRender[i].key = key;
             ParticleChunkToRender[i].render_priority = key->render_priority;
             if (key->visible != 0) {
-              FUN_0055d150(&ParticleChunkToRender[i],
-                           &ParticleChunkRenderStack[effect->time_group]);
+              AddChunkToRenderStack(
+                  &ParticleChunkToRender[i],
+                  &ParticleChunkRenderStack[effect->time_group]);
             }
             break;
           }
@@ -1029,7 +1035,7 @@ void DebReAlloc2(DEBRISKEY *key) {
         ParticleChunkToRender[i].position.z = key->position.z;
         ParticleChunkToRender[i].render_priority = key->render_priority;
         if (key->visible != 0) {
-          FUN_0055d150(
+          AddChunkToRenderStack(
               &ParticleChunkToRender[i],
               &ParticleChunkRenderStack[debtab[key->effect_index]->time_group]);
         }
@@ -1049,7 +1055,7 @@ void DebReAlloc2(DEBRISKEY *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0057b880
-void DebReAlloc(DEBRISKEY *key, i32 particle_count) {
+extern "C" void DebReAlloc(DEBRISKEY *key, i32 particle_count) {
   DEBRIS_INFO *effect = debtab[key->effect_index];
   key->previous_particle_count = (i16)particle_count;
   if (effect->particle_type == 7) {
@@ -1114,7 +1120,7 @@ static inline void RemoveDebrisEffectInline(DEBRISKEY *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0057b940
-void DebFree(i32 *handle) {
+extern "C" void DebFree(i32 *handle) {
   DEBRIS_INFO *effect;
   i32 i;
   i32 linked;
@@ -1324,7 +1330,7 @@ extern "C" void Unk_00557d00(const char *fmt, ...);
 void DebrisReScale(i32 effect_index, f32 scale);
 
 // FUNCTION: LEGOBATMAN 0x0057c1a0
-i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
+extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
   i32 i;
   i32 result;
   i32 closest_index;
@@ -1521,10 +1527,7 @@ extern i32 freedebkeyptr;
 extern i32 maxdebkeys;
 // GLOBAL: LEGOBATMAN 0x009696f0
 extern NUMTX g_mtx_identity_9696f0;
-void FUN_0055bbe0(i32 index);
 f32 CameraEmitterDistance(NUVEC *position);
-f32 NuFmin(f32 a, f32 b);
-f32 NuFmax(f32 a, f32 b);
 void DebrisEmitterOrientationMtx(i32 handle, NUMTX *source);
 void DebrisProcessSpheres(DEBRISPARTICLE *particle, f32 time,
                           DEBRIS_INFO *effect, DEBRISKEY *key, i32 flag);
@@ -1543,12 +1546,10 @@ extern DEBRISMOMENTUMADJUSTER g_gencodetab_95df20[];
   }
 
 // FUNCTION: LEGOBATMAN 0x0057c890
-void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position,
-                                       NUVEC *momentum, NUVEC *position_delta,
-                                       i32 count, f32 duration,
-                                       NUMTX *emitter_orientation,
-                                       NUMTX *particle_orientation,
-                                       u16 render_priority, i8 timed_flags) {
+extern "C" void AddVariableShotDebrisEffectTimed5(
+    i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta,
+    i32 count, f32 duration, NUMTX *emitter_orientation,
+    NUMTX *particle_orientation, u16 render_priority, i8 timed_flags) {
   DEBRIS_INFO *effect;
   f32 distance = 1.0f;
   f32 thinning;
@@ -1581,7 +1582,7 @@ void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position,
       effect_index >= debinf_count_a28cb4) {
     return;
   }
-  FUN_0055bbe0(effect_index);
+  DebrisInfoLock(effect_index);
   effect = debtab[effect_index];
   if (effect == NULL) {
     DEB5_RETURN();
@@ -1710,8 +1711,9 @@ void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position,
             ParticleChunkToRender[j].effect = effect;
             ParticleChunkToRender[j].key = key;
             ParticleChunkToRender[j].render_priority = render_priority;
-            FUN_0055d150(&ParticleChunkToRender[j],
-                         &ParticleChunkRenderStack[effect->time_group]);
+            AddChunkToRenderStack(
+                &ParticleChunkToRender[j],
+                &ParticleChunkRenderStack[effect->time_group]);
             break;
           }
         }
@@ -1754,8 +1756,9 @@ void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position,
             ParticleChunkToRender[j].effect = effect;
             ParticleChunkToRender[j].key = key;
             ParticleChunkToRender[j].render_priority = render_priority;
-            FUN_0055d150(&ParticleChunkToRender[j],
-                         &ParticleChunkRenderStack[effect->time_group]);
+            AddChunkToRenderStack(
+                &ParticleChunkToRender[j],
+                &ParticleChunkRenderStack[effect->time_group]);
             break;
           }
         }
@@ -1848,11 +1851,6 @@ void AddVariableShotDebrisEffectMtx4(i32 effect, NUVEC *position,
       emitter_orientation, particle_orientation, priority, flags);
 }
 
-void AddVariableShotDebrisEffectTimed1(i32, NUVEC *, i32, f32, i16, i16,
-                                       NUMTX *);
-
-i32 CreateScaledEffect(i32, f32);
-
 struct DebrisTabEntry {
   char pad0[0x2e];
   i8 particle_type;
@@ -1860,10 +1858,11 @@ struct DebrisTabEntry {
 extern DebrisTabEntry **g_unk00a28cb8;
 
 // FUNCTION: LEGOBATMAN 0x0057d4a0
-void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position,
-                                       NUVEC *momentum, i32 count, f32 time,
-                                       NUMTX *emitter_orientation,
-                                       NUMTX *particle_orientation) {
+extern "C" void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position,
+                                                  NUVEC *momentum, i32 count,
+                                                  f32 time,
+                                                  NUMTX *emitter_orientation,
+                                                  NUMTX *particle_orientation) {
   u16 priority;
   if (effect < 0 || g_unk00a28cb8[effect] == NULL) {
     return;
@@ -1919,9 +1918,11 @@ extern nuvec_s nuvec_zero;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0057d5a0
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
-                                       f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation) {
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position,
+                                                  i32 count, f32 time,
+                                                  i16 z_rotation,
+                                                  i16 y_rotation,
+                                                  NUMTX *particle_orientation) {
   f32 m[16];
   NuMtxCopyInline(m, (f32 *)&vumtx_identity);
   NuMtxRotateZInline(m, z_rotation);
@@ -1945,8 +1946,9 @@ void AddVariableShotDebrisEffectRot(i32 effect, NUVEC *position, i32 count,
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0057d660
-void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count,
-                                 i16 z_rotation, i16 y_rotation) {
+extern "C" void AddVariableShotDebrisEffect(i32 effect, NUVEC *position,
+                                            i32 count, i16 z_rotation,
+                                            i16 y_rotation) {
   f32 m[16];
   NuMtxCopyInline(m, (f32 *)&vumtx_identity);
   NuMtxRotateZInline(m, z_rotation);
@@ -1968,9 +1970,6 @@ i32 AddScaledVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count,
   }
   return scaled;
 }
-
-void AddVariableShotDebrisEffectTimed3(i32, NUVEC *, NUVEC *, i32, f32, NUMTX *,
-                                       NUMTX *);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -2049,7 +2048,6 @@ i32 AddScaledVariableShotDebrisEffect5(i32 effect, NUVEC *position,
   return scaled;
 }
 
-void FUN_0055bbe0(i32 index);
 void FUN_0055bb80(i32 index);
 i32 DebAlloc(void);
 void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
@@ -2094,7 +2092,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
       effect_index >= debinf_count_a28cb4) {
     return;
   }
-  FUN_0055bbe0(effect_index);
+  DebrisInfoLock(effect_index);
   effect = debtab[effect_index];
   if (effect == NULL) {
     g_debrisInfo_a28cbc[effect_index].disabled = 0;
@@ -2244,7 +2242,6 @@ i32 RotDiff(u16 current, u16 target);
 void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
 void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
 void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
-void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x006756d0
@@ -2307,14 +2304,9 @@ extern i32 g_unk00aca588;
 extern u32 g_unk009623b4;
 f32 NuVecNorm(NUVEC *out, NUVEC *v);
 i32 ClimbType_Allowed(void *obj, u32 type);
-f32 Obj_GetAnimSpeed(Obj0065cc10 *obj);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
-i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 void FUN_00643e20(char *obj, f32 *out, f32 *add);
-void PushAway(NUVEC *pos, f32 a, i32 b, i32 c, i32 d, i32 e, i32 f, f32 g,
-              i32 h);
 
 // Vehicle/beast/cannon contact pass: gathers up to 8 contact points (the held
 // object, the grabbed item, the linked object's hit points) and pushes the
@@ -2499,18 +2491,11 @@ void LoadSpecialSfxFile(WORLDINFO *world) {
   char path[256];
   sprintf(path, "%s.sfx", world->config_file);
   if (NuFileExists(path)) {
-    SpecialSfxLoad(path, world);
+    SpecialSfxLoad(path, (SpecialSfxWorld *)world);
   }
 }
 
-NUFPAR *NuFParCreate(char *file);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-i32 CharIDFromName(char *name);
-i32 ActionFromName(char *name);
 
 typedef struct CHARPIVOT_s {
   i16 action;       // 0x00
@@ -2525,8 +2510,6 @@ typedef struct CHARPIVOT_s {
 static CHARPIVOT *CharPivot;
 
 #include "anim_unk.h"
-
-void FUN_00631040(char *obj, i32 mode, f32 *out);
 
 struct Unk6757a0Ctx {
   char pad0[0xa8];
@@ -2559,7 +2542,7 @@ void FUN_006757a0(char *obj, NUVEC *out) {
   s = 0;
   if (((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->state != 0 &&
       (((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->flags & 0x200000) != 0) {
-    FUN_00631040(obj, 0, bb);
+    Unk631040((Unk631040Obj *)obj, 0, (nuvec_s *)bb);
     b.x = (bb[0] + bb[3]) * 0.5;
     s = ((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->state;
     b.z = (bb[2] + bb[5]) * 0.5;
@@ -2680,7 +2663,7 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
     if (CharPivot[count].character_id != -1 && CharPivot[count].action != -1)
       count++;
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (count > 0) {
     CharPivot[count].character_id = -1;
     buf->addr += (count + 1) * sizeof(CHARPIVOT);

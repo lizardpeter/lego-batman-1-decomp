@@ -6,10 +6,9 @@
 #include "batman_types.h"
 #include "leveldata_unk.h"
 
-typedef struct nufpar_s NUFPAR;
+#include "../nu2api/nufile/nufpar_unk_api.h"
 
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+typedef struct nufpar_s NUFPAR;
 
 extern LEVELDATA *levelconfig_ldata;
 

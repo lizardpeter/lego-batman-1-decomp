@@ -1,11 +1,19 @@
 // gameapi/unk_00670260.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00670260_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "gizmo_unk.h"
+
+#include "../batman/aiconditions_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "terrain_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00670260
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -52,7 +60,6 @@ typedef struct MINICUT_s {
   f32 f2c;  // 0x2c
 } MINICUT;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 int sprintf(char *buf, const char *fmt, ...);
 void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world);
 
@@ -287,7 +294,6 @@ i32 GizMiniCut_GetGuid(GIZMO *gizmo) {
 struct Special006708d0 {
   int a, b, c;
 };
-GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 int NuSpecialFind(nugscn_s *scene, Special006708d0 *out, char *name, i32 flags);
 int NuSpecialExistsFn(Special006708d0 *sp);
 nuvec_s *NuSpecialGetDrawPos(Special006708d0 *sp);
@@ -326,7 +332,6 @@ void GizMiniCut_ResetAll(void *world_ptr, void *a, void *b) {
 }
 
 i32 GizMiniCut_Load(void *world, void *unused);
-void GizMiniCut_Update(void *world, void *unused, f32 dt);
 void GizMiniCut_Activate(GIZMO *gizmo, i32 active);
 i32 GizMiniCut_ActivateRev(GIZMO *gizmo, i32 value, i32 query);
 
@@ -351,7 +356,7 @@ struct MiniCutWorld {
 static inline void MiniCut_Idle(MiniCutEntry *e) {}
 
 // FUNCTION: LEGOBATMAN 0x006709f0
-void MiniCut_UpdateStates(MiniCutWorld *world) {
+void MiniCut_UpdateStates(MiniCutWorld *world, void *, f32) {
   MiniCutEntry *e = world->entries;
   if (e == 0) {
     return;
@@ -447,7 +452,8 @@ ADDGIZMOTYPE *GizMiniCut_RegisterGizmo(i32 type_id) {
   addtype.prefix = "";
   addtype.fns.get_max_gizmos_fn = GizMiniCut_GetMaxGizmos;
   addtype.fns.add_gizmos_fn = GizMiniCut_AddGizmos;
-  addtype.fns.late_update_fn = GizMiniCut_Update;
+  addtype.fns.late_update_fn =
+      (void (*)(void *, void *, f32))MiniCut_UpdateStates;
   addtype.fns.get_gizmo_name_fn = GizMiniCut_GetGizmoName;
   addtype.fns.get_output_fn = GizMiniCut_GetOutput;
   addtype.fns.get_output_name_fn = GizMiniCut_GetOutputName;

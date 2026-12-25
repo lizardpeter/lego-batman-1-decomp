@@ -9,6 +9,14 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "worldinfo_unk.h"
 
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/supercounter_unk_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "aiconditions_unk_api.h"
+#include "hub_unk_api.h"
+#include "levels_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00518430
 static f32 NuVecMagInline(f32 *v);
@@ -42,7 +50,6 @@ struct WMMTL_s {
 };
 
 void NuMtlUpdate(WMMTL_s *mtl);
-void NuGScnRemove(nugscn_s *scene);
 
 // Mac: class VuVec (16-byte aligned).
 struct __declspec(align(16)) VuVec {
@@ -121,7 +128,6 @@ extern char *g_unk00945e54[]; // per-episode cutscene names
 
 i32 GetMenuID();
 i32 MenuHasParentWithId(i32 id);
-void Hub_SetLevelSelectedCutscene(char *name);
 
 class WorldMapBase {
 public:
@@ -523,7 +529,6 @@ void Unk_00518750_s::FUN_00518750(i32 unused) {
 }
 
 f32 SeekValF(f32 current, f32 target, f32 rate);
-void GameAudio_PlaySfx(i32 sfx, void *position, i32 flags, i32 volume);
 i32 GetMenuID();
 
 struct Unk_005187e0_s {
@@ -594,10 +599,10 @@ void WorldMap::RenderTrueHeroInfo(f32 dt) {
   if ((i32)loc != i9b4) {
     if (loc != 0) {
       FUN_005c40b0(&pos, loc);
-      GameAudio_PlaySfx(0xbf, &pos, 0, 0);
+      GameAudio_PlaySfx(0xbf, (nuvec_s *)&pos, 0, 0);
     } else if (loc9b0 != 0) {
       FUN_005c40b0(&pos, loc9b0);
-      GameAudio_PlaySfx(0xc0, &pos, 0, 0);
+      GameAudio_PlaySfx(0xc0, (nuvec_s *)&pos, 0, 0);
     }
     i9b4 = (i32)loc;
   }
@@ -897,7 +902,7 @@ void WorldMap::DumpLevel(WORLDINFO_s *world) {
       NuMtlUpdate(mtl9a4);
     }
     if (scene != 0) {
-      NuGScnRemove(scene);
+      NuGScnRemove((Unk007325c0Obj *)scene);
       scene = 0;
     }
   }
@@ -1134,8 +1139,6 @@ extern u8 *g_unk009c59cc;
 extern char **g_unk00a957f8;
 // GLOBAL: LEGOBATMAN 0x00ab096c
 extern struct SUPERCOUNTER *g_unk00ab096c;
-u32 FUN_004017ee(u8 r, u8 g, u8 b, u8 a, void *mtl, i32 z);
-i32 SuperCounter_AreaStatus(i32 id, struct SUPERCOUNTER *obj, u16 *mask);
 
 struct WMAREA_s {
   u8 pad00[0x78];
@@ -1190,7 +1193,7 @@ void WorldMap::RenderSelectedLocationInfo() {
   p += d * Slot24();
   depth += 0.05f;
   u8 glow = (u8)(f9ac * 32.0);
-  u32 color = FUN_004017ee(0xff, 0xff, 0xff, glow, mtl974, 0);
+  u32 color = Unk_00512cf0(0xff, 0xff, 0xff, glow, (Unk00512cf0Mtl *)mtl974, 0);
   f32 k = height * 0.5f / NuFabs(d.y);
   VuVec end = ref - d * k;
   FUN_005c7400(p, end, line, color, mtl974, 0, g_unk00945e70);
@@ -1220,13 +1223,14 @@ void WorldMap::RenderSelectedLocationInfo() {
   VuVec icon = p + d * along;
   WMAREA_s *where = (WMAREA_s *)loc->area;
   u8 a = (u8)(f9ac * 0.65f * 128.0);
-  i32 status = SuperCounter_AreaStatus(where->id, g_unk00ab096c,
-                                       (u16 *)(g_unk009c59cc + 0x7e10));
+  i32 status =
+      SuperCounter_AreaStatus(where->id, (Unk00653000Obj *)g_unk00ab096c,
+                              (u16 *)(g_unk009c59cc + 0x7e10));
   if (status & 2) {
-    u32 color = FUN_004017ee(0x80, 0x80, 0x80, a, mtl9a4, 0);
+    u32 color = Unk_00512cf0(0x80, 0x80, 0x80, a, (Unk00512cf0Mtl *)mtl9a4, 0);
     RenderSquare(icon, size, color, mtl9a4, depth);
   } else if (status & 1) {
-    u32 color = FUN_004017ee(0x80, 0x80, 0x80, a, mtl9a0, 0);
+    u32 color = Unk_00512cf0(0x80, 0x80, 0x80, a, (Unk00512cf0Mtl *)mtl9a0, 0);
     RenderSquare(icon, size, color, mtl9a0, depth);
   }
   depth += 0.05f;
@@ -1264,7 +1268,6 @@ extern i32 g_unk0085fb04[3];
 extern char *WORLD;
 // GLOBAL: LEGOBATMAN 0x00945f64
 extern char *g_unk00945f64[];
-char *GetNamedGameObject(void *aisys, char *name);
 i32 Episode_CountOpenAreas(i32 episode, i32 filter);
 
 // FUNCTION: LEGOBATMAN 0x0051b540
@@ -1304,7 +1307,7 @@ void WorldMap::Update(f32 dt) {
       if (IsInteractiveMode() != 0 && beacons[j].f4 == 0.0f) {
         VuVec pos;
         FUN_005c40b0(&pos, beacons[j].location);
-        GameAudio_PlaySfx(0xc1, &pos, 0, 0);
+        GameAudio_PlaySfx(0xc1, (nuvec_s *)&pos, 0, 0);
       }
     }
   }
@@ -1321,8 +1324,8 @@ void WorldMap::Update(f32 dt) {
   if (WORLD != 0) {
     char *obj = obj9bc;
     if (obj == 0) {
-      obj = GetNamedGameObject(*(void **)(WORLD + 0x2bf8),
-                               g_unk00945f64[episode_id]);
+      obj = (char *)GetNamedGameObject((AISYS_s *)*(void **)(WORLD + 0x2bf8),
+                                       g_unk00945f64[episode_id]);
     }
     obj9bc = obj;
     if (obj != 0 && *(char **)(obj + 0x54) != 0 &&

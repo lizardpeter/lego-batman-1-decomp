@@ -1,6 +1,8 @@
 // The rest of this TU is the Mac's Techno file (.. Technos_RegisterGizmo
 // 0x5a82d0); callbacks named by their RegisterGizmo slot.
 
+#include "unk_005a63c0_api.h"
+
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
@@ -10,6 +12,27 @@
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/techno_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "creaturecrate_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_00415b90_api.h"
 
 struct Unk5a7210Obj;
 
@@ -53,7 +76,6 @@ typedef struct TECHNOPROGRESS_s {
   u32 done[1];    // 0x08
 } TECHNOPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 // GLOBAL: LEGOBATMAN 0x0095fb50
@@ -76,7 +98,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 i32 GizmoFileReadName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x005a6ae0
@@ -147,7 +168,6 @@ i32 Technos_Load(void *world_ptr, void *unused) {
   return 0;
 }
 
-extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" void PlatInstRotate(i32 index, i32 rotate);
 
 struct PickupTypeView {
@@ -227,9 +247,7 @@ static void FUN_005a6e40(TECHNO *t) {
   NuMtxTranslate((numtx_s *)t, &t->position);
 }
 
-extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" void PlatInstRotate(i32 index, i32 rotate);
-extern "C" i32 DeletePlatinst(i32 index);
 
 // FUNCTION: LEGOBATMAN 0x005a6f40
 void Techno_SetVisibility(GIZMO *gizmo, i32 visible) {
@@ -291,7 +309,7 @@ struct Unk5a7010World {
   i32 count;
 };
 // FUNCTION: LEGOBATMAN 0x005a7010
-void FUN_005a7010(Unk5a7010World *world, i32 unused, u32 *mask) {
+void Technos_Reset(Unk5a7010World *world, i32 unused, u32 *mask) {
   if (world) {
     TECHNO *t = world->ents;
     if (t) {
@@ -452,8 +470,6 @@ extern Unk5a73d0Player *g_unk00ab3960;
 extern Unk5a73d0Player *g_unk00ab3964;
 
 f32 NuFmod(f32 a, f32 b);
-i32 NuSpecialDrawAt(Unk5a73d0Special *sp, void *mtx);
-i32 NuSpecialDrawAtAlpha(Unk5a73d0Special *sp, void *mtx, f32 alpha);
 
 struct Unk5a7210Obj {
   char pad0[0x1fc];
@@ -472,7 +488,7 @@ struct Unk5a7210Obj {
 extern Unk5a7210Obj *g_unk00ab364c;
 
 // FUNCTION: LEGOBATMAN 0x005a7210
-void FUN_005a7210(Unk5a7010World *world) {
+void Technos_EarlyUpdate(Unk5a7010World *world, void *, f32) {
   if (world && world->ents) {
     i32 i;
     TECHNO *t = world->ents;
@@ -529,9 +545,6 @@ static void FUN_005a7310(Unk5a73d0Ent *ent, i32 index, void *mtx) {
   NuMtxRotateY((numtx_s *)mtx, (u16)ent->s7c);
   NuMtxTranslate((numtx_s *)mtx, &ent->p50);
 }
-void FloorTarget_Draw(Unk5a73d0World *world, nuvec_s *position, u16 x_rotation,
-                      u16 z_rotation, f32 alpha, f32 scale, i32 object0,
-                      i32 object1);
 
 static i32 Unk5a73d0_Wants(Unk5a73d0Player *p, Unk5a73d0Ent *ent) {
   if (p == 0)
@@ -552,7 +565,7 @@ static i32 Unk5a73d0_Wants(Unk5a73d0Player *p, Unk5a73d0Ent *ent) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a73d0
-void FUN_005a73d0(Unk5a73d0World *world) {
+void Technos_Draw(Unk5a73d0World *world, void *, f32) {
   Unk5a73d0Ent *ent = world->ents;
   f32 mtx[16];
   f32 pulse;
@@ -573,11 +586,14 @@ void FUN_005a73d0(Unk5a73d0World *world) {
         if (id != -1 && world->specials[id].active) {
           FUN_005a7310(ent, i, mtx);
           NuSpecialDrawAt(
-              &world->specials[*(i16 *)((char *)ent->type + off + 0x1c)], mtx);
+              (nuhspecial_s *)&world
+                  ->specials[*(i16 *)((char *)ent->type + off + 0x1c)],
+              (numtx_s *)mtx);
           if (i == 3 && (ent->flags8b & 1)) {
             i32 id16 = ent->type->id16;
             if (id16 != -1 && world->specials[id16].active)
-              NuSpecialDrawAtAlpha(&world->specials[id16], mtx, pulse);
+              NuSpecialDrawAtAlpha((nuhspecial_s *)&world->specials[id16],
+                                   (numtx_s *)mtx, pulse);
           }
         }
       }
@@ -593,14 +609,15 @@ void FUN_005a73d0(Unk5a73d0World *world) {
         NuMtxTranslate((numtx_s *)mtx, &ent->type->b[i].v);
         NuMtxRotateY((numtx_s *)mtx, (u16)ent->s7c);
         NuVecAdd((nuvec_s *)&mtx[12], (nuvec_s *)&mtx[12], &ent->p50);
-        NuSpecialDrawAt(&world->specials[ent->type->b[i].id], mtx);
+        NuSpecialDrawAt((nuhspecial_s *)&world->specials[ent->type->b[i].id],
+                        (numtx_s *)mtx);
       }
     }
     if (ent->fc0 > 0.0f) {
       if (Unk5a73d0_Wants(g_unk00ab3960, ent) ||
           Unk5a73d0_Wants(g_unk00ab3964, ent)) {
-        FloorTarget_Draw(world, &ent->p5c, ent->s7e, ent->s80, ent->fc0, 1.0f,
-                         -1, -1);
+        FloorTarget_Draw((WORLDINFO_s *)world, &ent->p5c, ent->s7e, ent->s80,
+                         ent->fc0, 1.0f, -1, -1);
       }
     }
   }
@@ -685,13 +702,8 @@ nuvec_s *Techno_GetPos(GIZMO *gizmo) {
   return NULL;
 }
 
-void Technos_EarlyUpdate(void *world, void *unused, f32 dt);
-void Technos_LateUpdate(void *world, void *unused, f32 dt);
-void Technos_Draw(void *world, void *unused, f32 dt);
 i32 Techno_GetOutput(GIZMO *gizmo, i32 output, i32 b);
 void Techno_SetVisibility(GIZMO *gizmo, i32 visible);
-void Technos_Reset(void *world, void *unused, void *progress);
-void *Technos_ReserveBufferSpace(void *world);
 i32 Technos_Load(void *world, void *unused);
 
 // GLOBAL: LEGOBATMAN 0x0095fb5c
@@ -706,7 +718,6 @@ struct GameObject_s;
 struct nuvec_s;
 i32 StartBigJump(GameObject_s *obj, nuvec_s *dest, i32 mode, f32 height_scale,
                  f32 b, i32 c, i32 d);
-void FUN_005a6750(void *a, i32 b);
 struct Unk5a78f0Inner {
   char pad0[0x12];
   u8 flags;
@@ -741,7 +752,7 @@ static void Unk5a78f0(Unk5a78f0Obj *obj) {
     if (t->inner->flags & 1) {
       obj->f5a += 0x8000;
     }
-    FUN_005a6750(t, 0);
+    FUN_005a6750((char *)t, 0);
   }
 }
 
@@ -755,9 +766,6 @@ struct Unk5a7b30Target {
   char pad0[0x1fc];
   u32 flags;
 };
-
-void Technos_FindTgt(char *obj);
-i32 NuSpecialGetVisibilityFn(void *sp);
 
 struct Unk5a7970Vt {
   char pad0[0x34];
@@ -849,7 +857,7 @@ i32 FUN_005a7970(Unk5a7970Obj *obj, i32 anim, f32 *out) {
 i32 Unk5a7b30(Unk5a7b30Obj *obj) {
   if (obj) {
     if (obj->target == 0) {
-      Technos_FindTgt((char *)obj);
+      Technos_FindTgt((TechnoTarget_s *)obj);
     }
     switch (obj->kind) {
     case 1: {
@@ -860,7 +868,7 @@ i32 Unk5a7b30(Unk5a7b30Obj *obj) {
       break;
     }
     case 2:
-      if (NuSpecialGetVisibilityFn(obj->target)) {
+      if (NuSpecialGetVisibilityFn((nuhspecial_s *)obj->target)) {
         return 1;
       }
       break;
@@ -890,9 +898,11 @@ ADDGIZMOTYPE *Technos_RegisterGizmo(i32 type_id) {
   addtype.progress_size = sizeof(TECHNOPROGRESS);
   addtype.fns.get_max_gizmos_fn = Technos_GetMaxGizmos;
   addtype.fns.add_gizmos_fn = Technos_AddGizmos;
-  addtype.fns.early_update_fn = Technos_EarlyUpdate;
-  addtype.fns.late_update_fn = Technos_LateUpdate;
-  addtype.fns.draw_fn = Technos_Draw;
+  addtype.fns.early_update_fn =
+      (void (*)(void *, void *, f32))Technos_EarlyUpdate;
+  addtype.fns.late_update_fn =
+      (void (*)(void *, void *, f32))Technos_LateUpdate;
+  addtype.fns.draw_fn = (void (*)(void *, void *, f32))Technos_Draw;
   addtype.fns.panel_draw_fn = NULL;
   addtype.fns.get_gizmo_name_fn = Techno_GetGizmoName;
   addtype.fns.get_output_fn = Techno_GetOutput;
@@ -910,8 +920,9 @@ ADDGIZMOTYPE *Technos_RegisterGizmo(i32 type_id) {
   addtype.fns.allocate_progress_data_fn = Technos_AllocateProgressData;
   addtype.fns.clear_progress_fn = Technos_ClearProgress;
   addtype.fns.store_progress_fn = Technos_StoreProgress;
-  addtype.fns.reset_fn = Technos_Reset;
-  addtype.fns.reserve_buffer_space_fn = Technos_ReserveBufferSpace;
+  addtype.fns.reset_fn = (void (*)(void *, void *, void *))Technos_Reset;
+  addtype.fns.reserve_buffer_space_fn =
+      (void *(*)(void *))Technos_ReserveBufferSpace;
   addtype.fns.load_fn = Technos_Load;
   addtype.fns.pre_load_fn = NULL;
   addtype.fns.post_load_fn = NULL;
@@ -937,19 +948,8 @@ extern i32 g_unk00966624;
 // GLOBAL: LEGOBATMAN 0x00a97dbc
 extern f32 g_unk00a97dbc[2];
 
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void *FUN_005a7dd0(char *obj);
-void KillGameObject(GameObject_s *obj, i32 a, i32 b);
 nuvec_s *FUN_00447740(char *ctx, char *obj);
-void FUN_00415d00(f32 *pos, i32 a, f32 b);
-void AddVariableShotDebrisEffect(i32 effect, f32 *pos, i32 a, i32 b, i32 c);
-unsigned __int64 PlayerItems_GetAllCarriedItemFlags(GameObject_s *object);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
-void FUN_0062c880(char *obj, i32 item, i32 flag);
-char *FUN_0062c4c0(char *obj);
-i32 ObjLandReady(char *obj);
 void Hint_SetComplete(i32 id);
 i32 FUN_0062bf50(void *obj, i32 item);
 
@@ -1136,8 +1136,9 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
                 techno->partner->name);
             techno->partner->flags140c |= 0x1000000;
             AddVariableShotDebrisEffect(world->effects->list[g_unk00966624].id,
-                                        &techno->partner->pos.x, 1, 0, 0);
-            FUN_00415d00(&techno->partner->pos.x, 7, 1.0f);
+                                        (nuvec_s *)&techno->partner->pos.x, 1,
+                                        0, 0);
+            Detonate((nuvec_s *)&techno->partner->pos.x, 7, 1.0f);
             KillGameObject((GameObject_s *)techno->partner, 4, 0);
             techno->partner->kill_pos = *pos;
             techno->partner->f1544 = 1.0f;
@@ -1158,7 +1159,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
           if (Techno_CheckFlag((TechnoViewWorld *)player,
                                (TechnoViewTech *)techno) &&
               techno->in_use) {
-            FUN_005a6750(techno, (i32)player);
+            FUN_005a6750((char *)techno, (char *)player);
             return;
           }
         }
@@ -1200,7 +1201,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
     }
   }
   if (player->fb64 != NULL && player->b82 == 0x20) {
-    techno = (TechnoHoldTarget *)FUN_0062c4c0((char *)player);
+    techno = (TechnoHoldTarget *)FUN_0062c4c0((Unk0062c4c0Obj *)player);
     if (techno != NULL && player->b24d != 0 && ObjLandReady((char *)player)) {
       dist = NuVecDistSqr((nuvec_s *)(char *)&player->reach_pos,
                           (nuvec_s *)(char *)&techno->stand_pos, 0);

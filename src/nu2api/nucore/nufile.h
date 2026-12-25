@@ -3,5 +3,4 @@
 
 #include "common.h"
 
-void NuFileClose(int file);
-int NuFileOpen(char *path, int mode);
+#include "nupad_gen_api.h"

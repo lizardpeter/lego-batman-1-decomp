@@ -1645,7 +1645,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 0095f678	.data	00961848	.data	value	1	0	?GameCamShakeOffsetSeek@@3MA
 0095f724	.data	009618f4	.data	value	4	0	?g_unk0095f724@@3IA
 0095f728	.data	009618f8	.data	value	55	0	?g_unk0095f728@@3HA
-0095f72c	.data	009618fc	.data	value	53	0	?g_unk0095f72c@@3HA
+0095f72c	.data	009618fc	.data	value	54	0	?g_unk0095f72c@@3HA
 0095f730	.data	00961900	.data	value	88	0	?g_unk0095f730@@3HA
 0095f734	.data	00961904	.data	value	13	0	?Unk0095f734@@3IA
 0095f738	.data	00961908	.data	value	1	0	?GAMEPAD_TOGGLELEFT@@3IA
@@ -1727,7 +1727,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 00960474	.data	00962644	.data	value	4	0	?g_unk00960474@@3HA
 00960478	.data	00962648	.data	value	9	0	?g_unk00960478@@3HA
 0096047c	.data	0096264c	.data	value	2	0	?g_unk0096047c@@3HA
-00960480	.data	00962650	.data	value	5	0	?g_unk00960480@@3HA
+00960480	.data	00962650	.data	value	6	0	?g_unk00960480@@3HA
 00960484	.data	00962654	.data	value	1	0	?g_unk00960484@@3HA
 00960488	.data	00962658	.data	value	10	0	?g_unk00960488@@3HA
 0096048c	.data	0096265c	.data	value	13	0	?g_unk0096048c@@3HA
@@ -2695,7 +2695,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 00969650	.data	-	-	-	0	0	?g_unk00969650@@3PAMA
 009696a0	.data	0096b870	.data	value	5	0	?g_unk009696a0@@3PAIA
 009696f0	.data	0096b8c0	.data	value	58	0	?NuMtxSetIdentityTemplate@@3Unumtx_s@@A
-00969730	.data	0096b900	.data	value	2	0	?global_rand@@3UNURAND@@A
+00969730	.data	-	-	-	0	0	?global_rand@@3UNURAND@@A
 00969738	.data	0096b908	.data	value	16	0	?ang@@3PAGA
 00969be0	.data	0096bdb0	.data	value	2	0	?NuPowFirstTime@@3HA
 00969be4	.data	0096bdb4	.data	value	2	0	_NuLog10FirstTime
@@ -2731,7 +2731,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 0099e298	.data	009a0468	.data	value	4	0	?AiLevelPathName@@3PADA
 0099e29c	.data	009a046c	.data	value	12	0	?Unk_99e29c@@3MA
 0099e2a0	.data	009a0470	.data	value	3	0	?Unk_99e2a0@@3MA
-0099e2a4	.data	009a0474	.data	value	1	0	?checkantinodefns@@3PAP6AXPAUAPIOBJECT@@PAUAIANTINODE@@PAUnuvec_s@@M@ZA
+0099e2a4	.data	-	-	-	0	0	?checkantinodefns@@3PAP6AXPAUAPIOBJECT@@PAUAIANTINODE@@PAUnuvec_s@@M@ZA
 0099e2b0	.data	009a0480	.data	value	3	0	?AIPathConnectionMargin@@3MA
 0099e2b4	.data	009a0484	.data	value	1	0	?AIMovementInstructionPositiveThreshold@@3MA
 0099e2b8	.data	009a0488	.data	value	1	0	?AIMovementInstructionNegativeThreshold@@3MA
@@ -2964,9 +2964,9 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 009a20a0	.data	009a4270	.data	value	5	0	?ClipFarLimits@@3PAMA
 009a2190	.data	009a4360	.data	value	2	0	?g_nutex_unresolved_tid@@3HA
 009a2194	.data	009a4364	.data	value	2	0	?g_unk_009a2194@@3HA
-009a2198	.data	009a4368	.data	value	1	0	?camvec@?1??NuRndrSetSpecularLightPS@@YAHPBUnuvec_s@@PBUnuvec4_s@@@Z@4U2@A
-009a21a4	.data	009a4374	.data	value	5	0	?rndrstream_specular_intensity@?1??NuRndrSetSpecularLightPS@@YAHPBUnuvec_s@@PBUnuvec4_s@@@Z@4U3@A
-009a21b4	.data	009a4384	.data	value	5	0	?rndrstream_specular_dir@?1??NuRndrSetSpecularLightPS@@YAHPBUnuvec_s@@PBUnuvec4_s@@@Z@4U2@A
+009a2198	.data	-	-	-	0	0	?camvec@?1??NuRndrSetSpecularLightPS@@YAHPBUnuvec_s@@PBUnuvec4_s@@@Z@4U2@A
+009a21a4	.data	-	-	-	0	0	?rndrstream_specular_intensity@?1??NuRndrSetSpecularLightPS@@YAHPBUnuvec_s@@PBUnuvec4_s@@@Z@4U3@A
+009a21b4	.data	-	-	-	0	0	?rndrstream_specular_dir@?1??NuRndrSetSpecularLightPS@@YAHPBUnuvec_s@@PBUnuvec4_s@@@Z@4U2@A
 009a21c0	.data	009a4390	.data	value	2	0	?FrameShaderMaterialFirstCall@@3HA
 009a21c4	.data	009a4394	.data	value	5	0	?g_unk009a21c4@@3PAIA
 009a21d4	.data	009a43a4	.data	value	2	0	?g_unk009a21d4@@3HA
@@ -4772,7 +4772,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 00a95fbc	.bss	-	-	-	0	0	?g_unk00a95fbc@@3HA
 00a95fc0	.bss	00a981c0	.data	zero	4	0	?PauseTimer@@3UTIMER@@A
 00a95fd0	.bss	00a981d0	.data	zero	4	0	?g_unk00a95fd0@@3MA
-00a95fe0	.bss	00a981e0	.data	zero	881	0	?FRAMETIME@@3MA
+00a95fe0	.bss	00a981e0	.data	zero	882	0	?FRAMETIME@@3MA
 00a95fe4	.bss	00a981e4	.data	zero	7	0	?g_unk00a95fe4@@3MA
 00a95fe8	.bss	-	-	-	0	0	?g_unk00a95fe8@@3HA
 00a95fec	.bss	00a981ec	.data	zero	7	0	?DEFAULTFPS@@3MA
@@ -5052,7 +5052,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 00ab39c0	.bss	00ab5bc0	.data	zero	1	0	?g_unk00ab39c0@@3HA
 00ab39c4	.bss	00ab5bc4	.data	zero	2	0	?drawbosshitpoints@@3PAUGameObject_s@@A
 00ab39c8	.bss	-	-	-	0	0	?g_unk_00ab39c8@@3HA
-00ab39cc	.bss	00ab5bcc	.data	zero	5	0	?InteractiveDisplayQFont3DZ@@3PAUVUFNT@@A
+00ab39cc	.bss	00ab5bcc	.data	zero	1	0	?InteractiveDisplayQFont3DZ@@3PAUVUFNT@@A
 00ab39d0	.bss	00ab5bd0	.data	zero	16	0	?g_unk00ab39d0@@3HA
 00ab39d4	.bss	-	-	-	0	0	?g_unk00ab39d4@@3MA
 00ab39d8	.bss	-	-	-	0	0	?g_unk00ab39d8@@3HA
@@ -5965,11 +5965,11 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 00ad6910	.bss	00ad8b10	.data	zero	1	0	_g_ad6910
 00ad6914	.bss	00ad8b14	.data	zero	2	0	?ScriptProcessFirstTimeActionFn@@3P6AXPAUAISYS_s@@PAUAIPACKET_s@@PAUAISCRIPTPROCESS_s@@@ZA
 00ad6918	.bss	00ad8b18	.data	zero	28	0	?AIActionParseSpeedFn@@3P6AHPADPAE@ZA
-00ad691c	.bss	00ad8b1c	.data	zero	2	0	?AIRespawnOnPathFn@@3P6AHPAUAPIOBJECT@@@ZA
-00ad6920	.bss	00ad8b20	.data	zero	3	0	?AIBigJumpToDestinationFn@@3P6AHPAUAPIOBJECT@@PAUnuvec_s@@@ZA
+00ad691c	.bss	00ad8b1c	.data	zero	1	0	?AIRespawnOnPathFn@@3P6AHPAUAPIOBJECT@@@ZA
+00ad6920	.bss	00ad8b20	.data	zero	2	0	?AIBigJumpToDestinationFn@@3P6AHPAUAPIOBJECT@@PAUnuvec_s@@@ZA
 00ad6924	.bss	00ad8b24	.data	zero	2	0	?GameAILoadFn@@3P6AXPAUAISYS@@HPAUnugscn_s@@PATvariptr_u@@2@ZA
 00ad6928	.bss	00ad8b28	.data	zero	3	0	?g_unk00ad6928@@3HA
-00ad692c	.bss	00ad8b2c	.data	zero	7	0	?g_ad692c@@3P6AMPAUAPIOBJECT@@@ZA
+00ad692c	.bss	-	-	-	0	0	?g_ad692c@@3P6AMPAUAPIOBJECT@@@ZA
 00ad6930	.bss	00ad8b30	.data	zero	7	0	?GetViewRangeFn@@3P6AMH@ZA
 00ad6934	.bss	00ad8b34	.data	zero	7	0	?GetHearDistanceFn@@3P6AMH@ZA
 00ad6938	.bss	00ad8b38	.data	zero	7	0	?GetMaxViewHeightFn@@3P6AMH@ZA
@@ -6093,7 +6093,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 00ad7438	.bss	00ad9638	.data	zero	5	0	?QFont2DLower@@3PAUvufnt_s@@A
 00ad743c	.bss	00ad963c	.data	zero	3	0	?QFont2DZ@@3PAUvufnt_s@@A
 00ad7440	.bss	00ad9640	.data	zero	3	0	?QFont3D@@3PAUvufnt_s@@A
-00ad7444	.bss	00ad9644	.data	zero	84	0	?QFont3DZ@@3PAUvufnt_s@@A
+00ad7444	.bss	00ad9644	.data	zero	49	0	?QFont3DZ@@3PAUvufnt_s@@A
 00ad7448	.bss	00ad9648	.data	zero	34	0	?SmartTextFont@@3PAUvufnt_s@@A
 00ad744c	.bss	00ad964c	.data	zero	8	0	?g_unk00ad744c@@3PAXA
 00ad7450	.bss	00ad9650	.data	zero	1	0	?create_qfont2dlower@@3HA
@@ -6582,7 +6582,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 029dccf8	.bss	029deef8	.data	zero	2	0	?g_unk029dccf8@@3HA
 029dcd04	.bss	029def04	.data	zero	2	0	?g_unk029dcd04@@3PAXA
 029dcd08	.bss	029def08	.data	zero	1	0	?g_unk029dcd08@@3P6AXXZA
-029dcd0c	.bss	-	-	-	0	0	?g_unk_029dcd0c@@3HA
+029dcd0c	.bss	029def0c	.data	zero	1	0	?g_unk_029dcd0c@@3HA
 029dcd10	.bss	029def10	.data	zero	7	0	?g_unk029dcd10@@3HA
 029dcd14	.bss	029def14	.data	zero	10	0	?g_unk029dcd14@@3HA
 029dcd18	.bss	029def18	.data	zero	7	0	?g_unk029dcd18@@3HA
@@ -6739,7 +6739,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 029ee868	.bss	029f0a68	.data	zero	3	0	?NuPortalCamera@@3PAUnucamera_s@@A
 029ee86c	.bss	029f0a6c	.data	zero	2	0	?g_unk029ee86c@@3HA
 029ee870	.bss	029f0a70	.data	zero	4	0	?g_unk029ee870@@3PAHA
-029ee874	.bss	029f0a74	.data	zero	6	0	?g_texanim_rand@@3UNURAND@@A
+029ee874	.bss	029f0a74	.data	zero	1	0	?g_texanim_rand@@3UNURAND@@A
 029ee878	.bss	029f0a78	.data	zero	6	0	?g_unk029ee878@@3HA
 029ee87c	.bss	029f0a7c	.data	zero	9	0	?g_unk029ee87c@@3HA
 029ee880	.bss	029f0a80	.data	zero	3	0	_fstackmem
@@ -6935,7 +6935,7 @@ addr	section	demo_addr	demo_section	starts_as	votes	against	symbol
 029f3f24	.bss	029f6124	.data	zero	7	0	?g_unk029f3f24@@3MA
 029f3f28	.bss	029f6128	.data	zero	7	0	?g_unk029f3f28@@3MA
 029f3f2c	.bss	029f612c	.data	zero	11	0	?g_unk029f3f2c@@3MA
-029f3f30	.bss	029f6130	.data	zero	85	0	?g_unk029f3f30@@3PAUQFntFile_s@@A
+029f3f30	.bss	029f6130	.data	zero	84	0	?g_unk029f3f30@@3PAUQFntFile_s@@A
 029f3f34	.bss	029f6134	.data	zero	7	0	?g_unk029f3f34@@3HA
 029f3f38	.bss	029f6138	.data	zero	49	0	?NuQFntMode@@3IA
 029f3f3c	.bss	029f613c	.data	zero	8	0	?NuQFntCSModeStackIndex@@3HA

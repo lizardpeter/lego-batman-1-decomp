@@ -1,11 +1,29 @@
 // gameapi/unk_005cf5c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005cf5c0_api.h"
+
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_004395a0_api.h"
+#include "../batman/unk_005e4dd0_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "carrying_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005d77c0_api.h"
+#include "unk_005f8a40_api.h"
+#include "unk_00605640_api.h"
+#include "unk_00639330_api.h"
+#include "unk_00659930_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005cf5c0
 static f32 NuSinApprox(i32 angle);
@@ -32,10 +50,8 @@ extern i16 g_unk009618d0;
 
 extern i32 g_unk00ac7454;
 extern f32 g_unk00965608;
-i32 FUN_0063a750(char *obj, i32 a, f32 b, f32 c);
 void NewBuzzFrames(void *pad, i32 frames, i32 c);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x005cf690
 static void Unk005cf690(char *obj) {
@@ -43,7 +59,9 @@ static void Unk005cf690(char *obj) {
       !(*(u32 *)(obj + 0x1418) & 0x400000)) {
     i32 sfx;
     g_unk00ac7454 = 1;
-    if (FUN_0063a750(obj, *(i32 *)(obj + 0x9a8), 1.0f, 1.0f)) {
+    if (((i32)FUN_0063a750((Unk63a750Obj *)obj,
+                           (Unk63a750Obj *)*(i32 *)(obj + 0x9a8), 1.0f,
+                           1.0f))) {
       NewBuzzFrames(**(void ***)(obj + 0x112c), 2, 0);
       sfx = 0x70;
     } else {
@@ -54,18 +72,16 @@ static void Unk005cf690(char *obj) {
                       GameAudio_GetPlrSfxBits(obj), 0);
     g_unk00ac7454 = 0;
   } else {
-    FUN_0063a750(obj, *(i32 *)(obj + 0x9a8), g_unk00965608, g_unk00965608);
+    FUN_0063a750((Unk63a750Obj *)obj, (Unk63a750Obj *)*(i32 *)(obj + 0x9a8),
+                 g_unk00965608, g_unk00965608);
   }
 }
 
 struct Unk5cf760Obj;
-void FUN_00645490(Unk5cf760Obj *o);
-void PlayJumpSfx(void *object_, i32 type);
-void ResetAnimPacket(void *packet, i32 animation);
 
 // FUNCTION: LEGOBATMAN 0x005cf760
 void FUN_005cf760(char *obj, i32 type, i32 sfx) {
-  FUN_00645490((Unk5cf760Obj *)obj);
+  SuperCarry_Release((Unk645490Obj *)obj);
   i32 g = g_unk0096049c;
   if (g != -1) {
     *(f32 *)(obj + 0x98c) = 0.0f;
@@ -81,7 +97,7 @@ void FUN_005cf760(char *obj, i32 type, i32 sfx) {
     if (sfx != -1) {
       GameAudio_PlaySfx(sfx, (nuvec_s *)(obj + 0x80), 0, 0);
     } else if ((u8)type != 6 && (u8)type != 7) {
-      PlayJumpSfx(obj, 0);
+      PlayJumpSfx((GameObject_s *)obj, 0);
     }
     *(f32 *)(obj + 0x978) = 0.0f;
   }
@@ -93,7 +109,7 @@ void FUN_005cf760(char *obj, i32 type, i32 sfx) {
   *(f32 *)(obj + 0x11e4) = 0.0f;
   *(f32 *)(obj + 0x11c8) = 0.0f;
   *(i32 *)(obj + 0x11b8) = 0;
-  ResetAnimPacket(obj + 8, -1);
+  ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
   *(i16 *)(obj + 0x244) = 0;
   *(i16 *)(obj + 0x248) = 0;
   *(u8 *)(obj + 0x15c2) = 2;
@@ -374,11 +390,6 @@ struct GameObject_s {
   i16 jump_animation; // 0x1640
   i16 land_animation; // 0x1642
 };
-void Player_ClearContext(GameObject_s *obj, i32 mode);
-void Player_ResetContexts(GameObject_s *obj);
-void PlayJumpSfx(GameObject_s *object_, i32 type);
-extern "C" f32 _AnimDuration(i32 a, i32 b, f32 c, f32 d, i32 e);
-void _ResetAnimPacket(void *packet, i32 animation);
 extern i32 g_unk009604a0;
 extern i16 (*g_unk00960bd4)(GameObject_s *);
 
@@ -398,12 +409,12 @@ i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode,
   object->context_phase = 1;
   object->context_animation = (i16)g_unk00960bd4(object);
   object->context_duration =
-      _AnimDuration((i16)object->id, object->context_animation, 0.0f, 0.0f, 0);
+      AnimDuration((i16)object->id, object->context_animation, 0.0f, 0.0f, 0);
   if (object->context_duration == 0.0f) {
     object->context_duration = 1.0f;
     object->context_animation = g_unk009618d0;
   } else {
-    _ResetAnimPacket(object->anim_packet, -1);
+    ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
   }
   object->context_duration *= duration_scale;
   object->external_force = object->position;
@@ -484,13 +495,9 @@ i32 Unk005cfd70(char *obj) {
 
 extern i16 g_unk009619bc;
 struct GameObject_s;
-void PlayJumpSfx(GameObject_s *object_, i32 type);
-void NewRumble(struct nupad_s *pad, f32 strength, i32 a);
 
 extern i32 g_unk00960504;
 extern f32 g_unk00851af4;
-extern "C" f32 _AnimDuration(i32 a, i32 b, f32 c, f32 d, i32 e);
-void _ResetAnimPacket(void *packet, i32 animation);
 
 // FUNCTION: LEGOBATMAN 0x005cfdc0
 i32 FUN_005cfdc0(char *obj) {
@@ -503,9 +510,9 @@ i32 FUN_005cfdc0(char *obj) {
         *(i16 *)(obj + 0x9d0) = a;
         *(u8 *)(obj + 0x9db) = (u8)b;
         *(f32 *)(obj + 0x98c) =
-            _AnimDuration(*(i16 *)(obj + 0x15b0), a, zero, zero, 1);
+            AnimDuration(*(i16 *)(obj + 0x15b0), a, zero, zero, 1);
         *(f32 *)(obj + 0x11c4) = 0.2f;
-        _ResetAnimPacket(obj + 8, -1);
+        ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
         return 1;
       }
     }
@@ -531,14 +538,9 @@ extern i32 (*g_unk00ab39a4)(char *);
 // GLOBAL: LEGOBATMAN 0x00ac757c
 extern i32 (*g_unk00ac757c)(char *, i32);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
-void ResetMiniAnimPacket(void *packet, i32 animation);
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, void *source);
 extern f32 g_unk008510bc;
-void NewRumble(void *pad, f32 strength, i32 a);
 
 struct Vehicle005cfe60 {
   u8 pad0[0x14];
@@ -584,8 +586,8 @@ i32 FUN_005cfe60(char *obj, i32 action) {
     }
     if (HasAnim005cfe60(obj, *(i16 *)(obj + 0x9d0))) {
       *(u8 *)(obj + 0x9db) = (u8)g_unk00960504;
-      ResetAnimPacket(obj + 8, -1);
-      ResetMiniAnimPacket(obj + 0x9f8, -1);
+      ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
+      ResetMiniAnimPacket((MINIANIMPACKET_s *)(obj + 0x9f8), -1);
       *(f32 *)(obj + 0x123c) = 0.0f;
       *(f32 *)(obj + 0x98c) = AnimDuration(
           *(i16 *)(obj + 0x15b0), *(i16 *)(obj + 0x9d0), 0.0f, 0.0f, 1);
@@ -593,8 +595,8 @@ i32 FUN_005cfe60(char *obj, i32 action) {
       *(u32 *)(obj + 0x1310) = (flags & ~0x4000) | ((flags & 0x2000) << 1);
       if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) &
           0x800000) {
-        GameCam_Judder(GameCam, 0.5f, 0, obj + 0x80);
-        NewRumble(**(void ***)(obj + 0x112c), g_unk008510bc, 0);
+        GameCam_Judder(GameCam, 0.5f, 0, (nuvec_s *)(obj + 0x80));
+        NewRumble((nupad_s *)**(void ***)(obj + 0x112c), g_unk008510bc, 0);
       }
       return 1;
     }
@@ -605,10 +607,6 @@ i32 FUN_005cfe60(char *obj, i32 action) {
 
 extern i32 g_unk009604d8;
 extern i16 g_unk00961954;
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
-void ResetAnimPacket(struct ANIMPACKET_s *packet, i32 animation);
-void PlayJumpSfx(GameObject_s *object_, i32 type);
 
 // FUNCTION: LEGOBATMAN 0x005d0080
 i32 FUN_005d0080(char *obj) {
@@ -617,7 +615,7 @@ i32 FUN_005d0080(char *obj) {
     return 0;
   }
   *(i8 *)(obj + 0x9db) = (i8)g_unk009604d8;
-  ResetAnimPacket(obj + 8, -1);
+  ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
   *(i16 *)(obj + 0x9d0) = g_unk00961954;
   *(f32 *)(obj + 0x98c) = AnimDuration(*(i16 *)(obj + 0x15b0),
                                        *(i16 *)(obj + 0x9d0), 0.0f, 0.0f, 1);
@@ -628,7 +626,7 @@ i32 FUN_005d0080(char *obj) {
   *(f32 *)(obj + 0x11e4) = 0.0f;
   *(u32 *)(obj + 0x9e4) &= ~0x8000;
   *(f32 *)(obj + 0x11c8) = 0.0f;
-  PlayJumpSfx(obj, 2);
+  PlayJumpSfx((GameObject_s *)obj, 2);
   return 1;
 }
 
@@ -636,8 +634,6 @@ struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern f32 FRAMETIME;
 extern i32 g_unk0095f728;
-i32 CurrentAnim(void *packet);
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, void *source);
 
 // FUNCTION: LEGOBATMAN 0x005d0160
 void FUN_005d0160(char *obj) {
@@ -650,7 +646,7 @@ void FUN_005d0160(char *obj) {
       *(f32 *)(obj + 0x98c) = *(f32 *)(0x98c + obj);
       if ((*(i32 **)(*(char **)(obj + 0x50) + 0xc))[*(i16 *)(obj + 0x9d0)] !=
               0 &&
-          CurrentAnim(obj + 8) != *(i16 *)(obj + 0x9d0)) {
+          CurrentAnim((ANIMPACKET_s *)(obj + 8)) != *(i16 *)(obj + 0x9d0)) {
         return;
       }
       *(f32 *)(obj + 0x98c) -= FRAMETIME;
@@ -660,8 +656,8 @@ void FUN_005d0160(char *obj) {
       *(u8 *)(obj + 0x9db) = 0xff;
       if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) &
           0x800000) {
-        GameCam_Judder(GameCam, 0.25f, 0, obj + 0x80);
-        NewRumble(*(void **)(*(char **)(obj + 0x112c)), 0.3f, 0);
+        GameCam_Judder(GameCam, 0.25f, 0, (nuvec_s *)(obj + 0x80));
+        NewRumble((nupad_s *)*(void **)(*(char **)(obj + 0x112c)), 0.3f, 0);
       }
       if ((*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728) &&
           !(*(u32 *)(obj + 0x130c) & 0x400000)) {
@@ -688,7 +684,7 @@ i32 FUN_005d02a0(char *obj, f32 a) {
     *(f32 *)(obj + 0x6c) = a;
     *(u8 *)(obj + 0x9e0) = 0;
     PlayJumpSfx((GameObject_s *)obj, 4);
-    NewRumble(**(void ***)(obj + 0x112c), 0.5f, 0);
+    NewRumble((nupad_s *)**(void ***)(obj + 0x112c), 0.5f, 0);
     v = *(u32 *)(obj + 0x9e4);
     *(f32 *)(obj + 0x978) = 0.0f;
     v &= 0xfff7ffff;
@@ -701,7 +697,6 @@ i32 FUN_005d02a0(char *obj, f32 a) {
 
 extern i16 g_unk00961978;
 struct nuvec_s;
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x005d0350
 i32 FUN_005d0350(char *obj) {
@@ -738,14 +733,10 @@ extern i32 g_unk00960474;
 extern f32 g_unk00960bdc;
 // GLOBAL: LEGOBATMAN 0x009619bc
 extern i16 g_unk009619bc;
-extern "C" f32 *AnimPlaying(void *packet, i32 animation, i32 target,
-                            i32 source);
 extern "C" void NuVecRotateY(V3_5d0400 *v, V3_5d0400 *v0, i32 a);
 extern "C" void NuVecAdd(V3_5d0400 *out, V3_5d0400 *a, V3_5d0400 *b);
 extern "C" void NuVecSub(V3_5d0400 *out, V3_5d0400 *a, V3_5d0400 *b);
-void ResetMiniAnimPacket(struct MINIANIMPACKET_s *packet, i32 animation);
 u64 Cheats_CheckFlags(u64 flags);
-void FUN_005d7a10(V3_5d0400 *p, f32 f, i32 i, void *x, i32 z, char *obj);
 
 // FUNCTION: LEGOBATMAN 0x005d0400
 void FUN_005d0400(char *obj) {
@@ -765,15 +756,15 @@ void FUN_005d0400(char *obj) {
                  (i32)g_unk009619bc * 4) != 0 &&
         Cheats_CheckFlags(0x40000000) != 0 &&
         FUN_005d02a0(obj, g_unk00960bdc) != 0) {
-      ResetAnimPacket(obj + 8, -1);
-      ResetMiniAnimPacket(obj + 0x9f8, -1);
+      ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
+      ResetMiniAnimPacket((MINIANIMPACKET_s *)(obj + 0x9f8), -1);
       return;
     }
     *(u32 *)(obj + 0x1310) |= 0x8000;
     {
       i32 anim = *(i16 *)(obj + 0x9d0);
       if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + anim * 4) != 0 &&
-          !AnimPlaying(obj + 8, anim, 1, 0)) {
+          !AnimPlaying((ANIMPACKET_s *)(obj + 8), anim, 1, 0)) {
         return;
       }
     }
@@ -795,7 +786,8 @@ void FUN_005d0400(char *obj) {
         if (*(f32 *)(obj + 0x998) < (f64)0.1f) {
           *(f32 *)(obj + 0x998) = 0.1f;
         }
-        if (AnimPlaying(obj + 8, *(i16 *)(obj + 0x9d0), 0, 0) &&
+        if (AnimPlaying((ANIMPACKET_s *)(obj + 8), *(i16 *)(obj + 0x9d0), 0,
+                        0) &&
             *(i32 *)(obj + 0x1144) != 0 && *(i32 *)(obj + 0x134c) != 0 &&
             (*(u8 *)(*(char **)(obj + 0x1144) + 0x14) & 2)) {
           V3_5d0400 v0;
@@ -807,11 +799,13 @@ void FUN_005d0400(char *obj) {
           pts[0] = pts[1] = *(V3_5d0400 *)(*(char **)(obj + 0x134c) + 0x30);
           NuVecAdd(&pts[0], &pts[0], &v0);
           NuVecSub(&pts[1], &pts[1], &v0);
-          FUN_005d7a10(pts, 0.25f, 0xffff8080, obj + 0x1344, 0, obj);
+          FUN_005d7a10((nuvec_s *)pts, 0.25f, 0xffff8080,
+                       (Unk5d7ee0Node **)(obj + 0x1344), 0, obj);
           pts[0] = pts[1] = *(V3_5d0400 *)(*(char **)(obj + 0x134c) + 0x70);
           NuVecAdd(&pts[0], &pts[0], &v0);
           NuVecSub(&pts[1], &pts[1], &v0);
-          FUN_005d7a10(pts, 0.25f, 0xffff8080, obj + 0x1348, 0, obj);
+          FUN_005d7a10((nuvec_s *)pts, 0.25f, 0xffff8080,
+                       (Unk5d7ee0Node **)(obj + 0x1348), 0, obj);
         }
         return;
       }
@@ -849,7 +843,8 @@ void FUN_005d0400(char *obj) {
       return;
     }
     if (grab == 0 || !(*(f32 *)(obj + 0x11c0) <= 0.0f)) {
-      if (g_unk009618d0 == -1 || !AnimPlaying(obj + 8, g_unk009618d0, 1, 0)) {
+      if (g_unk009618d0 == -1 ||
+          !AnimPlaying((ANIMPACKET_s *)(obj + 8), g_unk009618d0, 1, 0)) {
         return;
       }
     }
@@ -883,7 +878,6 @@ extern f32 g_unk00960bcc;
 extern i16 g_unk00961a40;
 void FUN_005cf890(char *obj, f32 a, i32 b);
 
-extern f32 AnimSpeedZ(void *model, i32 animation);
 extern f32 g_unk00abe2f0;
 
 // FUNCTION: LEGOBATMAN 0x005d0910
@@ -891,7 +885,7 @@ i32 FUN_005d0910(char *obj) {
   i32 anim = *(i16 *)(obj + 0x9d0);
   f32 speed;
   if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + anim * 4) != 0) {
-    speed = AnimSpeedZ(*(void **)(obj + 0x50), anim);
+    speed = AnimSpeedZ((CHARACTERMODEL_s *)*(void **)(obj + 0x50), anim);
   } else if (*(u32 *)(*(char **)(obj + 0x54) + 4) & 0x2000) {
     speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xac);
   } else {
@@ -999,9 +993,6 @@ extern i16 g_unk009619b4;
 extern f32 g_unk008510f4;
 // GLOBAL: LEGOBATMAN 0x00851120
 extern f32 g_unk00851120;
-void SelectOpponent(void *obj, f32 range, f32 extra_radius, i32 mode,
-                    i32 gizmo_first, void *ctx, u32 flags);
-void SetWeaponOut(void *object);
 
 // FUNCTION: LEGOBATMAN 0x005d0bf0
 void FUN_005d0bf0(char *obj, f32 x, f32 y) {
@@ -1044,18 +1035,20 @@ void FUN_005d0bf0(char *obj, f32 x, f32 y) {
     GameAudio_PlaySfx(0x6f, (nuvec_s *)(obj + 0x80),
                       GameAudio_GetPlrSfxBits(obj), 0);
   } else {
-    PlayJumpSfx(obj, 3);
+    PlayJumpSfx((GameObject_s *)obj, 3);
   }
   NewBuzzFrames(**(void ***)(obj + 0x112c), 1, 0);
   i32 anim = *(i16 *)(obj + 0x9d0);
   if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + anim * 4) != 0) {
-    *(f32 *)(obj + 0x988) = AnimSpeedZ(*(void **)(obj + 0x50), anim);
+    *(f32 *)(obj + 0x988) =
+        AnimSpeedZ((CHARACTERMODEL_s *)*(void **)(obj + 0x50), anim);
   } else {
     *(f32 *)(obj + 0x988) = g_unk008510f4;
   }
-  SelectOpponent(obj, g_unk00851120, 1.0f, 2, 0, obj + 0x9a8, mode);
+  SelectOpponent((GameObject_s *)obj, g_unk00851120, 1.0f, 2, 0,
+                 (CONTEXTOPPONENT_s *)(obj + 0x9a8), mode);
   if (*(u8 *)(*(char **)(obj + 0x54) + 4) & 8) {
-    SetWeaponOut(obj);
+    SetWeaponOut((GameObject_s *)obj);
   }
 }
 
@@ -1064,7 +1057,6 @@ struct EXPLOSION;
 struct AISYS;
 typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
@@ -1097,24 +1089,13 @@ i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
                      i32 count, u16 z_rotation, u16 y_rotation);
-f32 AnimListFrame(void *model, i32 animation, i32 frame);
-i32 Unk_AnimState(Unk5e7900Obj *c, f32 *out);
-u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 void StartQuickShoot(GameObject_s *o, i32 action);
 void UpdateLastSafePosition(GameObject_s *object);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void FUN_005a0300(i32 sfx_id, char *obj, nuvec_s *position, i32 unused);
 u8 Unk5a6520_TestBits(Unk5a6520Obj *obj, u8 mask);
-void FUN_005a6750(char *t, char *o);
 void Hint_SetComplete(i32 id);
-void FUN_005f9090(Unk5f9090View *o, i32 flag);
-i32 Unk_00607140(Unk00607140Obj *obj, i32 flag);
-void FastWeaponOut(GameObject_s *object, i32 force_sound);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void FUN_0063a5a0(Unk0063a5a0View *o, u8 v);
-void FUN_0063a620(char *obj);
-void FUN_00659fb0(Unk659fb0Obj *obj);
-void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag);
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00960488
@@ -1245,11 +1226,11 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
     }
     if (object->character_context == g_unk00960514) {
       if ((object->context_variant_flags & 0x40) == 0) {
-        frame = AnimListFrame(object->character_model,
+        frame = AnimListFrame((CHARACTERMODEL_s *)object->character_model,
                               object->context_animation, 0);
         if (frame > 0.0f) {
-          f32 *time =
-              AnimPlaying(object->anim_packet, object->context_animation, 1, 0);
+          f32 *time = AnimPlaying((ANIMPACKET_s *)object->anim_packet,
+                                  object->context_animation, 1, 0);
           if (time != 0 && *time >= frame) {
             if ((object->character_data->model_flags & 8) != 0) {
               FUN_0063a5a0((Unk0063a5a0View *)object, 1);
@@ -1447,7 +1428,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           if ((object->character_data->config->flags_13c & 0x800000) != 0) {
             GameCam_Judder(GameCam, 0.5f, 0, &object->collision_position);
           }
-          NewRumble(object->pad->bound_pad, 0.3f, 0);
+          NewRumble((nupad_s *)object->pad->bound_pad, 0.3f, 0);
           object->character_context = (i8)g_unk00960514;
           object->context_animation = g_unk009619b8;
           object->context_timer = AnimDuration(
@@ -1455,7 +1436,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           object->context_variant_flags &= ~0x40;
           object->jump_reentry_timer = 0.0f;
           if (!restart_jump) {
-            ResetAnimPacket(object->anim_packet, -1);
+            ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
           }
           if ((object->character_data->config->flags_148 & 0x200) != 0 &&
               (object->flags_1418 & 0x400000) == 0) {
@@ -1467,14 +1448,15 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
             land_sfx = 1;
           }
           if ((object->character_data->model_flags & 8) == 0 &&
-              AnimListFrame(object->character_model, object->context_animation,
-                            0) == 0.0f) {
+              AnimListFrame((CHARACTERMODEL_s *)object->character_model,
+                            object->context_animation, 0) == 0.0f) {
             Unk005cf690((char *)object);
           }
           no_judder = 1;
         } else {
           if ((object->character_data->model_flags & 8) == 0) {
-            FUN_0063a750((char *)object, object->targets_9a8[0], g_unk00965608,
+            FUN_0063a750((Unk63a750Obj *)object,
+                         (Unk63a750Obj *)object->targets_9a8[0], g_unk00965608,
                          g_unk00965608);
           }
           object->character_context = -1;
@@ -1487,7 +1469,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
                  g_unk009619c0 != -1 &&
                  object->character_model->list[g_unk009619c0] != 0) {
         GameCam_Judder(GameCam, 0.5f, 0, &object->collision_position);
-        NewRumble(object->pad->bound_pad, 0.75f, 0);
+        NewRumble((nupad_s *)object->pad->bound_pad, 0.75f, 0);
         object->slam_effect = (u8)hit_effect;
         if (g_unk00abe2e8 != 0) {
           object->slam_effect = (u8)g_unk00abe2e8(object, hit_effect);
@@ -1501,8 +1483,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
         }
         object->jump_reentry_timer = 0.0f;
         if (!restart_jump) {
-          ResetAnimPacket(object->anim_packet, -1);
-          ResetMiniAnimPacket(object->mini_anim_packet, -1);
+          ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
+          ResetMiniAnimPacket((MINIANIMPACKET_s *)object->mini_anim_packet, -1);
         }
         land_sfx = 2;
         no_judder = 1;
@@ -1514,7 +1496,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           object->facing_angle += 0x8000;
           object->movement_facing_angle += 0x8000;
           if (!restart_jump) {
-            ResetAnimPacket(object->anim_packet, -1);
+            ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
           }
         }
         object->jump_reentry_timer = 0.0f;
@@ -1542,14 +1524,14 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           object->context_timer = AnimDuration(
               object->id, object->context_animation, 0.0f, 0.0f, 1);
           if (!restart_jump) {
-            ResetAnimPacket(object->anim_packet, -1);
+            ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
           }
         } else {
           object->character_context = -1;
         }
       } else if (object->action_movement_state == 8 && g_unk00960520 != -1 &&
                  object->character_model->list[g_unk009619cc] != 0) {
-        NewRumble(object->pad->bound_pad, 0.4f, 0);
+        NewRumble((nupad_s *)object->pad->bound_pad, 0.4f, 0);
         object->character_context = (i8)g_unk00960520;
         object->context_phase = 0;
         object->context_animation = g_unk009619cc;
@@ -1558,7 +1540,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
         object->context_variant_flags &= ~0x40;
         object->jump_reentry_timer = 0.0f;
         if (!restart_jump) {
-          ResetAnimPacket(object->anim_packet, -1);
+          ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
         }
         land_sfx = 4;
         object->landing_followup = 0;
@@ -1600,7 +1582,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
             object->context_timer = AnimDuration(
                 object->id, object->context_animation, 0.0f, 0.0f, 1);
             if (!restart_jump) {
-              ResetAnimPacket(object->anim_packet, -1);
+              ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
             }
           }
         } else {
@@ -1634,7 +1616,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
             object->jump_reentry_timer = 0.2f;
           }
           if (!restart_jump) {
-            ResetAnimPacket(object->anim_packet, -1);
+            ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
           }
         }
       } else {
@@ -1648,7 +1630,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
       if (!no_judder &&
           (object->character_data->config->flags_13c & 0x800000) != 0) {
         GameCam_Judder(0, 0.25f, 0, 0);
-        NewRumble(object->pad->bound_pad, 0.3f, 0);
+        NewRumble((nupad_s *)object->pad->bound_pad, 0.3f, 0);
       }
       if (restart_jump) {
         UpdateLastSafePosition(object);
@@ -1699,7 +1681,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
         FUN_005a0300(0, (char *)object, 0, 0);
         if (object->action_movement_state == 1 ||
             object->action_movement_state == 2) {
-          ResetAnimPacket(object->anim_packet, -1);
+          ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
           if (object->action_movement_state == 2 &&
               (object->context_variant_flags & 0x2000) == 0) {
             object->movement_angle += 0x8000;
@@ -1826,7 +1808,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
         FUN_005a6750((char *)object->big_jump_destination, 0);
       }
     }
-    FUN_00659fb0((Unk659fb0Obj *)object);
+    ReleasePush((Unk659fb0Obj *)object);
     if ((object->context_251 == 5 || object->context_251 == 4) &&
         object->vehicle != 0 && (object->vehicle->flags_14 & 0x40) != 0 &&
         object->character_context == g_unk00960498) {
@@ -1880,7 +1862,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           object->context_animation = object->jump_animation;
         }
         object->velocity.y = object->character_data->config->second_jump_speed;
-        ResetAnimPacket(object->anim_packet, object->context_animation);
+        ResetAnimPacket((ANIMPACKET_s *)object->anim_packet,
+                        object->context_animation);
         object->context_variant_flags &= ~0x4000;
         if ((animation_set & 0x100) != 0) {
           FUN_005cf890((char *)object, g_unk00960bc4, 1);
@@ -1895,7 +1878,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           object->context_animation = g_unk009618d0;
         }
         if (object->action_movement_state != 5) {
-          ResetAnimPacket(object->anim_packet, object->context_animation);
+          ResetAnimPacket((ANIMPACKET_s *)object->anim_packet,
+                          object->context_animation);
         }
         if ((object->flags_1418 & 0x20000) != 0) {
           object->velocity.y = 0.85f;
@@ -1915,7 +1899,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
       }
       object->action_movement_state = 1;
       object->context_animation = g_unk0096194c;
-      ResetAnimPacket(object->anim_packet, object->context_animation);
+      ResetAnimPacket((ANIMPACKET_s *)object->anim_packet,
+                      object->context_animation);
       object->velocity.y = object->character_data->config->second_jump_speed;
     }
     object->character_context = (i8)g_unk0096049c;
@@ -1996,7 +1981,7 @@ void FUN_005d2c50(char *obj) {
           *(u16 *)(obj + 0x58) += 0x8000;
           *(u16 *)(obj + 0x5a) += 0x8000;
           *(u16 *)(obj + 0x246) += 0x8000;
-          ResetAnimPacket(obj + 8, -1);
+          ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
         }
         if ((*(u32 *)(obj + 0x9e4) & 0x200) && *(u8 *)(obj + 0x24d) == 0) {
           height = GameShadow(0, (nuvec_s *)(obj + 0x958), g_unk009ca98c, -1);
@@ -2005,7 +1990,7 @@ void FUN_005d2c50(char *obj) {
             return;
           }
         }
-        ResetAnimPacket(obj + 8, -1);
+        ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
         *(u8 *)(obj + 0x9d9) = 2;
         *(i16 *)(obj + 0x9d0) = g_unk00960bd8(obj);
         *(f32 *)(obj + 0x998) = AnimDuration(
@@ -2015,11 +2000,11 @@ void FUN_005d2c50(char *obj) {
         *(f32 *)(obj + 0x98c) = 0.0f;
         if ((*(u32 *)(obj + 0x140c) & 0x80000000) ||
             (*(u32 *)(obj + 0x1410) & 0x20000)) {
-          GameCam_Judder(GameCam, -0.3f, 0, obj + 0x80);
+          GameCam_Judder(GameCam, -0.3f, 0, (nuvec_s *)(obj + 0x80));
           PlayLandSfx((GameObject_s *)obj, 3, 0);
           NewRumbleAllPlayers(0.6f, 0.0f, 0, 0);
         } else if (*(u8 *)(obj + 0x1fc) & 0x80) {
-          GameCam_Judder(GameCam, -0.2f, 0, obj + 0x80);
+          GameCam_Judder(GameCam, -0.2f, 0, (nuvec_s *)(obj + 0x80));
           PlayLandSfx((GameObject_s *)obj, 3, 0);
         } else {
           PlayLandSfx((GameObject_s *)obj, 0, 0);

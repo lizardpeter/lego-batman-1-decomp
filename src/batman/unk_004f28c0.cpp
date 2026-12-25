@@ -1,11 +1,24 @@
 // batman/unk_004f28c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004f28c0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include <math.h>
 #include <string.h>
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizflock_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004f28c0
 static f32 NuFabs(f32 f);
@@ -29,8 +42,6 @@ void Unk_InlineUser_004f28c0(f32 *v, f32 a, i32 i) {
 struct CHEAT_s;
 extern i32 g_unk009cceb4;
 extern CHEAT_s g_unk00937280;
-i32 Cheat_IsOn(CHEAT_s *cheat);
-u16 GamePad_InputAngle(char *object, void *pad);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
@@ -48,12 +59,9 @@ extern f32 g_unk00851120;
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 extern nuvec_s g_unk0095fd38;
-char *FUN_0066b920(char *world, i32 value);
 i32 Unk006661b0(char *world, nuhspecial_s *special, char *name);
 
 extern "C" f32 NuFsqrt(f32 f);
-f32 NuFmin(f32 a, f32 b);
-f32 NuFmax(f32 a, f32 b);
 
 // Arc sine in radians (same polynomial as NuASin in nuinline_unk.h, without the
 // final angle scale).
@@ -94,7 +102,7 @@ f32 FUN_004f29c0(f32 value) {
 // FUNCTION: LEGOBATMAN 0x004f2bc0
 void FUN_004f2bc0(char *world) {
   for (i32 i = 0; i < 2; i++) {
-    char *o = FUN_0066b920(world, 10);
+    char *o = FUN_0066b920((GizFlockAllocOwner *)world, 10);
     g_unk009cce68[i].obj = o;
     if (o == 0)
       continue;
@@ -166,8 +174,6 @@ struct Unk004f3110Obj {
 #define OBJ(n) (((Unk004f3110Obj *)g_unk00ab364c)[n])
 // GLOBAL: LEGOBATMAN 0x00851ae8
 extern const f64 g_unk00851ae8;
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 
 // FUNCTION: LEGOBATMAN 0x004f2b60
 __declspec(noinline) static f32 FUN_004f2b60(f32 value) {
@@ -344,9 +350,6 @@ struct GameObject_s;
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00944024
 extern const f32 g_unk00944024;
-void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
-i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
-              u32 flags, i32 probe, i32 context);
 
 #define S g_unk009cce50[index]
 #define SOBJ ((Unk004f3070Obj *)S.obj)
@@ -448,16 +451,11 @@ void Unk_Caller_004f3370(u32 i) { FUN_004f3370(i); }
 
 struct ANIMPACKET_s;
 struct GIZMOBLOWUP_s;
-f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 a, i32 b);
 i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 i32 qrand(void);
-i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
-                      i32 damage, GameObject_s *object, i32 flags);
 void NewBuzzFrames(void *pad, i32 frames, i32 arg);
 void Hint_SetComplete(i32 id);
-i32 ObjLandReady(char *obj);
 // GLOBAL: LEGOBATMAN 0x00937270
 extern CHEAT_s g_unk00937270;
 // GLOBAL: LEGOBATMAN 0x00937290
@@ -684,7 +682,8 @@ i32 FUN_004f4280(char *obj) {
   if (g_unk009cceb4 != 0 && Cheat_IsOn(&g_unk00937280) == 0) {
     char *pad = *(char **)(obj + 0x112c);
     if (*(f32 *)(pad + 0x28) > 0.0f)
-      *(u16 *)(obj + 0x5a) = GamePad_InputAngle(obj, pad);
+      *(u16 *)(obj + 0x5a) =
+          GamePad_InputAngle((GameObject_s *)obj, (GAMEPAD_s *)pad);
   }
   *(u16 *)(obj + 0x58) =
       TurnRot(*(u16 *)(obj + 0x58), *(u16 *)(obj + 0x5a), 0x8000, 0);
@@ -695,4 +694,4 @@ i32 FUN_004f4280(char *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004f4330
-void Unk_004f4330(void) {}
+void Unk_004f4330(char *) {}

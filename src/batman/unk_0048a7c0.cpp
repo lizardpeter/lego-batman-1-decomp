@@ -1,6 +1,8 @@
 // batman/unk_0048a7c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0048a7c0_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -8,6 +10,15 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
 #include <stddef.h>
+
+#include "../gameapi/bolts_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "unk_004ff120_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0048a7c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -125,11 +136,6 @@ extern const f32 g_unk00851108;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 g_unk00aca574;
 
-i32 ObjHitObj_Flags(GameObject_s *object);
-void NewRumble(nupad_s *pad, f32 strength, i32 frames);
-void Bolt_End(BOLT_s *bolt, i32 run_callback);
-void Bolt_PlayHitSfx(BOLT_s *bolt);
-
 typedef void *(*UnkGizmoBestBoltTargetFn)(GIZMOSET *set, f32 *distance,
                                           nuvec_s *target_position,
                                           nuvec_s *target_velocity,
@@ -232,8 +238,8 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
         if (bolt->owner != NULL) {
           NewRumble(**(nupad_s ***)(bolt->owner + 0x112c), g_unk00851108, 0);
         }
-        Bolt_End((BOLT_s *)bolt, 1);
-        Bolt_PlayHitSfx((BOLT_s *)bolt);
+        Bolt_End((bolt_s *)bolt, 1);
+        Bolt_PlayHitSfx((bolt_s *)bolt);
         return 1;
       }
     }
@@ -268,17 +274,9 @@ void Unk_0048ae60(char *obstacle, i32 on) {
   }
 }
 
-void Unk_00401b7c(void *world, void *obstacle);
-
 extern void (*g_unk00ab06d8)(void *world, void *obstacle);
 extern void (*g_unk00ab06e4)(void *world, void *obstacle);
 
-void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b);
-void *AddGameMessage(char *text, nuvec_s *position, float scale,
-                     nuvec_s *target_position, float target_scale,
-                     unsigned char red, unsigned char green, unsigned char blue,
-                     u32 flags, float duration);
-f32 FUN_0068fd60(f32 base, f32 exponent);
 void FUN_005d4480(struct FancyView_005d4480 *v, struct nuvec_s *pos, f32 scale);
 extern char *WORLD;
 extern f32 AreaPickupScale;
@@ -350,7 +348,7 @@ void Unk0048af80(void *unused, char *obj) {
       *(u8 *)(m + 0xf5) = 0x7f;
       *(u8 *)(m + 0xf6) = 0xff;
       *(u8 *)(m + 0xf7) =
-          (u8)(FUN_0068fd60(0.75f, 1.0f) *
+          (u8)(NuPowCached(0.75f, 1.0f) *
                ((g_unk00a96078 * (f64)0.2f + (f64)0.8f) * 128.0));
     }
   }
@@ -360,11 +358,10 @@ void Unk0048af80(void *unused, char *obj) {
 // FUNCTION: LEGOBATMAN 0x0048b190
 void InitObstacleCallbacks(void) {
   g_unk00ab06d8 = (void (*)(void *, void *))Unk_0048aea0;
-  g_unk00ab06e4 = Unk_00401b7c;
+  g_unk00ab06e4 = (void (*)(void *, void *))Unk0048af80;
 }
 
 struct WORLDINFO_s;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 extern "C" void EdFileSetMedia(i32 media);
 extern "C" i32 EdFileOpen(char *filepath, i32 mode);
 extern "C" void EdFileWrite(void *data, i32 len);

@@ -1,5 +1,7 @@
 // gameapi/characters_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "characters_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -9,6 +11,16 @@
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <string.h>
+
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "cutscene_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_0063feb0_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0061f0e0
@@ -202,8 +214,6 @@ void CharScenes_LevelLoad(CSWORLD *world) {
 }
 
 i32 NuSpecialExistsFn(NUHSPECIAL *sp);
-i32 NuSpecialDrawAt(NUHSPECIAL *sp, struct numtx_s *mtx);
-extern "C" void NuGScnRemove(NUGSCN *scene);
 
 struct CharSysView {
   char pad0[0x10];
@@ -212,7 +222,6 @@ struct CharSysView {
   char *chars;
 };
 extern CharSysView *apicharsys;
-i32 InModelList(u8 *list, i32 id, i32 *out_index);
 
 // FUNCTION: LEGOBATMAN 0x0061f430
 void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
@@ -222,7 +231,8 @@ void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
   for (i32 i = 0; i < apicharsys->count; i++) {
     i32 id = *(i16 *)(apicharsys->chars + i * 0x6c);
     if (CharScene_Area[id].scene == NULL && (GCDataList[id].flags144 & 0x400)) {
-      if (InModelList(list, id, &i) != 0 && list[i * 4 + 2] != 0) {
+      if (InModelList((APICHARACTERMODELLIST_s *)list, id, &i) != 0 &&
+          list[i * 4 + 2] != 0) {
         CharScene_Load(id, &CharScene_Area[id], buf, buf_end);
       }
     }
@@ -264,7 +274,7 @@ void CharScenes_LevelDump(CSWORLD *world) {
   if (world->character_scenes != NULL) {
     for (i32 i = 0; i < CHARCOUNT; i++) {
       if (world->character_scenes[i].scene != NULL)
-        NuGScnRemove(world->character_scenes[i].scene);
+        NuGScnRemove((Unk007325c0Obj *)world->character_scenes[i].scene);
       world->character_scenes[i].scene = NULL;
     }
   }
@@ -278,7 +288,7 @@ void CharScenes_AreaDump() {
     return;
   for (i32 i = 0; i < CHARCOUNT; ++i) {
     if (area[i].scene != NULL) {
-      NuGScnRemove(area[i].scene);
+      NuGScnRemove((Unk007325c0Obj *)area[i].scene);
       area = CharScene_Area;
     }
     area[i].scene = NULL;
@@ -376,7 +386,7 @@ void IconScenes_Dump() {
     return;
   for (i32 i = 0; i < CHARCOUNT; ++i) {
     if (IconScene[i] != NULL) {
-      NuGScnRemove(IconScene[i]);
+      NuGScnRemove((Unk007325c0Obj *)IconScene[i]);
       IconScene[i] = NULL;
       memset(GCDataList[i].icon_special, 0, sizeof(GCDataList[i].icon_special));
     }
@@ -395,10 +405,6 @@ struct IconObjTab {
   u32 pad0;
   char *name; // 0x04, 8 per entry
 };
-IconDrawWorld *WorldInfo_CurrentlyActive(void);
-i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
-                      f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
-                      nuhspecial_s *special, i32 rotate_order, f32 alpha);
 // GLOBAL: LEGOBATMAN 0x00aca8dc
 extern IconObjTab *IconObjTabList;
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -427,7 +433,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
   NUGSCN *scene;
   IconDrawWorld *world;
 
-  world = WorldInfo_CurrentlyActive();
+  world = (IconDrawWorld *)WorldInfo_CurrentlyActive();
   saved = g_unk00acb844;
   g_unk00acb844 = 0;
   g_unk00963cc8 = -1;
@@ -567,8 +573,6 @@ void SetMoveAndAnimateFunctions(u32 model_flag_mask, u32 model_flag_value,
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA *ADataList;
 
-i32 CutScenePlayer_Active(void);
-
 // Batman's form of saga legoapi/items/objects/gameobjects.cpp (two more
 // pass-through arguments, an area flag instead of HUB_ADATA); same as the
 // Mac's.
@@ -580,7 +584,7 @@ void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     i32 strip;
     APICHARACTERMODELLIST_s *model;
 
-    if (CutScenePlayer_Active() != 0 && area != -1 &&
+    if ((i32)CutScenePlayer_Active() != 0 && area != -1 &&
         !(ADataList[area].flags & 0x40))
       strip = 1;
     else
@@ -592,8 +596,6 @@ void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
   }
   APILoadCharacterModels(list, append, buf, *buf_end, area_models, a, b, 1);
 }
-
-i32 Collection_Got(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x0061fea0
 i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability,
@@ -776,8 +778,6 @@ void initHose() {
 extern f32 g_unk00851084;
 // GLOBAL: LEGOBATMAN 0x00963fb0
 extern f32 g_unk00963fb0;
-extern "C" void NuRndrCurve(f32 *points, i32 count, i32 a, f32 b, f32 c,
-                            HOSEMTL_s *material, u32 colour, f32 d);
 
 // FUNCTION: LEGOBATMAN 0x00620160
 void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, HOSEMTL_s *mtl, f32 width) {
@@ -808,7 +808,8 @@ void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, HOSEMTL_s *mtl, f32 width) {
           o[2] = p->z;
           o[3] = 1.0f;
         }
-        NuRndrCurve(out[0], n, 3, g_unk00851084, g_unk00963fb0, mtl, -1, 0.0f);
+        NuRndrCurve((CurveV4 *)out[0], n, 3, g_unk00851084, g_unk00963fb0, mtl,
+                    -1, 0.0f);
       }
     }
   }
@@ -875,7 +876,8 @@ i32 FUN_006204d0(u32 mask, u8 *list, i32 flag) {
   CHARACTERDATA *c = CDataList;
   GCDATA *g = GCDataList;
   for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
-    if (list != NULL && InModelList(list, i, NULL) != 0)
+    if (list != NULL &&
+        InModelList((APICHARACTERMODELLIST_s *)list, i, NULL) != 0)
       continue;
     if (flag != 0 && FUN_00620440(mask) != NULL)
       continue;

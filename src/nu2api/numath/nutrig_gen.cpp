@@ -1,6 +1,8 @@
 // nu2api/numath/nutrig_gen.cpp: functions ahead of the nutrig_gen.cpp
 // __FILE__ anchor (0x0068fed0).
 
+#include "nutrig_gen_api.h"
+
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "./nutrig_unk.h"
@@ -13,8 +15,6 @@ static f32 NuSinApprox(i32 angle);
 
 // LUT helpers (static in saga nutrig.cpp); their own bodies are not matched
 // yet.
-u16 fxyd(f32 dx, f32 dy);
-u16 fxyda(f32 dx, f32 dy);
 
 static f32 NuSinApprox3(i32 angle) {
   f32 x;
@@ -191,12 +191,12 @@ i32 NuAtan2D(f32 dx, f32 dy) {
     return dx < 0.0f ? 0xc000 : 0x4000;
   if (dx < 0.0f) {
     if (dy < 0.0f)
-      return fxyd(-dx, -dy) + 0x8000;
-    return -fxyd(-dx, dy);
+      return NuAngAtanQuadrant(-dx, -dy) + 0x8000;
+    return -NuAngAtanQuadrant(-dx, dy);
   }
   if (dy < 0.0f)
-    return 0x8000 - fxyd(dx, -dy);
-  return fxyd(dx, dy);
+    return 0x8000 - NuAngAtanQuadrant(dx, -dy);
+  return NuAngAtanQuadrant(dx, dy);
 }
 
 // FUNCTION: LEGOBATMAN 0x0068fae0
@@ -207,12 +207,12 @@ extern "C" i32 NuAtan2DA(f32 dx, f32 dy) {
     return dx < 0.0f ? 0xc000 : 0x4000;
   if (dx < 0.0f) {
     if (dy < 0.0f)
-      return fxyda(-dx, -dy) + 0x8000;
-    return -fxyda(-dx, dy);
+      return NuAngAtanQuadrantInterp(-dx, -dy) + 0x8000;
+    return -NuAngAtanQuadrantInterp(-dx, dy);
   }
   if (dy < 0.0f)
-    return 0x8000 - fxyda(dx, -dy);
-  return fxyda(dx, dy);
+    return 0x8000 - NuAngAtanQuadrantInterp(dx, -dy);
+  return NuAngAtanQuadrantInterp(dx, dy);
 }
 
 // Keeps the header-static copies above alive until their real callers are
@@ -281,7 +281,7 @@ NUANG NuAngAdd(NUANG a, NUANG b) {
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0068fce0
-NUANG NuAngSub(NUANG a, NUANG b) {
+extern "C" NUANG NuAngSub(NUANG a, NUANG b) {
   NUANG difference = (a - b) & 0xffff;
   if (difference >= 0x8000) {
     difference -= 0x10000;

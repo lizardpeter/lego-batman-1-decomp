@@ -1,6 +1,8 @@
 // gameapi/gizflock_unk.cpp: flock_extras config parser, between rtleditor.cpp
 // and listman_gen.cpp; Mac puts it in the GizFlock file. File name unproven.
 
+#include "gizflock_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -9,6 +11,23 @@
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
 #include "sfx_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_0065e670_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00665780
@@ -56,8 +75,6 @@ f32 NuSinApproxRad_006657d0(f32 angle) {
 #define POW3(x) ((x) * POW2(x))
 #define POW4(x) (POW2(x) * POW2(x))
 #define POW5(x) (POW2(x) * POW3(x))
-extern "C" f32 NuFmin(f32 a, f32 b);
-extern "C" f32 NuFmax(f32 a, f32 b);
 
 // FUNCTION: LEGOBATMAN 0x006658a0
 f32 NuASinRad_006658a0(f32 sin) {
@@ -167,8 +184,6 @@ f32 Unk_InlineUser_00665b70(f32 *a, f32 *b, f32 *d) {
 }
 
 typedef struct nufpar_s NUFPAR;
-
-f32 NuFParGetFloat(NUFPAR *parser);
 
 typedef struct GIZFLOCKEXTRA_s {
   u32 pad0;
@@ -369,7 +384,6 @@ struct Unk665f10 {
   char pad0[0x4818];
   Unk6665f10Inner *inner;
 };
-extern void NuGScnRemove(void *p);
 
 // FUNCTION: LEGOBATMAN 0x00665f10
 void FUN_00665f10(Unk665f10 *o) {
@@ -378,7 +392,7 @@ void FUN_00665f10(Unk665f10 *o) {
     if (in != 0) {
       for (i32 i = 0; i < in->count; i++) {
         if (in->ents[i].ptr != 0) {
-          NuGScnRemove(in->ents[i].ptr);
+          NuGScnRemove((Unk007325c0Obj *)in->ents[i].ptr);
           in->ents[i].ptr = 0;
         }
       }
@@ -519,19 +533,13 @@ typedef struct GIZFLOCKPROGRESS_s {
   u32 ac[1]; // 0x0c
 } GIZFLOCKPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 #include "../nu2api/nufile/nufpar.h"
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 // GLOBAL: LEGOBATMAN 0x00967db8
 extern void *g_unk00967db8[];
@@ -553,7 +561,7 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
   if (parser == 0)
     return;
   inside = 0;
-  NuFParPushCom(parser, g_unk00967db8);
+  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk00967db8);
   while (NuFParGetLine(parser)) {
     if (NuFParGetWord(parser) == 0)
       continue;
@@ -586,7 +594,7 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
       e->pad0 = 0;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (load_swarm != 0 && sys->extra_count < 5) {
     world->buf104.addr = (world->buf104.addr + 3) & ~3;
     sys->extras[sys->extra_count].scene = NuGScnRead(
@@ -624,7 +632,6 @@ struct List006662d0 {
   Ent006662d0 *b;
   u16 b_count;
 };
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
 // FUNCTION: LEGOBATMAN 0x00666220
 GIZFLOCK *GizFlock_FindByName(const char *name) {
@@ -648,7 +655,7 @@ GIZFLOCK *GizFlock_FindByName(const char *name) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006662d0
-Ent006662d0 *GizFlock_FindAntinodeByName(char *name) {
+Ent006662d0 *GizFlock_FindAntinodeByName(const char *name) {
   WORLDINFO_s *wi = WorldInfo_CurrentlyActive();
   List006662d0 *l;
   i32 i;
@@ -802,9 +809,6 @@ nuvec_s *GizFlock_GetPos(GIZMO *gizmo) {
   return NULL;
 }
 
-i32 edSpline_GetNumSplines(char *p);
-i32 edSpline_GetSplineType(char *p, i32 i);
-i16 *edSpline_GetSplinePtr(char *p, i32 i);
 extern i32 g_unk00ad1fd0;
 
 // FUNCTION: LEGOBATMAN 0x00666610
@@ -816,7 +820,7 @@ void GizFlock_CalcSplineLengths(char *p) {
       f32 *acc = *(f32 **)(s + 0x30);
       for (u32 i = 0; i < n; i++) {
         if (edSpline_GetSplineType(p, i) == g_unk00ad1fd0) {
-          i16 *e = edSpline_GetSplinePtr(p, i);
+          i16 *e = (i16 *)edSpline_GetSplinePtr(p, i);
           *acc++ = 0.0f;
           if (e[0] > 1) {
             for (u32 j = 0; j < (u32)(e[0] - 1);) {
@@ -848,7 +852,7 @@ void GizFlockSpline_SetLengthPtr(char *p, i32 *q) {
       i32 acc = *(i32 *)(s + 0x30);
       for (u32 i = 0; i < n; i++) {
         if (edSpline_GetSplineType(p, i) == g_unk00ad1fd0) {
-          i16 *e = edSpline_GetSplinePtr(p, i);
+          i16 *e = (i16 *)edSpline_GetSplinePtr(p, i);
           if ((i16 *)q[0] == e) {
             q[1] = acc;
             return;
@@ -981,7 +985,6 @@ struct GameObject_s;
 struct MINIANIMPACKET_s;
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 flags);
-void ResetMiniAnimPacket(MINIANIMPACKET_s *packet, i32 animation);
 
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
@@ -1246,14 +1249,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" u8 EdFileReadUnsignedChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-i32 edSpline_GetNumSplines(WORLDINFO_s *world);
-i32 edSpline_GetSplineType(WORLDINFO_s *world, i32 index);
-i16 *edSpline_GetSplinePtr(WORLDINFO_s *world, i32 index);
-void *edSpline_SplineFind(WORLDINFO_s *world, char *name);
-void GizFlock_CalcSplineLengths(WORLDINFO_s *world);
-void GizFlockSpline_SetLengthPtr(WORLDINFO_s *world, void **p);
 // GLOBAL: LEGOBATMAN 0x00ad1fd0
 extern i32 g_unk00ad1fd0;
 // GLOBAL: LEGOBATMAN 0x00ad68fc
@@ -1272,7 +1267,7 @@ struct Set00667340 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00667340
-void FUN_00667340(i32 enable, Set00667340 *set, u32 *bits) {
+void GizFlock_StoreProgress(i32 enable, Set00667340 *set, u32 *bits) {
   Rec00667340 *rec;
   i32 i;
   if (bits == NULL) {
@@ -1778,8 +1773,6 @@ static i32 g_unk00ad2588;
 extern i32 g_unk00ab3648;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern char *g_unk00ab364c;
-void FUN_006696e0(void *a, void *flock);
-void FUN_00667c60(void *a, void *flock);
 #define GFO(p, T, o) (*(T *)((char *)(p) + (o)))
 
 // FUNCTION: LEGOBATMAN 0x0066b400
@@ -1873,7 +1866,7 @@ static void GizFlock_UpdateBoids(GIZFLOCK *flocks, u16 count,
 }
 
 // FUNCTION: LEGOBATMAN 0x0066b740
-void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys) {
+void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
   u8 *p = (u8 *)sys;
   if (*(u16 *)(p + 4) != 0) {
     GizFlock_UpdateBoids(*(GIZFLOCK **)p, *(u16 *)(p + 4), sys);
@@ -1923,13 +1916,6 @@ extern i16 g_unk00961a54;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern "C" f32 FRAMETIME;
 extern "C" f32 NuAnimEndFrame(void *animation_data);
-void ResetMiniAnimPacket(MINIANIMPACKET_s *packet, i32 animation);
-void UpdateMiniAnimPacket(CHARACTER_MODEL_LAYERS *model,
-                          MINIANIMPACKET_s *mini_packet, f32 frame_step,
-                          f32 movement_speed, f32 blend_step);
-void AnimPacket_MiniToFull(MINIANIMPACKET_s *mini_packet, ANIMPACKET_s *packet);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-i32 SetRndrBlock(Blk8 *src, i32 value);
 void FUN_00401c58(void *a, void *b, void *c, i32 d, i32 e, i32 f, i32 g, i32 h,
                   void *i);
 
@@ -1990,9 +1976,6 @@ struct FlockDrawView {
   u8 pad1d1[3];
   u32 pad1d4;
 };
-
-void FUN_00667c60(void *world, GIZFLOCK *f);
-void FUN_006696e0(void *world, GIZFLOCK *f);
 
 struct FlockCreature_00667c60 {
   nuvec_s pos; // 0x00
@@ -3255,7 +3238,7 @@ extern u8 g_unk00ad2591;
 extern u16 g_unk00ad2594;
 
 // FUNCTION: LEGOBATMAN 0x0066b970
-sGizFlockSys *FUN_0066b970(WORLDINFO_s *world) {
+sGizFlockSys *GizFlock_ReserveBufferSpace(WORLDINFO_s *world) {
   sGizFlockSys *sys;
   sys =
       (sGizFlockSys *)GameBufferAlloc(&world->buf104, &world->bufEnd108, 0x64);
@@ -3359,15 +3342,15 @@ i32 GizFlock_Load(void *world_ptr, void *sys_ptr) {
   GIZFLOCKPOINT *point;
 
   if (sys->count == 0) {
-    count = edSpline_GetNumSplines(world);
+    count = edSpline_GetNumSplines((char *)world);
     total = 0;
     for (i = 0; i < count; i++) {
-      if (edSpline_GetSplineType(world, i) == g_unk00ad1fd0)
-        total += *edSpline_GetSplinePtr(world, i);
+      if (edSpline_GetSplineType((char *)world, i) == g_unk00ad1fd0)
+        total += *(i16 *)edSpline_GetSplinePtr((char *)world, i);
     }
     if (total > 0) {
       sys->p30 = GameBufferAlloc(&world->buf104, &world->bufEnd108, total * 4);
-      GizFlock_CalcSplineLengths(world);
+      GizFlock_CalcSplineLengths((char *)world);
     }
     version = EdFileReadInt();
     sys->count = EdFileReadShort();
@@ -3435,9 +3418,9 @@ i32 GizFlock_Load(void *world_ptr, void *sys_ptr) {
       if (n != 0) {
         EdFileRead(name, n);
         name[n] = 0;
-        flock->pac = edSpline_SplineFind(world, name);
+        flock->pac = edSpline_SplineFind((Unk0065ecb0Owner *)world, name);
         if (flock->pac != NULL)
-          GizFlockSpline_SetLengthPtr(world, &flock->pac);
+          GizFlockSpline_SetLengthPtr((char *)world, (i32 *)&flock->pac);
       }
       flock->fb4 = EdFileReadFloat();
       flock->fb8 = EdFileReadFloat();
@@ -3477,11 +3460,8 @@ i32 GizFlock_Load(void *world_ptr, void *sys_ptr) {
   return 0;
 }
 
-void GizFlock_EarlyUpdate(void *world, void *sys, f32 dt);
 void GizFlock_Activate(GIZMO *gizmo, i32 active);
-void GizFlock_StoreProgress(void *world, void *unused, void *progress);
 void GizFlock_Reset(void *world, void *unused, void *progress);
-void *GizFlock_ReserveBufferSpace(void *world);
 
 // GLOBAL: LEGOBATMAN 0x00967db4
 i32 flock_gizmotype_id = -1;
@@ -3510,7 +3490,8 @@ ADDGIZMOTYPE *GizFlock_RegisterGizmo(i32 type_id) {
   addtype.prefix = "";
   addtype.fns.get_max_gizmos_fn = GizFlock_GetMaxGizmos;
   addtype.fns.add_gizmos_fn = GizFlock_AddGizmos;
-  addtype.fns.early_update_fn = GizFlock_EarlyUpdate;
+  addtype.fns.early_update_fn =
+      (void (*)(void *, void *, f32))GizFlock_UpdateAllBoids;
   addtype.fns.draw_fn = GizFlock_Draw;
   addtype.fns.get_gizmo_name_fn = GizFlock_GetGizmoName;
   addtype.fns.get_output_fn = GizFlock_GetOutput;
@@ -3520,9 +3501,11 @@ ADDGIZMOTYPE *GizFlock_RegisterGizmo(i32 type_id) {
   addtype.fns.get_pos_fn = GizFlock_GetPos;
   addtype.fns.allocate_progress_data_fn = GizFlock_AllocateProgressData;
   addtype.fns.clear_progress_fn = GizFlock_ClearProgress;
-  addtype.fns.store_progress_fn = GizFlock_StoreProgress;
+  addtype.fns.store_progress_fn =
+      (void (*)(void *, void *, void *))GizFlock_StoreProgress;
   addtype.fns.reset_fn = GizFlock_Reset;
-  addtype.fns.reserve_buffer_space_fn = GizFlock_ReserveBufferSpace;
+  addtype.fns.reserve_buffer_space_fn =
+      (void *(*)(void *))GizFlock_ReserveBufferSpace;
   addtype.fns.load_fn = GizFlock_Load;
   return &addtype;
 }

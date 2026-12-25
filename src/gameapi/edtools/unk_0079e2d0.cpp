@@ -15,6 +15,13 @@
 
 #include "../../nu2api/nu3d/nuhspecial.h"
 
+#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nu3d/unk_00528e10_api.h"
+#include "../../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
+#include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../../nu2api/nuportal_unk_api.h"
+
 // saga: SpecialObject; only the special is evidenced.
 struct EDSPECIALOBJECT_s {
   u8 pad00[0x18];
@@ -24,7 +31,6 @@ struct EDSPECIALOBJECT_s {
 void NuSpecialClear(nuhspecial_s *special) throw();
 void NuSpecialSetAppData(nuhspecial_s *sp, void *data);
 i32 NuSpecialGetCollision(nuhspecial_s *sp);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 void NuSpecialSetCollision(nuhspecial_s *sp, i32 on);
 void NuSpecialSetVisibility(nuhspecial_s *sp, i32 on);
 
@@ -503,8 +509,6 @@ inline void SceneInstance::operator delete(void *memory) {
 
 struct PortalRefOut;
 struct RiaScene;
-i32 NuGScnNumSpecials(RiaScene *scene);
-void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx);
 
 struct SceneSlotEntry {
   RiaScene *scene; // 0x00
@@ -1036,10 +1040,6 @@ public:
   i32 file;                 // 0x19c
 };
 
-i32 NuFilePos(i32 file);
-i32 NuFileOpen(char *path, i32 mode);
-void NuFileClose(i32 file);
-i32 NuFileWrite(i32 file, void *data, i32 size);
 i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
 i32 NuFileExtractPath(char *dest, char *path);
 i32 NuFileExtractFile(char *dest, char *path);
@@ -1227,7 +1227,6 @@ extern SplineHelper theSplineHelper;
 extern KnotHelper theKnotHelper;
 
 void Unk796af0(void);
-void NuPrimFlushCount2(void);
 // GLOBAL: LEGOBATMAN 0x02a125c0
 // The draw state is private to this TU here: SubRender only schedules like the
 // original when the compiler knows nothing else aliases it.
@@ -2123,7 +2122,7 @@ char const *EdFileInputStream::BeginBlock(char const *name) {
 void EdFileInputStream::EndBlock() {
   Block block = blocks.Pop();
   i32 end = block.position + block.size;
-  if (NuFilePos(file) != end) {
+  if ((i32)NuFilePos(file) != end) {
     NuFileSeek(file, end, 0);
   }
   name_length = block.name_offset;
@@ -4182,8 +4181,6 @@ extern i32 g_unk02a141a8;
 // GLOBAL: LEGOBATMAN 0x02a141b0
 extern Unk007a4660Entry g_unk02a141b0[];
 
-void NudxFw_D3DBeginCriticalSection(void);
-void NudxFw_D3DEndCriticalSection(void);
 extern "C" void
 PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
                                 IDirect3DVertexDeclaration9 **decl);

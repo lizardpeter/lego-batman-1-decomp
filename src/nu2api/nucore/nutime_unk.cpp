@@ -1,9 +1,13 @@
 // nu2api/nucore/nutime.cpp (saga), between the gcutscn.cpp and nupad_gen.cpp
 // anchors; identified by saga's bodies (no Mac symbols).
 
+#include "nutime_unk_api.h"
+
 #include "nuapi_unk.h"
 
-void NuTimeGetTicksPS(u32 *low, u32 *high);
+#include "bgproc_unk_api.h"
+#include "pc/nutime_pc_api.h"
+
 void NuTimeGetTicksPerSecondPS(u32 *low, u32 *high);
 
 // GLOBAL: LEGOBATMAN 0x00b038cc
@@ -31,10 +35,12 @@ void NuTimeForceFrameTime(f32 frame_time) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d5030
-void NuTimeGet(NUTIME *t) { NuTimeGetTicksPS(&t->low, (u32 *)&t->high); }
+extern "C" void NuTimeGet(NUTIME *t) {
+  NuTimeGetTicksPS(&t->low, (u32 *)&t->high);
+}
 
 // FUNCTION: LEGOBATMAN 0x006d5050
-void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b) {
+extern "C" void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b) {
   if (a->low >= b->low) {
     t->low = a->low - b->low;
     t->high = a->high - b->high;
@@ -45,7 +51,7 @@ void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d5090
-f32 NuTimeSeconds(NUTIME *t) {
+extern "C" f32 NuTimeSeconds(NUTIME *t) {
   u32 low;
   u32 high;
   f64 ticks;
@@ -100,8 +106,6 @@ f32 NuTimeMilliSeconds(NUTIME *t) {
 
 // FUNCTION: LEGOBATMAN 0x006d51e0
 f32 NuTimeScanlines(NUTIME *t) { return NuTimeSeconds(t) * 272.0f * 60.0f; }
-
-void bgSuspendMain(int lines);
 
 // Scanlines left in this frame at the current refresh (name unknown):
 // returns 1 when fewer than min_lines remain, else lets the background

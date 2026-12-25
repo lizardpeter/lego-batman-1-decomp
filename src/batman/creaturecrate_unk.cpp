@@ -1,5 +1,7 @@
 // batman/, file unknown: CreatureCrate_Stop and its TU's NuSinApprox copy.
 
+#include "creaturecrate_unk_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/sfx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -12,6 +14,30 @@
 #include "worldinfo_unk.h"
 #include <string.h>
 
+#include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/lighting_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/specialmove_unk_api.h"
+#include "../gameapi/techno_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_00584780_api.h"
+#include "../gameapi/unk_005c9ac0_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "move_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_0041d1c0_api.h"
+#include "unk_00431950_api.h"
+#include "unk_004fbc90_api.h"
+#include "unk_005be5b0_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0043a820
 static f32 NuFdiv(f32 a, f32 b);
@@ -21,10 +47,8 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 i16 FindGameDebris(void *page, char *name);
-void AddGameDebris(void *page, i32 id, nuvec_s *pos);
 i32 PARTLookupType(char *name);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
-void GameCam_Judder(GAMECAMERA_s *cam, f32 amount, i32 a, nuvec_s *pos);
 void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 
 // Body in nutrig_unk.h: a static that every user TU gets its own copy of.
@@ -40,7 +64,7 @@ void CreatureCrate_Stop(PART_s *part) {
   if (obj) {
     i16 debris = FindGameDebris(g_unk00960894->p138, "CRATE_POP");
     if (debris != -1)
-      AddGameDebris(g_unk00960894->p138, debris, &part->pos);
+      AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, debris, &part->pos);
     i32 type = PARTLookupType("CRATE_PART");
     if (type != -1)
       AddFiniteShotPART(type, &part->pos, 1);
@@ -126,8 +150,6 @@ extern f32 FRAMETIME;
 extern "C" void g_unk004025f4(void);
 extern "C" void g_unk0040162c(void);
 extern "C" void g_unk004018c0(void);
-CC_Part_s *AddPart(CC_AddPart_s *part);
-u32 ObjHitObj_Flags(void *obj);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x0043ab10
@@ -155,11 +177,11 @@ void CreateCrateDebrisPart(CC_Obj_s *obj, f32 y_offset, f32 arg3) {
   parameters.fn58 = (void *)g_unk004025f4;
   parameters.fn34 = (void *)g_unk0040162c;
   parameters.fn50 = (void *)g_unk004018c0;
-  part = AddPart(&parameters);
+  part = (CC_Part_s *)AddPart((AddPartParams *)&parameters);
   if (part == NULL) {
     return;
   }
-  part->f228 = ObjHitObj_Flags(obj);
+  part->f228 = ObjHitObj_Flags((GameObject_s *)obj);
   if (arg3 > 0.0f) {
     part->f21c = arg3;
   } else {
@@ -363,21 +385,14 @@ struct AISYS;
 typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
 struct AISCRIPTPROCESS_s;
-void FUN_006b9ae0(AISYS *system, APIOBJECT *object, AIPACKET *packet,
-                  AISCRIPTPROCESS_s *processor, f32 elapsed);
 void AISysGetCharacterPathPos(AISYS *system, APIOBJECT *object,
                               AIPACKET *packet, i32 checks, i32 ground);
 void ResetAICreature(GameObject_s *object, AISYS_s *system);
-void ResetPlayerMoves(char *object);
 void AiClear144(void *p);
-void FreeTorpedoPacket(TORPEDOPACKET **packet);
-void RemoveGameObject(GameObject_s *object, i32 unused);
 void SetToLastSafePos(GameObject_s *object);
-void GameObjectOrigin(GameObject_s *object);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 struct Vec3_004a3fc0;
 struct Obj_004a3fc0;
-void Obj_GetSlotPos_004a3fc0(Obj_004a3fc0 *o, Vec3_004a3fc0 *out);
 void PlaySfx(char *name, struct nuvec_s *position);
 void TakeOverGameObject(struct GameObject_s *rider,
                         struct GameObject_s *vehicle, i32 blend_camera,
@@ -408,9 +423,9 @@ static __forceinline void RemoveAIObject(MGO_Obj_s *object) {
 
 static __forceinline void ProcessAIScript(MGO_Sys_s *system,
                                           MGO_Obj_s *object) {
-  FUN_006b9ae0((AISYS *)system, (APIOBJECT *)object,
-               (AIPACKET *)object->process290,
-               (AISCRIPTPROCESS_s *)object->process290, FRAMETIME);
+  AIScriptProcess((AISYS *)system, (APIOBJECT *)object,
+                  (AIPACKET *)object->process290,
+                  (AISCRIPTPROCESS_s *)object->process290, FRAMETIME);
 }
 
 #define MGO_SYS ((MGO_Sys_s *)g_unk00960894->aiSys2bf8)
@@ -568,7 +583,8 @@ void FUN_0043acd0(void) {
             object->context = -1;
             if (object->b24c != -1) {
               object->f1534 = 2.5f;
-              AddGameDebris(g_unk00960894->p138, g_unk00966620, &object->v80);
+              AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138,
+                            g_unk00966620, &object->v80);
               if (object->b1fc & 0x80) {
                 i32 sfx =
                     (f32)qrand() * (f64)(1.0f / 65535.0f) < 0.5 ? 0x34 : 0x35;
@@ -585,7 +601,7 @@ void FUN_0043acd0(void) {
                 (vehicle->flags1fc & 0x1000) != 0 && vehicle->context != 0x2b &&
                 vehicle->dead == 0) {
               Obj_GetSlotPos_004a3fc0((Obj_004a3fc0 *)vehicle,
-                                      (Vec3_004a3fc0 *)&object->position);
+                                      (nuvec_s *)&object->position);
               TakeOverGameObject((GameObject_s *)object,
                                  (GameObject_s *)object->last_takeover, 0, 1);
             }
@@ -725,35 +741,20 @@ extern i32 VehicleArea;
 extern i32 g_unk0093a4c4[2];
 
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
-void Detonator_Explode(DETWORLD_s *world, DETONATOR_s *det, i32 clear_char);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void Unk_00535c90(void);
-GRAPPLE *DynamicGrapple_Detach(void *object);
-void Shards_HandleLostObj(WORLDINFO_s *world, GameObject_s *obj);
 void Move_CANNON(GameObject_s *object);
 void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
                       float speed);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-i32 Cheat_IsOn(CHEAT_s *cheat);
 void PlayDieSfx(GameObject_s *object);
 void PlayerRumblePulse(GameObject_s *object);
 i32 AddGameDebrisMomentum(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
                           nuvec_s *emitter_momentum,
                           nuvec_s *particle_momentum);
-void AddPartDebris(PARTDEBRISSYS *sys, i32 index, nuvec_s *position);
 void BlowUpSnakeBody(SnakeObject_s *object);
-void LightingWorldFreeBuf(LightingWorld_s *w);
 void LoseHitPoints(GameObject_s *obj, i32 count);
 void LoseHat(GameObject_s *object);
-void Player_ClearContext(GameObject_s *object, i32 mode);
-void Player_ResetContexts(GameObject_s *object);
-i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count,
-                                 i16 z_rotation, i16 y_rotation);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-i32 AIScriptSetBaseScriptStateByName(Unk006be0e0Proc *processor, char *name);
-void FUN_004c6fa0(Unk4c6fa0Obj *obj, i32 arg);
 i32 qrand(void);
 void DebFreeInstantly(i32 *handle);
 
@@ -851,7 +852,8 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
                                   debris[i], &object->v80, &momentum,
                                   &momentum);
           } else {
-            AddGameDebris(g_unk00960894->p138, debris[i], &object->v80);
+            AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, debris[i],
+                          &object->v80);
           }
         }
       }
@@ -915,7 +917,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
             (object->last_takeover->rider == NULL ||
              object->last_takeover->rider == object)) {
           Obj_GetSlotPos_004a3fc0((Obj_004a3fc0 *)object->last_takeover,
-                                  (Vec3_004a3fc0 *)&position);
+                                  (nuvec_s *)&position);
           object->saved_position = object->position = object->v8c = position;
         } else {
           SetToLastSafePos(obj);
@@ -1186,12 +1188,6 @@ struct PTH_Obj_s {
 };
 
 struct ANIMPACKET_s;
-void SetFlicker(GameObject_s *object, float duration);
-void Player_ClearContext(GameObject_s *object, i32 mode);
-void Player_ResetContexts(GameObject_s *object);
-void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
 
 // FUNCTION: LEGOBATMAN 0x0043c900
 void PlayerTakeHit(GameObject_s *obj, GameObject_s *att) {
@@ -1348,9 +1344,6 @@ struct SGO_Obj_s {
   i16 s162c;
 };
 struct CHARACTERMODEL_s;
-f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 animation);
-i32 SpecialMove_VictimIgnoreAttacks(char *obj);
-int ReturnZero_00433140(i32 character_id);
 
 // FUNCTION: LEGOBATMAN 0x0043cd40
 i32 StunGameObject(GameObject_s *obj, GameObject_s *att, float duration,

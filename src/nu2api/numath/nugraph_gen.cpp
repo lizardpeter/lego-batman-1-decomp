@@ -5,7 +5,9 @@
 #include "numath_types.h"
 #include <stddef.h>
 
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
+#include "../nucore/numem_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
+#include "nuvec_unk_api.h"
 
 struct nuvec_s;
 
@@ -32,12 +34,6 @@ extern "C" void nugraphFreeTempCurveData(void) {
 static i32 curve_points;
 
 void *NuAlloc(i32 size, const char *file, i32 line);
-
-extern "C" void nugraph_linear(i32 segment_count, NUVEC *control_points,
-                               NUVEC *output, i32 output_count);
-
-extern "C" void nugraph_catmullrom(i32 segment_count, NUVEC *control_points,
-                                   NUVEC *output, i32 output_count);
 
 extern "C" void nugraph_bspline(i32 segment_count, i32 degree,
                                 NUVEC *control_points, NUVEC *output,
@@ -79,10 +75,10 @@ i32 nugraphCalcCurve(nugraph_s *graph, i32 point_count) {
   }
   switch (graph->interpolation) {
   case 0:
-    nugraph_linear(graph->point_count - 1, control, curve, curve_points);
+    NuGraphLinearSample(graph->point_count - 1, control, curve, curve_points);
     break;
   case 1:
-    nugraph_catmullrom(graph->point_count - 1, control, curve, curve_points);
+    NuGraphCatmullSample(graph->point_count - 1, control, curve, curve_points);
     break;
   case 2:
     nugraph_bspline(graph->point_count - 1, 3, control, curve, curve_points);
@@ -259,10 +255,6 @@ extern "C" f32 nugraphGetYatXScaled(nugraph_s *graph, f32 x, i32 iterations) {
 // TCS layout, from saga-pc nu2api/nufile/nufile.h
 typedef i32 NUFILE;
 
-int NuFileWrite(int file, void *data, int size);
-int NuFileOpen(char *path, int mode);
-void NuFileClose(int file);
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0068ef00
@@ -337,7 +329,6 @@ extern "C" i32 nugraphFileSaveGraphOnlyToFile(nugraph_s *graph, NUFILE file) {
   return 0;
 }
 
-int NuFileRead(int file, void *buf, int size);
 struct legacy_nugraph_s {
   char pad0[0x38];
   i8 interpolation;

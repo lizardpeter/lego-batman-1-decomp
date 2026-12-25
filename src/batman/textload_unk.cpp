@@ -6,13 +6,12 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+
 i32 NuFParGetLineW(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParGetWordW(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 int NuStrLenW(const unsigned short *s);
 unsigned char *NuUTF8CharFromUnicode(unsigned char *dst, unsigned short c);
 
@@ -103,7 +102,7 @@ void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer,
         }
       }
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
   *buffer = out;
 }

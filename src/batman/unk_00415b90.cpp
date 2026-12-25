@@ -1,9 +1,19 @@
 // batman/unk_00415b90.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00415b90_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include <stddef.h>
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00415b90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -32,12 +42,12 @@ struct Unk415bc0Obj {
   char pad0[0x54];
   Unk415bc0Sub *sub;
 };
-Unk415bc0Mid *PlayerItems_CurrentItem(Unk415bc0Obj *p);
 
 // FUNCTION: LEGOBATMAN 0x00415bc0
 i32 PlayerItems_GetSlotValue(Unk415bc0Obj *obj, i32 fallback) {
   if (obj != 0) {
-    Unk415bc0Mid *mid = PlayerItems_CurrentItem(obj);
+    Unk415bc0Mid *mid =
+        (Unk415bc0Mid *)PlayerItems_CurrentItem((Unk5f1330Obj *)obj);
     if (mid != 0) {
       signed char v = mid->info->value;
       if (v != -1) {
@@ -69,24 +79,16 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x008510a4
 extern const f32 g_unk008510a4;
 
-i32 AddGameDebris(void *system, i32 type, nuvec_s *position);
-void AddPartDebris(void *sys, i32 index, nuvec_s *position);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
                       f32 speed);
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis,
-                    nuvec_s *source);
 void PlaySfx(char *name, nuvec_s *position);
 i32 qrand(void);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 
 struct NUVEC;
-void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count,
-                                 i16 z_rotation, i16 y_rotation);
 struct CHEAT_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk009370a0;
 extern f32 g_unk0085158c;
 f64 ceil(f64);
@@ -104,7 +106,7 @@ struct Unk415c20Debris {
 static void FUN_00415c20(char *part) {
   AddVariableShotDebrisEffect(
       ((Unk415c20Debris *)g_unk00960894->debris)->set->effect,
-      (NUVEC *)(part + 0x88), 2, 0, 0);
+      (nuvec_s *)(part + 0x88), 2, 0, 0);
 }
 
 // Keeps FUN_00415c20 alive and static until its address-taking user is in this
@@ -142,11 +144,11 @@ static i32 FUN_00415c60(char *object, i32 kind) {
 void *Unk_InlineUser_00415c60(void) { return (void *)FUN_00415c60; }
 
 // FUNCTION: LEGOBATMAN 0x00415d00
-EXPLOSION *FUN_00415d00(nuvec_s *position, i32 flags, f32 radius) {
-  AddGameDebris(g_unk00960894->debris, 0x26, position);
-  AddGameDebris(g_unk00960894->debris, 0x27, position);
-  AddGameDebris(g_unk00960894->debris, 0x28, position);
-  AddPartDebris(g_unk00960894->part_debris, 0, position);
+EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
+  AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->debris, 0x26, position);
+  AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->debris, 0x27, position);
+  AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->debris, 0x28, position);
+  AddPartDebris((partdebrissys_s *)g_unk00960894->part_debris, 0, position);
   NewRumbleAllPlayers(g_unk008510a4, 0.0f, 2, 0);
   GameAudio_PlaySfx(0x86, position, 0, 0);
   f32 strength = g_unk008510a4;
@@ -174,7 +176,7 @@ static void FUN_00415ef0(u8 *part) {
     flags = 0x1227;
   }
   u8 *explosion =
-      (u8 *)FUN_00415d00((nuvec_s *)(part + 0x88), flags, g_unk0085158c);
+      (u8 *)Detonate((nuvec_s *)(part + 0x88), flags, g_unk0085158c);
   if (explosion != NULL) {
     u8 *who = *(u8 **)(part + 4);
     if (who != NULL) {

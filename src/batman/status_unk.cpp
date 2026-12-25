@@ -7,6 +7,20 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../gameapi/characters_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gamestatus_lsw_unk_api.h"
+#include "../gameapi/gizturret_unk_api.h"
+#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/saveload_unk_api.h"
+#include "../gameapi/unk_0063feb0_api.h"
+#include "../gameapi/unk_0065e670_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "text_unk_api.h"
+#include "unk_0041d1c0_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00478110
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -14,11 +28,10 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 extern i32 dat_009c61d8[4];
 extern i32 dat_00ad1fd0[4];
 extern char dat_0093d674[];
-void edSpline_RegisterSplineTypes(char *);
 
 // FUNCTION: LEGOBATMAN 0x00478140
 void Status_LoadVec(void) {
-  edSpline_RegisterSplineTypes(dat_0093d674);
+  edSpline_RegisterSplineTypes((IndexEntryView *)dat_0093d674);
   dat_00ad1fd0[3] = dat_009c61d8[1];
   dat_00ad1fd0[0] = dat_009c61d8[2];
   dat_00ad1fd0[2] = dat_009c61d8[0];
@@ -84,21 +97,15 @@ struct STATUSMISSION_s {
   u16 time; // 0x10
 };
 
-void SetDrawGoldBrick(STATUSPACKET_s *packet, i32 draw);
-void NextStatusStage(STATUSPACKET_s *packet);
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 
-void NextStatusStage(i32 a);
 void FUN_00650410(i32 choice);
 
 // FUNCTION: LEGOBATMAN 0x0047e790
-void FUN_0047e790(i32 unused, i32 a) { NextStatusStage(a); }
+void FUN_0047e790(i32 unused, i32 a) { NextStatusStage((StatusPacket64 *)a); }
 
 struct IconDrawName;
 struct nuhspecial_s;
-void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
-                  nuhspecial_s *special);
 #define FUN_0073c990(e) ((i32)(e))
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
@@ -213,7 +220,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     break;
   case 3:
     if (stage->timer > stage->duration) {
-      NextStatusStage((i32)packet);
+      NextStatusStage((StatusPacket64 *)packet);
     }
     break;
   }
@@ -221,7 +228,6 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
 
 // GLOBAL: LEGOBATMAN 0x00ad1260
 extern i16 g_unk00ad1260[];
-i32 FUN_006409e0(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x0047f700
 void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
@@ -229,10 +235,10 @@ void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     stage->state = 1;
   }
   while (g_unk00ad1260[stage->state - 1] != -1) {
-    FUN_006409e0(g_unk00ad1260[stage->state - 1]);
+    AddToCollection(g_unk00ad1260[stage->state - 1]);
     stage->state++;
   }
-  NextStatusStage((i32)packet);
+  NextStatusStage((StatusPacket64 *)packet);
 }
 
 // FUNCTION: LEGOBATMAN 0x0047f770
@@ -248,7 +254,7 @@ void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
       if (g_unk00ad1260[0] == -1) {
         GameAudio_PlaySfx(0x45, 0, 0, 0);
         NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-        NextStatusStage(packet);
+        NextStatusStage((StatusPacket64 *)packet);
       } else {
         stage->timer = 0.0f;
         stage->duration = 3.0f;
@@ -263,13 +269,13 @@ void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
   case 101:
     stage->timer += dt;
     if (stage->timer >= stage->duration) {
-      NextStatusStage(packet);
+      NextStatusStage((StatusPacket64 *)packet);
     }
     break;
   default:
     stage->timer += dt;
     if (stage->timer >= stage->duration) {
-      FUN_006409e0(g_unk00ad1260[stage->state - 1]);
+      AddToCollection(g_unk00ad1260[stage->state - 1]);
       PlaySfx("LegoClicks", 0);
       stage->state++;
       stage->timer = 0.0f;
@@ -468,11 +474,9 @@ struct Unk4a6580Cdata {
   u8 pad4[0x48 - 0x4];
 };
 
-COLLECTION_s *VehicleArea_GetCollection(AREADATA *area);
 void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
                      APICHARACTERMODELLIST_s *models, f32 alpha,
                      i32 hide_selected);
-i32 InCollectList_Index(i32 id, CollectEntry_s *list, i32 count);
 void Collection_GetPos(COLLECTION_s *collection, i32 id, float *x, float *y);
 i32 Text_SelectFont(TextFontView *t);
 void TextResetState_0059ef00(TextResetView *view);
@@ -595,7 +599,7 @@ void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
   if (stage->type == 0x17 && packet->mission_state == 2) {
     *packet->score = packet->reward_score;
   }
-  NextStatusStage((i32)packet);
+  NextStatusStage((StatusPacket64 *)packet);
 }
 
 // FUNCTION: LEGOBATMAN 0x0047ffe0
@@ -608,7 +612,7 @@ void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     stage->duration = 4.5f;
     break;
   case 1: {
-    SetDrawGoldBrick(packet, 1);
+    SetDrawGoldBrick((char *)packet, 1);
     f32 previous = stage->timer;
     stage->timer += elapsed;
     if (stage->timer < 0.5f) {
@@ -629,7 +633,7 @@ void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
       if (packet->stage->type == 0x17 && packet->mission_state == 2) {
         *packet->score = packet->reward_score;
       }
-      NextStatusStage((i32)packet);
+      NextStatusStage((StatusPacket64 *)packet);
       return;
     }
     if (previous < 0.5f && stage->timer >= 0.5f) {
@@ -697,8 +701,6 @@ extern AREADATA *ADataList;
 void FUN_0064c5d0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour,
                   i32 mode);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
-void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions,
-                    f32 icon_phase, i32 red, i32 green, i32 blue);
 void Text_MakeTime(float time, i32 show_hours, i32 show_minutes,
                    i32 show_centiseconds, char *text);
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
@@ -879,7 +881,7 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
 
 // FUNCTION: LEGOBATMAN 0x00480db0
 void Unk_00480db0(void *stage, STATUSPACKET_s *packet) {
-  NextStatusStage(packet);
+  NextStatusStage((StatusPacket64 *)packet);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1270
@@ -899,7 +901,7 @@ void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     f32 now = stage->timer + elapsed;
     stage->timer = now;
     if (stage->duration <= now) {
-      NextStatusStage((i32)packet);
+      NextStatusStage((StatusPacket64 *)packet);
     } else if (packet->bc9 != 0 && previous < 0.5f && now >= 0.5f) {
       GameAudio_PlaySfx(0x3e, 0, 0, 0);
       NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
@@ -946,12 +948,12 @@ void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
     stage->duration = 4.0f;
     break;
   case 1:
-    SetDrawGoldBrick(packet, packet->bc6);
+    SetDrawGoldBrick((char *)packet, packet->bc6);
     prev = stage->timer;
     now = stage->timer + dt;
     stage->timer = now;
     if (stage->duration <= now) {
-      NextStatusStage(packet);
+      NextStatusStage((StatusPacket64 *)packet);
       return;
     }
     if (prev < 0.5f && now >= 0.5f) {
@@ -977,9 +979,6 @@ struct GIZAIMESSAGE_s {
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
-GIZAIMESSAGE_s *CheckGizAIMessage(GIZAIMESSAGESYS_s *sys, const char *name,
-                                  GIZAIMESSAGE_s *def);
-
 struct Unk0064cdd0Entry;
 void FUN_006506c0(Unk0064cdd0Entry *entry, u32 *src);
 extern char dat_0093d7b0[];
@@ -1003,9 +1002,6 @@ struct Unk4818e0State {
 };
 extern f32 flt_0085898c;
 i32 MenuAutosaveBusyCheck(void);
-i32 TriggerAutoSave(void);
-void FUN_004f9aa0(void);
-extern "C" void NewMenuBatte(i32 a, i32 b, i32 c);
 
 struct StatusPacket64;
 void FUN_0064fa60(StatusPacket64 *packet, f32 position, i32 alpha);
@@ -1077,7 +1073,6 @@ typedef struct ADDGAMEMSG_s {
   u8 b4f; // 0x4f
 } ADDGAMEMSG;
 
-void *AddGameMsg(ADDGAMEMSG *message);
 void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
@@ -1106,7 +1101,7 @@ void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
     f32 accumulated = stage->timer + elapsed;
     stage->timer = accumulated;
     if (stage->duration <= accumulated) {
-      NextStatusStage((i32)packet);
+      NextStatusStage((StatusPacket64 *)packet);
     } else if (previous < 2.0f && accumulated >= 2.0f) {
       ADDGAMEMSG message = AddGameMsg_Default;
       char text[256];
@@ -1186,7 +1181,7 @@ void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     stage->timer = (f64)elapsed + (f64)stage->timer;
   }
   if (stage->timer >= stage->duration) {
-    NextStatusStage((i32)packet);
+    NextStatusStage((StatusPacket64 *)packet);
     if (packet->bc6 < packet->bc5 - 1) {
       stage->duration = 0.1f;
     } else {
@@ -1210,7 +1205,7 @@ void FUN_004818e0(Unk4818e0State *s, Unk4818e0Player *p, f32 dt) {
     if (s->limit < x) {
       if (MenuAutosaveBusyCheck() == 0) {
         s->state = 2;
-        FUN_004f9aa0();
+        Text_Nop();
         if (TriggerAutoSave() == 0) {
           s->state = 3;
           NewMenuBatte(1000, -1, -1);
@@ -1235,7 +1230,7 @@ void FUN_004818e0(Unk4818e0State *s, Unk4818e0Player *p, f32 dt) {
           p->b2 == 0) {
         p->flags = f | 0x1000;
       }
-      NextStatusStage((i32)p);
+      NextStatusStage((StatusPacket64 *)p);
     }
     return;
   }

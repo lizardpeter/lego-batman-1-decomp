@@ -1,11 +1,22 @@
 // nu2api/nu3d/unk_00528e10.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00528e10_api.h"
+
 #include "../nu2api_types.h"
 #include "../nucore/nuapi_unk.h"
 #include "../nucore/nuthread.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+
+#include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/unk_004091a0_api.h"
+#include "../numath/nutrig_gen_api.h"
+#include "nuanim_gen_api.h"
+#include "nurndrstat_android_unk_api.h"
+#include "nuspecial_unk_api.h"
+#include "pc/nutex_pc_api.h"
+#include "unk_00734e80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00528e10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -19,17 +30,7 @@ void Unk_InlineUser_00528e10(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 typedef struct vufnt_s VUFNT;
 
-void NuQFntPrintV(VUFNT *font, const char *format, char *arguments);
-
-void NuQFntSetColour(VUFNT *font, u32 colour);
-
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
-
-f32 NuQFntGetHeightScale(void);
-
-f32 NuQFntGetLengthScale(void);
-
-f32 NuQFntPrintLenV(VUFNT *font, const char *format, char *arguments);
 
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 pc_aspect_mode;
@@ -40,7 +41,6 @@ extern f32 pc_aspect_3;
 
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
-void Unk_006ee3d0(void);
 
 struct Unk00528e60Console {
   void Initialize();
@@ -103,7 +103,7 @@ void FUN_00528e60(i32 a, i32 b) {
 void NuRndrShutdown_00528ea0(void) {
   Unk_006ecc70();
   NuRndrReleaseVertexBuffer();
-  Unk_006ee3d0();
+  NuRndrReleaseTextures();
 }
 
 struct Unk00528eb0Vt {
@@ -124,13 +124,10 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
 void FUN_006ea5f0(void);
 void PCFMVReleaseVideoResources();
 void FUN_006e5300(void);
-void FUN_00401c94(void);
 void FUN_006eab50();
 void Unk_00560a10(void);
-void NuRndrReleaseTextures(void);
 void NuTexUnk006e6d80();
 void NuGScnReleaseDynamicBuffers(void);
-void FUN_006e6320(void);
 
 // FUNCTION: LEGOBATMAN 0x00528eb0
 void FUN_00528eb0(void) {
@@ -152,14 +149,14 @@ void FUN_00528eb0(void) {
   PCFMVReleaseVideoResources();
   PC_EFFECT_SURFACE::ReleaseResources();
   FUN_006e5300();
-  FUN_00401c94();
+  ReturnZero_004091e0();
   NuRndrReleaseVertexBuffer();
   FUN_006eab50();
   Unk_00560a10();
   NuRndrReleaseTextures();
   NuTexUnk006e6d80();
   NuGScnReleaseDynamicBuffers();
-  FUN_006e6320();
+  Unk_006e6320();
 }
 
 class CD3DCore {
@@ -263,12 +260,12 @@ extern i32 g_unk009d0a14;
 i32 Unk_005290b0(void) { return g_unk009d0a14; }
 
 // FUNCTION: LEGOBATMAN 0x005290c0
-void NudxFw_D3DBeginCriticalSection(void) {
+extern "C" void NudxFw_D3DBeginCriticalSection(void) {
   NuThreadCriticalSectionBegin(g_unk009d58f4);
 }
 
 // FUNCTION: LEGOBATMAN 0x005290d0
-void NudxFw_D3DEndCriticalSection(void) {
+extern "C" void NudxFw_D3DEndCriticalSection(void) {
   NuThreadCriticalSectionEnd(g_unk009d58f4);
 }
 
@@ -293,7 +290,7 @@ void PcDrawDebugTextf(u32 colour, f32 x, f32 y, i32 align, const char *format,
   va_list args;
   f32 width;
   va_start(args, format);
-  width = NuQFntPrintLenV(system_qfont, format, args);
+  width = NuQFntPrintLenV((QFntUtf8Unk *)system_qfont, format, args);
   x += NuQFntGetLengthScale();
   y = y - NuQFntGetHeightScale() * 0.5;
   switch (align) {
@@ -310,7 +307,7 @@ void PcDrawDebugTextf(u32 colour, f32 x, f32 y, i32 align, const char *format,
     break;
   }
   NuQFntSetColour(system_qfont, colour);
-  NuQFntPrintV(system_qfont, format, args);
+  NuQFntPrintVU(system_qfont, format, args);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -321,7 +318,7 @@ void PCDebugPrintAligned(u32 colour, f32 x, f32 y, i32 align,
   va_list args;
   f32 width;
   va_start(args, format);
-  width = NuQFntPrintLenV(system_qfont, format, args);
+  width = NuQFntPrintLenV((QFntUtf8Unk *)system_qfont, format, args);
   switch (align) {
   case 0x10:
     NuQFntMove(system_qfont, x, y, 0.0f);
@@ -334,7 +331,7 @@ void PCDebugPrintAligned(u32 colour, f32 x, f32 y, i32 align,
     break;
   }
   NuQFntSetColour(system_qfont, 0x80000000);
-  NuQFntPrintV(system_qfont, format, args);
+  NuQFntPrintVU(system_qfont, format, args);
   x += NuQFntGetLengthScale();
   y = y - NuQFntGetHeightScale() * 0.5;
   switch (align) {
@@ -349,16 +346,9 @@ void PCDebugPrintAligned(u32 colour, f32 x, f32 y, i32 align,
     break;
   }
   NuQFntSetColour(system_qfont, colour);
-  NuQFntPrintV(system_qfont, format, args);
+  NuQFntPrintVU(system_qfont, format, args);
 }
 
-void NuQFntPushPrintMode(u32 mode);
-void NuQFntPopPrintMode(void);
-void NuQFntPushCoordinateSystem(i32 mode);
-void NuQFntPopCoordinateSystem(void);
-void NuQFntSet(VUFNT *font);
-void NuQFntSetPointSize(VUFNT *fontp, f32 width, f32 height);
-f32 NuQFntHeight(VUFNT *font);
 extern "C" void PcFrameStatsReset(void);
 
 // The per-frame draw counters PcFrameStatsReset clears.
@@ -419,8 +409,6 @@ extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
 
 void PCDeviceSetGammaRamp(const void *ramp);
 
-f32 FUN_0068fd60(f32 base, f32 exponent);
-
 struct UnkD3DMatrix {
   f32 m[16];
   UnkD3DMatrix(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i,
@@ -455,7 +443,6 @@ extern "C" void PCDeviceSetWorldIdentity(void) {
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 extern u32 g_unk009d0978;
 
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 extern "C" void PCDeviceSetTextureStageState(u32 stage, u32 type, u32 value);
 
@@ -506,7 +493,7 @@ extern "C" void PcSetGammaPower(f32 gamma) {
   i32 i;
   for (i = 0; i != 256; ++i) {
     f32 level = i / 255.0;
-    i32 value = FUN_0068fd60(level, gamma) * 65535.0;
+    i32 value = NuPowCached(level, gamma) * 65535.0;
     if (value >= 0xffff) {
       value = 0xffff;
     }
@@ -574,10 +561,6 @@ void SetGamma_005299b0(f32 gamma) {
   PCDeviceSetGammaRamp(&ramp);
   NuThreadCriticalSectionEnd(g_unk009d58f4);
 }
-
-extern "C" void PCDeviceCreateTexture(u32 width, u32 height, u32 levels,
-                                      u32 usage, i32 format, i32 pool,
-                                      void **texture);
 
 // D3DSURFACE_DESC
 struct PC_TEXTURE_LEVEL_DESC {

@@ -7,6 +7,8 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // FUNCTION: LEGOBATMAN 0x005f7790
 static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x005f7830

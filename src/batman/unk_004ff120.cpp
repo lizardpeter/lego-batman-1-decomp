@@ -1,11 +1,27 @@
 // batman/unk_004ff120.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004ff120_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005b6c50_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/unk_00603a30_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004ff120
 static f32 NuFabs(f32 f);
@@ -275,15 +291,7 @@ struct DrawBeamObj {
   char pad8c[0x246 - 0x8c];
   u16 f246;
 };
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position,
-                                       nuvec_s *momentum, nuvec_s *delta,
-                                       i32 count, f32 duration, void *emitter,
-                                       void *particle, u16 priority, i8 flags);
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-i32 GetSfxId(const char *name);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern DrawBeamWorld *WORLD;
@@ -308,7 +316,6 @@ extern u16 g_unk00936454;
 extern GameObject_s *Player[8];
 
 struct TdWorld;
-extern "C" TdWorld *WorldInfo_CurrentlyActive(void);
 
 static __forceinline GameObject_s *PlayerOfType_004ffa50(u16 type) {
   if (Player[0] != 0 && *(u16 *)((char *)Player[0] + 0x15b0) == type) {
@@ -322,7 +329,7 @@ static __forceinline GameObject_s *PlayerOfType_004ffa50(u16 type) {
 
 // FUNCTION: LEGOBATMAN 0x004ffa50
 i32 Unk_004ffa50(u16 *action) {
-  TdWorld *world = WorldInfo_CurrentlyActive();
+  TdWorld *world = (TdWorld *)WorldInfo_CurrentlyActive();
   f32 range = g_unk008513fc;
 
   if (*action == 0x1b7) {
@@ -381,9 +388,9 @@ void Transform_DrawBeam(DrawBeamObj *obj, nuvec_s *target) {
     NuMtxSetRotationX((numtx_s *)&m, ang + 0x4000);
     NuMtxRotateY((numtx_s *)&m, obj->f246);
     AddVariableShotDebrisEffectTimed5(WORLD->p138->p8->e870, from, &v, &v, 0x40,
-                                      FRAMETIME, &m, 0, 20000, 0);
+                                      FRAMETIME, (numtx_s *)&m, 0, 20000, 0);
     AddVariableShotDebrisEffectTimed5(WORLD->p138->p8->e870, from, &v, &v, 0x40,
-                                      FRAMETIME, &m, 0, 20000, 0);
+                                      FRAMETIME, (numtx_s *)&m, 0, 20000, 0);
     AddVariableShotDebrisEffectTimed1(WORLD->p138->p8->e5dc, target, 0x12,
                                       FRAMETIME, 0, 0, 0);
     if (ParticlesPerSecond(g_unk00851400, FRAMETIME) != 0) {
@@ -423,19 +430,6 @@ struct TdWorld {
   TdInner *inner;
 };
 
-extern "C" TdWorld *WorldInfo_CurrentlyActive(void);
-extern "C" f32 NuFloatRand(void *rand);
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
-extern "C" void AddVariableShotDebrisEffectTimed3(i32 effect, nuvec_s *pos,
-                                                  void *momentum, i32 count,
-                                                  f32 time, void *emitter,
-                                                  void *particle);
-extern "C" void *AddGameMessage(char *text, nuvec_s *position, f32 scale,
-                                nuvec_s *target_position, f32 target_scale,
-                                u8 red, u8 green, u8 blue, u32 flags,
-                                f32 duration);
 extern char *pNuCam;
 extern char *GameCam;
 extern char GAMERAND[];
@@ -448,7 +442,7 @@ extern signed char g_unk009ce74a;
 
 // FUNCTION: LEGOBATMAN 0x004fff70
 void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
-  TdWorld *world = WorldInfo_CurrentlyActive();
+  TdWorld *world = (TdWorld *)WorldInfo_CurrentlyActive();
   f32 d2;
   nuvec_s p;
   nuvec_s dir;
@@ -472,16 +466,17 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
       } else {
         AddVariableShotDebrisEffectTimed3(world->inner->effects->snow[10], &p,
                                           0, (i32)(g_unk00ab3708 * 120.0),
-                                          FRAMETIME, GameCam + 0xb8, 0);
+                                          FRAMETIME,
+                                          (numtx_s *)(GameCam + 0xb8), 0);
       }
     }
     if (world->inner->effects->snow[0] == -1 &&
         world->inner->effects->snow[5] == -1 &&
         world->inner->effects->snow[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand(GAMERAND) - 0.5) * 0.15f + pos->x;
-      q.y = (NuFloatRand(GAMERAND) - 0.5) * 0.15f + pos->y;
-      q.z = (NuFloatRand(GAMERAND) - 0.5) * 0.15f + pos->z;
+      q.x = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->x;
+      q.y = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->y;
+      q.z = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->z;
       AddGameMessage("!!snow!!!", &q, 1.0f, 0, 0.0f, 200, 200, 200, 0x87, 0.0f);
     }
   } else if (type == g_unk009ce74a) {
@@ -498,16 +493,17 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
       } else {
         AddVariableShotDebrisEffectTimed3(world->inner->effects->leaf[10], &p,
                                           0, (i32)(g_unk00ab370c * 120.0),
-                                          FRAMETIME, GameCam + 0xb8, 0);
+                                          FRAMETIME,
+                                          (numtx_s *)(GameCam + 0xb8), 0);
       }
     }
     if (world->inner->effects->leaf[0] == -1 &&
         world->inner->effects->leaf[5] == -1 &&
         world->inner->effects->leaf[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand(GAMERAND) - 0.5) * 0.15f + pos->x;
-      q.y = (NuFloatRand(GAMERAND) - 0.5) * 0.15f + pos->y;
-      q.z = (NuFloatRand(GAMERAND) - 0.5) * 0.15f + pos->z;
+      q.x = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->x;
+      q.y = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->y;
+      q.z = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->z;
       AddGameMessage("!!leaf!!!", &q, 1.0f, 0, 0.0f, 0, 200, 0, 0x87, 0.0f);
     }
   }
@@ -525,7 +521,6 @@ struct GIZMOBLOWUP_s {
 };
 // GLOBAL: LEGOBATMAN 0x008510bc
 extern f32 g_unk008510bc;
-void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b);
 
 // FUNCTION: LEGOBATMAN 0x00500480
 void GizmoBlowup_TransformDraw_Game(GIZMOBLOWUP_s *blowup) {
@@ -565,22 +560,8 @@ struct Unk0062bff0Obj;
 struct Unk0062c070Target;
 struct Unk0062c070Obj;
 struct nupad_s;
-f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
-f32 AnimListFrame(CHARACTERMODEL_s *model, i32 animation, i32 frame);
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
-f32 GameAnimSet_GetCompletionRatio(GAMEANIMSET *set);
-void GizObstacle_PlayForwards(GIZOBSTACLE *obstacle);
-void GizObstacle_PlayBackwards(GIZOBSTACLE *obstacle);
-void FUN_0062c880(char *obj, i32 item, i32 flag);
 bool IsUnk0062bf50Clear(Unk0062bf50 *p);
-Unk0062bff0Target *FUN_0062bff0(Unk0062bff0Obj *o);
 Unk0062c070Target *FUN_0062c070(Unk0062c070Obj *o);
-void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b);
-void NewRumble(nupad_s *pad, f32 strength, i32 frames);
-void GameCam_Judder(void *camera, f32 amount, i32 axis, void *source);
-i32 GizmoBlowupBlowup(void *blowup, i32 effects, i32 hit_type, i32 damage,
-                      void *obj, i32 flag);
-i32 ObjLandReady(char *obj);
 i32 NuAtan2D(f32 dx, f32 dy);
 void Hint_SetComplete(i32 id);
 extern "C" void *memset(void *dst, int c, unsigned int n);
@@ -717,10 +698,10 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
       obj->glow_target = 0;
       if (obj->mode == 5) {
         if (GameAnimSet_GetCompletionRatio(
-                (GAMEANIMSET *)((Tf590Obstacle *)obj->target)->set) < 0.5f) {
-          GizObstacle_PlayBackwards((GIZOBSTACLE *)obj->target);
+                (GAMEANIMSET_s *)((Tf590Obstacle *)obj->target)->set) < 0.5f) {
+          GizObstacle_PlayBackwards((GIZOBSTACLE_s *)obj->target);
         } else {
-          GizObstacle_PlayForwards((GIZOBSTACLE *)obj->target);
+          GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->target);
         }
       }
     }
@@ -731,8 +712,9 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
       if (done != 0) {
         obj->flags |= 0x40;
         NewRumble(*obj->pad, 0.7f, 0);
-        GameCam_Judder(g_GameCam, 1.25f, 3, &((Tf590Item *)obj->target)->v58);
-        GizmoBlowupBlowup(obj->target, 1, 8, 1, 0, 1);
+        GameCam_Judder((GAMECAMERA_s *)g_GameCam, 1.25f, 3,
+                       &((Tf590Item *)obj->target)->v58);
+        GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj->target, 1, 8, 1, 0, 1);
         goto retarget;
       }
     } else if (obj->mode == 5) {
@@ -740,7 +722,7 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
       obj->fb78 = o->f6c * o->f6c;
       FUN_0062c880((char *)obj, (i32)o, 0x24);
       if (obj->state != 0xff) {
-        GizObstacle_PlayForwards((GIZOBSTACLE *)obj->target);
+        GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->target);
       }
       if (((Tf590Obstacle *)obj->target)->set->f18 == 2) {
         u32 flags = obj->flags;
@@ -786,7 +768,8 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
     obj->glow_target = 0;
     memset(&obj->v58, 0, 0x2c);
     NewRumble(*obj->pad, 0.7f, 0);
-    GameCam_Judder(g_GameCam, 1.25f, 3, &((Tf590Obstacle *)obj->target)->v28);
+    GameCam_Judder((GAMECAMERA_s *)g_GameCam, 1.25f, 3,
+                   &((Tf590Obstacle *)obj->target)->v28);
     return;
   }
   if ((obj->f54->ch->f13c & 0x1000000) == 0) {
@@ -801,10 +784,10 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
   if (ObjLandReady((char *)obj) == 0 && obj->state != 0xa) {
     return;
   }
-  if (!((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                         0x25) &&
-      !((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                         0x24)) {
+  if (!((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
+                                                        0x25) &&
+      !((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
+                                                        0x24)) {
     return;
   }
   near_item = 0;

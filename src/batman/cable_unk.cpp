@@ -8,6 +8,19 @@
 #include <math.h>
 #include <string.h>
 
+#include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/unk_005b6c50_api.h"
+#include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00415fe0
 static f32 NuFdiv(f32 a, f32 b);
@@ -41,8 +54,6 @@ extern GameObject_s *player;
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-
-void GameCam_Blend(GAMECAMERA_s *cam, f32 time, f32 delay, i32 flags);
 
 // GLOBAL: LEGOBATMAN 0x009c44c0
 extern CABLE_s g_unk009c44c0[8];
@@ -324,13 +335,6 @@ extern i32 g_unk00aca580;
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 flags);
 i32 qrand(void);
-i32 Cheat_IsOn(CHEAT_s *cheat);
-void NewRumble(nupad_s *pad, float strength, i32);
-void NewBuzz(nupad_s *pad, float duration, i32);
-void GizObstacle_PlayForwards(GIZOBSTACLE *obstacle);
-i32 AIScriptSetBaseScriptStateByName(Unk006be0e0Proc *processor, char *name);
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 
 // FUNCTION: LEGOBATMAN 0x004165a0
 void UpdateCables(void) {
@@ -656,7 +660,7 @@ void UpdateCables(void) {
         ReleaseCable((CABLE_s *)cable, snapped);
       }
       if (topple && cable->target2) {
-        GizObstacle_PlayForwards((GIZOBSTACLE *)cable->target2);
+        GizObstacle_PlayForwards((GIZOBSTACLE_s *)cable->target2);
         ReleaseCable((CABLE_s *)cable, snapped);
       }
     }
@@ -729,14 +733,8 @@ extern i32 g_unk009c57e4;
 extern void *g_unk00aca5b0;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
 extern void *g_unk00ab05a8;
-f32 NuFmin(f32 a, f32 b);
-i32 NuRndrLine3d(CableDrawVtx *vertices, void *material, void *unused);
-void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos,
-                nuvec_s *dir, u32 col, f32 endw, f32 len);
 void FUN_005ffa50(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t,
                   f32 g, f32 spacing, f32 scale);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count,
-                                       f32 time, i32 a, i32 b, i32 c);
 
 // FUNCTION: LEGOBATMAN 0x00417720
 void FUN_00417720(void) {
@@ -793,7 +791,7 @@ void FUN_00417720(void) {
           FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f, g_unk00aca5b0,
                        fraction, fraction, 10.0f, 5.0f);
         } else {
-          NuRndrLine3d(vertices, g_unk00ab05a8, 0);
+          NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)g_unk00ab05a8, 0);
         }
         if (laser_along < laser_length) {
           length = NuVecDist(&vertices[1].pos, &vertices[0].pos, &delta);
@@ -879,7 +877,7 @@ void FUN_00417720(void) {
             FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f,
                          g_unk00aca5b0, sag, sag, 10.0f, 5.0f);
           } else {
-            NuRndrLine3d(vertices, g_unk00ab05a8, 0);
+            NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)g_unk00ab05a8, 0);
           }
           if (laser_along < laser_length) {
             length = NuVecDist(&vertices[1].pos, &vertices[0].pos, &delta);

@@ -1,6 +1,8 @@
 // nu2api/nucore/numem_unk.cpp: between nufile_gen.cpp (0x006e0830) and
 // nufile_pc.cpp (0x006e3430).
 
+#include "numem_unk_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "common.h"
 #include <string.h>
@@ -47,7 +49,7 @@ void *NuFilePakLoadPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
 
 // from saga-pc nu2api/nucore_includes.c (PCByteCopy there)
 // FUNCTION: LEGOBATMAN 0x006e2470
-void NuMemCpy(void *destination, const void *source, u32 count) {
+extern "C" void NuMemCpy(void *destination, const void *source, u32 count) {
   u8 *dst = (u8 *)destination;
   const u8 *src = (const u8 *)source;
 
@@ -463,7 +465,6 @@ void NuMemFree(void *ptr) {
 // NuMemCheck, NuMemAllocFn, NuMemCreateDiscardable, NuMemCopy128.
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
 
 // FUNCTION: LEGOBATMAN 0x006e24d0
 int numeminit(void) { return 0; }
@@ -515,7 +516,7 @@ void Unk_InlineUser_numem_unk(f32 *v, f32 a, i32 i) {
 void Unk_006e25a0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e25b0
-void Unk_006e25b0(void) {}
+void Unk_006e25b0(i32) {}
 
 // FUNCTION: LEGOBATMAN 0x006e25c0
 i32 Unk_006e25c0(void) { return 0; }

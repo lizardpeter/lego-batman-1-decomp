@@ -1,5 +1,7 @@
 // batman/game_deb_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "game_deb_unk_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -10,9 +12,15 @@
 #include <string.h>
 
 #include "../nu2api/numusic/debris_types.h"
-typedef struct debris_info_s debinftype;
 
-i32 LookupDebrisEffectPageIgnore(char *name, i32 page, i32 ignore);
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+typedef struct debris_info_s debinftype;
 
 // from saga legoapi/render/fx/game_deb.cpp
 // FUNCTION: LEGOBATMAN 0x0055fd40
@@ -59,13 +67,7 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
-
-void NuGScnGetSpecial(nuhspecial_s *, NUGSCN *, i32);
-
 extern NUGSCN *edanim_page_scene[8];
-
-NUVEC *edmainQueryLocVec(void);
 
 extern struct debris_key_s *debkeydata;
 
@@ -201,9 +203,9 @@ extern NUVEC debris_collide_pt;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005601b0
-i32 DebrisSingleTorusCollisionCheckScaleYFlag(i32 key_index, NUVEC *position,
-                                              f32 radius, f32 y_scale,
-                                              u8 flags) {
+extern "C" i32
+DebrisSingleTorusCollisionCheckScaleYFlag(i32 key_index, NUVEC *position,
+                                          f32 radius, f32 y_scale, u8 flags) {
   debinftype *effect;
   debinftype *collision;
   f32 age;
@@ -349,8 +351,9 @@ i32 FUN_00560600(NUVEC *position, f32 radius) {
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00560620
-i32 DebrisSingleCollisionCheckScaleYFlag(i32 key_index, NUVEC *position,
-                                         f32 radius, f32 y_scale, u8 flags) {
+extern "C" i32 DebrisSingleCollisionCheckScaleYFlag(i32 key_index,
+                                                    NUVEC *position, f32 radius,
+                                                    f32 y_scale, u8 flags) {
   debinftype *effect;
   debinftype *collision;
   i32 i;
@@ -479,8 +482,6 @@ static DebrisGlassMtl *DebrisGlassCopyMaterial = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ce8
 static i32 DebrisGlassInitialized = 0;
 struct MtlFlags;
-void NuMtlDestroy(MtlFlags *material);
-void NuTexDestroy(i32 tex_id);
 // GLOBAL: LEGOBATMAN 0x00a28ccc
 extern i32 g_unk00a28ccc;
 
@@ -541,7 +542,6 @@ extern f32 DebrisGlassU1;
 // GLOBAL: LEGOBATMAN 0x009e8194
 extern f32 DebrisGlassV1;
 i32 NuPower2(i32 value);
-DebrisGlassMtl *NuMtlCreateEx(i32 count, u32 plane);
 void NuMtlUpdate(DebrisGlassMtl *mtl);
 
 // FUNCTION: LEGOBATMAN 0x00560a30
@@ -557,7 +557,7 @@ void DebrisGlassInit(void) {
   size = (f32)NuPower2(PS2_REZ_H);
   DebrisGlassV1 = (f32)((PS2_REZ_H - 1.0) / size);
   if (DebrisGlassCopyMaterial == 0) {
-    material = NuMtlCreateEx(1, 14);
+    material = (DebrisGlassMtl *)NuMtlCreateEx(1, 14);
     material->r = 1.0f;
     material->g = 1.0f;
     material->b = 1.0f;
@@ -621,16 +621,14 @@ void Unk_SetGlobal_00560ba0(i32 v) { g_unk_00a28cd4 = v; }
 // FUNCTION: LEGOBATMAN 0x00560bb0
 void Unk_00560bb0(void) {}
 
-char *NuSpecialGetName(nuhspecial_s *sp);
 int NuStrNICmp(const char *a, const char *b, int n);
-i32 NuGScnNumSpecials(NUGSCN *);
 
 // FUNCTION: LEGOBATMAN 0x00560bc0
 i32 NuGScnFindSpecialByName(char *name, NUGSCN *scene) {
   if (scene != NULL) {
-    for (i32 i = 0; i < NuGScnNumSpecials(scene); i++) {
+    for (i32 i = 0; i < NuGScnNumSpecials((RiaScene *)scene); i++) {
       nuhspecial_s special;
-      NuGScnGetSpecial(&special, scene, i);
+      NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)scene, i);
       if (NuStrNICmp(NuSpecialGetName(&special), name, 0x13) == 0) {
         return i;
       }
@@ -642,12 +640,14 @@ i32 NuGScnFindSpecialByName(char *name, NUGSCN *scene) {
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00560c40
 float edanimPlayerAnimDistance(i32 parameter_index) {
-  if (edmainQueryLocVec() != NULL) {
+  if ((nuvec_s *)edmainQueryLocVec() != NULL) {
     nuhspecial_s special;
-    NuGScnGetSpecial(&special,
-                     edanim_page_scene[AnimParams[parameter_index].page],
-                     AnimParams[parameter_index].instance_id);
-    return NuVecDist(NuSpecialGetPos(&special), edmainQueryLocVec(), NULL);
+    NuGScnGetSpecial(
+        (PortalRefOut *)&special,
+        (RiaScene *)edanim_page_scene[AnimParams[parameter_index].page],
+        AnimParams[parameter_index].instance_id);
+    return NuVecDist(NuSpecialGetPos(&special), (nuvec_s *)edmainQueryLocVec(),
+                     NULL);
   }
   return 0.0f;
 }
@@ -655,8 +655,6 @@ float edanimPlayerAnimDistance(i32 parameter_index) {
 extern i32 edanim_nearest;
 
 extern NUGSCN *edbits_base_scene;
-
-i32 NuGScnNumSpecials(NUGSCN *);
 
 extern NUVEC edanim_cam_pos;
 
@@ -671,7 +669,8 @@ void edanimDetermineNearestAnim(f32 distance) {
     return;
   }
   if (edanim_nearest != -1) {
-    NuGScnGetSpecial(&special, edbits_base_scene, edanim_nearest);
+    NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
+                     edanim_nearest);
     NuVecSub(&delta, &edanim_cam_pos, NuSpecialGetPos(&special));
     candidate = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
     if (candidate == 0.0f) {
@@ -680,8 +679,9 @@ void edanimDetermineNearestAnim(f32 distance) {
   }
   edanim_nearest = -1;
   edanim_nearest_param_id = -1;
-  for (i = 0; i < NuGScnNumSpecials(edbits_base_scene); ++i) {
-    NuGScnGetSpecial(&special, edbits_base_scene, i);
+  for (i = 0; i < NuGScnNumSpecials((RiaScene *)edbits_base_scene); ++i) {
+    NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
+                     i);
     NuVecSub(&delta, &edanim_cam_pos, NuSpecialGetPos(&special));
     candidate = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
     if (distance < 0.0f || candidate < distance) {
@@ -716,7 +716,8 @@ void edanimDetermineNearestParticle(f32 distance) {
     return;
   }
 
-  NuGScnGetSpecial(&special, edbits_base_scene, edanim_nearest);
+  NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
+                   edanim_nearest);
   base_position = NuSpecialGetPos(&special);
 
   if (edanim_nearest_particle != -1) {
@@ -763,7 +764,8 @@ void edanimDetermineNearestSound(f32 distance) {
     return;
   }
 
-  NuGScnGetSpecial(&special, edbits_base_scene, edanim_nearest);
+  NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
+                   edanim_nearest);
   base_position = NuSpecialGetPos(&special);
 
   if (edanim_nearest_sound != -1) {
@@ -807,7 +809,8 @@ void edanimFreeParam(i32 index) {
 // FUNCTION: LEGOBATMAN 0x00561170
 void edanimSoundPlace(i32 sound_index, NUVEC *position) {
   nuhspecial_s special;
-  NuGScnGetSpecial(&special, edbits_base_scene, edanim_nearest);
+  NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
+                   edanim_nearest);
   NuVecSub(&AnimParams[edanim_nearest_param_id].sound_positions[sound_index],
            position, NuSpecialGetPos(&special));
 }
@@ -837,7 +840,8 @@ void edanimSoundDestroy(i32 parameter_index, i32 sound_index) {
 // FUNCTION: LEGOBATMAN 0x00561270
 void edanimParticlePlace(i32 particle_index, NUVEC *position) {
   nuhspecial_s special;
-  NuGScnGetSpecial(&special, edbits_base_scene, edanim_nearest);
+  NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
+                   edanim_nearest);
   NuVecSub((NUVEC *)AnimParams[edanim_nearest_param_id]
                .effect_positions[particle_index],
            position, NuSpecialGetPos(&special));

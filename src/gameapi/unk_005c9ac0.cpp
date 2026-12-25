@@ -1,12 +1,23 @@
 // gameapi/unk_005c9ac0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005c9ac0_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include "gizmo_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamemessages_unk_api.h"
+#include "gamepads_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005c9ac0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -59,14 +70,10 @@ extern SHARDSYS *ShardSys;
 // GLOBAL: LEGOBATMAN 0x0096096c
 extern char *Shard_OutputName;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-void NuVecRotateZUnk00684ad0(nuvec_s *v, nuvec_s *v0, i32 a);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 
@@ -232,16 +239,12 @@ extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 
-void NuCameraTransformScreenClip(nuvec_s *screen, nuvec_s *world, i32 count,
-                                 numtx_s *matrix);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 i32 qrand(void);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position,
                                 nuvec_s *emitter_momentum,
                                 nuvec_s *particle_momentum, i32 count);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void *AddGameMsg(ADDGAMEMSG *message);
 
 // Where the collector sucks shards to (the Mac's Attracto_GetSuctionPos).
 static inline void ShardGetSuckPos(GameObject_s *obj, nuvec_s *out) {
@@ -567,8 +570,8 @@ void Shard_Collect(SHARD *shard, GameObject_s *obj) {
   shard->f40 = 0.0f;
   shard->spinning = 1;
   shard->collector = obj;
-  NuVecRotateZUnk00684ad0(&shard->velocity, &g_unk0095fd20, shard->rot38);
-  NuVecRotateZUnk00684ad0(&shard->velocity, &shard->velocity, shard->rot36);
+  NuVecRotateZ(&shard->velocity, &g_unk0095fd20, shard->rot38);
+  NuVecRotateZ(&shard->velocity, &shard->velocity, shard->rot36);
   f32 speed = Cheats_CheckFlags(0x80000000) ? 5.0f : 3.0f;
   NuVecScale(&shard->velocity, &shard->velocity, speed);
   NewBuzzFrames(shard->collector->p112c->pad0, 1, 0);

@@ -11,6 +11,11 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00655770
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -23,10 +28,7 @@ struct FADER_s {
   u8 pad25[3];
 };
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 
 // from saga legoapi/render/light/faders.cpp
 // FUNCTION: LEGOBATMAN 0x00655790
@@ -67,7 +69,7 @@ void Faders_Configure(WORLDINFO_s *world, char *config) {
     ++fader;
     ++world->fader_count;
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->fader_count > 0)
     world->buf104.addr = ((u32)fader + 3) & ~3;
   else
@@ -102,9 +104,7 @@ struct Unk006559e0Cam {
 };
 extern Unk006559e0Cam *pNuCam;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
-i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 
 // FUNCTION: LEGOBATMAN 0x006559e0
 void DrawFaders(WORLDINFO_s *world) {

@@ -8,6 +8,8 @@
 
 #include "../nu2api/nu3d/nuspecial.h"
 
+#include "gamemessages_unk_api.h"
+
 struct GAMEMESSAGE_s {
   char *text;
   char text_buffer[0x78];
@@ -113,8 +115,6 @@ char *txt_UNKNOWN = "?";
 void GameMsg_Draw_MiniKitDetector(struct MiniKitMsg *message,
                                   struct nuvec_s *position, f32 scale);
 
-GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message);
-
 // FUNCTION: LEGOBATMAN 0x00635ab0
 void MiniKitDetector(nuvec_s *position) {
   ADDGAMEMSG message = AddGameMsg_Default;
@@ -124,5 +124,5 @@ void MiniKitDetector(nuvec_s *position) {
   message.scale = 0.6f;
   message.field_0x4f = 4;
   message.field_0x44 = reinterpret_cast<void *>(GameMsg_Draw_MiniKitDetector);
-  AddGameMsg(&message);
+  AddGameMsg((ADDGAMEMSG_s *)&message);
 }

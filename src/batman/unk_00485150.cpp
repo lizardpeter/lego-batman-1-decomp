@@ -10,6 +10,17 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/unk_00603a30_api.h"
+#include "../gameapi/unk_0066ddd0_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "aiconditions_unk_api.h"
+#include "creaturecrate_unk_api.h"
+#include "players_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00485150
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -59,12 +70,9 @@ typedef struct GIZMOSYS_s GIZMOSYS;
 // GLOBAL: LEGOBATMAN 0x009c5a60
 extern i32 g_unk009c5a60; // saga: come_from_an_editor
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 struct GAMEANIMSET_s;
-void GameAnimSet_SetVisibility(struct GAMEANIMSET_s *set, i32 visible);
 i32 GameAnimSet_ResetUnk00604730(struct GAMEANIMSET_s *set);
-i32 GameAnimSet_Play(struct GAMEANIMSET_s *set, f32 speed, i32 evaluate_state);
 void GameAnimSet_EvalAnim(struct GAMEANIMSET_s *set);
 
 extern "C" char EdFileReadChar(void);
@@ -72,15 +80,6 @@ extern "C" i16 EdFileReadShort(void);
 extern "C" i32 EdFileReadInt(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-void *GameAnimSet_CreateObjectPool(variptr_u *buf, variptr_u *buf_end, i32 type,
-                                   u16 count);
-void *GameAnimSet_Create(variptr_u *buf, variptr_u *buf_end, void *pool,
-                         struct GAMEANIMSYS_s *sys);
-void GizmoFileReadGameAnimSet(void *anim_set, void *world,
-                              void (*read)(void *obj, u8 version), u8 version,
-                              char *type, char *name);
 
 typedef struct GAMEANIMOBJ_s {
   u8 pad0[0x24];
@@ -115,9 +114,10 @@ i32 GizBombGens_Load(void *world_ptr, void *system_ptr) {
         generator->f34 = EdFileReadFloat();
       generator->active = 1;
       generator->visible = 1;
-      GizmoFileReadGameAnimSet(generator->anim_set, world_ptr,
-                               Gizbombgen_ReadAnimSetData, version,
-                               "BombGenerator", generator->name);
+      GizmoFileReadGameAnimSet(
+          (GAMEANIMSET_s *)generator->anim_set, (char *)world_ptr,
+          (void (*)(GAMEANIMOBJ_s *, u8))Gizbombgen_ReadAnimSetData, version,
+          "BombGenerator", generator->name);
     }
   }
   return 1;
@@ -131,13 +131,13 @@ void *GizBombGens_ReserveBufferSpace(void *world_ptr) {
   system->capacity = world->current_level->max_bombgens;
   system->bomb_generators = (GIZBOMBGEN *)GameBufferAlloc(
       &world->buf104, &world->bufEnd108, system->capacity * sizeof(GIZBOMBGEN));
-  system->anim_object_pool =
-      GameAnimSet_CreateObjectPool(&world->buf104, &world->bufEnd108, 4,
-                                   world->current_level->max_bombgen_objects);
+  system->anim_object_pool = GameAnimSet_CreateObjectPool(
+      &world->buf104, &world->bufEnd108, 4,
+      (u16)world->current_level->max_bombgen_objects);
   for (i32 i = 0; i < system->capacity; i++) {
-    system->bomb_generators[i].anim_set =
-        GameAnimSet_Create(&world->buf104, &world->bufEnd108,
-                           system->anim_object_pool, world->game_anim_sys);
+    system->bomb_generators[i].anim_set = GameAnimSet_Create(
+        &world->buf104, &world->bufEnd108,
+        (GAMEANIMOBJPOOL_s *)system->anim_object_pool, world->game_anim_sys);
   }
   world->giz_bombgen_sys = system;
   return system;
@@ -182,12 +182,6 @@ nuvec_s *GizmoBombGen_GetPos(GIZMO *gizmo) {
     return NULL;
   return &((GIZBOMBGEN *)gizmo->object)->position;
 }
-
-void GameAnimSet_EvaluateState(GAMEANIMSET_s *set);
-i32 GameAnimSet_GetAveragePos(GAMEANIMSET_s *set, nuvec_s *position,
-                              i32 frame_selection, i32 include_animated,
-                              i32 include_static);
-i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
 
 static __forceinline void Unk_BombGeneratorReset(GIZBOMBGEN *generator,
                                                  GIZBOMBGENSYS *system) {
@@ -285,17 +279,6 @@ struct DynGroup;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 
-void GameAnimSet_EvaluateState(GAMEANIMSET_s *set);
-i32 GameAnimSet_GetAveragePos(GAMEANIMSET_s *set, nuvec_s *position,
-                              i32 frame_selection, i32 include_animated,
-                              i32 include_static);
-i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
-GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           struct nugspline_s *spline, NUVEC *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           struct PLAYERITEMTYPE_s *item);
 CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,
                      u8 flags);
 
@@ -307,8 +290,6 @@ struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00936f60
 extern CHEAT_s g_unk00936f60;
 struct APIDEBRISSYS_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
-i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 
 static __forceinline i32 Unk_DragBombModel() {
@@ -363,11 +344,11 @@ static void FUN_00485540(GIZBOMBGENSYS *system, GIZBOMBGENPROGRESS *progress) {
       NuVecAdd(&position, &position, &Player[index]->v80);
       i32 model = Unk_DragBombModel();
       if (model == id_DRAGBOMBSPACE) {
-        bomb = FUN_00448f80(model, &position, 0, "dragbombbonus", NULL, NULL, 0,
-                            NULL, NULL, 0, 0, NULL);
+        bomb = AddDynamicCreature(model, &position, 0, "dragbombbonus", NULL,
+                                  NULL, 0, NULL, NULL, 0, 0, NULL);
       } else {
-        bomb = FUN_00448f80(model, &position, 0, "dragbomb", NULL, NULL, 0,
-                            NULL, NULL, 0, 0, NULL);
+        bomb = AddDynamicCreature(model, &position, 0, "dragbomb", NULL, NULL,
+                                  0, NULL, NULL, 0, 0, NULL);
       }
     }
     if (bomb != NULL) {
@@ -448,12 +429,12 @@ void GizBombGens_Update(void *world_ptr, void *system_ptr, f32 dt) {
             i32 model = Unk_DragBombModel();
             if (model == id_DRAGBOMBSPACE) {
               generator->bomb =
-                  FUN_00448f80(model, &position, 0, "dragbombbonus", NULL, NULL,
-                               1, NULL, NULL, 0, 0, NULL);
+                  AddDynamicCreature(model, &position, 0, "dragbombbonus", NULL,
+                                     NULL, 1, NULL, NULL, 0, 0, NULL);
             } else {
               generator->bomb =
-                  FUN_00448f80(model, &position, 0, "dragbomb", NULL, NULL, 1,
-                               NULL, NULL, 0, 0, NULL);
+                  AddDynamicCreature(model, &position, 0, "dragbomb", NULL,
+                                     NULL, 1, NULL, NULL, 0, 0, NULL);
             }
             if (Cheat_IsOn(&g_unk00936f60)) {
               AddGameDebris((APIDEBRISSYS_s *)world->p138, 0x40, &position);

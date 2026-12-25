@@ -8,6 +8,12 @@
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 
+#include "../nucore/numem_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
+#include "../numath/nuvec4_unk_api.h"
+#include "pc/nutex_pc_api.h"
+#include "unk_0069c950_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00696180
 static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00696220
@@ -141,10 +147,6 @@ struct NuShaderObject {                         // size 0x4d8
   u32 stage_flags;                              // 0x4d4
 };
 
-void NuShaderObjectBaseUnInit(NuShaderObject *);
-
-void NuShaderObjectBaseDestroy(NuShaderObject *);
-
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 extern i32 g_unk00adf6ec;
 extern i32 g_unk00adf6f0;
@@ -177,8 +179,8 @@ static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
 // from saga-pc nu2api/nushaderobject.cpp
 // FUNCTION: LEGOBATMAN 0x006963c0
 void NuShaderObjectDestroy(NuShaderObject *shader) {
-  NuShaderObjectBaseUnInit(shader);
-  NuShaderObjectBaseDestroy(shader);
+  NuShaderObjectBaseReset((ShaderObjView0069c9f0 *)shader);
+  NuShaderObjectBaseDestroy((nushaderobjectbase_s *)shader);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -346,7 +348,6 @@ struct Unk0069cb00Material;
 struct PCEffectTexView;
 void FUN_0069cb00(ShaderParamTableView *shader, Unk0069cb00Material *material);
 void FUN_006ea520(i32 v);
-void PCGraphicsBindEffectTexture(PCEffectTexView *texture, u32 stage);
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 f32 NuVec4Unk00969f00(void);
 i32 ClampPositiveF32(f32 x);

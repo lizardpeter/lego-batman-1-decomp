@@ -1,5 +1,7 @@
 // gameapi/gameobjects_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "gameobjects_unk_api.h"
+
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../nu2api/nucore/common.h"
@@ -9,6 +11,14 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include <string.h>
+
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "unk_0063feb0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005c11b0
@@ -25,10 +35,6 @@ struct EQUIVALENTOBJECTGROUP_s {
 };
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-
-i32 NuSpecialCompare(nuhspecial_s *first, nuhspecial_s *second);
-
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 struct SOCKPOSITION_s {
   u8 unk0;
@@ -78,8 +84,6 @@ extern i32 PlayerID[2];
 extern i32 g_unk00960684[2];
 // GLOBAL: LEGOBATMAN 0x0096068c
 extern i32 g_unk0096068c[2];
-
-i32 Collection_Got(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x005c16b0
 void SetPlayerIDs(i32 id0, i32 id1) {
@@ -204,11 +208,7 @@ void SetPlayer() {
   }
 }
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
 
 typedef struct PORTALDOOR_s {
   nuhspecial_s special; // 0x00
@@ -255,16 +255,12 @@ void PortalDoors_Configure(WORLDINFO_s *world, char *config) {
     ++portal_door;
   }
 
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->portal_door_count > 0)
     world->buf104.addr = ((u32)portal_door + 15) & ~15;
   else
     world->portal_doors = NULL;
 }
-
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
-f32 NuAnimEndFrameOld(void *animation);
-void NuPortalSetActive(nugscn_s *scene, i32 portal_id, i32 active);
 
 // FUNCTION: LEGOBATMAN 0x005c8b60
 void PortalDoors_Update(WORLDINFO_s *world) {
@@ -286,11 +282,11 @@ void PortalDoors_Update(WORLDINFO_s *world) {
       closed = !(anim->ltime > 1.0f);
     if (!closed) {
       if (!(flags & 2)) {
-        NuPortalSetActive(world->scn140, door->portal_id, 1);
+        NuPortalSetActive((NUGSCN_s *)world->scn140, door->portal_id, 1);
         door->flags = (door->flags & ~4) | 2;
       }
     } else if ((flags & 2) || !(flags & 4)) {
-      NuPortalSetActive(world->scn140, door->portal_id, 0);
+      NuPortalSetActive((NUGSCN_s *)world->scn140, door->portal_id, 0);
       door->flags = (door->flags & ~2) | 4;
     }
   }
@@ -331,7 +327,7 @@ void EquivalentObjects_Configure(WORLDINFO_s *world, char *config) {
       ++world->equivalent_group_count;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->equivalent_group_count > 0)
     world->buf104.addr = ((u32)cursor + 15) & ~15;
   else

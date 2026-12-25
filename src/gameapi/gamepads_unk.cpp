@@ -1,5 +1,7 @@
 // gameapi/gamepads_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "gamepads_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -12,6 +14,21 @@
 #include "../nu2api/nusound/nusound_api.h"
 #include "gameapi_types.h"
 #include <string.h>
+
+#include "../batman/aiconditions_unk_api.h"
+#include "../batman/pc/nusound_api.h"
+#include "../batman/unk_0042dc90_api.h"
+#include "../batman/unk_0051e910_api.h"
+#include "../batman/unk_005bd720_api.h"
+#include "../nu2api/gamelib/crc_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "screen_unk_api.h"
+#include "terrain_unk_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0059ef50
@@ -130,11 +147,9 @@ typedef struct WORLDINFO_s WORLDINFO;
 extern WORLDINFO *WORLD;
 extern GAMEAUDIO *GameAudio;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 
 extern u16 g_unk009364b8;
 extern i32 g_unk009604ac;
-u32 AnimFlags(void *model, i32 animation);
 
 struct UnkCharSysView {
   char pad0[0xc];
@@ -192,7 +207,9 @@ void FUN_005a0200(char *obj) {
   if ((f64)qrand() * 1.5259021893143654e-05 > 0.5)
     mask = 0;
   if (g_unk009604ac != -1 && *(char *)(obj + 0x9db) == g_unk009604ac &&
-      (AnimFlags(*(void **)(obj + 0x50), *(i16 *)(obj + 0x9d0)) & 0x1000000)) {
+      (AnimFlags((CHARACTERMODEL_s *)*(void **)(obj + 0x50),
+                 *(i16 *)(obj + 0x9d0)) &
+       0x1000000)) {
     GameAudio_PlaySfxById(*(i16 *)((char *)GameAudio + 0xe6),
                           (nuvec_s *)(obj + 0x80), mask, 0);
     return;
@@ -464,13 +481,11 @@ f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options) {
   return volume;
 }
 
-void SetSfxVolume00558ea0(f32 volume);
-
 // FUNCTION: LEGOBATMAN 0x0059f430
 f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options) {
   f32 volume = (f32)options->b4 / 10.0f;
   volume = volume * ((f32)options->b6 / 10.0f);
-  SetSfxVolume00558ea0(volume);
+  SetSfxGlobalF32(volume);
   legoSetCutVolume(options->b6 * 0.85f / 10.0f);
   return volume;
 }
@@ -711,7 +726,6 @@ struct GruntCharacterData_s {
   GruntGameCharacter_s *game_character; // 0x24
 };
 
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
 
 // FUNCTION: LEGOBATMAN 0x0059f9a0
@@ -942,9 +956,6 @@ void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx) {
   }
 }
 
-void SfxBitsRestore(void *tab);
-void NuSound3SetReverb(i32 on);
-
 // GLOBAL: LEGOBATMAN 0x00a95cb8
 extern u8 CurrentSFXTAB[];
 // GLOBAL: LEGOBATMAN 0x00acb714
@@ -953,7 +964,7 @@ extern i32 CUTSTOPGAME;
 // FUNCTION: LEGOBATMAN 0x005a0460
 void UpdateLevelSfx(WORLDINFO_s *world, i32 paused) {
   i32 (*check_reverb)(void);
-  SfxBitsRestore(CurrentSFXTAB);
+  SfxBitsCopyToGlobal((u16 *)CurrentSFXTAB);
   if (paused == 0 && (check_reverb = GameAudio->check_reverb_fn) != 0 &&
       check_reverb() != 0) {
     NuSound3SetReverb(1);
@@ -1192,9 +1203,6 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00a95da8
 extern void (*g_unk00a95da8)(void *);
 
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis,
-                    nuvec_s *source);
-
 // FUNCTION: LEGOBATMAN 0x0059fb60
 void PlayFootStepSfx(GameObject_s *object_) {
   FSObj *object = (FSObj *)object_;
@@ -1291,9 +1299,6 @@ void PlayFootStepSfx(GameObject_s *object_) {
 
 #include "../nu2api/numath/nuvec4.h"
 
-extern i32 NuRndrSetSpecularLightPS(const NUVEC *direction,
-                                    const NUVEC4 *intensity);
-
 // GLOBAL: LEGOBATMAN 0x029f1bdc
 extern NUVEC g_unk029f1bdc;
 // GLOBAL: LEGOBATMAN 0x029f1be8
@@ -1337,7 +1342,6 @@ void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
 }
 
 struct numtx_s;
-void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
 // GLOBAL: LEGOBATMAN 0x0095f66c
 extern f32 GameCamShakeRadius;
 // GLOBAL: LEGOBATMAN 0x0095f670
@@ -1765,8 +1769,6 @@ struct DoInputMenu {
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
 int NuPadGetPort(int i);
 i32 NuKeyboard_db(i32 key);
-i32 PlayersDropInOut(void);
-void ResumeGame(i32 play_sound);
 void RestoreOptions(void);
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 g_unk00acb714;
@@ -1928,8 +1930,6 @@ socket_relative:
          pad->input_angle;
 }
 
-i32 Unk_00522300(u32 mask, u8 flags, i32 *out1, i32 *out2, i32 check);
-void Unk_0051fd20(void);
 i32 NuKeyboard_db(i32 key);
 extern i32 g_unk00ab0950;
 extern i32 g_unk00a97ba8;
@@ -1948,7 +1948,7 @@ i32 FUN_005a39b0(void) {
   readpads_always = 0;
   if ((world == 0 && g_unk00ab0950 != 0) ||
       (world != 0 && world->current_level == g_unk00aca8a8)) {
-    if (Unk_00522300(0, 0x1a, &kind, &value, 1) >= 0) {
+    if (PcInput_ScanForAnyInput(0, 0x1a, &kind, &value, 1) >= 0) {
       pressed_device = 1;
     }
   }
@@ -1956,7 +1956,7 @@ i32 FUN_005a39b0(void) {
       (GamePad[1].buttons_held & g_unk0095f750) != 0) {
     skipped = 1;
   }
-  Unk_0051fd20();
+  NudxInput_Clearflags();
   if (NuKeyboard_db(0x1c) != 0 || NuKeyboard_db(0x39) != 0) {
     skipped = 1;
   } else if (0 != NuKeyboard_db(1)) {
@@ -2004,10 +2004,8 @@ struct TechnoWorld_s {
   u8 pad2b10[0x2bf8 - 0x2b10];
   AISYS_s *ai_sys; // 0x2bf8
 };
-GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type_id, char *name);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
-void Unk_005a63b0(char *name);
 
 // FUNCTION: LEGOBATMAN 0x005a65a0
 void *Technos_FindTgt(TechnoTarget_s *techno) {
@@ -2083,7 +2081,6 @@ struct GIZOBSTACLE_s;
 void GizObstacle_SetTechnoControlled(GIZOBSTACLE_s *obstacle, f32 control);
 void Hint_SetComplete(i32 id);
 
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 current, i32 a);
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern u32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x0095f730

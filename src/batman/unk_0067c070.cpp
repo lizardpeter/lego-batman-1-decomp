@@ -5,6 +5,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0067c070
 static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x0067c110
@@ -101,7 +103,6 @@ extern NuWGrp *g_nuWindCur;
 extern f32 g_nuWindCamX;
 extern f32 g_nuWindCamY;
 extern f32 g_nuWindCamZ;
-extern int NuSpecialDrawAt(u32 *sp, NuWMtx *mtx);
 
 struct NuWSrc {
   void *scene;
@@ -489,7 +490,8 @@ void NuWindDraw(void) {
           }
           special.scene = group->scene;
           special.display_special = group->special;
-          if (NuSpecialDrawAt((u32 *)&special, matrix) != 0) {
+          if (NuSpecialDrawAt((nuhspecial_s *)&special, (numtx_s *)matrix) !=
+              0) {
             group->drawn = 1;
           }
         }

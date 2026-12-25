@@ -1,11 +1,18 @@
 // gameapi/unk_0065d8a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0065d8a0_api.h"
+
 #include "../nu2api/nu3d/nurndr_dbg.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+
+#include "../batman/unk_00418d80_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "ai/aisys/AIBugPit_api.h"
+#include "edtools/edfile_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0065d8a0
 static f32 NuFabs(f32 f);
@@ -54,11 +61,6 @@ static f32 GameantinodeFabs(f32 f) {
   *(i32 *)&rv = *(i32 *)&f & 0x7fffffff;
   return rv;
 }
-
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
-
-extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,
-                                   nuvec_s *max);
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
@@ -184,8 +186,6 @@ typedef struct antinode_s { // size 0x40
   u8 unknown_3c[4];         // 0x3c
 } ANTINODE;
 
-void GameAntinode_UnregisterAntiNode(void *opaque_system, void *opaque_node);
-
 struct AntWorld {
   char pad0[0x14c];
   NUVEC level_min; // 0x14c
@@ -265,10 +265,8 @@ struct AntActiveNode {
 };
 
 struct AIANTINODE;
-AIANTINODE *AIAntinodeCreateSingleFrame(NUVEC *position, f32 radius);
 struct Unk00419830Vec;
 void *GetUnk00936168();
-Unk00419830Vec *GetUnk0093616cPtr();
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
@@ -414,8 +412,6 @@ extern "C" i16 EdFileReadShort(void);
 
 extern "C" f32 EdFileReadFloat(void);
 
-extern "C" void EdFileReadNuVec(nuvec_s *out);
-
 extern "C" char EdFileReadChar(void);
 
 // from saga-pc legoapi/gameantinode.cpp
@@ -481,8 +477,6 @@ void *GameAntinode_RegisterAntiNode(void *, NUVEC *, f32, f32, f32, u16, i32,
                                     f32);
 
 extern NUVEC v000;
-void GameAntinode_FindGridPosition(void *world, NUVEC *pos, f32 w, f32 h,
-                                   u8 *min_x, u8 *min_z, u8 *max_x, u8 *max_z);
 
 // FUNCTION: LEGOBATMAN 0x0065e2d0
 // from saga-pc legoapi/gameantinode.cpp

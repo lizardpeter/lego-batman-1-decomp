@@ -1,10 +1,15 @@
 // nu2api/nu3d, file unknown: ShaderBuilderGen (RTTI vtable 0x86f83c; Mac
 // ShaderBuilderGen::*).
 
+#include "unk_00694a00_api.h"
+
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../numath/nuinline_unk.h"
 #include <string.h>
+
+#include "unk_00528e10_api.h"
+#include "unk_00693bf0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00694350
@@ -129,8 +134,6 @@ void PC_SHADER_PARAMETER_LOCAL::FUN_006943b0(i32 first_element, i32 count,
   }
 }
 
-extern void NudxFw_D3DBeginCriticalSection(void);
-extern void NudxFw_D3DEndCriticalSection(void);
 void FUN_00696130(void *p);
 
 struct ComLike {
@@ -724,8 +727,6 @@ void NuShaderObject::InitHLSL(const u32 *key, i32 index,
                            vertex_length, pixel_source, pixel_length, version);
 }
 
-void FUN_00693c70(u32 *key, ShaderMtlDescFilter *filter, i32 c);
-
 struct Unk694f70Slot {
   char pad0[0x5ac];
   u32 flags;
@@ -910,7 +911,7 @@ bool Unk694f70Mgr::Build(ShaderMtlDescFilter *filter, bool c,
                          Unk694f70Slot *slot, u32 key) {
   u32 key2 = 0;
   char *f = (char *)filter;
-  FUN_00693c70(&key2, filter, c != 0);
+  FUN_00693c70(&key2, (PC_SHADER_MATERIAL_FILTER *)filter, c != 0);
   b0.clear();
   b1.clear();
   gen->buildShaderCode(filter, &b0, &b1);

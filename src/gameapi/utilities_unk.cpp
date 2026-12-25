@@ -2,6 +2,8 @@
 // One TU from 0x5adfa0 to 0x5b2cc0 (qrand, move, utilities and some
 // gameobjects code): qrand is inlined into FloorTarget_Init.
 
+#include "utilities_unk_api.h"
+
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "gamelib/terrain_init.h"
@@ -23,6 +25,22 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
+
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamemessages_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_00584780_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005adfa0
@@ -77,7 +95,6 @@ extern "C" void srand(unsigned int seed);
 void NuRandSeed(unsigned int seed);
 void DebrisSetSeed(i32 seed);
 void NuRandSetSeed(NURAND *rand, int seed);
-void NuPartSetSeed(i32 seed);
 
 // from saga legoapi/misc/utilities.cpp (srand48 on PC is srand)
 // FUNCTION: LEGOBATMAN 0x005ae190
@@ -493,11 +510,7 @@ void SeekMtxUnk005aeef0(numtx_s *result, numtx_s *current, numtx_s *target,
   NuVecNorm((NUVEC *)&result->m20, (NUVEC *)&result->m20);
 }
 
-extern "C" {
-void NuMtxToQuat(NUMTX *m, NUQUAT *q);
-void NuQuatSlerp(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t);
-void NuQuatToMtx(NUQUAT *quat, NUMTX *out);
-}
+extern "C" {}
 
 // FUNCTION: LEGOBATMAN 0x005aef70
 void QuatInterpolateRotationMatrix(NUMTX *result, NUMTX *first, NUMTX *second,
@@ -1434,11 +1447,7 @@ void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size) {
 }
 
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 // Names after saga (0x737910, 0x72d910).
-void NuAnimData2CalcMatrix(void *animation, i32 unused, f32 frame,
-                           numtx_s *matrix);
-void NuSpecialUpdate(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x005b0f90
 void EvalAnim(nuhspecial_s *special, float frame, numtx_s *matrix,
@@ -1452,7 +1461,7 @@ void EvalAnim(nuhspecial_s *special, float frame, numtx_s *matrix,
     void *animation =
         special->scene->instance_animation_data[instance_animation->anim_ix];
     if (animation != NULL) {
-      NuAnimData2CalcMatrix(animation, 0, frame, matrix);
+      NuAnimData2CalcMatrix((i32)animation, 0, frame, matrix);
       if (include_instance_translation != 0) {
         numtx_s *instance_matrix = NuSpecialGetInstanceMtx(special);
         if (instance_matrix != NULL) {
@@ -1483,7 +1492,7 @@ void EvalAnim2(nuhspecial_s *special, float frame) {
   if (animation == NULL || instance_animation->prev_eval_time == frame)
     return;
   numtx_s *instance_matrix = NuSpecialGetInstanceMtx(special);
-  NuAnimData2CalcMatrix(animation, 0, frame, &instance_animation->mtx);
+  NuAnimData2CalcMatrix((i32)animation, 0, frame, &instance_animation->mtx);
   instance_animation->prev_eval_time = frame;
   i32 instance_index = instance_animation - scene->instance_animations;
   scene->instance_animation_matrices[instance_index] = instance_animation->mtx;
@@ -1525,7 +1534,7 @@ void SetAnimFrame(nuhspecial_s *special, f32 frame) {
     return;
   }
   if (*animation != NULL) {
-    NuAnimData2CalcMatrix(*animation, 0, frame, &matrix);
+    NuAnimData2CalcMatrix((i32)*animation, 0, frame, &matrix);
   }
   instance_animation->mtx = matrix;
   instance_matrix = NuSpecialGetInstanceMtx(special);
@@ -1536,7 +1545,6 @@ void SetAnimFrame(nuhspecial_s *special, f32 frame) {
 }
 
 // Name after saga (0x72c7f0).
-f32 NuSpecialGetAnimEndFrame(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x005b11f0
 f32 NuSpecialGetAnimPos(nuhspecial_s *special) {
@@ -1544,7 +1552,7 @@ f32 NuSpecialGetAnimPos(nuhspecial_s *special) {
   nuinstanim_s *animation = NuSpecialGetInstAnim(special);
   if (animation != NULL &&
       special->scene->instance_animation_data[animation->anim_ix] != NULL) {
-    f32 end_frame = NuSpecialGetAnimEndFrame(special);
+    f32 end_frame = NuSpecialGetAnimEndFrame((SpecialEndView *)special);
     position = (animation->ltime - 1.0f) / (end_frame - 1.0f);
     if (position < 0.0f)
       position = 0.0f;
@@ -1575,8 +1583,6 @@ void SaveSceneObjectAnimTFactors(nugscn_s *scene) {
 
 struct numtl_s;
 // Name after saga (0x71af80).
-void NuRndrRect2di(i32 x, i32 y, i32 width, i32 height, u32 colour,
-                   numtl_s *material);
 
 // FUNCTION: LEGOBATMAN 0x005b12c0
 void DrawRectRGBA(float x, float y, float width, float height, u32 colour,
@@ -1599,20 +1605,10 @@ void DrawRectRGBA(float x, float y, float width, float height, u32 colour,
                 rect_height, colour, material);
 }
 
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 // Names after saga (0x7163a0, 0x6edd70).
-numtx_s *NuCameraGetMtx(void);
-i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 // Name after saga (0x7121a0).
-void NuTexAnimProgReadScript(char *path, variptr_u *buffer, variptr_u end,
-                             i32 fps);
 
 // GLOBAL: LEGOBATMAN 0x00a958a4
 extern variptr_u things_buffer;
@@ -1642,7 +1638,7 @@ void InitTexAnimScripts(char *dir, char *file, variptr_u *buffer,
       count++;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   for (u32 i = 0; i < count; i++)
     NuTexAnimProgReadScript(names[i], buffer, end, (i32)DEFAULTFPS);
 }
@@ -1718,7 +1714,7 @@ i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
     matrix.m30 = x * PANEL3DMULX;
     matrix.m31 = y * PANEL3DMULY;
     matrix.m32 = z;
-    NuMtxMulVU0(&matrix, &matrix, NuCameraGetMtx());
+    NuMtxMulVU0(&matrix, &matrix, (numtx_s *)NuCameraGetAxes2());
     NuSpecialDrawAtAlpha(special, &matrix, alpha);
   }
   return 0;
@@ -1739,7 +1735,7 @@ i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
   matrix.m30 = x * PANEL3DMULX;
   matrix.m31 = y * PANEL3DMULY;
   matrix.m32 = z;
-  NuMtxMulVU0(&matrix, &matrix, NuCameraGetMtx());
+  NuMtxMulVU0(&matrix, &matrix, (numtx_s *)NuCameraGetAxes2());
   NuSpecialDrawAt(special, &matrix);
   return 0;
 }
@@ -1754,7 +1750,7 @@ i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha) {
     matrix = &aligned;
   }
   if (special != NULL && NuSpecialExistsFn(special) != 0) {
-    NuMtxMulVU0(matrix, matrix, NuCameraGetMtx());
+    NuMtxMulVU0(matrix, matrix, (numtx_s *)NuCameraGetAxes2());
     NuSpecialDrawAtAlpha(special, matrix, alpha);
   }
   return 0;
@@ -1769,7 +1765,7 @@ i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
   }
   if (special == NULL || NuSpecialExistsFn(special) == 0)
     return 0;
-  NuMtxMulVU0(matrix, matrix, NuCameraGetMtx());
+  NuMtxMulVU0(matrix, matrix, (numtx_s *)NuCameraGetAxes2());
   return NuSpecialDrawAt(special, matrix);
 }
 
@@ -1785,7 +1781,6 @@ struct USEFULMTL_s {
 
 // Names after saga (0x727d90, 0x727dd0).
 USEFULMTL_s *NuMtlCreate(i32 count);
-USEFULMTL_s *NuMtlCreate3D(i32 count);
 void NuMtlUpdate(USEFULMTL_s *mtl);
 
 // GLOBAL: LEGOBATMAN 0x00ab05a4
@@ -1842,7 +1837,6 @@ extern i32 DisguiseAdjustFn;
 extern DcoObjTab *ObjTabList;
 // GLOBAL: LEGOBATMAN 0x00963964
 extern DcoCutScene *CutSceneSys;
-void FUN_00686340(numtx_s *m, u32 angle);
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
 
@@ -1925,7 +1919,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
     mp->m32 = (f64)(position.z + joints[second_locator].m32) * 0.5;
   }
   if ((u16)rotate_z != 0) {
-    FUN_00686340(mp, (u16)rotate_z);
+    NuMtxPreRotateZ(mp, (u16)rotate_z);
   }
   if (object_id != -1 && object_id == CutSceneSys->object_id &&
       DisguiseAdjustFn != 0) {
@@ -1984,7 +1978,7 @@ void CreateUsefulMaterials(void) {
   SolidMtl->attrib18 = 1;
   NuMtlUpdate(SolidMtl);
 
-  SolidMtl3D = NuMtlCreate3D(1);
+  SolidMtl3D = (USEFULMTL_s *)NuMtlCreate3D(1);
   SolidMtl3D->z_mode = 0;
   SolidMtl3D->filter_mode = 0;
   SolidMtl3D->attrib18 = 1;
@@ -2053,7 +2047,6 @@ struct Unk5b1ec0Msg {
 extern Unk5b1ec0Msg AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x009604c0
 extern i32 g_unk009604c0;
-void *AddGameMsg(Unk5b1ec0Msg *message);
 
 // FUNCTION: LEGOBATMAN 0x005b1ec0
 void DrawText_WOBBLE(Unk5b1ec0Obj *obj, char *text, i32 colour, u8 flag,
@@ -2110,7 +2103,7 @@ void DrawText_WOBBLE(Unk5b1ec0Obj *obj, char *text, i32 colour, u8 flag,
   msg.b4f = flag;
   msg.text = text;
   msg.flags = 0x1087;
-  AddGameMsg(&msg);
+  AddGameMsg((ADDGAMEMSG_s *)&msg);
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca578
@@ -2241,8 +2234,6 @@ struct nuvtx_tc1_s {
   u32 pad1c[(0x24 - 0x1c) / 4];
 };
 
-extern "C" void NuRndrLine3d(nuvtx_tc1_s *verts, numtl_s *material, i32 a);
-
 // GLOBAL: LEGOBATMAN 0x0095fe40
 extern i32 g_unk0095fe40;
 
@@ -2266,7 +2257,7 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
   previous.z = ((f64)current->pnt.z - start->z) * 0.5 + start->z;
   line[0].pnt = *start;
   line[1].pnt = previous;
-  NuRndrLine3d(line, (numtl_s *)SolidMtl3D, 0);
+  NuRndrLine3d((RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
   f32 step = 1.0 / g_unk0095fe40;
   for (index = 0; index < count - 1; ++index) {
     next = &verts[index + 1];
@@ -2289,18 +2280,15 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
       line[1].pnt.z =
           ((f64)phase_squared * previous.z + current->pnt.z * mixed) +
           (f64)complement_squared * middle.z;
-      NuRndrLine3d(line, (numtl_s *)SolidMtl3D, 0);
+      NuRndrLine3d((RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
       line[0] = line[1];
     }
     previous = middle;
     current = next;
   }
   line[1].pnt = verts[index].pnt;
-  NuRndrLine3d(line, (numtl_s *)SolidMtl3D, 0);
+  NuRndrLine3d((RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
 }
-
-extern "C" void NuRndrCurve(f32 *points, i32 count, i32 a, f32 b, f32 c,
-                            numtl_s *material, u32 colour, f32 d);
 
 // GLOBAL: LEGOBATMAN 0x0095fe44
 extern f32 g_unk0095fe44;
@@ -2318,7 +2306,7 @@ void DrawRopeCurvedDC(nuvtx_tc1_s *start, nuvtx_tc1_s *verts, i32 count,
     nuvec_s *p = &verts[i - 1].pnt;
     NuVec4Set(points[i], p->x, p->y, p->z, 1.0f);
   }
-  NuRndrCurve(points[0], count + 1, 3, a, g_unk0095fe44, material,
+  NuRndrCurve((CurveV4 *)points[0], count + 1, 3, a, g_unk0095fe44, material,
               0x80000000 | (shade << 16) | (shade << 8) | shade, b);
 }
 
@@ -2329,7 +2317,6 @@ extern void *things_terrain;
 
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 extern "C" void edbitsRegisterThingsScene(struct nugscn_s *scene);
-void Unk00564210(char *path, void **terrain);
 
 // FUNCTION: LEGOBATMAN 0x005b2a40
 void LoadThingsScene() {
@@ -2348,7 +2335,7 @@ void LoadThingsScene() {
   things_buffer.addr = (things_buffer.addr + 3) & ~3;
   things_terrain = TerrainInitEx(-1, &things_buffer, things_buffer_end.void_ptr,
                                  0, path, things_scene, 0, 0x14, 0x14, 0x14);
-  Unk00564210(path, &things_terrain);
+  terrainpickupinit(path, &things_terrain);
 }
 
 // FUNCTION: LEGOBATMAN 0x005b2b30
@@ -2384,8 +2371,6 @@ f32 FindReflectionNoPlatforms(nuvec_s *position) {
   return 2000000.0f;
 }
 
-void MoveSplinePosition(SPLINEPOS_s *position, f32 distance);
-
 // FUNCTION: LEGOBATMAN 0x005b2c20
 void InitSplinePosition(SPLINEPOS_s *position, nugspline_s *spline,
                         f32 distance, i32 looping) {
@@ -2412,4 +2397,4 @@ void InitSplinePosition(SPLINEPOS_s *position, nugspline_s *spline,
 void Unk_005b2cc0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x005b2cd0
-void Unk_005b2cd0(void) {}
+void Unk_005b2cd0(char *, char *) {}

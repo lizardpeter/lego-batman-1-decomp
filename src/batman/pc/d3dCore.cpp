@@ -1,6 +1,8 @@
 // batman/pc/d3dCore.cpp (leaked __FILE__ anchor 0x0052bbf0). CNuConsole
 // lives in another TU: PreInitialize does not know ExitNow never returns.
 
+#include "d3dCore_api.h"
+
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/numem.h"
 #include <math.h>
@@ -18,7 +20,12 @@
 #include "../windowoptions_unk.h"
 #include <d3d9.h>
 
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
+#include "../../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../../nu2api/nu3d/pc/nutex_pc_api.h"
+#include "../../nu2api/nu3d/unk_00528e10_api.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
+#include "../cnuconsole_unk_api.h"
+
 extern CD3DCoreGrabView g_d3dCoreGrab;
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern i32 g_unk0094c070;
@@ -1132,8 +1139,6 @@ void CD3DCore::FUN_0052ac00() {
   }
 }
 
-extern void NuEffectTexDestroy(void *p);
-
 #define D3DC_REL(o)                                                            \
   if (*(IUnknown **)((char *)this + o) != 0) {                                 \
     (*(IUnknown **)((char *)this + o))->Release();                             \
@@ -1157,13 +1162,14 @@ void CD3DCore::FUN_0052ada0() {
   D3DC_REL(0x6b8);
   for (int i = 0; i < 4; i++) {
     D3DC_REL(0x6fc + i * 4);
-    NuEffectTexDestroy(*(void **)((char *)this + 0x6ec + i * 4));
+    NuEffectTexDestroy(
+        (Unk6e47f0Tex *)*(void **)((char *)this + 0x6ec + i * 4));
     *(void **)((char *)this + 0x6ec + i * 4) = 0;
     *(int *)((char *)this + 0x730 + i * 4) = 0;
   }
   *(int *)((char *)this + 0x740) = -1;
   D3DC_REL(0x72c);
-  NuEffectTexDestroy(*(void **)((char *)this + 0x728));
+  NuEffectTexDestroy((Unk6e47f0Tex *)*(void **)((char *)this + 0x728));
   *(void **)((char *)this + 0x728) = 0;
 }
 
@@ -1319,7 +1325,6 @@ void CD3DCore::DrawGrid() {
 }
 
 extern "C" void PCDeviceSetFVFPc(DWORD fvf);
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 
 // FUNCTION: LEGOBATMAN 0x0052b2f0
 void CD3DCore::FUN_0052b2f0(char flag) {
@@ -1364,7 +1369,6 @@ void CD3DCore::FUN_0052b3f0(char flag) {
 }
 
 struct Unk_VtObj2;
-void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 struct Unk_VtObj;
 i32 FUN_00531520(Unk_VtObj *o);
 // GLOBAL: LEGOBATMAN 0x00851018
@@ -1450,8 +1454,6 @@ extern i32 g_unk029f3f74, g_unk029f3f78;
 void Unk_0071a200(f32 a, f32 b);
 void NuVpSetPosition(f32 x, f32 y);
 void NuVpSetSize2(f32 width, f32 height);
-void FUN_006ed9a0(void);
-extern "C" void NuVpSubmit(const void *viewport);
 
 // FUNCTION: LEGOBATMAN 0x0052b7b0
 void CD3DCore::FUN_0052b7b0() {
@@ -1465,7 +1467,7 @@ void CD3DCore::FUN_0052b7b0() {
   f32 y = (f32)viewport.Y * 16.0;
   NuVpSetPosition((f32)viewport.X * 16.0, y);
   NuVpSetSize2(640.0f, 224.0f);
-  FUN_006ed9a0();
+  NuVpUpdate();
   viewport.X = 0;
   viewport.Y = 0;
   viewport.Width = g_unk029f3f74;
@@ -2024,15 +2026,12 @@ struct CD3DCoreStretch2 {
   IDirect3DSurface9 *src2;
   void FUN_0052d240(struct GRAPHICS_RENDER_TEXTURE *texture);
 };
-i32 PCGraphicsEffectTextureWidth(struct GRAPHICS_RENDER_TEXTURE *texture);
-i32 PCGraphicsEffectTextureHeight(struct GRAPHICS_RENDER_TEXTURE *texture);
 extern i32 g_unk029f3f74, g_unk029f3f78;
 extern i32 g_unk0968f60, g_unk0968f64;
 
 struct Unk_VtObj;
 struct Unk_VtObj2;
 struct nueffecttex_s;
-void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531520(Unk_VtObj *o);
 void FUN_00531530(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531560(Unk_VtObj *o);
@@ -2103,7 +2102,7 @@ void CD3DCore::FUN_0052c230() {
 
   for (i = 0; i != 4; i++) {
     D3DC_REL(0x6fc + i * 4);
-    NuEffectTexDestroy(*(void **)(p + 0x6ec + i * 4));
+    NuEffectTexDestroy((Unk6e47f0Tex *)*(void **)(p + 0x6ec + i * 4));
     *(void **)(p + 0x6ec + i * 4) = 0;
     *(i32 *)(p + 0x730 + i * 4) = 0;
   }
@@ -2144,7 +2143,7 @@ void CD3DCore::FUN_0052c230() {
   }
 
   D3DC_REL(0x72c);
-  NuEffectTexDestroy(*(void **)(p + 0x728));
+  NuEffectTexDestroy((Unk6e47f0Tex *)*(void **)(p + 0x728));
   *(void **)(p + 0x728) = 0;
   if (*(i32 *)(p + 0x744) != 0) {
     void **tex = (void **)Unk006f3990(1, 1, 0xd);
@@ -2469,8 +2468,10 @@ void CD3DCoreStretch2::FUN_0052d240(struct GRAPHICS_RENDER_TEXTURE *texture) {
   PC_EFFECT_SURFACE surf;
   surf.Attach(texture, 0, 0);
   bool diff;
-  if (PCGraphicsEffectTextureWidth(texture) == g_unk029f3f74 &&
-      PCGraphicsEffectTextureHeight(texture) == g_unk029f3f78) {
+  if (PCGraphicsEffectTextureWidth((UnkGraphicsRenderTexture *)texture) ==
+          g_unk029f3f74 &&
+      PCGraphicsEffectTextureHeight((UnkGraphicsRenderTexture *)texture) ==
+          g_unk029f3f78) {
     diff = false;
   } else {
     diff = true;
@@ -2533,8 +2534,6 @@ extern void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
 extern i32 g_unk009d6970;
 
 void FUN_00528eb0(void);
-void NudxFw_D3DBeginCriticalSection(void);
-void NudxFw_D3DEndCriticalSection(void);
 void FUN_00529c90(int mode);
 u32 FUN_00532460(void);
 void NuVideoSetBrightnessPS(void);
@@ -3127,8 +3126,6 @@ void CD3DCore::FUN_0052e2d0() {
   PCDeviceCreateVertexDeclaration(g_unk0094e020, &screen_uv_declaration);
 }
 
-i32 PCGraphicsEffectTextureWidth(struct GRAPHICS_RENDER_TEXTURE *texture);
-i32 PCGraphicsEffectTextureHeight(struct GRAPHICS_RENDER_TEXTURE *texture);
 extern i32 g_unk029f3f74, g_unk029f3f78;
 
 struct CD3DCoreStretch {
@@ -3144,8 +3141,10 @@ void CD3DCoreStretch::FUN_0052d320(struct GRAPHICS_RENDER_TEXTURE *texture) {
   PC_EFFECT_SURFACE surf;
   surf.Attach(texture, 0, 0);
   bool diff;
-  if (PCGraphicsEffectTextureWidth(texture) == g_unk029f3f74 &&
-      PCGraphicsEffectTextureHeight(texture) == g_unk029f3f78) {
+  if (PCGraphicsEffectTextureWidth((UnkGraphicsRenderTexture *)texture) ==
+          g_unk029f3f74 &&
+      PCGraphicsEffectTextureHeight((UnkGraphicsRenderTexture *)texture) ==
+          g_unk029f3f78) {
     diff = false;
   } else {
     diff = true;
@@ -3174,4 +3173,4 @@ Unk_0052e4d0_s::Unk_0052e4d0_s(f32 x_, f32 y_, f32 z_, f32 w_)
 void Unk_0052e4f0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0052e500
-void Unk_0052e500(void) {}
+void Unk_0052e500(char *) {}

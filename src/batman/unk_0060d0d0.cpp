@@ -6,6 +6,9 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0060d0d0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -26,14 +29,7 @@ void Unk_SetPair_0060d0f0(i32 a, i32 b) {
 #include "leveldata_unk.h"
 
 struct NuPadUnk006dd5b0;
-void NuFParDestroy(struct NuPadUnk006dd5b0 *p);
-NUFPAR *NuFParCreate(char *filename);
-int NuFParGetLine(NUFPAR *parser);
 int NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-int NuStrICmp(const char *a, const char *b);
-int NuStrLen(const char *s);
-int NuStrCpy(char *dst, const char *src);
 void Unk_0060d010(void);
 
 // GLOBAL: LEGOBATMAN 0x00963184

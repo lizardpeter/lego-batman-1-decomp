@@ -8,6 +8,11 @@
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 
+#include "../../batman/cnuconsole_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
+#include "pc/nutex_pc_api.h"
+#include "unk_006f3b70_api.h"
+
 struct nueffecttex_s;
 struct nushaderprogram_s;
 struct UnkGraphicsRenderTexture;
@@ -23,20 +28,12 @@ struct NuPostFilter {
                    i32 dst_level, nushaderprogram_s *program,
                    nueffecttex_s *depth);
 };
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count);
 extern "C" void PCDeviceSetVertexShader(void *shader);
 extern "C" void PCDeviceSetPixelShader(void *shader);
 u32 *PCGraphicsEffectTextureSampler(UnkGraphicsRenderTexture *texture);
 void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
-void PCGraphicsBindEffectTexture(PCEffectTexView *texture, u32 stage);
-void PCGraphicsEffectTextureSetFilterFields(UnkRenderTexFilter *texture,
-                                            i32 first, i32 second, i32 third);
-void PCGraphicsEffectTextureSetLowNibbles(UnkGraphicsRenderTexture *texture,
-                                          u32 first, u32 second);
-void PCGraphicsEffectTextureSetWrapFields(UnkRenderTexWrap *texture, i32 first,
-                                          i32 second);
 void FUN_006f49e0(i32 mode);
 void FUN_006e84b0();
 void FUN_006e84a0();
@@ -46,7 +43,6 @@ struct nuvec_s;
 void Unk_006e5f60();
 i32 Unk_006e5eb0();
 void Unk_006e5fc0();
-f32 NuPowCached(f32 x, f32 y);
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 extern void *g_nutex_029dcbec;
@@ -776,7 +772,6 @@ extern "C" void PCGraphicsEffectTextureDimensions(PcEffectTextureInfo *info,
                                                   u16 shift, i32 *width,
                                                   i32 *height);
 extern "C" void PostGaussianKernel(i32 width, i32 height, f32 *taps, f32 scale);
-void FUN_006f4a80(Unk006f4a80Tex *color, Unk006f4a80Tex *depth, u32 level);
 void NuTexSetViewport(int x, int y, int w, int h);
 
 // GLOBAL: LEGOBATMAN 0x029f3e44

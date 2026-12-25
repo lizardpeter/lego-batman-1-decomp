@@ -1,9 +1,14 @@
 // gameapi/unk_006410f0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_006410f0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+
+#include "characters_unk_api.h"
+#include "terrain_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -30,8 +35,6 @@ struct Item {
 extern ItemTable *g_itemTable;
 // GLOBAL: LEGOBATMAN 0x00aca450
 extern u32 g_itemMask;
-
-extern i32 CharIDFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00641110
 void Unk_InitItemTable(char *items, i32 count) {
@@ -262,7 +265,6 @@ static i32 FindPlayerWithMask(u32 mask) {
 struct WORLDINFO_s;
 struct DETONATOR_s;
 struct nuvec_s;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 DETONATOR_s *DetonatorSys_GetList(i32 *count);
 
 struct Unk641560Det {

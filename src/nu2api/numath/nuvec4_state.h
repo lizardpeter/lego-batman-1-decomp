@@ -3,5 +3,4 @@
 
 #include "../nucore/common.h"
 
-char *FUN_006930a0(void);
-void FUN_00692d10(i32 id, void *data);
+#include "nuvec4_unk_api.h"

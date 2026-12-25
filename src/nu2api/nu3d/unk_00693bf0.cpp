@@ -1,8 +1,13 @@
 // nu2api/nu3d/unk_00693bf0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00693bf0_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+
+#include "../nucore/numem_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00693bf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

@@ -1,6 +1,8 @@
 // nu2api/numath/nuvec4_unk.cpp: VU0-named generic fallbacks after NuFsqrt
 // (0x00691b30), like saga's numaths.c.
 
+#include "nuvec4_unk_api.h"
+
 #include "../nu2api_types.h"
 #include "./nuinline_unk.h"
 #include "./nutrig_unk.h"
@@ -8,6 +10,9 @@
 #include "numath_types.h"
 #include "nuvec4.h"
 #include "nuvec4_state.h"
+
+#include "../nu3d/unk_00693bf0_api.h"
+#include "nuvec_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00691c20
@@ -66,8 +71,9 @@ void Unk_InlineUser_nuvec4_unk(f32 *v, f32 a, i32 i) {
 }
 
 // d3dx9math.h
-extern "C" numtx_s *__stdcall
-D3DXMatrixMultiply(numtx_s *out, const numtx_s *m1, const numtx_s *m2);
+extern "C" numtx_s *__stdcall D3DXMatrixMultiply(numtx_s *out,
+                                                 const numtx_s *m1,
+                                                 const numtx_s *m2);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/numaths.c
@@ -91,8 +97,6 @@ void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right) {
 }
 
 #include <stdarg.h>
-
-void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1);
 
 // FUNCTION: LEGOBATMAN 0x00691ef0
 void FUN_00691ef0(numtx_s *m, numtx_s *m0, ...) {
@@ -128,7 +132,7 @@ void NuVec4MtxTransformVU0x2(NUVEC4 *out, NUVEC4 *in, NUMTX *m) {
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/numaths.c
 // FUNCTION: LEGOBATMAN 0x00691fe0
-void NuVec4MtxTransformVU0x3(NUVEC4 *out, NUVEC4 *in, NUMTX *m) {
+extern "C" void NuVec4MtxTransformVU0x3(NUVEC4 *out, NUVEC4 *in, NUMTX *m) {
   i32 i;
   for (i = 0; i < 3; ++i) {
     f32 y =
@@ -296,8 +300,6 @@ u32 NuVecToRGBA(NUVEC *v, f32 alpha) {
 
 // TCS layout, from saga-pc nu2api/numath/nuquat.h
 
-void NuMtxInv(numtx_s *m, numtx_s *m0);
-
 #include <math.h>
 #include <string.h>
 
@@ -365,7 +367,7 @@ f32 NuVecDiffVU0(NUVEC *a, NUVEC *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692770
-f32 NuVecMagVU0(NUVEC *v) { return VecMagInl(v); }
+extern "C" f32 NuVecMagVU0(NUVEC *v) { return VecMagInl(v); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/numaths.c
@@ -415,7 +417,7 @@ void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692930
-NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b) {
+extern "C" NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b) {
   return Unk_0076a176(dst, a, b);
 }
 
@@ -444,8 +446,6 @@ static __declspec(noinline) i32 Unk_006929a0(i32 *a, i32 *b) {
 // Keeps Unk_006929a0 alive and static: it has no direct caller in the exe.
 i32 Unk_InlineUser_006929a0(i32 *a, i32 *b) { return Unk_006929a0(a, b); }
 
-void FUN_00693c70(u32 *key, ShaderMtlDescFilter *filter, i32 c);
-
 class ShaderObjectKey {
 public:
   u32 key; // 0x0
@@ -457,7 +457,7 @@ public:
 // FUNCTION: LEGOBATMAN 0x006929b0
 ShaderObjectKey::ShaderObjectKey(ShaderMtlDescFilter *filter, bool flag) {
   key = 0;
-  FUN_00693c70(&key, filter, flag != 0);
+  FUN_00693c70(&key, (PC_SHADER_MATERIAL_FILTER *)filter, flag != 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x006929e0
@@ -1003,7 +1003,7 @@ struct RenderState {
 extern "C" void PCDeviceSetVertexShader(void *shader);
 extern "C" void PCDeviceSetPixelShader(void *shader);
 // FUNCTION: LEGOBATMAN 0x006930d0
-void FUN_006930d0(ShaderPair *s) {
+extern "C" void NuShaderManagerBindShader(ShaderPair *s) {
   RenderState *r = (RenderState *)g_unk00ad3c1c;
   if (r->cur != s) {
     r->cur = s;
@@ -1044,7 +1044,6 @@ public:
   ShaderSlotEntry *Retrieve(nushadermtldesc_s const *desc, numtl_s const *mtl,
                             i32 a, i32 b, char c);
 };
-void FUN_00693c70(u32 *key, ShaderMtlDescFilter *filter, i32 c);
 
 // FUNCTION: LEGOBATMAN 0x00693130
 ShaderSlotEntry *ShaderSlotsRetr::Retrieve(nushadermtldesc_s const *desc,
@@ -1057,7 +1056,7 @@ ShaderSlotEntry *ShaderSlotsRetr::Retrieve(nushadermtldesc_s const *desc,
   u32 out;
   ShaderSlotEntry *slot;
   i32 i;
-  FUN_00693c70(&key, &filter, c != 0);
+  FUN_00693c70(&key, (PC_SHADER_MATERIAL_FILTER *)&filter, c != 0);
   for (i = 0; i < 1000; i++) {
     if (key == self->entries[i].key) {
       slot = &self->entries[i];

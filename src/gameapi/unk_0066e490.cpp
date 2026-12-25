@@ -1,10 +1,18 @@
 // gameapi/unk_0066e490.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0066e490_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "edtools/edfile_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0066e490
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -54,7 +62,6 @@ typedef struct PLUGPROGRESS_s {
   i32 b48[0x20];    // 0x48
 } PLUGPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 // GLOBAL: LEGOBATMAN 0x00967ff4
@@ -69,7 +76,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u16 EdFileReadUnsignedShort(void);
 extern "C" u8 EdFileReadUnsignedChar(void);
 
@@ -326,7 +332,6 @@ struct Unk5f1810View;
 u16 GetUnk5f1810(Unk5f1810View *p);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void *AddPulseGameMsg(void *position, f32 intensity);
-char FUN_006f2490(f32 *min, f32 *max, f32 *mtx, f32 r, i32 z);
 
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
@@ -368,7 +373,7 @@ struct Unk66e9c0Techno {
 };
 
 // FUNCTION: LEGOBATMAN 0x0066e9c0
-void Plugs_Update(Unk66e9c0World *world) {
+void Plugs_Update(Unk66e9c0World *world, void *, f32) {
   Unk66e9c0Plug *plug;
   Unk66e9c0Sys *sys;
   GameObject_s **pp;
@@ -393,7 +398,8 @@ void Plugs_Update(Unk66e9c0World *world) {
         hi[1] = plug->position.y + r;
         hi[2] = r + plug->position.z;
         NuMtxSetTranslation((NUMTX *)mtx, &plug->position);
-        plug->plugged = FUN_006f2490(lo, hi, mtx, 0.0f, 0);
+        plug->plugged = NuCameraClipTestExtents((nuvec_s *)lo, (nuvec_s *)hi,
+                                                (numtx_s *)mtx, 0.0f, 0);
         target = 0.0f;
         if (plug->active && plug->w2c == 0 && LEGOCONTEXT_SUPERCARRY != -1) {
           pp = Player;
@@ -585,7 +591,6 @@ nuvec_s *Plug_GetPos(GIZMO *gizmo) {
 }
 
 i32 Plugs_Load(void *world, void *unused);
-void Plugs_Update(void *world, void *unused, f32 dt);
 i32 Plug_GetOutput(GIZMO *gizmo, i32 output_index, i32 b);
 void Plugs_StoreProgress(void *world, void *unused, void *progress);
 void Plugs_Reset(void *world, void *unused, void *progress);
@@ -635,7 +640,7 @@ ADDGIZMOTYPE *Plugs_RegisterGizmo(i32 type_id) {
   addtype.fns.get_max_gizmos_fn = Plugs_GetMaxGizmos;
   addtype.fns.add_gizmos_fn = Plugs_AddGizmos;
   addtype.fns.early_update_fn = NULL;
-  addtype.fns.late_update_fn = Plugs_Update;
+  addtype.fns.late_update_fn = (void (*)(void *, void *, f32))Plugs_Update;
   addtype.fns.draw_fn = Plugs_Draw;
   addtype.fns.panel_draw_fn = NULL;
   addtype.fns.get_gizmo_name_fn = Plug_GetGizmoName;

@@ -1,6 +1,8 @@
 // gameapi/unk_005f8a40.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005f8a40_api.h"
+
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -8,6 +10,13 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "terrain_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005f8a20
@@ -65,7 +74,6 @@ struct WorldOffsetView {
   char pad1[0x5304 - 0x130];
   i32 enabled;
 };
-WorldOffsetView *WorldInfo_CurrentlyActive(void);
 
 extern u32 LAYER_HOVERIGNORE;
 extern u32 g_unkaca1e8;
@@ -286,7 +294,7 @@ i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode) {
 
 // FUNCTION: LEGOBATMAN 0x005f8f70
 i32 WorldApplyOffset(f32 *pos) {
-  WorldOffsetView *w = WorldInfo_CurrentlyActive();
+  WorldOffsetView *w = (WorldOffsetView *)WorldInfo_CurrentlyActive();
   if (w != 0 && w->enabled != 0) {
     pos[0] = w->inner->off_x + pos[0];
     pos[2] = w->inner->off_z + pos[2];
@@ -391,8 +399,6 @@ struct Unk5f9090View {
   f32 f220;
 };
 
-void GameAudio_PlaySfx(i32 sfx, void *position, i32 flags, i32 volume);
-
 // FUNCTION: LEGOBATMAN 0x005f9090
 void FUN_005f9090(Unk5f9090View *o, i32 flag) {
   f32 d = o->f220 - o->f21c;
@@ -402,8 +408,8 @@ void FUN_005f9090(Unk5f9090View *o, i32 flag) {
   } else {
     r = 0;
   }
-  GameAudio_PlaySfx(flag == 0 ? (r ? 0x67 : 0x65) : (r ? 0x68 : 0x66), o->v80,
-                    0, 0);
+  GameAudio_PlaySfx(flag == 0 ? (r ? 0x67 : 0x65) : (r ? 0x68 : 0x66),
+                    (nuvec_s *)o->v80, 0, 0);
 }
 
 extern f32 FRAMETIME;
@@ -561,17 +567,11 @@ struct Fpar005f95d0 {
   char pad0[0x910];
   char *word; // 0x910
 };
-Fpar005f95d0 *NuFParCreateMem(char *name, char *buffer, i32 size);
-i32 NuFParGetLine(Fpar005f95d0 *parser);
 i32 NuFParGetWord(Fpar005f95d0 *parser);
-f32 NuFParGetFloat(Fpar005f95d0 *parser);
-void NuFParDestroy(Fpar005f95d0 *parser);
 u32 SurfaceBit_FindByName(char *name);
 i16 FindGameDebris(void *page, char *name);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
-i32 FUN_005f91b0(char *name);
-i32 FUN_005f91f0(char *name);
 
 // NuFabs through an f32 result: a frame slot of its own.
 static __inline f32 Abs5f95d0(f32 f) {
@@ -587,11 +587,12 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
   if (!have_tables || g_unk00aca204 == 0) {
     return;
   }
-  Fpar005f95d0 *fp = NuFParCreateMem("terrain", buffer, 0xffff);
+  Fpar005f95d0 *fp = (Fpar005f95d0 *)NuFParCreateMem("terrain", buffer, 0xffff);
   if (fp == 0) {
     return;
   }
-  for (i32 line = NuFParGetLine(fp); line != 0; line = NuFParGetLine(fp)) {
+  for (i32 line = NuFParGetLine((nufpar_s *)fp); line != 0;
+       line = NuFParGetLine((nufpar_s *)fp)) {
     if (NuFParGetWord(fp) == 0) {
       continue;
     }
@@ -600,7 +601,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       if (NuFParGetWord(fp) == 0) {
         continue;
       }
-      i32 idx = FUN_005f91b0(fp->word);
+      i32 idx = FindNameInTable(fp->word);
       u8 *tbl = g_unk00aca200;
       if (idx == -1) {
         continue;
@@ -617,7 +618,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       if (NuStrICmp(fp->word, "layer") != 0 || NuFParGetWord(fp) == 0) {
         continue;
       }
-      i32 idx = FUN_005f91f0(fp->word);
+      i32 idx = FindNameInTable2(fp->word);
       u8 *tbl = g_unk00aca204;
       if (idx == -1) {
         continue;
@@ -650,7 +651,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
           }
         }
       } else if (NuStrICmp(fp->word, "friction") == 0) {
-        *(f32 *)(ent + 0x10) = Abs5f95d0(NuFParGetFloat(fp));
+        *(f32 *)(ent + 0x10) = Abs5f95d0(NuFParGetFloat((nufpar_s *)fp));
       } else if (NuStrICmp(fp->word, "debris") == 0) {
         if (NuFParGetWord(fp) != 0) {
           *(i16 *)(ent + 0x18) =
@@ -659,7 +660,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       }
     }
   }
-  NuFParDestroy(fp);
+  NuFParDestroy((NuPadUnk006dd5b0 *)fp);
 }
 
 extern u32 g_climbTypes_9623cc[][7];
@@ -714,7 +715,6 @@ extern i16 g_unk009618d0;
 struct Unk4b63e0View;
 void FUN_004b63e0(Unk4b63e0View *p);
 struct GameObject_s;
-void Player_ClearContext(GameObject_s *obj, i32 mode);
 
 // FUNCTION: LEGOBATMAN 0x005f9990
 i32 FUN_005f9990(char *obj, i32 flag) {
@@ -804,7 +804,7 @@ void FUN_005f9b90(char *obj) {
     }
   }
   if (*(u8 *)(obj + 0x24d) != 0) {
-    GameAudio_PlaySfx(0x98, obj + 0x19c, 0, 0);
+    GameAudio_PlaySfx(0x98, (nuvec_s *)(obj + 0x19c), 0, 0);
   }
 }
 
@@ -940,4 +940,4 @@ void InitSurfaceInfo(GameObject_s *game_object) {
 void Unk_005fa120(void) {}
 
 // FUNCTION: LEGOBATMAN 0x005fa130
-void Unk_005fa130(void) {}
+void Unk_005fa130(char *) {}

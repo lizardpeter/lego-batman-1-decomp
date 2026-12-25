@@ -6,6 +6,8 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "shop_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00514520
 static __declspec(noinline) void NuMtxCopyInline(f32 *dst, f32 *src);
@@ -327,7 +329,6 @@ struct Unk00514b20 {
 // FUNCTION: LEGOBATMAN 0x00514b20
 i32 Unk00514b20::IsAboveEpsilon() { return v > 0.001f; }
 
-i32 GetUnk009ccce8();
 i32 GetUnk009ccbd4();
 
 struct Unk00514b40 {

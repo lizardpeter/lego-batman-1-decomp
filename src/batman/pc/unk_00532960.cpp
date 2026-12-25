@@ -7,6 +7,9 @@
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 
+#include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../../nu2api/nucore/nutime_unk_api.h"
+
 extern i32 g_unk0094e494;
 
 // FUNCTION: LEGOBATMAN 0x00532494
@@ -132,9 +135,6 @@ struct NUTIME_ {
 };
 // GLOBAL: LEGOBATMAN 0x009d6d0c
 extern NUTIME_ g_unk009d6d0c;
-void NuTimeGet(NUTIME_ *t);
-void NuTimeSub(NUTIME_ *t, NUTIME_ *a, NUTIME_ *b);
-f32 NuTimeSeconds(NUTIME_ *t);
 // GLOBAL: LEGOBATMAN 0x0094c0cc
 extern i32 g_unk0094c0cc;
 extern "C" void oaStartBenchmark();
@@ -142,7 +142,7 @@ extern "C" void oaEndBenchmark();
 
 // FUNCTION: LEGOBATMAN 0x00532a30
 void FUN_00532a30() {
-  NuTimeGet(&g_unk009d6d0c);
+  NuTimeGet((nutime_s *)&g_unk009d6d0c);
   oaStartBenchmark();
 }
 
@@ -156,9 +156,9 @@ void FUN_00532a50() {
 f32 FUN_00532a60() {
   NUTIME_ now;
   NUTIME_ diff;
-  NuTimeGet(&now);
-  NuTimeSub(&diff, &now, &g_unk009d6d0c);
-  return NuTimeSeconds(&diff);
+  NuTimeGet((nutime_s *)&now);
+  NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
+  return NuTimeSeconds((nutime_s *)&diff);
 }
 
 // FUNCTION: LEGOBATMAN 0x00532a90
@@ -455,7 +455,7 @@ void FUN_005332c0(const char *name) {
 
 // FUNCTION: LEGOBATMAN 0x005332e0
 void FUN_005332e0() {
-  NuTimeGet(&g_unk009d6d0c);
+  NuTimeGet((nutime_s *)&g_unk009d6d0c);
   oaStartBenchmark();
 }
 
@@ -469,9 +469,9 @@ void FUN_00533300() {
 f32 FUN_00533310() {
   NUTIME_ now;
   NUTIME_ diff;
-  NuTimeGet(&now);
-  NuTimeSub(&diff, &now, &g_unk009d6d0c);
-  return NuTimeSeconds(&diff);
+  NuTimeGet((nutime_s *)&now);
+  NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
+  return NuTimeSeconds((nutime_s *)&diff);
 }
 
 // The command loop's buffer.
@@ -532,16 +532,16 @@ void RunCommandLoop() {
 void FUN_00533400() {
   NUTIME_ now;
   NUTIME_ diff;
-  NuTimeGet(&now);
-  NuTimeSub(&diff, &now, &g_unk009d6d0c);
-  oaDisplayFrame(NuTimeSeconds(&diff));
+  NuTimeGet((nutime_s *)&now);
+  NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
+  oaDisplayFrame(NuTimeSeconds((nutime_s *)&diff));
 }
 
 // FUNCTION: LEGOBATMAN 0x00533450
 void FUN_00533450() {
   NUTIME_ now;
   NUTIME_ diff;
-  NuTimeGet(&now);
-  NuTimeSub(&diff, &now, &g_unk009d6d0c);
-  oaDisplayFrame(NuTimeSeconds(&diff));
+  NuTimeGet((nutime_s *)&now);
+  NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
+  oaDisplayFrame(NuTimeSeconds((nutime_s *)&diff));
 }

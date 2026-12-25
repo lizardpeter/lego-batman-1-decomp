@@ -1,10 +1,19 @@
 // gameapi/unk_006573a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_006573a0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/sfx_id.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "terrain_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006573a0
 static f32 NuFabs(f32 f);
@@ -64,7 +73,6 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 struct WORLDINFO_s;
 GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type_id, char *name);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
 struct WorldView2b0c {
   u8 pad[0x2b0c];
@@ -94,15 +102,8 @@ struct PulseWorld {
 
 struct APIDEBRISSYS_s;
 i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
-int NuStrCpy(char *dst, const char *src);
-int NuStrLen(const char *s);
-int NuStrICmp(const char *a, const char *b);
 int NuFParGetWord(NUFPAR *parser);
-int NuFParGetLine(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
 struct NuPadUnk006dd5b0;
-void NuFParDestroy(NuPadUnk006dd5b0 *p);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flag);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
@@ -277,10 +278,7 @@ struct PulsePlayer {
 
 i32 GizmoGetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 struct GameObject_s;
-i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, int damage, int a,
-              int b, int c);
 void KillRumble(GameObject_s *object);
 void TakeHitRumble(GameObject_s *object);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,

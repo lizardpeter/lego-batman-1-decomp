@@ -8,6 +8,16 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../gameapi/characters_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/unk_0062d7c0_api.h"
+#include "levels_unk_api.h"
+#include "text_unk_api.h"
+#include "unk_004dbbc0_api.h"
+#include "unk_005be5b0_api.h"
+
 // FUNCTION: LEGOBATMAN 0x004b69c0
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004b69e0
@@ -43,17 +53,15 @@ struct GAMEMENU_e0 {
 };
 extern GAMEMENU_e0 GameMenu[];
 extern TIMER JoinInTimer;
-void MenuRememberCursor(void *menu);
 void MenuReset(void);
-void ResetTimer(TIMER *timer, f32 reset_time);
 
 // FUNCTION: LEGOBATMAN 0x004b6a10
 __declspec(noinline) void EndMissionsMenu() {
   LevLock[3] = 1;
   LevTime[3] = 0.6f;
-  MenuRememberCursor(&GameMenu[g_unk0099e384]);
+  MenuRememberCursor((menu_s *)&GameMenu[g_unk0099e384]);
   MenuReset();
-  ResetTimer(&JoinInTimer, 0.0f);
+  ResetTimer((TIMER_s *)&JoinInTimer, 0.0f);
 }
 
 // from saga-pc legogame/missions.cpp
@@ -160,9 +168,6 @@ void MenuInitMissions(MENU *menu) {
   UpdateMissionIconX(system, 1);
 }
 
-void InitMission(MISSIONSYS *system, i32 index);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-
 // FUNCTION: LEGOBATMAN 0x004b6c00
 void MenuUpdateMissions(MENU *menu) {
   i32 previous = MissionMenuSelection;
@@ -214,7 +219,7 @@ void MenuUpdateMissions(MENU *menu) {
     }
   }
   if (start != 0) {
-    InitMission((MISSIONSYS *)MissionSys, MissionMenuSelection);
+    InitMission((MISSIONSYS_s *)MissionSys, MissionMenuSelection);
     GameAudio_PlaySfx(0x43, 0, 0, 0);
     NextArea_FreePlay = 0;
     FreePlay = 0;
@@ -325,13 +330,6 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                             u8 green, u8 blue, f32 max_width, i32 max_lines,
                             void *message_box, i32 suppress_draw, i32 alpha);
-void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
-                  nuhspecial_s *special);
-void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0,
-                           i32 back0, i32 alternate0, i32 selecting0,
-                           i32 active1, i32 select1, f32 alpha1, i32 other1,
-                           i32 back1, i32 alternate1, i32 selecting1);
 
 // from saga-pc legogame/missions.cpp
 // FUNCTION: LEGOBATMAN 0x004b6f50
@@ -442,7 +440,6 @@ struct MENU {
 };
 
 struct WORLDINFO_s;
-void FUN_0060eff0(WORLDINFO_s *world);
 void PlaySfx(char *name, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *g_unk00960894;
@@ -452,7 +449,7 @@ extern i32 BonusWinFlag;
 // FUNCTION: LEGOBATMAN 0x004b7640
 void MenuUpdateEndMission(MENU *menu) {
   if (menu->menu_time >= 5.0f) {
-    FUN_0060eff0(g_unk00960894);
+    CompleteLevel(g_unk00960894);
   } else if (menu->menu_time >= 1.5f && BonusWinFlag == 0) {
     PlaySfx("Victory", 0);
     BonusWinFlag = 1;
@@ -494,9 +491,6 @@ struct Unk4b7890Obj {
   u8 mode;
 };
 void SetBonusWinner(i32 player);
-extern "C" void NewMenuBatte(i32 a, i32 b, i32 c);
-void ClearUnk5d31f0Slots(void);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x004b7890
 void FUN_004b7890(Unk4b7890Obj *obj, i32 mode, i32 b) {
@@ -507,7 +501,7 @@ void FUN_004b7890(Unk4b7890Obj *obj, i32 mode, i32 b) {
       BonusWinner = BonusWinner == 0;
     BonusWinFlag = 0;
     NewMenuBatte(9, -1, -1);
-    ClearUnk5d31f0Slots();
+    ResetGameMessages();
     if (mode == 3)
       GameAudio_PlaySfx(0x39, 0, 0, 0);
   }
@@ -523,7 +517,6 @@ struct Unk4b7950Arg {
 i32 GetMenuID();
 extern i32 HIGHGAMEOBJECT;
 extern Unk4b7890Player *Obj;
-extern "C" Unk4b7890Player *FindGameObject(i32 id, u32 a, u32 b, u32 c, u32 d);
 
 // FUNCTION: LEGOBATMAN 0x004b7950
 void FUN_004b7950(Unk4b7950Arg *system) {
@@ -531,7 +524,7 @@ void FUN_004b7950(Unk4b7950Arg *system) {
   Unk4b7890Player *candidate;
   u64 mask;
   i32 index;
-  target = FindGameObject(*system->p4, 0, 0, 1, 0);
+  target = (Unk4b7890Player *)FindGameObject(*system->p4, 0, 0, 1, 0);
   if (system->f8 < 3.0f) {
     return;
   }
@@ -565,7 +558,7 @@ void FUN_004b7950(Unk4b7950Arg *system) {
       }
       BonusWinFlag = 0;
       NewMenuBatte(9, -1, -1);
-      ClearUnk5d31f0Slots();
+      ResetGameMessages();
       return;
     }
   }

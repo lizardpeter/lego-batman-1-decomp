@@ -10,6 +10,9 @@
 #include "shader_alloc_unk.h"
 #include <string.h>
 
+#include "../numath/nuvec_unk_api.h"
+#include "unk_00694a00_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0069cae0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -25,9 +28,6 @@ struct ShaderParamTableView {
   u8 pad0[0x130];
   i16 water_register; // 0x130: params[23]
 };
-void ShaderParamSetValuesByIndex(ShaderParamTableView *table, i32 index,
-                                 i32 first_element, i32 count,
-                                 const f32 *values);
 
 struct Unk0069cb00Material {
   u8 pad0[0x60];

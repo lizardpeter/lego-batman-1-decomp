@@ -1,6 +1,8 @@
 // gameapi/unk_006320d0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_006320d0_api.h"
+
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -9,6 +11,19 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "gameapi_types.h"
+
+#include "../batman/unk_0041d1c0_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "gizmoblowups_unk_api.h"
+#include "sfx_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_0065e670_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006320d0
 static f32 NuFabs(f32 f);
@@ -54,8 +69,6 @@ struct EntryList00632630 {
   i16 count;
 };
 
-void *GameBufferAlloc(void *buf, void *buf_end, i32 size);
-
 struct FUN_00632110_sys {
   char *forces;
   short count;
@@ -76,11 +89,12 @@ struct FUN_00632110_ctx {
 void FUN_00632110(FUN_00632110_ctx *w) {
   w->sys = 0;
   if ((u8)w->info[0x11b] > 0) {
-    w->sys = (FUN_00632110_sys *)GameBufferAlloc(w->buf104, w->buf108, 8);
+    w->sys = (FUN_00632110_sys *)GameBufferAlloc((variptr_u *)w->buf104,
+                                                 (variptr_u *)w->buf108, 8);
     w->sys->pad6 = 0;
     w->sys->count = (u8)w->info[0x11b];
-    w->sys->forces =
-        (char *)GameBufferAlloc(w->buf104, w->buf108, w->sys->count * 0xa84);
+    w->sys->forces = (char *)GameBufferAlloc(
+        (variptr_u *)w->buf104, (variptr_u *)w->buf108, w->sys->count * 0xa84);
     for (i32 i = 0; i < w->sys->count; i++) {
       *(i32 *)(w->sys->forces + i * 0xa84 + 0xa64) = -1;
       *(i32 *)(w->sys->forces + i * 0xa84 + 0xa68) = -1;
@@ -115,14 +129,11 @@ struct RailSys00632230 {
 struct Rail00632230World;
 struct Big006326e0;
 extern Big006326e0 *g_unk00ab364c;
-Rail00632230World *WorldInfo_CurrentlyActive(void);
-void FUN_00427de0(char *obj, i32 a, i32 b, i32 c);
-void *edSpline_SplineFind(Rail00632230World *owner, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00632230
 i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
   char name[32];
-  Rail00632230World *world = WorldInfo_CurrentlyActive();
+  Rail00632230World *world = (Rail00632230World *)WorldInfo_CurrentlyActive();
   if (sys != 0 && sys->count != 0 && obj != 0) {
     i32 i;
     char *e = 0;
@@ -148,9 +159,10 @@ i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
     if (arg != -1) {
       *(i32 *)(e + 0xa6c) = arg;
     }
-    FUN_00427de0(obj, -1, *(i16 *)(obj + 0x15b0), 1);
+    NewPlayerCharacter(obj, -1, *(i16 *)(obj + 0x15b0), 1);
     NuSPrintf(name, "rail_%d", i + 1);
-    *(void **)(e + 0xa60) = edSpline_SplineFind(world, name);
+    *(void **)(e + 0xa60) =
+        edSpline_SplineFind((Unk0065ecb0Owner *)world, name);
     return i;
   }
   return -1;
@@ -182,9 +194,6 @@ void Rail_Reset(List006323a0 *list) {
 
 struct CHARACTERMODEL_s;
 struct MINIANIMPACKET_s;
-void UpdateMiniAnimPacket(CHARACTERMODEL_s *model,
-                          MINIANIMPACKET_s *mini_packet, f32 frame_step,
-                          f32 movement_speed, f32 blend_step);
 struct Obj00632480 {
   char pad0[0x1fc];
   u32 flags;
@@ -243,12 +252,13 @@ void RailSys_Update(List00632480 *list, f32 blend) {
             u16 m = apicharsys->map[c];
             if (m != 0xffff) {
               UpdateMiniAnimPacket(
-                  (CHARACTERMODEL_s *)(apicharsys->models + (i16)m * 0x6c),
+                  (CHARACTER_MODEL_LAYERS *)(apicharsys->models +
+                                             (i16)m * 0x6c),
                   (MINIANIMPACKET_s *)e->pk1, FRAMETIME * g_unk008522b0, 1.0f,
                   blend);
               UpdateMiniAnimPacket(
-                  (CHARACTERMODEL_s *)(apicharsys->models +
-                                       (i16)apicharsys->map[c] * 0x6c),
+                  (CHARACTER_MODEL_LAYERS *)(apicharsys->models +
+                                             (i16)apicharsys->map[c] * 0x6c),
                   (MINIANIMPACKET_s *)e->pk2, FRAMETIME * g_unk008522b0, 1.0f,
                   blend);
             }
@@ -363,10 +373,6 @@ struct DrawRailSparksWorld {
   char pad0[0x138];
   char *p138;
 };
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, f32 *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
-void ConstantRumble(void *obj, f32 a, f32 b);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x00632800
@@ -392,25 +398,25 @@ void DrawRailSparks(List006326a0 *list, i32 index, char *obj) {
   if ((mask & 1) && *(i32 *)(*(char **)(obj + 0x50) + 0x1c) != 0) {
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
-        (f32 *)(obj + 0xc48), 0x28, FRAMETIME, 0, 0, 0);
+        (nuvec_s *)(obj + 0xc48), 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 2) && *(i32 *)(*(char **)(obj + 0x50) + 0x20) != 0) {
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
-        (f32 *)(obj + 0xc88), 0x28, FRAMETIME, 0, 0, 0);
+        (nuvec_s *)(obj + 0xc88), 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 4) && *(i32 *)(*(char **)(obj + 0x50) + 0x24) != 0) {
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
-        (f32 *)(obj + 0xcc8), 0x28, FRAMETIME, 0, 0, 0);
+        (nuvec_s *)(obj + 0xcc8), 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 8) && *(i32 *)(*(char **)(obj + 0x50) + 0x28) != 0) {
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
-        (f32 *)(obj + 0xd08), 0x28, FRAMETIME, 0, 0, 0);
+        (nuvec_s *)(obj + 0xd08), 0x28, FRAMETIME, 0, 0, 0);
   }
   if (mask != 0) {
-    ConstantRumble(obj, 0.25f, 0.0f);
+    ConstantRumble((GameObject_s *)obj, 0.25f, 0.0f);
     PlaySfxById(GetSfxId("sparks"), (nuvec_s *)(obj + 0x5c));
     PlaySfxById(GetSfxId("minecart_wheels_squeal"), (nuvec_s *)(obj + 0x5c));
   }
@@ -455,11 +461,6 @@ struct Unk632a00Rd {
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
-f32 NuSpecialGetAnimEndFrame(void *special);
-void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flag);
-void FUN_005de070(char *a, char *b);
 
 // FUNCTION: LEGOBATMAN 0x00632a00
 i32 MovePlayer_Rails(GameObject_s *object) {
@@ -581,7 +582,8 @@ i32 MovePlayer_Rails(GameObject_s *object) {
               if (NuSpecialExistsFn(
                       (nuhspecial_s *)((char *)&sys->entries[idx] + 0xc))) {
                 sp = (nuhspecial_s *)((char *)&sys->entries[idx] + 0xc);
-                x = (f32)(NuSpecialGetAnimEndFrame(sp) + (x - 2.0));
+                x = (f32)(NuSpecialGetAnimEndFrame((SpecialEndView *)sp) +
+                          (x - 2.0));
               } else {
                 x = 1.0f;
               }
@@ -630,7 +632,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
           NuSpecialGetVisibilityFn((nuhspecial_s *)&sys->entries[idx]);
         }
       }
-      FUN_005de070(g_unk00960894, (char *)object);
+      FUN_005de070((WORLDINFO_s *)g_unk00960894, (GameObject_s *)object);
       return 1;
     }
   }

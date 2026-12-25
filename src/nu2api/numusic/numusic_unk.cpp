@@ -18,12 +18,17 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "../../batman/pc/nusound_api.h"
+#include "../nu3d/nuanim_gen_api.h"
+#include "../nu3d/nuspecial_unk_api.h"
+#include "../nucore/numem_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00536270
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloatRDP(NUFPAR *parser);
 typedef void (*NUFPCOMFN)(NUFPAR *parser);
 NUFPCOMFN NuFParSetInterpreterErrorHandler(NUFPCOMFN handler);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
@@ -50,10 +55,7 @@ static void Unk00536250(...) {}
 // FUNCTION: LEGOBATMAN 0x00536260
 extern "C" void PCMusicTrackNotFound(...) {}
 
-extern "C" {
-void NuSound3PauseStereoStream(i32 index);
-void NuSound3ResumeStereoStream(i32 index);
-}
+extern "C" {}
 
 // GLOBAL: LEGOBATMAN 0x009e7c14
 static NuMusic *the_music_player = 0;
@@ -261,7 +263,7 @@ i32 NuMusic::StopAll(i32 mode) {
        ++voice_index, ++voice) {
     if (voice->status != NUMUSIC_VOICE_IDLE_PENDING &&
         voice->status != NUMUSIC_VOICE_IDLE) {
-      NuSoundUnk00535660(voice->stream_index * 2);
+      NuSound3StopStereoStream(voice->stream_index * 2);
       voice->SetStatusFn(NUMUSIC_VOICE_IDLE, 0x398);
       voice->track_index = 0;
       memset(voice->tracks, 0, sizeof(voice->tracks));
@@ -295,13 +297,13 @@ i32 NuMusic::StopTrack(u32 class_mask, i32 fade) {
               voice->flags_word |= 1;
               voice->fade_rate = -1.0f;
             } else {
-              NuSoundUnk00535660(voice->stream_index * 2);
+              NuSound3StopStereoStream(voice->stream_index * 2);
               voice->SetStatusFn(0, 0x3c9);
             }
             changed = 1;
           } else if (voice->status == NUMUSIC_VOICE_PAUSED_PENDING ||
                      voice->status == NUMUSIC_VOICE_PAUSED) {
-            NuSoundUnk00535660(voice->stream_index * 2);
+            NuSound3StopStereoStream(voice->stream_index * 2);
             voice->SetStatusFn(0, 0x3cf);
             changed = 1;
           }
@@ -641,9 +643,6 @@ void NuMusic::BuildSoundTable(VARIPTR *cursor, VARIPTR end) {
   cursor->void_ptr = &fileinfo[count];
 }
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 // The top-level command table (NUFPCOMJMP).
 // GLOBAL: LEGOBATMAN 0x0094ec30
 extern u8 top_jmp_tab[];
@@ -675,7 +674,7 @@ void NuMusic::InitData(const char *file, VARIPTR *cursor, VARIPTR end) {
       NuFParInterpretWordCTX(parser, this);
       NuFParGetLine(parser);
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
   NuFParSetInterpreterErrorHandler(NULL);
   if (album_count == 0 || track_count == 0) {
@@ -824,17 +823,8 @@ void NuMusic::SetClassVolume(u32 class_mask, f32 volume) {
 }
 
 typedef struct vufnt_s VUFNT;
-extern "C" void NuSound3GetStreamInfo(i32 stream_index, void *info);
-void NuQFntPushPrintMode(u32 mode);
-void NuQFntPushCoordinateSystem(i32 mode);
-void NuQFntSet(VUFNT *font);
-void NuQFntSetPointSize(VUFNT *font, f32 width, f32 height);
-void NuQFntSetScale(VUFNT *font, f32 x_scale, f32 y_scale);
-void NuQFntSetColour(VUFNT *font, u32 colour);
 void NuQFntPrintEx(VUFNT *font, i32 x, i32 y, i32 alignment, const char *format,
                    ...);
-f32 NuQFntHeight(VUFNT *font);
-void NuQFntPopPrintMode();
 
 extern "C" {
 // GLOBAL: LEGOBATMAN 0x0094eb94
@@ -929,8 +919,6 @@ extern "C" f32 numusicGetDuckVolume() {
 
 i32 NuSound3InitV(VARIPTR *, VARIPTR, i32, i32, ...);
 
-extern "C" int _NuSoundInitPS(int *params);
-
 // TCS layout, from saga-pc nu2api/numusic_gen.h
 struct PC_SOUND_INIT_CONFIG {
   i32 cursor;
@@ -1001,7 +989,7 @@ int NuSoundInitV(int cursor, int end, int device_parameter, int token, ...) {
     token = va_arg(args, i32);
   }
   va_end(args);
-  return _NuSoundInitPS((int *)&config);
+  return NuSoundInitPS((UnkNuSoundInitParam *)&config);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -1139,7 +1127,7 @@ i32 NuMusic::Voice::Load(Track *track, i32 subtrack) {
     return 0;
   }
   track_index = track->clazz == 8;
-  NuSoundUnk00535660(stream_index * 2);
+  NuSound3StopStereoStream(stream_index * 2);
   tracks[track_index] = track;
   track_sub[track_index] = subtrack;
   flags_word &= ~2;
@@ -1161,7 +1149,7 @@ i32 NuMusic::Voice::Unload() {
       track_index--;
       if (tracks[track_index] != NULL) {
         gain = 0.0f;
-        NuSoundUnk00535660(stream_index * 2);
+        NuSound3StopStereoStream(stream_index * 2);
         i32 result = FUN_00537b10(
             2, stream_index, 3,
             tracks[track_index]->file_indexes[track_sub[track_index]], 9, 0, 6,
@@ -1208,7 +1196,6 @@ i32 NuMusic::Voice::Cue() {
   return -6;
 }
 
-int NuSoundUnk00535680(int which);
 int NuSoundGetStateUnk(int which);
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -1250,7 +1237,7 @@ i32 NuMusic::Voice::Play() {
     status = NUMUSIC_VOICE_IDLE;
   }
   if (status == NUMUSIC_VOICE_PAUSED) {
-    NuSoundUnk00535680(stream_index * 2);
+    NuSound3ResumeStereoStream(stream_index * 2);
     SetStatusFn(NUMUSIC_VOICE_PLAYPENDING, 0x17c);
     return 1;
   }
@@ -1273,8 +1260,6 @@ i32 NuMusic::Voice::Play() {
 
 extern const f64 g_unk00851130; // 0.0
 extern f32 g_unk0094eb90;       // PCMusicDuckOverride
-int NuSoundUnk005356a0(int which);
-void NuSoundUnk005356c0(int which, int vol);
 
 // Voice::SetStatusFn, expanded in place where it was inlined.
 #define VOICE_STOPPED(voice)                                                   \
@@ -1342,7 +1327,7 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
         if (voice->gain == 0.0f) {
           voice->fade_rate = 0.0f;
           if ((voice->flags_word & 1) != 0) {
-            NuSoundUnk00535660(voice->stream_index * 2);
+            NuSound3StopStereoStream(voice->stream_index * 2);
             VOICE_STOPPED(voice);
             voice->flags_word &= ~1U;
           } else if (current_track->entry_count != 0) {
@@ -1357,7 +1342,7 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
               voice->SetStatusFn(NUMUSIC_VOICE_SEEKING_PENDING, 0x20b);
             }
           } else {
-            NuSoundUnk005356a0(voice->stream_index * 2);
+            NuSound3PauseStereoStream(voice->stream_index * 2);
             voice->SetStatusFn(NUMUSIC_VOICE_PAUSED, 0x210);
           }
         } else if (voice->gain == 1.0f) {
@@ -1395,7 +1380,7 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
         if (stream_status == 0) {
           voice->SetStatusFn(NUMUSIC_VOICE_PAUSED, 0x24b);
           if (voice->tracks[voice->track_index] != NULL) {
-            NuSoundUnk00535660(voice->stream_index * 2);
+            NuSound3StopStereoStream(voice->stream_index * 2);
             if (voice->tracks[voice->track_index]->clazz == 8) {
               voice->Unload();
             }
@@ -1420,8 +1405,8 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
                    music->global_attenuation;
       *(f32 *)voice->pad20 = volume;
       if (voice->last_volume != volume) {
-        NuSoundUnk005356c0(voice->stream_index * 2,
-                           (i32)((f64)volume * 16383.0));
+        NuSound3SetStreamVolume(voice->stream_index * 2,
+                                (i32)((f64)volume * 16383.0));
         voice->last_volume = *(f32 *)voice->pad20;
       }
     }

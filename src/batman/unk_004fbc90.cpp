@@ -1,10 +1,26 @@
 // batman/unk_004fbc90.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004fbc90_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
+
+#include "../gameapi/bolts_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/gizturret_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/unk_005b6c50_api.h"
+#include "../gameapi/unk_006334f0_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004fc0e0
@@ -157,11 +173,6 @@ void FreeTorpedoPacket(TORPEDOPACKET **packet) {
   }
 }
 
-void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
-                nuvec_s *position, nuvec_s *direction, f32 unused,
-                i32 player_id, f32 speed, f32 lifetime, GameObject_s *owner,
-                i32 random_types, i32 panel);
-
 extern NUVEC v010;
 
 void *GetTurretTorpedoPacket();
@@ -215,7 +226,7 @@ struct Unk004fc450Obj {
 extern u16 g_unk00936474;
 
 // FUNCTION: LEGOBATMAN 0x004fc450
-i32 Unk_004fc450(Unk004fc450Obj *obj) {
+i32 getMaxTorpedos(Unk004fc450Obj *obj) {
   if (obj != 0 && obj->f15b0 == g_unk00936474) {
     return 1;
   }
@@ -225,7 +236,6 @@ i32 Unk_004fc450(Unk004fc450Obj *obj) {
 struct nuvec_s;
 struct nuhspecial_s;
 extern "C" nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-extern "C" f32 NuSpecialGetOriginRadius(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x004fc480
 static nuvec_s *Unk_004fc480(char *obj, u8 type, f32 *radius) {
@@ -260,27 +270,20 @@ static nuvec_s *Unk_004fc480(char *obj, u8 type, f32 *radius) {
 extern WORLDINFO_s *WORLD;
 #include "../nu2api/numath/numtx.h"
 extern "C" int FUN_005f7d00(void *);
-extern int NuSpecialDrawAt(void *sp, void *mtx);
-
-extern "C" int GizObstacles_Hit(void *world, void *obstacle, void *position,
-                                void *dir, int a);
-extern int GizTurrets_Hit(void *world, void *turret, void *position, void *dir,
-                          int a);
-extern int GizmoBlowupBlowup(void *blowup, int effects, int hit_type, int a,
-                             int b, int c);
 
 // FUNCTION: LEGOBATMAN 0x004fc520
 static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
   if (obj != NULL) {
     switch (type) {
     case 1:
-      GizmoBlowupBlowup(obj, 1, 0x0b, 1, 0, 1);
+      GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj, 1, 0x0b, 1, 0, 1);
       break;
     case 2:
-      GizTurrets_Hit(WORLD, obj, pos, dir, -1);
+      GizTurrets_Hit(WORLD, (GIZTURRET_s *)obj, (nuvec_s *)pos, (i32)dir, -1);
       break;
     case 3:
-      GizObstacles_Hit(WORLD, obj, pos, dir, -1);
+      GizObstacles_Hit(WORLD, (GIZOBSTACLE_s *)obj, (nuvec_s *)pos, (i32)dir,
+                       -1);
       break;
     }
   }
@@ -412,8 +415,6 @@ extern f32 g_unk00945000;
 i32 NuAngAdd(i32 a, i32 b);
 void GetRotationAngles(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
-                                       f32 time, u16 a, u16 b, void *c);
 
 // The twin's object is the parameter itself (a local copy changes operand
 // order), but GameObject_s is the shared header's type: view it in place.
@@ -651,8 +652,6 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
 extern NUVEC v000;
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
-                                       f32 time, u16 a, u16 b, void *c);
 
 struct TorpBoltOwner {
   char pad0[0x80];
@@ -889,9 +888,6 @@ void TorpedoHitTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
 }
 
 void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet);
-void Bolt_End(struct bolt_s *bolt, i32 run_callback);
-i32 FUN_005eb160(struct bolt_s *bolt, NUVEC *points, NUVEC *minimum,
-                 NUVEC *maximum, f32 radius, i32 flags);
 
 // FUNCTION: LEGOBATMAN 0x004fd9a0
 void Unk_004fd9a0(void) {}
@@ -967,7 +963,6 @@ f32 Torpedo_Scale(TorpBolt *bolt) {
 struct GAMECAMERA_s;
 struct EXPLOSION;
 struct GameObject_s;
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
@@ -1002,8 +997,6 @@ extern Unk004fdce0BoltSys *g_unk00962094;
 extern i32 g_unk00961c0c, g_unk00961c10, g_unk00961c38, g_unk00961c3c,
     g_unk00961c40, g_unk00961c44;
 extern u16 g_unk009364c0, g_unk0093648c, g_unk009364c4, g_unk00936548;
-Unk004fdce0Bolt *FUN_005ebf50(char *owner, nuvec_s *pos, f32 *mtx, i32 type_id,
-                              u32 hit_flags);
 void Hint_SetComplete(i32 id);
 
 struct Unk004fdce0Obj {
@@ -1035,21 +1028,28 @@ void FUN_004fdce0(Unk004fdce0Obj *obj) {
   NuMtxSetRotationYInline(m, angle);
   bolt = 0;
   if (obj->f1600 >= 0) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, obj->f1600, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       obj->f1600, 0);
   } else if (WORLD != 0 && WORLD->area != 0 &&
              (*((u8 *)WORLD->area + 0x7c) & 4) != 0) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, g_unk00961c0c, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       g_unk00961c0c, 0);
   } else if (obj->f15b0 == g_unk009364c0) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, g_unk00961c38, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       g_unk00961c38, 0);
   } else if (obj->f15b0 == g_unk00936474) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, g_unk00961c3c, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       g_unk00961c3c, 0);
   } else if (obj->f15b0 == g_unk0093648c) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, g_unk00961c40, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       g_unk00961c40, 0);
   } else if (obj->f15b0 == g_unk009364c4 || obj->f15b0 == g_unk00936548) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, g_unk00961c44, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       g_unk00961c44, 0);
   }
   if (bolt == 0) {
-    bolt = FUN_005ebf50((char *)obj, &pos, m, g_unk00961c10, 0);
+    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                                       g_unk00961c10, 0);
   }
   if (bolt != 0) {
     bolt->f0 |= 0x400000000ULL;
@@ -1116,20 +1116,10 @@ struct BoltSlotFind;
 BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 struct nupad_s;
 struct CHEAT_s;
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void NewRumble(nupad_s *pad, float strength, i32);
-void NewBuzz(nupad_s *pad, float duration, i32);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
-i32 Cheat_IsOn(CHEAT_s *cheat);
 i32 qrand(void);
-void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count,
-                                 i16 z_rotation, i16 y_rotation);
 // GLOBAL: LEGOBATMAN 0x00961c0c
 extern i32 g_unk00961c0c;
-void *AddGameMessage(char *text, nuvec_s *position, float scale,
-                     nuvec_s *target_position, float target_scale,
-                     unsigned char red, unsigned char green, unsigned char blue,
-                     u32 flags, float duration);
 struct Owner004919b0;
 struct Entry004919b0 {
   char pad0[0x10];
@@ -1268,7 +1258,7 @@ static __declspec(noinline) void Unk_004fe0b0(f32 *dst) {
 void Unk_InlineUser_004fe0b0(f32 *dst) { Unk_004fe0b0(dst); }
 
 // FUNCTION: LEGOBATMAN 0x004fe0c0
-void Unk_004fe0c0(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
+void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
   if (obj->packet == NULL) {
     return;
   }

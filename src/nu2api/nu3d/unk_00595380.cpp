@@ -1,6 +1,8 @@
 // nu2api/nu3d/unk_00595380.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00595380_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include <d3d9.h>
@@ -48,11 +50,10 @@ struct Unk595Buffer {
   virtual void *__stdcall GetBufferPointer();
 };
 
-extern "C" long __stdcall
-D3DXCompileShader(const char *source, u32 length, const void *defines,
-                  void *include, const char *function_name, const char *profile,
-                  u32 flags, Unk595Buffer **shader, Unk595Buffer **errors,
-                  void **constants);
+extern "C" long __stdcall D3DXCompileShader(
+    const char *source, u32 length, const void *defines, void *include,
+    const char *function_name, const char *profile, u32 flags,
+    Unk595Buffer **shader, Unk595Buffer **errors, void **constants);
 
 // GLOBAL: LEGOBATMAN 0x0095e980
 extern D3DVERTEXELEMENT9 g_unk0095e980[];

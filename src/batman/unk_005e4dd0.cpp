@@ -1,6 +1,8 @@
 // The rest of this TU is the Mac's Tubes file (Tubes_Load ..
 // Tubes_RegisterGizmo 0x5e5d70); callbacks named by their RegisterGizmo slot.
 
+#include "unk_005e4dd0_api.h"
+
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
@@ -15,6 +17,12 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "players_unk_api.h"
 
 typedef struct TUBE_s {
   char name[0x10];  // 0x00
@@ -42,7 +50,6 @@ typedef struct TUBEPROGRESS_s {
   u32 active[1];  // 0x04
 } TUBEPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 // GLOBAL: LEGOBATMAN 0x009617e4
@@ -52,7 +59,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
@@ -455,8 +461,6 @@ i32 BitsObj005e57f0Test(BitsObj005e57f0 *o, i32 idx) {
 }
 
 struct GameObject_s;
-void Player_ClearContext(struct GameObject_s *obj, i32 mode);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 struct Unk5e5850Obj {
   char pad0[0x80];
@@ -802,7 +806,6 @@ struct HeadObj {
 
 // GLOBAL: LEGOBATMAN 0x00a94740
 extern HeadApiCharSys *g_headApiCharSys;
-void PlayFootStepSfx(HeadObj *object);
 
 // FUNCTION: LEGOBATMAN 0x005e5e90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -906,7 +909,7 @@ void AddFootSteps(HeadObj *object) {
     }
   }
   if (crossed) {
-    PlayFootStepSfx(object);
+    PlayFootStepSfx((GameObject_s *)object);
   }
 }
 
@@ -1469,7 +1472,6 @@ struct Unk5e76b0Obj {
   char packet[0x4c];
   Unk5e76b0Sub *sub;
 };
-extern "C" i32 CurrentAnim(void *packet);
 
 // A range with an end past 1.0 and below its start wraps around; an end up to
 // 1.0 below the start is open.
@@ -1489,7 +1491,7 @@ static __forceinline i32 Unk5e76b0InRange(f32 t, const Unk5e76b0Ent *e,
 i32 FUN_005e76b0(Unk5e76b0Obj *o) {
   if (o->sub->list == 0)
     return 0;
-  i32 cur = CurrentAnim(o->packet);
+  i32 cur = CurrentAnim((ANIMPACKET_s *)o->packet);
   if (cur == -1)
     return 0;
   f32 *pt = AnimPlaying((ANIMPACKET_s *)o->packet, cur, 1, 0);
@@ -1518,7 +1520,7 @@ i32 FUN_005e76b0(Unk5e76b0Obj *o) {
 i32 FUN_005e7810(Unk5e76b0Obj *o) {
   if (o->sub->list == 0)
     return 0;
-  i32 cur = CurrentAnim(o->packet);
+  i32 cur = CurrentAnim((ANIMPACKET_s *)o->packet);
   if (cur == -1)
     return 0;
   f32 *pt = AnimPlaying((ANIMPACKET_s *)o->packet, cur, 1, 0);
@@ -1561,11 +1563,7 @@ struct Unk5e7980Fpar {
   char pad0[0x910];
   char *word;
 };
-extern "C" Unk5e7980Fpar *NuFParCreate(char *filename);
-extern "C" int NuFParGetLine(Unk5e7980Fpar *parser);
 extern "C" int NuFParGetWord(Unk5e7980Fpar *parser);
-extern "C" void NuFParDestroy(Unk5e7980Fpar *parser);
-extern "C" i32 ActionFromName(const char *name);
 
 // FUNCTION: LEGOBATMAN 0x005e7980
 void Unk_LoadActionIndex(char *filename, char **arena) {
@@ -1573,9 +1571,9 @@ void Unk_LoadActionIndex(char *filename, char **arena) {
   g_unk00ac7580 = (Unk005e7ab0Entry *)*arena;
   g_unk00ac7584 = 0;
   if (filename) {
-    Unk5e7980Fpar *parser = NuFParCreate(filename);
+    Unk5e7980Fpar *parser = (Unk5e7980Fpar *)NuFParCreate(filename);
     if (parser) {
-      while (NuFParGetLine(parser)) {
+      while (NuFParGetLine((nufpar_s *)parser)) {
         if (NuFParGetWord(parser) && NuStrICmp(parser->word, "index") == 0 &&
             NuFParGetWord(parser)) {
           int index = NuAToI(parser->word);
@@ -1591,7 +1589,7 @@ void Unk_LoadActionIndex(char *filename, char **arena) {
           }
         }
       }
-      NuFParDestroy(parser);
+      NuFParDestroy((NuPadUnk006dd5b0 *)parser);
       if (g_unk00ac7584 > 0) {
         *arena = (char *)(g_unk00ac7580 + g_unk00ac7584);
         return;

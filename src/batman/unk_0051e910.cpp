@@ -1,3 +1,5 @@
+#include "unk_0051e910_api.h"
+
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -10,6 +12,12 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <windows.h>
+
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0051c6c0
@@ -1295,7 +1303,7 @@ i32 Unk_0051ea80(void) { return g_unk0094aab8; }
 void Unk_0051ea90(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0051eaa0
-void Unk_0051eaa0(void) {}
+extern "C" void NuMouseRead(void) {}
 
 // GLOBAL: LEGOBATMAN 0x009cfb20
 static u32 mbuttons = 0;
@@ -1827,7 +1835,7 @@ i32 Unk_0051f240(void) { return 0; }
 i32 Unk_0051f250(void) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x0051f2e0
-void Unk_0051f2e0(void) {}
+extern "C" void NuPadInitPS(NuPad *) {}
 
 // FUNCTION: LEGOBATMAN 0x0051f2f0
 extern "C" i32 PcInputKeyboardDeadzone(void) {
@@ -1947,8 +1955,6 @@ void PcInput_SetCtrlStringPlayer(signed char v) { g_pcInputUnk009d02a9 = v; }
 
 // FUNCTION: LEGOBATMAN 0x0051f540
 int PcInput_GetCtrlStringPlayer() { return g_pcInputUnk009d02a9; }
-
-f32 NuPowCached(f32 x, f32 y);
 
 // FUNCTION: LEGOBATMAN 0x0051f550
 extern "C" f32 PcInputRampCurve(f32 period, f32 time) {
@@ -2169,10 +2175,10 @@ extern "C" void PcKeyDown(i32 scan_code) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0051fd10
-void Unk_0051fd10(void) {}
+extern "C" void NudxInput_SetMenuInput(i32) {}
 
 // FUNCTION: LEGOBATMAN 0x0051fd20
-void Unk_0051fd20(void) {}
+extern "C" void NudxInput_Clearflags(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0051fd30
 void Unk_0051fd30(void) {}
@@ -2847,7 +2853,6 @@ static i32 PcMouseCurrentAngle;
 static i32 PcMouseTargetAngle;
 // GLOBAL: LEGOBATMAN 0x009cffa4
 static f32 PcMouseRadius;
-f32 NuPowCached(f32 x, f32 y);
 // FUNCTION: LEGOBATMAN 0x00520b70
 i32 pcfull::PC_INPUT_RUNTIME::UpdateMouse() {
   if (!(nu_keyboard_device_flags & 1) && !mouse_polled) {
@@ -3095,8 +3100,6 @@ extern i8 g_unk0094ba50[];
 extern i8 g_unk0094ba40[];
 extern char **g_unk0094aa98;
 extern const char g_str00851479[];
-int NuStrLen(const char *s);
-int NuLanguageGet(void);
 extern "C" int sprintf(char *, const char *, ...);
 
 // FUNCTION: LEGOBATMAN 0x005219d0
@@ -3485,8 +3488,8 @@ struct Unk522300View {
 };
 
 // FUNCTION: LEGOBATMAN 0x00522300
-i32 Unk_00522300(u32 excluded, u8 kinds, i32 *kind, i32 *value,
-                 i32 skip_active) {
+extern "C" i32 PcInput_ScanForAnyInput(u32 excluded, u8 kinds, i32 *kind,
+                                       i32 *value, i32 skip_active) {
   Unk522300View *runtime = (Unk522300View *)g_inputRemap;
   runtime->f4e08 = (u32)-1;
   i32 selected_kind = 0;
@@ -3818,7 +3821,7 @@ struct NuKeyboardActionState {
   i32 fallback_action;
 };
 // FUNCTION: LEGOBATMAN 0x00522720
-void PcInput_EnableKeyboards(const i16 *keys, i32 count) {
+extern "C" void PcInput_EnableKeyboards(const i16 *keys, i32 count) {
   NuKeyboardActionState *state;
   i32 i;
   i32 recognized;
@@ -5373,7 +5376,7 @@ extern PCSettingsManager g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x009d0300
 extern char g_pcInputName[];
 // FUNCTION: LEGOBATMAN 0x00523740
-void FUN_00523740(void) { g_inputRemap->FUN_00522d00(); }
+void PcInputSaveConfiguration(void) { g_inputRemap->FUN_00522d00(); }
 // GLOBAL: LEGOBATMAN 0x008514cc
 extern const f32 g_unk008514cc;
 // GLOBAL: LEGOBATMAN 0x009cff54
@@ -5410,7 +5413,6 @@ extern char g_unk00949bb8[];
 extern char g_unk00949f70[];
 extern char g_unk0094a328[];
 extern char g_unk0094a6e0[];
-i32 NuLanguageGet(void);
 
 #define SET_TEXT_INPUT_TABLES(names, labels)                                   \
   g_unk009cfae8 = (TextLabels005219d0 *)names;                                 \
@@ -5597,7 +5599,6 @@ extern "C" i32 __stdcall DirectInput8Create(void *instance, u32 version,
                                             void *outer);
 extern i32 __stdcall DIEnumDevicesCallback(const DiInstance *instance,
                                            void *unused);
-void PcInput_EnableKeyboards(const i16 *keys, i32 count);
 f32 NuTimeGetFrameTime(void);
 i32 NuPadGetPort(i32 player);
 
@@ -6198,7 +6199,7 @@ struct PcCfgLoadView {
 void FUN_00524ce0(void) { ((PcCfgLoadView *)&g_PCSettings)->FUN_00524330(); }
 
 // FUNCTION: LEGOBATMAN 0x00524cf0
-bool IsUnk0094c0bbSet(void) { return g_unk0094c0bb != 0; }
+extern "C" i32 PCSettingsUseHires(void) { return g_unk0094c0bb != 0; }
 
 #include <string.h>
 
@@ -6277,12 +6278,7 @@ void PcCfgView::FUN_00524d80(void *a, bool b, u8 c) {
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 void NuFileGetAppDirectory(char *dest);
 // GLOBAL: LEGOBATMAN 0x0094ba60
 extern char g_pcConfigKeywords[];
@@ -6368,14 +6364,14 @@ void PcCfgLoadView::FUN_00524df0() {
       return;
     }
   }
-  NuFParPushCom(fp, g_pcConfigKeywords);
+  NuFParPushCom(fp, (nufpcomjmp_s *)g_pcConfigKeywords);
   NuFParGetLine(fp);
   while (*fp->line_buf != 0) {
     NuFParGetWord(fp);
     NuFParInterpretWord(fp);
     NuFParGetLine(fp);
   }
-  NuFParDestroy(fp);
+  NuFParDestroy((NuPadUnk006dd5b0 *)fp);
   if (f47c != f47b)
     f47b = f47c;
   if (p404 != 0 && f47e != 0) {

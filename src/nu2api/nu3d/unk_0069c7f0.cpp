@@ -8,6 +8,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../nucore/numem_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0069ae20
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -393,10 +396,6 @@ public:
 
 extern "C" struct nudathdr_s *NuDatGet(void);
 extern "C" void *NuDatSet(void *header);
-int NuFileOpen(char *path, int mode);
-__int64 NuFileOpenSize(int id);
-int NuFileRead(int file, void *buf, int size);
-void NuFileClose(int file);
 bool ShaderNextDirectory(const char *list, i32 *position, char *entry);
 // Stand-in for 0x0069a950 (lives in unk_00699f00.cpp), diagnostics compiled
 // out: the varargs keep the calls.

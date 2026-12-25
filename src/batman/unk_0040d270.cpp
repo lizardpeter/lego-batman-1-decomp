@@ -1,6 +1,8 @@
 // batman/unk_0040d270.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0040d270_api.h"
+
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/numem.h"
@@ -12,6 +14,29 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
 #include "worldinfo_unk.h"
+
+#include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/screen_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/unk_005d77c0_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "creaturecrate_unk_api.h"
+#include "move_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_00430b90_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0040d270
 static f32 NuFabs(f32 f);
@@ -109,7 +134,6 @@ static i32 FUN_0040d5f0(Group40d5f0 *g, i32 id) {
 }
 
 struct CHEAT_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
 // GLOBAL: LEGOBATMAN 0x00937300
 extern CHEAT_s g_unk00937300;
 // GLOBAL: LEGOBATMAN 0x00a96020
@@ -155,8 +179,6 @@ static i32 FUN_0040d670(Batarang40d670 *b, void *selected, i32 type) {
 }
 
 #include "../nu2api/numath/nuvec.h"
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern "C" i32 TerrainPlatId(void);
 
 typedef struct DETONATOR_s {
@@ -479,10 +501,8 @@ struct BatarangView40e1e0 {
   u8 currentTarget;
 };
 
-i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk00937320;
 extern WORLDINFO_s *WORLD;
-void HitRumble(char *object);
 void Hint_SetComplete(i32 id);
 i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
 
@@ -499,7 +519,7 @@ void FUN_0040e1e0(char *object, i32 mode) {
       (f32)(*(f32 *)(object + 0x6c) * 0.5);
   (*(BatarangView40e1e0 **)(object + 0x1148))->state.velocity.z =
       (f32)(NuSinApprox(*(u16 *)(object + 0x5a) + 0x4000) * 4.0 * scale);
-  HitRumble(object);
+  HitRumble((GameObject_s *)object);
   Hint_SetComplete(0x19b);
   (*(BatarangView40e1e0 **)(object + 0x1148))->state.position =
       *(nuvec_s *)(object + 0x80);
@@ -552,8 +572,6 @@ extern const f64 g_unk00851048;
 
 extern u32 g_unk00ab0570;
 extern u32 g_unk00ab0574;
-void NuCameraTransformScreenClip(f32 *screen, f32 *world, i32 count,
-                                 void *clip);
 
 struct Unk40e510Slot {
   char *ptr;
@@ -577,7 +595,6 @@ struct Unk40e510 {
   u8 f188;
   u8 f189;
 };
-i32 FUN_0040e190(Unk40e510Inner *p);
 
 // FUNCTION: LEGOBATMAN 0x0040e510
 static i32 FUN_0040e510(Unk40e510 *o, i32 idx, nuvec_s *out) {
@@ -585,7 +602,7 @@ static i32 FUN_0040e510(Unk40e510 *o, i32 idx, nuvec_s *out) {
     *out = o->f164->pos80;
     if (*(u8 *)((char *)o->f164 + 0x1310) & 0x20) {
       Unk40e510Inner *p = o->f164;
-      i32 joint = FUN_0040e190(p);
+      i32 joint = Unk_SelectIndex_0040e190((Unk0040e190Obj *)p);
       if (joint != -1 && *(i32 *)(p->f50 + joint + 5) != 0) {
         *out = *(nuvec_s *)((char *)p + 0xbc8 + joint * 64);
       }
@@ -650,8 +667,8 @@ static void FUN_0040e670(char *obj) {
       idx = *(signed char *)(q + 0x219);
     }
     if (idx != -1 && (*(i32 **)(obj + 0x50))[5 + idx] != 0) {
-      NuCameraTransformScreenClip((f32 *)(*(char **)(obj + 0x1148) + 0xe0),
-                                  (f32 *)(obj + 0xbc8 + idx * 64), 1, 0);
+      NuCameraTransformScreenClip((nuvec_s *)(*(char **)(obj + 0x1148) + 0xe0),
+                                  (nuvec_s *)(obj + 0xbc8 + idx * 64), 1, 0);
       *(f32 *)(*(char **)(obj + 0x1148) + 0xe8) = 1.0f;
     }
   }
@@ -683,11 +700,7 @@ struct Unk0040e990Ent {
 };
 extern Unk0040e990Ent g_unk009be7dc[8];
 
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
-void GameAudio_PlaySfx(i32 sfx, void *position, i32 flags, i32 volume);
 struct ANIMPACKET_s;
-void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
 
 // FUNCTION: LEGOBATMAN 0x0040e7c0
 void FUN_0040e7c0(char *o) {
@@ -727,7 +740,7 @@ void FUN_0040e830(char *o) {
     *(u32 *)(o + 0x9e4) |= 0x40;
     *(u8 *)(o + 0x1326) = 1;
   }
-  GameAudio_PlaySfx(0x7c, o + 0x80, 0, 0);
+  GameAudio_PlaySfx(0x7c, (nuvec_s *)(o + 0x80), 0, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x0040e990
@@ -799,24 +812,22 @@ struct Unk40eb00Plr {
 extern WORLDINFO_s *WORLD;
 extern u16 g_unk009363bc;
 extern u16 g_unk009364e8;
-void _AddVariableShotDebrisEffect(i32 a, i32 b, i32 c, i32 d, i32 e);
 
 // FUNCTION: LEGOBATMAN 0x0040eb00
 static void FUN_0040eb00(Unk40eb00Plr *plr, i32 arg) {
   u16 c = plr->chr;
   if (c == g_unk009363bc || c == g_unk009364e8) {
-    _AddVariableShotDebrisEffect(((Unk40eb00Mid *)WORLD->p138)->p8->e384, arg,
-                                 3, 0, 0);
+    AddVariableShotDebrisEffect(((Unk40eb00Mid *)WORLD->p138)->p8->e384,
+                                (nuvec_s *)arg, 3, 0, 0);
   } else {
-    _AddVariableShotDebrisEffect(((Unk40eb00Mid *)WORLD->p138)->p8->e370, arg,
-                                 3, 0, 0);
+    AddVariableShotDebrisEffect(((Unk40eb00Mid *)WORLD->p138)->p8->e370,
+                                (nuvec_s *)arg, 3, 0, 0);
   }
 }
 
 struct numtx_s;
 void FUN_006858d0(numtx_s *m, i32 angle, nuvec_s *axis);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk00937320;
 
 struct BatarangRicochet40eb80 {
@@ -833,7 +844,7 @@ struct BatarangRicochet40eb80 {
 
 // Returns an i16 in the original, as move_unk.cpp's Jumping_AcosFromSin.
 static __inline i16 BatarangACos(f32 ratio) {
-  return 0x4000 - ((i16 (*)(f32))NuASin)(ratio);
+  return 0x4000 - ((i16(*)(f32))NuASin)(ratio);
 }
 
 // FUNCTION: LEGOBATMAN 0x0040eb80
@@ -894,8 +905,6 @@ void Unk_0040eee0(Unk0040eee0Obj *o) {
 }
 
 struct nuvec_s;
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern "C" i32 TerrainPlatId(void);
 struct Unk40ef70Ent {
   void *ptr;
@@ -925,8 +934,6 @@ static i32 Unk_0040ef70(char *o) {
   return 0;
 }
 
-i32 NuSpecialDrawAt(void *sp, void *mtx);
-i32 NuSpecialDrawAtAlpha(void *sp, void *mtx, f32 alpha);
 extern const f32 g_unk008510a4;
 
 struct Unk40f070Rec {
@@ -959,13 +966,16 @@ void FUN_0040f070(void) {
       NuMtxTranslate((numtx_s *)mtx, &r->pos);
       if (r->s1 != -1) {
         if (((char *)WORLD->lev_objs)[r->s1 * 16 + 0xe]) {
-          NuSpecialDrawAt((char *)WORLD->lev_objs + r->s1 * 16, mtx);
+          NuSpecialDrawAt(
+              (nuhspecial_s *)((char *)WORLD->lev_objs + r->s1 * 16),
+              (numtx_s *)mtx);
         }
       }
       if (r->s2 != -1) {
         if (((char *)WORLD->lev_objs)[r->s2 * 16 + 0xe]) {
-          NuSpecialDrawAtAlpha((char *)WORLD->lev_objs + r->s2 * 16, mtx,
-                               alpha);
+          NuSpecialDrawAtAlpha(
+              (nuhspecial_s *)((char *)WORLD->lev_objs + r->s2 * 16),
+              (numtx_s *)mtx, alpha);
         }
       }
     }
@@ -1108,7 +1118,6 @@ extern Unk40f6a0Obj *player;
 extern Unk40f6a0Obj *player2;
 extern i32 g_unk009ca7bc;
 extern i32 g_unk009ca7c0;
-extern "C" char *AISysFindArea(Unk40f6a0Sys *sys, const char *name);
 
 struct Unk40f480Sys {
   char pad0[0x5228];
@@ -1186,8 +1195,8 @@ i32 Batarang_UpdateHint(void *hint) {
         p->f257 == 0 && p->f1144 != 0) {
       if ((i32)WORLD->current_level == g_unk009ca7bc ||
           (i32)WORLD->current_level == g_unk009ca7c0) {
-        char *area =
-            AISysFindArea(((Unk40f6a0Sys *)WORLD->aiSys2bf8), "SniperArea");
+        char *area = (char *)AISysFindArea(
+            (AISYS_s *)((Unk40f6a0Sys *)WORLD->aiSys2bf8), "SniperArea");
         i32 idx = (area - ((Unk40f6a0Sys *)WORLD->aiSys2bf8)->f244) >> 6;
         if (area != 0) {
           if (player != 0 && ((1ULL << idx) & player->f278) != 0) {
@@ -1211,7 +1220,6 @@ i32 Batarang_UpdateHint(void *hint) {
 }
 
 #include "../nu2api/numath/nuvec.h"
-void KeepPointOnScreen(NUVEC *position, NUVEC *velocity);
 
 struct Unk40f840Obj {
   char pad0[0x50];
@@ -1302,8 +1310,6 @@ struct Unk40fa30Msg {
   char pad1c[0x34];
 };
 extern Unk40fa30Msg AddGameMsg_Default;
-f32 FUN_0068fd60(f32 base, f32 exponent);
-void AddGameMsg(Unk40fa30Msg *m);
 
 // FUNCTION: LEGOBATMAN 0x0040fa30
 void Unk0040fa30(char *obj, Unk40fa30Msg *msg, u8 alpha, f32 scale) {
@@ -1325,9 +1331,9 @@ void Unk0040fa30(char *obj, Unk40fa30Msg *msg, u8 alpha, f32 scale) {
                        (nuvec_s *)(*(char **)(obj + 0x1148) + i * 12 + 0xe0),
                        0) != 0.0f) {
         msg->pos = *(char **)(obj + 0x1148) + i * 12 + 0xec;
-        msg->a = (u8)(FUN_0068fd60(0.75f, (f32)j) *
+        msg->a = (u8)(NuPowCached(0.75f, (f32)j) *
                       ((g_unk00a96078 * (f64)0.2f + (f64)0.8f) * 128.0));
-        AddGameMsg(msg);
+        AddGameMsg((ADDGAMEMSG_s *)msg);
       }
       j -= 2;
       i--;
@@ -1335,7 +1341,7 @@ void Unk0040fa30(char *obj, Unk40fa30Msg *msg, u8 alpha, f32 scale) {
   }
   msg->pos = *(char **)(obj + 0x1148) + 0xe0;
   msg->a = alpha;
-  AddGameMsg(msg);
+  AddGameMsg((ADDGAMEMSG_s *)msg);
 }
 
 // GLOBAL: LEGOBATMAN 0x00935884
@@ -1355,15 +1361,10 @@ extern i32 g_unk009604e4;
 // GLOBAL: LEGOBATMAN 0x009604f0
 extern i32 g_unk009604f0;
 i32 FUN_00401064(char *obj);
-void FUN_0040101e(WORLDINFO_s *w, char *obj);
-void FUN_004019d3(char *obj);
 i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
-i32 ObjLandReady(char *obj);
-void FUN_005cf760(char *obj, i32 type, i32 sfx);
 void NewBuzzFrames(void *pad, i32 frames, i32 unused);
 i32 FUN_0073c990(f32 v);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-i32 Cheat_IsOn(CHEAT_s *cheat);
 
 #define OB(T, off) (*(T *)(o + (off)))
 
@@ -1387,7 +1388,7 @@ void FUN_0040fc20(char *o) {
   nuvec_s vec;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   f32 amp = 1.0f;
-  FUN_0040101e(world, o);
+  Unk_0040f480((Unk40f480Sys *)world, (Unk40f480Obj *)o);
   i8 st = OB(i8, 0x9db);
   if (st == 0x50 || st == 0x6c || st == 0x6f) {
     OB(u32, 0x130c) |= 0x1000000;
@@ -1491,7 +1492,8 @@ void FUN_0040fc20(char *o) {
              *(u8 *)(OB(char *, 0x1148) + 0x188) < 10)) {
           if (FUN_0040d7a0(WORLD, o, 0) && (OB(u32, 0x1fc) & 0x80)) {
             NewBuzzFrames(*(void **)OB(char *, 0x112c), 1, 0);
-            GameAudio_PlaySfx(OB(u8, 0x24c) == 1 ? 0x7b : 0x7a, o + 0x80, 0, 0);
+            GameAudio_PlaySfx(OB(u8, 0x24c) == 1 ? 0x7b : 0x7a,
+                              (nuvec_s *)(o + 0x80), 0, 0);
           }
         }
         f64 ramp = OB(f32, 0x98c) < 0.25f ? OB(f32, 0x98c) * 4.0 : 1.0f;
@@ -1512,12 +1514,12 @@ void FUN_0040fc20(char *o) {
           if (FUN_0040e510((Unk40e510 *)OB(char *, 0x1148), i,
                            (nuvec_s *)&vec)) {
             msg.pos = &vec;
-            AddGameMsg((Unk40fa30Msg *)&msg);
+            AddGameMsg((ADDGAMEMSG_s *)&msg);
           }
         }
       } else {
         if (*(u8 *)(OB(char *, 0x1148) + 0x188) > 0) {
-          FUN_004019d3(o);
+          FUN_0040e830(o);
         } else if (st == g_unk009604e4) {
           OB(u32, 0x9e4) &= 0xfffffdff;
           OB(u8, 0x9db) = 0x46;
@@ -1593,17 +1595,8 @@ void FUN_0040fc20(char *o) {
 #define SB_AT(p, o, T) (*(T *)((char *)(p) + (o)))
 
 struct CHEAT_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-void FUN_00684ad0(nuvec_s *out, nuvec_s *v, i32 a);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
-void FUN_004016e5(char *obj, nuvec_s *normal);
-void FUN_00401ea6(char *obj);
-void FUN_005d7a10(nuvec_s *segment, f32 width, u32 colour, f32 *state, i32 a,
-                  char *obj);
-void _AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, i32 a,
-                                        nuvec_s *velocity, i32 count, f32 time,
-                                        void *matrix, i32 b, i32 c, i32 d);
 
 // GLOBAL: LEGOBATMAN 0x00937320
 extern CHEAT_s g_unk00937320;
@@ -1646,7 +1639,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
   }
   if (SB_AT(obj, 0x16c, f32) < 4.0f && Unk_0040ef70(obj)) {
     NewRayCastGetImpactNormal(&normal);
-    FUN_004016e5(obj, &normal);
+    FUN_0040eb80((BatarangRicochet40eb80 *)obj, &normal);
   }
   if (!(SB_AT(obj, 0x18c, u8) & 1)) {
     NuVecSub(&dir, &pos, (nuvec_s *)(obj + 0xc8));
@@ -1666,7 +1659,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
       SB_AT(obj, 0x18b, i8)--;
     }
   } else {
-    FUN_00401ea6(obj);
+    Unk_0040eee0((Unk0040eee0Obj *)obj);
   }
   SB_AT(obj, 0xc8, f32) += SB_AT(obj, 0xd4, f32) * FRAMETIME;
   SB_AT(obj, 0xcc, f32) += SB_AT(obj, 0xd8, f32) * FRAMETIME;
@@ -1691,7 +1684,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
   offset.x = 0.1f;
   offset.y = 0.0f;
   offset.z = 0.0f;
-  FUN_00684ad0(&offset, &offset, SB_AT(obj, 0x17c, i32));
+  NuVecRotateZ(&offset, &offset, SB_AT(obj, 0x17c, i32));
   NuVecRotateY(&offset, &offset,
                SB_AT(obj, 0x182, u16) + SB_AT(obj, 0x180, u16));
   NuVecAdd(&seg[0], (nuvec_s *)(obj + 0xc8), &offset);
@@ -1729,18 +1722,18 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
       colour = 0xffffffff;
     }
   }
-  FUN_005d7a10(seg, 0.25f, colour, (f32 *)(obj + 0x174), 0, obj);
+  FUN_005d7a10(seg, 0.25f, colour, (Unk5d7ee0Node **)(obj + 0x174), 0, obj);
   for (i = 0; i < 2; i++) {
     if (amount[i] > 0.0f && effect[i] != -1 &&
         SB_AT(SB_AT(SB_AT(WORLD, 0x138, char *), 8, char *), effect[i] * 20,
               i32) != -1) {
       NuMtxSetRotationX((numtx_s *)&mtx, 0x4000);
       NuMtxRotateY((numtx_s *)&mtx, SB_AT(obj, 0x180, u16));
-      _AddVariableShotDebrisEffectTimed5(
+      AddVariableShotDebrisEffectTimed5(
           SB_AT(SB_AT(SB_AT(WORLD, 0x138, char *), 8, char *), effect[i] * 20,
                 i32),
           (nuvec_s *)(obj + 0xc8), 0, (nuvec_s *)(obj + 0xd4), (i32)amount[i],
-          FRAMETIME, (f32 *)&mtx, 0, 0x4e20, 0);
+          FRAMETIME, (numtx_s *)&mtx, 0, 0x4e20, 0);
     }
   }
   return arrived;
@@ -1832,21 +1825,9 @@ extern f32 g_unk008510d4;
 extern Unk410fe0Msg g_unk00960c98;
 
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-void HitRumble(GameObject_s *object);
 void GameCam_HitJudder(void);
-i32 FUN_00401f32(char *obj, f32 *out);
-i32 FUN_00401cbc(char *obj, char *src, f32 amount, i32 a);
-i32 FUN_0040137f(char *obj, f32 amount, char *src);
-void FUN_00401eb0(char *obj);
-i32 FUN_00402685(char *a, char *b, i32 c, i32 d, i32 e, i32 f);
-void FUN_005d5c70(char *a, char *b, i32 c);
-i32 GizmoBlowupBlowup(char *g, i32 a, i32 b, i32 c, char *d, i32 e);
 i32 ParticlesPerSecond(f32 pps, f32 frame_time);
 i32 qrand(void);
-i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,
-                      i32 weapon, i32 (*fn)(struct GAMECHARACTERDATA_s *),
-                      i32 require_all);
-i32 FindGameMsgs(i32 a, i32 b, i32 c, i32 d, void *e, void **f);
 
 static __inline char *Unk410fe0Weapon(char *o) {
   return SB_AT(o, 0x1144, char *);
@@ -1878,7 +1859,7 @@ void FUN_00410fe0(char *pl) {
   for (n = 0, e = g_unk009be678; n < 8; n++, e++) {
     if (e->active) {
       f32 t;
-      GameAudio_PlaySfx(0x7e, (char *)e + 0xc8, 0, 0);
+      GameAudio_PlaySfx(0x7e, (nuvec_s *)((char *)e + 0xc8), 0, 0);
       t = e->timer + FRAMETIME;
       e->timer = e->timer + FRAMETIME;
       if (t >= 2.0f && t > 4.0f) {
@@ -1887,11 +1868,11 @@ void FUN_00410fe0(char *pl) {
       while (e->slots[e->idx].flag != 0 && e->idx < e->count) {
         e->idx++;
       }
-      if (FUN_00401f32((char *)e, pos)) {
+      if (FUN_004108c0((char *)e, (nuvec_s *)pos)) {
         if (e->idx >= e->count) {
           char *o;
           SB_AT(e->owner, 0x1270, f32) = 0.0f;
-          HitRumble(e->owner);
+          HitRumble((GameObject_s *)e->owner);
           FUN_0040eb00((Unk40eb00Plr *)e->owner, (i32)pos);
           o = e->owner;
           if (SB_AT(SB_AT(o, 0x112c, char *), 4, u32) & g_unk0095f72c) {
@@ -1912,7 +1893,7 @@ void FUN_00410fe0(char *pl) {
               }
             }
           }
-          GameAudio_PlaySfx(0x7d, e->owner + 0x80, 0, 0);
+          GameAudio_PlaySfx(0x7d, (nuvec_s *)(e->owner + 0x80), 0, 0);
           e->active = 0;
           e->count = 0;
           e->owner = 0;
@@ -1924,7 +1905,7 @@ void FUN_00410fe0(char *pl) {
           char *tgt = sl.target;
           u8 type = sl.type;
           if (type != 3) {
-            HitRumble(e->owner);
+            HitRumble((GameObject_s *)e->owner);
             GameCam_HitJudder();
           }
           e->timer = 0.0f;
@@ -1934,11 +1915,13 @@ void FUN_00410fe0(char *pl) {
             if (SB_AT(tgt, 0x15b0, u16) == g_unk009363e8 &&
                 SB_AT(pl, 0x12c, i32) == gb && SB_AT(tgt, 0x24c, u8) == 0xff) {
               SB_AT(tgt, 0x140c, u32) |= 2;
-              FUN_00401cbc(tgt, e->owner, g_unk00935890, 0);
+              StunGameObject((GameObject_s *)tgt, (GameObject_s *)e->owner,
+                             g_unk00935890, 0);
             } else if (SB_AT(tgt, 0x15b0, u16) == g_unk009363e8 &&
                        SB_AT(tgt, 0x24c, u8) == 0xff) {
               SB_AT(tgt, 0x140c, u32) |= 1;
-              FUN_00401cbc(tgt, e->owner, g_unk00935890, 0);
+              StunGameObject((GameObject_s *)tgt, (GameObject_s *)e->owner,
+                             g_unk00935890, 0);
             } else if (SB_AT(pl, 0x12c, i32) == g_unk009ca80c &&
                        SB_AT(tgt, 0x15b0, u16) == g_unk00936438 &&
                        (SB_AT(tgt, 0x140c, u32) & 0x80000000) &&
@@ -1950,26 +1933,30 @@ void FUN_00410fe0(char *pl) {
                        SB_AT(tgt, 0x24c, u8) == 0xff) {
               SB_AT(tgt, 0x140c, u32) |= 2;
             } else if (SB_AT(tgt, 0x140c, u32) & 0x80000000) {
-              FUN_00401eb0(tgt);
+              FUN_004c1a90((JObj *)tgt);
             } else if (Cheat_IsOn(&g_unk00937310) ||
                        (Cheat_IsOn(&g_unk00937350) && e->owner != 0 &&
                         Unk410fe0Weapon(e->owner) != 0 &&
                         (SB_AT(Unk410fe0Weapon(e->owner), 0x14, u8) & 1))) {
               g_unk00ac7460 = 1;
-              FUN_00402685(e->owner, tgt, -1, 0, 0, 1);
+              ObjHitObj((GameObject_s *)e->owner, (GameObject_s *)tgt, -1, 0, 0,
+                        1);
             } else if (Cheat_IsOn(&g_unk00937360) && e->owner != 0 &&
                        Unk410fe0Weapon(e->owner) != 0 &&
                        (SB_AT(Unk410fe0Weapon(e->owner), 0x14, u8) & 0x10)) {
-              if (!FUN_0040137f(tgt, g_unk009612e4, e->owner)) {
-                FUN_00402685(e->owner, tgt, 1, 0, 0, 1);
+              if (!FreezePlayer((GameObject_s *)tgt, g_unk009612e4,
+                                (GameObject_s *)e->owner)) {
+                ObjHitObj((GameObject_s *)e->owner, (GameObject_s *)tgt, 1, 0,
+                          0, 1);
               }
             } else {
-              FUN_00402685(e->owner, tgt, 1, 0, 0, 1);
+              ObjHitObj((GameObject_s *)e->owner, (GameObject_s *)tgt, 1, 0, 0,
+                        1);
             }
           } else if (type == 1) {
-            FUN_005d5c70(pl, tgt, 0);
+            Detonator_Explode((DETWORLD_s *)pl, (DETONATOR_s *)tgt, 0);
           } else if (type == 2) {
-            GizmoBlowupBlowup(tgt, 1, 2, 2, 0, 1);
+            GizmoBlowupBlowup((GIZMOBLOWUP_s *)tgt, 1, 2, 2, 0, 1);
           }
         }
       }
@@ -2011,7 +1998,7 @@ void FUN_00410fe0(char *pl) {
           msg.f1c = g_unk008510d4;
           msg.b4e = 8;
           msg.a = 0x40;
-          AddGameMsg((Unk40fa30Msg *)&msg);
+          AddGameMsg((ADDGAMEMSG_s *)&msg);
         }
       }
     }

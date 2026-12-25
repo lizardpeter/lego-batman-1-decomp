@@ -7,6 +7,9 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include <new>
 
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0067a7f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -22,7 +25,6 @@ struct HTWORLD_s {
 };
 
 i32 NuTexRead(char *name, variptr_u *buf, variptr_u buf_end);
-void NuTexDestroy(i32 tid);
 
 class DynamicMaterialManager {
 public:
@@ -79,7 +81,6 @@ i32 DynamicMaterialManager::IsDynamicMaterial(numtl_s *mtl) {
   return 0;
 }
 
-numtl_s *NuMtlCreateEx3D(i32 count, i32 plane);
 void NuMtlUpdate(numtl_s *mtl);
 
 // FUNCTION: LEGOBATMAN 0x0067a870

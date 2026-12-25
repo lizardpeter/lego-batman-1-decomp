@@ -2,6 +2,8 @@
 // Puzzle_Draw), real name unknown. It starts at 0x676300 with this file's
 // copies of the header statics and ends at 0x678b90.
 
+#include "unk_006763d0_api.h"
+
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
@@ -20,6 +22,22 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "ai/aisys/AIBugPit_api.h"
+#include "apiobject_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_0062bf50_api.h"
+#include "utilities_unk_api.h"
 #pragma intrinsic(memcpy)
 
 extern f32 FRAMETIME;
@@ -436,25 +454,18 @@ static void Unk_PuzzleShuffle(Unk676780Obj *o, i32 count) {
 
 struct GAMECAMERA_s;
 struct GameObject_s;
-unsigned __int64 PlayerItems_GetAllCarriedItemFlags(GameObject_s *obj);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 struct Unk0062bf50;
 struct Unk0062c450Obj;
 struct Unk0062c450Target;
 struct Unk5f10f0View;
 bool IsUnk0062bf50Clear(Unk0062bf50 *p);
 Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o);
-__int64 GetUnk5f10f0(Unk5f10f0View *p);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);
-i32 ObjLandReady(char *obj);
-void FUN_0062c880(char *obj, i32 item, i32 flag);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 struct AIANTINODE;
-AIANTINODE *AIAntinodeCreateSingleFrame(NUVEC *position, f32 radius);
 f32 NuVecMagXZ(nuvec_s *v0);
 
 // GLOBAL: LEGOBATMAN 0x00960564
@@ -832,7 +843,7 @@ void FUN_00676fc0(char *obj, i32 hold) {
     GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
     return;
   }
-  if (((i32 (*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
+  if (((i32(*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
     PuzzleItemView0094 *item = FUN_00676650(obj);
     if (item != NULL) {
       FUN_0062c880(obj, (i32)item, 0x1f);
@@ -914,21 +925,12 @@ struct PuzzleSys {
 extern nuvec_s v001;
 extern f32 g_unk00a96020;
 void NuMtxSetRotationX(numtx_s *m, i32 a);
-void NuMtxRotateY(numtx_s *m, i32 a);
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 void NuMtxPreTranslate(numtx_s *m, nuvec_s *t);
 void FUN_00691da0(numtx_s *m, nuvec_s *s);
 void NuMtxPreScaleU(numtx_s *m, f32 s);
-extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,
-                                   nuvec_s *max);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
                        u32 colour);
 void SetLevelLights(void *set, f32 scale);
-void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *position, u16 x_rotation,
-                      u16 z_rotation, f32 alpha, f32 scale, i32 object0,
-                      i32 object1);
 
 // Draws the puzzles: type 1 is the "repeat the sequence" board (cells glow),
 // the others are the sliding puzzle (the empty cell is outlined).
@@ -1212,7 +1214,6 @@ typedef struct PUZZLEPROGRESS_s {
   u32 visible[1]; // 0x04
 } PUZZLEPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 // GLOBAL: LEGOBATMAN 0x00968a80
@@ -1261,7 +1262,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" u16 EdFileReadUnsignedShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 extern nuvec_s ShadNorm;
 extern f32 g_unk009ca98c;
@@ -1610,4 +1610,4 @@ ADDGIZMOTYPE *Puzzle_RegisterGizmo(i32 type_id) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00678b90
-void Unk_00678b90(void) {}
+void Unk_00678b90(char *) {}
