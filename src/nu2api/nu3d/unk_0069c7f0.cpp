@@ -5,6 +5,8 @@
 #include "../nucore/common.h"
 #include "../nucore/numem.h"
 #include "../numath/nuinline_unk.h"
+#include "graphbuilder.h"
+#include "shaderbuilder.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -355,117 +357,37 @@ bool ShaderMtlFilterView::LacksVariantAndLayerFlag12() const {
 struct nushadermtldesc_s;
 struct numtl_s;
 
-class PreInterpretor {
-public:
-  void addSymbol(char const *name, char const *value, bool constant);
-
-  u8 pad0[0xa64];
-  i32 profile; // 0xa64, shader model: 1 = 1.1, 2 = 2.0, 3 = 2.x, 4 = 3.0
-};
-
-struct ShaderParserNode;
-struct VirtualStackAllocator;
-
-class ShaderCompilerBufferAllocator {
-public:
-  void Resize(i32 size);
-  char *GetData() { return buffer; }
-  void Clear() { length = 0; }
-  void SetLength(i32 new_length) {
-    if (capacity < new_length) {
-      Resize(new_length);
-    }
-    length = new_length;
-  }
-
-  char *buffer; // 0x0
-  i32 length;   // 0x4
-  i32 capacity; // 0x8
-};
-
-class ShaderCompilerParser { // size 0x45c
-public:
-  ShaderCompilerParser();
-  ~ShaderCompilerParser();
-  void SetIncludeDirectories(const char *src);
-  ShaderParserNode *Parse(ShaderCompilerBufferAllocator *input, i32 offset,
-                          u8 emit, VirtualStackAllocator *memory);
-
-  u8 data[0x45c];
-};
-
 extern "C" struct nudathdr_s *NuDatGet(void);
 extern "C" void *NuDatSet(void *header);
 bool ShaderNextDirectory(const char *list, i32 *position, char *entry);
+// Defined in unk_00699f00.cpp; the original compiled this file in one unit with
+// it and inlined it here.
+inline void StringBuffer::SetLength(i32 new_length) {
+  if (cap < new_length) {
+    Resize(new_length);
+  }
+  len = new_length;
+}
+
 // Stand-in for 0x0069a950 (lives in unk_00699f00.cpp), diagnostics compiled
 // out: the varargs keep the calls.
 static void Unk_0069a950(...) {}
 
-class ShaderBuilderGen {
-public:
-  u8 pad4[0x100];
-  char include_directories[0x100]; // 0x104
-  u8 pad204[4];
-  ShaderParserNode *parsed_source; // 0x208
-  u8 pad20c[0xca0 - 0x20c];
-  ShaderCompilerBufferAllocator source_buffer; // 0xca0
-  u8 padcac[0xcb0 - 0xcac];
-  u8 parser_memory[4]; // 0xcb0
-
-  bool LoadFile(const char *name);
-
-  ShaderParserNode *ParseFile(const char *filename,
-                              ShaderCompilerBufferAllocator *input, i32 offset,
-                              VirtualStackAllocator *memory);
-  virtual void Vfn0();
-  virtual void Vfn1();
-  virtual void Vfn2();
-  virtual void Vfn3();
-  virtual void Vfn4();
-  // MSVC lays overloaded virtuals out in reverse: desc is slot 5, filter 6.
-  virtual void buildHeader(ShaderMtlDescFilter const *filter,
-                           PreInterpretor &interp);
-  virtual void buildHeader(nushadermtldesc_s const *desc,
-                           PreInterpretor &interp);
-};
-
-class HLSLShaderBuilder : public ShaderBuilderGen {
-public:
-  // MSVC lays overloaded virtuals out in reverse: desc is slot 5, filter 6.
-  virtual void buildHeader(ShaderMtlDescFilter const *filter,
-                           PreInterpretor &interp);
-  virtual void buildHeader(nushadermtldesc_s const *desc,
-                           PreInterpretor &interp);
-};
-
-class ShaderBuildView {
-public:
-  struct SCPNode *compile(const char *a, i32 b,
-                          struct ShaderCompilerBufferAllocator *c, i32 flags,
-                          struct SCPArena *d);
-  char pad0[0x208];
-  void *result;
-  char pad20c[0xca0 - 0x20c];
-  char buf_ca0[0x10];
-  char buf_cb0[4];
-  bool compileInto(void *a, void *b);
-};
-
 // FUNCTION: LEGOBATMAN 0x0069ae80
-bool ShaderBuildView::compileInto(void *a, void *b) {
-  result = (void *)compile((const char *)a, (i32)b,
-                           (ShaderCompilerBufferAllocator *)buf_ca0, 0x10400,
-                           (SCPArena *)buf_cb0);
-  return result != 0;
+bool ShaderBuilderGen::loadShaderGraphFromString(char *text, int length) {
+  graph =
+      loadShaderGraphFromString(text, length, source, 0x10400, graph_memory);
+  return graph != NULL;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shader_compiler.cpp
 // FUNCTION: LEGOBATMAN 0x0069aec0
-ShaderParserNode *
-ShaderBuilderGen::ParseFile(const char *filename,
-                            ShaderCompilerBufferAllocator *input, i32 offset,
-                            VirtualStackAllocator *memory) {
+PreNode *ShaderBuilderGen::loadShaderGraph(char *filename, StringBuffer &input_,
+                                           int offset,
+                                           VirtualStackAllocator &memory_) {
+  StringBuffer *input = &input_;
+  VirtualStackAllocator *memory = &memory_;
   char directory[0x100];
   char path[0x100];
   i32 position = 0;
@@ -474,7 +396,7 @@ ShaderBuilderGen::ParseFile(const char *filename,
   i32 size;
   NuDatSet(0);
   do {
-    if (!ShaderNextDirectory(include_directories, &position, directory)) {
+    if (!ShaderNextDirectory(include_directory, &position, directory)) {
       break;
     }
     sprintf(path, "%s\\%s", directory, filename);
@@ -482,7 +404,7 @@ ShaderBuilderGen::ParseFile(const char *filename,
   } while (file == 0);
   NuDatSet(dat);
   if (file == 0) {
-    Unk_0069a950(path, include_directories);
+    Unk_0069a950(path, include_directory);
   }
   size = (i32)NuFileOpenSize(file);
   if (size <= 0) {
@@ -497,7 +419,7 @@ ShaderBuilderGen::ParseFile(const char *filename,
   for (i32 i = 0; i < offset; i += 100) {
     input->GetData()[i] = '\n';
   }
-  ShaderCompilerParser parser;
+  GraphBuilder parser;
   parser.SetIncludeDirectories(directory);
   return parser.Parse(input, offset, 1, memory);
 }
@@ -520,7 +442,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
                             "COMBINE_SUBTRACT", "COMBINE_MULTIPLY"};
   const char *numbers[17] = {"0", "1",  "2",  "3",  "4",  "5",  "6",  "7", "8",
                              "9", "10", "11", "12", "13", "14", "15", "16"};
-  const i32 profile = interp.profile;
+  const i32 profile = interp.version;
   if (profile == 4) {
     interp.addSymbol("VERTEX_SHADER_VERSION", "30", false);
     interp.addSymbol("PIXEL_SHADER_VERSION", "30", false);
@@ -946,10 +868,9 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
 }
 
 // FUNCTION: LEGOBATMAN 0x0069c710
-bool ShaderBuilderGen::LoadFile(const char *name) {
-  parsed_source = ParseFile(name, &source_buffer, 0x10400,
-                            (VirtualStackAllocator *)parser_memory);
-  return parsed_source != NULL;
+bool ShaderBuilderGen::loadShaderGraph(char *name) {
+  graph = loadShaderGraph(name, source, 0x10400, graph_memory);
+  return graph != NULL;
 }
 
 struct ShaderBlob;

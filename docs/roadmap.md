@@ -11,6 +11,10 @@
       Then join the files that the original compiled as one. TT's units include many files each (saga-pc has the
       names: `nu3d_includes.cpp`, `nu3d_pc_includes.cpp`, `gameliball.cpp`, ...), which is why each library has one copy
       of the empty log functions, and why some file statics have callers in another of our files.
+      Joining also removes `VSA_IN_UNIT` (`virtualstackallocator.h`) and the second `StringBuffer::SetLength`
+      (`unk_0069c7f0.cpp`): those files saw a definition that is now in another file.
+      `VuVec` is still open. It has 14 partial copies, and no one spelling of `+` and `-` matches both
+      `players_unk.cpp` (the inline helpers) and `worldmap_unk.cpp` (member by member).
    3. Define the globals with their original values. Most start as zero. For the others the demo has 94% of
       the values (`docs/demo.md`); the target's exe is needed for the rest and to confirm them.
    4. Link with the original's libraries, resources and import list, then compare section by section and run it.

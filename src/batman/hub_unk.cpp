@@ -45,7 +45,6 @@
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "credits_unk_api.h"
-#include "hub_unk_api.h"
 #include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "shop_unk_api.h"

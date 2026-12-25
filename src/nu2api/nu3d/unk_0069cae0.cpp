@@ -215,8 +215,8 @@ static inline bool IsDigitChar(char c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0069cee0
-bool __stdcall ShaderLexicalReaderNext(ShaderCompilerBufferAllocator *input,
-                                       i32 *cursor, ShaderLexicalSlice *slice) {
+bool __stdcall ShaderLexicalReaderNext(StringBuffer *input, i32 *cursor,
+                                       ShaderLexicalSlice *slice) {
   const char *p = input->data + *cursor;
   while (*cursor < input->len &&
          ShaderLexicalClasses[(u8)*p] == SHADER_CHAR_BLANK) {

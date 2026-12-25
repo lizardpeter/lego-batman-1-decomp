@@ -6,7 +6,7 @@
 
 struct ANI3_JOINT;
 struct InstSurfSlot;
-struct ShaderConditionNode;
+struct OpNode;
 struct ShaderMacroDefinition;
 struct VirtualStackAllocator;
 struct nulight_s;
@@ -230,19 +230,6 @@ typedef struct PC_TEXTURE_ANIM_LIST {    // size 0xc
   struct PC_TEXTURE_ANIM_LIST *previous; // 0x8
 } PC_TEXTURE_ANIM_LIST;
 
-struct Named698350;
-struct ShaderCompilerDictionary {
-  Named698350 *items[0x15e]; // 0x0
-  i32 count;                 // 0x578
-  u8 pad57c[0xa38 - 0x57c];
-  char *pool; // 0xa38
-  void AppendConditionText(ShaderConditionNode *node, char *buffer);
-  bool EvaluateCondition(ShaderConditionNode *node, i32 *result);
-  struct Named698350 *Find(const char *name);
-  bool IsNumericToken(const char *s);
-  void Remove(const char *name);
-};
-
 struct ShaderLexicalSlice { // size 0x8
   const char *begin;        // 0x0
   i32 length;               // 0x4
@@ -259,16 +246,16 @@ struct ShaderLexicalSlice { // size 0x8
   bool NotEquals(const char *text);
 };
 
-struct ShaderCompilerBufferAllocator {
+struct StringBuffer {
   char *data;     // 0x0
   i32 len;        // 0x4
   i32 cap;        // 0x8
   u8 owns_memory; // 0xc
   void append(const char *s);
   void append(const char *, i32);
-  ShaderCompilerBufferAllocator(i32 size, bool owns);
-  ShaderCompilerBufferAllocator(VirtualStackAllocator &memory, i32 size);
-  ~ShaderCompilerBufferAllocator();
+  StringBuffer(i32 size, bool owns);
+  StringBuffer(VirtualStackAllocator &memory, i32 size);
+  ~StringBuffer();
   char *CopyTerminated();
   void Resize(i32 size);
   i32 Find(const char *text, i32 start);
@@ -276,12 +263,12 @@ struct ShaderCompilerBufferAllocator {
   void OverwriteText(i32 start, const char *text);
   void WriteBytes(i32 offset, const void *source, i32 count);
   void AppendText(const char *);
-  ShaderCompilerBufferAllocator &AppendStr(const char *str);
-  ShaderCompilerBufferAllocator &operator<<(const char *);
-  ShaderCompilerBufferAllocator &operator<<(i32);
+  StringBuffer &AppendStr(const char *str);
+  StringBuffer &operator<<(const char *);
+  StringBuffer &operator<<(i32);
   void AppendInt(i32);
   void AppendSlice(const ShaderLexicalSlice &slice);
-  ShaderCompilerBufferAllocator &operator<<(const ShaderLexicalSlice &slice);
+  StringBuffer &operator<<(const ShaderLexicalSlice &slice);
   void AppendChar(char value);
   char *TerminatedText();
   void SetLength(i32 new_length);
@@ -289,7 +276,7 @@ struct ShaderCompilerBufferAllocator {
   char *GetData() { return data; }
   void Clear() { len = 0; }
   void append(i32 v);
-  ShaderCompilerBufferAllocator &FUN_00697bb0(i32 v);
+  StringBuffer &FUN_00697bb0(i32 v);
 };
 
 typedef struct vucharidx_s { // size 0x4

@@ -7,6 +7,7 @@
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4_state.h"
 #include "shader_alloc_unk.h"
+#include "shaderbuilder.h"
 #include <stddef.h>
 
 #include "../numath/nuvec4_unk_api.h"
@@ -30,26 +31,7 @@ public:
 
 extern u32 CRC16TablePC[256];
 
-class ShaderBuilderGen {
-public:
-  virtual ~ShaderBuilderGen();
-  ShaderBuilderGen *ScalarDelete(u32 flags);
-};
-
-// FUNCTION: LEGOBATMAN 0x006951d0
-ShaderBuilderGen *ShaderBuilderGen::ScalarDelete(u32 flags) {
-  this->ShaderBuilderGen::~ShaderBuilderGen();
-  if (flags & 1) {
-    operator delete(this);
-  }
-  return this;
-}
-
-class Unk695a70Gen {
-public:
-  ~Unk695a70Gen();
-  Unk695a70Gen *ScalarDelete(u32 flags);
-};
+// SYNTHETIC: LEGOBATMAN 0x006951d0 HLSLShaderBuilder::`scalar deleting destructor'
 
 struct Obj00694660;
 void FUN_00694660(Obj00694660 *o) throw();
@@ -103,50 +85,12 @@ static void ClearKey(u32 *key) { *key = 0; }
 
 static bool KeysEqual(const u32 *a, const u32 *b) { return *a == *b; }
 
-struct Unk69a610VSA;
-
-class Unk69a610Obj {
-public:
-  Unk69a610Obj(Unk69a610VSA &a, int lang);
-  virtual ~Unk69a610Obj();
-};
-
-struct UnkNameList {
-  char pad0[0xa34];
-  void FUN_00697f00(const char *name, i32 value);
-};
-
-class HLSLShaderBuilder : public Unk69a610Obj {
-public:
-  HLSLShaderBuilder(VirtualStackAllocator &a)
-      : Unk69a610Obj((Unk69a610VSA &)a, 0) {}
-  virtual void SetIncludeDirectories(const char *dirs);
-  virtual void SetSaveDirectory(const char *dir);
-  virtual void SetProfile(i32 profile, i32 major, i32 minor);
-  virtual void SetForceMode(i32 force);
-
-  void *operator new(size_t size, VirtualStackAllocator &a) throw() {
-    return a.Alloc(size);
-  }
-  void operator delete(void *, VirtualStackAllocator &) throw() {}
-
-  char pad04[0x20c - 4];
-  UnkNameList dictionary;
-  char padc40[0xc70 - 0x20c - 0xa34];
-  i32 profile;
-  char padc74[0xcc0 - 0xc74];
-};
-
-struct ShaderBuildView {
-  bool compileInto(void *a, void *b);
-};
-
 // The uber shader source and its length.
 // GLOBAL: LEGOBATMAN 0x0096a100
 extern char g_unk0096a100[];
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 g_unk009d10c4;
-extern u8 g_unk009d10c8;
+extern bool g_unk009d10c8;
 
 struct Unk695380Base {
   NuShaderObject slots[1000];
@@ -169,8 +113,8 @@ struct PC_SHADER_LAYER_WORD {
 
 struct ShaderManagerHLSL : Unk695380Base {
   HLSLShaderBuilder *compiler;
-  ShaderCompilerBufferAllocator a;
-  ShaderCompilerBufferAllocator b;
+  StringBuffer a;
+  StringBuffer b;
   ShaderManagerHLSL(VirtualStackAllocator &allocator);
   ~ShaderManagerHLSL();
   void BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
@@ -182,14 +126,14 @@ struct ShaderManagerHLSL : Unk695380Base {
 ShaderManagerHLSL::ShaderManagerHLSL(VirtualStackAllocator &allocator)
     : a(0x10000, true), b(0x10000, true) {
   compiler = new (allocator) HLSLShaderBuilder(allocator);
-  compiler->SetSaveDirectory("C:\\genShaders");
-  compiler->SetIncludeDirectories(
+  compiler->setDebugDirectory("C:\\genShaders");
+  compiler->setIncludeDirectory(
       "./shaders;../nu2api/shaderBuilder;C:\\projects\\nu2api\\shaderBuilder");
-  ((ShaderBuildView *)compiler)->compileInto(g_unk0096a100, (void *)0x3088b);
-  compiler->SetProfile(g_unk009d10c4, 8, 2);
-  compiler->dictionary.FUN_00697f00("skinMatrix", 8);
-  compiler->dictionary.FUN_00697f00("blendShapes", 8);
-  compiler->SetForceMode(g_unk009d10c8);
+  compiler->loadShaderGraphFromString(g_unk0096a100, 0x3088b);
+  compiler->setCapabilities(g_unk009d10c4, 8, 2);
+  compiler->interpretor.addUniformArrayLimit("skinMatrix", 8);
+  compiler->interpretor.addUniformArrayLimit("blendShapes", 8);
+  compiler->setIsLowEndIntel(g_unk009d10c8);
 }
 
 // FUNCTION: LEGOBATMAN 0x00695380
@@ -271,7 +215,7 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
   }
   PCShaderObjectInitHLSLPc((struct nushaderobject_s *)shader, &key, index,
                            vertex_text, vertex_length, pixel_text, pixel_length,
-                           compiler->profile);
+                           compiler->interpretor.version);
 }
 
 struct Unk6954e0Ent {
@@ -454,14 +398,7 @@ void Unk695430Mgr::FUN_00695920(u32 idx, u32 first, i32 count, f32 *data) {
   }
 }
 
-// FUNCTION: LEGOBATMAN 0x00695a70
-Unk695a70Gen *Unk695a70Gen::ScalarDelete(u32 flags) {
-  this->~Unk695a70Gen();
-  if (flags & 1) {
-    operator delete(this);
-  }
-  return this;
-}
+// SYNTHETIC: LEGOBATMAN 0x00695a70 ShaderManagerHLSL::`scalar deleting destructor'
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/ShaderManagerHLSL.cpp

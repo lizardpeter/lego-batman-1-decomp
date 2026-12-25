@@ -98,7 +98,7 @@ extern u8 g_unk009d10d0;
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 g_unk009d10c4;
 // GLOBAL: LEGOBATMAN 0x009d10c8
-extern u8 g_unk009d10c8;
+extern bool g_unk009d10c8;
 
 // PcWindowOptions.forceshadermodel (the struct is declared further down).
 // GLOBAL: LEGOBATMAN 0x0094c0c0
@@ -142,7 +142,7 @@ extern "C" i32 FUN_00525eb0(void) {
           g_unk009d08d0.GetDeviceId() == 0x3582 ||
           g_unk009d08d0.GetDeviceId() == 0x2562 ||
           g_unk009d08d0.GetDeviceId() == 0x3577) {
-        g_unk009d10c8 = 1;
+        g_unk009d10c8 = true;
       }
     }
   }

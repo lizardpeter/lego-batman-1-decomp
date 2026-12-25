@@ -433,6 +433,7 @@ def params_of(text):
         p = p.split("=")[0].strip()
         if not p or p == "void":
             continue
+        p = re.sub(r"\bunsigned (char|short|int|long)\b", r"\1", p)  # one word, not a type and a name
         words = [w for w in re.findall(r"[A-Za-z_]\w*", p) if w not in ("const", "struct", "union", "enum", "class")]
         if len(words) > 1 and not p.rstrip().endswith(("*", "&")):
             words = words[:-1]  # drop the parameter name
