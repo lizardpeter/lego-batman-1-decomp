@@ -71,7 +71,8 @@ def main():
     for symbol in sorted(set(re.findall(r"undefined symbol: (\S+)", log))):
         if symbol.startswith("__imp_"):
             kind = "import"
-        elif symbol.startswith("?") and re.search(r"@@[0-9]", symbol):
+        # the first @@ ends the name; a later one can precede a digit in a function's parameter types
+        elif re.match(r"\?(?!\?)(?:(?!@@).)+@@[0-9]", symbol):
             kind = "data"
         elif base(symbol) in known:
             kind = "declared"
