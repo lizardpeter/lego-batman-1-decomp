@@ -6,7 +6,8 @@
    variables, and many functions are declared differently from file to file. In order:
    1. Unify the declarations of functions `src/` already defines. Needs no exe, and the byte check catches mistakes.
    2. Give every function one name everywhere, so callers link to the definition.
-   3. Define the globals with their original values. Needs the exe (`.data`, `.rdata`).
+   3. Define the globals with their original values. Most start as zero. For the others the demo has 94% of
+      the values (`docs/demo.md`); the target's exe is needed for the rest and to confirm them.
    4. Link with the original's libraries, resources and import list, then compare section by section and run it.
 2. **The last stubs.** They are close and long studied (`brain/fn/`). None blocks step 1: a stub does what the
    original does as far as anyone knows, but only a match proves it.
