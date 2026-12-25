@@ -35,7 +35,9 @@ kind = "reference"
 architecture = "x86"
 exe = { sha256 = "0eea1a078d22b15cfd281ef7f8b238c7527b016edccd1314638dbf87b74b83fe", path = "orig/donors/mac/LEGO Batman" }
 
-# October 2008 demo: same compiler, unpacked, with the debug menu retail strips
+# October 2008 demo: same compiler, unpacked, with the debug menu retail strips. From the publisher's public installer
+# LEGOBatmanDemoSetup.exe (sha256 eb77fb95ced313f08a417fab5d9380d475af64baaf9fcbdad8d6222f1e5e755b), archived at
+# https://archive.org/details/legobatman-demo-setup. Stands in for the target's variables (docs/demo.md).
 [[build]]
 id = "LEGOBatmanDemo"
 kind = "related"
