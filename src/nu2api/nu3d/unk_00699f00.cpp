@@ -4,7 +4,9 @@
 #include "../nucore/numem.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+#include "graphbuilder.h"
 #include "nu3d_types.h"
+#include "shaderbuilder.h"
 
 #include "../nucore/nupad_gen_api.h"
 
@@ -61,21 +63,19 @@ struct Unk_0069a060 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00699f20
-void ShaderCompilerBufferAllocator::append(const char *s) {
-  append(s, strlen(s));
-}
+void StringBuffer::append(const char *s) { append(s, strlen(s)); }
 
 extern "C" int Unk_0073cd6b2(char *buf, const char *fmt, ...);
 
 // FUNCTION: LEGOBATMAN 0x00699f50
-void ShaderCompilerBufferAllocator::append(i32 v) {
+void StringBuffer::append(i32 v) {
   char buf[64];
   Unk_0073cd6b2(buf, "%d", v);
   append(buf, strlen(buf));
 }
 
 // FUNCTION: LEGOBATMAN 0x00699fb0
-void ShaderCompilerBufferAllocator::SetLength(i32 n) {
+void StringBuffer::SetLength(i32 n) {
   if (cap < n) {
     Resize(n);
   }
@@ -480,149 +480,63 @@ static void FormatColour4(u32 colour, char *buf) {
                 (f32)((colour >> 24) & 0xff) / 255.0f);
 }
 
-class Unk69a610VSA;
-
-class Unk69a610Interp {
-public:
-  Unk69a610Interp(Unk69a610VSA &a, int lang);
-  ~Unk69a610Interp();
-  u8 pad[0xca0 - 0x20c];
-};
-
-class Unk69a610Pool {
-public:
-  Unk69a610Pool(int *pool, int size);
-  ~Unk69a610Pool();
-  u8 pad[4];
-};
-
-class Unk69a610Obj {
-public:
-  Unk69a610Obj(Unk69a610VSA &a, int lang);
-  virtual ~Unk69a610Obj();
-  char save_dir[0x100];
-  char include_dirs[0x100];
-  i32 f204;
-  i32 f208;
-  Unk69a610Interp m20c;
-  ShaderCompilerBufferAllocator mca0;
-  Unk69a610Pool mcb0;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069a610
-Unk69a610Obj::Unk69a610Obj(Unk69a610VSA &a, int lang)
-    : f204(0), f208(0), m20c(a, lang),
-      mca0((VirtualStackAllocator &)a, 0x51400), mcb0((int *)&a, 0x48800) {
-  save_dir[0] = 0;
+ShaderBuilderGen::ShaderBuilderGen(VirtualStackAllocator &memory, int lang)
+    : unk_204(0), graph(NULL), interpretor(memory, lang),
+      source(memory, 0x51400), graph_memory(memory, 0x48800) {
+  debug_directory[0] = 0;
 }
-
-struct BSGSym {
-  char pad0[0x20];
-  i32 f20;
-};
-
-struct BSGInterp {
-  char pad0[0x578];
-  i32 f578;
-  BSGSym *syms[0x1b];
-  char pad1[0x98c - 0x57c - 0x1b * 4];
-  i32 count;
-  char pad2[0xa38 - 0x990];
-  i32 fa38;
-  char pad3[4];
-  i32 fa40;
-  void FUN_00697fb0(ShaderCompilerBufferAllocator *b);
-  void FUN_006999b0(i32 a, ShaderCompilerBufferAllocator *b);
-  void addSymbol(const char *a, const char *b, bool c);
-};
-
-class BSGObj {
-public:
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6(const void *a, BSGInterp *b);
-  char pad[0x208 - 4];
-  i32 f208;
-  BSGInterp interp;
-  char pad2[0xc78 - 0x20c - sizeof(BSGInterp)];
-  i32 fc78;
-  void buildShaderCode(const void *filter, ShaderCompilerBufferAllocator *vs,
-                       ShaderCompilerBufferAllocator *ps);
-};
 
 extern const char s_ShaderBuilderDebug[];
 
-struct SCPNode;
-struct SCPArena;
-struct ShaderCompilerParser {
-  char pad[0x45c];
-  ShaderCompilerParser();
-  ~ShaderCompilerParser();
-  void SetIncludeDirectories(const char *src);
-  struct ShaderParserNode *Parse(struct ShaderCompilerBufferAllocator *input,
-                                 i32 offset, u8 emit,
-                                 struct VirtualStackAllocator *memory);
-};
 extern "C" char *strncpy(char *, const char *, unsigned);
 
-struct ShaderBuildView {
-  char pad0[0x104];
-  char dirs[1];
-  SCPNode *compile(const char *src, i32 len, ShaderCompilerBufferAllocator *buf,
-                   i32 off, SCPArena *mem);
-};
-
 // FUNCTION: LEGOBATMAN 0x0069a6b0
-SCPNode *ShaderBuildView::compile(const char *src, i32 len,
-                                  ShaderCompilerBufferAllocator *buf, i32 off,
-                                  SCPArena *mem) {
+PreNode *
+ShaderBuilderGen::loadShaderGraphFromString(const char *src, int len,
+                                            StringBuffer &buffer, int offset,
+                                            VirtualStackAllocator &memory) {
   i32 length = len < 0 ? (i32)strlen(src) : len;
-  i32 size = off + length;
-  buf->Clear();
-  buf->SetLength(size);
-  strncpy(buf->GetData() + off, src, length);
-  memset(buf->GetData(), 0x20, off);
-  for (i32 i = 0; i < off; i += 100) {
-    buf->GetData()[i] = 10;
+  i32 size = offset + length;
+  buffer.Clear();
+  buffer.SetLength(size);
+  strncpy(buffer.GetData() + offset, src, length);
+  memset(buffer.GetData(), 0x20, offset);
+  for (i32 i = 0; i < offset; i += 100) {
+    buffer.GetData()[i] = 10;
   }
-  ShaderCompilerParser parser;
-  parser.SetIncludeDirectories(dirs);
-  return (SCPNode *)parser.Parse((ShaderCompilerBufferAllocator *)buf, off, 1,
-                                 (VirtualStackAllocator *)mem);
+  GraphBuilder parser;
+  parser.SetIncludeDirectories(include_directory);
+  return parser.Parse(&buffer, offset, 1, &memory);
 }
 
 // FUNCTION: LEGOBATMAN 0x0069a800
-void BSGObj::buildShaderCode(const void *filter,
-                             ShaderCompilerBufferAllocator *vs,
-                             ShaderCompilerBufferAllocator *ps) {
-  BSGSym *temp;
-  ShaderCompilerBufferAllocator *ps2 = ps;
-  i32 temp4;
-  BSGInterp *in = &interp;
-  ShaderCompilerBufferAllocator *vs2 = vs;
-  const void *filter_local = filter;
-  for (i32 i = 0; i < in->count; i++) {
-    BSGSym *temp2 = in->syms[i];
+void ShaderBuilderGen::buildShaderCode(const ShaderMtlDescFilter *filter,
+                                       StringBuffer *vs, StringBuffer *ps) {
+  PreInterpretor::Variable *temp;
+  StringBuffer *ps2 = ps;
+  PreNode *temp4;
+  PreInterpretor *in = &interpretor;
+  StringBuffer *vs2 = vs;
+  const ShaderMtlDescFilter *filter_local = filter;
+  for (i32 i = 0; i < in->variable_count; i++) {
+    PreInterpretor::Variable *temp2 = in->variables[i];
 
     temp = temp2;
-    temp->f20 = 0;
+    temp->uses = 0;
   }
-  in->fa38 = in->fa40;
-  in->f578 = 0;
-  v6(filter_local, in);
-  in->FUN_006999b0(f208, 0);
-  temp4 = f208;
-  in->FUN_006999b0(temp4, 0);
+  in->symbol_pool.cursor = in->symbol_pool.base;
+  in->symbol_count = 0;
+  buildHeader(filter_local, *in);
+  in->execute(graph, 0);
+  temp4 = graph;
+  in->execute(temp4, 0);
   in->addSymbol(s_ShaderBuilderDebug, 0, false);
   if (vs2 != 0) {
     vs2->len = 0;
-    fc78 = 0;
-    in->FUN_00697fb0(vs2);
-    in->FUN_006999b0(f208, vs2);
+    interpretor.output_stage = 0;
+    in->printConstants(vs2);
+    in->execute(graph, vs2);
     if (vs2->len > 0 && vs2->data[vs2->len - 1] != 0) {
       if (vs2->len + 1 > vs2->cap) {
         vs2->Resize((3 + (vs2->len * 3)) / 2);
@@ -634,9 +548,9 @@ void BSGObj::buildShaderCode(const void *filter,
   }
   if (ps2 != 0) {
     ps2->len = 0;
-    fc78 = 1;
-    in->FUN_00697fb0(ps2);
-    in->FUN_006999b0(f208, ps2);
+    interpretor.output_stage = 1;
+    in->printConstants(ps2);
+    in->execute(graph, ps2);
     if (ps2->len > 0 && ps2->data[ps2->len - 1] != 0) {
       if (ps2->len + 1 > ps2->cap) {
         int temp22 = ps2->len * 3 + 3;
@@ -656,19 +570,11 @@ void Unk_0069a950(void) {}
 
 extern "C" int sprintf(char *, const char *, ...);
 
-class ShaderBuilderGen {
-public:
-  void printFile(char *suffix, const char *name, const char *data, i32 size);
-
-  char pad0[4];
-  char save_dir[0x100]; // 0x4
-};
-
 // FUNCTION: LEGOBATMAN 0x0069a960
 void ShaderBuilderGen::printFile(char *suffix, const char *name,
                                  const char *data, i32 size) {
   char path[0x100];
-  sprintf(path, "%s\\%s%s", save_dir, name, suffix);
+  sprintf(path, "%s\\%s%s", debug_directory, name, suffix);
   i32 file = NuFileOpen(path, 1);
   if (file != 0) {
     NuFileWrite(file, (void *)data, size);

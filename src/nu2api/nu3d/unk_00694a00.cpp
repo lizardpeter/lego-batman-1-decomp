@@ -1,6 +1,7 @@
 // nu2api/nu3d, file unknown: ShaderBuilderGen (RTTI vtable 0x86f83c; Mac
 // ShaderBuilderGen::*).
 
+#include "shaderbuilder.h"
 #include "unk_00694a00_api.h"
 
 #include "../nu2api_types.h"
@@ -17,66 +18,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 struct nushadermtldesc_s;
 struct numtl_s;
-
-class PreInterpretor {
-public:
-  void addSymbol(char const *name, char const *value, bool constant);
-};
-
-// Members with destructors (types unknown; dtors at 0x697e40, 0x699d00,
-// 0x6d7440).
-class ShaderBuilderUnk20c {
-public:
-  ~ShaderBuilderUnk20c();
-  u8 pad[0xca0 - 0x20c];
-};
-
-class ShaderBuilderUnkca0 {
-public:
-  ~ShaderBuilderUnkca0();
-  u8 pad[0x10];
-};
-
-class ShaderBuilderUnkcb0 {
-public:
-  ~ShaderBuilderUnkcb0();
-  u8 pad[4];
-};
-
-struct StringBuffer {
-  char *data;
-  i32 length;
-  i32 pad[2];
-  const char *c_str() const { return data; }
-  i32 size() const { return length; }
-  void clear() { length = 0; }
-};
-
-class ShaderBuilderGen {
-public:
-  virtual ~ShaderBuilderGen();
-  virtual void Vfn1();
-  virtual void Vfn2();
-  virtual void Vfn3();
-  virtual void Vfn4();
-  // MSVC lays overloaded virtuals out in reverse: desc is slot 5, filter 6.
-  virtual void buildHeader(ShaderMtlDescFilter const *filter,
-                           PreInterpretor &interp);
-  virtual void buildHeader(nushadermtldesc_s const *desc,
-                           PreInterpretor &interp);
-
-  void buildShaderCode(ShaderMtlDescFilter const *filter, StringBuffer *a,
-                       StringBuffer *b);
-  void SetIncludeDirectories(char const *dirs);
-  void SetSaveDirectory(char const *dir);
-
-  char save_dir[0x100];     // 0x4
-  char include_dirs[0x104]; // 0x104
-  i32 f208;                 // 0x208
-  ShaderBuilderUnk20c m20c; // 0x20c
-  ShaderBuilderUnkca0 mca0; // 0xca0
-  ShaderBuilderUnkcb0 mcb0; // 0xcb0
-};
 
 struct PC_SHADER_PARAMETER_LOCAL {
   i16 register_index;
@@ -463,7 +404,7 @@ struct Unk_00694880_s {
 i32 Unk_00694880_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00694890
-ShaderBuilderGen::~ShaderBuilderGen() { f208 = 0; }
+ShaderBuilderGen::~ShaderBuilderGen() { graph = NULL; }
 
 struct Unk_00694910_s : ShaderMtlDescFilter {
   Unk_00694910_s(nushadermtldesc_s const *desc, i32 a, i32 b);
@@ -485,51 +426,29 @@ void Unk_00694940_s::Set(u8 v) { value = v; }
 // SYNTHETIC: LEGOBATMAN 0x00694950 ShaderBuilderGen::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x00694970
-void ShaderBuilderGen::SetIncludeDirectories(char const *dirs) {
-  strcpy(include_dirs, dirs);
+void ShaderBuilderGen::setIncludeDirectory(const char *dirs) {
+  strcpy(include_directory, dirs);
 }
 
 // FUNCTION: LEGOBATMAN 0x00694990
-void ShaderBuilderGen::SetSaveDirectory(char const *dir) {
-  strcpy(save_dir, dir);
+void ShaderBuilderGen::setDebugDirectory(const char *dir) {
+  strcpy(debug_directory, dir);
 }
 
-struct ShaderBuilderFlagView {
-  char pad0[0xc6c];
-  char flag;
-  void SetFlag(char v);
-};
-
-struct ShaderBuilderSub {
-  void FUN_00697eb0();
-};
-
-struct ShaderBuilderFwdView {
-  char pad0[0x20c];
-  ShaderBuilderSub sub;
-  void FUN_006949b0();
-};
-
 // FUNCTION: LEGOBATMAN 0x006949b0
-void ShaderBuilderFwdView::FUN_006949b0() { sub.FUN_00697eb0(); }
-
-struct UnkNameList {
-  void FUN_00697f00(const char *name, i32 value);
-};
-
-struct ShaderBuilderNameView {
-  char pad0[0x20c];
-  UnkNameList names;
-  void FUN_006949c0(const char *name, i32 value);
-};
+void ShaderBuilderGen::setCapabilities(int version, int texcoords, int colors) {
+  interpretor.setCapabilities(version, texcoords, colors);
+}
 
 // FUNCTION: LEGOBATMAN 0x006949c0
-void ShaderBuilderNameView::FUN_006949c0(const char *name, i32 value) {
-  names.FUN_00697f00(name, value);
+void ShaderBuilderGen::addUniformArrayLimit(const char *name, int limit) {
+  interpretor.addUniformArrayLimit(name, limit);
 }
 
 // FUNCTION: LEGOBATMAN 0x006949d0
-void ShaderBuilderFlagView::SetFlag(char v) { flag = v; }
+void ShaderBuilderGen::setIsLowEndIntel(bool value) {
+  interpretor.low_end_intel = value;
+}
 
 struct Unk_006949e0_s {
   u8 unk_00[0xc6c];
@@ -591,27 +510,17 @@ struct Unk_00694a70_s {
   i32 Get();
 };
 
-struct Unk69a610VSA;
-struct VirtualStackAllocator;
-
-class Unk69a610Obj {
-public:
-  Unk69a610Obj(Unk69a610VSA &a, int lang);
-  virtual ~Unk69a610Obj();
-};
-
-class HLSLShaderBuilder : public Unk69a610Obj {
-public:
-  HLSLShaderBuilder(VirtualStackAllocator &a);
-  virtual void SetIncludeDirectories(const char *dirs);
-  virtual void SetSaveDirectory(const char *dir);
-  virtual void SetProfile(i32 profile, i32 major, i32 minor);
-  virtual void SetForceMode(i32 force);
-};
-
 // FUNCTION: LEGOBATMAN 0x00694a40
-HLSLShaderBuilder::HLSLShaderBuilder(VirtualStackAllocator &a)
-    : Unk69a610Obj((Unk69a610VSA &)a, 0) {}
+// (inline in shaderbuilder.h; this is its out-of-line copy)
+#if 0
+HLSLShaderBuilder::HLSLShaderBuilder(VirtualStackAllocator &memory);
+#endif
+
+#pragma inline_depth(0)
+HLSLShaderBuilder *Unk_HLSLShaderBuilderUser(VirtualStackAllocator &memory) {
+  return new (memory) HLSLShaderBuilder(memory);
+}
+#pragma inline_depth()
 
 // FUNCTION: LEGOBATMAN 0x00694a70
 i32 Unk_00694a70_s::Get() { return value >= 0; }
@@ -912,15 +821,15 @@ bool Unk694f70Mgr::Build(ShaderMtlDescFilter *filter, bool c,
   u32 key2 = 0;
   char *f = (char *)filter;
   FUN_00693c70(&key2, (PC_SHADER_MATERIAL_FILTER *)filter, c != 0);
-  b0.clear();
-  b1.clear();
+  b0.Clear();
+  b1.Clear();
   gen->buildShaderCode(filter, &b0, &b1);
   // The original tests the pixel text here: VC8 removes the branch late, but
   // the text stays in ebp and is loaded before the first push.
-  i32 pixel_length = b1.size();
-  PCShaderObjectInitHLSLPc((NUSHADEROBJECT *)slot, &key2, key, b0.c_str(),
-                           b0.size(), b1.c_str() != NULL ? b1.c_str() : NULL,
-                           pixel_length, *(i32 *)((char *)gen + 0xc70));
+  i32 pixel_length = b1.len;
+  PCShaderObjectInitHLSLPc((NUSHADEROBJECT *)slot, &key2, key, b0.data, b0.len,
+                           b1.data != NULL ? b1.data : NULL, pixel_length,
+                           *(i32 *)((char *)gen + 0xc70));
   struct Bits {
     u32 b0 : 1;
     u32 b1 : 1;

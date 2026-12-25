@@ -12,6 +12,7 @@
 #include "numem.h"
 #include "nustring.h"
 #include "nuthread.h"
+#include "virtualstackallocator.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -310,53 +311,36 @@ void NuRegionSet(int value) {
   NuRegionSetPS();
 }
 
-struct NuPadUnk006d7400 {
-  unsigned char b0;
-  unsigned char pad[3];
-  int i4;
-  int i8;
-  int ic;
-
-  NuPadUnk006d7400 *Clear();
-  NuPadUnk006d7400 *Set(int start, int length);
-  NuPadUnk006d7400(int *pool, int size);
-  NuPadUnk006d7400(int size);
-  ~NuPadUnk006d7400();
-  void setExternalMemoryPool(void *pool, unsigned long size);
-  void SetPool(int *pool, int size);
-};
-
 // FUNCTION: LEGOBATMAN 0x006d7400
-NuPadUnk006d7400 *NuPadUnk006d7400::Clear() {
-  b0 = 0;
-  i4 = 0;
-  i8 = 0;
-  ic = 0;
-  return this;
+VirtualStackAllocator::VirtualStackAllocator() {
+  owns_memory = 0;
+  cursor = NULL;
+  end = NULL;
+  base = NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x006d7410
-NuPadUnk006d7400::NuPadUnk006d7400(int size) {
-  b0 = 0;
-  ic = i4 = (int)new char[size];
-  i8 = i4 + size;
+VirtualStackAllocator::VirtualStackAllocator(int size) {
+  owns_memory = 0;
+  base = cursor = (u8 *)new char[size];
+  end = cursor + size;
 }
 
-// Mac VirtualStackAllocator::~VirtualStackAllocator.
 // FUNCTION: LEGOBATMAN 0x006d7440
-NuPadUnk006d7400::~NuPadUnk006d7400() {
-  if (b0 && ic)
-    delete (char *)ic;
+VirtualStackAllocator::~VirtualStackAllocator() {
+  if (owns_memory && base)
+    delete (char *)base;
 }
 
 // FUNCTION: LEGOBATMAN 0x006d7460
-void NuPadUnk006d7400::setExternalMemoryPool(void *pool, unsigned long size) {
-  if (b0 && ic)
-    delete (char *)ic;
-  i4 = (int)pool;
-  ic = (int)pool;
-  b0 = 0;
-  i8 = (int)pool + size;
+void VirtualStackAllocator::setExternalMemoryPool(void *memory,
+                                                  unsigned long size) {
+  if (owns_memory && base)
+    delete (char *)base;
+  cursor = (u8 *)memory;
+  base = (u8 *)memory;
+  owns_memory = 0;
+  end = (u8 *)memory + size;
 }
 
 // from saga-pc nu2api/nucore_includes.c
@@ -471,30 +455,30 @@ f32 NuAToF(char *string) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006dc180
-NuPadUnk006d7400 *NuPadUnk006d7400::Set(int start, int length) {
-  i4 = start;
-  ic = start;
-  b0 = 0;
-  i8 = start + length;
-  return this;
+VirtualStackAllocator::VirtualStackAllocator(void *memory, unsigned long size) {
+  cursor = (u8 *)memory;
+  base = (u8 *)memory;
+  owns_memory = 0;
+  end = (u8 *)memory + size;
 }
 
 // FUNCTION: LEGOBATMAN 0x006dc120
-// pool[1] is the caller's allocation cursor (pool[0] unknown).
-void NuPadUnk006d7400::SetPool(int *pool, int size) {
-  int align = size < 0x10 ? size : 0x10;
-  int start = (pool[1] + align - 1) & ~(align - 1);
-  pool[1] = start + size;
-  setExternalMemoryPool((void *)start, size);
+void VirtualStackAllocator::setExternalMemoryPool(VirtualStackAllocator &parent,
+                                                  unsigned long size) {
+  int align = (int)size < 0x10 ? size : 0x10;
+  u8 *start = (u8 *)(((int)parent.cursor + align - 1) & ~(align - 1));
+  parent.cursor = start + size;
+  setExternalMemoryPool(start, size);
 }
 
 // FUNCTION: LEGOBATMAN 0x006dc1a0
-NuPadUnk006d7400::NuPadUnk006d7400(int *pool, int size) {
-  b0 = 0;
-  i4 = 0;
-  i8 = 0;
-  ic = 0;
-  SetPool(pool, size);
+VirtualStackAllocator::VirtualStackAllocator(VirtualStackAllocator &parent,
+                                             unsigned long size) {
+  owns_memory = 0;
+  cursor = NULL;
+  end = NULL;
+  base = NULL;
+  setExternalMemoryPool(parent, size);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d7500

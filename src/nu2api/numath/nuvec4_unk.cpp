@@ -4,6 +4,8 @@
 #include "nuvec4_unk_api.h"
 
 #include "../nu2api_types.h"
+#define VSA_IN_UNIT
+#include "../nucore/virtualstackallocator.h"
 #include "./nuinline_unk.h"
 #include "./nutrig_unk.h"
 #include "numath.h"
@@ -465,39 +467,28 @@ bool ShaderObjectKey::operator==(const ShaderObjectKey &other) const {
   return key == other.key;
 }
 
-class VirtualStackAllocator {
-public:
-  i32 base;    // 0x0
-  i32 current; // 0x4
-  i32 end;     // 0x8
-  i32 start;   // 0xc
-
-  i32 GetUsed2() const;
-  i32 Alloc(i32 size, i32 align);
-};
-
 // FUNCTION: LEGOBATMAN 0x00692a00
-i32 VirtualStackAllocator::Alloc(i32 size, i32 align) {
+void *VirtualStackAllocator::Alloc(i32 size, i32 align) {
   if (align <= 0) {
     align = size;
     if (size >= 0x10) {
       align = 0x10;
     }
   }
-  i32 result = (current + align - 1) & ~(align - 1);
-  current = result + size;
-  return result;
+  i32 result = ((i32)cursor + align - 1) & ~(align - 1);
+  cursor = (u8 *)(result + size);
+  return (void *)result;
 }
 
 // FUNCTION: LEGOBATMAN 0x00692a40
-i32 VirtualStackAllocator::GetUsed2() const { return current - start; }
+i32 VirtualStackAllocator::GetUsed2() const { return cursor - base; }
 
 // FUNCTION: LEGOBATMAN 0x00692a50
 void *Unk_00692a50(i32 size, VirtualStackAllocator *allocator, i32 align) {
   if (align <= 0)
     align = size < 0x10 ? size : 0x10;
-  i32 result = (allocator->current + align - 1) & ~(align - 1);
-  allocator->current = result + size;
+  i32 result = ((i32)allocator->cursor + align - 1) & ~(align - 1);
+  allocator->cursor = (u8 *)(result + size);
   return (void *)result;
 }
 
@@ -704,19 +695,6 @@ struct ShaderSlotsRetr {
   Unk00692f20Slot *GetShader(u32 index);
 };
 
-struct NuPadUnk006d7400 {
-  int pad0;
-  char *cur;
-  int pad1;
-  char *start;
-  // The default constructor at 0x006d7400; the name NuPadUnk006d7400 itself
-  // belongs to the (pool, size) constructor.
-  NuPadUnk006d7400() { Unk006d7400(); }
-  void Unk006d7400() throw();
-  ~NuPadUnk006d7400() throw();
-  void setExternalMemoryPool(void *pool, unsigned long size) throw();
-};
-
 // from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
 // description from layer_flags on, passed by value.
 struct PC_SHADER_LAYER_WORD {
@@ -771,14 +749,13 @@ i32 *Unk_00692c60_s::Get() { return &value; }
 
 // FUNCTION: LEGOBATMAN 0x00692c70
 void FUN_00692c70(char **mem, char *end) {
-  NuPadUnk006d7400 a;
+  VirtualStackAllocator a;
   a.setExternalMemoryPool(*mem, end - *mem);
-  a.cur = (char *)((unsigned long)(a.cur + 0xf) & 0xfffffff0);
-  char *p = a.cur;
-  a.cur += 0x1637b0;
-  ShaderManagerHLSL *r =
-      p ? new (p, 0) ShaderManagerHLSL((VirtualStackAllocator &)a) : 0;
-  *mem += a.cur - a.start;
+  a.cursor = (u8 *)((unsigned long)(a.cursor + 0xf) & 0xfffffff0);
+  u8 *p = a.cursor;
+  a.cursor += 0x1637b0;
+  ShaderManagerHLSL *r = p ? new (p, 0) ShaderManagerHLSL(a) : 0;
+  *mem += a.cursor - a.base;
   g_unk00ad3c1c_sm = r;
 }
 
