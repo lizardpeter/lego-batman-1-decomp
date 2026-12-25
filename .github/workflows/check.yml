@@ -1,0 +1,55 @@
+name: check
+
+# Compiles src/ with the original compiler and compares every function with the hashes of the original
+# (docs/manifest.md), then checks that the generated tables are current. Never needs the game exe.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tools
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q p7zip-full msitools cabextract unzip lld llvm >/dev/null
+          pip install -q -r tools/requirements.txt
+          curl -sSfL --retry 3 -o wibo https://github.com/decompals/wibo/releases/download/1.3.0/wibo-i686
+          python3 -c "import base64,hashlib,sys; sys.exit(base64.b64encode(hashlib.sha256(open('wibo','rb').read()).digest()).decode() != 'DIRRDxjTI2dx0xhlkAs8+ZkRVB8cLNoolfm+KHyr4ZE=')"
+          sudo install -m 755 wibo /usr/local/bin/wibo && rm wibo
+      - id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            toolchain/vc8
+            toolchain/winsdk6
+            toolchain/dxsdk
+          key: toolchain-${{ hashFiles('tools/vc8.sh', 'tools/dxsdk.sh', 'tools/compiler.sha256') }}
+      - name: Compiler and DirectX SDK
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        run: make vc8 dxsdk && rm -rf toolchain/dist
+      - name: Every function against the original
+        run: python3 tools/manifest.py verify -s
+      - name: Generated tables
+        run: |
+          python3 tools/link_gap.py --check
+          python3 tools/status.py --check

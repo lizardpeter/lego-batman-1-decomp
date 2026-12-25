@@ -1,0 +1,63 @@
+# Working in lego-batman-1-decomp
+
+Decompilation of LEGO Batman: The Videogame (PC). The target is the **Steam `LEGOBatman.exe`** (x86, VC8 SP1; `retail`
+in `target.toml`). The code in `src/` comes from [wasdhjklxyz/lb1](https://github.com/wasdhjklxyz/lb1), merged here
+with its history. It is a **byte-matching** decompilation: `src/` compiles to the original's exact bytes. The layout
+follows `lizardpeter/black-ops-2-decomp` where the two methods agree; the differences are listed below.
+
+`STATUS.md` has what is done and what is left. `docs/roadmap.md` has the order of work.
+
+## The one rule: generated vs authored
+
+| Kind | Where | Who writes it |
+|---|---|---|
+| **Generated** | `analysis/`, `STATUS.md`, `tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md` | Only the scripts in `tools/`. Never hand-edit. |
+| **Authored** | `src/`, `enhanced/` (once it exists), `docs/`, `brain/`, `records/`, `tools/` | People and agents. |
+| **Reference** | `ref/saga`, `ref/saga-pc` | Submodules: decompilations of the same engine (LEGO Star Wars: The Complete Saga). |
+
+| Path | Responsibility |
+|---|---|
+| `target.toml` | Every original build: kind, R2 key, hash |
+| `src/` | The original source, faithful to the byte. `nu2api/` is TT's engine, `gameapi/` the shared game layer, `batman/` the game, `lib/` libogg and libvorbis |
+| `analysis/LEGOBatman/` | `functions.tsv` (address, size, status, name, file) and `link-gap.tsv` (what a link still lacks) |
+| `records/bugs.tsv` | Anything in the original worth fixing or improving: the enhanced build's queue |
+| `brain/` | What has been learned about the compiler (`brain/vc8/`), and notes on each stub (`brain/fn/`) |
+| `docs/matching-agents.md` | Upstream's guide to matching a function: read it before working on one |
+| `tools/` | Upstream's matching tools, plus `status.py`, `link_gap.py` and `fetch_originals.py` |
+
+`CONTRIBUTING.md`, `docs/upstream-readme.md`, `site/` and `tools/alfred.py` are upstream's and kept so that merges stay
+clean. Claims, Alfred and lb1.dev belong to upstream's repository: none of that applies here.
+
+## Differences from the BO2 repo
+
+- **Status lives in `src/`.** `// FUNCTION: LEGOBATMAN 0x...` is `matches`, `// STUB:` is `compiles`. There is no
+  `records/functions.tsv`: `tools/status.py` derives the table from the annotations.
+- **`matches` means the same bytes**, not only the same behaviour, so there is no differential harness. `src/` has to
+  keep compiling with VC8 to the same bytes: a tidier spelling that changes them is wrong.
+- **Addresses** are lower-case hexadecimal, eight digits: `0x004208f0` in annotations, `004208f0` in tables.
+
+## Checking
+
+```sh
+make vc8 dxsdk                       # once: the compiler and the DirectX SDK, about 1.7 GB, hash-checked
+python3 tools/manifest.py verify -s  # every function against the hashes of the original; no exe needed
+python3 tools/link_gap.py            # after it: what a link still lacks
+python3 tools/status.py              # functions.tsv and STATUS.md
+```
+
+Run all three and commit what they write with any change to `src/`; CI does the same and fails on a difference. Set
+`TZ=UTC`: with some other time zones wibo aborts on `SystemTimeToTzSpecificLocalTime`.
+
+`make match`, `make refresh`, the Ghidra project and anything that shows the original's instructions need the exe:
+`python3 tools/fetch_originals.py` puts it in `orig/`.
+
+## Rules for every change
+
+1. **Never lose a match.** Renaming, retyping and splitting files are welcome while the check still says 0 differ.
+2. **No asm in `src/`.** A function VC8 won't reproduce stays a stub, with a note in `brain/fn/`.
+3. **Never fix a bug in `src/`.** Record it in `records/bugs.tsv`; it gets fixed in `enhanced/`.
+4. **Say when a name is made up.** Names from the Mac symbols beat guesses (`tools/symbols/pc-names.csv`).
+5. **Originals are never committed:** no exe, no game data, no toolchain.
+6. **Keep merging upstream** (`docs/upstream.md`): it is still active.
+
+The license is GPL-3.0 (`LICENSE`), upstream's. It covers everything built from this code, the enhanced build included.

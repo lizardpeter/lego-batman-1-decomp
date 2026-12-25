@@ -1,0 +1,182 @@
+# pipeline
+
+What is checked against what, which files are generated, and who regenerates
+them. Read this before changing a tool, or when you wonder whether something
+is out of date.
+
+## what decides
+
+One thing decides whether a function is matched: **`make check`**
+(`tools/manifest.py verify -s`). It compiles `src/` with VC8 and compares
+every `// FUNCTION:` with `tools/symbols/manifest.tsv`, hashes of the
+original (`docs/manifest.md`). It needs no exe, so CI runs exactly that: on
+every PR, on every push to main and once a day, from a fresh checkout with
+nothing cached. CI's answer is the final one.
+
+The rest are closer or faster looks at the same question:
+
+| run | what it adds | needs |
+|---|---|---|
+| `make match FUNC=0x...` | the diff against the real bytes, instruction by instruction, and wrong globals and callees | VC8, exe |
+| `tools/reloccheck.py` | what each relocation points at, and the initial value of every variable of ours it points at (by the type the compiler recorded), read from the exe. `make check` has no exe and does not check values | VC8, exe |
+| the pre-commit hook | both of those and `make check`, on the files you staged (every file when a header is staged) | VC8, exe |
+
+A function in `src/` is in one of two states: `// FUNCTION:` (byte-exact,
+counted) or `// STUB:` (compiles, not exact, not counted; the site shows how
+close it is and what its note says is in the way). There is no third. A stub
+that plays correctly is a stub.
+
+## what is counted
+
+`make progress` and https://lb1.dev show matched bytes over bytes of game
+code, not a function count: every function Ghidra found in the game runs of
+`.text` (`GAME` in `tools/progress.py`) that isn't a named library function
+(`tools/symbols/functions.tsv`), corrected where Ghidra has a size wrong or
+missed one (`tools/symbols/sizes.tsv`). A matched function counts the bytes
+it compiles to, which are the exe's. A stub adds nothing. An annotation
+outside the game runs is checked like the rest and not counted;
+`make progress` then prints `NOT COUNTED`.
+
+`make match` prints `N/M bytes matched` over the annotated functions it
+compiled.
+
+The site's `LEGOBatman.exe` view is the other count: bytes that `src/` produces
+at the original's address, over the size of the file or section. Game code is
+live from `src/`; data, zeroed globals and the symbols a
+link would lack are as of the last `make refresh` (`tools/symbols/link.tsv`;
+`tools/linkstat.py` says how each is counted).
+`tools/symbols/data.tsv` lists every global whose address is known.
+
+## written by hand
+
+| file | what |
+|---|---|
+| `src/**` | the code and its `// FUNCTION:` / `// STUB:` / `// GLOBAL:` annotations. The annotation is a function's identity; the file it sits in can change |
+| `brain/**` | notes (`brain/README.md`) |
+| `tools/symbols/confirmed.txt`, `rejected.txt` | names checked by hand, and Mac pairings proven wrong |
+| `tools/symbols/starts.txt` | function starts the manifest generator can't find by itself |
+| `tools/symbols/skip.txt` | addresses `make new` shouldn't offer at random |
+| `tools/symbols/mac-1.0.1.nm` | the Mac build's symbol table |
+
+## generated and committed
+
+Never edited by hand. `make refresh` regenerates all of them, in this order.
+It needs the exe, so the maintainer runs it on main and commits what changed.
+
+| file | made from | by |
+|---|---|---|
+| `tools/symbols/functions.tsv` | Ghidra's stats dump: its rows inside the game code (`GAME` in `tools/progress.py`) | `tools/progress.py --functions` (skipped without the Ghidra project) |
+| `tools/symbols/pc-names.csv` | exe, Mac binary, `mac-1.0.1.nm`, `functions.tsv`, `confirmed.txt`, `rejected.txt` | `tools/macnames.py` (skipped without the Mac binary) |
+| `tools/symbols/manifest.tsv`, `consts.tsv` | exe, `functions.tsv`, `starts.txt` | `tools/manifest.py generate` |
+| `tools/symbols/sagapc-names.csv` | the manifest, `ref/saga-pc`, the names above, `src/` | `tools/sagapc_match.py --names` |
+| `docs/linkmap.md` | exe, Ghidra's stats dump | `tools/linkmap.py` (skipped without the Ghidra project) |
+| `tools/symbols/sizes.tsv` | exe, the annotations in `src/`, the compile | `tools/progress.py --refresh` |
+| `tools/symbols/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
+| `tools/symbols/link.tsv`, `data.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/linkstat.py` |
+
+The manifest generator never reads `src/`, so a PR can't change what it is
+judged against, and a PR that touches `tools/`, `.github/` or the `Makefile`
+needs the maintainer (`.github/CODEOWNERS`). `src/` does reach the next
+refresh: `make ghidra-import` seeds Ghidra with the function starts and matched
+sizes in `src/`, so `functions.tsv`, and the manifest made from it, follow
+merged code. Read their diffs before committing them.
+
+What pins the inputs that are not in the repo:
+
+- the exe: `orig/checksum.sha1`. `make refresh` refuses any other.
+- the Mac binary (`orig/donors/mac/LEGO Batman`): its sha256 is in
+  `tools/macnames.py`, the only tool that reads it, which refuses any other.
+- Ghidra's stats dump (`ghidra/LEGOBatman.exe.stats.tsv`, written by
+  `make ghidra-import`, `make ghidra-sync` and `make fid`): nothing. It depends
+  on the Ghidra version, its analysis options and `src/` at import. What is
+  tracked is what comes out of it,
+  `functions.tsv` (and `pc-names.csv` through it) and `docs/linkmap.md`, so a different
+  analysis shows up as a diff after `make refresh`, to be read before it is
+  committed. A dump that lacks a function `functions.tsv` lists and `src/`
+  annotates comes from an older project: `make refresh` refuses it.
+
+Three of them fall behind as `src/` moves. None can make a wrong match pass;
+they feed the site and `make next`:
+
+- `sizes.tsv` has the exact size of every matched function Ghidra sized
+  wrongly or missed: what it compiles to, which is what the exe has. A
+  function matched since the last refresh is counted at the longer of
+  Ghidra's size and the manifest's shortest, and no start of Ghidra's inside
+  it counts, so a merged match or manifest fix shows without waiting for a
+  refresh. That can be short of the real size (a switch's jump table) and is
+  never over it. After `make refresh` the matched bytes of `make progress`
+  equal `tools/match.py`'s to the byte.
+- `fuzzy.tsv` keeps each stub's score with the sha1 of its file. When the
+  file changes, the site still shows the score, marked as older.
+  `tools/progress.py` prints how many are current, older and never scored.
+- `sagapc-names.csv` still lists a name for a function `src/` has since
+  matched; the name in `src/` wins.
+
+`make refresh` followed by an empty `git status` means nothing was stale.
+
+## the nightly audit
+
+CI has no exe, so it judges `src/` against the manifest. Once a night the
+maintainer's machine judges main against the exe itself:
+`tools/alfred.py audit` runs `tools/match.py` and `make check` on main's
+head, then, as the repo's GitHub App (Alfred):
+
+- posts the commit status `exe` on that commit, with `tools/match.py`'s
+  last line: it shows beside the commit on GitHub.
+- on failure, opens an issue labelled `audit` (or adds to the open one) with
+  the `DIFF`/`MISS`/`LINT`/`LAYOUT` lines; on the next success, closes it.
+- on success, runs `make refresh`. If a tracked file changed, the diff
+  becomes his one open PR from branch `alfred/refresh`, replaced each night
+  until the maintainer merges it (it touches `tools/`).
+
+Only those verdict lines leave the machine: no bytes of the exe, no
+disassembly. A check that could not run (no compiler, no exe) is no
+verdict: the audit stops, posts nothing, and the timer's unit shows as
+failed. The App needs Commit statuses read/write for the status, on top of
+what `.github/workflows/pr.yml` lists.
+
+Setup, once, on the machine that has `orig/` and the toolchain:
+
+- a checkout of its own that nothing else uses (the audit resets it to
+  main's head each night), with `orig/LEGOBatman.exe`, the Ghidra project
+  and the toolchain reachable as in `CONTRIBUTING.md`;
+- the App's private key in `~/.config/lb1-alfred/key.pem` (mode 600) and its
+  client id in `~/.config/lb1-alfred/client-id`;
+- a timer that runs, in that checkout, `git fetch` and
+  `git checkout --force --detach` of main's head, then
+  `tools/alfred.py audit` inside `nix develop`. Set `$VC8`, `$WINSDK6` and
+  `$DXSDK` inside it, not before: the dev shell points them at
+  `./toolchain`.
+
+To refresh without waiting for the timer, start by hand the unit it starts
+(`systemctl --user start lb1-audit.service`). It does nothing if main's head
+already has its `exe` status.
+
+## generated, never committed
+
+- `build/`: one object per source file, shared by `tools/match.py`,
+  `tools/reloccheck.py`, `tools/manifest.py` and `tools/fuzzy.py`. Each
+  records the files the compiler read for it and is rebuilt when the source,
+  one of those files, the flags or the toolchain changes, or when a file of
+  the same name appears in `src/` (it could be found first). `rm -r build`
+  is always safe; CI never has one.
+- `build/sagapc-map.tsv` (`tools/twinmap.py`), `build/sib.json`
+  (`tools/siblings.py`), `build/statics.jsonl` (`tools/statics.py`) and
+  `build/rows/`: what `tools/lb.py` shows about a function (`docs/agents.md`).
+- The site, `todo.md`, `data.json`, `badge.json`: CI builds them on every
+  push to main (`.github/workflows/progress.yml`). `make progress` builds the
+  same into `build/site/`, from tracked files only, so it shows what CI
+  will.
+
+## when something big changes
+
+| what changed | what to do | what catches a miss |
+|---|---|---|
+| a shared header or struct layout | nothing extra: every file that includes it is recompiled | the hook and CI print `DIFF` for each function that no longer matches; fix it or mark it `// STUB:` |
+| a function moves to another file | move it with its annotation | `make check`: `LAYOUT` if the file's functions now interleave with another file's |
+| a real name turns up | rename it in `src/`; for a function nobody has written yet, add it to `confirmed.txt` | the hook warns when `src/` contradicts `confirmed.txt` |
+| a function Ghidra missed | annotate it. If `make check` says `no manifest entry`, add the address to `starts.txt`; the maintainer runs `make refresh` | `make check` fails until the manifest has it |
+| a stub becomes matched | `// STUB:` → `// FUNCTION:`; delete its `brain/fn/` note, or add `[confirmed] matched` to it | `make check`: `LINT` naming the note |
+| the Ghidra analysis is redone | `make refresh` | the diffs of `functions.tsv` and `manifest.tsv` show every function whose bounds moved, and `make check` judges all of `src/` against the new manifest |
+| matched code turns up outside the game code that is counted | add its region to `GAME` in `tools/progress.py`, `make refresh` | `make progress` prints `NOT COUNTED` with the number of functions and the first address |
+| a tool changes what it writes | `make refresh` in the same PR | the PR's `check` job runs the new tool on the new files |
