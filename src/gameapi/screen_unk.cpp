@@ -193,15 +193,12 @@ void Unk_005a3e90(void) {}
 // FUNCTION: LEGOBATMAN 0x005a3ea0
 void Unk_005a3ea0(void) {}
 
-int NuSpecialFind(struct NUGSCN_s *scene, nuhspecial_s *out, char *name,
-                  int flag);
-
 // from saga-pc legoapi/screen.cpp
 // FUNCTION: LEGOBATMAN 0x005a3eb0
 void FadeLoop_SetObj(struct NUGSCN_s *scene, char *name) {
   FadeLoop_ObjScene = scene;
   if (scene != NULL &&
-      NuSpecialFind(scene, &FadeLoop_ObjHSpecial, name, 1) == 0) {
+      NuSpecialFind((nugscn_s *)scene, &FadeLoop_ObjHSpecial, name, 1) == 0) {
     FadeLoop_ObjScene = NULL;
   }
 }
@@ -420,7 +417,6 @@ void BackDrop_UpdateColours(i32 instant) {
 
 extern nuhspecial_s RenderBackdropSpecials[4];
 NUGSCN *NuGScnRead(VARIPTR *buf, VARIPTR buf_end, char *path);
-int NuSpecialFind(NUGSCN *scene, nuhspecial_s *out, char *name, int flag);
 
 // FUNCTION: LEGOBATMAN 0x005a4410
 void BackDrop_Init(char *path, VARIPTR *buffer, VARIPTR *end) {
@@ -433,10 +429,14 @@ void BackDrop_Init(char *path, VARIPTR *buffer, VARIPTR *end) {
   if (scene == NULL) {
     return;
   }
-  NuSpecialFind(backdrop_scene, &RenderBackdropSpecials[0], "ball1", 1);
-  NuSpecialFind(backdrop_scene, &RenderBackdropSpecials[1], "ball2", 1);
-  NuSpecialFind(backdrop_scene, &RenderBackdropSpecials[2], "ball3", 1);
-  NuSpecialFind(backdrop_scene, &RenderBackdropSpecials[3], "ball4", 1);
+  NuSpecialFind((nugscn_s *)backdrop_scene, &RenderBackdropSpecials[0], "ball1",
+                1);
+  NuSpecialFind((nugscn_s *)backdrop_scene, &RenderBackdropSpecials[1], "ball2",
+                1);
+  NuSpecialFind((nugscn_s *)backdrop_scene, &RenderBackdropSpecials[2], "ball3",
+                1);
+  NuSpecialFind((nugscn_s *)backdrop_scene, &RenderBackdropSpecials[3], "ball4",
+                1);
 }
 
 // from saga-pc legoapi/screen.cpp

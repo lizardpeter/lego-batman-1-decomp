@@ -3,9 +3,26 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct AnimSfxObj;
 struct EpisodeCheckObj;
+struct GameObject_s;
+struct Unk00432860Obj;
+struct Unk40c550Obj;
 struct Unk431ac0Ctr;
+struct Unk4321d0Obj;
+struct Unk432200Obj;
+struct Unk432230Obj;
+struct Unk432290Obj;
+struct Unk4322d0Obj;
+struct Unk432380Obj;
 struct Unk432480Obj;
+struct Unk432c60Obj;
+struct Unk432f70BuildIt;
+struct Unk433310Obj;
+struct Unk433f50Obj;
+struct Unk434000Obj;
+struct Unk434040Obj;
+struct nuvec_s;
 
 f32 FUN_00431ac0(Unk431ac0Ctr *c, f32 delta);
 void Unk_004321c0(void);
@@ -36,3 +53,36 @@ i32 Unk_00433df0(void);
 void FUN_00434090(char *dst);
 void FUN_00434120(void);
 void ReCalculateCompletionPoints(void);
+void Unk_004321d0(Unk4321d0Obj *obj, i32 n);
+i32 Unk_00432200(Unk432200Obj *obj);
+i32 Unk_00432230(Unk432230Obj *obj, Unk4321d0Obj *other);
+u32 FUN_00432290(Unk432290Obj *obj);
+i32 Unk_004322d0(Unk4322d0Obj *obj);
+i32 FUN_00432310(i32 a, char **name);
+i32 FUN_00432330(Unk432290Obj *obj);
+i32 Unk_GetDefaultSfx(Unk432380Obj *obj, i32 sfx);
+i32 Unk_004323f0(Unk432200Obj *obj);
+void GameObject_Release_00432420(GameObject_s *obj, i32 flag);
+void FUN_00432780(Unk432480Obj *obj);
+i32 GizBuildit_AutoBuildPos_Game(void *context, nuvec_s *position,
+                                 nuvec_s *result, u16 *angle);
+i32 Unk_00432810(void *context, Unk40c550Obj *obj, i32 a);
+i32 Unk_00432840(char *obj);
+i32 Unk_00432850(char *obj);
+void FUN_00432860(Unk00432860Obj *obj);
+i32 FUN_004329d0(Unk432c60Obj *obj, i32 reverse, i32 playSfx);
+void FUN_00432c60(Unk432c60Obj *obj, i32 flag);
+void AnimSfxPlay_00432df0(AnimSfxObj *obj, void *position);
+i32 FUN_00432f70(Unk432f70BuildIt *input);
+void FUN_00432ff0(f32 *alpha);
+void FUN_00433310(Unk433310Obj *obj);
+i32 Unk_00433460(void *context, f32 *out);
+void FUN_004334d0(i16 *ids);
+char *Unk_004335a0(char *obj);
+i32 Unk_00433880(void *context, f32 *v);
+void FUN_00433c40(char *obj);
+void FUN_00433e00(char *obj);
+void *FUN_00433f50(Unk433f50Obj *obj);
+i32 FUN_00434000(Unk434000Obj *obj);
+i32 Unk_00434040(Unk434040Obj *obj);
+i32 Unk_004340d0(Unk432480Obj *obj);

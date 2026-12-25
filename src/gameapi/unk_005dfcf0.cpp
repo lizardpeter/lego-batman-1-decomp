@@ -123,7 +123,6 @@ extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" u8 EdFileReadUnsignedChar(void);
 i32 GizmoFileReadName(char *name);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 // FUNCTION: LEGOBATMAN 0x005dfd10
 i32 Ledges_Load(void *world_ptr, void *unused) {

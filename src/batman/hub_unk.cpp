@@ -1,34 +1,21 @@
 // batman/, file unknown: hub functions near Hub_Reset.
 
-#include "hub_unk_api.h"
-
-#include "../gameapi/area_unk.h"
-#include "../gameapi/gameapi_types.h"
-#include "../gameapi/gamepads_unk.h"
-#include "../gameapi/menu_unk.h"
-#include "../nu2api/nucore/nustring.h"
-#include "../nu2api/numath/nuinline_unk.h"
-#include "../nu2api/numath/numtx_api.h"
-#include "../nu2api/numath/numtx_inline_unk.h"
-#include "../nu2api/numath/nurand.h"
-#include "../nu2api/numath/nutrig_unk.h"
-#include "../nu2api/numath/nuvec.h"
-#include "worldinfo_unk.h"
-#include <stddef.h>
-#include <string.h>
-
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/arcade_unk_api.h"
+#include "../gameapi/area_unk.h"
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/doors_unk_api.h"
+#include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobjects_unk_api.h"
+#include "../gameapi/gamepads_unk.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/hubareainfo_unk_api.h"
+#include "../gameapi/menu_unk.h"
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
@@ -44,12 +31,20 @@
 #include "../nu2api/nu3d/unk_007040c0_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nucore/nustring.h"
+#include "../nu2api/numath/nuinline_unk.h"
+#include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_inline_unk.h"
+#include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nutrig_unk.h"
+#include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "credits_unk_api.h"
+#include "hub_unk_api.h"
 #include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "shop_unk_api.h"
@@ -58,6 +53,11 @@
 #include "unk_004dbbc0_api.h"
 #include "unk_004e3870_api.h"
 #include "unk_0051e910_api.h"
+#include "worldinfo_unk.h"
+#include <stddef.h>
+#include <string.h>
+
+#include "../gameapi/carrying_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00492660
@@ -472,7 +472,6 @@ void Hub_SetLevelSelectedCutscene(char *name) {
 extern i32 g_unk009c9f68;
 extern i32 g_unk009ca990;
 extern f32 g_unk00a97d74;
-void *NewCutScene(void *info, void *system, char *name, i32 extra);
 void BackupMenu(void);
 enum HubFadeType { HUBFADE_3 = 3, HUBFADE_6 = 6 };
 struct HubFadeSystem {
@@ -493,8 +492,8 @@ void Hub_StartLevelEntry(char *level) {
   if (flag == 0 && g_unk009c971c != 0) {
     *(i16 *)((char *)g_unk009c971c + 0xf4) = *(i16 *)(CurLevelData + 0x62);
     CurLevelData = 0;
-    NewCutScene(g_unk009c971c, *(void **)((char *)g_unk00960894 + 0x2af0), 0,
-                0);
+    NewCutScene(g_unk009c971c,
+                (cutsys_s *)*(void **)((char *)g_unk00960894 + 0x2af0), 0, 0);
     if (g_unk0099e384 != 0) {
       do {
         BackupMenu();
@@ -1367,8 +1366,6 @@ extern void *g_unk009ca7ac;
 extern i32 g_unk00ab39d0;
 extern volatile i32 g_unk00ab39dc;
 struct nulstnode_s *bgGetProcActive(void);
-void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *end,
-                  i32 unused);
 void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf,
                         variptr_u *end);
 

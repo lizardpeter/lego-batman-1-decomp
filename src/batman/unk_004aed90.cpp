@@ -19,6 +19,7 @@
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_006573a0_api.h"
 #include "../gameapi/unk_006632e0_api.h"
+#include "../gameapi/unk_00674840_api.h"
 #include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
@@ -29,6 +30,7 @@
 #include "unk_00431950_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
+#include "unk_0059d680_api.h"
 #include "unk_0067b780_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004aed90
@@ -1264,12 +1266,9 @@ void GamePads_Init(void);
 void bgProcInit(void);
 void FinishLoop(i32 frames);
 void Text_InitLanguageList(LANGUAGEDATA_s *language_list);
-void Text_SetLanguage(void);
 void StartPerm(void);
 void FUN_004f84b0(void);
 void EndPerm(void);
-i32 FUN_00674a00(const char *name, void *buffer, void **end, f32 frameTime,
-                 i32 (*callback)(void), f32 volume);
 void Unk004091f0(void);
 void Areas_OpenAll(i32 flag);
 void Hub_MakeModelList(AREADATA_s *area);
@@ -1287,7 +1286,6 @@ i32 FUN_0059f0a0(i32 force);
 void CharacterBitsClear();
 void FUN_004ac000(void);
 void FUN_00426ec0(void);
-void FUN_005c9860(void);
 void ClearLevData(void);
 void WorldInfo_Activate(void);
 void FUN_00437280();

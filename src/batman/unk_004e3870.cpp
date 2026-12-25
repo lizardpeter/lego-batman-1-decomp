@@ -14,6 +14,7 @@
 #include "../gameapi/unk_006573a0_api.h"
 #include "../gameapi/unk_00674d10_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
+#include "move_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004e3870
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -207,7 +208,6 @@ void AddLevelSfxGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, i32 *sfx_ids,
 void FUN_005f0290(i32 unused, i32 *ids, i32 *count, i32 maximum);
 MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 i32 GCData_GetSfxId(i32 index);
-void Move_BEAST(GameObject_s *object);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 extern "C" void SfxBitsCopyFromGlobal(u16 *bits);
 extern "C" void TerrainForEachSoundId(i32 *list, void (*cb)(i32));

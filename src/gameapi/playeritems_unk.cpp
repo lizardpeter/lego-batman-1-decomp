@@ -38,6 +38,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "apiobject_unk_api.h"
+#include "area_unk_api.h"
 #include "bolts_unk_api.h"
 #include "characters_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -664,7 +665,6 @@ struct ItemTypeDefs {
 i32 PARTLookupType(char *name);
 i32 LookupDebrisEffect(char *name);
 i32 LevelObject_FindIndexFromName(char *name);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flag);
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *g_unk00a958ac;
 
@@ -1568,7 +1568,6 @@ extern f32 g_unk00a96020;
 extern MkdCam *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a361b0
 extern u8 *Part;
-i32 FUN_005f7d00(void *p);
 void SetLevelLights(void *set, f32 scale);
 f32 NuFmod(f32 a, f32 b);
 i32 FUN_0073c990(f32 v);
@@ -1597,7 +1596,7 @@ struct Unk5f0c80Part {
 
 // FUNCTION: LEGOBATMAN 0x005f0c80
 i32 FUN_005f0c80(Unk5f0c80Part *p) {
-  i32 r = FUN_005f7d00(p);
+  i32 r = PartDraw_Flickerer((PART_s *)p);
   if (r != 0) {
     if (g_unk00ac9ffc != 0)
       g_unk00ac9ffc(0, p, p->type, p->f21c);
@@ -5006,7 +5005,6 @@ struct Unk0062c160Target;
 struct ViewA_005a7d20;
 struct ViewB_005a7d20;
 
-i32 IsUnk0062bf50Clear(Unk0062bf50 *p, i32 item);
 Unk0062c0f0Target *FUN_0062c0f0(Unk0062c0f0Obj *o);
 Unk0062c160Target *FUN_0062c160(Unk0062c160Obj *o);
 i32 Unk_0062c5b0(char *obj);
@@ -5373,7 +5371,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
     if (mode == 0) {
       if ((PIOBJ(obj)->flags & 0x80) && PIOBJ(obj)->ground_flags != 0 &&
           ObjLandReady((char *)obj)) {
-        if (IsUnk0062bf50Clear((Unk0062bf50 *)obj, 0xe)) {
+        if (Glow_CanSetTarget((Unk0062bf50 *)obj, 0xe)) {
           plug_flags = GetUnk5f1810((Unk5f1810View *)obj);
           if ((u16)plug_flags) {
             PIPlug *plug = (PIPlug *)Plug_FindNearest(
@@ -5571,7 +5569,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
   if (mode == 0) {
     if ((PIOBJ(obj)->flags & 0x80) && PIOBJ(obj)->ground_flags != 0 &&
         ObjLandReady((char *)obj)) {
-      if (IsUnk0062bf50Clear((Unk0062bf50 *)obj, 0xd)) {
+      if (Glow_CanSetTarget((Unk0062bf50 *)obj, 0xd)) {
         u8 *part = FUN_005f2270((u8 *)obj, NULL);
         if (part != NULL) {
           FUN_0062c880((char *)obj, (i32)part, 0xd);

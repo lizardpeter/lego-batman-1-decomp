@@ -537,7 +537,6 @@ struct Unk006496c0Level {
 extern Unk006496c0Level *LDataList;
 
 typedef struct LEVELDATA_s LEVELDATA;
-void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32 d);
 
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;

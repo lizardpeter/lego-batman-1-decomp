@@ -970,7 +970,7 @@ void WorldInfo_ClearAllIfScreenFaded(void) {
 extern void PCDeviceSetDefaultRenderStates(void);
 extern i32 FUN_005fa160(i32 area);
 // FUNCTION: LEGOBATMAN 0x005c9860
-void FUN_005c9860(void) {
+void FUN_005c9860(i32) {
   NudxFw_D3DBeginCriticalSection();
   PCDeviceSetDefaultRenderStates();
   NudxFw_D3DEndCriticalSection();

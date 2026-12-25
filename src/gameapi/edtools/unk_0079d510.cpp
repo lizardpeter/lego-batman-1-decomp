@@ -9,6 +9,8 @@
 
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
+#include "unk_00795900_api.h"
+#include "unk_007994c0_api.h"
 
 // saga: EdType (0x10 bytes here).
 struct EdType {
@@ -179,20 +181,6 @@ struct EdRegistry {
   }
 };
 
-void FUN_0079d240();
-void FUN_0079d260();
-void FUN_00799230();
-void FUN_0079d290();
-void FUN_007992a0();
-void FUN_0079d2f0();
-void FUN_0079d310();
-void FUN_00799360();
-void FUN_00799380();
-void FUN_007993a0();
-void FUN_00799300();
-void FUN_00799320();
-void FUN_00799340();
-
 // GLOBAL: LEGOBATMAN 0x02a125d8
 extern i32 g_unk02a125d8;
 // GLOBAL: LEGOBATMAN 0x02a125dc
@@ -230,18 +218,20 @@ Unk_0079d770_s::Unk_0079d770_s() {
 
 // FUNCTION: LEGOBATMAN 0x0079d780
 void EdRegistry::RegisterBaseTypes() {
-  g_unk02a125d8 = RegisterType("Char", 1, FUN_0079d240, 0);
-  g_unk02a125dc = RegisterType("Short", 2, FUN_0079d260, FUN_00799230);
-  g_unk02a125e0 = RegisterType("Int", 4, FUN_0079d290, FUN_007992a0);
-  g_unk02a125e4 = RegisterType("Int64", 8, FUN_0079d2f0, 0);
-  g_unk02a125e8 = RegisterType("Float", 4, FUN_0079d310, 0);
-  g_unk02a125ec = RegisterType("Enum", 4, FUN_0079d290, 0);
-  g_unk02a125f0 = RegisterType("String", -1, FUN_00799360, 0);
-  g_unk02a125f4 = RegisterType("Colour3", 12, FUN_00799380, 0);
-  g_unk02a125f8 = RegisterType("NuHSpecial", 12, FUN_007993a0, 0);
-  g_unk02a125fc = RegisterType("Vec3", 12, FUN_00799300, 0);
-  g_unk02a12600 = RegisterType("Vec4", 16, FUN_00799320, 0);
-  g_unk02a12604 = RegisterType("Mtx", 64, FUN_00799340, 0);
+  g_unk02a125d8 = RegisterType("Char", 1, (void (*)())SerialiseChar, 0);
+  g_unk02a125dc = RegisterType("Short", 2, (void (*)())SerialiseShort,
+                               (void (*)())FUN_00799230);
+  g_unk02a125e0 = RegisterType("Int", 4, (void (*)())SerialiseConvertedInt,
+                               (void (*)())Unk007992a0);
+  g_unk02a125e4 = RegisterType("Int64", 8, (void (*)())Unk_0079d2f0, 0);
+  g_unk02a125e8 = RegisterType("Float", 4, (void (*)())Unk_0079d310, 0);
+  g_unk02a125ec = RegisterType("Enum", 4, (void (*)())SerialiseConvertedInt, 0);
+  g_unk02a125f0 = RegisterType("String", -1, (void (*)())SerialiseString, 0);
+  g_unk02a125f4 = RegisterType("Colour3", 12, (void (*)())Unk_00799380, 0);
+  g_unk02a125f8 = RegisterType("NuHSpecial", 12, (void (*)())Unk_007993a0, 0);
+  g_unk02a125fc = RegisterType("Vec3", 12, (void (*)())FUN_00799300, 0);
+  g_unk02a12600 = RegisterType("Vec4", 16, (void (*)())FUN_00799320, 0);
+  g_unk02a12604 = RegisterType("Mtx", 64, (void (*)())FUN_00799340, 0);
   RegisterAlias("NuVec", "Vec3");
   RegisterAlias("VuVec", "Vec4");
   RegisterAlias("NuMtx", "Mtx");

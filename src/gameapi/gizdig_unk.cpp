@@ -1326,7 +1326,6 @@ u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void GameCam_HitJudder(void);
 void Hint_SetComplete(i32 id);
 struct Unk0062bf50;
-i32 IsUnk0062bf50Clear(Unk0062bf50 *p, i32 item);
 struct Unk0062c3c0Obj;
 struct Unk0062c3c0Target;
 Unk0062c3c0Target *FUN_0062c3c0(Unk0062c3c0Obj *o);
@@ -1489,7 +1488,7 @@ void FUN_0063ca10(Unk63ca10Obj *o) {
     } else {
       return;
     }
-    if (IsUnk0062bf50Clear((Unk0062bf50 *)o, 0x1e)) {
+    if (Glow_CanSetTarget((Unk0062bf50 *)o, 0x1e)) {
       void *r = GizDig_FindNearest((Unk0063b970Obj *)o,
                                    (Unk0063b970Ctx *)g_unk00960894, 1, sel);
       if (r != NULL) {

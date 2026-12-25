@@ -106,7 +106,6 @@ extern "C" f32 EdFileReadFloat(void);
 extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" char EdFileReadChar(void);
-int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
 extern "C" void *memset(void *dst, int c, unsigned int n);
 
 // GLOBAL: LEGOBATMAN 0x00967964

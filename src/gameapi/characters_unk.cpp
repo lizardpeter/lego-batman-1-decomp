@@ -13,6 +13,7 @@
 #include <string.h>
 
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nuvp_unk_api.h"
@@ -169,7 +170,6 @@ void CharScenes_Init(VARIPTR *buf, VARIPTR *buf_end) {
 }
 
 extern "C" NUGSCN *NuGScnRead(VARIPTR *buf, VARIPTR buf_end, char *path);
-i32 NuSpecialFind(NUGSCN *scene, NUHSPECIAL *out, char *name, i32 flags);
 
 // Static here (scene in ecx); the Mac name.
 // FUNCTION: LEGOBATMAN 0x0061f2d0

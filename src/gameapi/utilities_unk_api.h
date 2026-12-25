@@ -41,3 +41,5 @@ void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *position, u16 x_rotation,
                       i32 object1);
 u8 StreakTimeCharFromFloat(f32 time);
 void Unk_005b2cd0(char *, char *);
+void InitSplinePosition(SPLINEPOS_s *position, nugspline_s *spline,
+                        f32 distance, i32 looping);

@@ -1626,7 +1626,7 @@ void Unk_006e5f40(void) {}
 void Unk_006e5f50(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e5f60
-void Unk_006e5f60(void) {}
+void Unk_006e5f60(i32, u8) {}
 
 // FUNCTION: LEGOBATMAN 0x006e5f70
 void Unk_006e5f70(void) {}
@@ -1644,7 +1644,7 @@ void Unk_006e5fa0(void) {}
 void Unk_006e5fb0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e5fc0
-void Unk_006e5fc0(void) {}
+void Unk_006e5fc0(void *) {}
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 void Unk_006e40e0(void);

@@ -16,6 +16,7 @@
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -141,7 +142,6 @@ extern "C" void InitPadDescriptors(const u16 *first, const u16 *second,
                                    const u16 *third, const u16 *fourth,
                                    const i8 *order);
 void InitGameBeforeConfig(void);
-void Unk_006f11e0(f32 a, f32 b, i32 c);
 void NuTimeBarInit(void);
 struct NUCAMERA;
 i32 NuTimeBarCreateSet(i32 *colours);

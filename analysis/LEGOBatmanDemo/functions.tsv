@@ -1120,7 +1120,6 @@ symbol	file	size	result	demo_addr
 ?AIScriptSetInterrupt@@YAHPAUAISCRIPTPROCESS_s@@EEPADM@Z	gameapi/ai/aisys/AIBugPit.cpp	84	placed	006a8b80
 ?AIScriptSetStateByName@@YAHPAUAISCRIPTPROCESS_s@@PAD@Z	gameapi/ai/aisys/AIBugPit.cpp	59	placed	006bc040
 ?AISysBufferAlloc@@YAPAXPATvariptr_u@@0H@Z	gameapi/ai/aisys/AIBugPit.cpp	74	placed	006a8c20
-?AISysCharacterSetPath@@YAXPAUAIPACKET@@PAUAIPATH@@@Z	gameapi/ai/aisys/AIBugPit.cpp	198	placed	006abf40
 ?AISysCheckAntinode_Circle@@YAXPAUAPIOBJECT_s@@PAUAIANTINODE@@PAUnuvec_s@@M@Z	gameapi/ai/aisys/AIBugPit.cpp	571	placed	006aa2e0
 ?AISysClearAllPathCnxTypes@@YAXXZ	gameapi/ai/aisys/AIBugPit.cpp	31	placed	006a88b0
 ?AISysFindPath@@YAPAUAIPATH_s@@PAUAISYS_s@@PAD@Z	gameapi/ai/aisys/AIBugPit.cpp	84	placed	006ac4c0
@@ -1685,6 +1684,8 @@ symbol	file	size	result	demo_addr
 ?AnimSpeedX@@YAMPAUCHARACTERMODEL_s@@H@Z	gameapi/apiobject_unk.cpp	35	placed	0059ddd0
 ?Animate_BEAST@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	309	placed	004d1e90
 ?Animate_CANNON@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	57	placed	004d2020
+?Animate_CHARACTER@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	1247	placed	004d0960
+?Animate_CRITTER@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	152	placed	004d2410
 ?Animate_DEFAULT@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	16	placed	004d2070
 ?Animate_JEDI@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	716	placed	004d2090
 ?Animate_SpecialHalf@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	59	placed	004d2660
@@ -1843,6 +1844,8 @@ symbol	file	size	result	demo_addr
 ?BatarangACos@@YAFM@Z	batman/unk_0040d270.cpp	27	several	-
 ?Batarang_UpdateHint@@YAHPAX@Z	batman/unk_0040d270.cpp	326	placed	0040f6c0
 ?Batman_GameAISysInit@@YAXXZ	batman/unk_004117f0.cpp	893	differs	-
+?Batman_MidSpecialMove@@YAHPAX0PAUObject00412f80@@@Z	batman/unk_004117f0.cpp	117	placed	00414870
+?Batman_PathCnxCallback@@YAXPAUnuvec_s@@M0II@Z	batman/unk_004117f0.cpp	1333	placed	00414910
 ?Batman_PreparingForSpecialMove@@YAHPAUPacket00411d90@@PAUObject00412f80@@H@Z	batman/unk_004117f0.cpp	374	placed	00414690
 ?Batte_main@@YAHHPAPAD@Z	batman/unk_004aed90.cpp	4705	differs	-
 ?BeaconProgress@@YAMPAUWMBEACON_s@@@Z	batman/worldmap_unk.cpp	37	placed	0051b0f0
@@ -3641,8 +3644,6 @@ symbol	file	size	result	demo_addr
 ?FUN_00414140@@YAHPAUPacket00411d90@@PAUObject00412f80@@@Z	batman/unk_004117f0.cpp	477	placed	00414160
 ?FUN_004143a0@@YAHPAUPacket00411d90@@PAUObject00412f80@@@Z	batman/unk_004117f0.cpp	429	placed	004143c0
 ?FUN_004145c0@@YAHPAUPacket00411d90@@PAUObject00412f80@@@Z	batman/unk_004117f0.cpp	141	placed	004145e0
-?FUN_00414850@@YAHPAX0PAUObject00412f80@@@Z	batman/unk_004117f0.cpp	117	placed	00414870
-?FUN_004148f0@@YAXPAUnuvec_s@@M0II@Z	batman/unk_004117f0.cpp	1333	placed	00414910
 ?FUN_004151c0@@YAXPAX@Z	batman/unk_004117f0.cpp	635	placed	004151e0
 ?FUN_004159b0@@YAXPAUnufpar_s@@PAX@Z	batman/sockpar_unk.cpp	57	placed	004159d0
 ?FUN_00415c20@@YAXPAD@Z	batman/unk_00415b90.cpp	47	placed	00415c40
@@ -3692,7 +3693,7 @@ symbol	file	size	result	demo_addr
 ?FUN_00426f80@@YAHPAUUnk426f80Obj@@@Z	batman/unk_0041d1c0.cpp	49	placed	00426fa0
 ?FUN_0042a990@@YAXHPAUnumtx_s@@PAUUnk42a990Obj@@H0HHHH@Z	batman/unk_0041d1c0.cpp	279	placed	0042a9b0
 ?FUN_0042aaf0@@YAXPAUUnk42a990Obj@@HHPAUnumtx_s@@H1HH@Z	batman/unk_0041d1c0.cpp	49	placed	0042ab10
-?FUN_0042ab30@@YAXPAUUnk42a990Obj@@PAUnumtx_s@@H@Z	batman/unk_0041d1c0.cpp	383	placed	0042ab50
+?FUN_0042ab30@@YAXPAUUnk42a990Obj@@PAUnumtx_s@@@Z	batman/unk_0041d1c0.cpp	383	placed	0042ab50
 ?FUN_0042ad10@@YAXPAX@Z	batman/unk_0041d1c0.cpp	6298	placed	0042ad30
 ?FUN_0042d1c0@@YAPAUGameObject_s@@IPAX@Z	batman/unk_0042dc90.cpp	67	placed	0042d1e0
 ?FUN_0042ddb0@@YAXPAUUnk42ddb0@@@Z	batman/unk_0042dc90.cpp	55	placed	0042ddd0
@@ -3921,7 +3922,6 @@ symbol	file	size	result	demo_addr
 ?FUN_004a9b20@@YAXXZ	batman/credits_unk.cpp	256	placed	004a9bd0
 ?FUN_004a9c60@@YAXM@Z	batman/credits_unk.cpp	131	placed	004a9d10
 ?FUN_004aa1b0@@YAXPAUWORLDINFO_s@@@Z	batman/credits_unk.cpp	470	placed	004aa260
-?FUN_004ab260@@YAXPAUWORLDINFO_s@@@Z	batman/credits_unk.cpp	113	placed	004ab310
 ?FUN_004ab2f0@@YAXXZ	batman/credits_unk.cpp	239	differs	-
 ?FUN_004ab800@@YAXPAULEVELDATA_s@@@Z	batman/credits_unk.cpp	361	placed	004ab790
 ?FUN_004ab9d0@@YAXXZ	batman/credits_unk.cpp	12	short	-
@@ -4036,15 +4036,11 @@ symbol	file	size	result	demo_addr
 ?FUN_004cdef0@@YAXPAUUnk4cdef0Obj@@PAIM@Z	batman/move_unk.cpp	174	placed	004d0750
 ?FUN_004cdfd0@@YAXPAUUnk4cdfd0Obj@@@Z	batman/move_unk.cpp	181	placed	004d0830
 ?FUN_004ce0c0@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	47	placed	004d0920
-?FUN_004ce100@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	1247	placed	004d0960
-?FUN_004cfbb0@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	152	placed	004d2410
 ?FUN_004cfc70@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	311	placed	004d24d0
 ?FUN_004d0f60@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	330	placed	004d37c0
 ?FUN_004d1100@@YAXPAUUnk4d1100Obj@@@Z	batman/move_unk.cpp	13411	placed	004d3960
 ?FUN_004d6360@@YAXXZ	batman/move_unk.cpp	4806	placed	004d8bc0
-?FUN_004d90f0@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	277	placed	004db950
 ?FUN_004d9290@@YAXPAUUnk4d9290@@@Z	batman/move_unk.cpp	117	placed	004dbaf0
-?FUN_004dabe0@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	2529	placed	004dd440
 ?FUN_004dbdd0@@YAMH@Z	batman/unk_004dbbc0.cpp	104	placed	004de630
 ?FUN_004dbe70@@YAXXZ	batman/unk_004dbbc0.cpp	2051	placed	004de6d0
 ?FUN_004dd510@@YAXMMMHH@Z	batman/unk_004dbbc0.cpp	454	differs	-
@@ -4146,7 +4142,6 @@ symbol	file	size	result	demo_addr
 ?FUN_004f6a50@Unk4f6a50@@QAEPAU1@XZ	batman/unk_004f6ca0.cpp	91	placed	004f9310
 ?FUN_004f6ad0@Unk4f6ad0@@QAEXPAHHH@Z	batman/unk_004f6ca0.cpp	141	placed	004f9390
 ?FUN_004f84b0@@YAXXZ	batman/unk_004f6ca0.cpp	4005	differs	-
-?FUN_004fa2b0@@YAXPAEH@Z	batman/thermaldetonators_unk.cpp	176	placed	004fcb40
 ?FUN_004fa390@@YAXPAUGameObject_s@@@Z	batman/thermaldetonators_unk.cpp	1114	placed	004fcc20
 ?FUN_004fa900@@YAXPAUGameObject_s@@HMH@Z	batman/thermaldetonators_unk.cpp	1367	placed	004fd190
 ?FUN_004fb2d0@@YAHPAUGameObject_s@@@Z	batman/thermaldetonators_unk.cpp	721	placed	004fdb60
@@ -4275,7 +4270,7 @@ symbol	file	size	result	demo_addr
 ?FUN_00528a40@@YAPAIPAI@Z	nu2api/nu3d/nuscratch_android_unk.cpp	34	placed	0052b300
 ?FUN_00528a70@@YAPAIPAIII@Z	nu2api/nu3d/nuscratch_android_unk.cpp	58	placed	0052b330
 ?FUN_00528e60@@YAXHH@Z	nu2api/nu3d/unk_00528e10.cpp	64	placed	0052b720
-?FUN_00528eb0@@YAXXZ	nu2api/nu3d/unk_00528e10.cpp	188	placed	0052b770
+?FUN_00528eb0@@YAXH@Z	nu2api/nu3d/unk_00528e10.cpp	188	placed	0052b770
 ?FUN_00529b90@@YAXXZ	nu2api/nu3d/unk_00528e10.cpp	10	short	-
 ?FUN_00529bb0@@YAHXZ	nu2api/nu3d/unk_00528e10.cpp	8	short	-
 ?FUN_00529bf0@@YAXXZ	nu2api/nu3d/unk_00528e10.cpp	10	short	-
@@ -4519,8 +4514,6 @@ symbol	file	size	result	demo_addr
 ?FUN_005b46a0@@YAHPAUSPINNER_s@@H@Z	gameapi/unk_005b2ce0.cpp	453	placed	005b6f60
 ?FUN_005b4870@@YAHPAUSpinnerAnimObj5b4870@@H@Z	gameapi/unk_005b2ce0.cpp	344	placed	005b7130
 ?FUN_005b5230@@YAXPAUSPINNER_s@@PAUBOLT_s@@PAE@Z	gameapi/unk_005b2ce0.cpp	138	placed	005b7af0
-?FUN_005b52c0@@YAHPAUWORLDINFO_s@@PAXPAUBOLT_s@@PAE@Z	gameapi/unk_005b2ce0.cpp	232	placed	005b7b80
-?FUN_005b53b0@@YAPAHPAXPAMPAUnuvec_s@@2022MMHHH@Z	gameapi/unk_005b2ce0.cpp	1352	placed	005b7c70
 ?FUN_005b7840@@YAHPAUGIZOBSTACLE_s@@PAUnuvec_s@@@Z	gameapi/unk_005b6c50.cpp	180	placed	005ba100
 ?FUN_005b7900@@YAHPAUGIZOBSTACLE_s@@PAD@Z	gameapi/unk_005b6c50.cpp	179	placed	005ba1c0
 ?FUN_005b99c0@@YAHXZ	gameapi/unk_005b6c50.cpp	214	placed	005bc280
@@ -4534,7 +4527,7 @@ symbol	file	size	result	demo_addr
 ?FUN_005c8350@@YAHPAUWorld005c8350@@PAHPAUnuvec_s@@HH@Z	gameapi/terrain_unk.cpp	179	placed	005cac10
 ?FUN_005c8410@@YAHPAUWORLDINFO_s@@@Z	gameapi/terrain_unk.cpp	598	placed	005cacd0
 ?FUN_005c9620@@YAHPAUWORLDINFO_s@@H@Z	gameapi/terrain_unk.cpp	471	placed	005cbee0
-?FUN_005c9860@@YAXXZ	gameapi/terrain_unk.cpp	178	placed	005cc120
+?FUN_005c9860@@YAXH@Z	gameapi/terrain_unk.cpp	178	placed	005cc120
 ?FUN_005c9920@@YAXPAUWorldView005c9920@@@Z	gameapi/terrain_unk.cpp	389	placed	005cc1e0
 ?FUN_005ca3d0@@YAPAUSHARD_s@@PAUWORLDINFO_s@@PAUnuvec_s@@PAUGameObject_s@@PAM@Z	gameapi/unk_005c9ac0.cpp	145	placed	005ccc90
 ?FUN_005cab70@@YAPADPAUUnk005cab70Obj@@PBD@Z	gameapi/unk_005caa40.cpp	83	placed	005cd430
@@ -4667,8 +4660,6 @@ symbol	file	size	result	demo_addr
 ?FUN_005f6eb0@@YAXPAUUnk5f6eb0Obj@@@Z	gameapi/area_unk.cpp	82	placed	005f9760
 ?FUN_005f7b30@@YAXPAUUnk005f7b30View@@@Z	gameapi/area_unk.cpp	30	placed	005fa3e0
 ?FUN_005f7b50@@YAXPAUUnk005f7b30View@@@Z	gameapi/area_unk.cpp	30	placed	005fa400
-?FUN_005f7bb0@@YAXPAUPART_s@@@Z	gameapi/area_unk.cpp	269	placed	005fa460
-?FUN_005f7d00@@YAHPAUPART_s@@@Z	gameapi/area_unk.cpp	134	placed	005fa5b0
 ?FUN_005f7d90@@YAPAUPart8380@@PAXPAUnuvec_s@@MIM@Z	gameapi/area_unk.cpp	418	placed	005fa640
 ?FUN_005f80c0@@YAPAUPart8380@@PAUTargeterView@@PAUnuvec_s@@1MMHH@Z	gameapi/area_unk.cpp	694	placed	005fa970
 ?FUN_005f83e0@@YAXPAUKpObj@@HHHMHPAGME@Z	gameapi/area_unk.cpp	1567	placed	005fac90
@@ -4724,7 +4715,7 @@ symbol	file	size	result	demo_addr
 ?FUN_0060ef10@@YAXPAUUnk0060ef10Obj@@@Z	batman/levels_unk.cpp	141	placed	006117c0
 ?FUN_0060efa0@@YAXPAUUnk0060efa0Obj@@@Z	batman/levels_unk.cpp	27	placed	00611850
 ?FUN_0060f050@@YAXPAUWORLDINFO_s@@PAD@Z	batman/levels_unk.cpp	176	placed	00611900
-?FUN_0060f100@@YAXPAULEVELDATA_s@@HH@Z	batman/levels_unk.cpp	196	placed	006119b0
+?FUN_0060f100@@YAXPAULEVELDATA_s@@HHH@Z	batman/levels_unk.cpp	196	placed	006119b0
 ?FUN_0060f270@@YAHXZ	batman/levels_unk.cpp	71	placed	00611b20
 ?FUN_0060f2c0@@YAXPAUUnk0060f2c0Menu@@@Z	batman/levels_unk.cpp	108	placed	00611b70
 ?FUN_0060f330@@YAXPAUUnk0060f330Menu@@@Z	batman/levels_unk.cpp	230	placed	00611be0
@@ -5069,7 +5060,7 @@ symbol	file	size	result	demo_addr
 ?FUN_00674860@@YAHPBD@Z	gameapi/unk_00674840.cpp	61	placed	00677180
 ?FUN_006748a0@@YAXPBDPAD1@Z	gameapi/unk_00674840.cpp	178	differs	-
 ?FUN_00674960@@YAHXZ	gameapi/unk_00674840.cpp	149	placed	00677260
-?FUN_00674a00@@YAHPBDPAXPAPAXMP6AHXZM@Z	gameapi/unk_00674840.cpp	450	differs	-
+?FUN_00674a00@@YAHPBDPAXPAPAXMP6AHXZMH@Z	gameapi/unk_00674840.cpp	450	differs	-
 ?FUN_00675030@@YAHH@Z	gameapi/unk_00674d10.cpp	147	placed	00677900
 ?FUN_006757a0@@YAXPADPAUnuvec_s@@@Z	gameapi/sfx_unk.cpp	782	placed	00678070
 ?FUN_00675ab0@@YAHPAUUnk675ab0Obj@@PAPAXPAHPAMH@Z	gameapi/sfx_unk.cpp	176	placed	00678380
@@ -5786,8 +5777,8 @@ symbol	file	size	result	demo_addr
 ?FUN_0073b9c0@Unk0073a920@@QAEXXZ	nu2api/nu3d/unk_00734e80.cpp	414	placed	0073e2a0
 ?FUN_0073bbb0@@YAXPAUUnk73b470Shadows@@PAUUnk73b470Scene@@@Z	nu2api/nu3d/unk_00734e80.cpp	15	placed	0073e490
 ?FUN_00799230@@YAXHPAXH0@Z	gameapi/edtools/unk_00795900.cpp	103	placed	0079ba70
-?FUN_00799300@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_00795900.cpp	21	several	-
-?FUN_00799320@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_00795900.cpp	21	several	-
+?FUN_00799300@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_00795900.cpp	21	placed	0079bb40
+?FUN_00799320@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_00795900.cpp	21	placed	0079bb60
 ?FUN_00799340@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_00795900.cpp	21	placed	0079bb80
 ?FUN_0079db10@@YIPAUUnk0079db10_s@@PAU1@@Z	gameapi/edtools/unk_0079d510.cpp	20	several	-
 ?FUN_007a46d0@@YAHHH@Z	gameapi/edtools/unk_0079e2d0.cpp	1816	placed	007a6f10
@@ -7002,12 +6993,14 @@ symbol	file	size	result	demo_addr
 ?GizSpinner_Activate@@YAXPAUGIZMO_s@@H@Z	gameapi/unk_005b2ce0.cpp	82	placed	005b7680
 ?GizSpinner_AddGizmos@@YAXPAUGIZMOSYS_s@@HPAX1@Z	gameapi/unk_005b2ce0.cpp	139	placed	005b68a0
 ?GizSpinner_AllocateProgressData@@YAPAXPATvariptr_u@@0@Z	gameapi/unk_005b2ce0.cpp	24	placed	005b74d0
+?GizSpinner_BoltHitPlat@@YAHPAUWORLDINFO_s@@PAXPAUBOLT_s@@PAE@Z	gameapi/unk_005b2ce0.cpp	232	placed	005b7b80
 ?GizSpinner_ClearProgress@@YAXPAX0@Z	gameapi/unk_005b2ce0.cpp	25	placed	005b74f0
 ?GizSpinner_Draw@@YAXPAX0M@Z	gameapi/unk_005b2ce0.cpp	568	placed	005b6630
 ?GizSpinner_FillRingPoints@@YAHPADPAM1@Z	gameapi/unk_005b2ce0.cpp	331	placed	005b7290
 ?GizSpinner_Find@@YAPAUSPINNER_s@@PAUWORLDINFO_s@@PAUnuvec_s@@H@Z	gameapi/unk_005b2ce0.cpp	220	placed	005b81c0
 ?GizSpinner_FindBySpecialName@@YAPAUSPINNER_s@@PAXPAD@Z	gameapi/unk_005b2ce0.cpp	131	placed	005b65a0
 ?GizSpinner_FindNearest@@YAPAUSPINNER_s@@PAUnuvec_s@@PAUWORLDINFO_s@@PAM@Z	gameapi/unk_005b2ce0.cpp	214	placed	005b82a0
+?GizSpinner_GetBestBoltTarget@@YAPAHPAXPAMPAUnuvec_s@@2022MMHHH@Z	gameapi/unk_005b2ce0.cpp	1352	placed	005b7c70
 ?GizSpinner_GetGizmoName@@YAPADPAUGIZMO_s@@@Z	gameapi/unk_005b2ce0.cpp	17	placed	005b6930
 ?GizSpinner_GetMaxGizmos@@YAHPAX@Z	gameapi/unk_005b2ce0.cpp	18	placed	005b6880
 ?GizSpinner_GetNearestTargetPoint@@YAMPAUSPINNER_s@@PAUnuvec_s@@11H@Z	gameapi/unk_005b2ce0.cpp	454	placed	005b90c0
@@ -7248,6 +7241,7 @@ symbol	file	size	result	demo_addr
 ?Gizmo_FindNuSpecial@@YAHPAUnugscn_s@@PAUnuhspecial_s@@PADHPAUGIZMOSYS_s@@22@Z	batman/players_unk.cpp	151	placed	005bfaf0
 ?Gizobstacle_ReadAnimSetData@@YAXPAUGAMEANIMOBJ_s@@E@Z	gameapi/unk_005b6c50.cpp	53	placed	005b95e0
 ?GlobalParseErrorFn@NuMusic@@SAXPAUnufpar_s@@@Z	nu2api/numusic/numusic_unk.cpp	31	placed	00539590
+?Glow_CanSetTarget@@YAHPAUUnk0062bf50@@H@Z	gameapi/unk_0062bf50.cpp	16	placed	0062e840
 ?GrabVictim@@YAXPADH@Z	batman/move_unk.cpp	165	placed	004c2190
 ?Grab_can_bounce@@YAXPAUnufpar_s@@@Z	gameapi/grabber_unk.cpp	13	placed	00603500
 ?Grab_can_bounce_heavy@@YAXPAUnufpar_s@@@Z	gameapi/grabber_unk.cpp	16	placed	00603510
@@ -7712,7 +7706,6 @@ symbol	file	size	result	demo_addr
 ?IsStreamObject@@YAHAAVEdStream@@PAUEdClass@@PAX@Z	gameapi/edtools/unk_0079e2d0.cpp	205	placed	007a4220
 ?IsTokenChar@ShaderLexicalReader@@QAEHE@Z	nu2api/nu3d/unk_0069cae0.cpp	22	placed	0069f640
 ?IsTurnRequested@@YAXPAUJObj@@GPAHH@Z	batman/move_unk.cpp	123	placed	004c03e0
-?IsUnk0062bf50Clear@@YA_NPAUUnk0062bf50@@@Z	gameapi/unk_0062bf50.cpp	16	placed	0062e840
 ?IsUnk720790Positive@@YA_NH@Z	nu2api/nulgt_unk.cpp	20	placed	00723070
 ?IsVariantOrLayerFlag12@ShaderMtlFilterView@@QBEEXZ	nu2api/nu3d/unk_0069c7f0.cpp	32	differs	-
 ?IsVillainMode@ShopComputer@@UBEHXZ	batman/unk_004f6ca0.cpp	7	placed	004f9ba0
@@ -7958,6 +7951,7 @@ symbol	file	size	result	demo_addr
 ?Level_FindByName@@YAPAULEVELDATA_s@@PADPAH@Z	batman/levels_unk.cpp	107	placed	0060ff70
 ?Level_LoadConfigFile@@YAXPAUWORLDINFO_s@@@Z	batman/levels_unk.cpp	164	placed	00611710
 ?Level_SetCurrent@@YAXH@Z	batman/levels_unk.cpp	43	placed	00611870
+?Level_StatusUpdate2@@YAXPAUWORLDINFO_s@@@Z	batman/credits_unk.cpp	113	placed	004ab310
 ?Levels_ConfigureList@@YAPAULEVELDATA_s@@PADPATvariptr_u@@1HPAHP6AXPAU1@@Z@Z	batman/unk_0060d0d0.cpp	1446	placed	0060f9c0
 ?Levels_FixUp@@YAXPAULEVELFIXUP@@@Z	batman/levels_unk.cpp	267	placed	00610050
 ?Lever_AbsTargetPosInline@@YAXPAULEVER_s@@PAUnuvec_s@@@Z	batman/unk_005b9e30.cpp	48	differs	-
@@ -8187,7 +8181,7 @@ symbol	file	size	result	demo_addr
 ?MiniKitDetector@@YAXPAUnuvec_s@@@Z	gameapi/minikits_unk.cpp	93	placed	006383a0
 ?MiniKit_End@@YAXPAUUnk00647dd0Msg@@@Z	gameapi/carrying_unk.cpp	213	placed	0064a6c0
 ?MiniKit_InitPieces@@YAXPAUMINIKIT@@HPATvariptr_u@@1@Z	gameapi/carrying_unk.cpp	444	placed	00649a40
-?MiniKit_Load@@YAXPAUMINIKIT@@HPATvariptr_u@@1@Z	gameapi/carrying_unk.cpp	245	placed	00649940
+?MiniKit_Load@@YAXPAUMINIKIT@@HPATvariptr_u@@1PAX@Z	gameapi/carrying_unk.cpp	245	placed	00649940
 ?MiniKit_Tick@@YAXPAUUnk00647b60Obj@@@Z	gameapi/carrying_unk.cpp	162	placed	0064a450
 ?MiniKit_Update@@YAXPAUUnk47e300State@@PAXM@Z	batman/unk_004782f0.cpp	1508	placed	0047a700
 ?MiniKits_Init@@YAXPATvariptr_u@@0@Z	gameapi/carrying_unk.cpp	34	placed	00649910
@@ -8227,6 +8221,8 @@ symbol	file	size	result	demo_addr
 ?Move_BARMAN@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	41	placed	004dbab0
 ?Move_BEAST@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	433	placed	004dabe0
 ?Move_CANNON@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	428	placed	004dae00
+?Move_CHARACTER@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	2529	placed	004dd440
+?Move_CRITTER@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	277	placed	004db950
 ?Move_CanGrab@@YAIPAUMvObj@@00@Z	batman/move_unk.cpp	123	placed	004cb5a0
 ?Move_CanGrabPair@@YAHPAUMvPair@@0@Z	batman/move_unk.cpp	152	placed	004cbef0
 ?Move_DEFAULT@@YAXPAUGameObject_s@@@Z	batman/move_unk.cpp	50	placed	004db380
@@ -8279,7 +8275,7 @@ symbol	file	size	result	demo_addr
 ?NewBlowup_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z	gameapi/gizmoblowups_unk.cpp	318	placed	005e21c0
 ?NewBuzz@@YAXPAUnupad_s@@MH@Z	gameapi/gamepads_unk.cpp	40	placed	005a5620
 ?NewBuzzFrames@@YAXPAUnupad_s@@HH@Z	gameapi/gamepads_unk.cpp	54	placed	005a5650
-?NewCutScene@@YAPAXPAXPAUcutsys_s@@PAD@Z	gameapi/cutscene_unk.cpp	81	placed	0061dc80
+?NewCutScene@@YAPAXPAXPAUcutsys_s@@PADH@Z	gameapi/cutscene_unk.cpp	81	placed	0061dc80
 ?NewGameMode@@YAXXZ	batman/unk_005bd720.cpp	16	placed	005c04f0
 ?NewPlayerCharacter@@YAHPADHHH@Z	batman/unk_0041d1c0.cpp	1174	placed	00427e00
 ?NewRumble@@YAXPAUnupad_s@@MH@Z	gameapi/gamepads_unk.cpp	66	placed	005a55d0
@@ -8401,7 +8397,6 @@ symbol	file	size	result	demo_addr
 ?NuAnimBuffDestroyScratch@@YAXPAUnuanimbuff_s@@@Z	nu2api/nu3d/nuanim_gen.cpp	41	placed	0070e010
 ?NuAnimBuffEvaluateCallback@@YAXP6AXPAUnumtx_s@@PAX1@ZPAPAXPAH@Z	nu2api/nu3d/nuanim_gen.cpp	30	placed	0070e140
 ?NuAnimBuffInit@@YAXHPATvariptr_u@@T1@@Z	nu2api/nu3d/nuanim_gen.cpp	84	placed	0070df60
-?NuAnimBuffProceduralAnimation@@YAXPAUANI3_BUFFER@@PAUNUHGOBJ_EVAL@@HPAUNUHGOBJ_JOINT_OVERRIDE@@@Z	nu2api/nu3d/nuanim_gen.cpp	481	placed	0070dd20
 ?NuAnimCurve2SetApplyToJoint@@YAXPATDWA_CURVE_CELL@@PACEPAUNUANIM_TIME2@@PAUNUHGOBJ_EVAL_JOINT@@PAUnuvec_s@@4PAUnumtx_s@@PAUNUHGOBJ_JOINT_OVERRIDE@@@Z	nu2api/nu3d/nuanim_gen.cpp	58	placed	007115e0
 ?NuAnimCurveCalcVal2@@YAMPAUNUANIM_LEGACY_CURVE@@PAUNUANIM_TIME2@@@Z	nu2api/nu3d/nuanim_gen.cpp	364	placed	0070ce50
 ?NuAnimCurveCalcVal2@@YAMPAUNUANIM_LEGACY_CURVE@@PAUNUANIM_TIME2@@@Z	nu2api/nu3d/nuinstsurfgeom_gen.cpp	364	placed	0070ce50
@@ -9677,7 +9672,6 @@ symbol	file	size	result	demo_addr
 ?NuSpecialDrawSmoothSkinDwa@@YAHPAUnuhspecial_s@@PAUnumtx_s@@1PAX@Z	nu2api/nu3d/unk_00734e80.cpp	45	placed	0073d350
 ?NuSpecialDrawWith@@YAHPAUnuhspecial_s@@PAUnumtx_s@@@Z	nu2api/nu3d/unk_00734e80.cpp	119	placed	0073d380
 ?NuSpecialExistsFn@@YAHPAUnuhspecial_s@@@Z	nu2api/nu3d/nuspecial_unk.cpp	29	placed	00711ca0
-?NuSpecialFind@@YAHPAUnugscn_s@@PAUnuhspecial_s@@PAD@Z	nu2api/nu3d/nuspecial_unk.cpp	157	placed	00711740
 ?NuSpecialFindDisplay@@YAHPAUnugscn_s@@PAUnuhspecial_s@@PADH@Z	nu2api/nu3d/nuspecial_unk.cpp	149	placed	007116a0
 ?NuSpecialFindMulti@@YAHPAUnuhspecial_s@@PAUnugscn_s@@PADHH@Z	nu2api/nu3d/nuspecial_unk.cpp	144	placed	007119a0
 ?NuSpecialFindMultiWC@@YAHPAUnuhspecial_s@@PAUnugscn_s@@PAY0BE@DPADHH@Z	nu2api/nu3d/nuspecial_unk.cpp	183	placed	007117e0
@@ -10538,15 +10532,18 @@ symbol	file	size	result	demo_addr
 ?PartCollide@@YAXPAUPART_s@@H@Z	batman/unk_00431950.cpp	1912	placed	00436190
 ?PartCollide_2D@@YAXPAUPART_s@@@Z	gameapi/area_unk.cpp	16	several	-
 ?PartCollide_3D@@YAXPAUPART_s@@@Z	gameapi/area_unk.cpp	16	several	-
+?PartDraw_Flickerer@@YAHPAUPART_s@@@Z	gameapi/area_unk.cpp	134	placed	005fa5b0
 ?PartDraw_ThermalDetonator@@YAHPAUPART_s@@@Z	batman/thermaldetonators_unk.cpp	313	placed	004fc9b0
 ?PartImpact_BlackSeed@@YAXPAUUnk504740Part@@@Z	batman/levels_unk.cpp	542	placed	005072d0
+?PartImpact_Brick@@YAXPAUPART_s@@@Z	gameapi/area_unk.cpp	269	placed	005fa460
 ?PartImpact_Coin@@YAXPAUPART_s@@@Z	batman/powerup_unk.cpp	282	placed	0048ce00
 ?PartImpact_Grabber@@YAXPAUPART_s@@@Z	gameapi/grabber_unk.cpp	357	placed	00604180
 ?PartImpact_Seed@@YAXPAUUnk504740Part@@@Z	batman/levels_unk.cpp	218	placed	00506fd0
 ?PartImpact_ThermalDetonator@@YAXPAUPART_s@@@Z	batman/thermaldetonators_unk.cpp	457	placed	004fc5c0
-?PartKill_BlackSeed@@YAXPAXH@Z	batman/levels_unk.cpp	389	placed	005070e0
+?PartKill_BlackSeed@@YAXPAUPART_s@@H@Z	batman/levels_unk.cpp	389	placed	005070e0
 ?PartKill_ForceThrow@@YAXPAUPART_s@@H@Z	batman/unk_00431950.cpp	147	placed	00436be0
 ?PartKill_Grabber@@YAXPAUPART_s@@H@Z	gameapi/grabber_unk.cpp	277	placed	00603ee0
+?PartKill_ThermalDetonator@@YAXPAEH@Z	batman/thermaldetonators_unk.cpp	176	placed	004fcb40
 ?PartMove_Grabber@@YAXPAUUnk601750Obj@@M@Z	gameapi/grabber_unk.cpp	369	placed	00604000
 ?PartRandomizeSeedsUnk@@YAXPAD@Z	gameapi/unk_00584780.cpp	127	placed	00586ab0
 ?PartRayCast@@YAHPAUnuvec_s@@0MH@Z	gameapi/unk_00584780.cpp	48	placed	00586240
@@ -12065,7 +12062,7 @@ symbol	file	size	result	demo_addr
 ?Text_Nop@@YAXXZ	batman/text_unk.cpp	1	short	-
 ?Text_PlatformSpecificIgnore@@YAHPAUnufpar_s@@@Z	batman/textload_unk.cpp	169	placed	005a0110
 ?Text_SelectFont@@YAHPAUTextFontView@@@Z	batman/text_unk.cpp	144	placed	005a1730
-?Text_SetLanguage@@YAXXZ	batman/unk_0059d680.cpp	25	placed	0059ffa0
+?Text_SetLanguage@@YAXHH@Z	batman/unk_0059d680.cpp	25	placed	0059ffa0
 ?Text_SetLanguage_Game@@YAXH@Z	batman/unk_004f9850.cpp	204	placed	004fc110
 ?Text_StripComments@@YAHPAD0H@Z	batman/text_unk.cpp	141	placed	005a0880
 ?TheHarbourC_Reset@@YAXPAUWORLDINFO_s@@@Z	batman/unk_00506e80.cpp	309	placed	00509a40
@@ -12548,7 +12545,7 @@ symbol	file	size	result	demo_addr
 ?Unk_0049a000@@YAXH@Z	batman/hub_unk.cpp	10	placed	0049a040
 ?Unk_004a1e10@@YAXXZ	batman/hub_unk.cpp	655	differs	-
 ?Unk_004a6250@@YAXXZ	batman/gameobjects_unk.cpp	1	short	-
-?Unk_004a6260@@YAXXZ	batman/gameobjects_unk.cpp	1	short	-
+?Unk_004a6260@@YAXHH@Z	batman/gameobjects_unk.cpp	1	short	-
 ?Unk_004a6440@@YAHPAUUnk4a84c0Vec@@@Z	batman/credits_unk.cpp	36	several	-
 ?Unk_004a64a0@@YAHXZ	batman/credits_unk.cpp	12	short	-
 ?Unk_004a64b0@@YAHXZ	batman/credits_unk.cpp	12	short	-
@@ -13097,7 +13094,7 @@ symbol	file	size	result	demo_addr
 ?Unk_00616270@@YAXXZ	gameapi/doors_unk.cpp	1	short	-
 ?Unk_00618060@@YAXXZ	gameapi/doors_unk.cpp	1	short	-
 ?Unk_006186f0@@YAXXZ	gameapi/hubareainfo_unk.cpp	1	short	-
-?Unk_00618700@@YAXXZ	gameapi/hubareainfo_unk.cpp	1	short	-
+?Unk_00618700@@YAHPBDZZ	gameapi/hubareainfo_unk.cpp	1	short	-
 ?Unk_0061b560@@YAXXZ	gameapi/cutscene_unk.cpp	1	short	-
 ?Unk_0061f120@@YAXH@Z	gameapi/characters_unk.cpp	42	placed	00621a10
 ?Unk_0061f150@@YAHH@Z	gameapi/characters_unk.cpp	51	placed	00621a40
@@ -13596,13 +13593,13 @@ symbol	file	size	result	demo_addr
 ?Unk_006e5f30@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5f40@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5f50@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
-?Unk_006e5f60@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
+?Unk_006e5f60@@YAXHE@Z	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5f70@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5f80@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5f90@@YAHXZ	nu2api/nu3d/pc/nutex_pc.cpp	6	several	-
 ?Unk_006e5fa0@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5fb0@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
-?Unk_006e5fc0@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
+?Unk_006e5fc0@@YAXPAX@Z	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5fd0@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e5fe0@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
 ?Unk_006e6010@@YAXXZ	nu2api/nu3d/pc/nutex_pc.cpp	1	short	-
@@ -13732,7 +13729,7 @@ symbol	file	size	result	demo_addr
 ?Unk_006f0cd0@@YAXPAUUnk006f0cd0Obj@@@Z	nu2api/nu3d/unk_006f3b70.cpp	208	placed	006f35a0
 ?Unk_006f10b0@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1	short	-
 ?Unk_006f10b0@@YAXZZ	nu2api/nu3d/unk_00734e80.cpp	1	short	-
-?Unk_006f11e0@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1	short	-
+?Unk_006f11e0@@YAXMMH@Z	nu2api/nu3d/unk_006f3b70.cpp	1	short	-
 ?Unk_006f11f0@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1	short	-
 ?Unk_006f1200@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1	short	-
 ?Unk_006f1210@@YAXXZ	nu2api/nu3d/unk_006f3b70.cpp	1	short	-
@@ -14060,7 +14057,7 @@ symbol	file	size	result	demo_addr
 ?Unk_00796a30@@YAXM@Z	gameapi/edtools/unk_00795900.cpp	11	placed	00799270
 ?Unk_00796a40@@YAMXZ	gameapi/edtools/unk_00795900.cpp	7	short	-
 ?Unk_00798af0@@YAHXZ	gameapi/edtools/unk_00795900.cpp	3	short	-
-?Unk_00799380@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_007994c0.cpp	21	several	-
+?Unk_00799380@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_007994c0.cpp	21	placed	0079bbc0
 ?Unk_007993a0@@YAXAAVEdStream@@PAXH@Z	gameapi/edtools/unk_007994c0.cpp	201	placed	0079bbe0
 ?Unk_007993a0_GetScene@@YAPAUnugscn_s@@H@Z	gameapi/edtools/unk_007994c0.cpp	21	differs	-
 ?Unk_007994e0@@YGXHHHH@Z	gameapi/edtools/unk_007994c0.cpp	3	short	-
@@ -15780,6 +15777,7 @@ _AIScriptProcess	gameapi/ai/aisys/AIBugPit.cpp	965	placed	006bc3b0
 _AIScriptProcessorInit	gameapi/ai/aisys/AIBugPit.cpp	390	placed	006bc080
 _AIScriptSetBaseScriptStateByName	gameapi/ai/aisys/AIBugPit.cpp	103	placed	006c09b0
 _AIStateFind	gameapi/ai/aisys/AIBugPit.cpp	78	placed	006a4220
+_AISysCharacterSetPath	gameapi/ai/aisys/AIBugPit.cpp	198	placed	006abf40
 _AISysCharacterSetPathCnx	gameapi/ai/aisys/AIBugPit.cpp	381	placed	006ad0d0
 _AISysFindArea	gameapi/ai/aisys/AIBugPit.cpp	86	placed	006ac460
 _AISysSetLevelPath	gameapi/ai/aisys/AIBugPit.cpp	112	placed	006a8c70
@@ -16025,6 +16023,7 @@ _NuASin	nu2api/gamelib/crc_unk.c	319	placed	0055a670
 _NuAccumulationMotionBlurEffect	nu2api/nu3d/nutexanm_gen.cpp	61	placed	00717590
 _NuAccumulationMotionBlurParams	nu2api/nu3d/nutexanm_gen.cpp	40	placed	00717560
 _NuAngSub	nu2api/numath/nutrig_gen.cpp	26	placed	006925b0
+_NuAnimBuffProceduralAnimation	nu2api/nu3d/nuanim_gen.cpp	481	placed	0070dd20
 _NuAnimCurve2CalcValEx	nu2api/nu3d/nuinstsurfgeom_gen.cpp	1420	placed	0070d1b0
 _NuAnimData2CalcMatrix	nu2api/nu3d/unk_00734e80.cpp	32	placed	0073a1f0
 _NuAnimData2Load	nu2api/nu3d/unk_00734e80.cpp	101	placed	00739ec0
@@ -16414,6 +16413,7 @@ _NuSpecialCompare	nu2api/nu3d/nuspecial_unk.cpp	41	placed	00712610
 _NuSpecialConstTint	nu2api/nu3d/nuspecial_unk.cpp	99	placed	00711d80
 _NuSpecialDrawAt	nu2api/nu3d/unk_00734e80.cpp	43	placed	0073d2f0
 _NuSpecialDrawAtAlpha	nu2api/nu3d/nurndrstat_android_unk.cpp	122	placed	006f0640
+_NuSpecialFind	nu2api/nu3d/nuspecial_unk.cpp	157	placed	00711740
 _NuSpecialGetAnimEndFrame	nu2api/nu3d/nuanim_gen.cpp	118	placed	0072f0d0
 _NuSpecialGetBounds	nu2api/nu3d/nuspecial_unk.cpp	170	placed	007122e0
 _NuSpecialGetDrawMtx	nu2api/nu3d/nuspecial_unk.cpp	53	placed	007124f0

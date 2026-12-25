@@ -339,7 +339,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 i32 GizmoFileReadName(char *name);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00629ce0
 i32 SecurityDoors_Load(void *world_ptr, void *sys_ptr) {

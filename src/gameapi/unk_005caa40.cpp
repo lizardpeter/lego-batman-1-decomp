@@ -1073,8 +1073,6 @@ struct KPPart {
 extern KPAddPart Default_ADDPART;
 extern nuvec_s v000;
 extern f32 FRAMETIME;
-extern "C" void PartDraw_Flickerer(void);
-extern "C" void PartImpact_Brick(void);
 
 // FUNCTION: LEGOBATMAN 0x005cc940
 void GizBuildIt_KillParts(GIZBUILDIT *buildit) {
@@ -1907,7 +1905,6 @@ extern i16 g_unk00961944; // build animation
 // GLOBAL: LEGOBATMAN 0x00abe210
 extern i32 (*GizBuildIt_CanStartBuildingFn)(GIZBUILDIT *buildit,
                                             GameObject_s *player);
-i32 Unk_0062bf50(void *obj, i32 kind);
 
 struct ANIMPACKET_s;
 
@@ -1977,7 +1974,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
       NetCharMatches((NetCharView *)player, g_unk009604c8) == 0) {
     return;
   }
-  if (Unk_0062bf50(player, 0x1c)) {
+  if (Glow_CanSetTarget((Unk0062bf50 *)player, 0x1c)) {
     target = FUN_005cac90(WORLD, player, 1);
     if (target != NULL && !(target->flags76 & 0x40)) {
       FUN_0062c880((char *)player, (i32)target, 0x1c);

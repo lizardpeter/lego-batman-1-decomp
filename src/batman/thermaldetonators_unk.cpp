@@ -1,5 +1,7 @@
 // batman/thermaldetonators_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "thermaldetonators_unk_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/sfx_unk.h"
@@ -56,7 +58,6 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
-void PartImpact_Brick(PART_s *part);
 
 // GLOBAL: LEGOBATMAN 0x00aca1e4
 extern f32 brickimpactwait;
@@ -156,14 +157,13 @@ void PartUpdate_ThermalDetonator(PART_s *part) {
     part->flags148 |= 0x8000;
 }
 
-i32 FUN_005f7d00(PART_s *part);
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
 
 // FUNCTION: LEGOBATMAN 0x004fa120
 i32 PartDraw_ThermalDetonator(PART_s *part) {
   numtx_s matrix;
-  i32 draw = FUN_005f7d00(part);
+  i32 draw = PartDraw_Flickerer(part);
   numtx_s reflection;
   i32 reflected = 0;
   i32 level_index;
@@ -223,7 +223,7 @@ struct WorldInfoView {
 };
 extern WorldInfoView *WORLD;
 // FUNCTION: LEGOBATMAN 0x004fa2b0
-void FUN_004fa2b0(u8 *obj, i32 arg) {
+void PartKill_ThermalDetonator(u8 *obj, i32 arg) {
   if (obj != NULL) {
     if (*(u8 **)(obj + 0xd4) != NULL) {
       AiSetAlert((AiAlertObj *)*(u8 **)(obj + 0xd4), (nuvec_s *)(obj + 0x30),
@@ -286,7 +286,6 @@ extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
 void PartCollide_3D(PART_s *part);
 i32 PartDraw_ThermalDetonator(PART_s *part);
-void PartKill_ThermalDetonator(PART_s *part, i32 reason);
 void NewBuzzFrames(void *pad, i32 frames, i32 c);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
@@ -390,7 +389,7 @@ done:
   params.stop_fn = PartStop_Flickerer;
   params.draw_fn = PartDraw_ThermalDetonator;
   params.impact_fn = PartImpact_ThermalDetonator;
-  params.kill_fn = PartKill_ThermalDetonator;
+  params.kill_fn = (void (*)(PART_s *, i32))PartKill_ThermalDetonator;
   params.collide = PartCollide_3D;
   part = AddPart((AddPartParams *)&params);
   if (part != NULL) {
@@ -513,7 +512,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
     params.stop_fn = PartStop_Flickerer;
     params.draw_fn = PartDraw_ThermalDetonator;
     params.impact_fn = PartImpact_ThermalDetonator;
-    params.kill_fn = PartKill_ThermalDetonator;
+    params.kill_fn = (void (*)(PART_s *, i32))PartKill_ThermalDetonator;
     params.collide = PartCollide_3D;
     part = AddPart((AddPartParams *)&params);
     if (part != NULL) {
@@ -576,7 +575,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   params.stop_fn = PartStop_Flickerer;
   params.draw_fn = PartDraw_ThermalDetonator;
   params.impact_fn = PartImpact_ThermalDetonator;
-  params.kill_fn = PartKill_ThermalDetonator;
+  params.kill_fn = (void (*)(PART_s *, i32))PartKill_ThermalDetonator;
   params.collide = PartCollide_3D;
   part = AddPart((AddPartParams *)&params);
   if (part != NULL) {

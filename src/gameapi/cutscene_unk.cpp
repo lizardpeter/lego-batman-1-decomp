@@ -45,6 +45,7 @@
 #include "cutscene/unk_006d06f0_api.h"
 #include "doors_unk_api.h"
 #include "gamepads_unk_api.h"
+#include "hubareainfo_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00648950_api.h"
 #include "utilities_unk_api.h"
@@ -214,7 +215,6 @@ extern CutNameEntry_unk *g_unk00acb7f4;
 extern i32 g_unk00acb7f8;
 struct LEVELDATA_s;
 extern LEVELDATA_s *LDataList;
-void Unk_00618700(char *, char *, char *);
 
 // FUNCTION: LEGOBATMAN 0x006188c0
 void CutScenes_ConfigureList(char *filename, VARIPTR *buffer, VARIPTR end) {
@@ -641,8 +641,6 @@ struct CS_WORLDINFO_s {
 // GLOBAL: LEGOBATMAN 0x00acb790
 static CS_WORLDINFO_s *CS_worldinfo;
 
-i32 NuSpecialFind(struct nugscn_s *scene, void *out, char *name, i32 a);
-
 // GLOBAL: LEGOBATMAN 0x00acb768
 extern VARIPTR *CS_buffptr;
 
@@ -914,7 +912,6 @@ struct CutLoadSys {
   CutLoadChars *chars; // 0x18
   i32 **f1c;           // 0x1c
 };
-i32 Unk_00618700(char *name);
 void *FUN_0061a460(char *name, i32 flag, i32 *out);
 
 // GLOBAL: LEGOBATMAN 0x009639a0
@@ -1125,7 +1122,7 @@ static void FUN_0061a680(CUTSYS *sys, CutLoadEnt *e, CutLoadSys *ls) {
   e->flags5c |= 2;
   e->f50 = (i32)FUN_0061a460((char *)e->f40, e->flags5c & 2, &idx);
   if (e->f50 == 0) {
-    Unk_00618700((char *)e->f40);
+    Unk_00618700((const char *)e->f40);
   } else if (idx != -1) {
     sys->character_bits[idx / 32] |= 1 << (idx & 31);
   }
@@ -1544,7 +1541,7 @@ static i32 CutScenePlayOncePrivate(CutWorld *world, CUTINFO *cut) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0061b3b0
-void *NewCutScene(void *info, CUTSYS *system, char *name) {
+void *NewCutScene(void *info, CUTSYS *system, char *name, i32) {
   if (info == NULL) {
     if (system == NULL || name == NULL) {
       return NULL;
@@ -1921,8 +1918,9 @@ extern i32 g_unk00963964;
 extern i32 g_unk00963b88;
 void Unk_006c9050(i32 v);
 void CutScene_Cb_0061bb10(int index, GCutscene *cs, float t, i32 paused);
-void CutScene_Cb_0061b750(void *p);
-void CutScene_Cb_0061b290(void *p);
+void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
+                            CutEvalCharacterInstance *instance,
+                            cut_load_character_s *character, f32 frame);
 void CutScene_Cb_0061b9d0(void *rigid, nuhspecial_s *instance, NUMTX *matrix);
 
 // GLOBAL: LEGOBATMAN 0x00ad7578
@@ -1943,7 +1941,7 @@ void instNuGCutSceneServiceLoad(void);
 // FUNCTION: LEGOBATMAN 0x0061b970
 void bgLoadStreamCutScene_0061b970(void *param) {
   if (g_cutSceneLoadingInstance_ad7578) {
-    Unk_00618700((char *)g_unk009d5844);
+    Unk_00618700((const char *)g_unk009d5844);
     instNuGCutSceneServiceLoad();
   }
 }
@@ -2733,8 +2731,8 @@ void CutScenes_InitSystem(i32 system) {
   GCutsceneSetCallback_ad759c((GCutsceneCallback)CutScene_Cb_0061a710);
   GCutsceneSetCallback_ad75a8(
       (GCutsceneCallback)CutScene_CreateCharacterInstance);
-  GCutsceneSetCallback_ad75a4((void (*)(void *))CutScene_Cb_0061b750);
-  GCutsceneSetCallback_ad7598((void (*)(void *))CutScene_Cb_0061b290);
+  GCutsceneSetCallback_ad75a4((void (*)(void *))CutScene_ResetCharacters);
+  GCutsceneSetCallback_ad7598((void (*)(void *))CutScene_EvalCharacter);
   GCutsceneSetCallback_ad75b4((GCutsceneCallback)CutScene_Cb_0061b9d0);
 }
 
@@ -2922,7 +2920,6 @@ struct CfgPlayer_unk {
   i16 *texts[7];
 };
 
-void Unk_00618700(void);
 i32 FUN_00674860(const char *name);
 extern int (*g_cutAccept_acb808)(CfgClip_unk *);
 extern void *g_CutsceneValue_00acb804;
@@ -3110,7 +3107,6 @@ extern LEVELDATA *g_unk00aca89c;
 extern i32 g_unk009686d4;
 extern i32 g_unk00ab0884;
 extern i32 FreePlay;
-void FUN_0060f100(void *cur, i32 b, i32 c, i32 d);
 
 struct Unk61d770Area {
   char pad0[0x7c];
@@ -3518,12 +3514,12 @@ static i32 CutScene_Start(CutWorld *world, CUTINFO *cut) {
   cut->unknown_1a0 = 0.0f;
   if (cut->music_handle != -1) {
     if (!music_man.SelectTrackByHandle(16, cut->music_handle)) {
-      Unk_00618700((char *)cut->music_handle);
+      Unk_00618700((const char *)cut->music_handle);
     }
     i32 status = music_man.PlayTrack(16, 1);
     g_unk0096399c = g_unk00adf68c;
     if (status != 1) {
-      status = Unk_00618700((char *)status);
+      status = Unk_00618700((const char *)status);
     }
     cut->instance->rate = 0.0f;
     if ((cut->flags & 1) != 0 && status == 1) {
@@ -4013,7 +4009,7 @@ found:
       g_unk00963954 = 1;
     }
   } else {
-    void *next = NewCutScene(NULL, world->cutscene_sys, cut->next_cutscene);
+    void *next = NewCutScene(NULL, world->cutscene_sys, cut->next_cutscene, 0);
     if (g_unk00acb804 != NULL && g_unk00acb804->cur != NULL && next == NULL) {
       FUN_0060f100(g_unk00aca8b8, -1, -1, 1);
       RenderHubFromCutscenePlayer = 1;

@@ -641,7 +641,7 @@ extern f32 g_unk008514cc;
 i32 FUN_0073c990(f32 v);
 
 // FUNCTION: LEGOBATMAN 0x005f7bb0
-void FUN_005f7bb0(PART_s *part) {
+void PartImpact_Brick(PART_s *part) {
   f32 t = NuVecMagSqr(&g_unk009c59e4);
   nuvec_s *v80;
   if (t > 0.0f) {
@@ -696,7 +696,7 @@ extern Part8380 *Part;
 extern u32 PickupFlickerFrame;
 
 // FUNCTION: LEGOBATMAN 0x005f7d00
-i32 FUN_005f7d00(PART_s *part) {
+i32 PartDraw_Flickerer(PART_s *part) {
   i32 result = 1;
   if (part->f100 > 0.0f && PickupFlickerFrame % 6 >= 3) {
     u8 b = part->b21a;
@@ -1145,8 +1145,8 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
         params.time_step = FRAMETIME;
         params.bd4 = arg28;
         params.stop = PartStop_Flickerer;
-        params.draw = (i32(*)(PART_s *))FUN_005f7d00;
-        params.impact = FUN_005f7bb0;
+        params.draw = (i32(*)(PART_s *))PartDraw_Flickerer;
+        params.impact = PartImpact_Brick;
         part = AddPart((AddPartParams *)&params);
         if (part != 0) {
           part->f100 = qrand() * (1.0f / 65535.0f) * 2.0f + 7.0f;
@@ -2036,7 +2036,6 @@ extern void *MissionSys;
 extern LEVELDATA *LDataList;
 struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 void BackupMenu(void);
-void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32 d);
 
 // FUNCTION: LEGOBATMAN 0x005fc600
 static void FUN_005fc600(AreaMenuView5fc600 *v, i32 flag) {

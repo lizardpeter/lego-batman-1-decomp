@@ -25,6 +25,7 @@
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_00430b90_api.h"
 #include "../batman/unk_005a63c0_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -865,7 +866,6 @@ struct BoltFlagName_s {
 };
 
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 i32 PARTLookupType(char *name);
 i32 Unk0055fe40(char *name);
 

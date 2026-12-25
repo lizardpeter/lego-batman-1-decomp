@@ -21,6 +21,7 @@
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/edtools/edfile_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "players_unk_api.h"
 
@@ -59,7 +60,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005e4f80

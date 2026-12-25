@@ -63,7 +63,8 @@ static i32 NuSpecialFindDisplay(nugscn_s *scene, nuhspecial_s *handle,
 }
 
 // FUNCTION: LEGOBATMAN 0x0070ee40
-int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name) {
+extern "C" int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name,
+                             i32) {
   int i;
   nuspecial_s *sp;
   if (!scene || !name) {

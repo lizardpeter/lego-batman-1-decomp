@@ -15,3 +15,4 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a);
 i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32);
 void TakeOverGameObject2(char *a, char *b, i32 c);
 void TakeOver2GetIn(char *a, char *b);
+void Unk_004a6260(i32, i32);

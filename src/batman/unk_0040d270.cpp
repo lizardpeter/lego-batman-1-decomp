@@ -1360,7 +1360,6 @@ extern u32 g_unk0095f72c;
 extern i32 g_unk009604e4;
 // GLOBAL: LEGOBATMAN 0x009604f0
 extern i32 g_unk009604f0;
-i32 FUN_00401064(char *obj);
 i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
 void NewBuzzFrames(void *pad, i32 frames, i32 unused);
 i32 FUN_0073c990(f32 v);
@@ -1393,7 +1392,7 @@ void FUN_0040fc20(char *o) {
   if (st == 0x50 || st == 0x6c || st == 0x6f) {
     OB(u32, 0x130c) |= 0x1000000;
     if (OB(f32, 0x1270) >= 0.25f) {
-      FUN_00401064(o);
+      Unk_0040f840((Unk40f840Obj *)o);
     } else if (AnimPlaying((ANIMPACKET_s *)(o + 8), OB(i16, 0x9d0), 0, 0)) {
       if (*(f32 *)(OB(char *, 0x112c) + 0x28) > 0.0f && OB(u8, 0x9db) == 0x50) {
         OB(u8, 0x9db) = 0xff;
@@ -1401,7 +1400,7 @@ void FUN_0040fc20(char *o) {
         OB(f32, 0x98c) -= FRAMETIME;
         if (OB(f32, 0x98c) <= 0.0f) {
           if (*(u32 *)(OB(char *, 0x112c) + 4) & g_unk0095f72c) {
-            if (!FUN_00401064(o)) {
+            if (!Unk_0040f840((Unk40f840Obj *)o)) {
               OB(f32, 0x1270) = 0.0f;
               OB(u8, 0x9db) = 0xff;
             }
@@ -1586,7 +1585,8 @@ void FUN_0040fc20(char *o) {
              (OB(u32, 0x1310) & 0x20) && OB(u8, 0x254) != 0 &&
              OB(f32, 0x10f8) > 0.0f && OB(f32, 0x1270) >= 0.25f &&
              OB(u8, 0x24d) != 0 && ObjLandReady(o) &&
-             (OB(f32, 0x1270) - FRAMETIME) < 0.25 && FUN_00401064(o)) {
+             (OB(f32, 0x1270) - FRAMETIME) < 0.25 &&
+             Unk_0040f840((Unk40f840Obj *)o)) {
     OB(u32, 0x130c) |= 0x1000000;
   }
 }
@@ -1876,7 +1876,7 @@ void FUN_00410fe0(char *pl) {
           FUN_0040eb00((Unk40eb00Plr *)e->owner, (i32)pos);
           o = e->owner;
           if (SB_AT(SB_AT(o, 0x112c, char *), 4, u32) & g_unk0095f72c) {
-            FUN_00401064(o);
+            Unk_0040f840((Unk40f840Obj *)o);
           } else if (SB_AT(SB_AT(o, 0x112c, char *), 0x28, f32) == 0.0f) {
             u8 c = SB_AT(o, 0x9db, u8);
             if (c == 0xff ||

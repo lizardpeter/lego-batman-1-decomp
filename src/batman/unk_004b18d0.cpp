@@ -21,6 +21,7 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_00674840_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "hub_unk_api.h"
@@ -32,6 +33,7 @@
 #include "unk_00431950_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_0051e910_api.h"
+#include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004b18d0
@@ -583,8 +585,6 @@ void FinishLoop(i32 frames);
 struct Unk5a08a0Obj;
 struct Unk5a0960Flag;
 void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag);
-void FUN_00674a00(char *name, void *a, void *b, f32 frametime, i32 c,
-                  f32 volume, i32 flag);
 void BackupMenu(void);
 struct Unk004b2a10Trailer {
   char *name;
@@ -649,7 +649,7 @@ static i32 FUN_004b2a10(MENU *menu) {
           FUN_0055acd0();
         }
         FUN_00674a00(g_unk00936e80[g_unk009cae68].name, &g_unk00a958bc,
-                     &g_unk00a958c0, g_unk00a95fe4, 0,
+                     (void **)&g_unk00a958c0, g_unk00a95fe4, 0,
                      (f32)(u8)g_unk009c59cc[0xa] / 10.0f,
                      (u8)g_unk009c59cc[0x10]);
         FinishLoop(2);
@@ -980,7 +980,6 @@ typedef struct LANGUAGEDATA_s {
 } LANGUAGEDATA;
 extern LANGUAGEDATA *Text_LanguageList;
 extern i32 LANGUAGECOUNT;
-void Text_SetLanguage(i32 language, i32 unused);
 void BackupMenu(void);
 
 // from saga-pc legogame/menu.cpp
@@ -1564,7 +1563,6 @@ extern i16 g_unk009cd780;
 // GLOBAL: LEGOBATMAN 0x009cd8c4
 extern i16 g_unk009cd8c4;
 
-void FUN_0060f100(LEVELDATA_s *cur, i32 b, i32 c);
 extern LEVELDATA_s *(*g_unk009638ac)(i32);
 void NuPadResetState(int keep);
 struct FadeSystem {
@@ -2097,7 +2095,6 @@ extern i32 g_unk00ab0884;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
 extern "C" void CollectAllCharacters(i32 only_story);
-void FUN_0060f100(LEVELDATA_s *cur, i32 b, i32 c, i32 d);
 
 // FUNCTION: LEGOBATMAN 0x004b5b60
 static void FUN_004b5b60(MENU *menu) {

@@ -1,6 +1,8 @@
 // batman/unk_0059d680.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0059d680_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
@@ -45,7 +47,7 @@ extern void (*Text_GameSetLanguageFn)(i32 language);
 
 // Batman's form: the language comes from NuLanguageGet.
 // FUNCTION: LEGOBATMAN 0x0059d6e0
-void Text_SetLanguage(void) {
+void Text_SetLanguage(i32, i32) {
   Text_Language = NuLanguageGet();
   if (Text_GameSetLanguageFn != NULL)
     Text_GameSetLanguageFn(Text_Language);

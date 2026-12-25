@@ -21,6 +21,7 @@
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
+#include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/doors_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
@@ -2780,7 +2781,6 @@ struct SetPathAISys_s {
   SetPathAIPathSys_s *path_sys; // 0x21c
 };
 
-void AISysCharacterSetPath(void *ai, SetPathAIPath_s *path);
 void AISysGetCharacterPathPos(AISYS_s *sys, GameObject_s *obj, void *ai, i32 a,
                               i32 b);
 
@@ -3218,7 +3218,7 @@ i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       }
     }
     if (obj != NULL && path != NULL) {
-      AISysCharacterSetPath(obj->process290, path);
+      AISysCharacterSetPath((AIPACKET *)obj->process290, (AIPATH *)path);
       AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8, obj, obj->process290,
                                0xff, 1);
     }
@@ -4961,8 +4961,6 @@ i32 Action_SetTechnoComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
 
-void *NewCutScene(void *a, void *cutscene_sys, char *name, i32 b);
-
 // FUNCTION: LEGOBATMAN 0x0046f880
 i32 Action_CompleteLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
@@ -4984,7 +4982,8 @@ i32 Action_CompleteLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
     if (FreePlay == 0 && cutscene != 0 &&
-        NewCutScene(0, g_unk00960894->cutscene_sys, cutscene, 0) != 0)
+        NewCutScene(0, (cutsys_s *)g_unk00960894->cutscene_sys, cutscene, 0) !=
+            0)
       return 1;
     if (FreePlay != 0) {
       if (freeplay_level != 0) {
@@ -9107,8 +9106,6 @@ struct HeadlightCfg {
   i16 x_ang; // 0x24
   u8 pad26[0x2c - 0x26];
 };
-// NuSinApprox's header-static copy, folded by the linker onto 0x0044c5d0.
-f32 FUN_0044c5d0(i32 angle);
 
 // FUNCTION: LEGOBATMAN 0x00472a70
 i32 Action_SetHeadlights(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -9140,7 +9137,7 @@ i32 Action_SetHeadlights(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           light->blue = AIParamToFloatEx(packet, process, s);
         } else if ((s = NuStrIStr(args[i], "arc")) != NULL) {
           s += NuStrLen("arc") + 1;
-          light->arc = FUN_0044c5d0(
+          light->arc = NuSinApprox(
               ((i32)(u16)AIParamToFloatEx(packet, process, s) * 0x10000) /
                   0x168 +
               0x4000);
@@ -9266,9 +9263,6 @@ i32 Action_UncoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-void PlayerItems_RemoveItems(GameObject_s *obj, i32 a, i32 b, i32 c,
-                             unsigned __int64 items);
-
 // FUNCTION: LEGOBATMAN 0x00472e60
 i32 Action_DisableWhip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char **args, int argc, int flags,
@@ -9342,7 +9336,7 @@ i32 Action_GoToNewLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   if (FreePlay == 0 && cutscene != 0 &&
-      NewCutScene(0, g_unk00960894->cutscene_sys, cutscene, 0) != 0)
+      NewCutScene(0, (cutsys_s *)g_unk00960894->cutscene_sys, cutscene, 0) != 0)
     return 1;
   if (freeplay_level != 0) {
     Level_SetCurrent(freeplay_level->index);
@@ -10740,7 +10734,7 @@ i32 Action_GoToLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (sys != 0 && packet->path_set != 0 && packet->path_node != 0) {
       SetPathAIPath_s *active = ((SetPathAISys_s *)sys)->path_sys->active_path;
       if ((SetPathAIPath_s *)packet->path_set != active) {
-        AISysCharacterSetPath(packet, active);
+        AISysCharacterSetPath((AIPACKET *)packet, (AIPATH *)active);
         AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8,
                                  (GameObject_s *)packet->pd0, packet, 0xff, 1);
       }
@@ -10753,8 +10747,9 @@ i32 Action_GoToLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       f32 dist = NuVecXZDistSqr(&packet->pd0->pos5c, &node->pos, &d);
       if (dist < node->radius_sqr) {
         memset(&packet->path_set, 0, 0x1c);
-        AISysCharacterSetPath(packet,
-                              ((SetPathAISys_s *)sys)->path_sys->active_path);
+        AISysCharacterSetPath(
+            (AIPACKET *)packet,
+            (AIPATH *)((SetPathAISys_s *)sys)->path_sys->active_path);
         if ((node->runtime_flags & 1) != 0)
           AISysCharacterSetPathCnx(
               (AIPACKET *)packet, &packet->pd0->pos5c,
@@ -10845,7 +10840,7 @@ i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       GoOrigNode_s *node = &original_path->nodes[n];
       if (node->runtime_flags & 1) {
         process->action_data_3 = node;
-        AISysCharacterSetPath(packet, (SetPathAIPath_s *)packet->path_set);
+        AISysCharacterSetPath((AIPACKET *)packet, (AIPATH *)packet->path_set);
         process->path_info.connection =
             (AIPATHCNX_s *)&gsys->path_sys->active_path
                 ->connections[node->connection];
@@ -10874,7 +10869,7 @@ i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 distance = NuVecXZDistSqr(&packet->pd0->pos5c, &node->pos, &difference);
   if (distance < node->radius_sqr) {
     memset(&packet->path_set, 0, 0x1c);
-    AISysCharacterSetPath(packet, (SetPathAIPath_s *)original_path);
+    AISysCharacterSetPath((AIPACKET *)packet, (AIPATH *)original_path);
     AISysCharacterSetPathCnx(
         (AIPACKET *)packet, &packet->pd0->pos5c,
         (AIPATHCNX *)*(GoToLevelPathCnx_s **)((u8 *)packet + 0x1d4), 0);
@@ -11559,9 +11554,6 @@ i32 Action_AddPart(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   return 1;
 }
 
-void InitSplinePosition(void *pos, struct nugspline_s *spline, f32 t,
-                        i32 looping);
-
 struct Unk0045bd40SplinePos {
   char pad0[0x20];
 };
@@ -11596,7 +11588,7 @@ i32 Action_SetSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     position = (Unk0045bd40SplinePos *)&object->movement_spline;
     memset(position, 0, sizeof(*position));
     if (spline != 0) {
-      InitSplinePosition(position, spline, 0.0f, looping);
+      InitSplinePosition((SPLINEPOS_s *)position, spline, 0.0f, looping);
     }
   }
   return 1;
@@ -11733,8 +11725,9 @@ i32 Action_SetLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         GameObject_s *obj = Player[i];
         if (obj != 0 && (obj->flags1fc & 1) != 0 &&
             (obj->flags1fc & 0x1000) != 0) {
-          AISysCharacterSetPath(obj->process290,
-                                ((SetPathAISys_s *)sys)->path_sys->active_path);
+          AISysCharacterSetPath(
+              (AIPACKET *)obj->process290,
+              (AIPATH *)((SetPathAISys_s *)sys)->path_sys->active_path);
           AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8, obj,
                                    obj->process290, 0xff, obj->b24d);
         }
@@ -12531,7 +12524,7 @@ i32 Action_PlayCutScene(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         name = s + 5;
     }
     if (name != 0)
-      NewCutScene(0, g_unk00960894->cutscene_sys, name, 0);
+      NewCutScene(0, (cutsys_s *)g_unk00960894->cutscene_sys, name, 0);
   }
   return 1;
 }
@@ -12830,9 +12823,9 @@ i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
     if (process->action_timer >= process->action_data_4)
       return 1;
     *(u16 *)&obj->facing_angle =
-        (u16)(FUN_0044c5d0((i32)(process->action_timer * 65536.0 *
-                                 process->action_data_2 /
-                                 process->action_data_4)) *
+        (u16)(NuSinApprox((i32)(process->action_timer * 65536.0 *
+                                process->action_data_2 /
+                                process->action_data_4)) *
               process->action_data_7) +
         process->action_data_6;
     GameObjectSetCanUse(obj, 0, 9, 2, 0.0f);

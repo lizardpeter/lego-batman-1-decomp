@@ -28,7 +28,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 #include "../nu2api/nu3d/nuhspecial.h"
 
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 struct TRAFFICANIM_s {
   nuhspecial_s special; // 0x00

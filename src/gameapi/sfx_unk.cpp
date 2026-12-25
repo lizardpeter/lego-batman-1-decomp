@@ -15,6 +15,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
@@ -2676,7 +2677,6 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
 
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
 

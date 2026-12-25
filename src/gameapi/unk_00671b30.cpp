@@ -11,6 +11,7 @@
 #include "../batman/unk_0041d1c0_api.h"
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -1200,7 +1201,6 @@ extern f32 g_unk00969630[16];
 extern char *WORLD;
 #include "../nu2api/nu3d/nuhspecial.h"
 typedef struct numtx_s numtx_s;
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 struct Item00673420 {
   char pad0[0x12];

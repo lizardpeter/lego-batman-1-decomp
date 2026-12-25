@@ -9,6 +9,7 @@ struct Unk0040e190Obj;
 struct Unk0040eee0Obj;
 struct Unk40f480Obj;
 struct Unk40f480Sys;
+struct Unk40f840Obj;
 struct nuvec_s;
 
 i32 Unk_SelectIndex_0040e190(Unk0040e190Obj *obj);
@@ -20,3 +21,6 @@ void FUN_0040f450(Obj0040f450 *o);
 void Unk_0040f480(Unk40f480Sys *sys, Unk40f480Obj *obj);
 void FUN_0040fc20(char *o);
 i32 FUN_004108c0(char *obj, nuvec_s *out);
+i32 FUN_0040e790(char *obj);
+void FUN_0040f1e0(void *data);
+i32 Unk_0040f840(Unk40f840Obj *obj);

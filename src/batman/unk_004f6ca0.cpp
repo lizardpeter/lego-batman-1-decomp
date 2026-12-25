@@ -17,11 +17,14 @@
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cutscene/gcutscn_api.h"
 #include "../gameapi/cutscene/unk_006d06f0_api.h"
+#include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/parts_unk_api.h"
+#include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -35,6 +38,7 @@
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_00431950_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004f28c0_api.h"
 
@@ -44,8 +48,6 @@ struct SpecialSlot {
 extern void *g_unk009ccedc;
 extern SpecialSlot g_unk009ccee0[2];
 extern char g_unk009440e8[2][0x20];
-extern "C" int NuSpecialFind(void *scene, SpecialSlot *out, char *name,
-                             int flag);
 
 struct SpecialE {
   f32 f0, f1, f2, pad0c, f4, f5, f6, pad1c;
@@ -213,7 +215,8 @@ void FindSpecialSlots(void) {
   for (; name < (i32)g_unk009440e8 + 0x40; name += 0x20, out++) {
     memset(out, 0, sizeof(*out));
     if (g_unk009ccedc != 0) {
-      NuSpecialFind(g_unk009ccedc, out, (char *)name, 1);
+      NuSpecialFind((nugscn_s *)g_unk009ccedc, (nuhspecial_s *)out,
+                    (char *)name, 1);
     }
   }
 }
@@ -645,7 +648,6 @@ void Unk_004f5150(i32 idx, ShObj *obj, f32 t) {
 }
 
 extern void FUN_0061b320(void);
-extern void FUN_0061b750(void);
 
 // FUNCTION: LEGOBATMAN 0x004f53f0
 void FUN_004f53f0(void) {
@@ -653,7 +655,7 @@ void FUN_004f53f0(void) {
       (void (*)(i32, GCutscene *, f32, void *))Unk_004f5150);
   GCutsceneSetCallback_ad759c((void (*)(void *))Unk4f5000);
   GCutsceneSetCallback_ad75a8((void (*)(void *))FUN_0061b320);
-  GCutsceneSetCallback_ad75a4((void (*)(void *))FUN_0061b750);
+  GCutsceneSetCallback_ad75a4((void (*)(void *))CutScene_ResetCharacters);
   GCutsceneSetCallback_ad7598(0);
   GCutsceneSetCallback_ad75b4(0);
 }
@@ -731,7 +733,8 @@ static int FUN_004f6080(SpecialMtx *mtx, SpecialSlot *out) {
   memset(out, 0, sizeof(*out));
   if (g_unk009cd0c0 != 0) {
     Legal_GetName(name);
-    if (NuSpecialFind(g_unk009cd0c0, out, name, 1) != 0) {
+    if (NuSpecialFind((nugscn_s *)g_unk009cd0c0, (nuhspecial_s *)out, name,
+                      1) != 0) {
       *mtx = *(SpecialMtx *)NuSpecialGetDrawMtx((nuhspecial_s *)out);
       return 1;
     }
@@ -971,7 +974,8 @@ void Unk_004f5e40(void) {
 static int FindSpecialMtx_004f6180(SpecialSlot *out, SpecialMtx *mtx) {
   memset(out, 0, sizeof(*out));
   if (g_unk009cd0c8 != 0 &&
-      NuSpecialFind(g_unk009cd0c8, out, g_unk00944078, 1) != 0) {
+      NuSpecialFind((nugscn_s *)g_unk009cd0c8, (nuhspecial_s *)out,
+                    g_unk00944078, 1) != 0) {
     *mtx = *(SpecialMtx *)NuSpecialGetDrawMtx((nuhspecial_s *)out);
     return 1;
   }
@@ -2116,11 +2120,8 @@ void PcInput_SetValue_0051ff70(i32 v);
 void FUN_004f6860(i32 unused, i32 unused2, f32 v);
 i32 PcInputCommandAllowed(i32 port, i32 command);
 void FUN_00408830(i32 v);
-void FUN_004373d0();
 void FUN_004ab800(LEVELDATA_s *level);
 extern "C" void FUN_0063e9b0(struct Unk63e9b0Owner *object);
-void FUN_006c1e90();
-void FUN_0070b420();
 
 // GLOBAL: LEGOBATMAN 0x0095eb8c
 extern i32 g_unk0095eb8c;
@@ -2282,9 +2283,9 @@ void Unk_004f7d80(i32 show_legal) {
   GameAnimSys_AllocateLevelProgressData(THINGS_BUF, THINGS_END, 0x280, 0xc);
   ((void (*)(variptr_u *, variptr_u *))FUN_00481af0)(THINGS_BUF, THINGS_END);
   Status_LoadVec();
-  g_unk00ab06e0 = FUN_004373d0;
+  g_unk00ab06e0 = (void (*)())GizObstacle_SetDefaultSFXFn_BATMAN;
   FUN_00477ec0();
-  SetProceduralAnimationFn(FUN_0070b420);
+  SetProceduralAnimationFn((void (*)())NuAnimBuffProceduralAnimation);
   g_unk00acb81c =
       ConfigureCharacterList("chars\\chars.txt", THINGS_BUF, THINGS_END, 0x148,
                              &CHARCOUNT, 0x240, &g_unk00acb82c);
@@ -2345,7 +2346,7 @@ void Unk_004f7d80(i32 show_legal) {
   config.play_sound = FUN_00408830;
   config.blocked_keys = (const char *)keys;
   PcControlRegister(&config, THINGS_BUF, THINGS_END);
-  PcInput_SetValue_0051dfd0((i32)FUN_006c1e90);
+  PcInput_SetValue_0051dfd0((i32)_UCToString);
   PcInput_SetValue_0051ff70((i32)PcInputCommandAllowed);
   things_buffer.void_ptr = (void *)((things_buffer.addr + 0xf) & ~0xf);
   g_unk00944098 = 1;
@@ -2500,7 +2501,8 @@ void FUN_004f84b0(void) {
       }
       if (save_icon_time < Unk_004f4e70(2.5f) && g_unk00a958b4 != NULL) {
         if (save_icon_time == 0.0f && !NuSpecialExistsFn(&save_icon)) {
-          if (!NuSpecialFind(g_unk00a958b4, &save_icon, g_unk0093837c, 1)) {
+          if (!NuSpecialFind(g_unk00a958b4, (nuhspecial_s *)&save_icon,
+                             g_unk0093837c, 1)) {
             save_icon_time = Unk_004f4e70(2.5f);
           }
         } else {

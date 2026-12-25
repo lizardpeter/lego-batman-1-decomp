@@ -18,3 +18,4 @@ extern "C" void MatrixText(void *font, u8 *text, f32 x, f32 y, f32 z,
                            numtx_s *matrix, i32 camera_relative);
 extern "C" char *_getbutton(i32 ctrl, i32 pad0, i32 pad1);
 void _DrawMenuEntryEx(menu_s *menu, char *text, u8 alpha);
+extern "C" void _UCToString(i32 code, char *destination);

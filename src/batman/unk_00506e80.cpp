@@ -58,7 +58,6 @@ i32 Unk_InlineUser_00507070(f32 a, f32 b) { return NuACos(a) + NuACos(b); }
 struct nuvec_s;
 extern f32 AreaPickupScale;
 extern char g_unk00859b84[];
-void FUN_005d4220(void);
 
 struct Obj00507460A {
   char pad0[0x130];

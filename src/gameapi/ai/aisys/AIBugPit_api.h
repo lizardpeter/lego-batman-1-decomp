@@ -96,3 +96,4 @@ extern "C" void AIScriptProcess(AISYS *system_, APIOBJECT_s *object,
                                 f32 elapsed);
 extern "C" i32 AIScriptSetBaseScriptStateByName(Unk006be0e0Proc *processor,
                                                 char *name);
+extern "C" void AISysCharacterSetPath(AIPACKET *packet, AIPATH *path);

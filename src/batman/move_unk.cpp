@@ -5477,7 +5477,6 @@ struct J2340Opp {
   i32 a, b, c, d;
 };
 i32 PickRandomExcluding_005e7660(i16 *list, i32 n, i32 exclude);
-i32 FUN_00401064(void *obj);
 void SetWeaponIn(GameObject_s *object);
 
 #define CLS (*(char **)(*(char **)(o + 0x54) + 0x24))
@@ -5716,7 +5715,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held,
           object->p1148 != NULL && object->p1148[0x189] == 0 &&
           object->b15c1 > 0 && (object->flags1310 & 0x20) != 0 &&
           object->draw_result != 0 && object->f10f8 > 0.0f) {
-        if (FUN_00401064(object)) {
+        if (Unk_0040f840((Unk40f840Obj *)object)) {
           object->flags130c |= 0x1000000;
         }
       } else if (suppress_combo == 0 && !object->move.behind &&
@@ -10932,7 +10931,6 @@ extern nuvec_s poopos[2];
 void PlaySfxAndSetVolume(char *name, nuvec_s *pos, f32 volume);
 PART_s *FindPart(nuvec_s *position, i32 player, void *owner);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-i32 FUN_005f7d00(PART_s *part);
 
 // FUNCTION: LEGOBATMAN 0x004ccf50
 static void FUN_004ccf50(PooObj *object) {
@@ -10999,7 +10997,7 @@ static void FUN_004ccf50(PooObj *object) {
             params.flags = 0x390;
             params.owner = object;
             params.stop_fn = PartStop_Poo;
-            params.draw_fn = FUN_005f7d00;
+            params.draw_fn = PartDraw_Flickerer;
             PART_s *part = AddPart((AddPartParams *)&params);
             if (part != 0) {
               *(PooObj **)((u8 *)part + 0xd4) = object;
@@ -11414,7 +11412,7 @@ i32 Unk005cfd70(char *obj);
 i32 Unk_0065c4c0(char *obj);
 
 // FUNCTION: LEGOBATMAN 0x004ce100
-void FUN_004ce100(GameObject_s *obj) {
+void Animate_CHARACTER(GameObject_s *obj) {
   Unk_GameObject112c *pad = obj->p112c;
   i32 operated = Techno_FindOperator(obj, &pad, 0);
   if ((CInfo[obj->b9db].flags & 0x10) != 0) {
@@ -11736,7 +11734,7 @@ void Animate_VEHICLE(GameObject_s *object) {
           params.fd4 = 1;
           params.fb4 = 4.0f;
           params.stop_fn = PartStop_Flickerer;
-          params.draw_fn = FUN_005f7d00;
+          params.draw_fn = PartDraw_Flickerer;
           AddPart((AddPartParams *)&params);
         }
       }
@@ -11992,7 +11990,7 @@ struct Unk4cfbb0Res {
 };
 
 // FUNCTION: LEGOBATMAN 0x004cfbb0
-void FUN_004cfbb0(GameObject_s *obj) {
+void Animate_CRITTER(GameObject_s *obj) {
   if ((CInfo[obj->b9db].flags & 0x10) != 0) {
     obj->requested_anim = obj->s9d0;
     return;
@@ -15922,7 +15920,7 @@ static f32 g_unk009cb0bc = 0.0f;
 extern f32 g_unk00942eac;
 
 // FUNCTION: LEGOBATMAN 0x004d90f0
-void FUN_004d90f0(GameObject_s *go) {
+void Move_CRITTER(GameObject_s *go) {
   char *object = (char *)go;
   DropInOutCode((Unk42de40 *)go);
   if ((OF(u8, 0x130c) & 0x20) != 0) {
@@ -16005,7 +16003,6 @@ extern f32 g_unk00a96028;
 extern f32 animduration_blendouttime;
 i32 GetUnk5f10c0(struct Unk5f10c0View *p);
 struct PLAYERITEM_s *FUN_005f1260(GameObject_s *obj, u64 mask);
-void FUN_005f25e0(struct Unk005f25e0Msg *message, nuvec_s *position, f32 scale);
 
 #define SHOOT_CONFIG (*(char **)(OF(char *, 0x54) + 0x24))
 #define SHOOT_HAS_ANIM(anim)                                                   \
@@ -16508,7 +16505,7 @@ weapon_in:
 #undef SHOOT_CONFIG
 
 // FUNCTION: LEGOBATMAN 0x004dabe0
-void FUN_004dabe0(GameObject_s *object) {
+void Move_CHARACTER(GameObject_s *object) {
   char *c = (char *)object;
   PlayerPad *pad = *(PlayerPad **)(c + 0x112c);
   u32 pa_2c;

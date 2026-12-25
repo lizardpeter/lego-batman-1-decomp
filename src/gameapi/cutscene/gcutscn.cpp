@@ -1783,7 +1783,6 @@ struct RfScene {
   char pad18[4];
   RfLocSys *locator_system;
 };
-extern "C" int NuSpecialFind(void *scene, void *out, char *name, i32 flags);
 void Unk_006c8d40(void);
 
 // FUNCTION: LEGOBATMAN 0x006cb090
@@ -1795,7 +1794,8 @@ static void CutSceneRigidFixUp(RfScene *scene, void *gscene) {
   if (gscene != 0) {
     for (i = 0; i < system->count; ++i) {
       RfRigid *rigid = &system->rigids[i];
-      if (NuSpecialFind(gscene, &handle, rigid->name, 1) != 0) {
+      if (NuSpecialFind((nugscn_s *)gscene, (nuhspecial_s *)&handle,
+                        rigid->name, 1) != 0) {
         rigid->flags |= 4;
         rigid->scene = handle.scene;
         if (handle.display_special != 0) {
@@ -1825,7 +1825,7 @@ static void CutSceneRigidFixUpExtra(void *gscene, CUT_SCENE_LOAD *scene) {
     for (i = 0; i < system->count; ++i) {
       CUT_LOAD_RIGID *rigid = &system->rigids[i];
       if ((rigid->flags & CUTRIGID_FOUND) == 0) {
-        if (NuSpecialFind(gscene, &handle, rigid->name, 1) != 0) {
+        if (NuSpecialFind((nugscn_s *)gscene, &handle, rigid->name, 1) != 0) {
           rigid->flags |= CUTRIGID_FOUND;
           rigid->scene = handle.scene;
           if (handle.display_special != NULL) {
@@ -5296,7 +5296,8 @@ void CutScriptExecute(CsNode *node, void *scene, CsSet *set) {
       break;
     case 7:
       if (scene != NULL &&
-          NuSpecialFind(scene, (RfHandle *)&special, node->b.name, 1) != 0) {
+          NuSpecialFind((nugscn_s *)scene, (nuhspecial_s *)&special,
+                        node->b.name, 1) != 0) {
         if (node->a.bytes[0] != 0) {
           special.special->instance->flags |= 1;
         } else {

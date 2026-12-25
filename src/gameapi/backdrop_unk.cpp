@@ -60,7 +60,6 @@ extern BACKDROP_s *g_unk00ad1bfc;
 static BDPIECE_s *g_unk00ad1c00;
 
 struct nugscn_s;
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 struct BDSYS_s {
   u8 pad0[0xa00];

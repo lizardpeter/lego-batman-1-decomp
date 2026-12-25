@@ -16,10 +16,12 @@
 #include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/customiser_unk_api.h"
+#include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gameobjects_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
@@ -44,11 +46,13 @@
 #include "shop_unk_api.h"
 #include "text_unk_api.h"
 #include "unk_00409200_api.h"
+#include "unk_0040d270_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_0048eee0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004fbc90_api.h"
 #include "unk_004ff120_api.h"
+#include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00431950
@@ -338,7 +342,6 @@ struct OPTIONSSAVE_s;
 f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options);
 f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
 void Text_SetLanguage_Game(i32 language);
-void Text_SetLanguage(i32 language, i32 unused);
 void SetGizActionDefsDefault(void);
 void InitPartTable(char **names);
 void GameAudio_Reset();
@@ -576,7 +579,6 @@ i32 FUN_00432310(i32 a, char **name) {
 }
 
 struct Unk40f840Obj;
-i32 Unk_0040f840(Unk40f840Obj *obj);
 extern i32 g_unk00936e34;
 
 // FUNCTION: LEGOBATMAN 0x00432330
@@ -2586,8 +2588,6 @@ void GameAISysReset(AISYS_s *system);
 void FUN_00637e50(i32 restore_progress);
 void AIScriptInitConditions(AISYS_s *sys);
 void InitPlayerAI(char *object);
-void PlayerItems_RemoveItems(GameObject_s *obj, i32 a, i32 b, i32 drop,
-                             unsigned __int64 mask);
 void FUN_005f52c0(GameObject_s *obj, i32 current);
 void FUN_005f4b50(Unk5edc20World *world);
 void FUN_00445230(i32 check_hostility);
@@ -2600,7 +2600,6 @@ void FUN_004f2bc0(char *world);
 void FUN_00639100(Unk639100Sys *sys);
 void SetDefaultAudioOptions005a0700(i32 a, OPTIONSSAVE_s *options);
 void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6);
-void *NewCutScene(void *info, cutsys_s *system, char *name);
 void Cheats_Reset(void);
 void Cheats_TurnOff(i32 cheat);
 void SetBonusCoinTarget(Obj00636110 *w);
@@ -3131,7 +3130,6 @@ i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
                               float radius_b, float y_radius_b);
 i32 NuAtan2D(f32 dx, f32 dy);
 void FUN_0048db00(PowerObjView *obj, nuvec_s *pos);
-void FUN_0048ba20(char *object, nuvec_s *position, u16 rotation);
 
 // FUNCTION: LEGOBATMAN 0x00436170
 void PartCollide(PART_s *part, i32 threeDimensional) {

@@ -68,7 +68,6 @@ extern i32 blowup_gizmotype_id;
 extern f32 g_unk00943b04; // radio play time
 
 GIZMO *GizmoFindByName(GIZMOSYS *gizmo_sys, i32 type_id, char *name);
-i32 NuSpecialFind(NUGSCN *scene, NUHSPECIAL *out, char *name, i32 flags);
 numtx_s *NuSpecialGetInstanceMtx(NUHSPECIAL *sp);
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0

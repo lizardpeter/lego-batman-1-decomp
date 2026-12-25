@@ -4,6 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct APICHARACTERMODELLIST_s;
+struct CHARACTERMODEL_s;
 struct CHARVARIANT_s;
 struct CSWORLD_s;
 struct EXTRAMODEL_s;
@@ -34,3 +35,4 @@ void CharVariants_Init(CHARVARIANT_s *variants, i32 count);
 i32 CharVariant_Find(char *name);
 void ExtraModels_MakeList(APICHARACTERMODELLIST_s *models, i32 count,
                           EXTRAMODEL_s *extra, i16 *out, i32 max);
+i32 MakeLayerList_Name(CHARACTERMODEL_s *model, i16 *output, u32 mask);

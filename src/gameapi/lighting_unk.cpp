@@ -17,6 +17,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
@@ -1670,8 +1671,6 @@ struct SnakeAddPart_s {
   i32 padA8[12];
 };
 
-extern "C" void FUN_005f7d00(PART_s *part);
-void FUN_005f7bb0(PART_s *part);
 // GLOBAL: LEGOBATMAN 0x0095e070
 extern SnakeAddPart_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1719,8 +1718,8 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
       params.lighting_data = &object->lighting_packet;
       params.flags = 0x90;
       params.stop_fn = PartStop_Flickerer;
-      params.draw_fn = FUN_005f7d00;
-      params.impact_fn = FUN_005f7bb0;
+      params.draw_fn = (void (*)(PART_s *))PartDraw_Flickerer;
+      params.impact_fn = PartImpact_Brick;
       AddPart((AddPartParams *)&params);
     }
   }
@@ -1772,8 +1771,8 @@ void SnakeBeenHit(SnakeObject_s *object) {
       params.lighting_data = &object->lighting_packet;
       params.flags = 0x90;
       params.stop_fn = PartStop_Flickerer;
-      params.draw_fn = FUN_005f7d00;
-      params.impact_fn = FUN_005f7bb0;
+      params.draw_fn = (void (*)(PART_s *))PartDraw_Flickerer;
+      params.impact_fn = PartImpact_Brick;
       AddPart((AddPartParams *)&params);
     }
   }

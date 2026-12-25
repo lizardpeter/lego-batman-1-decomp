@@ -2150,8 +2150,6 @@ static FLOORTARGET FloorTarget = {{}, 0.5f};
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
-
 // FUNCTION: LEGOBATMAN 0x005b22d0
 void FloorTarget_Init(char *name, f32 period, char *name2, f32 period2,
                       f32 cycle) {

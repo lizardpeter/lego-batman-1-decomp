@@ -1449,8 +1449,6 @@ i32 SockParseName(NUFPAR *parser, void *) {
   }
 }
 
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
-
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x00680870
 void SockParObj(NUFPAR *parser, void *) {

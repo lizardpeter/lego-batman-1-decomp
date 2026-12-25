@@ -11,6 +11,7 @@
 
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "terrain_unk_api.h"
@@ -294,7 +295,6 @@ i32 GizMiniCut_GetGuid(GIZMO *gizmo) {
 struct Special006708d0 {
   int a, b, c;
 };
-int NuSpecialFind(nugscn_s *scene, Special006708d0 *out, char *name, i32 flags);
 int NuSpecialExistsFn(Special006708d0 *sp);
 nuvec_s *NuSpecialGetDrawPos(Special006708d0 *sp);
 
@@ -308,7 +308,7 @@ void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
     MINICUTPART *part = &minicut->parts[i];
     char *object = (char *)GetNamedGameObject(world->aiSys2bf8, part->name);
     if (object == NULL) {
-      NuSpecialFind(world->scn140, &special, part->name, 0);
+      NuSpecialFind(world->scn140, (nuhspecial_s *)&special, part->name, 0);
       if (NuSpecialExistsFn(&special) == 0) {
         char *locator = (char *)AIPathFindLocator(world->aiSys2bf8, part->name);
         if (locator != NULL)

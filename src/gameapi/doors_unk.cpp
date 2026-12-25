@@ -594,7 +594,6 @@ extern void *g_unk00acb7a8;
 i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
-void *NewCutScene(void *info, void *system, char *name, i32 extra);
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
                           HIDOORLEVEL_s **level);
 void NewGameMode(void);
@@ -674,7 +673,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     }
     if (cutscene != NULL) {
       if (g_unk00acafcc != 0) {
-        NewCutScene(cutscene, WorldInfo_CurrentlyActive()->cutscene_sys, NULL,
+        NewCutScene(cutscene,
+                    (cutsys_s *)WorldInfo_CurrentlyActive()->cutscene_sys, NULL,
                     0);
       } else {
         g_unk00acb7a8 = cutscene;

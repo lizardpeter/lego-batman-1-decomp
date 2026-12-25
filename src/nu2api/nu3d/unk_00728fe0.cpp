@@ -40,9 +40,7 @@ void FUN_006e84a0();
 void Unk_006fceb0();
 void FUN_006ea620();
 struct nuvec_s;
-void Unk_006e5f60();
 i32 Unk_006e5eb0();
-void Unk_006e5fc0();
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 extern void *g_nutex_029dcbec;

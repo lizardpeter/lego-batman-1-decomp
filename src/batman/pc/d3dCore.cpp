@@ -2533,7 +2533,6 @@ extern void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
 // GLOBAL: LEGOBATMAN 0x009d6970
 extern i32 g_unk009d6970;
 
-void FUN_00528eb0(void);
 void FUN_00529c90(int mode);
 u32 FUN_00532460(void);
 void NuVideoSetBrightnessPS(void);

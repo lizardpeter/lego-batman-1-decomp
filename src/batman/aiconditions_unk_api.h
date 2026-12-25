@@ -39,3 +39,4 @@ AILOCATOR *LocalGetRandomLocator(AILOCATOR **locators, i32 count,
                                  f32 clip_radius, nuvec_s *position,
                                  f32 max_distance, i32 outside_camera,
                                  f32 max_delta_y, f32 min_delta_y);
+nuvec_s *FUN_00447740(char *ctx, char *obj);

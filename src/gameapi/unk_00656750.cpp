@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "terrain_unk_api.h"
@@ -33,8 +34,6 @@ struct World00656990 {
   void *scn140;
 };
 
-extern "C" int NuSpecialFind(void *scene, Special00656990 *out, char *name,
-                             int flag);
 extern "C" void NuSpecialSetVisibility(Special00656990 *special, int visible);
 
 struct SpecialList00656990 {
@@ -170,7 +169,8 @@ void List00656910::Reset() {
 // FUNCTION: LEGOBATMAN 0x00656990
 void SpecialList00656990::AddHidden(World00656990 *world, char *name) {
   if (count < 16) {
-    NuSpecialFind(world->scn140, &specials[count], name, 0);
+    NuSpecialFind((nugscn_s *)world->scn140, (nuhspecial_s *)&specials[count],
+                  name, 0);
     NuSpecialSetVisibility(&specials[count], 0);
     count++;
   }

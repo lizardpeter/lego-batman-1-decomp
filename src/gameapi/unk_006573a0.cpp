@@ -9,6 +9,7 @@
 #include "../nu2api/numusic/sfx_id.h"
 
 #include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
@@ -104,7 +105,6 @@ struct APIDEBRISSYS_s;
 i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
 int NuFParGetWord(NUFPAR *parser);
 struct NuPadUnk006dd5b0;
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flag);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 // from saga-pc legoapi/pulses.cpp

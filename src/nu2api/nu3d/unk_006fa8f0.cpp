@@ -2,8 +2,6 @@
 // after NuPostFilter::copy/blur7x7): NuDeferredFilter (RTTI vtable 0x89835c),
 // the PC NuDeferredFilterGen.
 
-#include "unk_006fa8f0_api.h"
-
 #include "../nucore/common.h"
 #include "../numath/nuvec4_state.h"
 #include "nucamera.h"

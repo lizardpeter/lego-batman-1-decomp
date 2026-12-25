@@ -15,3 +15,4 @@ void HubEpisodeInfo_Set(HUBEPISODEINFO_s *info);
 HUBEPISODEINFO_s *HubEpisodeInfo_Get(void);
 HUBEPISODEINFO_s *HubEpisodeInfo_FindFromEpisodeIndex(i32 index);
 HUBEPISODEINFO_s *HubEpisodeInfo_FindNearestMapToPlayers(u32 players);
+i32 Unk_00618700(const char *, ...);

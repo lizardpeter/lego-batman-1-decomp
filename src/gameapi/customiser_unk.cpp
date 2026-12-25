@@ -41,6 +41,8 @@
 
 struct NUMTL;
 
+struct NUMTL;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
 static f32 NuVecMagInline(f32 *v);
@@ -1155,7 +1157,6 @@ extern void *g_unk00acaf80;
 #define MTL006111A0 ((Mtl006111a0 *)g_unk00acaf80)
 void *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 i32 NuTexRead(char *path, variptr_u *buf, variptr_u buf_end);
-i32 NuSpecialFind(void *scene, i32 *out, char *name, i32 flags);
 struct NUMTL *NuMtlCreate(i32 count);
 void NuMtlUpdate(Mtl006111a0 *mtl);
 extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
@@ -1232,7 +1233,8 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
             }
           }
           if (res->scene != NULL) {
-            NuSpecialFind(res->scene, res->special, piece_name, 1);
+            NuSpecialFind((nugscn_s *)res->scene, (nuhspecial_s *)res->special,
+                          piece_name, 1);
           }
         } else if (customiser->cats[cat]->material_tag != -1) {
           NuStrCat(path, ".pnt");
@@ -1552,7 +1554,6 @@ extern f32 g_unk00acaca0[];
 extern f32 g_unk00acad58;
 extern void *g_unk00a958ac;
 extern CData006118e0 *g_unk00acb81c;
-i32 NuSpecialFind(struct nugscn_s *scene, struct nuhspecial_s *out, char *name);
 
 // FUNCTION: LEGOBATMAN 0x006118e0
 void FUN_006118e0(World006118e0 *world) {
@@ -1602,7 +1603,8 @@ void FUN_006118e0(World006118e0 *world) {
             (u16)((Obj00672e50 *)&g_unk00acad30)
                 ->Fn(((u16 *)Unk_0060ff90(i, 0))[cat] - 1, cat, 1);
         for (i32 n = 0; cat == 3 && n < CUST006118E0->counts[3]; n++) {
-          NuSpecialFind(g_unk00a958ac, CUST006118E0->specials[n].special,
+          NuSpecialFind((nugscn_s *)g_unk00a958ac,
+                        (nuhspecial_s *)CUST006118E0->specials[n].special,
                         CUST006118E0->specials[n].name, 0);
         }
       }
@@ -2009,8 +2011,6 @@ extern AddPart00612960 Default_ADDPART;
 extern f32 FRAMETIME;
 extern char DAT_00ad05d8[];
 u64 Cheats_CheckFlags(u64 flags);
-void FUN_005f7bb0(void *);
-void FUN_005f7d00(void *);
 
 struct ModelRef006125f0 {
   i16 id;
@@ -2098,7 +2098,8 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
           res->scene = mode == 3 ? (void *)Customiser_Lookup_00610ce0(id, cat)
                                  : NuGScnRead((u32 *)buf, buf_end, path);
           if (res->scene != NULL) {
-            NuSpecialFind(res->scene, (i32 *)&res->special, piece_name, 1);
+            NuSpecialFind((nugscn_s *)res->scene, (nuhspecial_s *)&res->special,
+                          piece_name, 1);
           }
         } else {
           if (((Cust006111a0 *)g_unk00acad34)->cats[cat]->material_tag == -1) {
@@ -2212,8 +2213,8 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
             p.time_step = FRAMETIME;
             p.flags = (b != 0 ? 0xfffffc10 : 0) + 0x480;
             p.f50 = (void (*)(void *))PartStop_Flickerer;
-            p.f58 = FUN_005f7d00;
-            p.f3c = FUN_005f7bb0;
+            p.f58 = (void (*)(void *))PartDraw_Flickerer;
+            p.f3c = (void (*)(void *))PartImpact_Brick;
             AddPart((AddPartParams *)&p);
           }
         }

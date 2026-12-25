@@ -7,6 +7,7 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 
 struct nugscn_s;
 struct GIZMOSYS_s;
@@ -212,7 +213,6 @@ extern i32 g_unk0095eb8c; // language
 // GLOBAL: LEGOBATMAN 0x00a96070
 extern i32 g_unk00a96070;
 
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type_id, char *name);
 AILOCATOR_s *AIPathFindLocator(AISYS_s *aisys, char *name);

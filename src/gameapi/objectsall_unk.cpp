@@ -7,6 +7,7 @@
 
 #include "../nu2api/nu3d/nuhspecial.h"
 
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "characters_unk_api.h"
 
 struct LevelObjectDef0060ea60 {
@@ -56,7 +57,6 @@ extern nugscn_s *g_unk00a958c4;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *g_unk00a958ac;
 
-int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 

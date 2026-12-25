@@ -1,6 +1,8 @@
 // gameapi/edtools, file unknown: EdRef::GetMemberObject (saga
 // edtoolsall.cpp), between edstring.cpp and edspecial.cpp.
 
+#include "unk_007994c0_api.h"
+
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/numem.h"
 #include "edref_unk.h"
@@ -24,6 +26,7 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../gamelib/terrain_api.h"
+#include "unk_00795900_api.h"
 
 // TCS layout, from saga-pc editor/edlevelall.cpp
 
@@ -155,8 +158,6 @@ void SerialiseString(EdStream &stream, void *data, i32 count) {
 void Unk_00799380(EdStream &stream, void *data, i32) {
   stream.SerialiseBuffer(data, 4, 3);
 }
-
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 struct Unk_007993a0_SceneSlot {
   nugscn_s *scene; // 0x00
@@ -3617,7 +3618,6 @@ void SerialiseShort(EdStream &stream, void *data, i32) {
 
 // GLOBAL: LEGOBATMAN 0x02a125e0
 extern i32 g_unk02a125e0;
-void Unk007992a0(i32 type, void *dst, i32 unused, void *src, i32 size);
 
 // FUNCTION: LEGOBATMAN 0x0079d290
 void SerialiseConvertedInt(EdStream &stream, void *data, i32 unused, i32 type) {

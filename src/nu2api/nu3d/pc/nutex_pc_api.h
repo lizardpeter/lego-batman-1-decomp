@@ -42,3 +42,5 @@ void NuTexUnk006e6310(void *, void *, f32, f32, f32, f32, f32);
 void Unk_006e6320(void);
 i32 NuTexFormatBpp(i32 format);
 void FUN_006e7280(numtx_s *view, numtx_s *projection);
+void Unk_006e5f60(i32, u8);
+void Unk_006e5fc0(void *);

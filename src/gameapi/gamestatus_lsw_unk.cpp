@@ -16,6 +16,7 @@
 
 #include "../batman/hub_unk_api.h"
 #include "../batman/pc/nusound_api.h"
+#include "../batman/powerup_unk_api.h"
 #include "../batman/unk_00431950_api.h"
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
@@ -1608,7 +1609,6 @@ i32 qrand(void);
 void FUN_0063e140(f32 intensity);
 void FUN_0064eea0(void *message);
 void Unk_00636060(void);
-void Unk_004020b3(void);
 
 // FUNCTION: LEGOBATMAN 0x0064eea0
 void FUN_0064eea0(void *message) {
@@ -1678,7 +1678,7 @@ void FUN_0064ef10(i32 count, i32 id) {
       if (!(delay > 0.0f)) {
         message.end_fn = 0;
       }
-      message.update_fn = Unk_004020b3;
+      message.update_fn = (void (*)())EndScoreMessage;
       message.draw_fn = Unk_00636060;
       AddGameMsg((ADDGAMEMSG_s *)&message);
       if (delay == 0.0f) {

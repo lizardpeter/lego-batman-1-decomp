@@ -3750,7 +3750,6 @@ void EdFileMovePointer(i32 length);
 }
 
 struct nugscn_s;
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 // GLOBAL: LEGOBATMAN 0x00ad68f0
 extern u8 (*Unk_ad68f0)(char *name);
@@ -5122,7 +5121,7 @@ static void AISysResetPathSearchConnectionChecks(AIPATH *path) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006a9670
-void AISysCharacterSetPath(AIPACKET *packet, AIPATH *path) {
+extern "C" void AISysCharacterSetPath(AIPACKET *packet, AIPATH *path) {
   i32 route;
 
   if (packet->path_info.path == path) {
@@ -7189,7 +7188,6 @@ struct BugRouteObj6ac580 {
   i32 *i1d0;
 };
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
-void AISysCharacterSetPath(void *o, i32 *p);
 
 // FUNCTION: LEGOBATMAN 0x006ac580
 static i32 AIMoveChooseExitNodePath(BugRouteCtx6ac580 *system,
@@ -7221,7 +7219,7 @@ static i32 AIMoveChooseExitNodePath(BugRouteCtx6ac580 *system,
                            .special_route_index];
   for (index = 0; index < route->path_count; ++index) {
     if (route->paths[index] == packet->i1d0) {
-      AISysCharacterSetPath(packet, packet->i1d0);
+      AISysCharacterSetPath((AIPACKET *)packet, (AIPATH *)packet->i1d0);
       return 1;
     }
   }
@@ -7236,7 +7234,7 @@ static i32 AIMoveChooseExitNodePath(BugRouteCtx6ac580 *system,
     }
   }
   if (selected != 0) {
-    AISysCharacterSetPath(packet, selected);
+    AISysCharacterSetPath((AIPACKET *)packet, (AIPATH *)selected);
     return 1;
   }
   return 0;
@@ -11501,8 +11499,6 @@ extern "C" i32 EdFileClose(void);
 extern "C" u8 EdFileReadUnsignedChar(void);
 extern "C" void EdFileMovePointer(i32 length);
 void AIPathCalcExtents(AIPATH *path);
-int NuSpecialFind(struct nugscn_s *scene, struct nuhspecial_s *dest, char *name,
-                  int flags);
 
 // GLOBAL: LEGOBATMAN 0x0099e278
 extern i32 Unk_99e278;
@@ -12286,7 +12282,6 @@ static u32 CharacterTestPathCnx(AIPACKET *packet, AISYS *system,
   return 0;
 }
 
-void AISysCharacterSetPath(AIPACKET_s *packet, AIPATH *path);
 i32 AIPathCheckExtents(AIPATH *, nuvec_s *);
 
 // FUNCTION: LEGOBATMAN 0x006b6c40
@@ -12319,7 +12314,7 @@ void AISysGetCharacterPathPos(AISYS *system, APIOBJECT *object,
   if (system == 0 || system->path_sys == 0 ||
       system->path_sys->path_count == 0) {
     packet->path_info.on_path = 0;
-    AISysCharacterSetPath((AIPACKET_s *)packet, 0);
+    AISysCharacterSetPath((AIPACKET *)packet, 0);
     packet->path_info.connection = 0;
     packet->next_route = 0;
     packet->current_route = 0xff;
@@ -12329,10 +12324,9 @@ void AISysGetCharacterPathPos(AISYS *system, APIOBJECT *object,
   path = packet->path_info.path;
   if (path == 0) {
     if ((packet->navigation_flags & 2) != 0) {
-      AISysCharacterSetPath((AIPACKET_s *)packet, system->path_sys->paths[0]);
+      AISysCharacterSetPath((AIPACKET *)packet, system->path_sys->paths[0]);
     } else {
-      AISysCharacterSetPath((AIPACKET_s *)packet,
-                            system->path_sys->active_path);
+      AISysCharacterSetPath((AIPACKET *)packet, system->path_sys->active_path);
     }
     packet->path_info.connection = 0;
     packet->current_route = 0xff;
@@ -15270,8 +15264,6 @@ i32 Action_FollowPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   return 0;
 }
 
-void AISysCharacterSetPath(AIPACKET_s *packet, struct AIPATHSET_s *path);
-
 // FUNCTION: LEGOBATMAN 0x006bc000
 i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
                             AIPACKET_s *packet, char **params, i32 param_count,
@@ -15295,7 +15287,7 @@ i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     if (node == NULL || node->connection_count == 0)
       return 1;
     i32 node_index = node - ((GTNPATH_s *)packet->path_set)->nodes;
-    AISysCharacterSetPath(packet, packet->path_set);
+    AISysCharacterSetPath((AIPACKET *)packet, (AIPATH *)packet->path_set);
     GTN_PATHINFO(processor)->connection = node->connections[0];
     if (GTN_PATHINFO(processor)->connection->node_indices[0] == node_index)
       GTN_PATHINFO(processor)->dist = 0.0f;
@@ -16966,8 +16958,6 @@ struct BugPitCrawly {
   u16 w1a;
   BugPitCrawly *next;
 };
-
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 static __forceinline i32 BugPitBoxHas(Unk6b15b0 *box, AIVec *p) {
   if (p->x > box->f[0] && p->x < box->f[4] && p->y > box->f[1] &&
