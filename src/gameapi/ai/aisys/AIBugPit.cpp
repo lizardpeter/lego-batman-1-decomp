@@ -3240,16 +3240,16 @@ void FUN_006a61b0(void *v) { g_ad690c = v; }
 static void *g_ad6910;
 void FUN_006a61c0(void *v) { g_ad6910 = v; }
 
-f32 (*g_ad692c)(struct APIOBJECT *);
+f32 (*g_ad692c)(struct APIOBJECT_s *);
 
 // FUNCTION: LEGOBATMAN 0x006a61d0
-void FUN_006a61d0(void *v) { g_ad692c = (f32 (*)(struct APIOBJECT *))v; }
+void FUN_006a61d0(void *v) { g_ad692c = (f32(*)(struct APIOBJECT_s *))v; }
 
 static i32 (*g_ad6940)(struct AISYS_s *, nuhspecial_s *);
 
 // FUNCTION: LEGOBATMAN 0x006a61e0
 void FUN_006a61e0(void *v) {
-  g_ad6940 = (i32 (*)(struct AISYS_s *, nuhspecial_s *))v;
+  g_ad6940 = (i32(*)(struct AISYS_s *, nuhspecial_s *))v;
 }
 
 // FUNCTION: LEGOBATMAN 0x006a61f0
@@ -3452,9 +3452,9 @@ struct AIPACKET {
   AILOCATOR *locator; // 0xa8
   u8 padac[0xcc - 0xac];
   AIPACKET *alternate_processor; // 0xcc
-  struct APIOBJECT *owner;       // 0xd0
+  struct APIOBJECT_s *owner;     // 0xd0
   u8 padd4[0xf4 - 0xd4];
-  struct APIOBJECT *dont_avoid_character; // 0xf4
+  struct APIOBJECT_s *dont_avoid_character; // 0xf4
   u8 padf8[0x104 - 0xf8];
   NUVEC movement_destination;     // 0x104
   f32 movement_stopping_distance; // 0x110
@@ -3521,7 +3521,7 @@ struct AIPACKET {
   i32 reset_route;     // 0x298
 };
 
-struct APIOBJECT {
+typedef struct APIOBJECT_s {
   void *owner;  // 0x00
   AIPACKET *ai; // 0x04
   u8 pad8[0x5c - 8];
@@ -3555,8 +3555,8 @@ struct APIOBJECT {
   u16 collision_priority;          // 0x25e
   u16 resolved_collision_priority; // 0x260
   u8 pad262[2];
-  struct APIOBJECT *collision_link; // 0x264
-};
+  struct APIOBJECT_s *collision_link; // 0x264
+} APIOBJECT;
 
 struct AIROW {
   AIPathInfoW path_info;             // 0x00
@@ -3576,14 +3576,14 @@ struct AIROW {
 };
 
 typedef struct AIGROUP {
-  struct APIOBJECT *leader; // 0x000
-  i16 rotation_speed;       // 0x004
-  u8 row_count;             // 0x006
-  u8 member_count;          // 0x007
-  u8 count_across;          // 0x008
+  struct APIOBJECT_s *leader; // 0x000
+  i16 rotation_speed;         // 0x004
+  u8 row_count;               // 0x006
+  u8 member_count;            // 0x007
+  u8 count_across;            // 0x008
   u8 pad09[3];
-  struct APIOBJECT *members[16]; // 0x00c
-  i32 member_is_alive;           // 0x04c
+  struct APIOBJECT_s *members[16]; // 0x00c
+  i32 member_is_alive;             // 0x04c
   union {
     u32 flags; // 0x050
     struct {
@@ -11062,7 +11062,7 @@ i32 AIScriptSetInterrupt(AISCRIPTPROCESS_s *processor, u8 priority, u8 id,
                          char *state_name, f32 time);
 
 struct AILOCATOR_s *AIPathFindLocator(AISYS_s *aisys, char *name);
-i32 NuRand(struct NURAND *rand);
+i32 NuRand(struct nurand_s *rand);
 
 #define RESPAWN_LOCATOR(packet) (*(void **)((u8 *)(packet) + 0x1b4))
 
@@ -14409,7 +14409,7 @@ void AIFormationFollow(AIPACKET_s *packet) {
 // FUNCTION: LEGOBATMAN 0x006b7360
 void FUN_006b7360(AISYS *system, AIPACKET *packet, APIOBJECT *object,
                   i32 checks) {
-#define AI_MOVE_CALLBACK ((i32 (*)(AIPACKET *, APIOBJECT *, i32))g_unk00ad6954)
+#define AI_MOVE_CALLBACK ((i32(*)(AIPACKET *, APIOBJECT *, i32))g_unk00ad6954)
   AIPATH *path = packet->path_info.path;
   AIPATHCNX *connection = packet->path_info.connection;
   AIPATHCNX *target;
@@ -14866,8 +14866,8 @@ void AIMoveToDestination(AISYS *system, AIPACKET *packet, APIOBJECT *object,
       if (connection != destination_connection) {
         packet->flags |= 0x20000000;
       }
-      if (((i32 (*)(AIPACKET *, APIOBJECT *, i32))g_unk00ad6954)(packet, object,
-                                                                 checks) != 0) {
+      if (((i32(*)(AIPACKET *, APIOBJECT *, i32))g_unk00ad6954)(packet, object,
+                                                                checks) != 0) {
         packet->flags |= 0x80000;
         packet->flags |= 0x40000000;
         return;

@@ -157,7 +157,7 @@ struct D3dxBuffer : public D3dxUnknown {
 };
 struct ID3DXConstantTable : public D3dxUnknown {};
 
-struct NUSHADEROBJECT;
+typedef struct nushaderobject_s NUSHADEROBJECT;
 struct IDirect3DVertexShader9;
 struct IDirect3DPixelShader9;
 struct PCShaderObjectView {
@@ -166,11 +166,10 @@ struct PCShaderObjectView {
   IDirect3DPixelShader9 *pixel_shader;   // 0x5a8
 };
 
-extern "C" long __stdcall
-D3DXCompileShader(const char *source, u32 length, const void *defines,
-                  void *include, const char *function_name, const char *profile,
-                  u32 flags, D3dxBuffer **shader, D3dxBuffer **errors,
-                  ID3DXConstantTable **constants);
+extern "C" long __stdcall D3DXCompileShader(
+    const char *source, u32 length, const void *defines, void *include,
+    const char *function_name, const char *profile, u32 flags,
+    D3dxBuffer **shader, D3dxBuffer **errors, ID3DXConstantTable **constants);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" void PCDeviceCreateVertexShader(const unsigned long *function,
                                            IDirect3DVertexShader9 **shader);

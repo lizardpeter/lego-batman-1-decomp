@@ -50,7 +50,7 @@ i32 FUN_0050c0f0() { return g_unk009cf404 != 0; }
 
 extern char g_unk009cf3bc[];
 extern char g_unk009cf3cc;
-i32 NuRand(struct NURAND *rand);
+i32 NuRand(struct nurand_s *rand);
 
 struct Unk50c100Sp {
   u32 d[3];

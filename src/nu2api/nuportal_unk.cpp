@@ -16,15 +16,15 @@
 
 enum { NUPORTAL_FLAG_ACTIVE = 1 };
 
-typedef struct NUPORTAL { // size 0x20
-  NUPLANE plane;          // 0x00
-  NUVEC *vertices;        // 0x10
-  i16 vertex_count;       // 0x14
-  u16 front_room;         // 0x16
-  u16 back_room;          // 0x18
-  i8 id;                  // 0x1a
-  u8 unknown_1b[0x1];     // 0x1b
-  u32 flags;              // 0x1c
+typedef struct NUPORTAL_s { // size 0x20
+  NUPLANE plane;            // 0x00
+  NUVEC *vertices;          // 0x10
+  i16 vertex_count;         // 0x14
+  u16 front_room;           // 0x16
+  u16 back_room;            // 0x18
+  i8 id;                    // 0x1a
+  u8 unknown_1b[0x1];       // 0x1b
+  u32 flags;                // 0x1c
 } NUPORTAL;
 
 #include "numath/numtx.h"

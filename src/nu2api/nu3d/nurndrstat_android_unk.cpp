@@ -1788,11 +1788,11 @@ void NuVpSetRegions(f32 source_x, f32 source_y, f32 source_right,
       ((height - source_bottom) - source_y) * -2.0f / height;
 }
 
-struct DEBRIS_PARTICLE_CHUNK {
+typedef struct debris_particle_chunk_s {
   u8 command;
   u8 pad[3];
-  DEBRIS_PARTICLE_CHUNK *next;
-};
+  debris_particle_chunk_s *next;
+} DEBRIS_PARTICLE_CHUNK;
 struct DEBRISPARTICLE {
   struct {
     f32 x, y, z;
@@ -2392,7 +2392,7 @@ struct DEBRIS_COLOUR_KEY {
   f32 time;
   u8 red, green, blue, pad;
 };
-struct DEBRIS_INFO {
+typedef struct debris_info_s {
   u8 fields_000[0xa0];
   f32 gravity;                       // 0x0a0
   u8 fields_0a4[0xb0 - 0xa4];        // 0x0a4
@@ -2413,7 +2413,7 @@ struct DEBRIS_INFO {
   f32 texture_u1;                    // 0x2a0
   f32 texture_v1;                    // 0x2a4
   debris_part_header_s *native_data; // 0x2a8
-};
+} DEBRIS_INFO;
 // GLOBAL: LEGOBATMAN 0x00a28cac
 extern debris_part_header_s **DmaDebTypes;
 // GLOBAL: LEGOBATMAN 0x0095ded8

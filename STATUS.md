@@ -26,12 +26,12 @@ Library code (the CRT, D3DX, ...) is not counted. A real name is one that isn't 
 
 ### Before it links
 
-A link of the objects from `src/` leaves 10,917 symbols undefined ([list](analysis/LEGOBatman/link-gap.tsv), `tools/link_gap.py`):
+A link of the objects from `src/` leaves 10,889 symbols undefined ([list](analysis/LEGOBatman/link-gap.tsv), `tools/link_gap.py`):
 
 | kind | symbols | what it takes |
 |---|---:|---|
-| data | 8,060 | define the variable, with its original value |
-| declared differently | 1,563 | one declaration, in a shared header |
+| data | 8,058 | define the variable, with its original value |
+| declared differently | 1,537 | one declaration, in a shared header |
 | function | 1,261 | point the caller at the function's name in `src/`, or write it |
 | import | 33 | declare it as the library does, or add the import library |
 

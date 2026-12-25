@@ -1062,7 +1062,7 @@ void FUN_005d0bf0(char *obj, f32 x, f32 y) {
 struct WORLDINFO_s;
 struct EXPLOSION;
 struct AISYS;
-struct APIOBJECT;
+typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);

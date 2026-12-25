@@ -3006,7 +3006,7 @@ void NuFParSuspend(NUFPAR *parser) {
   parser->file_handle = 0;
 }
 
-struct NUDATHDR;
+typedef struct nudathdr_s NUDATHDR;
 // GLOBAL: LEGOBATMAN 0x00b03884
 static NUDATHDR *curr_dat;
 int NuFileOpenDF(char *filepath, int mode, NUDATHDR *header, int quiet);
@@ -3039,7 +3039,7 @@ struct NUDFNODE {
   short sibling_idx; // 0x2
   char *name;        // 0x4
 };
-struct NUDATHDR {
+typedef struct nudathdr_s {
   int version;
   int file_count;
   NUDATFILEINFO *file_info;        // 0x8
@@ -3057,7 +3057,7 @@ struct NUDATHDR {
   int unknown2;                    // 0xb4
   int unknown3;                    // 0xb8
   char *name;                      // 0xbc
-};
+} NUDATHDR;
 // GLOBAL: LEGOBATMAN 0x00b0388c
 extern int nufile_buffering_enabled;
 

@@ -447,7 +447,7 @@ struct CutCam {
   void *focus_animation;
   void *focus_state_animation;
 };
-struct CUT_SCENE_LOAD {
+typedef struct cut_scene_load_s {
   i32 version;
   u8 pad4[4];
   f32 duration;
@@ -458,7 +458,7 @@ struct CUT_SCENE_LOAD {
   CutLocSys *locator_system;
   u8 pad20[4];
   CutTrigSys *trigger_system;
-};
+} CUT_SCENE_LOAD;
 #define NULL 0
 #define CUT_LOAD_CAMERA_SYSTEM CutCam
 #define CUT_LOAD_LOCATOR_SYSTEM CutLocSys

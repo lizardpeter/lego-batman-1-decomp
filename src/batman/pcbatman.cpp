@@ -506,7 +506,7 @@ void PC_CONTROL_SCREEN::AdvanceSelection(PC_CONTROL_ROW *row) {
   }
 }
 
-struct VUFNT;
+typedef struct vufnt_s VUFNT;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
 extern VUFNT *g_unk029f3f30;
 struct PcFontGlyph {
@@ -903,8 +903,7 @@ void PC_CONTROL_SCREEN::RefreshItems(void) {
             item->label = 0x2a;
           }
         }
-        i32 (*filter)(i32, i32) =
-            (i32 (*)(i32, i32))PcInput_GetValue_0051ff80();
+        i32 (*filter)(i32, i32) = (i32(*)(i32, i32))PcInput_GetValue_0051ff80();
         if (filter) {
           if (!filter(ports[0], item->command)) {
             item->flags |= 0x20;

@@ -246,7 +246,7 @@ PartRuntimeDirectionalLightsPrivate(NUVEC *direction0, NUVEC *colour0,
 static __declspec(noinline) i32 Unk_005838c0(NUVEC *colour) {
   PCGlobalLightingState.ambient = *colour;
   // Returns the callee's result (`add esp, 4`, not `pop ecx`).
-  return ((i32 (*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
+  return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
 }
 
 // Keeps Unk_005838c0 alive and static until its caller is matched.
@@ -958,7 +958,7 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   struct SCENE_INGEST_TEXTURE_ANIMATION *texture_animations; // 0x064
   u16 *texture_anim_ids;                                     // 0x068
   i32 max_portals;                                           // 0x06c
-  struct NUPORTAL *portals;                                  // 0x070
+  struct NUPORTAL_s *portals;                                // 0x070
   i32 num_rooms;                                             // 0x074
   struct NUGSCNROOM_s *rooms;                                // 0x078
   u32 unknown_007c[8];                                       // 0x07c

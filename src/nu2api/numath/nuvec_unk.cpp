@@ -3247,7 +3247,7 @@ int qrand(void) {
   return qseed;
 }
 
-typedef struct NURAND {
+typedef struct nurand_s {
   int value;
 } NURAND;
 

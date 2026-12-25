@@ -2055,7 +2055,7 @@ void SecurityDoorType_SetTable(SECURITYDOORTYPE_s *);
 void FUN_00447d00() {
   RegisterAIScriptActions(g_unk0093bb98);
   FUN_006a1940(g_unk0093b148);
-  FUN_006a6130((u8 (*)(char *))FindStoryCharByName);
+  FUN_006a6130((u8(*)(char *))FindStoryCharByName);
   FUN_006a6140((void *)SpecialRouteCharacterTypeID);
   FUN_006a6150((void *)FUN_00446fd0);
   FUN_006a6160((void *)FUN_00447020);
@@ -3360,7 +3360,7 @@ extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" void AISysCharacterSetPath(struct AIPACKET *packet,
                                         struct AIPATH *path);
 extern "C++" void AISysGetCharacterPathPos(struct AISYS *system,
-                                           struct APIOBJECT *object,
+                                           struct APIOBJECT_s *object,
                                            struct AIPACKET *packet, i32 checks,
                                            i32 ground);
 extern "C++" void FUN_0063e260(void *c, void *b, void *a);
@@ -3388,7 +3388,8 @@ extern "C++" void GameObjectOrigin(GameObject_s *object);
 extern "C++" void PortalGameObject(GameObject_s *object, i32 enabled,
                                    i32 update_room, i16 room,
                                    struct nugscn_s *scene);
-extern "C++" void AddToAIGroup(struct AIGROUP *group, struct APIOBJECT *object);
+extern "C++" void AddToAIGroup(struct AIGROUP *group,
+                               struct APIOBJECT_s *object);
 extern "C++" struct PLAYERITEM_s *
 PlayerItems_AddItem(GameObject_s *obj, struct PLAYERITEMTYPE_s *type,
                     struct GIZMOBLOWUP_s *blowup, i32 held, i32 current,
@@ -3510,7 +3511,7 @@ GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
       object->movement_facing_angle = object->facing_angle =
           object->movement_angle = (u16)angle;
       if (group != NULL) {
-        AddToAIGroup((struct AIGROUP *)group, (struct APIOBJECT *)object);
+        AddToAIGroup((struct AIGROUP *)group, (struct APIOBJECT_s *)object);
         offset.x =
             ((object->group_column + 1) / 2) * *(f32 *)((char *)group + 0x138);
         if ((object->group_column & 1) != 0) {
@@ -3587,7 +3588,7 @@ GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
       if (object->path_info.connection == NULL) {
         AISysGetCharacterPathPos(
             (struct AISYS *)((DynWorld *)g_unk00960894)->ai_sys,
-            (struct APIOBJECT *)object, (struct AIPACKET *)&object->ai_packet,
+            (struct APIOBJECT_s *)object, (struct AIPACKET *)&object->ai_packet,
             0xff, object->ground_flags);
       }
     }
@@ -3683,7 +3684,7 @@ void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
     if (path != NULL) {
       AISysCharacterSetPath((struct AIPACKET *)&packet, path);
     }
-    AISysGetCharacterPathPos(system, (struct APIOBJECT *)&object,
+    AISysGetCharacterPathPos(system, (struct APIOBJECT_s *)&object,
                              (struct AIPACKET *)&packet, 0xff, 1);
     memcpy(path_info, packet.path_info, 0x1c);
     if (path_position != NULL) {
@@ -4034,8 +4035,8 @@ void ResetPlayerMoves(char *object);
 i32 Unk_00499190();
 void SetUnk4c0dc0F988(struct Unk4c0dc0View *p, f32 v);
 void APIObjectLOSChecks(struct APIOBJECTSYS_s *system, i32 checks,
-                        i32 source_count, struct APIOBJECT **sources,
-                        i32 target_count, struct APIOBJECT **targets,
+                        i32 source_count, struct APIOBJECT_s **sources,
+                        i32 target_count, struct APIOBJECT_s **targets,
                         f32 ray_step);
 i32 AddGameDebris(struct APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 void SetObjAsHeadTarget(GameObject_s *object, GameObject_s *target,
@@ -4047,14 +4048,14 @@ void GizTurrets_OpponentSelection(struct GIZTURRETSYS_s *system,
                                   i32 baddy_count,
                                   struct TurretApiObject **baddies);
 void FUN_00409a20(char *sys);
-void FUN_006a7440(struct AISYSV *system, struct APIOBJECT *player_1,
-                  struct APIOBJECT *player_2);
+void FUN_006a7440(struct AISYSV *system, struct APIOBJECT_s *player_1,
+                  struct APIOBJECT_s *player_2);
 void FUN_006a8cb0(struct AISYSV *system, i32 object_count,
-                  struct APIOBJECT **objects, i32 *immovable, f32 delta_time);
+                  struct APIOBJECT_s **objects, i32 *immovable, f32 delta_time);
 void AISysFindRoute(struct AIRoutePacketView *packet);
-void FUN_006bc240(struct AISYS *system, struct APIOBJECT *object,
+void FUN_006bc240(struct AISYS *system, struct APIOBJECT_s *object,
                   struct AIPACKET *packet, i32 ground, f32 elapsed);
-void AISysProcessCharacter(struct AISYS *system, struct APIOBJECT *object,
+void AISysProcessCharacter(struct AISYS *system, struct APIOBJECT_s *object,
                            struct AIPACKET *packet, i32 ground, f32 elapsed,
                            i32 use_three_dimensions, i32 process_ai);
 // GLOBAL: LEGOBATMAN 0x0094176c
@@ -4219,8 +4220,8 @@ void FUN_00449ff0(void) {
     second_player = player2;
   }
   FUN_006a7440((struct AISYSV *)GAME_AI_WORLD->ai_sys,
-               (struct APIOBJECT *)first_player,
-               (struct APIOBJECT *)second_player);
+               (struct APIOBJECT_s *)first_player,
+               (struct APIOBJECT_s *)second_player);
 
   object = (GameAIObj *)g_unk00ab364c;
   for (index = 0; index < g_unk00ab3648; ++object, ++index) {
@@ -4382,7 +4383,7 @@ void FUN_00449ff0(void) {
          (g_unk00960578 != -1 && (object->character_context == g_unk00960578 ||
                                   (object->flags_1418 & 0x4000) != 0)))) {
       if ((object->flags_1414 & 0x40) != 0) {
-        FUN_006bc240(GAME_AI_WORLD->ai_sys, (struct APIOBJECT *)object,
+        FUN_006bc240(GAME_AI_WORLD->ai_sys, (struct APIOBJECT_s *)object,
                      (struct AIPACKET *)&object->ai_packet, ground_checks,
                      object->ai_elapsed_time);
       }
@@ -4432,7 +4433,7 @@ void FUN_00449ff0(void) {
         object->ai_packet.opponent = NULL;
       }
       if ((object->flags_1414 & 0x40) != 0) {
-        FUN_006bc240(GAME_AI_WORLD->ai_sys, (struct APIOBJECT *)object,
+        FUN_006bc240(GAME_AI_WORLD->ai_sys, (struct APIOBJECT_s *)object,
                      (struct AIPACKET *)&object->ai_packet, ground_checks,
                      object->ai_elapsed_time);
       }
@@ -4469,13 +4470,13 @@ void FUN_00449ff0(void) {
         object->character_context != g_unk009604e8) {
       saved_ai_flags = object->ai_packet.capabilities;
       object->ai_packet.capabilities = saved_ai_flags & ~g_unk00ab083c;
-      AISysProcessCharacter(GAME_AI_WORLD->ai_sys, (struct APIOBJECT *)object,
+      AISysProcessCharacter(GAME_AI_WORLD->ai_sys, (struct APIOBJECT_s *)object,
                             (struct AIPACKET *)&object->ai_packet,
                             ground_checks, object->ai_elapsed_time, 0,
                             update_now);
       object->ai_packet.capabilities = saved_ai_flags;
     } else {
-      AISysProcessCharacter(GAME_AI_WORLD->ai_sys, (struct APIOBJECT *)object,
+      AISysProcessCharacter(GAME_AI_WORLD->ai_sys, (struct APIOBJECT_s *)object,
                             (struct AIPACKET *)&object->ai_packet,
                             ground_checks, object->ai_elapsed_time, 0,
                             update_now);
@@ -4841,15 +4842,15 @@ void FUN_00449ff0(void) {
     timetogetlos = 1.0e9f;
   }
   APIObjectLOSChecks(GAME_AI_WORLD->object_sys, GameAiLosDivisor, goody_count,
-                     (struct APIOBJECT **)goodies, los_count,
-                     (struct APIOBJECT **)baddies,
+                     (struct APIOBJECT_s **)goodies, los_count,
+                     (struct APIOBJECT_s **)baddies,
                      (f32)GAME_AI_WORLD->current_level->raycast_step);
   if (test_new_interaction != 0) {
     GameCreatureInteraction2D(GAME_AI_WORLD->ai_sys, interactive_count,
                               (Ai2DObj **)interactive_objects, NULL, FRAMETIME);
   } else {
     FUN_006a8cb0((struct AISYSV *)GAME_AI_WORLD->ai_sys, interactive_count,
-                 (struct APIOBJECT **)interactive_objects, NULL, FRAMETIME);
+                 (struct APIOBJECT_s **)interactive_objects, NULL, FRAMETIME);
   }
   if (party_under_cover != 0) {
     for (index = 0; index < 8; ++index) {
@@ -5812,8 +5813,8 @@ struct AISYS {              // size 0x1398
     i16 reset_flags; // 0x1386
 
     void *game_sys;             // 0x1388
-    struct APIOBJECT *player_1; // 0x138c
-    struct APIOBJECT *player_2; // 0x1390
+    struct APIOBJECT_s *player_1; // 0x138c
+    struct APIOBJECT_s *player_2; // 0x1390
     struct NUGSCN_s *scene;     // 0x1394
 };
 
@@ -5826,13 +5827,13 @@ typedef struct AILOCATORSET { // size 0x1c
 } AILOCATORSET;
 
 typedef struct AIGROUP {           // size 0x134
-    struct APIOBJECT *leader;      // 0x000
+    struct APIOBJECT_s *leader;      // 0x000
     i16 rotation_speed;            // 0x004
     u8 row_count;                  // 0x006
     u8 member_count;               // 0x007
     u8 count_across;               // 0x008
     u8 unknown_09[3];              // 0x009
-    struct APIOBJECT *members[16]; // 0x00c
+    struct APIOBJECT_s *members[16]; // 0x00c
     i32 member_is_alive;           // 0x04c
 
     union { // size 0x4
@@ -5854,7 +5855,7 @@ typedef struct AIGROUP {           // size 0x134
     f32 max_speed; // 0x130
 } AIGROUP;
 
-typedef struct APIOBJECT {                          // size 0x2b8
+typedef struct APIOBJECT_s {                          // size 0x2b8
     struct gameobject_s *owner;                     // 0x000
     AIPACKET *ai;                                   // 0x004
     u8 unknown_008[0x48];                           // 0x008
@@ -5930,7 +5931,7 @@ typedef struct APIOBJECT {                          // size 0x2b8
     u16 ai_collision_priority;                                    // 0x292
     u16 ai_resolved_collision_priority;                           // 0x294
     u8 unknown_296[0x2];                                          // 0x296
-    struct APIOBJECT *collision_link;                             // 0x298
+    struct APIOBJECT_s *collision_link;                             // 0x298
     u8 unknown_29c[0x4];                                          // 0x29c
     u32 collision_exclusion_mask[2];                              // 0x2a0
     u64 awareness;                                                // 0x2a8

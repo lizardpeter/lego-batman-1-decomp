@@ -67,7 +67,7 @@ char *Unk_0064c5a0(char *o) {
 
 struct numtx_s;
 struct nuvec_s;
-struct VUFNT;
+typedef struct vufnt_s VUFNT;
 void NuQFntSetJustifiedTolerances(f32 squash, f32 stretch);
 struct nuvec_s *NuCameraGetAxes2(void);
 void NuQFntSet(VUFNT *font);
@@ -2323,7 +2323,7 @@ extern u32 g_unk00ad18b0, g_unk00ad1964;
 // FUNCTION: LEGOBATMAN 0x00650410
 void FUN_00650410(i32 choice) {
   RememberPlayerIDs(1, g_unk00ad1954, g_unk00ad1956);
-  if (g_unk00ad18b0 != 0 && ((i32 (*)(void *, void *, i32))g_unk00ad18b0)(
+  if (g_unk00ad18b0 != 0 && ((i32(*)(void *, void *, i32))g_unk00ad18b0)(
                                 g_unk00960894, &g_unk00ad18a8, choice)) {
     return;
   }

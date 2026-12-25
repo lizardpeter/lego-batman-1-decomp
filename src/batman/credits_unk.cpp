@@ -4351,7 +4351,7 @@ void FUN_004ac000(void) {
 #undef AREA_HAS
 #undef LEV
 
-struct AntVari_s;
+union AntVari_s;
 struct BDWORLD_s;
 struct BTWorld_s;
 struct CSWORLD;

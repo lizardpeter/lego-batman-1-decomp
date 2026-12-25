@@ -80,7 +80,7 @@ struct CHARACTERANIM_s {
   u8 event_frames[4]; // 0x24
 };
 
-struct CHARACTERDATA {
+typedef struct CHARACTERDATA_s {
   i32 name_id;                 // 0x00
   u32 model_flags;             // 0x04
   char *dir;                   // 0x08
@@ -100,7 +100,7 @@ struct CHARACTERDATA {
   f32 model_scale;             // 0x3c
   u32 ai_path_capabilities;    // 0x40
   u32 extra_flags;             // 0x44
-};
+} CHARACTERDATA;
 
 struct CHARACTERMODEL_s {
   u32 pad00;
@@ -176,7 +176,7 @@ void SetAnimBlendMode(i32 mode) { AnimBlendMode = mode; }
 // FUNCTION: LEGOBATMAN 0x00596030
 i32 GetAnimBlendMode(void) { return AnimBlendMode; }
 
-struct APIOBJECT {
+typedef struct APIOBJECT_s {
   u32 pad000[0x80 / 4];
   NUVEC collision_position; // 0x80
   u32 pad8c[(0x1dc - 0x8c) / 4];
@@ -197,9 +197,9 @@ struct APIOBJECT {
   u8 pad258;
   u8 index; // 0x259
   u8 pad25a[0x264 - 0x25a];
-  APIOBJECT *collision_link;                 // 0x264
+  APIOBJECT_s *collision_link;               // 0x264
   unsigned __int64 collision_exclusion_mask; // 0x268
-};
+} APIOBJECT;
 
 struct APIOBJECTSYS_s {
   u32 object_size;                    // 0x00

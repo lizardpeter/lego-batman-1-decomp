@@ -61,7 +61,7 @@ void GameObjectsUnk005be6d0() {
   }
 }
 
-struct APIOBJECT;
+typedef struct APIOBJECT_s APIOBJECT;
 APIOBJECT *APIObjectCreate(APIOBJECTSYS_s *system);
 void APIObjectDestroy(APIOBJECTSYS_s *system, APIOBJECT *object);
 

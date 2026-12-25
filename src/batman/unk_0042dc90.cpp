@@ -523,7 +523,7 @@ struct Unk0042AiSys {
 extern i32 g_unk009cac1c;
 struct Slot006a7200;
 struct AIGROUP;
-struct APIOBJECT;
+typedef struct APIOBJECT_s APIOBJECT;
 i32 InitCreature(char *object, i32 id, i32 parameter);
 Slot006a7200 *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
 void AddToAIGroup(AIGROUP *group, APIOBJECT *object);
@@ -1138,7 +1138,7 @@ i32 FUN_0042e500() {
             port = PcInput_RemapVirtualKeyboard(port, index);
             input_join = index != 0 ? value == 0x3c : value == 0x3b;
             if (input_join &&
-                !((u8 (*)(i32, i32))PcInput_Call520530)(port, index)) {
+                !((u8(*)(i32, i32))PcInput_Call520530)(port, index)) {
               NuPadMapPlayerToPort(index, port);
               PauseGame(index);
               PcControlInit(2, index, index, 0);

@@ -642,15 +642,15 @@ void NuPortalDrawDebugBox(NUVEC *center, NUVEC *extent, i32 colour) {
 #include "../numath/nuplane.h"
 
 // TCS layout, from saga-pc nu2api/nu3d_includes.cpp
-typedef struct NUPORTAL { // size 0x20
-  NUPLANE plane;          // 0x00
-  NUVEC *vertices;        // 0x10
-  i16 vertex_count;       // 0x14
-  u16 front_room;         // 0x16
-  u16 back_room;          // 0x18
-  i8 id;                  // 0x1a
-  u8 unknown_1b[0x1];     // 0x1b
-  u32 flags;              // 0x1c
+typedef struct NUPORTAL_s { // size 0x20
+  NUPLANE plane;            // 0x00
+  NUVEC *vertices;          // 0x10
+  i16 vertex_count;         // 0x14
+  u16 front_room;           // 0x16
+  u16 back_room;            // 0x18
+  i8 id;                    // 0x1a
+  u8 unknown_1b[0x1];       // 0x1b
+  u32 flags;                // 0x1c
 } NUPORTAL;
 
 typedef struct NUGSCNROOM_s { // size 0x18
@@ -4455,7 +4455,7 @@ extern "C" void *NuAnimData2Load(char *path, VARIPTR *buffer,
                               (i32)(buffer_end->addr - buffer->addr));
   if (size == 0) {
     // The empty diagnostic stub leaves the caller's EAX, reused as the size.
-    size = ((i32 (*)(char *))Unk_006fceb0)(path);
+    size = ((i32(*)(char *))Unk_006fceb0)(path);
   }
   AnimHeader007375e0 *header = (AnimHeader007375e0 *)buffer->void_ptr;
   buffer->addr += size;
@@ -7292,7 +7292,7 @@ extern NUVEC g_unk029f3d50;
 struct DLVari;
 struct DLMtx;
 struct DLVec;
-struct SkinCursor;
+union SkinCursor;
 struct SkinWeights;
 struct SkinGeometry;
 struct Unk006f1c80Obj;

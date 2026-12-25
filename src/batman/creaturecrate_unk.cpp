@@ -360,7 +360,7 @@ extern GameObject_s *player;
 extern i32 g_unk00966620;
 
 struct AISYS;
-struct APIOBJECT;
+typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
 struct AISCRIPTPROCESS_s;
 void FUN_006b9ae0(AISYS *system, APIOBJECT *object, AIPACKET *packet,

@@ -761,7 +761,7 @@ void TexAnmResetByID_712620(i32 id, TexAnmObj712620 *skip) {
   }
 }
 
-struct NURAND;
+typedef struct nurand_s NURAND;
 i32 NuRand(NURAND *rand);
 // GLOBAL: LEGOBATMAN 0x029ee874
 extern NURAND g_texanim_rand;
