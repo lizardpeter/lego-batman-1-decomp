@@ -9,6 +9,7 @@
 #include "../numath/numtx_api.h"
 
 #include "../nucore/nupad_gen_api.h"
+#include "../numath/nuvec_unk_api.h"
 #include "pc/NuMovieGrab_PC_api.h"
 
 struct NuPostFilterGen {
@@ -655,7 +656,6 @@ static void SetGlobalsAndCall(nuvec_s *a0, nuvec_s *a3, nuvec_s *a1,
   g_29f1b4c[5] = *a5;
   NuRndrSetDirectionalLightsPS(a0, a1, a2, a3, a4, a5);
 }
-void NuRndrSetAmbientLightPS(nuvec_s *colour);
 
 struct Unk7038b0View {
   char pad0[0x34];

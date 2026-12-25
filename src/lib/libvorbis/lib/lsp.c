@@ -35,6 +35,8 @@
    spike or accidental near-float-limit resolution problems) and
    correct it. */
 
+#include "lsp_api.h"
+
 #include <math.h>
 #include <string.h>
 #include <stdlib.h>
@@ -467,4 +469,4 @@ void Unk_00557cf0(void) {}
 void Unk_00557d00(const char *fmt, ...) {}
 
 // FUNCTION: LEGOBATMAN 0x00557d10
-void Unk_00557d10(void) {}
+void Unk_00557d10(const char *fmt, ...) {}

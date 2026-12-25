@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct SMObjView2_s;
 
 u32 FUN_0062eed0(SMObjView2_s *obj);
@@ -15,3 +16,4 @@ void FUN_0062fd70(char *obj);
 void FUN_0062ffc0(char *obj);
 void FUN_00630320(char *obj);
 void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt);
+i32 SpecialMove_HasNextPhase(GameObject_s *object);

@@ -13,6 +13,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/unk_0062d7c0_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "levels_unk_api.h"
 #include "text_unk_api.h"
 #include "unk_004dbbc0_api.h"

@@ -8,6 +8,8 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
 
+#include "../gameapi/utilities_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00511810
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -32,9 +34,6 @@ void fairgroundBad_a_Init(WORLDINFO_s *world) {
       (Unk00511870Locator *)AIPathFindLocator(world->aiSys2bf8, "Split_Party");
 }
 
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-// Called here with a sixth argument the definition does not take.
 void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
                   nuvec_s *path_position, struct AIPATH *path, i32 mask);
 

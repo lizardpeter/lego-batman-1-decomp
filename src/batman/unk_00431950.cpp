@@ -29,11 +29,15 @@
 #include "../gameapi/unk_005d4570_api.h"
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_00629750_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/unk_006410f0_api.h"
 #include "../gameapi/unk_00659930_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
@@ -54,6 +58,14 @@
 #include "unk_004ff120_api.h"
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
 
 // FUNCTION: LEGOBATMAN 0x00431950
 static f32 NuSinApprox(i32 angle);
@@ -663,7 +675,6 @@ struct Unk432480World {
 };
 
 int sprintf(char *buf, const char *fmt, ...);
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 
 // GLOBAL: LEGOBATMAN 0x00960894
 extern Unk432480World *g_unk00960894;
@@ -694,7 +705,7 @@ void InitPartyCharacterScript(Unk432480Obj *obj, i32 flag) {
       else
         sprintf(buf, "GeneralParty");
     }
-  } else if (Mission_Active(0) != 0) {
+  } else if ((MISSIONDATA *)Mission_Active(0) != 0) {
     if ((AISCRIPT *)AIScriptFind(g_unk00960894->aiSys, "Mission", 0, 1, 0) !=
         0) {
       sprintf(buf, "Mission");
@@ -883,13 +894,11 @@ struct Unk432c60Obj {
 };
 char *Unk_FindItemByIds(i32 id);
 char *Unk_FindItemByIdReverse(i32 id, i32 useMask);
-void FUN_00427150(Unk432c60Obj *obj);
 
 struct Unk4329d0Big {
   u32 w[0x27];
 };
 i32 Unk_FindItemIndex(char *item);
-void InitPlayerAI(char *object);
 // GLOBAL: LEGOBATMAN 0x00965a14
 extern Unk434120List *g_965a14;
 extern u32 g_unk00aca450;
@@ -979,7 +988,7 @@ void FUN_00432c60(Unk432c60Obj *obj, i32 flag) {
     Unk432c60Blk blk = obj->blk;
     u32 d = obj->c1428;
     u32 e = obj->c490;
-    FUN_00427150(obj);
+    InitPlayerAI((char *)obj);
     obj->c143c = c;
     obj->fbit = bit;
     obj->b3cc = a;
@@ -2387,7 +2396,8 @@ struct cutsys_s;
 struct OPTIONSSAVE_s;
 struct Unk006be0e0Proc;
 struct GIZMOBLOWUPTYPE_s;
-struct RIPPLE_SET;
+struct ripple_set_s;
+typedef struct ripple_set_s RIPPLE_SET;
 #include "../nu2api/nu3d/nuhspecial.h"
 
 struct Level00435140 {
@@ -2587,7 +2597,6 @@ void List00430f30ClearFlag(List00430f30 *l);
 void GameAISysReset(AISYS_s *system);
 void FUN_00637e50(i32 restore_progress);
 void AIScriptInitConditions(AISYS_s *sys);
-void InitPlayerAI(char *object);
 void FUN_005f52c0(GameObject_s *obj, i32 current);
 void FUN_005f4b50(Unk5edc20World *world);
 void FUN_00445230(i32 check_hostility);
@@ -2595,7 +2604,6 @@ void ResetRadios(void);
 void FUN_00636520(PlatWorld *world);
 void SuperCounters_FixUpGizmos(u8 *wp);
 void FUN_0040a6b0(char *a, char *objs);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 void FUN_004f2bc0(char *world);
 void FUN_00639100(Unk639100Sys *sys);
 void SetDefaultAudioOptions005a0700(i32 a, OPTIONSSAVE_s *options);
@@ -2739,7 +2747,7 @@ void CheckResetBits() {
       PlayerItems_RemoveItems(Player[i], 1, 1, 0, 0);
       FUN_005f52c0(Player[i], 1);
       InitPartyCharacterScript((Unk432480Obj *)Player[i], 0);
-      if (FreePlay == 0 && Mission_Active(0) == 0 &&
+      if (FreePlay == 0 && (MISSIONDATA *)Mission_Active(0) == 0 &&
           PLAYERS00435140[i]->rider == 0 &&
           AIScriptSetBaseScriptStateByName(
               (Unk006be0e0Proc *)((char *)Player[i] + 0x290), "InActive") !=
@@ -3128,7 +3136,6 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
 i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
                               float y_radius_a, nuvec_s *position_b,
                               float radius_b, float y_radius_b);
-i32 NuAtan2D(f32 dx, f32 dy);
 void FUN_0048db00(PowerObjView *obj, nuvec_s *pos);
 
 // FUNCTION: LEGOBATMAN 0x00436170

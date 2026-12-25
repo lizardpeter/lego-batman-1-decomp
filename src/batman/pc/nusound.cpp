@@ -41,7 +41,32 @@ struct UnkNuSoundObjResume {
   void FUN_00539a60();
 };
 
+#include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
+
+// FUNCTION: LEGOBATMAN 0x00533c10
+int NuSoundAbs(int value) { return abs(value); }
+
+// FUNCTION: LEGOBATMAN 0x00533c20
+float Unk_00533c20(float value) { return log10f(value); }
+
+// Empty in the release build. A file static: the callers know that it clobbers
+// nothing.
+// FUNCTION: LEGOBATMAN 0x00533c40
+static void Unk_00533c40(...) {}
+
+// FUNCTION: LEGOBATMAN 0x00533c50
+void Unk_00533c50(void) {}
+
+// The sound error report, as in saga-pc: its print is compiled out, and what is
+// left emits nothing but keeps every call.
+// FUNCTION: LEGOBATMAN 0x00533c60
+static void PCSoundFailure(...) {
+  int length;
+  int *out = &length;
+  *out = 0;
+}
 
 // FUNCTION: LEGOBATMAN 0x00533c90
 int Unk_00533c90(FILE *file, __int64 offset, int origin) {
@@ -451,13 +476,6 @@ extern int g_unk0094eae0;
 extern int g_nuSoundUnk009e6de4;
 // GLOBAL: LEGOBATMAN 0x0090ac54
 extern Unk534180Guid g_unk0090ac54;
-extern "C" void NuFileGetAppDirectory(char *dest);
-void Unk_00533c40(void);
-void Unk_00533c60(void);
-
-// Stand-in for the empty debug hook 0x00533c40: a known body that clobbers
-// nothing lets FUN_00534180 keep desc.bytes in eax across the call.
-static void FUN_00533c40(...) {}
 
 // FUNCTION: LEGOBATMAN 0x00534180
 int Unk534180Obj::FUN_00534180(char *name, int index) {
@@ -493,16 +511,16 @@ int Unk534180Obj::FUN_00534180(char *name, int index) {
     desc.bytes = reader.GetSize();
     desc.wfx = &format;
     if (desc.bytes > 0x0fffffff) {
-      FUN_00533c40(path, 0x0fffffff);
+      Unk_00533c40(path, 0x0fffffff);
     }
     if (desc.bytes < 4) {
-      FUN_00533c40(path, 4);
+      Unk_00533c40(path, 4);
     }
     slots[index].frequency = format.nSamplesPerSec;
     int result =
         factory->CreateSoundBuffer(&desc, (void **)&slots[index].buffer, 0);
     if (result < 0) {
-      ((void (*)(char *))Unk_00533c60)(path);
+      PCSoundFailure(path);
       reader.Close();
       slots[index].failed = 1;
       return 0;
@@ -510,14 +528,14 @@ int Unk534180Obj::FUN_00534180(char *name, int index) {
     result = slots[index].buffer->Lock(0, desc.bytes, &data[0], &data_bytes[0],
                                        &data[1], &data_bytes[1], 0);
     if (result < 0) {
-      ((void (*)(char *))Unk_00533c60)(path);
+      PCSoundFailure(path);
       reader.Close();
       slots[index].failed = 1;
       return 0;
     }
     result = reader.Read((unsigned char *)data[0], data_bytes[0], &read_bytes);
     if (result < 0 || read_bytes != desc.bytes) {
-      ((void (*)(char *))Unk_00533c60)(path);
+      PCSoundFailure(path);
       slots[index].failed = 1;
     }
     slots[index].buffer->Unlock(data[0], data_bytes[0], data[1], data_bytes[1]);
@@ -540,7 +558,7 @@ struct Unk534510Obj : Unk534180Obj {
 int Unk534510Obj::FUN_00534510(char *name, int index) {
   if (NuStrICmp(".wav", g_unk0094eaa4) == 0)
     return FUN_00534180(name, index);
-  ((void (*)(char *))Unk_00533c40)(g_unk0094eaa4);
+  Unk_00533c40(g_unk0094eaa4);
 }
 
 struct Unk534560Slot {
@@ -649,7 +667,6 @@ struct Unk5346b0Obj {
   int FUN_005346b0(int i, int flag);
 };
 extern int g_unk0094d3a0;
-void Unk_00533c60(void);
 
 inline unsigned char Unk5346b0Flag(Unk533e40Slot *s, int i) {
   if (s != 0) {
@@ -696,7 +713,7 @@ int Unk5346b0Obj::FUN_005346b0(int i, int flag) {
         count++;
         return j;
       }
-      Unk_00533c60();
+      PCSoundFailure();
       return -1;
     }
   }
@@ -765,7 +782,6 @@ struct Unk5347c0Obj {
   void FUN_005347c0(int i, char b, float f, int v);
 };
 int FUN_0073c990(float v);
-void Unk_00533c40(void);
 
 // FUNCTION: LEGOBATMAN 0x005347c0
 void Unk5347c0Obj::FUN_005347c0(int i, char b, float f, int v) {
@@ -785,7 +801,7 @@ void Unk5347c0Obj::FUN_005347c0(int i, char b, float f, int v) {
   }
   int hr = o->vt->setvol(o, a);
   if (hr < 0) {
-    ((void (*)(int))Unk_00533c60)(hr);
+    PCSoundFailure(hr);
   }
   *(int *)((char *)e + 0x3c) = v;
   int sv = *(int *)(tab + e->slot * 0x40c + 0x408);
@@ -985,7 +1001,7 @@ void Unk534b60Mgr::FUN_00534b60(int i, int v) {
       w = -10000;
     int r = o->vt->set_volume(o, w);
     if (r < 0)
-      ((void (*)(int))Unk_00533c60)(r);
+      PCSoundFailure(r);
   }
 }
 
@@ -1031,13 +1047,6 @@ extern int g_nuSoundUnk009e6de4;
 extern HANDLE g_nuSoundThreadEvent;
 extern int g_nuSoundThreadRunning;
 
-// The sound error report (0x00533c60), as in saga-pc: its print is compiled out
-// and what is left emits nothing but keeps every call.
-static void PCSoundFailure(...) {
-  int length;
-  int *out = &length;
-  *out = 0;
-}
 DWORD WINAPI FUN_00534e00(LPVOID p);
 
 // FUNCTION: LEGOBATMAN 0x00534ff0
@@ -1059,14 +1068,14 @@ extern "C" int NuSoundInitPS(UnkNuSoundInitParam *p) {
   if (g_nuSoundThreadEvent) {
     g_nuSoundThreadRunning = (int)CreateThread(0, 0, FUN_00534e00, 0, 4, 0);
     if (!g_nuSoundThreadRunning) {
-      Unk_00533c60();
+      PCSoundFailure();
       DeleteObject(g_nuSoundThreadEvent);
       g_nuSoundThreadEvent = 0;
     }
     SetThreadPriority((HANDLE)g_nuSoundThreadRunning, -2);
     ResumeThread((HANDLE)g_nuSoundThreadRunning);
   } else {
-    Unk_00533c60();
+    PCSoundFailure();
   }
   g_nuSoundInitialised = 1;
   return 1;
@@ -1248,8 +1257,7 @@ void NuSound3SetStreamVolume(int which, int vol) {
   ((UnkNuSoundObjVol *)g_nuSoundObjs[which])->Unk00539930(value);
 }
 
-void *Unk006e1d50(int size, const char *file, int line);
-void Unk00533c40();
+extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
 // GLOBAL: LEGOBATMAN 0x009e6dd0
 int g_nuSoundUnk009e6dd0;
@@ -1272,8 +1280,8 @@ void Unk_00535960(void) {}
 void NuSoundUnk00535970(int value, int count) {
   if (g_nuSoundUnk009e6dd8 != count) {
     if (g_nuSoundUnk009e6ddc)
-      Unk00533c40();
-    g_nuSoundUnk009e6ddc = (volatile unsigned short *)Unk006e1d50(
+      Unk_00533c40();
+    g_nuSoundUnk009e6ddc = (volatile unsigned short *)NuMemAllocFn(
         count * 2, ".\\pc\\nusound.cpp", 0x8c4);
     memset((void *)g_nuSoundUnk009e6ddc, 0, count * 2);
   }
@@ -1550,8 +1558,6 @@ void NuSoundAddRumble(nupad_s *pad, f32 duration, i32 amount, f32 unk,
 // FUNCTION: LEGOBATMAN 0x00533c70
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-void Unk00533c60();
-
 // FUNCTION: LEGOBATMAN 0x00535b70
 void NuSound3StopRumble(void) {}
 
@@ -1588,7 +1594,7 @@ void NuSound3CancelCheckStereo(void) {}
 extern "C" void NuSoundStopStereo(int id) {
   char text[0x40];
   sprintf(text, ">>> NuSoundStopStereo %d", id);
-  Unk00533c60();
+  PCSoundFailure();
   (id == g_nuSoundUnk009e6de0 ? g_nuSoundObjs[0] : g_nuSoundObjs[1])
       ->Unk005398d0();
 }
@@ -1670,7 +1676,6 @@ struct Unk534c90Rec {
   char pad10[0x1c - 0x10];
 };
 static int g_nuSoundUnk009e6dcc;
-extern "C" void NuFileGetAppDirectory(char *dest);
 
 // FUNCTION: LEGOBATMAN 0x00534c90
 void FUN_00534c90(sfx_file_info_s *a, int b, int c) {

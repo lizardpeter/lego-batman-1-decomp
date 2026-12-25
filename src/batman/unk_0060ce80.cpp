@@ -1,6 +1,8 @@
 // batman/unk_0060ce80.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0060ce80_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -8,6 +10,12 @@
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x0060d030
 static f32 NuSinApprox(i32 angle);
+
+// FUNCTION: LEGOBATMAN 0x0060d010
+void Unk_0060d010(...) {}
+
+// FUNCTION: LEGOBATMAN 0x0060d020
+void Unk_0060d020(void) {}
 
 // Keeps the header-static copies above alive until their real callers are
 // matched.

@@ -13,3 +13,4 @@ extern "C" i32 DebrisSingleCollisionCheckScaleYFlag(i32 key_index,
                                                     nuvec_s *position,
                                                     f32 radius, f32 y_scale,
                                                     u8 flags);
+extern "C" i32 LookupDebrisEffect(char *name);

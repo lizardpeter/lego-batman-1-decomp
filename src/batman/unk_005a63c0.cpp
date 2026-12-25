@@ -214,10 +214,6 @@ void *Technos_ReserveBufferSpace(WORLDINFO_s *world) {
 }
 
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
-int qrand(void);
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44

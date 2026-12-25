@@ -164,7 +164,6 @@ extern DsChunk *g_unk00a28b14;
 extern i32 g_unk0095dec4;
 extern i32 g_unk0095dec8;
 void NuMtxMulR(NUMTX *m, NUMTX *m0, NUMTX *m1);
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 // GLOBAL: LEGOBATMAN 0x008513fc
 extern f32 g_unk008513fc;

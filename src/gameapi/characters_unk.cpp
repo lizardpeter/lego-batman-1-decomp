@@ -169,8 +169,6 @@ void CharScenes_Init(VARIPTR *buf, VARIPTR *buf_end) {
   memset(area, 0, size);
 }
 
-extern "C" NUGSCN *NuGScnRead(VARIPTR *buf, VARIPTR buf_end, char *path);
-
 // Static here (scene in ecx); the Mac name.
 // FUNCTION: LEGOBATMAN 0x0061f2d0
 static void CharScene_Load(i32 id, CHARSCENE *scene, VARIPTR *buf,
@@ -212,8 +210,6 @@ void CharScenes_LevelLoad(CSWORLD *world) {
                      world->giz_buffer_end);
   }
 }
-
-i32 NuSpecialExistsFn(NUHSPECIAL *sp);
 
 struct CharSysView {
   char pad0[0x10];

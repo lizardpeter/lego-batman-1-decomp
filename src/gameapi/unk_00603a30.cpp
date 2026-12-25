@@ -109,10 +109,6 @@ GAMEANIMSYSPROGRESS gameanimsysprogress;
 i32 g_unk00aca6ac;
 
 void NuSpecialSetNoVisiTest(nuhspecial_s *special, i32 enabled);
-extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 extern "C" void NuRndrStartReflectionRender(i32 a);
 extern "C" void NuRndrEndReflectionRender(void);
 // GLOBAL: LEGOBATMAN 0x009ca98c
@@ -330,7 +326,6 @@ void GameAnimSet_GetFrameRangeUnk00603ea0(GAMEANIMSET *set) {
   }
 }
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 NuSpecialGetNoVisiTestFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00603f10

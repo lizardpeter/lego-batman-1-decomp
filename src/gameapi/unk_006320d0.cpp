@@ -15,6 +15,7 @@
 #include "../batman/unk_0041d1c0_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -51,7 +52,6 @@ struct List006326a0 {
 };
 
 struct nuhspecial_s;
-i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 struct V3_00632630 {
   u32 x, y, z;
@@ -460,7 +460,6 @@ struct Unk632a00Rd {
 };
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00632a00
 i32 MovePlayer_Rails(GameObject_s *object) {
@@ -649,8 +648,6 @@ extern f32 g_unk00965200;
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x00acd99c
 extern f32 g_unk00acd99c;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 
 // FUNCTION: LEGOBATMAN 0x00633360
 void FUN_00633360(List006326a0 *list, nuvec_s *a, nuvec_s *pos, char **objs,

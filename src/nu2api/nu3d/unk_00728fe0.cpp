@@ -10,6 +10,7 @@
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../numath/nutrig_gen_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
 
@@ -37,7 +38,6 @@ void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
 void FUN_006f49e0(i32 mode);
 void FUN_006e84b0();
 void FUN_006e84a0();
-void Unk_006fceb0();
 void FUN_006ea620();
 struct nuvec_s;
 i32 Unk_006e5eb0();

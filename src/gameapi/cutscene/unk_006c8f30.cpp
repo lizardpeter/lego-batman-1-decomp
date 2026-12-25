@@ -15,6 +15,7 @@
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../saveload_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006c8f30
 static void NuMtxCopyInline(f32 *dst, f32 *src);
@@ -555,7 +556,6 @@ struct ActInst {
   char name[1];
 };
 extern ActInst *active_cutscene_instances;
-void Unk_006c8d40(char *name);
 
 // FUNCTION: LEGOBATMAN 0x006c94f0
 void Unk_006c94f0(void) {}
@@ -865,9 +865,6 @@ struct HoldInst {
   f32 current_frame;
   void Hold();
 };
-void Unk_006c8d40(void);
-
-void Unk_006c8d50(i32 arg);
 
 struct Unk006c9a80Scene {
   char pad0[0x2c];

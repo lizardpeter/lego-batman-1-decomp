@@ -49,11 +49,13 @@
 #include "../gameapi/unk_005dfcf0_api.h"
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_00605640_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_00631020_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/unk_00636e70_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
@@ -83,6 +85,18 @@
 #include "unk_005a63c0_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
+
+struct NUGSCN;
+struct MISSIONDATA;
+
+struct NUGSCN;
+struct MISSIONDATA;
+
+struct NUGSCN;
+struct MISSIONDATA;
+
+struct NUGSCN;
+struct MISSIONDATA;
 
 struct NUGSCN;
 
@@ -299,7 +313,6 @@ typedef struct CHARACTER_SHADOW_PACKET CHARACTER_SHADOW_PACKET;
 struct Unk0062bf20;
 void CharShadows_Reset(CHARACTER_SHADOW_PACKET *packet);
 void Unk0062bf20_Init(Unk0062bf20 *p);
-i32 qrand(void);
 extern nuvec_s g_unk0095fd20;
 
 // Batman's version of saga legoapi/characters/core/creature.cpp
@@ -413,7 +426,6 @@ void ResetPlayerAI(GameObject_s *obj) {
 }
 
 struct MISSIONSYS;
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 
 // Batman's version of saga legoapi/characters/core/players.cpp
 // DeactivateGameObject (called with 0x41e050 below).
@@ -444,7 +456,7 @@ extern i32 FreePlay;
 
 // FUNCTION: LEGOBATMAN 0x0041e050
 void DeactivateCharacter(char *name) {
-  if (Mission_Active(NULL) == NULL && name != NULL) {
+  if ((MISSIONDATA *)Mission_Active(NULL) == NULL && name != NULL) {
     GameObject_s *obj = GetNamedGameObject(g_unk00960894->aiSys2bf8, name);
     if (obj != NULL) {
       if (FreePlay == 0 || (*(u32 *)((char *)obj + 0x1f8) & 0x400) != 0) {
@@ -942,8 +954,6 @@ extern f32 g_unk00936914; // spline_xoffset_speed_roll
 extern f32 g_unk009ca98c;
 u16 SeekRot(u16 current, u16 target, f32 rate);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 void APIObjectVelocities(GameObject_s *object);
 struct Unk631c30Obj;
 
@@ -2048,7 +2058,6 @@ void FUN_00638560(char *target);
 i32 PlayDoomedSfx(GameObject_s *object);
 void PlayDieSfx(GameObject_s *object);
 void LoseHitPoints(GameObject_s *obj, i32 count);
-void FUN_004d9290(void *obj);
 void FUN_005d2c50(char *obj);
 
 #define PAD_BOUND(object) ((nupad_s *)(object)->pad->bound_pad)
@@ -3009,7 +3018,7 @@ void TerrainPlayer(GameObject_s *obj) {
         Tag_Check(obj);
         FUN_004b8eb0(obj);
         object->character_data->move_fn(obj);
-        FUN_004d9290(object);
+        FUN_004d9290((Unk4d9290 *)object);
         if ((object->character_data->model_flags & 0x200000) == 0) {
           FUN_005d2c50((char *)object);
         }
@@ -4880,8 +4889,6 @@ struct Unk4283a0PathInfo {
 extern nuvec_s plr_lastpos;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
-void FUN_004019b0(GameObject_s *object);
-void FUN_00401e88(GameObject_s *object);
 struct PLAYERITEMTYPE_s;
 struct PLAYERITEM_s;
 struct GIZMOBLOWUP_s;
@@ -4889,7 +4896,6 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
                                   GIZMOBLOWUP_s *blowup, i32 held, i32 current,
                                   i32 def, f32 f);
 void InitSurfaceInfo(GameObject_s *obj);
-i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
 void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
@@ -4914,7 +4920,6 @@ extern i32 g_unk00962144;
 // GLOBAL: LEGOBATMAN 0x009c596c
 extern f32 DEFAULT_MOVE_RANGE;
 i32 CanPullLevers(i32 character_id);
-i32 NuSpecialExistsFn(void *special);
 
 // FUNCTION: LEGOBATMAN 0x00427150
 void InitPlayerAI(char *object) {
@@ -4925,7 +4930,8 @@ void InitPlayerAI(char *object) {
   char *suit;
   BuildObjectStateFlags(object);
   OF(char *, object, 0x1574) = NULL;
-  if (NuSpecialExistsFn(OF(char *, OF(char *, object, 0x54), 0x24) + 0x14)) {
+  if (NuSpecialExistsFn((
+          nuhspecial_s *)(OF(char *, OF(char *, object, 0x54), 0x24) + 0x14))) {
     OF(char *, object, 0x1574) = OF(char *, object, 0x54);
   }
   OF(Unk427150Bits, object, 0x1418).b10 =
@@ -5076,10 +5082,6 @@ extern u8 ResetBits;
 extern u8 g_unk00ab371c[];
 // GLOBAL: LEGOBATMAN 0x00ab3661
 extern u8 g_unk00ab3661[];
-void ResetRumble(void *packet);
-void ComplexSockPosition(void *sock_sys, void *position, i32 sock_index,
-                         i32 segment, void *out);
-void ComplexSockAngles(void *angles);
 i32 GetMaxHitPoints(GameObject_s *object);
 void SetHitPoints(GameObject_s *object, i32 hp);
 
@@ -5123,7 +5125,7 @@ void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
     OF(u8, object, 0x15c1) = 0;
     OF(u8, object, 0x258) = 0;
     GameObjectOrigin((GameObject_s *)object);
-    ResetRumble(OF(char *, object, 0x112c) + 0x40);
+    ResetRumble((RUMBLE_PACKET_RESOURCE *)(OF(char *, object, 0x112c) + 0x40));
     FUN_0063e260(object + 0x5c, object + 0x530,
                  ((WORLDINFO_s *)WORLD_)->rtl_set);
     ResetMiniAnimPacket((MINIANIMPACKET_s *)(object + 0x9f8), -1);
@@ -5138,10 +5140,11 @@ void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
         complexsockposition_forcesock = Door_NextSock;
         movegamecamera_forcesock = Door_NextSock;
       }
-      ComplexSockPosition((char *)((WORLDINFO_s *)WORLD_)->sock_sys,
-                          object + 0x5c, OF(i8, object, 0x871),
-                          OF(i16, object, 0x872), object + 0x870);
-      ComplexSockAngles(object + 0x9f4);
+      ComplexSockPosition((SOCKSYS_s *)((WORLDINFO_s *)WORLD_)->sock_sys,
+                          (nuvec_s *)(object + 0x5c), OF(i8, object, 0x871),
+                          OF(i16, object, 0x872),
+                          (SOCKPOSITION_s *)(object + 0x870));
+      ComplexSockAngles((SOCKROT_s *)(object + 0x9f4));
     }
     if (OF(i8, object, 0x24c) >= 0 && OF(i8, object, 0x24c) < 8) {
       player_index = OF(i8, object, 0x24c);
@@ -5313,7 +5316,7 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   path = OF(Unk427de0Path, object, 0x3e8);
   saved_frame_state = OF(u32, object, 0x1428);
   saved_frame = OF(u32, object, 0x490);
-  FUN_00401e88((GameObject_s *)object);
+  InitPlayerAI((char *)object);
   InitPartyCharacterScript((Unk432480Obj *)object, 1);
   PlayerItems_RemoveItems((GameObject_s *)object, 1, 0, 1, 0);
   FUN_005f52c0((GameObject_s *)object, 0);
@@ -5420,12 +5423,12 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
     return;
   }
   FUN_004b8eb0(object_);
-  FUN_004019b0(object_);
+  FUN_004d9290((Unk4d9290 *)object_);
   OF(i16, object, 0x15ce) = -1;
   if (system == NULL) {
     return;
   }
-  FUN_00401e88(object_);
+  InitPlayerAI((char *)object_);
   ResetPlayerMoves((char *)object_);
   Player_ClearContext(object_, 1);
   Player_ResetContexts(object_);

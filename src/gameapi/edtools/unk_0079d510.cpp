@@ -7,6 +7,7 @@
 #include "edref_unk.h"
 #include "edtools_types.h"
 
+#include "../../batman/job_occlusion_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "unk_00795900_api.h"
@@ -35,8 +36,6 @@ extern i32 g_unk02a125fc; // a type id accepted for g_unk02a12600 (saga: VuVec)
 // GLOBAL: LEGOBATMAN 0x02a12600
 extern i32 g_unk02a12600; // saga: EdType_NuVec
 
-i32 Unk007958e0(char *a, ...); // empty in the release build
-
 static inline EdType *GetType(i32 id) {
   if (id >= 0 && id < g_unk009a9328)
     return &g_unk009a9308[id];
@@ -50,7 +49,7 @@ void EdRef::CheckType(i32 requested_type) {
     return;
   EdType *requested = GetType(requested_type);
   EdType *own = GetType(type_id);
-  Unk007958e0(requested->name, own->name);
+  Unk_007958e0(requested->name, own->name);
 }
 
 // FUNCTION: LEGOBATMAN 0x0079d580
@@ -60,7 +59,7 @@ i32 EdRef::GetTypeSize(i32 requested_type, i32 data_size) {
   if (type_size <= 0)
     type_size = GetType(type_id)->size;
   if (data_size > 0 && type_size > data_size)
-    type_size = Unk007958e0(GetType(type_id)->name, type_size);
+    type_size = Unk_007958e0(GetType(type_id)->name, type_size);
   return type_size;
 }
 
@@ -110,7 +109,7 @@ void EdRefConverted::GetConvertedData(void *object, i32 requested_type,
       ((EdTypeConvertFn)own->extra)(requested_type, data, requested->size,
                                     buffer, own->size);
     else
-      Unk007958e0(own->name, requested->name);
+      Unk_007958e0(own->name, requested->name);
   }
 }
 

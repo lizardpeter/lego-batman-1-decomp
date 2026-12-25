@@ -20,6 +20,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "area_unk_api.h"
@@ -27,6 +28,8 @@
 #include "gamepads_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005d4570_api.h"
+#include "unk_005f8a40_api.h"
+#include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -229,8 +232,6 @@ i32 Door_Start;
 
 // GLOBAL: LEGOBATMAN 0x00963654
 i32 Door_NextSock = -1;
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963658
 extern u8 Door_ConfigKeywords[];
@@ -591,7 +592,6 @@ extern DoorCallback g_unk00acb084;
 extern void *g_unk00acb7a8;
 
 #include "../nu2api/numath/nurand.h"
-i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
@@ -730,7 +730,6 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 i32 NuPtInPoly(NUVEC *pnt, NUVEC *t0, NUVEC *t1, NUVEC *t2, NUPLANE *plane);
 
 typedef i32 (*DoorCheckCallback)(WORLDINFO_s *world, DOOR_s *door,

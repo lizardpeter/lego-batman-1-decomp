@@ -40,17 +40,21 @@
 #include "../gameapi/unk_005caa40_api.h"
 #include "../gameapi/unk_005fcc40_api.h"
 #include "../gameapi/unk_00605640_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_00631020_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/unk_006410f0_api.h"
 #include "../gameapi/unk_00659930_api.h"
 #include "../gameapi/unk_0066c280_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -503,7 +507,6 @@ extern "C" {}
 struct nuhspecial_s;
 static f32 NuSinApprox(i32 angle);
 u64 Cheats_CheckFlags(u64 flags);
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
                        i32 variant, u16 xrot, u16 yrot, nuvec_s *velocity);
 
@@ -830,7 +833,6 @@ struct BOLT_s;
 void PlaySfx(char *name, nuvec_s *position);
 i32 GameAudio_GetPlrSfxBits(void *object);
 void TakeHitRumble(GameObject_s *object);
-extern "C" i32 Player_HasInvincibility(GameObject_s *object);
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00941744
 extern f32 g_unk00941744;
@@ -2302,7 +2304,6 @@ struct SOCKSYS_s;
 struct SOCKPOSITION_s;
 typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 void FUN_004b7950(Unk4b7950Arg *self);
 void SetPlayer(void);
 void FUN_00449ff0(void);
@@ -2314,7 +2315,6 @@ void PowerupTimerTick(char *object);
 void Jump_AvgPlayerValue(void);
 void FUN_00424090(char *object);
 void FUN_004cff80(GameObject_s *object);
-void FUN_004d9290(Unk4d9290 *object);
 void UpdateLastSafePosition(GameObject_s *object);
 void AddSurfaceRipples(GameObject_s *object);
 void FUN_00439850(char *object);
@@ -2323,9 +2323,6 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object);
 i32 FUN_004de700(char *object);
 void UpdateCoinPacket(COINPACKET_s *packet, i32 active, i32 player_index);
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *rumble);
-void ComplexSockPosition(SOCKSYS_s *sock_sys, nuvec_s *position, i32 sock,
-                         i32 segment, SOCKPOSITION_s *result);
-void ComplexSockAngles(u8 *angles);
 void LightGameObject(LgoObj *object, void *lights);
 void PlaySfx(char *name, nuvec_s *position);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
@@ -2654,7 +2651,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
         ComplexSockPosition((SOCKSYS_s *)world->sock_sys, &object->position,
                             object->sock.index, object->sock.segment,
                             (SOCKPOSITION_s *)&object->sock);
-        ComplexSockAngles(object->sock_angles);
+        ComplexSockAngles((SOCKROT_s *)object->sock_angles);
       } else {
         object->sock.segment = -1;
         object->sock.index = -1;
@@ -2702,7 +2699,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
       ComplexSockPosition((SOCKSYS_s *)world->sock_sys, &object->position,
                           object->sock.index, object->sock.segment,
                           (SOCKPOSITION_s *)&object->sock);
-      ComplexSockAngles(object->sock_angles);
+      ComplexSockAngles((SOCKROT_s *)object->sock_angles);
     } else {
       object->sock.segment = -1;
       object->sock.index = -1;
@@ -3036,7 +3033,6 @@ extern GameObject_s *Player[8];
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
@@ -5300,8 +5296,6 @@ struct IDWorldScene_s {
   nugscn_s *scene; // 0x140
 };
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
-
 // FUNCTION: LEGOBATMAN 0x005c3ed0
 i32 InteractiveDisplay::Unk005c3ed0(WORLDINFO_s *world) {
   nuhspecial_s *sp = &special90;
@@ -6298,8 +6292,6 @@ void InteractiveDisplay::Unk005c6df0(f32 *pos, f32 *target) {
   *(nuvec_s *)pos = *(nuvec_s *)&v.x;
   *(nuvec_s *)target = *(nuvec_s *)&tg.x;
 }
-
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005c5d80
 void *InteractiveDisplay::GetCharacterIconMaterial(WORLDINFO_s *world,

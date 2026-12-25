@@ -22,10 +22,12 @@
 #include "../batman/unk_004dbbc0_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -38,6 +40,14 @@
 #include "unk_00584780_api.h"
 #include "unk_0058b6d0_api.h"
 #include "utilities_unk_api.h"
+
+struct NUMTL;
+
+struct NUMTL;
+
+struct NUMTL;
+
+struct NUMTL;
 
 struct NUMTL;
 
@@ -591,7 +601,6 @@ struct CustomiserInternal {
   i32 FindSetFromName(char *name);
   void FUN_00672220(CustomPiece00610360 *piece, NUFPAR *parser);
 };
-int NuFParGetWord(NUFPAR *parser);
 int NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00610360
@@ -1013,7 +1022,6 @@ struct World00610df0 {
 extern Res00610df0 g_unk00aca988[];
 // GLOBAL: LEGOBATMAN 0x00969630
 extern f32 g_unk00969630[16];
-i32 NuSpecialExistsFn(void *special);
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
 
@@ -1058,7 +1066,7 @@ void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
           if (Unk_0060ff90(side, 0)[0x3a] != 0)
             continue;
         }
-        if (NuSpecialExistsFn(res->special) != 0) {
+        if (NuSpecialExistsFn((nuhspecial_s *)res->special) != 0) {
           __declspec(align(16)) f32 draw[16];
           __declspec(align(16)) f32 trans[16];
           __declspec(align(16)) f32 tmp[16];
@@ -1155,8 +1163,6 @@ extern i32 g_unk00963594;
 // GLOBAL: LEGOBATMAN 0x00acaf80
 extern void *g_unk00acaf80;
 #define MTL006111A0 ((Mtl006111a0 *)g_unk00acaf80)
-void *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
-i32 NuTexRead(char *path, variptr_u *buf, variptr_u buf_end);
 struct NUMTL *NuMtlCreate(i32 count);
 void NuMtlUpdate(Mtl006111a0 *mtl);
 extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
@@ -2045,7 +2051,6 @@ struct Res006125f0 {
   i32 material_index;
   Model006125f0 *model;
 };
-extern "C" void *NuGScnRead(u32 *buf, u32 buf_end, char *path);
 
 // from saga-pc legoapi/customiser.cpp (Customiser_LoadAccessories)
 // FUNCTION: LEGOBATMAN 0x006125f0
@@ -2096,7 +2101,8 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
         if (((Cust006111a0 *)g_unk00acad34)->cats[cat]->uses_special != 0) {
           NuStrCat(path, ".gsc");
           res->scene = mode == 3 ? (void *)Customiser_Lookup_00610ce0(id, cat)
-                                 : NuGScnRead((u32 *)buf, buf_end, path);
+                                 : NuGScnRead((variptr_u *)buf,
+                                              *(variptr_u *)&buf_end, path);
           if (res->scene != NULL) {
             NuSpecialFind((nugscn_s *)res->scene, (nuhspecial_s *)&res->special,
                           piece_name, 1);
@@ -2192,7 +2198,7 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
                 0x40)
               continue;
           }
-          if (NuSpecialExistsFn(r->special) != 0) {
+          if (NuSpecialExistsFn((nuhspecial_s *)r->special) != 0) {
             f32 mom[3];
             AddPart00612960 p;
             SetKillPartMom((nuvec_s *)mom);
@@ -2882,7 +2888,7 @@ void Customiser::Draw3D() {
           continue;
         }
         Res006137e0 *res = &set[((u16 *)row)[k]];
-        if (NuSpecialExistsFn(res->special) == 0) {
+        if (NuSpecialExistsFn((nuhspecial_s *)res->special) == 0) {
           continue;
         }
         memcpy(draw, CUST006137E0->mtx[i * 20 + joint], 0x40);

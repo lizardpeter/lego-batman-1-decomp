@@ -27,6 +27,7 @@
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "ai/aisys/AIBugPit_api.h"
@@ -86,16 +87,12 @@ typedef struct PUZZLESYS_s {
   nuhspecial_s pieces[9]; // 0x08
 } PUZZLESYS;
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00ad2a58
 extern nuhspecial_s g_puzzleTarget;
 // GLOBAL: LEGOBATMAN 0x00ad2a64
 extern nuhspecial_s g_puzzleGlow;
-
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 // FUNCTION: LEGOBATMAN 0x006763f0
 void Puzzle_PreLoad(void *world_ptr, void *unused) {
@@ -428,8 +425,6 @@ static void Unk_StoreSlot(Unk6768e0Obj *o, u32 slot) {
     o->src[slot][8] = o->dst[8];
   }
 }
-
-int qrand(void);
 
 // Random walk of the puzzle cursor: `count` steps, saving the first three
 // layouts after the cursor has moved.
@@ -1265,10 +1260,7 @@ extern nuvec_s ShadNorm;
 extern f32 g_unk009ca98c;
 extern const f64 g_unk00851338;
 extern const f64 g_unk00851370;
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(struct GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 
 struct PuzzleView {
   u8 pad0[0x34];

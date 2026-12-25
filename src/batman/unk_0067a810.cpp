@@ -8,6 +8,7 @@
 #include <new>
 
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -23,8 +24,6 @@ struct HTWORLD_s {
   variptr_u buf;     // 0x104
   variptr_u buf_end; // 0x108
 };
-
-i32 NuTexRead(char *name, variptr_u *buf, variptr_u buf_end);
 
 class DynamicMaterialManager {
 public:
@@ -131,7 +130,7 @@ numtl_s *DynamicMaterialManager::GetMaterial(char const *a, char const *b,
 }
 
 // FUNCTION: LEGOBATMAN 0x0067aa00
-void Unk_0067aa00(void) {}
+void Unk_0067aa00(...) {}
 
 // FUNCTION: LEGOBATMAN 0x0067aa40
 i32 HiresTextureManager::IsLoaded(char *name, WORLDINFO_s *world) {
@@ -155,8 +154,6 @@ void HiresTextureManager::DumpLevel(WORLDINFO_s *world) {
     }
   }
 }
-
-void NuSevereWarning(const char *fmt, ...);
 
 // FUNCTION: LEGOBATMAN 0x0067aae0
 i32 HiresTextureManager::GetTexture_Internal(char *name, WORLDINFO_s *world) {
@@ -196,7 +193,7 @@ i32 HiresTextureManager::GetTexture_Internal(char *name, WORLDINFO_s *world) {
     }
     return tid;
   }
-  NuSevereWarning(name);
+  Unk_0067aa00(name);
   return 0;
 }
 

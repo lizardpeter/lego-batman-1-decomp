@@ -770,7 +770,6 @@ struct Unk672b80World {
   char pad134[0x5294 - 0x134];
   char *arr5294[1];
 };
-int NuSpecialExistsFn(void *sp);
 
 struct Unk672b80Entry {
   char pad0[4];
@@ -798,7 +797,7 @@ i32 Unk672b80View::Exists(i32 a, i32 b) {
   }
   char *sp = base + b * 0x24;
   if (p4[a]->b4 != 0) {
-    if (NuSpecialExistsFn(sp + 4) == 0) {
+    if (NuSpecialExistsFn((nuhspecial_s *)(sp + 4)) == 0) {
       return 0;
     }
   } else if (*(i32 *)(sp + 0x14) == 0) {

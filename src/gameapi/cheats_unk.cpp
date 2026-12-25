@@ -15,6 +15,7 @@
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "saveload_unk_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005ce6f0

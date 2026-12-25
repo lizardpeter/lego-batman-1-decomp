@@ -32,6 +32,7 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/specialmove_unk_api.h"
 #include "../gameapi/supercounter_unk_api.h"
+#include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005b2ce0_api.h"
@@ -40,6 +41,7 @@
 #include "../gameapi/unk_005dfcf0_api.h"
 #include "../gameapi/unk_005e20c0_api.h"
 #include "../gameapi/unk_005e23d0_api.h"
+#include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_00603a30_api.h"
 #include "../gameapi/unk_006320d0_api.h"
 #include "../gameapi/unk_006334f0_api.h"
@@ -55,10 +57,12 @@
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
+#include "cable_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "gizactions_unk_api.h"
@@ -536,7 +540,6 @@ extern nuvec_s plr_lastpos;
 extern nuvec_s v000;
 
 void InitSurfaceInfo(GameObject_s *obj);
-void SetObjOnSurface(GameObject_s *obj, i32 a);
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -616,7 +619,7 @@ i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         obj->velocity = v000;
         InitSurfaceInfo(obj);
         if (check_terrain)
-          SetObjOnSurface(obj, 0);
+          SetObjOnSurface((Unk5f8e80View *)obj, 0);
       }
     }
   }
@@ -700,8 +703,6 @@ extern GameObject_s *player;
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
-i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x00456e00
 i32 Action_BigJump(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
@@ -866,7 +867,7 @@ i32 Action_SnapToPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   obj->velocity = v000;
   InitSurfaceInfo(obj);
   if (check_terrain)
-    SetObjOnSurface(obj, 0);
+    SetObjOnSurface((Unk5f8e80View *)obj, 0);
   return 1;
 }
 
@@ -1019,7 +1020,7 @@ i32 Action_SnapToSockPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         object->saved_position = object->position;
         object->velocity = v000;
         InitSurfaceInfo(object);
-        SetObjOnSurface(object, 0);
+        SetObjOnSurface((Unk5f8e80View *)object, 0);
       }
       if (party == 0)
         break;
@@ -2543,7 +2544,6 @@ extern f32 guided_start_time;
 // GLOBAL: LEGOBATMAN 0x0093b12c
 extern i32 guided_rotate_speed;
 
-i32 NuAtan2D(f32 dx, f32 dy);
 i32 NuAngAdd(i32 a, i32 b);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 i32 ParticlesPerFrame(f32 particles_per_frame, f32 frame_time);
@@ -2784,7 +2784,6 @@ struct SetPathAISys_s {
 void AISysGetCharacterPathPos(AISYS_s *sys, GameObject_s *obj, void *ai, i32 a,
                               i32 b);
 
-GIZMO_s *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 // GLOBAL: LEGOBATMAN 0x0095fc30
 extern i32 grapple_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x00961394
@@ -4292,9 +4291,6 @@ struct CABLE_s {
   GameObject_s *source; // 0x00
   GameObject_s *target; // 0x04
 };
-
-CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,
-                     i32 flags);
 
 // FUNCTION: LEGOBATMAN 0x0046c380
 i32 Action_ProbeDroid(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
@@ -6696,8 +6692,6 @@ i32 Action_DropCurrentItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 extern i32 g_unk00960550;
 extern f32 ai_moveradius;
 extern f32 g_unk009ca98c;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 void AISysGetPathPos2(AISYS_s *sys, nuvec_s *pos, AIPATHINFO *info,
                       nuvec_s *out, struct AIPATHSET_s *path, i32 a);
 
@@ -6824,8 +6818,7 @@ void Ledge_AttachTo(void *o, i32 hit, f32 *pos, i32 v);
 i32 StartBigJump(struct GameObject_s *object, struct V3_5cfa30 *destination,
                  i32 mode, f32 height, f32 duration_scale, i32 animation,
                  i32 use_dest);
-void GameObjectSetCanUse(GameObject_s *obj, void *user, u8 a, u8 b, f32 time);
-f32 NuFdiv(f32 a, f32 b);
+#include "../nu2api/numath/nuinline_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x0046ad50
 i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -7129,7 +7122,7 @@ i32 Action_SnapToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   obj->velocity = v000;
   InitSurfaceInfo(obj);
   if (check_terrain)
-    SetObjOnSurface(obj, 0);
+    SetObjOnSurface((Unk5f8e80View *)obj, 0);
   return 1;
 }
 
@@ -8233,8 +8226,6 @@ i32 Action_SetMaxYRotSeek(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730; // special button bit
 
-void GameObjectSetCanUse(GameObject_s *obj, void *user, u8 a, u8 b, f32 time);
-
 // FUNCTION: LEGOBATMAN 0x0045ad50
 i32 Action_PressSpecialButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
@@ -8281,9 +8272,6 @@ i32 Action_SetFormationCommander(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   packet->movement_event_flags |= 0x1000000;
   return 1;
 }
-
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 // FUNCTION: LEGOBATMAN 0x004605f0
 i32 Action_SetVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -8921,8 +8909,6 @@ struct TechnoTgtView_s {
   void *controlled_object; // 0xb8
 };
 
-i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
-                        GameObject_s **operator_object);
 i32 NuStrNCpy(char *dst, const char *src, i32 n);
 
 // FUNCTION: LEGOBATMAN 0x00473810
@@ -9431,10 +9417,6 @@ i32 Action_SetTaggable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-void ComplexSockPosition(SOCKSYS_s *sys, nuvec_s *pos, i32 sock, i32 segment,
-                         void *out);
-void ComplexSockAngles(void *angles);
-
 // FUNCTION: LEGOBATMAN 0x0045f830
 i32 Action_UseCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char **args, int argc, int flags,
@@ -9459,8 +9441,9 @@ i32 Action_UseCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       obj->flags140c |= 0x40000;
       if (snap != 0) {
         ComplexSockPosition(g_unk00960894->sock_sys, &obj->position,
-                            obj->sock_id, obj->sock_segment, &obj->sock_pos870);
-        ComplexSockAngles(obj->sock_angles);
+                            obj->sock_id, obj->sock_segment,
+                            (SOCKPOSITION_s *)&obj->sock_pos870);
+        ComplexSockAngles((SOCKROT_s *)obj->sock_angles);
       }
     }
     if (snap != 0)
@@ -9695,7 +9678,6 @@ i32 Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 extern "C++" void InitSurfaceInfo(GameObject_s *obj);
-extern "C++" i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
 extern f64 g_unk00851018;
 
 // FUNCTION: LEGOBATMAN 0x004741c0
@@ -10103,8 +10085,6 @@ i32 Action_MoveNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);
-
 int NuSplineFindAllBeg(nugscn_s *scene, char *name,
                        struct nugspline_s **results, int max);
 
@@ -10412,8 +10392,6 @@ i32 Action_SetCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   return 1;
 }
-
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x004606e0
 i32 Action_SpecialObjSetPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -11397,7 +11375,6 @@ i32 Action_SetCapability(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern APIDEBRISSYS_s *perm_debrissys;
 
-i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
                                i32 count);
 
@@ -11781,8 +11758,6 @@ extern f32 ai_moveradius;
 // GLOBAL: LEGOBATMAN 0x0095f73c
 extern u32 g_unk0095f73c; // toggle-right pad bit
 
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 void AISysGetPathPos2(AISYS_s *sys, nuvec_s *pos, AIPATHINFO *info,
                       nuvec_s *out, struct AIPATHSET_s *path, i32 a);
 

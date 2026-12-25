@@ -88,7 +88,7 @@ __declspec(dllimport) void *__stdcall BinkOpenDirectSound(u32 param);
 __declspec(dllimport) void __stdcall BinkSetSoundTrack(u32 total, u32 *tracks);
 }
 
-void Unk005314d0(IDirect3DTexture9 **tex);
+extern "C" void PCDeviceReleaseTexture(IDirect3DBaseTexture9 **tex);
 
 extern "C" void NuIsRenderingPossible();
 
@@ -338,7 +338,7 @@ void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   if (g_unk009d10c4 >= 4)
     FUN_00595520((i32)g_unk009d08d8, (char *)&textures, all);
   else
-    Unk005314d0(&sm1.d3dtex);
+    PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
   NudxFw_D3DEndCriticalSection();
 }
 

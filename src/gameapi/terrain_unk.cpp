@@ -28,6 +28,9 @@
 #include "menu_unk_api.h"
 #include "parts_unk_api.h"
 #include "unk_005e23d0_api.h"
+#include "unk_0062bf50_api.h"
+
+struct MISSIONDATA;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005c8060
@@ -999,7 +1002,6 @@ extern i32 g_unk009cac38;
 extern i32 g_unk0096089c;
 // GLOBAL: LEGOBATMAN 0x00ab39e4
 extern i32 g_unk00ab39e4;
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 struct BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size);
 void Unk_00719d90Set(i32 v);
 
@@ -1021,7 +1023,7 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if (g_unk00aca89c != 0) {
     return;
   }
-  if (Mission_Active(NULL) != NULL) {
+  if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
     return;
   }
   if ((w->level->flags & 0x1000000) != 0 && g_unk00acb6d8 != 0) {

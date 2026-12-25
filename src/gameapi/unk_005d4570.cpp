@@ -15,7 +15,9 @@
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "terrain_unk_api.h"
+#include "unk_0062bf50_api.h"
 #include "unk_0063feb0_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005d4570
 static f32 NuSinApprox(i32 angle);
@@ -623,7 +625,6 @@ void Unk_005d5330(Unk005d5330View *h) {
 
 struct MISSIONSYS_s;
 struct MISSIONDATA_s;
-MISSIONDATA_s *Mission_Active(MISSIONSYS_s *ms);
 i32 GetMenuID();
 float SeekLinearF(float current, float target, float step);
 

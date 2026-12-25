@@ -64,3 +64,9 @@ void FUN_0059b860(char *hierarchy, i32 world, i32 render_count, i16 *indices,
 extern "C" i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id,
                            i32 *out_index);
 extern "C" i32 ActionFromName(const char *name);
+extern "C" i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
+extern "C" i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y,
+                                f32 z);
+extern "C" APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u *end,
+                                          i32 count, i32 flags, char **names,
+                                          i32 page);

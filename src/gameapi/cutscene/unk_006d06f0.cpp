@@ -25,6 +25,7 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/nuportal_unk_api.h"
+#include "../saveload_unk_api.h"
 #include "gcutscn_api.h"
 #include "unk_006c8f30_api.h"
 
@@ -128,7 +129,6 @@ struct CutRigidInst_s {
   f32 alpha; // 0xe8
 };
 
-extern "C" void NuSpecialSetVisibility(void *special, int visible);
 // GLOBAL: LEGOBATMAN 0x00ad75b4
 extern void (*g_unk00ad75b4)(CutRigid_s *rigid, nuhspecial_s *special,
                              numtx_s *matrix);
@@ -710,7 +710,6 @@ struct TfAnim;
 struct HoldInst {
   void Hold();
 };
-void Unk_006c8d50(char *filename);
 void FUN_006cf820(instnugcutscene_s *instance, f32 frame);
 void GCutsceneFireItemCallback2(GCutscene *cs, float t, void *user);
 

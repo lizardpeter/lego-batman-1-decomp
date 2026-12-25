@@ -17,6 +17,7 @@
 
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/pc/nusound_api.h"
+#include "../batman/players_unk_api.h"
 #include "../batman/unk_0042dc90_api.h"
 #include "../batman/unk_0051e910_api.h"
 #include "../batman/unk_005bd720_api.h"
@@ -1441,8 +1442,6 @@ void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32) {
 
 #include "timer_unk.h"
 extern TIMER_s GameTimer;
-// sine of a 16-bit angle (polynomial)
-f32 NuSinUnk005a2970(i32 angle);
 
 // FUNCTION: LEGOBATMAN 0x005a2e70
 void PlayerRumblePulse(GameObject_s *object) {
@@ -1493,7 +1492,7 @@ void ConstantRumble(GameObject_s *object, float strength, float phase) {
   phase = NuFmod(phase + GameTimer.time_elapsed, 1.25f);
   f32 weight;
   if (phase < 1.0f) {
-    f32 s = NuSinUnk005a2970(0x4000 - (i32)(phase * -32768.0f));
+    f32 s = NuSinApprox(0x4000 - (i32)(phase * -32768.0f));
     f32 r;
     *(u32 *)&r = *(u32 *)&s & 0x7fffffff;
     weight = 1.0f - r;
@@ -2005,7 +2004,6 @@ struct TechnoWorld_s {
   u8 pad2b10[0x2bf8 - 0x2b10];
   AISYS_s *ai_sys; // 0x2bf8
 };
-GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type_id, char *name);
 
 // FUNCTION: LEGOBATMAN 0x005a65a0
 void *Technos_FindTgt(TechnoTarget_s *techno) {

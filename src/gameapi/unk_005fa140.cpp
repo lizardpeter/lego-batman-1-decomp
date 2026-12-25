@@ -58,7 +58,6 @@ typedef struct AREAX {
 extern i16 g_unk009629c8;
 extern i16 g_unk009629cc;
 
-i32 NuFParGetWord(NUFPAR *parser);
 i32 NuAToI(const char *s);
 i32 Cheat_FindByName(char *name);
 void Cheat_SetArea(i32 cheat, i32 area_id);

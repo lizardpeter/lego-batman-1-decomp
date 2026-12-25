@@ -23,12 +23,15 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/menu_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/scoremultiplier_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_006334f0_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -36,6 +39,15 @@
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "gizactions_unk_api.h"
+#include "players_unk_api.h"
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0048b650
@@ -510,7 +522,6 @@ extern char g_unk00936f10[];
 void NewBuzzFrames(void *pad, i32 frames, i32 flags);
 void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
-void GameMsg_DrawAdjustNewPos_CoinToTotal(void *);
 
 // FUNCTION: LEGOBATMAN 0x0048c2e0
 void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
@@ -1345,7 +1356,6 @@ struct CHEAT_s;
 extern f32 DoubleScoreTime;
 extern i8 *g_unk00936e68;
 extern i32 g_unk009c59d4;
-extern "C" i32 Player_HasInvincibility(GameObject_s *object);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 struct Unk0048df00Obj {
   char pad0[0x54];
@@ -1636,7 +1646,6 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
 }
 
 struct MISSIONSYS_s;
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 extern f32 g_unk00acd9a0[];
 
 // from saga-pc legogame/gizmopickup.cpp
@@ -1662,7 +1671,7 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   if (coins == 0) {
     return;
   }
-  if (ChallengeMode != 0 || Mission_Active(NULL) != NULL) {
+  if (ChallengeMode != 0 || (MISSIONDATA *)Mission_Active(NULL) != NULL) {
     coins = 0;
   }
   memset(counts, 0, sizeof(counts));

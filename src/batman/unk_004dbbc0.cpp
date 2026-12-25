@@ -17,6 +17,7 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -1036,7 +1037,6 @@ i32 GizmoPickup_NumberOfType(WORLDINFO_s *world, i32 type_index,
                              char type_code);
 void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
                             i32 total);
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
 // GLOBAL: LEGOBATMAN 0x00943814
@@ -1342,7 +1342,7 @@ void FUN_004de8f0(i32 paused) {
         FUN_004dda50(0.0f, y, g_unk00ab0854 != 0 ? maximum : g_unk00ab086c,
                      maximum, 1.0f, BuildUpScale, 1.0f, 0);
       }
-      if (g_unk00ab0898 == 0 && Mission_Active(NULL) == NULL &&
+      if (g_unk00ab0898 == 0 && (MISSIONDATA *)Mission_Active(NULL) == NULL &&
           g_unk00ad1178 == 0 &&
           ((WORLD->f130->flags & 0x10) != 0 ||
            ((WORLD->f12c->flags & 0x200) != 0 &&
@@ -1354,7 +1354,7 @@ void FUN_004de8f0(i32 paused) {
         }
       }
       if (g_unk00ab0898 == 0 && g_unk00ab084c == 0 &&
-          Mission_Active(NULL) == NULL && g_unk00ad1178 == 0 &&
+          (MISSIONDATA *)Mission_Active(NULL) == NULL && g_unk00ad1178 == 0 &&
           (WORLD->f130->flags & 0x10) != 0 &&
           (g_unk00aca420 == 2 || ((Unk4dbe70Save *)g_unk009c59cc)
                                          ->area_save[WORLD->area_index]
@@ -1679,7 +1679,6 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset,
 }
 
 struct nuhspecial_s;
-i32 NuSpecialExistsFn(nuhspecial_s *special);
 // GLOBAL: LEGOBATMAN 0x00943888
 extern f32 g_unk00943888;
 // GLOBAL: LEGOBATMAN 0x00ab0850
@@ -2142,7 +2141,7 @@ void DrawPanel(void) {
                        NuSinApprox((i32)(g_unk009cca6c * 16384.0)) +
                    g_unk0094380c,
                1.0f, 0.6f, 0.6f, 0.6f, 0, 255, 191, 0);
-      } else if (Mission_Active(NULL) != NULL) {
+      } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
         y = (g_unk00943808 - g_unk0094380c) *
                 NuSinApprox((i32)(g_unk009cca6c * 16384.0)) +
             g_unk0094380c;

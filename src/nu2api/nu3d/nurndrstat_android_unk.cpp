@@ -756,7 +756,7 @@ struct RndrTexView {
   char pad0[0x7c];
   void *resource;
 };
-RndrTexView *NuTextureGetDimensions(i32 tex_id);
+struct nunativetex_s *NuTextureGetDimensions(i32 tex_id);
 
 struct RndrTexState006ec890 {
   i32 mode;
@@ -841,9 +841,9 @@ void FUN_006ec890(void) {
     }
     RndrTexView *t;
     if (s->tex > 0) {
-      t = NuTextureGetDimensions(s->tex);
+      t = (RndrTexView *)NuTextureGetDimensions(s->tex);
     } else {
-      t = NuTextureGetDimensions(1);
+      t = (RndrTexView *)NuTextureGetDimensions(1);
     }
     PCDeviceSetTexture(stage, t->resource);
     PCDeviceSetSamplerState(stage, 1, 1);
@@ -862,9 +862,9 @@ void FUN_006ec890(void) {
     for (i32 i = 0; i < 3; i++) {
       RndrTexView *t;
       if (s->tex_ids[i] > 0) {
-        t = NuTextureGetDimensions(s->tex_ids[i]);
+        t = (RndrTexView *)NuTextureGetDimensions(s->tex_ids[i]);
       } else {
-        t = NuTextureGetDimensions(1);
+        t = (RndrTexView *)NuTextureGetDimensions(1);
       }
       PCDeviceSetTexture(i, t->resource);
       PCDeviceSetSamplerState(i, 1, 1);
@@ -892,9 +892,9 @@ void RndrSetTextures006eca10(i32 *tex_ids) {
   for (i32 i = 0; i < 3; i++) {
     RndrTexView *t;
     if (tex_ids[i] != -1) {
-      t = NuTextureGetDimensions(tex_ids[i]);
+      t = (RndrTexView *)NuTextureGetDimensions(tex_ids[i]);
     } else {
-      t = NuTextureGetDimensions(1);
+      t = (RndrTexView *)NuTextureGetDimensions(1);
     }
     PCDeviceSetTexture(i, t->resource);
     PCDeviceSetSamplerState(i, 1, 1);
@@ -916,9 +916,9 @@ void RndrSetTextures006eca90(RndrTexParams006eca90 *p) {
   for (i = 0; i < 3; i++) {
     RndrTexView *t;
     if (p->tex_ids[i] != -1) {
-      t = NuTextureGetDimensions(p->tex_ids[i]);
+      t = (RndrTexView *)NuTextureGetDimensions(p->tex_ids[i]);
     } else {
-      t = NuTextureGetDimensions(1);
+      t = (RndrTexView *)NuTextureGetDimensions(1);
     }
     PCDeviceSetTexture(i, t->resource);
     PCDeviceSetSamplerState(i, 1, 1);
@@ -2307,7 +2307,6 @@ struct DebrisPlane {
 extern NUMTX NuRndr_DebrisMtx;
 // GLOBAL: LEGOBATMAN 0x00b111d8
 extern DebrisPlane NuRndr_DebrisPlane;
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (NuRndrParticleDraw)
 // FUNCTION: LEGOBATMAN 0x006ee7d0

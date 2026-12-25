@@ -10,6 +10,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "terrain_unk_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0066fa90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

@@ -56,7 +56,6 @@ char *GCData_FindName(char *name) {
 }
 
 #include "../nu2api/nufile/nufpar.h"
-i32 NuFParGetWord(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x00620950
 void FUN_00620950(char *path, void *buf, void *buf_end) {

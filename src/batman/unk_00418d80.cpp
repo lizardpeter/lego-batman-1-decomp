@@ -23,6 +23,7 @@
 #include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec4_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -83,9 +84,6 @@ struct Unk418efVec {
   f32 x, y, z;
 };
 #define U418_RAW(T, p, off) (*(T *)((u8 *)(p) + (off)))
-
-void NuVecSub(Unk418efVec *out, Unk418efVec *a, Unk418efVec *b);
-void NuVecAdd(Unk418efVec *out, Unk418efVec *a, Unk418efVec *b);
 
 struct Unk_00418ed0_s {
   u8 unk_00[0x4];
@@ -154,8 +152,8 @@ static void Unk418ef0(u8 *obj, Unk418efVec *out, i32 arg) {
     Unk418efVec *b = (Unk418efVec *)(p + 0x40);
     Unk418efVec d1, d2;
     f32 inv;
-    NuVecSub(&d1, b, a);
-    NuVecSub(&d2, b, (Unk418efVec *)(obj + 0x5c));
+    NuVecSub((nuvec_s *)&d1, (nuvec_s *)b, (nuvec_s *)a);
+    NuVecSub((nuvec_s *)&d2, (nuvec_s *)b, (nuvec_s *)(obj + 0x5c));
     inv = 1.0f / NuVecMagVU0((nuvec_s *)&d1);
     d1.x = NuFabs(a->x - b->x) * inv;
     d1.y = NuFabs(a->y - b->y) * inv;
@@ -292,9 +290,9 @@ static void Unk418ef0(u8 *obj, Unk418efVec *out, i32 arg) {
   if (target != 0) {
     if (k > 0.0f) {
       Unk418efVec delta;
-      NuVecSub(&delta, target, out);
+      NuVecSub((nuvec_s *)&delta, (nuvec_s *)target, (nuvec_s *)out);
       NuVecScale((nuvec_s *)&delta, (nuvec_s *)&delta, k);
-      NuVecAdd(&delta, &delta, out);
+      NuVecAdd((nuvec_s *)&delta, (nuvec_s *)&delta, (nuvec_s *)out);
       *out = delta;
     } else {
       FUN_005a2500((nuvec_s *)out, (nuvec_s *)out, (nuvec_s *)target,
@@ -360,7 +358,6 @@ struct Unk4198e0Player {
 extern Unk4198e0Player *Player[2];
 extern i32 LookAtBoth;
 extern i32 g_unk009c5830;
-void NuVecAdd(Unk4198e0Vec *out, Unk4198e0Vec *a, Unk4198e0Vec *b);
 
 // FUNCTION: LEGOBATMAN 0x004198e0
 static void FUN_004198e0(i32 arg, Unk4198e0Vec *out) {
@@ -375,7 +372,7 @@ static void FUN_004198e0(i32 arg, Unk4198e0Vec *out) {
     if (p != 0 &&
         ((p->f1fc & 0x80) != 0 || LookAtBoth != 0 || g_unk009c5830 != 0)) {
       Unk418ef0((u8 *)p, (Unk418efVec *)&tmp, arg);
-      NuVecAdd(out, out, &tmp);
+      NuVecAdd((nuvec_s *)out, (nuvec_s *)out, (nuvec_s *)&tmp);
       count++;
     }
   }
@@ -481,12 +478,9 @@ extern Unk4199a0World *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern "C" f32 FRAMETIME;
 i32 GetMenuID();
-i32 qrand(void);
 extern "C" i32 TerrainPlatId(void);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 i32 FUN_0073c990(f32 v);
-extern "C" void NuVecRotateY(void *v, void *v0, i32 a);
-extern "C" void NuVecSub(void *out, void *a, void *b);
 
 // FUNCTION: LEGOBATMAN 0x004199a0
 void FUN_004199a0(void) {
@@ -519,12 +513,12 @@ void FUN_004199a0(void) {
         NuVecRotateX((nuvec_s *)&a, (nuvec_s *)&a,
                      (i32)(qrand() * (f64)(1.0f / 65535.0f) * -16384.0));
         a.y = p->f1e0 / p->f1dc * a.y;
-        NuVecRotateY(&a, &a, qrand());
+        NuVecRotateY((nuvec_s *)&a, (nuvec_s *)&a, qrand());
         a.x = p->x + a.x;
         a.y = p->f1524 * p->fa8 + p->y + p->f1e0 + a.y;
         a.z = p->z + a.z;
-        NuVecSub(&c, &a, &GameCam->pos);
-        NuVecSub(&e, &GameCam->pos, &a);
+        NuVecSub((nuvec_s *)&c, (nuvec_s *)&a, (nuvec_s *)&GameCam->pos);
+        NuVecSub((nuvec_s *)&e, (nuvec_s *)&GameCam->pos, (nuvec_s *)&a);
         p->fl.grounded = 0;
         i32 plat = -1;
         if (p->f9db == 0x59 || p->f9db == 0x28 || p->f9db == 0x27) {
@@ -961,11 +955,6 @@ u16 SeekRot(u16 current, u16 target, f32 rate);
 i32 Cheat_PowerUpActive(i32 index);
 void FUN_00611d20(NUVEC *position, NUVEC *target);
 void Minicam_Update(void);
-void ComplexSockPosition(Unk41a080SockSys *sock_sys, NUVEC *position,
-                         i32 prior_sock, i32 prior_segment,
-                         Unk41a080Sock *result);
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
 f32 NuVecDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
 f32 NuCameraFocalLenToFOV(f32 focal_length);
 
@@ -1387,8 +1376,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       if (Door_CutLookAtPlayers != 0) {
         FUN_004198e0((i32)&pos, (Unk4198e0Vec *)&target);
       }
-      ComplexSockPosition(WORLD41A080->sock_sys, &pos, -1, -1,
-                          &cam->sock_position);
+      ComplexSockPosition((SOCKSYS_s *)WORLD41A080->sock_sys, &pos, -1, -1,
+                          (SOCKPOSITION_s *)&cam->sock_position);
       break;
     case 3:
       pos = WORLD41A080->splines->spline8->pts[0];

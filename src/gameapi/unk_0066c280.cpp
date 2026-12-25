@@ -14,6 +14,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -262,9 +263,6 @@ void Teleports_StoreProgress(void *world_ptr, void *unused,
 
 extern "C" void NewTerrPlatformsOff(void);
 struct GameObject_s;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
 
@@ -366,7 +364,6 @@ void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
 
 extern WORLDINFO_s *WORLD;
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x00ad2614
 extern i32 g_unk00ad2614;
 
@@ -518,7 +515,6 @@ extern i32 HIGHGAMEOBJECT;
 extern char *GAMEOBJECTS_unk;
 extern "C++" u16 SeekRot(u16 cur, u16 tgt, f32 rate);
 extern f32 SeekLinearF(f32 cur, f32 tgt, f32 step);
-extern i32 NuSpecialExistsFn(void *sp);
 
 static inline void SpinPanel(u16 *rot, nuhspecial_s *sp, numtx_s *m) {
   *rot = SeekRot(*rot, rot[2], 5.0f);
@@ -580,7 +576,6 @@ extern i16 g_unk00961a48;
 extern i32 g_unk00960544;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *g_unk0095f624;
-i32 NuAtan2D(f32 dx, f32 dy);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
 void Hint_SetComplete(i32 id);
@@ -605,7 +600,8 @@ void FUN_0066d190(char *o, i32 arg2) {
       u32 rot = (~(O66D(u32, 0x9e4) << 5) & 0x8000) | 0x4000;
       i32 i;
       for (i = 0; i < 2; i++) {
-        if (NuSpecialExistsFn(O66D(char *, 0x9bc) + (i * 3 + 0x33) * 4) != 0) {
+        if (NuSpecialExistsFn((nuhspecial_s *)(O66D(char *, 0x9bc) +
+                                               (i * 3 + 0x33) * 4)) != 0) {
           f32 height =
               O66D(f32, 0x1a0) - *(f32 *)(O66D(char *, 0x9bc) + i * 12 + 0x74);
           f32 dy = NuFabs(height);

@@ -58,6 +58,12 @@ void VuQuatSlerpFast(struct nuquat_s *out, struct nuquat_s *from,
 f32 NuPlnDist(struct nuvec4_s *p, struct nuvec4_s *v);
 i32 NuRand(struct nurand_s *rand);
 f32 NuFloatRand(struct nurand_s *rand);
+i32 NuWindRand(void);
+void NuVecMtxTransform(struct nuvec_s *out, struct nuvec_s *v,
+                       struct numtx_s *m);
+void NuVecRotateY(struct nuvec_s *v, struct nuvec_s *v0, i32 a);
+void NuVecAdd(struct nuvec_s *out, struct nuvec_s *a, struct nuvec_s *b);
+void NuVecSub(struct nuvec_s *out, struct nuvec_s *a, struct nuvec_s *b);
 #ifdef __cplusplus
 }
 #endif

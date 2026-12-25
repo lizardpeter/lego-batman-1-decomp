@@ -9,6 +9,7 @@
 
 #include <stdarg.h>
 
+#include "../nucore/pc/nufile_pc_api.h"
 #include "numainfilter_gen_unk_api.h"
 
 i32 Unk006fc180(i32 count, va_list shaders); // creates a program
@@ -115,8 +116,6 @@ extern u8 g_unk00891028[];
 extern u8 g_unk00891f08[];
 // GLOBAL: LEGOBATMAN 0x00892fc8
 extern u8 g_unk00892fc8[];
-
-void Unk006e40d0(); // empty in the release build
 
 struct NuEdgeAAFilterGen : NuPostFilterGen {
   virtual void initResources();
@@ -346,7 +345,7 @@ void NuMainFilter::initResources() {
       f14 = Unk006fc310(2, g_unk00875a00, g_unk00875f60);
       f18 = Unk006fc310(2, g_unk00875a00, g_unk00876120);
     } else {
-      Unk006e40d0();
+      Unk_006e40d0();
     }
     f44 = Unk006fc310(2, g_unk008736f0, g_unk00878b98);
     if (g_unk0094c0bb) {
@@ -413,7 +412,7 @@ void NuDeferredFilter::initResources() {
   }
   if (g_unk0094c0ba &&
       (g_unk009d0ff8 != 0 || !g_unk009d1020 || g_unk009d1021)) {
-    Unk006e40d0();
+    Unk_006e40d0();
     return;
   }
   g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk008794d8);
@@ -466,7 +465,7 @@ void NuSSAOFilter::initResources() {
       else
         program = Unk006fc310(2, g_unk0088fe58, g_unk00891028);
     } else if (g_unk0094c0ba && g_unk009d1021) {
-      Unk006e40d0();
+      Unk_006e40d0();
     } else {
       program = Unk006fc310(2, g_unk0088fe58, g_unk00891f08);
     }

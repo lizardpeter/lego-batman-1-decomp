@@ -120,8 +120,6 @@ static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec4.h"
 
-i32 NuRndrSetAmbientLightPS(NUVEC *colour);
-
 // GLOBAL: LEGOBATMAN 0x029f1b40
 extern nuvec_s g_unk029f1b40;
 
@@ -1919,18 +1917,18 @@ extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 
 static inline void RtlVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
 
-// from saga-pc gameapi/rtl.cpp (rtlLoadSet)
+// from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058bd60
-void *FUN_0058bd60(const char *path, u32 *buffer, void *buffer_end) {
+extern "C" void *rtlLoadSet(char *path, VARIPTR *buffer, VARIPTR buffer_end) {
   RTL_SET *set;
   i32 i;
-  *buffer = (*buffer + 3) & ~3u;
-  set = (RTL_SET *)*buffer;
+  buffer->addr = (buffer->addr + 3) & ~3u;
+  set = (RTL_SET *)buffer->addr;
   memset(set, 0, sizeof(*set));
-  NuFileLoadBuffer((char *)path, (void *)*buffer, (u32)buffer_end - *buffer);
+  NuFileLoadBuffer(path, (void *)buffer->addr, buffer_end.addr - buffer->addr);
   switch (set->header) {
   case 1:
-    Unk_00588c70((char *)path);
+    Unk_00588c70(path);
     break;
   case 2:
     set->legacy_fog[0].radius = g_unk00851084;
@@ -1976,8 +1974,8 @@ void *FUN_0058bd60(const char *path, u32 *buffer, void *buffer_end) {
     break;
   }
   set->header = g_unk0095e234;
-  *buffer += sizeof(*set);
-  FUN_0058ba30(set, (VARIPTR *)buffer, buffer_end);
+  buffer->addr += sizeof(*set);
+  FUN_0058ba30(set, buffer, buffer_end.void_ptr);
   return set;
 }
 
@@ -3553,7 +3551,8 @@ i32 edrtlBurnoutLoadSet(char *filename, BURN_SET *set) {
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058f000
-BURN_SET *edrtlBurnoutLoad(char *filename, VARIPTR *buffer, i32 unused_end) {
+extern "C" BURN_SET *edrtlBurnoutLoad(char *filename, VARIPTR *buffer,
+                                      VARIPTR unused_end) {
   BURN_SET *set;
   buffer->addr = (buffer->addr + 3) & ~3u;
   set = (BURN_SET *)buffer->addr;

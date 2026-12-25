@@ -4,7 +4,6 @@
 
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
-#include "../nu2api/nucore/nustub.h"
 #include <stdio.h>
 #include <string.h>
 // windows.h
@@ -12,6 +11,7 @@
 #include <windows.h>
 
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numusic/numusic_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00539220

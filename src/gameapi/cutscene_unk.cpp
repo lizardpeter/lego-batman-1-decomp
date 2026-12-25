@@ -141,7 +141,6 @@ struct CUTINFO_s {
 // GLOBAL: LEGOBATMAN 0x00acb77c
 static CUTINFO_s *CS_CutInfo;
 
-i32 NuFParGetWord(NUFPAR *parser);
 f32 NuAToF(char *string);
 
 // GLOBAL: LEGOBATMAN 0x00acb75c
@@ -1418,7 +1417,6 @@ struct CutRbSys {
   CutRbInfo **records;
   i32 count;
 };
-void *CutSceneFindModel(char *name, u32 flags, void *unused);
 // FUNCTION: LEGOBATMAN 0x0061b050
 void CutSceneRebindPlayerCharactersPrivate(CutRbSys *system) {
   if (system == 0) {
@@ -1438,7 +1436,7 @@ void CutSceneRebindPlayerCharactersPrivate(CutRbSys *system) {
               state->model = 0;
             } else {
               state->model =
-                  CutSceneFindModel(definition->name, state->flags & 2, 0);
+                  FUN_0061a460(definition->name, state->flags & 2, 0);
             }
             definition->model = state->model;
           }
@@ -1510,9 +1508,8 @@ void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
 }
 
 // FUNCTION: LEGOBATMAN 0x0061b320
-static void
-CutScene_CreateCharacterInstance(CUT_LOAD_CHARACTER *character,
-                                 CutEvalCharacterInstance *instance) {
+void CutScene_CreateCharacterInstance(CUT_LOAD_CHARACTER *character,
+                                      CutEvalCharacterInstance *instance) {
   if ((character->flags & 2) != 0) {
     instance->model = character->model;
   }
@@ -1974,7 +1971,6 @@ struct CutReflectWorld {
   u8 pad0[0x2b04];
   CutLevelObject *level_objects; // 0x2b04
 };
-f32 GameShadow(void *object, void *position, f32 probe_height, i32 mask);
 extern "C" i32 ShadowInfo(void);
 i32 LevelObject_FindIndexFromName_RefOnly(char *name);
 i32 LevelObject_GetReflection(i32 index);
@@ -2212,7 +2208,6 @@ unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void SetZeroLights(void);
 void FUN_0063e330(void *position, f32 scale, void *set, void *buf);
 f32 BlobShadowFade(NUVEC *position, f32 fade_start, f32 fade_end, f32 alpha);
-void FindAnglesZX(NUVEC *normal, u16 *x_rotation, u16 *z_rotation);
 extern "C" i32 NewShadowOnPlatform(void);
 f32 FindReflectionNoPlatforms(NUVEC *position);
 void DrawObjectOnCharacter(struct WORLDINFO_s *world, struct GameObject_s *gobj,
@@ -2601,7 +2596,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
         }
         if (shadow_radius > 0.0f) {
           ground_height =
-              GameShadow(NULL, &world_matrix.m30, g_unk009ca98c, -1);
+              GameShadow(NULL, (nuvec_s *)&world_matrix.m30, g_unk009ca98c, -1);
           shadow_sampled = 1;
           if (ground_height != 2000000.0f) {
             platform = NewShadowOnPlatform();
@@ -2630,7 +2625,8 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
       NuVecDistSqr((nuvec_s *)&world_matrix.m30,
                    (nuvec_s *)((char *)GameCam + 0xe8), NULL) < g_unk00acb730) {
     if (shadow_sampled == 0) {
-      ground_height = GameShadow(NULL, &world_matrix.m30, g_unk009ca98c, -1);
+      ground_height =
+          GameShadow(NULL, (nuvec_s *)&world_matrix.m30, g_unk009ca98c, -1);
       if (ground_height != 2000000.0f) {
         platform = NewShadowOnPlatform();
         surface = ShadowInfo();
@@ -3082,8 +3078,6 @@ typedef struct CUT_PLAYER_INST_ANIM {
   u32 flags;
 } CUT_PLAYER_INST_ANIM;
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
-
 struct FadeSystem {
   void SetStage(char stage);
   i32 SetFade(FADETYPE const &type, u32 frames);
@@ -3121,7 +3115,6 @@ struct Unk61d770Save {
   char pad4[8];
 };
 extern Unk61d770Save *Game_AreaSave;
-i32 Episode_CountOpenAreas(void *list, i32 *num_done);
 extern char *EDataList;
 
 // FUNCTION: LEGOBATMAN 0x0061d770
@@ -3142,7 +3135,7 @@ i32 FUN_0061d770(i32 index) {
       for (i32 i = 0; i < EPISODECOUNT; i++) {
         char *ep = (char *)EDataList + i * 0x20;
         if ((u8)ep[0x1b] & bl) {
-          if (Episode_CountOpenAreas(ep, 0) == 0)
+          if (Episode_CountOpenAreas((AreaList00648de0 *)ep, 0) == 0)
             return 0;
         }
       }
@@ -3162,7 +3155,8 @@ i32 FUN_0061d770(i32 index) {
         i32 x = ((Unk61d770Area *)ADataList)[a].f8e;
         if (x == -1)
           return 0;
-        if (Episode_CountOpenAreas((char *)EDataList + x * 0x20, 0) != 0)
+        if (Episode_CountOpenAreas(
+                (AreaList00648de0 *)((char *)EDataList + x * 0x20), 0) != 0)
           return 2;
       } else if (Game_AreaSave != NULL && Game_AreaSave[a].b3 != 0) {
         return 1;
@@ -3375,7 +3369,6 @@ struct CutLCListEntry {
   i16 id;
   i16 pad;
 };
-void *FUN_00732530(char *name, u32 *p, void *end);
 
 // FUNCTION: LEGOBATMAN 0x0061dd40
 void CutScenes_LoadLevelCharacters(WORLDINFO_s *w, char *buffer, i32 *abort) {
@@ -3416,7 +3409,8 @@ void CutScenes_LoadLevelCharacters(WORLDINFO_s *w, char *buffer, i32 *abort) {
         NuStrCat(path, ".ghg");
         start = world->buffptr;
         world->buffptr = (start + 3) & ~3U;
-        entry->obj = FUN_00732530(path, &world->buffptr, world->buffend);
+        entry->obj = NuGHGRead(path, (variptr_u *)&world->buffptr,
+                               *(variptr_u *)&world->buffend);
         if (entry->obj != NULL) {
           entry->flags &= 0xfe;
           entry->id = (i16)id;

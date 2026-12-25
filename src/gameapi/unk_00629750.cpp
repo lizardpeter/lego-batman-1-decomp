@@ -16,6 +16,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -149,7 +150,6 @@ struct DrawMtxView {
   char pad2c[4];
   f32 pos[3];
 };
-int NuSpecialExistsFn(void *sp);
 
 // FUNCTION: LEGOBATMAN 0x006298a0
 char *SecurityDoor_GetTypeName(u32 ix) {
@@ -166,7 +166,7 @@ static void SecurityDoor_GetCurrentPosAndYRot(PosRotView *o, f32 *pos,
                                               i16 *rot) {
   *(nuvec_s *)pos = *(nuvec_s *)o->pos;
   *rot = o->rot;
-  if (NuSpecialExistsFn(o->special)) {
+  if (NuSpecialExistsFn((nuhspecial_s *)o->special)) {
     DrawMtxView *m =
         (DrawMtxView *)NuSpecialGetDrawMtx((nuhspecial_s *)o->special);
     *rot = (i16)NuAtan2D(m->f20, m->f28);
@@ -445,8 +445,6 @@ extern i16 g_unk00961b04;
 // GLOBAL: LEGOBATMAN 0x00961b08
 extern i16 g_unk00961b08;
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(void *object, void *position, f32 probe_height, i32 a);
-void FindAnglesZX(void *normal, u16 *x_rotation, u16 *z_rotation);
 extern "C" void PlatInstRotate(i32 index, i32 rotate);
 
 struct Ent629fa0 {
@@ -486,12 +484,13 @@ static void FUN_00629fa0(char *o) {
   NuVecAdd((nuvec_s *)(o + 0x174), (nuvec_s *)(o + 0x174),
            (nuvec_s *)(o + 0x150));
   NewTerrPlatformsOff();
-  shadow = GameShadow(0, o + 0x174, g_unk009ca98c, -1);
+  shadow = GameShadow(0, (nuvec_s *)(o + 0x174), g_unk009ca98c, -1);
   i = 0;
   *(f32 *)(o + 0x178) = shadow;
   if (shadow != g_unk00851338) {
     *(f32 *)(o + 0x178) = shadow + g_unk00851370;
-    FindAnglesZX(g_unk009f7a44, (u16 *)(o + 0x18c), (u16 *)(o + 0x18e));
+    FindAnglesZX((nuvec_s *)g_unk009f7a44, (u16 *)(o + 0x18c),
+                 (u16 *)(o + 0x18e));
   }
   *(f32 *)(o + 0x1c0) = 1.0f;
   *(f32 *)(o + 0x1bc) = 0.0f;

@@ -43,3 +43,7 @@ extern "C" i32 NuFParGetLine(nufpar_s *parser);
 extern "C" nufpar_s *NuFParOpen(i32 file_handle);
 extern "C" nufpar_s *NuFParCreate(char *filename);
 extern "C" void *NuFileLoad(char *filepath);
+void Unk006d24b0(...);
+extern "C" void NuFileGetAppDirectory(char *dest);
+extern "C" void NuFileSetAppDirectory(char *path);
+extern "C" i32 NuFParGetWord(nufpar_s *parser);

@@ -21,6 +21,7 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_00674840_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -35,6 +36,14 @@
 #include "unk_0051e910_api.h"
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
 
 // FUNCTION: LEGOBATMAN 0x004b18d0
 static f32 NuSinApprox(i32 angle);
@@ -1261,7 +1270,6 @@ extern f32 g_unk00a96020;
 extern i32 g_unk009cacc4;
 extern i32 saveload_savepresent;
 extern "C" i32 PcInput_RemapVirtualKeyboard(i32 port, i32 slot);
-char PcInput_SelectConfiguration(i32 a, i32 b, i32 c);
 void NuPadUpdatePads(void);
 
 i32 PcControlUpdate(struct FRAME_PAD *first, struct FRAME_PAD *second,
@@ -1320,7 +1328,6 @@ void FUN_004b3c60(MENU *menu) {
   }
 }
 
-extern "C" struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 extern "C" i32 g_unk009cae30;
 extern "C" i16 g_unk009cd86c, g_unk009cd884, g_unk009cd948, g_unk009cd8d0,
     g_unk009cd928, g_unk009cd894;
@@ -1393,7 +1400,7 @@ void FUN_004b3e80(MENU *menu) {
   if (!g_unk00ab0950) {
     next = 3;
     if (item == 2) {
-      if (SuperStory || ChallengeMode || Mission_Active(0)) {
+      if (SuperStory || ChallengeMode || ((MISSIONDATA *)Mission_Active(0))) {
         GameAudio_PlaySfx(0x45, 0, 0, 0);
       } else {
         NewMenuBatte(5, -1, -1);
@@ -1437,7 +1444,8 @@ void FUN_004b40f0(MENU *menu) {
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd86c]);
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd884]);
   if (GAMEDEMO == 0) {
-    if (SuperStory == 0 && ChallengeMode == 0 && Mission_Active(0) == 0) {
+    if (SuperStory == 0 && ChallengeMode == 0 &&
+        (MISSIONDATA *)Mission_Active(0) == 0) {
       GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd948]);
     } else {
       _DrawMenuEntryEx(menu, TTab[g_unk009cd948],

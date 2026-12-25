@@ -7,7 +7,6 @@
 
 #include "../../nufile/nupsfile.h"
 #include "../common.h"
-#include "../nustub.h"
 #include "../nuthread.h"
 #include <math.h>
 #include <string.h>

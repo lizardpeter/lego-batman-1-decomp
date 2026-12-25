@@ -9,6 +9,7 @@ struct QfMtl;
 struct Unk006efba0Mtl;
 struct Unk006efcf0Obj;
 struct Unk007325c0Obj;
+struct Unk6f0520Scene;
 struct numtl_s;
 struct nunativetex_s;
 
@@ -29,3 +30,6 @@ extern "C" void NuTexDestroy(i32 tex_id);
 AnimFixHdr0072c390 *FUN_0072c390(AnimFixHdr0072c390 *data, u32 delta,
                                  i32 external_delta, u32 flags);
 extern "C" void NuGScnRemove(Unk007325c0Obj *obj);
+i32 FUN_007284b0(i32 a, i32 b);
+i32 FUN_006f0520(variptr_u *cursor, variptr_u end, i32 file, void *a4,
+                 Unk6f0520Scene *scene);

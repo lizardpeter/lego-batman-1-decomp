@@ -24,6 +24,7 @@
 #include "../../nu2api/nufile/nufpar_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/nuportal_unk_api.h"
+#include "../saveload_unk_api.h"
 #include "unk_006c8f30_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -1383,7 +1384,6 @@ extern u16 (*NuCutSceneRequestSFX)(char *);
 i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 char *NuStrRChr(char *s, char c);
-void Unk_006c8d40(char *name);
 // FUNCTION: LEGOBATMAN 0x006ca770
 void CutSceneLocatorFixUp(CUT_SCENE_LOAD *scene, i32 page) {
   CUT_LOAD_LOCATOR_SYSTEM *system = scene->locator_system;
@@ -1566,7 +1566,6 @@ void CutGetJointOverrideMatrix(HgObjView *hierarchy, i32 index, NUMTX *matrix) {
   NuMtxTransposeR(matrix, matrix);
 }
 
-void Unk_006c8d20(char *name);
 typedef struct CutDebrisType { // only the fields used here
   u8 unknown_00[0x16];         // 0x00
   i16 frequency;               // 0x16
@@ -1783,7 +1782,6 @@ struct RfScene {
   char pad18[4];
   RfLocSys *locator_system;
 };
-void Unk_006c8d40(void);
 
 // FUNCTION: LEGOBATMAN 0x006cb090
 static void CutSceneRigidFixUp(RfScene *scene, void *gscene) {
@@ -2084,7 +2082,6 @@ void NuGCutRigidCalcMtx(CUT_LOAD_RIGID *rigid, f32 frame, NUMTX *matrix) {
     *matrix = rigid->matrix;
   }
 }
-extern "C" void NuSpecialSetVisibility(void *special, i32 visible);
 static __forceinline void
 CutSceneRigidSysReset(CUT_LOAD_RIGID_INSTANCE_SYSTEM *states,
                       CUT_LOAD_RIGID_SYSTEM *system) {
@@ -2908,8 +2905,6 @@ void Unk_InlineUser_006cc900(TfInstance *instance) {
   CutTriggerSysStart(instance);
 }
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-
 // FUNCTION: LEGOBATMAN 0x006cc9b0
 // from saga-pc nu2api/cutscene_include.cpp
 void instNuGCutSceneCalculateAverageCentre(INSTNUGCUTSCENE *instance,
@@ -3174,7 +3169,6 @@ union CutVariPtr {
   char *char_ptr;
   void *void_ptr;
 };
-i32 NuFParGetWord(NUFPAR *parser);
 int sprintf(char *, const char *, ...);
 
 // FUNCTION: LEGOBATMAN 0x006cd1b0
@@ -3300,7 +3294,7 @@ CUT_SCRIPT_NODE *NuScriptLoadCommands(NUFPAR *fp, CutVariPtr *buffer,
       } else if (NuStrICmp(fp->word_buf, "backward") == 0) {
         node->b.value = 0;
       } else {
-        ((void (*)(void))Unk_006c8d40)();
+        Unk_006c8d40();
       }
     } else if (NuStrICmp(fp->word_buf, "CHAINCUTSCENEINST") == 0) {
       node = CutScriptNodeAlloc(CUTSCRIPT_CHAIN, buffer, prev, &head);
@@ -3433,7 +3427,6 @@ CUT_SCRIPT_NODE *NuScriptLoadCommands(NUFPAR *fp, CutVariPtr *buffer,
   }
   return head;
 }
-i32 NuFParGetWord(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x006cdc90
 static CUT_SCRIPT *CutScriptRead(NUFPAR *fp, CutVariPtr *buffer, i32 unused) {
@@ -4697,17 +4690,17 @@ extern i32 g_unk00ad75cc;
 char *NuStrStr(char *haystack, const char *needle);
 // Stand-in for 0x006c8d50 (lives elsewhere, a bare ret): lets
 // instNuGCutSceneServiceLoad keep values in caller-saved registers across it.
-static void Unk_006c8d50(...) {}
+static void FUN_006c8d50(...) {}
 
 // Queues the other stream buffer for loading; inlined in the original.
 static inline i32 instNuGCutSceneSwapBuffers(INSTNUGCUTSCENE *instance,
                                              i32 force) {
   if ((instance->flags_8c & 0x80) != 0 && force == 0) {
-    Unk_006c8d50(instance->scene->filename);
+    FUN_006c8d50(instance->scene->filename);
     return 0;
   }
   if (instance->pending_stream.void_ptr != 0) {
-    Unk_006c8d50(instance->scene->filename);
+    FUN_006c8d50(instance->scene->filename);
     return 0;
   }
   if ((instance->flags_88 & 0x10000000) != 0) {
@@ -4717,7 +4710,7 @@ static inline i32 instNuGCutSceneSwapBuffers(INSTNUGCUTSCENE *instance,
     instance->flags_88 |= 0x10000000;
     instance->pending_stream.void_ptr = instance->stream_buffer_0;
   }
-  Unk_006c8d50(instance->scene->filename);
+  FUN_006c8d50(instance->scene->filename);
   return 1;
 }
 
@@ -4755,9 +4748,9 @@ void instNuGCutSceneServiceLoad(void) {
   g_Unk00ad7578->flags_8c = g_Unk00ad7578->flags_8c | 0x80;
   buffer_end.addr = buffer.addr + g_Unk00ad7578->scene->stream_buffer_size;
   FUN_006c8d40(path, buffer.void_ptr);
-  Unk_006c8d50(path);
+  FUN_006c8d50(path);
   FUN_006ce9a0(path, &buffer, &buffer_end, 1);
-  Unk_006c8d50(path);
+  FUN_006c8d50(path);
   g_Unk00ad7578->flags_88 = g_Unk00ad7578->flags_88 | 0x8000000;
   if (g_Unk00ad7578->stream_index == 0 &&
       (g_Unk00ad7578->scene->flags & 8) != 0) {

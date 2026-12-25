@@ -25,8 +25,11 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
 #include "../gameapi/specialmove_unk_api.h"
+#include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_00631020_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 #include "move_unk_api.h"
@@ -190,8 +193,6 @@ void GetTopBot(GameObject_s *object) {
 
 extern "C" void TerrainPlatGetMtx(i32 index, numtx_s **previous,
                                   numtx_s **current);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
@@ -599,7 +600,6 @@ struct RotationObject {
 
 struct Unk631040Obj;
 void FUN_005adf10(char *obj, f32 *out);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 i32 RotDiff(u16 current, u16 target);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
@@ -956,7 +956,6 @@ extern nuvec_s plr_lastpos;
 extern nuvec_s v000;
 
 void InitSurfaceInfo(GameObject_s *object);
-void SetObjOnSurface(GameObject_s *object, i32 a);
 void AISysGetCharacterPathPos(AISYS_s *sys, GameObject_s *object, void *ai,
                               i32 a, i32 b);
 
@@ -979,7 +978,7 @@ void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
   object->velocity = object->reset_velocity;
   InitSurfaceInfo(object);
   if (set_on_surface != 0)
-    SetObjOnSurface(object, 0);
+    SetObjOnSurface((Unk5f8e80View *)object, 0);
   if (path_info != NULL)
     *(AIPATHINFO *)((u8 *)object + 0x3e8) = *path_info;
   else

@@ -558,7 +558,7 @@ void FUN_00595ba0(IDirect3DDevice9 *d, char *obj, i32 a, i32 b, f32 x, f32 y,
 }
 
 // FUNCTION: LEGOBATMAN 0x00595e80
-void Unk_00595e80(void) {}
+void Unk_00595e80(...) {}
 
 // FUNCTION: LEGOBATMAN 0x00595e90
-void Unk_00595e90(void) {}
+void Unk_00595e90(...) {}

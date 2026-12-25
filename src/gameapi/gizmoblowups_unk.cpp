@@ -16,6 +16,7 @@
 #include "gizmo_unk.h"
 #include <string.h>
 
+#include "../batman/game_deb_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/powerup_unk_api.h"
 #include "../batman/unk_004395a0_api.h"
@@ -26,6 +27,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -37,6 +39,7 @@
 #include "gamepads_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "sfx_unk_api.h"
+#include "techno_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_005d4570_api.h"
@@ -542,8 +545,6 @@ extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 
-extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
                                i32 count);
 
@@ -710,9 +711,6 @@ void GizmoBlowupTypeRemove(GIZMOBLOWUPTYPE_s *type, WORLDINFO_s *world) {
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
-
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 
 // FUNCTION: LEGOBATMAN 0x005d94f0
 f32 GizmoBlowup_SetAutoSetReflectY(GIZMOBLOWUP_s *blowup, nuvec_s *position) {
@@ -1653,7 +1651,6 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
   }
 }
 
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 void GizBlowup_DeleteTerrain();
 void GizBlowup_InitTerrain();
 
@@ -2444,10 +2441,8 @@ extern "C" void EdFileRead(void *buf, i32 len);
 i32 PARTLookupTypePageOnly(char *name, i32 page);
 i32 PARTLookupType(char *name);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
-i32 LookupDebrisEffect(char *name);
 void GameAntiNodeData_Read(void *data);
 i32 GizmoFileReadName(char *name);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005dbd80
 i32 gizmoblowup_Load(void *world_ptr, void *unused) {
@@ -3633,9 +3628,6 @@ ADDGIZMOTYPE *NewBlowup_RegisterGizmo(i32 type_id) {
   blowup_gizmotype_id = type_id;
   return &addtype;
 }
-
-i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
-                        GameObject_s **operator_object);
 
 // FUNCTION: LEGOBATMAN 0x005dfa60
 i32 ObjHitObj_Flags(GameObject_s *object) {

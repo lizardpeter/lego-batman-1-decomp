@@ -59,7 +59,6 @@ void Cheats_TurnOff(i32 cheat);
 
 #include "../nu2api/nufile/nufpar.h"
 #include <string.h>
-i32 NuFParGetWord(NUFPAR *parser);
 struct LEVELDATA_s;
 // FUNCTION: LEGOBATMAN 0x0062d7e0
 MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,

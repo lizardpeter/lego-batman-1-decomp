@@ -92,8 +92,6 @@ struct CreditsEntry {
   u16 flags;
 };
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 // FUNCTION: LEGOBATMAN 0x00651330
 static void FUN_00651330(NUFPAR *parser, u8 *out, i32 value) {
   if (NuFParGetWord(parser) != 0) {

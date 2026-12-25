@@ -27,8 +27,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "../nu2api/nu3d/nuhspecial.h"
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 struct TRAFFICANIM_s {
   nuhspecial_s special; // 0x00
   void *animation;      // 0x0c
@@ -296,7 +294,6 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
   parse_worldinfo = NULL;
 }
 
-TrafficLink *NuListGetHead(NULISTHDR *list);
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x006593a0
@@ -305,7 +302,8 @@ static TrafficLink *TrafficAnimSys_Spawn(TRAFFICANIMSYS_s *system,
                                          i32 vehicle_index, f32 frame) {
   TrafficLink *instance = NULL;
   if (system != NULL && animation != NULL && animation->vehicle_count != 0) {
-    instance = NuListGetHead(&system->free_instances);
+    instance =
+        (TrafficLink *)NuListGetHead((nulisthdr_s *)&system->free_instances);
     if (instance != NULL) {
       NuListRemove((nulisthdr_s *)&system->free_instances,
                    (nulistlnk_s *)instance);
@@ -384,7 +382,8 @@ void FUN_006595f0(TRAFFICANIMSYS_s *system) {
     return;
   }
 
-  instance = NuListGetHead(&system->active_instances);
+  instance =
+      (TrafficLink *)NuListGetHead((nulisthdr_s *)&system->active_instances);
   while (instance != NULL) {
     TrafficLink *next = (TrafficLink *)NuListGetNext(
         (nulisthdr_s *)&system->active_instances, (nulistlnk_s *)instance);
@@ -464,7 +463,7 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
     }
 
     NULISTHDR *active = (NULISTHDR *)((char *)sys + 0x77d8);
-    instance = (TrafficDrawLink *)NuListGetHead(active);
+    instance = (TrafficDrawLink *)NuListGetHead((nulisthdr_s *)active);
     while (instance != NULL) {
       i32 frame_index = (i32)((instance->frame - g_unk00851088) /
                               instance->anim->room_frame_interval);
@@ -499,7 +498,8 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
     }
   } else {
     NULISTHDR *active = (NULISTHDR *)((char *)sys + 0x77d8);
-    TrafficDrawLink *instance = (TrafficDrawLink *)NuListGetHead(active);
+    TrafficDrawLink *instance =
+        (TrafficDrawLink *)NuListGetHead((nulisthdr_s *)active);
     while (instance != NULL) {
       TrafficDrawAnim *animation = instance->anim;
       if (animation->disabled == 0) {

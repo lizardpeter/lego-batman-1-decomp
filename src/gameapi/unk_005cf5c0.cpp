@@ -12,6 +12,7 @@
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_004395a0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -24,6 +25,7 @@
 #include "unk_00605640_api.h"
 #include "unk_00639330_api.h"
 #include "unk_00659930_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005cf5c0
 static f32 NuSinApprox(i32 angle);
@@ -733,9 +735,6 @@ extern i32 g_unk00960474;
 extern f32 g_unk00960bdc;
 // GLOBAL: LEGOBATMAN 0x009619bc
 extern i16 g_unk009619bc;
-extern "C" void NuVecRotateY(V3_5d0400 *v, V3_5d0400 *v0, i32 a);
-extern "C" void NuVecAdd(V3_5d0400 *out, V3_5d0400 *a, V3_5d0400 *b);
-extern "C" void NuVecSub(V3_5d0400 *out, V3_5d0400 *a, V3_5d0400 *b);
 u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x005d0400
@@ -795,15 +794,15 @@ void FUN_005d0400(char *obj) {
           v0.x = 0.015f;
           v0.y = 0.0f;
           v0.z = 0.0f;
-          NuVecRotateY(&v0, &v0, *(u16 *)(obj + 0x246));
+          NuVecRotateY((nuvec_s *)&v0, (nuvec_s *)&v0, *(u16 *)(obj + 0x246));
           pts[0] = pts[1] = *(V3_5d0400 *)(*(char **)(obj + 0x134c) + 0x30);
-          NuVecAdd(&pts[0], &pts[0], &v0);
-          NuVecSub(&pts[1], &pts[1], &v0);
+          NuVecAdd((nuvec_s *)&pts[0], (nuvec_s *)&pts[0], (nuvec_s *)&v0);
+          NuVecSub((nuvec_s *)&pts[1], (nuvec_s *)&pts[1], (nuvec_s *)&v0);
           FUN_005d7a10((nuvec_s *)pts, 0.25f, 0xffff8080,
                        (Unk5d7ee0Node **)(obj + 0x1344), 0, obj);
           pts[0] = pts[1] = *(V3_5d0400 *)(*(char **)(obj + 0x134c) + 0x70);
-          NuVecAdd(&pts[0], &pts[0], &v0);
-          NuVecSub(&pts[1], &pts[1], &v0);
+          NuVecAdd((nuvec_s *)&pts[0], (nuvec_s *)&pts[0], (nuvec_s *)&v0);
+          NuVecSub((nuvec_s *)&pts[1], (nuvec_s *)&pts[1], (nuvec_s *)&v0);
           FUN_005d7a10((nuvec_s *)pts, 0.25f, 0xffff8080,
                        (Unk5d7ee0Node **)(obj + 0x1348), 0, obj);
         }
@@ -1058,8 +1057,6 @@ struct AISYS;
 typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 void AISysGetCharacterPathPos(AISYS *system, APIOBJECT *object,
@@ -1084,7 +1081,6 @@ struct Unk659fb0Obj;
 struct APIDEBRISSYS_s;
 struct GAMEPAD_s;
 extern "C" int abs(int);
-i32 qrand(void);
 i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
@@ -2036,8 +2032,8 @@ void FUN_005d2c50(char *obj) {
           NuSinApprox((i32)(fraction * 32768.0)) *
           *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xd4) * 2.0f *
           *(f32 *)(obj + 0x1434);
-      NuVecSub((V3_5d0400 *)(obj + 0x68), (V3_5d0400 *)(obj + 0x5c),
-               (V3_5d0400 *)(obj + 0x8c));
+      NuVecSub((nuvec_s *)(obj + 0x68), (nuvec_s *)(obj + 0x5c),
+               (nuvec_s *)(obj + 0x8c));
       NuVecScale((nuvec_s *)(obj + 0x68), (nuvec_s *)(obj + 0x68),
                  1.0f / FRAMETIME);
     }

@@ -13,6 +13,7 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "screen_unk_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00670ce0
@@ -77,8 +78,6 @@ struct FDMTL_s {
 
 i32 NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
-void NuRndrGradRectUV2di(i32 x, i32 y, i32 width, i32 height, f32 u0, f32 v0,
-                         f32 u1, f32 v1, i32 *colours, FDMTL_s *material);
 void NuRndrEndScene();
 
 // GLOBAL: LEGOBATMAN 0x00968550
@@ -151,7 +150,8 @@ void DrawStillScreenWithAlpha(i32 clear, f32 alpha) {
   i32 colour = ((i32)(alpha * 128.0f) << 24) | 0x808080;
   i32 colours[4] = {colour, colour, colour, colour};
   NuRndrGradRectUV2di(g_unk00968550[0], g_unk00968550[1], g_unk00968550[2],
-                      g_unk00968550[3], 0.0f, 0.0f, 1.0f, 1.0f, colours, mtl);
+                      g_unk00968550[3], 0.0f, 0.0f, 1.0f, 1.0f, (u32 *)colours,
+                      mtl);
   NuRndrEndScene();
 }
 

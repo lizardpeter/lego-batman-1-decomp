@@ -24,6 +24,7 @@
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "players_unk_api.h"
@@ -145,7 +146,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005b9fd0
 i32 Levers_Load(void *world_ptr, void *unused) {
@@ -580,10 +580,6 @@ i32 Levers_UpdateHint(void *hint) {
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
-
 static inline void Lever_AbsTargetPosInline(LEVER *lever, nuvec_s *out) {
   nuvec_s t = lever->v40;
   t.y += 0.005f;
@@ -663,7 +659,6 @@ void Levers_Reset(void *world_ptr, void *unused, void *progress_ptr) {
   }
 }
 
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x005bb1a0
@@ -859,7 +854,6 @@ extern u32 g_unk0095f730; // special button
 // GLOBAL: LEGOBATMAN 0x00960e08
 extern i32 g_unk00960e08;
 
-NULISTLNK *NuListGetHead(NULISTHDR *list);
 void Hint_SetComplete(i32 hint);
 
 // FUNCTION: LEGOBATMAN 0x005bb620

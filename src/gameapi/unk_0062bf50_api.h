@@ -4,6 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct GameObject_s;
+struct MISSIONDATA_s;
 struct MISSIONSYS_s;
 struct Unk0062bf50;
 struct Unk0062bf60Obj;
@@ -30,3 +31,4 @@ i32 Mission_CurrentState(MISSIONSYS_s *ms);
 i32 Missions_PartyAvailable(MISSIONSYS_s *ms);
 GameObject_s *Mission_FindTarget(MISSIONSYS_s *ms, u64 *mask);
 i32 Glow_CanSetTarget(Unk0062bf50 *p, i32);
+MISSIONDATA_s *Mission_Active(MISSIONSYS_s *ms);

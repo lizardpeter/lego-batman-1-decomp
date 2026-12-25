@@ -254,8 +254,6 @@ extern u32 ClimbTypes[][7];
 extern "C" void NewTerrPlatformsOff(void);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
-f32 GameShadow(struct GameObject_s *object, struct nuvec_s *position,
-               f32 probe_height, i32 terrain_mask);
 // GLOBAL: LEGOBATMAN 0x00960894
 // GLOBAL: LEGOBATMAN 0x00960a28
 // GLOBAL: LEGOBATMAN 0x00960a2c
@@ -339,7 +337,6 @@ struct nuhspecial_s;
 struct numtx_s;
 
 struct GAMECAMERA_s;
-i32 qrand(void);
 struct GIZMOBLOWUP_s;
 struct GameObject_s;
 

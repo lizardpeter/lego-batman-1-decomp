@@ -10,7 +10,6 @@
 #include "../nu2api/nufile/nufpar_unk_api.h"
 
 i32 NuFParGetLineW(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParGetWordW(NUFPAR *parser);
 int NuStrLenW(const unsigned short *s);
 unsigned char *NuUTF8CharFromUnicode(unsigned char *dst, unsigned short c);

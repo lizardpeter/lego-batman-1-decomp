@@ -11,6 +11,7 @@
 
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "utilities_unk_api.h"
 
@@ -71,12 +72,10 @@ struct SpecialObj0065e720 {
   i16 pad16;
 };
 
-extern "C" int NuSpecialExistsFn(void *sp);
-
 // FUNCTION: LEGOBATMAN 0x0065e720
 static void edSpline_UpdateFromOffset(SpecialObj0065e720 *o) {
   if (o) {
-    if (NuSpecialExistsFn(o->special)) {
+    if (NuSpecialExistsFn((nuhspecial_s *)o->special)) {
       void *m = NuSpecialGetDrawMtx((nuhspecial_s *)o->special);
       for (int i = 0; i < o->src->count; i++) {
         NuVecMtxTransform((nuvec_s *)(o->src->verts + i * 12),
@@ -282,7 +281,7 @@ void FUN_0065ed40(char *obj) {
   char *e = *(char **)(obj + 0x481c);
   if (e != 0) {
     for (int i = 0; i < *(int *)(obj + 0x4820); i++) {
-      if (NuSpecialExistsFn(e + 8)) {
+      if (NuSpecialExistsFn((nuhspecial_s *)(e + 8))) {
         char *anim = (char *)NuSpecialGetInstAnim((nuhspecial_s *)(e + 8));
         if ((*(u8 *)(e + 0x16) & 1) ||
             (anim != 0 && (*(u8 *)(anim + 0x50) & 1))) {

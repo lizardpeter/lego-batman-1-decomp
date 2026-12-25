@@ -21,8 +21,10 @@
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/edtools/edfile_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "players_unk_api.h"
 
 typedef struct TUBE_s {
@@ -60,7 +62,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005e4f80
 i32 Tubes_Load(void *world_ptr, void *unused) {
@@ -605,7 +606,6 @@ struct CableTargetView;
 extern CableTargetView *g_unk00ab364c;
 extern i32 HIGHGAMEOBJECT;
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 static __forceinline f32 TubesFabs(f32 f) {
   u32 bits = *(u32 *)&f & 0x7fffffff;
@@ -1563,7 +1563,6 @@ struct Unk5e7980Fpar {
   char pad0[0x910];
   char *word;
 };
-extern "C" int NuFParGetWord(Unk5e7980Fpar *parser);
 
 // FUNCTION: LEGOBATMAN 0x005e7980
 void Unk_LoadActionIndex(char *filename, char **arena) {
@@ -1574,12 +1573,13 @@ void Unk_LoadActionIndex(char *filename, char **arena) {
     Unk5e7980Fpar *parser = (Unk5e7980Fpar *)NuFParCreate(filename);
     if (parser) {
       while (NuFParGetLine((nufpar_s *)parser)) {
-        if (NuFParGetWord(parser) && NuStrICmp(parser->word, "index") == 0 &&
-            NuFParGetWord(parser)) {
+        if (NuFParGetWord((nufpar_s *)parser) &&
+            NuStrICmp(parser->word, "index") == 0 &&
+            NuFParGetWord((nufpar_s *)parser)) {
           int index = NuAToI(parser->word);
           if (index > 0) {
             g_unk00ac7580[g_unk00ac7584].b = (u16)index;
-            if (NuFParGetWord(parser)) {
+            if (NuFParGetWord((nufpar_s *)parser)) {
               int action = ActionFromName(parser->word);
               g_unk00ac7580[g_unk00ac7584].a = action;
               if ((short)action != -1) {

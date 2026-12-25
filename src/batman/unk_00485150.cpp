@@ -16,8 +16,11 @@
 #include "../gameapi/unk_00603a30_api.h"
 #include "../gameapi/unk_0066ddd0_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "aiconditions_unk_api.h"
+#include "cable_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "players_unk_api.h"
 
@@ -279,9 +282,6 @@ struct DynGroup;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 
-CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,
-                     u8 flags);
-
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00ab3988
@@ -290,7 +290,6 @@ struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00936f60
 extern CHEAT_s g_unk00936f60;
 struct APIDEBRISSYS_s;
-extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 
 static __forceinline i32 Unk_DragBombModel() {
   if (apicharsys->playermodelids[id_DRAGBOMBGROUND] != -1)

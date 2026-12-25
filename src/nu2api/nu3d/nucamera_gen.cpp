@@ -15,6 +15,7 @@
 #include "../nucore/numem_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "unk_006f3b70_api.h"
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
@@ -1028,7 +1029,6 @@ void NuVisiBoxTree(NuBoxTreeVisibility *visibility, NUGSCN *scene) {
 }
 
 extern void *g_timeBarTable[16];
-void Unk_006fceb0(void);
 
 // FUNCTION: LEGOBATMAN 0x00717370
 i32 TimeBarAddSet(void *timebar) {

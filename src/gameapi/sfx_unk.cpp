@@ -16,6 +16,8 @@
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
@@ -121,7 +123,6 @@ struct SpEff {
   f32 trail_time;
 };
 float NuRandFloatSeeded(unsigned int *seed);
-void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 extern i32 g_unk_0095dedc;
 
@@ -224,7 +225,6 @@ extern DEBRIS_CHUNK_CONTROL *debris_chunk_control_stack[2];
 extern i32 debrischunks;
 // GLOBAL: LEGOBATMAN 0x0095dec8
 extern i32 debrischunksglass;
-void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
 void AddChunkControlToStack(DEBRIS_CHUNK_CONTROL *control,
                             DEBRIS_CHUNK_CONTROL **stack);
 
@@ -501,7 +501,6 @@ struct CopyMtl {
 void NuMtlUpdate(CopyMtl *mtl);
 CopyMtl *CreateCopyMat(CopyMtl *source, i32 enable_uv_mode, i32 alpha_mode,
                        i32 depth_mode, i32 filter_mode);
-i32 NuTexRead(char *path, variptr_u *buf, variptr_u buf_end);
 
 // The copy of CreateCopyMat (0x55cd50) that is inlined into DebrisSetup2.
 static __forceinline CopyMtl *
@@ -1077,7 +1076,7 @@ extern "C" void DebReAlloc(DEBRISKEY *key, i32 particle_count) {
 }
 
 void FUN_0055bb80(i32 index);
-void FUN_0055d780(i32 *handle);
+void DebFreeChunksInstantly(i32 *handle);
 void RemoveDebrisEffectFromStack(DEBRISKEY *key);
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -1231,7 +1230,7 @@ void DebFreeInstantly(i32 *handle) {
     return;
   }
   effect = debtab[debkeydata[*handle].effect_index];
-  FUN_0055d780(handle);
+  DebFreeChunksInstantly(handle);
   linked = 0;
   for (i = 0; i < 8; ++i) {
     if (effect->particle_keys[i] == *handle) {
@@ -2240,9 +2239,6 @@ struct Unk675ab0Obj {
 };
 
 i32 RotDiff(u16 current, u16 target);
-void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x006756d0
@@ -2496,8 +2492,6 @@ void LoadSpecialSfxFile(WORLDINFO *world) {
   }
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 typedef struct CHARPIVOT_s {
   i16 action;       // 0x00
   i16 locator;      // 0x02
@@ -2676,8 +2670,6 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
 #include "../nu2api/nu3d/nuhspecial.h"
 
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
-nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
 
 // Slot order from the PC vtable at 0x0085d75c (src/batman/worldmap_unk.cpp).

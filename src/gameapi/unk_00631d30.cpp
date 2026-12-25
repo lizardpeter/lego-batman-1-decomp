@@ -5,6 +5,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00631d30
 static f32 NuFabs(f32 f);
@@ -36,8 +37,6 @@ typedef struct shove_system_s { // size 0x184
   SHOVE_OBJECT objects[16];     // 0x000
   i32 count;                    // 0x180
 } SHOVE_SYSTEM;
-
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 static SHOVE_SYSTEM ShoveSystem = {0};
 

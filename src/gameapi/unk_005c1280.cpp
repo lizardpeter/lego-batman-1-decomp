@@ -9,10 +9,14 @@
 #include "gameapi_types.h"
 #include <stddef.h>
 
+#include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "doors_unk_api.h"
 #include "unk_00648950_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005c1280
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -103,11 +107,8 @@ extern nuvec_s g_unk00acb6f0;
 // GLOBAL: LEGOBATMAN 0x00acb700
 extern nuvec_s g_unk00acb700;
 
-i32 qrand(void);
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 i32 StartDoorPositions(void);
-void ComplexSockPosition(SOCKSYS *sock_sys, nuvec_s *position, i32 prior_sock,
-                         i32 prior_segment, SOCKPOSITION *result);
 
 // from saga-pc legoapi/players.cpp
 // FUNCTION: LEGOBATMAN 0x005c12a0
@@ -213,8 +214,8 @@ void Players_InitPositions(WORLDINFO_s *world) {
   }
   for (index = 0; index < 8; ++index) {
     PLAYER_POSITION_SOCK position;
-    ComplexSockPosition(world->sock_sys, PlayerStart[index].pos, -1, -1,
-                        (SOCKPOSITION *)position.sock);
+    ComplexSockPosition((SOCKSYS_s *)world->sock_sys, PlayerStart[index].pos,
+                        -1, -1, (SOCKPOSITION_s *)position.sock);
     *(PLAYER_SOCK_START *)PlayerStart[index].pad_0x4 = position.start;
   }
   if (world->area != NULL && (world->area->flags & 0x40) != 0) {

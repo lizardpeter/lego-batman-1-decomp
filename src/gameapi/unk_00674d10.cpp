@@ -203,8 +203,6 @@ struct SpecialSfxScene {
   void **instance_animation_data; // 0x54
 };
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 i32 GetAnimDirection(NUINSTANIM *animation);
 
 #define SPECIALSFX_WORLD ((SpecialSfxWorld *)g_unk00960894)

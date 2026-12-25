@@ -194,8 +194,6 @@ typedef struct CHARCONFIG_s {
   u32 flags10; // 0x10, 8/0x10: turn rate 1/2 set
 } CHARCONFIG_s;
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 // GLOBAL: LEGOBATMAN 0x00acb864
 extern CHARCONFIG_s charconfig;
 
@@ -219,7 +217,6 @@ static void ParseFlagOnOff(FlagTarget *t, u32 mask, NUFPAR *parser) {
 #include <stdlib.h>
 
 struct APIDEBRISSYS_s;
-i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern i32 g_unk00ab057c;
 // GLOBAL: LEGOBATMAN 0x00aca1e8
@@ -1076,7 +1073,7 @@ void CC_backpack_locators(NUFPAR *parser) {
 
 i16 DefinedLocators_FindIX(char *name);
 
-f32 Unk00620800(i32 angle);
+#include "../nu2api/numath/nutrig_unk.h"
 typedef struct nufpcomjmp_s NUFPCOMJMP;
 void NuFParPopCom(NUFPAR *parser);
 
@@ -1174,7 +1171,7 @@ void CC_headlight_colour(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x00623b60
 void CC_headlight_angle(NUFPAR *parser) {
-  f32 angle = Unk00620800(0x4000 -
+  f32 angle = NuSinApprox(0x4000 -
                           (i32)((NuFParGetFloat(parser) * 65536.0f) / -360.0f));
   charconfig.runtime->headlights[g_unk00963fec].angle = angle;
 }

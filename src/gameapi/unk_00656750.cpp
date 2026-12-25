@@ -9,6 +9,7 @@
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
@@ -34,8 +35,6 @@ struct World00656990 {
   void *scn140;
 };
 
-extern "C" void NuSpecialSetVisibility(Special00656990 *special, int visible);
-
 struct SpecialList00656990 {
   char pad0[2];
   char count;
@@ -44,8 +43,6 @@ struct SpecialList00656990 {
 
   void AddHidden(World00656990 *world, char *name);
 };
-
-extern "C" int NuSpecialExistsFn(void *sp);
 
 struct List00656910 {
   char pad1;
@@ -160,7 +157,7 @@ void List00656910::Reset() {
   }
   for (i = 0; i < count3; i++) {
     b[i].b0 = 0;
-    if (NuSpecialExistsFn(&b[i].sp)) {
+    if (NuSpecialExistsFn((nuhspecial_s *)&b[i].sp)) {
       NuSpecialSetVisibility(&b[i].sp, 0);
     }
   }
@@ -181,7 +178,6 @@ struct WORLDINFO {
   char pad0[0x53b4];
   SpecialList00656990 *hidden;
 };
-extern "C" i32 NuFParGetWord(NUFPAR *parser);
 
 struct ParserView {
   char pad0[0x910];
@@ -292,7 +288,7 @@ struct Obj00656ab0 {
 
 // FUNCTION: LEGOBATMAN 0x00656ab0
 void Obj00656ab0::Start(Obj00656ab0Arg *arg) {
-  if (NuSpecialExistsFn(&arg->sp)) {
+  if (NuSpecialExistsFn((nuhspecial_s *)&arg->sp)) {
     special = &arg->sp;
   }
   NuSpecialSetVisibility(special, 1);
@@ -433,7 +429,7 @@ void Obj00656ce0::Trigger() {
       } while (i < n);
       for (i32 j = 0; j < count; j++) {
         if (e[j].on == 0 && *(f32 *)(w->p4 + 0x90) >= (f32)e[j].value) {
-          if (NuSpecialExistsFn(&e[j].sp))
+          if (NuSpecialExistsFn((nuhspecial_s *)&e[j].sp))
             cur = &e[j].sp;
           NuSpecialSetVisibility(cur, 1);
           e[j].on = 1;
@@ -536,7 +532,7 @@ void Unk_00657110(void) {
 
 // FUNCTION: LEGOBATMAN 0x00657120
 void ParseHiddenSpecial(ParserView *parser) {
-  if (NuFParGetWord((NUFPAR *)parser)) {
+  if (NuFParGetWord((nufpar_s *)parser)) {
     ((WORLDINFO *)WorldInfo_CurrentlyLoading())
         ->hidden->AddHidden((World00656990 *)WorldInfo_CurrentlyLoading(),
                             parser->name);

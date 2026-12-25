@@ -76,7 +76,9 @@ extern nuvec_s *g_cameraEmitterPos;
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0055fe40
-i32 LookupDebrisEffect(char *name) { return LookupDebrisEffectPage(name, 0); }
+extern "C" i32 LookupDebrisEffect(char *name) {
+  return LookupDebrisEffectPage(name, 0);
+}
 
 // GLOBAL: LEGOBATMAN 0x00a28c9c
 extern i32 g_unk_00a28c9c;

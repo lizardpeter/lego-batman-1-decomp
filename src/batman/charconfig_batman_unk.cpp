@@ -16,8 +16,6 @@
 // FUNCTION: LEGOBATMAN 0x0041cff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 struct CHARCONFIG_RUNTIME_s {
   u8 pad0[0x22b];
   i8 variant; // 0x22b

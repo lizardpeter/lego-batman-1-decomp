@@ -29,9 +29,11 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_006334f0_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
@@ -2420,7 +2422,6 @@ struct SplashWorldView {
 };
 extern SplashWorldView *WORLD;
 extern i32 g_unk009665f0;
-i32 AddGameDebrisXYZ(void *system, i32 type, f32 x, f32 y, f32 z);
 void NewBuzzFrames(void *pad, i32 frames, i32);
 
 struct Fun4396c0Inner {
@@ -2454,7 +2455,6 @@ extern f32 g_f50;
 i32 DebrisPreCheckCollisions(void *position, f32 radius);
 i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
-i32 Player_HasInvincibility(void *object);
 
 struct Unk_004396b0_s {
   u8 unk_00[0x4];
@@ -2473,7 +2473,8 @@ void FUN_004396c0(void) {
     Fun4396c0Obj *p = *pp;
     if (p && (p->f1fc & 0x1000) && p->f257 == 0 && p->f154c <= z &&
         !(p->f1534 > z) && !(p->f1410 & 0x4000000) &&
-        CannotKill((Obj005dfb50 *)p) == 0 && Player_HasInvincibility(p) == 0 &&
+        CannotKill((Obj005dfb50 *)p) == 0 &&
+        Player_HasInvincibility((GameObject_s *)p) == 0 &&
         !(p->a->c->f13c & 0x4008000)) {
       if (DebrisCollisionCheck3(&p->pos, p->f0ac, p->f1538) != -1) {
         ObjHitObj(0, (GameObject_s *)p, 1, 0, 0, 1);
@@ -2581,7 +2582,8 @@ void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
   i32 c = diff >= 0.0f && diff < obj->f1e0 * 0.6666666865348816;
   i32 type = g_unk009665f0;
   i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
-  AddGameDebrisXYZ(WORLD->debris, type, pos->x, obj->f220, pos->z);
+  AddGameDebrisXYZ((APIDEBRISSYS_s *)WORLD->debris, type, pos->x, obj->f220,
+                   pos->z);
   GameAudio_PlaySfx(s2, &obj->pos80, 0, 0);
   NewRumble((nupad_s *)obj->p112c->pad, 0.3f, 0);
   NewBuzzFrames(obj->p112c->pad, 1, 0);
@@ -2635,7 +2637,6 @@ struct MtlView439e00 {
 };
 
 void NuMtlUpdate(MtlView439e00 *mtl);
-i32 NuTexRead(char *path, i32 *cursor, void *tex);
 
 // FUNCTION: LEGOBATMAN 0x00439e00
 void MaterialCreateFromName(char *name, MtlView439e00 **out, i32 *cursor,
@@ -2652,7 +2653,7 @@ void MaterialCreateFromName(char *name, MtlView439e00 **out, i32 *cursor,
     (*out)->f40 = ((*out)->f40 & 0xfffeffff) | 0x20000;
     NuStrCat(path, name);
     *cursor = (*cursor + 0xf) & 0xfffffff0;
-    (*out)->s74 = (u16)NuTexRead(path, cursor, *tex);
+    (*out)->s74 = (u16)NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)tex);
     if ((*out)->s74 == 0) {
       NuMtlDestroy((MtlFlags *)*out);
       *out = NULL;
@@ -2723,7 +2724,7 @@ void FUN_00439fd0(void *view) {
 }
 
 // 0x28 bytes, the array at world+0x4808
-union RippleColor0043a110 {
+union RGBA {
   u32 value;
   struct {
     u8 r;
@@ -2733,8 +2734,8 @@ union RippleColor0043a110 {
   };
 };
 struct RippleType0043a110 {
-  RippleColor0043a110 start_color;
-  RippleColor0043a110 end_color;
+  RGBA start_color;
+  RGBA end_color;
   f32 lifetime;
   f32 initial_size;
   f32 end_size;
@@ -2797,9 +2798,8 @@ extern "C" f32 NuFsqrt(f32 f);
 void PlaySfx(char *name, struct nuvec_s *position);
 void VecRotateAxis(nuvec_s *vector, u16 angle, nuvec_s *axis);
 void AddRipple(struct ripple_set_s *set, NUMTX *matrix, f32 size, f32 growth,
-               f32 lifetime, f32 delay, RippleColor0043a110 start_color,
-               RippleColor0043a110 end_color, i32 flags, void *material,
-               NUVEC *velocity);
+               f32 lifetime, f32 delay, RGBA start_color, RGBA end_color,
+               i32 flags, void *material, NUVEC *velocity);
 
 // FUNCTION: LEGOBATMAN 0x0043a110
 void AddSurfaceRipples(GameObject_s *obj) {

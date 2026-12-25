@@ -33,7 +33,7 @@ extern "C" void nugraphFreeTempCurveData(void) {
 
 static i32 curve_points;
 
-void *NuAlloc(i32 size, const char *file, i32 line);
+extern "C" void *NuMemAllocFn(i32 size, const char *file, i32 line);
 
 extern "C" void nugraph_bspline(i32 segment_count, i32 degree,
                                 NUVEC *control_points, NUVEC *output,
@@ -49,14 +49,14 @@ i32 nugraphCalcCurve(nugraph_s *graph, i32 point_count) {
   nugraphFreeTempCurveData();
   if (curve == NULL) {
     curve =
-        static_cast<NUVEC *>(NuAlloc(100 * sizeof(NUVEC),
+        static_cast<NUVEC *>(NuMemAllocFn(100 * sizeof(NUVEC),
                                      "c:\\tt\\legobatman1_clean\\batman_"
                                      "resub2\\nu2api\\numath\\nugraph_gen.cpp",
                                      518));
   }
   if (control == NULL) {
     control =
-        static_cast<NUVEC *>(NuAlloc(8 * sizeof(NUVEC),
+        static_cast<NUVEC *>(NuMemAllocFn(8 * sizeof(NUVEC),
                                      "c:\\tt\\legobatman1_clean\\batman_"
                                      "resub2\\nu2api\\numath\\nugraph_gen.cpp",
                                      523));

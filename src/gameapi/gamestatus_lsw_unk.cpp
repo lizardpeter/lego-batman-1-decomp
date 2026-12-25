@@ -30,9 +30,11 @@
 #include "characters_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
+#include "playeritems_unk_api.h"
 #include "saveload_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_005a2950_api.h"
 #include "unk_0062bf50_api.h"
 #include "unk_0062d7c0_api.h"
 #include "unk_0063feb0_api.h"
@@ -384,7 +386,6 @@ struct StatusPacket64 {
   StatusStage64 *stage;
   StatusStage64 *next;
 };
-void ResetRumble(RUMBLE_PACKET_RESOURCE *packet);
 // GLOBAL: LEGOBATMAN 0x00ad1884
 extern i32 g_unk00ad1884;
 
@@ -684,10 +685,8 @@ struct StatusCollect64d2c0 {
 };
 struct MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 struct AreaList00648de0;
 struct Unk00648d80Obj;
-int Episode_CountOpenAreas(AreaList00648de0 *list, int *num_done);
 void FUN_00647f80(i32 idx);
 void FUN_005fcbd0(i32 v);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
@@ -1605,10 +1604,8 @@ extern i32 g_unk00966618;
 extern f32 FRAMETIME;
 struct StatusWorld64;
 extern StatusWorld64 *g_unk00960894;
-i32 qrand(void);
 void FUN_0063e140(f32 intensity);
 void FUN_0064eea0(void *message);
-void Unk_00636060(void);
 
 // FUNCTION: LEGOBATMAN 0x0064eea0
 void FUN_0064eea0(void *message) {
@@ -1679,7 +1676,7 @@ void FUN_0064ef10(i32 count, i32 id) {
         message.end_fn = 0;
       }
       message.update_fn = (void (*)())EndScoreMessage;
-      message.draw_fn = Unk_00636060;
+      message.draw_fn = (void (*)())GameMsg_DrawAdjustNewPos_CoinToTotal;
       AddGameMsg((ADDGAMEMSG_s *)&message);
       if (delay == 0.0f) {
         NewStatusRumbleBuzz(-1, 0.0f, 0.0f, 1);

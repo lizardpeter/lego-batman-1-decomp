@@ -1266,8 +1266,6 @@ extern const f64 g_unk00851018;
 
 i32 NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
-void FUN_0071b990(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
-                  u32 *colours, void *material);
 
 #define DRAW_MESSAGE_EDGE(x, y, w, h, u0, v0, u1, v1, c0, c1, c2, c3)          \
   do {                                                                         \
@@ -1276,7 +1274,7 @@ void FUN_0071b990(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
     colours[1] = c1;                                                           \
     colours[2] = c2;                                                           \
     colours[3] = c3;                                                           \
-    FUN_0071b990(x, y, w, h, u0, v0, u1, v1, colours, MessageMtl);             \
+    NuRndrGradRectUV2di(x, y, w, h, u0, v0, u1, v1, colours, MessageMtl);      \
   } while (0)
 
 // FUNCTION: LEGOBATMAN 0x006c35a0
@@ -2765,19 +2763,19 @@ void *FUN_006c6110(void *a1, void *a2, void *a3, void *a4, void *a5,
 }
 
 // FUNCTION: LEGOBATMAN 0x006c6170
-void *FUN_006c6170(void *a1, void *a2, void *a3, void *a4, void *a5) {
+extern "C" VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
+                                 variptr_u *buf_end, i32 option) {
   g_unk0099f02c = 1.0f;
   void *r = g_unk00ad744c;
   if (r == NULL) {
-    r = NuQFntLoadPtr((char *)a1, (char *)a2, 4, (i32)a5, (variptr_u *)a3,
-                      (variptr_u *)a4);
+    r = NuQFntLoadPtr(path, name, 4, option, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
       FUN_006c3f10((Fnt006c3f10 *)g_unk00ad7434, (Fnt006c3f10 *)r);
       r = g_unk00ad744c;
     }
   }
-  return r;
+  return (VUFNT *)r;
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e3b4
@@ -3804,13 +3802,13 @@ void MenuDrawQuit(MENU *menu) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006c8d20
-void Unk_006c8d20(void) {}
+void Unk_006c8d20(...) {}
 
 // FUNCTION: LEGOBATMAN 0x006c8d30
 void Unk_006c8d30(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006c8d40
-void Unk_006c8d40(void) {}
+void Unk_006c8d40(...) {}
 
 // FUNCTION: LEGOBATMAN 0x006c8d50
-void Unk_006c8d50(void) {}
+void Unk_006c8d50(...) {}

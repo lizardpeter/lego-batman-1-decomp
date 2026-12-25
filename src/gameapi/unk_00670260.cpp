@@ -170,7 +170,6 @@ struct World006704c0 {
   char pad5264[4];
   i32 item_count;
 };
-GIZMO *GizmoFindByName(void *gizmo_sys, i32 type_id, void *name);
 
 // FUNCTION: LEGOBATMAN 0x006704c0
 i32 GizMiniCut_UsingSpecial(GIZMO **out, World006704c0 *world, i32 max,
@@ -183,7 +182,8 @@ i32 GizMiniCut_UsingSpecial(GIZMO **out, World006704c0 *world, i32 max,
     Item006704c0 *item = &world->items[i];
     for (j = 0; j < item->count; j++) {
       if (NuStrICmp(item->names + j * 0x44, name) == 0) {
-        out[found] = GizmoFindByName(world->gizmo_sys, -1, item);
+        out[found] =
+            GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys, -1, (char *)item);
         found++;
         if (found >= max)
           return -1;
@@ -295,8 +295,6 @@ i32 GizMiniCut_GetGuid(GIZMO *gizmo) {
 struct Special006708d0 {
   int a, b, c;
 };
-int NuSpecialExistsFn(Special006708d0 *sp);
-nuvec_s *NuSpecialGetDrawPos(Special006708d0 *sp);
 
 // FUNCTION: LEGOBATMAN 0x006708d0
 void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
@@ -309,12 +307,12 @@ void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
     char *object = (char *)GetNamedGameObject(world->aiSys2bf8, part->name);
     if (object == NULL) {
       NuSpecialFind(world->scn140, (nuhspecial_s *)&special, part->name, 0);
-      if (NuSpecialExistsFn(&special) == 0) {
+      if (NuSpecialExistsFn((nuhspecial_s *)&special) == 0) {
         char *locator = (char *)AIPathFindLocator(world->aiSys2bf8, part->name);
         if (locator != NULL)
           part->resolved_position = (nuvec_s *)(locator + 0x10);
       } else {
-        part->resolved_position = NuSpecialGetDrawPos(&special);
+        part->resolved_position = NuSpecialGetDrawPos((nuhspecial_s *)&special);
       }
     } else {
       part->resolved_position = (nuvec_s *)(object + 0x80);

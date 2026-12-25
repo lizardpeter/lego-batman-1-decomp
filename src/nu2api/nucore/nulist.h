@@ -17,7 +17,6 @@ typedef struct nulisthdr_s {
 extern "C" {
 #endif
 
-NULISTLNK *NuListGetHead(NULISTHDR *list);
 NULISTLNK *NuListGetTail(NULISTHDR *list);
 
 // WARN: Some function names do not match the mac 1.0.1 names i think

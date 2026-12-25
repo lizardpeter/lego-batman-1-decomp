@@ -13,7 +13,9 @@
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "unk_005b9e30_api.h"
 #include "unk_005e4dd0_api.h"
@@ -95,7 +97,6 @@ extern "C++" i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer);
 extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour,
                                       nuvec_s *secondary);
 extern "C++" i32 rtlDynamicSetPos(i32 id, nuvec_s *position);
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x009caf2c
 extern i32 lightning_type;
 // GLOBAL: LEGOBATMAN 0x00941534

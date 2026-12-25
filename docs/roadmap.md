@@ -5,9 +5,12 @@
 1. **An exe built from source.** The functions are done, the program is not: nothing defines most of the global
    variables, and many functions are declared differently from file to file. In order:
    1. One declaration per function, in the defining file's `_api.h` (`AGENTS.md`, Declarations). Done for the free
-      functions whose type is settled. Left: methods called through a partial copy of their class, calls with more or
-      fewer arguments than the definition has, and functions that get inlined until their file is split.
+      functions. Left: methods called through a partial copy of their class, file statics with callers in another
+      file (they need the joined units of step 2), and functions that get inlined until their file is split.
    2. One definition per struct, in a shared header, in place of the partial copies.
+      Then join the files that the original compiled as one. TT's units include many files each (saga-pc has the
+      names: `nu3d_includes.cpp`, `nu3d_pc_includes.cpp`, `gameliball.cpp`, ...), which is why each library has one copy
+      of the empty log functions, and why some file statics have callers in another of our files.
    3. Define the globals with their original values. Most start as zero. For the others the demo has 94% of
       the values (`docs/demo.md`); the target's exe is needed for the rest and to confirm them.
    4. Link with the original's libraries, resources and import list, then compare section by section and run it.
@@ -15,5 +18,11 @@
    original does as far as anyone knows, but only a match proves it.
 3. **Names and types.** Functions, globals, structure fields and file names that are still addresses. The Mac build's
    symbols, the demo's debug menu and `ref/saga` are the sources.
-4. **The enhanced build,** in `enhanced/`, overriding `src/` function by function, from `records/bugs.tsv` and what we
-   want from it. It needs step 1, and does not have to compile with VC8.
+4. **The enhanced build,** in `enhanced/`: C++, overriding `src/` function by function, from `records/bugs.tsv` and
+   what we want from it. It needs step 1, and does not have to compile with VC8. The faithful build stays what the
+   original is: 32-bit x86 and Direct3D 9. The enhanced one is to be 64-bit with a current native renderer, no
+   translation layer. What stands in the way of 64-bit, and is best fixed in `src/` while the bytes can still check it:
+   pointers kept in `i32` and `u32`, fields read by raw offset instead of through a struct, and data files that are
+   loaded as structs with pointers in them.
+5. **The enhanced Rust version,** in `enhanced-rust/`: a version of its own, written from the C++. `enhanced/` is only
+   ever the C++ one.

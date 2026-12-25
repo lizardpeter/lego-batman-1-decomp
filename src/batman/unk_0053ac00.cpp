@@ -12,6 +12,8 @@
 #include <string.h>
 #include <windows.h>
 
+#include "../lib/libvorbis/include/vorbis/vorbisfile.h"
+
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 
@@ -40,8 +42,6 @@ public:
   unsigned char primary[0x40 - 0x18]; // 0x18, the WAVEFORMATEX
 };
 
-struct OggVorbis_File;
-
 struct OGGMEM_s {
   u8 pad0[0x104];
   u8 *data; // 0x104
@@ -49,13 +49,6 @@ struct OGGMEM_s {
   u32 time; // 0x10c
 };
 
-extern "C" i32 ov_clear(OggVorbis_File *vf);
-i32 ov_raw_seek(OggVorbis_File *vf, __int64 pos);
-__int64 ov_pcm_total(OggVorbis_File *vf, i32 i);
-extern "C" i32 ov_time_seek(OggVorbis_File *vf, f64 seconds);
-__int64 ov_pcm_tell(OggVorbis_File *vf);
-extern "C" long ov_read(OggVorbis_File *vf, char *buffer, i32 length,
-                        i32 bigendianp, i32 word, i32 sgned, i32 *bitstream);
 extern "C" unsigned int NuTimeGetTime(void);
 
 // GLOBAL: LEGOBATMAN 0x009e8178
@@ -233,7 +226,7 @@ i32 ovcb_close(void *datasource) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0053aef0
-i32 ovcb_tell(void *datasource) {
+long ovcb_tell(void *datasource) {
   OggReader *reader = (OggReader *)datasource;
   if (reader->mem == 0)
     return 0;
@@ -249,25 +242,11 @@ OggReader::~OggReader() {
   Close();
 }
 
-struct ov_callbacks_s {
-  void *read_func;
-  void *seek_func;
-  void *close_func;
-  void *tell_func;
-};
-int ov_open_callbacks(void *f, OggVorbis_File *vf, char *initial, long ibytes,
-                      ov_callbacks_s callbacks);
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-struct vorbis_info_s {
-  i32 version;
-  i32 channels;
-  i32 rate;
-};
-vorbis_info_s *ov_info(OggVorbis_File *vf, int link);
 u32 ovcb_read(void *ptr, u32 size, u32 nmemb, void *datasource);
 i32 ovcb_seek(void *datasource, __int64 offset, i32 whence);
 i32 ovcb_close(void *datasource);
-i32 ovcb_tell(void *datasource);
+long ovcb_tell(void *datasource);
 
 // FUNCTION: LEGOBATMAN 0x0053afc0
 HRESULT OggReader::Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx) {
@@ -343,14 +322,13 @@ HRESULT OggReader::Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx) {
     mem->time = NuTimeGetTime();
   }
   NuTimeGetTime();
-  ov_callbacks_s cb = {(void *)ovcb_read, (void *)ovcb_seek, (void *)ovcb_close,
-                       (void *)ovcb_tell};
+  ov_callbacks cb = {ovcb_read, ovcb_seek, ovcb_close, ovcb_tell};
   if (ov_open_callbacks(this, (OggVorbis_File *)vf, 0, 0, cb) < 0) {
     mem = 0;
     NuThreadCriticalSectionEnd(g_unk009e8178);
     return E_FAIL;
   }
-  vorbis_info_s *info = ov_info((OggVorbis_File *)vf, 0);
+  vorbis_info *info = ov_info((OggVorbis_File *)vf, 0);
   WAVEFORMATEX *w = (WAVEFORMATEX *)alternate;
   w->wFormatTag = 1;
   w->nChannels = (WORD)info->channels;

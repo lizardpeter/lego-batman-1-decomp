@@ -14,6 +14,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
@@ -136,7 +137,6 @@ i32 PcInputCommandAllowed(i32 port, i32 command) {
 }
 extern "C" char __ImageBase;
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-extern "C" void NuFileSetAppDirectory(char *path);
 extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...);
 extern "C" void InitPadDescriptors(const u16 *first, const u16 *second,
                                    const u16 *third, const u16 *fourth,
@@ -356,8 +356,6 @@ extern VUFNT *app_fnt;
 
 VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
                     i32 render_plane);
-VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
-                      variptr_u *buf_end, i32 render_plane);
 
 char *Text_GetLanguagePath(i32 language);
 void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer,
@@ -611,7 +609,6 @@ struct TextCrawlMission {
 };
 struct MISSIONSYS_s;
 
-TextCrawlMission *Mission_Active(MISSIONSYS_s *ms);
 void NuQFntSetMtx(VUFNT *font, NUMTX *mtx);
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
@@ -690,7 +687,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     lines[0] = text;
     body_text_id = -1;
   } else {
-    mission = Mission_Active(NULL);
+    mission = (TextCrawlMission *)Mission_Active(NULL);
     if (mission != NULL) {
       i32 name_id = mission->name_id;
       if (name_id != -1 && TTab[name_id] != NULL) {
@@ -1279,7 +1276,6 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 void EndChallenge(i32 mode, i32 b);
 void FUN_004b7890(Unk4b7890Obj *obj, i32 mode, i32 b);
 void UpdateGameMessages(void);
-i32 qrand(void);
 
 // GLOBAL: LEGOBATMAN 0x00aca83c
 extern f32 g_unk00aca83c;

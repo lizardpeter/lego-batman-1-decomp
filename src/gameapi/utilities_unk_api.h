@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct SPLINEPOS_s;
 struct WORLDINFO_s;
 struct nugspline_s;
@@ -43,3 +44,7 @@ u8 StreakTimeCharFromFloat(f32 time);
 void Unk_005b2cd0(char *, char *);
 void InitSplinePosition(SPLINEPOS_s *position, nugspline_s *spline,
                         f32 distance, i32 looping);
+i32 qrand(void);
+void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
+f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
+               i32 terrain_mask);

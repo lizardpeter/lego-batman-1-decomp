@@ -71,10 +71,12 @@
 #include "../nu2api/nu3d/unk_007040c0_api.h"
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
+#include "cable_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "gizactions_unk_api.h"
 #include "players_unk_api.h"
@@ -722,7 +724,6 @@ struct Unk4b8420Obj {
 extern int VehicleArea;
 extern nuvec_s v001;
 extern i32 HIGHGAMEOBJECT;
-extern "C" nuvec_s *NuSpecialGetDrawPos(void *special);
 void SetWeaponIn(GameObject_s *object);
 i32 RotDiff(u16 current, u16 target);
 // GLOBAL: LEGOBATMAN 0x00965618
@@ -1011,7 +1012,6 @@ void FUN_004b8c10(GameObject_s *go, i32 reset) {
 
 struct CHEAT_s;
 struct Unk426f80Obj;
-i32 qrand(void);
 i32 rtlDynamicEnable(i32 id, i32 enabled);
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 static i32 FUN_004b8420(JObj *object);
@@ -1616,8 +1616,6 @@ struct VehicleWorld {
 struct Unk5e5a20Obj;
 struct Unk_GameObject112c;
 struct gameobject_s;
-i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
-                        GameObject_s **operator_object);
 extern "C" f32 NuFsqrt(f32 f);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *out);
 u16 SeekRot(u16 current, u16 target, f32 rate);
@@ -3770,11 +3768,8 @@ struct Unk43d5b0;
 struct Unk_GameObject112c;
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
 void FUN_0043d5b0(Unk43d5b0 *p);
-i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
-                        GameObject_s **operator_object);
 void PlaySfx(char *name, struct nuvec_s *position);
 void GameCam_HitJudder(void);
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x00aca580
 extern i32 g_unk00aca580;
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -7568,7 +7563,7 @@ static void FUN_004c69f0(JObj *object, JForce *force, u8 *animation) {
     } else {
       object->glow_radius = 1.0f;
     }
-    nuvec_s *pos = NuSpecialGetDrawPos(animation + 4);
+    nuvec_s *pos = NuSpecialGetDrawPos((nuhspecial_s *)(animation + 4));
     SetHeadTarget((HeadObj *)object, pos, 2, 2.0f, 5.0f, 10.0f);
   } else {
     object->glow_pending = (u32)force;
@@ -7988,8 +7983,6 @@ struct Unk004caa70 {
 
 struct nuhspecial_s;
 typedef numtx_s DrawMtx;
-int NuSpecialExistsFn(nuhspecial_s *sp);
-void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 struct SetMtxSpecial;
 struct SetMtxM;
 // FUNCTION: LEGOBATMAN 0x004c9d50
@@ -8680,11 +8673,9 @@ extern GameObject_s *Player[8];
 struct nupad_s;
 struct Unk5e6150Obj;
 struct APIANIMPACKET;
-i32 qrand(void);
 struct GAMECAMERA_s;
 void Hint_SetComplete(i32 id);
 // Out-of-line helpers behind ILT thunks (0x4013ca etc. target 0x443e60, ...).
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // from saga-pc legogame/move.cpp ForceThrowCode (object in eax, pressed on
 // the stack)
@@ -9119,8 +9110,6 @@ struct CABLE_s;
 struct Unk418870Slot;
 GameObject_s *FUN_00418550(GameObject_s *obj, nuvec_s *pos, f32 radius);
 Unk418870Slot *Unk_00418870(char *obj, i32 pos, f32 radius);
-CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,
-                     u8 flags);
 CABLE_s *CreateCable2(GameObject_s *source, GameObject_s *target, i32 sfx,
                       u8 flags);
 // GLOBAL: LEGOBATMAN 0x00936040
@@ -11404,8 +11393,6 @@ extern u32 g_unk0095f728;
 extern f32 g_unk00960f94;
 // GLOBAL: LEGOBATMAN 0x00967804
 extern i32 (*g_unk00967804)(GameObject_s *);
-i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
-                        GameObject_s **operator_object);
 void SpecialMove_PickAnim_0062f070(SMObj0062f070 *obj);
 u32 ActionInfoFlags(i32 action);
 i32 Unk005cfd70(char *obj);
@@ -12984,17 +12971,12 @@ extern TERRSURFACE_s TerSurface[32];
 
 struct WORLDINFO_s;
 struct Unk5d7ee0Node;
-i32 Techno_FindOperator(void *target, Unk4d1100Pad **pad,
-                        Unk4d1100Obj **operator_object);
 i32 GameAudio_GetSfxId(i32 sfx);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 extern "C" f32 NuFsqrt(f32 f);
 i32 RotDiff(u16 current, u16 target);
 i32 RotatingSameDirection(u16 a, u16 b, u16 c);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
-i32 NuAtan2D(f32 dx, f32 dy);
-i32 SpecialMove_HasNextPhase(Unk4d1100Obj *object);
 f32 InverseLerpFactor(f32 a, f32 b, f32 c);
 extern "C" void Hat_GetAbsTargetPos(Unk4d1100Attached *machine,
                                     nuvec_s *position, i32 a);
@@ -13061,7 +13043,8 @@ void FUN_004d1100(Unk4d1100Obj *object) {
   direct_turn = 0;
   separate_seek_rates = 0;
   world = (Unk4d1100World *)WorldInfo_CurrentlyActive();
-  Techno_FindOperator(object, &pad, &operator_object);
+  Techno_FindOperator(object, (Unk_GameObject112c **)&pad,
+                      (GameObject_s **)&operator_object);
   desired_speed = pad->input_magnitude /
                   operator_object->character_data->game_character->run_speed *
                   object->character_data->game_character->run_speed;
@@ -13507,7 +13490,7 @@ void FUN_004d1100(Unk4d1100Obj *object) {
                    0x800000) != 0) ||
                  SuperCarry_Carrying((GameObject_s *)object) ||
                  (g_unk00abe2f0 != 0.0f && object->character_context == 0x4f) ||
-                 SpecialMove_HasNextPhase(object) ||
+                 SpecialMove_HasNextPhase((GameObject_s *)object) ||
                  WhipObjCheck((WhipObjView *)object))) ||
                FUN_0062f2b0((char *)object) != 0) {
       if ((object->character_data->game_character->flags13c & 0x100) == 0) {
@@ -13519,7 +13502,7 @@ void FUN_004d1100(Unk4d1100Obj *object) {
           turn_rate = g_unk00960be4 * turn_rate;
         } else if (object->character_context == 0xa) {
           turn_rate *= 0.275f;
-        } else if (SpecialMove_HasNextPhase(object)) {
+        } else if (SpecialMove_HasNextPhase((GameObject_s *)object)) {
           turn_rate *= 0.5f;
         }
       }
@@ -14338,7 +14321,6 @@ extern f32 g_unk00960be4;
 // GLOBAL: LEGOBATMAN 0x00abe2f0
 extern f32 g_unk00abe2f0;
 struct SndBank;
-i32 SpecialMove_HasNextPhase(GameObject_s *object);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 void Tag_Check(GameObject_s *o);
@@ -14613,7 +14595,6 @@ extern nuvec_s v001;
 extern char *player;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
-i32 qrand(void);
 void BobaRocket_Move(MovePart *part, f32 elapsed);
 void PlaySfx(char *name, nuvec_s *position);
 
@@ -15360,7 +15341,6 @@ struct VehJoint {
 struct GRAPPLE;
 struct Unk415bc0Obj;
 struct Unk43d5b0;
-i32 Techno_FindOperator(void *object, PlayerPad **pad, GameObject_s **out);
 void KeepWeaponOut(GameObject_s *o);
 void FUN_005051d0(char *self);
 i32 FUN_004fb660(GameObject_s *o, i32 alt);
@@ -15409,7 +15389,7 @@ static inline i32 VehPlayerSfxBits(char *object) {
 void Move_VEHICLE(GameObject_s *go) {
   char *object = (char *)go;
   PlayerPad *pad = OF(PlayerPad *, 0x112c);
-  Techno_FindOperator(go, &pad, NULL);
+  Techno_FindOperator(go, (Unk_GameObject112c **)&pad, NULL);
   KeepWeaponOut(go);
   DropInOutCode((Unk42de40 *)go);
   if (OF(u32, 0x130c) & 0x20) {
@@ -15552,7 +15532,6 @@ void Move_VEHICLE(GameObject_s *go) {
 #undef VEH_DATA
 void FUN_004be910(GameObject_s *o);
 void FUN_006386f0(char *object, i32 flag);
-i32 NuAtan2D(f32 x, f32 z);
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x00965498
 extern i32 g_unk00965498;
@@ -15747,11 +15726,9 @@ extern i32 g_unk00960574;
 // GLOBAL: LEGOBATMAN 0x00960528
 extern i32 g_unk00960528;
 
-i32 Techno_FindOperator(void *object, PlayerPad **pad, GameObject_s **out);
 void KeepWeaponOut(GameObject_s *o);
 void FUN_004c11f0(GameObject_s *o, i32 a);
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *o, nuvec_s *pos, f32 h, i32 mask);
 extern "C" i32 ShadowInfo(void);
 void FUN_004be910(GameObject_s *o);
 void FUN_005e25e0(GameObject_s *o);
@@ -16518,7 +16495,7 @@ void Move_CHARACTER(GameObject_s *object) {
   char *k;
   u32 bit;
   u32 carried;
-  Techno_FindOperator(object, &pad, 0);
+  Techno_FindOperator(object, (Unk_GameObject112c **)&pad, 0);
   pb_2c = pad->hi & g_unk0095f72c;
   pa_2c = pad->lo & g_unk0095f72c;
   pb_28 = pad->hi & g_unk0095f728;

@@ -16,12 +16,15 @@
 #include <stdlib.h>
 
 #include "../batman/players_unk_api.h"
+#include "../batman/unk_005be5b0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
@@ -507,7 +510,6 @@ extern GRAPPLEMTL_s *GrappleMtls[4];
 
 GRAPPLEMTL_s *NuMtlCreate(i32 count);
 void NuMtlUpdate(GRAPPLEMTL_s *mtl);
-i32 NuTexRead(char *name, variptr_u *buffer, variptr_u buffer_end);
 
 struct Unk5a9830Inner {
   char pad0[0xa0];
@@ -964,7 +966,6 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void Grapples_Draw(void *world, void *unused, f32 dt);
 
 extern "C" i32 EdFileReadInt(void);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 extern "C" u16 EdFileReadUnsignedShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" char EdFileReadChar(void);
@@ -1065,9 +1066,6 @@ static void Grapple_ResetRopePoints(GRAPPLE *grapple) {
 }
 
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
@@ -1689,7 +1687,6 @@ extern const f64 g_unk00869f28;
 extern f32 g_unk0095fc38[6];
 extern i32 g_unk009604c0;
 f32 NuFmod(f32 a, f32 b);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005aaf40
 void Grapples_Update(char *world, void *, f32) {
@@ -2563,8 +2560,6 @@ extern i32 (*g_unk00ab08a4)(char *);
 // GLOBAL: LEGOBATMAN 0x00ab08a8
 extern i32 (*g_unk00ab08a8)(char *);
 
-void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action,
-                         u8 action2, f32 parameter);
 i32 AnimBlendingFromTo(CHARACTERMODEL_s *model, ANIMPACKET_s *packet,
                        i32 source_animation, i32 target_animation);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
@@ -3193,7 +3188,6 @@ i32 FUN_005adb00(TechnoView_005adb00 *t) {
 }
 
 i32 FUN_0073c990(f32 v);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 
 // FUNCTION: LEGOBATMAN 0x005adb60

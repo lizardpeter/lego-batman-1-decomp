@@ -24,8 +24,6 @@ typedef struct nufpar_s NUFPAR;
 
 #include "../nu2api/nu3d/nuhspecial.h"
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 struct BDPIECE_s {
   nuhspecial_s special;        // 0x00
   BDPIECE_s *followed_by[10];  // 0x0c
@@ -314,9 +312,7 @@ void Backdrop_initLists(u8 *obj) {
   }
 }
 
-extern "C" NULISTLNK *NuListGetHead(NULISTHDR *list);
 extern "C" NULISTLNK *NuListGetTail(NULISTHDR *list);
-i32 qrand(void);
 
 #include "../nu2api/numath/nuvec.h"
 
@@ -345,7 +341,8 @@ static BDNODE_s *FUN_006584f0(BACKDROP_s *bd, BDSYS_s *sys) {
   if (bd->piece_count == 0) {
     return 0;
   }
-  BDNODE_s *node = (BDNODE_s *)NuListGetHead((NULISTHDR *)((u8 *)sys + 0x3160));
+  BDNODE_s *node =
+      (BDNODE_s *)NuListGetHead((nulisthdr_s *)((u8 *)sys + 0x3160));
   if (node != 0) {
     NULISTHDR *list = (NULISTHDR *)((u8 *)bd + 0x4b0);
     BDNODE_s *tail = (BDNODE_s *)NuListGetTail(list);
@@ -496,7 +493,7 @@ void FUN_00658990(BDSYS_s *sys) {
   for (i32 i = 0; i < sys->count; i++, bd++) {
     BDSCROLL_s *sc = (BDSCROLL_s *)((u8 *)bd + 0x4b0);
     NULISTHDR *list = (NULISTHDR *)sc;
-    BDNODE_s *node = (BDNODE_s *)NuListGetHead(list);
+    BDNODE_s *node = (BDNODE_s *)NuListGetHead((nulisthdr_s *)list);
     BDNODE_s *next;
     for (; node != 0; node = next) {
       next =
@@ -585,7 +582,7 @@ void Unk00658dc0(u8 *obj) {
   if (obj) {
     for (i32 i = 0; i < *(i32 *)(obj + 0x3168); i++) {
       NULISTHDR *list = (NULISTHDR *)(obj + 0xeb0 + i * 0x4ec);
-      for (NULISTLNK *n = NuListGetHead(list); n;
+      for (NULISTLNK *n = (NULISTLNK *)NuListGetHead((nulisthdr_s *)list); n;
            n = (NULISTLNK *)NuListGetNext((nulisthdr_s *)list,
                                           (nulistlnk_s *)n)) {
         NuSpecialDrawAt((nuhspecial_s *)*(void **)((u8 *)n + 8),

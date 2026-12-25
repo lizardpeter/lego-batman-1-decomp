@@ -8,6 +8,7 @@
 
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "unk_0060ce80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0060d0d0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -29,8 +30,6 @@ void Unk_SetPair_0060d0f0(i32 a, i32 b) {
 #include "leveldata_unk.h"
 
 struct NuPadUnk006dd5b0;
-int NuFParGetWord(NUFPAR *parser);
-void Unk_0060d010(void);
 
 // GLOBAL: LEGOBATMAN 0x00963184
 extern i32 g_unk00963184;
@@ -52,7 +51,7 @@ LEVELDATA *Levels_ConfigureList(char *path, VARIPTR *buffer,
 
   parser = NuFParCreate(path);
   if (parser == 0) {
-    ((void (*)(char *))Unk_0060d010)(path);
+    Unk_0060d010(path);
   }
   g_unk00963184 = max_count;
   level_data = (LEVELDATA *)((buffer->addr + 3) & ~3u);
@@ -220,6 +219,6 @@ LEVELDATA *Levels_ConfigureList(char *path, VARIPTR *buffer,
     }
     return level_data;
   }
-  ((void (*)(char *))Unk_0060d010)(path);
+  Unk_0060d010(path);
   return 0;
 }

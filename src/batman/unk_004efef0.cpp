@@ -18,6 +18,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -100,7 +101,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" u8 EdFileReadUnsignedChar(void);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x004f0100
 i32 Signals_Load(void *world_ptr, void *unused) {
@@ -272,9 +272,6 @@ extern const f32 g_unk0085d328;
 
 extern char *Unk_FindItemByByte19(char key);
 extern "C" void NewTerrPlatformsOff(void);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 void FUN_0063e260(void *c, void *b, void *a);
 extern "C" nuvec_s ShadNorm;
 extern "C" f32 ShadRoofY;
@@ -528,8 +525,6 @@ extern f32 g_unk00851344;
 
 extern "C" f32 FRAMETIME;
 extern char *g_unk00ab3960[8];
-extern "C" i32 qrand(void);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x004f0db0

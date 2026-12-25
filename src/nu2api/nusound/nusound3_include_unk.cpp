@@ -13,6 +13,7 @@
 
 #include "../../batman/levels_unk_api.h"
 #include "../../gameapi/unk_005a1700_api.h"
+#include "../../gameapi/utilities_unk_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec_unk_api.h"
@@ -409,7 +410,6 @@ struct SfxNamePair005a0e40 {
 extern GameAudioView005a0e40 *GameAudio;
 extern GameAudioView005a0e40 GameAudio_Default;
 extern SfxNamePair005a0e40 g_sfxNames005a0e40[];
-i32 NuFParGetWord(NuFParView005a0e40 *p);
 void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 
 // FUNCTION: LEGOBATMAN 0x005a0e40
@@ -424,9 +424,9 @@ void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
   NuFParView005a0e40 *p = (NuFParView005a0e40 *)NuFParCreate(filename);
   if (p != 0) {
     while (NuFParGetLine((nufpar_s *)p)) {
-      if (NuFParGetWord(p)) {
+      if (NuFParGetWord((nufpar_s *)p)) {
         NuStrCpy(buf, p->word_buf);
-        if (NuFParGetWord(p)) {
+        if (NuFParGetWord((nufpar_s *)p)) {
           GetSfxId(p->word_buf);
           for (SfxNamePair005a0e40 *e = g_sfxNames005a0e40; e->name != 0; e++) {
             if (NuStrICmp(buf, e->name) == 0) {

@@ -25,6 +25,7 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "arcade_unk_api.h"
@@ -311,13 +312,11 @@ i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
                               float y_radius_a, nuvec_s *position_b,
                               float radius_b, float y_radius_b);
 extern "C" f32 NuFsqrt(f32 f);
-i32 qrand(void);
 i32 Arcade_GetMode(u32 *flags);
 void Arcade_PlayerKilled(i32 player_index, i32 extra);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
 struct Obj005dfb50;
-i32 Player_HasInvincibility(GameObject_s *object);
 BoltPart_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum,
                           nuvec_s *maximum, f32 radius, i32 reason);
 
@@ -769,7 +768,6 @@ extern u16 temp_zrot;
 extern u16 temp_xrot;
 extern f32 AreaPickupScale;
 extern f32 AreaPickupGravity;
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // FUNCTION: LEGOBATMAN 0x005f7f40
 void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale) {
@@ -1418,8 +1416,6 @@ struct GIZAIMESSAGE_s {
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
 struct NuPadUnk006dd5b0;
-i32 NuFParGetWord(NUFPAR *parser);
-void *Mission_Active(void *ms);
 
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern void *MissionSys;
@@ -1475,7 +1471,7 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
     AreaMusic = -1;
   }
 
-  if (Mission_Active(MissionSys) != 0 &&
+  if (Mission_Active((MISSIONSYS_s *)MissionSys) != 0 &&
       ((AreaMissionSys *)MissionSys)->party_count > 0) {
     i16 mission_characters[48];
     NuMemCpy(mission_characters, ((AreaMissionSys *)MissionSys)->party,
@@ -2034,7 +2030,6 @@ extern i32 g_unk009629c4;
 extern i32 ChallengeMode;
 extern void *MissionSys;
 extern LEVELDATA *LDataList;
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 void BackupMenu(void);
 
 // FUNCTION: LEGOBATMAN 0x005fc600
@@ -2056,7 +2051,7 @@ static void FUN_005fc600(AreaMenuView5fc600 *v, i32 flag) {
   v->s8 = (i16)(v->f34 + v->sc);
   v->sa = (i16)(v->f38 + v->se);
   if (v->f64 != 0) {
-    if (Mission_Active(MissionSys) != 0) {
+    if (Mission_Active((MISSIONSYS_s *)MissionSys) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS_s *)MissionSys);
     }

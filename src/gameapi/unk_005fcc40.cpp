@@ -16,9 +16,11 @@
 #include "../batman/unk_005e4dd0_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -173,9 +175,6 @@ typedef struct ZIPUPSTATE_s {
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
@@ -1511,7 +1510,6 @@ struct Unk5ff920Mtl {
 };
 extern Unk5ff920Mtl *g_unk00aca5b0;
 void NuMtlUpdate(Unk5ff920Mtl *mtl);
-i32 NuTexRead(char *path, VARIPTR *buffer, void *tex);
 
 // FUNCTION: LEGOBATMAN 0x005ff920
 void FUN_005ff920(char *name, VARIPTR *buffer, void **tex) {
@@ -1520,7 +1518,7 @@ void FUN_005ff920(char *name, VARIPTR *buffer, void **tex) {
   if (name != 0) {
     NuStrCat(path, name);
     buffer->addr = (buffer->addr + 0xf) & ~0xf;
-    i32 id = NuTexRead(path, buffer, *tex);
+    i32 id = NuTexRead(path, buffer, *(variptr_u *)tex);
     if (id == 0) {
       g_unk00aca5b0 = 0;
       return;

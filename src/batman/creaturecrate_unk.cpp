@@ -28,6 +28,9 @@
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005c9ac0_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gameobjects_unk_api.h"
@@ -46,7 +49,6 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x0043a950
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i16 FindGameDebris(void *page, char *name);
 i32 PARTLookupType(char *name);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
@@ -62,7 +64,8 @@ f32 Unk_CreatureCrate_NuSinApproxUser(i32 angle) { return NuSinApprox(angle); }
 void CreatureCrate_Stop(PART_s *part) {
   GameObject_s *obj = part->objd4;
   if (obj) {
-    i16 debris = FindGameDebris(g_unk00960894->p138, "CRATE_POP");
+    i16 debris =
+        FindGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, "CRATE_POP");
     if (debris != -1)
       AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, debris, &part->pos);
     i32 type = PARTLookupType("CRATE_PART");
@@ -150,7 +153,6 @@ extern f32 FRAMETIME;
 i32 FUN_0043aae0(CC_Part_s *part);
 void FUN_0043aa90(CC_Part_s *part, f32 elapsed);
 void CreatureCrate_Stop(PART_s *part);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x0043ab10
 void CreateCrateDebrisPart(CC_Obj_s *obj, f32 y_offset, f32 arg3) {
@@ -754,7 +756,6 @@ i32 AddGameDebrisMomentum(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
 void BlowUpSnakeBody(SnakeObject_s *object);
 void LoseHitPoints(GameObject_s *obj, i32 count);
 void LoseHat(GameObject_s *object);
-i32 qrand(void);
 void DebFreeInstantly(i32 *handle);
 
 #define object ((MGO_Obj_s *)obj)

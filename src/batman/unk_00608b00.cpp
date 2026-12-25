@@ -20,6 +20,7 @@
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "players_unk_api.h"
@@ -142,7 +143,6 @@ typedef struct PUSHBLOCKPROGRESS_s {
 extern char PushBlock_OutputNameBuf[];
 
 char *NuIToA(i32 value, char *buffer, i32 radix);
-extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void PushBlocks_ResetUnk00608d30(void *world, void *progress);
 void PushBlock_ActivateUnk00608c40(WORLDINFO_s *world, PUSHBLOCK *block,
@@ -199,7 +199,6 @@ struct Unk608c40View {
   char pade8[4];
   u8 complete;
 };
-int NuSpecialExistsFn(nuhspecial_s *sp);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 extern Unk608c40Vec g_unk00aca774;
 extern i32 g_unk00aca780;
@@ -910,14 +909,11 @@ static f32 g_unk00963064 = -0.001f; // ground probe offset
 static f32 g_unk00963068 = -0.006f; // corner inset
 
 extern "C" {
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 void PlatOnOff(i32 index, i32 enabled);
 i32 ShadowInfo(void);
 i32 EShadowInfo(void);
 void NewTerrPlatformsOff(void);
 }
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 void GizObstacles_AddTrigger(nuvec_s *pos, i32 type);
 i32 GameAudio_GetPlrSfxBits(void *object);
@@ -1593,7 +1589,6 @@ void Push_ClearProgress(void *world, void *progress_ptr) {
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x0060bde0
@@ -1974,8 +1969,6 @@ extern "C" void PlatOnOff(i32 id, i32 on);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 
 // FUNCTION: LEGOBATMAN 0x0060c770
 void FUN_0060c770(Unk60c770World *opaque, void *progress) {

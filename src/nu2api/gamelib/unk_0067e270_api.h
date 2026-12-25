@@ -4,6 +4,7 @@
 #include "../nucore/common.h"
 
 struct SOCKPOSITION_s;
+struct SOCKROT_s;
 struct SOCKSYS_s;
 struct SOCK_s;
 struct nuvec_s;
@@ -24,3 +25,7 @@ SockSysCamera(SOCKSYS_s *sock_sys, nuvec_s *fallback_camera_position,
               SOCKPOSITION_s *camera_socket_position, nuvec_s *camera_position,
               nuvec_s *camera_target, f32 *overlap_blend, f32 *position_seek,
               f32 *angle_seek, f32 *camera_shake, f32 *separation_scale);
+extern "C" void ComplexSockAngles(SOCKROT_s *angles);
+extern "C" void ComplexSockPosition(SOCKSYS_s *sock_sys, nuvec_s *position,
+                                    i32 prior_sock, i32 prior_segment,
+                                    SOCKPOSITION_s *result);

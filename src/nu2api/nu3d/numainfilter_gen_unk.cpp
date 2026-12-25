@@ -106,16 +106,20 @@ i32 Unk_InlineUser_006fce70(const u8 *a, const u8 *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006fcea0
-void Unk_006fcea0(void) {}
+void Unk_006fcea0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x006fceb0
-void Unk_006fceb0(void) {}
+void Unk_006fceb0(...) {}
 
+// Empty, and variadic as its callers show; one of them uses the result.
+#pragma warning(push)
+#pragma warning(disable : 4716) // must return a value
 // FUNCTION: LEGOBATMAN 0x006fcec0
-void Unk_006fcec0(void) {}
+i32 Unk_006fcec0(...) {}
+#pragma warning(pop)
 
 // FUNCTION: LEGOBATMAN 0x006fced0
-void Unk_006fced0(void) {}
+void Unk_006fced0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x006fcee0
 static __declspec(noinline) void Unk_006fcee0(NUMTX *mtx, NUVEC *eye,
@@ -194,7 +198,6 @@ struct PcGlobalLightingState {
 };
 // GLOBAL: LEGOBATMAN 0x029f1b40
 extern PcGlobalLightingState PCGlobalLightingState;
-i32 NuRndrSetAmbientLightPS(const NUVEC *colour);
 
 // FUNCTION: LEGOBATMAN 0x006fd2e0
 static i32 Unk_006fd2e0(NUVEC *colour) {

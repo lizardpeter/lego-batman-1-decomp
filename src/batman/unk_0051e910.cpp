@@ -1349,8 +1349,12 @@ void *Unk0051eb10View::ScalarDelete(u32 flags) {
   return this;
 }
 
+struct KbOwnerView {
+  void FUN_0051eb40();
+};
+
 // FUNCTION: LEGOBATMAN 0x0051eb40
-void Unk_0051eb40(void) {}
+void KbOwnerView::FUN_0051eb40() {}
 
 // FUNCTION: LEGOBATMAN 0x0051eb50
 void Unk0051e910::Set(float a, int b) {
@@ -3894,12 +3898,12 @@ void PcInput_Call520530(i32 a, i32 b) {
 }
 
 struct Unk00520480View {
-  void SelectConfiguration(i32 a, i32 b, i32 c);
+  char SelectConfiguration(i32 a, i32 b, i32 c);
 };
 
 // FUNCTION: LEGOBATMAN 0x00522790
-void PcInput_SelectConfiguration(i32 a, i32 b, i32 c) {
-  ((Unk00520480View *)g_inputRemap)->SelectConfiguration(a, b, c);
+char PcInput_SelectConfiguration(i32 a, i32 b, i32 c) {
+  return ((Unk00520480View *)g_inputRemap)->SelectConfiguration(a, b, c);
 }
 
 // FUNCTION: LEGOBATMAN 0x005227d0
@@ -6278,8 +6282,6 @@ void PcCfgView::FUN_00524d80(void *a, bool b, u8 c) {
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 
-i32 NuFParGetWord(NUFPAR *parser);
-void NuFileGetAppDirectory(char *dest);
 // GLOBAL: LEGOBATMAN 0x0094ba60
 extern char g_pcConfigKeywords[];
 

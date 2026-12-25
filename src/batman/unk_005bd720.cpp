@@ -25,6 +25,8 @@
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005d4570_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -239,7 +241,6 @@ void InitSuperStory(i32 episode) {
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 
 // GLOBAL: LEGOBATMAN 0x00ab084c
 extern i32 ChallengeMode;
@@ -512,8 +513,6 @@ void MenuDrawEndChallenge(MENU_s *menu) {
   }
   DrawMiniKitCount(minikittime, MiniKitScale, g_unk00aca438, 10);
 }
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00ab0970
 extern char VersionName[64];

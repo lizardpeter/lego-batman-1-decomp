@@ -18,6 +18,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -25,6 +26,14 @@
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_0062bf50_api.h"
+
+struct WORLDINFO;
+
+struct WORLDINFO;
+
+struct WORLDINFO;
+
+struct WORLDINFO;
 
 struct WORLDINFO;
 

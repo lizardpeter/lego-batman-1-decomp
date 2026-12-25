@@ -20,3 +20,5 @@ void GameObjectRotation(RotationObject *object, i32 mode);
 void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
                      AIPATHINFO_s *path_info, i32 set_on_surface);
 void SetFlicker(GameObject_s *object, f32 duration);
+void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action,
+                         u8 action2, f32 parameter);

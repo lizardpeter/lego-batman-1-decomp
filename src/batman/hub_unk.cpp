@@ -5,6 +5,7 @@
 #include "../gameapi/arcade_unk_api.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/area_unk_api.h"
+#include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/cutscene_unk_api.h"
@@ -56,8 +57,6 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
-
-#include "../gameapi/carrying_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00492660
@@ -618,7 +617,6 @@ struct HubSpecialView {
   char pad1c[0x70 - 0x1c];
   u8 count; // 0x70
 };
-extern "C" void NuSpecialSetVisibility(void *special, i32 visible);
 
 extern char *g_unk009c59cc;
 extern void **g_unk009ca180;
@@ -1428,12 +1426,9 @@ void Unk_00495d30(HubMkWorld *w, variptr_u *buf, variptr_u *end) {
 extern f32 g_unk0096685c;
 extern char *CDataList;
 i32 FUN_0073c990(f64 v);
-i32 NuAtan2D(f32 dx, f32 dy);
 struct GameObject_s;
 struct GIZMOSYS_s;
 struct GIZMO_s;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 extern "C" i32 ShadowInfo(void);
 extern f32 g_unk00852224;
 extern f64 g_unk00851338;
@@ -2187,7 +2182,6 @@ struct HubResetLight {
 };
 struct CustomiserOwnerView;
 void FUN_00614650(CustomiserOwnerView *o);
-extern "C" i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 // GLOBAL: LEGOBATMAN 0x009c9710
 extern void (*g_unk009c9710)(WORLDINFO_s *wi);
@@ -5237,7 +5231,6 @@ extern NUVEC4 g_unk0093f5e0;
 extern NUVEC4 g_unk0093f600;
 // GLOBAL: LEGOBATMAN 0x0093f630
 extern NUVEC4 g_unk0093f630;
-extern "C" i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 struct Unk49e860Slot {
   GameObject_s *obj;
@@ -5395,7 +5388,6 @@ struct QFntUtf8Unk;
 void NuQFntSetMtx(struct vufnt_s *font, numtx_s *mtx);
 void NuQFntMove(struct vufnt_s *font, f32 x, f32 y, f32 z);
 void NuQFntPrintU(struct vufnt_s *font, char *text);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // GLOBAL: LEGOBATMAN 0x0093f5c8
 extern i32 g_unk0093f5c8;
@@ -5823,7 +5815,7 @@ struct HubPlayerPad {
 
 struct MISSIONSYS;
 struct DOOR_s;
-struct GIZBUILDIT;
+struct GIZBUILDIT_s;
 struct CustomiserOwnerView;
 struct ShopArg;
 struct GIZMOSYS_s;
@@ -5922,7 +5914,6 @@ i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
 i32 CustomiserCharactersLoaded();
 i32 FUN_00612dd0(void);
 void FUN_006130b0(CustomiserOwnerView *o);
-int Episode_CountOpenAreas(struct AreaList00648de0 *list, int *num_done);
 
 #define HUB_SAVE_AREA(area, field)                                             \
   (*(u8 *)(g_unk009c59cc + (area) * 12 + 0x77d8 + (field)))

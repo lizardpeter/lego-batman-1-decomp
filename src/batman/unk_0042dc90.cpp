@@ -12,6 +12,8 @@
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/menu_unk_api.h"
+#include "../gameapi/unk_005f8a40_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -139,13 +141,11 @@ extern void *g_unk009ca890;
 // GLOBAL: LEGOBATMAN 0x009364f8
 extern u16 g_unk009364f8;
 
-void *Mission_Active(MISSIONSYS_s *ms);
 void ResetAICreature(GameObject_s *obj, AISYS_s *sys);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
 void InitSurfaceInfo(GameObject_s *obj);
 struct Unk5f8e80View;
-i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);
 struct LgoObj;
 void LightGameObject(LgoObj *object, void *set);
 
@@ -361,7 +361,6 @@ extern char g_unk009bf2f8[][0x840];
 // GLOBAL: LEGOBATMAN 0x00965a14
 extern char *g_unk00965a14;
 struct Unk4d9290;
-void FUN_004d9290(Unk4d9290 *o);
 struct TORPEDOPACKET_s;
 i32 GetMaxHitPoints(GameObject_s *obj);
 void SetHitPoints(GameObject_s *obj, i32 hp);

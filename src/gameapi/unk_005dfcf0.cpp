@@ -11,11 +11,13 @@
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
+#include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -98,7 +100,6 @@ extern i32 g_unk0096048c;
 extern GameObject_s *g_unk00ab3960[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 i32 RotDiff(u16 current, u16 target);
 
 struct Unk_GameObject1144 {
@@ -961,7 +962,6 @@ extern u32 g_unk00aca1f0;
 extern u32 g_unk009623b4;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-void GameObjectSetCanUse(void *obj, void *user, u8 a, u8 b, f32 time);
 f32 PushingTowardsAngle(u16 a, u16 b);
 extern "C" f32 NuFsqrt(f32 f);
 
@@ -1093,7 +1093,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
   ground = is_player ? obj->ground : 0;
   if (obj->context == g_unk0096048c) {
     if (is_player) {
-      GameObjectSetCanUse(obj, 0, 6, 0, 1.0f);
+      GameObjectSetCanUse((GameObject_s *)obj, 0, 6, 0, 1.0f);
     }
     ledge = obj->ledge;
     f32 magnitude = obj->pad->magnitude;
@@ -1366,8 +1366,6 @@ struct Unk5e2220Entry {
 struct Unk5e2220Table;
 struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
-Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, i32 id, u8 a,
-                             u8 b, Unk5e2220Cb cb);
 i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
                       i32 *d, i32 *e, i32 f);
 // GLOBAL: LEGOBATMAN 0x00851018

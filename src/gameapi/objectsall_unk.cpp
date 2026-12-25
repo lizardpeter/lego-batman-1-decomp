@@ -57,9 +57,6 @@ extern nugscn_s *g_unk00a958c4;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *g_unk00a958ac;
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-
 // from saga legoapi/items/objects/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x0060ea60
 void LevelObjects_InitForLevel(World0060ea60 *world) {

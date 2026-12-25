@@ -26,6 +26,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "hub_unk_api.h"
@@ -95,7 +96,7 @@ NUVEC SubShelfPos[7] = {};
 #endif
 static i32 g_unk009ccc10 = 0;
 // FUNCTION: LEGOBATMAN 0x004e5960
-bool FUN_004e5960() { return g_unk009ccc10 != 0; }
+i32 FUN_004e5960() { return g_unk009ccc10 != 0; }
 
 // FUNCTION: LEGOBATMAN 0x004e5970
 void FUN_004e5970(char *s, i32 b, f32 t) {
@@ -205,8 +206,6 @@ struct ShopObj {
 extern ShopSrc *g_unk009c58ec;
 extern u16 g_unk009c58f2;
 
-i32 NuAtan2D(f32 dx, f32 dy);
-
 struct Unk4e5b70Spline {
   i16 count;
   char pad2[6];
@@ -284,10 +283,6 @@ void Unk_InlineUser_004e5e00(struct nugscn_s *scene, char *name, i32 count,
   FUN_004e5e00(scene, name, count, out, angle);
   FUN_004e5e00(scene, name, count, out + 1, angle + 1);
 }
-
-extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
-
-i32 NuAtan2D(f32 dx, f32 dy);
 
 struct ShopCheatData {
   char pad0[4];
@@ -510,7 +505,6 @@ static void Unk004e68c0() {
 }
 
 extern "C" void FUN_00691d20(void *m, void *s);
-int NuSpecialExistsFn(void *sp);
 
 #include "../nu2api/numath/nuvec.h"
 
@@ -526,7 +520,7 @@ static void FUN_004e6a00(char *item, f32 *pos, f32 scale, f32 ypush, u16 xrot,
   if (s != 0) {
     pos[2] = (f32)(pos[2] + (f64)0.4f);
     if (*(i32 *)(s + 0x63c) > 0) {
-      if (NuSpecialExistsFn(s + 0xc) != 0) {
+      if (NuSpecialExistsFn((nuhspecial_s *)(s + 0xc)) != 0) {
         i32 id;
         i32 unavail;
         f32 alpha;
@@ -584,7 +578,7 @@ static void FUN_004e6c90(void *sp, f32 *pos, f32 scale, f32 ypush, u16 xrot,
   f32 s[3];
   i32 r[3];
   f32 m[16];
-  if (pos != 0 && NuSpecialExistsFn(sp) != 0) {
+  if (pos != 0 && NuSpecialExistsFn((nuhspecial_s *)sp) != 0) {
     r[0] = xrot;
     r[1] = yrot;
     r[2] = zrot;
@@ -605,7 +599,8 @@ static void Shop_DrawItem(char *item, f32 *pos, f32 scale, f32 alpha,
   f32 s[3];
   i32 r[3];
   f32 m[16];
-  if (item != 0 && pos != 0 && NuSpecialExistsFn(item + 0x68) != 0) {
+  if (item != 0 && pos != 0 &&
+      NuSpecialExistsFn((nuhspecial_s *)(item + 0x68)) != 0) {
     r[0] = xrot;
     r[1] = yrot;
     r[2] = zrot;
@@ -2351,7 +2346,8 @@ void FUN_004eb900(void) {
         if (owned) {
           Shop_DrawItem((char *)&items[ids[slot]], &positions[slot].x, scale,
                         1.0f, 1, ypush, 0, rotation, 0);
-        } else if (NuSpecialExistsFn(s + (ids[slot] + 0x3a) * 12) != 0) {
+        } else if (NuSpecialExistsFn(
+                       (nuhspecial_s *)(s + (ids[slot] + 0x3a) * 12)) != 0) {
           FUN_004e6c90(s + (ids[slot] + 0x3a) * 12, &positions[slot].x, scale,
                        ypush, 0, rotation, 0, 0.0f);
         }
@@ -2433,7 +2429,7 @@ void FUN_004ec4d0(void) {
       NuMtxTranslate((numtx_s *)&mtx,
                      &(*(nuvec_s **)(*(char **)(p + 0x614) + 8))[k]);
       for (i32 j = 0; j < 2; j++) {
-        if (sp[j] != 0 && NuSpecialExistsFn(sp[j]) != 0) {
+        if (sp[j] != 0 && NuSpecialExistsFn((nuhspecial_s *)sp[j]) != 0) {
           NuSpecialDrawAt((nuhspecial_s *)sp[j], (numtx_s *)&mtx);
         }
       }
@@ -2830,7 +2826,6 @@ struct ShopStickIn {
 };
 extern i32 g_unk009ccce8;
 void FUN_005d50f0(i32 id, f32 duration, f32 repeat);
-int qrand(void);
 // GLOBAL: LEGOBATMAN 0x00ac6f04
 extern i16 g_unk00ac6f04;
 // GLOBAL: LEGOBATMAN 0x00ac6f34
