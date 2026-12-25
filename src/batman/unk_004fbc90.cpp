@@ -18,6 +18,7 @@
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_006334f0_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -236,7 +237,6 @@ i32 getMaxTorpedos(Unk004fc450Obj *obj) {
 
 struct nuvec_s;
 struct nuhspecial_s;
-extern "C" nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x004fc480
 static nuvec_s *Unk_004fc480(char *obj, u8 type, f32 *radius) {
@@ -373,7 +373,6 @@ extern i8 g_unk009ce592;
 extern i8 g_unk009ce593;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern Unk004fcca0Obj *Player[8];
-extern "C" nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 struct TorpObj {
   char pad0[0x50];
@@ -966,7 +965,6 @@ struct GameObject_s;
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 
@@ -1117,7 +1115,6 @@ BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 struct nupad_s;
 struct CHEAT_s;
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x00961c0c
 extern i32 g_unk00961c0c;
 struct Owner004919b0;

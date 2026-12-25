@@ -2,17 +2,18 @@
 // nu2api/nusound_music.cpp); between nusound.cpp and oggreader.cpp by link
 // order, file name unproven.
 
-#include "numusic_unk.h"
+#include "numusic_unk_api.h"
+
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
-#include "../nucore/nustub.h"
 #include "../nufile/nufpar.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nuvec.h"
 #include "../nusound/nusound_api.h"
 #include "numusic_types.h"
+#include "numusic_unk.h"
 #include <float.h>
 #include <stdarg.h>
 #include <stddef.h>
@@ -28,7 +29,6 @@
 // FUNCTION: LEGOBATMAN 0x00536270
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetWord(NUFPAR *parser);
 typedef void (*NUFPCOMFN)(NUFPAR *parser);
 NUFPCOMFN NuFParSetInterpreterErrorHandler(NUFPCOMFN handler);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
@@ -823,8 +823,7 @@ void NuMusic::SetClassVolume(u32 class_mask, f32 volume) {
 }
 
 typedef struct vufnt_s VUFNT;
-void NuQFntPrintEx(VUFNT *font, i32 x, i32 y, i32 alignment, const char *format,
-                   ...);
+#include "../nu3d/unk_00734e80_api.h"
 
 extern "C" {
 // GLOBAL: LEGOBATMAN 0x0094eb94
@@ -917,8 +916,6 @@ extern "C" f32 numusicGetDuckVolume() {
 
 // TCS layout, from saga-pc legoapi/render/core/gameliball.h
 
-i32 NuSound3InitV(VARIPTR *, VARIPTR, i32, i32, ...);
-
 // TCS layout, from saga-pc nu2api/numusic_gen.h
 struct PC_SOUND_INIT_CONFIG {
   i32 cursor;
@@ -937,7 +934,8 @@ struct PC_SOUND_INIT_CONFIG {
 extern NUVEC g_nuSoundListenerPos[5];
 
 // FUNCTION: LEGOBATMAN 0x00537950
-int NuSoundInitV(int cursor, int end, int device_parameter, int token, ...) {
+int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
+                 ...) {
   PC_SOUND_INIT_CONFIG config;
   va_list args;
   i32 i;
@@ -949,8 +947,8 @@ int NuSoundInitV(int cursor, int end, int device_parameter, int token, ...) {
     g_nuSoundListenerPos[i].y = FLT_MAX;
     g_nuSoundListenerPos[i].z = FLT_MAX;
   }
-  config.cursor = cursor;
-  config.end = end;
+  config.cursor = (i32)cursor;
+  config.end = end.addr;
   config.device_parameter = device_parameter;
   config.sample_table = 0;
   config.sample_capacity = 64;
@@ -999,8 +997,8 @@ extern "C" i32 NuSound3InitTable(SFX_FILE_INFO *samples, i32 sample_count,
                                  i32 device_parameter) {
   VARIPTR end;
   end.void_ptr = NULL;
-  return NuSound3InitV(NULL, end, device_parameter, 1, samples, 2, sample_count,
-                       0);
+  return NuSoundInitV(NULL, end, device_parameter, 1, samples, 2, sample_count,
+                      0);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -1009,7 +1007,7 @@ extern "C" i32 NuSound3InitTable(SFX_FILE_INFO *samples, i32 sample_count,
 extern "C" i32 NuSound3InitDefault(SFX_FILE_INFO *samples) {
   VARIPTR end;
   end.void_ptr = NULL;
-  return NuSound3InitV(NULL, end, 3, 1, samples, 2, 400, 0);
+  return NuSoundInitV(NULL, end, 3, 1, samples, 2, 400, 0);
 }
 
 f32 NuExp10(f32 x);
@@ -1140,8 +1138,6 @@ i32 NuMusic::Voice::Load(Track *track, i32 subtrack) {
   return 1;
 }
 
-i32 FUN_00537b10(i32 tag, ...);
-
 // FUNCTION: LEGOBATMAN 0x00537de0
 i32 NuMusic::Voice::Unload() {
   if (tracks[track_index] != NULL && track_index != 0) {
@@ -1150,7 +1146,7 @@ i32 NuMusic::Voice::Unload() {
       if (tracks[track_index] != NULL) {
         gain = 0.0f;
         NuSound3StopStereoStream(stream_index * 2);
-        i32 result = FUN_00537b10(
+        i32 result = NuSoundPlayStereoV(
             2, stream_index, 3,
             tracks[track_index]->file_indexes[track_sub[track_index]], 9, 0, 6,
             0, 10, (f64)tracks[track_index]->start_offset, 1);
@@ -1183,10 +1179,10 @@ i32 NuMusic::Voice::Cue() {
       status == NUMUSIC_VOICE_SEEKING) {
     return -5;
   }
-  i32 result =
-      FUN_00537b10(2, stream_index, 3,
-                   tracks[track_index]->file_indexes[track_sub[track_index]], 9,
-                   0, 6, 0, 10, (f64)tracks[track_index]->start_offset, 1);
+  i32 result = NuSoundPlayStereoV(
+      2, stream_index, 3,
+      tracks[track_index]->file_indexes[track_sub[track_index]], 9, 0, 6, 0, 10,
+      (f64)tracks[track_index]->start_offset, 1);
   last_volume = 0.0f;
   tracks[track_index]->ManageEntryTime();
   if (result != 0) {
@@ -1244,11 +1240,11 @@ i32 NuMusic::Voice::Play() {
   if (status == NUMUSIC_VOICE_PLAYPENDING || status == NUMUSIC_VOICE_PLAYING) {
     return 1;
   }
-  i32 result =
-      FUN_00537b10(2, stream_index, 3,
-                   tracks[track_index]->file_indexes[track_sub[track_index]], 9,
-                   tracks[track_index]->pitch, 6, 0, 10,
-                   (f64)tracks[track_index]->start_offset, 1);
+  i32 result = NuSoundPlayStereoV(
+      2, stream_index, 3,
+      tracks[track_index]->file_indexes[track_sub[track_index]], 9,
+      tracks[track_index]->pitch, 6, 0, 10,
+      (f64)tracks[track_index]->start_offset, 1);
   last_volume = 0.0f;
   tracks[track_index]->ManageEntryTime();
   if (result != 0) {
@@ -1331,7 +1327,7 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
             VOICE_STOPPED(voice);
             voice->flags_word &= ~1U;
           } else if (current_track->entry_count != 0) {
-            i32 result = FUN_00537b10(
+            i32 result = NuSoundPlayStereoV(
                 2, voice->stream_index, 3,
                 current_track
                     ->file_indexes[voice->track_sub[voice->track_index]],

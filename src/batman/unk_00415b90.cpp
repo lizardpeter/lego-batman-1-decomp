@@ -13,6 +13,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00415b90
@@ -83,7 +84,6 @@ void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
                       f32 speed);
 void PlaySfx(char *name, nuvec_s *position);
-i32 qrand(void);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 

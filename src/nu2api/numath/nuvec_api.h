@@ -11,8 +11,6 @@ f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 f32 NuLineSegToPointDistSqrEx(nuvec_s *start, nuvec_s *end, nuvec_s *point,
                               nuvec_s *closest);
 void NuVecNeg(nuvec_s *out, nuvec_s *v);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 void NuVecAddScale(nuvec_s *v, nuvec_s *v0, nuvec_s *v1, f32 k);
 void NuVecCross(nuvec_s *out, const nuvec_s *left, const nuvec_s *right);
 float NuVecDot(nuvec_s *a, nuvec_s *b);
@@ -21,4 +19,3 @@ void NuVecSurfaceNormal(nuvec_s *out, nuvec_s *a, nuvec_s *b, nuvec_s *c);
 float NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 float NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 void NuVecLerp(nuvec_s *out, nuvec_s *left, nuvec_s *right, f32 t);
-void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);

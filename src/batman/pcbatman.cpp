@@ -960,7 +960,6 @@ extern u32 PcControlPressed[2];
 }
 extern "C" i32 NuKeyboard(i32 key);
 extern "C" i32 PcInput_RemapVirtualKeyboard(i32 port, i32 slot);
-void PcInput_SelectConfiguration(i32 a, i32 b, i32 c);
 i32 PcInput_BindingAvailable(i32 bank, i32 bank_count, i32 kind, i32 value);
 void PcInputForward521f40(i32 a, i32 b, i32 c, i32 d, i32 e, i32 f, i32 g,
                           i32 h);

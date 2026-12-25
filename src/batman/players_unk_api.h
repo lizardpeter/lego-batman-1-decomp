@@ -49,3 +49,5 @@ i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,
                       i32 weapon, i32 (*fn)(GAMECHARACTERDATA_s *),
                       i32 require_all);
 i32 SuperWeirdo(GameObject_s *object);
+GIZMO_s *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
+i32 Player_HasInvincibility(GameObject_s *object);

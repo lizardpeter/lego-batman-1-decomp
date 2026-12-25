@@ -28,8 +28,6 @@ struct FADER_s {
   u8 pad25[3];
 };
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 // from saga legoapi/render/light/faders.cpp
 // FUNCTION: LEGOBATMAN 0x00655790
 void Faders_Configure(WORLDINFO_s *world, char *config) {
@@ -87,7 +85,6 @@ struct Unk00655990Obj {
   char *specials;
   i32 count;
 };
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 // FUNCTION: LEGOBATMAN 0x00655990
 void HideAllFaderSpecials(Unk00655990Obj *obj) {
@@ -103,7 +100,6 @@ struct Unk006559e0Cam {
   nuvec_s pos;
 };
 extern Unk006559e0Cam *pNuCam;
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x006559e0

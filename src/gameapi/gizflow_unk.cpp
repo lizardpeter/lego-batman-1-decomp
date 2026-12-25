@@ -21,8 +21,6 @@
 // FUNCTION: LEGOBATMAN 0x00653460
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 struct GIZMOSYS_s;
 
 struct GIZFLOW_s {
@@ -851,7 +849,6 @@ GIZMO *createGizTimer(void *unused, f32 time, i32 random_time, char *name);
 GIZMO *createGizRandom(void *unused, i32 output_count, i32 *output_weights,
                        char *name);
 GIZMO_s *createGizSpecial(void *unused, char *name);
-GIZMO_s *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 void Unk_00653450(void);
 int NuStrNCat(char *dst, const char *src, int n);
 
@@ -1208,7 +1205,6 @@ struct GIZVIEW {
   u8 pad0[6];
   u8 type_id;
 };
-void *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
 void GizmoSetVisibility(struct GIZMOSYS_s *gizmo_sys, struct GIZMO *gizmo,
                         i32 visible, i32 b);
 
@@ -1300,12 +1296,13 @@ void ResetGizFlowPointers(GIZFLOW *system) {
     data = (FLOWBOXGIZMODATA *)box->data;
     for (j = 0; j < data->gizmo_count; ++j) {
       if (data->gizmos[j]->gizmo != NULL) {
-        data->gizmos[j]->gizmo = GizmoFindByName(
-            system->gizmo_sys, ((GIZVIEW *)data->gizmos[j]->gizmo)->type_id,
-            data->gizmos[j]->name);
+        data->gizmos[j]->gizmo =
+            GizmoFindByName((GIZMOSYS_s *)system->gizmo_sys,
+                            ((GIZVIEW *)data->gizmos[j]->gizmo)->type_id,
+                            data->gizmos[j]->name);
       } else {
-        void *found =
-            GizmoFindByName(system->gizmo_sys, -1, data->gizmos[j]->name);
+        void *found = GizmoFindByName((GIZMOSYS_s *)system->gizmo_sys, -1,
+                                      data->gizmos[j]->name);
         data->gizmos[j]->gizmo = found;
         if (data->gizmos[j]->gizmo != NULL && !box->enabled) {
           if (flowbox_callbacks[box->type].reset != NULL) {

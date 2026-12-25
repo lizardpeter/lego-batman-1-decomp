@@ -22,6 +22,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -141,7 +142,6 @@ struct GIZDIGSYS_s {
   void *p18;      // 0x18
 };
 
-i32 NuFParGetWord(NUFPAR *parser);
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x009656e0
@@ -673,8 +673,6 @@ extern GameObject_s *g_unk00ab3980;
 extern nuvec_s g_unk0095fd20;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
                                i32 count);
 
@@ -1604,7 +1602,6 @@ extern Unk0063d1f0Target g_unk00acedd8[];
 // GLOBAL: LEGOBATMAN 0x00a9606c
 extern i32 g_unk00a9606c;
 
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 extern "C" i32 TerrainPlatId(void);
 
 // from saga legogame/gizforce.cpp: GizForce_FindBestForceTarget

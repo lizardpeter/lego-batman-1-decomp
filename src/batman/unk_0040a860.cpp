@@ -29,6 +29,7 @@
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "players_unk_api.h"
 
@@ -190,9 +191,6 @@ void Attracto_SetVisibility(GIZMO *gizmo, i32 visible) {
 
 extern "C" void NewTerrPlatformsOff(void);
 struct GameObject_s;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
@@ -349,7 +347,7 @@ typedef struct GIZBUILDIT_s {
   u8 anim_object_count; // 0x70
   u8 pad71[2];
   u8 built_object_count; // 0x73
-} GIZBUILDIT;
+} GIZBUILDIT_s;
 
 // GLOBAL: LEGOBATMAN 0x00a96028
 extern f32 g_unk00a96028;
@@ -436,7 +434,7 @@ void Attractos_Draw(void *context, void *unused, f32 dt) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0040bbe0
-void Attracto_SetBuildItStepTime(GIZBUILDIT *buildit) {
+void Attracto_SetBuildItStepTime(GIZBUILDIT_s *buildit) {
   i32 total = buildit->anim_object_count;
   i32 built = buildit->built_object_count;
   i32 threshold =

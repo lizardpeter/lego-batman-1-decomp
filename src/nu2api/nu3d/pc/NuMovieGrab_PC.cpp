@@ -5,7 +5,6 @@
 
 #include "../../nucore/common.h"
 #include "../../nucore/numem.h"
-#include "../../nucore/nustub.h"
 #include "../nu3d_types.h"
 #include "pc_types.h"
 #include <stdio.h>
@@ -13,6 +12,7 @@
 #include "../../../batman/cnuconsole_unk_api.h"
 #include "../../nucore/numem_unk_api.h"
 #include "../../nucore/nupad_gen_api.h"
+#include "../../nucore/pc/nufile_pc_api.h"
 #include "../../numath/nuvec_unk_api.h"
 #include "../nucamera_gen_api.h"
 #include "../numtl_unk_api.h"
@@ -120,7 +120,7 @@ i32 FUN_006e8f40(i32 n, i32 *handles) {
 
 // FUNCTION: LEGOBATMAN 0x006e8fc0
 i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz,
-                          u32(__stdcall *fn)(void *)) {
+                          i32(__stdcall *fn)(void *)) {
   i32 n = g_movieGrabThreads.count;
   i32 chunk = (end - start) / n;
   if (chunk < minsz) {
@@ -352,12 +352,6 @@ i32 FUN_006e92a0(RelHolder *h) {
   return 1;
 }
 
-struct Unk006e94b0Arg {
-  char pad0[4];
-  u32 start;
-  u32 end;
-  u32 done;
-};
 extern char *g_nuInstSurfGeomUnk029f3ecc;
 
 struct Unk006e92e0Geom {
@@ -453,7 +447,6 @@ extern Unk006e9c90Arg *g_unk029f1b18;
 extern i32 g_unk029f1b1c;
 extern Unk006e9c90Item g_unk029f1ad0[];
 extern PC_GEOMETRY_OUTPUT *g_nuInstSurfGeomUnk029f3ed8;
-void FUN_006e8fc0(i32 a, i32 b, i32 c, i32(__stdcall *fn)(void *));
 
 static void fun_005f74e0(NUVEC &result, const NUVEC &a, const NUVEC &b) {
   result.x = a.x + b.x;
@@ -596,7 +589,7 @@ u8 FUN_006e9c90(i32 a, Unk006e9c90Arg *b, i32 *c) {
   g_unk029f1b14 = (PC_DYNAMIC_GEOMETRY *)a;
   g_unk029f1b18 = b;
   g_unk029f1b1c = *c;
-  FUN_006e8fc0(0, b->f8, 0x64, FUN_006e9550);
+  NuMovieGrabRunThreads(0, b->f8, 0x64, FUN_006e9550);
   for (i32 i = 0; i < g_unk029f1ab0; i++) {
     if (g_unk029f1ad0[i].v > 0) {
       *c += g_unk029f1ad0[i].v;
@@ -870,7 +863,6 @@ struct Unk006ea4b0Grab {
   void FUN_0052d240(Unk006ea520Obj *obj);
   void FUN_0052d320(Unk006ea520Obj *obj);
 };
-void FUN_006e40d0(Unk006ea520Obj *obj);
 
 // FUNCTION: LEGOBATMAN 0x006ea4b0
 void FUN_006ea4b0(Unk006ea520Obj *obj) {
@@ -887,10 +879,10 @@ void FUN_006ea4b0(Unk006ea520Obj *obj) {
     ((Unk006ea4b0Grab *)&g_d3dCoreGrab)->FUN_0052d320(obj);
     return;
   case 4:
-    FUN_006e40d0(obj);
+    Unk_006e40d0(obj);
     return;
   default:
-    FUN_006e40d0(obj);
+    Unk_006e40d0(obj);
   }
 }
 
@@ -1428,13 +1420,14 @@ void NuDisplayListResetStateCache(Unk6eaf10 *o) {
 void Unk_006eaf40(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006eaf50
-void NuRndrSetAmbientLightPS(NUVEC *colour) {
+extern "C" i32 NuRndrSetAmbientLightPS(NUVEC *colour) {
   PCRndrAmbientR = colour->x;
   PCRndrAmbientG = colour->y;
   PCRndrAmbientB = colour->z;
   PCRndrGlobalId++;
   PCRndrAmbientId++;
   PCRndrAmbientFlag = 0;
+  return 1;
 }
 
 struct SpecState {

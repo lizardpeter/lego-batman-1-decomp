@@ -36,3 +36,6 @@ extern "C" void NuRndrSphere(nuvec_s *centre, f32 radius, i32 colour,
                              f32 vertical_scale);
 extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
                             void *material, u32 colour, f32 maxd);
+extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
+                                    f32 u1, f32 v1, u32 *colours,
+                                    void *material);

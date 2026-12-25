@@ -1,6 +1,8 @@
 // batman/job_occlusion.cpp (anchors 0x0073bbc0 and 0x0073c770).
 // This TU is unoptimized in the original (frame pointers, spilled locals).
 
+#include "job_occlusion_api.h"
+
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #pragma optimize("", off)
@@ -399,8 +401,12 @@ void JobOccRun(JobOccJob *job) {
 // FUNCTION: LEGOBATMAN 0x0073c8fa
 void Unk_0073c8fa() {}
 
+// Empty, and variadic as its callers show; one of them uses the result.
+#pragma warning(push)
+#pragma warning(disable : 4716) // must return a value
 // FUNCTION: LEGOBATMAN 0x007958e0
-void Unk_007958e0() {}
+i32 Unk_007958e0(...) {}
+#pragma warning(pop)
 
 // FUNCTION: LEGOBATMAN 0x007958f0
 void Unk_007958f0() {}

@@ -145,7 +145,7 @@ void FUN_006f4c90(int a, int b);
 void NuTexResetState(void);
 void FUN_0072dc80(i32 a, i32 b);
 void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
-int NuSoundInitV(int a, int b, int c, int key, ...);
+#include "../nu2api/numusic/numusic_unk_api.h"
 void NuSound3Update();
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuPadInit(void);
@@ -744,7 +744,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   FUN_0072dc80((i32)buffer, end->addr);
   NuAnimInit(animation_count, buffer, *end);
   if (sound_enabled != 0) {
-    NuSoundInitV((int)buffer, end->addr, stream_channels, 1, sound_a, 2,
+    NuSoundInitV(buffer, *end, stream_channels, 1, sound_a, 2,
                  sound_b, 3, reverb_a, 4, reverb_b, 0);
   }
   if (sound_a != 0 && sound_c != 0 && sound_d != 0) {

@@ -19,6 +19,7 @@
 #include <string.h>
 
 #include "../batman/aiconditions_unk_api.h"
+#include "../batman/game_deb_unk_api.h"
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/powerup_unk_api.h"
@@ -46,6 +47,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "scoremultiplier_unk_api.h"
 #include "supercounter_unk_api.h"
+#include "techno_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_005cf5c0_api.h"
@@ -54,6 +56,14 @@
 #include "unk_00639330_api.h"
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
 
 struct PLAYERITEMTYPE_s;
 
@@ -503,7 +513,6 @@ struct Unk5ee210Loc {
   u8 flags;
   u8 pad21, pad22, pad23;
 };
-i32 NuFParGetWord(NUFPAR *parser);
 i16 DefinedLocators_FindIX(char *name);
 
 static __forceinline void Unk5ee210Init(Unk5ee210Loc *l) {
@@ -663,7 +672,6 @@ struct ItemTypeDefs {
 };
 
 i32 PARTLookupType(char *name);
-i32 LookupDebrisEffect(char *name);
 i32 LevelObject_FindIndexFromName(char *name);
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *g_unk00a958ac;
@@ -1233,7 +1241,6 @@ struct Unk5f04d0Obj {
 
 extern i32 (*g_unk00ac9ff4)(Unk5f04d0Obj *, i32);
 extern const f64 g_unk008513a0;
-extern "C" i32 FUN_005ae160(void);
 static f32 NuFabs(f32 f);
 
 // FUNCTION: LEGOBATMAN 0x005f04d0
@@ -1775,8 +1782,6 @@ typedef void (*Pk635620Fn)(WORLDINFO_s *, Unk_WorldInfo5220Entry *, i32,
 extern i32 g_unk00aca430;
 void PlaySfx(char *name, nuvec_s *pos);
 struct GAMEPAD_s;
-i32 Techno_FindOperator(void *target, GAMEPAD_s **pad,
-                        GameObject_s **operator_);
 
 // GLOBAL: LEGOBATMAN 0x009652e4
 extern GIZMOPICKUPSYS_s *GizmoPickupSys;
@@ -6129,10 +6134,7 @@ struct CHARPLATFORMSYS_s {
   CHARPLATFORM_s platforms[1];
 };
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 extern i32 ChallengeMode;
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 i32 Arcade_GetMode(u32 *flags);
 
 struct Unk00636080Obj {
@@ -6206,7 +6208,7 @@ void SetBonusCoinTarget(Obj00636110 *w) {
 i32 CanDrawCoins(u32 arg) {
   void *p = *(void **)(arg + 0x130);
   if ((p == 0 || (*(u32 *)((u8 *)p + 0x7c) & 0x140) == 0) && SuperStory == 0 &&
-      ChallengeMode == 0 && Mission_Active(0) == 0 &&
+      ChallengeMode == 0 && (MISSIONDATA *)Mission_Active(0) == 0 &&
       Arcade_GetMode(&arg) != 0) {
     return 0;
   }
@@ -6231,7 +6233,6 @@ struct PlatWorld {
   char pad2b10[0x51c8 - 0x2b10];
   PlatSys3c *sys;
 };
-void *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
 extern i32 pickup_gizmotype_id;
 
 struct MiniKitScene {
@@ -6270,7 +6271,6 @@ struct MiniKitWorld {
   char pad144[0x51c8 - 0x144];
   MiniKitSys *minikits;
 };
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00636200
 void SpecialMiniKits_Configure(MiniKitWorld *world, char *config) {
@@ -6358,9 +6358,10 @@ void FUN_00636520(PlatWorld *world) {
   if (world->sys != NULL && ((u8 *)GizmoPickupSys)[0xb] != 0xff) {
     PlatEnt3c *e = world->sys->items;
     for (i32 i = 0; i < world->sys->count; i++, e++) {
-      e->g34 = GizmoFindByName(world->gizmo_sys, pickup_gizmotype_id, e->name);
+      e->g34 = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
+                               pickup_gizmotype_id, e->name);
       if (e->f38 & 0x20) {
-        e->g30 = GizmoFindByName(world->gizmo_sys, -1, e->name2);
+        e->g30 = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys, -1, e->name2);
       }
     }
   }
@@ -6414,7 +6415,6 @@ i32 Missions_PickupsOff(MISSIONSYS_s *ms);
 void SuperCounters_ResetProcessed(Owner00652b90 *o);
 void MiniKitDetector(nuvec_s *position);
 
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 struct GIZMOSYS_s;
 struct GIZMO_s;
 i32 GizmoGetVisibility(GIZMOSYS_s *sys, GIZMO_s *gizmo);
@@ -6748,7 +6748,6 @@ struct Unk639100Sys {
 };
 extern i32 HIGHGAMEOBJECT;
 extern Unk639100Obj *g_unk00ab364c;
-extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
 
 // FUNCTION: LEGOBATMAN 0x00639100
 void FUN_00639100(Unk639100Sys *sys) {

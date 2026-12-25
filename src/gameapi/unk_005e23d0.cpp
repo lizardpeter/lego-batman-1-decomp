@@ -10,9 +10,11 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "cheats_unk_api.h"
@@ -95,8 +97,6 @@ struct LedgeObj_s {
 };
 
 i32 RotDiff(u16 current, u16 target);
-f32 GameShadow(struct GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 g_unk009623cc[][7];
 // GLOBAL: LEGOBATMAN 0x009f7a44
@@ -222,9 +222,7 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 
-void GameObjectSetCanUse(GameObject_s *obj, void *user, u8 a, u8 b, f32 time);
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 // FUNCTION: LEGOBATMAN 0x005e25e0
 void FUN_005e25e0(GameObject_s *object) {
@@ -408,8 +406,6 @@ void ClimbObj_SelectAnim(ClimbObj_s *obj) {
   }
 }
 
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 extern f32 g_unk00ac74f8;
 
 u16 SeekRot(u16 current, u16 target, f32 rate);
@@ -501,7 +497,6 @@ struct SPLINEPOS_s {
   f32 along;                  // 0x1c
 };
 
-i32 NuSpecialExistsFn(void *sp);
 f32 NuVecMag(nuvec_s *v);
 extern i32 g_unk0096664c;
 // GLOBAL: LEGOBATMAN 0x00ad1fdc
@@ -515,7 +510,7 @@ void FUN_005e2e90(Unk5e2e90World *w) {
   i32 i;
   for (i = 0; i < w->count; i++) {
     if (w->ents[i].id == g_unk00ad1fdc &&
-        NuSpecialExistsFn(w->ents[i].sp) != 0 &&
+        NuSpecialExistsFn((nuhspecial_s *)w->ents[i].sp) != 0 &&
         NuSpecialGetVisibilityFn((nuhspecial_s *)w->ents[i].sp) != 0 &&
         !(NuRandFloat() > rate * (f64)0.1f)) {
       f32 len = SplineLength((nugspline_s *)w->ents[i].spline, 0);
@@ -591,7 +586,7 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
     w->tblcount = 0;
     for (i = 0; i < w->count; i++) {
       if (w->ents[i].id == g_unk00ad1fdc &&
-          NuSpecialExistsFn(w->ents[i].sp) == 0) {
+          NuSpecialExistsFn((nuhspecial_s *)w->ents[i].sp) == 0) {
         i16 *sp = (i16 *)w->ents[i].spline;
         if (sp != 0 && *sp >= 1) {
           n = 0;
@@ -734,8 +729,6 @@ void Unk_AdjustVec_005e3770(char *obj, nuvec_s *vec) {
   NuVecSub(vec, vec, (nuvec_s *)(obj + 0x5c));
 }
 
-void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);
-
 // FUNCTION: LEGOBATMAN 0x005e37b0
 static i32 Climb_RayCheck_005e37b0(char *obj, i32 type) {
   nuvec_s a;
@@ -872,7 +865,6 @@ struct WORLDINFO_s;
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 i32 RotDiff(u16 current, u16 target);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
-void GameObjectSetCanUse(GameObject_s *obj, void *user, u8 a, u8 b, f32 time);
 void FUN_005cf890(char *obj, f32 a, i32 b);
 i32 ClimbType_Allowed(void *obj, u32 type);
 

@@ -3,6 +3,6 @@
 
 #include "../nucore/common.h"
 
-int qrand(void);
+#include "../../gameapi/utilities_unk_api.h"
 
 float NuRandFloat(void);

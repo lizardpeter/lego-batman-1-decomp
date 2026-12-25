@@ -27,6 +27,18 @@ struct AREADATA;
 struct LEVELDATA;
 struct AREADATA;
 
+struct LEVELDATA;
+struct AREADATA;
+
+struct LEVELDATA;
+struct AREADATA;
+
+struct LEVELDATA;
+struct AREADATA;
+
+struct LEVELDATA;
+struct AREADATA;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00652240
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -59,8 +71,6 @@ void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {
   counter->field_519 = 0xff;
   counter->field_51a = 0xff;
 }
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x00652290
 i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
@@ -189,7 +199,6 @@ void SuperCounters_Reset(i32 area) {
 }
 
 struct Unk652680Gizmo;
-Unk652680Gizmo *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
 
 struct SCInitItem {
   Unk652680Gizmo *gizmo;
@@ -230,13 +239,14 @@ void SuperCounters_FixUpGizmos(u8 *wp) {
     SCInitItem *pickup = world->area->counters[counter_index].items;
     for (i32 index = 0; index < world->area->counters[counter_index].count;
          ++index, ++pickup) {
-      pickup->gizmo = GizmoFindByName(world->gizmo_sys, -1, pickup->name);
+      pickup->gizmo = (Unk652680Gizmo *)GizmoFindByName(
+          (GIZMOSYS_s *)world->gizmo_sys, -1, pickup->name);
       pickup->other = NULL;
       memset(&pickup->special, 0, sizeof(pickup->special));
       if (pickup->other_name[0] != '\0') {
         if (pickup->is_special == 0) {
-          pickup->other =
-              GizmoFindByName(world->gizmo_sys, -1, pickup->other_name);
+          pickup->other = (Unk652680Gizmo *)GizmoFindByName(
+              (GIZMOSYS_s *)world->gizmo_sys, -1, pickup->other_name);
         } else {
           NuSpecialFind((nugscn_s *)world->scene,
                         (nuhspecial_s *)&pickup->special, pickup->other_name,
@@ -276,8 +286,6 @@ struct SCWorldView {
 };
 extern SCCamView *GameCam;
 extern SCWorldView *WORLD;
-int NuSpecialExistsFn(void *sp);
-nuvec_s *NuSpecialGetDrawPos(void *sp);
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, u8 red, u8 green,
                      u8 blue, f32 scale);
 
@@ -377,8 +385,8 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
         message_position = (nuvec_s *)GizmoGetPos(
             (GIZMOSYS_s *)WORLD->gizmo_sys, (GIZMO_s *)pickup->position_gizmo);
       } else if (special = &pickup->position_special,
-                 NuSpecialExistsFn(special) != 0) {
-        message_position = NuSpecialGetDrawPos(special);
+                 NuSpecialExistsFn((nuhspecial_s *)special) != 0) {
+        message_position = NuSpecialGetDrawPos((nuhspecial_s *)special);
       } else {
         message_position = &gizmo_pickup->position;
       }

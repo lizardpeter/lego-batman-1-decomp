@@ -1,5 +1,7 @@
 // batman/, file unknown: tow cable (0x00416460).
 
+#include "cable_unk_api.h"
+
 #include "../gameapi/sfx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -14,6 +16,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -332,9 +335,6 @@ extern CableTargetView *g_unk00ab364c;
 extern u32 g_unk00aca1f0;
 // GLOBAL: LEGOBATMAN 0x00aca580
 extern i32 g_unk00aca580;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
-i32 qrand(void);
 
 // FUNCTION: LEGOBATMAN 0x004165a0
 void UpdateCables(void) {

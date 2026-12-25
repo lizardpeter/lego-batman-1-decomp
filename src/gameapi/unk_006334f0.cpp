@@ -25,6 +25,10 @@
 #include "playeritems_unk_api.h"
 #include "supercounter_unk_api.h"
 #include "terrain_unk_api.h"
+#include "unk_0062bf50_api.h"
+#include "utilities_unk_api.h"
+
+struct MISSIONDATA;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00633670
@@ -176,9 +180,7 @@ struct PickupValue00633910 {
 extern PickupValue00633910 g_unk0093e358[];
 
 i32 Arcade_GetMode(u32 *flags);
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 void PlaySfx(char *name, nuvec_s *position);
-i32 qrand(void);
 // The trailing flag is pushed by this caller; the callees never read it.
 
 // FUNCTION: LEGOBATMAN 0x00633910
@@ -219,7 +221,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   } else {
     to_panel = player_id == -1 ? 0 : panel;
   }
-  if (ChallengeMode || Mission_Active(NULL)) {
+  if (ChallengeMode || ((MISSIONDATA *)Mission_Active(NULL))) {
     coins = 0;
   }
   if (speed == 1.0f) {
@@ -600,7 +602,7 @@ void GizmoPickup_Activate(GIZMO *gizmo, i32 active) {
       } else if (t->flags & 0x20) {
         goto done;
       }
-      if (Mission_Active(NULL) == NULL) {
+      if ((MISSIONDATA *)Mission_Active(NULL) == NULL) {
         if (t->sfx != NULL)
           PlaySfx(t->sfx, &pickup->position);
         if (t->debris != -1)
@@ -809,9 +811,6 @@ extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 extern u8 *g_unk00aca594;
 
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 static inline i32 GizmoPickup_FindType(char code) {
   for (i32 i = 0; i < GizmoPickupSys->count; i++) {

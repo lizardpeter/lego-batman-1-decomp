@@ -18,8 +18,10 @@
 #include "../batman/creaturecrate_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
@@ -129,7 +131,6 @@ typedef struct AGMSlot {
 struct GAMEMESSAGE_s;
 extern GAMEMESSAGE_s GameMsgs[];
 extern i32 GameMessageIndex;
-int NuSpecialExistsFn(void *sp);
 
 // FUNCTION: LEGOBATMAN 0x005d3210
 void *AddGameMsg(ADDGAMEMSG *message) {
@@ -184,7 +185,7 @@ found:
   slot->text = NULL;
   text_index = 0;
   if (message->special != NULL) {
-    if (!NuSpecialExistsFn(message->special)) {
+    if (!NuSpecialExistsFn((nuhspecial_s *)message->special)) {
       return NULL;
     }
   } else if (message->text != NULL) {
@@ -587,7 +588,7 @@ void DrawGameMessages(void) {
       continue;
     }
 
-    if (NuSpecialExistsFn(&message->special) != 0) {
+    if (NuSpecialExistsFn((nuhspecial_s *)&message->special) != 0) {
       u32 draw_flags = message->flags;
       if ((draw_flags & 0x20000) != 0) {
         DrawPanel3DObjectNoAlpha(position.x, position.y, position.z, scale,
@@ -1206,7 +1207,6 @@ i32 Unk5d5f70Obj::FUN_005d5f70() {
 extern "C" void FullReflect(NUVEC *normal, NUVEC *movement, NUVEC *result);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
-f32 GameShadow(void *object, nuvec_s *position, f32 probe_height, i32 flags);
 void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 g_unk00a95fe0;
@@ -1374,8 +1374,8 @@ void FUN_005d6000(void *world) {
             }
           } else {
             if (d->character != 0) {
-              f32 y = GameShadow(d->character, &d->character->p5c,
-                                 g_unk009ca98c, 0);
+              f32 y = GameShadow((GameObject_s *)d->character,
+                                 &d->character->p5c, g_unk009ca98c, 0);
               d->character->p5c.y = y;
               d->pos.y = y;
               d->pos2.x = d->pos2.z = 0.0f;
@@ -1576,7 +1576,6 @@ static void Unk_005d6c40(Unk5d6c40Target *t, char *obj) {
 
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-int qrand(void);
 void *GameAntinode_RegisterAntiNode(void *opaque_system, NUVEC *position,
                                     f32 radius, f32 extent_x, f32 extent_z,
                                     u16 angle, i32 shape, f32 duration);

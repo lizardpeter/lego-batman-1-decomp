@@ -12,7 +12,7 @@ follows `lizardpeter/black-ops-2-decomp` where the two methods agree; the differ
 | Kind | Where | Who writes it |
 |---|---|---|
 | **Generated** | `analysis/`, `STATUS.md`, `tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md` | Only the scripts in `tools/`. Never hand-edit. |
-| **Authored** | `src/`, `enhanced/` (once it exists), `docs/`, `brain/`, `records/`, `tools/` | People and agents. |
+| **Authored** | `src/`, `enhanced/` (C++) and `enhanced-rust/` (Rust), once they exist, `docs/`, `brain/`, `records/`, `tools/` | People and agents. |
 | **Reference** | `ref/saga`, `ref/saga-pc` | Submodules: decompilations of the same engine (LEGO Star Wars: The Complete Saga). |
 
 | Path | Responsibility |

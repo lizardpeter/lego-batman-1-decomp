@@ -76,7 +76,6 @@ void GizSpecial_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr,
 }
 
 i32 NuStrNCat(char *dst, const char *src, i32 n);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 extern f32 g_unk00851344;
 
 // FUNCTION: LEGOBATMAN 0x00662ac0
@@ -148,8 +147,6 @@ typedef struct GAMEANIMSET_s {
   u8 pad1c[0x24 - 0x1c];
   GAMEANIMSETSPECIAL *anim; // 0x24
 } GAMEANIMSET;
-
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00662ca0
 i32 GizSpecial_GetOutput(GIZMO *gizmo, i32 output, i32 query) {
@@ -231,8 +228,6 @@ void GizSpecial_SetVisibility(GIZMO *gizmo, i32 visibility) {
       GameAnimSet_SetVisibility((GAMEANIMSET_s *)special->anim_set, visibility);
   }
 }
-
-GIZMO *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00662e40
 nuvec_s *GizSpecial_GetPos(GIZMO *gizmo) {

@@ -29,3 +29,15 @@ void *FUN_006eb5c0(char *o);
 void *FUN_006eb650(char *o);
 void *FUN_006eb680(RndrGlobal *o);
 extern "C" void RndrStateSetConstAlphaTint(i32 a, i32 b, f32 c, f32 *v);
+extern "C" i32 NuRndrSetAmbientLightPS(nuvec_s *colour);
+// One thread's part of the work.
+struct Unk006e94b0Arg {
+  i32 index;
+  u32 start;
+  u32 end;
+  u32 done;
+};
+i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz,
+                          i32(__stdcall *fn)(void *));
+i32 __stdcall FUN_006e92e0(Unk006e94b0Arg *a);
+i32 __stdcall FUN_006e94b0(Unk006e94b0Arg *a);

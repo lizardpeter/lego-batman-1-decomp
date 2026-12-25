@@ -1586,7 +1586,6 @@ struct Unk005d5330View;
 struct AISYS_s;
 struct AIAREA_s;
 struct WORLDINFO_s;
-GIZMO *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p);
 void Unk_005d5330(Unk005d5330View *h);
 extern WORLDINFO_s *g_unk00960894;

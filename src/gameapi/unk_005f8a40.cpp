@@ -15,8 +15,12 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "terrain_unk_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005f8a20
@@ -159,7 +163,6 @@ extern i16 temp_zrot;
 extern u16 g_unk00aa0560;
 // GLOBAL: LEGOBATMAN 0x00aca1fc
 extern void (*g_unk00aca1fc)(GameObject_s *obj);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // from saga-pc legoapi/surfaces.cpp (GetSurfaceInfo)
 // FUNCTION: LEGOBATMAN 0x005f8be0
@@ -567,9 +570,7 @@ struct Fpar005f95d0 {
   char pad0[0x910];
   char *word; // 0x910
 };
-i32 NuFParGetWord(Fpar005f95d0 *parser);
 u32 SurfaceBit_FindByName(char *name);
-i16 FindGameDebris(void *page, char *name);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
@@ -593,12 +594,12 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
   }
   for (i32 line = NuFParGetLine((nufpar_s *)fp); line != 0;
        line = NuFParGetLine((nufpar_s *)fp)) {
-    if (NuFParGetWord(fp) == 0) {
+    if (NuFParGetWord((nufpar_s *)fp) == 0) {
       continue;
     }
     char *ent = 0;
     if (NuStrICmp(fp->word, "surface") == 0) {
-      if (NuFParGetWord(fp) == 0) {
+      if (NuFParGetWord((nufpar_s *)fp) == 0) {
         continue;
       }
       i32 idx = FindNameInTable(fp->word);
@@ -615,7 +616,8 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       }
       ent = *(char **)(world + 0x5390) + idx * 0x1c;
     } else {
-      if (NuStrICmp(fp->word, "layer") != 0 || NuFParGetWord(fp) == 0) {
+      if (NuStrICmp(fp->word, "layer") != 0 ||
+          NuFParGetWord((nufpar_s *)fp) == 0) {
         continue;
       }
       i32 idx = FindNameInTable2(fp->word);
@@ -635,16 +637,17 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
     if (ent == 0) {
       continue;
     }
-    for (i32 more = NuFParGetWord(fp); more != 0; more = NuFParGetWord(fp)) {
+    for (i32 more = NuFParGetWord((nufpar_s *)fp); more != 0;
+         more = NuFParGetWord((nufpar_s *)fp)) {
       if (NuStrICmp(fp->word, "turn_on") == 0) {
-        if (NuFParGetWord(fp) != 0) {
+        if (NuFParGetWord((nufpar_s *)fp) != 0) {
           u32 bit = SurfaceBit_FindByName(fp->word);
           if (bit != 0) {
             *(u32 *)(ent + 0x14) |= bit;
           }
         }
       } else if (NuStrICmp(fp->word, "turn_off") == 0) {
-        if (NuFParGetWord(fp) != 0) {
+        if (NuFParGetWord((nufpar_s *)fp) != 0) {
           u32 bit = SurfaceBit_FindByName(fp->word);
           if (bit != 0) {
             *(u32 *)(ent + 0x14) &= ~bit;
@@ -653,9 +656,9 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       } else if (NuStrICmp(fp->word, "friction") == 0) {
         *(f32 *)(ent + 0x10) = Abs5f95d0(NuFParGetFloat((nufpar_s *)fp));
       } else if (NuStrICmp(fp->word, "debris") == 0) {
-        if (NuFParGetWord(fp) != 0) {
-          *(i16 *)(ent + 0x18) =
-              FindGameDebris(*(void **)(world + 0x138), fp->word);
+        if (NuFParGetWord((nufpar_s *)fp) != 0) {
+          *(i16 *)(ent + 0x18) = FindGameDebris(
+              (APIDEBRISSYS_s *)*(void **)(world + 0x138), fp->word);
         }
       }
     }
@@ -876,8 +879,6 @@ void FUN_005f9e70(char *obj, f32 *vec) {
   }
 }
 
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 f32 FindReflectionNoPlatforms(nuvec_s *position);
 void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
                     f32 floor_height);

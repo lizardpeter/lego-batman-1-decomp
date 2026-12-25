@@ -49,7 +49,6 @@ void FUN_00663910(void) { memset(lbl_00ad2198, 0, 0xe0); }
 
 struct nuhspecial_s;
 int NuStrCmp(const char *a, const char *b);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x00851479
 extern const char g_str00851479[];
 

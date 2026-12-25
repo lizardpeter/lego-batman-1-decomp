@@ -27,4 +27,3 @@ void NuMtxAlignZ(numtx_s *m, nuvec_s *v);
 void NuMtxSetOrthoBlend(numtx_s *mtx, f32 l, f32 r, f32 b, f32 t, f32 n, f32 f);
 void NuMtxGetFrustumD3D(numtx_s *matrix, f32 *left, f32 *right, f32 *bottom,
                         f32 *top, f32 *z_near_out, f32 *z_far_out);
-void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);

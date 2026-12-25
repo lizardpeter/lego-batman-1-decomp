@@ -19,6 +19,7 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_00603a30_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -561,7 +562,6 @@ struct Unk0062c070Target;
 struct Unk0062c070Obj;
 struct nupad_s;
 Unk0062c070Target *FUN_0062c070(Unk0062c070Obj *o);
-i32 NuAtan2D(f32 dx, f32 dy);
 void Hint_SetComplete(i32 id);
 extern "C" void *memset(void *dst, int c, unsigned int n);
 

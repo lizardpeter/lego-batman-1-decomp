@@ -4,5 +4,6 @@
 
 #include "../nucore/common.h"
 
-i32 NuAtan2D(f32 dx, f32 dy);
+#include "nutrig_gen_api.h"
+
 extern "C" i32 NuAtan2DA(f32 dx, f32 dy);

@@ -486,7 +486,8 @@ extern u32 g_unk00a93e0c;
 // GLOBAL: LEGOBATMAN 0x02a17974
 extern u32(__stdcall *g_unk02a17974)(void *, i32, i32, void *);
 void Unk_0058fd30(i32 *arg);
-i32 NuThreadCreate(void *func, void *param, i32 priority);
+i32 NuThreadCreate(unsigned long(__stdcall *func)(void *), void *param,
+                   i32 priority);
 
 // FUNCTION: LEGOBATMAN 0x0058fe00
 i32 NuStreamProcessManager_Initialize(u32 count) {
@@ -503,7 +504,7 @@ i32 NuStreamProcessManager_Initialize(u32 count) {
   g_unk00a93e08 = count;
   for (u32 i = 0; i < count; i++) {
     g_unk00a93dfc[i] =
-        NuThreadCreate((void *)Unk_0058fd30, &g_unk00a93dfc[i], 1);
+        NuThreadCreate((unsigned long(__stdcall *)(void *))Unk_0058fd30, &g_unk00a93dfc[i], 1);
   }
   g_unk00a93e0c = g_unk02a17974(0, 0, 8, 0);
   printf("Initialized NuStreamProcessManager [%ukB]", 0x172);
@@ -1066,7 +1067,7 @@ void Unk_00590b90(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 #pragma optimize("", on)
 
 // FUNCTION: LEGOBATMAN 0x00590bc0
-void Unk_00590bc0(void) {}
+void Unk_00590bc0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x00590bd0
 void Unk_00590bd0(void) {}
@@ -2752,8 +2753,6 @@ struct Unk00592f50Obj {
   void Set(const char *s);
   void Pack(u32 *out);
 };
-
-void Unk_00590bc0(i32 a, i32 b, i32 c, const char *d, const char *e);
 
 int NuAToI(const char *s);
 

@@ -23,6 +23,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
@@ -126,7 +127,6 @@ typedef struct GIZTURRETPROGRESS_s {
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
 struct GAMEANIMOBJPOOL_s;
 struct GAMEANIMSYS_s;
 struct GAMEANIMSET_s;
@@ -466,8 +466,6 @@ struct TurretResetView {
   u16 flags13a; // 0x13a
 };
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
-
 // FUNCTION: LEGOBATMAN 0x00660250
 static void GizTurret_ResetState(TurretResetView *t, TurretResetWorld *world) {
   TurretResetObj *object;
@@ -695,7 +693,6 @@ BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 f32 NuRandFloat(void);
 f32 NuAtan2(f32 x, f32 y);
 i32 NuAngAdd(i32 a, i32 b);
-i32 qrand(void);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 i32 IsSfxLooping(i32 id);
@@ -1570,9 +1567,7 @@ struct Unk661d60Player {
   char pad200[0x112c - 0x200];
   Unk661d60Pad *pad;
 };
-extern "C" i32 FUN_005ae160(void);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
-nuvec_s *NuSpecialGetDrawPos(void *sp);
 void Hint_SetComplete(i32 id);
 extern nuvec_s g_unk0095fd20;
 extern i32 g_unk00960d98;
@@ -1601,7 +1596,7 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
   }
   if ((i8)t[0x12e] <= 0) {
     t[0x12e] = 0;
-    judder = FUN_005ae160() < 0x8000 ? 0.4f : -0.4f;
+    judder = qrand() < 0x8000 ? 0.4f : -0.4f;
     GameCam_Judder((GAMECAMERA_s *)GameCam, judder, 2, NULL);
     NewRumbleAllPlayers(1.0f, 0.0f, 0, 0);
     if (*(u32 *)(t + 0x108) & 0x2000) {
@@ -1619,8 +1614,9 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
       }
     }
     if (*(i16 *)(t + 0x124) != -1) {
-      GizmoBlowUpTypeBlowUp((WORLDINFO_s *)world, *(i16 *)(t + 0x124),
-                            NuSpecialGetDrawPos(*(char **)(t + 0x1c) + 4));
+      GizmoBlowUpTypeBlowUp(
+          (WORLDINFO_s *)world, *(i16 *)(t + 0x124),
+          NuSpecialGetDrawPos((nuhspecial_s *)(*(char **)(t + 0x1c) + 4)));
     }
     centre = *(nuvec_s *)(t + 0x24);
     GameAnimSet_GetCentreAndRadius((GAMEANIMSET_s *)*(void **)(t + 0x18),
@@ -1808,7 +1804,7 @@ GIZMO *GizTurrets_GetBestBoltTarget(TurretTargetSet *set, f32 *output_distance,
           turret->anim1c == 0 || (turret->flags108 & 0x280000)) {
         continue;
       }
-      position = NuSpecialGetDrawPos(turret->anim1c + 4);
+      position = NuSpecialGetDrawPos((nuhspecial_s *)(turret->anim1c + 4));
       if (position == 0) {
         continue;
       }
@@ -1918,7 +1914,7 @@ i32 GizTurrets_BoltHit(void *world, GIZTURRETSYS_s *system,
       }
       turret_radius =
           NuSpecialGetOriginRadius((nuhspecial_s *)(turret->anim1c + 4));
-      centre = NuSpecialGetDrawPos(turret->anim1c + 4);
+      centre = NuSpecialGetDrawPos((nuhspecial_s *)(turret->anim1c + 4));
       if (maximum->x < centre->x - turret_radius) {
         continue;
       }

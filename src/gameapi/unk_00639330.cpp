@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 
 #include "../batman/move_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00639330

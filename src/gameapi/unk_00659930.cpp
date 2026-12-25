@@ -12,6 +12,9 @@
 
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/players_unk_api.h"
+#include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -21,6 +24,7 @@
 #include "unk_005b6c50_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0065e670_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00659930
 static f32 NuFabs(f32 f);
@@ -770,15 +774,12 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00ad1fd8
 extern i32 g_unk00ad1fd8;
 
-void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action, u8 b,
-                         f32 time);
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 void Unk005cf920(char *obj);
 void FUN_005d0bf0(char *obj, f32 x, f32 y);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
 void NewBuzzFrames(struct nupad_s *pad, i32 frames, i32);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-i32 qrand(void);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void Hint_SetComplete(i32 id);

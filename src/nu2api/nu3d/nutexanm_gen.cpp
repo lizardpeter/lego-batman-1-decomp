@@ -20,15 +20,16 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
 #include "../nufile/nufpar_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "nuinstsurfgeom_gen_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "nuspecial_unk_api.h"
 #include "unk_006f3b70_api.h"
 
 // Not yet named (nupad_gen.cpp / numemblk_gen.cpp ranges).
-extern "C" void *NuMemAllocUnk006e1d50(int size, const char *file, int line);
-extern "C" int NuParseUnk006da8d0(struct NuParse *p);
+extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 // An empty inline function in TT.s build (0x006fceb0 is a lone `ret`): the
 // compiler knows it clobbers nothing, so callers keep values in ecx across it.
 static void NuErrorUnk006fceb0(...) {}
@@ -96,7 +97,7 @@ NuTexAnm *NuTexAnimEnvCreate(int *heap, int p2, int p3, int p4) {
     anm = (NuTexAnm *)*heap;
     *heap += sizeof(NuTexAnm);
   } else {
-    anm = (NuTexAnm *)NuMemAllocUnk006e1d50(sizeof(NuTexAnm), __FILE__, 564);
+    anm = (NuTexAnm *)NuMemAllocFn(sizeof(NuTexAnm), __FILE__, 564);
   }
   if (anm != NULL) {
     anm->f0 = p4;
@@ -187,7 +188,7 @@ i32 Unk_InlineUser_00711660(const i16 *code, const i32 *reg) {
 // FUNCTION: LEGOBATMAN 0x007116d0
 static int ParGetCC(NuParse *p) {
   char *t;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   t = p->token;
   switch (t[0]) {
   case '<':
@@ -327,7 +328,7 @@ void pftaOff(NuParse *p) {
 // FUNCTION: LEGOBATMAN 0x00711c60
 void pftaLabel(NuParse *p) {
   int name;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   name = LabTabFind(p->token);
   g_texAnmNameOp[name] = g_texAnmProg->numOps;
 }
@@ -336,7 +337,7 @@ void pftaLabel(NuParse *p) {
 void pftaXDef(NuParse *p) {
   int var;
   NuTexAnmProg *prog;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   var = XDefLabTabFind(p->token);
   prog = g_texAnmProg;
   prog->labelName[prog->numLabels] = (short)var;
@@ -348,7 +349,7 @@ void pftaXDef(NuParse *p) {
 void pftaGoto(NuParse *p) {
   int name;
   NuTexAnmProg *prog;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   name = LabTabFind(p->token);
   prog = g_texAnmProg;
   prog->ops[prog->numOps++] = 9;
@@ -359,7 +360,7 @@ void pftaGoto(NuParse *p) {
 void pftaXRef(NuParse *p) {
   int var;
   NuTexAnmProg *prog;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   var = XDefLabTabFind(p->token);
   prog = g_texAnmProg;
   prog->ops[prog->numOps++] = 0x11;
@@ -371,7 +372,7 @@ void pftaBtex(NuParse *p) {
   int op = ParGetCC(p);
   int value = NuFParGetInt((nufpar_s *)p);
   int name;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   name = LabTabFind(p->token);
   NuTexAnmProg *prog = g_texAnmProg;
   prog->ops[prog->numOps++] = 0xb;
@@ -384,7 +385,7 @@ void pftaBtex(NuParse *p) {
 void pftaGosub(NuParse *p) {
   int name;
   NuTexAnmProg *prog;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   name = LabTabFind(p->token);
   prog = g_texAnmProg;
   prog->ops[prog->numOps++] = 0xa;
@@ -434,7 +435,7 @@ void pftaEnd(NuParse *p) {
 // FUNCTION: LEGOBATMAN 0x00711ff0
 void pftaScriptname(NuParse *p) {
   char *dst;
-  NuParseUnk006da8d0(p);
+  NuFParGetWord((nufpar_s *)p);
   dst = g_texAnmProg->name;
   p->token[0x20] = 0;
   strcpy(dst, p->token);
@@ -458,7 +459,7 @@ NuTexAnmProg *NuTexAnimProgParseFile(int file, VARIPTR *buffer, VARIPTR end,
   if (buffer != NULL) {
     prog = (NuTexAnmProg *)((buffer->addr + 3) & ~3u);
   } else {
-    prog = (NuTexAnmProg *)NuMemAllocUnk006e1d50(
+    prog = (NuTexAnmProg *)NuMemAllocFn(
         1024,
         "c:\\tt\\legobatman1_clean\\batman_resub2\\nu2api\\nu3d\\nutexanm_gen."
         "cpp",
@@ -477,7 +478,7 @@ NuTexAnmProg *NuTexAnimProgParseFile(int file, VARIPTR *buffer, VARIPTR end,
     NuTexAnimProgInit((TEXTURE_ANIM_PROGRAM *)prog);
     g_texAnmProg = prog;
     while (NuFParGetLine((nufpar_s *)p) != 0) {
-      len = NuParseUnk006da8d0(p);
+      len = NuFParGetWord((nufpar_s *)p);
       if (len != 0 && NuFParInterpretWord((nufpar_s *)p) == 0 &&
           p->token[0] != 0 && p->token[len - 1] == ':') {
         i32 label;
@@ -574,7 +575,6 @@ i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
                          i32 *size);
 int NuMemFileOpen(void *buf, int buf_size, int mode);
 char *NuStrRChr(char *s, char c);
-int NuFParGetWord(NUFPAR *parser);
 struct NuPadUnk006dd5b0;
 // 0x006fced0: empty, but called with an argument, so a variadic static.
 static void NuDebugUnk006fced0(...) {}
@@ -1841,7 +1841,7 @@ extern f32 NuTrigTable[32768];
 extern f32 g_unk00adf694;
 
 float NuRandFloatSeeded(unsigned int *seed);
-f32 FUN_006fd120(i32 angle);
+#include "../numath/nutrig_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x009a6e98
 extern f32 global_windspeed;
@@ -1896,28 +1896,28 @@ static void WindShearComponentsPC(f32 *shear_x, f32 *shear_z, i32 wind_scale,
   f32 speed = (f32)(((f64)wind_speed / 65535.0) * global_windspeed);
   f32 random_phase = Unk00713f50Phase(wind_speed);
   f32 phase = (f32)(g_unk00adf694 * 30.0) * speed + random_phase;
-  f32 sin_half = (f32)((f32)(FUN_006fd120((i32)(((f32)(phase * (f64)2.1f)) *
-                                                10430.3779296875)) *
+  f32 sin_half = (f32)((f32)(NuSinApprox((i32)(((f32)(phase * (f64)2.1f)) *
+                                               10430.3779296875)) *
                              0.5) *
                        kWindShearScale);
-  f64 sin_sum = sin_half + FUN_006fd120((i32)(phase * 10430.3779296875));
+  f64 sin_sum = sin_half + NuSinApprox((i32)(phase * 10430.3779296875));
   *shear_x =
-      (f32)((sin_sum + (f32)(FUN_006fd120((i32)(((f32)(phase * (f64)4.2f)) *
-                                                10430.3779296875)) *
+      (f32)((sin_sum + (f32)(NuSinApprox((i32)(((f32)(phase * (f64)4.2f)) *
+                                               10430.3779296875)) *
                              0.25)) *
             amplitude);
   f32 cos_half =
-      (f32)((f32)(FUN_006fd120(0x4000 - (i32)(((f32)(phase * (f64)2.3f)) *
-                                              -10430.3779296875)) *
+      (f32)((f32)(NuSinApprox(0x4000 - (i32)(((f32)(phase * (f64)2.3f)) *
+                                             -10430.3779296875)) *
                   0.5) *
             kWindShearScale);
-  f64 cos_sum = FUN_006fd120(0x4000 - (i32)(((f32)(phase * (f64)1.1f)) *
-                                            -10430.3779296875)) +
+  f64 cos_sum = NuSinApprox(0x4000 - (i32)(((f32)(phase * (f64)1.1f)) *
+                                           -10430.3779296875)) +
                 cos_half;
   *shear_z =
       (f32)((cos_sum +
-             (f32)(FUN_006fd120(0x4000 - (i32)(((f32)(phase * (f64)4.4f)) *
-                                               -10430.3779296875)) *
+             (f32)(NuSinApprox(0x4000 - (i32)(((f32)(phase * (f64)4.4f)) *
+                                              -10430.3779296875)) *
                    0.25)) *
             amplitude);
 }
@@ -1977,9 +1977,9 @@ void FUN_007141c0(f32 *out, void *vu0m, Unk7142e0Mtx *m) {
   f32 v[3];
   f32 len;
   f32 inv;
-  v[0] = (f32)(qrand() - 32768.0);
-  v[1] = (f32)(qrand() - 32768.0);
-  v[2] = (f32)(qrand() - 32768.0);
+  v[0] = (f32)(NuWindRand() - 32768.0);
+  v[1] = (f32)(NuWindRand() - 32768.0);
+  v[2] = (f32)(NuWindRand() - 32768.0);
   len = v[1] * v[1] + v[0] * v[0] + v[2] * v[2];
   inv = 1.0f / NuFsqrt(len);
   v[0] *= inv;
@@ -1997,9 +1997,9 @@ void FUN_007142e0(f32 *out, void *vu0m, Unk7142e0Mtx *m) {
   f32 v[3];
   f32 len;
   f32 inv;
-  v[0] = (f32)((qrand() - 0x8000) * 3.0517578125e-05);
-  v[1] = (f32)(qrand() - 32768.0);
-  v[2] = (f32)(qrand() - 32768.0);
+  v[0] = (f32)((NuWindRand() - 0x8000) * 3.0517578125e-05);
+  v[1] = (f32)(NuWindRand() - 32768.0);
+  v[2] = (f32)(NuWindRand() - 32768.0);
   len = v[1] * v[1] + v[2] * v[2];
   inv = 1.0f / NuFsqrt(len);
   v[1] *= inv;
@@ -2074,7 +2074,7 @@ i32 FUN_007143f0(NUHGOBJ_EVAL *object, NUMTX *world, NUMTX *joints, i32 count,
       counts[i] = 0;
     }
     for (i = 0; i < count; ++i) {
-      ++counts[(qrand() >> 8) % total];
+      ++counts[(NuWindRand() >> 8) % total];
     }
     index = 0;
     for (group = object->shadow_groups; group->joint_index != 255; ++group) {
@@ -2265,8 +2265,6 @@ typedef struct nurndrlibscene_s { // size 0x218
   i32 backbuffer_copy_texture;         // 0x214
 } NURNDRLIBSCENE;
 
-void AnimationDiagnosticNoOp(...);
-
 extern NURNDRLIBSCENE currentScene;
 
 // name is a pairing hint (saga-pc twin)
@@ -2443,7 +2441,7 @@ extern "C" void NuRndrSetShadowCoefficient(i32 index, f32 value) {
     currentScene.shadow_coefficients[2] = value;
     break;
   default:
-    AnimationDiagnosticNoOp();
+    Unk_006fceb0();
     break;
   }
 }
@@ -2462,7 +2460,7 @@ extern "C" void NuDynamicLightingGetParameterfv(i32 parameter, f32 *out) {
     *out = currentScene.shadow_coefficients[2];
     break;
   default:
-    AnimationDiagnosticNoOp();
+    Unk_006fceb0();
     break;
   }
 }

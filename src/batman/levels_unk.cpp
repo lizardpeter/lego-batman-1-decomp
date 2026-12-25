@@ -30,12 +30,14 @@
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_005caa40_api.h"
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_00603a30_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_0065e670_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
@@ -47,6 +49,7 @@
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -62,6 +65,7 @@
 #include "unk_005a63c0_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
+#include "unk_0060ce80_api.h"
 
 struct TRENCHRUN_s {
   GameObject_s *objects[3];
@@ -119,8 +123,6 @@ extern void *g_unk009ce988;
 static GameObject_s *g_unk009ce98c;
 extern i16 g_unk009364a0;
 extern u16 g_unk009364fc;
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 // FUNCTION: LEGOBATMAN 0x00502e70
 void Unk_00502e70(void) {}
@@ -154,8 +156,6 @@ struct BoltSlotFind;
 BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 float SeekLinearF(float current, float target, float step);
-extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 struct Unk4b5ed0Obj;
 struct Unk4b5ed0Vec;
@@ -555,8 +555,6 @@ AILOCATOR_s *GetPlantLocator(char *name);
 void GameCam_HitJudder(void);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
 void PlaySfx(char *name, nuvec_s *position);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 
 #define FACT_ACT(o) ((o) && ((o)->flags & 1) && ((o)->flags & 2))
 
@@ -623,14 +621,13 @@ struct Unk504850Msg {
   char pad0[0x28];
   f32 value;
 };
-struct GIZBUILDIT;
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+struct GIZBUILDIT_s;
 struct Unk00503f10View;
 extern Unk00503f10View *g_unk009ca268;
 extern Unk504850Giz *g_unk009c9fc0;
 extern Unk504850Giz *g_unk009c9fc4;
 extern Unk504850Giz *g_unk009c9fc8;
-void GizBuildit_SetVisibility(GIZBUILDIT *buildit, i32 visible);
+void GizBuildit_SetVisibility(GIZBUILDIT_s *buildit, i32 visible);
 #define UNK504850_SHOW(G)                                                      \
   if (((Unk504850Msg *)g_unk009ca268)->value < 2.0f) {                         \
     i32 i;                                                                     \
@@ -638,7 +635,7 @@ void GizBuildit_SetVisibility(GIZBUILDIT *buildit, i32 visible);
       NuSpecialSetVisibility((G)->spec->items + i * 0x28 + 4, 1);              \
     }                                                                          \
   } else {                                                                     \
-    GizBuildit_SetVisibility((GIZBUILDIT *)(G), 1);                            \
+    GizBuildit_SetVisibility((GIZBUILDIT_s *)(G), 1);                          \
   }
 
 // FUNCTION: LEGOBATMAN 0x00504850
@@ -921,7 +918,6 @@ struct AIAREA_s {
 };
 
 struct Unk5f8e80View;
-i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);
 void InitSurfaceInfo(GameObject_s *game_object);
 extern nuvec_s v000;
 
@@ -1042,7 +1038,6 @@ struct Unk50a3e0Dims {
   u8 pad0[0x219];
   i8 locator;
 };
-extern "C" void g_unk00401032(PART_s *part);
 extern nuhspecial_s g_unk009ceae0;
 extern f32 g_unk00851120;
 extern f32 g_unk00852224;
@@ -1050,7 +1045,6 @@ extern f32 g_unk0085e650;
 extern Unk50b530Part Default_ADDPART;
 extern f32 FRAMETIME;
 extern const f64 g_unk008513c0;
-extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 arg);
 void PartCollide_2D(PART_s *part);
@@ -1135,7 +1129,7 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
       } else {
         part.start_radius = part.start_radius * g_unk008513c0;
         part.flags = 0x18800393;
-        part.impact_fn = g_unk00401032;
+        part.impact_fn = PartImpact_ThermalDetonator;
       }
       part.fade_time = a == 0 ? g_unk0085e660 : g_unk00851400;
       part.time_step = FRAMETIME;
@@ -1175,7 +1169,6 @@ struct GIZMOBLOWUP_s {
   u8 pad0[0xa0];
   u32 flags;
 };
-i32 qrand(void);
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 // GLOBAL: LEGOBATMAN 0x009456d8
 extern f32 g_unk009456d8;
@@ -1308,7 +1301,7 @@ void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
     part.pad48[1] = 0;
     part.pad50 = 0;
     part.time_step = FRAMETIME;
-    part.impact_fn = g_unk00401032;
+    part.impact_fn = PartImpact_ThermalDetonator;
     part.kill_fn = (void (*)(PART_s *))PartKill_ThermalDetonator;
     part.fade_time = g_unk0085e650;
     part.collide = PartCollide_3D;
@@ -1715,7 +1708,6 @@ extern Unk510930Obj *g_unk009cefc4;
 extern Unk510930Obj *g_unk009cedf0;
 extern char g_unk009ca300[];
 
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 extern i16 g_unk0093653c;
 // GLOBAL: LEGOBATMAN 0x009cec78
 extern Unk0050b6a0Obj *g_unk009cec78;
@@ -2385,7 +2377,6 @@ void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
   }
 }
 
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x009456d0
 extern f32 g_unk009456d0;
 // The Zoo level's state block, zeroed by Zoo_D_Init (g_unk009cea80).
@@ -2556,7 +2547,6 @@ extern nuhspecial_s g_unk009cec38;
 extern u8 *g_unk009cec64;
 
 void Unk0050b7f0(WORLDINFO_s *world);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 struct SPLINEPOS_s;
 extern SPLINEPOS_s g_unk009cec0c;
@@ -2570,7 +2560,6 @@ extern f32 g_unk00851b4c;
 extern f32 g_unk00851400;
 extern const f64 g_unk00851528;
 extern i32 MiniCutCam;
-extern "C" i32 NuAtan2D(f32 dx, f32 dy);
 struct View50b7f0Obj {
   char pad0[0x80];
   nuvec_s v80;
@@ -2851,10 +2840,8 @@ void FortBloxHero_B_Init(WORLDINFO_s *wi) {
 
 extern char *g_unk00ab3960[8];
 void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
-                  nuvec_s *path_position, struct AIPATH *path);
+                  nuvec_s *path_position, struct AIPATH *path, i32 mask);
 // The original pushes a sixth argument (0xff) that the definition never reads.
-typedef void (*Unk00449a10Fn)(struct AISYS *, nuvec_s *, void *, nuvec_s *,
-                              struct AIPATH *, i32);
 
 // A macro: the original reads the locator global again for every access.
 #define UNK_00502810_LANE(special, locator)                                    \
@@ -2862,9 +2849,8 @@ typedef void (*Unk00449a10Fn)(struct AISYS *, nuvec_s *, void *, nuvec_s *,
     locator->pos = *NuSpecialGetDrawPos(&special);                             \
     locator->pos.z -= 1.0;                                                     \
     locator->pos.y = GameShadow(NULL, &locator->pos, 0.2f, -1);                \
-    ((Unk00449a10Fn)FUN_00449a10)((struct AISYS *)world->aiSys2bf8,            \
-                                  &locator->pos, &locator->path,               \
-                                  &locator->pos, NULL, 0xff);                  \
+    FUN_00449a10((struct AISYS *)world->aiSys2bf8, &locator->pos,              \
+                 &locator->path, &locator->pos, NULL, 0xff);                   \
   }
 
 // FUNCTION: LEGOBATMAN 0x00502810
@@ -3050,9 +3036,9 @@ void BotanicGardens_D_Update(WORLDINFO_s *world) {
         (Unk504850Giz *)FUN_005cab70((struct Unk005cab70Obj *)world, "BOMB_B");
     g_unk009c9fc8 =
         (Unk504850Giz *)FUN_005cab70((struct Unk005cab70Obj *)world, "BOMB_C");
-    GizBuildit_SetVisibility((GIZBUILDIT *)g_unk009c9fc0, 0);
-    GizBuildit_SetVisibility((GIZBUILDIT *)g_unk009c9fc4, 0);
-    GizBuildit_SetVisibility((GIZBUILDIT *)g_unk009c9fc8, 0);
+    GizBuildit_SetVisibility((GIZBUILDIT_s *)g_unk009c9fc0, 0);
+    GizBuildit_SetVisibility((GIZBUILDIT_s *)g_unk009c9fc4, 0);
+    GizBuildit_SetVisibility((GIZBUILDIT_s *)g_unk009c9fc8, 0);
   }
 
   if (g_unk009c9fd0 == 0 || g_unk009c9fd4 == 0 || g_unk009c9fd8 == 0) {
@@ -3092,11 +3078,8 @@ extern nuvec_s g_unk009454fc;
 extern f32 g_unk00945508;
 extern f32 g_unk0094550c;
 extern nuvec_s g_unk009ce96c;
-i32 Techno_FindOperator(void *target, void *pad, char **out);
 #include "../nu2api/numath/nurand.h"
 f32 NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
-void NuVecRotateY(nuvec_s *out, nuvec_s *v, i32 a);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 extern char g_unk009ca300[];
 
 // GLOBAL: LEGOBATMAN 0x009c9fd4
@@ -3161,7 +3144,7 @@ void FUN_005051d0(char *self) {
   if (Techno_GetFlag25((TechnoFlagView *)self) != 0) {
     g_unk009ce96c = off;
     char *op;
-    if (Techno_FindOperator(self, 0, &op) != 0 &&
+    if (Techno_FindOperator(self, 0, (GameObject_s **)&op) != 0 &&
         *(i32 *)(self + 0x1298) != -1) {
       char *q;
       if (*(i32 *)(op + 0x9bc) != 0) {
@@ -4474,16 +4457,13 @@ void ShopComputer::FUN_00514080() {
   RenderOverlay();
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
-void Unk00514330(char *name); // empty in the release build
-
 // GLOBAL: LEGOBATMAN 0x009cf618
 extern ShopComputer *g_unk009cf618; // the shop computer being parsed
 // GLOBAL: LEGOBATMAN 0x00945d00
 extern u8 g_unk00945d00[]; // ShopComputer keyword table
 
 // FUNCTION: LEGOBATMAN 0x00514330
-void Unk_00514330(void) {}
+void Unk_00514330(...) {}
 
 extern f32 g_unk00945d60;
 extern f32 g_unk00945d64;
@@ -4858,7 +4838,6 @@ extern i16 g_unk009cd700;
 extern char g_unk0085f768[];
 extern char **TTab;
 i32 FUN_004e8b50();
-i32 FUN_004e5960();
 extern const f32 g_unk0085caec;
 i32 GetUnk009ccbd4();
 void NuStrCat(char *dst, const char *src);
@@ -5118,7 +5097,7 @@ void ShopComputer::parse_villainmode(NUFPAR *fp) {
 void ShopComputer::LoadSettings(char *name) {
   NUFPAR *fp = NuFParCreate(name);
   if (fp == NULL) {
-    Unk00514330(name);
+    Unk_00514330(name);
     return;
   }
   g_unk009cf618 = this;
@@ -5736,12 +5715,6 @@ i32 MenuHasParentWithId(i32 id) {
   return 0;
 }
 
-// FUNCTION: LEGOBATMAN 0x0060d010
-void Unk_0060d010(void) {}
-
-// FUNCTION: LEGOBATMAN 0x0060d020
-void Unk_0060d020(void) {}
-
 // FUNCTION: LEGOBATMAN 0x0060d6c0
 LEVELDATA *Level_FindByName(char *name, i32 *idx_out) {
   for (i32 i = 0; i < LEVELCOUNT; i++) {
@@ -5782,8 +5755,6 @@ typedef struct nufpcomjmp_s {
   char *name;
   void (*fn)(NUFPAR *parser);
 } nufpcomjmp_s;
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00aca828
 extern LEVELDATA *levelconfig_ldata;
@@ -5970,7 +5941,6 @@ void LevelSplines_InitForGame(LEVELSPLINE *splines) {
 extern i32 RenderHubFromCutscenePlayer;
 
 struct Unk60f100Mission;
-Unk60f100Mission *Mission_Active(void *ms);
 
 // from saga legoapi/levels.cpp
 // FUNCTION: LEGOBATMAN 0x0060e6d0
@@ -6015,7 +5985,7 @@ void LevelSplines_InitForLevel(WORLDINFO_s *world) {
     }
     if (levspl_i_start != -1) {
       name[0] = '\0';
-      if (Mission_Active(NULL) != NULL) {
+      if ((Unk60f100Mission *)Mission_Active(NULL) != NULL) {
         NuStrCpy(name, "bounty_start");
       } else if (world->i124 != -1 &&
                  (g_unk00aca554_ad[world->i124].flags & 0x40) &&
@@ -6044,8 +6014,6 @@ extern i32 LEVOBJREF_LASTOBJ;
 extern i32 LEVOBJREF_FIRSTREFOBJ;
 // GLOBAL: LEGOBATMAN 0x009631a4
 extern i32 LEVOBJREF_LASTREFOBJ;
-
-void FUN_0060d010(i32 size);
 
 // from saga legoapi/world/levelobjects.cpp
 // FUNCTION: LEGOBATMAN 0x0060e8e0
@@ -6094,7 +6062,7 @@ void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end,
       return;
     }
     ExtraLevelObject_NameTableSize = name_table_size;
-    FUN_0060d010(name_table_size);
+    Unk_0060d010(name_table_size);
   }
 }
 
@@ -6135,8 +6103,6 @@ extern char ConfigBuffer[];
 
 extern "C" i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
 i32 Text_StripComments(char *in, char *out, i32 flag);
-
-extern "C" int NuSpecialExistsFn(void *sp);
 
 // FUNCTION: LEGOBATMAN 0x0060ecd0
 void LevObj_FixUpPlatIDs(WORLDINFO_s *scene) {
@@ -6771,7 +6737,6 @@ extern i32 g_unk009638a0;
 extern i32 g_unk00aca8a0;
 void Unk_00719d90Set(i32 v);
 void Door_Reset();
-Unk60f100Mission *Mission_Active(void *ms);
 
 // FUNCTION: LEGOBATMAN 0x0060f100
 void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32) {
@@ -6793,7 +6758,7 @@ void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32) {
     if (SuperStory != 0) {
       g_unk0096389c = SuperStoryEpisode;
     } else {
-      Unk60f100Mission *m = Mission_Active(NULL);
+      Unk60f100Mission *m = (Unk60f100Mission *)Mission_Active(NULL);
       if (m != NULL && g_unk00aca89c != NULL &&
           (*(u32 *)((u8 *)g_unk00aca89c + 0x64) & 0x1000000)) {
         g_unk009638a0 = m->v;

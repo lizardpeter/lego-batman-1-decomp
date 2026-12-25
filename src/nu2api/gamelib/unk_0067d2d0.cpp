@@ -11,6 +11,7 @@
 
 #include "../../gameapi/sfx_unk_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
 #include "../nuportal_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067d2d0
@@ -33,7 +34,6 @@ void Unk_InlineUser_0067d2d0(f32 *v, f32 a, i32 i) {
 
 i32 DebAlloc(void);
 i32 LookupDebrisEffectPage(char *name, i32 page);
-i32 qrand(void);
 
 // GLOBAL: LEGOBATMAN 0x0095dec0
 extern f32 debris_time_increment;
@@ -168,16 +168,16 @@ void NuRainProcess(i32 paused) {
           // The (f32) casts here and on distance change no code of their own;
           // they shift the x87 operand order of the momentum.x term below.
           spread = (f32)((1.0 - NuCosApprox(NuRainTilt)) * 3.0 + 1.0);
-          angle = (i32)(qrand() * spread * 0.125 - spread * 4096.0);
-          distance = (f32)(qrand() / spread * (1.0 / 32768.0));
+          angle = (i32)(NuWindRand() * spread * 0.125 - spread * 4096.0);
+          distance = (f32)(NuWindRand() / spread * (1.0 / 32768.0));
           distance = (distance * 8.0 + distance * distance) *
                      (NuCosApprox(NuRainTilt) * 0.25 + 0.75);
           height = distance * 0.25 + 1.0 + NuSinApprox(NuRainTilt);
           particle->momentum.x =
-              qrand() / 131070.0 + NuCosApprox(NuRainPitch) * 3.0 - 0.25;
+              NuWindRand() / 131070.0 + NuCosApprox(NuRainPitch) * 3.0 - 0.25;
           particle->momentum.y = -15.0f;
           particle->momentum.z =
-              qrand() / 131070.0 + NuCosApprox(NuRainPitch) * 3.0 - 0.25;
+              NuWindRand() / 131070.0 + NuCosApprox(NuRainPitch) * 3.0 - 0.25;
           particle->position.x =
               global_camera.mtx.m30 +
               distance * NuSinApprox(NuRainYaw + angle) -

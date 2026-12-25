@@ -12,6 +12,7 @@
 #include "nuvec4.h"
 
 #include "../nucore/nupad_gen_api.h"
+#include "nutrig_gen_api.h"
 #include "nuvec_unk_api.h"
 
 // Same-TU copy: NuVecDist only matches with this inlined, not hand-expanded.
@@ -328,7 +329,7 @@ void NuMtxGetEulerXYZ(NUMTX *matrix, NUANG *x, NUANG *y, NUANG *z) {
   NuMtxVecToEulerXYZ(&x_vector, &z_vector, x, y, z);
 }
 
-i16 NuASin(f32);
+#include "nuinline_unk.h"
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00690f40

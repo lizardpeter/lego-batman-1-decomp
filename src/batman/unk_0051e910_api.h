@@ -27,3 +27,4 @@ extern "C" i32 NuPadReadOutputs(i32 port, u8 *lx, u8 *ly, u8 *rx, u8 *ry,
                                 u8 *l1, u8 *l2, u8 *r1, u8 *r2, u32 *buttons,
                                 u8 *unknown, i32 *flags);
 extern "C" i32 PCSettingsUseHires(void);
+char PcInput_SelectConfiguration(i32 a, i32 b, i32 c);

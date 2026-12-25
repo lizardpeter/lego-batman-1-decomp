@@ -41,9 +41,7 @@ struct EpisodeRec {
   u8 flags;
   EpArea *intro_area;
 };
-extern "C++" {
-i32 NuFParGetWord(EpNufpar *parser);
-}
+extern "C++" {}
 // Stand-in for the empty report function at 0x00648940 (arcade_unk.cpp): the
 // callers keep ecx across it, so it is visible and variadic here.
 static void Unk_00648940(...) {}
@@ -73,7 +71,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
   in_episode = 0;
 
   while (NuFParGetLine((nufpar_s *)parser) != 0) {
-    NuFParGetWord(parser);
+    NuFParGetWord((nufpar_s *)parser);
     if (parser->word[0] == '\0') {
       continue;
     }
@@ -86,7 +84,8 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
           episode++;
         }
       } else if (NuStrICmp(parser->word, "area") == 0) {
-        if (episode->area_count < 10 && NuFParGetWord(parser) != 0) {
+        if (episode->area_count < 10 &&
+            NuFParGetWord((nufpar_s *)parser) != 0) {
           EpArea *area;
           i32 area_index;
           i32 i;
@@ -133,7 +132,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
                  NuStrICmp(parser->word, "villain") == 0) {
         episode->flags |= 2;
       } else if (NuStrICmp(parser->word, "intro_area") == 0) {
-        if (NuFParGetWord(parser) != 0) {
+        if (NuFParGetWord((nufpar_s *)parser) != 0) {
           episode->intro_area = (EpArea *)Area_FindByName(parser->word, 0);
         }
       }
@@ -512,7 +511,6 @@ extern Unk00649250World *WORLD;
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 struct MISSIONDATA;
-MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern u8 *MissionSys;
 // GLOBAL: LEGOBATMAN 0x009629c4
@@ -546,7 +544,7 @@ extern i16 *g_unk00a9581c;
 // FUNCTION: LEGOBATMAN 0x00649250
 void Unk_00649250(MENU_s *menu) {
   if (menu->confirm != 0) {
-    if (Mission_Active((MISSIONSYS *)MissionSys) != 0) {
+    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)MissionSys) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)MissionSys);
     }
@@ -597,7 +595,7 @@ void MenuUpdateGotoEpisodeArea(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if (Mission_Active((MISSIONSYS *)MissionSys) != 0) {
+    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)MissionSys) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)MissionSys);
     }
@@ -640,7 +638,7 @@ void Unk_006495f0(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if (Mission_Active((MISSIONSYS *)MissionSys) != 0) {
+    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)MissionSys) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)MissionSys);
     }

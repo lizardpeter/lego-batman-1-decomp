@@ -6,7 +6,6 @@
 #include "unk_006f3b70_api.h"
 
 #include "../nucore/common.h"
-#include "../nucore/nuthread.h"
 #include "../numath/nufloat.h"
 #include "nu3d_types.h"
 #include <math.h>
@@ -395,8 +394,6 @@ void PCRebaseNativeScene(NUGSCN *scene, u32 delta, u32 *, u32) {
   }
 }
 
-void PCDeviceSetGammaRamp(const void *ramp);
-
 struct Unk006f10f0Vtbl;
 struct Unk006f10f0Buf {
   Unk006f10f0Vtbl *vt;
@@ -508,7 +505,7 @@ void PCSetGammaRamp(f32 gamma) {
     ramp[1][i] = entry;
     ramp[2][i] = entry;
   }
-  PCDeviceSetGammaRamp(ramp);
+  PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)ramp);
 }
 
 // FUNCTION: LEGOBATMAN 0x006f12e0
@@ -814,7 +811,8 @@ Unk006f16d0Cursor *NuDisplayListLinkItem(Unk006f1650List *list, u8 type,
 }
 
 // FUNCTION: LEGOBATMAN 0x006f16d0
-void NuDisplayListLinkItems(Unk006f16d0Item *item, i32 count) {
+extern "C" Unk006f16d0Cursor *NuDisplayListLinkItems(Unk006f16d0Item *item,
+                                                     i32 count) {
   g_unk029f3d18->p = (u8 *)(((u32)g_unk029f3d18->p + 15) & ~15);
   Unk006f16d0Cursor *c = g_unk029f3d18;
   item->first->next = c->p;
@@ -825,6 +823,7 @@ void NuDisplayListLinkItems(Unk006f16d0Item *item, i32 count) {
   *(u8 **)(c->p + 4) = item->tail_next + 0x10;
   item->first = (Unk006f16d0Cmd *)c->p;
   c->p += 0x10;
+  return c;
 }
 
 struct DLMtx {
@@ -1746,7 +1745,6 @@ extern NUMTX g_unk009a7090;
 extern NUMTX g_unk009a70d0;
 // GLOBAL: LEGOBATMAN 0x009a7110
 extern NUMTX g_unk009a7110;
-i32 NuAtan2D(f32 dx, f32 dy);
 
 // FUNCTION: LEGOBATMAN 0x006f2af0
 void FUN_006f2af0(i32 handle) {
@@ -1829,8 +1827,6 @@ i32 NuCameraClipTestExtentsDefault(NUVEC *min, NUVEC *max) {
                                  0.0f, 0);
 }
 
-NUHGOBJ_EVAL *NuGHGRead(char *, VARIPTR *, VARIPTR);
-
 struct Unk006f2db0Obj {
   char pad[0x1f4];
   i32 f1f4;
@@ -1852,7 +1848,7 @@ i32 Unk_006f2db0(Unk006f2db0Obj *obj) {
 NUHGOBJ_EVAL *fun_00604b80(VARIPTR *buffer, char *name) {
   VARIPTR end;
   end.addr = 0xffffffff;
-  return NuGHGRead(name, buffer, end);
+  return (NUHGOBJ_EVAL *)NuGHGRead(name, buffer, end);
 }
 
 #define NUHGOBJ_POI_NO_JOINT 0xff
@@ -3226,12 +3222,6 @@ i32 FUN_006f3f00(void) {
   return 1;
 }
 
-struct Unk006f4920Job {
-  i32 a;
-  i32 b;
-  u32 c;
-  i32 d;
-};
 struct Unk006f4920Arg {
   char pad0[4];
   i32 count;
@@ -3302,8 +3292,6 @@ struct Unk006f3fe0Job {
 };
 // GLOBAL: LEGOBATMAN 0x029f3ecc
 extern Unk006f3fe0Out *g_unk029f3ecc;
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 static inline NUMTX *Unk006f3fe0Bone(NUMTX *palette, NUMTX *identity, u8 bone) {
   return bone < 0xff ? &palette[bone] : identity;
@@ -3398,10 +3386,6 @@ i32 __stdcall FUN_006f3fe0(void *a) {
   return 1;
 }
 
-void FUN_006e8fc0(i32 a, i32 b, i32 c, i32(__stdcall *fn)(void *));
-void __stdcall FUN_006e92e0(Unk006f4920Job *j);
-i32 __stdcall FUN_006e94b0(Unk006f4920Job *j);
-
 // FUNCTION: LEGOBATMAN 0x006f4920
 bool FUN_006f4920(Unk006f4920Arg *arg, void *b, void *c, bool d) {
   if (arg->count > g_unk029f3ec8 || g_unk029f3ecc == 0) {
@@ -3412,18 +3396,18 @@ bool FUN_006f4920(Unk006f4920Arg *arg, void *b, void *c, bool d) {
   g_unk029f1b08 = b;
   g_unk029f1b0c = c;
   g_unk029f1b10 = d;
-  FUN_006e8fc0(0, arg->count, 200, FUN_006f3fe0);
+  NuMovieGrabRunThreads(0, arg->count, 200, FUN_006f3fe0);
   if (d) {
-    Unk006f4920Job j;
-    j.a = 0;
-    j.b = 0;
-    j.c = arg->count2;
-    j.d = -1;
+    Unk006e94b0Arg j;
+    j.index = 0;
+    j.start = 0;
+    j.end = arg->count2;
+    j.done = -1;
     FUN_006e92e0(&j);
-    j.a = 0;
-    j.b = 0;
-    j.c = arg->count;
-    j.d = -1;
+    j.index = 0;
+    j.start = 0;
+    j.end = arg->count;
+    j.done = -1;
     FUN_006e94b0(&j);
   }
   return true;
@@ -5607,7 +5591,8 @@ stdext::_Unchecked_move_backward<Unk006f6c70Pair *, Unk006f6c70Pair *>(
     Unk006f6c70Pair *, Unk006f6c70Pair *, Unk006f6c70Pair *);
 
 // FUNCTION: LEGOBATMAN 0x006f6cb0
-u32 *CopyPairs(u32 *first, u32 *last, u32 *dest) {
+u32 *CopyPairs(u32 *first, u32 *last, u32 *dest, void *, Unk006fbCat,
+               Unk006fbTag) {
   for (; first != last; first += 2, dest += 2) {
     if (dest) {
       dest[0] = first[0];
@@ -5618,7 +5603,8 @@ u32 *CopyPairs(u32 *first, u32 *last, u32 *dest) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006f6ce0
-u32 *CopyPairs2(u32 *first, u32 *last, u32 *dest) {
+u32 *CopyPairs2(u32 *first, u32 *last, u32 *dest, void *, Unk006fbCat,
+                Unk006fbTag) {
   for (; first != last; first += 2, dest += 2) {
     if (dest) {
       dest[0] = first[0];
@@ -6630,7 +6616,6 @@ struct DebrisPlane {
   f32 x, y, z, w;
 };
 
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 void NuRndrParticleSetRepeat(NUVEC *position);
 i32 FUN_006ee460(void);
 
@@ -6943,7 +6928,8 @@ void FUN_006fa4a0(Pair8B *first, Pair8B *last, const Pair8B *value) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006fa4d0
-void FillPairs(u32 *dest, u32 count, u32 *src) {
+void FillPairs(u32 *dest, u32 count, u32 *src, void *, Unk006fbCat,
+               Unk006fbTag) {
   for (; count > 0; --count, dest += 2) {
     if (dest) {
       dest[0] = src[0];
@@ -6953,7 +6939,8 @@ void FillPairs(u32 *dest, u32 count, u32 *src) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006fa500
-void FillPairs2(u32 *dest, u32 count, u32 *src) {
+void FillPairs2(u32 *dest, u32 count, u32 *src, void *, Unk006fbCat,
+                Unk006fbTag) {
   for (; count > 0; --count, dest += 2) {
     if (dest) {
       dest[0] = src[0];
@@ -7008,46 +6995,6 @@ struct Unk006fa590Pair {
 template Unk006fa590Pair *
 stdext::_Unchecked_move_backward<Unk006fa590Pair *, Unk006fa590Pair *>(
     Unk006fa590Pair *, Unk006fa590Pair *, Unk006fa590Pair *);
-
-// The 6-argument view of CopyPairs/CopyPairs2 (defined above with the three
-// they read), as the STL's _Uninit_move passes them.
-struct Unk006fa5d0Tag {
-  char c;
-};
-// The empty iterator-category tag of the STL's _Ptr_cat: passed uninitialised.
-struct Unk006fa5d0Cat {};
-static inline Unk006fa5d0Cat Unk006fa5d0PtrCat(u32 *const &) {
-  Unk006fa5d0Cat cat;
-  return cat;
-}
-u32 *CopyPairs(u32 *first, u32 *last, u32 *dest, void *al, Unk006fa5d0Cat cat,
-               Unk006fa5d0Tag t);
-u32 *CopyPairs2(u32 *first, u32 *last, u32 *dest, void *al, Unk006fa5d0Cat cat,
-                Unk006fa5d0Tag t);
-
-static inline u32 *Unk006fa5d0UninitMove(u32 *first, u32 *last, u32 *dest,
-                                         void *al, Unk006fa5d0Cat cat) {
-  Unk006fa5d0Tag t;
-  t.c = 0;
-  return CopyPairs(first, last, dest, al, cat, t);
-}
-
-// FUNCTION: LEGOBATMAN 0x006fa5d0
-u32 *FUN_006fa5d0(u32 *first, u32 *last, u32 *dest, void *al) {
-  return Unk006fa5d0UninitMove(first, last, dest, al, Unk006fa5d0PtrCat(last));
-}
-
-static inline u32 *Unk006fa600UninitMove(u32 *first, u32 *last, u32 *dest,
-                                         void *al, Unk006fa5d0Cat cat) {
-  Unk006fa5d0Tag t;
-  t.c = 0;
-  return CopyPairs2(first, last, dest, al, cat, t);
-}
-
-// FUNCTION: LEGOBATMAN 0x006fa600
-u32 *FUN_006fa600(u32 *first, u32 *last, u32 *dest, void *al) {
-  return Unk006fa600UninitMove(first, last, dest, al, Unk006fa5d0PtrCat(last));
-}
 
 // FUNCTION: LEGOBATMAN 0x006fa630
 i32 FUN_006fa630(Unk006fa630Src *src) {

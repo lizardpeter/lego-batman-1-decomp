@@ -21,6 +21,7 @@
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "../nu3d/nudeferredfilter_gen_unk_api.h"
+#include "../nufile/nufpar_com_unk_api.h"
 #include "../nufile/pc/nufile_ps_unk_api.h"
 #include "../nulgt_unk_api.h"
 #include "../nuportal_unk_api.h"
@@ -34,7 +35,7 @@ u8 NuToLower(u8 c);
 // Empty debug hook; the original's callers know it clobbers nothing, so it
 // is defined (not inlined) in this TU.
 // FUNCTION: LEGOBATMAN 0x006d24b0
-static void Unk006d24b0(...) {}
+void Unk006d24b0(...) {}
 
 // Second empty debug hook (get_tok_rdpf's unknown-character report).
 // FUNCTION: LEGOBATMAN 0x006d24c0
@@ -146,9 +147,6 @@ typedef struct nupad_s {
 } NUPAD;
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
-// FUNCTION: LEGOBATMAN 0x006d24d0
-void Unk_006d24d0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006d24e0
 i32 Unk_006d24e0(void) { return 0; }
@@ -1279,12 +1277,12 @@ NUFILEDEVICE *AddDevice(NUFILEDEVICE *device) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9130
-void NuFileGetAppDirectory(char *dest) {
+extern "C" void NuFileGetAppDirectory(char *dest) {
   NuStrCpy(dest, g_unk0099f288->app_dir);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9160
-void NuFileSetAppDirectory(char *path) {
+extern "C" void NuFileSetAppDirectory(char *path) {
   int length;
   char separator[2] = "\\";
   if (*path != '\0') {
@@ -2932,7 +2930,7 @@ int NuFParGetWordW(NUFPAR *parser) {
 #define CLAMP_WORD(pos) pos &(parser->word_buf_size - 1)
 
 // FUNCTION: LEGOBATMAN 0x006da8d0
-int NuFParGetWord(NUFPAR *parser) {
+extern "C" int NuFParGetWord(NUFPAR *parser) {
   int len;
   int in_quoted_text;
   int found_quotes = 0;
@@ -3128,7 +3126,6 @@ bool NuFileIsTxt(char *path) {
 
 int NuFileSmallFileOpen(char *path);
 int NuDatFileOpen(NUDATHDR *hdr, char *filepath, int mode);
-void Unk006d24d0(...);
 // FUNCTION: LEGOBATMAN 0x006d3080
 int NuFileStatus(int file) {
   int _unused = 0;
@@ -3188,7 +3185,7 @@ int NuFileOpenDF(char *filepath, int mode, NUDATHDR *header, int quiet) {
       do {
         len = NuFileSeek(file_index + 1, 0, 2);
         if (len < 0 && !quiet)
-          Unk006d24d0();
+          Unk_006d24d0();
       } while (len < 0);
       file_info[file_index].file_len = len;
       if (mode == 3) {
@@ -3198,7 +3195,7 @@ int NuFileOpenDF(char *filepath, int mode, NUDATHDR *header, int quiet) {
       do {
         len = NuFileSeek(file_index + 1, 0, 0);
         if (len < 0 && !quiet)
-          Unk006d24d0();
+          Unk_006d24d0();
       } while (len < 0);
       if (mode == 3) {
         while (NuFileStatus(file_index + 1) != 0) {
@@ -3530,11 +3527,11 @@ int NuDatFileOpen(NUDATHDR *hdr, char *filepath, int mode) {
             seek_pos = NuFileSeek(open_info->dat_file,
                                   g_nuFileUnk0ae3f80[info_idx].i8, 0);
             if (seek_pos < 0) {
-              Unk006d24d0();
+              Unk_006d24d0();
             }
           } while (seek_pos < 0);
 
-          Unk006d24d0(filepath);
+          Unk_006d24d0(filepath);
 
           if (g_nuFileUnk0ae3f80[info_idx].i28 == 2) {
             NuDatFileDecodeNewFile(&g_nuFileUnk0ae3f80[info_idx], open_info);
@@ -3545,10 +3542,10 @@ int NuDatFileOpen(NUDATHDR *hdr, char *filepath, int mode) {
 
         g_nuFileUnk0ae3f80[info_idx].i24 = 0;
       } else {
-        Unk006d24d0();
+        Unk_006d24d0();
       }
     } else {
-      Unk006d24d0(filepath);
+      Unk_006d24d0(filepath);
     }
   }
 
@@ -3722,9 +3719,9 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
     if (g_nuDatUnk0b03898 != 0)
       NuFileSeek(file, g_nuDatUnk0b03898, 0);
     while (NuFileRead(file, read_buf, 8) < 0) {
-      Unk006d24d0();
+      Unk_006d24d0();
       while (NuFileSeekStart(file, g_nuDatUnk0b03898) < 0)
-        Unk006d24d0();
+        Unk_006d24d0();
     }
     if (mode == 3) {
       while (NuFileStatus(file) != 0) {
@@ -3735,7 +3732,7 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
       offset *= -0x100;
     offset += g_nuDatUnk0b03898;
     while (NuFileSeekStart(file, offset) < 0)
-      Unk006d24d0();
+      Unk_006d24d0();
     if (mode == 3) {
       while (NuFileStatus(file) != 0) {
       }
@@ -3760,9 +3757,9 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
       hdr->name = (char *)(hdr + 1);
       NuStrCpy(hdr->name, name);
       while (NuFileRead(file, p.void_ptr, read_buf[1]) < 0) {
-        Unk006d24d0();
+        Unk_006d24d0();
         while (NuFileSeekStart(file, offset) < 0)
-          Unk006d24d0();
+          Unk_006d24d0();
       }
       if (mode == 3) {
         while (NuFileStatus(file) != 0) {
@@ -4195,7 +4192,7 @@ void NuStringTableSaveCharacterList(char *filepath, char *scratch,
       characters[count] = character;
       count++;
       if (count >= 512) {
-        Unk006d24d0();
+        Unk_006d24d0();
         overflow = 1;
         break;
       }
@@ -7371,7 +7368,7 @@ void *NuFilePakLoadKeyPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
 
   fpk_err = 0;
   if (alignment > 0x2000) {
-    Unk006d24d0();
+    Unk_006d24d0();
     fpk_err = 5;
     return NULL;
   }
@@ -7385,7 +7382,7 @@ void *NuFilePakLoadKeyPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
     return NULL;
   }
   if (len != hdr->file_size) {
-    Unk006d24d0();
+    Unk_006d24d0();
     fpk_err = 5;
     return NULL;
   }
@@ -7397,7 +7394,7 @@ void *NuFilePakLoadKeyPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
     stored_sum = hdr->checksum;
     hdr->checksum = 0;
     if (stored_sum != CalcChecksum(hdr, len)) {
-      Unk006d24d0();
+      Unk_006d24d0();
       fpk_err = 3;
       return NULL;
     }
@@ -7406,7 +7403,7 @@ void *NuFilePakLoadKeyPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
     stored_sum = hdr->checksum;
     hdr->checksum = 0;
     if (stored_sum != CalcChecksum(hdr, len)) {
-      Unk006d24d0();
+      Unk_006d24d0();
       fpk_err = 3;
       return NULL;
     }
@@ -7418,13 +7415,13 @@ void *NuFilePakLoadKeyPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
         if (stored_sum == CalcChecksum(hdr, len))
           break;
       }
-      Unk006d24d0();
+      Unk_006d24d0();
       fpk_err = 6;
       return NULL;
     }
     break;
   default:
-    Unk006d24d0(hdr->type);
+    Unk_006d24d0(hdr->type);
     fpk_err = 4;
     return NULL;
   }
@@ -7605,11 +7602,11 @@ int NuPPLoadBuffer(int file, void *buf, int buf_size) {
   NUPPHEADER header;
   do {
     while (NuFileSeekLoad(file, 0) < 0) {
-      Unk006d24d0();
+      Unk_006d24d0();
     }
     loaded = NuFileRead(file, &header, sizeof(header));
     if (loaded < 0) {
-      Unk006d24d0();
+      Unk_006d24d0();
     }
   } while (loaded < 0);
   if (header.magic == 0x02434e52) {
@@ -7619,18 +7616,18 @@ int NuPPLoadBuffer(int file, void *buf, int buf_size) {
     source += header.unpacked_size + 256;
     source -= header.packed_size;
     do {
-      Unk006d24d0();
+      Unk_006d24d0();
       while (NuFileSeekLoad(file, 4) < 0) {
-        Unk006d24d0();
+        Unk_006d24d0();
       }
-      Unk006d24d0();
+      Unk_006d24d0();
       loaded = NuFileRead(file, source, header.packed_size - 4);
       if (loaded < 0) {
-        Unk006d24d0(loaded);
+        Unk_006d24d0(loaded);
       }
     } while (loaded < 0);
     NuPPUnpack(source - 4, buf);
-    Unk006d24d0(header.packed_size, header.unpacked_size, 0);
+    Unk_006d24d0(header.packed_size, header.unpacked_size, 0);
     size = header.unpacked_size;
   } else {
     size = (int)NuFileOpenSize(file);
@@ -7639,11 +7636,11 @@ int NuPPLoadBuffer(int file, void *buf, int buf_size) {
     }
     do {
       while (NuFileSeekLoad(file, 0) < 0) {
-        Unk006d24d0();
+        Unk_006d24d0();
       }
       loaded = NuFileRead(file, buf, size);
       if (loaded < 0) {
-        Unk006d24d0();
+        Unk_006d24d0();
       }
     } while (loaded < 0);
   }
@@ -7696,9 +7693,9 @@ extern "C" int NuFileLoadBuffer(char *filepath, void *buf, int buf_size) {
           loaded = (int)NuFileOpenSize(file);
           if (loaded <= buf_size && loaded != 0) {
             while (NuFileRead(file, buf, loaded) < 0) {
-              Unk006d24d0();
+              Unk_006d24d0();
               while (NuFileSeek(file, 0, 0) < 0)
-                Unk006d24d0();
+                Unk_006d24d0();
             }
           } else {
             nufile_lasterror = -1;
@@ -7782,9 +7779,9 @@ int NuDatFileLoadBuffer(NUDATHDR *dat, char *name, void *dest, int buf_size) {
       size = g_nuFileUnk0ae3f80[file - 0x800].i18;
     if (size <= buf_size && size != 0) {
       while (NuDatFileRead(file, dest, size) < 0) {
-        Unk006d24d0();
+        Unk_006d24d0();
         while (NuDatFileSeekStart(file, 0) < 0)
-          Unk006d24d0();
+          Unk_006d24d0();
       }
       if (dat->mode == 3) {
         while (NuFileStatus(file) != 0) {

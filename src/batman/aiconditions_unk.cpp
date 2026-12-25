@@ -35,9 +35,12 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_0058b6d0_api.h"
+#include "../gameapi/unk_005a2950_api.h"
 #include "../gameapi/unk_005caa40_api.h"
 #include "../gameapi/unk_005d4570_api.h"
 #include "../gameapi/unk_005e20c0_api.h"
+#include "../gameapi/unk_005f8a40_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_00642690_api.h"
 #include "../gameapi/unk_00663840_api.h"
 #include "../gameapi/utilities_unk_api.h"
@@ -62,6 +65,14 @@
 #include "unk_0042dc90_api.h"
 #include "unk_005a63c0_api.h"
 #include "unk_005be5b0_api.h"
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
 
 static i32 AtOnce_maxAttackers = 1;
 
@@ -927,11 +938,6 @@ struct Ai445World {
   char pad0[0x4784];
   void *tbl;
 };
-extern "C++" void GameObjectSetCanUse(Ai445Obj *obj, void *target, u8 action,
-                                      u8 b, f32 time);
-extern "C++" Ai445Entry *FUN_005e2220(void *t, Ai445Obj *p, i32 id, u8 a, u8 b,
-                                      void *cb);
-extern "C++" i32 FUN_005e22c0(Ai445Obj *p, u8 v);
 
 // Local views of APIOBJECT and its AI packet for the 2D creature separation
 // (offsets from the disassembly).
@@ -1148,21 +1154,22 @@ static inline i32 EntryReverse(Ai445Entry *e) {
 
 // FUNCTION: LEGOBATMAN 0x00445f00
 static i32 FUN_00445f00(Ai445Obj *o) {
-  GameObjectSetCanUse(o, 0, 6, 0, 1.0f);
+  GameObjectSetCanUse((GameObject_s *)o, 0, 6, 0, 1.0f);
   NUVEC d;
   d.x = o->x3a4 - o->x190;
   d.y = 0.0f;
   d.z = o->z3ac - o->z198;
   f32 mag = NuVecMag(&d);
   if (o->p15d0 != 0) {
-    i32 r = FUN_005e22c0(o, 2);
+    i32 r = FUN_005e22c0((Unk5e22c0 *)o, 2);
     if (r == 0) {
       o->p15d0 = 0;
     }
   }
   if (o->p15d0 == 0) {
-    o->p15d0 = FUN_005e2220(((Ai445World *)g_unk00960894)->tbl, o, o->f3ec,
-                            o->f3f0, 2, 0);
+    o->p15d0 = (Ai445Entry *)FUN_005e2220(
+        (Unk5e2220Table *)((Ai445World *)g_unk00960894)->tbl, (Unk5e22c0 *)o,
+        o->f3ec, o->f3f0, 2, 0);
   }
   i32 c;
   if (EntryReverse(o->p15d0)) {
@@ -1357,7 +1364,7 @@ static void FUN_00446470(Ai446470Obj *o) {
   }
   if (g_unk00960494 != -1 && o->b9db == g_unk00960494) {
     from = &o->pos958;
-    GameObjectSetCanUse((Ai445Obj *)o, NULL, 0xb, 0, 5.0f);
+    GameObjectSetCanUse((GameObject_s *)o, NULL, 0xb, 0, 5.0f);
   } else {
     from = &o->pos;
   }
@@ -2206,7 +2213,6 @@ struct Unk005cab70Obj;
 struct GIZDIG_s;
 void *CutScene_FindInst(cutsys_s *system, char *name);
 GIZDIG_s *GizDigs_FindDig(WORLDINFO_s *world, char *name);
-extern "C" i32 NuSpecialExistsFn(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x0093e144
 extern i32 force_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x0095ff24
@@ -3351,11 +3357,8 @@ extern i32 g_unk009c5a58;
 extern u8 g_unk009c5b57[17];
 
 extern "C++" GameObject_s *FUN_0042d1c0(u32 idx, void *arg);
-extern "C++" void FUN_00427150(struct Unk432c60Obj *obj);
 extern "C++" void FUN_005f52c0(GameObject_s *obj, i32 current);
 extern "C++" void InitSurfaceInfo(GameObject_s *obj);
-extern "C++" i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
-extern "C++" void FUN_004d9290(struct Unk4d9290 *o);
 extern "C++" i32 rtlDynamicSetType(i32 id, i32 type);
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" void AISysGetCharacterPathPos(struct AISYS *system,
@@ -3364,11 +3367,6 @@ extern "C++" void AISysGetCharacterPathPos(struct AISYS *system,
                                            i32 ground);
 extern "C++" void FUN_0063e260(void *c, void *b, void *a);
 extern "C++" void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
-extern "C++" void ResetRumble(struct RUMBLE_PACKET_RESOURCE *packet);
-extern "C++" void ComplexSockPosition(struct SOCKSYS *sock_sys, NUVEC *position,
-                                      i32 prior_sock, i32 prior_segment,
-                                      struct SOCKPOSITION *result);
-extern "C++" void ComplexSockAngles(struct SOCKROT *angles);
 extern "C++" void PortalGameObject(GameObject_s *object, i32 enabled,
                                    i32 update_room, i16 room,
                                    struct nugscn_s *scene);
@@ -3461,7 +3459,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
     object->alert_timer = 0.0f;
     object->timer_ecc = 0.0f;
     object->alert_target = NULL;
-    FUN_00427150((struct Unk432c60Obj *)obj);
+    InitPlayerAI((char *)obj);
     if (item != NULL) {
       if (item != (struct PLAYERITEMTYPE_s *)-1) {
         PlayerItems_AddItem(obj, item, NULL, 1, 1, 1,
@@ -3527,11 +3525,11 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
               0) {
         g_unk009693f0 = Door_NextSock;
       }
-      ComplexSockPosition(
-          (struct SOCKSYS *)((DynWorld *)g_unk00960894)->sock_sys,
-          &object->position, object->sock_index, object->sock_segment,
-          (struct SOCKPOSITION *)&object->sock_position);
-      ComplexSockAngles((struct SOCKROT *)&object->sock_angles);
+      ComplexSockPosition((SOCKSYS_s *)((DynWorld *)g_unk00960894)->sock_sys,
+                          &object->position, object->sock_index,
+                          object->sock_segment,
+                          (SOCKPOSITION_s *)&object->sock_position);
+      ComplexSockAngles((SOCKROT_s *)&object->sock_angles);
     }
     NuVecSinCosScale(&object->facing_direction.x, 1.0f, object->movement_angle);
     object->flags_ef0 &= ~0x400000;
@@ -3658,7 +3656,7 @@ struct PathPosPacket {
 
 // FUNCTION: LEGOBATMAN 0x00449a10
 void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
-                  nuvec_s *path_position, struct AIPATH *path) {
+                  nuvec_s *path_position, struct AIPATH *path, i32 mask) {
   if (system != NULL && position != NULL && path_info != NULL) {
     PathPosPacket packet;
     PathPosObject object;
@@ -4505,7 +4503,7 @@ void FUN_00449ff0(void) {
           if ((object->character_data->model_flags & 0x88) != 0) {
             object->pad->buttons_pressed |= g_unk0095f72c;
             object->respawn_timer = 0.0f;
-            GameObjectSetCanUse((Ai445Obj *)object, NULL, 5, 0, 1.0f);
+            GameObjectSetCanUse((GameObject_s *)object, NULL, 5, 0, 1.0f);
           } else if (FreePlay != 0) {
             hold_time = object->input_toggle_hold_time - FRAMETIME;
             object->input_toggle_hold_time = hold_time;
@@ -5071,8 +5069,6 @@ struct AILOCATOR {
   char pad0[0x10];
   nuvec_s position;
 };
-
-i32 qrand(void);
 
 // FUNCTION: LEGOBATMAN 0x0044caf0
 AILOCATOR *LocalGetRandomLocator(AILOCATOR **locators, i32 count,
@@ -6195,8 +6191,6 @@ void *Condition_IsVisibleInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   return name;
 }
 
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-
 // FUNCTION: LEGOBATMAN 0x0044d680
 f32 Condition_IsVisible(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char *str, void *argument) {
@@ -7143,8 +7137,6 @@ f32 Condition_ScriptParam(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-
 // FUNCTION: LEGOBATMAN 0x0044fff0
 void *Condition_AnimationFinishedInit(AISYS_s *sys, char *name,
                                       AISCRIPT_s *script) {
@@ -7401,12 +7393,10 @@ f32 Condition_Freeplay(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return (f32)FreePlay;
 }
 
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
-
 // FUNCTION: LEGOBATMAN 0x004506d0
 f32 Condition_MissionMode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *data) {
-  if (Mission_Active(NULL) != NULL)
+  if ((MISSIONDATA *)Mission_Active(NULL) != NULL)
     return 1.0f;
   return 0.0f;
 }

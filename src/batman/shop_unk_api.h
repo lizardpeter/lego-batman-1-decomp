@@ -19,3 +19,4 @@ void FUN_004eb810(char *s);
 void Unk004ecdb0(void);
 void Unk004ecea0(i32 index);
 void Unk004eced0(i32 index);
+i32 FUN_004e5960(void);

@@ -16,7 +16,9 @@
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/creaturecrate_unk_api.h"
 #include "../batman/gameobjects_unk_api.h"
+#include "../batman/unk_0041d1c0_api.h"
 #include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -24,6 +26,7 @@
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0063feb0_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006375b0
@@ -368,7 +371,6 @@ struct DynPathInfo;
 struct DynGroup;
 struct PLAYERITEMTYPE_s;
 struct AIPATHINFO;
-void InitPlayerAI(char *object);
 void TakeOverGameObject(GameObject_s *rider, GameObject_s *vehicle,
                         i32 blend_camera, i32 immediate);
 

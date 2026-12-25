@@ -962,7 +962,6 @@ void Obj00490af0ClearFlag(Obj00490af0 *o) {
 }
 
 struct ANIMPACKET_s;
-extern "C" i32 qrand(void);
 struct nupad_s;
 struct GameObject_s;
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
@@ -1152,9 +1151,6 @@ extern const f32 g_unk008510bc;
 extern const f32 g_unk00851af4;
 extern const f32 g_unk0093e70c;
 extern nuvec_s ShadNorm;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // FUNCTION: LEGOBATMAN 0x004910e0
 i32 FUN_004910e0(i16 *arg) {

@@ -55,3 +55,6 @@ extern "C" void NuTexAnimProgInit(TEXTURE_ANIM_PROGRAM *program);
 extern "C" void NuTexAnimProgAssembleEnd(TEXTURE_ANIM_PROGRAM *program);
 extern "C" i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name,
                              i32);
+extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
+extern "C" nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
+extern "C" i32 NuSpecialExistsFn(nuhspecial_s *sp);

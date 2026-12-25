@@ -115,15 +115,15 @@ typedef struct GIZBUILDIT_s {
   u16 b7 : 1; // 0x7e bit 7, s7c needs resolving in PostLoad
   u16 b8 : 1;
   u16 b9 : 1; // 0x7e bit 9
-} GIZBUILDIT;
+} GIZBUILDIT_s;
 
 typedef struct GIZBUILDITSYS_s {
-  GIZBUILDIT *buildits; // 0x00
-  u16 count;            // 0x04
-  u16 max;              // 0x06
-  u16 max_parts;        // 0x08
-  void *p0c;            // 0x0c
-  void *p10;            // 0x10
+  GIZBUILDIT_s *buildits; // 0x00
+  u16 count;              // 0x04
+  u16 max;                // 0x06
+  u16 max_parts;          // 0x08
+  void *p0c;              // 0x0c
+  void *p10;              // 0x10
 } GIZBUILDITSYS;
 
 typedef struct GIZBUILDITPROGRESS_s {
@@ -137,7 +137,7 @@ typedef struct GIZBUILDITPROGRESS_s {
 // GLOBAL: LEGOBATMAN 0x009604c8
 extern i32 g_unk009604c8; // the build-it special move
 // GLOBAL: LEGOBATMAN 0x00abe218
-extern void (*GizBuildIt_FinishFn)(GIZBUILDIT *buildit);
+extern void (*GizBuildIt_FinishFn)(GIZBUILDIT_s *buildit);
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 i32 Player_HasFastBuild(GameObject_s *player);
@@ -176,7 +176,7 @@ char *FUN_005cab70(Unk005cab70Obj *obj, const char *name) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cabd0
-static GameObject_s *BuildItFindActiveBuilder(GIZBUILDIT *buildit) {
+static GameObject_s *BuildItFindActiveBuilder(GIZBUILDIT_s *buildit) {
   i32 index;
   if (g_unk009604c8 == -1) {
     return NULL;
@@ -218,7 +218,7 @@ extern nuvec_s v001;
 // The nearest build-it in reach. mode 1: only ones nobody is building;
 // mode 2: any.
 // FUNCTION: LEGOBATMAN 0x005cac90
-GIZBUILDIT *FUN_005cac90(WORLDINFO_s *world, GameObject_s *player, i32 mode) {
+GIZBUILDIT_s *FUN_005cac90(WORLDINFO_s *world, GameObject_s *player, i32 mode) {
   if (world->giz_buildit_sys == NULL || player == NULL) {
     return NULL;
   }
@@ -226,10 +226,10 @@ GIZBUILDIT *FUN_005cac90(WORLDINFO_s *world, GameObject_s *player, i32 mode) {
   f32 lower_y = player->lower_position.y;
   f32 upper_y = player->upper_position.y;
   f32 nearest_distance = 1000000.0f;
-  GIZBUILDIT *nearest = NULL;
+  GIZBUILDIT_s *nearest = NULL;
   nuvec_s direction;
   NuVecRotateY(&direction, &v001, (u16)player->facing_angle);
-  GIZBUILDIT *buildit = world->giz_buildit_sys->buildits;
+  GIZBUILDIT_s *buildit = world->giz_buildit_sys->buildits;
   for (i32 i = 0; i < world->giz_buildit_sys->count; i++, buildit++) {
     if (mode != 2) {
       if (!buildit->visible || !buildit->active ||
@@ -271,10 +271,10 @@ GIZBUILDIT *FUN_005cac90(WORLDINFO_s *world, GameObject_s *player, i32 mode) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cae80
-GIZBUILDIT *FUN_005cae80(WORLDINFO_s *world) {
+GIZBUILDIT_s *FUN_005cae80(WORLDINFO_s *world) {
   GIZBUILDITSYS *system = world->giz_buildit_sys;
   if (system != NULL) {
-    GIZBUILDIT *buildit = system->buildits;
+    GIZBUILDIT_s *buildit = system->buildits;
     i32 count = system->count;
     for (i32 index = 0; index < count; ++index, ++buildit) {
       u16 flags = *(u16 *)((u8 *)buildit + 0x7e);
@@ -288,7 +288,7 @@ GIZBUILDIT *FUN_005cae80(WORLDINFO_s *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005caed0
-i32 Unk_005caed0(GIZBUILDIT *buildit) {
+i32 Unk_005caed0(GIZBUILDIT_s *buildit) {
   if (buildit != NULL && buildit->built_object_count == 0 &&
       buildit->b72 == 0) {
     return 1;
@@ -304,7 +304,7 @@ int IsByte71Two(Byte71View *p) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005caf10
-void Unk_005caf10(GIZBUILDIT *buildit) {
+void Unk_005caf10(GIZBUILDIT_s *buildit) {
   if (buildit != NULL) {
     if (buildit->p18 == NULL) {
       GameAnimSet_SetVisibility((GAMEANIMSET_s *)buildit->parts, 0);
@@ -340,7 +340,7 @@ void FUN_005caf40(Unk5caf40Obj *self, void *o) {
 
 extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
-// Build-it anim pieces: the object list of a GIZBUILDIT's anim set.
+// Build-it anim pieces: the object list of a GIZBUILDIT_s's anim set.
 struct BuildItAnimData {
   NUMTX start_mtx; // 0x00
   NUMTX end_mtx;   // 0x40
@@ -366,7 +366,7 @@ void NuRndrEndReflectionRender(void);
 
 // Flies a piece towards its place while the player builds.
 // FUNCTION: LEGOBATMAN 0x005caf90
-void FUN_005caf90(GIZBUILDIT *buildit, BuildItPiece *piece) {
+void FUN_005caf90(GIZBUILDIT_s *buildit, BuildItPiece *piece) {
   BuildItAnimData *data = piece->data;
   f32 progress = 1.0f - NuFdiv(buildit->step_timer, buildit->step_duration);
   NUMTX *draw;
@@ -413,11 +413,11 @@ void FUN_005caf90(GIZBUILDIT *buildit, BuildItPiece *piece) {
   }
 }
 
-#define BUILDIT_OF(o) ((GIZBUILDIT *)(o)->techno)
+#define BUILDIT_OF(o) ((GIZBUILDIT_s *)(o)->techno)
 
 // FUNCTION: LEGOBATMAN 0x005cb1f0
 void GizDrawBuildItPiece(GameObject_s *object, i32 draw_reflection) {
-  GIZBUILDIT *buildit;
+  GIZBUILDIT_s *buildit;
   BuildItPiece *piece;
   BuildItAnimData *data;
   f32 progress;
@@ -537,7 +537,7 @@ void GizGetBuildItPlayerPos(GameObject_s *player, nuvec_s *position,
 }
 
 // FUNCTION: LEGOBATMAN 0x005cb680
-void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT *buildit) {
+void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT_s *buildit) {
   BuildItAnimData *data;
   BuildItPiece *object;
   nuvec_s maximum = v000;
@@ -615,7 +615,7 @@ void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT *buildit) {
 
 // FUNCTION: LEGOBATMAN 0x005cbd70
 void GizBuildItPushAwayFromEnd(GameObject_s *player) {
-  GIZBUILDIT *buildit;
+  GIZBUILDIT_s *buildit;
   BuildItAnimData *data;
   nuvec_s centre;
   nuvec_s end_position;
@@ -715,12 +715,12 @@ void GizBuildItPushAwayFromEnd(GameObject_s *player) {
 f32 GizBuildItMul(GameObject_s *player) {
   if ((player->b1fc & 0x80) && Player_HasFastBuild(player))
     return 3.0f;
-  GIZBUILDIT *buildit;
+  GIZBUILDIT_s *buildit;
   i32 amount;
   i32 completed;
   i32 total;
   amount = player->b9da;
-  buildit = (GIZBUILDIT *)player->techno;
+  buildit = (GIZBUILDIT_s *)player->techno;
   completed = buildit->built_object_count - amount;
   total = buildit->anim_object_count;
   if (completed + amount >= (total + completed) / 2)
@@ -745,7 +745,7 @@ void GizBuildIts_PostLoad(void *world, void *sys_ptr) {
   GIZBUILDITSYS *sys = (GIZBUILDITSYS *)sys_ptr;
   if (sys == NULL)
     return;
-  GIZBUILDIT *buildit = sys->buildits;
+  GIZBUILDIT_s *buildit = sys->buildits;
   for (i32 i = 0; i < sys->count; i++, buildit++) {
     if (buildit->b7) {
       buildit->s7c =
@@ -762,8 +762,8 @@ void *GizBuildIts_ReserveBufferSpace(void *world_ptr) {
       &world->buf104, &world->bufEnd108, sizeof(GIZBUILDITSYS));
   sys->max = world->current_level->max_buildits;
   sys->max_parts = world->current_level->max_buildit_objects;
-  sys->buildits = (GIZBUILDIT *)GameBufferAlloc(
-      &world->buf104, &world->bufEnd108, sys->max * sizeof(GIZBUILDIT));
+  sys->buildits = (GIZBUILDIT_s *)GameBufferAlloc(
+      &world->buf104, &world->bufEnd108, sys->max * sizeof(GIZBUILDIT_s));
   sys->p0c = GameAnimSet_CreateObjectPool(&world->buf104, &world->bufEnd108,
                                           200, sys->max_parts);
   sys->p10 =
@@ -777,7 +777,7 @@ void *GizBuildIts_ReserveBufferSpace(void *world_ptr) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cc340
-void GizBuildit_SetVisibility(GIZBUILDIT *buildit, i32 visible) {
+void GizBuildit_SetVisibility(GIZBUILDIT_s *buildit, i32 visible) {
   if (buildit != NULL) {
     GameAnimSet_SetVisibility((GAMEANIMSET_s *)buildit->parts, visible);
     buildit->visible = visible != 0;
@@ -787,13 +787,13 @@ void GizBuildit_SetVisibility(GIZBUILDIT *buildit, i32 visible) {
 // FUNCTION: LEGOBATMAN 0x005cc380
 void GizmoBuildit_SetVisibility(GIZMO *gizmo, i32 visible) {
   if (gizmo != NULL)
-    GizBuildit_SetVisibility((GIZBUILDIT *)gizmo->object, visible);
+    GizBuildit_SetVisibility((GIZBUILDIT_s *)gizmo->object, visible);
 }
 
 // FUNCTION: LEGOBATMAN 0x005cc3c0
 nuvec_s *GizmoBuildit_GetPos(GIZMO *gizmo) {
   if (gizmo != NULL && gizmo->object != NULL)
-    return &((GIZBUILDIT *)gizmo->object)->position;
+    return &((GIZBUILDIT_s *)gizmo->object)->position;
   return NULL;
 }
 
@@ -817,7 +817,7 @@ typedef struct BUILDITANIMSET_s {
 extern "C" void *memset(void *, int, unsigned int);
 
 // FUNCTION: LEGOBATMAN 0x005cc3e0
-void GizBuildit_Reset(GIZBUILDIT *buildit, WORLDINFO_s *world) {
+void GizBuildit_Reset(GIZBUILDIT_s *buildit, WORLDINFO_s *world) {
   buildit->active = 1;
   buildit->visible = 1;
   buildit->b9 = 0;
@@ -849,9 +849,9 @@ void GizBuildit_Reset(GIZBUILDIT *buildit, WORLDINFO_s *world) {
                &evaluated, 1);
       data->start_mtx = evaluated;
       if (buildit->p18 != NULL) {
-        data->start_mtx.m30 -= ((GIZBUILDIT *)buildit->p18)->v1c.x;
-        data->start_mtx.m31 -= ((GIZBUILDIT *)buildit->p18)->v1c.y;
-        data->start_mtx.m32 -= ((GIZBUILDIT *)buildit->p18)->v1c.z;
+        data->start_mtx.m30 -= ((GIZBUILDIT_s *)buildit->p18)->v1c.x;
+        data->start_mtx.m31 -= ((GIZBUILDIT_s *)buildit->p18)->v1c.y;
+        data->start_mtx.m32 -= ((GIZBUILDIT_s *)buildit->p18)->v1c.z;
         NuMtxRotateY(&data->start_mtx, (u16)buildit->s78);
         data->start_mtx.m30 = buildit->v1c.x + data->start_mtx.m30;
         data->start_mtx.m31 = buildit->v1c.y + data->start_mtx.m31;
@@ -862,9 +862,9 @@ void GizBuildit_Reset(GIZBUILDIT *buildit, WORLDINFO_s *world) {
                1);
       data->end_mtx = evaluated;
       if (buildit->p18 != NULL) {
-        data->end_mtx.m30 -= ((GIZBUILDIT *)buildit->p18)->v1c.x;
-        data->end_mtx.m31 -= ((GIZBUILDIT *)buildit->p18)->v1c.y;
-        data->end_mtx.m32 -= ((GIZBUILDIT *)buildit->p18)->v1c.z;
+        data->end_mtx.m30 -= ((GIZBUILDIT_s *)buildit->p18)->v1c.x;
+        data->end_mtx.m31 -= ((GIZBUILDIT_s *)buildit->p18)->v1c.y;
+        data->end_mtx.m32 -= ((GIZBUILDIT_s *)buildit->p18)->v1c.z;
         NuMtxRotateY(&data->end_mtx, (u16)buildit->s78);
         data->end_mtx.m30 = buildit->v1c.x + data->end_mtx.m30;
         data->end_mtx.m31 = buildit->v1c.y + data->end_mtx.m31;
@@ -930,7 +930,7 @@ void GizBuildit_Reset(GIZBUILDIT *buildit, WORLDINFO_s *world) {
 void GizBuildIts_Reset(void *world, void *sys_ptr, void *progress_ptr) {
   GIZBUILDITSYS *sys = (GIZBUILDITSYS *)sys_ptr;
   GIZBUILDITPROGRESS *progress = (GIZBUILDITPROGRESS *)progress_ptr;
-  GIZBUILDIT *buildit = sys->buildits;
+  GIZBUILDIT_s *buildit = sys->buildits;
   for (i32 i = 0; i < sys->count; i++, buildit++) {
     GizBuildit_Reset(buildit, (WORLDINFO_s *)world);
     if (progress != NULL && i < 64) {
@@ -950,7 +950,7 @@ void GizBuildIts_EarlyUpdate(void *world, void *sys_ptr, f32 dt) {
   GIZBUILDITSYS *sys = (GIZBUILDITSYS *)sys_ptr;
   if (sys == NULL)
     return;
-  GIZBUILDIT *buildit = sys->buildits;
+  GIZBUILDIT_s *buildit = sys->buildits;
   for (i32 i = 0; i < sys->count; i++, buildit++) {
     buildit->b2 = 0;
     buildit->b72 = 0;
@@ -976,7 +976,7 @@ i32 FUN_005cc900(Unk5cc900Obj *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00abe214
-extern void (*g_unk00abe214)(WORLDINFO_s *world, GIZBUILDIT *buildit,
+extern void (*g_unk00abe214)(WORLDINFO_s *world, GIZBUILDIT_s *buildit,
                              i32 reflect);
 
 // FUNCTION: LEGOBATMAN 0x005cca60
@@ -986,7 +986,7 @@ void GizBuildIts_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
   NUMTX matrix;
   if (sys == NULL)
     return;
-  GIZBUILDIT *buildit = sys->buildits;
+  GIZBUILDIT_s *buildit = sys->buildits;
   for (i32 i = 0; i < sys->count; i++, buildit++) {
     if (!buildit->visible ||
         (buildit->room_index >= 0 && world->p2ad8[buildit->room_index] == 0))
@@ -1075,7 +1075,7 @@ extern nuvec_s v000;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005cc940
-void GizBuildIt_KillParts(GIZBUILDIT *buildit) {
+void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   nuvec_s velocity;
   KPObj *object;
   if (buildit == NULL) {
@@ -1134,12 +1134,12 @@ void GizBuildIts_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world,
 
 // FUNCTION: LEGOBATMAN 0x005cccb0
 char *GizmoBuildit_GetGizmoName(GIZMO *gizmo) {
-  return gizmo != NULL ? ((GIZBUILDIT *)gizmo->object)->name : NULL;
+  return gizmo != NULL ? ((GIZBUILDIT_s *)gizmo->object)->name : NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x005cccc0
 i32 GizmoBuildit_GetOutput(GIZMO *gizmo, i32 a, i32 b) {
-  GIZBUILDIT *buildit = (GIZBUILDIT *)gizmo->object;
+  GIZBUILDIT_s *buildit = (GIZBUILDIT_s *)gizmo->object;
   if (((buildit->visible && buildit->active) || b != 0) &&
       buildit->build_state == 2)
     return 1;
@@ -1178,7 +1178,7 @@ void GizBuildIts_StoreProgress(void *world, void *sys_ptr, void *progress_ptr) {
   if (progress == NULL)
     return;
   GizBuildIts_ClearProgress(NULL, progress);
-  GIZBUILDIT *buildit = sys->buildits;
+  GIZBUILDIT_s *buildit = sys->buildits;
   for (i32 i = 0; i < sys->count; i++, buildit++) {
     if (i >= 64)
       break;
@@ -1201,7 +1201,7 @@ u32 GizBuildIts_TotalScore(void *world) {
   u32 total = 0;
   GIZBUILDITSYS *sys = ((WORLDINFO_s *)world)->giz_buildit_sys;
   if (sys != NULL) {
-    GIZBUILDIT *buildit = sys->buildits;
+    GIZBUILDIT_s *buildit = sys->buildits;
     if (buildit != NULL) {
       for (i32 i = 0; i < sys->count; i++, buildit++)
         total += buildit->completion_score;
@@ -1211,7 +1211,7 @@ u32 GizBuildIts_TotalScore(void *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cce70
-void GizBuildIt_Finish(GIZBUILDIT *buildit) {
+void GizBuildIt_Finish(GIZBUILDIT_s *buildit) {
   buildit->build_state = 2;
   if (buildit->turn_off_when_complete) {
     if (buildit->p18 == NULL)
@@ -1223,7 +1223,7 @@ void GizBuildIt_Finish(GIZBUILDIT *buildit) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cceb0
-void GizBuildIt_SetStepTime(GIZBUILDIT *buildit, GameObject_s *player) {
+void GizBuildIt_SetStepTime(GIZBUILDIT_s *buildit, GameObject_s *player) {
   buildit->step_duration = 0.3f;
   if (player != NULL)
     buildit->step_duration /= GizBuildItMul(player);
@@ -1327,7 +1327,7 @@ void GizBuildIt_SetToStart(Unk5ccee0Obj *obj, i32 a, i32 b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cd0b0
-void FUN_005cd0b0(GIZBUILDIT *buildit) {
+void FUN_005cd0b0(GIZBUILDIT_s *buildit) {
   if (buildit == NULL)
     return;
   buildit->visible = 1;
@@ -1366,7 +1366,7 @@ i32 GizBuildIts_Load(void *world_ptr, void *sys_ptr) {
   u8 version = EdFileReadChar();
   sys->count = EdFileReadShort();
   if (sys->count != 0) {
-    GIZBUILDIT *b = sys->buildits;
+    GIZBUILDIT_s *b = sys->buildits;
     for (i32 i = 0; i < sys->count; i++, b++) {
       EdFileRead(b->name, 0x10);
       EdFileReadNuVec(&b->v1c);
@@ -1454,7 +1454,7 @@ struct SetPosSpecial;
 void GizmoBuildit_Activate(GIZMO *gizmo, i32 active) {
   if (gizmo == NULL)
     return;
-  GIZBUILDIT *buildit = (GIZBUILDIT *)gizmo->object;
+  GIZBUILDIT_s *buildit = (GIZBUILDIT_s *)gizmo->object;
   buildit->active = active != 0;
   if (!buildit->active)
     return;
@@ -1487,10 +1487,7 @@ void GizmoBuildit_Activate(GIZMO *gizmo, i32 active) {
   }
 }
 
-extern "C" {
-nuvec_s *NuSpecialGetDrawPos(void *special);
-void NuSpecialSetVisibility(void *special, i32 visible);
-}
+extern "C" {}
 void Hint_SetComplete(i32 id);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32);
 void NewBuzzFrames(void *pad, i32 frames, i32);
@@ -1504,7 +1501,7 @@ extern f32 GIZBUILDITWOBBLEJUMPHEIGHT;
 // GLOBAL: LEGOBATMAN 0x00abe204
 extern f32 BuilditHopSfxWait;
 // GLOBAL: LEGOBATMAN 0x00abe20c
-extern void (*g_unk00abe20c)(GIZBUILDIT *buildit);
+extern void (*g_unk00abe20c)(GIZBUILDIT_s *buildit);
 
 // A set piece with its running animation (Unk5ccee0Part with the special).
 struct BuildItAnimPiece {
@@ -1526,7 +1523,7 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
   static i32 shown_piece = -1;
   WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
   GIZBUILDITSYS *sys = (GIZBUILDITSYS *)sys_ptr;
-  GIZBUILDIT *buildit;
+  GIZBUILDIT_s *buildit;
   nuvec_s displacement;
   nuvec_s reward_direction;
   nuvec_s finish_position;
@@ -1654,7 +1651,9 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
               EvalAnim2((nuhspecial_s *)&piece->special,
                         piece->instance_animation->ltime);
             }
-            GameAudio_PlaySfx(0x4e, NuSpecialGetDrawPos(&piece->special), 0, 0);
+            GameAudio_PlaySfx(
+                0x4e, NuSpecialGetDrawPos((nuhspecial_s *)&piece->special), 0,
+                0);
             NuSpecialSetDrawPos(
                 (SetPosSpecial *)&piece->special,
                 &NuSpecialGetPos((nuhspecial_s *)&piece->special)->x);
@@ -1681,7 +1680,7 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
           if (previous_timer == buildit->step_duration) {
             AddGameDebris((APIDEBRISSYS_s *)world->p138,
                           g_unk00960a2c[qrand() / (0xffff / g_unk00960a28 + 1)],
-                          NuSpecialGetDrawPos(&piece->special));
+                          NuSpecialGetDrawPos((nuhspecial_s *)&piece->special));
           }
           FUN_005caf90(buildit, (BuildItPiece *)piece);
         }
@@ -1703,7 +1702,9 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
             piece->instance_animation->ltime = piece->end_frame;
             EvalAnim2((nuhspecial_s *)&piece->special,
                       piece->instance_animation->ltime);
-            GameAudio_PlaySfx(0x4e, NuSpecialGetDrawPos(&piece->special), 0, 0);
+            GameAudio_PlaySfx(
+                0x4e, NuSpecialGetDrawPos((nuhspecial_s *)&piece->special), 0,
+                0);
           }
           ++buildit->built_object_count;
           if (buildit->built_object_count == buildit->anim_object_count) {
@@ -1754,7 +1755,7 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
           if (previous_timer == buildit->step_duration) {
             AddGameDebris((APIDEBRISSYS_s *)world->p138,
                           g_unk00960a2c[qrand() / (0xffff / g_unk00960a28 + 1)],
-                          NuSpecialGetDrawPos(&piece->special));
+                          NuSpecialGetDrawPos((nuhspecial_s *)&piece->special));
           }
           if (buildit->p18 == NULL) {
             NuSpecialSetVisibility(&piece->special, 0);
@@ -1903,7 +1904,7 @@ extern BuildItMoveBoltSys *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00961944
 extern i16 g_unk00961944; // build animation
 // GLOBAL: LEGOBATMAN 0x00abe210
-extern i32 (*GizBuildIt_CanStartBuildingFn)(GIZBUILDIT *buildit,
+extern i32 (*GizBuildIt_CanStartBuildingFn)(GIZBUILDIT_s *buildit,
                                             GameObject_s *player);
 
 struct ANIMPACKET_s;
@@ -1912,8 +1913,8 @@ struct ANIMPACKET_s;
 
 // FUNCTION: LEGOBATMAN 0x005ce350
 void BuildIt_MoveCode(GameObject_s *player) {
-  GIZBUILDIT *buildit;
-  GIZBUILDIT *target;
+  GIZBUILDIT_s *buildit;
+  GIZBUILDIT_s *target;
   f32 timer;
   if (g_unk009604c8 == -1) {
     return;
@@ -1934,7 +1935,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
             NULL) {
       return;
     }
-    buildit = (GIZBUILDIT *)player->techno;
+    buildit = (GIZBUILDIT_s *)player->techno;
     if (buildit->build_state == 0 &&
         (BI_OFS(u32, player->p112c, 4) & g_unk0095f730) &&
         (f64)player->f98c < (f64)0.2f) {
@@ -1954,7 +1955,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
       }
     }
     if (player->b9db != -1) {
-      ((GIZBUILDIT *)player->techno)->b72 = 1;
+      ((GIZBUILDIT_s *)player->techno)->b72 = 1;
       BI_OFS(u16, player->techno, 0x7e) |= 4;
     }
     return;

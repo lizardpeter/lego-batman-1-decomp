@@ -91,8 +91,6 @@ struct Unk0050d450Area;
 struct WORLDINFO_s;
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 extern "C" void *memset(void *dst, int c, unsigned int n);
-i32 NuSpecialExistsFn(void *sp);
-void *GizmoFindByName(void *sys, i32 type, char *name);
 extern Unk0050db90Tgt *g_unk009ca264;
 extern void *gizaimessagesys;
 // GLOBAL: LEGOBATMAN 0x009ceff8
@@ -187,10 +185,10 @@ void SlumsB_Init(WORLDINFO_s *world_) {
       sprintf(buf, "dot_on_%d", g_unk009cf3cc + 1);
     NuSpecialFind((nugscn_s *)world->scene,
                   (nuhspecial_s *)&g_9cf2fc[g_unk009cf3cc], buf, 1);
-    if (!NuSpecialExistsFn(&g_9ceffc[g_unk009cf3cc]) ||
-        !NuSpecialExistsFn(&g_9cf0bc[g_unk009cf3cc]) ||
-        !NuSpecialExistsFn(&g_9cf17c[g_unk009cf3cc]) ||
-        !NuSpecialExistsFn(&g_9cf23c[g_unk009cf3cc])) {
+    if (!NuSpecialExistsFn((nuhspecial_s *)&g_9ceffc[g_unk009cf3cc]) ||
+        !NuSpecialExistsFn((nuhspecial_s *)&g_9cf0bc[g_unk009cf3cc]) ||
+        !NuSpecialExistsFn((nuhspecial_s *)&g_9cf17c[g_unk009cf3cc]) ||
+        !NuSpecialExistsFn((nuhspecial_s *)&g_9cf23c[g_unk009cf3cc])) {
       break;
     }
     g_unk009cf3cc++;
@@ -227,7 +225,8 @@ void SlumsB_Init(WORLDINFO_s *world_) {
                   1);
     if (g_9cb33c == 0) {
       sprintf(buf, "disco_off%d", i + 1);
-      g_9cf3ec[i] = GizmoFindByName(world->gizmo_sys, g_93e144, buf);
+      g_9cf3ec[i] =
+          GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys, g_93e144, buf);
     }
   }
   g_9cedb8 = 0;
@@ -276,7 +275,6 @@ void SetGizAIMessageValue(GIZAIMESSAGESYS_s *sys, char const *name, f32 value,
 // The setter leaves the message it found in eax.
 typedef void *(*Unk00663810Fn)(GIZAIMESSAGESYS_s *, char const *, f32,
                                GIZAIMESSAGE_s *);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 // FUNCTION: LEGOBATMAN 0x0050c6d0
 void SlumsB_Reset(WORLDINFO_s *world_) {
@@ -352,8 +350,6 @@ struct Unk0050d330Mtx {
 struct nuhspecial_s;
 struct GIZMOSYS_s;
 struct GIZMO_s;
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 void PlaySfx(char *name, struct nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x009cf402
 extern i16 g_unk009cf402;
@@ -786,10 +782,10 @@ void ChemicalWorks_A_Reset(WORLDINFO_s *world_) {
     }
   }
   Unk50c100World *world = (Unk50c100World *)world_;
-  g_unk009ca180 =
-      GizmoFindByName(world->gizmo_sys, pickup_gizmotype_id, "m_pup1");
-  g_unk009ca184 = GizmoFindByName(world->gizmo_sys, minicut_gizmotype_id,
-                                  "Mini_StationOpe");
+  g_unk009ca180 = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
+                                  pickup_gizmotype_id, "m_pup1");
+  g_unk009ca184 = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
+                                  minicut_gizmotype_id, "Mini_StationOpe");
   g_unk009ca128 = (GIZOBSTACLE *)GizObstacle_FindByName(
       (GIZOBSTACLESYS_s *)world->obstacle_sys, "obst_GoopStatio");
   g_unk009c9fd0 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
@@ -813,7 +809,6 @@ struct Unk0050d800Locator {
 };
 void InitSurfaceInfo(GameObject_s *game_object);
 struct Unk5f8e80View;
-i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);
 extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x0050d800
@@ -925,8 +920,6 @@ struct Unk0050dcd0Obj {
 };
 extern char g_unk009c59e4[];
 extern f32 brickimpactwait;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 
 extern u32 g_unk009623b4;
 extern u32 g_unk00aca1f4;
@@ -1118,7 +1111,6 @@ struct GAMEANIMSET;
 struct SetPosSpecial;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x009ceff5

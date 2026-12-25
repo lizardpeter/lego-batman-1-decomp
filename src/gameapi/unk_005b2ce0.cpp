@@ -16,6 +16,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -251,7 +252,6 @@ extern "C" f32 EdFileReadFloat(void);
 extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" char EdFileReadChar(void);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 void GameAnimSet_RemoveAllObjects(GAMEANIMSET_s *set);
 static i32 SpinnerFindSpecial(WORLDINFO_s *world, nuhspecial_s *special,
                               char *name);
@@ -506,7 +506,6 @@ void GizSpinners_InitTerrain(WORLDINFO_s *world) {
   }
 }
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
 i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane,
@@ -1042,9 +1041,6 @@ void GizSpinner_ClearProgress(void *world, void *progress_ptr) {
 
 extern "C" void NewTerrPlatformsOff(void);
 extern "C" i32 ShadowInfo(void);
-int NuSpecialExistsFn(nuhspecial_s *sp);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
@@ -1454,7 +1450,6 @@ i32 GizSpinner_GetOutput(GIZMO *gizmo, i32 output, i32 b) {
 }
 
 extern "C" f32 NuFsqrt(f32 f);
-i32 qrand(void);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
@@ -1714,7 +1709,6 @@ struct SpinnerDebrisSys {
   SpinnerDebris *entries;
 };
 
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 

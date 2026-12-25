@@ -173,11 +173,13 @@ static char g_nuFileAppDirectory[256];
 extern "C" char *strcpy(char *dst, const char *src);
 #pragma intrinsic(strcpy)
 
+// Nothing calls these two; the PS suffix is made up, as the names without it
+// belong to 0x006d9130 and 0x006d9160.
 // FUNCTION: LEGOBATMAN 0x006e3370
-void NuFileSetAppDirectory(char *dir) { strcpy(g_nuFileAppDirectory, dir); }
+void NuFileSetAppDirectoryPS(char *dir) { strcpy(g_nuFileAppDirectory, dir); }
 
 // FUNCTION: LEGOBATMAN 0x006e3390
-void NuFileGetAppDirectory(char *dir) { strcpy(dir, g_nuFileAppDirectory); }
+void NuFileGetAppDirectoryPS(char *dir) { strcpy(dir, g_nuFileAppDirectory); }
 
 // Expands a file name through the device layer (dst, src, size).
 

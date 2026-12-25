@@ -18,6 +18,8 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004f28c0
@@ -453,7 +455,6 @@ struct ANIMPACKET_s;
 struct GIZMOBLOWUP_s;
 i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-i32 qrand(void);
 void NewBuzzFrames(void *pad, i32 frames, i32 arg);
 void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00937270

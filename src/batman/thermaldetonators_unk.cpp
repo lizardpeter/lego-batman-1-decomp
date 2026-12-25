@@ -26,6 +26,7 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "move_unk_api.h"
@@ -54,8 +55,6 @@ extern "C" f32 EShadY; // C data in terrain.c (Mac: _EShadY)
 extern f32 g_unk009ca98c;
 
 extern "C" void NewTerrPlatformsOff(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
 

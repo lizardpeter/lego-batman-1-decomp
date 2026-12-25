@@ -21,6 +21,7 @@
 
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "pc/NuMovieGrab_PC_api.h"
 #include "unk_006f3b70_api.h"
 
@@ -91,7 +92,6 @@ extern "C" int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name,
 }
 
 extern int special_debug;
-void FUN_006fced0(...);
 
 // FUNCTION: LEGOBATMAN 0x0070eee0
 static int NuSpecialFindMultiWC(nuhspecial_s *dest, nugscn_s *scene,
@@ -122,7 +122,7 @@ static int NuSpecialFindMultiWC(nuhspecial_s *dest, nugscn_s *scene,
     }
   }
   if (flags != 0 && special_debug != 0)
-    FUN_006fced0(pattern);
+    Unk_006fced0(pattern);
   return count;
 }
 // FUNCTION: LEGOBATMAN 0x0070efa0
@@ -163,10 +163,10 @@ int NuSpecialFindWildcards(nugscn_s *scene, nuhspecial_s *dest,
       }
     }
     if (flags != 0 && special_debug != 0)
-      FUN_006fced0(pattern);
+      Unk_006fced0(pattern);
     return count;
   }
-  FUN_006fced0();
+  Unk_006fced0();
   return 0;
 }
 
@@ -188,7 +188,7 @@ static int NuSpecialFindMulti(nuhspecial_s *dest, nugscn_s *scene,
     }
   }
   if (flags != 0 && special_debug != 0)
-    FUN_006fced0(pattern);
+    Unk_006fced0(pattern);
   return count;
 }
 
@@ -217,10 +217,10 @@ int NuSpecialFindSubstr(nugscn_s *scene, nuhspecial_s *dest, char *pattern,
       }
     }
     if (flags != 0 && special_debug != 0)
-      FUN_006fced0(pattern);
+      Unk_006fced0(pattern);
     return count;
   }
-  FUN_006fced0();
+  Unk_006fced0();
   return 0;
 }
 
@@ -248,7 +248,7 @@ extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f270
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp) {
+extern "C" nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp) {
   nuinstance_s *info;
   nuinstanim_s *anim;
   if (sp->display_special) {
@@ -334,7 +334,7 @@ void NuSpecialVertexOffsets(int count, unsigned int offsets) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f3a0
-int NuSpecialExistsFn(nuhspecial_s *sp) {
+extern "C" int NuSpecialExistsFn(nuhspecial_s *sp) {
   if (sp && (sp->special || sp->display_special))
     return 1;
   return 0;
@@ -565,7 +565,6 @@ int NuSpecialGetNumSpecials(nugscn_s *scene) {
 
 // 0x006fced0 is a lone `ret` (debug report compiled out); extern here keeps
 // the call (the static copy below is only seen after this function).
-void NuErrorUnk006fced0(void);
 
 // FUNCTION: LEGOBATMAN 0x0070f7d0
 int NuSpecialGetFirst(nugscn_s *scene, nuhspecial_s *special, int flags) {
@@ -585,7 +584,7 @@ int NuSpecialGetFirst(nugscn_s *scene, nuhspecial_s *special, int flags) {
   special->special = 0;
   special->display_special = 0;
   if (flags != 0)
-    NuErrorUnk006fced0();
+    Unk_006fced0();
   return 0;
 }
 

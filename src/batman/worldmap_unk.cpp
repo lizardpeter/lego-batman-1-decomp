@@ -13,6 +13,7 @@
 #include "../gameapi/supercounter_unk_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "aiconditions_unk_api.h"
 #include "hub_unk_api.h"
@@ -149,7 +150,6 @@ public:
 // GLOBAL: LEGOBATMAN 0x00ad2af8
 extern DynamicMaterialManager g_dynamicMaterialManager;
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 extern "C" WMMTL_s *NuSpecialGetMtl(nuhspecial_s *special, int index);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 

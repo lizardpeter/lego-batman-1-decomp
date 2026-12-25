@@ -35,6 +35,7 @@
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -1502,8 +1503,6 @@ void EvalAnim2(nuhspecial_s *special, float frame) {
   NuSpecialUpdate(special);
 }
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-
 // FUNCTION: LEGOBATMAN 0x005b1100
 void SetAnimFrame(nuhspecial_s *special, f32 frame) {
   numtx_s matrix;
@@ -1607,7 +1606,6 @@ void DrawRectRGBA(float x, float y, float width, float height, u32 colour,
 
 // Names after saga (0x7163a0, 0x6edd70).
 
-i32 NuFParGetWord(NUFPAR *parser);
 // Name after saga (0x7121a0).
 
 // GLOBAL: LEGOBATMAN 0x00a958a4

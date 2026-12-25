@@ -13,6 +13,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "gameobjects_unk_api.h"
+#include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004117f0
@@ -39,7 +40,7 @@ struct GameObject_s;
 struct AISYS_s;
 i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
                       i32 *d, i32 *e, i32 f);
-void Ledge_AttachTo(void *o, i32 hit, f32 *pos, i32 v);
+i32 Ledge_AttachTo(struct Unk5e1230Obj *o, u32 hit, nuvec_s *pos, u16 v);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
 struct nuhspecial_s;
@@ -55,16 +56,10 @@ i32 FUN_00411890(GameObject_s *o);
 i32 FUN_0044c150(GameObject_s *object, TeleportNodeView *node, i32 tightrope,
                  i32 (*callback)(GameObject_s *));
 i32 FUN_004121f0(void *self, void *p2, void *p3);
-Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, i32 id, u8 a,
-                             u8 b, Unk5e2220Cb cb);
-i32 FUN_005e22c0(Unk5e22c0 *p, u8 v);
 i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);
 void UnkAISet(UnkAIResetView *o, u32 a, u32 b, u8 c);
 void UnkAIReset(UnkAIResetView *o);
-void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action, u8 b,
-                         f32 time);
 i32 FUN_005adb00(TechnoView_005adb00 *t);
-i32 NuSpecialExistsFn(nuhspecial_s *special);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern char *WORLD_;
 // GLOBAL: LEGOBATMAN 0x0096048c
@@ -115,7 +110,7 @@ extern nuvec_s v000;
     loc[2] = UAT(o, 0x88, u32);                                                \
     hit = Ledge_AttachPoint(o, WORLD_, (f32 *)loc, 0, 0, &out, 0, 0, 0);       \
     if (hit != 0)                                                              \
-      Ledge_AttachTo(o, hit, (f32 *)loc, out);                                 \
+      Ledge_AttachTo((Unk5e1230Obj *)o, hit, (nuvec_s *)loc, out);             \
     AISysGetCharacterPathPos(UAT(WORLD_, 0x2bf8, AISYS_s *), o, o + 0x290,     \
                              0xff, 1);                                         \
     return 1;                                                                  \
@@ -792,7 +787,7 @@ i32 FUN_00413330(void *system, Packet00411d90 *packet, Object00412f80 *object) {
   i32 angle;
   i32 hit = Ledge_AttachPoint(owner, WORLD_, &pos.x, 0, 0, &angle, 0, 0, 0);
   if (hit != 0)
-    Ledge_AttachTo(owner, hit, &pos.x, angle);
+    Ledge_AttachTo((Unk5e1230Obj *)owner, hit, (nuvec_s *)&pos, angle);
   return 0;
 }
 

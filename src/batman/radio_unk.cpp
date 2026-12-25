@@ -16,6 +16,7 @@
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "players_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004e3390
@@ -67,7 +68,6 @@ extern i32 blowup_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x00943b04
 extern f32 g_unk00943b04; // radio play time
 
-GIZMO *GizmoFindByName(GIZMOSYS *gizmo_sys, i32 type_id, char *name);
 numtx_s *NuSpecialGetInstanceMtx(NUHSPECIAL *sp);
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -76,8 +76,6 @@ extern f32 FRAMETIME;
 extern f32 g_unk00943b08; // radio pulse period
 // GLOBAL: LEGOBATMAN 0x00943b0c
 extern f32 g_unk00943b0c; // radio pulse scale
-
-i32 NuSpecialExistsFn(NUHSPECIAL *sp);
 
 // TCS layout, from saga-pc legoapi/audio/radio.h
 typedef struct RADIO_ENTRY {  // size 0x14

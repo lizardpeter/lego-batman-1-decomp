@@ -16,6 +16,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
@@ -394,8 +395,6 @@ typedef struct OBSTACLEANIMOBJ_s {
   u8 pad14[0x24 - 0x14];
   i16 *object_data; // 0x24
 } OBSTACLEANIMOBJ;
-
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005b7350
 static void GizObstacle_Unk005b7350(GIZOBSTACLE *obstacle, i32 mode) {
@@ -908,7 +907,6 @@ extern i32 obstacle_gizmotype_id;
 
 void AddShoveObject(nuhspecial_s *special, i16 platform_id);
 i32 IsSfxLooping(i32 id);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005b8390
 void GizObstacles_Update(void *world_ptr, void *sys_ptr, f32 dt) {
@@ -1337,8 +1335,6 @@ void GizObstacles_StoreProgress(void *world, void *sys_ptr,
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005b9070
 i32 GizObstacles_Hit(void *world, GIZOBSTACLE *obstacle, nuvec_s *position,

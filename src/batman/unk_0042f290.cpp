@@ -24,6 +24,7 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "creaturecrate_unk_api.h"
@@ -250,7 +251,6 @@ extern WORLDINFO_s *WORLD;
 extern "C" float NuAnimEndFrame(void *animation_data);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
 void GameCam_HitJudder(void);
-i32 qrand(void);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 // FUNCTION: LEGOBATMAN 0x0042f4e0
@@ -563,8 +563,6 @@ extern i32 g_unk00936c7c;
 extern f32 g_unk009ca98c; // GameShadow probe height
 // GLOBAL: LEGOBATMAN 0x00851338
 extern const f64 g_unk00851338;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 extern "C" i32 ShadowInfo(void);
 void ResetShadowMapRendering(void);
 i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane,

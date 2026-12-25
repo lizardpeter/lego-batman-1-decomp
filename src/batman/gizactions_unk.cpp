@@ -44,6 +44,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
@@ -73,7 +74,6 @@ struct GIZOBSTACLE_s {
 // GLOBAL: LEGOBATMAN 0x0095ff24
 extern i32 obstacle_gizmotype_id;
 
-GIZMO_s *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 void GizObstacle_JumpToEnd(GIZOBSTACLE_s *obstacle);
 void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 
@@ -649,8 +649,6 @@ void GizActions_CanTakeOver(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
   }
 }
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-
 // FUNCTION: LEGOBATMAN 0x00484c00
 void GizActions_SetRailSpecial(void *flow, void *box, char **params,
                                i32 count) {
@@ -914,7 +912,6 @@ extern GIZFORCE_s *GizForceSFX_force;
 // GLOBAL: LEGOBATMAN 0x0093e14c
 extern NUFPCOMJMP GizForceSFX_ConfigKeywords[];
 
-i32 NuFParGetWord(NUFPAR *parser);
 void NuFParPopCom(NUFPAR *parser);
 
 #include <string.h>
@@ -1523,7 +1520,6 @@ struct GizForceAnimData {
   i16 platform_id; // 0x02
 };
 void GameAnimSet_SetOffset(GAMEANIMSET_s *set, nuvec_s *offset);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00486d60
 static void ForceResetSingle(WORLDINFO_s *world, GIZFORCE_s *force) {
@@ -2112,7 +2108,6 @@ struct Unk487ca0Player {
   Unk487ca0Pad *pads;
 };
 extern const f32 g_unk008514cc;
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x00487ca0
 static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
@@ -2564,7 +2559,6 @@ extern nuvec_s g_unk0095fd20;
 // GLOBAL: LEGOBATMAN 0x00852224
 extern const f32 g_unk00852224;
 
-i32 qrand(void);
 i32 NuCameraClipTestSphere(nuvec_s *v, f32 r, numtx_s *m);
 i32 IsSfxLooping(i32 id);
 void AddShoveObject(nuhspecial_s *special, i16 platform_id);

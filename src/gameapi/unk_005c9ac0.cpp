@@ -18,6 +18,7 @@
 #include "edtools/edfile_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005c9ac0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -240,7 +241,6 @@ extern ADDGAMEMSG AddGameMsg_Default;
 extern char *g_unk00a95800;
 
 f32 SeekValF(f32 current, f32 target, f32 rate);
-i32 qrand(void);
 void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position,
                                 nuvec_s *emitter_momentum,
                                 nuvec_s *particle_momentum, i32 count);

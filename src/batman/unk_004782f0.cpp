@@ -125,7 +125,6 @@ extern f32 g_unk009c61f4;
 extern i32 g_unk00965318;
 // GLOBAL: LEGOBATMAN 0x0096531c
 extern i32 g_unk0096531c;
-i32 NuSpecialExistsFn(Unk4785a0Special *sp);
 
 // FUNCTION: LEGOBATMAN 0x004785a0
 void FUN_004785a0(char *obj) {
@@ -147,7 +146,7 @@ void FUN_004785a0(char *obj) {
                         (nuhspecial_s *)&found, g_unk0093d7bc[k].name, 0)) {
         i32 j = 0;
         do {
-          if (NuSpecialExistsFn(&specials[j])) {
+          if (NuSpecialExistsFn((nuhspecial_s *)&specials[j])) {
             if (NuSpecialCompare((nuhspecial_s *)&specials[j],
                                  (nuhspecial_s *)&found) != 0) {
               g_unk0093d7bc[k].special = &specials[j];

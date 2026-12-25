@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 
@@ -459,7 +460,6 @@ struct Unk5d8480Mtl {
   u32 flags270;
 };
 void NuMtlUpdate(Unk5d8480Mtl *mtl);
-i32 NuTexRead(char *path, u32 *cursor, void *tex);
 extern u32 g_unk00ac6f68_u;
 extern u32 g_unk00ac6f50_u;
 
@@ -481,7 +481,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
   *cursor = (*cursor + 3) & 0xfffffffc;
   g_unk00ac6f6c->b99 = 0x90;
   g_unk00ac6f6c->f64 = 5.0f;
-  g_unk00ac6f6c->s74 = NuTexRead(path, cursor, tex);
+  g_unk00ac6f6c->s74 = NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)&tex);
   g_unk00ac6f6c->flags270 |= 0x100000;
   g_unk00ac6f6c->flags270 |= 0x4000;
   NuMtlUpdate(g_unk00ac6f6c);

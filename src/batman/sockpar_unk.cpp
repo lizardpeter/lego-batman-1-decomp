@@ -7,6 +7,8 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00415940
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -30,7 +32,6 @@ void SockParBATMAN_two_player_only(NUFPAR *parser, void *ctx) {
     ((SOCKPARBATMAN_s *)ctx)->flags |= 2;
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
 void NuFParPopCom(NUFPAR *parser);

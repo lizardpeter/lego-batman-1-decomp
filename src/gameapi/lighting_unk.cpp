@@ -65,8 +65,6 @@ typedef struct PC_GLOBAL_LIGHTING_STATE { // size 0x78
   i32 specular_intensity_present;         // 0x74
 } PC_GLOBAL_LIGHTING_STATE;
 
-i32 NuRndrSetAmbientLightPS(const NUVEC *colour);
-
 extern PC_GLOBAL_LIGHTING_STATE PCGlobalLightingState;
 
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
@@ -640,7 +638,6 @@ struct Unk63e9b0Owner {
   Unk63e9b0Obj *owner;
 };
 
-i32 qrand(void);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 
 // GLOBAL: LEGOBATMAN 0x00965868
@@ -1358,7 +1355,7 @@ void FUN_0063fe20(void *set) {
 void Unk_0063fe90(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0063fea0
-void Unk_0063fea0(void) {}
+void Unk_0063fea0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x00641800
 static f32 NuFabs(f32 f);
@@ -1370,8 +1367,6 @@ static i16 NuASin(f32 sin);
 extern "C" void rtlDynamicFree(i32 id);
 
 i32 NuFileExists(char *name);
-void *rtlLoadSet(char *file, variptr_u *buffer, variptr_u buffer_end);
-void *edrtlBurnoutLoad(char *file, variptr_u *buffer, variptr_u buffer_end);
 
 // FUNCTION: LEGOBATMAN 0x0063e3b0
 void LoadLights(WORLDINFO_s *world, char *path) {
@@ -1510,9 +1505,6 @@ SnakeBody_s *FUN_00641a40(SnakeObject_s *object, i32 segment_count) {
   return NULL;
 }
 
-void *InitGameDebris(variptr_u *buffer, variptr_u *buffer_end, i32 count,
-                     i32 flags, char **debris_name, i32 page);
-
 struct LightingWorld_s {
   char pad0[0x152c];
   f32 f152c;
@@ -1532,12 +1524,9 @@ void LightingWorldFreeBuf(LightingWorld_s *w) {
 extern f32 g_unk00966530;
 i32 NuAngAdd(i32 a, i32 b);
 void FUN_006921e0(NUMTX *m, i32 *a);
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 struct GameObject_s;
 u16 SeekRot(u16 current, u16 target, f32 rate);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 
 // GLOBAL: LEGOBATMAN 0x00966524
 extern f32 g_unk00966524;

@@ -2,7 +2,6 @@
 // NuDeferredFilterGen.h, nupostfilter_generic.cpp). PC layout; file name by
 // analogy with the nuprocesscolourfilter_gen.cpp anchor; unproven.
 
-#include "nudeferredfilter_gen_unk_api.h"
 
 #include "../nucore/common.h"
 #include "../nucore/nuapi_unk.h"
@@ -705,7 +704,6 @@ void Unk_00709060(i32 width, i32 height) {
 #include <stdio.h>
 
 extern "C" void *NuMemAllocFn(i32 size, const char *file, i32 line);
-void NuFileGetAppDirectory(char *dest);
 
 struct numoviegrabinfo_s {
   i32 width;    // 0x00
@@ -782,7 +780,7 @@ extern "C" i32 NuMovieGrabBegin(void) {
   g_unk029df928 = 0;
   NuFileGetAppDirectory(app_dir);
   if (g_unk029f3ea0 != 0) {
-    sprintf(path, "%s_%05d.tga", g_unk009a2360, g_unk029f3ea4 + g_unk029e3ad0);
+    sprintf(path, "%s_%05d.tga", g_unk009a2360, g_unk029e3ad0 + g_unk029f3ea4);
   } else {
     sprintf(path, "%s_%03d.avi", g_unk009a2360, g_unk029f3e9c);
     if (g_unk029f3eb0 == 0) {

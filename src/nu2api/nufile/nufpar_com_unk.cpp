@@ -15,6 +15,11 @@
 // FUNCTION: LEGOBATMAN 0x006d2590
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
+// Empty in the release build: the DAT code's report. NuDatOpenEx doesn't know
+// that it clobbers nothing, so it isn't in that file; which one is unproven.
+// FUNCTION: LEGOBATMAN 0x006d24d0
+void Unk_006d24d0(...) {}
+
 typedef void nufpcomfn(struct nufpar_s *parser);
 
 typedef struct nufparpos_s {

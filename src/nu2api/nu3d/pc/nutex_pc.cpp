@@ -4,7 +4,6 @@
 
 #include "../../nucore/nufile.h"
 #include "../../nucore/nustring.h"
-#include "../../nucore/nustub.h"
 #include "../../numath/nuinline_unk.h"
 #include "../../numath/numtx_inline_unk.h"
 #include "../../numath/nutrig_unk.h"
@@ -19,6 +18,7 @@
 #include "../../../batman/cnuconsole_unk_api.h"
 #include "../../nucore/numem_unk_api.h"
 #include "../../nucore/nupad_gen_api.h"
+#include "../../nucore/pc/nufile_pc_api.h"
 #include "../../numath/nuvec4_unk_api.h"
 #include "../../numath/nuvec_unk_api.h"
 #include "../../nuwin32/d3dCalls_unk_api.h"
@@ -58,9 +58,9 @@ static f32 NuVecMagSqrInline(f32 *v);
 // d3dCalls.cpp / d3dApiCalls.cpp wrappers (batman/), not yet named.
 extern "C" void d3dxCreateTextureFromFileInMemory(int a, int b,
                                                   IDirect3DTexture9 **out);
-extern "C" void D3DUnk005314d0(IDirect3DTexture9 **tex);
-extern "C" void D3DUnk00531060(void *p);
-extern "C" void D3DUnk00530bf0(void *p);
+extern "C" void PCDeviceReleaseTexture(IDirect3DBaseTexture9 **tex);
+extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *p);
+extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *p);
 
 struct NuTex {
   int width;
@@ -1693,7 +1693,7 @@ void Unk_006e6040(void) {}
 void Unk_006e6050(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e6060
-int NuTexRead(char *path, Unk6e6060Tex **cursor) {
+extern "C" i32 NuTexRead(char *path, variptr_u *cursor, variptr_u end) {
   char buf[0x400];
   if (*path == 0) {
     return 0;
@@ -1710,8 +1710,8 @@ int NuTexRead(char *path, Unk6e6060Tex **cursor) {
   void *data = NuMemAllocFn(size, __FILE__, 0x45);
   NuFileRead(file, data, size);
   NuFileClose(file);
-  Unk6e6060Tex *tex = *cursor;
-  *cursor = tex + 1;
+  Unk6e6060Tex *tex = (Unk6e6060Tex *)cursor->void_ptr;
+  cursor->void_ptr = tex + 1;
   memset(tex, 0, 0x80);
   tex->data = data;
   tex->size = size;
@@ -1740,7 +1740,7 @@ void Unk_006e61d0(void) {}
 extern "C" void NuTexDestroyPS(NuTex *tex) {
   if (tex && tex->unk74 && tex->unk78) {
     NudxFw_D3DBeginCriticalSection();
-    D3DUnk005314d0(&tex->d3dtex);
+    PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&tex->d3dtex);
     NudxFw_D3DEndCriticalSection();
   }
 }
@@ -2396,16 +2396,16 @@ void Unk_InlineUser_006e7000(u32 reg, i32 floats, const f32 *data) {
 static void FUN_006e7020(void **pair) {
   if (pair) {
     if (g_nutex_029dcbec != pair[0]) {
-      D3DUnk00531060(pair[0]);
+      PCDeviceSetVertexShader((IDirect3DVertexShader9 *)pair[0]);
       g_nutex_029dcbec = pair[0];
     }
     if (g_nutex_029dcbf0 != pair[1]) {
-      D3DUnk00530bf0(pair[1]);
+      PCDeviceSetPixelShader((IDirect3DPixelShader9 *)pair[1]);
       g_nutex_029dcbf0 = pair[1];
     }
   } else {
-    D3DUnk00531060(0);
-    D3DUnk00530bf0(0);
+    PCDeviceSetVertexShader((IDirect3DVertexShader9 *)0);
+    PCDeviceSetPixelShader((IDirect3DPixelShader9 *)0);
     g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
   }

@@ -27,6 +27,7 @@
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_005d77c0_api.h"
+#include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -1827,7 +1828,6 @@ extern Unk410fe0Msg g_unk00960c98;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void GameCam_HitJudder(void);
 i32 ParticlesPerSecond(f32 pps, f32 frame_time);
-i32 qrand(void);
 
 static __inline char *Unk410fe0Weapon(char *o) {
   return SB_AT(o, 0x1144, char *);

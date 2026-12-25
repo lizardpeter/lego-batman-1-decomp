@@ -28,6 +28,7 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/screen_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/unk_00651200_api.h"
 #include "../gameapi/utilities_unk_api.h"
@@ -56,6 +57,14 @@
 #include "unk_0051e910_api.h"
 #include "unk_005be5b0_api.h"
 
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
+struct MISSIONDATA;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004a6270
 static f32 NuSinApprox(i32 angle);
@@ -81,7 +90,6 @@ static void FUN_004a6350(V3 *a0, V3 *a1, V3 *a2, V3 *a3, V3 *a4, V3 *a5) {
 struct Unk4a84c0Vec {
   f32 x, y, z;
 };
-i32 NuRndrSetAmbientLightPS(nuvec_s *colour);
 // GLOBAL: LEGOBATMAN 0x029f1b40
 extern Unk4a84c0Vec g_unk029f1b40;
 
@@ -92,9 +100,7 @@ static __declspec(noinline) i32 Unk_004a6440(Unk4a84c0Vec *colour) {
 }
 
 // Keeps Unk_004a6440 alive and static until its caller is in this file.
-i32 Unk_InlineUser_004a6440(Unk4a84c0Vec *colour) {
-  return Unk_004a6440(colour);
-}
+void Unk_InlineUser_004a6440(Unk4a84c0Vec *colour) { Unk_004a6440(colour); }
 
 // FUNCTION: LEGOBATMAN 0x004a6470
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -127,8 +133,6 @@ extern i32 Credits_SpecialCount;
 extern f32 g_unk_00aca840;
 // GLOBAL: LEGOBATMAN 0x00aca844
 extern f32 g_unk_00aca844;
-
-void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 struct Unk4a64e0Entry {
   i16 id;
@@ -541,7 +545,6 @@ extern f32 g_unk00a96020;
 extern f32 FRAMETIME;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 i32 GetMenuID();
-i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x004a6f40
 static void Credits_TitlePath_004a6f40(char *dst) {
@@ -1191,8 +1194,6 @@ i32 FUN_0059b990(void *model, void *character_data, void *animation,
                  i32 joint_count, i32 paused, f32 frametime, void *output,
                  void *callback, void *debris);
 void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, Set41e6f0 *set);
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
-i32 qrand(void);
 void DrawObjectOnCharacter(WORLDINFO_s *, GameObject_s *, i32, nuhspecial_s *,
                            i32, i32, numtx_s *, i32, u32, numtx_s *, nuvec_s *,
                            f32, f32, i32, numtx_s *);
@@ -1501,7 +1502,6 @@ extern Unk4a64e0Entry Hub_ModelList[];
 extern Unk4a64e0Entry g_unk00aca490[];
 // GLOBAL: LEGOBATMAN 0x00aca288
 extern Unk4a64e0Entry g_unk00aca288[];
-struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
 
 // FUNCTION: LEGOBATMAN 0x004a9250
 static void FUN_004a9250(i32 area, Unk4a64e0Entry **list,
@@ -1510,14 +1510,14 @@ static void FUN_004a9250(i32 area, Unk4a64e0Entry **list,
     *list = Hub_ModelList;
   } else if (FreePlay != 0) {
     *list = g_unk009ca018;
-  } else if (Mission_Active(NULL) != NULL) {
+  } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
     *list = g_unk00aca490;
   } else {
     *list = g_unk00aca288;
   }
   if (area != -1 && (g_unk00aca554_ad[area].flags & 0x40)) {
     *story = Hub_ModelList;
-  } else if (Mission_Active(NULL) != NULL) {
+  } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
     *story = g_unk00aca490;
   } else {
     *story = g_unk00aca288;
@@ -1600,7 +1600,6 @@ extern volatile i32 g_unk0093fa20;
 i32 FUN_005fa160(i32 area);
 i32 FUN_006115a0();
 extern "C" void NuWin32SetDFS(i32 index);
-extern "C" void *_NuGScnRead(u32 *buf, u32 end, char *path);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                                             variptr_u *buffer,
@@ -1652,7 +1651,7 @@ void LoadAreaData(bgprocinfo_s *) {
       NuStrCat(path, g_unk00aca554_ad[area].file);
       NuStrCat(path, ".gsc");
       NuWin32SetDFS(g_unk00aca554_ad[area].b8e + 1);
-      area_scene = _NuGScnRead((u32 *)&g_unk00a958bc, g_unk00a958c0.addr, path);
+      area_scene = NuGScnRead((variptr_u *)&g_unk00a958bc, g_unk00a958c0, path);
       NuWin32SetDFS(0);
       Unk_MarkSceneBuild((nugscn_s *)area_scene);
       g_unk00aca554_ad[area].player_item_types = 0;
@@ -1666,15 +1665,15 @@ void LoadAreaData(bgprocinfo_s *) {
     }
     if ((g_unk00aca554_ad[area].flags & 5) != 0 && area != g_unk00aca34c) {
       g_unk00a958bc.addr = (g_unk00a958bc.addr + 3) & ~3;
-      vehicle_scene = _NuGScnRead((u32 *)&g_unk00a958bc, g_unk00a958c0.addr,
-                                  "stuff\\vehicle_things.gsc");
+      vehicle_scene = NuGScnRead((variptr_u *)&g_unk00a958bc, g_unk00a958c0,
+                                 "stuff\\vehicle_things.gsc");
       Unk_MarkSceneBuild((nugscn_s *)vehicle_scene);
     }
     if ((g_unk00aca554_ad[area].flags & 0x40) != 0 && area != g_unk00aca34c) {
       i32 plane = NuMtlSetCurrentRenderPlane(0);
       g_unk00a958bc.addr = (g_unk00a958bc.addr + 0x3f) & ~0x3f;
       big_icon_scene =
-          _NuGScnRead((u32 *)&g_unk00a958bc, g_unk00a958c0.addr, g_unk00963c98);
+          NuGScnRead((variptr_u *)&g_unk00a958bc, g_unk00a958c0, g_unk00963c98);
       Unk_MarkSceneBuild((nugscn_s *)big_icon_scene);
       NuMtlSetCurrentRenderPlane(plane);
     }
@@ -4493,8 +4492,8 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     NuStrCat(path, ".gsc");
     if ((world->current_level->flags & 0x400) == 0)
       NuWin32SetDFS(LEVF(0xaa, i8) + 1);
-    world->scn140 = (nugscn_s *)_NuGScnRead((u32 *)&world->buf104,
-                                            world->bufEnd108.addr, path);
+    world->scn140 = (nugscn_s *)NuGScnRead((variptr_u *)&world->buf104,
+                                           world->bufEnd108, path);
     if ((world->current_level->flags & 0x400) == 0)
       NuWin32SetDFS(0);
     StoreSceneProgress((SPROG_SCN *)world->scn140, &WF(0x164, SPROG), 1);
@@ -4507,7 +4506,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
       NuStrCat(path, "_cam.gsc");
       NuWin32SetDFS(LEVF(0xaa, i8) + 1);
       WF(0x144, void *) =
-          _NuGScnRead((u32 *)&world->buf104, world->bufEnd108.addr, path);
+          NuGScnRead((variptr_u *)&world->buf104, world->bufEnd108, path);
       NuWin32SetDFS(0);
     }
     WF(0x296c, u32) = world->buf104.addr - start;
@@ -4538,8 +4537,8 @@ void WorldInfo_Load(WORLDINFO_s *world) {
   LoadEditorSplines(world, path, &world->buf104, &world->bufEnd108);
   if (g_unk00ab0950 == 0 && (world->current_level->flags & 0x1000400) != 0 &&
       big_icon_scene == 0)
-    WF(0x2978, void *) = _NuGScnRead((u32 *)&world->buf104,
-                                     world->bufEnd108.addr, g_unk00963c98);
+    WF(0x2978, void *) = NuGScnRead((variptr_u *)&world->buf104,
+                                    world->bufEnd108, g_unk00963c98);
   LevelObjects_InitForLevel((World0060ea60 *)world);
   if (g_unk009c5a00 != 0)
     InitPredefinedBlowupTypes(world);
@@ -4645,16 +4644,16 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     Credits_TitlePath_004a6f40(path);
     NuStrCat(path, ".gsc");
     world->buf104.addr = (world->buf104.addr + 3) & ~3;
-    world->scn148 = (nugscn_s *)_NuGScnRead((u32 *)&world->buf104,
-                                            world->bufEnd108.addr, path);
+    world->scn148 = (nugscn_s *)NuGScnRead((variptr_u *)&world->buf104,
+                                           world->bufEnd108, path);
   } else if (g_unk00ab0950 != 0 && (world->current_level->flags & 0x400) != 0) {
     NuStrCpy(path, "stuff\\demoscreen\\");
     DemoLevelPath(cam_path);
     NuStrCat(path, cam_path);
     NuStrCat(path, ".gsc");
     world->buf104.addr = (world->buf104.addr + 3) & ~3;
-    world->scn148 = (nugscn_s *)_NuGScnRead((u32 *)&world->buf104,
-                                            world->bufEnd108.addr, path);
+    world->scn148 = (nugscn_s *)NuGScnRead((variptr_u *)&world->buf104,
+                                           world->bufEnd108, path);
   }
   u32 ter_start = world->buf104.addr;
   LoadTerrainFile(world);

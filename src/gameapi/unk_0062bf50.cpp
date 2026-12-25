@@ -13,6 +13,7 @@
 #include "../batman/unk_005a63c0_api.h"
 #include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -20,6 +21,7 @@
 #include "gizdig_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "unk_0063feb0_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062be60
@@ -102,7 +104,6 @@ struct SHADOWMTL_s {
 // GLOBAL: LEGOBATMAN 0x00acd7f4
 extern SHADOWMTL_s *CharShadowMtl;
 
-u16 NuTexRead(char *name, variptr_u *buffer, variptr_u buffer_end);
 void NuMtlUpdate(SHADOWMTL_s *mtl);
 
 struct Unk_0062c5b0Entry {
@@ -1125,9 +1126,6 @@ extern TERRSURFACE_s TerLayer[17];
 
 struct GameObject_s;
 extern "C" i32 EShadowInfo(void);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 // FUNCTION: LEGOBATMAN 0x0062d160
 void FUN_0062d160(void) {

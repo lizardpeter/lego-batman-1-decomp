@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/numath/nuvec_unk_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005a1700
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -73,7 +74,6 @@ struct Unk5a1770World {
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 step);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-i32 qrand(void);
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 g_unk009c5828;
 // GLOBAL: LEGOBATMAN 0x00ab3960

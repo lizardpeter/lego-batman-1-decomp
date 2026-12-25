@@ -21,6 +21,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "gameapi_types.h"
 
+#include "../batman/game_deb_unk_api.h"
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_00430b90_api.h"
@@ -32,6 +33,7 @@
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -865,9 +867,7 @@ struct BoltFlagName_s {
   unsigned __int64 flag;
 };
 
-i32 NuFParGetWord(NUFPAR *parser);
 i32 PARTLookupType(char *name);
-i32 Unk0055fe40(char *name);
 
 struct BTWorld_s {
   u8 pad0[0x138];
@@ -985,7 +985,7 @@ void BT_shadow_obj(NUFPAR *parser) {
 void BT_debris_shoot(NUFPAR *parser) {
   if (g_unk00ac75ac != 0 && NuFParGetWord(parser) != 0 &&
       NuStrICmp(parser->word_buf, "none") != 0)
-    BT_bolttype->debris_shoot = Unk0055fe40(parser->word_buf);
+    BT_bolttype->debris_shoot = LookupDebrisEffect(parser->word_buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x005e8b90
@@ -998,7 +998,7 @@ void BT_debris_hit(NUFPAR *parser) {
         break;
     }
     if (i < 3)
-      BT_bolttype->debris_hit[i] = Unk0055fe40(parser->word_buf);
+      BT_bolttype->debris_hit[i] = LookupDebrisEffect(parser->word_buf);
   }
 }
 
@@ -1007,7 +1007,7 @@ void BT_debris_moving(NUFPAR *parser) {
   if (g_unk00ac75ac != 0 && BT_gdeb_moving_count < 2 &&
       NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "none") != 0) {
     BT_bolttype->debris_moving[BT_gdeb_moving_count] =
-        Unk0055fe40(parser->word_buf);
+        LookupDebrisEffect(parser->word_buf);
     i32 count = (i32)NuFParGetFloat(parser);
     BT_bolttype->debris_moving_count[BT_gdeb_moving_count] = abs(count);
     BT_gdeb_moving_count++;
@@ -1646,7 +1646,6 @@ extern i32 i_temp_xrot;
 extern u16 temp_yrot;
 // GLOBAL: LEGOBATMAN 0x00ac9ccc
 extern i32 g_unk00ac9ccc;
-i32 qrand();
 
 // FUNCTION: LEGOBATMAN 0x005e8210
 void Bolt_AddDeflectedBolt(BOLT *bolt, NUVEC *incoming, NUVEC *normal,
@@ -1810,7 +1809,6 @@ struct BoltWorld_s {
   BoltLevel_s *level; // 0x12c
 };
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
 i32 MatrixReflectionVU0_AXISY(NUMTX *matrix, f32 plane, f32 reflect_y,
                               NUMTX *out);
 // GLOBAL: LEGOBATMAN 0x00ab093c
@@ -1858,7 +1856,6 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
 void CalculateInterceptVector(NUVEC *origin, NUVEC *target, NUVEC *velocity,
                               f32 speed, NUVEC *out, NUVEC *extra);
-i32 qrand();
 
 // View of the struck object.
 struct BoltHitChar_s {
@@ -2221,9 +2218,6 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
 extern "C" void NewTerrHitInfo(u8 *info);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 NewShadowOnPlatform(void);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 f32 FindReflectionNoPlatforms(nuvec_s *position);
 i32 Bolt_HitGameObject(BOLT *bolt, BoltObj_s *object, NUVEC *points,
                        NUVEC *minimum, NUVEC *maximum, f32 radius,

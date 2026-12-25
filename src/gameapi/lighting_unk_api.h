@@ -25,3 +25,4 @@ void FUN_00644650(CreditsObj_s *);
 void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate);
 i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target);
 i32 FUN_006451c0(GameObject_s *obj, u16 target);
+void Unk_0063fea0(...);

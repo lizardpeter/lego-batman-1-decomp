@@ -41,3 +41,4 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused);
 i32 InitCreature(char *object, i32 id, i32 parameter);
 void FUN_0042aaf0(Unk42a990Obj *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5,
                   numtx_s *mtx, i32 a7, i32 a8);
+void InitPlayerAI(char *object);

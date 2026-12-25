@@ -12,7 +12,9 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "terrain_unk_api.h"
 
@@ -69,11 +71,9 @@ typedef struct level_sfx_pulse_prefix_s LEVEL_SFX_PULSE;
 
 void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx);
 
-void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 struct GIZMOSYS_s;
 struct GIZMO_s;
 struct WORLDINFO_s;
-GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type_id, char *name);
 
 struct WorldView2b0c {
   u8 pad[0x2b0c];
@@ -102,10 +102,7 @@ struct PulseWorld {
 };
 
 struct APIDEBRISSYS_s;
-i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
-int NuFParGetWord(NUFPAR *parser);
 struct NuPadUnk006dd5b0;
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 // from saga-pc legoapi/pulses.cpp
 // FUNCTION: LEGOBATMAN 0x006573e0
@@ -277,7 +274,6 @@ struct PulsePlayer {
 };
 
 i32 GizmoGetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 struct GameObject_s;
 void KillRumble(GameObject_s *object);
 void TakeHitRumble(GameObject_s *object);

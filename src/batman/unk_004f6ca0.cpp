@@ -14,6 +14,7 @@
 #include "leveldata_unk.h"
 #include <string.h>
 
+#include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cutscene/gcutscn_api.h"
 #include "../gameapi/cutscene/unk_006d06f0_api.h"
@@ -23,6 +24,7 @@
 #include "../gameapi/parts_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
+#include "../gameapi/unk_0058b6d0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
@@ -198,12 +200,11 @@ void ClearSpecialSlots(void) {
 }
 
 extern char g_unk0094409c[];
-extern "C" void *_NuGScnRead(u32 *p, i32 a, char *name);
 
 // FUNCTION: LEGOBATMAN 0x004f4680
 i32 FUN_004f4680(u32 *p, i32 a) {
   *p = (*p + 3) & ~3;
-  void *s = _NuGScnRead(p, a, g_unk0094409c);
+  void *s = NuGScnRead((variptr_u *)p, *(variptr_u *)&a, g_unk0094409c);
   g_unk009ccedc = s;
   return s != 0;
 }
@@ -225,7 +226,6 @@ struct HintMtx {
   f32 m[4][4];
 };
 #include "../nu2api/numath/nuvec.h"
-extern "C" i32 NuSpecialExistsFn(SpecialSlot *sp);
 extern void FUN_0063e140(f32 v);
 // GLOBAL: LEGOBATMAN 0x00944140
 extern f32 g_unk00944140;
@@ -260,7 +260,7 @@ void FUN_004f4720(f32 t, f32 p) {
   NuVecRotateY(&v, &v, g_unk00944138);
   FUN_0063e140(g_unk00944144);
   for (i = 0; i < 2; i++) {
-    if (NuSpecialExistsFn(&g_unk009ccee0[i])) {
+    if (NuSpecialExistsFn((nuhspecial_s *)&g_unk009ccee0[i])) {
       NuMtxSetScale((numtx_s *)&m, &g_unk009440dc);
       if (i == 1) {
         NuMtxRotateZ((numtx_s *)&m,
@@ -502,10 +502,9 @@ extern f32 g_unk00a95fe4;
 extern i32 g_unk009cd0a0;
 extern f32 g_unk009cd0bc;
 extern void *g_unk009ccef8;
-void *FUN_00732530(char *name, u32 *p, void *end);
+struct Unk00732530Obj;
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page);
-void *FUN_0058bd60(const char *name, u32 *p, void *end);
-void *edrtlBurnoutLoad(const char *name, u32 *p, void *end);
+struct BURN_SET;
 
 struct ShModel {
   char pad0[0x168];
@@ -647,20 +646,18 @@ void Unk_004f5150(i32 idx, ShObj *obj, f32 t) {
   }
 }
 
-extern void FUN_0061b320(void);
-
 // FUNCTION: LEGOBATMAN 0x004f53f0
 void FUN_004f53f0(void) {
   GCutsceneSetCallback_ad7590(
       (void (*)(i32, GCutscene *, f32, void *))Unk_004f5150);
   GCutsceneSetCallback_ad759c((void (*)(void *))Unk4f5000);
-  GCutsceneSetCallback_ad75a8((void (*)(void *))FUN_0061b320);
+  GCutsceneSetCallback_ad75a8(
+      (void (*)(void *))CutScene_CreateCharacterInstance);
   GCutsceneSetCallback_ad75a4((void (*)(void *))CutScene_ResetCharacters);
   GCutsceneSetCallback_ad7598(0);
   GCutsceneSetCallback_ad75b4(0);
 }
 
-static __inline void *AsPtr_004f5440(i32 x) { return (void *)x; }
 // FUNCTION: LEGOBATMAN 0x004f5440
 static void LoadPermData(u32 *p, i32 end) {
   char buf[0x80];
@@ -681,12 +678,12 @@ static void LoadPermData(u32 *p, i32 end) {
         NuStrCat(buf, "\\");
         NuStrCat(buf, c->file);
         NuStrCat(buf, ".ghg");
-        c->result = FUN_00732530(buf, p, AsPtr_004f5440(end));
+        c->result = NuGHGRead(buf, (variptr_u *)p, *(variptr_u *)&end);
       }
       g_unk009cd0b8 = 3;
       *p = (*p + 3) & ~3;
-      void *scn =
-          _NuGScnRead(p, end, "levels\\ttbatident\\ttbatident\\ttbatident.gsc");
+      void *scn = NuGScnRead((variptr_u *)p, *(variptr_u *)&end,
+                             "levels\\ttbatident\\ttbatident\\ttbatident.gsc");
       g_unk009ccef8 = scn;
       NuGCutSceneFixUp(g_unk009ccf08, scn, 0, -1);
       g_unk009ccf0c =
@@ -696,11 +693,11 @@ static void LoadPermData(u32 *p, i32 end) {
       } else {
         g_unk009cd0b8 = 4;
         g_unk009ccefc =
-            FUN_0058bd60("levels\\ttbatident\\ttbatident\\ttbatident.rtl", p,
-                         AsPtr_004f5440(end));
+            rtlLoadSet("levels\\ttbatident\\ttbatident\\ttbatident.rtl",
+                       (variptr_u *)p, *(variptr_u *)&end);
         g_unk009ccf00 =
             edrtlBurnoutLoad("levels\\ttbatident\\ttbatident\\ttbatident.bur",
-                             p, AsPtr_004f5440(end));
+                             (variptr_u *)p, *(variptr_u *)&end);
         g_unk009cd078 = 775.0f;
         g_unk009cd07c = 790.0f;
         g_unk009cd098 = 0;
@@ -950,16 +947,17 @@ void Unk_004f5e40(void) {
     NuStrCat(path, name);
     NuStrFixExt(path, path, "gsc", 0x80);
     cur = (cur + 3) & ~3u;
-    g_unk009cd0c0 = _NuGScnRead(&cur, end, path);
+    g_unk009cd0c0 = NuGScnRead((variptr_u *)&cur, *(variptr_u *)&end, path);
     NuStrCpy(path, "stuff\\legal\\");
     NuStrCat(path, "PC");
     NuStrCat(path, "\\");
     NuStrCat(path, g_unk00944058);
     NuStrCat(path, ".gsc");
     cur = (cur + 3) & ~3u;
-    g_unk009cd0c8 = _NuGScnRead(&cur, end, path);
+    g_unk009cd0c8 = NuGScnRead((variptr_u *)&cur, *(variptr_u *)&end, path);
     cur = (cur + 3) & ~3u;
-    g_unk009ccedc = _NuGScnRead(&cur, end, g_unk0094409c);
+    g_unk009ccedc =
+        NuGScnRead((variptr_u *)&cur, *(variptr_u *)&end, g_unk0094409c);
     if (g_unk009ccedc != 0) {
       FindSpecialSlots();
     } else {
@@ -983,13 +981,13 @@ static int FindSpecialMtx_004f6180(SpecialSlot *out, SpecialMtx *mtx) {
 }
 
 struct nugscn_s;
-nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 extern variptr_u things_buffer;
 extern variptr_u things_buffer_end;
 
 typedef union variptr_u VARIPTR;
 union PartVariPtr;
-struct RIPPLE_SET;
+struct ripple_set_s;
+typedef struct ripple_set_s RIPPLE_SET;
 struct BTSys_s;
 struct AISYS_s;
 
@@ -1020,8 +1018,6 @@ void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end);
 void FUN_00562be0(void);
 int NuFileExists(char *name);
 struct APIDEBRISSYS_s;
-APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u end, i32 count,
-                               i32 flags, char **names, i32 page);
 void FUN_005d8480(u32 *cursor, void *tex, char *path);
 void FUN_005ff920(char *name, VARIPTR *buffer, void **tex);
 void InitRipples(RIPPLE_SET **result, VARIPTR *buffer, VARIPTR *unused_end,
@@ -1029,7 +1025,6 @@ void InitRipples(RIPPLE_SET **result, VARIPTR *buffer, VARIPTR *unused_end,
 void FUN_00649e40(void *a, u32 *cursor, i32 *c);
 void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end);
 void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end);
-i32 qrand(void);
 void FUN_006ed4e0(u8 *random);
 void CreateUsefulMaterials(void);
 void edgraClumpsReset(void);
@@ -1133,10 +1128,8 @@ void LoadPerm1(void) {
   NuStrCpy(path, "stuff\\char.ptl");
   if (NuFileExists(path) != 0)
     g_unk009665e8 = edppLoadPage(path, 5, NULL);
-  g_unk00ab057c = (i32)((APIDEBRISSYS_s *
-                         (*)(variptr_u *, variptr_u *, i32, i32, char **, i32))
-                            InitGameDebris)(&things_buffer, &things_buffer_end,
-                                            0x190, 0x89, g_unk0093a4d0, 0);
+  g_unk00ab057c = (i32)InitGameDebris(&things_buffer, &things_buffer_end, 0x190,
+                                      0x89, g_unk0093a4d0, 0);
   FUN_005d8480((u32 *)&things_buffer, *(void **)&things_buffer_end,
                "stuff\\streak.pnt");
   *(u32 *)&things_buffer = (*(u32 *)&things_buffer + 3) & ~3u;
@@ -2500,7 +2493,8 @@ void FUN_004f84b0(void) {
         NuMusic_Process_005380f0(&music_man, g_unk00a95fe0);
       }
       if (save_icon_time < Unk_004f4e70(2.5f) && g_unk00a958b4 != NULL) {
-        if (save_icon_time == 0.0f && !NuSpecialExistsFn(&save_icon)) {
+        if (save_icon_time == 0.0f &&
+            !NuSpecialExistsFn((nuhspecial_s *)&save_icon)) {
           if (!NuSpecialFind(g_unk00a958b4, (nuhspecial_s *)&save_icon,
                              g_unk0093837c, 1)) {
             save_icon_time = Unk_004f4e70(2.5f);
@@ -2540,7 +2534,7 @@ void FUN_004f84b0(void) {
       if (legal_time < Unk_004f4e70(5.0f) &&
           save_icon_time >= Unk_004f4e70(2.5f) && g_unk009cd0d0 == 3 &&
           card_time >= Unk_004f4e70(0.2f) && g_unk009cd0c4 != 0) {
-        if (legal_time == 0.0f && !NuSpecialExistsFn(&legal)) {
+        if (legal_time == 0.0f && !NuSpecialExistsFn((nuhspecial_s *)&legal)) {
           if (g_unk009cd0c0 == NULL || !FUN_004f6080(&legal_mtx, &legal)) {
             legal_time = Unk_004f4e70(5.0f);
           }
@@ -2555,7 +2549,7 @@ void FUN_004f84b0(void) {
           save_icon_time >= Unk_004f4e70(2.5f) && g_unk009cd0d0 == 3 &&
           card_time >= Unk_004f4e70(0.2f) && legal_time >= Unk_004f4e70(5.0f) &&
           g_unk009cd0c4 != 0) {
-        if (logo_time == 0.0f && !NuSpecialExistsFn(&logo)) {
+        if (logo_time == 0.0f && !NuSpecialExistsFn((nuhspecial_s *)&logo)) {
           if (g_unk009cd0c8 == NULL ||
               !FindSpecialMtx_004f6180(&logo, &logo_mtx)) {
             logo_time = Unk_004f4e70(4.0f);

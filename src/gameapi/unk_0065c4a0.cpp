@@ -12,6 +12,7 @@
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_004395a0_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "playeritems_unk_api.h"
@@ -418,7 +419,6 @@ extern i16 g_unk00961a9c;
 struct APIDEBRISSYS_s;
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y, f32 z);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 struct Opp0065cc60 {

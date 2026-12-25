@@ -1,7 +1,8 @@
 // nu2api/nu3d/unk_0069e110.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
-#include "../nucore/nustub.h"
+#include "unk_0069e110_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include "shader_alloc_unk.h"

@@ -21,3 +21,7 @@ extern "C" void edrtlCalculateBurnoutEx(BURN_SET *set,
                                         BURN_PARAMETERS *parameters,
                                         nuvec_s *camera_position,
                                         f32 frame_time);
+extern "C" void *rtlLoadSet(char *path, variptr_u *buffer,
+                            variptr_u buffer_end);
+extern "C" BURN_SET *edrtlBurnoutLoad(char *filename, variptr_u *buffer,
+                                      variptr_u unused_end);

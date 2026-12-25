@@ -15,6 +15,7 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../nufile/nufpar_unk_api.h"
 #include "../numath/numaths_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 
@@ -179,7 +180,6 @@ typedef struct SOCKSYS_s {
 typedef struct nugscn_s NUGSCN;
 
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
-i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
 
 // GLOBAL: LEGOBATMAN 0x02a14dcc
@@ -963,7 +963,7 @@ extern i32 TempSPosCount;
 extern NUVEC temp_pos;
 
 // FUNCTION: LEGOBATMAN 0x0067fb30
-void ComplexSockAngles(SOCKROT *angles) {
+extern "C" void ComplexSockAngles(SOCKROT *angles) {
   SOCKPOSITION *positions;
   i32 count;
 
@@ -2089,8 +2089,6 @@ void SockOff(SOCKSYS *sys, i32 index) {
   }
 }
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
-
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x00681d00
 void SockSysSetObjectVisibility(SOCKSYS *system, i32 index, i32 visible) {
@@ -2312,8 +2310,9 @@ extern "C" void SockSys_GenerateData(SOCKSYS *sock_sys, VARIPTR *buf,
 static i32 complexsockposition_forcesock = -1;
 
 // FUNCTION: LEGOBATMAN 0x00682430
-void ComplexSockPosition(SOCKSYS *sock_sys, NUVEC *position, i32 prior_sock,
-                         i32 prior_segment, SOCKPOSITION *result) {
+extern "C" void ComplexSockPosition(SOCKSYS *sock_sys, NUVEC *position,
+                                    i32 prior_sock, i32 prior_segment,
+                                    SOCKPOSITION *result) {
   f32 best_distance;
   SOCKPOSITION *best;
   i32 checked;

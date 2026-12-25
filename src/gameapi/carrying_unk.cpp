@@ -11,10 +11,12 @@
 
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
+#include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
@@ -198,7 +200,6 @@ void MiniKits_Init(VARIPTR *buffer, VARIPTR *end) {
 
 extern char g_unk0096683c[];
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
-extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 
 // FUNCTION: LEGOBATMAN 0x00647050
 void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
@@ -379,8 +380,6 @@ extern WORLDINFO_s *g_unk00960894;
 
 void FUN_00643aa0(char *obj, void *m, nuvec_s *out);
 void FUN_00643d10(char *obj, f32 *out, f32 offset);
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
                            i32 object_id, nuhspecial_s *special, i32 locator,
                            i32 second_locator, numtx_s *joints, i32 reflect,
@@ -748,8 +747,6 @@ void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 GameObject_s *FindNearestBoss(nuvec_s *position, f32 range,
                               GameObject_s *exclude);
-void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action,
-                         u8 action2, f32 parameter);
 i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
                           f32 gap);
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
@@ -1305,8 +1302,6 @@ void Unk_InlineUser_carrying_unk(f32 *v, f32 a, i32 i) {
 extern "C" void NuRndrEndReflectionRender(void);
 
 extern "C" void NuRndrStartReflectionRender(i32 value);
-
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // from saga-pc legoapi/minikits.cpp
 // FUNCTION: LEGOBATMAN 0x00647310

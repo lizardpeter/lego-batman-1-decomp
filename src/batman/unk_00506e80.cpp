@@ -89,14 +89,14 @@ struct Unk507100Obj {
 };
 extern i32 HIGHGAMEOBJECT;
 extern Unk507100Obj *GAMEOBJECT_unk;
-extern "C" i32 Player_HasInvincibility(void *object);
 
 // FUNCTION: LEGOBATMAN 0x00507100
 void FUN_00507100(void) {
   Unk507100Obj *o = GAMEOBJECT_unk;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if (o && (o->f1fc & 1) && o->f257 == 0 && o->f251 == 10 &&
-        !(o->a->c->f13c & 0x4000000) && Player_HasInvincibility(o) == 0) {
+        !(o->a->c->f13c & 0x4000000) &&
+        Player_HasInvincibility((GameObject_s *)o) == 0) {
       ObjHitObj(0, (GameObject_s *)o, 4, 1, 0, 1);
     }
   }
@@ -328,8 +328,6 @@ struct GIZTURRET_s {
     };
   };
 };
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 // GLOBAL: LEGOBATMAN 0x009cebf8
 extern u8 *g_unk009cebf8;
 // GLOBAL: LEGOBATMAN 0x009cebfc
@@ -500,9 +498,6 @@ struct Unk507d70Anim {
   u32 f50;
 };
 
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
-
 // A searchlight turret of the harbour boss fight, 0x28 bytes.
 struct Unk507d70Turret {
   GIZTURRET_s *turret;       // 0x00
@@ -637,7 +632,6 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
 }
 
 struct CHEAT_s;
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 
 struct Unk5081e0Player {
   char pad0[0x114c];

@@ -345,14 +345,14 @@ void NuVecNeg(nuvec_s *out, nuvec_s *v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00684be0
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
   out->x = a->x + b->x;
   out->y = a->y + b->y;
   out->z = a->z + b->z;
 }
 
 // FUNCTION: LEGOBATMAN 0x00684c10
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
   out->x = a->x - b->x;
   out->y = a->y - b->y;
   out->z = a->z - b->z;
@@ -3247,8 +3247,10 @@ unsigned int NuRandInt(void) {
 // GLOBAL: LEGOBATMAN 0x0096962c
 static int qseed = 0x1365;
 
+// Same body as qrand (0x005ae160), with its own seed. The Mac build has
+// NuWindRand next to NuRandIntSeeded; the callers are the wind and the rain.
 // FUNCTION: LEGOBATMAN 0x0068b5b0
-int qrand(void) {
+extern "C" int NuWindRand(void) {
   qseed = qseed * 0x24cd + 1 & 0xffff;
   return qseed;
 }
@@ -3292,7 +3294,7 @@ extern "C" float NuFloatRand(NURAND *rand) {
 static f32 NuSinApprox(i32 angle);
 
 // FUNCTION: LEGOBATMAN 0x00684480
-void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m) {
+extern "C" void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m) {
   f32 y = v->x * m->m01 + v->y * m->m11 + v->z * m->m21 + m->m31;
   f32 z = v->x * m->m02 + v->y * m->m12 + v->z * m->m22 + m->m32;
   out->x = v->x * m->m00 + v->y * m->m10 + v->z * m->m20 + m->m30;
@@ -3321,7 +3323,7 @@ extern "C" void NuVecRotateX(nuvec_s *v, nuvec_s *v0, i32 a) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00684a60
-void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a) {
+extern "C" void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a) {
   f32 c = NuSinApprox(a + 0x4000);
   f32 s = NuSinApprox(a);
   f32 x = v0->x;

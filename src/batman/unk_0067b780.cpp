@@ -11,6 +11,7 @@
 
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067b780

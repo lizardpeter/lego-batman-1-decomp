@@ -12,6 +12,7 @@
 #include "../../nu2api/nu3d/numtl_unk_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../../nu2api/numath/nutrig_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h/
@@ -1272,7 +1273,6 @@ void Unk00796be0(NUMTX *matrix) {
   NewMtx = matrix;
 }
 
-void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);
 void NuMtxTranslateNeg(NUMTX *m, nuvec_s *v);
 void Unk00691d10(NUMTX *m, NUANGVEC *angles); // saga NuMtxSetRotateXYZVU0
 

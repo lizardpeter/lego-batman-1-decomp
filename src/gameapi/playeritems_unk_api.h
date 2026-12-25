@@ -15,6 +15,7 @@ struct PlayerItemOwnerView;
 struct Unk005f1f50Obj;
 struct Unk005f1fa0Obj;
 struct Unk005f25e0Msg;
+struct Unk00636060Msg;
 struct Unk0063a2f0Obj;
 struct Unk0063a360Obj;
 struct Unk5e7600Ent;
@@ -79,5 +80,6 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
 i32 FUN_0063acd0(Unk63acd0Obj *obj, i32 idx, Unk5e7600Ent *ents, i32 n,
                  i16 *out, i32 max);
 void FUN_005f25e0(Unk005f25e0Msg *message, nuvec_s *position, f32 scale);
+void GameMsg_DrawAdjustNewPos_CoinToTotal(Unk00636060Msg *msg);
 void PlayerItems_RemoveItems(GameObject_s *obj, i32 a, i32 b, i32 drop,
                              u64 mask);

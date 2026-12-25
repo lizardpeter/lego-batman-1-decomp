@@ -18,10 +18,12 @@
 
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/unk_00595380_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "sfx_unk_api.h"
@@ -306,7 +308,7 @@ u32 NuRandInt(void);
 
 #include "gameobject_unk.h"
 
-f32 APIObjectSafeDivide(f32 a, f32 b);
+#include "../nu2api/numath/nuinline_unk.h"
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/apiobject.c
@@ -329,7 +331,7 @@ i32 QuickNewRayCast(NUVEC *position, NUVEC *movement, f32 radius,
       return NewRayCast(position, movement, radius, scan_flags);
     }
     distance = NuFsqrt(distance);
-    NuVecScale(&direction, movement, APIObjectSafeDivide(1.0f, distance));
+    NuVecScale(&direction, movement, NuFdiv(1.0f, distance));
     travelled.z = travelled.y = travelled.x = 0.0f;
     current = *position;
     while (distance > 0.0f) {
@@ -1051,7 +1053,7 @@ static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 
 // FUNCTION: LEGOBATMAN 0x00597e10
-i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name) {
+extern "C" i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name) {
   for (i32 index = debris_sys->named_count; index < debris_sys->capacity;
        ++index) {
     if (NuStrICmp(name, debris_sys->entries[index].name) == 0)
@@ -1074,8 +1076,9 @@ i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 
 // FUNCTION: LEGOBATMAN 0x00597e60
-APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u end, i32 count,
-                               i32 flags, char **names, i32 page) {
+extern "C" APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u *end,
+                                          i32 count, i32 flags, char **names,
+                                          i32 page) {
   APIDEBRISSYS_s *sys = (APIDEBRISSYS_s *)((cursor->addr + 0xf) & ~0xf);
   cursor->addr = (cursor->addr + 0xf) & ~0xf;
   cursor->addr += sizeof(*sys);
@@ -1148,7 +1151,8 @@ i32 AddGameDebrisMomentum(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
 }
 
 // FUNCTION: LEGOBATMAN 0x00598070
-i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y, f32 z) {
+extern "C" i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y,
+                                f32 z) {
   if (type >= 0 && type < system->capacity &&
       system->entries[type].effect != -1) {
     i32 handle = -1;
@@ -1682,7 +1686,6 @@ static void *FUN_00598eb0(char *name, void *block, i32 flag, i32 tag,
   return 0;
 }
 
-void *FUN_00737880(char *name, i32 *block, i32 tag);
 i32 NuFileExists(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00598f60
@@ -1699,7 +1702,7 @@ static void *FUN_00598f60(char *name, i32 *block, i32 flag, i32 tag,
     char *e = s->entries + s->f2c * 0x34;
     NuStrCpy(e, buf);
     *block = (*block + 3) & ~3;
-    void *r = FUN_00737880(name, block, tag);
+    void *r = FUN_00737880((i32)name, (i32)block, tag);
     *(void **)(e + 0x30) = r;
     if (r != 0) {
       if (flag != 0)
@@ -1836,9 +1839,6 @@ i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
 i32 NuFilePakSetItemRequired(void *hdr_ptr, i32 item_handle, i32 required);
 i32 NuFilePakCondenseTo(void *hdr_ptr, VARIPTR *buf);
 i32 NuFilePakCondense(void *hdr_ptr);
-void *FUN_00732530(char *path, VARIPTR *buf, VARIPTR buf_end);
-void FUN_00595e80(...);
-void FUN_00595e90(...);
 
 // GLOBAL: LEGOBATMAN 0x00a9474c
 extern i32 g_unk00a9474c;
@@ -1912,14 +1912,14 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     NuStrCat(directory, character->dir);
     NuStrCat(directory, "\\");
     if (apicharsys->playermodelids[model_id] != -1) {
-      FUN_00595e90(character->name);
+      Unk_00595e90(character->name);
       ++list;
       continue;
     }
     if (area_models != 0 && list->load != 0)
-      FUN_00595e90(character->name);
+      Unk_00595e90(character->name);
     else
-      FUN_00595e90(character->name);
+      Unk_00595e90(character->name);
     model = &apicharsys->models[apicharsys->loaded_model_count];
     APICharacterModelReset(model);
     start = buffer->addr;
@@ -1932,7 +1932,7 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     NuStrCat(directory_pack, ".fpk");
     buffer->addr = (buffer->addr + 3) & ~3;
     NuStrCat(path, ".ghg");
-    model->hierarchy = FUN_00732530(path, buffer, buffer_end);
+    model->hierarchy = NuGHGRead(path, buffer, buffer_end);
     if (model->hierarchy == 0) {
       ++list;
       continue;
@@ -2149,7 +2149,7 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
       }
     }
     if (buffer->addr >= buffer_end.addr)
-      FUN_00595e80((buffer->addr - buffer_end.addr) / 1024, character->name);
+      Unk_00595e80((buffer->addr - buffer_end.addr) / 1024, character->name);
     model->model_id = (u16)model_id;
     model->area = area_models != 0 && list->load != 0 ? 1 : 0;
     model->animation_size = buffer->addr - start;
@@ -3624,8 +3624,6 @@ struct NUFPAR {
   char pad0[0x910];
   char *word_buffer_ptr;
 };
-i32 NuFParGetWord(NUFPAR *parser);
-void FUN_00595e80(...);
 
 // FUNCTION: LEGOBATMAN 0x0059c5a0
 CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
@@ -3645,7 +3643,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
   i32 length;
   parser = (NUFPAR *)NuFParCreate(file);
   if (parser == NULL) {
-    FUN_00595e80(file);
+    Unk_00595e80(file);
   }
   if (maximum > 500) {
     maximum = 500;
@@ -3659,7 +3657,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
   offset = 0;
   inside = 0;
   while (NuFParGetLine((nufpar_s *)parser) != 0) {
-    NuFParGetWord(parser);
+    NuFParGetWord((nufpar_s *)parser);
     if (*parser->word_buffer_ptr == 0) {
       continue;
     }
@@ -3671,7 +3669,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
           ++current;
         }
       } else if (NuStrICmp(parser->word_buffer_ptr, "dir") == 0) {
-        if (NuFParGetWord(parser) != 0) {
+        if (NuFParGetWord((nufpar_s *)parser) != 0) {
           length = NuStrLen(parser->word_buffer_ptr);
           if (offset + length + 1 < 10000) {
             NuStrLwr(strings + offset, parser->word_buffer_ptr);
@@ -3680,7 +3678,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
           }
         }
       } else if (NuStrICmp(parser->word_buffer_ptr, "file") == 0) {
-        if (NuFParGetWord(parser) != 0) {
+        if (NuFParGetWord((nufpar_s *)parser) != 0) {
           length = NuStrLen(parser->word_buffer_ptr);
           if (offset + length + 1 < 10000) {
             NuStrLwr(strings + offset, parser->word_buffer_ptr);
@@ -3740,7 +3738,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
     }
     return first;
   }
-  FUN_00595e80(file);
+  Unk_00595e80(file);
   return NULL;
 }
 
@@ -3752,7 +3750,7 @@ void APICharacterSysInit(VARIPTR *cursor, VARIPTR end, i32 character_count,
   i32 i;
   APICHARACTERMODEL *model;
   if (apicharsys != NULL) {
-    FUN_00595e80();
+    Unk_00595e80();
   }
   apicharsys = (APICHARACTERSYS_s *)((cursor->addr + 15) & ~15u);
   cursor->addr = ((cursor->addr + 15) & ~15u) + sizeof(*apicharsys);

@@ -12,6 +12,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include <string.h>
 
+#include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -34,8 +35,6 @@ struct EQUIVALENTOBJECTGROUP_s {
   nuhspecial_s objects[];
 };
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
-
 struct SOCKPOSITION_s {
   u8 unk0;
   i8 sock; // 0x01
@@ -45,9 +44,6 @@ struct SOCKPOSITION_s {
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
-
-void ComplexSockPosition(SOCKSYS_s *sys, nuvec_s *pos, i32 a, i32 b,
-                         SOCKPOSITION_s *out);
 
 struct RememberLevelData_s {
   u8 pad0[0x64];
@@ -207,8 +203,6 @@ void SetPlayer() {
     g_unk00ad2110->f28 = v;
   }
 }
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 typedef struct PORTALDOOR_s {
   nuhspecial_s special; // 0x00

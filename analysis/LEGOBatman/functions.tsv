@@ -2897,7 +2897,7 @@ addr	size	status	named	counted	name	file
 0051ead0	30	matches	no	yes	FUN_0051ead0	src/batman/unk_0051e910.cpp
 0051eaf0	30	matches	no	yes	FUN_0051eaf0	src/batman/unk_0051e910.cpp
 0051eb10	35	matches	yes	yes	Unk0051eb10View::ScalarDelete	src/batman/unk_0051e910.cpp
-0051eb40	1	matches	no	yes	Unk_0051eb40	src/batman/unk_0051e910.cpp
+0051eb40	1	matches	no	yes	KbOwnerView::FUN_0051eb40	src/batman/unk_0051e910.cpp
 0051eb50	19	matches	yes	yes	Unk0051e910::Set	src/batman/unk_0051e910.cpp
 0051eb70	9	matches	yes	yes	Unk_0051eb70_s::Get	src/batman/unk_0051e910.cpp
 0051eb80	9	matches	yes	yes	NuKeyboardOwner::HasDevice	src/batman/unk_0051e910.cpp
@@ -3692,11 +3692,11 @@ addr	size	status	named	counted	name	file
 00533a00	114	matches	no	yes	ParseInitStringUnk00533a00	src/batman/pc/openautomate_unk.cpp
 00533a80	358	matches	yes	yes	oaInit	src/batman/pc/openautomate_unk.cpp
 00533bf0	18	matches	no	yes	Unk_00533bf0	src/batman/pc/openautomate_unk.cpp
-00533c10	10	matches	yes	yes	NuSoundAbs	src/batman/pc/openautomate_unk.cpp
-00533c20	18	matches	no	yes	Unk_00533c20	src/batman/pc/openautomate_unk.cpp
-00533c40	1	matches	no	yes	Unk_00533c40	src/batman/pc/openautomate_unk.cpp
-00533c50	1	matches	no	yes	Unk_00533c50	src/batman/pc/openautomate_unk.cpp
-00533c60	1	matches	no	yes	Unk_00533c60	src/batman/pc/openautomate_unk.cpp
+00533c10	10	matches	yes	yes	NuSoundAbs	src/batman/pc/nusound.cpp
+00533c20	18	matches	no	yes	Unk_00533c20	src/batman/pc/nusound.cpp
+00533c40	1	matches	no	yes	Unk_00533c40	src/batman/pc/nusound.cpp
+00533c50	1	matches	no	yes	Unk_00533c50	src/batman/pc/nusound.cpp
+00533c60	1	matches	yes	yes	PCSoundFailure	src/batman/pc/nusound.cpp
 00533c70	28	matches	yes	yes	NuVec4Set	src/batman/pc/nusound.cpp
 00533c90	32	matches	no	yes	Unk_00533c90	src/batman/pc/nusound.cpp
 00533cb0	32	matches	yes	yes	NuSoundSystemResume	src/batman/pc/nusound.cpp
@@ -5009,7 +5009,7 @@ addr	size	status	named	counted	name	file
 0058b9f0	43	matches	yes	yes	rtlSetShadowFlickerBlendTime	src/gameapi/unk_0058b6d0.cpp
 0058ba20	1	matches	no	yes	Unk_0058ba20	src/gameapi/unk_0058b6d0.cpp
 0058ba30	809	matches	no	yes	FUN_0058ba30	src/gameapi/unk_0058b6d0.cpp
-0058bd60	448	matches	no	yes	FUN_0058bd60	src/gameapi/unk_0058b6d0.cpp
+0058bd60	448	matches	yes	yes	rtlLoadSet	src/gameapi/unk_0058b6d0.cpp
 0058bf20	49	matches	yes	yes	rtlSaveSet	src/gameapi/unk_0058b6d0.cpp
 0058bf60	6	matches	no	yes	Unk_0058bf60	src/gameapi/unk_0058b6d0.cpp
 0058bf70	377	matches	yes	yes	rtlResetEx	src/gameapi/unk_0058b6d0.cpp
@@ -7198,8 +7198,8 @@ addr	size	status	named	counted	name	file
 0060cf10	56	matches	yes	yes	GetParentMenuID	src/batman/levels_unk.cpp
 0060cf50	86	matches	yes	yes	MenuHasParentWithId	src/batman/levels_unk.cpp
 0060cfb0	83	matches	yes	yes	MakeMenuPacket	src/batman/levels_unk.cpp
-0060d010	1	matches	no	yes	Unk_0060d010	src/batman/levels_unk.cpp
-0060d020	1	matches	no	yes	Unk_0060d020	src/batman/levels_unk.cpp
+0060d010	1	matches	no	yes	Unk_0060d010	src/batman/unk_0060ce80.cpp
+0060d020	1	matches	no	yes	Unk_0060d020	src/batman/unk_0060ce80.cpp
 0060d030	147	matches	yes	yes	NuSinApprox	src/batman/unk_0060ce80.cpp
 0060d0d0	28	matches	yes	yes	NuVec4Set	src/batman/unk_0060d0d0.cpp
 0060d0f0	20	matches	no	yes	Unk_SetPair_0060d0f0	src/batman/unk_0060d0d0.cpp
@@ -9801,7 +9801,7 @@ addr	size	status	named	counted	name	file
 0068b530	52	matches	yes	yes	NuRandFloat	src/nu2api/numath/nuvec_unk.cpp
 0068b570	20	matches	yes	yes	NuRandIntSeeded	src/nu2api/numath/nuvec_unk.cpp
 0068b590	22	matches	yes	yes	NuRandInt	src/nu2api/numath/nuvec_unk.cpp
-0068b5b0	25	matches	yes	yes	qrand	src/nu2api/numath/nuvec_unk.cpp
+0068b5b0	25	matches	yes	yes	NuWindRand	src/nu2api/numath/nuvec_unk.cpp
 0068b5d0	27	matches	yes	yes	NuRandSetSeed	src/nu2api/numath/nuvec_unk.cpp
 0068b5f0	90	matches	yes	yes	NuRand	src/nu2api/numath/nuvec_unk.cpp
 0068b650	37	matches	yes	yes	NuFloatRand	src/nu2api/numath/nuvec_unk.cpp
@@ -11143,7 +11143,7 @@ addr	size	status	named	counted	name	file
 006c5f80	140	matches	yes	yes	SmartTextEx2	src/gameapi/saveload_unk.cpp
 006c6010	252	matches	yes	yes	SmartTextExDrop	src/gameapi/saveload_unk.cpp
 006c6110	85	matches	no	yes	FUN_006c6110	src/gameapi/saveload_unk.cpp
-006c6170	83	matches	no	yes	FUN_006c6170	src/gameapi/saveload_unk.cpp
+006c6170	83	matches	yes	yes	LoadButtonFont	src/gameapi/saveload_unk.cpp
 006c61d0	260	matches	yes	yes	MenuSmartTextEx	src/gameapi/saveload_unk.cpp
 006c62e0	113	matches	yes	yes	DrawMenuHeader	src/gameapi/saveload_unk.cpp
 006c6360	95	matches	no	yes	Unk_006c6360	src/gameapi/saveload_unk.cpp
@@ -11393,7 +11393,7 @@ addr	size	status	named	counted	name	file
 006d2480	30	matches	yes	yes	NuGCutSceneSysRender	src/gameapi/cutscene/unk_006d06f0.cpp
 006d24b0	1	matches	no	yes	Unk006d24b0	src/nu2api/nucore/nupad_gen.cpp
 006d24c0	1	matches	no	yes	Unk006d24c0	src/nu2api/nucore/nupad_gen.cpp
-006d24d0	1	matches	no	yes	Unk_006d24d0	src/nu2api/nucore/nupad_gen.cpp
+006d24d0	1	matches	no	yes	Unk_006d24d0	src/nu2api/nufile/nufpar_com_unk.cpp
 006d24e0	3	matches	no	yes	Unk_006d24e0	src/nu2api/nucore/nupad_gen.cpp
 006d24f0	3	matches	no	yes	Unk_006d24f0	src/nu2api/nucore/nupad_gen.cpp
 006d2500	3	matches	no	yes	Unk_006d2500	src/nu2api/nucore/nupad_gen.cpp
@@ -11971,8 +11971,8 @@ addr	size	status	named	counted	name	file
 006e32b0	53	matches	yes	yes	NuPSFileWrite	src/nu2api/nufile/pc/nufile_ps_unk.cpp
 006e32f0	98	matches	yes	yes	NuPSFileLSeek	src/nu2api/nufile/pc/nufile_ps_unk.cpp
 006e3360	1	matches	yes	yes	NuPSFileInitDevices	src/nu2api/nufile/pc/nufile_ps_unk.cpp
-006e3370	29	matches	yes	yes	NuFileSetAppDirectory	src/nu2api/nufile/pc/nufile_ps_unk.cpp
-006e3390	29	matches	yes	yes	NuFileGetAppDirectory	src/nu2api/nufile/pc/nufile_ps_unk.cpp
+006e3370	29	matches	yes	yes	NuFileSetAppDirectoryPS	src/nu2api/nufile/pc/nufile_ps_unk.cpp
+006e3390	29	matches	yes	yes	NuFileGetAppDirectoryPS	src/nu2api/nufile/pc/nufile_ps_unk.cpp
 006e33b0	125	matches	yes	yes	NuFileRename	src/nu2api/nufile/pc/nufile_ps_unk.cpp
 006e3430	477	matches	yes	yes	NuSysDirOpen	src/nu2api/nucore/pc/nufile_pc.cpp
 006e3610	67	matches	yes	yes	NuSysDirClose	src/nu2api/nucore/pc/nufile_pc.cpp
@@ -12742,9 +12742,9 @@ addr	size	status	named	counted	name	file
 006fa530	1	matches	no	yes	Unk_006fa530	src/nu2api/nu3d/unk_006f3b70.cpp
 006fa540	62	matches	no	yes	Unk_006fa580	src/nu2api/nu3d/unk_006f3b70.cpp
 006fa580	1	matches	no	yes	Unk_006fa580	src/nu2api/nu3d/unk_006f3b70.cpp
-006fa590	62	matches	no	yes		src/nu2api/nu3d/unk_006f3b70.cpp
-006fa5d0	43	matches	no	yes	FUN_006fa5d0	src/nu2api/nu3d/unk_006f3b70.cpp
-006fa600	43	matches	no	yes	FUN_006fa600	src/nu2api/nu3d/unk_006f3b70.cpp
+006fa590	62	matches	no	yes	FUN_006fa630	src/nu2api/nu3d/unk_006f3b70.cpp
+006fa5d0	43	matches	no	yes	FUN_006fa5d0	src/nu2api/nu3d/unk_006fa8f0.cpp
+006fa600	43	matches	no	yes	FUN_006fa600	src/nu2api/nu3d/unk_006fa8f0.cpp
 006fa630	156	matches	no	yes	FUN_006fa630	src/nu2api/nu3d/unk_006f3b70.cpp
 006fa6d0	339	matches	yes	yes	NuPostFilter::copy	src/nu2api/nu3d/unk_006f3b70.cpp
 006fa830	121	matches	yes	yes	NuPostFilter::blur7x7	src/nu2api/nu3d/unk_006fa8f0.cpp
@@ -13094,7 +13094,7 @@ addr	size	status	named	counted	name	file
 00704260	10	matches	yes	yes	Unk_00704260_s::Set	src/nu2api/nu3d/unk_007040c0.cpp
 00704270	1	matches	no	yes	Unk_00704270	src/nu2api/nu3d/unk_007040c0.cpp
 00704280	19	matches	no	yes	Zero5_00704280::Zero5_00704280	src/nu2api/nu3d/unk_007040c0.cpp
-007042a0	1	matches	no	yes	Unk_007042a0	src/nu2api/nu3d/unk_007040c0.cpp
+007042a0	1	matches	yes	yes	OccluderSet::~OccluderSet	src/nu2api/nu3d/unk_007040c0.cpp
 007042b0	12	matches	yes	yes	OccluderSet::Clear	src/nu2api/nu3d/unk_007040c0.cpp
 007042c0	234	matches	yes	yes	OccluderSet::AddOccluder	src/nu2api/nu3d/unk_007040c0.cpp
 007043b0	75	matches	yes	yes	OccluderSet::SortByDepth	src/nu2api/nu3d/unk_007040c0.cpp
@@ -13697,7 +13697,7 @@ addr	size	status	named	counted	name	file
 0071b710	236	matches	no	yes	FUN_0071b710	src/nu2api/nuvp_unk.cpp
 0071b800	182	matches	no	yes	FUN_0071b800	src/nu2api/nuvp_unk.cpp
 0071b8c0	182	matches	no	yes	FUN_0071b8c0	src/nu2api/nuvp_unk.cpp
-0071b990	324	matches	no	yes	FUN_0071b990	src/nu2api/nuvp_unk.cpp
+0071b990	324	matches	yes	yes	NuRndrGradRectUV2di	src/nu2api/nuvp_unk.cpp
 0071bae0	259	matches	no	yes	FUN_0071bae0	src/nu2api/nuvp_unk.cpp
 0071bbf0	754	matches	yes	yes	NuRndrSphereMtx	src/nu2api/nuvp_unk.cpp
 0071bef0	1164	matches	yes	yes	NuRndrBoundingBox	src/nu2api/nuvp_unk.cpp
@@ -13963,7 +13963,7 @@ addr	size	status	named	counted	name	file
 00730660	194	matches	yes	yes	NuMtxCalcCheapFaceY	src/nu2api/nu3d/nuanim_gen.cpp
 00730730	94	matches	no	yes	FUN_00730730	src/nu2api/nu3d/nuanim_gen.cpp
 00730790	113	matches	yes	yes	NuMtxCalcDebrisFaceOn	src/nu2api/nu3d/nuanim_gen.cpp
-00730810	111	matches	no	yes	FUN_00730810	src/nu2api/nu3d/nuanim_gen.cpp
+00730810	111	matches	yes	yes	NuTimeBarInitEx	src/nu2api/nu3d/nuanim_gen.cpp
 00730880	13	matches	yes	yes	NuTimeBarInit	src/nu2api/nu3d/unk_00734e80.cpp
 00730890	145	matches	yes	yes	NuPortalDrawDebugBox	src/nu2api/nu3d/unk_00734e80.cpp
 00730930	513	matches	yes	yes	drawFullPortal	src/nu2api/nu3d/unk_00734e80.cpp
@@ -13980,8 +13980,8 @@ addr	size	status	named	counted	name	file
 00731a50	277	matches	no	yes	FUN_00731a50	src/nu2api/nu3d/unk_00734e80.cpp
 00731b70	1708	matches	no	yes	FUN_00731b70	src/nu2api/nu3d/unk_00734e80.cpp
 00732220	751	matches	no	yes	FUN_00732220	src/nu2api/nu3d/unk_00734e80.cpp
-00732510	25	matches	yes	yes	_NuGScnRead	src/nu2api/nu3d/unk_00734e80.cpp
-00732530	136	matches	no	yes	FUN_00732530	src/nu2api/nu3d/unk_00734e80.cpp
+00732510	25	matches	yes	yes	NuGScnRead	src/nu2api/nu3d/unk_00734e80.cpp
+00732530	136	matches	yes	yes	NuGHGRead	src/nu2api/nu3d/unk_00734e80.cpp
 007325c0	200	matches	yes	yes	NuGScnRemove	src/nu2api/nu3d/numtl_unk.cpp
 007326a0	20	matches	no	yes	FUN_007326a0	src/nu2api/nu3d/unk_00734e80.cpp
 007326c0	26	matches	no	yes	FUN_007326c0	src/nu2api/nu3d/unk_00734e80.cpp

@@ -18,7 +18,16 @@
 #include "area_unk_api.h"
 #include "carrying_unk_api.h"
 #include "characters_unk_api.h"
+#include "lighting_unk_api.h"
 #include "unk_00648950_api.h"
+
+struct AREADATA;
+
+struct AREADATA;
+
+struct AREADATA;
+
+struct AREADATA;
 
 struct AREADATA;
 
@@ -85,8 +94,6 @@ struct CollectCfg_s {
 };
 
 extern "C" int abs(int);
-i32 NuFParGetWord(NUFPAR *parser);
-void CollectionConfigDiagnostic(char *file, ...);
 extern i32 g_unk00ad0bf8;
 
 // FUNCTION: LEGOBATMAN 0x0063ffe0
@@ -95,7 +102,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
   CollectCfg_s *entry;
   i32 area;
   if (parser == 0) {
-    CollectionConfigDiagnostic(file);
+    Unk_0063fea0(file);
     return;
   }
 
@@ -116,7 +123,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
       continue;
     }
     if (InCollectList_Index(entry->id, g_unk00ad0bf4, g_unk00ad0bf0) != -1) {
-      CollectionConfigDiagnostic(file, parser->word_buf);
+      Unk_0063fea0(file, parser->word_buf);
       continue;
     }
 
@@ -189,7 +196,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
     buffer->void_ptr = entry;
   } else {
     g_unk00ad0bf4 = 0;
-    CollectionConfigDiagnostic(file);
+    Unk_0063fea0(file);
   }
 }
 

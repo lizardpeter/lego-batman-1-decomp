@@ -43,8 +43,6 @@ static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 // FUNCTION: LEGOBATMAN 0x00678c50
 static f32 NuVecMagSqrInline(f32 *v);
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 struct WORLDINFO_s;
 struct nugscn_s;
 union variptr_u;

@@ -76,8 +76,6 @@ typedef struct HUBEPISODEINFO_s {
   nugspline_s *spline_ptr; // 0x38
 } HUBEPISODEINFO;
 
-GIZMO_s *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
-
 // GLOBAL: LEGOBATMAN 0x00acb6e4
 HUBAREAINFO *g_unk00acb6e4;
 // GLOBAL: LEGOBATMAN 0x00acb6e8
@@ -210,8 +208,6 @@ HUBEPISODEINFO *HubEpisodeInfo_FindFromEpisodeIndex(i32 index) {
   return NULL;
 }
 
-i32 NuSpecialExistsFn(nuhspecial_s *sp);
-nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x006183e0

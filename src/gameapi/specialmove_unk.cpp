@@ -20,6 +20,8 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "characters_unk_api.h"
@@ -30,6 +32,7 @@
 #include "scoremultiplier_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00639330_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062ddd0
@@ -136,7 +139,6 @@ typedef struct GCDATA_s {
 } GCDATA;
 
 extern GCDATA *GCDataList;
-i32 NuFParGetWord(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x0062df90
 static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
@@ -805,7 +807,6 @@ static i32 FUN_0062f480(char *obj, char *other) {
 
 extern i32 g_unk00960594;
 extern i32 g_unk00acd804;
-int qrand(void);
 
 static inline i32 RandMod_0062f510(i32 n) { return qrand() % n; }
 
@@ -873,7 +874,6 @@ i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type) {
 extern i32 g_unk0096561c;
 extern f32 g_unk00965620;
 extern i32 g_unk00ac745c;
-i32 Player_HasInvincibility(void *object);
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 g_unk00ab3648;
@@ -1020,7 +1020,7 @@ static void FUN_0062fb60(char *obj) {
   }
   i32 dmg;
   if ((*(u8 *)(*(char **)(obj + 0x9a8) + 0x1fc) & 0x80) &&
-      Player_HasInvincibility(*(char **)(obj + 0x9a8))) {
+      Player_HasInvincibility((GameObject_s *)*(char **)(obj + 0x9a8))) {
     dmg = 1;
   } else {
     dmg = -1;

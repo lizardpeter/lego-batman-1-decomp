@@ -20,10 +20,12 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../nulgt_unk_api.h"
 #include "../numath/nufloat_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "nucamera_gen_api.h"
 #include "nuinstsurfgeom_gen_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "numtl_unk_api.h"
 #include "nurndrstat_android_unk_api.h"
 #include "nuspecial_unk_api.h"
@@ -657,8 +659,6 @@ static void Nu3dIncludesMtxFlipZ(NUMTX *matrix) {
   matrix->m23 = -matrix->m23;
   matrix->m32 = -matrix->m32;
 }
-
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 void NuMtxPreTranslate(numtx_s *m, nuvec_s *t);
 
@@ -2429,9 +2429,7 @@ extern NUVEC g_unk02a10c68[256];
 void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
 void *NuScratchAlloc128(i32 size);
 void NuMtxPreScale(NUMTX *m, NUVEC *s);
-void FUN_006fceb0(void);
 NUVEC NuMtxGetScale(NUMTX *m);
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 // Stand-in for 0x006fd630 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_0072c870 its register convention.
@@ -2508,7 +2506,7 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
   quaternions = (NUQUAT *)NuScratchAlloc128((count + 2) * sizeof(NUQUAT));
   scales = (NUVEC *)NuScratchAlloc32((count + 2) * sizeof(NUVEC));
   if (quaternions == NULL || scales == NULL) {
-    FUN_006fceb0();
+    Unk_006fceb0();
   }
   identity.x = identity.y = identity.z = 0.0f;
   quaternions = (NUQUAT *)(((u32)quaternions + 15) & ~15);
@@ -3177,7 +3175,6 @@ extern i32 g_unk029f44ac;
 extern Mtl727b60 **g_unk029f44b0;
 struct NUMTL_PS;
 void NuMtlCreatePS(NUMTL_PS *mtl, i32 is_3d);
-void FUN_006fceb0(void);
 
 static void NuErrorUnk006fceb0(...) {}
 void Unk_HookUser_006fceb0_0072d980(void *p) { NuErrorUnk006fceb0(p); }
@@ -3332,15 +3329,15 @@ __declspec(noinline) QFntLoadResult *FUN_0072db00(const char **path, i32 a,
 
 // Stand-in for 0x006fcec0 (lives in numainfilter_gen_unk.cpp): an empty
 // report hook that clobbers nothing, so FUN_0072db50 keeps eax across it.
-static void Unk_006fcec0(...) {}
+static void NuErrorUnk006fcec0(...) {}
 
-void Unk_HookUser_006fcec0(void *p) { Unk_006fcec0(p); }
+void Unk_HookUser_006fcec0(void *p) { NuErrorUnk006fcec0(p); }
 
 // FUNCTION: LEGOBATMAN 0x0072db50
 QFntLoadResult *FUN_0072db50(char *name, u32 *cursor, u32 limit) {
   char path[0x404];
   if (!NuStrFixExtPlatform(path, name, "fnt", 0x400, "pc")) {
-    Unk_006fcec0();
+    NuErrorUnk006fcec0();
     return 0;
   }
   if (*cursor < limit && *cursor != 0 && limit != 0) {
@@ -3881,7 +3878,7 @@ void NuRndrInitGeneric(void) {
     material->word = (material->word & 0x806fbff2u) | 0x00608002;
   }
   if (saved_plane >= 24 || saved_plane < 0) {
-    FUN_006fceb0();
+    Unk_006fceb0();
   }
   numtl_renderplane = saved_plane;
   RenderPostViewportReset();
@@ -4675,7 +4672,6 @@ extern char g_unk029f1a60[0x40];
 extern i32 g_nuTimeBarEnabled;
 // GLOBAL: LEGOBATMAN 0x029f3fdc
 static Mtl727b60 *g_unk029f3fdc = 0;
-void Unk_006fceb0(void);
 
 struct TbView {
   i32 uses_buffer;
@@ -4692,8 +4688,8 @@ extern i32 g_timeBarDefaultColours[];
 #define TB_FILE                                                                \
   "c:\\tt\\legobatman1_clean\\batman_resub2\\nu2api\\nu3d\\nutimebar_gen.cpp"
 
-// Stand-in for 0x007173c0 (lives in nuportal_unk.cpp): gives FUN_00730810 its
-// register convention.
+// Stand-in for 0x007173c0 (lives in nuportal_unk.cpp): gives NuTimeBarInitEx
+// its register convention.
 static i32 CreateTimeBar(VARIPTR *buffer, VARIPTR unused, i32 *colours,
                          i32 slot_count) {
   TbView *timebar;
@@ -4765,10 +4761,10 @@ found:
 }
 
 // FUNCTION: LEGOBATMAN 0x00730810
-void FUN_00730810(i32 a, i32 b) {
+extern "C" void NuTimeBarInitEx(VARIPTR *buffer, VARIPTR end) {
   memset(g_unk029f1a60, 0, 0x40);
-  CreateTimeBar((VARIPTR *)a, *(VARIPTR *)&b, NULL, 10);
-  CreateTimeBar((VARIPTR *)a, *(VARIPTR *)&b, NULL, 0x10);
+  CreateTimeBar(buffer, end, NULL, 10);
+  CreateTimeBar(buffer, end, NULL, 0x10);
   g_unk029f3fdc = FUN_00727b60(0, 1, numtl_renderplane);
   g_unk029f3fdc->word = (g_unk029f3fdc->word & 0xfffffff2u) | 2;
   NuMtlUpdate(g_unk029f3fdc);

@@ -20,6 +20,7 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../nucore/pc/nufile_pc_api.h"
 #include "../nulgt_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "nuanim_gen_api.h"
@@ -977,7 +978,11 @@ extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
 extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
                                           i32 pool, void **resource,
                                           struct HANDLE *shared_handle);
-extern void FUN_006e6920(Unk6f0520Entry *info, void *tex, u32 size, void **out);
+struct Unk6e6920Info;
+struct Unk6e6920Tex;
+struct IDirect3DTexture9;
+void FUN_006e6920(Unk6e6920Info *info, Unk6e6920Tex *tex, u32 size,
+                  IDirect3DTexture9 **out);
 
 // FUNCTION: LEGOBATMAN 0x006f0500
 void Unk_006f0500(void) {}
@@ -1051,8 +1056,8 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
         i += 5;
       } else {
         SceneVideoResourcesPC.textures[i] = 0;
-        FUN_006e6920(entry, data, entry->size,
-                     &SceneVideoResourcesPC.textures[i]);
+        FUN_006e6920((Unk6e6920Info *)entry, (Unk6e6920Tex *)data, entry->size,
+                     (IDirect3DTexture9 **)&SceneVideoResourcesPC.textures[i]);
       }
       g_unk029dcddc -= entry->size;
     }
@@ -1945,7 +1950,7 @@ extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
 struct Unk006fa630Src;
 
 // FUNCTION: LEGOBATMAN 0x007284b0
-void FUN_007284b0(i32 a, i32 b) {
+i32 FUN_007284b0(i32 a, i32 b) {
   Unk_006e4790(a, b);
   i32 w = g_unk009d0a10;
   i32 h = g_unk009d0a14;
@@ -1953,7 +1958,7 @@ void FUN_007284b0(i32 a, i32 b) {
   nueffecttex_s *tex = NuEffectTexCreate2D(w, h, 1, 1, 1);
   NudxFw_D3DEndCriticalSection();
   Unk_006e47a0();
-  FUN_006fa630((Unk006fa630Src *)tex);
+  return FUN_006fa630((Unk006fa630Src *)tex);
 }
 
 struct Unk_00728510_Item {

@@ -3,7 +3,6 @@
 
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
-#include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numusic/sfx_id.h"
 
 #include "../batman/players_unk_api.h"
@@ -14,6 +13,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -24,6 +24,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "sfx_unk_api.h"
+#include "techno_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_0058b6d0_api.h"
@@ -95,8 +96,6 @@ static void NuMtxSetRotationZInline(f32 *m, i32 a) {
 
 // FUNCTION: LEGOBATMAN 0x00600910
 static void NuMtxRotateXInline(f32 *m, i32 a);
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 // The grabber being configured by the Grab_ keyword parsers.
 struct APICHARACTERMODEL;
@@ -201,7 +200,6 @@ void Grab_not_active(NUFPAR *parser) { Grab_grabber->active = 0; }
 // GLOBAL: LEGOBATMAN 0x00ad6900
 extern i32 (*g_unk00ad6900)(char *name);
 
-i32 FindGameDebris(void *debris_sys, char *name);
 int NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00600aa0
@@ -241,8 +239,8 @@ void Grab_swapblowup(NUFPAR *parser) { Grab_grabber->flags |= 0x400; }
 // FUNCTION: LEGOBATMAN 0x00600cc0
 void Grab_grabeffect(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0)
-    Grab_grabber->grab_effect =
-        FindGameDebris(WorldInfo_CurrentlyLoading()->p138, parser->word_buf);
+    Grab_grabber->grab_effect = FindGameDebris(
+        (APIDEBRISSYS_s *)WorldInfo_CurrentlyLoading()->p138, parser->word_buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00600d00
@@ -282,7 +280,6 @@ extern char g_unk00962c48[];
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 g_unk00aca574;
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 i32 GameAudio_GetSfxId(i32 sfx);
 
 // FUNCTION: LEGOBATMAN 0x00600e90
@@ -478,11 +475,8 @@ struct ClimbTypeEnt {
 extern ClimbTypeEnt ClimbTypes[];
 extern f32 g_unk009ca98c;
 extern f32 ShadNorm[];
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
 extern "C" i32 ShadowInfo(void);
 extern "C" void NewTerrPlatformsOff(void);
-void FindAnglesZX(void *normal, u16 *x_rotation, u16 *z_rotation);
 
 // FUNCTION: LEGOBATMAN 0x006012c0
 static i32 Grabber_Terrain(GrabberTerrainView *g, nuvec_s *pos, i32 off) {
@@ -499,7 +493,7 @@ static i32 Grabber_Terrain(GrabberTerrainView *g, nuvec_s *pos, i32 off) {
       ClimbTypeEnt *c = &ClimbTypes[idx];
       if ((c->flags & 0x200) || (g->flags694 & 0x200)) {
         g->f660 = h;
-        FindAnglesZX(ShadNorm, &g->a678, &g->a67a);
+        FindAnglesZX((nuvec_s *)ShadNorm, &g->a678, &g->a67a);
         if (c->flags & 2) {
           g->f668 = h;
         } else {
@@ -692,7 +686,6 @@ extern f32 g_unk008510bc;
 extern f32 g_unk0085d328;
 extern f32 g_unk00962c44;
 static f32 g_unk00962db0 = 0.5f;
-extern "C++" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 // FUNCTION: LEGOBATMAN 0x00601750
 void PartMove_Grabber(Unk601750Obj *obj, f32 dt) {
@@ -1008,7 +1001,6 @@ i32 FUN_0059b990(void *model, void *character_data, void *animation,
                  void *callback, void *debris);
 i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane,
                               numtx_s *result);
-int NuSpecialExistsFn(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *g_unk00960894;
 // GLOBAL: LEGOBATMAN 0x0095ea64
@@ -1467,10 +1459,7 @@ struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
 u16 SeekRot(u16 current, u16 target, f32 rate);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
-                        GameObject_s **operator_object);
 i32 Cheat_PowerUpActive(i32 index);
-int qrand(void);
 void NuMtxPreScale(numtx_s *m, nuvec_s *s);
 i32 IsGrabbable(GameObject_s *object);
 GameObject_s *FindNearestGameObject(nuvec_s *position, GameObject_s *exclude,

@@ -20,10 +20,12 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../batman/game_deb_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
@@ -234,7 +236,6 @@ struct PcGlobalLightingState {
 };
 // GLOBAL: LEGOBATMAN 0x029f1b40
 extern PcGlobalLightingState PCGlobalLightingState;
-void NuRndrSetAmbientLightPS(NUVEC *colour);
 
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00583800
@@ -1000,8 +1001,6 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   u32 unknown_01f8[5];                           // 0x1f8
 } NUGSCN;
 
-int NuSpecialExistsFn(nuhspecial_s *sp);
-
 extern char PartNullInstanceName[14];
 
 // from saga-pc gameapi/objectsall.cpp
@@ -1034,8 +1033,6 @@ i32 edpartLookupObjectInScene(char *name, NUGSCN *scene) {
 }
 
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
-
-i32 LookupDebrisEffect(char *);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/objectsall.cpp

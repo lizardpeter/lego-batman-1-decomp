@@ -15,8 +15,10 @@ struct Unk0072eb50Anim;
 struct Unk0072eb50Obj;
 struct Unk00731760Scene;
 struct Unk00731950List;
+struct Unk00732530Obj;
 struct Unk73a5e0Light;
 struct Unk73ab20Hier;
+struct nugscn_s;
 struct nuhspecial_s;
 struct numtx_s;
 struct nuvec_s;
@@ -61,3 +63,8 @@ extern "C" i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 extern "C" i32 NuHGobjRndrMtxDwa(Unk73ab20Hier *hier, numtx_s *world,
                                  i32 render_count, i16 *render_indices,
                                  numtx_s *joints, void **weights, i32 flags);
+void *FUN_00737880(i32 a, i32 b, i32 c);
+void NuQFntPrintEx(vufnt_s *font, i32 x, i32 y, i32 alignment,
+                   const char *format, ...);
+extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u end, char *path);
+extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf, variptr_u end);

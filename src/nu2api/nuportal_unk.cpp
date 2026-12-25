@@ -16,6 +16,7 @@
 #include "numath/nuplane.h"
 #include "numath/nutrig_unk.h"
 
+#include "nu3d/numainfilter_gen_unk_api.h"
 #include "nu3d/numtl_unk_api.h"
 #include "nu3d/unk_006f3b70_api.h"
 #include "nucore/numem_unk_api.h"
@@ -143,7 +144,6 @@ struct TbView {
 };
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-void Unk_006fceb0(void);
 // GLOBAL: LEGOBATMAN 0x029f1a60
 static TbView *g_timeBarTable[16] = {0};
 extern i32 g_timeBarEngineColours[];
@@ -864,7 +864,6 @@ typedef struct NUPORTAL_FRUSTUM { // size 0xa0
 
 extern NUPLANE NuPortalCameraPlane;
 
-extern void Unk_006fceb0(void);
 static i32 *NuPortalFrustumCount;
 static NUPORTAL_FRUSTUM **NuPortalFrusta;
 static void Hook_006fceb0(...) {}
@@ -1885,14 +1884,14 @@ extern u8 g_unk_029f400c;
 extern u8 g_unk_029f400d;
 
 // FUNCTION: LEGOBATMAN 0x00719db0
-void FUN_00719db0(NUHGOBJ_EVAL *object, NUMTX *mtx, NUMTX *mtxs) {
+i32 FUN_00719db0(NUHGOBJ_EVAL *object, NUMTX *mtx, NUMTX *mtxs) {
   NUVEC half;
   NUVEC min;
   NUMTX m;
   if (g_unk_029f400c == 0) {
     min = object->bounds_min;
     half = object->bounds_max;
-    NuCameraClipTestExtents(&min, &half, mtx, 0.0f, 0);
+    return NuCameraClipTestExtents(&min, &half, mtx, 0.0f, 0);
   } else {
     g_unk_029f400c = 0;
     NuVecSub(&half, &object->bounds_max, &object->bounds_min);
@@ -1901,7 +1900,7 @@ void FUN_00719db0(NUHGOBJ_EVAL *object, NUMTX *mtx, NUMTX *mtxs) {
     m = *mtx;
     NuMtxPreTranslate(&m,
                       (NUVEC *)((char *)mtxs + g_unk_029f400d * 0x40 + 0x30));
-    NuCameraClipTestExtents(&min, &half, &m, 0.0f, 0);
+    return NuCameraClipTestExtents(&min, &half, &m, 0.0f, 0);
   }
 }
 

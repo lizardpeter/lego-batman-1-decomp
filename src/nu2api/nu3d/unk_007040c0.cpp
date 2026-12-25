@@ -18,6 +18,7 @@
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "numtl_unk_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
@@ -40,7 +41,8 @@ static void OccluderVecSub(NUVEC &difference, const NUVEC &a, const NUVEC &b) {
 }
 
 // saga-pc's VuVec
-struct __declspec(align(16)) NUVEC4 {
+typedef struct nuvec4_s NUVEC4;
+struct __declspec(align(16)) nuvec4_s {
   union {
     struct {
       f32 x, y, z;
@@ -49,8 +51,8 @@ struct __declspec(align(16)) NUVEC4 {
   };
   f32 w;
 
-  NUVEC4() {}
-  NUVEC4(f32 x, f32 y, f32 z, f32 w);
+  nuvec4_s() {}
+  nuvec4_s(f32 x, f32 y, f32 z, f32 w);
   f32 Dot(const NUVEC4 &o) const;
   void Cross(const NUVEC4 &a, const NUVEC4 &b);
   void SetXYZW(f32 new_x, f32 new_y, f32 new_z, f32 new_w) {
@@ -181,9 +183,6 @@ void Unk_00704270(void) {}
 // FUNCTION: LEGOBATMAN 0x00704280
 Zero5_00704280::Zero5_00704280() : a(0), b(0), c(0), d(0), e(0) {}
 
-// FUNCTION: LEGOBATMAN 0x007042a0
-void Unk_007042a0(void) {}
-
 // TCS layout, from saga-pc legoapi/legoapi_types.h
 struct OccluderSet { // size 0xa0
   OccluderSet();
@@ -233,6 +232,9 @@ static inline void OccluderVertexSet(NUVEC4 *v, f32 x, f32 y, f32 z, f32 w) {
   v->z = z;
   v->w = w;
 }
+
+// FUNCTION: LEGOBATMAN 0x007042a0
+OccluderSet::~OccluderSet() {}
 
 // FUNCTION: LEGOBATMAN 0x007042b0
 void OccluderSet::Clear() {
@@ -2325,7 +2327,7 @@ static f32 OccluderDot(const NUVEC4 &a, const NUVEC4 &b) {
   return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-inline NUVEC4::NUVEC4(f32 x, f32 y, f32 z, f32 w) {
+inline nuvec4_s::nuvec4_s(f32 x, f32 y, f32 z, f32 w) {
   OccluderVertexSet(this, x, y, z, w);
 }
 
@@ -3262,7 +3264,6 @@ void NuShadowSlotAdd(ShadowSlotView *slot, int value) {
 }
 
 extern unsigned char g_dynamicLightsInit;
-extern void Unk_006fceb0(void);
 
 // FUNCTION: LEGOBATMAN 0x0072afd0
 Cam00705500 *NuDynamicLightAlloc(void) {

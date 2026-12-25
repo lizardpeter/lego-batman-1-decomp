@@ -29,8 +29,6 @@ struct RIPPLEEFFECT_s {
   void *material;          // 0x24
 };
 
-i32 NuFParGetWord(NUFPAR *parser);
-
 // GLOBAL: LEGOBATMAN 0x00967130
 extern u8 RippleEffect_ConfigKeywords[];
 // GLOBAL: LEGOBATMAN 0x00ad1bec
@@ -153,7 +151,9 @@ struct RIPPLE_NODE {
   RIPPLE_NODE *previous; // 0x7c
 };
 
-struct RIPPLE_SET {
+struct ripple_set_s;
+typedef struct ripple_set_s RIPPLE_SET;
+struct ripple_set_s {
   u16 capacity;           // 0x00
   u16 active_count;       // 0x02
   RIPPLE_NODE *nodes;     // 0x04

@@ -49,3 +49,4 @@ extern "C" void
 NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
                               i32 override_count,
                               NUHGOBJ_JOINT_OVERRIDE *overrides);
+extern "C" void NuTimeBarInitEx(variptr_u *buffer, variptr_u end);

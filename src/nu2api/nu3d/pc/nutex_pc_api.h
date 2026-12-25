@@ -44,3 +44,4 @@ i32 NuTexFormatBpp(i32 format);
 void FUN_006e7280(numtx_s *view, numtx_s *projection);
 void Unk_006e5f60(i32, u8);
 void Unk_006e5fc0(void *);
+extern "C" i32 NuTexRead(char *path, variptr_u *cursor, variptr_u end);

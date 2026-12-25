@@ -13,9 +13,11 @@
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
@@ -25,6 +27,7 @@
 #include "sfx_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00649850
@@ -283,7 +286,6 @@ struct Unk649e40Mtl {
   u16 tex_id;
 };
 void NuMtlUpdate(Unk649e40Mtl *mtl);
-i32 NuTexRead(void *a, u32 *cursor, i32 c);
 static Unk649e40Mtl *g_unk00ad11d4;
 
 // FUNCTION: LEGOBATMAN 0x00649e40
@@ -291,7 +293,7 @@ void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
   g_unk00ad11d4 = 0;
   if (a != 0) {
     *cursor = (*cursor + 15) & ~15;
-    i32 tex = NuTexRead(a, cursor, *c);
+    i32 tex = NuTexRead((char *)a, (variptr_u *)cursor, *(variptr_u *)c);
     if (tex == 0) {
       g_unk00ad11d4 = 0;
       return;
@@ -908,7 +910,6 @@ static i32 FUN_0064aed0(char *o, i32 flag) {
 extern void *WORLD;
 
 i32 RotDiff(u16 current, u16 target);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 void Hint_SetComplete(i32 id);
 extern i16 g_unk00961a7c, g_unk00961a80, g_unk00961ad4, g_unk00961b1c;
 extern nuvec_s g_unk0095fd20;
@@ -1026,7 +1027,6 @@ i32 FUN_0064b500(GameObject_s *object, nuvec_s *position) {
 
 struct Unk64b630Cam;
 i32 RotDiff(u16 current, u16 target);
-void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 void Hint_SetComplete(i32 id);
 TIGHTROPE *FUN_00649c50(char *o, void *world, nuvec_s *pos);
 i32 FUN_005cfdc0(char *obj);
@@ -1213,7 +1213,6 @@ void FUN_0064b630(char *o, i32 jump) {
     *(u32 *)(o + 0x130c) |= 0x1000000;
 }
 
-i32 qrand(void);
 // FUNCTION: LEGOBATMAN 0x0064bfd0
 i32 FUN_0064bfd0(char *o) {
   nuvec_s a;

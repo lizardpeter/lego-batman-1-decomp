@@ -38,7 +38,6 @@ struct Slot005010c0 {
 extern f32 g_unk0095fd2c, g_unk0095fd30, g_unk0095fd34;
 extern Slot005010c0 *g_unk009ce750;
 extern int g_unk009ce754;
-int NuSpecialExistsFn(void *sp);
 
 struct World00501100 {
   char pad0[0x140];
@@ -117,7 +116,7 @@ void FUN_00501100(World00501100 *world) {
   memset(&g_unk009ce750, 0, 16);
   NuSpecialFind((nugscn_s *)world->scn140, (nuhspecial_s *)&g_unk009ce754,
                 "Big_T", 0);
-  if (NuSpecialExistsFn(&g_unk009ce754)) {
+  if (NuSpecialExistsFn((nuhspecial_s *)&g_unk009ce754)) {
     g_unk009ce750 = (Slot005010c0 *)NuDynamicLightAlloc();
     g_unk009ce750->b5 = 1;
     g_unk009ce750->b6 = 0;
@@ -134,7 +133,7 @@ void FUN_00501100(World00501100 *world) {
 // FUNCTION: LEGOBATMAN 0x00501270
 void FUN_00501270(void) {
   nuvec_s v = *(nuvec_s *)&g_unk0095fd2c;
-  if (NuSpecialExistsFn(&g_unk009ce754)) {
+  if (NuSpecialExistsFn((nuhspecial_s *)&g_unk009ce754)) {
     NuVecMtxRotate(&v, &v,
                    (numtx_s *)NuSpecialGetMtx((nuhspecial_s *)&g_unk009ce754));
     Vec4Set_005010c0(g_unk009ce750->b, v.x, v.y, v.z, 1.0f);

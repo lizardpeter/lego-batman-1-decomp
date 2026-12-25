@@ -9,3 +9,4 @@ struct nulistlnk_s;
 extern "C" void NuListAppend(nulisthdr_s *list, nulistlnk_s *node);
 extern "C" void NuListRemove(nulisthdr_s *list, nulistlnk_s *node);
 extern "C" nulistlnk_s *NuListGetNext(nulisthdr_s *list, nulistlnk_s *node);
+extern "C" nulistlnk_s *NuListGetHead(nulisthdr_s *list);

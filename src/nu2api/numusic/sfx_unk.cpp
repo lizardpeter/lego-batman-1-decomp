@@ -13,9 +13,11 @@
 #include <string.h>
 
 #include "../../batman/pc/nusound_api.h"
+#include "../../lib/libvorbis/lib/lsp_api.h"
 #include "../gamelib/crc_unk_api.h"
 #include "../nu3d/numtl_unk_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
+#include "../nu3d/pc/nutex_pc_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
@@ -71,8 +73,6 @@ i32 GetSfxId(const char *name) {
 void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch);
 
 extern f32 debris_render_global_time;
-
-void Unk_00557d10(const char *name);
 
 // FUNCTION: LEGOBATMAN 0x00558e20
 i32 FindSfxByName(const char *name, i32 n) {
@@ -168,7 +168,6 @@ void *FUN_00533d90(void);
 extern "C" f32 numusicGetDuckVolume();
 unsigned int NuRandIntSeeded(unsigned int *seed);
 float NuRandFloatSeeded(unsigned int *seed);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
                           float p6, int p7, float p8, float p9);
 void NuSoundUnk00535470(int p1, int p2, int p3, int p4, int p5, float p6,
@@ -359,8 +358,6 @@ void PlaySfxAndSetVolume(char *name, nuvec_s *position, f32 volume) {
     PlaySfxByIdEx(id, position, volume, 1.0f);
   }
 }
-
-i32 NuFParGetWord(NUFPAR *parser);
 
 typedef struct SoundGroup {
   i16 first_sample;
@@ -810,7 +807,7 @@ typedef struct music_playback_s { // size 0x24
 // GLOBAL: LEGOBATMAN 0x0095da68
 extern MUSICPLAYBACK Music;
 
-i32 NuSound3PlayStereoV(i32 token, ...);
+#include "numusic_unk_api.h"
 
 void NuSound3Update(void);
 
@@ -968,10 +965,10 @@ void PlayAMusic(i32 stream, i32 track, i32 volume, i32 one_shot) {
   if (NOSOUND == 0 && NOMUSIC == 0) {
     NuSound3StopStereoStream(stream);
     NuSound3Update();
-    NuSound3PlayStereoV(NUSOUND3_TAG_STREAM, stream, NUSOUND3_TAG_SAMPLE, track,
-                        NUSOUND3_TAG_VOLUME, volume,
-                        one_shot != 0 ? 12 : NUSOUND3_TAG_NONE,
-                        NUSOUND3_TAG_END);
+    NuSoundPlayStereoV(NUSOUND3_TAG_STREAM, stream, NUSOUND3_TAG_SAMPLE, track,
+                       NUSOUND3_TAG_VOLUME, volume,
+                       one_shot != 0 ? 12 : NUSOUND3_TAG_NONE,
+                       NUSOUND3_TAG_END);
     NuSound3Update();
     Music.secondary_stream = (i16)stream;
     Music.transition_frames = 0;
@@ -996,10 +993,10 @@ static void MusicPlayStream(i32 stream, i32 track, i32 volume, f32 seek_offset,
   if (NOSOUND == 0 && NOMUSIC == 0) {
     NuSound3StopStereoStream(stream);
     NuSound3Update();
-    NuSound3PlayStereoV(NUSOUND3_TAG_STREAM, stream, NUSOUND3_TAG_SAMPLE, track,
-                        NUSOUND3_TAG_VOLUME, volume, NUSOUND3_TAG_START_OFFSET,
-                        seek_offset, one_shot != 0 ? 12 : NUSOUND3_TAG_NONE,
-                        NUSOUND3_TAG_END);
+    NuSoundPlayStereoV(NUSOUND3_TAG_STREAM, stream, NUSOUND3_TAG_SAMPLE, track,
+                       NUSOUND3_TAG_VOLUME, volume, NUSOUND3_TAG_START_OFFSET,
+                       seek_offset, one_shot != 0 ? 12 : NUSOUND3_TAG_NONE,
+                       NUSOUND3_TAG_END);
     NuSound3Update();
     Music.secondary_stream = (i16)stream;
     Music.transition_frames = 0;
@@ -1871,8 +1868,6 @@ extern i32 freedebchkptr;
 extern i32 freedebchkptrg;
 extern struct debris_part_header_s **DmaDebTypes;
 
-i32 NuTexRead(char *path, VARIPTR *buf, VARIPTR buf_end);
-
 // FUNCTION: LEGOBATMAN 0x0055d0c0
 static CopyMtl *FUN_0055d0c0(char *path, VARIPTR *buffer, VARIPTR buffer_end,
                              i32 disable_depth_write, i32 alpha_mode,
@@ -2050,8 +2045,6 @@ DEBRISPARTICLE *GenDebIndex(DEBRISKEY *key, DEBRIS_INFO *effect, float time) {
   return particle;
 }
 
-void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
-
 // FUNCTION: LEGOBATMAN 0x0055bf20
 DEBRISPARTICLE *GenDebIndexRadial(DEBRISKEY *key, DEBRIS_INFO *effect,
                                   float time) {
@@ -2125,8 +2118,6 @@ DEBRISPARTICLE *GenDebIndexRadial(DEBRISKEY *key, DEBRIS_INFO *effect,
   }
   return particle;
 }
-
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
 
 // FUNCTION: LEGOBATMAN 0x0055c210
 DEBRISPARTICLE *GenDebIndexRadialRotor(DEBRISKEY *key, DEBRIS_INFO *effect,
@@ -2211,7 +2202,7 @@ DEBRISPARTICLE *GenDebIndexRadialRotor(DEBRISKEY *key, DEBRIS_INFO *effect,
 }
 
 extern "C" f32 NuSinApprox(i32 angle);
-extern "C" i32 NuASin(f32 sine);
+#include "../numath/nuinline_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x0055c540
 DEBRISPARTICLE *GenDebIndexImprovedRadial(DEBRISKEY *key, DEBRIS_INFO *effect,

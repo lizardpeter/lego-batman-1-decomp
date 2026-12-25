@@ -15,6 +15,7 @@
 
 #include "../../nu2api/nu3d/nuhspecial.h"
 
+#include "../../batman/job_occlusion_api.h"
 #include "../../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../../nu2api/nu3d/unk_00528e10_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
@@ -32,7 +33,6 @@ void NuSpecialClear(nuhspecial_s *special) throw();
 void NuSpecialSetAppData(nuhspecial_s *sp, void *data);
 i32 NuSpecialGetCollision(nuhspecial_s *sp);
 void NuSpecialSetCollision(nuhspecial_s *sp, i32 on);
-void NuSpecialSetVisibility(nuhspecial_s *sp, i32 on);
 
 // saga EdRef::EdRef (0x79d330, defined in unk_007994c0.cpp); allocated from the
 // "EdRef" pool.
@@ -825,7 +825,7 @@ struct SplinePointList : public CSList<SplinePointBlock> {
 
 f32 BezierLineLength(VuVec &start, VuVec &first_control, VuVec &end,
                      VuVec &second_control);
-void BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control,
+i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control,
                    VuVec &end, VuVec &second_control, f32 t);
 
 class SplineObject { // size unknown
@@ -3798,8 +3798,6 @@ void EdRegistry::Serialise(EdStream &stream) {
     stream.EndBlock();
   }
 }
-
-void Unk_007958e0();
 
 // The class-facing view of an object interface.
 struct EdObjectClassView {

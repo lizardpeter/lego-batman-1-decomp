@@ -536,12 +536,8 @@ typedef struct GIZFLOCKPROGRESS_s {
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
-i32 NuSpecialExistsFn(nuhspecial_s *special);
-
 #include "../nu2api/nufile/nufpar.h"
 
-i32 NuFParGetWord(NUFPAR *parser);
-nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 // GLOBAL: LEGOBATMAN 0x00967db8
 extern void *g_unk00967db8[];
 
@@ -984,8 +980,6 @@ static __inline f32 FlockRandSigned(void) {
 
 struct GameObject_s;
 struct MINIANIMPACKET_s;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
 
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;

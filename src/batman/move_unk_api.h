@@ -22,6 +22,7 @@ struct Unk4c6980Obj;
 struct Unk4c6e90Obj;
 struct Unk4c6fa0Obj;
 struct Unk4d1100Obj;
+struct Unk4d9290;
 struct numtx_s;
 struct nuvec_s;
 
@@ -72,3 +73,4 @@ void Move_CANNON(GameObject_s *go);
 void Move_JEDI(GameObject_s *object);
 void Move_CRITTER(GameObject_s *go);
 void Move_CHARACTER(GameObject_s *object);
+void FUN_004d9290(Unk4d9290 *o);

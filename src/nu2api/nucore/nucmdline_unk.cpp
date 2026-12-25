@@ -103,7 +103,7 @@ void NuFrameBegin(void) {
 void NuFrameSetMinDelay(int delay) { nuapi_min_delay = delay; }
 
 // --- PrintStartupString: one line of the startup log on screen ------------
-void Unk00737a50(void *font, int x, int y, int size, char *text);
+#include "../nu3d/unk_00734e80_api.h"
 // GLOBAL: LEGOBATMAN 0x029f3f30
 extern void *g_unk029f3f30;
 // GLOBAL: LEGOBATMAN 0x00afa238
@@ -121,7 +121,7 @@ void PrintStartupString(int colour, char *fmt, ...) {
   NuQFntSet((vufnt_s *)g_unk029f3f30);
   NuQFntSetColour((vufnt_s *)g_unk029f3f30, colour);
   NuQFntSetScale((vufnt_s *)g_unk029f3f30, 0.7f, 0.7f);
-  Unk00737a50(g_unk029f3f30, 0x140, g_nuStartupStringY * 8, 0x10, buf);
+  NuQFntPrintEx((vufnt_s *)g_unk029f3f30, 0x140, g_nuStartupStringY * 8, 0x10, buf);
   NuQFntPopPrintMode();
   NuQFntPopCoordinateSystem();
   g_nuStartupStringY += 0x14;
@@ -156,8 +156,6 @@ void NuAPISetCurrentGScene(void *gsc) { nuapi.current_gscene = gsc; }
 
 // FUNCTION: LEGOBATMAN 0x006d55a0
 void NuPadUseCorrectDeadZoning(int state) { UseCorrectDeadZoning = state; }
-
-void Unk006d24b0(...);
 
 // Scans the command line for PADRECORD/PADPLAY <file> (name unknown). The
 // original reloads *argv after NuStrICmp, so it did not see that function's

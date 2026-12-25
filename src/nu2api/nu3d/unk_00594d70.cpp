@@ -53,7 +53,6 @@ struct SubEntry00594dc0 {
 struct SubPos00594dc0 {
   i32 v[5];
 };
-int _NuFParGetWord(SubParser00594dc0 *p);
 
 // FUNCTION: LEGOBATMAN 0x00594dc0
 void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
@@ -70,7 +69,7 @@ void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
       NuFParGetPos((nufpar_s *)p, (nufparpos_s *)&pos);
       NuFParGetLine((nufpar_s *)p);
       if (*p->line != 0) {
-        _NuFParGetWord(p);
+        NuFParGetWord((nufpar_s *)p);
         if (NuStrICmp("FROMSTRINGS", p->word) == 0) {
           from_strings = 1;
         } else {
@@ -81,7 +80,7 @@ void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
       NuFParGetLine((nufpar_s *)p);
       while (*p->line != 0) {
         e->time = NuFParGetFloatRDP((nufpar_s *)p);
-        _NuFParGetWord(p);
+        NuFParGetWord((nufpar_s *)p);
         if (from_strings != 0) {
           e->text = (char *)NuStringTableGetByName(p->word);
         } else {

@@ -21,6 +21,7 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005a3aa0
@@ -161,8 +162,6 @@ extern i32 g_unk0095f9fc; // screen rect height
 
 i32 NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
-void NuRndrGradRectUV2di(i32 x, i32 y, i32 width, i32 height, f32 u0, f32 v0,
-                         f32 u1, f32 v1, i32 *colours, numtl_s *material);
 void NuRndrEndScene();
 
 #include "../nu2api/nu3d/nuspecial.h"
@@ -171,8 +170,6 @@ void NuRndrEndScene();
 #include "../nu2api/numath/numtx_api.h"
 
 #include "../nu2api/numath/nuvec.h"
-
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // GLOBAL: LEGOBATMAN 0x00a97c48
 extern nuhspecial_s FadeLoop_ObjHSpecial;
@@ -416,13 +413,12 @@ void BackDrop_UpdateColours(i32 instant) {
 }
 
 extern nuhspecial_s RenderBackdropSpecials[4];
-NUGSCN *NuGScnRead(VARIPTR *buf, VARIPTR buf_end, char *path);
 
 // FUNCTION: LEGOBATMAN 0x005a4410
 void BackDrop_Init(char *path, VARIPTR *buffer, VARIPTR *end) {
   NUGSCN *scene = (NUGSCN *)backdrop_scene;
   if (scene == NULL) {
-    scene = NuGScnRead(buffer, *end, path);
+    scene = (NUGSCN_s *)NuGScnRead(buffer, *end, path);
     backdrop_scene = scene;
   }
   memset(RenderBackdropSpecials, 0, sizeof(RenderBackdropSpecials));
@@ -504,7 +500,6 @@ struct Unk005a46b0Obj {
   i32 count;
   char *specials;
 };
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 struct Unk005a4620Obj {
   char pad0[0x104];
@@ -1035,7 +1030,6 @@ void FUN_005a5280(void) {
 
 #include "../nu2api/nu3d/numtl.h"
 
-extern "C" i32 FUN_007284b0(i32 a, i32 b);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 void NuMtlUpdate(numtl_s *mtl);
 extern i32 g_unk00a97d58;
@@ -1161,7 +1155,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         u0 = 1.0f - FadeSys.fade;
         width -= x;
         NuRndrGradRectUV2di(x - 0x402, y, 0x402, height, u0 - 0.1f, 0.0f, u0,
-                            1.0f, (i32 *)colours_left, pause_rndr_mtl);
+                            1.0f, (u32 *)colours_left, pause_rndr_mtl);
       } else {
         colours_right[0] = 0x80808080;
         colours_right[1] = 0x808080;
@@ -1170,7 +1164,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         width = (i32)(FadeSys.fade * 10260.0f);
         u1 = FadeSys.fade;
         NuRndrGradRectUV2di(width - 0x20, -0xc, 0x402, 0xe08, u1, 0.0f,
-                            u1 + 0.1f, 1.0f, (i32 *)colours_right,
+                            u1 + 0.1f, 1.0f, (u32 *)colours_right,
                             pause_rndr_mtl);
       }
     } else if ((FadeSys.direction & 0xc) != 0) {
@@ -1183,7 +1177,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         v0 = 1.0f - FadeSys.fade;
         height -= y;
         NuRndrGradRectUV2di(-0x20, y - 0x167, 0x2814, 0x167, 0.0f, v0 - 0.1f,
-                            1.0f, v0, (i32 *)colours_top, pause_rndr_mtl);
+                            1.0f, v0, (u32 *)colours_top, pause_rndr_mtl);
       } else {
         colours_bottom[0] = 0x80808080;
         colours_bottom[1] = 0x80808080;
@@ -1192,7 +1186,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         height = (i32)(FadeSys.fade * 3592.0f);
         v1 = FadeSys.fade;
         NuRndrGradRectUV2di(-0x20, height - 0xc, 0x2814, 0x167, 0.0f, v1, 1.0f,
-                            v1 + 0.1f, (i32 *)colours_bottom, pause_rndr_mtl);
+                            v1 + 0.1f, (u32 *)colours_bottom, pause_rndr_mtl);
       }
     }
   }
@@ -1278,7 +1272,7 @@ void DrawStillScreen(i32 clear) {
     i32 colour = ((i32)(MainRenderTime * 128.0f) << 24) | 0x808080;
     i32 colours[4] = {colour, colour, colour, colour};
     NuRndrGradRectUV2di(g_unk00a97db0, g_unk00a97db4, g_unk0095f9f8,
-                        g_unk0095f9fc, 0.0f, 0.0f, 1.0f, 1.0f, colours,
+                        g_unk0095f9fc, 0.0f, 0.0f, 1.0f, 1.0f, (u32 *)colours,
                         pause_rndr_mtl);
   } else {
     NuRndrRectUV2di(g_unk00a97db0, g_unk00a97db4, g_unk0095f9f8, g_unk0095f9fc,

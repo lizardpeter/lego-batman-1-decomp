@@ -12,6 +12,9 @@ struct PrimMtl;
 struct Unk006f0bb0Obj;
 struct Unk006f0cd0Obj;
 struct Unk006f0da0Scene;
+struct Unk006f16d0Cursor;
+struct Unk006f16d0Item;
+struct Unk006f1c80Obj;
 struct Unk006f4920Arg;
 struct Unk006f4a80Tex;
 struct Unk006fa630Src;
@@ -33,6 +36,8 @@ i32 NuHGobjRndr(struct NUHGOBJ_EVAL *object, struct numtx_s *matrix, i32 count,
                 i16 *layers);
 struct NUHGOBJ_POI *NuHGobjGetPOI(struct NUHGOBJ_EVAL *object, u8 index);
 i32 NuRndrSetAmbientLightSpecular(const struct nuvec4_s *colour);
+struct Unk006f16d0Cursor *NuDisplayListLinkItems(struct Unk006f16d0Item *item,
+                                                 i32 count);
 #ifdef __cplusplus
 }
 #endif
@@ -67,4 +72,23 @@ void FUN_006fa4a0(struct Pair8B *first, struct Pair8B *last,
                   const struct Pair8B *value);
 i32 FUN_006fa630(struct Unk006fa630Src *src);
 void Unk_006f11e0(f32, f32, i32);
+void NuSetInnerClamped(struct Unk006f1c80Obj *obj, i32, f32 v);
+#endif
+
+#ifdef __cplusplus
+// The STL's uninitialised copy and fill over eight-byte pairs. They get the
+// allocator and the two tags too, as _Uninit_move passes them, and read none.
+// The empty iterator-category tag of the STL's _Ptr_cat: passed uninitialised.
+struct Unk006fbCat {};
+struct Unk006fbTag {
+  char c;
+};
+u32 *CopyPairs(u32 *first, u32 *last, u32 *dest, void *al, Unk006fbCat cat,
+               Unk006fbTag t);
+u32 *CopyPairs2(u32 *first, u32 *last, u32 *dest, void *al, Unk006fbCat cat,
+                Unk006fbTag t);
+void FillPairs(u32 *dest, u32 count, u32 *src, void *al, Unk006fbCat cat,
+               Unk006fbTag t);
+void FillPairs2(u32 *dest, u32 count, u32 *src, void *al, Unk006fbCat cat,
+                Unk006fbTag t);
 #endif

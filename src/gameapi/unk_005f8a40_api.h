@@ -5,6 +5,7 @@
 
 struct Obj005f8fb0;
 struct Obj005f9ce0;
+struct Unk5f8e80View;
 struct Unk5f9000View;
 struct Unk5f9060View;
 struct Unk5f9090View;
@@ -21,3 +22,4 @@ void FUN_005f9b90(char *obj);
 i32 FUN_005f9ce0(Obj005f9ce0 *o, u16 a2, f32 a3, f32 a4, f32 a5);
 void FUN_005f9e70(char *obj, f32 *vec);
 void Unk_005fa130(char *);
+i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);

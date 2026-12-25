@@ -11,6 +11,7 @@
 
 #include "../batman/unk_00418d80_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #include "ai/aisys/AIBugPit_api.h"
 #include "edtools/edfile_unk_api.h"
 
@@ -61,8 +62,6 @@ static f32 GameantinodeFabs(f32 f) {
   *(i32 *)&rv = *(i32 *)&f & 0x7fffffff;
   return rv;
 }
-
-int NuSpecialExistsFn(nuhspecial_s *sp);
 
 struct AntNode_s {
   char pad0[0x38];
