@@ -18,6 +18,13 @@
 #include "edtools_types.h"
 #include <stddef.h>
 
+#include "../../nu2api/nu3d/nuanim_gen_api.h"
+#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nu3d/unk_00734e80_api.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
+#include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../gamelib/terrain_api.h"
+
 // TCS layout, from saga-pc editor/edlevelall.cpp
 
 struct EdClass;
@@ -150,7 +157,6 @@ void Unk_00799380(EdStream &stream, void *data, i32) {
 }
 
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
-char *NuSpecialGetName(nuhspecial_s *sp);
 
 struct Unk_007993a0_SceneSlot {
   nugscn_s *scene; // 0x00
@@ -684,17 +690,11 @@ struct SpecialObject {
 
 extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, i32 index);
 extern "C" void _NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 void NuSpecialSetMtx(nuhspecial_s *sp, numtx_s *matrix);
-void NuSpecialSetDrawMtx(nuhspecial_s *sp, numtx_s *matrix);
-void NuSpecialSetDrawPos(nuhspecial_s *sp, nuvec_s *position);
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-char *NuSpecialGetName(nuhspecial_s *sp);
 i32 NuSpecialNumMtls(nuhspecial_s *special);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00799e00
 i32 SpecialObject::Exists() { return NuSpecialExistsFn(&special); }
@@ -721,11 +721,8 @@ void SpecialObject::SetVisibility(i32 visible) {
 }
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-void NuSpecialGetRadius(nuhspecial_s *sp, NUVEC *centre, f32 *radius);
 i32 NuSpecialGetCollision(nuhspecial_s *sp);
 void NuSpecialSetCollision(nuhspecial_s *sp, i32 on);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *matrix);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x00799e80
 i32 SpecialObject::GetCollision() const {
@@ -765,7 +762,7 @@ void SpecialObject::GetDrawMtxCopy(numtx_s *out) {
 
 // FUNCTION: LEGOBATMAN 0x00799f60
 void SpecialObject::SetDrawMtx(numtx_s *matrix) {
-  NuSpecialSetDrawMtx(&special, matrix);
+  NuSpecialSetDrawMtx((SetMtxSpecial *)&special, (SetMtxM *)matrix);
 }
 
 // FUNCTION: LEGOBATMAN 0x00799f80
@@ -783,7 +780,7 @@ void SpecialObject::GetDrawPosCopy(nuvec_s *out) {
 
 // FUNCTION: LEGOBATMAN 0x00799ff0
 void SpecialObject::SetDrawPos(nuvec_s *position) {
-  NuSpecialSetDrawPos(&special, position);
+  NuSpecialSetDrawPos((SetPosSpecial *)&special, (f32 *)position);
 }
 
 // FUNCTION: LEGOBATMAN 0x0079a010
@@ -1293,8 +1290,6 @@ i32 EdOutputStream::SerialiseString(char **text, i32) {
 }
 
 i64 NuFileSeek(i32 file, i64 offset, i32 whence);
-i32 NuFileRead(i32 file, void *buffer, i32 size);
-i32 NuFileWrite(i32 file, void *data, i32 size);
 extern "C" void EdFileSwapEndianess16(void *value);
 extern "C" void EdFileSwapEndianess32(void *value);
 
@@ -1412,7 +1407,6 @@ i32 EdFileOutputStream::SerialiseBuffer(void *data, i32 size, i32 count) {
 // FUNCTION: LEGOBATMAN 0x0079b390
 void Unk_0079b390(void) {}
 
-extern "C" f32 NewShadow(NUVEC *position, f32 a, f32 height, i32 terrain_mask);
 // GLOBAL: LEGOBATMAN 0x02a12610
 extern i32 g_unk02a12610;
 

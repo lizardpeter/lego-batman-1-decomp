@@ -6,14 +6,18 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "terrain_unk_api.h"
+#include "utilities_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00656750
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // Keeps the header-static copies above alive until their real callers are
 // matched.
 void Unk_InlineUser_00656750(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
-
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 
 // FUNCTION: LEGOBATMAN 0x00656770
 void *Unk_00656770(i32 size, variptr_u *buf, variptr_u *buf_end) {
@@ -64,7 +68,6 @@ struct List00656910 {
 };
 
 struct MtlFlags;
-extern "C" void NuMtlDestroy(MtlFlags *material);
 struct MtlPair006567a0 {
   char pad0[0x3dc];
   MtlFlags *a;
@@ -179,7 +182,6 @@ struct WORLDINFO {
   SpecialList00656990 *hidden;
 };
 extern "C" i32 NuFParGetWord(NUFPAR *parser);
-WORLDINFO *WorldInfo_CurrentlyLoading(void);
 
 struct ParserView {
   char pad0[0x910];
@@ -404,7 +406,6 @@ struct World00656ce0 {
   char pad0[0x2af0];
   World00656ce0List *list;
 };
-World00656ce0 *WorldInfo_CurrentlyActive(void);
 
 // GLOBAL: LEGOBATMAN 0x009672e0
 extern u8 g_unk009672e0;
@@ -412,12 +413,11 @@ extern u8 g_unk009672e0;
 extern u8 g_unk009672e4;
 // GLOBAL: LEGOBATMAN 0x009672e8
 extern u8 g_unk009672e8;
-void FUN_0071b100(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
-                  u32 colour, void *material);
 
 // FUNCTION: LEGOBATMAN 0x00656ce0
 void Obj00656ce0::Trigger() {
-  World00656ce0List *list = WorldInfo_CurrentlyActive()->list;
+  World00656ce0List *list =
+      ((World00656ce0 *)WorldInfo_CurrentlyActive())->list;
   if (list != 0) {
     i32 n = list->count;
     i32 i = 0;
@@ -508,10 +508,10 @@ void Obj00656ce0::Unk_00656f60() {
   if (f3c8 > 0.0f && f3d0 <= 0.0f) {
     f32 s = NuSinApprox((i32)(f3c8 / f3cc * 32768.0));
     u32 a = (u32)(s * 124.0);
-    FUN_0071b100(-0x20, -0xc, 0x2814, 0xe08, 0.0f, 0.0f, 1.0f, 1.0f,
-                 (((((a << 8) | g_unk009672e8) << 8) | g_unk009672e4) << 8) |
-                     g_unk009672e0,
-                 f3dc);
+    NuRndrRectUV2di(-0x20, -0xc, 0x2814, 0xe08, 0.0f, 0.0f, 1.0f, 1.0f,
+                    (((((a << 8) | g_unk009672e8) << 8) | g_unk009672e4) << 8) |
+                        g_unk009672e0,
+                    (numtl_s *)f3dc);
   } else if (f3d0 > 0.0f) {
     i32 a;
     if (flags & 8) {
@@ -523,20 +523,22 @@ void Obj00656ce0::Unk_00656f60() {
     } else {
       a = 0x14;
     }
-    FUN_0071b100(-0x20, -0xc, 0x2814, 0xe08, 0.0f, 0.0f, 1.0f, 1.0f,
-                 (a << 24) | 0x282828, f3e0);
+    NuRndrRectUV2di(-0x20, -0xc, 0x2814, 0xe08, 0.0f, 0.0f, 1.0f, 1.0f,
+                    (a << 24) | 0x282828, (numtl_s *)f3e0);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00657110
 void Unk_00657110(void) {
-  ((ParticleView *)WorldInfo_CurrentlyLoading()->hidden)->flags |= 0x10;
+  ((ParticleView *)((WORLDINFO *)WorldInfo_CurrentlyLoading())->hidden)
+      ->flags |= 0x10;
 }
 
 // FUNCTION: LEGOBATMAN 0x00657120
 void ParseHiddenSpecial(ParserView *parser) {
   if (NuFParGetWord((NUFPAR *)parser)) {
-    WorldInfo_CurrentlyLoading()->hidden->AddHidden(
-        (World00656990 *)WorldInfo_CurrentlyLoading(), parser->name);
+    ((WORLDINFO *)WorldInfo_CurrentlyLoading())
+        ->hidden->AddHidden((World00656990 *)WorldInfo_CurrentlyLoading(),
+                            parser->name);
   }
 }

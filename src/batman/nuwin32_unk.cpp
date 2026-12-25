@@ -1,5 +1,7 @@
 // batman/nuwin32_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "nuwin32_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include <stddef.h>
@@ -12,6 +14,12 @@
 #include "batman_types.h"
 #include "windowoptions_unk.h"
 #include <shellapi.h>
+
+#include "../nu2api/nu3d/unk_00528e10_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufile_unk_api.h"
+#include "cnuconsole_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00525e30
@@ -66,8 +74,6 @@ extern char PcFrameStats[0x48];
 extern "C" void PcFrameStatsReset(void) {
   memset(&PcFrameStats, 0, sizeof(PcFrameStats));
 }
-
-extern "C" i32 NuLanguageGet(void);
 
 // The fields of the D3D device object (class in pc/d3dCore.cpp) read here.
 struct Unk525eb0Device {
@@ -227,15 +233,13 @@ extern "C" i32 FUN_00525eb0(void) {
   }
   return 1;
 }
-extern "C" void FUN_00528e60(void *a, void *b);
 extern "C" i32 PCDeviceShowCursor(i32 show);
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 extern void *g_in_0ad31c0;
 extern void *g_in_0ad31c4;
 // FUNCTION: LEGOBATMAN 0x00526160
 i32 NuKeyboardPlatformStartup(void) {
   FUN_00525eb0();
-  FUN_00528e60(g_in_0ad31c4, g_in_0ad31c0);
+  FUN_00528e60((i32)g_in_0ad31c4, (i32)g_in_0ad31c0);
   SetCursor(NULL);
   PCDeviceShowCursor(0);
   PCDeviceSetRenderState(0x16, 1);
@@ -245,7 +249,6 @@ i32 NuKeyboardPlatformStartup(void) {
 // FUNCTION: LEGOBATMAN 0x005261a0
 extern "C" void NuIsRenderingPossible() {}
 
-extern void *NuDatOpen(const char *filepath, void *buf, i32 *unused);
 extern void NuSoundSetUnk009e6e18(int value);
 
 // FUNCTION: LEGOBATMAN 0x005261b0
@@ -255,7 +258,8 @@ void NuWin32InitDATFiles(const char **names, i32 count, void *arena) {
   g_nuWin32Unk009d10cc = count;
   if (names != NULL && count > 0) {
     for (index = 0; index < g_nuWin32Unk009d10cc; index++) {
-      g_nuWin32Unk009d109c[index] = NuDatOpen(names[index], arena, NULL);
+      g_nuWin32Unk009d109c[index] =
+          NuDatOpen((char *)names[index], (variptr_u *)arena, NULL);
     }
     NuDatSet(g_nuWin32Unk009d109c[0]);
     NuSoundSetUnk009e6e18((int)g_nuWin32Unk009d109c[0]);
@@ -364,18 +368,17 @@ extern "C" void *NuHwParameter33;
 
 extern i32 g_unk0094d3b0;
 extern char g_unk009d1490[];
-extern "C" __declspec(dllimport) HRESULT __stdcall
-SHGetFolderPathA(HWND, int, HANDLE, DWORD, LPSTR);
+extern "C"
+    __declspec(dllimport) HRESULT __stdcall SHGetFolderPathA(HWND, int, HANDLE,
+                                                             DWORD, LPSTR);
 
-extern void NudxFw_D3DBeginCriticalSection(void);
-extern void NudxFw_D3DEndCriticalSection(void);
 extern MSG g_unk009d1184;
 
 // FUNCTION: LEGOBATMAN 0x00527140
 i32 NuWindowsGetConfigValue(i32 index) { return NuWindowsConfigValues[index]; }
 
 // FUNCTION: LEGOBATMAN 0x00527150
-i32 NuProcessSystemEvents(void) {
+extern "C" i32 NuProcessSystemEvents(void) {
   NudxFw_D3DBeginCriticalSection();
   while (PeekMessageA(&g_unk009d1184, NULL, 0, 0, PM_REMOVE)) {
     TranslateMessage(&g_unk009d1184);
@@ -462,8 +465,9 @@ extern char PcFileDirectory[256];
 // GLOBAL: LEGOBATMAN 0x009d1598
 extern char PcFilePath[256];
 
-extern "C" __declspec(dllimport) int __stdcall
-SHCreateDirectoryExA(HWND, LPCSTR, void *);
+extern "C"
+    __declspec(dllimport) int __stdcall SHCreateDirectoryExA(HWND, LPCSTR,
+                                                             void *);
 extern char g_unk0094c048;
 
 // FUNCTION: LEGOBATMAN 0x00527670

@@ -1,8 +1,11 @@
 // batman/, file unknown (KillGameObject / StunGameObject / ObjHitObj TU).
 
+#include "killobj_unk_api.h"
+
 #include "../gameapi/gameobject_unk.h"
 
-i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
+#include "creaturecrate_unk_api.h"
+
 void Arcade_PlayerKilled(i32 player, i32 flag);
 
 // GLOBAL: LEGOBATMAN 0x00ad1178

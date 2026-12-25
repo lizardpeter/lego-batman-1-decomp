@@ -1,8 +1,12 @@
 // nu2api/nufile/nufpar_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "nufpar_unk_api.h"
+
 #include "../nucore/nufile.h"
 #include "../nucore/nustring.h"
 #include "nufpar.h"
+
+#include "../nucore/nupad_gen_api.h"
 
 typedef u16 NUWCHAR16;
 
@@ -11,7 +15,7 @@ i32 NuFParGetWord(NUFPAR *parser);
 // NuFParGetWord (0x006da8d0) is in nucore/nupad_gen.cpp.
 
 // FUNCTION: LEGOBATMAN 0x006daa40
-f32 NuFParGetFloat(NUFPAR *parser) {
+extern "C" f32 NuFParGetFloat(NUFPAR *parser) {
   char buf[64];
 
   NuFParGetWord(parser);
@@ -108,8 +112,6 @@ struct numemfile_s {
 // GLOBAL: LEGOBATMAN 0x00afa0a8
 extern numemfile_s memfiles[20];
 
-NUFPAR *NuFParOpen(NUFILE file_handle);
-
 static inline NUFILE NuMemFileOpen(void *buf, i32 buf_size, i32 mode) {
   i32 i;
 
@@ -133,7 +135,7 @@ static inline NUFILE NuMemFileOpen(void *buf, i32 buf_size, i32 mode) {
 i32 NuHexStringToI(char *string);
 
 // FUNCTION: LEGOBATMAN 0x006dd060
-i32 NuFParGetInt(NUFPAR *parser) {
+extern "C" i32 NuFParGetInt(NUFPAR *parser) {
   char buf[64];
 
   NuFParGetWord(parser);
@@ -225,7 +227,7 @@ static __forceinline i32 NuStrCpyInline(char *dst, const char *src) {
 extern nufpcomfn *fnInterpreterError;
 
 // FUNCTION: LEGOBATMAN 0x006dd2d0
-i32 NuFParInterpretWord(NUFPAR *parser) {
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser) {
   char buffer[64];
   i32 index;
   NUFPCOMJMP *commands;
@@ -311,7 +313,7 @@ i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006dfc60
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize) {
+extern "C" NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize) {
   if (bufferSize != 0 && buffer != 0) {
     NUFILE file_handle = NuMemFileOpen(buffer, bufferSize, 0);
     if (file_handle != 0) {

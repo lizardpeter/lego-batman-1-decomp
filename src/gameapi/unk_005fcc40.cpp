@@ -1,6 +1,8 @@
 // gameapi/unk_005fcc40.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005fcc40_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
@@ -8,6 +10,25 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 #include <stdlib.h>
+
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_004db8b0_api.h"
+#include "../batman/unk_005e4dd0_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamepads_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005fcc40
 static f32 NuFabs(f32 f);
@@ -150,11 +171,7 @@ typedef struct ZIPUPSTATE_s {
   i16 sfx; // 0x34
 } ZIPUPSTATE;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-i32 Unk005c2ed0(i32 a, i32 b, i32 c, i32 d, i32 e, i32 f);
-i16 Unk00573e30(numtx_s *mtx, i32 sfx);
-void Unk00574270(i32 handle);
 extern "C" void NewTerrPlatformsOff(void);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
@@ -174,18 +191,18 @@ static char *ZipUp_OutputNames[2] = {"Active", "InUse"};
 // FUNCTION: LEGOBATMAN 0x005fd040
 static void ZipUp_RestartSfx(ZIPUP *zipup) {
   if (zipup->lower_sfx != -1) {
-    Unk00574270(zipup->lower_sfx);
+    DeletePlatinst(zipup->lower_sfx);
     zipup->lower_sfx = -1;
   }
   if (zipup->upper_sfx != -1) {
-    Unk00574270(zipup->upper_sfx);
+    DeletePlatinst(zipup->upper_sfx);
     zipup->upper_sfx = -1;
   }
   if (zipup->config5 && ZipUp_State->sfx != -1) {
     if (zipup->lower_b100 != 2 && zipup->lower_sfx == -1)
-      zipup->lower_sfx = Unk00573e30(&zipup->lower_mtx, ZipUp_State->sfx);
+      zipup->lower_sfx = NewPlatPickupInst(&zipup->lower_mtx, ZipUp_State->sfx);
     if (zipup->has_upper && zipup->upper_b101 != 2 && zipup->upper_sfx == -1)
-      zipup->upper_sfx = Unk00573e30(&zipup->upper_mtx, ZipUp_State->sfx);
+      zipup->upper_sfx = NewPlatPickupInst(&zipup->upper_mtx, ZipUp_State->sfx);
   }
 }
 
@@ -210,7 +227,6 @@ i32 ZipUp_ActivateRev(GIZMO *gizmo, i32 value, i32 query) {
 
 extern "C" i32 EdFileReadInt(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u16 EdFileReadUnsignedShort(void);
 extern "C" u8 EdFileReadUnsignedChar(void);
 
@@ -585,29 +601,14 @@ struct ZipUpMoveObj {
   i16 land_animation; // 0x1642
 };
 
-i32 ObjLandReady(char *obj);
-i32 FUN_005cfe60(char *obj, i32 action);
-void FUN_005cf760(char *obj, i32 type, i32 sfx);
 i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode,
                  f32 height, f32 duration_scale, i32 animation, i32 use_dest);
-i32 FUN_004019ba(void *obj, i32 context);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void PlayJumpSfx(GameObject_s *object, i32 type);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 i32 RotDiff(u16 current, u16 target);
-i32 SuperWeirdo(GameObject_s *object);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void Hint_SetComplete(i32 id);
-void SetHeadTarget(GameObject_s *object, nuvec_s *target, i8 flag, f32 a, f32 b,
-                   f32 c);
-void FastWeaponOut(GameObject_s *object, i32 force_sound);
 void SetWeaponIn(GameObject_s *object);
-f32 *AnimPlaying(void *packet, i32 animation, i32 target, i32 source);
-f32 AnimListFrame(void *model, i32 animation, i32 frame);
-f32 AnimEndFrame(void *model, i32 animation);
-f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                 f32 end_frame, i32 subtract_blend_out);
 
 extern f32 FRAMETIME;
 extern nuvec_s v000;
@@ -682,8 +683,8 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
 
       playing = NULL;
       if (((void **)object->model->p0c)[object->context_animation] == NULL ||
-          (playing = AnimPlaying(object->anim_packet, object->context_animation,
-                                 1, 0)) != NULL) {
+          (playing = AnimPlaying((ANIMPACKET_s *)object->anim_packet,
+                                 object->context_animation, 1, 0)) != NULL) {
         object->context_timer += FRAMETIME;
         if (object->context_timer >= object->context_duration) {
           object->context_timer = object->context_duration;
@@ -695,9 +696,11 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
         if (playing != NULL && *playing > 0.0f) {
           f32 frame;
 
-          frame = AnimListFrame(object->model, object->context_animation, 0);
+          frame = AnimListFrame((CHARACTERMODEL_s *)object->model,
+                                object->context_animation, 0);
           if (frame > 1.0f &&
-              frame < AnimEndFrame(object->model, object->context_animation)) {
+              frame < AnimEndFrame((CHARACTERMODEL_s *)object->model,
+                                   object->context_animation)) {
             fraction = (*playing - 1.0f) / (frame - 1.0f);
             if (fraction > 1.0f) {
               fraction = 1.0f;
@@ -883,7 +886,8 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     }
     return;
   }
-  if (!ObjLandReady((char *)object) && !FUN_004019ba(object, g_unk0096055c)) {
+  if (!ObjLandReady((char *)object) &&
+      !NetCharMatches((NetCharView *)object, g_unk0096055c)) {
     return;
   }
   player_active = object->player_active;
@@ -905,7 +909,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
   zipup = (ZIPUP *)FUN_005fd7a0(
       (Unk5fd7a0World *)g_unk00960894, &object->lower_position,
       object->collision_radius, NULL, &endpoint, (u8 *)object);
-  if (FUN_004019ba(object, g_unk0096055c)) {
+  if (NetCharMatches((NetCharView *)object, g_unk0096055c)) {
     object->context_timer -= FRAMETIME;
     if (object->context_timer <= 0.0f) {
       object->character_context = -1;
@@ -920,7 +924,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
                     NuAtan2D(zipup->hook_origin.x - object->position.x,
                              zipup->hook_origin.z - object->position.z))) <
             0x4000) ||
-       FUN_004019ba(object, g_unk0096055c)) &&
+       NetCharMatches((NetCharView *)object, g_unk0096055c)) &&
       ZipUpFree(zipup)) {
     if ((object->character_data->model_flags & 0x100000) == 0) {
       destination =
@@ -1038,7 +1042,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
                &object->zipup->rider_target_position);
     }
   } else {
-    SetHeadTarget(object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
+    SetHeadTarget((HeadObj *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
   }
 }
 
@@ -1072,7 +1076,7 @@ void ZipUps_Update(void *world_ptr, void *unused, f32 dt) {
   ZIPUP *zipup = world->zipups;
   if (zipup == NULL)
     return;
-  if (Unk005c2ed0(0x100000, 0, 0, -1, 0, 0))
+  if (AvailableToPlayer(0x100000, 0, 0, -1, 0, 0))
     ZipUp_State->flags |= 2;
   for (i32 i = 0; i < world->zipup_count; i++, zipup++) {
     if (zipup->occupant != NULL && zipup->occupant->b9db == -1) {
@@ -1146,7 +1150,6 @@ struct ZipDrawView {
   u16 rotx[2];
   u16 rotz[2];
 };
-i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 
 // FUNCTION: LEGOBATMAN 0x005fedc0
 static void ZipUp_DrawFloorTarget(ZipDrawView *z, i32 idx, WORLDINFO_s *world,
@@ -1176,10 +1179,6 @@ extern f32 g_unk00a96028;
 float NuFmod(float a, float b);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *position, u16 x_rotation,
-                      u16 z_rotation, f32 alpha, f32 scale, i32 object0,
-                      i32 object1);
 
 // FUNCTION: LEGOBATMAN 0x005fee90
 void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
@@ -1336,16 +1335,16 @@ static void ZipUp_SetVisible(ZIPUP *zipup, i32 visible) {
     if (ZipUp_State->sfx == -1)
       return;
     if (zipup->lower_sfx == -1 && zipup->lower_b100 != 2)
-      zipup->lower_sfx = Unk00573e30(&zipup->lower_mtx, ZipUp_State->sfx);
+      zipup->lower_sfx = NewPlatPickupInst(&zipup->lower_mtx, ZipUp_State->sfx);
     if (zipup->has_upper && zipup->upper_sfx == -1 && zipup->upper_b101 != 2)
-      zipup->upper_sfx = Unk00573e30(&zipup->upper_mtx, ZipUp_State->sfx);
+      zipup->upper_sfx = NewPlatPickupInst(&zipup->upper_mtx, ZipUp_State->sfx);
   } else {
     if (zipup->lower_sfx != -1) {
-      Unk00574270(zipup->lower_sfx);
+      DeletePlatinst(zipup->lower_sfx);
       zipup->lower_sfx = -1;
     }
     if (zipup->upper_sfx != -1) {
-      Unk00574270(zipup->upper_sfx);
+      DeletePlatinst(zipup->upper_sfx);
       zipup->upper_sfx = -1;
     }
   }
@@ -1511,7 +1510,6 @@ struct Unk5ff920Mtl {
   i16 s74;
 };
 extern Unk5ff920Mtl *g_unk00aca5b0;
-Unk5ff920Mtl *NuMtlCreate3D(i32 count);
 void NuMtlUpdate(Unk5ff920Mtl *mtl);
 i32 NuTexRead(char *path, VARIPTR *buffer, void *tex);
 
@@ -1527,7 +1525,7 @@ void FUN_005ff920(char *name, VARIPTR *buffer, void **tex) {
       g_unk00aca5b0 = 0;
       return;
     }
-    g_unk00aca5b0 = NuMtlCreate3D(1);
+    g_unk00aca5b0 = (Unk5ff920Mtl *)NuMtlCreate3D(1);
     g_unk00aca5b0->flags40 &= 0xfffffcff;
     g_unk00aca5b0->flags40 &= 0xfffff3ff;
     g_unk00aca5b0->f70 = 1.0f;
@@ -1553,9 +1551,6 @@ extern f32 g_unk00962ab4;
 extern u32 g_unk00962b70;
 // GLOBAL: LEGOBATMAN 0x00aca634
 extern f32 g_unk00aca634;
-
-void NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix,
-                          void *material);
 
 // FUNCTION: LEGOBATMAN 0x005ffa50
 void FUN_005ffa50(nuvec_s *start, nuvec_s *end, f32 scale, void *mtl, f32 t,
@@ -1613,7 +1608,7 @@ void FUN_005ffa50(nuvec_s *start, nuvec_s *end, f32 scale, void *mtl, f32 t,
   NuMtxSetRotationZInline(m, az);
   NuMtxRotateXInline(m, ax);
   NuMtxTranslate((numtx_s *)m, start);
-  NuRndrTriStrip3dClip(vtx, 10, m, mtl);
+  NuRndrTriStrip3dClip((NURND_VERTEX3D *)vtx, 10, (numtx_s *)m, mtl);
 }
 
 struct CableTargetView;

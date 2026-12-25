@@ -1,5 +1,7 @@
 // gameapi/doors_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "doors_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -10,6 +12,22 @@
 #include "gameapi_types.h"
 #include "gizmo_unk.h"
 #include <stddef.h>
+
+#include "../batman/levels_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_005bd720_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "area_unk_api.h"
+#include "cutscene_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005d4570_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00614760
@@ -168,12 +186,8 @@ extern WORLDINFO_s *WORLD;
 extern i32 g_unk00ab093c;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
-void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, struct GameObject_s *object,
-                  i32 mode);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void MenuReset(void);
 void BackupMenu(void);
-void ResumeGame(i32 play_sound);
 
 // FUNCTION: LEGOBATMAN 0x006161c0
 void FUN_006161c0(MENU_s *menu) {
@@ -216,12 +230,7 @@ i32 Door_Start;
 // GLOBAL: LEGOBATMAN 0x00963654
 i32 Door_NextSock = -1;
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963658
 extern u8 Door_ConfigKeywords[];
@@ -249,7 +258,7 @@ void Doors_Configure(WORLDINFO_s *world, char *config) {
   }
   world->buf104.addr = (world->buf104.addr + 15) & ~15u;
   world->doors = door = (DOOR_s *)world->buf104.addr;
-  NuFParPushCom(parser, Door_ConfigKeywords);
+  NuFParPushCom(parser, (nufpcomjmp_s *)Door_ConfigKeywords);
   in_door = 0;
   while (NuFParGetLine(parser) != 0) {
     if (NuFParGetWord(parser) == 0) {
@@ -291,7 +300,7 @@ void Doors_Configure(WORLDINFO_s *world, char *config) {
       door->takeover_character_mask = 0;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->door_count > 0) {
     world->buf104.addr = ((u32)door + 15) & ~15u;
   } else {
@@ -582,15 +591,10 @@ extern DoorCallback g_unk00acb084;
 extern void *g_unk00acb7a8;
 
 #include "../nu2api/numath/nurand.h"
-void Player_ClearContext(GameObject_s *object, i32 mode);
-void Player_ResetContexts(GameObject_s *object);
 i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
 void *NewCutScene(void *info, void *system, char *name, i32 extra);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-HIDOORLEVEL_s *Area_FindStatusLevel(AREADATA_s *area, i32 *index);
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
                           HIDOORLEVEL_s **level);
 void NewGameMode(void);
@@ -601,7 +605,6 @@ extern f32 g_unk009630d0;
 extern f32 g_unk0099e3cc;
 // GLOBAL: LEGOBATMAN 0x0099e3e0
 extern f32 dme_sy;
-void GameDrawMenuEntry(MENU_s *menu, char *text);
 
 // FUNCTION: LEGOBATMAN 0x00615790
 void MenuDrawGotoDoor(MENU_s *menu) {
@@ -684,7 +687,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     if (dest != world->level_idx) {
       g_unk00aca89c = (HIDOORLEVEL_s *)&LDataList[dest];
       if (FreePlay != 0 && (g_unk00aca89c->flags & 0x80)) {
-        g_unk00aca89c = Area_FindStatusLevel(WORLD->area, NULL);
+        g_unk00aca89c =
+            (HIDOORLEVEL_s *)Area_FindStatusLevel(WORLD->area, NULL);
         if (g_unk00aca89c != NULL) {
           if (ChallengeMode != 0) {
             ChallengeMode = 4;
@@ -844,18 +848,12 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object) {
   }
 }
 
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-
-LEVELDATA *Level_FindByName(char *name, i32 *idx_out);
-
-DOORSPLINE_s *NuSplineFind(struct nugscn_s *scene, char *name);
-
 // FUNCTION: LEGOBATMAN 0x00614840
 void D_spline(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0 && NuStrLen(parser->word_buf) < 64) {
     NuStrCpy(D_door->name, parser->word_buf);
-    D_door->spline = NuSplineFind(D_worldinfo->scn140, D_door->name);
+    D_door->spline =
+        (DOORSPLINE_s *)NuSplineFind(D_worldinfo->scn140, D_door->name);
     if (D_door->spline == 0 || D_door->spline->length < 4) {
       D_door->spline = 0;
     } else {
@@ -902,9 +900,6 @@ void D_level_freeplay(NUFPAR *parser) {
   }
 }
 
-WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
-void *CutScene_Find(void *cutscene_sys, char *name);
-
 // annotated in batman/aiactions_unk.cpp (0x00ad68ec)
 // GLOBAL: LEGOBATMAN 0x0095fd48
 extern u64 g_unk0095fd48;
@@ -946,8 +941,9 @@ void D_teleport_player(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x00614bb0
 void D_cut_scene(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
-    D_door->cutscene = CutScene_Find(WorldInfo_CurrentlyLoading()->cutscene_sys,
-                                     parser->word_buf);
+    D_door->cutscene =
+        CutScene_Find((cutsys_s *)WorldInfo_CurrentlyLoading()->cutscene_sys,
+                      parser->word_buf);
   }
 }
 
@@ -955,8 +951,8 @@ void D_cut_scene(NUFPAR *parser) {
 void D_cam_spline(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0 && NuStrLen(parser->word_buf) < 32) {
     NuStrCpy(D_door->camera_spline_name, parser->word_buf);
-    D_door->camera_spline =
-        NuSplineFind(D_worldinfo->scn140, D_door->camera_spline_name);
+    D_door->camera_spline = (DOORSPLINE_s *)NuSplineFind(
+        D_worldinfo->scn140, D_door->camera_spline_name);
     if (D_door->camera_spline != 0 && D_door->camera_spline->length != 2) {
       D_door->camera_spline = 0;
       D_door->camera_spline_name[0] = '\0';
@@ -1065,7 +1061,6 @@ void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
 // GLOBAL: LEGOBATMAN 0x00963708
 i32 door_gizmotype_id = -1;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 i32 GizmoGetUniqueName(GIZMOSYS_s *gizmo_sys, char *prefix, char *name,
                        char *result, i32 result_size);
 
@@ -1458,8 +1453,6 @@ void MiniCam_ChangeMode(i32 mode) {
 float SeekLinearF(float current, float target, float step);
 i32 RotDiff(u16 current, u16 target);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-void PointAlongSpline(nugspline_s *spline, f32 along, NUVEC *position,
-                      u16 *angle, u16 *pitch, i32 looping);
 extern f32 g_unk00a95fe0;
 
 // from saga-pc legoapi/minicamcut.cpp
@@ -1607,7 +1600,6 @@ extern u8 g_unk00acb10e;
 extern i32 g_unk00acb694;
 extern i32 g_unk00acb698;
 extern i32 g_unk00acb68c;
-void Hint_CancelCurrent(void);
 
 // FUNCTION: LEGOBATMAN 0x006170b0
 void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {

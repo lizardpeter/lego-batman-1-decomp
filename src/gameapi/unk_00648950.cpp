@@ -1,11 +1,20 @@
 // gameapi/unk_00648950.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00648950_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include <string.h>
+
+#include "../batman/levels_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "area_unk_api.h"
+#include "menu_unk_api.h"
+#include "unk_0062bf50_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00648950
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -33,12 +42,7 @@ struct EpisodeRec {
   EpArea *intro_area;
 };
 extern "C++" {
-EpNufpar *NuFParCreate(char *filename);
-i32 NuFParGetLine(EpNufpar *parser);
 i32 NuFParGetWord(EpNufpar *parser);
-i32 NuFParGetInt(EpNufpar *parser);
-void NuFParDestroy(EpNufpar *parser);
-EpArea *Area_FindByName(char *name, i32 *indexDest);
 }
 // Stand-in for the empty report function at 0x00648940 (arcade_unk.cpp): the
 // callers keep ecx across it, so it is visible and variadic here.
@@ -48,7 +52,7 @@ static void Unk_00648940(...) {}
 EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
                                    VARIPTR *buffer_end, i32 max_count,
                                    i32 *count_out) {
-  EpNufpar *parser = NuFParCreate(path);
+  EpNufpar *parser = (EpNufpar *)NuFParCreate(path);
   EpisodeRec *episode_base;
   EpisodeRec *episode;
   i32 episode_count;
@@ -68,7 +72,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
   episode_count = 0;
   in_episode = 0;
 
-  while (NuFParGetLine(parser) != 0) {
+  while (NuFParGetLine((nufpar_s *)parser) != 0) {
     NuFParGetWord(parser);
     if (parser->word[0] == '\0') {
       continue;
@@ -89,7 +93,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
           i32 j;
           i32 found;
 
-          area = Area_FindByName(parser->word, &area_index);
+          area = (EpArea *)Area_FindByName(parser->word, &area_index);
           if (area_index != -1) {
             for (i = 0; i < episode->area_count; i++) {
               if (episode->area_ids[i] == area_index) {
@@ -119,9 +123,9 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
           }
         }
       } else if (NuStrICmp(parser->word, "name_id") == 0) {
-        episode->name_id = (i16)NuFParGetInt(parser);
+        episode->name_id = (i16)NuFParGetInt((nufpar_s *)parser);
       } else if (NuStrICmp(parser->word, "text_id") == 0) {
-        episode->text_id = (i16)NuFParGetInt(parser);
+        episode->text_id = (i16)NuFParGetInt((nufpar_s *)parser);
       } else if (NuStrICmp(parser->word, "hero_episode") == 0 ||
                  NuStrICmp(parser->word, "hero") == 0) {
         episode->flags |= 1;
@@ -130,7 +134,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
         episode->flags |= 2;
       } else if (NuStrICmp(parser->word, "intro_area") == 0) {
         if (NuFParGetWord(parser) != 0) {
-          episode->intro_area = Area_FindByName(parser->word, 0);
+          episode->intro_area = (EpArea *)Area_FindByName(parser->word, 0);
         }
       }
     } else if (NuStrICmp(parser->word, "episode_start") == 0 &&
@@ -147,7 +151,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
     }
   }
 
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (episode_count > 0) {
     buffer->void_ptr = episode;
     if (count_out != 0) {
@@ -480,7 +484,6 @@ i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
 }
 
 struct MENU_s;
-void GameDrawMenuEntry(MENU_s *menu, char *text);
 
 // GLOBAL: LEGOBATMAN 0x00ad11cc
 static i32 g_unk00ad11cc; // episode picked in the goto menu
@@ -510,7 +513,6 @@ extern Unk00649250World *WORLD;
 typedef struct MISSIONSYS_s MISSIONSYS;
 struct MISSIONDATA;
 MISSIONDATA *Mission_Active(MISSIONSYS *ms);
-void Mission_Clear(MISSIONSYS *ms);
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern u8 *MissionSys;
 // GLOBAL: LEGOBATMAN 0x009629c4
@@ -523,7 +525,6 @@ extern i32 g_unk009630ac;
 extern i32 g_unk009630b0;
 
 struct MENU;
-MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused);
 void BackupMenu(void);
 
 struct Unk006496c0Level {

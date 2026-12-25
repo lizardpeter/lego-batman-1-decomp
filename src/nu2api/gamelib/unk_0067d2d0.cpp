@@ -1,11 +1,17 @@
 // nu2api/gamelib/unk_0067d2d0.cpp: TU of unknown name, found by its
 // header-static copies (the functions after them are not matched yet).
 
+#include "unk_0067d2d0_api.h"
+
 #include "../nu3d/nucamera.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig.h"
 #include "../numath/nutrig_unk.h"
 #include "../numusic/debris_types.h"
+
+#include "../../gameapi/sfx_unk_api.h"
+#include "../nu3d/nurndrstat_android_unk_api.h"
+#include "../nuportal_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067d2d0
 static f32 NuFabs(f32 f);
@@ -27,12 +33,7 @@ void Unk_InlineUser_0067d2d0(f32 *v, f32 a, i32 i) {
 
 i32 DebAlloc(void);
 i32 LookupDebrisEffectPage(char *name, i32 page);
-void DebReAlloc(DEBRISKEY *key, i32 particle_count);
-void DebReAlloc2(DEBRISKEY *key);
-void FUN_006eea60(DEBRIS_INFO *effect);
 i32 qrand(void);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 
 // GLOBAL: LEGOBATMAN 0x0095dec0
 extern f32 debris_time_increment;
@@ -234,7 +235,7 @@ void Unk_0067dc80(void) {}
 void Unk_0067dc90(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0067dca0
-void Unk_0067dca0(void) {}
+void Unk_0067dca0(i32) {}
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nurain.c

@@ -5,6 +5,8 @@
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 
+#include "../nucore/numem_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x006935c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 

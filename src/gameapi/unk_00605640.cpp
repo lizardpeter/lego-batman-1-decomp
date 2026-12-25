@@ -1,12 +1,36 @@
 // gameapi/unk_00605640.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00605640_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+
+#include "../batman/aiconditions_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "area_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamepads_unk_api.h"
+#include "gizmoblowups_unk_api.h"
+#include "lighting_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "specialmove_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005b6c50_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_0062bf50_api.h"
+#include "unk_00642690_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00605640
 static f32 NuSinApprox(i32 angle);
@@ -77,19 +101,16 @@ extern i32 g_unk00960534; // the whip special move
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *g_unk00ab3960[8];
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-i16 Unk00573e30(numtx_s *mtx, i32 sfx);
-void Unk00574270(i32 handle);
 
 // FUNCTION: LEGOBATMAN 0x00605710
 static void Whipper_RestartSfx(WHIPPER *whipper) {
   if (whipper->sfx != -1) {
-    Unk00574270(whipper->sfx);
+    DeletePlatinst(whipper->sfx);
     whipper->sfx = -1;
   }
   if (Whipper_State->sfx != -1 && whipper->b72 != 3)
-    whipper->sfx = Unk00573e30(&whipper->mtx, Whipper_State->sfx);
+    whipper->sfx = NewPlatPickupInst(&whipper->mtx, Whipper_State->sfx);
 }
 
 extern "C" i32 EdFileReadInt(void);
@@ -97,7 +118,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 // FUNCTION: LEGOBATMAN 0x00605760
 i32 Whippers_Load(void *world_ptr, void *unused) {
@@ -156,7 +176,6 @@ void *Whippers_ReserveBufferSpace(void *world_ptr) {
 void Whippers_Reset(void *world, void *unused, void *progress);
 
 struct GIZOBSTACLE_s;
-GIZOBSTACLE_s *GizObstacle_FindByName(GIZOBSTACLESYS_s *sys, char *name);
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x006059a0
@@ -226,9 +245,9 @@ static void Whipper_SetVisible(WHIPPER *whipper, i32 visible) {
   whipper->visible = visible != 0;
   if (whipper->visible) {
     if (Whipper_State->sfx != -1 && whipper->sfx == -1 && whipper->b72 != 3)
-      whipper->sfx = Unk00573e30(&whipper->mtx, Whipper_State->sfx);
+      whipper->sfx = NewPlatPickupInst(&whipper->mtx, Whipper_State->sfx);
   } else if (whipper->sfx != -1) {
-    Unk00574270(whipper->sfx);
+    DeletePlatinst(whipper->sfx);
     whipper->sfx = -1;
   }
 }
@@ -269,14 +288,7 @@ void Whippers_EarlyUpdate(void *world_ptr, void *unused, f32 dt) {
 }
 
 void Whippers_LateUpdate(void *world, void *unused, f32 dt);
-void Whippers_Draw(void *world, void *unused, f32 dt);
 
-extern "C++" i32 AddGameDebris(void *system, i32 type, nuvec_s *position);
-extern "C++" void AddPartDebris(void *sys, i32 index, nuvec_s *position);
-extern "C++" void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags,
-                                    i32 volume);
-extern "C" i32 DeletePlatinst(i32 index);
-extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00605cb0
@@ -292,11 +304,11 @@ static void Whipper_Smash(char *w) {
   }
   u16 d = *(u16 *)((char *)Whipper_State + 0x2a);
   if (d != (u16)-1)
-    AddGameDebris(*(void **)((char *)WORLD + 0x138), (i16)d,
+    AddGameDebris((APIDEBRISSYS_s *)*(void **)((char *)WORLD + 0x138), (i16)d,
                   (nuvec_s *)(w + 0x58));
   u16 p = *(u16 *)((char *)Whipper_State + 0x2c);
   if (p != (u16)-1)
-    AddPartDebris(*(void **)((char *)WORLD + 0x13c), (i16)p,
+    AddPartDebris((partdebrissys_s *)*(void **)((char *)WORLD + 0x13c), (i16)p,
                   (nuvec_s *)(w + 0x58));
   GameAudio_PlaySfx(0x72, (nuvec_s *)(w + 0x58), 0, 0);
 }
@@ -384,13 +396,8 @@ u8 *FindNearestEntry_00605e30(u8 *ctx, nuvec_s *pos, u8 *obj, f32 *out) {
   return best;
 }
 
-int NuSpecialDrawAt(void *sp, numtx_s *mtx);
-void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *position, u16 x_rotation,
-                      u16 z_rotation, f32 alpha, f32 scale, i32 object0,
-                      i32 object1);
-
 // FUNCTION: LEGOBATMAN 0x00605f20
-void Whippers_Draw(WORLDINFO_s *world) {
+void Whippers_Draw(WORLDINFO_s *world, void *, f32) {
   WHIPPER *w = world->whippers;
   if (w != NULL) {
     for (i32 i = 0; i < world->whipper_count; i++, w++) {
@@ -399,12 +406,15 @@ void Whippers_Draw(WORLDINFO_s *world) {
         if (w->b72 != 3 && *(i16 *)Whipper_State != -1 &&
             world->lev_objs[(i16) * (u16 *)Whipper_State].active != 0) {
           m = w->mtx;
-          NuSpecialDrawAt(&world->lev_objs[(i16) * (u16 *)Whipper_State], &m);
+          NuSpecialDrawAt(
+              (nuhspecial_s *)&world->lev_objs[(i16) * (u16 *)Whipper_State],
+              &m);
           if (w->b72 == 0 && *(i16 *)((char *)Whipper_State + 2) != -1 &&
               world->lev_objs[(i16) * (u16 *)((char *)Whipper_State + 2)]
                       .active != 0) {
             NuSpecialDrawAt(
-                &world->lev_objs[(i16) * (u16 *)((char *)Whipper_State + 2)],
+                (nuhspecial_s *)&world
+                    ->lev_objs[(i16) * (u16 *)((char *)Whipper_State + 2)],
                 &m);
           }
         }
@@ -513,7 +523,7 @@ ADDGIZMOTYPE *Whippers_RegisterGizmo(i32 type_id) {
   addtype.fns.add_gizmos_fn = Whippers_AddGizmos;
   addtype.fns.early_update_fn = Whippers_EarlyUpdate;
   addtype.fns.late_update_fn = Whippers_LateUpdate;
-  addtype.fns.draw_fn = Whippers_Draw;
+  addtype.fns.draw_fn = (void (*)(void *, void *, f32))Whippers_Draw;
   addtype.fns.panel_draw_fn = NULL;
   addtype.fns.get_gizmo_name_fn = Whipper_GetGizmoName;
   addtype.fns.get_output_fn = Whipper_GetOutput;
@@ -547,7 +557,6 @@ struct Byte9e1View {
 };
 
 struct GIZOBSTACLE;
-void GizObstacle_PlayForwards(GIZOBSTACLE *obstacle);
 
 struct WhipperObstacleData {
   char pad0[0x6f];
@@ -585,7 +594,7 @@ static void Whipper_CheckSmash(char *s) {
 // FUNCTION: LEGOBATMAN 0x006063b0
 static void Whipper_PlayObstacle(WhipperView *w) {
   if (w->data->obstacle) {
-    GizObstacle_PlayForwards(w->data->obstacle);
+    GizObstacle_PlayForwards((GIZOBSTACLE_s *)w->data->obstacle);
     return;
   }
   w->data->flags |= 4;
@@ -615,16 +624,14 @@ struct HitObjView {
   char pad0[0x140c];
   u32 flags140c;
 };
-void FUN_005f4550(HitObjView *a, HitObjView *b, i32 c);
-i32 ObjHitObj_Flags(HitObjView *obj);
-void ObjHitObj(HitObjView *a, HitObjView *b, i32 c, i32 flags, i32 e, i32 f);
 // FUNCTION: LEGOBATMAN 0x006063f0
 static void FUN_006063f0(HitObjView *a, HitObjView *b) {
   if (a == 0 || b == 0) {
     return;
   }
-  FUN_005f4550(a, b, -1);
-  ObjHitObj(a, b, 1, ObjHitObj_Flags(a) | 0x8000, 0, 1);
+  FUN_005f4550((Unk5f4550Obj *)a, (u8 *)b, -1);
+  ObjHitObj((GameObject_s *)a, (GameObject_s *)b, 1,
+            ObjHitObj_Flags((GameObject_s *)a) | 0x8000, 0, 1);
   b->flags140c |= 4;
 }
 
@@ -810,11 +817,7 @@ struct Unk606640View {
   i16 s15b0;
 };
 
-f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                 f32 end_frame, i32 subtract_blend_out);
-void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 
 // FUNCTION: LEGOBATMAN 0x00606640
@@ -1019,13 +1022,12 @@ struct WhipObjView0 {
   char pad2[5];
   u8 f9e1;
 };
-void FUN_00643ec0(void *obj, i32 mode);
 
 // FUNCTION: LEGOBATMAN 0x00606d20
 void FUN_00606d20(WhipObjView0 *o) {
   if (g_unk00960534 != -1) {
     if (o->f9db == g_unk00960534 && o->f9e1 == 6 && o->f9bc != 0) {
-      FUN_00643ec0(o, 2);
+      FUN_00643ec0((char *)o, 2);
       o->f9db = -1;
     }
   }
@@ -1067,7 +1069,7 @@ void FUN_00606d60(CamPosView *p, f32 *out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00606e40
-bool IsByte9e1NotEight(Byte9e1View *p) { return p->v != 8; }
+i32 IsByte9e1NotEight(Byte9e1View *p) { return p->v != 8; }
 
 struct WhipObjView {
   char pad0[0x9a8];
@@ -1285,9 +1287,6 @@ struct WhipDrawObj {
 
 void FUN_00643aa0(char *obj, void *m, nuvec_s *out);
 void FUN_00643d10(char *obj, f32 *out, f32 offset);
-void QuatInterpolateRotationMatrix(NUMTX *result, NUMTX *first, NUMTX *second,
-                                   f32 fraction);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
 // FUNCTION: LEGOBATMAN 0x006071b0
 void FUN_006071b0(WhipDrawObj *o) {
@@ -1322,12 +1321,11 @@ void FUN_006071b0(WhipDrawObj *o) {
     res.m31 = t * (off.y - start.y) + start.y +
               NuSinApprox((i32)(t * 32768.0)) * 0.25;
     res.m32 = start.z + (off.z - start.z) * t;
-    NuSpecialDrawAt(o->inner->special + 0x30, &res);
+    NuSpecialDrawAt((nuhspecial_s *)(o->inner->special + 0x30), &res);
   }
 }
 
 struct CHARACTERMODEL_s;
-i32 AnimSpeedXZ(CHARACTERMODEL_s *model, i32 animation, f32 *x, f32 *z);
 
 struct Unk0062bf50;
 struct Unk0062c1d0Obj;
@@ -1463,47 +1461,24 @@ extern i16 g_unk00961a28;
 extern i16 g_unk00961a34;
 extern nuvec_s v001;
 
-u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
-f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
-f32 AnimListFrame(CHARACTERMODEL_s *model, i32 animation, i32 frame);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
-void PlayGruntSfx(GameObject_s *object);
-i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
-                      i32 damage, GameObject_s *object, i32 hit_context);
-void NewBuzz(nupad_s *pad, float duration, i32);
-void NewRumble(nupad_s *pad, float strength, i32);
 Unk5f3520Res *FUN_005f3520(Unk5f3520Src *src, Unk5f3520Target *dst);
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
-u32 FUN_00642c00(char *obj, void *special, u16 target, f32 *out, f32 *out2,
-                 i16 *rot, f32 *size);
 i32 FUN_005f1580(Src005f1580 *src, Dst005f1580 *dst);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-void SuperCarry_Start(GameObject_s *obj, void *blowup, i32 immediate);
 i32 FUN_005cfdc0(char *obj);
-i32 ObjLandReady(char *obj);
 __int64 PlayerItems_GetField64(char *p);
 i32 IsUnk0062bf50Clear(Unk0062bf50 *p, i32 item);
-void FUN_0062c880(char *obj, i32 item, i32 flag);
 Unk0062c1d0Target *FUN_0062c1d0(Unk0062c1d0Obj *o);
 V5f1620 *FUN_005f1620(V5f1620 *ref, f32 range, f32 extra, V5f1620 *only);
 Unk0062c0f0Target *FUN_0062c0f0(Unk0062c0f0Obj *o);
-BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
-                                    f32 extra_radius, f32 minimum_radius,
-                                    i32 mode, i32 mask, i32 value, i32 require,
-                                    i32 exclude, i32 flag,
-                                    BlowupTarget_s *only);
-Unk0062bff0Target *FUN_0062bff0(Unk0062bff0Obj *o);
 i32 FUN_00644560(char *obj, i32 flag);
 GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
                                nuvec_s *direction, f32 radius,
                                f32 range_squared, u32 model_mask, i32 a, i32 b,
                                i32 c, f32 d, GameObject_s *only, i32 e);
-Unk0062bf60Target *FUN_0062bf60(Unk0062bf60Obj *o);
-i32 FUN_0062f510(char *player, char *target, u32 flags, i32 type);
 i32 Unk_0062c5b0(char *obj);
 void SetWeaponIn(GameObject_s *object);
-void AiSetAlert(AiAlertObj *obj, nuvec_s *pos, int flag);
 
 // The whip's special move. While the whip is out it steps the swing: aims, hits
 // (smash, whip point, carried blowup, opponent) and ends the move. Otherwise it
@@ -1739,7 +1714,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             Hint_SetComplete(g_unk00960de4);
           }
         } else if (WHIP(object)->stage == 6) {
-          SuperCarry_Start(object, WHIP(object)->gizmo, 1);
+          SuperCarry_Start(object, (GIZMOBLOWUP_s *)WHIP(object)->gizmo, 1);
         }
       }
     }
@@ -2040,8 +2015,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                 object, &WHIP(object)->collision_position, &dir, 1.0f, 1.0f, 0,
                 1, 1, -1, 0.0576f, (GameObject_s *)0, 1);
             if (near_target != NULL &&
-                FUN_0062f510((char *)object, (char *)near_target, 0x200, 0) !=
-                    -1) {
+                SpecialMove_Check((char *)object, (char *)near_target, 0x200,
+                                  0) != -1) {
               FUN_0062c880((char *)object, (i32)near_target, 0x1b);
             }
           }

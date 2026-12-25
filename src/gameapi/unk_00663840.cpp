@@ -1,9 +1,23 @@
 // gameapi/unk_00663840.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00663840_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "ai/aisys/AIBugPit_api.h"
+#include "apiobject_unk_api.h"
+#include "gamemessages_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "unk_005b6c50_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00663840
 static f32 NuSinApprox(i32 angle);
@@ -34,9 +48,7 @@ void FUN_00663910(void) { memset(lbl_00ad2198, 0, 0xe0); }
 #include "../nu2api/numath/nufloat.h"
 
 struct nuhspecial_s;
-i32 ActionFromName(const char *name);
 int NuStrCmp(const char *a, const char *b);
-char *NuSpecialGetName(nuhspecial_s *sp);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 // GLOBAL: LEGOBATMAN 0x00851479
 extern const char g_str00851479[];
@@ -159,8 +171,6 @@ extern char *g_unk00a95800;
 extern f32 GameTimeElapsed;
 // GLOBAL: LEGOBATMAN 0x00a96028
 extern f32 g_unk00a96028;
-int NuStrCpy(char *dst, const char *src);
-void *AddGameMsg(Unk663ad0Msg *message);
 
 // FUNCTION: LEGOBATMAN 0x00663ad0
 void FUN_00663ad0(Unk663ad0Obj *obj, f32 scale, f32 intensity) {
@@ -201,7 +211,7 @@ void FUN_00663ad0(Unk663ad0Obj *obj, f32 scale, f32 intensity) {
                         intensity);
   msg.flags = 0x1083;
   msg.b4f = 4;
-  AddGameMsg(&msg);
+  AddGameMsg((ADDGAMEMSG_s *)&msg);
 }
 
 struct Unk663d70Obj {
@@ -254,7 +264,7 @@ struct Unk663df0Entry {
 };
 
 // FUNCTION: LEGOBATMAN 0x00663df0
-Unk663db0Entry *RideObject_FindByObj(void *key) {
+Unk663db0Entry *RideObject_FindByObj(GameObject_s *key) {
   i32 i;
   if (key != 0) {
     for (i = 0; i < 4; i++) {
@@ -337,7 +347,6 @@ struct Unk664920Obj {
   unsigned int flags;
 };
 extern int MiniCutCam;
-Unk664920Mtx *NuSpecialGetDrawMtx(void *sp);
 
 struct Ent00663ec0 {
   void *key;
@@ -378,7 +387,7 @@ Ent00663ec0 *FUN_00663ec0(Obj00663ec0 *obj, void *key) {
       obj->f9bc = A[i].key;
       obj->f98c = 0.0f;
       obj->b9d9 = 2;
-      m = NuSpecialGetDrawMtx(A[i].special);
+      m = (Unk664920Mtx *)NuSpecialGetDrawMtx((nuhspecial_s *)A[i].special);
       obj->p1608.x = obj->p5c.x = obj->p80.x = A[i].off.x + m->x;
       obj->p1608.y = obj->p5c.y = obj->p80.y = A[i].off.y + m->y;
       obj->p1608.z = obj->p5c.z = obj->p80.z = A[i].off.z + m->z;
@@ -512,24 +521,13 @@ struct Unk663fb0World {
 // GLOBAL: LEGOBATMAN 0x00960894
 extern Unk663fb0World *g_unk00960894;
 
-Unk663fb0Anim *NuSpecialGetInstAnim(void *sp);
-void EvalAnim(void *special, f32 frame, numtx_s *m, i32 flag);
-void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 f32 SeekLinearF(f32 current, f32 target, f32 rate);
-void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
 void GizObstacle_StopLooping(GIZOBSTACLE_s *obstacle, i32 flag);
 void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
-void GizObstacle_PlayForwards(GIZOBSTACLE_s *obstacle);
 void GizObstacle_SetTechnoControlled(GIZOBSTACLE_s *obstacle, f32 amount);
-GIZMO_s *GizmoFindByData(GIZMOSYS_s *sys, i32 type, void *data);
-i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 a, i32 b);
-AIAREA_s *AISysFindArea(AISYS_s *sys, char *name);
 void Hint_SetComplete(i32 id);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-f32 NuFmax(f32 a, f32 b);
-void ConstantRumble(Unk663fb0Obj *obj, f32 a, f32 b);
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 a, f32 b, f32 c);
 void FUN_00663ad0_4(Unk663fb0Obj *obj, f32 scale, f32 intensity,
                     const char *text);
@@ -547,10 +545,12 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
     if (e == 0) {
       return;
     }
-    dm = NuSpecialGetDrawMtx(e->special);
+    dm = (Unk664920Mtx *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
     NuVecAdd(&tgt, (nuvec_s *)&dm->x, &e->off);
     obj->b15c2 = 5;
-    EvalAnim(e->special, NuSpecialGetInstAnim(e->special)->f4c,
+    EvalAnim((nuhspecial_s *)e->special,
+             ((Unk663fb0Anim *)NuSpecialGetInstAnim((nuhspecial_s *)e->special))
+                 ->f4c,
              (numtx_s *)obj->mtx1098, 1);
     NuMtxPreRotateY((numtx_s *)obj->mtx1098, e->rot26);
     if (obj->b9d9 != 1 && obj->b9d9 != 0) {
@@ -652,7 +652,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
                                         g_unk00ad2278[obj->b24c]);
         ang = (i32)(NuFmax(g_unk00967c44, g_unk00ad2278[obj->b24c]) * 16384.0 +
                     49152.0);
-        ConstantRumble(obj, NuSinApprox(ang + 0x4000), 0.0f);
+        ConstantRumble((GameObject_s *)obj, NuSinApprox(ang + 0x4000), 0.0f);
         ang = (i32)(NuFmax(g_unk00967c48, g_unk00ad2278[obj->b24c]) * 16384.0 +
                     32768.0);
         sh = NuSinApprox(ang + 0x4000);
@@ -665,7 +665,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
             SeekLinearF(g_unk00ad2278[obj->b24c], -1.0f, FRAMETIME * 2.5);
         GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->f9bc,
                                         g_unk00ad2278[obj->b24c]);
-        ConstantRumble(obj, g_unk00967c44, 0.0f);
+        ConstantRumble((GameObject_s *)obj, g_unk00967c44, 0.0f);
         ang = (i32)(NuFmax(g_unk00967c48, g_unk00ad2278[obj->b24c]) * 16384.0 +
                     32768.0);
         sh = NuSinApprox(ang + 0x4000);
@@ -734,7 +734,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
     if ((obj->flags1fc & 0x80) == 0 || e == 0) {
       return;
     }
-    dm = NuSpecialGetDrawMtx(e->special);
+    dm = (Unk664920Mtx *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
     tgt.x = e->off.x + dm->x;
     tgt.y = e->off.y + dm->y;
     tgt.z = e->off.z + dm->z;
@@ -763,7 +763,8 @@ int FUN_00664920(void *unused, Unk663e30Obj *o) {
   f32 d;
   Unk664920Ent *e = (Unk664920Ent *)RideObject_FindAvailable(o, 1);
   if ((obj->flags & 0x80) && e && MiniCutCam == 0) {
-    Unk664920Mtx *m = NuSpecialGetDrawMtx(e->special);
+    Unk664920Mtx *m =
+        (Unk664920Mtx *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
     nuvec_s v;
     nuvec_s dd;
     v.x = m->x + e->off.x;

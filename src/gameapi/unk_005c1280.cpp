@@ -9,6 +9,11 @@
 #include "gameapi_types.h"
 #include <stddef.h>
 
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "doors_unk_api.h"
+#include "unk_00648950_api.h"
+
 // FUNCTION: LEGOBATMAN 0x005c1280
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -99,12 +104,8 @@ extern nuvec_s g_unk00acb6f0;
 extern nuvec_s g_unk00acb700;
 
 i32 qrand(void);
-i32 FUN_00648d80(Unk00648d80Obj *o, u32 mask, u32 value);
-u8 *FindDoorEntry_00615490(u8 *ctx, i32 level, i32 id, nuvec_s *pos);
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
-int NuStrCpy(char *dst, const char *src);
 i32 StartDoorPositions(void);
-nugspline_s *NuSplineFind(nugscn_s *scene, char *name);
 void ComplexSockPosition(SOCKSYS *sock_sys, nuvec_s *position, i32 prior_sock,
                          i32 prior_segment, SOCKPOSITION *result);
 

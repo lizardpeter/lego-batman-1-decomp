@@ -1,10 +1,14 @@
 // gameapi/unk_006632e0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_006632e0_api.h"
+
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../nu2api/nucore/nulist_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006632e0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -23,11 +27,10 @@ struct Unk663300Pool {
   NULISTHDR active;
 };
 
-extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
 extern i32 g_unk00ad2110;
 
 // FUNCTION: LEGOBATMAN 0x00663300
-void Unk_InitPool663300(Unk663300Pool *p) {
+void ResetGizAIMessageSys(Unk663300Pool *p) {
   i32 i;
   if (p != 0) {
     memset(&p->list, 0, sizeof(p->list));

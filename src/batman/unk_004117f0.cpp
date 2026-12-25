@@ -1,8 +1,19 @@
 // batman/unk_004117f0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004117f0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/unk_005e20c0_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "unk_005e4dd0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004117f0
 static f32 NuFabs(f32 f);
@@ -47,7 +58,6 @@ i32 FUN_004121f0(void *self, void *p2, void *p3);
 Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, i32 id, u8 a,
                              u8 b, Unk5e2220Cb cb);
 i32 FUN_005e22c0(Unk5e22c0 *p, u8 v);
-i32 BugPitPosInCylinder(nuvec_s *pos, BugPitCyl *cyl);
 i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);
 void UnkAISet(UnkAIResetView *o, u32 a, u32 b, u8 c);
 void UnkAIReset(UnkAIResetView *o);
@@ -140,8 +150,6 @@ i32 FUN_00411890(GameObject_s *go) {
 
 struct AIPATH;
 struct AIPATHNODE;
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
-void FUN_006a9f40(void *context, AIPATH *path, AIPATHNODE *node);
 // GLOBAL: LEGOBATMAN 0x009f78f4
 extern void *CurTerr;
 
@@ -249,7 +257,7 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
     if (path != 0) {
       i32 index = node - path->nodes;
       if ((path->updated_node_bits[index / 8] & (1 << (index % 8))) == 0)
-        FUN_006a9f40(system, (AIPATH *)path, (AIPATHNODE *)node);
+        AIPathNodeUpdatePos(system, (AIPATH *)path, (AIPATHNODE *)node);
     }
     if (UAT(go, 0x24d, u8) != 0 && UAT(go, 0x24a, i16) != -1 && CurTerr != 0 &&
         NuSpecialGetInstanceix(
@@ -292,8 +300,6 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
   return 1;
 }
 struct Unk5e5a20Obj;
-int FUN_005e5a20(Unk5e5a20Obj *o);
-int NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 extern f32 ai_moveradius;
 // GLOBAL: LEGOBATMAN 0x00935974
 extern f32 BatmanJumpDistance[];
@@ -376,7 +382,8 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
         pos.x = UAT(owner, 0x5c, f32);
         pos.y = UAT(owner, 0x950, f32);
         pos.z = UAT(owner, 0x64, f32);
-        if (BugPitPosInCylinder(&pos, (BugPitCyl *)destination) != 0)
+        if (BugPitPosInCylinder((BugPitPos *)&pos, (BugPitCyl *)destination) !=
+            0)
           return 0;
       }
       if (packet->path_connection_state == AIJUMP_NONE)
@@ -824,7 +831,8 @@ i32 FUN_00413470(Packet00411d90 *packet, void *p2, void *p3) {
         pos.x = UAT(go, 0x5c, f32);
         pos.y = UAT(go, 0x950, f32);
         pos.z = UAT(go, 0x64, f32);
-        if (BugPitPosInCylinder((nuvec_s *)&pos, (BugPitCyl *)destination) != 0)
+        if (BugPitPosInCylinder((BugPitPos *)&pos, (BugPitCyl *)destination) !=
+            0)
           return 0;
       }
       pos = destination->position;
@@ -1198,8 +1206,6 @@ i32 FUN_004143a0(Packet00411d90 *packet, Object00412f80 *object) {
   return 1;
 }
 
-void ReleaseTakeOver(GameObject_s *obj, i32 a);
-
 // from saga-pc legogame/starwars_gameai.cpp (StarWars_PrepareTakeOverJump)
 // FUNCTION: LEGOBATMAN 0x004145c0
 i32 FUN_004145c0(Packet00411d90 *packet, Object00412f80 *object) {
@@ -1220,7 +1226,6 @@ i32 FUN_004145c0(Packet00411d90 *packet, Object00412f80 *object) {
 }
 
 struct Unk006be0e0Proc;
-i32 AIScriptSetBaseScriptStateByName(Unk006be0e0Proc *processor, char *name);
 // GLOBAL: LEGOBATMAN 0x009c600c
 extern f32 drop_back_in_timer;
 typedef i32 (*PrepareSpecialMoveFn00414670)(Packet00411d90 *, Object00412f80 *,
@@ -1311,8 +1316,6 @@ i32 FUN_00414850(void *system, void *packet, Object00412f80 *object) {
   return 0;
 }
 
-i32 NuRndrLine3d(void *vertices, i32 a, i32 b);
-
 struct LineVertex004148f0 {
   nuvec_s position;
   nuvec_s normal;
@@ -1340,18 +1343,18 @@ void FUN_004148f0(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
   vertices[0].colour = colour;
   vertices[1].position = *end;
   vertices[1].colour = colour;
-  NuRndrLine3d(vertices, 0, 0);
+  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   NuVecScale(&vertices[0].position, &direction, size * 0.5);
   vertices[0].position.y = 0.0f;
   NuVecAdd(&vertices[0].position, &vertices[0].position, start);
   vertices[1].position = *start;
   vertices[1].position.x += size * direction.z * 0.5;
   vertices[1].position.z -= size * direction.x * 0.5;
-  NuRndrLine3d(vertices, 0, 0);
+  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   vertices[1].position = *start;
   vertices[1].position.x -= size * direction.z * 0.5;
   vertices[1].position.z += size * direction.x * 0.5;
-  NuRndrLine3d(vertices, 0, 0);
+  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   if (flags & 2) {
     nuvec_s centre = vertices[0].position;
     NuVecScale(&vertices[0].position, &direction, size);
@@ -1360,51 +1363,51 @@ void FUN_004148f0(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.5;
     vertices[1].position.z -= size * direction.x * 0.5;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.5;
     vertices[1].position.z += size * direction.x * 0.5;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   } else if (flags & 4) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   } else if (flags & 8) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   } else if (flags & 0x10) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   } else if (flags & 0x40) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * (f64)0.15f;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * (f64)0.15f;
-    NuRndrLine3d(vertices, 0, 0);
+    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
   }
 }
 
@@ -1465,7 +1468,6 @@ void BuildObjectStateFlags(void *obj) {
 }
 
 i32 RotDiff(u16 current, u16 target);
-void *FUN_005e2180(void *t, void *id, u8 b, i32 c, u8 d);
 // GLOBAL: LEGOBATMAN 0x008515ec
 extern const f32 g_unk008515ec;
 // GLOBAL: LEGOBATMAN 0x00851344
@@ -1515,7 +1517,9 @@ void FUN_004151c0(void *ent) {
               mx.y = UAT(a, 0x20, f32);
               i32 r2 = Ledge_AttachPoint(0, ent, &pos.x, &mn.x, &mx.x, &out, 0,
                                          0, 0);
-              void *n = FUN_005e2180(UAT(ent, 0x4784, void *), e, 0xff, r1, 2);
+              void *n = AIPathCnxHelperSys_AddHelper(
+                  (Unk5e2220Table *)UAT(ent, 0x4784, void *), (i32)e, 0xff, r1,
+                  2);
               if (n != 0) {
                 UAT(n, 0xe, u8) = flag;
                 UAT(n, 8, i32) = r2;

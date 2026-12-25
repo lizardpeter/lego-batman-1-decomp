@@ -6,6 +6,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../batman/pc/nusound_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00674840
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -101,7 +104,6 @@ i32 FUN_00674960(void) {
 }
 
 i32 FUN_005a39b0(void);
-void NuSoundMgrUnk00536140();
 void NuSound3Update();
 i32 NuFmvPlayV(i32 option, ...);
 

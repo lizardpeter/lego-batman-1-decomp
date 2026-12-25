@@ -2,15 +2,25 @@
 // after NuPostFilter::copy/blur7x7): NuDeferredFilter (RTTI vtable 0x89835c),
 // the PC NuDeferredFilterGen.
 
+#include "unk_006fa8f0_api.h"
+
 #include "../nucore/common.h"
 #include "../numath/nuvec4_state.h"
 #include "nucamera.h"
 #include <stdexcept>
 #include <xutility>
 
+#include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/unk_0051e910_api.h"
+#include "../numath/nuvec4_unk_api.h"
+#include "../nuportal_unk_api.h"
+#include "nucamera_gen_api.h"
+#include "nurndrstat_android_unk_api.h"
+#include "unk_00528e10_api.h"
+#include "unk_006f3b70_api.h"
+
 struct nueffecttex_s;
 struct nushaderprogram_s;
-void Unk00530ca0(i32 state, i32 value); // render state
 
 struct NuPostFilter {
   static void blurSM1(nueffecttex_s *src, i32 src_level, nueffecttex_s *dst,
@@ -114,11 +124,11 @@ void NuMainFilter::render() {
 
 // FUNCTION: LEGOBATMAN 0x006fa8f0
 void NuDeferredFilter::template_blurLuminanceMap() {
-  Unk00530ca0(0x16, 1);
-  Unk00530ca0(0xf, 0);
-  Unk00530ca0(0x1b, 0);
-  Unk00530ca0(7, 0);
-  Unk00530ca0(0x34, 0);
+  PCDeviceSetRenderState(0x16, 1);
+  PCDeviceSetRenderState(0xf, 0);
+  PCDeviceSetRenderState(0x1b, 0);
+  PCDeviceSetRenderState(7, 0);
+  PCDeviceSetRenderState(0x34, 0);
   NuPostFilter::blur7x7(tex14, 0, tex18, 0, 1, program, true, 1.0f,
                         g_unk029f3e48);
 }
@@ -126,8 +136,6 @@ void NuDeferredFilter::template_blurLuminanceMap() {
 #include <stdarg.h>
 #include <stddef.h>
 #include <vector>
-
-i32 NuRndrSwapScreen(i32 mode);
 
 #include "../numath/numtx.h"
 
@@ -318,16 +326,10 @@ void SetUnk029f3e1c_v(i32 v);
 void FUN_006ff7c0(i32 final_pass);
 void Unk_006ede20(void);
 void FUN_00733f50(void);
-void FUN_006ebc00(void);
 void Unk_ResetRndrState(void);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 void Unk_007207b0(void);
 void Unk_007207c0(void);
 void FUN_007216d0(void);
-void FUN_007177b0(i32 a, i32 b);
-void NudxFw_D3DBeginCriticalSection(void);
-void NudxFw_D3DEndCriticalSection(void);
 void FUN_0052fef0();
 void FUN_00530350();
 i32 FUN_00531520(Unk_VtObj *o);
@@ -339,15 +341,10 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride);
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 extern "C" void PCDeviceSetTransform(i32 state, const void *matrix);
-extern "C" void NuVpSubmit(const void *viewport);
-NUMTX *NuCameraGetViewportMtx(void);
-NUMTX *NuCameraGetScissorMtx(void);
 void FUN_00692d50(i32 a, i32 b, i32 c, i32 d);
 struct ShaderPair;
-void FUN_006930d0(ShaderPair *s);
 void FUN_006ea9b0();
 void FUN_006f5590(void);
-void Unk_0051fd20(void);
 void DrawBucketFlush_007330f0(i32 idx, u8 flag);
 bool IsUnk720790Positive(i32 index);
 NUNATIVETEX *NuTextureGetDimensions(i32 tex_id);
@@ -401,7 +398,7 @@ static __inline u32 Argb006fa950(u8 a, u8 r, u8 g, u8 b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006fa950
-i32 NuRndrSwapScreen(i32 mode) {
+extern "C" i32 NuRndrSwapScreen(i32 mode) {
   i32 first = -1;
   i32 last = -1;
   i32 last3c = -1;
@@ -413,7 +410,7 @@ i32 NuRndrSwapScreen(i32 mode) {
   g_dwa_count = 0x800;
   Unk_006ede20();
   FUN_00733f50();
-  FUN_006ebc00();
+  NuRndrSwapStreamBuffers();
   Unk_ResetRndrState();
   NuTimeBarSlotEnd(-1, 0);
   Unk_007207b0();
@@ -462,7 +459,7 @@ i32 NuRndrSwapScreen(i32 mode) {
   PCDeviceSetStreamSource(3, 0, 0, 0);
   PCDeviceSetTransform(2, NuCameraGetViewportMtx());
   PCDeviceSetTransform(3, NuCameraGetScissorMtx());
-  FUN_006930d0(0);
+  NuShaderManagerBindShader(0);
   g_nutex_029dcbec = 0;
   g_nutex_029dcbf0 = 0;
   if (g_unk029d1040) {
@@ -622,9 +619,9 @@ i32 NuRndrSwapScreen(i32 mode) {
       s->clear_depth = 0;
     }
     if (done) {
-      FUN_006930d0(0);
+      NuShaderManagerBindShader(0);
       FUN_006ff7c0(i == last);
-      FUN_006930d0(0);
+      NuShaderManagerBindShader(0);
       PCDeviceResetSamplerDefaults();
     }
     if (s->bucket != -1 && IsUnk720790Positive(s->bucket))
@@ -663,7 +660,7 @@ i32 NuRndrSwapScreen(i32 mode) {
   PcInputEndFrame();
   ((CD3DCorePresent *)&g_d3dCoreGrab)->FUN_0052e170(0, 0, 0, 0);
   NudxFw_D3DEndCriticalSection();
-  Unk_0051fd20();
+  NudxInput_Clearflags();
   NuTimeBarSlotEnd(-1, 4);
   g_unk029df988 = 0;
   NuPostFiltersResetAll();
@@ -673,7 +670,7 @@ i32 NuRndrSwapScreen(i32 mode) {
   g_unk029ee87c = g_unk029dcac4;
   if (!g_unk029f3f84)
     g_unk029f3f80++;
-  FUN_007177b0(-1, 0);
+  NuTimeBarSlotReset(-1, 0);
   NuTimeBarSlotBegin(-1, 0, (i32) "CPU");
   return 1;
 }
@@ -734,9 +731,6 @@ struct ParticleChunk {
 struct Unk_VtObj2;
 struct PartPacket_s;
 
-void NudxFw_D3DBeginCriticalSection(void);
-void NudxFw_D3DEndCriticalSection(void);
-void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 void AddParticleGroupToDisplayList(PartPacket_s *group);
 void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk,
                       DebrisMaterial *material, f32 time, NUMTX *matrix,
@@ -1359,10 +1353,6 @@ void Vec006fc060::FUN_006fba60(Iter006fc060 where, u32 n, u32 *val) {
   }
 }
 
-void FUN_006fa4a0(Pair8 *first, Pair8 *last, const Pair8 *value);
-Elem8_006fb5d0 *CopyBackward8b(Elem8_006fb5d0 *first, Elem8_006fb5d0 *last,
-                               Elem8_006fb5d0 *dest_end);
-
 // FUNCTION: LEGOBATMAN 0x006fbcc0
 void Vec006fc060::FUN_006fbcc0(Iter006fc060 where, u32 n, u32 *val) {
   Pair006fc060 tmp = *(Pair006fc060 *)val;
@@ -1401,7 +1391,8 @@ void Vec006fc060::FUN_006fbcc0(Iter006fc060 where, u32 n, u32 *val) {
       ((Unk006fb6e0Obj *)this)
           ->Run((u32 *)last, n - (u32)(last - where.ptr), (u32 *)&tmp);
       last += n;
-      FUN_006fa4a0((Pair8 *)where.ptr, (Pair8 *)(last - n), (Pair8 *)&tmp);
+      FUN_006fa4a0((Pair8B *)where.ptr, (Pair8B *)(last - n),
+                   (const Pair8B *)&tmp);
     } catch (...) {
       throw;
     }
@@ -1409,9 +1400,10 @@ void Vec006fc060::FUN_006fbcc0(Iter006fc060 where, u32 n, u32 *val) {
     Pair006fc060 *oldend = last;
     last = (Pair006fc060 *)((Unk006fb830Obj *)this)
                ->Run((u32 *)(oldend - n), (u32 *)oldend, (u32 *)last);
-    CopyBackward8b((Elem8_006fb5d0 *)where.ptr, (Elem8_006fb5d0 *)(oldend - n),
-                   (Elem8_006fb5d0 *)oldend);
-    FUN_006fa4a0((Pair8 *)where.ptr, (Pair8 *)(where.ptr + n), (Pair8 *)&tmp);
+    MoveBackward8((Elem8_006fb5d0 *)where.ptr, (Elem8_006fb5d0 *)(oldend - n),
+                  (Elem8_006fb5d0 *)oldend);
+    FUN_006fa4a0((Pair8B *)where.ptr, (Pair8B *)(where.ptr + n),
+                 (const Pair8B *)&tmp);
   }
 }
 

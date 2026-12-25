@@ -1,7 +1,16 @@
 // batman/pc/windows.cpp (leaked __FILE__ ".\windows.cpp", anchor 0x00527d60).
 
+#include "windows_api.h"
+
 #include "../../nu2api/nucore/common.h"
 #include <string.h>
+
+#include "../../nu2api/nu3d/numtl_unk_api.h"
+#include "../../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../../nu2api/nuvp_unk_api.h"
+#include "../unk_004aed90_api.h"
+#include "../unk_005262c0_api.h"
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
@@ -40,7 +49,6 @@ extern u8 g_mouseCursorBits[0x1080];
 // GLOBAL: LEGOBATMAN 0x009d1368
 extern CURSORMTL_s *g_mouseCursorMtl;
 
-i32 NuTexCreateNative(CURSORTEX_s *tex);
 CURSORMTL_s *NuMtlCreate(i32 count);
 void NuMtlUpdate(CURSORMTL_s *mtl);
 
@@ -51,7 +59,7 @@ void PCCreateMouseCursorMaterial() {
     memset(tex, 0, 0x80);
     tex->bits = g_mouseCursorBits;
     tex->size = 0x1080;
-    g_mouseCursorTid = NuTexCreateNative(tex);
+    g_mouseCursorTid = NuTexCreateNative((nunativetex_s *)tex);
   }
   g_mouseCursorMtl = NuMtlCreate(1);
   g_mouseCursorMtl->f54 = 1.0f;
@@ -69,9 +77,6 @@ void PCCreateMouseCursorMaterial() {
 extern "C" f32 PcInputMouseX(void);
 extern "C" f32 PcInputMouseY(void);
 f32 PcInputAspectRatio(void);
-void Unk006ef3d0(i32 cs);
-void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 w, f32 h, f32 u0, f32 v0,
-                           f32 u1, f32 v1, i32 col, CURSORMTL_s *mtl);
 extern f32 NuTimeBarSlotWidth;
 extern i32 NuPrimCSPos;
 extern i32 NuPrimCoordSystemStack[];
@@ -84,15 +89,15 @@ extern "C" void PCRenderMouseCursor(f32 size) {
   size = (f32)(size * (f64)0.025f);
   width = size / PcInputAspectRatio();
   ++NuPrimCSPos;
-  Unk006ef3d0(2);
+  FUN_006ef3d0(2);
   NuRndrRectUV2dNoScale(x, y, 0.0f, width, size, 0.0f, 0.0f, 1.0f, 1.0f, -1,
                         g_mouseCursorMtl);
-  Unk006ef3d0(NuPrimCoordSystemStack[--NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[--NuPrimCSPos]);
 }
 
 // from saga-pc nu2api/pc_window.cpp
 // FUNCTION: LEGOBATMAN 0x00527ef0
-const char *GetPCStartupMessage(void) { return NULL; }
+extern "C" const char *GetPCStartupMessage(void) { return NULL; }
 
 struct PcSettingsSaveView {
   void FUN_00524330();
@@ -120,8 +125,9 @@ extern PC_STICKYKEYS_V PcToggleKeys;
 extern PC_FILTERKEYS_V PcFilterKeys;
 __declspec(dllimport) i32 __stdcall DestroyWindow(void *hwnd);
 __declspec(dllimport) void __stdcall CoUninitialize(void);
-__declspec(dllimport) i32 __stdcall
-SystemParametersInfoA(u32 action, u32 param, void *data, u32 flags);
+__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param,
+                                                          void *data,
+                                                          u32 flags);
 __declspec(dllimport) u32 __stdcall SetThreadExecutionState(u32 flags);
 void NudxFw_ReleaseThumbnailScreenshotData();
 void NuRndrShutdown_00528ea0(void);
@@ -149,11 +155,8 @@ extern i32 g_ncmdshow_00ad31c8;
 extern void *g_0094d3f4;
 extern char g_009d11a0[];
 extern "C" void SetAccessibility(u8 restore);
-extern "C" void NuPCProcessCommandLineArguments(char *);
 extern "C" i32 PcPlatformPolicy(u8 report_error);
 extern "C" void CpuDetectFeatures(void);
-extern "C" void NuLanguageSet(i32 value);
-extern "C" void FUN_00401668(void *, void *);
 extern "C" void Hub_ResetPanel(void);
 extern void *(__stdcall *g_fn_02a17908)(i32);
 extern void(__stdcall *g_fn_02a17904)(void *);
@@ -177,7 +180,7 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
   NuPCProcessCommandLineArguments(cmdline);
   if ((u8)PcPlatformPolicy(1)) {
     g_fn_02a17904(g_fn_02a17908(1));
-    FUN_00401668(g_0094d3f4, g_009d11a0);
+    Batte_main((i32)g_0094d3f4, (char **)g_009d11a0);
   }
   FUN_00527f00();
   return 0;
@@ -365,16 +368,18 @@ __declspec(dllimport) void *__stdcall LoadIconA(HINSTANCE__ *instance,
                                                 const char *name);
 __declspec(dllimport) void *__stdcall LoadCursorA(HINSTANCE__ *instance,
                                                   const char *name);
-__declspec(dllimport) u16 __stdcall
-RegisterClassExA(const PC_WNDCLASSEXA *window_class);
+__declspec(dllimport)
+u16 __stdcall RegisterClassExA(const PC_WNDCLASSEXA *window_class);
 __declspec(dllimport) i32 __stdcall MessageBoxA(HWND__ *hwnd, const char *text,
                                                 const char *caption, u32 type);
 __declspec(dllimport) i32 __stdcall AdjustWindowRect(PC_RECT *rect, u32 style,
                                                      i32 menu);
-__declspec(dllimport) HWND__ *__stdcall
-CreateWindowExA(u32 ex_style, const char *class_name, const char *window_name,
-                u32 style, i32 x, i32 y, i32 width, i32 height, HWND__ *parent,
-                void *menu, HINSTANCE__ *instance, void *param);
+__declspec(dllimport)
+HWND__ *__stdcall CreateWindowExA(u32 ex_style, const char *class_name,
+                                  const char *window_name, u32 style, i32 x,
+                                  i32 y, i32 width, i32 height, HWND__ *parent,
+                                  void *menu, HINSTANCE__ *instance,
+                                  void *param);
 __declspec(dllimport) i32 __stdcall ShowWindow(HWND__ *hwnd, i32 show);
 __declspec(dllimport) i32 __stdcall UpdateWindow(HWND__ *hwnd);
 __declspec(dllimport) i32 __stdcall SendMessageA(HWND__ *hwnd, u32 msg,

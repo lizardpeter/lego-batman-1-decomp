@@ -7,6 +7,15 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005caa40_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_0041d1c0_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00481b80
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -17,7 +26,6 @@ void Unk_InlineUser_00481b80(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 struct UnkBitWorld;
 i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
 i32 NuAToI(const char *s);
-char *WorldInfo_CurrentlyActive(void);
 extern u8 g_unk009f7808[0x80];
 
 // FUNCTION: LEGOBATMAN 0x00481bb0
@@ -38,8 +46,9 @@ void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
   }
   if (id != -1) {
     g_unk009f7808[id] = visible;
-    Unk_SetWorldFlagBit(*(UnkBitWorld **)(WorldInfo_CurrentlyActive() + 0x134),
-                        id, visible);
+    Unk_SetWorldFlagBit(
+        *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
+        visible);
   }
 }
 
@@ -62,8 +71,9 @@ void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
   }
   if (id != -1) {
     g_unk009f7808[id] = visible;
-    Unk_SetWorldFlagBit(*(UnkBitWorld **)(WorldInfo_CurrentlyActive() + 0x134),
-                        id, visible);
+    Unk_SetWorldFlagBit(
+        *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
+        visible);
   }
 }
 
@@ -97,9 +107,7 @@ void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
     NuSpecialSetVisibility(&special, visible);
 }
 
-i32 GizmoGetTypeIDByName(void *gizmo_sys, char *name);
 void *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
-void GizmoSetVisibility(void *gizmo_sys, void *gizmo, i32 visible, i32 a);
 
 // FUNCTION: LEGOBATMAN 0x00481e60
 void GizAction_SetGizmoVisibility(void **sys, void *b, char **args, i32 count) {
@@ -113,7 +121,7 @@ void GizAction_SetGizmoVisibility(void **sys, void *b, char **args, i32 count) {
       name = s + NuStrLen("name=");
     } else if ((s = NuStrIStr(args[i], "type=")) != 0) {
       s += NuStrLen("name=");
-      type_id = GizmoGetTypeIDByName(*sys, s);
+      type_id = GizmoGetTypeIDByName((GIZMOSYS_s *)*sys, s);
     } else if (NuStrIStr(args[i], "FALSE") != 0) {
       visible = 0;
     }
@@ -121,11 +129,9 @@ void GizAction_SetGizmoVisibility(void **sys, void *b, char **args, i32 count) {
   if (name != 0) {
     void *gizmo = GizmoFindByName(*sys, type_id, name);
     if (gizmo != 0)
-      GizmoSetVisibility(*sys, gizmo, visible, 1);
+      GizmoSetVisibility((GIZMOSYS_s *)*sys, (GIZMO_s *)gizmo, visible, 1);
   }
 }
-
-void GizmoActivate(void *gizmo_sys, void *gizmo, i32 active, i32 b);
 
 struct Entry00482180 {
   char pad0[0xa];
@@ -286,7 +292,7 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
       name = s + NuStrLen("name=");
     } else if ((s = NuStrIStr(args[i], "type=")) != 0) {
       s += NuStrLen("type=");
-      type_id = GizmoGetTypeIDByName(*sys, s);
+      type_id = GizmoGetTypeIDByName((GIZMOSYS_s *)*sys, s);
     } else if (NuStrIStr(args[i], "FALSE") != 0) {
       active = 0;
     }
@@ -294,7 +300,7 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
   if (name != 0) {
     void *gizmo = GizmoFindByName(*sys, type_id, name);
     if (gizmo != 0)
-      GizmoActivate(*sys, gizmo, active, 1);
+      GizmoActivate((GIZMOSYS_s *)*sys, (GIZMO_s *)gizmo, active, 1);
   }
 }
 
@@ -302,12 +308,8 @@ extern i32 g_unk00960a3c;
 extern i32 g_unk009656d8;
 extern char *g_unk00ab3960[2];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
-void DeactivateCharacter(char *name);
-void ReleaseTakeOver(void *obj, i32 a);
-void FUN_005cc940(void *p);
 i32 FUN_0073c990(f32 v);
 i32 NuAToI(const char *s);
-char *WorldInfo_CurrentlyActive(void);
 
 // FUNCTION: LEGOBATMAN 0x00482510
 void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
@@ -316,7 +318,7 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
   i32 has_roty = 0;
   char *buildit = 0;
   char *mechanic = 0;
-  char *world = WorldInfo_CurrentlyActive();
+  char *world = (char *)WorldInfo_CurrentlyActive();
   i32 roty = 0;
   for (i32 i = 0; i < count; i++) {
     char *value = NuStrIStr(params[i], "name=");
@@ -355,7 +357,7 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
       if (mechanic != 0)
         pos = mechanic + 0x10;
       if (ActivateCharacter(name, pos, has_roty, roty) == 0 && buildit != 0)
-        FUN_005cc940(buildit);
+        GizBuildIt_KillParts((GIZBUILDIT_s *)buildit);
     }
   } else if (name != 0) {
     if (g_unk00ab3960[0] != 0 &&
@@ -365,7 +367,7 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
       char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
                 *(u8 *)(g_unk00ab3960[0] + 0x3c8) * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
-        ReleaseTakeOver(g_unk00ab3960[0], 0);
+        ReleaseTakeOver((GameObject_s *)g_unk00ab3960[0], 0);
     }
     if (g_unk00ab3960[1] != 0 &&
         (*(u32 *)(g_unk00ab3960[1] + 0x1fc) & 0x1000) &&
@@ -374,7 +376,7 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
       char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
                 *(u8 *)(g_unk00ab3960[0] + 0x3c8) * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
-        ReleaseTakeOver(g_unk00ab3960[1], 0);
+        ReleaseTakeOver((GameObject_s *)g_unk00ab3960[1], 0);
     }
     DeactivateCharacter(name);
   }
@@ -449,8 +451,6 @@ struct TechnoTarget_s;
 extern GAMECAMERA_s *GameCam;
 i32 Techno_FindOperator(void *target, GAMEPAD_s **pad,
                         GameObject_s **operator_object);
-void *Technos_FindTgt(TechnoTarget_s *techno);
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 
 // FUNCTION: LEGOBATMAN 0x00482aa0
 void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
@@ -492,7 +492,8 @@ void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
   }
   void **gizmo = (void **)GizmoFindByName(
       ((GizWorld00482aa0 *)WORLD)->gizmo_sys,
-      GizmoGetTypeIDByName(((GizWorld00482aa0 *)WORLD)->gizmo_sys, "Techno"),
+      GizmoGetTypeIDByName((GIZMOSYS_s *)((GizWorld00482aa0 *)WORLD)->gizmo_sys,
+                           "Techno"),
       techno_name);
   Techno00482aa0 *techno = (Techno00482aa0 *)(gizmo != 0 ? *gizmo : 0);
   if (techno == 0) {

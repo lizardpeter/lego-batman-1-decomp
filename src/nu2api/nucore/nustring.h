@@ -3,10 +3,9 @@
 
 #include "common.h"
 
-i32 NuStrICmp(const char *a, const char *b);
+#include "nupad_gen_api.h"
+
 char *NuStrIStr(char *str, char *sub);
-i32 NuStrLen(const char *str);
-i32 NuStrCpy(char *dst, const char *src);
 void NuStrCat(char *str, const char *ext);
 extern "C" i32 NuSPrintf(char *dest, const char *format, ...);
 void NuUnicodeToAscii(char *dst, const unsigned short *src);

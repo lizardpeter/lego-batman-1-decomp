@@ -6,6 +6,8 @@
 #include "../numath/nutrig_unk.h"
 #include "nu3d_types.h"
 
+#include "../nucore/nupad_gen_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00699f00
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -676,9 +678,6 @@ void BSGObj::buildShaderCode(const void *filter, BSGBuf *vs, BSGBuf *ps) {
 void Unk_0069a950(void) {}
 
 extern "C" int sprintf(char *, const char *, ...);
-int NuFileOpen(char *path, int mode);
-int NuFileWrite(int file, void *data, int size);
-void NuFileClose(int file);
 
 class ShaderBuilderGen {
 public:

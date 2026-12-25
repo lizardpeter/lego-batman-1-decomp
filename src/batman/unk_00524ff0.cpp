@@ -9,6 +9,12 @@
 #include <stdlib.h>
 #include <windows.h>
 
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/unk_006fa8f0_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "pc/nusound_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00524ff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -141,12 +147,9 @@ void NuTexResetState(void);
 void FUN_0072dc80(i32 a, i32 b);
 void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
 int NuSoundInitV(int a, int b, int c, int key, ...);
-void NuSoundUnk00535970(int value, int count);
 void NuSound3Update();
-void FUN_006ef3d0(i32 mode);
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuPadInit(void);
-NUPAD *NuPadOpen(int port, int slot);
 void NuMtlInitOverride(int count, VARIPTR *buffer, VARIPTR *end);
 extern "C" void NuPadAutoConfigure(i32 count);
 extern "C" void NuOcclusionManagerInit(u32 capacity, VARIPTR *buffer,
@@ -156,7 +159,6 @@ void PCCreateMouseCursorMaterial();
 extern "C" void NuRndrBeginScene(i32 hint);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene(void);
-extern "C" i32 NuRndrSwapScreen(i32 mode);
 void StreamProcessInit(u32 a);
 void bgProcInit(void);
 void NuPadUnk006d5ca0(int value);
@@ -719,10 +721,10 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
     dat_names =
         (const char **)NuMemAllocFn(dat_count * 4, ".\\pcapi.cpp", 0x34d);
     if (g_unk0094c274 != NULL && *g_unk0094c274 != 0) {
-      NuMemCpy(dat_names, &g_unk0094c274, 4);
+      NuMemCpy((void *)dat_names, &g_unk0094c274, 4);
     }
     if (g_unk0094c270 != NULL && *g_unk0094c270 != 0) {
-      NuMemCpy(dat_names + 1, &g_unk0094c270, 4);
+      NuMemCpy((void *)(dat_names + 1), &g_unk0094c270, 4);
     }
   }
 
@@ -754,16 +756,16 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuQFntSetCoordinateSystem(1);
   NuPadInit();
   if (pad0 != NULL) {
-    *pad0 = NuPadOpen(0, 0);
+    *pad0 = (NUPAD *)NuPadOpen(0, 0);
   }
   if (pad1 != NULL) {
-    *pad1 = NuPadOpen(1, 0);
+    *pad1 = (NUPAD *)NuPadOpen(1, 0);
   }
   if (pad2 != NULL) {
-    *pad2 = NuPadOpen(2, 0);
+    *pad2 = (NUPAD *)NuPadOpen(2, 0);
   }
   if (pad3 != NULL) {
-    *pad3 = NuPadOpen(3, 0);
+    *pad3 = (NUPAD *)NuPadOpen(3, 0);
   }
   NuMtlInitOverride(0x200, buffer, end);
   NuPadAutoConfigure(1);

@@ -2,10 +2,18 @@
 // Flight_Reset, Flight_Update, Flight_A/B/C_*), 0x510ff0..; file name
 // unproven.
 
+#include "flight_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include <stddef.h>
 #include <string.h>
+
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/gizturret_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "aiconditions_unk_api.h"
 
 typedef struct FLIGHTWORLD_s WORLDINFO;
 
@@ -103,9 +111,6 @@ extern i32 g_unk009ca8b8;
 extern u8 g_unk00961c48;
 int NuSpecialFind(void *scene, nuhspecial_s *out, char *name, int flags);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-struct nuvec_s *NuSpecialGetPos(struct nuhspecial_s *sp);
-void *GizTurret_FindByName(void *system, char *name);
-void *GizmoBlowUp_FindByName(WORLDINFO *world, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00511010
 void Flight_Reset(WORLDINFO *world) {
@@ -135,10 +140,12 @@ void Flight_Reset(WORLDINFO *world) {
     NuSPrintf(name, "turret%d", i);
     void *sys = *(void **)((char *)world + 0x47cc);
     if (sys != 0) {
-      e->turret = (FLIGHTTURRET *)GizTurret_FindByName(sys, name);
+      e->turret =
+          (FLIGHTTURRET *)GizTurret_FindByName((GIZTURRETSYS_s *)sys, name);
       if (e->turret != 0) {
         NuSPrintf(name, "scare_bup%d", i);
-        e->blowup = (FLIGHTBLOWUP *)GizmoBlowUp_FindByName(world, name);
+        e->blowup =
+            (FLIGHTBLOWUP *)GizmoBlowUp_FindByName((WORLDINFO_s *)world, name);
         if (e->blowup != 0) {
           e->count = (u16)FlightData.vcount;
           e->vecs = FlightData.vecs;
@@ -269,9 +276,6 @@ void Flight_C_Init(WORLDINFO *world) {
 
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS *gizaimessagesys;
-GIZAIMESSAGE_s *CheckGizAIMessage(GIZAIMESSAGESYS_s *sys, char const *name,
-                                  GIZAIMESSAGE_s *message);
-FLIGHTOBJ *AIFindObjectUnk0044c930(void *ai_sys, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00511650
 void Flight_C_Reset(WORLDINFO *world) {
@@ -280,17 +284,14 @@ void Flight_C_Reset(WORLDINFO *world) {
       CheckGizAIMessage(gizaimessagesys, "MadTurret1", 0);
   FlightData.mad_turret[1] =
       CheckGizAIMessage(gizaimessagesys, "MadTurret2", 0);
-  FlightData.boss_chopper =
-      AIFindObjectUnk0044c930(world->ai_sys, "policeBossChopper");
+  FlightData.boss_chopper = (FLIGHTOBJ_s *)GetNamedGameObject(
+      (AISYS_s *)world->ai_sys, "policeBossChopper");
   if (FlightData.boss_chopper != NULL)
     FlightData.boss_chopper->s1600 = g_unk00961c54;
 }
 
 // GLOBAL: LEGOBATMAN 0x00960894
 extern FLIGHTWORLD *WORLD;
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, f32 *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
 
 // FUNCTION: LEGOBATMAN 0x005116d0
 void Flight_C_Update(WORLDINFO *world) {
@@ -299,12 +300,12 @@ void Flight_C_Update(WORLDINFO *world) {
       (FlightData.boss_chopper->flags1fc & 0x1000) &&
       FlightData.boss_chopper->current_hp <= 4) {
     AddVariableShotDebrisEffectTimed1(WORLD->p138->effects->smoke,
-                                      FlightData.boss_chopper->v80, 0x1e,
-                                      FRAMETIME, 0, 0, 0);
+                                      (nuvec_s *)FlightData.boss_chopper->v80,
+                                      0x1e, FRAMETIME, 0, 0, 0);
     if (FlightData.boss_chopper->current_hp <= 2)
       AddVariableShotDebrisEffectTimed1(WORLD->p138->effects->fire,
-                                        FlightData.boss_chopper->v80, 0x1e,
-                                        FRAMETIME, 0, 0, 0);
+                                        (nuvec_s *)FlightData.boss_chopper->v80,
+                                        0x1e, FRAMETIME, 0, 0, 0);
   }
 }
 

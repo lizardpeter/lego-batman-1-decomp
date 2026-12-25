@@ -5,6 +5,8 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
+#include "../batman/players_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0066f160
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -40,7 +42,6 @@ typedef struct GIZPORTALPROGRESS_s {
 // GLOBAL: LEGOBATMAN 0x009680d4
 extern char *g_unk009680d4; // "portal_"
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void NuPortalSetActiveDirect(NUPORTAL *portal, i32 active);
 void PortalDoors_Reset(WORLDINFO_s *world);

@@ -1,5 +1,7 @@
 // gameapi/gizmoblowups_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "gizmoblowups_unk_api.h"
+
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
@@ -13,6 +15,34 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "gizmo_unk.h"
 #include <string.h>
+
+#include "../batman/players_unk_api.h"
+#include "../batman/powerup_unk_api.h"
+#include "../batman/unk_004395a0_api.h"
+#include "../batman/unk_004ff120_api.h"
+#include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "area_unk_api.h"
+#include "bolts_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamemessages_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "sfx_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_00584780_api.h"
+#include "unk_005d4570_api.h"
+#include "unk_006334f0_api.h"
+#include "unk_0065d8a0_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005d8680
@@ -124,9 +154,7 @@ struct GIZMOBLOWUP_s {
 // GLOBAL: LEGOBATMAN 0x009696f0
 extern numtx_s numtx_identity;
 
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 void *GizmoBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 extern "C" void PlatOnOff(i32 id, i32 on);
 
 // GLOBAL: LEGOBATMAN 0x00961110
@@ -165,7 +193,6 @@ struct PLAYERITEMTYPE_s {
   char pad0[0x100];
   Unk5d87d0Vec v100;
 };
-PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
 
 struct Unk5d87d0Type {
   char pad0[0x30];
@@ -463,19 +490,12 @@ typedef struct NUINSTANIM_UNK_s {
   u16 anim_ix; // 0x5c
 } NUINSTANIM_UNK;
 
-NUINSTANIM_UNK *NuSpecialGetInstAnim(nuhspecial_s *sp);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 a, i32 b);
-
 typedef struct UNK005EE1A0_s {
   u8 pad0[0x30];
   u64 flags; // 0x30
   u8 pad38[0xec - 0x38];
   i16 blowup_sfx; // 0xec
 } UNK005EE1A0;
-
-UNK005EE1A0 *Unk005ee1a0(i32 id);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 a, i32 b);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x005d8ed0
 void Blowup_Reset(GIZMOBLOWUP_s *blowup) {
@@ -489,7 +509,8 @@ void Blowup_Reset(GIZMOBLOWUP_s *blowup) {
   blowup->activated = 1;
   blowup->b11c = blowup->b11d;
   blowup->b11a = blowup->b11b;
-  NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&blowup->type->animated_special);
+  NUINSTANIM_UNK *anim =
+      (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&blowup->type->animated_special);
   if (anim != NULL && anim->playing) {
     blowup->anim_playing = 1;
     if (anim->repeating) {
@@ -501,7 +522,8 @@ void Blowup_Reset(GIZMOBLOWUP_s *blowup) {
   blowup->b16 = 1;
   if (blowup->type != NULL && blowup->type->b106 != -1) {
     blowup->sa8 = 0;
-    UNK005EE1A0 *info = Unk005ee1a0(blowup->type->b106);
+    UNK005EE1A0 *info =
+        (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
     if (info != NULL) {
       if (info->flags & 0x80000)
         blowup->sa8 = 1;
@@ -542,7 +564,8 @@ void GizBlowup_Respawn(GIZMOBLOWUP_s *blowup) {
   blowup->flags &= 0xfdf1e401;
   blowup->b11a = blowup->b11b;
   blowup->b11c = blowup->b11d;
-  NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&blowup->type->animated_special);
+  NUINSTANIM_UNK *anim =
+      (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&blowup->type->animated_special);
   if (anim != NULL) {
     if (BonusArea != 0 && VehicleArea != 0 &&
         (blowup->draw_flags & 0x1000000) && blowup->anim_playing)
@@ -591,11 +614,6 @@ void GizmoBlowups_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids,
 // GLOBAL: LEGOBATMAN 0x00966624
 extern i32 g_unk00966624; // default explosion debris type, -1 = none
 
-i32 AddGameDebris(void *system, i32 type, nuvec_s *position);
-
-i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
-char *NuSpecialGetName(nuhspecial_s *sp);
-f32 NuAnimEndFrameOld(void *anim);
 void GameAntiNodeData_Init(void *data, nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x005d9210
@@ -634,7 +652,7 @@ GIZMOBLOWUPTYPE_s *GizmoBlowupTypeAdd(WORLDINFO_s *world, nuhspecial_s *special,
   if (flags != 0)
     type->animation_flags = 0xe000;
   type->animation_start_frame = 1.0f;
-  anim = NuSpecialGetInstAnim(&type->animated_special);
+  anim = (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&type->animated_special);
   if (anim != NULL)
     type->animation_end_frame = NuAnimEndFrameOld((
         *(void ***)((u8 *)type->animated_special.scene + 0x54))[anim->anim_ix]);
@@ -779,7 +797,8 @@ void GizmoBlowUp_PlaySfx(GIZMOBLOWUP_s *blowup, nuvec_s *position) {
   if (blowup == NULL || blowup->type == NULL || position == NULL)
     return;
   if (blowup->type->b106 != -1) {
-    UNK005EE1A0 *info = Unk005ee1a0(blowup->type->b106);
+    UNK005EE1A0 *info =
+        (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
     if (info != NULL && info->blowup_sfx != -1) {
       GameAudio_PlaySfxById(info->blowup_sfx, position, 0, 0);
       return;
@@ -796,7 +815,8 @@ void GizmoBlowUp_PlaySfx(GIZMOBLOWUP_s *blowup, nuvec_s *position) {
 // FUNCTION: LEGOBATMAN 0x005d9810
 void GizmoBlowupAddDefaultExplosionDebris(nuvec_s *position) {
   if (g_unk00966624 != -1)
-    AddGameDebris(g_unk00960894->p138, g_unk00966624, position);
+    AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, g_unk00966624,
+                  position);
 }
 
 struct PART_s;
@@ -823,17 +843,10 @@ struct AddPartParams { // size 0xd8
   u8 flicker_flags; // 0xd4
 };
 
-PART_s *AddPart(AddPartParams *parameters);
-void PartStop_Flickerer(PART_s *part);
 i32 FUN_005f7d00(PART_s *part);
-i32 FUN_0048dc20(void);
 struct EXPLOSION;
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
-                nuvec_s *position, nuvec_s *direction, f32 unused,
-                i32 player_id, f32 speed, f32 lifetime, GameObject_s *owner,
-                i32 random_types, i32 panel);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 struct GAMECAMERA_s;
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
@@ -892,7 +905,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
     NuVecRotateX(&direction, &direction, blowup->sfa);
     NuVecRotateY(&direction, &direction, blowup->sfc);
     if (blowup->b118 != 0xff)
-      hearts = coins > 0 ? FUN_0048dc20() : 0;
+      hearts = coins > 0 ? ReleaseHearts() : 0;
     if (blowup->b124 & 1) {
       hearts = 0;
       coins *= 0.1f;
@@ -989,31 +1002,15 @@ typedef struct BLOWUPPLUGSYS_s {
   i32 count;         // 0x04
 } BLOWUPPLUGSYS;
 
-void PushAway(nuvec_s *pos, f32 radius, nuvec_s *min, nuvec_s *max, void *a,
-              void *b, void *c, f32 strength, u32 flags);
 void UpdateMidPos(GIZMOBLOWUP_s *blowup);
 void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type,
                              f32 base_frame, numtx_s *m, NUINSTANIM_UNK *anim,
                              f32 end_frame);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
-i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
-                      i32 damage, GameObject_s *object, i32 hit_context);
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position,
-                                                  i32 count, f32 time,
-                                                  i16 z_rotation,
-                                                  i16 y_rotation,
-                                                  NUMTX *particle_orientation);
 i32 IsSfxLooping(i32 sfx);
-void *GameAntiNode_Add(void *sys, nuvec_s *pos, u16 rot, void *data, f32 f,
-                       i32 flag);
-void GameAntiNode_Update(void *sys, void *node, nuvec_s *pos, u16 rot,
-                         void *data, f32 f, i32 flag);
-void GameAntiNode_Remove(void *sys, void *node);
 
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
-
-void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *m, i32 flag);
 
 typedef struct BLOWUPHITOBJ_s {
   u8 pad0[0x80];
@@ -1033,11 +1030,6 @@ extern void (*g_unk00ac738c)(GIZMOBLOWUP_s *blowup);
 // GLOBAL: LEGOBATMAN 0x00ab08a0
 extern void (*g_unk00ab08a0)(GIZMOBLOWUP_s *blowup);
 
-void ObjHitObj(void *a, void *target, i32 damage, i32 b, i32 c, i32 context);
-void Unk_GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup);
-void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
-                            i32 flags, GameObject_s *object);
-
 // FUNCTION: LEGOBATMAN 0x005d9e20
 i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
                       i32 damage, GameObject_s *object, i32 hit_context) {
@@ -1050,7 +1042,8 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
     return 0;
   if ((blowup->draw_flags & 0x1000000) && hit_type != 11)
     return 0;
-  NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&blowup->type->animated_special);
+  NUINSTANIM_UNK *anim =
+      (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&blowup->type->animated_special);
   if (anim != NULL) {
     GIZMOBLOWUPTYPE_s *t = blowup->type;
     if (t->animation_start_frame != t->animation_end_frame) {
@@ -1123,7 +1116,8 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
   if (blowup->b122 & 0x40)
     return 0;
   if (has_burst) {
-    NUINSTANIM_UNK *burst = NuSpecialGetInstAnim(&type->burst_special);
+    NUINSTANIM_UNK *burst =
+        (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&type->burst_special);
     if (burst != NULL)
       burst->playing = 1;
   }
@@ -1152,7 +1146,7 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
           f32 y = blowup->f58.y - p->pos.y;
           f32 z = blowup->f58.z - p->pos.z;
           if (x * x + y * y + z * z < radius_sq)
-            ObjHitObj(NULL, p, blowup->b11a, 1, 0, hit_context);
+            ObjHitObj(NULL, (GameObject_s *)p, blowup->b11a, 1, 0, hit_context);
         }
       }
     }
@@ -1173,7 +1167,7 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
       blowup->flags |= 0x20000;
     }
     if (blowup->draw_flags & 0x800)
-      Unk_GizmoBlowupCreateStuff(blowup);
+      GizmoBlowupCreateStuff(blowup);
     if (g_unk00ac738c != NULL)
       g_unk00ac738c(blowup);
     if ((blowup->flags & 1) && g_unk00ab08a0 != NULL)
@@ -1189,7 +1183,8 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
     if (blowup->draw_flags & 0x40000)
       effect_flags = 0x13;
     if (blowup->antinode != NULL) {
-      GameAntiNode_Remove(g_unk00960894->game_antinode_sys, blowup->antinode);
+      GameAntinode_UnregisterAntiNode(g_unk00960894->game_antinode_sys,
+                                      blowup->antinode);
       blowup->antinode = NULL;
     }
     shake = 1;
@@ -1206,9 +1201,6 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
     GizmoBlowUp_AddEffects(&blowup->f58, blowup, 1, effect_flags, object);
   return 1;
 }
-
-extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,
-                                   nuvec_s *max);
 
 // FUNCTION: LEGOBATMAN 0x005da440
 void UpdateMidPos(GIZMOBLOWUP_s *blowup) {
@@ -1339,13 +1331,13 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
         f32 rz = (blowup->bounds_max.z - blowup->bounds_min.z) * 0.5f;
         if (rz > rx)
           rx = rz;
-        PushAway(&blowup->f58, rx, &blowup->bounds_min, &blowup->bounds_max,
-                 NULL, NULL, NULL, 1.0f, 4);
+        PushAway(&blowup->f58, rx, (i32)&blowup->bounds_min,
+                 (i32)&blowup->bounds_max, NULL, NULL, NULL, 1.0f, 4);
       }
     }
 
-    NUINSTANIM_UNK *anim =
-        NuSpecialGetInstAnim(&blowup->type->animated_special);
+    NUINSTANIM_UNK *anim = (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(
+        &blowup->type->animated_special);
     u32 activated = blowup->activated;
     if (!((activated && !blowup->blown_up) || (blowup->flags & 0x20000))) {
       if (!activated && anim != NULL && anim->playing)
@@ -1425,7 +1417,8 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
                                             NULL);
       }
       if (g_unk00aca000 != NULL && blowup->type->b106 != -1) {
-        UNK005EE1A0 *info = Unk005ee1a0(blowup->type->b106);
+        UNK005EE1A0 *info =
+            (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (info != NULL)
           g_unk00aca000(0, 0, blowup, info, 1000000000.0f, 0, i);
         if ((info->flags & 0x20000000000ULL) && blowup->platform_id == -1) {
@@ -1440,14 +1433,15 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
     if (blowup->visible) {
       if (blowup->antinode != NULL) {
         if (updated)
-          GameAntiNode_Update(
-              g_unk00960894->game_antinode_sys, blowup->antinode, &blowup->f58,
-              blowup->rot_z + blowup->rot_y, blowup->type->anti_node_data, 0.0f,
+          GameAntinode_UpdateAntiNodeUsingData(
+              g_unk00960894->game_antinode_sys, (antinode_s *)blowup->antinode,
+              &blowup->f58, blowup->rot_z + blowup->rot_y,
+              blowup->type->anti_node_data, 0.0f,
               !((blowup->draw_flags >> 14) & 1));
       } else {
         if (!updated)
           UpdateMidPos(blowup);
-        blowup->antinode = GameAntiNode_Add(
+        blowup->antinode = GameAntinode_RegisterAntiNodeUsingData(
             g_unk00960894->game_antinode_sys, &blowup->f58,
             blowup->rot_z + blowup->rot_y, blowup->type->anti_node_data, 0.0f,
             !((blowup->draw_flags >> 14) & 1));
@@ -1455,7 +1449,8 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
           ((u8 *)blowup->antinode)[0x37] |= 1;
       }
     } else if (blowup->antinode != NULL) {
-      GameAntiNode_Remove(g_unk00960894->game_antinode_sys, blowup->antinode);
+      GameAntinode_UnregisterAntiNode(g_unk00960894->game_antinode_sys,
+                                      blowup->antinode);
       blowup->antinode = NULL;
     }
   }
@@ -1514,17 +1509,11 @@ typedef struct ADDGAMEMSG_s {
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 
-void *AddGameMsg(ADDGAMEMSG *message);
-u8 *Hint_FindHint(i32 id);
-i32 Transform_TargettedByObj(GIZMOBLOWUP_s *blowup);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 u64 Cheats_CheckFlags(u64 flags);
 void MiniKitDetector(nuvec_s *position);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 extern "C" i32 NewShadowOnPlatform(void);
-extern "C" void AddVariableShotDebrisEffect(i32 effect, NUVEC *position,
-                                            i32 count, i16 z_rotation,
-                                            i16 y_rotation);
 void Unk005d4220(void);
 
 #define CABLE_P4(p) (*(u8 **)((u8 *)(p)->cable157c + 4))
@@ -1548,12 +1537,13 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
   GIZMOBLOWUPTYPE_s *type = world->gizmo_blowup_types;
   for (i32 i = 0; i < world->gizmo_blowup_type_count; i++, type++) {
     if (NuSpecialExistsFn(&type->animated_special) &&
-        NuSpecialGetInstAnim(&type->animated_special) != NULL &&
+        (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&type->animated_special) !=
+            NULL &&
         (type->b100 & 1))
       type->b100 &= ~1;
   }
   if (g_unk00ac7398 == NULL && g_unk00960e1c != -1)
-    g_unk00ac7398 = Hint_FindHint(g_unk00960e1c);
+    g_unk00ac7398 = (u8 *)Hint_FindHint(g_unk00960e1c);
   if (g_unk00ac7398 != NULL && g_unk00ac7398[0x16] == 0) {
     if (player != NULL) {
       mn[0].x = player->v80.x - BlowupDetectRange;
@@ -1622,7 +1612,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
       }
     }
     if (blowup->draw_flags & 0x10) {
-      if (Transform_TargettedByObj(blowup))
+      if (((i32)Transform_TargettedByObj(blowup)))
         blowup->flags |= 0x80000000;
       else if (blowup->scale < 1.0f)
         blowup->scale = SeekLinearF(blowup->scale, 1.0f, FRAMETIME);
@@ -1666,8 +1656,6 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
 }
 
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
-void GizmoBlowupUpdateMatrix(GIZMOBLOWUP_s *blowup);
 void GizBlowup_DeleteTerrain();
 void GizBlowup_InitTerrain();
 
@@ -1679,7 +1667,8 @@ void FUN_005dcfe0(WORLDINFO_s *world) {
   for (index = 0; index < world->gizmo_blowup_type_count; ++index) {
     GIZMOBLOWUPTYPE_s *type = &world->gizmo_blowup_types[index];
     type->b100 &= ~1;
-    NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&type->animated_special);
+    NUINSTANIM_UNK *anim =
+        (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&type->animated_special);
     if (anim) {
       type->animation_base_frame = anim->ltime;
     } else {
@@ -1714,8 +1703,8 @@ void FUN_005dcfe0(WORLDINFO_s *world) {
       blowup->bounds_max.x = centre.x + blowup->fb4;
       blowup->bounds_max.y = centre.y + blowup->fb4;
       blowup->bounds_max.z = centre.z + blowup->fb4;
-      NUINSTANIM_UNK *playing =
-          NuSpecialGetInstAnim(&blowup->type->animated_special);
+      NUINSTANIM_UNK *playing = (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(
+          &blowup->type->animated_special);
       if (playing && playing->playing) {
         blowup->flags |= 0x100000;
         if (playing->repeating) {
@@ -1770,7 +1759,8 @@ extern i16 g_unk009618e0;
 BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
                                     f32 extra_radius, f32 minimum_radius,
                                     i32 mode, i32 mask, i32 value, i32 require,
-                                    i32 exclude, i32 no_sa8, i32 only) {
+                                    i32 exclude, i32 no_sa8,
+                                    BlowupTarget_s *only) {
   GIZMOBLOWUP_s *blowup = g_unk00960894->gizmo_blowups;
   GIZMOBLOWUP_s *nearest;
   f32 nearest_distance;
@@ -1899,10 +1889,7 @@ typedef struct GizForceBoltSys_s {
 
 i32 SphereSphereOverlap(nuvec_s *a, f32 radius_a, nuvec_s *b, f32 radius_b);
 void Hint_SetComplete(i32 id);
-void NewRumble(nupad_s *pad, f32 strength, i32 unused);
 void GameCam_HitJudder(void);
-void Bolt_AddDeflectedBolt(bolt_s *bolt, nuvec_s *incoming, nuvec_s *normal,
-                           u8 *processed);
 
 // GLOBAL: LEGOBATMAN 0x00962094
 extern GizForceBoltSys *BoltSys;
@@ -2140,7 +2127,6 @@ struct BoltTypeKw_s {
 };
 
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
 // GLOBAL: LEGOBATMAN 0x00ac73b0
 extern i32 (*g_unk00ac73b0)(WORLDINFO_s *world, MoveObj *object);
@@ -2261,11 +2247,6 @@ i32 GizmoBlowupTypeNameBlank(char *name) {
   return 1;
 }
 
-extern "C" i32 DeletePlatinst(i32 index);
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
-extern "C" i32 FindPlatInst(i32 instance);
-extern "C" i32 NewPlatPickupInst(void *object, i32 type);
-i16 Unk00573890(void *object, i32 instance);
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
 
 typedef struct UNK005EE030_s {
@@ -2273,26 +2254,24 @@ typedef struct UNK005EE030_s {
   i16 pickup_type; // 0xf8
 } UNK005EE030;
 
-UNK005EE030 *PlayerItemType_FindFromSpecial(nuhspecial_s *special);
-
 // FUNCTION: LEGOBATMAN 0x005db7c0
 i32 GizBlowup_InitSingleTerrain(GIZMOBLOWUP_s *blowup) {
   if (blowup != NULL && (!blowup->blown_up || blowup->sa8 != 0) &&
       (blowup->draw_flags & 4)) {
     if (blowup->platform_id == -1) {
       i32 instance = NuSpecialGetInstanceix(&blowup->type->animated_special);
-      UNK005EE030 *info =
-          PlayerItemType_FindFromSpecial(&blowup->type->animated_special);
+      UNK005EE030 *info = (UNK005EE030_s *)PlayerItemType_FindFromSpecial(
+          &blowup->type->animated_special);
       if (info != NULL) {
         if (blowup->type->b106 != -1 && info->pickup_type != -1)
           blowup->platform_id = NewPlatPickupInst(blowup, info->pickup_type);
       } else if ((blowup->draw_flags & 0x20000000) &&
                  !(blowup->draw_flags & 0x800000)) {
-        blowup->platform_id = Unk00573890(blowup, instance);
+        blowup->platform_id = NewPlatInst(blowup, instance);
       } else if (blowup->draw_flags & 0x20000000) {
         blowup->platform_id = FindPlatInst(instance);
       } else {
-        blowup->platform_id = Unk00573890(blowup, instance);
+        blowup->platform_id = NewPlatInst(blowup, instance);
       }
       if (blowup->platform_id == -1)
         return 0;
@@ -2302,7 +2281,7 @@ i32 GizBlowup_InitSingleTerrain(GIZMOBLOWUP_s *blowup) {
     PlatInstRotate(blowup->platform_id, 1);
     if (blowup->platform_id2 == -1 &&
         NuSpecialExistsFn(&blowup->type->burst_special)) {
-      blowup->platform_id2 = Unk00573890(
+      blowup->platform_id2 = NewPlatInst(
           blowup, NuSpecialGetInstanceix(&blowup->type->burst_special));
       if (blowup->platform_id2 == -1)
         return -1;
@@ -2350,8 +2329,6 @@ void GizBlowup_DeleteTerrain() {
       GizBlowup_DeleteSingleTerrain(blowup);
   }
 }
-
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 // GLOBAL: LEGOBATMAN 0x0095fd38
 extern nuvec_s g_unk0095fd38;
@@ -2466,10 +2443,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
-i32 Gizmo_FindNuSpecial(nugscn_s *scene, nuhspecial_s *special, char *name,
-                        i32 flag, GIZMOSYS_s *sys, char *label,
-                        char *type_name);
 i32 PARTLookupTypePageOnly(char *name, i32 page);
 i32 PARTLookupType(char *name);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
@@ -2622,7 +2595,8 @@ i32 gizmoblowup_Load(void *world_ptr, void *unused) {
           type.animation_end_frame = EdFileReadFloat();
         } else {
           type.animation_start_frame = 1.0f;
-          NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&type.animated_special);
+          NUINSTANIM_UNK *anim =
+              (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&type.animated_special);
           if (anim != NULL)
             type.animation_end_frame = NuAnimEndFrameOld(
                 (*(void ***)((u8 *)type.animated_special.scene +
@@ -2988,7 +2962,6 @@ void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
                       f32 extra);
 void GameCam_HitJudder(void);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
-void NewRumble(nupad_s *pad, f32 strength, i32 unused);
 
 // GLOBAL: LEGOBATMAN 0x0096110c
 extern i32 g_unk0096110c;
@@ -3088,7 +3061,8 @@ i32 FUN_005de070(WORLDINFO_s *world, GameObject_s *obj) {
       bl->flags |= 0x20;
       hit_type = 4;
     }
-    NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&bl->type->animated_special);
+    NUINSTANIM_UNK *anim =
+        (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&bl->type->animated_special);
     if (bl->fc4 > 0.0f) {
       bl->flags |= 0x40000;
       bl->fc0 = bl->fc4;
@@ -3179,9 +3153,6 @@ i32 GizmoBlowupTypeGetIndexFromName(WORLDINFO_s *world, char *name) {
   }
   return -1;
 }
-
-void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
-                            i32 flags, GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x005de6a0
 void GizmoBlowUpTypeBlowUp(WORLDINFO_s *world, i32 type_index,
@@ -3361,7 +3332,8 @@ void Blowup_Activate(GIZMO *gizmo, i32 enabled) {
   }
   blowup->activated = enabled != 0;
   blowup->b122_5 = enabled != 0;
-  NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&blowup->type->animated_special);
+  NUINSTANIM_UNK *anim =
+      (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&blowup->type->animated_special);
   if (anim != NULL) {
     if (!enabled) {
       anim->playing = 0;
@@ -3449,16 +3421,9 @@ extern f32 g_unk00966734[];
 // GLOBAL: LEGOBATMAN 0x00a96020
 extern f32 g_unk00a96020;
 
-i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,
-                      i32 weapon, i32 (*fn)(struct GAMECHARACTERDATA_s *),
-                      i32 require_all);
 void SetLevelLights(void *rtl_set, f32 scale);
-void NuCameraTransformScreenClip(NUVEC *screen, NUVEC *world, i32 count,
-                                 NUMTX *matrix);
 void ResetShadowMapRendering(void);
 void EnableShadowMapRendering(i32 enable);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-i32 MatrixReflection(numtx_s *m, i32 axis, f32 a, f32 b, numtx_s *out);
 extern "C" void NuRndrStartReflectionRender(i32 a);
 extern "C" void NuRndrEndReflectionRender(void);
 
@@ -3480,7 +3445,7 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
   SetLevelLights(world->rtl_set, 1.0f);
   for (i32 i = 0; i < world->gizmo_blowup_count;) {
     GIZMOBLOWUPTYPE_s *type = blowup->type;
-    UNK005EE1A0 *info = Unk005ee1a0(type->b106);
+    UNK005EE1A0 *info = (UNK005EE1A0_s *)PlayerItemType_FindFromIx(type->b106);
     GIZMOBLOWUP_s *decal = blowup;
     GIZMOBLOWUP_s *shadow = blowup;
     GIZMOBLOWUP_s *burst = blowup;
@@ -3532,7 +3497,8 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
         ResetShadowMapRendering();
       else
         EnableShadowMapRendering(0);
-      NUINSTANIM_UNK *anim = NuSpecialGetInstAnim(&type->animated_special);
+      NUINSTANIM_UNK *anim =
+          (NUINSTANIM_UNK_s *)NuSpecialGetInstAnim(&type->animated_special);
       if (anim != NULL) {
         if (blowup->b19) {
           f64 end_frame = NuAnimEndFrameOld(
@@ -3581,7 +3547,8 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
                                       NULL);
       }
       if (g_unk00ac9ffc != NULL && blowup->b15 && blowup->type->b106 != -1) {
-        UNK005EE1A0 *item = Unk005ee1a0(blowup->type->b106);
+        UNK005EE1A0 *item =
+            (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (item != NULL)
           g_unk00ac9ffc(0, &m, item, 1000000000.0f);
       }
@@ -3728,8 +3695,6 @@ i32 NoLayerKill(Obj005dfba0 *o) {
 }
 
 struct GameObject_s;
-GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 a, i32 b,
-                             i32 c);
 struct Unk5dfbd0 {
   char pad0[0x257];
   char c257;

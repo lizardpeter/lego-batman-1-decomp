@@ -10,6 +10,15 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include <string.h>
 
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/unk_006763d0_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00678c80
 static f32 NuVecMagInline(f32 *v);
@@ -35,14 +44,6 @@ static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 static f32 NuVecMagSqrInline(f32 *v);
 
 i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-void Unk00678b90(char *name); // empty in the release build
 
 struct WORLDINFO_s;
 struct nugscn_s;
@@ -261,8 +262,6 @@ public:
   void Update(f32 dt);
 };
 
-void NuGScnRemove(nugscn_s *scene);
-
 // FUNCTION: LEGOBATMAN 0x00678cd0
 void VuVec::SetOrigin() {
   x = 0.0f;
@@ -402,7 +401,7 @@ void WorldMapBase::DumpLevel(WORLDINFO_s *world) {
   ((InteractiveDisplay *)this)->DumpLevel(world);
   if (NuStrICmp((char *)world, level_name) == 0) {
     if (scene != 0) {
-      NuGScnRemove(scene);
+      NuGScnRemove((Unk007325c0Obj *)scene);
       scene = 0;
       memset(&v95c, 0, sizeof(v95c));
     }
@@ -448,7 +447,6 @@ void WorldMapBase::FadeOut(f32 duration) {
 
 // GLOBAL: LEGOBATMAN 0x0086f028
 extern const f32 g_unk0086f028;
-f32 *NuSpecialGetPos(void *sp);
 
 // FUNCTION: LEGOBATMAN 0x00679170
 void WorldMapBase::Unk00679170(f32 dt) {
@@ -463,7 +461,7 @@ void WorldMapBase::Unk00679170(f32 dt) {
   camera_pos = v;
   Unk005c40b0(&out, &v);
   if (Unk00000054()) {
-    f32 *pos = NuSpecialGetPos((char *)this + 0x90);
+    f32 *pos = (f32 *)NuSpecialGetPos((nuhspecial_s *)((char *)this + 0x90));
     tmp.x = pos[0];
     tmp.y = pos[1];
     tmp.z = pos[2];
@@ -738,17 +736,17 @@ WorldMapLocation &WorldMapLocation::operator=(const WorldMapLocation &o) {
 void WorldMapBase::LoadSettings(char *name) {
   NUFPAR *fp = NuFParCreate(name);
   if (fp == 0) {
-    Unk00678b90(name);
+    Unk_00678b90(name);
     g_unk009c5870 = 1;
     return;
   }
   pCurrentLoadDataMap = this;
-  NuFParPushCom(fp, g_unk00968b38);
+  NuFParPushCom(fp, (nufpcomjmp_s *)g_unk00968b38);
   while (NuFParGetLine(fp)) {
     if (NuFParGetWord(fp))
       NuFParInterpretWord(fp);
   }
-  NuFParDestroy(fp);
+  NuFParDestroy((NuPadUnk006dd5b0 *)fp);
   pCurrentLoadDataMap = 0;
 }
 
@@ -909,8 +907,6 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
   Unk00679170(0.0f);
 }
 
-WMAREA_s *Area_FindByName(char *name, i32 *unk);
-
 struct WorldMapInfoView {
   i32 cur; // 0x360
   u8 pad4[0x10 - 4];
@@ -953,7 +949,7 @@ void WorldMapBase::parse_location(NUFPAR *fp) {
       loc->v10.y = NuFParGetFloat(fp);
     } else if (NuStrICmp(fp->word_buf, "levelfilename") == 0 &&
                NuFParGetWord(fp) != 0) {
-      loc->area = Area_FindByName(fp->word_buf, 0);
+      loc->area = (WMAREA_s *)Area_FindByName(fp->word_buf, 0);
       if (loc->area != 0 && (loc->area->flags & 0x40) != 0)
         info->cur = info->count - 1;
     } else if (NuStrICmp(fp->word_buf, "levelloadtime") == 0) {

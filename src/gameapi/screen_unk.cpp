@@ -1,6 +1,8 @@
 // gameapi/, file unknown: saga legoapi/render/core/screen.cpp
 // (NeedScreenGrab, DrawStillScreen), 0x5a5990..
 
+#include "screen_unk_api.h"
+
 #include "../batman/leveldata_unk.h"
 #include "../nu2api/nu2api_types.h"
 #include "../nu2api/nucore/common.h"
@@ -9,6 +11,16 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005a3aa0
@@ -148,10 +160,7 @@ extern i32 g_unk0095f9f8; // screen rect width
 extern i32 g_unk0095f9fc; // screen rect height
 
 i32 NuRndrBeginScene(i32 flags);
-void *NuVpGetCurrentViewport();
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
-void NuRndrRectUV2di(i32 x, i32 y, i32 width, i32 height, f32 u0, f32 v0,
-                     f32 u1, f32 v1, i32 colour, numtl_s *material);
 void NuRndrGradRectUV2di(i32 x, i32 y, i32 width, i32 height, f32 u0, f32 v0,
                          f32 u1, f32 v1, i32 *colours, numtl_s *material);
 void NuRndrEndScene();
@@ -162,8 +171,6 @@ void NuRndrEndScene();
 #include "../nu2api/numath/numtx_api.h"
 
 #include "../nu2api/numath/nuvec.h"
-
-i32 NuSpecialDrawAtAlpha(nuhspecial_s *, NUMTX *, f32);
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
@@ -217,8 +224,6 @@ void FadeLoop_DrawObj(float alpha) {
 #include "../nu2api/numath/nuvec4.h"
 
 #include "../nu2api/nu3d/nugscn_unk.h"
-
-void NuGScnUpdate(NUGSCN *scene, f32 delta);
 
 extern struct NUGSCN_s *backdrop_scene;
 
@@ -442,13 +447,10 @@ void BackDrop_Update(f32 dt) {
   }
 }
 
-void NuGScnRemove(NUGSCN *);
-
 extern nuhspecial_s g_unk00a97bc0[4];
 extern i32 g_unk00a97cf8;
 extern const f64 g_unk00852278;
 extern void (*g_unk00a97d48)(f32 *);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005a44e0
 void ScreenSpecialsDrawJitter(f32 alpha, i32 flag) {
@@ -481,7 +483,7 @@ void ScreenSpecialsDrawJitter(f32 alpha, i32 flag) {
 // FUNCTION: LEGOBATMAN 0x005a4600
 void BackDrop_Dump(void) {
   if (backdrop_scene != NULL) {
-    NuGScnRemove(backdrop_scene);
+    NuGScnRemove((Unk007325c0Obj *)backdrop_scene);
   }
 }
 
@@ -514,7 +516,6 @@ struct Unk005a4620Obj {
   i32 count;
   char *specials;
 };
-extern i32 FUN_0070f130(void *a, void *buf, i32 b, i32 c, i32 d);
 // GLOBAL: LEGOBATMAN 0x00a97da4
 static i32 g_unk00a97da4 = 0;
 // GLOBAL: LEGOBATMAN 0x00a97da8
@@ -524,7 +525,8 @@ static i32 g_unk00a97da8 = 0;
 void Unk_LoadSpecials(Unk005a4620Obj *obj, i32 arg) {
   i32 buf[0xc0];
   if (obj->specials == 0) {
-    i32 n = FUN_0070f130(obj->f140, buf, arg, 0x40, 0);
+    i32 n = NuSpecialFindSubstr((nugscn_s *)obj->f140, (nuhspecial_s *)buf,
+                                (char *)arg, 0x40, 0);
     g_unk00a97da8 = n;
     i32 size = n * 12;
     g_unk00a97da4 = size;
@@ -548,8 +550,6 @@ void HideAllSpecials(Unk005a46b0Obj *obj) {
 
 extern f32 g_unk00a97cb8;
 void FUN_00409140(void);
-void *NuSpecialGetDrawMtx(void *sp);
-i32 NuSpecialDrawAt(void *sp, void *mtx);
 
 // FUNCTION: LEGOBATMAN 0x005a4700
 void FUN_005a4700(char *obj) {
@@ -561,8 +561,10 @@ void FUN_005a4700(char *obj) {
     if (*(i32 *)(obj + 0x53b8) > 0) {
       i32 off = 0;
       do {
-        void *m = NuSpecialGetDrawMtx(*(char **)(obj + 0x53bc) + off);
-        NuSpecialDrawAt(*(char **)(obj + 0x53bc) + off, m);
+        void *m = NuSpecialGetDrawMtx(
+            (nuhspecial_s *)(*(char **)(obj + 0x53bc) + off));
+        NuSpecialDrawAt((nuhspecial_s *)(*(char **)(obj + 0x53bc) + off),
+                        (numtx_s *)m);
         i++;
         off += 12;
       } while (i < *(i32 *)(obj + 0x53b8));
@@ -1035,7 +1037,6 @@ void FUN_005a5280(void) {
 
 extern "C" i32 FUN_007284b0(i32 a, i32 b);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
-extern "C" numtl_s *NuMtlCreate3D(i32 count);
 void NuMtlUpdate(numtl_s *mtl);
 extern i32 g_unk00a97d58;
 extern i32 g_unk00a97d34;
@@ -1061,7 +1062,6 @@ struct Unk5a5330World {
 extern Unk5a5330World *WORLD;
 extern int g_unk00aca8a8;
 extern Unk5a5330Flags *g_unk00acb71c;
-void FUN_0071af80(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material);
 void FUN_0061ce10(void *p);
 
 // FUNCTION: LEGOBATMAN 0x005a5330
@@ -1087,9 +1087,10 @@ void FUN_005a5330(i32 widescreen) {
   }
   height = (i32)(NuSinApprox((i32)(g_unk00a97d4c * 16384.0)) *
                  (border_scale * 3616.0));
-  FUN_0071af80(-10, -10, 0x2814, height + 10, 0x80ffffff, g_unk00a97ce8);
-  FUN_0071af80(-10, 0xe20 - height, 0x2814, height + 10, 0x80ffffff,
-               g_unk00a97ce8);
+  NuRndrRect2di(-10, -10, 0x2814, height + 10, 0x80ffffff,
+                (numtl_s *)g_unk00a97ce8);
+  NuRndrRect2di(-10, 0xe20 - height, 0x2814, height + 10, 0x80ffffff,
+                (numtl_s *)g_unk00a97ce8);
   if (g_unk00acb71c != NULL) {
     FUN_0061ce10(g_unk00acb71c);
   }
@@ -1218,10 +1219,7 @@ extern i32 g_unk009a1e44;
 extern i32 g_unk029f3f74;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 extern i32 g_unk029f3f78;
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
-void FUN_00714e70(i32 v);
 
 // FUNCTION: LEGOBATMAN 0x005a57c0
 void Unk_005a57c0(void) {}
@@ -1258,7 +1256,7 @@ void FUN_005a57d0(void) {
     if (n == 0)
       ScreenGrabNeeded = 0;
     NuRndrBeginScene(1);
-    FUN_00714e70(g_unk00a97d58);
+    SetUnk029f2d88(g_unk00a97d58);
     NuRndrEndScene();
     g_unk00a97d60 = 0.0f;
   }
@@ -1340,21 +1338,14 @@ extern "C" void DrawPauseFade(void) {
 
 #include "../nu2api/nu3d/nucamera.h"
 
-void BackDrop_Draw(f32, i32);
-
 void NuRndrGradClear(i32 clear_flags, i32 top_colour, i32 bottom_colour,
                      f32 alpha);
 
 extern i32 back_rgba[2];
 
-void NuCameraSet(NUCAMERA *camera);
-
 extern struct nucamera_s *pNuCam;
 
 struct FadeMtlOpaque;
-void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
-                       FADEMTL_s *mtl);
-void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, i32 colour, void *mtl);
 // GLOBAL: LEGOBATMAN 0x00a97d70
 extern f32 g_unk00a97d70;
 // GLOBAL: LEGOBATMAN 0x00a97d6c
@@ -1414,7 +1405,7 @@ extern "C" void HandleStillRender(void) {
       } else {
         NuRndrGradClear(0xf00, back_rgba[0], back_rgba[1], 1.0f);
       }
-      BackDrop_Draw(1.0f - MainRenderTime, 0);
+      ScreenSpecialsDrawJitter(1.0f - MainRenderTime, 0);
     } else {
       NuRndrClear(0x300, 0, 1.0f);
     }
@@ -1578,7 +1569,8 @@ extern "C" void DrawFadeScreenWipe(void) {
                       g_unk00a97cec);
   }
   if (skip_solid == 0) {
-    NuRndrRect2di(x - 0x10, y - 0x10, width + 0x10, height + 0x10, 0, SolidMtl);
+    NuRndrRect2di(x - 0x10, y - 0x10, width + 0x10, height + 0x10, 0,
+                  (numtl_s *)SolidMtl);
   }
   NuRndrEndScene();
 }
@@ -1595,7 +1587,7 @@ extern "C" void NoRender(void) {
     NuRndrGradClear(0xf00, back_rgba[0], back_rgba[1], 1.0f);
   }
   if (MainRenderTime != 1.0f) {
-    BackDrop_Draw(1.0f - MainRenderTime, 0);
+    ScreenSpecialsDrawJitter(1.0f - MainRenderTime, 0);
   }
   NuRndrEndScene();
 }
@@ -1605,7 +1597,6 @@ extern i32 g_unk00a97d9c;
 extern NUMTX numtx_identity;
 void NuFrameBegin(void);
 f32 NuFrameEnd(void);
-void FUN_006f1e80(i32 a);
 struct FadeSystem {
   void Draw();
 };
@@ -1617,7 +1608,7 @@ void FinishLoop(i32 frames) {
   }
   if (g_unk00a97d3c != 0) {
     pNuCam->mtx = numtx_identity;
-    FUN_006f1e80((i32)pNuCam);
+    NuCameraSet((nucamera_s *)pNuCam);
     do {
       NuFrameBegin();
       NuRndrBeginScene(1);
@@ -1697,4 +1688,4 @@ void FadeLoop(char *text, i32 direction, f32 duration, void (*draw)(f32)) {
 void Unk_005a63a0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x005a63b0
-void Unk_005a63b0(void) {}
+void Unk_005a63b0(char *) {}

@@ -5,6 +5,8 @@
 #include "../../nu2api/nucore/nulist.h"
 #include "../gameobject_unk.h"
 
+#include "aisys/AIBugPit_api.h"
+
 struct AISYS_s;
 struct AISCRIPT_s;
 struct AIPATH_s;
@@ -249,6 +251,3 @@ extern AIGETNAMEDAPIOBJECT *GetNamedAPIObjectFn;
 
 f32 AIParamToFloat(AISCRIPTPROCESS_s *process, char *str);
 f32 AIParamToFloatEx(AIPACKET_s *packet, AISCRIPTPROCESS_s *process, char *str);
-i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *process, char *name);
-void AIScriptProcess(AISYS_s *sys, GameObject_s *obj, AISCRIPTPROCESS_s *packet,
-                     AISCRIPTPROCESS_s *process, f32 elapsed);

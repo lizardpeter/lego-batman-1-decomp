@@ -6,6 +6,11 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include <string.h>
 
+#include "../gameapi/sfx_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_007040c0_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x005010c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -34,8 +39,6 @@ extern f32 g_unk0095fd2c, g_unk0095fd30, g_unk0095fd34;
 extern Slot005010c0 *g_unk009ce750;
 extern int g_unk009ce754;
 int NuSpecialExistsFn(void *sp);
-void *NuSpecialGetMtx(void *sp);
-nuvec_s *NuSpecialGetPos(void *sp);
 
 struct World00501100 {
   char pad0[0x140];
@@ -45,7 +48,6 @@ typedef Slot005010c0 Obj00501100;
 extern i32 g_unk009ce758, g_unk009ce75c;
 extern i32 g_unk0085e0b0;
 int NuSpecialFind(void *scene, void *out, char *name, i32 flags);
-Obj00501100 *FUN_0072afd0(void);
 // FUNCTION: LEGOBATMAN 0x00500ee0
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x00501070
@@ -116,11 +118,11 @@ void FUN_00501100(World00501100 *world) {
   memset(&g_unk009ce750, 0, 16);
   NuSpecialFind(world->scn140, &g_unk009ce754, "Big_T", 0);
   if (NuSpecialExistsFn(&g_unk009ce754)) {
-    g_unk009ce750 = FUN_0072afd0();
+    g_unk009ce750 = (Slot005010c0 *)NuDynamicLightAlloc();
     g_unk009ce750->b5 = 1;
     g_unk009ce750->b6 = 0;
     g_unk009ce750->i0 = 2;
-    nuvec_s *pos = NuSpecialGetPos(&g_unk009ce754);
+    nuvec_s *pos = NuSpecialGetPos((nuhspecial_s *)&g_unk009ce754);
     Vec4SetP_005010c0(&g_unk009ce750, pos->x, pos->y, pos->z, 1.0f);
     Aim_005010c0(&g_unk009ce750, g_unk0085e09c, g_unk0085e0ac);
     Slot005010c0 *o = g_unk009ce750;
@@ -133,9 +135,10 @@ void FUN_00501100(World00501100 *world) {
 void FUN_00501270(void) {
   nuvec_s v = *(nuvec_s *)&g_unk0095fd2c;
   if (NuSpecialExistsFn(&g_unk009ce754)) {
-    NuVecMtxRotate(&v, &v, (numtx_s *)NuSpecialGetMtx(&g_unk009ce754));
+    NuVecMtxRotate(&v, &v,
+                   (numtx_s *)NuSpecialGetMtx((nuhspecial_s *)&g_unk009ce754));
     Vec4Set_005010c0(g_unk009ce750->b, v.x, v.y, v.z, 1.0f);
-    nuvec_s *pos = NuSpecialGetPos(&g_unk009ce754);
+    nuvec_s *pos = NuSpecialGetPos((nuhspecial_s *)&g_unk009ce754);
     nuvec_s p;
     p.x = pos->x;
     p.y = pos->y;
@@ -157,10 +160,6 @@ void FUN_00501370(void) {
 }
 
 struct nuvec_s;
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position,
-                                       nuvec_s *momentum, nuvec_s *delta,
-                                       i32 count, f32 duration, void *emitter,
-                                       void *particle, u16 priority, i8 flags);
 
 struct Unk005014a0Info {
   char pad0[0x9db];

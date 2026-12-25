@@ -1,8 +1,20 @@
 // batman/unk_004e26d0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004e26d0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "aiconditions_unk_api.h"
+#include "unk_00415b90_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004e26d0
 static f32 NuSinApprox(i32 angle);
@@ -32,18 +44,13 @@ void Unk_Shift_004e27f0(void) {
 #define NULL 0
 #endif
 struct CHEAT_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk009370a0;
 struct nuvec_s;
 struct WORLDINFO_s;
 struct GameObject_s;
-i32 ObjHitObj_Flags(GameObject_s *object);
-u8 *FUN_00402496(void *a, i32 b, f32 c);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
                                i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32 b);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // FUNCTION: LEGOBATMAN 0x004e2810
 void FUN_004e2810(u8 *desc, u8 *target, u8 *owner) {
@@ -83,7 +90,7 @@ void FUN_004e2810(u8 *desc, u8 *target, u8 *owner) {
       }
       if (owner != NULL)
         flags |= ObjHitObj_Flags((GameObject_s *)owner);
-      u8 *r = FUN_00402496(target + 0x30, flags, 0.5f);
+      u8 *r = (u8 *)Detonate((nuvec_s *)(target + 0x30), flags, 0.5f);
       if (r != NULL && owner != NULL) {
         u8 c = owner[0x24c];
         if (c == 0 || c == 1)
@@ -94,8 +101,6 @@ void FUN_004e2810(u8 *desc, u8 *target, u8 *owner) {
 }
 
 struct Unk5f2880Set;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-f32 NuFmin(f32 a, f32 b);
 i32 FUN_0073c990(f32 v);
 void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color);
 u32 FUN_005f2a60(int idx);
@@ -133,26 +138,12 @@ extern f32 g_unk009439d4;
 extern i32 g_unk00963230;
 __int64 PlayerItems_GetField64(char *p);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position,
-                                       nuvec_s *momentum, nuvec_s *delta,
-                                       i32 count, f32 duration, void *emitter,
-                                       void *particle, u16 priority, i8 flags);
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count,
-                                 i16 z_rotation, i16 y_rotation);
 
 #define DEBRIS_FX(off)                                                         \
   (*(i32 *)(*(char **)(*(char **)(g_unk00960894 + 0x138) + 8) + (off)))
 
 struct AiAlertObj;
 struct GIZMOBLOWUP_s;
-void AiSetAlert(AiAlertObj *obj, nuvec_s *pos, int flag);
-GIZMOBLOWUP_s *GizmoBlowUp_FindFromPlatID(WORLDINFO_s *world, i32 platform_id);
-i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
-                      i32 damage, GameObject_s *object, i32 hit_context);
-void PlayerItem_ReleaseBlowup(u32 *id, u32 flag);
 
 struct Unk_004e29d0_Info {
   u8 pad0[0x30];

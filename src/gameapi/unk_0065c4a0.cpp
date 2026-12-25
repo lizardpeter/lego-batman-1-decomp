@@ -1,11 +1,22 @@
 // gameapi/unk_0065c4a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0065c4a0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
 #include "gameapi_types.h"
+
+#include "../batman/move_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_004395a0_api.h"
+#include "apiobject_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_00639330_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0065c4a0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -43,8 +54,6 @@ extern f32 g_unk00967800;
 
 struct nuvec_s;
 struct GameObject_s;
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void HitRumble(GameObject_s *object);
 struct Obj0065c530 {
   char pad0[0x80];
   char pos[0x908];
@@ -243,7 +252,6 @@ struct Obj0065c900 {
   char pad3[0x112c - 0x200];
   Pad0065c900 **pads;
 };
-void NewRumble(Pad0065c900 *pad, f32 strength, i32 b);
 void NewBuzzFrames(Pad0065c900 *pad, i32 frames, i32 b);
 
 // FUNCTION: LEGOBATMAN 0x0065c900
@@ -256,7 +264,7 @@ void FUN_0065c900(Obj0065c900 *o) {
     if (v > 1.0f) {
       v = 1.0f;
     }
-    NewRumble(*o->pads, v, 0);
+    NewRumble((nupad_s *)*o->pads, v, 0);
     NewBuzzFrames(*o->pads, 1, 0);
   }
 }
@@ -323,7 +331,6 @@ struct Obj0065cc10 {
 };
 
 extern i16 g_anim0065cc10;
-f32 AnimSpeedZ(void *model, i32 animation);
 
 extern u8 g_unk0096274c[];
 #include "../nu2api/numath/nuvec.h"
@@ -358,7 +365,7 @@ i32 FUN_0065cad0(char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0065cc10
 f32 Obj_GetAnimSpeed(Obj0065cc10 *obj) {
-  f32 speed = AnimSpeedZ(obj->model, g_anim0065cc10);
+  f32 speed = AnimSpeedZ((CHARACTERMODEL_s *)obj->model, g_anim0065cc10);
   if (!(speed <= 0.0f)) {
     return speed;
   }
@@ -412,21 +419,11 @@ struct APIDEBRISSYS_s;
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
 i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y, f32 z);
-f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
-f32 AnimListFrame(CHARACTERMODEL_s *model, i32 animation, i32 w);
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-void FUN_005cf760(char *obj, i32 type, i32 sfx);
-void Player_ClearContext(GameObject_s *object, i32 mode);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
-void FUN_0063a750(char *obj, void *target, f32 a, f32 b);
-void FUN_004010e6(char *obj, f32 *pos, i32 flag);
-void FUN_0040222f(char *obj, i32 flag);
 struct Opp0065cc60 {
   u32 a, b, c, d;
 };
-void SelectOpponent(void *obj, f32 range, f32 angle, i32 a, i32 b,
-                    Opp0065cc60 *out, u32 flags);
 
 #define O65_DEBRIS(type)                                                       \
   AddGameDebrisXYZ(*(APIDEBRISSYS_s **)(g_unk00960894 + 0x138), type,          \
@@ -495,7 +492,7 @@ void FUN_0065cc60(char *o) {
           *(f32 *)(o + 0x6c) = g_unk00ad1dbc;
         *(u32 *)(o + 0x1310) |= 0x8000;
         O65_DEBRIS(hang ? g_unk009665f0 : g_unk009665f8);
-        FUN_004010e6(o, (f32 *)(o + 0x80), 1);
+        FUN_00439bf0((SplashObjView *)o, (nuvec_s *)(o + 0x80), 1);
         if (g_unk00ad1dc0 != 0 && g_unk00ad1dc0(o) != 0)
           *(u32 *)(o + 0x9e4) |= 0x40000;
       } else {
@@ -553,7 +550,8 @@ void FUN_0065cc60(char *o) {
           }
           if (done) {
             *(u32 *)(o + 0x9e4) = flags | 0x40;
-            FUN_0063a750(o, *(void **)(o + 0x9a8), 0.5f, 0.5f);
+            FUN_0063a750((Unk63a750Obj *)o,
+                         (Unk63a750Obj *)*(void **)(o + 0x9a8), 0.5f, 0.5f);
           }
         }
       } else {
@@ -568,7 +566,8 @@ void FUN_0065cc60(char *o) {
           *(u32 *)(o + 0x9e4) &= 0xffffffbf;
           *(f32 *)(o + 0x978) = AnimDuration(
               *(i16 *)(o + 0x15b0), *(i16 *)(o + 0x9d0), 0.0f, 0.0f, 1);
-          SelectOpponent(o, 2.0f, 0.75f, 1, 0, &opp, 3);
+          SelectOpponent((GameObject_s *)o, 2.0f, 0.75f, 1, 0,
+                         (CONTEXTOPPONENT_s *)&opp, 3);
           *(u32 *)(o + 0x9a8) = opp.a;
           *(u32 *)(o + 0x9ac) = opp.b;
           *(u32 *)(o + 0x9b0) = opp.c;
@@ -674,7 +673,7 @@ void FUN_0065cc60(char *o) {
     *(u8 *)(o + 0x9d9) = 0;
     FUN_0065c720((Obj65c720 *)o);
     FastWeaponIn((GameObject_s *)o, 0);
-    FUN_0040222f(o, 0);
+    FUN_004c6fa0((Unk4c6fa0Obj *)o, 0);
     if (g_unk00a96020 >= 0.1f) {
       FUN_0065c900((Obj0065c900 *)o);
       if (g_unk00aca588 != 0) {

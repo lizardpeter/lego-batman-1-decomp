@@ -2,9 +2,14 @@
 // nupostfilter_generic.cpp), after the nuprocesscolourfilter_gen.cpp anchor
 // at 0x701e80. File boundary unproven.
 
+#include "unk_00702160_api.h"
+
 #include "../nucore/common.h"
 #include "../nucore/nustring.h"
 #include "../numath/numtx_api.h"
+
+#include "../nucore/nupad_gen_api.h"
+#include "pc/NuMovieGrab_PC_api.h"
 
 struct NuPostFilterGen {
   NuPostFilterGen() : enabled(false) {}
@@ -637,10 +642,7 @@ struct Unk703f10Obj {
 extern Unk703f10Obj *g_adf710;
 extern f32 g_adf700, g_adf704, g_adf708;
 extern nuvec_s g_29f1b40;
-i32 FUN_00703d20(void *obj, nuvec_s *v, nuvec_s *out, nuvec_s *axes);
 extern nuvec_s g_29f1b4c[6];
-void FUN_006eaf90(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
-                  nuvec_s *a4, nuvec_s *a5);
 // Stand-in for 0x006fd220 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_00703f10 its register convention.
 static void SetGlobalsAndCall(nuvec_s *a0, nuvec_s *a3, nuvec_s *a1,
@@ -651,7 +653,7 @@ static void SetGlobalsAndCall(nuvec_s *a0, nuvec_s *a3, nuvec_s *a1,
   g_29f1b4c[3] = *a3;
   g_29f1b4c[4] = *a4;
   g_29f1b4c[5] = *a5;
-  FUN_006eaf90(a0, a1, a2, a3, a4, a5);
+  NuRndrSetDirectionalLightsPS(a0, a1, a2, a3, a4, a5);
 }
 void NuRndrSetAmbientLightPS(nuvec_s *colour);
 
@@ -765,7 +767,8 @@ extern const f32 g_unk00867c98, g_unk00adf70c;
 void FUN_00702e00(char *a, f32 *v, f32 *out);
 
 // FUNCTION: LEGOBATMAN 0x00703d20
-i32 FUN_00703d20(void *obj, nuvec_s *pv, nuvec_s *pout, nuvec_s *paxes) {
+extern "C" i32 NuIrradianceApply(void *obj, nuvec_s *pv, nuvec_s *pout,
+                                 nuvec_s *paxes) {
   f32 *v = (f32 *)pv;
   u32 i;
   Unk703d20Set *s = (Unk703d20Set *)obj;
@@ -838,7 +841,7 @@ i32 FUN_00703d20(void *obj, nuvec_s *pv, nuvec_s *pout, nuvec_s *paxes) {
 void FUN_00703f10(char *a) {
   if (g_adf710 != 0 && g_adf710->f20c != 0) {
     nuvec_s v[7];
-    FUN_00703d20(g_adf710->f20c, (nuvec_s *)(a + 0x30), &v[4], &v[1]);
+    NuIrradianceApply(g_adf710->f20c, (nuvec_s *)(a + 0x30), &v[4], &v[1]);
     v[0].x = g_adf700;
     v[0].y = g_adf704;
     v[0].z = g_adf708;
@@ -857,7 +860,7 @@ void FUN_00703fc0(char *a, nuvec_s *out) {
   if (g_adf710 != 0 && (obj = g_adf710->f20c) != 0) {
     nuvec_s p[3];
     nuvec_s axes[3];
-    if (FUN_00703d20(obj, (nuvec_s *)(a + 0x30), p, axes)) {
+    if (NuIrradianceApply(obj, (nuvec_s *)(a + 0x30), p, axes)) {
       f32 x = out->x + p[0].x;
       x += p[1].x;
       x += p[2].x;

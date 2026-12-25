@@ -8,6 +8,10 @@
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec.h"
 
+#include "../../batman/cnuconsole_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
+#include "pc/nutex_pc_api.h"
+
 struct UnkGraphicsRenderTexture;
 struct UnkRenderTexFilter;
 struct UnkRenderTexWrap;
@@ -16,20 +20,12 @@ struct Unk006fe540Shaders {
   void *vertex;
   void *pixel;
 };
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 extern "C" void PCDeviceSetVertexShader(void *shader);
 extern "C" void PCDeviceSetPixelShader(void *shader);
 u32 *PCGraphicsEffectTextureSampler(UnkGraphicsRenderTexture *texture);
 void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
-void PCGraphicsBindEffectTexture(PCEffectTexView *texture, u32 stage);
-void PCGraphicsEffectTextureSetFilterFields(UnkRenderTexFilter *texture,
-                                            i32 first, i32 second, i32 third);
-void PCGraphicsEffectTextureSetLowNibbles(UnkGraphicsRenderTexture *texture,
-                                          u32 low, u32 high);
-void PCGraphicsEffectTextureSetWrapFields(UnkRenderTexWrap *texture, i32 first,
-                                          i32 second);
 void FUN_006f49e0(i32 mode);
 void FUN_006e84a0();
 extern void *g_nutex_029dcbec;
@@ -110,7 +106,6 @@ NuProcessColourFilterGen::NuProcessColourFilterGen() {
 }
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-f32 FUN_00689060(f32 f);
 // FUNCTION: LEGOBATMAN 0x00701e80
 u8 *__stdcall NuProcessColourBuildGradient(i32 width, i32 height) {
   u8 *buf =
@@ -127,7 +122,7 @@ u8 *__stdcall NuProcessColourBuildGradient(i32 width, i32 height) {
     for (i32 i = 0; i < width; i++) {
       f32 u = (f32)i / (f32)(width - 1);
       u = (f32)pow(u, g);
-      u8 c = (u8)(i32)FUN_00689060(u * (f64)255.99f);
+      u8 c = (u8)(i32)NuFloorF(u * (f64)255.99f);
       *p++ = c;
       *p++ = c;
       *p++ = c;

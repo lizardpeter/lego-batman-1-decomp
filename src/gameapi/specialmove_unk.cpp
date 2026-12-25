@@ -1,5 +1,7 @@
 // gameapi/specialmove_unk.cpp: SpecialMove_* (Mac); file name unproven.
 
+#include "specialmove_unk_api.h"
+
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -12,6 +14,22 @@
 #include "anim_unk.h"
 #include "gameapi_types.h"
 #include <string.h>
+
+#include "../batman/creaturecrate_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nufloat_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "characters_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamepads_unk_api.h"
+#include "gizmoblowups_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "scoremultiplier_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_00639330_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062ddd0
@@ -119,9 +137,6 @@ typedef struct GCDATA_s {
 
 extern GCDATA *GCDataList;
 i32 NuFParGetWord(NUFPAR *parser);
-i32 CharIDFromName(char *name);
-i32 CharVariant_Find(char *name);
-i32 ActionFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x0062df90
 static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
@@ -201,11 +216,6 @@ static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
   }
 }
 
-NUFPAR *NuFParCreate(char *filename);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetLine(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
 void Unk_0062ddc0(void);
 
 struct SPECIALMOVEFIXUP_s {
@@ -444,7 +454,7 @@ void SpecialMoves_Configure(char *filename, variptr_u *buffer,
       move->start_victim_trans_z = t;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (SpecialMoveCount > 0)
     buffer->void_ptr = SpecialMoves + SpecialMoveCount;
   else
@@ -775,7 +785,6 @@ void FUN_0062f420(i32 idx, char *obj, f32 *out) {
 }
 
 extern u32 g_unk009623b4;
-i32 NewRayCastScaleYMask(nuvec_s *, nuvec_s *, f32, f32, i32, u32);
 
 // FUNCTION: LEGOBATMAN 0x0062f480
 static i32 FUN_0062f480(char *obj, char *other) {
@@ -801,7 +810,7 @@ int qrand(void);
 static inline i32 RandMod_0062f510(i32 n) { return qrand() % n; }
 
 // FUNCTION: LEGOBATMAN 0x0062f510
-i32 FUN_0062f510(char *player, char *target, u32 flags, i32 type) {
+i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type) {
   i32 i = 0;
   u64 mask = 0;
   i32 count = 0;
@@ -864,12 +873,7 @@ i32 FUN_0062f510(char *player, char *target, u32 flags, i32 type) {
 extern i32 g_unk0096561c;
 extern f32 g_unk00965620;
 extern i32 g_unk00ac745c;
-void ScoreMultiplier_IncrementMultiplier(void *object, i32 amount, i32 max,
-                                         f32 time);
-void ScoreMultiplier_DrawGameMessage(void *a, void *b);
 i32 Player_HasInvincibility(void *object);
-void ObjHitObj(void *a, void *target, i32 damage, i32 b, i32 c, i32 context);
-void AddMiscPickups(void *pos, i32 d, i32 type, i32 b, i32 e);
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 g_unk00ab3648;
@@ -885,11 +889,7 @@ extern i32 g_unk00960ea4;
 extern i32 g_unk00960ea8;
 // GLOBAL: LEGOBATMAN 0x00964fb4
 extern f32 g_unk00964fb4;
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
-void Player_ClearContext(GameObject_s *object, i32 mode);
 void SetWeaponIn(GameObject_s *object);
-void ResetAnimPacket(void *packet, i32 animation);
 void Hint_SetComplete(i32 id);
 
 struct SMBit0View {
@@ -897,7 +897,7 @@ struct SMBit0View {
 };
 
 // FUNCTION: LEGOBATMAN 0x0062f750
-void FUN_0062f750(char *a, char *b, i32 idx, i32 flag) {
+void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag) {
   i32 i;
   char *o;
   char *move;
@@ -954,7 +954,7 @@ void FUN_0062f750(char *a, char *b, i32 idx, i32 flag) {
       (*(u32 *)(a + 0x130c) & 0x80000) || *(u8 *)(a + 0x131d) == 1 ? 1 : 0;
   SetWeaponIn((GameObject_s *)a);
   if (flag)
-    ResetAnimPacket(a + 8, -1);
+    ResetAnimPacket((ANIMPACKET_s *)(a + 8), -1);
   if (*(u32 *)(*(char **)(*(char **)(a + 0x54) + 0x24) + 0x13c) & 0x800000) {
     Hint_SetComplete(g_unk00960ea4);
   } else {
@@ -989,7 +989,7 @@ void FUN_0062f750(char *a, char *b, i32 idx, i32 flag) {
   *(f32 *)(b + 0x98c) = (f64)dur / FUN_0062f230(b);
   if (flag) {
     i32 ang;
-    ResetAnimPacket(b + 8, -1);
+    ResetAnimPacket((ANIMPACKET_s *)(b + 8), -1);
     ang = NuAtan2D(*(f32 *)(b + 0x5c) - *(f32 *)(a + 0x5c),
                    *(f32 *)(b + 0x64) - *(f32 *)(a + 0x64));
     *(i16 *)(a + 0x5a) = ang;
@@ -1014,8 +1014,9 @@ static void FUN_0062fb60(char *obj) {
   u8 t = *(u8 *)((char *)SpecialMoves + *(char *)(obj + 0x9de) * 0x9c + 0x98);
   i32 score = (t != 0xff ? 0x5a : 0) + 10;
   if (p != 0 && *(u8 *)(*(char **)(p + 0xb88) + 0xa) > 1) {
-    ScoreMultiplier_IncrementMultiplier(p, 1, g_unk0096561c, g_unk00965620);
-    ScoreMultiplier_DrawGameMessage(p, obj);
+    ScoreMultiplier_IncrementMultiplier((GameObject_s *)p, 1, g_unk0096561c,
+                                        g_unk00965620);
+    ScoreMultiplier_DrawGameMessage((GameObject_s *)p, (GameObject_s *)obj);
   }
   i32 dmg;
   if ((*(u8 *)(*(char **)(obj + 0x9a8) + 0x1fc) & 0x80) &&
@@ -1024,9 +1025,10 @@ static void FUN_0062fb60(char *obj) {
   } else {
     dmg = -1;
   }
-  ObjHitObj(*(char **)(obj + 0x9a8), obj, dmg, 0x1000, 0, 1);
+  ObjHitObj((GameObject_s *)*(char **)(obj + 0x9a8), (GameObject_s *)obj, dmg,
+            0x1000, 0, 1);
   if (score > 0) {
-    AddMiscPickups(obj + 0x80, -1, score, 0, 1);
+    AddMiscPickups((nuvec_s *)(obj + 0x80), -1, score, 0, 1);
   }
 }
 
@@ -1078,12 +1080,6 @@ static __forceinline u32 SpecialMoveObjFlag(char *obj, u32 mask) {
 
 extern f32 FRAMETIME;
 i32 PlayDoomedSfx(GameObject_s *object);
-void FUN_005a0200(char *obj);
-void FUN_005f4550(char *a, char *b, i32 c);
-void FUN_005dd5a0(char *obj, f32 *vec, i32 a, f32 f, char *p0, char *p1, i32 b,
-                  i32 c, i32 d);
-void StunGameObject(GameObject_s *target, GameObject_s *by, f32 time,
-                    i32 flags);
 
 static __forceinline void SpecialMoveHitAround(char *obj, char *victim) {
   if (victim != 0) {
@@ -1097,7 +1093,8 @@ static __forceinline void SpecialMoveHitAround(char *obj, char *victim) {
     mx[2] = *(f32 *)(obj + 0x88) + s;
     mn[1] = *(f32 *)(obj + 0x84) - s;
     mx[1] = *(f32 *)(obj + 0x84) + s;
-    FUN_005dd5a0(victim, pos, 1, s, (char *)mn, (char *)mx, 0, 6, 0);
+    GizmoBlowUp_Hit((BoltObj_s *)victim, (nuvec_s *)pos, 1, s, (nuvec_s *)mn,
+                    (nuvec_s *)mx, 0, 6, 0);
   }
 }
 
@@ -1123,7 +1120,7 @@ void FUN_0062fd70(char *obj) {
                     0);
       if (*(f32 *)(obj + 0x98c) <= 0.0f) {
         if (*(char *)(obj + 0x9e1) == 0) {
-          FUN_005f4550(*(char **)(obj + 0x9a8), obj, -1);
+          FUN_005f4550((Unk5f4550Obj *)*(char **)(obj + 0x9a8), (u8 *)obj, -1);
           *(char *)(obj + 0x9e1) = 1;
         }
         if (*(f32 *)(obj + 0x98c) <= 0.0f) {
@@ -1144,8 +1141,6 @@ void FUN_0062fd70(char *obj) {
     }
   }
 }
-
-f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 animation);
 
 // FUNCTION: LEGOBATMAN 0x0062ffc0
 void FUN_0062ffc0(char *obj) {
@@ -1230,8 +1225,6 @@ void FUN_006302c0(char *obj, f32 *out) {
   }
 }
 
-f32 NuFmin(f32 a, f32 b);
-void PlayHurtSfx(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1368,10 +1361,6 @@ typedef struct CONTEXTOPPONENT_s {
   BlowupTarget_s *blowup;
   u32 pad08[2];
 } CONTEXTOPPONENT;
-void SelectOpponent(GameObject_s *obj, f32 range, f32 extra_radius, i32 mode,
-                    i32 gizmo_first, CONTEXTOPPONENT *ctx, u32 flags);
-void FastWeaponOut(GameObject_s *obj, i32 force_sound);
-void HitRumble(GameObject_s *object);
 void TakeHitRumble(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern u32 g_unk0095f728;
@@ -1508,11 +1497,11 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
     if (*(i8 *)(move + 0x98) != -1 && *(i32 *)(obj + 0x9a8) != 0) {
       u8 phase = *(u8 *)(obj + 0x9d6);
       i32 type = phase == 1 ? 0 : ((phase != 2 ? 0x200 : 0) + 0x200);
-      i32 next = FUN_0062f510(obj, *(char **)(obj + 0x9a8), type,
-                              *(i8 *)(move + 0x98) + 1);
+      i32 next = SpecialMove_Check(obj, *(char **)(obj + 0x9a8), type,
+                                   *(i8 *)(move + 0x98) + 1);
       if (next != -1 && ((void **)*(char **)(*(char **)(obj + 0x50) + 0xc))[*(
                             i16 *)((char *)SpecialMoves + next * 0x9c)] != 0) {
-        FUN_0062f750(obj, *(char **)(obj + 0x9a8), next, 0);
+        SpecialMove_Start(obj, *(char **)(obj + 0x9a8), next, 0);
       } else {
         if (has_flag)
           FUN_0062fc50(obj);
@@ -1573,10 +1562,10 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
       if (*(u32 *)((char *)ctx.object + 0x1418) & 0x4000)
         return;
     }
-    if (m1 && (idx = FUN_0062f510(obj, (char *)ctx.object, 0, 0)) != -1) {
+    if (m1 && (idx = SpecialMove_Check(obj, (char *)ctx.object, 0, 0)) != -1) {
       anim = FUN_0062f130(idx);
     } else if (m3) {
-      idx = FUN_0062f510(obj, (char *)ctx.object, 0x200, 0);
+      idx = SpecialMove_Check(obj, (char *)ctx.object, 0x200, 0);
       if (idx == -1)
         return;
       anim = FUN_0062f130(idx);
@@ -1592,10 +1581,10 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
         return;
     }
     if (!(*(u8 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x14c) & 0x80))
-      ResetAnimPacket(obj + 8, -1);
+      ResetAnimPacket((ANIMPACKET_s *)(obj + 8), -1);
     if (!(*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x148) &
           0x20000))
       FUN_005a0200(obj);
-    FUN_0062f750(obj, (char *)ctx.object, idx, 1);
+    SpecialMove_Start(obj, (char *)ctx.object, idx, 1);
   }
 }

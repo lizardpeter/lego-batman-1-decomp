@@ -7,6 +7,9 @@
 #include "edref_unk.h"
 #include "edtools_types.h"
 
+#include "../../nu2api/nucore/numem_unk_api.h"
+#include "../../nu2api/nucore/nupad_gen_api.h"
+
 // saga: EdType (0x10 bytes here).
 struct EdType {
   char *name;          // 0x0

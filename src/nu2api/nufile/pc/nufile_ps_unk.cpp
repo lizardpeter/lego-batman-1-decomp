@@ -5,10 +5,14 @@
 // NuFileCheckBadGameDiscStatus, getpointer, (NuThread*), NuPSFileClose,
 // NuPSFileRead, NuPSFileWrite, NuPSFileLSeek.
 
+#include "nufile_ps_unk_api.h"
+
 #include "../../nucore/common.h"
 #include "../../nucore/nustring.h"
 #include "../nupsfile.h"
 #include <windows.h>
+
+#include "../../nucore/nupad_gen_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00b058d4
 static int g_nuFileEarlyInit;
@@ -23,10 +27,8 @@ void NuFileInitEarly(void) {
   }
 }
 
-int NuFileUnk006dd990(char *name);
-
 // FUNCTION: LEGOBATMAN 0x006e3070
-int NuFileExists(char *name) { return NuFileUnk006dd990(name); }
+int NuFileExists(char *name) { return NuFileExistQuiet(name); }
 
 // saga NUFILE_DEVICE
 struct nudev_s {
@@ -42,8 +44,6 @@ struct nudev_s {
 
 char *NuStrStr(char *haystack, const char *needle);
 int NuStrNICmp(const char *a, const char *b, int n);
-void NuFileUpCase(nudev_s *device, char *filepath);
-void NuFileReldirFix(nudev_s *device, char *path);
 
 // FUNCTION: LEGOBATMAN 0x006e3080
 i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
@@ -69,8 +69,8 @@ i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
     NuStrCat(buf, device->cur_dir);
     NuStrCat(buf, path);
   }
-  NuFileUpCase(device, buf + NuStrLen(device->root));
-  NuFileReldirFix(device, buf);
+  NuFileUpCase((NUFILEDEVICE *)device, buf + NuStrLen(device->root));
+  NuFileReldirFix((NUFILEDEVICE *)device, buf);
   if (NuStrLen(buf) < buf_size) {
     NuStrCpy(formatted_name, buf);
     return 1;
@@ -165,7 +165,7 @@ __int64 NuPSFileLSeek(i32 fh, __int64 offset, i32 whence) {
 // NuFileGetAppDirectory, NuFileRename.
 
 // FUNCTION: LEGOBATMAN 0x006e3360
-void NuPSFileInitDevices(void) {}
+extern "C" void NuPSFileInitDevices(i32, i32, i32) {}
 
 // GLOBAL: LEGOBATMAN 0x00b03ad8
 static char g_nuFileAppDirectory[256];
@@ -180,15 +180,14 @@ void NuFileSetAppDirectory(char *dir) { strcpy(g_nuFileAppDirectory, dir); }
 void NuFileGetAppDirectory(char *dir) { strcpy(dir, g_nuFileAppDirectory); }
 
 // Expands a file name through the device layer (dst, src, size).
-void NuFileUnk006d2ec0(char *dst, char *src, i32 size);
 
 // FUNCTION: LEGOBATMAN 0x006e33b0
 void NuFileRename(char *to, char *from) {
   char new_name[256];
   char old_name[256];
 
-  NuFileUnk006d2ec0(old_name, from, 0x100);
-  NuFileUnk006d2ec0(new_name, to, 0x100);
+  NuFileFormatName(old_name, from, 0x100);
+  NuFileFormatName(new_name, to, 0x100);
   DeleteFileA(new_name);
   MoveFileA(old_name, new_name);
 }

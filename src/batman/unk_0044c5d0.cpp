@@ -1,8 +1,12 @@
 // batman/unk_0044c5d0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0044c5d0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0044c6b0
@@ -31,7 +35,6 @@ void Unk_InlineUser_unk_0044c5d0(f32 *v, f32 a, i32 i) {
 
 #include "../nu2api/numath/nurand.h"
 
-struct APICHARACTERMODEL *APICharacterLoaded(i32 character_id);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern u8 *WORLD;
 // GLOBAL: LEGOBATMAN 0x0093b104
@@ -54,7 +57,7 @@ extern i16 g_unk0093641c;
 extern i16 g_unk00936420;
 
 // FUNCTION: LEGOBATMAN 0x0044c6f0
-u16 FUN_0044c6f0(i32 second, i32 random) {
+i16 GetGenericGoon(i32 second, i32 random) {
   i32 ids[3];
   i32 count;
 

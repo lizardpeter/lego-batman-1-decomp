@@ -1,6 +1,7 @@
 // gameapi/area_unk.cpp: placed by tools/new.py; file name unproven.
 
-#include "area_unk.h"
+#include "area_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -12,8 +13,30 @@
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/numusic_unk.h"
+#include "area_unk.h"
 #include "gameapi_types.h"
 #include <stdio.h>
+
+#include "../batman/levels_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_0041d1c0_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "arcade_unk_api.h"
+#include "characters_unk_api.h"
+#include "customiser_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "gizmoblowups_unk_api.h"
+#include "gizturret_unk_api.h"
+#include "lighting_unk_api.h"
+#include "unk_00584780_api.h"
+#include "unk_0062bf50_api.h"
+#include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005f6d00
@@ -30,15 +53,6 @@ extern i32 AREACOUNT;
 extern AREADATA *ADataList;
 
 typedef struct nugscn_s NUGSCN;
-
-void NuGScnRemove(NUGSCN *scene);
-i32 Unk0060fef0(void);
-void Unk00611070(i32 a);
-void Unk00612c20(i32 a);
-void Unk0061f890(void);
-void Unk0061f5e0(void);
-void Unk0059a080(i32 mode);
-void Unk00642490(void);
 
 // GLOBAL: LEGOBATMAN 0x00a958cc
 extern NUGSCN *big_icon_scene;
@@ -162,8 +176,6 @@ extern EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca1d8
 extern i32 i_explosion;
 
-i32 ObjHitObj_Flags(GameObject_s *object);
-
 #include <string.h>
 
 extern EXPLOSION Explosions[8];
@@ -222,7 +234,6 @@ extern char **PDebNameList;
 
 void edpartSetParticlePage(i32 page);
 i32 NuFileExists(char *name);
-i32 edpartLoadPage(char *path, i32 a, void *scene);
 PARTDEBRISSYS *InitPartDebris(variptr_u *buf, variptr_u *end, i32 capacity,
                               i32 named_count, char **names, i32 page);
 
@@ -242,7 +253,6 @@ struct Unk5f6eb0Obj {
   char pad0c[0x24 - 0xc];
   u32 flags;
 };
-void NewBuzz(void *pad, f32 duration, i32 frames);
 void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 void GameCam_HitJudder(void);
 
@@ -252,7 +262,7 @@ static void FUN_005f6eb0(Unk5f6eb0Obj *o) {
     NewRumbleAllPlayers(0.5f, 0.1f, 0, 0);
     GameCam_HitJudder();
   } else if (o->inner != 0) {
-    NewBuzz(o->inner->player->pad, 0.1f, 0);
+    NewBuzz((nupad_s *)o->inner->player->pad, 0.1f, 0);
   }
 }
 
@@ -297,7 +307,6 @@ struct BoltPart_s;
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
                      i32 count, u16 z_rotation, u16 y_rotation);
-void NewRumble(nupad_s *pad, float strength, i32);
 i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
                               float y_radius_a, nuvec_s *position_b,
                               float radius_b, float y_radius_b);
@@ -305,17 +314,10 @@ extern "C" f32 NuFsqrt(f32 f);
 i32 qrand(void);
 i32 Arcade_GetMode(u32 *flags);
 void Arcade_PlayerKilled(i32 player_index, i32 extra);
-void Arcade_PadLight(i32 p);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
-i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
-              i32 flags, i32 probe, i32 context);
 struct Obj005dfb50;
-i32 CannotKill(Obj005dfb50 *obj);
 i32 Player_HasInvincibility(GameObject_s *object);
-i32 GizmoBlowUp_Hit(BoltObj_s *owner, nuvec_s *points, i32 count, f32 radius,
-                    nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
-                    i32 as_bolt, u8 *hit_flags);
 BoltPart_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum,
                           nuvec_s *maximum, f32 radius, i32 reason);
 
@@ -577,7 +579,8 @@ void LoadPartFile(WORLDINFO_s *world) {
   if ((world->current_level->flags & 0xe0) == 0) {
     sprintf(path, "%s.par", world->config_file);
     if (NuFileExists(path) > 0) {
-      world->page_part = edpartLoadPage(path, 1, world->current_gscn);
+      world->page_part =
+          edpartLoadPage(path, 1, (NUGSCN_s *)world->current_gscn);
     }
     world->part_debris_sys =
         InitPartDebris(&world->giz_buffer, &world->giz_end, 0x40, PDEBCOUNT,
@@ -635,8 +638,6 @@ extern nuvec_s g_unk009c59e4;
 extern f32 g_unk009622fc;
 extern f32 brickimpactwait;
 extern f32 g_unk008514cc;
-void KillPart(PART_s *part, i32 reason);
-void GameAudio_PlaySfxAndSetVolume(i32 sfx, nuvec_s *position, f32 volume);
 i32 FUN_0073c990(f32 v);
 
 // FUNCTION: LEGOBATMAN 0x005f7bb0
@@ -674,7 +675,6 @@ void PartStop_Flickerer(PART_s *part) {
 }
 
 struct nuhspecial_s;
-i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 extern i32 MAXPARTS;
 
 struct Part8380 {
@@ -718,9 +718,6 @@ i32 FUN_005f7d00(PART_s *part) {
   }
   return result;
 }
-
-i32 LineIntersectSphere(nuvec_s *origin, nuvec_s *direction, nuvec_s *center,
-                        f32 radius_squared, f32 *distance_squared);
 
 // FUNCTION: LEGOBATMAN 0x005f7d90
 Part8380 *FUN_005f7d90(void *owner, nuvec_s *position, f32 radius, u32 flags,
@@ -1004,14 +1001,7 @@ extern void *g_unk0095ea64;
 extern KpPartParams Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
 extern u32 ZeroRTL;
-extern "C" {
-void SetKillPartMom(nuvec_s *momentum);
-u32 FUN_004269a0(u32 bits, void *obj);
-void EvalModelAnim(void *model, void *packet, void *world, KpMtx *joints,
-                   void *a, void *b, void *c, u32 layer_mask);
-void NuMtxMul(KpMtx *out, KpMtx *a, KpMtx *b);
-PART_s *AddPart(KpPartParams *params);
-}
+extern "C" {}
 u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x005f83e0
@@ -1029,7 +1019,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
   KpGameChar *gc = obj->cd->gc;
   if (!(gc->flags144 & 0x40010000)) {
     u32 mask = gc->layer_mask_dead;
-    layers = FUN_004269a0(mask, obj);
+    layers = FUN_004269a0(mask, (Unk4269a0Obj *)obj);
   } else {
     layers = obj->layers1584;
   }
@@ -1039,8 +1029,10 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
     layers &= ~(1u << excluded);
   }
   g_unk0095ea64 = obj->cd->gc->make_layer_list;
-  EvalModelAnim(obj->model, obj->packet, &obj->world, joints, 0, 0, 0, layers);
-  count = ((i32 (*)(KpModel *, i16 *, u32))obj->cd->gc->make_layer_list)(
+  EvalModelAnim((CHARACTER_MODEL_LAYERS *)obj->model,
+                (ANIMPACKET_s *)obj->packet, (numtx_s *)&obj->world,
+                (numtx_s *)joints, 0, 0, 0, layers);
+  count = ((i32(*)(KpModel *, i16 *, u32))obj->cd->gc->make_layer_list)(
       obj->model, render_indices, layers);
   for (k = 0; k < count; k++) {
     i16 layer = render_indices[k];
@@ -1065,7 +1057,8 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
         PART_s *part;
         if (VehicleArea != 0 && (obj->cd->model_flags & 0x2000) &&
             obj->cd->gc->fbc > 0.0f) {
-          NuMtxMul(&matrix, &joints[joint], &obj->world);
+          NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
+                   (numtx_s *)&obj->world);
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 6.0;
@@ -1081,7 +1074,8 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
         } else if (VehicleArea != 0 && (obj->cd->model_flags & 0x2000) &&
                    (obj->cd->gc->flags14c & 0x2000) &&
                    obj->b9db == g_unk00960574) {
-          NuMtxMul(&matrix, &joints[joint], &obj->world);
+          NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
+                   (numtx_s *)&obj->world);
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
@@ -1096,7 +1090,8 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           params.f18 = 0.4f;
           params.gravity = -5.0f;
         } else if (VehicleArea != 0 && (obj->cd->model_flags & 0x2000)) {
-          NuMtxMul(&matrix, &joints[joint], &obj->world);
+          NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
+                   (numtx_s *)&obj->world);
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
@@ -1127,7 +1122,8 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
             momentum.x += NuSinApprox(*angle) * amp;
             momentum.z += NuCosApprox(*angle) * amp;
           }
-          NuMtxMul(&matrix, &joints[joint], &obj->world);
+          NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
+                   (numtx_s *)&obj->world);
           params = Default_ADDPART;
           params.matrix = &matrix;
           params.velocity = &momentum;
@@ -1149,9 +1145,9 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
         params.time_step = FRAMETIME;
         params.bd4 = arg28;
         params.stop = PartStop_Flickerer;
-        params.draw = (i32 (*)(PART_s *))FUN_005f7d00;
+        params.draw = (i32(*)(PART_s *))FUN_005f7d00;
         params.impact = FUN_005f7bb0;
-        part = AddPart(&params);
+        part = AddPart((AddPartParams *)&params);
         if (part != 0) {
           part->f100 = qrand() * (1.0f / 65535.0f) * 2.0f + 7.0f;
         }
@@ -1266,8 +1262,6 @@ struct AreaGCDataView {
   char pad22c[0x240 - 0x22c];
 };
 
-extern "C" i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id,
-                           i32 *out_index);
 // GLOBAL: LEGOBATMAN 0x00aca45c
 extern APICHARACTERMODELLIST_s Area_PlayerModelList[];
 // GLOBAL: LEGOBATMAN 0x00acb82c
@@ -1420,20 +1414,11 @@ struct GIZAIMESSAGE_s {
   u16 flags; // 0x36
 };
 
-GIZAIMESSAGE_s *CheckGizAIMessage(GIZAIMESSAGESYS_s *sys, char const *name,
-                                  GIZAIMESSAGE_s *message);
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
 struct NuPadUnk006dd5b0;
-void NuFParDestroy(struct NuPadUnk006dd5b0 *p);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-LEVELDATA *Level_FindByName(char *name, i32 *idx_out);
-i32 CharIDFromName(char *name);
 void *Mission_Active(void *ms);
 
 // GLOBAL: LEGOBATMAN 0x00acd7f8
@@ -1821,27 +1806,27 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
 // FUNCTION: LEGOBATMAN 0x005fc2b0
 void DumpAreaData(i32 mode, i32) {
   if (big_icon_scene != 0) {
-    NuGScnRemove(big_icon_scene);
+    NuGScnRemove((Unk007325c0Obj *)big_icon_scene);
   }
   big_icon_scene = 0;
   if (area_scene != 0) {
-    NuGScnRemove(area_scene);
+    NuGScnRemove((Unk007325c0Obj *)area_scene);
   }
   area_scene = 0;
   if (vehicle_scene != 0) {
-    NuGScnRemove(vehicle_scene);
+    NuGScnRemove((Unk007325c0Obj *)vehicle_scene);
   }
   vehicle_scene = 0;
-  if (Unk0060fef0() & 1) {
-    Unk00611070(0);
+  if (Customiser_GetUnk00acacf4() & 1) {
+    CustomiserFlushMaterials(0);
   }
-  if (Unk0060fef0() & 2) {
-    Unk00612c20(0);
+  if (Customiser_GetUnk00acacf4() & 2) {
+    FUN_00612c20(0);
   }
-  Unk0061f890();
-  Unk0061f5e0();
-  Unk0059a080(mode);
-  Unk00642490();
+  IconScenes_Dump();
+  CharScenes_AreaDump();
+  APIDumpCharacterModels(mode);
+  Particles_DumpAreaPage();
 }
 
 // FUNCTION: LEGOBATMAN 0x005fc350
@@ -1912,7 +1897,7 @@ extern i16 *g_AreaIdList_aca5a8;
 extern i32 g_AreaIdCount_aca5ac;
 
 // FUNCTION: LEGOBATMAN 0x005fc400
-void FUN_005fc400(u32 *cursor) {
+void FUN_005fc400(u32 *cursor, variptr_u) {
   i32 i;
   *cursor = (*cursor + 3) & ~3;
   g_AreaIdList_aca5a8 = (i16 *)*cursor;
@@ -2050,7 +2035,6 @@ extern i32 ChallengeMode;
 extern void *MissionSys;
 extern LEVELDATA *LDataList;
 struct MISSIONDATA *Mission_Active(struct MISSIONSYS *ms);
-void Mission_Clear(void *ms);
 void BackupMenu(void);
 void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32 d);
 
@@ -2075,7 +2059,7 @@ static void FUN_005fc600(AreaMenuView5fc600 *v, i32 flag) {
   if (v->f64 != 0) {
     if (Mission_Active(MissionSys) != 0) {
       g_unk009629c4 = -1;
-      Mission_Clear(MissionSys);
+      Mission_Clear((MISSIONSYS_s *)MissionSys);
     }
     ChallengeMode = 0;
     FUN_0060f100(&LDataList[((AreaEntView5fc4d0 *)ADataList)[id].s60[v->f38]],

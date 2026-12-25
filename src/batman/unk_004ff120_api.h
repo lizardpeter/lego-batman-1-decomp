@@ -1,0 +1,17 @@
+#pragma once
+// What other files use of batman/unk_004ff120.cpp.
+
+#include "../nu2api/nucore/common.h"
+
+struct DrawBeamObj;
+struct FzWorld;
+struct GameObject_s;
+struct Tf590Obj;
+struct Unk4fff00Obj;
+struct nuvec_s;
+
+void Transform_DrawBeam(DrawBeamObj *obj, nuvec_s *target);
+void Unk_ResetGlowState(Unk4fff00Obj *o);
+void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b);
+GameObject_s *Transform_TargettedByObj(void *target);
+void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius);

@@ -6,6 +6,17 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "gameapi_types.h"
 
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "bolts_unk_api.h"
+#include "characters_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "utilities_unk_api.h"
+
 typedef struct HEADLIGHT_s {
   unsigned char pad0[8];
   f32 colour[3];      // 0x08
@@ -188,7 +199,6 @@ i32 NuFParGetWord(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00acb864
 extern CHARCONFIG_s charconfig;
 
-i32 NuFParGetInt(NUFPAR *parser);
 int NuAToI(const char *s);
 
 struct FlagTarget {
@@ -205,9 +215,6 @@ static void ParseFlagOnOff(FlagTarget *t, u32 mask, NUFPAR *parser) {
     }
   }
 }
-
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetLine(NUFPAR *parser);
 
 #include <stdlib.h>
 
@@ -568,7 +575,6 @@ extern i32 g_unk00963fe8;
 // calls that survive with both arguments pushed fit an empty (...) function.
 static void CharConfigLimitDiagnostic(...) {}
 static void CharConfigWordDiagnostic(...) {}
-i32 ActionFromName(char *name);
 u32 ParseAnimStance(char *name, i32 alternate);
 
 // FUNCTION: LEGOBATMAN 0x00621fd0
@@ -1070,12 +1076,8 @@ void CC_backpack_locators(NUFPAR *parser) {
 
 i16 DefinedLocators_FindIX(char *name);
 
-f32 NuFParGetFloat(NUFPAR *parser);
 f32 Unk00620800(i32 angle);
 typedef struct nufpcomjmp_s NUFPCOMJMP;
-i32 NuFParPushCom(NUFPAR *parser, NUFPCOMJMP *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963fec
@@ -1101,8 +1103,6 @@ static i32 ParseStreakCol(NUFPAR *parser) {
   return -1;
 }
 
-u8 Unk005b2b30(f32 time);
-
 // FUNCTION: LEGOBATMAN 0x00623900
 static void CC_set_streak_locators(NUFPAR *parser, i8 *joints, i8 *col,
                                    u8 *time) {
@@ -1123,7 +1123,7 @@ static void CC_set_streak_locators(NUFPAR *parser, i8 *joints, i8 *col,
     } else if (NuStrICmp(parser->word_buf, "time") == 0) {
       f32 t = NuFParGetFloat(parser);
       if (time != 0)
-        *time = Unk005b2b30(t);
+        *time = StreakTimeCharFromFloat(t);
     }
   }
 }
@@ -1447,8 +1447,6 @@ void CC_throw_kill_parts_up(NUFPAR *parser) {
       NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
-f32 NuFParGetFloat(NUFPAR *parser);
-
 // FUNCTION: LEGOBATMAN 0x00624730
 void CC_cloak_up_angle(NUFPAR *parser) {
   charconfig.runtime->cloak_up_angle =
@@ -1663,8 +1661,6 @@ void CC_tightrope_walk(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x80000); }
 
 // FUNCTION: LEGOBATMAN 0x006251e0
 void CC_car_wheels(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x100000); }
-
-i16 PlayerItemType_FindIXFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00625430
 void CC_default_item(NUFPAR *parser) {
@@ -1891,7 +1887,6 @@ void CC_can_shoot_offscreen(NUFPAR *parser) {
 void CC_can_fire(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x10000000); }
 
 struct WORLDINFO_s;
-i32 BoltType_FindIDByName(char *name, struct BTWorld_s *world);
 
 // FUNCTION: LEGOBATMAN 0x00625ca0
 void CC_bolt_type(NUFPAR *parser) {
@@ -2447,8 +2442,6 @@ void CC_set_timebaseupdate4(NUFPAR *parser) {
   CC_set_timebaseupdatei(parser, 0);
 }
 
-i32 ActionFromName(char *name);
-
 // FUNCTION: LEGOBATMAN 0x00627a60
 void CC_rider_action(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0)
@@ -2628,9 +2621,6 @@ struct AnimIncSlot {
 extern VARIPTR *g_unk00acb890;
 // GLOBAL: LEGOBATMAN 0x00aa0568
 extern char ConfigBuffer[];
-NUFPAR *NuFParCreate(char *filename);
-void NuFParDestroy(NUFPAR *parser);
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 buffer_size);
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 i32 Text_StripComments(char *text, char *dest, i32 separators);
 void FUN_00621fd0(NUFPAR *parser);
@@ -2677,7 +2667,7 @@ void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2) {
       n++;
     }
   }
-  NuFParDestroy(fp);
+  NuFParDestroy((NuPadUnk006dd5b0 *)fp);
   if (n < 1) {
     return;
   }
@@ -2710,7 +2700,7 @@ void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2) {
               FUN_00621fd0(sub);
             }
           }
-          NuFParDestroy(sub);
+          NuFParDestroy((NuPadUnk006dd5b0 *)sub);
           if (g_unk00acb888 > 0) {
             for (i32 j = 0; j < g_unk00acb888; j++) {
               NuStrCpy(mem->char_ptr, g_unk00acb894[j]);
@@ -2855,11 +2845,7 @@ extern i32 vehicle_timebase_nframes[4];
 // GLOBAL: LEGOBATMAN 0x00acd754
 extern i32 g_unk00acd754;
 
-i32 CharIDFromName(char *name);
 char *GCData_FindName(char *name);
-i32 NuFParPushCom2(NUFPAR *parser, void *commands, void *commands2);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 void Unk_00620780(void);
 
 // Stand-in for 0x00620b30 (lives in definedlocators_unk.cpp): gives its callers
@@ -2882,11 +2868,11 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
           *char_id = CharIDFromName(filename);
         }
       } else if (result != 0) {
-        NuFParDestroy(parser);
+        NuFParDestroy((NuPadUnk006dd5b0 *)parser);
         return 2;
       }
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
   return result;
 }
@@ -2990,13 +2976,13 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
   }
   parser = NuFParCreateMem("character", buffer, 0xffff);
   if (parser != NULL) {
-    NuFParPushCom2(parser, ConfigChar_Keywords, game_keywords);
+    NuFParPushCom2(parser, (nufpcomjmp_s *)ConfigChar_Keywords, game_keywords);
     while (NuFParGetLine(parser) != 0) {
       if (NuFParGetWord(parser) != 0) {
         NuFParInterpretWord(parser);
       }
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
   CCS.character->model_flags |= 1;
   if ((CCS.flags & 8) != 0 && (CCS.flags & 0x10) == 0) {
@@ -3102,8 +3088,6 @@ void CC_maxy(NUFPAR *parser) { g_unk00acb860->maxy = NuFParGetFloat(parser); }
 // FUNCTION: LEGOBATMAN 0x00620ce0
 void CC_scale(NUFPAR *parser) { g_unk00acb860->scale = NuFParGetFloat(parser); }
 
-i32 LayerFromName(CHARCONFIG_RUNTIME_s *character, char *name);
-
 void Unk0061fc90();
 
 // FUNCTION: LEGOBATMAN 0x00620d00
@@ -3179,21 +3163,21 @@ void CC_cape_layer_index(NUFPAR *parser) {
 void CC_hair_layer(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0)
     charconfig.runtime->hair_layer =
-        (i8)LayerFromName(charconfig.runtime, parser->word_buf);
+        (i8)LayerFromName((GCDATA_s *)charconfig.runtime, parser->word_buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00620fb0
 void CC_cape_layer(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0)
     charconfig.runtime->cape_layer =
-        (i8)LayerFromName(charconfig.runtime, parser->word_buf);
+        (i8)LayerFromName((GCDATA_s *)charconfig.runtime, parser->word_buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00620ff0
 void CC_hat_layer(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0)
     charconfig.runtime->hat_layer =
-        (i8)LayerFromName(charconfig.runtime, parser->word_buf);
+        (i8)LayerFromName((GCDATA_s *)charconfig.runtime, parser->word_buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00621030
@@ -3215,7 +3199,7 @@ static i32 CC_ParseLayerNames(u32 *mask, NUFPAR *parser) {
   i32 count = 0;
   *mask = 0;
   while (NuFParGetWord(parser) != 0) {
-    i32 layer = LayerFromName(charconfig.runtime, parser->word_buf);
+    i32 layer = LayerFromName((GCDATA_s *)charconfig.runtime, parser->word_buf);
     if (layer != -1) {
       *mask |= 1u << layer;
       count++;

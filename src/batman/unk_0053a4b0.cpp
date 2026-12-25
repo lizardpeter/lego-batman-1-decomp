@@ -11,6 +11,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include <windows.h>
 
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00539220
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -55,7 +57,6 @@ struct nudathdr_s {
 };
 
 // Looks a file up in the dat; returns its offset and size.
-i32 Unk006ddac0(nudathdr_s *hdr, char *name, LARGE_INTEGER *offset, u32 *size);
 
 // Raw view of the WAVEFORMATEX at 0x18.
 struct WRFORMAT_s {
@@ -1209,7 +1210,7 @@ HRESULT WavReader::Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx) {
   base.QuadPart = 0;
   if (hdr != NULL) {
     u32 size;
-    if (Unk006ddac0(hdr, name, &base, &size)) {
+    if (NuDatGetFileInfo(hdr, name, (i64 *)&base, (i32 *)&size)) {
       WavDebugUnk0053a480(name);
       file = CreateFileA(hdr->file_name, GENERIC_READ, FILE_SHARE_READ, NULL,
                          OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);

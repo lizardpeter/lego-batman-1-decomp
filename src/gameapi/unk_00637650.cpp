@@ -1,6 +1,8 @@
 // gameapi/unk_00637650.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00637650_api.h"
+
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -10,6 +12,18 @@
 #include "anim_unk.h"
 #include "gameapi_types.h"
 #include <stddef.h>
+
+#include "../batman/aiconditions_unk_api.h"
+#include "../batman/creaturecrate_unk_api.h"
+#include "../batman/gameobjects_unk_api.h"
+#include "../batman/unk_005be5b0_api.h"
+#include "apiobject_unk_api.h"
+#include "gamemessages_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "sfx_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_0063feb0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006375b0
@@ -106,7 +120,6 @@ extern TagEntry00637c00 g_unk00acde98[8];
 extern i32 g_unk00ace068;
 extern TagWorld00637c00 *WORLD;
 
-i32 Collection_Got(i32 id);
 struct Unk637a70Info {
   i32 pad0[2];
   u64 f8;
@@ -355,15 +368,6 @@ struct DynPathInfo;
 struct DynGroup;
 struct PLAYERITEMTYPE_s;
 struct AIPATHINFO;
-GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           nugspline_s *spline, NUVEC *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           PLAYERITEMTYPE_s *item);
-void KillGameObject(GameObject_s *object, i32 reason, i32 a);
-void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
-                     AIPATHINFO *path_info, i32 set_on_surface);
 void InitPlayerAI(char *object);
 void TakeOverGameObject(GameObject_s *rider, GameObject_s *vehicle,
                         i32 blend_camera, i32 immediate);
@@ -383,10 +387,10 @@ void FUN_00637e50(i32 restore_progress) {
       if (takeover[i].object == 0) {
         if (takeover[i].source_creature == 0xff) {
           if (takeover[i].current_level == level) {
-            takeover[i].object =
-                FUN_00448f80(takeover[i].character_id, &takeover[i].position,
-                             takeover[i].heading, takeover[i].script_name, 0, 0,
-                             1, 0, 0, 0, 0, 0);
+            takeover[i].object = AddDynamicCreature(
+                takeover[i].character_id, &takeover[i].position,
+                takeover[i].heading, takeover[i].script_name, 0, 0, 1, 0, 0, 0,
+                0, 0);
           }
         } else {
           GameObject_s *candidate = (GameObject_s *)g_unk00ab364c;
@@ -403,7 +407,7 @@ void FUN_00637e50(i32 restore_progress) {
         takeover[i].object = 0;
       }
     } else if (takeover[i].current_level == level && takeover[i].object == 0) {
-      takeover[i].object = FUN_00448f80(
+      takeover[i].object = AddDynamicCreature(
           takeover[i].character_id, &takeover[i].position, takeover[i].heading,
           takeover[i].script_name, 0, 0, 1, 0, 0, 0, 0, 0);
     }
@@ -422,7 +426,7 @@ void FUN_00637e50(i32 restore_progress) {
         takeover[i].object->b3ce = 2;
         SnapCreaturePos(takeover[i].object, &controller->position,
                         controller->u246,
-                        (AIPATHINFO *)((char *)controller + 0x3e8), 1);
+                        (AIPATHINFO_s *)((char *)controller + 0x3e8), 1);
         InitPlayerAI((char *)controller);
         TakeOverGameObject(controller, takeover[i].object, 0, 1);
       }
@@ -518,9 +522,6 @@ void FUN_006380a0(Unk006380a0Src *s, Unk006380a0Player *p) {
   }
 }
 
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
-                                       f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
 extern f32 FRAMETIME;
 
 static inline void TagGetPoint(char *obj, NUVEC *out, f32 fraction) {
@@ -584,8 +585,6 @@ struct Unk00638420Inner {
   char padbc[0xc8 - 0xbc];
   f32 fc8;
 };
-void FUN_005cf760(char *obj, i32 type, i32 sfx);
-void PlayGruntSfx(void *object);
 
 // FUNCTION: LEGOBATMAN 0x00638420
 void FUN_00638420(char *obj, char *target) {
@@ -605,7 +604,7 @@ void FUN_00638420(char *obj, char *target) {
        0x20000000) &&
       g_unk00960530 != -1 && *(i8 *)(target + 0x9db) == g_unk00960530) {
     h += g_unk0096549c;
-    PlayGruntSfx(target);
+    PlayGruntSfx((GameObject_s *)target);
   }
   h -= *(f32 *)(obj + 0x1a0);
   h += 0.1f;
@@ -641,8 +640,6 @@ i32 TagHasEntry(TagObj *obj) {
 }
 
 struct nupad_s;
-void NewRumble(nupad_s *pad, f32 strength, i32 frames);
-f32 AnimDuration(i32 a, i32 b, f32 c, f32 d, i32 e);
 extern void (*g_unk00ace080)(char *);
 // FUNCTION: LEGOBATMAN 0x00638620
 i32 FUN_00638620(char *obj, char *player) {
@@ -667,7 +664,6 @@ i32 FUN_00638620(char *obj, char *player) {
 extern f32 FRAMETIME;
 extern i32 g_unk00960e4c;
 extern char *Player[];
-void FUN_0040215d(char *obj, i32 a);
 void Hint_SetComplete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x006386f0
@@ -690,7 +686,7 @@ void FUN_006386f0(char *obj, i32 flag) {
         playing) {
       i32 idx = *(i8 *)(obj + 0x24c);
       *(u32 *)(obj + 0x9e4) |= 0x40;
-      FUN_0040215d(obj, 1);
+      ReleaseTakeOver((GameObject_s *)obj, 1);
       if (idx != -1) {
         char *pl = Player[idx];
         if (pl != 0 && g_unk0096049c != -1 &&
@@ -796,13 +792,11 @@ extern f32 g_unk00943810;
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x00acb81c
 extern char *CDataList;
-Unk638900World *WorldInfo_CurrentlyActive(void);
-void *AddGameMsg(Unk638900Msg *message);
 
 // FUNCTION: LEGOBATMAN 0x00638900
 void FUN_00638900(char *o, u8 alpha) {
   Unk638900Msg msg;
-  Unk638900World *world = WorldInfo_CurrentlyActive();
+  Unk638900World *world = (Unk638900World *)WorldInfo_CurrentlyActive();
   nuvec_s pos;
   f32 half;
   nuvec_s hi, lo;
@@ -885,7 +879,7 @@ void FUN_00638900(char *o, u8 alpha) {
   msg.alpha = alpha;
   msg.text = g_unk00a95800;
   msg.flags = 0x1087;
-  AddGameMsg(&msg);
+  AddGameMsg((ADDGAMEMSG_s *)&msg);
   msg.text = 0;
   msg.flags = 0x11087;
   pos.y = g_unk009654a0 * factor * 0.5 + pos.y;
@@ -894,14 +888,14 @@ void FUN_00638900(char *o, u8 alpha) {
     msg.id26 = *(u16 *)(CDataList + *(i16 *)(o + 0x15b0) * 0x48 + 0x16);
     if (msg.id26 != 0xffff) {
       msg.p28 = *(char **)((char *)world + 0x2b04) + (i16)msg.id26 * 16;
-      AddGameMsg(&msg);
+      AddGameMsg((ADDGAMEMSG_s *)&msg);
     }
   }
   {
     msg.id26 = (u16)id;
     if (msg.id26 != 0xffff) {
       msg.p28 = *(char **)((char *)world + 0x2b04) + (i16)msg.id26 * 16;
-      AddGameMsg(&msg);
+      AddGameMsg((ADDGAMEMSG_s *)&msg);
     }
   }
 }

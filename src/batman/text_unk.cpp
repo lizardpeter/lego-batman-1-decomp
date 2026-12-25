@@ -1,5 +1,7 @@
 // batman/, file unknown (between LoadPerm2 and Text_LoadStrings).
 
+#include "text_unk_api.h"
+
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -9,8 +11,18 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/saveload_unk_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "levels_unk_api.h"
+#include "unk_004dbbc0_api.h"
+
 extern char **TTab;
-char *getbutton(i32 button, char *a, char *b);
 
 struct Unk_00408730_s {
   u8 unk_00[0x430];
@@ -89,8 +101,6 @@ void FUN_004087e0(void) {
 // FUNCTION: LEGOBATMAN 0x00408820
 void Unk_00408820(void) {}
 
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-
 // from saga-pc legogame/pcbatman.cpp
 // FUNCTION: LEGOBATMAN 0x00408830
 void FUN_00408830(i32 sound) {
@@ -127,16 +137,13 @@ extern "C" char __ImageBase;
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 extern "C" void NuFileSetAppDirectory(char *path);
 extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...);
-extern "C" i32 NuRegionGet(void);
 extern "C" void InitPadDescriptors(const u16 *first, const u16 *second,
                                    const u16 *third, const u16 *fourth,
                                    const i8 *order);
 void InitGameBeforeConfig(void);
-void InitPanel(i32 widescreen);
 void Unk_006f11e0(f32 a, f32 b, i32 c);
 void NuTimeBarInit(void);
 struct NUCAMERA;
-extern "C" NUCAMERA *NuCameraCreate();
 i32 NuTimeBarCreateSet(i32 *colours);
 struct OPTIONSSAVE_s {
   u8 pad0[4];
@@ -235,7 +242,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   g_unk009c59cc->options_save.widescreen = (m != 0);
   NuTimeBarInit();
-  g_unk00a96128 = NuCameraCreate();
+  g_unk00a96128 = (NUCAMERA *)NuCameraCreate();
   InitPanel(g_unk009c59cc->options_save.widescreen);
   g_unk00a95fe8 = NuTimeBarCreateSet(NULL);
   g_unk00a95fb4 = NuTimeBarCreateSet(NULL);
@@ -256,30 +263,30 @@ extern "C" void InitOnce(i32 argc, char **argv) {
 i32 Text_ExpandButtonString(char *input, char *output) {
   if (NuStrICmp(input, "[TAG]") == 0 || NuStrICmp(input, "[TRIANGLE]") == 0 ||
       NuStrICmp(input, "[T]") == 0) {
-    NuStrCpy(output, getbutton(0xc, TTab[0x330], TTab[0x331]));
+    NuStrCpy(output, _getbutton(0xc, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[ACTION]") == 0 || NuStrICmp(input, "[SQUARE]") == 0 ||
       NuStrICmp(input, "[S]") == 0) {
-    NuStrCpy(output, getbutton(0xf, TTab[0x330], TTab[0x331]));
+    NuStrCpy(output, _getbutton(0xf, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[SPECIAL]") == 0 || NuStrICmp(input, "[CIRCLE]") == 0 ||
       NuStrICmp(input, "[O]") == 0) {
-    NuStrCpy(output, getbutton(0xd, TTab[0x330], TTab[0x331]));
+    NuStrCpy(output, _getbutton(0xd, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[JUMP]") == 0 || NuStrICmp(input, "[CROSS]") == 0 ||
       NuStrICmp(input, "[X]") == 0) {
-    NuStrCpy(output, getbutton(0xe, TTab[0x330], TTab[0x331]));
+    NuStrCpy(output, _getbutton(0xe, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLELEFT]") == 0) {
-    NuStrCpy(output, getbutton(0x10, TTab[0x330], TTab[0x331]));
+    NuStrCpy(output, _getbutton(0x10, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLERIGHT]") == 0) {
-    NuStrCpy(output, getbutton(0x12, TTab[0x330], TTab[0x331]));
+    NuStrCpy(output, _getbutton(0x12, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   return 0;
@@ -352,11 +359,9 @@ VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
 VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
                       variptr_u *buf_end, i32 render_plane);
 
-void TextRegisterButtonMapFn(void (*fn)(char *, char *));
 char *Text_GetLanguagePath(i32 language);
 void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer,
                               char **table, i32 count);
-int NuRegionGet(void);
 void MenuLoadTechnicalStrings(char *filepath, char *language, variptr_u *buf,
                               variptr_u buf_end);
 
@@ -370,7 +375,7 @@ void Text_LoadStrings(variptr_u *buf, variptr_u *buf_end) {
   char language[32];
   char path[256];
 
-  TextRegisterButtonMapFn(Text_DecodeButtons);
+  TextRegisterButtonMapFn((i32)Text_DecodeButtons);
   NuStrCpy(language, Text_GetLanguagePath(Text_Language));
   NuStrCpy(path, "stuff\\text\\");
   NuStrCat(path, language);
@@ -498,16 +503,11 @@ i32 Text_StripComments(char *text, char *dest, i32 separators) {
   return count;
 }
 
-f32 NuQFntPrintJustifiedW(VUFNT *, u16 *, f32, f32, f32, f32, f32, f32, f32,
-                          u32, struct numtx_s *);
-
 extern f32 INTROTEXT_SCALE;
 
 extern f32 INTROTEXT_Y;
 
 void NuQFntSetJustifiedTolerances(f32 squash, f32 stretch);
-
-void Text3DStringEncode(char *source, u16 *destination);
 
 void NuQFntSetSpaceWidth(VUFNT *, f32);
 
@@ -536,9 +536,9 @@ void IntroText_Draw(f32 alpha) {
   Text3DStringEncode(TTab[INTROTEXT_ID], encoded);
   NuQFntSetJustifiedTolerances(1.0f, 1.0f);
   colour = ((u32)((f64)alpha * 128.0) << 24) | 0x7f5f00;
-  NuQFntPrintJustifiedW(QFont2D, encoded, -0.85f, INTROTEXT_Y, 1.0f,
-                        INTROTEXT_SCALE, INTROTEXT_SCALE, 1.7f, 1.0f, colour,
-                        NULL);
+  NuQFntPrintJustifiedW((vufntrndr_s *)QFont2D, encoded, -0.85f, INTROTEXT_Y,
+                        1.0f, INTROTEXT_SCALE, INTROTEXT_SCALE, 1.7f, 1.0f,
+                        colour, NULL);
 }
 
 #include "../nu2api/numath/numtx.h"
@@ -612,18 +612,10 @@ struct TextCrawlMission {
 struct MISSIONSYS_s;
 
 TextCrawlMission *Mission_Active(MISSIONSYS_s *ms);
-NUMTX *NuCameraGetAxes2(void);
-void NuQFntSet(VUFNT *font);
 void NuQFntSetMtx(VUFNT *font, NUMTX *mtx);
-void NuQFntPushPrintMode(u32 mode);
-void NuQFntPopPrintMode(void);
 i32 NuQFntSetCoordinateSystem(i32 mode);
-void NuQFntSetColour(VUFNT *font, u32 colour);
-void NuQFntSetScale(VUFNT *font, f32 x_scale, f32 y_scale);
-f32 NuQFntPrintLenW(VUFNT *font, u16 *str);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 void NuQFntPrintW(VUFNT *font, u16 *text);
-f32 NuQFntHeight(VUFNT *font);
 
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern TextCrawlArea *ADataList;
@@ -756,7 +748,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     }
     TextCrawlTime = 0.0f;
   }
-  NuMtxMul(&matrix, &TextCrawlMatrix, NuCameraGetAxes2());
+  NuMtxMul(&matrix, &TextCrawlMatrix, (numtx_s *)NuCameraGetAxes2());
   NuQFntSet(QFont3DZ);
   NuQFntSetMtx(QFont3DZ, &matrix);
   NuQFntPushPrintMode(4);
@@ -783,32 +775,36 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
       NuQFntSetScale(QFont3DZ, TextCrawlScaleX, TextCrawlScaleY);
     }
     Text3DStringEncode(lines[0], encoded);
-    NuQFntMove(QFont3DZ, (f32)(-NuQFntPrintLenW(QFont3DZ, encoded) * 0.5), y,
-               0.0f);
+    NuQFntMove(QFont3DZ,
+               (f32)(-NuQFntPrintLenW((QFntViewUnk *)QFont3DZ, encoded) * 0.5),
+               y, 0.0f);
     NuQFntPrintW(QFont3DZ, encoded);
     y = (f32)(y + NuQFntHeight(QFont3DZ) * 1.5);
   }
   if (lines[1] != NULL) {
     NuQFntSetScale(QFont3DZ, TextCrawlScaleX, (f32)(TextCrawlScaleY * 2.0));
     Text3DStringEncode(lines[1], encoded);
-    NuQFntMove(QFont3DZ, (f32)(-NuQFntPrintLenW(QFont3DZ, encoded) * 0.5), y,
-               0.0f);
+    NuQFntMove(QFont3DZ,
+               (f32)(-NuQFntPrintLenW((QFntViewUnk *)QFont3DZ, encoded) * 0.5),
+               y, 0.0f);
     NuQFntPrintW(QFont3DZ, encoded);
     y = (f32)(y + NuQFntHeight(QFont3DZ) * 1.5);
   }
   if (lines[2] != NULL) {
     NuQFntSetScale(QFont3DZ, TextCrawlScaleX, TextCrawlScaleY);
     Text3DStringEncode(lines[2], encoded);
-    NuQFntMove(QFont3DZ, (f32)(-NuQFntPrintLenW(QFont3DZ, encoded) * 0.5), y,
-               0.0f);
+    NuQFntMove(QFont3DZ,
+               (f32)(-NuQFntPrintLenW((QFntViewUnk *)QFont3DZ, encoded) * 0.5),
+               y, 0.0f);
     NuQFntPrintW(QFont3DZ, encoded);
     y = (f32)(y + NuQFntHeight(QFont3DZ) * 1.5);
   }
   if (lines[3] != NULL) {
     NuQFntSetScale(QFont3DZ, TextCrawlScaleX, (f32)(TextCrawlScaleY * 2.0));
     Text3DStringEncode(lines[3], encoded);
-    NuQFntMove(QFont3DZ, (f32)(-NuQFntPrintLenW(QFont3DZ, encoded) * 0.5), y,
-               0.0f);
+    NuQFntMove(QFont3DZ,
+               (f32)(-NuQFntPrintLenW((QFntViewUnk *)QFont3DZ, encoded) * 0.5),
+               y, 0.0f);
     NuQFntPrintW(QFont3DZ, encoded);
     y = (f32)(y + NuQFntHeight(QFont3DZ) * 1.5);
   }
@@ -827,8 +823,8 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
       }
       Text3DStringEncode(TTab[body_text_id + i], encoded);
       y += NuQFntPrintJustifiedW(
-          QFont3DZ, encoded, (f32)(-TextCrawlLineWidth * 0.5), y, 0.0f,
-          TextCrawlScaleX, TextCrawlScaleY, TextCrawlLineWidth,
+          (vufntrndr_s *)QFont3DZ, encoded, (f32)(-TextCrawlLineWidth * 0.5), y,
+          0.0f, TextCrawlScaleX, TextCrawlScaleY, TextCrawlLineWidth,
           TextCrawlLineSpacing, colour, &matrix);
       y += NuQFntHeight(QFont3DZ);
     }
@@ -944,7 +940,6 @@ extern f32 MenuTextScale;
 // GLOBAL: LEGOBATMAN 0x00ad7304
 extern i32 MenuA;
 
-void GameDrawMenuEntry(MENU_s *menu, char *text);
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                             u8 green, u8 blue, f32 max_width, i32 max_lines,
@@ -1044,7 +1039,6 @@ struct TextFontView {
   VUFNT *font;
 };
 extern f32 g_unk0095ebd4, g_unk0095ebd8;
-void NuQFntSet(VUFNT *font);
 
 // FUNCTION: LEGOBATMAN 0x0059ee70
 i32 Text_SelectFont(TextFontView *t) {
@@ -1283,7 +1277,6 @@ i32 GetMenuID();
 i32 MenuAutosaveBusyCheck(void);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void EndChallenge(i32 mode, i32 b);
-i32 Mission_CurrentState(MISSIONSYS *ms);
 void FUN_004b7890(Unk4b7890Obj *obj, i32 mode, i32 b);
 void UpdateGameMessages(void);
 i32 qrand(void);

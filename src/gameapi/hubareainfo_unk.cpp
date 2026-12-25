@@ -2,6 +2,8 @@
 // HubAreaInfo_Set, _Get, _Init, _FindFromAreaIndex, _IsAreaOpen,
 // HubEpisodeInfo_Set, _Get, _Init, _FindFromEpisodeIndex).
 
+#include "hubareainfo_unk_api.h"
+
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -9,6 +11,14 @@
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <string.h>
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "area_unk_api.h"
+#include "menu_unk_api.h"
+#include "screen_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_005d4570_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00618070
@@ -67,9 +77,6 @@ typedef struct HUBEPISODEINFO_s {
 } HUBEPISODEINFO;
 
 GIZMO_s *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
-nugspline_s *NuSplineFind(nugscn_s *scene, char *name);
-HIAREADATA_s *Area_FindByName(char *name, i32 *index);
-i32 Unk005bc700(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 a, i32 b);
 
 // GLOBAL: LEGOBATMAN 0x00acb6e4
 HUBAREAINFO *g_unk00acb6e4;
@@ -115,7 +122,7 @@ void HubAreaInfo_Init(WORLDINFO_s *world) {
         if (e->camera_spline != NULL && e->camera_spline->len < 2)
           e->camera_spline = NULL;
       }
-      e->areadata = Area_FindByName(e->area, NULL);
+      e->areadata = (HIAREADATA_s *)Area_FindByName(e->area, NULL);
       if (e->special != NULL)
         NuSpecialFind(world->scn140, (nuhspecial_s *)e->sp_dummy, e->special,
                       1);
@@ -144,7 +151,7 @@ i32 HubAreaInfo_IsAreaOpen(WORLDINFO_s *world, HUBAREAINFO *info) {
   if (g_unk00aca594[info->areadata->index * 12 + 2])
     return 1;
   if (info->gizmo2_ptr != NULL &&
-      Unk005bc700(world->gizmoSys2b0c, info->gizmo2_ptr, 0, 0))
+      GizmoGetOutput(world->gizmoSys2b0c, info->gizmo2_ptr, 0, 0))
     return 1;
   return info->b1d == 1;
 }
@@ -273,9 +280,6 @@ extern f32 hub_area_time;
 extern f32 MainRenderTargetTime;
 void MakeMenuPacket();
 void NeedScreenGrab(i32 needed);
-void Unk005a4170();
-void Unk005d4de0();
-extern "C" void NewMenuBatte(i32 a, i32 b, i32 c);
 
 // FUNCTION: LEGOBATMAN 0x006184a0
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
@@ -305,13 +309,12 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
   hub_area_time = 0.0f;
   MainRenderTargetTime = 0.0f;
   NeedScreenGrab(1);
-  Unk005a4170();
-  Unk005d4de0();
+  BackDrop_ResetColours();
+  Hint_CancelCurrent();
   NewMenuBatte(menu, -1, -1);
 }
 
 extern TERRSURFACE_s TerSurface[32];
-i32 ObjLandReady(GameObject_s *obj);
 // GLOBAL: LEGOBATMAN 0x0096057c
 extern i32 g_unk0096057c;
 // GLOBAL: LEGOBATMAN 0x00960580
@@ -330,7 +333,7 @@ u32 Hub_CanStartMenu(u32 mask, u32 *out) {
       continue;
     if (obj->b24d == 0 && !(obj->f11c0 > 0.0f))
       continue;
-    if (!ObjLandReady(obj) &&
+    if (!ObjLandReady((char *)obj) &&
         (g_unk0096057c == -1 || obj->b9db != g_unk0096057c) &&
         (g_unk00960580 == -1 || obj->b9db != g_unk00960580))
       continue;

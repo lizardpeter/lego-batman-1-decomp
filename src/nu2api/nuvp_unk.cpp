@@ -1,5 +1,7 @@
 // nu2api/nuvp_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "nuvp_unk_api.h"
+
 #include "nu2api_types.h"
 #include "nu3d/nurndr_dbg.h"
 #include "nucore/common.h"
@@ -7,6 +9,12 @@
 #include "numath/nutrig_unk.h"
 #include "numath/nuvec.h"
 #include <stddef.h>
+
+#include "nu3d/nucamera_gen_api.h"
+#include "nu3d/nurndrstat_android_unk_api.h"
+#include "nu3d/unk_006f3b70_api.h"
+#include "nucore/nupad_gen_api.h"
+#include "numath/nuvec_unk_api.h"
 
 typedef struct PC_SPECIAL_PROJECTION_ADJUST { // size 0x10
   f32 x_scale;                                // 0x0
@@ -157,8 +165,6 @@ void NuVpGetCurrent2(NUVIEWPORT2 *viewport) {
   viewport->scissor_scale_y = vpCurrent.scissor_scale_y;
 }
 
-void NuVpUpdate(void);
-
 struct VpUnk029e3ae0 {
   i32 x, y, width, height;
 };
@@ -207,7 +213,9 @@ void FUN_0071a730(NUMTX *out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0071a750
-char *NuVp_GetUnk029e3ae0(void) { return (char *)&vpCurrent_29e3ae0; }
+extern "C" char *NuVpGetCurrentViewport(void) {
+  return (char *)&vpCurrent_29e3ae0;
+}
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0071a760
@@ -275,20 +283,16 @@ void RenderPostViewportReset(void) {
 extern i32 g_unk029dcd40;
 extern i32 g_unk029f19d4;
 extern u32 g_unk029f1880;
-void FUN_006ef3a0(u32 *a, i32 b);
-void FUN_006ef3d0(i32 mode);
 
 // FUNCTION: LEGOBATMAN 0x0071a970
 void FUN_0071a970(u32 *p, i32 b) {
-  FUN_006ef3a0(p, b);
+  NuRndrRoundDownTo24(p, b);
   g_unk029dcd40++;
   FUN_006ef3d0(0);
   g_unk029f19d4 = 0;
   g_unk029f1880 = (*p + 15) & ~15;
   *p = ((*p + 15) & ~15) + 0xc00;
 }
-
-int FUN_00716930(void *pts, int count, int m);
 
 struct RndrStripVtx_s;
 i32 FUN_0071d6a0(RndrStripVtx_s *, void *, void *, i32);
@@ -304,7 +308,6 @@ struct PrimStream_s {
 };
 extern PrimStream_s *g_unk029dcd34;
 extern i32 g_unk029dcd38;
-void FUN_006f5cc0(i32 a, i32 b, void *c, void *d);
 extern u8 g_unk029dcc13;
 // Stand-in for 0x006fda90 (lives in numainfilter_gen_unk.cpp): gives the
 // occluder draw functions its register convention.
@@ -318,7 +321,6 @@ __declspec(noinline) static void FUN_006fda90(u32 c) {
         ((c >> 1) & 0x7f00) + ((c & 0xfe) << 15) + ((c >> 17) & 0x7f) +
         (c & 0xff000000);
 }
-void FUN_006ef240(void);
 
 #define OCC_POS(p)                                                             \
   {                                                                            \
@@ -341,7 +343,7 @@ void OccluderDrawTriangle(NUVEC *a, NUVEC *b, NUVEC *c, i32 colour) {
   OCC_POS(b);
   FUN_006fda90(packed);
   OCC_POS(c);
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071aac0
@@ -356,7 +358,7 @@ void OccluderDrawTriangleOutline(f32 *a, f32 *b, f32 *c, i32 colour) {
   OCC_POS((PrimVtx_s *)c);
   FUN_006fda90(packed);
   OCC_POS((PrimVtx_s *)a);
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 // FUNCTION: LEGOBATMAN 0x0071ac10
 void FUN_0071ac10(NUVEC *points, u32 count, i32 colour, i32 closed) {
@@ -370,12 +372,10 @@ void FUN_0071ac10(NUVEC *points, u32 count, i32 colour, i32 closed) {
     FUN_006fda90(packed);
     OCC_POS(&points[0]);
   }
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void FUN_006ef210(void);
 
 struct RndrLineVtx2d_s {
   f32 x, y;
@@ -388,7 +388,7 @@ struct RndrLineVtx2d_s {
 void FUN_0071ace0(i32 x0, i32 y0, i32 x1, i32 y1, u32 colour, void *material) {
   u32 packed = colour;
   PrimVtx_s *o;
-  FUN_006f5b20(14, 7, material);
+  FUN_006f5b20(14, 7, (PrimMtl *)material);
   FUN_006fda90(packed);
   o = g_unk029dcd34->vertex_ptr;
   o->u = 0.0f;
@@ -399,7 +399,7 @@ void FUN_0071ace0(i32 x0, i32 y0, i32 x1, i32 y1, u32 colour, void *material) {
   o->u = 1.0f;
   o->v = 1.0f;
   NuPrim2DAddXYZ((f32)(x1 * 0.0625), (f32)(y1 * 0.0625), 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071ad90
@@ -407,7 +407,7 @@ extern "C" i32 NuRndrLine2d(RndrLineVtx2d_s *vertices, void *material) {
   f32 u;
   f32 v;
   PrimVtx_s *o;
-  FUN_006f5b20(14, 7, material);
+  FUN_006f5b20(14, 7, (PrimMtl *)material);
   FUN_006fda90(vertices[0].colour);
   v = vertices[0].v;
   u = vertices[0].u;
@@ -422,14 +422,15 @@ extern "C" i32 NuRndrLine2d(RndrLineVtx2d_s *vertices, void *material) {
   o->u = u;
   o->v = v;
   NuPrim2DAddXYZ(vertices[1].x, vertices[1].y, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x0071ae30
 extern "C" void NuRndrRect(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
-                           f32 v0, f32 u1, f32 v1, u32 colour, void *material) {
-  FUN_006f5b20(16, 7, material);
+                           f32 v0, f32 u1, f32 v1, u32 colour,
+                           numtl_s *material) {
+  FUN_006f5b20(16, 7, (PrimMtl *)material);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = u0;
   o->v = v0;
@@ -442,18 +443,16 @@ extern "C" void NuRndrRect(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
   y += height;
   x += width;
   NuPrim2DAddXYZ(x, y, z);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void FUN_006ef210(void);
 
 // FUNCTION: LEGOBATMAN 0x0071aee0
 extern "C" void NuRndrRect2d(f32 x, f32 y, f32 z, f32 width, f32 height,
                              u32 colour, void *material) {
   PrimVtx_s *o;
-  FUN_006f5b20(16, 7, material);
+  FUN_006f5b20(16, 7, (PrimMtl *)material);
   FUN_006fda90(colour);
   o = g_unk029dcd34->vertex_ptr;
   o->u = 0.0f;
@@ -464,14 +463,15 @@ extern "C" void NuRndrRect2d(f32 x, f32 y, f32 z, f32 width, f32 height,
   o->u = 1.0f;
   o->v = 1.0f;
   NuPrim2DAddXYZ(x + width, y + height, z);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071af80
-void FUN_0071af80(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material) {
+extern "C" void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour,
+                              numtl_s *material) {
   f32 fx = (f32)(x * 0.0625);
   f32 fy = (f32)(y * 0.0625);
-  FUN_006f5b20(16, 7, material);
+  FUN_006f5b20(16, 7, (PrimMtl *)material);
   FUN_006fda90(colour);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = 0.0f;
@@ -484,13 +484,15 @@ void FUN_0071af80(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material) {
   fy = (f32)(h * 0.0625) + fy;
   fx = (f32)(w * 0.0625) + fx;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b050
-void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
-                           f32 v0, f32 u1, f32 v1, u32 colour, void *material) {
-  FUN_006f5b20(16, 7, material);
+extern "C" void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width,
+                                      f32 height, f32 u0, f32 v0, f32 u1,
+                                      f32 v1, u32 colour,
+                                      CURSORMTL_s *material) {
+  FUN_006f5b20(16, 7, (PrimMtl *)material);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = u0;
   o->v = v0;
@@ -503,7 +505,7 @@ void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
   y += height;
   x += width;
   NuPrim2DAddXYZ(x, y, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 struct RndrVtx3d_s {
@@ -513,16 +515,14 @@ struct RndrVtx3d_s {
   f32 u, v;
 };
 
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
 
 // FUNCTION: LEGOBATMAN 0x0071b100
-void FUN_0071b100(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
-                  u32 colour, void *material) {
+extern "C" void NuRndrRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
+                                f32 u1, f32 v1, u32 colour, numtl_s *material) {
   f32 fx = (f32)(x * 0.0625);
   f32 fy = (f32)(y * 0.0625);
-  FUN_006f5b20(16, 7, material);
+  FUN_006f5b20(16, 7, (PrimMtl *)material);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = u0;
   o->v = v0;
@@ -535,12 +535,12 @@ void FUN_0071b100(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
   fy = (f32)(h * 0.0625) + fy;
   fx = (f32)(w * 0.0625) + fx;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b1e0
 i32 FUN_0071b1e0(f32 *p, void *material, i32 count) {
-  FUN_006f5b20(14, 7, material);
+  FUN_006f5b20(14, 7, (PrimMtl *)material);
   for (i32 i = 0; i < count; i++) {
     FUN_006fda90(0xffffffff);
     PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
@@ -561,7 +561,7 @@ void FUN_0071b270(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material) {
   f32 fw = (f32)(w * k);
   f32 fh = (f32)(h * k);
   PrimVtx_s *o;
-  FUN_006f5b20(15, 7, material);
+  FUN_006f5b20(15, 7, (PrimMtl *)material);
   FUN_006fda90(colour);
   o = g_unk029dcd34->vertex_ptr;
   o->u = 0.0f;
@@ -587,17 +587,18 @@ void FUN_0071b270(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material) {
   o->u = 0.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b3d0
-void FUN_0071b3d0(i32 x, i32 y, i32 w, i32 h, u32 *colours, void *material) {
+extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
+                                  FADEMTL_s *material) {
   f32 sx = (f32)((f64)x * 0.0625);
   f32 sy = (f64)y * 0.0625;
   f32 sw = (f64)w * 0.0625;
   f32 sh = (f64)h * 0.0625;
   PrimVtx_s *vertex;
-  FUN_006f5b20(13, 7, material);
+  FUN_006f5b20(13, 7, (PrimMtl *)material);
   FUN_006fda90(colours[0]);
   vertex = g_unk029dcd34->vertex_ptr;
   vertex->u = 0.0f;
@@ -618,12 +619,13 @@ void FUN_0071b3d0(i32 x, i32 y, i32 w, i32 h, u32 *colours, void *material) {
   vertex->u = 1.0f;
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(sx + sw, sy + sh, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b500
-i32 NuRndrLine3d(RndrVtx3d_s *vertices, void *material, void *matrix) {
-  FUN_006f5cc0(14, 7, material, matrix);
+extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
+                            void *matrix) {
+  FUN_006f5cc0(14, 7, (PrimMtl *)material, (DLMtx *)matrix);
   FUN_006fda90(vertices[0].colour);
   {
     f32 u = vertices[0].u;
@@ -656,7 +658,7 @@ i32 NuRndrLine3d(RndrVtx3d_s *vertices, void *material, void *matrix) {
     g_unk029dcd34->vertex_ptr++;
     ++g_unk029dcd38;
   }
-  FUN_006ef240();
+  NuPrimFlushCount2();
   return 1;
 }
 
@@ -671,7 +673,7 @@ i32 NuRndrLine3d(RndrVtx3d_s *vertices, void *material, void *matrix) {
 
 // FUNCTION: LEGOBATMAN 0x0071b5e0
 void FUN_0071b5e0(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, u32 colour) {
-  FUN_006f5cc0(14, 5, NULL, &numtx_identity.m00);
+  FUN_006f5cc0(14, 5, NULL, (DLMtx *)&numtx_identity.m00);
   FUN_006fda90(colour);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = 0.0f;
@@ -682,13 +684,13 @@ void FUN_0071b5e0(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, u32 colour) {
   o->u = 1.0f;
   o->v = 1.0f;
   GRID_VTX(x1, y1, z1);
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b680
 void NuRndrLine3dDbg(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1,
                      i32 colour) {
-  FUN_006f5cc0(14, 5, NULL, &numtx_identity.m00);
+  FUN_006f5cc0(14, 5, NULL, (DLMtx *)&numtx_identity.m00);
   FUN_006fda90(colour);
   g_unk029dcd34->vertex_ptr->x = x0;
   g_unk029dcd34->vertex_ptr->y = y0;
@@ -701,10 +703,8 @@ void NuRndrLine3dDbg(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1,
   g_unk029dcd34->vertex_ptr->z = z1;
   *(u32 *)g_unk029dcd34 += 0x18;
   ++g_unk029dcd38;
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
-
-void FUN_006ef210(void);
 
 // FUNCTION: LEGOBATMAN 0x0071b710
 void FUN_0071b710(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
@@ -712,7 +712,7 @@ void FUN_0071b710(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
   f32 fx = (f32)(x * 0.0625);
   f32 fy = (f32)(y * 0.0625);
   f32 fz = (f32)(z * 5.960465188081798e-08);
-  FUN_006f5b20(16, 7, material);
+  FUN_006f5b20(16, 7, (PrimMtl *)material);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = u0;
   o->v = v0;
@@ -725,14 +725,14 @@ void FUN_0071b710(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
   fy = (f32)(h * 0.0625) + fy;
   fx = (f32)(w * 0.0625) + fx;
   NuPrim2DAddXYZ(fx, fy, fz);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b800
 void FUN_0071b800(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
   i32 i;
   i32 component;
-  FUN_006f5b20(14, 7, material);
+  FUN_006f5b20(14, 7, (PrimMtl *)material);
   for (i = 0, component = 0; i < count; ++i, component += 2) {
     FUN_006fda90(colour);
     if (uv != NULL) {
@@ -744,14 +744,14 @@ void FUN_0071b800(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
     NuPrim2DAddXYZ((f64)pos[component] * 0.0625,
                    (f64)pos[component + 1] * 0.0625, 0.0f);
   }
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b8c0
 void FUN_0071b8c0(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
   i32 i;
   i32 component;
-  FUN_006f5b20(13, 7, material);
+  FUN_006f5b20(13, 7, (PrimMtl *)material);
   for (i = 0, component = 0; i < count; ++i, component += 2) {
     FUN_006fda90(colour);
     if (uv != NULL) {
@@ -763,7 +763,7 @@ void FUN_0071b8c0(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
     NuPrim2DAddXYZ((f64)pos[component] * 0.0625,
                    (f64)pos[component + 1] * 0.0625, 0.0f);
   }
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071b990
@@ -775,7 +775,7 @@ void FUN_0071b990(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
   f32 fw = (f32)(w * k);
   f32 fh = (f32)(h * k);
   PrimVtx_s *o;
-  FUN_006f5b20(13, 7, material);
+  FUN_006f5b20(13, 7, (PrimMtl *)material);
   FUN_006fda90(colours[0]);
   o = g_unk029dcd34->vertex_ptr;
   o->u = u0;
@@ -796,7 +796,7 @@ void FUN_0071b990(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
   o->u = u1;
   o->v = v1;
   NuPrim2DAddXYZ(fx + fw, fy + fh, 0.0f);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 #define SET_COLOUR_INLINE(col)                                                 \
@@ -819,7 +819,7 @@ void FUN_0071bae0(i32 x, i32 y, i32 w, i32 h, u32 *colours, void *material,
   f32 fw = (f32)(w * k);
   f32 fh = (f32)(h * k);
   f32 fz = (f32)(z * (f64)(1.0f / 16777215.0f));
-  FUN_006f5b20(13, 7, material);
+  FUN_006f5b20(13, 7, (PrimMtl *)material);
   FUN_006fda90(colours[0]);
   NuPrim2DAddXYZ(fx, fy, fz);
   FUN_006fda90(colours[1]);
@@ -828,7 +828,7 @@ void FUN_0071bae0(i32 x, i32 y, i32 w, i32 h, u32 *colours, void *material,
   NuPrim2DAddXYZ(fx, fy + fh, fz);
   FUN_006fda90(colours[3]);
   NuPrim2DAddXYZ(fx + fw, fy + fh, fz);
-  FUN_006ef210();
+  NuPrimFlushCount();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071bbf0
@@ -839,7 +839,7 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
   i32 i;
   f32 angle;
   f32 radius;
-  FUN_006f5cc0(15, 5, material, matrix);
+  FUN_006f5cc0(15, 5, (PrimMtl *)material, (DLMtx *)matrix);
   for (ring = 0; ring < segments / 2; ++ring) {
     i32 t = (i32)theta;
     f32 sin_theta = NuSinApprox(t);
@@ -858,14 +858,14 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
     }
     theta += step;
   }
-  FUN_006ef240();
+  NuPrimFlushCount2();
   theta = step;
   for (ring = 1; ring < segments / 2; ++ring) {
     i32 t = (i32)theta;
     radius = NuSinApprox(t);
     f32 y = NuCosApprox(t);
     angle = 0.0f;
-    FUN_006f5cc0(15, 5, material, matrix);
+    FUN_006f5cc0(15, 5, (PrimMtl *)material, (DLMtx *)matrix);
     for (i = 0; i <= segments; ++i) {
       i32 a;
       SET_COLOUR_INLINE(colour)
@@ -877,7 +877,7 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
       g_unk029dcd38++;
       angle += step;
     }
-    FUN_006ef240();
+    NuPrimFlushCount2();
     theta += step;
   }
 }
@@ -899,7 +899,7 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
 void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
                        u32 colour) {
   u32 packed = colour;
-  FUN_006f5cc0(15, 5, 0, matrix);
+  FUN_006f5cc0(15, 5, 0, (DLMtx *)matrix);
   BOX_VTX(minimum->x, minimum->y, minimum->z)
   BOX_VTX(minimum->x, maximum->y, minimum->z)
   BOX_VTX(maximum->x, maximum->y, minimum->z)
@@ -910,15 +910,15 @@ void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
   BOX_VTX(maximum->x, maximum->y, maximum->z)
   BOX_VTX(maximum->x, minimum->y, maximum->z)
   BOX_VTX(minimum->x, minimum->y, maximum->z)
-  FUN_006ef240();
-  FUN_006f5cc0(14, 5, 0, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(14, 5, 0, (DLMtx *)matrix);
   BOX_VTX(minimum->x, maximum->y, minimum->z)
   BOX_VTX(minimum->x, maximum->y, maximum->z)
   BOX_VTX(maximum->x, maximum->y, minimum->z)
   BOX_VTX(maximum->x, maximum->y, maximum->z)
   BOX_VTX(maximum->x, minimum->y, minimum->z)
   BOX_VTX(maximum->x, minimum->y, maximum->z)
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 struct __declspec(align(16)) BoxCorner {
@@ -986,7 +986,7 @@ void FUN_0071c380(NUVEC *min, NUVEC *max, numtx_s *matrix, u32 colour) {
     copy.m33 = matrix->m33;
     NuVecMtxTransform(&corners[i], &corners[i], &copy);
   }
-  FUN_006f5cc0(12, 5, g_unk029e3c5c, 0);
+  FUN_006f5cc0(12, 5, (PrimMtl *)g_unk029e3c5c, 0);
   u32 alpha = colour & 0xff000000;
   i32 off = 0;
   do {
@@ -1003,8 +1003,8 @@ void FUN_0071c380(NUVEC *min, NUVEC *max, numtx_s *matrix, u32 colour) {
     OCC_POS(&corners[(i16)idx]);
     off += 2;
   } while (off != 0x48);
-  FUN_006ef240();
-  FUN_006f5cc0(14, 5, g_unk029e3c5c, 0);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(14, 5, (PrimMtl *)g_unk029e3c5c, 0);
   off = 0;
   do {
     u16 idx = *(u16 *)((u8 *)cubeEdgeIndices + off);
@@ -1016,7 +1016,7 @@ void FUN_0071c380(NUVEC *min, NUVEC *max, numtx_s *matrix, u32 colour) {
     OCC_POS(&corners[(i16)idx]);
     off += 2;
   } while (off != 0x30);
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 extern u16 g_unk00898250[36];
@@ -1086,7 +1086,7 @@ void FUN_0071c6c0(numtx_s *matrix, f32 fov, f32 aspect, f32 near_dist,
     copy.m33 = matrix->m33;
     NuVecMtxTransform(&corners[i], &corners[i], &copy);
   }
-  FUN_006f5cc0(12, 5, g_unk029e3c5c, 0);
+  FUN_006f5cc0(12, 5, (PrimMtl *)g_unk029e3c5c, 0);
   u32 alpha = colour & 0xff000000;
   off = 0;
   do {
@@ -1103,8 +1103,8 @@ void FUN_0071c6c0(numtx_s *matrix, f32 fov, f32 aspect, f32 near_dist,
     OCC_POS(&corners[(i16)idx]);
     off += 2;
   } while (off != 0x48);
-  FUN_006ef240();
-  FUN_006f5cc0(14, 5, g_unk029e3c5c, 0);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(14, 5, (PrimMtl *)g_unk029e3c5c, 0);
   off = 0;
   do {
     u16 idx = *(u16 *)((u8 *)g_unk00898220 + off);
@@ -1116,7 +1116,7 @@ void FUN_0071c6c0(numtx_s *matrix, f32 fov, f32 aspect, f32 near_dist,
     OCC_POS(&corners[(i16)idx]);
     off += 2;
   } while (off != 0x30);
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 #define AXP(X, Y, Z)                                                           \
@@ -1135,7 +1135,7 @@ void NuRndrAxisBright(void *matrix, f32 length, i32 brightness) {
   i32 red = (i32)(0xff000000u | (brightness & 0xff));
   i32 green = (i32)(0xff000000u | ((brightness & 0xff) << 8));
   i32 blue = (i32)(0xff000000u | ((brightness & 0xff) << 16));
-  FUN_006f5cc0(14, 5, NULL, matrix);
+  FUN_006f5cc0(14, 5, NULL, (DLMtx *)matrix);
   FUN_006fda90(red);
   AXP(0, 0, 0)
   FUN_006fda90(red);
@@ -1148,38 +1148,38 @@ void NuRndrAxisBright(void *matrix, f32 length, i32 brightness) {
   AXP(0, 0, 0)
   FUN_006fda90(blue);
   AXP(0, 0, length)
-  FUN_006ef240();
-  FUN_006f5cc0(15, 5, NULL, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(15, 5, NULL, (DLMtx *)matrix);
   FUN_006fda90(red);
   AXP(base, -width, 0)
   FUN_006fda90(red);
   AXP(length, 0, 0)
   FUN_006fda90(red);
   AXP(base, width, 0)
-  FUN_006ef240();
-  FUN_006f5cc0(15, 5, NULL, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(15, 5, NULL, (DLMtx *)matrix);
   FUN_006fda90(green);
   AXP(0, base, width)
   FUN_006fda90(green);
   AXP(0, length, 0)
   FUN_006fda90(green);
   AXP(0, base, -width)
-  FUN_006ef240();
-  FUN_006f5cc0(15, 5, NULL, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(15, 5, NULL, (DLMtx *)matrix);
   FUN_006fda90(blue);
   AXP(0, width, base)
   FUN_006fda90(blue);
   AXP(0, 0, length)
   FUN_006fda90(blue);
   AXP(0, -width, base)
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071cea0
 void NuRndrAxisArrowsMtx(void *matrix, f32 length, void *material) {
   f32 base = length * 0.8f;
   f32 width = length * 0.1f;
-  FUN_006f5cc0(14, 5, material, matrix);
+  FUN_006f5cc0(14, 5, (PrimMtl *)material, (DLMtx *)matrix);
   FUN_006fda90(0xff0000ff);
   AXP(0, 0, 0)
   FUN_006fda90(0xff0000ff);
@@ -1192,31 +1192,31 @@ void NuRndrAxisArrowsMtx(void *matrix, f32 length, void *material) {
   AXP(0, 0, 0)
   FUN_006fda90(0xffff0000);
   AXP(0, 0, length)
-  FUN_006ef240();
-  FUN_006f5cc0(15, 5, material, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(15, 5, (PrimMtl *)material, (DLMtx *)matrix);
   FUN_006fda90(0xff0000ff);
   AXP(base, -width, 0)
   FUN_006fda90(0xff0000ff);
   AXP(length, 0, 0)
   FUN_006fda90(0xff0000ff);
   AXP(base, width, 0)
-  FUN_006ef240();
-  FUN_006f5cc0(15, 5, material, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(15, 5, (PrimMtl *)material, (DLMtx *)matrix);
   FUN_006fda90(0xff00ff00);
   AXP(0, base, width)
   FUN_006fda90(0xff00ff00);
   AXP(0, length, 0)
   FUN_006fda90(0xff00ff00);
   AXP(0, base, -width)
-  FUN_006ef240();
-  FUN_006f5cc0(15, 5, material, matrix);
+  NuPrimFlushCount2();
+  FUN_006f5cc0(15, 5, (PrimMtl *)material, (DLMtx *)matrix);
   FUN_006fda90(0xffff0000);
   AXP(0, width, base)
   FUN_006fda90(0xffff0000);
   AXP(0, 0, length)
   FUN_006fda90(0xffff0000);
   AXP(0, -width, base)
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 // FUNCTION: LEGOBATMAN 0x0071d230
@@ -1234,7 +1234,7 @@ extern "C" void NuRndrGrid(NUVEC *centre, NUVEC *size, i32 columns, i32 rows) {
   matrix.m22 = (f32)(size->z * 0.5);
   dx = (f32)(2.0 / columns);
   dz = (f32)(2.0 / rows);
-  FUN_006f5cc0(14, 5, NULL, &matrix);
+  FUN_006f5cc0(14, 5, NULL, (DLMtx *)&matrix);
   pos = -1.0f;
   for (i = 0; i <= columns; ++i) {
     FUN_006fda90(0xff00ff00);
@@ -1251,7 +1251,7 @@ extern "C" void NuRndrGrid(NUVEC *centre, NUVEC *size, i32 columns, i32 rows) {
     GRID_VTX(1.0f, 0.0f, pos);
     pos += dz;
   }
-  FUN_006ef240();
+  NuPrimFlushCount2();
 }
 
 struct RndrStripVtx_s {
@@ -1268,7 +1268,7 @@ i32 FUN_0071d6a0(RndrStripVtx_s *vertices, void *material, void *matrix,
   if (count == 0) {
     return 1;
   }
-  FUN_006f5cc0(13, 7, material, matrix);
+  FUN_006f5cc0(13, 7, (PrimMtl *)material, (DLMtx *)matrix);
   for (i = 0; i < count; ++i) {
     PrimVtx_s *output;
     f32 u;
@@ -1291,13 +1291,13 @@ i32 FUN_0071d6a0(RndrStripVtx_s *vertices, void *material, void *matrix,
     g_unk029dcd34->addr += sizeof(PrimVtx_s);
     ++g_unk029dcd38;
   }
-  FUN_006ef240();
+  NuPrimFlushCount2();
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x0071d740
-i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix,
-                         void *material) {
+extern "C" i32 NuRndrTriStrip3dClip(NURND_VERTEX3D *vertices, i32 count,
+                                    numtx_s *matrix, void *material) {
   return FUN_0071d6a0((RndrStripVtx_s *)vertices, material, matrix, count);
 }
 
@@ -1308,7 +1308,7 @@ extern "C" i32 NuRndrTri3dClip(RndrVtx3d_s *vertices, i32 count, void *matrix,
   if (count == 0) {
     return 1;
   }
-  FUN_006f5cc0(12, 7, material, matrix);
+  FUN_006f5cc0(12, 7, (PrimMtl *)material, (DLMtx *)matrix);
   for (i = 0; i < count; ++i) {
     PrimVtx_s *o;
     f32 u;
@@ -1331,13 +1331,14 @@ extern "C" i32 NuRndrTri3dClip(RndrVtx3d_s *vertices, i32 count, void *matrix,
     g_unk029dcd34->addr += sizeof(PrimVtx_s);
     ++g_unk029dcd38;
   }
-  FUN_006ef240();
+  NuPrimFlushCount2();
   return 1;
 }
 
 extern "C" f32 NuFsqrt(f32 f);
 // FUNCTION: LEGOBATMAN 0x0071d800
-void NuRndrSphere(NUVEC *centre, f32 radius, i32 colour, f32 vertical_scale) {
+extern "C" void NuRndrSphere(NUVEC *centre, f32 radius, i32 colour,
+                             f32 vertical_scale) {
   f64 radius_squared = radius * radius;
   i32 band;
   i32 angle;
@@ -1473,7 +1474,7 @@ void FUN_0071ddc0(f32 *p, f32 r, u16 a, u16 b, u16 c, u16 d, int flag) {
     f32 r;
     u16 a, b, c, d;
   };
-  if (flag == 0 && FUN_00716930(p, 1, 0) != 0) {
+  if (flag == 0 && FUN_00716930((nuvec_s *)p, 1, 0) != 0) {
     return;
   }
   if (g_unk029f19d4 < 0x80) {
@@ -1550,7 +1551,7 @@ void FUN_0071de90(i32 material) {
     NuVecMtxRotate((nuvec_s *)&v[6], (nuvec_s *)&v[6], (numtx_s *)m);
     NuVecMtxRotate((nuvec_s *)&v[3], (nuvec_s *)&v[3], (numtx_s *)m);
     NuVecMtxRotate((nuvec_s *)&v[9], (nuvec_s *)&v[9], (numtx_s *)m);
-    FUN_006f5cc0(12, 7, (void *)material, 0);
+    FUN_006f5cc0(12, 7, (PrimMtl *)material, 0);
     u32 colour = alpha << 24;
     FUN_006fda90(colour);
     MARKER_UV(0.0f, 0.0f);
@@ -1570,13 +1571,12 @@ void FUN_0071de90(i32 material) {
     FUN_006fda90(colour);
     MARKER_UV(0.0f, 1.0f);
     MARKER_VTX(&v[9]);
-    FUN_006ef240();
+    NuPrimFlushCount2();
   }
   g_unk029f19d4 = 0;
 }
 
 struct NuAngVecUnk;
-void NuMtxSetRotateXYZUnk(numtx_s *m, NuAngVecUnk *a);
 
 // FUNCTION: LEGOBATMAN 0x0071e210
 extern "C" void NuRndrSphereTRS(nuvec_s *translation, NuAngVecUnk *rotation,
@@ -1617,7 +1617,6 @@ static CurveV4 g_unk02a10c20;
 static CurveV4 g_unk02a10c30;
 // GLOBAL: LEGOBATMAN 0x02a10c40
 static f32 g_unk02a10c40;
-extern "C" i32 NuVideoGetAspect(void);
 
 #define CURVE_VTX(px, py, pz, pu, pv)                                          \
   {                                                                            \
@@ -1739,7 +1738,6 @@ extern u8 g_unk009a7050[64];
 extern i32 g_unk009a1e40;
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 extern i32 g_unk00b0bab8[];
-void FUN_006ef210(void);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 
 static f32 NuFabs(f32 f) {
@@ -1770,7 +1768,7 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
   FUN_006ef3d0(1);
   width = width / (f32)(g_unk009a1e40 >> 1);
   CurveV4 *out = 0;
-  FUN_006f5b20(12, 7, material);
+  FUN_006f5b20(12, 7, (PrimMtl *)material);
 
   CurveV4 pos, spos, mid, smid, diff;
   f32 len;
@@ -1860,7 +1858,7 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
       NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);
     }
   }
-  FUN_006ef210();
+  NuPrimFlushCount();
   g_unk029dcd40--;
   FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
 }

@@ -1,11 +1,16 @@
 // gameapi/scoremultiplier_unk.cpp: ScoreMultiplier_* (Mac); file name
 // unproven.
 
+#include "scoremultiplier_unk_api.h"
+
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuvec_api.h"
+
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "gamemessages_unk_api.h"
 
 struct SCOREMULTIPLIER_s {
   u8 pad00[0xa];
@@ -47,7 +52,6 @@ struct ADDGAMEMSG {
   u32 pad20[(0x50 - 0x20) / 4];
 };
 extern ADDGAMEMSG AddGameMsg_Default;
-void *AddGameMsg(ADDGAMEMSG *message);
 
 // FUNCTION: LEGOBATMAN 0x00635b70
 void ScoreMultiplier_DrawGameMessage(GameObject_s *object,
@@ -70,6 +74,6 @@ void ScoreMultiplier_DrawGameMessage(GameObject_s *object,
     msg.target_position = &dir;
     msg.flags = 0x8017;
     msg.duration = g_unk0086e040;
-    AddGameMsg(&msg);
+    AddGameMsg((ADDGAMEMSG_s *)&msg);
   }
 }

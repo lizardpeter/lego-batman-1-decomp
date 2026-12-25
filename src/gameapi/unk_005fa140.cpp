@@ -8,6 +8,13 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include <stdlib.h>
 
+#include "../batman/levels_unk_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "characters_unk_api.h"
+#include "unk_005f8a40_api.h"
+
 // FUNCTION: LEGOBATMAN 0x005fa140
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -51,18 +58,10 @@ typedef struct AREAX {
 extern i16 g_unk009629c8;
 extern i16 g_unk009629cc;
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 i32 NuAToI(const char *s);
-i32 CharIDFromName(char *name);
-struct LEVELDATA *Level_FindByName(char *name, i32 *idx_out);
 i32 Cheat_FindByName(char *name);
 void Cheat_SetArea(i32 cheat, i32 area_id);
-void Unk_005fa130(char *path);
 
 extern AREAX *ADataList;
 extern i32 g_unk00aca598;
@@ -280,7 +279,7 @@ AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
     }
   }
 
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (area_count > 0) {
     *(AREAX **)buffer = area;
     if (count_out != 0) {
@@ -309,7 +308,6 @@ AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
 }
 
 extern i32 g_unk00aca560;
-i32 CharIDFromName(char *name);
 
 typedef struct AreaModelEntry {
   i16 id;
@@ -411,7 +409,7 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
         res++;
       }
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
     if (area->padA8 == 0 && player_count > 0) {
       area->padA8 = *(u32 *)buffer;
       NuMemCpy((void *)area->padA8, players, player_count * 4);

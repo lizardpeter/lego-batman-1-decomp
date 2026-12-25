@@ -1,6 +1,8 @@
 // nu2api/nu3d/unk_0069c890.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0069c890_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 
@@ -31,7 +33,7 @@ extern ShaderUniformRecord ShaderUniformRecords[118];
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shaderSemantics.cpp
 // FUNCTION: LEGOBATMAN 0x0069c8b0
-ShaderUniformRecord *NuShaderUniformGetByString(const char *name) {
+extern "C" ShaderUniformRecord *NuShaderUniformGetByString(const char *name) {
   i32 i;
   for (i = 0; i < 118; ++i) {
     if ((ShaderUniformRecords[i].fragment_name != NULL &&

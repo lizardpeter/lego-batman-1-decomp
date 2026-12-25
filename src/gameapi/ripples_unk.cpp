@@ -9,6 +9,15 @@
 #include "../nu2api/numath/nuvec.h"
 #include <stddef.h>
 
+#include "../batman/unk_004395a0_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "terrain_unk_api.h"
+#include "utilities_unk_api.h"
+
 struct RIPPLEEFFECT_s {
   u8 start_color[4];       // 0x00
   u8 end_color[4];         // 0x04
@@ -19,13 +28,7 @@ struct RIPPLEEFFECT_s {
   void *material;          // 0x24
 };
 
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-void InitRippleMtl(char *name, void **material, VARIPTR *buf, VARIPTR *end);
 
 // GLOBAL: LEGOBATMAN 0x00967130
 extern u8 RippleEffect_ConfigKeywords[];
@@ -33,8 +36,6 @@ extern u8 RippleEffect_ConfigKeywords[];
 extern WORLDINFO_s *RE_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00ad1bf0
 extern RIPPLEEFFECT_s *RE_rippleeffect;
-
-i32 NuFParGetInt(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x00655b50
 void RE_texture_name(NUFPAR *parser) {
@@ -68,7 +69,7 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
   world->buf104.addr = (world->buf104.addr + 3) & ~3;
   world->ripple_effects = (RIPPLEEFFECT_s *)world->buf104.addr;
   RIPPLEEFFECT_s *effect = world->ripple_effects;
-  NuFParPushCom(parser, RippleEffect_ConfigKeywords);
+  NuFParPushCom(parser, (nufpcomjmp_s *)RippleEffect_ConfigKeywords);
   i32 active = 0;
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
@@ -104,14 +105,15 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
       effect->material = 0;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->ripple_effect_count > 0) {
     world->buf104.addr =
         ((u32)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
     for (i32 i = 0; i < world->ripple_effect_count; i++)
-      InitRippleMtl(world->ripple_effects[i].texture_name,
-                    &world->ripple_effects[i].material, &world->buf104,
-                    &world->bufEnd108);
+      MaterialCreateFromName(
+          world->ripple_effects[i].texture_name,
+          (MtlView439e00 **)&world->ripple_effects[i].material,
+          (i32 *)&world->buf104, (void **)&world->bufEnd108);
   } else {
     world->ripple_effects = 0;
   }
@@ -397,9 +399,6 @@ void UpdateRippleSet(RIPPLE_SET *set) {
   RippleEraseCount = 0;
 }
 
-void NuMtlDestroy(void *material);
-void NuTexDestroy(int);
-
 struct RippleMtlEntry {
   char pad0[0x24];
   char *mtl;
@@ -434,8 +433,6 @@ struct NURND_VERTEX3D {
   u32 colour;
   f32 u, v;
 };
-void NuRndrTriStrip3dClip(NURND_VERTEX3D *vertices, i32 count, NUMTX *matrix,
-                          void *material);
 
 // FUNCTION: LEGOBATMAN 0x00656470
 extern "C" void DrawRipple(RIPPLE_NODE *node) {
@@ -485,7 +482,7 @@ void FUN_00656610(RippleMtlOwner *owner) {
     char *m = owner->entries[i].mtl;
     if (m != NULL) {
       NuTexDestroy(*(short *)(m + 0x74));
-      NuMtlDestroy(owner->entries[i].mtl);
+      NuMtlDestroy((MtlFlags *)owner->entries[i].mtl);
     }
   }
 }
@@ -548,8 +545,6 @@ void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
   }
 }
 
-f32 NuFParGetFloat(NUFPAR *parser);
-
 // FUNCTION: LEGOBATMAN 0x00655c40
 void RE_life(NUFPAR *parser) {
   RE_rippleeffect->lifetime = NuFParGetFloat(parser);
@@ -577,7 +572,6 @@ static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00656740
 static f32 NuCosApprox(i32 angle);
 
-WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 int NuAToI(const char *s);
 
 // WORLDINFO +0x53b4
@@ -628,10 +622,6 @@ void LMC_AddCutSceneStrike(NUFPAR *parser) {
 // GLOBAL: LEGOBATMAN 0x00967218
 extern u8 Lightning_ConfigKeywords[];
 
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-
-void NuMtlDestroy(struct MtlFlags *material);
-
 struct LightningMtlView {
   char pad0[0x3dc];
   void *mtl_a;
@@ -645,10 +635,10 @@ LightningManager::LightningManager() { Init(); }
 // FUNCTION: LEGOBATMAN 0x00657270
 void LightningMtlView::DestroyMtls() {
   if (mtl_b != NULL) {
-    NuMtlDestroy(mtl_b);
+    NuMtlDestroy((MtlFlags *)mtl_b);
   }
   if (mtl_a != NULL) {
-    NuMtlDestroy(mtl_a);
+    NuMtlDestroy((MtlFlags *)mtl_a);
   }
 }
 
@@ -657,7 +647,7 @@ void LightningManager::Lightning_Configure(WORLDINFO_s *world, char *buffer) {
   if (LM_OF(world) == NULL) {
     NUFPAR *parser = NuFParCreateMem("lightning", buffer, 0xffff);
     if (parser != NULL) {
-      NuFParPushCom(parser, Lightning_ConfigKeywords);
+      NuFParPushCom(parser, (nufpcomjmp_s *)Lightning_ConfigKeywords);
       while (NuFParGetLine(parser)) {
         if (NuFParGetWord(parser)) {
           if (NuStrICmp(parser->word_buf, "lightning_start") == 0) {
@@ -671,7 +661,7 @@ void LightningManager::Lightning_Configure(WORLDINFO_s *world, char *buffer) {
           }
         }
       }
-      NuFParDestroy(parser);
+      NuFParDestroy((NuPadUnk006dd5b0 *)parser);
     }
   }
 }

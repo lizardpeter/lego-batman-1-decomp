@@ -12,6 +12,11 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004e3390
 static f32 NuSinApprox(i32 angle);
@@ -64,11 +69,7 @@ extern f32 g_unk00943b04; // radio play time
 
 GIZMO *GizmoFindByName(GIZMOSYS *gizmo_sys, i32 type_id, char *name);
 i32 NuSpecialFind(NUGSCN *scene, NUHSPECIAL *out, char *name, i32 flags);
-char *NuSpecialGetName(NUHSPECIAL *sp);
-numtx_s *NuSpecialGetMtx(NUHSPECIAL *sp);
 numtx_s *NuSpecialGetInstanceMtx(NUHSPECIAL *sp);
-void NuSpecialUpdate(NUHSPECIAL *sp);
-void GizmoBlowupUpdateMatrix(RADIOBLOWUP *blowup);
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
@@ -77,7 +78,6 @@ extern f32 g_unk00943b08; // radio pulse period
 // GLOBAL: LEGOBATMAN 0x00943b0c
 extern f32 g_unk00943b0c; // radio pulse scale
 
-numtx_s *NuSpecialGetDrawMtx(NUHSPECIAL *sp);
 i32 NuSpecialExistsFn(NUHSPECIAL *sp);
 
 // TCS layout, from saga-pc legoapi/audio/radio.h
@@ -121,7 +121,7 @@ void UpdateRadios() {
     f32 phase = NuFmod(radio->time, g_unk00943b08);
     i32 angle = (i32)((f64)phase * 65536.0);
     if (radio->blowup != NULL) {
-      GizmoBlowupUpdateMatrix(radio->blowup);
+      GizmoBlowupUpdateMatrix((GIZMOBLOWUP_s *)radio->blowup);
       scale.x = NuSinApprox(angle) * g_unk00943b0c + 1.0;
       scale.y = scale.z = scale.x;
       NuMtxPreScale(&radio->blowup->transform, &scale);
@@ -180,7 +180,7 @@ void PlayRadio(char *special_name, char *blowup_name, i32 play) {
     if (blowup_name != NULL) {
       if (radio->blowup != NULL &&
           NuStrICmp(radio->blowup->name, blowup_name) == 0) {
-        GizmoBlowupUpdateMatrix(radio->blowup);
+        GizmoBlowupUpdateMatrix((GIZMOBLOWUP_s *)radio->blowup);
         radio->blowup->flags |= 0x10000;
         memset(radio, 0, sizeof(*radio));
         return;

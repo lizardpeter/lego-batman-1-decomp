@@ -1,8 +1,12 @@
 // nu2api/nu3d/unk_00528cb0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00528cb0_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+
+#include "../nucore/nupad_gen_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00528cb0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -16,7 +20,6 @@ struct PCStringEntry {
   const char *str;
 };
 
-extern "C" i32 NuLanguageGet(void);
 extern "C" void *memset(void *, int, unsigned);
 
 // GLOBAL: LEGOBATMAN 0x0094d6f8
@@ -39,7 +42,7 @@ extern const char *g_pcStringTable[40];
 extern i32 g_pcStringsInit;
 
 // FUNCTION: LEGOBATMAN 0x00528cd0
-void PCInitStrings(void) {
+extern "C" void PCInitStrings(void) {
   PCStringEntry *e = g_pcStrings_default;
 
   switch (NuLanguageGet()) {

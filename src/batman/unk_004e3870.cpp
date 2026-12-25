@@ -1,6 +1,8 @@
 // batman/unk_004e3870.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004e3870_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
@@ -8,6 +10,10 @@
 #include "../nu2api/nucore/common.h"
 
 #include <stddef.h>
+
+#include "../gameapi/unk_006573a0_api.h"
+#include "../gameapi/unk_00674d10_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004e3870
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -201,8 +207,6 @@ void AddLevelSfxGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, i32 *sfx_ids,
 void FUN_005f0290(i32 unused, i32 *ids, i32 *count, i32 maximum);
 MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 i32 GCData_GetSfxId(i32 index);
-void Pulses_AddSfx(LEVEL_SFX_PULSE *system, i32 *ids, i32 *count, i32 maximum);
-void Unk_CollectEntryIds(int *out, int *out_count, WORLDINFO_s *owner);
 void Move_BEAST(GameObject_s *object);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 extern "C" void SfxBitsCopyFromGlobal(u16 *bits);
@@ -286,7 +290,8 @@ void SetLevelSfxBits(WORLDINFO_s *world) {
       }
     }
   }
-  Pulses_AddSfx(world->pulses_sys, sfx_ids, &sfx_count, 0x400);
+  Pulses_AddSfx((level_sfx_pulse_prefix_s *)world->pulses_sys, sfx_ids,
+                &sfx_count, 0x400);
   if (world->area != NULL && (world->area->flags & 1) != 0) {
     AddSfxIdUnique0059f2d0(0xbb, sfx_ids, &sfx_count, 0x400);
     AddSfxIdUnique0059f2d0(0xbc, sfx_ids, &sfx_count, 0x400);
@@ -597,7 +602,7 @@ void SetLevelSfxBits(WORLDINFO_s *world) {
   }
   AddLevelSfxGizmoSys(world->gizmo_sys, world, sfx_ids, &sfx_count, 0x400);
   FUN_005f0290((i32)world, sfx_ids, &sfx_count, 0x400);
-  Unk_CollectEntryIds(sfx_ids, &sfx_count, world);
+  Unk_CollectEntryIds(sfx_ids, &sfx_count, (IdListOwner *)world);
   for (i = 0; i < 0x640; i++) {
     u32 bits = 16;
     if ((world->sfx_bits[(u32)i / bits] & (1 << ((u32)i % bits))) != 0) {

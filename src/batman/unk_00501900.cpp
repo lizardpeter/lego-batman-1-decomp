@@ -1,8 +1,20 @@
 // batman/unk_00501900.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00501900_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/unk_005b6c50_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nulgt_unk_api.h"
+#include "aiconditions_unk_api.h"
+#include "creaturecrate_unk_api.h"
+#include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00501900
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -51,25 +63,15 @@ struct GameObject_s;
 extern Unk00501a40World *WORLD;
 extern Unk00501a40Gizmo *g_unk009ca180[];
 extern GameObject_s *g_unk009c9fd0[];
-void GizmoActivate(void *gizmo_sys, void *gizmo, i32 active, i32 b);
-i32 GizmoBlowupBlowup(void *blowup, i32 effects, i32 hit_type, i32 a, void *b,
-                      i32 c);
-void FUN_0043de90(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
-                  f32 vertical_scale, i32 use_reset_velocity, u16 *angle,
-                  f32 amp);
-i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
 struct WORLDINFO_s;
 struct numtx_s;
 #include "../nu2api/nu3d/nuhspecial.h"
 extern nuhspecial_s g_unk009ca300[];
 extern i32 blowup_gizmotype_id;
 extern f32 DAT_00a97cb8;
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 int NuSpecialFind(void *scene, void *out, char *name, i32 flags);
 extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 void *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
-GameObject_s *GetNamedGameObject(void *sys, char *name);
 void FUN_00409140(void);
 
 // FUNCTION: LEGOBATMAN 0x00501930
@@ -83,27 +85,30 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
       WORLD->gizmoSys, blowup_gizmotype_id, "Police_van32");
   for (i32 i = 0; i < 2; i++) {
     if (g_unk009ca180[i] != 0) {
-      GizmoActivate(WORLD->gizmoSys, g_unk009ca180[i], 0, 1);
+      GizmoActivate((GIZMOSYS_s *)WORLD->gizmoSys, (GIZMO_s *)g_unk009ca180[i],
+                    0, 1);
     }
   }
-  g_unk009c9fd0[0] =
-      GetNamedGameObject(*(void **)((char *)world + 0x2bf8), "water_cannon_1");
-  g_unk009c9fd0[1] =
-      GetNamedGameObject(*(void **)((char *)world + 0x2bf8), "water_cannon_2");
+  g_unk009c9fd0[0] = GetNamedGameObject(
+      (AISYS_s *)*(void **)((char *)world + 0x2bf8), "water_cannon_1");
+  g_unk009c9fd0[1] = GetNamedGameObject(
+      (AISYS_s *)*(void **)((char *)world + 0x2bf8), "water_cannon_2");
 }
 
 // FUNCTION: LEGOBATMAN 0x00501a40
-void Unk00501a40(Unk00501a40Obj *obj) {
+void Cathedral_A_PartKill_ThermalDetonator(Unk00501a40Obj *obj, i32) {
   void *v = obj->f_d8;
   if (v == 0)
     return;
   for (i32 i = 0; i < 2; i++) {
     if (g_unk009ca180[i] != 0 && g_unk009ca180[i]->first == v) {
-      GizmoActivate(WORLD->gizmoSys, g_unk009ca180[i], 1, 1);
-      GizmoBlowupBlowup(g_unk009ca180[i]->first, 1, -1, 1, 0, 1);
+      GizmoActivate((GIZMOSYS_s *)WORLD->gizmoSys, (GIZMO_s *)g_unk009ca180[i],
+                    1, 1);
+      GizmoBlowupBlowup((GIZMOBLOWUP_s *)g_unk009ca180[i]->first, 1, -1, 1, 0,
+                        1);
       if (g_unk009c9fd0[i] != 0) {
-        FUN_0043de90((GameObject_s *)g_unk009c9fd0[i], -1, -1, 1, 0.0f, 0, 0,
-                     0.0f);
+        KillParts((GameObject_s *)g_unk009c9fd0[i], -1, -1, 1, 0.0f, 0, 0,
+                  0.0f);
         KillGameObject(g_unk009c9fd0[i], 2, 0);
       }
       return;
@@ -129,8 +134,6 @@ struct WORLDINFO_s {
   char pad0[0x47b4];
   struct GIZOBSTACLESYS_s *giz_obstacle_sys; // 0x47b4
 };
-struct GIZOBSTACLE_s *GizObstacle_FindByName(struct GIZOBSTACLESYS_s *sys,
-                                             char *name);
 
 // FUNCTION: LEGOBATMAN 0x00501b80
 void Cathedral_C_Reset(WORLDINFO_s *world) {
@@ -270,9 +273,6 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 void GameCam_NewShake(void *camera, f32 amount, f32 duration, f32 speed);
-void *AIAntinodeCreateSingleFrame(nuvec_s *position, f32 radius);
-void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos,
-                nuvec_s *dir, u32 col, f32 endw, f32 len);
 
 // FUNCTION: LEGOBATMAN 0x00501c60
 i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,

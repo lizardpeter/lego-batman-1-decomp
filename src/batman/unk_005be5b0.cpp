@@ -2,6 +2,8 @@
 // copies; saga keeps this code in legoapi/items/base/game_object.cpp (Mac:
 // ClearGameObjects .. GameObjectRotation).
 
+#include "unk_005be5b0_api.h"
+
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameapi_types.h"
@@ -18,6 +20,16 @@
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 #include <string.h>
+
+#include "../gameapi/customiser_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/lighting_unk_api.h"
+#include "../gameapi/specialmove_unk_api.h"
+#include "../gameapi/unk_00631020_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "move_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005be5b0
 static f32 NuFabs(f32 f);
@@ -61,7 +73,7 @@ void GameObjectsUnk005be6d0() {
   }
 }
 
-struct APIOBJECT;
+typedef struct APIOBJECT_s APIOBJECT;
 APIOBJECT *APIObjectCreate(APIOBJECTSYS_s *system);
 void APIObjectDestroy(APIOBJECTSYS_s *system, APIOBJECT *object);
 
@@ -95,7 +107,6 @@ GameObject_s *AddGameObject() {
 }
 
 extern "C" void rtlDynamicFree(int id);
-void DestroySnakeBody(GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x005be820
 void RemoveGameObject(GameObject_s *object, i32 unused) {
@@ -122,7 +133,7 @@ void RemoveGameObject(GameObject_s *object, i32 unused) {
     rtlDynamicFree(object->dynamic_light_id);
     object->dynamic_light_id = -1;
   }
-  DestroySnakeBody(object);
+  LightingWorldFreeBuf((LightingWorld_s *)object);
   APIObjectDestroy((APIOBJECTSYS_s *)g_unk00960894->api_object_sys,
                    (APIOBJECT *)object);
   GameObjectsUnk005be6d0();
@@ -587,8 +598,6 @@ struct RotationObject {
 };
 
 struct Unk631040Obj;
-void Unk631040(Unk631040Obj *obj, f32 *m, nuvec_s *out);
-f32 FUN_004b8940(void *obj, f32 *out);
 void FUN_005adf10(char *obj, f32 *out);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 i32 RotDiff(u16 current, u16 target);
@@ -804,7 +813,7 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
       (((object->character_data->model_flags & 0x100) != 0 && !vehicle) ||
        ((flags & 0x200000) != 0 && !vehicle) || surface_slide || sliding)) {
     f32 hover = (object->character_data->model_flags & 0x2000) != 0
-                    ? FUN_004b8940(object, NULL)
+                    ? FUN_004b8940((JObj *)object, NULL)
                     : game->hover_height;
     if (hover > 0.0f) {
       if (object->floor_height != 2000000.0f) {
@@ -923,7 +932,6 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
 }
 
 struct nugscn_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
 
 // FUNCTION: LEGOBATMAN 0x005c02c0
 void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room,
@@ -934,8 +942,9 @@ void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room,
     if (room != -1)
       object->room = room;
     else
-      object->room =
-          scene != NULL ? NuPortalWhichRoom(scene, &object->v80) : -1;
+      object->room = scene != NULL
+                         ? NuPortalWhichRoom((NUGSCN_s *)scene, &object->v80)
+                         : -1;
   } else {
     object->portal_enabled = 0;
   }
@@ -1005,7 +1014,6 @@ extern i32 LevSafePlatID[2];
 extern i32 (*LastSafePosExtraFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
-i32 NoLayerKill(GameObject_s *object);
 
 // Inlined into UpdateLastSafePosition three times (saga
 // ClearLastSafeTakeoverSource).
@@ -1097,7 +1105,8 @@ void UpdateLastSafePosition(GameObject_s *object) {
     {
       i8 edge_layer;
       if ((object->b1fc & 0x80) && (edge_layer = object->b24f) != -1 &&
-          (TerLayer[edge_layer].flags & 1) && !NoLayerKill(object)) {
+          (TerLayer[edge_layer].flags & 1) &&
+          !NoLayerKill((Obj005dfba0 *)object)) {
         if (object->fall_recovery_timer <= 0.0f)
           object->fall_hover_height = object->position.y;
         object->fall_recovery_timer += FRAMETIME;
@@ -1151,8 +1160,6 @@ struct Unk_WorldApiObjSys {
   u8 pad0[8];
   unsigned __int64 line_of_sight[64]; // 0x8, bit per object index
 };
-
-i32 SpecialMove_VictimIgnoreAttacks(GameObject_s *object);
 
 // Mac order (GameObjectSetCanUse, GameObj_GetName, TargetGameObject,
 // GameObjectGetRealPos) and Mac signature (12 parameters); saga body with
@@ -1240,7 +1247,7 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
               ->line_of_sight[object->b259] &
           ((unsigned __int64)1 << target->b259)))
       continue;
-    if (SpecialMove_VictimIgnoreAttacks(target))
+    if (SpecialMove_VictimIgnoreAttacks((char *)target))
       continue;
     if (target->v80.x < min.x || target->v80.x > max.x ||
         target->v80.z < min.z || target->v80.z > max.z)
@@ -1318,7 +1325,6 @@ struct Unk0060ff90 {
   char name[0x20];   // 0x18
   u8 use_saved_name; // 0x38
 };
-Unk0060ff90 *Unk0060ff90(i32 index, i32 b);
 
 struct Unk_GameObject1144 {
   u8 pad0[0x10];
@@ -1345,14 +1351,14 @@ char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
   if (buffer != NULL && g_unk00acad34 != NULL) {
     i32 index = -1;
     if (model == g_unk00acad34->id_weirdo1) {
-      if (Unk0060ff90(0, 0)->use_saved_name)
+      if (((Unk0060ff90 *)Unk_0060ff90(0, 0))->use_saved_name)
         index = 0;
     } else if (model == g_unk00acad34->id_weirdo2) {
-      if (Unk0060ff90(1, 0)->use_saved_name)
+      if (((Unk0060ff90 *)Unk_0060ff90(1, 0))->use_saved_name)
         index = 1;
     }
     if (index != -1) {
-      NuStrCpy(buffer, Unk0060ff90(index, 0)->name);
+      NuStrCpy(buffer, ((Unk0060ff90 *)Unk_0060ff90(index, 0))->name);
       i32 i = 11;
       while (i >= 0 && buffer[i] == ' ') {
         buffer[i] = '\0';

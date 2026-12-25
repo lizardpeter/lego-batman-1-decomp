@@ -1,6 +1,8 @@
 // adapted from saga nu2api/nucore/nulist.h
 #pragma once
 
+#include "nulist_unk_api.h"
+
 typedef struct nulistlnk_s {
   struct nulistlnk_s *next;
   struct nulistlnk_s *prev;
@@ -17,7 +19,6 @@ extern "C" {
 
 NULISTLNK *NuListGetHead(NULISTHDR *list);
 NULISTLNK *NuListGetTail(NULISTHDR *list);
-NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
 
 // WARN: Some function names do not match the mac 1.0.1 names i think
 // void NuLinkedListAppend(NULISTHDR *list, NULISTLNK *node);

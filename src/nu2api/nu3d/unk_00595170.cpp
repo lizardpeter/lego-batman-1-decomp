@@ -6,6 +6,11 @@
 #include "../numath/nuinline_unk.h"
 #include "nucamera.h"
 
+#include "../nucore/nuheap_unk_api.h"
+#include "nucamera_gen_api.h"
+#include "nuspecial_unk_api.h"
+#include "unk_006f3b70_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00595080
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -14,7 +19,6 @@ static void NuPrim2DAddCLR(u32 c);
 // FUNCTION: LEGOBATMAN 0x00595110
 static void NuPrim2DAddUVInline(f32 u, f32 v);
 
-void NuHeapDestroy(void *heap);
 extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
 extern "C" void NuHeapFree(void *heap, void *ptr);
 
@@ -39,8 +43,6 @@ public:
 struct Unk595130Varip {
   char *ptr;
 };
-extern "C++" void *NuHeapCreate(Unk595130Varip *buffer, void *buffer_end,
-                                u32 size);
 
 struct Unk595130 {
   char pad0[8];
@@ -60,12 +62,12 @@ bool Unk595130::Init(Unk595130Varip *buf, char *end, i32 unused) {
   v.ptr = start;
   size = sz;
   char *e = v.ptr + sz;
-  heap = NuHeapCreate(&v, e, sz);
+  heap = NuHeapCreate((variptr_u *)&v, e, sz);
   return true;
 }
 
 // FUNCTION: LEGOBATMAN 0x00595170
-void NuFmvBuffer::Unlock() { NuHeapDestroy(heap); }
+void NuFmvBuffer::Unlock() { NuHeapDestroy((NUHEAP_s *)heap); }
 
 // FUNCTION: LEGOBATMAN 0x00595180
 void *NuFmvBuffer::Alloc(i32 size, i32 align) {
@@ -94,16 +96,11 @@ struct Unk005951e0Obj {
   i32 DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha);
 };
 
-extern "C" NUCAMERA *NuCameraCreate();
 void NuCameraDestroy(NUCAMERA *camera);
 void NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
-void FUN_006f1e80(NUCAMERA *cam);
 void NuSpecialConstAlpha(i32 enabled, f32 alpha);
-void FUN_0070f480(i32 a, i32 b);
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
 void NuRndrEndScene(void);
 // GLOBAL: LEGOBATMAN 0x00a946b8
 extern NUCAMERA g_unk00a946b8;
@@ -123,10 +120,10 @@ i32 Unk005951e0Obj::DrawWipe(void *material, f32 x_scale, f32 y_scale,
   if (state == 1) {
     NuRndrBeginScene(1);
     NuRndrClear(0xb00, 0, 1.0f);
-    FUN_006f1e80(&g_unk00a946b8);
+    NuCameraSet(&g_unk00a946b8);
     NuSpecialConstAlpha(0, 0.0f);
-    FUN_0070f480(0, 0);
-    FUN_006f5b20(0x10, 7, material);
+    NuSpecialConstTint(0, 0);
+    FUN_006f5b20(0x10, 7, (PrimMtl *)material);
     u32 colour = (u8)(alpha * 127.0);
     colour |= (colour | ((0x7f00 | colour) << 8)) << 8;
     NuPrim2DAddUVInline(0.0f, 0.0f);

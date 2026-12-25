@@ -2,6 +2,8 @@
 // (its first four functions, 0x006d06f0..0x006d0a00, are in gcutscn.cpp with
 // the static trigger lists they read).
 
+#include "unk_006d06f0_api.h"
+
 #include "../../nu2api/nu3d/nu3d_types.h"
 #include "../../nu2api/nu3d/nuspecial.h"
 #include "../../nu2api/nucore/common.h"
@@ -12,6 +14,19 @@
 #include "../../nu2api/numath/numtx_inline_unk.h"
 #include "cutscene_types.h"
 #include <stddef.h>
+
+#include "../../nu2api/nu3d/nuanim_gen_api.h"
+#include "../../nu2api/nu3d/nucamera_gen_api.h"
+#include "../../nu2api/nu3d/numtl_unk_api.h"
+#include "../../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../../nu2api/nu3d/unk_00734e80_api.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
+#include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../../nu2api/nuportal_unk_api.h"
+#include "gcutscn_api.h"
+#include "unk_006c8f30_api.h"
 
 struct CutLocType_s {
   char *name;         // 0x0
@@ -48,8 +63,6 @@ struct INSTNUGCUTSCENE_V {
   CutLocStates_s *locator_instance;
 };
 extern INSTNUGCUTSCENE *g_unk00ad7534;
-void FUN_006d0ba0(void *inst, void *sys, void *state, void *loc, f32 frame,
-                  void *matrix, i32 paused);
 
 struct CutLocLocator_s {
   char matrix[0x40];
@@ -115,13 +128,7 @@ struct CutRigidInst_s {
   f32 alpha; // 0xe8
 };
 
-i32 FUN_00719950(void *animation, u8 *index, u8 *out, f32 frame);
 extern "C" void NuSpecialSetVisibility(void *special, int visible);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-void NuGCutRigidCalcMtx(CutRigid_s *rigid, f32 frame, numtx_s *matrix);
-void NuSpecialSetDrawMtx(nuhspecial_s *special, numtx_s *matrix);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 // GLOBAL: LEGOBATMAN 0x00ad75b4
 extern void (*g_unk00ad75b4)(CutRigid_s *rigid, nuhspecial_s *special,
                              numtx_s *matrix);
@@ -147,8 +154,8 @@ void FUN_006d0ce0(void *inst_p, f32 frame, i32 paused) {
       continue;
     }
     if (rigid->state_animation != NULL &&
-        FUN_00719950(rigid->state_animation, &object->state_index, &visible,
-                     frame) != 0) {
+        StateAnimEvaluate((Unk719950Table *)rigid->state_animation,
+                          &object->state_index, &visible, frame) != 0) {
       if (visible != 0) {
         NuSpecialSetVisibility(&object->special, 1);
       } else {
@@ -158,20 +165,23 @@ void FUN_006d0ce0(void *inst_p, f32 frame, i32 paused) {
     if (NuSpecialGetVisibilityFn(&object->special) == 0) {
       continue;
     }
-    NuGCutRigidCalcMtx(rigid, frame, &matrix);
+    NuGCutRigidCalcMtx((cut_load_rigid_s *)rigid, frame, &matrix);
     if (inst->flags_88 & 0x80) {
       NuMtxMul(&matrix, &matrix, &inst->matrix);
     }
-    NuSpecialSetDrawMtx(&object->special, &matrix);
+    NuSpecialSetDrawMtx((SetMtxSpecial *)&object->special, (SetMtxM *)&matrix);
     if (NuSpecialGetVisibilityFn(&object->special) != 0 &&
         rigid->locator_index != 0xff) {
       CutLocSys_s *locators = scene->locator_system;
       CutLocStateList_s *states = inst->locator_instance;
       for (i32 j = 0; j < rigid->uses_locator; ++j) {
         i32 index = rigid->locator_index + j;
-        FUN_006d0ba0(inst, locators, &states->locators[index],
-                     (CutLocLocator_s *)locators->locators + index, frame,
-                     &matrix, paused);
+        FUN_006d0ba0(
+            (instnugcutscene_s *)inst, (cut_load_locator_system_s *)locators,
+            (cut_load_locator_instance_s *)&states->locators[index],
+            (cut_load_locator_s *)((CutLocLocator_s *)locators->locators +
+                                   index),
+            frame, &matrix, paused);
       }
     }
   }
@@ -203,14 +213,14 @@ void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
       continue;
     }
     if (rigid->state_animation != NULL &&
-        FUN_00719950(rigid->state_animation, &object->state_index, &visible,
-                     frame) != 0) {
+        StateAnimEvaluate((Unk719950Table *)rigid->state_animation,
+                          &object->state_index, &visible, frame) != 0) {
       object->visible = visible != 0;
     }
     if (object->visible == 0) {
       continue;
     }
-    NuGCutRigidCalcMtx(rigid, frame, &matrix);
+    NuGCutRigidCalcMtx((cut_load_rigid_s *)rigid, frame, &matrix);
     if (inst->flags_88 & 0x80) {
       NuMtxMul(&matrix, &matrix, &inst->matrix);
     }
@@ -230,9 +240,12 @@ void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
       CutLocStateList_s *states = inst->locator_instance;
       for (i32 j = 0; j < rigid->uses_locator; ++j) {
         i32 index = rigid->locator_index + j;
-        FUN_006d0ba0(inst, locators, &states->locators[index],
-                     (CutLocLocator_s *)locators->locators + index, frame,
-                     &matrix, paused);
+        FUN_006d0ba0(
+            (instnugcutscene_s *)inst, (cut_load_locator_system_s *)locators,
+            (cut_load_locator_instance_s *)&states->locators[index],
+            (cut_load_locator_s *)((CutLocLocator_s *)locators->locators +
+                                   index),
+            frame, &matrix, paused);
       }
     }
   }
@@ -261,10 +274,8 @@ struct CutEndInst_s {
   void *ia8;
 };
 void FUN_006d0ce0(void *inst, f32 t, i32 a);
-void CutSceneEndCharactersPC(void *inst, f32 frame);
 
 extern u8 g_unk029f3e01;
-void instNuGCutSceneEndButNotSystems(void *cs);
 
 struct StEndVoice_s {
   u8 unknown_00[0x80];
@@ -433,7 +444,7 @@ void FUN_006d1080(CutDrawInst_s *instance) {
 // FUNCTION: LEGOBATMAN 0x006d1200
 void FUN_006d1200(CutEndInst_s *inst) {
   CutEndScene_s *scene = inst->scene;
-  instNuGCutSceneEndButNotSystems(inst);
+  instNuGCutSceneEndButNotSystems((Unk006c93b0CutScene *)inst);
   inst->f90 = scene->f8;
   inst->flags_8c &= 0xffffffbf;
   inst->flags_88 = (inst->flags_88 & 0xfffffffd) | 0x1000;
@@ -443,14 +454,15 @@ void FUN_006d1200(CutEndInst_s *inst) {
       FUN_006d0ce0(inst, (f32)(inst->scene->f8 - inst->f90), 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC(inst, inst->scene->f8 - inst->f90);
+      CutSceneEndCharactersPC((EndCharInstance *)inst,
+                              inst->scene->f8 - inst->f90);
     }
   } else {
     if (scene->i14 != 0) {
       FUN_006d0ce0(inst, inst->f90, 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC(inst, inst->f90);
+      CutSceneEndCharactersPC((EndCharInstance *)inst, inst->f90);
     }
   }
   void *ia8 = inst->ia8;
@@ -478,14 +490,15 @@ void FUN_006d1300(CutEndInst_s *inst) {
       FUN_006d0ce0(inst, (f32)(scene->f8 - 1.0), 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC(inst, inst->scene->f8 - inst->f90);
+      CutSceneEndCharactersPC((EndCharInstance *)inst,
+                              inst->scene->f8 - inst->f90);
     }
   } else {
     if (scene->i14 != 0) {
       FUN_006d0ce0(inst, 1.0f, 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC(inst, inst->f90);
+      CutSceneEndCharactersPC((EndCharInstance *)inst, inst->f90);
     }
   }
   if (inst->ia8 != NULL) {
@@ -690,19 +703,14 @@ extern i32 g_unk0099f17c;
 extern i32 g_unk0099f180;
 
 struct SwInstance;
-struct CUT_SCENE_LOAD;
+typedef struct cut_scene_load_s CUT_SCENE_LOAD;
 struct GCutscene;
 struct instnugcutscene_s;
 struct TfAnim;
 struct HoldInst {
   void Hold();
 };
-NUVEC *NuCameraGetAxes2(void);
-void instNuGCutSceneStart(instnugcutscene_s *instance);
 void Unk_006c8d50(char *filename);
-void copyAnims(CUT_SCENE_LOAD *target, CUT_SCENE_LOAD *source);
-void CutSceneSwapStreamAsset(SwInstance *instance);
-i32 StateAnimEvaluate(TfAnim *a, u8 *idx, u8 *value, f32 t);
 void FUN_006cf820(instnugcutscene_s *instance, f32 frame);
 void GCutsceneFireItemCallback2(GCutscene *cs, float t, void *user);
 
@@ -723,8 +731,6 @@ struct SwClipInstance {
   f32 radius_squared;
   u32 flags;
 };
-f32 DistSqrToUnk716a80(f32 *a);
-i32 FUN_006f2490(SwBounds *b, f32 *min, f32 *mtx, f32 r, i32 z);
 
 // Stand-in for 0x006c9620 (lives in unk_006c8f30.cpp): gives FUN_006d14e0 its
 // register convention (instance in esi).
@@ -735,7 +741,7 @@ static void instNuGCutSceneClipTest(SwClipInstance *instance) {
     return;
   }
   if ((instance->flags & 0x200) != 0) {
-    f32 distance = DistSqrToUnk716a80(instance->center);
+    f32 distance = DistSqrToUnk716a80((nuvec_s *)instance->center);
     if (distance > instance->radius_squared) {
       instance->flags &= ~0x400;
       return;
@@ -743,12 +749,14 @@ static void instNuGCutSceneClipTest(SwClipInstance *instance) {
   }
   if ((instance->flags & 0x100) != 0) {
     if ((instance->flags & 0x80) != 0) {
-      if (FUN_006f2490(scene->bounds, scene->bounds->min, instance->matrix,
-                       0.0f, 0) == 0) {
+      if (NuCameraClipTestExtents((nuvec_s *)scene->bounds,
+                                  (nuvec_s *)scene->bounds->min,
+                                  (numtx_s *)instance->matrix, 0.0f, 0) == 0) {
         instance->flags &= ~0x400;
       }
-    } else if (FUN_006f2490(scene->bounds, scene->bounds->min,
-                            (f32 *)&numtx_identity, 0.0f, 0) == 0) {
+    } else if (NuCameraClipTestExtents(
+                   (nuvec_s *)scene->bounds, (nuvec_s *)scene->bounds->min,
+                   (numtx_s *)&numtx_identity, 0.0f, 0) == 0) {
       instance->flags &= ~0x400;
     }
   }
@@ -809,7 +817,7 @@ static void CutSceneTriggerSysUpdate(CutUpdateInst_s *instance, f32 frame) {
     u8 value;
     if (event->state_animation != NULL) {
       CutTrigState_s *state = &states->states[i];
-      if (StateAnimEvaluate((TfAnim *)event->state_animation,
+      if (StateAnimEvaluate((Unk719950Table *)event->state_animation,
                             &state->state_index, &value, frame) != 0) {
         if (value != 0) {
           states->owner->trigger_states[event->index].flags |= 1;
@@ -1111,11 +1119,16 @@ void CutSceneLocatorSysUpdate(INSTNUGCUTSCENE_V *instance, f32 frame,
     char *locator = system->locators + i * 0x64;
     if ((*(u8 *)(locator + 0x58) & 3) == 0) {
       if ((instance->flags_88 & 0x80) != 0) {
-        FUN_006d0ba0(instance, system, states->locators + i * 8, locator, frame,
-                     instance->matrix, paused);
+        FUN_006d0ba0((instnugcutscene_s *)instance,
+                     (cut_load_locator_system_s *)system,
+                     (cut_load_locator_instance_s *)(states->locators + i * 8),
+                     (cut_load_locator_s *)locator, frame,
+                     (numtx_s *)instance->matrix, paused);
       } else {
-        FUN_006d0ba0(instance, system, states->locators + i * 8, locator, frame,
-                     NULL, paused);
+        FUN_006d0ba0((instnugcutscene_s *)instance,
+                     (cut_load_locator_system_s *)system,
+                     (cut_load_locator_instance_s *)(states->locators + i * 8),
+                     (cut_load_locator_s *)locator, frame, NULL, paused);
       }
     }
   }
@@ -1216,7 +1229,7 @@ static void CutSceneDestroyCharactersPC(CutDestroyInst_s *instance) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d1ee0
-void FUN_006d1ee0(CutDtorInst_s *inst) {
+extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst) {
   inst->sub58 = inst->sub5c;
   if (inst->flags88 & 2) {
     FUN_006d1200((CutEndInst_s *)inst);
@@ -1383,8 +1396,6 @@ struct CutCamFixSys {
   CutCamFixAnim *focus_animation;
   CutCamFixState *focus_state_animation;
 };
-CutCamFixState *StateAnimFixPtrs(CutCamFixState *state, i32 delta);
-void *FUN_0072c390(void *data, i32 delta, i32 external_delta, i32 flags);
 // Stand-in for 0x006c9bb0 (lives in gcutscn.cpp): the stand-in below takes its
 // delta in eax only when this one is a static with a body.
 static void CutCameraFixPtrs(CutSceneFixView *scene, i32 string_delta,
@@ -1399,17 +1410,18 @@ static void CutCameraFixPtrs(CutSceneFixView *scene, i32 string_delta,
       if ((scene->version & 0xff) >= 5) {
         if (system->focus_animation != NULL) {
           system->focus_animation = (CutCamFixAnim *)FUN_0072c390(
-              system->focus_animation, relocation_delta, mode, 0);
+              (AnimFixHdr0072c390 *)system->focus_animation, relocation_delta,
+              mode, 0);
         }
-        system->focus_state_animation =
-            StateAnimFixPtrs(system->focus_state_animation, relocation_delta);
+        system->focus_state_animation = (CutCamFixState *)StateAnimFixPtrs(
+            (state_anim_s *)system->focus_state_animation, relocation_delta);
       }
       if (system->animation != NULL) {
         system->animation = (CutCamFixAnim *)FUN_0072c390(
-            system->animation, relocation_delta, mode, 0);
+            (AnimFixHdr0072c390 *)system->animation, relocation_delta, mode, 0);
       }
-      system->state_animation =
-          StateAnimFixPtrs(system->state_animation, relocation_delta);
+      system->state_animation = (CutCamFixState *)StateAnimFixPtrs(
+          (state_anim_s *)system->state_animation, relocation_delta);
     }
   }
 }
@@ -1505,7 +1517,8 @@ u32 FUN_006d2270(void) {
   }
 
   for (entry = g_Defrag_ad7500; entry < end; ++entry) {
-    FUN_006d1ee0((CutDtorInst_s *)g_Defrag_ad7530((void *)entry->handle));
+    instNuGCutSceneDestroy(
+        (CutDtorInst_s *)g_Defrag_ad7530((void *)entry->handle));
   }
 
   cursor = (u32)g_Defrag_ad7528;

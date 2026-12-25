@@ -6,6 +6,13 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "terrain_unk_api.h"
+#include "unk_00603a30_api.h"
+#include "utilities_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00662a10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -42,12 +49,7 @@ typedef struct GIZSPECIALPROGRESS_s {
   u32 reversed[8]; // 0x20
 } GIZSPECIALPROGRESS;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-void GameAnimSet_JumpToStart(void *anim_set);
-void GameAnimSet_Play(void *anim_set, f32 speed, i32 a);
-void GameAnimSet_Stop(void *anim_set);
-void GameAnimSet_SetVisibility(void *anim_set, i32 visible);
 
 // GLOBAL: LEGOBATMAN 0x00967ae4
 static char gizSpec_prefix[] = "qaz_";
@@ -73,12 +75,9 @@ void GizSpecial_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr,
   }
 }
 
-WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 i32 NuStrNCat(char *dst, const char *src, i32 n);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 extern f32 g_unk00851344;
-void Unk00603f10(void *anim_set, nuhspecial_s *special, f32 a, f32 b, i32 c,
-                 i32 d);
 
 // FUNCTION: LEGOBATMAN 0x00662ac0
 GIZMO_s *createGizSpecial(void *unused, char *name) {
@@ -99,7 +98,8 @@ GIZMO_s *createGizSpecial(void *unused, char *name) {
           world->current_level->max_gizspecials) {
         GIZSPECIAL *entry =
             &world->giz_special_sys->specials[world->giz_special_sys->count];
-        Unk00603f10(entry->anim_set, &special, 1.0f, g_unk00851344, 0, 1);
+        GameAnimSet_AddObject((GAMEANIMSET_s *)entry->anim_set, &special, 1.0f,
+                              g_unk00851344, 0, 1);
         world->giz_special_sys->count++;
         NuStrCpy(entry->name, gizSpec_prefix);
         NuStrNCat(entry->name, name, 0x20 - NuStrLen(gizSpec_prefix));
@@ -150,7 +150,6 @@ typedef struct GAMEANIMSET_s {
 } GAMEANIMSET;
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
-void GameAnimSet_EvaluateState(GAMEANIMSET *set);
 
 // FUNCTION: LEGOBATMAN 0x00662ca0
 i32 GizSpecial_GetOutput(GIZMO *gizmo, i32 output, i32 query) {
@@ -196,12 +195,12 @@ void GizSpecial_Activate(GIZMO *gizmo, i32 active) {
   if (special == NULL)
     return;
   if (active != 0) {
-    GameAnimSet_JumpToStart(special->anim_set);
-    GameAnimSet_Play(special->anim_set, 1.0f, 1);
+    GameAnimSet_JumpToStart((GAMEANIMSET_s *)special->anim_set);
+    GameAnimSet_Play((GAMEANIMSET_s *)special->anim_set, 1.0f, 1);
     special->is_active = 1;
     return;
   }
-  GameAnimSet_Stop(special->anim_set);
+  GameAnimSet_Stop((GAMEANIMSET_s *)special->anim_set);
   special->is_active = 0;
 }
 
@@ -215,11 +214,11 @@ i32 GizSpecial_ActivateRev(GIZMO *gizmo, i32 reversed, i32 test_only) {
   if ((test_only & 1) != 0)
     return special->is_reversed != reversed;
   if (reversed != 0) {
-    GameAnimSet_Play(special->anim_set, -1.0f, 1);
+    GameAnimSet_Play((GAMEANIMSET_s *)special->anim_set, -1.0f, 1);
     special->is_reversed = 1;
     return 1;
   }
-  GameAnimSet_Play(special->anim_set, 1.0f, 1);
+  GameAnimSet_Play((GAMEANIMSET_s *)special->anim_set, 1.0f, 1);
   special->is_reversed = 0;
   return 1;
 }
@@ -229,11 +228,10 @@ void GizSpecial_SetVisibility(GIZMO *gizmo, i32 visibility) {
   if (gizmo != NULL) {
     GIZSPECIAL *special = (GIZSPECIAL *)gizmo->object;
     if (special != NULL)
-      GameAnimSet_SetVisibility(special->anim_set, visibility);
+      GameAnimSet_SetVisibility((GAMEANIMSET_s *)special->anim_set, visibility);
   }
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 GIZMO *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00662e40
@@ -326,11 +324,6 @@ void GizSpecial_StoreProgress(void *world_ptr, void *unused,
 
 i32 GizSpecial_UsingSpecial(GIZMO **result, void *world_ptr, i32 capacity,
                             char *name);
-void *GameBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-void *GameAnimSet_CreateObjectPool(VARIPTR *buf, VARIPTR *buf_end, i32 a,
-                                   i32 count);
-void *GameAnimSet_Create(VARIPTR *buf, VARIPTR *buf_end, void *pool,
-                         struct GAMEANIMSYS_s *sys);
 
 // FUNCTION: LEGOBATMAN 0x006630d0
 void *GizSpecial_ReserveBuffer(void *world_ptr) {
@@ -347,8 +340,8 @@ void *GizSpecial_ReserveBuffer(void *world_ptr) {
         buf, buf_end,
         world->current_level->max_gizspecials * sizeof(GIZSPECIAL));
     for (i32 i = 0; i < world->current_level->max_gizspecials; i++)
-      sys->specials[i].anim_set =
-          GameAnimSet_Create(buf, buf_end, sys->pool, world->game_anim_sys);
+      sys->specials[i].anim_set = GameAnimSet_Create(
+          buf, buf_end, (GAMEANIMOBJPOOL_s *)sys->pool, world->game_anim_sys);
     buf->addr = (buf->addr + 3) & ~3;
   }
   return world->giz_special_sys;

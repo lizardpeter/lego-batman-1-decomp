@@ -1,6 +1,8 @@
 // nu2api/numath/numaths_unk.cpp: the TU after the nutrig_gen.cpp anchor
 // (0x006900c0); NuVecMag is inlined into NuVecDist, so they share it.
 
+#include "numaths_unk_api.h"
+
 #include "../nu2api_types.h"
 #include "../nucore/nufile.h"
 #include "nufloat.h"
@@ -8,6 +10,9 @@
 #include "numath_types.h"
 #include "nutrig.h"
 #include "nuvec4.h"
+
+#include "../nucore/nupad_gen_api.h"
+#include "nuvec_unk_api.h"
 
 // Same-TU copy: NuVecDist only matches with this inlined, not hand-expanded.
 static void NuVecSub(nuvec_s *v, nuvec_s *v0, nuvec_s *v1) {
@@ -37,7 +42,7 @@ f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d) {
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006904d0
-f32 NuVecXZDist(NUVEC *v0, NUVEC *v1, NUVEC *d) {
+extern "C" f32 NuVecXZDist(NUVEC *v0, NUVEC *v1, NUVEC *d) {
   NUVEC dist;
 
   if (d != NULL) {
@@ -409,8 +414,6 @@ f32 NuVecDot(NUVEC *a, NUVEC *b);
 
 // from saga-pc nu2api/numath_includes.cpp
 
-void NuVecScale(NUVEC *dst, NUVEC *src, f32 scale);
-
 void NuVecAdd(NUVEC *dst, const NUVEC *a, const NUVEC *b);
 
 f32 NuVecDistSqr(NUVEC *v0, NUVEC *v1, NUVEC *delta);
@@ -535,7 +538,6 @@ extern "C" f32 NuLineToLineDist(NUVEC *a, NUVEC *b, NUVEC *c, NUVEC *d) {
                        normal.z * normal.z);
 }
 
-int NuFileWrite(int file, void *data, int size);
 extern "C" i32 nugraphFileLoadGraphOnlyToFile(nugraph_s *graph, i32 file);
 
 // Inlined into nugraphFileSaveGraphOnly; its own copy is in nugraph_gen.cpp.
@@ -580,7 +582,7 @@ i32 NuPlnLine(NUPLANE *plane, NUVEC *s, NUVEC *e, NUVEC *out);
 f32 NuLog10(f32 x);
 f32 NuExp10(f32 x);
 // FUNCTION: LEGOBATMAN 0x00691750
-f32 NuPow(f32 x, f32 y) {
+extern "C" f32 NuPow(f32 x, f32 y) {
   if (x == 0.0f) {
     return 0.0f;
   }

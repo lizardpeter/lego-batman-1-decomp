@@ -1,3 +1,5 @@
+#include "unk_0058b6d0_api.h"
+
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -7,6 +9,17 @@
 #include "edtools/edref_unk.h"
 #include "gameapi_types.h"
 #include <stdio.h>
+
+#include "../nu2api/gamelib/listman_gen_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
+#include "../nu2api/nu3d/unk_00702160_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "unk_00584780_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00588d80
@@ -53,8 +66,6 @@ static void NuVecAddInline(f32 *out, f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x00589030
 static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 #include "../nu2api/numath/nuvec.h"
-void FUN_006eaf90(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
-                  nuvec_s *a4, nuvec_s *a5);
 void FUN_006eb080(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
                   nuvec_s *a4, nuvec_s *a5);
 // GLOBAL: LEGOBATMAN 0x029f1b4c
@@ -91,7 +102,7 @@ static void FUN_00588d90(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
   g_unk029f1b70 = *q1;
   g_unk029f1b7c = *q3;
   g_unk029f1b88 = *q5;
-  FUN_006eaf90(q0, q1, q2, q3, q4, q5);
+  NuRndrSetDirectionalLightsPS(q0, q1, q2, q3, q4, q5);
 }
 
 // FUNCTION: LEGOBATMAN 0x00588e50
@@ -109,8 +120,6 @@ static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec4.h"
 
-extern i32 NuRndrSetSpecularLightPS(const NUVEC *direction,
-                                    const NUVEC4 *intensity);
 i32 NuRndrSetAmbientLightPS(NUVEC *colour);
 
 // GLOBAL: LEGOBATMAN 0x029f1b40
@@ -171,9 +180,6 @@ extern struct nulsthdr_s *rtl_dynamic_pool;
 extern int rtl_dynamic_max;
 // GLOBAL: LEGOBATMAN 0x00a37470
 static int rtl_dynamic_cnt = 0;
-
-struct nulnkhdr_s *NuLstGetByIdx(struct nulsthdr_s *list, int index);
-void NuLstFree(struct nulnkhdr_s *node);
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec4.h"
@@ -1173,15 +1179,14 @@ struct RtlDynLightUnk {
 // GLOBAL: LEGOBATMAN 0x0095e248
 static u16 rtl_uid_unk = 1;
 struct nulstnode_s;
-nulstnode_s *NuLstAllocTail(struct nulsthdr_s *list);
 
 // FUNCTION: LEGOBATMAN 0x0058b120
-int RtlDynamicAllocUnk(void) {
+extern "C" int rtlDynamicAlloc(void) {
   RtlDynLightUnk *light;
   if (rtl_dynamic_pool == 0) {
     return -1;
   }
-  light = (RtlDynLightUnk *)NuLstAllocTail(rtl_dynamic_pool);
+  light = (RtlDynLightUnk *)NuLstAllocTail((nulst_s *)rtl_dynamic_pool);
   if (light != 0) {
     light->px = light->py = light->pz = 0.0f;
     light->inner = 1.0f;
@@ -1231,9 +1236,10 @@ int RtlDynamicAllocUnk(void) {
 // FUNCTION: LEGOBATMAN 0x0058b230
 extern "C" void rtlDynamicFree(int id) {
   if (rtl_dynamic_pool != 0 && id >= 0 && id < rtl_dynamic_max) {
-    struct nulnkhdr_s *light = NuLstGetByIdx(rtl_dynamic_pool, id);
+    struct nulnkhdr_s *light =
+        (nulnkhdr_s *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
     if (light != 0) {
-      NuLstFree(light);
+      NuLstFree((nulstnode_s *)light);
       --rtl_dynamic_cnt;
     }
   }
@@ -1291,15 +1297,15 @@ typedef struct RTL_LIGHT { // size 0x8c
 struct RtlDirectionEntry;
 extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, u32 user_id);
 // FUNCTION: LEGOBATMAN 0x0058b270
-i32 rtlDynamicAllocTemplate(char *set, i32 user_id) {
+extern "C" i32 rtlDynamicAllocTemplate(char *set, i32 user_id) {
   i32 template_id;
   i32 id;
   RTL_LIGHT *light;
   template_id = rtlFindByUserId((RtlDirectionEntry *)set, user_id);
   if (template_id >= 0) {
-    id = RtlDynamicAllocUnk();
+    id = rtlDynamicAlloc();
     if (id >= 0) {
-      light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+      light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
       *light = ((RTL_LIGHT *)(set + 4))[template_id];
       return id;
     }
@@ -1314,7 +1320,7 @@ i32 rtlDynamicSetType(i32 id, i32 type) {
     return 0;
   }
   if ((u32)(type - 1) <= 8) {
-    light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+    light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
     if (light != NULL) {
       light->type = (u8)type;
       return 1;
@@ -1329,7 +1335,7 @@ i32 rtlDynamicSetPos(i32 id, NUVEC *position) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL && position != NULL) {
     light->position = *position;
     return 1;
@@ -1343,7 +1349,7 @@ i32 FUN_0058b370(i32 id, NUVEC *position) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL && position != NULL) {
     *position = light->position;
     return 1;
@@ -1359,7 +1365,7 @@ i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL) {
     light->inner_radius = inner;
     light->outer_radius = inner > outer ? inner : outer;
@@ -1376,7 +1382,7 @@ i32 rtlDynamicSetColours(i32 id, NUVEC *colour, NUVEC *secondary) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light == NULL || (colour == NULL && secondary == NULL)) {
     return 0;
   }
@@ -1398,7 +1404,7 @@ i32 rtlDynamicEnable(i32 id, i32 enabled) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL) {
     previous = !light->disabled;
     light->disabled = enabled == 0;
@@ -1415,7 +1421,7 @@ i32 rtlDynamicSetDirection(i32 id, NUVEC *direction) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  light = (RTL_LIGHT *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  light = (RTL_LIGHT *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL && direction != NULL) {
     light->direction = *direction;
     return 1;
@@ -1428,7 +1434,8 @@ i32 Unk_0058b540(i32 id, f32 value) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  RtlDynLightUnk *light = (RtlDynLightUnk *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  RtlDynLightUnk *light =
+      (RtlDynLightUnk *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL) {
     *(u16 *)&light->w82 = (u16)(value * 65535.0f);
     return 1;
@@ -1441,7 +1448,8 @@ i32 Unk_0058b5b0(i32 id, f32 value) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  RtlDynLightUnk *light = (RtlDynLightUnk *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  RtlDynLightUnk *light =
+      (RtlDynLightUnk *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL) {
     value = 0.0f > (value < 2.0f ? value : 2.0f)
                 ? 0.0f
@@ -1457,7 +1465,8 @@ i32 Unk_0058b690(i32 id, f32 value) {
   if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
     return 0;
   }
-  RtlDynLightUnk *light = (RtlDynLightUnk *)NuLstGetByIdx(rtl_dynamic_pool, id);
+  RtlDynLightUnk *light =
+      (RtlDynLightUnk *)NuLstGetByIdx((nulst_s *)rtl_dynamic_pool, id);
   if (light != NULL) {
     light->f84 = value;
     return 1;
@@ -1582,17 +1591,17 @@ struct nulsthdr_s {       // size 0x20
 };
 typedef struct nulsthdr_s NULSTHDR;
 
-NULNKHDR *NuLstGetNext(NULSTHDR *list, NULNKHDR *node);
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058b6e0
 i32 rtlResetDynamic(void) {
   if (rtl_dynamic_pool != NULL) {
-    NULNKHDR *entry = NuLstGetNext(rtl_dynamic_pool, NULL);
+    NULNKHDR *entry =
+        (nulnkhdr_s *)NuLstGetNext((nulst_s *)rtl_dynamic_pool, NULL);
     while (entry != NULL) {
-      NULNKHDR *next = NuLstGetNext(rtl_dynamic_pool, entry);
-      NuLstFree(entry);
+      NULNKHDR *next = (nulnkhdr_s *)NuLstGetNext((nulst_s *)rtl_dynamic_pool,
+                                                  (nulstnode_s *)entry);
+      NuLstFree((nulstnode_s *)entry);
       entry = next;
     }
     rtl_dynamic_cnt = 0;
@@ -1906,7 +1915,6 @@ void FUN_0058ba30(RTL_SET *set, VARIPTR *buffer, void *buffer_end) {
 extern i32 g_unk0095e234;
 // GLOBAL: LEGOBATMAN 0x00851084
 extern const f32 g_unk00851084;
-void Unk_00588c70(char *path);
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 
 static inline void RtlVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
@@ -1975,10 +1983,6 @@ void *FUN_0058bd60(const char *path, u32 *buffer, void *buffer_end) {
 
 extern nuvec_s g_unk009695f8;
 
-int NuFileOpen(char *path, int mode);
-int NuFileWrite(int file, void *data, int size);
-void NuFileClose(int file);
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058bf20
@@ -1994,7 +1998,7 @@ void rtlSaveSet(char *path, RTL_SET *set) {
 Unk0058b970Owner *Unk_0058bf60(void) { return g_unk00a37420; }
 
 // FUNCTION: LEGOBATMAN 0x0058bf70
-void rtlResetEx(char *o, i32 flag) {
+extern "C" void rtlResetEx(char *o, i32 flag) {
   nuvec_s zero;
   zero.x = 0.0f;
   zero.y = 0.0f;
@@ -2225,7 +2229,6 @@ extern "C" i32 rtlGetDirection(RtlDirectionEntry *entries, u32 index,
 
 extern i32 rtltimer1;
 extern f32 rtltimer1adv;
-void NuTimeBarSlotReset(i32 a, i32 b);
 
 static __inline void NuVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
 
@@ -2488,7 +2491,8 @@ static RTL_LIGHT *GetNextRTL(RTL_SET *set, RTL_LIGHT *light, i8 *indices,
       ++light;
     }
   } else {
-    light = (RTL_LIGHT *)(NuLstGetNext(rtl_dynamic_pool, (NULNKHDR *)(light)));
+    light = (RTL_LIGHT *)((nulnkhdr_s *)NuLstGetNext(
+        (nulst_s *)rtl_dynamic_pool, (nulstnode_s *)(light)));
   }
   return light;
 }
@@ -2536,12 +2540,9 @@ struct RtlSrchView {
   u32 pad5[(0x2ec - 0x2dc) / 4];
 };
 extern char DAT_0086841c[];
-void rtlResetEx(void *a, i32 b);
 static void FUN_0058cc00(RTL_SET *set, RTL_DATA *data, NUVEC *position,
                          NUMTX *view, NUMTX *projection, i32 identity,
                          i32 spots, i32 mode);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, const char *value);
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 
 struct RtlGridView {
   i32 enabled; // 0x00
@@ -2556,7 +2557,6 @@ struct RtlGridView {
 // GLOBAL: LEGOBATMAN 0x00a37494
 static RtlGridView *dbg_rtlindex = 0;
 extern "C" f32 NuFsqrt(f32 f);
-void NuVec4MtxTransform(NUVEC4 *out, const NUVEC *v, const NUMTX *m);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // FUNCTION: LEGOBATMAN 0x0058cc00
@@ -2593,7 +2593,7 @@ static void FUN_0058cc00(RTL_SET *set, RTL_DATA *data, NUVEC *position,
       }
     }
   } else {
-    light = (RTL_LIGHT *)NuLstGetNext(rtl_dynamic_pool, NULL);
+    light = (RTL_LIGHT *)NuLstGetNext((nulst_s *)rtl_dynamic_pool, NULL);
   }
   if (identity < 0) {
     restricted = 0;
@@ -2902,15 +2902,15 @@ static void FUN_0058dad0(RtlSrchView *data) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058dce0
-void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d, void *e, f32 f,
-                      i32 g) {
+extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
+                                 void *e, f32 f, i32 g) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, DAT_0086841c);
+  NuTimeBarSlotBegin(0, 6, (i32)DAT_0086841c);
   if (p == 0) {
     p = &buf;
-    rtlResetEx(p, 1);
+    rtlResetEx((char *)p, 1);
   } else {
-    rtlResetEx(p, 0);
+    rtlResetEx((char *)p, 0);
     if (p->f84 != 0 && ((RtlSrchView *)p->f84)->f6a != p->fac) {
       p->f84 = 0;
       p->f94 = 0.0f;
@@ -2932,12 +2932,12 @@ void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d, void *e, f32 f,
 void FUN_0058dde0(void *a, RtlSrchView *p, NUMTX *d, NUMTX *e, void *mtx,
                   void *identity, f32 scale, i32 h) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, DAT_0086841c);
+  NuTimeBarSlotBegin(0, 6, (i32)DAT_0086841c);
   if (p == 0) {
     p = &buf;
-    rtlResetEx(p, 1);
+    rtlResetEx((char *)p, 1);
   } else {
-    rtlResetEx(p, 0);
+    rtlResetEx((char *)p, 0);
     if (p->f84 != 0 && ((RtlSrchView *)p->f84)->f6a != p->fac) {
       p->f84 = 0;
       p->f94 = 0.0f;
@@ -2975,7 +2975,6 @@ extern f32 g_unkadf700;
 extern f32 g_unkadf704;
 // GLOBAL: LEGOBATMAN 0x00adf708
 extern f32 g_unkadf708;
-i32 FUN_00703d20(void *obj, void *v, void *out, void *axes);
 
 // FUNCTION: LEGOBATMAN 0x0058df00
 i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
@@ -2984,7 +2983,7 @@ i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
   i32 i;
   i32 j;
   i32 hit = 0;
-  rtlResetEx(p, 1);
+  rtlResetEx((char *)p, 1);
   if (a != 0) {
     rtlApplySetScale(a, (RtlSrchView *)p, v, 0, (void *)-1, 1.0f, 0);
     if (p->o0 != 0 && p->o0->kind != 3 && p->o0->kind != 8) {
@@ -3004,7 +3003,7 @@ i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
     }
   }
   if (obj != 0) {
-    hit = FUN_00703d20(obj, v, out, axes);
+    hit = NuIrradianceApply(obj, (nuvec_s *)v, out, axes);
     if (hit != 0) {
       for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
@@ -3211,10 +3210,11 @@ struct RtlUpdView {
 void FUN_0058e6f0(RtlUpdView *view, f32 v) {
   g_unk00a37484 = v;
   if (rtl_dynamic_pool != 0 && g_unk_0095e230 != 0) {
-    NULNKHDR *n = NuLstGetNext(rtl_dynamic_pool, NULL);
+    NULNKHDR *n = (nulnkhdr_s *)NuLstGetNext((nulst_s *)rtl_dynamic_pool, NULL);
     while (n != NULL) {
       RtlProcessLightPrivate((RTL_LIGHT *)n, v);
-      n = NuLstGetNext(rtl_dynamic_pool, n);
+      n = (nulnkhdr_s *)NuLstGetNext((nulst_s *)rtl_dynamic_pool,
+                                     (nulstnode_s *)n);
     }
   }
   if (view != NULL) {
@@ -3438,8 +3438,10 @@ void edrtlCalculateBurnout(BURN_SET *set, f32 *threshold, f32 *intensity,
 // FUNCTION: LEGOBATMAN 0x0058ed40
 #include <string.h>
 // from saga-pc gameapi/rtl.cpp
-void edrtlCalculateBurnoutEx(BURN_SET *set, BURN_PARAMETERS *parameters,
-                             NUVEC *camera_position, f32 frame_time) {
+extern "C" void edrtlCalculateBurnoutEx(BURN_SET *set,
+                                        BURN_PARAMETERS *parameters,
+                                        NUVEC *camera_position,
+                                        f32 frame_time) {
   memcpy(parameters, &set->parameters, sizeof(*parameters));
   edrtlCalculateBurnout(set, &parameters->threshold, &parameters->intensity,
                         &parameters->dispersion, camera_position, frame_time);
@@ -3460,7 +3462,6 @@ extern "C" void EdFileSetReadWrongEndianess(i32 value);
 extern "C" i32 EdFileReadInt(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" i32 EdFileClose(void);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 // from saga-pc gameapi/rtl.cpp (edrtlBurnoutLoadSet)
 // FUNCTION: LEGOBATMAN 0x0058ed80

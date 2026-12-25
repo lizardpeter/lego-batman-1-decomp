@@ -5,6 +5,8 @@
 #include "../numath/nutrig_unk.h"
 #include "nu3d_types.h"
 
+#include "unk_0069c890_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00698530
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -250,7 +252,6 @@ struct Unk699740Uniform {
   i32 register_index; // 0x14
 };
 struct ShaderUniformRecord;
-ShaderUniformRecord *NuShaderUniformGetByString(const char *name);
 class Unk699740Interp {
 public:
   const char *getDefineMarker(const Unk699740Var &v);

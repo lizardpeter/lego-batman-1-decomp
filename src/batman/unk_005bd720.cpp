@@ -1,6 +1,8 @@
 // batman/unk_005bd720.cpp: TU of unknown name; saga keeps this code in
 // legoapi/menus/screens/gamestructure.cpp (Mac: PauseGame .. Game_Configure).
 
+#include "unk_005bd720_api.h"
+
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/nustring.h"
@@ -14,6 +16,24 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
+
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/carrying_unk_api.h"
+#include "../gameapi/cutscene_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005d4570_api.h"
+#include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "levels_unk_api.h"
+#include "pc/nusound_api.h"
+#include "text_unk_api.h"
+#include "unk_0051e910_api.h"
 
 // Header statics: this TU's copies (Game_Configure inlines NuFabs).
 // FUNCTION: LEGOBATMAN 0x005bd700
@@ -38,14 +58,8 @@ public:
   static InteractiveDisplay *GetTransitioningDisplay();
 };
 
-void Unk0070a4c0(i32 a);
-void NuSound3StopRumble(void);
-extern "C" void NewMenuBatte(i32 a, i32 b, i32 c);
 #include "../gameapi/timer_unk.h"
-void ResetTimer(TIMER *timer, f32 reset_time);
 struct nuvec_s;
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void Unk0051f530(i32 pad_index);
 
 // GLOBAL: LEGOBATMAN 0x00ad7400
 extern i32 memcard_autosaveenabled;
@@ -76,7 +90,7 @@ void PauseGame(i32 pad_index) {
   if (InteractiveDisplayManager::GetTransitioningDisplay() != NULL)
     return;
   Paused = 1;
-  Unk0070a4c0(1);
+  NuPause(1);
   music_man.SetFader(0.0f, 0.5f);
   music_man.PauseTrack(0x10);
   NuSound3StopRumble();
@@ -89,7 +103,7 @@ void PauseGame(i32 pad_index) {
   DoubleScoreTime = 0.0f;
   ResetTimer(&JoinInTimer, 0.0f);
   pause_i_pad = pad_index;
-  Unk0051f530(pad_index);
+  PcInput_SetCtrlStringPlayer(pad_index);
   for (i32 i = 0; i < 8; i++) {
     if (Player[i] != NULL) {
       Player[i]->f120c = 0.0f;
@@ -116,7 +130,7 @@ void NetworkSyncPause() {
     NeedScreenGrab(1);
   Paused = 1;
   CutInstEndCount = 0;
-  Unk0070a4c0(1);
+  NuPause(1);
   NewMenuBatte(g_unk00963090, 0, -1);
   ResetTimer(&PauseTimer, 0.0f);
   music_man.SetFader(0.0f, 0.5f);
@@ -142,18 +156,15 @@ extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ab094c
 extern void (*ResumeGame_ExtraCodeFn)(void);
 
-void MenuRememberCursor(GAMEMENU_s *menu);
 void MenuReset(void);
-void Unk005d50e0(void);
-void Unk00647eb0(void);
 
 // from saga legoapi/menus/screens/gamestructure.cpp
 // FUNCTION: LEGOBATMAN 0x005bdb90
 void ResumeGame(i32 play_sound) {
   Paused = 0;
   NetPaused = 0;
-  Unk0070a4c0(0);
-  MenuRememberCursor(&GameMenu[GameMenuLevel]);
+  NuPause(0);
+  MenuRememberCursor((menu_s *)&GameMenu[GameMenuLevel]);
   MenuReset();
   music_man.SetFader(1.0f, 0.5f);
   music_man.ResumeTrack(0x10);
@@ -161,8 +172,8 @@ void ResumeGame(i32 play_sound) {
     GameAudio_PlaySfx(0x4a, NULL, 0, 0);
   if (ResumeGame_ExtraCodeFn != NULL)
     ResumeGame_ExtraCodeFn();
-  Unk005d50e0();
-  Unk00647eb0();
+  Unk_ClearHintFloat_005d50e0();
+  FUN_00647eb0();
 }
 
 // FUNCTION: LEGOBATMAN 0x005bdc20
@@ -259,9 +270,7 @@ extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00a958c4
 extern nugscn_s *vehicle_scene;
 
-void WorldInfo_Dump(WORLDINFO_s *world);
 void DumpAreaData(i32 mode, i32 last_area);
-void NuGScnRemove(nugscn_s *scene);
 void BackDrop_Dump();
 
 // FUNCTION: LEGOBATMAN 0x005bdd10
@@ -273,15 +282,15 @@ i32 Game_Exit(i32 last_area) {
       WorldInfo_Dump(&WorldInfo[1]);
     DumpAreaData(1, last_area);
     if (g_unk00a958b4 != NULL)
-      NuGScnRemove(g_unk00a958b4);
+      NuGScnRemove((Unk007325c0Obj *)g_unk00a958b4);
     if (big_icon_scene != NULL)
-      NuGScnRemove(big_icon_scene);
+      NuGScnRemove((Unk007325c0Obj *)big_icon_scene);
     if (area_scene != NULL)
-      NuGScnRemove(area_scene);
+      NuGScnRemove((Unk007325c0Obj *)area_scene);
     if (things_scene != NULL)
-      NuGScnRemove(things_scene);
+      NuGScnRemove((Unk007325c0Obj *)things_scene);
     if (vehicle_scene != NULL)
-      NuGScnRemove(vehicle_scene);
+      NuGScnRemove((Unk007325c0Obj *)vehicle_scene);
     BackDrop_Dump();
     return last_area;
   }
@@ -297,14 +306,11 @@ extern i32 g_unk00aca430;
 // GLOBAL: LEGOBATMAN 0x00aca43c
 extern i32 g_unk00aca43c;
 
-i32 CutScenePlayer_Active(void);
-LEVELDATA_s *Area_FindStatusLevel(AREADATA_s *area, i32 *index);
-
 // FUNCTION: LEGOBATMAN 0x005bddc0
 LEVELDATA_s *CanSaveAndExit(WORLDINFO_s *world) {
   if (GAMEDEMO == 0 && SuperStory == 0 && world->area != NULL &&
       (world->area->flags & 0x146) == 0 && Mission_Active(NULL) == NULL &&
-      ChallengeMode == 0 && Arcade == 0 && CutScenePlayer_Active() == 0 &&
+      ChallengeMode == 0 && Arcade == 0 && (i32)CutScenePlayer_Active() == 0 &&
       Game_AreaSave != NULL && Game_AreaSave[world->i124].area_complete != 0 &&
       (g_unk00aca430 > 0 || g_unk00aca43c != 0))
     return Area_FindStatusLevel(world->area, NULL);
@@ -379,7 +385,6 @@ i32 Game_AutoSaving() {
 }
 
 struct GAMECAMERA_s;
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 
 // GLOBAL: LEGOBATMAN 0x00960314
 extern i32 BonusWinner;
@@ -408,8 +413,6 @@ void InitChallenge(i32 area) {
   g_unk00aca434 = 0;
 }
 
-void ResetGameMessages(void);
-
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00ab088c
@@ -437,7 +440,6 @@ typedef struct MENU_s {
   f32 menu_time; // 0x00
 } MENU_s;
 
-void CompleteLevel(WORLDINFO_s *world);
 void PlaySfx(char *name, nuvec_s *position);
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
@@ -511,11 +513,7 @@ void MenuDrawEndChallenge(MENU_s *menu) {
   DrawMiniKitCount(minikittime, MiniKitScale, g_unk00aca438, 10);
 }
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00ab0970
 extern char VersionName[64];
@@ -526,7 +524,7 @@ void LoadVersionName(char *file) {
   if (parser != NULL) {
     if (NuFParGetLine(parser) != 0 && NuStrLen(parser->line_buf) < 64)
       NuStrCpy(VersionName, parser->line_buf);
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
 }
 
@@ -534,7 +532,7 @@ void LoadVersionName(char *file) {
 extern i32 g_unk00ab090c;
 
 // FUNCTION: LEGOBATMAN 0x005be300
-i32 TrueHeroBarActive() {
+u32 TrueHeroBarActive() {
   i32 mode = GAMEDEMO == 0 ? FreePlay : 0;
   if (SuperStory == 0 && ChallengeMode == 0 && Mission_Active(NULL) == NULL &&
       Arcade == 0 && g_unk00960894->area != NULL &&
@@ -626,6 +624,6 @@ void Game_Configure(char *file, variptr_u *buf, variptr_u buf_end,
         g_unk00adf738 = NuFabs(NuFParGetFloat(parser));
       }
     }
-    NuFParDestroy(parser);
+    NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   }
 }

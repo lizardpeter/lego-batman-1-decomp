@@ -1,6 +1,8 @@
 // gameapi/menu_unk.cpp: menu system setup (saga legoapi/menus/screens/
 // gamemenuall.cpp); after AIBugPit.cpp, before apisave.c. File name unproven.
 
+#include "menu_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -8,6 +10,11 @@
 #include "gameapi_types.h"
 #include <stdio.h>
 #include <string.h>
+
+#include "../batman/unk_0051e910_api.h"
+#include "../nu2api/nu3d/unk_00528cb0_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006bec30
@@ -68,7 +75,6 @@ extern NUMTL *MenuFadeMtl;
 
 NUMTL *NuMtlCreate(i32 count);
 void NuMtlUpdate(NUMTL *mtl);
-void FUN_0051fd10(i32 unk);
 
 extern i32 g_shadowMethod;
 extern i32 g_menuShadowsLocked;
@@ -400,7 +406,7 @@ void MenuInitialiseEx(MENUFNINFO *menu_info, i32 menu_id_count,
   MenuFadeMtl->attribs.vertex_colour = 1;
   MenuFadeMtl->attribs.alpha_mode = 1;
   NuMtlUpdate(MenuFadeMtl);
-  FUN_0051fd10(-1);
+  NudxInput_SetMenuInput(-1);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad69d0
@@ -525,7 +531,7 @@ void MenuReset(void) {
   GameMenu[0].menu = -1;
   MenuSFX = -1;
   GameMenuLevel = 0;
-  FUN_0051fd10(-1);
+  NudxInput_SetMenuInput(-1);
 }
 
 // Keeps the header-static copies above alive until their real callers are
@@ -548,7 +554,6 @@ void Unk_InlineUser_Hs_006bed60(f32 *v, i32 i) {
 extern const char *g_pcStringTable[40];
 // GLOBAL: LEGOBATMAN 0x009d58f0
 extern i32 g_pcStringsInit;
-void PCInitStrings(void);
 
 // FUNCTION: LEGOBATMAN 0x006bed90
 static const char *Unk_006bed90(i32 id) {
@@ -591,7 +596,7 @@ void MenuRegisterSoundFX(int a, int b, int c, int d) {
 // does not compile yet: C2039: 'memory_x' : is not a member of 'MENUFNINFO_s'
 
 // from saga-pc gameapi/gamemenuall.cpp
-void MenuRememberCursor(MENU *menu) {
+extern "C" void MenuRememberCursor(MENU *menu) {
   if (menu->menu == -1) {
     return;
   }
@@ -617,12 +622,12 @@ extern i32 CurrentMenuId;
 typedef void (*MENUEXITFN)(MENU *);
 
 // FUNCTION: LEGOBATMAN 0x006bf620
-MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused) {
+extern "C" MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused) {
   MENU *menu = 0;
   i32 index;
   i32 selected = -1;
   i32 previous_index;
-  FUN_0051fd10(1);
+  NudxInput_SetMenuInput(1);
   CurrentMenuId = menu_id;
   for (index = 0; index < MenusUsed; index++) {
     if ((i32)MenuInfo[index].data[0] == menu_id) {
@@ -739,7 +744,7 @@ void BackupMenu(void) {
     MenuA = 0;
     MenuValidated = 0;
     if (level == 0) {
-      FUN_0051fd10(-1);
+      NudxInput_SetMenuInput(-1);
     }
   }
 }
@@ -772,7 +777,7 @@ void BackupMenuNoFn(void) {
       MenuSFX = g_menuback_sfx;
     }
     if (level == 0) {
-      FUN_0051fd10(-1);
+      NudxInput_SetMenuInput(-1);
     }
     MenuA = 0;
     MenuAlpha = 0.0f;
@@ -1834,7 +1839,6 @@ extern void NuStringTableSetBank(unsigned int value);
 extern void NuStringTableSetFormat(int value);
 extern int NuStringTableLoadCSV(char *filepath, VARIPTR *buf, VARIPTR buf_end,
                                 char *label, char *language);
-extern unsigned short *NuStringTableGetByName(char *name);
 extern unsigned short *g_txt_GAMENAME;
 extern unsigned short *g_txt_GAMETITLE;
 extern unsigned short *g_txt_GAMESUBTITLE;
@@ -1894,9 +1898,7 @@ extern unsigned short *g_txt_PC_NOTENOUGHSPACE;
 extern unsigned short *g_txt_PC_CONTROLLERREMOVED;
 
 struct PrimMtl;
-void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
 // FUNCTION: LEGOBATMAN 0x006c10f0
 i32 Unk_006c10f0(void) { return MenuValidated != 0 ? g_unk00ad72f0 : 0; }
 

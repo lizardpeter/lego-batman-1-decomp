@@ -1,6 +1,8 @@
 // batman/unk_005b9e30.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005b9e30_api.h"
+
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -9,6 +11,23 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_004db8b0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005b9e30
 static f32 NuFabs(f32 f);
@@ -90,7 +109,6 @@ typedef struct LEVERPROGRESS_s {
 // GLOBAL: LEGOBATMAN 0x00960050
 extern char *Lever_OutputName;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 
@@ -127,7 +145,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005b9fd0
@@ -195,7 +212,6 @@ i32 Levers_Load(void *world_ptr, void *unused) {
 // GLOBAL: LEGOBATMAN 0x0096004c
 extern i32 g_unk0096004c; // lever platform type
 
-extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
 
 // FUNCTION: LEGOBATMAN 0x005ba330
@@ -317,16 +333,7 @@ extern i32 g_unk009cabf4;
 
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
-f32 Unk_AnimEndFrame0070b990(void *anim);
-void EvalAnim(nuhspecial_s *sp, f32 frame, numtx_s *m, i32 a);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-void Unk_SpecialDrawAtAlpha006edd70(nuhspecial_s *sp, numtx_s *mtx, f32 alpha);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-i32 AddGameDebris(void *system, i32 type, nuvec_s *position);
-void Unk_005b2480(WORLDINFO_s *world, nuvec_s *pos, i32 rx, i32 rz, f32 scale,
-                  f32 alpha, i32 a, i32 b);
 
 // FUNCTION: LEGOBATMAN 0x005ba620
 void Levers_Draw(void *world_ptr, void *unused, f32 dt) {
@@ -363,7 +370,7 @@ void Levers_Draw(void *world_ptr, void *unused, f32 dt) {
       special[i] = &world->lev_objs[anim_ids[i]].special;
       ia[i] = NuSpecialGetInstAnim(special[i]);
       if (special[i] != NULL && ia[i] != NULL)
-        frames[i] = Unk_AnimEndFrame0070b990(
+        frames[i] = NuAnimEndFrameOld(
             special[i]->scene->instance_animation_data[ia[i]->anim_ix]);
     } else {
       special[i] = NULL;
@@ -444,13 +451,14 @@ void Levers_Draw(void *world_ptr, void *unused, f32 dt) {
         status = g_unk0096322c;
       if (!(lever->state & 3) && lever->pull == 0.0f) {
         if (world->lev_objs[g_unk00963224].active)
-          Unk_SpecialDrawAtAlpha006edd70(
-              &world->lev_objs[g_unk00963224].special, &mtx_c, ready_alpha);
+          NuSpecialDrawAtAlpha(&world->lev_objs[g_unk00963224].special, &mtx_c,
+                               ready_alpha);
       }
     } else {
       status = g_unk0096322c;
       if (lever->pull == 0.0f && ParticlesPerSecond(0.5f, FRAMETIME) > 0)
-        AddGameDebris(g_unk00960894->p138, g_unk0096661c, &lever->pos68);
+        AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, g_unk0096661c,
+                      &lever->pos68);
     }
 
     if (world->lev_objs[status].active && !lever->b8)
@@ -458,8 +466,8 @@ void Levers_Draw(void *world_ptr, void *unused, f32 dt) {
 
     if (lever->fac > 0.0f) {
       Lever_GetAbsTargetPos(lever, &pos);
-      Unk_005b2480(world, &pos, lever->s90, lever->s92, lever->fac, 1.0f, -1,
-                   -1);
+      FloorTarget_Draw(world, &pos, lever->s90, lever->s92, lever->fac, 1.0f,
+                       -1, -1);
     }
   }
 
@@ -552,7 +560,6 @@ void Levers_ClearProgress(void *world, void *progress_ptr) {
   }
 }
 
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 i32 ActivePlayerInRange(nuvec_s *position, f32 range_squared, f32 *out);
 
 // FUNCTION: LEGOBATMAN 0x005bae50
@@ -657,7 +664,6 @@ void Levers_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 }
 
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x005bb1a0
@@ -853,14 +859,8 @@ extern u32 g_unk0095f730; // special button
 // GLOBAL: LEGOBATMAN 0x00960e08
 extern i32 g_unk00960e08;
 
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
-void Unk_ObjAction00402685(void *a, void *obj, i32 b, i32 c, i32 d, i32 e);
-i32 Unk_objInNetWaitContext004019ba(void *obj, i32 context);
-i32 Unk_ObjLandReady005cfd10(void *obj);
 NULISTLNK *NuListGetHead(NULISTHDR *list);
 i32 Unk_0062bf50(void *obj, i32 kind);
-void Unk_0062c880(void *obj, LEVER *lever, i32 kind);
-LEVER *Unk_0062c340(void *obj);
 void Hint_SetComplete(i32 hint);
 
 // FUNCTION: LEGOBATMAN 0x005bb620
@@ -894,7 +894,7 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
           if (obj->p1144 == NULL || !(obj->p1144[0x14] & 1)) {
             Lever_Reset(obj->lever);
             obj->context = -1;
-            Unk_ObjAction00402685(NULL, obj, 1, 0, 0, 1);
+            ObjHitObj(NULL, (GameObject_s *)obj, 1, 0, 0, 1);
           }
         }
       } else if (obj->f98c >= 0.25f) {
@@ -919,8 +919,8 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
     return;
   if (obj->context == g_unk009605c0)
     return;
-  if (!Unk_ObjLandReady005cfd10(obj) &&
-      !Unk_objInNetWaitContext004019ba(obj, g_unk00960540))
+  if (!ObjLandReady((char *)obj) &&
+      !NetCharMatches((NetCharView *)obj, g_unk00960540))
     return;
   if (!(obj->b1fc & 0x80) && obj->b1420 != 10)
     return;
@@ -936,15 +936,15 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
       f32 range = (obj->radius + 0.25f) * lever->f84;
       range = range * range;
       if (distance < range)
-        Unk_0062c880(obj, lever, 0x1d);
+        FUN_0062c880((char *)obj, (i32)lever, 0x1d);
     }
   }
   if (obj->b1420 != 10) {
     lever = NULL;
     if (obj->pb64 != NULL && obj->bb82 == 0x1d)
-      lever = Unk_0062c340(obj);
+      lever = (LEVER_s *)Unk0062c340_Func((Unk0062c340 *)obj);
   }
-  if (Unk_objInNetWaitContext004019ba(obj, g_unk00960540)) {
+  if (NetCharMatches((NetCharView *)obj, g_unk00960540)) {
     obj->f98c -= FRAMETIME;
     if (obj->f98c <= 0.0f) {
       obj->context = -1;
@@ -954,7 +954,7 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
   if (lever == NULL)
     return;
   if (!(obj->pad->buttons8 & g_unk0095f730) &&
-      !Unk_objInNetWaitContext004019ba(obj, g_unk00960540))
+      !NetCharMatches((NetCharView *)obj, g_unk00960540))
     return;
   obj->context = g_unk00960540;
   obj->lever = lever;

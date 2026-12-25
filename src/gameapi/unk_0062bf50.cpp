@@ -1,10 +1,25 @@
 // gameapi/, file unknown (between rtleditor.cpp and listman_gen.cpp by link
 // order).
 
+#include "unk_0062bf50_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+
+#include "../batman/text_unk_api.h"
+#include "../batman/unk_0042dc90_api.h"
+#include "../batman/unk_005a63c0_api.h"
+#include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamemessages_unk_api.h"
+#include "gizdig_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "unk_0063feb0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062be60
@@ -57,7 +72,6 @@ typedef struct MISSIONSYS_s {
 extern MISSIONSYS *MissionSys;
 
 struct TIMER_s;
-void ResetTimer(TIMER_s *timer, float time);
 
 struct SHADOWMTL_s {
   u8 pad0[0x40];
@@ -88,7 +102,6 @@ struct SHADOWMTL_s {
 // GLOBAL: LEGOBATMAN 0x00acd7f4
 extern SHADOWMTL_s *CharShadowMtl;
 
-SHADOWMTL_s *Unk00727dd0(i32 count);
 u16 NuTexRead(char *name, variptr_u *buffer, variptr_u buffer_end);
 void NuMtlUpdate(SHADOWMTL_s *mtl);
 
@@ -454,15 +467,13 @@ struct Unk0062c3c0Obj {
   u8 index;
 };
 
-extern i32 GizDig_ObjAnimComplete(void *obj);
-
 // FUNCTION: LEGOBATMAN 0x0062c3c0
 Unk0062c3c0Target *FUN_0062c3c0(Unk0062c3c0Obj *o) {
   Unk0062c3c0Target *t = o->target;
   if (t != 0 && g_unk00964bd4[o->index].v[0] == 0xa) {
     u32 f = t->flags;
     if ((f & 1) && (f & 2) && t->f70 == 0 && t->f3c == 0 && t->f40 == 0 &&
-        GizDig_ObjAnimComplete(t) == 0) {
+        GizDig_ObjAnimComplete((DigUserView_s *)t) == 0) {
       return t;
     }
     o->target = 0;
@@ -548,14 +559,13 @@ struct Unk0062c4c0Obj {
   char padb80[2];
   u8 index;
 };
-i32 FUN_005a7b30(Unk0062c4c0Target *t);
 
 // FUNCTION: LEGOBATMAN 0x0062c4c0
 Unk0062c4c0Target *FUN_0062c4c0(Unk0062c4c0Obj *o) {
   Unk0062c4c0Target *t = o->target;
   if (t != 0 && g_unk00964bd4[o->index].v[0] == 0xc) {
     u8 f = t->flags;
-    if ((f & 1) == 0 || (f & 2) == 0 || FUN_005a7b30(t) == 0) {
+    if ((f & 1) == 0 || (f & 2) == 0 || Unk5a7b30((Unk5a7b30Obj *)t) == 0) {
       o->target = 0;
       o->fb6c = 0.0f;
       o->fb68 = 0;
@@ -641,8 +651,6 @@ static char *FUN_0062c5e0(char *obj) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
-PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
-i32 NewRayCastScaleYMask(nuvec_s *a, nuvec_s *b, f32 x, f32 y, i32 z, u32 mask);
 extern "C" i32 TerrainPlatId(void);
 extern const f64 g_unk00851018;
 
@@ -811,10 +819,6 @@ struct Unk62c8e0AddMsg {
   u8 b4f;
 };
 
-void *AddGameMessage(char *text, nuvec_s *position, f32 scale,
-                     nuvec_s *target_position, f32 target_scale, u8 red,
-                     u8 green, u8 blue, u32 flags, f32 duration);
-void *AddGameMsg(Unk62c8e0AddMsg *msg);
 void FUN_005f25e0(void *msg);
 void FUN_005d4220(void *msg);
 extern char g_unk00859b84[];
@@ -949,7 +953,7 @@ void FUN_0062c8e0(char *arg) {
                                  48.0 +
                              80.0) *
                    (o->fb6c / g_unk00964bc4));
-          AddGameMsg(&msg);
+          AddGameMsg((ADDGAMEMSG_s *)&msg);
         }
       }
     } else if (f & 0x10) {
@@ -993,7 +997,7 @@ void Unk_InlineUser_0062d010(f32 *v, f32 a) { Unk_0062d010(v, a, a, a, a); }
 // FUNCTION: LEGOBATMAN 0x0062d030
 void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
   buffer->addr = (buffer->addr + 3) & ~3;
-  CharShadowMtl = Unk00727dd0(1);
+  CharShadowMtl = (SHADOWMTL_s *)NuMtlCreate3D(1);
   CharShadowMtl->f54 = 1.0f;
   CharShadowMtl->f58 = 1.0f;
   CharShadowMtl->f5c = 1.0f;
@@ -1201,8 +1205,6 @@ extern i32 g_shadowMethod;
 extern i32 g_unk009604ec, g_unk009604f0, g_unk009604f4;
 
 struct Unk42e480;
-f32 FUN_0042e480(Unk42e480 *o);
-void FUN_007328a0(f32 *p, f32 r, i32 a, u16 b, u16 c, u16 d);
 
 // FUNCTION: LEGOBATMAN 0x0062d440
 void FUN_0062d440(void) {
@@ -1276,7 +1278,7 @@ void FUN_0062d440(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062d7b0
-void Unk_0062d7b0(void) {}
+void Unk_0062d7b0(char *) {}
 
 // FUNCTION: LEGOBATMAN 0x0062db70
 void Mission_Clear(MISSIONSYS *ms) {
@@ -1327,8 +1329,6 @@ i32 Mission_CurrentState(MISSIONSYS *ms) {
   return 0;
 }
 
-i32 Collection_Got(i32 id);
-
 // FUNCTION: LEGOBATMAN 0x0062dc00
 i32 Missions_PartyAvailable(MISSIONSYS *ms) {
   i32 i;
@@ -1350,10 +1350,6 @@ i32 Missions_PartyAvailable(MISSIONSYS *ms) {
 struct MISSIONDATA_s { // saga-pc legoapi/world/mission.h
   i16 find_character;
 };
-
-GameObject_s *FindGameObject(i32 character_id, u32 required_flags,
-                             i32 alive_only, i32 vehicle_only,
-                             i32 non_level_only);
 
 struct UnkMissionEntry {
   char pad[0x10];

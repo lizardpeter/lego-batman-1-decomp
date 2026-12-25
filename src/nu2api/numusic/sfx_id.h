@@ -4,4 +4,4 @@
 
 #include "../nucore/common.h"
 
-extern "C" i32 GetSfxId(const char *name);
+#include "sfx_unk_api.h"

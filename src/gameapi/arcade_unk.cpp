@@ -1,5 +1,7 @@
 // gameapi/arcade_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "arcade_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include <stddef.h>
 
@@ -11,6 +13,12 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "gameapi_types.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "gamemessages_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "menu_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00648080
@@ -31,8 +39,6 @@ f32 FRAMETIME;
 float SeekLinearF(float current, float target, float step);
 
 TIMER GameTimer;
-
-void GameAudio_PlaySfx(i32, nuvec_s *, i32, i32);
 
 struct ARCADE_MODE_s {
   i16 *text;
@@ -65,8 +71,6 @@ extern i16 tMODE;
 extern i16 tPLAY;
 
 ARCADEITEM_s ArcadeItem = {&tLEVEL, 0, 1, 0, &tMODE, 0, 7, 0, &tPLAY, 0, 5};
-
-i32 Players_BothActive();
 
 // FUNCTION: LEGOBATMAN 0x00648140
 bool ArcadeBothPlayersActive(void) { return Players_BothActive() != 0; }
@@ -134,7 +138,6 @@ void Arcade_UpdatePanel(i32 paused) {
   }
 }
 
-i32 Players_BothActive();
 void Arcade_AwardPoint(i32 player_index, i32 a, i32 extra);
 
 // GLOBAL: LEGOBATMAN 0x00aca440
@@ -209,11 +212,8 @@ extern i32 g_unk009631b0;
 extern i32 g_unk009631ac;
 extern void *GameCam;
 void SetBonusWinner(i32 player);
-void NewMenuBatte(i32, i32, i32);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flag);
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
 void GameCam_NewShake(void *camera, f32 amount, f32 duration, f32 extra);
-void *AddGameMsg(ArcMsg *message);
 
 // FUNCTION: LEGOBATMAN 0x00648390
 void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
@@ -274,7 +274,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
   message.target_scale = 2.1f;
   message.flags = 0x4028;
   message.duration = 2.0f;
-  AddGameMsg(&message);
+  AddGameMsg((ADDGAMEMSG_s *)&message);
   if (reset_score != 0) {
     return;
   }
@@ -300,12 +300,12 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
   message.special = &WORLD->lev_objs[icon].special;
   message.flags = 0x14120;
   message.duration = 2.5f;
-  AddGameMsg(&message);
+  AddGameMsg((ADDGAMEMSG_s *)&message);
   {
     i32 marker = player_index == 0 ? g_unk009631b0 : g_unk009631ac;
     if (WORLD->lev_objs[marker].active != 0) {
       message.special = &WORLD->lev_objs[marker].special;
-      AddGameMsg(&message);
+      AddGameMsg((ADDGAMEMSG_s *)&message);
     }
   }
 }

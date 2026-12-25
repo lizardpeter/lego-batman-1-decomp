@@ -4,8 +4,10 @@
 
 1. **An exe built from source.** The functions are done, the program is not: nothing defines most of the global
    variables, and many functions are declared differently from file to file. In order:
-   1. Unify the declarations of functions `src/` already defines. Needs no exe, and the byte check catches mistakes.
-   2. Give every function one name everywhere, so callers link to the definition.
+   1. One declaration per function, in the defining file's `_api.h` (`AGENTS.md`, Declarations). Done for the free
+      functions whose type is settled. Left: methods called through a partial copy of their class, calls with more or
+      fewer arguments than the definition has, and functions that get inlined until their file is split.
+   2. One definition per struct, in a shared header, in place of the partial copies.
    3. Define the globals with their original values. Most start as zero. For the others the demo has 94% of
       the values (`docs/demo.md`); the target's exe is needed for the rest and to confirm them.
    4. Link with the original's libraries, resources and import list, then compare section by section and run it.

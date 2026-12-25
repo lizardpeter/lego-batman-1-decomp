@@ -1,8 +1,14 @@
 // gameapi/unk_005d77c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005d77c0_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005d77c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -361,8 +367,6 @@ extern Unk5d8480Mtl *g_unk00ac6f6c;
 extern Unk5d8480Mtl *g_unk00ac6f54;
 // GLOBAL: LEGOBATMAN 0x00961054
 extern f32 g_unk00961054;
-i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix,
-                         void *material);
 
 #define STREAK_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define STREAK_ALPHA(c, t)                                                     \
@@ -409,7 +413,7 @@ void DrawStreaks(void) {
       vertices[index].v = v;
       vertices[index + 1].v = v;
     }
-    NuRndrTriStrip3dClip(vertices, vertex_count, 0,
+    NuRndrTriStrip3dClip((NURND_VERTEX3D *)vertices, vertex_count, 0,
                          header->flags != 0 ? g_unk00ac6f54 : g_unk00ac6f6c);
   }
 }
@@ -454,7 +458,6 @@ struct Unk5d8480Mtl {
   char pad9a[0x270 - 0x9a];
   u32 flags270;
 };
-extern "C" Unk5d8480Mtl *NuMtlCreate3D(i32 count);
 void NuMtlUpdate(Unk5d8480Mtl *mtl);
 i32 NuTexRead(char *path, u32 *cursor, void *tex);
 extern u32 g_unk00ac6f68_u;
@@ -465,7 +468,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
   g_unk00ac6f50_u = (*cursor + 3) & 0xfffffffc;
   g_unk00ac6f68_u = (g_unk00ac6f50_u + 0x7403) & 0xfffffffc;
   *cursor = g_unk00ac6f68_u + 0x400;
-  g_unk00ac6f6c = NuMtlCreate3D(1);
+  g_unk00ac6f6c = (Unk5d8480Mtl *)NuMtlCreate3D(1);
   g_unk00ac6f6c->flags40 &= 0xfffffcff;
   g_unk00ac6f6c->flags40 &= 0xfffff3ff;
   g_unk00ac6f6c->f70 = 1.0f;
@@ -482,7 +485,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
   g_unk00ac6f6c->flags270 |= 0x100000;
   g_unk00ac6f6c->flags270 |= 0x4000;
   NuMtlUpdate(g_unk00ac6f6c);
-  g_unk00ac6f54 = NuMtlCreate3D(1);
+  g_unk00ac6f54 = (Unk5d8480Mtl *)NuMtlCreate3D(1);
   g_unk00ac6f54->flags40 &= 0xfffffcff;
   g_unk00ac6f54->flags40 &= 0xfffff3ff;
   g_unk00ac6f54->f70 = 1.0f;

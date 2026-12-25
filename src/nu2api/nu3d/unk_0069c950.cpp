@@ -1,6 +1,8 @@
 // nu2api/nu3d/unk_0069c950.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0069c950_api.h"
+
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 
@@ -67,7 +69,7 @@ void NuShaderObjectBaseCreate(NUSHADEROBJECTBASE *shader) {
 
 // from saga nu2api/nu3d/nushaderobjectbase.cpp
 // FUNCTION: LEGOBATMAN 0x0069c9c0
-void NuShaderObjectBaseDestroy(NUSHADEROBJECTBASE *shader) {
+extern "C" void NuShaderObjectBaseDestroy(NUSHADEROBJECTBASE *shader) {
   shader->field1 = 0;
 }
 

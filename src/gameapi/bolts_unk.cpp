@@ -1,5 +1,7 @@
 // gameapi/bolts_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "bolts_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -18,6 +20,27 @@
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nurand.h"
 #include "gameapi_types.h"
+
+#include "../batman/move_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_00430b90_api.h"
+#include "../batman/unk_005a63c0_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamepads_unk_api.h"
+#include "gizmoblowups_unk_api.h"
+#include "playeritems_unk_api.h"
+#include "sfx_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_00584780_api.h"
+#include "utilities_unk_api.h"
 
 void FUN_006921e0(NUMTX *m, i32 *a);
 
@@ -184,8 +207,6 @@ BOLTTYPE_s GlobalBoltType_Default = {"null", 4.0f, 2.0f, 0.0f, 0.125f, 1.0f, 0.1
 #include "../nu2api/numath/numtx.h"
 
 typedef struct nufpar_s NUFPAR;
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
 
 #include "../nu2api/nu3d/nuhspecial.h"
 
@@ -269,8 +290,6 @@ typedef i32 NUANG;
 
 void FindAnglesXY(NUVEC *, u16 *, u16 *);
 
-i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern "C" i32 TerrainPlatId(void);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
@@ -535,9 +554,6 @@ struct BoltSlotFind {
   char pad104[0x138 - 0x104];
 };
 
-extern "C" i32 LineIntersectSphere(NUVEC *origin, NUVEC *direction,
-                                   NUVEC *center, f32 radius_squared,
-                                   f32 *distance_squared);
 i32 LineIntersectCircle(nuvec_s *origin, nuvec_s *direction, nuvec_s *center,
                         f32 radius_squared);
 
@@ -651,7 +667,6 @@ i32 Unk_005e9370(Unk5e9370Obj *o) {
 }
 
 struct WORLDINFO_s;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
                                i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
@@ -884,12 +899,6 @@ extern BoltFlagName_s g_unk00961d10[];
 extern BoltTypeKw_s GlobalBoltType_Default;
 // GLOBAL: LEGOBATMAN 0x00961f10
 extern u8 BoltType_ConfigKeywords[];
-
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x005e8700
 // Adds a bolt type to the first free world slot (inlined on the Mac); type in
@@ -1222,11 +1231,6 @@ void BoltSys_FixUpBoltTypes(BTWorld_s *world) {
   }
 }
 
-NUFPAR *NuFParOpen(i32 file_handle);
-i32 NuFileOpen(char *path, i32 mode);
-void NuFileClose(i32 file);
-void NuFParClose(NUFPAR *parser);
-void *GameBufferAlloc(void *buf, void *buf_end, i32 size);
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern i32 g_unk00ab057c;
 
@@ -1248,8 +1252,8 @@ void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end) {
           (void (*)(struct BoltObj_s *, NUVEC *))Bolt_GetShootOrigin_Default;
     if (BoltSys->shoot_direction == 0)
       BoltSys->shoot_direction =
-          (i32 (*)(struct BoltObj_s *, NUVEC *,
-                   struct BoltTypeKw_s *))Bolt_GetShootDirection_Default;
+          (i32(*)(struct BoltObj_s *, NUVEC *,
+                  struct BoltTypeKw_s *))Bolt_GetShootDirection_Default;
   }
   if (BoltSys != 0) {
     file = NuFileOpen(path, 0);
@@ -1264,11 +1268,11 @@ void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end) {
         }
         NuFParClose(parser);
         if (count != 0) {
-          BoltSys->types =
-              (BoltTypeKw_s *)GameBufferAlloc(buf, buf_end, count * 0xb0);
+          BoltSys->types = (BoltTypeKw_s *)GameBufferAlloc(
+              (variptr_u *)buf, (variptr_u *)buf_end, count * 0xb0);
           BoltSys->count = 0;
           parser = NuFParOpen(file);
-          NuFParPushCom(parser, BoltType_ConfigKeywords);
+          NuFParPushCom(parser, (nufpcomjmp_s *)BoltType_ConfigKeywords);
           inside = 0;
           if (parser != 0) {
             while (NuFParGetLine(parser) != 0) {
@@ -1315,7 +1319,6 @@ extern "C" void EdFileSwapEndianess16(void *data);
 
 // NuMemCpy is known not to throw here: the original keeps the write offset in
 // registers across the copies.
-void NuMemCpy(void *destination, const void *source, u32 count) throw();
 extern "C" void EdFileSwapEndianess32(void *data);
 
 struct Unk_005e99d0_s {
@@ -1487,7 +1490,7 @@ void BoltTypes_Configure(BTWorld_s *world, char *config) {
     return;
   }
 
-  NuFParPushCom(parser, BoltType_ConfigKeywords);
+  NuFParPushCom(parser, (nufpcomjmp_s *)BoltType_ConfigKeywords);
   BoltTypeKw_s type;
   i32 reading_type = 0;
   while (NuFParGetLine(parser) != 0) {
@@ -1520,7 +1523,7 @@ void BoltTypes_Configure(BTWorld_s *world, char *config) {
       BT_gdeb_moving_count = 0;
     }
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
 }
 
 // Keeps the header-static copies above alive until their real callers are
@@ -1573,8 +1576,6 @@ struct BoltPlayerRef_s {
   u8 pad0[0x112c];
   BoltPad_s *pad112c; // 0x112c
 };
-void KillPart(BoltPart_s *part, i32 reason);
-void NewRumble(nupad_s *pad, f32 strength, i32 unused);
 i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
                               float scale_a, nuvec_s *position_b,
                               float radius_b, float scale_b);
@@ -1624,7 +1625,7 @@ BoltPart_s *Bolt_HitParts(BOLT *bolt, NUVEC *points, NUVEC *minimum,
         if (BoltSys->hit_part && BoltSys->hit_part(bolt, part) == 1) {
           return part;
         }
-        KillPart(part, reason);
+        KillPart((PART_s *)part, reason);
         return part;
       }
     }
@@ -1646,8 +1647,6 @@ extern u16 temp_yrot;
 // GLOBAL: LEGOBATMAN 0x00ac9ccc
 extern i32 g_unk00ac9ccc;
 i32 qrand();
-BOLT *Bolt_Add(BoltObj_s *owner, NUVEC *position, NUMTX *matrix, i32 type_id,
-               u32 hit_flags);
 
 // FUNCTION: LEGOBATMAN 0x005e8210
 void Bolt_AddDeflectedBolt(BOLT *bolt, NUVEC *incoming, NUVEC *normal,
@@ -1711,11 +1710,6 @@ struct BoltOwner_s {
 extern BTWorld_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ac7390
 extern i32 g_unk00ac7390;
-i32 GizmoSys_BoltHitPlat(void *gizmo_sys, void *world, BOLT *bolt,
-                         u8 *processed);
-BoltBlowup_s *GizmoBlowUp_FindFromPlatID(void *world, i32 platform_id);
-i32 GizmoBlowupBlowup(void *blowup, i32 effects, i32 hit_type, i32 damage,
-                      void *obj, i32 flag);
 void GameCam_HitJudder(void);
 
 // FUNCTION: LEGOBATMAN 0x005e9c00
@@ -1735,10 +1729,11 @@ static i32 Bolt_HitPlatformPrivate(BOLT *bolt, u8 *processed) {
       GameAudio_PlaySfx(0x3b, &bolt->position, 0, 0);
   }
   if ((bolt->hit_flags & 0x800) != 0 &&
-      GizmoSys_BoltHitPlat(*(void **)((u8 *)WORLD + 0x2b0c), WORLD, bolt,
-                           processed) != 0)
+      GizmoSys_BoltHitPlat((GIZMOSYS_s *)*(void **)((u8 *)WORLD + 0x2b0c),
+                           WORLD, (BOLT_s *)bolt, processed) != 0)
     return 1;
-  blowup = GizmoBlowUp_FindFromPlatID(WORLD, bolt->hit_platform);
+  blowup = (BoltBlowup_s *)GizmoBlowUp_FindFromPlatID((WORLDINFO_s *)WORLD,
+                                                      bolt->hit_platform);
   if (blowup != 0) {
     if (g_unk00ac7390 == 0 && blowup->f0a8 != 0)
       return 0;
@@ -1753,9 +1748,9 @@ static i32 Bolt_HitPlatformPrivate(BOLT *bolt, u8 *processed) {
       type = bolt->type;
       if ((type->flags & 0x200000000ULL) != 0) {
         dmg = type->damage;
-        GizmoBlowupBlowup(blowup, 1, 0xe, dmg, 0, 1);
-      } else if (GizmoBlowupBlowup(blowup, 1, 3, dmg = type->damage, 0, 1) ==
-                 0) {
+        GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, 0xe, dmg, 0, 1);
+      } else if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, 3,
+                                   dmg = type->damage, 0, 1) == 0) {
         return 1;
       }
       if (bolt->owner != 0)
@@ -1779,10 +1774,6 @@ static i32 Bolt_HitPlatformPrivate(BOLT *bolt, u8 *processed) {
   }
   return 0;
 }
-
-i32 GizmoBlowUp_Hit(BoltObj_s *owner, NUVEC *points, i32 count, f32 radius,
-                    NUVEC *minimum, NUVEC *maximum, BOLT *bolt, i32 as_bolt,
-                    u8 *hit_flags);
 
 // FUNCTION: LEGOBATMAN 0x005e9e10
 static i32 Bolt_HitBlowupPrivate(BOLT *bolt, NUVEC *points, NUVEC *minimum,
@@ -1820,7 +1811,6 @@ struct BoltWorld_s {
 };
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
-int NuSpecialDrawAt(nuhspecial_s *sp, NUMTX *mtx);
 i32 MatrixReflectionVU0_AXISY(NUMTX *matrix, f32 plane, f32 reflect_y,
                               NUMTX *out);
 // GLOBAL: LEGOBATMAN 0x00ab093c
@@ -1858,26 +1848,17 @@ struct nupad_s;
 i32 Player_HasDeflectBolts(GameObject_s *object);
 i32 Player_HasDoubleBoltDamage_FromBolt(BOLT_s *bolt);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
-void NewRumble(nupad_s *pad, f32 strength, i32 unused);
-void NewBuzz(nupad_s *pad, float duration, i32 unused);
 void GameCam_HitJudder(void);
 struct FlagView;
-u32 Jump_CheckFlags(FlagView *o);
 struct Obj005dfb50;
-i32 CannotKill(Obj005dfb50 *obj);
 struct Unk63a200Obj;
 i32 NewBlockAction(Unk63a200Obj *obj);
-i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
-i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
-              i32 flags, i32 probe, i32 context);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
 void CalculateInterceptVector(NUVEC *origin, NUVEC *target, NUVEC *velocity,
                               f32 speed, NUVEC *out, NUVEC *extra);
 i32 qrand();
-BOLT *Bolt_Add(BoltObj_s *owner, NUVEC *position, NUMTX *matrix, i32 type_id,
-               u32 hit_flags);
 
 // View of the struck object.
 struct BoltHitChar_s {
@@ -2237,15 +2218,9 @@ struct TechnoFlagView;
 i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
                      nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum,
                      f32 radius, u8 *hit_flags);
-u32 Techno_GetFlag25(TechnoFlagView *t);
-extern "C" f32 NewRayCastGetTOFI(void);
 extern "C" void NewTerrHitInfo(u8 *info);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 NewShadowOnPlatform(void);
-extern "C" void AddVariableShotDebrisEffectTimed5(
-    i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta,
-    i32 count, f32 duration, NUMTX *emitter_orientation,
-    NUMTX *particle_orientation, u16 render_priority, i8 timed_flags);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
@@ -2253,8 +2228,6 @@ f32 FindReflectionNoPlatforms(nuvec_s *position);
 i32 Bolt_HitGameObject(BOLT *bolt, BoltObj_s *object, NUVEC *points,
                        NUVEC *minimum, NUVEC *maximum, f32 radius,
                        u8 *hit_flags);
-i32 FUN_005eb160(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum,
-                 f32 radius, u8 *hit_flags);
 
 // FUNCTION: LEGOBATMAN 0x005ec120
 void Bolts_Update(BTWorld_s *world) {
@@ -2789,19 +2762,14 @@ struct BoltItemType_s {
 };
 
 struct PLAYERITEMTYPE_s;
-PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
-i32 ObjHitObj_Flags(GameObject_s *object);
 void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position,
                                 NUVEC *emitter_momentum,
                                 NUVEC *particle_momentum, i32 count);
-extern "C" f32 NewRayCastGetTOFI(void);
 struct GIZMOSYS_s;
 struct Unk0048acaBolt;
 i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
                      nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum,
                      f32 radius, u8 *hit_flags);
-i32 FUN_005eb160(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum,
-                 f32 radius, u8 *hit_flags);
 
 // FUNCTION: LEGOBATMAN 0x005eb160
 i32 FUN_005eb160(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum,

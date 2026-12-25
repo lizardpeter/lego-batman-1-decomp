@@ -1,5 +1,8 @@
 // batman/job_occlusion.cpp (anchors 0x0073bbc0 and 0x0073c770).
 // This TU is unoptimized in the original (frame pointers, spilled locals).
+
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
 #pragma optimize("", off)
 
 // FUNCTION: LEGOBATMAN 0x0073bd30
@@ -68,14 +71,15 @@ int JobOccGet2Bits(const unsigned char *bits, unsigned int index) {
   return (bits[index >> 2] >> ((index & 3) << 1)) & 3;
 }
 
-void Unk00684e50(float *, float *, float *);
-void Unk00684ed0(float *, float *, float *);
-
 // FUNCTION: LEGOBATMAN 0x0073bd60
-void JobOccUnk0073bd60(float *a, float *b, float *c) { Unk00684ed0(a, b, c); }
+void JobOccUnk0073bd60(float *a, float *b, float *c) {
+  NuVecMin((nuvec_s *)a, (nuvec_s *)b, (nuvec_s *)c);
+}
 
 // FUNCTION: LEGOBATMAN 0x0073bd80
-void JobOccUnk0073bd80(float *a, float *b, float *c) { Unk00684e50(a, b, c); }
+void JobOccUnk0073bd80(float *a, float *b, float *c) {
+  NuVecMax((nuvec_s *)a, (nuvec_s *)b, (nuvec_s *)c);
+}
 
 // Transform a 3-vector by a 4x4 matrix (16 floats, m[col*4+row]) into a
 // 4-vector. FUNCTION: LEGOBATMAN 0x0073be70
@@ -210,7 +214,6 @@ unsigned char JobOccPointInQuad(const float *p, JobOccVecB *quad) {
   return (unsigned char)count;
 }
 
-void Unk006e2090(void *ptr, const char *file, int line);
 struct JobOccSrc {
   const JobOccVec *verts; // 0x0, 4 clip-space points per item
   int unk4;
@@ -388,7 +391,7 @@ void JobOccRun(JobOccJob *job) {
     n++;
     pos++;
   }
-  Unk006e2090(buffer, ".\\job_occlusion.cpp", 0x124);
+  NuMemFreeFn(buffer, ".\\job_occlusion.cpp", 0x124);
 }
 
 // Empty functions at the end of the TU's address neighbourhood.

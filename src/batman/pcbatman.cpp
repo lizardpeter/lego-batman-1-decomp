@@ -1,7 +1,16 @@
+#include "pcbatman_api.h"
+
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/saveload_unk_api.h"
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "unk_0051e910_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00404330
@@ -318,24 +327,19 @@ void PC_CONTROL_SCREEN::BeginFadeOut(i32) { phase = PC_CONTROL_FADE_OUT; }
 
 extern "C" void PcInputResetMouseMotion();
 
-extern "C" i32 PcInputHashAuxiliaryBindings();
-
 extern "C" i32 PcInputMixConfigurationHash(i32 previous, i32 value);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/control_setup.cpp
 // FUNCTION: LEGOBATMAN 0x004047e0
 i32 PC_CONTROL_SCREEN::HashConfiguration(void) {
-  i32 hash = PcInputHashAuxiliaryBindings();
+  i32 hash = PcInput_HashAuxiliaryBindings();
   hash = PcInputMixConfigurationHash(hash, (u32)keyboard_deadzone);
   for (i32 i = 0; i < 4; ++i) {
     hash = PcInputMixConfigurationHash(hash, (u32)deadzone[i]);
   }
   return hash;
 }
-
-i32 PcInput_ScanForAnyInput(u32 excluded, u8 kinds, i32 *kind, i32 *value,
-                            i32 skip_active);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/control_setup.cpp
@@ -375,11 +379,7 @@ extern "C" void PcInputSetDeadzone(i32 port, i32 value);
 
 extern "C" void PcInputSetAlternateDeadzone(i32 port, i32 value);
 
-extern "C" void PcInputCopyBindings(i32 port, i32 to_auxiliary, i32 bank);
-
 extern "C" void PcInputStageAuxiliaryConfig(i32 port, i32 bank, i32 key);
-
-extern "C" void PcInputSaveConfiguration();
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/control_setup.cpp
@@ -396,7 +396,7 @@ void PC_CONTROL_SCREEN::SaveConfiguration(void) {
     if (PcInput_PortIsKeyboard(port)) {
       PcInputSetAlternateDeadzone(port, (i32)keyboard_deadzone);
     }
-    PcInputCopyBindings(port, 0, i);
+    PcInputCopyCapture(port, 0, i);
     PcInputStageAuxiliaryConfig(port, i, i);
   }
   if (changed) {
@@ -506,7 +506,7 @@ void PC_CONTROL_SCREEN::AdvanceSelection(PC_CONTROL_ROW *row) {
   }
 }
 
-struct VUFNT;
+typedef struct vufnt_s VUFNT;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
 extern VUFNT *g_unk029f3f30;
 struct PcFontGlyph {
@@ -576,16 +576,14 @@ u32 PC_CONTROL_SCREEN::ScaleAlpha(f32 alpha, u32 colour) {
   return ((u32)scaled << 24) | (colour & 0xffffff);
 }
 
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
 
 // FUNCTION: LEGOBATMAN 0x00404f30
 void PC_CONTROL_SCREEN::DrawDeadzone(f32 x, f32 y, f32 z, f32 width, f32 height,
                                      f32 brightness, f32 alpha,
                                      f32 deadzone_value) {
   u32 colour = ScaleAlpha(alpha * opacity, 0x40c88080);
-  FUN_006f5b20(13, 5, material);
+  FUN_006f5b20(13, 5, (PrimMtl *)material);
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(x - width, y - height, z);
   NuPrim2DAddCLR(colour);
@@ -599,7 +597,7 @@ void PC_CONTROL_SCREEN::DrawDeadzone(f32 x, f32 y, f32 z, f32 width, f32 height,
   f32 half_height = (f32)(height * 0.5);
   f32 offset = 0.0f;
   i32 a = (i32)(alpha * 96.0);
-  FUN_006f5b20(14, 5, material);
+  FUN_006f5b20(14, 5, (PrimMtl *)material);
   colour = ScaleAlpha(opacity, (a << 24) | 0xc8c8c8);
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(x - width, y, z);
@@ -628,7 +626,7 @@ void PC_CONTROL_SCREEN::DrawDeadzone(f32 x, f32 y, f32 z, f32 width, f32 height,
   NuPrimFlushCount();
   offset = (f32)(width * deadzone_value / 100.0);
   colour = ScaleColour(brightness, opacity, 0x400000c8);
-  FUN_006f5b20(13, 5, material);
+  FUN_006f5b20(13, 5, (PrimMtl *)material);
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(x - offset, y - half_height, z);
   NuPrim2DAddCLR(colour);
@@ -640,16 +638,14 @@ void PC_CONTROL_SCREEN::DrawDeadzone(f32 x, f32 y, f32 z, f32 width, f32 height,
   NuPrimFlushCount();
 }
 
-void FUN_006f5b20(i32 a, i32 b, void *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
 
 // FUNCTION: LEGOBATMAN 0x00405430
 void PC_CONTROL_SCREEN::DrawBarMeter(f32 x, f32 y, f32 z, f32 width, f32 height,
                                      f32 brightness, f32 bars, f32 level) {
   f32 base = height * 0.5f;
   u32 colour = ScaleAlpha(opacity * brightness, 0x40c88080);
-  FUN_006f5b20(13, 5, material);
+  FUN_006f5b20(13, 5, (PrimMtl *)material);
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(x - width, y - base, z);
   NuPrim2DAddCLR(colour);
@@ -668,7 +664,7 @@ void PC_CONTROL_SCREEN::DrawBarMeter(f32 x, f32 y, f32 z, f32 width, f32 height,
   for (; i < count; ++i) {
     colour = ScaleColour((i * 0.05000000074505806 + brightness), opacity,
                          0x804040c8);
-    FUN_006f5b20(13, 5, material);
+    FUN_006f5b20(13, 5, (PrimMtl *)material);
     NuPrim2DAddCLR(colour);
     NuPrim2DAddXYZ(left, y - base, z);
     NuPrim2DAddCLR(colour);
@@ -727,8 +723,6 @@ u32 PC_CONTROL_SCREEN::HashString(const char *string) {
   }
   return hash;
 }
-
-void TextDecode(char *source, u8 *destination);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/control_setup.cpp
@@ -903,8 +897,7 @@ void PC_CONTROL_SCREEN::RefreshItems(void) {
             item->label = 0x2a;
           }
         }
-        i32 (*filter)(i32, i32) =
-            (i32 (*)(i32, i32))PcInput_GetValue_0051ff80();
+        i32 (*filter)(i32, i32) = (i32(*)(i32, i32))PcInput_GetValue_0051ff80();
         if (filter) {
           if (!filter(ports[0], item->command)) {
             item->flags |= 0x20;
@@ -965,7 +958,6 @@ extern u32 PcControlHeld[2];
 // GLOBAL: LEGOBATMAN 0x009be478
 extern u32 PcControlPressed[2];
 }
-extern "C" i32 PcInput_GetCtrlStringPlayer();
 extern "C" i32 NuKeyboard(i32 key);
 extern "C" i32 PcInput_RemapVirtualKeyboard(i32 port, i32 slot);
 void PcInput_SelectConfiguration(i32 a, i32 b, i32 c);
@@ -979,7 +971,6 @@ extern "C" i32 PcInputCapturedPort(void);
 extern "C" void PcInputSetCapturedPort(i32 port);
 extern "C" void PcInputSuppressKeyOne(u8 key);
 extern "C" void PcInputResetMouseMotion(void);
-extern "C" i32 NuPadGetDeadzoneByPortPS(i32 port);
 extern "C" i32 PcInputAlternateDeadzone(i32 port);
 void PcInput_Call520220(i32 a, i32 b);
 void NuPadMapPlayerToPort(i32 player, i32 port);
@@ -1449,13 +1440,6 @@ i32 PC_CONTROL_SCREEN::Update(FRAME_PAD *first, FRAME_PAD *second, f32 dt) {
   return active;
 }
 
-extern "C" void NuQFntSetPointSize(struct vufnt_s *font, f32 w, f32 h);
-extern "C" f32 NuQFntHeight(struct vufnt_s *font);
-extern "C" void NuQFntSet(struct vufnt_s *font);
-extern "C" void NuQFntSetScale(struct vufnt_s *font, f32 x, f32 y);
-extern "C" void NuQFntSetScale2d(struct vufnt_s *font, f32 x, f32 y);
-extern "C" f32 NuQFntBaseline(struct vufnt_s *font);
-f32 FUN_007106b0(struct vufnt_s *font, char *string);
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 extern "C" i32 PcControlWrapText(char *string, f32 max_width);
@@ -1475,7 +1459,7 @@ f32 PC_CONTROL_SCREEN::DrawText(char *string, f32 x, f32 y, f32 z,
   f32 baseline = NuQFntBaseline(font);
   y += baseline;
   if (wrap != 0.0f) {
-    f32 length = FUN_007106b0(font, string);
+    f32 length = NuQFntStringWidthUTF8Unk((QFntUtf8Unk *)font, string);
     if (length > wrap) {
       scale_x = wrap * scale_x / length;
     }
@@ -1539,10 +1523,6 @@ void PC_CONTROL_SCREEN::DrawQueuedText(f32 delta) {
   }
 }
 
-extern "C" void NuQFntPushPrintMode(u32 mode);
-extern "C" void NuQFntPopPrintMode(void);
-extern "C" void NuQFntPushCoordinateSystem(i32 mode);
-extern "C" void NuQFntPopCoordinateSystem(void);
 void SetUnk00ad7470(i32 v);
 // GLOBAL: LEGOBATMAN 0x0099efe4
 extern f32 TextScaleX;
@@ -1870,7 +1850,6 @@ i32 PcControlUpdate(struct FRAME_PAD *first, struct FRAME_PAD *second,
 void PcControlDraw(void) { PcControlScreen.Draw(); }
 
 i32 NuPadGetPort(i32 i);
-extern "C" i32 NuPadGetDeadzoneByPortPS(i32 port);
 extern "C" i32 PcInputAlternateDeadzone(i32 port);
 extern "C" void PcInputSuppressKeyOne(u8 key);
 void PcInput_Call520220(i32 a, i32 b);
@@ -1906,7 +1885,7 @@ void PC_CONTROL_SCREEN::Initialize(i32 count, i32 player, i32 resolve_bank,
     if (ports[i] == -1) {
       ports[i] = saved_ports[i];
     } else {
-      PcInputCopyBindings(ports[i], 1, i);
+      PcInputCopyCapture(ports[i], 1, i);
       deadzone[i] = (f32)NuPadGetDeadzoneByPortPS(ports[i]);
       if (PcInput_PortIsKeyboard(ports[i])) {
         keyboard_deadzone = (f32)PcInputAlternateDeadzone(ports[i]);

@@ -1,11 +1,17 @@
 // nu2api/nuwin32/d3dCalls_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "d3dCalls_unk_api.h"
+
 #include "../nucore/common.h"
 #include "../nucore/nufile.h"
 #include <d3d9.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <windows.h>
+
+#include "../nu3d/unk_00528e10_api.h"
+#include "../nucore/numem_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
 
 extern void *g_unk009d08d8;
 extern i32 PCDeviceLastResult;
@@ -15,12 +21,6 @@ extern "C" i32 __stdcall D3DXCreateTextureFromFileInMemoryEx(
     void *information, void *palette, void **resource);
 
 extern "C" i32 __stdcall Unk_0076a146(void *device, u32 a, u32 b, u32 c);
-
-extern "C" i64 NuFileSize(char *filepath);
-extern "C" void *NuFileLoad(char *filepath);
-extern "C" void NuMemFreeFn(void *p, const char *file, i32 line);
-extern void NudxFw_D3DBeginCriticalSection(void);
-extern void NudxFw_D3DEndCriticalSection(void);
 
 // FUNCTION: LEGOBATMAN 0x00531230
 extern "C" void PCDeviceLoadFileLockedUnk(char *path, u32 c) {
@@ -46,10 +46,9 @@ extern "C" i32 __stdcall D3DXCreateFontA(void *device, i32 height, u32 width,
                                          u32 char_set, u32 output_precision,
                                          u32 quality, u32 pitch_and_family,
                                          const char *face_name, void **font);
-extern "C" i32 __stdcall
-D3DXCreateEffectFromFileA(void *device, const char *path, const void *defines,
-                          void *include, u32 flags, void *pool, void **effect,
-                          void **errors);
+extern "C" i32 __stdcall D3DXCreateEffectFromFileA(
+    void *device, const char *path, const void *defines, void *include,
+    u32 flags, void *pool, void **effect, void **errors);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nuwin32/d3dCalls.cpp
@@ -114,10 +113,6 @@ extern "C" void PCDeviceUnk005313f0(u32 a, u32 b, u32 c) {
   PCDeviceLastResult = Unk_0076a164(g_unk009d08d8, a, b, c);
 }
 
-extern "C" i64 NuFileSize(char *filepath);
-extern "C" void *NuFileLoad(char *filepath);
-extern "C" void NuMemFreeFn(void *p, const char *file, i32 line);
-
 // FUNCTION: LEGOBATMAN 0x00531410
 extern "C" void PCDeviceLoadFileUnk(char *path, u32 c) {
   u32 size = (u32)NuFileSize(path);
@@ -163,7 +158,6 @@ extern "C" void PCDeviceToggleStateCache(void) {
 }
 
 extern "C" const char *WINAPI DXGetErrorString9A(HRESULT hr);
-int NuFileWrite(int file, void *data, int size);
 
 // FUNCTION: LEGOBATMAN 0x00531670
 extern "C" void NuPCSaveSurfaceToFile(const char *prefix,

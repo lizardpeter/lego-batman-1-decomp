@@ -9,6 +9,10 @@
 #include "shader_alloc_unk.h"
 #include <stddef.h>
 
+#include "../numath/nuvec4_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
+#include "unk_00694a00_api.h"
+
 // FUNCTION: LEGOBATMAN 0x006951b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -280,8 +284,6 @@ struct Unk6954e0Ent {
   char data[0x40];
 };
 extern Unk6954e0Ent g_unk0099af10[];
-void ShaderParamSetValuesByIndex(void *table, i32 index, i32 first, i32 count,
-                                 const f32 *values);
 extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count);
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
@@ -301,7 +303,8 @@ void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
     if ((uniform->mode == 0 || uniform->mode == 2) && FUN_006930a0() != NULL) {
       char *bound = FUN_006930a0();
       if (*(i16 *)(bound + idx * 12 + 0x1c) >= 0) {
-        ShaderParamSetValuesByIndex(FUN_006930a0(), idx, 0, 1, data);
+        ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
+                                    0, 1, data);
       }
     }
     return;
@@ -343,7 +346,8 @@ void Unk695430Mgr::FUN_00695610(u32 idx, u32 off, f32 *data) {
     if (e->mode == 0 || e->mode == 2) {
       if (FUN_006930a0() != 0 &&
           *(i16 *)(FUN_006930a0() + idx * 12 + 0x1c) >= 0) {
-        ShaderParamSetValuesByIndex(FUN_006930a0(), idx, off, 1, data);
+        ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
+                                    off, 1, data);
       }
     }
     return;
@@ -384,7 +388,8 @@ void Unk695430Mgr::FUN_00695760(u32 idx, u32 first, i32 count, f32 *data) {
     if (e->mode == 0 || e->mode == 2) {
       if (FUN_006930a0() != 0 &&
           *(i16 *)(FUN_006930a0() + idx * 12 + 0x1c) >= 0) {
-        ShaderParamSetValuesByIndex(FUN_006930a0(), idx, first, count, data);
+        ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
+                                    first, count, data);
       }
     }
     return;
@@ -415,9 +420,6 @@ void Unk695430Mgr::FUN_00695760(u32 idx, u32 first, i32 count, f32 *data) {
   }
 }
 
-void FUN_00694740(void *table, i32 index, i32 first, i32 count,
-                  const f32 *values);
-
 // FUNCTION: LEGOBATMAN 0x00695920
 void Unk695430Mgr::FUN_00695920(u32 idx, u32 first, i32 count, f32 *data) {
   Unk6954e0Ent *e = &g_unk0099af10[idx];
@@ -432,7 +434,8 @@ void Unk695430Mgr::FUN_00695920(u32 idx, u32 first, i32 count, f32 *data) {
     if (e->mode == 0 || e->mode == 2) {
       if (FUN_006930a0() != 0 &&
           *(i16 *)(FUN_006930a0() + idx * 12 + 0x1c) >= 0) {
-        FUN_00694740(FUN_006930a0(), idx, first, count, data);
+        FUN_00694740((ShaderParamTableView *)FUN_006930a0(), idx, first, count,
+                     data);
       }
     }
     return;

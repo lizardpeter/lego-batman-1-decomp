@@ -1,9 +1,14 @@
 // nu2api/nucore/bgproc_unk.cpp: background process list, between
 // nufile_gen.cpp (0x006e0830) and nufile_pc.cpp (0x006e3430).
 
+#include "bgproc_unk_api.h"
+
+#include "../gamelib/listman_gen_api.h"
+#include "../nu3d/unk_00593480_api.h"
+#include "nupad_gen_api.h"
+
 struct nulst_s;
 struct nulstnode_s;
-nulstnode_s *NuLstGetNext(nulst_s *list, nulstnode_s *node);
 
 // GLOBAL: LEGOBATMAN 0x00b03c68
 nulst_s *bgProcList;
@@ -59,8 +64,6 @@ struct bgvar_s {
     char *string_value;
   } value;
 };
-
-nulstnode_s *NuLstAllocTail(nulst_s *list);
 
 // FUNCTION: LEGOBATMAN 0x006e2b10
 BGPROCREQ *bgPostRequestV(void *fn, void *param, int first_type, ...) {
@@ -141,9 +144,6 @@ BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size) {
   return req;
 }
 
-void NuLstFree(nulstnode_s *node);
-void NuFmvCriticalSection(int unk, int enter);
-
 // The request being run is read through volatile: the main thread flags it.
 #define BGACTIVE ((volatile BGPROCREQ *)bgProcActive)
 typedef void bgprocfn(volatile BGPROCREQ *req);
@@ -164,13 +164,13 @@ static DWORD WINAPI bgThreadMain(LPVOID param) {
       g_bgFrozen = 0;
     }
     if (bgProcActive) {
-      NuFmvCriticalSection(0, 1);
+      NuFmvLock(0, 1);
       BGACTIVE->done = 1;
       if (BGACTIVE->fn)
         ((bgprocfn *)BGACTIVE->fn)(BGACTIVE);
       if (BGACTIVE->param)
         ((bgprocfn *)BGACTIVE->param)(BGACTIVE);
-      NuFmvCriticalSection(0, 0);
+      NuFmvLock(0, 0);
     }
     EnterCriticalSection(&g_bgCritSec);
     if (bgProcActive)
@@ -271,7 +271,7 @@ int bgProcIsBgThread(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e3010
-void bgSuspendMain(void) {
+extern "C" void bgSuspendMain(i32) {
   if (bgProcList && (bgProcActive || NuLstGetNext(bgProcList, 0)))
     Sleep(1);
 }

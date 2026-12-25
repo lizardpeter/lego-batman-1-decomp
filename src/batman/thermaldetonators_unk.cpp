@@ -14,6 +14,23 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/area_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/unk_00584780_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "aiconditions_unk_api.h"
+#include "move_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_00415b90_api.h"
+#include "unk_00501900_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004f9c20
 static f32 NuSinApprox(i32 angle);
@@ -39,10 +56,7 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
-void KillPart(PART_s *part, i32 unk);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void PartImpact_Brick(PART_s *part);
-void AddGameDebris(void *page, i32 id, nuvec_s *pos);
 
 // GLOBAL: LEGOBATMAN 0x00aca1e4
 extern f32 brickimpactwait;
@@ -102,7 +116,7 @@ void PartImpact_ThermalDetonator(PART_s *part) {
       trail.x = part->impact_position.x - part->impact_normal.x * part->radius;
       trail.y = part->impact_position.y - part->impact_normal.y * part->radius;
       trail.z = part->impact_position.z - part->impact_normal.z * part->radius;
-      AddGameDebris(g_unk00960894->p138, 0, &trail);
+      AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138, 0, &trail);
     }
   }
 }
@@ -143,11 +157,8 @@ void PartUpdate_ThermalDetonator(PART_s *part) {
 }
 
 i32 FUN_005f7d00(PART_s *part);
-i32 MatrixReflection(numtx_s *matrix, i32 axis, f32 plane, f32 override_plane,
-                     numtx_s *result);
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
 // FUNCTION: LEGOBATMAN 0x004fa120
 i32 PartDraw_ThermalDetonator(PART_s *part) {
@@ -201,16 +212,11 @@ struct TdPad {
 extern u8 *CInfo;
 extern i32 DAT_00965618;
 extern nuvec_s v001;
-u16 GamePad_InputAngle(GameObject_s *object, void *pad);
 i32 RotDiff(u16 current, u16 target);
 
 struct CHEAT_s;
-i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk009370a0;
 extern f32 g_unk0085158c;
-void FUN_004013ca(void *a, void *b, i32 c);
-u8 *FUN_00402496(void *a, i32 b, f32 c);
-void FUN_004028f1(void *a, i32 b);
 struct WorldInfoView {
   char pad0[0x12c];
   i32 f12c;
@@ -220,14 +226,15 @@ extern WorldInfoView *WORLD;
 void FUN_004fa2b0(u8 *obj, i32 arg) {
   if (obj != NULL) {
     if (*(u8 **)(obj + 0xd4) != NULL) {
-      FUN_004013ca(*(u8 **)(obj + 0xd4), obj + 0x30, 1);
+      AiSetAlert((AiAlertObj *)*(u8 **)(obj + 0xd4), (nuvec_s *)(obj + 0x30),
+                 1);
     }
     u8 *p = *(u8 **)(obj + 0xd4);
     i32 id = 0x227;
     if (p != NULL && (p[0x1fc] & 0x80) && Cheat_IsOn(&g_unk009370a0)) {
       id = 0x1227;
     }
-    u8 *r = FUN_00402496(obj + 0x30, id, g_unk0085158c);
+    u8 *r = (u8 *)Detonate((nuvec_s *)(obj + 0x30), id, g_unk0085158c);
     if (r != NULL) {
       u8 *q = *(u8 **)(obj + 0xd4);
       if (q != NULL) {
@@ -238,7 +245,7 @@ void FUN_004fa2b0(u8 *obj, i32 arg) {
       }
     }
     if (WORLD->f12c == g_unk009ca868) {
-      FUN_004028f1(obj, arg);
+      Cathedral_A_PartKill_ThermalDetonator((Unk00501a40Obj *)obj, arg);
     }
   }
 }
@@ -277,21 +284,14 @@ extern TdAddPart Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
-void PartStop_Flickerer(PART_s *part);
 void PartCollide_3D(PART_s *part);
 i32 PartDraw_ThermalDetonator(PART_s *part);
 void PartKill_ThermalDetonator(PART_s *part, i32 reason);
-PART_s *AddPart(TdAddPart *part);
-i32 ObjHitObj_Flags(GameObject_s *object);
-i32 NewRayCastScaleYMask(nuvec_s *origin, nuvec_s *dir, f32 a, f32 b, i32 c,
-                         u32 mask);
-void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 void NewBuzzFrames(void *pad, i32 frames, i32 c);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 extern nuvec_s v000;
 // Reached through the 0x401cb2 jump thunk (Jump_CalcLaunchVel at 0x4c36a0).
-void FUN_00401cb2(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav);
 
 // Throws a thermal detonator from the object's locator: aimed at a target
 // (+0x9a8 / +0x9ac) with a launch velocity when it has one.
@@ -341,14 +341,14 @@ void FUN_004fa390(GameObject_s *object) {
   }
   if (!(TAT(object, 0x1fc, u32) & 0x80) && TAT(object, 0x9db, u8) == 0x2e) {
     if (TAT(object, 0x9a8, char *) != NULL) {
-      FUN_00401cb2((f32 *)&velocity, (f32 *)&matrix.m30,
-                   (f32 *)(TAT(object, 0x9a8, char *) + 0x80), (f32 *)&v000,
-                   2.0f, -5.0f);
+      Jump_CalcLaunchVel((f32 *)&velocity, (f32 *)&matrix.m30,
+                         (f32 *)(TAT(object, 0x9a8, char *) + 0x80),
+                         (f32 *)&v000, 2.0f, -5.0f);
       goto done;
     } else if (TAT(object, 0x9ac, char *) != NULL) {
-      FUN_00401cb2((f32 *)&velocity, (f32 *)&matrix.m30,
-                   (f32 *)(TAT(object, 0x9ac, char *) + 0x58), (f32 *)&v000,
-                   2.0f, -5.0f);
+      Jump_CalcLaunchVel((f32 *)&velocity, (f32 *)&matrix.m30,
+                         (f32 *)(TAT(object, 0x9ac, char *) + 0x58),
+                         (f32 *)&v000, 2.0f, -5.0f);
       target = TAT(object, 0x9ac, void *);
       goto done;
     }
@@ -392,7 +392,7 @@ done:
   params.impact_fn = PartImpact_ThermalDetonator;
   params.kill_fn = PartKill_ThermalDetonator;
   params.collide = PartCollide_3D;
-  part = AddPart(&params);
+  part = AddPart((AddPartParams *)&params);
   if (part != NULL) {
     TAT(part, 0x228, u32) = ObjHitObj_Flags(object);
     TAT(part, 0x216, u8) = 0;
@@ -460,8 +460,9 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
       char *target = TAT(TAT(object, 4, char *), 0xe4, char *);
       if (target != NULL) {
         if (t < 0.0f || (t == 0.0f && mode == 1)) {
-          FUN_00401cb2((f32 *)&velocity, (f32 *)&matrix.m30,
-                       (f32 *)(target + 0x80), (f32 *)&v000, speed, -7.5f);
+          Jump_CalcLaunchVel((f32 *)&velocity, (f32 *)&matrix.m30,
+                             (f32 *)(target + 0x80), (f32 *)&v000, speed,
+                             -7.5f);
         } else if (t == 0.0f) {
           velocity.z = -(3.0 * NuSinApprox(TAT(object, 0x5a, u16) + 0x4000) +
                          TAT(object, 0x70, f32));
@@ -514,7 +515,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
     params.impact_fn = PartImpact_ThermalDetonator;
     params.kill_fn = PartKill_ThermalDetonator;
     params.collide = PartCollide_3D;
-    part = AddPart(&params);
+    part = AddPart((AddPartParams *)&params);
     if (part != NULL) {
       TAT(part, 0x228, u32) = ObjHitObj_Flags(object);
       TAT(part, 0x216, u8) = 0;
@@ -577,7 +578,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   params.impact_fn = PartImpact_ThermalDetonator;
   params.kill_fn = PartKill_ThermalDetonator;
   params.collide = PartCollide_3D;
-  part = AddPart(&params);
+  part = AddPart((AddPartParams *)&params);
   if (part != NULL) {
     TAT(part, 0x228, u32) = ObjHitObj_Flags(object);
     TAT(part, 0x216, u8) = 0;
@@ -591,18 +592,11 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
 
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-extern "C" f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target,
-                            i32 source);
-extern "C" f32 AnimListFrame(CHARACTERMODEL_s *model, i32 animation, i32 frame);
-extern "C" void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
-extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                            f32 end_frame, i32 subtract_blend_out);
 PART_s *FindPart(nuvec_s *position, i32 player, void *owner);
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
-i32 SuperWeirdo(GameObject_s *object);
 
 static __forceinline void ThermalDetonator_StartThrow(GameObject_s *object) {
   TAT(object, 0x9db, i8) = 0x2e;
@@ -745,8 +739,9 @@ GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
   nuvec_s forward;
   nuvec_s delta;
   if (TAT(object, 0x112c, TdPad *)->f28 > 0.0f) {
-    NuVecRotateY(&forward, &v001,
-                 GamePad_InputAngle(object, TAT(object, 0x112c, void *)));
+    NuVecRotateY(
+        &forward, &v001,
+        GamePad_InputAngle(object, (GAMEPAD_s *)TAT(object, 0x112c, void *)));
   }
   f32 best_dist = 100000000.0f;
   GameObject_s *best = NULL;

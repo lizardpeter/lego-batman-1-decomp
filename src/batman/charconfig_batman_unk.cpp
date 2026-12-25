@@ -8,13 +8,15 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 
+#include "../gameapi/characters_unk_api.h"
+#include "../gameapi/unk_00629750_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0041cff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 i32 NuFParGetWord(NUFPAR *parser);
-i32 Unk0061ff40(char *name);
-i32 SecurityDoor_FindTypeIX(char *name);
 
 struct CHARCONFIG_RUNTIME_s {
   u8 pad0[0x22b];
@@ -36,7 +38,7 @@ void CC_variant(NUFPAR *parser) {
     if (NuStrICmp(parser->word_buf, "off") == 0)
       charconfig.runtime->variant = -1;
     else
-      charconfig.runtime->variant = Unk0061ff40(parser->word_buf);
+      charconfig.runtime->variant = CharVariant_Find(parser->word_buf);
   }
 }
 

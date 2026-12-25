@@ -1,6 +1,8 @@
 // gameapi/cutscene/unk_006c8f30.cpp: TU of unknown name, found by its
 // header-static copies (the functions after them are not matched yet).
 
+#include "unk_006c8f30_api.h"
+
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
@@ -8,6 +10,11 @@
 #include "cutscene_types.h"
 #include <float.h>
 #include <string.h>
+
+#include "../../nu2api/nu3d/nucamera_gen_api.h"
+#include "../../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../../nu2api/numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006c8f30
 static void NuMtxCopyInline(f32 *dst, f32 *src);
@@ -268,7 +275,7 @@ struct Unk006c9390CutScene {
 };
 
 // FUNCTION: LEGOBATMAN 0x006c9390
-void instNuGCutScenePause(Unk006c9390CutScene *cutscene, i32 pause) {
+extern "C" void instNuGCutScenePause(Unk006c9390CutScene *cutscene, i32 pause) {
   cutscene->paused = pause;
 }
 
@@ -447,7 +454,7 @@ struct CutCam {
   void *focus_animation;
   void *focus_state_animation;
 };
-struct CUT_SCENE_LOAD {
+typedef struct cut_scene_load_s {
   i32 version;
   u8 pad4[4];
   f32 duration;
@@ -458,7 +465,7 @@ struct CUT_SCENE_LOAD {
   CutLocSys *locator_system;
   u8 pad20[4];
   CutTrigSys *trigger_system;
-};
+} CUT_SCENE_LOAD;
 #define NULL 0
 #define CUT_LOAD_CAMERA_SYSTEM CutCam
 #define CUT_LOAD_LOCATOR_SYSTEM CutLocSys
@@ -651,8 +658,6 @@ struct SwClipInstance {
   f32 radius_squared;
   u32 flags;
 };
-f32 DistSqrToUnk716a80(f32 *a);
-i32 FUN_006f2490(SwBounds *b, f32 *min, f32 *mtx, f32 r, i32 z);
 
 // FUNCTION: LEGOBATMAN 0x006c9620
 static void instNuGCutSceneClipTest(SwClipInstance *instance) {
@@ -662,7 +667,7 @@ static void instNuGCutSceneClipTest(SwClipInstance *instance) {
     return;
   }
   if ((instance->flags & 0x200) != 0) {
-    f32 distance = DistSqrToUnk716a80(instance->center);
+    f32 distance = DistSqrToUnk716a80((nuvec_s *)instance->center);
     if (distance > instance->radius_squared) {
       instance->flags &= ~0x400;
       return;
@@ -670,12 +675,14 @@ static void instNuGCutSceneClipTest(SwClipInstance *instance) {
   }
   if ((instance->flags & 0x100) != 0) {
     if ((instance->flags & 0x80) != 0) {
-      if (FUN_006f2490(scene->bounds, scene->bounds->min, instance->matrix,
-                       0.0f, 0) == 0) {
+      if (NuCameraClipTestExtents((nuvec_s *)scene->bounds,
+                                  (nuvec_s *)scene->bounds->min,
+                                  (numtx_s *)instance->matrix, 0.0f, 0) == 0) {
         instance->flags &= ~0x400;
       }
-    } else if (FUN_006f2490(scene->bounds, scene->bounds->min,
-                            &numtx_identity.m00, 0.0f, 0) == 0) {
+    } else if (NuCameraClipTestExtents(
+                   (nuvec_s *)scene->bounds, (nuvec_s *)scene->bounds->min,
+                   (numtx_s *)&numtx_identity.m00, 0.0f, 0) == 0) {
       instance->flags &= ~0x400;
     }
   }

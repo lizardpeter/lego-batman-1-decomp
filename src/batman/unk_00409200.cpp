@@ -1,11 +1,17 @@
 // batman/unk_00409200.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00409200_api.h"
+
 #include "../gameapi/ai/aisys_alloc.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/techno_unk_api.h"
+#include "gizactions_unk_api.h"
+#include "unk_005a63c0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00409200
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -77,8 +83,6 @@ void FUN_00409230(char *p) {
 
 extern u32 g_unk00960048, obstacle_gizmotype_id, spinner_gizmotype_id,
     force_gizmotype_id, grapple_gizmotype_id, g_unk0095fb5c;
-char *FindGameObjectByOwner(char *a, char *skip, i32 c);
-i32 FUN_005a7b30(char *obj);
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -303,11 +307,11 @@ static i32 FUN_004098e0(Gizmo004092e0 *gizmo) {
     }
   } else if (gizmo->type_id == grapple_gizmotype_id) {
     void *grapple = gizmo->object;
-    if (FindGameObjectByOwner((char *)grapple, 0, 0) == 0) {
+    if (FindGameObjectByOwner((i32)(char *)grapple, 0, 0) == 0) {
       return 1;
     }
   } else if (gizmo->type_id == g_unk0095fb5c) {
-    if (FUN_005a7b30((char *)gizmo->object)) {
+    if (Unk5a7b30((Unk5a7b30Obj *)gizmo->object)) {
       return 1;
     }
   }
@@ -326,9 +330,6 @@ struct LEVER_s;
 struct TechnoViewWorld;
 struct TechnoViewTech;
 i32 Lever_BeingPulled(LEVER_s *lever);
-i32 Techno_CheckFlag(TechnoViewWorld *world, TechnoViewTech *techno);
-i32 FUN_0040202c(char *obj, char *force);
-i32 FUN_004014d8(char *force);
 
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern struct Object00409a20 *g_unk00ab3980;
@@ -560,13 +561,15 @@ void FUN_00409a20(char *sys) {
           }
         } else if (set->gizmos[index]->type_id == force_gizmotype_id) {
           char *force = (char *)set->gizmos[index]->object;
-          if (FUN_0040202c((char *)g_unk00ab3980, force)) {
+          if (GizForce_GameObjUsingForce((Unk487630View *)g_unk00ab3980,
+                                         (GIZFORCE_s *)force)) {
             set->occupied |= 1 << index;
-          } else if (FUN_0040202c((char *)g_unk00ab3984, force)) {
+          } else if (GizForce_GameObjUsingForce((Unk487630View *)g_unk00ab3984,
+                                                (GIZFORCE_s *)force)) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
-          } else if (FUN_004014d8(force)) {
+          } else if (GizForce_Complete((Giz004875b0 *)force)) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;
@@ -591,7 +594,7 @@ void FUN_00409a20(char *sys) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
-          } else if (FindGameObjectByOwner((char *)grapple, (char *)object,
+          } else if (FindGameObjectByOwner((i32)(char *)grapple, (char *)object,
                                            0) != 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
@@ -741,8 +744,6 @@ void FUN_00409a20(char *sys) {
   }
 }
 
-extern "C" void FUN_004016d1(void *p);
-
 struct FlowBoxData0040a6b0 {
   i32 gizmo_count;
   u8 pad4[4];
@@ -821,7 +822,7 @@ void FUN_0040a6b0(char *a, char *objs) {
 // FUNCTION: LEGOBATMAN 0x0040a820
 void *FUN_0040a820(void *a, void *b) {
   void *p = AISysBufferAlloc((VARIPTR *)a, (VARIPTR *)b, 0x4b04);
-  FUN_004016d1(p);
+  FUN_00409230((char *)p);
   return p;
 }
 

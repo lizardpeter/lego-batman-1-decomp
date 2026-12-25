@@ -1,9 +1,13 @@
 // gameapi/edtools/edfile_unk.cpp: saga's edfile.cpp; the TU was first found
 // by its header-static copies.
 
+#include "edfile_unk_api.h"
+
 #include "../../nu2api/nucore/nufile.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/nutrig_unk.h"
+
+#include "../../nu2api/nucore/nupad_gen_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0059cb30
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -23,9 +27,6 @@ void Unk_InlineUser_0059cb30(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 typedef i32 NUFILE;
 
-i32 NuFileRead(NUFILE file, void *dst, i32 size);
-i32 NuFileWrite(NUFILE file, void *src, i32 size);
-i64 NuFileSize(char *path);
 NUFILE NuMemFileOpen(void *buf, i32 buf_size, i32 mode);
 i32 NuFilePakGetItem(void *pak, char *name);
 i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
@@ -60,7 +61,7 @@ void Unk0059cb60(void) {}
 void SetUnk00a95798(i32 value) { g_unk00a95798 = value; }
 
 // FUNCTION: LEGOBATMAN 0x0059cb80
-i32 GetUnk00a95798(void) { return g_unk00a95798; }
+extern "C" i32 edmainQueryLocVec(void) { return g_unk00a95798; }
 
 // FUNCTION: LEGOBATMAN 0x0059cb90
 extern "C" void EdFileSwapEndianess16(void *data) {

@@ -10,6 +10,13 @@
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 
+#include "../gameapi/edtools/edfile_unk_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "players_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x004916c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -50,7 +57,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-void EdFileReadNuVec(f32 *v);
 extern "C" u8 EdFileReadUnsignedChar(void);
 
 // FUNCTION: LEGOBATMAN 0x004916f0
@@ -68,7 +74,7 @@ i32 GizTorp_Load(void *world_ptr, void *unused) {
     sys->f8 = 1.0f;
   for (i32 i = 0; i < sys->count; i++) {
     EdFileRead(sys->machines[i].name, EdFileReadInt());
-    EdFileReadNuVec(sys->machines[i].position);
+    EdFileReadNuVec((nuvec_s *)sys->machines[i].position);
     sys->machines[i].s20 = EdFileReadShort();
     if (version >= 2)
       sys->machines[i].b2 = EdFileReadUnsignedChar() != 0;
@@ -195,11 +201,8 @@ void GizTorp_Update(void *world_ptr, void *unused, f32 dt) {
 
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 g_unk009cabf4;
-extern i32 Draw3DObject(void *world, i32 idx, f32 *pos, i32 a, i32 b, i32 c,
-                        f32 x, f32 y, f32 z, i32 d);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering();
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 // GLOBAL: LEGOBATMAN 0x00aca584
 extern i32 g_unk00aca584;
 
@@ -229,16 +232,16 @@ void GizTorp_Draw(void *world_ptr, void *unused, f32 elapsed) {
     if (machine->active && machine->activation_time > 0.0f &&
         g_unk00aca584 != 0) {
       if (machine->s28 == 2) {
-        Draw3DObject(world, 0x6b, machine->position, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-                     2);
-        Draw3DObject(world, 0x6f, machine->position, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-                     2);
+        Draw3DObject(world, 0x6b, (nuvec_s *)machine->position, 0, 0, 0, 1.0f,
+                     1.0f, 1.0f, 2);
+        Draw3DObject(world, 0x6f, (nuvec_s *)machine->position, 0, 0, 0, 1.0f,
+                     1.0f, 1.0f, 2);
       }
       if (machine->s28 == 1) {
-        Draw3DObject(world, 0x68, machine->position, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-                     2);
-        Draw3DObject(world, 0x6d, machine->position, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-                     2);
+        Draw3DObject(world, 0x68, (nuvec_s *)machine->position, 0, 0, 0, 1.0f,
+                     1.0f, 1.0f, 2);
+        Draw3DObject(world, 0x6d, (nuvec_s *)machine->position, 0, 0, 0, 1.0f,
+                     1.0f, 1.0f, 2);
       }
     }
   }
@@ -253,7 +256,6 @@ i32 GizTorp_GetMaxGizmos(void *world_ptr) {
 }
 
 typedef struct GIZMOSYS_s GIZMOSYS;
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 
 // Batman's form of saga giztorpedo.cpp's GizTorp_AddGizmos
 // FUNCTION: LEGOBATMAN 0x00491d90

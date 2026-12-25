@@ -1,12 +1,30 @@
 // gameapi/unk_005dfcf0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_005dfcf0_api.h"
+
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamelib/terrain_api.h"
+#include "gamepads_unk_api.h"
+#include "unk_005cf5c0_api.h"
+#include "unk_005e20c0_api.h"
+#include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005dfcf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -79,12 +97,8 @@ extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *g_unk00ab3960[8];
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 RotDiff(u16 current, u16 target);
 
 struct Unk_GameObject1144 {
@@ -107,7 +121,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u8 EdFileReadUnsignedChar(void);
 i32 GizmoFileReadName(char *name);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
@@ -859,11 +872,7 @@ struct Unk5e1230Obj {
   char pad15b2[2];
 };
 
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
-f32 AnimListFrame(void *model, i32 anim, i32 frame);
-void ResetAnimPacket(void *packet, i32 animation);
 void NewBuzzFrames(i32 *pad, i32 frames, i32 unused);
-void PlayGruntSfx(void *obj);
 
 // GLOBAL: LEGOBATMAN 0x009618f4
 extern i16 g_unk009618f4;
@@ -892,18 +901,18 @@ i32 Ledge_AttachTo(Unk5e1230Obj *obj, u32 a, nuvec_s *pos, u16 angle) {
         g_unk009619c4 != -1 && obj->s9d0 == g_unk009619c4) {
       obj->s9d0 = g_unk009618f4;
       obj->f988 = AnimDuration(obj->s15b0, obj->s9d0, 0.0f, 0.0f, 1);
-      ResetAnimPacket(&obj->f8, -1);
+      ResetAnimPacket((ANIMPACKET_s *)&obj->f8, -1);
       obj->f9e4 |= 0x200;
       goto done;
     }
     if (has8)
       goto use8;
-    f32 frame = AnimListFrame(obj->model, g_unk009618f4, 0);
+    f32 frame = AnimListFrame((CHARACTERMODEL_s *)obj->model, g_unk009618f4, 0);
     if (frame >= 1.0f) {
       f32 dur = AnimDuration(obj->s15b0, g_unk009618f4, frame, 0.0f, 1);
       if (dur > 0.0f) {
         obj->s9d0 = g_unk009618f4;
-        ResetAnimPacket(&obj->f8, obj->s9d0);
+        ResetAnimPacket((ANIMPACKET_s *)&obj->f8, obj->s9d0);
         obj->f9e4 |= 0x200;
         obj->f988 = dur;
         obj->f8 = frame;
@@ -913,13 +922,13 @@ i32 Ledge_AttachTo(Unk5e1230Obj *obj, u32 a, nuvec_s *pos, u16 angle) {
   }
   obj->s9d0 = g_unk009618fc;
   obj->f9e4 &= 0xfffffdff;
-  ResetAnimPacket(&obj->f8, -1);
+  ResetAnimPacket((ANIMPACKET_s *)&obj->f8, -1);
   goto done;
 use8:
   obj->s9d0 = g_unk009618f8;
   obj->f988 = AnimDuration(obj->s15b0, obj->s9d0, 0.0f, 0.0f, 1);
   obj->f9e4 |= 0x200;
-  ResetAnimPacket(&obj->f8, -1);
+  ResetAnimPacket((ANIMPACKET_s *)&obj->f8, -1);
 done:
   obj->b9db = (u8)g_unk0096048c;
   obj->f68 = g_unkab056c[0];
@@ -929,7 +938,7 @@ done:
   *(u16 *)((char *)obj + 0x246) = obj->f5a;
   obj->f58 = obj->f5a;
   NewBuzzFrames(obj->pad112c->pad, 2, 0);
-  PlayGruntSfx(obj);
+  PlayGruntSfx((GameObject_s *)obj);
   return 0;
 }
 
@@ -954,18 +963,8 @@ extern u32 g_unk009623b4;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 void GameObjectSetCanUse(void *obj, void *user, u8 a, u8 b, f32 time);
-void FUN_005cf760(void *obj, i32 a, i32 b);
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
-extern "C" i32 FindPlatInst(i32 instance);
-i32 AnimPlaying(void *packet, i32 animation, i32 target, i32 source);
-f32 AnimSpeedZ(void *model, i32 anim);
-u16 GamePad_InputAngle(void *obj, void *pad);
 f32 PushingTowardsAngle(u16 a, u16 b);
 extern "C" f32 NuFsqrt(f32 f);
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
-void GameCam_Blend(Unk5e0970Cam *camera, f32 duration, f32 curve, i32 mode);
-void FUN_00402685(i32 a, void *obj, i32 b, i32 c, i32 d, i32 e);
 
 struct Unk5e1490Type {
   char pad0[0xb8];
@@ -1102,7 +1101,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
     i32 held = 0;
     if (ledge->active && ledge->visible) {
       if (g_unk0095f728 & obj->pad->pressed) {
-        FUN_005cf760(obj, 0, -1);
+        FUN_005cf760((char *)obj, 0, -1);
         obj->flags1310 |= 0x8000;
         obj->velocity.x = 0.0f;
         obj->velocity.z = 0.0f;
@@ -1128,7 +1127,8 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         }
         if (held) {
           if (obj->grabbing) {
-            if (AnimPlaying(obj->anim_packet, obj->anim, 1, 0)) {
+            if (((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->anim,
+                                  1, 0))) {
               obj->grab_time -= FRAMETIME;
               if (obj->grab_time <= 0.0f) {
                 obj->grabbing = 0;
@@ -1153,7 +1153,8 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
     f32 push;
     f32 speed;
     if (magnitude > 0.0f && !obj->grabbing) {
-      u16 input = GamePad_InputAngle(obj, obj->pad);
+      u16 input =
+          GamePad_InputAngle((GameObject_s *)obj, (GAMEPAD_s *)obj->pad);
       angle = obj->angle + 0x4000;
       push = PushingTowardsAngle(input, angle);
     } else {
@@ -1170,7 +1171,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         } else {
           obj->anim = g_unk00961904;
         }
-        speed = AnimSpeedZ(obj->model, obj->anim);
+        speed = AnimSpeedZ((CHARACTERMODEL_s *)obj->model, obj->anim);
       } else {
         speed = 0.5f;
       }
@@ -1181,7 +1182,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         } else {
           obj->anim = g_unk00961900;
         }
-        speed = -AnimSpeedZ(obj->model, obj->anim);
+        speed = -AnimSpeedZ((CHARACTERMODEL_s *)obj->model, obj->anim);
       } else {
         speed = -0.5f;
       }
@@ -1237,7 +1238,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
           }
         } else {
           Ledge_Drop(obj);
-          FUN_00402685(0, obj, 1, 0, 0, 1);
+          ObjHitObj(0, (GameObject_s *)obj, 1, 0, 0, 1);
         }
       } else {
         obj->anim = g_unk009618fc;
@@ -1297,7 +1298,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
       Ledge_AttachTo((Unk5e1230Obj *)obj, (u32)ledge, &position, angle);
       obj->end_right = can_right != 0;
       obj->end_left = can_left != 0;
-      GameCam_Blend(GameCam, 0.4f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)GameCam, 0.4f, 0.0f, 1);
     } else {
       obj->flags1310 &= 0xffbfffff;
     }
@@ -1368,7 +1369,6 @@ struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, i32 id, u8 a,
                              u8 b, Unk5e2220Cb cb);
-Unk5e2220Entry *FUN_005e2180(Unk5e2220Table *t, i32 id, u8 b, i32 c, u8 d);
 i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
                       i32 *d, i32 *e, i32 f);
 // GLOBAL: LEGOBATMAN 0x00851018
@@ -1381,8 +1381,8 @@ extern const f32 g_unk00851344;
 extern u8 g_unk00961664;
 
 // FUNCTION: LEGOBATMAN 0x005e1f10
-void FUN_005e1f10(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
-                  i32 b, i32 mode) {
+void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
+                    i32 b, i32 mode) {
   f32 pos[3], dir[3], c[3];
   i32 angle;
   Unk5e1f10Node *nodes, *n1, *n0;
@@ -1413,8 +1413,8 @@ void FUN_005e1f10(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
         mode = 1;
     }
     e = FUN_005e2220(world->tbl4784, 0, (i32)link, id, g_unk00961664, 0);
-    if (e != 0 || (e = FUN_005e2180(world->tbl4784, (i32)link, id, a,
-                                    g_unk00961664)) != 0) {
+    if (e != 0 || (e = AIPathCnxHelperSys_AddHelper(
+                       world->tbl4784, (i32)link, id, a, g_unk00961664)) != 0) {
       e->b0e = (u8)mode;
       e->f4 = a;
       e->f8 = b;

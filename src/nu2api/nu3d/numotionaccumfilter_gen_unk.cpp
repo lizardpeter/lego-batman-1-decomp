@@ -5,11 +5,15 @@
 #include "../nucore/common.h"
 #include <string.h>
 
+#include "../../batman/cnuconsole_unk_api.h"
+#include "../numath/nutrig_gen_api.h"
+#include "pc/nutex_pc_api.h"
+#include "unk_006f3b70_api.h"
+
 struct nueffecttex_s;
 
 extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
                                               i32 format, i32 usage);
-void NuEffectTexDestroy(nueffecttex_s *tex); // releases the effect texture
 
 struct NuPostFilterGen {
   NuPostFilterGen() : enabled(false) {}
@@ -74,32 +78,24 @@ void NuMotionAccumFilterGen::initTextureResources(i32 width, i32 height) {
 
 // FUNCTION: LEGOBATMAN 0x007013a0
 void NuMotionAccumFilterGen::destroyTextureResources() {
-  NuEffectTexDestroy(accumulation_texture);
+  NuEffectTexDestroy((Unk6e47f0Tex *)accumulation_texture);
 }
 
-f32 NuPowCached(f32 x, f32 y);
 struct IDirect3DVertexShader9;
 struct IDirect3DPixelShader9;
 extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
 extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 
 struct UnkRenderTexFilter;
 struct UnkRenderTexWrap;
 struct UnkGraphicsRenderTexture;
 struct PCEffectTexView;
 struct Unk006f4a80Tex;
-void PCGraphicsEffectTextureSetFilterFields(UnkRenderTexFilter *texture,
-                                            i32 first, i32 second, i32 third);
-void PCGraphicsEffectTextureSetWrapFields(UnkRenderTexWrap *texture, i32 first,
-                                          i32 second);
 u32 *PCGraphicsEffectTextureSampler(UnkGraphicsRenderTexture *texture);
 void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
-void PCGraphicsBindEffectTexture(PCEffectTexView *texture, u32 stage);
 void FUN_006f49e0(i32 mode);
-void FUN_006f4a80(Unk006f4a80Tex *color, Unk006f4a80Tex *depth, u32 level);
 void FUN_006e84a0();
 
 // GLOBAL: LEGOBATMAN 0x009d0fbc

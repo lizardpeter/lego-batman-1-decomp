@@ -1,12 +1,30 @@
 // gameapi/unk_00649780.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00649780_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+
+#include "../batman/players_unk_api.h"
+#include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/numaths_unk_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "../nu2api/nuvp_unk_api.h"
+#include "apiobject_unk_api.h"
+#include "edtools/edfile_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "sfx_unk_api.h"
+#include "terrain_unk_api.h"
+#include "unk_005cf5c0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00649850
@@ -77,7 +95,6 @@ extern i32 g_unk009604f4;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void PlaySfx(char *name, nuvec_s *position);
 void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count,
@@ -87,7 +104,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" u16 EdFileReadUnsignedShort(void);
 extern "C" u8 EdFileReadUnsignedChar(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 // FUNCTION: LEGOBATMAN 0x00649880
 i32 TightRopes_Load(void *world_ptr, void *unused) {
@@ -266,7 +282,6 @@ struct Unk649e40Mtl {
   f32 f70;
   u16 tex_id;
 };
-extern "C" Unk649e40Mtl *NuMtlCreate3D(i32 count);
 void NuMtlUpdate(Unk649e40Mtl *mtl);
 i32 NuTexRead(void *a, u32 *cursor, i32 c);
 static Unk649e40Mtl *g_unk00ad11d4;
@@ -281,7 +296,7 @@ void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
       g_unk00ad11d4 = 0;
       return;
     }
-    g_unk00ad11d4 = NuMtlCreate3D(1);
+    g_unk00ad11d4 = (Unk649e40Mtl *)NuMtlCreate3D(1);
     g_unk00ad11d4->f70 = 1.0f;
     g_unk00ad11d4->attrib = (g_unk00ad11d4->attrib & 0xfffe20d0) | 0x22010;
     g_unk00ad11d4->tex_id = (u16)tex;
@@ -335,9 +350,6 @@ void TightRopes_EarlyUpdate(void *world_ptr, void *unused, f32 dt) {
   }
 }
 
-void TightRopes_LateUpdate(void *world, void *unused, f32 dt);
-void TightRopes_Draw(void *world, void *unused, f32 dt);
-
 struct Unk64a130Char {
   char pad0[0x13c];
   u32 flags13c; // 0x13c
@@ -373,7 +385,7 @@ extern i32 HIGHGAMEOBJECT;
 extern Unk64a070Obj *g_unk00ab364c;
 
 // FUNCTION: LEGOBATMAN 0x0064a070
-void TightRopes_LateUpdate(Unk64a070World *w) {
+void TightRopes_LateUpdate(Unk64a070World *w, void *, f32) {
   TIGHTROPE *rope = w->ropes;
   if (rope == NULL)
     return;
@@ -424,16 +436,10 @@ extern numtx_s numtx_identity;
 extern i16 g_unk00961a88;
 // GLOBAL: LEGOBATMAN 0x009618d0
 extern i16 LEGOACT_FALL;
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 void MtxCalcCheapFaceY(f32 *m, f32 *pos);
-void AddVariableShotDebrisEffect(i32 effect, f32 *pos, i32 a, i32 b, i32 c);
-void NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix,
-                          void *material);
-
-i32 NuRndrLine3d(void *vertices, void *material, void *unused);
 
 // FUNCTION: LEGOBATMAN 0x0064a130
-void TightRopes_Draw(Unk64a130World *world) {
+void TightRopes_Draw(Unk64a130World *world, void *, f32) {
   Unk64a130Vtx strip[132];
   Unk64a130Vtx line[66];
   nuvec_s *pos[64];
@@ -556,7 +562,7 @@ void TightRopes_Draw(Unk64a130World *world) {
       AddVariableShotDebrisEffect(
           *(i32 *)(*(char **)((char *)g_unk00960894->p138 + 8) +
                    g_unk0096661c * 0x14),
-          (f32 *)&h, 8, 0, 0);
+          (nuvec_s *)&h, 8, 0, 0);
     } else {
       NuVecAdd(&strip[idx].p, &rope->end, &d);
       NuVecSub(&strip[idx + 1].p, &rope->end, &d);
@@ -582,9 +588,10 @@ void TightRopes_Draw(Unk64a130World *world) {
         line[k + 1].p = *pos[k];
       line[n + 1].p = rope->end;
       for (k = 0; k <= n; k++)
-        NuRndrLine3d(&line[k], g_unk00ad11d4, NULL);
+        NuRndrLine3d((RndrVtx3d_s *)&line[k], (numtl_s *)g_unk00ad11d4, NULL);
     }
-    NuRndrTriStrip3dClip(strip, n * 2 + 4, &numtx_identity, g_unk00ad11d4);
+    NuRndrTriStrip3dClip((NURND_VERTEX3D *)strip, n * 2 + 4, &numtx_identity,
+                         g_unk00ad11d4);
   }
 }
 
@@ -702,8 +709,9 @@ ADDGIZMOTYPE *TightRopes_RegisterGizmo(i32 type_id) {
   addtype.fns.get_max_gizmos_fn = TightRopes_GetMaxGizmos;
   addtype.fns.add_gizmos_fn = TightRopes_AddGizmos;
   addtype.fns.early_update_fn = TightRopes_EarlyUpdate;
-  addtype.fns.late_update_fn = TightRopes_LateUpdate;
-  addtype.fns.draw_fn = TightRopes_Draw;
+  addtype.fns.late_update_fn =
+      (void (*)(void *, void *, f32))TightRopes_LateUpdate;
+  addtype.fns.draw_fn = (void (*)(void *, void *, f32))TightRopes_Draw;
   addtype.fns.panel_draw_fn = NULL;
   addtype.fns.get_gizmo_name_fn = TightRope_GetGizmoName;
   addtype.fns.get_output_fn = TightRope_GetOutput;
@@ -779,24 +787,19 @@ struct SfxObj_s {
   u8 b254; // 0x254
 };
 
-void GameAudio_PlaySfx(i32 sfx, void *position, i32 flags, i32 volume);
-void GameAudio_PlaySfxAndSetVolume(i32 sfx, void *position, f32 volume);
-
 // FUNCTION: LEGOBATMAN 0x0064ae80
 static void TightRope_PlaySfx(SfxObj_s *obj) {
   if (obj->flags1fc & 0x80) {
-    GameAudio_PlaySfx(0x1d, obj->pos, 0, 0);
+    GameAudio_PlaySfx(0x1d, (nuvec_s *)obj->pos, 0, 0);
     return;
   }
   if (obj->b254 != 0)
-    GameAudio_PlaySfxAndSetVolume(0x1d, obj->pos19c, 0.5f);
+    GameAudio_PlaySfxAndSetVolume(0x1d, (nuvec_s *)obj->pos19c, 0.5f);
 }
 
 struct GAMEPAD_s;
 struct CHARACTERMODEL_s;
-u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
-f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 animation);
 void Unk005cf920(char *obj);
 // GLOBAL: LEGOBATMAN 0x00961a7c
 extern i16 g_unk00961a7c;
@@ -903,9 +906,7 @@ static i32 FUN_0064aed0(char *o, i32 flag) {
 }
 
 extern void *WORLD;
-void GameObjectOrigin(GameObject_s *object);
 
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
 i32 RotDiff(u16 current, u16 target);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 void Hint_SetComplete(i32 id);
@@ -1024,21 +1025,12 @@ i32 FUN_0064b500(GameObject_s *object, nuvec_s *position) {
 }
 
 struct Unk64b630Cam;
-void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
-void ResetAnimPacket(void *packet, i32 animation);
-void ResetAnimPacket(void *packet, i32 animation);
-void PlayJumpSfx(void *object_, i32 type);
 i32 RotDiff(u16 current, u16 target);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 void Hint_SetComplete(i32 id);
 TIGHTROPE *FUN_00649c50(char *o, void *world, nuvec_s *pos);
-void FUN_005cf760(char *obj, i32 type, i32 sfx);
-i32 FUN_005cfe60(char *obj, i32 v);
 i32 FUN_005cfdc0(char *obj);
 void FUN_005cf890(char *obj, f32 y, i32 a);
-f32 *AnimPlaying(void *packet, i32 animation, i32 target, i32 source);
-f32 AnimListFrame(void *model, i32 animation, i32 frame);
 // GLOBAL: LEGOBATMAN 0x0096049c
 extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x00961a80
@@ -1161,8 +1153,8 @@ void FUN_0064b630(char *o, i32 jump) {
         *(f32 *)(o + 0x998) = dur;
         if (dur <= 0.0f)
           *(f32 *)(o + 0x998) = 1.0f;
-        ResetAnimPacket(o + 8, -1);
-        PlayJumpSfx(o, 0);
+        ResetAnimPacket((ANIMPACKET_s *)(o + 8), -1);
+        PlayJumpSfx((GameObject_s *)o, 0);
       } else {
         FUN_005cf760(o, 0, -1);
         *(u32 *)(o + 0x1310) |= 0x8000;
@@ -1173,10 +1165,11 @@ void FUN_0064b630(char *o, i32 jump) {
       *(u32 *)(o + 0x1310) |= 0x1000000;
     } else {
       if (g_unk00961a7c != -1 && *(i16 *)(o + 0x9d0) == g_unk00961a7c) {
-        f32 *pl = AnimPlaying(o + 8, *(i16 *)(o + 0x9d0), 1, 0);
+        f32 *pl =
+            AnimPlaying((ANIMPACKET_s *)(o + 8), *(i16 *)(o + 0x9d0), 1, 0);
         if (pl) {
-          f32 frame =
-              AnimListFrame(*(void **)(o + 0x50), *(i16 *)(o + 0x9d0), 0);
+          f32 frame = AnimListFrame((CHARACTERMODEL_s *)*(void **)(o + 0x50),
+                                    *(i16 *)(o + 0x9d0), 0);
           GAMEPAD_s *pad = *(GAMEPAD_s **)(o + 0x112c);
           if (frame >= 1.0f && *pl >= frame &&
               *(f32 *)((char *)pad + 0x28) > 0.0f &&

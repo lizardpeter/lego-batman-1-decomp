@@ -6,11 +6,15 @@
 // and the PC NuSinApprox copy (0x557ef0) and the register-arg static matrix
 // helpers right before CRC_Init are called from as far as 0x57d660.
 
-#include "crc_unk.h"
+#include "crc_unk_api.h"
+
 #include "../nucore/common.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/numtx_inline_unk.h"
 #include "../numath/nutrig_unk.h"
+#include "crc_unk.h"
+
+#include "../nucore/numem_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00557fc0
@@ -341,7 +345,6 @@ i32 SfxBitTab(const u16 *bits, i32 index) {
 void SfxBitsSetAll(u16 *bits) { memset(bits, -1, 200); }
 
 extern u16 g_unk009e9468[100];
-void NuMemCpy(void *destination, const void *source, u32 count);
 
 // FUNCTION: LEGOBATMAN 0x00558820
 void SfxBitsCopyFromGlobal(u16 *bits) { NuMemCpy(bits, g_unk009e9468, 200); }

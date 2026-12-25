@@ -1,6 +1,8 @@
 // batman/unk_004dbbc0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004dbbc0_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -9,6 +11,17 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include <string.h>
+
+#include "../gameapi/characters_unk_api.h"
+#include "../gameapi/gamemessages_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "unk_0051e910_api.h"
+#include "unk_005bd720_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -131,8 +144,6 @@ extern i32 menu_flash;
 extern f32 g_unk00a95ff8;
 extern f32 g_unk00a97d70;
 extern char **TTab;
-int PcInput_GetCtrlStringPlayer();
-void PcInput_SetCtrlStringPlayer(signed char v);
 extern "C" i32 PcInput_PortIsUC(i32 port);
 i32 NuPadGetPort(i32 i);
 i32 GetMenuID();
@@ -371,7 +382,6 @@ extern u16 g_unk009c8f2c[2];
 extern f32 FRAMETIME;
 extern f32 g_unk00a97d70;
 extern char **TTab;
-i32 FindGameMsgs(i32 type, i32 unused, i32 clear, i32 player, void *a, void *b);
 f32 CurrentHintAlpha(void);
 void AddFancyMessage(char *text, float x, float y, float scale, float duration,
                      i32 message_id, i32 colour_type);
@@ -572,8 +582,6 @@ void PanelAddWobble(f32 *value) {
 }
 
 struct NUGSPLINE;
-i32 OutSideSplineArea(NUVEC *position, NUGSPLINE *spline, NUVEC *edge_end,
-                      NUVEC *a, i32 b);
 
 extern f32 g_unk00965308;
 extern f32 g_unk0094385c;
@@ -622,8 +630,6 @@ extern u32 g_unk00ab0858;
 extern i32 g_unk00ab0870;
 extern i32 g_unk00960304;
 void Text_MakeScore(u32 score, char *text);
-void FUN_00635e30(i32 total, f32 y, f32 scale, i32 remember, f32 phase, i32 red,
-                  i32 green, i32 blue);
 
 // FUNCTION: LEGOBATMAN 0x004dd750
 static i32 FUN_004dd750(i32 source, i32 hide_target) {
@@ -671,7 +677,7 @@ static i32 FUN_004dd750(i32 source, i32 hide_target) {
   } else {
     total = source == 2 ? g_unk00ab0870 : *(i32 *)(g_unk009c59cc + 0x7bd0);
   }
-  FUN_00635e30(total, y, g_unk009cca78, 1, 1.0f, red, green, blue);
+  CoinTotal_Draw(total, y, g_unk009cca78, 1, 1.0f, red, green, blue);
   return 1;
 }
 
@@ -680,9 +686,6 @@ extern f32 g_unk00943868;
 extern f32 g_unk0094386c;
 extern f32 g_unk00943870;
 extern f32 g_unk00a95ff8;
-i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
-                      f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
-                      void *special, i32 rotate_order, f32 alpha);
 
 // FUNCTION: LEGOBATMAN 0x004dda50
 void FUN_004dda50(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y,
@@ -710,8 +713,8 @@ void FUN_004dda50(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y,
     const f32 size = g_unk0094386c * g_unk00943870 * scale_x * scale_y;
     DrawPanel3DObject(
         cursor, y, (f32)((g_unk00943864 - i - 1) * .0010000000474974513 + 1.0),
-        size, size, size, 0, 0, 0, WORLD->level_objects + object * 16, 0,
-        alpha);
+        size, size, size, 0, 0, 0,
+        (nuhspecial_s *)(WORLD->level_objects + object * 16), 0, alpha);
     cursor += spacing;
   }
 }
@@ -795,9 +798,9 @@ extern u32 g_unk009606f8;
 
 // from saga-pc legogame/panel.cpp DrawHitPoints
 // FUNCTION: LEGOBATMAN 0x004ddc80
-i32 FUN_004ddc80(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
-                 f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
-                 void *slot_pointer) {
+i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
+                  f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
+                  HEARTPOS_s *slot_pointer) {
   HeartSlot_004ddc80 *slot = (HeartSlot_004ddc80 *)slot_pointer;
   i32 two_rows;
   if ((obj->flags140c & 0x80000000) != 0) {
@@ -973,7 +976,8 @@ i32 FUN_004de700(char *obj) {
   for (i32 i = 19; i <= 23; ++i) {
     if (WORLD->splines->camera_splines[i] != 0) {
       if (OutSideSplineArea((NUVEC *)(obj + 0x80),
-                            WORLD->splines->camera_splines[i], 0, 0, 0) == 0) {
+                            (nugspline_s *)WORLD->splines->camera_splines[i], 0,
+                            0, 0) == 0) {
         return 1;
       }
     }
@@ -1026,10 +1030,6 @@ i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
                              f32 scale_z, u16 rotate_x, u16 rotate_y,
                              u16 rotate_z, nuhspecial_s *special,
                              i32 rotate_order);
-void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
-                  nuhspecial_s *special);
-i32 CanDrawCoins(u32 arg);
 char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
                       i32 use_file_name);
 i32 GizmoPickup_NumberOfType(WORLDINFO_s *world, i32 type_index,
@@ -1037,7 +1037,6 @@ i32 GizmoPickup_NumberOfType(WORLDINFO_s *world, i32 type_index,
 void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
                             i32 total);
 MISSIONDATA *Mission_Active(MISSIONSYS *ms);
-u32 TrueHeroBarActive();
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
 // GLOBAL: LEGOBATMAN 0x00943814
@@ -1260,8 +1259,8 @@ void FUN_004de8f0(i32 paused) {
         } else {
           y = status_y + PANEL_HEARTY;
         }
-        FUN_004ddc80(object, x, y, HEARTSIZE, 1.0f, alignment, alpha, 1,
-                     &(&g_unk009606c8)[player]);
+        DrawHitPoints(object, x, y, HEARTSIZE, 1.0f, alignment, alpha, 1,
+                      (HEARTPOS_s *)&(&g_unk009606c8)[player]);
       } else if (paused == 0 && g_unk00acb714 == 0) {
         y = NuFmod(g_unk00a9600c, 1.5f) >= 0.5f ? MissionDropInAlpha : 0.0f;
         i32 drop_alpha = (i32)(y * 128.0);
@@ -1296,8 +1295,9 @@ void FUN_004de8f0(i32 paused) {
           if (*(u8 *)(WORLD->level_objects + model * 16 + 0xe) != 0) {
             packet = object->coin_packet;
             scale = packet->scale * PANEL_COINSCALE_END;
-            DrawPanel3DObject(x, y, 1.0f, scale, scale, scale, 0, 0, 0,
-                              WORLD->level_objects + model * 16, 0, alpha);
+            DrawPanel3DObject(
+                x, y, 1.0f, scale, scale, scale, 0, 0, 0,
+                (nuhspecial_s *)(WORLD->level_objects + model * 16), 0, alpha);
           }
         } else {
           if (object->coin_packet == NULL) {
@@ -1323,8 +1323,9 @@ void FUN_004de8f0(i32 paused) {
           }
           if (*(u8 *)(WORLD->level_objects + model * 16 + 0xe) != 0) {
             scale = packet->scale * PANEL_COINSCALE_END;
-            DrawPanel3DObject(x, y, 1.0f, scale, scale, scale, 0, 0, 0,
-                              WORLD->level_objects + model * 16, 0, alpha);
+            DrawPanel3DObject(
+                x, y, 1.0f, scale, scale, scale, 0, 0, 0,
+                (nuhspecial_s *)(WORLD->level_objects + model * 16), 0, alpha);
           }
         }
       }
@@ -1436,8 +1437,6 @@ extern f32 g_unk009606c0;
 extern f32 g_unk009606c4;
 extern f32 g_unk00a97d70;
 extern u32 g_unk009606f8;
-void FUN_0061f8f0(i32 id, i32 zero, f32 x, f32 y, f32 z, f32 scale, i32 a,
-                  f32 alpha0, f32 alpha1, i32 one, void *special);
 
 // FUNCTION: LEGOBATMAN 0x004dfc30
 static i32 FUN_004dfc30(PanelObjView_004dfc30 *obj,
@@ -1457,8 +1456,8 @@ static i32 FUN_004dfc30(PanelObjView_004dfc30 *obj,
         FUN_0061f8f0(obj->type15b0, 0, 0.0f, g_unk009606c0, 0.0f, g_unk009606c4,
                      0x86, alpha, alpha, 1, 0);
       }
-      FUN_004ddc80(obj, 0.0f, BOSSHEARTY, BOSSHEARTSIZE, 1.0f, 0, alpha, 1,
-                   &g_unk009606f8);
+      DrawHitPoints(obj, 0.0f, BOSSHEARTY, BOSSHEARTSIZE, 1.0f, 0, alpha, 1,
+                    (HEARTPOS_s *)&g_unk009606f8);
       return 1;
     }
     g_unk009ccadc = 0;
@@ -1471,7 +1470,7 @@ extern i32 g_unk_00ab39c4;
 // GLOBAL: LEGOBATMAN 0x00ab39c8
 extern i32 g_unk_00ab39c8;
 // FUNCTION: LEGOBATMAN 0x004dfe10
-void Unk_SetPair_004dfe10(i32 a, i32 b) {
+void DrawBossHitPoints(i32 a, i32 b) {
   g_unk_00ab39c4 = a;
   g_unk_00ab39c8 = b;
 }
@@ -1500,9 +1499,6 @@ extern f32 g_unk009606c4;
 extern f32 g_unk00943880;
 extern f32 g_unk00943884;
 #include "../nu2api/nu3d/nuhspecial.h"
-void FUN_0061f8f0(i32 id, struct IconDrawName *name, f32 x, f32 y, f32 z,
-                  f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b,
-                  i32 draw_icon, NUHSPECIAL *special);
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                        u8 green, u8 blue);
@@ -1672,7 +1668,8 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset,
     meleeTarg_alpha[i] = SeekLinearF(meleeTarg_alpha[i], alpha_target, 0.005f);
     if (special != 0) {
       FUN_0061f8f0(targets[i], 0, x, y, 0.0f, icon_scale, 0x86,
-                   meleeTarg_alpha[i], meleeTarg_alpha[i], 1, special);
+                   meleeTarg_alpha[i], meleeTarg_alpha[i], 1,
+                   (nuhspecial_s *)special);
     } else {
       FUN_0061f8f0(targets[i], 0, x, y, 0.0f, icon_scale, 0x86,
                    meleeTarg_alpha[i], meleeTarg_alpha[i], 1, 0);
@@ -1683,7 +1680,6 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset,
 
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *special);
-u32 TrueHeroBarActive();
 // GLOBAL: LEGOBATMAN 0x00943888
 extern f32 g_unk00943888;
 // GLOBAL: LEGOBATMAN 0x00ab0850
@@ -1721,20 +1717,20 @@ void FUN_004e07b0(i16 *ids, u8 *flags, f32 *alphas, i32 count, void *normal,
       if (alphas != 0) {
         if (has_special != 0 && flags[i] != 0) {
           FUN_0061f8f0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, alphas[i],
-                       alphas[i], 1, special);
+                       alphas[i], 1, (nuhspecial_s *)special);
         } else {
           FUN_0061f8f0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, alphas[i],
-                       alphas[i], 1, normal);
+                       alphas[i], 1, (nuhspecial_s *)normal);
         }
       } else {
         f32 a = flags[i] != 0 ? g_unk008510d4 : 1.0f;
         FUN_0061f8f0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, 0);
         if (has_special != 0 && flags[i] != 0) {
           FUN_0061f8f0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1,
-                       special);
+                       (nuhspecial_s *)special);
         } else {
           FUN_0061f8f0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1,
-                       normal);
+                       (nuhspecial_s *)normal);
         }
       }
       x += step;
@@ -1769,7 +1765,7 @@ void FUN_004e0af0(i32 value, i32 flag, i32 reset) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004e0cc0
-void Unk_SetPanel3DMul_004e0cc0(i32 flag) {
+void InitPanel(i32 flag) {
   f32 w;
   f32 h;
   if (flag) {
@@ -1829,11 +1825,7 @@ void SetQFont2D(void);
 void FUN_0063e140(f32 a);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 extern "C" void DrawPauseFade(void);
-void Unk00402635(void);
-void FUN_006ef3d0(i32 mode);
-void FUN_006f5b20(i32 a, i32 b, i32 c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
-void NuPrimFlushCount(void);
 
 // GLOBAL: LEGOBATMAN 0x00acad64
 extern i32 g_unk00acad64;
@@ -1997,7 +1989,6 @@ void FUN_004ab2f0(void);
 void DrawGameMessages(void);
 void FUN_0060f640(void);
 void Arcade_DrawPanel(i32 paused);
-GameObject_s *Mission_FindTarget(MISSIONSYS *ms, u64 *mask);
 extern "C" f32 NuFsqrt(f32 f);
 void CS_DrawSubtitle(void);
 void CS_DrawSubtitles(void);
@@ -2006,7 +1997,6 @@ void DebrisDraw(i32 unused, i32 pass);
 void GizmoSysPanelDraw(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
 void Hint_Draw(i32 viewport);
 void DrawMenu(i32 paused);
-void FUN_006f1e80(i32 a);
 
 #define PLAYER(object) ((Unk004e0d90Player *)(object))
 #define LEVEL (*(Unk004e0d90Level **)((char *)WORLD + 0x12c))
@@ -2164,7 +2154,7 @@ void DrawPanel(void) {
         Text3D(text, 0.0f, y, 1.0f, 0.6f, 0.6f, 0.6f, 0, 255, 191, 0);
         if (paused == 0) {
           GameObject_s *target =
-              Mission_FindTarget((MISSIONSYS *)MissionSys, NULL);
+              Mission_FindTarget((MISSIONSYS_s *)MissionSys, NULL);
           if (target != NULL && player != NULL) {
             alpha = NuSinApprox(
                         (u16)(NuFmod(g_unk00a96028, 0.5f) * 2.0f * 65536.0)) *
@@ -2309,7 +2299,7 @@ draw_menu:
                 0.01f +
             g_unk009ccad0,
         bob * 0.01f - 0.05f + g_unk009ccad4, 1.0f, g_unk0094382c, g_unk0094382c,
-        g_unk0094382c, 0, 0, 0, WORLD->level_objects, 0,
+        g_unk0094382c, 0, 0, 0, (nuhspecial_s *)WORLD->level_objects, 0,
         (NuSinApprox((i32)(NuFmod(g_unk00a95ff8, 0.5f) * 2.0f * 65536.0)) *
              0.2f +
          0.8f) *
@@ -2319,7 +2309,7 @@ draw_menu:
   if (GameCam != NULL) {
     *g_unk00a96128 = *(NUMTX *)((char *)GameCam + 0xb8);
   }
-  FUN_006f1e80((i32)g_unk00a96128);
+  NuCameraSet((nucamera_s *)g_unk00a96128);
 }
 
 // FUNCTION: LEGOBATMAN 0x004e2520
@@ -2335,7 +2325,7 @@ void FUN_004e2520(void) {
   FUN_0063e140(1.0f);
   NuRndrClear(0xe00, 0xff000000, 1.0f);
   DrawPauseFade();
-  Unk00402635();
+  DrawPanel();
   g_unk00a97d6c.Update();
   g_unk00ad2a50->v10(0);
   NuRndrEndScene();
@@ -2344,7 +2334,7 @@ void FUN_004e2520(void) {
     i32 colour = (i32)((1.0f - g_unk009cadec) * 255.0);
     NuRndrBeginScene(1);
     NuPrimPushCoordSystemInline(2);
-    FUN_006f5b20(16, 5, g_unk00a97cec);
+    FUN_006f5b20(16, 5, (PrimMtl *)g_unk00a97cec);
     colour <<= 24;
     NuPrim2DAddCLR(colour);
     NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);

@@ -1,8 +1,22 @@
 // batman/unk_004b5e80.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_004b5e80_api.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/gamelib/terrain_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/unk_0062bf50_api.h"
+#include "../nu2api/nulgt_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "unk_005b9e30_api.h"
+#include "unk_005e4dd0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004b5e80
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -17,7 +31,7 @@ struct Unk4b5eb0View {
 };
 
 // FUNCTION: LEGOBATMAN 0x004b5eb0
-u32 GetUnk4b5eb0Flag(Unk4b5eb0View *p) {
+i32 GetUnk4b5eb0Flag(Unk4b5eb0View *p) {
   if (p != 0)
     return (p->flags >> 26) & 1;
   return 0;
@@ -82,13 +96,6 @@ extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour,
                                       nuvec_s *secondary);
 extern "C++" i32 rtlDynamicSetPos(i32 id, nuvec_s *position);
 i32 qrand(void);
-extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos,
-                                                  i32 count, f32 time, i32 a,
-                                                  i32 b, i32 c);
-void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos,
-                nuvec_s *dir, u32 col, f32 endw, f32 len);
-i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
-                         f32 scale_y, i32 scan_flags, u32 terrain_mask);
 // GLOBAL: LEGOBATMAN 0x009caf2c
 extern i32 lightning_type;
 // GLOBAL: LEGOBATMAN 0x00941534
@@ -105,7 +112,7 @@ extern f32 FRAMETIME;
 // FUNCTION: LEGOBATMAN 0x004b5f50
 // Force-lightning bolt between two points: dynamic light, laser, debris at
 // each end.
-void FUN_004b5f50(void *world, Unk4b5f50Obj *obj, nuvec_s *a, nuvec_s *b,
+void FUN_004b5f50(WORLDINFO_s *world, Unk4b5f50Obj *obj, nuvec_s *a, nuvec_s *b,
                   f32 prob) {
   nuvec_s delta;
   nuvec_s colour;
@@ -146,7 +153,6 @@ void FUN_004b5f50(void *world, Unk4b5f50Obj *obj, nuvec_s *a, nuvec_s *b,
   }
 }
 
-void ReleaseTakeOver(GameObject_s *obj, i32 a);
 struct Unk4b63e0View {
   char pad0[0x9db];
   char kind;
@@ -157,8 +163,6 @@ struct Unk4b63a0View {
   char kind;
 };
 
-void Lever_Release(GameObject_s *obj);
-f32 _AnimDuration(i32 a, i32 b, f32 c, f32 d, i32 e);
 struct Unk4b62e0Mid {
   char pad0[0x564];
   i32 f564;
@@ -181,7 +185,7 @@ void FUN_004b62e0(GameObject_s *obj) {
       *(char *)(o + 0x9db) = 0x77;
       *(u16 *)(o + 0x9d0) = 0x159;
       *(f32 *)(o + 0x98c) =
-          _AnimDuration(*(i16 *)(o + 0x15b0), 0x159, 0.0f, 0.0f, 1);
+          AnimDuration(*(i16 *)(o + 0x15b0), 0x159, 0.0f, 0.0f, 1);
     }
   }
 }
@@ -206,7 +210,7 @@ void FUN_004b63e0(Unk4b63e0View *p) {
 void TakeOverGameObject(GameObject_s *obj, GameObject_s *target, i32 a, i32 b);
 
 // FUNCTION: LEGOBATMAN 0x004b6410
-i32 FUN_004b6410(GameObject_s *a, GameObject_s *b) {
+i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32, i32) {
   char *pa = (char *)a;
   char *pb = (char *)b;
   char c;
@@ -222,7 +226,7 @@ i32 FUN_004b6410(GameObject_s *a, GameObject_s *b) {
     *(char *)(pb + 0x9db) = 0x77;
     *(u16 *)(pb + 0x9d0) = 0x15a;
     *(f32 *)(pb + 0x98c) =
-        _AnimDuration(*(i16 *)(pb + 0x15b0), 0x15a, 0.0f, 0.0f, 1);
+        AnimDuration(*(i16 *)(pb + 0x15b0), 0x15a, 0.0f, 0.0f, 1);
   }
   c = *(char *)(pa + 0x1f8) & 5;
   *(char *)(pa + 0x15ae) = c;
@@ -287,17 +291,9 @@ struct Unk4b6540Obj {
   char pad141c[0x1648 - 0x141c];
 };
 
-void GetUnk4b5ed0Pos(Unk4b5ed0Obj *obj, nuvec_s *out);
-i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32 c, i32 d);
-i32 ObjLandReady(char *obj);
-void FUN_0062c880(char *obj, i32 a, i32 b);
 struct Unk5e6150Obj;
-void SetHeadTarget(Unk5e6150Obj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5,
-                   f32 a6);
 void Hint_SetComplete(i32 id);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 struct WORLDINFO_s;
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00ab364c
@@ -396,7 +392,7 @@ void FUN_004b6540(Unk4b6540Obj *obj, i32 flag) {
   if (best_target == 0)
     return;
   FUN_0062c880((char *)obj, (i32)best_target, 2);
-  SetHeadTarget((Unk5e6150Obj *)obj, &best_target->pos, 2, 2.0f, 5.0f, 10.0f);
+  SetHeadTarget((HeadObj *)obj, &best_target->pos, 2, 2.0f, 5.0f, 10.0f);
   if (flag == 0)
     return;
   if (obj->b68 != obj->b64)

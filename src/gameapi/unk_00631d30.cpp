@@ -4,6 +4,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00631d30
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00631d50
@@ -35,10 +37,6 @@ typedef struct shove_system_s { // size 0x184
   i32 count;                    // 0x180
 } SHOVE_SYSTEM;
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
-
-void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius);
-
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 static SHOVE_SYSTEM ShoveSystem = {0};
@@ -63,8 +61,6 @@ void AddShoveObject(nuhspecial_s *special, i16 platform_id) {
   }
 }
 
-extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,
-                                   nuvec_s *max);
 i32 BoundingBoxToLine(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
                       NUVEC *start, NUVEC *end, f32 expansion,
                       NUVEC *intersection);

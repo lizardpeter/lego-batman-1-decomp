@@ -10,6 +10,9 @@
 #include "../nucore/common.h"
 #include "nufloat.h"
 
+#include "../nu3d/unk_006f3b70_api.h"
+#include "nuvec_unk_api.h"
+
 static f32 NuFabs(f32 f) {
   u32 bits = *(u32 *)&f & 0x7fffffff;
   return *(f32 *)&bits;
@@ -134,8 +137,6 @@ extern i32 g_unk029dcd40; // coordinate-system stack depth
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 extern i32 g_unk00b0bab8[];
 
-void Unk006ef3d0(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
-
 static void NuPrim2DAddCLR(u32 c) {
   if (g_unk029dcc13)
     (*g_unk029dcd34)->colour = ((c >> 16) & 0xff) + ((c & 0xff) << 16) +
@@ -165,13 +166,13 @@ static void NuPrim2DAddXYZInline(f32 x, f32 y, f32 z) {
 // 15 bytes, cs in eax: push a coordinate system. Name unproven.
 static void NuPrimPushCoordSystemInline(i32 cs) {
   g_unk029dcd40++;
-  Unk006ef3d0(cs);
+  FUN_006ef3d0(cs);
 }
 
 // 28 bytes: pop back to the previous coordinate system. Name unproven.
 static void NuPrimPopCoordSystemInline(void) {
   g_unk029dcd40--;
-  Unk006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
 }
 
 // Global vector functions (nuvec_unk.cpp, C++ linkage) wrapped by the statics
@@ -180,8 +181,6 @@ struct nuvec_s;
 struct numtx_s;
 f32 NuVecNorm(struct nuvec_s *out, struct nuvec_s *v);
 void NuVecCross(struct nuvec_s *v, struct nuvec_s *v0, struct nuvec_s *v1);
-void NuVecMax(struct nuvec_s *v, struct nuvec_s *v0, struct nuvec_s *v1);
-void NuVecMin(struct nuvec_s *v, struct nuvec_s *v0, struct nuvec_s *v1);
 void NuVecMtxTransform(struct nuvec_s *out, struct nuvec_s *v,
                        struct numtx_s *m);
 

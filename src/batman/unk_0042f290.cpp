@@ -1,6 +1,8 @@
 // batman/unk_0042f290.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_0042f290_api.h"
+
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/headtarget.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -11,6 +13,22 @@
 #include "batman_types.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
+
+#include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/gamepads_unk_api.h"
+#include "../gameapi/gizmoblowups_unk_api.h"
+#include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/terrain_unk_api.h"
+#include "../gameapi/unk_005cf5c0_api.h"
+#include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "creaturecrate_unk_api.h"
+#include "players_unk_api.h"
+#include "unk_004b5e80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0042f290
 static f32 NuSinApprox(i32 angle);
@@ -229,28 +247,11 @@ extern f32 FRAMETIME;
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
-i32 Cheat_IsOn(CHEAT_s *cheat);
-f32 *AnimPlaying(struct ANIMPACKET_s *packet, i32 animation, i32 target,
-                 i32 source);
-f32 AnimListFrame(struct CHARACTERMODEL_s *model, i32 animation, i32 frame);
-f32 AnimDuration(i32 id, i32 anim, f32 a, f32 b, i32 c);
 extern "C" float NuAnimEndFrame(void *animation_data);
-void NewBuzz(nupad_s *pad, f32 duration, i32 frames);
-i32 AddGameDebris(void *system, i32 type, nuvec_s *position);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
-i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 b,
-              i32 c, i32 d);
 void GameCam_HitJudder(void);
 i32 qrand(void);
-void GetUnk4b5ed0Pos(Unk4b5ed0Obj *obj, Unk4b5ed0Vec *out);
-void FUN_004b5f50(WORLDINFO_s *world, Zap4e0Obj *obj, nuvec_s *a, nuvec_s *b,
-                  f32 dist);
-i32 ObjLandReady(char *obj);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32 b);
-i32 FaceOpponent(GameObject_s *object, nuvec_s *position);
-void SetWeaponOut(GameObject_s *object);
-extern "C" f32 NuFloatRand(NURAND_s *rand);
 
 // FUNCTION: LEGOBATMAN 0x0042f4e0
 void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
@@ -313,7 +314,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
             }
           }
         } else {
-          AddGameDebris(WORLD->p138, 0x34, zap_origin);
+          AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 0x34, zap_origin);
         }
       }
     }
@@ -342,25 +343,28 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
             ((i32 *)&origin)[2] = ((i32 *)&obj->pos190)[2];
           }
           if (target != 0) {
-            GetUnk4b5ed0Pos((Unk4b5ed0Obj *)target, (Unk4b5ed0Vec *)&end);
+            GetUnk4b5ed0Pos((Unk4b5ed0Obj *)target, (nuvec_s *)&end);
           } else {
             end.x = end.y = 0.0f;
             end.z = 0.36f * 0.8f;
             offset.x =
-                (f32)((f64)0.1f - (f64)NuFloatRand(&GAMERAND) * (f64)0.2f);
+                (f32)((f64)0.1f -
+                      (f64)NuFloatRand((nurand_s *)&GAMERAND) * (f64)0.2f);
             offset.y =
-                (f32)((f64)0.1f - (f64)NuFloatRand(&GAMERAND) * (f64)0.2f);
+                (f32)((f64)0.1f -
+                      (f64)NuFloatRand((nurand_s *)&GAMERAND) * (f64)0.2f);
             offset.z =
-                (f32)((f64)0.1f - (f64)NuFloatRand(&GAMERAND) * (f64)0.2f);
+                (f32)((f64)0.1f -
+                      (f64)NuFloatRand((nurand_s *)&GAMERAND) * (f64)0.2f);
             NuVecRotateY(&end, &end, obj->facing);
             NuVecAdd(&end, &end, &origin);
             NuVecAdd(&end, &end, &offset);
           }
           temp = NuVecDist(&origin, &end, 0);
-          FUN_004b5f50(WORLD, obj, &origin, &end, temp);
+          FUN_004b5f50(WORLD, (Unk4b5f50Obj *)obj, &origin, &end, temp);
           if (event != 0) {
             if (target != 0) {
-              AddGameDebris(WORLD->p138, 0x88, &end);
+              AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 0x88, &end);
             }
             GameAudio_PlaySfxById(GetSfxId("Riddler_MindControl_Zap"),
                                   &obj->pos80, GameAudio_GetPlrSfxBits(obj), 1);
@@ -448,7 +452,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           ((i32 *)&origin)[2] = ((i32 *)&obj->pos190)[2];
         }
       }
-      GetUnk4b5ed0Pos((Unk4b5ed0Obj *)cand, (Unk4b5ed0Vec *)&candpos);
+      GetUnk4b5ed0Pos((Unk4b5ed0Obj *)cand, (nuvec_s *)&candpos);
       f32 dsq = NuVecDistSqr(&candpos, &origin, &end);
       if (dsq < nearest && offset.z * end.z + offset.x * end.x > 0.0) {
         nearest = dsq;
@@ -559,8 +563,6 @@ extern i32 g_unk00936c7c;
 extern f32 g_unk009ca98c; // GameShadow probe height
 // GLOBAL: LEGOBATMAN 0x00851338
 extern const f64 g_unk00851338;
-void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flags);
-i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
 extern "C" i32 ShadowInfo(void);
@@ -659,18 +661,7 @@ extern i16 g_unk00936408;
 extern GAMECAMERA_s *g_unk0095f624;
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
                       f32 speed);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
-                                       f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
-WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
-void FUN_0043de90(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
-                  f32 vertical_scale, i32 use_reset_velocity, u16 *angle,
-                  f32 amp);
-void AddMiscPickups(nuvec_s *pos, i32 d, i32 type, i32 b, i32 e);
 void Hint_SetComplete(i32 id);
-void Player_ClearContext(GameObject_s *obj, i32 mode);
-i32 CannotKill(struct Obj005dfb50 *obj);
 void SlowWeaponIn(GameObject_s *object);
 void FastWeaponIn(GameObject_s *obj, i32 force_sound);
 
@@ -740,7 +731,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       }
       if (obj->timer <= 0.0f) {
         obj->state = 0xff;
-        AddGameDebris(WORLD->p138, 2, hand);
+        AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 2, hand);
         NewBuzz(obj->padh->pad, 0.1f, 0);
         GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_end"), &obj->pos80,
                               GameAudio_GetPlrSfxBits(obj), 1);
@@ -750,7 +741,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
           } else {
             i32 points;
             target->flags9e4 &= ~1;
-            FUN_0043de90((GameObject_s *)target, -1, -1, 0, 0.0f, 0, 0, 0.0f);
+            KillParts((GameObject_s *)target, -1, -1, 0, 0.0f, 0, 0, 0.0f);
             KillGameObject((GameObject_s *)target, 2, 0);
             points = target->b9da * 100;
             if (points > 0) {
@@ -761,7 +752,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
             GameCam_HitJudder();
           }
         } else {
-          AddGameDebris(WORLD->p138, 0x34, hand);
+          AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 0x34, hand);
         }
       } else {
         GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_Loop"), &obj->pos80,

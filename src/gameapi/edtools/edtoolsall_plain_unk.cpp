@@ -1,9 +1,16 @@
 // gameapi/edtools/edtoolsall_plain.cpp (saga), between oggreader and
 // terrain.c: the edbits registration setters.
 
+#include "edtoolsall_plain_unk_api.h"
+
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/nustring.h"
 #include "../gameapi_types.h"
+
+#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nucore/nupad_gen_api.h"
+#include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../../nu2api/nuportal_unk_api.h"
 
 struct nugscn_s;
 
@@ -48,10 +55,7 @@ extern char edbits_level_filename[256];
 struct SpecialBuf {
   i32 b[3];
 };
-char *NuSpecialGetName(SpecialBuf *sp);
 int NuStrNICmp(const char *a, const char *b, int n);
-i32 NuGScnNumSpecials(struct nugscn_s *scene);
-void NuGScnGetSpecial(SpecialBuf *out, struct nugscn_s *scene, i32 idx);
 
 // FUNCTION: LEGOBATMAN 0x00561590
 i32 Unk_00561590(void) { return -1; }
@@ -71,10 +75,11 @@ i32 Unk_005615c0(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x005615d0
 i32 edbitsFindSpecialByName(char *name, struct nugscn_s *scene) {
   if (scene != 0) {
-    for (i32 i = 0; i < NuGScnNumSpecials(scene); i++) {
+    for (i32 i = 0; i < NuGScnNumSpecials((RiaScene *)scene); i++) {
       SpecialBuf special;
-      NuGScnGetSpecial(&special, scene, i);
-      if (NuStrNICmp(NuSpecialGetName(&special), name, 0x13) == 0) {
+      NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)scene, i);
+      if (NuStrNICmp(NuSpecialGetName((nuhspecial_s *)&special), name, 0x13) ==
+          0) {
         return i;
       }
     }
@@ -249,7 +254,7 @@ f32 *FUN_0067b920(f32 *out, void *pos);
 
 // from saga-pc gameapi/gameliball.cpp (edgraCalculatePage)
 // FUNCTION: LEGOBATMAN 0x00561840
-void edgraCalculatePage(i8 page, i32 calculate_vectors) {
+extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
   EdgraSample samples[256];
   NUVEC offset;
   i32 clump_index;

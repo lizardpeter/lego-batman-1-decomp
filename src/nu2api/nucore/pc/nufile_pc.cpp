@@ -3,6 +3,8 @@
 // NuFileCloseDir, NuSysDirRead, NuFileReadDir, NuFileCreateDir,
 // NuFileCreatePath, NuFileGetInfo, NuFileDelete, then the NuThread layer.
 
+#include "nufile_pc_api.h"
+
 #include "../../nufile/nupsfile.h"
 #include "../common.h"
 #include "../nustub.h"
@@ -11,10 +13,12 @@
 #include <string.h>
 #include <windows.h>
 
+#include "../numem_unk_api.h"
+#include "../nupad_gen_api.h"
+
 // --- NuSysDir ---------------------------------------------------------------
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
 
 // One NuSysDirRead result. Times are local, one byte per field.
 struct NUSYSDIRTIME_s {
@@ -149,9 +153,6 @@ struct NUFILEDEVICE {
                         i32 size); // 0x22c
 };
 
-NUFILEDEVICE *NuFileGetDeviceFromPath(char *path);
-void Unk006e25b0(i32 error); // empty in the release build
-
 // GLOBAL: LEGOBATMAN 0x0099f6d4
 extern NUFILEDEVICE *nudir_default_device;
 
@@ -226,13 +227,13 @@ i32 NuFileReadDir(i32 file, NUFILEDIRENTRY_s *out) {
     strcpy(out->name, entry.name);
     len = strlen(out->name);
   } else if (result < 0) {
-    Unk006e25b0(result);
+    Unk_006e25b0(result);
   }
   return len;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e3820
-i32 NuFileCreateDir(char *path) {
+extern "C" i32 NuFileCreateDir(char *path) {
   SECURITY_ATTRIBUTES sa;
 
   sa.bInheritHandle = TRUE;
@@ -494,7 +495,7 @@ void NetStatCounters::Clear() {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e40c0
-void Unk_006e40c0(void) {}
+void Unk_006e40c0(void *) {}
 
 // FUNCTION: LEGOBATMAN 0x006e40d0
 void Unk_006e40d0(...) {}

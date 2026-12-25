@@ -5,8 +5,9 @@
 #include "common.h"
 #include <string.h>
 
+#include "numem_unk_api.h"
+
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
 
 typedef struct numemblklink_s {
   struct numemblklink_s *next;

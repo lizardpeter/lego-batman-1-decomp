@@ -1,5 +1,7 @@
 // batman/cnuconsole_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "cnuconsole_unk_api.h"
+
 #include "../nu2api/nu2api_types.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
 #include "../nu2api/nucore/common.h"
@@ -14,6 +16,10 @@
 #include <string.h>
 #include <windows.h>
 
+#include "../nu2api/nu3d/unk_00528e10_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "pc/d3dCore_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0052e510
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -27,8 +33,6 @@ static char g_error_msg[0x800];
 // GLOBAL: LEGOBATMAN 0x009d6170
 static char g_error_text[0x800];
 
-void FUN_0052e500(char *msg);
-void FUN_006d3520(void *output, char *msg);
 extern "C" const char *WINAPI DXGetErrorString9A(HRESULT hr);
 extern "C" const char *WINAPI DXGetErrorDescription9A(HRESULT hr);
 
@@ -73,7 +77,7 @@ void CNuConsole::SendError(char *fmt, ...) {
           "Important. Do not ignore!\n\n%s\n\n(Your application has generated "
           "an error message)\n\n",
           g_error_text);
-  FUN_0052e500(g_error_msg);
+  Unk_0052e500(g_error_msg);
 
   switch (MessageBoxA(g_hwnd_0ad31c4, g_error_msg, "Nu2Api Runtime Error!",
                       MB_ICONERROR | MB_ABORTRETRYIGNORE)) {
@@ -88,7 +92,7 @@ void CNuConsole::SendError(char *fmt, ...) {
   OutputDebugStringA(g_error_msg);
 
   if (output_enabled && output != NULL) {
-    FUN_006d3520(output, g_error_msg);
+    NuFileWriteString((i32)output, g_error_msg);
   }
 }
 
@@ -140,7 +144,7 @@ void CNuConsole::SendWarning(char *fmt, ...) {
   sprintf(g_error_msg, "NUWARNING: %s\r\n", g_error_text);
   OutputDebugStringA(g_error_msg);
   if (output_enabled && output != NULL)
-    FUN_006d3520(output, g_error_msg);
+    NuFileWriteString((i32)output, g_error_msg);
 }
 
 // TCS layout, from saga-pc nu2api/nuerror_gen.h
@@ -235,7 +239,7 @@ void CNuConsole::SendD3DWarning(long hr, char *fmt, ...) {
           g_error_text, DXGetErrorString9A(hr), DXGetErrorDescription9A(hr));
   OutputDebugStringA(g_error_msg);
   if (output_enabled && output != NULL)
-    FUN_006d3520(output, g_error_msg);
+    NuFileWriteString((i32)output, g_error_msg);
 }
 
 // FUNCTION: LEGOBATMAN 0x0052e580
@@ -251,8 +255,6 @@ void CNuConsole::ResetFontUnk0052e580() {
   colours[3] = 0xff2d3128;
   colours[4] = 0xff3e4637;
 }
-
-void *Unk006dd970(char *name, i32 mode);
 
 struct PC_NATIVE_DEBUG_POSITION {
   f32 x;
@@ -363,9 +365,9 @@ void CNuConsole::Initialize() {
   Unk0052e8e0();
   if (output_enabled) {
     sprintf(path, "Log.txt");
-    output = Unk006dd970(path, 1);
+    output = (void *)NuFileOpen(path, 1);
     if (output != NULL)
-      FUN_006d3520(output, "-- Log Started --\n\n");
+      NuFileWriteString((i32)output, "-- Log Started --\n\n");
   }
 }
 
@@ -1206,9 +1208,6 @@ extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
   IDirect3DDevice9 *device = (IDirect3DDevice9 *)g_unk009d08d8;
   g_unk009d6970 = device->SetTexture(stage, (IDirect3DBaseTexture9 *)texture);
 }
-
-extern void NudxFw_D3DBeginCriticalSection(void);
-extern void NudxFw_D3DEndCriticalSection(void);
 
 // FUNCTION: LEGOBATMAN 0x00531110
 extern "C" void NuVpSubmit(const void *viewport) {

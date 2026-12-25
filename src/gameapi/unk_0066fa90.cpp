@@ -7,6 +7,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "terrain_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x0066fa90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -35,9 +39,6 @@ typedef struct GIZRANDOMSYS_s {
   i32 count;          // 0x04
   i32 capacity;       // 0x08
 } GIZRANDOMSYS;
-
-GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
-WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 
 // GLOBAL: LEGOBATMAN 0x00968284
 i32 gizrandom_gizmotype_id = -1;

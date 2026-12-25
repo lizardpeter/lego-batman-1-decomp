@@ -52,6 +52,26 @@ Run all three and commit what they write with any change to `src/`; CI does the 
 `make match`, `make refresh`, the Ghidra project and anything that shows the original's instructions need the exe:
 `python3 tools/fetch_originals.py` puts it in `orig/`.
 
+## Declarations
+
+A function that another file uses is declared once, in `<file>_api.h` next to the file that defines it. The defining
+file includes that header first, so the compiler checks that the two agree; users include it after their other headers.
+Never declare another file's function locally.
+
+What the declaration says, by what decides it:
+
+1. **The bytes.** An argument's or result's width shows in the callers. Where one caller alone narrows a value, the
+   caller has a cast.
+2. **The Mac symbols** (`tools/symbols/mac-1.0.1.nm`): whether a function is C or C++, and a C++ one's parameter types.
+   C linkage matters to the bytes too: VC8 takes an `extern "C"` function to never throw.
+3. The definition.
+
+A cast between two struct pointers at a call means the caller still has its own partial copy of the struct.
+
+Two things here change code that doesn't look related, so check the whole tree after touching a header: the order of
+includes, and a callee that becomes visible in its caller's file and gets inlined. The second means the original had
+them in different files.
+
 ## Rules for every change
 
 1. **Never lose a match.** Renaming, retyping and splitting files are welcome while the check still says 0 differ.

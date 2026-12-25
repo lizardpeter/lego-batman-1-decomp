@@ -5,6 +5,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../gameapi/unk_005d4570_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00477dd0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -52,8 +54,6 @@ extern i32 g_unk00960da8, g_unk00960dac, g_unk00960db0, g_unk00960db4,
     g_unk00960eac, g_unk00960eb0, g_unk00960eb4, g_unk00960eb8, g_unk00960ebc,
     g_unk00960ec0, g_unk00960ec8, g_unk00960ec4, g_unk00960e88, g_unk00960db8,
     g_unk00960ecc, g_unk00960ed0, g_unk00960ed4;
-void HintSys_Setup_005d4d90(void *fn, void *a, void *b, i32 c);
-HINT *Hint_FindHint(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x00477ec0
 void FUN_00477ec0(void) {
@@ -99,6 +99,7 @@ void FUN_00477ec0(void) {
   g_unk00960ecc = 0x1bb;
   g_unk00960ed0 = 0x1bc;
   g_unk00960ed4 = 0x1b9;
-  HintSys_Setup_005d4d90(0, g_unk0093cde8, g_unk009c59cc + 0x7bc4, 3);
+  HintSys_Setup_005d4d90(0, (i32)g_unk0093cde8, (i32)(g_unk009c59cc + 0x7bc4),
+                         3);
   g_unk00ac6f3c = Hint_FindHint(g_unk00960e88);
 }

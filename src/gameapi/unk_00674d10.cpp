@@ -1,12 +1,20 @@
 // gameapi/unk_00674d10.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00674d10_api.h"
+
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include <stddef.h>
+
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "gamepads_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00674d10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -105,7 +113,6 @@ void Unk_00674dc0(void) {}
 struct PortalRefOut;
 struct RiaScene;
 struct WORLDINFO_s;
-void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx);
 extern WORLDINFO_s *g_unk00960894;
 
 // FUNCTION: LEGOBATMAN 0x00674dd0
@@ -198,12 +205,8 @@ struct SpecialSfxScene {
 };
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 i32 GetAnimDirection(NUINSTANIM *animation);
-extern "C" float NuAnimEndFrame_0070b990(void *animation_data);
-void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 
 #define SPECIALSFX_WORLD ((SpecialSfxWorld *)g_unk00960894)
 
@@ -269,7 +272,7 @@ void UpdateSpecialSfx(SpecialSfxWorld *world) {
       continue;
     if (NuSpecialGetVisibilityFn(&entry->special) == 0)
       continue;
-    end_frame = NuAnimEndFrame_0070b990(
+    end_frame = NuAnimEndFrameOld(
         ((SpecialSfxScene *)entry->special.scene)
             ->instance_animation_data[animation->animation_index]);
     frame = animation->ltime;

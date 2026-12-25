@@ -10,6 +10,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../nu2api/nuvp_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "screen_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00670ce0
 static f32 NuCosApprox(i32 angle);
@@ -56,7 +60,6 @@ extern FDAREA_s *g_unk00aca8a8;
 // GLOBAL: LEGOBATMAN 0x00ad29f0
 extern i32 g_unk00ad29f0;
 
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void NeedScreenGrab(i32 a);
 void DrawSpinScreen(i32 a, f32 t);
 
@@ -66,17 +69,12 @@ extern "C" void DrawPauseScreenWipe(void);
 
 struct numtl_s;
 
-void Unk0071af80(i32 x, i32 y, i32 w, i32 h, u32 colour, numtl_s *mtl);
-void Unk0071ae30(f32 x, f32 y, f32 z, f32 w, f32 h, f32 u0, f32 v0, f32 u1,
-                 f32 v1, u32 colour, numtl_s *mtl);
-
 // numtl_s view: the alpha the cross fade writes.
 struct FDMTL_s {
   u8 pad00[0x70];
   f32 alpha; // 0x70
 };
 
-FDMTL_s *Unk005a5ab0(); // returns the pause/still-screen material
 i32 NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrGradRectUV2di(i32 x, i32 y, i32 width, i32 height, f32 u0, f32 v0,
@@ -145,7 +143,7 @@ void FadeSystem_PlayWipeSfx() {
 
 // FUNCTION: LEGOBATMAN 0x00670d80
 void DrawStillScreenWithAlpha(i32 clear, f32 alpha) {
-  FDMTL_s *mtl = Unk005a5ab0();
+  FDMTL_s *mtl = (FDMTL_s *)GetPauseRndrMtl();
   mtl->alpha = alpha;
   NuRndrBeginScene(1);
   if (clear != 0)
@@ -162,8 +160,8 @@ void DrawCurrentScreenWithAlpha(i32 clear, f32 alpha) {
   NuRndrBeginScene(1);
   if (clear != 0)
     NuRndrClear(0x500, 0, 1.0f);
-  Unk0071ae30(-48.0f, -28.0f, 1.0f, 10260.0f, 3592.0f, 0.0f, 0.0f, 1.0f, 1.0f,
-              (u32)((1.0f - alpha) * 128.0f) << 24, g_unk00a97cf0);
+  NuRndrRect(-48.0f, -28.0f, 1.0f, 10260.0f, 3592.0f, 0.0f, 0.0f, 1.0f, 1.0f,
+             (u32)((1.0f - alpha) * 128.0f) << 24, g_unk00a97cf0);
   NuRndrEndScene();
 }
 
@@ -265,7 +263,7 @@ void Fade::UpdateFade() {}
 // FUNCTION: LEGOBATMAN 0x00671120
 void Fade::DrawFade() {
   if (info->fade > 0.0f && g_unk00a97cf0 != 0)
-    Unk0071af80(
+    NuRndrRect2di(
         0, 0, 0x2800, 0xe00,
         (u32)(NuSinApprox((i32)((info->fade - 0.0f) * 16384.0f + 49152.0f) +
                           0x4000) *
@@ -478,11 +476,11 @@ void StillScreen::DrawFade() {
 
 // FUNCTION: LEGOBATMAN 0x006716d0
 void DrawSpinScreen(i32 clear, f32 t) {
-  FDMTL_s *mtl = Unk005a5ab0();
+  FDMTL_s *mtl = (FDMTL_s *)GetPauseRndrMtl();
   NuRndrBeginScene(1);
   if (clear != 0)
     NuRndrClear(0x500, 0, 1.0f);
-  Unk0071af80(0, 0, 0x2800, 0xe00, 0x80000000, 0);
+  NuRndrRect2di(0, 0, 0x2800, 0xe00, 0x80000000, 0);
   i32 pos[8];
   f32 uv[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f};
   t = NuCosApprox((i32)(t * 16384.0 + 32768.0)) + 1.0;

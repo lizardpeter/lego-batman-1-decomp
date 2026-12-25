@@ -4,6 +4,8 @@
 // below reaches it here) and NuSpecialFind (0x0070ee40), moved in from their
 // nuanim_gen.cpp model stubs so the same-TU static call matches the original.
 
+#include "nuspecial_unk_api.h"
+
 #include "../nu2api_types.h"
 #include "../nucore/nufile.h"
 #include "../nucore/nustring.h"
@@ -16,6 +18,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "../nucore/numem_unk_api.h"
+#include "../nucore/nupad_gen_api.h"
+#include "pc/NuMovieGrab_PC_api.h"
+#include "unk_006f3b70_api.h"
 
 extern int special_debug;
 
@@ -84,8 +91,6 @@ int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name) {
 
 extern int special_debug;
 void FUN_006fced0(...);
-extern "C" int NuStrICmpWC(const char *pattern, const char *name,
-                           const char *wildcards);
 
 // FUNCTION: LEGOBATMAN 0x0070eee0
 static int NuSpecialFindMultiWC(nuhspecial_s *dest, nugscn_s *scene,
@@ -233,7 +238,7 @@ i32 NuSpecialTestAnim(nuhspecial_s *special) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f250
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp) {
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp) {
   if (sp->display_special)
     return (nuvec_s *)&sp->display_special->instance_mtx.m30;
   if (sp->special)
@@ -261,7 +266,7 @@ nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f2b0
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp) {
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp) {
   if (sp->display_special != 0)
     return (numtx_s *)sp->display_special;
   return (numtx_s *)sp->special;
@@ -291,7 +296,7 @@ void NuSpecialSetAppData(nuhspecial_s *sp, void *data) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f330
-char *NuSpecialGetName(nuhspecial_s *sp) {
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp) {
   if (sp == 0)
     return 0;
   if (sp->display_special != 0)
@@ -384,9 +389,6 @@ int nuspecial_const_alpha_enabled;
 // GLOBAL: LEGOBATMAN 0x029f3f0c
 int nuspecial_const_tint_enabled;
 
-void RndrStateSetConstAlphaTint(int alpha_enabled, int tint_enabled,
-                                float alpha, nuvec_s *tint);
-
 // FUNCTION: LEGOBATMAN 0x0070f430
 void NuSpecialConstAlpha(int enabled, float alpha) {
   if (enabled != 0) {
@@ -397,14 +399,14 @@ void NuSpecialConstAlpha(int enabled, float alpha) {
     nuspecial_draw_state &= ~1;
   }
   nuspecial_const_alpha_enabled = enabled;
-  RndrStateSetConstAlphaTint(nuspecial_const_alpha_enabled,
-                             nuspecial_const_tint_enabled,
-                             nuspecial_const_alpha, &nuspecial_const_tint);
+  RndrStateSetConstAlphaTint(
+      nuspecial_const_alpha_enabled, nuspecial_const_tint_enabled,
+      nuspecial_const_alpha, (f32 *)&nuspecial_const_tint);
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f480
 // one swap: orig zeroes ecx before the draw_state &= ~2, ours after.
-void NuSpecialConstTint(int enabled, nuvec_s *tint) {
+extern "C" void NuSpecialConstTint(int enabled, nuvec_s *tint) {
   if (enabled != 0) {
     nuspecial_const_tint_enabled = enabled;
     nuspecial_const_tint = *tint;
@@ -413,9 +415,9 @@ void NuSpecialConstTint(int enabled, nuvec_s *tint) {
     nuspecial_const_tint_enabled = 0;
     nuspecial_draw_state &= ~2;
   }
-  RndrStateSetConstAlphaTint(nuspecial_const_alpha_enabled,
-                             nuspecial_const_tint_enabled,
-                             nuspecial_const_alpha, &nuspecial_const_tint);
+  RndrStateSetConstAlphaTint(
+      nuspecial_const_alpha_enabled, nuspecial_const_tint_enabled,
+      nuspecial_const_alpha, (f32 *)&nuspecial_const_tint);
 }
 
 void RndrStateSetReflection(i32 reflection);
@@ -488,7 +490,7 @@ int NuSpecialGetCollision(nuhspecial_s *sp) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f670
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp) {
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp) {
   if (sp->scene) {
     if (sp->special)
       return sp->special->instance->flags & 1;
@@ -541,7 +543,7 @@ void NuSpecialSetOnScreen(nuhspecial_s *special, int enabled) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f780
-int NuSpecialGetOnScreenFn(nuhspecial_s *special) {
+extern "C" int NuSpecialGetOnScreenFn(nuhspecial_s *special) {
   if (special->scene) {
     if (special->special)
       return special->special->instance->on_screen;
@@ -596,7 +598,7 @@ void NuSpecialGetNext(nuhspecial_s *special) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0070f860
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle) {
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle) {
   i32 i;
   if (handle->special != NULL) {
     for (i = 0; i < handle->scene->instance_count; ++i) {
@@ -702,7 +704,8 @@ extern "C" void NuSpecialSetBounds(nuhspecial_s *special, nuvec_s *min,
 }
 
 // FUNCTION: LEGOBATMAN 0x0070fb20
-void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius) {
+extern "C" void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center,
+                                   float *radius) {
   nuvec_s *c;
   if (sp->special) {
     *radius = sp->scene->objects[sp->special->instance->object_index]->radius;
@@ -716,7 +719,7 @@ void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070fba0
-float NuSpecialGetOriginRadius(nuhspecial_s *sp) {
+extern "C" float NuSpecialGetOriginRadius(nuhspecial_s *sp) {
   if (sp->special)
     return sp->scene->objects[sp->special->instance->object_index]
         ->origin_radius;
@@ -724,7 +727,7 @@ float NuSpecialGetOriginRadius(nuhspecial_s *sp) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070fbf0
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp) {
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp) {
   nuinstanim_s *anim;
   if (sp->special) {
     anim = sp->special->instance->animation;
@@ -756,9 +759,6 @@ void NuSpecialSetInstanceMtx(nuhspecial_s *special, numtx_s *matrix) {
     *(numtx_s *)special->special->instance = *matrix;
 }
 
-i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *world,
-                            f32 far_clip, i32 clip_screen);
-
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0070fc80
 i32 NuSpecialClipTestExtents(nuhspecial_s *special, numtx_s *matrix) {
@@ -774,7 +774,7 @@ i32 NuSpecialClipTestExtents(nuhspecial_s *special, numtx_s *matrix) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070fce0
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp) {
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp) {
   nuinstanim_s *anim;
   if (sp->special)
     return sp->special->instance->animation;
@@ -787,7 +787,7 @@ nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070fd10
-int NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b) {
+extern "C" int NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b) {
   if (a->special && a->special == b->special)
     return 1;
   if (a->display_special && a->display_special == b->display_special)
@@ -967,7 +967,7 @@ void NuSplineList(nugscn_s *scene) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070ffe0
-nugspline_s *NuSplineFind(nugscn_s *scene, char *name) {
+extern "C" nugspline_s *NuSplineFind(nugscn_s *scene, char *name) {
   int i;
   nugspline_s *s;
   if (scene) {
@@ -1060,7 +1060,7 @@ void Unk_007101c0(i32 value) { g_unk029f3f38 = value; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007101d0
-void NuQFntPushPrintMode(u32 mode) {
+extern "C" void NuQFntPushPrintMode(u32 mode) {
   if (NuQFntModeStackIndex < 16) {
     NuQFntModeStack[NuQFntModeStackIndex++] = NuQFntMode;
   }
@@ -1069,7 +1069,7 @@ void NuQFntPushPrintMode(u32 mode) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710210
-void NuQFntPopPrintMode(void) {
+extern "C" void NuQFntPopPrintMode(void) {
   if (NuQFntModeStackIndex > 0) {
     NuQFntMode = NuQFntModeStack[--NuQFntModeStackIndex];
   }
@@ -1083,9 +1083,6 @@ i32 Unk_00710230(void) { return g_unk029f3f38; }
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-int NuFileWrite(int file, void *data, int size);
-__int64 NuFileOpenSize(int id);
-int NuFileRead(int file, void *buf, int size);
 
 struct vufnt_s {                              // size 0x4c
   u8 unknown_0000[6];                         // 0x00
@@ -1153,10 +1150,10 @@ extern i32 nuqfnt_cs_mode;
 extern float g_NuSpecialF_009a6dc8;
 extern float g_NuSpecialF_009a6dcc;
 // FUNCTION: LEGOBATMAN 0x00710270
-float NuSpecialGetF_00710270(void) { return g_NuSpecialF_009a6dc8; }
+float NuQFntGetLengthScale(void) { return g_NuSpecialF_009a6dc8; }
 
 // FUNCTION: LEGOBATMAN 0x00710280
-float NuSpecialGetF_00710280(void) { return g_NuSpecialF_009a6dcc; }
+float NuQFntGetHeightScale(void) { return g_NuSpecialF_009a6dcc; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710290
@@ -1207,7 +1204,7 @@ extern i32 NuQFntCSModeStackIndex;
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710390
-void NuQFntPushCoordinateSystem(i32 mode) {
+extern "C" void NuQFntPushCoordinateSystem(i32 mode) {
   if (NuQFntCSModeStackIndex < 16) {
     NuQFntCSModeStack[NuQFntCSModeStackIndex++] = nuqfnt_cs_mode;
   }
@@ -1217,7 +1214,7 @@ void NuQFntPushCoordinateSystem(i32 mode) {
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007103c0
-void NuQFntPopCoordinateSystem(void) {
+extern "C" void NuQFntPopCoordinateSystem(void) {
   if (NuQFntCSModeStackIndex > 0) {
     NuQFntSetCoordinateSystem(NuQFntCSModeStack[--NuQFntCSModeStackIndex]);
   }
@@ -1231,7 +1228,7 @@ i32 Unk_007103e0(void) { return g_unk029f3f34; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007103f0
-u16 UnicodeToIndexFast(VUCHARIDX *map, i32 count, u16 unicode) {
+extern "C" u16 UnicodeToIndexFast(VUCHARIDX *map, i32 count, u16 unicode) {
   i32 middle = count / 2;
   i32 low;
   i32 high;
@@ -1334,7 +1331,7 @@ extern f32 g_NuSpecialF_009a6dc8;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
 
 // FUNCTION: LEGOBATMAN 0x007105a0
-f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
+extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
   VUFNT *vufnt;
   f32 length;
   f32 x_scale;
@@ -1458,7 +1455,7 @@ f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007107d0
-f32 NuQFntHeight(VUFNT *font) {
+extern "C" f32 NuQFntHeight(VUFNT *font) {
   if (font == NULL) {
     font = system_qfont;
   }
@@ -1470,7 +1467,7 @@ f32 NuQFntHeight(VUFNT *font) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710800
-f32 NuQFntBaseline(VUFNT *font) {
+extern "C" f32 NuQFntBaseline(VUFNT *font) {
   if (font == NULL) {
     font = system_qfont;
   }
@@ -1531,7 +1528,7 @@ void NuQFntSetColourRS(void *stream, VUFNT *font, u32 colour) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710900
-void NuQFntSet(VUFNT *font) {
+extern "C" void NuQFntSet(VUFNT *font) {
   if (font == NULL) {
     font = system_qfont;
   }
@@ -1543,7 +1540,7 @@ void NuQFntSet(VUFNT *font) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710930
-void NuQFntSetScale(VUFNT *font, f32 x_scale, f32 y_scale) {
+extern "C" void NuQFntSetScale(VUFNT *font, f32 x_scale, f32 y_scale) {
   if (font == NULL) {
     font = system_qfont;
   }
@@ -1576,7 +1573,7 @@ void NuQFntSetMtx(VUFNT *font, NUMTX *mtx) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007109b0
-void NuQFntSetColour(VUFNT *font, u32 colour) {
+extern "C" void NuQFntSetColour(VUFNT *font, u32 colour) {
   if (font == NULL) {
     font = system_qfont;
   }
@@ -1586,7 +1583,8 @@ void NuQFntSetColour(VUFNT *font, u32 colour) {
 }
 
 // FUNCTION: LEGOBATMAN 0x007109d0
-f32 NuQFntVPrintUnk(QFntUtf8Unk *font, const char *fmt, va_list args) {
+extern "C" f32 NuQFntPrintLenV(QFntUtf8Unk *font, const char *fmt,
+                               va_list args) {
   char buf[1024];
   vsprintf(buf, fmt, args);
   return NuQFntStringWidthUTF8Unk(font, buf);
@@ -1594,7 +1592,7 @@ f32 NuQFntVPrintUnk(QFntUtf8Unk *font, const char *fmt, va_list args) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710a30
-void NuQFntMoveRS(void *stream, VUFNT *font, f32 x, f32 y, f32 z) {
+extern "C" void NuQFntMoveRS(void *stream, VUFNT *font, f32 x, f32 y, f32 z) {
   if (nuqfnt_cs_mode != 4) {
     x = x * qfnt_rezscale_w + qfnt_offscale_x;
     y = y * qfnt_rezscale_h + qfnt_offscale_y - font->baseline * *font->y_scale;
@@ -1721,7 +1719,7 @@ void NuQFntSet2d(VUFNT *font) {
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710e80
-void NuQFntSetScale2d(VUFNT *font, f32 x_scale, f32 y_scale) {
+extern "C" void NuQFntSetScale2d(VUFNT *font, f32 x_scale, f32 y_scale) {
   NuQFntPushPrintMode(NUQFNT_MODE_2D);
   NuQFntSetScale(font, x_scale, y_scale);
   NuQFntPopPrintMode();
@@ -1801,7 +1799,7 @@ i32 Unk_00711070(void) { return 1; }
 i32 Unk_00711080(void) { return 1; }
 
 // FUNCTION: LEGOBATMAN 0x00711090
-void Unk_00711090(void) {}
+void Unk_00711090(i32) {}
 
 // FUNCTION: LEGOBATMAN 0x007110a0
 void Unk_007110a0(void) {}
@@ -1895,8 +1893,6 @@ TEXTURE_ANIM_PROGRAM *NuTexAnimProgFind(const char *name) {
   return program;
 }
 
-extern "C" void NuMemFreeFn(void *addr, const char *file, int line);
-
 // FUNCTION: LEGOBATMAN 0x00711260
 void _NuTexAnimProgDestroy(TEXTURE_ANIM_PROGRAM *program) {
   if (program->previous != NULL) {
@@ -1917,7 +1913,7 @@ void _NuTexAnimProgDestroy(TEXTURE_ANIM_PROGRAM *program) {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007112b0
-void NuTexAnimProgInit(TEXTURE_ANIM_PROGRAM *program) {
+extern "C" void NuTexAnimProgInit(TEXTURE_ANIM_PROGRAM *program) {
   i32 i;
   if (program == NULL) {
     return;
@@ -2051,7 +2047,7 @@ TEXTURE_ANIM_PROGRAM *NuTexAnimProgRead(VARIPTR *buffer, char *path) {
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00711480
-void NuTexAnimProgAssembleEnd(TEXTURE_ANIM_PROGRAM *program) {
+extern "C" void NuTexAnimProgAssembleEnd(TEXTURE_ANIM_PROGRAM *program) {
   i16 index = 0;
   while (index < program->instruction_count) {
     switch (program->instructions[index]) {

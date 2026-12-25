@@ -9,6 +9,13 @@
 #include "gameapi_types.h"
 #include "sfx_unk.h"
 
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "gamestatus_lsw_unk_api.h"
+#include "screen_unk_api.h"
+#include "utilities_unk_api.h"
+
 // FUNCTION: LEGOBATMAN 0x00651200
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00651220
@@ -74,7 +81,6 @@ extern f32 CreditsTime;
 extern f32 CreditsFinishedTime;
 extern void *LastLData;
 extern void *STATUS_LDATA;
-void BackDrop_ResetColours(void);
 
 struct CreditsEntry {
   char *name;
@@ -84,12 +90,7 @@ struct CreditsEntry {
   u16 flags;
 };
 
-void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
 
 // FUNCTION: LEGOBATMAN 0x00651330
 static void FUN_00651330(NUFPAR *parser, u8 *out, i32 value) {
@@ -150,7 +151,6 @@ static void FUN_00651420(CreditsEntry *e, const char *name, f32 x, f32 y, f32 z,
 
 struct WORLDINFO_s;
 char *Text_GetLanguagePath(i32 language);
-void Unk_006511f0(char *line);
 // GLOBAL: LEGOBATMAN 0x0095eb8c
 extern i32 g_unk0095eb8c; // language
 // GLOBAL: LEGOBATMAN 0x00ad1a58
@@ -360,7 +360,7 @@ void Credits_Load(WORLDINFO_s *world, variptr_u *buffer, variptr_u *end) {
     }
     CreditsSize = (f32)(y + (f64)2.2f);
   }
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
 }
 
 // FUNCTION: LEGOBATMAN 0x00651c90

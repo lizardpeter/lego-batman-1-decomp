@@ -4,6 +4,8 @@
 // the ThingManager loops confirm (ResetThings calls slot 5, ProcessThings
 // slots 6..8, RenderThings 9, DisplayThings 10, EffectsThings 11).
 
+#include "unk_005912b0_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -13,10 +15,17 @@
 #include <new>
 #include <string.h>
 
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "unk_0058b6d0_api.h"
+
 #pragma optimize("", off)
 #pragma optimize("", on)
 extern char *g_unk00a37420;
-void FUN_0058b970(char *light);
 
 extern ChainOwnerB *g_unk02a125cc;
 extern char g_unk02a125bf;
@@ -101,7 +110,7 @@ void __stdcall FUN_0058f640(char *light, int unused) {
   char *p = g_unk0095e39c[light[0x38]];
   g_unk00a37420 = p;
   if (p) {
-    FUN_0058b970(light);
+    FUN_0058b970((Unk0058b970Elem *)light);
   }
 }
 #pragma optimize("", off)
@@ -962,14 +971,13 @@ struct Unk005909b0Obj {
   u8 flag;
   void Fn();
 };
-void FUN_00590260(Unk005909b0Obj *p);
 
 // FUNCTION: LEGOBATMAN 0x005909b0
 void Unk005909b0Obj::Fn() {
   if (flag) {
     Unk_005902c0();
   }
-  FUN_00590260(this);
+  Unk_00590260((Unk0058f800Obj *)this);
 }
 
 template <typename N> inline N AtlAlignUp(N n, u32 nAlign) {
@@ -1126,10 +1134,7 @@ public:
   i32 show_timing;         // 0x114
 };
 
-void Unk00717840(i32 timer, i32 colour, const char *label);
-void Unk00717880(i32 timer, i32 colour);
 i32 NuTimeBarCreateSet(i32 *colours);
-void NuTimeBarSetRender(i32 set);
 
 // GLOBAL: LEGOBATMAN 0x00a93ffc
 ThingManager *theThingManager;
@@ -1202,19 +1207,9 @@ public:
   int a, b, c;
 };
 
-struct VUFNT;
-void NuQFntPushPrintMode(u32 mode);
-void NuQFntPopPrintMode(void);
-void NuQFntPushCoordinateSystem(i32 mode);
-void NuQFntPopCoordinateSystem(void);
-void NuQFntSet(VUFNT *font);
-void NuQFntSetScale(VUFNT *font, f32 x_scale, f32 y_scale);
-void NuQFntSetPointSize(VUFNT *fontp, f32 width, f32 height);
-void NuQFntMove2d(VUFNT *font, f32 x, f32 y, f32 z);
+typedef struct vufnt_s VUFNT;
 void NuQFntSetColour2d(VUFNT *font, u32 colour);
 void NuQFntPrint2dU(VUFNT *font, char *text);
-float NuSpecialGetF_00710270(void);
-float NuSpecialGetF_00710280(void);
 
 struct FreeNode00590df0 {
   FreeNode00590df0 *next;
@@ -1390,8 +1385,8 @@ void MemoryManager::DrawText(f32 x, f32 y, char *text, f32 scale, u32 colour) {
     NuQFntMove2d(0, x, y, 0.0f);
     NuQFntSetColour2d(0, 0x80000000);
     NuQFntPrint2dU(0, text);
-    x += NuSpecialGetF_00710270() * 2;
-    y = y - NuSpecialGetF_00710280();
+    x += NuQFntGetLengthScale() * 2;
+    y = y - NuQFntGetHeightScale();
     NuQFntMove2d(0, x, y, 0.0f);
     NuQFntSetColour2d(0, colour);
     NuQFntPrint2dU(0, text);
@@ -2112,10 +2107,10 @@ void ThingManager::ResetThings(ThingResetData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 3) & 1)) {
       if (things[i]->timed)
-        Unk00717840(timer, 4, "Res");
+        NuTimeBarSlotBegin(timer, 4, (i32) "Res");
       things[i]->Reset(data);
       if (things[i]->timed)
-        Unk00717880(timer, 4);
+        NuTimeBarSlotEnd(timer, 4);
     }
   }
 }
@@ -2142,30 +2137,30 @@ void ThingManager::ProcessThings(ThingProcessData *data) {
   for (i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 5) & 1)) {
       if (things[i]->timed)
-        Unk00717840(timer, 0, "PROC");
+        NuTimeBarSlotBegin(timer, 0, (i32) "PROC");
       things[i]->ProcessEvenWhenPaused(data);
       if (things[i]->timed)
-        Unk00717880(timer, 0);
+        NuTimeBarSlotEnd(timer, 0);
     }
   }
   if (data->paused) {
     for (i = 0; i < count; i++) {
       if (things[i] != 0 && (~(things[i]->flags >> 6) & 1)) {
         if (things[i]->timed)
-          Unk00717840(timer, 0, "PROC");
+          NuTimeBarSlotBegin(timer, 0, (i32) "PROC");
         things[i]->ProcessOnlyWhenPaused(data);
         if (things[i]->timed)
-          Unk00717880(timer, 0);
+          NuTimeBarSlotEnd(timer, 0);
       }
     }
   } else {
     for (i = 0; i < count; i++) {
       if (things[i] != 0 && (~(things[i]->flags >> 4) & 1)) {
         if (things[i]->timed)
-          Unk00717840(timer, 0, "PROC");
+          NuTimeBarSlotBegin(timer, 0, (i32) "PROC");
         things[i]->Process(data);
         if (things[i]->timed)
-          Unk00717880(timer, 0);
+          NuTimeBarSlotEnd(timer, 0);
       }
     }
   }
@@ -2176,10 +2171,10 @@ void ThingManager::RenderThings(ThingRenderData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 7) & 1)) {
       if (things[i]->timed)
-        Unk00717840(timer, 1, "Rnd");
+        NuTimeBarSlotBegin(timer, 1, (i32) "Rnd");
       things[i]->Render(data);
       if (things[i]->timed)
-        Unk00717880(timer, 1);
+        NuTimeBarSlotEnd(timer, 1);
     }
   }
 }
@@ -2189,10 +2184,10 @@ void ThingManager::DisplayThings(ThingRenderData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 8) & 1)) {
       if (things[i]->timed)
-        Unk00717840(timer, 3, "Dis");
+        NuTimeBarSlotBegin(timer, 3, (i32) "Dis");
       things[i]->Display(data);
       if (things[i]->timed)
-        Unk00717880(timer, 3);
+        NuTimeBarSlotEnd(timer, 3);
     }
   }
 }
@@ -2224,10 +2219,10 @@ void ThingManager::EffectsThings(ThingRenderData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 9) & 1)) {
       if (things[i]->timed)
-        Unk00717840(timer, 5, "Fx");
+        NuTimeBarSlotBegin(timer, 5, (i32) "Fx");
       things[i]->Effects(data);
       if (things[i]->timed)
-        Unk00717880(timer, 5);
+        NuTimeBarSlotEnd(timer, 5);
     }
   }
 }
@@ -2976,9 +2971,6 @@ void Unk005931b0Obj::Fn(i32 a, i32 b, i32 c) {
     FUN_00592df0(b, c);
   }
 }
-
-int NuFileOpen(char *path, int mode);
-void NuFileClose(int file);
 
 struct Unk00593290Str : Unk00591c70Obj {
   Unk00593290Str(const char *s) {

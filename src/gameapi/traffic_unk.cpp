@@ -11,6 +11,16 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 
+#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/nulist_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_com_unk_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/nuportal_unk_api.h"
+#include "utilities_unk_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00658e40
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -18,8 +28,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 #include "../nu2api/nu3d/nuhspecial.h"
 
 i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-char *NuSpecialGetName(nuhspecial_s *sp);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 struct TRAFFICANIM_s {
@@ -93,9 +101,6 @@ struct TRAFFICSCENE_s {
   void **instance_animation_data; // 0x54
 };
 
-TRAFFICINSTANIM_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x009674d8
@@ -113,7 +118,8 @@ void Traffic_animobj(NUFPAR *parser) {
   if (NuSpecialFind(parse_worldinfo->current_gscn, &special, parser->word_buf,
                     1) == 0)
     return;
-  TRAFFICINSTANIM_s *instance_animation = NuSpecialGetInstAnim(&special);
+  TRAFFICINSTANIM_s *instance_animation =
+      (TRAFFICINSTANIM_s *)NuSpecialGetInstAnim(&special);
   if (!(instance_animation == 0 ||
         parse_trafficanimsys->animation_count >= 64)) {
     TRAFFICANIM_s *animation =
@@ -126,7 +132,7 @@ void Traffic_animobj(NUFPAR *parser) {
         ((TRAFFICSCENE_s *)animation->special.scene)
             ->instance_animation_data[instance_animation->anim_ix];
     parse_trafficanim = animation;
-    NuFParPushCom(parser, TrafficAnim_ConfigKeywords);
+    NuFParPushCom(parser, (nufpcomjmp_s *)TrafficAnim_ConfigKeywords);
     while (NuFParGetWord(parser) != 0)
       NuFParInterpretWord(parser);
     NuFParPopCom(parser);
@@ -200,13 +206,6 @@ struct TWorldView {
 struct TMtx {
   f32 m[4][4];
 };
-NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetLine(NUFPAR *parser);
-void *GameBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-void EvalAnim(nuhspecial_s *special, f32 frame, TMtx *m, i32 flag);
-u16 NuPortalWhichRoom(nugscn_s *scene, f32 *pos);
-extern "C" float NuAnimEndFrame_0070b990(void *animation_data);
 
 // FUNCTION: LEGOBATMAN 0x00659110
 void TrafficAnimSys_Configure(TWorldView *world, char *config) {
@@ -239,7 +238,7 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
   parse_worldinfo = (TRAFFICWORLD_s *)world;
   parse_trafficanimsys = sys;
   memset(&reference_trafficanim, 0, sizeof(reference_trafficanim));
-  NuFParPushCom(parser, g_unk009674e8);
+  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk009674e8);
   parsing = 0;
   while (NuFParGetLine(parser) != 0) {
     if (NuFParGetWord(parser) == 0) {
@@ -260,27 +259,28 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
     }
   }
   NuFParPopCom(parser);
-  NuFParDestroy(parser);
+  NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (parse_trafficanimsys->animation_count != 0) {
     animation = parse_trafficanimsys->animations;
     for (i = 0; i < parse_trafficanimsys->animation_count; ++i, ++animation) {
       if (animation->animation == NULL) {
         continue;
       }
-      end_frame = NuAnimEndFrame_0070b990(animation->animation);
+      end_frame = NuAnimEndFrameOld(animation->animation);
       *(f32 *)((char *)animation + 0x10) = end_frame;
       *(f32 *)((char *)animation + 0x20) =
           (f32)(((f64)end_frame - 1.0) * (1.0 / 256.0));
       for (frame = 0; frame < 256; ++frame) {
         EvalAnim(&animation->special,
                  (f32)((f32)frame * *(f32 *)((char *)animation + 0x20) + 1.0),
-                 &matrix, 1);
+                 (numtx_s *)&matrix, 1);
         {
           f32 yo = animation->y_offset;
           matrix.m[3][1] = yo + matrix.m[3][1];
         }
         *((i8 *)animation + 0x38 + frame) = -1;
-        room = NuPortalWhichRoom(world->current_gscn, &matrix.m[3][0]);
+        room = NuPortalWhichRoom((NUGSCN_s *)world->current_gscn,
+                                 (nuvec_s *)&matrix.m[3][0]);
         if ((int)(unsigned int)(i16)room < 64) {
           if ((i16)room >= 0) {
             *((i8 *)animation + 0x38 + frame) = (i8)room;
@@ -298,9 +298,6 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
 }
 
 TrafficLink *NuListGetHead(NULISTHDR *list);
-TrafficLink *NuListGetNext(NULISTHDR *list, TrafficLink *node);
-void NuListRemove(NULISTHDR *list, TrafficLink *node);
-void NuListAppend(NULISTHDR *list, TrafficLink *node);
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x006593a0
@@ -311,8 +308,10 @@ static TrafficLink *TrafficAnimSys_Spawn(TRAFFICANIMSYS_s *system,
   if (system != NULL && animation != NULL && animation->vehicle_count != 0) {
     instance = NuListGetHead(&system->free_instances);
     if (instance != NULL) {
-      NuListRemove(&system->free_instances, instance);
-      NuListAppend(&system->active_instances, instance);
+      NuListRemove((nulisthdr_s *)&system->free_instances,
+                   (nulistlnk_s *)instance);
+      NuListAppend((nulisthdr_s *)&system->active_instances,
+                   (nulistlnk_s *)instance);
       instance->time = frame;
       if (vehicle_index < 0 || vehicle_index >= 0x10) {
         vehicle_index = qrand() / (0xffff / animation->vehicle_count + 1);
@@ -342,7 +341,8 @@ void FUN_00659480(char *sys) {
   memset(system->instances, 0, sizeof(system->instances));
 
   for (i = 0; i < 500; ++i) {
-    NuListAppend(free_list, &system->instances[i]);
+    NuListAppend((nulisthdr_s *)free_list,
+                 (nulistlnk_s *)&system->instances[i]);
   }
 
   animation = system->animations;
@@ -367,9 +367,11 @@ void FUN_00659480(char *sys) {
 static TrafficLink *TrafficAnimSys_Free(TRAFFICANIMSYS_s *system,
                                         TrafficLink *instance) {
   if (system != NULL && instance != NULL) {
-    NuListRemove(&system->active_instances, instance);
+    NuListRemove((nulisthdr_s *)&system->active_instances,
+                 (nulistlnk_s *)instance);
     instance->f0 = 0;
-    NuListAppend(&system->free_instances, instance);
+    NuListAppend((nulisthdr_s *)&system->free_instances,
+                 (nulistlnk_s *)instance);
   }
   return instance;
 }
@@ -385,7 +387,8 @@ void FUN_006595f0(TRAFFICANIMSYS_s *system) {
 
   instance = NuListGetHead(&system->active_instances);
   while (instance != NULL) {
-    TrafficLink *next = NuListGetNext(&system->active_instances, instance);
+    TrafficLink *next = (TrafficLink *)NuListGetNext(
+        (nulisthdr_s *)&system->active_instances, (nulistlnk_s *)instance);
     TRAFFICANIM_s *animation = instance->anim;
     instance->time += animation->tfactor * FRAMETIME * 60.0f;
     if (instance->time > animation->lifetime) {
@@ -435,7 +438,6 @@ struct TrafficDrawLink {
   i8 vehicle_index;
 };
 struct numtx_s;
-int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 struct WORLDINFO_s;
 extern WORLDINFO_s *g_unk00960894;
 extern f64 g_unk00851088;
@@ -484,7 +486,8 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
 
         if (animation_rooms == 0xffffffff ||
             (visible_rooms & animation_rooms) != 0) {
-          EvalAnim(&instance->anim->special, instance->frame, &matrix, 1);
+          EvalAnim(&instance->anim->special, instance->frame,
+                   (numtx_s *)&matrix, 1);
           matrix.m[3][1] += instance->anim->y_offset;
           NuSpecialDrawAt((nuhspecial_s *)((char *)sys + 0x5000) +
                               instance->vehicle_index,
@@ -492,8 +495,8 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
         }
       }
 
-      instance =
-          (TrafficDrawLink *)NuListGetNext(active, (TrafficLink *)instance);
+      instance = (TrafficDrawLink *)NuListGetNext((nulisthdr_s *)active,
+                                                  (nulistlnk_s *)instance);
     }
   } else {
     NULISTHDR *active = (NULISTHDR *)((char *)sys + 0x77d8);
@@ -501,14 +504,14 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
     while (instance != NULL) {
       TrafficDrawAnim *animation = instance->anim;
       if (animation->disabled == 0) {
-        EvalAnim(&animation->special, instance->frame, &matrix, 1);
+        EvalAnim(&animation->special, instance->frame, (numtx_s *)&matrix, 1);
         matrix.m[3][1] += instance->anim->y_offset;
         NuSpecialDrawAt((nuhspecial_s *)((char *)sys + 0x5000) +
                             instance->vehicle_index,
                         (numtx_s *)&matrix);
       }
-      instance =
-          (TrafficDrawLink *)NuListGetNext(active, (TrafficLink *)instance);
+      instance = (TrafficDrawLink *)NuListGetNext((nulisthdr_s *)active,
+                                                  (nulistlnk_s *)instance);
     }
   }
 }

@@ -1,0 +1,11 @@
+#pragma once
+// What other files use of nu2api/nu3d/unk_00528e10.cpp.
+
+#include "../nucore/common.h"
+
+void FUN_00528e60(i32 a, i32 b);
+extern "C" void NudxFw_D3DBeginCriticalSection(void);
+extern "C" void NudxFw_D3DEndCriticalSection(void);
+void SetGamma_005299b0(f32 gamma);
+i32 PcGetValue009d5900(void);
+i32 PcGetValue009d58fc(void);

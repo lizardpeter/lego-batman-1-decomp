@@ -12,6 +12,8 @@
 // static copies are annotated in crc_unk.c. Exe order inside the terrain part
 // does not follow saga's file order; the Mac's local order mostly does.
 
+#include "terrain_api.h"
+
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
@@ -20,6 +22,10 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "../../nu2api/numath/nuvec4_unk_api.h"
+#include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../../nu2api/numusic/sfx_unk_api.h"
 
 // saga's tertype, 0x64 bytes.
 typedef struct tertype {
@@ -354,7 +360,6 @@ typedef struct TERRAIN_SKIN_STREAM {
 
 i32 NuAtan2DA(f32 dx, f32 dy);
 f32 NuFsqrt(f32 f);
-i32 NewRayCast(NUVEC *position, NUVEC *movement, f32 radius, i32 scan_flags);
 f32 NewShadowEx(NUVEC *position, f32 a, f32 height_above, f32 height_below,
                 i32 terrain_mask);
 void NewScanRot(NUVEC *position, i32 terrain_mask);
@@ -1262,7 +1267,6 @@ void *TerrainInitEx(i32 level_num, void *buf, void *buf_end, i32 options,
 
 void *NuScratchAlloc32(i32 size);
 void NuScratchRelease(void);
-void NuVec4MtxTransformVU0x3(NUVEC4 *out, NUVEC4 *in, NUMTX *m);
 i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
 void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
 
@@ -6407,8 +6411,6 @@ i32 TerrainPlatformMoveCheck(NUVEC *position, NUVEC *normal, i32 platform_index,
   return 1;
 }
 
-void NuMtxInvRSS(NUMTX *inverse, NUMTX *matrix);
-
 #define TERRAIN_LOAD_VERTEX(out, in)                                           \
   (out).x = (in).x;                                                            \
   (out).y = (in).y;                                                            \
@@ -10172,7 +10174,6 @@ typedef struct SOUND_REGISTRY {
   u16 bits[100];
   char **names; // 0xc8
 } SOUND_REGISTRY;
-i32 GetSfxId(const char *name);
 
 // GLOBAL: LEGOBATMAN 0x00969630
 extern f32 g_unk00969630[16];

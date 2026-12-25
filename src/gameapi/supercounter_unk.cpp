@@ -1,12 +1,27 @@
 // gameapi/supercounter_unk.cpp: SuperCounter config helpers (Mac
 // SuperCounterConfig_*); file name unproven.
 
+#include "supercounter_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "gameapi_types.h"
 #include <string.h>
+
+#include "../batman/levels_unk_api.h"
+#include "../batman/players_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "area_unk_api.h"
+#include "characters_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "gamepads_unk_api.h"
+#include "gizturret_unk_api.h"
+
+struct LEVELDATA;
+struct AREADATA;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00652240
@@ -42,10 +57,6 @@ void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {
 }
 
 i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-struct LEVELDATA *Level_FindByName(char *name, i32 *idx_out);
-struct AREADATA *Area_FindByName(char *name, i32 *indexDest);
-i32 CharIDFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00652290
 i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
@@ -64,12 +75,12 @@ i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
       while (NuFParGetWord(parser) != 0) {
         if (NuStrICmp(parser->word_buf, "in_level") == 0) {
           if (NuFParGetWord(parser) != 0 &&
-              Level_FindByName(parser->word_buf, &index) != 0) {
+              (LEVELDATA *)Level_FindByName(parser->word_buf, &index) != 0) {
             counter->pickups[counter->count].level = index;
           }
         } else if (NuStrICmp(parser->word_buf, "in_area") == 0) {
           if (NuFParGetWord(parser) != 0 &&
-              Area_FindByName(parser->word_buf, &index) != 0) {
+              (AREADATA *)Area_FindByName(parser->word_buf, &index) != 0) {
             counter->pickups[counter->count].area = index;
           }
         } else if (NuStrICmp(parser->word_buf, "draw_at_gizmo") == 0) {
@@ -260,16 +271,10 @@ struct SCWorldView {
 };
 extern SCCamView *GameCam;
 extern SCWorldView *WORLD;
-int Players_AveragePos(nuvec_s *position, void *socket_position);
-SCCounterView *SuperCounters_FindPickup(SCWorldView *world, void *gizmo,
-                                        nuvec_s *position,
-                                        SCPickupView **pickup);
-void *GizmoGetPos(void *gizmo_sys, void *gizmo);
 int NuSpecialExistsFn(void *sp);
 nuvec_s *NuSpecialGetDrawPos(void *sp);
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, u8 red, u8 green,
                      u8 blue, f32 scale);
-void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 extern const f32 g_unk00851344;
 struct SCFPickup {
@@ -323,7 +328,8 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, void *position, u8 **out) {
           }
           return counter;
         }
-        void *pos = GizmoGetPos(*(void **)(world + 0x2b0c), target);
+        void *pos = GizmoGetPos((GIZMOSYS_s *)*(void **)(world + 0x2b0c),
+                                (GIZMO_s *)target);
         if (pos) {
           f32 d = NuVecDistSqr((nuvec_s *)position, (nuvec_s *)pos, 0);
           if (d < best) {
@@ -344,15 +350,15 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, void *position, u8 **out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006528c0
-extern "C" void SuperCounter_ActivateGizmoPickup(void *gizmo,
-                                                 SCGizmoPickup *gizmo_pickup) {
+void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
+                                      SCGizmoPickup *gizmo_pickup) {
   nuvec_s position;
   if (Players_AveragePos(&position, NULL) == 0) {
     position = GameCam->position;
   }
   SCPickupView *pickup;
-  SCCounterView *counter =
-      SuperCounters_FindPickup(WORLD, gizmo, &position, &pickup);
+  SCCounterView *counter = (SCCounterView *)SuperCounters_FindPickup(
+      (u8 *)WORLD, gizmo, &position, (u8 **)&pickup);
   if (counter != NULL) {
     gizmo_pickup->flags &= (u16)~6;
     if (counter->collected_count < counter->pickup_count) {
@@ -363,8 +369,8 @@ extern "C" void SuperCounter_ActivateGizmoPickup(void *gizmo,
       nuvec_s *message_position;
       void *special;
       if (pickup->position_gizmo != NULL) {
-        message_position =
-            (nuvec_s *)GizmoGetPos(WORLD->gizmo_sys, pickup->position_gizmo);
+        message_position = (nuvec_s *)GizmoGetPos(
+            (GIZMOSYS_s *)WORLD->gizmo_sys, (GIZMO_s *)pickup->position_gizmo);
       } else if (special = &pickup->position_special,
                  NuSpecialExistsFn(special) != 0) {
         message_position = NuSpecialGetDrawPos(special);
@@ -649,7 +655,6 @@ struct SCMsg {
   u8 pad35;
   u16 f36;
 };
-SCMsg *CheckGizAIMessage(void *sys, const char *name, void *out);
 extern void *gizaimessagesys;
 extern char *CDataList;
 
@@ -688,7 +693,8 @@ void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,
             if (NuStrLen(buf) + 5 >= 0x20) {
               buf[26] = 0;
             }
-            SCMsg *m = CheckGizAIMessage(gizaimessagesys, buf, 0);
+            SCMsg *m = (SCMsg *)CheckGizAIMessage(
+                (GIZAIMESSAGESYS_s *)gizaimessagesys, buf, 0);
             if (m != 0) {
               m->f36 |= 1;
               m->f28 = f;
@@ -710,7 +716,7 @@ void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,
 void Unk_00653430(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00653440
-void Unk_00653440(void) {}
+void Unk_00653440(char *) {}
 
 // FUNCTION: LEGOBATMAN 0x00653450
 void Unk_00653450(void) {}

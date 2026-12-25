@@ -2,6 +2,8 @@
 // just before nulist (0x006d40d0) as on Mac; file name unproven.
 // from saga nu2api/nufile/nufpar.cpp
 
+#include "nufpar_com_unk_api.h"
+
 #include "../nucore/common.h"
 
 #include "../numath/nuinline_unk.h"
@@ -27,7 +29,7 @@ typedef struct nufparpos_s {
 void Unk_006d25b0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006d3e40
-void NuFParGetPos(NUFPAR *parser, NUFPARPOS *position) {
+extern "C" void NuFParGetPos(NUFPAR *parser, NUFPARPOS *position) {
   position->line_num = parser->line_num;
   position->line_pos = parser->line_pos;
   position->char_pos = parser->char_pos;
@@ -36,7 +38,7 @@ void NuFParGetPos(NUFPAR *parser, NUFPARPOS *position) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d3e80
-void NuFParSetPos(NUFPAR *parser, NUFPARPOS *position) {
+extern "C" void NuFParSetPos(NUFPAR *parser, NUFPARPOS *position) {
   parser->char_pos = position->char_pos;
   parser->line_pos = position->line_pos;
   if (parser->char_pos < parser->buf_start ||
@@ -45,7 +47,7 @@ void NuFParSetPos(NUFPAR *parser, NUFPARPOS *position) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d3ec0
-i32 NuFParPushCom(NUFPAR *parser, void *commands) {
+extern "C" i32 NuFParPushCom(NUFPAR *parser, nufpcomjmp_s *commands) {
   if (parser->command_pos >= 7)
     return -1;
   parser->command_pos++;
@@ -65,7 +67,8 @@ i32 NuFParPushComCTX(NUFPAR *parser, void *commands) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d3f40
-i32 NuFParPushCom2(NUFPAR *parser, void *commands, void *commands2) {
+extern "C" i32 NuFParPushCom2(NUFPAR *parser, nufpcomjmp_s *commands,
+                              nufpcomjmp_s *commands2) {
   if (parser->command_pos >= 7)
     return -1;
   parser->command_pos++;

@@ -4,6 +4,8 @@
 #include "gameapi_types.h"
 #include <stddef.h>
 
+#include "../nu2api/numath/nuvec_unk_api.h"
+
 struct RTL_LIGHT;
 struct RTL_SET;
 struct Unk58f350Light;
