@@ -7,7 +7,7 @@ ghidra = "12.2"
 compiler = "VC8 SP1 (cl 14.00.50727.762), x86, /O2 /Oy /GS /EHsc /MT /Gd /Gy, no LTCG, no PGO"
 # Where the matched source comes from (docs/upstream.md)
 upstream = "https://github.com/wasdhjklxyz/lb1"
-upstream_commit = "db9632972817a57e1bbc94991e7438f5b42aef55"
+upstream_commit = "8b62c3a499b1e05ed9620b284551f45a1148a5a4"
 
 # kind: "retail"    = the target
 #       "reference" = has symbols
@@ -51,3 +51,12 @@ kind = "related"
 architecture = "x86"
 protection = "SteamStub v2"
 exe = { sha1 = "72c6d7357b0d40c3bdaee8646a53b7d694052f92", path = "orig/testapp.exe" }
+
+# The same 2008-09-05 build as GOG sells it: no SteamStub, no per-account changes. src/ builds it too, with LB1_GOG
+# defined (docs/recon.md, "the GOG build"). Has the variables' values as well.
+[[build]]
+id = "LEGOBatmanGOG"
+kind = "related"
+architecture = "x86"
+timestamp = "2008-09-05T10:06:53Z"
+exe = { key = "lego-batman-1/exes/LEGOBatmanGOG.exe", sha1 = "858365b6a2704fb6b50fe9a86e59e796caf534b1", path = "orig/LEGOBatmanGOG.exe" }
