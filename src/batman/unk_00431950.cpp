@@ -2600,7 +2600,7 @@ void FUN_004f2bc0(char *world);
 void FUN_00639100(Unk639100Sys *sys);
 void SetDefaultAudioOptions005a0700(i32 a, OPTIONSSAVE_s *options);
 void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6);
-void *NewCutScene(void *info, cutsys_s *system, char *name);
+void *NewCutScene(void *info, cutsys_s *system, char *name, i32);
 void Cheats_Reset(void);
 void Cheats_TurnOff(i32 cheat);
 void SetBonusCoinTarget(Obj00636110 *w);

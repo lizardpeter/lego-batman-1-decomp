@@ -4889,7 +4889,6 @@ extern nuvec_s plr_lastpos;
 extern nuvec_s v000;
 void FUN_004019b0(GameObject_s *object);
 void FUN_00401e88(GameObject_s *object);
-void FUN_005f3670(GameObject_s *object, i32 a, i32 b, i32 c, i32 d, i32 e);
 struct PLAYERITEMTYPE_s;
 struct PLAYERITEM_s;
 struct GIZMOBLOWUP_s;
@@ -5091,6 +5090,9 @@ void ComplexSockPosition(void *sock_sys, void *position, i32 sock_index,
 void ComplexSockAngles(void *angles);
 i32 GetMaxHitPoints(GameObject_s *object);
 void SetHitPoints(GameObject_s *object, i32 hp);
+
+// NuSinApprox itself. Called by that name, VC8 sees that it leaves edx alone
+// and keeps the angle there; the original loads it again.
 f32 FUN_0041d1e0(i32 angle);
 
 // FUNCTION: LEGOBATMAN 0x00427660
@@ -5266,6 +5268,8 @@ extern i32 CHARCOUNT;
 // GLOBAL: LEGOBATMAN 0x00966620
 extern i32 g_unk00966620;
 void FUN_005f52c0(GameObject_s *object, i32 current);
+void PlayerItems_RemoveItems(GameObject_s *obj, i32 a, i32 b, i32 drop,
+                             unsigned __int64 mask);
 // FUNCTION: LEGOBATMAN 0x00427de0
 i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   nuvec_s velocity;
@@ -5321,7 +5325,7 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   saved_frame = OF(u32, object, 0x490);
   FUN_00401e88((GameObject_s *)object);
   InitPartyCharacterScript((Unk432480Obj *)object, 1);
-  FUN_005f3670((GameObject_s *)object, 1, 0, 1, 0, 0);
+  PlayerItems_RemoveItems((GameObject_s *)object, 1, 0, 1, 0);
   FUN_005f52c0((GameObject_s *)object, 0);
   if (saved_sprite != -1) {
     OF(i16, object, 0x15ce) = (i16)saved_sprite;
@@ -5441,7 +5445,7 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
       OF(u8, OF(char *, OF(char *, object, 0x54), 0x24), 0x227);
   OF(u8, object, 0x1322) = 4;
   creature = OF(char *, system, 0x224) + OF(u8, object, 0x3c8) * 0xa8;
-  FUN_005f3670(object_, 1, 1, 1, 0, 0);
+  PlayerItems_RemoveItems(object_, 1, 1, 1, 0);
   if (OF(i16, creature, 0x52) >= 0 && OF(i16, creature, 0x52) < 5) {
     {
       item = PlayerItemType_FindFromIx(
@@ -6342,7 +6346,7 @@ extern i16 g_unk0093643c;
 extern i16 g_unk00936404;
 
 // FUNCTION: LEGOBATMAN 0x0042ab30
-void FUN_0042ab30(Unk42a990Obj *obj, numtx_s *joints, i32 a3) {
+void FUN_0042ab30(Unk42a990Obj *obj, numtx_s *joints) {
   Unk42ab30Packet packet;
   numtx_s *override_matrix = 0;
   i32 a4 = 0;
@@ -6386,7 +6390,6 @@ void FUN_0042ab30(Unk42a990Obj *obj, numtx_s *joints, i32 a3) {
 }
 
 struct GAMECHARACTERDATA_s;
-void FUN_00401b9a(void *obj, void *joints);
 void CharMiniKit_Draw(i32 id, NUMTX *matrix, i32 reflection_axis,
                       f32 reflection_plane, f32 reflection_height);
 i16 Detonators_GetBombLight(i16 bomb);
@@ -6548,7 +6551,7 @@ void FUN_0042ad10(void *object) {
             0, 0, 1.0f, 1.0f, 0, 0);
       }
 
-      FUN_00401b9a(carried, carried + 0xb98);
+      FUN_0042ab30((Unk42a990Obj *)carried, (numtx_s *)(carried + 0xb98));
       if (OF(i16, carried, 0x15b0) == g_unk009363b4 ||
           OF(i16, carried, 0x15b0) == g_unk009363b8) {
         FUN_00610df0((Obj00610df0 *)carried, (f32 *)(carried + 0xb98));
@@ -6847,7 +6850,7 @@ drawn:
   } else if (OF(u8, obj, 0x9db) == 0x62) {
     FUN_006071b0((WhipDrawObj *)obj);
   }
-  FUN_00401b9a(obj, obj + 0xb98);
+  FUN_0042ab30((Unk42a990Obj *)obj, (numtx_s *)(obj + 0xb98));
   if (OF(u8, obj, 0x9db) == 0x5d) {
     FUN_00425c60((GameObject_s *)obj, OF(u8, obj, 0x15c4));
   }

@@ -378,5 +378,10 @@ void Unk_InlineUser_hubareainfo_unk(f32 *v, f32 a, i32 i) {
 // FUNCTION: LEGOBATMAN 0x006186f0
 void Unk_006186f0(void) {}
 
+// A log function whose body is compiled out. The linker folded several of them
+// into this one: calls pass one or three arguments, and one uses the result.
+#pragma warning(push)
+#pragma warning(disable : 4716) // must return a value
 // FUNCTION: LEGOBATMAN 0x00618700
-void Unk_00618700(void) {}
+i32 Unk_00618700(const char *, ...) {}
+#pragma warning(pop)

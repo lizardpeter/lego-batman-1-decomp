@@ -9107,8 +9107,6 @@ struct HeadlightCfg {
   i16 x_ang; // 0x24
   u8 pad26[0x2c - 0x26];
 };
-// NuSinApprox's header-static copy, folded by the linker onto 0x0044c5d0.
-f32 FUN_0044c5d0(i32 angle);
 
 // FUNCTION: LEGOBATMAN 0x00472a70
 i32 Action_SetHeadlights(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -9140,7 +9138,7 @@ i32 Action_SetHeadlights(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           light->blue = AIParamToFloatEx(packet, process, s);
         } else if ((s = NuStrIStr(args[i], "arc")) != NULL) {
           s += NuStrLen("arc") + 1;
-          light->arc = FUN_0044c5d0(
+          light->arc = NuSinApprox(
               ((i32)(u16)AIParamToFloatEx(packet, process, s) * 0x10000) /
                   0x168 +
               0x4000);
@@ -12830,9 +12828,9 @@ i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
     if (process->action_timer >= process->action_data_4)
       return 1;
     *(u16 *)&obj->facing_angle =
-        (u16)(FUN_0044c5d0((i32)(process->action_timer * 65536.0 *
-                                 process->action_data_2 /
-                                 process->action_data_4)) *
+        (u16)(NuSinApprox((i32)(process->action_timer * 65536.0 *
+                                process->action_data_2 /
+                                process->action_data_4)) *
               process->action_data_7) +
         process->action_data_6;
     GameObjectSetCanUse(obj, 0, 9, 2, 0.0f);
