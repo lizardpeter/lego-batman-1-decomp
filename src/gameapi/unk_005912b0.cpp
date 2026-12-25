@@ -2500,13 +2500,28 @@ struct Unk00592b00Tmp {
 };
 
 struct Unk00592df0Obj {
-  char pad0[0x110];
+  virtual void Slot0();
+  virtual bool Slot1();
+  char pad4[0xc - 4];
+  const char *search_path; // 0x0c
+  char pad10[0x110 - 0x10];
   i32 file; // 0x110
-  char pad1[0x220 - 0x114];
+  char pad114[0x11c - 0x114];
+  i32 f11c; // 0x11c
+  char pad1[0x220 - 0x120];
   i32 line; // 0x220
   i32 col;  // 0x224
   char pad2[4];
   Unk00591c70Obj buf; // 0x22c
+  void FUN_00592eb0(u32 *out);
+  void FUN_00592f50(const char *s);
+  void FUN_00593080(void *list);
+  void FUN_00593120(const char *s, f32 *out);
+  void FUN_00593180(const char *s, Unk00591c70Obj *out);
+  void FUN_005931b0(const char *s, i32 *out, char **list);
+  void FUN_005931e0(const char *s, i32 *out);
+  void FUN_00593220(const char *s, f32 *out);
+  void FUN_00593260(const char *s, u32 *out);
   void FUN_00592b00(Unk00591c70Obj *out);
   void Find(i32 *out, char **list);
   void ParseInt(i32 *out);
@@ -2700,45 +2715,30 @@ void Unk00592df0Obj::ParseInt(i32 *out) { *out = NuAToI(ReadWord()); }
 // FUNCTION: LEGOBATMAN 0x00592e80
 void Unk00592df0Obj::ParseFloat(f32 *out) { *out = NuAToF(ReadWord()); }
 
-struct Unk00592f50Obj {
-  char pad0[0x11c];
-  i32 f11c;
-  char pad1[0x220 - 0x120];
-  i32 f220;
-  i32 f224;
-  char pad2[0x22c - 0x228];
-  i32 f22c;
-  char pad3[0x234 - 0x230];
-  const char *name;
-  void FUN_00592b00(i32 b);
-  void Set(const char *s);
-  void Pack(u32 *out);
-};
-
 int NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00592eb0
-void Unk00592f50Obj::Pack(u32 *out) {
+void Unk00592df0Obj::FUN_00592eb0(u32 *out) {
   FUN_00592b00(0);
-  const char *t = name;
+  const char *t = buf.data;
   int a = NuAToI(t);
   FUN_00592b00(0);
-  t = name;
+  t = buf.data;
   int b = NuAToI(t);
   FUN_00592b00(0);
-  t = name;
+  t = buf.data;
   int c = NuAToI(t);
   FUN_00592b00(0);
-  t = name;
+  t = buf.data;
   int d = NuAToI(t);
   *out = (((((a << 8) | (d & 0xff)) << 8) | (c & 0xff)) << 8) | (b & 0xff);
 }
 
 // FUNCTION: LEGOBATMAN 0x00592f50
-void Unk00592f50Obj::Set(const char *s) {
+void Unk00592df0Obj::FUN_00592f50(const char *s) {
   FUN_00592b00(0);
-  if (NuStrCmp(name, s) != 0) {
-    Unk_00590bc0(f11c, f220, f224 - f22c, s, name);
+  if (NuStrCmp(buf.data, s) != 0) {
+    Unk_00590bc0(f11c, line, col - buf.len, s, buf.data);
   }
 }
 
@@ -2783,25 +2783,7 @@ void GMemPool::Unlink(char *arg, i32 unused) {
   }
 }
 
-struct Unk00593180Obj {
-  virtual void Slot0();
-  virtual bool Slot1();
-  void FUN_00592f50(i32 a);
-  void FUN_00592b00(i32 b);
-  void Fn(i32 a, i32 b);
-};
-
 f32 NuAToF(char *string);
-
-struct Unk00593120Obj {
-  virtual void Slot0();
-  virtual bool Slot1();
-  char pad0[0x234 - 4];
-  char *name;
-  void FUN_00592f50(i32 a);
-  void FUN_00592b00(i32 b);
-  void Fn(i32 a, f32 *out);
-};
 
 struct Unk00593080Child {
   virtual void v0();
@@ -2812,123 +2794,81 @@ struct Unk00593080Node {
   char pad0[0x38];
   Unk00593080Child *child;
 };
-struct Unk00593080Obj {
-  virtual void Slot0();
-  char pad0[0x22c - 4];
-  char listarea[8];
-  const char *name;
-  void FUN_00592b00(i32 b);
-  void Fn(void *list);
-};
 
 // FUNCTION: LEGOBATMAN 0x00593080
-void Unk00593080Obj::Fn(void *list) {
+void Unk00592df0Obj::FUN_00593080(void *list) {
   FUN_00592b00(0);
   Unk00593080Node *node =
       (Unk00593080Node *)((Unk00592d30Obj *)this)
-          ->Get((Unk00592d30Key *)listarea, (Unk005929c0List *)list);
+          ->Get((Unk00592d30Key *)&buf, (Unk005929c0List *)list);
   FUN_00592b00(0);
-  while (NuStrCmp(name, "begin") == 0) {
-    Fn(node);
+  while (NuStrCmp(buf.data, "begin") == 0) {
+    FUN_00593080(node);
     FUN_00592b00(0);
-    if (NuStrCmp(name, "end") == 0 && node->child != 0) {
+    if (NuStrCmp(buf.data, "end") == 0 && node->child != 0) {
       node->child->v2(node);
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00593120
-void Unk00593120Obj::Fn(i32 a, f32 *out) {
+void Unk00592df0Obj::FUN_00593120(const char *s, f32 *out) {
   if (Slot1()) {
-    FUN_00592f50(a);
+    FUN_00592f50(s);
     FUN_00592b00(0);
-    char *n0 = name;
+    char *n0 = buf.data;
     out[0] = NuAToF(n0);
     FUN_00592b00(0);
-    char *n1 = name;
+    char *n1 = buf.data;
     out[1] = NuAToF(n1);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00593180
-void Unk00593180Obj::Fn(i32 a, i32 b) {
+void Unk00592df0Obj::FUN_00593180(const char *s, Unk00591c70Obj *out) {
   if (Slot1()) {
-    FUN_00592f50(a);
-    FUN_00592b00(b);
+    FUN_00592f50(s);
+    FUN_00592b00(out);
   }
 }
 
-struct Unk00593260Obj {
-  virtual void Slot0();
-  virtual bool Slot1();
-  void FUN_00592f50(i32 a);
-  void FUN_00592eb0(i32 b);
-  void Fn(i32 a, i32 b);
-};
-
-struct Unk005931e0Obj {
-  virtual void Slot0();
-  virtual bool Slot1();
-  void FUN_00592f50(i32 a);
-  void FUN_00592b00(i32 b);
-  char pad[0x230];
-  const char *text;
-  void Fn(i32 a, i32 *out);
-};
 int NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x005931e0
-void Unk005931e0Obj::Fn(i32 a, i32 *out) {
+void Unk00592df0Obj::FUN_005931e0(const char *s, i32 *out) {
   if (Slot1()) {
-    FUN_00592f50(a);
+    FUN_00592f50(s);
     FUN_00592b00(0);
-    const char *t = text;
+    const char *t = buf.data;
     *out = NuAToI(t);
   }
 }
 
-struct Unk00593220Obj {
-  virtual void Slot0();
-  virtual bool Slot1();
-  void FUN_00592f50(i32 a);
-  void FUN_00592b00(i32 b);
-  char pad[0x230];
-  char *text;
-  void Fn(i32 a, f32 *out);
-};
 f32 NuAToF(char *string);
 
 // FUNCTION: LEGOBATMAN 0x00593220
-void Unk00593220Obj::Fn(i32 a, f32 *out) {
+void Unk00592df0Obj::FUN_00593220(const char *s, f32 *out) {
   if (Slot1()) {
-    FUN_00592f50(a);
+    FUN_00592f50(s);
     FUN_00592b00(0);
-    char *t = text;
+    char *t = buf.data;
     *out = NuAToF(t);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00593260
-void Unk00593260Obj::Fn(i32 a, i32 b) {
+void Unk00592df0Obj::FUN_00593260(const char *s, u32 *out) {
   if (Slot1()) {
-    FUN_00592f50(a);
-    FUN_00592eb0(b);
+    FUN_00592f50(s);
+    FUN_00592eb0(out);
   }
 }
 
-struct Unk005931b0Obj {
-  virtual void Slot0();
-  virtual bool Slot1();
-  void FUN_00592f50(i32 a);
-  void FUN_00592df0(i32 b, i32 c);
-  void Fn(i32 a, i32 b, i32 c);
-};
-
 // FUNCTION: LEGOBATMAN 0x005931b0
-void Unk005931b0Obj::Fn(i32 a, i32 b, i32 c) {
+void Unk00592df0Obj::FUN_005931b0(const char *s, i32 *out, char **list) {
   if (Slot1()) {
-    FUN_00592f50(a);
-    FUN_00592df0(b, c);
+    FUN_00592f50(s);
+    Find(out, list);
   }
 }
 
@@ -2947,7 +2887,7 @@ i32 Unk00592df0Obj::Load(char *path) {
   ((UnkList00591d20 *)((char *)this + 0x374))->Clear();
   file = NuFileOpen(path, 0);
   if (!file) {
-    Unk00593290Str full(*(const char **)(pad0 + 0xc));
+    Unk00593290Str full(search_path);
     ((Unk00591b20Buf *)&full)->Append(path);
     file = NuFileOpen(full.data, 0);
   }
@@ -2961,7 +2901,7 @@ i32 Unk00592df0Obj::Load(char *path) {
       FUN_00592b00(0);
       while (buf.len > 0) {
         if (NuStrCmp(buf.data, "begin") == 0) {
-          ((Unk00593080Obj *)this)->Fn((char *)this + 0x338);
+          FUN_00593080((char *)this + 0x338);
         }
         FUN_00592b00(0);
       }

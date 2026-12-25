@@ -5,6 +5,7 @@
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "cd3dinput.h"
 #include <stdarg.h>
 #include <stdlib.h>
 #include <windows.h>
@@ -778,12 +779,9 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   return 1;
 }
 
-// GLOBAL: LEGOBATMAN 0x009d0898
-extern u8 g_unk009d0898[];
-
 // FUNCTION: LEGOBATMAN 0x00525df0
 extern "C" i32 NuKeyboardDevicePresent(i32 index) {
-  return g_unk009d0898[index];
+  return d3dInput.device_present[index];
 }
 
 // FUNCTION: LEGOBATMAN 0x00525e00

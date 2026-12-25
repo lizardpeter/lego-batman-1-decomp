@@ -2,6 +2,7 @@
 
 #include "../nu2api/nucore/common.h"
 #include "batman_types.h"
+#include "cd3dinput.h"
 #include <stddef.h>
 
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
@@ -21,20 +22,16 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
 struct CNuConsole {
   void FUN_0052e540();
 };
-struct NuKeyboardOwner {
-  void Shutdown();
-};
 struct CD3DCore {
   void FUN_0052c160();
 };
 extern CNuConsole g_nuConsole;
-extern NuKeyboardOwner g_unk009d0888;
 extern CD3DCore g_d3dCoreGrab;
 
 // FUNCTION: LEGOBATMAN 0x00529c60
 void PcDestroyPlatform(void) {
   g_nuConsole.FUN_0052e540();
-  g_unk009d0888.Shutdown();
+  d3dInput.Release();
   FUN_00528eb0(0);
   g_d3dCoreGrab.FUN_0052c160();
 }
