@@ -206,9 +206,10 @@ struct AnimBuffAngles {
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0070b420
-void NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
-                                   i32 override_count,
-                                   NUHGOBJ_JOINT_OVERRIDE *overrides) {
+extern "C" void
+NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
+                              i32 override_count,
+                              NUHGOBJ_JOINT_OVERRIDE *overrides) {
   i32 i;
   ANI3_BUFFER *target = buffer != NULL ? buffer : (ANI3_BUFFER *)globalbuffer;
   for (i = 0; i < override_count; ++i) {

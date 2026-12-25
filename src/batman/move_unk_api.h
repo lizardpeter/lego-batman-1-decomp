@@ -61,3 +61,14 @@ void ApplyGravity(void *obj, f32 *gravity, f32 hover_height, f32 seek_rate,
                   f32 *ground_height);
 void FUN_004d1100(Unk4d1100Obj *object);
 void Move_DEFAULT(GameObject_s *object);
+i32 FUN_004b8610(JObj *object);
+void Animate_CHARACTER(GameObject_s *obj);
+void Animate_VEHICLE(GameObject_s *object);
+void Animate_BEAST(GameObject_s *obj);
+void Animate_JEDI(GameObject_s *object);
+void Animate_CRITTER(GameObject_s *obj);
+void Move_BEAST(GameObject_s *go);
+void Move_CANNON(GameObject_s *go);
+void Move_JEDI(GameObject_s *object);
+void Move_CRITTER(GameObject_s *go);
+void Move_CHARACTER(GameObject_s *object);

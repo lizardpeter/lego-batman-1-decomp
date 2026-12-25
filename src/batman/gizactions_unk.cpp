@@ -159,7 +159,6 @@ struct LEVELDATA_s483510 {
   char pad0[0x62];
   i16 idx;
 };
-void *NewCutScene(void *a, void *cutscene_sys, char *name, i32 b);
 extern i32 FreePlay;
 
 // FUNCTION: LEGOBATMAN 0x004833e0
@@ -179,7 +178,7 @@ void GizActions_CompleteLevel(GIZFLOW_s *unused0, FLOWBOX_s *unused1,
     }
   }
   if (FreePlay == 0 && cutscene != 0 &&
-      NewCutScene(0, WORLD->cutscene_sys, cutscene, 1) != 0)
+      NewCutScene(0, (cutsys_s *)WORLD->cutscene_sys, cutscene, 1) != 0)
     return;
   if (FreePlay == 0 && level != 0) {
     Level_SetCurrent(level->idx);
@@ -207,7 +206,8 @@ void GizActions_GoToNewLevel(GIZFLOW_s *unused0, FLOWBOX_s *unused1,
     }
   }
   if (FreePlay == 0 && cutscene != 0 &&
-      NewCutScene(0, *(void **)((u8 *)WORLD + 0x2af0), cutscene, 0) != 0)
+      NewCutScene(0, (cutsys_s *)*(void **)((u8 *)WORLD + 0x2af0), cutscene,
+                  0) != 0)
     return;
   if (netclient == 0) {
     if (FreePlay != 0 && freeplay_level != 0) {
@@ -554,7 +554,8 @@ void GizActions_PlayCutscene(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
       name = value + NuStrLen("name=");
     }
   }
-  NewCutScene(0, WorldInfo_CurrentlyActive()->cutscene_sys, name, 0);
+  NewCutScene(0, (cutsys_s *)WorldInfo_CurrentlyActive()->cutscene_sys, name,
+              0);
 }
 
 struct CUTSYS;
@@ -1159,7 +1160,6 @@ extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 i32 GizmoBlowupGetNameTableId(char *name);
 i32 GizmoFileReadName(char *name);
-int NuSpecialFind(void *scene, nuhspecial_s *out, char *name, i32 a);
 
 // FUNCTION: LEGOBATMAN 0x00484760
 void GizActions_ActivateBelt(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
@@ -1249,7 +1249,7 @@ static void GizForceUnk004864f0(GIZFORCE_s *force) {
       memset(name, 0, sizeof(name));
       if (GizForceUnk004864a0(name, special_name, sizeof(name))) {
         NuStrCat(name, "b");
-        if (NuSpecialFind(*(void **)obj->special,
+        if (NuSpecialFind((nugscn_s *)*(void **)obj->special,
                           (nuhspecial_s *)force->special2c, name, 1))
           return;
       }

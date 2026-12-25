@@ -21,6 +21,7 @@
 #include "../gameapi/bolts_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/doors_unk_api.h"
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gameobjects_unk_api.h"
@@ -54,6 +55,7 @@
 #include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "shop_unk_api.h"
+#include "thermaldetonators_unk_api.h"
 #include "unk_00415b90_api.h"
 #include "unk_004b5e80_api.h"
 #include "unk_004dbbc0_api.h"
@@ -640,7 +642,7 @@ void GizBuildit_SetVisibility(GIZBUILDIT *buildit, i32 visible);
   }
 
 // FUNCTION: LEGOBATMAN 0x00504850
-void PartKill_BlackSeed(void *part, i32 a2) {
+void PartKill_BlackSeed(PART_s *part, i32 a2) {
   PlaySfx("Inflate_Short", (nuvec_s *)((char *)part + 0x30));
   if (((Unk504850Msg *)g_unk009ca264)->value == 0.0f) {
     UNK504850_SHOW(g_unk009c9fc0)
@@ -1041,7 +1043,6 @@ struct Unk50a3e0Dims {
   i8 locator;
 };
 extern "C" void g_unk00401032(PART_s *part);
-extern "C" void g_unk00402720(PART_s *part);
 extern nuhspecial_s g_unk009ceae0;
 extern f32 g_unk00851120;
 extern f32 g_unk00852224;
@@ -1054,7 +1055,6 @@ i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 arg);
 void PartCollide_2D(PART_s *part);
 void PartCollide_3D(PART_s *part);
-void FUN_005f7bb0(PART_s *part);
 
 extern nuhspecial_s g_unk009ceca0;
 extern nuhspecial_s g_unk009cecac;
@@ -1068,9 +1068,7 @@ struct Unk00492cb0 {
 extern f32 g_unk00851400;
 extern "C" void FUN_005093e0(PART_s *part);
 static void FUN_00509620(PART_s *part);
-extern "C" i32 FUN_005f7d00(PART_s *part);
 
-void FUN_004fa2b0(u8 *obj, i32 arg);
 void PlayerTakeHit(GameObject_s *obj, GameObject_s *att);
 // GLOBAL: LEGOBATMAN 0x008510bc
 extern f32 g_unk008510bc;
@@ -1078,7 +1076,7 @@ extern f32 g_unk008510bc;
 // FUNCTION: LEGOBATMAN 0x00509620
 static void FUN_00509620(PART_s *part) {
   if (part->force_player_mask == 0) {
-    FUN_004fa2b0((u8 *)part, 0);
+    PartKill_ThermalDetonator((u8 *)part, 0);
     if (g_unk009cec98 == 2) {
       PlayerTakeHit(g_unk009cec9c, 0);
       SetFlicker(g_unk009cec9c, g_unk008510bc);
@@ -1131,7 +1129,7 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
         part.flags = 0x10120310;
         part.f5c =
             *(u32 *)(*(char **)(*(char **)((char *)WORLD + 0x138) + 8) + 0x910);
-        part.f58 = (u32)FUN_005f7d00;
+        part.f58 = (u32)PartDraw_Flickerer;
         part.fc8 = 0xaab;
         part.fbc = 0x8000;
       } else {
@@ -1311,7 +1309,7 @@ void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
     part.pad50 = 0;
     part.time_step = FRAMETIME;
     part.impact_fn = g_unk00401032;
-    part.kill_fn = g_unk00402720;
+    part.kill_fn = (void (*)(PART_s *))PartKill_ThermalDetonator;
     part.fade_time = g_unk0085e650;
     part.collide = PartCollide_3D;
     Unk50a3e0Part *p = (Unk50a3e0Part *)AddPart((AddPartParams *)&part);
@@ -1594,7 +1592,7 @@ void FUN_0050b530(void) {
   params.flags = 0x8800393;
   params.fade_time = g_unk00851b50;
   params.flags = 0x8800393;
-  params.impact_fn = FUN_005f7bb0;
+  params.impact_fn = PartImpact_Brick;
   params.collide = PartCollide_3D;
 
   AddPart((AddPartParams *)&params);
@@ -2369,7 +2367,7 @@ void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
     part.impact_fn = 0;
     part.time_step = FRAMETIME;
     part.fade_time = g_unk0085e650;
-    part.kill_fn = g_unk00402720;
+    part.kill_fn = (void (*)(PART_s *))PartKill_ThermalDetonator;
     part.collide = PartCollide_2D;
     Unk508b40Part *p = (Unk508b40Part *)AddPart((AddPartParams *)&part);
     if (p != 0) {
@@ -2484,7 +2482,7 @@ void FUN_00508e60(WORLDINFO_s *world) {
   }
 }
 
-extern "C" void g_unk0040248c(PART_s *part);
+void PartKill_BlackSeed(PART_s *part, i32 a2);
 extern f32 g_unk009454f8;
 extern f32 g_unk008510a4;
 extern f32 g_unk00851400;
@@ -2515,7 +2513,7 @@ void BotanicGardens_D_FireSeed(GameObject_s *obj, i32 type) {
     NuSpecialFind(WorldInfo_CurrentlyActive()->scn140, &special, "BOMB_SEED",
                   0);
     part.impact_fn = (void (*)(PART_s *))PartImpact_BlackSeed;
-    part.kill_fn = g_unk0040248c;
+    part.kill_fn = (void (*)(PART_s *))PartKill_BlackSeed;
     NuMtxSetIdentity(&mtx);
     NuMtxSetTranslation(&mtx, (nuvec_s *)&obj->locator_mtx[1].m[12]);
     mtx.m31 = mtx.m31 + (f64)0.12f;
@@ -2658,8 +2656,6 @@ extern nuvec_s g_unk00945614;
 extern i32 g_unk0095ff24;
 extern char *g_unk009cec70;
 extern char *g_unk009cec74;
-void InitSplinePosition(SPLINEPOS_s *position, void *spline, f32 start,
-                        i32 flag);
 static inline Unk0050b6a0Obj *FUN_0072afd0_Obj(void) {
   return (Unk0050b6a0Obj *)NuDynamicLightAlloc();
 }
@@ -2680,7 +2676,7 @@ void EvilArctic_C_Init(WORLDINFO_s *world) {
   g_unk009cec44 = 0.0f;
   g_unk009cec48 = 0.0f;
   g_unk009cec50 = g_unk009455e8;
-  InitSplinePosition(&g_unk009cec0c, path, 0.0f, 1);
+  InitSplinePosition(&g_unk009cec0c, (nugspline_s *)path, 0.0f, 1);
   NuSpecialFind(world->scn140, &g_unk009cec2c, "helispot", 0);
   NuSpecialFind(world->scn140, &g_unk009cec54, "dabomb", 0);
   NuSpecialFind(world->scn140, &g_unk009cec38, "helibeam", 0);
@@ -6724,7 +6720,6 @@ extern i32 g_unk009c5a58;
 // GLOBAL: LEGOBATMAN 0x009652c4
 extern i32 pickup_gizmotype_id;
 extern WORLDINFO_s *WORLD;
-void *NewCutScene(void *a, void *cutscene_sys, char *name, i32 b);
 void NewGameMode();
 void GizmoTypeStoreProgress(GIZMOSYS_s *gizmo_sys, void *world,
                             i32 progress_index, i32 type_id, char *name);
@@ -6733,7 +6728,7 @@ void GizmoTypeStoreProgress(GIZMOSYS_s *gizmo_sys, void *world,
 void FUN_0060f050(WORLDINFO_s *world, char *cutscene) {
   g_unk00acb710 = NULL;
   if (world != NULL &&
-      NewCutScene(NULL, world->cutscene_sys, cutscene, 0) != NULL) {
+      NewCutScene(NULL, (cutsys_s *)world->cutscene_sys, cutscene, 0) != NULL) {
     ResetBits |= 7;
     if (player != NULL && ((u8 *)player)[0x257] != 0) {
       g_unk00acb710 = player;
@@ -6779,7 +6774,7 @@ void Door_Reset();
 Unk60f100Mission *Mission_Active(void *ms);
 
 // FUNCTION: LEGOBATMAN 0x0060f100
-void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c) {
+void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32) {
   if (g_unk00ac6f40 != NULL) {
     g_unk00ac6f40();
   }
@@ -6942,8 +6937,6 @@ void FUN_0060f490(i32 id, i32 idx, f32 t) {
   }
 }
 
-void *NewCutScene(void *a, void *cutscene_sys, char *name, i32 b);
-
 // FUNCTION: LEGOBATMAN 0x0060f4c0
 void FUN_0060f4c0(i32 id, i32 idx, f32 t, i32 level) {
   if (FUN_0060f420(id, t, idx)) {
@@ -6957,7 +6950,7 @@ void FUN_0060f4c0(i32 id, i32 idx, f32 t, i32 level) {
 // FUNCTION: LEGOBATMAN 0x0060f510
 i32 FUN_0060f510(i32 id, i32 idx, f32 t, char *name) {
   if (FUN_0060f420(id, t, idx)) {
-    NewCutScene(NULL, g_unk00960894->cutscene_sys, name, 1);
+    NewCutScene(NULL, (cutsys_s *)g_unk00960894->cutscene_sys, name, 1);
     return 1;
   }
   return 0;

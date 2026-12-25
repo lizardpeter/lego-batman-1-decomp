@@ -29,3 +29,5 @@ AREADATA_s *Area_FindByName(char *name, i32 *indexDest);
 LEVELDATA_s *Area_FindStatusLevel(AREADATA_s *area, i32 *indexDest);
 LEVELDATA_s *Area_FindNextPlayLevel(i32 levelIdx);
 void FUN_005fc400(u32 *cursor, variptr_u);
+void PartImpact_Brick(PART_s *part);
+i32 PartDraw_Flickerer(PART_s *part);

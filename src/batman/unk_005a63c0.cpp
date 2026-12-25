@@ -30,6 +30,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "aiconditions_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_00415b90_api.h"
@@ -948,10 +949,8 @@ extern i32 g_unk00966624;
 // GLOBAL: LEGOBATMAN 0x00a97dbc
 extern f32 g_unk00a97dbc[2];
 
-nuvec_s *FUN_00447740(char *ctx, char *obj);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);
-i32 FUN_0062bf50(void *obj, i32 item);
 
 struct TechnoHoldPlayer;
 struct TechnoHoldType {
@@ -1175,7 +1174,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
   }
   radius = (f32)(player->radius + 0.25);
   near_radius = (f32)(radius * 2.5);
-  if (FUN_0062bf50(player, 0x20)) {
+  if (Glow_CanSetTarget((Unk0062bf50 *)player, 0x20)) {
     techno = (TechnoHoldTarget *)FindNearestTechno(
         (Unk5a7140World *)world, &player->reach_pos.x,
         (TechnoViewWorld *)player, &dist);

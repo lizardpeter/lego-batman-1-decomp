@@ -36,13 +36,19 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "aiconditions_unk_api.h"
+#include "credits_unk_api.h"
 #include "levels_unk_api.h"
+#include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "powerup_unk_api.h"
 #include "shop_unk_api.h"
+#include "sockpar_unk_api.h"
+#include "unk_0040a860_api.h"
+#include "unk_0040d270_api.h"
 #include "unk_00431950_api.h"
 #include "unk_0044c5d0_api.h"
 #include "unk_004e26d0_api.h"
+#include "unk_004ff120_api.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -501,58 +507,9 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 i32 NearbyPlayerCheck_00432eb0(void);
 extern "C" i32 Hub_PanelBusy(void);
 i32 GetRandomCoinType(void);
-void FUN_00434040(void);
-void Unk_005d7750(void);
-void FUN_004b8610(void);
-void FUN_00432860(void);
-void CreditsGetUnk004ab9e0(void);
-void FUN_004aba20(void);
-void FUN_004340d0(void);
-void FUN_00434000(void);
-void FUN_00500480(void);
-void FUN_004321d0(void);
-void FUN_00432200(void);
-void FUN_00432230(void);
-void FUN_00432290(void);
-void FUN_004322d0(void);
-void FUN_00432310(void);
-void FUN_00432330(void);
-void GameObject_Release_00432420(void);
-void FUN_00432780(void);
-void FUN_004e2810(void);
-void FUN_004e29d0(void);
 struct PART_s;
 void PartCollide_3D(PART_s *part);
-void FUN_004e2b10(void);
-void FUN_004e3060(void);
-void FUN_00433880(void);
-void FUN_004327a0(void);
-void Attracto_SetBuildItStepTime(void);
-void FUN_00432810(void);
-void FUN_00432840(void);
-void FUN_00432850(void);
-void Unk_GetDefaultSfx(void);
-void FUN_004323f0(void);
 void FUN_00432ea0(void);
-void FUN_00432f70(void);
-void FUN_00432ff0(void);
-void FUN_00433310(void);
-void FUN_00433460(void);
-void FUN_004334d0(void);
-void FUN_004335a0(void);
-void FUN_00433c40(void);
-void FUN_004329d0(void);
-void FUN_00432c60(void);
-void AnimSfxPlay_00432df0(void);
-void FUN_00433e00(void);
-void FUN_0040f1e0(void);
-void FUN_0040e790(void);
-void Unk_0040f840(void);
-void FUN_00433f50(void);
-void FUN_004159b0(void);
-void FUN_0048de90(void);
-void FUN_0048ee10(void);
-void FUN_0050bc50(void);
 
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA *ADataList;
@@ -1832,7 +1789,7 @@ void InitGameAfterConfig(void) {
   g_unk00a97d28 = 1;
   g_unk00965840 = 1;
   g_unk0096583c = 1;
-  g_unk00a96094 = (void *)FUN_00434040;
+  g_unk00a96094 = (void *)Unk_00434040;
   g_unk00a9475c = 1;
   SurfaceMaskOn(&g_unk009623b4);
   FUN_005f8b20((i32 *)&g_unk00aca1f0);
@@ -1855,7 +1812,7 @@ void InitGameAfterConfig(void) {
   g_unk00962520 = 0xe;
   g_unk00abe2cc = 1;
   g_unk00a9473c = (void *)SeekValF;
-  g_unk00ad1dc0 = (void *)FUN_004340d0;
+  g_unk00ad1dc0 = (void *)Unk_004340d0;
   ClimbDefault = 1;
   ClimbAlt = 0;
   g_unk009618b0 = 6;
@@ -2147,22 +2104,22 @@ void InitGameAfterConfig(void) {
   GizSpinnerGDeb_Fail[2] = 0x34;
   g_unk00a97bb4 = (void *)FUN_00434000;
   g_unk00acb084 = (void *)Unk_004321c0;
-  g_unk00ac73ac = (void *)FUN_00500480;
+  g_unk00ac73ac = (void *)GizmoBlowup_TransformDraw_Game;
   g_unk00ac738c = (void *)GameBlowUpBlownUpFn_Batman;
   g_unk009c582c = 1;
   g_unk00acb808 = (void *)Unk_004332f0;
   if (g_unk00936e34 != 0) {
-    g_unk00ab06e8 = (void *)FUN_004321d0;
+    g_unk00ab06e8 = (void *)Unk_004321d0;
   }
   g_unk00962c44 = 3.0f;
   g_unk00acd810 = 1;
-  ClimbCheckFn = (void *)FUN_00432200;
+  ClimbCheckFn = (void *)Unk_00432200;
   g_unk00965964 = -0.45f;
-  g_unk00ad1d58 = (void *)FUN_00432230;
+  g_unk00ad1d58 = (void *)Unk_00432230;
   g_unk00965968 = -0.45f;
   CanSuperCarryFn = (void *)Unk_00432280;
   g_unk00aca78c = (void *)FUN_00432290;
-  g_unk00abe2ec = (void *)FUN_004322d0;
+  g_unk00abe2ec = (void *)Unk_004322d0;
   g_unk00ac757c = (void *)FUN_00432310;
   g_unk00ace090 = (void *)FUN_00432330;
   Player_ClearContextFn = (void *)GameObject_Release_00432420;
@@ -2176,15 +2133,15 @@ void InitGameAfterConfig(void) {
   g_unk00aca000 = (void *)FUN_004e3060;
   g_unk00aca00c = (void *)Unk_ReturnZero_004e3370;
   g_unk00aca010 = (void *)Unk_004e3380;
-  g_unk00967808 = (void *)FUN_00433880;
+  g_unk00967808 = (void *)Unk_00433880;
   LEGOTHINGSSCENE_TER_SPINBASE = 0;
   LEGOTHINGSSCENE_TER_SPINARM = 1;
   g_unk0096004c = 9;
-  GizBuildit_AutoBuildPosFn = (void *)FUN_004327a0;
+  GizBuildit_AutoBuildPosFn = (void *)GizBuildit_AutoBuildPos_Game;
   g_unk00abe20c = (void *)Attracto_SetBuildItStepTime;
-  g_unk00abe214 = (void *)FUN_00432810;
-  g_unk00ace084 = (void *)FUN_00432840;
-  g_unk00ace088 = (void *)FUN_00432850;
+  g_unk00abe214 = (void *)Unk_00432810;
+  g_unk00ace084 = (void *)Unk_00432840;
+  g_unk00ace088 = (void *)Unk_00432850;
   g_unk009631e0 = 0xb6;
   g_unk009631e4 = 0xb6;
   g_unk009631e8 = 0xb7;
@@ -2206,7 +2163,7 @@ void InitGameAfterConfig(void) {
   g_unk0096322c = 0x1b;
   g_unk00963234 = 0x55;
   g_unk00abe2e8 = (void *)Unk_GetDefaultSfx;
-  g_unk00ab39a4 = (void *)FUN_004323f0;
+  g_unk00ab39a4 = (void *)Unk_004323f0;
   Grass_Available = 1;
   PauseGame_ExtraCodeFn = (void *)FUN_00432ea0;
   g_unk00acb6c4 = (void *)Hub_PanelBusy;
@@ -2228,10 +2185,10 @@ void InitGameAfterConfig(void) {
   g_unk00ac6f44 = (void *)Unk_00433420;
   Arcade_TextCrawlID = 0x1f1;
   Arcade_TextCrawlParagraphs = 2;
-  g_unk00acd9c0 = (void *)FUN_00433460;
+  g_unk00acd9c0 = (void *)Unk_00433460;
   g_unk009631f0 = 0x96;
   g_unk00ad0c00 = (void *)FUN_004334d0;
-  g_unk00ac6efc = (void *)FUN_004335a0;
+  g_unk00ac6efc = (void *)Unk_004335a0;
   g_unk00abe2dc = (void *)Unk_004335d0;
   g_unk00abe2e0 = (void *)Unk_004335e0;
   g_unk00ad117c = &g_unk009cd7ec;

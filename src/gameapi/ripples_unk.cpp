@@ -11,6 +11,7 @@
 
 #include "../batman/unk_004395a0_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"

@@ -1117,8 +1117,6 @@ struct Unk5d6000Det {
 };
 
 struct SPLINEPOS_s;
-void InitSplinePosition(SPLINEPOS_s *position, void *spline, f32 start,
-                        i32 flags);
 f32 FUN_0065f200(void *surf, nuvec_s *pos, nuvec_s *out, i32 *a, i32 *b, f32 *c,
                  f32 *d, f32 *e);
 // GLOBAL: LEGOBATMAN 0x009ca80c
@@ -1156,8 +1154,8 @@ static void Unk_005d5e80(Unk5d6000Det *d, void *hit) {
     }
     {
       NUVEC dir;
-      InitSplinePosition((SPLINEPOS_s *)&d->spline, d->spline, d->f58 * dist,
-                         0);
+      InitSplinePosition((SPLINEPOS_s *)&d->spline, (nugspline_s *)d->spline,
+                         d->f58 * dist, 0);
       d->character->flags1418 |= 0x10000;
       d->flags |= 0x14;
       NuVecSub(&dir, &d->target, &d->character->p80);

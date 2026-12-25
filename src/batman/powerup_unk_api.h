@@ -6,6 +6,7 @@
 struct GameObject_s;
 struct Unk0048dd90Obj;
 struct Unk0048df00Obj;
+struct Unk48bf70Msg;
 struct WORLDINFO_s;
 struct nuvec_s;
 
@@ -22,3 +23,7 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
                   f32 scale, i32);
 void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
                   void *owner, i32 random_types, i32);
+void FUN_0048ba20(char *object, nuvec_s *position, u16 rotation, i32 flags);
+void EndScoreMessage(Unk48bf70Msg *message);
+void FUN_0048de90(i32 coins, u8 *counts);
+void FUN_0048ee10(u8 *counts, i32 a2, i32 a3, f32 f4, f32 f5, f32 f6);

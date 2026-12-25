@@ -12,6 +12,7 @@
 
 #include "../batman/levels_unk_api.h"
 #include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "area_unk_api.h"
@@ -19,6 +20,9 @@
 #include "gameobjects_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizturret_unk_api.h"
+
+struct LEVELDATA;
+struct AREADATA;
 
 struct LEVELDATA;
 struct AREADATA;
@@ -186,7 +190,6 @@ void SuperCounters_Reset(i32 area) {
 
 struct Unk652680Gizmo;
 Unk652680Gizmo *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
-int NuSpecialFind(void *scene, void *out, char *name, int flag);
 
 struct SCInitItem {
   Unk652680Gizmo *gizmo;
@@ -235,7 +238,9 @@ void SuperCounters_FixUpGizmos(u8 *wp) {
           pickup->other =
               GizmoFindByName(world->gizmo_sys, -1, pickup->other_name);
         } else {
-          NuSpecialFind(world->scene, &pickup->special, pickup->other_name, 1);
+          NuSpecialFind((nugscn_s *)world->scene,
+                        (nuhspecial_s *)&pickup->special, pickup->other_name,
+                        1);
         }
       }
     }

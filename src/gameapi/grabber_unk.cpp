@@ -1,11 +1,8 @@
 // gameapi/grabber_unk.cpp: Grabber_* (saga gizmos_grabber.cpp); file name
 // unproven.
 
-#include "grabber_unk_api.h"
-
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
-#include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numusic/sfx_id.h"
 
@@ -1351,9 +1348,9 @@ struct GRDAddPart {
 };
 extern GRDAddPart Default_ADDPART;
 extern f32 FRAMETIME;
-void FUN_006014c0(void);
-void FUN_00601630(void);
-void FUN_006018d0(void);
+void PartStop_Grabber(Unk6014c0Part *part);
+void PartKill_Grabber(PART_s *part_in, i32 unused);
+void PartImpact_Grabber(PART_s *part);
 
 // FUNCTION: LEGOBATMAN 0x00602540
 void Grabber_Drop(GRD *grabber, nuvec_s *previous) {
@@ -1406,20 +1403,20 @@ void Grabber_Drop(GRD *grabber, nuvec_s *previous) {
     if (grabber->flags & 0x40) {
       params.flags = 0x291;
       params.fade_time = 10.0f;
-      params.fn50 = (void *)FUN_006014c0;
+      params.fn50 = (void *)PartStop_Grabber;
     } else {
       params.flags = 0x311;
       if (grabber->flags & 0x100) {
         params.fade_time = 10.0f;
-        params.fn50 = (void *)FUN_006014c0;
+        params.fn50 = (void *)PartStop_Grabber;
       } else {
         params.fade_time = 3.0f;
-        params.fn44 = (void *)FUN_00601630;
+        params.fn44 = (void *)PartKill_Grabber;
       }
     }
     if ((grabber->flags & 0x80)) {
       params.fn34 = (void *)PartMove_Grabber;
-      params.fn3c = (void *)FUN_006018d0;
+      params.fn3c = (void *)PartImpact_Grabber;
     }
     params.time_step = FRAMETIME;
     part = (GRDPart *)AddPart((AddPartParams *)&params);

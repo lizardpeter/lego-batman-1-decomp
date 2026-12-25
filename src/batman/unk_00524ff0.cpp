@@ -108,7 +108,6 @@ extern u32 g_unk009d0f2c;
 
 void NuAPIInit(void);
 void NuFileInitEarly(void);
-void Unk_006f11e0(void);
 extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d);
 i32 NuPCDetermineLanguage(i32 configuration_name);
 extern "C" i32 FUN_00525eb0(void);

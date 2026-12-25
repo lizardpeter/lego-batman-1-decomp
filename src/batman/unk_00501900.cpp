@@ -69,15 +69,14 @@ struct numtx_s;
 extern nuhspecial_s g_unk009ca300[];
 extern i32 blowup_gizmotype_id;
 extern f32 DAT_00a97cb8;
-int NuSpecialFind(void *scene, void *out, char *name, i32 flags);
 extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 void *GizmoFindByName(void *gizmo_sys, i32 type_id, char *name);
 void FUN_00409140(void);
 
 // FUNCTION: LEGOBATMAN 0x00501930
 void Cathedral_A_Reset(WORLDINFO_s *world) {
-  NuSpecialFind(*(void **)((char *)world + 0x140), g_unk009ca300, "parallax",
-                0);
+  NuSpecialFind((nugscn_s *)*(void **)((char *)world + 0x140), g_unk009ca300,
+                "parallax", 0);
   NuSpecialSetVisibility(g_unk009ca300, 0);
   g_unk009ca180[0] = (Unk00501a40Gizmo *)GizmoFindByName(
       WORLD->gizmoSys, blowup_gizmotype_id, "Police_van31");

@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
 
+#include "../gameapi/area_unk_api.h"
 #include "../gameapi/bolts_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
@@ -269,7 +270,6 @@ static nuvec_s *Unk_004fc480(char *obj, u8 type, f32 *radius) {
 
 extern WORLDINFO_s *WORLD;
 #include "../nu2api/numath/numtx.h"
-extern "C" int FUN_005f7d00(void *);
 
 // FUNCTION: LEGOBATMAN 0x004fc520
 static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
@@ -1066,7 +1066,7 @@ void FUN_004fdce0(Unk004fdce0Obj *obj) {
 
 // FUNCTION: LEGOBATMAN 0x004fdf00
 int Unk_004fdf00(numtx_s *mtx) {
-  int r = FUN_005f7d00(mtx);
+  int r = PartDraw_Flickerer((PART_s *)mtx);
   if (r != 0) {
     if (WORLD->lev_objs[0x6e].active != 0) {
       numtx_s tmp = *mtx;
@@ -1133,7 +1133,6 @@ struct Entry004919b0 {
 };
 Entry004919b0 *GizTorpMachine_FindNearest(Owner004919b0 *owner, nuvec_s *pos,
                                           f32 *out_dist);
-void FUN_005d4220(void);
 // GLOBAL: LEGOBATMAN 0x009371d0
 extern CHEAT_s g_unk009371d0;
 // GLOBAL: LEGOBATMAN 0x0093e824

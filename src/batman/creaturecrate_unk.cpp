@@ -147,9 +147,9 @@ extern CC_AddPart_s Default_ADDPART;
 extern i32 g_unk00936e34;
 extern f32 g_unk008514cc;
 extern f32 FRAMETIME;
-extern "C" void g_unk004025f4(void);
-extern "C" void g_unk0040162c(void);
-extern "C" void g_unk004018c0(void);
+i32 FUN_0043aae0(CC_Part_s *part);
+void FUN_0043aa90(CC_Part_s *part, f32 elapsed);
+void CreatureCrate_Stop(PART_s *part);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x0043ab10
@@ -174,9 +174,9 @@ void CreateCrateDebrisPart(CC_Obj_s *obj, f32 y_offset, f32 arg3) {
   parameters.gravity = -2.0f;
   parameters.flags = 0x313;
   parameters.obj = obj;
-  parameters.fn58 = (void *)g_unk004025f4;
-  parameters.fn34 = (void *)g_unk0040162c;
-  parameters.fn50 = (void *)g_unk004018c0;
+  parameters.fn58 = (void *)FUN_0043aae0;
+  parameters.fn34 = (void *)FUN_0043aa90;
+  parameters.fn50 = (void *)CreatureCrate_Stop;
   part = (CC_Part_s *)AddPart((AddPartParams *)&parameters);
   if (part == NULL) {
     return;
@@ -742,7 +742,6 @@ extern i32 g_unk0093a4c4[2];
 
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 void Unk_00535c90(void);
-void Move_CANNON(GameObject_s *object);
 void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
                       float speed);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,

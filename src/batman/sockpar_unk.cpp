@@ -2,6 +2,8 @@
 // symbols); between pcbatman.cpp and pcapi.cpp by link order, file name
 // unproven.
 
+#include "sockpar_unk_api.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 

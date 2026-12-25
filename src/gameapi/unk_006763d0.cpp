@@ -86,7 +86,6 @@ typedef struct PUZZLESYS_s {
   nuhspecial_s pieces[9]; // 0x08
 } PUZZLESYS;
 
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -458,7 +457,6 @@ struct Unk0062bf50;
 struct Unk0062c450Obj;
 struct Unk0062c450Target;
 struct Unk5f10f0View;
-bool IsUnk0062bf50Clear(Unk0062bf50 *p);
 Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);
@@ -843,7 +841,7 @@ void FUN_00676fc0(char *obj, i32 hold) {
     GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
     return;
   }
-  if (((i32(*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
+  if (((i32(*)(char *, i32))Glow_CanSetTarget)(obj, 0x1f) != 0) {
     PuzzleItemView0094 *item = FUN_00676650(obj);
     if (item != NULL) {
       FUN_0062c880(obj, (i32)item, 0x1f);

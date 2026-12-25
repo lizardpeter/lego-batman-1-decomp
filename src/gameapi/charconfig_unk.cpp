@@ -3088,8 +3088,6 @@ void CC_maxy(NUFPAR *parser) { g_unk00acb860->maxy = NuFParGetFloat(parser); }
 // FUNCTION: LEGOBATMAN 0x00620ce0
 void CC_scale(NUFPAR *parser) { g_unk00acb860->scale = NuFParGetFloat(parser); }
 
-void Unk0061fc90();
-
 // FUNCTION: LEGOBATMAN 0x00620d00
 void CC_layer(NUFPAR *parser) {
   if ((charconfig.flags10 & 4) == 0 || charconfig.runtime->layer_count >= 32)
@@ -3111,7 +3109,7 @@ void CC_layer(NUFPAR *parser) {
       .hierarchy_layer_index = -1;
   charconfig.runtime->layer_count++;
   charconfig.named_layers = 1;
-  charconfig.runtime->layer_fn = (void *)Unk0061fc90;
+  charconfig.runtime->layer_fn = (void *)MakeLayerList_Name;
 }
 
 // FUNCTION: LEGOBATMAN 0x00620e10

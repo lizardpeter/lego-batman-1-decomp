@@ -66,4 +66,5 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format,
 void FUN_006fa4a0(struct Pair8B *first, struct Pair8B *last,
                   const struct Pair8B *value);
 i32 FUN_006fa630(struct Unk006fa630Src *src);
+void Unk_006f11e0(f32, f32, i32);
 #endif

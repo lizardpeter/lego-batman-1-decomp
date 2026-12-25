@@ -1531,8 +1531,6 @@ struct PC_POST_BUFFER_PROXY {
   void SetProxy(i32 a, i32 b, u8 c, u8 d);
 };
 
-void Unk_006e5f60(i32, u8);
-
 struct Unk_006feb80_s {
   u8 unk_00[0x9];
   u8 value; // 0x9
@@ -2682,7 +2680,6 @@ void Unk_006ffb10(u32, u32) {
 void Unk_006ffb40(void) {}
 
 struct UnkRenderTexFilter;
-void FUN_006e5fc0(void *p);
 
 // FUNCTION: LEGOBATMAN 0x006ffb50
 void FUN_006ffb50() {
@@ -2697,7 +2694,7 @@ void Unk_006ffb70(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ffb80
 void FUN_006ffb80(UnkGraphicsRenderTexture *texture, void *src) {
-  FUN_006e5fc0(src);
+  Unk_006e5fc0(src);
   i32 w = Unk_006e5ec0(src);
   i32 h = Unk_006e5ed0(src);
   i32 tw = PCGraphicsEffectTextureWidth(texture);
@@ -2729,7 +2726,7 @@ void FUN_006ffc40(UnkGraphicsRenderTexture *texture, void *src) {
   f32 v[4];
   d[0] = 4;
   Unk_006e5ef0(src, 1, d);
-  FUN_006e5fc0(src);
+  Unk_006e5fc0(src);
   i32 w = Unk_006e5ec0(src);
   d[1] = Unk_006e5ed0(src);
   i32 tw = PCGraphicsEffectTextureWidth(texture);
@@ -2765,7 +2762,6 @@ extern "C" void PCGraphicsEffectTextureDimensions(void *info, void *tex, i32 *a,
                                                   i32 *b);
 extern u32 g_unk00b09808[2];
 extern u32 g_unk00b09810[2];
-void Unk_006e5f60(void);
 
 extern Unk006fe540Shaders *g_unk029f3e30;
 extern Unk006fe540Shaders *g_unk029f3e34;
@@ -2775,7 +2771,7 @@ extern u32 g_unk00b09830[2];
 void FUN_006ffd40(UnkGraphicsRenderTexture *tex0,
                   UnkGraphicsRenderTexture *tex1, void *src) {
   f32 v[4];
-  FUN_006e5fc0(src);
+  Unk_006e5fc0(src);
   Nu3dSetShaders(g_unk029f3e30);
   i32 tw = PCGraphicsEffectTextureWidth(tex0);
   i32 th = PCGraphicsEffectTextureHeight(tex0);
@@ -2834,7 +2830,7 @@ void FUN_006ffee0(UnkGraphicsRenderTexture *tex0,
                   UnkGraphicsRenderTexture *tex1,
                   UnkGraphicsRenderTexture *tex2, void *src) {
   f32 v[4];
-  FUN_006e5fc0(src);
+  Unk_006e5fc0(src);
   Nu3dSetShaders(g_unk029f3e34);
   i32 tw = PCGraphicsEffectTextureWidth(tex0);
   i32 th = PCGraphicsEffectTextureHeight(tex0);
@@ -2963,7 +2959,7 @@ extern Unk006fe540Shaders *g_unk029f3e40; // saga: PostCombineProgram
 // FUNCTION: LEGOBATMAN 0x00700200
 void FUN_00700200(UnkGraphicsRenderTexture *tex0,
                   UnkGraphicsRenderTexture *tex1, void *framebuffer) {
-  FUN_006e5fc0(framebuffer);
+  Unk_006e5fc0(framebuffer);
   Nu3dSetShaders(g_unk029f3e40);
   if (tex0 != 0) {
     u32 *t = PCGraphicsEffectTextureSampler(tex0);

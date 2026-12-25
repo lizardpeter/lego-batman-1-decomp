@@ -2028,4 +2028,4 @@ draw:
 void Unk_004a6250(void) {}
 
 // FUNCTION: LEGOBATMAN 0x004a6260
-void Unk_004a6260(void) {}
+void Unk_004a6260(i32, i32) {}

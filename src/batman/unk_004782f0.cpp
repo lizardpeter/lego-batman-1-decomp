@@ -125,7 +125,6 @@ extern f32 g_unk009c61f4;
 extern i32 g_unk00965318;
 // GLOBAL: LEGOBATMAN 0x0096531c
 extern i32 g_unk0096531c;
-i32 NuSpecialFind(void *scene, Unk4785a0Special *dest, char *name, i32 flags);
 i32 NuSpecialExistsFn(Unk4785a0Special *sp);
 
 // FUNCTION: LEGOBATMAN 0x004785a0
@@ -144,8 +143,8 @@ void FUN_004785a0(char *obj) {
     Unk4785a0Special *specials = *(Unk4785a0Special **)(obj + 0x53c0);
     for (i32 k = 0; g_unk0093d7bc[k].id != -1; k++) {
       memset(&found, 0, sizeof found);
-      if (NuSpecialFind(*(void **)(obj + 0x140), &found, g_unk0093d7bc[k].name,
-                        0)) {
+      if (NuSpecialFind((nugscn_s *)*(void **)(obj + 0x140),
+                        (nuhspecial_s *)&found, g_unk0093d7bc[k].name, 0)) {
         i32 j = 0;
         do {
           if (NuSpecialExistsFn(&specials[j])) {

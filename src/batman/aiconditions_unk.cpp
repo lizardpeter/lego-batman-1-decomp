@@ -2033,8 +2033,7 @@ static f32 FUN_00447500(i32 id);
 static f32 FUN_00447530(i32 id);
 static i32 GameFindAlternativeSpecialObject(AISYS_s *system,
                                             nuhspecial_s *special);
-void FUN_00401ffa();
-void FUN_004012b7();
+void *FUN_00447c70(u8 id);
 struct GameObject_s;
 struct AISYS_s;
 GameObject_s *GetNamedAPIObject(AISYS_s *, char *);
@@ -2105,9 +2104,9 @@ void FUN_00447d00() {
   FUN_006a6240((void *)FUN_00447990);
   FUN_006a6250((void *)AIBigJumpToDestination);
   FUN_006a61e0((void *)GameFindAlternativeSpecialObject);
-  FUN_006a61f0((void *)FUN_00401ffa);
+  FUN_006a61f0((void *)FUN_00447c70);
   SetUnk00ad695c((i32)GetNamedAPIObject);
-  SetUnk00ad6960((i32)FUN_004012b7);
+  SetUnk00ad6960((i32)FUN_00447740);
   if (g_unk00962144 != 0) {
     g_unk00ad6948 = (void *)FUN_00447180;
     g_unk00ad694c = (void *)FindCharItemByName;
@@ -3359,8 +3358,6 @@ extern "C++" i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
 extern "C++" void FUN_004d9290(struct Unk4d9290 *o);
 extern "C++" i32 rtlDynamicSetType(i32 id, i32 type);
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
-extern "C++" void AISysCharacterSetPath(struct AIPACKET *packet,
-                                        struct AIPATH *path);
 extern "C++" void AISysGetCharacterPathPos(struct AISYS *system,
                                            struct APIOBJECT_s *object,
                                            struct AIPACKET *packet, i32 checks,
@@ -3372,9 +3369,6 @@ extern "C++" void ComplexSockPosition(struct SOCKSYS *sock_sys, NUVEC *position,
                                       i32 prior_sock, i32 prior_segment,
                                       struct SOCKPOSITION *result);
 extern "C++" void ComplexSockAngles(struct SOCKROT *angles);
-extern "C++" void InitSplinePosition(struct SPLINEPOS_s *position,
-                                     struct nugspline_s *spline, f32 distance,
-                                     i32 looping);
 extern "C++" void PortalGameObject(GameObject_s *object, i32 enabled,
                                    i32 update_room, i16 room,
                                    struct nugscn_s *scene);

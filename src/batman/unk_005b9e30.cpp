@@ -860,7 +860,6 @@ extern u32 g_unk0095f730; // special button
 extern i32 g_unk00960e08;
 
 NULISTLNK *NuListGetHead(NULISTHDR *list);
-i32 Unk_0062bf50(void *obj, i32 kind);
 void Hint_SetComplete(i32 hint);
 
 // FUNCTION: LEGOBATMAN 0x005bb620
@@ -930,7 +929,7 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
       return;
   }
   LEVER *lever;
-  if (Unk_0062bf50(obj, 0x1d)) {
+  if (Glow_CanSetTarget((Unk0062bf50 *)obj, 0x1d)) {
     lever = Lever_FindNearest(world, &obj->lower_pos, object, &distance);
     if (lever != NULL) {
       f32 range = (obj->radius + 0.25f) * lever->f84;

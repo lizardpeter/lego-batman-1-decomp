@@ -3,9 +3,11 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GIZBUILDIT_s;
 struct Unk0040c410Obj;
 struct Unk0040ca00Obj;
 struct WORLDINFO_s;
 
 i32 Unk_0040c410(Unk0040c410Obj *obj);
 void FUN_0040ca00(WORLDINFO_s *world, Unk0040ca00Obj *obj);
+void Attracto_SetBuildItStepTime(GIZBUILDIT_s *buildit);

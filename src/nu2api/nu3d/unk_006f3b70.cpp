@@ -474,7 +474,7 @@ void NuGScnRestoreDynamicBuffers(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006f11e0
-void Unk_006f11e0(void) {}
+void Unk_006f11e0(f32, f32, i32) {}
 
 // FUNCTION: LEGOBATMAN 0x006f11f0
 void Unk_006f11f0(void) {}

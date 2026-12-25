@@ -184,7 +184,6 @@ extern MiniKitCharData_s *CDataList;
 extern char *minikit_direction_names[6];
 
 int sprintf(char *buf, const char *fmt, ...);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
 extern MINIKIT **Char_MiniKit;
@@ -202,8 +201,8 @@ extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 
 // FUNCTION: LEGOBATMAN 0x00647050
-void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf,
-                  variptr_u *buf_end) {
+void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
+                  void *) {
   char path[256];
   minikit->gscn = 0;
   minikit->pieces = 0;
@@ -751,7 +750,6 @@ GameObject_s *FindNearestBoss(nuvec_s *position, f32 range,
                               GameObject_s *exclude);
 void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action,
                          u8 action2, f32 parameter);
-i32 FUN_0062bf50(void *obj, i32 item);
 i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
                           f32 gap);
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
@@ -887,7 +885,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
       i32 put_down = 0;
       object->f98c = object->f98c + FRAMETIME;
       if (object->b24d != 0) {
-        if (FUN_0062bf50(object, 0xf)) {
+        if (Glow_CanSetTarget((Unk0062bf50 *)object, 0xf)) {
           f32 dist;
           char *plug = (char *)Plug_FindNearest(
               (Unk66e8b0List *)OF(g_unk00960894, void *, 0x52f8), &object->v80,
@@ -1194,7 +1192,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
     if (SuperCarry_FindCoopCarryByObj(object)) {
       FUN_00642b70(object);
     }
-    if (FUN_0062bf50(object, 0xc)) {
+    if (Glow_CanSetTarget((Unk0062bf50 *)object, 0xc)) {
       blowup = FUN_00644ab0(object, (char *)world, 0);
       if (blowup != 0) {
         FUN_0062c880((char *)object, (i32)blowup, 0xc);

@@ -5,6 +5,7 @@
 #include <stddef.h>
 
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
+#include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "unk_004091a0_api.h"
 
@@ -29,7 +30,6 @@ struct CoreView {
 extern CNuConsoleView g_nuConsole;
 extern KbView g_unk009d0888;
 extern CoreView g_d3dCoreGrab;
-void FUN_00528eb0(int);
 
 // FUNCTION: LEGOBATMAN 0x00529c60
 void PcDestroyPlatform(void) {

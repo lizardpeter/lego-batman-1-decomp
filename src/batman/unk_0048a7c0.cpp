@@ -18,6 +18,7 @@
 #include "../gameapi/terrain_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
+#include "move_unk_api.h"
 #include "unk_004ff120_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0048a7c0
@@ -247,8 +248,6 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
   return 0;
 }
 
-void FUN_004d8380(void *object);
-
 // FUNCTION: LEGOBATMAN 0x0048ae10
 i32 FUN_0048ae10(char *obstacle, char *object) {
   i32 flags = *(i32 *)(obstacle + 0x94);
@@ -256,8 +255,8 @@ i32 FUN_0048ae10(char *obstacle, char *object) {
       *(u8 *)(*(char **)(*(char **)(object + 0x54) + 0x24) + 0x22b) != 5) {
     return 1;
   }
-  if ((flags & 2) &&
-      *(void (**)(void *))(*(char **)(object + 0x54) + 0x18) != FUN_004d8380) {
+  if ((flags & 2) && *(void (**)(void *))(*(char **)(object + 0x54) + 0x18) !=
+                         (void (*)(void *))Move_BEAST) {
     return 1;
   }
   return 0;

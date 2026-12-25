@@ -843,7 +843,6 @@ struct AddPartParams { // size 0xd8
   u8 flicker_flags; // 0xd4
 };
 
-i32 FUN_005f7d00(PART_s *part);
 struct EXPLOSION;
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
@@ -953,7 +952,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
         part.matrix = &matrix;
         part.velocity = &velocity;
         part.flicker_flags = 1;
-        part.draw_fn = FUN_005f7d00;
+        part.draw_fn = PartDraw_Flickerer;
         part.stop_fn = PartStop_Flickerer;
         part.gravity = type->f94;
         part.flags |= 0x80;
@@ -1514,7 +1513,6 @@ u64 Cheats_CheckFlags(u64 flags);
 void MiniKitDetector(nuvec_s *position);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 extern "C" i32 NewShadowOnPlatform(void);
-void Unk005d4220(void);
 
 #define CABLE_P4(p) (*(u8 **)((u8 *)(p)->cable157c + 4))
 #define CABLE_FLAGS(c) ((*(u8 **)(*(u8 **)((c) + 0x54) + 0x24))[0x144])
@@ -1607,7 +1605,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
         msg.red = 0xff;
         msg.green = 0xbf;
         msg.blue = 0;
-        msg.callback = (void *)Unk005d4220;
+        msg.callback = (void *)FUN_005d4220;
         AddGameMsg(&msg);
       }
     }

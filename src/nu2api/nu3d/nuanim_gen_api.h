@@ -8,6 +8,7 @@ struct ANI3_JOINT;
 struct GScnEndFrameView;
 struct InstAnimEndFrameView;
 struct NUHGOBJ_EVAL;
+struct NUHGOBJ_JOINT_OVERRIDE;
 struct SetMtxM;
 struct SetMtxSpecial;
 struct SetPosSpecial;
@@ -44,3 +45,7 @@ extern "C" void NuSpecialUpdate(nuhspecial_s *special);
 extern "C" void NuQFntSetPointSize(vufnt_s *fontp, f32 width, f32 height);
 void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast);
 void FUN_00730730(f32 *m, nuvec_s *dir);
+extern "C" void
+NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
+                              i32 override_count,
+                              NUHGOBJ_JOINT_OVERRIDE *overrides);

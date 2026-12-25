@@ -502,8 +502,6 @@ struct SPLINEPOS_s {
 };
 
 i32 NuSpecialExistsFn(void *sp);
-void InitSplinePosition(SPLINEPOS_s *pos, struct nugspline_s *spline, f32 d,
-                        i32 a);
 f32 NuVecMag(nuvec_s *v);
 extern i32 g_unk0096664c;
 // GLOBAL: LEGOBATMAN 0x00ad1fdc

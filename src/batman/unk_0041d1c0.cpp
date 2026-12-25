@@ -54,6 +54,7 @@
 #include "../gameapi/unk_00636e70_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -82,6 +83,8 @@
 #include "unk_005a63c0_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
+
+struct NUGSCN;
 
 struct NUGSCN;
 
@@ -214,9 +217,6 @@ extern GCDATA g_unk00963cd0;
 // GLOBAL: LEGOBATMAN 0x009cd6c8
 extern i16 g_unk009cd6c8;
 
-void Move_CHARACTER(void);
-void Animate_CHARACTER(void);
-
 // from saga legoapi/characters/core/characters.cpp
 // FUNCTION: LEGOBATMAN 0x0041d880
 void FixUpCharacters(CHARFIXUP *fixup) {
@@ -243,16 +243,8 @@ void FixUpCharacters(CHARFIXUP *fixup) {
 
 void SetMoveAndAnimateFunctions(u32 a, u32 b, u32 c, u32 d, i32 type,
                                 void *move, void *animate, void *postanimate);
-void Move_JEDI(void);
-void Animate_JEDI(void);
-void Move_CANNON(void);
 void Animate_CANNON(GameObject_s *obj);
 void Move_VEHICLE(GameObject_s *go);
-void Animate_VEHICLE(void);
-void Move_BEAST(void);
-void Animate_BEAST(void);
-void Move_CRITTER(void);
-void Animate_CRITTER(void);
 void Move_DRAGBOMB(GameObject_s *object);
 
 // GLOBAL: LEGOBATMAN 0x009364a4
@@ -4246,7 +4238,6 @@ extern i32 g_unk00aca8e0;
 extern Unk426270Sc g_unk00938378[];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern char *WORLD_;
-i32 NuSpecialFind(void *scene, void *out, char *name, i32 flags);
 
 struct Unk426270Spec {
   u8 special[0xe];
@@ -4301,8 +4292,10 @@ void FUN_00426270(void) {
       for (i32 i = 0; i < g_unk00aca8e0; i++) {
         if (g_unk00938378[i].type == 3 &&
             (*(Unk426270Spec **)(WORLD_ + 0x2b04))[i].found == 0 &&
-            NuSpecialFind(scene, &(*(Unk426270Spec **)(WORLD_ + 0x2b04))[i],
-                          g_unk00938378[i].name, 1) != 0) {
+            NuSpecialFind(
+                (nugscn_s *)scene,
+                (nuhspecial_s *)&(*(Unk426270Spec **)(WORLD_ + 0x2b04))[i],
+                g_unk00938378[i].name, 1) != 0) {
           (*(Unk426270Spec **)(WORLD_ + 0x2b04))[i].found = 1;
         }
       }
@@ -4898,7 +4891,6 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
 void InitSurfaceInfo(GameObject_s *obj);
 i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
 void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
-void AISysCharacterSetPath(void *packet, void *path);
 void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
                               i32 checks, i32 ground);
 void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room,
@@ -5268,8 +5260,6 @@ extern i32 CHARCOUNT;
 // GLOBAL: LEGOBATMAN 0x00966620
 extern i32 g_unk00966620;
 void FUN_005f52c0(GameObject_s *object, i32 current);
-void PlayerItems_RemoveItems(GameObject_s *obj, i32 a, i32 b, i32 drop,
-                             unsigned __int64 mask);
 // FUNCTION: LEGOBATMAN 0x00427de0
 i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   nuvec_s velocity;
@@ -5503,7 +5493,8 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
   OF(u16, object, 0x5a) = OF(u16, object, 0x58) = OF(u16, object, 0x246) =
       (u16)angle;
   NuVecSinCosScale(&OF(f32, object, 0x1464), 1.0f, (u16)angle);
-  AISysCharacterSetPath(object + 0x290, OF(void *, path_info, 0));
+  AISysCharacterSetPath((AIPACKET *)(object + 0x290),
+                        (AIPATH *)OF(void *, path_info, 0));
   AISysCharacterSetPathCnx(
       (AIPACKET *)(object + 0x290), &OF(NUVEC, object, 0x5c),
       (AIPATHCNX *)OF(void *, path_info, 4), OF(u8, path_info, 8));
@@ -5638,7 +5629,6 @@ void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
-void FUN_004023fb(void);
 i32 FUN_0059b990(void *model, void *character_data, void *animation,
                  void *matrix, void *secondary, void *reflection, void *unused,
                  void *auxiliary, void *object, u32 flags, void *joints,
@@ -5811,7 +5801,7 @@ i32 GameDrawCharacterModel(char *model, void *animation, numtx_s *matrix,
       auxiliary, object, flags,
       object != NULL && g_unk00961b30 != 0 ? object + 0x1470 : NULL,
       object != NULL && g_unk00961b30 != 0 ? OF(u8, object, 0x15c5) : 0, Paused,
-      g_unk00a95fe0, &output_matrices, (void *)FUN_004023fb,
+      g_unk00a95fe0, &output_matrices, (void *)FUN_00439de0,
       ((WORLDINFO_s *)WORLD_)->p138);
   if (result == 0) {
     if (object != NULL && auxiliary != NULL && OF(i32, object, 0x1164) == 0) {

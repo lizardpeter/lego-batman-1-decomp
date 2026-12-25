@@ -56,6 +56,9 @@ A type with several different bodies is a set of partial views, not a copy.
   `nuvec.h`/`numtx.h` changes `FUN_006fb1e0` (0x006fb1e0), whose TU calls none
   of them. `Grabber_Configure` (0x00600e90) keeps its own declarations; it
   differs with either header.
+- [confirmed] Both functions also change when a header they include gains a
+  prototype. Neither file includes its own `_api.h`: with it they differ.
+  Dropping an include a file doesn't need is the first thing to try.
 - [confirmed] `__fastcall` statics and the header-static inline copies are not
   external declarations. `.c` files keep their own declarations (headers hold
   C++ linkage).

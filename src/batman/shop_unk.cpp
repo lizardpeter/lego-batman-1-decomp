@@ -285,7 +285,6 @@ void Unk_InlineUser_004e5e00(struct nugscn_s *scene, char *name, i32 count,
   FUN_004e5e00(scene, name, count, out + 1, angle + 1);
 }
 
-int NuSpecialFind(void *scene, void *out, char *name, int flag);
 extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
 
 i32 NuAtan2D(f32 dx, f32 dy);
@@ -334,7 +333,8 @@ void __fastcall Shop_Init(char *s) {
                CheatSystem->cheats[i].name);
       NuSpecialFind(
           g_unk00960894->scn140,
-          (*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].special,
+          (nuhspecial_s *)(*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)]
+              .special,
           (*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].name, 1);
       (*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].id = (u16)i;
       (*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].type = 2;
@@ -357,7 +357,8 @@ void __fastcall Shop_Init(char *s) {
   for (i = 0; i < *(i32 *)(s + 0x628); i++) {
     NuStrCpy(name, (*(ShopListItem **)(s + 0xc74))[i].name);
     NuStrCat(name, "b");
-    NuSpecialFind(g_unk00960894->scn140, s + 0x2b8 + i * 0xc, name, 1);
+    NuSpecialFind(g_unk00960894->scn140, (nuhspecial_s *)(s + 0x2b8 + i * 0xc),
+                  name, 1);
   }
   {
     void *scene = (void *)g_unk00960894->scn140;
@@ -375,7 +376,8 @@ void __fastcall Shop_Init(char *s) {
   }
   *(void **)(s + 0x610) = NuSplineFind(g_unk00960894->scn140, "extras_cam");
   *(void **)(s + 0x614) = NuSplineFind(g_unk00960894->scn140, "extras");
-  NuSpecialFind(g_unk00960894->scn140, s + 0x618, "extras_blank", 1);
+  NuSpecialFind(g_unk00960894->scn140, (nuhspecial_s *)(s + 0x618),
+                "extras_blank", 1);
 }
 
 // FUNCTION: LEGOBATMAN 0x004e62b0
@@ -389,7 +391,8 @@ static void FUN_004e62b0(char *s) {
                CheatSystem->cheats[i].name);
       NuSpecialFind(
           g_unk00960894->scn140,
-          (*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].special,
+          (nuhspecial_s *)(*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)]
+              .special,
           (*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].name, 1);
       (*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].id = (u16)i;
       (*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].type = 5;
@@ -410,7 +413,8 @@ static void FUN_004e62b0(char *s) {
   for (i = 0; i < *(i32 *)(s + 0x9ac); i++) {
     NuStrCpy(name, (*(ShopListItem **)(s + 0xc8c))[i].name);
     NuStrCat(name, "b");
-    NuSpecialFind(g_unk00960894->scn140, s + 0x64c + i * 0xc, name, 1);
+    NuSpecialFind(g_unk00960894->scn140, (nuhspecial_s *)(s + 0x64c + i * 0xc),
+                  name, 1);
   }
   {
     void *scene = (void *)g_unk00960894->scn140;
@@ -437,7 +441,7 @@ void FUN_004e6610(char *obj) {
     char name[16];
     memset(name, 0, sizeof(name));
     NuSPrintf(name, "shop_%c", c);
-    if (NuSpecialFind(g_unk00960894->scn140, sp, name, 1)) {
+    if (NuSpecialFind(g_unk00960894->scn140, (nuhspecial_s *)sp, name, 1)) {
       NuSpecialSetVisibility(sp, 0);
     }
   }
@@ -446,7 +450,7 @@ void FUN_004e6610(char *obj) {
     char name[16];
     memset(name, 0, sizeof(name));
     NuSPrintf(name, "shop_%c", c);
-    if (NuSpecialFind(g_unk00960894->scn140, sp, name, 1)) {
+    if (NuSpecialFind(g_unk00960894->scn140, (nuhspecial_s *)sp, name, 1)) {
       NuSpecialSetVisibility(sp, 0);
     }
   }
@@ -472,7 +476,7 @@ void FUN_004e6800(char *obj) {
     char name[16];
     memset(name, 0, sizeof(name));
     NuSPrintf(name, "cutscene_%c", c);
-    if (NuSpecialFind(g_unk00960894->scn140, sp, name, 1)) {
+    if (NuSpecialFind(g_unk00960894->scn140, (nuhspecial_s *)sp, name, 1)) {
       NuSpecialSetVisibility(sp, 0);
     }
   }
@@ -883,7 +887,8 @@ void FUN_004e70a0(char *world) {
   s->categories[0].type = 0;
   NuStrCpy(s->categories[0].name, "Hint");
   NuStrCpy(s->categories[0].special_name, "info");
-  NuSpecialFind(g_unk00a958ac, &s->categories[0].special, "info", 1);
+  NuSpecialFind((nugscn_s *)g_unk00a958ac,
+                (nuhspecial_s *)&s->categories[0].special, "info", 1);
   s->categories[1].type = 1;
   s->categories[1].name[0] = 0;
   s->categories[1].special_name[0] = 0;
@@ -891,22 +896,23 @@ void FUN_004e70a0(char *world) {
   s->categories[2].type = 2;
   NuStrCpy(s->categories[2].name, "Extra");
   NuStrCpy(s->categories[2].special_name, "tool_box");
-  NuSpecialFind(*(void **)(world + 0x140), &s->categories[2].special,
-                "tool_box", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)&s->categories[2].special, "tool_box", 1);
   s->categories[3].type = 3;
   NuStrCpy(s->categories[3].name, "Code");
   NuStrCpy(s->categories[3].special_name, "shop_question");
-  NuSpecialFind(*(void **)(world + 0x140), &s->categories[3].special,
-                "shop_question", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)&s->categories[3].special, "shop_question", 1);
   s->categories[4].type = 4;
   NuStrCpy(s->categories[4].name, "Cut Scenes");
   NuStrCpy(s->categories[4].special_name, "FMV");
-  NuSpecialFind(*(void **)(world + 0x140), &s->categories[4].special, "fmv", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)&s->categories[4].special, "fmv", 1);
   s->categories[5].type = 5;
   NuStrCpy(s->categories[5].name, "Suit Upgrades");
   NuStrCpy(s->categories[5].special_name, "tool_box");
-  NuSpecialFind(*(void **)(world + 0x140), &s->categories[5].special,
-                "tool_box", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)&s->categories[5].special, "tool_box", 1);
   s->character_codes = 0;
   s->cheat_codes = 0;
   s->suit_codes = 0;
@@ -964,17 +970,26 @@ void FUN_004e70a0(char *world) {
     }
   }
   s->cheat_codes = code_count;
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0xc, "library_icon", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x18, "info_blank", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x24, "fmv_blank", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x3c, "shop_film1", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x30, "shop_film1b", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x48, "tool_blank", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x54, "code_blank", 1);
-  NuSpecialFind(g_unk00a958ac, (char *)s + 0x60, "question_icon", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x6c, "shop_upArrow", 1);
-  NuSpecialFind(*(void **)(world + 0x140), (char *)s + 0x78, "cutscene_base",
-                1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0xc), "library_icon", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x18), "info_blank", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x24), "fmv_blank", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x3c), "shop_film1", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x30), "shop_film1b", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x48), "tool_blank", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x54), "code_blank", 1);
+  NuSpecialFind((nugscn_s *)g_unk00a958ac, (nuhspecial_s *)((char *)s + 0x60),
+                "question_icon", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x6c), "shop_upArrow", 1);
+  NuSpecialFind((nugscn_s *)*(void **)(world + 0x140),
+                (nuhspecial_s *)((char *)s + 0x78), "cutscene_base", 1);
   FUN_004e6800(*(char **)(world + 0x53b0));
   FUN_004e62b0(*(char **)(world + 0x53b0));
   for (i = 0; i < s->suit_count; i++) {

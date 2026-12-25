@@ -560,7 +560,6 @@ struct Unk0062bff0Obj;
 struct Unk0062c070Target;
 struct Unk0062c070Obj;
 struct nupad_s;
-bool IsUnk0062bf50Clear(Unk0062bf50 *p);
 Unk0062c070Target *FUN_0062c070(Unk0062c070Obj *o);
 i32 NuAtan2D(f32 dx, f32 dy);
 void Hint_SetComplete(i32 id);
@@ -784,10 +783,10 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
   if (ObjLandReady((char *)obj) == 0 && obj->state != 0xa) {
     return;
   }
-  if (!((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                        0x25) &&
-      !((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                        0x24)) {
+  if (!((i32(*)(Unk0062bf50 *, i32))Glow_CanSetTarget)((Unk0062bf50 *)obj,
+                                                       0x25) &&
+      !((i32(*)(Unk0062bf50 *, i32))Glow_CanSetTarget)((Unk0062bf50 *)obj,
+                                                       0x24)) {
     return;
   }
   near_item = 0;

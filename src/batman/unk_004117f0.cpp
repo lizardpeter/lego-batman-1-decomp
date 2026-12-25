@@ -1298,7 +1298,7 @@ extern MidSpecialMoveFn00414850 g_unk00935998[];
 
 // from saga-pc legogame/batman_gameai.cpp (Batman_MidSpecialMove)
 // FUNCTION: LEGOBATMAN 0x00414850
-i32 FUN_00414850(void *system, void *packet, Object00412f80 *object) {
+i32 Batman_MidSpecialMove(void *system, void *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
   UAT(owner, 0x15d4, f32) -= FRAMETIME;
   if (UAT(owner, 0x418, char *) != 0) {
@@ -1326,8 +1326,8 @@ struct LineVertex004148f0 {
 
 // from saga-pc gameapi/aisysall.c (pathEditorDrawConnectionInfo, arrow part)
 // FUNCTION: LEGOBATMAN 0x004148f0
-void FUN_004148f0(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
-                  u32 colour) {
+void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
+                            u32 colour) {
   nuvec_s direction;
   f32 length;
   LineVertex004148f0 vertices[2];
@@ -1547,8 +1547,9 @@ void AISysRegisterPathCnxType(char *name, char *short_name, u32 connection_flag,
                               void *context, u32 flags);
 void SetUnk00ad6954(i32 v);
 void SetUnk00ad6958(i32 v);
-void Batman_PathCnxCallback(void);
-void Batman_MidSpecialMove(void);
+void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
+                            u32 colour);
+i32 Batman_MidSpecialMove(void *system, void *packet, Object00412f80 *object);
 
 // FUNCTION: LEGOBATMAN 0x004154e0
 void Batman_GameAISysInit(void) {

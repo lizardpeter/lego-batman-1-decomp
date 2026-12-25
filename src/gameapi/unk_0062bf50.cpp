@@ -54,7 +54,7 @@ void Unk0062bf20_Init(Unk0062bf20 *p) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062bf50
-bool IsUnk0062bf50Clear(Unk0062bf50 *p) { return p->field_b68 == 0; }
+i32 Glow_CanSetTarget(Unk0062bf50 *p, i32) { return p->field_b68 == 0; }
 
 typedef struct MISSIONDATA_s MISSIONDATA;
 
@@ -819,8 +819,6 @@ struct Unk62c8e0AddMsg {
   u8 b4f;
 };
 
-void FUN_005f25e0(void *msg);
-void FUN_005d4220(void *msg);
 extern char g_unk00859b84[];
 extern f32 g_unk00a97d70;
 extern f32 g_unk00964bc4;
@@ -915,7 +913,7 @@ void FUN_0062c8e0(char *arg) {
           g_unk00859b84, (nuvec_s *)pos, g_unk00851120, 0, 0.0f, 0xff, 0xff,
           0xff, 0x10c7, 0.0f);
       if (m != 0) {
-        m->fn110 = FUN_005f25e0;
+        m->fn110 = (void (*)(void *))FUN_005f25e0;
         if (o->f24c == 0 || o->f24c == 1) {
           m->fF4 = g_unk00960694[o->f24c].r;
           m->fF5 = g_unk00960694[o->f24c].g;
@@ -966,7 +964,7 @@ void FUN_0062c8e0(char *arg) {
                   g_unk00960c94,
               0, 0.0f, 0xff, 0xbf, 0, 0x10c7, 0.0f);
           if (m != 0) {
-            m->fn110 = FUN_005d4220;
+            m->fn110 = (void (*)(void *))FUN_005d4220;
             if (g_unk00ab3960[0] != 0 && (g_unk00ab3960[0][0x1fc] & 0x80) &&
                 g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
               m->f100 |= o->f24c ? 1 : 4;

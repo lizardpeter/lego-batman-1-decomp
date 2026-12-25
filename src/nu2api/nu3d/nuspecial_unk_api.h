@@ -53,3 +53,5 @@ extern "C" void NuQFntSetScale2d(vufnt_s *font, f32 x_scale, f32 y_scale);
 void Unk_00711090(i32);
 extern "C" void NuTexAnimProgInit(TEXTURE_ANIM_PROGRAM *program);
 extern "C" void NuTexAnimProgAssembleEnd(TEXTURE_ANIM_PROGRAM *program);
+extern "C" i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name,
+                             i32);

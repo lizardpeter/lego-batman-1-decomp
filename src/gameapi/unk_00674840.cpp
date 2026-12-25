@@ -1,6 +1,8 @@
 // gameapi/unk_00674840.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00674840_api.h"
+
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -109,7 +111,7 @@ i32 NuFmvPlayV(i32 option, ...);
 
 // FUNCTION: LEGOBATMAN 0x00674a00
 i32 FUN_00674a00(const char *name, void *buffer, void **end, f32 frameTime,
-                 i32 (*callback)(void), f32 volume) {
+                 i32 (*callback)(void), f32 volume, i32) {
   char bik[0x80];
   char sub[0x80];
 

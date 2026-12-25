@@ -503,8 +503,6 @@ extern "C" {}
 struct nuhspecial_s;
 static f32 NuSinApprox(i32 angle);
 u64 Cheats_CheckFlags(u64 flags);
-void FUN_005f7bb0(void *);
-void FUN_005f7d00(void *);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
                        i32 variant, u16 xrot, u16 yrot, nuvec_s *velocity);
@@ -578,8 +576,8 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           params.flags = mode == 0 ? 0x480 : 0x90;
           params.bd4 = 1;
           params.stop = (void (*)(void *))PartStop_Flickerer;
-          params.draw = FUN_005f7d00;
-          params.impact = FUN_005f7bb0;
+          params.draw = (void (*)(void *))PartDraw_Flickerer;
+          params.impact = (void (*)(void *))PartImpact_Brick;
           part = AddPart((AddPartParams *)&params);
           if (part != 0) {
             *(f32 *)((char *)part + 0x100) =
@@ -625,8 +623,8 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       params.flags = mode == 0 ? 0x480 : 0x90;
       params.bd4 = 1;
       params.stop = (void (*)(void *))PartStop_Flickerer;
-      params.draw = FUN_005f7d00;
-      params.impact = FUN_005f7bb0;
+      params.draw = (void (*)(void *))PartDraw_Flickerer;
+      params.impact = (void (*)(void *))PartImpact_Brick;
       part = AddPart((AddPartParams *)&params);
       if (part != 0) {
         *(f32 *)((char *)part + 0x100) =
@@ -749,8 +747,8 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
   if ((f64)obj->speed / obj->cd->gc->run_speed <= 0.25 && g_unk00aca574 == 0) {
     params->flags = 0x90;
     params->stop = (void (*)(void *))PartStop_Flickerer;
-    params->draw = FUN_005f7d00;
-    params->impact = FUN_005f7bb0;
+    params->draw = (void (*)(void *))PartDraw_Flickerer;
+    params->impact = (void (*)(void *))PartImpact_Brick;
     params->gravity = -8.0f;
     params->velocity = velocity;
     AddPart((AddPartParams *)params);
@@ -761,7 +759,7 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
     params->bounce = 0.5f;
     params->flags = 0x191;
     params->kill = FUN_0043d8c0;
-    params->draw = FUN_005f7d00;
+    params->draw = (void (*)(void *))PartDraw_Flickerer;
     params->impact = FUN_0043d9a0;
     params->velocity = velocity;
     break;
@@ -945,7 +943,6 @@ struct Unk0043ee70Level {
 i32 RotDiff(u16 current, u16 target);
 i32 NewBlockAction(Unk63a200Obj *obj);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
-i32 Unk_005d7750(GameObject_s *owner);
 i32 GetUnk0093618c(void);
 void PlayerTakeHit(GameObject_s *obj, GameObject_s *att);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
@@ -3863,7 +3860,6 @@ static void GizmoSys_WriteToErrorLog(GIZMOSYS_s *gizmo_sys, char *text) {
 
 struct nugscn_s;
 struct nuhspecial_s;
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 // from saga legoapi/gizmo/base/gizmo.cpp
 // FUNCTION: LEGOBATMAN 0x005bd230

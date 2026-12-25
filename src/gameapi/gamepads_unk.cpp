@@ -22,6 +22,7 @@
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/gamelib/crc_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -2005,7 +2006,6 @@ struct TechnoWorld_s {
   AISYS_s *ai_sys; // 0x2bf8
 };
 GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type_id, char *name);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 // FUNCTION: LEGOBATMAN 0x005a65a0
 void *Technos_FindTgt(TechnoTarget_s *techno) {

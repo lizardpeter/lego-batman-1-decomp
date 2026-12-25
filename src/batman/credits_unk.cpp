@@ -17,6 +17,7 @@
 #include "worldinfo_unk.h"
 
 #include "../gameapi/apiobject_unk_api.h"
+#include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/customiser_unk_api.h"
@@ -28,6 +29,7 @@
 #include "../gameapi/screen_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
+#include "../gameapi/unk_00651200_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
@@ -41,6 +43,8 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
+#include "gameobjects_unk_api.h"
+#include "hub_unk_api.h"
 #include "levels_unk_api.h"
 #include "nuwin32_unk_api.h"
 #include "pc/nusound_api.h"
@@ -283,8 +287,6 @@ extern char g_unk009c591c[];
 extern char *g_unk00ab3960[8];
 i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability, i32 *index);
 i32 FUN_006204d0(u32 mask, u8 *list, i32 flag);
-void Unk_004a6260(i32 a);
-void Unk_004a6260(i32 a, i32 b);
 
 // Free-play roster builder (older, three-argument form of saga's
 // MakeFreePlayModelList): fills the g_unk009ca018 model list, then orders it
@@ -1189,7 +1191,6 @@ i32 FUN_0059b990(void *model, void *character_data, void *animation,
                  i32 joint_count, i32 paused, f32 frametime, void *output,
                  void *callback, void *debris);
 void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, Set41e6f0 *set);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 qrand(void);
 void DrawObjectOnCharacter(WORLDINFO_s *, GameObject_s *, i32, nuhspecial_s *,
@@ -1614,7 +1615,6 @@ void FUN_00732690(void *p);
 void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end);
 void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode);
 void SetupWorldBuffers(i32 size, i32 mode);
-void FUN_005c9860(i32 a);
 
 static inline void Unk_MarkSceneBuild(nugscn_s *scene) {
   if (scene != NULL && scene->display_list != NULL)
@@ -2217,20 +2217,11 @@ extern LEVELDATA_s *GothamStreetsIntroLevel;
 extern LEVELDATA_s *LDataList;
 extern i32 LEVELCOUNT;
 extern i32 TitleSeqTracks[6];
-void Titles_Init(void);
+void Titles_Init(WORLDINFO_s *world);
 void Titles_Draw(void *world);
-void Credits_Load(void);
-void Credits_DrawGame(void);
+void Credits_Draw_Game(WORLDINFO_s *world);
 void Credits_DrawPanel(void);
-void Level_Thunk_401cad(void);
-void Level_Thunk_401906(void);
-void Level_Thunk_4017b7(void);
-void Level_Thunk_4026fd(void);
-void Level_Thunk_40190b(void);
-void Level_Thunk_402671(void);
-void Level_Thunk_401753(void);
-void Level_Thunk_401299(void);
-void Level_StatusUpdate2(void);
+void Level_StatusUpdate2(WORLDINFO_s *world);
 
 extern i32 GAMEDEMO;
 char *Text_GetLanguagePath(i32 language);
@@ -2310,7 +2301,7 @@ void Credits_Draw_Game(WORLDINFO_s *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004ab260
-void FUN_004ab260(WORLDINFO_s *world) {
+void Level_StatusUpdate2(WORLDINFO_s *world) {
   char name[64];
   memset(&g_unk009ca300[0], 0, sizeof(g_unk009ca300[0]));
   if (world->scn148 != 0) {
@@ -2389,7 +2380,7 @@ void FixUpLevels(void) {
     CREDITS_LDATA->fns[0] = (void (*)(void))Credits_Load;
     CREDITS_LDATA->fns[1] = (void (*)(void))Credits_InitGame2;
     CREDITS_LDATA->fns[4] = (void (*)(void))Credits_Update_Game;
-    CREDITS_LDATA->fns[6] = (void (*)(void))Credits_DrawGame;
+    CREDITS_LDATA->fns[6] = (void (*)(void))Credits_Draw_Game;
     CREDITS_LDATA->fns[7] = (void (*)(void))Credits_DrawPanel;
   }
   BatcaveLevels[0] = Level_FindByName("batcave_a", 0);
@@ -2403,17 +2394,17 @@ void FixUpLevels(void) {
   level = LDataList;
   for (index = 0; index < LEVELCOUNT; ++index, ++level) {
     if ((level->flags & 0x1000000) != 0) {
-      level->fns[0] = Level_Thunk_401cad;
-      level->fns[1] = Level_Thunk_401906;
-      level->fns[2] = Level_Thunk_4017b7;
-      level->fns[4] = Level_Thunk_4026fd;
+      level->fns[0] = (void (*)())FUN_00495d20;
+      level->fns[1] = (void (*)())Hub_Init;
+      level->fns[2] = (void (*)())Hub_Reset;
+      level->fns[4] = (void (*)())Hub_Update;
       level->fns[5] = 0;
-      level->fns[6] = Level_Thunk_40190b;
-      level->fns[7] = Level_Thunk_402671;
-      level->fns[8] = Level_Thunk_401753;
-      level->fns[9] = Level_Thunk_401299;
+      level->fns[6] = (void (*)())Hub_Draw3D;
+      level->fns[7] = (void (*)())Hub_DrawPanel;
+      level->fns[8] = (void (*)())Unk_00497e90;
+      level->fns[9] = (void (*)())Unk_00497e30;
     } else if ((level->flags & 0x400) != 0 || level == STATUS_LDATA) {
-      level->fns[2] = Level_StatusUpdate2;
+      level->fns[2] = (void (*)())Level_StatusUpdate2;
       level->fns[4] = (void (*)(void))UpdateStatusScreen;
       level->fns[7] = (void (*)(void))DrawStatusScreen;
     }
@@ -4414,7 +4405,6 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, char const *config,
 void GizmoBlowupResetNameTable();
 void LoadGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, char *config_file);
 void Unk_00495d30(HubMkWorld *w, variptr_u *buf, variptr_u *end);
-void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end);
 void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf,
                         variptr_u *buf_end);
 void CutScenes_LoadLevelCharacters(WORLDINFO_s *w, char *buffer, i32 *abort);

@@ -105,7 +105,6 @@ extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" u16 EdFileReadUnsignedShort(void);
-i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 extern f32 g_unk00851344;
 
@@ -583,7 +582,6 @@ extern i32 g_unk00960544;
 extern GAMECAMERA_s *g_unk0095f624;
 i32 NuAtan2D(f32 dx, f32 dy);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
-bool IsUnk0062bf50Clear(Unk0062bf50 *p);
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
 void Hint_SetComplete(i32 id);
 extern nuvec_s g_unkab056c;
@@ -745,8 +743,8 @@ void FUN_0066d190(char *o, i32 arg2) {
           return;
       }
     }
-    if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
-                                                         0x23)) {
+    if (((i32(*)(Unk0062bf50 *, i32))Glow_CanSetTarget)((Unk0062bf50 *)o,
+                                                        0x23)) {
       char *r = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, 0);
       if (r)
         FUN_0062c880(o, (i32)r, 0x23);

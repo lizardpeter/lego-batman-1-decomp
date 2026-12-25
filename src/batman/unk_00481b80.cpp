@@ -10,6 +10,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005caa40_api.h"
+#include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gameobjects_unk_api.h"
@@ -85,7 +86,6 @@ struct World00481d70 {
   void *scn140;
 };
 extern World00481d70 *WORLD;
-int NuSpecialFind(void *scene, Special00481d70 *out, char *name, i32 flags);
 int NuSpecialExistsFn(Special00481d70 *sp);
 void NuSpecialSetVisibility(Special00481d70 *special, i32 visible);
 
@@ -98,7 +98,7 @@ void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
     char *s = NuStrIStr(args[i], "name=");
     if (s != 0) {
       s += NuStrLen("name=");
-      NuSpecialFind(WORLD->scn140, &special, s, 1);
+      NuSpecialFind((nugscn_s *)WORLD->scn140, (nuhspecial_s *)&special, s, 1);
     } else if (NuStrIStr(args[i], "FALSE") != 0) {
       visible = 0;
     }

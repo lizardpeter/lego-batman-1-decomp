@@ -641,8 +641,6 @@ struct CS_WORLDINFO_s {
 // GLOBAL: LEGOBATMAN 0x00acb790
 static CS_WORLDINFO_s *CS_worldinfo;
 
-i32 NuSpecialFind(struct nugscn_s *scene, void *out, char *name, i32 a);
-
 // GLOBAL: LEGOBATMAN 0x00acb768
 extern VARIPTR *CS_buffptr;
 
@@ -1920,8 +1918,9 @@ extern i32 g_unk00963964;
 extern i32 g_unk00963b88;
 void Unk_006c9050(i32 v);
 void CutScene_Cb_0061bb10(int index, GCutscene *cs, float t, i32 paused);
-void CutScene_Cb_0061b750(void *p);
-void CutScene_Cb_0061b290(void *p);
+void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
+                            CutEvalCharacterInstance *instance,
+                            cut_load_character_s *character, f32 frame);
 void CutScene_Cb_0061b9d0(void *rigid, nuhspecial_s *instance, NUMTX *matrix);
 
 // GLOBAL: LEGOBATMAN 0x00ad7578
@@ -2732,8 +2731,8 @@ void CutScenes_InitSystem(i32 system) {
   GCutsceneSetCallback_ad759c((GCutsceneCallback)CutScene_Cb_0061a710);
   GCutsceneSetCallback_ad75a8(
       (GCutsceneCallback)CutScene_CreateCharacterInstance);
-  GCutsceneSetCallback_ad75a4((void (*)(void *))CutScene_Cb_0061b750);
-  GCutsceneSetCallback_ad7598((void (*)(void *))CutScene_Cb_0061b290);
+  GCutsceneSetCallback_ad75a4((void (*)(void *))CutScene_ResetCharacters);
+  GCutsceneSetCallback_ad7598((void (*)(void *))CutScene_EvalCharacter);
   GCutsceneSetCallback_ad75b4((GCutsceneCallback)CutScene_Cb_0061b9d0);
 }
 
@@ -3108,7 +3107,6 @@ extern LEVELDATA *g_unk00aca89c;
 extern i32 g_unk009686d4;
 extern i32 g_unk00ab0884;
 extern i32 FreePlay;
-void FUN_0060f100(void *cur, i32 b, i32 c, i32 d);
 
 struct Unk61d770Area {
   char pad0[0x7c];

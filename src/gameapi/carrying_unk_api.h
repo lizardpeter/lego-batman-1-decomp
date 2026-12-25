@@ -6,6 +6,7 @@
 struct GIZMOBLOWUPTYPE_s;
 struct GIZMOBLOWUP_s;
 struct GameObject_s;
+struct MINIKIT;
 struct Unk00647b60Obj;
 struct Unk00647dd0Msg;
 struct Unk645490Obj;
@@ -22,3 +23,5 @@ i32 AllMiniKitsDone(char *p, u32 mask);
 void MiniKit_Tick(Unk00647b60Obj *o);
 void MiniKit_End(Unk00647dd0Msg *message);
 void FUN_00647eb0(void);
+void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
+                  void *);

@@ -960,8 +960,7 @@ void AddOffsetToVec80(char *obj) {
 
 struct numtx_s;
 struct PART_s;
-i32 FUN_005f7d00(PART_s *part);
-void FUN_00401a0a(void);
+void AddOffsetToVec80(char *obj);
 void PartUpdate_Heart(struct Unk00636080Obj *o);
 void PartCollide_2D(PART_s *part);
 void PartCollide_3D(PART_s *part);
@@ -989,7 +988,7 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
     p.f40 = (void *)PartCollide_3D;
   }
   p.f4c = (u32)PartUpdate_Heart;
-  p.f3c = (void *)FUN_00401a0a;
+  p.f3c = (void *)AddOffsetToVec80;
   p.flags = 0x256;
   if (FUN_006338d0((PickV *)w) != 0 &&
       (VehicleArea != 0 ||
@@ -1001,7 +1000,7 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
     p.f58 = (void *)FUN_0048d210;
   } else {
     p.f50 = (void *)PartStop_Flickerer;
-    p.f58 = (void *)FUN_005f7d00;
+    p.f58 = (void *)PartDraw_Flickerer;
     if (p.gravity == 0.0f) {
       p.f34 = (u32)FUN_0048cf80;
     }
@@ -1054,8 +1053,6 @@ struct Unk0048dd90Obj {
 
 extern u8 g_unk0048dd90Tab[];
 
-i32 FUN_005f7d00(numtx_s *m);
-
 extern f32 g_unk00a96020;
 
 struct Unk0048d720Obj {
@@ -1077,7 +1074,7 @@ void FUN_0048d720(Unk0048d720Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x0048d800
 i32 FUN_0048d800(numtx_s *m) {
-  i32 r = FUN_005f7d00(m);
+  i32 r = PartDraw_Flickerer((PART_s *)m);
   if (r != 0) {
     if (WORLD->lev_objs[0xb3].active != 0) {
       numtx_s tmp = *m;

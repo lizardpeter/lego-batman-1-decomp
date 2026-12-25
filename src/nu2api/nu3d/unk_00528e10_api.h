@@ -9,3 +9,4 @@ extern "C" void NudxFw_D3DEndCriticalSection(void);
 void SetGamma_005299b0(f32 gamma);
 i32 PcGetValue009d5900(void);
 i32 PcGetValue009d58fc(void);
+void FUN_00528eb0(i32);

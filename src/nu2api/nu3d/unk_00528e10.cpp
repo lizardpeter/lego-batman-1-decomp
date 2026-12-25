@@ -130,7 +130,7 @@ void NuTexUnk006e6d80();
 void NuGScnReleaseDynamicBuffers(void);
 
 // FUNCTION: LEGOBATMAN 0x00528eb0
-void FUN_00528eb0(void) {
+void FUN_00528eb0(i32) {
   if (!FUN_0052fee0()) {
     PCDeviceSetTexture(0, 0);
     PCDeviceSetTexture(1, 0);
