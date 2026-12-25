@@ -3144,7 +3144,8 @@ struct FlockEntry {
 };
 
 // FUNCTION: LEGOBATMAN 0x0066b780
-void FUN_0066b780(void *unused, u8 *sys) {
+void GizFlock_Draw(void *world, void *data, f32 delta_time) {
+  u8 *sys = (u8 *)data;
   i32 i, j;
   for (i = 0; i < *(u16 *)(sys + 4); i++) {
     if ((*(FlockEntry **)sys)[i].flags & 1)
@@ -3477,7 +3478,6 @@ i32 GizFlock_Load(void *world_ptr, void *sys_ptr) {
 }
 
 void GizFlock_EarlyUpdate(void *world, void *sys, f32 dt);
-void GizFlock_Draw(void *world, void *sys, f32 dt);
 void GizFlock_Activate(GIZMO *gizmo, i32 active);
 void GizFlock_StoreProgress(void *world, void *unused, void *progress);
 void GizFlock_Reset(void *world, void *unused, void *progress);
