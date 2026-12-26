@@ -41,7 +41,7 @@ extern i32 NuLgtArcLaserCnt;
 
 extern i32 NuLgtArcLaserFrame;
 
-extern NULGTLASER NuLgtLaserData[64];
+NULGTLASER NuLgtLaserData[64];
 
 extern i32 NuLgtLaserCnt;
 
@@ -373,7 +373,7 @@ extern "C" void NuDisplayListCreate(NUDISPLAY_LIST_VIEW *scene, u32 *buffer,
   ResetSceneBeforeFramePC(scene, 1);
 }
 
-extern i32 g_unk029f4018;
+extern i32 PCDisplaySceneList;
 union MtlDlistPtr {
   NUDISPLAYLISTITEM *dlist_ptr;
   u32 addr;
@@ -400,7 +400,8 @@ struct DisplayListManagerView {
 // FUNCTION: LEGOBATMAN 0x0071fce0
 void __fastcall DisplayInsertSortPC(NUSORTPRI *sort) {
   NUSORTPRI *previous = NULL;
-  DisplayListManagerView *manager = (DisplayListManagerView *)&g_unk029f4018;
+  DisplayListManagerView *manager =
+      (DisplayListManagerView *)&PCDisplaySceneList;
   NUSORTPRI *current = manager->sort_list;
   if (manager->sort_list == NULL) {
     manager->sort_list = sort;
@@ -484,7 +485,8 @@ static void Nu3dIncludesItemInit(NUDISPLAYLISTITEM *item, u8 type, u8 op,
 // FUNCTION: LEGOBATMAN 0x0071fd40
 static void DisplayRemoveSortPC(NUSORTPRI *sort) {
   NUSORTPRI *previous = NULL;
-  DisplayListManagerView *manager = (DisplayListManagerView *)&g_unk029f4018;
+  DisplayListManagerView *manager =
+      (DisplayListManagerView *)&PCDisplaySceneList;
   NUSORTPRI *current = manager->sort_list;
   while (current != sort) {
     previous = current;
@@ -707,7 +709,8 @@ static i32 g_unk009a726c = 7;
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007200b0
 void FUN_007200b0(void) {
-  DisplayListManagerView *manager = (DisplayListManagerView *)&g_unk029f4018;
+  DisplayListManagerView *manager =
+      (DisplayListManagerView *)&PCDisplaySceneList;
   NUDISPLAY_LIST_VIEW *scene = &manager->dynamic_scene;
   i32 sort_index;
   i32 i;
@@ -938,7 +941,7 @@ void Unk_007207b0(void) {}
 // FUNCTION: LEGOBATMAN 0x007207c0
 void Unk_007207c0(void) {}
 
-extern i32 g_unk029f4018;
+extern i32 PCDisplaySceneList;
 struct Unk007213d0;
 extern Unk007213d0 *g_unk029f401c[];
 extern i32 numtl_renderplane;
@@ -988,11 +991,11 @@ void FUN_00720810(NUDISPLAY_LIST_VIEW *sc, u32 *p) {
   Unk720810Obj *o;
   i32 t;
   NuThreadCriticalSectionBegin(g_unk029f45f4);
-  i32 n = g_unk029f4018;
+  i32 n = PCDisplaySceneList;
   if (n >= 0x100)
     n = Unk006fceb0Ret();
   ((nudisplay_scene_view_s **)&g_unk029f401c)[n] = (NUDISPLAY_LIST_VIEW *)scene;
-  *(volatile i32 *)&g_unk029f4018 += 1;
+  *(volatile i32 *)&PCDisplaySceneList += 1;
   ResetSceneBeforeFramePC((NUDISPLAY_LIST_VIEW *)scene, 1);
   for (i32 i = 0; i < scene->node_count; i++) {
     if (numtl_renderplane != 0)
@@ -1042,7 +1045,7 @@ void FUN_00720900(NUDISPLAY_LIST_VIEW *sc) {
   if (sc != NULL) {
     NuThreadCriticalSectionBegin(g_unk029f45f4);
     Unk_006f1b50(sc);
-    Unk720900Views *list = (Unk720900Views *)&g_unk029f4018;
+    Unk720900Views *list = (Unk720900Views *)&PCDisplaySceneList;
     i32 found = 0;
     i32 i;
     for (i = 0; i < list->count; i++) {
@@ -1348,7 +1351,7 @@ f32 DisplaySceneDistanceFadePC(f32 distance, f32 start, f32 end) {
 }
 
 extern volatile i32 g_unk00adf6fc;
-extern i32 g_unk029f4018;
+extern i32 PCDisplaySceneList;
 struct Unk007213d0;
 extern Unk007213d0 *g_unk029f401c[];
 extern NUDISPLAY_LIST_VIEW g_unk029f441c;
@@ -1523,7 +1526,7 @@ void FUN_007216d0(void) {
   ResetSceneBeforeFramePC(&g_unk029f441c, 0);
   if (g_unk00adf6fc == 0) {
     i = 0;
-    if (g_unk029f4018 > 0) {
+    if (PCDisplaySceneList > 0) {
       NUDISPLAY_LIST_VIEW **scenes =
           ((nudisplay_scene_view_s **)&g_unk029f401c);
       do {
@@ -1536,7 +1539,7 @@ void FUN_007216d0(void) {
         }
         ++i;
         ++scenes;
-      } while (i < g_unk029f4018);
+      } while (i < PCDisplaySceneList);
     }
     for (sort = (Unk7216d0Node *)g_unk029f452c; sort != NULL;
          sort = sort->next) {
@@ -1554,7 +1557,7 @@ void NuDisplayListFlagScenes(void) {
   i32 i;
   NuThreadCriticalSectionBegin(g_unk029f45f4);
   i = 0;
-  if (g_unk029f4018 > 0) {
+  if (PCDisplaySceneList > 0) {
     NUDISPLAY_LIST_VIEW **scenes = ((nudisplay_scene_view_s **)&g_unk029f401c);
     do {
       NUDISPLAY_LIST_VIEW *scene = *scenes;
@@ -1563,7 +1566,7 @@ void NuDisplayListFlagScenes(void) {
       }
       ++i;
       ++scenes;
-    } while (i < g_unk029f4018);
+    } while (i < PCDisplaySceneList);
   }
   if ((g_unk029f441c.render_flags & 2) != 0) {
     g_unk029f441c.render_flags |= 8;
@@ -2029,7 +2032,7 @@ struct Unk722300 {
   char pad60[0x74 - 0x60];
   u32 flags;
 };
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x00722290
@@ -2066,7 +2069,7 @@ static void FUN_00722300(Unk722300 *s) {
         Unk722300Item *item = items[material_index];
         Unk722300Tex *material = s->table[item->idx];
         if (material != 0 && enabled != 0) {
-          if (g_unk009d10c4 != 1) {
+          if (PCDeviceHardwareVertexProcessingPC != 1) {
             enabled = material->f8 != 0xff;
           } else {
             enabled = material->f8 == 0xff ||
@@ -2091,7 +2094,7 @@ static void FUN_00722300(Unk722300 *s) {
 // their caller (0x733f50) is in this file.
 void Unk_InlineUser_00733f50(void) {
   FUN_00722300((Unk722300 *)&g_unk029f441c);
-  for (i32 i = 0; i < g_unk029f4018; i++) {
+  for (i32 i = 0; i < PCDisplaySceneList; i++) {
     Unk007213d0 *v =
         (Unk007213d0 *)((nudisplay_scene_view_s **)&g_unk029f401c)[i];
     if (v->flags & 4) {
@@ -2194,7 +2197,7 @@ void FUN_00722430(void) {
     }
   }
   j = 0;
-  if (g_unk029f4018 > 0) {
+  if (PCDisplaySceneList > 0) {
     p = ((nudisplay_scene_view_s **)&g_unk029f401c);
     do {
       NUDISPLAY_LIST_VIEW *v = *p;
@@ -2203,7 +2206,7 @@ void FUN_00722430(void) {
       }
       j++;
       p++;
-    } while (j < g_unk029f4018);
+    } while (j < PCDisplaySceneList);
   }
 }
 
@@ -2252,9 +2255,7 @@ extern "C" void NuDisplayListExecute(NUDISPLAYLISTITEM *item,
 i32 g_unk009a7278 = 12345;
 
 // FUNCTION: LEGOBATMAN 0x00722700
-void Unk_00722700(void) {
-  g_unk009a7278 = (g_unk009a7278 * 0x24cd + 1) & 0xffff;
-}
+void Unk_00722700(void) { NuLgtSeed = (NuLgtSeed * 0x24cd + 1) & 0xffff; }
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007227b0
@@ -2306,10 +2307,7 @@ struct Unk00723da0Entry {
 };
 // GLOBAL: LEGOBATMAN 0x029e6520
 extern Unk00723da0Entry g_unk029e6520[16];
-// GLOBAL: LEGOBATMAN 0x029f1a1c
-extern i32 g_unk029f1a1c;
 extern u32 g_unk029f2d9c;
-extern i32 g_unk009a7278;
 
 // GLOBAL: LEGOBATMAN 0x029e3ad4
 extern i32 g_unk029e3ad4;
@@ -2333,9 +2331,10 @@ extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 extern i32 PS2_REZ_H;
 extern i32 PS2_VREZ_W;
-extern i32 PS2_VREZ_H;
-// One of the header's statics, renamed: this file also defines the global
-// NuPrim2DAddCLR (0x723fc0).
+extern i32 PS2_VREZ_H; // One of the header's statics, renamed: this file also
+                       // defines the global
+                       // NuPrim2DAddCLR (0x723fc0).
+
 #define NuPrim2DAddCLR NuPrim2DAddCLRLocal
 #include "numath/nuinline_unk.h"
 #undef NuPrim2DAddCLR
@@ -2686,14 +2685,14 @@ void FUN_007233b0(i32 paused) {
   if (paused == 0) {
     ++g_unk029f2d9c;
   } else {
-    g_unk029f1a1c = g_unk029e6408;
+    NuLgtArcLaserCnt = g_unk029e6408;
   }
-  if (g_unk029ee7f0 == 0 || g_unk029f1a1c == 0) {
+  if (g_unk029ee7f0 == 0 || NuLgtArcLaserCnt == 0) {
     g_unk029e6408 = 0;
     return;
   }
   memset(counts, 0, sizeof(counts));
-  for (j = 0; j < g_unk029f1a1c; ++j) {
+  for (j = 0; j < NuLgtArcLaserCnt; ++j) {
     i32 idx = g_unk029e6520[j].k9;
     if (idx >= 0 || idx < 4) {
       ++counts[idx];
@@ -2710,7 +2709,7 @@ void FUN_007233b0(i32 paused) {
     tex_v[1] = g_arr029ee7f0[g].v0;
     tex_v[2] = g_arr029ee7f0[g].v1;
     tex_v[3] = g_arr029ee7f0[g].v1;
-    for (j = 0; j < g_unk029f1a1c; ++j) {
+    for (j = 0; j < NuLgtArcLaserCnt; ++j) {
       if ((i32)e->k9 != g) {
         continue;
       }
@@ -2898,8 +2897,8 @@ void FUN_007233b0(i32 paused) {
     }
   }
   NuLgtSeed = saved_seed;
-  g_unk029e6408 = g_unk029f1a1c;
-  g_unk029f1a1c = 0;
+  g_unk029e6408 = NuLgtArcLaserCnt;
+  NuLgtArcLaserCnt = 0;
   NuScratchRelease();
 }
 #undef e
@@ -2933,28 +2932,28 @@ void NuLgtArcLaserEx(u8 t, NUVEC *a, NUVEC *b, NUVEC *c, f32 f4, f32 f5, f32 f6,
     red = 255;
   }
 
-  if (g_unk029f1a1c >= 16) {
+  if (NuLgtArcLaserCnt >= 16) {
     return;
   }
 
-  g_unk029e6520[g_unk029f1a1c].t = t;
-  g_unk029e6520[g_unk029f1a1c].a = *a;
-  g_unk029e6520[g_unk029f1a1c].b = *b;
-  g_unk029e6520[g_unk029f1a1c].c = *c;
-  g_unk029e6520[g_unk029f1a1c].f4 = f4;
-  g_unk029e6520[g_unk029f1a1c].f5 = f5;
-  g_unk029e6520[g_unk029f1a1c].f6 = f6;
-  g_unk029e6520[g_unk029f1a1c].f7 = f7;
-  g_unk029e6520[g_unk029f1a1c].color = (red << 16) | green | blue | alpha;
-  g_unk029e6520[g_unk029f1a1c].k9 = k9;
-  if ((g_unk029f2d9c & 1) == 0 || g_unk029e6520[g_unk029f1a1c].rnd == 0) {
-    g_unk029e6520[g_unk029f1a1c].rnd =
-        (g_unk009a7278 = (g_unk009a7278 * 0x24cd + 1) & 0xffff);
+  g_unk029e6520[NuLgtArcLaserCnt].t = t;
+  g_unk029e6520[NuLgtArcLaserCnt].a = *a;
+  g_unk029e6520[NuLgtArcLaserCnt].b = *b;
+  g_unk029e6520[NuLgtArcLaserCnt].c = *c;
+  g_unk029e6520[NuLgtArcLaserCnt].f4 = f4;
+  g_unk029e6520[NuLgtArcLaserCnt].f5 = f5;
+  g_unk029e6520[NuLgtArcLaserCnt].f6 = f6;
+  g_unk029e6520[NuLgtArcLaserCnt].f7 = f7;
+  g_unk029e6520[NuLgtArcLaserCnt].color = (red << 16) | green | blue | alpha;
+  g_unk029e6520[NuLgtArcLaserCnt].k9 = k9;
+  if ((g_unk029f2d9c & 1) == 0 || g_unk029e6520[NuLgtArcLaserCnt].rnd == 0) {
+    g_unk029e6520[NuLgtArcLaserCnt].rnd =
+        (NuLgtSeed = (NuLgtSeed * 0x24cd + 1) & 0xffff);
   }
   for (i = 0; i < 6; ++i) {
-    g_unk009a7278 = (g_unk009a7278 * 0x24cd + 1) & 0xffff;
+    NuLgtSeed = (NuLgtSeed * 0x24cd + 1) & 0xffff;
   }
-  ++g_unk029f1a1c;
+  ++NuLgtArcLaserCnt;
 }
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
@@ -2975,11 +2974,8 @@ void Unk_00723f80(void) {}
 // FUNCTION: LEGOBATMAN 0x00723f90
 void Unk_00723f90(void) {}
 
-// GLOBAL: LEGOBATMAN 0x029edc98
-extern i32 g_unk029edc98;
-
 // FUNCTION: LEGOBATMAN 0x00723fa0
-i32 Unk_00723fa0(void) { return g_unk029edc98 + g_unk029f1a1c > 0; }
+i32 Unk_00723fa0(void) { return NuLgtLaserCnt + NuLgtArcLaserCnt > 0; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp

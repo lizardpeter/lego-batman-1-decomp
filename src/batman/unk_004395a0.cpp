@@ -209,7 +209,7 @@ void Episodes_CompleteAllSuperStories(void) {
   }
 }
 
-extern i32 g_unk009c5a64;
+i32 g_unk009c5a64;
 
 struct SplashWorldView;
 struct BLOWUPOBJ_s {
@@ -234,7 +234,8 @@ extern Unk009cac90Area *g_unk009ca8e4;
 extern i16 g_unk00936408;
 struct NURAND_s;
 extern NURAND_s GAMERAND;
-extern nuvec_s g_unk0095fd20;
+struct nuvec_s;
+extern nuvec_s v010;
 
 // FUNCTION: LEGOBATMAN 0x00436e50
 // from saga-pc legogame/game.cpp
@@ -256,7 +257,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
     if (coins < 100) {
       coins = 100;
     }
-    direction = g_unk0095fd20;
+    direction = v010;
     NuVecRotateX(&direction, &direction, blowup->pickup_x_rotation);
     NuVecRotateY(&direction, &direction, blowup->pickup_y_rotation);
     AddPickups(coins, ReleaseHearts(), 0, 0, &blowup->mid_position, &direction,
@@ -281,7 +282,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
         if (coins < 100) {
           coins = 100;
         }
-        direction = g_unk0095fd20;
+        direction = v010;
         NuVecRotateX(&direction, &direction, blowup->pickup_x_rotation);
         NuVecRotateY(&direction, &direction, blowup->pickup_y_rotation);
         AddPickups(coins, ReleaseHearts(), 0, 0, &blowup->mid_position,
@@ -298,7 +299,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   if (coins < 100) {
     coins = 100;
   }
-  direction = g_unk0095fd20;
+  direction = v010;
   NuVecRotateX(&direction, &direction, blowup->pickup_x_rotation);
   NuVecRotateY(&direction, &direction, blowup->pickup_y_rotation);
   AddPickups(coins, ReleaseHearts(), 0, 0, &blowup->mid_position, &direction,
@@ -406,7 +407,7 @@ struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x009cdaa0
-extern i16 g_unk009cdaa0;
+i16 g_unk009cdaa0;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
@@ -516,10 +517,9 @@ extern LEVELDATA_s *LDataList;
 // GLOBAL: LEGOBATMAN 0x00ab08b4
 extern i32
     CompletionPointInfo[7]; // the points behind COMPLETIONPOINTS, by kind
-union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958a4
-extern variptr_u permbuffer_ptr;
 union variptr_u;
+extern variptr_u permbuffer_ptr;
 // GLOBAL: LEGOBATMAN 0x00a958a8
 extern variptr_u permbuffer_end;
 // GLOBAL: LEGOBATMAN 0x00960af4
@@ -921,7 +921,7 @@ extern i32 g_unk0096057c;
 // GLOBAL: LEGOBATMAN 0x00960580
 extern i32 g_unk00960580;
 // GLOBAL: LEGOBATMAN 0x00960584
-extern i32 g_unk00960584b;
+extern i32 g_unk00960584;
 // GLOBAL: LEGOBATMAN 0x00960588
 extern i32 g_unk00960588;
 // GLOBAL: LEGOBATMAN 0x0096058c
@@ -1187,7 +1187,7 @@ extern u16 g_unk00961a90;
 // GLOBAL: LEGOBATMAN 0x00961a94
 extern i16 g_unk00961a94;
 // GLOBAL: LEGOBATMAN 0x00961a98
-extern i16 g_unk00961a98;
+extern i16 g_anim0065cc10;
 // GLOBAL: LEGOBATMAN 0x00961a9c
 extern i16 g_unk00961a9c;
 // GLOBAL: LEGOBATMAN 0x00961aa0
@@ -1213,7 +1213,7 @@ extern i16 g_unk00961ad8;
 // GLOBAL: LEGOBATMAN 0x00961adc
 extern i16 g_unk00961adc;
 // GLOBAL: LEGOBATMAN 0x00961ae0
-extern i16 g_unk00961ae0;
+extern i16 DAT_00961ae0;
 // GLOBAL: LEGOBATMAN 0x00961ae4
 extern i16 g_unk00961ae4;
 // GLOBAL: LEGOBATMAN 0x00961ae8
@@ -1225,7 +1225,7 @@ extern i16 g_unk00961af0;
 // GLOBAL: LEGOBATMAN 0x00961af4
 extern i16 g_unk00961af4;
 // GLOBAL: LEGOBATMAN 0x00961af8
-extern i16 g_unk00961af8;
+extern i16 DAT_00961af8;
 // GLOBAL: LEGOBATMAN 0x00961afc
 extern i16 g_unk00961afc;
 // GLOBAL: LEGOBATMAN 0x00961b00
@@ -1523,7 +1523,7 @@ extern i16 g_unk009cd8dc;
 // GLOBAL: LEGOBATMAN 0x009cd904
 extern i16 g_unk009cd904;
 // GLOBAL: LEGOBATMAN 0x009cdaa8
-extern i16 g_unk009cdaa8;
+i16 g_unk009cdaa8;
 // GLOBAL: LEGOBATMAN 0x00a9473c
 extern f32 (*g_unk00a9473c)(f32, f32, f32);
 // GLOBAL: LEGOBATMAN 0x00a9475c
@@ -1817,7 +1817,7 @@ extern void *g_unk00aca78c;
 // GLOBAL: LEGOBATMAN 0x00aca8a4
 extern i32 LEVELCOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca904
-extern i32 g_unk00aca904;
+extern i32 dat_00aca904;
 // GLOBAL: LEGOBATMAN 0x00aca908
 extern i32 g_unk00aca908;
 struct Unk60f560Entry;
@@ -2185,7 +2185,7 @@ void InitGameAfterConfig(void) {
   g_unk00961a8c = 0x8d;
   g_unk00961a90 = 0x66;
   g_unk00961a94 = 0x8e;
-  g_unk00961a98 = 0xdf;
+  g_anim0065cc10 = 0xdf;
   g_unk00961a9c = 0x119;
   g_unk00961aa0 = 0x122;
   g_unk00961aa4 = 0x10;
@@ -2198,13 +2198,13 @@ void InitGameAfterConfig(void) {
   g_unk00961ad8 = 0x10d;
   g_unk009618ac = 3;
   g_unk00961adc = 3;
-  g_unk00961ae0 = 0xad;
+  DAT_00961ae0 = 0xad;
   g_unk00961ae4 = 0x113;
   g_unk00961ae8 = 0x114;
   g_unk00961aec = 0x166;
   g_unk00961af0 = 0x167;
   g_unk00961af4 = 0x168;
-  g_unk00961af8 = 0x169;
+  DAT_00961af8 = 0x169;
   g_unk00961afc = 0x16a;
   g_unk00961b00 = 0x16b;
   g_unk00961b04 = 1;
@@ -2283,7 +2283,7 @@ void InitGameAfterConfig(void) {
   g_unk00960578 = 0x1e;
   g_unk0096057c = 0x31;
   g_unk00960580 = 0x32;
-  g_unk00960584b = 0x6d;
+  g_unk00960584 = 0x6d;
   g_unk00960588 = 0x70;
   g_unk0096058c = 0x17;
   g_unk00960590 = 0x3d;
@@ -2571,7 +2571,7 @@ void InitGameAfterConfig(void) {
   (*(void **)&g_unk00ab08a0) = (void *)FUN_0040f1e0;
   (*(void **)&g_unk00ab08a4) = (void *)FUN_0040e790;
   (*(void **)&g_unk00ab08a8) = (void *)Unk_0040f840;
-  g_unk00aca904 = 1;
+  dat_00aca904 = 1;
   RegisterTransformTypes(g_unk009450e4, 2);
   RegisterTorpedoTypes(g_unk00944fd4, 4);
   g_unk00a9585c = &g_unk009cd6ec;
@@ -2724,7 +2724,7 @@ struct Fun4396c0Obj {
   char pad7[0x154c - 0x153c];
   f32 f154c;
 };
-extern Fun4396c0Obj *Player[8];
+extern GameObject_s *Player[8];
 extern f32 g_f50;
 i32 DebrisPreCheckCollisions(void *position, f32 radius);
 i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
@@ -2743,7 +2743,8 @@ u8 Unk_004396b0_s::Get() { return value; }
 void FUN_004396c0(void) {
   DebrisPreCheckCollisions((char *)((gamecamera_s *)GameCam) + 0x11c, 50.0f);
   f32 z = 0.0f;
-  for (Fun4396c0Obj **pp = Player; (i32)pp < (i32)(Player + 8); pp++) {
+  for (Fun4396c0Obj **pp = (Fun4396c0Obj **)Player;
+       (i32)pp < (i32)(((Fun4396c0Obj **)Player) + 8); pp++) {
     Fun4396c0Obj *p = *pp;
     if (p && (p->f1fc & 0x1000) && p->f257 == 0 && p->f154c <= z &&
         !(p->f1534 > z) && !(p->f1410 & 0x4000000) &&
@@ -3115,7 +3116,7 @@ void AddSurfaceRipples(GameObject_s *obj) {
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = 0.0f;
-    BuildRippleMtx(&matrix, &g_unk0095fd20, &position, 0, 0);
+    BuildRippleMtx(&matrix, &v010, &position, 0, 0);
     for (i32 i = 0; i < count; ++i) {
       f32 radius = object->bounds_radius;
       f32 size;

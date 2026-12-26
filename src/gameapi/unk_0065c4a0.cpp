@@ -132,7 +132,7 @@ i32 Obj0065c5e0::Check() {
 extern f32 FRAMETIME;
 extern i16 ClimbDefault;
 extern i16 g_unk00961a94;
-extern i16 g_unk00961a98;
+extern i16 g_anim0065cc10;
 extern i16 g_unk00961aa0;
 extern i16 (*g_unk00ad1dc4)(void *);
 struct Obj65c720Tab {
@@ -181,8 +181,8 @@ void FUN_0065c720(Obj65c720 *p) {
     p->f998 = 0.0f;
     if (g_unk00961aa0 != -1 && p->p50->tbl[g_unk00961aa0] != 0)
       p->f9d0 = g_unk00961aa0;
-    else if (g_unk00961a98 != -1 && p->p50->tbl[g_unk00961a98] != 0)
-      p->f9d0 = g_unk00961a98;
+    else if (g_anim0065cc10 != -1 && p->p50->tbl[g_anim0065cc10] != 0)
+      p->f9d0 = g_anim0065cc10;
     else
       p->f9d0 = g_unk00961a94;
   } else {
@@ -190,9 +190,9 @@ void FUN_0065c720(Obj65c720 *p) {
       if (AnimPlaying((ANIMPACKET_s *)p->pkt, p->f9d0, 0, 0))
         p->f998 = p->f998 - FRAMETIME;
     } else {
-      if (p->p112c->f28 > 0.0f && g_unk00961a98 != -1 &&
-          p->p50->tbl[g_unk00961a98] != 0) {
-        p->f9d0 = g_unk00961a98;
+      if (p->p112c->f28 > 0.0f && g_anim0065cc10 != -1 &&
+          p->p50->tbl[g_anim0065cc10] != 0) {
+        p->f9d0 = g_anim0065cc10;
         p->f998 = 0.3f;
       } else {
         p->f9d0 = g_unk00961a94;
@@ -324,6 +324,7 @@ struct Obj0065cc10 {
 
 struct Unk005c2250TerLayer;
 extern Unk005c2250TerLayer g_unk0096274c[];
+struct Unk005c2250TerLayer;
 #include "../nu2api/numath/nuvec.h"
 extern nuvec_s v000;
 extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
@@ -357,7 +358,7 @@ i32 FUN_0065cad0(char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0065cc10
 f32 Obj_GetAnimSpeed(Obj0065cc10 *obj) {
-  f32 speed = AnimSpeedZ((CHARACTERMODEL_s *)obj->model, g_unk00961a98);
+  f32 speed = AnimSpeedZ((CHARACTERMODEL_s *)obj->model, g_anim0065cc10);
   if (!(speed <= 0.0f)) {
     return speed;
   }

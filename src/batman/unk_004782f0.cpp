@@ -288,8 +288,8 @@ struct StatusPacket64 {
   Unk47c410Kind *kind; // 0x138
 };
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
-struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
+struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
 // FUNCTION: LEGOBATMAN 0x00478900
@@ -680,9 +680,9 @@ extern i16 g_unk009cd8d8;
 // GLOBAL: LEGOBATMAN 0x009cd8dc
 extern i16 g_unk009cd8dc;
 // GLOBAL: LEGOBATMAN 0x009cd908
-extern i16 g_unk009cd908;
+i16 g_unk009cd908;
 // GLOBAL: LEGOBATMAN 0x009cd90c
-extern i16 g_unk009cd90c;
+i16 g_unk009cd90c;
 // GLOBAL: LEGOBATMAN 0x009c6204
 f32 g_unk009c6204;
 // GLOBAL: LEGOBATMAN 0x0093d788
@@ -1796,7 +1796,7 @@ extern f32 g_unk00965310;
 // GLOBAL: LEGOBATMAN 0x00ad7290
 extern f32 text3d_width;
 // GLOBAL: LEGOBATMAN 0x009cd910
-extern i16 g_unk009cd910;
+i16 g_unk009cd910;
 
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);

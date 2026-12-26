@@ -77,9 +77,10 @@ void GameObjectsUnk005be6d0() {
   }
 }
 
+struct APIOBJECT_s;
+APIOBJECT_s *APIObjectCreate(APIOBJECTSYS_s *system);
+void APIObjectDestroy(APIOBJECTSYS_s *system, APIOBJECT_s *object);
 typedef struct APIOBJECT_s APIOBJECT;
-APIOBJECT *APIObjectCreate(APIOBJECTSYS_s *system);
-void APIObjectDestroy(APIOBJECTSYS_s *system, APIOBJECT *object);
 
 // Same body as the Mac AddGameObject() (APIObjectCreate, the 0x1001 flags,
 // the 2000000 heights, the HIGHGAMEOBJECT recount).
@@ -139,12 +140,12 @@ void RemoveGameObject(GameObject_s *object, i32 unused) {
   }
   DestroySnakeBody((LightingWorld_s *)object);
   APIObjectDestroy((APIOBJECTSYS_s *)WORLD->api_object_sys,
-                   (APIOBJECT *)object);
+                   (APIOBJECT_s *)object);
   GameObjectsUnk005be6d0();
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab3650
-extern void (*g_unk00ab3650)(GameObject_s *object);
+void (*g_unk00ab3650)(GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x005be980
 void GameObjectDimensions(GameObject_s *object) {
@@ -478,26 +479,26 @@ void GameObjectOrigin(GameObject_s *object) {
       bottom + object->previous_velocity.y * ObjectFrameTime();
   object->collision_origin.z =
       object->position.z + object->previous_velocity.z * ObjectFrameTime();
-  ((AIPACKET_s *)object->process290)->pos14c = object->collision_origin;
+  ((AIPACKET_s *)object->process290)->terrain_origin = object->collision_origin;
   if (g_unk00960494 != -1 && object->b9db == g_unk00960494 &&
       object->b9dd == 5) {
-    ((AIPACKET_s *)object->process290)->pos14c = object->v958;
+    ((AIPACKET_s *)object->process290)->terrain_origin = object->v958;
     return;
   }
   unsigned __int64 flags = CInfo[object->b9db].flags;
   if (flags & 0x2000000000) {
-    ((AIPACKET_s *)object->process290)->pos14c.y = object->f950;
+    ((AIPACKET_s *)object->process290)->terrain_origin.y = object->f950;
   } else if ((flags & 0x80000) && !(object->flags9e4 & 0x800)) {
-    ((AIPACKET_s *)object->process290)->pos14c.y += (f32)(top - bottom);
+    ((AIPACKET_s *)object->process290)->terrain_origin.y += (f32)(top - bottom);
   } else if (flags & 0x100000) {
-    ((AIPACKET_s *)object->process290)->pos14c = object->position;
+    ((AIPACKET_s *)object->process290)->terrain_origin = object->position;
   } else {
-    ((AIPACKET_s *)object->process290)->pos14c.y =
-        ((AIPACKET_s *)object->process290)->pos14c.y -
+    ((AIPACKET_s *)object->process290)->terrain_origin.y =
+        ((AIPACKET_s *)object->process290)->terrain_origin.y -
         object->terrain_origin_floor_offset;
-    if (((AIPACKET_s *)object->process290)->pos14c.y < object->f21c &&
+    if (((AIPACKET_s *)object->process290)->terrain_origin.y < object->f21c &&
         object->f21c < object->collision_origin.y + object->scaled_height)
-      ((AIPACKET_s *)object->process290)->pos14c.y = object->f21c;
+      ((AIPACKET_s *)object->process290)->terrain_origin.y = object->f21c;
   }
 }
 
@@ -984,8 +985,8 @@ void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
   if (path_info != NULL)
     *(AIPATHINFO *)((u8 *)object + 0x3e8) = *path_info;
   else
-    AISysGetCharacterPathPos((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)object,
-                             (AIPACKET *)object->process290, 0xff, 1);
+    AISysGetCharacterPathPos(WORLD->aiSys2bf8, (APIOBJECT_s *)object,
+                             (AIPACKET_s *)object->process290, 0xff, 1);
 }
 
 // Batman's character-context ids (saga LEGOCONTEXT_*; which is which is not

@@ -42,7 +42,7 @@ struct World0060ea60 {
 
 struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
-extern LEVELOBJECT *IconObjTabList;
+extern LEVELOBJECT *ObjTabList;
 // GLOBAL: LEGOBATMAN 0x00aca8e0
 extern i32 LEVELOBJECTCOUNT;
 // GLOBAL: LEGOBATMAN 0x00acb820
@@ -69,17 +69,17 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
   world->giz_buffer += size;
   memset(world->lev_objs, 0, size);
 
-  if (((LevelObjectDef0060ea60 *)IconObjTabList) == 0) {
+  if (((LevelObjectDef0060ea60 *)ObjTabList) == 0) {
     return;
   }
 
   for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
-    if (((LevelObjectDef0060ea60 *)IconObjTabList)[i].name != 0) {
+    if (((LevelObjectDef0060ea60 *)ObjTabList)[i].name != 0) {
       nugscn_s *scene;
       i32 overridden = 0;
       i32 found = 0;
       i32 id;
-      switch (((LevelObjectDef0060ea60 *)IconObjTabList)[i].kind) {
+      switch (((LevelObjectDef0060ea60 *)ObjTabList)[i].kind) {
       case 1:
         scene = world->gscn;
         break;
@@ -91,7 +91,7 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
           scene = IconScene_FindById(id);
           if (scene != 0 &&
               NuSpecialFind(scene, &world->lev_objs[i].special,
-                            ((LevelObjectDef0060ea60 *)IconObjTabList)[i].name,
+                            ((LevelObjectDef0060ea60 *)ObjTabList)[i].name,
                             1) != 0) {
             found = 1;
           }
@@ -120,11 +120,11 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
 
       if (scene != 0) {
         if (NuSpecialFind(scene, &world->lev_objs[i].special,
-                          ((LevelObjectDef0060ea60 *)IconObjTabList)[i].name,
+                          ((LevelObjectDef0060ea60 *)ObjTabList)[i].name,
                           1) == 0 &&
             overridden) {
           NuSpecialFind(things_scene, &world->lev_objs[i].special,
-                        ((LevelObjectDef0060ea60 *)IconObjTabList)[i].name, 1);
+                        ((LevelObjectDef0060ea60 *)ObjTabList)[i].name, 1);
         }
       resolved:
         world->lev_objs[i].active =

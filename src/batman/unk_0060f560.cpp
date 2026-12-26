@@ -67,7 +67,6 @@ char *FUN_0060f560(Unk60f560Obj *obj) {
 extern f32 g_unk00aca890;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
-struct LEVELDATA_s;
 extern LEVELDATA_s *CREDITS_LDATA;
 extern f32 FadeSysFade;
 extern f32 g_unk00963450;

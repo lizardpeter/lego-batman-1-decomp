@@ -66,7 +66,7 @@ i32 Unk_InlineUser_0050bf90(f32 a, f32 b) { return NuACos(a) + NuACos(b); }
 // GLOBAL: LEGOBATMAN 0x009cf408
 static i32 g_unk009cf408 = 0;
 
-extern char g_unk009cf404;
+char g_unk009cf404;
 // FUNCTION: LEGOBATMAN 0x0050c0f0
 i32 FUN_0050c0f0() { return g_unk009cf404 != 0; }
 
@@ -95,47 +95,47 @@ extern Unk0050db90Tgt *g_unk009ca264;
 struct GIZAIMESSAGESYS_s;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 // GLOBAL: LEGOBATMAN 0x009ceff8
-extern void *g_9ceff8;
+void *g_9ceff8;
 // GLOBAL: LEGOBATMAN 0x009ceffc
-extern Unk50c100Sp g_9ceffc[16];
+Unk50c100Sp g_9ceffc[16];
 // GLOBAL: LEGOBATMAN 0x009cf0bc
-extern Unk50c100Sp g_9cf0bc[16];
+Unk50c100Sp g_9cf0bc[16];
 // GLOBAL: LEGOBATMAN 0x009cf17c
-extern Unk50c100Sp g_9cf17c[16];
+Unk50c100Sp g_9cf17c[16];
 // GLOBAL: LEGOBATMAN 0x009cf23c
-extern Unk50c100Sp g_9cf23c[16];
+Unk50c100Sp g_9cf23c[16];
 // GLOBAL: LEGOBATMAN 0x009cf2fc
-extern Unk50c100Sp g_9cf2fc[16];
+Unk50c100Sp g_9cf2fc[16];
 // GLOBAL: LEGOBATMAN 0x009cee10
-extern Unk50c100Sp g_9cee10;
+Unk50c100Sp g_9cee10;
 // GLOBAL: LEGOBATMAN 0x009cee1c
-extern Unk50c100Sp g_9cee1c;
+Unk50c100Sp g_9cee1c;
 // GLOBAL: LEGOBATMAN 0x009ceefc
-extern Unk50c100Sp g_9ceefc;
+Unk50c100Sp g_9ceefc;
 // GLOBAL: LEGOBATMAN 0x009cef08
-extern Unk50c100Sp g_9cef08;
+Unk50c100Sp g_9cef08;
 // GLOBAL: LEGOBATMAN 0x009cef60
-extern Unk50c100Sp g_9cef60;
+Unk50c100Sp g_9cef60;
 // GLOBAL: LEGOBATMAN 0x009cef6c
-extern Unk50c100Sp g_9cef6c;
+Unk50c100Sp g_9cef6c;
 // GLOBAL: LEGOBATMAN 0x009cedbc
-extern Unk50c100Sp g_9cedbc;
+Unk50c100Sp g_9cedbc;
 // GLOBAL: LEGOBATMAN 0x009cedc8
-extern Unk50c100Sp g_9cedc8;
+Unk50c100Sp g_9cedc8;
 // GLOBAL: LEGOBATMAN 0x009cf3e0
-extern Unk50c100Sp g_9cf3e0;
+Unk50c100Sp g_9cf3e0;
 // GLOBAL: LEGOBATMAN 0x009cef40
-extern Unk50c100Sp g_9cef40;
+Unk50c100Sp g_9cef40;
 // GLOBAL: LEGOBATMAN 0x009cef1c
-extern Unk50c100Sp g_9cef1c[3];
+Unk50c100Sp g_9cef1c[3];
 // GLOBAL: LEGOBATMAN 0x009cf3ec
-extern void *g_9cf3ec[3];
+void *g_9cf3ec[3];
 struct HubSpecialView;
 // GLOBAL: LEGOBATMAN 0x009c9fc0
 extern HubSpecialView *g_9c9fc0;
 struct Unk504850Giz;
 // GLOBAL: LEGOBATMAN 0x009c9fc4
-extern Unk504850Giz *g_unk009c9fc4;
+extern void *g_unk009c9fc4;
 struct Unk504850Giz;
 // GLOBAL: LEGOBATMAN 0x009c9fc8
 extern Unk504850Giz *g_unk009c9fc8;
@@ -246,21 +246,21 @@ extern char g_unk009cf3ce[2];
 // GLOBAL: LEGOBATMAN 0x009cf3d0
 extern f32 g_unk009cf3d0;
 // GLOBAL: LEGOBATMAN 0x009cf3d4
-extern char g_unk009cf3d4;
+char g_unk009cf3d4;
 // GLOBAL: LEGOBATMAN 0x009cf3d8
-extern void *g_unk009cf3d8;
+void *g_unk009cf3d8;
 // GLOBAL: LEGOBATMAN 0x009cf3dc
-extern void *g_unk009cf3dc;
+void *g_unk009cf3dc;
 // GLOBAL: LEGOBATMAN 0x009cf3f8
-extern i16 g_unk009cf3f8;
+i16 g_unk009cf3f8;
 // GLOBAL: LEGOBATMAN 0x009cf3fa
-extern i16 g_unk009cf3fa;
+i16 g_unk009cf3fa;
 // GLOBAL: LEGOBATMAN 0x009cf3fc
-extern i16 g_unk009cf3fc;
+i16 g_unk009cf3fc;
 // GLOBAL: LEGOBATMAN 0x009cf3fe
-extern i16 g_unk009cf3fe;
+i16 g_unk009cf3fe;
 // GLOBAL: LEGOBATMAN 0x009cf400
-extern i16 g_unk009cf400;
+i16 g_unk009cf400;
 
 struct Unk0050c6d0AnimSet {
   char pad0[0x18];
@@ -359,7 +359,7 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 void PlaySfx(char *name, struct nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x009cf402
-extern i16 g_unk009cf402;
+i16 g_unk009cf402;
 // GLOBAL: LEGOBATMAN 0x009cf3d4
 extern char g_unk009cf3d4;
 
@@ -1029,8 +1029,6 @@ struct ADDPART_s;
 extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x009ca318
 extern nuhspecial_s g_unk009ca318;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s g_unkab056c;
 extern f32 FRAMETIME;
 
 void PartCollide_3D(PART_s *part);
@@ -1038,7 +1036,7 @@ void PartCollide_3D(PART_s *part);
 // FUNCTION: LEGOBATMAN 0x0050de30
 static void FUN_0050de30(void *obj) {
   if (obj != 0 && WORLD->lev_objs[0xd3].active != 0) {
-    nuvec_s vel = g_unkab056c;
+    nuvec_s vel = v000;
     nuvec_s centre;
     Unk50de30Part part = (*(Unk50de30Part *)&Default_ADDPART);
     part.obj = obj;
@@ -1084,9 +1082,9 @@ extern nuinstanim_s *g_unk009c9ff0;
 // GLOBAL: LEGOBATMAN 0x009c9ff4
 extern nuinstanim_s *g_unk009c9ff4;
 // GLOBAL: LEGOBATMAN 0x009ceff0
-extern f32 g_unk009ceff0;
+f32 g_unk009ceff0;
 // GLOBAL: LEGOBATMAN 0x009cefe4
-extern nuvec_s g_unk009cefe4;
+nuvec_s g_unk009cefe4;
 // GLOBAL: LEGOBATMAN 0x0085eb1c
 extern const nuvec_s g_unk0085eb1c;
 
@@ -1144,7 +1142,7 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x009ceff5
-extern char g_unk009ceff5;
+char g_unk009ceff5;
 
 static __forceinline f32 Unk0050e0d0Ratio(const f32 &p, f32 a, f32 b,
                                           i32 strict) {

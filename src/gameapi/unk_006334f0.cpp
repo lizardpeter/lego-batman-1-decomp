@@ -808,8 +808,8 @@ extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00aca8fc
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
-struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
+struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
 extern "C" void NewTerrPlatformsOff(void);

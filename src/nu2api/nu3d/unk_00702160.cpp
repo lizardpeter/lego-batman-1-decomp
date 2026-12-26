@@ -642,7 +642,7 @@ struct Unk703f10Obj {
 };
 extern Unk703f10Obj *g_adf710;
 extern f32 g_adf700, g_adf704, g_adf708;
-extern nuvec_s g_29f1b40;
+extern nuvec_s PCGlobalLightingState;
 extern nuvec_s g_29f1b4c[6];
 // Stand-in for 0x006fd220 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_00703f10 its register convention.
@@ -846,7 +846,7 @@ void FUN_00703f10(char *a) {
     v[0].y = g_adf704;
     v[0].z = g_adf708;
     SetGlobalsAndCall(&v[1], &v[4], &v[2], &v[5], &v[3], &v[6]);
-    g_29f1b40 = v[0];
+    PCGlobalLightingState = v[0];
     NuRndrSetAmbientLightPS(&v[0]);
   }
 }

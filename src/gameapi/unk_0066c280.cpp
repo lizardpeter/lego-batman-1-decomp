@@ -504,7 +504,7 @@ void Teleports_ClearE8(WORLDINFO_s *world) {
 }
 
 extern i32 g_unk00960544;
-extern i32 g_unk009cabf4;
+extern i32 editor_active;
 extern f32 FRAMETIME;
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
@@ -539,7 +539,7 @@ void FUN_0066cfc0(WORLDINFO_s *world) {
           t->active = 0;
       }
       f32 target;
-      if (g_unk009cabf4)
+      if (editor_active)
         target = 1.0f;
       else if (t->visible && t->enabled && !t->active)
         target = 1.0f;
@@ -574,7 +574,6 @@ extern i32 g_unk00960544;
 extern GAMECAMERA_s *GameCam;
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
 void Hint_SetComplete(i32 id);
-extern nuvec_s v000;
 
 #define O66D(T, off) (*(T *)(o + (off)))
 

@@ -1163,8 +1163,8 @@ extern i32 g_unk00acb7f8;
 void (*g_unk00acb7dc)(char *, i32, i32);
 void NuStrLwr(char *dst, const char *src);
 extern f32 g_unk00a95fe4;
-struct nugscn_s;
 extern nugscn_s *area_scene;
+struct nugscn_s;
 i32 InStory(void);
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra, i32 mode);
 
@@ -1738,8 +1738,8 @@ void GizmoSysDraw(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
 extern f32 FRAMETIME;
 
 extern char *g_unkaca56c;
-struct LEVELDATA_s;
 extern LEVELDATA_s *CREDITS_LDATA;
+struct LEVELDATA_s;
 
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
@@ -2846,8 +2846,8 @@ struct CutFadeCut {
   f32 down;
 };
 
-struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00a97cf0
+struct numtl_s;
 extern numtl_s *g_unk00a97cf0;
 
 // FUNCTION: LEGOBATMAN 0x0061ce10
@@ -3516,7 +3516,7 @@ void FUN_0061e040(CutsceneOwner_s *o) {
 
 void (*g_unk00acb7c4)(CUTINFO *);
 extern i32 g_unk0096399c;
-extern i32 g_unk00adf68c;
+extern i32 g_unkadf68c;
 // GLOBAL: LEGOBATMAN 0x00acb784
 static i32 g_unk00acb784;
 i32 g_unk00acb7a4;
@@ -3555,7 +3555,7 @@ static i32 CutScene_Start(CutWorld *world, CUTINFO *cut) {
       Unk_00618700((const char *)cut->music_handle);
     }
     i32 status = music_man.PlayTrack(16, 1);
-    g_unk0096399c = g_unk00adf68c;
+    g_unk0096399c = g_unkadf68c;
     if (status != 1) {
       status = Unk_00618700((const char *)status);
     }
@@ -3708,23 +3708,19 @@ i32 g_unk00acb764;
 i32 g_unk00acb78c;
 i32 g_unk00acb7e8;
 extern i32 g_unk00a28b4c;
-extern i32 g_unk00a28b50;
+extern i32 NOMUSIC;
 void (*g_unk00acb7c8)(CUTINFO *);
 void (*g_unk00acb7cc)(void);
 void (*g_unk00acb7d0)(CUTINFO *);
 extern i32 (*g_unk009441a0)(void);
 extern i32 g_unk00963984;
-struct LEVELDATA_s;
-extern LEVELDATA_s *PrevLevelData;
-struct LEVELDATA_s;
 extern LEVELDATA_s *BatcaveLevelA;
-struct LEVELDATA_s;
 extern LEVELDATA_s *STATUS_LDATA;
-struct LEVELDATA_s;
 extern LEVELDATA_s *Chapter1IntroALevel;
-struct LEVELDATA_s;
 extern LEVELDATA_s *GothamStreetsIntroLevel;
 extern AREADATA *g_unk00aca568;
+struct LEVELDATA_s;
+extern LEVELDATA_s *PrevLevelData;
 extern i32 RenderHubFromCutscenePlayer;
 extern i32 SuperStory;
 extern i32 g_unk00ab39d0;
@@ -3823,12 +3819,12 @@ found:
           cut->instance->rate = 0.0f;
           instNuGCutScenePause((Unk006c9390CutScene *)cut->instance, 1);
         } else {
-          if (g_unk00a28b4c == 0 && g_unk00a28b50 == 0 && i == stop &&
+          if (g_unk00a28b4c == 0 && NOMUSIC == 0 && i == stop &&
               cut->music_handle != -1 && cut->instance->rate == 0.0f &&
               g_unk00acb75c != 0 && music_man.GetStatus(16, NULL) != 4) {
             cut->instance->rate = 0.0f;
             g_unk00acb788 = 1;
-          } else if (g_unk0096399c != -1 && g_unk00adf68c < g_unk0096399c + 5) {
+          } else if (g_unk0096399c != -1 && g_unkadf68c < g_unk0096399c + 5) {
             cut->instance->rate = 0.0f;
             g_unk00acb788 = 1;
           } else {

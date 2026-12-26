@@ -732,7 +732,7 @@ struct GAMECAMERA_s;
 extern f32 FRAMETIME;
 
 // GLOBAL: LEGOBATMAN 0x0095fd20
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00961108
@@ -778,7 +778,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
   }
   if ((flags & 4) && blowup->sa8 == 0) {
     i32 coins = blowup->score_mult * blowup->score;
-    direction = g_unk0095fd20;
+    direction = v010;
     NuVecRotateX(&direction, &direction, blowup->pickup_x_rotation);
     NuVecRotateY(&direction, &direction, blowup->pickup_y_rotation);
     if (blowup->b118 != 0xff)
@@ -807,7 +807,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
       for (i32 j = 0; j < type->bfe; ++j) {
         NuMtxSetIdentity(&matrix);
         *(nuvec_s *)((f32 *)&matrix + 12) = *position;
-        velocity = g_unk0095fd20;
+        velocity = v010;
         NuVecRotateX(&velocity, &velocity,
                      blowup->pickup_x_rotation +
                          (i16)(qrand() * (1.0f / 65535.0f) *
@@ -901,7 +901,7 @@ typedef struct BLOWUPHITOBJ_s {
 } BLOWUPHITOBJ;
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern BLOWUPHITOBJ *Player[8];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ac738c
 void (*g_unk00ac738c)(GIZMOBLOWUP_s *blowup);
 struct GameObject_s;
@@ -1017,7 +1017,7 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
                !(blowup->fb8 <= 0.0f && blowup->fbc > 0.0f)) {
       f32 radius_sq = blowup->fb8 * blowup->fb8;
       for (i32 i = 0; i < 8; i++) {
-        BLOWUPHITOBJ *p = Player[i];
+        BLOWUPHITOBJ *p = (BLOWUPHITOBJ *)Player[i];
         if (p != NULL && (p->flags & 1) && (p->flags & 0x1000) &&
             p->b257 == 0 && !(p->f1544 > 0.0f)) {
           f32 x = blowup->mid_position.x - p->pos.x;
@@ -1353,8 +1353,8 @@ extern i32 g_unk00960e1c;
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
-struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
+struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00966628
 extern i32 g_unk00966628;

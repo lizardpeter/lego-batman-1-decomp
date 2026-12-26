@@ -743,7 +743,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
   }
 }
 
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 extern nuvec_s v000;
 void PlaySfx(char *name, nuvec_s *position);
 
@@ -807,7 +807,7 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
     params->flags = 0x11;
     params->kill = FUN_0043d950;
     params->fade_time = FRAMETIME;
-    params->velocity = &g_unk0095fd20;
+    params->velocity = &v010;
     break;
   }
   AddPart((AddPartParams *)params);
@@ -978,13 +978,14 @@ extern f32 g_unk00ac7444;
 // GLOBAL: LEGOBATMAN 0x00ac7448
 extern f32 g_unk00ac7448;
 // GLOBAL: LEGOBATMAN 0x00ac744c
-extern BOLT_s *g_unk00ac744c;
+struct bolt_s;
+extern bolt_s *g_unk00ac744c;
 // GLOBAL: LEGOBATMAN 0x00ac7450
-extern i32 g_unk00ac7450;
+i32 g_unk00ac7450;
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x00ac7458
-extern i32 g_unk00ac7458;
+i32 g_unk00ac7458;
 // GLOBAL: LEGOBATMAN 0x00ac745c
 extern i32 g_unk00ac745c;
 // GLOBAL: LEGOBATMAN 0x00ac7460
@@ -1130,6 +1131,8 @@ extern f32 BuildUpScale;
 extern f32 DrawBuildUpTime;
 // GLOBAL: LEGOBATMAN 0x00ab0850
 extern f32 builduptime;
+// GLOBAL: LEGOBATMAN 0x00937030
+extern CHEAT_s g_937030;
 // GLOBAL: LEGOBATMAN 0x00936e3c
 extern f32 g_unk00936e3c;
 // GLOBAL: LEGOBATMAN 0x00936e40
@@ -1198,8 +1201,8 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
   g_unk00ac745c = 0;
   g_unk00ac7464 = NULL;
   g_unk00ac7460 = 0;
-  bolt = g_unk00ac744c;
-  g_unk00ac744c = NULL;
+  bolt = (BOLT_s *)g_unk00ac744c;
+  g_unk00ac744c = (bolt_s *)(NULL);
   amplitude = 0.0f;
   if (vertical_scale == 0.0f && (target->p54->p24->flags14c & 0x80000000)) {
     vertical_scale = 2.25f;
@@ -1395,13 +1398,13 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
   if (attacker && (attacker->flags1fc & 0x80) &&
       AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)target->process290,
                                        "TakenHitFromPlayer")) {
-    AIScriptProcess((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)target,
-                    (AIPACKET *)target->process290,
+    AIScriptProcess((AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)target,
+                    (AIPACKET_s *)target->process290,
                     (AISCRIPTPROCESS_s *)target->process290, FRAMETIME);
   } else if (AIScriptSetBaseScriptStateByName(
                  (AISCRIPTPROCESS_s *)target->process290, "TakenHit")) {
-    AIScriptProcess((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)target,
-                    (AIPACKET *)target->process290,
+    AIScriptProcess((AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)target,
+                    (AIPACKET_s *)target->process290,
                     (AISCRIPTPROCESS_s *)target->process290, FRAMETIME);
   }
   if (!stun) {
@@ -1642,10 +1645,10 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
           if (damage) {
             if (AIScriptSetBaseScriptStateByName(
                     (AISCRIPTPROCESS_s *)target->process290, "LostHitPoints")) {
-              AIScriptProcess((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)target,
-                              (AIPACKET *)target->process290,
-                              (AISCRIPTPROCESS_s *)target->process290,
-                              FRAMETIME);
+              AIScriptProcess(
+                  (AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)target,
+                  (AIPACKET_s *)target->process290,
+                  (AISCRIPTPROCESS_s *)target->process290, FRAMETIME);
             }
             SetFlicker(target, 0.4f);
           }
@@ -1905,8 +1908,6 @@ extern CHARCONTEXTINFO *CInfo;
 extern i32 HIGHGAMEOBJECT;
 extern GameObject_s *Obj;
 extern GameObject_s *Player[8];
-// GLOBAL: LEGOBATMAN 0x00960528
-extern i32 LEGOCONTEXT_SPECIALMOVE;
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 void APIObjectCollisions(i32 count, APIOBJECT_s **objects, nuvec_s *minimums,
                          nuvec_s *maximums,
@@ -2322,7 +2323,6 @@ extern f32 g_unk009657e4;
 // GLOBAL: LEGOBATMAN 0x00aca208
 extern i32 g_unk00aca208;
 extern i32 HIGHGAMEOBJECT;
-extern GameObject_s *Obj;
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0093ae58
 extern i32 g_unk0093ae58;
@@ -3078,8 +3078,8 @@ i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by) {
       process = (AISCRIPTPROCESS_s *)obj->process290;
       obj->b9db = 0x17;
       if (AIScriptSetBaseScriptStateByName(process, "BeenDeactivated"))
-        AIScriptProcess((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)obj,
-                        (AIPACKET *)process, process, FRAMETIME);
+        AIScriptProcess((AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)obj,
+                        (AIPACKET_s *)process, process, FRAMETIME);
       if (obj->p50->p0c->p204 && !(obj->p50->p08->p204->flags4 & 2))
         obj->s9d0 = 0x81;
       else if (obj->p50->p0c->p104)
@@ -4286,7 +4286,6 @@ i32 MovingBackwards(GameObject_s *object) {
 
 extern CHARCONTEXTINFO *CInfo;
 extern i32 HIGHGAMEOBJECT;
-extern GameObject_s *Obj;
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
 // from saga-pc legoapi/players.cpp (PushAway)
@@ -4519,8 +4518,6 @@ i32 LIFTPLAYER;
 i32 (*Player_ToggleSubCharacterFn)(GameObject_s *, i32, i32);
 // GLOBAL: LEGOBATMAN 0x00ab39bc
 void (*Player_ToggledCharacterFn)(GameObject_s *, i32);
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x0096069c
 f32 TOGGLEHOLDTIME = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009606a0
@@ -4572,8 +4569,8 @@ struct Unk4a64e0Entry;
 extern Unk4a64e0Entry FreePlayModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
-struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
+struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 struct Unk005c2250TerLayer;
 // GLOBAL: LEGOBATMAN 0x0096274c

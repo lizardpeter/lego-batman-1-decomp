@@ -30,8 +30,9 @@ extern RTL_SET *curr_set;
 
 extern GMemPool *g_unk02a125cc;
 extern char g_unk02a125bf;
+// GLOBAL: LEGOBATMAN 0x00ad3b60
+extern i32 nuvec_zero[3];
 struct nuvec_s;
-extern nuvec_s nuvec_zero;
 
 struct RtlFog0058f540 {
   f32 start;

@@ -4,8 +4,7 @@
 
 1. **An exe built from source.** The functions are done, the program is not: nothing defines most of the global
    variables, and many types and declarations are still copied from file to file. In order:
-   1. One declaration per function, in the defining file's `_api.h` (`AGENTS.md`, Declarations). Two functions
-      (`GizForce_PlayForwards` and `GizForce_PlayBackwards`) have two declarations, until `gizactions_unk.cpp` is split. Left: about 3,300 local ones that repeat what the header says or should say, methods called
+   1. One declaration per function, in the defining file's `_api.h` (`AGENTS.md`, Declarations). Left: about 3,300 local ones that repeat what the header says or should say, methods called
       through a partial copy of their class, file statics with callers in another file (they need the joined units of
       step 2), and functions that get inlined until their file is split.
    2. One definition per struct, in a shared header, in place of the partial copies.
@@ -16,7 +15,7 @@
       (`unk_0069c7f0.cpp`): those files saw a definition that is now in another file.
       `VuVec` is still open. It has 14 partial copies, and no one spelling of `+` and `-` matches both
       `players_unk.cpp` (the inline helpers) and `worldmap_unk.cpp` (member by member).
-   3. Define the globals with their original values, as `docs/demo.md` says. About 3,000 are defined; about 2,950 are left:
+   3. Define the globals with their original values, as `docs/demo.md` says. What is left (`link-gap.tsv`):
       runs no file is known to own (long tables of ids that many files share), arrays whose entries some files name one
       by one, pointers and structs (their values are names of other things), and constants. GOG's exe has the values.
       Text ids (`tCHEAT_...`) have their original names once a table that pairs them with a string is defined.

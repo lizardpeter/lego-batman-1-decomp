@@ -355,7 +355,7 @@ struct Unk4198e0Player {
   char pad0[0x1fc];
   u8 f1fc;
 };
-extern Unk4198e0Player *Player[2];
+extern GameObject_s *Player[8];
 extern i32 LookAtBoth;
 i32 g_unk009c5830;
 
@@ -367,7 +367,8 @@ static void FUN_004198e0(i32 arg, Unk4198e0Vec *out) {
   out->y = 0.0f;
   out->x = 0.0f;
   count = 0;
-  for (Unk4198e0Player **pp = Player; (i32)pp < (i32)Player + 8; pp++) {
+  for (Unk4198e0Player **pp = (Unk4198e0Player **)Player;
+       (i32)pp < (i32)((Unk4198e0Player **)Player) + 8; pp++) {
     Unk4198e0Player *p = *pp;
     if (p != 0 &&
         ((p->f1fc & 0x80) != 0 || LookAtBoth != 0 || g_unk009c5830 != 0)) {
@@ -838,7 +839,7 @@ extern u32 g_unk0095f73c;
 // GLOBAL: LEGOBATMAN 0x0095f754
 extern u32 g_unk0095f754;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
-extern NUVEC v001;
+extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x00960314
 extern i32 BonusWinner;
 // GLOBAL: LEGOBATMAN 0x009693f0
@@ -868,7 +869,8 @@ extern i32 g_unk009cb344;
 extern f32 g_unk00a95fa4;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
-extern numtx_s *pNuCam;
+struct nucamera_s;
+extern nucamera_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x00a97c54
 extern f32 MainRenderTime;
 // GLOBAL: LEGOBATMAN 0x00a97d4c
@@ -892,8 +894,8 @@ extern i32 g_unk00aca880[4];
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
 extern LEVELDATA_s *NewLData;
-struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8a8
+struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 // GLOBAL: LEGOBATMAN 0x00acafd4
 extern NUVEC Door_CutCamPos0;
@@ -1016,7 +1018,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     cam->render_mtx = numtx_identity;
     cam->mtx = cam->render_mtx;
     ((Unk41a080Camera *)pNuCam)->mtx = cam->render_mtx;
-    NuCameraSet((nucamera_s *)((Unk41a080Camera *)pNuCam));
+    NuCameraSet((nucamera_s *)pNuCam);
+
     CamResetFloats_005a1720(cam);
     return;
   }
@@ -1038,7 +1041,9 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
             ((Unk41a080Camera *)pNuCam)->fov * 0.75f;
       }
     }
-    NuCameraSet((nucamera_s *)((Unk41a080Camera *)pNuCam));
+
+    NuCameraSet((nucamera_s *)pNuCam);
+
     g_unk009c57e8 = cam->render_mtx;
     g_unk00acb764 = 1;
     return;
@@ -1738,7 +1743,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     cam->shaken_up = *(NUVEC *)&cam->render_mtx.m10;
     cam->dir = *(NUVEC *)&cam->render_mtx.m20;
     ((Unk41a080Camera *)pNuCam)->mtx = cam->render_mtx;
-    NuCameraSet((nucamera_s *)((Unk41a080Camera *)pNuCam));
+    NuCameraSet((nucamera_s *)pNuCam);
     MakePlayPlanes((PlayCam *)cam);
     FUN_004199a0();
   } else {

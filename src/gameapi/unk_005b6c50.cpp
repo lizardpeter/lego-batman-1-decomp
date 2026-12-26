@@ -443,11 +443,11 @@ void GizObstacle_StopLooping(GIZOBSTACLE *obstacle, i32 looping) {
   GameAnimSet_SetRepeating((GAMEANIMSET_s *)obstacle->parts, looping == 0);
 }
 
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
-struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
+struct GameObject_s;
 extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00960488
 extern i32 g_unk00960488;
@@ -827,7 +827,7 @@ void GizObstacle_ShakeUnk005b8370(void) {
 // GLOBAL: LEGOBATMAN 0x0095ff68
 extern void (*GizObstacleUpdateFns[])(GIZOBSTACLE *obstacle);
 // GLOBAL: LEGOBATMAN 0x0095fd20
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x00a9602c
 extern u32 PickupFlickerFrame;
 extern i32 obstacle_gizmotype_id;
@@ -952,7 +952,7 @@ void GizObstacles_Update(void *world_ptr, void *sys_ptr, f32 dt) {
             nuvec_s position;
             nuvec_s direction;
             NuVecAdd(&position, &obstacle->v28, &obstacle->va4);
-            NuVecRotateX(&direction, &g_unk0095fd20, (u16)obstacle->sb4);
+            NuVecRotateX(&direction, &v010, (u16)obstacle->sb4);
             NuVecRotateY(&direction, &direction, (u16)obstacle->sb6);
             AddPickups((u16)obstacle->sbe, 0, 0, 0, &position, &direction, 2.0f,
                        -1, obstacle->fb0, 2000000.0f, NULL, 1, 0);

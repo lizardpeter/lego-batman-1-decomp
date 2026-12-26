@@ -68,8 +68,8 @@ extern i32 g_unk0096308c;
 extern TIMER PauseTimer;
 // GLOBAL: LEGOBATMAN 0x00a96008
 extern f32 DoubleScoreTime;
-struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
+struct TIMER_s;
 extern TIMER_s JoinInTimer;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
@@ -152,7 +152,7 @@ extern GAMEMENU_s GameMenu[10];
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ab094c
-extern void (*ResumeGame_ExtraCodeFn)(void);
+void (*ResumeGame_ExtraCodeFn)(void);
 
 void MenuReset(void);
 

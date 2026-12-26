@@ -1487,7 +1487,7 @@ extern i32 g_unk009a2348;
 // GLOBAL: LEGOBATMAN 0x0094c0a8
 extern i32 g_unk0094c0a8;
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b08080
 extern NuTexMat16 g_unkb08080;
@@ -1689,7 +1689,8 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     ps[1] = v;
     ps[2] = v;
     ps[3] = 1.0f;
-    PCDeviceSetPixelShaderConstantsF(g_unk009d10c4 >= 4 ? 0x85 : 0, ps, 1);
+    PCDeviceSetPixelShaderConstantsF(
+        PCDeviceHardwareVertexProcessingPC >= 4 ? 0x85 : 0, ps, 1);
     Unk7150BindShaders((Unk7150Shaders *)g_unk029f3e50);
     if (p->mode == 1)
       g_d3dCoreGrab.FUN_0052b370(0);

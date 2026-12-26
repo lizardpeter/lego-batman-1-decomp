@@ -326,8 +326,11 @@ struct Unk4f4ea0Cam {
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern i32 pc_aspect_mode;
+struct nucamera_s;
+extern nucamera_s *pNuCam;
+extern f32 pc_aspect_3;
+struct GAMESAVE_s;
 struct numtx_s;
-extern numtx_s *pNuCam;
 
 extern f32 g_unk00944148, g_unk0094414c;
 
@@ -476,10 +479,19 @@ void *g_unk009ccf08;
 void *g_unk009ccf0c;
 void *g_unk009ccefc;
 void *g_unk009ccf00;
-f32 g_unk009cd078, g_unk009cd07c, g_unk009cd080, g_unk009cd084;
-f32 g_unk009cd088, g_unk009cd08c, g_unk009cd090, g_unk009cd094;
-u8 g_unk009cd098, g_unk009cd099;
-f32 g_unk009ccf68, g_unk009ccf64, g_unk009ccf60;
+f32 g_unk009cd078;
+f32 g_unk009cd07c;
+f32 g_unk009cd080;
+f32 g_unk009cd084;
+f32 g_unk009cd088;
+f32 g_unk009cd08c;
+f32 g_unk009cd090;
+f32 g_unk009cd094;
+u8 g_unk009cd098;
+u8 g_unk009cd099;
+f32 g_unk009ccf60;
+f32 g_unk009ccf64;
+f32 g_unk009ccf68;
 extern f32 g_unk00a95fe4;
 i32 g_unk009cd0a0;
 f32 g_unk009cd0bc;
@@ -697,7 +709,7 @@ static void LoadPermData(u32 *p, i32 end) {
         g_unk009ccf64 = 0.0f;
         g_unk009ccf60 = 0.0f;
         g_unk009cd0a0 = -1;
-        g_unk00ad7555 = 0;
+        CutSceneCameraCTRL = 0;
       }
     }
   }
@@ -759,7 +771,7 @@ extern f32 g_unk00944148, g_unk0094414c, g_unk0094419c, g_unk00944198;
 volatile i32 g_unk009cced8; // set by the loading thread
 extern char *g_unk00944154;
 i32 g_unk009ccf04;
-extern i32 g_unk00a28b4c, g_unk00a28b50;
+extern i32 g_unk00a28b4c, NOMUSIC;
 extern f32 FRAMETIME;
 f32 g_unk009cd0b4;
 #include "../gameapi/gamepads_unk.h"
@@ -785,7 +797,7 @@ void Unk_004f5740(f32 a, f32 b) {
     } else {
       g_unk009cd0a0 = -1;
     }
-    if (g_unk00a28b4c == 0 && g_unk00a28b50 == 0 && g_unk009cd0a0 != -1 &&
+    if (g_unk00a28b4c == 0 && NOMUSIC == 0 && g_unk009cd0a0 != -1 &&
         music_man.SelectTrackByHandle(0x10, g_unk009cd0a0) != 0 &&
         music_man.PlayTrack(0x10, 0) == 1) {
       music_man.SetFader(1.0f, 0.0f);
@@ -840,7 +852,7 @@ struct Cam4f5ae0 {
 };
 struct numtx_s;
 extern numtx_s g_unk00ad7490;
-extern u8 g_unk00ad7555;
+extern u8 CutSceneCameraCTRL;
 extern f32 g_unk00ad755c;
 struct numtl_s;
 extern numtl_s *g_unk00a97cf0;
@@ -859,7 +871,7 @@ struct F8View {
 };
 // FUNCTION: LEGOBATMAN 0x004f5ae0
 void Unk_004f5ae0(void) {
-  if (g_unk00944150 != 0 && g_unk009cd0b8 == 6 && g_unk00ad7555 != 0) {
+  if (g_unk00944150 != 0 && g_unk009cd0b8 == 6 && CutSceneCameraCTRL != 0) {
     *(SpecialMtx *)(*(Unk4f4ea0Cam **)&pNuCam) =
         (*(SpecialMtx *)&g_unk00ad7490);
     if (g_unk00ad755c > 0.0f) {
@@ -873,9 +885,9 @@ void Unk_004f5ae0(void) {
       ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f40 = 0.75f;
     }
     FUN_004f4ea0();
-    ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f4c = 0.01f;
-    ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f50 = 2000.0f;
-    NuCameraSet((nucamera_s *)((Unk4f4ea0Cam *)pNuCam));
+    ((Cam4f5ae0 *)pNuCam)->f4c = 0.01f;
+    ((Cam4f5ae0 *)pNuCam)->f50 = 2000.0f;
+    NuCameraSet((nucamera_s *)pNuCam);
     FUN_0063e140(1.0f);
     NuGCutSceneSysRender(0);
     if (g_unk009ccef8 != 0) {
@@ -903,11 +915,9 @@ void Unk_004f5ae0(void) {
   }
 }
 
-extern i32 Text_Language;
+extern variptr_u permbuffer_base;
 union variptr_u;
 extern variptr_u superbuffer_end;
-union variptr_u;
-extern variptr_u permbuffer_base;
 extern void *g_unk009cd0c8;
 i32 g_unk009cd0c4;
 f32 g_unk009cd0d8;
@@ -1020,8 +1030,9 @@ extern f32 debris_thinning_level;
 extern NUVEC g_unk029f3d50;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
+struct UnkMtl4f6230;
 // GLOBAL: LEGOBATMAN 0x009cd0cc
-NUMTL *g_unk009cd0cc;
+numtl_s *g_unk009cd0cc;
 // GLOBAL: LEGOBATMAN 0x009f79d4
 extern NUMTL *g_unk009f79d4;
 // GLOBAL: LEGOBATMAN 0x009665e4
@@ -1721,7 +1732,7 @@ struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58b8
 extern COLLECTION_s g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x009c58d4
-extern UnkCollection4f7920 g_unk009c58d4;
+UnkCollection4f7920 g_unk009c58d4;
 // GLOBAL: LEGOBATMAN 0x009c58ec
 extern UnkCollection4f7920 g_unk009c58ec;
 struct COLLECTION_s;
@@ -1917,8 +1928,6 @@ void FUN_00408830(i32 v);
 void FUN_004ab800(LEVELDATA_s *level);
 extern "C" void FUN_0063e9b0(struct Unk63e9b0Owner *object);
 
-// GLOBAL: LEGOBATMAN 0x0095eb8c
-extern i32 Text_Language;
 // GLOBAL: LEGOBATMAN 0x009cd0d0
 volatile i32 g_unk009cd0d0;
 // GLOBAL: LEGOBATMAN 0x009443b8
@@ -2090,7 +2099,7 @@ extern i16 g_unk009363bc;
 // GLOBAL: LEGOBATMAN 0x009363c0
 extern i16 g_unk009363c0;
 // GLOBAL: LEGOBATMAN 0x009363b0
-extern i16 g_unk009363b0[2];
+extern i16 g_9363b0[2];
 // GLOBAL: LEGOBATMAN 0x00937394
 extern char g_unk00937394[];
 // GLOBAL: LEGOBATMAN 0x00937dc8
@@ -2203,9 +2212,9 @@ void Unk_004f7d80(i32 show_legal) {
   FixUpCharacters((CHARFIXUP_s *)g_unk00936578);
   MiniKits_Init(THINGS_BUF, THINGS_END);
   CharacterBitsAlloc((u32 *)THINGS_BUF);
-  g_unk009363b0[0] = g_unk009363bc;
-  g_unk009363b0[1] = g_unk009363c0;
-  SetPlayerIDs(g_unk009363b0[0], g_unk009363b0[1]);
+  g_9363b0[0] = g_unk009363bc;
+  g_9363b0[1] = g_unk009363c0;
+  SetPlayerIDs(g_9363b0[0], g_9363b0[1]);
   CharVariants_Init((CHARVARIANT_s *)g_unk00937394, 0xe);
   CheatSys_Init((CHEATENTRY_s *)g_unk00937dc8);
   LDataList = Levels_ConfigureList("levels\\levels.txt", THINGS_BUF, THINGS_END,
@@ -2501,9 +2510,9 @@ void FUN_004f84b0(void) {
       *(SpecialMtx *)(*(Unk4f4ea0Cam **)&pNuCam) =
           (*(SpecialMtx *)&numtx_identity);
       FUN_004f4ea0();
-      ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f4c = 0.15f;
-      ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f50 = 10000.0f;
-      NuCameraSet((nucamera_s *)((Unk4f4ea0Cam *)pNuCam));
+      ((Cam4f5ae0 *)pNuCam)->f4c = 0.15f;
+      ((Cam4f5ae0 *)pNuCam)->f50 = 10000.0f;
+      NuCameraSet((nucamera_s *)pNuCam);
       if (fade_out >= 0.1f && g_unk0094419c > 0.0f) {
         if (fade_out < g_unk0094414c) {
           alpha = (fade_out - 0.1f) / (g_unk0094414c - 0.1f);

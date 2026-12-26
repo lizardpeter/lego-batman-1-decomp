@@ -21,7 +21,7 @@ struct nufpcomjmp_s;
 // GLOBAL: LEGOBATMAN 0x00aca8cc
 extern nufpcomjmp_s *g_unk_00aca8cc;
 // GLOBAL: LEGOBATMAN 0x00aca8d0
-extern i32 g_unk_00aca8d0;
+i32 g_unk_00aca8d0;
 // FUNCTION: LEGOBATMAN 0x0060d0f0
 void Unk_SetPair_0060d0f0(i32 a, i32 b) {
   (*(i32 *)&g_unk_00aca8cc) = a;

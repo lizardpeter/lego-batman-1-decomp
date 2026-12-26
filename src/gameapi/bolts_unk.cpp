@@ -1789,8 +1789,8 @@ struct BoltCInfo_s {
   u8 pad0[8];
   unsigned __int64 flags; // 0x08
 };
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
@@ -2174,7 +2174,7 @@ void CalculateInterceptVector(NUVEC *origin, NUVEC *target, NUVEC *velocity,
                               f32 speed, NUVEC *out, NUVEC *extra);
 
 // GLOBAL: LEGOBATMAN 0x0095fd20
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
 // GLOBAL: LEGOBATMAN 0x009ca98c
@@ -2206,7 +2206,7 @@ i32 Bolt_HitGameObject(BOLT *bolt, BoltObj_s *object, NUVEC *points,
 void Bolts_Update(BTWorld_s *world) {
   NUVEC offset;
   NUVEC points[3];
-  NUVEC normal = g_unk0095fd20;
+  NUVEC normal = v010;
   u8 processed[32] = {};
   BOLT *bolt = Bolt;
   for (i32 index = 0; index < 32; ++index, ++bolt) {
@@ -2404,7 +2404,7 @@ void Bolts_Update(BTWorld_s *world) {
         continue;
       }
       i32 hit = 0;
-      BoltObj_s *object = ((BoltObj_s *)Obj);
+      BoltObj_s *object = (BoltObj_s *)Obj;
       for (i32 i = 0; i < HIGHGAMEOBJECT; ++i, ++object) {
         if (!(object->flags_1fc & 1) || !(object->flags_1fc & 0x1000) ||
             object->dead != 0) {
@@ -2749,7 +2749,7 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
 // FUNCTION: LEGOBATMAN 0x005eb160
 i32 FUN_005eb160(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum,
                  f32 radius, u8 *hit_flags) {
-  BoltObj_s *o = ((BoltObj_s *)Obj);
+  BoltObj_s *o = (BoltObj_s *)Obj;
   BoltObj_s *p;
   i32 i = 0;
   unsigned __int64 flag80;

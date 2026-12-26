@@ -160,13 +160,13 @@ struct Unk5073f0Sfx {
 // GLOBAL: LEGOBATMAN 0x009608a0
 extern i32 g_unk009608a0;
 // GLOBAL: LEGOBATMAN 0x009ca804
-extern Unk5073f0Sfx *g_unk009ca804;
+Unk5073f0Sfx *g_unk009ca804;
 // GLOBAL: LEGOBATMAN 0x009ca808
-extern Unk5073f0Sfx *g_unk009ca808;
+Unk5073f0Sfx *g_unk009ca808;
 // GLOBAL: LEGOBATMAN 0x009ca830
-extern Unk5073f0Sfx *g_unk009ca830;
+Unk5073f0Sfx *g_unk009ca830;
 // GLOBAL: LEGOBATMAN 0x009ca834
-extern Unk5073f0Sfx *g_unk009ca834;
+Unk5073f0Sfx *g_unk009ca834;
 i32 InStory();
 
 // FUNCTION: LEGOBATMAN 0x00507330
@@ -549,7 +549,7 @@ struct TORPEDOPACKET_s;
 // GLOBAL: LEGOBATMAN 0x009ceb5c
 extern TORPEDOPACKET_s *g_unk009ceb5c;
 // GLOBAL: LEGOBATMAN 0x009ca300
-extern nuhspecial_s g_unk507d70_beams[3];
+extern nuhspecial_s g_unk009ca300[];
 // GLOBAL: LEGOBATMAN 0x009ca324
 extern nuhspecial_s g_unk507d70_searchlights[3];
 // GLOBAL: LEGOBATMAN 0x009ceb68
@@ -593,9 +593,9 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
     g_unk009ceb5c = (TORPEDOPACKET_s *)GetTorpedoPacket();
   }
   g_unk009c9fd0 = GetNamedGameObject(world->aiSys2bf8, "boss");
-  NuSpecialFind(world->scn140, &g_unk507d70_beams[0], "beam1", 0);
-  NuSpecialFind(world->scn140, &g_unk507d70_beams[1], "beam2", 0);
-  NuSpecialFind(world->scn140, &g_unk507d70_beams[2], "beam3", 0);
+  NuSpecialFind(world->scn140, &g_unk009ca300[0], "beam1", 0);
+  NuSpecialFind(world->scn140, &g_unk009ca300[1], "beam2", 0);
+  NuSpecialFind(world->scn140, &g_unk009ca300[2], "beam3", 0);
   NuSpecialFind(world->scn140, &g_unk507d70_searchlights[0], "searchlight1", 0);
   NuSpecialFind(world->scn140, &g_unk507d70_searchlights[1], "searchlight2", 0);
   NuSpecialFind(world->scn140, &g_unk507d70_searchlights[2], "searchlight3", 0);
@@ -622,8 +622,8 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
   g_unk507d70_blowups[3] = GizmoBlowUp_FindByName(world, "boss_blowup1");
   Unk507d70Anim **anim = g_unk507d70_anims;
   Unk507d70Turret *turret = g_unk507d70_turrets;
-  for (nuhspecial_s *beam = g_unk507d70_beams;
-       (i32)beam < (i32)(g_unk507d70_beams + 3); beam++, turret++, anim++) {
+  for (nuhspecial_s *beam = g_unk009ca300; (i32)beam < (i32)(g_unk009ca300 + 3);
+       beam++, turret++, anim++) {
     if (turret->turret != 0 && NuSpecialExistsFn(&turret->detect) &&
         NuSpecialExistsFn(beam) && *anim != 0) {
       NuSpecialSetVisibility(&turret->detect, 0);
@@ -697,7 +697,7 @@ extern Unk5081e0Blowup *g_unk009ca23c[3];
 // GLOBAL: LEGOBATMAN 0x009ca300
 extern nuhspecial_s g_unk5081e0_lights[6]; // beams, then searchlights
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk5081e0Player *g_unk5081e0_players[8];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00936474
 extern u16 g_unk00936474;
 
@@ -715,10 +715,10 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
   nuvec_s *positions[3]; // a leftover: filled, never read
   for (i32 index = 0; index < 3; index++, entry++) {
     if (g_unk507d70_boss_state <= 1) {
-      Unk5081e0Player *p = g_unk5081e0_players[n];
+      Unk5081e0Player *p = (Unk5081e0Player *)Player[n];
       if (p != 0 && p->f114c != 0 && *p->f114c != 0 &&
           p->f15b0 != g_unk00936474 && !Cheat_IsOn(&Cheat[44])) {
-        *g_unk5081e0_players[n]->f114c = 0;
+        *((Unk5081e0Player *)Player[n])->f114c = 0;
       }
       if (!(((Unk5081e0Anim **)&g_unk507d70_anims)[index]->flags & 1)) {
         ((Unk5081e0Anim **)&g_unk507d70_anims)[index]->flags |= 1;
@@ -873,7 +873,6 @@ struct Unk508840Player {
 };
 extern Unk508840Cfg *g_fa0;
 extern Unk508840Entry *g_unk009ca160;
-extern Unk508840Player *g_unk00ab3960[8];
 
 // FUNCTION: LEGOBATMAN 0x005087f0
 void NastySewersA_Reset(WORLDINFO_s *world) {
@@ -886,8 +885,8 @@ void NastySewersA_Reset(WORLDINFO_s *world) {
 i32 NastySewersA_DiscoOn() {
   if (g_fa0 != 0 && g_unk009ca160 != 0 && (g_fa0->fc8 & 1)) {
     Unk508840Entry *e = g_unk009ca160;
-    for (Unk508840Player **pp = g_unk00ab3960;
-         (i32)pp < (i32)(g_unk00ab3960 + 8); pp++) {
+    for (Unk508840Player **pp = (Unk508840Player **)Player;
+         (i32)pp < (i32)(((Unk508840Player **)Player) + 8); pp++) {
       Unk508840Player *p = *pp;
       if (p != 0 && (p->f1fc & 0x1000)) {
         if ((1ULL << (((char *)e - e->f38->base244) >> 6)) & p->f278) {

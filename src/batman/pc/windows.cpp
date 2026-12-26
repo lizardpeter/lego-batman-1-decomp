@@ -296,8 +296,9 @@ u8 g_mouseCursorBits[0x1080] = {
     0,   1,   0,   0,   0,   0,   0,   0,   255, 255, 0, 0, 0,  0,  0, 0,
     0,   1,   0,   0,   0,   0,   0,   0,   255, 255, 0, 0, 0,  0,  0, 0,
     0,   1,   0,   0,   0,   0,   0,   0,   255, 255};
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x009d1368
-extern NUMTL *g_mouseCursorMtl;
+numtl_s *g_mouseCursorMtl;
 struct nunativetex_s;
 
 // FUNCTION: LEGOBATMAN 0x00527d60
@@ -399,7 +400,7 @@ extern "C" __declspec(noinline) void FUN_00527f00(void) {
 struct HINSTANCE__;
 extern HINSTANCE__ *g_unk00ad31c0;
 extern i32 g_unk00ad31c8;
-extern void *g_0094d3f4;
+extern void *g_unk0094d3f4;
 extern char *g_unk009d11a0[];
 extern "C" void SetAccessibility(u8 restore);
 extern "C" i32 PcPlatformPolicy(u8 report_error);
@@ -432,7 +433,7 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
   NuPCProcessCommandLineArguments(cmdline);
   if ((u8)PcPlatformPolicy(1)) {
     g_fn_02a17904(g_fn_02a17908(1));
-    Batte_main((i32)g_0094d3f4, (char **)((char *)&g_unk009d11a0));
+    Batte_main((i32)g_unk0094d3f4, (char **)((char *)&g_unk009d11a0));
   }
   FUN_00527f00();
   return 0;

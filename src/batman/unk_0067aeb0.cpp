@@ -294,7 +294,7 @@ void saveloadASSave(i32 slot, void *buffer, i32 size, u32 hash) {
   savetimer = GetTickCount();
   saveload_status = 11;
   PCSaveSlot(slot, buffer, size, hash);
-  g_saveSlotPrev = slot;
+  saveload_autosave = slot;
   saveload_slotid = slot;
 }
 
@@ -307,7 +307,7 @@ void saveloadASLoad(i32 slot, void *buffer, i32 size) {
   SaveloadPending = 1;
   tick = GetTickCount();
   saveload_slotid = slot;
-  g_saveSlotPrev = slot;
+  saveload_autosave = slot;
   savetimer = tick;
 }
 
@@ -333,15 +333,15 @@ extern char g_saveGameName[];
 // GLOBAL: LEGOBATMAN 0x00ad3408
 extern i32 saveload_slotid;
 // GLOBAL: LEGOBATMAN 0x0096901c
-extern i32 g_saveSlotPrev;
+extern i32 saveload_autosave;
 
 // FUNCTION: LEGOBATMAN 0x0067b6d0
 void SaveGame_SetSlotName(i32 slot) {
   sprintf(g_saveGameName, "SaveGame%d.%s_SavedGame", slot, g_unk0094d3ac);
   Unk_00743174(g_saveGameName);
   saveload_slotid = slot;
-  if (g_saveSlotPrev == slot) {
-    g_saveSlotPrev = -1;
+  if (saveload_autosave == slot) {
+    saveload_autosave = -1;
   }
 }
 
@@ -351,7 +351,7 @@ void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
                   const char *icon, const char *title, i32 flags) {
   saveload_getinfo();
   saveload_status = 1;
-  g_saveSlotPrev = -1;
+  saveload_autosave = -1;
 }
 
 void saveloadASSave(i32 slot, void *buffer, i32 size, u32 hash);
@@ -360,10 +360,10 @@ void saveloadASSave(i32 slot, void *buffer, i32 size, u32 hash);
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x0067b740
 i32 saveloadAutoSave(void *buffer, i32 size, u32 hash) {
-  if (g_saveSlotPrev == -1 || g_saveSlotPrev >= 6) {
+  if (saveload_autosave == -1 || saveload_autosave >= 6) {
     return 0;
   }
-  saveloadASSave(g_saveSlotPrev, buffer, size, hash);
+  saveloadASSave(saveload_autosave, buffer, size, hash);
   return 1;
 }
 

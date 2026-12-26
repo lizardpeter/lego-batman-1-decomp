@@ -13,7 +13,7 @@
                                  ghidra-import, make fid): its rows in GAME
     tools/progress.py --write [DIR]   also build the progress site into DIR
                                  (default build/site): site/ plus data.json,
-                                 badge*.json, report.json (an objdiff report,
+                                 badges/, report.json (an objdiff report,
                                  recomp.fyi's source for the match %) and
                                  todo.md. CI publishes it to GitHub Pages
                                  (.github/workflows/progress.yml);
@@ -34,7 +34,7 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
   tools/symbols/pc-names.csv    PC <-> Mac 1.0.1 names
   docs/linkmap.md               leaked source-file anchors
   tools/symbols/link.tsv        how much of the whole exe src/ produces, per
-                                area, and what a link lacks (tools/linkstat.py)
+                                area, and what a link lacks (tools/decomp.py linkstat)
   tools/symbols/link-gog.tsv    the same areas of GOG's exe
   src/**                        // FUNCTION: / // STUB: annotations
   brain/fn/*.md                 what each stub waits on (the site's stub board)
@@ -46,20 +46,22 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
 
 Library functions (FID/EH-named by ghidra) are excluded from the denominator.
 """
-import ast, bisect, colorsys, csv, datetime, hashlib, json, os, re, shutil, subprocess, sys
+import ast, bisect, csv, datetime, hashlib, json, os, re, shutil, subprocess, sys
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "wasdhjklxyz/lb1"  # where the issues and the site live, also for forks
-ANNOT = re.compile(r"//\s*(FUNCTION|STUB|SYNTHETIC):\s*LEGOBATMAN\s+0x([0-9a-fA-F]+)")
+MODULE = "LEGOBATMAN"
+ANNOT = re.compile(r"//\s*(FUNCTION|STUB|SYNTHETIC):\s*" + MODULE + r"\s+0x([0-9a-fA-F]+)")
 # Game code in .text (docs/recon.md). The CRT and the other static libraries
 # lie between the two: the linker put the editor library (gameapi/edtools,
 # gameapi/edlevel) behind them. An annotation outside both is not counted,
 # and main() says so.
 GAME = ((0x00401000, 0x0073C8FB), (0x007958E0, 0x007A4DE8))
 FUNCS = ROOT / "tools/symbols/functions.tsv"
+LINKMAP = ROOT / "docs/linkmap.md"
 SITE = "https://lb1.dev"
 EXE = Path(os.environ.get("EXE", ROOT / "orig/LEGOBatman.exe"))
 SIZES = ROOT / "tools/symbols/sizes.tsv"
@@ -75,6 +77,19 @@ WEAK = ("order", "gapfill")
 # nvapi_QueryInterface for 0x0150e828 (NvAPI_Initialize) and fills the table at
 # 0x94e490 whose `jmp [table]` thunks start at 0x53251a.
 LIBRARY = {0x0053249a, 0x00532846}
+
+# Only tools/decomp-tools reads these: its annotated/__init__.py says what they are.
+THUNKS = (0x401005, 0x402996)  # the exe's 1309 incremental-link jmp thunks
+DATA_LO = 0x850000  # docs/recon.md
+BUILT_AT = "c:\\tt\\legobatman1_clean\\batman_resub2\\"
+SYMBOLS = ROOT / "tools/symbols"
+NOTES = ROOT / "brain/fn"
+COMPILER_NOTES = "brain/vc8"
+UNPROVEN = "_unk"
+GAME_FOLDER = "batman"
+AFTERWARDS = ("\nNext: naming and struct cleanup (issues #55, #35), a standalone exe of our own (#468), "
+              "source layout (#12, #375).")
+FOUND_BY = dict.fromkeys(("confirmed", "strings", "calls", "order", "gapfill"), "from the Mac build")
 
 
 def in_game(a):
@@ -336,9 +351,8 @@ def saga_pc():
 
 def anchors():
     out = []
-    p = ROOT / "docs/linkmap.md"
-    if p.exists():
-        for m in re.finditer(r"^\| `([0-9a-f]{8})` \| `([^`]+)`", p.read_text(), re.M):
+    if LINKMAP.exists():
+        for m in re.finditer(r"^\| `([0-9a-f]{8})` \| `([^`]+)`", LINKMAP.read_text(), re.M):
             out.append((int(m.group(1), 16), m.group(2).split("/")[-1]))
     return sorted(out)
 
@@ -455,7 +469,7 @@ def write_todo(out, funcs, state, names, saga, by, pc=None):
     (out / "todo.md").write_text("\n".join(lines))
 
 
-# --- fuzzy % for stubs (tools/fuzzy.py) ---------------------------------------
+# --- fuzzy % for stubs (annotated/fuzzy.py) -----------------------------------
 # Computing them needs the exe and VC8, so make refresh records them in FUZZY
 # with the sha1 of the stub's source file; every other run only trusts a score
 # whose file is unchanged. FUZZY is merge=union like SIZES.
@@ -465,7 +479,8 @@ def stub_files():
 
 def refresh_fuzzy(funcs):
     sys.path.insert(0, str(ROOT / "tools"))
-    from fuzzy import stub_scores
+    import decomp  # noqa: F401  (puts the shared tools on the path)
+    from annotated.fuzzy import stub_scores
     scores = stub_scores(lambda a: funcs[a][0] if a in funcs else None)
     files, sha = stub_files(), {}
     rows = []
@@ -880,8 +895,8 @@ def credits(funcs, lib, people, who=({}, {})):
 
 def ready(n=12):
     """[[addr, effort, why]]: what `make next` would hand out, for the site."""
-    sys.path.insert(0, str(ROOT / "tools"))
-    import brief
+    sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/decomp-tools")]
+    from annotated import brief
     w = brief.World()
     order, fuzzy = brief.ranked(w)
     return [[a, w.effort(a), "; ".join(brief.why(w, a, fuzzy))] for a in order[:n]]
@@ -979,13 +994,21 @@ def exe_progress(funcs, lib, by, link=LINK):
     return {"areas": areas, "file": file, "steps": steps}
 
 
-def badge(path, label, done, size):
-    """https://shields.io/badges/endpoint-badge, for the README: red at 0%,
-    through yellow, to green at 100%."""
-    share = 10000 * done // size / 10000  # rounded down, as summary() is
-    color = "".join(f"{round(255 * c):02x}" for c in colorsys.hls_to_rgb(share / 3, 0.38, 0.8))
-    path.write_text(json.dumps({"schemaVersion": 1, "label": label, "message": f"{100 * share:.2f}%",
-                                "color": color, "labelColor": "0b0d12"}))
+def write_badges(out, by, total, functions, areas, file):
+    """The README's badges, drawn by the script all the games share. They go to
+    the site, not into the repo: a number in a tracked file would conflict in
+    every PR."""
+    sys.path.append(str(ROOT / "tools/decomp-tools"))
+    from report import badges
+    got = [a for a in areas if a[0] in (".rdata", ".data")]
+    shown = [badges.percent("exact", "exact match", 100 * by[MATCHED][1] / total),
+             badges.count("functions", "functions matched", by[MATCHED][0], functions),
+             badges.percent("data", "data", 100 * sum(a[3] for a in got) / sum(a[2] for a in got)),
+             badges.percent("exe", "whole exe", 100 * file[0] / file[1])]
+    for name, text in badges.files(shown).items():
+        path = out / "badges" / Path(name).name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text)
 
 
 # --- data.json: everything the GitHub Pages site needs ------------------------
@@ -1089,10 +1112,7 @@ def write_site(out, funcs, lib, names, state, saga, total, by, pct, hist, who, p
     data["exe"]["gog"] = exe_progress(funcs, lib, by, LINK_GOG)["file"]
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")))
-    badge(out / "badge.json", "game code matched", by[MATCHED][1], total)
-    badge(out / "badge-exe.json", "whole exe", *data["exe"]["file"])
-    got = [a for a in data["exe"]["areas"] if a[0] in (".rdata", ".data")]
-    badge(out / "badge-data.json", "data", sum(a[3] for a in got), sum(a[2] for a in got))
+    write_badges(out, by, total, sum(a not in lib for a in funcs), data["exe"]["areas"], data["exe"]["file"])
     write_report(out, funcs, lib, names, state, where, home, src_name, fuzzy)
 
 

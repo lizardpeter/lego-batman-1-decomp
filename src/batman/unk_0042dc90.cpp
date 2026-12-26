@@ -21,7 +21,7 @@
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "gameobjects_unk_api.h"
-#include "gizactions_unk_api.h"
+#include "gizforce_unk_api.h"
 #include "hub_unk_api.h"
 #include "move_unk_api.h"
 #include "pc/nusound_api.h"
@@ -175,8 +175,8 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
     }
     if (pos != 0) {
       object->position = *(nuvec_s *)pos;
-      AISysGetCharacterPathPos((AISYS *)WORLD->ai_sys, (APIOBJECT_s *)object,
-                               (AIPACKET *)((char *)object + 0x290), 0xff, 1);
+      AISysGetCharacterPathPos((AISYS_s *)WORLD->ai_sys, (APIOBJECT_s *)object,
+                               (AIPACKET_s *)((char *)object + 0x290), 0xff, 1);
       object->collision_position = object->position;
       object->initial_position = object->position;
       plr_lastpos = object->collision_position;
@@ -549,10 +549,11 @@ struct Unk0042AiSys {
 // GLOBAL: LEGOBATMAN 0x009cac1c
 extern i32 g_unk009cac1c;
 struct Slot006a7200;
-struct AIGROUP;
+struct AIGROUP_s;
+struct APIOBJECT_s;
 typedef struct APIOBJECT_s APIOBJECT;
 Slot006a7200 *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
-void AddToAIGroup(AIGROUP *group, APIOBJECT *object);
+void AddToAIGroup(AIGROUP_s *group, APIOBJECT_s *object);
 
 // FUNCTION: LEGOBATMAN 0x0042d990
 void InitAICreatures(AISYS_s *system_) {
@@ -614,7 +615,7 @@ void InitAICreatures(AISYS_s *system_) {
                              object->character->game->run_speed);
       }
       if (group != 0) {
-        AddToAIGroup((AIGROUP *)group, (APIOBJECT *)object);
+        AddToAIGroup((AIGROUP_s *)group, (APIOBJECT_s *)object);
       }
       object->area334 = creature->locator;
       object->locator338 = creature->respawn_locator;
@@ -662,9 +663,8 @@ struct Unk42de40 {
   unsigned char type;
 };
 extern f32 FRAMETIME;
-extern Unk42de40 *Player[8];
+extern JObj *g_ab3964;
 struct JObj;
-extern JObj *g_unk00ab3964;
 
 struct Unk42ddb0Fl {
   u32 f0;
@@ -725,7 +725,7 @@ void DropInOutCode(Unk42de40 *o) {
       if (o->type == 0x24) {
         Unk42de40 *p = Player[0];
         if (o == p)
-          p = ((Unk42de40 *)g_unk00ab3964);
+          p = ((Unk42de40 *)g_ab3964);
         o->pos = p->pos;
       }
       o->type = 0xff;
@@ -815,8 +815,8 @@ struct CHARCONTEXTINFO {
   char pad0[8];
   u64 flags; // 0x08
 };
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936b74
 extern i32 g_unk00936b74;
@@ -1017,9 +1017,10 @@ extern u8 g_unk00936c58[2];
 // GLOBAL: LEGOBATMAN 0x00936c5c
 extern i16 g_unk00936c5c[2];
 // GLOBAL: LEGOBATMAN 0x00936b7c
+extern i8 DropInPendingPlayer;
 i8 g_unk00936b7c = -1;
 // GLOBAL: LEGOBATMAN 0x00936b7d
-i8 g_unk00936b7d = -1;
+i8 DropInConfigurationPlayer = -1;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 
@@ -1035,8 +1036,8 @@ extern i32 BonusWinner;
 extern f32 g_unk0093af98;
 // GLOBAL: LEGOBATMAN 0x0096069c
 extern f32 TOGGLEHOLDTIME;
-struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
+struct TIMER_s;
 extern TIMER_s JoinInTimer;
 
 extern "C" i32 PcInput_GetFirstKeyboardPort(void);
@@ -1151,16 +1152,16 @@ i32 PlayersDropInOut() {
               PcControlInit(2, index, index, 0);
               NewMenuBatte(0x17, 0, -1);
               input_join = 0;
-              g_unk00936b7d = (i8)index;
+              DropInConfigurationPlayer = (i8)index;
             }
           }
         }
       }
     }
-    if (index == g_unk00936b7c) {
+    if (index == DropInPendingPlayer) {
       input_join = 1;
       port = PC_CtrlConfigGetPlayerPort(index);
-      g_unk00936b7c = -1;
+      DropInPendingPlayer = -1;
     }
     if (!((input_join && MiniCutCam == 0) || drop_back_in_timer > 0.0f ||
           force_join || index == -1)) {

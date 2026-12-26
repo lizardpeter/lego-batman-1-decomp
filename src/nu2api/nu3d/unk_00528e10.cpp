@@ -44,7 +44,7 @@ void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 
 extern char g_unk_0094c078;
-extern i32 g_unk_009d58f4;
+extern i32 g_unk009d58f4;
 extern CNuConsole g_nuConsole;
 void FUN_006ef490(void);
 
@@ -78,7 +78,7 @@ i32 *Unk_00528e50_s::Get() { return &value; }
 // FUNCTION: LEGOBATMAN 0x00528e60
 void FUN_00528e60(i32 a, i32 b) {
   if (g_unk_0094c078 == 0) {
-    g_unk_009d58f4 = NuThreadCreateCriticalSection();
+    g_unk009d58f4 = NuThreadCreateCriticalSection();
   }
   g_d3dCoreGrab.FUN_0052e2d0();
   nu_keyboard_owner.Initialize((HWND)a, (HINSTANCE)b);
@@ -221,19 +221,19 @@ i32 Unk_005290b0(void) { return g_d3dCoreGrab.pp.BackBufferHeight; }
 
 // FUNCTION: LEGOBATMAN 0x005290c0
 extern "C" void NudxFw_D3DBeginCriticalSection(void) {
-  NuThreadCriticalSectionBegin(g_unk_009d58f4);
+  NuThreadCriticalSectionBegin(g_unk009d58f4);
 }
 
 // FUNCTION: LEGOBATMAN 0x005290d0
 extern "C" void NudxFw_D3DEndCriticalSection(void) {
-  NuThreadCriticalSectionEnd(g_unk_009d58f4);
+  NuThreadCriticalSectionEnd(g_unk009d58f4);
 }
 
 bool NuIsCriticalSectionLocked(i32 cs);
 
 // FUNCTION: LEGOBATMAN 0x005290e0
 u8 NudxFw_IsD3DCriticalSectionLocked(void) {
-  return NuIsCriticalSectionLocked(g_unk_009d58f4);
+  return NuIsCriticalSectionLocked(g_unk009d58f4);
 }
 
 // FUNCTION: LEGOBATMAN 0x005290f0
@@ -484,7 +484,7 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
   PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)ramp);
 }
 
-extern i32 g_unk009d5900;
+extern int g_unk009d5900;
 
 struct GammaRampView {
   unsigned short red[256];
@@ -506,9 +506,9 @@ void SetGamma_005299b0(f32 gamma) {
     v &= (v <= 0) - 1;
     ramp.blue[i] = ramp.green[i] = ramp.red[i] = (unsigned short)v;
   }
-  NuThreadCriticalSectionBegin(g_unk_009d58f4);
+  NuThreadCriticalSectionBegin(g_unk009d58f4);
   PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)&ramp);
-  NuThreadCriticalSectionEnd(g_unk_009d58f4);
+  NuThreadCriticalSectionEnd(g_unk009d58f4);
 }
 
 // D3DSURFACE_DESC

@@ -924,8 +924,8 @@ struct CableTargetWorld {
   i32 level;  // 0x12c
   i32 level2; // 0x130
 };
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
@@ -945,7 +945,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
                            f32 radius) {
   f32 radius_squared = radius * radius;
   CableTargetView *nearest = 0;
-  CableTargetView *candidate = (CableTargetView *)((CableTargetView *)Obj);
+  CableTargetView *candidate = (CableTargetView *)Obj;
   f32 nearest_distance = 100000000.0f;
   nuvec_s minimum;
   nuvec_s maximum;

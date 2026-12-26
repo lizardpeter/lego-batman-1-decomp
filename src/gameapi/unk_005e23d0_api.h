@@ -3,7 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct AIPATHCNX;
+struct AIPATHCNX_s;
 struct ClimbInfo005e4c60;
 struct RotSeekView;
 struct Unk005e2c60Obj;
@@ -23,5 +23,5 @@ i32 FUN_005e4080(Unk5e4080Obj *o, u16 input);
 void FUN_005e4500(Unk5e4500Obj *o);
 i32 Unk_ClimbVelocity_005e4790(Unk5e4790Obj *o);
 void ClimbObject_FindNormal(char *p);
-void AddClimbHelper(World005e4c60 *world, AIPATHCNX *connection,
+void AddClimbHelper(World005e4c60 *world, AIPATHCNX_s *connection,
                     ClimbInfo005e4c60 *info);

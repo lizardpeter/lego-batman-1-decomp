@@ -25,13 +25,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Shared tools
+        run: git submodule update --init --depth 1 tools/decomp-tools
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Tools
         run: |
           sudo apt-get update -q >/dev/null
-          sudo apt-get install -y -q p7zip-full msitools cabextract unzip lld llvm >/dev/null
+          sudo apt-get install -y -q lld llvm >/dev/null
           pip install -q -r tools/requirements.txt
           curl -sSfL --retry 3 -o wibo https://github.com/decompals/wibo/releases/download/1.3.0/wibo-i686
           python3 -c "import base64,hashlib,sys; sys.exit(base64.b64encode(hashlib.sha256(open('wibo','rb').read()).digest()).decode() != 'DIRRDxjTI2dx0xhlkAs8+ZkRVB8cLNoolfm+KHyr4ZE=')"
@@ -40,14 +42,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: &toolchain |
-            toolchain/vc8
-            toolchain/vc8-rtm
-            toolchain/winsdk6
+            toolchain/msvc8
+            toolchain/msvc8-rtm
             toolchain/dxsdk
-          key: toolchain-${{ hashFiles('tools/vc8.sh', 'tools/dxsdk.sh', 'tools/compiler.sha256') }}
+          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py') }}
       - name: Compiler and DirectX SDK
         if: steps.toolchain.outputs.cache-hit != 'true'
-        run: make vc8 dxsdk && rm -rf toolchain/dist
+        run: make vc8
       - name: Every function against the original
         run: python3 tools/manifest.py verify -s
       - name: Generated tables

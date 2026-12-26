@@ -28,20 +28,20 @@ void Unk_InlineUser_005f7790(f32 *v, f32 a, i32 i) {
 
 extern char **PDebNameList;
 
-extern i32 part_debris_count;
+extern i32 PDEBCOUNT;
 
 // from saga-pc legoapi/parts.c
 // FUNCTION: LEGOBATMAN 0x005f7860
 void InitPartTable(char **names) {
   i32 count = 0;
-  part_debris_count = count;
+  PDEBCOUNT = count;
   PDebNameList = names;
   if (names != NULL && *names != NULL) {
     while (*names != NULL) {
       names++;
       count++;
     }
-    part_debris_count = count;
+    PDEBCOUNT = count;
   }
 }
 

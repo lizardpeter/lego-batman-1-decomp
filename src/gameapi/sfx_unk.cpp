@@ -54,7 +54,7 @@ i32 NuFileExists(char *name);
 
 #include "../nu2api/numath/numtx.h"
 
-extern f32 debris_time_increment;
+extern f32 g_debrisSetterF32;
 
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
@@ -530,11 +530,9 @@ extern i32 DebrisArenaInitialized;
 // GLOBAL: LEGOBATMAN 0x00a28cb0
 extern i32 maxdebkeys;
 // GLOBAL: LEGOBATMAN 0x00a28cb4
-extern i32 EDPP_MAX_TYPES;
+extern i32 debinf_count;
 // GLOBAL: LEGOBATMAN 0x00a0f9d0
-extern DEBRIS_CHUNK_CONTROL *debris_chunk_controls;
-// GLOBAL: LEGOBATMAN 0x00a28cc0
-extern DEBRISKEY *debkeydata;
+DEBRIS_CHUNK_CONTROL *debris_chunk_controls;
 // GLOBAL: LEGOBATMAN 0x00a28ca0
 extern i16 *freedebkeys;
 // GLOBAL: LEGOBATMAN 0x00a28cbc
@@ -551,7 +549,7 @@ extern DebCollEntry *spherecolldata;
 extern DebCollEntry *toruscolldata;
 struct DebScale;
 // GLOBAL: LEGOBATMAN 0x00a28cc8
-extern DebScale *debscale;
+DebScale *debscale;
 // GLOBAL: LEGOBATMAN 0x0095ded4
 extern i32 EDPP_SCALE_TYPES;
 // GLOBAL: LEGOBATMAN 0x0095da90
@@ -671,7 +669,7 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   }
   debris_setup_called = 1;
   maxdebkeys = key_count;
-  EDPP_MAX_TYPES = effect_count;
+  debinf_count = effect_count;
   DebrisArenaInitialized = 1;
   NuRegisterEndFrameCallBackFn(DebrisProcessTimeSlip);
   buffer->addr = (buffer->addr + 15) & ~15;
@@ -694,9 +692,9 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   freedebkeys = (i16 *)buffer->addr;
   buffer->addr += maxdebkeys * sizeof(i16);
   effecttypes = (DEBRIS_INFO *)buffer->addr;
-  buffer->addr += EDPP_MAX_TYPES * sizeof(DEBRIS_INFO);
+  buffer->addr += debinf_count * sizeof(DEBRIS_INFO);
   debtab = (DEBRIS_INFO **)buffer->addr;
-  buffer->addr += EDPP_MAX_TYPES * sizeof(DEBRIS_INFO *);
+  buffer->addr += debinf_count * sizeof(DEBRIS_INFO *);
   DmaDebTypes = (struct debris_part_header_s **)buffer->addr;
   buffer->addr += EDPP_MAX_DMADEBTYPES * sizeof(void *);
   spherecolldata = (DebCollEntry *)buffer->addr;
@@ -707,8 +705,8 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   buffer->addr += EDPP_SCALE_TYPES * 12;
   memset(freedebkeys, 0, maxdebkeys * sizeof(i16));
   memset(debkeydata, 0, maxdebkeys * sizeof(DEBRISKEY));
-  memset(effecttypes, 0, EDPP_MAX_TYPES * sizeof(DEBRIS_INFO));
-  memset(debtab, 0, EDPP_MAX_TYPES * sizeof(DEBRIS_INFO *));
+  memset(effecttypes, 0, debinf_count * sizeof(DEBRIS_INFO));
+  memset(debtab, 0, debinf_count * sizeof(DEBRIS_INFO *));
   memset(debscale, 0, EDPP_SCALE_TYPES * sizeof(u32));
   for (i = 0; i < maxdebkeys; ++i) {
     spherecolldata[i].key_index = i;
@@ -795,7 +793,7 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
     debtab[i]->texture_v0 += 524288.0;
     debtab[i]->texture_v1 += 524288.0;
   }
-  for (i = 0; i < EDPP_MAX_TYPES; ++i) {
+  for (i = 0; i < debinf_count; ++i) {
     effecttypes[i].native_data = NULL;
   }
   freeDmaDebType = 0;
@@ -1276,7 +1274,7 @@ void DebrisSetFacing(i32 index, u8 val, i16 rot_x, i16 rot_y) {
   }
 }
 
-extern i32 EDPP_MAX_TYPES;
+extern i32 debinf_count;
 extern DEBRIS_INFO *g_debrisInfo_a28cbc;
 
 typedef struct DebScale {
@@ -1309,7 +1307,7 @@ extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
   if (effect_index < 1) {
     return -1;
   }
-  if (effect_index > EDPP_MAX_TYPES) {
+  if (effect_index > debinf_count) {
     return -1;
   }
   if (debtab[effect_index] == NULL) {
@@ -1352,7 +1350,7 @@ extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
       }
       closest_index = effect_index;
       closest_distance = ratio;
-      for (i = 1; i < EDPP_MAX_TYPES; ++i) {
+      for (i = 1; i < debinf_count; ++i) {
         if (debtab[i] != NULL && debtab[i]->base_effect_index == effect_index) {
           ratio = NuFdiv(requested_scale, debtab[i]->scale);
           distance = ratio <= 1.0f ? 1.0f - ratio : ratio - 1.0;
@@ -1365,7 +1363,7 @@ extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
       if (closest_index != 0 && closest_distance < (f64)0.1f) {
         result = closest_index;
       } else {
-        for (i = 1; i < EDPP_MAX_TYPES; ++i) {
+        for (i = 1; i < debinf_count; ++i) {
           if (debtab[i] == NULL) {
             result = i;
             debtab[result] = &g_debrisInfo_a28cbc[result];
@@ -1425,7 +1423,7 @@ i32 FUN_0057c640(i32 effect_index, i32 r, i32 g, i32 b) {
   if (effect_index < 1) {
     return -1;
   }
-  if (effect_index > EDPP_MAX_TYPES) {
+  if (effect_index > debinf_count) {
     return -1;
   }
   if (debtab[effect_index] == NULL) {
@@ -1438,7 +1436,7 @@ i32 FUN_0057c640(i32 effect_index, i32 r, i32 g, i32 b) {
     }
   }
   result = 0;
-  for (i = 1; i < EDPP_MAX_TYPES; ++i) {
+  for (i = 1; i < debinf_count; ++i) {
     if (debtab[i] == NULL) {
       result = i;
       debtab[i] = &g_debrisInfo_a28cbc[i];
@@ -1488,10 +1486,9 @@ extern i32 forced_debris_thinning;
 extern f32 debris_thinning_level;
 // GLOBAL: LEGOBATMAN 0x009e89a4
 extern i32 freedebkeyptr;
-// GLOBAL: LEGOBATMAN 0x00a28cb0
-extern i32 maxdebkeys;
 // GLOBAL: LEGOBATMAN 0x009696f0
-extern NUMTX numtx_identity;
+struct numtx_s;
+extern numtx_s numtx_identity;
 f32 CameraEmitterDistance(NUVEC *position);
 void DebrisEmitterOrientationMtx(i32 handle, NUMTX *source);
 void DebrisProcessSpheres(DEBRISPARTICLE *particle, f32 time,
@@ -1543,8 +1540,7 @@ extern "C" void AddVariableShotDebrisEffectTimed5(
   debris_particle_chunk_s *last_chunk;
 
   if (debris_suspended != 0 || update_debris_enabled == 0 ||
-      effect_index == -1 || effect_index == 0 ||
-      effect_index >= EDPP_MAX_TYPES) {
+      effect_index == -1 || effect_index == 0 || effect_index >= debinf_count) {
     return;
   }
   DebrisInfoLock(effect_index);
@@ -1812,7 +1808,7 @@ void AddVariableShotDebrisEffectMtx4(i32 effect, NUVEC *position,
                                      NUMTX *particle_orientation, u16 priority,
                                      i8 flags) {
   AddVariableShotDebrisEffectTimed5(
-      effect, position, momentum, NULL, count * 30, debris_time_increment,
+      effect, position, momentum, NULL, count * 30, g_debrisSetterF32,
       emitter_orientation, particle_orientation, priority, flags);
 }
 
@@ -1876,10 +1872,11 @@ void AddVariableShotDebrisEffectMtx3(i32 effect, NUVEC *position,
     break;
   }
   AddVariableShotDebrisEffectTimed5(
-      effect, position, momentum, NULL, count * 30, debris_time_increment,
+      effect, position, momentum, NULL, count * 30, g_debrisSetterF32,
       emitter_orientation, particle_orientation, priority, 0);
 }
 
+struct nuvec_s;
 extern nuvec_s nuvec_zero;
 
 // from saga-pc gameapi/gameliball.cpp
@@ -1950,8 +1947,6 @@ i32 AddScaledVariableShotDebrisEffect1(i32 effect, NUVEC *position, i32 count,
   }
   return scaled;
 }
-
-extern nuvec_s nuvec_zero;
 
 // FUNCTION: LEGOBATMAN 0x0057d750
 i32 AddScaledVariableShotDebrisEffect2(i32 effect, NUVEC *position, i32 count,
@@ -2054,8 +2049,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
   i32 key_index;
   f32 now;
   newly_allocated = 0;
-  if (effect_index == -1 || effect_index == 0 ||
-      effect_index >= EDPP_MAX_TYPES) {
+  if (effect_index == -1 || effect_index == 0 || effect_index >= debinf_count) {
     return;
   }
   DebrisInfoLock(effect_index);

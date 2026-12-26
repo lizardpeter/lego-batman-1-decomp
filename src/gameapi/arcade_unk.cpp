@@ -185,7 +185,8 @@ struct ArcGCData {
   char pad22c[0x240 - 0x22c];
 };
 struct ArcPlayer;
-extern ArcPlayer *Player[2];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 extern ADDGAMEMSG AddGameMsg_Default;
 struct CHARACTERDATA_s;
 extern CHARACTERDATA_s *CDataList;
@@ -270,7 +271,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     Arcade_NeedTwoPlayers_Scale = 1.5f;
     return;
   }
-  character_id = *(i16 *)((char *)Player[player_index] + 0x15b0);
+  character_id = *(i16 *)((char *)((ArcPlayer *)Player[player_index]) + 0x15b0);
   icon = ((ArcCData *)CDataList)[character_id].icon_model;
   if (icon == -1) {
     return;
@@ -335,7 +336,6 @@ struct ArcThreshold {
 struct ArcadeMode_004de8f0;
 extern ArcadeMode_004de8f0 g_unk0093f4f4[];
 extern signed char g_unk0093f550;
-extern ArcPlayer *Player[2];
 // GLOBAL: LEGOBATMAN 0x00966914
 static f32 g_unk00966914 = 1.0f;
 
@@ -349,22 +349,23 @@ void Arcade_AIKilled(i32 p) {
     if (Players_BothActive()) {
       g_unk00aca448[p] += 1;
       PlaySfx("env_padLight_on", NULL);
-      if (Player[p] && Player[p]->b88) {
-        Player[p]->b88->f4 = 1.5f;
+      if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
+        ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
       }
       if (g_unk00aca448[p] >=
           ((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].threshold) {
         Arcade_AwardPoint(p, 0, 0);
         g_unk00aca448[0] = 0;
         g_unk00aca448[1] = 0;
-        if (Player[p == 0] && Player[p == 0]->b88) {
-          Player[p == 0]->b88->f4 = 1.5f;
+        if (((ArcPlayer *)Player[p == 0]) &&
+            ((ArcPlayer *)Player[p == 0])->b88) {
+          ((ArcPlayer *)Player[p == 0])->b88->f4 = 1.5f;
         }
       }
     } else {
       GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      if (Player[p] && Player[p]->b88) {
-        Player[p]->b88->f4 = 1.5f;
+      if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
+        ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
       }
       g_unk00966914 = 1.5f;
     }
@@ -381,7 +382,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     return;
   }
   if (Players_BothActive()) {
-    object = Player[player_index];
+    object = (ArcPlayer *)Player[player_index];
     if (object == NULL || object->b88 == NULL) {
       return;
     }
@@ -391,11 +392,11 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);
-    object = Player[0];
+    object = (ArcPlayer *)Player[0];
     if (object != NULL && object->b88 != NULL) {
       object->b88->count = 0;
     }
-    object = Player[1];
+    object = (ArcPlayer *)Player[1];
     if (object != NULL && object->b88 != NULL) {
       object->b88->count = 0;
     }
@@ -404,7 +405,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     } else {
       other = 0;
     }
-    object = Player[other];
+    object = (ArcPlayer *)Player[other];
     if (object != NULL && object->b88 != NULL) {
       object->b88->f4 = 1.5f;
     }

@@ -121,11 +121,11 @@ struct TagWorld00637c00 {
 };
 // GLOBAL: LEGOBATMAN 0x00acde98
 TagEntry00637c00 g_unk00acde98[8];
+i32 g_unk00ace068;
 // GLOBAL: LEGOBATMAN 0x00ace074
 void (*g_unk00ace074)(GameObject_s *obj);
 // GLOBAL: LEGOBATMAN 0x00ace078
 i32 (*g_unk00ace078)(void *obj);
-i32 g_unk00ace068;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -142,10 +142,10 @@ extern const f32 g_unk0085948c;
 
 extern i32 g_unk00965484;
 extern i32 HIGHGAMEOBJECT;
-struct GameObject_s;
 extern GameObject_s *Obj;
+struct GameObject_s;
 extern f32 g_unk00965488;
-extern char *Player[];
+extern GameObject_s *Player[8];
 
 // GLOBAL: LEGOBATMAN 0x00960544
 extern i32 g_unk00960544;
@@ -218,7 +218,7 @@ char *Tag_FindGameObject_TRANSFER(char *me) {
     if (g_unk00965484 == 3) {
       o = ((char *)Obj) + i * 0x1648;
     } else {
-      o = Player[i];
+      o = (char *)Player[i];
     }
     if (o != 0 && (*(u32 *)(o + 0x1fc) & 1) && (*(u32 *)(o + 0x1fc) & 0x1000) &&
         o != me && *(u8 *)(o + 0x257) == 0 && !(*(u8 *)(o + 0x9ed) & 2) &&
@@ -429,8 +429,8 @@ void FUN_00637e50(i32 restore_progress) {
       takeover[i].object->current_hp = takeover[i].hitpoints;
       GameObject_s *controller;
       if (!(takeover[i].contact_index != 0xff &&
-            (controller = (GameObject_s *)Player[takeover[i].contact_index]) !=
-                0)) {
+            (controller = (GameObject_s *)((
+                 char **)Player)[takeover[i].contact_index]) != 0)) {
         SnapCreaturePos(takeover[i].object, &takeover[i].position,
                         takeover[i].heading, 0, 1);
       } else {
@@ -550,7 +550,7 @@ void FUN_006381c0(i32 effect0, i32 effect1, i32 count) {
   f32 phase;
   TAG_TRANSFER *transfer = Tag_Transfer;
   for (i32 player = 0; player < 2; ++player, ++transfer) {
-    if (Player[player] == 0) {
+    if (((char *)Player[player]) == 0) {
       transfer->elapsed = Tag_TransferResetTimer;
       continue;
     }
@@ -569,7 +569,8 @@ void FUN_006381c0(i32 effect0, i32 effect1, i32 count) {
       NUVEC to;
       TagGetPoint((char *)transfer->source, &from,
                   transfer->height_fraction[particle]);
-      TagGetPoint(Player[player], &to, transfer->height_fraction[particle]);
+      TagGetPoint((char *)Player[player], &to,
+                  transfer->height_fraction[particle]);
       if (particle == 1) {
         phase = NuSinApprox((i32)(phase * 16384.0));
       } else if (particle == 2) {
@@ -676,7 +677,7 @@ i32 FUN_00638620(char *obj, char *player) {
 
 extern f32 FRAMETIME;
 extern i32 g_unk00960e4c;
-extern char *Player[];
+
 void Hint_SetComplete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x006386f0
@@ -701,7 +702,7 @@ void FUN_006386f0(char *obj, i32 flag) {
       *(u32 *)(obj + 0x9e4) |= 0x40;
       ReleaseTakeOver((GameObject_s *)obj, 1);
       if (idx != -1) {
-        char *pl = Player[idx];
+        char *pl = (char *)Player[idx];
         if (pl != 0 && g_unk0096049c != -1 &&
             *(i8 *)(pl + 0x9db) == g_unk0096049c) {
           i32 a = *(u16 *)(pl + 0x5a);
@@ -727,7 +728,7 @@ extern i32 g_unk00960e48;
 // FUNCTION: LEGOBATMAN 0x00638860
 i32 FUN_00638860(i16 *sfx) {
   for (i32 i = 0; i < 8; i++) {
-    char *obj = Player[i];
+    char *obj = (char *)Player[i];
     if (obj != 0 && (*(u8 *)(obj + 0x1fc) & 0x80) &&
         *(i32 *)(obj + 0x1158) != 0) {
       char *info = *(char **)(obj + 0x54);

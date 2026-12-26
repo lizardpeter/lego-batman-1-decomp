@@ -1568,7 +1568,7 @@ struct StatusMiniKitRow64 {
   char pad4[0x3c - 4];
 };
 // GLOBAL: LEGOBATMAN 0x00ad12c0
-extern StatusLighting64 g_unk00ad12c0;
+StatusLighting64 g_unk00ad12c0;
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x009657e8
 extern nuvec_s PanelLightingColours[3];
@@ -1768,8 +1768,6 @@ struct EDATA_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c0
 extern EDATA_s *EDataList;
 struct AREASAVE_s;
-// GLOBAL: LEGOBATMAN 0x00aca594
-extern AREASAVE_s *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00ad6974
 extern i32 menu_flash;
 // GLOBAL: LEGOBATMAN 0x00ad7314
@@ -1844,7 +1842,7 @@ void FUN_0064f500(StatusPacket64 *packet, i32 selected, f32 alpha) {
   i32 labels[2];
   labels[1] = -1;
   u32 flags = packet->flags;
-  StatusArea64 *areas = ((StatusArea64 *)ADataList);
+  StatusArea64 *areas = (StatusArea64 *)ADataList;
   if ((flags & 0x100) != 0) {
     labels[0] = label_a;
     labels[1] = prompt;
@@ -2015,13 +2013,11 @@ f32 g_unk00966b88 = 0.5f;
 // GLOBAL: LEGOBATMAN 0x00966b8c
 f32 g_unk00966b8c = -0.425f;
 // GLOBAL: LEGOBATMAN 0x0099e3cc
-extern f32 g_unk0099e3cc;
+extern f32 MENUDY;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
 extern f32 MenuTextScale;
 // GLOBAL: LEGOBATMAN 0x00ad6974
 extern i32 menu_flash;
-// GLOBAL: LEGOBATMAN 0x00ad7314
-extern f32 menu_pulsate;
 // GLOBAL: LEGOBATMAN 0x00ad7355
 extern u8 MENUFLASH0R;
 // GLOBAL: LEGOBATMAN 0x0099e3d7
@@ -2055,7 +2051,8 @@ extern i32 g_unk0096772c;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x00966b44
-f32 g_unk00966b44 = 6.0f; // GLOBAL: LEGOBATMAN 0x00966b50
+f32 g_unk00966b44 = 6.0f;
+// GLOBAL: LEGOBATMAN 0x00966b50
 f32 g_unk00966b50 = 0.5f;
 extern f32 FadeSysFade;
 extern i32 g_unk0085ad44;
@@ -2093,7 +2090,7 @@ void DrawStatusScreen(void) {
     char *labels[2];
     labels[0] = TTab[*g_unk00a95834];
     labels[1] = PCString64(1);
-    f32 y = g_unk00966b8c - g_unk0099e3cc * 0.5;
+    f32 y = g_unk00966b8c - MENUDY * 0.5;
     for (i32 option = 0; option < 2; ++option) {
       i32 red;
       i32 green;
@@ -2123,7 +2120,7 @@ void DrawStatusScreen(void) {
       }
       Text3D(labels[option], g_unk00966b88, y, 1.0f, MenuTextScale,
              MenuTextScale, MenuTextScale, 0, red, green, blue);
-      y += g_unk0099e3cc;
+      y += MENUDY;
     }
     return;
   }
@@ -2304,7 +2301,7 @@ extern i32 g_unk00ab0878[];
 // GLOBAL: LEGOBATMAN 0x00ab087c
 extern u32 g_unk00ab087c;
 // GLOBAL: LEGOBATMAN 0x00ab089c
-extern i32 ResetBits;
+extern u32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00aca570
 extern i32 g_unk00aca570;
 struct LEVELDATA_s;
@@ -2603,18 +2600,12 @@ void FUN_00650790(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x0085ad44
 extern i32 g_unk0085ad44;
 
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8a8
 extern LEVELDATA_s *TITLES_LDATA;
-// GLOBAL: LEGOBATMAN 0x009cca78
-extern f32 CoinTotalScale;
 // GLOBAL: LEGOBATMAN 0x00ad12b8
 extern i32 g_unk00ad12b8;
 // GLOBAL: LEGOBATMAN 0x0096030c

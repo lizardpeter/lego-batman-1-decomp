@@ -100,10 +100,10 @@ struct GMemPool;
 struct GMemPool;
 struct GMemPool;
 // GLOBAL: LEGOBATMAN 0x00ad7584
-extern GMemPool *g_unk00ad7584;
+extern GMemPool *g_Unk00ad7584;
 
 // FUNCTION: LEGOBATMAN 0x006c9080
-void Unk_006c9080(GMemPool *alloc) { g_unk00ad7584 = (GMemPool *)alloc; }
+void Unk_006c9080(GMemPool *alloc) { g_Unk00ad7584 = (GMemPool *)alloc; }
 
 // GLOBAL: LEGOBATMAN 0x00ad7520
 i32 g_unk00ad7520;
@@ -127,10 +127,10 @@ void Unk_006c9090(i32 a, i32 b, i32 c, i32 d) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7540
-extern i32 g_unk00ad7540;
+extern i32 g_cutAnyFlagged_ad7540;
 
 // FUNCTION: LEGOBATMAN 0x006c90c0
-i32 Unk_006c90c0(void) { return g_unk00ad7540; }
+i32 Unk_006c90c0(void) { return g_cutAnyFlagged_ad7540; }
 
 struct FlagNodeView {
   FlagNodeView *next;
@@ -166,7 +166,7 @@ struct Unk006c9110CutScene {
 // FUNCTION: LEGOBATMAN 0x006c9110
 void instNuGCutSceneResetCamLock(Unk006c9110CutScene *cs) {
   if (cs != NULL && cs->target != NULL && cs->target->unk9 >= 0) {
-    g_unk00ad7555 = 0;
+    CutSceneCameraCTRL = 0;
   }
 }
 
@@ -1008,13 +1008,13 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
       *arena += *count * 4;
       memset((void *)out->data, 0, *count * 4);
     } else {
-      out = (Unk006c9ca0Out *)g_unk00ad7584->FUN_00589260(
+      out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
           0x10, 1,
           (i32) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn."
                 "cpp",
           0xbb4);
-      out->data = (u32)g_unk00ad7584->FUN_00589260(
+      out->data = (u32)g_Unk00ad7584->FUN_00589260(
           *count * 4, 1,
           (i32) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn.cpp",

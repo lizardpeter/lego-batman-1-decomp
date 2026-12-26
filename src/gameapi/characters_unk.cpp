@@ -418,7 +418,7 @@ struct IconObjTab {
 };
 struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
-extern LEVELOBJECT *IconObjTabList;
+extern LEVELOBJECT *ObjTabList;
 struct nugscn_s;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
@@ -448,12 +448,12 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
   saved = g_unk00acb844;
   g_unk00acb844 = 0;
   drawcharicon_i_panel = -1;
-  if (((IconObjTab *)IconObjTabList) == 0 || world == 0)
+  if (((IconObjTab *)ObjTabList) == 0 || world == 0)
     return;
   if (special_index != -1) {
     if (saved != 0)
       NuSpecialFind(things_scene, &local,
-                    ((IconObjTab *)IconObjTabList)[special_index].name, 1);
+                    ((IconObjTab *)ObjTabList)[special_index].name, 1);
     else
       local = *(NUHSPECIAL *)(world->specials + special_index * 0x10);
     if (NuSpecialExistsFn(&local)) {
@@ -484,7 +484,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
     if (name != 0 && name->text != 0) {
       scene = IconScene_FindById(id);
       if (scene != 0) {
-        NuStrCpy(path, ((IconObjTab *)IconObjTabList)[idx].name);
+        NuStrCpy(path, ((IconObjTab *)ObjTabList)[idx].name);
         NuStrCat(path, name->text);
         NuSpecialFind(scene, &local, path, 1);
         goto check;
@@ -494,13 +494,12 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
       if (id != -1) {
         scene = IconScene_FindById(id);
         if (scene != 0) {
-          NuSpecialFind(scene, &local, ((IconObjTab *)IconObjTabList)[idx].name,
-                        1);
+          NuSpecialFind(scene, &local, ((IconObjTab *)ObjTabList)[idx].name, 1);
           goto check;
         }
       }
-      NuSpecialFind(things_scene, &local,
-                    ((IconObjTab *)IconObjTabList)[idx].name, 1);
+      NuSpecialFind(things_scene, &local, ((IconObjTab *)ObjTabList)[idx].name,
+                    1);
     } else {
       local = *(NUHSPECIAL *)(world->specials + idx * 0x10);
     }
@@ -747,10 +746,11 @@ struct HOSEOBJ_s {
   f32 hose_width;                 // 0x11d4
 };
 
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00acb814
-NUMTL *g_hoseMtl;
+numtl_s *g_hoseMtl;
 // GLOBAL: LEGOBATMAN 0x00acb818
-NUMTL *g_hoseMtlTextured;
+numtl_s *g_hoseMtlTextured;
 // GLOBAL: LEGOBATMAN 0x00963fb4
 i32 g_hoseUseCharTexture = 1;
 

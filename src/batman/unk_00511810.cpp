@@ -8,9 +8,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
 
+struct AIPATH_s;
 #include "../gameapi/utilities_unk_api.h"
 #include "aiconditions_unk_api.h"
-
 // FUNCTION: LEGOBATMAN 0x00511810
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -68,7 +68,7 @@ void FUN_00511870(WORLDINFO_s *world) {
   }
   g_unk009cf568->position.y =
       GameShadow(NULL, &g_unk009cf568->position, 0.2f, -1);
-  AISysGetPathPos2(world->aiSys2bf8, &g_unk009cf568->position,
+  AISysGetPathPos2((AISYS_s *)world->aiSys2bf8, &g_unk009cf568->position,
                    (AIPATHINFO_s *)g_unk009cf568->path_info,
                    &g_unk009cf568->position, NULL, 0xff);
 }

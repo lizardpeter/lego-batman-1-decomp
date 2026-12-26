@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import coff  # noqa: E402
+import match  # noqa: E402,F401  (puts the shared tools on the path)
+from vc8 import coff  # noqa: E402
 from fetch_originals import digest  # noqa: E402
 
 EXE = ROOT / "orig/LEGOBatmanDemo.exe"

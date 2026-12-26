@@ -93,7 +93,7 @@ extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00ad2a58
 nuhspecial_s g_puzzleTarget;
 // GLOBAL: LEGOBATMAN 0x00ad2a64
-extern nuhspecial_s g_puzzleGlow;
+nuhspecial_s g_puzzleGlow;
 
 // FUNCTION: LEGOBATMAN 0x006763f0
 void Puzzle_PreLoad(void *world_ptr, void *unused) {

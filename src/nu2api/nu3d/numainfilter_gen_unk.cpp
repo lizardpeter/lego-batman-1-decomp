@@ -33,7 +33,7 @@ extern "C" void PCDeviceCreateVertexDeclaration(const void *elements,
                                                 void **out);
 i32 Unk006fc310(i32 count, ...);
 
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 extern u8 g_unk00895b70[], g_unk00895ca0[], g_unk00895d50[], g_unk00895eb8[];
 extern u8 g_unk008960a8[], g_unk00896208[], g_unk008962e0[], g_unk00896708[];
 extern u8 g_unk00896838[], g_unk008969a8[], g_unk00896a58[], g_unk00896b08[];
@@ -42,24 +42,25 @@ extern u8 g_unk00897090[], g_unk008971b8[], g_unk008972b0[], g_unk008974f0[];
 extern u8 g_unk00897590[], g_unk008731b8[], g_unk008733b0[], g_unk00873458[];
 extern u8 g_unk009a1df8[], g_unk009a1dd8[], g_unk009a1db8[], g_unk009a1a80[];
 extern i32 g_unk029dcd58, g_unk029dcd5c, g_unk029dcd60, g_unk029dcd64;
-extern i32 g_unk029dcd68, g_unk029dcd6c, g_unk029dcd70, g_unk029dcd74;
-extern i32 g_unk029dcd78, g_unk029dcd7c, g_unk029dcd80, g_unk029dcd84;
+i32 g_unk029dcd70;
+extern i32 g_unk029dcd68, g_unk029dcd6c, g_unk029dcd74;
+extern i32 g_unk029dcd78, g_unk029dcd7c_shaders, g_unk029dcd80, g_unk029dcd84;
 extern void *g_unk029dcd88, *g_unk029dcd8c, *g_unk029dcd90;
 extern i32 g_unk029dcd94;
 
 // FUNCTION: LEGOBATMAN 0x006fcc80
 extern "C" void Nu360MtlInit(void) {
   g_unk029dcd58 = Unk006fc310(2, g_unk00895b70, g_unk00895ca0);
-  if (g_unk009d10c4 > 1) {
+  if (PCDeviceHardwareVertexProcessingPC > 1) {
     g_unk029dcd5c = Unk006fc310(2, g_unk00895d50, g_unk00895eb8);
   } else {
     g_unk029dcd5c = Unk006fc310(2, g_unk008960a8, g_unk00896208);
   }
-  if (g_unk009d10c4 > 1) {
+  if (PCDeviceHardwareVertexProcessingPC > 1) {
     g_unk029dcd60 = Unk006fc310(2, g_unk008962e0, g_unk00896838);
   }
   g_unk029dcd64 = Unk006fc310(2, g_unk008962e0, g_unk00896708);
-  if (g_unk009d10c4 >= 4) {
+  if (PCDeviceHardwareVertexProcessingPC >= 4) {
     g_unk029dcd6c = Unk006fc310(2, g_unk00896b98, g_unk00896db8);
     g_unk029dcd68 = Unk006fc310(2, g_unk00896c48, g_unk00896db8);
   } else {
@@ -69,8 +70,8 @@ extern "C" void Nu360MtlInit(void) {
   g_unk029dcd70 = Unk006fc310(2, g_unk008969a8, g_unk00896a58);
   g_unk029dcd74 = Unk006fc310(2, g_unk00873458, g_unk00896b08);
   g_unk029dcd78 = Unk006fc310(2, g_unk00897090, g_unk008971b8);
-  if (g_unk009d10c4 >= 4) {
-    g_unk029dcd7c = Unk006fc310(2, g_unk008731b8, g_unk008972b0);
+  if (PCDeviceHardwareVertexProcessingPC >= 4) {
+    g_unk029dcd7c_shaders = Unk006fc310(2, g_unk008731b8, g_unk008972b0);
     g_unk029dcd80 = Unk006fc310(2, g_unk008731b8, g_unk008733b0);
   }
   g_unk029dcd84 = Unk006fc310(2, g_unk008974f0, g_unk00897590);
@@ -175,17 +176,18 @@ static void Nu3dIncludesMtxFlipZ(NUMTX *matrix) {
 void Unk_InlineUser_006fd1e0(NUMTX *matrix) { Nu3dIncludesMtxFlipZ(matrix); }
 
 #include "../numath/nuvec.h"
-extern nuvec_s g_29f1b4c[6];
+// GLOBAL: LEGOBATMAN 0x029f1b4c
+extern nuvec_s g_credits_v[6];
 
 // FUNCTION: LEGOBATMAN 0x006fd220
 static void SetGlobalsAndCall(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2,
                               nuvec_s *a3, nuvec_s *a4, nuvec_s *a5) {
-  g_29f1b4c[0] = *a0;
-  g_29f1b4c[1] = *a2;
-  g_29f1b4c[2] = *a4;
-  g_29f1b4c[3] = *a1;
-  g_29f1b4c[4] = *a3;
-  g_29f1b4c[5] = *a5;
+  g_credits_v[0] = *a0;
+  g_credits_v[1] = *a2;
+  g_credits_v[2] = *a4;
+  g_credits_v[3] = *a1;
+  g_credits_v[4] = *a3;
+  g_credits_v[5] = *a5;
   NuRndrSetDirectionalLightsPS(a0, a1, a2, a3, a4, a5);
 }
 
@@ -883,7 +885,7 @@ void Unk_006fde30_s::SetSamplerExtra(i32 value) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006fde50
-i32 Unk_006fde50(void) { return g_unk009d10c4; }
+i32 Unk_006fde50(void) { return PCDeviceHardwareVertexProcessingPC; }
 
 // FUNCTION: LEGOBATMAN 0x006fde60
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -2200,7 +2202,6 @@ struct FilterParamsDst {
   u32 d, e;
 };
 
-extern u32 g_unk029f1960;
 struct Unk006ff7c0Filter18 : NuPostFilterGen {
   u8 pad0c[0x14 - 0xc];
   u8 f14; // 0x14
@@ -2220,7 +2221,7 @@ static __inline void Mark6ff1a0(char *base, char *b) {
 
 // FUNCTION: LEGOBATMAN 0x006ff1a0
 void FUN_006ff1a0(i32 flag) {
-  if ((g_unk029f1960 & flag) == 0) {
+  if ((NuPostEffectInitialisedFlags & flag) == 0) {
     return;
   }
   switch (flag) {
@@ -2297,7 +2298,7 @@ void FUN_006ff290(i32 flag) {
 
 // FUNCTION: LEGOBATMAN 0x006ff380
 i32 FUN_006ff380(i32 flag) {
-  if ((g_unk029f1960 & flag) == 0) {
+  if ((NuPostEffectInitialisedFlags & flag) == 0) {
     return 0;
   }
   switch (flag) {
@@ -2475,8 +2476,6 @@ struct Unk6ff9c0Obj {
   void FUN_006e8ce0(i32 a, i32 b);
   void FUN_006e8810(i32 a, i32 b);
 };
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
 void FUN_006e83b0(u32 width, u32 height);
 
 struct Unk6ff680Params {
@@ -2493,7 +2492,7 @@ struct Unk6ff680Dst {
   f32 f0, f4, f8, fc, f10, f14, f18, f1c;
   i32 f20;
 };
-extern Unk6ff680Dst g_unk02a109b0;
+Unk6ff680Dst g_unk02a109b0;
 
 // FUNCTION: LEGOBATMAN 0x006ff680
 void FUN_006ff680(Unk6ff680Params *p) {
@@ -2526,8 +2525,6 @@ void FUN_006ff680(Unk6ff680Params *p) {
 }
 
 void FUN_006f49e0(i32 mode);
-// GLOBAL: LEGOBATMAN 0x029f3dfc
-extern i32 g_unk029f3dfc;
 
 // FUNCTION: LEGOBATMAN 0x006ff7a0
 i32 Unk_006ff7a0(void) { return 0; }
@@ -2598,7 +2595,7 @@ void FUN_006ff7c0(i32 final_pass) {
   PCDeviceSetRenderState(0x1b, 1);
   PCDeviceSetRenderState(7, 1);
   PCDeviceSetRenderState(0x17, 4);
-  g_unk029f3dfc++;
+  NuPostEffectsRan++;
 }
 
 // FUNCTION: LEGOBATMAN 0x006ff9c0
@@ -2907,9 +2904,9 @@ struct UnkPostBlurVec4 {
 };
 void NuTexSetViewport(int x, int y, int w, int h);
 // GLOBAL: LEGOBATMAN 0x02a109d8
-extern f32 g_unk02a109d8; // saga: PostBlurDirectInputBias
+f32 g_unk02a109d8; // saga: PostBlurDirectInputBias
 // GLOBAL: LEGOBATMAN 0x02a109d4
-extern f32 g_unk02a109d4; // saga: PostBlurDirectOutputBias
+f32 g_unk02a109d4; // saga: PostBlurDirectOutputBias
 
 static __forceinline void PostBlurTapSet(UnkPostBlurVec4 *v, f32 x, f32 y,
                                          f32 z, f32 w) {

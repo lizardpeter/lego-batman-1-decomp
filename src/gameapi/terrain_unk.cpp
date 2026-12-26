@@ -605,8 +605,8 @@ void ResetLevSfx(WORLDINFO_s *world);
 extern f32 g_unk00a94738;
 // GLOBAL: LEGOBATMAN 0x00a9637c
 extern i32 g_unk00a9637c;
-struct nugspline_s;
 // GLOBAL: LEGOBATMAN 0x009c61c8
+struct nugspline_s;
 extern nugspline_s *script_spline_selected;
 // GLOBAL: LEGOBATMAN 0x009cced4
 extern i32 g_unk009cced4;
@@ -619,8 +619,8 @@ extern i32 g_unk00a28b4c;
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
-struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
+struct GameObject_s;
 extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00abe178
 extern void (*g_unk00abe178)(WORLDINFO_s *, i32 *, i32 *);
@@ -727,7 +727,7 @@ void WorldInfo_Init(WORLDINFO *world) {
   }
   Doors_Init(world);
   Players_InitPositions(world);
-  (*(void **)&Obj) = world->object_sys->objects;
+  (*(void **)&Obj) = (GameObject_s *)(world->object_sys->objects);
   ClearGameObjects(world->object_sys);
   FUN_005e30f0((Unk5e30f0World *)world, &world->giz_buffer,
                &world->giz_buffer_end);

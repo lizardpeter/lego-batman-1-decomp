@@ -222,7 +222,7 @@ void FadeLoop_DrawObj(float alpha) {
 
 #include "../nu2api/nu3d/nugscn_unk.h"
 
-struct NUGSCN_s *backdrop_scene;
+NUGSCN_s *backdrop_scene;
 
 // GLOBAL: LEGOBATMAN 0x00a97cfc
 f32 g_backdropColourTarget0;
@@ -241,7 +241,7 @@ NUMTL *g_unk00a97ce8;
 // GLOBAL: LEGOBATMAN 0x00a97cec
 NUMTL *g_unk00a97cec;
 // GLOBAL: LEGOBATMAN 0x00a97cf0
-NUMTL *g_unk00a97cf0;
+numtl_s *g_unk00a97cf0;
 
 // FUNCTION: LEGOBATMAN 0x005a3f60
 extern "C" void CreateFadeMaterials(void) {
@@ -425,12 +425,12 @@ void BackDrop_Update(f32 dt) {
   }
 }
 
-i32 g_unk00a97cf8;
 void (*g_unk00a97d48)(f32 *);
+i32 g_unk00a97cf8;
 
 // FUNCTION: LEGOBATMAN 0x005a44e0
 void BackDrop_Draw(f32 alpha, i32 flag) {
-  if (g_unk00a97cf8 != 0) {
+  if (backdrop_scene != 0) {
     if (flag == 0 && g_unk00a97d48 != NULL) {
       g_unk00a97d48(&alpha);
     }
@@ -550,7 +550,7 @@ void FUN_005a4700(char *obj) {
   }
 }
 
-extern f32 g_unk00a97cb4;
+extern f32 DAT_00a97cb4;
 struct numtx_s;
 extern numtx_s *pNuCam;
 
@@ -566,12 +566,12 @@ void FUN_005a4780(nuhspecial_s *sp) {
   mtx.m31 = c[0x34 / 4];
   mtx.m32 = c[0x38 / 4];
   f32 sv8 = DAT_00a97cb8;
-  f32 svc = g_unk00a97cb4;
+  f32 svc = DAT_00a97cb4;
   DAT_00a97cb8 = 0.0f;
   FUN_00409140();
   NuSpecialDrawAt(sp, &mtx);
   DAT_00a97cb8 = sv8;
-  g_unk00a97cb4 = svc;
+  DAT_00a97cb4 = svc;
   FUN_00409140();
 }
 
@@ -889,6 +889,8 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
 
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern i32 pc_aspect_mode;
+// GLOBAL: LEGOBATMAN 0x009d0f00
+extern f32 pc_aspect_3;
 // GLOBAL: LEGOBATMAN 0x00ad7555
 extern u8 CutSceneCameraCTRL;
 // GLOBAL: LEGOBATMAN 0x00ad755c

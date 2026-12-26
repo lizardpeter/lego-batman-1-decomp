@@ -69,7 +69,7 @@ static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 void FUN_006eb080(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
                   nuvec_s *a4, nuvec_s *a5);
 // GLOBAL: LEGOBATMAN 0x029f1b4c
-extern nuvec_s g_unk029f1b4c;
+extern nuvec_s g_credits_v;
 // GLOBAL: LEGOBATMAN 0x029f1b58
 extern nuvec_s g_unk029f1b58;
 // GLOBAL: LEGOBATMAN 0x029f1b64
@@ -87,16 +87,16 @@ extern nuvec_s g_unk029f1ba0;
 // GLOBAL: LEGOBATMAN 0x029f1bac
 extern nuvec_s g_unk029f1bac;
 // GLOBAL: LEGOBATMAN 0x029f1bb8
-extern nuvec_s g_unk029f1bb8;
+nuvec_s g_unk029f1bb8;
 // GLOBAL: LEGOBATMAN 0x029f1bc4
-extern nuvec_s g_unk029f1bc4;
+nuvec_s g_unk029f1bc4;
 // GLOBAL: LEGOBATMAN 0x029f1bd0
-extern nuvec_s g_unk029f1bd0;
+nuvec_s g_unk029f1bd0;
 
 // FUNCTION: LEGOBATMAN 0x00588d90
 static void FUN_00588d90(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
                          nuvec_s *q4, nuvec_s *q5) {
-  g_unk029f1b4c = *q0;
+  g_credits_v = *q0;
   g_unk029f1b58 = *q2;
   g_unk029f1b64 = *q4;
   g_unk029f1b70 = *q1;
@@ -1944,8 +1944,8 @@ extern "C" void *rtlLoadSet(char *path, VARIPTR *buffer, VARIPTR buffer_end) {
   return set;
 }
 
-struct nuvec_s;
 extern nuvec_s LightingUnitDirection;
+struct nuvec_s;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp

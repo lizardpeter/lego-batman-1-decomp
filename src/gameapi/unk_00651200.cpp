@@ -371,7 +371,7 @@ void Credits_Init(void) {
   CreditsTime = 0.0f;
   CreditsFinishedTime = 0.0f;
   CreditsFlag = 0;
-  if (((void *)LastLData) != ((void *)STATUS_LDATA)) {
+  if (LastLData != (void *)STATUS_LDATA) {
     BackDrop_ResetColours();
   }
 }

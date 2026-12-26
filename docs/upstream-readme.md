@@ -1,8 +1,9 @@
 # LB1
 
-[![game code matched](https://img.shields.io/endpoint?url=https://lb1.dev/badge.json&style=for-the-badge)](https://lb1.dev)
-[![data](https://img.shields.io/endpoint?url=https://lb1.dev/badge-data.json&style=for-the-badge)](https://lb1.dev/#exe)
-[![whole exe](https://img.shields.io/endpoint?url=https://lb1.dev/badge-exe.json&style=for-the-badge)](https://lb1.dev/#exe)
+[![exact match](https://lb1.dev/badges/exact.svg)](https://lb1.dev)
+[![functions matched](https://lb1.dev/badges/functions.svg)](https://lb1.dev)
+[![data](https://lb1.dev/badges/data.svg)](https://lb1.dev/#exe)
+[![whole exe](https://lb1.dev/badges/exe.svg)](https://lb1.dev/#exe)
 
 LB1 is a matching decompilation of **LEGO® Batman™: The Videogame** (Windows,
 2008): C and C++ source that the original compiler turns back into the exact
@@ -63,7 +64,7 @@ nix develop          # or set up by hand: docs/setup.md
 make hooks           # once per clone
 # copy LEGOBatman.exe from your install into orig/
 make verify          # checks you have a known exe
-make vc8 dxsdk       # fetches the compiler and DirectX SDK
+make vc8             # fetches the compiler and DirectX SDK
 make match           # should end with 0 differ
 ```
 
@@ -111,7 +112,8 @@ work:
 - [**saga-pc**](https://github.com/opensagadev/saga-pc), the PC decomp: it uses
   our exact compiler and flags, so its matched engine code was the first place
   to look. Its VC8 compiler notes, permuter and `whyline` tool are part of how
-  this project works.
+  this project works, through the shared
+  [decomp-tools](https://github.com/opensagadev/decomp-tools).
 - The map on [lb1.dev](https://lb1.dev) borrows its idea from their
   [progress page](https://opensaga.dev/progress/).
 

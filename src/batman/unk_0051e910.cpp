@@ -45,7 +45,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include <stddef.h>
 
-extern i8 PcInputActionOrder[20];
+i8 PcInputActionOrder[20];
 // GLOBAL: LEGOBATMAN 0x009cff64
 i32 (*PcInputCommandFilter)(i32, i32);
 
@@ -1007,11 +1007,11 @@ void CD3DInput::ResetDetectionTimer(f32 interval, i32 count) {
 
 static u8 g_unk009cff58;
 // GLOBAL: LEGOBATMAN 0x009cff5c
-i32 g_unk009cff5c;
+i32 nu_keyboard_key_index;
 extern i32 g_unk009cff60;
 // GLOBAL: LEGOBATMAN 0x009cff90
 i32 g_unk009cff90;
-i32 g_unk009cff94;
+i32 nu_keyboard_no_key_state;
 
 // FUNCTION: LEGOBATMAN 0x0051eb70
 i32 CD3DInput::MouseExist() { return mouse != NULL; }
@@ -1047,12 +1047,12 @@ u8 *CD3DInput::ReadKey() {
       return g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100;
     }
     page_index = g_nuKeyboardPageIndex;
-    g_unk009cff90 = g_unk009cff5c;
+    g_unk009cff90 = nu_keyboard_key_index;
     next_key_index = 0;
     pressed = 0;
     for (i = 0; i < nu_keyboard_owner.key_count; ++i) {
       if (g_nuKeyboardPages[page_index * 0x100 + i] != 0 &&
-          g_unk009cff5c != i) {
+          nu_keyboard_key_index != i) {
         next_key_index = i;
         break;
       }
@@ -1066,15 +1066,15 @@ u8 *CD3DInput::ReadKey() {
       memset(g_nuKeyboardPages + page_index * 0x100, 0,
              nu_keyboard_owner.key_count);
     } else if (next_key_index != 0) {
-      g_unk009cff5c = next_key_index;
+      nu_keyboard_key_index = next_key_index;
       pressed = 1;
     }
-    if (!pressed && g_unk009cff5c != 0 &&
-        g_nuKeyboardPages[page_index * 0x100 + g_unk009cff5c] == 0) {
-      g_unk009cff5c = 0;
+    if (!pressed && nu_keyboard_key_index != 0 &&
+        g_nuKeyboardPages[page_index * 0x100 + nu_keyboard_key_index] == 0) {
+      nu_keyboard_key_index = 0;
     }
-    if (g_unk009cff5c == 0) {
-      g_unk009cff94 = 0;
+    if (nu_keyboard_key_index == 0) {
+      nu_keyboard_no_key_state = 0;
     }
     return g_nuKeyboardPages + page_index * 0x100;
   }
@@ -1684,8 +1684,6 @@ extern "C" i32 QueueKeyPress(i32 scan_code, i32 modifiers) {
   return 0;
 }
 
-i32 nu_keyboard_key_index;
-i32 nu_keyboard_no_key_state;
 f32 FmvOverlayTimer;
 f32 NuTimeGetFrameTime(void);
 
@@ -1774,7 +1772,7 @@ i32 NuKeyboard_db(i32 key) {
 i32 NuKeyboardGetPreviousKeyIndex(void) { return g_unk009cff90; }
 
 // FUNCTION: LEGOBATMAN 0x0051fe70
-i32 NuKeyboardGetKeyIndex(void) { return g_unk009cff5c; }
+i32 NuKeyboardGetKeyIndex(void) { return nu_keyboard_key_index; }
 
 // GLOBAL: LEGOBATMAN 0x009d02b0
 static i32 PcKeyboardPressedKey = 0;
@@ -2083,7 +2081,7 @@ extern const char *PcInputBindingKindNames[14];
 extern char PcInputPovBits[];
 
 // GLOBAL: LEGOBATMAN 0x009cff68
-extern f32 PcMouseAxisIdle[3];
+f32 PcMouseAxisIdle[3];
 // GLOBAL: LEGOBATMAN 0x009cff9c
 static i32 PcMouseCurrentAngle;
 // GLOBAL: LEGOBATMAN 0x009cffa0

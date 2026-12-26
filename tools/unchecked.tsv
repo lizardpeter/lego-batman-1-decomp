@@ -1,9 +1,16 @@
-# kind	digest	file	name   what src/ compiles that nothing compares with the original; tools/surface.py, docs/manifest.md
+# kind	digest	file	name   what src/ compiles that nothing compares with the original; docs/manifest.md
 # regenerate: tools/manifest.py allow (never automatically: a new line is a maintainer's word for it)
 data	daa136d0659ed62ce0ee8fa6854fd466	src/batman/aiconditions_unk.cpp	int g_unk0093af7c
 data	a8b8992fff6ed446c100dd969f7093fe	src/batman/move_unk.cpp	float g_unk00942e4c
 data	a1c6bda0a9e3991f9def8530dc24c9fe	src/batman/move_unk.cpp	float g_unk00942e50
+data	068f9b8c5d3b701bc46d0696302b776a	src/batman/pc/nusound.cpp	int g_unk0094eac0
+data	0a3ad4e64e302b571605a9bccc226b1a	src/batman/players_unk.cpp	int g_9604bc
+data	a1ea78b96219d301b469eed0b0c957c0	src/batman/players_unk.cpp	int g_960534
+data	b404d34ca65a37aeb8428ba024061e3d	src/batman/players_unk.cpp	int g_9605b0
 data	13a12d4b838a39176defba730a13edca	src/batman/status_unk.cpp	_kPanelZ
+data	e1136fd6357a4f7b9ab58ef114f20c6a	src/batman/unk_0041d1c0.cpp	unsigned short g_9364dc
+data	1baa91467181511d3b5e745a7a2653ba	src/batman/unk_0041d1c0.cpp	unsigned short g_9364e0
+data	3ca3c1309424d5b6644ea750aa920f60	src/batman/unk_0042dc90.cpp	signed char g_unk00936b7c
 data	6f3f887c28ec2692dd0a83fe15e942f0	src/batman/unk_0053ac00.cpp	_OV_CALLBACKS_DEFAULT
 data	b67155ecc1bbc3c2efe7593527e48192	src/batman/unk_0053ac00.cpp	_OV_CALLBACKS_NOCLOSE
 data	f291948594ff50c587ba421c02c6ba96	src/batman/unk_0053ac00.cpp	_OV_CALLBACKS_STREAMONLY
@@ -11,6 +18,10 @@ data	750378263c32b9c8cc30c9fa7be6d68b	src/batman/unk_0053ac00.cpp	_OV_CALLBACKS_
 data	170333c4285b2b94095d3e6014f51d85	src/batman/unk_0067a810.cpp	__bad_alloc_Message
 data	f09021aa33020dd37a9bbf9fe00db1f3	src/batman/worldmap_unk.cpp	_VuVec_X
 data	f8e688ba992ac2545d7d3742887fba8f	src/gameapi/gizdig_unk.cpp	int g_unk009656d8
+data	ef2036b85de2e9b8f08d16eb5989fc69	src/gameapi/lighting_unk.cpp	int g_unk009665ec
+data	939f92efa9f61b3fd6dd90dbfbe2c49c	src/gameapi/parts_unk.cpp	int g_unk0095dee8
+data	c80e291f5cfa8870fc34ba8041d39ed6	src/gameapi/saveload_unk.cpp	float g_unk0099e3b4
+data	435c112124da4770d9ee72b6745c6ae0	src/gameapi/saveload_unk.cpp	float g_unk0099e3cc
 data	74b7aeb5590a8f410dd88f49503e087e	src/gameapi/screen_unk.cpp	class BlackCrossFade g_unk0095f920
 data	5a350c2460ae875190a70d6b3d98403f	src/gameapi/screen_unk.cpp	class BlackWipe g_unk0095f8f8
 data	ab1c170664a25fbd17416b70fd84bc1a	src/gameapi/screen_unk.cpp	class CrossFade g_unk0095f918
@@ -22,9 +33,11 @@ data	503fd524bfb52ee02c424fce3da73954	src/gameapi/unk_0065e670.cpp	void *Unk_Inl
 data	15a56a25f5b6f3ff17c3234d3dd873ae	src/gameapi/unk_00671b30.cpp	_g_unk0086ed4c
 data	a3c77baa0f5303a5ab5981ca7117b33c	src/gameapi/unk_00671b30.cpp	_kAcc
 data	ba30e968f2658b34067f1b2544ac6d16	src/gameapi/unk_00671b30.cpp	_kMin
+data	3ce5f50dad79ffa1ee8c29bb2baf4ebc	src/gameapi/utilities_unk.cpp	struct nuvec_s g_unk0095fd20
 data	22f5853f6fcd6e3c4d0227c504e2a873	src/lib/libvorbis/lib/lookup.c	_FROMdB2_LOOKUP
 data	3365e0bee1ec81110dee16f4a9fada86	src/lib/libvorbis/lib/lookup.c	_FROMdB_LOOKUP
 data	3656cb1bb512385c0942e48d399276f7	src/nu2api/nu3d/nutexanm_gen.cpp	_kWindShearScale
+data	049ae1b5ec2c341c2b821a5d187e9a16	src/nu2api/nu3d/nutexanm_gen.cpp	unsigned short g_unk009a6dd8
 data	9b49dafbb0194073ba897f46e4164842	src/nu2api/nu3d/unk_0069d2f0.cpp	public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::_Stdio
 data	00a9305a3a72ca4abac0d1029294eabb	src/nu2api/nu3d/unk_0069d2f0.cpp	public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::adjustfield
 data	e9cbdcb953b62482a3a52958170ba2c3	src/nu2api/nu3d/unk_0069d2f0.cpp	public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::basefield
@@ -66,14 +79,13 @@ data	33c39f280052cc5d296c78f0c532523a	src/nu2api/nu3d/unk_0069d2f0.cpp	public: s
 data	dbb03db7277bdad74a66f8adaef58b67	src/nu2api/nu3d/unk_0069d2f0.cpp	public: static int const std::_Locbase<int>::numeric
 data	f220aa8cbdc488d41d91a4d71a76f358	src/nu2api/nu3d/unk_0069d2f0.cpp	public: static int const std::_Locbase<int>::time
 data	6cd553929d2237ee45ef68edde18e3f4	src/nu2api/nu3d/unk_0069d2f0.cpp	public: static unsigned int const std::ctype<char>::table_size
+data	441f281b941ae89385890a2ada43f987	src/nu2api/nulgt_unk.cpp	int g_unk009a7278
 data	b4201dd91140979e9e1aa02d9001640c	src/nu2api/numath/nuvec_unk.cpp	float g_unk00969628
-dup	6b04af53316d47a70013b3ee059cd208	src/batman/game_deb_unk.cpp src/gameapi/parts_unk.cpp	?DebrisGlassInitialized@@3HA
 dup	2486d5e1079082e6275a53c243952d45	src/batman/gameobjects_unk.cpp src/gameapi/gameobjects_unk.cpp	?Unk_InlineUser_gameobjects_unk@@YAXPAMMH@Z
 dup	ea9c7630cbc803946a567f6c72ad975b	src/gameapi/edtools/unk_007994c0.cpp src/gameapi/edtools/unk_0079e2d0.cpp	??1SplineKnotList@@QAE@XZ
 dup	ae0c0c24f812000d2d632a28ef31a011	src/gameapi/parts_unk.cpp src/gameapi/sfx_unk.cpp	?DebFreeInstantly@@YAXPAH@Z
 dup	f5e3f29d5b0ac99f452543ac8a8a5ecf	src/gameapi/sfx_unk.cpp src/nu2api/numusic/sfx_unk.cpp	?SolveQuadratic@@YAHMMMPAM0@Z
 dup	7d4bca21e6c3807a33c577d96befa514	src/nu2api/nu3d/nuanim_gen.cpp src/nu2api/nu3d/unk_00734e80.cpp	?Unk_HookUser_006fcec0@@YAXPAX@Z
-dup	5673a761fab04957dd5a767e91ae97ac	src/nu2api/nu3d/nuinstsurfgeom_gen.cpp src/nu2api/nu3d/nutexanm_gen.cpp	?nu2api_paused@@3MA
 dup	ce9678a6588beef1dfa46bce2c987f9a	src/nu2api/nu3d/numtl_unk.cpp src/nu2api/nuportal_unk.cpp	?Unk_HookUser_006fceb0@@YAXPAX@Z
 dup	3dfa6bf0203fc4af091faf11c4ddadcb	src/nu2api/nu3d/unk_0069d2f0.cpp src/nu2api/nu3d/unk_0069e110.cpp	?NextIncludeDirectory@GraphBuilder@@QAE_NPBDPAHPAD@Z
 dup	7a101daf610b9125f7dc31032a380937	src/nu2api/nu3d/unk_0069d2f0.cpp src/nu2api/nu3d/unk_0069e110.cpp	?ReadLine@GraphBuilder@@QAE_NPBUStringBuffer@@PAHPAU2@@Z
@@ -427,8 +439,8 @@ fn	021f2eee85cf56e9c43117706062f7ae	src/batman/aiactions_unk.cpp	float __cdecl R
 fn	353739fb1ed9abba7e47fae0be4b1655	src/batman/aiactions_unk.cpp	int __cdecl Unk_InlineUser_00461f70(struct Unk00461f70Path *, struct Unk00461f70Path *, int, int)
 fn	5218ba9084baf9ab1e2d75fba0c94e06	src/batman/aiactions_unk.cpp	struct AILOCATOR_s * __cdecl LocalGetNearestLocator(struct AILOCATOR_s **, int, float, struct nuvec_s *, float, int, float, float)
 fn	c8e38132cbd4a3a63162e2cb3c735439	src/batman/aiactions_unk.cpp	struct AILOCATOR_s * __fastcall FirstSpawnSetLocator(struct AILOCATORSET_s *, struct AISYS_s *)
-fn	693e83f381382e9badfb6451fbbfa91d	src/batman/aiactions_unk.cpp	struct GameObject_s * __cdecl GetNamedGameObjectInl(struct AISYS_s *, char *)
-fn	6d1a1934229055d8134418a46d660b33	src/batman/aiactions_unk.cpp	struct GameObject_s * __cdecl NamedGameObject(struct AISYS_s *, char *)
+fn	07323755ac1a5674e1e25c243b6e0fd4	src/batman/aiactions_unk.cpp	struct GameObject_s * __cdecl GetNamedGameObjectInl(struct AISYS_s *, char *)
+fn	b25776e240ddc72dcef1812a640ba826	src/batman/aiactions_unk.cpp	struct GameObject_s * __cdecl NamedGameObject(struct AISYS_s *, char *)
 fn	573a7017efb5b40ce95d71dc412e8353	src/batman/aiconditions_unk.cpp	char * __cdecl Unk_InlineUser_0044cf80(struct Unk44cf80A *, struct Unk44cf80B *)
 fn	dd3af99cc241ca363a22c339f522a073	src/batman/aiconditions_unk.cpp	int __cdecl EntryReverse(struct Ai445Entry *)
 fn	ed8d799ae3f3bf5014294eccd6f43ec6	src/batman/aiconditions_unk.cpp	int __cdecl MovementSplineDone(struct GameObject_s *)
@@ -438,7 +450,7 @@ fn	2bee5e654fa4c365a8ae83ac66f230ab	src/batman/aiconditions_unk.cpp	int __cdecl 
 fn	9dc5e5cb9c51516614b3264c982b15a7	src/batman/aiconditions_unk.cpp	int __cdecl Unk_InlineUser_0044e230(struct UnkInterfaceUser **, char **)
 fn	9339d1ce1cf4e8e0d2aadf48d238c0d3	src/batman/aiconditions_unk.cpp	int __cdecl Unk_InlineUser_0044e280(struct UnkInterfaceUser **, char **)
 fn	3e4a2884ecd0795288fd1ce3b60e993a	src/batman/aiconditions_unk.cpp	struct AILOCATOR * __cdecl Unk_InlineUser_0044cd40(struct AILOCATOR **, int, float, struct nuvec_s *, float, int, float, float)
-fn	b8c1a6fc22ffbf771b73c65519b543d2	src/batman/aiconditions_unk.cpp	struct GameObject_s * __cdecl ApiObj(struct Unk_AIPacketObj *)
+fn	8fafe741fd97d5da6d99b560942af579	src/batman/aiconditions_unk.cpp	struct GameObject_s * __cdecl ApiObj(struct APIOBJECT_s *)
 fn	8d982fee52cabe44947985c92018a6b6	src/batman/aiconditions_unk.cpp	struct GameObject_s * __cdecl FindNamedCreatureObject(struct GetNamedAISys_s *, char *)
 fn	cff51f54a181177f23d6eb21640e1703	src/batman/aiconditions_unk.cpp	struct GameObject_s * __cdecl FindNamedPlayerObject(char *)
 fn	3811291c0de22ac2d872d0c69df4f91f	src/batman/aiconditions_unk.cpp	unsigned int __cdecl AiBaddieFlags(struct Ai445230Data *)
@@ -472,8 +484,7 @@ fn	7a8a30c191fd882c624b700ddf068b8b	src/batman/gameobjects_unk.cpp	void __cdecl 
 fn	b99ef15283536324cf9d72f4f8e7a595	src/batman/gameobjects_unk.cpp	void __cdecl Unk_InlineUser_2_gameobjects_unk(float *, float, int)
 fn	d4b0c495c2d8d082a37d54c58a0c30ab	src/batman/gameobjects_unk.cpp	void __cdecl Unk_InlineUser_AddSub_004a3500(float *)
 fn	2dd8be6a20b9913e5d7ece911bea52e7	src/batman/gameobjects_unk.cpp	void __cdecl Unk_InlineUser_gameobjects_unk(float *, float, int)
-fn	534f121cdaad2ced7987afcab1d1b85d	src/batman/gizactions_unk.cpp	int __cdecl Unk_InlineUser_00487ca0(struct GIZFORCE_s *, struct WORLDINFO_s *, int)
-fn	63f013a12ecd39ee8f9445ba006ec80e	src/batman/gizactions_unk.cpp	void __cdecl Unk_InlineUser_gizactions_unk(float *, float, int)
+fn	a14ba2cff499b230aaee546f8b08b779	src/batman/gizforce_unk.cpp	void __cdecl Unk_InlineUser_gizforce_unk(float *, float, int)
 fn	be90f85a4164f81d47636824c665b206	src/batman/hub_unk.cpp	int __cdecl Unk_InlineUser_00492350(float, float)
 fn	350b0f64ce6f674d26f32aa08b9ff46a	src/batman/hub_unk.cpp	int __cdecl Unk_InlineUser_NuASin_004921c0(float)
 fn	6f5bd796a91f36454dec998590687d6d	src/batman/hub_unk.cpp	public: __thiscall Unk49e860Vec4::Unk49e860Vec4(float, float, float, float)
@@ -527,8 +538,8 @@ fn	2645750b1722022feb64ac4d00c8f091	src/batman/move_unk.cpp	public: struct VuVec
 fn	0381d94197517166e7b228156c4b41cb	src/batman/move_unk.cpp	public: struct VuVec __thiscall VuVec::operator*(float) const
 fn	958e83f38b48515b70af84557537c013	src/batman/move_unk.cpp	public: void __thiscall Unk4d1100VuVec::Norm(void)
 fn	2d8729b5af6ed229be7850a78d25d339	src/batman/move_unk.cpp	public: void __thiscall VuVec::Norm(void)
-fn	3399ec4cbdb97db24cc5bc03bab1e6fa	src/batman/move_unk.cpp	struct Unk4bee60Obj * __cdecl Unk4bee60FindByFlag(unsigned int)
-fn	862f1ae39cb799fd85a7e06476fbdd1c	src/batman/move_unk.cpp	struct Unk4bee60Obj * __cdecl Unk4bee60FindById(short)
+fn	feeebdf40944a1a5cb897791a28614c0	src/batman/move_unk.cpp	struct Unk4bee60Obj * __cdecl Unk4bee60FindByFlag(unsigned int)
+fn	3b7bd7d803a01bc0e57813b9859bb66f	src/batman/move_unk.cpp	struct Unk4bee60Obj * __cdecl Unk4bee60FindById(short)
 fn	ae28ea92e210c39f89d56007fc578a28	src/batman/move_unk.cpp	unsigned int __cdecl PackColour(int, int, int, int)
 fn	53ad7984384a6e2821b93b0e924f256e	src/batman/move_unk.cpp	void __cdecl MoveBeastStartFallKeep(struct MoveObj *)
 fn	118feeef9c52dc9fc3bae0939194c5da	src/batman/move_unk.cpp	void __cdecl MoveCommunicateKeep(struct MoveObj *, int, int)
@@ -722,7 +733,7 @@ fn	721ee9adc84f8d9246d779f94449c0b6	src/batman/unk_0044c5d0.cpp	void __cdecl Unk
 fn	41ed6a1eb9a81812897ca2b6c51ac945	src/batman/unk_00477dd0.cpp	void __cdecl Unk_InlineUser_00477dd0(float *, float, int)
 fn	2a36bc250a984bc45b59a0ee9d842e97	src/batman/unk_004782f0.cpp	void __cdecl Unk_InlineUser_004782f0(float *, float, int)
 fn	ddfc7d50329b17d79c99f806a3500a1b	src/batman/unk_00481b80.cpp	void __cdecl Unk_InlineUser_00481b80(float *, float, int)
-fn	6ad8ba29e6537e3db92a5d5b703032a1	src/batman/unk_00485150.cpp	int __cdecl Unk_DragBombModel(void)
+fn	f9e250a376deadf938ac8bd3a985feb2	src/batman/unk_00485150.cpp	int __cdecl Unk_DragBombModel(void)
 fn	063c3bf06b6a4bd24556176dfa5cb0b9	src/batman/unk_00485150.cpp	int __cdecl Unk_PlayerNearBombGenerator(struct GIZBOMBGEN_s *)
 fn	66a32e95f2c53ab61e13858015cb8689	src/batman/unk_00485150.cpp	void __cdecl Unk_BombGeneratorReset(struct GIZBOMBGEN_s *, struct GIZBOMBGENSYS_s *)
 fn	3a4dace435094c5e73120d790f643452	src/batman/unk_00485150.cpp	void __cdecl Unk_InlineUser_00485150(float *, float, int)
@@ -961,7 +972,7 @@ fn	db44fd988c7a8571466ef243707fcbb3	src/gameapi/ai/aisys/AIBugPit.cpp	void * __c
 fn	d656ce952cde86a843a27239227552a0	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AIDebugUnk006a10a0(...)
 fn	dd393a7c18c7bbaf117376ac5111f2c8	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AIDebugUnk006a10b0(...)
 fn	04dff639b3f7e9dad0b21ff0673b72d5	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AIDebugUnk006a10c0(...)
-fn	c1f115ef74d28f9f4256255dbaa6a2c5	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AIMoveInstructionFull(struct AIPACKET_s *, struct nuvec_s *, float, struct AIPATHINFO_s *, int, float)
+fn	bd69b2c05b78f5f9fc42e82779f3645a	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AIMoveInstructionFull(struct AIPACKET_s *, struct nuvec_s *, float, struct AIPATHINFO_s *, int, float)
 fn	285a5adc7e68f85fa08213ea0827ceb3	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AIMoveInstructionInline(struct AIPACKET_s *, struct nuvec_s *, float, struct AIPATHINFO_s *, int, float)
 fn	b833ee58c39a85f0a8c0962e02e03605	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AiSysSetStateDebugee(struct AISCRIPTPROCESS_s *)
 fn	c61d873d6c58bd89b395cdeb868ca7ce	src/gameapi/ai/aisys/AIBugPit.cpp	void __cdecl AisysallVecZero(struct nuvec_s *)
@@ -1046,7 +1057,7 @@ fn	d91f9aaaf6e2046c6371ac288f636882	src/gameapi/customiser_unk.cpp	void __cdecl 
 fn	bf608862f2612a43e7623ec1374dbe4f	src/gameapi/cutscene/gcutscn.cpp	float __cdecl CutTriggerFabs(float)
 fn	3a2fc34c1b82a68036bc99dde3a19e67	src/gameapi/cutscene/gcutscn.cpp	int __cdecl Unk_KeepFUN_006cb1e0(struct CutObjView *, int)
 fn	f49febe43999e7430b198159a8060dd6	src/gameapi/cutscene/gcutscn.cpp	int __cdecl instNuGCutSceneSwapBuffers(struct instnugcutscene_s *, int)
-fn	43963d679521d0cd260af073642d36f0	src/gameapi/cutscene/gcutscn.cpp	struct Unk006c9ca0Out * __cdecl Unk_006c9ca0(int *, unsigned int *)
+fn	03394287a2e8a0c4a6c6adc74fa35c45	src/gameapi/cutscene/gcutscn.cpp	struct Unk006c9ca0Out * __cdecl Unk_006c9ca0(int *, unsigned int *)
 fn	154f9acc2abada677f3f5e4f6f08892e	src/gameapi/cutscene/gcutscn.cpp	struct Unk006cc7f0Out * __cdecl Unk_KeepUnk006cc7f0(struct Unk006cc7f0Cnt *, unsigned char **, int)
 fn	02ceef081178ff4c9a2f87ab830dac9b	src/gameapi/cutscene/gcutscn.cpp	void __cdecl CutCameraSysStart(struct cut_load_camera_instance_s *, struct cut_load_camera_system_s *)
 fn	ebd2f127cf161ed754cca504f11f60de	src/gameapi/cutscene/gcutscn.cpp	void __cdecl CutSceneRigidSysReset(struct cut_load_rigid_instance_system_s *, struct cut_load_rigid_system_s *)
@@ -2437,7 +2448,7 @@ fn	6a02838ccefccf556ee8ed266c8ce4a6	src/nu2api/nu3d/unk_00734e80.cpp	void __cdec
 fn	f6e5e91b075d46d3d7b8e3c0dd807104	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl FUN_00707f20(struct Src00737320 *, struct Out00737320 *)
 fn	c31b42737ed8beb80cd5b8e0bb30bef8	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl FUN_007213d0(struct Unk007213d0 *)
 fn	001920f87273a34e8f7959aa060b182a	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl FUN_00721520(struct Unk007213d0 *)
-fn	1fd836565f9064d18b7f8447feeb0ccb	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl FUN_00722300(struct Unk722300 *)
+fn	62a1b34bc91f29e21bc6e1a4010ef417	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl FUN_00722300(struct Unk722300 *)
 fn	4d1a6b754cfd5e91dde490da3f385ab5	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl InsertSort733170(struct SortPri733170 *)
 fn	ff9d76ab7add41cccf82e3e32c4f71be	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl Move739a50(void *, struct vufnt_s *, float, float, float)
 fn	da1f619d5b4849b0eb615d68d3bd3c09	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl NuErrorUnk006fced0(...)
@@ -2446,17 +2457,17 @@ fn	67e33ae4140dc1d06e974901529d6763	src/nu2api/nu3d/unk_00734e80.cpp	void __cdec
 fn	90849e120fd5a49a098ec4c14119091c	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl NuVecAddInline(struct nuvec_s *, struct nuvec_s *, struct nuvec_s *)
 fn	eb89e4c2ebdcd205e946ef0be4a96f98	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl NuVecScaleInline(struct nuvec_s *, struct nuvec_s *, float)
 fn	bc7bb8c3736ba498d59b08afabe055d0	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl PushCoordinateSystemSixteenths00738b90(void)
-fn	876d2682d154ad7e5c575b50a27f3363	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl QfntTexAnimAddList(struct Unk00731b70Anim *)
+fn	4b4ea04bca361432b6059116f13f5129	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl QfntTexAnimAddList(struct Unk00731b70Anim *)
 fn	7573dac5de2d25204afabcb0b121bb4f	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl QfntTexDestroy(int)
 fn	b37e7066a085d9cfd5c8b282ba6069bd	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl ResetSceneBeforeFramePC(struct Scene733170 *, int)
 fn	6871cdc08916b47251ba909a75eda6d2	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetBit7338b0(unsigned char *, unsigned int)
 fn	bf4301bb404798a7e28e0b386f9e21c0	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetColour739a50(void *, struct vufnt_s *, unsigned int)
 fn	b954dbe4e823b335ed99098286651cf0	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetCorner739020(struct nuvec_s *, float, float, float)
-fn	8abd9879b055fdc6711f483c4817b911	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetFont00738b90(struct vufnt_s *)
+fn	291265344fe910d87c18d8345d318c5b	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetFont00738b90(struct vufnt_s *)
 fn	21a38c082057a63315773a106856e6b9	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetICGap739a50(struct vufnt_s *, float)
 fn	fd21816116c58fa60b88038c7d930789	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetMtx739a50(void *, struct vufnt_s *, struct numtx_s *)
 fn	91f18b107a904ae0c622a894a323752e	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetScale739a50(void *, struct vufnt_s *, float, float)
-fn	dcf58df445ec8bb32684f718da96bc8c	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetSpaceWidth739a50(struct vufnt_s *, float)
+fn	dc53a43636dbe3b46d4927e7ce3e030e	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SetSpaceWidth739a50(struct vufnt_s *, float)
 fn	be50e3186e06c755686a025153881200	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl SscSub(struct SscVec &, struct SscVec const &, struct SscVec const &)
 fn	6b5557b8c62e119c13befb490e392ffd	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl Unk73b470AppendItem(struct Unk73b470List *, unsigned char, void *)
 fn	84b46b611442326b009aaa2158f5524c	src/nu2api/nu3d/unk_00734e80.cpp	void __cdecl Unk73b470AppendJump(struct Unk73b470List *, void *, struct Unk73b470Item *)
@@ -2511,7 +2522,7 @@ fn	17a1386f59c83c1e700b8dac6506d6ca	src/nu2api/nulgt_unk.cpp	void __cdecl Unk720
 fn	2266290517ddd8903508a326d7bb00a4	src/nu2api/nulgt_unk.cpp	void __cdecl Unk_HookUser_006fceb0_007200b0(void *)
 fn	6a7fc9bdeeab974387a974660348dd6a	src/nu2api/nulgt_unk.cpp	void __cdecl Unk_InlineUser_0071fd40(struct nusortpri_s *, struct nusortpri_s *)
 fn	804687e188215811f950ac9c9ea80095	src/nu2api/nulgt_unk.cpp	void __cdecl Unk_InlineUser_00722190(struct numtl_s *, struct nudisplaylist_s *, struct nudisplaylistitem_s *, int, struct nudisplaylistitem_s **, struct numtx_s *, void **, struct numtx_s *, void *, float)
-fn	dea1a1e9e2f479900708c3481dbcb66f	src/nu2api/nulgt_unk.cpp	void __cdecl Unk_InlineUser_00733f50(void)
+fn	f1ec4cfd0aec0633176cef9b2a370d71	src/nu2api/nulgt_unk.cpp	void __cdecl Unk_InlineUser_00733f50(void)
 fn	dd35d3e97fb42d3c753c621ba0eca033	src/nu2api/numath/nufloat_unk.cpp	void __cdecl Unk_InlineUser_nufloat_unk(float *, float, int)
 fn	1cd241462838ba6da9d3a9d99d2b8f7c	src/nu2api/numath/numaths_unk.cpp	_NuVecSub
 fn	42a638c341a9f04244f39b1ab4eff85f	src/nu2api/numath/numaths_unk.cpp	float __cdecl NuFdivInline(float, float)
@@ -2573,8 +2584,8 @@ fn	c39e77d37c5259f667392d4c2fafdd5e	src/nu2api/nuvp_unk.cpp	void __cdecl FUN_006
 fn	042a8b9300698ab05d793591e5e1f526	src/nu2api/nuvp_unk.cpp	void __cdecl ScaleCornerTo(struct BoxCorner *, struct BoxCorner const *, float)
 fn	aac556de9dfe079b9a2eb06099a956a4	src/nu2api/nuwin32/d3dCalls_unk.cpp	void __cdecl CpuEnsureDetected(void)
 path	2b7bf1c4a784f29028988246d1f58821	src/batman/pc/windows.cpp	CURSORTEX_s *tex = (CURSORTEX_s *)NuMemAllocFn(0x80, "__FILE__", 0x679);
-path	47fd09a876ff3f5620c54fce0fee4c65	src/gameapi/cutscene/gcutscn.cpp	o = (Unk006cc7f0Out *)g_unk00ad7584->FUN_00589260(8, 1, (i32)"__FILE__", 0x18e3);
-path	4726cbe61963504fec6f897594373351	src/gameapi/cutscene/gcutscn.cpp	o->b = (void *)g_unk00ad7584->FUN_00589260(n * 4, 1, (i32)"__FILE__", 0x18e5);
+path	2b5d9503e88e28420cd75cd4660e9501	src/gameapi/cutscene/gcutscn.cpp	o = (Unk006cc7f0Out *)g_Unk00ad7584->FUN_00589260(8, 1, (i32)"__FILE__", 0x18e3);
+path	163d4f6f46ffd59008f5c1c4331b0b66	src/gameapi/cutscene/gcutscn.cpp	o->b = (void *)g_Unk00ad7584->FUN_00589260(n * 4, 1, (i32)"__FILE__", 0x18e5);
 path	0c3e57c51d8a67456ee9becf9a1d5bf7	src/gameapi/saveload_unk.cpp	memcard_headerdatabuffer = NuMemAllocFn(header_size + 4, "__FILE__", 0x84);
 path	181b5932f3a0b5b10a117aaf423b709d	src/gameapi/saveload_unk.cpp	memcard_savedatabuffer = NuMemAllocFn(save_size + 4, "__FILE__", 0x6d);
 path	73c5d3e3e7cfe0c09feed0530d91c297	src/gameapi/saveload_unk.cpp	memcard_savedatabuffer = NuMemAllocFn(save_size + 4, "__FILE__", 0x7f);
@@ -2645,7 +2656,6 @@ path	9888f4a9a6d06a7b9cabb648d80c4e62	src/nu2api/numath/nugraph_gen.cpp	if (cont
 path	79f9f683c3659b9433845e35eba4558d	src/nu2api/numath/nugraph_gen.cpp	if (curve != 0) NuMemFreeFn(curve, "__FILE__", 0x1f7);
 path	7ef2af379d2e19b860cc071919c9e0dd	src/nu2api/numath/nutrig_gen.cpp	NuExp10Table = static_cast<f32 *>(NuMemAllocFn(40000, "__FILE__", 871));
 path	94b2c0bc44e1eaa6f988a93564c159f6	src/nu2api/numath/nutrig_gen.cpp	NuLog10Table = static_cast<f32 *>(NuMemAllocFn(36000, "__FILE__", 810));
-pp	7d0d15cc8f6113b06f4d50f9c9c62391	src/batman/aiconditions_unk.cpp	if 0
 pp	a9409dc8aef8673a5f45a94c692cc69b	src/batman/cd3dinput.h	ifndef DIRECTINPUT_VERSION
 pp	1216eaff961f21875978703b8ed53784	src/batman/credits_unk.cpp	if 0
 pp	4b6d4337699046287d710143b023bfea	src/batman/gameobjects_unk.cpp	if 0
@@ -2817,8 +2827,6 @@ ref	gog:aca954:?GothamStreetsIntroLevel@@3PAULEVELDATA_s@@A	src/batman/credits_u
 ref	steam:aca954:?GothamStreetsIntroLevel@@3PAULEVELDATA_s@@A	src/batman/credits_unk.cpp	struct LEVELDATA_s *GothamStreetsIntroLevel
 ref	gog:93fc70:?LevelFixupTable@@3PAULEVELFIXUP@@A	src/batman/credits_unk.cpp	struct LEVELFIXUP *LevelFixupTable
 ref	steam:93fc70:?LevelFixupTable@@3PAULEVELFIXUP@@A	src/batman/credits_unk.cpp	struct LEVELFIXUP *LevelFixupTable
-ref	gog:29f1b4c:?g_credits_v@@3PAUV3@@A	src/batman/credits_unk.cpp	struct V3 *g_credits_v
-ref	steam:29f1b4c:?g_credits_v@@3PAUV3@@A	src/batman/credits_unk.cpp	struct V3 *g_credits_v
 ref	gog:a28cf4:?edanim_emitroty@@3HA	src/batman/game_deb_unk.cpp	int edanim_emitroty
 ref	steam:a28cf4:?edanim_emitroty@@3HA	src/batman/game_deb_unk.cpp	int edanim_emitroty
 ref	gog:a28cf0:?edanim_emitrotz@@3HA	src/batman/game_deb_unk.cpp	int edanim_emitrotz
@@ -2835,10 +2843,10 @@ ref	gog:a0f7c0:?debris_collide_pt@@3Unuvec_s@@A	src/batman/game_deb_unk.cpp	stru
 ref	steam:a0f7c0:?debris_collide_pt@@3Unuvec_s@@A	src/batman/game_deb_unk.cpp	struct nuvec_s debris_collide_pt
 ref	gog:4a33f0:?NuSinApprox@@YAMH@Z	src/batman/gameobjects_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:4a33f0:?NuSinApprox@@YAMH@Z	src/batman/gameobjects_unk.cpp	float __cdecl NuSinApprox(int)
-ref	gog:486010:?NuSinApprox@@YAMH@Z	src/batman/gizactions_unk.cpp	float __cdecl NuSinApprox(int)
-ref	steam:486010:?NuSinApprox@@YAMH@Z	src/batman/gizactions_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:93dd78:?g_gizActionDefs@@3UGIZACTIONDEFN_s@@A	src/batman/gizactions_unk.cpp	struct GIZACTIONDEFN_s g_gizActionDefs
 ref	steam:93dd78:?g_gizActionDefs@@3UGIZACTIONDEFN_s@@A	src/batman/gizactions_unk.cpp	struct GIZACTIONDEFN_s g_gizActionDefs
+ref	gog:486010:?NuSinApprox@@YAMH@Z	src/batman/gizforce_unk.cpp	float __cdecl NuSinApprox(int)
+ref	steam:486010:?NuSinApprox@@YAMH@Z	src/batman/gizforce_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:aca89c:?CurLevelData@@3PADA	src/batman/hub_unk.cpp	char *CurLevelData
 ref	steam:aca89c:?CurLevelData@@3PADA	src/batman/hub_unk.cpp	char *CurLevelData
 ref	gog:9c973c:?HubIconWibbleTime@@3PAMA	src/batman/hub_unk.cpp	float *HubIconWibbleTime
@@ -2859,8 +2867,6 @@ ref	gog:acb6a8:?HubArea@@3HA	src/batman/hub_unk.cpp	int HubArea
 ref	steam:acb6a8:?HubArea@@3HA	src/batman/hub_unk.cpp	int HubArea
 ref	gog:acb6b0:?HubLastArea@@3HA	src/batman/hub_unk.cpp	int HubLastArea
 ref	steam:acb6b0:?HubLastArea@@3HA	src/batman/hub_unk.cpp	int HubLastArea
-ref	gog:9c910c:?HubMiniKitArea@@3HA	src/batman/hub_unk.cpp	int HubMiniKitArea
-ref	steam:9c910c:?HubMiniKitArea@@3HA	src/batman/hub_unk.cpp	int HubMiniKitArea
 ref	gog:945bf4:?m_noFocusCameraTime@SecurityCamera@@2MA	src/batman/hub_unk.cpp	public: static float SecurityCamera::m_noFocusCameraTime
 ref	steam:945bf4:?m_noFocusCameraTime@SecurityCamera@@2MA	src/batman/hub_unk.cpp	public: static float SecurityCamera::m_noFocusCameraTime
 ref	gog:4921c0:?NuASin@@YAFM@Z	src/batman/hub_unk.cpp	short __cdecl NuASin(float)
@@ -2945,8 +2951,6 @@ ref	gog:4b7d20:?NuSinApprox@@YAMH@Z	src/batman/move_unk.cpp	float __cdecl NuSinA
 ref	steam:4b7d20:?NuSinApprox@@YAMH@Z	src/batman/move_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:4b7b60:?NuASin@@YAFM@Z	src/batman/move_unk.cpp	short __cdecl NuASin(float)
 ref	steam:4b7b60:?NuASin@@YAFM@Z	src/batman/move_unk.cpp	short __cdecl NuASin(float)
-ref	gog:ab3960:?Player2@@3PAPAUUnk4b9810Obj@@A	src/batman/move_unk.cpp	struct Unk4b9810Obj **Player2
-ref	steam:ab3960:?Player2@@3PAPAUUnk4b9810Obj@@A	src/batman/move_unk.cpp	struct Unk4b9810Obj **Player2
 ref	gog:4b8000:?NuMtxRotateXInline@@YAXPAMH@Z	src/batman/move_unk.cpp	void __cdecl NuMtxRotateXInline(float *, int)
 ref	steam:4b8000:?NuMtxRotateXInline@@YAXPAMH@Z	src/batman/move_unk.cpp	void __cdecl NuMtxRotateXInline(float *, int)
 ref	gog:4b8100:?NuMtxRotateYInline@@YAXPAMH@Z	src/batman/move_unk.cpp	void __cdecl NuMtxRotateYInline(float *, int)
@@ -2969,8 +2973,6 @@ ref	gog:73e05a:_fwrite	src/batman/nuwin32_unk.cpp	_fwrite
 ref	steam:73e05a:_fwrite	src/batman/nuwin32_unk.cpp	_fwrite
 ref	gog:9d1054:?PcFrameStats@@3PADA	src/batman/nuwin32_unk.cpp	char *PcFrameStats
 ref	steam:9d1054:?PcFrameStats@@3PADA	src/batman/nuwin32_unk.cpp	char *PcFrameStats
-ref	gog:9d10cc:?StartupDatCount@@3HA	src/batman/nuwin32_unk.cpp	int StartupDatCount
-ref	steam:9d10cc:?StartupDatCount@@3HA	src/batman/nuwin32_unk.cpp	int StartupDatCount
 ref	gog:94bc64:?PcWindowOptions@@3UPC_WINDOW_OPTIONS@@A	src/batman/nuwin32_unk.cpp	struct PC_WINDOW_OPTIONS PcWindowOptions
 ref	steam:94bc64:?PcWindowOptions@@3UPC_WINDOW_OPTIONS@@A	src/batman/nuwin32_unk.cpp	struct PC_WINDOW_OPTIONS PcWindowOptions
 ref	gog:76a140:_D3DXSaveSurfaceToFileInMemory@20	src/batman/pc/d3dCore.cpp	_D3DXSaveSurfaceToFileInMemory@20
@@ -3197,10 +3199,6 @@ ref	gog:9cd97c:?tMUSIC@@3FA	src/batman/unk_004b18d0.cpp	short tMUSIC
 ref	steam:9cd97c:?tMUSIC@@3FA	src/batman/unk_004b18d0.cpp	short tMUSIC
 ref	gog:9cdab0:?tOPT_EXTRA@@3FA	src/batman/unk_004b18d0.cpp	short tOPT_EXTRA
 ref	steam:9cdab0:?tOPT_EXTRA@@3FA	src/batman/unk_004b18d0.cpp	short tOPT_EXTRA
-ref	gog:936b7d:?DropInConfigurationPlayer@@3CA	src/batman/unk_004b18d0.cpp	signed char DropInConfigurationPlayer
-ref	steam:936b7d:?DropInConfigurationPlayer@@3CA	src/batman/unk_004b18d0.cpp	signed char DropInConfigurationPlayer
-ref	gog:936b7c:?DropInPendingPlayer@@3CA	src/batman/unk_004b18d0.cpp	signed char DropInPendingPlayer
-ref	steam:936b7c:?DropInPendingPlayer@@3CA	src/batman/unk_004b18d0.cpp	signed char DropInPendingPlayer
 ref	gog:9c59f7:?TempOptions_music_enabled@@3EA	src/batman/unk_004b18d0.cpp	unsigned char TempOptions_music_enabled
 ref	steam:9c59f7:?TempOptions_music_enabled@@3EA	src/batman/unk_004b18d0.cpp	unsigned char TempOptions_music_enabled
 ref	gog:9caf30:_MissionIconScale	src/batman/unk_004b69c0.cpp	_MissionIconScale
@@ -3273,8 +3271,6 @@ ref	gog:4fbf00:?NuSinApprox@@YAMH@Z	src/batman/unk_004fbc90.cpp	float __cdecl Nu
 ref	steam:4fbf00:?NuSinApprox@@YAMH@Z	src/batman/unk_004fbc90.cpp	float __cdecl NuSinApprox(int)
 ref	gog:4fbd40:?NuASin@@YAFM@Z	src/batman/unk_004fbc90.cpp	short __cdecl NuASin(float)
 ref	steam:4fbd40:?NuASin@@YAFM@Z	src/batman/unk_004fbc90.cpp	short __cdecl NuASin(float)
-ref	gog:95fd20:?v010@@3Unuvec_s@@A	src/batman/unk_004fbc90.cpp	struct nuvec_s v010
-ref	steam:95fd20:?v010@@3Unuvec_s@@A	src/batman/unk_004fbc90.cpp	struct nuvec_s v010
 ref	gog:4fc060:?NuMtxCopyInline@@YAXPAM0@Z	src/batman/unk_004fbc90.cpp	void __cdecl NuMtxCopyInline(float *, float *)
 ref	steam:4fc060:?NuMtxCopyInline@@YAXPAM0@Z	src/batman/unk_004fbc90.cpp	void __cdecl NuMtxCopyInline(float *, float *)
 ref	gog:4fc1a0:?NuMtxRotateYInline@@YAXPAMH@Z	src/batman/unk_004fbc90.cpp	void __cdecl NuMtxRotateYInline(float *, int)
@@ -3309,8 +3305,6 @@ ref	gog:9cff98:?FmvOverlayTimer@@3MA	src/batman/unk_0051e910.cpp	float FmvOverla
 ref	steam:9cff98:?FmvOverlayTimer@@3MA	src/batman/unk_0051e910.cpp	float FmvOverlayTimer
 ref	gog:51c6e0:?NuSinApprox@@YAMH@Z	src/batman/unk_0051e910.cpp	float __cdecl NuSinApprox(int)
 ref	steam:51c6e0:?NuSinApprox@@YAMH@Z	src/batman/unk_0051e910.cpp	float __cdecl NuSinApprox(int)
-ref	gog:9cff5c:?nu_keyboard_key_index@@3HA	src/batman/unk_0051e910.cpp	int nu_keyboard_key_index
-ref	steam:9cff5c:?nu_keyboard_key_index@@3HA	src/batman/unk_0051e910.cpp	int nu_keyboard_key_index
 ref	gog:9cff94:?nu_keyboard_no_key_state@@3HA	src/batman/unk_0051e910.cpp	int nu_keyboard_no_key_state
 ref	steam:9cff94:?nu_keyboard_no_key_state@@3HA	src/batman/unk_0051e910.cpp	int nu_keyboard_no_key_state
 ref	gog:9cfaf8:?PcInputActionOrder@@3PACA	src/batman/unk_0051e910.cpp	signed char *PcInputActionOrder
@@ -3471,8 +3465,6 @@ ref	gog:5f6d00:?NuSinApprox@@YAMH@Z	src/gameapi/area_unk.cpp	float __cdecl NuSin
 ref	gog:5f7790:?NuSinApprox@@YAMH@Z	src/gameapi/area_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:5f6d00:?NuSinApprox@@YAMH@Z	src/gameapi/area_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:5f7790:?NuSinApprox@@YAMH@Z	src/gameapi/area_unk.cpp	float __cdecl NuSinApprox(int)
-ref	gog:aca1dc:?part_debris_count@@3HA	src/gameapi/area_unk.cpp	int part_debris_count
-ref	steam:aca1dc:?part_debris_count@@3HA	src/gameapi/area_unk.cpp	int part_debris_count
 ref	gog:849e88:__ehhandler$?Bolt_Add@@YAPAUbolt_s@@PAUBoltObj_s@@PAUnuvec_s@@PAUnumtx_s@@HI@Z	src/gameapi/bolts_unk.cpp	__ehhandler$?Bolt_Add@@YAPAUbolt_s@@PAUBoltObj_s@@PAUnuvec_s@@PAUnumtx_s@@HI@Z
 ref	steam:849e88:__ehhandler$?Bolt_Add@@YAPAUbolt_s@@PAUBoltObj_s@@PAUnuvec_s@@PAUnumtx_s@@HI@Z	src/gameapi/bolts_unk.cpp	__ehhandler$?Bolt_Add@@YAPAUbolt_s@@PAUBoltObj_s@@PAUnuvec_s@@PAUnumtx_s@@HI@Z
 ref	gog:849e58:__ehhandler$?Bolt_HitGameObject@@YAHPAUbolt_s@@PAUBoltObj_s@@PAUnuvec_s@@22MPAE@Z	src/gameapi/bolts_unk.cpp	__ehhandler$?Bolt_HitGameObject@@YAHPAUbolt_s@@PAUBoltObj_s@@PAUnuvec_s@@22MPAE@Z
@@ -3907,20 +3899,6 @@ ref	gog:65ba00:?NuSinApprox@@YAMH@Z	src/gameapi/losehat_unk.cpp	float __cdecl Nu
 ref	steam:65ba00:?NuSinApprox@@YAMH@Z	src/gameapi/losehat_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:99e3d6:_MENUHEADERB	src/gameapi/menu_unk.cpp	_MENUHEADERB
 ref	steam:99e3d6:_MENUHEADERB	src/gameapi/menu_unk.cpp	_MENUHEADERB
-ref	gog:99e48c:?apitxt_CONFIRMDELETE@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_CONFIRMDELETE
-ref	steam:99e48c:?apitxt_CONFIRMDELETE@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_CONFIRMDELETE
-ref	gog:99e454:?apitxt_CONFIRMLOAD@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_CONFIRMLOAD
-ref	steam:99e454:?apitxt_CONFIRMLOAD@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_CONFIRMLOAD
-ref	gog:99e434:?apitxt_DELETEGAME@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_DELETEGAME
-ref	steam:99e434:?apitxt_DELETEGAME@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_DELETEGAME
-ref	gog:99e46c:?apitxt_DOYOUWANTTOABORTFORMAT@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_DOYOUWANTTOABORTFORMAT
-ref	steam:99e46c:?apitxt_DOYOUWANTTOABORTFORMAT@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_DOYOUWANTTOABORTFORMAT
-ref	gog:99e430:?apitxt_LOADGAME@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_LOADGAME
-ref	steam:99e430:?apitxt_LOADGAME@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_LOADGAME
-ref	gog:99e4d8:?apitxt_NOTENOUGHSPACE@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_NOTENOUGHSPACE
-ref	steam:99e4d8:?apitxt_NOTENOUGHSPACE@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_NOTENOUGHSPACE
-ref	gog:99e404:?apitxt_YES@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_YES
-ref	steam:99e404:?apitxt_YES@@3PADA	src/gameapi/menu_unk.cpp	char *apitxt_YES
 ref	gog:99e480:?g_txt_GEN_SELECT@@3PADA	src/gameapi/menu_unk.cpp	char *g_txt_GEN_SELECT
 ref	steam:99e480:?g_txt_GEN_SELECT@@3PADA	src/gameapi/menu_unk.cpp	char *g_txt_GEN_SELECT
 ref	gog:6bec30:?NuSinApprox@@YAMH@Z	src/gameapi/menu_unk.cpp	float __cdecl NuSinApprox(int)
@@ -3931,10 +3909,6 @@ ref	gog:ad72f8:?Menu_InHeaderSave@@3HA	src/gameapi/menu_unk.cpp	int Menu_InHeade
 ref	steam:ad72f8:?Menu_InHeaderSave@@3HA	src/gameapi/menu_unk.cpp	int Menu_InHeaderSave
 ref	gog:9d0f40:?g_menuShadowsLocked@@3HA	src/gameapi/menu_unk.cpp	int g_menuShadowsLocked
 ref	steam:9d0f40:?g_menuShadowsLocked@@3HA	src/gameapi/menu_unk.cpp	int g_menuShadowsLocked
-ref	gog:99e408:?apitxt_NO@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *apitxt_NO
-ref	steam:99e408:?apitxt_NO@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *apitxt_NO
-ref	gog:99e414:?apitxt_RETRY@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *apitxt_RETRY
-ref	steam:99e414:?apitxt_RETRY@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *apitxt_RETRY
 ref	gog:99f2a4:?g_txt_GAMESUBTITLE@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *g_txt_GAMESUBTITLE
 ref	steam:99f2a4:?g_txt_GAMESUBTITLE@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *g_txt_GAMESUBTITLE
 ref	gog:99f2a0:?g_txt_GAMETITLE@@3PAGA	src/gameapi/menu_unk.cpp	unsigned short *g_txt_GAMETITLE
@@ -3987,12 +3961,8 @@ ref	gog:56f9e0:?SyFullDeflectTest@@YAHPAUnuvec_s@@00@Z	src/gameapi/parts_unk.cpp
 ref	steam:56f9e0:?SyFullDeflectTest@@YAHPAUnuvec_s@@00@Z	src/gameapi/parts_unk.cpp	int __cdecl SyFullDeflectTest(struct nuvec_s *, struct nuvec_s *, struct nuvec_s *)
 ref	gog:5708d0:?SyTerrainImpactPlatform@@YAHPAE@Z	src/gameapi/parts_unk.cpp	int __cdecl SyTerrainImpactPlatform(unsigned char *)
 ref	steam:5708d0:?SyTerrainImpactPlatform@@YAHPAE@Z	src/gameapi/parts_unk.cpp	int __cdecl SyTerrainImpactPlatform(unsigned char *)
-ref	gog:95dee8:?debris_detail_level@@3HA	src/gameapi/parts_unk.cpp	int debris_detail_level
-ref	steam:95dee8:?debris_detail_level@@3HA	src/gameapi/parts_unk.cpp	int debris_detail_level
 ref	gog:a28cd0:?debris_render_group@@3HA	src/gameapi/parts_unk.cpp	int debris_render_group
 ref	steam:a28cd0:?debris_render_group@@3HA	src/gameapi/parts_unk.cpp	int debris_render_group
-ref	gog:a0f878:?edanim_next_param@@3HA	src/gameapi/parts_unk.cpp	int edanim_next_param
-ref	steam:a0f878:?edanim_next_param@@3HA	src/gameapi/parts_unk.cpp	int edanim_next_param
 ref	gog:a28d0c:?edbits_anim_page@@3HA	src/gameapi/parts_unk.cpp	int edbits_anim_page
 ref	steam:a28d0c:?edbits_anim_page@@3HA	src/gameapi/parts_unk.cpp	int edbits_anim_page
 ref	gog:a28cfc:?edbits_editmode@@3HA	src/gameapi/parts_unk.cpp	int edbits_editmode
@@ -4019,6 +3989,8 @@ ref	gog:9f78f4:?CurrentTerrain@@3PAUTERRAIN_SET@@A	src/gameapi/parts_unk.cpp	str
 ref	steam:9f78f4:?CurrentTerrain@@3PAUTERRAIN_SET@@A	src/gameapi/parts_unk.cpp	struct TERRAIN_SET *CurrentTerrain
 ref	gog:9eaef8:?edpp_ptls@@3PAUedpp_particle_s@@A	src/gameapi/parts_unk.cpp	struct edpp_particle_s *edpp_ptls
 ref	steam:9eaef8:?edpp_ptls@@3PAUedpp_particle_s@@A	src/gameapi/parts_unk.cpp	struct edpp_particle_s *edpp_ptls
+ref	gog:a28c9c:?g_cameraEmitterPos@@3PAUnuvec_s@@A	src/gameapi/parts_unk.cpp	struct nuvec_s *g_cameraEmitterPos
+ref	steam:a28c9c:?g_cameraEmitterPos@@3PAUnuvec_s@@A	src/gameapi/parts_unk.cpp	struct nuvec_s *g_cameraEmitterPos
 ref	gog:9e9540:?edgra_page_terrain@@3PAPAXA	src/gameapi/parts_unk.cpp	void **edgra_page_terrain
 ref	steam:9e9540:?edgra_page_terrain@@3PAPAXA	src/gameapi/parts_unk.cpp	void **edgra_page_terrain
 ref	gog:a29548:?edgra_free_vecbuffer@@3PAXA	src/gameapi/parts_unk.cpp	void *edgra_free_vecbuffer
@@ -4067,8 +4039,6 @@ ref	gog:ad732c:_slideright	src/gameapi/saveload_unk.cpp	_slideright
 ref	steam:ad732c:_slideright	src/gameapi/saveload_unk.cpp	_slideright
 ref	gog:99f120:?g_getbutton_buf@@3PADA	src/gameapi/saveload_unk.cpp	char *g_getbutton_buf
 ref	steam:99f120:?g_getbutton_buf@@3PADA	src/gameapi/saveload_unk.cpp	char *g_getbutton_buf
-ref	gog:99e3b4:?MenuTopY@@3MA	src/gameapi/saveload_unk.cpp	float MenuTopY
-ref	steam:99e3b4:?MenuTopY@@3MA	src/gameapi/saveload_unk.cpp	float MenuTopY
 ref	gog:ad72c4:?MenuDisableHeaders@@3HA	src/gameapi/saveload_unk.cpp	int MenuDisableHeaders
 ref	steam:ad72c4:?MenuDisableHeaders@@3HA	src/gameapi/saveload_unk.cpp	int MenuDisableHeaders
 ref	gog:ad7474:?MessageMtlInit@@3HA	src/gameapi/saveload_unk.cpp	int MessageMtlInit
@@ -4113,10 +4083,6 @@ ref	gog:869dc0:??_7StillScreenWipe@@6B@	src/gameapi/screen_unk.cpp	const StillSc
 ref	steam:869dc0:??_7StillScreenWipe@@6B@	src/gameapi/screen_unk.cpp	const StillScreenWipe::`vftable'
 ref	gog:5a3aa0:?NuSinApprox@@YAMH@Z	src/gameapi/screen_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:5a3aa0:?NuSinApprox@@YAMH@Z	src/gameapi/screen_unk.cpp	float __cdecl NuSinApprox(int)
-ref	gog:a97ce0:?back_rgba@@3PAHA	src/gameapi/screen_unk.cpp	int *back_rgba
-ref	steam:a97ce0:?back_rgba@@3PAHA	src/gameapi/screen_unk.cpp	int *back_rgba
-ref	gog:a97d30:?screendump@@3HA	src/gameapi/screen_unk.cpp	int screendump
-ref	steam:a97d30:?screendump@@3HA	src/gameapi/screen_unk.cpp	int screendump
 ref	gog:a97cf8:?backdrop_scene@@3PAUNUGSCN_s@@A	src/gameapi/screen_unk.cpp	struct NUGSCN_s *backdrop_scene
 ref	steam:a97cf8:?backdrop_scene@@3PAUNUGSCN_s@@A	src/gameapi/screen_unk.cpp	struct NUGSCN_s *backdrop_scene
 ref	gog:a97d6c:?FadeSys@@3UPauseFadeView@@A	src/gameapi/screen_unk.cpp	struct PauseFadeView FadeSys
@@ -4153,8 +4119,6 @@ ref	gog:743059:__isnan	src/gameapi/unk_00584780.cpp	__isnan
 ref	steam:743059:__isnan	src/gameapi/unk_00584780.cpp	__isnan
 ref	gog:95e168:?PartNullInstanceName@@3PADA	src/gameapi/unk_00584780.cpp	char *PartNullInstanceName
 ref	steam:95e168:?PartNullInstanceName@@3PADA	src/gameapi/unk_00584780.cpp	char *PartNullInstanceName
-ref	gog:a37414:?part_emits_used@@3HA	src/gameapi/unk_00584780.cpp	int part_emits_used
-ref	steam:a37414:?part_emits_used@@3HA	src/gameapi/unk_00584780.cpp	int part_emits_used
 ref	gog:a361b4:?PartImpactNormalPrivate@@3Unuvec_s@@A	src/gameapi/unk_00584780.cpp	struct nuvec_s PartImpactNormalPrivate
 ref	steam:a361b4:?PartImpactNormalPrivate@@3Unuvec_s@@A	src/gameapi/unk_00584780.cpp	struct nuvec_s PartImpactNormalPrivate
 ref	gog:583910:?NuMtxCopyInline@@YAXPAM0@Z	src/gameapi/unk_00584780.cpp	void __cdecl NuMtxCopyInline(float *, float *)
@@ -4551,22 +4515,14 @@ ref	gog:897c48:??_7NuPostFilter@@6B@	src/nu2api/nu3d/numainfilter_gen_unk.cpp	co
 ref	steam:897c48:??_7NuPostFilter@@6B@	src/nu2api/nu3d/numainfilter_gen_unk.cpp	const NuPostFilter::`vftable'
 ref	gog:897c70:??_7Unk897c70Filter@@6B@	src/nu2api/nu3d/numainfilter_gen_unk.cpp	const Unk897c70Filter::`vftable'
 ref	steam:897c70:??_7Unk897c70Filter@@6B@	src/nu2api/nu3d/numainfilter_gen_unk.cpp	const Unk897c70Filter::`vftable'
-ref	gog:29f3dfc:?NuPostEffectsRan@@3HA	src/nu2api/nu3d/numainfilter_gen_unk.cpp	int NuPostEffectsRan
-ref	steam:29f3dfc:?NuPostEffectsRan@@3HA	src/nu2api/nu3d/numainfilter_gen_unk.cpp	int NuPostEffectsRan
 ref	gog:6fcfc0:?NuASin@@YAFM@Z	src/nu2api/nu3d/numainfilter_gen_unk.cpp	short __cdecl NuASin(float)
 ref	steam:6fcfc0:?NuASin@@YAFM@Z	src/nu2api/nu3d/numainfilter_gen_unk.cpp	short __cdecl NuASin(float)
-ref	gog:29f3e00:?NuPostLastFrameEffect@@3EA	src/nu2api/nu3d/numainfilter_gen_unk.cpp	unsigned char NuPostLastFrameEffect
-ref	steam:29f3e00:?NuPostLastFrameEffect@@3EA	src/nu2api/nu3d/numainfilter_gen_unk.cpp	unsigned char NuPostLastFrameEffect
-ref	gog:29f1960:?NuPostEffectInitialisedFlags@@3IA	src/nu2api/nu3d/numainfilter_gen_unk.cpp	unsigned int NuPostEffectInitialisedFlags
-ref	steam:29f1960:?NuPostEffectInitialisedFlags@@3IA	src/nu2api/nu3d/numainfilter_gen_unk.cpp	unsigned int NuPostEffectInitialisedFlags
 ref	gog:897cac:??_7NuMotionAccumFilterGen@@6B@	src/nu2api/nu3d/numotionaccumfilter_gen_unk.cpp	const NuMotionAccumFilterGen::`vftable'
 ref	steam:897cac:??_7NuMotionAccumFilterGen@@6B@	src/nu2api/nu3d/numotionaccumfilter_gen_unk.cpp	const NuMotionAccumFilterGen::`vftable'
 ref	gog:73ce00:_sprintf_s	src/nu2api/nu3d/numoviegrab_gen.cpp	_sprintf_s
 ref	steam:73ce00:_sprintf_s	src/nu2api/nu3d/numoviegrab_gen.cpp	_sprintf_s
 ref	gog:9a7284:?FrameMaterialAnimationSpeed@@3MA	src/nu2api/nu3d/numtl_unk.cpp	float FrameMaterialAnimationSpeed
 ref	steam:9a7284:?FrameMaterialAnimationSpeed@@3MA	src/nu2api/nu3d/numtl_unk.cpp	float FrameMaterialAnimationSpeed
-ref	gog:29f4018:?PCDisplaySceneList@@3UUnkAnimSceneList@@A	src/nu2api/nu3d/numtl_unk.cpp	struct UnkAnimSceneList PCDisplaySceneList
-ref	steam:29f4018:?PCDisplaySceneList@@3UUnkAnimSceneList@@A	src/nu2api/nu3d/numtl_unk.cpp	struct UnkAnimSceneList PCDisplaySceneList
 ref	gog:29965f4:?PCStartupMaterial1@@3PAUnumtl_s@@A	src/nu2api/nu3d/numtl_unk.cpp	struct numtl_s *PCStartupMaterial1
 ref	steam:29965f4:?PCStartupMaterial1@@3PAUnumtl_s@@A	src/nu2api/nu3d/numtl_unk.cpp	struct numtl_s *PCStartupMaterial1
 ref	gog:29d105c:?PCStartupMaterial2@@3PAUnumtl_s@@A	src/nu2api/nu3d/numtl_unk.cpp	struct numtl_s *PCStartupMaterial2
@@ -4603,10 +4559,6 @@ ref	gog:9a1964:?DwaWeightCapacity@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cp
 ref	steam:9a1964:?DwaWeightCapacity@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int DwaWeightCapacity
 ref	gog:29f2b34:?NuRndrFxClearFlags@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int NuRndrFxClearFlags
 ref	steam:29f2b34:?NuRndrFxClearFlags@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int NuRndrFxClearFlags
-ref	gog:29dcc64:?g_rndr_size_8@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int g_rndr_size_8
-ref	steam:29dcc64:?g_rndr_size_8@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int g_rndr_size_8
-ref	gog:29dcc60:?g_rndr_size_c@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int g_rndr_size_c
-ref	steam:29dcc60:?g_rndr_size_c@@3HA	src/nu2api/nu3d/nurndrstat_android_unk.cpp	int g_rndr_size_c
 ref	gog:2996110:?g_rndr_tex_state_cur@@3PAURndrTexState006ec890@@A	src/nu2api/nu3d/nurndrstat_android_unk.cpp	struct RndrTexState006ec890 *g_rndr_tex_state_cur
 ref	steam:2996110:?g_rndr_tex_state_cur@@3PAURndrTexState006ec890@@A	src/nu2api/nu3d/nurndrstat_android_unk.cpp	struct RndrTexState006ec890 *g_rndr_tex_state_cur
 ref	gog:29f19d8:?NuCameraScalingTemplate@@3UVPST_MAT@@A	src/nu2api/nu3d/nurndrstat_android_unk.cpp	struct VPST_MAT NuCameraScalingTemplate
@@ -4637,8 +4589,6 @@ ref	gog:29f3f50:_ntal_free	src/nu2api/nu3d/nuspecial_unk.cpp	_ntal_free
 ref	steam:29f3f50:_ntal_free	src/nu2api/nu3d/nuspecial_unk.cpp	_ntal_free
 ref	gog:29e3adc:_xdeflabtabcnt	src/nu2api/nu3d/nuspecial_unk.cpp	_xdeflabtabcnt
 ref	steam:29e3adc:_xdeflabtabcnt	src/nu2api/nu3d/nuspecial_unk.cpp	_xdeflabtabcnt
-ref	gog:29f3f2c:?nuqfnt_space_width@@3MA	src/nu2api/nu3d/nuspecial_unk.cpp	float nuqfnt_space_width
-ref	steam:29f3f2c:?nuqfnt_space_width@@3MA	src/nu2api/nu3d/nuspecial_unk.cpp	float nuqfnt_space_width
 ref	gog:29f3f28:?qfnt_offscale_y@@3MA	src/nu2api/nu3d/nuspecial_unk.cpp	float qfnt_offscale_y
 ref	steam:29f3f28:?qfnt_offscale_y@@3MA	src/nu2api/nu3d/nuspecial_unk.cpp	float qfnt_offscale_y
 ref	gog:29edb20:?NuQFntModeStack@@3PAHA	src/nu2api/nu3d/nuspecial_unk.cpp	int *NuQFntModeStack
@@ -4677,8 +4627,6 @@ ref	gog:29f462c:?PCShadowFarValue@@3MA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	flo
 ref	steam:29f462c:?PCShadowFarValue@@3MA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	float PCShadowFarValue
 ref	gog:29f4628:?PCShadowNearValue@@3MA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	float PCShadowNearValue
 ref	steam:29f4628:?PCShadowNearValue@@3MA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	float PCShadowNearValue
-ref	gog:9d10c4:?PCDeviceHardwareVertexProcessingPC@@3HA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	int PCDeviceHardwareVertexProcessingPC
-ref	steam:9d10c4:?PCDeviceHardwareVertexProcessingPC@@3HA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	int PCDeviceHardwareVertexProcessingPC
 ref	gog:29f4630:?PCShadowPacketCount@@3HA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	int PCShadowPacketCount
 ref	steam:29f4630:?PCShadowPacketCount@@3HA	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	int PCShadowPacketCount
 ref	gog:b10448:?PCRndrSpecular@@3USpecState@@A	src/nu2api/nu3d/pc/NuMovieGrab_PC.cpp	struct SpecState PCRndrSpecular
@@ -4693,8 +4641,6 @@ ref	gog:6e5b20:?PCDisplayHandlerSetZMode@@YAXH@Z	src/nu2api/nu3d/pc/nutex_pc.cpp
 ref	steam:6e5b20:?PCDisplayHandlerSetZMode@@YAXH@Z	src/nu2api/nu3d/pc/nutex_pc.cpp	void __cdecl PCDisplayHandlerSetZMode(int)
 ref	gog:6e40d0:?PCGraphicsError@@YAXZZ	src/nu2api/nu3d/pc/nutex_pc.cpp	void __cdecl PCGraphicsError(...)
 ref	steam:6e40d0:?PCGraphicsError@@YAXZZ	src/nu2api/nu3d/pc/nutex_pc.cpp	void __cdecl PCGraphicsError(...)
-ref	gog:9d0f00:?pc_aspect_3@@3MA	src/nu2api/nu3d/unk_00528e10.cpp	float pc_aspect_3
-ref	steam:9d0f00:?pc_aspect_3@@3MA	src/nu2api/nu3d/unk_00528e10.cpp	float pc_aspect_3
 ref	gog:9d5908:?identity@?1??PCDeviceSetWorldIdentity@@9@4UUnkD3DMatrix@@A	src/nu2api/nu3d/unk_00528e10.cpp	struct UnkD3DMatrix `extern "C" PCDeviceSetWorldIdentity'::`2'::identity
 ref	steam:9d5908:?identity@?1??PCDeviceSetWorldIdentity@@9@4UUnkD3DMatrix@@A	src/nu2api/nu3d/unk_00528e10.cpp	struct UnkD3DMatrix `extern "C" PCDeviceSetWorldIdentity'::`2'::identity
 ref	gog:9d5948:?$S1@?1??PCDeviceSetWorldIdentity@@9@4IA	src/nu2api/nu3d/unk_00528e10.cpp	unsigned int `extern "C" PCDeviceSetWorldIdentity'::`2'::$S1
@@ -4729,10 +4675,6 @@ ref	gog:86f87c:??_7Unk00695120Table@@6B@	src/nu2api/nu3d/unk_00694a00.cpp	const 
 ref	steam:86f87c:??_7Unk00695120Table@@6B@	src/nu2api/nu3d/unk_00694a00.cpp	const Unk00695120Table::`vftable'
 ref	gog:695160:??_GUnk00695120Table@@UAEPAXI@Z	src/nu2api/nu3d/unk_00694a00.cpp	public: virtual void * __thiscall Unk00695120Table::`scalar deleting dtor'(unsigned int)
 ref	steam:695160:??_GUnk00695120Table@@UAEPAXI@Z	src/nu2api/nu3d/unk_00694a00.cpp	public: virtual void * __thiscall Unk00695120Table::`scalar deleting dtor'(unsigned int)
-ref	gog:0:?buildHeader@HLSLShaderBuilder@@UAEXPBUShaderMtlDescFilter@@AAVPreInterpretor@@@Z	src/nu2api/nu3d/unk_00694a00.cpp	public: virtual void __thiscall HLSLShaderBuilder::buildHeader(struct ShaderMtlDescFilter const *, class PreInterpretor &)
-ref	steam:0:?buildHeader@HLSLShaderBuilder@@UAEXPBUShaderMtlDescFilter@@AAVPreInterpretor@@@Z	src/nu2api/nu3d/unk_00694a00.cpp	public: virtual void __thiscall HLSLShaderBuilder::buildHeader(struct ShaderMtlDescFilter const *, class PreInterpretor &)
-ref	gog:0:?buildHeader@HLSLShaderBuilder@@UAEXPBUnushadermtldesc_s@@AAVPreInterpretor@@@Z	src/nu2api/nu3d/unk_00694a00.cpp	public: virtual void __thiscall HLSLShaderBuilder::buildHeader(struct nushadermtldesc_s const *, class PreInterpretor &)
-ref	steam:0:?buildHeader@HLSLShaderBuilder@@UAEXPBUnushadermtldesc_s@@AAVPreInterpretor@@@Z	src/nu2api/nu3d/unk_00694a00.cpp	public: virtual void __thiscall HLSLShaderBuilder::buildHeader(struct nushadermtldesc_s const *, class PreInterpretor &)
 ref	gog:849f57:__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_006951b0.cpp	__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z
 ref	steam:849f57:__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_006951b0.cpp	__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z
 ref	gog:849f96:__ehhandler$??1ShaderManagerHLSL@@UAE@XZ	src/nu2api/nu3d/unk_006951b0.cpp	__ehhandler$??1ShaderManagerHLSL@@UAE@XZ
@@ -4771,8 +4713,6 @@ ref	gog:76a182:?ShaderCreateBlob@@YGHHPAPAUShaderBlob@@@Z	src/nu2api/nu3d/unk_00
 ref	steam:76a182:?ShaderCreateBlob@@YGHHPAPAUShaderBlob@@@Z	src/nu2api/nu3d/unk_0069c7f0.cpp	int __stdcall ShaderCreateBlob(int, struct ShaderBlob **)
 ref	gog:69ca30:?NuSinApprox@@YAMH@Z	src/nu2api/nu3d/unk_0069c890.cpp	float __cdecl NuSinApprox(int)
 ref	steam:69ca30:?NuSinApprox@@YAMH@Z	src/nu2api/nu3d/unk_0069c890.cpp	float __cdecl NuSinApprox(int)
-ref	gog:99da20:?PCShaderWaterThetaStep@@3MA	src/nu2api/nu3d/unk_0069c950.cpp	float PCShaderWaterThetaStep
-ref	steam:99da20:?PCShaderWaterThetaStep@@3MA	src/nu2api/nu3d/unk_0069c950.cpp	float PCShaderWaterThetaStep
 ref	gog:ad4248:_ShaderLexicalClasses	src/nu2api/nu3d/unk_0069cae0.cpp	_ShaderLexicalClasses
 ref	steam:ad4248:_ShaderLexicalClasses	src/nu2api/nu3d/unk_0069cae0.cpp	_ShaderLexicalClasses
 ref	gog:ad4244:?$S1@?3??FUN_0069cb00@@YAXPAUShaderParamTableView@@PAUUnk0069cb00Material@@@Z@4IA	src/nu2api/nu3d/unk_0069cae0.cpp	unsigned int `void __cdecl FUN_0069cb00(struct ShaderParamTableView *, struct Unk0069cb00Material *)'::`4'::$S1
@@ -4915,10 +4855,10 @@ ref	gog:29de3cc:?s_dst@?1??Unk6fa6d0Stretch@@YAXPAUnueffecttex_s@@H0H@Z@4UPC_EFF
 ref	steam:29de3cc:?s_dst@?1??Unk6fa6d0Stretch@@YAXPAUnueffecttex_s@@H0H@Z@4UPC_EFFECT_SURFACE@@A	src/nu2api/nu3d/unk_006f3b70.cpp	struct PC_EFFECT_SURFACE `void __cdecl Unk6fa6d0Stretch(struct nueffecttex_s *, int, struct nueffecttex_s *, int)'::`2'::s_dst
 ref	gog:29de3e8:?s_src@?1??Unk6fa6d0Stretch@@YAXPAUnueffecttex_s@@H0H@Z@4UPC_EFFECT_SURFACE@@A	src/nu2api/nu3d/unk_006f3b70.cpp	struct PC_EFFECT_SURFACE `void __cdecl Unk6fa6d0Stretch(struct nueffecttex_s *, int, struct nueffecttex_s *, int)'::`2'::s_src
 ref	steam:29de3e8:?s_src@?1??Unk6fa6d0Stretch@@YAXPAUnueffecttex_s@@H0H@Z@4UPC_EFFECT_SURFACE@@A	src/nu2api/nu3d/unk_006f3b70.cpp	struct PC_EFFECT_SURFACE `void __cdecl Unk6fa6d0Stretch(struct nueffecttex_s *, int, struct nueffecttex_s *, int)'::`2'::s_src
-ref	gog:29f1b40:?g_rndr_ambient@@3Unuvec_s@@A	src/nu2api/nu3d/unk_006f3b70.cpp	struct nuvec_s g_rndr_ambient
-ref	steam:29f1b40:?g_rndr_ambient@@3Unuvec_s@@A	src/nu2api/nu3d/unk_006f3b70.cpp	struct nuvec_s g_rndr_ambient
 ref	gog:2993f80:?NuPortalVisibilityBits@@3PAEA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned char *NuPortalVisibilityBits
 ref	steam:2993f80:?NuPortalVisibilityBits@@3PAEA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned char *NuPortalVisibilityBits
+ref	gog:29dcc10:?g_pc_surface_registry_init@@3EA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned char g_pc_surface_registry_init
+ref	steam:29dcc10:?g_pc_surface_registry_init@@3EA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned char g_pc_surface_registry_init
 ref	gog:9a1a28:?NuDebrisIdealDynamicVBSize@@3IA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned int NuDebrisIdealDynamicVBSize
 ref	steam:9a1a28:?NuDebrisIdealDynamicVBSize@@3IA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned int NuDebrisIdealDynamicVBSize
 ref	gog:29de404:?$S1@?1??Unk6fa6d0Stretch@@YAXPAUnueffecttex_s@@H0H@Z@4IA	src/nu2api/nu3d/unk_006f3b70.cpp	unsigned int `void __cdecl Unk6fa6d0Stretch(struct nueffecttex_s *, int, struct nueffecttex_s *, int)'::`2'::$S1
@@ -4987,8 +4927,6 @@ ref	gog:0:??_7Unk729390Base@@6B@ ??_R4Unk729390Base@@6B@ ??_EUnk729390Base@@UAEP
 ref	steam:0:??_7Unk729390Base@@6B@ ??_R4Unk729390Base@@6B@ ??_EUnk729390Base@@UAEPAXI@Z	src/nu2api/nu3d/unk_00728fe0.cpp	const Unk729390Base::`vftable'
 ref	gog:89766c:??_7Unk7293f0Base@@6B@	src/nu2api/nu3d/unk_00728fe0.cpp	const Unk7293f0Base::`vftable'
 ref	steam:89766c:??_7Unk7293f0Base@@6B@	src/nu2api/nu3d/unk_00728fe0.cpp	const Unk7293f0Base::`vftable'
-ref	gog:29f3f5c:?motionBlurAccumActiveThisFrame@@3HA	src/nu2api/nu3d/unk_00728fe0.cpp	int motionBlurAccumActiveThisFrame
-ref	steam:29f3f5c:?motionBlurAccumActiveThisFrame@@3HA	src/nu2api/nu3d/unk_00728fe0.cpp	int motionBlurAccumActiveThisFrame
 ref	gog:7293f0:??1Unk7294b0Gen@@QAE@XZ	src/nu2api/nu3d/unk_00728fe0.cpp	public: __thiscall Unk7294b0Gen::~Unk7294b0Gen(void)
 ref	steam:7293f0:??1Unk7294b0Gen@@QAE@XZ	src/nu2api/nu3d/unk_00728fe0.cpp	public: __thiscall Unk7294b0Gen::~Unk7294b0Gen(void)
 ref	gog:7294b0:??_GUnk729390@@UAEPAXI@Z	src/nu2api/nu3d/unk_00728fe0.cpp	public: virtual void * __thiscall Unk729390::`scalar deleting dtor'(unsigned int)
@@ -5009,8 +4947,6 @@ ref	gog:89842c:??_7NuMotionFilterGen@@6B@	src/nu2api/nu3d/unk_00734e80.cpp	const
 ref	steam:89842c:??_7NuMotionFilterGen@@6B@	src/nu2api/nu3d/unk_00734e80.cpp	const NuMotionFilterGen::`vftable'
 ref	gog:0:??_7NuPostFilterBase@@6B@ ??_R4NuPostFilterBase@@6B@ ??_ENuPostFilterBase@@UAEPAXI@Z ?initResources@NuPostFilterBase@@UAEXXZ ?destroyResources@NuPostFilterBase@@UAEXXZ ?initTextureResources@NuPostFilterBase@@UAEXHH@Z ?destroyTextureResources@NuPostFilterBase@@UAEXXZ ?render@NuPostFilterBase@@UAEXXZ ?reset@NuPostFilterBase@@UAEXXZ ?resetAll@NuPostFilterBase@@UAEXXZ ?isEnabled@NuPostFilterBase@@UAE_NXZ	src/nu2api/nu3d/unk_00734e80.cpp	const NuPostFilterBase::`vftable'
 ref	steam:0:??_7NuPostFilterBase@@6B@ ??_R4NuPostFilterBase@@6B@ ??_ENuPostFilterBase@@UAEPAXI@Z ?initResources@NuPostFilterBase@@UAEXXZ ?destroyResources@NuPostFilterBase@@UAEXXZ ?initTextureResources@NuPostFilterBase@@UAEXHH@Z ?destroyTextureResources@NuPostFilterBase@@UAEXXZ ?render@NuPostFilterBase@@UAEXXZ ?reset@NuPostFilterBase@@UAEXXZ ?resetAll@NuPostFilterBase@@UAEXXZ ?isEnabled@NuPostFilterBase@@UAE_NXZ	src/nu2api/nu3d/unk_00734e80.cpp	const NuPostFilterBase::`vftable'
-ref	gog:29f3fec:?NuPortalDebugEnabled@@3HA	src/nu2api/nu3d/unk_00734e80.cpp	int NuPortalDebugEnabled
-ref	steam:29f3fec:?NuPortalDebugEnabled@@3HA	src/nu2api/nu3d/unk_00734e80.cpp	int NuPortalDebugEnabled
 ref	gog:968f60:?PS2_VCNTR_X@@3HA	src/nu2api/nu3d/unk_00734e80.cpp	int PS2_VCNTR_X
 ref	steam:968f60:?PS2_VCNTR_X@@3HA	src/nu2api/nu3d/unk_00734e80.cpp	int PS2_VCNTR_X
 ref	gog:968f64:?PS2_VCNTR_Y@@3HA	src/nu2api/nu3d/unk_00734e80.cpp	int PS2_VCNTR_Y
@@ -5159,12 +5095,8 @@ ref	gog:9f6800:?g_reverbBase@@3PADA	src/nu2api/numusic/sfx_unk.cpp	char *g_rever
 ref	steam:9f6800:?g_reverbBase@@3PADA	src/nu2api/numusic/sfx_unk.cpp	char *g_reverbBase
 ref	gog:9e8948:?g_reverbBufPtr@@3PADA	src/nu2api/numusic/sfx_unk.cpp	char *g_reverbBufPtr
 ref	steam:9e8948:?g_reverbBufPtr@@3PADA	src/nu2api/numusic/sfx_unk.cpp	char *g_reverbBufPtr
-ref	gog:a28b50:?NOMUSIC@@3HA	src/nu2api/numusic/sfx_unk.cpp	int NOMUSIC
-ref	steam:a28b50:?NOMUSIC@@3HA	src/nu2api/numusic/sfx_unk.cpp	int NOMUSIC
 ref	gog:a28b4c:?NOSOUND@@3HA	src/nu2api/numusic/sfx_unk.cpp	int NOSOUND
 ref	steam:a28b4c:?NOSOUND@@3HA	src/nu2api/numusic/sfx_unk.cpp	int NOSOUND
-ref	gog:94eac0:?PCStereoChannel1B@@3HA	src/nu2api/numusic/sfx_unk.cpp	int PCStereoChannel1B
-ref	steam:94eac0:?PCStereoChannel1B@@3HA	src/nu2api/numusic/sfx_unk.cpp	int PCStereoChannel1B
 ref	gog:a28cd8:?debris_sort_this_stack@@3HA	src/nu2api/numusic/sfx_unk.cpp	int debris_sort_this_stack
 ref	steam:a28cd8:?debris_sort_this_stack@@3HA	src/nu2api/numusic/sfx_unk.cpp	int debris_sort_this_stack
 ref	gog:a28cdc:?debris_update_this_stack@@3HA	src/nu2api/numusic/sfx_unk.cpp	int debris_update_this_stack

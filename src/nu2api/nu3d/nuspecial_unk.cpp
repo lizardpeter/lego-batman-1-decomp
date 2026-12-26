@@ -1196,11 +1196,8 @@ extern "C" void NuQFntPopCoordinateSystem(void) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x029f3f34
-extern i32 g_unk029f3f34;
-
 // FUNCTION: LEGOBATMAN 0x007103e0
-i32 Unk_007103e0(void) { return g_unk029f3f34; }
+i32 Unk_007103e0(void) { return nuqfnt_cs_mode; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007103f0
@@ -1291,8 +1288,6 @@ void NuQFntUTF8toQCode(VUFNT *font, char *text, u16 *encoded) {
 
 struct vufnt_s;
 extern vufnt_s *system_qfont;
-extern f32 g_unk029f3f2c;
-
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
 
 // FUNCTION: LEGOBATMAN 0x007105a0
@@ -1315,8 +1310,8 @@ extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
     c = *str++;
     switch (c) {
     case ' ':
-      if (g_unk029f3f2c != 0.0f) {
-        width = g_unk029f3f2c;
+      if (nuqfnt_space_width != 0.0f) {
+        width = nuqfnt_space_width;
         break;
       }
       width = vufnt->glyphs[c].width;
@@ -1386,8 +1381,8 @@ f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str) {
     }
     switch (c) {
     case 0x20:
-      if (g_unk029f3f2c != 0.0f) {
-        w = g_unk029f3f2c;
+      if (nuqfnt_space_width != 0.0f) {
+        w = nuqfnt_space_width;
         break;
       }
       w = vufnt->glyphs[idx].width;

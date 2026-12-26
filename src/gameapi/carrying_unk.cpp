@@ -569,7 +569,7 @@ i32 g_unk00ad10b0; // bashing allowed
 i32 g_unk00ad10b4; // jumping allowed
 // GLOBAL: LEGOBATMAN 0x00ad10bc
 i32 g_unk00ad10bc;
-extern void *Player[];
+extern GameObject_s *Player[8];
 
 void Hint_SetComplete(i32 id);
 
@@ -708,8 +708,8 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
     } while (i < n);
   }
   if (Player[0] != 0 && Player[1] != 0 &&
-      ((void *)obj == Player[0] || (void *)obj == Player[1])) {
-    void *o = Player[OF(obj, i8, 0x24c) == 0];
+      ((void *)obj == Player[0] || (void *)obj == (void *)Player[1])) {
+    void *o = (void *)Player[OF(obj, i8, 0x24c) == 0];
     if (OF(o, i8, 0x9db) == LEGOCONTEXT_SUPERCARRY) {
       e = OF(o, char *, 0x9bc);
       if ((OF(e, u8, 0xa8) & 2) != 0) {

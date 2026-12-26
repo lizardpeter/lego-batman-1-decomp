@@ -79,7 +79,7 @@ extern "C" void EdFileRead(void *buf, i32 len);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 
 // GLOBAL: LEGOBATMAN 0x0095fd20
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 
 // FUNCTION: LEGOBATMAN 0x005c9ae0
 void ShardSys_Init(SHARDSYS *sys) {
@@ -301,7 +301,7 @@ void Shards_UpdateAfterCharacters(void *world_ptr, void *unused, f32 dt) {
         }
       }
     } else if (shard->touched) {
-      NuVecRotateZ(&offset, &g_unk0095fd20, shard->rot38);
+      NuVecRotateZ(&offset, &v010, shard->rot38);
       NuVecRotateZ(&offset, &offset, shard->rot36);
       NuVecScale(&offset, &offset, (f32)qrand() * (1.0f / 65535.0f) * 0.0333f);
       NuVecAdd(&shard->draw_position, &shard->position, &offset);
@@ -552,7 +552,7 @@ void Shard_Collect(SHARD *shard, GameObject_s *obj) {
   shard->f40 = 0.0f;
   shard->spinning = 1;
   shard->collector = obj;
-  NuVecRotateZ(&shard->velocity, &g_unk0095fd20, shard->rot38);
+  NuVecRotateZ(&shard->velocity, &v010, shard->rot38);
   NuVecRotateZ(&shard->velocity, &shard->velocity, shard->rot36);
   f32 speed = Cheats_CheckFlags(0x80000000) ? 5.0f : 3.0f;
   NuVecScale(&shard->velocity, &shard->velocity, speed);

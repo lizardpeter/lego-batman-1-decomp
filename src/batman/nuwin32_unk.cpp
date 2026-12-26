@@ -30,11 +30,10 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 extern "C" void *NuDatSet(void *value);
 
 // GLOBAL: LEGOBATMAN 0x009d10cc
-i32 g_nuWin32Unk009d10cc;
+i32 StartupDatCount;
 struct nudathdr_s;
 // GLOBAL: LEGOBATMAN 0x009d109c
 nudathdr_s *StartupDatList[7];
-i32 PCDeviceHardwareVertexProcessingPC;
 
 struct Unk_00525e50_s {
   u8 unk_00[0x480];
@@ -81,7 +80,7 @@ extern "C" void PcFrameStatsReset(void) {
 // GLOBAL: LEGOBATMAN 0x009d10d0
 u8 g_unk009d10d0;
 // GLOBAL: LEGOBATMAN 0x009d10c4
-i32 g_unk009d10c4;
+i32 PCDeviceHardwareVertexProcessingPC;
 // GLOBAL: LEGOBATMAN 0x009d10c8
 bool g_unk009d10c8;
 
@@ -108,24 +107,24 @@ extern "C" i32 FUN_00525eb0(void) {
   u32 pixel = g_d3dCoreGrab.caps_10.PixelShaderVersion;
   g_unk009d10d0 = 1;
   if (vertex >= 0xfffe0101 && pixel >= 0xffff0101) {
-    g_unk009d10c4 = 1;
+    PCDeviceHardwareVertexProcessingPC = 1;
   }
   if (vertex >= 0xfffe0200 && pixel >= 0xffff0200) {
-    g_unk009d10c4 = 2;
+    PCDeviceHardwareVertexProcessingPC = 2;
   }
   if (vertex > 0xfffe0200 && pixel > 0xffff0200) {
-    g_unk009d10c4 = 3;
+    PCDeviceHardwareVertexProcessingPC = 3;
   }
   if (vertex >= 0xfffe0300 && pixel >= 0xffff0300) {
-    g_unk009d10c4 = 4;
+    PCDeviceHardwareVertexProcessingPC = 4;
   }
-  if (!g_unk009d10c4) {
+  if (!PCDeviceHardwareVertexProcessingPC) {
     if (pixel >= 0xffff0100) {
       g_d3dCoreGrab.SetForceSoftware(1);
-      g_unk009d10c4 = 1;
+      PCDeviceHardwareVertexProcessingPC = 1;
     } else if (g_d3dCoreGrab.GetVendorId() == 0x8086) {
       g_d3dCoreGrab.SetForceSoftware(1);
-      g_unk009d10c4 = 1;
+      PCDeviceHardwareVertexProcessingPC = 1;
       if (g_d3dCoreGrab.GetDeviceId() == 0x2572 ||
           g_d3dCoreGrab.GetDeviceId() == 0x3582 ||
           g_d3dCoreGrab.GetDeviceId() == 0x2562 ||
@@ -147,8 +146,8 @@ extern "C" i32 FUN_00525eb0(void) {
     case 0x342:
     case 0x343:
     case 0x344:
-      if (g_unk009d10c4 > 1) {
-        g_unk009d10c4 = 1;
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
+        PCDeviceHardwareVertexProcessingPC = 1;
       }
       break;
     }
@@ -158,22 +157,22 @@ extern "C" i32 FUN_00525eb0(void) {
     case 0x2772:
     case 0x29b2:
     case 0x2e22:
-      g_unk009d10c4 = 1;
+      PCDeviceHardwareVertexProcessingPC = 1;
       break;
     }
   }
   switch (g_unk0094c0c0) {
   case 1:
-    g_unk009d10c4 = 1;
+    PCDeviceHardwareVertexProcessingPC = 1;
     break;
   case 2:
-    g_unk009d10c4 = 2;
+    PCDeviceHardwareVertexProcessingPC = 2;
     break;
   case 3:
-    g_unk009d10c4 = 4;
+    PCDeviceHardwareVertexProcessingPC = 4;
     break;
   }
-  if (!g_unk009d10c4) {
+  if (!PCDeviceHardwareVertexProcessingPC) {
     switch (NuLanguageGet()) {
     case 5: // French
       (*(CNuConsole *)&g_nuConsole)
@@ -255,9 +254,9 @@ extern void NuSoundSetUnk009e6e18(int value);
 void NuWin32InitDATFiles(const char **names, i32 count, void *arena) {
   i32 index;
 
-  g_nuWin32Unk009d10cc = count;
+  StartupDatCount = count;
   if (names != NULL && count > 0) {
-    for (index = 0; index < g_nuWin32Unk009d10cc; index++) {
+    for (index = 0; index < StartupDatCount; index++) {
       ((void **)&StartupDatList)[index] =
           NuDatOpen((char *)names[index], (variptr_u *)arena, NULL);
     }
@@ -268,12 +267,12 @@ void NuWin32InitDATFiles(const char **names, i32 count, void *arena) {
 
 // FUNCTION: LEGOBATMAN 0x00526230
 extern "C" void NuWin32SetDFS(i32 index) {
-  if (g_nuWin32Unk009d10cc > 0 && ((void **)&StartupDatList)[0] != NULL)
+  if (StartupDatCount > 0 && ((void **)&StartupDatList)[0] != NULL)
     NuDatSet(((void **)&StartupDatList)[index]);
 }
 
 // GLOBAL: LEGOBATMAN 0x009d1354
-i32 g_unk009d1354; // launched from Media Center
+i32 g_nuWin32Unk009d1354; // launched from Media Center
 
 // GLOBAL: LEGOBATMAN 0x02a1a000
 extern HWND g_nuPCWindow;
@@ -284,8 +283,6 @@ extern HWND g_hwnd_0ad31c4;
 typedef struct nudathdr_s NUDATHDR;
 
 extern NUDATHDR *StartupDatList[7];
-
-i32 StartupDatCount;
 
 extern PC_WINDOW_OPTIONS PcWindowOptions;
 
@@ -336,7 +333,7 @@ int NuPCCreateWindowFromHWnd(HWND hwnd, int show) {
 // FUNCTION: LEGOBATMAN 0x005270a0
 void RelaunchMediaCenterIfNecessary() {
   char path[MAX_PATH];
-  if (GetSystemMetrics(SM_MEDIACENTER) && g_unk009d1354 &&
+  if (GetSystemMetrics(SM_MEDIACENTER) && g_nuWin32Unk009d1354 &&
       ExpandEnvironmentStringsA("%SystemRoot%\\ehome\\ehshell.exe", path,
                                 MAX_PATH) &&
       GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES)

@@ -39,7 +39,7 @@ struct Unk5d83f0B {
 struct Unk5d83f0A;
 extern Unk5d83f0A *g_unk00ac6f68_u;
 // GLOBAL: LEGOBATMAN 0x00ac6f60
-extern Unk5d83f0A *g_unk00ac6f60;
+Unk5d83f0A *g_unk00ac6f60;
 struct Unk5d7ee0Node;
 // GLOBAL: LEGOBATMAN 0x00ac6f64
 static Unk5d7ee0Node *g_unk00ac6f64 = 0;
@@ -363,10 +363,11 @@ struct Unk5d7fe0Vtx {
   f32 u;
   f32 v;
 };
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ac6f6c
-extern NUMTL *g_unk00ac6f6c;
+numtl_s *g_unk00ac6f6c;
 // GLOBAL: LEGOBATMAN 0x00ac6f54
-extern NUMTL *g_unk00ac6f54;
+numtl_s *g_unk00ac6f54;
 // GLOBAL: LEGOBATMAN 0x00961054
 extern f32 g_unk00961054;
 

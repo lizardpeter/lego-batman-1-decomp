@@ -208,7 +208,7 @@ struct TdPad {
 };
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
-extern i32 g_unk00965618;
+extern i32 DAT_00965618;
 extern nuvec_s v001;
 i32 RotDiff(u16 current, u16 target);
 
@@ -660,7 +660,7 @@ i32 FUN_004fb2d0(GameObject_s *object) {
              (TAT(object, 0x24d, u8) != 0 || TAT(object, 0x131c, u8) == 1)) {
     i8 context = TAT(object, 0x9db, i8);
     if (context == -1 || context == 6 || context == 7 ||
-        (TAT(((u8 *)CInfo), context * 16 + 8, u64) & 4)) {
+        (TAT((u8 *)CInfo, context * 16 + 8, u64) & 4)) {
       PART_s *part = FindPart(0, 0, object);
       if (part != 0) {
         if (!(part->flags148 & 2) || part->f100 > 1.0f) {
@@ -759,12 +759,12 @@ GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
       continue;
     if (TAT(TAT(TAT(other, 0x54, void *), 0x24, void *), 0x13c, u32) & 0x8000)
       continue;
-    if (TAT(((u8 *)CInfo), slot * 16 + 8, u64) & 0x8000)
+    if (TAT((u8 *)CInfo, slot * 16 + 8, u64) & 0x8000)
       continue;
     GameObject_s *lock = TAT(object, 0x1158, GameObject_s *);
     if (lock != 0 && other == lock)
       continue;
-    if (g_unk00965618 == 0 && !(TAT(object, 0x1414, u32) & 0x4000) &&
+    if (DAT_00965618 == 0 && !(TAT(object, 0x1414, u32) & 0x4000) &&
         (TAT(other, 0x1414, u32) & 0x4000))
       continue;
     f32 dist = NuVecDistSqr((nuvec_s *)((char *)other + 0x5c),

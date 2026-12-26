@@ -506,10 +506,10 @@ u16 PC_EFFECT_SURFACE::GetWidth() { return width; }
 u16 PC_EFFECT_SURFACE::GetHeight() { return height; }
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 
 // FUNCTION: LEGOBATMAN 0x0052a320
-i32 FUN_0052a320() { return g_unk009d10c4; }
+i32 FUN_0052a320() { return PCDeviceHardwareVertexProcessingPC; }
 
 u32 FUN_00532460(void);
 
@@ -838,7 +838,7 @@ struct Unk_0052abe0_s {
 
 // FUNCTION: LEGOBATMAN 0x0052abe0
 u16 Unk_0052abe0_s::Unk_0052abe0() {
-  if (f638 == 0 && g_unk009d10c4 >= 2) {
+  if (f638 == 0 && PCDeviceHardwareVertexProcessingPC >= 2) {
     return f100;
   }
   return 1;
@@ -1221,7 +1221,7 @@ void CD3DCore::SetViewport(const D3DVIEWPORT9 *vp) {
   viewport = *vp;
 }
 
-extern i32 g_unk029f3f74, PS2_REZ_H;
+extern i32 PS2_REZ_W, PS2_REZ_H;
 void Unk_0071a200(f32 a, f32 b);
 void NuVpSetPosition(f32 x, f32 y);
 void NuVpSetSize2(f32 width, f32 height);
@@ -1230,7 +1230,7 @@ void NuVpSetSize2(f32 width, f32 height);
 void CD3DCore::FUN_0052b7b0() {
   viewport.X = 0;
   viewport.Y = 0;
-  viewport.Width = g_unk029f3f74;
+  viewport.Width = PS2_REZ_W;
   viewport.Height = PS2_REZ_H;
   viewport.MinZ = 0.0f;
   viewport.MaxZ = 1.0f;
@@ -1241,7 +1241,7 @@ void CD3DCore::FUN_0052b7b0() {
   NuVpUpdate();
   viewport.X = 0;
   viewport.Y = 0;
-  viewport.Width = g_unk029f3f74;
+  viewport.Width = PS2_REZ_W;
   viewport.Height = PS2_REZ_H;
   viewport.MinZ = 0.0f;
   viewport.MaxZ = 1.0f;
@@ -1318,7 +1318,7 @@ void CD3DCore::FUN_0052b8b0() {
     g_unk0094c098 = 0;
     g_unk0094c0b3 = 0;
   }
-  if (g_unk009d10c4 <= 2) {
+  if (PCDeviceHardwareVertexProcessingPC <= 2) {
     if (g_shadowMethod > 1) {
       g_shadowMethod = 1;
     }
@@ -1403,8 +1403,6 @@ i32 CD3DCore::FUN_0052bae0() {
   return r;
 }
 
-extern i32 g_unk009d10c4;
-
 // FUNCTION: LEGOBATMAN 0x0052bb00
 void CD3DCore::FUN_0052bb00(char a, char b, i32 mode) {
   if (mode == 0 || *(u16 *)((u8 *)this + 0x71c) != 1) {
@@ -1435,7 +1433,8 @@ void CD3DCore::FUN_0052bb00(char a, char b, i32 mode) {
 // FUNCTION: LEGOBATMAN 0x0052bb90
 void CD3DCore::FUN_0052bb90(i32 index, IDirect3DSurface9 *surface) {
   u16 count;
-  if (*(i32 *)((u8 *)this + 0x638) == 0 && g_unk009d10c4 >= 2) {
+  if (*(i32 *)((u8 *)this + 0x638) == 0 &&
+      PCDeviceHardwareVertexProcessingPC >= 2) {
     count = *(u16 *)((u8 *)this + 0x100);
   } else {
     count = 1;
@@ -1745,7 +1744,7 @@ void Unk_InlineUser_VecWrap_00529f60(f32 *v) {
   NuVecMtxTransformInline(v, v + 4, v + 8);
 }
 
-extern i32 g_unk029f3f74, PS2_REZ_H;
+extern i32 PS2_REZ_W, PS2_REZ_H;
 extern i32 g_unk0968f60, g_unk0968f64;
 
 struct Unk_VtObj;
@@ -1935,7 +1934,7 @@ void CD3DCore::FUN_0052c230() {
   // Grid.
   {
     *(u32 *)(p + 0x6c0) = 16;
-    *(u32 *)(p + 0x6bc) = (u32)((f64)PS2_REZ_H / g_unk029f3f74 * 16.0);
+    *(u32 *)(p + 0x6bc) = (u32)((f64)PS2_REZ_H / PS2_REZ_W * 16.0);
     *(u32 *)(p + 0x6c4) = (*(u32 *)(p + 0x6bc) + 1) * 17;
     *(u32 *)(p + 0x6c8) = *(u32 *)(p + 0x6bc) * 32;
     f32 sx = -0.5f / *(u32 *)(p + 0x140);
@@ -2112,7 +2111,7 @@ void CD3DCore::FUN_0052d040() {
   current_surface = this->src;
   for (i32 i = 1; i != 4; i++) {
     u16 count;
-    if (multisample_index_638 == 0 && g_unk009d10c4 >= 2) {
+    if (multisample_index_638 == 0 && PCDeviceHardwareVertexProcessingPC >= 2) {
       count = *(u16 *)(p + 0x100);
     } else {
       count = 1;
@@ -2129,7 +2128,7 @@ void CD3DCore::FUN_0052d040() {
     device->SetDepthStencilSurface(depth_surface_724);
   }
   i32 w = *(i32 *)(p + 0x140);
-  g_unk029f3f74 = w;
+  PS2_REZ_W = w;
   i32 h = *(i32 *)(p + 0x144);
   g_unk0968f60 = w / 2;
   PS2_REZ_H = h;
@@ -2147,7 +2146,7 @@ void CD3DCore::FUN_0052d130(PC_EFFECT_SURFACE *rt, i32 index) {
     FUN_0052bb90(index, rt->surface);
     if (index == 0) {
       PCDeviceSetRenderState(0xa8, 0xf);
-      g_unk029f3f74 = rt->width;
+      PS2_REZ_W = rt->width;
       PS2_REZ_H = rt->height;
     }
   } else if (index == 0) {
@@ -2161,13 +2160,13 @@ void CD3DCore::FUN_0052d130(PC_EFFECT_SURFACE *rt, i32 index) {
       PCDeviceSetRenderState(0xa8, 0);
       current_surface = target_surfaces[0];
     }
-    g_unk029f3f74 = back_width;
+    PS2_REZ_W = back_width;
     PS2_REZ_H = *(i32 *)(p + 0x144);
   } else {
     FUN_0052bb90(index, NULL);
   }
   if (index == 0) {
-    g_unk0968f60 = g_unk029f3f74 / 2;
+    g_unk0968f60 = PS2_REZ_W / 2;
     g_unk0968f64 = PS2_REZ_H / 2;
     FUN_0052b7b0();
   }
@@ -2178,7 +2177,7 @@ void CD3DCore::FUN_0052d240(struct nueffecttex_s *texture) {
   PC_EFFECT_SURFACE surf;
   surf.AttachTex2D(texture, 0, 0);
   bool diff;
-  if (PCGraphicsEffectTextureWidth(texture) == g_unk029f3f74 &&
+  if (PCGraphicsEffectTextureWidth(texture) == PS2_REZ_W &&
       PCGraphicsEffectTextureHeight(texture) == PS2_REZ_H) {
     diff = false;
   } else {
@@ -2226,7 +2225,7 @@ extern char g_unk_0094c078;
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0;
 // GLOBAL: LEGOBATMAN 0x009d596c
-extern void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
+void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
 
 void FUN_00529c90(int mode);
 u32 FUN_00532460(void);
@@ -2429,7 +2428,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
       }
     }
     i32 w = s->pp.BackBufferWidth;
-    g_unk029f3f74 = w;
+    PS2_REZ_W = w;
     i32 h = s->pp.BackBufferHeight;
     g_unk0968f60 = w / 2;
     PS2_REZ_H = h;
@@ -2464,7 +2463,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
       ((void (*)(i32))FUN_00528eb0)(1);
       s->device->Reset(&s->pp);
       i32 w = s->pp.BackBufferWidth;
-      g_unk029f3f74 = w;
+      PS2_REZ_W = w;
       i32 h = s->pp.BackBufferHeight;
       g_unk0968f60 = w / 2;
       PS2_REZ_H = h;
@@ -2518,7 +2517,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
     PCDeviceSetSamplerState(i, D3DSAMP_MINFILTER, 2);
     PCDeviceSetSamplerState(i, D3DSAMP_MIPFILTER, 2);
   }
-  if (g_unk009d10c4 == 0) {
+  if (PCDeviceHardwareVertexProcessingPC == 0) {
     PCDeviceSetSoftwareVertexProcessing(0);
   }
   PCDeviceSetRenderState(D3DRS_MULTISAMPLEANTIALIAS,
@@ -2527,7 +2526,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
     s->target_cache[i] = 0;
   }
   s->f740 = -1;
-  g_unk0094c04c = g_unk029f3f74;
+  g_unk0094c04c = PS2_REZ_W;
   g_unk0094c050 = PS2_REZ_H;
   if (s->pp.Windowed == 0) {
     g_unk0094c064 = s->pp.FullScreen_RefreshRateInHz;
@@ -2537,7 +2536,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
   g_PCSettings.FUN_00524330();
   s->full_viewport.X = 0;
   s->full_viewport.Y = 0;
-  s->full_viewport.Width = g_unk029f3f74;
+  s->full_viewport.Width = PS2_REZ_W;
   s->full_viewport.Height = PS2_REZ_H;
   s->full_viewport.MinZ = 0.0f;
   s->full_viewport.MaxZ = 1.0f;
@@ -2594,7 +2593,7 @@ void CD3DCore::FUN_0052ddc0(char skip) {
     device->SetDepthStencilSurface(*(IDirect3DSurface9 **)(p + 0x724));
   }
   i32 w = *(i32 *)(p + 0x140);
-  g_unk029f3f74 = w;
+  PS2_REZ_W = w;
   i32 h = *(i32 *)(p + 0x144);
   g_unk0968f60 = w / 2;
   PS2_REZ_H = h;
@@ -2765,14 +2764,14 @@ void CD3DCore::FUN_0052e2d0() {
   PCDeviceCreateVertexDeclaration(g_unk0094e020, &screen_uv_declaration);
 }
 
-extern i32 g_unk029f3f74, PS2_REZ_H;
+extern i32 PS2_REZ_W, PS2_REZ_H;
 
 // FUNCTION: LEGOBATMAN 0x0052d320
 void CD3DCore::FUN_0052d320(struct nueffecttex_s *texture) {
   PC_EFFECT_SURFACE surf;
   surf.AttachTex2D(texture, 0, 0);
   bool diff;
-  if (PCGraphicsEffectTextureWidth(texture) == g_unk029f3f74 &&
+  if (PCGraphicsEffectTextureWidth(texture) == PS2_REZ_W &&
       PCGraphicsEffectTextureHeight(texture) == PS2_REZ_H) {
     diff = false;
   } else {

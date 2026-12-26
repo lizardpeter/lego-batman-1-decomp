@@ -46,7 +46,7 @@ struct Unk529c90Obj {
 struct NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f3e18;
 extern i32 PS2_REZ_W;
-extern int PS2_REZ_H;
+extern i32 PS2_REZ_H;
 void FUN_006ff9c0();
 void Unk_006ea610(void);
 void PCFMVRestoreVideoResources();

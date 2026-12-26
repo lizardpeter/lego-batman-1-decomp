@@ -155,7 +155,7 @@ extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 extern "C" f32 EShadY;       // C data in terrain.c (Mac: _EShadY)
 extern "C" f32 ShadRoofY;
 extern "C" nuvec_s EShadNorm;
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 extern u32 g_unk009623b4;
 extern u32 g_unk00aca1f0;
 extern i32 BonusArea;
@@ -200,7 +200,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
     object->raw_surface_id = (u8)raw_surface;
     if (object->floor_height == 2000000.0) {
       object->jump_animation_state = (u8)surface_index;
-      object->surface_normal = g_unk0095fd20;
+      object->surface_normal = v010;
     } else {
       object->jump_animation_state = (u8)surface_index;
       object->surface_normal = ShadNorm;
@@ -214,7 +214,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
         (object->ground_layer == 7 || object->ground_layer == 16)) {
       object->water_height = 2000000.0f;
       object->ground_layer = -1;
-      object->water_normal = g_unk0095fd20;
+      object->water_normal = v010;
       object->tilt_target_pitch = 0;
       object->tilt_target_roll = 0;
     } else {
@@ -230,7 +230,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
     }
   } else {
     object->ground_layer = -1;
-    object->water_normal = g_unk0095fd20;
+    object->water_normal = v010;
     object->tilt_target_pitch = 0;
     object->tilt_target_roll = 0;
   }
@@ -908,7 +908,7 @@ void InitSurfaceInfo(GameObject_s *game_object) {
     GetSurfaceInfo(game_object, 0, object->floor_height);
     object->jump_animation_state = 0;
     object->raw_surface_id = 0;
-    object->surface_normal = g_unk0095fd20;
+    object->surface_normal = v010;
   }
 
   object->flag_surface6 = FUN_005f9060((Unk5f9060View *)object);
