@@ -117,11 +117,11 @@ typedef struct numtl_s { // size 0x2c4
   f32 delta_u; // 0x80
   f32 delta_v; // 0x84
   u8 pad88[0x99 - 0x88];
-  u8 unk99; // 0x99
+  u8 unk99;        // 0x99
   u8 material_tag; // 0x9a
   u8 pad9b[0xb4 - 0x9b];
   NUMTLSHADER shader; // 0xb4
   i32 unk2bc;         // 0x2bc
-  u16 version; // 0x2c0, bumped by NuMtlUpdate
+  u16 version;        // 0x2c0, bumped by NuMtlUpdate
   u16 pad2c2;
 } NUMTL;

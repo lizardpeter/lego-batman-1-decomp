@@ -1294,6 +1294,7 @@ extern i32 g_unk00967724;
 extern i32 g_unk00967728;
 extern const f32 g_unk008510d4;
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0064e720
 void FUN_0064e720(Obj64e720 *o, f32 a, f32 b) {
@@ -2062,7 +2063,6 @@ extern i32 g_unk0096030c;
 extern i32 g_unk00ad1a10;
 float NuFmod(float a, float b);
 void NuRndrEndScene(void);
-extern "C" void NuRndrBeginScene(i32 hint);
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                        u8 green, u8 blue);

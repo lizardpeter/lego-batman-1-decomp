@@ -29,8 +29,8 @@ class WavReader {
 public:
   WavReader();
   virtual ~WavReader();
-  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
   virtual HRESULT Open(char *name, WAVEFORMATEX *wfx);
+  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
   virtual HRESULT Close();
   virtual void *GetFormat();
   virtual u32 GetSize();
@@ -60,8 +60,8 @@ class OggReader : public WavReader {
 public:
   OggReader();
   virtual ~OggReader();
-  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
   virtual HRESULT Open(char *name, WAVEFORMATEX *wfx);
+  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
   virtual HRESULT Close();
   virtual void *GetFormat();
   virtual u32 GetSize();

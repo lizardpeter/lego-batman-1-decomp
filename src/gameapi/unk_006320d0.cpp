@@ -161,8 +161,7 @@ i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
     }
     NewPlayerCharacter(obj, -1, *(i16 *)(obj + 0x15b0), 1);
     NuSPrintf(name, "rail_%d", i + 1);
-    *(void **)(e + 0xa60) =
-        edSpline_SplineFind((Unk0065ecb0Owner *)world, name);
+    *(void **)(e + 0xa60) = edSpline_SplineFind((WORLDINFO_s *)world, name);
     return i;
   }
   return -1;

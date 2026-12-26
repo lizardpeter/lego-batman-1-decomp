@@ -225,6 +225,8 @@ struct CD3DCore {
   void PreInitialize();
   void FUN_0052c160();
   void FUN_0052c230();
+  void FUN_0052d030();
+  void FUN_0052d440();
   void FUN_0052ac00();
   void FUN_0052ada0();
   void FUN_0052af60();

@@ -16,11 +16,11 @@
 #include <string.h>
 #include <windows.h>
 
+#include "../nu2api/nu3d/nutex.h"
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "pc/d3dCore_api.h"
 #include "pc/d3dCore.h"
-#include "../nu2api/nu3d/nutex.h"
+#include "pc/d3dCore_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0052e510

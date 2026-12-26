@@ -12,11 +12,11 @@
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
 #include "interactivedisplay.h"
+#include "interactivedisplaymanager.h"
+#include "leveldata_unk.h"
 #include "shopcomputer.h"
 #include "worldmap.h"
-#include "leveldata_unk.h"
 #include <string.h>
-#include "interactivedisplaymanager.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
@@ -43,13 +43,13 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
+#include "pc/d3dCore.h"
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_00431950_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004f28c0_api.h"
-#include "pc/d3dCore.h"
 
 struct SpecialSlot {
   u32 v[3];
@@ -739,14 +739,13 @@ struct Slot944158 {
 };
 extern Slot944158 g_slots944158[4];
 extern void *g_unk009ccef8;
-extern void FUN_00732690(void *);
 
 // FUNCTION: LEGOBATMAN 0x004f5d40
 void FUN_004f5d40() {
   Slot944158 *s = g_slots944158;
   do {
     if (s->p != 0)
-      FUN_00732690(s->p);
+      NuHGobjDestroy(s->p);
     s++;
   } while ((i32)s < (i32)(g_slots944158 + 4));
   if (g_unk009ccef8 != 0) {
@@ -846,7 +845,6 @@ extern i32 g_unk00a97cf0;
 extern f32 NuCameraFocalLenToFOV(f32 focal_length);
 extern void FUN_0063e140(f32 v);
 extern void NuGCutSceneSysRender(i32 a);
-extern void FUN_006f04f0(void *p);
 extern void FUN_0061ce10(void *p);
 
 struct F90View {
@@ -877,7 +875,7 @@ void Unk_004f5ae0(void) {
     NuGCutSceneSysRender(0);
     if (g_unk009ccef8 != 0) {
       FUN_0063e140(1.0f);
-      FUN_006f04f0(g_unk009ccef8);
+      FUN_006f04f0((NUGSCN_s *)g_unk009ccef8);
     }
     f32 lim = 30.0;
     if (((F90View *)g_unk009ccf0c)->f90 < 30.0) {
@@ -989,7 +987,6 @@ void FUN_005ff920(char *name, VARIPTR *buffer, void **tex);
 void FUN_00649e40(void *a, u32 *cursor, i32 *c);
 void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end);
 void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end);
-void FUN_006ed4e0(u8 *random);
 void CreateUsefulMaterials(void);
 void edgraClumpsReset(void);
 void EdResetPages(void);
@@ -2149,7 +2146,6 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons);
 void NuSound3Update();
 void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta);
 vufnt_s *Text_IsFontLoaded(void);
-i32 NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 void NuRndrGradClear(i32 clear_flags, i32 top_colour, i32 bottom_colour,
                      f32 depth);

@@ -14,9 +14,9 @@
 #include "../nu2api/nu3d/unk_006fa8f0_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "pc/d3dCore.h"
 #include "pc/nusound_api.h"
 #include "unk_0051e910_api.h"
-#include "pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x00524ff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -126,6 +126,7 @@ void FUN_006f4c90(int a, int b);
 void NuTexResetState(void);
 void FUN_0072dc80(i32 a, i32 b);
 void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/numusic/numusic_unk_api.h"
 void NuSound3Update();
 i32 NuQFntSetCoordinateSystem(i32 mode);
@@ -134,7 +135,6 @@ extern "C" void NuOcclusionManagerInit(u32 capacity, VARIPTR *buffer,
                                        VARIPTR buffer_end);
 void FUN_005934c0(void);
 void PCCreateMouseCursorMaterial();
-extern "C" void NuRndrBeginScene(i32 hint);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene(void);
 void StreamProcessInit(u32 a);

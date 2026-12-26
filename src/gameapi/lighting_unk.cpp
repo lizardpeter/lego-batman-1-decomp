@@ -1160,7 +1160,6 @@ struct Unk73b470Shadows {
 int NuSpecialSetClipping(int enabled, int state);
 void NuSpecialClearShadowLights(void);
 void NuSpecialClearShadowClipTestResults(void);
-void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 
 // FUNCTION: LEGOBATMAN 0x0063faa0
@@ -1192,8 +1191,15 @@ void EnableShadowMapRendering(i32) {
 }
 
 // from saga-pc legoapi/lighting.cpp
+// FUNCTION: LEGOBATMAN 0x0063fb70
+void ResetShadowMapRendering(void) { NuSpecialClearShadowLights(); }
+
+// from saga-pc legoapi/lighting.cpp
 // FUNCTION: LEGOBATMAN 0x0063fb80
 extern "C" void SetSpotLightMode(void) { NuLightSpotFadeSet(0x80808080); }
+
+// FUNCTION: LEGOBATMAN 0x0063fb90
+void FUN_0063fb90(void) { NuSpecialClearShadowLights(); }
 
 // FUNCTION: LEGOBATMAN 0x0063fba0
 void Unk_0063fba0(void) {

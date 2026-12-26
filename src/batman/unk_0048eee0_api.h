@@ -10,6 +10,6 @@ struct SwOther;
 struct WORLDINFO_s;
 
 i32 Unk_ObjectWeirdTest(SwObj *obj, SwOther *other);
-void Obj00490af0ClearFlag(Obj00490af0 *o);
+void Obj00490af0ClearFlag(GameObject_s *o);
 void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use);
 void GizPanel_Reset(char *o);

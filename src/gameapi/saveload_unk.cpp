@@ -10,11 +10,13 @@
 #include <stddef.h>
 #include <stdio.h>
 
+#include "../batman/pc/d3dCore.h"
 #include "../batman/unk_0051e910_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
@@ -22,7 +24,6 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "menu_unk_api.h"
-#include "../batman/pc/d3dCore.h"
 
 // GLOBAL: LEGOBATMAN 0x0099efd0
 extern i32 SAVESLOTS;
@@ -1251,7 +1252,6 @@ void MessageBoxInitMtl(void) {
 // GLOBAL: LEGOBATMAN 0x00851018
 extern const f64 g_unk00851018;
 
-i32 NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 
 #define DRAW_MESSAGE_EDGE(x, y, w, h, u0, v0, u1, v1, c0, c1, c2, c3)          \
@@ -3050,24 +3050,24 @@ void Unk_006c6f30(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4bc
-extern char *apitxt_CONFIRMOVERWRITE;
+extern char *apitxt_FAILEDTOLOAD;
 // GLOBAL: LEGOBATMAN 0x0099e4dc
-extern char *apitxt_CONFIRMSAVE;
+extern char *g_unk0099e4dc;
 // GLOBAL: LEGOBATMAN 0x00ad7334
 extern i32 g_unk00ad7334;
 
 // FUNCTION: LEGOBATMAN 0x006c6fb0
 void Unk_006c6fb0(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(apitxt_CONFIRMOVERWRITE, 0.0f, 0.3f, 1.0f, scale, scale,
-                  scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3,
-                  NULL, 0, MenuA);
+  MenuSmartTextEx(apitxt_FAILEDTOLOAD, 0.0f, 0.3f, 1.0f, scale, scale, scale, 0,
+                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3, NULL, 0,
+                  MenuA);
   if (saveload_cardtype != 2) {
     g_unk00ad7334 = 1;
   }
   if (g_unk00ad7334 != 0) {
-    MenuSmartTextEx(apitxt_CONFIRMSAVE, 0.0f, -0.2f, 1.0f, scale, scale, scale,
-                    0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3, NULL, 0,
+    MenuSmartTextEx(g_unk0099e4dc, 0.0f, -0.2f, 1.0f, scale, scale, scale, 0,
+                    MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3, NULL, 0,
                     MenuA);
   }
 }
@@ -3503,16 +3503,16 @@ void MenuDrawLoadConfirm(MENU *menu) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e464
-extern char *apitxt_DOYOUWANTTOABORTLOAD;
+extern char *apitxt_DOYOUWANTTOABORT;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7e20
-void MenuDrawLoadCancel(MENU *menu) {
-  NuStrCpy(MenuHeader, apitxt_LOADGAME);
+void MenuDrawSaveCancel(MENU *menu) {
+  NuStrCpy(MenuHeader, apitxt_SAVEGAME);
   header_r = MENUHEADERR;
   header_g = MENUHEADERG;
   header_b = MENUHEADERB;
-  MenuSmartTextEx(apitxt_DOYOUWANTTOABORTLOAD, 0.0f, -0.3f, 1.0f, MenuTextScale,
+  MenuSmartTextEx(apitxt_DOYOUWANTTOABORT, 0.0f, -0.3f, 1.0f, MenuTextScale,
                   MenuTextScale, MenuTextScale, 0, MENUNORMALR, MENUNORMALG,
                   MENUNORMALB, 1.5f, 2, NULL, 0, MenuA);
   menu->draw_y = MENUBOTY - MENUDY;
@@ -3521,16 +3521,16 @@ void MenuDrawLoadCancel(MENU *menu) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e468
-extern char *g_unk0099e468;
+extern char *apitxt_DOYOUWANTTOABORTLOAD;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7f10
-void Unk_006c7f10(MENU *menu) {
+void MenuDrawLoadCancel(MENU *menu) {
   NuStrCpy(MenuHeader, apitxt_LOADGAME);
   header_r = MENUHEADERR;
   header_g = MENUHEADERG;
   header_b = MENUHEADERB;
-  MenuSmartTextEx(g_unk0099e468, 0.0f, -0.3f, 1.0f, MenuTextScale,
+  MenuSmartTextEx(apitxt_DOYOUWANTTOABORTLOAD, 0.0f, -0.3f, 1.0f, MenuTextScale,
                   MenuTextScale, MenuTextScale, 0, MENUNORMALR, MENUNORMALG,
                   MENUNORMALB, 1.5f, 2, NULL, 0, MenuA);
   menu->draw_y = MENUBOTY - MENUDY;

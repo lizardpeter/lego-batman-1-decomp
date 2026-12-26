@@ -9,13 +9,13 @@
 #include "nu3d_types.h"
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../numath/nutrig_gen_api.h"
 #include "numainfilter_gen_unk_api.h"
-#include "pc/nutex_pc_api.h"
-#include "unk_006f3b70_api.h"
-#include "../../batman/pc/d3dCore.h"
 #include "nutex.h"
 #include "pc/effectsurface.h"
+#include "pc/nutex_pc_api.h"
+#include "unk_006f3b70_api.h"
 
 struct nushaderprogram_s;
 struct Unk006fe540Shaders {
@@ -130,10 +130,10 @@ struct NuMotionFilterGen {
 };
 
 struct NuProxyAttachment {
-  nueffecttex_s *texture;            // 0x00
-  i32 kind;                          // 0x04
-  bool enabled;                      // 0x08
-  bool resolved;                     // 0x09
+  nueffecttex_s *texture; // 0x00
+  i32 kind;               // 0x04
+  bool enabled;           // 0x08
+  bool resolved;          // 0x09
 };
 
 // GLOBAL: LEGOBATMAN 0x009a77a0
@@ -179,6 +179,8 @@ struct NuMainFilterGen : NuPostFilterGen {
   NuMainFilterGen();
   virtual void initResources();
   virtual void destroyResources();
+  virtual void initTextureResources(i32 width, i32 height);
+  virtual void destroyTextureResources();
   virtual void render();
   void preprocessBlurTextures(nueffecttex_s *color, nueffecttex_s *normal);
   void preprocessDofMotionBlur(nueffecttex_s *depth);
@@ -192,24 +194,24 @@ struct NuMainFilterGen : NuPostFilterGen {
       bool bloom_enabled; // 0x55
     };
   };
-  bool motion_blur_enabled;                     // 0x56
-  u8 u57;                                       // 0x57
-  i32 active_filter_count;                      // 0x58
-  nueffecttex_s *blur_texture;                  // 0x5c
-  nueffecttex_s *downsample_texture;            // 0x60
-  nueffecttex_s *texture64;                     // 0x64
-  i32 texture64_size;                           // 0x68
-  u32 texture64_levels;                         // 0x6c
-  f32 f70;                                      // 0x70, saga's blur_gain
-  i32 i74;                                      // 0x74
-  f32 f78;                                      // 0x78
-  NuBloomParameters *bloom;                     // 0x7c
-  f32 f80;                                      // 0x80
-  f32 f84;                                      // 0x84
-  f32 f88;                                      // 0x88
-  f32 f8c;                                      // 0x8c
-  i32 i90;                                      // 0x90
-  i32 i94;                                      // 0x94
+  bool motion_blur_enabled;          // 0x56
+  u8 u57;                            // 0x57
+  i32 active_filter_count;           // 0x58
+  nueffecttex_s *blur_texture;       // 0x5c
+  nueffecttex_s *downsample_texture; // 0x60
+  nueffecttex_s *texture64;          // 0x64
+  i32 texture64_size;                // 0x68
+  u32 texture64_levels;              // 0x6c
+  f32 f70;                           // 0x70, saga's blur_gain
+  i32 i74;                           // 0x74
+  f32 f78;                           // 0x78
+  NuBloomParameters *bloom;          // 0x7c
+  f32 f80;                           // 0x80
+  f32 f84;                           // 0x84
+  f32 f88;                           // 0x88
+  f32 f8c;                           // 0x8c
+  i32 i90;                           // 0x90
+  i32 i94;                           // 0x94
   u8 pad98[0x118 - 0x98];
   f32 f118; // 0x118
   f32 f11c; // 0x11c
@@ -468,8 +470,11 @@ struct NuMotionAccumFilterGen : NuPostFilterGen {
     b28 = false;
     b29 = false;
   }
+  virtual void initResources();
   virtual void destroyResources();
+  virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
+  virtual void render();
 
   nueffecttex_s *accumulation_texture; // 0x0c
   f32 FUN_007017a0(i32 *out);
@@ -555,10 +560,11 @@ struct NuSpeedBlurFilterGen : NuPostFilterGen {
   virtual void destroyResources();
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
+  virtual void render();
 
   u8 pad0c[0x14 - 0xc];
-  nueffecttex_s *texture;            // 0x14
-  struct NuSpeedBlurCam *cam;        // 0x18
+  nueffecttex_s *texture;     // 0x14
+  struct NuSpeedBlurCam *cam; // 0x18
   NUVEC4 computeBlurVec();
 };
 
@@ -588,7 +594,9 @@ struct NuDeferredFilterGen : NuPostFilterGen {
     i38 = 0;
     f3c = 0.0f;
   }
+  virtual void initResources();
   virtual void destroyResources();
+  virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
   virtual void render();
   virtual void resetAll();
@@ -604,6 +612,7 @@ struct NuDeferredFilter : NuDeferredFilterGen {
   ~NuDeferredFilter();
   virtual void initResources();
   virtual void initTextureResources(i32 width, i32 height);
+  virtual void destroyTextureResources();
   virtual void template_blurLuminanceMap();
 };
 
@@ -660,7 +669,19 @@ Unk7294b0Gen *Unk7294b0Gen::ScalarDelete(u32 flags) {
 }
 
 // SYNTHETIC: LEGOBATMAN 0x007294d0 NuDeferredFilter::`scalar deleting destructor'
-// SYNTHETIC: LEGOBATMAN 0x007294f0 NuPostFilterGen::`scalar deleting destructor'
+
+// Vtable 0x897c70, bodies in numainfilter_gen_unk.cpp.
+struct Unk897c70Filter : NuPostFilterGen {
+  virtual void initResources();
+  virtual void destroyResources();
+  virtual void reset();
+};
+
+// Keeps the header-inline destructor below alive: the filter is built in
+// unk_00734e80.cpp, but the exe has the destructor here.
+NuPostFilterGen *Unk_InlineUser_007294f0() { return new Unk897c70Filter; }
+
+// SYNTHETIC: LEGOBATMAN 0x007294f0 Unk897c70Filter::`scalar deleting destructor'
 
 extern NuPostFilterGen *g_unk029f3e04;
 extern NuPostFilterGen *g_unk029f3e08;
@@ -796,7 +817,7 @@ struct __declspec(align(16)) NuSpeedBlurConstants {
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuSpeedBlurFilterGen::render)
 // FUNCTION: LEGOBATMAN 0x007298d0
-void NuSpeedBlurFilter::render() {
+void NuSpeedBlurFilterGen::render() {
   i32 mode = g_unk029dcc24;
   nueffecttex_s *color = d3dCore.render_textures[0];
   nueffecttex_s *depth = d3dCore.depth_texture != 0

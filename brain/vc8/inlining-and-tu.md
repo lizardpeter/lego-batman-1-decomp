@@ -48,10 +48,6 @@ Same-TU inlining, header statics, what VC8 knows about the rest of the TU, and T
   is such a hook, called once with a pointer by an unannotated function above the
   caller (0x718570 with 0x6fceb0, 0x6cb1e0, 0x6b19c0). No sink global or volatile
   store is needed.
-- [open] **Empty debug hooks inlined into many copies** are dropped in early
-  functions but kept in later ones in the original; ours keeps no-arg calls
-  everywhere and drops string-arg calls everywhere. Unsolved (0x6d2fe0,
-  NuFilePatchAddress, NuDatFileLoadBuffer).
 - [confirmed] **Identical empty functions may be folded by the linker (ICF)**: declare
   one extern (call kept) and define another in the TU (caller keeps its
   registers); matched 0x6d07b0.
@@ -71,6 +67,20 @@ Same-TU inlining, header statics, what VC8 knows about the rest of the TU, and T
   file: it inlines them, knows which don't write memory
   (`for (j < NuStrLen(s))` becomes one call before the loop), and drops
   calls to empty bodies.
+
+## what the exe says about `static` and order
+
+- [confirmed] **A thunk means external, none means `static`** (below 0x51c5a0, Steam). The exe was linked
+  incrementally: each external function there has a `jmp` at 0x401005..0x402996, and calls from other
+  files go through it; a `static` one has none and is called directly. So 0x4208f0 is external and its
+  callee 0x420680 `static`. A direct call from another of our files to a `static` one means the two files
+  were one. Library code (above) has no thunks, so this says nothing there.
+- [confirmed] **VC8 emits a function once everything it calls in the file is defined**: in source order,
+  except that a function calling a template (`At<f32>(obj, 8)`, 0x41db30) or any function defined further
+  down, `static` or external (0x504740), moves to the end of the object, and so does a caller of a moved
+  function. `inline`, `__forceinline`, member functions, constructors and operators defined above do not
+  move their callers. The exe has a file's functions in the order its object did, so when `cl` moves one
+  of ours that the exe has in place, look for a template helper or a callee defined too late.
 
 ## header statics and stand-ins
 

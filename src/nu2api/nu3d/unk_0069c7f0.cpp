@@ -10,9 +10,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../../batman/pc/d3dCore.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0069ae20

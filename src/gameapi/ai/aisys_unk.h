@@ -98,9 +98,9 @@ struct AIPACKET_s {
   u8 group_column;         // 0x149
   u8 group_row;            // 0x14a
   u8 pad14b[0x14c - 0x14b];
-  nuvec_s pos14c;                 // 0x14c, Action_SetLocator nearest origin
-  AIPATH_s *path_set;             // 0x158
-  AIPATHNODE_s *path_node;        // 0x15c, node byte 0x10 = index
+  nuvec_s pos14c;          // 0x14c, Action_SetLocator nearest origin
+  AIPATH_s *path_set;      // 0x158
+  AIPATHNODE_s *path_node; // 0x15c, node byte 0x10 = index
   u8 pad160[0x174 - 0x160];
   nuvec_s last_path_position; // 0x174, AIMoveInstruction target
   u8 pad180[0x184 - 0x180];

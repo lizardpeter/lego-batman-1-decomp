@@ -747,7 +747,7 @@ extern char *g_unk00a957fc;
 void FUN_005d4220(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
   f32 size = g_unk00ab0578 != 0 && g_unk00ab0578->fc != 0 ? 0.85f : 1.0f;
   f32 width = size * 0.25;
-  i32 alpha = (i64)((NuSinApprox((i32)(u16)(i32)(NuFmod(g_unk00a96028, 0.25f) *
+  i32 alpha = (i32)((NuSinApprox((i32)(u16)(i32)(NuFmod(g_unk00a96028, 0.25f) *
                                                  4.0 * 65536.0)) *
                          (f64)0.2f +
                      (f64)0.8f) *
@@ -765,7 +765,7 @@ void FUN_005d4220(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
 
 // FUNCTION: LEGOBATMAN 0x005d4480
 void FUN_005d4480(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
-  i32 alpha = (i64)((NuSinApprox((i32)(u16)(i32)(NuFmod(g_unk00a96028, 0.25f) *
+  i32 alpha = (i32)((NuSinApprox((i32)(u16)(i32)(NuFmod(g_unk00a96028, 0.25f) *
                                                  4.0 * 65536.0)) *
                          (f64)0.2f +
                      (f64)0.8f) *
@@ -1264,7 +1264,7 @@ void FUN_005d6000(void *world) {
                 if (d->spline == 0) {
                   if (!(d->flags & 0x10)) {
                     hit = FUN_0065f4b0((char *)world, &d->character->p80, &dist,
-                                       (f32 *)&v, g_unk00ad1fd4, 0);
+                                       &v, g_unk00ad1fd4, 0);
                     if (hit != 0 && dist < g_unk00961048) {
                       NuVecSub(&v, &v, &d->character->p80);
                       if (NuVecDot(&d->character->v68, &v) > 0.0f)
@@ -1502,8 +1502,8 @@ void Unk_005d6ac0(void *world, Unk5d6ac0Obj *obj) {
   NUVEC d;
   f32 dist;
   NuVecRotateY(&dir, &v001, obj->angle);
-  if (FUN_0065f4b0((char *)world, &obj->p->pos, &dist, (f32 *)&pt,
-                   g_unk00ad1fd4, 0) != 0 &&
+  if (FUN_0065f4b0((char *)world, &obj->p->pos, &dist, &pt, g_unk00ad1fd4, 0) !=
+          0 &&
       dist < g_unk00961044) {
     f64 dot;
     NuVecSub(&d, &pt, (NUVEC *)obj);

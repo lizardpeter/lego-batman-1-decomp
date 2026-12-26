@@ -1107,8 +1107,7 @@ void UpdateLastSafePosition(GameObject_s *object) {
     {
       i8 edge_layer;
       if ((object->b1fc & 0x80) && (edge_layer = object->b24f) != -1 &&
-          (TerLayer[edge_layer].flags & 1) &&
-          !NoLayerKill((Obj005dfba0 *)object)) {
+          (TerLayer[edge_layer].flags & 1) && !NoLayerKill(object)) {
         if (object->fall_recovery_timer <= 0.0f)
           object->fall_hover_height = object->position.y;
         object->fall_recovery_timer += ObjectFrameTime();
@@ -1322,7 +1321,7 @@ extern i16 *g_unk00a9581c;
 extern Unk00acad34 *g_unk00acad34;
 
 // saga's Game.customizer[i] fields
-struct Unk0060ff90 {
+struct CustomiserSaveView {
   u8 pad0[0x18];
   char name[0x20];   // 0x18
   u8 use_saved_name; // 0x38
@@ -1353,14 +1352,14 @@ char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
   if (buffer != NULL && g_unk00acad34 != NULL) {
     i32 index = -1;
     if (model == g_unk00acad34->id_weirdo1) {
-      if (((Unk0060ff90 *)Unk_0060ff90(0, 0))->use_saved_name)
+      if (((CustomiserSaveView *)Unk_0060ff90(0, 0))->use_saved_name)
         index = 0;
     } else if (model == g_unk00acad34->id_weirdo2) {
-      if (((Unk0060ff90 *)Unk_0060ff90(1, 0))->use_saved_name)
+      if (((CustomiserSaveView *)Unk_0060ff90(1, 0))->use_saved_name)
         index = 1;
     }
     if (index != -1) {
-      NuStrCpy(buffer, ((Unk0060ff90 *)Unk_0060ff90(index, 0))->name);
+      NuStrCpy(buffer, ((CustomiserSaveView *)Unk_0060ff90(index, 0))->name);
       i32 i = 11;
       while (i >= 0 && buffer[i] == ' ') {
         buffer[i] = '\0';

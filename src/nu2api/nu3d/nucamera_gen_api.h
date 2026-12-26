@@ -9,8 +9,9 @@ struct numtx_s;
 struct nuvec_s;
 
 extern "C" nucamera_s *NuCameraCreate(void);
-extern "C" nuvec_s *NuCameraGetAxes(void);
-nuvec_s *NuCameraGetAxes2(void);
+struct nucamera_s;
+nucamera_s *NuCameraGetAxes(void);
+numtx_s *NuCameraGetAxes2(void);
 numtx_s *NuCameraGetViewportMtx(void);
 numtx_s *NuCameraGetScissorMtx(void);
 extern "C" u8 *NuCameraGetClippingMtx(void);

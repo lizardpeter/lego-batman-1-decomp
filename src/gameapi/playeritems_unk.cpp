@@ -2004,7 +2004,8 @@ void FUN_005f13d0(Unk5f13d0Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f1480
-i32 FUN_005f1480(Unk5f1480Obj *o) {
+i32 FUN_005f1480(GameObject_s *o_) {
+  Unk5f1480Obj *o = (Unk5f1480Obj *)o_;
   if (o != 0 && o->inner != 0 && o->inner->p8 != 0 &&
       (o->inner->p8->f30 & 1) != 0) {
     return o->inner->b24 > 0;
@@ -2408,7 +2409,8 @@ static __declspec(noinline) i32 Unk5f1f20(Unk5f1f20View *p) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f1f50
-void Unk005f1f50(Unk005f1f50Obj *obj) {
+void Unk005f1f50(GameObject_s *obj_) {
+  Unk005f1f50Obj *obj = (Unk005f1f50Obj *)obj_;
   if (g_unk00960584 != -1 && obj->b9db == g_unk00960584) {
     if (obj->mid != 0 && obj->mid->inner != 0 &&
         (obj->mid->inner->flags & 0x8000) != 0) {
@@ -2494,7 +2496,7 @@ struct Unk005f2190Obj {
   char pad58[0xb98 - 0x58];
   Unk005f2190Mtx mtx[1];
 };
-extern "C" void FUN_00691d10(void *a, void *s);
+void NuMtxSetRotateXYZVU0(numtx_s *m, struct NUANGVEC *angles);
 
 #include "../nu2api/numath/nuvec.h"
 struct Unk5f1Tgt {
@@ -2573,7 +2575,7 @@ static void FUN_005f2190(Unk005f2190Obj *self, Unk005f2190Item2 *item,
       *out = _t->mtx[idx];
       if (item->info->flags20 & 2) {
         Unk005f2190Mtx tmp;
-        FUN_00691d10(&tmp, item->info->rot);
+        NuMtxSetRotateXYZVU0((numtx_s *)&tmp, (NUANGVEC *)item->info->rot);
         nuvec_s trans = *(nuvec_s *)&out->m[12];
         NuMtxMulR((numtx_s *)out, (numtx_s *)&tmp, (numtx_s *)out);
         *(nuvec_s *)&out->m[12] = trans;
@@ -7555,7 +7557,8 @@ void FUN_0063a620(char *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0063a690
-void FUN_0063a690(char *obj) {
+void FUN_0063a690(GameObject_s *obj_) {
+  char *obj = (char *)obj_;
   if (g_unk00960480 != -1 && *(i8 *)(obj + 0x9db) == g_unk00960480) {
     if (*(f32 *)(obj + 0x98c) > 0.0f) {
       *(f32 *)(obj + 0x98c) = *(f32 *)(obj + 0x98c) - FRAMETIME;

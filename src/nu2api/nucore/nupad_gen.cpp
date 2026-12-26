@@ -23,6 +23,7 @@
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "../nu3d/numoviegrab_gen_api.h"
+#include "../nu3d/nutexanm_gen_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
 #include "../nufile/pc/nufile_ps_unk_api.h"
 #include "../nulgt_unk_api.h"
@@ -1347,6 +1348,11 @@ void NuPadWStrCpyLower(unsigned short *dst, const unsigned short *src) {
     src++;
   }
   *dst = *src;
+}
+
+// FUNCTION: LEGOBATMAN 0x006d7db0
+int NuVSPrintf(char *buf, const char *fmt, va_list args) {
+  return vsprintf(buf, fmt, args);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d7dc0
@@ -3770,7 +3776,6 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
 // NuTimeBarSlotSetEx, NuPostEffectTiming, NuMovieGrabFrame, NuScreenDump,
 // NuRndrFrameLights::Reset).
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-void NuRndrBeginScene(int);
 void PrintStartupString(int colour, char *fmt, ...);
 void NuRndrEndScene(void);
 void NuMtlAnimate(f32 frame_time);

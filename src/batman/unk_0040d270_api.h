@@ -3,6 +3,8 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct WORLDINFO_s;
+struct GameObject_s;
 struct BatarangRicochet40eb80;
 struct Obj0040f450;
 struct Unk0040e190Obj;
@@ -18,8 +20,8 @@ i32 FUN_0040eb80(BatarangRicochet40eb80 *batarang, nuvec_s *normal);
 void Unk_0040eee0(Unk0040eee0Obj *o);
 void SelectModeValues(i32 mode, i16 *a, i16 *b);
 void FUN_0040f450(Obj0040f450 *o);
-void Unk_0040f480(Unk40f480Sys *sys, Unk40f480Obj *obj);
-void FUN_0040fc20(char *o);
+void Unk_0040f480(WORLDINFO_s *sys, Unk40f480Obj *obj);
+void FUN_0040fc20(GameObject_s *o);
 i32 FUN_004108c0(char *obj, nuvec_s *out);
 i32 FUN_0040e790(char *obj);
 void FUN_0040f1e0(void *data);

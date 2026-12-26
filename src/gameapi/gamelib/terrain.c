@@ -7,9 +7,9 @@
 // (0x557ef0) are called from 0x557f90..0x5737c0 and 0x56b1c0..0x582450, so
 // the object runs from ~0x557d00 to past 0x582450: crc, sfx, debris and edpp
 // code share it (as on the Mac, where PlatSkin*, Ter*, debris*, sfx* and
-// edpp* statics are one object's). Those parts still live in crc_unk.c,
+// edpp* statics are one object's). Those parts still live in crc_unk.cpp,
 // sfx_unk.cpp, game_deb_unk.cpp and edtoolsall_plain_unk.cpp; the header
-// static copies are annotated in crc_unk.c. Exe order inside the terrain part
+// static copies are annotated in crc_unk.cpp. Exe order inside the terrain part
 // does not follow saga's file order; the Mac's local order mostly does.
 
 #include "terrain_api.h"
@@ -23,10 +23,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/numath/nuvec4_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/numusic/sfx_unk_api.h"
-#include "../../nu2api/nucore/numem_unk_api.h"
 
 // saga's tertype, 0x64 bytes.
 typedef struct tertype {

@@ -740,7 +740,8 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
 // matches g_unk00960564 is the one currently at it), steps its pieces and
 // lets go again.
 // FUNCTION: LEGOBATMAN 0x00676fc0
-void FUN_00676fc0(char *obj, i32 hold) {
+void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
+  char *obj = (char *)obj_;
   nuvec_s vec = v000;
   WORLDINFO_s *world;
   u32 a;
@@ -919,7 +920,7 @@ extern nuvec_s v001;
 extern f32 g_unk00a96020;
 void NuMtxSetRotationX(numtx_s *m, i32 a);
 void NuMtxPreTranslate(numtx_s *m, nuvec_s *t);
-void FUN_00691da0(numtx_s *m, nuvec_s *s);
+void NuMtxPreScaleVU0(numtx_s *m, nuvec_s *s);
 void NuMtxPreScaleU(numtx_s *m, f32 s);
 void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
                        u32 colour);
@@ -1121,7 +1122,7 @@ void Puzzles_Draw(void *world_ptr, void *unused, f32 dt) {
             if (alpha != 0.0f) {
               scale.y = scale.x = scale.z = size;
               glow_mtx = mtx;
-              FUN_00691da0(&glow_mtx, &scale);
+              NuMtxPreScaleVU0(&glow_mtx, &scale);
               scale.x = scale.y = 0.0f;
               scale.z = -0.0005f;
               NuMtxPreTranslate(&glow_mtx, &scale);

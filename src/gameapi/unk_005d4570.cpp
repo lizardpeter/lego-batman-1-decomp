@@ -3,6 +3,7 @@
 
 #include "unk_005d4570_api.h"
 
+#include "../batman/interactivedisplaymanager.h"
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -10,7 +11,6 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "area_unk.h"
 #include "gameapi_types.h"
-#include "../batman/interactivedisplaymanager.h"
 
 #include "../batman/shop_unk_api.h"
 #include "../batman/unk_005bd720_api.h"
@@ -146,7 +146,7 @@ u32 Hint_isComplete(i32 id) {
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p) { return p[0x16]; }
 
 f32 CurrentHintAlpha(void);
-void Text_ExpandAllButtonStrings(char *src, char *dst);
+void Batman_Text_ExpandAllButtonStrings(char *src, char *dst);
 float NuFmod(float a, float b);
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
@@ -210,7 +210,7 @@ void DrawHint_005d4840(HINT *hint, i32 max_lines) {
   }
   icon_x = -g_unk00943814;
   if (TTab[hint->id] != NULL) {
-    Text_ExpandAllButtonStrings(TTab[hint->id], expanded);
+    Batman_Text_ExpandAllButtonStrings(TTab[hint->id], expanded);
     pulse = NuSinApprox(
                 (u16)(i32)((f64)NuFmod(g_unk00a95ff8, 0.5f) * 2.0 * 65536.0)) *
                 0.5 +
@@ -457,8 +457,8 @@ void Unk_005d5050() {
 // from saga-pc legoapi/hint.cpp
 // FUNCTION: LEGOBATMAN 0x005d50c0
 void Hint_Draw(i32 viewport) {
-  if (hintsys.active_hint != NULL && hintsys.draw_fn != NULL) {
-    hintsys.draw_fn(hintsys.active_hint, viewport);
+  if (hintsys.active_hint != NULL && g_unk00ac6f00 != NULL) {
+    ((void (*)(HINT *, i32))g_unk00ac6f00)(hintsys.active_hint, viewport);
   }
 }
 

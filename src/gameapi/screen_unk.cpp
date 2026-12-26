@@ -12,6 +12,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../batman/pc/d3dCore.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
@@ -23,7 +24,6 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "utilities_unk_api.h"
-#include "../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005a3aa0
@@ -162,7 +162,6 @@ extern i32 g_unk0095f9f8; // screen rect width
 // GLOBAL: LEGOBATMAN 0x0095f9fc
 extern i32 g_unk0095f9fc; // screen rect height
 
-i32 NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene();
 

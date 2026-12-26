@@ -50,4 +50,4 @@ Unk5dec50Obj *FindNearestGizmoBlowUpRadius(Unk5dec50World *world, f32 *pos,
                                            f32 radius);
 i32 ObjHitObj_Flags(GameObject_s *object);
 i32 CannotKill(Obj005dfb50 *obj);
-i32 NoLayerKill(Obj005dfba0 *o);
+i32 NoLayerKill(GameObject_s *o);

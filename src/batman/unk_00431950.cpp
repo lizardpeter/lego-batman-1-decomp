@@ -637,8 +637,8 @@ void GameObject_Release_00432420(GameObject_s *obj, i32 flag) {
   FUN_004c6fa0((Unk4c6fa0Obj *)obj, 0);
   ReleaseEat((Unk4bf8c0Obj *)obj);
   TightRope_Release(obj);
-  Obj00490af0ClearFlag((Obj00490af0 *)obj);
-  Unk_ResetGlowState((Unk4fff00Obj *)obj);
+  Obj00490af0ClearFlag(obj);
+  Unk_ResetGlowState(obj);
   if (flag != 0) {
     ReleaseTakeOverIfFlagged(obj);
     ReleaseTakeOver(obj, 1);
@@ -1033,6 +1033,11 @@ i32 WayneVillainE_DiscoOn(void);
 i32 NastySewersA_DiscoOn();
 i32 FUN_0050c0f0();
 
+extern "C" void Hub_ResetPanel(void);
+
+// FUNCTION: LEGOBATMAN 0x00432ea0
+void FUN_00432ea0(void) { Hub_ResetPanel(); }
+
 // FUNCTION: LEGOBATMAN 0x00432eb0
 i32 NearbyPlayerCheck_00432eb0() {
   Unk432eb0World *w = (Unk432eb0World *)WorldInfo_CurrentlyActive();
@@ -1393,6 +1398,12 @@ void Unk_004335d0(void) {}
 // FUNCTION: LEGOBATMAN 0x004335e0
 void Unk_004335e0(void) {}
 
+struct Unk0040c390Obj;
+void Unk0040c390(Unk0040c390Obj *obj, u32 *out);
+
+// FUNCTION: LEGOBATMAN 0x004335f0
+void Unk_004335f0(Unk0040c390Obj *obj, u32 *out) { Unk0040c390(obj, out); }
+
 // FUNCTION: LEGOBATMAN 0x00433600
 void CharFlagsUpdate_00433600() {
   CharDataBlock *g = GCDataList;
@@ -1650,7 +1661,7 @@ i32 Unk_00433df0(void) { return 0; }
 extern i32 g_unk00ab0938;
 extern f32 g_unk00a97d70;
 extern i32 (*g_unk00ace078)(void *obj);
-void FUN_00638900(char *obj, u8 alpha);
+void FUN_00638900(char *obj, i32 alpha);
 
 // FUNCTION: LEGOBATMAN 0x00433e00
 void FUN_00433e00(char *obj) {
@@ -1668,8 +1679,8 @@ void FUN_00433e00(char *obj) {
     if (*(f32 *)(obj + 0x1400) > 0.0f &&
         !(*(u32 *)(g_unk00960894->level + 0x64) & 0x800000) &&
         (g_unk00ace078 == 0 || !g_unk00ace078(obj))) {
-      FUN_00638900(obj, (u8)(i64)((g_unk00a96078 * (f64)0.2f + (f64)0.8f) *
-                                  128.0 * *(f32 *)(obj + 0x1400)));
+      FUN_00638900(obj, (i32)((g_unk00a96078 * (f64)0.2f + (f64)0.8f) * 128.0 *
+                              *(f32 *)(obj + 0x1400)));
     }
   }
 }

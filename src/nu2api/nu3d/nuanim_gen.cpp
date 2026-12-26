@@ -26,11 +26,11 @@
 #include "nucamera_gen_api.h"
 #include "nuinstsurfgeom_gen_api.h"
 #include "numainfilter_gen_unk_api.h"
-#include "nutex.h"
 #include "numtl.h"
 #include "numtl_unk_api.h"
 #include "nurndrstat_android_unk_api.h"
 #include "nuspecial_unk_api.h"
+#include "nutex.h"
 #include "unk_006f3b70_api.h"
 
 typedef struct nuanimcurveset_s NUANIMCURVESET;
@@ -524,8 +524,11 @@ struct InstAnimEndFrameView {
 };
 
 // FUNCTION: LEGOBATMAN 0x0070b9d0
-f32 NuGScnInstanceAnimEndFrame(GScnEndFrameView *scene,
-                               InstAnimEndFrameView *animation_instance) {
+f32 NuGScnInstanceAnimEndFrame(nugscn_s *scene_,
+                               nuinstanim_s *animation_instance_) {
+  GScnEndFrameView *scene = (GScnEndFrameView *)scene_;
+  InstAnimEndFrameView *animation_instance =
+      (InstAnimEndFrameView *)animation_instance_;
   void *animation_data;
   if (animation_instance == NULL) {
     return 0.0f;
@@ -2475,7 +2478,10 @@ static __forceinline void NuMtxMirrorZ(NUMTX *matrix) {
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuAnimBuffEvaluate_3_QuatB)
-// STUB: LEGOBATMAN 0x0072c870
+// The two equal arms after the failed allocation are a guess: they leave no
+// code, but without the second read of `scales` the callback loop swaps ebx and
+// esi. They may have been two error messages that this build drops.
+// FUNCTION: LEGOBATMAN 0x0072c870
 void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
                   NUMTX *matrices, Unk0072d000RootFn root_fn,
                   NUVEC *root_translation, void *root_data) {
@@ -2506,7 +2512,11 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
   quaternions = (NUQUAT *)NuScratchAlloc128((count + 2) * sizeof(NUQUAT));
   scales = (NUVEC *)NuScratchAlloc32((count + 2) * sizeof(NUVEC));
   if (quaternions == NULL || scales == NULL) {
-    Unk_006fceb0();
+    if (((u32)scales & 3) != 0) {
+      Unk_006fceb0();
+    } else {
+      Unk_006fceb0();
+    }
   }
   identity.x = identity.y = identity.z = 0.0f;
   quaternions = (NUQUAT *)(((u32)quaternions + 15) & ~15);
@@ -2868,9 +2878,9 @@ void FUN_0072d640(Unk0072d640Anim *anim, i32 node, f32 frame, numtx_s *matrix) {
   ANI_Ani3ExtractAllNodeCurves((ANI3_PLAYHEADER *)anim, frame - 1.0,
                                (f32 *)values, node, 0);
   if (flags & 1) {
-    angles.x = (i32)(i64)(values->rot[0] * 10430.3779296875);
-    angles.y = (i32)(i64)(values->rot[1] * 10430.3779296875);
-    angles.z = (i32)(i64)(values->rot[2] * 10430.3779296875);
+    angles.x = (i32)(values->rot[0] * 10430.3779296875);
+    angles.y = (i32)(values->rot[1] * 10430.3779296875);
+    angles.z = (i32)(values->rot[2] * 10430.3779296875);
     NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angles);
   } else {
     NuMtxSetIdentity(matrix);

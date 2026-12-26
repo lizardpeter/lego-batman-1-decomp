@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct Byte9e1View;
 struct CamPosView;
 struct Unk00606ea0Inner;
@@ -15,7 +16,7 @@ struct WhipObjView;
 struct WhipObjView0;
 
 void Whippers_Draw(WORLDINFO_s *world, void *, f32);
-void FUN_00606d20(WhipObjView0 *o);
+void FUN_00606d20(GameObject_s *o);
 void FUN_00606d60(CamPosView *p, f32 *out);
 i32 IsByte9e1NotEight(Byte9e1View *p);
 i32 WhipObjCheck(WhipObjView *o);

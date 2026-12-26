@@ -44,7 +44,7 @@ struct Unk532160Buf {
   u32 out[0x50];
 };
 
-// STUB: LEGOBATMAN 0x00532160
+// FUNCTION: LEGOBATMAN 0x00532160
 static i32 FUN_00532160(u32 *out) {
   Unk532160Buf b;
   b.in[0] = 0x10;
@@ -66,8 +66,9 @@ static i32 FUN_00532160(u32 *out) {
 }
 
 extern "C" __declspec(dllimport) void *__stdcall LoadLibraryA(const char *name);
-extern "C" __declspec(dllimport) void *__stdcall
-GetProcAddress(void *module, const char *name);
+extern "C"
+    __declspec(dllimport) void *__stdcall GetProcAddress(void *module,
+                                                         const char *name);
 extern "C" __declspec(dllimport) i32 __stdcall FreeLibrary(void *module);
 extern "C" int printf(const char *fmt, ...);
 struct Unk532060Dev {

@@ -2,8 +2,8 @@
 // InteractiveDisplay.cpp), 0x6000c0..0x6009c0.
 
 #include "displaymaterials.h"
-#include "interactivedisplaymanager.h"
 #include "interactivedisplay.h"
+#include "interactivedisplaymanager.h"
 
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -32,7 +32,6 @@ InteractiveDisplayManager InteractiveDisplayManager::m_oSingleton;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 
-void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene();
 
 // GLOBAL: LEGOBATMAN 0x029dcd40
@@ -73,6 +72,7 @@ void InteractiveDisplayManager::DumpLevel(WORLDINFO_s *world) {
 }
 
 #include "../gameapi/gamepads_unk.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 
 // Raw view for UpdateInputs.
 

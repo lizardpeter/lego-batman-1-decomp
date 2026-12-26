@@ -28,6 +28,13 @@ Every load-bearing binary is pinned in `tools/compiler.sha256`, so two
 contributors can prove they hold the same bytes. Compilers are not
 redistributable, so the repo holds hashes, never the files.
 
+**One file is built with VC8 RTM** (14.00.50727.42, `RTM_SRCS` in
+`tools/match.py`): `batman/pc/unk_00531ff0.cpp`, where SP1 turns a
+`mov eax, 1` into `lea eax, [ebx+1]`. The exe's Rich header records build
+50727 for both, so only matching tells them apart. `make vc8` puts its `Bin/`
+in `toolchain/vc8-rtm/`, taken from Microsoft's VC++ 2005 Express ISO; headers
+and libs are SP1's. `tools/c2trace.py` still traces SP1's `c2.dll`.
+
 One non-Microsoft file: `Bin/msvcr80.dll` is Wine's reimplementation (from
 `encounter/winedll`, LGPL). Microsoft's own `msvcr80.dll` aborts with R6034
 unless loaded through a side-by-side activation context, which wibo does not
@@ -39,6 +46,13 @@ the script downloads the original installer from the Internet Archive and
 refuses it unless its SHA-1 is the one Microsoft published, i.e.
 byte-identical to Microsoft's file. Headers and x86 libs land in
 `toolchain/dxsdk/`; the build and clangd put them ahead of the Windows SDK.
+
+**Steam's C runtime** (optional): `make steam-crt` (`tools/steamcrt.sh`, 262 MB
+from Microsoft). Steam's exe was linked with a later `libcmt.lib` than SP1's,
+which GOG's exe has: 25 CRT functions differ, and all 25 are exact in the
+library of Microsoft's update KB2538218 (#566). It lands in
+`toolchain/steam-crt/`. Only a real link of Steam's exe needs it, so nothing
+uses it yet and CI does not fetch it.
 
 ## flags
 
@@ -61,8 +75,8 @@ wibo $VC8/Bin/cl.exe /nologo /c /O2 /Oy /GS /EHsc /MT /Gd /Gy /Z7 \
 ```
 
 Guest paths are `Z:` + host path. **`/Zi` segfaults** (it spawns
-`mspdbsrv.exe`, an RPC server wibo cannot host): use `/Z7`. `link.exe` is
-untested under wibo.
+`mspdbsrv.exe`, an RPC server wibo cannot host): use `/Z7`. `link.exe` links
+under wibo, but `/DEBUG` crashes it there (`docs/exe-inventory.md`).
 
 **wine** (32-bit support needed) is the fallback for anything wibo cannot do.
 Use the Microsoft `msvcr80.dll.ms` there; wine implements activation contexts.
@@ -85,9 +99,29 @@ Proton, with the prefix at `steamapps/compatdata/21000`:
 - `WINEDLLOVERRIDES="dinput8=n,b" %command%` makes Proton load a
   `dinput8.dll` next to the exe before the builtin.
 
-An idea for sanity-checking a stub, never built: the exe imports
-`DINPUT8.dll` (one function), so a proxy `dinput8.dll` that forwards
-`DirectInput8Create` and detours one original function to the
-reimplementation is the whole test rig. A game that still plays is only a
-hint; only matching bytes count. Use a copy of the game, never the Steam
-install.
+`make hybrid` runs the game on our code: `tools/hybrid.py` links `src/` into
+`play/game/LB1.exe`, a copy of your exe with the bodies of matched functions
+erased, stubs jumped to and everything else left as the original. It needs your
+exe: `src/` does not link into a game on its own yet (issue #468), which is
+why these targets say hybrid. `make steam-hybrid` and `make gog-hybrid` name
+the build; `make hybrid` takes the one you have (`docs/setup.md`, "playing the
+game"). GOG's is in `play/gog/`; its logs, recordings and `SKIP=` keep Steam's
+addresses.
+Each session writes `play/logs/<time>.log` (the first call of every stub and
+original function, the levels, a crash with its callers) and `<time>.rec`, the
+pad and mapped keys frame by frame (`CRASH=1`, `STUBS=0`, `SKIP=0x...`; see the
+top of the script).
+
+- `make hybrid REPLAY=play/logs/x.rec` plays a session's inputs again, then
+  hands you the pad. The mouse and keys the game reads directly (Esc) are not
+  recorded, and nothing promises the game does the same thing twice.
+- `make playtest [VERSION=] [SECS=] [REPLAY=]` does it unattended in a headless
+  gamescope and says `crashed`, `hung`, `alive` or `exited early`. With no
+  recording a crude autopilot starts a new game and walks around; the first
+  level takes about two minutes of the 240 s it gets.
+- `make playtest REPLAY=... BISECT=1` finds the stub or moved function behind a
+  failure and prints its line for `tools/hybrid-skip.txt`.
+- `make next PLAYED=1` lists the unmatched functions that sessions reached.
+
+A stub that plays fine is a hint that it behaves, not a state a function can be
+in: only matching bytes count.

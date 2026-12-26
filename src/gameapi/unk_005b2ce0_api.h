@@ -11,7 +11,7 @@ struct nuvec_s;
 i32 GizSpinner_LookAtPos(GameObject_s *object, nuvec_s *position);
 void GizSpinner_PushFail(GameObject_s *object, SPINNER_s *unused);
 i32 FUN_005b46a0(SPINNER_s *spinner, i32 context);
-i32 GizSpinner_FillRingPoints(char *obj, f32 *out, f32 *out2);
+i32 GizSpinner_FillRingPoints(SPINNER_s *obj, nuvec_s *out, nuvec_s *out2);
 SPINNER_s *GizSpinner_Find(WORLDINFO_s *world, nuvec_s *position,
                            i32 include_pushed);
 f32 GizSpinner_GetNearestTargetPoint(SPINNER_s *spinner, nuvec_s *origin,

@@ -18,5 +18,9 @@ extern "C" void NuDisplayListExecute(nudisplaylistitem_s *item,
                                      void (**handlers)(void *));
 extern "C" void NuLgtLaser(i32 type, f32 width, f32 segment_length,
                            f32 width_wobble, nuvec_s *start, nuvec_s *delta,
-                           u32 colour, f32 end_width, f32 length);
+                           i32 colour, f32 end_width, f32 length);
 void FUN_00725880(u32 *cursor, i32);
+void FUN_007216d0(void);
+bool IsUnk720790Positive(i32 index);
+void Unk_007207b0(void);
+void Unk_007207c0(void);

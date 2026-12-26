@@ -21,9 +21,8 @@ object of every file, so it is left out, and said so, until a full run built the
 Exit code is the number of mismatching functions.
 
 Two exes are matched: Steam's, whose addresses the annotations use, and GOG's,
-read through tools/gog.py and compiled for with /DLB1_GOG into build/gog/. The
-one at orig/LEGOBatman.exe (or $EXE) says which; LB1_VERSION=steam|gog (make
-VERSION=) asks for one, and gog looks at orig/LEGOBatmanGOG.exe first.
+read through tools/gog.py and compiled for with /DLB1_GOG into build/gog/.
+tools/builds.py says which one is meant.
 """
 import atexit, hashlib, json, os, pickle, re, signal, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -34,19 +33,11 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import builds  # noqa: E402
 import coff  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-GOG_SHA1 = "858365b6a2704fb6b50fe9a86e59e796caf534b1"
-
-
-def exe_version(path):
-    """"gog" or "steam"; any other exe, or none, counts as Steam's."""
-    try:
-        return "gog" if hashlib.sha1(Path(path).read_bytes()).hexdigest() == GOG_SHA1 else "steam"
-    except OSError:
-        return "steam"
 
 
 def set_version(version):
@@ -55,11 +46,8 @@ def set_version(version):
     VERSION, BUILD = version, ROOT / "build" / ("gog" if version == "gog" else "")
 
 
-_WANT = os.environ.get("LB1_VERSION") or None
-EXE = Path(os.environ.get("EXE", ROOT / "orig/LEGOBatman.exe"))
-if _WANT == "gog" and "EXE" not in os.environ and (ROOT / "orig/LEGOBatmanGOG.exe").exists():
-    EXE = ROOT / "orig/LEGOBatmanGOG.exe"
-set_version(_WANT or exe_version(EXE))
+_BUILD, EXE = builds.pick()
+set_version(_BUILD)
 VC8 = Path(os.environ.get("VC8", ROOT / "toolchain/vc8"))
 WINSDK6 = Path(os.environ.get("WINSDK6", ROOT / "toolchain/winsdk6"))
 DXSDK = Path(os.environ.get("DXSDK", ROOT / "toolchain/dxsdk"))
@@ -73,6 +61,16 @@ CFLAGS = ["/nologo", "/c", "/O2", "/Oy", "/GS", "/EHsc", "/MT", "/Gd", "/Gy", "/
 # with /GS- (29 alloca/array functions match only that way); libvorbisfile
 # (vorbisfile.c, its own library upstream) and libogg use the game's flags.
 NO_GS = [("lib/libvorbis/lib", {"vorbisfile.c"})]
+# Per-TU compiler exception, proven by matching: this file is exact only with
+# VC8 RTM (cl/c2 14.00.50727.42). SP1 writes `lea eax, [ebx+1]` for a
+# `mov eax, 1` in 0x00532160.
+RTM_SRCS = ("batman/pc/unk_00531ff0.cpp",)
+
+def vc8_bin(src):
+    """The Bin/ of the compiler that builds src; vc8-rtm/ sits beside VC8."""
+    rtm = Path(src).resolve() in [(SRC / f).resolve() for f in RTM_SRCS]
+    return (VC8.parent / "vc8-rtm" if rtm else VC8) / "Bin"
+
 
 def cflags(src):
     """The flag set for one TU (C has no /EHsc; see NO_GS)."""
@@ -103,15 +101,12 @@ SIG = {}  # (path, addr) -> source parameter list, to tell overloads apart
 def die(msg):
     print("match: " + msg, file=sys.stderr); sys.exit(2)
 
-if _WANT not in (None, "steam", "gog"):
-    die(f"LB1_VERSION={_WANT}: it is steam or gog")
-
 
 def open_exe():
     """The exe the build is compared with, as a pefile.PE addressed as Steam's
     (GOG's through tools/gog.py's View)."""
-    if exe_version(EXE) != VERSION:
-        die(f"{EXE} is not the {VERSION} exe (orig/checksum.sha1)")
+    if builds.build_of(EXE) != VERSION:
+        die(f"{EXE} is missing or is not the {VERSION} exe (orig/checksum.sha1)")
     pe = pefile.PE(str(EXE), fast_load=True)  # a full parse counts every byte of the exe
     if VERSION != "gog":
         return pe
@@ -234,7 +229,10 @@ def cl(src, *args):
 
 def cl_command(src, *args, compiler=None):
     """The command line of cl(); compiler: a copy of VC8's Bin to run instead."""
-    return ["wibo", str((compiler or VC8 / "Bin") / "cl.exe")] + cflags(src) + [
+    cl_exe = (compiler or vc8_bin(src)) / "cl.exe"
+    if not cl_exe.exists():
+        die(f"{cl_exe} is missing: run make vc8")
+    return ["wibo", str(cl_exe)] + cflags(src) + [
         f"/IZ:{VC8 / 'INCLUDE'}", f"/IZ:{DXSDK / 'Include'}", f"/IZ:{WINSDK6 / 'Include'}",
         *args, f"Z:{src}"]
 
@@ -286,7 +284,7 @@ def tu_key(src, deps):
     if _names is None:
         _names = same_names()
     pin = ROOT / "tools/compiler.sha256"
-    h = hashlib.sha1(repr((cflags(src), str(VC8), str(DXSDK), str(WINSDK6),
+    h = hashlib.sha1(repr((cflags(src), str(VC8), str(vc8_bin(src)), str(DXSDK), str(WINSDK6),
                            pin.read_text() if pin.exists() else "")).encode())
     for p in [str(src), *deps]:
         h.update(p.encode() + _sha(p) + repr(_names.get(os.path.basename(p).lower())).encode())
@@ -704,6 +702,69 @@ def matched_sizes():
                 out[addr] = len(code)
     return out
 
+def typed_addresses(pe, addr, code, relocs):
+    """[(offset, what)] of the numbers in code that are addresses only because
+    tools/gog.py turned GOG's operands into Steam's: GOG's own bytes differ where
+    we have no relocation, so src/ types Steam's address as a number."""
+    raw = pe.real.get_data(pe.table.gog(addr) - pe.table.base, len(code))
+    covered = {o + k for o in relocs for k in range(4)}
+    out, end = [], 0
+    for i in range(len(code)):
+        if i >= end and i not in covered and raw[i:i + 1] != code[i:i + 1]:
+            # the operand the byte is in starts at most 3 bytes before it
+            o = next((o for o in range(i, max(i - 4, -1), -1) if o + 4 <= len(code)
+                      and pe.table.steam(u32(raw, o)) == u32(code, o)), None)
+            if o is None:
+                out.append((i, "differs from GOG's own bytes"))
+                end = i + 1
+            else:
+                out.append((o, f"a number that is Steam's address {u32(code, o):#x}: GOG has {u32(raw, o):#x} "
+                               "there, so it has to be a symbol"))
+                end = o + 4
+    return out
+
+def uncovered(pe, base, placed, sizes):
+    """[(address, length)] of the code in the game's ranges that no matched
+    function has: neither padding, the thunk table, nor a listed library one
+    with its stubs."""
+    import progress
+    import reloccheck
+    asm = []
+    for a in progress.LIBRARY:  # and the `jmp [table]` stubs written after each
+        end = a + sizes[a]
+        while pe.get_data(end - base, 2) == b"\xff\x25":
+            end += 6
+        asm.append((a, end))
+    have = sorted([(reloccheck.ILT_LO, reloccheck.ILT_HI)] + placed + asm)
+    out = []
+    for lo, hi in progress.GAME:
+        at = lo
+        for start, end in [(s, e) for s, e in have if e > lo and s < hi] + [(hi, hi)]:
+            if start > at:
+                gap, run = pe.get_data(at - base, start - at), None
+                for a, n, mnemonic, _ in MD_LITE.disasm_lite(gap, at):
+                    if mnemonic == "int3":
+                        if run is not None:
+                            out.append((run, a - run))
+                            run = None
+                        continue
+                    if mnemonic == "nop" and run is None:  # a nop inside code aligns a loop
+                        continue
+                    run = a if run is None else run
+                    if mnemonic == "jmp" and run == a and n == 5:  # a lone jump is a function
+                        out.append((a, n))
+                        run = None
+                if run is not None:
+                    out.append((run, start - run))
+            at = max(at, end)
+    return out
+
+def u32(b, o):
+    return int.from_bytes(b[o:o + 4], "little")
+
+MD_LITE = Cs(CS_ARCH_X86, CS_MODE_32)
+MD_LITE.skipdata = True
+
 def parse_selectors(argv):
     """Addresses (0x-prefixed or not) and function names to restrict the run to."""
     addrs, names = set(), set()
@@ -730,6 +791,7 @@ def main(argv):
     base = pe.OPTIONAL_HEADER.ImageBase
     names, sizes = lru_cache(load_names), orig_sizes()  # names: only for a diff that is shown
     total = matched = bad = seen = 0
+    failed, placed = set(), []  # addresses that differ; [(start, end)] of the matches
     todo = []
     for src in sorted(list(SRC.rglob("*.cpp")) + list(SRC.rglob("*.c"))):
         if files and src.resolve() not in files:
@@ -773,6 +835,8 @@ def main(argv):
             osize = sizes.get(addr)
             orig, short, ok = verdict(pe, base, addr, code, relocs, osize)
             wrong = checker.check(tu, addr, name, False) if ok and checker else []
+            if ok and VERSION == "gog":
+                wrong += typed_addresses(pe, addr, code, relocs)
             ok = ok and not wrong
             if is_stub:
                 tag = (f"{C['g']}{C['b']}STUB-MATCH{C['x']} (change // STUB: to // FUNCTION:)" if ok
@@ -784,12 +848,16 @@ def main(argv):
                     show(insns(orig, addr, len(orig), names=names()), insns(code, addr, len(code), relocs=relocs), verbose)
                 continue
             total += len(code); matched += len(code) if ok else 0; bad += 0 if ok else 1
+            if ok:
+                placed.append((addr, addr + len(code)))
+            else:
+                failed.add(addr)
             tag = f"{C['g']}{C['b']}MATCH{C['x']}" if ok else f"{C['r']}{C['b']}DIFF {C['x']}"
             print(f"{tag} {addr:08x} {len(code):5d} B  {sym}   {C['d']}[{src.relative_to(ROOT)}]{C['x']}")
             if short:
                 print(f"  {C['y']}original is {osize} B, yours {len(code)} B: code missing at the end{C['x']}")
             for off, msg in wrong:
-                print(f"  {C['y']}wrong target at +{off:#x}: {msg}{C['x']}")
+                print(f"  {C['y']}wrong target at +{off:#x} ({reloccheck.location(src, addr)}): {msg}{C['x']}")
             if verbose or not (ok or wrong):
                 show(insns(orig, addr, len(orig), names=names()), insns(code, addr, len(code), relocs=relocs), verbose)
     if seen == 0 and (only or only_names):
@@ -799,9 +867,36 @@ def main(argv):
     # a stub named on the command line is compared above but is in neither number
     stubs = [f"{addr:08x}" for _, ann in todo for addr, _, is_stub in ann if is_stub]
     note = f"; NOT COUNTED, still // STUB: {' '.join(stubs)}" if stubs else ""
+    # what no single function shows
+    whole = not (only or only_names or files)
+    other = 0
+    if checker:
+        for tu, addr, name, off, msg in checker.consistency():
+            at = f"+{off:#x}" if off is not None else ""
+            print(f"{C['r']}{C['b']}WRONG{C['x']} {addr:08x}{at}  {name}: {msg}   "
+                  f"[{reloccheck.location(tu.src, addr)}]")
+            if addr not in failed:
+                failed.add(addr)
+                other += 1
+    if checker and whole:
+        for tu, va, name, _, msg in checker.vtables():
+            other += 1
+            print(f"{C['r']}{C['b']}VTABLE{C['x']} {msg}   [{tu.src.relative_to(ROOT).as_posix()}]")
+        gaps = uncovered(pe, base, placed, sizes)
+        for a, n in gaps:
+            print(f"{C['r']}{C['b']}GAP{C['x']}   {a:08x} {n:5d} B  no matched function has this code")
+        other += len(gaps)
+        s = checker.stats
+        print(f"\nvtables: {s['slots']} slots compared, {s['slots unnamed']} of them on a symbol nothing annotates, "
+              f"{s['vtables unplaced']} vtables not found in the exe")
+        print(f"{checker.unchecked()} symbols have one operand and no annotation: nothing checks those")
+        if gaps:
+            print(f"{len(gaps)} run(s) of game code, {sum(n for _, n in gaps)} B, matched by nothing")
     print(f"\n{'GOG: ' if VERSION == 'gog' else ''}{matched}/{total} bytes matched, "
           f"{bad} function(s) differ{note}")
-    return bad
+    if other:
+        print(f"{other} problem(s) more: WRONG, VTABLE and GAP above")
+    return min(bad + other, 255)
 
 if __name__ == "__main__":
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # `| head` ends it quietly

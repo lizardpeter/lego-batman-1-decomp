@@ -13,10 +13,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
+#include "interactivedisplaymanager.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
-#include "interactivedisplaymanager.h"
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"

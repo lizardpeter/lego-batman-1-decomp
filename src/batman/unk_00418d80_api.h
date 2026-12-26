@@ -3,8 +3,9 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct Unk00419f90Obj;
 struct nuvec_s;
 
 nuvec_s *GetUnk0093616cPtr(void);
-i32 FUN_00419f90(Unk00419f90Obj *o);
+i32 FUN_00419f90(GameObject_s *o);

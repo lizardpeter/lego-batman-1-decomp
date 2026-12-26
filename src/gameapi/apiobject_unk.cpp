@@ -2175,8 +2175,6 @@ extern "C" APICHARACTERMODEL *APICharacterLoaded(i32 character_id) {
   return 0;
 }
 
-void NuHGobjDestroy(void *hierarchy);
-
 // FUNCTION: LEGOBATMAN 0x0059a080
 extern "C" void APIDumpCharacterModels(i32 mode) {
   for (i32 i = mode != 0 ? 0 : apicharsys->permanent_model_count;

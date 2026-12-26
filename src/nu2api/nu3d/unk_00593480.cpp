@@ -128,6 +128,7 @@ void NuFmvLock(i32 index, i32 lock) {
 
 // ---- NuFmvPlayV (0x593600) ----
 #include "../nucore/nuapi_unk.h"
+#include "nutexanm_gen_api.h"
 #include <stdarg.h>
 
 typedef i32 (*Unk5936Input)(void);
@@ -142,7 +143,6 @@ char *NuStrRChr(char *s, char c);
 extern "C" i32 NuFileExtConvert(char *dest, char *path, i32 size);
 i32 NuFileExists(char *name);
 i32 NuVideoSetSwapMode(i32 mode);
-void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void FUN_00594f50(f32 dt);

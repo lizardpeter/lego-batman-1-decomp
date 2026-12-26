@@ -166,14 +166,14 @@ void Players_InitPositions(WORLDINFO_s *world) {
     if (hub_from_superstory != -1) {
       i32 area =
           FUN_00648d80((Unk00648d80Obj *)&EDataList[hub_from_superstory], 5, 5);
-      door = FindDoorEntry_00615490((u8 *)world, area, -1, NULL);
+      door = FindDoorEntry_00615490(world, area, -1, NULL);
     } else if (g_unk009638a0 != -1) {
       door = Door_FindByName(world, "mission_door");
     } else if (hub_from_arcade != -1) {
       door = Door_FindByName(world, "door_to_network");
     } else if (hub_startoutsidebonusdoor_area != -1) {
-      door = FindDoorEntry_00615490((u8 *)world, hub_startoutsidebonusdoor_area,
-                                    -1, NULL);
+      door = FindDoorEntry_00615490(world, hub_startoutsidebonusdoor_area, -1,
+                                    NULL);
     } else if (g_unk00acb6c0 != 0) {
       door = Door_FindByName(world, "door_from_cutscene");
     } else if (g_unk00aca34c != -1) {
@@ -188,7 +188,7 @@ void Players_InitPositions(WORLDINFO_s *world) {
       } else {
         area = g_unk00aca34c;
       }
-      door = FindDoorEntry_00615490((u8 *)world, area, -1, NULL);
+      door = FindDoorEntry_00615490(world, area, -1, NULL);
     }
     if (door != NULL) {
       NuStrCpy(Door_ExitName, (const char *)door);

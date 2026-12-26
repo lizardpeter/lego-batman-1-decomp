@@ -44,8 +44,8 @@ u64 PlayerItems_GetAllCarriedItemFlags(GameObject_s *object);
 i32 PlayerItems_DontPickUpItemType(GameObject_s *obj, PLAYERITEMTYPE_s *type);
 Unk5f1330Mid *PlayerItems_CurrentItem(Unk5f1330Obj *p);
 void FUN_005f13d0(Unk5f13d0Obj *o);
-i32 FUN_005f1480(Unk5f1480Obj *o);
-void Unk005f1f50(Unk005f1f50Obj *obj);
+i32 FUN_005f1480(GameObject_s *o);
+void Unk005f1f50(GameObject_s *obj);
 i32 Unk005f1fa0(Unk005f1fa0Obj *obj);
 i32 FUN_005f1ff0(char *o);
 i32 FUN_005f23e0(char *obj);
@@ -74,7 +74,7 @@ void FUN_0063a110(Obj0063a110 *o);
 i32 FUN_0063a2f0(Unk0063a2f0Obj *obj);
 i32 StepBackFromTarget(Unk0063a360Obj *object);
 void FUN_0063a620(char *obj);
-void FUN_0063a690(char *obj);
+void FUN_0063a690(GameObject_s *obj);
 nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
                       f32 gap);
 i32 FUN_0063acd0(Unk63acd0Obj *obj, i32 idx, Unk5e7600Ent *ents, i32 n,

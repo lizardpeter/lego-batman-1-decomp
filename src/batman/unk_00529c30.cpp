@@ -5,12 +5,12 @@
 #include "cd3dinput.h"
 #include <stddef.h>
 
+#include "../nu2api/nu3d/pc/effectsurface.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "unk_004091a0_api.h"
 #include "pc/d3dCore.h"
-#include "../nu2api/nu3d/pc/effectsurface.h"
+#include "unk_004091a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00529c30
 void NudxFw_ReleaseThumbnailScreenshotData() {
@@ -34,9 +34,6 @@ void PcDestroyPlatform(void) {
   d3dCore.FUN_0052c160();
 }
 
-struct CoreView2 {
-  void FUN_0052d030();
-};
 struct Unk529c90Obj {
   virtual void v0();
   virtual void v1();
@@ -60,7 +57,7 @@ void FUN_006f6d20();
 
 // FUNCTION: LEGOBATMAN 0x00529c90
 void FUN_00529c90(int mode) {
-  ((CoreView2 *)&d3dCore)->FUN_0052d030();
+  d3dCore.FUN_0052d030();
   if (mode != 0) {
     FUN_006ff9c0();
   }

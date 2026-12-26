@@ -6,16 +6,17 @@
 #include "../numath/numtx_api.h"
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4_state.h"
+#include "nutex.h"
 #include "shader_alloc_unk.h"
 #include "shaderbuilder.h"
-#include "nutex.h"
+#include "unk_0069c950_api.h"
 #include <stddef.h>
 
-#include "../numath/nuvec4_unk_api.h"
-#include "numtl_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
-#include "unk_00694a00_api.h"
 #include "../../batman/pc/d3dCore.h"
+#include "../numath/nuvec4_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
+#include "numtl_unk_api.h"
+#include "unk_00694a00_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006951b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -95,16 +96,17 @@ extern char g_unk0096a100[];
 extern i32 g_unk009d10c4;
 extern bool g_unk009d10c8;
 
-struct Unk695380Base {
+class Unk00695120Table {
+public:
   NuShaderObject slots[1000];
   i32 current;
   i32 f163788;
-  Unk695380Base() {
+  Unk00695120Table() {
     f163788 = 0;
     current = -1;
     slots[0].AddRef();
   }
-  virtual ~Unk695380Base() {}
+  virtual ~Unk00695120Table() {}
 };
 
 // from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
@@ -114,7 +116,7 @@ struct PC_SHADER_LAYER_WORD {
   u32 selectors;
 };
 
-struct ShaderManagerHLSL : Unk695380Base {
+struct ShaderManagerHLSL : Unk00695120Table {
   HLSLShaderBuilder *compiler;
   StringBuffer a;
   StringBuffer b;
@@ -837,6 +839,11 @@ void NuShaderObjectInit(NUSHADEROBJECT *shader, const u32 *key, i32 index,
                         i32 version) {
   NuShaderObjectBaseInit((NUSHADEROBJECTBASE *)shader, key, index);
   shader->version = version;
+}
+
+// FUNCTION: LEGOBATMAN 0x00696130
+void FUN_00696130(void *shader) {
+  NuShaderObjectBaseReset((ShaderObjView0069c9f0 *)shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x00696140

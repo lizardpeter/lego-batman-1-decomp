@@ -49,6 +49,7 @@ void Unk_InlineUser_004efef0(f32 *v, f32 a, i32 i) {
 // callbacks named by their RegisterGizmo slot.
 
 #include "leveldata_unk.h"
+#include "unk_0041d1c0_api.h"
 #include "worldinfo_unk.h"
 #include <math.h>
 #include <stddef.h>
@@ -721,9 +722,6 @@ extern i16 g_unk009364e8;
 extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *g_unk00960894;
-i32 FUN_00401c58(char *model, void *animation, numtx_s *matrix,
-                 numtx_s *secondary, numtx_s *reflection, numtx_s *aux,
-                 char *object, u32 flags, void *character_data);
 
 // FUNCTION: LEGOBATMAN 0x004f1550
 static void FUN_004f1550(SIGNAL *s, f32 scale) {
@@ -823,11 +821,12 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
     flags = *(u32 *)(s->item8c + 0x3c);
     break;
   }
-  FUN_00401c58(model, &anim, (numtx_s *)&m, NULL, NULL, mtxs, NULL, flags,
-               NULL);
+  GameDrawCharacterModel((CHARACTERMODEL_s *)model, (ANIMPACKET_s *)&anim,
+                         (numtx_s *)&m, NULL, NULL, mtxs, NULL, flags, NULL);
   if (model2 != NULL) {
-    FUN_00401c58(model2, &anim, (numtx_s *)&m, NULL, NULL, mtxs, NULL,
-                 0xffffffff, NULL);
+    GameDrawCharacterModel((CHARACTERMODEL_s *)model2, (ANIMPACKET_s *)&anim,
+                           (numtx_s *)&m, NULL, NULL, mtxs, NULL, 0xffffffff,
+                           NULL);
   }
   {
     u8 kb = *(u8 *)(*(char **)(cd + 0x24) + 0x208);

@@ -297,6 +297,7 @@ void PC_SHADER_PARAMETER_LOCAL::SetClassValues(i32 first_element, i32 count,
 
 #include "../numath/numtx.h"
 #include "../numath/numtx_api.h"
+#include "unk_00696180_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00694140
 void PC_SHADER_PARAMETER_LOCAL::SetMatrixValues(i32 first_element, i32 count,
@@ -346,6 +347,13 @@ void NuShaderObjectInit(char *shader) {
   for (int i = 0; i < 0x76; i++) {
     *(char *)(shader + 0x22 + i * 0xc) = (char)i;
   }
+}
+
+class NuShaderObject;
+
+// FUNCTION: LEGOBATMAN 0x00694290
+void FUN_00694290(void *shader) {
+  NuShaderObjectDestroy((NuShaderObject *)shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x006942a0

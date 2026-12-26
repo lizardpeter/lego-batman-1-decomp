@@ -223,6 +223,7 @@ struct MenuInfo004aee90 {
   i32 id;
   u32 pad4[(0x1c - 4) / 4];
 };
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/numath/numtx.h"
 struct NuCam004aee90 {
   numtx_s mtx;
@@ -573,7 +574,6 @@ extern "C" void SetSpotLightMode(void);
 void FUN_00738df0();
 i32 DrawGameObjectsProcess(void);
 void SetShadowLight(void);
-extern "C" void NuRndrBeginScene(i32 hint);
 void SetUnk029f2d6c(Unk714e50Params *p);
 void SpeedBlur_Update(void);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);

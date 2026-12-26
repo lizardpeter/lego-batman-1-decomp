@@ -10,15 +10,15 @@
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/nuwin32_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../../batman/pc/nusound_api.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "nutex.h"
 #include "numtl_unk_api.h"
+#include "nutex.h"
 #include "unk_00528e10_api.h"
 #include "unk_00595380_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005940b0
@@ -471,7 +471,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
     BinkDoFrame(bink);
   }
   if (g_unk009d10c4 >= 4)
-    FUN_00595a20(d3dCore.device, (char *)&textures, (char *)bink);
+    FUN_00595a20(d3dCore.device, (char *)&textures, bink);
   else
     BlitSM1Texture();
   if (BinkWait(bink))

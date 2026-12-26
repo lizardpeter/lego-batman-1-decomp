@@ -12,5 +12,5 @@ struct WORLDINFO_s;
 void Teleports_Draw(WORLDINFO_s *world, void *, f32);
 TELEPORT_s *FUN_0066cc20(TpFindObj *object, f32 range, TELEPORT_s *only);
 void Unk_0066d180(GameObject_s *);
-void FUN_0066d190(char *o, i32 arg2);
+void FUN_0066d190(GameObject_s *o, i32 arg2);
 void ClearInnerFlag4(ClearFlagObj *o);

@@ -19,6 +19,7 @@
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "gamelib/terrain_api.h"
+#include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "sfx_unk_api.h"
@@ -28,7 +29,6 @@
 #include "unk_0058b6d0_api.h"
 #include "unk_00603a30_api.h"
 #include "unk_006334f0_api.h"
-#include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -197,8 +197,6 @@ void Grab_not_active(NUFPAR *parser) { Grab_grabber->active = 0; }
 
 // GLOBAL: LEGOBATMAN 0x00ad6900
 extern i32 (*g_unk00ad6900)(char *name);
-
-int NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00600aa0
 void Grab_character(NUFPAR *parser) {
@@ -376,7 +374,7 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 // VC8 changes the load order at the end of Grabber_Configure if the
 // following declarations are already visible.
 #include "ai/aisys/AIBugPit_api.h"
-#include "gamepads_unk_api.h"
+#include "unk_0066e490_api.h"
 
 struct GRVVicModel {
   char pad0[0xc];

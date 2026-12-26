@@ -2,12 +2,12 @@
 // (Mac: StringToHash, IsDynamicMaterial, GetMaterial_Internal, IsLoaded,
 // GetTexture_Internal, DumpLevel), 0x67a810..0x67abc8.
 
-#include "displaymaterials.h"
-#include "worldinfo_unk.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "displaymaterials.h"
+#include "worldinfo_unk.h"
 #include <new>
 
 #include "../nu2api/nu3d/numtl_unk_api.h"

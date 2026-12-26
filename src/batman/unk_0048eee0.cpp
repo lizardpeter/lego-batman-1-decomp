@@ -465,8 +465,7 @@ void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
           nuhspecial_s *sp = &world->lev_objs[idx].special;
           nuinstanim_s *anim = NuSpecialGetInstAnim(sp);
           if (anim != NULL) {
-            f32 end = NuGScnInstanceAnimEndFrame(
-                (GScnEndFrameView *)things_scene, (InstAnimEndFrameView *)anim);
+            f32 end = NuGScnInstanceAnimEndFrame(things_scene, anim);
             f32 t = *(f32 *)((u8 *)anim + 0x40) * delta_time * 30.0 +
                     panel->anim_time;
             panel->anim_time = t;
@@ -955,7 +954,8 @@ struct Obj00490af0 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00490af0
-void Obj00490af0ClearFlag(Obj00490af0 *o) {
+void Obj00490af0ClearFlag(GameObject_s *o_) {
+  Obj00490af0 *o = (Obj00490af0 *)o_;
   if (o && o->f9db == 0xb && o->f9bc) {
     o->f9bc->f62 &= 0xfe;
   }

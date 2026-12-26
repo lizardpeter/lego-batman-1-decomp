@@ -5,10 +5,10 @@
 
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
+#include "../nucore/numem_unk_api.h"
 #include "./nutrig_unk.h"
 #include <float.h>
 #include <math.h>
-#include "../nucore/numem_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0068f4c0
@@ -47,6 +47,9 @@ static f32 NuSinApprox3(i32 angle) {
   term9 = x7 * x2 * 2.601886990305502e-6;
   return x + term3 + term5 + term7 + term9;
 }
+
+// FUNCTION: LEGOBATMAN 0x0068f560
+f32 Unk_0068f560(i32 angle) { return NuSinApprox(angle); }
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0068f570

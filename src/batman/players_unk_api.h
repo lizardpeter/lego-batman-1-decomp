@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct WORLDINFO_s;
 struct BOLT_s;
 struct GAMECHARACTERDATA_s;
 struct GIZFLOW_s;
@@ -33,7 +34,8 @@ i32 GizmoSys_BoltHitPlat(GIZMOSYS_s *gizmo_sys, void *world, BOLT_s *bolt,
 i32 Gizmo_FindNuSpecial(nugscn_s *scene, nuhspecial_s *special, char *name,
                         i32 flags, GIZMOSYS_s *gizmo_sys, char *prefix,
                         char *suffix);
-void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW_s *giz_flow, void *world);
+void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW_s *giz_flow,
+                       WORLDINFO_s *world);
 void GizmoActivateReverse(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 reverse,
                           i32 visibility, i32 c);
 nuvec_s *Player_StartPos(GameObject_s *obj);

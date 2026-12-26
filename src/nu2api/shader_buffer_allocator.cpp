@@ -24,14 +24,14 @@ StringBuffer::StringBuffer(VirtualStackAllocator &memory, i32 size) {
 // FUNCTION: LEGOBATMAN 0x00699d00
 StringBuffer::~StringBuffer() {
   if (data != NULL && owns_memory) {
-    free(data);
+    ::operator delete(data);
     data = NULL;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00699c90
 StringBuffer::StringBuffer(i32 size, bool owns) {
-  data = (char *)malloc(size);
+  data = (char *)::operator new(size);
   cap = size;
   owns_memory = owns;
   len = 0;

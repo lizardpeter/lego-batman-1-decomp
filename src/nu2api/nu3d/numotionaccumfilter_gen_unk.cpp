@@ -6,11 +6,11 @@
 #include <string.h>
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../numath/nutrig_gen_api.h"
+#include "nutex.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
-#include "../../batman/pc/d3dCore.h"
-#include "nutex.h"
 
 struct NuPostFilterGen {
   NuPostFilterGen() : enabled(false) {}
@@ -31,6 +31,7 @@ struct NuPostFilterGen {
 struct NuMotionAccumFilterGen : NuPostFilterGen {
   NuMotionAccumFilterGen();
   virtual void initResources();
+  virtual void destroyResources();
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
   virtual void render();
@@ -66,7 +67,7 @@ NuMotionAccumFilterGen::NuMotionAccumFilterGen() {
 void NuMotionAccumFilterGen::initResources() {}
 
 // FUNCTION: LEGOBATMAN 0x00701360
-void Unk_00701360(void) {}
+void NuMotionAccumFilterGen::destroyResources() {}
 
 // FUNCTION: LEGOBATMAN 0x00701370
 void NuMotionAccumFilterGen::initTextureResources(i32 width, i32 height) {

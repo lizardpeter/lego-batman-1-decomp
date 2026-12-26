@@ -9,10 +9,10 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "../../batman/pc/d3dCore.h"
 #include "../nu3d/unk_00528e10_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 // GLOBAL: LEGOBATMAN 0x009d6970
 i32 PCDeviceLastResult;

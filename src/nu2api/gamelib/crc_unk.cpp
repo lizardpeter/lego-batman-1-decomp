@@ -1,7 +1,8 @@
-// nu2api/gamelib/crc_unk.c: CRC-32 (MSB first) over the table built by
+// nu2api/gamelib/crc_unk.cpp: CRC-32 (MSB first) over the table built by
 // CRC_Init; after ref/saga/src/gamelib/crc/crc.cpp. File name unproven; it
-// sits between the vorbis lsp.c and the sfx code, as on the Mac. C: the
-// Mac symbols are unmangled. Probably one TU with its neighbours: the Mac
+// sits between the vorbis lsp.c and the sfx code, as on the Mac. The Mac
+// symbols are unmangled, but the header statics below are also called by the
+// C++ code after it. Probably one TU with its neighbours: the Mac
 // unity has NuError/NuWarning/NuDebugMsg, NuSinApprox, CRC_*, then SfxBit*,
 // and the PC NuSinApprox copy (0x557ef0) and the register-arg static matrix
 // helpers right before CRC_Init are called from as far as 0x57d660.
@@ -13,6 +14,7 @@
 #include "../numath/numtx_inline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include "crc_unk.h"
+#include <string.h>
 
 #include "../nucore/numem_unk_api.h"
 
@@ -43,6 +45,8 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #define CRC32_POLY 0x04c11db7
+
+extern "C" {
 
 // GLOBAL: LEGOBATMAN 0x00a28b5c
 i32 g_crc_initialised;
@@ -179,6 +183,7 @@ void Unk_InlineUser_Hs_00558020(f32 *v, i32 i) {
 }
 
 #include "../nucore/common.h"
+#include <string.h>
 
 // TCS layout, from saga-pc legoapi/render/core/gameliball.h
 typedef struct SFX_GROUP { // size 0x8
@@ -576,3 +581,5 @@ i32 GroupBuffer_GetSampleByIndex(i32 group_id, i32 sample_index) {
   return NuSound3GroupSampleIds[NuSound3Groups[group_id].first_sample +
                                 sample_index];
 }
+
+} // extern "C"

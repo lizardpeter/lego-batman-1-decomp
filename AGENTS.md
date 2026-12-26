@@ -22,7 +22,7 @@ follows `lizardpeter/black-ops-2-decomp` where the two methods agree; the differ
 | `analysis/LEGOBatman/` | `functions.tsv` (address, size, status, name, file) and `link-gap.tsv` (what a link still lacks) |
 | `analysis/LEGOBatmanDemo/` | Where the 2008 demo keeps our functions and the target's variables (`docs/demo.md`) |
 | `records/bugs.tsv` | Anything in the original worth fixing or improving: the enhanced build's queue |
-| `brain/` | What has been learned about the compiler (`brain/vc8/`), and notes on each stub (`brain/fn/`) |
+| `brain/` | What has been learned about the compiler (`brain/vc8/`), and notes on the hard functions (`brain/fn/`) |
 | `docs/matching-agents.md` | Upstream's guide to matching a function: read it before working on one |
 | `tools/` | Upstream's matching tools, plus `status.py`, `link_gap.py`, `demo_map.py` and `fetch_originals.py` |
 
@@ -40,11 +40,15 @@ clean. Claims, Alfred and lb1.dev belong to upstream's repository: none of that 
 ## Checking
 
 ```sh
-make vc8 dxsdk                       # once: the compiler and the DirectX SDK, about 1.7 GB, hash-checked
+make vc8 dxsdk                       # once: the compilers and the DirectX SDK, about 1.7 GB, hash-checked
 python3 tools/manifest.py verify -s  # every function against the hashes of the original; no exe needed
 python3 tools/link_gap.py            # after it: what a link still lacks
 python3 tools/status.py              # functions.tsv and STATUS.md
+python3 tools/progress.py --complete # fails if a game function is missing or a stub
 ```
+
+The first also checks what each call and data reference points at, and the order of the functions in each file. One file
+is built with VC8 RTM in place of SP1 (`RTM_SRCS` in `tools/match.py`, `docs/toolchain.md`).
 
 Run all three and commit what they write with any change to `src/`; CI does the same and fails on a difference. Set
 `TZ=UTC`: with some other time zones wibo aborts on `SystemTimeToTzSpecificLocalTime`.
@@ -79,7 +83,7 @@ them in different files.
 ## Rules for every change
 
 1. **Never lose a match.** Renaming, retyping and splitting files are welcome while the check still says 0 differ.
-2. **No asm in `src/`.** A function VC8 won't reproduce stays a stub, with a note in `brain/fn/`.
+2. **No asm in `src/`.** Every function matches in C++, and has to stay so.
 3. **Never fix a bug in `src/`.** Record it in `records/bugs.tsv`; it gets fixed in `enhanced/`.
 4. **Say when a name is made up.** Names from the Mac symbols beat guesses (`tools/symbols/pc-names.csv`).
 5. **Originals are never committed:** no exe, no game data, no toolchain.

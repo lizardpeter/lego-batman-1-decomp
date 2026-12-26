@@ -27,3 +27,5 @@ i32 SetRndrBlock(Blk8 *src, i32 value);
 void Unk_SetPostBlock(void *unused, Unk714980Block *src);
 void Unk_007149e0(Unk714a70Block *src);
 void SetUnk029f2d88(i32 v);
+extern "C" i32 NuRndrBeginScene(i32 flags);
+i32 FUN_00713aa0(i32, i32, i32);

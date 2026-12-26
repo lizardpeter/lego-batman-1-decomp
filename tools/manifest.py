@@ -43,6 +43,7 @@ from collections import Counter, namedtuple
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import builds  # noqa: E402
 import match  # noqa: E402
 import reloccheck  # noqa: E402
 from reloccheck import digest8  # noqa: E402
@@ -289,8 +290,8 @@ def ends(region, insns, addr, starts_set, gbytes, capped):
 
 def generate():
     import pefile
-    if match.exe_version(match.EXE) != "steam":
-        match.die(f"manifest.py generate: {match.EXE} is GOG's exe; the manifest records Steam's")
+    if builds.build_of(match.EXE) != "steam":
+        match.die(f"manifest.py generate: {match.EXE} is missing or not Steam's exe, which the manifest records")
     pe = pefile.PE(str(match.EXE), fast_load=True)
     base = pe.OPTIONAL_HEADER.ImageBase
     img = (base, base + pe.OPTIONAL_HEADER.SizeOfImage)
@@ -374,6 +375,8 @@ class Recorded:
         self.man = man
         # the incremental-link thunks (5-byte jmp rel32): a row there may run on
         # over several of them, each recorded as a call/jump target at off+1
+        self.text_end = max(man)  # the last function start: data lies after it
+        self.imports = None  # names are in the exe only
         self.thunks = {a + o - 1: t for a, es in man.items() if reloccheck.ILT_LO <= a < reloccheck.ILT_HI
                        for _, r, _ in es.values() for o, t in r.items()}
         self.consts = {}
@@ -390,6 +393,12 @@ class Recorded:
         for _ in range(2):
             va = self.thunks.get(va, va)
         return va
+
+    def in_code(self, va):
+        return 0x400000 < va <= self.text_end
+
+    def in_data(self, va):
+        return va > self.text_end
 
     def holds(self, va, want, tag):
         h = self.consts.get((va, tag))
@@ -806,6 +815,21 @@ def verify(argv):
                     fails.append((addr, name, rel, f"relocation at +{off:#x}: {msg}"))
                     print(f"DIFF  {addr:08x} {name}: relocation at +{off:#x}: {msg}   [{rel}]")
                     break
+        wrong = {f[0] for f in fails}
+        for tu, addr, name, off, msg in ck.consistency():
+            if addr not in wrong:  # one line per function, as above
+                wrong.add(addr)
+                rel = tu.src.relative_to(ROOT)
+                why = msg if off is None else f"relocation at +{off:#x}: {msg}"
+                if msg.startswith("variable "):  # twice()'s data: no function to mark down
+                    other += 1
+                    fails.append((addr, name, rel, why))
+                    print(f"DUP  {why}   [{rel}]")
+                    continue
+                good -= 1
+                bad += 1
+                fails.append((addr, name, rel, why))
+                print(f"DIFF  {addr:08x} {name}: {why}   [{rel}]")
         s = ck.stats
         print(f"relocation targets: {s['checked']} symbol, {s['const']} constant, {s['string']} string checked; "
               f"{s['unverified']} unverified, {s['ambiguous']} ambiguous, {s['file']} __FILE__ skipped")
@@ -829,9 +853,9 @@ def verify(argv):
 
 if __name__ == "__main__":
     match.set_version("steam")  # the manifest records Steam's exe, whichever one orig/ holds
-    if sys.argv[1:2] == ["generate"]:
+    if sys.argv[1:] == ["generate"]:
         generate()
-    elif sys.argv[1:2] == ["verify"]:
+    elif sys.argv[1:2] == ["verify"] and not any(a.startswith("-") and a != "-s" for a in sys.argv[2:]):
         sys.exit(min(verify(sys.argv[2:]), 125))
     else:
         sys.exit(__doc__)
