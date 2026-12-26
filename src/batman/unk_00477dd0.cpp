@@ -42,9 +42,10 @@ f32 CurrentHintAlpha(void) {
   return alpha * hintsys.alpha;
 }
 
-extern u8 *g_unk009c59cc;
+struct GAMESAVE_s;
+extern GAMESAVE_s *Game_;
 extern char g_unk0093cde8[];
-extern void *g_unk00ac6f3c;
+extern const u8 *g_unk00ac6f3c;
 extern i32 g_unk00960da8, g_unk00960dac, g_unk00960db0, g_unk00960db4,
     g_unk00960dbc, g_unk00960e38, g_unk00960e3c, g_unk00960da4, g_unk00960dc8,
     g_unk00960dcc, g_unk00960d9c, g_unk00960e0c, g_unk00960e08, g_unk00960e68,
@@ -99,7 +100,7 @@ void FUN_00477ec0(void) {
   g_unk00960ecc = 0x1bb;
   g_unk00960ed0 = 0x1bc;
   g_unk00960ed4 = 0x1b9;
-  HintSys_Setup_005d4d90(0, (i32)g_unk0093cde8, (i32)(g_unk009c59cc + 0x7bc4),
+  HintSys_Setup_005d4d90(0, (i32)g_unk0093cde8, (i32)(((u8 *)Game_) + 0x7bc4),
                          3);
-  g_unk00ac6f3c = Hint_FindHint(g_unk00960e88);
+  (*(void **)&g_unk00ac6f3c) = Hint_FindHint(g_unk00960e88);
 }

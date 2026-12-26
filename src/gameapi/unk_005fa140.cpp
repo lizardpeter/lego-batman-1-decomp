@@ -62,7 +62,8 @@ i32 NuAToI(const char *s);
 i32 Cheat_FindByName(char *name);
 void Cheat_SetArea(i32 cheat, i32 area_id);
 
-extern AREAX *ADataList;
+struct AREADATA_s;
+extern AREADATA_s *ADataList;
 extern i32 g_unk00aca598;
 extern i32 g_unk00aca59c;
 i32 InStory(void);
@@ -73,10 +74,10 @@ i32 FUN_005fa160(i32 area) {
     if (g_unk00aca598 != 0 && !InStory()) {
       return 0;
     }
-    if (g_unk00aca59c != 0 && (ADataList[area].flags & 0x40)) {
+    if (g_unk00aca59c != 0 && (((AREAX *)ADataList)[area].flags & 0x40)) {
       return 0;
     }
-    if (ADataList[area].flags & 0x400000) {
+    if (((AREAX *)ADataList)[area].flags & 0x400000) {
       return 0;
     }
   }
@@ -355,11 +356,11 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
   AreaModelEntry *res;
   i32 id;
 
-  if (ADataList == 0) {
+  if (((AREAX *)ADataList) == 0) {
     return;
   }
   *(u32 *)buffer = (*(u32 *)buffer + 3) & ~3u;
-  area = ADataList;
+  area = ((AREAX *)ADataList);
   for (a = 0; a < AREACOUNT; a++, area++) {
     area->padA8 = 0;
     area->padAC = 0;

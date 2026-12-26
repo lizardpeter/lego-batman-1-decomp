@@ -34,7 +34,8 @@ struct GCData00631be0 {
   char pad3[0x240 - 0x1b8];
 };
 
-extern GCData00631be0 *GCDataList;
+struct GAMECHARACTERDATA_s;
+extern GAMECHARACTERDATA_s *GCDataList;
 i32 GameAudio_GetSfxId(i32 id);
 
 struct Unk631040Inner {
@@ -418,7 +419,7 @@ extern i32 g_unk00960488;
 extern i32 g_unk00960590;
 extern i32 g_unk009604f8;
 extern i16 g_unk00961ad0;
-extern i16 g_unk009618d0;
+extern i16 LEGOACT_FALL;
 
 // FUNCTION: LEGOBATMAN 0x00631670
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b) {
@@ -443,14 +444,14 @@ i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b) {
         KillPlayer((GameObject_s *)b, 2, 1, 0);
       } else {
         if ((g_unk00961ad0 != -1 && b->tab->slots[g_unk00961ad0] != 0) ||
-            (g_unk009618d0 != -1 && b->tab->slots[g_unk009618d0] != 0)) {
+            (LEGOACT_FALL != -1 && b->tab->slots[LEGOACT_FALL] != 0)) {
           nuvec_s d;
           u16 ang;
           Player_ClearContext((GameObject_s *)b, 0);
           Player_ResetContexts((GameObject_s *)b);
           b->b9db = (i8)g_unk00960590;
           if (g_unk00961ad0 == -1 || b->tab->slots[g_unk00961ad0] == 0) {
-            b->f9d0 = g_unk009618d0;
+            b->f9d0 = LEGOACT_FALL;
           } else {
             b->f9d0 = g_unk00961ad0;
           }
@@ -491,8 +492,9 @@ typedef struct CHARCONTEXTINFO_s CHARCONTEXTINFO;
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x009ca8cc
 extern void *g_unk009ca8cc;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern Unk631670Obj *Obj;
+extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -507,7 +509,7 @@ void FUN_00631960(GameObject_s *object_) {
     return;
   }
   f32 nearest_distance = 1000000000.0f;
-  Unk631670Obj *candidate = Obj;
+  Unk631670Obj *candidate = ((Unk631670Obj *)Obj);
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
     if ((candidate->flags1fc & 1) == 0 || (candidate->flags1fc & 0x1000) == 0 ||
         candidate->dead != 0 || (candidate->mid->inner->f13c & 0x1000) == 0 ||
@@ -552,11 +554,11 @@ void FUN_00631960(GameObject_s *object_) {
 
 // FUNCTION: LEGOBATMAN 0x00631be0
 i32 GCData_GetSfxId(i32 index) {
-  if ((i16)GCDataList[index].sfx != -1) {
-    return (i16)GCDataList[index].sfx;
+  if ((i16)((GCData00631be0 *)GCDataList)[index].sfx != -1) {
+    return (i16)((GCData00631be0 *)GCDataList)[index].sfx;
   }
-  if ((GCDataList[index].flags13c & 0x100000) &&
-      !(GCDataList[index].flags14c & 0x100)) {
+  if ((((GCData00631be0 *)GCDataList)[index].flags13c & 0x100000) &&
+      !(((GCData00631be0 *)GCDataList)[index].flags14c & 0x100)) {
     return GameAudio_GetSfxId(0x6e);
   }
   return 0;

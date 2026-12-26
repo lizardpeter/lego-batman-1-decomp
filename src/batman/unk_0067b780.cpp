@@ -23,7 +23,7 @@ void Unk_InlineUser_0067b780(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include <stddef.h>
 
-extern i16 *NuFadeData;
+i16 *NuFadeData;
 
 static i32 NuFadeMaxDataPC;
 
@@ -162,7 +162,7 @@ struct FadeSpecial {
   void *special;
 };
 extern i32 NuFadeObjEnabled;
-extern FadeGrpView *NuFadeObjCurGrp;
+FadeGrpView *NuFadeObjCurGrp;
 extern f32 FadeCamX, FadeCamY, FadeCamZ;
 
 struct FadeDispSpecial {

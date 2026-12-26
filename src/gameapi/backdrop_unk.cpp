@@ -329,8 +329,9 @@ struct BDCam {
   u8 pad0[0x11c];
   f32 x, y, z; // 0x11c
 };
+struct GAMECAMERA_s;
 // GLOBAL: LEGOBATMAN 0x0095f624
-extern BDCam *GameCam;
+extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -391,17 +392,17 @@ static BDNODE_s *FUN_006584f0(BACKDROP_s *bd, BDSYS_s *sys) {
       next = &bd->pieces[0];
       mode = *(i32 *)((u8 *)sys + 0x316c);
       if (mode == 0) {
-        pos.x = bd->delete_dist + GameCam->x;
+        pos.x = bd->delete_dist + ((BDCam *)GameCam)->x;
       } else if (mode == 1) {
-        pos.x = GameCam->x - bd->delete_dist;
+        pos.x = ((BDCam *)GameCam)->x - bd->delete_dist;
       } else if (mode == 2) {
-        pos.y = bd->delete_dist + GameCam->y;
+        pos.y = bd->delete_dist + ((BDCam *)GameCam)->y;
       } else if (mode == 3) {
-        pos.y = GameCam->y - bd->delete_dist;
+        pos.y = ((BDCam *)GameCam)->y - bd->delete_dist;
       } else if (mode == 4) {
-        pos.z = bd->delete_dist + GameCam->z;
+        pos.z = bd->delete_dist + ((BDCam *)GameCam)->z;
       } else if (mode == 5) {
-        pos.z = GameCam->z - bd->delete_dist;
+        pos.z = ((BDCam *)GameCam)->z - bd->delete_dist;
       }
     }
     if (bd->use_bb == 1) {
@@ -503,41 +504,41 @@ void FUN_00658990(BDSYS_s *sys) {
       node->m[13] = nbd->vely * FRAMETIME + node->m[13];
       node->m[14] = nbd->velz * FRAMETIME + node->m[14];
       if (*mode == 0) {
-        if (node->m[12] > nbd->delete_dist + GameCam->x) {
+        if (node->m[12] > nbd->delete_dist + ((BDCam *)GameCam)->x) {
           FUN_00658950(sys, node);
         }
       } else if (*mode == 1) {
-        if (node->m[12] < GameCam->x - nbd->delete_dist) {
+        if (node->m[12] < ((BDCam *)GameCam)->x - nbd->delete_dist) {
           FUN_00658950(sys, node);
         }
       } else if (*mode == 2) {
-        if (node->m[13] > nbd->delete_dist + GameCam->y) {
+        if (node->m[13] > nbd->delete_dist + ((BDCam *)GameCam)->y) {
           FUN_00658950(sys, node);
         }
       } else if (*mode == 3) {
-        if (node->m[13] < GameCam->y - nbd->delete_dist) {
+        if (node->m[13] < ((BDCam *)GameCam)->y - nbd->delete_dist) {
           FUN_00658950(sys, node);
         }
       } else if (*mode == 4) {
-        if (node->m[14] > nbd->delete_dist + GameCam->z) {
+        if (node->m[14] > nbd->delete_dist + ((BDCam *)GameCam)->z) {
           FUN_00658950(sys, node);
         }
       } else if (*mode == 5) {
-        if (node->m[14] < GameCam->z - nbd->delete_dist) {
+        if (node->m[14] < ((BDCam *)GameCam)->z - nbd->delete_dist) {
           FUN_00658950(sys, node);
         }
       }
     }
     BDNODE_s *tail = (BDNODE_s *)NuListGetTail(list);
     if (*mode == 0) {
-      while (tail == 0 || tail->m[12] > sc->posx + GameCam->x) {
+      while (tail == 0 || tail->m[12] > sc->posx + ((BDCam *)GameCam)->x) {
         tail = FUN_006584f0(bd, sys);
         if (tail == 0) {
           break;
         }
       }
     } else if (*mode == 1) {
-      while (tail == 0 || tail->m[12] < sc->posx + GameCam->x) {
+      while (tail == 0 || tail->m[12] < sc->posx + ((BDCam *)GameCam)->x) {
         tail = FUN_006584f0(bd, sys);
         if (tail == 0) {
           break;
@@ -545,14 +546,14 @@ void FUN_00658990(BDSYS_s *sys) {
       }
     }
     if (*mode == 2) {
-      while (tail == 0 || tail->m[13] > sc->posy + GameCam->y) {
+      while (tail == 0 || tail->m[13] > sc->posy + ((BDCam *)GameCam)->y) {
         tail = FUN_006584f0(bd, sys);
         if (tail == 0) {
           break;
         }
       }
     } else if (*mode == 3) {
-      while (tail == 0 || tail->m[13] < sc->posy + GameCam->y) {
+      while (tail == 0 || tail->m[13] < sc->posy + ((BDCam *)GameCam)->y) {
         tail = FUN_006584f0(bd, sys);
         if (tail == 0) {
           break;
@@ -560,14 +561,14 @@ void FUN_00658990(BDSYS_s *sys) {
       }
     }
     if (*mode == 4) {
-      while (tail == 0 || tail->m[14] > sc->posz + GameCam->z) {
+      while (tail == 0 || tail->m[14] > sc->posz + ((BDCam *)GameCam)->z) {
         tail = FUN_006584f0(bd, sys);
         if (tail == 0) {
           break;
         }
       }
     } else if (*mode == 5) {
-      while (tail == 0 || tail->m[14] < sc->posz + GameCam->z) {
+      while (tail == 0 || tail->m[14] < sc->posz + ((BDCam *)GameCam)->z) {
         tail = FUN_006584f0(bd, sys);
         if (tail == 0) {
           break;

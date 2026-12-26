@@ -60,15 +60,15 @@ struct NuEdgeAAFilter : NuEdgeAAFilterGen {
   PC_EFFECT_SURFACE attachment; // 0x0c
 };
 
-extern u32 g_unk009a18e8;
-extern u32 g_unk009a18ec;
+extern i32 g_unk009a18e8;
+extern i32 g_unk009a18ec;
 
 // FUNCTION: LEGOBATMAN 0x006e83b0
 void FUN_006e83b0(u32 width, u32 height) {
   u32 w = width < 0x200 ? width : 0x200;
-  g_unk009a18e8 = w;
+  (*(u32 *)&g_unk009a18e8) = w;
   u32 h = height < 0x200 ? height : 0x200;
-  g_unk009a18ec = h;
+  (*(u32 *)&g_unk009a18ec) = h;
   if (g_d3dCoreGrab.caps_10.TextureCaps & 2 ||
       g_d3dCoreGrab.caps_10.TextureCaps & 0x100) {
     w = 1;
@@ -77,16 +77,16 @@ void FUN_006e83b0(u32 width, u32 height) {
       w += w;
     }
     w >>= 1;
-    g_unk009a18e8 = w;
+    (*(u32 *)&g_unk009a18e8) = w;
     while (h <= (height < 0x200 ? height : 0x200)) {
       h += h;
     }
     h >>= 1;
-    g_unk009a18ec = h;
+    (*(u32 *)&g_unk009a18ec) = h;
   }
   PCGraphicsResizeEffectTexture(g_unk029f3e5c, w, h, -1);
-  PCGraphicsResizeEffectTexture(g_unk029dcc08, g_unk009a18e8, g_unk009a18ec,
-                                -1);
+  PCGraphicsResizeEffectTexture(g_unk029dcc08, ((u32)g_unk009a18e8),
+                                ((u32)g_unk009a18ec), -1);
   PCGraphicsResizeEffectTexture(g_unk029dcc0c, width, height, -1);
 }
 
@@ -251,15 +251,16 @@ void PC_EFFECT_SURFACE::RestoreResources() {
 extern i32 g_unk029dcc14;
 // GLOBAL: LEGOBATMAN 0x029dcc18
 extern i32 g_unk029dcc18;
+struct Unk006fe540Shaders;
 // GLOBAL: LEGOBATMAN 0x029f3e88
-extern i32 g_unk029f3e88;
+extern Unk006fe540Shaders *g_unk029f3e88;
 
 // FUNCTION: LEGOBATMAN 0x006e87e0
 void Unk_006e87e0(bool flag) {
   if (flag)
-    g_unk029f3e88 = g_unk029dcc18;
+    (*(i32 *)&g_unk029f3e88) = g_unk029dcc18;
   else
-    g_unk029f3e88 = g_unk029dcc14;
+    (*(i32 *)&g_unk029f3e88) = g_unk029dcc14;
 }
 
 // GLOBAL: LEGOBATMAN 0x00897c00

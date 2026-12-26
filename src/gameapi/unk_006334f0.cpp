@@ -153,13 +153,13 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca57c
 extern i32 g_unk00aca57c;
 // GLOBAL: LEGOBATMAN 0x009652cc
-extern f32 AreaPickupScale;
+f32 AreaPickupScale = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00ab084c
 extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ab0848
 extern f32 DrawBuildUpTime;
 // GLOBAL: LEGOBATMAN 0x009652c8
-extern f32 g_unk009652c8;
+f32 g_unk009652c8 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00ab056c
@@ -177,8 +177,9 @@ struct PickupValue00633910 {
   u16 score;
   char pad4[0x3c - 4];
 };
+struct StatusMiniKitRow64;
 // GLOBAL: LEGOBATMAN 0x0093e358
-extern PickupValue00633910 g_unk0093e358[];
+extern StatusMiniKitRow64 g_unk0093e358[];
 
 i32 Arcade_GetMode(u32 *flags);
 void PlaySfx(char *name, nuvec_s *position);
@@ -250,7 +251,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
       i32 score;
       do {
         type = g_unk00acd9ac();
-        score = g_unk0093e358[type].score;
+        score = ((PickupValue00633910 *)&g_unk0093e358)[type].score;
       } while (remaining - score < 0);
       ++counts[type];
       remaining -= score;
@@ -680,7 +681,11 @@ extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x009652d0
-extern f32 AreaPickupGravity;
+f32 AreaPickupGravity = -10.0f;
+// GLOBAL: LEGOBATMAN 0x009652d4
+i32 g_unk009652d4 = -1;
+// GLOBAL: LEGOBATMAN 0x009652e0
+f32 g_unk009652e0 = 3.0f;
 
 // FUNCTION: LEGOBATMAN 0x006347e0
 static f32 GizmoPickupsAreaScaleUnk006347e0(i32 area) {
@@ -803,8 +808,9 @@ extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00aca8fc
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
+struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *Game_AreaSave;
+extern AREASAVE_s *Game_AreaSave;
 
 extern "C" void NewTerrPlatformsOff(void);
 
@@ -898,8 +904,9 @@ void GizmoPickups_Reset(void *world_ptr, void *unused, void *progress_ptr) {
       }
       if (GizmoPickupSys->type_d != -1 &&
           pickup->type_index == GizmoPickupSys->type_d) {
-        if (SuperStory != 0 || (Game_AreaSave != NULL &&
-                                (Game_AreaSave[world->i124 * 12 + 7] & 1)))
+        if (SuperStory != 0 ||
+            (((u8 *)Game_AreaSave) != NULL &&
+             (((u8 *)Game_AreaSave)[world->i124 * 12 + 7] & 1)))
           pickup->state |= 0x100;
       }
     }

@@ -123,13 +123,17 @@ def main():
     tus = [reloccheck.TU(src, match.compile_tu(src)) for src in srcs]
     reloccheck.demangle_all(tus)
     checker = reloccheck.Checker(tus, orig)
+    # every reference in a function: for what no annotation in the defining file says the address of
+    for tu in tus:
+        for addr, name in match.annotations(tu.src):
+            checker.check(tu, addr, name, False)
     names, bad = {}, []
     for tu in tus:
         for sym in tu.obj.symbols:
             if (sym.section_idx <= 0 or sym.type == 32 or sym.name.startswith(reloccheck.COMPILER)
                     or tu.secs[sym.section_idx - 1].name not in (".data", ".rdata", ".bss")):
                 continue
-            where = checker.candidates(tu, sym)
+            where = checker.candidates(tu, sym) or set(checker.sites.get((None, sym.name), ()))
             if len(where) != 1 or sym not in tu.types:
                 continue
             va, = where

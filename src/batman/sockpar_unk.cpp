@@ -65,17 +65,18 @@ struct SockOwnerView {
   char pad0[0x29cc];
   SockSlotView **slots;
 };
-extern i32 player2;
+struct GameObject_s;
+extern GameObject_s *player2;
 
 static void SockSlotApply(SockSlotView *e) {
   if (e->bits & 1) {
-    if (player2)
+    if (((i32)player2))
       e->flags |= 0x100;
     else
       e->flags &= 0xfeff;
   }
   if (e->bits & 2) {
-    if (player2)
+    if (((i32)player2))
       e->flags &= 0xfeff;
     else
       e->flags |= 0x100;

@@ -1070,7 +1070,8 @@ struct KPPart {
   char pad0[0x100];
   f32 time_remaining;
 };
-extern KPAddPart Default_ADDPART;
+struct ADDPART_s;
+extern ADDPART_s Default_ADDPART;
 extern nuvec_s v000;
 extern f32 FRAMETIME;
 
@@ -1089,7 +1090,7 @@ void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   while (object != NULL) {
     KPPart *part;
     numtx_s matrix;
-    KPAddPart params = Default_ADDPART;
+    KPAddPart params = (*(KPAddPart *)&Default_ADDPART);
     KPAnimData *data = object->data;
     matrix = data->end_mtx;
     params.matrix = &matrix;
@@ -1493,7 +1494,7 @@ void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00960da4
 extern i32 g_unk00960da4; // the build-it hint
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730; // special button
+extern i32 g_unk0095f730; // special button
 // GLOBAL: LEGOBATMAN 0x00960a24
 extern f32 GIZBUILDITWOBBLEJUMPHEIGHT;
 // GLOBAL: LEGOBATMAN 0x00abe204
@@ -1729,7 +1730,7 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
               NewBuzzFrames(builder->p112c->pad0, buzz_frames, 0);
             }
             if (buildit->build_state == 0 &&
-                ((*(u32 *)((u8 *)builder->p112c + 4) & g_unk0095f730) ||
+                ((*(u32 *)((u8 *)builder->p112c + 4) & ((u32)g_unk0095f730)) ||
                  (*(u32 *)((u8 *)builder + 0x1f8) & 0x40000))) {
               builder->flags130c =
                   ((~builder->flags130c ^ builder->flags130c) & 0x8000) ^
@@ -1898,8 +1899,9 @@ struct BuildItMoveBoltSys {
   void (*stop_targeting)(GameObject_s *player, nuvec_s *position,
                          i32 flag); // 0x0c
 };
+struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
-extern BuildItMoveBoltSys *BoltSys;
+extern BTSys_s *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00961944
 extern i16 g_unk00961944; // build animation
 // GLOBAL: LEGOBATMAN 0x00abe210
@@ -1922,8 +1924,8 @@ void BuildIt_MoveCode(GameObject_s *player) {
     return;
   }
   if (player->b9db == g_unk009604c8) {
-    if (BoltSys->stop_targeting != NULL) {
-      BoltSys->stop_targeting(player, &player->v80, 1);
+    if (((BuildItMoveBoltSys *)BoltSys)->stop_targeting != NULL) {
+      ((BuildItMoveBoltSys *)BoltSys)->stop_targeting(player, &player->v80, 1);
     }
     if (player->techno == NULL) {
       return;
@@ -1936,7 +1938,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
     }
     buildit = (GIZBUILDIT_s *)player->techno;
     if (buildit->build_state == 0 &&
-        (BI_OFS(u32, player->p112c, 4) & g_unk0095f730) &&
+        (BI_OFS(u32, player->p112c, 4) & ((u32)g_unk0095f730)) &&
         (f64)player->f98c < (f64)0.2f) {
       if (buildit->flags76 & 0x80) {
         if (player->p1144 == NULL || !(BI_OFS(u8, player->p1144, 0x14) & 1)) {
@@ -2002,9 +2004,9 @@ void BuildIt_MoveCode(GameObject_s *player) {
   }
   FUN_005caf40((Unk5caf40Obj *)buildit, player);
   BI_OFS(u16, buildit, 0x7e) |= 4;
-  if ((BI_OFS(u32, player->p112c, 8) & g_unk0095f730) ||
+  if ((BI_OFS(u32, player->p112c, 8) & ((u32)g_unk0095f730)) ||
       (NetCharMatches((NetCharView *)player, g_unk009604c8) != 0 &&
-       (BI_OFS(u32, player->p112c, 4) & g_unk0095f730))) {
+       (BI_OFS(u32, player->p112c, 4) & ((u32)g_unk0095f730)))) {
     if (GizBuildIt_CanStartBuildingFn != NULL &&
         GizBuildIt_CanStartBuildingFn(buildit, player) == 0) {
       return;

@@ -40,16 +40,19 @@ struct World0060ea60 {
   LevelObject0060ea60 *lev_objs; // 0x2b04
 };
 
+struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
-extern LevelObjectDef0060ea60 *IconObjTabList;
+extern LEVELOBJECT *IconObjTabList;
 // GLOBAL: LEGOBATMAN 0x00aca8e0
-extern i32 g_unk00aca8e0;
+extern i32 LEVELOBJECTCOUNT;
 // GLOBAL: LEGOBATMAN 0x00acb820
 extern i32 CHARCOUNT;
+struct nugscn_s;
 // GLOBAL: LEGOBATMAN 0x00a958c8
-extern nugscn_s *g_unk00a958c8;
+extern nugscn_s *area_scene;
+struct nugscn_s;
 // GLOBAL: LEGOBATMAN 0x00a958cc
-extern nugscn_s *g_unk00a958cc;
+extern nugscn_s *big_icon_scene;
 // GLOBAL: LEGOBATMAN 0x00a958b4
 extern nugscn_s *g_unk00a958b4;
 // GLOBAL: LEGOBATMAN 0x00a958c4
@@ -62,39 +65,41 @@ extern nugscn_s *things_scene;
 void LevelObjects_InitForLevel(World0060ea60 *world) {
   world->giz_buffer = (world->giz_buffer + 3) & ~3;
   world->lev_objs = (LevelObject0060ea60 *)world->giz_buffer;
-  u32 size = g_unk00aca8e0 * sizeof(LevelObject0060ea60);
+  u32 size = LEVELOBJECTCOUNT * sizeof(LevelObject0060ea60);
   world->giz_buffer += size;
   memset(world->lev_objs, 0, size);
 
-  if (IconObjTabList == 0) {
+  if (((LevelObjectDef0060ea60 *)IconObjTabList) == 0) {
     return;
   }
 
-  for (i32 i = 0; i < g_unk00aca8e0; i++) {
-    if (IconObjTabList[i].name != 0) {
+  for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
+    if (((LevelObjectDef0060ea60 *)IconObjTabList)[i].name != 0) {
       nugscn_s *scene;
       i32 overridden = 0;
       i32 found = 0;
       i32 id;
-      switch (IconObjTabList[i].kind) {
+      switch (((LevelObjectDef0060ea60 *)IconObjTabList)[i].kind) {
       case 1:
         scene = world->gscn;
         break;
       case 2:
-        scene = g_unk00a958c8 != 0 ? g_unk00a958c8 : world->gscn;
+        scene = area_scene != 0 ? area_scene : world->gscn;
         break;
       case 3:
         for (id = 0; !found && id < CHARCOUNT; ++id) {
           scene = IconScene_FindById(id);
-          if (scene != 0 && NuSpecialFind(scene, &world->lev_objs[i].special,
-                                          IconObjTabList[i].name, 1) != 0) {
+          if (scene != 0 &&
+              NuSpecialFind(scene, &world->lev_objs[i].special,
+                            ((LevelObjectDef0060ea60 *)IconObjTabList)[i].name,
+                            1) != 0) {
             found = 1;
           }
         }
         if (found) {
           goto resolved;
         }
-        scene = g_unk00a958cc != 0 ? g_unk00a958cc : world->icons_gscn;
+        scene = big_icon_scene != 0 ? big_icon_scene : world->icons_gscn;
         break;
       case 4:
         scene = g_unk00a958b4;
@@ -103,9 +108,9 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
         scene = vehicle_scene;
         break;
       default:
-        if (g_unk00a958c8 != 0 && world->area != 0 &&
+        if (area_scene != 0 && world->area != 0 &&
             (world->area->flags & 0x400) != 0) {
-          scene = g_unk00a958c8;
+          scene = area_scene;
           overridden = 1;
         } else {
           scene = things_scene;
@@ -115,10 +120,11 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
 
       if (scene != 0) {
         if (NuSpecialFind(scene, &world->lev_objs[i].special,
-                          IconObjTabList[i].name, 1) == 0 &&
+                          ((LevelObjectDef0060ea60 *)IconObjTabList)[i].name,
+                          1) == 0 &&
             overridden) {
           NuSpecialFind(things_scene, &world->lev_objs[i].special,
-                        IconObjTabList[i].name, 1);
+                        ((LevelObjectDef0060ea60 *)IconObjTabList)[i].name, 1);
         }
       resolved:
         world->lev_objs[i].active =

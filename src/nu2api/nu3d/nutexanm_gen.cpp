@@ -79,18 +79,31 @@ NuTexAnmProg *g_texAnmProg;
 i32 g_unk009a6ddc = -1;
 // GLOBAL: LEGOBATMAN 0x029f2d98
 u32 g_unk029f2d98;
+i32 NuLgtArcLaserFrame;
 // GLOBAL: LEGOBATMAN 0x029f2d9c
 u32 g_unk029f2d9c;
+// GLOBAL: LEGOBATMAN 0x029f2da0
+NUMTX VisibilityPrimaryAbsoluteMatrix;
+// GLOBAL: LEGOBATMAN 0x029f2e4c
+i16 NuPortalCameraRoom;
 // GLOBAL: LEGOBATMAN 0x029edc70
 int g_texAnmNumNames;
 // GLOBAL: LEGOBATMAN 0x029f2e50
 char g_texAnmNames[0x40][0x15];
+// GLOBAL: LEGOBATMAN 0x029f3414
+f32 zy;
+// GLOBAL: LEGOBATMAN 0x029f3d18
+variptr_u *NuDisplayListStreamCursor;
 // GLOBAL: LEGOBATMAN 0x029f3d90
 i32 g_unk029f3d90;
+i32 NuPostEffectsRan;
 // GLOBAL: LEGOBATMAN 0x029f3dfc
 i32 g_unk029f3dfc;
+u8 NuPostLastFrameEffect;
 // GLOBAL: LEGOBATMAN 0x029f3e00
 u8 g_unk029f3e00;
+// GLOBAL: LEGOBATMAN 0x029f3e01
+u8 ForcePlayEndFrame;
 // GLOBAL: LEGOBATMAN 0x029f3e02
 unsigned char ForceEulerToQuat;
 // GLOBAL: LEGOBATMAN 0x029f3e03
@@ -101,10 +114,20 @@ u32 g_unk029f3e28;
 Unk006fe540Shaders *g_unk029f3e30;
 // GLOBAL: LEGOBATMAN 0x029f3e34
 Unk006fe540Shaders *g_unk029f3e34;
+// GLOBAL: LEGOBATMAN 0x029f3e38
+Unk006fe540Shaders *g_unk029f3e38;
 // GLOBAL: LEGOBATMAN 0x029f3e3c
 i32 g_unk029f3e3c;
 // GLOBAL: LEGOBATMAN 0x029f3e40
 Unk006fe540Shaders *g_unk029f3e40;
+// GLOBAL: LEGOBATMAN 0x029f3e44
+Unk006fe540Shaders *g_unk029f3e44;
+// GLOBAL: LEGOBATMAN 0x029f3e4c
+Unk006fe540Shaders *g_unk029f3e4c;
+// GLOBAL: LEGOBATMAN 0x029f3e50
+Unk006fe540Shaders *g_unk029f3e50;
+// GLOBAL: LEGOBATMAN 0x029f3e54
+void *g_unk029f3e54;
 // GLOBAL: LEGOBATMAN 0x029f3e60
 struct numtl_s *g_unk029f3e60;
 // GLOBAL: LEGOBATMAN 0x029f3e64
@@ -113,6 +136,24 @@ struct numtl_s *g_unk029f3e64;
 struct numtl_s *g_unk029f3e68;
 // GLOBAL: LEGOBATMAN 0x029f3e6c
 struct numtl_s *g_unk029f3e6c;
+// GLOBAL: LEGOBATMAN 0x029f3e70
+Unk006fe540Shaders *g_unk029f3e70;
+// GLOBAL: LEGOBATMAN 0x029f3e74
+Unk006fe540Shaders *g_unk029f3e74;
+// GLOBAL: LEGOBATMAN 0x029f3e78
+Unk006fe540Shaders *g_unk029f3e78;
+// GLOBAL: LEGOBATMAN 0x029f3e7c
+Unk006fe540Shaders *g_unk029f3e7c;
+// GLOBAL: LEGOBATMAN 0x029f3e80
+Unk006fe540Shaders *g_unk029f3e80;
+// GLOBAL: LEGOBATMAN 0x029f3e84
+Unk006fe540Shaders *g_unk029f3e84;
+// GLOBAL: LEGOBATMAN 0x029f3e88
+Unk006fe540Shaders *g_unk029f3e88;
+// GLOBAL: LEGOBATMAN 0x029f3e90
+Unk006fe540Shaders *g_unk029f3e90;
+// GLOBAL: LEGOBATMAN 0x029f3e94
+Unk006fe540Shaders *g_unk029f3e94;
 // GLOBAL: LEGOBATMAN 0x029f3e98
 i32 g_unk029f3e98;
 // GLOBAL: LEGOBATMAN 0x029f3ec0
@@ -125,6 +166,7 @@ void *g_nuInstSurfGeomUnk029f3ed0;
 i32 g_unk029f3ed4;
 // GLOBAL: LEGOBATMAN 0x029f3edc
 void *g_nuInstSurfGeomUnk029f3edc;
+i32 NuAnimDataBitCountInitialized;
 // GLOBAL: LEGOBATMAN 0x029f3ee0
 i32 g_unk029f3ee0;
 // GLOBAL: LEGOBATMAN 0x029f3ee4
@@ -139,12 +181,19 @@ i32 special_debug;
 unsigned int nuspecial_draw_state;
 // GLOBAL: LEGOBATMAN 0x029f3f24
 f32 g_unk029f3f24;
+f32 qfnt_offscale_y;
 // GLOBAL: LEGOBATMAN 0x029f3f28
 f32 g_unk029f3f28;
+f32 nuqfnt_space_width;
 // GLOBAL: LEGOBATMAN 0x029f3f2c
 f32 g_unk029f3f2c;
+// GLOBAL: LEGOBATMAN 0x029f3f30
+vufnt_s *system_qfont;
+i32 nuqfnt_cs_mode;
 // GLOBAL: LEGOBATMAN 0x029f3f34
 i32 g_unk029f3f34;
+// GLOBAL: LEGOBATMAN 0x029f3f3c
+i32 NuQFntCSModeStackIndex;
 // GLOBAL: LEGOBATMAN 0x029e3adc
 int g_texAnmNumVars;
 // GLOBAL: LEGOBATMAN 0x029de428
@@ -575,7 +624,9 @@ NuTexAnmProg *NuTexAnimProgParseFile(int file, VARIPTR *buffer, VARIPTR end,
 void RndrStateSetReflection(i32 reflection);
 
 // GLOBAL: LEGOBATMAN 0x029f3f20
-extern i32 g_nuRndrUnk029f3f20;
+i32 g_nuRndrUnk029f3f20;
+// GLOBAL: LEGOBATMAN 0x029f3f24
+f32 qfnt_offscale_x;
 
 // TCS layout, from saga-pc nu2api/nu3d/nutexanm.h
 typedef struct PC_TEXTURE_ANIM_ENV { // size 0xec
@@ -615,7 +666,7 @@ static u32 nta_sig_on = 0;
 
 static u32 nta_sig_old = 0;
 
-extern u16 script_mask;
+u16 script_mask = 65535;
 
 static u16 nta_script_mask = 0;
 
@@ -647,6 +698,7 @@ static void NuDebugUnk006fced0(...) {}
 i32 g_nuTexAnimUsePakFile = 1;
 // GLOBAL: LEGOBATMAN 0x029f3f54
 i32 g_unk029f3f54;
+i32 motionBlurAccumActiveThisFrame;
 
 // FUNCTION: LEGOBATMAN 0x007121e0
 // from saga-pc nu2api/nu3d_includes.cpp (NuTexAnimProgReadCFG)
@@ -797,11 +849,13 @@ struct TexAnmList712620 {
   TexAnmList712620 *next;
 };
 
-extern TexAnmList712620 *g_texanm_list_029f3f4c;
+struct PC_TEXTURE_ANIM_LIST;
+// GLOBAL: LEGOBATMAN 0x029f3f4c
+PC_TEXTURE_ANIM_LIST *ntal_first;
 
 // FUNCTION: LEGOBATMAN 0x00712620
 void TexAnmResetByID_712620(i32 id, TexAnmObj712620 *skip) {
-  for (TexAnmList712620 *l = g_texanm_list_029f3f4c; l; l = l->next) {
+  for (TexAnmList712620 *l = ((TexAnmList712620 *)ntal_first); l; l = l->next) {
     for (TexAnmNode712620 *n = l->head; n; n = n->next) {
       TexAnmObj712620 *o = n->obj;
       if (o && o != skip) {
@@ -823,8 +877,9 @@ void TexAnmResetByID_712620(i32 id, TexAnmObj712620 *skip) {
 }
 
 typedef struct nurand_s NURAND;
+struct nunrand_s;
 // GLOBAL: LEGOBATMAN 0x029ee874
-extern NURAND g_texanim_rand;
+extern nunrand_s texanim_rand;
 
 struct Unk007126c0Material {
   u8 pad00[0x74];
@@ -913,7 +968,7 @@ void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *env) {
             program->ops[env->instruction_index + 1];
         if (program->ops[env->instruction_index + 2] != 0) {
           env->loop_counts[env->loop_depth] +=
-              NuRand(&g_texanim_rand) %
+              NuRand((nurand_s *)&texanim_rand) %
               program->ops[env->instruction_index + 2];
         }
         env->instruction_index += 3;
@@ -960,20 +1015,22 @@ void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *env) {
         env->instruction_index += 2;
         env->wait_remaining += env->wait_base;
         if (env->wait_random != 0) {
-          env->wait_remaining += NuRand(&g_texanim_rand) % env->wait_random;
+          env->wait_remaining +=
+              NuRand((nurand_s *)&texanim_rand) % env->wait_random;
         }
         done = 1;
         break;
       case 1:
-        env->texture_index =
-            NuRand(&g_texanim_rand) % program->ops[env->instruction_index + 1];
+        env->texture_index = NuRand((nurand_s *)&texanim_rand) %
+                             program->ops[env->instruction_index + 1];
         material->tex_id = env->texture_ids[env->texture_index];
         material->diffuse_map_tex_id =
             env->texture_ids[env->texture_index] & 0x7fff;
         env->instruction_index += 2;
         env->wait_remaining += env->wait_base;
         if (env->wait_random != 0) {
-          env->wait_remaining += NuRand(&g_texanim_rand) % env->wait_random;
+          env->wait_remaining +=
+              NuRand((nurand_s *)&texanim_rand) % env->wait_random;
         }
         done = 1;
         break;
@@ -989,7 +1046,8 @@ void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *env) {
         env->instruction_index += 4;
         env->wait_remaining += env->wait_base;
         if (env->wait_random != 0) {
-          env->wait_remaining += NuRand(&g_texanim_rand) % env->wait_random;
+          env->wait_remaining +=
+              NuRand((nurand_s *)&texanim_rand) % env->wait_random;
         }
         done = 1;
         break;
@@ -997,7 +1055,7 @@ void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *env) {
         i32 range = program->ops[env->instruction_index + 2] -
                     program->ops[env->instruction_index + 1] + 1;
         i32 texture = program->ops[env->instruction_index + 1] +
-                      NuRand(&g_texanim_rand) % range;
+                      NuRand((nurand_s *)&texanim_rand) % range;
         env->texture_index = UNK_007126C0_MIN(
             program->ops[env->instruction_index + 4],
             UNK_007126C0_MAX(program->ops[env->instruction_index + 3],
@@ -1008,7 +1066,8 @@ void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *env) {
         env->instruction_index += 5;
         env->wait_remaining += env->wait_base;
         if (env->wait_random != 0) {
-          env->wait_remaining += NuRand(&g_texanim_rand) % env->wait_random;
+          env->wait_remaining +=
+              NuRand((nurand_s *)&texanim_rand) % env->wait_random;
         }
         done = 1;
         break;
@@ -1016,7 +1075,7 @@ void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *env) {
       case 4:
         env->wait_remaining += program->ops[env->instruction_index + 1];
         if (program->ops[env->instruction_index + 2] != 0) {
-          env->wait_remaining += NuRand(&g_texanim_rand) %
+          env->wait_remaining += NuRand((nurand_s *)&texanim_rand) %
                                  program->ops[env->instruction_index + 2];
         }
         env->instruction_index += 3;
@@ -1090,8 +1149,8 @@ struct NuTexAnmNode {
   NuTexAnmNode *next;
   NuTexAnmNode *prev;
 };
-// GLOBAL: LEGOBATMAN 0x029f3f4c
-extern NuTexAnmNode *g_nta_list;
+struct PC_TEXTURE_ANIM_LIST;
+extern PC_TEXTURE_ANIM_LIST *ntal_first;
 // GLOBAL: LEGOBATMAN 0x029f3f50
 NuTexAnmNode *g_nta_free;
 
@@ -1110,20 +1169,20 @@ void NuTexAnimAddList(void *animation) {
       NuTexAnimWarning("Ran out of texture anim slots!");
     }
     g_nta_free = g_nta_free->next;
-    node->next = g_nta_list;
+    node->next = ((NuTexAnmNode *)ntal_first);
     node->prev = NULL;
     node->key = (i32)animation;
     if (node->next != NULL) {
       node->next->prev = node;
     }
-    g_nta_list = node;
+    (*(NuTexAnmNode **)&ntal_first) = node;
   }
   NuThreadCriticalSectionEnd(nutexanm_critical_section);
 }
 // FUNCTION: LEGOBATMAN 0x00712d80
 void FUN_00712d80(i32 key) {
   NuThreadCriticalSectionBegin(nutexanm_critical_section);
-  NuTexAnmNode *n = g_nta_list;
+  NuTexAnmNode *n = ((NuTexAnmNode *)ntal_first);
   while (n != 0) {
     if (n->key == key) {
       if (n->next != 0) {
@@ -1132,7 +1191,7 @@ void FUN_00712d80(i32 key) {
       if (n->prev != 0) {
         n->prev->next = n->next;
       } else {
-        g_nta_list = n->next;
+        (*(NuTexAnmNode **)&ntal_first) = n->next;
       }
       n->next = g_nta_free;
       g_nta_free = n;
@@ -1995,7 +2054,7 @@ struct Blk8 {
 };
 extern Blk8 g_unk029f1920;
 extern i32 g_unk029f2b18;
-extern i16 g_unk00b102e8;
+extern u16 g_unk00b102e8;
 extern i32 g_unk00b10560;
 
 // FUNCTION: LEGOBATMAN 0x00713ed0
@@ -2003,7 +2062,7 @@ i32 SetRndrBlock(Blk8 *src, i32 value) {
   g_unk029f1920 = *src;
   g_unk029f2b18 = value;
   g_rndr_fog_state += 1;
-  g_unk00b102e8 += 1;
+  (*(i16 *)&g_unk00b102e8) += 1;
   g_unk00b10560 = 0;
   return 1;
 }
@@ -2358,7 +2417,7 @@ void Unk_SetPostBlock(void *unused, Unk714980Block *src) {
   }
 }
 
-extern i32 g_unk029f3f9c;
+i32 NuRndrDoingScreenGrab;
 
 // FUNCTION: LEGOBATMAN 0x007149e0
 void Unk_007149e0(Unk714a70Block *src) {
@@ -2367,7 +2426,7 @@ void Unk_007149e0(Unk714a70Block *src) {
       g_unk029f2bdc.f8 == 0.0f) {
     g_unk029f2bdc.enabled = 0;
   }
-  if (g_unk029f3f9c != 0) {
+  if (NuRndrDoingScreenGrab != 0) {
     g_unk029f2bdc.enabled = 0;
   }
 }
@@ -2383,7 +2442,7 @@ void Unk_SetFogParams(f32 a, f32 b, f32 c) {
   if (a == 0.0f || b == 0.0f) {
     g_unk029f2bdc.enabled = 0;
   }
-  if (g_unk029f3f9c != 0) {
+  if (NuRndrDoingScreenGrab != 0) {
     g_unk029f2bdc.enabled = 0;
   }
 }
@@ -2461,6 +2520,8 @@ i32 g_unk029f3f60;
 int nurndr_nforced_mtls;
 // GLOBAL: LEGOBATMAN 0x029f3f70
 i32 g_unk029f3f70;
+// GLOBAL: LEGOBATMAN 0x029f3f78
+i32 PS2_REZ_H;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00714c90
@@ -2476,13 +2537,13 @@ extern "C" void NuAccumulationMotionBlurEffect(i32 frames, f32 blend, f32 mode,
 }
 
 extern int g_shadowMethod;
-extern char g_shadowsEnabled;
+extern u8 g_shadowsEnabled;
 extern int g_unk0094c0a8;
 extern int g_unk029f2b6c;
 
 // FUNCTION: LEGOBATMAN 0x00714cd0
 void UpdateShadowFlag(void) {
-  if ((g_shadowMethod == 2 && g_shadowsEnabled) || g_unk0094c0a8 == 2) {
+  if ((g_shadowMethod == 2 && ((char)g_shadowsEnabled)) || g_unk0094c0a8 == 2) {
     g_unk029f2b6c = 1;
   } else {
     g_unk029f2b6c = 0;
@@ -2593,7 +2654,8 @@ extern i32 g_unk029f2c14;
 extern i32 g_unk029f2c10;
 extern i32 g_unk029f2ca8;
 extern i32 g_unk029f2ca4;
-extern i32 g_unk029f2cbc;
+struct Unk029f2cbcBlur;
+extern Unk029f2cbcBlur g_unk029f2cbc;
 extern i32 g_unk029f2d68;
 extern i32 g_unk029f2d84;
 extern i32 g_unk029f2d88;
@@ -2618,7 +2680,7 @@ i32 FUN_00713a10(void) {
   g_unk029f2c10 = 0;
   g_unk029f2ca8 = 0;
   g_unk029f2ca4 = 0;
-  g_unk029f2cbc = 0;
+  (*(i32 *)&g_unk029f2cbc) = 0;
   g_unk029f2d68 = 0;
   g_unk029f2d84 = 0;
   g_unk029f2d88 = 0;
@@ -2693,7 +2755,7 @@ struct Unk714f20Light {
 };
 
 struct NuPostFilterGen;
-extern NuPostFilterGen *g_unk029f3e08;
+NuPostFilterGen *g_unk029f3e08;
 
 // stand-ins for the two in numainfilter_gen_unk.cpp: VC8 keeps ecx across them
 static __declspec(noinline) i32 Unk_006ff520(void) {

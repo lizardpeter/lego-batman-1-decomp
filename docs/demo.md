@@ -20,10 +20,14 @@ would differ. A value taken from here stays unconfirmed until it is compared wit
 `src/` defines a variable once four things are settled:
 
 1. **Its owner.** The linker lays out each unit's variables together, in the order of the units' code. A variable belongs
-   to the file whose variables lie on both sides of it. That a file is the only user, or the only user between two units,
+   to the file whose variables lie on both sides of it, or, between the variables of two files that follow each other, to
+   the one that uses it. That a file is the only user, or the only user between two units,
    is not enough: the ids at `009618a4` look like `unk_005e23d0.cpp`'s by that rule, and defining one there changes
    `ClimbObj_SelectAnim`.
-2. **One type.** Every user declares it the same way.
+2. **One type.** Every user declares it the same way. The type with the most behind it wins: a struct that has its
+   original name over a partial view, a view over `void *` or `int`. The other files cast where they use it, and those
+   casts go when their partial copies of the struct do. A form that reaches over a neighbour (`Player[8]`, whose entries
+   some files name one by one) isn't settled this way: the neighbours are parts of it.
 3. **Its size.** It doesn't reach into the next variable. A struct or array that ends 16 bytes or more before the next one
    may be a partial view, and waits.
 4. **Its value.** Everything from `009a9950` to the end of `.data` starts as zero, as `tools/symbols/recorded.tsv` shows of

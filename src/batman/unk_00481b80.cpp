@@ -28,7 +28,7 @@ void Unk_InlineUser_00481b80(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 struct UnkBitWorld;
 i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
 i32 NuAToI(const char *s);
-extern u8 g_unk009f7808[0x80];
+extern u8 debris_object_switches[4];
 
 // FUNCTION: LEGOBATMAN 0x00481bb0
 void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
@@ -47,7 +47,7 @@ void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
     }
   }
   if (id != -1) {
-    g_unk009f7808[id] = visible;
+    debris_object_switches[id] = visible;
     Unk_SetWorldFlagBit(
         *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
         visible);
@@ -72,7 +72,7 @@ void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
     }
   }
   if (id != -1) {
-    g_unk009f7808[id] = visible;
+    debris_object_switches[id] = visible;
     Unk_SetWorldFlagBit(
         *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
         visible);

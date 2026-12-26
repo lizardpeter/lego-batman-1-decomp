@@ -14,12 +14,14 @@
 
 // GLOBAL: LEGOBATMAN 0x029f3ebc
 i32 g_nuInstSurfGeomUnk029f3ebc;
+struct Unk006f3fe0Out;
 // GLOBAL: LEGOBATMAN 0x029f3ecc
-extern i32 g_nuInstSurfGeomUnk029f3ecc;
+extern Unk006f3fe0Out *g_unk029f3ecc;
 // GLOBAL: LEGOBATMAN 0x029f3ed0
 extern void *g_nuInstSurfGeomUnk029f3ed0;
+struct PC_GEOMETRY_OUTPUT;
 // GLOBAL: LEGOBATMAN 0x029f3ed8
-extern i32 g_nuInstSurfGeomUnk029f3ed8;
+extern PC_GEOMETRY_OUTPUT *g_nuInstSurfGeomUnk029f3ed8;
 // GLOBAL: LEGOBATMAN 0x029f3edc
 extern void *g_nuInstSurfGeomUnk029f3edc;
 
@@ -69,9 +71,9 @@ i32 NuInstSurfGeom::Destroy() {
     NuMemFreeFn(g_nuInstSurfGeomUnk029f3ed0, __FILE__, 0x84);
   if (g_nuInstSurfGeomUnk029f3edc != NULL)
     NuMemFreeFn(g_nuInstSurfGeomUnk029f3edc, __FILE__, 0x86);
-  g_nuInstSurfGeomUnk029f3ecc = 0;
+  (*(i32 *)&g_unk029f3ecc) = 0;
   g_nuInstSurfGeomUnk029f3ed0 = NULL;
-  g_nuInstSurfGeomUnk029f3ed8 = 0;
+  (*(i32 *)&g_nuInstSurfGeomUnk029f3ed8) = 0;
   g_nuInstSurfGeomUnk029f3edc = NULL;
   DestroyPS();
   g_nuInstSurfGeomUnk029f3ebc = 0;
@@ -188,26 +190,26 @@ i32 NuInstSurfGeom_Add(IsgKey *format) {
       maximum = format->skin_refs[i].record_count;
     }
   }
-  if (g_unk029f3ec8 < maximum || g_nuInstSurfGeomUnk029f3ecc == 0) {
+  if (g_unk029f3ec8 < maximum || ((i32)g_unk029f3ecc) == 0) {
     g_unk029f3ec8 = maximum;
     g_nuInstSurfGeomUnk029f3ed0 =
         NuMemAllocFn((maximum + 2) * 64, __FILE__, 0xe0);
-    g_nuInstSurfGeomUnk029f3ecc =
+    (*(i32 *)&g_unk029f3ecc) =
         ((i32)g_nuInstSurfGeomUnk029f3ed0 + 0x7f) & 0xffffff00;
-    if (g_nuInstSurfGeomUnk029f3ecc == 0) {
+    if (((i32)g_unk029f3ecc) == 0) {
       g_unk029f3ec8 = -1;
     }
   }
-  if (g_unk029f3ed4 <= count || g_nuInstSurfGeomUnk029f3ed8 == 0) {
+  if (g_unk029f3ed4 <= count || ((i32)g_nuInstSurfGeomUnk029f3ed8) == 0) {
     if (g_nuInstSurfGeomUnk029f3edc != NULL) {
       NuMemFreeFn(g_nuInstSurfGeomUnk029f3edc, __FILE__, 0xed);
     }
     g_unk029f3ed4 = count;
     g_nuInstSurfGeomUnk029f3edc =
         NuMemAllocFn(count * 0x50 + 0x80, __FILE__, 0xf1);
-    g_nuInstSurfGeomUnk029f3ed8 =
+    (*(i32 *)&g_nuInstSurfGeomUnk029f3ed8) =
         ((i32)g_nuInstSurfGeomUnk029f3edc + 0x7f) & 0xffffff00;
-    if (g_nuInstSurfGeomUnk029f3ed8 == 0) {
+    if (((i32)g_nuInstSurfGeomUnk029f3ed8) == 0) {
       g_unk029f3ed4 = -1;
     }
   }
@@ -330,13 +332,13 @@ i32 FUN_0070a220(IsgKey *format, void *palette, void *morph) {
   }
   count = geometry->f4;
   if (!PcUpdateGeometryDistances(
-          (PC_GEOMETRY_OUTPUT *)g_nuInstSurfGeomUnk029f3ed8,
+          (PC_GEOMETRY_OUTPUT *)((i32)g_nuInstSurfGeomUnk029f3ed8),
           (PC_GEOMETRY_SORT_ITEM *)geometry->fc, count)) {
     return 0;
   }
   if (g_unk009a2474) {
     if (!MovieQuickSort((MovieSortElem *)geometry->fc,
-                        g_nuInstSurfGeomUnk029f3ed8, 0, count - 1)) {
+                        ((i32)g_nuInstSurfGeomUnk029f3ed8), 0, count - 1)) {
       return 0;
     }
   }

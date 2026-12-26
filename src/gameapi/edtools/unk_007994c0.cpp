@@ -165,12 +165,13 @@ struct Unk_007993a0_SceneSlot {
 
 // GLOBAL: LEGOBATMAN 0x02a126d8
 extern i32 g_unk02a126d8;
+struct SceneSlotEntry;
 // GLOBAL: LEGOBATMAN 0x02a1277c
-extern Unk_007993a0_SceneSlot g_unk02a1277c[32];
+extern SceneSlotEntry g_unk02a1277c[32];
 
 static inline nugscn_s *Unk_007993a0_GetScene(i32 index) {
   if ((u32)index <= 31) {
-    return g_unk02a1277c[index].scene;
+    return ((Unk_007993a0_SceneSlot *)&g_unk02a1277c)[index].scene;
   }
   return NULL;
 }

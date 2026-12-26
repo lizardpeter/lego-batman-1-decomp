@@ -378,6 +378,7 @@ void GizActions_PlaySpecial(GIZFLOW_s *flow, FLOWBOX_s *unused, char **params,
   }
 }
 
+// GLOBAL: LEGOBATMAN 0x0093e144
 extern i32 force_gizmotype_id;
 struct GIZFORCEV {
   u8 pad0[0x28];
@@ -466,7 +467,8 @@ struct Unk483f20ItemTable {
   char pad0[4];
   i32 count;
 };
-extern Unk483f20ItemTable *g_itemTable;
+struct ItemTable;
+extern ItemTable *g_itemTable;
 i32 Unk_ItemMaskTest(char *item);
 char *Unk_NextItem(char *obj);
 
@@ -486,7 +488,7 @@ void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
     pp[0] = Player[0] ? *(char **)((char *)Player[0] + 0x1144) : 0;
     pp[1] = Player[1] ? *(char **)((char *)Player[1] + 0x1144) : 0;
     *(char **)(obj + 0x8c) = Unk_NextItem(*(char **)(obj + 0x8c));
-    i32 n = g_itemTable->count;
+    i32 n = ((Unk483f20ItemTable *)g_itemTable)->count;
     for (i32 k = 1; k < n; k++) {
       i32 mask = Unk_ItemMaskTest(*(char **)(obj + 0x8c));
       char *item = *(char **)(obj + 0x8c);
@@ -871,6 +873,7 @@ typedef struct nufpcomjmp_s {
 
 // GLOBAL: LEGOBATMAN 0x0093e148
 i32 GizForceSFX_load_version = 99999;
+i32 g_93e144 = -1;
 // GLOBAL: LEGOBATMAN 0x009c6f3c
 WORLDINFO_s *GizForceSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x009c6f38
@@ -989,8 +992,9 @@ struct SUPERCOUNTER;
 struct SUPERCOUNTERSAVE;
 // GLOBAL: LEGOBATMAN 0x00ab096c
 extern SUPERCOUNTER *g_unk00ab096c;
+struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
-extern char *g_unk009c59cc;
+extern GAMESAVE_s *Game_;
 
 // FUNCTION: LEGOBATMAN 0x004842b0
 void GizActions_SetSuperCounter(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
@@ -1045,7 +1049,7 @@ void GizActions_SetSuperCounter(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
   if (char_id != -1 && out != 0)
     SuperCounter_CharCheck(char_id, (nuvec_s *)out, WORLD->level_idx,
                            (char *)g_unk00ab096c,
-                           (char *)(g_unk009c59cc + 0x7e10), 1);
+                           (char *)(((char *)Game_) + 0x7e10), 1);
 }
 
 // from saga legoapi/gizmo/gizmos/gizactions.cpp
@@ -1840,8 +1844,9 @@ __declspec(align(8)) struct GizForceAddPart {
   u32 pada4[(0xd8 - 0xa4) / 4];
 };
 
+struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x0095e070
-extern GizForceAddPart Default_ADDPART;
+extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1860,7 +1865,7 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
   MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
                   (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80), (f32 *)&v000,
                   speed, gravity);
-  GizForceAddPart params = Default_ADDPART;
+  GizForceAddPart params = (*(GizForceAddPart *)&Default_ADDPART);
   params.f14 = params.f18 = 0.15f;
   params.gravity = gravity;
   params.time_step = FRAMETIME;
@@ -2156,8 +2161,9 @@ struct GizForceBoltSys {
   void (*stop_targeting)(GameObject_s *object, nuvec_s *points,
                          i32 a); // 0x0c
 };
+struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
-extern GizForceBoltSys *BoltSys;
+extern BTSys_s *BoltSys;
 struct BoltTypeKw_s;
 struct BTWorld_s;
 struct BOLT_s;
@@ -2380,8 +2386,8 @@ i32 GizForces_BoltHit(WORLDINFO_s *world, GizForceHitSys *sys,
       Bolt_AddDeflectedBolt((bolt_s *)bolt, &bolt->direction, &normal,
                             hit_flags);
     }
-    if (BoltSys->stop_targeting != NULL)
-      BoltSys->stop_targeting(object, points, 1);
+    if (((GizForceBoltSys *)BoltSys)->stop_targeting != NULL)
+      ((GizForceBoltSys *)BoltSys)->stop_targeting(object, points, 1);
     return 1;
   }
   return 0;

@@ -55,7 +55,7 @@ void Unk_InlineUser_006649c0(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-extern u8 g_unk009605a4;
+extern i32 g_unk009605a4;
 extern i16 g_unk00961b0c;
 extern i32 g_unk00960eb4;
 struct GameObject_s;
@@ -66,8 +66,9 @@ void Hint_SetComplete(i32 id);
 extern const f64 g_unk00851130;
 // GLOBAL: LEGOBATMAN 0x00ab0648
 extern u8 g_unk00ab0648;
+struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
-extern f32 v001[3];
+extern nuvec_s v001;
 
 // Nearest valid target in the world's 0x12c-byte entry array, in front of the
 // player (a pickup/grab candidate).
@@ -96,7 +97,8 @@ void *FUN_00664ab0(void *world, char *player) {
           if (best > d) {
             radius = *(f32 *)(player + 0x1dc) + (f64)0.35f;
             if (d < radius * radius) {
-              NuVecRotateY(&dir, (nuvec_s *)v001, *(u16 *)(player + 0x58));
+              NuVecRotateY(&dir, (nuvec_s *)((f32 *)&v001),
+                           *(u16 *)(player + 0x58));
               if (diff.x * dir.x + diff.z * dir.z > 0.0f) {
                 best = d;
                 result = entry;
@@ -114,7 +116,7 @@ void *FUN_00664ab0(void *world, char *player) {
 void Unk_00664c20(char *o, i32 a, i32 *p) {
   f32 dur;
   f32 zero = 0.0f;
-  *(u8 *)(o + 0x9db) = g_unk009605a4;
+  *(u8 *)(o + 0x9db) = (*(u8 *)&g_unk009605a4);
   *(i32 *)(o + 0x9bc) = a;
   *(u8 *)(o + 0x9d9) = 1;
   *(u8 *)(o + 0x9df) = 0;
@@ -246,8 +248,9 @@ void FUN_00664f90(char *o, f32 *m) {
 struct Unk00665120Part {
   u32 w[0x36];
 };
+struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x0095e070
-extern Unk00665120Part Default_ADDPART;
+extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00967cf4
 f32 g_unk00967cf4 = 5.5f;
 // GLOBAL: LEGOBATMAN 0x00967cf8
@@ -277,7 +280,7 @@ void FUN_00665120(char *o) {
   }
   GameCam_HitJudder();
   FUN_00664f90(o, m);
-  part = Default_ADDPART;
+  part = (*(Unk00665120Part *)&Default_ADDPART);
   part.w[0] = (u32)m;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11e) = (i8)g_unk00967d08;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);
@@ -319,7 +322,7 @@ void FUN_00665120(char *o) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 void *FUN_00664ab0(void *world, char *player);
 
 struct Unk665380V3 {
@@ -334,19 +337,19 @@ void FUN_00665380(GameObject_s *o_) {
   f32 v[3];
   f32 c[3];
   i8 st = *(i8 *)(o + 0x9db);
-  if ((st == -1 || st == *(i32 *)&g_unk009605a4) &&
+  if ((st == -1 || st == *(i32 *)(u8 *)&g_unk009605a4) &&
       (*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) & 0x800000)) {
     if (st == -1) {
       void *p = FUN_00664ab0(((WORLDINFO *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {
-        if (*(u32 *)(*(char **)(o + 0x112c) + 4) & g_unk0095f730) {
+        if (*(u32 *)(*(char **)(o + 0x112c) + 4) & ((u32)g_unk0095f730)) {
           Unk_00664c20(o, (i32)p, 0);
         } else {
           FUN_0062c880(o, (i32)p, 0x26);
         }
       }
     }
-    if (*(i8 *)(o + 0x9db) == *(i32 *)&g_unk009605a4) {
+    if (*(i8 *)(o + 0x9db) == *(i32 *)(u8 *)&g_unk009605a4) {
       if (*(i32 *)(o + 0x9bc) != 0) {
         i32 ang;
         Hint_SetComplete(g_unk00960eb4);
@@ -394,8 +397,9 @@ void FUN_00665380(GameObject_s *o_) {
 }
 
 extern i32 HIGHGAMEOBJECT;
-extern char *Obj;
-extern i32 g_unk00ab0598;
+struct GameObject_s;
+extern GameObject_s *Obj;
+extern i32 dco_locatorposonly;
 void FUN_00664f90(char *o, f32 *m);
 
 // FUNCTION: LEGOBATMAN 0x00665610
@@ -405,8 +409,8 @@ void FUN_00665610(void) {
   f32 frame;
   f32 *p;
   for (i = 0; i < HIGHGAMEOBJECT; i++) {
-    char *o = Obj + i * 0x1648;
-    if (*(i8 *)(o + 0x9db) == *(i32 *)&g_unk009605a4 &&
+    char *o = ((char *)Obj) + i * 0x1648;
+    if (*(i8 *)(o + 0x9db) == *(i32 *)(u8 *)&g_unk009605a4 &&
         *(i32 *)(o + 0x9bc) != 0) {
       frame = AnimListFrame(*(CHARACTERMODEL_s **)(o + 0x50),
                             *(i16 *)(o + 0x9d0), 0);
@@ -420,7 +424,7 @@ void FUN_00665610(void) {
         NuSpecialDrawAt(
             (nuhspecial_s *)(*(char **)(*(char **)(o + 0x9bc) + 0xb0) + 0x30),
             (numtx_s *)m);
-        g_unk00ab0598 = 0;
+        dco_locatorposonly = 0;
       } else {
         char *s = *(char **)(o + 0x9bc);
         NuSpecialDrawAt((nuhspecial_s *)(*(char **)(s + 0xb0) + 0x30),

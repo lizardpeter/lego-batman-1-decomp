@@ -80,17 +80,20 @@ typedef struct HUBEPISODEINFO_s {
 HUBAREAINFO *g_unk00acb6e4;
 // GLOBAL: LEGOBATMAN 0x00acb6e8
 HUBEPISODEINFO *g_unk00acb6e8;
+struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *Game_AreaSave; // per-area progress, 12 bytes each
+extern AREASAVE_s *Game_AreaSave; // per-area progress, 12 bytes each
 // GLOBAL: LEGOBATMAN 0x00ad11c4
-extern i32 g_unk00ad11c4;
+extern i32 EPISODECOUNT;
+struct EDATA_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c0
-extern HILEVELDATA_s *EDataList; // level data list, 0x20 bytes each
+extern EDATA_s *EDataList; // level data list, 0x20 bytes each
 
-extern i32 g_unk00aca8b4;
+struct LEVELDATA_s;
+extern LEVELDATA_s *BatcaveLevelE;
 
 // FUNCTION: LEGOBATMAN 0x00618090
-i32 GetUnk00aca8b4() { return g_unk00aca8b4; }
+i32 GetUnk00aca8b4() { return ((i32)BatcaveLevelE); }
 
 // FUNCTION: LEGOBATMAN 0x006180a0
 void HubAreaInfo_Set(HUBAREAINFO *info) { g_unk00acb6e4 = info; }
@@ -146,7 +149,7 @@ HUBAREAINFO *HubAreaInfo_FindFromAreaIndex(i32 index) {
 
 // FUNCTION: LEGOBATMAN 0x00618210
 i32 HubAreaInfo_IsAreaOpen(WORLDINFO_s *world, HUBAREAINFO *info) {
-  if (Game_AreaSave[info->areadata->index * 12 + 2])
+  if (((u8 *)Game_AreaSave)[info->areadata->index * 12 + 2])
     return 1;
   if (info->gizmo2_ptr != NULL &&
       GizmoGetOutput(world->gizmoSys2b0c, info->gizmo2_ptr, 0, 0))
@@ -166,8 +169,8 @@ void HubEpisodeInfo_Init(WORLDINFO_s *world) {
   if (info != NULL && info->episode != -1) {
     HUBEPISODEINFO *e = info;
     do {
-      if (e->episode >= 0 && e->episode < g_unk00ad11c4)
-        e->level = &EDataList[e->episode];
+      if (e->episode >= 0 && e->episode < EPISODECOUNT)
+        e->level = &((HILEVELDATA_s *)EDataList)[e->episode];
       else
         e->level = NULL;
       e->gizmo_ptr = e->gizmo != NULL
@@ -199,7 +202,7 @@ HUBEPISODEINFO *HubEpisodeInfo_FindFromEpisodeIndex(i32 index) {
       if (e->level != NULL) {
         if (e->level->episode == e->episode && e->episode == index)
           return e;
-      } else if (e->episode >= g_unk00ad11c4 && e->episode == index) {
+      } else if (e->episode >= EPISODECOUNT && e->episode == index) {
         return e;
       }
       e++;
@@ -259,7 +262,8 @@ struct HIDOORLEVEL_s {
   i8 area_index; // 0xab
 };
 struct DOOR_s;
-extern HIADATA_s *ADataList;
+struct AREADATA_s;
+extern AREADATA_s *ADataList;
 // GLOBAL: LEGOBATMAN 0x00963898
 i32 last_hub_area = -1;
 // GLOBAL: LEGOBATMAN 0x00963894
@@ -295,11 +299,12 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
     *level = NULL;
     return;
   }
-  menu = (ADataList[area].flags & 4) ? g_unk009630b4 : g_unk009630b8;
+  menu = (((HIADATA_s *)ADataList)[area].flags & 4) ? g_unk009630b4
+                                                    : g_unk009630b8;
   if (menu == -1)
     return;
   MakeMenuPacket();
-  hub_new_level = ADataList[area].levels[0];
+  hub_new_level = ((HIADATA_s *)ADataList)[area].levels[0];
   *level = NULL;
   hub_episode_time = 0.0f;
   hub_area_time = 0.0f;

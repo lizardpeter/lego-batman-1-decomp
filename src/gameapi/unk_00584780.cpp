@@ -277,7 +277,7 @@ void DebFreeInstantly(i32 *key);
 extern "C" void rtlDynamicFree(i32 handle);
 
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
-extern NUVEC PartImpactNormalPrivate;
+NUVEC PartImpactNormalPrivate;
 
 // FUNCTION: LEGOBATMAN 0x00583970
 void Unk_00583970(void) {}
@@ -434,7 +434,7 @@ f32 partglobaltime;
 // FUNCTION: LEGOBATMAN 0x00583f20
 void FUN_00583f20(void) { partglobaltime = 0.0f; }
 
-extern PART_s *Part;
+PART_s *Part;
 extern i32 MAXPARTS;
 
 i32 g_unk0095e14c = -1;
@@ -453,7 +453,7 @@ union PartVariPtr {
 };
 
 // GLOBAL: LEGOBATMAN 0x00a295b0
-extern PARTTYPE_s part_types[128];
+PARTTYPE_s part_types[128];
 // GLOBAL: LEGOBATMAN 0x00a36280
 extern PART_EMIT part_emits[40];
 // GLOBAL: LEGOBATMAN 0x00a37410
@@ -463,7 +463,7 @@ i32 g_unk00a37414; // part_emits_used
 // GLOBAL: LEGOBATMAN 0x00a37360
 extern i32 g_unk00a37360[8]; // part_page_used
 // GLOBAL: LEGOBATMAN 0x00a29590
-extern i32 g_unk00a29590[8]; // part_page_on
+extern i32 edpart_page_stop[]; // part_page_on
 // GLOBAL: LEGOBATMAN 0x00a361c0
 extern i32 g_unk00a361c0[32]; // part_scene_pageid
 // GLOBAL: LEGOBATMAN 0x00a37380
@@ -502,7 +502,7 @@ void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end) {
   g_unk00a37414 = 0;
   for (i = 0; i < 8; ++i) {
     g_unk00a37360[i] = 0;
-    g_unk00a29590[i] = 0;
+    edpart_page_stop[i] = 0;
   }
   for (i = 0; i < 32; ++i) {
     g_unk00a37380[i] = 0;
@@ -1325,7 +1325,7 @@ void edpartLoadSingleType(PARTTYPE_s *type, i32 version, i32 page) {
   }
 }
 
-extern i32 part_emits_used;
+i32 part_emits_used;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/objectsall.cpp
@@ -1445,7 +1445,7 @@ i32 edpartLoadPageEx(char *path, i8 mode, struct NUGSCN_s **scenes,
       EdFileClose();
       g_unk00a37360[page] = 1;
       if (page == 0) {
-        g_unk00a29590[0] = 1;
+        edpart_page_stop[0] = 1;
       }
       return page;
     }
@@ -1478,7 +1478,6 @@ void edpartStopPage(char page) {
   edpart_page_stop[page] = 0;
 }
 
-extern i32 g_unk00a29590[];
 extern i32 g_unk00a37410;
 extern i32 g_unk00a37414;
 extern i32 g_unk00a37360[];
@@ -1488,8 +1487,8 @@ extern i32 g_unk00a37380[];
 // FUNCTION: LEGOBATMAN 0x00585e20
 void FUN_00585e20(char page) {
   i32 pg = page;
-  if (g_unk00a29590[pg] != 0) {
-    g_unk00a29590[pg] = 0;
+  if (edpart_page_stop[pg] != 0) {
+    edpart_page_stop[pg] = 0;
   }
   char *p = (char *)part_types;
   while ((i32)p < (i32)&part_types[128]) {
@@ -1782,14 +1781,15 @@ void FUN_005867a0(void) {
   }
 }
 
-extern AddPartParams Default_ADDPART;
+struct ADDPART_s;
+extern ADDPART_s Default_ADDPART;
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 f32 CameraEmitterDistance(NUVEC *pos);
 extern NUMTX numtx_identity;
 // GLOBAL: LEGOBATMAN 0x009f7808
-extern u8 g_unk009f7808[0x80]; // debris_object_switches
+extern u8 debris_object_switches[4]; // debris_object_switches
 
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00586870
@@ -1817,7 +1817,7 @@ void UpdatePartEmits(f32 time) {
   i32 last_switch_change = -1;
   for (i = 0; i < 40; ++i) {
     emitter = &part_emits[i];
-    if (g_unk00a29590[emitter->page] == 0 || emitter->effect_id == -1) {
+    if (edpart_page_stop[emitter->page] == 0 || emitter->effect_id == -1) {
       continue;
     }
     type = &part_types[emitter->effect_id];
@@ -1827,7 +1827,7 @@ void UpdatePartEmits(f32 time) {
     interval = (1.0f / type->emission_rate);
     if (emitter->trigger_type == 1 && emitter->state != 2) {
       if (emitter->trigger_id != -1) {
-        switch (g_unk009f7808[emitter->trigger_id]) {
+        switch (debris_object_switches[emitter->trigger_id]) {
         case 0:
           emitter->state = 0;
           break;
@@ -1931,7 +1931,7 @@ void UpdatePartEmits(f32 time) {
       if (emitter->state != 0 &&
           (type->maximum_distance == 0.0f ||
            emitter->camera_distance < type->maximum_distance)) {
-        params = Default_ADDPART;
+        params = (*(AddPartParams *)&Default_ADDPART);
         params.model_scale = type->particle_scale;
         position.x =
             NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.x -
@@ -2067,7 +2067,7 @@ void UpdatePartEmits(f32 time) {
     }
   }
   for (i = 0; i <= last_switch_change; ++i) {
-    g_unk009f7808[switch_changes[i][0]] = switch_changes[i][1];
+    debris_object_switches[switch_changes[i][0]] = switch_changes[i][1];
   }
 }
 
@@ -2105,7 +2105,7 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
       if (++count >= 100) {
         break;
       }
-      AddPartParams params = Default_ADDPART;
+      AddPartParams params = (*(AddPartParams *)&Default_ADDPART);
       NUVEC part_position;
       NUVEC velocity;
       nuhspecial_s special;

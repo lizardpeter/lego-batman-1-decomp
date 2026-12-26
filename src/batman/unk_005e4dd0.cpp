@@ -481,14 +481,17 @@ struct HeadCharInfo {
   u32 pad0[2];
   u64 flags; // 0x08
 };
+struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern HeadCharInfo *CInfo;
+extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00960474
 extern i32 g_unk00960474;
 // GLOBAL: LEGOBATMAN 0x0096058c
 extern i32 g_unk0096058c;
 // GLOBAL: LEGOBATMAN 0x00ac74fc
 u16 g_unk00ac74fc;
+// GLOBAL: LEGOBATMAN 0x00ac757c
+i32 (*g_unk00ac757c)(char *, i32);
 
 // FUNCTION: LEGOBATMAN 0x005e5850
 void FUN_005e5850(GameObject_s *obj_, WORLDINFO_s *world) {
@@ -512,7 +515,7 @@ void FUN_005e5850(GameObject_s *obj_, WORLDINFO_s *world) {
     }
     return;
   }
-  if ((CInfo[obj->slot].flags & 0x400000) != 0) {
+  if ((((HeadCharInfo *)CInfo)[obj->slot].flags & 0x400000) != 0) {
     return;
   }
   TUBE *t = world->tubes;
@@ -801,8 +804,9 @@ struct HeadObj {
   u8 count; // 0x15c5
 };
 
+struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00a94740
-extern HeadApiCharSys *apicharsys;
+extern APICHARSYS_s *apicharsys;
 
 // FUNCTION: LEGOBATMAN 0x005e5e90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -981,13 +985,15 @@ static void HeadMovementLegacy(HeadObj *object) {
   second = 0.0f;
   if (object->blending) {
     animation = object->blend_tgt;
-    if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+    if (animation >= 0 &&
+        animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
         object->model->anims[animation] != NULL &&
         (object->model->configs[animation]->flags & 0x40) != 0) {
       allowed = 0;
     } else {
       animation = object->blend_src;
-      if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+      if (animation >= 0 &&
+          animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
           object->model->anims[animation] != NULL &&
           (object->model->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
@@ -995,7 +1001,8 @@ static void HeadMovementLegacy(HeadObj *object) {
     }
   } else {
     animation = object->anim;
-    if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+    if (animation >= 0 &&
+        animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
         object->model->anims[animation] != NULL &&
         (object->model->configs[animation]->flags & 0x40) != 0) {
       allowed = 0;
@@ -1084,13 +1091,15 @@ static void HeadMovementAlternate(HeadObj *object) {
     second = 0.0f;
     if (object->blending) {
       animation = object->blend_tgt;
-      if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+      if (animation >= 0 &&
+          animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
           object->model->anims[animation] != NULL &&
           (object->model->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->blend_src;
-        if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+        if (animation >= 0 &&
+            animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
             object->model->anims[animation] != NULL &&
             (object->model->configs[animation]->flags & 0x40) != 0) {
           allowed = 0;
@@ -1098,7 +1107,8 @@ static void HeadMovementAlternate(HeadObj *object) {
       }
     } else {
       animation = object->anim;
-      if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+      if (animation >= 0 &&
+          animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
           object->model->anims[animation] != NULL &&
           (object->model->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
@@ -1192,13 +1202,15 @@ static void HeadMovementOrdinary(HeadObj *object) {
     second = 0.0f;
     if (object->blending) {
       animation = object->blend_tgt;
-      if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+      if (animation >= 0 &&
+          animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
           object->model->anims[animation] != NULL &&
           (object->model->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->blend_src;
-        if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+        if (animation >= 0 &&
+            animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
             object->model->anims[animation] != NULL &&
             (object->model->configs[animation]->flags & 0x40) != 0) {
           allowed = 0;
@@ -1206,7 +1218,8 @@ static void HeadMovementOrdinary(HeadObj *object) {
       }
     } else {
       animation = object->anim;
-      if (animation >= 0 && animation < apicharsys->model_id_capacity &&
+      if (animation >= 0 &&
+          animation < ((HeadApiCharSys *)apicharsys)->model_id_capacity &&
           object->model->anims[animation] != NULL &&
           (object->model->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
@@ -1285,7 +1298,7 @@ static void HeadMovementOrdinary(HeadObj *object) {
 
 // FUNCTION: LEGOBATMAN 0x005e71b0
 void HeadMovement(HeadObj *object) {
-  if ((CInfo[object->context].flags & 0x200000) != 0) {
+  if ((((HeadCharInfo *)CInfo)[object->context].flags & 0x200000) != 0) {
     return;
   }
   if ((object->cdata->gc->flags148 & 0x400) != 0) {

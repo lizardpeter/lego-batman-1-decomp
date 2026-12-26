@@ -101,15 +101,16 @@ struct APICHARACTERSYS_s {
   void *set_creature_lights; // 0x34
 };
 
+struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARACTERSYS_s *apicharsys;
+extern APICHARSYS_s *apicharsys;
 
 extern "C" f32 NuAnimEndFrame(void *animation_data);
 
 // FUNCTION: LEGOBATMAN 0x00595fb0
 extern "C" f32 AnimEndFrame(CHARACTERMODEL_s *model, i32 animation) {
   if (model != 0 && animation >= 0 &&
-      animation < apicharsys->model_id_capacity &&
+      animation < ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity &&
       model->model_data_b[animation] != 0)
     return NuAnimEndFrame(model->model_data_b[animation]);
   return 0.0f;
@@ -475,8 +476,8 @@ void APIObjectVelocities(GameObject_s *object) {
   }
 }
 
-extern f32 MINFORCEAPART;
-extern f32 MAXFORCEAPART;
+f32 MINFORCEAPART = 0.333f;
+f32 MAXFORCEAPART = 0.666f;
 #define U64_PAIR(x) (x)
 
 // FUNCTION: LEGOBATMAN 0x00596960
@@ -687,7 +688,7 @@ struct APIOBJECT_s;
 // GLOBAL: LEGOBATMAN 0x0095ea60
 i32 g_unk0095ea60 = 1;
 // GLOBAL: LEGOBATMAN 0x00a9473c
-extern f32 (*g_unk00a9473c)(f32, f32, f32);
+f32 (*g_unk00a9473c)(f32, f32, f32);
 
 // FUNCTION: LEGOBATMAN 0x00597080
 i32 FUN_00597080(APIOBJECT_s *first_api, APIOBJECT_s *second_api) {
@@ -1004,8 +1005,9 @@ struct DEBRISTYPE_s {
 // GLOBAL: LEGOBATMAN 0x00a28cb4
 extern i32 EDPP_MAX_TYPES;
 
+struct debris_info_s;
 // GLOBAL: LEGOBATMAN 0x00a28cb8
-extern DEBRISTYPE_s **debtab;
+extern debris_info_s **debtab;
 
 i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
@@ -1036,8 +1038,8 @@ extern "C" APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u *end,
       }
       for (i32 j = 1; i < sys->capacity && j < EDPP_MAX_TYPES; j++) {
         sys->entries[i].effect = -1;
-        if (debtab[j] != 0) {
-          NuStrCpy(sys->entries[i].name, debtab[j]->name);
+        if (((DEBRISTYPE_s **)debtab)[j] != 0) {
+          NuStrCpy(sys->entries[i].name, ((DEBRISTYPE_s **)debtab)[j]->name);
           sys->entries[i].effect =
               LookupDebrisEffectPageOnly(sys->entries[i].name, page);
           i++;
@@ -1224,17 +1226,20 @@ void FUN_00598240(APICHARACTERMODEL *layers, void *character_data,
   }
 
   if (packet->blending != 0 && packet->blend_animation_b >= 0 &&
-      packet->blend_animation_b < apicharsys->model_id_capacity &&
+      packet->blend_animation_b <
+          ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity &&
       layers->model_data_b[packet->blend_animation_b] != 0) {
     animation_id = packet->blend_animation_b;
     animation_time = packet->blend_target_time;
   } else if (packet->blending != 0 && packet->blend_animation_a >= 0 &&
-             packet->blend_animation_a < apicharsys->model_id_capacity &&
+             packet->blend_animation_a <
+                 ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity &&
              layers->model_data_b[packet->blend_animation_a] != 0) {
     animation_id = packet->blend_animation_a;
     animation_time = packet->blend_source_time;
   } else if (packet->blending == 0 && packet->animation_index >= 0 &&
-             packet->animation_index < apicharsys->model_id_capacity &&
+             packet->animation_index <
+                 ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity &&
              layers->model_data_b[packet->animation_index] != 0) {
     animation_id = packet->animation_index;
     animation_time = packet->current_time;
@@ -1525,13 +1530,16 @@ void APICharacterModelReset(APICHARACTERMODEL *model) {
   model->model_id = 0;
   model->field_0x3 = 0;
   model->hierarchy = 0;
-  if (apicharsys->model_id_capacity != 0) {
+  if (((APICHARACTERSYS_s *)apicharsys)->model_id_capacity != 0) {
     memset(model->model_data_a, 0,
-           apicharsys->model_id_capacity * sizeof(void *));
+           ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity *
+               sizeof(void *));
     memset(model->model_data_b, 0,
-           apicharsys->model_id_capacity * sizeof(void *));
+           ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity *
+               sizeof(void *));
     memset(model->model_data_c, 0,
-           apicharsys->model_id_capacity * sizeof(void *));
+           ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity *
+               sizeof(void *));
   }
   memset(model->points_of_interest, 0, sizeof(model->points_of_interest));
 }
@@ -1546,7 +1554,9 @@ struct Unk598e00Sys {
   char pad1[4];
   i32 count;
 };
-extern Unk598e00Sys *g_unk00a94740;
+struct APICHARSYS_s;
+struct APICHARSYS_s;
+extern APICHARSYS_s *apicharsys;
 i32 g_unk00a94744;
 i32 g_unk00a94748;
 
@@ -1576,8 +1586,12 @@ static i32 FUN_00598e00(char *name, char *buf, i32 flag) {
     buf[len] = 'b';
     buf[len + 1] = 0;
   }
-  Unk598e00Entry *e = (Unk598e00Entry *)g_unk00a94740->names;
-  for (i32 i = 0; i < g_unk00a94740->count; i++, e++) {
+  Unk598e00Entry *e =
+      (Unk598e00Entry *)((Unk598e00Sys *)((APICHARACTERSYS_s *)apicharsys))
+          ->names;
+  for (i32 i = 0;
+       i < ((Unk598e00Sys *)((APICHARACTERSYS_s *)apicharsys))->count;
+       i++, e++) {
     if (NuStrCmp(buf, (char *)e) == 0) {
       return e->value;
     }
@@ -1594,7 +1608,8 @@ struct Unk598eb0Sys {
   i32 f2c;
   i32 f30;
 };
-#define SYS598EB0 ((Unk598eb0Sys *)g_unk00a94740)
+#define SYS598EB0                                                              \
+  ((Unk598eb0Sys *)((Unk598e00Sys *)((APICHARACTERSYS_s *)apicharsys)))
 
 // FUNCTION: LEGOBATMAN 0x00598eb0
 static void *FUN_00598eb0(char *name, void *block, i32 flag, i32 tag,
@@ -1677,9 +1692,9 @@ void APIObjectRegisterAnimRedirect(i32 (*callback)(char *dir, void *list,
 
 // FUNCTION: LEGOBATMAN 0x00599090
 void APIResetCharacterRemap(void) {
-  for (i32 i = 0; i < apicharsys->character_count; ++i) {
-    if ((apicharsys->char_data[i].model_flags & 2) == 0)
-      apicharsys->playermodelids[i] = -1;
+  for (i32 i = 0; i < ((APICHARACTERSYS_s *)apicharsys)->character_count; ++i) {
+    if ((((APICHARACTERSYS_s *)apicharsys)->char_data[i].model_flags & 2) == 0)
+      ((APICHARACTERSYS_s *)apicharsys)->playermodelids[i] = -1;
   }
 }
 
@@ -1699,14 +1714,14 @@ struct Unk5990d0Tab {
   void **b;
   void **c;
 };
-extern i32 DAT_00a9475c;
+i32 g_unk00a9475c;
 extern char DAT_00869030[];
 
 // FUNCTION: LEGOBATMAN 0x005990d0
 static void FUN_005990d0(i32 *block, char *str, Unk5990d0Tab *tab,
                          Unk5990d0Entry *e, i32 flag, i32 tag, char *str2) {
   char buf[0x60];
-  if (DAT_00a9475c == 0)
+  if (g_unk00a9475c == 0)
     return;
   u32 f = e->flags;
   if (flag != 0) {
@@ -1817,10 +1832,12 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     g_unk00a94748 = NuStrLen(deformation_extension);
   if (g_unk00a9474c == 0) {
     APIResetCharacterRemap();
-    model = apicharsys->models;
-    for (model_index = 0; model_index < apicharsys->permanent_model_count;
+    model = ((APICHARACTERSYS_s *)apicharsys)->models;
+    for (model_index = 0;
+         model_index < ((APICHARACTERSYS_s *)apicharsys)->permanent_model_count;
          ++model_index, ++model) {
-      for (animation_id = 0; animation_id < apicharsys->model_id_capacity;
+      for (animation_id = 0;
+           animation_id < ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity;
            ++animation_id) {
         if ((model->model_data_b[animation_id] != 0 ||
              model->model_data_c[animation_id] != 0) &&
@@ -1832,21 +1849,25 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
         }
       }
     }
-    for (model_index = apicharsys->permanent_model_count;
-         model_index < apicharsys->model_capacity; ++model_index, ++model)
+    for (model_index = ((APICHARACTERSYS_s *)apicharsys)->permanent_model_count;
+         model_index < ((APICHARACTERSYS_s *)apicharsys)->model_capacity;
+         ++model_index, ++model)
       model->hierarchy = 0;
-    apicharsys->loaded_model_count = apicharsys->permanent_model_count;
+    ((APICHARACTERSYS_s *)apicharsys)->loaded_model_count =
+        ((APICHARACTERSYS_s *)apicharsys)->permanent_model_count;
   }
   g_unk00a9474c = 0;
   if (list == 0)
     return;
   while ((model_id = list->model_id) != -1 &&
-         apicharsys->loaded_model_count < apicharsys->model_capacity) {
-    character = (CHARACTERDATA *)&apicharsys->char_data[model_id];
+         ((APICHARACTERSYS_s *)apicharsys)->loaded_model_count <
+             ((APICHARACTERSYS_s *)apicharsys)->model_capacity) {
+    character = (CHARACTERDATA *)&((APICHARACTERSYS_s *)apicharsys)
+                    ->char_data[model_id];
     NuStrCpy(directory, "chars\\");
     NuStrCat(directory, character->dir);
     NuStrCat(directory, "\\");
-    if (apicharsys->playermodelids[model_id] != -1) {
+    if (((APICHARACTERSYS_s *)apicharsys)->playermodelids[model_id] != -1) {
       Unk_00595e90(character->name);
       ++list;
       continue;
@@ -1855,7 +1876,9 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
       Unk_00595e90(character->name);
     else
       Unk_00595e90(character->name);
-    model = &apicharsys->models[apicharsys->loaded_model_count];
+    model =
+        &((APICHARACTERSYS_s *)apicharsys)
+             ->models[((APICHARACTERSYS_s *)apicharsys)->loaded_model_count];
     APICharacterModelReset(model);
     start = buffer->addr;
     NuStrCpy(path, directory);
@@ -1895,7 +1918,8 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
       }
       if (pak != 0) {
         animation = area_models != 0 && list->load != 0
-                        ? ((CHARACTERDATA *)&apicharsys->char_data[model_id])
+                        ? ((CHARACTERDATA *)&((APICHARACTERSYS_s *)apicharsys)
+                               ->char_data[model_id])
                               ->animations
                         : 0;
         for (; animation != 0 && animation->name != 0; ++animation) {
@@ -1977,7 +2001,8 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
         else
           buffer->addr -= NuFilePakCondense(pak);
         animation = area_models != 0 && list->load != 0
-                        ? ((CHARACTERDATA *)&apicharsys->char_data[model_id])
+                        ? ((CHARACTERDATA *)&((APICHARACTERSYS_s *)apicharsys)
+                               ->char_data[model_id])
                               ->animations
                         : 0;
         for (; animation != 0 && animation->name != 0; ++animation) {
@@ -2042,10 +2067,11 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
         }
       }
     }
-    animation =
-        area_models != 0 && list->load != 0
-            ? ((CHARACTERDATA *)&apicharsys->char_data[model_id])->animations
-            : 0;
+    animation = area_models != 0 && list->load != 0
+                    ? ((CHARACTERDATA *)&((APICHARACTERSYS_s *)apicharsys)
+                           ->char_data[model_id])
+                          ->animations
+                    : 0;
     for (; animation != 0 && animation->name != 0; ++animation) {
       if ((animation->flags & 0x400) == 0 &&
           ((append != 0 && (animation->flags & 1) != 0) ||
@@ -2088,12 +2114,13 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     model->model_id = (u16)model_id;
     model->area = area_models != 0 && list->load != 0 ? 1 : 0;
     model->animation_size = buffer->addr - start;
-    apicharsys->playermodelids[model_id] = (i16)apicharsys->loaded_model_count;
+    ((APICHARACTERSYS_s *)apicharsys)->playermodelids[model_id] =
+        (i16)((APICHARACTERSYS_s *)apicharsys)->loaded_model_count;
     if (append != 0) {
-      ++apicharsys->permanent_model_count;
+      ++((APICHARACTERSYS_s *)apicharsys)->permanent_model_count;
       character->model_flags |= 2;
     }
-    ++apicharsys->loaded_model_count;
+    ++((APICHARACTERSYS_s *)apicharsys)->loaded_model_count;
     model->field_0x3 = (u8)state;
     ++list;
   }
@@ -2102,19 +2129,22 @@ void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
 // FUNCTION: LEGOBATMAN 0x0059a050
 extern "C" APICHARACTERMODEL *APICharacterLoaded(i32 character_id) {
   if (character_id != -1) {
-    i16 model_index = apicharsys->playermodelids[character_id];
+    i16 model_index =
+        ((APICHARACTERSYS_s *)apicharsys)->playermodelids[character_id];
     if (model_index != -1)
-      return &apicharsys->models[model_index];
+      return &((APICHARACTERSYS_s *)apicharsys)->models[model_index];
   }
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x0059a080
 extern "C" void APIDumpCharacterModels(i32 mode) {
-  for (i32 i = mode != 0 ? 0 : apicharsys->permanent_model_count;
-       i < apicharsys->loaded_model_count; i++) {
-    if (apicharsys->models[i].hierarchy != 0)
-      NuHGobjDestroy(apicharsys->models[i].hierarchy);
+  for (i32 i = mode != 0
+                   ? 0
+                   : ((APICHARACTERSYS_s *)apicharsys)->permanent_model_count;
+       i < ((APICHARACTERSYS_s *)apicharsys)->loaded_model_count; i++) {
+    if (((APICHARACTERSYS_s *)apicharsys)->models[i].hierarchy != 0)
+      NuHGobjDestroy(((APICHARACTERSYS_s *)apicharsys)->models[i].hierarchy);
   }
 }
 
@@ -2150,17 +2180,19 @@ extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
   APICHARACTERMODEL *model;
   ANIMLOCATOR_s *animation_info;
   f32 duration;
-  if (character_id < 0 || character_id >= apicharsys->character_count) {
+  if (character_id < 0 ||
+      character_id >= ((APICHARACTERSYS_s *)apicharsys)->character_count) {
     return 0.0f;
   }
-  if (animation < 0 || animation >= apicharsys->model_id_capacity) {
+  if (animation < 0 ||
+      animation >= ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity) {
     return 0.0f;
   }
-  model_id = apicharsys->playermodelids[character_id];
+  model_id = ((APICHARACTERSYS_s *)apicharsys)->playermodelids[character_id];
   if (model_id == -1) {
     return 0.0f;
   }
-  model = &apicharsys->models[model_id];
+  model = &((APICHARACTERSYS_s *)apicharsys)->models[model_id];
   if (model->model_data_b[animation] == NULL) {
     return 0.0f;
   }
@@ -2291,7 +2323,8 @@ struct NUHGOBJ_JOINT_OVERRIDE;
 #define DWAC(i) ((DwaAnim *)model->model_data_c[i])
 #define ANIB(i) ((ANI3_HEADER *)model->model_data_b[i])
 #define MODOK(i, arr)                                                          \
-  ((i) >= 0 && (i) < apicharsys->model_id_capacity && model->arr[i] != NULL)
+  ((i) >= 0 && (i) < ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity &&   \
+   model->arr[i] != NULL)
 // FUNCTION: LEGOBATMAN 0x0059a370
 extern "C" void EvalModelAnim(CHARACTER_MODEL_LAYERS *model,
                               ANIMPACKET_s *packet, NUMTX *world_matrix,
@@ -2984,10 +3017,10 @@ struct Unk59b640Info {
 // FUNCTION: LEGOBATMAN 0x0059b640
 i32 Unk59b640(Unk59b640Info *info, i32 a, i32 b) {
   if (a != -1) {
-    i16 *ids = apicharsys->playermodelids;
+    i16 *ids = ((APICHARACTERSYS_s *)apicharsys)->playermodelids;
     i32 ia = ids[a];
     if (ia != -1) {
-      APICHARACTERMODEL *models = apicharsys->models;
+      APICHARACTERMODEL *models = ((APICHARACTERSYS_s *)apicharsys)->models;
       APICHARACTERMODEL *ma = &models[ia];
       if (b != -1) {
         i32 ib = ids[b];
@@ -3120,7 +3153,7 @@ void (*APIObjResetShadowMapRenderingFn)(void);
 // GLOBAL: LEGOBATMAN 0x00a9477c
 void (*APIObjEnableShadowMapRenderingFn)(void);
 // GLOBAL: LEGOBATMAN 0x00a94738
-extern f32 g_unk00a94738;
+f32 g_unk00a94738;
 // GLOBAL: LEGOBATMAN 0x0095ea48
 f32 g_unk0095ea48 = 0.2f;
 // GLOBAL: LEGOBATMAN 0x0095ea4c
@@ -3351,7 +3384,8 @@ i32 FUN_0059b990(void *model_ptr, void *character_data, void *animation_ptr,
           ((CHARACTERDATA *)character_data)->effects != NULL) {
         FUN_00598240((APICHARACTERMODEL *)model, character_data, animation,
                      locator_matrices, (Unk598240Object *)object,
-                     (Unk598240Effect *)((CHARACTERDATA *)apicharsys
+                     (Unk598240Effect *)((CHARACTERDATA *)((APICHARACTERSYS_s *)
+                                                               apicharsys)
                                              ->char_data)[model->model_id]
                          .effects,
                      0, frametime, (void (*)(void *, void *, i32, i32))callback,
@@ -3359,8 +3393,10 @@ i32 FUN_0059b990(void *model_ptr, void *character_data, void *animation_ptr,
       }
 
       i32 render_flags = object == NULL || (object->flags_1f8 & 0x200) == 0;
-      if (object != NULL && apicharsys->set_creature_lights != NULL) {
-        ((void (*)(void *))apicharsys->set_creature_lights)(object);
+      if (object != NULL &&
+          ((APICHARACTERSYS_s *)apicharsys)->set_creature_lights != NULL) {
+        ((void (*)(void *))((APICHARACTERSYS_s *)apicharsys)
+             ->set_creature_lights)(object);
       }
 
       if (evaluate_only == 0) {
@@ -3462,7 +3498,7 @@ void SetActionInfo(ACTIONINFO_s *action_info,
 // FUNCTION: LEGOBATMAN 0x0059c450
 u32 ActionInfoFlags(i32 action) {
   if (APIActionInfo != 0 && action >= 0 &&
-      action < apicharsys->model_id_capacity)
+      action < ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity)
     return APIActionInfo[action].flags;
   return 0;
 }
@@ -3470,7 +3506,7 @@ u32 ActionInfoFlags(i32 action) {
 // FUNCTION: LEGOBATMAN 0x0059c480
 const char *ActionInfoName(i32 action) {
   if (APIActionInfo != 0 && action >= 0 &&
-      action < apicharsys->model_id_capacity)
+      action < ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity)
     return APIActionInfo[action].name;
   return "?";
 }
@@ -3480,11 +3516,13 @@ extern "C" i32 ActionFromName(const char *name) {
   i32 action;
   EXTRAACTIONDATA_s *extra;
 
-  if (apicharsys == NULL) {
+  if (((APICHARACTERSYS_s *)apicharsys) == NULL) {
     return -1;
   }
   if (APIActionInfo != NULL) {
-    for (action = 0; action < apicharsys->model_id_capacity; ++action) {
+    for (action = 0;
+         action < ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity;
+         ++action) {
       if (NuStrICmp(APIActionInfo[action].name, name) == 0) {
         return action;
       }
@@ -3647,51 +3685,65 @@ void APICharacterSysInit(VARIPTR *cursor, VARIPTR end, i32 character_count,
                          void *lights) {
   i32 i;
   APICHARACTERMODEL *model;
-  if (apicharsys != NULL) {
+  if (((APICHARACTERSYS_s *)apicharsys) != NULL) {
     Unk_00595e80();
   }
-  apicharsys = (APICHARACTERSYS_s *)((cursor->addr + 15) & ~15u);
-  cursor->addr = ((cursor->addr + 15) & ~15u) + sizeof(*apicharsys);
-  memset(apicharsys, 0, sizeof(*apicharsys));
-  apicharsys->character_count = character_count;
-  apicharsys->model_capacity = model_capacity;
-  apicharsys->model_id_capacity = model_id_capacity;
-  apicharsys->animation_capacity = animation_capacity;
-  if (apicharsys->model_capacity != 0) {
-    apicharsys->models = (APICHARACTERMODEL *)((cursor->addr + 3) & ~3u);
+  (*(APICHARACTERSYS_s **)&apicharsys) =
+      (APICHARACTERSYS_s *)((cursor->addr + 15) & ~15u);
+  cursor->addr =
+      ((cursor->addr + 15) & ~15u) + sizeof(*((APICHARACTERSYS_s *)apicharsys));
+  memset(((APICHARACTERSYS_s *)apicharsys), 0,
+         sizeof(*((APICHARACTERSYS_s *)apicharsys)));
+  ((APICHARACTERSYS_s *)apicharsys)->character_count = character_count;
+  ((APICHARACTERSYS_s *)apicharsys)->model_capacity = model_capacity;
+  ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity = model_id_capacity;
+  ((APICHARACTERSYS_s *)apicharsys)->animation_capacity = animation_capacity;
+  if (((APICHARACTERSYS_s *)apicharsys)->model_capacity != 0) {
+    ((APICHARACTERSYS_s *)apicharsys)->models =
+        (APICHARACTERMODEL *)((cursor->addr + 3) & ~3u);
     cursor->addr = (cursor->addr + 3) & ~3u;
-    cursor->addr += apicharsys->model_capacity * sizeof(*apicharsys->models);
-    memset(apicharsys->models, 0,
-           apicharsys->model_capacity * sizeof(*apicharsys->models));
-    for (i = 0; i < apicharsys->model_capacity; ++i) {
-      model = &apicharsys->models[i];
-      if (apicharsys->model_id_capacity != 0) {
+    cursor->addr += ((APICHARACTERSYS_s *)apicharsys)->model_capacity *
+                    sizeof(*((APICHARACTERSYS_s *)apicharsys)->models);
+    memset(((APICHARACTERSYS_s *)apicharsys)->models, 0,
+           ((APICHARACTERSYS_s *)apicharsys)->model_capacity *
+               sizeof(*((APICHARACTERSYS_s *)apicharsys)->models));
+    for (i = 0; i < ((APICHARACTERSYS_s *)apicharsys)->model_capacity; ++i) {
+      model = &((APICHARACTERSYS_s *)apicharsys)->models[i];
+      if (((APICHARACTERSYS_s *)apicharsys)->model_id_capacity != 0) {
         model->model_data_a = (void **)((cursor->addr + 3) & ~3u);
         cursor->addr = (cursor->addr + 3) & ~3u;
-        cursor->addr += apicharsys->model_id_capacity * sizeof(void *);
+        cursor->addr += ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity *
+                        sizeof(void *);
         model->model_data_b = (void **)((cursor->addr + 3) & ~3u);
         cursor->addr = (cursor->addr + 3) & ~3u;
-        cursor->addr += apicharsys->model_id_capacity * sizeof(void *);
+        cursor->addr += ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity *
+                        sizeof(void *);
         model->model_data_c = (void **)((cursor->addr + 3) & ~3u);
         cursor->addr = (cursor->addr + 3) & ~3u;
-        cursor->addr += apicharsys->model_id_capacity * sizeof(void *);
+        cursor->addr += ((APICHARACTERSYS_s *)apicharsys)->model_id_capacity *
+                        sizeof(void *);
       }
       APICharacterModelReset(model);
     }
   }
-  if (apicharsys->character_count != 0) {
-    apicharsys->playermodelids = (i16 *)((cursor->addr + 3) & ~3u);
+  if (((APICHARACTERSYS_s *)apicharsys)->character_count != 0) {
+    ((APICHARACTERSYS_s *)apicharsys)->playermodelids =
+        (i16 *)((cursor->addr + 3) & ~3u);
     cursor->addr = (cursor->addr + 3) & ~3u;
-    cursor->addr += apicharsys->character_count * sizeof(i16);
-    memset(apicharsys->playermodelids, 0,
-           apicharsys->character_count * sizeof(i16));
+    cursor->addr +=
+        ((APICHARACTERSYS_s *)apicharsys)->character_count * sizeof(i16);
+    memset(((APICHARACTERSYS_s *)apicharsys)->playermodelids, 0,
+           ((APICHARACTERSYS_s *)apicharsys)->character_count * sizeof(i16));
   }
-  if (apicharsys->animation_capacity != 0) {
-    apicharsys->animations = (void *)((cursor->addr + 3) & ~3u);
+  if (((APICHARACTERSYS_s *)apicharsys)->animation_capacity != 0) {
+    ((APICHARACTERSYS_s *)apicharsys)->animations =
+        (void *)((cursor->addr + 3) & ~3u);
     cursor->addr = (cursor->addr + 3) & ~3u;
-    cursor->addr += apicharsys->animation_capacity * 0x34;
-    memset(apicharsys->animations, 0, apicharsys->animation_capacity * 0x34);
+    cursor->addr +=
+        ((APICHARACTERSYS_s *)apicharsys)->animation_capacity * 0x34;
+    memset(((APICHARACTERSYS_s *)apicharsys)->animations, 0,
+           ((APICHARACTERSYS_s *)apicharsys)->animation_capacity * 0x34);
   }
-  apicharsys->char_data = characters;
-  apicharsys->set_creature_lights = lights;
+  ((APICHARACTERSYS_s *)apicharsys)->char_data = characters;
+  ((APICHARACTERSYS_s *)apicharsys)->set_creature_lights = lights;
 }

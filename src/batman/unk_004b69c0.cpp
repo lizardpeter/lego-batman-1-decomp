@@ -39,8 +39,8 @@ struct MISSIONSYS {
 
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
-extern f32 MissionIconGap;  // 0x0094162c
-extern f32 MissionIconStep; // 0x00941630
+f32 MissionIconGap = 0.035f; // 0x0094162c
+f32 MissionIconStep = 0.12f; // 0x00941630
 
 static i32 MissionMenuSelection;   // 0x009cb024
 static f32 MissionIconTargetX[20]; // 0x009cafd0
@@ -53,7 +53,8 @@ struct GAMEMENU_e0 {
   char pad[0xe0];
 };
 extern GAMEMENU_e0 GameMenu[];
-extern TIMER JoinInTimer;
+struct TIMER_s;
+extern TIMER_s JoinInTimer;
 void MenuReset(void);
 
 // FUNCTION: LEGOBATMAN 0x004b6a10
@@ -110,9 +111,11 @@ struct MS_SYS {
   u8 count; // 0x1c
   u8 state;
 };
-extern MS_SYS *MissionSys;
+struct MISSIONSYS_s;
+extern MISSIONSYS_s *MissionSys;
 extern i32 menu_flash;
-extern f32 g_unk00a95fd0;
+struct TIMER_s;
+extern TIMER_s g_unk00a95fd0;
 extern char **TTab;
 extern i16 g_unk009cd70c;
 void Text_MakeTime(float time, i32 show_hours, i32 show_minutes,
@@ -133,9 +136,9 @@ extern u8 HubMissionActive0[]; // [0..1] active_player, [2..3] selected
 #define MissionActivePlayer HubMissionActive0
 #define MissionSelected(i) HubMissionActive0[(i) + 2]
 // GLOBAL: LEGOBATMAN 0x0095f778
-extern u32 g_unk0095f778;
+extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
-extern u32 g_unk0095f77c;
+extern i32 g_unk0095f77c;
 // GLOBAL: LEGOBATMAN 0x0095f748
 extern u32 g_unk0095f748;
 // GLOBAL: LEGOBATMAN 0x0095f74c
@@ -148,15 +151,16 @@ extern i32 NextArea_FreePlay;
 extern i32 FreePlay;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern MS_LDATA *LDataList;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
-extern MS_LDATA *NewLData;
+extern LEVELDATA_s *NewLData;
 static f32 MissionsAlpha;        // 0x009cb020
 static f32 MissionIconScale[20]; // 0x009caf30
 
 // from saga-pc legogame/missions.cpp
 // FUNCTION: LEGOBATMAN 0x004b6b80
 void MenuInitMissions(MENU *menu) {
-  MISSIONSYS *system = (MISSIONSYS *)MissionSys;
+  MISSIONSYS *system = (MISSIONSYS *)((MS_SYS *)MissionSys);
   i32 index;
   MissionsAlpha = 0.0f;
   if (system == 0) {
@@ -177,7 +181,7 @@ void MenuUpdateMissions(MENU *menu) {
   i32 cancel = 0;
   i32 player = 0;
   i32 index;
-  if (MissionSys == 0) {
+  if (((MS_SYS *)MissionSys) == 0) {
     cancel = 1;
   }
   for (; player < 2; ++player) {
@@ -189,7 +193,7 @@ void MenuUpdateMissions(MENU *menu) {
       continue;
     }
     pad = &GamePad[player];
-    if (pad->buttons_pressed & g_unk0095f778) {
+    if (pad->buttons_pressed & ((u32)g_unk0095f778)) {
       if (MissionActivePlayer[0] == 0 || MissionActivePlayer[1] == 0) {
         start = 1;
       } else if (MissionSelected(player) == 0) {
@@ -200,7 +204,7 @@ void MenuUpdateMissions(MENU *menu) {
           GameAudio_PlaySfx(0x43, 0, 0, 0);
         }
       }
-    } else if (pad->buttons_pressed & g_unk0095f77c) {
+    } else if (pad->buttons_pressed & ((u32)g_unk0095f77c)) {
       if (MissionActivePlayer[0] == 0 || MissionActivePlayer[1] == 0 ||
           MissionSelected(player) == 0) {
         cancel = 1;
@@ -219,11 +223,12 @@ void MenuUpdateMissions(MENU *menu) {
     }
   }
   if (start != 0) {
-    InitMission((MISSIONSYS_s *)MissionSys, MissionMenuSelection);
+    InitMission((MISSIONSYS_s *)((MS_SYS *)MissionSys), MissionMenuSelection);
     GameAudio_PlaySfx(0x43, 0, 0, 0);
     NextArea_FreePlay = 0;
     FreePlay = 0;
-    NewLData = &LDataList[MissionSys->active_mission->level];
+    (*(MS_LDATA **)&NewLData) =
+        &LDataList[((MS_SYS *)MissionSys)->active_mission->level];
   } else if (cancel != 0) {
     GameAudio_PlaySfx(0x44, 0, 0, 0);
     EndMissionsMenu();
@@ -232,7 +237,8 @@ void MenuUpdateMissions(MENU *menu) {
       --MissionMenuSelection;
     }
   } else if (right != 0 &&
-             MissionMenuSelection < ((MISSIONSYS *)MissionSys)->count - 1) {
+             MissionMenuSelection <
+                 ((MISSIONSYS *)((MS_SYS *)MissionSys))->count - 1) {
     ++MissionMenuSelection;
   }
   if (MissionMenuSelection != previous) {
@@ -244,13 +250,14 @@ void MenuUpdateMissions(MENU *menu) {
       MissionsAlpha = 1.0f;
     }
   }
-  if (MissionSys != 0) {
-    for (index = 0; index < ((MISSIONSYS *)MissionSys)->count; ++index) {
+  if (((MS_SYS *)MissionSys) != 0) {
+    for (index = 0; index < ((MISSIONSYS *)((MS_SYS *)MissionSys))->count;
+         ++index) {
       MissionIconScale[index] =
           SeekValF(MissionIconScale[index],
                    index == MissionMenuSelection ? 1.0f : 0.0f, 5.0f);
     }
-    UpdateMissionIconX((MISSIONSYS *)MissionSys, 0);
+    UpdateMissionIconX((MISSIONSYS *)((MS_SYS *)MissionSys), 0);
   }
 }
 
@@ -277,8 +284,9 @@ struct MS_SAVE {
   f32 best_times[20]; // 0x7c60
   u8 completed[20];   // 0x7cb0
 };
+struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
-extern MS_SAVE *g_unk009c59cc;
+extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00ab092c
 extern i32 g_unk00ab092c; // gold brick for mission
 // GLOBAL: LEGOBATMAN 0x00941624
@@ -304,9 +312,9 @@ extern f32 HubEpisodeTitleY;
 // GLOBAL: LEGOBATMAN 0x009437e8
 extern f32 MissionDropInAlpha; // drop-in alpha
 // GLOBAL: LEGOBATMAN 0x00943810
-extern f32 g_unk00943810; // player icon size
+extern f32 MissionPlayerIconSize; // player icon size
 // GLOBAL: LEGOBATMAN 0x00943814
-extern f32 g_unk00943814; // player icon x
+extern f32 ICONX; // player icon x
 // GLOBAL: LEGOBATMAN 0x009cda80
 extern i16 MissionMenuInstructionText;
 // GLOBAL: LEGOBATMAN 0x009cd8bc
@@ -352,29 +360,29 @@ void MenuDrawMissions(MENU *menu) {
     return;
   }
   alpha = MenuAlpha;
-  temp3 = TTab[MissionSys->missions[MissionMenuSelection].name_id];
+  temp3 = TTab[((MS_SYS *)MissionSys)->missions[MissionMenuSelection].name_id];
   SmartTextEx(temp3, 0.0f, MissionNameY, 1.0f, MissionNameScale,
               MissionNameScale, MissionNameScale, 0, 255, 191, 0, 1.7f, 1, 0, 0,
               (i32)(128.0f * MissionsAlpha * alpha));
   SmartTextEx(TTab[MissionMenuInstructionText], 0.0f, 0.525f, 1.0f,
               MissionNameScale, MissionNameScale, MissionNameScale, 0, 255, 255,
               255, 1.25f, 1, 0, 0, (i32)(96.0f * alpha));
-  if (g_unk009c59cc->completed[MissionMenuSelection] != 0) {
+  if (((MS_SAVE *)Game_)->completed[MissionMenuSelection] != 0) {
     opacity = alpha * MissionsAlpha;
     if (opacity > 0.0f) {
       if (g_unk00ab092c != 0) {
         Hub_DrawImportantBrick(0xb5, MissionBestBrickX, HubEpisodeTitleY + 0.1f,
                                opacity, -1, -1);
       }
-      Text_MakeTime(g_unk009c59cc->best_times[MissionMenuSelection], 0, 1, 1,
-                    time);
+      Text_MakeTime(((MS_SAVE *)Game_)->best_times[MissionMenuSelection], 0, 1,
+                    1, time);
       NuSPrintf(text, "~0(~2%s~0)", time);
       Text3DEx(text, MissionBestTimeX, MissionBestTimeY, 1.0f,
                MissionBestTimeScale, MissionBestTimeScale, MissionBestTimeScale,
                0, 0, 255, 0, (u8)(opacity * 128.0f));
     }
   }
-  for (i = 0; i < MissionSys->count; ++i) {
+  for (i = 0; i < ((MS_SYS *)MissionSys)->count; ++i) {
     opacity = (MissionIconScale[i] * 0.3f + 0.7f) * alpha;
     absolute_x = NuFabs(MissionIconX[i] - 0.0f);
     if (!(absolute_x > 1.0f)) {
@@ -382,26 +390,25 @@ void MenuDrawMissions(MENU *menu) {
         opacity *= 1.0f - (absolute_x - 0.5f) * 2.0f;
       }
       if (opacity > 0.0f) {
-        FUN_0061f8f0(MissionSys->missions[i].find_character, 0, MissionIconX[i],
-                     MissionIconY, 0.0f,
-                     MissionIconBaseSize +
-                         MissionIconScale[i] *
-                             (MissionIconSelectedSize - MissionIconBaseSize),
-                     g_unk009c59cc->completed[i] != 0 ? 0x87 : 0x86, opacity,
-                     (i == MissionMenuSelection && menu_flash ? 0.7f : 1.0f) *
-                         opacity,
-                     1, 0);
+        FUN_0061f8f0(
+            ((MS_SYS *)MissionSys)->missions[i].find_character, 0,
+            MissionIconX[i], MissionIconY, 0.0f,
+            MissionIconBaseSize +
+                MissionIconScale[i] *
+                    (MissionIconSelectedSize - MissionIconBaseSize),
+            ((MS_SAVE *)Game_)->completed[i] != 0 ? 0x87 : 0x86, opacity,
+            (i == MissionMenuSelection && menu_flash ? 0.7f : 1.0f) * opacity,
+            1, 0);
       }
     }
   }
   size = MissionActivePlayer[0] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(HubFreePlayModel[0], Player[0] ? Player[0]->icon_name : 0,
-               -g_unk00943814, STATSPOSY, 0.0f, g_unk00943810, 0x85, size, size,
+               -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size,
                1, 0);
   size = MissionActivePlayer[1] ? 1.0f : MissionDropInAlpha;
-  FUN_0061f8f0(HubFreePlayModel[1], Player[1] ? Player[1]->icon_name : 0,
-               g_unk00943814, STATSPOSY, 0.0f, g_unk00943810, 0x84, size, size,
-               1, 0);
+  FUN_0061f8f0(HubFreePlayModel[1], Player[1] ? Player[1]->icon_name : 0, ICONX,
+               STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1, 0);
   if (MissionActivePlayer[0] != 0 && MissionActivePlayer[1] != 0) {
     const i16 select = g_unk009cd8bc;
     const i16 back = g_unk009cd878;
@@ -464,10 +471,11 @@ void MenuDrawEndMission(MENU *menu) {
   if (MenuStopDraw != 0) {
     return;
   }
-  if (MissionSys->state == 2) {
+  if (((MS_SYS *)MissionSys)->state == 2) {
     if ((f64)NuFmod(GameTimer.time_elapsed, 0.3f) < (f64)0.2f) {
-      index = MissionSys->active_mission->index;
-      remaining = (f32)(i32)MissionSys->missions[index].time - g_unk00a95fd0;
+      index = ((MS_SYS *)MissionSys)->active_mission->index;
+      remaining = (f32)(i32)((MS_SYS *)MissionSys)->missions[index].time -
+                  (*(f32 *)&g_unk00a95fd0);
       if (remaining < 0.0f) {
         remaining = 0.0f;
       }
@@ -516,7 +524,8 @@ struct Unk4b7950Arg {
 };
 i32 GetMenuID();
 extern i32 HIGHGAMEOBJECT;
-extern Unk4b7890Player *Obj;
+struct GameObject_s;
+extern GameObject_s *Obj;
 
 // FUNCTION: LEGOBATMAN 0x004b7950
 void FUN_004b7950(Unk4b7950Arg *system) {
@@ -536,7 +545,7 @@ void FUN_004b7950(Unk4b7950Arg *system) {
   } else {
     mask = 0;
     for (index = 0; index < HIGHGAMEOBJECT; ++index) {
-      candidate = &Obj[index];
+      candidate = &((Unk4b7890Player *)Obj)[index];
       if ((candidate->b1fc & 1) != 0 && (candidate->b1fc & 0x1000) != 0 &&
           candidate->dead == 0 && candidate->player_index == -1) {
         mask |= candidate->collision_identity_mask;

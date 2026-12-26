@@ -99,7 +99,8 @@ struct Unk006559e0Cam {
   u8 pad0[0x30];
   nuvec_s pos;
 };
-extern Unk006559e0Cam *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x006559e0
@@ -123,8 +124,8 @@ void DrawFaders(WORLDINFO_s *world) {
         alpha = 1.0f - alpha;
       }
     } else {
-      f32 distance =
-          NuVecDist((nuvec_s *)((u8 *)&matrix + 0x30), &pNuCam->pos, NULL);
+      f32 distance = NuVecDist((nuvec_s *)((u8 *)&matrix + 0x30),
+                               &((Unk006559e0Cam *)pNuCam)->pos, NULL);
       if (distance < 0.5f) {
         continue;
       }

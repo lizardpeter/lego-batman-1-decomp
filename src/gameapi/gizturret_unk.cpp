@@ -694,7 +694,7 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 i32 IsSfxLooping(i32 id);
 
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern u32 g_unk0095f72c;
+extern i32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x00967a20
 f32 g_unk00967a20 = 0.2f;
 // GLOBAL: LEGOBATMAN 0x00967ad0
@@ -707,8 +707,9 @@ extern u16 temp_xrot;
 extern u16 temp_yrot;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern TurretCandidate *player;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
-extern TurretCandidate *player2;
+extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00ac9ccc
 extern i32 g_unk00ac9ccc;
 
@@ -807,14 +808,15 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                 turret->yaw = SeekRot(turret->yaw, desired_yaw, yaw_rate);
                 if (turret->fire_cooldown > 0.0f &&
                     (turret->controller->pad->buttons_pressed &
-                     g_unk0095f72c)) {
+                     ((u32)g_unk0095f72c))) {
                   if (turret->fire_cooldown > turret->ffc * g_unk00967a20) {
                     turret->fire_cooldown = turret->ffc * g_unk00967a20;
                   }
                   turret->b6 = 1;
                 }
                 if (turret->fire_cooldown == 0.0f &&
-                    ((turret->controller->pad->buttons_held & g_unk0095f72c) ||
+                    ((turret->controller->pad->buttons_held &
+                      ((u32)g_unk0095f72c)) ||
                      (turret->b6))) {
                   should_fire = 1;
                   if (turret->b6) {
@@ -1007,14 +1009,21 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                                    delta_z * delta_z <
                                9.0f &&
                            player->model_draw_result != 0;
-                  if (!nearby && player2 != NULL) {
-                    f32 delta_x = position->x - player2->collision_position.x;
-                    f32 delta_y = position->y - player2->collision_position.y;
-                    f32 delta_z = position->z - player2->collision_position.z;
-                    nearby = delta_x * delta_x + delta_y * delta_y +
-                                     delta_z * delta_z <
-                                 9.0f &&
-                             player2->model_draw_result != 0;
+                  if (!nearby && ((TurretCandidate *)player2) != NULL) {
+                    f32 delta_x =
+                        position->x -
+                        ((TurretCandidate *)player2)->collision_position.x;
+                    f32 delta_y =
+                        position->y -
+                        ((TurretCandidate *)player2)->collision_position.y;
+                    f32 delta_z =
+                        position->z -
+                        ((TurretCandidate *)player2)->collision_position.z;
+                    nearby =
+                        delta_x * delta_x + delta_y * delta_y +
+                                delta_z * delta_z <
+                            9.0f &&
+                        ((TurretCandidate *)player2)->model_draw_result != 0;
                   }
                 }
                 // These are absolute differences of unsigned angles, not
@@ -1872,8 +1881,9 @@ struct GizTurretBoltSys {
   u8 pad0[0xc];
   void (*stop_targeting)(void *object, nuvec_s *points, i32 a); // 0x0c
 };
+struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
-extern GizTurretBoltSys *BoltSys;
+extern BTSys_s *BoltSys;
 struct BTWorld_s;
 struct bolt_s;
 struct BoltTypeKw_s;
@@ -1972,8 +1982,8 @@ i32 GizTurrets_BoltHit(void *world, GIZTURRETSYS_s *system,
       Bolt_AddDeflectedBolt((bolt_s *)bolt, &bolt->direction, &normal,
                             hit_flags);
     }
-    if (BoltSys->stop_targeting != 0) {
-      BoltSys->stop_targeting(object, points, 1);
+    if (((GizTurretBoltSys *)BoltSys)->stop_targeting != 0) {
+      ((GizTurretBoltSys *)BoltSys)->stop_targeting(object, points, 1);
     }
     return 1;
   }

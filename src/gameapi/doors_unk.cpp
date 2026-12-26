@@ -451,8 +451,9 @@ struct Unk009ca958 {
   u8 pad2801[0x2e90 - 0x2801];
 };
 
+struct LEVELPROGRESS_s;
 // GLOBAL: LEGOBATMAN 0x009ca958
-extern Unk009ca958 *LevelProgressData;
+extern LEVELPROGRESS_s *LevelProgressData;
 
 i32 InStory(void);
 
@@ -465,7 +466,9 @@ i32 Door_DestinationLevel(DOOR_s *door) {
         LDataList[door->level_f2].area_index ==
             LDataList[door->level].area_index &&
         LDataList[door->level].area_level_index != -1 &&
-        (LevelProgressData[LDataList[door->level].area_level_index].flags2800 &
+        (((Unk009ca958 *)
+              LevelProgressData)[LDataList[door->level].area_level_index]
+             .flags2800 &
          1))
       return door->level_f2;
   }
@@ -574,14 +577,15 @@ typedef void (*DoorCallback)(WORLDINFO_s *world, DOOR_s *door);
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3661
 extern Unk3661Entry g_unk00ab3661[8];
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
-extern HIDOORLEVEL_s *g_unk00aca89c;
+extern LEVELDATA_s *NewLData;
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab084c
 extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ab089c
-extern u32 ResetBits;
+extern i32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00acafd0
 i32 g_unk00acafd0;
 // GLOBAL: LEGOBATMAN 0x00acaff8
@@ -639,7 +643,7 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       return;
     }
   }
-  if (g_unk00aca89c != NULL) {
+  if (((HIDOORLEVEL_s *)NewLData) != NULL) {
     return;
   }
   if ((u16)door->level != 0xffff) {
@@ -686,16 +690,16 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     }
     dest = Door_DestinationLevel(door);
     if (dest != world->level_idx) {
-      g_unk00aca89c = (HIDOORLEVEL_s *)&LDataList[dest];
-      if (FreePlay != 0 && (g_unk00aca89c->flags & 0x80)) {
-        g_unk00aca89c =
+      (*(HIDOORLEVEL_s **)&NewLData) = (HIDOORLEVEL_s *)&LDataList[dest];
+      if (FreePlay != 0 && (((HIDOORLEVEL_s *)NewLData)->flags & 0x80)) {
+        (*(HIDOORLEVEL_s **)&NewLData) =
             (HIDOORLEVEL_s *)Area_FindStatusLevel(WORLD->area, NULL);
-        if (g_unk00aca89c != NULL) {
+        if (((HIDOORLEVEL_s *)NewLData) != NULL) {
           if (ChallengeMode != 0) {
             ChallengeMode = 4;
           }
         } else {
-          g_unk00aca89c = (HIDOORLEVEL_s *)&LDataList[dest];
+          (*(HIDOORLEVEL_s **)&NewLData) = (HIDOORLEVEL_s *)&LDataList[dest];
         }
       }
     } else {
@@ -713,12 +717,12 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     Door_NextSock = door->next_sock;
     Door_SetCutCam(door);
   }
-  ResetBits |= 8;
-  level = g_unk00aca89c;
+  (*(u32 *)&ResetBits) |= 8;
+  level = ((HIDOORLEVEL_s *)NewLData);
   if (level != NULL && (void *)level != (void *)world->current_level) {
     if (world->area != NULL && (world->area->flags7c & 0x40) &&
         !(level->flags & 0x1000000)) {
-      Hub_ActivateDoorMenu(world, door, &g_unk00aca89c);
+      Hub_ActivateDoorMenu(world, door, (HIDOORLEVEL_s **)&NewLData);
     } else if (level->area_index == world->area_idx) {
       g_unk00acafd0 = 1;
     }
@@ -778,7 +782,7 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object) {
   i32 allow = 1;
   if (object->b257 != 0 ||
       (g_unk00960488 != -1 && object->context == g_unk00960488) ||
-      g_unk00aca89c != NULL ||
+      ((HIDOORLEVEL_s *)NewLData) != NULL ||
       (g_unk00960544 != -1 && object->context == g_unk00960544) ||
       (g_unk00960548 != -1 && object->context == g_unk00960548)) {
     return;
@@ -906,13 +910,13 @@ void D_level_freeplay(NUFPAR *parser) {
 
 // annotated in batman/aiactions_unk.cpp (0x00ad68ec)
 // GLOBAL: LEGOBATMAN 0x0095fd48
-extern u64 g_unk0095fd48;
+extern u64 CharacterMaskAll;
 
 // FUNCTION: LEGOBATMAN 0x00614b10
 void D_vehicle(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
     if (NuStrICmp(parser->word_buf, "all") == 0) {
-      D_door->takeover_character_mask = g_unk0095fd48;
+      D_door->takeover_character_mask = CharacterMaskAll;
     } else {
       i32 type = g_unk00ad68ec(parser->word_buf);
       if (type < 64)
@@ -1560,7 +1564,7 @@ void Minicam_ResetForNextCommand(void) {
 // FUNCTION: LEGOBATMAN 0x00617010
 void FUN_00617010(void) { memset(&MiniCam, 0, sizeof(MiniCam)); }
 
-extern i16 ObstacleCamRotZ;
+i16 ObstacleCamRotZ;
 
 // from saga-pc legoapi/minicamcut.cpp
 // FUNCTION: LEGOBATMAN 0x00617030
@@ -1590,7 +1594,8 @@ struct ObsCamGameCamView {
   char pad1fe[0x214 - 0x1fe];
   u8 b214;
 };
-extern ObsCamGameCamView *GameCam;
+struct GAMECAMERA_s;
+extern GAMECAMERA_s *GameCam;
 extern i32 VehicleArea;
 extern f32 g_unk00acb688;
 f32 ObstacleCamEnd;
@@ -1598,11 +1603,14 @@ f32 g_unk00acb108;
 f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
 extern f32 ObstacleCamTime;
-extern i32 g_unk00acb114;
+struct Unk41a080Spline;
+Unk41a080Spline *ObstacleCamSpl;
 u16 g_unk00acb10c;
 u8 g_unk00acb10e;
-extern i32 g_unk00acb694;
-extern i32 g_unk00acb698;
+struct nuvec_s;
+extern nuvec_s *g_unk00acb694p;
+struct nuvec_s;
+extern nuvec_s *g_unk00acb698p;
 extern i32 g_unk00acb68c;
 
 // FUNCTION: LEGOBATMAN 0x006170b0
@@ -1612,20 +1620,21 @@ void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {
     ObstacleCamEnd = a2;
     i32 v = VehicleArea != 0 ? 0 : a6;
     ObstacleCamTime = 0.0f;
-    g_unk00acb114 = a0;
+    (*(i32 *)&ObstacleCamSpl) = a0;
     g_unk00acb108 = a3;
     g_unk00acb10c = 0;
     ObstacleCamBlendOutTime = a4;
-    g_unk00acb694 = 0;
-    g_unk00acb698 = 0;
+    (*(i32 *)&g_unk00acb694p) = 0;
+    (*(i32 *)&g_unk00acb698p) = 0;
     g_unk00acb110 = a5;
     g_unk00acb68c = v;
     if (a5 != 0 && a1 == 0.0f && a3 <= 0.0f) {
       g_unk00a97d4c = 1.0f;
     }
     if (a1 <= 0.0f && a3 <= 0.0f) {
-      GameCam->b214 = 0xff;
-      GameCam->f1bc = GameCam->f1c0;
+      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
+      ((ObsCamGameCamView *)GameCam)->f1bc =
+          ((ObsCamGameCamView *)GameCam)->f1c0;
     }
     Hint_CancelCurrent();
     g_unk00acb10e = 0;
@@ -1790,7 +1799,7 @@ void Minicam_Update(void) {
     Minicam_CalcCamPos();
     ObstacleCamEnd = 0.0f;
     if (ObstacleCamBlendOutTime == 0.0f) {
-      GameCam->b214 = 0xff;
+      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
       Minicam_ResetForNextCommand();
     }
     if (MiniCutCam == 0) {
@@ -1809,13 +1818,14 @@ void Minicam_Update(void) {
       MiniCam.delta_time += FRAMETIME;
     } else {
       NUVEC delta;
-      MiniCam.distance = NuVecDist(&GameCam->fe8, MiniCam.focus, &delta);
+      MiniCam.distance = NuVecDist(&((ObsCamGameCamView *)GameCam)->fe8,
+                                   MiniCam.focus, &delta);
       MiniCam.start_distance = MiniCam.distance;
-      MiniCam.pitch = GameCam->f1f8 + 0x8000;
+      MiniCam.pitch = ((ObsCamGameCamView *)GameCam)->f1f8 + 0x8000;
       MiniCam.start_pitch = MiniCam.pitch;
-      MiniCam.yaw = GameCam->f1fc;
+      MiniCam.yaw = ((ObsCamGameCamView *)GameCam)->f1fc;
       MiniCam.start_yaw = MiniCam.yaw;
-      MiniCam.position = GameCam->f11c;
+      MiniCam.position = ((ObsCamGameCamView *)GameCam)->f11c;
       Minicam_ResetForNextCommand();
     }
     return;
@@ -1831,7 +1841,7 @@ void Minicam_Update(void) {
     Minicam_CalcCamPos();
     ObstacleCamEnd = ObstacleCamTime;
     if (ObstacleCamBlendOutTime == 0.0f) {
-      GameCam->b214 = 0xff;
+      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
       Minicam_ResetForNextCommand();
     }
     Minicam_ResetForNextCommand();
@@ -1847,7 +1857,7 @@ void Minicam_Update(void) {
       MiniCam.yaw = yaw;
       MiniCam.roll = roll;
       Minicam_ClearDeltas();
-      GameCam->b214 = 0xff;
+      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
     } else {
       if (pitch_rate == 0) {
         MiniCam.target_pitch = pitch;
@@ -1899,7 +1909,7 @@ void GameCameraMakeMiniCut3(i32 flags, f32 distance, i32 pitch, i32 yaw,
                             f32 blend_time, f32 hold_time, f32 max_time,
                             i32 borders, i32 spline, i8 mode, i8 easing) {
   f32 remaining;
-  GameCam->f1bc = GameCam->f1c0;
+  ((ObsCamGameCamView *)GameCam)->f1bc = ((ObsCamGameCamView *)GameCam)->f1c0;
   MiniCam.borders = borders;
   if (flags & 0x200) {
     if ((flags & 0x80) && focus != NULL) {

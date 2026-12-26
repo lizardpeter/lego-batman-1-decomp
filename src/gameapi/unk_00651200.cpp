@@ -78,11 +78,13 @@ CreditsType *CreditsFindType(const char *name) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1a60
-extern f32 CreditsTime;
+f32 CreditsTime;
 // GLOBAL: LEGOBATMAN 0x00ad1a68
 f32 CreditsFinishedTime;
-extern void *LastLData;
-extern void *STATUS_LDATA;
+struct LEVELDATA_s;
+extern LEVELDATA_s *LastLData;
+struct LEVELDATA_s;
+extern LEVELDATA_s *STATUS_LDATA;
 
 struct CreditsEntry {
   char *name;
@@ -369,7 +371,7 @@ void Credits_Init(void) {
   CreditsTime = 0.0f;
   CreditsFinishedTime = 0.0f;
   CreditsFlag = 0;
-  if (LastLData != STATUS_LDATA) {
+  if (((void *)LastLData) != ((void *)STATUS_LDATA)) {
     BackDrop_ResetColours();
   }
 }
@@ -384,7 +386,8 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             void *message_box, i32 suppress_draw, i32 alpha);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
-extern void *Game_CompletionSave;
+struct STATUSCOLLECT_s;
+extern STATUSCOLLECT_s *Game_CompletionSave;
 extern i32 COMPLETIONPOINTS;
 
 // FUNCTION: LEGOBATMAN 0x00651cd0
@@ -416,7 +419,9 @@ static void FUN_00651cd0(CreditsEntry *credit, f32 time) {
       credit++;
     }
   } else {
-    i32 points = Game_CompletionSave != NULL ? *(u16 *)Game_CompletionSave : 0;
+    i32 points = ((void *)Game_CompletionSave) != NULL
+                     ? *(u16 *)((void *)Game_CompletionSave)
+                     : 0;
     sprintf(percentage, "%.1f%%", (f64)(points * 100) / COMPLETIONPOINTS);
     x = 0.0f;
     if (CreditsFlag == 1) {
@@ -456,10 +461,12 @@ struct OPTIONSSAVE_s;
 extern OPTIONSSAVE_s *Game_OptionsSave;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
-extern LEVELDATA_s *g_unk00aca89c; // NewLData
+extern LEVELDATA_s *NewLData; // NewLData
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8b4
-extern LEVELDATA_s *g_unk00aca8b4;
+extern LEVELDATA_s *BatcaveLevelE;
 // GLOBAL: LEGOBATMAN 0x00acb6e0
 extern LEVELDATA_s *g_unk00acb6e0;
 // GLOBAL: LEGOBATMAN 0x00a97d6c
@@ -511,10 +518,10 @@ void Credits_UpdateMenu(MENU_s *menu) {
       if (CreditsTime >= 1.1f) {
         FADETYPE fade_type;
         if (g_unk00acb6e0 != NULL) {
-          g_unk00aca89c = g_unk00acb6e0;
+          NewLData = g_unk00acb6e0;
           g_unk00acb6e0 = NULL;
         } else {
-          g_unk00aca89c = g_unk00aca8b4;
+          NewLData = BatcaveLevelE;
         }
         fade_type.type = 3;
         g_unk00a97d6c.SetFade(fade_type, 0);

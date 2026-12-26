@@ -168,7 +168,7 @@ void Unk_InlineUser_Hs_00795ce0(f32 *v, i32 i) {
 
 #define EDDRAW_PRIM_NONE 0
 
-extern i32 NewPrim;
+i32 NewPrim;
 
 #include <stddef.h>
 
@@ -949,6 +949,8 @@ void BaseEditor::Initialise(void *begin, void *finish, i32 value) {
 i32 g_unk02a12598[8]; // saga BaseEditor::blockStart
 // GLOBAL: LEGOBATMAN 0x02a125b8
 i32 g_unk02a125b8; // saga BaseEditor::blockDepth
+// GLOBAL: LEGOBATMAN 0x02a125bf
+char g_unk02a125bf;
 
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00796620
@@ -1028,8 +1030,9 @@ struct EdClassView {
   EdClassIfaceView *object_interface; // 0x24
 };
 
+struct EdClass;
 // GLOBAL: LEGOBATMAN 0x009a930c
-extern EdClassView *g_unk009a930c; // theRegistry.classes
+extern EdClass *g_unk009a930c; // theRegistry.classes
 // GLOBAL: LEGOBATMAN 0x009a9330
 extern i32 g_unk009a9330; // theRegistry.class_count
 
@@ -1063,8 +1066,8 @@ void Unk_ClassEditorBodies::V4(i32) {}
 void ClassEditorView::Unk796760(i32 level) {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    if (g_unk009a930c[i].object_interface != NULL) {
-      g_unk009a930c[i].object_interface->V19(level);
+    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
+      ((EdClassView *)g_unk009a930c)[i].object_interface->V19(level);
     }
   }
 }
@@ -1073,8 +1076,8 @@ void ClassEditorView::Unk796760(i32 level) {
 void ClassEditorView::Unk7967b0(i32 level) {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    if (g_unk009a930c[i].object_interface != NULL) {
-      g_unk009a930c[i].object_interface->V20(level);
+    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
+      ((EdClassView *)g_unk009a930c)[i].object_interface->V20(level);
     }
   }
 }
@@ -1083,8 +1086,8 @@ void ClassEditorView::Unk7967b0(i32 level) {
 void ClassEditorView::Unk796800() {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    if (g_unk009a930c[i].object_interface != NULL) {
-      g_unk009a930c[i].object_interface->V1();
+    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
+      ((EdClassView *)g_unk009a930c)[i].object_interface->V1();
     }
   }
 }
@@ -1093,8 +1096,8 @@ void ClassEditorView::Unk796800() {
 void ClassEditorView::Unk796840() {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    if (g_unk009a930c[i].object_interface != NULL) {
-      g_unk009a930c[i].object_interface->V15();
+    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
+      ((EdClassView *)g_unk009a930c)[i].object_interface->V15();
     }
   }
 }
@@ -1103,8 +1106,8 @@ void ClassEditorView::Unk796840() {
 void ClassEditorView::Unk796880() {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    if (g_unk009a930c[i].object_interface != NULL) {
-      g_unk009a930c[i].object_interface->V16();
+    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
+      ((EdClassView *)g_unk009a930c)[i].object_interface->V16();
     }
   }
 }
@@ -1113,7 +1116,7 @@ void ClassEditorView::Unk796880() {
 void ClassEditorView::Unk7968c0(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &g_unk009a930c[i];
+    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V21(a, b);
     }
@@ -1124,7 +1127,7 @@ void ClassEditorView::Unk7968c0(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditorView::Unk796910(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &g_unk009a930c[i];
+    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V22(a, b);
     }
@@ -1135,7 +1138,7 @@ void ClassEditorView::Unk796910(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditorView::Unk796960(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &g_unk009a930c[i];
+    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V23(a, b);
     }
@@ -1146,7 +1149,7 @@ void ClassEditorView::Unk796960(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditorView::Unk7969b0() {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &g_unk009a930c[i];
+    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V24();
     }
@@ -1157,7 +1160,7 @@ void ClassEditorView::Unk7969b0() {
 void ClassEditorView::Unk7969f0() {
   i32 i;
   for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &g_unk009a930c[i];
+    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V25();
     }

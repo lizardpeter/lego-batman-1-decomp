@@ -47,7 +47,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 extern i8 PcInputActionOrder[20];
 // GLOBAL: LEGOBATMAN 0x009cff64
-extern i32 (*PcInputCommandFilter)(i32, i32);
+i32 (*PcInputCommandFilter)(i32, i32);
 
 struct Unk_0051c7b0_s {
   u8 unk_00[0x408];
@@ -92,7 +92,7 @@ void InputRemapClass::SetTolerences(f32 threshold, i32 motion, f32 ramp) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009cfaec
-extern u8 PcMouseAxisModes[8];
+u8 PcMouseAxisModes[8];
 
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051c890
@@ -468,7 +468,7 @@ void InputRemapClass::SetMenuMapping(i32 value) {
   }
 }
 
-extern i32 g_PcInputValue_009cff88;
+void (*g_unk009cff88)(i32 code, char *text);
 
 // FUNCTION: LEGOBATMAN 0x0051df60
 void InputRemapClass::ReadPlayerInput() {}
@@ -480,7 +480,7 @@ void InputRemapClass::ResetMousePos() {
 
 // FUNCTION: LEGOBATMAN 0x0051dfd0
 extern "C" i32 PcInput_SetValue_0051dfd0(i32 value) {
-  g_PcInputValue_009cff88 = value;
+  (*(i32 *)&g_unk009cff88) = value;
   return value;
 }
 
@@ -923,7 +923,7 @@ i32 CD3DInput::SetMouseExclusive(i32 value) {
 
 // GLOBAL: LEGOBATMAN 0x009cff58
 u8 nu_keyboard_device_flags;
-extern i8 PcMouseSampleIndex;
+i8 PcMouseSampleIndex;
 extern DIMOUSESTATE2 PcMouseSamples[2];
 
 // FUNCTION: LEGOBATMAN 0x0051e9c0
@@ -1543,13 +1543,13 @@ void Unk_InlineUser_unk_0051e910(f32 *v, f32 a, i32 i) {
 
 #include <stddef.h>
 
-extern volatile u8 PcKeyQueueModifiers[256];
+volatile u8 PcKeyQueueModifiers[256];
 
-extern volatile u8 PcKeyQueueScanCodes[256];
+volatile u8 PcKeyQueueScanCodes[256];
 
-extern volatile u8 PcKeyQueueHead;
+volatile u8 PcKeyQueueHead;
 
-extern volatile u8 PcKeyQueueTail;
+volatile u8 PcKeyQueueTail;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/PCInput.cpp
@@ -1684,9 +1684,9 @@ extern "C" i32 QueueKeyPress(i32 scan_code, i32 modifiers) {
   return 0;
 }
 
-extern i32 nu_keyboard_key_index;
-extern i32 nu_keyboard_no_key_state;
-extern f32 FmvOverlayTimer;
+i32 nu_keyboard_key_index;
+i32 nu_keyboard_no_key_state;
+f32 FmvOverlayTimer;
 f32 NuTimeGetFrameTime(void);
 
 // The window procedure writes these key states; retail reads each one into a
@@ -1820,17 +1820,19 @@ extern volatile u8 PcPressedScanCodes[256];
 // FUNCTION: LEGOBATMAN 0x0051ff50
 extern "C" void PcKeyUp(i32 scan_code) { PcPressedScanCodes[scan_code] = 0; }
 
-extern i32 g_PcInputValue_0094aa98;
+extern char **g_unk0094aa98;
 // FUNCTION: LEGOBATMAN 0x0051ff60
-extern "C" i32 PcInput_GetValue_0051ff60() { return g_PcInputValue_0094aa98; }
+extern "C" i32 PcInput_GetValue_0051ff60() { return ((i32)g_unk0094aa98); }
 
-extern i32 g_PcInputValue_009cff64;
+extern i32 (*PcInputCommandFilter)(i32, i32);
 
 // FUNCTION: LEGOBATMAN 0x0051ff70
-void PcInput_SetValue_0051ff70(i32 v) { g_PcInputValue_009cff64 = v; }
+void PcInput_SetValue_0051ff70(i32 v) { (*(i32 *)&PcInputCommandFilter) = v; }
 
 // FUNCTION: LEGOBATMAN 0x0051ff80
-extern "C" i32 PcInput_GetValue_0051ff80() { return g_PcInputValue_009cff64; }
+extern "C" i32 PcInput_GetValue_0051ff80() {
+  return (*(i32 *)&PcInputCommandFilter);
+}
 
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051ff90

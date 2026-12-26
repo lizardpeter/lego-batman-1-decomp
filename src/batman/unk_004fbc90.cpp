@@ -357,12 +357,13 @@ struct Unk004fcca0Obj {
 extern u16 g_unk009364c4;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
+struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern CInfoEntry *CInfo;
+extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x009ca8c0
-extern u32 g_unk009ca8c0;
+extern void *g_unk009ca8c0;
 // GLOBAL: LEGOBATMAN 0x009ce590
 i8 g_unk009ce590;
 // GLOBAL: LEGOBATMAN 0x009ce591
@@ -443,7 +444,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
   for (index = 0; index < object->packet->count; ++index) {
     cos_y = NuCosApprox(object->packet->pickup_flags[index]);
     if (object->model == g_unk009364fc &&
-        *(u32 *)((char *)WORLD + 0x12c) == g_unk009ca8c0) {
+        *(u32 *)((char *)WORLD + 0x12c) == ((u32)g_unk009ca8c0)) {
       i32 locator =
           *(i8 *)(*(char **)(object->f54 + 0x24) + object->f1323 + 0x1ee);
       if (locator >= 0 && *(i32 *)(object->f50 + locator * 4 + 0x14) != 0) {
@@ -590,17 +591,18 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
   Unk004fcca0Obj *p = (Unk004fcca0Obj *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++, p++) {
     if ((p->f1fc & 0x1000) && p->f257 == 0) {
-      if (world->f12c == g_unk009ca8c0) {
+      if (world->f12c == ((u32)g_unk009ca8c0)) {
         if (self == 0 || self->f15b0 != g_unk009364fc || MiniCutCam != 0 ||
             p->f24c == -1) {
           continue;
         }
-        if ((CInfo[p->f9db].f8 & 0x8000) != 0) {
+        if ((((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0) {
           continue;
         }
       } else {
         if (p == Player[0] || p == Player[1] ||
-            (CInfo[p->f9db].f8 & 0x8000) != 0 || !(p->f54->f24[0x144] & 0x20) ||
+            (((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0 ||
+            !(p->f54->f24[0x144] & 0x20) ||
             (p->f15b0 == g_unk009364c4 && !(p->f1310 & 0x20000000))) {
           continue;
         }
@@ -990,7 +992,8 @@ struct Unk004fdce0Bolt {
   u64 f0; // 0xf0
   u32 f8; // 0xf8
 };
-extern Unk004fdce0BoltSys *g_unk00962094;
+struct BTSys_s;
+extern BTSys_s *BoltSys;
 extern i32 g_unk00961c0c, g_unk00961c10, g_unk00961c38, g_unk00961c3c,
     g_unk00961c40, g_unk00961c44;
 extern u16 g_unk009364c0, g_unk0093648c, g_unk009364c4, g_unk00936548;
@@ -1021,7 +1024,8 @@ void FUN_004fdce0(Unk004fdce0Obj *obj) {
   u16 angle;
   nuvec_s dir;
   pos = *(nuvec_s *)(obj->f114c + (*(u8 *)obj->f114c + 4) * 0xc);
-  angle = g_unk00962094->shoot_direction((char *)obj, &dir, 0);
+  angle =
+      ((Unk004fdce0BoltSys *)BoltSys)->shoot_direction((char *)obj, &dir, 0);
   NuMtxSetRotationYInline(m, angle);
   bolt = 0;
   if (obj->f1600 >= 0) {
@@ -1279,13 +1283,14 @@ void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
   } else {
     obj->packet->flags &= ~2;
   }
-  if (fire != 0 && (obj->f9db == -1 || (CInfo[obj->f9db].f8 & 0x20) != 0) &&
+  if (fire != 0 &&
+      (obj->f9db == -1 || (((CInfoEntry *)CInfo)[obj->f9db].f8 & 0x20) != 0) &&
       obj->cooldown <= 0.0f && obj->dead == 0 &&
       (obj->packet->flags & 2) == 0 && obj->packet->pickup_timer >= (f64)0.4f &&
       (obj->player_index == -1 || (obj->flags1fc & 0x80) != 0) &&
       obj->packet->count > 0 && obj->packet->pickup_timer >= (f64)0.4f) {
     if (obj->model == g_unk009364fc &&
-        *(u32 *)((char *)WORLD + 0x12c) == g_unk009ca8c0) {
+        *(u32 *)((char *)WORLD + 0x12c) == ((u32)g_unk009ca8c0)) {
       obj->f1323 ^= 1;
     }
     GameAudio_PlaySfx(0xc8, &obj->collision_position, 0, 0);

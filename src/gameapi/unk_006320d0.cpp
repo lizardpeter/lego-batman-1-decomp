@@ -128,7 +128,8 @@ struct RailSys00632230 {
 };
 struct Rail00632230World;
 struct Big006326e0;
-extern Big006326e0 *Obj;
+struct GameObject_s;
+extern GameObject_s *Obj;
 
 // FUNCTION: LEGOBATMAN 0x00632230
 i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
@@ -154,7 +155,7 @@ i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
     *(i32 *)(e + 0xa64) = -1;
     *(i32 *)(e + 0xa68) = -1;
     *(i32 *)(e + 0xa6c) = -1;
-    *(i32 *)(e + 0xa64) = (obj - (char *)Obj) / 0x1648;
+    *(i32 *)(e + 0xa64) = (obj - (char *)((Big006326e0 *)Obj)) / 0x1648;
     *(i32 *)(e + 0xa68) = *(i16 *)(obj + 0x15b0);
     if (arg != -1) {
       *(i32 *)(e + 0xa6c) = arg;
@@ -219,10 +220,10 @@ struct List00632480 {
   char pad4[2];
   i16 count;
 };
-extern CharSys00632480 *apicharsys;
+struct APICHARSYS_s;
+extern APICHARSYS_s *apicharsys;
 extern f32 FRAMETIME;
 extern i32 HIGHGAMEOBJECT;
-extern Obj00632480 *g_objs00632480;
 
 // FUNCTION: LEGOBATMAN 0x00632480
 void RailSys_Update(List00632480 *list, f32 blend) {
@@ -237,7 +238,7 @@ void RailSys_Update(List00632480 *list, f32 blend) {
       Obj00632480 *o;
       i32 oi = e->obj;
       if (oi != -1 && oi < HIGHGAMEOBJECT) {
-        o = &g_objs00632480[oi];
+        o = &((Obj00632480 *)Obj)[oi];
       } else {
         o = 0;
       }
@@ -247,15 +248,17 @@ void RailSys_Update(List00632480 *list, f32 blend) {
             e->flags = flags & ~4;
           } else {
             i32 c = e->chr;
-            u16 m = apicharsys->map[c];
+            u16 m = ((CharSys00632480 *)apicharsys)->map[c];
             if (m != 0xffff) {
               UpdateMiniAnimPacket(
-                  (CHARACTER_MODEL_LAYERS *)(apicharsys->models +
+                  (CHARACTER_MODEL_LAYERS *)(((CharSys00632480 *)apicharsys)
+                                                 ->models +
                                              (i16)m * 0x6c),
                   (MINIANIMPACKET_s *)e->pk1, FRAMETIME * 30.0, 1.0f, blend);
               UpdateMiniAnimPacket(
-                  (CHARACTER_MODEL_LAYERS *)(apicharsys->models +
-                                             (i16)apicharsys->map[c] * 0x6c),
+                  (CHARACTER_MODEL_LAYERS
+                       *)(((CharSys00632480 *)apicharsys)->models +
+                          (i16)((CharSys00632480 *)apicharsys)->map[c] * 0x6c),
                   (MINIANIMPACKET_s *)e->pk2, FRAMETIME * 30.0, 1.0f, blend);
             }
           }
@@ -300,12 +303,13 @@ struct Entry006326e0 {
 struct Big006326e0 {
   char pad0[0x1648];
 };
-extern Big006326e0 *Obj;
+struct GameObject_s;
+extern GameObject_s *Obj;
 
 // FUNCTION: LEGOBATMAN 0x006326e0
 i32 Rail_GetRailId(List006326a0 *list, Big006326e0 *e) {
   if (list != 0 && e != 0) {
-    i32 key = e - Obj;
+    i32 key = e - ((Big006326e0 *)Obj);
     i32 i = 0;
     i32 count = list->count;
     if (count > 0) {

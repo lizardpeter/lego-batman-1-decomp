@@ -321,11 +321,11 @@ void NuAng2AltSol(NUANG *out_x, NUANG *out_y, NUANG *out_z, NUANG x, NUANG y,
 static int NuExp10FirstTime = 1;
 static f32 *NuExp10Table;
 
-extern int NuPowFirstTime;
+int NuPowFirstTime = 1;
 extern f32 NuPowKeyX[];
 extern f32 NuPowKeyY[];
 extern f32 NuPowVal[];
-extern int NuPowHead;
+int NuPowHead;
 
 // FUNCTION: LEGOBATMAN 0x0068fd60
 f32 NuPowCached(f32 base, f32 exponent) {

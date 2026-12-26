@@ -160,7 +160,7 @@ i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
 // GLOBAL: LEGOBATMAN 0x00a97d70
 extern f32 FadeSysFade; // FadeSys.fade
 // GLOBAL: LEGOBATMAN 0x00943814
-extern f32 g_unk00943814; // ICONX
+extern f32 ICONX; // ICONX
 // GLOBAL: LEGOBATMAN 0x00a95ff8
 extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00ad697c
@@ -204,9 +204,9 @@ void DrawHint_005d4840(HINT *hint, i32 max_lines) {
     position.x = 0.0f;
   } else {
     alignment = 2;
-    position.x = (f32)((f64)(-g_unk00943814) + (f64)0.09f);
+    position.x = (f32)((f64)(-ICONX) + (f64)0.09f);
   }
-  icon_x = -g_unk00943814;
+  icon_x = -ICONX;
   if (TTab[hint->id] != NULL) {
     Batman_Text_ExpandAllButtonStrings(TTab[hint->id], expanded);
     pulse = NuSinApprox(
@@ -461,9 +461,9 @@ void Hint_Draw(i32 viewport) {
 
 extern char **TTab;
 
-extern float g_HintFloat_00ac6f38;
+extern f32 g_unk00ac6f38;
 // FUNCTION: LEGOBATMAN 0x005d50e0
-void Unk_ClearHintFloat_005d50e0(void) { g_HintFloat_00ac6f38 = 0.0f; }
+void Unk_ClearHintFloat_005d50e0(void) { g_unk00ac6f38 = 0.0f; }
 
 extern HINT g_unk00ac6f04;
 
@@ -501,7 +501,8 @@ struct Sel005d5150 {
   char pad1;
   void *p;
 };
-extern char *Game_AreaSave;
+struct AREASAVE_s;
+extern AREASAVE_s *Game_AreaSave;
 
 // FUNCTION: LEGOBATMAN 0x005d5150
 int FUN_005d5150(Sel005d5150 *s) {
@@ -510,7 +511,9 @@ int FUN_005d5150(Sel005d5150 *s) {
     if (s->p != 0) {
       char *a = *(char **)s->p;
       if (a != 0) {
-        if (Game_AreaSave[(unsigned)(unsigned char)a[0x84] * 12 + 3] == 0) {
+        if (((char *)
+                 Game_AreaSave)[(unsigned)(unsigned char)a[0x84] * 12 + 3] ==
+            0) {
           return 0;
         }
       }

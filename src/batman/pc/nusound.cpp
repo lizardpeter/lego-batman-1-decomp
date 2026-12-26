@@ -39,6 +39,7 @@ UnkNuSoundObj *g_nuSoundObjs[2];
 int g_nuSoundUnk009e6e18;
 // GLOBAL: LEGOBATMAN 0x0094eabc
 int g_unk0094eabc = 2;
+i32 PCStereoChannel1B = 3;
 
 int g_nuSoundUnk009e7b48;
 
@@ -306,8 +307,9 @@ struct SoundQueue {
 struct Unk535df0If;
 extern "C" int __stdcall DirectSoundCreate(void *guid, NuDSound **ds,
                                            void *outer);
+struct HWND__;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
-extern void *g_hwnd_0ad31c4;
+extern HWND__ *g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009e6e1c
 Unk535df0If *g_nuSoundUnk009e6e1c;
 // GLOBAL: LEGOBATMAN 0x008a6ab4
@@ -334,7 +336,7 @@ void Unk533eb0Mgr::FUN_00533eb0(int a, unsigned char b, unsigned char c) {
   int hr = 0;
   hr = DirectSoundCreate(0, &ds, 0);
   if (hr >= 0) {
-    ds->SetCooperativeLevel(g_hwnd_0ad31c4, 2);
+    ds->SetCooperativeLevel(((void *)g_hwnd_0ad31c4), 2);
     capsSize = 0x60;
     ds->GetCaps(&capsSize);
     ds->GetSpeakerConfig(&speaker);
@@ -473,7 +475,7 @@ struct Unk534180Desc {
 // GLOBAL: LEGOBATMAN 0x0094eae0
 int g_unk0094eae0 = 1;
 // GLOBAL: LEGOBATMAN 0x009e6de4
-extern int g_nuSoundUnk009e6de4;
+i32 g_unk009e6de4;
 // GLOBAL: LEGOBATMAN 0x0090ac54
 extern Unk534180Guid g_unk0090ac54;
 
@@ -490,7 +492,7 @@ int Unk534180Obj::FUN_00534180(char *name, int index) {
   if (g_unk0094eae0 == 0) {
     return -1;
   }
-  if (index > g_nuSoundUnk009e6de4) {
+  if (index > g_unk009e6de4) {
     Unk_00533c40();
   }
   if (factory == 0) {
@@ -910,8 +912,8 @@ bool Unk534980Obj::FUN_00534980(int a, int b, int *out) {
   return false;
 }
 
-extern float g_unk0094eaa8;
-extern float g_nuSoundFadeStart;
+f32 g_nuSoundFadeEnd = 15.0f;
+float g_nuSoundFadeStart = 2.0f;
 // FUNCTION: LEGOBATMAN 0x005349f0
 static int FUN_005349f0(NUVEC *out, NUVEC *v, int n) {
   NUMTX *m = (NUMTX *)g_unk009e6e20;
@@ -919,16 +921,16 @@ static int FUN_005349f0(NUVEC *out, NUVEC *v, int n) {
     m = (NUMTX *)g_unk029f3d20;
     g_unk009e6e20 = (void *)m;
   }
-  g_unk0094eaa8 =
-      g_unk0094eaa8 <= g_nuSoundFadeStart ? g_nuSoundFadeStart : g_unk0094eaa8;
+  g_nuSoundFadeEnd = g_nuSoundFadeEnd <= g_nuSoundFadeStart ? g_nuSoundFadeStart
+                                                            : g_nuSoundFadeEnd;
   NuVecInvMtxTransform(out, v, m);
   float d = NuVecMagSqr(out);
-  if (d > g_unk0094eaa8 * g_unk0094eaa8) {
+  if (d > g_nuSoundFadeEnd * g_nuSoundFadeEnd) {
     return 0;
   }
   d = NuFsqrt(d);
   if (d > g_nuSoundFadeStart) {
-    d = (g_unk0094eaa8 - d) / (g_unk0094eaa8 - g_nuSoundFadeStart);
+    d = (g_nuSoundFadeEnd - d) / (g_nuSoundFadeEnd - g_nuSoundFadeStart);
   } else {
     d = 1.0f;
   }
@@ -964,7 +966,7 @@ struct Unk534600Obj {
   void FUN_00534600();
 };
 extern char g_unk009e6d98[];
-extern int g_unk009e6de4;
+extern i32 g_unk009e6de4;
 
 // FUNCTION: LEGOBATMAN 0x00534600
 void Unk534600Obj::FUN_00534600() {
@@ -1065,7 +1067,7 @@ struct UnkNuSoundInitParam {
 };
 struct UnkNuSoundChannel;
 extern UnkNuSoundChannel *g_nuSoundChannels;
-extern int g_nuSoundUnk009e6de4;
+extern i32 g_unk009e6de4;
 extern HANDLE g_nuSoundThreadEvent;
 extern int g_nuSoundThreadRunning;
 
@@ -1079,7 +1081,7 @@ extern "C" int NuSoundInitPS(UnkNuSoundInitParam *p) {
   if (*p->mem > p->limit)
     Unk_00533c40();
   memset(g_nuSoundChannels, 0, p->count * 0x40c);
-  g_nuSoundUnk009e6de4 = p->count;
+  g_unk009e6de4 = p->count;
   int args[2];
   memset(args, 0, sizeof args);
   if (p->f0c)
@@ -1474,7 +1476,7 @@ void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
   if (h <= -1)
     return;
   ((Unk534940Obj *)&g_nuSoundMgr)
-      ->FUN_00534940(h, (int)pos, chan, g_nuSoundFadeStart, g_unk0094eaa8,
+      ->FUN_00534940(h, (int)pos, chan, g_nuSoundFadeStart, g_nuSoundFadeEnd,
                      scaled_volume);
   if (!r) {
     ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_00534ac0(h, (float *)&local, 1);
@@ -1714,7 +1716,7 @@ void FUN_00534c90(sfx_file_info_s *a, int b, int c) {
   for (g_nuSoundUnk009e6dcc = 0;
        ((Unk534c90Rec *)a)[g_nuSoundUnk009e6dcc].f0c != -1;
        g_nuSoundUnk009e6dcc++) {
-    if (g_nuSoundUnk009e6dcc >= g_nuSoundUnk009e6de4) {
+    if (g_nuSoundUnk009e6dcc >= g_unk009e6de4) {
       PCSoundFailure();
       break;
     }
@@ -1779,8 +1781,7 @@ DWORD WINAPI FUN_00534e00(LPVOID p) {
   g_nuSoundThreadRunning = 0;
   return 0;
 }
-// GLOBAL: LEGOBATMAN 0x009e6de4
-extern int g_nuSoundUnk009e6de4;
+extern i32 g_unk009e6de4;
 // GLOBAL: LEGOBATMAN 0x009e6e1c
 extern Unk535df0If *g_nuSoundUnk009e6e1c;
 
@@ -1817,7 +1818,7 @@ void Unk535df0Mgr::Shutdown() {
       a[i].obj = 0;
     }
   }
-  for (int i = 0; i < g_nuSoundUnk009e6de4; i++) {
+  for (int i = 0; i < g_unk009e6de4; i++) {
     if (ents[i].obj) {
       ents[i].obj->Release();
       ents[i].obj = 0;

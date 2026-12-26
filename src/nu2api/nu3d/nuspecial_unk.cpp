@@ -310,7 +310,7 @@ extern "C" char *NuSpecialGetName(nuhspecial_s *sp) {
 void *nuspecial_vertex_states;
 
 // GLOBAL: LEGOBATMAN 0x00b102d4
-extern int nurender_global_id;
+extern i32 g_rndr_fog_state;
 
 // GLOBAL: LEGOBATMAN 0x00b102e4
 extern unsigned short nurender_vertex_groups_id;
@@ -318,7 +318,7 @@ extern unsigned short nurender_vertex_groups_id;
 // FUNCTION: LEGOBATMAN 0x0070f360
 void NuSpecialVertexStates(void *states) {
   nuspecial_vertex_states = states;
-  ++nurender_global_id;
+  ++g_rndr_fog_state;
   ++nurender_vertex_groups_id;
 }
 
@@ -344,8 +344,9 @@ extern "C" int NuSpecialExistsFn(nuhspecial_s *sp) {
 // GLOBAL: LEGOBATMAN 0x029f3f10
 extern unsigned int nuspecial_draw_state;
 
+struct Unk73a000Material;
 // GLOBAL: LEGOBATMAN 0x029f3f68
-extern void **nurndr_forced_mtl_table;
+extern Unk73a000Material **nurndr_forced_mtl_table;
 
 // GLOBAL: LEGOBATMAN 0x029f3f6c
 extern int nurndr_nforced_mtls;
@@ -353,11 +354,11 @@ extern int nurndr_nforced_mtls;
 // FUNCTION: LEGOBATMAN 0x0070f3c0
 void NuSpecialMtlMap(int count, void **materials) {
   if (count == 0) {
-    nurndr_forced_mtl_table = 0;
+    (*(void ***)&nurndr_forced_mtl_table) = 0;
     nuspecial_draw_state &= ~4;
   } else {
     nuspecial_draw_state |= 4;
-    nurndr_forced_mtl_table = materials;
+    (*(void ***)&nurndr_forced_mtl_table) = materials;
     nurndr_nforced_mtls = count;
   }
 }
@@ -1049,7 +1050,7 @@ void NuSplineGetRandomPoint(nugspline_s *spline, nuvec_s *point) {
   NuVecLerp(point, start, end, (f32)((rand() & 0x7fff) * (1.0 / 32768.0)));
 }
 
-extern u32 NuQFntModeStack[16];
+extern i32 NuQFntModeStack[16];
 
 extern i32 NuQFntModeStackIndex;
 
@@ -1063,7 +1064,7 @@ void Unk_007101c0(i32 value) { g_unk029f3f38 = value; }
 // FUNCTION: LEGOBATMAN 0x007101d0
 extern "C" void NuQFntPushPrintMode(u32 mode) {
   if (NuQFntModeStackIndex < 16) {
-    NuQFntModeStack[NuQFntModeStackIndex++] = NuQFntMode;
+    ((u32 *)&NuQFntModeStack)[NuQFntModeStackIndex++] = NuQFntMode;
   }
   NuQFntMode = mode;
 }
@@ -1072,7 +1073,7 @@ extern "C" void NuQFntPushPrintMode(u32 mode) {
 // FUNCTION: LEGOBATMAN 0x00710210
 extern "C" void NuQFntPopPrintMode(void) {
   if (NuQFntModeStackIndex > 0) {
-    NuQFntMode = NuQFntModeStack[--NuQFntModeStackIndex];
+    NuQFntMode = ((u32 *)&NuQFntModeStack)[--NuQFntModeStackIndex];
   }
 }
 
@@ -1123,13 +1124,12 @@ extern f32 qfnt_rezscale_h;
 extern f32 qfnt_rezscale_w;
 
 extern i32 nuqfnt_cs_mode;
-extern float g_NuSpecialF_009a6dc8;
-extern float g_NuSpecialF_009a6dcc;
+
 // FUNCTION: LEGOBATMAN 0x00710270
-float NuQFntGetLengthScale(void) { return g_NuSpecialF_009a6dc8; }
+float NuQFntGetLengthScale(void) { return qfnt_len_scale; }
 
 // FUNCTION: LEGOBATMAN 0x00710280
-float NuQFntGetHeightScale(void) { return g_NuSpecialF_009a6dcc; }
+float NuQFntGetHeightScale(void) { return qfnt_height_scale; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710290
@@ -1289,9 +1289,10 @@ void NuQFntUTF8toQCode(VUFNT *font, char *text, u16 *encoded) {
   *encoded = 0;
 }
 
-extern VUFNT *g_unk029f3f30;
+struct vufnt_s;
+extern vufnt_s *system_qfont;
 extern f32 g_unk029f3f2c;
-extern f32 g_NuSpecialF_009a6dc8;
+
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
 
 // FUNCTION: LEGOBATMAN 0x007105a0
@@ -1302,7 +1303,7 @@ extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
   u16 c;
   f32 width;
   if (font == NULL) {
-    font = (QFntViewUnk *)g_unk029f3f30;
+    font = (QFntViewUnk *)system_qfont;
     if (font == NULL) {
       return 0.0f;
     }
@@ -1345,7 +1346,7 @@ extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
     }
     length += width + vufnt->ic_gap;
   }
-  return length * g_NuSpecialF_009a6dc8 * x_scale;
+  return length * qfnt_len_scale * x_scale;
 }
 
 struct QFntUtf8Unk {
@@ -1366,7 +1367,7 @@ f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str) {
   f32 length;
   f32 x_scale;
   if (font == NULL) {
-    font = (QFntUtf8Unk *)g_unk029f3f30;
+    font = (QFntUtf8Unk *)system_qfont;
     if (font == NULL) {
       return 0.0f;
     }
@@ -1414,7 +1415,7 @@ f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str) {
     }
     length += w + vufnt->ic_gap;
   }
-  return length * g_NuSpecialF_009a6dc8 * x_scale;
+  return length * qfnt_len_scale * x_scale;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp

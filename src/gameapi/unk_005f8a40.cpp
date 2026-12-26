@@ -53,7 +53,8 @@ struct SurfaceInfo005f8fb0 {
   u32 flags;
   char pad[0x18];
 };
-extern SurfaceInfo005f8fb0 g_surfaceInfo005f8fb0[];
+struct Unk005c2250TerLayer;
+extern Unk005c2250TerLayer g_unk0096274c[];
 
 struct Obj005f8fb0 {
   char pad0[0x84];
@@ -315,7 +316,7 @@ i32 Obj_CheckSurfaceHeight(Obj005f8fb0 *obj) {
     if (s >= 0x11) {
       return 0;
     }
-    if (!(g_surfaceInfo005f8fb0[s].flags & 8)) {
+    if (!(((SurfaceInfo005f8fb0 *)&g_unk0096274c)[s].flags & 8)) {
       return 0;
     }
   }
@@ -344,7 +345,6 @@ struct Unk5f9000Entry {
   u32 flags;
   char pad4[0x1c - 4];
 };
-extern Unk5f9000Entry g_unk0096274c[];
 
 struct Unk5f9000View {
   char pad0[0x17c];
@@ -365,7 +365,7 @@ static inline bool Unk_GroundLayerIsLiquid(char layer) {
   if (layer >= 0x11) {
     return false;
   }
-  if (g_unk0096274c[layer].flags & 8) {
+  if (((Unk5f9000Entry *)&g_unk0096274c)[layer].flags & 8) {
     return true;
   }
   return false;
@@ -667,7 +667,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
 }
 
 extern u32 g_climbTypes_9623cc[][7];
-extern i32 (*g_climbCallback_ac74f4)(void *obj);
+extern i32 (*ClimbCheckFn)(char *);
 
 // FUNCTION: LEGOBATMAN 0x005f98d0
 void FUN_005f98d0(char *obj) {
@@ -686,8 +686,8 @@ void FUN_005f98d0(char *obj) {
 // FUNCTION: LEGOBATMAN 0x005f9950
 static i32 ClimbTypeAllowed(u32 type, void *obj) {
   if (type <= 0x1f && (g_climbTypes_9623cc[type][0] & 0x400)) {
-    if (type == 5 && g_climbCallback_ac74f4 != 0 &&
-        g_climbCallback_ac74f4(obj) != 0) {
+    if (type == 5 && (*(i32(**)(void *obj)) & ClimbCheckFn) != 0 &&
+        (*(i32(**)(void *obj)) & ClimbCheckFn)(obj) != 0) {
       return 0;
     }
     return 1;
@@ -714,7 +714,7 @@ extern i32 g_unk009604a0;
 // GLOBAL: LEGOBATMAN 0x00961ad4
 extern i16 g_unk00961ad4;
 // GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 g_unk009618d0;
+extern i16 LEGOACT_FALL;
 struct Unk4b63e0View;
 void FUN_004b63e0(Unk4b63e0View *p);
 struct GameObject_s;
@@ -761,7 +761,7 @@ i32 FUN_005f9990(char *obj, i32 flag) {
     i16 s = g_unk00961ad4;
     if (s == -1 ||
         *(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + s * 4) == 0) {
-      s = g_unk009618d0;
+      s = LEGOACT_FALL;
     }
     *(u32 *)(obj + 0x94c) = vx;
     *(f32 *)(obj + 0x998) = 0.25f;

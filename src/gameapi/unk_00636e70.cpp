@@ -139,14 +139,15 @@ struct Unk00637080Obj {
   u32 flags1418;
 };
 
-extern u32 g_unk0096274c[][7];
+struct Unk005c2250TerLayer;
+extern Unk005c2250TerLayer g_unk0096274c[];
 
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(Unk00637080Obj *o) {
   if (!(o->flags1418 & 0x100)) {
     u8 b = o->mid54->info24->b232;
     if (b) {
-      u32 m = g_unk0096274c[o->b24f][0];
+      u32 m = ((u32(*)[7]) & g_unk0096274c)[o->b24f][0];
       if (m & 0x700000) {
         if ((m & 0x100000) && (b & 1)) {
           return 1;
@@ -246,8 +247,9 @@ extern i32 g_unk00960544;
 extern i32 g_unk009604a0;
 // GLOBAL: LEGOBATMAN 0x00960574
 extern i32 g_unk00960574;
+struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern Unk637200CInfo *CInfo;
+extern CHARCONTEXTINFO_s *CInfo;
 
 // GLOBAL: LEGOBATMAN 0x00acdb98
 extern u32 g_unk00acdb98[];
@@ -291,7 +293,7 @@ void FUN_00637200(Unk637200Obj *o) {
     }
     return;
   }
-  if ((CInfo[slot].flags & 0x8000) == 0 &&
+  if ((((Unk637200CInfo *)CInfo)[slot].flags & 0x8000) == 0 &&
       (g_unk00960488 == -1 || slot != g_unk00960488) &&
       (g_unk00960544 == -1 || slot != g_unk00960544) &&
       (g_unk009604a0 == -1 || slot != g_unk009604a0) &&
@@ -387,13 +389,14 @@ struct Unk006374f0Obj {
   char pad15b2[0x1648 - 0x15b2];
 };
 extern i32 HIGHGAMEOBJECT;
-extern Unk006374f0Obj *Obj;
+struct GameObject_s;
+extern GameObject_s *Obj;
 extern i32 g_unk00acde90;
 extern i32 g_unk00acde94;
 
 // FUNCTION: LEGOBATMAN 0x006374f0
 void FUN_006374f0(i32 a, i32 b) {
-  Unk006374f0Obj *o = Obj;
+  Unk006374f0Obj *o = ((Unk006374f0Obj *)Obj);
   i32 i = 0;
   g_unk00acde90 = 0;
   g_unk00acde94 = 0;

@@ -839,9 +839,9 @@ extern i16 g_unk00961904;
 // GLOBAL: LEGOBATMAN 0x009615a4
 i32 g_unk009615a4 = 1;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern u32 g_unk0095f728;
+extern i32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00960494
 extern i32 g_unk00960494;
 // GLOBAL: LEGOBATMAN 0x00960478
@@ -989,7 +989,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
     f32 magnitude = obj->pad->magnitude;
     i32 held = 0;
     if (ledge->active && ledge->visible) {
-      if (g_unk0095f728 & obj->pad->pressed) {
+      if (((u32)g_unk0095f728) & obj->pad->pressed) {
         FUN_005cf760((char *)obj, 0, -1);
         obj->flags1310 |= 0x8000;
         obj->velocity.x = 0.0f;
@@ -1000,7 +1000,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         }
         return;
       }
-      if (!(g_unk0095f730 & obj->pad->pressed)) {
+      if (!(((u32)g_unk0095f730) & obj->pad->pressed)) {
         if (ground & 2) {
           obj->context = -1;
           return;
@@ -1259,7 +1259,7 @@ struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 
 // GLOBAL: LEGOBATMAN 0x00961664
-extern u8 g_unk00961664;
+extern i32 g_unk00961664;
 
 // FUNCTION: LEGOBATMAN 0x005e1f10
 void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
@@ -1296,9 +1296,11 @@ void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
       if (hit != 0 && RotDiff(link->angle12, angle) < 0)
         mode = 1;
     }
-    e = FUN_005e2220(world->tbl4784, 0, (i32)link, id, g_unk00961664, 0);
-    if (e != 0 || (e = AIPathCnxHelperSys_AddHelper(
-                       world->tbl4784, (i32)link, id, a, g_unk00961664)) != 0) {
+    e = FUN_005e2220(world->tbl4784, 0, (i32)link, id, (*(u8 *)&g_unk00961664),
+                     0);
+    if (e != 0 ||
+        (e = AIPathCnxHelperSys_AddHelper(world->tbl4784, (i32)link, id, a,
+                                          (*(u8 *)&g_unk00961664))) != 0) {
       e->b0e = (u8)mode;
       e->f4 = a;
       e->f8 = b;

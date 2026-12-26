@@ -171,7 +171,7 @@ extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 
 // GLOBAL: LEGOBATMAN 0x0094e324
-extern char g_unk0094e324;
+extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x00851018
@@ -436,7 +436,7 @@ void DeferredItemList::FUN_00708a40(nueffecttex_s *a, nueffecttex_s *b,
   PCDeviceSetRenderState(0x1b, 0);
   PCDeviceSetRenderState(7, 0);
   PCDeviceSetRenderState(0x34, 0);
-  if (g_unk0094e324 == 0 || g_unk009d6b64 != 1) {
+  if (((char)PCDeviceStateCacheEnabled) == 0 || g_unk009d6b64 != 1) {
     PCDeviceSetRenderState(0xce, 0);
     PCDeviceSetRenderState(0x1b, 1);
     PCDeviceSetRenderState(0xab, 1);

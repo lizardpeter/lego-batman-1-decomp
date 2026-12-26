@@ -1840,8 +1840,9 @@ struct FlockPlayerView {
 };
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern FlockPlayerView *Player;
+struct JObj;
 // GLOBAL: LEGOBATMAN 0x00ab3964
-extern FlockPlayerView *g_unk00ab3964;
+extern JObj *g_unk00ab3964;
 
 struct FlockCreatureView {
   nuvec_s pos; // 0x00
@@ -2998,9 +2999,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
     if (Player != 0 && (Player->flags & 1) && (Player->flags & 0x1000) &&
         (Player->flags & 0x80))
       p1 = Player;
-    if (g_unk00ab3964 != 0 && (g_unk00ab3964->flags & 1) &&
-        (g_unk00ab3964->flags & 0x1000) && (g_unk00ab3964->flags & 0x80))
-      p2 = g_unk00ab3964;
+    if (((FlockPlayerView *)g_unk00ab3964) != 0 &&
+        (((FlockPlayerView *)g_unk00ab3964)->flags & 1) &&
+        (((FlockPlayerView *)g_unk00ab3964)->flags & 0x1000) &&
+        (((FlockPlayerView *)g_unk00ab3964)->flags & 0x80))
+      p2 = ((FlockPlayerView *)g_unk00ab3964);
     per = (i32)f->count / 5;
     b = 0;
     SetRndrBlock(&blks[0], 1);

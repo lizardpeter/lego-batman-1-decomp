@@ -387,6 +387,7 @@ i32 FUN_00717a90(i32 bar, i32 slot) {
 
 // GLOBAL: LEGOBATMAN 0x029f3fd8
 i32 g_unk029f3fd8;
+i32 NuPortalDebugEnabled;
 
 // FUNCTION: LEGOBATMAN 0x00717ac0
 void Unk_00717ac0(void) { g_unk029f3fd8 = 1; }
@@ -427,9 +428,9 @@ static __declspec(noinline) void VisibilityAbsoluteFour(NUVEC4 *destination,
   NU_FABS_STORE(destination->w, source->w);
 }
 
-extern i32 TreeInitialised;
-extern f32 g_unk029e640c;
-extern f32 g_unk029f3414;
+i32 TreeInitialised;
+extern f32 zx;
+extern f32 zy;
 extern f32 g_unk029e3c6c;
 extern f32 g_unk029edc9c;
 void NuMtxSetZero(numtx_s *m);
@@ -461,8 +462,8 @@ void VisibilityTreeInitialise(void) {
     f32 squared;
     f32 inverse_horizontal;
     f32 inverse_vertical;
-    horizontal = g_unk029e640c * near_distance;
-    vertical = near_distance * g_unk029f3414;
+    horizontal = zx * near_distance;
+    vertical = near_distance * zy;
     squared = horizontal * horizontal + near_squared;
     inverse_horizontal = 1.0f / NuFsqrt(squared);
     squared = vertical * vertical + near_squared;
@@ -674,7 +675,7 @@ struct VisiClip {
   u8 pad0[0x20];
   u8 *clip_results;
 };
-extern VisiClip *myvisi;
+VisiClip *myvisi;
 
 // FUNCTION: LEGOBATMAN 0x00718250
 static void VisibilityTreeWalk(i32 root_index, VISIBILITY_INSTANCE_TREE *tree) {
@@ -1122,6 +1123,7 @@ extern "C" i32 clipTestBox(NUVEC *minimum, NUVEC *maximum, NUPLANE *planes,
 numtx_s NuPortalProjectionInverse = {0};
 // GLOBAL: LEGOBATMAN 0x02a10be0
 numtx_s NuPortalProjectionScratch = {0};
+struct numtx_s;
 extern numtx_s vpc_vport_mtx;
 // GLOBAL: LEGOBATMAN 0x009695e0
 NUVEC NuPortalBoundsOne = {1.0f, 1.0f, 1.0f};
@@ -1243,7 +1245,8 @@ struct NuPortalLocalViewPos {
   f32 pad[12];
   f32 m30, m31, m32;
 };
-extern NuPortalLocalViewPos NuPortalLocalView;
+struct numtx_s;
+extern numtx_s NuPortalLocalView;
 static NUCAMERA *NuPortalCamera = 0;
 
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -1297,26 +1300,26 @@ static NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum,
   planes[1].b = 0.0f;
   planes[1].c = -edge * inverse_length;
   planes[1].d = 0.0f;
-  camera_position.x = NuPortalLocalView.m30;
-  camera_position.y = NuPortalLocalView.m31;
-  camera_position.z = NuPortalLocalView.m32;
+  camera_position.x = (*(NuPortalLocalViewPos *)&NuPortalLocalView).m30;
+  camera_position.y = (*(NuPortalLocalViewPos *)&NuPortalLocalView).m31;
+  camera_position.z = (*(NuPortalLocalViewPos *)&NuPortalLocalView).m32;
   NuVec4MtxTransformH((NUVEC4 *)&planes[0], (NUVEC4 *)&planes[0],
-                      (NUMTX *)&NuPortalLocalView);
+                      (NUMTX *)(NuPortalLocalViewPos *)&NuPortalLocalView);
   planes[0].d =
       -(planes[0].a * camera_position.x + planes[0].b * camera_position.y +
         planes[0].c * camera_position.z);
   NuVec4MtxTransformH((NUVEC4 *)&planes[1], (NUVEC4 *)&planes[1],
-                      (NUMTX *)&NuPortalLocalView);
+                      (NUMTX *)(NuPortalLocalViewPos *)&NuPortalLocalView);
   planes[1].d =
       -(planes[1].a * camera_position.x + planes[1].b * camera_position.y +
         planes[1].c * camera_position.z);
   NuVec4MtxTransformH((NUVEC4 *)&planes[2], (NUVEC4 *)&planes[2],
-                      (NUMTX *)&NuPortalLocalView);
+                      (NUMTX *)(NuPortalLocalViewPos *)&NuPortalLocalView);
   planes[2].d =
       -(planes[2].a * camera_position.x + planes[2].b * camera_position.y +
         planes[2].c * camera_position.z);
   NuVec4MtxTransformH((NUVEC4 *)&planes[3], (NUVEC4 *)&planes[3],
-                      (NUMTX *)&NuPortalLocalView);
+                      (NUMTX *)(NuPortalLocalViewPos *)&NuPortalLocalView);
   planes[3].d =
       -(planes[3].a * camera_position.x + planes[3].b * camera_position.y +
         planes[3].c * camera_position.z);
@@ -1460,12 +1463,14 @@ static NUPORTAL_FRUSTUM *buildPortalFrustrum(NUPORTAL *portal, i32 room_id) {
   NUPORTAL_FRUSTUM *frustum = allocateFrustrum(portal->vertex_count);
   NUVEC camera_position;
   frustum->room_id = room_id;
-  camera_position.x = NuPortalLocalView.m30;
-  camera_position.y = NuPortalLocalView.m31;
-  camera_position.z = NuPortalLocalView.m32;
-  f32 camera_side = portal->plane.a * NuPortalLocalView.m30 +
-                    portal->plane.b * NuPortalLocalView.m31 +
-                    portal->plane.c * NuPortalLocalView.m32 + portal->plane.d;
+  camera_position.x = (*(NuPortalLocalViewPos *)&NuPortalLocalView).m30;
+  camera_position.y = (*(NuPortalLocalViewPos *)&NuPortalLocalView).m31;
+  camera_position.z = (*(NuPortalLocalViewPos *)&NuPortalLocalView).m32;
+  f32 camera_side =
+      portal->plane.a * (*(NuPortalLocalViewPos *)&NuPortalLocalView).m30 +
+      portal->plane.b * (*(NuPortalLocalViewPos *)&NuPortalLocalView).m31 +
+      portal->plane.c * (*(NuPortalLocalViewPos *)&NuPortalLocalView).m32 +
+      portal->plane.d;
   i32 i;
   for (i = 0; i < portal->vertex_count; ++i) {
     NUVEC normal;
@@ -1586,11 +1591,12 @@ i32 g_unk029f3fec;
 // FUNCTION: LEGOBATMAN 0x00719880
 void Unk_00719880(i32 value) { g_unk029f3fec = value; }
 
+struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x029f3ff0
-extern i32 NuPortalOverrideCamera;
+nuvec_s *NuPortalOverrideCamera;
 
 // FUNCTION: LEGOBATMAN 0x00719890
-void Unk_00719890(i32 value) { NuPortalOverrideCamera = value; }
+void Unk_00719890(i32 value) { (*(i32 *)&NuPortalOverrideCamera) = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3e03
 extern u8 g_unk029f3e03;
@@ -2000,7 +2006,7 @@ i32 FUN_0071a020(i32 v) {
   return old;
 }
 
-extern f32 g_unk029e3af0;
+extern f32 g_vpCurrentMinZ;
 extern f32 g_unk029e3af4;
 
 struct Unk0071a1c0Node {
@@ -2091,7 +2097,7 @@ i32 FUN_0071a1c0(Unk0071a1c0Node *node, i32 index, f32 value) {
 // FUNCTION: LEGOBATMAN 0x0071a200
 void Unk_0071a200(f32 a, f32 b) {
   vport_inval = 1;
-  g_unk029e3af0 = a;
+  g_vpCurrentMinZ = a;
   g_unk029e3af4 = b;
 }
 

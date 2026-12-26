@@ -1013,12 +1013,12 @@ extern "C" void PCDeviceSetMaterial(const D3DMATERIAL9 *material) {
 // does not compile yet: C2065: 'PCDeviceStateCacheEnabled' : undeclared
 // identifier
 extern "C" void PCDeviceSetRenderState(i32 state, u32 value) {
-  extern u8 g_unk0094e324;
+  extern u8 PCDeviceStateCacheEnabled;
   extern i32 g_unk009d6b64;
   extern i32 g_unk009d6b68[];
   i16 cache_index;
 
-  if (g_unk0094e324 != 0) {
+  if (PCDeviceStateCacheEnabled != 0) {
     switch (state) {
     case D3DRS_COLORWRITEENABLE:
       cache_index = 0;
@@ -1075,11 +1075,11 @@ submit:
 // does not compile yet: C2065: 'PCDeviceSamplerInvalidation' : undeclared
 // identifier
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value) {
-  extern u8 g_unk0094e324;
+  extern u8 PCDeviceStateCacheEnabled;
   extern i32 g_unk009d69a4[8][14];
   PCDeviceSamplerInvalidation[stage][0] = -1;
   PCDeviceSamplerInvalidation[stage][1] = -1;
-  if (g_unk0094e324 != 0 && stage < 8 && state < 14 && state != 4) {
+  if (PCDeviceStateCacheEnabled != 0 && stage < 8 && state < 14 && state != 4) {
     if ((u32)g_unk009d69a4[stage][state] == value) {
       return;
     }
@@ -1099,12 +1099,12 @@ extern "C" void PCDeviceSetScissorRect(const RECT *rect) {
 // does not compile yet: C2061: syntax error : identifier 'PC_BUFFER_RESOURCE'
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride) {
-  extern u8 g_unk0094e324;
+  extern u8 PCDeviceStateCacheEnabled;
   extern void *g_unk009d6980;
   extern u32 g_unk009d6984;
   extern u32 g_unk009d6988;
   extern u32 g_unk009d698c;
-  if (g_unk0094e324 != 0) {
+  if (PCDeviceStateCacheEnabled != 0) {
     if (g_unk009d6980 == buffer && g_unk009d6984 == stride &&
         g_unk009d6988 == stream && g_unk009d698c == offset) {
       return;
@@ -1120,9 +1120,9 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
 
 // FUNCTION: LEGOBATMAN 0x00530f90
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
-  extern u8 g_unk0094e324;
+  extern u8 PCDeviceStateCacheEnabled;
   extern void *g_unk009d6990[];
-  if (g_unk0094e324 != 0 && stage < 5) {
+  if (PCDeviceStateCacheEnabled != 0 && stage < 5) {
     if (g_unk009d6990[stage] == texture) {
       return;
     }
@@ -1246,7 +1246,7 @@ extern "C" void PCDeviceGetGammaRamp(D3DGAMMARAMP *ramp) {
 extern i32 g_unk009d6978;
 extern i32 g_unk009d697c;
 extern i32 g_unk009d107c;
-extern u8 g_unk0094e324;
+extern u8 PCDeviceStateCacheEnabled;
 
 // FUNCTION: LEGOBATMAN 0x00530bb0
 extern "C" void PCDeviceSetNPatchMode(f32 segments) {
@@ -1432,7 +1432,7 @@ extern "C" void PCDeviceStretchRect(IDirect3DSurface9 *src,
 
 // FUNCTION: LEGOBATMAN 0x00530b30
 extern "C" void PCDeviceSetIndices(IDirect3DIndexBuffer9 *indices) {
-  if (g_unk0094e324) {
+  if (PCDeviceStateCacheEnabled) {
     if ((IDirect3DIndexBuffer9 *)g_unk009d697c == indices)
       return;
     g_unk009d697c = (i32)indices;
@@ -1444,7 +1444,7 @@ extern "C" void PCDeviceSetIndices(IDirect3DIndexBuffer9 *indices) {
 // FUNCTION: LEGOBATMAN 0x00531020
 extern "C" void
 PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl) {
-  if (g_unk0094e324) {
+  if (PCDeviceStateCacheEnabled) {
     if ((IDirect3DVertexDeclaration9 *)g_unk009d6978 == decl)
       return;
     g_unk009d6978 = (i32)decl;

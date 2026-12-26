@@ -57,7 +57,7 @@ struct HatObjView {
   char pad9dc[0x1574 - 0x9dc];
   u32 f1574;
 };
-extern i32 DAT_009605a0;
+extern i32 g_unk009605a0;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x0065bac0
@@ -133,7 +133,8 @@ struct HatAddPart {
   u8 padd5b;
   u8 padd5c;
 };
-extern HatAddPart Default_ADDPART;
+struct ADDPART_s;
+extern ADDPART_s Default_ADDPART;
 struct PART_s;
 struct AddPartParams;
 void FUN_0065bb40(void *);
@@ -150,8 +151,9 @@ struct HatPartDraw {
   u8 f21a;
 };
 
+struct PART_s;
 // GLOBAL: LEGOBATMAN 0x00a361b0
-extern char *Part;
+extern PART_s *Part;
 
 // GLOBAL: LEGOBATMAN 0x009631cc
 extern i32 g_unk009631cc;
@@ -179,7 +181,7 @@ extern "C" void *CurTerr;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00961a60
 extern i16 g_unk00961a60;
 // GLOBAL: LEGOBATMAN 0x009618a4
@@ -188,8 +190,9 @@ extern i16 ClimbDefault;
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x0095eb6c
 extern char *txt_UNKNOWN;
+struct Unk62c8e0Rgb;
 // GLOBAL: LEGOBATMAN 0x00960694
-extern u8 g_unk00960694[][3];
+extern Unk62c8e0Rgb g_unk00960694[];
 
 struct KpObj;
 void LoseHat(GameObject_s *object);
@@ -202,7 +205,7 @@ void FUN_0065bb40(void *vp) {
   i32 found = 0;
   if (p->pos.y < *(i32 *)((char *)CurTerr + 0x1bac) - 5.0)
     p->flags &= ~1;
-  if ((p->flags & 2) && DAT_009605a0 != -1) {
+  if ((p->flags & 2) && g_unk009605a0 != -1) {
     for (i32 i = 0; i < 8; i++) {
       GameObject_s *obj = Player[i];
       if (obj != 0 && (obj->flags1fc & 1) && (obj->flags1fc & 0x1000) &&
@@ -215,10 +218,10 @@ void FUN_0065bb40(void *vp) {
           nuvec_s forward;
           NuVecRotateY(&forward, &v001, (u16)obj->facing_angle);
           if (delta.x * forward.x + delta.z * forward.z > 0.0 &&
-              (obj->p112c->buttons8 & g_unk0095f730))
+              (obj->p112c->buttons8 & ((u32)g_unk0095f730)))
             found = 1;
           if (found) {
-            obj->b9db = (char)DAT_009605a0;
+            obj->b9db = (char)g_unk009605a0;
             obj->b9d8 = 0;
             obj->techno = (TECHNO_s *)p;
             obj->s9d0 = g_unk00961a60;
@@ -252,9 +255,9 @@ void FUN_0065bb40(void *vp) {
       if (Player[0] != 0 && (Player[0]->flags1fc & 0x80) && Player[1] != 0 &&
           (Player[1]->flags1fc & 0x80))
         msg.b4f = (other->b24c ? 2 : 8) | 4;
-      msg.red = g_unk00960694[other->b24c][0];
-      msg.green = g_unk00960694[other->b24c][1];
-      msg.blue = g_unk00960694[other->b24c][2];
+      msg.red = ((u8(*)[3]) & g_unk00960694)[other->b24c][0];
+      msg.green = ((u8(*)[3]) & g_unk00960694)[other->b24c][1];
+      msg.blue = ((u8(*)[3]) & g_unk00960694)[other->b24c][2];
       msg.alpha =
           (u8)(i32)(NuSinApprox(
                         (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
@@ -278,7 +281,7 @@ i32 FUN_0065bed0(HatPartDraw *p) {
     p->flags &= ~0x200;
     if (p->hasLight != 0) {
       u16 t;
-      u32 idx = (u32)((char *)p - Part) / 0x250;
+      u32 idx = (u32)((char *)p - ((char *)Part)) / 0x250;
       m = *(numtx_s *)p;
       SetLevelLights(WORLD->rtl_set, g_unk00966734[(i32)(idx & 3)]);
       if (NuSpecialDrawAt((nuhspecial_s *)p->special, &m) != 0) {
@@ -314,7 +317,7 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
     NuVecRotateX(&dir, &dir, qrand());
     vel = &dir;
   }
-  HatAddPart params = Default_ADDPART;
+  HatAddPart params = (*(HatAddPart *)&Default_ADDPART);
   params.f14 = 0.1f;
   params.f18 = 0.1f;
   params.gravity = -5.0f;
@@ -338,7 +341,7 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
 // FUNCTION: LEGOBATMAN 0x0065c1e0
 void HatTimerUpdate(GameObject_s *o_) {
   HatObjView *o = (HatObjView *)o_;
-  if (o->slot != DAT_009605a0)
+  if (o->slot != g_unk009605a0)
     return;
   o->timer = o->timer - FRAMETIME;
   if (o->part != 0)

@@ -99,7 +99,7 @@ struct NuWSpecial {
   void *special;         // 0x04
   void *display_special; // 0x08
 };
-extern NuWGrp *g_nuWindCur;
+NuWGrp *g_nuWindCur;
 extern f32 g_nuWindCamX;
 extern f32 g_nuWindCamY;
 extern f32 g_nuWindCamZ;

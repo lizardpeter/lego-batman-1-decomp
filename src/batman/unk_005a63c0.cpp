@@ -460,8 +460,9 @@ struct Unk5a73d0World {
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern Unk5a73d0Player *Player;
+struct JObj;
 // GLOBAL: LEGOBATMAN 0x00ab3964
-extern Unk5a73d0Player *g_unk00ab3964;
+extern JObj *g_unk00ab3964;
 
 f32 NuFmod(f32 a, f32 b);
 
@@ -607,7 +608,8 @@ void Technos_Draw(Unk5a73d0World *world, void *, f32) {
       }
     }
     if (ent->fc0 > 0.0f) {
-      if (Unk5a73d0_Wants(Player, ent) || Unk5a73d0_Wants(g_unk00ab3964, ent)) {
+      if (Unk5a73d0_Wants(Player, ent) ||
+          Unk5a73d0_Wants(((Unk5a73d0Player *)g_unk00ab3964), ent)) {
         FloorTarget_Draw((WORLDINFO_s *)world, &ent->p5c, ent->s7e, ent->s80,
                          ent->fc0, 1.0f, -1, -1);
       }
@@ -925,11 +927,11 @@ ADDGIZMOTYPE *Technos_RegisterGizmo(i32 type_id) {
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 Unk0095f734;
+extern i32 Unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00960550
-extern u8 g_unk00960550;
+extern i32 g_unk00960550;
 // GLOBAL: LEGOBATMAN 0x00960dfc
 extern i32 g_unk00960dfc;
 // GLOBAL: LEGOBATMAN 0x00961acc
@@ -1143,7 +1145,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
           return;
         }
         GameAudio_PlaySfx(0xb3, &player->pos, 0, 0);
-        if (!(player->pad->pressed & Unk0095f734)) {
+        if (!(player->pad->pressed & ((u32)Unk0095f734))) {
           techno = player->techno;
           if (GizTechno_CanUseTechno((TechnoViewWorld *)player,
                                      (TechnoViewTech *)techno) &&
@@ -1196,7 +1198,8 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
       dist = NuVecDistSqr((nuvec_s *)(char *)&player->reach_pos,
                           (nuvec_s *)(char *)&techno->stand_pos, 0);
       if (techno->built && dist < radius * radius &&
-          ((player->pad->pressed & g_unk0095f730) || player->b1420 == 2)) {
+          ((player->pad->pressed & ((u32)g_unk0095f730)) ||
+           player->b1420 == 2)) {
         if (Unk5a7b30((Unk5a7b30Obj *)techno)) {
           player->context = (i8)LEGOCONTEXT_TECHNO;
           player->techno = techno;
@@ -1234,13 +1237,13 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
         } else {
           GameAudio_PlaySfx(0x45, &techno->pos, 0, 0);
         }
-      } else if ((player->pad->pressed & g_unk0095f730) && !techno->built &&
-                 techno->near_player &&
+      } else if ((player->pad->pressed & ((u32)g_unk0095f730)) &&
+                 !techno->built && techno->near_player &&
                  (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)player) &
                   0x200)) {
         u8 *item = Unk_005f40d0((u8 *)player, 0x200, 0, 1, 1);
         if (item != NULL) {
-          player->context = (i8)g_unk00960550;
+          player->context = (i8)(*(u8 *)&g_unk00960550);
           player->step = 7;
           player->techno = (TechnoHoldTarget *)item;
           player->build = techno;

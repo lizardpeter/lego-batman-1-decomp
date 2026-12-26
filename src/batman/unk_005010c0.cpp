@@ -215,8 +215,8 @@ struct Unk005014a0Wld {
   Unk005014a0Fx *p138;
 };
 
-// GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
+// GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern Unk005014a0Obj *g_ab3960[8];
@@ -227,7 +227,7 @@ extern u16 g_unk00936560;
 // GLOBAL: LEGOBATMAN 0x00936540
 extern u16 g_unk00936540;
 // GLOBAL: LEGOBATMAN 0x009363fc
-extern u16 g_unk009363fc;
+extern i16 g_unk009363fc;
 // GLOBAL: LEGOBATMAN 0x00936564
 extern u16 g_unk00936564;
 // GLOBAL: LEGOBATMAN 0x009ce780
@@ -241,7 +241,7 @@ extern u8 g_unk009ce74e;
 // GLOBAL: LEGOBATMAN 0x009ce74f
 extern u8 g_unk009ce74f;
 // GLOBAL: LEGOBATMAN 0x009ce760
-extern u32 g_aabGhostCount;
+extern i32 g_aabGhostCount;
 // GLOBAL: LEGOBATMAN 0x009ce764
 extern Unk005014a0Obj *g_aabGhosts[7];
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -282,7 +282,7 @@ void Unk_005014a0(Unk005014a0World *world) {
       } else if (t == g_unk00936540) {
         c = ~g_unk009ce74e;
         fc = 0xff;
-      } else if (t == g_unk009363fc) {
+      } else if (t == ((u16)g_unk009363fc)) {
         d = ~g_unk009ce74c;
         fd = 0xff;
       } else if (t == g_unk00936564) {
@@ -332,7 +332,7 @@ void Unk_005014a0(Unk005014a0World *world) {
       }
     }
   }
-  for (gi = 0; gi < g_aabGhostCount; gi++) {
+  for (gi = 0; gi < ((u32)g_aabGhostCount); gi++) {
     if (g_aabGhosts[gi] == 0) {
       break;
     }

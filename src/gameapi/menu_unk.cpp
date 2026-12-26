@@ -44,10 +44,17 @@ typedef struct MENUFNINFO_s {
 extern MENUFNINFO MenuInfo[0x64]; // first 0x1f reserved
 // GLOBAL: LEGOBATMAN 0x0099e38c
 i32 MenusUsed = 31;
+f32 MenuTopY = 0.8f;
+// GLOBAL: LEGOBATMAN 0x0099e3c4
+f32 MenuTextScale = 0.5f;
+// GLOBAL: LEGOBATMAN 0x0099e3cc
+f32 MENUDY = -0.10664f;
 // GLOBAL: LEGOBATMAN 0x0099e388
 i32 MenuLanguages = 1;
 // GLOBAL: LEGOBATMAN 0x00ad7352
 static u8 g_unk00ad7352 = 0;
+// GLOBAL: LEGOBATMAN 0x00ad7355
+u8 g_unk00ad7355;
 extern u8 MENUNORMALB;
 extern u8 MENUENTRYR;
 extern u8 MENUWARNG;
@@ -62,6 +69,14 @@ extern char MenuHeader[];
 static u8 MENUHEADERR = 0x7f;
 // GLOBAL: LEGOBATMAN 0x0099e3d5
 static u8 MENUHEADERG = 0xff;
+// GLOBAL: LEGOBATMAN 0x0099e3d7
+u8 g_unk0099e3d7 = 255;
+// GLOBAL: LEGOBATMAN 0x0099e3d9
+u8 g_unk0099e3d9 = 127;
+// GLOBAL: LEGOBATMAN 0x0099e3dc
+f32 dme_sx = 1.0f;
+// GLOBAL: LEGOBATMAN 0x0099e3e0
+f32 dme_sy = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00ad6978
 static i32 header_r = 0;
 // GLOBAL: LEGOBATMAN 0x00ad6984
@@ -276,7 +291,7 @@ void Unk6befa0::Apply() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7294
-extern Unk6befa0 g_unk00ad7294;
+Unk6befa0 g_unk00ad7294;
 
 // FUNCTION: LEGOBATMAN 0x006bf140
 void Unk_006bf140(void) { g_unk00ad7294.Fill(); }
@@ -311,9 +326,9 @@ void Unk_006bf1c0(void) { g_unk00ad7294.Fill(); }
 void Unk_006bf1d0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x00ad72bc
-extern f32 MenuVideoConfirmDuration;
+f32 MenuVideoConfirmDuration;
 // GLOBAL: LEGOBATMAN 0x00ad72c0
-extern i32 MenuVideoConfirmWait;
+i32 MenuVideoConfirmWait;
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x006bf1e0
@@ -551,25 +566,25 @@ const char *Unk_InlineUser_006bed90(i32 *ids) {
 
 extern i32 saveload_slotused[6];
 
+// GLOBAL: LEGOBATMAN 0x00ad7368
 extern i32 memcard_slot;
 
-extern i32 MENUSFX_MENUNOENTRY;
+i32 MENUSFX_MENUNOENTRY = -1;
 
 extern i32 SAVESLOTS;
 
-extern i32 Menu_InHeaderSave;
+i32 Menu_InHeaderSave;
 
-extern int g_Unk0099e390;
-extern int g_Unk0099e394;
-extern int g_Unk0099e398;
-extern int g_Unk0099e39c;
+i32 MENUSFX_MENUMOVE = -1;
+i32 g_unk0099e394 = -1;
+i32 MENUSFX_MENUBACK = -1;
 
 // FUNCTION: LEGOBATMAN 0x006bf590
 void MenuRegisterSoundFX(int a, int b, int c, int d) {
-  g_Unk0099e390 = a;
-  g_Unk0099e394 = b;
-  g_Unk0099e398 = c;
-  g_Unk0099e39c = d;
+  MENUSFX_MENUMOVE = a;
+  g_unk0099e394 = b;
+  MENUSFX_MENUBACK = c;
+  MENUSFX_MENUNOENTRY = d;
 }
 
 // FUNCTION: LEGOBATMAN 0x006bf5c0
@@ -588,15 +603,14 @@ extern "C" void MenuRememberCursor(MENU *menu) {
   }
 }
 
-extern i32 g_menuback_sfx;
 // GLOBAL: LEGOBATMAN 0x00ad7304
-extern i32 MenuA;
+i32 MenuA;
 // GLOBAL: LEGOBATMAN 0x00ad72e8
-extern i32 MenuValidated;
+i32 MenuValidated;
 // GLOBAL: LEGOBATMAN 0x00ad72c8
-extern i32 MenuStopDraw;
+i32 MenuStopDraw;
 // GLOBAL: LEGOBATMAN 0x00ad7300
-extern f32 MenuAlpha;
+f32 MenuAlpha;
 // GLOBAL: LEGOBATMAN 0x00ad7338
 i32 CurrentMenuId;
 typedef void (*MENUEXITFN)(MENU *);
@@ -718,7 +732,7 @@ void BackupMenu(void) {
       level = GameMenuLevel;
     }
     if (MenuSFX == -1) {
-      MenuSFX = g_menuback_sfx;
+      MenuSFX = MENUSFX_MENUBACK;
     }
     MenuAlpha = 0.0f;
     MenuA = 0;
@@ -754,7 +768,7 @@ void BackupMenuNoFn(void) {
     parent->state_b0 = 0;
     parent->state_c0 = 0;
     if (MenuSFX == -1) {
-      MenuSFX = g_menuback_sfx;
+      MenuSFX = MENUSFX_MENUBACK;
     }
     if (level == 0) {
       NudxInput_SetMenuInput(-1);
@@ -790,9 +804,11 @@ i32 MenuResult;
 // GLOBAL: LEGOBATMAN 0x00ad730c
 i32 menu_pulsate_angle;
 // GLOBAL: LEGOBATMAN 0x00ad7314
-extern f32 menu_pulsate;
+f32 menu_pulsate;
 // GLOBAL: LEGOBATMAN 0x00ad734c
 f32 sfx_wait;
+// GLOBAL: LEGOBATMAN 0x00ad7351
+u8 g_unk00ad7351;
 // GLOBAL: LEGOBATMAN 0x0099e3a4
 extern f32 g_menuPromptAlphaMin;
 // GLOBAL: LEGOBATMAN 0x00ad733c
@@ -1086,7 +1102,7 @@ extern i32 memcard_loadstarted;
 
 extern i32 memcard_loadneeded;
 
-extern i32 MenuLoadStarted;
+i32 MenuLoadStarted;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gamemenuall.cpp
@@ -1125,7 +1141,7 @@ extern i32 saveload_savepresent;
 // GLOBAL: LEGOBATMAN 0x00ad742c
 extern i32 memcard_slotsused;
 // GLOBAL: LEGOBATMAN 0x00ad72d4
-extern i32 MenuSaveOccurred;
+i32 MenuSaveOccurred;
 // GLOBAL: LEGOBATMAN 0x00ad7404
 extern i32 memcard_cardchanged;
 // GLOBAL: LEGOBATMAN 0x00ad7320
@@ -1228,7 +1244,7 @@ void MenuEnterAutoSaveCancel(MENU *menu) {
 // GLOBAL: LEGOBATMAN 0x0096901c
 extern i32 g_saveSlotPrev;
 // GLOBAL: LEGOBATMAN 0x00ad72cc
-extern i32 MenuLoadOccurred;
+i32 MenuLoadOccurred;
 // GLOBAL: LEGOBATMAN 0x00ad72f0
 i32 g_unk00ad72f0;
 
@@ -1329,7 +1345,7 @@ void Unk_006c0660(MENU *menu) {
   }
   i32 slot = menu->selected_column - menu->first_column;
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     if (menu->selected_row == 0) {
       if (saveload_slotused[slot] == 0 &&
           saveload_freespace < SAVESIZE_ADDITIONAL) {
@@ -1358,7 +1374,7 @@ extern f32 memcard_formatresult_delay;
 // FUNCTION: LEGOBATMAN 0x006c0740
 void MenuUpdateNotEnoughSpace(MENU *menu) {
   if (menu->confirm_pressed != 0 && menu->selected_row == menu->last_row) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     BackupMenuNoFn();
     NewMenuBatte(0x3f8, 1, -1);
   }
@@ -1368,7 +1384,7 @@ void MenuUpdateNotEnoughSpace(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x006c0780
 void MenuUpdateNoMemoryCard(MENU *menu) {
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     if (menu->selected_row == 0) {
       BackupMenu();
     } else {
@@ -1377,7 +1393,7 @@ void MenuUpdateNoMemoryCard(MENU *menu) {
     }
   }
   if (menu->cancel_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     BackupMenuNoFn();
     NewMenuBatte(0x3f9, 1, -1);
   }
@@ -1401,14 +1417,14 @@ void Unk_006c0800(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x006c0830
 void Unk_006c0830(MENU *menu) {
   if (menu->confirm_pressed != 0)
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
 }
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c0850
 void FUN_006c0850(MENU *menu) {
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     i32 id = (i32)MenuInfo[GameMenu[GameMenuLevel - 1].menu].data[0];
     if (id == 0x3e8) {
       BackupMenuNoFn();
@@ -1449,7 +1465,7 @@ extern i32 memcard_deletestarted;
 // FUNCTION: LEGOBATMAN 0x006c0960
 void MenuUpdateDeleteConfirm(MENU *menu) {
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     if (menu->selected_row == 1) {
       BackupMenu();
     } else {
@@ -1461,7 +1477,7 @@ void MenuUpdateDeleteConfirm(MENU *menu) {
       NewMenuBatte(0x3f7, 0, -1);
     }
   } else if (menu->cancel_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     BackupMenu();
   }
 }
@@ -1487,7 +1503,7 @@ void MenuUpdateDeleting(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x006c0a40
 void MenuUpdateSaveConfirm(MENU *menu) {
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     if (menu->selected_row == 1) {
       BackupMenu();
     } else {
@@ -1499,7 +1515,7 @@ void MenuUpdateSaveConfirm(MENU *menu) {
     }
   } else if (menu->cancel_pressed != 0) {
     BackupMenu();
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
   }
 }
 
@@ -1548,7 +1564,7 @@ void FUN_006c0b70(MENU *menu) {
     NewMenuBatte(0x3f3, 0, -1);
   }
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     BackupMenu();
   }
 }
@@ -1565,7 +1581,7 @@ void FUN_006c0bc0(MENU *menu) {
     if (memcard_savefailed != 0) {
       NewMenuBatte(0x3e8, -1, -1);
     }
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     MenuASCancelFinished = 1;
   }
 }
@@ -1573,8 +1589,6 @@ void FUN_006c0bc0(MENU *menu) {
 void FUN_006c0480(MENU *menu);
 // GLOBAL: LEGOBATMAN 0x00ad33f0
 extern i32 saveload_slotused[6];
-// GLOBAL: LEGOBATMAN 0x00ad7368
-extern i32 g_unk00ad7368;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c0c20
@@ -1584,13 +1598,13 @@ void FUN_006c0c20(MENU *menu) {
     return;
   }
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     if (menu->selected_row == 0) {
-      g_unk00ad7368 = menu->selected_column - menu->first_column;
-      if (saveload_slotused[g_unk00ad7368] != 0) {
+      memcard_slot = menu->selected_column - menu->first_column;
+      if (saveload_slotused[memcard_slot] != 0) {
         NewMenuBatte(0x3f5, 1, -1);
       } else {
-        MenuSFX = g_Unk0099e39c;
+        MenuSFX = MENUSFX_MENUNOENTRY;
       }
     } else if (menu->selected_row == menu->last_row) {
       NewMenuBatte(0x3f9, 1, -1);
@@ -1602,7 +1616,7 @@ void FUN_006c0c20(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x006c0cb0
 void MenuUpdateLoadConfirm(MENU *menu) {
   if (menu->confirm_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     if (menu->selected_row == 1) {
       BackupMenu();
     } else {
@@ -1615,7 +1629,7 @@ void MenuUpdateLoadConfirm(MENU *menu) {
       NewMenuBatte(0x3f6, 0, -1);
     }
   } else if (menu->cancel_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     BackupMenu();
   }
 }
@@ -1660,14 +1674,14 @@ void Unk_006c0df0(MENU *menu) {
     if (menu->selected_row == 0) {
       BackupMenuNoFn();
       BackupMenu();
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
     } else {
       BackupMenu();
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
     }
   } else if (menu->cancel_pressed != 0) {
     BackupMenu();
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
   }
 }
 
@@ -1677,14 +1691,14 @@ void Unk_006c0e40(MENU *menu) {
     if (menu->selected_row == 0) {
       BackupMenuNoFn();
       BackupMenu();
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
     } else {
       BackupMenu();
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
     }
   } else if (menu->cancel_pressed != 0) {
     BackupMenu();
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
   }
 }
 
@@ -1693,7 +1707,7 @@ void Unk_006c0e40(MENU *menu) {
 void FUN_006c0e90(MENU *menu) {
   if (menu->confirm_pressed != 0) {
     if (menu->selected_row == 0) {
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
       if ((i32)MenuInfo[((MENU *)&GameMenu[GameMenuLevel - 1])->menu].data[0] ==
           0x3e8) {
         BackupMenuNoFn();
@@ -1706,19 +1720,19 @@ void FUN_006c0e90(MENU *menu) {
         BackupMenu();
       }
     } else {
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
       BackupMenuNoFn();
       NewMenuBatte(0x3ee, 1, -1);
     }
   } else if (menu->cancel_pressed != 0) {
-    MenuSFX = g_Unk0099e394;
+    MenuSFX = g_unk0099e394;
     BackupMenuNoFn();
     NewMenuBatte(0x3ee, 1, -1);
   }
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad341c
-extern i32 g_unk00ad341c;
+extern i32 saveload_status;
 
 // FUNCTION: LEGOBATMAN 0x006c0f40
 void FUN_006c0f40(MENU *menu) {
@@ -1728,13 +1742,13 @@ void FUN_006c0f40(MENU *menu) {
   case 7:
     if (menu->confirm_pressed != 0) {
       g_unk00ad72e0 = 3;
-      MenuSFX = g_Unk0099e394;
+      MenuSFX = g_unk0099e394;
       BackupMenu();
       return;
     }
     break;
   case 0:
-    if (g_unk00ad341c == 1) {
+    if (saveload_status == 1) {
       g_unk00ad72f4 = 1;
       Menu_LastFlow = 1;
     }
@@ -1755,9 +1769,9 @@ void FUN_006c0f40(MENU *menu) {
 
 extern i32 memcard_autosaveinprogress;
 extern i32 memcard_autosaveneeded;
-extern f32 g_unk00ad73e8;
-extern f32 g_unk00ad739c;
-extern i32 g_unk00ad72e8;
+
+extern f32 memcard_autosavepostdelay;
+
 struct MenuIdxA {
   i16 menu;
   char pad[0xde];
@@ -1766,14 +1780,13 @@ struct MenuIdB {
   i32 id;
   char pad[0x18];
 };
-extern MenuIdxA g_unk00ad69e4[];
-extern MenuIdB g_unk0099e4e0[];
-
-// GLOBAL: LEGOBATMAN 0x00ad7368
-extern i32 g_unk00ad7368;
+struct Unk00ad69e4;
+extern Unk00ad69e4 g_unk00ad69e4[];
+struct MENUFNINFO_s;
+extern MENUFNINFO_s MenuInfo[0x64];
 
 // FUNCTION: LEGOBATMAN 0x006c0fc0
-i32 Unk_006c0fc0(void) { return g_unk00ad7368; }
+i32 Unk_006c0fc0(void) { return memcard_slot; }
 
 // FUNCTION: LEGOBATMAN 0x006c0fd0
 i32 MenuAutosaveBusyCheck(void) {
@@ -1781,10 +1794,11 @@ i32 MenuAutosaveBusyCheck(void) {
   if (i == -1)
     return 0;
   if (memcard_autosaveinprogress == 0 && memcard_autosaveneeded == 0) {
-    if (!(g_unk00ad73e8 > 0.0f) && !(g_unk00ad739c > 0.0f)) {
-      if (g_unk00ad72e8 == 0)
+    if (!(memcard_saveresult_delay > 0.0f) &&
+        !(memcard_autosavepostdelay > 0.0f)) {
+      if (MenuValidated == 0)
         return 0;
-      i32 id = g_unk0099e4e0[g_unk00ad69e4[i].menu].id;
+      i32 id = ((MenuIdB *)&MenuInfo)[((MenuIdxA *)&g_unk00ad69e4)[i].menu].id;
       if (id < 1000)
         return 0;
       if (id >= 1031)
@@ -1797,10 +1811,13 @@ i32 MenuAutosaveBusyCheck(void) {
 // FUNCTION: LEGOBATMAN 0x006c1050
 i32 FUN_006c1050(void) {
   if (memcard_autosaveinprogress == 0 && memcard_autosaveneeded == 0) {
-    if (!(g_unk00ad73e8 > 0.0f) && !(g_unk00ad739c > 0.0f)) {
-      if (g_unk00ad72e8 == 0)
+    if (!(memcard_saveresult_delay > 0.0f) &&
+        !(memcard_autosavepostdelay > 0.0f)) {
+      if (MenuValidated == 0)
         return 0;
-      switch (g_unk0099e4e0[g_unk00ad69e4[g_unk0099e384].menu].id) {
+      switch (((
+          MenuIdB *)&MenuInfo)[((MenuIdxA *)&g_unk00ad69e4)[g_unk0099e384].menu]
+                  .id) {
       case 1001:
       case 1007:
       case 1009:
@@ -1819,62 +1836,62 @@ extern void NuStringTableSetBank(unsigned int value);
 extern void NuStringTableSetFormat(int value);
 extern int NuStringTableLoadCSV(char *filepath, VARIPTR *buf, VARIPTR buf_end,
                                 char *label, char *language);
-extern unsigned short *g_txt_GAMENAME;
+extern u16 *apiGameName;
 extern unsigned short *g_txt_GAMETITLE;
 extern unsigned short *g_txt_GAMESUBTITLE;
-extern unsigned short *g_txt_GEN_YES;
-extern unsigned short *g_txt_GEN_NO;
-extern unsigned short *g_txt_GEN_OK;
-extern unsigned short *g_txt_GEN_CANCEL;
-extern unsigned short *g_txt_GEN_RETRY;
-extern unsigned short *g_txt_GEN_SLOT;
-extern unsigned short *g_txt_GEN_PRESENT;
-extern unsigned short *g_txt_GEN_EMPTY;
-extern unsigned short *g_txt_GEN_NOSPACE;
+extern char *apitxt_YES;
+extern u16 *apitxt_NO;
+extern u16 *apitxt_OK;
+extern char *apitxt_CANCEL;
+extern u16 *apitxt_RETRY;
+extern u16 *apitxt_SLOT;
+extern u16 *apitxt_PRESENT;
+extern char *apitxt_EMPTY;
+extern u16 *apitxt_NOSPACE;
 extern unsigned short *g_txt_GEN_CONTINUE;
-extern unsigned short *g_txt_GEN_SAVEGAME;
-extern unsigned short *g_txt_GEN_LOADGAME;
-extern unsigned short *g_txt_GEN_DELETEGAME;
-extern unsigned short *g_txt_GEN_GAMESAVED;
+
+extern char *apitxt_LOADGAME;
+extern char *apitxt_DELETEGAME;
+extern u16 *apitxt_GAMESAVED;
 extern unsigned short *g_txt_GEN_GAMEOVERWRITTEN;
-extern unsigned short *g_txt_GEN_GAMELOADED;
-extern unsigned short *g_txt_GEN_DELETING;
-extern unsigned short *g_txt_GEN_FORMATTING;
-extern unsigned short *g_txt_GEN_CORRUPTLOAD;
-extern unsigned short *g_txt_GEN_CONFIRMLOAD;
-extern unsigned short *g_txt_GEN_CONFIRMSAVE;
-extern unsigned short *g_txt_GEN_CONFIRMOVERWRITE;
+extern u16 *apitxt_GAMELOADED;
+extern char *apitxt_DELETING;
+extern u16 *apitxt_FORMATTING;
+extern char *g_txt_GEN_CORRUPTLOAD;
+extern char *apitxt_CONFIRMLOAD;
+extern char *apitxt_CONFIRMSAVE;
+extern char *apitxt_CONFIRMOVERWRITE;
 extern unsigned short *g_txt_GEN_DOYOUWANTTOSTART;
-extern unsigned short *g_txt_GEN_DOYOUWANTTOABORT;
-extern unsigned short *g_txt_GEN_DOYOUWANTTOABORTLOAD;
-extern unsigned short *g_txt_GEN_DOYOUWANTTOABORTFORMAT;
+extern char *apitxt_DOYOUWANTTOABORT;
+extern u16 *apitxt_DOYOUWANTTOABORTLOAD;
+extern char *apitxt_DOYOUWANTTOABORTFORMAT;
 extern unsigned short *g_txt_GEN_CONTINUEWITHOUTSAVING;
 extern unsigned short *g_txt_GEN_GAMEOVERWRITING;
-extern unsigned short *g_txt_GEN_NEWSAVE;
+extern u16 *apitxt_NEWSAVE;
 extern unsigned short *g_txt_GEN_CONTINUEWITHOUTLOADING;
 extern unsigned short *g_txt_GEN_COMPLETED;
-extern unsigned short *g_txt_GEN_SELECT;
+extern char *g_txt_GEN_SELECT;
 extern unsigned short *g_txt_GEN_BACK;
 extern unsigned short *g_txt_GEN_VIBRATION;
-extern unsigned short *g_txt_GEN_CONFIRMDELETE;
+extern char *apitxt_CONFIRMDELETE;
 extern unsigned short *g_txt_GEN_PROGRESS;
 extern unsigned short *g_txt_GEN_TIMEPLAYED;
-extern unsigned short *g_txt_GEN_PCPRESSSTART;
+extern char *g_txt_GEN_PCPRESSSTART;
 extern unsigned short *g_txt_GEN_PCPRESSSTARTFE;
-extern unsigned short *g_txt_GEN_PCPRESSSTARTP1;
+extern char *apitxt_PCPRESSSTARTP1;
 extern unsigned short *g_txt_GEN_PCPRESSSTARTP2;
-extern unsigned short *g_txt_GEN_OVERWRITEWARNING;
+extern char *g_txt_GEN_OVERWRITEWARNING;
 extern unsigned short *g_txt_GEN_CONFIRMDISABLESAVE;
-extern unsigned short *g_txt_PC_GAMESAVING;
-extern unsigned short *g_txt_PC_GAMELOADING;
-extern unsigned short *g_txt_PC_FAILEDTOLOAD;
-extern unsigned short *g_txt_PC_FAILEDTOSAVE;
-extern unsigned short *g_txt_PC_FAILEDTOOVERWRITE;
-extern unsigned short *g_txt_PC_NODATAAVAILABLE;
-extern unsigned short *g_txt_PC_AUTOSAVE_ENABLED;
-extern unsigned short *g_txt_PC_FORMATTINGCOMPLETE;
-extern unsigned short *g_txt_PC_DELETECOMPLETE;
-extern unsigned short *g_txt_PC_NOTENOUGHSPACE;
+extern u16 *apitxt_GAMESAVING;
+extern char *apitxt_GAMELOADING;
+extern u16 *apitxt_FAILEDTOLOAD;
+extern u16 *apitxt_FAILEDTOSAVE;
+extern u16 *apitxt_FAILEDTOOVERWRITE;
+extern u16 *apitxt_NODATAAVAILABLE;
+extern char *g_txt_PC_AUTOSAVE_ENABLED;
+extern char *apitxt_FORMATTINGCOMPLETE;
+extern char *apitxt_DELETECOMPLETE;
+extern char *apitxt_NOTENOUGHSPACE;
 extern unsigned short *g_txt_PC_CONTROLLERREMOVED;
 
 struct PrimMtl;
@@ -1888,7 +1905,7 @@ i32 Unk_006c1100(void) { return MenuValidated != 0 ? g_unk00ad72f4 : 0; }
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x006c1110
 i32 Menu_CurrentId(void) {
-  return MenuInfo[g_unk00ad69e4[g_unk0099e384].menu].data[0];
+  return MenuInfo[((MenuIdxA *)&g_unk00ad69e4)[g_unk0099e384].menu].data[0];
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7478
@@ -1922,66 +1939,76 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
   NuStringTableSetBank(2);
   NuStringTableSetFormat(0);
   NuStringTableLoadCSV(filepath, buffer, buffer_end, "LABEL", language);
-  g_txt_GAMENAME = NuStringTableGetByName("GAMENAME");
+  apiGameName = NuStringTableGetByName("GAMENAME");
   g_txt_GAMETITLE = NuStringTableGetByName("GAMETITLE");
   g_txt_GAMESUBTITLE = NuStringTableGetByName("GAMESUBTITLE");
-  g_txt_GEN_YES = NuStringTableGetByName("GEN_YES");
-  g_txt_GEN_NO = NuStringTableGetByName("GEN_NO");
-  g_txt_GEN_OK = NuStringTableGetByName("GEN_OK");
-  g_txt_GEN_CANCEL = NuStringTableGetByName("GEN_CANCEL");
-  g_txt_GEN_RETRY = NuStringTableGetByName("GEN_RETRY");
-  g_txt_GEN_SLOT = NuStringTableGetByName("GEN_SLOT");
-  g_txt_GEN_PRESENT = NuStringTableGetByName("GEN_PRESENT");
-  g_txt_GEN_EMPTY = NuStringTableGetByName("GEN_EMPTY");
-  g_txt_GEN_NOSPACE = NuStringTableGetByName("GEN_NOSPACE");
+  (*(u16 **)&apitxt_YES) = NuStringTableGetByName("GEN_YES");
+  apitxt_NO = NuStringTableGetByName("GEN_NO");
+  apitxt_OK = NuStringTableGetByName("GEN_OK");
+  (*(u16 **)&apitxt_CANCEL) = NuStringTableGetByName("GEN_CANCEL");
+  apitxt_RETRY = NuStringTableGetByName("GEN_RETRY");
+  apitxt_SLOT = NuStringTableGetByName("GEN_SLOT");
+  apitxt_PRESENT = NuStringTableGetByName("GEN_PRESENT");
+  (*(u16 **)&apitxt_EMPTY) = NuStringTableGetByName("GEN_EMPTY");
+  apitxt_NOSPACE = NuStringTableGetByName("GEN_NOSPACE");
   g_txt_GEN_CONTINUE = NuStringTableGetByName("GEN_CONTINUE");
-  g_txt_GEN_SAVEGAME = NuStringTableGetByName("GEN_SAVEGAME");
-  g_txt_GEN_LOADGAME = NuStringTableGetByName("GEN_LOADGAME");
-  g_txt_GEN_DELETEGAME = NuStringTableGetByName("GEN_DELETEGAME");
-  g_txt_GEN_GAMESAVED = NuStringTableGetByName("GEN_GAMESAVED");
+  (*(u16 **)&apitxt_SAVEGAME) = NuStringTableGetByName("GEN_SAVEGAME");
+  (*(u16 **)&apitxt_LOADGAME) = NuStringTableGetByName("GEN_LOADGAME");
+  (*(u16 **)&apitxt_DELETEGAME) = NuStringTableGetByName("GEN_DELETEGAME");
+  apitxt_GAMESAVED = NuStringTableGetByName("GEN_GAMESAVED");
   g_txt_GEN_GAMEOVERWRITTEN = NuStringTableGetByName("GEN_GAMEOVERWRITTEN");
-  g_txt_GEN_GAMELOADED = NuStringTableGetByName("GEN_GAMELOADED");
-  g_txt_GEN_DELETING = NuStringTableGetByName("GEN_DELETING");
-  g_txt_GEN_FORMATTING = NuStringTableGetByName("GEN_FORMATTING");
-  g_txt_GEN_CORRUPTLOAD = NuStringTableGetByName("GEN_CORRUPTLOAD");
-  g_txt_GEN_CONFIRMLOAD = NuStringTableGetByName("GEN_CONFIRMLOAD");
-  g_txt_GEN_CONFIRMSAVE = NuStringTableGetByName("GEN_CONFIRMSAVE");
-  g_txt_GEN_CONFIRMOVERWRITE = NuStringTableGetByName("GEN_CONFIRMOVERWRITE");
+  apitxt_GAMELOADED = NuStringTableGetByName("GEN_GAMELOADED");
+  (*(u16 **)&apitxt_DELETING) = NuStringTableGetByName("GEN_DELETING");
+  apitxt_FORMATTING = NuStringTableGetByName("GEN_FORMATTING");
+  (*(u16 **)&g_txt_GEN_CORRUPTLOAD) = NuStringTableGetByName("GEN_CORRUPTLOAD");
+  (*(u16 **)&apitxt_CONFIRMLOAD) = NuStringTableGetByName("GEN_CONFIRMLOAD");
+  (*(u16 **)&apitxt_CONFIRMSAVE) = NuStringTableGetByName("GEN_CONFIRMSAVE");
+  (*(u16 **)&apitxt_CONFIRMOVERWRITE) =
+      NuStringTableGetByName("GEN_CONFIRMOVERWRITE");
   g_txt_GEN_DOYOUWANTTOSTART = NuStringTableGetByName("GEN_DOYOUWANTTOSTART");
-  g_txt_GEN_DOYOUWANTTOABORT = NuStringTableGetByName("GEN_DOYOUWANTTOABORT");
-  g_txt_GEN_DOYOUWANTTOABORTLOAD =
+  (*(u16 **)&apitxt_DOYOUWANTTOABORT) =
+      NuStringTableGetByName("GEN_DOYOUWANTTOABORT");
+  apitxt_DOYOUWANTTOABORTLOAD =
       NuStringTableGetByName("GEN_DOYOUWANTTOABORTLOAD");
-  g_txt_GEN_DOYOUWANTTOABORTFORMAT =
+  (*(u16 **)&apitxt_DOYOUWANTTOABORTFORMAT) =
       NuStringTableGetByName("GEN_DOYOUWANTTOABORTFORMAT");
   g_txt_GEN_CONTINUEWITHOUTSAVING =
       NuStringTableGetByName("GEN_CONTINUEWITHOUTSAVING");
   g_txt_GEN_GAMEOVERWRITING = NuStringTableGetByName("GEN_GAMEOVERWRITING");
-  g_txt_GEN_NEWSAVE = NuStringTableGetByName("GEN_NEWSAVE");
+  apitxt_NEWSAVE = NuStringTableGetByName("GEN_NEWSAVE");
   g_txt_GEN_CONTINUEWITHOUTLOADING =
       NuStringTableGetByName("GEN_CONTINUEWITHOUTLOADING");
   g_txt_GEN_COMPLETED = NuStringTableGetByName("GEN_COMPLETED");
-  g_txt_GEN_SELECT = NuStringTableGetByName("GEN_SELECT");
+  (*(u16 **)&g_txt_GEN_SELECT) = NuStringTableGetByName("GEN_SELECT");
   g_txt_GEN_BACK = NuStringTableGetByName("GEN_BACK");
   g_txt_GEN_VIBRATION = NuStringTableGetByName("GEN_VIBRATION");
-  g_txt_GEN_CONFIRMDELETE = NuStringTableGetByName("GEN_CONFIRMDELETE");
+  (*(u16 **)&apitxt_CONFIRMDELETE) =
+      NuStringTableGetByName("GEN_CONFIRMDELETE");
   g_txt_GEN_PROGRESS = NuStringTableGetByName("GEN_PROGRESS");
   g_txt_GEN_TIMEPLAYED = NuStringTableGetByName("GEN_TIMEPLAYED");
-  g_txt_GEN_PCPRESSSTART = NuStringTableGetByName("GEN_PCPRESSSTART");
+  (*(u16 **)&g_txt_GEN_PCPRESSSTART) =
+      NuStringTableGetByName("GEN_PCPRESSSTART");
   g_txt_GEN_PCPRESSSTARTFE = NuStringTableGetByName("GEN_PCPRESSSTARTFE");
-  g_txt_GEN_PCPRESSSTARTP1 = NuStringTableGetByName("GEN_PCPRESSSTARTP1");
+  (*(u16 **)&apitxt_PCPRESSSTARTP1) =
+      NuStringTableGetByName("GEN_PCPRESSSTARTP1");
   g_txt_GEN_PCPRESSSTARTP2 = NuStringTableGetByName("GEN_PCPRESSSTARTP2");
-  g_txt_GEN_OVERWRITEWARNING = NuStringTableGetByName("GEN_OVERWRITEWARNING");
+  (*(u16 **)&g_txt_GEN_OVERWRITEWARNING) =
+      NuStringTableGetByName("GEN_OVERWRITEWARNING");
   g_txt_GEN_CONFIRMDISABLESAVE =
       NuStringTableGetByName("GEN_CONFIRMDISABLESAVE");
-  g_txt_PC_GAMESAVING = NuStringTableGetByName("PC_GAMESAVING");
-  g_txt_PC_GAMELOADING = NuStringTableGetByName("PC_GAMELOADING");
-  g_txt_PC_FAILEDTOLOAD = NuStringTableGetByName("PC_FAILEDTOLOAD");
-  g_txt_PC_FAILEDTOSAVE = NuStringTableGetByName("PC_FAILEDTOSAVE");
-  g_txt_PC_FAILEDTOOVERWRITE = NuStringTableGetByName("PC_FAILEDTOOVERWRITE");
-  g_txt_PC_NODATAAVAILABLE = NuStringTableGetByName("PC_NODATAAVAILABLE");
-  g_txt_PC_AUTOSAVE_ENABLED = NuStringTableGetByName("PC_AUTOSAVE_ENABLED");
-  g_txt_PC_FORMATTINGCOMPLETE = NuStringTableGetByName("PC_FORMATTINGCOMPLETE");
-  g_txt_PC_DELETECOMPLETE = NuStringTableGetByName("PC_DELETECOMPLETE");
-  g_txt_PC_NOTENOUGHSPACE = NuStringTableGetByName("PC_NOTENOUGHSPACE");
+  apitxt_GAMESAVING = NuStringTableGetByName("PC_GAMESAVING");
+  (*(u16 **)&apitxt_GAMELOADING) = NuStringTableGetByName("PC_GAMELOADING");
+  apitxt_FAILEDTOLOAD = NuStringTableGetByName("PC_FAILEDTOLOAD");
+  apitxt_FAILEDTOSAVE = NuStringTableGetByName("PC_FAILEDTOSAVE");
+  apitxt_FAILEDTOOVERWRITE = NuStringTableGetByName("PC_FAILEDTOOVERWRITE");
+  apitxt_NODATAAVAILABLE = NuStringTableGetByName("PC_NODATAAVAILABLE");
+  (*(u16 **)&g_txt_PC_AUTOSAVE_ENABLED) =
+      NuStringTableGetByName("PC_AUTOSAVE_ENABLED");
+  (*(u16 **)&apitxt_FORMATTINGCOMPLETE) =
+      NuStringTableGetByName("PC_FORMATTINGCOMPLETE");
+  (*(u16 **)&apitxt_DELETECOMPLETE) =
+      NuStringTableGetByName("PC_DELETECOMPLETE");
+  (*(u16 **)&apitxt_NOTENOUGHSPACE) =
+      NuStringTableGetByName("PC_NOTENOUGHSPACE");
   g_txt_PC_CONTROLLERREMOVED = NuStringTableGetByName("PC_CONTROLLERREMOVED");
 }

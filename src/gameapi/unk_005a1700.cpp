@@ -28,14 +28,15 @@ struct CamResetView {
   u8 pad0[0x218];
   f32 f218, f21c, f220, f224, f228, f22c, f230, f234, f238, f23c;
 };
-extern CamResetView *GameCam;
+struct GAMECAMERA_s;
+extern GAMECAMERA_s *GameCam;
 
 struct GAMECAMERA_s;
 // FUNCTION: LEGOBATMAN 0x005a1720
 void CamResetFloats_005a1720(GAMECAMERA_s *cam_) {
   CamResetView *cam = (CamResetView *)cam_;
   if (cam == 0) {
-    cam = GameCam;
+    cam = ((CamResetView *)GameCam);
   }
   cam->f238 = 0.0f;
   cam->f23c = 0.0f;
@@ -94,8 +95,8 @@ extern u32 g_unk0095f74c;
 static i32 g_unk0095f630 = 10;
 // GLOBAL: LEGOBATMAN 0x0095f634
 static i32 g_unk0095f634 = 15;
-// GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
+// GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
@@ -112,7 +113,7 @@ extern f32 g_unk00851084;
 void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
   CamResetView *cam = (CamResetView *)cam_;
   if (cam == 0) {
-    cam = GameCam;
+    cam = ((CamResetView *)GameCam);
   }
   cam->f228 = 0.0f;
   cam->f22c = 0.0f;
