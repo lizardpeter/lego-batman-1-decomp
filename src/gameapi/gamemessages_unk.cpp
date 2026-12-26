@@ -19,6 +19,7 @@
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/creaturecrate_unk_api.h"
 #include "../batman/players_unk_api.h"
+#include "../batman/unk_004395a0_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -843,8 +844,6 @@ void Detonators_Reset() {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00936f10
-extern CHEAT_s g_unk00936f10[];
 // GLOBAL: LEGOBATMAN 0x00960b00
 extern i32 g_unk00960b00; // the detonator cheat
 
@@ -866,7 +865,7 @@ static DETONATOR_s *Detonator_FindFreeSlot(GameObject_s *obj) {
   if (Detonator != 0) {
     i32 type = ((DETTHROWER_s *)obj)->p54->p24->detonator_type;
     i16 max;
-    if (Cheat_IsOn(&g_unk00936f10[g_unk00960b00]) && type == 0)
+    if (Cheat_IsOn(&Cheat[g_unk00960b00]) && type == 0)
       max = type + 6;
     else
       max = type == 2.0f ? 1 : 3;

@@ -16,6 +16,7 @@
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "unk_004395a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00415b90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -87,7 +88,6 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
 
 struct NUVEC;
 struct CHEAT_s;
-extern CHEAT_s g_unk009370a0;
 
 struct Unk415c20Set {
   char pad0[0x17c];
@@ -167,7 +167,7 @@ EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
 static void FUN_00415ef0(u8 *part) {
   u8 *owner = *(u8 **)(part + 4);
   i32 flags = 0x227;
-  if (owner != NULL && (owner[0x1fc] & 0x80) && Cheat_IsOn(&g_unk009370a0)) {
+  if (owner != NULL && (owner[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[25])) {
     flags = 0x1227;
   }
   u8 *explosion = (u8 *)Detonate((nuvec_s *)(part + 0x88), flags, 0.75f);

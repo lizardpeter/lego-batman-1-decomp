@@ -43,7 +43,6 @@ void Unk_InlineUser_004f28c0(f32 *v, f32 a, i32 i) {
 
 struct CHEAT_s;
 extern i32 g_unk009cceb4;
-extern CHEAT_s g_unk00937280;
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
@@ -59,6 +58,7 @@ struct Unk004f2bc0Slot {
 extern Unk004f2bc0Slot g_unk009cce68[2];
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "unk_004395a0_api.h"
 extern nuvec_s g_unk0095fd38;
 i32 Unk006661b0(char *world, nuhspecial_s *special, char *name);
 
@@ -444,10 +444,6 @@ struct GIZMOBLOWUP_s;
 i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Hint_SetComplete(i32 id);
-// GLOBAL: LEGOBATMAN 0x00937270
-extern CHEAT_s g_unk00937270;
-// GLOBAL: LEGOBATMAN 0x00937290
-extern CHEAT_s g_unk00937290;
 // GLOBAL: LEGOBATMAN 0x009cceb0
 extern i32 g_unk009cceb0;
 // GLOBAL: LEGOBATMAN 0x0095f730
@@ -518,7 +514,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
     if (!(F32(obj, 0x98c) >= 0.5f))
       goto done;
     NuVecRotateY(&dir, &v001, U16(obj, 0x246));
-    if (Cheat_IsOn(&g_unk00937270)) {
+    if (Cheat_IsOn(&Cheat[54])) {
       lo.x = F32(obj, 0x80) - 1.1f;
       lo.y = F32(obj, 0x84) - 1.1f;
       lo.z = F32(obj, 0x88) - 1.1f;
@@ -540,7 +536,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
         if (F32(o, 0x80) < lo.x || F32(o, 0x80) > hi.x || F32(o, 0x88) < lo.z ||
             F32(o, 0x88) > hi.z || F32(o, 0x84) < lo.y || F32(o, 0x84) > hi.y)
           continue;
-        if (g_unk009cceb0 != 0 && Cheat_IsOn(&g_unk00937280) == 0) {
+        if (g_unk009cceb0 != 0 && Cheat_IsOn(&Cheat[55]) == 0) {
           if (NuVecDistSqr((nuvec_s *)(o + 0x80), (nuvec_s *)(obj + 0x80),
                            &tmp) > g_unk00944020)
             continue;
@@ -581,7 +577,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
         if (F32(g, 0x58) < lo.x || F32(g, 0x58) > hi.x || F32(g, 0x60) < lo.z ||
             F32(g, 0x60) > hi.z || F32(g, 0x5c) < lo.y || F32(g, 0x5c) > hi.y)
           continue;
-        if (g_unk009cceb0 != 0 && Cheat_IsOn(&g_unk00937280) == 0) {
+        if (g_unk009cceb0 != 0 && Cheat_IsOn(&Cheat[55]) == 0) {
           if (NuVecDistSqr((nuvec_s *)(g + 0x40), (nuvec_s *)(obj + 0x80),
                            &tmp) > 2.89f)
             continue;
@@ -605,7 +601,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
   } else if (U8(obj, 0x24d) != 0 && ObjLandReady((GameObject_s *)obj) != 0 &&
              (*(u32 *)(PTR(obj, 0x112c) + 8) & ((u32)g_unk0095f730))) {
     U8(obj, 0x9db) = 0x54;
-    if (Cheat_IsOn(&g_unk00937280) && g_unk00961b14 != -1 &&
+    if (Cheat_IsOn(&Cheat[55]) && g_unk00961b14 != -1 &&
         *(i32 *)(PTR(PTR(obj, 0x50), 0xc) + g_unk00961b14 * 4) != 0) {
       U16(obj, 0x9d0) = g_unk00961b14;
       U8(obj, 0x9df) = 2;
@@ -620,7 +616,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
       F32(obj, 0x988) = 4.8f;
     else
       F32(obj, 0x988) = 0.0f;
-    if (Cheat_IsOn(&g_unk00937290))
+    if (Cheat_IsOn(&Cheat[56]))
       FUN_004f2da0(obj);
   }
 done:
@@ -669,7 +665,7 @@ i32 FUN_004f41e0(void) {
 
 // FUNCTION: LEGOBATMAN 0x004f4280
 i32 FUN_004f4280(char *obj) {
-  if (g_unk009cceb4 != 0 && Cheat_IsOn(&g_unk00937280) == 0) {
+  if (g_unk009cceb4 != 0 && Cheat_IsOn(&Cheat[55]) == 0) {
     char *pad = *(char **)(obj + 0x112c);
     if (*(f32 *)(pad + 0x28) > 0.0f)
       *(u16 *)(obj + 0x5a) =

@@ -11,6 +11,7 @@
 #include "gameobject_unk.h"
 #include "menu_unk.h"
 
+#include "../batman/unk_004395a0_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -321,8 +322,6 @@ typedef struct CHEATMENU_s {
 i32 GameAudio_GetSfxId(i32 sfx);
 void Players_UpdateHitPoints(void);
 void BackupMenu(void);
-// GLOBAL: LEGOBATMAN 0x00936f10
-extern CHEAT_s g_unk00936f10[];
 // GLOBAL: LEGOBATMAN 0x00960b08
 i32 g_unk00960b08 = -1;
 // GLOBAL: LEGOBATMAN 0x00960b0c
@@ -353,7 +352,7 @@ void Unk_005ceeb0(CHEATMENU_s *menu) {
         (BonusArea == 0 || !CheatHasFlag(i, 0x200000))) {
       CHEAT_s *cheat = CheatSystem->cheats[i].cheat;
       Cheat_SetOn(cheat, !Cheat_IsOn(cheat), 1);
-      if (g_unk00960b08 != -1 && cheat == &g_unk00936f10[g_unk00960b08])
+      if (g_unk00960b08 != -1 && cheat == &Cheat[g_unk00960b08])
         Players_UpdateHitPoints();
       GameAudio_PlaySfx(0x43, 0, 0, 0);
     } else {
@@ -465,7 +464,7 @@ void MenuDrawExtras(MENU *menu) {
                  g_unk00a9587c ? TTab[*g_unk00a9587c] : "Available To Buy");
       }
       if (!CheatHasFlag(i, 0x2000000) && !CheatHasFlag(i, 0x4000000))
-        NuSPrintf(text, "%s: %s", TTab[*(i16 *)cheat->pad4], number);
+        NuSPrintf(text, "%s: %s", TTab[*cheat->text], number);
     }
     dme_sy = menu->item_scale;
     if ((CheatSystem->cheats[i].cheat->flags & 0x1000000) != 0) {

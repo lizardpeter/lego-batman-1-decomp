@@ -40,6 +40,7 @@
 #include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_00430b90_api.h"
+#include "unk_004395a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0040d270
 static f32 NuFabs(f32 f);
@@ -137,8 +138,6 @@ static i32 FUN_0040d5f0(Group40d5f0 *g, i32 id) {
 }
 
 struct CHEAT_s;
-// GLOBAL: LEGOBATMAN 0x00937300
-extern CHEAT_s g_unk00937300;
 
 struct Slot40d670 {
   void *object;
@@ -160,7 +159,7 @@ static i32 FUN_0040d670(Batarang40d670 *b, void *selected, i32 type) {
   i32 limit = 5;
   if (selected == 0)
     return 0;
-  if (Cheat_IsOn(&g_unk00937300))
+  if (Cheat_IsOn(&Cheat[63]))
     limit = 10;
   if (b->count >= limit) {
     if ((i32)(GameTimer.time_elapsed / (f64)0.2f) ==
@@ -502,7 +501,6 @@ struct BatarangView40e1e0 {
   u8 currentTarget;
 };
 
-extern CHEAT_s g_unk00937320;
 extern WORLDINFO_s *WORLD;
 void Hint_SetComplete(i32 id);
 i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
@@ -513,7 +511,7 @@ void FUN_0040e1e0(char *object, i32 mode) {
   (*(BatarangView40e1e0 **)(object + 0x1148))->inFlight = 1;
   (*(BatarangView40e1e0 **)(object + 0x1148))->currentTarget = 0;
   (*(BatarangView40e1e0 **)(object + 0x1148))->flightTime = 0.0f;
-  f32 scale = Cheat_IsOn(&g_unk00937320) ? 2.0f : 1.0f;
+  f32 scale = Cheat_IsOn(&Cheat[65]) ? 2.0f : 1.0f;
   (*(BatarangView40e1e0 **)(object + 0x1148))->state.velocity.x =
       (f32)(NuSinApprox(*(u16 *)(object + 0x5a)) * 4.0 * scale);
   (*(BatarangView40e1e0 **)(object + 0x1148))->state.velocity.y =
@@ -827,7 +825,6 @@ static void FUN_0040eb00(Unk40eb00Plr *plr, i32 arg) {
 struct numtx_s;
 void FUN_006858d0(numtx_s *m, i32 angle, nuvec_s *axis);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-extern CHEAT_s g_unk00937320;
 
 struct BatarangRicochet40eb80 {
   char pad0[0xd4];
@@ -851,7 +848,7 @@ i32 FUN_0040eb80(BatarangRicochet40eb80 *batarang, nuvec_s *normal) {
   if (batarang == 0 || normal == 0) {
     return 0;
   }
-  u32 step = Cheat_IsOn(&g_unk00937320) ? 25 : 10;
+  u32 step = Cheat_IsOn(&Cheat[65]) ? 25 : 10;
   if (batarang->count > 4) {
     batarang->flags &= ~1u;
     --batarang->count;
@@ -1346,8 +1343,6 @@ i32 g_unk00935884 = 1;
 f32 g_unk00935888 = 3.25f;
 // GLOBAL: LEGOBATMAN 0x00936e70
 extern char *g_unk00936e70;
-// GLOBAL: LEGOBATMAN 0x00937300
-extern CHEAT_s g_unk00937300;
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern i32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f72c
@@ -1470,7 +1465,7 @@ void FUN_0040fc20(GameObject_s *o_) {
           }
         }
         if (*(u8 *)(OB(char *, 0x1148) + 0x188) < 5 ||
-            (Cheat_IsOn(&g_unk00937300) &&
+            (Cheat_IsOn(&Cheat[63]) &&
              *(u8 *)(OB(char *, 0x1148) + 0x188) < 10)) {
           if (FUN_0040d7a0(WORLD, o, 0) && (OB(u32, 0x1fc) & 0x80)) {
             NewBuzzFrames(*(nupad_s **)OB(char *, 0x112c), 1, 0);
@@ -1581,13 +1576,6 @@ struct CHEAT_s;
 f32 SeekValF(f32 current, f32 target, f32 rate);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
 
-// GLOBAL: LEGOBATMAN 0x00937320
-extern CHEAT_s g_unk00937320;
-// GLOBAL: LEGOBATMAN 0x00937350
-extern CHEAT_s g_unk00937350;
-// GLOBAL: LEGOBATMAN 0x00937360
-extern CHEAT_s g_unk00937360;
-
 // Moves a hovering craft toward the point FUN_0040e510 picks for it: steers
 // its velocity, banks and spins it, draws the trail and debris sprays.
 // Returns 1 once it is within 0.25 of the point.
@@ -1616,7 +1604,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
   if (out != 0) {
     *out = pos;
   }
-  rate = Cheat_IsOn(&g_unk00937320) ? 10.0f : 5.0f;
+  rate = Cheat_IsOn(&Cheat[65]) ? 10.0f : 5.0f;
   if (SB_AT(obj, 0x16c, f32) > 1.0f) {
     rate += (SB_AT(obj, 0x16c, f32) - 1.0) * 5.0;
   }
@@ -1628,7 +1616,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
     NuVecSub(&dir, &pos, (nuvec_s *)(obj + 0xc8));
     NuVecNorm(&dir, &dir);
     nuvec_s *vel = (nuvec_s *)(obj + 0xd4);
-    if (Cheat_IsOn(&g_unk00937320)) {
+    if (Cheat_IsOn(&Cheat[65])) {
       NuVecScale(&dir, &dir, 7.5f);
     } else {
       NuVecScale(&dir, &dir, 5.0f);
@@ -1674,7 +1662,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
   NuVecSub(&seg[1], (nuvec_s *)(obj + 0xc8), &offset);
   if (SB_AT(obj, 0x164, char *) != 0 &&
       (info = SB_AT(SB_AT(obj, 0x164, char *), 0x1144, char *)) != 0) {
-    if ((SB_AT(info, 0x14, u8) & 1) && Cheat_IsOn(&g_unk00937350)) {
+    if ((SB_AT(info, 0x14, u8) & 1) && Cheat_IsOn(&Cheat[68])) {
       effect[0] = 0x75;
       amount[0] = 20.0f;
       effect[1] = 0x7d;
@@ -1683,7 +1671,7 @@ i32 FUN_004108c0(char *obj, nuvec_s *out) {
     } else if ((SB_AT(SB_AT(SB_AT(obj, 0x164, char *), 0x1144, char *), 0x14,
                       u8) &
                 0x10) &&
-               Cheat_IsOn(&g_unk00937360)) {
+               Cheat_IsOn(&Cheat[69])) {
       effect[0] = 0x7e;
       amount[0] = 75.0f;
       colour = 0xffffbf00;
@@ -1777,8 +1765,6 @@ f32 g_unk00935890 = 2.0f;
 i32 g_9c34f8;
 // GLOBAL: LEGOBATMAN 0x009c34f8
 i32 g_unk009c34f8;
-// GLOBAL: LEGOBATMAN 0x00937310
-extern CHEAT_s g_unk00937310;
 // GLOBAL: LEGOBATMAN 0x00ac7460
 extern i32 g_unk00ac7460;
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -1909,14 +1895,14 @@ void FUN_00410fe0(char *pl) {
               SB_AT(tgt, 0x140c, u32) |= 2;
             } else if (SB_AT(tgt, 0x140c, u32) & 0x80000000) {
               FUN_004c1a90((JObj *)tgt);
-            } else if (Cheat_IsOn(&g_unk00937310) ||
-                       (Cheat_IsOn(&g_unk00937350) && e->owner != 0 &&
+            } else if (Cheat_IsOn(&Cheat[64]) ||
+                       (Cheat_IsOn(&Cheat[68]) && e->owner != 0 &&
                         Unk410fe0Weapon(e->owner) != 0 &&
                         (SB_AT(Unk410fe0Weapon(e->owner), 0x14, u8) & 1))) {
               g_unk00ac7460 = 1;
               ObjHitObj((GameObject_s *)e->owner, (GameObject_s *)tgt, -1, 0, 0,
                         1);
-            } else if (Cheat_IsOn(&g_unk00937360) && e->owner != 0 &&
+            } else if (Cheat_IsOn(&Cheat[69]) && e->owner != 0 &&
                        Unk410fe0Weapon(e->owner) != 0 &&
                        (SB_AT(Unk410fe0Weapon(e->owner), 0x14, u8) & 0x10)) {
               if (!FreezePlayer((GameObject_s *)tgt, Unk009612e4,

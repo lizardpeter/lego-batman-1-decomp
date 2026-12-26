@@ -83,6 +83,7 @@ void FUN_0048b7b0(char *world, nuvec_s *pos) {
 extern WORLDINFO_s *WORLD;
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
+#include "unk_004395a0_api.h"
 extern ADDGAMEMSG AddGameMsg_Default;
 // The game message callbacks (gameapi/carrying_unk.cpp).
 struct Unk00647b60Obj;
@@ -485,7 +486,6 @@ extern StatusMiniKitRow64 g_unk0093e358[];
 extern i32 g_unk009cca68;
 extern i32 g_unk009c5a04, g_unk009c5a00, g_unk00960b0c;
 struct CHEAT_s;
-extern CHEAT_s g_unk00936f10[];
 void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
 
@@ -570,9 +570,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
       req = ((CoinObjView *)object)->packet->multiplier > 5
                 ? ((CoinObjView *)object)->packet->multiplier
                 : 5;
-    } else if (g_unk00960b0c != -1 &&
-               Cheat_IsOn((CHEAT_s *)(((char *)&g_unk00936f10) +
-                                      g_unk00960b0c * 16))) {
+    } else if (g_unk00960b0c != -1 && Cheat_IsOn(&Cheat[g_unk00960b0c])) {
       req = ((CoinObjView *)object)->packet->multiplier > 3
                 ? ((CoinObjView *)object)->packet->multiplier
                 : 3;
@@ -1247,7 +1245,7 @@ i32 ReleaseHearts(void) {
     missing_hitpoints = 0;
   }
   chance = (missing_hitpoints << 16) / total_hitpoints;
-  if (Cheat_IsOn(&g_unk00937260)) {
+  if (Cheat_IsOn(&Cheat[53])) {
     adjustment = ((i8(*)[4])(*(i8 **)&g_unk00936e68))[g_unk009c59d4][1];
     if (adjustment == 1) {
       chance /= 2;
@@ -1369,7 +1367,7 @@ u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
     amount = 0;
     break;
   }
-  if (Cheat_IsOn(&g_unk00937260)) {
+  if (Cheat_IsOn(&Cheat[53])) {
     i32 m = (*(i8 **)&g_unk00936e68)[g_unk009c59d4 * 4];
     if (m == 1) {
       amount += amount;

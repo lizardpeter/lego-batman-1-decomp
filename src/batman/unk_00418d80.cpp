@@ -621,6 +621,7 @@ void InteractiveDisplayManager::UpdateCamera(nuvec_s &pos, nuvec_s &target) {
 
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
+#include "unk_004395a0_api.h"
 
 struct Unk41a080Sock { // SOCKPOSITION, size 0x38
   u8 b0;
@@ -806,8 +807,6 @@ struct Unk41a080ViewCam {
 extern Unk41a080ViewCam g_unk00936168v;
 
 struct CHEAT_s;
-// GLOBAL: LEGOBATMAN 0x00937270
-extern CHEAT_s g_unk00937270;
 // GLOBAL: LEGOBATMAN 0x00936144
 extern f32 g_unk00936144;
 // GLOBAL: LEGOBATMAN 0x00936148
@@ -1728,7 +1727,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     }
     if (Cheat_PowerUpActive(-1) != 0)
       shake = 0.5f;
-    else if (Cheat_IsOn(&g_unk00937270) != 0 &&
+    else if (Cheat_IsOn(&Cheat[54]) != 0 &&
              ((((Unk41a080Obj *)player) != 0 &&
                ((Unk41a080Obj *)player)->b9db == 0x54) ||
               (((Unk41a080Obj *)player2) != 0 &&

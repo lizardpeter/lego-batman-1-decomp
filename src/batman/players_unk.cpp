@@ -75,6 +75,7 @@
 #include "unk_00415b90_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_00431950_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_005a63c0_api.h"
 #include "unk_005b9e30_api.h"
@@ -1129,8 +1130,6 @@ extern f32 BuildUpScale;
 extern f32 DrawBuildUpTime;
 // GLOBAL: LEGOBATMAN 0x00ab0850
 extern f32 builduptime;
-// GLOBAL: LEGOBATMAN 0x00937030
-extern CHEAT_s g_unk00937030;
 // GLOBAL: LEGOBATMAN 0x00936e3c
 extern f32 g_unk00936e3c;
 // GLOBAL: LEGOBATMAN 0x00936e40
@@ -1580,7 +1579,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             } else if (!(target->flags1fc & 0x80)) {
               if (BonusArea) {
                 coins = *(u16 *)&target->p54->p24->pad2[0];
-              } else if (Cheat_IsOn(&g_unk00937030)) {
+              } else if (Cheat_IsOn(&Cheat[18])) {
                 coins = 350;
               } else if (g_unk00960578 != -1 &&
                          (target->b9db == g_unk00960578 ||
@@ -2315,7 +2314,6 @@ extern JObj *g_unk009cf40c;
 extern i8 (*g_unk00936e68)[4];
 extern i32 g_9c59d4;
 struct CHEAT_s;
-extern CHEAT_s g_unk00937260;
 struct CHEAT_s;
 u64 Cheats_CheckFlags(u64 flags);
 extern f32 g_unk009657e0;
@@ -2543,7 +2541,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
   SetPlayer();
   g_unk0093af74 = 1.0f;
   (*(i32 *)&g_unk009cf40c) = 0;
-  if (Cheat_IsOn((CHEAT_s *)((char *)&g_unk00937260))) {
+  if (Cheat_IsOn(&Cheat[53])) {
     i32 setting = g_unk00936e68[g_9c59d4][3];
     if (setting == 1)
       g_unk0093af74 *= 0.5;
@@ -2673,7 +2671,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
       object->f133c = SeekLinearF(object->f133c, 1.0f, FRAMETIME);
     f32 decay = 1.0f;
     if (object->flicker_time > 0.0f && object->b1fc_7 &&
-        Cheat_IsOn((CHEAT_s *)((char *)&g_unk00937260))) {
+        Cheat_IsOn(&Cheat[53])) {
       i32 setting = g_unk00936e68[g_9c59d4][2];
       if (setting == 1)
         decay = 2.0f;
@@ -4858,8 +4856,6 @@ i32 Players_BothActive() {
   return 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00936f10
-extern CHEAT_s g_unk00936f10[];
 // GLOBAL: LEGOBATMAN 0x00960b08
 extern i32 g_unk00960b08;
 // GLOBAL: LEGOBATMAN 0x00960674
@@ -4904,7 +4900,7 @@ i32 Player_HasDeflectBolts(GameObject_s *object) {
   if (Cheats_CheckFlags(0x80000) != 0)
     return 1;
   if (object->p1144 != 0 && (object->p1144->flags14 & 4) &&
-      g_unk00960b10 != 0 && Cheat_IsOn(&g_unk00936f10[g_unk00960b10]))
+      g_unk00960b10 != 0 && Cheat_IsOn(&Cheat[g_unk00960b10]))
     return 1;
   if (object->f1278 > 0.0f)
     return 1;
@@ -5088,7 +5084,7 @@ i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,
 // FUNCTION: LEGOBATMAN 0x005c30e0
 i32 GetMaxHitPoints(GameObject_s *obj) {
   if (obj->b24c != -1 && g_unk00960b08 != -1 &&
-      Cheat_IsOn(&g_unk00936f10[g_unk00960b08]))
+      Cheat_IsOn(&Cheat[g_unk00960b08]))
     return g_unk00960678;
   return g_unk00960674;
 }
@@ -5105,7 +5101,7 @@ void SetHitPoints(GameObject_s *obj, i32 hp) {
 void Players_UpdateHitPoints(void) {
   i32 maxhp;
   i32 i;
-  if (g_unk00960b08 != -1 && Cheat_IsOn(&g_unk00936f10[g_unk00960b08]))
+  if (g_unk00960b08 != -1 && Cheat_IsOn(&Cheat[g_unk00960b08]))
     maxhp = g_unk00960678;
   else
     maxhp = g_unk00960674;
@@ -5188,7 +5184,7 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00960308
 i32 pause_i_pad = -1;
 // GLOBAL: LEGOBATMAN 0x0096030c
-i32 g_unk0096030c = 0;
+i32 g_unk0096030c = 1;
 
 // FUNCTION: LEGOBATMAN 0x005c3310
 void LoseHitPoints(GameObject_s *obj, i32 count) {

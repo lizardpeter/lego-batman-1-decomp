@@ -23,6 +23,7 @@
 #include "cable_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "players_unk_api.h"
+#include "unk_004395a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00485150
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -271,8 +272,6 @@ extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00ab3988
 extern i32 PLAYERCOUNT;
 struct CHEAT_s;
-// GLOBAL: LEGOBATMAN 0x00936f60
-extern CHEAT_s g_unk00936f60;
 struct APIDEBRISSYS_s;
 
 static __forceinline i32 Unk_DragBombModel() {
@@ -419,7 +418,7 @@ void GizBombGens_Update(void *world_ptr, void *system_ptr, f32 dt) {
                   AddDynamicCreature(model, &position, 0, "dragbomb", NULL,
                                      NULL, 1, NULL, NULL, 0, 0, NULL);
             }
-            if (Cheat_IsOn(&g_unk00936f60)) {
+            if (Cheat_IsOn(&Cheat[5])) {
               AddGameDebris((APIDEBRISSYS_s *)world->p138, 0x40, &position);
               AddGameDebris((APIDEBRISSYS_s *)world->p138, 0x41, &position);
             }

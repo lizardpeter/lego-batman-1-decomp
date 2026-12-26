@@ -1,32 +1,43 @@
 #!/usr/bin/env python3
-"""Where the starting value of each variable src/ defines comes from. Needs orig/LEGOBatmanDemo.exe, not the target's.
+"""Where the starting value of each variable src/ defines comes from. Needs orig/LEGOBatmanGOG.exe and
+orig/LEGOBatmanDemo.exe, not the target's.
 
-    python3 tools/variables.py           writes analysis/LEGOBatman/values.tsv
+    python3 tools/variables.py           writes analysis/LEGOBatman/values.tsv and strings.tsv
     python3 tools/variables.py --check   exits 1 if a value is wrong or the table is out of date
 
 tools/symbols/recorded.tsv, which only a run with the target's exe can extend, has the values of the variables that src/
-defined at the last one. For a value defined since, the demo says what it is (docs/demo.md), and this table keeps its
-hash, so that tools/manifest.py verify can compare src/ with it where there is no demo. Evidence:
+defined at the last one. For a value defined since, GOG's exe says what it is (docs/demo.md), and this table keeps its
+hash, so that tools/manifest.py verify can compare src/ with it where there is no exe. Evidence:
 
     steam   every byte is in a range recorded as zero, or in a constant recorded by its hash
-    partly  some bytes are, the others are the demo's
-    demo    the demo's alone: unconfirmed until it is compared with the target's exe
+    partly  some bytes are, the others are GOG's or the demo's
+    gog     GOG's build has it, which is the 2008 release
+    demo    GOG's has another value, and src/ has the demo's: it is a month newer, and has changes of the target's that
+            GOG's lacks
 
-A value that a recorded range or hash contradicts is refused, whatever the demo has.
+Where src/ gives Steam's build another value than GOG's has, the last column is the hash of GOG's, for the check of that
+build. A string that one of these values points at has its hash in strings.tsv, if the target's records don't. It is GOG's, as
+its address is.
+
+A value that a recorded range or hash contradicts is refused, whatever the others have.
 """
 import struct, sys
 from collections import Counter
 from pathlib import Path
 
+import pefile
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import builds  # noqa: E402
+import gog  # noqa: E402
 import manifest  # noqa: E402
 import match  # noqa: E402
 import reloccheck  # noqa: E402
 from demo_map import EXE, SHA1, Exe  # noqa: E402
 from fetch_originals import digest as file_digest  # noqa: E402
 
-OUT = manifest.VALUES
+OUT, STRINGS = manifest.VALUES, manifest.STRINGS
 DEMO = ROOT / "analysis/LEGOBatmanDemo"
 
 
@@ -60,6 +71,30 @@ class Demo:
         return None
 
 
+class Gog:
+    """GOG's bytes at the target's addresses."""
+
+    def __init__(self):
+        path = ROOT / "orig" / builds.EXES["gog"]
+        if not path.exists() or builds.build_of(path) != "gog":
+            sys.exit(f"variables: {path.relative_to(ROOT)} is missing or not GOG's (docs/setup.md)")
+        self.image = reloccheck.Image(gog.View(pefile.PE(str(path), fast_load=True)))
+
+    def read(self, va, size, slots):
+        """GOG's bytes for the target's [va, va + size), with the target's addresses in the slots; None if it has no
+        such place."""
+        got = self.image.read(va, size)
+        if len(got) != size:
+            return None
+        value = bytearray(got)
+        for off in slots:
+            struct.pack_into("<I", value, off, self.image.pointer(got, off))
+        return value
+
+    def has(self, va, want):
+        return self.image.read(va, len(want)) == want
+
+
 def rows(path):
     lines = [l.split("\t") for l in path.read_text().splitlines() if not l.startswith("#")]
     return [dict(zip(lines[0], l)) for l in lines[1:]]
@@ -83,12 +118,20 @@ def judge(orig, va, value):
     return sum(known), wrong
 
 
-class Judged(manifest.Recorded):
-    """Recorded, asking the demo for what the target's records don't have."""
+def told_strings():
+    """The (address, kind) of what strings.tsv has: this run is here to write it."""
+    return {(int(r["addr"], 16), r["kind"]) for r in rows(STRINGS)} if STRINGS.exists() else set()
 
-    def __init__(self, man, version, demo):
+
+class Judged(manifest.Recorded):
+    """Recorded, asking GOG's exe and the demo for what the target's records don't have."""
+
+    def __init__(self, man, version, theirs, demo):
         super().__init__(man, version)
-        self.demo, self.found, self.untold = demo, {}, set()
+        self.gog, self.demo, self.found, self.untold = theirs, demo, {}, set()
+        self.strings = {}
+        known = manifest.read_consts(version)
+        self.consts = {key: h for key, h in self.consts.items() if key in known or key not in told_strings()}
         for key in self.later:  # what this run is here to write
             self.vars.pop(key)
 
@@ -96,28 +139,55 @@ class Judged(manifest.Recorded):
         got = super().original(va, size, ours, slots)
         if got is not None or (va, size) in self.vars:
             return got
-        value = self.demo.read(va, size)
+        theirs = self.gog.read(va, size, slots)
+        mine = self.mine(ours, va, slots)
+        value, told = theirs, "gog"
+        if theirs is None or mine(theirs) is False:
+            newer = self.from_demo(va, size, slots)
+            if newer is not None and mine(newer):
+                value, told = newer, "demo"
         if value is None:
             self.untold.add(va)
             return None
-        pointers = {}
-        for off in slots:  # the target's address of what the demo's points at
-            to, = struct.unpack_from("<I", value, off)
-            if to and (to := self.demo.target.get(to)) is None:
-                self.untold.add(va)
-                return None
-            struct.pack_into("<I", value, off, to)
-            pointers[off] = to
         known, wrong = judge(self, va, value)
         if wrong:
             return None
-        self.found[va, size] = (value, pointers, "steam" if known == size else "partly" if known else "demo")
+        pointers = {off: struct.unpack_from("<I", value, off)[0] for off in slots}
+        told = "steam" if known == size else "partly" if known else told
+        self.found[va, size] = (value, pointers, told, theirs if theirs is not None and theirs != value else None)
+        return bytearray(value)
+
+    def holds(self, va, want, tag):
+        why = super().holds(va, want, tag)
+        if why and tag in "sw" and (va, tag) not in self.consts and self.gog.has(va, want):
+            self.strings[va, tag] = reloccheck.digest8(want)
+            return None
+        return why
+
+    @staticmethod
+    def mine(ours, va, slots):
+        """Tells whether a value is src/'s, its addresses aside: Checker compares those."""
+        def plain(value):
+            value = bytearray(value)
+            for off in slots:
+                value[off:off + 4] = bytes(4)
+            return value
+        return lambda value: plain(value) == plain(ours)
+
+    def from_demo(self, va, size, slots):
+        value = self.demo.read(va, size)
+        for off in slots if value is not None else ():  # the target's address of what the demo's points at
+            to, = struct.unpack_from("<I", value, off)
+            if to and (to := self.demo.target.get(to)) is None:
+                return None
+            struct.pack_into("<I", value, off, to)
         return value
 
 
 def main():
+    match.set_version("steam")  # else it goes by the exe there is
     man = manifest.load("steam")
-    orig = Judged(man, "steam", Demo())
+    orig = Judged(man, "steam", Gog(), Demo())
     srcs = [p for p in sorted(match.SRC.rglob("*")) if p.suffix in (".c", ".cpp")]
     match.compile_all(srcs)
     tus = [reloccheck.TU(src, match.compile_tu(src)) for src in srcs]
@@ -145,19 +215,22 @@ def main():
             names[va, tu.types[sym][0]] = tu.dem.get(sym.name, sym.name)
     for why in bad:
         print(why)
-    text = "addr\tsize\thash\tpointers\tevidence\tname\n"
-    for (va, size), (value, pointers, evidence) in sorted(orig.found.items()):
+    text = "addr\tsize\thash\tpointers\tevidence\tname\tgog\n"
+    for (va, size), (value, pointers, evidence, theirs) in sorted(orig.found.items()):
         points = ",".join(f"{o:x}:{t:x}" for o, t in sorted(pointers.items()))
         name = reloccheck.data_key(names.get((va, size), ""), "")
-        text += f"{va:08x}\t{size:x}\t{manifest.digest(bytes(value))}\t{points}\t{evidence}\t{name}\n"
-    count = Counter(e for *_, e in orig.found.values())
+        text += f"{va:08x}\t{size:x}\t{manifest.digest(bytes(value))}\t{points}\t{evidence}\t{name}\t{manifest.digest(theirs) if theirs else ''}\n"
+    count = Counter(e for _, _, e, _ in orig.found.values())
     for va in sorted(orig.untold):
-        print(f"{va:08x}: neither the target's records nor the demo tell its value")
+        print(f"{va:08x}: neither the target's records nor GOG's exe nor the demo tell its value")
     print(f"{len(orig.found):,} values the target's records don't have: "
-          + ", ".join(f"{count[k]:,} {k}" for k in ("steam", "partly", "demo")) + f"; {len(bad)} wrong")
-    if "--check" in sys.argv:
-        sys.exit(bool(bad) or (not OUT.exists() or OUT.read_text() != text) and f"{OUT.relative_to(ROOT)} is out of date")
-    OUT.write_text(text)
+          + ", ".join(f"{count[k]:,} {k}" for k in ("steam", "partly", "gog", "demo")) + f"; {len(bad)} wrong")
+    strings = "addr\tkind\thash\n" + "".join(f"{va:08x}\t{tag}\t{h}\n" for (va, tag), h in sorted(orig.strings.items()))
+    for path, new in (OUT, text), (STRINGS, strings):
+        if "--check" not in sys.argv:
+            path.write_text(new)
+        elif not path.exists() or path.read_text() != new:
+            sys.exit(f"{path.relative_to(ROOT)} is out of date")
     return bool(bad)
 
 

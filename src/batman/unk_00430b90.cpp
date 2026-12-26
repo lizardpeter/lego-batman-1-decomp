@@ -21,6 +21,7 @@
 #include "creaturecrate_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "players_unk_api.h"
+#include "unk_004395a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00430b90
 static f32 NuSinApprox(i32 angle);
@@ -44,10 +45,6 @@ struct CHEAT_s;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void Hint_SetComplete(i32 id);
 
-// GLOBAL: LEGOBATMAN 0x009372f0
-extern CHEAT_s g_unk009372f0;
-// GLOBAL: LEGOBATMAN 0x00937230
-extern CHEAT_s g_unk00937230;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00aca574
@@ -67,10 +64,10 @@ i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
     return 0;
   }
   if (obj->p1144 != 0 && (((u8 *)obj->p1144)[0x14] & 1) != 0 &&
-      Cheat_IsOn(&g_unk009372f0) != 0) {
+      Cheat_IsOn(&Cheat[62]) != 0) {
     return 0;
   }
-  if ((obj->flags1fc & 0x80) != 0 && Cheat_IsOn(&g_unk00937230) != 0) {
+  if ((obj->flags1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[50]) != 0) {
     return 0;
   }
   if ((obj->flags140c & 0x80000000) != 0) {

@@ -106,6 +106,7 @@ i32 Unk_InlineUser_NuASin_004fbd40(f32 a) { return NuASin(a); }
 
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
+#include "unk_004395a0_api.h"
 
 #include <stddef.h>
 
@@ -1132,8 +1133,6 @@ struct Entry004919b0 {
 };
 Entry004919b0 *GizTorpMachine_FindNearest(Owner004919b0 *owner, nuvec_s *pos,
                                           f32 *out_dist);
-// GLOBAL: LEGOBATMAN 0x009371d0
-extern CHEAT_s g_unk009371d0;
 // GLOBAL: LEGOBATMAN 0x0093e824
 extern f32 g_unk0093e824;
 // GLOBAL: LEGOBATMAN 0x009c8fe8
@@ -1335,7 +1334,7 @@ void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
     obj->packet->pickup_positions[obj->packet->count] = obj->position;
     ++obj->packet->count;
     obj->packet->pickup_timer = 0.0f;
-  } else if (Cheat_IsOn(&g_unk009371d0) != 0 && (obj->flags1fc & 0x80) != 0 &&
+  } else if (Cheat_IsOn(&Cheat[44]) != 0 && (obj->flags1fc & 0x80) != 0 &&
              obj->cooldown <= 0.0f && obj->dead == 0 &&
              (obj->packet->flags & 2) == 0 && obj->packet->count < maximum &&
              (obj->f54->f24[0x144] & 4) != 0) {
