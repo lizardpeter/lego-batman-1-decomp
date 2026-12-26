@@ -282,7 +282,7 @@ void saveloadASSave(i32 slot, void *buffer, i32 size, u32 hash) {
   savetimer = GetTickCount();
   saveload_status = 11;
   PCSaveSlot(slot, buffer, size, hash);
-  saveload_autosave = slot;
+  g_saveSlotPrev = slot;
   saveload_slotid = slot;
 }
 
@@ -295,7 +295,7 @@ void saveloadASLoad(i32 slot, void *buffer, i32 size) {
   SaveloadPending = 1;
   tick = GetTickCount();
   saveload_slotid = slot;
-  saveload_autosave = slot;
+  g_saveSlotPrev = slot;
   savetimer = tick;
 }
 
@@ -339,7 +339,7 @@ void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
                   const char *icon, const char *title, i32 flags) {
   saveload_getinfo();
   saveload_status = 1;
-  saveload_autosave = -1;
+  g_saveSlotPrev = -1;
 }
 
 void saveloadASSave(i32 slot, void *buffer, i32 size, u32 hash);
@@ -348,10 +348,10 @@ void saveloadASSave(i32 slot, void *buffer, i32 size, u32 hash);
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x0067b740
 i32 saveloadAutoSave(void *buffer, i32 size, u32 hash) {
-  if (saveload_autosave == -1 || saveload_autosave >= 6) {
+  if (g_saveSlotPrev == -1 || g_saveSlotPrev >= 6) {
     return 0;
   }
-  saveloadASSave(saveload_autosave, buffer, size, hash);
+  saveloadASSave(g_saveSlotPrev, buffer, size, hash);
   return 1;
 }
 

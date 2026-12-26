@@ -692,7 +692,6 @@ struct UnkNuSoundMgr {
   void FUN_00535f30();
 };
 extern const char g_unk008a6aa4[];
-extern const float g_unk00851344;
 
 struct Unk5346b0If;
 struct Unk5346b0Vt {
@@ -912,7 +911,7 @@ bool Unk534980Obj::FUN_00534980(int a, int b, int *out) {
 }
 
 extern float g_unk0094eaa8;
-extern float g_unk0094eaac;
+extern float g_nuSoundFadeStart;
 // FUNCTION: LEGOBATMAN 0x005349f0
 static int FUN_005349f0(NUVEC *out, NUVEC *v, int n) {
   NUMTX *m = (NUMTX *)g_unk009e6e20;
@@ -921,15 +920,15 @@ static int FUN_005349f0(NUVEC *out, NUVEC *v, int n) {
     g_unk009e6e20 = (void *)m;
   }
   g_unk0094eaa8 =
-      g_unk0094eaa8 <= g_unk0094eaac ? g_unk0094eaac : g_unk0094eaa8;
+      g_unk0094eaa8 <= g_nuSoundFadeStart ? g_nuSoundFadeStart : g_unk0094eaa8;
   NuVecInvMtxTransform(out, v, m);
   float d = NuVecMagSqr(out);
   if (d > g_unk0094eaa8 * g_unk0094eaa8) {
     return 0;
   }
   d = NuFsqrt(d);
-  if (d > g_unk0094eaac) {
-    d = (g_unk0094eaa8 - d) / (g_unk0094eaa8 - g_unk0094eaac);
+  if (d > g_nuSoundFadeStart) {
+    d = (g_unk0094eaa8 - d) / (g_unk0094eaa8 - g_nuSoundFadeStart);
   } else {
     d = 1.0f;
   }
@@ -945,8 +944,8 @@ void UnkNuSoundMgr::FUN_00534ac0(int i, float *pos, int flag) {
     if (e->obj->vt->query(e->obj, g_unk008a6aa4, &e->obj3d) < 0) {
       return;
     }
-    e->obj3d->vt->f40(e->obj3d, g_unk00851344, imm);
-    e->obj3d->vt->f44(e->obj3d, g_unk00851344, imm);
+    e->obj3d->vt->f40(e->obj3d, 1e9f, imm);
+    e->obj3d->vt->f44(e->obj3d, 1e9f, imm);
     e->obj3d->vt->f48(e->obj3d, 1, imm);
   }
   e->obj3d->vt->f4c(e->obj3d, pos[0], pos[1], pos[2], imm);
@@ -1475,7 +1474,7 @@ void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
   if (h <= -1)
     return;
   ((Unk534940Obj *)&g_nuSoundMgr)
-      ->FUN_00534940(h, (int)pos, chan, g_unk0094eaac, g_unk0094eaa8,
+      ->FUN_00534940(h, (int)pos, chan, g_nuSoundFadeStart, g_unk0094eaa8,
                      scaled_volume);
   if (!r) {
     ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_00534ac0(h, (float *)&local, 1);

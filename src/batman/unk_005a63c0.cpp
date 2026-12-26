@@ -6,6 +6,7 @@
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -326,7 +327,7 @@ void Technos_Reset(Unk5a7010World *world, i32 unused, u32 *mask) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a70e0
-i32 Techno_CheckFlag(TechnoViewWorld *world, TechnoViewTech *techno) {
+i32 GizTechno_CanUseTechno(TechnoViewWorld *world, TechnoViewTech *techno) {
   if (world && techno) {
     u16 flags = techno->type->flags;
     if (flags & 2) {
@@ -340,8 +341,6 @@ i32 Techno_CheckFlag(TechnoViewWorld *world, TechnoViewTech *techno) {
   }
   return 0;
 }
-
-extern f32 g_unk00851344;
 
 struct Unk5a7140Ent {
   char pad0[0x50];
@@ -364,12 +363,12 @@ Unk5a7140Ent *FindNearestTechno(Unk5a7140World *world, f32 *pos,
   Unk5a7140Ent *res = 0;
   Unk5a7140Ent *e = world->ents;
   f32 d;
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   for (i32 i = 0; i < world->count; i++, e++) {
     if (tw != 0) {
       if ((e->flags8b & 2) && (e->flags8b & 1) &&
           *(f32 *)((char *)e + 0x60) != 2000000.0 &&
-          Techno_CheckFlag(tw, (TechnoViewTech *)e))
+          GizTechno_CanUseTechno(tw, (TechnoViewTech *)e))
         d = NuVecDistSqr((nuvec_s *)pos, (nuvec_s *)e->p5c, 0);
       else
         continue;
@@ -459,10 +458,8 @@ struct Unk5a73d0World {
   i32 count;
 };
 
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk5a73d0Player *g_unk00ab3960;
+extern Unk5a73d0Player *Player;
 // GLOBAL: LEGOBATMAN 0x00ab3964
 extern Unk5a73d0Player *g_unk00ab3964;
 
@@ -481,8 +478,6 @@ struct Unk5a7210Obj {
   u32 flags1418; // 0x1418
   char pad141c[0x1648 - 0x141c];
 };
-// GLOBAL: LEGOBATMAN 0x00ab364c
-extern Unk5a7210Obj *g_unk00ab364c;
 
 // FUNCTION: LEGOBATMAN 0x005a7210
 void Technos_EarlyUpdate(Unk5a7010World *world, void *, f32) {
@@ -495,10 +490,10 @@ void Technos_EarlyUpdate(Unk5a7010World *world, void *, f32) {
       t->f74 = 0.0f;
       t->p70 = 0;
     }
-    Unk5a7210Obj *o = g_unk00ab364c;
+    Unk5a7210Obj *o = (Unk5a7210Obj *)((Unk5a7210Obj *)Obj);
     for (i = 0; i < HIGHGAMEOBJECT; i++, o++)
       o->flags1418 &= ~0x2000000;
-    o = g_unk00ab364c;
+    o = (Unk5a7210Obj *)((Unk5a7210Obj *)Obj);
     for (i = 0; i < HIGHGAMEOBJECT; i++, o++) {
       if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && !o->b257 &&
           o->context == LEGOCONTEXT_TECHNO) {
@@ -569,10 +564,11 @@ void Technos_Draw(Unk5a73d0World *world, void *, f32) {
   i32 n, i, a;
   if (ent == 0)
     return;
-  NuFmod(g_unk00a96028, 0.5f);
-  pulse =
-      NuSinApprox((i32)(NuFmod(g_unk00a96028, 0.5f) * 2.0f * 65536.0)) * 0.15f +
-      0.85f;
+  NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
+  pulse = NuSinApprox((i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) *
+                            2.0f * 65536.0)) *
+              0.15f +
+          0.85f;
   for (n = 0; n < world->count; n++, ent++) {
     if (!(ent->flags8b & 2))
       continue;
@@ -611,8 +607,7 @@ void Technos_Draw(Unk5a73d0World *world, void *, f32) {
       }
     }
     if (ent->fc0 > 0.0f) {
-      if (Unk5a73d0_Wants(g_unk00ab3960, ent) ||
-          Unk5a73d0_Wants(g_unk00ab3964, ent)) {
+      if (Unk5a73d0_Wants(Player, ent) || Unk5a73d0_Wants(g_unk00ab3964, ent)) {
         FloorTarget_Draw((WORLDINFO_s *)world, &ent->p5c, ent->s7e, ent->s80,
                          ent->fc0, 1.0f, -1, -1);
       }
@@ -928,11 +923,11 @@ ADDGIZMOTYPE *Technos_RegisterGizmo(i32 type_id) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095f624
-extern GAMECAMERA_s *g_unk0095f624;
+extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 g_unk0095f734;
+extern u32 Unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00960550
 extern u8 g_unk00960550;
 // GLOBAL: LEGOBATMAN 0x00960dfc
@@ -1148,17 +1143,17 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
           return;
         }
         GameAudio_PlaySfx(0xb3, &player->pos, 0, 0);
-        if (!(player->pad->pressed & g_unk0095f734)) {
+        if (!(player->pad->pressed & Unk0095f734)) {
           techno = player->techno;
-          if (Techno_CheckFlag((TechnoViewWorld *)player,
-                               (TechnoViewTech *)techno) &&
+          if (GizTechno_CanUseTechno((TechnoViewWorld *)player,
+                                     (TechnoViewTech *)techno) &&
               techno->in_use) {
             FUN_005a6750((char *)techno, (char *)player);
             return;
           }
         }
         if (player->techno->camera_time > 0.0f) {
-          GameCam_Blend(g_unk0095f624, 0.75f, 0.0f, 1);
+          GameCam_Blend(GameCam, 0.75f, 0.0f, 1);
         }
         Unk5a78f0((Unk5a78f0Obj *)player);
         return;
@@ -1169,7 +1164,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
   }
   radius = (f32)(player->radius + 0.25);
   near_radius = (f32)(radius * 2.5);
-  if (Glow_CanSetTarget((Unk0062bf50 *)player, 0x20)) {
+  if (IsUnk0062bf50Clear((Unk0062bf50 *)player, 0x20)) {
     techno = (TechnoHoldTarget *)FindNearestTechno(
         (Unk5a7140World *)world, &player->reach_pos.x,
         (TechnoViewWorld *)player, &dist);
@@ -1196,7 +1191,8 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
   }
   if (player->fb64 != NULL && player->b82 == 0x20) {
     techno = (TechnoHoldTarget *)FUN_0062c4c0((Unk0062c4c0Obj *)player);
-    if (techno != NULL && player->b24d != 0 && ObjLandReady((char *)player)) {
+    if (techno != NULL && player->b24d != 0 &&
+        ObjLandReady((GameObject_s *)player)) {
       dist = NuVecDistSqr((nuvec_s *)(char *)&player->reach_pos,
                           (nuvec_s *)(char *)&techno->stand_pos, 0);
       if (techno->built && dist < radius * radius &&
@@ -1219,7 +1215,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
           player->techno->player = player;
           player->angle = player->techno->angle;
           if (player->techno->camera_time > 0.0f) {
-            GameCam_Blend(g_unk0095f624, 0.75f, 0.0f, 1);
+            GameCam_Blend(GameCam, 0.75f, 0.0f, 1);
           }
           if (player->player == 0 || player->player == 1) {
             g_unk00a97dbc[player->player] = 0.0f;

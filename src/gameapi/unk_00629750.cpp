@@ -10,6 +10,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+#include "timer_unk.h"
 
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
@@ -417,16 +418,10 @@ void SecurityDoor_SetVisibility(GIZMO *gizmo, i32 visible) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x008510bc
-extern f32 g_unk008510bc;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
-// GLOBAL: LEGOBATMAN 0x00851338
-extern f64 g_unk00851338;
-// GLOBAL: LEGOBATMAN 0x00851370
-extern f64 g_unk00851370;
 // GLOBAL: LEGOBATMAN 0x009f7a44
-extern f32 g_unk009f7a44[];
+extern "C" nuvec_s ShadNorm;
 // GLOBAL: LEGOBATMAN 0x00a94740
 extern char *g_unk00a94740;
 // GLOBAL: LEGOBATMAN 0x00acd774
@@ -479,7 +474,7 @@ static void FUN_00629fa0(char *o) {
   f32 shadow;
   *(f32 *)(o + 0x178) = 0.0f;
   *(f32 *)(o + 0x174) = 0.0f;
-  *(f32 *)(o + 0x17c) = g_unk008510bc;
+  *(f32 *)(o + 0x17c) = 0.4f;
   NuVecRotateY((nuvec_s *)(o + 0x174), (nuvec_s *)(o + 0x174),
                *(u16 *)(o + 0x16a));
   NuVecAdd((nuvec_s *)(o + 0x174), (nuvec_s *)(o + 0x174),
@@ -488,17 +483,16 @@ static void FUN_00629fa0(char *o) {
   shadow = GameShadow(0, (nuvec_s *)(o + 0x174), g_unk009ca98c, -1);
   i = 0;
   *(f32 *)(o + 0x178) = shadow;
-  if (shadow != g_unk00851338) {
-    *(f32 *)(o + 0x178) = shadow + g_unk00851370;
-    FindAnglesZX((nuvec_s *)g_unk009f7a44, (u16 *)(o + 0x18c),
-                 (u16 *)(o + 0x18e));
+  if (shadow != 2000000.0) {
+    *(f32 *)(o + 0x178) = shadow + (f64)0.005f;
+    FindAnglesZX(&ShadNorm, (u16 *)(o + 0x18c), (u16 *)(o + 0x18e));
   }
   *(f32 *)(o + 0x1c0) = 1.0f;
   *(f32 *)(o + 0x1bc) = 0.0f;
   *(i16 *)(o + 0x16e) = 0;
   *(u16 *)(o + 0x16c) = (*(u16 *)(o + 0x16c) & 0xffb3) | 3;
   *(f32 *)(o + 0x190) = 1.0f;
-  FUN_00629950((SECURITYDOOR *)o, (Unk629950World *)g_unk00960894, 1.0f, 1.0f);
+  FUN_00629950((SECURITYDOOR *)o, (Unk629950World *)WORLD, 1.0f, 1.0f);
   pi = (i16 *)(o + 0x160);
   n = 5;
   do {
@@ -941,7 +935,6 @@ struct Unk62acf0World {
   char pad0[0x521c];
   Unk62acf0List *list;
 };
-extern const f32 g_unk00851344;
 
 struct numtx_s;
 struct nuhspecial_s;
@@ -951,12 +944,6 @@ extern SecCharSys_0062b540 *apicharsys;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void SetZeroLights(void);
 void SetLevelLights(void *set, f32 scale);
-extern const f32 g_unk00850fac;
-extern const f32 g_unk008510a4;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 
 struct Unk62adf0AnimPacket {
   u32 data[0x12];
@@ -1047,8 +1034,8 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
   if (sys->doors == NULL || ((Unk62adf0Door *)sys->doors)->type < 0)
     return;
   Unk62adf0Door *door = (Unk62adf0Door *)sys->doors;
-  NuFmod(g_unk00a96020, g_unk00850fac);
-  NuFmod(g_unk00a96028, g_unk008510a4);
+  NuFmod(GameTimer.time_elapsed, 5.0f);
+  NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
   for (i32 i = 0; i < sys->count; i++, door++) {
     Unk62adf0Type *type;
     nuvec_s pos;
@@ -1121,7 +1108,7 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
 // FUNCTION: LEGOBATMAN 0x0062acf0
 Unk62acf0Entry *SecurityDoor_FindNearest(Unk62acf0World *world, nuvec_s *pos,
                                          i32 mode, f32 *out, i32 id1, i32 id2) {
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   Unk62acf0Entry *result;
   Unk62acf0Entry *e;
   Unk62acf0List *list;
@@ -1390,8 +1377,7 @@ extern i32 g_unk0096059c;
 extern i16 ClimbDefault;
 // GLOBAL: LEGOBATMAN 0x00961ae8
 extern i16 DAT_00961ae8;
-// GLOBAL: LEGOBATMAN 0x00851af4
-extern const f32 g_unk00851af4;
+
 // Player in esi (custom convention), door on the stack.
 // FUNCTION: LEGOBATMAN 0x0062b6e0
 static void FUN_0062b6e0(char *pl, char *door) {
@@ -1454,7 +1440,7 @@ static void FUN_0062b6e0(char *pl, char *door) {
     }
   }
   GameAudio_PlaySfx(0x45, 0, 0, 0);
-  NewRumbleAllPlayers(0.0f, g_unk00851af4, 0, 1);
+  NewRumbleAllPlayers(0.0f, 0.2f, 0, 1);
 }
 
 struct Unk62b910Obj {
@@ -1490,10 +1476,6 @@ extern i32 g_unk00960500;
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x008513c0
-extern const f64 g_unk008513c0;
-// GLOBAL: LEGOBATMAN 0x008513a0
-extern const f64 g_unk008513a0;
 
 // FUNCTION: LEGOBATMAN 0x0062b9a0
 void FUN_0062b9a0(Unk62acf0World *world, char *o) {
@@ -1522,7 +1504,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
         return;
       }
       if (playing != 0) {
-        AnimListFrame((CHARACTERMODEL_s *)*(char **)(o + 0x50),
+        AnimListFrame((CHARACTERMODEL_s *)(*(char **)(o + 0x50)),
                       *(i16 *)(o + 0x9d0), 0);
       }
     }
@@ -1532,7 +1514,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
     f32 d;
     f32 rad;
     char *res;
-    if (ObjLandReady(o) != 0) {
+    if (ObjLandReady((GameObject_s *)o) != 0) {
       id2 = g_unk00964b04;
       carry = 1;
     } else if (g_unk00964b04 != -1 &&
@@ -1543,7 +1525,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
       id1 = g_unk00964b04;
       carry = 1;
     }
-    rad = *(f32 *)(o + 0x1dc) + g_unk008513c0;
+    rad = *(f32 *)(o + 0x1dc) + 0.75;
     res = (char *)SecurityDoor_FindNearest(world, (nuvec_s *)(o + 0x19c),
                                            (i32)o, &d, id1, id2);
     if (res == 0) {
@@ -1557,7 +1539,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
         *(u16 *)(res + 0x16c) |= 0x100;
       }
       if (carry != 0) {
-        rad = *(f32 *)(o + 0x1dc) + g_unk008513a0;
+        rad = *(f32 *)(o + 0x1dc) + 0.25;
         rad *= rad;
         if (dist < rad) {
           if (*(u32 *)(*(char **)(o + 0x112c) + 8) & g_unk0095f730) {

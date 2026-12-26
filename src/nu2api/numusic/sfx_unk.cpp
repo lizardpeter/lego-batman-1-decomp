@@ -728,7 +728,7 @@ void fnAudioGroup(NUFPAR *fpar) {
       if (sfx_id == -1) {
         return;
       }
-      group_id = AddSoundGroup(sfx_id);
+      group_id = GroupBuffer_MakeGroup(sfx_id);
       first = 0;
     } else {
       sfx_id = GetSfxId(fpar->word_buf);
@@ -1048,6 +1048,7 @@ f32 MusicVolume = 1.0f;
 i32 g_unk00a28b4c;
 // GLOBAL: LEGOBATMAN 0x00a28b50
 i32 g_unk00a28b50;
+void NuSound3SetStreamVolume(int which, int vol);
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0055a7a0
@@ -3640,7 +3641,7 @@ f32 DebrisGetCycleTime(i32 index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0055fc00
-extern i32 edpp_page_used[];
+extern "C" i32 edpp_page_used[8];
 extern "C" i32 LookupDebrisEffectPageIgnore(char *name, i8 page, i32 ignore) {
   i32 i;
 

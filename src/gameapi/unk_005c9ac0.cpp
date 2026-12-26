@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "gamemsg_unk.h"
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
@@ -186,25 +187,6 @@ void Shards_UpdateBeforeCharacters(void *world_ptr, void *unused, f32 dt) {
   for (i32 i = 0; i < world->shard_count; i++)
     world->shards[i].touched = 0;
 }
-
-typedef struct ADDGAMEMSG_s {
-  char *text;       // 0x00
-  void *position;   // 0x04
-  void *target;     // 0x08
-  f32 scale;        // 0x0c
-  f32 target_scale; // 0x10
-  u8 red;           // 0x14
-  u8 green;         // 0x15
-  u8 blue;          // 0x16
-  u8 alpha;         // 0x17
-  u32 flags;        // 0x18
-  f32 duration;     // 0x1c
-  u32 pad20[(0x4c - 0x20) / 4];
-  u8 b4c;
-  u8 b4d;
-  u8 b4e;
-  u8 b4f;
-} ADDGAMEMSG;
 
 // The part of GameObject_s counted here.
 typedef struct SHARDCOLLECTOR_s {

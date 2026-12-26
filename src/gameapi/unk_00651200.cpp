@@ -152,7 +152,7 @@ static void FUN_00651420(CreditsEntry *e, const char *name, f32 x, f32 y, f32 z,
 struct WORLDINFO_s;
 char *Text_GetLanguagePath(i32 language);
 // GLOBAL: LEGOBATMAN 0x0095eb8c
-extern i32 g_unk0095eb8c; // language
+extern i32 Text_Language; // language
 // GLOBAL: LEGOBATMAN 0x00ad1a58
 CreditsEntry *g_unk00ad1a58; // CreditList
 // GLOBAL: LEGOBATMAN 0x00ad1a5c
@@ -187,25 +187,25 @@ static __forceinline i32 CreditsCheckCondition(NUFPAR *parser) {
     return 2;
   }
   if (NuStrICmp(parser->word_buf, "english_only") == 0) {
-    return g_unk0095eb8c == 2 ? 1 : 2;
+    return Text_Language == 2 ? 1 : 2;
   }
   if (NuStrICmp(parser->word_buf, "american_only") == 0) {
-    return g_unk0095eb8c == 3 ? 1 : 2;
+    return Text_Language == 3 ? 1 : 2;
   }
   if (NuStrICmp(parser->word_buf, "french_only") == 0) {
-    return g_unk0095eb8c == 5 ? 1 : 2;
+    return Text_Language == 5 ? 1 : 2;
   }
   if (NuStrICmp(parser->word_buf, "german_only") == 0) {
-    return g_unk0095eb8c == 4 ? 1 : 2;
+    return Text_Language == 4 ? 1 : 2;
   }
   if (NuStrICmp(parser->word_buf, "italian_only") == 0) {
-    return g_unk0095eb8c == 7 ? 1 : 2;
+    return Text_Language == 7 ? 1 : 2;
   }
   if (NuStrICmp(parser->word_buf, "spanish_only") == 0) {
-    return g_unk0095eb8c == 6 ? 1 : 2;
+    return Text_Language == 6 ? 1 : 2;
   }
   if (NuStrICmp(parser->word_buf, "danish_only") == 0) {
-    return g_unk0095eb8c == 10 ? 1 : 2;
+    return Text_Language == 10 ? 1 : 2;
   }
   return 0;
 }
@@ -230,7 +230,7 @@ void Credits_Load(WORLDINFO_s *world, variptr_u *buffer, variptr_u *end) {
     CreditsTypes[i].colour[3] = CreditsTypes[i].default_colour[3];
   }
   NuStrCpy(filename, "stuff\\text\\");
-  NuStrCat(filename, Text_GetLanguagePath(g_unk0095eb8c));
+  NuStrCat(filename, Text_GetLanguagePath(Text_Language));
   NuStrCat(filename, "_credits.txt");
   g_unk00ad1a58 = (CreditsEntry *)GameBufferAlloc(buffer, end, 24000);
   credit = g_unk00ad1a58;

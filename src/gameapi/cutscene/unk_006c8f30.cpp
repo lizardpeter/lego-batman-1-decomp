@@ -81,7 +81,8 @@ struct ListNodeView {
 static ListNodeView *g_listA_ad74d0 = 0;
 // GLOBAL: LEGOBATMAN 0x00ad7534
 static ListNodeView *g_listB_ad7534 = 0;
-extern i32 g_unk00ad75c4;
+struct CUT_LOCATOR_FUNCTION_ENTRY;
+extern CUT_LOCATOR_FUNCTION_ENTRY *CutSceneLocatorFunctions;
 extern numtx_s g_unk00ad75f0;
 
 // FUNCTION: LEGOBATMAN 0x006c9040
@@ -91,16 +92,17 @@ void Unk_006c9040(void) { g_listA_ad74d0 = 0; }
 void Unk_006c9050(i32 v) {
   g_listA_ad74d0 = 0;
   g_listB_ad7534 = 0;
-  g_unk00ad75c4 = v;
+  CutSceneLocatorFunctions = (CUT_LOCATOR_FUNCTION_ENTRY *)v;
   NuMtxSetIdentity(&g_unk00ad75f0);
 }
 
 struct GMemPool;
+struct GMemPool;
 // GLOBAL: LEGOBATMAN 0x00ad7584
-extern GMemPool *g_unk00ad7584_6c9ca0;
+extern GMemPool *g_Unk00ad7584;
 
 // FUNCTION: LEGOBATMAN 0x006c9080
-void Unk_006c9080(GMemPool *alloc) { g_unk00ad7584_6c9ca0 = alloc; }
+void Unk_006c9080(GMemPool *alloc) { g_Unk00ad7584 = (GMemPool *)alloc; }
 
 // GLOBAL: LEGOBATMAN 0x00ad7520
 i32 g_unk00ad7520;
@@ -999,13 +1001,13 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
       *arena += *count * 4;
       memset((void *)out->data, 0, *count * 4);
     } else {
-      out = (Unk006c9ca0Out *)g_unk00ad7584_6c9ca0->FUN_00589260(
+      out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
           0x10, 1,
           (i32) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn."
                 "cpp",
           0xbb4);
-      out->data = (u32)g_unk00ad7584_6c9ca0->FUN_00589260(
+      out->data = (u32)g_Unk00ad7584->FUN_00589260(
           *count * 4, 1,
           (i32) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn.cpp",

@@ -14,7 +14,7 @@ struct UnkIdObj;
 struct UnkIdSrc;
 struct nuvec_s;
 
-void FUN_00486120(Unk486120View *p);
+void FUN_00486120(GameObject_s *p);
 i32 Unk_HasMatchingListId(UnkIdObj *obj, UnkIdSrc *src);
 u16 GizForces_AngleToForce(nuvec_s *position, GIZFORCE_s *force);
 i32 GizForce_AnimComplete(char *o);

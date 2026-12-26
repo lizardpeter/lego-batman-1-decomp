@@ -85,8 +85,8 @@ void APIObjectDestroy(APIOBJECTSYS_s *system, APIOBJECT *object);
 // the 2000000 heights, the HIGHGAMEOBJECT recount).
 // FUNCTION: LEGOBATMAN 0x005be740
 GameObject_s *AddGameObject() {
-  GameObject_s *object = (GameObject_s *)APIObjectCreate(
-      (APIOBJECTSYS_s *)g_unk00960894->api_object_sys);
+  GameObject_s *object =
+      (GameObject_s *)APIObjectCreate((APIOBJECTSYS_s *)WORLD->api_object_sys);
   if (object != NULL) {
     object->scale = 1.0f;
     object->f152c = 1.0f;
@@ -137,8 +137,8 @@ void RemoveGameObject(GameObject_s *object, i32 unused) {
     rtlDynamicFree(object->dynamic_light_id);
     object->dynamic_light_id = -1;
   }
-  LightingWorldFreeBuf((LightingWorld_s *)object);
-  APIObjectDestroy((APIOBJECTSYS_s *)g_unk00960894->api_object_sys,
+  DestroySnakeBody((LightingWorld_s *)object);
+  APIObjectDestroy((APIOBJECTSYS_s *)WORLD->api_object_sys,
                    (APIOBJECT *)object);
   GameObjectsUnk005be6d0();
 }
@@ -166,9 +166,9 @@ void GameObjectDimensions(GameObject_s *object) {
 
 // FUNCTION: LEGOBATMAN 0x005bea10
 void ScaleGameObject(GameObject_s *object) {
-  if (object->b24c != -1 && g_unk00960894->area != NULL)
-    object->scaled_radius = object->p54->radius2c * object->scale *
-                            g_unk00960894->area->object_scale;
+  if (object->b24c != -1 && WORLD->area != NULL)
+    object->scaled_radius =
+        object->p54->radius2c * object->scale * WORLD->area->object_scale;
   else
     object->scaled_radius = object->p54->radius2c * object->scale;
   object->collision_radius = object->f1530 * object->scale;
@@ -380,7 +380,7 @@ struct GAMECAMERA_s {
 
 // FUNCTION: LEGOBATMAN 0x005bf0f0
 void GameObjectToCameraDistances() {
-  nuvec_s camera = g_unk0095f624->pos;
+  nuvec_s camera = GameCam->pos;
   GameObject_s *object = Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, object++) {
     if ((object->flags1fc & 1) && (object->flags1fc & 0x1000)) {
@@ -636,9 +636,9 @@ extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x00961a88
 extern i16 g_unk00961a88;
 // GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 g_unk009623cc[][7];
+extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x00aa0560
-extern i16 temp_xrot;
+extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aa055c
 extern i16 temp_zrot;
 // GLOBAL: LEGOBATMAN 0x00ab056c
@@ -757,7 +757,7 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
       (object->character_data->game_character->flags14c & 0x2000) != 0 &&
       !vehicle) {
     if (object->surface >= 0 && object->surface < 0x20 &&
-        (g_unk009623cc[object->surface][0] & 0x200) != 0)
+        (ClimbTypes[object->surface][0] & 0x200) != 0)
       surface_slide = 1;
     else if (g_unk009604f8 != -1 && object->character_context == g_unk009604f8)
       surface_slide = 1;
@@ -980,12 +980,11 @@ void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
   object->velocity = object->reset_velocity;
   InitSurfaceInfo(object);
   if (set_on_surface != 0)
-    SetObjOnSurface((Unk5f8e80View *)object, 0);
+    SetObjOnSurface((GameObject_s *)object, 0);
   if (path_info != NULL)
     *(AIPATHINFO *)((u8 *)object + 0x3e8) = *path_info;
   else
-    AISysGetCharacterPathPos((AISYS *)g_unk00960894->aiSys2bf8,
-                             (APIOBJECT_s *)object,
+    AISysGetCharacterPathPos((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)object,
                              (AIPACKET *)object->process290, 0xff, 1);
 }
 
@@ -1114,7 +1113,7 @@ void UpdateLastSafePosition(GameObject_s *object) {
       } else {
         object->fall_recovery_timer = 0.0f;
       }
-      if (g_unk00960894->current_level->flags & 0x40000)
+      if (WORLD->current_level->flags & 0x40000)
         object->last_safe_position = object->position;
     }
   }
@@ -1177,8 +1176,7 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
   if (g_unk00aca8f8 != 0)
     return NULL;
   BoltTypeKw_s *bolt =
-      bolt_id != -1 ? BoltType_FindByID(bolt_id, (BTWorld_s *)g_unk00960894)
-                    : NULL;
+      bolt_id != -1 ? BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD) : NULL;
   f32 nearest_distance = range_squared;
   GameObject_s *best = NULL;
   nuvec_s min;
@@ -1244,11 +1242,11 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
       continue;
     if (any_side == 0 && (object->b1fc & 0x80) &&
         !(target->flags1414 & 0x2000000) &&
-        !(((Unk_WorldApiObjSys *)g_unk00960894->api_object_sys)
+        !(((Unk_WorldApiObjSys *)WORLD->api_object_sys)
               ->line_of_sight[object->b259] &
           ((unsigned __int64)1 << target->b259)))
       continue;
-    if (SpecialMove_VictimIgnoreAttacks((char *)target))
+    if (SpecialMove_VictimIgnoreAttacks((GameObject_s *)target))
       continue;
     if (target->v80.x < min.x || target->v80.x > max.x ||
         target->v80.z < min.z || target->v80.z > max.z)

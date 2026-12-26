@@ -112,7 +112,7 @@ void Unk_00674dc0(void) {}
 struct PortalRefOut;
 struct RiaScene;
 struct WORLDINFO_s;
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00674dd0
 i32 SpecialSfxLoad(char *path, SpecialSfxWorld *world) {
@@ -205,7 +205,7 @@ struct SpecialSfxScene {
 
 i32 GetAnimDirection(NUINSTANIM *animation);
 
-#define SPECIALSFX_WORLD ((SpecialSfxWorld *)g_unk00960894)
+#define SPECIALSFX_WORLD ((SpecialSfxWorld *)WORLD)
 
 // FUNCTION: LEGOBATMAN 0x00675030
 i32 FUN_00675030(i32 special_index) {

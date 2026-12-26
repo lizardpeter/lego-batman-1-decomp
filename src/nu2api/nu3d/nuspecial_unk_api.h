@@ -49,7 +49,7 @@ extern "C" f32 NuQFntBaseline(vufnt_s *font);
 extern "C" void NuQFntSet(vufnt_s *font);
 extern "C" void NuQFntSetScale(vufnt_s *font, f32 x_scale, f32 y_scale);
 extern "C" void NuQFntSetColour(vufnt_s *font, u32 colour);
-extern "C" f32 NuQFntPrintLenV(QFntUtf8Unk *font, const char *fmt, char *args);
+extern "C" f32 NuQFntPrintLenV(vufnt_s *font, const char *fmt, char *args);
 extern "C" void NuQFntMoveRS(void *stream, vufnt_s *font, f32 x, f32 y, f32 z);
 extern "C" void NuQFntSetScale2d(vufnt_s *font, f32 x_scale, f32 y_scale);
 void Unk_00711090(i32);

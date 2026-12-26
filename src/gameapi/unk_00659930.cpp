@@ -8,6 +8,8 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "gameapi_types.h"
+#include "gamemsg_unk.h"
+#include "timer_unk.h"
 #include <stdlib.h>
 
 #include "../batman/aiconditions_unk_api.h"
@@ -80,7 +82,7 @@ struct Unk00659cc0Data {
 typedef void *(*Unk00659cc0Fn)(void *, void *);
 extern Unk00659cc0Fn g_unk00ad1d58;
 extern i32 obstacle_gizmotype_id;
-extern Unk00659cc0World *g_unk00960894;
+extern Unk00659cc0World *WORLD;
 
 struct Unk659c10Inner {
   char pad0[0x84];
@@ -255,11 +257,10 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
     dst = (void **)&out;
   }
   if (g_unk00ad1d58 == 0 || (*dst = g_unk00ad1d58(a, data)) != 0) {
-    if (GizmoGetOutput(
-            (GIZMOSYS_s *)g_unk00960894->gizmoSys,
-            (GIZMO_s *)GizmoFindByData((GIZMOSYS_s *)g_unk00960894->gizmoSys,
-                                       obstacle_gizmotype_id, data),
-            0, 1) == 0 ||
+    if (GizmoGetOutput((GIZMOSYS_s *)WORLD->gizmoSys,
+                       (GIZMO_s *)GizmoFindByData((GIZMOSYS_s *)WORLD->gizmoSys,
+                                                  obstacle_gizmotype_id, data),
+                       0, 1) == 0 ||
         data->f_c4 != 0) {
       return 1;
     }
@@ -436,21 +437,6 @@ struct Unk65a100Input {
   char pad0[8];
   u32 f8;
 };
-struct Unk65a100Msg {
-  char *text;
-  nuvec_s *position;
-  void *target;
-  f32 scale;
-  f32 target_scale;
-  u8 red;
-  u8 green;
-  u8 blue;
-  u8 alpha;
-  u32 flags;
-  u32 p1c, p20, p24, p28, p2c, p30, p34, p38, p3c, p40, p44, p48;
-  u8 b4c, b4d, b4e;
-  u8 b4f;
-};
 struct Unk65a100Obstacle {
   char pad0[0x94];
   u32 f94;
@@ -473,15 +459,13 @@ extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x009618ac
 extern u16 g_unk009618ac;
 // GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 g_unk00a9602c;
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
+extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x0095eb6c
-extern char *g_unk0095eb6c;
+extern char *txt_UNKNOWN;
 // GLOBAL: LEGOBATMAN 0x00960c98
-extern Unk65a100Msg AddGameMsg_Default;
+extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00960694
 extern u8 g_unk00960694[][3];
 // GLOBAL: LEGOBATMAN 0x00ab06d4
@@ -509,7 +493,7 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
     }
   } else if ((obj->f1fc & 0x80) == 0 ||
              (obj->f54->f24->flags13c & 0x800000) == 0 ||
-             ObjLandReady((char *)obj) == 0 ||
+             ObjLandReady((GameObject_s *)obj) == 0 ||
              (CInfo[obj->b9db].flags & 0x2000)) {
     e->timer = 0.0f;
   } else {
@@ -526,7 +510,7 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
     }
     i32 both = Players_BothActive();
     if (obj->b24d != 0 &&
-        (!both || (i32)(g_unk00a9602c & 1) == (i32)obj->b24c)) {
+        (!both || (i32)(PickupFlickerFrame & 1) == (i32)obj->b24c)) {
       nuvec_s a;
       nuvec_s b;
       a.x = obj->f5c;
@@ -541,11 +525,10 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
           void *prev = e->timer > 0.0f ? e->obstacle : 0;
           f32 dist;
           NuVecAdd(&e->pos, &a, &b);
-          if (!GizSpinner_Find((WORLDINFO_s *)g_unk00960894, &e->pos, 1)) {
+          if (!GizSpinner_Find((WORLDINFO_s *)WORLD, &e->pos, 1)) {
             Unk65a100Obstacle *ob =
                 (Unk65a100Obstacle *)GizObstacle_FindNearest(
-                    (GIZOBSTACLESYS_s *)((Unk65a100World *)g_unk00960894)
-                        ->obstacles,
+                    (GIZOBSTACLESYS_s *)((Unk65a100World *)WORLD)->obstacles,
                     &e->pos, (GameObject_s *)obj, &dist, 7);
             e->obstacle = ob;
             if (ob && (ob->f94 & g_unk00ab06d4) &&
@@ -574,8 +557,8 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
         ratio = e->timer / (f64)0.1f;
       }
       if (ratio > 0.0f) {
-        Unk65a100Msg msg = AddGameMsg_Default;
-        msg.text = g_unk00a95800 ? g_unk00a95800 : g_unk0095eb6c;
+        ADDGAMEMSG msg = AddGameMsg_Default;
+        msg.text = g_unk00a95800 ? g_unk00a95800 : txt_UNKNOWN;
         msg.position = &e->pos;
         msg.scale = 2.5f;
         msg.flags = 0x87;
@@ -586,10 +569,13 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
         msg.red = g_unk00960694[obj->b24c][0];
         msg.green = g_unk00960694[obj->b24c][1];
         msg.blue = g_unk00960694[obj->b24c][2];
-        u8 s = (u8)(i32)(NuSinApprox((u16)(i32)(NuFmod(g_unk00a96028, 0.5f) *
-                                                2.0f * 65536.0)) *
-                             48.0 +
-                         80.0);
+        u8 s =
+            (u8)(i32)(NuSinApprox(
+                          (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
+                                            0.5f) *
+                                     2.0f * 65536.0)) *
+                          48.0 +
+                      80.0);
         msg.alpha = (u8)(i32)(s * ratio);
         AddGameMsg((ADDGAMEMSG_s *)&msg);
       }
@@ -934,8 +920,8 @@ void PushCode(PushObj *object, i32 allow_push) {
         PushSpinner *spinner;
         if (g_unk009604b4 != -1 &&
             (spinner = (PushSpinner *)GizSpinner_Find(
-                 (WORLDINFO_s *)g_unk00960894, &object->collision_position,
-                 1)) != NULL) {
+                 (WORLDINFO_s *)WORLD, &object->collision_position, 1)) !=
+                NULL) {
           if (spinner->room_index == -1 && spinner->spin_timer <= 0.0f) {
             i32 i;
             for (i = 0; i < 8; i++) {
@@ -954,7 +940,8 @@ void PushCode(PushObj *object, i32 allow_push) {
                 object->takeover_start_angle = wall_angle;
               }
               FastWeaponIn((GameObject_s *)object, 0);
-              AiSetAlert((AiAlertObj *)object, &object->collision_position, 0);
+              AlertSurroundingCreatures((AiAlertObj *)object,
+                                        &object->collision_position, 0);
               if (object->spinner->baa & 0x80) {
                 GameCam_Blend(NULL, 1.0f, 0.0f, 1);
               }
@@ -965,7 +952,7 @@ void PushCode(PushObj *object, i32 allow_push) {
           }
         } else if (g_unk009604bc != -1) {
           PushObstacle *obstacle = (PushObstacle *)GizObstacle_FindNearest(
-              (GIZOBSTACLESYS_s *)((Unk65a100World *)g_unk00960894)->obstacles,
+              (GIZOBSTACLESYS_s *)((Unk65a100World *)WORLD)->obstacles,
               &object->collision_position, (GameObject_s *)object, &distance,
               7);
           if (obstacle != NULL && distance < 5.0625f &&
@@ -983,7 +970,8 @@ void PushCode(PushObj *object, i32 allow_push) {
             }
             FastWeaponIn((GameObject_s *)object, 0);
             GameCam_Blend(NULL, 0.5f, 0.0f, 1);
-            AiSetAlert((AiAlertObj *)object, &object->collision_position, 0);
+            AlertSurroundingCreatures((AiAlertObj *)object,
+                                      &object->collision_position, 0);
           }
         }
       } else if (object->supporting_platform_id == -1 &&
@@ -1052,7 +1040,7 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
     if (FUN_00659cc0(object, (Unk00659cc0Data *)object->obstacle,
                      (void **)&can_push)) {
-      if (FUN_0065f4b0((char *)g_unk00960894, &object->collision_position,
+      if (FUN_0065f4b0((char *)WORLD, &object->collision_position,
                        &path_distance, NULL, g_unk00ad1fd8, &path) != NULL &&
           path_distance < (f64)0.2f) {
         object->p1578 = path;
@@ -1159,12 +1147,13 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
     if (stopped) {
       PushObstacle *obstacle = (PushObstacle *)GizObstacle_FindNearest(
-          (GIZOBSTACLESYS_s *)((Unk65a100World *)g_unk00960894)->obstacles,
+          (GIZOBSTACLESYS_s *)((Unk65a100World *)WORLD)->obstacles,
           &object->collision_position, (GameObject_s *)object, &distance, 7);
       if (obstacle != NULL && distance < 6.25) {
         object->obstacle = obstacle;
         GameCam_Blend(NULL, 0.5f, 0.0f, 1);
-        AiSetAlert((AiAlertObj *)object, &object->collision_position, 0);
+        AlertSurroundingCreatures((AiAlertObj *)object,
+                                  &object->collision_position, 0);
       } else if (ParticlesPerSecond(3.0f, FRAMETIME) > 0) {
         NewBuzzFrames(object->pad->pad, 1, 0);
       }

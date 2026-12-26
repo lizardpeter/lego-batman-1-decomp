@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -45,7 +46,6 @@ static i32 MissionMenuSelection;   // 0x009cb024
 static f32 MissionIconTargetX[20]; // 0x009cafd0
 static f32 MissionIconX[20];       // 0x009caf80
 
-struct TIMER;
 struct MENU;
 extern u8 LevLock[];
 extern f32 LevTime[];
@@ -60,7 +60,7 @@ void MenuReset(void);
 __declspec(noinline) void EndMissionsMenu() {
   LevLock[3] = 1;
   LevTime[3] = 0.6f;
-  MenuRememberCursor((menu_s *)&GameMenu[g_unk0099e384]);
+  MenuRememberCursor((MENU_s *)&GameMenu[g_unk0099e384]);
   MenuReset();
   ResetTimer((TIMER_s *)&JoinInTimer, 0.0f);
 }
@@ -112,7 +112,6 @@ struct MS_SYS {
 };
 extern MS_SYS *MissionSys;
 extern i32 menu_flash;
-extern f32 g_unk00a96020;
 extern f32 g_unk00a95fd0;
 extern char **TTab;
 extern i16 g_unk009cd70c;
@@ -130,9 +129,9 @@ struct MS_LDATA {
   u8 pad[0x150];
 };
 // GLOBAL: LEGOBATMAN 0x00aca818
-extern u8 MissionPacket[]; // [0..1] active_player, [2..3] selected
-#define MissionActivePlayer MissionPacket
-#define MissionSelected(i) MissionPacket[(i) + 2]
+extern u8 HubMissionActive0[]; // [0..1] active_player, [2..3] selected
+#define MissionActivePlayer HubMissionActive0
+#define MissionSelected(i) HubMissionActive0[(i) + 2]
 // GLOBAL: LEGOBATMAN 0x0095f778
 extern u32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
@@ -303,7 +302,7 @@ f32 MissionBestTimeScale = 0.5f;
 // GLOBAL: LEGOBATMAN 0x0093e9e4
 extern f32 HubEpisodeTitleY;
 // GLOBAL: LEGOBATMAN 0x009437e8
-extern f32 g_unk009437e8; // drop-in alpha
+extern f32 MissionDropInAlpha; // drop-in alpha
 // GLOBAL: LEGOBATMAN 0x00943810
 extern f32 g_unk00943810; // player icon size
 // GLOBAL: LEGOBATMAN 0x00943814
@@ -395,11 +394,11 @@ void MenuDrawMissions(MENU *menu) {
       }
     }
   }
-  size = MissionActivePlayer[0] ? 1.0f : g_unk009437e8;
+  size = MissionActivePlayer[0] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(HubFreePlayModel[0], Player[0] ? Player[0]->icon_name : 0,
                -g_unk00943814, STATSPOSY, 0.0f, g_unk00943810, 0x85, size, size,
                1, 0);
-  size = MissionActivePlayer[1] ? 1.0f : g_unk009437e8;
+  size = MissionActivePlayer[1] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(HubFreePlayModel[1], Player[1] ? Player[1]->icon_name : 0,
                g_unk00943814, STATSPOSY, 0.0f, g_unk00943810, 0x84, size, size,
                1, 0);
@@ -443,14 +442,14 @@ struct MENU {
 struct WORLDINFO_s;
 void PlaySfx(char *name, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x00960894
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ab088c
 extern i32 BonusWinFlag;
 
 // FUNCTION: LEGOBATMAN 0x004b7640
 void MenuUpdateEndMission(MENU *menu) {
   if (menu->menu_time >= 5.0f) {
-    CompleteLevel(g_unk00960894);
+    CompleteLevel(WORLD);
   } else if (menu->menu_time >= 1.5f && BonusWinFlag == 0) {
     PlaySfx("Victory", 0);
     BonusWinFlag = 1;
@@ -466,7 +465,7 @@ void MenuDrawEndMission(MENU *menu) {
     return;
   }
   if (MissionSys->state == 2) {
-    if ((f64)NuFmod(g_unk00a96020, 0.3f) < (f64)0.2f) {
+    if ((f64)NuFmod(GameTimer.time_elapsed, 0.3f) < (f64)0.2f) {
       index = MissionSys->active_mission->index;
       remaining = (f32)(i32)MissionSys->missions[index].time - g_unk00a95fd0;
       if (remaining < 0.0f) {

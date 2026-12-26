@@ -26,7 +26,7 @@ struct Unk0058f4b0Set {
 extern RTL_LIGHT *g_Unk00a37420;
 
 extern GMemPool *g_unk02a125cc;
-extern signed char g_unk02a125bf;
+extern char Placeable_CurrentLedFile;
 extern f32 g_unk0095e228;
 struct Unk58f350IV3 {
   i32 a, b, c;
@@ -82,7 +82,7 @@ static inline Unk58f350Light *rtlAlloc(void) {
 
 // FUNCTION: LEGOBATMAN 0x0058f350
 Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
-  i32 slot = g_unk02a125bf;
+  i32 slot = Placeable_CurrentLedFile;
   if (slots[slot] == 0) {
     slots[slot] = (RTL_LIGHT *)g_unk02a125cc->FUN_00589260(
         0x6fac, 1,
@@ -123,7 +123,7 @@ Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
     light->b7a = -1;
     light->b7b = 0;
     light->chain = ((Unk58f350Set *)g_Unk00a37420)->lights;
-    light->slot = g_unk02a125bf;
+    light->slot = Placeable_CurrentLedFile;
   }
   return light;
 }

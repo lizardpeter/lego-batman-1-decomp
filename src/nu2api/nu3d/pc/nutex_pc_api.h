@@ -40,7 +40,7 @@ void Unk_006e5ef0(void *, i32, i32 *);
 extern "C" void NuTexCreatePS(nunativetex_s *tex);
 extern "C" void NuTexDestroyPS(nunativetex_s *tex);
 i32 NuTexUnk006e6220(i32, i32);
-extern "C" i32 NuTexReserve(i32);
+extern "C" i32 NuTexUnk006e6230(i32);
 void NuTexUnk006e6240(i32);
 extern "C" void NuTexInitExPS(variptr_u *);
 void NuTexUnk006e6310(void *, void *, f32, f32, f32, f32, f32);

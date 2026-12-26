@@ -3,6 +3,7 @@
 
 #include "../../../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct AIANTINODE;
 struct AIAREA_s;
 struct AICONDITION_s;
@@ -64,21 +65,21 @@ extern "C" i32 RowMoveTowards(AIGROUP *group, AIROW *row, AIROW *previous,
                               APIOBJECT_s *leader);
 void FUN_006ae860(AISYS *system, AIPACKET *packet, APIOBJECT_s *object,
                   i32 checks);
-extern "C" void AILocatorSet_AssignNearestLocator(Unk6af2e0Obj *obj,
-                                                  Unk6af250Arg *arg,
-                                                  Unk6af2e0Ent *ent, f32 r,
+extern "C" void AILocatorSet_AssignNearestLocator(AISYS_s *obj,
+                                                  AILOCATORSET_s *arg,
+                                                  GameObject_s *ent, f32 r,
                                                   nuvec_s *pos, nuvec_s *pos2,
-                                                  f32 radius, i32 flag);
-extern "C" void AILocatorSet_AssignFurthestLocator(Unk6af2e0Obj *obj,
-                                                   Unk6af250Arg *arg,
-                                                   Unk6af2e0Ent *ent, f32 r,
+                                                  f32 radius, int flag);
+extern "C" void AILocatorSet_AssignFurthestLocator(AISYS_s *obj,
+                                                   AILOCATORSET_s *arg,
+                                                   GameObject_s *ent, f32 r,
                                                    nuvec_s *pos, nuvec_s *pos2,
-                                                   f32 radius, i32 flag);
-extern "C" void AILocatorSet_AssignRandomLocator(Unk6af2e0Obj *obj,
-                                                 Unk6af250Arg *arg,
-                                                 Unk6af2e0Ent *ent, f32 r,
+                                                   f32 radius, int flag);
+extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj,
+                                                 AILOCATORSET_s *arg,
+                                                 GameObject_s *ent, f32 r,
                                                  nuvec_s *pos, f32 radius,
-                                                 i32 flag);
+                                                 int flag);
 i32 BugPitPosInCylinder(BugPitPos *pos, BugPitCyl *cyl);
 i32 FUN_006b2650(AISYS_s *system, AISCRIPTPROCESS_s *processor,
                  AIPACKET_s *packet, AICONDITION_s *condition, i32 stack_index);

@@ -1033,7 +1033,7 @@ u8 *CD3DInput::ReadKey() {
     if (keyboard->Poll() < 0) {
       if (keyboard->Acquire() < 0) {
         memset(g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100, 0,
-               d3dInput.key_count);
+               nu_keyboard_owner.key_count);
         return g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100;
       }
       keyboard->Poll();
@@ -1043,14 +1043,14 @@ u8 *CD3DInput::ReadKey() {
     if (keyboard->GetDeviceState(
             0x100, g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100) != 0) {
       memset(g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100, 0,
-             d3dInput.key_count);
+             nu_keyboard_owner.key_count);
       return g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100;
     }
     page_index = g_nuKeyboardPageIndex;
     g_unk009cff90 = g_unk009cff5c;
     next_key_index = 0;
     pressed = 0;
-    for (i = 0; i < d3dInput.key_count; ++i) {
+    for (i = 0; i < nu_keyboard_owner.key_count; ++i) {
       if (g_nuKeyboardPages[page_index * 0x100 + i] != 0 &&
           g_unk009cff5c != i) {
         next_key_index = i;
@@ -1063,7 +1063,8 @@ u8 *CD3DInput::ReadKey() {
       if (next_key_index != 0) {
         g_unk009cff60 = 6;
       }
-      memset(g_nuKeyboardPages + page_index * 0x100, 0, d3dInput.key_count);
+      memset(g_nuKeyboardPages + page_index * 0x100, 0,
+             nu_keyboard_owner.key_count);
     } else if (next_key_index != 0) {
       g_unk009cff5c = next_key_index;
       pressed = 1;
@@ -1079,7 +1080,7 @@ u8 *CD3DInput::ReadKey() {
   }
 
   memset(g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100, 0,
-         d3dInput.key_count);
+         nu_keyboard_owner.key_count);
   return g_nuKeyboardPages + g_nuKeyboardPageIndex * 0x100;
 }
 
@@ -1791,7 +1792,7 @@ void PcKeyboardReadKey(i32 *key, i32 *pressed, i32 *shift, i32 *repeat) {
   if (g_nuKeyboardPages[page * 0x100 + PcKeyboardHeldKey] == 0) {
     PcKeyboardHeldKey = 0;
   }
-  for (i = 0; i < d3dInput.key_count; ++i) {
+  for (i = 0; i < nu_keyboard_owner.key_count; ++i) {
     if (i != 0x2a && i != 0x36 && g_nuKeyboardPages[page * 0x100 + i] != 0 &&
         i != PcKeyboardPreviousKey) {
       PcKeyboardHeldKey = i;
@@ -2049,7 +2050,7 @@ void InputRemapClass::ClearInputsInOtherVariations(i32 bank, i32 bank_count) {
 i32 InputRemapClass::ReadKeyBoard() {
   if (!keyboard_polled) {
     keyboard_polled = 1;
-    keyboard_state = d3dInput.ReadKey();
+    keyboard_state = nu_keyboard_owner.ReadKey();
   }
   return 1;
 }
@@ -2090,11 +2091,12 @@ static f32 PcMouseRadius;
 // FUNCTION: LEGOBATMAN 0x00520b70
 i32 InputRemapClass::ReadMouse() {
   if (!(nu_keyboard_device_flags & 1) && !mouse_polled) {
-    i32 button_count = d3dInput.mouse_axes && d3dInput.mouse_buttons
-                           ? d3dInput.mouse_buttons
-                           : 0;
+    i32 button_count =
+        nu_keyboard_owner.mouse_axes && nu_keyboard_owner.mouse_buttons
+            ? nu_keyboard_owner.mouse_buttons
+            : 0;
     mouse_polled = 1;
-    const DIMOUSESTATE2 *state = d3dInput.ReadMouse();
+    const DIMOUSESTATE2 *state = nu_keyboard_owner.ReadMouse();
     mouse.previous[0] = mouse.current[0];
     mouse.previous[1] = mouse.current[1];
     mouse.previous[2] = mouse.current[2];
@@ -2246,7 +2248,7 @@ void InputRemapClass::ScanRemainingPorts() {
   }
   if (!keyboard_polled) {
     keyboard_polled = 1;
-    keyboard_state = d3dInput.ReadKey();
+    keyboard_state = nu_keyboard_owner.ReadKey();
   }
   ReadMouse();
   for (i32 port = 0; port < 14; ++port) {
@@ -3131,11 +3133,11 @@ void CD3DInput::RescanDevices() {
     record->kind = 0;
     record->capabilities_valid = 0;
   }
-  if (d3dInput.keyboard != NULL) {
-    d3dInput.keyboard->Unacquire();
-    if (d3dInput.keyboard != NULL) {
-      d3dInput.keyboard->Release();
-      d3dInput.keyboard = NULL;
+  if (nu_keyboard_owner.keyboard != NULL) {
+    nu_keyboard_owner.keyboard->Unacquire();
+    if (nu_keyboard_owner.keyboard != NULL) {
+      nu_keyboard_owner.keyboard->Release();
+      nu_keyboard_owner.keyboard = NULL;
     }
     for (i32 port = 10; port < 14; ++port) {
       devices[port].device = NULL;
@@ -3164,7 +3166,7 @@ i32 InputRemapClass::ReadJoyPad(i32 port, GENJOYSTATE *sample) {
     return 0;
   }
   if ((u32)(port - 10) <= 3) {
-    if (d3dInput.poll_status == 0) {
+    if (nu_keyboard_owner.poll_status == 0) {
       return 0;
     }
     return (i8)devices[port].action_keys_active;
@@ -3570,12 +3572,12 @@ void InputRemapClass::ScanPort(i32 port) {
     }
     capture_available = 1;
     port = 10;
-    i32 groups = (d3dInput.key_count + 3) / 4;
+    i32 groups = (nu_keyboard_owner.key_count + 3) / 4;
     for (i32 group = 0; group < groups; ++group) {
       if (((const u32 *)keyboard_state)[group] != 0) {
         i32 key = group * 4;
         for (i32 lane = 0; lane < 4; ++lane, ++key) {
-          if (key >= d3dInput.key_count) {
+          if (key >= nu_keyboard_owner.key_count) {
             break;
           }
           if (keyboard_state[key]) {
@@ -3587,8 +3589,9 @@ void InputRemapClass::ScanPort(i32 port) {
         break;
       }
     }
-    if (d3dInput.mouse_axes && d3dInput.mouse_buttons &&
-        d3dInput.mouse_axes >= 2 && d3dInput.mouse_buttons >= 2) {
+    if (nu_keyboard_owner.mouse_axes && nu_keyboard_owner.mouse_buttons &&
+        nu_keyboard_owner.mouse_axes >= 2 &&
+        nu_keyboard_owner.mouse_buttons >= 2) {
       for (i32 button = 0; button < 8; ++button) {
         if (mouse.buttons[button]) {
           captures[port].kind[1] = PC_BINDING_MOUSE_BUTTON;
@@ -3875,7 +3878,7 @@ void InputRemapClass::SetCtrlProfileDefaults() {
   if (config) {
     InitCTRLMappingsVariationWithMapping(config, 10, config->key, 0, 0);
   }
-  devices[11].device = d3dInput.keyboard;
+  devices[11].device = nu_keyboard_owner.keyboard;
   NuStrCpy(devices[11].name, "Keyboard1");
   devices[11].kind = PC_INPUT_DEVICE_KEYBOARD1;
   devices[11].product.Data1 = 3;
@@ -3904,7 +3907,7 @@ void InputRemapClass::SetCtrlProfileDefaults() {
   if (config) {
     InitCTRLMappingsVariationWithMapping(config, 12, config->key, 0, 0);
   }
-  devices[13].device = d3dInput.keyboard;
+  devices[13].device = nu_keyboard_owner.keyboard;
   NuStrCpy(devices[13].name, "Keyboard2");
   devices[13].kind = PC_INPUT_DEVICE_KEYBOARD2;
   devices[13].product.Data1 = 4;
@@ -4009,7 +4012,7 @@ DIDEVCAPS PcKeyboardCapabilities;
 // GLOBAL: LEGOBATMAN 0x00909eb4
 extern "C" const DIDATAFORMAT c_dfDIJoystick2;
 // GLOBAL: LEGOBATMAN 0x00909cac
-extern "C" const DIDATAFORMAT c_dfDIKeyboard;
+extern "C" const DIDATAFORMAT PcKeyboardDataFormat;
 // GLOBAL: LEGOBATMAN 0x008a6f64
 extern "C" const GUID GUID_SysKeyboard;
 
@@ -4060,7 +4063,7 @@ BOOL CALLBACK DIEnumDevicesCallback(const DIDEVICEINSTANCEA *instance, void *) {
     return 1;
   }
   u32 type = (u8)instance->dwDevType;
-  IDirectInput8A *factory = d3dInput.factory;
+  IDirectInput8A *factory = nu_keyboard_owner.factory;
   if (type != DI8DEVTYPE_KEYBOARD) {
     if (type < DI8DEVTYPE_JOYSTICK || type > DI8DEVTYPE_GAMEPAD) {
       return 1;
@@ -4102,31 +4105,32 @@ BOOL CALLBACK DIEnumDevicesCallback(const DIDEVICEINSTANCEA *instance, void *) {
         device->Acquire();
         ConfigureJoystickRanges(device);
         state->InitCTRLMappings(7, port);
-        ++d3dInput.device_count;
+        ++nu_keyboard_owner.device_count;
         break;
       }
     }
     return 1;
   }
-  if (factory->CreateDevice(GUID_SysKeyboard, &d3dInput.keyboard, NULL) != 0) {
+  if (factory->CreateDevice(GUID_SysKeyboard, &nu_keyboard_owner.keyboard,
+                            NULL) != 0) {
     return 1;
   }
   PcKeyboardCapabilities.dwSize = sizeof(PcKeyboardCapabilities);
-  d3dInput.keyboard->SetCooperativeLevel(
+  nu_keyboard_owner.keyboard->SetCooperativeLevel(
       g_hwnd_0ad31c4, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND | DISCL_NOWINKEY);
-  d3dInput.keyboard->SetDataFormat(&c_dfDIKeyboard);
-  d3dInput.keyboard->Acquire();
-  d3dInput.keyboard->GetCapabilities(&PcKeyboardCapabilities);
+  nu_keyboard_owner.keyboard->SetDataFormat(&PcKeyboardDataFormat);
+  nu_keyboard_owner.keyboard->Acquire();
+  nu_keyboard_owner.keyboard->GetCapabilities(&PcKeyboardCapabilities);
   state->SetCtrlProfileDefaults();
-  devices[10].device = d3dInput.keyboard;
+  devices[10].device = nu_keyboard_owner.keyboard;
   devices[10].button_count = (i16)PcKeyboardCapabilities.dwButtons;
-  devices[12].device = d3dInput.keyboard;
+  devices[12].device = nu_keyboard_owner.keyboard;
   devices[12].button_count = (i16)PcKeyboardCapabilities.dwButtons;
-  devices[11].device = d3dInput.keyboard;
+  devices[11].device = nu_keyboard_owner.keyboard;
   devices[11].button_count = (i16)PcKeyboardCapabilities.dwButtons;
-  devices[13].device = d3dInput.keyboard;
+  devices[13].device = nu_keyboard_owner.keyboard;
   devices[13].button_count = (i16)PcKeyboardCapabilities.dwButtons;
-  d3dInput.key_count = 256;
+  nu_keyboard_owner.key_count = 256;
   return 1;
 }
 
@@ -4349,8 +4353,6 @@ extern PCSettingsManager g_PCSettings;
 extern char g_pcInputName[];
 // FUNCTION: LEGOBATMAN 0x00523740
 void PcInputSaveConfiguration(void) { g_inputRemap->SaveGlobalKnownMappings(); }
-// GLOBAL: LEGOBATMAN 0x008514cc
-extern const f32 g_unk008514cc;
 // GLOBAL: LEGOBATMAN 0x009cff54
 extern void (*g_unk009cff54)(void *);
 extern char g_unk00945f80[];
@@ -4439,7 +4441,7 @@ InputRemapClass::InputRemapClass() {
       devices[k].reset_pairs[m].second = 0;
     }
   }
-  ramp_seconds = g_unk008514cc;
+  ramp_seconds = 0.1f;
   axis_threshold = 0x1fff;
   motion_threshold = 32;
   read_mask = 0;
@@ -4499,8 +4501,6 @@ extern i32 g_unk0094d3a0;
 extern signed char g_pcInputUnk009d02a9;
 // GLOBAL: LEGOBATMAN 0x0094aa9c
 extern i32 PcInputSelectedPort;
-// GLOBAL: LEGOBATMAN 0x00851af4
-extern const f32 g_unk00851af4;
 // GLOBAL: LEGOBATMAN 0x008a70d4
 extern "C" const GUID IID_IDirectInput8A;
 // GLOBAL: LEGOBATMAN 0x008a6f74
@@ -4533,18 +4533,18 @@ i32 InputRemapClass::NuPadReadPS(i32 port, u8 *lx, u8 *ly, u8 *rx, u8 *ry,
     return 0;
   }
   if (!runtime->keyboard_polled) {
-    if (d3dInput.rescan_count > 0) {
-      d3dInput.rescan_timer =
-          (f32)((f64)d3dInput.rescan_timer - NuTimeGetFrameTime());
-      if (d3dInput.rescan_timer <= 0.0f) {
-        d3dInput.rescan_timer += d3dInput.rescan_interval;
-        --d3dInput.rescan_count;
-        d3dInput.RescanDevices();
+    if (nu_keyboard_owner.rescan_count > 0) {
+      nu_keyboard_owner.rescan_timer =
+          (f32)((f64)nu_keyboard_owner.rescan_timer - NuTimeGetFrameTime());
+      if (nu_keyboard_owner.rescan_timer <= 0.0f) {
+        nu_keyboard_owner.rescan_timer += nu_keyboard_owner.rescan_interval;
+        --nu_keyboard_owner.rescan_count;
+        nu_keyboard_owner.RescanDevices();
       }
     }
     if (!runtime->keyboard_polled) {
       runtime->keyboard_polled = 1;
-      runtime->keyboard_state = d3dInput.ReadKey();
+      runtime->keyboard_state = nu_keyboard_owner.ReadKey();
     }
   }
   runtime->ReadMouse();
@@ -4641,10 +4641,10 @@ void CD3DInput::Initialize(HWND window, HINSTANCE instance) {
                        DIEDFL_ATTACHEDONLY);
   factory->EnumDevices(DI8DEVCLASS_GAMECTRL, DIEnumDevicesCallback, NULL,
                        DIEDFL_ATTACHEDONLY);
-  d3dInput.rescan_interval = g_unk00851af4;
-  d3dInput.rescan_timer = g_unk00851af4;
+  nu_keyboard_owner.rescan_interval = 0.2f;
+  nu_keyboard_owner.rescan_timer = 0.2f;
   PcInputSelectedPort = -1;
-  d3dInput.rescan_count = 3;
+  nu_keyboard_owner.rescan_count = 3;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524070
@@ -4795,7 +4795,7 @@ struct PcSettings {
   PcSettings();
   void FUN_00524d80(void *a, bool b, u8 c);
 };
-extern i32 g_unk0094c070;
+extern i32 pc_aspect_mode;
 extern i32 g_unk00adf658;
 
 struct Unk_00524100_s {
@@ -4833,9 +4833,9 @@ u8 Unk_00524120_s::Get(i32 mode) {
 // FUNCTION: LEGOBATMAN 0x005246d0
 void PcSettings::SetV(i32 v) {
   f430 = v;
-  i32 t = g_unk0094c070;
+  i32 t = pc_aspect_mode;
   if (t == 3)
-    t = d3dCore.nominal_aspect2;
+    t = g_d3dCoreGrab.nominal_aspect2;
   g_unk00adf658 = t;
 }
 
@@ -5030,15 +5030,15 @@ extern u8 g_unk0094c0bb;
 // FUNCTION: LEGOBATMAN 0x00524b70
 void PcSettings::Validate() {
   if (f40c <= 0)
-    f40c = d3dCore.desktop_mode.Width;
+    f40c = g_d3dCoreGrab.desktop_mode.Width;
   if (f410 <= 0)
-    f410 = d3dCore.desktop_mode.Height;
+    f410 = g_d3dCoreGrab.desktop_mode.Height;
   if (f414 <= 0)
     f414 = f40c;
   if (f418 <= 0)
     f418 = f410;
   if (f424 < 0)
-    f424 = d3dCore.desktop_mode.RefreshRate;
+    f424 = g_d3dCoreGrab.desktop_mode.RefreshRate;
   if (f42c < 0 || f42c >= 5)
     f42c = 0;
   if (f430 < 0 || f430 > 3)
@@ -5227,27 +5227,29 @@ void PcSettings::FUN_00524140() {
   unsigned long size;
   i32 value;
 #ifdef LB1_GOG // GOG's defaults stop at 1024x768
-  f40c = (u32)d3dCore.desktop_mode.Width > 1024 ? 1024
-                                                : d3dCore.desktop_mode.Width;
-  f410 = (u32)d3dCore.desktop_mode.Width > 1024 ? 768
-                                                : d3dCore.desktop_mode.Height;
+  f40c = (u32)g_d3dCoreGrab.desktop_mode.Width > 1024
+             ? 1024
+             : g_d3dCoreGrab.desktop_mode.Width;
+  f410 = (u32)g_d3dCoreGrab.desktop_mode.Width > 1024
+             ? 768
+             : g_d3dCoreGrab.desktop_mode.Height;
   f414 = 1024;
   f418 = 768;
 #else
   struct Res {
     i32 w, h;
   };
-  f40c = d3dCore.desktop_mode.Width;
-  f410 = d3dCore.desktop_mode.Height;
+  f40c = g_d3dCoreGrab.desktop_mode.Width;
+  f410 = g_d3dCoreGrab.desktop_mode.Height;
   *(Res *)&f414 = *(Res *)&f40c;
 #endif
   f41c = 0;
   f420 = 0;
-  f424 = d3dCore.desktop_mode.RefreshRate;
+  f424 = g_d3dCoreGrab.desktop_mode.RefreshRate;
   f428 = 0;
   f42c = 0;
-  f430 = d3dCore.DetermineNominalAspectRatio(d3dCore.desktop_mode.Width,
-                                             d3dCore.desktop_mode.Height);
+  f430 = g_d3dCoreGrab.DetermineNominalAspectRatio(
+      g_d3dCoreGrab.desktop_mode.Width, g_d3dCoreGrab.desktop_mode.Height);
   f440 = 10;
   f448 = 10;
   f450 = 10;

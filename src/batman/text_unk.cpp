@@ -38,12 +38,12 @@ struct Unk_00408730_s {
 i32 Unk_00408730_s::Get() { return value; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/d3dCore.cpp
+// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
 // FUNCTION: LEGOBATMAN 0x00408740
 i32 PC_WINDOW_OPTIONS::GetBloomMethod() { return bloommethod; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/d3dCore.cpp
+// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
 // FUNCTION: LEGOBATMAN 0x00408750
 i32 PC_WINDOW_OPTIONS::GetDesiredBloomMethod() { return desiredbloommethod; }
 
@@ -68,11 +68,11 @@ struct Unk_00408770_s {
 u8 Unk_00408770_s::Get() { return value; }
 
 // GLOBAL: LEGOBATMAN 0x0094c070
-extern u32 g_unk0094c070;
+extern u32 pc_aspect_mode;
 
 // FUNCTION: LEGOBATMAN 0x00408780
 u32 CD3DCore::GetAspectMode() {
-  u32 mode = g_unk0094c070;
+  u32 mode = pc_aspect_mode;
   if (mode == 3)
     mode = aspect_mode2;
   return mode;
@@ -231,7 +231,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   i32 m = g_PCSettings.widescreen;
   if (m == 3) {
-    m = d3dCore.nominal_aspect2;
+    m = g_d3dCoreGrab.nominal_aspect2;
   }
   g_unk009c59cc->options_save.widescreen = (m != 0);
   NuTimeBarInit();
@@ -256,30 +256,30 @@ extern "C" void InitOnce(i32 argc, char **argv) {
 i32 Text_ExpandButtonString(char *input, char *output) {
   if (NuStrICmp(input, "[TAG]") == 0 || NuStrICmp(input, "[TRIANGLE]") == 0 ||
       NuStrICmp(input, "[T]") == 0) {
-    NuStrCpy(output, _getbutton(0xc, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xc, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[ACTION]") == 0 || NuStrICmp(input, "[SQUARE]") == 0 ||
       NuStrICmp(input, "[S]") == 0) {
-    NuStrCpy(output, _getbutton(0xf, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xf, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[SPECIAL]") == 0 || NuStrICmp(input, "[CIRCLE]") == 0 ||
       NuStrICmp(input, "[O]") == 0) {
-    NuStrCpy(output, _getbutton(0xd, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xd, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[JUMP]") == 0 || NuStrICmp(input, "[CROSS]") == 0 ||
       NuStrICmp(input, "[X]") == 0) {
-    NuStrCpy(output, _getbutton(0xe, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xe, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLELEFT]") == 0) {
-    NuStrCpy(output, _getbutton(0x10, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0x10, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLERIGHT]") == 0) {
-    NuStrCpy(output, _getbutton(0x12, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0x12, (i32)TTab[0x330], (i32)TTab[0x331]));
     return 1;
   }
   return 0;
@@ -291,7 +291,7 @@ void TextNoOp(void) {}
 extern i32 g_unk0095f728;
 extern i32 g_unk0095f72c;
 extern i32 g_unk0095f730;
-extern i32 g_unk0095f734;
+extern i32 Unk0095f734;
 extern i32 g_unk0095f778;
 extern i32 g_unk0095f77c;
 
@@ -300,7 +300,7 @@ void FUN_004090c0(void) {
   g_unk0095f728 = 0x40;
   g_unk0095f72c = 0x80;
   g_unk0095f730 = 0x20;
-  g_unk0095f734 = 0x10;
+  Unk0095f734 = 0x10;
   g_unk0095f750 = 0x840;
   g_unk0095f77c = 0x120;
   g_unk0095f778 = 0x20;
@@ -401,7 +401,7 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, variptr_u *buf,
                               variptr_u buf_end);
 
 // FUNCTION: LEGOBATMAN 0x004f9aa0
-void Text_Nop() {}
+void Text_FillInExtendedSaveInfo() {}
 
 // from saga legoapi/menus/core/text.cpp
 // FUNCTION: LEGOBATMAN 0x004f9ab0
@@ -573,9 +573,9 @@ void IntroText_Draw(f32 alpha) {
   Text3DStringEncode(TTab[INTROTEXT_ID], encoded);
   NuQFntSetJustifiedTolerances(1.0f, 1.0f);
   colour = ((u32)((f64)alpha * 128.0) << 24) | 0x7f5f00;
-  NuQFntPrintJustifiedW((vufntrndr_s *)QFont2D, encoded, -0.85f, INTROTEXT_Y,
-                        1.0f, INTROTEXT_SCALE, INTROTEXT_SCALE, 1.7f, 1.0f,
-                        colour, NULL);
+  NuQFntPrintJustifiedW((vufnt_s *)QFont2D, encoded, -0.85f, INTROTEXT_Y, 1.0f,
+                        INTROTEXT_SCALE, INTROTEXT_SCALE, 1.7f, 1.0f, colour,
+                        NULL);
 }
 
 #include "../nu2api/numath/numtx.h"
@@ -784,7 +784,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     }
     TextCrawlTime = 0.0f;
   }
-  NuMtxMul(&matrix, &TextCrawlMatrix, (numtx_s *)NuCameraGetAxes2());
+  NuMtxMul(&matrix, &TextCrawlMatrix, NuCameraGetMtx());
   NuQFntSet(QFont3DZ);
   NuQFntSetMtx(QFont3DZ, &matrix);
   NuQFntPushPrintMode(4);
@@ -859,7 +859,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
       }
       Text3DStringEncode(TTab[body_text_id + i], encoded);
       y += NuQFntPrintJustifiedW(
-          (vufntrndr_s *)QFont3DZ, encoded, (f32)(-TextCrawlLineWidth * 0.5), y,
+          (vufnt_s *)QFont3DZ, encoded, (f32)(-TextCrawlLineWidth * 0.5), y,
           0.0f, TextCrawlScaleX, TextCrawlScaleY, TextCrawlLineWidth,
           TextCrawlLineSpacing, colour, &matrix);
       y += NuQFntHeight(QFont3DZ);
@@ -1337,10 +1337,9 @@ extern i32 g_unk009cca68;
 // GLOBAL: LEGOBATMAN 0x00a9607c
 extern f32 g_unk00a9607c;
 
-extern i32 g_unk00ab093c;
+extern i32 Paused;
 extern i32 g_unk00a97d30;
 extern TIMER PauseTimer;
-extern f32 g_unk00a96020;
 extern u8 LevelTimer[];
 extern TIMER JoinInTimer;
 extern i32 g_unk00acb714;
@@ -1352,14 +1351,13 @@ extern i32 BonusWinner;
 extern TIMER SuperStoryTimer;
 extern i32 ChallengeMode;
 extern TIMER ChallengeTimer;
-extern u8 *g_unk00aca594;
+extern u8 *Game_AreaSave;
 extern u8 *MissionSys;
 extern i32 netclient;
 extern f32 DoubleScoreTime;
 extern f32 g_unk00a95ff0;
 extern f32 g_unk00a95ff8;
 extern i32 menu_flash;
-extern f32 g_unk00a96028;
 extern f32 g_unk00a96078;
 extern f32 MainRenderTargetTime;
 extern f32 MainRenderTime;
@@ -1394,7 +1392,7 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   }
   g_unk00acb07c = SeekLinearF(g_unk00acb07c, target, FRAMETIME + FRAMETIME);
 
-  if (g_unk00ab093c != 0) {
+  if (Paused != 0) {
     if (g_unk00a97d30 == 0) {
       UpdateTimer(&PauseTimer);
       if (g_unk00aca83c < 0.5f)
@@ -1404,7 +1402,7 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   } else {
     if (game_time != 0)
       *game_time += FRAMETIME;
-    UpdateTimer((TIMER *)&g_unk00a96020);
+    UpdateTimer(&GameTimer);
     UpdateTimer((TIMER *)LevelTimer);
     UpdateTimer((TIMER *)&g_unk00a96040);
     UpdateTimer(&JoinInTimer);
@@ -1425,9 +1423,9 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
         if (world->area != 0 && (world->area->flags & 0x10) != 0) {
           if (ChallengeMode == 1) {
             UpdateTimer(&ChallengeTimer);
-            if (g_unk00aca594 != 0 &&
+            if (Game_AreaSave != 0 &&
                 ChallengeTimer.time_elapsed >=
-                    ((GameTimingAreaSave *)g_unk00aca594)[world->area_index]
+                    ((GameTimingAreaSave *)Game_AreaSave)[world->area_index]
                         .challenge_time)
               EndChallenge(3, 1);
           } else if (Mission_CurrentState(0) == 1) {
@@ -1451,8 +1449,8 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   }
   UpdateTimer((TIMER *)&g_unk00a95ff0);
   menu_flash = NuFmod(g_unk00a95ff8, 0.2f) < 0.1f;
-  g_unk00a96078 =
-      NuSinApprox((u16)(NuFmod(g_unk00a96028, 0.5f) * 2.0f * 65536.0));
+  g_unk00a96078 = NuSinApprox(
+      (u16)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
   g_unk00a9607c =
       NuSinApprox((u16)(NuFmod(g_unk00a95ff8, 0.5f) * 2.0f * 65536.0));
   MainRenderTime = SeekLinearF(MainRenderTime, MainRenderTargetTime, FRAMETIME);

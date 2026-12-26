@@ -87,7 +87,7 @@ CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,
         cable->source = source;
         cable->target = target;
         if (source == player || source == player2)
-          GameCam_Blend(g_unk0095f624, 1.0f, 0.0f, 1);
+          GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
         if (sfx)
           PlaySfx("TowCable_Fire", &source->v80);
         cable->flags1f9 = flags;
@@ -112,7 +112,7 @@ CABLE_s *CreateCable2(GameObject_s *source, GameObject_s *target, i32 sfx,
         cable->source = source;
         cable->target2 = target;
         if (source == player || source == player2)
-          GameCam_Blend(g_unk0095f624, 1.0f, 0.0f, 1);
+          GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
         if (sfx)
           PlaySfx("TowCable_Fire", &source->v80);
         cable->flags1f9 = flags;
@@ -190,7 +190,7 @@ void ReleaseCable(CABLE_s *cable, int snap) {
   else
     GameAudio_PlaySfxById(GetSfxId("TowCable_Detach"), &cable->points[0], 1, 0);
   if (cable->source && (cable->source == player || cable->source == player2))
-    GameCam_Blend(g_unk0095f624, 1.0f, 0.0f, 1);
+    GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
   if ((cable->flags1fa & 4) && cable->source &&
       cable->source->cable157c == cable) {
     cable->source->cable157c = 0;
@@ -321,15 +321,13 @@ extern CHEAT_s g_unk00937210;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 g_unk009623cc[][7];
+extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x009ca8c0
 extern void *g_unk009ca8c0;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00ab3648
-extern i32 g_unk00ab3648;
-// GLOBAL: LEGOBATMAN 0x00ab364c
-extern CableTargetView *g_unk00ab364c;
+extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca1f0
 extern u32 g_unk00aca1f0;
 // GLOBAL: LEGOBATMAN 0x00aca580
@@ -429,7 +427,7 @@ void UpdateCables(void) {
            !cable->target2) ||
           (cable->can_detach && cable->source->pad &&
            (cable->source->pad->pressed & g_unk0095f730)) ||
-          (g_unk00960894->current_level == g_unk009ca8c0 &&
+          (WORLD->current_level == g_unk009ca8c0 &&
            cable->source->id == g_unk009364fc)) {
         release = 1;
       } else {
@@ -474,14 +472,15 @@ void UpdateCables(void) {
                   (cable->source->context == 0x70 ||
                    (cable->target->surface >= 0 &&
                     cable->target->surface < 32 &&
-                    (g_unk009623cc[cable->target->surface][0] & 0x200)))) {
+                    (ClimbTypes[cable->target->surface][0] & 0x200)))) {
                 return;
               }
               release = 1;
               snapped = 1;
             } else {
-              for (i = 0; i < g_unk00ab3648; i++) {
-                CableTargetView *object = &g_unk00ab364c[i];
+              for (i = 0; i < HIGHGAMEOBJECT; i++) {
+                CableTargetView *object =
+                    (CableTargetView *)&((CableTargetView *)Obj)[i];
                 f32 line_distance;
                 f32 squared;
                 if (!(object->flags1fc & 1) || !(object->flags1fc & 0x1000) ||
@@ -731,7 +730,8 @@ i32 g_unk009c57e4;
 // GLOBAL: LEGOBATMAN 0x00aca5b0
 extern void *g_unk00aca5b0;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-extern void *g_unk00ab05a8;
+struct USEFULMTL_s;
+extern USEFULMTL_s *SolidMtl3D;
 void FUN_005ffa50(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t,
                   f32 g, f32 spacing, f32 scale);
 
@@ -790,7 +790,7 @@ void FUN_00417720(void) {
           FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f, g_unk00aca5b0,
                        fraction, fraction, 10.0f, 5.0f);
         } else {
-          NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)g_unk00ab05a8, 0);
+          NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)SolidMtl3D, 0);
         }
         if (laser_along < laser_length) {
           length = NuVecDist(&vertices[1].pos, &vertices[0].pos, &delta);
@@ -876,7 +876,7 @@ void FUN_00417720(void) {
             FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f,
                          g_unk00aca5b0, sag, sag, 10.0f, 5.0f);
           } else {
-            NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)g_unk00ab05a8, 0);
+            NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)SolidMtl3D, 0);
           }
           if (laser_along < laser_length) {
             length = NuVecDist(&vertices[1].pos, &vertices[0].pos, &delta);
@@ -899,8 +899,8 @@ void FUN_00417720(void) {
         distance_along += cable->seglen[segment];
       }
       AddVariableShotDebrisEffectTimed1(
-          ((CableDebrisC *)g_unk00960894->p138)->a->effect, &laser_end, 100,
-          FRAMETIME, 0, 0, 0);
+          ((CableDebrisC *)WORLD->p138)->a->effect, &laser_end, 100, FRAMETIME,
+          0, 0, 0);
     }
   }
 }
@@ -935,7 +935,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
                            f32 radius) {
   f32 radius_squared = radius * radius;
   CableTargetView *nearest = 0;
-  CableTargetView *candidate = g_unk00ab364c;
+  CableTargetView *candidate = (CableTargetView *)((CableTargetView *)Obj);
   f32 nearest_distance = 100000000.0f;
   nuvec_s minimum;
   nuvec_s maximum;
@@ -944,7 +944,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
   minimum.z = position->z - radius;
   maximum.x = position->x + radius;
   maximum.z = position->z + radius;
-  for (i = 0; i < g_unk00ab3648; ++i, ++candidate) {
+  for (i = 0; i < HIGHGAMEOBJECT; ++i, ++candidate) {
     if (candidate == (CableTargetView *)source ||
         !(candidate->flags1fc & 0x1000) || candidate->dead ||
         candidate == (CableTargetView *)Player[0] ||
@@ -962,7 +962,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       }
     } else if (g_unk00936e34 != 0) {
       i32 special = 0;
-      if (((CableTargetWorld *)g_unk00960894)->level2 == g_unk009ca8d8) {
+      if (((CableTargetWorld *)WORLD)->level2 == g_unk009ca8d8) {
         special = 1;
       }
       if (context == 0x41 || context == 0x3d ||
@@ -980,7 +980,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       continue;
     }
     if (candidate->id == g_unk009364c4 &&
-        ((CableTargetWorld *)g_unk00960894)->level != g_unk009ca864) {
+        ((CableTargetWorld *)WORLD)->level != g_unk009ca864) {
       continue;
     }
     if (candidate->pos.x < minimum.x || candidate->pos.x > maximum.x ||
@@ -1082,7 +1082,7 @@ extern u16 g_unk00936504;
 // GLOBAL: LEGOBATMAN 0x009c61d4
 extern u32 g_unk009c61d4;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 g_unk00aca574;
+extern i32 VehicleArea;
 
 static __forceinline i32 CableUnkUsing(GameObject_s *go) {
   char *object = (char *)go;
@@ -1113,7 +1113,7 @@ static __forceinline i32 CableUnkIsEitherType(GameObject_s *go, u16 a, u16 b) {
 i32 FUN_00418980(i16 *ability) {
   switch (*ability) {
   case 0x1e9:
-    if (g_unk00aca574 != 0) {
+    if (VehicleArea != 0) {
       u16 type = g_unk00936448;
       if (CableUnkFlaggedIsType(3, Player[0], type) ||
           CableUnkFlaggedIsType(3, Player[1], type)) {
@@ -1123,7 +1123,7 @@ i32 FUN_00418980(i16 *ability) {
     }
     break;
   case 0x1ea:
-    if (g_unk00aca574 != 0) {
+    if (VehicleArea != 0) {
       u16 type = g_unk00936448;
       if (CableUnkFlaggedIsType(2, Player[0], type) ||
           CableUnkFlaggedIsType(2, Player[1], type)) {
@@ -1133,7 +1133,7 @@ i32 FUN_00418980(i16 *ability) {
     }
     break;
   case 0x1eb:
-    if (g_unk00aca574 != 0) {
+    if (VehicleArea != 0) {
       u16 type = g_unk00936444;
       if (CableUnkIsType(Player[0], type) || CableUnkIsType(Player[1], type)) {
         return 1;
@@ -1141,7 +1141,7 @@ i32 FUN_00418980(i16 *ability) {
     }
     break;
   case 0x1ec:
-    if (g_unk00aca574 != 0) {
+    if (VehicleArea != 0) {
       u16 type = g_unk00936470;
       if (CableUnkIsType(Player[0], type) || CableUnkIsType(Player[1], type)) {
         return 1;
@@ -1149,7 +1149,7 @@ i32 FUN_00418980(i16 *ability) {
     }
     break;
   case 0x1ef:
-    if (g_unk00aca574 != 0) {
+    if (VehicleArea != 0) {
       u16 a = g_unk009364cc;
       u16 b = g_unk00936504;
       if (CableUnkIsEitherType(Player[0], a, b) ||

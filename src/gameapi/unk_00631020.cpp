@@ -214,7 +214,7 @@ void FUN_00631120(Unk631120Obj *obj) {
     return;
   u32 cls = obj->mid->cls->flags14c;
   i32 sel = (cls & 0x2000) && g_unk00960574 != -1 && obj->kind == g_unk00960574;
-  i32 held = (cls & 0x4000) && ObjLandReady((char *)obj);
+  i32 held = (cls & 0x4000) && ObjLandReady((GameObject_s *)obj);
   if (obj->kind == g_unk00960588) {
     if (obj->anims->loaded[obj->anim] != 0 &&
         AnimPlaying((ANIMPACKET_s *)obj->packet, obj->anim, 1, 0) == 0)
@@ -268,7 +268,7 @@ void FUN_00631120(Unk631120Obj *obj) {
   } else if (sel == 0 && held == 0) {
     if (obj->b24d == held)
       return;
-    if (ObjLandReady((char *)obj) == 0)
+    if (ObjLandReady((GameObject_s *)obj) == 0)
       return;
   }
   if (obj->f1fc & 0x80)
@@ -492,9 +492,9 @@ extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x009ca8cc
 extern void *g_unk009ca8cc;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern Unk631670Obj *g_unk00ab364c;
+extern Unk631670Obj *Obj;
 // GLOBAL: LEGOBATMAN 0x00ab3648
-extern i32 g_unk00ab3648;
+extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 struct GameObject_s;
@@ -507,8 +507,8 @@ void FUN_00631960(GameObject_s *object_) {
     return;
   }
   f32 nearest_distance = 1000000000.0f;
-  Unk631670Obj *candidate = g_unk00ab364c;
-  for (i32 i = 0; i < g_unk00ab3648; i++, candidate++) {
+  Unk631670Obj *candidate = Obj;
+  for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
     if ((candidate->flags1fc & 1) == 0 || (candidate->flags1fc & 0x1000) == 0 ||
         candidate->dead != 0 || (candidate->mid->inner->f13c & 0x1000) == 0 ||
         (CInfo[candidate->b9db].flags & 0x8000) != 0) {

@@ -74,12 +74,12 @@ void NuVecSub(struct nuvec_s *out, struct nuvec_s *a, struct nuvec_s *b);
 #endif
 
 #ifdef __cplusplus
-void NuVec4Mtx4Transform(struct nuvec4_s *out, const struct nuvec4_s *v,
+void NuVec4MtxTransformH(struct nuvec4_s *out, const struct nuvec4_s *v,
                          const struct numtx_s *m);
 void NuMtxSetRotateXYZUnk(struct numtx_s *m, struct NuAngVecUnk *a);
 f32 NuFloorF(f32 x);
-void NuGraphCatmullSample(i32 segment_count, struct nuvec_s *control_points,
-                          struct nuvec_s *out, i32 n);
-void NuGraphLinearSample(i32 segment_count, struct nuvec_s *control_points,
-                         struct nuvec_s *out, i32 n);
+void nugraph_catmullrom(i32 segment_count, struct nuvec_s *control_points,
+                        struct nuvec_s *out, i32 n);
+void nugraph_linear(i32 segment_count, struct nuvec_s *control_points,
+                    struct nuvec_s *out, i32 n);
 #endif

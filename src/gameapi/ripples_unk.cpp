@@ -103,9 +103,9 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
     world->buf104.addr =
         ((u32)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
     for (i32 i = 0; i < world->ripple_effect_count; i++)
-      MaterialCreateFromName(world->ripple_effects[i].texture_name,
-                             &world->ripple_effects[i].material,
-                             (i32 *)&world->buf104, (void **)&world->bufEnd108);
+      InitRippleMtl(world->ripple_effects[i].texture_name,
+                    &world->ripple_effects[i].material, (i32 *)&world->buf104,
+                    (void **)&world->bufEnd108);
   } else {
     world->ripple_effects = 0;
   }
@@ -194,7 +194,7 @@ static RIPPLE_NODE *RippleAllocPool(VARIPTR *buffer, i32 count) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00655ef0
-void ResetRippleSet(RIPPLE_SET *set) {
+void RippleReset(RIPPLE_SET *set) {
   u16 count = set->capacity;
   RIPPLE_NODE *nodes = set->nodes;
   memset(set->nodes, 0, set->capacity * sizeof(*set->nodes));

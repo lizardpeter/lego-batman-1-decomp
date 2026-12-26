@@ -465,9 +465,9 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
   if (!filter->IsVariantOrLayerFlag12() && !filter->HasPrelightFx()) {
     interp.addSymbol("INCORPORATE_VERTEX_COLOURS", NULL, false);
   }
-  bool nvidia_profile = profile == 4 && d3dCore.vendor_id == 0x10de;
+  bool nvidia_profile = profile == 4 && g_d3dCoreGrab.vendor_id == 0x10de;
   interp.addSymbol("BACKBUFFER_INVERTED", NULL, false);
-  if (d3dCore.vendor_id == 0x1002) {
+  if (g_d3dCoreGrab.vendor_id == 0x1002) {
     interp.addSymbol("ATI", NULL, false);
   }
   interp.addSymbol("ADJUSTED_LIGHTING_SUPPORTED", NULL, false);
@@ -850,7 +850,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
   }
   if (filter->HasFractal()) {
     interp.addSymbol("FRACTAL", NULL, false);
-    if (d3dCore.vendor_id != 0x1002 && filter->HasFractalBump()) {
+    if (g_d3dCoreGrab.vendor_id != 0x1002 && filter->HasFractalBump()) {
       interp.addSymbol("FRACTAL_BUMP", NULL, false);
     }
   }

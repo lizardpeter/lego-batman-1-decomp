@@ -12,6 +12,7 @@
 #include "../nucore/nuthread.h"
 #include "../numath/nuvec_api.h"
 #include "nu3d_types.h"
+#include "nuqfnt.h"
 #include "nuspecial.h"
 #include <stdarg.h>
 #include <stddef.h>
@@ -423,11 +424,11 @@ extern "C" void NuSpecialConstTint(int enabled, nuvec_s *tint) {
 
 void RndrStateSetReflection(i32 reflection);
 // GLOBAL: LEGOBATMAN 0x029f3f20
-extern i32 g_unk029f3f20;
+extern i32 g_nuRndrUnk029f3f20;
 
 // FUNCTION: LEGOBATMAN 0x0070f4f0
 extern "C" void NuSpecialReflection(i32 reflection) {
-  g_unk029f3f20 = reflection;
+  g_nuRndrUnk029f3f20 = reflection;
   RndrStateSetReflection(reflection);
 }
 
@@ -1084,31 +1085,6 @@ i32 Unk_00710230(void) { return g_unk029f3f38; }
 
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 
-struct vufnt_s {                              // size 0x4c
-  u8 unknown_0000[6];                         // 0x00
-  u16 flags;                                  // 0x06
-  i32 size;                                   // 0x08
-  i32 glyph_count;                            // 0x0c
-  i32 unicode_count;                          // 0x10
-  f32 height;                                 // 0x14
-  f32 baseline;                               // 0x18
-  f32 space_width;                            // 0x1c
-  i32 mode;                                   // 0x20
-  f32 ic_gap;                                 // 0x24
-  void *legacy_font;                          // 0x28
-  f32 *x_scale;                               // 0x2c
-  f32 *y_scale;                               // 0x30
-  VUFNTCHAR *glyphs;                          // 0x34
-  VUCHARIDX *unicode_map;                     // 0x38
-  void *hdr;                                  // 0x3c
-  struct numtl_s *material;                   // 0x40
-  u32 *color_abgr;                            // 0x44
-  struct nuqfnt_render_data_s *platform_data; // 0x48
-};
-
-// TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-typedef struct vufnt_s VUFNT;
-
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710240
 void NuQFntSetICGap(VUFNT *font, f32 ic_gap) {
@@ -1313,19 +1289,7 @@ void NuQFntUTF8toQCode(VUFNT *font, char *text, u16 *encoded) {
   *encoded = 0;
 }
 
-struct QFntGlyphUnk {
-  char pad0[8];
-  f32 width;
-};
-struct QFntViewUnk {
-  char pad0[0x24];
-  f32 spacing;
-  char pad1[4];
-  f32 *x_scale;
-  char pad2[4];
-  QFntGlyphUnk *glyphs;
-};
-extern QFntViewUnk *g_unk029f3f30;
+extern VUFNT *g_unk029f3f30;
 extern f32 g_unk029f3f2c;
 extern f32 g_NuSpecialF_009a6dc8;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
@@ -1338,7 +1302,7 @@ extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
   u16 c;
   f32 width;
   if (font == NULL) {
-    font = g_unk029f3f30;
+    font = (QFntViewUnk *)g_unk029f3f30;
     if (font == NULL) {
       return 0.0f;
     }
@@ -1392,7 +1356,7 @@ struct QFntUtf8Unk {
   char pad28[4];
   f32 *x_scale; // 0x2c
   char pad30[4];
-  QFntGlyphUnk *glyphs;   // 0x34
+  VUFNTCHAR *glyphs;      // 0x34
   VUCHARIDX *unicode_map; // 0x38
 };
 
@@ -1488,17 +1452,6 @@ void NuQFntSetJustifiedTolerances(f32 squash, f32 stretch) {
   qfnt_justify_stretch = 1.0f > stretch ? 1.0f : stretch;
 }
 
-// TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
-typedef struct nuqfnt_render_data_s { // size 0x58
-  u32 colour;                         // 0x00
-  f32 x;                              // 0x04
-  f32 y;                              // 0x08
-  f32 z;                              // 0x0c
-  NUMTX matrix;                       // 0x10
-  f32 x_scale;                        // 0x50
-  f32 y_scale;                        // 0x54
-} NUQFNT_RENDER_DATA;
-
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710880
 void NuQFntSetRS(void *stream, VUFNT *font) { font->mode = 1; }
@@ -1583,8 +1536,8 @@ extern "C" void NuQFntSetColour(VUFNT *font, u32 colour) {
 }
 
 // FUNCTION: LEGOBATMAN 0x007109d0
-extern "C" f32 NuQFntPrintLenV(QFntUtf8Unk *font, const char *fmt,
-                               va_list args) {
+extern "C" f32 NuQFntPrintLenV(vufnt_s *font_, const char *fmt, va_list args) {
+  QFntUtf8Unk *font = (QFntUtf8Unk *)font_;
   char buf[1024];
   vsprintf(buf, fmt, args);
   return NuQFntStringWidthUTF8Unk(font, buf);
@@ -1852,10 +1805,13 @@ void Unk_00711190(void) {}
 // FUNCTION: LEGOBATMAN 0x007111a0
 i32 Unk_007111a0(void) { return 0; }
 
-extern i32 g_unk009a6ddc;
+// GLOBAL: LEGOBATMAN 0x009a6ddc
+extern i32 nutexanm_critical_section;
 
 // FUNCTION: LEGOBATMAN 0x007111b0
-void Unk_007111b0(void) { g_unk009a6ddc = NuThreadCreateCriticalSection(); }
+void Unk_007111b0(void) {
+  nutexanm_critical_section = NuThreadCreateCriticalSection();
+}
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp

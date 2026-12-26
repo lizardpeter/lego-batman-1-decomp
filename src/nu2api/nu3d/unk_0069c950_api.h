@@ -7,5 +7,5 @@ struct ShaderObjView0069c9f0;
 struct nushaderobjectbase_s;
 
 extern "C" void NuShaderObjectBaseDestroy(nushaderobjectbase_s *shader);
-void NuShaderObjectBaseReset(ShaderObjView0069c9f0 *s);
+void NuShaderObjectBaseUnInit(ShaderObjView0069c9f0 *s);
 extern "C" void NuShaderObjectBaseSetWaterSpeed(f32 speed);

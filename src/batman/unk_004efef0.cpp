@@ -4,6 +4,7 @@
 #include "unk_004efef0_api.h"
 
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -266,7 +267,6 @@ struct Unk4f0c80Sig {
   char pad1[0x76 - 0x5c];
   u8 b76;
 };
-extern Unk4f0c80Cam *GameCam;
 extern u32 PickupFlickerFrame;
 extern const f32 g_unk0085d324;
 extern const f32 g_unk0085d328;
@@ -392,7 +392,7 @@ struct Unk4f0a70Item {
   char padb0[0x3d8 - 0xb0];
 };
 
-#define UNK_4F0A70_PLAYER(j) ((Unk4f0a70Object *)g_unk00ab3960[j])
+#define UNK_4F0A70_PLAYER(j) ((Unk4f0a70Object *)Player[j])
 
 struct Unk4f0a70Object {
   char pad0[0x80];
@@ -407,7 +407,7 @@ struct Unk4f0a70Object {
   i16 id;
 };
 
-extern char *g_unk00ab3960[8];
+extern char *Player[8];
 char *Unk_FindItemByIds(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x004f0a70
@@ -460,9 +460,9 @@ i32 Unk_004f0a70(i16 *type) {
 
 // FUNCTION: LEGOBATMAN 0x004f0c80
 void FUN_004f0c80(Unk4f0c80Sig *s) {
-  f32 dx = GameCam->x - s->x;
-  f32 dy = GameCam->y - s->y;
-  f32 dz = GameCam->z - s->z;
+  f32 dx = ((Unk4f0c80Cam *)GameCam)->x - s->x;
+  f32 dy = ((Unk4f0c80Cam *)GameCam)->y - s->y;
+  f32 dz = ((Unk4f0c80Cam *)GameCam)->z - s->z;
   f32 d = NuFsqrt(dx * dx + dy * dy + dz * dz);
   if (PickupFlickerFrame > 0) {
     if (d > 5.5f) {
@@ -522,10 +522,8 @@ static void Signal_ResetAnim(SignalAnimView *signal) {
                         (MINIANIMPACKET_s *)((char *)signal + 0x3ac));
 }
 
-extern f32 g_unk00851344;
-
 extern f32 FRAMETIME;
-extern char *g_unk00ab3960[8];
+extern char *Player[8];
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x004f0db0
@@ -551,7 +549,7 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
         if (s->b77_2) {
           i32 j = 0;
           do {
-            char *p = g_unk00ab3960[j];
+            char *p = Player[j];
             if (p != 0 && (*(u32 *)(p + 0x1fc) & 1) != 0 &&
                 (*(u32 *)(p + 0x1fc) & 0x1000) != 0) {
               char *q = s->item8c;
@@ -635,7 +633,7 @@ char *FUN_004f11a0(char *w, nuvec_s *position, char *object, f32 *distance,
   SIGNAL *signal;
   i32 index;
   signal = (SIGNAL *)((Unk4f11a0World *)w)->signals;
-  nearest_distance = g_unk00851344;
+  nearest_distance = 1e9f;
   for (index = 0; index < ((Unk4f11a0World *)w)->signal_count;
        ++index, ++signal) {
     f32 signal_distance;
@@ -673,8 +671,7 @@ char *FindPickupByName(PickupHolder_s *w, char *name) {
   return NULL;
 }
 
-extern f32 g_unk00a96020;
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 
 // Draws the two rotating marker specials (level objects 200 and 201) at pos.
 // pos arrives in edi (register convention), scale and alpha on the stack.
@@ -690,18 +687,20 @@ static void FUN_004f1330(nuvec_s *pos, f32 scale, f32 alpha) {
   if (w->lev_objs[200].active != 0) {
     NuMtxSetScale(m, &s);
     NuMtxRotateZInline(
-        &mtx.m00, -(u16)(i32)(NuFmod(g_unk00a96020, 15.0f) / 15.0 * 65536.0));
-    NuMtxMulR(m, m, (numtx_s *)((char *)GameCam + 0xb8));
+        &mtx.m00,
+        -(u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0));
+    NuMtxMulR(m, m, (numtx_s *)((char *)((Unk4f0c80Cam *)GameCam) + 0xb8));
     NuMtxTranslate(m, pos);
-    NuSpecialDrawAtAlpha(&g_unk00960894->lev_objs[200].special, m, alpha);
+    NuSpecialDrawAtAlpha(&WORLD->lev_objs[200].special, m, alpha);
   }
   if (w->lev_objs[201].active != 0) {
     NuMtxSetScale(m, &s);
     NuMtxRotateZInline(
-        &mtx.m00, (u16)(i32)(NuFmod(g_unk00a96020, 15.0f) / 15.0 * 65536.0));
-    NuMtxMulR(m, m, (numtx_s *)((char *)GameCam + 0xb8));
+        &mtx.m00,
+        (u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0));
+    NuMtxMulR(m, m, (numtx_s *)((char *)((Unk4f0c80Cam *)GameCam) + 0xb8));
     NuMtxTranslate(m, pos);
-    NuSpecialDrawAtAlpha(&g_unk00960894->lev_objs[201].special, m, alpha);
+    NuSpecialDrawAtAlpha(&WORLD->lev_objs[201].special, m, alpha);
   }
 }
 
@@ -718,10 +717,8 @@ extern i16 g_unk009363d4;
 extern u16 g_unk009364e4;
 // GLOBAL: LEGOBATMAN 0x009364e8
 extern i16 g_unk009364e8;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00960894
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x004f1550
 static void FUN_004f1550(SIGNAL *s, f32 scale) {
@@ -802,8 +799,9 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
   }
   pos = s->v90;
   pos.y = pos.y - h * 0.5;
-  NuMtxSetRotationY((numtx_s *)&m,
-                    (u16)(i32)(NuFmod(g_unk00a96020, 5.0f) / 5.0 * 65536.0));
+  NuMtxSetRotationY(
+      (numtx_s *)&m,
+      (u16)(i32)(NuFmod(GameTimer.time_elapsed, 5.0f) / 5.0 * 65536.0));
   NuMtxTranslate((numtx_s *)&m, &pos);
   sv.x = sv.y = sv.z = scale;
   NuMtxPreScale((numtx_s *)&m, &sv);
@@ -839,9 +837,8 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
     }
     m = mtxs[k];
     if (special != -1) {
-      if (g_unk00960894->lev_objs[special].active != 0) {
-        NuSpecialDrawAt(&g_unk00960894->lev_objs[special].special,
-                        (numtx_s *)&m);
+      if (WORLD->lev_objs[special].active != 0) {
+        NuSpecialDrawAt(&WORLD->lev_objs[special].special, (numtx_s *)&m);
       }
     }
   }
@@ -899,7 +896,9 @@ static void Signals_Draw(void *world, void *unused, f32 dt) {
           f32 size = s->f78;
           f32 alpha = 1.0f;
           nuvec_s diff;
-          NuVecSub(&diff, (nuvec_s *)((char *)GameCam + 0x11c), &s->position);
+          NuVecSub(&diff,
+                   (nuvec_s *)((char *)((Unk4f0c80Cam *)GameCam) + 0x11c),
+                   &s->position);
           f32 dot = NuVecDot(&diff, &s->v80);
           f32 mag = NuVecMag(&diff);
           f32 d = mag * mag - dot * dot;

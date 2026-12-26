@@ -81,11 +81,11 @@ HUBAREAINFO *g_unk00acb6e4;
 // GLOBAL: LEGOBATMAN 0x00acb6e8
 HUBEPISODEINFO *g_unk00acb6e8;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *g_unk00aca594; // per-area progress, 12 bytes each
+extern u8 *Game_AreaSave; // per-area progress, 12 bytes each
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 g_unk00ad11c4;
 // GLOBAL: LEGOBATMAN 0x00ad11c0
-extern HILEVELDATA_s *g_unk00ad11c0; // level data list, 0x20 bytes each
+extern HILEVELDATA_s *EDataList; // level data list, 0x20 bytes each
 
 extern i32 g_unk00aca8b4;
 
@@ -146,7 +146,7 @@ HUBAREAINFO *HubAreaInfo_FindFromAreaIndex(i32 index) {
 
 // FUNCTION: LEGOBATMAN 0x00618210
 i32 HubAreaInfo_IsAreaOpen(WORLDINFO_s *world, HUBAREAINFO *info) {
-  if (g_unk00aca594[info->areadata->index * 12 + 2])
+  if (Game_AreaSave[info->areadata->index * 12 + 2])
     return 1;
   if (info->gizmo2_ptr != NULL &&
       GizmoGetOutput(world->gizmoSys2b0c, info->gizmo2_ptr, 0, 0))
@@ -167,7 +167,7 @@ void HubEpisodeInfo_Init(WORLDINFO_s *world) {
     HUBEPISODEINFO *e = info;
     do {
       if (e->episode >= 0 && e->episode < g_unk00ad11c4)
-        e->level = &g_unk00ad11c0[e->episode];
+        e->level = &EDataList[e->episode];
       else
         e->level = NULL;
       e->gizmo_ptr = e->gizmo != NULL
@@ -329,7 +329,7 @@ u32 Hub_CanStartMenu(u32 mask, u32 *out) {
       continue;
     if (obj->b24d == 0 && !(obj->f11c0 > 0.0f))
       continue;
-    if (!ObjLandReady((char *)obj) &&
+    if (!ObjLandReady((GameObject_s *)obj) &&
         (g_unk0096057c == -1 || obj->b9db != g_unk0096057c) &&
         (g_unk00960580 == -1 || obj->b9db != g_unk00960580))
       continue;

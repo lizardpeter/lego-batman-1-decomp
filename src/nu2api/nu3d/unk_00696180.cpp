@@ -175,8 +175,8 @@ static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
   }
   if (level < 1) {
     level = 1;
-  } else if (level > (i32)d3dCore.caps_10.MaxAnisotropy) {
-    level = d3dCore.caps_10.MaxAnisotropy;
+  } else if (level > (i32)g_d3dCoreGrab.caps_10.MaxAnisotropy) {
+    level = g_d3dCoreGrab.caps_10.MaxAnisotropy;
   }
   PCDeviceSetSamplerState(*stage, 10, level);
 }
@@ -184,7 +184,7 @@ static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
 // from saga-pc nu2api/nushaderobject.cpp
 // FUNCTION: LEGOBATMAN 0x006963c0
 void NuShaderObjectDestroy(NuShaderObject *shader) {
-  NuShaderObjectBaseReset((ShaderObjView0069c9f0 *)shader);
+  NuShaderObjectBaseUnInit((ShaderObjView0069c9f0 *)shader);
   NuShaderObjectBaseDestroy((nushaderobjectbase_s *)shader);
 }
 
@@ -672,14 +672,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;
@@ -699,14 +699,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;
@@ -726,14 +726,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;
@@ -753,14 +753,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
+      if (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;

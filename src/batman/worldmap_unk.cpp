@@ -81,7 +81,7 @@ struct WMCDATA_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern WMPLAYER_s *g_unk00ab3960[2];
+extern WMPLAYER_s *Player[2];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
 // GLOBAL: LEGOBATMAN 0x00acb81c
@@ -306,7 +306,6 @@ VuVec FUN_0051a0e0(const VuVec &v, f32 s) {
   return r;
 }
 
-extern const f64 g_unk00851438;
 f32 g_unk00945f28 = 0.08f;
 
 // GLOBAL: LEGOBATMAN 0x0085f90c
@@ -339,7 +338,7 @@ void WorldMap::RenderMinikitInfo(const VuVec &pos, i32 count, f32 alpha) {
   static f32 width = g_unk0085f90c;
   const VuVec &right = g_unk00945e70;
   const VuVec &up = g_unk00945e80;
-  u8 a = (u8)(alpha * g_unk00851438);
+  u8 a = (u8)(alpha * 128.0);
   f32 size = (f32)(g_unk00945f28 / (f64)GetDisplayAspectRatio());
   f32 step = (width - size) / 5.0f;
   f32 height = g_unk00945f30 * 0.5f;
@@ -373,8 +372,8 @@ void WorldMap::RenderMinikitInfo(const VuVec &pos, i32 count, f32 alpha) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0051ab80
-void WorldMap::RenderTrueHeroInfo(const VuVec &pos, i32 a, i32 b, f32 alpha) {
-  u8 al = (u8)(alpha * g_unk00851438);
+void WorldMap ::RenderTrueHeroInfo(const VuVec &pos, i32 a, i32 b, f32 alpha) {
+  u8 al = (u8)(alpha * 128.0);
   i32 sel = (a != 0 || b != 0);
   VuVec p = pos;
   numtl_s *mtl = sel ? icons[5] : icons[4];
@@ -385,8 +384,8 @@ void WorldMap::RenderTrueHeroInfo(const VuVec &pos, i32 a, i32 b, f32 alpha) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0051ad50
-void WorldMap::RenderRedBrickInfo(const VuVec &pos, i32 alt, f32 alpha) {
-  u8 a = (u8)(alpha * g_unk00851438);
+void WorldMap ::RenderRedBrickInfo(const VuVec &pos, i32 alt, f32 alpha) {
+  u8 a = (u8)(alpha * 128.0);
   VuVec p = pos;
   numtl_s *mtl = alt ? icons[7] : icons[6];
   {
@@ -405,7 +404,7 @@ void WorldMap::RenderFadeLayer() {
     pos.x = (f32)(g_unk00945f10.x * 0.5);
     pos.y = (f32)(g_unk00945f10.y * 0.5);
     pos.z = (f32)(g_unk00945f10.z * 0.5);
-    u8 al = (u8)(f9a8 * g_unk00851438);
+    u8 al = (u8)(f9a8 * 128.0);
     u32 color = MtlColour(mtl, 0, 0, 0, al, 0.0);
     numtl_s *m2 = white_noise_mtl;
     f32 depth_ = depth;
@@ -564,9 +563,9 @@ void WorldMap::UpdateOverallMode() {
 // FUNCTION: LEGOBATMAN 0x00518aa0
 void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
-    if (g_unk00ab3960[i] && g_unk00ab3960[i]->p54 && PlayerID[i] >= 0 &&
-        CDataList && NuStrIStr(g_unk00ab3960[i]->p54->file, "dummychar"))
-      g_unk00ab3960[i]->p54->icon = CDataList[PlayerID[i]].icon;
+    if (Player[i] && Player[i]->p54 && PlayerID[i] >= 0 && CDataList &&
+        NuStrIStr(Player[i]->p54->file, "dummychar"))
+      Player[i]->p54->icon = CDataList[PlayerID[i]].icon;
   }
 }
 
@@ -763,7 +762,7 @@ void WorldMap::RenderPointer() {
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern u8 *g_unk009c59cc;
 // GLOBAL: LEGOBATMAN 0x00a957f8
-extern char **g_unk00a957f8;
+extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00ab096c
 extern struct SUPERCOUNTER *g_unk00ab096c;
 
@@ -859,7 +858,7 @@ void WorldMap::RenderSelectedLocationInfo() {
   c.y = ref.y - height * 0.5f + text;
   c.z = 0.0f;
   c.w = 1.0f;
-  RenderText(g_unk00a957f8[area->levels[12]], c, text, 0, 0x80, 0x80, 0x80,
+  RenderText(TTab[area->levels[12]], c, text, 0, 0x80, 0x80, 0x80,
              (u8)(f9ac * 100.0), 0, 0);
   f32 alpha = (f32)(f9ac * 100.0 * 0.0078125);
   c.y = height * 0.5f + ref.y - text;
@@ -876,25 +875,23 @@ void WorldMap::RenderSelectedLocationInfo() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca560
-extern i32 g_unk00aca560;
+extern i32 AREACOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *g_unk00aca594;
+extern u8 *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern u8 *g_unk009c59cc;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0085fb04
 extern i32 g_unk0085fb04[3];
-// GLOBAL: LEGOBATMAN 0x00960894
-extern char *WORLD;
 // GLOBAL: LEGOBATMAN 0x00945f64
 extern char *g_unk00945f64[];
 i32 Episode_CountOpenAreas(i32 episode, i32 filter);
 
 // FUNCTION: LEGOBATMAN 0x0051b540
 void WorldMap::Update(f32 dt) {
-  for (i32 i = 0; i < g_unk00aca560; i++) {
-    SetAreaOpenComplete(i, g_unk00aca594[i * 12 + 2],
+  for (i32 i = 0; i < AREACOUNT; i++) {
+    SetAreaOpenComplete(i, Game_AreaSave[i * 12 + 2],
                         g_unk009c59cc[i * 12 + 0x77db]);
   }
   UpdateOverallMode();
@@ -941,11 +938,12 @@ void WorldMap::Update(f32 dt) {
   if (IsInteractiveMode() != 0 || mode == 2) {
     f9a8 = SeekValF(f9a8, target2, rate);
   }
-  if (WORLD != 0) {
+  if (((char *)WORLD) != 0) {
     char *obj = obj9bc;
     if (obj == 0) {
-      obj = (char *)GetNamedGameObject((AISYS_s *)*(void **)(WORLD + 0x2bf8),
-                                       g_unk00945f64[episode_id]);
+      obj = (char *)GetNamedGameObject(
+          (AISYS_s *)*(void **)(((char *)WORLD) + 0x2bf8),
+          g_unk00945f64[episode_id]);
     }
     obj9bc = obj;
     if (obj != 0 && *(char **)(obj + 0x54) != 0 &&

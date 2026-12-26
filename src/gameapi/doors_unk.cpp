@@ -183,11 +183,11 @@ struct MENU_s {
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern struct GameObject_s *Players[8];
+extern struct GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ab093c
-extern i32 g_unk00ab093c;
+extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
 void MenuReset(void);
@@ -198,9 +198,8 @@ void FUN_006161c0(MENU_s *menu) {
   if (menu->confirm != 0) {
     DOOR_s *door = &WORLD->doors[menu->selected_row - menu->first_row];
     if (door->flags & 0x20) {
-      if (g_unk00ab093c != 0 && pause_i_pad != -1 &&
-          Players[pause_i_pad] != NULL) {
-        FUN_006158f0(WORLD, door, Players[pause_i_pad], 1);
+      if (Paused != 0 && pause_i_pad != -1 && Player[pause_i_pad] != NULL) {
+        FUN_006158f0(WORLD, door, Player[pause_i_pad], 1);
         MenuReset();
         ResumeGame(0);
       } else {
@@ -381,8 +380,6 @@ extern PLAYERSTARTENTRY PlayerStart[8];
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA *LDataList;
 
-extern f32 g_unk0085cae0;
-
 // FUNCTION: LEGOBATMAN 0x00615490
 u8 *FindDoorEntry_00615490(WORLDINFO_s *ctx_, i32 level, i32 id, nuvec_s *pos) {
   u8 *ctx = (u8 *)ctx_;
@@ -391,7 +388,7 @@ u8 *FindDoorEntry_00615490(WORLDINFO_s *ctx_, i32 level, i32 id, nuvec_s *pos) {
   if (e == 0) {
     return 0;
   }
-  f32 bestDist = g_unk0085cae0;
+  f32 bestDist = 1000000.0f;
   best = 0;
   for (i32 i = 0; i < *(i32 *)(ctx + 0x47ac); i++, e += 0x128) {
     if (e[0xf9] & 4) {
@@ -455,7 +452,7 @@ struct Unk009ca958 {
 };
 
 // GLOBAL: LEGOBATMAN 0x009ca958
-extern Unk009ca958 *g_unk009ca958;
+extern Unk009ca958 *LevelProgressData;
 
 i32 InStory(void);
 
@@ -468,7 +465,8 @@ i32 Door_DestinationLevel(DOOR_s *door) {
         LDataList[door->level_f2].area_index ==
             LDataList[door->level].area_index &&
         LDataList[door->level].area_level_index != -1 &&
-        (g_unk009ca958[LDataList[door->level].area_level_index].flags2800 & 1))
+        (LevelProgressData[LDataList[door->level].area_level_index].flags2800 &
+         1))
       return door->level_f2;
   }
   return door->level;
@@ -573,7 +571,7 @@ struct Unk5f8e80View;
 typedef void (*DoorCallback)(WORLDINFO_s *world, DOOR_s *door);
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Players[8];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3661
 extern Unk3661Entry g_unk00ab3661[8];
 // GLOBAL: LEGOBATMAN 0x00aca89c
@@ -636,8 +634,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
   i32 i;
 
   if (door->flags & 0x10) {
-    if (Players[0] == NULL || !(Players[0]->flags1fc & 0x80) ||
-        Players[1] == NULL || !(Players[1]->flags1fc & 0x80)) {
+    if (Player[0] == NULL || !(Player[0]->flags1fc & 0x80) ||
+        Player[1] == NULL || !(Player[1]->flags1fc & 0x80)) {
       return;
     }
   }
@@ -658,7 +656,7 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
             NuAtan2D(pts[5].x - pts[4].x, pts[5].z - pts[4].z);
         Player_ClearContext(object, 1);
         Player_ResetContexts(object);
-        SetObjOnSurface((Unk5f8e80View *)object, 0);
+        SetObjOnSurface((GameObject_s *)object, 0);
       } else {
         object->angle5a = object->angle58 = object->angle246 = qrand();
         object->vel_y = 0.0f;
@@ -704,9 +702,9 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       StartDoorPositions();
       NewGameMode();
       for (i = 0; i < 8; i++) {
-        if (Players[i] != NULL) {
-          g_unk00ab3661[i].flag = Players[i]->b131c == 1;
-          g_unk00ab3661[i].value = Players[i]->b257 ? 4 : Players[i]->b1322;
+        if (Player[i] != NULL) {
+          g_unk00ab3661[i].flag = Player[i]->b131c == 1;
+          g_unk00ab3661[i].value = Player[i]->b257 ? 4 : Player[i]->b1322;
         }
       }
       g_unk00acb070 = 1;
@@ -792,8 +790,8 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object) {
   if ((object->flags1418 & 0x800) != 0) {
     allow = 0;
   }
-  two_players = Players[0] != NULL && (Players[0]->flags1fc & 0x80) != 0 &&
-                Players[1] != NULL && (Players[1]->flags1fc & 0x80) != 0;
+  two_players = Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 &&
+                Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0;
   centre_height = (object->bottom + object->top) * object->origin_scale * 0.5;
   previous.x = object->start_pos.x;
   previous.y = object->start_pos.y + centre_height;
@@ -1459,7 +1457,7 @@ void MiniCam_ChangeMode(i32 mode) {
 float SeekLinearF(float current, float target, float step);
 i32 RotDiff(u16 current, u16 target);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 
 // from saga-pc legoapi/minicamcut.cpp
 // FUNCTION: LEGOBATMAN 0x00616a50
@@ -1513,16 +1511,16 @@ void Minicam_AddDeltas(float duration) {
         (MiniCam.target_distance - MiniCam.start_distance) * fraction +
         MiniCam.start_distance;
   } else if (MiniCam.mode == MINICAM_MODE_STATIC) {
-    MiniCam.position.x += MiniCam.position_velocity.x * g_unk00a95fe0;
-    MiniCam.position.y += MiniCam.position_velocity.y * g_unk00a95fe0;
-    MiniCam.position.z += MiniCam.position_velocity.z * g_unk00a95fe0;
+    MiniCam.position.x += MiniCam.position_velocity.x * FRAMETIME;
+    MiniCam.position.y += MiniCam.position_velocity.y * FRAMETIME;
+    MiniCam.position.z += MiniCam.position_velocity.z * FRAMETIME;
   } else if (MiniCam.mode == MINICAM_MODE_SPLINE) {
     PointAlongSpline(MiniCam.position_spline, fraction, &MiniCam.position, NULL,
                      NULL, 0);
   }
-  MiniCam.focus_offset.x -= MiniCam.focus_velocity.x * g_unk00a95fe0;
-  MiniCam.focus_offset.y -= MiniCam.focus_velocity.y * g_unk00a95fe0;
-  MiniCam.focus_offset.z -= MiniCam.focus_velocity.z * g_unk00a95fe0;
+  MiniCam.focus_offset.x -= MiniCam.focus_velocity.x * FRAMETIME;
+  MiniCam.focus_offset.y -= MiniCam.focus_velocity.y * FRAMETIME;
+  MiniCam.focus_offset.z -= MiniCam.focus_velocity.z * FRAMETIME;
   if (MiniCam.focus != NULL) {
     NUVEC target;
     NuVecAdd(&target, MiniCam.focus, &MiniCam.focus_offset);
@@ -1786,7 +1784,7 @@ void Minicam_Update(void) {
     }
   }
 
-  MiniCam.elapsed_time += g_unk00a95fe0;
+  MiniCam.elapsed_time += FRAMETIME;
   if (MiniCam.duration != 0.0f && MiniCam.elapsed_time > MiniCam.duration) {
     Minicam_AddDeltas(command_duration);
     Minicam_CalcCamPos();
@@ -1808,7 +1806,7 @@ void Minicam_Update(void) {
   type = MiniCam.commands[MiniCam.current_command].type;
   if (type == 1) {
     if (MiniCam.delta_time < command_duration) {
-      MiniCam.delta_time += g_unk00a95fe0;
+      MiniCam.delta_time += FRAMETIME;
     } else {
       NUVEC delta;
       MiniCam.distance = NuVecDist(&GameCam->fe8, MiniCam.focus, &delta);
@@ -1824,7 +1822,7 @@ void Minicam_Update(void) {
   }
   if (type == 3) {
     if (MiniCam.delta_time < command_duration) {
-      MiniCam.delta_time += g_unk00a95fe0;
+      MiniCam.delta_time += FRAMETIME;
       Minicam_AddDeltas(command_duration);
       Minicam_CalcCamPos();
       return;
@@ -1882,7 +1880,7 @@ void Minicam_Update(void) {
                  1.0f / command_duration);
     }
   }
-  MiniCam.delta_time += g_unk00a95fe0;
+  MiniCam.delta_time += FRAMETIME;
   if (MiniCam.delta_time >= command_duration) {
     Minicam_AddDeltas(command_duration);
     Minicam_ResetForNextCommand();

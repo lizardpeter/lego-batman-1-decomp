@@ -34,7 +34,7 @@ void GCutsceneSetCallback_ad75b4(void (*fn)(void *));
 void SetUnk029f400c(u8 a, u8 b);
 void *FUN_006ce9a0(char *path, variptr_u *buffer, variptr_u *end,
                    i32 no_stream_buffers);
-void GCutsceneNotify_ad75a0(GCutscene *cs);
+void NuGCutSceneDestroy(GCutscene *cs);
 extern "C" void NuGCutSceneFixUpExtra(void *asset, nugscn_s *gscene);
 instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
                                 variptr_u *buffer, i32 c, i32 d);

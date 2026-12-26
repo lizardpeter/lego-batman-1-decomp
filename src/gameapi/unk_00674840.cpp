@@ -81,7 +81,7 @@ struct GameThings004afd60 {
   virtual void ProcessThings(void *p);
 };
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern GameThings004afd60 *g_unk00ad2a50;
+extern GameThings004afd60 *g_sfxThingManager;
 
 // FUNCTION: LEGOBATMAN 0x00674960
 i32 FUN_00674960(void) {
@@ -100,7 +100,7 @@ i32 FUN_00674960(void) {
   frame.paused = Paused;
   frame.pads = pads;
   frame.controller_count = 2;
-  g_unk00ad2a50->ProcessThings(&frame);
+  g_sfxThingManager->ProcessThings(&frame);
   g_unk00ad2a40 = g_unk00ad2a4c + g_unk00ad2a40;
   return skipped;
 }

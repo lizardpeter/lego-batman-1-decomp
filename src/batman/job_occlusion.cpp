@@ -224,11 +224,6 @@ struct JobOccSrc {
   unsigned int *countPtr; // 0x8
 };
 
-// GLOBAL: LEGOBATMAN 0x00851120
-extern float g_unk00851120;
-// GLOBAL: LEGOBATMAN 0x00854238
-extern float g_unk00854238;
-
 // Projects each item's 4 points, builds a min/max pair per item and drops
 // the items whose box is outside clip space; returns the number kept.
 // FUNCTION: LEGOBATMAN 0x0073c770
@@ -251,8 +246,8 @@ int JobOccUnk0073c770(JobOccVec **out, JobOccSrc *src, const float *m) {
     outs = (box - culled) * 6;
     loPtr = (JobOccVecSet *)&(*out)[outs + 4];
     max = (JobOccVecSet *)&(*out)[outs + 5];
-    loPtr->Unk00529f70(g_unk00851120, g_unk00851120, g_unk00851120, 1.0f);
-    max->Unk00529f70(g_unk00854238, g_unk00854238, g_unk00854238, 1.0f);
+    loPtr->Unk00529f70(2.0f, 2.0f, 2.0f, 1.0f);
+    max->Unk00529f70(-2.0f, -2.0f, -2.0f, 1.0f);
     for (j = 0; j < 4; j++) {
       (*out)[outs + j].Set(source[j + box * 4].v);
       numP = &(*out)[outs + j];
@@ -278,8 +273,8 @@ unsigned char JobOccUnk0073c1f0(const float *item, const float *m, void *buf,
   JobOccVec vecs[8];
   JobOccVecSet lo;
   JobOccVecSet hi;
-  lo.Unk00404420(g_unk00851120, g_unk00851120, g_unk00851120, 1.0f);
-  hi.Unk00404420(g_unk00854238, g_unk00854238, g_unk00854238, 1.0f);
+  lo.Unk00404420(2.0f, 2.0f, 2.0f, 1.0f);
+  hi.Unk00404420(-2.0f, -2.0f, -2.0f, 1.0f);
   for (unsigned int i = 0; i < 8; i++) {
     vecs[i].Set(((JobOccVecHolder *)&g_jobOccCube[i])->Mul(b).v);
     vecs[i].Add(a);

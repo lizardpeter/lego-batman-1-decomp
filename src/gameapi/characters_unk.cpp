@@ -151,6 +151,7 @@ i32 RedirectAnim(char *directory, ANIMREDIRECT *redirects, ANIMLIST *animation,
 typedef struct nugscn_s NUGSCN;
 
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "anim_unk.h"
 
 typedef struct CHARSCENE_s {
   NUGSCN *scene;      // 0x00
@@ -419,8 +420,6 @@ extern i32 g_unk00963cc8;
 extern i32 g_unk009631b4;
 // GLOBAL: LEGOBATMAN 0x009631b8
 extern i32 g_unk009631b8;
-// GLOBAL: LEGOBATMAN 0x00851088
-extern f64 g_unk00851088;
 
 // FUNCTION: LEGOBATMAN 0x0061f8f0
 void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
@@ -448,7 +447,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
     else
       local = *(NUHSPECIAL *)(world->specials + special_index * 0x10);
     if (NuSpecialExistsFn(&local)) {
-      draw_z = z + g_unk00851088;
+      draw_z = z + 1.0;
       DrawPanel3DObject(x, y, draw_z, scale, scale, scale, 0, 0, 0, &local, 0,
                         alpha_b);
     }
@@ -456,7 +455,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
   if (draw_icon == 0)
     return;
   if (special != 0 && NuSpecialExistsFn(special) != 0) {
-    draw_z = z + g_unk00851088;
+    draw_z = z + 1.0;
     DrawPanel3DObject(x, y, draw_z, scale, scale, scale, 0, 0, 0, special, 0,
                       alpha_a);
   } else {
@@ -496,7 +495,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
     if (NuSpecialExistsFn(&local) == 0)
       return;
     special = &local;
-    draw_z2 = z + g_unk00851088;
+    draw_z2 = z + 1.0;
     DrawPanel3DObject(x, y, draw_z2, scale, scale, scale, 0, 0, 0, special, 0,
                       alpha_a);
   }
@@ -511,10 +510,6 @@ i32 LayerFromName(GCDATA *character, char *name) {
   }
   return -1;
 }
-
-struct CHARACTERMODEL_s {
-  i16 model_id;
-};
 
 // from saga legoapi/characters/core/charconfig.cpp
 // FUNCTION: LEGOBATMAN 0x0061fc90
@@ -757,8 +752,6 @@ void initHose() {
   NuMtlUpdate(g_hoseMtl);
   g_hoseMtlTextured = NuMtlCreate(1);
 }
-// GLOBAL: LEGOBATMAN 0x00851084
-extern f32 g_unk00851084;
 // GLOBAL: LEGOBATMAN 0x00963fb0
 f32 g_unk00963fb0 = 0.03f;
 
@@ -791,8 +784,8 @@ void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, NUMTL *mtl, f32 width) {
           o[2] = p->z;
           o[3] = 1.0f;
         }
-        NuRndrCurve((CurveV4 *)out[0], n, 3, g_unk00851084, g_unk00963fb0, mtl,
-                    -1, 0.0f);
+        NuRndrCurve((CurveV4 *)out[0], n, 3, 10.0f, g_unk00963fb0, mtl, -1,
+                    0.0f);
       }
     }
   }
@@ -852,7 +845,7 @@ char *FUN_00620440(u32 mask) {
   return NULL;
 }
 
-void FUN_004d8b20(struct GameObject_s *object);
+void Move_DEFAULT(struct GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x006204d0
 i32 FUN_006204d0(u32 mask, u8 *list, i32 flag) {
@@ -869,7 +862,7 @@ i32 FUN_006204d0(u32 mask, u8 *list, i32 flag) {
     if (g_unk00acad34 != NULL &&
         (i == g_unk00acad34->a || i == g_unk00acad34->b))
       continue;
-    if ((void *)c->move_fn == (void *)FUN_004d8b20)
+    if ((void *)c->move_fn == (void *)Move_DEFAULT)
       continue;
     if ((g->abilities & mask) != mask)
       continue;
@@ -897,7 +890,7 @@ i32 FUN_00620640(u32 mask, i32 want) {
     value4 = g_unk00acad34;
     if (value4 != NULL && (i == value4->a || i == value4->b))
       continue;
-    if ((void *)c->move_fn == (void *)FUN_004d8b20)
+    if ((void *)c->move_fn == (void *)Move_DEFAULT)
       continue;
     if ((g->abilities & mask) == mask && Collection_Got(i) != 0 && n < 500)
       ids[n++] = (i16)i;

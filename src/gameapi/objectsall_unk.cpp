@@ -41,11 +41,11 @@ struct World0060ea60 {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca8dc
-extern LevelObjectDef0060ea60 *g_unk00aca8dc;
+extern LevelObjectDef0060ea60 *IconObjTabList;
 // GLOBAL: LEGOBATMAN 0x00aca8e0
 extern i32 g_unk00aca8e0;
 // GLOBAL: LEGOBATMAN 0x00acb820
-extern i32 g_unk00acb820;
+extern i32 CHARCOUNT;
 // GLOBAL: LEGOBATMAN 0x00a958c8
 extern nugscn_s *g_unk00a958c8;
 // GLOBAL: LEGOBATMAN 0x00a958cc
@@ -53,9 +53,9 @@ extern nugscn_s *g_unk00a958cc;
 // GLOBAL: LEGOBATMAN 0x00a958b4
 extern nugscn_s *g_unk00a958b4;
 // GLOBAL: LEGOBATMAN 0x00a958c4
-extern nugscn_s *g_unk00a958c4;
+extern nugscn_s *vehicle_scene;
 // GLOBAL: LEGOBATMAN 0x00a958ac
-extern nugscn_s *g_unk00a958ac;
+extern nugscn_s *things_scene;
 
 // from saga legoapi/items/objects/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x0060ea60
@@ -66,17 +66,17 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
   world->giz_buffer += size;
   memset(world->lev_objs, 0, size);
 
-  if (g_unk00aca8dc == 0) {
+  if (IconObjTabList == 0) {
     return;
   }
 
   for (i32 i = 0; i < g_unk00aca8e0; i++) {
-    if (g_unk00aca8dc[i].name != 0) {
+    if (IconObjTabList[i].name != 0) {
       nugscn_s *scene;
       i32 overridden = 0;
       i32 found = 0;
       i32 id;
-      switch (g_unk00aca8dc[i].kind) {
+      switch (IconObjTabList[i].kind) {
       case 1:
         scene = world->gscn;
         break;
@@ -84,10 +84,10 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
         scene = g_unk00a958c8 != 0 ? g_unk00a958c8 : world->gscn;
         break;
       case 3:
-        for (id = 0; !found && id < g_unk00acb820; ++id) {
+        for (id = 0; !found && id < CHARCOUNT; ++id) {
           scene = IconScene_FindById(id);
           if (scene != 0 && NuSpecialFind(scene, &world->lev_objs[i].special,
-                                          g_unk00aca8dc[i].name, 1) != 0) {
+                                          IconObjTabList[i].name, 1) != 0) {
             found = 1;
           }
         }
@@ -100,7 +100,7 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
         scene = g_unk00a958b4;
         break;
       case 5:
-        scene = g_unk00a958c4;
+        scene = vehicle_scene;
         break;
       default:
         if (g_unk00a958c8 != 0 && world->area != 0 &&
@@ -108,17 +108,17 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
           scene = g_unk00a958c8;
           overridden = 1;
         } else {
-          scene = g_unk00a958ac;
+          scene = things_scene;
         }
         break;
       }
 
       if (scene != 0) {
         if (NuSpecialFind(scene, &world->lev_objs[i].special,
-                          g_unk00aca8dc[i].name, 1) == 0 &&
+                          IconObjTabList[i].name, 1) == 0 &&
             overridden) {
-          NuSpecialFind(g_unk00a958ac, &world->lev_objs[i].special,
-                        g_unk00aca8dc[i].name, 1);
+          NuSpecialFind(things_scene, &world->lev_objs[i].special,
+                        IconObjTabList[i].name, 1);
         }
       resolved:
         world->lev_objs[i].active =

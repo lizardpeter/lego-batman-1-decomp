@@ -194,7 +194,7 @@ static void GizTurret_ClearUnk0065fac0(GIZTURRET_s *turret) {
   turret->b130 = 1;
   turret->s124 = -1;
   turret->b12d = -1;
-  if (g_unk00960894->area != NULL && (g_unk00960894->area->flags & 1))
+  if (WORLD->area != NULL && (WORLD->area->flags & 1))
     turret->f120 = 12.0f;
   else
     turret->f120 = 1.75f;
@@ -413,9 +413,7 @@ void CalculateInterceptVector(nuvec_s *origin, nuvec_s *target,
                               nuvec_s *intercept);
 static f32 NuSinApprox(i32 angle);
 
-extern f32 g_unk00851344;
 extern i32 HIGHGAMEOBJECT;
-extern char *g_unk00ab364c;
 
 struct nugscn_s;
 struct nuhspecial_s;
@@ -522,8 +520,8 @@ static void GizTurret_ResetState(TurretResetView *t, TurretResetWorld *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00660400
-void GizTurrets_ResetAll(TurretResetWorld *world, GIZTURRETSYS_s *system,
-                         void *progress_pointer) {
+void GizTurrets_Reset(TurretResetWorld *world, GIZTURRETSYS_s *system,
+                      void *progress_pointer) {
   GIZTURRETPROGRESS *progress = (GIZTURRETPROGRESS *)progress_pointer;
   GIZTURRET_s *turret = system->turrets;
   for (i32 index = 0; index < system->count; ++index, ++turret) {
@@ -555,7 +553,7 @@ void GizTurrets_ResetAll(TurretResetWorld *world, GIZTURRETSYS_s *system,
 
 // FUNCTION: LEGOBATMAN 0x00660580
 char *GizTurret_FindTargetObject(void *unused, char *turret) {
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   nuvec_s v;
   nuvec_s d;
   char *result = 0;
@@ -565,7 +563,7 @@ char *GizTurret_FindTargetObject(void *unused, char *turret) {
   v.y = 0.0f;
   v.z = -1.0f;
   NuVecMtxRotate(&v, &v, (numtx_s *)turret);
-  o = g_unk00ab364c;
+  o = (char *)((char *)Obj);
   for (i = 0; i < HIGHGAMEOBJECT; i++, o += 0x1648) {
     u32 flags = *(u32 *)(o + 0x1fc);
     if ((flags & 1) && (flags & 0x1000) && *(u8 *)(o + 0x257) == 0 &&
@@ -594,9 +592,7 @@ char *GizTurret_FindTargetObject(void *unused, char *turret) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 g_unk00aca574;
-// GLOBAL: LEGOBATMAN 0x0095f624
-extern void *GameCam;
+extern i32 VehicleArea;
 
 // FUNCTION: LEGOBATMAN 0x00660710
 void GizTurret_CalculateInterceptVector(nuvec_s *origin, numtx_s *matrix,
@@ -1002,8 +998,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
             if (turret->sfx126 != -1) {
               nuvec_s *position = (nuvec_s *)&reference->m30;
               if (player != NULL) {
-                bool nearby = g_unk00960894->area != NULL &&
-                              (g_unk00960894->area->flags & 1);
+                bool nearby = WORLD->area != NULL && (WORLD->area->flags & 1);
                 if (!nearby) {
                   f32 delta_x = position->x - player->collision_position.x;
                   f32 delta_y = position->y - player->collision_position.y;
@@ -1122,7 +1117,7 @@ i32 GizTurrets_UpdateHint(void *hint) {
   if (world->area != NULL && (*((u8 *)world->area + 0x7c) & 0x40) != 0) {
     return 0;
   }
-  if (g_unk00aca574 != 0) {
+  if (VehicleArea != 0) {
     return 0;
   }
   if (system != NULL) {
@@ -1131,8 +1126,8 @@ i32 GizTurrets_UpdateHint(void *hint) {
       if (turret->active && turret->visible &&
           (turret->flags108 & 0x4000) != 0 && (turret->flags108 & 0x10) == 0 &&
           turret->opponent != NULL &&
-          NuVecDistSqr((nuvec_s *)((char *)GameCam + 0x11c), &turret->position,
-                       NULL) < 36.0f) {
+          NuVecDistSqr((nuvec_s *)((char *)((void *)GameCam) + 0x11c),
+                       &turret->position, NULL) < 36.0f) {
         return 1;
       }
     }
@@ -1174,8 +1169,6 @@ void Unk_InlineUser_006616b0(GIZTURRET_s *turret, nuvec_s *position) {
   GizTurretPointWithinBounds(turret, position);
 }
 
-extern f32 g_unk00851344;
-
 struct TurretApiObject {
   TurretCandidate *owner;
 };
@@ -1192,7 +1185,7 @@ struct TurretOpponentView {
 void GizTurrets_OpponentSelection(GIZTURRETSYS_s *system, i32 goody_count,
                                   TurretApiObject **goodies, i32 baddy_count,
                                   TurretApiObject **baddies) {
-  f32 selected_distance = g_unk00851344;
+  f32 selected_distance = 1e9f;
   TurretCandidate *selected = NULL;
   GIZTURRET_s *turret;
   TurretApiObject **candidates;
@@ -1268,7 +1261,7 @@ GIZTURRET_s *GizTurret_FindNearest(GIZTURRETSYS_s *system, nuvec_s *position,
                                    GameObject_s *, f32 *distance, i32) {
   if (system != NULL) {
     GIZTURRET_s *nearest = NULL;
-    f32 nearest_distance = g_unk00851344;
+    f32 nearest_distance = 1e9f;
     GIZTURRET_s *turret = system->turrets;
     for (i32 i = 0; i < system->count; ++i, ++turret) {
       if (!turret->visible)
@@ -1596,7 +1589,7 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
   if ((i8)t[0x12e] <= 0) {
     t[0x12e] = 0;
     judder = qrand() < 0x8000 ? 0.4f : -0.4f;
-    GameCam_Judder((GAMECAMERA_s *)GameCam, judder, 2, NULL);
+    GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), judder, 2, NULL);
     NewRumbleAllPlayers(1.0f, 0.0f, 0, 0);
     if (*(u32 *)(t + 0x108) & 0x2000) {
       *(u16 *)(t + 0x13a) |= 0x10;
@@ -1618,7 +1611,7 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
           NuSpecialGetDrawPos((nuhspecial_s *)(*(char **)(t + 0x1c) + 4)));
     }
     centre = *(nuvec_s *)(t + 0x24);
-    GameAnimSet_GetCentreAndRadius((GAMEANIMSET_s *)*(void **)(t + 0x18),
+    GameAnimSet_GetCentreAndRadius((GAMEANIMSET_s *)(*(void **)(t + 0x18)),
                                    &centre, NULL, 0, 2, 1, 1);
     if (*(u16 *)(t + 0x138) != 0xffff) {
       GameAudio_PlaySfxById(*(i16 *)(t + 0x138), &centre, 0, 0);
@@ -1765,8 +1758,8 @@ GIZMO *GizTurrets_GetBestBoltTarget(TurretTargetSet *set, f32 *output_distance,
                                     nuvec_s *direction, f32 radius,
                                     f32 range_squared, i32 directional,
                                     i32 planar, i32 bolt_id) {
-  TurretTargetBoltType *type = (TurretTargetBoltType *)BoltType_FindByID(
-      bolt_id, (BTWorld_s *)g_unk00960894);
+  TurretTargetBoltType *type =
+      (TurretTargetBoltType *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
   nuvec_s *previous_position = 0;
   nuvec_s *best_position = 0;
   GIZMO *gizmo;
@@ -1957,8 +1950,8 @@ i32 GizTurrets_BoltHit(void *world, GIZTURRETSYS_s *system,
     } else {
       damage = 1;
       if (bolt != 0) {
-        damage = ((BoltHitBoltType *)BoltType_FindByID(
-                      bolt->type_id, (BTWorld_s *)g_unk00960894))
+        damage = ((BoltHitBoltType *)BoltType_FindByID(bolt->type_id,
+                                                       (BTWorld_s *)WORLD))
                      ->damage;
         if (Cheats_CheckFlags(2) && (bolt->flags & 3)) {
           damage *= 2;
@@ -2214,7 +2207,7 @@ ADDGIZMOTYPE *GizTurrets_RegisterGizmo(i32 type_id) {
   addtype.fns.allocate_progress_data_fn = GizTurrets_AllocateProgressData;
   addtype.fns.clear_progress_fn = GizTurrets_ClearProgress;
   addtype.fns.store_progress_fn = GizTurrets_StoreProgress;
-  addtype.fns.reset_fn = (void (*)(void *, void *, void *))GizTurrets_ResetAll;
+  addtype.fns.reset_fn = (void (*)(void *, void *, void *))GizTurrets_Reset;
   addtype.fns.reserve_buffer_space_fn =
       (void *(*)(void *))GizTurrets_ReserveBufferSpace;
   addtype.fns.load_fn = GizTurrets_Load;
@@ -2236,13 +2229,7 @@ typedef struct gizaimessage_s { // size 0x38
   u16 flags;                    // 0x36
 } GIZAIMESSAGE;
 
-// TCS layout, from saga-pc legoapi/gizmo/base/gizmessage.h
-typedef struct gizaimessagesys_s { // size 0x18
-  i32 count;                       // 0x00
-  GIZAIMESSAGE *messages;          // 0x04
-  NULISTHDR free_list;             // 0x08
-  NULISTHDR active_list;           // 0x10
-} GIZAIMESSAGESYS;
+typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS;
 
 // from saga-pc legoapi/gizmessage.cpp
 // FUNCTION: LEGOBATMAN 0x00663770
@@ -2252,7 +2239,7 @@ GIZAIMESSAGESYS *CreateGizAIMessageSys(VARIPTR *buffer, VARIPTR *buffer_end,
       buffer, buffer_end, sizeof(GIZAIMESSAGESYS));
   if (sys != NULL) {
     memset(sys, 0, sizeof(GIZAIMESSAGESYS));
-    sys->messages = (GIZAIMESSAGE *)AISysBufferAlloc(
+    sys->messages = (GIZAIMESSAGE_s *)AISysBufferAlloc(
         buffer, buffer_end, (u32)count * sizeof(GIZAIMESSAGE));
     if (sys->messages != NULL) {
       sys->count = count;

@@ -692,7 +692,7 @@ extern "C" void NuScreenDump(void) {
 
 // FUNCTION: LEGOBATMAN 0x006ea240
 i32 NuMovieGrabAttachFrameBuffer(numoviegrabinfo_s *info) {
-  D3DDISPLAYMODE mode = d3dCore.modes[d3dCore.current_mode];
+  D3DDISPLAYMODE mode = g_d3dCoreGrab.modes[g_d3dCoreGrab.current_mode];
   info->width = mode.Width;
   info->height = mode.Height;
   info->buffer =
@@ -716,8 +716,8 @@ i32 NuMovieGrabGetFrame(numoviegrabinfo_s *info) {
   i32 width = info->width;
   i32 height = info->height;
   u8 *bitmap = 0;
-  i32 size =
-      d3dCore.SaveBackBufferAsBMPInMemory(width, height, (void **)&bitmap);
+  i32 size = g_d3dCoreGrab.SaveBackBufferAsBMPInMemory(width, height,
+                                                       (void **)&bitmap);
   if (size == *(i32 *)(bitmap + 2)) {
     u8 *pixels = bitmap + 0x36;
     if (info->bpp == 4) {
@@ -799,7 +799,7 @@ void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
         return;
       }
     } else {
-      d3dCore.FUN_0052b0e0(mode == 2);
+      g_d3dCoreGrab.FUN_0052b0e0(mode == 2);
     }
   }
 }
@@ -813,12 +813,12 @@ void FUN_006ea4b0(nueffecttex_s *obj) {
   case 2:
     if (obj != 0)
       obj->f30 = g_unk_00adf68c;
-    d3dCore.FUN_0052d240(obj);
+    g_d3dCoreGrab.FUN_0052d240(obj);
     return;
   case 3:
     if (obj != 0)
       obj->f30 = g_unk_00adf68c;
-    d3dCore.FUN_0052d320(obj);
+    g_d3dCoreGrab.FUN_0052d320(obj);
     return;
   case 4:
     Unk_006e40d0(obj);
@@ -844,7 +844,7 @@ void FUN_006ea520(i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea560
-void FUN_006ea560(char flag) { d3dCore.FUN_0052bb00(flag, flag, 0); }
+void FUN_006ea560(char flag) { g_d3dCoreGrab.FUN_0052bb00(flag, flag, 0); }
 
 // FUNCTION: LEGOBATMAN 0x006ea580
 void Unk_006ea580(i32 *width, i32 *height) {
@@ -876,7 +876,7 @@ void FUN_006ea5f0(void) {
 void Unk_006ea610(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ea620
-void FUN_006ea620(void) { d3dCore.FUN_0052b1c0(); }
+void FUN_006ea620(void) { g_d3dCoreGrab.FUN_0052b1c0(); }
 
 // FUNCTION: LEGOBATMAN 0x006ea630
 void Unk_006ea630(void) {}
@@ -957,18 +957,18 @@ void MovieGrab_CreateQuadVB() {
     v[0].z = 0.5f;
     v[0].rhw = 1.0f;
     v[0].color = 0x80000000;
-    v[1].x = (f32)d3dCore.pp.BackBufferWidth;
+    v[1].x = (f32)g_d3dCoreGrab.pp.BackBufferWidth;
     v[1].y = 0.0f;
     v[1].z = 0.5f;
     v[1].rhw = 1.0f;
     v[1].color = 0x80000000;
-    v[2].x = (f32)d3dCore.pp.BackBufferWidth;
-    v[2].y = (f32)d3dCore.pp.BackBufferHeight;
+    v[2].x = (f32)g_d3dCoreGrab.pp.BackBufferWidth;
+    v[2].y = (f32)g_d3dCoreGrab.pp.BackBufferHeight;
     v[2].z = 0.5f;
     v[2].rhw = 1.0f;
     v[2].color = 0x80000000;
     v[3].x = 0.0f;
-    v[3].y = (f32)d3dCore.pp.BackBufferHeight;
+    v[3].y = (f32)g_d3dCoreGrab.pp.BackBufferHeight;
     v[3].z = 0.5f;
     v[3].rhw = 1.0f;
     v[3].color = 0x80000000;
@@ -1006,7 +1006,7 @@ void MovieGrab_SetupQuadState() {
   PCDeviceSetRenderState(0xab, 1);
   PCDeviceSetRenderState(0x13, 8);
   PCDeviceSetRenderState(0x14, 7);
-  PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
+  PCDeviceSetVertexDeclaration(g_d3dCoreGrab.screen_uv_declaration);
   PCDeviceSetStreamSource(0, g_unk029dcc30, 0, 0x1c);
   PCDeviceDrawPrimitive(6, 0, 2);
 }
@@ -1047,7 +1047,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x1b, 1);
   PCDeviceSetRenderState(0x13, 1);
   PCDeviceSetRenderState(0x14, 2);
-  d3dCore.FUN_0052bb00(1, 1, 0);
+  g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
   PCDeviceSetRenderState(0x34, 1);
   PCDeviceSetRenderState(0xb9, 0);
   PCDeviceSetRenderState(0x38, 8);
@@ -1064,7 +1064,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x36, 5);
   FUN_006ea930();
   PCDeviceSetRenderState(0x1b, 0);
-  d3dCore.FUN_0052bb00(0, 0, 0);
+  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
   MovieGrab_SetupQuadState();
   PCDeviceSetRenderState(7, 1);
   PCDeviceSetRenderState(0x34, 0);
@@ -1542,7 +1542,7 @@ extern f32 g_unkb104fc, g_unkb10500, g_unkb10504, g_unkb10508, g_unkb1050c,
     g_unkb10510;
 extern f32 g_unkb10538, g_unkb1053c, g_unkb10540, g_unkb10544;
 extern u16 g_unkb102e0;
-extern i32 g_unk029f3f74, g_unk029f3f78;
+extern i32 g_unk029f3f74, PS2_REZ_H;
 void NuVpGetPosition2(f32 *x, f32 *y);
 void NuVpGetSize2(f32 *width, f32 *height);
 
@@ -1560,14 +1560,14 @@ void FUN_006eb340(void) {
   NuVpGetSize2(&g_unkb10540, &g_unkb10544);
   {
     f64 sx = (f64)g_unk029f3f74 / 640.0;
-    g_rndr_state_global_id += 1;
+    g_rndr_fog_state += 1;
     g_unkb102e0 += 1;
     g_unkb104b8 = 0;
     g_unkb10538 *= sx;
     g_unkb10540 *= sx;
   }
   {
-    f64 sy = (f64)g_unk029f3f78 / 224.0;
+    f64 sy = (f64)PS2_REZ_H / 224.0;
     g_unkb1053c *= sy;
     g_unkb10544 *= sy;
   }
@@ -1675,7 +1675,8 @@ void *FUN_006eb4c0(RndrGlobal *g) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006eb5c0
-void *FUN_006eb5c0(char *o) {
+void *FUN_006eb5c0(RndrGlobal *o_) {
+  char *o = (char *)o_;
   NuDisplayListStreamCursor->addr =
       (NuDisplayListStreamCursor->addr + 0xf) & ~0xfU;
   DLVertexGroupCursor *cursor = NuDisplayListStreamCursor;
@@ -1702,7 +1703,8 @@ void *FUN_006eb5c0(char *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006eb650
-void *FUN_006eb650(char *o) {
+void *FUN_006eb650(RndrGlobal *o_) {
+  char *o = (char *)o_;
   NuDisplayListStreamCursor->addr =
       (NuDisplayListStreamCursor->addr + 0xf) & ~0xfU;
   DLVertexGroupCursor *cursor = NuDisplayListStreamCursor;
@@ -1850,7 +1852,7 @@ void FUN_006eb8c0(void) {
   NuMtxSetIdentity(&RndrStateTransform);
   NuMtxSetIdentity(&RndrStateScaledTransform);
   RndrStateTransformScale = 1.0f;
-  g_rndr_state_global_id += 1;
+  g_rndr_fog_state += 1;
   DAT_00b102e2 += 1;
   g_i00b10518 = 0;
   g_i00b10514 = 0;

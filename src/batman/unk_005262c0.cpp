@@ -43,12 +43,12 @@ i32 PC_WINDOW_OPTIONS::GetWindowX() { return window_x; }
 i32 PC_WINDOW_OPTIONS::GetWindowY() { return window_y; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/d3dCore.cpp
+// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
 // FUNCTION: LEGOBATMAN 0x00526330
 i32 PC_WINDOW_OPTIONS::GetRefresh() { return refresh_rate; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/d3dCore.cpp
+// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
 // FUNCTION: LEGOBATMAN 0x00526340
 i32 PC_WINDOW_OPTIONS::GetMultisample() { return multisample; }
 

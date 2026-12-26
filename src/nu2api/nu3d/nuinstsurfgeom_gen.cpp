@@ -254,7 +254,7 @@ extern i32 NuAnimDataBitCountInitialized;
 extern u8 NuAnimDataBitCount[256];
 
 // from saga nu2api/nu3d/nu3d_includes.cpp
-static f32 nu2api_paused = 0.0f;
+f32 nu2api_paused = 0.0f;
 
 struct InstSurfSlot {
   void *x0;
@@ -909,8 +909,8 @@ struct AnimHdrView {
 };
 
 // FUNCTION: LEGOBATMAN 0x0070b060
-void NuAnimDataCalcTimeV2(AnimHdrView *animation, f32 frame,
-                          NUANIM_TIME2 *time) {
+void NuAnimData2CalcTime(AnimHdrView *animation, f32 frame,
+                         NUANIM_TIME2 *time) {
   i32 chunk_frame;
   u32 shift;
   if (((*(u32 *)animation) & 0xffffff00) == 0x414e4900) {

@@ -163,7 +163,7 @@ static i32 Unk_00637080(Unk00637080Obj *o) {
   return 0;
 }
 
-extern u32 g_unk009623cc[][7];
+extern u32 ClimbTypes[][7];
 extern i32 g_unk00960e34;
 void Hint_SetComplete(i32 id);
 
@@ -181,7 +181,7 @@ i32 Unk_006370f0(f32 *pos, Unk00637080Obj *o) {
         if (o != 0 && Unk_00637080(o)) {
           if (*(i8 *)((char *)o + 0x251) >= 0 &&
               *(i8 *)((char *)o + 0x251) < 0x20 &&
-              (g_unk009623cc[*(i8 *)((char *)o + 0x251)][0] & 0x80000)) {
+              (ClimbTypes[*(i8 *)((char *)o + 0x251)][0] & 0x80000)) {
             Hint_SetComplete(g_unk00960e34);
           }
         }
@@ -387,14 +387,13 @@ struct Unk006374f0Obj {
   char pad15b2[0x1648 - 0x15b2];
 };
 extern i32 HIGHGAMEOBJECT;
-extern Unk006374f0Obj *g_unk00ab364c;
+extern Unk006374f0Obj *Obj;
 extern i32 g_unk00acde90;
 extern i32 g_unk00acde94;
-extern f32 g_unk0085158c;
 
 // FUNCTION: LEGOBATMAN 0x006374f0
 void FUN_006374f0(i32 a, i32 b) {
-  Unk006374f0Obj *o = g_unk00ab364c;
+  Unk006374f0Obj *o = Obj;
   i32 i = 0;
   g_unk00acde90 = 0;
   g_unk00acde94 = 0;
@@ -404,9 +403,9 @@ void FUN_006374f0(i32 a, i32 b) {
         FUN_00636f40(o->pos, 1.0f);
       }
       if (o->slot == a) {
-        FUN_00637020(o->pos2, g_unk0085158c, 1);
+        FUN_00637020(o->pos2, 0.75f, 1);
       } else if (o->slot == b) {
-        FUN_00637020(o->pos2, g_unk0085158c, 2);
+        FUN_00637020(o->pos2, 0.75f, 2);
       }
     }
   }

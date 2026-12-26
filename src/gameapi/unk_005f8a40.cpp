@@ -86,7 +86,7 @@ struct Ent005f8b30 {
   u8 flags;
   char pad[0x1b];
 };
-extern Ent005f8b30 g_unk009623cc[];
+extern Ent005f8b30 ClimbTypes[];
 
 // FUNCTION: LEGOBATMAN 0x005f8b30
 void FUN_005f8b30() {
@@ -96,7 +96,7 @@ void FUN_005f8b30() {
   g_unkaca1ec = 0;
   for (i = 0; i < 32; ++i) {
     i32 surface_bit = 1 << i;
-    if (g_unk009623cc[i].flags & 4) {
+    if (ClimbTypes[i].flags & 4) {
       g_unkaca1e8 |= surface_bit;
     } else {
       g_unkaca1ec |= surface_bit;
@@ -158,9 +158,9 @@ extern nuvec_s g_unk0095fd20;
 extern u32 g_unk009623b4;
 extern u32 g_unk00aca1f0;
 extern i32 BonusArea;
-extern i32 g_unk00aca574;
+extern i32 VehicleArea;
 extern i16 temp_zrot;
-extern i16 temp_xrot;
+extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aca1fc
 extern void (*g_unk00aca1fc)(GameObject_s *obj);
 
@@ -181,7 +181,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
     object->reflection_enabled = 2;
     if ((*(u32 *)(*(char **)(object->character_data + 0x24) + 0x13c) &
          0x8000) == 0 &&
-        (g_unk009623cc[surface_index].flags & 2) != 0) {
+        (ClimbTypes[surface_index].flags & 2) != 0) {
       object->reflection_height = floor_height;
     } else {
       object->reflection_height = 2000000.0f;
@@ -209,7 +209,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
   object->water_height = EShadY;
   if (object->water_height != 2000000.0) {
     object->ground_layer = (i8)EShadowInfo();
-    if (g_unk00aca574 != 0 && BonusArea != 0 &&
+    if (VehicleArea != 0 && BonusArea != 0 &&
         (object->ground_layer == 7 || object->ground_layer == 16)) {
       object->water_height = 2000000.0f;
       object->ground_layer = -1;
@@ -268,14 +268,14 @@ struct Unk5f8e80View {
   f32 f1524;
 };
 
-extern f64 g_unk008510a8;
 // FUNCTION: LEGOBATMAN 0x005f8e80
-i32 SetObjOnSurface(Unk5f8e80View *o, i32 mode) {
+i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
+  Unk5f8e80View *o = (Unk5f8e80View *)o_;
   i32 r = 0;
   if (o->f21c != 2000000.0) {
     char *w = (char *)WorldInfo_CurrentlyActive();
     if (!(*(u32 *)(*(char **)(w + 0x12c) + 0x64) & 0x40000)) {
-      f64 d = g_unk008510a8;
+      f64 d = (f64)0.1f;
       if (mode == 2) {
         f32 v = o->f17c - o->f1524 * o->fa8 + d;
         o->f60 = v;
@@ -700,7 +700,7 @@ struct Unk005f9e70Entry {
 };
 extern Unk005f9e70Entry g_unk009623c8[];
 extern f32 g_unk00960afc;
-extern i32 g_unk00aca574;
+extern i32 VehicleArea;
 extern u64 Cheats_CheckFlags(u64 flags);
 
 // GLOBAL: LEGOBATMAN 0x009604f8
@@ -725,7 +725,7 @@ i32 FUN_005f9990(char *obj, i32 flag) {
   if (g_unk009604f8 == -1) {
     return 0;
   }
-  if ((g_unk00aca574 != 0 && g_unk00aca588 == 0) ||
+  if ((VehicleArea != 0 && g_unk00aca588 == 0) ||
       (*(u32 *)(obj + 0x1414) & 0x2000) != 0 ||
       (g_unk00960488 != -1 && *(i8 *)(obj + 0x9db) == g_unk00960488) ||
       (g_unk009604a0 != -1 && *(i8 *)(obj + 0x9db) == g_unk009604a0)) {
@@ -866,7 +866,7 @@ void FUN_005f9e70(char *obj, f32 *vec) {
   if (*(u8 *)(obj + 0x24d) != 0 && *(u8 *)(obj + 0x251) != 0xff &&
       (*(u32 *)(obj + 0x1414) & 0x2000) == 0) {
     f32 s;
-    if (g_unk00aca574 == 0 && Cheats_CheckFlags(0x20000000ULL) != 0 &&
+    if (VehicleArea == 0 && Cheats_CheckFlags(0x20000000ULL) != 0 &&
         (*(u32 *)(obj + 0x140c) & 0x80000000) == 0) {
       s = g_unk00960afc;
     } else {

@@ -245,7 +245,7 @@ extern u8 g_unk0094c068;
 // GLOBAL: LEGOBATMAN 0x0094c06c
 extern i32 g_unk0094c06c;
 // GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 g_unk0094c070;
+extern i32 pc_aspect_mode;
 // GLOBAL: LEGOBATMAN 0x0094c074
 extern i32 g_unk0094c074;
 // GLOBAL: LEGOBATMAN 0x0094c0bb
@@ -296,7 +296,7 @@ add_resolution:
   oaAddOptionValue("Resolution", 4, &val);
   val.v = g_unk0094c068 != 0;
   oaAddOptionValue("VSync", 5, &val);
-  val.v = g_unk0094c070 != 0;
+  val.v = pc_aspect_mode != 0;
   oaAddOptionValue("Widescreen", 5, &val);
   val.v = g_unk0094c074 == 1;
   oaAddOptionValue("HiresTextures", 5, &val);
@@ -336,7 +336,7 @@ struct Unk532ee0Message {
   i32 type;
   const char *text;
 };
-struct PcSettings {
+struct PCSettingsView2 {
   void SetV(i32 v);
   void FUN_00524330();
 };
@@ -345,7 +345,7 @@ extern "C" void oaInitMessage(Unk532ee0Message *message);
 extern "C" i32 oaSendSignal(i32 signal, Unk532ee0Message *message);
 extern "C" void PcQuitToWindows(void);
 // GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcSettings g_unk0094bc40;
+extern PCSettingsView2 g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x0094c064
 extern u32 g_unk0094c064;
 // GLOBAL: LEGOBATMAN 0x00adf658
@@ -360,24 +360,24 @@ void SetOptions() {
   while ((opt = oaGetNextOption()) != 0) {
     if (NuStrICmp(opt->name, "Resolution") == 0) {
       if (NuStrICmp(opt->value.s, "800x600") == 0) {
-        d3dCore.SetNextDisplayMode(800, 600, g_unk0094c064);
+        g_d3dCoreGrab.SetNextDisplayMode(800, 600, g_unk0094c064);
       } else if (NuStrICmp(opt->value.s, "1024x768") == 0) {
-        d3dCore.SetNextDisplayMode(1024, 768, g_unk0094c064);
+        g_d3dCoreGrab.SetNextDisplayMode(1024, 768, g_unk0094c064);
       } else if (NuStrICmp(opt->value.s, "1280x1024") == 0) {
-        d3dCore.SetNextDisplayMode(1280, 1024, g_unk0094c064);
+        g_d3dCoreGrab.SetNextDisplayMode(1280, 1024, g_unk0094c064);
       } else if (NuStrICmp(opt->value.s, "1600x1200") == 0) {
-        d3dCore.SetNextDisplayMode(1600, 1200, g_unk0094c064);
+        g_d3dCoreGrab.SetNextDisplayMode(1600, 1200, g_unk0094c064);
       } else {
-        d3dCore.SetNextDisplayMode(1024, 768, g_unk0094c064);
+        g_d3dCoreGrab.SetNextDisplayMode(1024, 768, g_unk0094c064);
       }
     } else if (NuStrICmp(opt->name, "VSync") == 0) {
-      d3dCore.next_vsync = opt->value.i == 1;
+      g_d3dCoreGrab.next_vsync = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Widescreen") == 0) {
-      g_unk0094bc40.SetV(opt->value.i == 1);
-      g_unk0094bc40.FUN_00524330();
-      i32 t = g_unk0094c070;
+      g_PCSettings.SetV(opt->value.i == 1);
+      g_PCSettings.FUN_00524330();
+      i32 t = pc_aspect_mode;
       if (t == 3) {
-        t = d3dCore.nominal_aspect2;
+        t = g_d3dCoreGrab.nominal_aspect2;
       }
       g_unk00adf658 = t;
     } else if (NuStrICmp(opt->name, "HiresTextures") == 0) {
@@ -386,15 +386,16 @@ void SetOptions() {
       g_unk0094c0bc = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "FSAA") == 0) {
       if (NuStrICmp(opt->value.s, "OFF") == 0) {
-        d3dCore.next_multisample = 0;
+        g_d3dCoreGrab.next_multisample = 0;
       } else if (NuStrICmp(opt->value.s, "2x") == 0) {
-        d3dCore.next_multisample = 1;
+        g_d3dCoreGrab.next_multisample = 1;
       } else if (NuStrICmp(opt->value.s, "4x") == 0) {
-        d3dCore.next_multisample = 2;
+        g_d3dCoreGrab.next_multisample = 2;
       } else if (NuStrICmp(opt->value.s, "8x") == 0) {
-        d3dCore.next_multisample = 3;
+        g_d3dCoreGrab.next_multisample = 3;
       } else {
-        d3dCore.next_multisample = NuStrICmp(opt->value.s, "16x") == 0 ? 4 : 0;
+        g_d3dCoreGrab.next_multisample =
+            NuStrICmp(opt->value.s, "16x") == 0 ? 4 : 0;
       }
     } else if (NuStrICmp(opt->name, "EdgeAA") == 0) {
       g_unk0094c0b6 = opt->value.i == 1;
@@ -406,13 +407,13 @@ void SetOptions() {
       g_unk0094c09a = opt->value.i == 1;
     }
   }
-  if (d3dCore.HaveVideoChangesPending()) {
+  if (g_d3dCoreGrab.HaveVideoChangesPending()) {
     Unk532ee0Message msg;
     oaInitMessage(&msg);
     msg.type = 2;
     msg.text = "Rebuilding D3D device due to options changes!";
     oaSendSignal(1, &msg);
-    d3dCore.BuildDeviceFromResolution(0);
+    g_d3dCoreGrab.BuildDeviceFromResolution(0);
   }
   if (g_unk0094c0bc == g_unk0094c0bb) {
     return;
@@ -498,7 +499,8 @@ void RunCommandLoop() {
         oaInitMessage(&message);
         message.type = 1;
         message.text =
-            "The OA_CMD_RUN is only partially supported. You'll be able to run "
+            "The OA_CMD_RUN is only partially supported. You'll be able to "
+            "run "
             "the game normally,but when you quit the game will actually exit "
             "(instead of returning the OA message loop).This is because I "
             "can't "

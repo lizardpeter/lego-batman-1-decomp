@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+#include "timer_unk.h"
 #include <stdlib.h>
 
 #include "../batman/players_unk_api.h"
@@ -351,7 +352,7 @@ void ZipUps_Reset(void *world_ptr, void *unused, void *progress_ptr) {
   ZIPUP *zipup = world->zipups;
   if (zipup == NULL)
     return;
-  for (i32 i = 0; i < g_unk00960894->zipup_count; i++, zipup++) {
+  for (i32 i = 0; i < WORLD->zipup_count; i++, zipup++) {
     ZipUp_ResetUnk005fd4e0(zipup);
     if (progress != NULL && i < 32) {
       i32 word = i / 32;
@@ -422,7 +423,6 @@ struct Unk5fd7a0World {
   Unk5fd7a0Ent *ents;
   i32 count;
 };
-extern f64 g_unk00851338;
 
 extern i32 Unk_InlineUser_005fd970(Unk5fd7a0Ent *e);
 
@@ -479,7 +479,7 @@ Unk5fd7a0Ent *FUN_005fd7a0(Unk5fd7a0World *world, void *pos, f32 radius,
             continue;
           }
           i32 other = k != 0;
-          if (e->lim[other] != g_unk00851338) {
+          if (e->lim[other] != 2000000.0) {
             v.y = e->lim[other];
           } else {
             v.y = e->pos[k * 3 + 1];
@@ -885,7 +885,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     }
     return;
   }
-  if (!ObjLandReady((char *)object) &&
+  if (!ObjLandReady((GameObject_s *)object) &&
       !NetCharMatches((NetCharView *)object, g_unk0096055c)) {
     return;
   }
@@ -906,7 +906,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     }
   }
   zipup = (ZIPUP *)FUN_005fd7a0(
-      (Unk5fd7a0World *)g_unk00960894, &object->lower_position,
+      (Unk5fd7a0World *)WORLD, &object->lower_position,
       object->collision_radius, NULL, &endpoint, (u8 *)object);
   if (NetCharMatches((NetCharView *)object, g_unk0096055c)) {
     object->context_timer -= FRAMETIME;
@@ -1093,8 +1093,6 @@ struct HINT_s {
 };
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-// GLOBAL: LEGOBATMAN 0x00851120
-extern f32 g_unk00851120;
 i32 ActivePlayerInRange(nuvec_s *position, float range_squared,
                         float *distance_squared);
 
@@ -1124,7 +1122,7 @@ i32 ZipUps_UpdateHint(HINT_s *hint) {
         }
       }
     } else if ((ZipUp_State->flags & 2) && zipup->active) {
-      if (ActivePlayerInRange(&zipup->lower_position, g_unk00851120, NULL))
+      if (ActivePlayerInRange(&zipup->lower_position, 2.0f, NULL))
         return 1;
     }
   }
@@ -1170,11 +1168,6 @@ static void ZipUp_DrawFloorTarget(ZipDrawView *z, i32 idx, WORLDINFO_s *world,
   NuSpecialDrawAtAlpha(&world->lev_objs[slot].special, &mtx, alpha);
 }
 
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
-
 float NuFmod(float a, float b);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
@@ -1192,10 +1185,11 @@ void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
   zipup = world->zipups;
   if (zipup == NULL)
     return;
-  spin = (u16)(NuFmod(g_unk00a96020, 5.0f) / 5.0 * 65536.0);
-  alpha =
-      NuSinApprox((i32)(NuFmod(g_unk00a96028, 0.5f) * 2.0 * 65536.0)) * 0.2f +
-      0.8f;
+  spin = (u16)(NuFmod(GameTimer.time_elapsed, 5.0f) / 5.0 * 65536.0);
+  alpha = NuSinApprox((i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) *
+                            2.0 * 65536.0)) *
+              0.2f +
+          0.8f;
   for (i = 0; i < world->zipup_count; i++, zipup++) {
     ZIPUPSTATE *st;
     nuvec_s v;
@@ -1603,7 +1597,6 @@ void FUN_005ffa50(nuvec_s *start, nuvec_s *end, f32 scale, void *mtl, f32 t,
 }
 
 struct CableTargetView;
-extern CableTargetView *g_unk00ab364c;
 extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00960560
 extern i32 g_unk00960560;
@@ -1611,7 +1604,7 @@ extern i32 g_unk00960560;
 // FUNCTION: LEGOBATMAN 0x005ffe80
 void FUN_005ffe80() {
   Unk5ffa50Vtx vtx[3];
-  GameObject_s *obj = (GameObject_s *)g_unk00ab364c;
+  GameObject_s *obj = (GameObject_s *)((CableTargetView *)Obj);
 
   for (i32 i = 0; i < HIGHGAMEOBJECT; ++i, ++obj) {
     if (g_unk0096055c != -1 && obj->b9db == g_unk0096055c) {

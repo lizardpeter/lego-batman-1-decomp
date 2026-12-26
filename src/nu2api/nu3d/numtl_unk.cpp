@@ -11,9 +11,6 @@
 #include "nu3d_types.h"
 #include <string.h>
 
-#include "numtl.h"
-#include "nutex.h"
-
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
 #include "../../gameapi/unk_005912b0_api.h"
@@ -27,6 +24,8 @@
 #include "../numath/nuvec_unk_api.h"
 #include "../nuwin32/d3dCalls_unk_api.h"
 #include "nuanim_gen_api.h"
+#include "numtl.h"
+#include "nutex.h"
 #include "pc/NuMovieGrab_PC_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_00528e10_api.h"
@@ -258,9 +257,9 @@ extern "C" void NuMtlUpdatePS(NUMTL *mtl) {
         *(i16 *)NuShaderManagerRetrieveShader(&mtl->shader, mtl);
   } else {
     i16 *a = (i16 *)NuShaderManagerRetrieveShaderVariant(
-        &mtl->shader, mtl, d3dCore.FUN_0052bac0());
+        &mtl->shader, mtl, g_d3dCoreGrab.FUN_0052bac0());
     i16 *b = (i16 *)NuShaderManagerRetrieveShaderVariant(
-        &mtl->shader, mtl, d3dCore.FUN_0052bae0());
+        &mtl->shader, mtl, g_d3dCoreGrab.FUN_0052bae0());
     mtl->shader.shader_id = *a;
     mtl->shader.shader_variant_id = *b;
   }
@@ -554,25 +553,25 @@ void FUN_006efcf0(Unk006efcf0Obj *obj) {
   char a = (obj->f9c & 0xffffff) != 0;
 
   if ((obj->f270 & 0x2000) != 0) {
-    d3dCore.FUN_0052bb00(1, 1, 0);
-    d3dCore.FUN_0052bb00(1, 1, 1);
-    d3dCore.FUN_0052bb00(1, 1, 3);
-    d3dCore.FUN_0052bb00(1, 1, 4);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 1);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 3);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 4);
   } else if ((obj->f40 & 0xf) == 0) {
-    d3dCore.FUN_0052bb00(a, 0, 0);
-    d3dCore.FUN_0052bb00(!mtl->b1, 0, 1);
-    d3dCore.FUN_0052bb00(!mtl->b3, !mtl->b3, 3);
-    d3dCore.FUN_0052bb00(mtl->b5 != 0, mtl->b5 != 0, 4);
+    g_d3dCoreGrab.FUN_0052bb00(a, 0, 0);
+    g_d3dCoreGrab.FUN_0052bb00(!mtl->b1, 0, 1);
+    g_d3dCoreGrab.FUN_0052bb00(!mtl->b3, !mtl->b3, 3);
+    g_d3dCoreGrab.FUN_0052bb00(mtl->b5 != 0, mtl->b5 != 0, 4);
   } else if ((obj->f26e & 1) != 0) {
-    d3dCore.FUN_0052bb00(a, 1, 0);
-    d3dCore.FUN_0052bb00(1, 0, 1);
-    d3dCore.FUN_0052bb00(1, 1, 3);
-    d3dCore.FUN_0052bb00(1, 1, 4);
+    g_d3dCoreGrab.FUN_0052bb00(a, 1, 0);
+    g_d3dCoreGrab.FUN_0052bb00(1, 0, 1);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 3);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 4);
   } else {
-    d3dCore.FUN_0052bb00(a, 1, 0);
-    d3dCore.FUN_0052bb00(!mtl->b1, 0, 1);
-    d3dCore.FUN_0052bb00(!mtl->b3, 1, 3);
-    d3dCore.FUN_0052bb00(mtl->b5 != 0, 1, 4);
+    g_d3dCoreGrab.FUN_0052bb00(a, 1, 0);
+    g_d3dCoreGrab.FUN_0052bb00(!mtl->b1, 0, 1);
+    g_d3dCoreGrab.FUN_0052bb00(!mtl->b3, 1, 3);
+    g_d3dCoreGrab.FUN_0052bb00(mtl->b5 != 0, 1, 4);
   }
   if (g_unk0094c0bb != 0) {
     u32 f = obj->f270;
@@ -618,9 +617,9 @@ void FUN_006efcf0(Unk006efcf0Obj *obj) {
   } else {
     PCDeviceSetRenderState(0x34, 0);
     if ((obj->f270 & 0x100) != 0) {
-      d3dCore.FUN_0052bb00(0, 0, 0);
+      g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
     } else {
-      d3dCore.FUN_0052bb00(0, 1, 0);
+      g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
     }
   }
 }
@@ -734,28 +733,25 @@ struct RenderStateFogView {
   f32 fog_value_25c; // 0x25c
 };
 
-// GLOBAL: LEGOBATMAN 0x00b102d4
-extern RenderStateFogView g_rndr_fog_state;
-
 static inline void NuRndrStateSetFogEnabled(i32 enabled) {
-  g_rndr_fog_state.fog_enabled = enabled;
-  ++g_rndr_fog_state.global_id;
-  ++g_rndr_fog_state.fog_id;
-  g_rndr_fog_state.fog_packet = 0;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_enabled = enabled;
+  ++(*(RenderStateFogView *)&g_rndr_fog_state).global_id;
+  ++(*(RenderStateFogView *)&g_rndr_fog_state).fog_id;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_packet = 0;
 }
 
 static inline void NuRndrStateSetFogState(f32 near_distance, f32 far_distance,
                                           i32 colour, f32 density, f32 h,
                                           f32 i) {
-  g_rndr_fog_state.fog_near = near_distance;
-  g_rndr_fog_state.fog_far = far_distance;
-  g_rndr_fog_state.fog_colour = colour;
-  g_rndr_fog_state.fog_density = density;
-  g_rndr_fog_state.fog_value_258 = h;
-  g_rndr_fog_state.fog_value_25c = i;
-  g_rndr_fog_state.fog_packet = 0;
-  ++g_rndr_fog_state.global_id;
-  ++g_rndr_fog_state.fog_id;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_near = near_distance;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_far = far_distance;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_colour = colour;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_density = density;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_value_258 = h;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_value_25c = i;
+  (*(RenderStateFogView *)&g_rndr_fog_state).fog_packet = 0;
+  ++(*(RenderStateFogView *)&g_rndr_fog_state).global_id;
+  ++(*(RenderStateFogView *)&g_rndr_fog_state).fog_id;
 }
 
 // FUNCTION: LEGOBATMAN 0x006f01f0
@@ -1235,7 +1231,6 @@ extern i32 g_unk029f4630;
 extern i32 g_unk029f2b14;
 // GLOBAL: LEGOBATMAN 0x029f3d50
 extern NUVEC g_unk029f3d50;
-extern const f32 g_unk008514d0;
 
 struct Unk7258f0Cyl;
 struct Unk7272d0Face;
@@ -1278,7 +1273,7 @@ void FUN_00727880(i32, i32) {
       visible = 1;
       if (g_unk029e6960[i].direction.x >= 65536.0f) {
         offset.x = 0.0f;
-        offset.y = g_unk008514d0;
+        offset.y = -1.0f;
         offset.z = 0.0f;
         FUN_00727790(&offset);
         offset.y = -4.0f;
@@ -1776,8 +1771,8 @@ extern i32 Unk_006e47a0(void);
 // FUNCTION: LEGOBATMAN 0x007284b0
 i32 FUN_007284b0(i32 a, i32 b) {
   Unk_006e4790(a, b);
-  i32 w = d3dCore.pp.BackBufferWidth;
-  i32 h = d3dCore.pp.BackBufferHeight;
+  i32 w = g_d3dCoreGrab.pp.BackBufferWidth;
+  i32 h = g_d3dCoreGrab.pp.BackBufferHeight;
   NudxFw_D3DBeginCriticalSection();
   nueffecttex_s *tex = NuEffectTexCreate2D(w, h, 1, 1, 1);
   NudxFw_D3DEndCriticalSection();
@@ -2061,10 +2056,10 @@ static __declspec(noinline) void NuMtxCopyRaw(f32 *dst, f32 *src) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00969630
-extern f32 g_unk00969630[16];
+extern f32 vumtx_identity[16];
 
 // FUNCTION: LEGOBATMAN 0x00728910
-void __fastcall FUN_00728910(f32 *dst) { NuMtxCopyRaw(dst, g_unk00969630); }
+void __fastcall FUN_00728910(f32 *dst) { NuMtxCopyRaw(dst, vumtx_identity); }
 
 // FUNCTION: LEGOBATMAN 0x0072b040
 void NuDynamicLight::destroy(NuDynamicLight *light) {

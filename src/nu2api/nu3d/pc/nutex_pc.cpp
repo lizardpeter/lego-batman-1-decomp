@@ -10,6 +10,7 @@
 #include "../../numath/nuvec4.h"
 #include "../../numath/nuvec4_state.h"
 #include "../nu3d_types.h"
+#include "../nuqfnt.h"
 #include "pc_types.h"
 #include <d3d9.h>
 #include <stdio.h>
@@ -347,11 +348,11 @@ static i32 PCGraphicsFormatToD3d(i32 format) {
   case 10:
     return 114;
   case 13:
-    return d3dCore.f744_744;
+    return g_d3dCoreGrab.f744_744;
   case 14:
-    return d3dCore.f748;
+    return g_d3dCoreGrab.f748;
   case 15:
-    return d3dCore.f74c;
+    return g_d3dCoreGrab.f74c;
   default:
     return -1;
   }
@@ -359,10 +360,10 @@ static i32 PCGraphicsFormatToD3d(i32 format) {
 
 // FUNCTION: LEGOBATMAN 0x006e4630
 static __declspec(noinline) i32 Unk_006e4630(i32 format) {
-  if (format == d3dCore.f744_744) {
+  if (format == g_d3dCoreGrab.f744_744) {
     return 13;
   }
-  if (format == d3dCore.f74c) {
+  if (format == g_d3dCoreGrab.f74c) {
     return 15;
   }
   switch (format) {
@@ -439,20 +440,20 @@ nueffecttex_s *g_unk029dcc2c;
 i32 Unk_006e4740(void) { return g_unk029dcc24; }
 
 // FUNCTION: LEGOBATMAN 0x006e4750
-nueffecttex_s *Unk_006e4750(void) { return d3dCore.render_textures[0]; }
+nueffecttex_s *Unk_006e4750(void) { return g_d3dCoreGrab.render_textures[0]; }
 
 // FUNCTION: LEGOBATMAN 0x006e4760
-nueffecttex_s *Unk_006e4760(void) { return d3dCore.render_textures[1]; }
+nueffecttex_s *Unk_006e4760(void) { return g_d3dCoreGrab.render_textures[1]; }
 
 // FUNCTION: LEGOBATMAN 0x006e4770
-nueffecttex_s *Unk_006e4770(void) { return d3dCore.render_textures[2]; }
+nueffecttex_s *Unk_006e4770(void) { return g_d3dCoreGrab.render_textures[2]; }
 
 // FUNCTION: LEGOBATMAN 0x006e4780
 nueffecttex_s *Unk_006e4780(void) {
-  if (d3dCore.depth_texture) {
-    return d3dCore.depth_texture;
+  if (g_d3dCoreGrab.depth_texture) {
+    return g_d3dCoreGrab.depth_texture;
   }
-  return d3dCore.render_textures[3];
+  return g_d3dCoreGrab.render_textures[3];
 }
 
 // FUNCTION: LEGOBATMAN 0x006e4790
@@ -505,6 +506,7 @@ found:
 }
 
 // from saga-pc nu3d_pc_includes.cpp
+struct GRAPHICS_RENDER_TEXTURE;
 // FUNCTION: LEGOBATMAN 0x006e4900
 i32 PCGraphicsEffectTextureWidth(nueffecttex_s *texture) {
   return texture->width;
@@ -653,10 +655,11 @@ void FUN_006e4eb0(nueffecttex_s *t, i32 w, i32 h, i32 levels, i32 usage,
   if (PCGraphicsFormatToD3d(format) == D3DFMT_D24S8) {
     t->pool = 0;
     t->mip_count = 1;
-    PCDeviceCreateDepthSurface(
-        t->width, t->height, PCGraphicsFormatToD3d(format),
-        d3dCore.GetMultisampleType(), d3dCore.GetMultisampleQuality(), TRUE,
-        (void **)&t->surface, NULL);
+    PCDeviceCreateDepthSurface(t->width, t->height,
+                               PCGraphicsFormatToD3d(format),
+                               g_d3dCoreGrab.GetMultisampleType(),
+                               g_d3dCoreGrab.GetMultisampleQuality(), TRUE,
+                               (void **)&t->surface, NULL);
     g_unk029dcbb8 += (i32)((u32)t->width * t->height * 4u);
     return;
   }
@@ -694,9 +697,9 @@ void FUN_006e5060(nueffecttex_s *out, i32 tex_id) {
   out->f10 = 1;
   i32 fmt = desc.Format;
   i32 r;
-  if (fmt == d3dCore.f744_744) {
+  if (fmt == g_d3dCoreGrab.f744_744) {
     r = 13;
-  } else if (fmt == d3dCore.f74c) {
+  } else if (fmt == g_d3dCoreGrab.f74c) {
     r = 15;
   } else {
     switch (fmt) {
@@ -745,7 +748,7 @@ void PCGraphicsResizeEffectTexture(nueffecttex_s *texture, i32 width,
   if (texture == NULL) {
     return;
   }
-  f32 m = texture->mip_count != 1 ? g_unk008510f4 : 1.0f;
+  f32 m = texture->mip_count != 1 ? 1.5f : 1.0f;
   i32 sz = (i32)((0u - (u32)texture->width * texture->height) * 4u);
   g_unk029dcbb8 += (u32)(sz * m);
   if (texture->texture_id == -1 && texture->d3dtex != NULL) {
@@ -1545,7 +1548,7 @@ extern "C" i32 NuTexRead(char *path, variptr_u *cursor, variptr_u end) {
   memset(tex, 0, sizeof(*tex));
   tex->image_data = data;
   tex->size = size;
-  int id = NuTexCreateNative(tex);
+  int id = NuTexCreateNative((nunativetex_s *)tex);
   NuMemFreeFn(data, __FILE__, 0x5c);
   return id;
 }
@@ -1582,7 +1585,7 @@ i32 Unk_006e6210(void) { return 0; }
 int NuTexUnk006e6220(i32, i32) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x006e6230
-extern "C" int NuTexReserve(i32) { return -1; }
+extern "C" int NuTexUnk006e6230(i32) { return -1; }
 
 // FUNCTION: LEGOBATMAN 0x006e6240
 void NuTexUnk006e6240(i32) {}
@@ -2515,32 +2518,6 @@ extern i32 NuQFntScanX;
 
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 
-// TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-struct vufnt_s {                              // size 0x4c
-  u8 unknown_0000[6];                         // 0x00
-  u16 flags;                                  // 0x06
-  i32 size;                                   // 0x08
-  i32 glyph_count;                            // 0x0c
-  i32 unicode_count;                          // 0x10
-  f32 height;                                 // 0x14
-  f32 baseline;                               // 0x18
-  f32 space_width;                            // 0x1c
-  i32 mode;                                   // 0x20
-  f32 ic_gap;                                 // 0x24
-  void *legacy_font;                          // 0x28
-  f32 *x_scale;                               // 0x2c
-  f32 *y_scale;                               // 0x30
-  VUFNTCHAR *glyphs;                          // 0x34
-  VUCHARIDX *unicode_map;                     // 0x38
-  void *hdr;                                  // 0x3c
-  struct numtl_s *material;                   // 0x40
-  u32 *color_abgr;                            // 0x44
-  struct nuqfnt_render_data_s *platform_data; // 0x48
-};
-
-// TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-typedef struct vufnt_s VUFNT;
-
 // FUNCTION: LEGOBATMAN 0x006e7580
 void Unk_006e7580(i32 mode, u32 arg) { FUN_006e5bb0(mode, arg); }
 
@@ -2873,13 +2850,6 @@ static i32 NuQFntMapAdd(VUCHARIDX *map, i32 slot, u16 unicode, u16 index) {
 // The fields of NUMTL the font material set-up writes.
 #include "../numtl.h"
 
-struct nuqfnt_render_data_s { // size 0x58
-  u32 colour;                 // 0x00
-  u8 pad04[0x50 - 4];
-  f32 x_scale; // 0x50
-  f32 y_scale; // 0x54
-};
-
 i32 NuTexGetWidth(i32 tex_id);
 i32 NuTexGetHeight(i32 tex_id);
 
@@ -3151,7 +3121,7 @@ VUFNT *NuQFntCreateBitmap(char *path, i32 cell_height, i32 baseline,
     texture->height = bitmap->height;
     PCDeviceCreateTexture(bitmap->width, bitmap->height, bitmap->mips, 0, 0x15,
                           1, (void **)&texture->d3dtex);
-    texture_id = NuTexCreateNative(texture);
+    texture_id = NuTexCreateNative((nunativetex_s *)texture);
     if (texture_id == 0) {
       PCGraphicsError();
     }

@@ -46,4 +46,4 @@ public:
 };
 
 // GLOBAL: LEGOBATMAN 0x009d0888
-extern CD3DInput d3dInput;
+extern CD3DInput nu_keyboard_owner;

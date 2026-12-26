@@ -736,7 +736,7 @@ f32 GizBuildItMul(GameObject_s *player) {
 void ReleaseBuildIt(GameObject_s *player, i32 blend) {
   if (g_unk009604c8 != -1 && player->b9db == g_unk009604c8) {
     player->b9db = -1;
-    GameCam_Blend(g_unk0095f624, 0.5f, blend ? 0.6f : 0.0f, 1);
+    GameCam_Blend(GameCam, 0.5f, blend ? 0.6f : 0.0f, 1);
   }
 }
 
@@ -970,7 +970,7 @@ struct Unk5cc900Obj {
 i32 FUN_005cc900(Unk5cc900Obj *obj) {
   if (obj->b16 != 0)
     return 0;
-  if (g_unk00960894->area != NULL && (g_unk00960894->area->flags & 0x40))
+  if (WORLD->area != NULL && (WORLD->area->flags & 0x40))
     return 0;
   return FUN_005cae80(WorldInfo_CurrentlyActive()) != NULL;
 }
@@ -1479,7 +1479,7 @@ void GizmoBuildit_Activate(GIZMO *gizmo, i32 active) {
     } else {
       NuSpecialSetDrawPos(
           (SetPosSpecial *)&((BUILDITANIMOBJ **)buildit->p14)[i]->special,
-          &position.x);
+          (nuvec_s *)&position.x);
     }
     AddGameDebris((APIDEBRISSYS_s *)WORLD->p138,
                   g_unk00960a2c[qrand() / (0xffff / g_unk00960a28 + 1)],
@@ -1554,7 +1554,7 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
         NuVecAdd(&finish_position, &buildit->position, &buildit->v60);
         GameAudio_PlaySfx(0x4d, &finish_position, 0, 0);
         NewRumbleAllPlayers(0.75f, 0.1f, 0, 0);
-        GameCam_Judder(g_unk0095f624, -0.4f, 0, NULL);
+        GameCam_Judder(GameCam, -0.4f, 0, NULL);
         if (!buildit->b9) {
           buildit->b9 = 1;
           hearts = ReleaseHearts();
@@ -1599,7 +1599,7 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
           *(nuvec_s *)&data->draw_mtx.m30 = finish_position;
         } else {
           NuSpecialSetDrawPos((SetPosSpecial *)&piece->special,
-                              &finish_position.x);
+                              (nuvec_s *)&finish_position.x);
         }
       }
     } else if (buildit->build_state == 0) {
@@ -1654,7 +1654,8 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
                 0);
             NuSpecialSetDrawPos(
                 (SetPosSpecial *)&piece->special,
-                &NuSpecialGetPos((nuhspecial_s *)&piece->special)->x);
+                (nuvec_s *)(&NuSpecialGetPos((nuhspecial_s *)&piece->special)
+                                 ->x));
           }
           ++buildit->built_object_count;
           if (buildit->built_object_count == buildit->anim_object_count) {
@@ -1969,11 +1970,11 @@ void BuildIt_MoveCode(GameObject_s *player) {
   if (player->b24d == 0) {
     return;
   }
-  if (ObjLandReady((char *)player) == 0 &&
+  if (ObjLandReady((GameObject_s *)player) == 0 &&
       NetCharMatches((NetCharView *)player, g_unk009604c8) == 0) {
     return;
   }
-  if (Glow_CanSetTarget((Unk0062bf50 *)player, 0x1c)) {
+  if (IsUnk0062bf50Clear((Unk0062bf50 *)player, 0x1c)) {
     target = FUN_005cac90(WORLD, player, 1);
     if (target != NULL && !(target->flags76 & 0x40)) {
       FUN_0062c880((char *)player, (i32)target, 0x1c);
@@ -2015,7 +2016,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
     player->techno = (TECHNO_s *)buildit;
     player->b9da = 0;
     GizBuildIt_SetStepTime(buildit, player);
-    GameCam_Blend(g_unk0095f624, 0.5f, 0.0f, 1);
+    GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
     Hint_SetComplete(g_unk00960da4);
   }
   if ((player->b1fc & 0x80) && player->b24d != 0) {

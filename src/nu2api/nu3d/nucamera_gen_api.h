@@ -11,7 +11,7 @@ struct nuvec_s;
 extern "C" nucamera_s *NuCameraCreate(void);
 struct nucamera_s;
 nucamera_s *NuCameraGetAxes(void);
-numtx_s *NuCameraGetAxes2(void);
+numtx_s *NuCameraGetMtx(void);
 numtx_s *NuCameraGetViewportMtx(void);
 numtx_s *NuCameraGetScissorMtx(void);
 extern "C" u8 *NuCameraGetClippingMtx(void);

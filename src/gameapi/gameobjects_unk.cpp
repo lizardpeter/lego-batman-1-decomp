@@ -69,11 +69,11 @@ extern i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 g_unk00ab0950;
+extern i32 GAMEDEMO;
 // GLOBAL: LEGOBATMAN 0x00acb81c
 extern RememberCharData_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00acb82c
-extern RememberGameCharData_s *g_unk00acb82c;
+extern RememberGameCharData_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
 // GLOBAL: LEGOBATMAN 0x00960684
@@ -86,14 +86,14 @@ void SetPlayerIDs(i32 id0, i32 id1) {
   PlayerID[0] = id0;
   PlayerID[1] = id1;
   if (id0 != -1) {
-    u32 flags = g_unk00acb82c[id0].flags148;
+    u32 flags = GCDataList[id0].flags148;
     if (flags & 0x100000)
       g_unk00960684[0] = id0;
     else if (flags & 0x200000)
       g_unk0096068c[0] = id0;
   }
   if (id1 != -1) {
-    u32 flags = g_unk00acb82c[id1].flags148;
+    u32 flags = GCDataList[id1].flags148;
     if (flags & 0x100000)
       g_unk00960684[1] = id1;
     else if (flags & 0x200000)
@@ -103,11 +103,11 @@ void SetPlayerIDs(i32 id0, i32 id1) {
 
 // FUNCTION: LEGOBATMAN 0x005c1730
 void RememberPlayerIDs(i32 a, i32 b, i32 c) {
-  if (g_unk00acb6c0 != 0 || VehicleArea != 0 || g_unk00ab0950 != 0) {
+  if (g_unk00acb6c0 != 0 || VehicleArea != 0 || GAMEDEMO != 0) {
     return;
   }
   if (a == 0) {
-    u32 flags = ((RememberLevelData_s *)g_unk00960894->current_level)->flags;
+    u32 flags = ((RememberLevelData_s *)WORLD->current_level)->flags;
     if (!(flags & 2) || (flags & 0x4e0)) {
       return;
     }
@@ -121,11 +121,11 @@ void RememberPlayerIDs(i32 a, i32 b, i32 c) {
         id != PlayerID[i]) {
       i32 got = Collection_Got(id);
       if (got != 0 && got == 1) {
-        if (g_unk00acb82c[id].b22b != 0 && id != PlayerID[(i - 1) & 1]) {
+        if (GCDataList[id].b22b != 0 && id != PlayerID[(i - 1) & 1]) {
           PlayerID[i] = id;
-          if (g_unk00acb82c[id].flags148 & 0x100000) {
+          if (GCDataList[id].flags148 & 0x100000) {
             g_unk00960684[i] = id;
-          } else if (g_unk00acb82c[id].flags148 & 0x200000) {
+          } else if (GCDataList[id].flags148 & 0x200000) {
             g_unk0096068c[i] = id;
           }
         }

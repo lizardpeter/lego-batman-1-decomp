@@ -49,12 +49,12 @@ struct CutLocScene_s {
 struct CutLocStates_s {
   char *locators;
 };
-struct INSTNUGCUTSCENE {
-  INSTNUGCUTSCENE *next;
+typedef struct instnugcutscene_s {
+  struct instnugcutscene_s *next;
   char pad4[0x14];
   char matrix[0x40]; // 0x18
   char pad58[0x58 - 0x58];
-};
+} INSTNUGCUTSCENE;
 struct INSTNUGCUTSCENE_V {
   char pad0[0x18];
   char matrix[0x40];
@@ -131,8 +131,9 @@ struct CutRigidInst_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad75b4
-extern void (*g_unk00ad75b4)(CutRigid_s *rigid, nuhspecial_s *special,
-                             numtx_s *matrix);
+extern void (*g_cutsceneCallback_ad75b4)(CutRigid_s *rigid,
+                                         nuhspecial_s *special,
+                                         numtx_s *matrix);
 // GLOBAL: LEGOBATMAN 0x00ad75b0
 extern void (*g_unk00ad75b0)(CutRigid_s *rigid, numtx_s *matrix);
 
@@ -230,8 +231,8 @@ void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
     } else {
       NuSpecialDrawAtAlpha(&object->special, &matrix, inst->alpha);
     }
-    if (g_unk00ad75b4 != NULL) {
-      g_unk00ad75b4(rigid, &object->special, &matrix);
+    if (g_cutsceneCallback_ad75b4 != NULL) {
+      g_cutsceneCallback_ad75b4(rigid, &object->special, &matrix);
     }
     if (g_unk00ad75b0 != NULL) {
       g_unk00ad75b0(rigid, &matrix);
@@ -866,7 +867,7 @@ void FUN_006d14e0(CutUpdateInst_s *instance, i32 paused, i32 skip,
   }
   instance->elapsed = elapsed;
   if (g_unk00ad75c0 != NULL && (scene->flags & 4) != 0 && instance->sfx_fixup) {
-    numtx_s *camera = (numtx_s *)NuCameraGetAxes2();
+    numtx_s *camera = (numtx_s *)NuCameraGetMtx();
     if (camera != NULL && camera->m30 < instance->bounds_max[0] &&
         camera->m30 > instance->bounds_min[0] &&
         camera->m31 < instance->bounds_max[1] &&
@@ -1298,8 +1299,8 @@ i32 g_unk0099f184 = 1;
 void FUN_006d0eb0(void *inst, f32 frame, i32 paused);
 void GCutsceneFireItemCallback(void *inst, f32 frame, i32 paused);
 
-// Static so NuGCutSceneSysRender (its only caller) gets the register convention
-// (inst in esi, paused in edi).
+// Static so NuGCutSceneSysRender (its only caller) gets the register
+// convention (inst in esi, paused in edi).
 // FUNCTION: LEGOBATMAN 0x006d20a0
 static void FUN_006d20a0(CutRenderInst_s *inst, i32 paused) {
   u32 f = inst->flags_88;
@@ -1359,7 +1360,7 @@ struct CutCleanupInst_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad74d0
-extern INSTNUGCUTSCENE *g_unk00ad74d0;
+extern INSTNUGCUTSCENE *g_listA_ad74d0;
 // GLOBAL: LEGOBATMAN 0x00ad74f8
 extern CutCleanupInst_s *(*g_Defrag_ad74f8)(i32 handle,
                                             CutCleanupScene_s *scene,
@@ -1396,8 +1397,8 @@ struct CutCamFixSys {
   CutCamFixAnim *focus_animation;
   CutCamFixState *focus_state_animation;
 };
-// Stand-in for 0x006c9bb0 (lives in gcutscn.cpp): the stand-in below takes its
-// delta in eax only when this one is a static with a body.
+// Stand-in for 0x006c9bb0 (lives in gcutscn.cpp): the stand-in below takes
+// its delta in eax only when this one is a static with a body.
 static void CutCameraFixPtrs(CutSceneFixView *scene, i32 string_delta,
                              i32 relocation_delta, i32 mode) {
   CutCamFixSys *system;
@@ -1554,9 +1555,9 @@ u32 FUN_006d2270(void) {
       g_Defrag_ad753c(entry->handle);
     }
   }
-  if (g_unk00ad74d0 != NULL) {
-    g_unk00ad7534 = g_unk00ad74d0;
-    g_unk00ad74d0 = NULL;
+  if (g_listA_ad74d0 != NULL) {
+    g_unk00ad7534 = g_listA_ad74d0;
+    g_listA_ad74d0 = NULL;
   }
   return cursor;
 }

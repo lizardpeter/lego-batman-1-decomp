@@ -125,9 +125,8 @@ typedef struct numtx_s NUMTX;
 typedef struct nuvec_s NUVEC;
 typedef struct vufnt_s VUFNT;
 
-extern NUMTX NuMtxSetIdentityTemplate;
+extern NUMTX numtx_identity;
 extern NUMTX vmtx;
 extern NUVEC NuPortalWorldCamera;
 extern VUFNT *system_qfont;
-extern const f64 PCAtan2RadianScale;
 extern f32 g_unk029f3d6c;

@@ -103,6 +103,7 @@ void NuFrameBegin(void) {
 void NuFrameSetMinDelay(int delay) { nuapi_min_delay = delay; }
 
 // --- PrintStartupString: one line of the startup log on screen ------------
+struct vufnt_s;
 #include "../nu3d/unk_00734e80_api.h"
 // GLOBAL: LEGOBATMAN 0x029f3f30
 extern void *g_unk029f3f30;

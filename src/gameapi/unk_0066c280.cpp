@@ -107,8 +107,6 @@ extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" u16 EdFileReadUnsignedShort(void);
 
-extern f32 g_unk00851344;
-
 static inline f32 TeleMin(f32 a, f32 b) {
   if (a <= b) {
     return a;
@@ -119,7 +117,7 @@ static inline f32 TeleMin(f32 a, f32 b) {
 // FUNCTION: LEGOBATMAN 0x0066c2c0
 TELEPORT *Teleport_FindNearest(char *world, nuvec_s *pos, f32 *out_dist,
                                nuvec_s *out_pos) {
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   TELEPORT *found = NULL;
   TELEPORT *t = *(TELEPORT **)(world + 0x4790);
   i32 i;
@@ -320,7 +318,7 @@ void ResetShadowMapRendering(void);
 // GLOBAL: LEGOBATMAN 0x00967f30
 extern nuvec_s g_unk00967f30;
 // GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s g_unkab056c;
+extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x0066ca00
 void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
@@ -339,7 +337,7 @@ void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
           NuMtxPreRotateY(&m, (&t->saa)[k]);
           NuSpecialDrawAt(&t->special_c0, &m);
           m = t->mtx[k];
-          *(nuvec_s *)&m.m30 = g_unkab056c;
+          *(nuvec_s *)&m.m30 = v000;
           NuMtxRotateY(&m, (&t->saa)[k]);
           p = (&t->v70)[k];
           p.x += g_unk00967f30.x;
@@ -475,9 +473,6 @@ static void FUN_0066ce30(Obj0066ce30 *o, i32 *a, i32 *b) {
 
 struct CHARACTERMODEL_s;
 
-// GLOBAL: LEGOBATMAN 0x00851400
-extern const f32 g_unk00851400;
-
 // FUNCTION: LEGOBATMAN 0x0066cec0
 static void FUN_0066cec0(char *o, i32 to, i32 from) {
   if ((*(i32 ***)(o + 0x50))[3][*(i16 *)(o + 0x9d0)] != 0) {
@@ -493,7 +488,7 @@ static void FUN_0066cec0(char *o, i32 to, i32 from) {
     }
   }
   if (*(u8 *)(*(char **)(o + 0x9bc) + 0xae) & 4)
-    *(f32 *)(o + 0x998) = g_unk00851400;
+    *(f32 *)(o + 0x998) = 3.0f;
   else
     *(f32 *)(o + 0x998) = 1.0f;
 }
@@ -575,10 +570,10 @@ extern i16 g_unk00961a48;
 // GLOBAL: LEGOBATMAN 0x00960544
 extern i32 g_unk00960544;
 // GLOBAL: LEGOBATMAN 0x0095f624
-extern GAMECAMERA_s *g_unk0095f624;
+extern GAMECAMERA_s *GameCam;
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
 void Hint_SetComplete(i32 id);
-extern nuvec_s g_unkab056c;
+extern nuvec_s v000;
 
 #define O66D(T, off) (*(T *)(o + (off)))
 
@@ -664,7 +659,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
             (*(f32 *)(pb + 4) - *(f32 *)(pa + 4)) * blend + *(f32 *)(pa + 4);
         O66D(f32, 0x64) =
             (*(f32 *)(pb + 8) - *(f32 *)(pa + 8)) * blend + *(f32 *)(pa + 8);
-        *(nuvec_s *)(o + 0x68) = g_unkab056c;
+        *(nuvec_s *)(o + 0x68) = v000;
       }
       break;
     }
@@ -682,7 +677,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           O66D(f32, 0x98c) = 0.0f;
           O66D(i8, 0x9db) = (i8)0xff;
           done = 1;
-          AiSetAlert((AiAlertObj *)o, (nuvec_s *)(o + 0x80), 0);
+          AlertSurroundingCreatures((AiAlertObj *)o, (nuvec_s *)(o + 0x80), 0);
         }
       }
       blend = 1.0f - O66D(f32, 0x98c) / O66D(f32, 0x998);
@@ -694,7 +689,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       tgt.y = (*(f32 *)(pb + 4) - *(f32 *)(pa + 4)) * blend + *(f32 *)(pa + 4);
       tgt.z = (*(f32 *)(pb + 8) - *(f32 *)(pa + 8)) * blend + *(f32 *)(pa + 8);
       SeekVec((nuvec_s *)(o + 0x5c), (nuvec_s *)(o + 0x5c), &tgt, 10.0f);
-      *(nuvec_s *)(o + 0x68) = g_unkab056c;
+      *(nuvec_s *)(o + 0x68) = v000;
       O66D(f32, 0x60) += blend * 0.0025f;
       if (done) {
         t = O66D(char *, 0x9bc);
@@ -708,7 +703,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           pa = t + idx * 12 + 0x40;
           *(nuvec_s *)(o + 0x8c) = *(nuvec_s *)pa;
           *(nuvec_s *)(o + 0x5c) = *(nuvec_s *)pa;
-          GameCam_Blend(g_unk0095f624, 0.5f, 0.0f, 1);
+          GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
           m = ~(O66D(u32, 0x9e4) >> 10) & 1;
           if (O66D(u16, 0x9cc) & (1 << m))
             return;
@@ -733,14 +728,14 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       return;
     if (!(O66D(u8, 0x1fc) & 0x80) && O66D(u8, 0x1420) != 3)
       return;
-    if (!ObjLandReady(o)) {
+    if (!ObjLandReady((GameObject_s *)o)) {
       if (g_unk009604a4 == -1 || O66D(i8, 0x9db) != g_unk009604a4) {
         if (!NetCharMatches((NetCharView *)o, g_unk00960544))
           return;
       }
     }
-    if (((i32(*)(Unk0062bf50 *, i32))Glow_CanSetTarget)((Unk0062bf50 *)o,
-                                                        0x23)) {
+    if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
+                                                         0x23)) {
       char *r = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, 0);
       if (r)
         FUN_0062c880(o, (i32)r, 0x23);
@@ -794,7 +789,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       pb = t + end * 12 + 0x40;
       O66D(u16, 0x5a) = (u16)NuAtan2D(*(f32 *)pb - *(f32 *)pa,
                                       *(f32 *)(pb + 8) - *(f32 *)(pa + 8));
-      *(nuvec_s *)(o + 0x68) = g_unkab056c;
+      *(nuvec_s *)(o + 0x68) = v000;
       O66D(u16, 0x9c8) = 0;
       O66D(u16, 0x9cc) = 0;
     }
@@ -844,7 +839,7 @@ struct Unk0066da00Obj {
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3988
-extern i32 g_unk00ab3988;
+extern i32 PLAYERCOUNT;
 
 // FUNCTION: LEGOBATMAN 0x0066da00
 i32 FUN_0066da00(i16 *id) {
@@ -853,7 +848,7 @@ i32 FUN_0066da00(i16 *id) {
   }
   if (*id == g_unk00960dc4) {
     if (WORLD->teleport_count != 0) {
-      for (i32 i = 0; i < g_unk00ab3988; i++) {
+      for (i32 i = 0; i < PLAYERCOUNT; i++) {
         Unk0066da00Obj *o = (Unk0066da00Obj *)Player[i];
         if (o != NULL && (o->flags1fc & 1) != 0 &&
             (o->flags1fc & 0x1000) != 0 && (o->flags1fc & 0x80) != 0 &&

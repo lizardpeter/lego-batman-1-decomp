@@ -5,6 +5,6 @@
 
 struct TIMER_s;
 
-void Text_Nop(void);
+void Text_FillInExtendedSaveInfo(void);
 void ResetTimer(TIMER_s *timer, f32 reset_time);
 void UpdateTimer(TIMER_s *timer);

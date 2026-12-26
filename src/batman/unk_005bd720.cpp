@@ -161,7 +161,7 @@ void ResumeGame(i32 play_sound) {
   Paused = 0;
   NetPaused = 0;
   NuPause(0);
-  MenuRememberCursor((menu_s *)&GameMenu[GameMenuLevel]);
+  MenuRememberCursor((MENU_s *)&GameMenu[GameMenuLevel]);
   MenuReset();
   music_man.SetFader(1.0f, 0.5f);
   music_man.ResumeTrack(0x10);
@@ -442,7 +442,7 @@ void PlaySfx(char *name, nuvec_s *position);
 // FUNCTION: LEGOBATMAN 0x005be0a0
 void MenuUpdateEndChallenge(MENU_s *menu) {
   if (menu->menu_time >= 5.0f) {
-    CompleteLevel(g_unk00960894);
+    CompleteLevel(WORLD);
   } else if (menu->menu_time >= 1.5f && BonusWinFlag == 0) {
     PlaySfx("Victory", NULL);
     BonusWinFlag = 1;
@@ -461,8 +461,6 @@ void DrawMiniKitCount(f32 time, f32 scale, i32 count, i32 max);
 
 // GLOBAL: LEGOBATMAN 0x00ad72c8
 extern i32 MenuStopDraw;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern TIMER GameTimer;
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA_s *ADataList;
 // GLOBAL: LEGOBATMAN 0x00943808
@@ -488,9 +486,8 @@ void MenuDrawEndChallenge(MENU_s *menu) {
   if (ChallengeMode == 2) {
     if (NuFmod(GameTimer.time_elapsed, 0.3f) < 0.2f) {
       char text[64];
-      f32 remaining =
-          (f32)(i32)ADataList[g_unk00960894->i124].challenge_trial_time -
-          ChallengeTimer.time_elapsed;
+      f32 remaining = (f32)(i32)ADataList[WORLD->i124].challenge_trial_time -
+                      ChallengeTimer.time_elapsed;
       if (remaining < 0.0f)
         remaining = 0.0f;
       Text_MakeTime(remaining, 0, 1, 1, text);
@@ -529,16 +526,16 @@ extern i32 g_unk00ab090c;
 u32 TrueHeroBarActive() {
   i32 mode = GAMEDEMO == 0 ? FreePlay : 0;
   if (SuperStory == 0 && ChallengeMode == 0 && Mission_Active(NULL) == NULL &&
-      Arcade == 0 && g_unk00960894->area != NULL &&
-      (g_unk00960894->area->flags & 0x76) == 0x10 && Game_AreaSave != NULL) {
+      Arcade == 0 && WORLD->area != NULL &&
+      (WORLD->area->flags & 0x76) == 0x10 && Game_AreaSave != NULL) {
     if (g_unk00ab090c != 0) {
-      if (Game_AreaSave[g_unk00960894->i124].done[mode] != 0)
+      if (Game_AreaSave[WORLD->i124].done[mode] != 0)
         return 0;
-    } else if (Game_AreaSave[g_unk00960894->i124].done[0] != 0 ||
-               Game_AreaSave[g_unk00960894->i124].done[1] != 0) {
+    } else if (Game_AreaSave[WORLD->i124].done[0] != 0 ||
+               Game_AreaSave[WORLD->i124].done[1] != 0) {
       return 0;
     }
-    return g_unk00960894->area->true_hero_targets[mode];
+    return WORLD->area->true_hero_targets[mode];
   }
   return 0;
 }

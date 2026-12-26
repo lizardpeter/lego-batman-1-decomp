@@ -3,4 +3,4 @@
 
 #include "../nucore/common.h"
 
-void NuFmvLock(i32 index, i32 lock);
+void NuFmvCriticalSection(i32 index, i32 lock);

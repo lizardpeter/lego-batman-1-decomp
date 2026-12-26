@@ -6,6 +6,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "gamemsg_unk.h"
+#include "timer_unk.h"
 
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -130,20 +132,6 @@ void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
 #undef T
 }
 
-struct Unk663ad0Msg {
-  char *text;     // 0x00
-  void *position; // 0x04
-  u32 pad8;
-  f32 scale; // 0x0c
-  u32 pad10;
-  u8 r, g, b; // 0x14
-  u8 alpha;   // 0x17
-  u32 flags;  // 0x18
-  u32 pad1c[12];
-  u16 w4c;
-  u8 b4e;
-  u8 b4f;
-};
 #include "../nu2api/numath/nuvec.h"
 struct Unk663ad0Obj {
   char pad0[0x5c];
@@ -163,20 +151,16 @@ struct Unk663ad0Obj {
 };
 
 // GLOBAL: LEGOBATMAN 0x00960c98
-extern Unk663ad0Msg AddGameMsg_Default;
+extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 GameTimeElapsed;
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 
 // FUNCTION: LEGOBATMAN 0x00663ad0
 void FUN_00663ad0(Unk663ad0Obj *obj, f32 scale, f32 intensity) {
   nuvec_s v;
   f32 s;
   u16 a;
-  Unk663ad0Msg msg;
+  ADDGAMEMSG msg;
   char buf[128];
   v = obj->pos;
   u8 b = obj->b259;
@@ -184,30 +168,34 @@ void FUN_00663ad0(Unk663ad0Obj *obj, f32 scale, f32 intensity) {
   s = obj->f1dc * 0.05f;
   b &= 7;
   a = (u16)(b << 13);
-  v.x = NuSinApprox((u16)(i32)(NuFmod(GameTimeElapsed, 1.5f) / 1.5 * 65536.0) +
-                    a) *
+  v.x = NuSinApprox(
+            (u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.5f) / 1.5 * 65536.0) +
+            a) *
             s +
         v.x;
   v.y = s * 0.75 *
-            NuSinApprox(
-                (u16)(i32)(NuFmod(GameTimeElapsed, 1.174f) / 1.174f * 65536.0) +
-                a) +
+            NuSinApprox((u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.174f) /
+                                   1.174f * 65536.0) +
+                        a) +
         v.y;
-  v.z =
-      NuSinApprox(
-          (u16)(i32)(NuFmod(GameTimeElapsed, 1.259f) / 1.259f * 65536.0) + a) *
-          s +
-      v.z;
+  v.z = NuSinApprox((u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.259f) / 1.259f *
+                               65536.0) +
+                    a) *
+            s +
+        v.z;
   NuStrCpy(buf, g_unk00a95800);
   msg = AddGameMsg_Default;
   msg.scale = scale;
   msg.text = buf;
   msg.position = &v;
-  msg.alpha = (u8)(i32)((NuSinApprox((u16)(i32)(NuFmod(g_unk00a96028, 0.5f) *
-                                                2.0 * 65536.0)) *
-                             24.0 +
-                         104.0) *
-                        intensity);
+  msg.alpha =
+      (u8)(i32)((NuSinApprox(
+                     (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
+                                       0.5f) *
+                                2.0 * 65536.0)) *
+                     24.0 +
+                 104.0) *
+                intensity);
   msg.flags = 0x1083;
   msg.b4f = 4;
   AddGameMsg((ADDGAMEMSG_s *)&msg);
@@ -262,6 +250,7 @@ struct Unk663df0Entry {
   char pad[0x2c];
 };
 
+struct GameObject_s;
 // FUNCTION: LEGOBATMAN 0x00663df0
 Unk663db0Entry *RideObject_FindByObj(GameObject_s *key) {
   i32 i;
@@ -492,11 +481,11 @@ i32 g_unk00ad2280;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern Unk663fb0Plr *g_unk00ab3980;
 // GLOBAL: LEGOBATMAN 0x00ab3984
-extern Unk663fb0Plr *g_unk00ab3984;
+extern Unk663fb0Plr *player2;
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern u32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 g_unk0095f734;
+extern u32 Unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00960e54
 extern i32 g_unk00960e54;
 // GLOBAL: LEGOBATMAN 0x00967c44
@@ -610,9 +599,9 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
       found = 1;
       inArea = 0;
       pa = g_unk00ab3980;
-      if (pa != 0 && g_unk00ab3984 != 0) {
+      if (pa != 0 && player2 != 0) {
         g_unk00ad2280 = 1;
-        other = g_unk00ab3984;
+        other = player2;
         if (e->owner != (Unk663fb0Obj *)pa) {
           other = pa;
         }
@@ -657,7 +646,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
         sh = NuSinApprox(ang + 0x4000);
         GameCam_NewShake(GameCam, sh + 1.0, 1.0f, 1.0f);
       } else {
-        if ((obj->pad->f8 & g_unk0095f734) != 0) {
+        if ((obj->pad->f8 & Unk0095f734) != 0) {
           obj->b9d9 = 3;
         }
         g_unk00ad2278[obj->b24c] =
@@ -744,7 +733,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
     if (!(d < e->radius)) {
       return;
     }
-    if ((obj->pad->f8 & g_unk0095f734) != 0) {
+    if ((obj->pad->f8 & Unk0095f734) != 0) {
       obj->b9db = g_unk00960594;
       obj->f9bc = e->ref;
       obj->f98c = 0.0f;

@@ -5,5 +5,5 @@
 
 struct Unk0050dcd0Obj;
 
-i32 SlumsD_KillMothInAir(void);
+i32 GetUnk009cf408(void);
 void FUN_0050dcd0(Unk0050dcd0Obj *obj);

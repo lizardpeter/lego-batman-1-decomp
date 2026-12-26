@@ -30,14 +30,9 @@ void Unk_InlineUser_00639330(f32 *v, f32 a, i32 i) {
 // (FaceOpponent onwards are in playeritems_unk.cpp for now).
 // (FaceOpponent onwards are in playeritems_unk.cpp for now).
 
+#include "contextopponent_unk.h"
 #include "gameobject_unk.h"
 #include <string.h>
-
-typedef struct CONTEXTOPPONENT_s {
-  GameObject_s *object;   // 0x00
-  BlowupTarget_s *blowup; // 0x04
-  u32 pad08[2];
-} CONTEXTOPPONENT;
 
 // Batman's form of saga move.cpp's SelectOpponent, results in a context
 // struct; flags 1 = characters, 2 = blowups.

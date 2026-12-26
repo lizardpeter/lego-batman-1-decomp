@@ -8,7 +8,7 @@ struct SMObjView2_s;
 
 u32 FUN_0062eed0(SMObjView2_s *obj);
 u32 FUN_0062f2b0(char *obj);
-i32 SpecialMove_VictimIgnoreAttacks(char *obj);
+i32 SpecialMove_VictimIgnoreAttacks(GameObject_s *obj);
 i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type);
 void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag);
 i32 FUN_0062fc50(char *obj);

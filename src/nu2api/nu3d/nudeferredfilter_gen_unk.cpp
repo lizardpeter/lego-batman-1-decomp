@@ -342,7 +342,7 @@ void NuDeferredFilterGen::FUN_007082f0(DeferredLight7082f0 *light, bool first,
   Unk_BindSampled(g_unk029dcc0c, 1);
   Unk_BindSampled(normal, 2);
   Unk_BindSampled(previous, 3);
-  if (d3dCore.f750 != 0) {
+  if (g_d3dCoreGrab.f750 != 0) {
     Unk_BindSampled(tex28[0], 4);
     Unk_BindSampled(tex28[1], 5);
   } else {
@@ -446,14 +446,14 @@ void DeferredItemList::FUN_00708a40(nueffecttex_s *a, nueffecttex_s *b,
   }
   f32 v = 0.0f;
   if (f->f3c > 0.0f) {
-    v = (f32)((f64)f->program - g_unk00851088);
+    v = (f32)((f64)f->program - 1.0);
   }
   Nu3dSetShaders(g_unk029f3e88);
   Unk_BindSampled(t0, 0);
   Unk_BindSampled(t2, 2);
   Unk_BindSampled(g_unk029dcc0c, 6);
   f32 data[4];
-  f32 x = (f32)(f->f3c * g_unk00851018);
+  f32 x = (f32)(f->f3c * 0.5);
   data[0] = x;
   data[1] = v;
   data[2] = f->f40;
@@ -462,9 +462,9 @@ void DeferredItemList::FUN_00708a40(nueffecttex_s *a, nueffecttex_s *b,
   i32 n = f->b1c ? 1 : 2;
   PCGraphicsEffectTextureSetFilterFields(f->filter14, n, n, 0);
   Unk_BindSampled(f->filter14, 5);
-  d3dCore.FUN_0052bb00(0, 1, 0);
+  g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
   FUN_006e84a0();
-  d3dCore.FUN_0052bb00(0, 0, 0);
+  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
   PCGraphicsBindEffectTexture(0, 5);
 }
 

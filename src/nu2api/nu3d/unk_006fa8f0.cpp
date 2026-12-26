@@ -293,19 +293,19 @@ static void FUN_006f9820(Unk00737dc0Scene *obj, char skip_post) {
     }
   }
   if (mode == 1 && obj->filter3c[6] > 0) {
-    d3dCore.FUN_0052d040();
+    g_d3dCoreGrab.FUN_0052d040();
     g_unk029dcc24 = 3;
     g_nutex_viewport.MinZ = 0.0f;
     g_nutex_viewport.MaxZ = 1.0f;
     g_nutex_viewport.X = 0;
     g_nutex_viewport.Y = 0;
-    g_nutex_viewport.Width = d3dCore.pp.BackBufferWidth;
-    g_nutex_viewport.Height = d3dCore.pp.BackBufferHeight;
+    g_nutex_viewport.Width = g_d3dCoreGrab.pp.BackBufferWidth;
+    g_nutex_viewport.Height = g_d3dCoreGrab.pp.BackBufferHeight;
     NuVpSubmit(&g_nutex_viewport);
     if (!skip_post) {
       PCDeviceSetTexture(0, 0);
       PCDeviceSetTexture(1, 0);
-      d3dCore.FUN_0052b0e0(1);
+      g_d3dCoreGrab.FUN_0052b0e0(1);
     }
   } else {
     u32 flags = 0;
@@ -313,7 +313,7 @@ static void FUN_006f9820(Unk00737dc0Scene *obj, char skip_post) {
       flags = 4;
     }
     PCDeviceClear(0, 0, flags, 0, 0.0f, 0);
-    d3dCore.FUN_0052b0e0(0);
+    g_d3dCoreGrab.FUN_0052b0e0(0);
   }
 }
 
@@ -445,20 +445,20 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     }
     u32 vw, vh;
     if (last != -1 && i == 0) {
-      d3dCore.FUN_0052ddc0(0);
+      g_d3dCoreGrab.FUN_0052ddc0(0);
       g_unk029dcc24 = 1;
-      vw = d3dCore.pp.BackBufferWidth;
-      vh = d3dCore.pp.BackBufferHeight;
+      vw = g_d3dCoreGrab.pp.BackBufferWidth;
+      vh = g_d3dCoreGrab.pp.BackBufferHeight;
     } else if (last != -1 && i <= last) {
-      d3dCore.FUN_0052ddc0(1);
+      g_d3dCoreGrab.FUN_0052ddc0(1);
       g_unk029dcc24 = 2;
-      vw = d3dCore.pp.BackBufferWidth;
-      vh = d3dCore.pp.BackBufferHeight;
+      vw = g_d3dCoreGrab.pp.BackBufferWidth;
+      vh = g_d3dCoreGrab.pp.BackBufferHeight;
     } else {
-      d3dCore.FUN_0052d040();
+      g_d3dCoreGrab.FUN_0052d040();
       g_unk029dcc24 = 3;
-      vw = d3dCore.pp.BackBufferWidth;
-      vh = d3dCore.pp.BackBufferHeight;
+      vw = g_d3dCoreGrab.pp.BackBufferWidth;
+      vh = g_d3dCoreGrab.pp.BackBufferHeight;
     }
 
     g_nutex_viewport.MinZ = 0.0f;
@@ -478,8 +478,8 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     case 1:
     case 2:
     case 3:
-      width = d3dCore.pp.BackBufferWidth;
-      height = d3dCore.pp.BackBufferHeight;
+      width = g_d3dCoreGrab.pp.BackBufferWidth;
+      height = g_d3dCoreGrab.pp.BackBufferHeight;
       break;
     default:
       Unk_006e40d0();
@@ -508,7 +508,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
                                   s->colour[2]);
         if (!g_unk0094c0bb)
           colour = (colour & 0xffffff) | 0x7f000000;
-        d3dCore.FUN_0052df40(colour);
+        g_d3dCoreGrab.FUN_0052df40(colour);
       } else {
         PCDeviceClear(0, 0, flags,
                       Argb006fa950(s->colour[3], s->colour[0], s->colour[1],
@@ -536,7 +536,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
         break;
       case 1:
       case 2:
-        d3dCore.FUN_0052b0e0(g_unk029dcc24 == 2);
+        g_d3dCoreGrab.FUN_0052b0e0(g_unk029dcc24 == 2);
         break;
       }
       FUN_006ea9b0();
@@ -561,11 +561,11 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
           case 1:
           case 2:
             target->f30 = g_unk00adf68c;
-            d3dCore.FUN_0052d240(target);
+            g_d3dCoreGrab.FUN_0052d240(target);
             break;
           case 3:
             target->f30 = g_unk00adf68c;
-            d3dCore.FUN_0052d320(target);
+            g_d3dCoreGrab.FUN_0052d320(target);
             break;
           case 4:
             Unk_006e40d0();
@@ -583,7 +583,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     g_unk029dcd08();
   FUN_00530350();
   PcInputEndFrame();
-  d3dCore.FUN_0052e170(0, 0, 0, 0);
+  g_d3dCoreGrab.FUN_0052e170(0, 0, 0, 0);
   NudxFw_D3DEndCriticalSection();
   NudxInput_Clearflags();
   NuTimeBarSlotEnd(-1, 4);

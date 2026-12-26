@@ -19,6 +19,7 @@
 #include "anim_unk.h"
 #include "gameapi_types.h"
 #include "gizmo_unk.h"
+#include "timer_unk.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -215,13 +216,10 @@ extern WORLDINFO_s *WORLD;
 float NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 float NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
-// GLOBAL: LEGOBATMAN 0x00851344
-extern const f32 g_unk00851344;
-
 // FUNCTION: LEGOBATMAN 0x00676580
 PuzzleItemView0094 *FUN_00676580(PuzzleWorldInfoView *info, nuvec_s *pos,
                                  f32 *dist_out, nuvec_s *pos_out) {
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   PuzzleItemView0094 *found = 0;
   if (info->puzzle == 0 || info->puzzle->items == 0) {
     return 0;
@@ -469,7 +467,7 @@ extern u32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern u32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 g_unk0095f734;
+extern u32 Unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00968a70
 static f32 g_unk00968a70 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00968a74
@@ -775,7 +773,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
       part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
       if (part != NULL && (!part->b2 || part->b0) &&
-          (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & g_unk0095f734) == 0) {
+          (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & Unk0095f734) == 0) {
         if (hold == 0 && b == 0 && a == 0) {
           FUN_00676a00(obj, part);
         } else {
@@ -838,7 +836,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
     GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
     return;
   }
-  if (((i32(*)(char *, i32))Glow_CanSetTarget)(obj, 0x1f) != 0) {
+  if (((i32(*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
     PuzzleItemView0094 *item = FUN_00676650(obj);
     if (item != NULL) {
       FUN_0062c880(obj, (i32)item, 0x1f);
@@ -851,10 +849,11 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       if (had == 0) {
         Unk_005f40d0((u8 *)obj, 0x100000, 0, 1, 0);
       }
-      if (hold != 0 && SF_AT(obj, 0x24d, u8) != 0 && ObjLandReady(obj) != 0 &&
+      if (hold != 0 && SF_AT(obj, 0x24d, u8) != 0 &&
+          ObjLandReady((GameObject_s *)obj) != 0 &&
           (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)obj) &
            0x100000) != 0) {
-        if ((GetUnk5f10f0((Unk5f10f0View *)obj) & 0x100000) == 0) {
+        if ((GetUnk5f10f0((GameObject_s *)obj) & 0x100000) == 0) {
           Unk_005f40d0((u8 *)obj, 0x100000, 0, 1, 1);
           return;
         }
@@ -918,7 +917,6 @@ struct PuzzleSys {
 };
 
 extern nuvec_s v001;
-extern f32 g_unk00a96020;
 void NuMtxSetRotationX(numtx_s *m, i32 a);
 void NuMtxPreTranslate(numtx_s *m, nuvec_s *t);
 void NuMtxPreScaleVU0(numtx_s *m, nuvec_s *s);
@@ -957,7 +955,7 @@ void Puzzles_Draw(void *world_ptr, void *unused, f32 dt) {
   i32 row;
   i32 column;
   i32 i;
-  NuFmod(g_unk00a96020, 5.0f);
+  NuFmod(GameTimer.time_elapsed, 5.0f);
   for (i = 0; i < sys->count; i++, item++) {
     if (item->visible) {
       NuSpecialGetBounds(sys->pieces, &min, &max);
@@ -1260,8 +1258,7 @@ extern "C" void EdFileRead(void *buf, i32 len);
 
 extern "C" nuvec_s ShadNorm;
 extern f32 g_unk009ca98c;
-extern const f64 g_unk00851338;
-extern const f64 g_unk00851370;
+
 extern "C" void NewTerrPlatformsOff(void);
 
 struct PuzzleView {
@@ -1293,8 +1290,8 @@ void Puzzle_InitShadow(PUZZLE *puzzle) {
   NewTerrPlatformsOff();
   f32 h = GameShadow(0, &v->v34, g_unk009ca98c, -1);
   v->v34.y = h;
-  if (h != g_unk00851338) {
-    v->v34.y = h + g_unk00851370;
+  if (h != 2000000.0) {
+    v->v34.y = h + (f64)0.005f;
     FindAnglesZX(&ShadNorm, &v->s5e, &v->s60);
   }
   *(u16 *)((u8 *)puzzle + 0x54) &= 0x3fdb;

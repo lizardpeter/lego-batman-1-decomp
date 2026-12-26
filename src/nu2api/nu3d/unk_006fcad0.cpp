@@ -161,7 +161,7 @@ extern i32 g_unk029f3e48;
 extern i32 g_unk029f3e4c;
 extern i32 g_unk029f3e50;
 extern i32 g_unk029f3e54;
-extern i32 g_unk029dcbf8;
+extern i32 blurSM1Program;
 extern i32 g_unk029dcbfc;
 extern i32 g_unk029dcc00;
 extern i32 g_unk029dcc04;
@@ -183,7 +183,7 @@ void InitPostFilterPrograms(u32 *, i32, u32, u32) {
   } else {
     g_unk029f3e50 = Unk006fc310(2, g_unk00873458, g_unk00873598);
   }
-  g_unk029dcbf8 = Unk006fc310(2, g_unk00873d78, g_unk00873ef8);
+  blurSM1Program = Unk006fc310(2, g_unk00873d78, g_unk00873ef8);
   g_unk029dcbfc = Unk006fc310(2, g_unk00873ca8, g_unk00873bf8);
   if (g_unk009d10c4 >= 4) {
     g_unk029dcc00 = Unk006fc310(2, g_unk008731b8, g_unk00874100);
@@ -313,8 +313,8 @@ struct NuDeferredFilter : NuDeferredFilterGen {
 void NuMainFilter::initResources() {
   NuMainFilterGen::initResources();
   if (g_unk0094c0bb) {
-    if (d3dCore.depth_texture != 0) {
-      if (!d3dCore.f751) {
+    if (g_d3dCoreGrab.depth_texture != 0) {
+      if (!g_d3dCoreGrab.f751) {
         f1c = Unk006fc310(2, g_unk00877448, g_unk00878668);
         f24 = Unk006fc310(2, g_unk00877540, g_unk00878890);
         f2c = Unk006fc310(2, g_unk00877810, g_unk00878890);
@@ -331,7 +331,7 @@ void NuMainFilter::initResources() {
         f14 = Unk006fc310(2, g_unk00875a00, g_unk008767a0);
         f18 = Unk006fc310(2, g_unk00875a00, g_unk00876920);
       }
-    } else if (!g_unk0094c0ba || !d3dCore.f751) {
+    } else if (!g_unk0094c0ba || !g_d3dCoreGrab.f751) {
       f1c = Unk006fc310(2, g_unk00877448, g_unk00877c08);
       f24 = Unk006fc310(2, g_unk00877540, g_unk00877e30);
       f2c = Unk006fc310(2, g_unk00877810, g_unk00877e30);
@@ -371,9 +371,9 @@ void NuMainFilter::initResources() {
 void NuDeferredFilter::initResources() {
   NuDeferredFilterGen::initResources();
   g_unk029f3e88 = g_unk029dcc14 = Unk006fc310(2, g_unk008731b8, g_unk00878fc0);
-  if (d3dCore.depth_texture != 0) {
-    if (!d3dCore.f750) {
-      if (!d3dCore.f751) {
+  if (g_d3dCoreGrab.depth_texture != 0) {
+    if (!g_d3dCoreGrab.f750) {
+      if (!g_d3dCoreGrab.f751) {
         g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk0087e640);
         g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00884e48);
         g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk0088a558);
@@ -394,7 +394,7 @@ void NuDeferredFilter::initResources() {
       }
       return;
     }
-  } else if (!d3dCore.f750 && !d3dCore.f751) {
+  } else if (!g_d3dCoreGrab.f750 && !g_d3dCoreGrab.f751) {
     g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk008810c8);
     g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00885890);
     g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk0088b120);
@@ -405,8 +405,8 @@ void NuDeferredFilter::initResources() {
     g_unk029f3e94 = Unk006fc310(2, g_unk00879248, g_unk00882e18);
     return;
   }
-  if (g_unk0094c0ba &&
-      (d3dCore.depth_texture != 0 || !d3dCore.f750 || d3dCore.f751)) {
+  if (g_unk0094c0ba && (g_d3dCoreGrab.depth_texture != 0 ||
+                        !g_d3dCoreGrab.f750 || g_d3dCoreGrab.f751)) {
     Unk_006e40d0();
     return;
   }
@@ -454,12 +454,12 @@ void NuProcessColourFilter::initResources() {
 void NuSSAOFilter::initResources() {
   NuSSAOFilterGen::initResources();
   if (g_unk0094c0bb) {
-    if (d3dCore.depth_texture) {
-      if (!d3dCore.f751)
+    if (g_d3dCoreGrab.depth_texture) {
+      if (!g_d3dCoreGrab.f751)
         program = Unk006fc310(2, g_unk0088fe58, g_unk0088ff68);
       else
         program = Unk006fc310(2, g_unk0088fe58, g_unk00891028);
-    } else if (g_unk0094c0ba && d3dCore.f751) {
+    } else if (g_unk0094c0ba && g_d3dCoreGrab.f751) {
       Unk_006e40d0();
     } else {
       program = Unk006fc310(2, g_unk0088fe58, g_unk00891f08);

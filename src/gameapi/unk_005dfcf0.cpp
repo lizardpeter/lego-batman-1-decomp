@@ -71,7 +71,7 @@ extern LEDGETYPE LedgeTypes[8];
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *g_unk00ab3960[8];
+extern GameObject_s *Player[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 i32 RotDiff(u16 current, u16 target);
@@ -375,7 +375,7 @@ i32 Ledge_GetOutput(GIZMO *gizmo, i32 output, i32 b) {
   case 1:
     if (ledge->visible && ledge->active && g_unk0096048c != -1) {
       for (i32 i = 0; i < 8; i++) {
-        GameObject_s *obj = g_unk00ab3960[i];
+        GameObject_s *obj = Player[i];
         if (obj != NULL && obj->b9db == g_unk0096048c && obj->ledge == ledge)
           return 1;
       }
@@ -491,7 +491,6 @@ struct Unk5e0970Cam {
   char pad0[0x1fc];
   i32 angle;
 };
-extern Unk5e0970Cam *GameCam;
 f32 g_unk009615a0 = 2.0f;
 
 #include <math.h>
@@ -520,7 +519,7 @@ static i32 Ledge_LateralMiss(nuvec_s *pos, GameObject_s *obj) {
   nuvec_s v;
   v.x = pos->x - obj->position.x;
   v.z = pos->z - obj->position.z;
-  NuVecRotateY(&v, &v, -GameCam->angle);
+  NuVecRotateY(&v, &v, -((Unk5e0970Cam *)GameCam)->angle);
   f32 a = v.x;
   u32 bits = *(u32 *)&a;
   bits &= 0x7fffffff;
@@ -779,7 +778,7 @@ extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s g_unkab056c;
+extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x005e1230
 i32 Ledge_AttachTo(GameObject_s *obj, LEDGE *ledge, nuvec_s *pos, u16 angle) {
@@ -824,7 +823,7 @@ use8:
   ResetAnimPacket((ANIMPACKET_s *)obj->pad08, -1);
 done:
   obj->b9db = (char)g_unk0096048c;
-  obj->velocity = g_unkab056c;
+  obj->velocity = v000;
   Ledge_SetPlayerAttach(obj, pos, (u16)(angle + 0x8000));
   obj->u246 = obj->facing_angle;
   obj->yaw58 = obj->facing_angle;
@@ -1188,7 +1187,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
       Ledge_AttachTo((GameObject_s *)obj, ledge, &position, angle);
       obj->end_right = can_right != 0;
       obj->end_left = can_left != 0;
-      GameCam_Blend((GAMECAMERA_s *)GameCam, 0.4f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)((Unk5e0970Cam *)GameCam), 0.4f, 0.0f, 1);
     } else {
       obj->flags1310 &= 0xffbfffff;
     }
@@ -1258,12 +1257,7 @@ struct Unk5e2220Entry {
 struct Unk5e2220Table;
 struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
-// GLOBAL: LEGOBATMAN 0x00851018
-extern const f64 g_unk00851018;
-// GLOBAL: LEGOBATMAN 0x008515ec
-extern const f32 g_unk008515ec;
-// GLOBAL: LEGOBATMAN 0x00851344
-extern const f32 g_unk00851344;
+
 // GLOBAL: LEGOBATMAN 0x00961664
 extern u8 g_unk00961664;
 
@@ -1278,15 +1272,15 @@ void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
     nodes = world->ai->mid->tbl->nodes;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
-    pos.x = (n1->f4 + n0->f4) * g_unk00851018;
-    pos.y = (n1->f8 + n0->f8) * g_unk00851018;
-    pos.z = (n1->fc + n0->fc) * g_unk00851018;
-    minimum.x = g_unk008515ec;
-    minimum.y = (n1->f18 + n0->f18) * g_unk00851018;
-    minimum.z = g_unk008515ec;
-    maximum.x = g_unk00851344;
-    maximum.y = (n1->f20 + n0->f20) * g_unk00851018;
-    maximum.z = g_unk00851344;
+    pos.x = (n1->f4 + n0->f4) * 0.5;
+    pos.y = (n1->f8 + n0->f8) * 0.5;
+    pos.z = (n1->fc + n0->fc) * 0.5;
+    minimum.x = -1e9f;
+    minimum.y = (n1->f18 + n0->f18) * 0.5;
+    minimum.z = -1e9f;
+    maximum.x = 1e9f;
+    maximum.y = (n1->f20 + n0->f20) * 0.5;
+    maximum.z = 1e9f;
     if (mode < 0 || mode > 1) {
       mode = 0;
       LEDGE *hit;

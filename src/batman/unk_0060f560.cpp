@@ -64,8 +64,7 @@ char *FUN_0060f560(Unk60f560Obj *obj) {
 extern f32 g_unk00aca890;
 extern char *g_unk00aca8a8;
 extern char *g_unk00aca8c0;
-extern f32 g_unk00a97d70;
-extern f64 g_unk00851130;
+extern f32 FadeSysFade;
 extern f32 g_unk00963450;
 extern f32 g_unk00963454;
 extern f32 g_unk00963458;
@@ -85,8 +84,8 @@ void FUN_0060f640(void) {
       char *text = FUN_0060f560((Unk60f560Obj *)WORLD);
       if (text != 0) {
         f32 s = NuSinApprox((i32)(g_unk00aca890 * 16384.0));
-        if (g_unk00a97d70 > 0.0f) {
-          s = (f32)((1.0 - (g_unk00a97d70 - g_unk00851130)) * s);
+        if (FadeSysFade > 0.0f) {
+          s = (f32)((1.0 - (FadeSysFade - 0.0)) * s);
         }
         u8 alpha = (u8)(s * 64.0);
         SmartTextEx(text, 0.0f, g_unk00963450, 1.0f,

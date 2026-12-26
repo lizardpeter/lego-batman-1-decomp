@@ -573,9 +573,9 @@ extern i32 g_unk009631b0; // blue frame
 // GLOBAL: LEGOBATMAN 0x00a95ff8
 extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 g_unk00a97d70; // fade
+extern f32 FadeSysFade; // fade
 // GLOBAL: LEGOBATMAN 0x00ab0578
-extern char *g_unk00ab0578;
+extern char *Game_OptionsSave;
 // GLOBAL: LEGOBATMAN 0x00ad0bfc
 i32 g_unk00ad0bfc;
 // GLOBAL: LEGOBATMAN 0x00ad0c00
@@ -603,7 +603,7 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   f32 size = g_unk00965960 * scale;
   i32 saved = g_unk00ad0bfc;
   g_unk00ad0bfc = 0;
-  if (collection->list == 0 || g_unk00a97d70 > 0.0f) {
+  if (collection->list == 0 || FadeSysFade > 0.0f) {
     return;
   }
   const i32 count = collection->count;
@@ -613,8 +613,8 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   }
   const i32 rows = DivCeil(count, columns);
   const i32 layout_rows = DivCeil(collection->layout_count, columns);
-  if (g_unk00ab0578 != 0 && g_unk00ab0578[0xc] != 0) {
-    dx = (f32)(1.3333333730697632 / d3dCore.GetActiveAspect() * dx);
+  if (Game_OptionsSave != 0 && Game_OptionsSave[0xc] != 0) {
+    dx = (f32)(1.3333333730697632 / g_d3dCoreGrab.GetActiveAspect() * dx);
     size = (f32)(size * .875);
   }
   i32 found = 0;

@@ -153,7 +153,7 @@ void DrawStillScreenWithAlpha(i32 clear, f32 alpha) {
   i32 colours[4] = {colour, colour, colour, colour};
   NuRndrGradRectUV2di(g_unk00968550[0], g_unk00968550[1], g_unk00968550[2],
                       g_unk00968550[3], 0.0f, 0.0f, 1.0f, 1.0f, (u32 *)colours,
-                      mtl);
+                      (numtl_s *)mtl);
   NuRndrEndScene();
 }
 

@@ -121,11 +121,11 @@ static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
 #include "../nu2api/numath/nuvec4.h"
 
 // GLOBAL: LEGOBATMAN 0x029f1b40
-extern nuvec_s g_unk029f1b40;
+extern nuvec_s PCGlobalLightingState;
 
 // FUNCTION: LEGOBATMAN 0x00588f10
 static __declspec(noinline) i32 FUN_00588f10(nuvec_s *colour) {
-  g_unk029f1b40 = *colour;
+  PCGlobalLightingState = *colour;
   return NuRndrSetAmbientLightPS((NUVEC *)colour);
 }
 
@@ -675,7 +675,7 @@ void EdRefRTL::SetMemberData(void *object, i32 requested_type, void *data, i32,
 }
 
 struct EdRegistry;
-extern EdRegistry g_unk009a92f0;
+extern EdRegistry theRegistry;
 struct EdRegistry {
   u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);
   void DestroyObject(struct EdClassInterface *a, void *b, i32 c, i32 d);
@@ -687,7 +687,7 @@ struct EdClass {
 // FUNCTION: LEGOBATMAN 0x00589920
 void __fastcall FUN_00589920(u32 *prev) {
   EdClass *table =
-      (EdClass *)((EdRegistry *)&g_unk009a92f0)
+      (EdClass *)((EdRegistry *)&theRegistry)
           ->AddTable1cEntry((u32) "Light", prev, 0x8400000, "_rtl");
   table->AddType(
       new EdRefRTL("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
@@ -819,7 +819,7 @@ char *Counter0058a240::FindNext(char *prev) {
   return 0;
 }
 
-extern EdRegistry g_unk009a92f0;
+extern EdRegistry theRegistry;
 extern char g_unk0095e41c[];
 extern char g_unk0095e390[];
 
@@ -838,7 +838,7 @@ void Counter0058a390::Flush(i32 pi) {
     i32 *b = (i32 *)(p + 0x5c);
     for (; j < 0x80; j++, b = (i32 *)((char *)b + 0x8c), a += 0x8c) {
       if (*(char *)b != 0) {
-        g_unk009a92f0.DestroyObject((EdClassInterface *)g_unk0095e390, a, 0, 0);
+        theRegistry.DestroyObject((EdClassInterface *)g_unk0095e390, a, 0, 0);
         j--;
         b = (i32 *)((char *)b - 0x8c);
         a -= 0x8c;
@@ -968,7 +968,7 @@ void EdRefFog::SetMemberData(void *object, i32 requested_type, void *data, i32,
 
 // FUNCTION: LEGOBATMAN 0x0058a880
 void __fastcall FUN_0058a880(u32 *prev) {
-  EdClass *table = (EdClass *)((EdRegistry *)&g_unk009a92f0)
+  EdClass *table = (EdClass *)((EdRegistry *)&theRegistry)
                        ->AddTable1cEntry((u32) "Fog", prev, 0x8400000, "_rtl");
   table->AddType(
       new EdRefFog("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
@@ -1059,7 +1059,7 @@ void __stdcall FUN_0058af00(i32 pi) {
     i32 *b = (i32 *)(p + 0x4618);
     for (; j < 32; j++, b = (i32 *)((char *)b + 0x4c), a += 0x4c) {
       if (*b != 0) {
-        g_unk009a92f0.DestroyObject((EdClassInterface *)g_unk0095e41c, a, 0, 0);
+        theRegistry.DestroyObject((EdClassInterface *)g_unk0095e41c, a, 0, 0);
         j--;
         b = (i32 *)((char *)b - 0x4c);
         a -= 0x4c;
@@ -1880,8 +1880,6 @@ void FUN_0058ba30(RTL_SET *set, VARIPTR *buffer, void *buffer_end) {
 
 // GLOBAL: LEGOBATMAN 0x0095e234
 i32 g_unk0095e234 = 7;
-// GLOBAL: LEGOBATMAN 0x00851084
-extern const f32 g_unk00851084;
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 
 static inline void RtlVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
@@ -1900,7 +1898,7 @@ extern "C" void *rtlLoadSet(char *path, VARIPTR *buffer, VARIPTR buffer_end) {
     Unk_00588c70(path);
     break;
   case 2:
-    set->legacy_fog[0].radius = g_unk00851084;
+    set->legacy_fog[0].radius = 10.0f;
     RtlVecClear(&set->legacy_fog[0].position);
     set->legacy_fog[0].type = 1;
     for (i = 1; i < 32; ++i) {

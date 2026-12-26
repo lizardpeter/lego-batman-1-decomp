@@ -99,8 +99,8 @@ extern "C" i32 FUN_00525eb0(void) {
   if (g_unk009d10d0) {
     return 1;
   }
-  u32 vertex = d3dCore.caps_10.VertexShaderVersion;
-  u32 pixel = d3dCore.caps_10.PixelShaderVersion;
+  u32 vertex = g_d3dCoreGrab.caps_10.VertexShaderVersion;
+  u32 pixel = g_d3dCoreGrab.caps_10.PixelShaderVersion;
   g_unk009d10d0 = 1;
   if (vertex >= 0xfffe0101 && pixel >= 0xffff0101) {
     g_unk009d10c4 = 1;
@@ -116,19 +116,21 @@ extern "C" i32 FUN_00525eb0(void) {
   }
   if (!g_unk009d10c4) {
     if (pixel >= 0xffff0100) {
-      d3dCore.SetForceSoftware(1);
+      g_d3dCoreGrab.SetForceSoftware(1);
       g_unk009d10c4 = 1;
-    } else if (d3dCore.GetVendorId() == 0x8086) {
-      d3dCore.SetForceSoftware(1);
+    } else if (g_d3dCoreGrab.GetVendorId() == 0x8086) {
+      g_d3dCoreGrab.SetForceSoftware(1);
       g_unk009d10c4 = 1;
-      if (d3dCore.GetDeviceId() == 0x2572 || d3dCore.GetDeviceId() == 0x3582 ||
-          d3dCore.GetDeviceId() == 0x2562 || d3dCore.GetDeviceId() == 0x3577) {
+      if (g_d3dCoreGrab.GetDeviceId() == 0x2572 ||
+          g_d3dCoreGrab.GetDeviceId() == 0x3582 ||
+          g_d3dCoreGrab.GetDeviceId() == 0x2562 ||
+          g_d3dCoreGrab.GetDeviceId() == 0x3577) {
         g_unk009d10c8 = true;
       }
     }
   }
-  if (d3dCore.GetVendorId() == 0x10de) {
-    switch (d3dCore.GetDeviceId()) {
+  if (g_d3dCoreGrab.GetVendorId() == 0x10de) {
+    switch (g_d3dCoreGrab.GetDeviceId()) {
     case 0x311:
     case 0x312:
     case 0x314:
@@ -145,8 +147,8 @@ extern "C" i32 FUN_00525eb0(void) {
       }
       break;
     }
-  } else if (d3dCore.GetVendorId() == 0x8086) {
-    switch (d3dCore.GetDeviceId()) {
+  } else if (g_d3dCoreGrab.GetVendorId() == 0x8086) {
+    switch (g_d3dCoreGrab.GetDeviceId()) {
     case 0x2582:
     case 0x2772:
     case 0x29b2:
@@ -332,11 +334,8 @@ void Unk_InlineUser_nuwin32_unk(f32 *v, f32 a, i32 i) {
 
 static i32 NuWindowsConfigValues[19] = {0};
 
-// GLOBAL: LEGOBATMAN 0x009d1108
-extern u8 g_unk009d1108[];
-
 // FUNCTION: LEGOBATMAN 0x00527120
-u8 *Unk_00527120(void) { return g_unk009d1108; }
+u8 *Unk_00527120(void) { return (u8 *)NuWindowsConfigValues; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nuwin.c
@@ -555,10 +554,10 @@ extern i32(__stdcall *g_unk02a17ba4)(i32);
 extern i32(__stdcall *g_unk02a17bb4)(void *);
 
 // GLOBAL: LEGOBATMAN 0x009d1154
-extern u8 g_unk009d1154[];
+extern u8 g_pcWindowClass[];
 
 // FUNCTION: LEGOBATMAN 0x00527b90
-u8 *Unk_00527b90(void) { return g_unk009d1154; }
+u8 *Unk_00527b90(void) { return g_pcWindowClass; }
 
 // FUNCTION: LEGOBATMAN 0x00527ba0
 void Unk_00527ba0(i32 value) { g_unk009d1370 = value; }

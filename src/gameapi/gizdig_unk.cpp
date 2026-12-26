@@ -13,6 +13,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "area_unk.h"
+#include "gameanim_unk.h"
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
@@ -70,26 +71,6 @@ typedef struct nufpcomjmp_s {
   char *fn_name;
   void (*fn)(NUFPAR *parser);
 } NUFPCOMJMP;
-
-struct GAMEANIMOBJ_s {
-  GAMEANIMOBJ_s *next; // 0x00
-  u32 special[3];      // 0x04, nuhspecial_s
-  void *p10;           // 0x10
-  void *p14;           // 0x14
-  u8 pad18[0x20 - 0x18];
-  u8 flags20; // 0x20
-  u8 pad21[0x24 - 0x21];
-  void *object_data; // 0x24
-};
-
-struct GAMEANIMSET_s {
-  u8 pad0[8];
-  u8 count8; // 0x08
-  u8 pad9[0x18 - 9];
-  i32 state; // 0x18
-  u8 pad1c[0x24 - 0x1c];
-  GAMEANIMOBJ_s *objects; // 0x24
-};
 
 struct GIZDIG_s {
   char name[0x10];  // 0x00
@@ -162,8 +143,7 @@ static GIZDIG_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world, char *name) {
       if (dig->anim_set != 0) {
         for (GAMEANIMOBJ_s *object = dig->anim_set->objects; object != 0;
              object = object->next) {
-          char *special_name =
-              NuSpecialGetName((nuhspecial_s *)object->special);
+          char *special_name = NuSpecialGetName(&object->special);
           if (special_name != 0 && NuStrICmp(name, special_name) == 0)
             return dig;
         }
@@ -365,7 +345,7 @@ i32 GizDigs_Load(void *world_ptr, void *sys_ptr) {
       dig->p38 = &((void **)sys->p18)[total];
       for (GAMEANIMOBJ_s *obj = dig->anim_set->objects; obj != NULL;
            obj = obj->next) {
-        if (obj->p14 != NULL && obj->p10 != NULL) {
+        if (obj->animation != NULL && obj->instance_anim != NULL) {
           ((void **)dig->p38)[dig->b98] = obj;
           dig->b98++;
           total++;
@@ -666,7 +646,7 @@ f32 g_unk009657c0 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x009657c4
 f32 g_unk009657c4 = 25.0f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *g_unk00ab3980;
 // GLOBAL: LEGOBATMAN 0x0095fd20
@@ -770,7 +750,7 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
                                         &radius_xz, 2, 1, 0))
       continue;
 
-    if (ParticlesPerSecond(rate, g_unk00a95fe0) > 0) {
+    if (ParticlesPerSecond(rate, FRAMETIME) > 0) {
       nuvec_s offset;
       offset.x = offset.y = 0.0f;
       offset.z = qrand() * (f64)(1.0f / 65535.0f) * radius_xz;
@@ -803,7 +783,7 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
     if (effects == s_short_effects) {
       AddVariableShotDebrisEffectTimed1(
           ((DigDebrisSys *)world->p138)->entries[g_unk00966640].effect, &centre,
-          0x1e, g_unk00a95fe0, 0, 0, NULL);
+          0x1e, FRAMETIME, 0, 0, NULL);
     }
   }
 }
@@ -836,7 +816,8 @@ i32 GizDig_UpdateHint(HINT_s *hint) {
         (g_unk009604cc == -1 || p->b9db != g_unk009604cc)) {
       GIZDIG_s *dig = (GIZDIG_s *)GizDig_FindNearest(
           (Unk0063b970Obj *)p, (Unk0063b970Ctx *)world, 3, 2);
-      if (dig != NULL && dig->anim_set != NULL && dig->anim_set->count8 > 0) {
+      if (dig != NULL && dig->anim_set != NULL &&
+          dig->anim_set->object_count > 0) {
         if (g_unk00960df0 != -1 && hint->id == g_unk00960df0) {
           if (dig->u72 == 0)
             return 1;
@@ -1305,7 +1286,7 @@ extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0096570c
 f32 g_unk0096570c = 1.5f;
 // GLOBAL: LEGOBATMAN 0x009656d4
@@ -1335,13 +1316,12 @@ static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {
   NuVecRotateY(&v, &g_unk00965710, o->angle);
   NuVecAdd(&v, &v, &o->pos19c);
   if (debris != -1) {
-    AddGameDebris((APIDEBRISSYS_s *)((Unk63c990World *)g_unk00960894)->debris,
-                  debris, &v);
+    AddGameDebris((APIDEBRISSYS_s *)((Unk63c990World *)WORLD)->debris, debris,
+                  &v);
   }
   if (part != -1) {
-    AddPartDebris(
-        (partdebrissys_s *)((Unk63c990World *)g_unk00960894)->part_debris, part,
-        &v);
+    AddPartDebris((partdebrissys_s *)((Unk63c990World *)WORLD)->part_debris,
+                  part, &v);
   }
 }
 
@@ -1362,7 +1342,7 @@ void FUN_0063ca10(GameObject_s *o_) {
     i32 mask;
     if (o->target->mode == 1) {
       GameAudio_PlaySfx(0xa0, &o->pos80, 0, 0);
-      if (ParticlesPerSecond(5.0f, g_unk00a95fe0) > 0) {
+      if (ParticlesPerSecond(5.0f, FRAMETIME) > 0) {
         NewBuzzFrames(o->pad->pad, 1, 0);
       }
     } else if (o->target->mode == 0) {
@@ -1420,7 +1400,7 @@ void FUN_0063ca10(GameObject_s *o_) {
             o->f98c = dur;
           }
           o->b9d9 |= 1;
-          f32 t = o->f98c - g_unk00a95fe0;
+          f32 t = o->f98c - FRAMETIME;
           o->f98c = t;
           if ((anim_hit && (o->f48 & 2)) || (!anim_hit && t < 0.0f)) {
             p->w76 += 1;
@@ -1488,9 +1468,9 @@ void FUN_0063ca10(GameObject_s *o_) {
     } else {
       return;
     }
-    if (Glow_CanSetTarget((Unk0062bf50 *)o, 0x1e)) {
-      void *r = GizDig_FindNearest((Unk0063b970Obj *)o,
-                                   (Unk0063b970Ctx *)g_unk00960894, 1, sel);
+    if (IsUnk0062bf50Clear((Unk0062bf50 *)o, 0x1e)) {
+      void *r = GizDig_FindNearest((Unk0063b970Obj *)o, (Unk0063b970Ctx *)WORLD,
+                                   1, sel);
       if (r != NULL) {
         FUN_0062c880((char *)o, (i32)r, 0x1e);
       }
@@ -1500,7 +1480,7 @@ void FUN_0063ca10(GameObject_s *o_) {
       tg = (Unk63ca10Target *)FUN_0062c3c0((Unk0062c3c0Obj *)o);
     }
     if (NetCharMatches((NetCharView *)o, g_unk009604cc)) {
-      f32 t = o->f98c - g_unk00a95fe0;
+      f32 t = o->f98c - FRAMETIME;
       o->f98c = t;
       if (t <= 0.0f) {
         o->b9db = -1;
@@ -1522,7 +1502,7 @@ void FUN_0063ca10(GameObject_s *o_) {
       }
     }
     if (o->f1fc & 0x80) {
-      if (ObjLandReady((char *)o) == 0 &&
+      if (ObjLandReady((GameObject_s *)o) == 0 &&
           !NetCharMatches((NetCharView *)o, g_unk009604cc)) {
         return;
       }
@@ -1655,8 +1635,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
         if (animation->flags20 & 1) {
           continue;
         }
-        nuvec_s *draw_position =
-            NuSpecialGetDrawPos((nuhspecial_s *)animation->special);
+        nuvec_s *draw_position = NuSpecialGetDrawPos(&animation->special);
         distance = NuVecDistSqr(draw_position, &object->position, &delta);
         if (delta.x * facing.x + delta.z * facing.z < 0.0) {
           continue;
@@ -1698,8 +1677,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
         object->los->clear_bits[oldest->index >> 5] &=
             ~(1u << (oldest->index & 31));
         if (oldest->anim != NULL) {
-          nuvec_s *draw_position =
-              NuSpecialGetDrawPos((nuhspecial_s *)oldest->anim->special);
+          nuvec_s *draw_position = NuSpecialGetDrawPos(&oldest->anim->special);
           NuVecSub(&direction, draw_position, &object->position);
           if (NewRayCastScaleYMask(&object->position, &direction, 0.0f, 1.0f, 0,
                                    0) != 0) {

@@ -375,7 +375,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
     return;
   if ((obj->flags1fc & 0x80) == 0)
     return;
-  if (ObjLandReady((char *)obj) == 0)
+  if (ObjLandReady((GameObject_s *)obj) == 0)
     return;
   candidate = Obj;
   for (index = 0; index < HIGHGAMEOBJECT; index++, candidate++) {

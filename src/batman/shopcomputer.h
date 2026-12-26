@@ -1,13 +1,10 @@
 #pragma once
 
+#include "../gameapi/anim_unk.h"
 #include "interactivedisplay.h"
 
 struct GIZMO_s;
 struct nufpar_s;
-
-struct ANIMPACKET_s {
-  u8 pad[0x48];
-};
 
 // vtable 0x0085d96c. Names of the character arrays inferred from
 // SecurityCamera::UpdateCharacters and SecurityCamera::RenderCharacters.
