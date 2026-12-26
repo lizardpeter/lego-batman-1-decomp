@@ -53,7 +53,10 @@ ILT_LO, ILT_HI = progress.THUNKS
 # C's exit.
 CRT = {"__ftol2": 0x73c9c6, "__ftol2_sse": 0x73c990, "__CIsqrt": 0x742510, "__CIlog": 0x742370,
        "__CIexp": 0x7424bc, "__exit": 0x73ec71, "_exit": 0x73ec60, "_malloc": 0x741102, "_free": 0x740f4b,
-       "??2@YAPAXI@Z": 0x73e0f5, "??3@YAXPAX@Z": 0x73d2ca, "??_U@YAPAXI@Z": 0x743666, "??_V@YAXPAX@Z": 0x743671, "_wcsstr": 0x73d6dd}
+       "??2@YAPAXI@Z": 0x73e0f5, "??3@YAXPAX@Z": 0x73d2ca, "??_U@YAPAXI@Z": 0x743666, "??_V@YAXPAX@Z": 0x743671, "_wcsstr": 0x73d6dd, "_sprintf": 0x73cd6b,
+       "_memset": 0x73cb80, "_fread": 0x73dae0, "_remove": 0x743174, "__invalid_parameter_noinfo": 0x743658,
+       # the import stubs of D3DX
+       "_D3DXMatrixMultiply@12": 0x76a176, "_D3DXCreateEffectCompiler@28": 0x76a17c, "_D3DXCreateBuffer@8": 0x76a182}
 
 sys.modules.setdefault("reloccheck", sys.modules[__name__])  # one copy for both, also as a command
 from annotated.relocations import *  # noqa: E402,F403

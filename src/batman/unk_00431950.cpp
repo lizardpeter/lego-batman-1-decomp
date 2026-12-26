@@ -685,7 +685,7 @@ struct Unk432480World {
   AISYS_s *aiSys;
 };
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;

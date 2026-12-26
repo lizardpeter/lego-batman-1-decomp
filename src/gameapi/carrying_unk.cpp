@@ -182,7 +182,7 @@ extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00966804
 extern char *minikit_direction_names[6];
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
 extern MINIKIT **Char_MiniKit;

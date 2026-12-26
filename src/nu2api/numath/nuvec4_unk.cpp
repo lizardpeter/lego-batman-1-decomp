@@ -425,8 +425,6 @@ struct Unk00693010Shader {
   i32 ref_count;
 };
 
-extern "C" NUMTX *__stdcall Unk_0076a176(NUMTX *, const NUMTX *, const NUMTX *);
-
 // FUNCTION: LEGOBATMAN 0x006928c0
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m) {
   f32 y = m->m01 * v->x + m->m11 * v->y + m->m21 * v->z + m->m31;
@@ -438,7 +436,8 @@ void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m) {
 
 // FUNCTION: LEGOBATMAN 0x00692930
 extern "C" NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b) {
-  return Unk_0076a176(dst, a, b);
+  return (NUMTX *)D3DXMatrixMultiply((D3DXMATRIX *)dst, (const D3DXMATRIX *)a,
+                                     (const D3DXMATRIX *)b);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692950

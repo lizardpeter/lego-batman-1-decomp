@@ -1654,7 +1654,6 @@ void CD3DCore::PreInitialize() {
 }
 
 extern void FUN_005328b6();
-extern "C" void FUN_0073d2ca(void *p);
 
 // FUNCTION: LEGOBATMAN 0x0052c160
 void CD3DCore::FUN_0052c160() {
@@ -1662,7 +1661,7 @@ void CD3DCore::FUN_0052c160() {
   if (*(i32 *)(p + 0x5d4) == 0x10de)
     FUN_005328b6();
   if (*(void **)(p + 0x61c) != 0) {
-    FUN_0073d2ca(*(void **)(p + 0x61c));
+    operator delete(*(void **)(p + 0x61c));
     *(void **)(p + 0x61c) = 0;
   }
   FUN_0052ada0();
