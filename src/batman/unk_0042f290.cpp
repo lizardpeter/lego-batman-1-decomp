@@ -135,7 +135,8 @@ struct Unk0042f410Obj {
   char pad258[0x9db - 0x258];
   signed char f9db;
 };
-extern Unk0042f410Info *CInfo;
+struct CHARCONTEXTINFO_s;
+extern CHARCONTEXTINFO_s *CInfo;
 
 // FUNCTION: LEGOBATMAN 0x0042f410
 i32 FUN_0042f410(Unk0042f410Obj *o) {
@@ -143,7 +144,7 @@ i32 FUN_0042f410(Unk0042f410Obj *o) {
     Unk0042f410Ext *e = o->inner->ext;
     if (e->f104 != 0) {
       signed char c = o->f9db;
-      if ((CInfo[c].flags & 0x8000) == 0) {
+      if ((((Unk0042f410Info *)CInfo)[c].flags & 0x8000) == 0) {
         if (o->ref->flags4 & 0x20) {
           if (e->f108 == 0 || e->f10c == 0 || e->f110 == 0)
             return 0;
@@ -652,6 +653,8 @@ struct ShockObj {
 };
 // GLOBAL: LEGOBATMAN 0x00936d48
 f32 g_unk00936d48 = 32768.0f;
+// GLOBAL: LEGOBATMAN 0x00936e34
+i32 g_unk00936e34 = 1;
 // GLOBAL: LEGOBATMAN 0x00936e38
 i32 g_unk00936e38 = 1;
 // GLOBAL: LEGOBATMAN 0x00936e3c
@@ -868,7 +871,8 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       obj->state != 7) {
     if (obj->b24d != 0 && obj->padh->f28 == 0.0f &&
         obj->model->table[obj->weapon_anim] != 0) {
-      if (obj->state == -1 || (CInfo[obj->state].flags & 4) != 0) {
+      if (obj->state == -1 ||
+          (((Unk0042f410Info *)CInfo)[obj->state].flags & 4) != 0) {
         SlowWeaponIn((GameObject_s *)obj);
         return;
       }

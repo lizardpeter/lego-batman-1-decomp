@@ -91,8 +91,9 @@ i32 getqseed(void) { return qseed; }
 
 typedef struct nurand_s NURAND;
 
+struct NURAND_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
-extern i32 GAMERAND;
+extern NURAND_s GAMERAND;
 
 extern "C" void srand(unsigned int seed);
 void NuRandSeed(unsigned int seed);
@@ -104,7 +105,7 @@ void NuRandSetSeed(NURAND *rand, int seed);
 void ResetSeeds(void) {
   srand(0);
   qseed = 0x3039;
-  GAMERAND = 0x1f3ad27f;
+  (*(i32 *)&GAMERAND) = 0x1f3ad27f;
   NuRandSeed(0);
   DebrisSetSeed(0);
   NuRandSetSeed(NULL, 0);
@@ -152,6 +153,8 @@ void SeekVec(NUVEC *result, NUVEC *current, NUVEC *target, f32 rate) {
 
 // GLOBAL: LEGOBATMAN 0x00ab0568
 u16 temp_yrot;
+// GLOBAL: LEGOBATMAN 0x00ab057c
+APIDEBRISSYS_s *perm_debrissys;
 
 // GLOBAL: LEGOBATMAN 0x00aa0558
 i32 i_temp_xrot;
@@ -373,8 +376,11 @@ void AnglesBetweenPoints(nuvec_s *from, nuvec_s *to, u16 *vertical,
 
 // GLOBAL: LEGOBATMAN 0x0095fd14
 nuvec_s v100 = {1.0f, 0.0f, 0.0f};
+NUVEC v010 = {0.0f, 1.0f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x0095fd20
 nuvec_s g_unk0095fd20 = {0.0f, 1.0f, 0.0f};
+// GLOBAL: LEGOBATMAN 0x0095fd38
+nuvec_s g_unk0095fd38 = {1.0f, 1.0f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x005aea20
 i32 RotatingSameDirection(u16 a, u16 b, u16 c) {
@@ -544,6 +550,8 @@ struct CHARPLATFORMSYS_s {
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095fd44
 u32 LAYER_HOVERIGNORE = 0xffffffff;
+// GLOBAL: LEGOBATMAN 0x0095fd48
+u64 CharacterMaskAll = 18446744073709551615;
 
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 extern "C" f32 NewShadowEx(nuvec_s *position, f32 unk, f32 height_above,
@@ -591,8 +599,9 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
 #include "../nu2api/nu3d/nucamera.h"
 #include "../nu2api/nufile/nufpar.h"
 
+struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
-extern NUCAMERA *pNuCam;
+extern numtx_s *pNuCam;
 
 // FUNCTION: LEGOBATMAN 0x005af110
 f32 BlobShadowFade(NUVEC *position, f32 fade_start, f32 fade_end, f32 alpha) {
@@ -601,7 +610,7 @@ f32 BlobShadowFade(NUVEC *position, f32 fade_start, f32 fade_end, f32 alpha) {
   }
 
   NUVEC camera_delta;
-  NuVecSub(&camera_delta, position, (NUVEC *)&pNuCam->mtx.m30);
+  NuVecSub(&camera_delta, position, (NUVEC *)&((nucamera_s *)pNuCam)->mtx.m30);
   f32 distance_squared = camera_delta.x * camera_delta.x +
                          camera_delta.y * camera_delta.y +
                          camera_delta.z * camera_delta.z;
@@ -1610,8 +1619,9 @@ void DrawRectRGBA(float x, float y, float width, float height, u32 colour,
 
 // Name after saga (0x7121a0).
 
+union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958a4
-extern variptr_u things_buffer;
+extern variptr_u permbuffer_ptr;
 
 // GLOBAL: LEGOBATMAN 0x00a95fec
 extern f32 DEFAULTFPS;
@@ -1634,7 +1644,7 @@ void InitTexAnimScripts(char *dir, char *file, variptr_u *buffer,
       NuStrCpy(names[count], dir);
       NuStrCat(names[count], "\\");
       NuStrCat(names[count], parser->word_buf);
-      things_buffer.addr = (buffer->addr + 3) & ~3;
+      permbuffer_ptr.addr = (buffer->addr + 3) & ~3;
       count++;
     }
   }
@@ -1644,7 +1654,7 @@ void InitTexAnimScripts(char *dir, char *file, variptr_u *buffer,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab0584
-extern i32 texanimbits;
+i32 texanimbits;
 
 // Name after saga (0x712c70).
 void NuTexAnimSetSignals(u32 signals);
@@ -1806,21 +1816,22 @@ i32 dco_id = -1;
 // GLOBAL: LEGOBATMAN 0x0095fd64
 f32 dco_reflectcoord = 2000000.0f;
 // GLOBAL: LEGOBATMAN 0x00ab0588
-extern void *dco_gcdata;
+void *dco_gcdata;
 // GLOBAL: LEGOBATMAN 0x00ab058c
-extern DcoModel *dco_cmodel;
+DcoModel *dco_cmodel;
 // GLOBAL: LEGOBATMAN 0x00ab0590
-extern i32 dco_reflectaxis;
+i32 dco_reflectaxis;
 // GLOBAL: LEGOBATMAN 0x00ab0594
-extern u16 dco_prerotatez;
+u16 dco_prerotatez;
 // GLOBAL: LEGOBATMAN 0x00ab0598
-extern i32 dco_locatorposonly;
+i32 dco_locatorposonly;
 // GLOBAL: LEGOBATMAN 0x00ab059c
-extern i32 dco_normalize;
+i32 dco_normalize;
 // GLOBAL: LEGOBATMAN 0x00ab05a0
-extern i32 DisguiseAdjustFn;
+i32 DisguiseAdjustFn;
+struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
-extern DcoObjTab *IconObjTabList;
+extern LEVELOBJECT *IconObjTabList;
 // GLOBAL: LEGOBATMAN 0x00963964
 extern DcoCutScene *CutSceneSys;
 extern "C" void NuRndrStartReflectionRender(i32 value);
@@ -1930,8 +1941,8 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   use_alpha = 0;
   if (object_id != -1) {
     special = &world->lev_objs[object_id].special;
-    if (IconObjTabList != NULL) {
-      use_alpha = IconObjTabList[object_id].use_alpha;
+    if (((DcoObjTab *)IconObjTabList) != NULL) {
+      use_alpha = ((DcoObjTab *)IconObjTabList)[object_id].use_alpha;
     }
   }
   if (scale != 1.0f) {
@@ -2273,8 +2284,9 @@ void DrawRopeCurvedDC(nuvtx_tc1_s *start, nuvtx_tc1_s *verts, i32 count,
               0x80000000 | (shade << 16) | (shade << 8) | shade, b);
 }
 
+union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958a8
-extern variptr_u things_buffer_end;
+extern variptr_u permbuffer_end;
 // GLOBAL: LEGOBATMAN 0x00a958b0
 extern void *things_terrain;
 
@@ -2283,10 +2295,10 @@ extern "C" void edbitsRegisterThingsScene(struct nugscn_s *scene);
 // FUNCTION: LEGOBATMAN 0x005b2a40
 void LoadThingsScene() {
   char path[0x40];
-  things_buffer.addr = (things_buffer.addr + 3) & ~3;
+  permbuffer_ptr.addr = (permbuffer_ptr.addr + 3) & ~3;
   i32 plane = NuMtlSetCurrentRenderPlane(0);
   things_scene =
-      NuGScnRead(&things_buffer, things_buffer_end, "stuff\\things.gsc");
+      NuGScnRead(&permbuffer_ptr, permbuffer_end, "stuff\\things.gsc");
   NuStrCpy(path, "stuff\\things");
   NuMtlSetCurrentRenderPlane(plane);
   if (things_scene != NULL) {
@@ -2294,8 +2306,8 @@ void LoadThingsScene() {
     if (things_scene->display_list != NULL)
       *(u32 *)((u8 *)things_scene->display_list + 0x74) |= 0x10;
   }
-  things_buffer.addr = (things_buffer.addr + 3) & ~3;
-  things_terrain = TerrainInitEx(-1, &things_buffer, things_buffer_end.void_ptr,
+  permbuffer_ptr.addr = (permbuffer_ptr.addr + 3) & ~3;
+  things_terrain = TerrainInitEx(-1, &permbuffer_ptr, permbuffer_end.void_ptr,
                                  0, path, things_scene, 0, 0x14, 0x14, 0x14);
   terrainpickupinit(path, &things_terrain);
 }

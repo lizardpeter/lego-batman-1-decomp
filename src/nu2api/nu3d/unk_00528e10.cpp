@@ -37,7 +37,7 @@ typedef struct vufnt_s VUFNT;
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 
 // GLOBAL: LEGOBATMAN 0x0094c070
-extern u32 pc_aspect_mode;
+extern i32 pc_aspect_mode;
 extern f32 pc_aspect_3;
 
 void Unk_006ecc70(void);
@@ -101,7 +101,8 @@ struct Unk00528eb0Vt {
   virtual void v4();
 };
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-extern Unk00528eb0Vt *g_unk029f3e18;
+struct NuPostFilterGen;
+extern NuPostFilterGen *g_unk029f3e18;
 i32 FUN_0052fee0();
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride);
@@ -126,8 +127,8 @@ void FUN_00528eb0(i32) {
     PCDeviceSetStreamSource(3, 0, 0, 0);
   }
   FUN_006ea5f0();
-  if (g_unk029f3e18) {
-    g_unk029f3e18->v4();
+  if (((Unk00528eb0Vt *)g_unk029f3e18)) {
+    ((Unk00528eb0Vt *)g_unk029f3e18)->v4();
   }
   g_d3dCoreGrab.FUN_0052ada0();
   PCFMVReleaseVideoResources();
@@ -183,7 +184,7 @@ i32 Unk_00529030(void) { return g_d3dCoreGrab.pp.BackBufferWidth; }
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x00529040
 extern "C" u32 PCDeviceGetAspectMode(void) {
-  u32 mode = pc_aspect_mode;
+  u32 mode = ((u32)pc_aspect_mode);
   if (mode == 3) {
     mode = g_d3dCoreGrab.aspect_mode2;
   }
@@ -193,7 +194,7 @@ extern "C" u32 PCDeviceGetAspectMode(void) {
 // FUNCTION: LEGOBATMAN 0x00529050
 f32 PcInputAspectRatio(void) {
   volatile f32 r;
-  switch (pc_aspect_mode) {
+  switch (((u32)pc_aspect_mode)) {
   case 0:
     r = 1.3333334f;
     break;
@@ -215,26 +216,24 @@ f32 PcInputAspectRatio(void) {
 
 u8 pc_flag_009d58f8;
 
-extern i32 g_unk009d58f4;
-
 // FUNCTION: LEGOBATMAN 0x005290b0
 i32 Unk_005290b0(void) { return g_d3dCoreGrab.pp.BackBufferHeight; }
 
 // FUNCTION: LEGOBATMAN 0x005290c0
 extern "C" void NudxFw_D3DBeginCriticalSection(void) {
-  NuThreadCriticalSectionBegin(g_unk009d58f4);
+  NuThreadCriticalSectionBegin(g_unk_009d58f4);
 }
 
 // FUNCTION: LEGOBATMAN 0x005290d0
 extern "C" void NudxFw_D3DEndCriticalSection(void) {
-  NuThreadCriticalSectionEnd(g_unk009d58f4);
+  NuThreadCriticalSectionEnd(g_unk_009d58f4);
 }
 
 bool NuIsCriticalSectionLocked(i32 cs);
 
 // FUNCTION: LEGOBATMAN 0x005290e0
 u8 NudxFw_IsD3DCriticalSectionLocked(void) {
-  return NuIsCriticalSectionLocked(g_unk009d58f4);
+  return NuIsCriticalSectionLocked(g_unk_009d58f4);
 }
 
 // FUNCTION: LEGOBATMAN 0x005290f0
@@ -485,14 +484,13 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
   PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)ramp);
 }
 
-extern i32 pc_value_009d5900;
+extern i32 g_unk009d5900;
 
 struct GammaRampView {
   unsigned short red[256];
   unsigned short green[256];
   unsigned short blue[256];
 };
-extern i32 g_unk009d58f4;
 
 // FUNCTION: LEGOBATMAN 0x005299b0
 void SetGamma_005299b0(f32 gamma) {
@@ -508,9 +506,9 @@ void SetGamma_005299b0(f32 gamma) {
     v &= (v <= 0) - 1;
     ramp.blue[i] = ramp.green[i] = ramp.red[i] = (unsigned short)v;
   }
-  NuThreadCriticalSectionBegin(g_unk009d58f4);
+  NuThreadCriticalSectionBegin(g_unk_009d58f4);
   PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)&ramp);
-  NuThreadCriticalSectionEnd(g_unk009d58f4);
+  NuThreadCriticalSectionEnd(g_unk_009d58f4);
 }
 
 // D3DSURFACE_DESC
@@ -632,9 +630,9 @@ void FUN_00529bf0(void) { g_d3dCoreGrab.FUN_0052d040(); }
 void FUN_00529c00(void) { g_d3dCoreGrab.FUN_0052e160(); }
 
 // FUNCTION: LEGOBATMAN 0x00529c10
-i32 PcGetValue009d5900(void) { return pc_value_009d5900; }
+i32 PcGetValue009d5900(void) { return g_unk009d5900; }
 
-extern i32 pc_value_009d58fc;
+extern void *g_unk009d58fc;
 
 // FUNCTION: LEGOBATMAN 0x00529c20
-i32 PcGetValue009d58fc(void) { return pc_value_009d58fc; }
+i32 PcGetValue009d58fc(void) { return ((i32)g_unk009d58fc); }

@@ -463,11 +463,11 @@ f32 NuVecMagXZ(nuvec_s *v0);
 // GLOBAL: LEGOBATMAN 0x00960564
 extern i32 g_unk00960564;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern u32 g_unk0095f728;
+extern i32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern u32 g_unk0095f72c;
+extern i32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 Unk0095f734;
+extern i32 Unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00968a70
 static f32 g_unk00968a70 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00968a74
@@ -750,8 +750,8 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
   if (obj == NULL || world == NULL || g_unk00960564 == -1) {
     return;
   }
-  b = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & g_unk0095f72c;
-  a = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & g_unk0095f728;
+  b = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)g_unk0095f72c);
+  a = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)g_unk0095f728);
   had = (SF_AT(obj, 0x1418, u32) >> 0x14) & 1;
   SF_AT(obj, 0x1418, u32) &= 0xffefffff;
   if (SF_AT(obj, 0x9db, i8) == g_unk00960564) {
@@ -773,7 +773,8 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
       part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
       if (part != NULL && (!part->b2 || part->b0) &&
-          (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & Unk0095f734) == 0) {
+          (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)Unk0095f734)) ==
+              0) {
         if (hold == 0 && b == 0 && a == 0) {
           FUN_00676a00(obj, part);
         } else {

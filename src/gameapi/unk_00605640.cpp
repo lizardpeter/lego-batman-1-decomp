@@ -1211,7 +1211,7 @@ i32 FUN_00606f10(WhipTargetObj *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca6b4
-extern i32 g_unk00aca6b4;
+i32 g_unk00aca6b4;
 // GLOBAL: LEGOBATMAN 0x00aca6b8
 i32 g_unk00aca6b8;
 
@@ -1447,7 +1447,7 @@ struct WhipUser {
 #define WHIP(object) ((WhipUser *)(object))
 
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730; // special button
+extern i32 g_unk0095f730; // special button
 // GLOBAL: LEGOBATMAN 0x00960488
 extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x009619f0
@@ -1488,7 +1488,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
   }
   f32 size;
   WhipPad *pad = WHIP(object)->pad;
-  u32 pressed = pad->buttons_pressed & g_unk0095f730;
+  u32 pressed = pad->buttons_pressed & ((u32)g_unk0095f730);
   if (WHIP(object)->context == g_unk00960534) {
     i32 hit = 0;
     if (mode != 0) {

@@ -68,8 +68,9 @@ extern i32 g_unk0096308c;
 extern TIMER PauseTimer;
 // GLOBAL: LEGOBATMAN 0x00a96008
 extern f32 DoubleScoreTime;
+struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
-extern TIMER JoinInTimer;
+extern TIMER_s JoinInTimer;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -219,7 +220,7 @@ extern TIMER SuperStoryTimer;
 // GLOBAL: LEGOBATMAN 0x00ab0858
 extern i32 SuperStoryScore;
 // GLOBAL: LEGOBATMAN 0x00ab0884
-extern i32 g_unk00ab0884;
+extern i32 NextArea_FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
 
@@ -229,7 +230,7 @@ void InitSuperStory(i32 episode) {
   SuperStoryEpisode = episode;
   ResetTimer(&SuperStoryTimer, 0.0f);
   SuperStoryScore = 0;
-  g_unk00ab0884 = 0;
+  NextArea_FreePlay = 0;
   FreePlay = 0;
   Cheats_TurnOff(0);
 }
@@ -554,7 +555,7 @@ extern i32 g_unk00ab09b4;
 // GLOBAL: LEGOBATMAN 0x0096549c
 extern f32 g_unk0096549c;
 // GLOBAL: LEGOBATMAN 0x0095ed7c
-extern i32 g_unk0095ed7c;
+extern i32 g_unk0095ed7c[];
 // GLOBAL: LEGOBATMAN 0x0095ed80
 extern i32 g_unk0095ed80;
 // GLOBAL: LEGOBATMAN 0x0095ed84
@@ -604,7 +605,7 @@ void Game_Configure(char *file, variptr_u *buf, variptr_u buf_end,
         g_unk0096549c = NuFabs(NuFParGetFloat(parser));
       } else if (NuStrICmp(parser->word_buf, "music") == 0) {
         if (NuFParGetWord(parser) != 0) {
-          g_unk0095ed7c = g_unk0095ed80 =
+          (*(i32 *)&g_unk0095ed7c) = g_unk0095ed80 =
               music_man.GetTrackHandle(1, parser->word_buf);
           g_unk0095ed84 = g_unk0095ed88 =
               music_man.GetTrackHandle(2, parser->word_buf);

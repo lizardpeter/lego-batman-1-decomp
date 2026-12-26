@@ -128,12 +128,11 @@ char *Unk_FindItemByIds(i32 id) {
   return 0;
 }
 
-extern u32 g_unk00aca450;
 extern u32 *g_unk00ad0c10;
 
 // FUNCTION: LEGOBATMAN 0x006412f0
 void Unk_006412f0(void) {
-  g_unk00aca450 = 0xffffffff;
+  g_itemMask = 0xffffffff;
   if (g_unk00ad0c10)
     *g_unk00ad0c10 = 0xffffffff;
 }
@@ -301,7 +300,7 @@ extern i32 g_unk00960e68;
 // GLOBAL: LEGOBATMAN 0x00960dbc
 extern i32 g_unk00960dbc;
 // GLOBAL: LEGOBATMAN 0x00936438
-extern u16 g_unk00936438;
+extern i16 g_unk00936438;
 
 // FUNCTION: LEGOBATMAN 0x00641560
 i32 FUN_00641560(i16 *id) {
@@ -338,7 +337,7 @@ i32 FUN_00641560(i16 *id) {
           Unk641500Player *p = Player[j];
           if (p != 0 && (p->flags & 0x1000) && p->b257 == 0 &&
               (p->flags & 0x80)) {
-            if ((*id == g_unk00960ecc && p->s15b0 == g_unk00936438) ||
+            if ((*id == g_unk00960ecc && p->s15b0 == ((u16)g_unk00936438)) ||
                 (*id == g_unk00960e68 && p->inner != 0 &&
                  (p->inner->mask & 4))) {
               if (NuVecDistSqr((nuvec_s *)g->pos, (nuvec_s *)p->pos, 0) <

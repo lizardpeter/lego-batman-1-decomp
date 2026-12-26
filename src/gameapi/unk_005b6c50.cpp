@@ -104,7 +104,7 @@ i32 GizmoBlowupGetNameTableId(char *name);
 i32 GizmoFileReadName(char *name);
 
 // GLOBAL: LEGOBATMAN 0x00ab06e0
-extern void (*g_unk00ab06e0)(void *world, GIZOBSTACLE *obstacle);
+extern void (*g_unk00ab06e0)();
 // GLOBAL: LEGOBATMAN 0x00ab06e8
 extern void (*g_unk00ab06e8)(GIZOBSTACLE *obstacle, i32 version);
 
@@ -217,8 +217,10 @@ i32 GizObstacles_Load(void *world_ptr, void *sys_ptr) {
       if (version >= 13) {
         if (GizmoFileReadName(sfx_name))
           obs->sfx[0] = GetSfxId(sfx_name);
-      } else if (g_unk00ab06e0 != NULL) {
-        g_unk00ab06e0(world, obs);
+      } else if ((*(void (**)(void *world, GIZOBSTACLE *obstacle)) &
+                  g_unk00ab06e0) != NULL) {
+        (*(void (**)(void *world, GIZOBSTACLE *obstacle)) &
+         g_unk00ab06e0)(world, obs);
       }
       if (version >= 14) {
         if (GizmoFileReadName(sfx_name))
@@ -441,10 +443,12 @@ void GizObstacle_StopLooping(GIZOBSTACLE *obstacle, i32 looping) {
   GameAnimSet_SetRepeating((GAMEANIMSET_s *)obstacle->parts, looping == 0);
 }
 
+struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern char *CInfo;
+extern CHARCONTEXTINFO_s *CInfo;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern char *g_unk00ab364c;
+extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00960488
 extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x00960e50
@@ -567,7 +571,7 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
         }
       }
     }
-    char *o = g_unk00ab364c;
+    char *o = ((char *)Obj);
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o += 0x1648) {
       u32 b = *(u32 *)(o + 0x1fc);
       if (!(b & 1) || !(b & 0x1000) || *(u8 *)(o + 0x257) != 0) {
@@ -594,7 +598,7 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if ((d & 0x20) && !(b & 0x80)) {
         continue;
       }
-      if (*(u64 *)(CInfo + (*(i8 *)(o + 0x9db) << 4) + 8) & 0x8000) {
+      if (*(u64 *)(((char *)CInfo) + (*(i8 *)(o + 0x9db) << 4) + 8) & 0x8000) {
         continue;
       }
       if ((d & 0x400) && *(i32 *)(o + 0x1158) == 0) {
@@ -1054,7 +1058,7 @@ GIZOBSTACLE *GizObstacle_FindNearest(GIZOBSTACLESYS *sys, nuvec_s *position,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab06e4
-extern void (*g_unk00ab06e4)(void *world, GIZOBSTACLE *obstacle);
+extern void (*g_unk00ab06e4)(void *world, void *obstacle);
 
 // FUNCTION: LEGOBATMAN 0x005b8b20
 void GizObstacles_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
@@ -1070,8 +1074,11 @@ void GizObstacles_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
       if (obstacle->flags90 & 0x40)
         GameAnimSet_DrawReflection((GAMEANIMSET_s *)obstacle->parts, 2,
                                    obstacle->f68, 0);
-      if (g_unk00ab06e4 != NULL)
-        g_unk00ab06e4(world, obstacle);
+      if ((*(void (**)(void *world, GIZOBSTACLE *obstacle)) &
+           (*(void (**)(void *world, void *obstacle)) & g_unk00ab06e4)) != NULL)
+        (*(void (**)(void *world, GIZOBSTACLE *obstacle)) &
+         (*(void (**)(void *world, void *obstacle)) & g_unk00ab06e4))(world,
+                                                                      obstacle);
     }
   }
 }
@@ -1373,8 +1380,9 @@ struct GizForceBoltSys {
                          i32 a); // 0x0c
 };
 
+struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
-extern GizForceBoltSys *BoltSys;
+extern BTSys_s *BoltSys;
 // GLOBAL: LEGOBATMAN 0x009ca8c4
 extern LEVELDATA_s *g_unk009ca8c4;
 extern WORLDINFO_s *WORLD;
@@ -1542,8 +1550,8 @@ i32 GizObstacles_BoltHit(void *world, void *set_ptr, GameObject_s *attacker,
         Bolt_AddDeflectedBolt((bolt_s *)bolt, &bolt->direction, &normal,
                               hit_flags);
       }
-      if (BoltSys->stop_targeting != NULL) {
-        BoltSys->stop_targeting(attacker, points, 1);
+      if (((GizForceBoltSys *)BoltSys)->stop_targeting != NULL) {
+        ((GizForceBoltSys *)BoltSys)->stop_targeting(attacker, points, 1);
       }
       return 1;
     }
@@ -1575,7 +1583,7 @@ struct Unk5b9aaObj {
 extern WORLDINFO_s *WORLD;
 extern i16 g_unk0096193c;
 extern i32 g_unk00aca58c;
-extern u8 g_unk00ab0648;
+u8 g_unk00ab0648;
 
 // FUNCTION: LEGOBATMAN 0x005b98a0
 i32 Unk5b98a0(void) {

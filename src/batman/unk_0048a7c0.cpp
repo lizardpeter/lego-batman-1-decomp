@@ -128,8 +128,9 @@ struct Unk0048acaBoltSys {
                  i32 c); // 0x10
 };
 
+struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
-extern Unk0048acaBoltSys *BoltSys;
+extern BTSys_s *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 
@@ -233,7 +234,7 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
           ((UnkGizmoBoltHitFn)type->fns.bolt_hit_fn)(
               world, set->data, bolt->owner, hit_points, mode, radius, minimum,
               maximum, bolt, 1, hit_flags) != 0) {
-        BoltSys->debris(bolt, points, -1, NULL, 0);
+        ((Unk0048acaBoltSys *)BoltSys)->debris(bolt, points, -1, NULL, 0);
         if (bolt->owner != NULL) {
           NewRumble(**(nupad_s ***)(bolt->owner + 0x112c), 0.6f, 0);
         }
@@ -291,9 +292,10 @@ extern u16 g_unk00936548;
 // GLOBAL: LEGOBATMAN 0x009ca128
 extern i32 g_fa0[8];
 // GLOBAL: LEGOBATMAN 0x009ca854
-extern i32 g_unk009ca854;
+extern void *g_unk009ca854;
+struct JObj;
 // GLOBAL: LEGOBATMAN 0x009cf40c
-extern i32 g_unk009cf40c;
+extern JObj *g_unk009cf40c;
 
 // FUNCTION: LEGOBATMAN 0x0048aea0
 static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
@@ -311,8 +313,8 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
       return 1;
     return 0;
   }
-  if (*(i32 *)(((char *)WORLD) + 0x12c) == g_unk009ca854 &&
-      (i32)obstacle == g_fa0[0] && g_unk009cf40c == 0)
+  if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)g_unk009ca854) &&
+      (i32)obstacle == g_fa0[0] && ((i32)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;

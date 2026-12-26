@@ -57,12 +57,13 @@ typedef struct RADIOWORLD_s {
   GIZMOSYS *gizmo_sys; // 0x2b0c
 } RADIOWORLD;
 
+struct RADIO_ENTRY;
 // GLOBAL: LEGOBATMAN 0x009ccb08
-extern RADIO radios[8];
+extern RADIO_ENTRY radios[8];
 // GLOBAL: LEGOBATMAN 0x009ccb00
 extern i32 radios_playing;
-// GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
+// GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961104
 extern i32 blowup_gizmotype_id;
@@ -85,12 +86,10 @@ typedef struct RADIO_ENTRY {  // size 0x14
   f32 time;                   // 0x10
 } RADIO_ENTRY;
 
-extern RADIO_ENTRY RadioEntries[8];
-
 // from saga-pc legogame/radio.cpp
 // FUNCTION: LEGOBATMAN 0x004e3480
 void ResetRadios(void) {
-  memset(RadioEntries, 0, sizeof(RadioEntries));
+  memset(radios, 0, sizeof(radios));
   radios_playing = 0;
 }
 
@@ -101,7 +100,7 @@ void UpdateRadios() {
     return;
   }
   radios_playing = 0;
-  RADIO *pool = radios;
+  RADIO *pool = ((RADIO_s *)&radios);
   RADIO *radio;
   i32 index;
   nuvec_s scale;
@@ -152,7 +151,7 @@ void PlayRadio(char *special_name, char *blowup_name, i32 play) {
   if (special_name == NULL && blowup_name == NULL)
     return;
   if (play != 0) {
-    for (i = 0, radio = radios; i < 8; i++, radio++) {
+    for (i = 0, radio = ((RADIO_s *)&radios); i < 8; i++, radio++) {
       if (radio->time <= 0.0f)
         goto found;
     }
@@ -174,7 +173,7 @@ void PlayRadio(char *special_name, char *blowup_name, i32 play) {
     return;
   }
 
-  for (i = 0, radio = radios; i < 8; i++, radio++) {
+  for (i = 0, radio = ((RADIO_s *)&radios); i < 8; i++, radio++) {
     if (blowup_name != NULL) {
       if (radio->blowup != NULL &&
           NuStrICmp(radio->blowup->name, blowup_name) == 0) {

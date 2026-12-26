@@ -848,7 +848,7 @@ extern i16 g_unk00961a44; // lever pull anim
 // GLOBAL: LEGOBATMAN 0x009605c0
 extern i32 g_unk009605c0;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730; // special button
+extern i32 g_unk0095f730; // special button
 // GLOBAL: LEGOBATMAN 0x00960e08
 extern i32 g_unk00960e08;
 
@@ -944,7 +944,7 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
   }
   if (lever == NULL)
     return;
-  if (!(obj->pad->buttons8 & g_unk0095f730) &&
+  if (!(obj->pad->buttons8 & ((u32)g_unk0095f730)) &&
       !NetCharMatches((NetCharView *)obj, g_unk00960540))
     return;
   obj->context = g_unk00960540;

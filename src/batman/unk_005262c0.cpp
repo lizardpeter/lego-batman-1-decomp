@@ -344,7 +344,7 @@ extern char g_unk009d1388[];
 // GLOBAL: LEGOBATMAN 0x009d11a0
 extern char *g_unk009d11a0[];
 // GLOBAL: LEGOBATMAN 0x00ad2db8
-extern char g_unk00ad2db8[];
+extern char PcExecutableFilename[];
 // GLOBAL: LEGOBATMAN 0x009d1354
 extern i32 g_unk009d1354;
 // GLOBAL: LEGOBATMAN 0x009d1334
@@ -366,7 +366,7 @@ void NuPCProcessCommandLineArguments(char *cmd) {
   i = 0;
   do {
     c = g_unk009d1388[i];
-    g_unk00ad2db8[i] = c;
+    PcExecutableFilename[i] = c;
     i++;
   } while (c != 0);
   g_unk009d1354 = 0;

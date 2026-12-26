@@ -27,6 +27,12 @@ extern char *audio_ps2_music_ext;
 i16 *ActionPairTab;
 // GLOBAL: LEGOBATMAN 0x00a95d84
 i16 *AmbientPairTab;
+// GLOBAL: LEGOBATMAN 0x00a95d88
+char *(*g_unk00a95d88)(void);
+// GLOBAL: LEGOBATMAN 0x00a95d8c
+char *(*g_unk00a95d8c)(void);
+// GLOBAL: LEGOBATMAN 0x00a95d90
+i32 (*g_unk00a95d90)(i32 a);
 
 // FUNCTION: LEGOBATMAN 0x005a0780
 i32 ActionFromQuiet(i32 idx) {
@@ -132,6 +138,8 @@ static inline f32 NuFabs(f32 f) {
 f32 g_unk00a95d98;
 // GLOBAL: LEGOBATMAN 0x00a95da4
 f32 chattersfxwait;
+// GLOBAL: LEGOBATMAN 0x00a95da8
+void (*g_unk00a95da8)(void *);
 // GLOBAL: LEGOBATMAN 0x00a95dac
 void (*ExtraHurtSfxFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00a95db0
@@ -181,25 +189,28 @@ struct Unk5a08a0Obj {
   i32 pad13c;
   i32 s2;
 };
-extern Unk5a08a0Obj *g_unk00aca8a8;
-extern Unk5a08a0Obj *g_unk00aca8c0;
-extern i32 g_unk0095edbc[];
+struct LEVELDATA_s;
+extern LEVELDATA_s *TITLES_LDATA;
+struct LEVELDATA_s;
+extern LEVELDATA_s *CREDITS_LDATA;
+i32 TitleSeqTracks[6] = {-1, -1, -1, -1, -1, -1};
 extern i32 g_unk0095ed7c[];
 
 // FUNCTION: LEGOBATMAN 0x005a08a0
 static void FUN_005a08a0(Unk5a08a0Obj *o, i32 **a, i32 **b, i32 **c, i32 flag) {
   if (o != 0) {
-    if (o == g_unk00aca8a8 && flag == 0) {
-      if (g_unk0095edbc[0] != -1 || g_unk0095edbc[2] != -1 ||
-          g_unk0095edbc[4] != -1) {
-        *a = &g_unk0095edbc[0];
-        *b = &g_unk0095edbc[2];
-        *c = &g_unk0095edbc[4];
+    if (o == ((Unk5a08a0Obj *)TITLES_LDATA) && flag == 0) {
+      if (TitleSeqTracks[0] != -1 || TitleSeqTracks[2] != -1 ||
+          TitleSeqTracks[4] != -1) {
+        *a = &TitleSeqTracks[0];
+        *b = &TitleSeqTracks[2];
+        *c = &TitleSeqTracks[4];
         return;
       }
     }
     if ((o->flags & 0xe2) == 2 || (o->flags & 0x400) != 0 ||
-        o == g_unk00aca8a8 || o == g_unk00aca8c0) {
+        o == ((Unk5a08a0Obj *)TITLES_LDATA) ||
+        o == ((Unk5a08a0Obj *)CREDITS_LDATA)) {
       if (o->s0 != -1 || o->s1 != -1 || o->s2 != -1) {
         *a = &o->s0;
         *b = &o->s1;
@@ -217,7 +228,7 @@ extern i32 g_unk00a28b50;
 i32 g_unk00a95aac;
 i32 g_unk0095edb8 = -1;
 i32 g_unk00a95d94;
-extern i32 (*g_unk00a95d9c)(void);
+i32 (*g_unk00a95d9c)(void);
 struct Unk5a0960Flag {
   char pad0[7];
   char on;
@@ -302,13 +313,14 @@ struct MusicOptions005a0af0 {
   u8 music_enabled; // 7
 };
 
-extern i32 (*g_unk00a95da0)(void);
+i32 (*g_unk00a95da0)(void);
 extern i32 g_unk009cca68;
 extern MusicPlayer005a0af0 *g_unk00ab3960[];
 extern i32 Paused;
 extern f32 FRAMETIME;
 extern f32 sticky_attack_timeout[];
-extern MusicCutInfo005a0af0 *g_unk00acb71c;
+struct CutStopInfo_unk;
+extern CutStopInfo_unk *g_unk00acb71c;
 struct LEVELDATA_s;
 extern LEVELDATA_s *LDataList;
 
@@ -357,8 +369,8 @@ void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
     g_unk00a95d94 = g_unk00a95ab4;
     g_unk00a95d98 = sticky_attack_timeout[g_unk00a95ab4];
   }
-  if (g_unk00acb71c != 0) {
-    MusicCutInfo005a0af0 *cut = g_unk00acb71c;
+  if (((MusicCutInfo005a0af0 *)g_unk00acb71c) != 0) {
+    MusicCutInfo005a0af0 *cut = ((MusicCutInfo005a0af0 *)g_unk00acb71c);
     if (cut->skip_level != -1 && (LDataList[cut->skip_level].flags & 1) != 0) {
       level = (Unk5a08a0Obj *)&LDataList[cut->skip_level];
     }
@@ -423,20 +435,23 @@ struct SfxNamePair005a0e40 {
   char *name;
   u32 idx;
 };
-extern GameAudioView005a0e40 *GameAudio;
-extern GameAudioView005a0e40 GameAudio_Default;
+struct GAMEAUDIO;
+extern GAMEAUDIO *GameAudio;
+struct GAMEAUDIO;
+extern GAMEAUDIO GameAudio_Default;
 extern SfxNamePair005a0e40 g_sfxNames005a0e40[];
 void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 
 // FUNCTION: LEGOBATMAN 0x005a0e40
 void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
   char buf[64];
-  GameAudio = &GameAudio_Default;
-  memset(&GameAudio_Default, 0, 0x19c);
+  (*(GameAudioView005a0e40 **)&GameAudio) =
+      (GameAudioView005a0e40 *)&GameAudio_Default;
+  memset((GameAudioView005a0e40 *)&GameAudio_Default, 0, 0x19c);
   for (i32 i = 0; i < 201; i++)
-    GameAudio_Default.sfx[i] = -1;
-  GameAudio_Default.a = a;
-  GameAudio_Default.b = b;
+    (*(GameAudioView005a0e40 *)&GameAudio_Default).sfx[i] = -1;
+  (*(GameAudioView005a0e40 *)&GameAudio_Default).a = a;
+  (*(GameAudioView005a0e40 *)&GameAudio_Default).b = b;
   NuFParView005a0e40 *p = (NuFParView005a0e40 *)NuFParCreate(filename);
   if (p != 0) {
     while (NuFParGetLine((nufpar_s *)p)) {
@@ -448,7 +463,8 @@ void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
             if (NuStrICmp(buf, e->name) == 0) {
               u32 idx = e->idx;
               if (idx <= 200)
-                GameAudio->sfx[idx] = GetSfxId(p->word_buf);
+                ((GameAudioView005a0e40 *)GameAudio)->sfx[idx] =
+                    GetSfxId(p->word_buf);
             }
           }
         }
@@ -456,8 +472,10 @@ void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
     }
     NuFParDestroy((NuPadUnk006dd5b0 *)p);
   }
-  MenuRegisterSoundFX(GameAudio->sfx[66], GameAudio->sfx[67],
-                      GameAudio->sfx[68], GameAudio->sfx[69]);
+  MenuRegisterSoundFX(((GameAudioView005a0e40 *)GameAudio)->sfx[66],
+                      ((GameAudioView005a0e40 *)GameAudio)->sfx[67],
+                      ((GameAudioView005a0e40 *)GameAudio)->sfx[68],
+                      ((GameAudioView005a0e40 *)GameAudio)->sfx[69]);
 }
 
 // FUNCTION: LEGOBATMAN 0x005a21e0
@@ -534,12 +552,12 @@ void SetCameraEffectMatrix(void) {
   Unk_ReturnOne_006ecb20(&effect_matrix);
 }
 
-extern i32 g_specular_flag_029f1be8;
-extern i32 g_specular_flag_029f1bfc;
+extern i32 g_unk029f1be8;
+extern i32 g_unk029f1bfc;
 // FUNCTION: LEGOBATMAN 0x005a24d0
 void SetCameraMatrices(void) {
-  g_specular_flag_029f1be8 = 1;
-  g_specular_flag_029f1bfc = 0;
+  g_unk029f1be8 = 1;
+  g_unk029f1bfc = 0;
   NuRndrSetSpecularLightPS(0, 0);
   SetCameraEffectMatrix();
 }
@@ -690,7 +708,8 @@ struct CamResetWorld {
   CamResetLevel *level;
 };
 extern i32 MiniCutCam;
-extern i32 ObstacleCamSpl;
+struct Unk41a080Spline;
+extern Unk41a080Spline *ObstacleCamSpl;
 extern void FUN_00616390(void);
 
 // FUNCTION: LEGOBATMAN 0x005a26f0
@@ -710,7 +729,7 @@ void GameCam_Reset(GAMECAMERA_s *cam_) {
   cam->f1dc = 1.0f;
   cam->f1c0 = 0.0f;
   cam->f1bc = 0.0f;
-  ObstacleCamSpl = 0;
+  (*(i32 *)&ObstacleCamSpl) = 0;
   MiniCutCam = 0;
   cam->f1e0 = (f32)((CamResetWorld *)WORLD)->level->b0db;
   cam->f1e4 = (f32)((CamResetWorld *)WORLD)->level->b0dc;

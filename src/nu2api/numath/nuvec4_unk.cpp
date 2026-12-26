@@ -738,7 +738,8 @@ struct ShaderManagerHLSL {
   u8 data[0x1637b0];
 };
 
-extern ShaderManagerHLSL *g_unk00ad3c1c_sm;
+struct ShaderManagerHLSL;
+extern ShaderManagerHLSL *PCShaderSlots;
 
 // FUNCTION: LEGOBATMAN 0x00692c20
 void Unk_00692c20(void) {}
@@ -780,7 +781,7 @@ void FUN_00692c70(char **mem, char *end) {
   a.setExternalMemoryPool(*mem, end - *mem);
   ShaderManagerHLSL *r = new (a) ShaderManagerHLSL(a);
   *mem += a.cursor - a.base;
-  g_unk00ad3c1c_sm = r;
+  PCShaderSlots = r;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -788,8 +789,8 @@ void FUN_00692c70(char **mem, char *end) {
 extern "C" void NuShaderManagerBuildPrecompiledShader(
     PC_SHADER_LAYER_WORD layers, const char *vertex_text, i32 vertex_length,
     const char *pixel_text, i32 pixel_length) {
-  g_unk00ad3c1c_sm->BuildPrecompiledShader(layers, vertex_text, vertex_length,
-                                           pixel_text, pixel_length);
+  PCShaderSlots->BuildPrecompiledShader(layers, vertex_text, vertex_length,
+                                        pixel_text, pixel_length);
 }
 
 // GLOBAL: LEGOBATMAN 0x00969d60
@@ -920,8 +921,8 @@ void Unk_InlineUser_00692fa0(NUVEC4 *out, f32 *v) {
 
 // FUNCTION: LEGOBATMAN 0x00692fc0
 void FUN_00692fc0(void) {
-  ((ShaderSlotsRetr *)g_unk00ad3c1c_sm)->DestroyShaders();
-  g_unk00ad3c1c_sm = 0;
+  ((ShaderSlotsRetr *)PCShaderSlots)->DestroyShaders();
+  PCShaderSlots = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00693000
@@ -932,12 +933,10 @@ void NuShaderManagerReleaseShader(Unk00693010Shader *shader) {
   --shader->ref_count;
 }
 
-extern char *g_unk00ad3c1c;
-
 // FUNCTION: LEGOBATMAN 0x00693050
 void FUN_00693050(u32 index) {
   if (index <= 999) {
-    i32 *slot = (i32 *)(g_unk00ad3c1c + index * 0x5b0 + 4);
+    i32 *slot = (i32 *)(((char *)PCShaderSlots) + index * 0x5b0 + 4);
     if (*slot >= 0)
       FUN_00694660((Obj00694660 *)slot);
   }
@@ -945,19 +944,18 @@ void FUN_00693050(u32 index) {
 
 // FUNCTION: LEGOBATMAN 0x00693020
 void FUN_00693020(void) {
-  ((ShaderSlotsRetr *)g_unk00ad3c1c_sm)->DestroyShaders();
+  ((ShaderSlotsRetr *)PCShaderSlots)->DestroyShaders();
 }
 
 // FUNCTION: LEGOBATMAN 0x00693080
 void FUN_00693080(i32 value) {
-  *(i32 *)((char *)g_unk00ad3c1c_sm + 0x163788) = value;
+  *(i32 *)((char *)PCShaderSlots + 0x163788) = value;
 }
 
-extern f32 g_nuvec4Unk00969f00;
-
-extern char *g_unk00ad3c1c;
 // FUNCTION: LEGOBATMAN 0x006930a0
-char *FUN_006930a0(void) { return *(char **)(g_unk00ad3c1c + 0x163788); }
+char *FUN_006930a0(void) {
+  return *(char **)(((char *)PCShaderSlots) + 0x163788);
+}
 
 struct Unk695430Mgr {
   void FUN_006954e0(u32 a, f32 *b);
@@ -968,31 +966,31 @@ struct Unk695430Mgr {
 
 // FUNCTION: LEGOBATMAN 0x00692d10
 void FUN_00692d10(i32 id, void *data) {
-  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_006954e0(id, (f32 *)data);
+  ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_006954e0(id, (f32 *)data);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d30
 void FUN_00692d30(i32 a, i32 b, i32 c) {
-  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_00695610(a, b, (f32 *)c);
+  ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_00695610(a, b, (f32 *)c);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d50
 void FUN_00692d50(i32 a, i32 b, i32 c, i32 d) {
-  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_00695760(a, b, c, (f32 *)d);
+  ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_00695760(a, b, c, (f32 *)d);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d70
 void FUN_00692d70(i32 a, i32 b, i32 c, i32 d) {
-  ((Unk695430Mgr *)g_unk00ad3c1c)->FUN_00695920(a, b, c, (f32 *)d);
+  ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_00695920(a, b, c, (f32 *)d);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d90
-char *FUN_00692d90(void) { return g_unk00ad3c1c; }
+char *FUN_00692d90(void) { return ((char *)PCShaderSlots); }
 
 // FUNCTION: LEGOBATMAN 0x006930b0
 char *Unk_006930b0(u32 index) {
   if (index <= 1000) {
-    return g_unk00ad3c1c + index * 0x5b0 + 4;
+    return ((char *)PCShaderSlots) + index * 0x5b0 + 4;
   }
   return 0;
 }
@@ -1011,7 +1009,7 @@ extern "C" void PCDeviceSetVertexShader(void *shader);
 extern "C" void PCDeviceSetPixelShader(void *shader);
 // FUNCTION: LEGOBATMAN 0x006930d0
 extern "C" void NuShaderManagerBindShader(ShaderPair *s) {
-  RenderState *r = (RenderState *)g_unk00ad3c1c;
+  RenderState *r = (RenderState *)((char *)PCShaderSlots);
   if (r->cur != s) {
     r->cur = s;
     if (s) {
@@ -1025,9 +1023,10 @@ extern "C" void NuShaderManagerBindShader(ShaderPair *s) {
 void Unk_00693110(f32 value) { g_unk00969f00 = value; }
 
 // FUNCTION: LEGOBATMAN 0x00693120
-f32 NuVec4Unk00969f00(void) { return g_nuvec4Unk00969f00; }
+f32 NuVec4Unk00969f00(void) { return g_unk00969f00; }
 
-extern ShaderSlotsRetr *PCShaderSlots;
+struct ShaderManagerHLSL;
+extern ShaderManagerHLSL *PCShaderSlots;
 
 struct nushadermtldesc_s;
 struct numtl_s;
@@ -1065,15 +1064,16 @@ ShaderSlotEntry *ShaderSlotsRetr::Retrieve(nushadermtldesc_s const *desc,
 // FUNCTION: LEGOBATMAN 0x00693200
 extern "C" void *NuShaderManagerRetrieveShader(const void *desc,
                                                const void *material) {
-  return (void *)PCShaderSlots->Retrieve(
-      (const nushadermtldesc_s *)desc, (const numtl_s *)material, 0, 0, false);
+  return (void *)((ShaderSlotsRetr *)PCShaderSlots)
+      ->Retrieve((const nushadermtldesc_s *)desc, (const numtl_s *)material, 0,
+                 0, false);
 }
 
 // FUNCTION: LEGOBATMAN 0x00693220
 extern "C" void *NuShaderManagerRetrieveShaderVariant(const void *desc,
                                                       const void *material,
                                                       i32 variant) {
-  return (void *)PCShaderSlots->Retrieve((const nushadermtldesc_s *)desc,
-                                         (const numtl_s *)material, variant, 0,
-                                         false);
+  return (void *)((ShaderSlotsRetr *)PCShaderSlots)
+      ->Retrieve((const nushadermtldesc_s *)desc, (const numtl_s *)material,
+                 variant, 0, false);
 }

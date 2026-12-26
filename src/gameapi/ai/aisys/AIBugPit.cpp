@@ -552,7 +552,7 @@ struct Unk6a1c90Script {
 // GLOBAL: LEGOBATMAN 0x00ad44fc
 AISTATE *g_unk00ad44fc;
 // GLOBAL: LEGOBATMAN 0x00ad4524
-extern i32 g_unk00ad4524;
+i32 g_scriptErrorLevel;
 
 // FUNCTION: LEGOBATMAN 0x006a1c90
 static void FUN_006a1c90(Unk6a1c90Cond *cond, Unk6a1c90Parser *parser) {
@@ -568,7 +568,7 @@ static void FUN_006a1c90(Unk6a1c90Cond *cond, Unk6a1c90Parser *parser) {
   } else if (NuStrICmp(parser->word_buf, "and") == 0) {
     cond->flags |= 1;
   } else if (condition_has_no_goto == 0) {
-    if (g_unk00ad4524 == 1) {
+    if (g_scriptErrorLevel == 1) {
       Unk_006a10b0(((Unk6a1c90Script *)load_aiscript)->f8,
                    g_unk00ad44fc ? g_unk00ad44fc->name : (char *)"?",
                    parser->f90c);
@@ -704,7 +704,7 @@ static void FUN_006a1d90(NUFPAR *parser_, i32 *complex_idx) {
     }
 
     FUN_006a1c90((Unk6a1c90Cond *)cond, parser);
-  } else if (g_unk00ad4524 == 1) {
+  } else if (g_scriptErrorLevel == 1) {
     AIDebugUnk006a10c0(parser->word_buf, load_aiscript->name,
                        g_unk00ad44fc ? g_unk00ad44fc->name : (char *)"?");
   } else {
@@ -750,13 +750,13 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path,
         if (file == 0) {
           AIDebugUnk006a10c0(filename);
         }
-      } else if (g_unk00ad4524 == 1) {
+      } else if (g_scriptErrorLevel == 1) {
         AIDebugUnk006a10c0(filename);
       } else {
         AIDebugUnk006a10a0(filename);
       }
       if (file == 0 && g_unk00ad68dc != 0) {
-        if (g_unk00ad4524 == 1) {
+        if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10b0(filename);
         } else {
           AIDebugUnk006a10a0(filename);
@@ -1092,7 +1092,7 @@ extern "C" i32 AIScriptBuildDerivedScript(AISCRIPT *script_, VARIPTR *buffer,
                 AIStateFind(condition->next_state_name, (AISCRIPT *)script);
             if (condition->next_state_name != NULL &&
                 condition->next_state == NULL) {
-              if (g_unk00ad4524 == 1) {
+              if (g_scriptErrorLevel == 1) {
                 Unk_006a10b0((i32)condition->next_state_name, script->name,
                              (i32)state->name);
               } else {
@@ -1107,7 +1107,7 @@ extern "C" i32 AIScriptBuildDerivedScript(AISCRIPT *script_, VARIPTR *buffer,
                                                  &state->list_node);
         }
       }
-    } else if (g_unk00ad4524 == 1) {
+    } else if (g_scriptErrorLevel == 1) {
       Unk_006a10b0(script->name, script->derived_from);
     } else {
       Unk_006a10a0(script->name, script->derived_from);
@@ -1158,7 +1158,7 @@ static void AIScriptFindRefScripts(AISYS_s *sys, AISCRIPT *script) {
     if (ref->script != NULL && ref->script != script) {
       ref->return_state = AIStateFind(ref->return_state_name, script);
       if (ref->return_state == NULL && ref->return_state_name != NULL) {
-        if (g_unk00ad4524 == 1) {
+        if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10b0(ref->return_state_name, script->name);
         } else {
           AIDebugUnk006a10a0(ref->return_state_name, script->name);
@@ -1196,7 +1196,7 @@ static void AIScriptFindRefScripts(AISYS_s *sys, AISCRIPT *script) {
 
       ref->return_state = AIStateFind(ref->return_state_name, script);
       if (ref->return_state == NULL && ref->return_state_name != NULL) {
-        if (g_unk00ad4524 == 1) {
+        if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10b0(ref->return_state_name, script->name, state->name);
         } else {
           AIDebugUnk006a10a0(ref->return_state_name, script->name, state->name);
@@ -1720,7 +1720,7 @@ i32 Action_SetState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         process->unknown_flag_4 = 1;
     }
     if (process->next_state == NULL) {
-      if (g_unk00ad4524 == 1)
+      if (g_scriptErrorLevel == 1)
         AIDebugUnk006a10b0(args[0], process->script->name,
                            process->state->name);
       else
@@ -1839,7 +1839,7 @@ i32 Action_SetHearDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad6960
-extern nuvec_s *(*GetAICreatureOriginFn)(AISYS_s *sys, AIPACKET_s *packet);
+nuvec_s *(*GetAICreatureOriginFn)(AISYS_s *sys, AIPACKET_s *packet);
 
 // FUNCTION: LEGOBATMAN 0x006a57a0
 i32 Action_ResetToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -1872,7 +1872,7 @@ i32 Action_SetReturnToState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (value != NULL) {
       state = AIStateFind(value + 6, process->script);
       if (state == NULL) {
-        if (g_unk00ad4524 == 0)
+        if (g_scriptErrorLevel == 0)
           AIDebugUnk006a10a0(args[0], process->script->name,
                              process->state->name);
         else
@@ -3130,10 +3130,10 @@ void Unk_006a60d0(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e290
-extern i32 g_unk0099e290;
+i32 ai_usepackfile = 1;
 
 // FUNCTION: LEGOBATMAN 0x006a6100
-void Unk_006a6100(i32 value) { g_unk0099e290 = value; }
+void Unk_006a6100(i32 value) { ai_usepackfile = value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad68dc
 extern i32 g_unk00ad68dc;
@@ -3251,10 +3251,10 @@ extern i32 g_unk00ad6928;
 // FUNCTION: LEGOBATMAN 0x006a6210
 void Unk_006a6210(i32 value) { g_unk00ad6928 = value; }
 
-// GLOBAL: LEGOBATMAN 0x00ad6914
 struct AISYS_s;
 struct AIPACKET_s;
 struct AISCRIPTPROCESS_s;
+// GLOBAL: LEGOBATMAN 0x00ad6914
 extern void (*ScriptProcessFirstTimeActionFn)(AISYS_s *, AIPACKET_s *,
                                               AISCRIPTPROCESS_s *);
 // FUNCTION: LEGOBATMAN 0x006a6220
@@ -3315,10 +3315,10 @@ f32 (*GetMinViewHeightFn)(i32 model_id);
 void FUN_006a6290(void *v) { GetMinViewHeightFn = (f32(*)(i32))v; }
 
 // GLOBAL: LEGOBATMAN 0x0099e280
-extern f32 Unk_99e280;
+f32 default_path_heighttol = 0.2f;
 
 // FUNCTION: LEGOBATMAN 0x006a62a0
-void Unk_006a62a0(f32 value) { Unk_99e280 = value; }
+void Unk_006a62a0(f32 value) { default_path_heighttol = value; }
 
 // FUNCTION: LEGOBATMAN 0x006a62b0
 i32 AIScriptSetInterrupt(AISCRIPTPROCESS *processor, u8 priority, u8 id,
@@ -3851,8 +3851,8 @@ static AIPATHSYSW *AISysLoadPaths(VARIPTR *cursor, i32 version, nugscn_s *scene,
               node->min_height = EdFileReadFloat();
               node->max_height = EdFileReadFloat();
             } else {
-              node->min_height = node->position.y - Unk_99e280;
-              node->max_height = node->position.y + Unk_99e280;
+              node->min_height = node->position.y - default_path_heighttol;
+              node->max_height = node->position.y + default_path_heighttol;
             }
             node->min_height_offset = node->min_height - node->position.y;
             node->max_height_offset = node->max_height - node->position.y;
@@ -4042,7 +4042,7 @@ typedef struct AIANTINODE {    // size 0x58
   }; // 0x50
 } AIANTINODE;
 
-extern AIANTINODE dynamic_antinodes[64];
+AIANTINODE dynamic_antinodes[64];
 
 struct Slot006a7200 {
   char pad0[8];
@@ -4149,10 +4149,10 @@ struct AISYSV {
 };
 
 // GLOBAL: LEGOBATMAN 0x0099e298
-extern i32 g_unk0099e298;
+extern char *AiLevelPathName;
 
 // FUNCTION: LEGOBATMAN 0x006a7430
-void Unk_006a7430(i32 value) { g_unk0099e298 = value; }
+void Unk_006a7430(i32 value) { (*(i32 *)&AiLevelPathName) = value; }
 
 // FUNCTION: LEGOBATMAN 0x006a7440
 void FUN_006a7440(AISYSV *system, APIOBJECT *player_1, APIOBJECT *player_2) {
@@ -4384,7 +4384,7 @@ void AIAntinodeMove(AIANTINODE *antinode, NUVEC *position, f32 radius,
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e29c
-extern f32 Unk_99e29c;
+f32 g_unk0099e29c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0099e2a0
 f32 Unk_99e2a0 = 1.0f;
 f32 ai_moveradius = 0.1f;
@@ -4414,9 +4414,9 @@ void AISysCheckAntinode_Circle(APIOBJECT *object, AIANTINODE *antinode,
         if (((!object->ai->path_info.on_path &&
               object->ai->path_info.was_on_path) ||
              object->respawn_timer > 1.0f) &&
-            object->ai->antinode_timer < Unk_99e29c) {
+            object->ai->antinode_timer < g_unk0099e29c) {
           object->ai->antinode_clockwise = !object->ai->antinode_clockwise;
-          object->ai->antinode_timer = Unk_99e29c + Unk_99e2a0;
+          object->ai->antinode_timer = g_unk0099e29c + Unk_99e2a0;
         }
         if (object->ai->antinode_clockwise) {
           if (turn < 0) {
@@ -4433,8 +4433,8 @@ void AISysCheckAntinode_Circle(APIOBJECT *object, AIANTINODE *antinode,
         }
       }
       if ((antinode->game_flags & 2) == 0 &&
-          object->ai->antinode_timer < Unk_99e29c) {
-        object->ai->antinode_timer = Unk_99e29c;
+          object->ai->antinode_timer < g_unk0099e29c) {
+        object->ai->antinode_timer = g_unk0099e29c;
       }
       turn_fraction = ai_moveradius / radius;
       max_turn = (i32)(turn_fraction * (f64)10430.378f);
@@ -4521,9 +4521,9 @@ void FUN_006a7c50(APIOBJECT *object, AIANTINODE *antinode, NUVEC *difference,
           if (((!object->ai->path_info.on_path &&
                 object->ai->path_info.was_on_path) ||
                object->respawn_timer > 1.0f) &&
-              object->ai->antinode_timer < Unk_99e29c) {
+              object->ai->antinode_timer < g_unk0099e29c) {
             object->ai->antinode_clockwise = !object->ai->antinode_clockwise;
-            object->ai->antinode_timer = Unk_99e29c + Unk_99e2a0;
+            object->ai->antinode_timer = g_unk0099e29c + Unk_99e2a0;
           }
           if (object->ai->antinode_clockwise) {
             if (turn < 0) {
@@ -4538,8 +4538,8 @@ void FUN_006a7c50(APIOBJECT *object, AIANTINODE *antinode, NUVEC *difference,
           object->ai->antinode_clockwise = 0;
         }
         if ((antinode->game_flags & 2) == 0 &&
-            object->ai->antinode_timer < Unk_99e29c) {
-          object->ai->antinode_timer = Unk_99e29c;
+            object->ai->antinode_timer < g_unk0099e29c) {
+          object->ai->antinode_timer = g_unk0099e29c;
         }
         gradient.x = NuCosApprox(object_angle) * antinode->base_radius;
         gradient.z = -NuSinApprox(object_angle) * antinode->base_height;
@@ -4616,9 +4616,9 @@ void FUN_006a8080(APIOBJECT *object, AIANTINODE *antinode, NUVEC *difference,
         if (((!object->ai->path_info.on_path &&
               object->ai->path_info.was_on_path) ||
              object->respawn_timer > 1.0f) &&
-            object->ai->antinode_timer < Unk_99e29c) {
+            object->ai->antinode_timer < g_unk0099e29c) {
           object->ai->antinode_clockwise = !object->ai->antinode_clockwise;
-          object->ai->antinode_timer = Unk_99e29c + Unk_99e2a0;
+          object->ai->antinode_timer = g_unk0099e29c + Unk_99e2a0;
         }
         if (object->ai->antinode_clockwise) {
           if (turn < 0) {
@@ -4633,8 +4633,8 @@ void FUN_006a8080(APIOBJECT *object, AIANTINODE *antinode, NUVEC *difference,
         object->ai->antinode_clockwise = 0;
       }
       game_flags = antinode->game_flags;
-      if ((game_flags & 2) == 0 && object->ai->antinode_timer < Unk_99e29c) {
-        object->ai->antinode_timer = Unk_99e29c;
+      if ((game_flags & 2) == 0 && object->ai->antinode_timer < g_unk0099e29c) {
+        object->ai->antinode_timer = g_unk0099e29c;
       }
       corner_angle = NuAtan2D(antinode->base_radius, antinode->base_height);
       angle = NuAngAdd(object_angle, 0);
@@ -4874,8 +4874,8 @@ void FUN_006a8800(AISYSV *system, i32 object_count, APIOBJECT **objects,
         NuVecSub(&second->ai->movement_position, &second->ai->movement_position,
                  &difference);
       }
-      if (first->ai->antinode_timer > Unk_99e29c &&
-          second->ai->antinode_timer > Unk_99e29c) {
+      if (first->ai->antinode_timer > g_unk0099e29c &&
+          second->ai->antinode_timer > g_unk0099e29c) {
         if (first->ai->antinode_timer > second->ai->antinode_timer) {
           second->ai->antinode_timer = first->ai->antinode_timer;
           second->ai->antinode_clockwise = first->ai->antinode_clockwise;
@@ -4883,7 +4883,7 @@ void FUN_006a8800(AISYSV *system, i32 object_count, APIOBJECT **objects,
           first->ai->antinode_timer = second->ai->antinode_timer;
           first->ai->antinode_clockwise = second->ai->antinode_clockwise;
         }
-      } else if (second->ai->antinode_timer > Unk_99e29c) {
+      } else if (second->ai->antinode_timer > g_unk0099e29c) {
         first->ai->antinode_timer = second->ai->antinode_timer;
         first->ai->antinode_clockwise = second->ai->antinode_clockwise;
       } else if (first->ai->antinode_timer > 0.0f) {
@@ -5000,8 +5000,8 @@ void FUN_006a8cb0(AISYSV *system, i32 object_count, APIOBJECT **objects,
         NuVecSub(&second->ai->movement_position, &second->ai->movement_position,
                  &difference);
       }
-      if (first->ai->antinode_timer > Unk_99e29c &&
-          second->ai->antinode_timer > Unk_99e29c) {
+      if (first->ai->antinode_timer > g_unk0099e29c &&
+          second->ai->antinode_timer > g_unk0099e29c) {
         if (first->ai->antinode_timer > second->ai->antinode_timer) {
           second->ai->antinode_timer = first->ai->antinode_timer;
           second->ai->antinode_clockwise = first->ai->antinode_clockwise;
@@ -5009,7 +5009,7 @@ void FUN_006a8cb0(AISYSV *system, i32 object_count, APIOBJECT **objects,
           first->ai->antinode_timer = second->ai->antinode_timer;
           first->ai->antinode_clockwise = second->ai->antinode_clockwise;
         }
-      } else if (second->ai->antinode_timer > Unk_99e29c) {
+      } else if (second->ai->antinode_timer > g_unk0099e29c) {
         first->ai->antinode_timer = second->ai->antinode_timer;
         first->ai->antinode_clockwise = second->ai->antinode_clockwise;
       } else if (first->ai->antinode_timer > 0.0f) {
@@ -7826,8 +7826,8 @@ struct Unk6addf0Obj {
   char pad3[0x1d4 - 0x1c8];
   Unk6addf0Sel *sel;
 };
-extern i32 g_ad437c;
-extern i32 g_ad4380;
+i32 g_ad437c;
+i32 g_ad4380;
 extern Unk6addf0Obj *g_ad4394[8];
 
 struct Unk6adc10Obj {
@@ -8578,12 +8578,17 @@ extern "C" i32 AiSysIsCurrentPlatform(char *name) {
 
 extern "C" i32 NewShadowOnPlatform(void);
 
-extern i32 geom;
+i32 geom;
 
 i32 g_unk00ad6954;
 i32 g_unk00ad6958;
-extern i32 g_unk00ad695c;
-extern i32 g_unk00ad6960;
+struct Unk_AIPacketObj;
+struct AISYS_s;
+Unk_AIPacketObj *(*GetNamedAPIObjectFn)(AISYS_s *sys, char *name);
+struct nuvec_s;
+struct AISYS_s;
+struct AIPACKET_s;
+extern nuvec_s *(*GetAICreatureOriginFn)(AISYS_s *sys, AIPACKET_s *packet);
 
 struct Unk6af250Inner {
   char pad0[0xa8];
@@ -8865,10 +8870,10 @@ void SetUnk00ad6954(i32 v) { g_unk00ad6954 = v; }
 void SetUnk00ad6958(i32 v) { g_unk00ad6958 = v; }
 
 // FUNCTION: LEGOBATMAN 0x006af820
-void SetUnk00ad695c(i32 v) { g_unk00ad695c = v; }
+void SetUnk00ad695c(i32 v) { (*(i32 *)&GetNamedAPIObjectFn) = v; }
 
 // FUNCTION: LEGOBATMAN 0x006af830
-void SetUnk00ad6960(i32 v) { g_unk00ad6960 = v; }
+void SetUnk00ad6960(i32 v) { (*(i32 *)&GetAICreatureOriginFn) = v; }
 
 struct BugPitPos {
   f32 x, y, z;
@@ -10379,7 +10384,7 @@ struct XCondScript {
   char pad0c[0x40];
   char macros[1];
 };
-extern i32 g_unk00ad99dcb4;
+i32 g_unk00ad99dcb4 = 1;
 extern char g_emptystr[];
 
 struct Unk6b2800Rec {
@@ -10525,7 +10530,7 @@ static i32 ConditionsParseLineRunTime(AISYS_s *sys, AIPACKET_s *packet,
       }
     }
   } else {
-    if (g_unk00ad4524 == 1) {
+    if (g_scriptErrorLevel == 1) {
       AIDebugUnk006a10c0(name, *(i32 *)(src->sub + 8),
                          *(i32 *)(src->tail + 0x18));
     } else {
@@ -10571,7 +10576,7 @@ void xConditions(struct nufpar_s *parser) {
               &macro->list_node);
         }
         if (macro == 0) {
-          if (g_unk00ad4524 == 1) {
+          if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
                 g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
@@ -10582,7 +10587,7 @@ void xConditions(struct nufpar_s *parser) {
           }
         }
       } else if (NuStrChr(parser->word_buf, '{') == 0) {
-        if (g_unk00ad4524 == 1) {
+        if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10c0(((XCondScript *)load_aiscript)->f8,
                              g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
         } else {
@@ -10600,7 +10605,7 @@ struct XActAction {
   i32 param_count;
   void *definition;
 };
-extern NULISTHDR *load_actionshdr;
+NULISTHDR *load_actionshdr;
 
 // FUNCTION: LEGOBATMAN 0x006b2d00
 void xActions(struct nufpar_s *parser) {
@@ -10630,7 +10635,7 @@ void xActions(struct nufpar_s *parser) {
               (NULISTHDR *)((char *)load_aiscript + 0x54), &macro->list_node);
         }
         if (macro == 0) {
-          if (g_unk00ad4524 == 1) {
+          if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
                 g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
@@ -10674,7 +10679,7 @@ void xActions(struct nufpar_s *parser) {
             }
           }
         } else if (NuStrChr(parser->word_buf, '{') == 0) {
-          if (g_unk00ad4524 == 1) {
+          if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
                 g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
@@ -10721,7 +10726,7 @@ i32 NuFilePakGetItem(void *pak, char *name);
 i32 NuFilePakGetItemInfo(void *pak, i32 item, void **addr, i32 *size);
 static char *AIScriptLoadPakFile(void *pak, char *path, void *a1, void *a2,
                                  void *a3);
-extern i32 ai_onlyusepackfile;
+i32 ai_onlyusepackfile;
 
 struct XRefScript {
   char pad0[8];
@@ -10858,7 +10863,7 @@ void AIScriptOpenPakFileParse(AISCRIPT_s **script_ref, void *pak,
     }
     AIScriptLoadBody(buffer, (NUFPAR *)parser, end, *script_ref);
     NuFParDestroy((NuPadUnk006dd5b0 *)parser);
-  } else if (g_unk00ad4524 == 1) {
+  } else if (g_scriptErrorLevel == 1) {
     AIDebugUnk006a10b0(filename);
   } else {
     AIDebugUnk006a10a0(filename);
@@ -10888,7 +10893,7 @@ static char *AIScriptLoadPakFile(void *pak, char *path, void *a1, void *a2,
       while (in != 0) {
         in->state = AIStateFind(in->name, (AISCRIPT_s *)script);
         if (in->name != 0 && in->state == 0) {
-          if (g_unk00ad4524 == 1) {
+          if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(in->name, *(void **)(script + 8),
                                *(void **)(o + 0x18));
           } else {
@@ -10902,7 +10907,7 @@ static char *AIScriptLoadPakFile(void *pak, char *path, void *a1, void *a2,
       while (other != 0) {
         if (NuStrICmp(*(char **)(o + 0x18), *(char **)((char *)other + 0x18)) ==
             0) {
-          if (g_unk00ad4524 == 1) {
+          if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(*(void **)(o + 0x18), *(void **)(script + 8));
           } else {
             AIDebugUnk006a10a0(*(void **)(o + 0x18), *(void **)(script + 8));
@@ -10944,13 +10949,13 @@ void AIScriptLoadAllPakFile(void *pak, char *path, VARIPTR *buffer,
       if (file == 0) {
         AIDebugUnk006a10c0();
       }
-    } else if (g_unk00ad4524 == 1) {
+    } else if (g_scriptErrorLevel == 1) {
       AIDebugUnk006a10c0();
     } else {
       AIDebugUnk006a10a0();
     }
     if (file == 0 && ai_onlyusepackfile == 1) {
-      if (g_unk00ad4524 == 1) {
+      if (g_scriptErrorLevel == 1) {
         AIDebugUnk006a10b0();
       } else {
         AIDebugUnk006a10a0();
@@ -11510,8 +11515,7 @@ void AIPathCalcExtents(AIPATH *path);
 
 // GLOBAL: LEGOBATMAN 0x0099e278
 extern i32 Unk_99e278;
-// GLOBAL: LEGOBATMAN 0x0099e280
-extern f32 Unk_99e280;
+extern f32 default_path_heighttol;
 
 // FUNCTION: LEGOBATMAN 0x006b4fc0
 void Unk_006b4fc0(void) {
@@ -11521,15 +11525,15 @@ void Unk_006b4fc0(void) {
   g_ad4544 = 1;
 }
 // GLOBAL: LEGOBATMAN 0x0099e284
-extern u8 AiLoadActivationDifficulty;
+u8 AiLoadActivationDifficulty = 1;
 // GLOBAL: LEGOBATMAN 0x00ad52cc
-extern i8 AiLoadMinimumRespawnCount;
+i8 AiLoadMinimumRespawnCount;
 // GLOBAL: LEGOBATMAN 0x00ad52cd
-extern i8 AiLoadMaximumRespawnCount;
+u8 AiLoadMaximumRespawnCount;
 // GLOBAL: LEGOBATMAN 0x00ad68d0
-extern f32 AiLoadMinimumRespawnTime;
+f32 AiLoadMinimumRespawnTime;
 // GLOBAL: LEGOBATMAN 0x00ad68d4
-extern f32 AiLoadMaximumRespawnTime;
+f32 AiLoadMaximumRespawnTime;
 // GLOBAL: LEGOBATMAN 0x00ad68d8
 f32 AiLoadStartStagger;
 // GLOBAL: LEGOBATMAN 0x00ad68f0
@@ -11548,7 +11552,7 @@ extern f32 (*GetMaxViewHeightFn)(i32 model_id);
 // GLOBAL: LEGOBATMAN 0x00ad693c
 extern f32 (*GetMinViewHeightFn)(i32 model_id);
 // GLOBAL: LEGOBATMAN 0x00ad694c
-extern i32 (*g_unk00ad694c)(i32 type, char *name);
+i32 (*g_unk00ad694c)(i32 type, char *name);
 
 // FUNCTION: LEGOBATMAN 0x006b5000
 static AISYS *AISysLoadPrivate(void *pak, nugscn_s *scene, char *directory,
@@ -11772,7 +11776,7 @@ static AISYS *AISysLoadPrivate(void *pak, nugscn_s *scene, char *directory,
             } else {
               creature->activation_difficulty = AiLoadActivationDifficulty;
               creature->min_respawn_count = AiLoadMinimumRespawnCount;
-              creature->max_respawn_count = AiLoadMaximumRespawnCount;
+              creature->max_respawn_count = ((i8)AiLoadMaximumRespawnCount);
               creature->min_respawn_time = AiLoadMinimumRespawnTime;
               creature->max_respawn_time = AiLoadMaximumRespawnTime;
             }
@@ -13012,7 +13016,7 @@ struct FaiObj {
   u8 pad0[4];
   u8 *ai;
 };
-extern i32 g_aiFollowUnk99e278;
+i32 g_aiFollowUnk99e278 = 1;
 extern "C" void AIMoveInstruction(AIPACKET_s *packet, nuvec_s *destination,
                                   f32 stopping_distance, AIPATHINFO *path_info,
                                   i32 mode, f32 movement_parameter);

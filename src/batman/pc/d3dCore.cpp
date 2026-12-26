@@ -447,7 +447,7 @@ struct PCSettingsView2 {
 };
 extern PCSettingsView2 g_PCSettings;
 extern i32 pc_aspect_mode;
-extern i32 g_unkadf658;
+extern i32 g_unk00adf658;
 
 // FUNCTION: LEGOBATMAN 0x0052a280
 void CD3DCore::ApplyAspectMode(i32 mode) {
@@ -457,7 +457,7 @@ void CD3DCore::ApplyAspectMode(i32 mode) {
   if (v == 3) {
     v = nominal_aspect2;
   }
-  g_unkadf658 = v;
+  g_unk00adf658 = v;
 }
 
 struct Unk_0052a2c0_s {
@@ -850,7 +850,8 @@ bool CD3DCore::SupportsMultisample(i32 type) {
 }
 
 extern i32 g_unk02996110;
-extern i32 g_unk00b10a10;
+struct RndrTexState006ec890;
+extern RndrTexState006ec890 *g_rndr_tex_state_last;
 extern i32 g_unk009a1960;
 extern i32 g_unk0094c07c;
 void FUN_006f6e20();
@@ -964,7 +965,7 @@ void CD3DCore::FUN_0052ada0() {
 // FUNCTION: LEGOBATMAN 0x0052af60
 void CD3DCore::FUN_0052af60() {
   g_unk02996110 = 0;
-  g_unk00b10a10 = -1;
+  (*(i32 *)&g_rndr_tex_state_last) = -1;
   g_unk009a1960 = -1;
   device->BeginScene();
   if (((D3DADAPTER_IDENTIFIER9 *)identifier)->VendorId == 0x10de &&
@@ -2221,7 +2222,7 @@ extern u8 g_unk0094c068;
 // GLOBAL: LEGOBATMAN 0x0094c06c
 extern i32 g_unk0094c06c;
 // GLOBAL: LEGOBATMAN 0x0094c078
-extern u8 g_unk0094c078;
+extern char g_unk_0094c078;
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0;
 // GLOBAL: LEGOBATMAN 0x009d596c
@@ -2319,7 +2320,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
   if (s->force_software == 0) {
     s->creation_flags = D3DCREATE_PUREDEVICE;
   }
-  if (g_unk0094c078 != 0) {
+  if (((u8)g_unk_0094c078) != 0) {
     s->creation_flags |= D3DCREATE_MULTITHREADED;
   }
   if (s->force_software == 0) {
@@ -2494,7 +2495,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
   if (pc_aspect_mode != 3) {
     aspect_mode = pc_aspect_mode;
   }
-  g_unkadf658 = aspect_mode;
+  g_unk00adf658 = aspect_mode;
   if (s->pp.Windowed != 0) {
     s->current_mode =
         FindNearestMode(s->pp.BackBufferWidth, s->pp.BackBufferHeight,
@@ -2702,7 +2703,7 @@ void CD3DCore::FUN_0052e230() {
   if (v == 3) {
     v = nominal_aspect2;
   }
-  g_unkadf658 = v;
+  g_unk00adf658 = v;
   BuildDeviceFromResolution(1);
 }
 

@@ -255,7 +255,7 @@ extern u8 g_unk0094c0b6;
 // GLOBAL: LEGOBATMAN 0x0094c0b5
 extern u8 g_unk0094c0b5;
 // GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_unk0094c0a4;
+extern u8 g_shadowsEnabled;
 // GLOBAL: LEGOBATMAN 0x0094c097
 extern u8 g_unk0094c097;
 // GLOBAL: LEGOBATMAN 0x0094c096
@@ -316,7 +316,7 @@ add_resolution:
   oaAddOptionValue("FSAA", 4, &val);
   val.v = (u8)Unk532cb0Both(g_unk0094c0b6, g_unk0094c0b5) != 0;
   oaAddOptionValue("EdgeAA", 5, &val);
-  val.v = g_unk0094c0a4 != 0;
+  val.v = g_shadowsEnabled != 0;
   oaAddOptionValue("Shadows", 5, &val);
   val.v = (u8)Unk532cb0Both(g_unk0094c097, g_unk0094c096) != 0;
   oaAddOptionValue("Bloom", 5, &val);
@@ -400,7 +400,7 @@ void SetOptions() {
     } else if (NuStrICmp(opt->name, "EdgeAA") == 0) {
       g_unk0094c0b6 = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Shadows") == 0) {
-      g_unk0094c0a4 = opt->value.i == 1;
+      g_shadowsEnabled = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Bloom") == 0) {
       g_unk0094c097 = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "DoF") == 0) {

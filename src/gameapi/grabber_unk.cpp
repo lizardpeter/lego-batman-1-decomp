@@ -419,7 +419,7 @@ struct GameObject_s;
 void Hint_SetComplete(i32 id);
 extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x0096054c
-extern u8 g_unk0096054c;
+extern i32 g_unk0096054c;
 // GLOBAL: LEGOBATMAN 0x00961a4c
 extern i16 g_unk00961a4c;
 // GLOBAL: LEGOBATMAN 0x00960dd8
@@ -428,7 +428,7 @@ extern i32 g_unk00960dd8;
 // FUNCTION: LEGOBATMAN 0x006013b0
 static void Grabber_GrabVictim(GRVVictim *victim) {
   Player_ClearContext((GameObject_s *)victim, 0);
-  victim->b9db = g_unk0096054c;
+  victim->b9db = (*(u8 *)&g_unk0096054c);
   victim->ctx_anim = g_unk00961a4c;
   if (victim->vmodel->anims[victim->ctx_anim] == 0)
     victim->ctx_anim = LEGOACT_FALL;
@@ -972,7 +972,8 @@ struct GRVWorld {
 extern i32 obstacle_gizmotype_id;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-extern GRVLevelEnt *LevelProgressData;
+struct LEVELPROGRESS_s;
+extern LEVELPROGRESS_s *LevelProgressData;
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
@@ -994,12 +995,15 @@ i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane,
                               numtx_s *result);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
+struct CHARACTER_MODEL_LAYERS;
 // GLOBAL: LEGOBATMAN 0x0095ea64
-extern i32 MakeLayerList;
+extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
+struct CHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb81c
-extern GRVCData *CDataList;
+extern CHARACTERDATA_s *CDataList;
+struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb82c
-extern GRVGCData *GCDataList;
+extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1059,7 +1063,8 @@ void Grabber_Draw(WORLDINFO_s *world) {
   }
   if (g->model != 0) {
     g->flags &= ~1;
-    MakeLayerList = GCDataList[g->model->id].make_layer_list;
+    (*(i32 *)&MakeLayerList) =
+        ((GRVGCData *)GCDataList)[g->model->id].make_layer_list;
     if (g->flags & 0x20) {
       g->model->hierarchy->suppress_shadow_points = 0;
       EnableShadowMapRendering(0);
@@ -1073,8 +1078,8 @@ void Grabber_Draw(WORLDINFO_s *world) {
       matrix.m31 = grabbed->yc08;
       matrix.m32 = grabbed->zc08;
     }
-    if (FUN_0059b990(g->model, &CDataList[g->model->id], g->anim, &matrix, 0,
-                     g->shadow_h != 2000000.0f ? &reflection : 0, 0,
+    if (FUN_0059b990(g->model, &((GRVCData *)CDataList)[g->model->id], g->anim,
+                     &matrix, 0, g->shadow_h != 2000000.0f ? &reflection : 0, 0,
                      &g->grab_matrix, 0, 0xffff, 0, 0, Paused, FRAMETIME,
                      joints, 0, WORLD->p138)) {
       g->flags |= 1;
@@ -1207,12 +1212,15 @@ void Grabber_Reset(GRVWorld *world) {
   grabber->yaw = 0;
 
   *(GRVV3 *)&grabber->vx = *(GRVV3 *)&grabber->tx;
-  if (LevelProgressData[((GRVWorldPtr *)WORLD)->obj->b].flags & 2) {
+  if (((GRVLevelEnt *)LevelProgressData)[((GRVWorldPtr *)WORLD)->obj->b].flags &
+      2) {
     grabber->b692 =
-        ((GRVLevelProg *)&LevelProgressData[((GRVWorldPtr *)WORLD)->obj->b])
+        ((GRVLevelProg *)&(
+             (GRVLevelEnt *)LevelProgressData)[((GRVWorldPtr *)WORLD)->obj->b])
             ->b281c;
     grabber->b693 =
-        ((GRVLevelProg *)&LevelProgressData[((GRVWorldPtr *)WORLD)->obj->b])
+        ((GRVLevelProg *)&(
+             (GRVLevelEnt *)LevelProgressData)[((GRVWorldPtr *)WORLD)->obj->b])
             ->b281d;
   }
   if (world->terrain != NULL) {
@@ -1331,7 +1339,8 @@ struct GRDAddPart {
   u8 padd6;
   u8 padd7;
 };
-extern GRDAddPart Default_ADDPART;
+struct ADDPART_s;
+extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
 struct AddPartParams;
 void PartStop_Grabber(Unk6014c0Part *part);
@@ -1365,7 +1374,7 @@ void Grabber_Drop(GRD *grabber, nuvec_s *previous) {
     grabber->victim->b9db = 0xff;
     grabber->victim = NULL;
   } else if (grabber->blowup != NULL) {
-    params = Default_ADDPART;
+    params = (*(GRDAddPart *)&Default_ADDPART);
     matrix = *(GRDMtx *)((char *)grabber + 0x540);
     pos = (grabber->carried != NULL && (grabber->flags & 1) &&
            grabber->carried->f14 != 0)
@@ -1477,9 +1486,9 @@ i32 g_unk00962db4 = 200;
 // GLOBAL: LEGOBATMAN 0x00962db8
 i32 g_unk00962db8 = 200;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern u32 g_unk0095f72c;
+extern i32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 
@@ -1792,7 +1801,8 @@ void Grabber_Update(GRVWorld *world) {
           grabber->state = 0;
           break;
         }
-        if ((pad->buttons_pressed & (g_unk0095f72c | g_unk0095f730)) == 0) {
+        if ((pad->buttons_pressed &
+             (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) == 0) {
           break;
         }
       } else {
@@ -1834,11 +1844,13 @@ void Grabber_Update(GRVWorld *world) {
     activate = 0;
     held = 0;
     if (pad != NULL) {
-      if ((pad->buttons_pressed & (g_unk0095f72c | g_unk0095f730)) != 0) {
+      if ((pad->buttons_pressed &
+           (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) != 0) {
         grabber->bits.held = 1;
         activate = 1;
       }
-      if ((pad->buttons_held & (g_unk0095f72c | g_unk0095f730)) != 0) {
+      if ((pad->buttons_held & (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) !=
+          0) {
         held = 1;
       }
     } else {

@@ -624,11 +624,12 @@ Unk_00695ca0_s *Unk_00695ca0_s::Get() { return this; }
 // FUNCTION: LEGOBATMAN 0x00695cb0
 i32 Unk_00695cb0(void) { return g_unk009d10c4; }
 
+struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b109d0
-extern u8 g_unk00b109d0[];
+extern NuTexMat16 g_unk00b109d0;
 
 // FUNCTION: LEGOBATMAN 0x00695cc0
-u8 *Unk_00695cc0(void) { return g_unk00b109d0; }
+u8 *Unk_00695cc0(void) { return ((u8 *)&g_unk00b109d0); }
 
 // FUNCTION: LEGOBATMAN 0x00695cd0
 nueffecttex_s *Unk_00695cd0(void) { return g_unk029dcc08; }

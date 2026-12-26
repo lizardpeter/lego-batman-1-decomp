@@ -35,7 +35,7 @@ typedef struct nulgtlaser_s { // size 0x38
   i32 seed;                   // 0x34
 } NULGTLASER;
 
-extern i32 NuLgtSeed;
+i32 NuLgtSeed = 12345;
 
 extern i32 NuLgtArcLaserCnt;
 
@@ -263,10 +263,10 @@ void FUN_0071f6b0(Unk71f3f0View *obj, f32 *out, f32 a, f32 b) {
 void Unk_0071f970(void) {}
 
 // GLOBAL: LEGOBATMAN 0x00b05ffc
-extern u8 g_unk00b05ffc[];
+extern char g_unk00b05ffc[];
 
 // FUNCTION: LEGOBATMAN 0x0071f980
-u8 *Unk_0071f980(void) { return g_unk00b05ffc; }
+u8 *Unk_0071f980(void) { return ((u8 *)&g_unk00b05ffc); }
 
 // FUNCTION: LEGOBATMAN 0x0071f990
 static void ResetSceneBeforeFramePC(NUDISPLAY_LIST_VIEW *scene, i32 force) {
@@ -620,15 +620,17 @@ struct DLMtl71ff40 {
   i16 id;
 };
 
-extern char **g_unk029f3d18;
+union variptr_u;
+extern variptr_u *NuDisplayListStreamCursor;
 
 // FUNCTION: LEGOBATMAN 0x0071ff40
 void FUN_0071ff40(DLCtx71ff40 *ctx, DLMtl71ff40 *mtl) {
   if (mtl == ctx->st->cur) {
     return;
   }
-  *g_unk029f3d18 = (char *)(((u32)*g_unk029f3d18 + 15) & ~15);
-  char **g = g_unk029f3d18;
+  *((char **)NuDisplayListStreamCursor) =
+      (char *)(((u32) * ((char **)NuDisplayListStreamCursor) + 15) & ~15);
+  char **g = ((char **)NuDisplayListStreamCursor);
   ctx->last->arg = *g;
   char *base;
   if (mtl->id > 0 && mtl->id != ctx->st->val) {
@@ -922,10 +924,13 @@ struct Unk720790Entry {
   char pad0[8];
   i32 count;
 };
-extern Unk720790Entry *g_unk029f4594[];
+struct DrawBucket007330f0;
+extern DrawBucket007330f0 *g_unk029f4594[];
 
 // FUNCTION: LEGOBATMAN 0x00720790
-bool IsUnk720790Positive(i32 index) { return g_unk029f4594[index]->count > 0; }
+bool IsUnk720790Positive(i32 index) {
+  return ((Unk720790Entry **)&g_unk029f4594)[index]->count > 0;
+}
 
 // FUNCTION: LEGOBATMAN 0x007207b0
 void Unk_007207b0(void) {}
@@ -934,7 +939,8 @@ void Unk_007207b0(void) {}
 void Unk_007207c0(void) {}
 
 extern i32 g_unk029f4018;
-extern NUDISPLAY_LIST_VIEW *g_unk029f401c[];
+struct Unk007213d0;
+extern Unk007213d0 *g_unk029f401c[];
 extern i32 numtl_renderplane;
 extern u8 *g_unk029f45f8;
 struct NuDisplayScene;
@@ -985,7 +991,7 @@ void FUN_00720810(NUDISPLAY_LIST_VIEW *sc, u32 *p) {
   i32 n = g_unk029f4018;
   if (n >= 0x100)
     n = Unk006fceb0Ret();
-  g_unk029f401c[n] = (NUDISPLAY_LIST_VIEW *)scene;
+  ((nudisplay_scene_view_s **)&g_unk029f401c)[n] = (NUDISPLAY_LIST_VIEW *)scene;
   *(volatile i32 *)&g_unk029f4018 += 1;
   ResetSceneBeforeFramePC((NUDISPLAY_LIST_VIEW *)scene, 1);
   for (i32 i = 0; i < scene->node_count; i++) {
@@ -1343,7 +1349,8 @@ f32 DisplaySceneDistanceFadePC(f32 distance, f32 start, f32 end) {
 
 extern volatile i32 g_unk00adf6fc;
 extern i32 g_unk029f4018;
-extern NUDISPLAY_LIST_VIEW *g_unk029f401c[];
+struct Unk007213d0;
+extern Unk007213d0 *g_unk029f401c[];
 extern NUDISPLAY_LIST_VIEW g_unk029f441c;
 extern i32 g_unk029f4530;
 void FUN_006eb8a0(void);
@@ -1517,7 +1524,8 @@ void FUN_007216d0(void) {
   if (g_unk00adf6fc == 0) {
     i = 0;
     if (g_unk029f4018 > 0) {
-      NUDISPLAY_LIST_VIEW **scenes = g_unk029f401c;
+      NUDISPLAY_LIST_VIEW **scenes =
+          ((nudisplay_scene_view_s **)&g_unk029f401c);
       do {
         NUDISPLAY_LIST_VIEW *scene = *scenes;
         scene->render_flags =
@@ -1547,7 +1555,7 @@ void NuDisplayListFlagScenes(void) {
   NuThreadCriticalSectionBegin(g_unk029f45f4);
   i = 0;
   if (g_unk029f4018 > 0) {
-    NUDISPLAY_LIST_VIEW **scenes = g_unk029f401c;
+    NUDISPLAY_LIST_VIEW **scenes = ((nudisplay_scene_view_s **)&g_unk029f401c);
     do {
       NUDISPLAY_LIST_VIEW *scene = *scenes;
       if ((scene->render_flags & 6) != 0) {
@@ -1877,7 +1885,8 @@ static void DisplayListProcessLightmappedPC(NUDISPLAYLIST *list,
                                             NUDISPLAYLISTITEM **output,
                                             void *matrix, void **packet,
                                             f32 alpha) {
-  *g_unk029f3d18 = (char *)(((u32)*g_unk029f3d18 + 15) & ~15);
+  *((char **)NuDisplayListStreamCursor) =
+      (char *)(((u32) * ((char **)NuDisplayListStreamCursor) + 15) & ~15);
   VARIPTR *buffer =
       (variptr_u *)NuDisplayListLinkItems((Unk006f16d0Item *)list, 3);
   void *next = geometry->next;
@@ -1898,7 +1907,8 @@ static void DisplayListProcessSkinPC(NUDISPLAYLIST *list,
                                      NUDISPLAYLISTITEM **output, void *matrix,
                                      void **packet, numtx_s *skin,
                                      void *weights, i32 shadow) {
-  *g_unk029f3d18 = (char *)(((u32)*g_unk029f3d18 + 15) & ~15);
+  *((char **)NuDisplayListStreamCursor) =
+      (char *)(((u32) * ((char **)NuDisplayListStreamCursor) + 15) & ~15);
   VARIPTR *buffer =
       (variptr_u *)NuDisplayListLinkItems((Unk006f16d0Item *)list, 3);
   void *next = geometry->next;
@@ -2082,7 +2092,8 @@ static void FUN_00722300(Unk722300 *s) {
 void Unk_InlineUser_00733f50(void) {
   FUN_00722300((Unk722300 *)&g_unk029f441c);
   for (i32 i = 0; i < g_unk029f4018; i++) {
-    Unk007213d0 *v = (Unk007213d0 *)g_unk029f401c[i];
+    Unk007213d0 *v =
+        (Unk007213d0 *)((nudisplay_scene_view_s **)&g_unk029f401c)[i];
     if (v->flags & 4) {
       FUN_00721520(v);
       FUN_007213d0(v);
@@ -2184,7 +2195,7 @@ void FUN_00722430(void) {
   }
   j = 0;
   if (g_unk029f4018 > 0) {
-    p = g_unk029f401c;
+    p = ((nudisplay_scene_view_s **)&g_unk029f401c);
     do {
       NUDISPLAY_LIST_VIEW *v = *p;
       if (v->local_state != NULL) {
@@ -2312,16 +2323,17 @@ extern f32 g_unk029ee7f8;
 extern f32 g_unk029ee7fc;
 // GLOBAL: LEGOBATMAN 0x029ee800
 extern f32 g_unk029ee800;
+struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7050
-extern NUMTX g_unk009a7050;
+extern numtx_s vpc_vport_mtx;
 // GLOBAL: LEGOBATMAN 0x009a6f90
 extern NUMTX g_unk009a6f90;
 // GLOBAL: LEGOBATMAN 0x029f3f74
-extern i32 g_unk029f3f74;
+extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 extern i32 PS2_REZ_H;
-extern i32 g_unk009a1e40;
-extern i32 g_unk009a1e44;
+extern i32 PS2_VREZ_W;
+extern i32 PS2_VREZ_H;
 // One of the header's statics, renamed: this file also defines the global
 // NuPrim2DAddCLR (0x723fc0).
 #define NuPrim2DAddCLR NuPrim2DAddCLRLocal
@@ -2381,20 +2393,20 @@ void FUN_007228d0(i32 paused) {
   saved_seed = NuLgtSeed;
   vertices = (NUVEC4 *)NuScratchAlloc128(0x80);
   g_unk009a6f90.m22 = 1.0f;
-  NuMtxMulH(&g_unk009a7050, &g_unk009a7050, &g_unk009a6f90);
-  aspect = (f32)g_unk029f3f74 / PS2_REZ_H;
+  NuMtxMulH(&vpc_vport_mtx, &vpc_vport_mtx, &g_unk009a6f90);
+  aspect = (f32)PS2_REZ_W / PS2_REZ_H;
 
   for (i = 0; i < NuLgtLaserCnt; ++i) {
     vertices[4].x = NuLgtLaserData[i].start.x;
     vertices[4].y = NuLgtLaserData[i].start.y;
     vertices[4].z = NuLgtLaserData[i].start.z;
     vertices[4].w = 1.0f;
-    NuVec4MtxTransformVU0(&vertices[4], &vertices[4], &g_unk009a7050);
+    NuVec4MtxTransformVU0(&vertices[4], &vertices[4], &vpc_vport_mtx);
     vertices[5].x = NuLgtLaserData[i].end.x;
     vertices[5].y = NuLgtLaserData[i].end.y;
     vertices[5].z = NuLgtLaserData[i].end.z;
     vertices[5].w = 1.0f;
-    NuVec4MtxTransformVU0(&vertices[5], &vertices[5], &g_unk009a7050);
+    NuVec4MtxTransformVU0(&vertices[5], &vertices[5], &vpc_vport_mtx);
     if (!(vertices[4].w >= 0.5f) && !(vertices[5].w >= 0.5f)) {
       continue;
     }
@@ -2468,16 +2480,15 @@ void FUN_007228d0(i32 paused) {
       vertices[7].z = NuLgtLaserData[i].end.z;
     }
     vertices[7].w = 1.0f;
-    NuVec4MtxTransformVU0(&vertices[4], &vertices[6], &g_unk009a7050);
+    NuVec4MtxTransformVU0(&vertices[4], &vertices[6], &vpc_vport_mtx);
     width_scale = 1.0f / vertices[4].w;
     Unk_00691d80(&vertices[4], &vertices[4], width_scale);
-    NuVec4MtxTransformVU0(&vertices[5], &vertices[7], &g_unk009a7050);
+    NuVec4MtxTransformVU0(&vertices[5], &vertices[7], &vpc_vport_mtx);
     Unk_00691d80(&vertices[5], &vertices[5], 1.0f / vertices[5].w);
     if (vertices[4].x < 0.0f && vertices[5].x < 0.0f) {
       continue;
     }
-    if (vertices[4].x > (f32)g_unk029f3f74 &&
-        vertices[5].x > (f32)g_unk029f3f74) {
+    if (vertices[4].x > (f32)PS2_REZ_W && vertices[5].x > (f32)PS2_REZ_W) {
       continue;
     }
     if (vertices[4].y < 0.0f && vertices[5].y < 0.0f) {
@@ -2522,7 +2533,7 @@ void FUN_007228d0(i32 paused) {
     vertices[4].y = vertices[6].y;
     vertices[4].z = vertices[6].z;
     vertices[4].w = 1.0f;
-    NuVec4MtxTransformVU0(&vertices[4], &vertices[4], &g_unk009a7050);
+    NuVec4MtxTransformVU0(&vertices[4], &vertices[4], &vpc_vport_mtx);
     width_scale = 1.0f / vertices[4].w;
     Unk_00691d80(&vertices[4], &vertices[4], width_scale);
     if (remaining < NuLgtLaserData[i].length) {
@@ -2571,7 +2582,7 @@ void FUN_007228d0(i32 paused) {
         vertices[5].z = vertices[7].z * next_fraction + vertices[6].z;
       }
       vertices[5].w = 1.0f;
-      NuVec4MtxTransformVU0(&vertices[5], &vertices[5], &g_unk009a7050);
+      NuVec4MtxTransformVU0(&vertices[5], &vertices[5], &vpc_vport_mtx);
       width_scale = 1.0f / vertices[5].w;
       Unk_00691d80(&vertices[5], &vertices[5], width_scale);
       if (remaining < NuLgtLaserData[i].length) {
@@ -2612,8 +2623,8 @@ void FUN_007228d0(i32 paused) {
         Unk029dcd34 *vertex = *g_unk029dcd34;
         vertex->u = tex_u[k];
         vertex->v = tex_v[k];
-        NuPrim2DAddXYZ(vertices[k].x * ((f32)g_unk009a1e40 / g_unk029f3f74),
-                       vertices[k].y * ((f32)g_unk009a1e44 / PS2_REZ_H),
+        NuPrim2DAddXYZ(vertices[k].x * ((f32)PS2_VREZ_W / PS2_REZ_W),
+                       vertices[k].y * ((f32)PS2_VREZ_H / PS2_REZ_H),
                        vertices[k].z);
       }
       NuPrimFlushCount();
@@ -2689,7 +2700,7 @@ void FUN_007233b0(i32 paused) {
     }
   }
   vertices = (NUVEC4 *)NuScratchAlloc128(0x80);
-  aspect = (f32)g_unk029f3f74 / PS2_REZ_H;
+  aspect = (f32)PS2_REZ_W / PS2_REZ_H;
 
   for (g = 0; g < 4; ++g) {
     if (counts[g] == 0) {
@@ -2759,8 +2770,7 @@ void FUN_007233b0(i32 paused) {
       if (vertices[4].x < 0.0f && vertices[5].x < 0.0f) {
         continue;
       }
-      if (vertices[4].x > (f32)g_unk029f3f74 &&
-          vertices[5].x > (f32)g_unk029f3f74) {
+      if (vertices[4].x > (f32)PS2_REZ_W && vertices[5].x > (f32)PS2_REZ_W) {
         continue;
       }
       if (vertices[4].y < 0.0f && vertices[5].y < 0.0f) {
@@ -2870,8 +2880,8 @@ void FUN_007233b0(i32 paused) {
           Unk029dcd34 *vertex = *g_unk029dcd34;
           vertex->u = tex_u[k];
           vertex->v = tex_v[k];
-          NuPrim2DAddXYZ(vertices[k].x * ((f32)g_unk009a1e40 / g_unk029f3f74),
-                         vertices[k].y * ((f32)g_unk009a1e44 / PS2_REZ_H),
+          NuPrim2DAddXYZ(vertices[k].x * ((f32)PS2_VREZ_W / PS2_REZ_W),
+                         vertices[k].y * ((f32)PS2_VREZ_H / PS2_REZ_H),
                          vertices[k].z);
         }
         NuPrimFlushCount();
@@ -3506,19 +3516,19 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
   FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
 }
 
-extern u32 g_unk029f4638;
-extern u32 g_unk029e3c58;
-extern void *g_unk029ee870;
+extern char *g_unk029f4638;
+extern u32 *g_unk029e3c58;
+extern i32 *g_unk029ee870;
 
 // FUNCTION: LEGOBATMAN 0x00725880
 void FUN_00725880(u32 *cursor, i32) {
-  g_unk029f4638 = (*cursor + 3) & ~3;
+  (*(u32 *)&g_unk029f4638) = (*cursor + 3) & ~3;
   *cursor = ((*cursor + 3) & ~3) + 0x3d860;
-  g_unk029e3c58 = (*cursor + 3) & ~3;
+  (*(u32 *)&g_unk029e3c58) = (*cursor + 3) & ~3;
   *cursor = ((*cursor + 3) & ~3) + 0x7d0;
-  g_unk029ee870 = (void *)((*cursor + 3) & ~3);
+  (*(void **)&g_unk029ee870) = (void *)((*cursor + 3) & ~3);
   *cursor = ((*cursor + 3) & ~3) + 0x7d0;
-  memset(g_unk029ee870, 0, 0x7d0);
+  memset(((void *)g_unk029ee870), 0, 0x7d0);
 }
 
 struct Unk726b80Vtx {
@@ -3586,8 +3596,8 @@ void FUN_00726b80(NUVEC *axes, NUMTX *matrix, NUVEC *offset, f32 near_value,
                                           axis[2].y * axis[2].y +
                                           axis[2].z * axis[2].z));
   if (g_unk029f463c < 250) {
-    ((u32 *)g_unk029e3c58)[g_unk029f463c] = g_unk029f4634;
-    ((u32 *)g_unk029ee870)[g_unk029f463c] = 8;
+    ((u32 *)((u32)g_unk029e3c58))[g_unk029f463c] = g_unk029f4634;
+    ((u32 *)((void *)g_unk029ee870))[g_unk029f463c] = 8;
     g_unk029f463c++;
   }
   for (i = 0; i < 8; i++) {
@@ -3641,24 +3651,24 @@ void FUN_00726b80(NUVEC *axes, NUMTX *matrix, NUVEC *offset, f32 near_value,
     v[3].x = second->x + offset->x * 5.0;
     v[3].y = second->y + offset->y * 5.0;
     v[3].z = second->z + offset->z * 5.0;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634].x = v[0].x;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634].y = v[0].y;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634].z = v[0].z;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 1].x = v[2].x;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 1].y = v[2].y;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 1].z = v[2].z;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 2].x = v[3].x;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 2].y = v[3].y;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 2].z = v[3].z;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 3].x = v[0].x;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 3].y = v[0].y;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 3].z = v[0].z;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 4].x = v[3].x;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 4].y = v[3].y;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 4].z = v[3].z;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 5].x = second->x;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 5].y = second->y;
-    (*(Unk726b80Vtx **)&g_unk029f4638)[g_unk029f4634 + 5].z = second->z;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634].x = v[0].x;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634].y = v[0].y;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634].z = v[0].z;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 1].x = v[2].x;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 1].y = v[2].y;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 1].z = v[2].z;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 2].x = v[3].x;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 2].y = v[3].y;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 2].z = v[3].z;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 3].x = v[0].x;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 3].y = v[0].y;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 3].z = v[0].z;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 4].x = v[3].x;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 4].y = v[3].y;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 4].z = v[3].z;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 5].x = second->x;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 5].y = second->y;
+    (*(Unk726b80Vtx **)(u32 *)&g_unk029f4638)[g_unk029f4634 + 5].z = second->z;
     g_unk029f4634 += 6;
   }
 }
@@ -3686,8 +3696,8 @@ void FUN_007258f0(Unk7258f0Cyl *cylinder, NUMTX *matrix, NUVEC *offset) {
 
   if (*(u8 *)cylinder & 1) {
     if (count < 250) {
-      ((u32 *)g_unk029e3c58)[g_unk029f463c] = g_unk029f4634;
-      ((u32 *)g_unk029ee870)[g_unk029f463c] = 10;
+      ((u32 *)((u32)g_unk029e3c58))[g_unk029f463c] = g_unk029f4634;
+      ((u32 *)((void *)g_unk029ee870))[g_unk029f463c] = 10;
       g_unk029f463c++;
     }
     v[4].x = cylinder->centre[0];
@@ -3861,30 +3871,30 @@ void FUN_007258f0(Unk7258f0Cyl *cylinder, NUMTX *matrix, NUVEC *offset) {
       v[3].x = v[1].x + offset->x * 5.0;
       v[3].y = v[1].y + offset->y * 5.0;
       v[3].z = v[1].z + offset->z * 5.0;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].x = v[0].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].y = v[0].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].z = v[0].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].x = v[2].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].y = v[2].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].z = v[2].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].x = v[3].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].y = v[3].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].z = v[3].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].x = v[0].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].y = v[0].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].z = v[0].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].x = v[3].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].y = v[3].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].z = v[3].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].x = v[1].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].y = v[1].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].z = v[1].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].x = v[0].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].y = v[0].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].z = v[0].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].x = v[2].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].y = v[2].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].z = v[2].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].x = v[3].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].y = v[3].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].z = v[3].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].x = v[0].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].y = v[0].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].z = v[0].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].x = v[3].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].y = v[3].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].z = v[3].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].x = v[1].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].y = v[1].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].z = v[1].z;
       g_unk029f4634 += 6;
     }
   } else {
     if (count < 250) {
-      ((u32 *)g_unk029e3c58)[g_unk029f463c] = g_unk029f4634;
-      ((u32 *)g_unk029ee870)[g_unk029f463c] = 4;
+      ((u32 *)((u32)g_unk029e3c58))[g_unk029f463c] = g_unk029f4634;
+      ((u32 *)((void *)g_unk029ee870))[g_unk029f463c] = 4;
       g_unk029f463c++;
     }
     v[4].x = cylinder->centre[0];
@@ -3988,24 +3998,24 @@ void FUN_007258f0(Unk7258f0Cyl *cylinder, NUMTX *matrix, NUVEC *offset) {
       v[3].x = v[1].x + offset->x * 5.0;
       v[3].y = v[1].y + offset->y * 5.0;
       v[3].z = v[1].z + offset->z * 5.0;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].x = v[0].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].y = v[0].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].z = v[0].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].x = v[2].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].y = v[2].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].z = v[2].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].x = v[3].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].y = v[3].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].z = v[3].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].x = v[0].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].y = v[0].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].z = v[0].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].x = v[3].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].y = v[3].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].z = v[3].z;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].x = v[1].x;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].y = v[1].y;
-      ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].z = v[1].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].x = v[0].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].y = v[0].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].z = v[0].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].x = v[2].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].y = v[2].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].z = v[2].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].x = v[3].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].y = v[3].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].z = v[3].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].x = v[0].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].y = v[0].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].z = v[0].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].x = v[3].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].y = v[3].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].z = v[3].z;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].x = v[1].x;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].y = v[1].y;
+      ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].z = v[1].z;
       g_unk029f4634 += 6;
     }
   }
@@ -4038,8 +4048,8 @@ void FUN_007272d0(NUMTX *matrix, Unk7272d0Face *face, NUVEC4 *verts,
       cursor = verts;
       u32 slot = g_unk029f463c;
       if (slot < 250) {
-        ((u32 *)g_unk029e3c58)[g_unk029f463c] = g_unk029f4634;
-        ((u32 *)g_unk029ee870)[g_unk029f463c] = face->count;
+        ((u32 *)((u32)g_unk029e3c58))[g_unk029f463c] = g_unk029f4634;
+        ((u32 *)((void *)g_unk029ee870))[g_unk029f463c] = face->count;
         g_unk029f463c++;
       }
       for (j = face->count; j > 0; j--) {
@@ -4063,24 +4073,24 @@ void FUN_007272d0(NUMTX *matrix, Unk7272d0Face *face, NUVEC4 *verts,
         f32 lz = light->z;
         v[3].z = v[1].z + lz;
         v[3].w = 1.0f;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].x = v[0].x;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].y = v[0].y;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 0].z = v[0].z;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].x = v[2].x;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].y = v[2].y;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 1].z = v[2].z;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].x = v[3].x;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].y = v[3].y;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 2].z = v[3].z;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].x = v[0].x;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].y = v[0].y;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 3].z = v[0].z;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].x = v[3].x;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].y = v[3].y;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 4].z = v[3].z;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].x = v[1].x;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].y = v[1].y;
-        ((Unk726b80Vtx *)g_unk029f4638)[g_unk029f4634 + 5].z = v[1].z;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].x = v[0].x;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].y = v[0].y;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 0].z = v[0].z;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].x = v[2].x;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].y = v[2].y;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 1].z = v[2].z;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].x = v[3].x;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].y = v[3].y;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 2].z = v[3].z;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].x = v[0].x;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].y = v[0].y;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 3].z = v[0].z;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].x = v[3].x;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].y = v[3].y;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 4].z = v[3].z;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].x = v[1].x;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].y = v[1].y;
+        ((Unk726b80Vtx *)((u32)g_unk029f4638))[g_unk029f4634 + 5].z = v[1].z;
         g_unk029f4634 += 6;
         cursor++;
       }

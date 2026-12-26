@@ -217,8 +217,9 @@ static void ParseFlagOnOff(FlagTarget *t, u32 mask, NUFPAR *parser) {
 #include <stdlib.h>
 
 struct APIDEBRISSYS_s;
+struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00ab057c
-extern i32 perm_debrissys;
+extern APIDEBRISSYS_s *perm_debrissys;
 // GLOBAL: LEGOBATMAN 0x00aca1e8
 extern u32 g_unkaca1e8;
 
@@ -288,9 +289,9 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
     }
     if (NuStrICmp(parser->word_buf, "deb_name") == 0) {
       if (NuFParGetWord(parser) != 0) {
-        if (perm_debrissys != 0) {
+        if (((i32)perm_debrissys) != 0) {
           effect->debris_id = (i16)FindGameDebris(
-              (APIDEBRISSYS_s *)perm_debrissys, parser->word_buf);
+              (APIDEBRISSYS_s *)((i32)perm_debrissys), parser->word_buf);
         } else {
           effect->debris_id = -1;
         }
@@ -479,7 +480,8 @@ struct CCTab00621e10 {
   i32 f0;
   u32 flags;
 };
-extern CCTab00621e10 *g_unk00942cb0;
+struct ACTIONINFO_s;
+extern ACTIONINFO_s *g_unk00942cb0;
 struct CCCharacter_s;
 CCCharacter_s *g_unk00acb860;
 extern CCEntry00621e10 *g_unk00acb870;
@@ -498,7 +500,7 @@ static __inline CCEntry00621e10 *CCEntries00621e10() {
 
 // FUNCTION: LEGOBATMAN 0x00621e10
 static void FUN_00621e10(CCEntry00621e10 *src, char *name) {
-  g_unk00942cb0[*(i16 *)((char *)src + 8)].flags |= 0x40000;
+  ((CCTab00621e10 *)g_unk00942cb0)[*(i16 *)((char *)src + 8)].flags |= 0x40000;
   if (g_unk00acb874 & 0x40) {
     g_unk00acb87c += NuStrLen(name) + 1;
     NuStrCpy(g_unk00acb894[g_unk00acb888], name);
@@ -2271,8 +2273,8 @@ struct TRANSFORMATRONTYPE_s {
   u32 pad4;
 };
 
-// GLOBAL: LEGOBATMAN 0x00ac73b8
 struct TRANSFORM_TYPE_s;
+// GLOBAL: LEGOBATMAN 0x00ac73b8
 extern TRANSFORM_TYPE_s *TransformTypes;
 
 // FUNCTION: LEGOBATMAN 0x00627240
@@ -2732,7 +2734,8 @@ void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2) {
   }
 }
 
-extern CHARCONFIG_RUNTIME_s *GCDataList;
+struct GAMECHARACTERDATA_s;
+extern GAMECHARACTERDATA_s *GCDataList;
 
 #include <stddef.h>
 
@@ -2760,13 +2763,13 @@ void CharConfig_CalculateJumpStats(float jump_speed, float gravity,
 // FUNCTION: LEGOBATMAN 0x006289f0
 void CharConfig_SetGCDataFlagsOnAll(u32 flags) {
   for (i32 i = 0; i < CHARCOUNT; i++)
-    GCDataList[i].gcdata_flags |= flags;
+    ((CHARCONFIG_RUNTIME_s *)GCDataList)[i].gcdata_flags |= flags;
 }
 
 // FUNCTION: LEGOBATMAN 0x00628a30
 void CharConfig_ClearGCDataFlagsOnAll(u32 flags) {
   for (i32 i = 0; i < CHARCOUNT; i++)
-    GCDataList[i].gcdata_flags &= ~flags;
+    ((CHARCONFIG_RUNTIME_s *)GCDataList)[i].gcdata_flags &= ~flags;
 }
 
 struct CCAnim00628a70 {
@@ -2832,8 +2835,9 @@ struct CCState00628a70 {
 #define CCS (*(CCState00628a70 *)&g_unk00acb860)
 
 struct CharData00629270;
-extern CharData00629270 *CDataList;
-#define CCDATA ((CCData00628a70 *)CDataList)
+struct CHARACTERDATA_s;
+extern CHARACTERDATA_s *CDataList;
+#define CCDATA ((CCData00628a70 *)((CharData00629270 *)CDataList))
 
 // GLOBAL: LEGOBATMAN 0x00a98558
 extern char MiniBuffer[];
@@ -3391,11 +3395,15 @@ struct CharSys00629270 {
   char pad0[0x1c];
   i16 *playermodelids;
 };
-extern CharData00629270 *CDataList;
-extern CharSys00629270 *apicharsys;
+struct CHARACTERDATA_s;
+extern CHARACTERDATA_s *CDataList;
+struct APICHARSYS_s;
+extern APICHARSYS_s *apicharsys;
 extern variptr_u superbuffer_end;
-extern variptr_u things_buffer;
-extern variptr_u things_buffer_end;
+union variptr_u;
+extern variptr_u permbuffer_ptr;
+union variptr_u;
+extern variptr_u permbuffer_end;
 extern i32 g_unk00963fc4;
 extern i32 g_unk00acd754;
 
@@ -3426,13 +3434,14 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
   } else {
     pak = NULL;
   }
-  CharData00629270 *character = CDataList;
+  CharData00629270 *character = ((CharData00629270 *)CDataList);
   for (i32 id = 0; id < CHARCOUNT; ++id, ++character) {
     i32 item;
     i32 result;
     i32 end;
     char saved;
-    if (permanent == 0 && apicharsys->playermodelids[id] == -1) {
+    if (permanent == 0 &&
+        ((CharSys00629270 *)apicharsys)->playermodelids[id] == -1) {
       continue;
     }
     NuStrCpy(path, "chars\\");
@@ -3482,8 +3491,8 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
             }
           }
           if (size > 0) {
-            FUN_00628a70(id, redirect_id, NULL, NULL, &things_buffer,
-                         &things_buffer_end, 1, ConfigBuffer, size, 0,
+            FUN_00628a70(id, redirect_id, NULL, NULL, &permbuffer_ptr,
+                         &permbuffer_end, 1, ConfigBuffer, size, 0,
                          game_keywords);
           }
         } else {
@@ -3496,8 +3505,8 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
       }
     } else {
       if (permanent != 0) {
-        result = FUN_00628a70(id, -1, directory, filename, &things_buffer,
-                              &things_buffer_end, 1, NULL, 0, 1, game_keywords);
+        result = FUN_00628a70(id, -1, directory, filename, &permbuffer_ptr,
+                              &permbuffer_end, 1, NULL, 0, 1, game_keywords);
       } else {
         result = FUN_00628a70(id, -1, directory, filename, NULL, NULL, 0, NULL,
                               0, 1, game_keywords);
@@ -3521,13 +3530,13 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
         continue;
       }
       g_unk00acd754 = 1;
-      FUN_00628a70(id, redirect_id, NULL, NULL, &things_buffer,
-                   &things_buffer_end, 0, ConfigBuffer, size, 0, game_keywords);
+      FUN_00628a70(id, redirect_id, NULL, NULL, &permbuffer_ptr,
+                   &permbuffer_end, 0, ConfigBuffer, size, 0, game_keywords);
     } else {
       g_unk00acd754 = 1;
       if (permanent != 0) {
-        FUN_00628a70(id, redirect_id, directory, filename, &things_buffer,
-                     &things_buffer_end, 1, NULL, 0, 0, game_keywords);
+        FUN_00628a70(id, redirect_id, directory, filename, &permbuffer_ptr,
+                     &permbuffer_end, 1, NULL, 0, 0, game_keywords);
       } else {
         FUN_00628a70(id, redirect_id, directory, filename, NULL, NULL, 0, NULL,
                      0, 0, game_keywords);

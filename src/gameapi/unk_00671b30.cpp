@@ -672,7 +672,7 @@ char *CustomiserInternal::MenuGetItemName(MenuItemType type) {
 }
 
 extern char g_flag_00aca818;
-extern char g_flag_00aca819;
+extern u8 HubMissionActive1;
 
 struct Unk672870Vec {
   f32 x, y, z, w;
@@ -680,7 +680,8 @@ struct Unk672870Vec {
 struct __declspec(align(16)) Unk672870Al {
   f32 x, y, z, w;
 };
-extern char *GameCam;
+struct GAMECAMERA_s;
+extern GAMECAMERA_s *GameCam;
 
 // FUNCTION: LEGOBATMAN 0x00672870
 void CustomiserInternal::FUN_00672870(Unk672870Vec *pos, Unk672870Vec *fwd,
@@ -688,9 +689,9 @@ void CustomiserInternal::FUN_00672870(Unk672870Vec *pos, Unk672870Vec *fwd,
   Unk672870Al v[2];
   Unk672870Al &r = v[0];
   Unk672870Al &t = v[1];
-  t.x = *(f32 *)(GameCam + 0x11c);
-  t.y = *(f32 *)(GameCam + 0x120);
-  t.z = *(f32 *)(GameCam + 0x124);
+  t.x = *(f32 *)(((char *)GameCam) + 0x11c);
+  t.y = *(f32 *)(((char *)GameCam) + 0x120);
+  t.z = *(f32 *)(((char *)GameCam) + 0x124);
   r.x = t.x - pos->x;
   r.y = t.y - pos->y;
   r.z = t.z - pos->z;
@@ -755,12 +756,12 @@ void CustomiserInternal::FUN_00672980(Unk672870Vec *pos, f32 value, i32 count) {
 // FUNCTION: LEGOBATMAN 0x00672ad0
 void Unk672460View::GetModes(i32 *a, i32 *b) {
   if (g_flag_00aca818) {
-    if (!g_flag_00aca819) {
+    if (!((char)HubMissionActive1)) {
       *a = 0;
       *b = 1;
       return;
     }
-  } else if (g_flag_00aca819) {
+  } else if (((char)HubMissionActive1)) {
     *a = 1;
     *b = 1;
     return;
@@ -793,7 +794,8 @@ static __declspec(noinline) i32 FUN_00672b50(i32 index) {
 // in this file.
 i32 Unk_InlineUser_00672b50(i32 *p) { return FUN_00672b50(p[0]); }
 
-extern char *Game_AreaSave;
+struct AREASAVE_s;
+extern AREASAVE_s *Game_AreaSave;
 
 struct Unk672c00View {
   char pad0[0x12];
@@ -848,10 +850,10 @@ i32 Unk672b80View::Exists(i32 a, i32 b) {
 
 // FUNCTION: LEGOBATMAN 0x00672c00
 i32 Cls00672d90::Check(Unk672c00View *p) {
-  if (p->mode28 == 1 && !AllMiniKitsDone(Game_AreaSave, 0x4000)) {
+  if (p->mode28 == 1 && !AllMiniKitsDone(((char *)Game_AreaSave), 0x4000)) {
     return 0;
   }
-  if (p->mode28 == 2 && !AllMiniKitsDone(Game_AreaSave, 0x8000)) {
+  if (p->mode28 == 2 && !AllMiniKitsDone(((char *)Game_AreaSave), 0x8000)) {
     return 0;
   }
   if ((p->flags12 & 0x180) && !Game_100PercentComplete()) {
@@ -886,7 +888,8 @@ struct Cd00672ed0 {
   i16 s16;
   char pad18[0x48 - 0x18];
 };
-extern Cd00672ed0 *CDataList;
+struct CHARACTERDATA_s;
+extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x00672c60
 i32 CustomiserInternal::FindSetFromName(char *name) {
@@ -996,7 +999,7 @@ i32 Unk672310View::GetCharacterIcon(i32 x) {
     }
   }
   if (v != -1) {
-    return CDataList[v].s16;
+    return ((Cd00672ed0 *)CDataList)[v].s16;
   }
   return g_unk009631b8;
 }
@@ -1206,11 +1209,11 @@ void Cls00673370::Fn() {
   fb8 = 0;
   fbc = 0;
   if (g_flag_00aca818 != 0) {
-    if (g_flag_00aca819 != 0) {
+    if (((char)HubMissionActive1) != 0) {
       goto set;
     }
   } else {
-    if (g_flag_00aca819 == 0) {
+    if (((char)HubMissionActive1) == 0) {
     set:
       fb4 = 0;
     }
@@ -1252,7 +1255,7 @@ void CustomiserInternal::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type,
   __declspec(align(16)) f32 m3[16];
   nuhspecial_s h;
   char name[32];
-  NuMtxCopyInline(cam, (f32 *)(GameCam + 0xb8));
+  NuMtxCopyInline(cam, (f32 *)(((char *)GameCam) + 0xb8));
   NuMtxSetTransInline(cam, g_unk00968670);
   i32 none = 0;
   if (type < 11) {
@@ -1290,9 +1293,9 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 struct GameObject_s;
 char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
                       i32 use_file_name);
-extern f32 g_unk00943814;
-extern f32 g_unk00943808;
-extern f32 g_unk00943810;
+extern f32 ICONX;
+extern f32 STATSPOSY;
+extern f32 MissionPlayerIconSize;
 extern char *g_unk00936e70;
 extern i32 g_unk009631a8;
 extern i32 menu_flash;
@@ -1300,10 +1303,10 @@ extern char *g_unk00960894;
 
 // FUNCTION: LEGOBATMAN 0x00673610
 void CustomiserInternal::MenuDrawNames() {
-  static f32 sx = g_unk00943814 - 0.1f;
-  static f32 sy = -g_unk00943808;
-  static f32 sx2 = g_unk00943814;
-  static f32 sy2 = -g_unk00943808;
+  static f32 sx = ICONX - 0.1f;
+  static f32 sy = -STATSPOSY;
+  static f32 sx2 = ICONX;
+  static f32 sy2 = -STATSPOSY;
   f32 scale = 0.5f;
   static f32 sc = scale * 0.75f;
   i32 red[2] = {0, 0x7f};
@@ -1376,8 +1379,8 @@ void CustomiserInternal::MenuDrawNames() {
       }
     }
     f32 alpha = (1.0f - f18[pl]) * f28;
-    DrawPanel3DObject(px, sy2, 1.0f, g_unk00943810, g_unk00943810,
-                      g_unk00943810, 0, 0, 0,
+    DrawPanel3DObject(px, sy2, 1.0f, MissionPlayerIconSize,
+                      MissionPlayerIconSize, MissionPlayerIconSize, 0, 0, 0,
                       (nuhspecial_s *)(g_unk009631a8 * 0x10 +
                                        *(i32 *)(g_unk00960894 + 0x2b04)),
                       0, alpha);
@@ -1387,7 +1390,8 @@ void CustomiserInternal::MenuDrawNames() {
         sel++;
       }
       DrawPanel3DObject(
-          px, sy2, 1.0f, g_unk00943810, g_unk00943810, g_unk00943810, 0, 0, 0,
+          px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
+          MissionPlayerIconSize, 0, 0, 0,
           (nuhspecial_s *)(sel * 0x10 + *(i32 *)(g_unk00960894 + 0x2b04)), 0,
           alpha);
     }
@@ -1421,8 +1425,8 @@ void Cls00673be0::Fn(i32 a) {
   dst[0] = src[0];
   dst[1] = src[1];
   dst[2] = src[2];
-  pos.x = *(f32 *)(GameCam + 0x11c);
-  pos.z = *(f32 *)(GameCam + 0x124);
+  pos.x = *(f32 *)(((char *)GameCam) + 0x11c);
+  pos.z = *(f32 *)(((char *)GameCam) + 0x124);
   Unk672870Al dir;
   dir.x = pos.x - p0.x;
   dir.z = pos.z - p0.z;
@@ -1511,7 +1515,7 @@ void Customiser006101c0::FUN_00674010(i32 i) {
     f7c = (f7c + 1) % 2;
     FUN_00672490(0, 0xd);
     FUN_00672490(1, 0xd);
-    GameCam_Blend((GAMECAMERA_s *)GameCam, 1.0f, 0.0f, 1);
+    GameCam_Blend((GAMECAMERA_s *)((char *)GameCam), 1.0f, 0.0f, 1);
     NewBuzzFrames(**(nupad_s ***)((char *)Player[i] + 0x112c), 1, 0);
     break;
   case 14:
@@ -1643,13 +1647,13 @@ void Cls00674230::Fn(i32 i, i32 d) {
 }
 
 extern f32 g_unk00ad29f4[8];
-extern u32 g_unk0095f72c;
+extern i32 g_unk0095f72c;
 extern u32 g_unk0095f740;
 extern u32 g_unk0095f744;
 extern u32 g_unk0095f748;
 extern u32 g_unk0095f74c;
-extern u32 g_unk0095f778;
-extern u32 g_unk0095f77c;
+extern i32 g_unk0095f778;
+extern i32 g_unk0095f77c;
 
 struct Cls00674420 {
   char pad0[0x6c];
@@ -1675,7 +1679,7 @@ static __inline i32 Unk_Slot00674420(i32 k, i32 solo) {
 
 // FUNCTION: LEGOBATMAN 0x00674420
 void Cls00674420::Fn() {
-  u32 held = g_unk0095f72c;
+  u32 held = ((u32)g_unk0095f72c);
   g_unk00ad29f4[7] = 0.0f;
   g_unk00ad29f4[6] = 0.0f;
   g_unk00ad29f4[5] = 0.0f;
@@ -1701,12 +1705,12 @@ void Cls00674420::Fn() {
         ((Cls00674140 *)this)->Fn(sl, -1);
       } else if ((a & g_unk0095f74c) != 0 || (b & g_unk0095f74c) != 0) {
         ((Cls00674140 *)this)->Fn(sl, 1);
-      } else if ((g_unk0095f778 & GamePad[k].buttons_pressed) != 0) {
+      } else if ((((u32)g_unk0095f778) & GamePad[k].buttons_pressed) != 0) {
         ((Customiser006101c0 *)this)->FUN_00674010(sl);
       } else if ((held & GamePad[k].buttons_pressed) != 0 &&
                  Customiser_GetSlotState_00610300(sl) == 0 && f6c[sl] == 0.0f) {
         fc8[sl] = 1;
-      } else if ((GamePad[k].buttons_pressed & g_unk0095f77c) != 0) {
+      } else if ((GamePad[k].buttons_pressed & ((u32)g_unk0095f77c)) != 0) {
         if (Customiser_GetSlotState_00610300(sl) == 1) {
           Unk_0060ff20(sl, 0);
         } else {

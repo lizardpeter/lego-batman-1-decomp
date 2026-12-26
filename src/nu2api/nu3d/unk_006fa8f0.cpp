@@ -198,7 +198,7 @@ extern u8 g_unk0094c099;
 // GLOBAL: LEGOBATMAN 0x0094c09a
 extern u8 g_unk0094c09a;
 // GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_unk0094c0a4;
+extern u8 g_shadowsEnabled;
 // GLOBAL: LEGOBATMAN 0x0094c0a8
 extern i32 g_unk0094c0a8;
 // GLOBAL: LEGOBATMAN 0x0094c0ac
@@ -243,8 +243,9 @@ extern void (*g_unk029dcd08)(void);
 extern i32 g_unk029dcac4;
 // GLOBAL: LEGOBATMAN 0x029ee87c
 extern i32 g_unk029ee87c;
+union variptr_u;
 // GLOBAL: LEGOBATMAN 0x029f3d18
-extern VARIPTR *g_unk029f3d18;
+extern variptr_u *NuDisplayListStreamCursor;
 // GLOBAL: LEGOBATMAN 0x00b05ffc
 extern char g_unk00b05ffc[];
 // GLOBAL: LEGOBATMAN 0x029f3f80
@@ -349,7 +350,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     if (!(NuPostEffectIsInitialised(8) && g_unk0094c09a && g_unk0094c099))
       s->filterac[0] = 0;
     if (!(NuPostEffectIsInitialised(0x20) &&
-          (g_unk0094c0a4 || g_unk0094c0ac == 2)))
+          (g_shadowsEnabled || g_unk0094c0ac == 2)))
       s->filter3c[0] = 0;
     if (!(NuPostEffectIsInitialised(0x80) && g_unk0094c0b2 && g_unk0094c0b1))
       s->filter18c[0] = 0;
@@ -591,7 +592,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   NuPostFiltersResetAll();
   Unk_007207c0();
   FUN_007216d0();
-  g_unk029f3d18 = (VARIPTR *)g_unk00b05ffc;
+  NuDisplayListStreamCursor = (VARIPTR *)g_unk00b05ffc;
   g_unk029ee87c = g_unk029dcac4;
   if (!g_unk029f3f84)
     g_unk029f3f80++;
@@ -681,8 +682,8 @@ static DebrisPacket *NuDebrisCurrentPacket = 0;
 extern DebrisPartHeader *NuDebrisLastHeader;
 // GLOBAL: LEGOBATMAN 0x02996158
 extern Unk_VtObj2 *NuDebrisVertexBuffers[];
-// GLOBAL: LEGOBATMAN 0x029f3d18
-extern VARIPTR *g_unk029f3d18;
+union variptr_u;
+extern variptr_u *NuDisplayListStreamCursor;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (NuRndrParticleGroup)
 // FUNCTION: LEGOBATMAN 0x006fb1e0
@@ -724,8 +725,9 @@ void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
         -(camera.mtx.m30 * camera.mtx.m20 + camera.mtx.m31 * camera.mtx.m21 +
           camera.mtx.m32 * camera.mtx.m22);
     header->last_render_time = time;
-    g_unk029f3d18->addr = (g_unk029f3d18->addr + 15) & ~15;
-    buffer = g_unk029f3d18;
+    NuDisplayListStreamCursor->addr =
+        (NuDisplayListStreamCursor->addr + 15) & ~15;
+    buffer = NuDisplayListStreamCursor;
     NuDebrisCurrentPacket = (DebrisPacket *)buffer->void_ptr;
     buffer->addr += sizeof(DebrisPacket);
     NuDebrisCurrentPacket->use_system_memory = NuDebrisUseSystemMemory;

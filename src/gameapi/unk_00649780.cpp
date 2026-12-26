@@ -1028,7 +1028,7 @@ extern nuvec_s g_unk0095fd20;
 // GLOBAL: LEGOBATMAN 0x00960dac
 extern i32 g_unk00960dac;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s g_unk00ab056c;
 // GLOBAL: LEGOBATMAN 0x00ab08a4
@@ -1088,7 +1088,7 @@ void FUN_0064b630(char *o, i32 jump) {
       *(f32 *)(o + 0x1270) >= 0.25f && g_unk00ab08a4 && g_unk00ab08a4(o) &&
       g_unk00ab08a8 && g_unk00ab08a8(o))
     *(u32 *)(o + 0x130c) |= 0x1000000;
-  if ((*(u32 *)(*(char **)(o + 0x112c) + 8) & g_unk0095f730) &&
+  if ((*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)g_unk0095f730)) &&
       !((i8) * (u8 *)(o + 0x9db) == g_unk009604ec &&
         ((g_unk00961a88 != -1 && *(i16 *)(o + 0x9d0) == g_unk00961a88) ||
          (LEGOACT_FALL != -1 && *(i16 *)(o + 0x9d0) == LEGOACT_FALL)))) {

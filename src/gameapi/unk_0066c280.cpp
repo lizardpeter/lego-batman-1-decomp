@@ -316,7 +316,7 @@ void Teleports_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
 // GLOBAL: LEGOBATMAN 0x00967f30
-extern nuvec_s g_unk00967f30;
+nuvec_s g_unk00967f30 = {0.0f, 0.2515f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 
@@ -507,7 +507,8 @@ extern i32 g_unk00960544;
 extern i32 g_unk009cabf4;
 extern f32 FRAMETIME;
 extern i32 HIGHGAMEOBJECT;
-extern char *GAMEOBJECTS_unk;
+struct GameObject_s;
+extern GameObject_s *Obj;
 extern "C++" u16 SeekRot(u16 cur, u16 tgt, f32 rate);
 extern f32 SeekLinearF(f32 cur, f32 tgt, f32 step);
 
@@ -530,7 +531,7 @@ void FUN_0066cfc0(WORLDINFO_s *world) {
       if (g_unk00960544 != -1 && t->active) {
         i32 k;
         for (k = 0; k < HIGHGAMEOBJECT; k++) {
-          char *o = GAMEOBJECTS_unk + k * 0x1648;
+          char *o = ((char *)Obj) + k * 0x1648;
           if ((o[0x1fc] & 1) && o[0x9db] == g_unk00960544)
             break;
         }

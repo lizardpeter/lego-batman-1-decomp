@@ -39,9 +39,9 @@ f32 memcard_loadresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73d4
 f32 memcard_savemessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73e8
-extern f32 memcard_saveresult_delay;
+f32 memcard_saveresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad7398
-extern f32 memcard_autosavepredelay;
+f32 memcard_autosavepredelay;
 // GLOBAL: LEGOBATMAN 0x00ad739c
 extern f32 memcard_autosavepostdelay;
 // GLOBAL: LEGOBATMAN 0x00ad73a0
@@ -69,7 +69,7 @@ i32 memcard_justformatted;
 // GLOBAL: LEGOBATMAN 0x00ad3434
 extern i32 saveload_autosavedisabled;
 // GLOBAL: LEGOBATMAN 0x00ad7394
-extern i32 memcard_autosavestarted;
+i32 memcard_autosavestarted;
 // GLOBAL: LEGOBATMAN 0x00ad738c
 extern i32 memcard_savefailed;
 // GLOBAL: LEGOBATMAN 0x00ad7390
@@ -140,7 +140,7 @@ extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
 extern u8 MENUENTRYB;
 // GLOBAL: LEGOBATMAN 0x0099e474
-extern char *apitxt_NEWSAVE;
+extern u16 *apitxt_NEWSAVE;
 // GLOBAL: LEGOBATMAN 0x00ad7304
 extern i32 MenuA;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
@@ -154,17 +154,17 @@ extern u8 MENUNORMALR;
 // GLOBAL: LEGOBATMAN 0x0099e3d1
 extern u8 MENUNORMALG;
 // GLOBAL: LEGOBATMAN 0x0099e418
-extern char *apitxt_SLOT;
+extern u16 *apitxt_SLOT;
 // GLOBAL: LEGOBATMAN 0x0099e41c
-extern char *apitxt_PRESENT;
+extern u16 *apitxt_PRESENT;
 // GLOBAL: LEGOBATMAN 0x00969014
 extern i32 saveload_freespace;
 // GLOBAL: LEGOBATMAN 0x0099efdc
-extern i32 SAVESIZE_ADDITIONAL;
+i32 SAVESIZE_ADDITIONAL = 3;
 // GLOBAL: LEGOBATMAN 0x0099e420
 extern char *apitxt_EMPTY;
 // GLOBAL: LEGOBATMAN 0x0099e424
-extern char *apitxt_NOSPACE;
+extern u16 *apitxt_NOSPACE;
 // GLOBAL: LEGOBATMAN 0x00ad7354
 extern u8 MENUWARNB;
 // GLOBAL: LEGOBATMAN 0x00ad7353
@@ -258,13 +258,13 @@ i32 ChecksumSaveData(void *buffer, i32 size) {
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 typedef struct vufnt_s VUFNT;
 
-extern struct vufnt_s *QFont3D;
+struct vufnt_s *QFont3D;
 
-extern struct vufnt_s *QFont2DZ;
+struct vufnt_s *QFont2DZ;
 
 void NuQFntDestroy(VUFNT *);
 
-extern struct vufnt_s *QFont2DLower;
+struct vufnt_s *QFont2DLower;
 
 i32 memcard_autosave = 0;
 
@@ -494,7 +494,7 @@ extern "C" i32 TriggerAutoSave(void) {
   return 0;
 }
 
-extern void (*buttonmapfn)(char *, char *);
+void (*buttonmapfn)(char *, char *);
 extern "C" i32 PcInput_GetCtrlInputString(int pad, int ctrl, char *out);
 
 i32 g_unk00ad746c;
@@ -542,11 +542,12 @@ extern "C" void Text3DStringEncodeEx(unsigned char *source, u16 *destination,
 
 // FUNCTION: LEGOBATMAN 0x006c1e50
 extern VUFNT *SmartTextFont;
-extern void *g_unk00ad7434;
+struct vufnt_s;
+vufnt_s *QFont2D;
 extern "C" void Text3DStringEncode(char *source, u16 *destination) {
   void *font = SmartTextFont;
   if (font == 0) {
-    font = g_unk00ad7434;
+    font = ((void *)QFont2D);
   }
   Text3DStringEncodeEx((u8 *)source, destination, (vufnt_s *)font);
 }
@@ -642,11 +643,12 @@ void TextDecodeCodeword(char *source, char *destination) {
 i32 g_unk00ad7470;
 
 extern VUFNT *SmartTextFont;
-extern void *g_unk00ad7434;
+struct vufnt_s;
+extern vufnt_s *QFont2D;
 void *g_unk00ad744c;
 f32 g_unk0099f02c = 1.0f;
-extern f32 g_unk0099eff0;
-extern f32 g_unk0099efec;
+f32 QFONTSCALEY = 1.0f;
+f32 QFONTSCALEX = 1.0f;
 struct Fnt006c2370 {
   char pad0[0x14];
   f32 f14;
@@ -721,7 +723,7 @@ extern "C" void TextDecode(char *text, u8 *destination) {
 // FUNCTION: LEGOBATMAN 0x006c2370
 f32 FUN_006c2370(void *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, u32 colour,
                  i32 flag) {
-  void *base = SmartTextFont ? SmartTextFont : g_unk00ad7434;
+  void *base = SmartTextFont ? SmartTextFont : ((void *)QFont2D);
   void *font;
   f32 relative_scale;
   u16 encoded[512];
@@ -731,12 +733,12 @@ f32 FUN_006c2370(void *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, u32 colour,
                      ((Fnt006c2370 *)g_unk00ad744c)->f14 * g_unk0099f02c;
     font = g_unk00ad744c;
   } else {
-    font = SmartTextFont ? SmartTextFont : g_unk00ad7434;
+    font = SmartTextFont ? SmartTextFont : ((void *)QFont2D);
     relative_scale = 1.0f;
   }
   NuQFntSet((VUFNT *)font);
-  NuQFntSetScale((VUFNT *)font, sx * g_unk0099efec * relative_scale,
-                 sy * g_unk0099eff0 * relative_scale);
+  NuQFntSetScale((VUFNT *)font, sx * QFONTSCALEX * relative_scale,
+                 sy * QFONTSCALEY * relative_scale);
   Text3DStringEncodeEx((u8 *)text, encoded, (vufnt_s *)font);
   width = NuQFntPrintLenW((QFntViewUnk *)font, encoded);
   NuQFntSetColour((VUFNT *)font, colour);
@@ -769,11 +771,11 @@ i32 Unk0099f024 = 1;
 // GLOBAL: LEGOBATMAN 0x0099f020
 u32 Unk0099f020 = 0x80808080;
 // GLOBAL: LEGOBATMAN 0x0099f070
-extern i32 Unk0099f070;
+i32 g_unk0099f070 = -1;
 // GLOBAL: LEGOBATMAN 0x0099f074
-extern i32 Unk0099f074;
+i32 g_unk0099f074 = -1;
 // GLOBAL: LEGOBATMAN 0x0099f078
-extern i32 Unk0099f078;
+i32 g_unk0099f078 = -1;
 // GLOBAL: LEGOBATMAN 0x0099effc
 u8 text_preset_r[12] = {128, 128, 0, 0, 0, 128, 128, 128};
 // GLOBAL: LEGOBATMAN 0x0099f008
@@ -842,7 +844,7 @@ void Text3DExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale,
 
   Text3DStringEncode((char *)decoded, encoded);
   NuQFntSetScale((SmartTextFont != NULL ? SmartTextFont : QFont2D),
-                 g_unk0099efec * x_scale, g_unk0099eff0 * y_scale);
+                 QFONTSCALEX * x_scale, QFONTSCALEY * y_scale);
   text3d_width = NuQFntPrintLenW(
       (QFntViewUnk *)(SmartTextFont != NULL ? SmartTextFont : QFont2D),
       encoded);
@@ -854,14 +856,14 @@ void Text3DExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale,
       NuQFntBaseline((SmartTextFont != NULL ? SmartTextFont : QFont2D)) + y;
   half_height = (f64)height * 0.5;
   y = baseline_y - half_height;
-  if (Unk0099f070 != -1) {
-    red = Unk0099f070;
+  if (g_unk0099f070 != -1) {
+    red = g_unk0099f070;
   }
-  if (Unk0099f074 != -1) {
-    green = Unk0099f074;
+  if (g_unk0099f074 != -1) {
+    green = g_unk0099f074;
   }
-  if (Unk0099f078 != -1) {
-    blue = Unk0099f078;
+  if (g_unk0099f078 != -1) {
+    blue = g_unk0099f078;
   }
   if (x_scale != y_scale) {
     i = 0;
@@ -900,8 +902,7 @@ void Text3DExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale,
     if (button_count != 0) {
       Text3DStringEncode((char *)buttons, button_encoded);
       NuQFntSetScale((SmartTextFont != NULL ? SmartTextFont : QFont2D),
-                     g_unk0099efec * button_scale,
-                     g_unk0099eff0 * button_scale);
+                     QFONTSCALEX * button_scale, QFONTSCALEY * button_scale);
       button_width = NuQFntPrintLenW(
           (QFntViewUnk *)(SmartTextFont != NULL ? SmartTextFont : QFont2D),
           button_encoded);
@@ -909,7 +910,7 @@ void Text3DExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale,
     if (normal_count != 0) {
       Text3DStringEncode((char *)normal, normal_encoded);
       NuQFntSetScale((SmartTextFont != NULL ? SmartTextFont : QFont2D),
-                     g_unk0099efec * x_scale, g_unk0099eff0 * y_scale);
+                     QFONTSCALEX * x_scale, QFONTSCALEY * y_scale);
       normal_width = NuQFntPrintLenW(
           (QFntViewUnk *)(SmartTextFont != NULL ? SmartTextFont : QFont2D),
           normal_encoded);
@@ -1069,7 +1070,7 @@ void Text3DEx2(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 }
 
 extern NUMTL *MessageMtl;
-extern i32 MessageMtlInit;
+i32 MessageMtlInit;
 
 #define NULANGUAGE_JAPANESE 0
 
@@ -1303,13 +1304,18 @@ void Unk_006c3790(i32 value) { TextPrintMode = value; }
 void SetUnk00ad7448(i32 v) { SmartTextFont = (VUFNT *)v; }
 
 // FUNCTION: LEGOBATMAN 0x006c37b0
-void FUN_006c37b0(void *font) { g_unk00ad7434 = font; }
+void FUN_006c37b0(void *font) { (*(void **)&QFont2D) = font; }
 
+struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x00ad7444
-extern void *g_unk00ad7444;
+vufnt_s *QFont3DZ;
+// GLOBAL: LEGOBATMAN 0x00ad7448
+vufnt_s *g_unk00ad7448;
+// GLOBAL: LEGOBATMAN 0x00ad7460
+f32 TextCrawlTime;
 
 // FUNCTION: LEGOBATMAN 0x006c37c0
-void FUN_006c37c0(void *font) { g_unk00ad7444 = font; }
+void FUN_006c37c0(void *font) { (*(void **)&QFont3DZ) = font; }
 
 i32 create_qfont2dlower = 0;
 
@@ -1379,21 +1385,21 @@ void SetQFont2D() {
   NuQFntSetSpaceWidth(QFont2D, 12.0f);
 }
 
-extern f32 g_unk0099efec;
-extern f32 g_unk0099f028;
+extern f32 QFONTSCALEX;
+f32 STCOORDSCALE = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x006c3950
 void SetUnk0099efec(f32 a, f32 b) {
-  g_unk0099efec = a;
-  g_unk0099f028 = b;
+  QFONTSCALEX = a;
+  STCOORDSCALE = b;
 }
 
 // FUNCTION: LEGOBATMAN 0x006c3970
 void FUN_006c3970(f32 *x, f32 *y) {
   if (x != 0)
-    *x = g_unk0099efec;
+    *x = QFONTSCALEX;
   if (y != 0)
-    *y = g_unk0099f028;
+    *y = STCOORDSCALE;
 }
 
 // FUNCTION: LEGOBATMAN 0x006c39a0
@@ -1562,7 +1568,8 @@ void NuQFntSetMtx(VUFNT *font, struct numtx_s *mtx);
 void NuQFntSetICGap(VUFNT *font, f32 gap);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 void NuQFntPrintW(VUFNT *font, u16 *text);
-extern void *g_unk00ad7444;
+struct vufnt_s;
+extern vufnt_s *QFont3DZ;
 f32 g_unk0099eff8 = 0.004f;
 
 // FUNCTION: LEGOBATMAN 0x006c3d00
@@ -1577,7 +1584,7 @@ extern "C" void MatrixText(void *font, unsigned char *text, f32 x, f32 y, f32 z,
     return;
   }
   if (font == NULL) {
-    font = g_unk00ad7444;
+    font = ((void *)QFont3DZ);
   }
   if (font == NULL) {
     return;
@@ -1623,7 +1630,7 @@ void FUN_006c3f10(Fnt006c3f10 *dst, Fnt006c3f10 *src) {
   Fnt006c3f10 *game = dst;
   Fnt006c3f10 *btn = src;
   if (game == NULL) {
-    game = (Fnt006c3f10 *)g_unk00ad7434;
+    game = (Fnt006c3f10 *)((void *)QFont2D);
   }
   if (btn == NULL) {
     btn = (Fnt006c3f10 *)g_unk00ad744c;
@@ -2033,10 +2040,10 @@ void MenuText3DShadow(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
                 -1, 0);
 }
 
-extern char *g_unk0099e480;
-extern char *g_unk0099e484;
+extern char *g_txt_GEN_SELECT;
+extern u16 *g_txt_GEN_BACK;
 f32 g_unk0099e3cc = -0.10664f;
-extern f32 g_unk0099e3c4;
+
 extern f32 g_unk0099f02c;
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
 extern "C" i32 PcInput_PortIsUC(i32 port);
@@ -2067,16 +2074,16 @@ void DrawMenuButtonPromptsEx(i32 confirm, i32 cancel, i32 flags, i32 enabled,
     right = keys[0x334 / 4];
   }
   if (enabled) {
-    sprintf(accept_text, "%s ~0%s", g_unk0099e480, accept);
-    sprintf(cancel_text, "%s ~0%s", g_unk0099e484, back);
+    sprintf(accept_text, "%s ~0%s", g_txt_GEN_SELECT, accept);
+    sprintf(cancel_text, "%s ~0%s", ((char *)g_txt_GEN_BACK), back);
   } else {
-    sprintf(accept_text, "~0$s~~ %s", accept, g_unk0099e480);
-    sprintf(cancel_text, "~0%s~~ %s", back, g_unk0099e484);
+    sprintf(accept_text, "~0$s~~ %s", accept, g_txt_GEN_SELECT);
+    sprintf(cancel_text, "~0%s~~ %s", back, ((char *)g_txt_GEN_BACK));
   }
   if (!PcInput_PortIsUC(device)) {
-    sprintf(axes_text, "%s ~0%s~~ / ~0$s", g_unk0099e480, left, right);
+    sprintf(axes_text, "%s ~0%s~~ / ~0$s", g_txt_GEN_SELECT, left, right);
   } else {
-    sprintf(axes_text, "~0$s~~ %s ~0$s", left, g_unk0099e480, right);
+    sprintf(axes_text, "~0$s~~ %s ~0$s", left, g_txt_GEN_SELECT, right);
   }
 
   row_delta = (f64)g_unk0099e3cc * (f64)0.8f * g_unk0099f02c;
@@ -2094,7 +2101,7 @@ void DrawMenuButtonPromptsEx(i32 confirm, i32 cancel, i32 flags, i32 enabled,
   }
   if (confirm) {
     x = enabled ? 0.85f : -0.85f;
-    scale = 0.8f * g_unk0099e3c4;
+    scale = 0.8f * MenuTextScale;
     MenuText3DShadow(accept_text, x, y, 1, scale, scale, scale,
                      enabled ? 12 : 6, red, green, blue, alpha);
     row_delta = (f64)g_unk0099e3cc * (f64)0.8f * g_unk0099f02c;
@@ -2102,7 +2109,7 @@ void DrawMenuButtonPromptsEx(i32 confirm, i32 cancel, i32 flags, i32 enabled,
   }
   if (cancel) {
     x = enabled ? 0.85f : -0.85f;
-    scale = 0.8f * g_unk0099e3c4;
+    scale = 0.8f * MenuTextScale;
     MenuText3DShadow(cancel_text, x, y, 1, scale, scale, scale,
                      enabled ? 12 : 6, red, green, blue, alpha);
     row_delta = (f64)g_unk0099e3cc * (f64)0.8f * g_unk0099f02c;
@@ -2110,7 +2117,7 @@ void DrawMenuButtonPromptsEx(i32 confirm, i32 cancel, i32 flags, i32 enabled,
   }
   if (flags) {
     x = enabled ? 0.85f : -0.85f;
-    scale = 0.8f * g_unk0099e3c4;
+    scale = 0.8f * MenuTextScale;
     MenuText3DShadow(axes_text, x, y, 1, scale, scale, scale, enabled ? 12 : 6,
                      red, green, blue, alpha);
   }
@@ -2150,8 +2157,9 @@ struct MenuInfoView {
 };
 
 extern char MenuHeader[];
+struct MENUFNINFO_s;
 // GLOBAL: LEGOBATMAN 0x0099e4e0
-extern MenuInfoView MenuInfo[];
+extern MENUFNINFO_s MenuInfo[0x64];
 // GLOBAL: LEGOBATMAN 0x00ad69d0
 extern MENU GameMenu[];
 // GLOBAL: LEGOBATMAN 0x0099e384
@@ -2197,16 +2205,17 @@ void DrawMenu(i32 paused) {
   if (predrawfn != 0) {
     predrawfn(menu);
   }
-  if (MenuInfo[menu->menu].draw_fn != 0) {
-    MenuInfo[menu->menu].draw_fn(menu);
+  if (((MenuInfoView *)&MenuInfo)[menu->menu].draw_fn != 0) {
+    ((MenuInfoView *)&MenuInfo)[menu->menu].draw_fn(menu);
   }
   if (headerdrawfn != 0) {
     headerdrawfn();
   }
   if (MenuAlpha >= g_menuPromptAlphaMin && g_enableButtonPrompts != 0) {
     DrawMenuButtonPrompts(
-        MenuInfo[menu->menu].confirm_prompt, MenuInfo[menu->menu].cancel_prompt,
-        1, MENUNORMALR, MENUNORMALG, MENUNORMALB,
+        ((MenuInfoView *)&MenuInfo)[menu->menu].confirm_prompt,
+        ((MenuInfoView *)&MenuInfo)[menu->menu].cancel_prompt, 1, MENUNORMALR,
+        MENUNORMALG, MENUNORMALB,
         (i32)(NuSinApprox((i32)((MenuAlpha - g_menuPromptAlphaMin) /
                                 (1.0f - g_menuPromptAlphaMin) * 16384.0)) *
               128.0) &
@@ -2300,7 +2309,7 @@ void APIMenuDrawMemCardSlots(MENU *menu, f32 y) {
         green = MENUENTRYG;
         blue = MENUENTRYB;
       }
-      MenuText3DShadow(apitxt_NEWSAVE, x, y, 1.0f,
+      MenuText3DShadow(((char *)apitxt_NEWSAVE), x, y, 1.0f,
                        (f32)(MenuTextScale * (f64)0.85f),
                        (f32)(MenuTextScale * (f64)0.85f), MenuTextScale, 0, red,
                        green, blue, (u8)MenuA);
@@ -2718,7 +2727,7 @@ VUFNT *FUN_006c6110(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
     r = (VUFNT *)NuQFntLoadPtr(path, name, 4, render_plane, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
-      FUN_006c3f10((Fnt006c3f10 *)g_unk00ad7434, (Fnt006c3f10 *)r);
+      FUN_006c3f10((Fnt006c3f10 *)((void *)QFont2D), (Fnt006c3f10 *)r);
       r = (VUFNT *)g_unk00ad744c;
     }
   }
@@ -2734,7 +2743,7 @@ extern "C" VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
     r = (VUFNT *)NuQFntLoadPtr(path, name, 4, option, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
-      FUN_006c3f10((Fnt006c3f10 *)g_unk00ad7434, (Fnt006c3f10 *)r);
+      FUN_006c3f10((Fnt006c3f10 *)((void *)QFont2D), (Fnt006c3f10 *)r);
       r = (VUFNT *)g_unk00ad744c;
     }
   }
@@ -2763,13 +2772,13 @@ void Unk_006c6420(char *text, i32 red, i32 green, i32 blue) {
 }
 
 extern f32 g_unk0099e3cc;
-extern f32 g_unk0099e3dc;
-extern f32 g_unk0099e3e0;
+extern f32 dme_sx;
+extern f32 dme_sy;
 f32 g_unk0099e3e4 = 1.25f;
-extern f32 g_unk00ad7314;
-extern i32 g_unk00ad735c;
-extern i32 g_unk00ad6974;
-extern i32 g_unk00ad7358;
+
+i32 dme_align;
+
+i32 dme_rgb;
 extern u8 MENUFLASH0R, MENUFLASH0G, MENUFLASH0B, MENUFLASH1R, MENUFLASH1G,
     MENUFLASH1B, g_unk00ad6970, g_unk00ad6971, g_unk00ad6972, MENUENTRYR,
     MENUENTRYG, MENUENTRYB;
@@ -2785,22 +2794,22 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
   } red, green, blue;
 
   alpha = alpha > 128 ? 128 : alpha;
-  scale = (view->item_scale_x == 0.0f ? g_unk0099e3c4 : view->item_scale_x) *
-          g_unk0099e3e0;
+  scale = (view->item_scale_x == 0.0f ? MenuTextScale : view->item_scale_x) *
+          dme_sy;
   spacing = (view->item_spacing == 0.0f ? g_unk0099e3cc : view->item_spacing) *
-            g_unk0099e3e0;
+            dme_sy;
   if (view->item_offsets != NULL) {
     f32 *offs = view->item_offsets;
     Text3DEx2(text,
               (f32)(view->draw_x + (f64)(offs[0] * view->item_offset_scale)),
               (f32)(view->draw_y + (f64)offs[1] * view->item_offset_scale),
-              view->draw_z, (f32)((f64)scale * g_unk0099e3dc), scale, scale,
-              g_unk00ad735c, 0, 0, 0, alpha >> 2);
+              view->draw_z, (f32)((f64)scale * dme_sx), scale, scale, dme_align,
+              0, 0, 0, alpha >> 2);
   }
   if (view->draw_item >= *(i16 *)((u8 *)view + 0xe) &&
       view->draw_item <= *(i16 *)((u8 *)view + 0x12)) {
     if (view->draw_item == *(i16 *)((u8 *)menu + 0xa)) {
-      if (g_unk00ad6974 != 0) {
+      if (menu_flash != 0) {
         red.byte = MENUFLASH0R;
         green.byte = MENUFLASH0G;
         blue.byte = MENUFLASH0B;
@@ -2809,15 +2818,15 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
         green.byte = MENUFLASH1G;
         blue.byte = MENUFLASH1B;
       }
-      if (g_unk00ad7314 > 0.0f) {
-        red.byte = (u8)(MENUFLASH0R * (f64)g_unk00ad7314 +
-                        MENUFLASH1R * (1.0 - g_unk00ad7314));
-        green.byte = (u8)(MENUFLASH0G * (f64)g_unk00ad7314 +
-                          MENUFLASH1G * (1.0 - g_unk00ad7314));
-        blue.byte = (u8)(MENUFLASH0B * (f64)g_unk00ad7314 +
-                         MENUFLASH1B * (1.0 - g_unk00ad7314));
+      if (menu_pulsate > 0.0f) {
+        red.byte = (u8)(MENUFLASH0R * (f64)menu_pulsate +
+                        MENUFLASH1R * (1.0 - menu_pulsate));
+        green.byte = (u8)(MENUFLASH0G * (f64)menu_pulsate +
+                          MENUFLASH1G * (1.0 - menu_pulsate));
+        blue.byte = (u8)(MENUFLASH0B * (f64)menu_pulsate +
+                         MENUFLASH1B * (1.0 - menu_pulsate));
       }
-    } else if (g_unk00ad7358 != 0) {
+    } else if (dme_rgb != 0) {
       red.byte = g_unk00ad6971;
       green.byte = g_unk00ad6972;
       blue.byte = g_unk00ad6970;
@@ -2828,21 +2837,21 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
     }
     if (view->item_offsets != NULL) {
       Text3DEx(text, view->draw_x, view->draw_y, view->draw_z,
-               (f32)((f64)scale * g_unk0099e3dc), scale, scale, g_unk00ad735c,
-               red.slot, green.slot, blue.slot, alpha);
+               (f32)((f64)scale * dme_sx), scale, scale, dme_align, red.slot,
+               green.slot, blue.slot, alpha);
     } else {
       MenuSmartTextEx(text, view->draw_x, view->draw_y, view->draw_z,
-                      (f32)((f64)scale * g_unk0099e3dc), scale, scale,
-                      g_unk00ad735c, red.slot, green.slot, blue.slot,
-                      g_unk0099e3e4, 1, NULL, 0, alpha);
+                      (f32)((f64)scale * dme_sx), scale, scale, dme_align,
+                      red.slot, green.slot, blue.slot, g_unk0099e3e4, 1, NULL,
+                      0, alpha);
     }
   }
   ++view->draw_item;
   view->draw_y += spacing;
-  g_unk00ad7358 = 0;
-  g_unk00ad735c = 0;
-  g_unk0099e3dc = 1.0f;
-  g_unk0099e3e0 = 1.0f;
+  dme_rgb = 0;
+  dme_align = 0;
+  dme_sx = 1.0f;
+  dme_sy = 1.0f;
 }
 
 // from saga gameapi/gamemenuall.cpp
@@ -2875,21 +2884,22 @@ void APIMenuDrawGameState(f32 x, f32 y, i32 highlight, i32 slot) {
     green = MENUFLASH1G;
     blue = MENUFLASH1B;
   }
-  sprintf(label, "%s %i", apitxt_SLOT, slot + 1);
+  sprintf(label, "%s %i", ((char *)apitxt_SLOT), slot + 1);
   MenuText3DShadow(label, x, y, 1.0f, MenuTextScale, MenuTextScale,
                    MenuTextScale, 0, red, green, blue, (u8)MenuA);
   if (saveload_slotused[slot] != 0) {
-    MenuSmartTextEx(apitxt_PRESENT, x, (f32)(y + MenuTextScale * 0.5), 1.0f,
-                    MenuTextScale, MenuTextScale, MenuTextScale, 0, MENUNORMALR,
-                    MENUNORMALG, MENUNORMALB, 0.4f, 2, NULL, 0, MenuA);
+    MenuSmartTextEx(((char *)apitxt_PRESENT), x, (f32)(y + MenuTextScale * 0.5),
+                    1.0f, MenuTextScale, MenuTextScale, MenuTextScale, 0,
+                    MENUNORMALR, MENUNORMALG, MENUNORMALB, 0.4f, 2, NULL, 0,
+                    MenuA);
   } else if (saveload_freespace >= SAVESIZE_ADDITIONAL) {
     MenuSmartTextEx(apitxt_EMPTY, x, (f32)(y + MenuTextScale * 0.5), 1.0f,
                     MenuTextScale, MenuTextScale, MenuTextScale, 0, MENUNORMALR,
                     MENUNORMALG, MENUNORMALB, 0.4f, 2, NULL, 0, MenuA);
   } else {
-    MenuSmartTextEx(apitxt_NOSPACE, x, (f32)(y + MenuTextScale * 0.5), 1.0f,
-                    MenuTextScale, MenuTextScale, MenuTextScale, 0, MENUWARNR,
-                    MENUWARNG, MENUWARNB, 0.4f, 2, NULL, 0, MenuA);
+    MenuSmartTextEx(((char *)apitxt_NOSPACE), x, (f32)(y + MenuTextScale * 0.5),
+                    1.0f, MenuTextScale, MenuTextScale, MenuTextScale, 0,
+                    MENUWARNR, MENUWARNG, MENUWARNB, 0.4f, 2, NULL, 0, MenuA);
   }
 }
 
@@ -2967,20 +2977,20 @@ void MenuSmartTextEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4b4
-extern char *apitxt_GAMESAVING;
+extern u16 *apitxt_GAMESAVING;
 
 // GLOBAL: LEGOBATMAN 0x0099e4c8
-extern char *apitxt_NODATAAVAILABLE;
+extern u16 *apitxt_NODATAAVAILABLE;
 
 // GLOBAL: LEGOBATMAN 0x0099f29c
-extern char *apiGameName;
+extern u16 *apiGameName;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c6c10
 void Unk_006c6c10(void) {
   char message[1024];
   f32 scale = MenuTextScale;
-  sprintf(message, apitxt_NODATAAVAILABLE, apiGameName);
+  sprintf(message, ((char *)apitxt_NODATAAVAILABLE), ((char *)apiGameName));
   MenuSmartTextEx(message, 0.0f, -0.4f, 1.0f, scale, scale, scale, 0,
                   MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.7f, 4, NULL, 0,
                   MenuA);
@@ -2989,27 +2999,27 @@ void Unk_006c6c10(void) {
 // FUNCTION: LEGOBATMAN 0x006c6cd0
 static void MenuDrawSavingMessage(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(apitxt_GAMESAVING, 0.0f, -0.2f, 1.0f, scale, scale, scale, 0,
-                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2, NULL, 0,
-                  MenuA);
+  MenuSmartTextEx(((char *)apitxt_GAMESAVING), 0.0f, -0.2f, 1.0f, scale, scale,
+                  scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2,
+                  NULL, 0, MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e438
-extern char *apitxt_GAMESAVED;
+extern u16 *apitxt_GAMESAVED;
 
 // FUNCTION: LEGOBATMAN 0x006c6d50
 static void MenuDrawSavedMessage(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(apitxt_GAMESAVED, 0.0f, -0.2f, 1.0f, scale, scale, scale, 0,
-                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2, NULL, 0,
-                  MenuA);
+  MenuSmartTextEx(((char *)apitxt_GAMESAVED), 0.0f, -0.2f, 1.0f, scale, scale,
+                  scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2,
+                  NULL, 0, MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4c0
-extern char *apitxt_FAILEDTOSAVE;
+extern u16 *apitxt_FAILEDTOSAVE;
 
 // GLOBAL: LEGOBATMAN 0x0099e4c4
-extern char *apitxt_FAILEDTOOVERWRITE;
+extern u16 *apitxt_FAILEDTOOVERWRITE;
 
 // GLOBAL: LEGOBATMAN 0x00ad72dc
 extern i32 Menu_Overwriteflag;
@@ -3019,13 +3029,13 @@ extern i32 Menu_Overwriteflag;
 static void MenuDrawSaveFailedMessage(void) {
   f32 scale = MenuTextScale;
   if (Menu_Overwriteflag != 0) {
-    MenuSmartTextEx(apitxt_FAILEDTOOVERWRITE, 0.0f, 0.3f, 1.0f, scale, scale,
-                    scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3,
-                    NULL, 0, MenuA);
+    MenuSmartTextEx(((char *)apitxt_FAILEDTOOVERWRITE), 0.0f, 0.3f, 1.0f, scale,
+                    scale, scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB,
+                    1.6f, 3, NULL, 0, MenuA);
   } else {
-    MenuSmartTextEx(apitxt_FAILEDTOSAVE, 0.0f, 0.3f, 1.0f, scale, scale, scale,
-                    0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3, NULL, 0,
-                    MenuA);
+    MenuSmartTextEx(((char *)apitxt_FAILEDTOSAVE), 0.0f, 0.3f, 1.0f, scale,
+                    scale, scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB,
+                    1.6f, 3, NULL, 0, MenuA);
   }
 }
 
@@ -3041,18 +3051,18 @@ void Unk_006c6eb0(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e440
-extern char *apitxt_GAMELOADED;
+extern u16 *apitxt_GAMELOADED;
 
 // FUNCTION: LEGOBATMAN 0x006c6f30
 void Unk_006c6f30(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(apitxt_GAMELOADED, 0.0f, -0.4f, 1.0f, scale, scale, scale, 0,
-                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2, NULL, 0,
-                  MenuA);
+  MenuSmartTextEx(((char *)apitxt_GAMELOADED), 0.0f, -0.4f, 1.0f, scale, scale,
+                  scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2,
+                  NULL, 0, MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4bc
-extern char *apitxt_FAILEDTOLOAD;
+extern u16 *apitxt_FAILEDTOLOAD;
 // GLOBAL: LEGOBATMAN 0x0099e4dc
 extern char *g_unk0099e4dc;
 // GLOBAL: LEGOBATMAN 0x00ad7334
@@ -3061,9 +3071,9 @@ extern i32 g_unk00ad7334;
 // FUNCTION: LEGOBATMAN 0x006c6fb0
 void Unk_006c6fb0(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(apitxt_FAILEDTOLOAD, 0.0f, 0.3f, 1.0f, scale, scale, scale, 0,
-                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3, NULL, 0,
-                  MenuA);
+  MenuSmartTextEx(((char *)apitxt_FAILEDTOLOAD), 0.0f, 0.3f, 1.0f, scale, scale,
+                  scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.6f, 3,
+                  NULL, 0, MenuA);
   if (saveload_cardtype != 2) {
     g_unk00ad7334 = 1;
   }
@@ -3075,25 +3085,25 @@ void Unk_006c6fb0(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e450
-extern char *g_unk0099e450;
+extern char *g_txt_GEN_CORRUPTLOAD;
 
 // FUNCTION: LEGOBATMAN 0x006c70b0
 void Unk_006c70b0(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(g_unk0099e450, 0.0f, 0.0f, 1.0f, scale, scale, scale, 0,
-                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 3, NULL, 0,
+  MenuSmartTextEx(g_txt_GEN_CORRUPTLOAD, 0.0f, 0.0f, 1.0f, scale, scale, scale,
+                  0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 3, NULL, 0,
                   MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e448
-extern char *apitxt_FORMATTING;
+extern u16 *apitxt_FORMATTING;
 
 // FUNCTION: LEGOBATMAN 0x006c7120
 static void MenuDrawFormattingMessage(void) {
   f32 scale = MenuTextScale;
-  MenuSmartTextEx(apitxt_FORMATTING, 0.0f, 0.2f, 1.0f, scale, scale, scale, 0,
-                  MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2, NULL, 0,
-                  MenuA);
+  MenuSmartTextEx(((char *)apitxt_FORMATTING), 0.0f, 0.2f, 1.0f, scale, scale,
+                  scale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 2,
+                  NULL, 0, MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4d0
@@ -3131,14 +3141,14 @@ static void MenuDrawDeletedMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4cc
-extern char *g_unk0099e4cc;
+extern char *g_txt_PC_AUTOSAVE_ENABLED;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7300
 void Unk_006c7300(void) {
   char message[1024];
   f32 scale = MenuTextScale;
-  sprintf(message, g_unk0099e4cc, g_saveSlotPrev + 1);
+  sprintf(message, g_txt_PC_AUTOSAVE_ENABLED, g_saveSlotPrev + 1);
   MenuSmartTextEx(message, 0.0f, 0.45f, 1.0f, scale, scale, scale, 0,
                   MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.5f, 3, NULL, 0,
                   MenuA);
@@ -3248,7 +3258,7 @@ void MenuDrawDeleting(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x006c7550
 void MenuDrawFileCorrupt(MENU *menu) {
   char message[1024];
-  sprintf(message, g_unk0099e450);
+  sprintf(message, g_txt_GEN_CORRUPTLOAD);
   MenuSmartTextEx(message, 0.0f, 0.0f, 1.0f, MenuTextScale, MenuTextScale,
                   MenuTextScale, 0, MENUNORMALR, MENUNORMALG, MENUNORMALB, 1.7f,
                   4, NULL, 0, MenuA);
@@ -3329,7 +3339,7 @@ void MenuDrawLoading(MENU *menu) {
 // GLOBAL: LEGOBATMAN 0x0099e410
 extern char *apitxt_CANCEL;
 
-extern char *apitxt_RETRY;
+extern u16 *apitxt_RETRY;
 
 extern f32 MENUDY;
 
@@ -3354,12 +3364,12 @@ extern "C" void DrawMenuEntry(MENU *menu, char *text) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e40c
-extern char *apitxt_OK;
+extern u16 *apitxt_OK;
 
 // FUNCTION: LEGOBATMAN 0x006c7860
 void DrawMenuEntryOk(MENU *menu) {
   menu->draw_y = MENUBOTY;
-  _DrawMenuEntryEx(menu, apitxt_OK, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_OK), (u8)MenuA);
 }
 
 // FUNCTION: LEGOBATMAN 0x006c7890
@@ -3392,7 +3402,7 @@ void MenuDrawSave(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x006c7970
 void MenuDrawNoMemoryCard(MENU *menu) {
   menu->draw_y = MENUBOTY - MENUDY;
-  _DrawMenuEntryEx(menu, apitxt_RETRY, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_RETRY), (u8)MenuA);
   _DrawMenuEntryEx(menu, apitxt_CANCEL, (u8)MenuA);
 }
 
@@ -3403,7 +3413,7 @@ void MenuDrawWarningCancel(MENU *menu) {
   _DrawMenuEntryEx(menu, apitxt_CANCEL, (u8)MenuA);
 }
 
-extern char *apitxt_NO;
+extern u16 *apitxt_NO;
 
 extern char *apitxt_YES;
 
@@ -3417,11 +3427,11 @@ void MenuDrawDeleteConfirm(MENU *menu) {
                   MENUNORMALB, 1.2f, 2, NULL, 0, MenuA);
   menu->draw_y = MENUBOTY - MENUDY;
   _DrawMenuEntryEx(menu, apitxt_YES, (u8)MenuA);
-  _DrawMenuEntryEx(menu, apitxt_NO, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_NO), (u8)MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4a0
-extern char *g_unk0099e4a0;
+extern char *g_txt_GEN_OVERWRITEWARNING;
 // GLOBAL: LEGOBATMAN 0x0099e458
 extern char *apitxt_CONFIRMSAVE;
 // GLOBAL: LEGOBATMAN 0x0099e45c
@@ -3435,7 +3445,8 @@ void MenuDrawSaveConfirm(MENU *menu) {
   header_g = MENUHEADERG;
   header_b = MENUHEADERB;
   if (Menu_Overwriteflag != 0) {
-    MenuDrawTextColoured(g_unk0099e4a0, MENUNORMALR, MENUNORMALG, MENUNORMALB);
+    MenuDrawTextColoured(g_txt_GEN_OVERWRITEWARNING, MENUNORMALR, MENUNORMALG,
+                         MENUNORMALB);
     MenuSmartTextEx(apitxt_CONFIRMOVERWRITE, 0.0f, -0.3f, 1.0f, MenuTextScale,
                     MenuTextScale, MenuTextScale, 0, MENUNORMALR, MENUNORMALG,
                     MENUNORMALB, 1.2f, 2, NULL, 0, MenuA);
@@ -3446,14 +3457,14 @@ void MenuDrawSaveConfirm(MENU *menu) {
   }
   menu->draw_y = MENUBOTY - MENUDY;
   _DrawMenuEntryEx(menu, apitxt_YES, (u8)MenuA);
-  _DrawMenuEntryEx(menu, apitxt_NO, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_NO), (u8)MenuA);
 }
 
 // FUNCTION: LEGOBATMAN 0x006c7c20
 void MenuDrawWarningOk(MENU *menu) {
   Unk_006c7300();
   menu->draw_y = MENUBOTY;
-  _DrawMenuEntryEx(menu, apitxt_OK, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_OK), (u8)MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad72e4
@@ -3463,7 +3474,7 @@ extern i32 MenuASCancelFinished;
 void MenuDrawAutoSaveCancel(MENU *menu) {
   if (!MenuASCancelFinished) {
     menu->draw_y = MENUBOTY;
-    _DrawMenuEntryEx(menu, apitxt_OK, (u8)MenuA);
+    _DrawMenuEntryEx(menu, ((char *)apitxt_OK), (u8)MenuA);
   }
 }
 
@@ -3501,7 +3512,7 @@ void MenuDrawLoadConfirm(MENU *menu) {
                    MENUNORMALB, (u8)MenuA);
   menu->draw_y = MENUBOTY - MENUDY;
   _DrawMenuEntryEx(menu, apitxt_YES, (u8)MenuA);
-  _DrawMenuEntryEx(menu, apitxt_NO, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_NO), (u8)MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e464
@@ -3519,11 +3530,11 @@ void MenuDrawSaveCancel(MENU *menu) {
                   MENUNORMALB, 1.5f, 2, NULL, 0, MenuA);
   menu->draw_y = MENUBOTY - MENUDY;
   _DrawMenuEntryEx(menu, apitxt_YES, (u8)MenuA);
-  _DrawMenuEntryEx(menu, apitxt_NO, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_NO), (u8)MenuA);
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e468
-extern char *apitxt_DOYOUWANTTOABORTLOAD;
+extern u16 *apitxt_DOYOUWANTTOABORTLOAD;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7f10
@@ -3532,12 +3543,12 @@ void MenuDrawLoadCancel(MENU *menu) {
   header_r = MENUHEADERR;
   header_g = MENUHEADERG;
   header_b = MENUHEADERB;
-  MenuSmartTextEx(apitxt_DOYOUWANTTOABORTLOAD, 0.0f, -0.3f, 1.0f, MenuTextScale,
-                  MenuTextScale, MenuTextScale, 0, MENUNORMALR, MENUNORMALG,
-                  MENUNORMALB, 1.5f, 2, NULL, 0, MenuA);
+  MenuSmartTextEx(((char *)apitxt_DOYOUWANTTOABORTLOAD), 0.0f, -0.3f, 1.0f,
+                  MenuTextScale, MenuTextScale, MenuTextScale, 0, MENUNORMALR,
+                  MENUNORMALG, MENUNORMALB, 1.5f, 2, NULL, 0, MenuA);
   menu->draw_y = MENUBOTY - MENUDY;
   _DrawMenuEntryEx(menu, apitxt_YES, (u8)MenuA);
-  _DrawMenuEntryEx(menu, apitxt_NO, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_NO), (u8)MenuA);
 }
 
 extern char *apitxt_DOYOUWANTTOABORTFORMAT;
@@ -3550,7 +3561,7 @@ void MenuDrawFormatCancel(MENU *menu) {
                   MENUNORMALG, MENUNORMALB, 1.5f, 2, NULL, 0, MenuA);
   menu->draw_y = MENUBOTY - MENUDY;
   _DrawMenuEntryEx(menu, apitxt_YES, (u8)MenuA);
-  _DrawMenuEntryEx(menu, apitxt_NO, (u8)MenuA);
+  _DrawMenuEntryEx(menu, ((char *)apitxt_NO), (u8)MenuA);
 }
 
 // FUNCTION: LEGOBATMAN 0x006c80b0
@@ -3574,7 +3585,7 @@ static inline const char *MenuSettingsString(i32 index) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7300
-extern f32 g_unk00ad7300;
+extern f32 MenuAlpha;
 
 // FUNCTION: LEGOBATMAN 0x006c80d0
 extern "C" void MenuPCVideoSettingsDraw(MENU *menu) {
@@ -3626,14 +3637,13 @@ extern "C" void MenuPCVideoSettingsDraw(MENU *menu) {
     value = MenuSettingsString(16);
   }
   NuSPrintf(text, "%s: %s", MenuSettingsString(23), value);
-  _DrawMenuEntryEx(menu, text,
-                   (u8)((g_unk0094c0bd ? 255 : 64) * g_unk00ad7300));
+  _DrawMenuEntryEx(menu, text, (u8)((g_unk0094c0bd ? 255 : 64) * MenuAlpha));
   if (!g_d3dCoreGrab.HaveVideoChangesPending() && !g_unk00ad7294.Differs()) {
     NuSPrintf(text, "%s", MenuSettingsString(10));
     _DrawMenuEntryEx(menu, text, (u8)MenuA);
   } else {
     NuSPrintf(text, "%s", MenuSettingsString(8));
-    _DrawMenuEntryEx(menu, text, (u8)((menu_flash ? 255 : 0) * g_unk00ad7300));
+    _DrawMenuEntryEx(menu, text, (u8)((menu_flash ? 255 : 0) * MenuAlpha));
   }
   NuSPrintf(text, "%s", MenuSettingsString(17));
   _DrawMenuEntryEx(menu, text, (u8)MenuA);
@@ -3661,7 +3671,7 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
       value = MenuSettingsString(16);
       NuSPrintf(text, "%s: %s", MenuSettingsString(30), value);
     }
-    _DrawMenuEntryEx(menu, text, (u8)(g_unk00ad7300 * 255.0));
+    _DrawMenuEntryEx(menu, text, (u8)(MenuAlpha * 255.0));
   } else {
     switch (g_d3dCoreGrab.next_multisample) {
     case 1:
@@ -3687,7 +3697,7 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
     }
     _DrawMenuEntryEx(
         menu, text,
-        (u8)(((u8)MenuCanChangeMultisample() ? 255 : 64) * g_unk00ad7300));
+        (u8)(((u8)MenuCanChangeMultisample() ? 255 : 64) * MenuAlpha));
   }
   if (MenuShadowsChangeable() && g_unk00ad7294.f4) {
     value = MenuSettingsString(15);
@@ -3696,37 +3706,34 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
   }
   NuSPrintf(text, "%s: %s", MenuSettingsString(32), value);
   _DrawMenuEntryEx(menu, text,
-                   (u8)((MenuShadowsChangeable() ? 255 : 64) * g_unk00ad7300));
+                   (u8)((MenuShadowsChangeable() ? 255 : 64) * MenuAlpha));
   if (g_unk00ad7294.fc) {
     value = MenuSettingsString(15);
   } else {
     value = MenuSettingsString(16);
   }
   NuSPrintf(text, "%s: %s", MenuSettingsString(33), value);
-  _DrawMenuEntryEx(menu, text,
-                   (u8)((g_unk0094c096 ? 255 : 64) * g_unk00ad7300));
+  _DrawMenuEntryEx(menu, text, (u8)((g_unk0094c096 ? 255 : 64) * MenuAlpha));
   if (g_unk00ad7294.f10) {
     value = MenuSettingsString(15);
   } else {
     value = MenuSettingsString(16);
   }
   NuSPrintf(text, "%s: %s", MenuSettingsString(34), value);
-  _DrawMenuEntryEx(menu, text,
-                   (u8)((g_unk0094c099 ? 255 : 64) * g_unk00ad7300));
+  _DrawMenuEntryEx(menu, text, (u8)((g_unk0094c099 ? 255 : 64) * MenuAlpha));
   if (g_unk00ad7294.f24) {
     value = MenuSettingsString(15);
   } else {
     value = MenuSettingsString(16);
   }
   NuSPrintf(text, "%s: %s", MenuSettingsString(38), value);
-  _DrawMenuEntryEx(menu, text,
-                   (u8)((g_unk0094c0b7 ? 255 : 64) * g_unk00ad7300));
+  _DrawMenuEntryEx(menu, text, (u8)((g_unk0094c0b7 ? 255 : 64) * MenuAlpha));
   if (!g_d3dCoreGrab.HaveVideoChangesPending() && !g_unk00ad7294.Differs()) {
     NuSPrintf(text, "%s", MenuSettingsString(10));
     _DrawMenuEntryEx(menu, text, (u8)MenuA);
   } else {
     NuSPrintf(text, "%s", MenuSettingsString(8));
-    _DrawMenuEntryEx(menu, text, (u8)((menu_flash ? 255 : 0) * g_unk00ad7300));
+    _DrawMenuEntryEx(menu, text, (u8)((menu_flash ? 255 : 0) * MenuAlpha));
   }
   NuSPrintf(text, "%s", MenuSettingsString(17));
   _DrawMenuEntryEx(menu, text, (u8)MenuA);

@@ -25,11 +25,13 @@
 
 #pragma optimize("", off)
 #pragma optimize("", on)
-extern char *g_unk00a37420;
+struct RTL_SET;
+extern RTL_SET *curr_set;
 
 extern GMemPool *g_unk02a125cc;
 extern char g_unk02a125bf;
-extern i32 nuvec_zero[3];
+struct nuvec_s;
+extern nuvec_s nuvec_zero;
 
 struct RtlFog0058f540 {
   f32 start;
@@ -68,11 +70,11 @@ static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
                                     0x16d);
     *(i32 *)(g_unk0095e39c[slot] + 0x4f84) = 0;
   }
-  g_unk00a37420 = g_unk0095e39c[slot];
-  if (g_unk00a37420 != 0) {
+  (*(char **)&curr_set) = g_unk0095e39c[slot];
+  if (((char *)curr_set) != 0) {
     for (i32 i = 0; i < 32; ++i) {
-      if (((RtlSet0058f540 *)g_unk00a37420)->fog[i].type == 0) {
-        return &((RtlSet0058f540 *)g_unk00a37420)->fog[i];
+      if (((RtlSet0058f540 *)((char *)curr_set))->fog[i].type == 0) {
+        return &((RtlSet0058f540 *)((char *)curr_set))->fog[i];
       }
     }
   }
@@ -84,9 +86,9 @@ char *__stdcall RtlLightCreate(i32 a, i32 b, i32 c) {
   RtlFog0058f540 *fog = fogAlloc0058f540();
   if (fog != 0) {
     fog->type = 1;
-    fog->position[0] = nuvec_zero[0];
-    fog->position[1] = nuvec_zero[1];
-    fog->position[2] = nuvec_zero[2];
+    fog->position[0] = ((i32 *)&nuvec_zero)[0];
+    fog->position[1] = ((i32 *)&nuvec_zero)[1];
+    fog->position[2] = ((i32 *)&nuvec_zero)[2];
     fog->radius = g_unk0095e22c;
     fog->start = 10.0f;
     fog->end = 100.0f;
@@ -108,7 +110,7 @@ char *__stdcall RtlLightCreate(i32 a, i32 b, i32 c) {
 // FUNCTION: LEGOBATMAN 0x0058f640
 void __stdcall FUN_0058f640(char *light, int unused) {
   char *p = g_unk0095e39c[light[0x38]];
-  g_unk00a37420 = p;
+  (*(char **)&curr_set) = p;
   if (p) {
     FUN_0058b970((Unk0058b970Elem *)light);
   }

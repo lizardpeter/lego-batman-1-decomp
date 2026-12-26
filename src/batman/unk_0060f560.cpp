@@ -21,18 +21,20 @@ struct Unk60f560Obj {
   char *f130;
 };
 extern Unk60f560Entry *g_unk00aca90c;
-extern i8 *GameCam;
+struct GAMECAMERA_s;
+extern GAMECAMERA_s *GameCam;
 extern char **TTab;
-extern u16 *g_unk00a9581c;
+extern i16 *g_unk00a9581c;
 
 static __forceinline char *Unk60f560Find(Unk60f560Obj *obj) {
   Unk60f560Entry *e = g_unk00aca90c;
   if (e) {
-    if (GameCam[1] >= 0 && GameCam[1] < 32) {
-      u32 bit = 1 << GameCam[1];
+    if (((i8 *)GameCam)[1] >= 0 && ((i8 *)GameCam)[1] < 32) {
+      u32 bit = 1 << ((i8 *)GameCam)[1];
       for (; e->key; e++) {
         if (*(i32 *)&obj->f12c == *e->key && (e->mask & bit) &&
-            (i16)e->idx != -1 && (!g_unk00a9581c || e->idx != *g_unk00a9581c) &&
+            (i16)e->idx != -1 &&
+            (!((u16 *)g_unk00a9581c) || e->idx != *((u16 *)g_unk00a9581c)) &&
             TTab[(i16)e->idx] != 0)
           return TTab[(i16)e->idx];
       }
@@ -48,11 +50,12 @@ char *FUN_0060f560(Unk60f560Obj *obj) {
     return r;
   char *o = obj->f12c;
   u16 i = *(u16 *)(o + 0x60);
-  if (i == 0xffff || (g_unk00a9581c && i == *g_unk00a9581c) ||
+  if (i == 0xffff || (((u16 *)g_unk00a9581c) && i == *((u16 *)g_unk00a9581c)) ||
       TTab[(i16)i] == 0) {
     if (obj->f130) {
       u16 j = *(u16 *)(obj->f130 + 0x78);
-      if (j != 0xffff && (!g_unk00a9581c || j != *g_unk00a9581c) &&
+      if (j != 0xffff &&
+          (!((u16 *)g_unk00a9581c) || j != *((u16 *)g_unk00a9581c)) &&
           TTab[(i16)j] != 0)
         return TTab[(i16)j];
     }
@@ -62,8 +65,10 @@ char *FUN_0060f560(Unk60f560Obj *obj) {
 }
 
 extern f32 g_unk00aca890;
-extern char *g_unk00aca8a8;
-extern char *g_unk00aca8c0;
+struct LEVELDATA_s;
+extern LEVELDATA_s *TITLES_LDATA;
+struct LEVELDATA_s;
+extern LEVELDATA_s *CREDITS_LDATA;
 extern f32 FadeSysFade;
 extern f32 g_unk00963450;
 extern f32 g_unk00963454;
@@ -79,8 +84,8 @@ void FUN_0060f640(void) {
   GetMenuID();
   if (g_unk00aca890 > 0.0f) {
     if ((*(u8 *)(((Unk60f560Obj *)WORLD)->f12c + 0x64) & 0xe0) == 0 &&
-        ((Unk60f560Obj *)WORLD)->f12c != g_unk00aca8a8 &&
-        ((Unk60f560Obj *)WORLD)->f12c != g_unk00aca8c0) {
+        ((Unk60f560Obj *)WORLD)->f12c != ((char *)TITLES_LDATA) &&
+        ((Unk60f560Obj *)WORLD)->f12c != ((char *)CREDITS_LDATA)) {
       char *text = FUN_0060f560((Unk60f560Obj *)WORLD);
       if (text != 0) {
         f32 s = NuSinApprox((i32)(g_unk00aca890 * 16384.0));

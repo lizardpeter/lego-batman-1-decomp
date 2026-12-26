@@ -307,7 +307,7 @@ extern i8 g_unk009ce74a;
 // GLOBAL: LEGOBATMAN 0x00936440
 extern u16 g_unk00936440;
 // GLOBAL: LEGOBATMAN 0x00936454
-extern u16 g_unk00936454;
+extern i16 g_unk00936454;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -329,7 +329,7 @@ i32 Unk_004ffa50(u16 *action) {
   f32 range = 4.0f;
 
   if (*action == 0x1b7) {
-    GameObject_s *p = PlayerOfType_004ffa50(g_unk00936454);
+    GameObject_s *p = PlayerOfType_004ffa50(((u16)g_unk00936454));
     if (p != 0 && (p->b1fc & 0x80) != 0) {
       Tf450Item *item =
           FUN_004ff450((FzObj *)p, (Tf450World *)world, &range, 2.0f);
@@ -427,9 +427,12 @@ struct TdWorld {
   TdInner *inner;
 };
 
-extern char *pNuCam;
-extern char *GameCam;
-extern char GAMERAND[];
+struct numtx_s;
+extern numtx_s *pNuCam;
+struct GAMECAMERA_s;
+extern GAMECAMERA_s *GameCam;
+struct NURAND_s;
+extern NURAND_s GAMERAND;
 extern f32 FRAMETIME;
 f32 g_unk009451cc = 0.3f;
 extern f32 g_unk00ab3708;
@@ -443,7 +446,7 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
   f32 d2;
   nuvec_s p;
   nuvec_s dir;
-  NuVecSub(&dir, pos, (nuvec_s *)(pNuCam + 0x30));
+  NuVecSub(&dir, pos, (nuvec_s *)(((char *)pNuCam) + 0x30));
   d2 = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
   NuFsqrt(d2);
   NuVecNorm(&dir, &dir);
@@ -461,19 +464,22 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
                                           (i32)(g_unk00ab3708 * 60.0),
                                           FRAMETIME, 0, 0, 0);
       } else {
-        AddVariableShotDebrisEffectTimed3(world->inner->effects->snow[10], &p,
-                                          0, (i32)(g_unk00ab3708 * 120.0),
-                                          FRAMETIME,
-                                          (numtx_s *)(GameCam + 0xb8), 0);
+        AddVariableShotDebrisEffectTimed3(
+            world->inner->effects->snow[10], &p, 0,
+            (i32)(g_unk00ab3708 * 120.0), FRAMETIME,
+            (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
     if (world->inner->effects->snow[0] == -1 &&
         world->inner->effects->snow[5] == -1 &&
         world->inner->effects->snow[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->x;
-      q.y = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->y;
-      q.z = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->z;
+      q.x =
+          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->x;
+      q.y =
+          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->y;
+      q.z =
+          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->z;
       AddGameMessage("!!snow!!!", &q, 1.0f, 0, 0.0f, 200, 200, 200, 0x87, 0.0f);
     }
   } else if (type == g_unk009ce74a) {
@@ -488,19 +494,22 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
                                           (i32)(g_unk00ab370c * 9.0), FRAMETIME,
                                           0, 0, 0);
       } else {
-        AddVariableShotDebrisEffectTimed3(world->inner->effects->leaf[10], &p,
-                                          0, (i32)(g_unk00ab370c * 120.0),
-                                          FRAMETIME,
-                                          (numtx_s *)(GameCam + 0xb8), 0);
+        AddVariableShotDebrisEffectTimed3(
+            world->inner->effects->leaf[10], &p, 0,
+            (i32)(g_unk00ab370c * 120.0), FRAMETIME,
+            (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
     if (world->inner->effects->leaf[0] == -1 &&
         world->inner->effects->leaf[5] == -1 &&
         world->inner->effects->leaf[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->x;
-      q.y = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->y;
-      q.z = (NuFloatRand((nurand_s *)GAMERAND) - 0.5) * 0.15f + pos->z;
+      q.x =
+          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->x;
+      q.y =
+          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->y;
+      q.z =
+          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->z;
       AddGameMessage("!!leaf!!!", &q, 1.0f, 0, 0.0f, 0, 200, 0, 0x87, 0.0f);
     }
   }
@@ -630,8 +639,7 @@ struct Tf590Obj {
   char pad1130[0x15b0 - 0x1130];
   i16 id;
 };
-// GLOBAL: LEGOBATMAN 0x0095f624
-extern void *g_GameCam;
+
 // GLOBAL: LEGOBATMAN 0x00960e9c
 extern i32 g_unk00960e9c;
 // GLOBAL: LEGOBATMAN 0x00960ed4
@@ -695,7 +703,7 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
       if (done != 0) {
         obj->flags |= 0x40;
         NewRumble(*obj->pad, 0.7f, 0);
-        GameCam_Judder((GAMECAMERA_s *)g_GameCam, 1.25f, 3,
+        GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), 1.25f, 3,
                        &((Tf590Item *)obj->target)->v58);
         GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj->target, 1, 8, 1, 0, 1);
         goto retarget;
@@ -751,7 +759,7 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
     obj->glow_target = 0;
     memset(&obj->v58, 0, 0x2c);
     NewRumble(*obj->pad, 0.7f, 0);
-    GameCam_Judder((GAMECAMERA_s *)g_GameCam, 1.25f, 3,
+    GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), 1.25f, 3,
                    &((Tf590Obstacle *)obj->target)->v28);
     return;
   }
@@ -813,7 +821,7 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
     }
     obj->f5a = NuAtan2D(((Tf590Item *)obj->target)->v58.x - obj->x,
                         ((Tf590Item *)obj->target)->v58.z - obj->z);
-    if ((u16)obj->id == g_unk00936454) {
+    if ((u16)obj->id == ((u16)g_unk00936454)) {
       Hint_SetComplete(g_unk00960e9c);
       return;
     }

@@ -37,7 +37,7 @@ void NuRndrEndScene();
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 g_unk029dcd40; // coordinate-system stack depth
 // GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 g_unk00b0bab8[];
+extern i32 NuPrimCoordSystemStack[];
 
 // FUNCTION: LEGOBATMAN 0x006000c0
 InteractiveDisplayManager::InteractiveDisplayManager() {
@@ -92,9 +92,9 @@ extern u32 g_unk0095f748;
 // GLOBAL: LEGOBATMAN 0x0095f74c
 extern u32 g_unk0095f74c;
 // GLOBAL: LEGOBATMAN 0x0095f778
-extern u32 g_unk0095f778;
+extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
-extern u32 g_unk0095f77c;
+extern i32 g_unk0095f77c;
 
 // FUNCTION: LEGOBATMAN 0x006001c0
 void InteractiveDisplayManager::UpdateInputs() {
@@ -103,10 +103,11 @@ void InteractiveDisplayManager::UpdateInputs() {
   confirm = cancel = 0;
   for (i32 i = 0; i < 2; i++) {
     if (GamePad[i].input_ready && Player[i] && (Player[i]->flags1fc & 0x80)) {
-      if (GamePad[i].bound_pad->digital_buttons_pressed & g_unk0095f778) {
+      if (GamePad[i].bound_pad->digital_buttons_pressed &
+          ((u32)g_unk0095f778)) {
         confirm = 1;
       } else if (GamePad[i].bound_pad->digital_buttons_pressed &
-                 g_unk0095f77c) {
+                 ((u32)g_unk0095f77c)) {
         cancel = 1;
       } else {
         f32 x = GamePad[i].bound_pad->analog_left_x * 0.0078125 - 1.0;
@@ -249,7 +250,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
       m_oSingleton.displays[i]->Render();
   }
   g_unk029dcd40--;
-  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[g_unk029dcd40]);
   if (scene)
     NuRndrEndScene();
   m_oSingleton.was_paused = Paused;

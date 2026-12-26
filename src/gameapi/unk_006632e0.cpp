@@ -27,7 +27,8 @@ struct Unk663300Pool {
   NULISTHDR active;
 };
 
-extern i32 g_unk00ad2110;
+struct GIZAIMESSAGE_s;
+extern GIZAIMESSAGE_s *g_unk00ad2110;
 
 // FUNCTION: LEGOBATMAN 0x00663300
 void ResetGizAIMessageSys(Unk663300Pool *p) {
@@ -40,7 +41,7 @@ void ResetGizAIMessageSys(Unk663300Pool *p) {
       NuListAppend(&p->list, (NULISTLNK *)&p->items[i]);
     }
   }
-  g_unk00ad2110 = 0;
+  (*(i32 *)&g_unk00ad2110) = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00663380

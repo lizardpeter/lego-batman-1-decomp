@@ -164,7 +164,7 @@ extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00961c4c
-extern u8 g_unk00961c4c;
+extern i32 g_unk00961c4c;
 // GLOBAL: LEGOBATMAN 0x00961c54
 extern i16 g_unk00961c54;
 // GLOBAL: LEGOBATMAN 0x00961c58
@@ -188,7 +188,7 @@ void Flight_Update(WORLDINFO *world) {
         e->turret->flags &= ~8;
         e->turret->flags |= 0x1000;
         e->turret->flags |= 0x2000;
-        e->turret->b12d = g_unk00961c4c;
+        e->turret->b12d = (*(u8 *)&g_unk00961c4c);
         e->index = 0;
         if (world->area == (void *)g_unk009ca8b8) {
           e->turret->flags |= 1;

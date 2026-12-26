@@ -51,15 +51,16 @@ struct FDWORLD_s {
   FDAREA_s *area; // 0x12c
 };
 
-// GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
+// GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00acb070
 extern i32 g_unk00acb070;
 // GLOBAL: LEGOBATMAN 0x00acb714
-extern i32 g_unk00acb714;
+extern i32 CUTSTOPGAME;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8a8
-extern FDAREA_s *g_unk00aca8a8;
+extern LEVELDATA_s *TITLES_LDATA;
 // GLOBAL: LEGOBATMAN 0x00ad29f0
 i32 g_unk00ad29f0;
 
@@ -133,11 +134,11 @@ void FadeSystem_PlayWipeSfx() {
     return;
   if ((((FDWORLD_s *)WORLD)->area->flags & 0x1000000) && g_unk00acb070 != 0)
     return;
-  if (g_unk00acb714 != 0)
+  if (CUTSTOPGAME != 0)
     return;
   if (((FDWORLD_s *)WORLD)->area->flags & 0xe0)
     return;
-  if (((FDWORLD_s *)WORLD)->area == g_unk00aca8a8)
+  if (((FDWORLD_s *)WORLD)->area == ((FDAREA_s *)TITLES_LDATA))
     return;
   GameAudio_PlaySfx(0x40, 0, 0, 0);
 }

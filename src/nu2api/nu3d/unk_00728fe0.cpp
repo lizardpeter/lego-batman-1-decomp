@@ -688,7 +688,8 @@ NuPostFilterGen *Unk_InlineUser_007294f0() { return new Unk897c70Filter; }
 extern NuPostFilterGen *g_unk029f3e04;
 extern NuPostFilterGen *g_unk029f3e08;
 extern NuPostFilterGen *g_unk029f3e0c;
-extern NuPostFilterGen *g_unk029f3e10;
+struct NuPostFilterGen;
+extern NuPostFilterGen *motionAccumFilter;
 extern NuPostFilterGen *g_unk029f3e14;
 extern NuPostFilterGen *g_unk029f3e18;
 extern NuPostFilterGen *g_unk029f3e1c;
@@ -714,7 +715,7 @@ static __forceinline void ShutdownPostFilter(NuPostFilterGen *filter) {
 void FUN_00729510() {
   DESTROY_POST_FILTER(g_unk029f3e04);
   DESTROY_POST_FILTER(g_unk029f3e0c);
-  DESTROY_POST_FILTER(g_unk029f3e10);
+  DESTROY_POST_FILTER(motionAccumFilter);
   DESTROY_POST_FILTER(g_unk029f3e14);
   DESTROY_POST_FILTER(g_unk029f3e18);
   DESTROY_POST_FILTER(g_unk029f3e1c);
@@ -725,23 +726,28 @@ void FUN_00729510() {
   g_unk029f464c = g_unk029f4654;
 }
 
-extern NuMotionAccumFilterGen *motionAccumFilter;
+struct NuPostFilterGen;
+extern NuPostFilterGen *motionAccumFilter;
 extern i32 motionBlurAccumActiveThisFrame;
 // FUNCTION: LEGOBATMAN 0x00729660
 i32 NuMotionAccum_Process() {
-  if (motionAccumFilter != 0 && motionBlurAccumActiveThisFrame != 0) {
-    return (i32)motionAccumFilter->FUN_00701810();
+  if (((NuMotionAccumFilterGen *)motionAccumFilter) != 0 &&
+      motionBlurAccumActiveThisFrame != 0) {
+    return (i32)((NuMotionAccumFilterGen *)motionAccumFilter)->FUN_00701810();
   }
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00729680
-extern NuMotionAccumFilterGen *motionAccumFilter;
+struct NuPostFilterGen;
+extern NuPostFilterGen *motionAccumFilter;
 extern i32 motionBlurAccumActiveThisFrame;
 f32 NuPostEffectTiming(i32 *last_frame) {
-  if (motionAccumFilter != 0 && motionBlurAccumActiveThisFrame != 0) {
+  if (((NuMotionAccumFilterGen *)motionAccumFilter) != 0 &&
+      motionBlurAccumActiveThisFrame != 0) {
     motionBlurAccumActiveThisFrame = 0;
-    return motionAccumFilter->FUN_007017a0(last_frame);
+    return ((NuMotionAccumFilterGen *)motionAccumFilter)
+        ->FUN_007017a0(last_frame);
   }
   *last_frame = 1;
   return 0.0f;

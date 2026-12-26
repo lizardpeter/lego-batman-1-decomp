@@ -936,7 +936,7 @@ static void FUN_0040c990(Unk0040c990Obj *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 void Hint_SetComplete(i32 id);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 u64 Cheats_CheckFlags(u64 flags);
@@ -1031,7 +1031,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
     if (obj->model->animations[obj->animation] == NULL ||
         ((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
                           0))) {
-      if (obj->pad->held & g_unk0095f730) {
+      if (obj->pad->held & ((u32)g_unk0095f730)) {
         obj->f98c += FRAMETIME;
         obj->f998 -= FRAMETIME;
         if (obj->f998 <= 0.0f) {
@@ -1071,7 +1071,8 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
         obj->b9d9 = 0;
         GameAudio_PlaySfx(0xae, &obj->pos, 0, 0);
       }
-    } else if (!(obj->pad->held & g_unk0095f730) && !(obj->f98c < 0.3f)) {
+    } else if (!(obj->pad->held & ((u32)g_unk0095f730)) &&
+               !(obj->f98c < 0.3f)) {
       obj->f98c = 0.0f;
       obj->b9d9 = 1;
     } else {
@@ -1133,14 +1134,14 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
     ATTRACTO *attracto = Attracto_FindNearest(world, &obj->collision_pos,
                                               (GameObject_s *)obj, &distance);
     if (attracto != NULL && distance < (f32)(reach * reach) &&
-        obj->shard_count > 0 && (obj->pad->pressed & g_unk0095f730)) {
+        obj->shard_count > 0 && (obj->pad->pressed & ((u32)g_unk0095f730))) {
       obj->attracto = attracto;
       obj->f98c = 0.0f;
       obj->state = 0x53;
       obj->animation = 0x9b;
       obj->angle = attracto->angle + 0x8000;
     } else if (obj->b254 != 0 && obj->f10f8 > 0.0f &&
-               (obj->pad->pressed & g_unk0095f730)) {
+               (obj->pad->pressed & ((u32)g_unk0095f730))) {
       FUN_0040c990((Unk0040c990Obj *)obj);
     }
   }

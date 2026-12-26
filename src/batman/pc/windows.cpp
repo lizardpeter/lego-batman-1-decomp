@@ -396,10 +396,11 @@ extern "C" __declspec(noinline) void FUN_00527f00(void) {
   SetThreadExecutionState(ES_CONTINUOUS);
 }
 
-extern void *g_hinst_00ad31c0;
-extern i32 g_ncmdshow_00ad31c8;
+struct HINSTANCE__;
+extern HINSTANCE__ *g_unk00ad31c0;
+extern i32 g_unk00ad31c8;
 extern void *g_0094d3f4;
-extern char g_009d11a0[];
+extern char *g_unk009d11a0[];
 extern "C" void SetAccessibility(u8 restore);
 extern "C" i32 PcPlatformPolicy(u8 report_error);
 extern "C" void CpuDetectFeatures(void);
@@ -411,8 +412,8 @@ extern void(__stdcall *g_fn_02a17d80)(i32, i32);
 // FUNCTION: LEGOBATMAN 0x00527f80
 extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
                                       i32 ncmdshow) {
-  g_hinst_00ad31c0 = hinst;
-  g_ncmdshow_00ad31c8 = ncmdshow;
+  (*(void **)&g_unk00ad31c0) = hinst;
+  g_unk00ad31c8 = ncmdshow;
   SystemParametersInfoA(SPI_GETSTICKYKEYS, sizeof(PcStickyKeys), &PcStickyKeys,
                         0);
   SystemParametersInfoA(SPI_GETTOGGLEKEYS, sizeof(PcToggleKeys), &PcToggleKeys,
@@ -431,7 +432,7 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
   NuPCProcessCommandLineArguments(cmdline);
   if ((u8)PcPlatformPolicy(1)) {
     g_fn_02a17904(g_fn_02a17908(1));
-    Batte_main((i32)g_0094d3f4, (char **)g_009d11a0);
+    Batte_main((i32)g_0094d3f4, (char **)((char *)&g_unk009d11a0));
   }
   FUN_00527f00();
   return 0;

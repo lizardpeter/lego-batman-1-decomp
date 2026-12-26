@@ -29,6 +29,18 @@ extern i32 saveload_slotcode[6];
 // Defined here: PCSaveSlot only matches when the array is not extern.
 // GLOBAL: LEGOBATMAN 0x00ad33f0
 i32 saveload_slotused[6] = {0};
+// GLOBAL: LEGOBATMAN 0x00ad3420
+i32 saveload_error;
+// GLOBAL: LEGOBATMAN 0x00ad3424
+i32 saveload_cardchanged;
+// GLOBAL: LEGOBATMAN 0x00ad3434
+i32 saveload_autosavedisabled;
+// GLOBAL: LEGOBATMAN 0x00ad343c
+i32 g_unk00ad343c;
+// GLOBAL: LEGOBATMAN 0x00ad3440
+i32 saveload_filecorrupt;
+// GLOBAL: LEGOBATMAN 0x00ad3444
+i32 memcard_autosave_blocked;
 
 #include <string.h>
 

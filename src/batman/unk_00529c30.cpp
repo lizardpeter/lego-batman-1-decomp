@@ -43,8 +43,9 @@ struct Unk529c90Obj {
   virtual void v2();
   virtual void m3(int a, int b);
 };
-extern Unk529c90Obj *g_unk029f3e18;
-extern int g_unk029f3f74;
+struct NuPostFilterGen;
+extern NuPostFilterGen *g_unk029f3e18;
+extern i32 PS2_REZ_W;
 extern int PS2_REZ_H;
 void FUN_006ff9c0();
 void Unk_006ea610(void);
@@ -67,8 +68,8 @@ void FUN_00529c90(int mode) {
   FUN_006e53d0(mode == 1);
   PC_EFFECT_SURFACE::RestoreResources();
   Unk_006ea610();
-  if (g_unk029f3e18) {
-    g_unk029f3e18->m3(g_unk029f3f74, PS2_REZ_H);
+  if (((Unk529c90Obj *)g_unk029f3e18)) {
+    ((Unk529c90Obj *)g_unk029f3e18)->m3(PS2_REZ_W, PS2_REZ_H);
   }
   PCFMVRestoreVideoResources();
   FUN_006ef490();

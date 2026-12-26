@@ -209,10 +209,12 @@ extern "C" void TerrainForEachSoundId(i32 *list, void (*cb)(i32));
 
 // GLOBAL: LEGOBATMAN 0x00ac6f48
 extern DETONATORSYS_s *Detonator;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8bc
-extern LEVELDATA_s *g_unk00aca8bc; // the status level
+extern LEVELDATA_s *STATUS_LDATA; // the status level
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8c0
-extern LEVELDATA_s *g_unk00aca8c0;
+extern LEVELDATA_s *CREDITS_LDATA;
 // GLOBAL: LEGOBATMAN 0x009ca8d8
 extern AREADATA_s *g_unk009ca8d8;
 // GLOBAL: LEGOBATMAN 0x009ca7c4
@@ -378,7 +380,7 @@ void SetLevelSfxBits(WORLDINFO_s *world) {
     AddLevelSfxFromId(world->current_level->sfx_ambient, sfx_ids, &sfx_count,
                       0x400);
   }
-  if (world->current_level == g_unk00aca8bc ||
+  if (world->current_level == STATUS_LDATA ||
       (world->current_level->flags & 0x400) != 0) {
     AddLevelSfxFromName("Status_GoldBarDec", sfx_ids, &sfx_count, 0x400);
     AddLevelSfxFromName("TrueJedi_NOT", sfx_ids, &sfx_count, 0x400);
@@ -394,7 +396,7 @@ void SetLevelSfxBits(WORLDINFO_s *world) {
   } else if (world->area != NULL && (world->area->flags & 4) != 0) {
     AddLevelSfxFromName("Victory", sfx_ids, &sfx_count, 0x400);
     AddLevelSfxFromName("exp_debris", sfx_ids, &sfx_count, 0x400);
-  } else if (world->current_level == g_unk00aca8c0) {
+  } else if (world->current_level == CREDITS_LDATA) {
     AddSfxIdUnique0059f2d0(0x3e, sfx_ids, &sfx_count, 0x400);
   }
   if (world->area != NULL) {

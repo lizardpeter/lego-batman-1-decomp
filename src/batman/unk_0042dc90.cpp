@@ -207,12 +207,13 @@ struct CharSysSpawnView {
   i16 *char_map;
   CharSysModelData *char_data;
 };
-extern CharSysSpawnView *apicharsys;
+struct APICHARSYS_s;
+extern APICHARSYS_s *apicharsys;
 GameObject_s *AddGameObject();
 
 // FUNCTION: LEGOBATMAN 0x0042d1c0
 GameObject_s *FUN_0042d1c0(u32 idx, void *arg) {
-  if (idx <= 0x147 && apicharsys->char_map[idx] != -1) {
+  if (idx <= 0x147 && ((CharSysSpawnView *)apicharsys)->char_map[idx] != -1) {
     GameObject_s *obj = AddGameObject();
     if (obj == 0) {
       return 0;
@@ -331,13 +332,14 @@ extern i32 PLAYERCOUNT;
 // GLOBAL: LEGOBATMAN 0x00ab398c
 extern i32 UsePlayerList;
 // GLOBAL: LEGOBATMAN 0x00ab36f8
-extern i16 PlayerList[8];
+extern u16 PlayerList[8];
 // GLOBAL: LEGOBATMAN 0x00aca274
 extern i16 Area_PlayerIDList[];
 // GLOBAL: LEGOBATMAN 0x009ca960
 extern i32 LevelChangesInArea;
+struct APICHARACTERMODELLIST_s;
 // GLOBAL: LEGOBATMAN 0x00aca288
-extern Unk42d220Story Area_StoryModelList[];
+extern APICHARACTERMODELLIST_s Area_StoryModelList[];
 // GLOBAL: LEGOBATMAN 0x009629c4
 extern i32 g_unk009629c4;
 // GLOBAL: LEGOBATMAN 0x00aca34c
@@ -347,19 +349,20 @@ extern char g_unk00ab37a0[][0x38];
 // GLOBAL: LEGOBATMAN 0x009be678
 extern char g_unk009be678[][0x190];
 // GLOBAL: LEGOBATMAN 0x009c5880
-extern i32 g_unk009c5880[8];
+extern u32 g_unk009c5880[8];
 // GLOBAL: LEGOBATMAN 0x009cdd08
 extern u8 g_unk009cdd08[8];
 // GLOBAL: LEGOBATMAN 0x009c594c
 extern Unk42d220Score g_unk009c594c[];
 // GLOBAL: LEGOBATMAN 0x009631f0
-extern u16 g_unk009631f0;
+extern i32 g_unk009631f0;
 // GLOBAL: LEGOBATMAN 0x009c62d8
 extern char g_unk009c62d8[][0x630];
 // GLOBAL: LEGOBATMAN 0x009bf2f8
 extern char g_unk009bf2f8[][0x840];
+struct ItemTable;
 // GLOBAL: LEGOBATMAN 0x00965a14
-extern char *g_unk00965a14;
+extern ItemTable *g_itemTable;
 struct Unk4d9290;
 struct TORPEDOPACKET_s;
 i32 GetMaxHitPoints(GameObject_s *obj);
@@ -379,12 +382,14 @@ void Players_Init() {
     if (FreePlay == 0 &&
         (WORLD->area == 0 || (WORLD->area->flags & 0x40) == 0)) {
       if (UsePlayerList == 1) {
-        list = PlayerList;
-        if (PlayerList[0] != -1) {
-          if (apicharsys->char_map[PlayerList[0]] == -1) {
+        list = ((i16 *)&PlayerList);
+        if (((i16 *)&PlayerList)[0] != -1) {
+          if (((CharSysSpawnView *)apicharsys)
+                  ->char_map[((i16 *)&PlayerList)[0]] == -1) {
             list = Area_PlayerIDList;
-          } else if (PlayerList[1] != -1 &&
-                     apicharsys->char_map[PlayerList[1]] == -1) {
+          } else if (((i16 *)&PlayerList)[1] != -1 &&
+                     ((CharSysSpawnView *)apicharsys)
+                             ->char_map[((i16 *)&PlayerList)[1]] == -1) {
             list = Area_PlayerIDList;
           }
         }
@@ -392,20 +397,23 @@ void Players_Init() {
         list = Area_PlayerIDList;
       }
     } else {
-      list = PlayerList;
+      list = ((i16 *)&PlayerList);
     }
     if (LevelChangesInArea == 0 && UsePlayerList != 0 &&
         PlayerProgress[0].active == 0 && PlayerProgress[1].active != 0 &&
         FreePlay == 0 && (WORLD->area->flags & 5) == 1 && list[0] != -1 &&
-        (u16)list[0] == Area_StoryModelList[0].model_id && list[1] != -1 &&
-        (u16)list[1] == Area_StoryModelList[1].model_id && list[0] != list[1]) {
+        (u16)list[0] == ((Unk42d220Story *)&Area_StoryModelList)[0].model_id &&
+        list[1] != -1 &&
+        (u16)list[1] == ((Unk42d220Story *)&Area_StoryModelList)[1].model_id &&
+        list[0] != list[1]) {
       i16 first = list[0];
       list[0] = list[1];
       list[1] = first;
     }
     for (index = 0; list[index] != -1 && index < 8; ++index) {
       i32 id = list[index];
-      if ((u32)id > 0x147 || apicharsys->char_map[id] == -1) {
+      if ((u32)id > 0x147 ||
+          ((CharSysSpawnView *)apicharsys)->char_map[id] == -1) {
         continue;
       }
       Unk42d220Obj *object = (Unk42d220Obj *)AddGameObject();
@@ -438,7 +446,7 @@ void Players_Init() {
           object->attract_count = PlayerProgress[slot].attract_count;
           object->helmet = PlayerProgress[slot].helmet;
           object->powerup_time = PlayerProgress[slot].powerup_time;
-          object->suit = g_unk009c5880[slot];
+          object->suit = ((i32 *)&g_unk009c5880)[slot];
           if (object->torpedo != 0) {
             object->torpedo->count = g_unk009cdd08[slot];
           }
@@ -452,14 +460,18 @@ void Players_Init() {
         PlayerProgress[object->object_id].hitpoints = object->hitpoints;
         object->helmet = 0;
       }
-      object->view_distance =
-          *(f32 *)(apicharsys->char_data[object->id].game + 0xf8);
-      object->hear_distance =
-          *(f32 *)(apicharsys->char_data[object->id].game + 0xfc);
-      object->max_view_height =
-          *(f32 *)(apicharsys->char_data[object->id].game + 0x100);
-      object->min_view_height =
-          *(f32 *)(apicharsys->char_data[object->id].game + 0x104);
+      object->view_distance = *(
+          f32 *)(((CharSysSpawnView *)apicharsys)->char_data[object->id].game +
+                 0xf8);
+      object->hear_distance = *(
+          f32 *)(((CharSysSpawnView *)apicharsys)->char_data[object->id].game +
+                 0xfc);
+      object->max_view_height = *(
+          f32 *)(((CharSysSpawnView *)apicharsys)->char_data[object->id].game +
+                 0x100);
+      object->min_view_height = *(
+          f32 *)(((CharSysSpawnView *)apicharsys)->char_data[object->id].game +
+                 0x104);
       object->ai_flags &= ~0x5000u;
       object->portal_flags &= ~0x801fu;
       object->flags1414 |= 0x200;
@@ -487,7 +499,7 @@ void Players_Init() {
   for (index = 0; index < 2; ++index) {
     if (PLAYER(index) != 0) {
       PLAYER(index)->score = &g_unk009c594c[index];
-      PLAYER(index)->score->last_coin = g_unk009631f0;
+      PLAYER(index)->score->last_coin = (*(u16 *)&g_unk009631f0);
       if (g_unk009629c4 == g_unk00aca34c) {
         PLAYER(index)->score->coins = PlayerProgress[index].coins;
       } else {
@@ -497,10 +509,10 @@ void Players_Init() {
       PLAYER(index)->fb94 = g_unk009bf2f8[index];
     }
   }
-  if (g_unk00965a14 != 0) {
+  if (((char *)g_itemTable) != 0) {
     for (index = 0; index < 2; ++index) {
       if (PLAYER(index) != 0) {
-        PLAYER(index)->items = g_unk00965a14 + 8 + index * 0x500;
+        PLAYER(index)->items = ((char *)g_itemTable) + 8 + index * 0x500;
       }
     }
   }
@@ -557,7 +569,8 @@ void InitAICreatures(AISYS_s *system_) {
         continue;
       }
       i32 type = creature->type;
-      if ((u32)type > 0x147 || apicharsys->char_map[type] == -1) {
+      if ((u32)type > 0x147 ||
+          ((CharSysSpawnView *)apicharsys)->char_map[type] == -1) {
         continue;
       }
       Unk0042Obj *object = (Unk0042Obj *)AddGameObject();
@@ -568,14 +581,18 @@ void InitAICreatures(AISYS_s *system_) {
       object->flags1f8 |= 0x400;
       object->flags1fc &= ~0x1000;
       if (WORLD->area != 0 && (WORLD->area->flags & 0x8000) != 0) {
-        u32 model_flags = apicharsys->char_data[creature->type].model_flags;
+        u32 model_flags = ((CharSysSpawnView *)apicharsys)
+                              ->char_data[creature->type]
+                              .model_flags;
         if ((model_flags & 0x200) != 0) {
           object->flags1f8 |= 4;
         } else if ((model_flags & 4) == 0) {
           object->flags1f8 |= 1;
         }
       } else {
-        u32 model_flags = apicharsys->char_data[creature->type].model_flags;
+        u32 model_flags = ((CharSysSpawnView *)apicharsys)
+                              ->char_data[creature->type]
+                              .model_flags;
         if ((model_flags & 0x200) != 0) {
           object->flags1f8 |= 4;
         } else if ((model_flags & 4) != 0) {
@@ -583,7 +600,10 @@ void InitAICreatures(AISYS_s *system_) {
         }
       }
       object->flags1580 |= 1;
-      if ((apicharsys->char_data[creature->type].model_flags & 0x1000) != 0) {
+      if ((((CharSysSpawnView *)apicharsys)
+               ->char_data[creature->type]
+               .model_flags &
+           0x1000) != 0) {
         object->flags1580 |= 4;
       }
       object->creature_index = (u8)i;
@@ -643,7 +663,8 @@ struct Unk42de40 {
 };
 extern f32 FRAMETIME;
 extern Unk42de40 *Player[8];
-extern Unk42de40 *g_unk00ab3964;
+struct JObj;
+extern JObj *g_unk00ab3964;
 
 struct Unk42ddb0Fl {
   u32 f0;
@@ -704,7 +725,7 @@ void DropInOutCode(Unk42de40 *o) {
       if (o->type == 0x24) {
         Unk42de40 *p = Player[0];
         if (o == p)
-          p = g_unk00ab3964;
+          p = ((Unk42de40 *)g_unk00ab3964);
         o->pos = p->pos;
       }
       o->type = 0xff;
@@ -794,8 +815,9 @@ struct CHARCONTEXTINFO {
   char pad0[8];
   u64 flags; // 0x08
 };
+struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern CHARCONTEXTINFO *CInfo;
+extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936b74
 extern i32 g_unk00936b74;
 // GLOBAL: LEGOBATMAN 0x00936b78
@@ -815,8 +837,9 @@ i32 FUN_0042e010(Unk0042Obj *object) {
   if (FreePlay != 0 && g_unk00936b74 >= 2 &&
       (VehicleArea == 0 || g_unk00ab0938 == 0) &&
       (Arcade != 0 || g_unk00936b78 != 0) && object->takeover == 0 &&
-      (CInfo[object->context].flags & 0x8000) == 0 && object->context != 0x2b &&
-      object->draw_result == 0 && (object->tag_flags & 2) == 0) {
+      (((CHARCONTEXTINFO *)CInfo)[object->context].flags & 0x8000) == 0 &&
+      object->context != 0x2b && object->draw_result == 0 &&
+      (object->tag_flags & 2) == 0) {
     nuvec_s position = ((Unk0042Obj *)player)->last_safe_position;
     if (position.x == ((Unk0042Obj *)player)->position.x &&
         position.y == ((Unk0042Obj *)player)->position.y &&
@@ -875,7 +898,8 @@ extern Unk42e280Obj *g_unk00ab3960[8];
 extern Unk42e280Slot g_unk00ab3660[8];
 extern u8 HubMissionActive0[2];
 extern i32 g_unk00ab0938;
-extern void *GameCam;
+struct GAMECAMERA_s;
+extern GAMECAMERA_s *GameCam;
 
 // FUNCTION: LEGOBATMAN 0x0042e280
 void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
@@ -908,9 +932,9 @@ void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
     }
     o->f1278 = 0.0f;
     if (VehicleArea != 0 && g_unk00ab0938 != 0) {
-      GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)((void *)GameCam), 0.5f, 0.0f, 1);
     } else {
-      GameCam_Blend((GAMECAMERA_s *)GameCam, 1.0f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)((void *)GameCam), 1.0f, 0.0f, 1);
     }
     if (resume != 0) {
       ResumeGame(1);
@@ -998,10 +1022,9 @@ i8 g_unk00936b7c = -1;
 i8 g_unk00936b7d = -1;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
-// GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 g_unk00aca574;
+
 // GLOBAL: LEGOBATMAN 0x00acb714
-extern i32 g_unk00acb714;
+extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00acb7b4
 extern i32 g_unk00acb7b4;
 // GLOBAL: LEGOBATMAN 0x00a97d9c
@@ -1012,8 +1035,9 @@ extern i32 BonusWinner;
 extern f32 g_unk0093af98;
 // GLOBAL: LEGOBATMAN 0x0096069c
 extern f32 TOGGLEHOLDTIME;
+struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
-extern TIMER_s g_unk00a9600c;
+extern TIMER_s JoinInTimer;
 
 extern "C" i32 PcInput_GetFirstKeyboardPort(void);
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
@@ -1148,8 +1172,8 @@ i32 PlayersDropInOut() {
     if (Paused != 0 || menu != -1 || (object->b1fc & 0x80)) {
       continue;
     }
-    join = g_unk00aca574 != 0 && g_unk00ab0938 != 0 && object->context != 0x24;
-    if (!join && g_unk00acb714 == 0 && MiniCutCam != 2 &&
+    join = VehicleArea != 0 && g_unk00ab0938 != 0 && object->context != 0x24;
+    if (!join && CUTSTOPGAME == 0 && MiniCutCam != 2 &&
         !(object->tag_flags & 2) && !(object->flags140c & 0x40000000) &&
         object->context != 0x24 && object->context != 0x1f &&
         ((object->f254 != 0 && ON_SCREEN(object)) || force_join) &&
@@ -1168,9 +1192,8 @@ i32 PlayersDropInOut() {
         if (target == 0) {
           continue;
         }
-        tag =
-            g_unk00aca574 != 0 && g_unk00ab0938 != 0 && object->context != 0x24;
-        if (!tag && g_unk00acb714 == 0 && MiniCutCam != 2 &&
+        tag = VehicleArea != 0 && g_unk00ab0938 != 0 && object->context != 0x24;
+        if (!tag && CUTSTOPGAME == 0 && MiniCutCam != 2 &&
             !(target->tag_flags & 2) && !(target->flags140c & 0x40000000) &&
             target->context != 0x24 && target->context != 0x1f &&
             target->f254 != 0 &&
@@ -1193,7 +1216,7 @@ i32 PlayersDropInOut() {
       object->f120c = 2.0f;
       object->f1234 = TOGGLEHOLDTIME;
       NuSound3StopRumble();
-      ResetTimer(&g_unk00a9600c, 0.0f);
+      ResetTimer(&JoinInTimer, 0.0f);
       changed = 1;
       SetHitPoints((GameObject_s *)object, g_unk00ab3660[index].b0);
       FUN_00486120((GameObject_s *)object);
@@ -1201,24 +1224,24 @@ i32 PlayersDropInOut() {
       object->flags1410 &= 0xfe7fffff;
       object->f13fc = 0.0f;
       object->f1400 = 0.0f;
-      if (MiniCutCam != 2 && (g_unk00aca574 == 0 || g_unk00ab0938 == 0)) {
-        GameCam_Blend((GAMECAMERA_s *)GameCam, 1.0f, 0.0f, 1);
+      if (MiniCutCam != 2 && (VehicleArea == 0 || g_unk00ab0938 == 0)) {
+        GameCam_Blend((GAMECAMERA_s *)((void *)GameCam), 1.0f, 0.0f, 1);
       }
-      if (g_unk00aca574 != 0 && g_unk00ab0938 != 0 && object->context != 0x24) {
+      if (VehicleArea != 0 && g_unk00ab0938 != 0 && object->context != 0x24) {
         FUN_0042ddb0((Unk42ddb0 *)object);
       }
       object->flags1410 |= 0x800;
       GameAudio_PlaySfx(0x2f, &object->pos80, 0, 0);
       drop_back_in_timer = 0.0f;
       force_join = 0;
-    } else if (g_unk00aca574 == 0 || g_unk00ab0938 == 0) {
+    } else if (VehicleArea == 0 || g_unk00ab0938 == 0) {
       if (drop_back_in_timer == 0.0f && !force_join) {
         drop_back_in_timer = g_unk0093af98;
       }
       object->flags1410 |= 0x2000000;
     }
   }
-  if ((g_unk00aca574 == 0 || g_unk00ab0938 == 0) && g_unk00acb714 == 0 &&
+  if ((VehicleArea == 0 || g_unk00ab0938 == 0) && CUTSTOPGAME == 0 &&
       MiniCutCam == 0 && g_unk00acb7b4 == 0 && g_unk00a97d9c == -1 &&
       menu != 0xd && menu != 0xc && menu != 0xe && menu != 0xf &&
       menu != 0x11 && menu != 0x12 && menu != 0x13 && menu != 0x10 &&

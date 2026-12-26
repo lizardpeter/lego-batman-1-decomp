@@ -107,8 +107,9 @@ u32 FUN_005f2a60(int idx);
 void FUN_00636f40(f32 *pos, f32 r);
 // GLOBAL: LEGOBATMAN 0x00851120
 extern f32 g_unk00851120;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern char *Obj;
+extern GameObject_s *Obj;
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -331,11 +332,11 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
           *(i32 *)(*(char **)(actor + 0x50) + 0x14 + slot * 4) != 0) {
         Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0),
                      (f32 *)(actor + slot * 0x40 + 0xbc8), scale,
-                     FUN_005f2a60(((actor - Obj) / 0x1648) % 4));
+                     FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
         return;
       }
       Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0), (f32 *)(actor + 0x80),
-                   scale, FUN_005f2a60(((actor - Obj) / 0x1648) % 4));
+                   scale, FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
       return;
     }
     *(u8 *)(state + 0x27) = sf & 0xfb;

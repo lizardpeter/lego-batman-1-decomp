@@ -647,8 +647,9 @@ f32 g_unk009657c0 = 5.0f;
 f32 g_unk009657c4 = 25.0f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *g_unk00ab3980;
+extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s g_unk0095fd20;
 
@@ -718,9 +719,9 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
     if (dig->p38 == NULL || *(i32 *)dig->p38 == 0)
       continue;
     nuvec_s position = dig->v28;
-    if (g_unk00ab3980 == NULL)
+    if (player == NULL)
       continue;
-    nuvec_s player_position = *(nuvec_s *)((u8 *)g_unk00ab3980 + 0x80);
+    nuvec_s player_position = *(nuvec_s *)((u8 *)player + 0x80);
     nuvec_s difference;
     NuVecSub(&difference, &position, &player_position);
     f32 distance = NuVecMag(&difference);
@@ -1282,7 +1283,7 @@ struct Unk63ca10Obj {
 // GLOBAL: LEGOBATMAN 0x00965710
 nuvec_s g_unk00965710 = {0.1f, 0.0f, 0.2f};
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1329,8 +1330,8 @@ static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {
 void FUN_0063ca10(GameObject_s *o_) {
   Unk63ca10Obj *o = (Unk63ca10Obj *)o_;
   i32 anim_hit = 0;
-  u32 held = o->pad->held & g_unk0095f730;
-  u32 pressed = o->pad->pressed & g_unk0095f730;
+  u32 held = o->pad->held & ((u32)g_unk0095f730);
+  u32 pressed = o->pad->pressed & ((u32)g_unk0095f730);
   u32 b;
   if (g_unk009604cc == -1 || (o->info->flags & 0x2010)) {
     return;
@@ -1434,7 +1435,8 @@ void FUN_0063ca10(GameObject_s *o_) {
               g_unk00aced18 = 0.0f;
             }
           }
-          if ((o->pad->pressed & g_unk0095f730) && o->f98c < g_unk0096570c) {
+          if ((o->pad->pressed & ((u32)g_unk0095f730)) &&
+              o->f98c < g_unk0096570c) {
             o->b9d9 |= 2;
           }
         }

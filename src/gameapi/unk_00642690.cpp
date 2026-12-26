@@ -102,14 +102,16 @@ struct Slot00ad1080 {
   void *ptr;
   char pad14[0xc];
 };
-extern Slot00ad1080 g_unk00ad1080[1];
+struct SCSlot;
+extern SCSlot g_unk00ad1080[1];
 // FUNCTION: LEGOBATMAN 0x00642ac0
 Slot00ad1080 *Unk_00642ac0(void *p) {
   if (!p)
     return 0;
   for (i32 i = 0; i < 1; i++) {
-    if (g_unk00ad1080[i].active && g_unk00ad1080[i].ptr == p)
-      return &g_unk00ad1080[i];
+    if (((Slot00ad1080 *)&g_unk00ad1080)[i].active &&
+        ((Slot00ad1080 *)&g_unk00ad1080)[i].ptr == p)
+      return &((Slot00ad1080 *)&g_unk00ad1080)[i];
   }
   return 0;
 }
@@ -117,8 +119,8 @@ Slot00ad1080 *Unk_00642ac0(void *p) {
 // FUNCTION: LEGOBATMAN 0x00642b40
 Slot00ad1080 *Unk_00642b40() {
   for (i32 i = 0; i < 1; i++) {
-    if (!g_unk00ad1080[i].active)
-      return &g_unk00ad1080[i];
+    if (!((Slot00ad1080 *)&g_unk00ad1080)[i].active)
+      return &((Slot00ad1080 *)&g_unk00ad1080)[i];
   }
   return 0;
 }
@@ -135,15 +137,15 @@ Unk00ad1080 *SuperCarry_FindCoopCarryByObj(GameObject_s *key) {
   if (!key)
     return 0;
   for (i32 i = 0; i < 1; i++) {
-    if (((Unk00ad1080 *)g_unk00ad1080)[i].active &&
-        (((Unk00ad1080 *)g_unk00ad1080)[i].p[0] == key ||
-         ((Unk00ad1080 *)g_unk00ad1080)[i].p[1] == key))
-      return &((Unk00ad1080 *)g_unk00ad1080)[i];
+    if (((Unk00ad1080 *)((Slot00ad1080 *)&g_unk00ad1080))[i].active &&
+        (((Unk00ad1080 *)((Slot00ad1080 *)&g_unk00ad1080))[i].p[0] == key ||
+         ((Unk00ad1080 *)((Slot00ad1080 *)&g_unk00ad1080))[i].p[1] == key))
+      return &((Unk00ad1080 *)((Slot00ad1080 *)&g_unk00ad1080))[i];
   }
   return 0;
 }
 
-extern i32 (*g_unk00ad10a0)(char *);
+extern i32 (*CanSuperCarryFn)(char *);
 
 struct Unk00642b70Slot {
   u8 active;
@@ -154,7 +156,7 @@ struct Unk00642b70Slot {
   i32 f10;
   char pad14[0xc];
 };
-#define g_slots ((Unk00642b70Slot *)g_unk00ad1080)
+#define g_slots ((Unk00642b70Slot *)((Slot00ad1080 *)&g_unk00ad1080))
 
 // FUNCTION: LEGOBATMAN 0x00642b70
 static i32 FUN_00642b70(void *key) {
@@ -450,7 +452,8 @@ void FUN_00643460(char *obj) {
 }
 
 extern f32 EShadY;
-extern u32 g_unk0096274c[][7];
+struct Unk005c2250TerLayer;
+extern Unk005c2250TerLayer g_unk0096274c[];
 
 // FUNCTION: LEGOBATMAN 0x006435c0
 void FUN_006435c0(char *obj) {
@@ -465,7 +468,7 @@ void FUN_006435c0(char *obj) {
       u32 flags;
       if ((u32)layer <= 0x10 && !((flags = *(u32 *)(obj + 0x148)) & 0x8000) &&
           *(f32 *)(obj + 0x34) < shady) {
-        u32 ct = *(volatile u32 *)&g_unk0096274c[layer][0];
+        u32 ct = *(volatile u32 *)&((u32(*)[7]) & g_unk0096274c)[layer][0];
         if ((ct & 9) != 0 || layer == 9) {
           *(u32 *)(obj + 0x148) = flags | 0x8000;
         }
@@ -496,8 +499,9 @@ extern i32 LEGOCONTEXT_SUPERCARRY;
 extern i32 g_unk0096671c;
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern char *Obj;
+extern GameObject_s *Obj;
 
 // FUNCTION: LEGOBATMAN 0x00643720
 i32 SuperCarry_BlowUp(i32 key, i32 arg) {
@@ -516,7 +520,7 @@ i32 SuperCarry_BlowUp(i32 key, i32 arg) {
     return 0;
   }
   for (i = 0; i < HIGHGAMEOBJECT; i++) {
-    b = Obj + i * 0x1648;
+    b = ((char *)Obj) + i * 0x1648;
     p = b + 0x9bc;
     if (!(*(i8 *)(p + 0x1f) == LEGOCONTEXT_SUPERCARRY && *(i32 *)p == key)) {
       continue;
@@ -868,7 +872,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
 
 // FUNCTION: LEGOBATMAN 0x00644560
 i32 FUN_00644560(char *obj, i32 flag) {
-  if (g_unk00ad10a0 != 0 && g_unk00ad10a0(obj) != 0 &&
+  if (CanSuperCarryFn != 0 && CanSuperCarryFn(obj) != 0 &&
       (*(u8 *)(obj + 0x1fc + 0) & 0x80)) {
     if (flag == 0 ||
         (*(u8 *)(obj + 0x24d) != 0 && ObjLandReady((GameObject_s *)obj) != 0)) {

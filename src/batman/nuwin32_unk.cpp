@@ -31,8 +31,10 @@ extern "C" void *NuDatSet(void *value);
 
 // GLOBAL: LEGOBATMAN 0x009d10cc
 i32 g_nuWin32Unk009d10cc;
+struct nudathdr_s;
 // GLOBAL: LEGOBATMAN 0x009d109c
-extern void *g_nuWin32Unk009d109c[];
+nudathdr_s *StartupDatList[7];
+i32 PCDeviceHardwareVertexProcessingPC;
 
 struct Unk_00525e50_s {
   u8 unk_00[0x480];
@@ -91,6 +93,9 @@ class CNuConsole {
 public:
   void ExitNow(char *fmt, ...);
 };
+struct CNuConsole;
+struct CNuConsole;
+struct CNuConsole;
 extern CNuConsole g_nuConsole;
 
 // from saga-pc nu2api/input_runtime.cpp (PcConfigureInputGraphicsCaps)
@@ -171,58 +176,70 @@ extern "C" i32 FUN_00525eb0(void) {
   if (!g_unk009d10c4) {
     switch (NuLanguageGet()) {
     case 5: // French
-      g_nuConsole.ExitNow(
-          "Impossible de lancer ce jeu sur votre ordinateur.\nUne carte "
-          "graphique compatible avec Pixel Shaders v.1.1 est n\351cessaire."
-          "\nLe jeu va maintenant \352tre ferm\351.");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow(
+              "Impossible de lancer ce jeu sur votre ordinateur.\nUne carte "
+              "graphique compatible avec Pixel Shaders v.1.1 est n\351cessaire."
+              "\nLe jeu va maintenant \352tre ferm\351.");
       break;
     case 4: // German
-      g_nuConsole.ExitNow(
-          "Das Spiel kann auf diesem System leider nicht ausgef\374hrt "
-          "werden.\nDu brauchst eine Pixel Shader v1.1-kompatible "
-          "Grafikkarte.\nDas Spiel wird nun beendet.");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow(
+              "Das Spiel kann auf diesem System leider nicht ausgef\374hrt "
+              "werden.\nDu brauchst eine Pixel Shader v1.1-kompatible "
+              "Grafikkarte.\nDas Spiel wird nun beendet.");
       break;
     case 7: // Italian
-      g_nuConsole.ExitNow(
-          "Purtroppo, il tuo sistema non \350 in grado di eseguire il gioco."
-          "\n\310 necessaria una scheda video che supporti Pixel Shaders "
-          "v1.1.\nIl gioco verr\340 chiuso.");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow(
+              "Purtroppo, il tuo sistema non \350 in grado di eseguire il "
+              "gioco."
+              "\n\310 necessaria una scheda video che supporti Pixel Shaders "
+              "v1.1.\nIl gioco verr\340 chiuso.");
       break;
     case 6: // Spanish
-      g_nuConsole.ExitNow(
-          "Lo sentimos, pero tu ordenador no puede ejecutar este juego.\nSe "
-          "necesita una tarjeta gr\341fica compatible con Pixel Shaders v1.1."
-          "\nEl juego finalizar\341 ahora.");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow("Lo sentimos, pero tu ordenador no puede ejecutar este "
+                   "juego.\nSe "
+                   "necesita una tarjeta gr\341fica compatible con Pixel "
+                   "Shaders v1.1."
+                   "\nEl juego finalizar\341 ahora.");
       break;
     case 10: // Danish
-      g_nuConsole.ExitNow(
-          "Beklager, men din maskine kan ikke k\370re dette spil.\nDen skal "
-          "have et grafikkort der underst\370tter Pixel Shaders v1.1."
-          "\nSpillet vil nu blive lukket.");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow("Beklager, men din maskine kan ikke k\370re dette "
+                   "spil.\nDen skal "
+                   "have et grafikkort der underst\370tter Pixel Shaders v1.1."
+                   "\nSpillet vil nu blive lukket.");
       break;
     case 8: // Dutch
-      g_nuConsole.ExitNow(
-          "Helaas is je pc niet geschikt voor dit spel.\nJe hebt een "
-          "grafische kaart met Pixel Shaders v1.1-ondersteuning nodig.\nHet "
-          "spel wordt nu afgesloten.");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow("Helaas is je pc niet geschikt voor dit spel.\nJe hebt een "
+                   "grafische kaart met Pixel Shaders v1.1-ondersteuning "
+                   "nodig.\nHet "
+                   "spel wordt nu afgesloten.");
       break;
     default:
-      g_nuConsole.ExitNow(
-          "Sorry, but your machine is unable to run this game.\nIt requires "
-          "a graphics card which supports Pixel Shaders v1.1.\nThe game will "
-          "now exit!\n");
+      (*(CNuConsole *)&g_nuConsole)
+          .ExitNow("Sorry, but your machine is unable to run this game.\nIt "
+                   "requires "
+                   "a graphics card which supports Pixel Shaders v1.1.\nThe "
+                   "game will "
+                   "now exit!\n");
       break;
     }
   }
   return 1;
 }
 extern "C" i32 PCDeviceShowCursor(i32 show);
-extern void *g_in_0ad31c0;
-extern void *g_in_0ad31c4;
+struct HINSTANCE__;
+extern HINSTANCE__ *g_unk00ad31c0;
+struct HWND__;
+extern HWND__ *g_hwnd_0ad31c4;
 // FUNCTION: LEGOBATMAN 0x00526160
 i32 NuKeyboardPlatformStartup(void) {
   FUN_00525eb0();
-  FUN_00528e60((i32)g_in_0ad31c4, (i32)g_in_0ad31c0);
+  FUN_00528e60((i32)((void *)g_hwnd_0ad31c4), (i32)((void *)g_unk00ad31c0));
   SetCursor(NULL);
   PCDeviceShowCursor(0);
   PCDeviceSetRenderState(0x16, 1);
@@ -241,22 +258,22 @@ void NuWin32InitDATFiles(const char **names, i32 count, void *arena) {
   g_nuWin32Unk009d10cc = count;
   if (names != NULL && count > 0) {
     for (index = 0; index < g_nuWin32Unk009d10cc; index++) {
-      g_nuWin32Unk009d109c[index] =
+      ((void **)&StartupDatList)[index] =
           NuDatOpen((char *)names[index], (variptr_u *)arena, NULL);
     }
-    NuDatSet(g_nuWin32Unk009d109c[0]);
-    NuSoundSetUnk009e6e18((int)g_nuWin32Unk009d109c[0]);
+    NuDatSet(((void **)&StartupDatList)[0]);
+    NuSoundSetUnk009e6e18((int)((void **)&StartupDatList)[0]);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00526230
 extern "C" void NuWin32SetDFS(i32 index) {
-  if (g_nuWin32Unk009d10cc > 0 && g_nuWin32Unk009d109c[0] != NULL)
-    NuDatSet(g_nuWin32Unk009d109c[index]);
+  if (g_nuWin32Unk009d10cc > 0 && ((void **)&StartupDatList)[0] != NULL)
+    NuDatSet(((void **)&StartupDatList)[index]);
 }
 
 // GLOBAL: LEGOBATMAN 0x009d1354
-extern i32 g_nuWin32Unk009d1354; // launched from Media Center
+i32 g_unk009d1354; // launched from Media Center
 
 // GLOBAL: LEGOBATMAN 0x02a1a000
 extern HWND g_nuPCWindow;
@@ -268,7 +285,7 @@ typedef struct nudathdr_s NUDATHDR;
 
 extern NUDATHDR *StartupDatList[7];
 
-extern i32 StartupDatCount;
+i32 StartupDatCount;
 
 extern PC_WINDOW_OPTIONS PcWindowOptions;
 
@@ -319,7 +336,7 @@ int NuPCCreateWindowFromHWnd(HWND hwnd, int show) {
 // FUNCTION: LEGOBATMAN 0x005270a0
 void RelaunchMediaCenterIfNecessary() {
   char path[MAX_PATH];
-  if (GetSystemMetrics(SM_MEDIACENTER) && g_nuWin32Unk009d1354 &&
+  if (GetSystemMetrics(SM_MEDIACENTER) && g_unk009d1354 &&
       ExpandEnvironmentStringsA("%SystemRoot%\\ehome\\ehshell.exe", path,
                                 MAX_PATH) &&
       GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES)
@@ -345,6 +362,7 @@ void NuWindowsSetConfigValue(i32 index, i32 value) {
 }
 
 extern "C" void *NuHwParameter33;
+void *NuHwParameter33;
 
 extern i32 g_unk0094d3b0;
 extern char g_unk009d1490[];
@@ -352,7 +370,8 @@ extern "C"
     __declspec(dllimport) HRESULT __stdcall SHGetFolderPathA(HWND, int, HANDLE,
                                                              DWORD, LPSTR);
 
-extern MSG g_unk009d1184;
+struct tagMSG;
+tagMSG g_pcWindowMessage;
 
 // FUNCTION: LEGOBATMAN 0x00527140
 i32 NuWindowsGetConfigValue(i32 index) { return NuWindowsConfigValues[index]; }
@@ -360,10 +379,10 @@ i32 NuWindowsGetConfigValue(i32 index) { return NuWindowsConfigValues[index]; }
 // FUNCTION: LEGOBATMAN 0x00527150
 extern "C" i32 NuProcessSystemEvents(void) {
   NudxFw_D3DBeginCriticalSection();
-  while (PeekMessageA(&g_unk009d1184, NULL, 0, 0, PM_REMOVE)) {
-    TranslateMessage(&g_unk009d1184);
-    DispatchMessageA(&g_unk009d1184);
-    if (g_unk009d1184.message == WM_QUIT) {
+  while (PeekMessageA(&g_pcWindowMessage, NULL, 0, 0, PM_REMOVE)) {
+    TranslateMessage(&g_pcWindowMessage);
+    DispatchMessageA(&g_pcWindowMessage);
+    if (g_pcWindowMessage.message == WM_QUIT) {
       NudxFw_D3DEndCriticalSection();
       return 0;
     }
@@ -448,7 +467,7 @@ char PcFilePath[256];
 extern "C"
     __declspec(dllimport) int __stdcall SHCreateDirectoryExA(HWND, LPCSTR,
                                                              void *);
-extern char g_unk0094c048;
+extern u8 g_unk0094c048;
 
 // FUNCTION: LEGOBATMAN 0x00527670
 void PcCreateUserFolder(char *path) {
@@ -459,7 +478,7 @@ void PcCreateUserFolder(char *path) {
   strcat(path, (char *)g_unk0094d3ac);
   DWORD attr = GetFileAttributesA(path);
   strcat(path, "\\");
-  if (attr == INVALID_FILE_ATTRIBUTES && !g_unk0094c048) {
+  if (attr == INVALID_FILE_ATTRIBUTES && !((char)g_unk0094c048)) {
     SHCreateDirectoryExA(NULL, path, NULL);
   }
 }
@@ -548,7 +567,8 @@ extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
 
 extern "C" i32 PCDeviceShowCursor(i32 show);
 extern i32 g_unk0094d3a0;
-extern void *g_unk009d1170;
+struct HICON__;
+extern HICON__ *g_unk009d1170;
 i32 g_unk009d1370;
 extern i32(__stdcall *g_unk02a17ba4)(i32);
 extern i32(__stdcall *g_unk02a17bb4)(void *);
@@ -578,7 +598,7 @@ void Unk_00527bb0(i32 value) { g_unk009d1330 = value; }
 void NuPCShowWinCursor(i32 show) {
   g_unk009d1370 = show;
   if (show == 1) {
-    g_unk02a17bb4(g_unk009d1170);
+    g_unk02a17bb4(((void *)g_unk009d1170));
     if (g_unk0094d3a0 != 0) {
       PCDeviceShowCursor(1);
       return;
@@ -603,18 +623,18 @@ void NuPCShowWinCursor(i32 show) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009d1358
-extern f32 g_unk009d1358;
+f32 g_pcMouseX;
 
 // GLOBAL: LEGOBATMAN 0x009d135c
-extern f32 g_unk009d135c;
+f32 g_pcMouseY;
 
 // FUNCTION: LEGOBATMAN 0x00527c50
 void Unk_00527c50(f32 *a, f32 *b) {
   if (a) {
-    *a = g_unk009d1358;
+    *a = g_pcMouseX;
   }
   if (b) {
-    *b = g_unk009d135c;
+    *b = g_pcMouseY;
   }
 }
 
@@ -639,8 +659,8 @@ extern "C" i32 PCDeviceSetCursorPosition(i32 x, i32 y);
 // Moves the system and device cursors to a position given as screen fractions.
 // FUNCTION: LEGOBATMAN 0x00527c80
 void Unk_00527c80(f32 x, f32 y) {
-  g_unk009d1358 = x;
-  g_unk009d135c = y;
+  g_pcMouseX = x;
+  g_pcMouseY = y;
   i32 px = (u32)(g_unk0094d3c0 * x) + g_pcClientX;
   i32 py = (u32)(g_unk0094d3c4 * y) + g_pcClientY;
   SetCursorPos(px, py);
@@ -648,7 +668,7 @@ void Unk_00527c80(f32 x, f32 y) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00527d40
-f32 Unk_00527d40(void) { return g_unk009d1358; }
+f32 Unk_00527d40(void) { return g_pcMouseX; }
 
 // FUNCTION: LEGOBATMAN 0x00527d50
-f32 Unk_00527d50(void) { return g_unk009d135c; }
+f32 Unk_00527d50(void) { return g_pcMouseY; }

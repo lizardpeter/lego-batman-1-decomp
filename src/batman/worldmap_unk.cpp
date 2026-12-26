@@ -84,12 +84,14 @@ struct WMCDATA_s {
 extern WMPLAYER_s *Player[2];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
+struct CHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb81c
-extern WMCDATA_s *CDataList;
+extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009c5870
 extern i32 g_unk009c5870;
+struct HUBEPISODEINFO_s;
 // GLOBAL: LEGOBATMAN 0x00acb6c8
-extern i16 *g_unk00acb6c8;
+extern HUBEPISODEINFO_s *g_unk00acb6c8;
 // GLOBAL: LEGOBATMAN 0x00945e54
 extern char *g_unk00945e54[]; // per-episode cutscene names
 
@@ -542,14 +544,14 @@ void WorldMap::DumpLevel(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x005189c0
 void WorldMap::UpdateOverallMode() {
   if (g_unk009c5870 == 0 && GetMenuID() == 0x10 &&
-      *g_unk00acb6c8 == episode_id) {
+      *((i16 *)g_unk00acb6c8) == episode_id) {
     if (!IsInteractiveMode()) {
       Hub_SetLevelSelectedCutscene(g_unk00945e54[episode_id]);
       ToggleInteractive(1, 0);
     }
     return;
   }
-  if (MenuHasParentWithId(0x10) && *g_unk00acb6c8 == episode_id) {
+  if (MenuHasParentWithId(0x10) && *((i16 *)g_unk00acb6c8) == episode_id) {
     i990 = 1;
     mode = 2;
     return;
@@ -563,9 +565,10 @@ void WorldMap::UpdateOverallMode() {
 // FUNCTION: LEGOBATMAN 0x00518aa0
 void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
-    if (Player[i] && Player[i]->p54 && PlayerID[i] >= 0 && CDataList &&
+    if (Player[i] && Player[i]->p54 && PlayerID[i] >= 0 &&
+        ((WMCDATA_s *)CDataList) &&
         NuStrIStr(Player[i]->p54->file, "dummychar"))
-      Player[i]->p54->icon = CDataList[PlayerID[i]].icon;
+      Player[i]->p54->icon = ((WMCDATA_s *)CDataList)[PlayerID[i]].icon;
   }
 }
 
@@ -759,8 +762,9 @@ void WorldMap::RenderPointer() {
   }
 }
 
+struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
-extern u8 *g_unk009c59cc;
+extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00ab096c
@@ -844,7 +848,7 @@ void WorldMap::RenderSelectedLocationInfo() {
   AREADATA_s *where = loc->area;
   u8 a = (u8)(f9ac * 0.65f * 128.0);
   i32 status = SuperCounter_AreaStatus(where->index, g_unk00ab096c,
-                                       (u16 *)(g_unk009c59cc + 0x7e10));
+                                       (u16 *)(((u8 *)Game_) + 0x7e10));
   if (status & 2) {
     u32 color = MakeColour32(0x80, 0x80, 0x80, a, mtl9a4, 0);
     RenderSquare(icon, size, color, mtl9a4, depth);
@@ -864,22 +868,24 @@ void WorldMap::RenderSelectedLocationInfo() {
   c.y = height * 0.5f + ref.y - text;
   c.x = ref.x - width * 0.2f;
   RenderMinikitInfo(
-      c, ((WMAREASAVE_s *)(g_unk009c59cc + 0x77d8))[area->index].b5, alpha);
+      c, ((WMAREASAVE_s *)(((u8 *)Game_) + 0x77d8))[area->index].b5, alpha);
   c.x = ref.x;
   RenderTrueHeroInfo(
-      c, ((WMAREASAVE_s *)(g_unk009c59cc + 0x77d8))[area->index].b0,
-      ((WMAREASAVE_s *)(g_unk009c59cc + 0x77d8))[area->index].b1, alpha);
+      c, ((WMAREASAVE_s *)(((u8 *)Game_) + 0x77d8))[area->index].b0,
+      ((WMAREASAVE_s *)(((u8 *)Game_) + 0x77d8))[area->index].b1, alpha);
   c.x = width * 0.2f + ref.x;
   RenderRedBrickInfo(
-      c, ((WMAREASAVE_s *)(g_unk009c59cc + 0x77d8))[area->index].b7 & 1, alpha);
+      c, ((WMAREASAVE_s *)(((u8 *)Game_) + 0x77d8))[area->index].b7 & 1, alpha);
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca560
 extern i32 AREACOUNT;
+struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *Game_AreaSave;
+extern AREASAVE_s *Game_AreaSave;
+struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
-extern u8 *g_unk009c59cc;
+extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0085fb04
@@ -891,8 +897,8 @@ i32 Episode_CountOpenAreas(i32 episode, i32 filter);
 // FUNCTION: LEGOBATMAN 0x0051b540
 void WorldMap::Update(f32 dt) {
   for (i32 i = 0; i < AREACOUNT; i++) {
-    SetAreaOpenComplete(i, Game_AreaSave[i * 12 + 2],
-                        g_unk009c59cc[i * 12 + 0x77db]);
+    SetAreaOpenComplete(i, ((u8 *)Game_AreaSave)[i * 12 + 2],
+                        ((u8 *)Game_)[i * 12 + 0x77db]);
   }
   UpdateOverallMode();
   UpdatePlayerCharacterIcons();

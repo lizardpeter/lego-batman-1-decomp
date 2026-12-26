@@ -50,7 +50,7 @@ extern PC_EDGRAINDIVIDUAL *IndGrassClumps;
 
 extern i8 edbits_what_game;
 
-extern char edbits_level_filename[256];
+char edbits_level_filename[256];
 
 struct SpecialBuf {
   i32 b[3];
@@ -99,17 +99,17 @@ void edbitsRegisterLevel(char *filename, i8 game) {
   edbits_what_game = game;
 }
 
-extern char edbits_level_save_extension[256];
+char edbits_level_save_extension[256];
 
-extern char edbits_level_save_name[256];
+char edbits_level_save_name[256];
 
-extern char edbits_level_save_directory[256];
+char edbits_level_save_directory[256];
 
-extern char edbits_general_save_extension[256];
+char edbits_general_save_extension[256];
 
-extern char edbits_general_save_name[256];
+char edbits_general_save_name[256];
 
-extern char edbits_general_save_directory[256];
+char edbits_general_save_directory[256];
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -151,7 +151,7 @@ void edbitsRegisterSaveFormat(char *general_save_directory,
   }
 }
 
-extern char edbits_datapath[256];
+char edbits_datapath[256];
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -208,7 +208,9 @@ struct PC_EDGRACLUMP { // size 0x50
 };
 
 extern i32 EdgraMaxIndividualClumps; // 0x00a29520
-extern PC_EDGRACLUMP *GrassClumps;   // 0x00a29528
+struct EdgraClumpView;
+struct EdgraClumpView;
+extern EdgraClumpView *GrassClumps; // 0x00a29528
 
 void NuWindSetup(u8 **mem, i32 unused, i32 arg, i32 count);
 void NuFadeObjSetup(VARIPTR *buffer, VARIPTR *buffer_end, i32 max_data,
@@ -224,7 +226,7 @@ void edgraSetup(VARIPTR *buffer, VARIPTR *end, i32 clumps,
     EdgraMaxIndividualClumps = 0;
   }
   buffer->addr = (buffer->addr + 15) & ~15u;
-  GrassClumps = (PC_EDGRACLUMP *)buffer->void_ptr;
+  (*(PC_EDGRACLUMP **)&GrassClumps) = (PC_EDGRACLUMP *)buffer->void_ptr;
   buffer->addr += EdgraMaxClumps * sizeof(PC_EDGRACLUMP);
   IndGrassClumps = (PC_EDGRAINDIVIDUAL *)buffer->void_ptr;
   buffer->addr += EdgraMaxIndividualClumps *
@@ -270,46 +272,55 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
   }
   matrix_stack = edgra_page_matrix_stack[page];
   for (clump_index = 0; clump_index < EdgraMaxClumps; ++clump_index) {
-    if (GrassClumps[clump_index].element_count == 0 ||
-        (i8)GrassClumps[clump_index].page != page) {
+    if (((PC_EDGRACLUMP *)GrassClumps)[clump_index].element_count == 0 ||
+        (i8)((PC_EDGRACLUMP *)GrassClumps)[clump_index].page != page) {
       continue;
     }
-    count = GrassClumps[clump_index].element_count;
+    count = ((PC_EDGRACLUMP *)GrassClumps)[clump_index].element_count;
     if (count <= 0) {
       continue;
     }
-    height_offset = GrassClumps[clump_index].terrain_offset;
-    terrain_enabled = (i8)GrassClumps[clump_index].follow_terrain;
-    slope_enabled = (i8)GrassClumps[clump_index].follow_slope;
-    if (GrassClumps[clump_index].kind == 1) {
+    height_offset = ((PC_EDGRACLUMP *)GrassClumps)[clump_index].terrain_offset;
+    terrain_enabled =
+        (i8)((PC_EDGRACLUMP *)GrassClumps)[clump_index].follow_terrain;
+    slope_enabled =
+        (i8)((PC_EDGRACLUMP *)GrassClumps)[clump_index].follow_slope;
+    if (((PC_EDGRACLUMP *)GrassClumps)[clump_index].kind == 1) {
       slope_enabled = 0;
     }
     if (!terrain_enabled) {
       slope_enabled = 0;
     }
-    seed = GrassClumps[clump_index].seed;
+    seed = ((PC_EDGRACLUMP *)GrassClumps)[clump_index].seed;
     for (element = 0; element < count; ++element) {
-      if (GrassClumps[clump_index].kind == 3) {
+      if (((PC_EDGRACLUMP *)GrassClumps)[clump_index].kind == 3) {
         samples[element].x =
-            IndGrassClumps[GrassClumps[clump_index].individual_index *
+            IndGrassClumps[((PC_EDGRACLUMP *)((
+                               PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .individual_index *
                                EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
                            element]
                 .position.x;
         samples[element].y =
-            IndGrassClumps[GrassClumps[clump_index].individual_index *
+            IndGrassClumps[((PC_EDGRACLUMP *)((
+                               PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .individual_index *
                                EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
                            element]
                 .position.y;
         samples[element].z =
-            IndGrassClumps[GrassClumps[clump_index].individual_index *
+            IndGrassClumps[((PC_EDGRACLUMP *)((
+                               PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .individual_index *
                                EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
                            element]
                 .position.z;
       } else {
-        switch ((i8)GrassClumps[clump_index].area_shape) {
+        switch ((i8)((PC_EDGRACLUMP *)GrassClumps)[clump_index].area_shape) {
         case 1: {
           i32 angle = NuRandIntSeeded(&seed) & 0xffff;
-          f32 radius = NuRandFloatSeeded(&seed) * GrassClumps[clump_index].size;
+          f32 radius = NuRandFloatSeeded(&seed) *
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size;
           offset.x = NuSinApprox(angle) * radius;
           offset.y = 0.0f;
           offset.z = NuSinApprox(0x4000 + angle) * radius;
@@ -317,8 +328,10 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
               NuFsqrt(offset.x * offset.x + offset.z * offset.z);
           offset.x *= samples[element].w + 1.5;
           offset.z *= samples[element].w + 1.5;
-          NuVecRotateZ(&offset, &offset, GrassClumps[clump_index].rotation_z);
-          NuVecRotateY(&offset, &offset, GrassClumps[clump_index].rotation_y);
+          NuVecRotateZ(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_z);
+          NuVecRotateY(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_y);
           samples[element].x = offset.x;
           samples[element].y = offset.y;
           samples[element].z = offset.z;
@@ -326,14 +339,17 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
         }
         case 2: {
           i32 angle = NuRandIntSeeded(&seed) & 0xffff;
-          f32 radius = NuRandFloatSeeded(&seed) * GrassClumps[clump_index].size;
+          f32 radius = NuRandFloatSeeded(&seed) *
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size;
           offset.x = NuSinApprox(angle) * radius;
           offset.y = 0.0f;
           offset.z = NuSinApprox(0x4000 + angle) * radius;
           samples[element].w =
               NuFsqrt(offset.x * offset.x + offset.z * offset.z);
-          NuVecRotateZ(&offset, &offset, GrassClumps[clump_index].rotation_z);
-          NuVecRotateY(&offset, &offset, GrassClumps[clump_index].rotation_y);
+          NuVecRotateZ(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_z);
+          NuVecRotateY(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_y);
           samples[element].x = offset.x;
           samples[element].y = offset.y;
           samples[element].z = offset.z;
@@ -341,14 +357,16 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
         }
         case 3: {
           offset.x = (NuRandFloatSeeded(&seed) * 2.0f - 1.0) *
-                     GrassClumps[clump_index].size;
+                     ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size;
           offset.y = 0.0f;
           offset.z = (NuRandFloatSeeded(&seed) * 2.0f - 1.0) *
-                     GrassClumps[clump_index].size;
+                     ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size;
           samples[element].w =
               NuFsqrt(offset.x * offset.x + offset.z * offset.z);
-          NuVecRotateZ(&offset, &offset, GrassClumps[clump_index].rotation_z);
-          NuVecRotateY(&offset, &offset, GrassClumps[clump_index].rotation_y);
+          NuVecRotateZ(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_z);
+          NuVecRotateY(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_y);
           samples[element].x = offset.x;
           samples[element].y = offset.y;
           samples[element].z = offset.z;
@@ -362,21 +380,23 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
 
           rows = (i32)NuFsqrt((f32)count);
           columns = (count - 1 + rows) / rows;
-          spacing_x =
-              (GrassClumps[clump_index].size + GrassClumps[clump_index].size) /
-              (f32)(rows - 1);
-          spacing_z =
-              (GrassClumps[clump_index].size + GrassClumps[clump_index].size) /
-              (f32)(columns - 1);
+          spacing_x = (((PC_EDGRACLUMP *)GrassClumps)[clump_index].size +
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size) /
+                      (f32)(rows - 1);
+          spacing_z = (((PC_EDGRACLUMP *)GrassClumps)[clump_index].size +
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size) /
+                      (f32)(columns - 1);
           offset.x = (f32)(element / columns) * spacing_x -
-                     GrassClumps[clump_index].size;
+                     ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size;
           offset.y = 0.0f;
           offset.z = (f32)(element % columns) * spacing_z -
-                     GrassClumps[clump_index].size;
+                     ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size;
           samples[element].w =
               NuFsqrt(offset.x * offset.x + offset.z * offset.z);
-          NuVecRotateZ(&offset, &offset, GrassClumps[clump_index].rotation_z);
-          NuVecRotateY(&offset, &offset, GrassClumps[clump_index].rotation_y);
+          NuVecRotateZ(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_z);
+          NuVecRotateY(&offset, &offset,
+                       ((PC_EDGRACLUMP *)GrassClumps)[clump_index].rotation_y);
           samples[element].x = offset.x;
           samples[element].y = offset.y;
           samples[element].z = offset.z;
@@ -384,20 +404,26 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
         }
         }
       }
-      samples[element].x += GrassClumps[clump_index].position.x;
-      samples[element].y += GrassClumps[clump_index].position.y;
-      samples[element].z += GrassClumps[clump_index].position.z;
-      if (GrassClumps[clump_index].kind == 3) {
+      samples[element].x +=
+          ((PC_EDGRACLUMP *)GrassClumps)[clump_index].position.x;
+      samples[element].y +=
+          ((PC_EDGRACLUMP *)GrassClumps)[clump_index].position.y;
+      samples[element].z +=
+          ((PC_EDGRACLUMP *)GrassClumps)[clump_index].position.z;
+      if (((PC_EDGRACLUMP *)GrassClumps)[clump_index].kind == 3) {
         samples[element].w =
-            IndGrassClumps[GrassClumps[clump_index].individual_index *
+            IndGrassClumps[((PC_EDGRACLUMP *)((
+                               PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .individual_index *
                                EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
                            element]
                 .scale *
-            (GrassClumps[clump_index].max_model_size -
-             GrassClumps[clump_index].min_model_size);
-        samples[element].w += GrassClumps[clump_index].min_model_size;
+            (((PC_EDGRACLUMP *)GrassClumps)[clump_index].max_model_size -
+             ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size);
+        samples[element].w +=
+            ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size;
       } else {
-        switch ((i8)GrassClumps[clump_index].distribution) {
+        switch ((i8)((PC_EDGRACLUMP *)GrassClumps)[clump_index].distribution) {
         case 1: {
           f32 random;
 
@@ -405,50 +431,71 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
           samples[element].w = samples[element].w * 1.25;
           samples[element].w =
               ((f64)1.2f - samples[element].w) + random * random;
-          samples[element].w = samples[element].w / (f64)1.7625f *
-                               GrassClumps[clump_index].max_model_size;
-          if (samples[element].w < GrassClumps[clump_index].min_model_size) {
-            samples[element].w = GrassClumps[clump_index].min_model_size;
+          samples[element].w =
+              samples[element].w / (f64)1.7625f *
+              ((PC_EDGRACLUMP *)GrassClumps)[clump_index].max_model_size;
+          if (samples[element].w <
+              ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size) {
+            samples[element].w =
+                ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size;
           }
           break;
         }
         case 2:
-          samples[element].w = NuRandFloatSeeded(&seed) *
-                               (GrassClumps[clump_index].max_model_size -
-                                GrassClumps[clump_index].min_model_size);
-          samples[element].w += GrassClumps[clump_index].min_model_size;
+          samples[element].w =
+              NuRandFloatSeeded(&seed) *
+              (((PC_EDGRACLUMP *)GrassClumps)[clump_index].max_model_size -
+               ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size);
+          samples[element].w +=
+              ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size;
           break;
         case 3:
           samples[element].w =
-              samples[element].w < GrassClumps[clump_index].size
+              samples[element].w <
+                      ((PC_EDGRACLUMP *)((
+                          PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                          .size
                   ? samples[element].w
-                  : GrassClumps[clump_index].size;
-          samples[element].w = samples[element].w /
-                               GrassClumps[clump_index].size *
-                               (GrassClumps[clump_index].max_model_size -
-                                GrassClumps[clump_index].min_model_size);
+                  : ((PC_EDGRACLUMP *)((
+                        PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                        .size;
           samples[element].w =
-              GrassClumps[clump_index].max_model_size - samples[element].w;
+              samples[element].w /
+              ((PC_EDGRACLUMP *)GrassClumps)[clump_index].size *
+              (((PC_EDGRACLUMP *)GrassClumps)[clump_index].max_model_size -
+               ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size);
+          samples[element].w =
+              ((PC_EDGRACLUMP *)GrassClumps)[clump_index].max_model_size -
+              samples[element].w;
           break;
         case 4:
           samples[element].w =
-              samples[element].w < GrassClumps[clump_index].size
+              samples[element].w <
+                      ((PC_EDGRACLUMP *)((
+                          PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                          .size
                   ? samples[element].w
-                  : GrassClumps[clump_index].size;
+                  : ((PC_EDGRACLUMP *)((
+                        PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                        .size;
           samples[element].w = NuSinApprox(
-              0x4000 -
-              (i32)(-(samples[element].w / GrassClumps[clump_index].size) *
-                    16384.0));
+              0x4000 - (i32)(-(samples[element].w /
+                               ((PC_EDGRACLUMP *)((
+                                   PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .size) *
+                             16384.0));
           samples[element].w =
-              samples[element].w * (GrassClumps[clump_index].max_model_size -
-                                    GrassClumps[clump_index].min_model_size);
-          samples[element].w += GrassClumps[clump_index].min_model_size;
+              samples[element].w *
+              (((PC_EDGRACLUMP *)GrassClumps)[clump_index].max_model_size -
+               ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size);
+          samples[element].w +=
+              ((PC_EDGRACLUMP *)GrassClumps)[clump_index].min_model_size;
           break;
         }
       }
     }
     matrix = matrix_stack;
-    seed = GrassClumps[clump_index].seed;
+    seed = ((PC_EDGRACLUMP *)GrassClumps)[clump_index].seed;
     for (element = 0; element < count; ++element) {
       NUVEC position;
       NUVEC scale;
@@ -457,62 +504,83 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
       position.x = samples[element].x;
       position.y = samples[element].y;
       position.z = samples[element].z;
-      if (GrassClumps[clump_index].kind == 3) {
+      if (((PC_EDGRACLUMP *)GrassClumps)[clump_index].kind == 3) {
         if (terrain_enabled && calculate_vectors) {
           f32 tmp[3];
           NUVEC terrain = *(NUVEC *)FUN_0067b920(tmp, &position);
-          GrassClumps[clump_index].vector_buffer[element] = terrain;
+          ((PC_EDGRACLUMP *)GrassClumps)[clump_index].vector_buffer[element] =
+              terrain;
         }
         NuMtxSetIdentity(matrix);
-        NuMtxRotateZ(matrix,
-                     IndGrassClumps[GrassClumps[clump_index].individual_index *
-                                        EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
-                                    element]
-                         .rotation_z);
-        NuMtxRotateY(matrix,
-                     IndGrassClumps[GrassClumps[clump_index].individual_index *
-                                        EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
-                                    element]
-                         .rotation_y);
+        NuMtxRotateZ(
+            matrix,
+            IndGrassClumps[((PC_EDGRACLUMP *)((
+                               PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .individual_index *
+                               EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
+                           element]
+                .rotation_z);
+        NuMtxRotateY(
+            matrix,
+            IndGrassClumps[((PC_EDGRACLUMP *)((
+                               PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .individual_index *
+                               EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
+                           element]
+                .rotation_y);
         if (slope_enabled) {
-          NuMtxRotateZ(matrix,
-                       (i32)GrassClumps[clump_index].vector_buffer[element].z);
-          NuMtxRotateX(matrix,
-                       (i32)GrassClumps[clump_index].vector_buffer[element].x);
+          NuMtxRotateZ(matrix, (i32)((PC_EDGRACLUMP *)((
+                                   PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .vector_buffer[element]
+                                   .z);
+          NuMtxRotateX(matrix, (i32)((PC_EDGRACLUMP *)((
+                                   PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .vector_buffer[element]
+                                   .x);
         }
         NuMtxScale(matrix, &scale);
         if (terrain_enabled) {
           position.y =
-              height_offset + GrassClumps[clump_index].vector_buffer[element].y;
+              height_offset + ((PC_EDGRACLUMP *)GrassClumps)[clump_index]
+                                  .vector_buffer[element]
+                                  .y;
         }
         NuMtxTranslate(matrix, &position);
       } else {
         if (terrain_enabled && calculate_vectors) {
           f32 tmp[3];
           NUVEC terrain = *(NUVEC *)FUN_0067b920(tmp, &position);
-          GrassClumps[clump_index].vector_buffer[element] = terrain;
+          ((PC_EDGRACLUMP *)GrassClumps)[clump_index].vector_buffer[element] =
+              terrain;
         }
         NuMtxSetIdentity(matrix);
         NuMtxPreRotateY(matrix, NuRandIntSeeded(&seed) & 0xffff);
         if (slope_enabled) {
-          NuMtxRotateZ(matrix,
-                       (i32)GrassClumps[clump_index].vector_buffer[element].z);
-          NuMtxRotateX(matrix,
-                       (i32)GrassClumps[clump_index].vector_buffer[element].x);
+          NuMtxRotateZ(matrix, (i32)((PC_EDGRACLUMP *)((
+                                   PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .vector_buffer[element]
+                                   .z);
+          NuMtxRotateX(matrix, (i32)((PC_EDGRACLUMP *)((
+                                   PC_EDGRACLUMP *)GrassClumps))[clump_index]
+                                   .vector_buffer[element]
+                                   .x);
         }
         NuMtxScale(matrix, &scale);
         if (terrain_enabled) {
           position.y =
-              height_offset + GrassClumps[clump_index].vector_buffer[element].y;
+              height_offset + ((PC_EDGRACLUMP *)GrassClumps)[clump_index]
+                                  .vector_buffer[element]
+                                  .y;
         }
         NuMtxTranslate(matrix, &position);
-        if (GrassClumps[clump_index].kind == 1) {
-          matrix->m33 = GrassClumps[clump_index].wind * samples[element].w;
+        if (((PC_EDGRACLUMP *)GrassClumps)[clump_index].kind == 1) {
+          matrix->m33 = ((PC_EDGRACLUMP *)GrassClumps)[clump_index].wind *
+                        samples[element].w;
         }
       }
       ++matrix;
     }
-    GrassClumps[clump_index].matrices = matrix_stack;
+    ((PC_EDGRACLUMP *)GrassClumps)[clump_index].matrices = matrix_stack;
     matrix_stack += count;
   }
 }
@@ -522,7 +590,7 @@ extern "C" void edgraCalculatePage(i8 page, i32 calculate_vectors) {
 void edgraClumpsReset(void) {
   i32 i;
   for (i = 0; i < EdgraMaxClumps; ++i) {
-    GrassClumps[i].element_count = 0;
+    ((PC_EDGRACLUMP *)GrassClumps)[i].element_count = 0;
   }
   for (i = 0; i < 8; ++i) {
     edgra_page_used[i] = 0;

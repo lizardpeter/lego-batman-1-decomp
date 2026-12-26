@@ -45,7 +45,7 @@ struct Obj00501bd0 {
   u16 key;
 };
 extern u16 dat_009363e4;
-extern u16 dat_00936498;
+extern u16 g_unk00936498;
 struct GIZOBSTACLE_s;
 extern GIZOBSTACLE_s *g_fa0;
 extern GIZOBSTACLE_s *g_fa1;
@@ -147,7 +147,7 @@ void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
   Top00501bd0 *t;
   if (obj->key == dat_009363e4) {
     t = ((Top00501bd0 *)g_fa0);
-  } else if (obj->key == dat_00936498) {
+  } else if (obj->key == g_unk00936498) {
     t = ((Top00501bd0 *)g_fa1);
   } else {
     return;
@@ -251,13 +251,15 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern u32 g_unk0095f72c;
+extern i32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x009cb0b4
-extern i32 g_unk009cb0b4;
+extern i32 lightning_type;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
-extern Unk00501c60Player *g_unk00ab3980;
+extern GameObject_s *player;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
-extern Unk00501c60Player *player2;
+extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00851018 (0.5f as double)
 // GLOBAL: LEGOBATMAN 0x00851038 (0.05f as double)
 // GLOBAL: LEGOBATMAN 0x008510a4 (0.5f)
@@ -441,14 +443,15 @@ i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,
         t = NuVecDist((nuvec_s *)(cb + 0xbc8 + (g_unk009454d8 << 6)),
                       (nuvec_s *)(cb + 0xbc8 + (i1 << 6)), &dv) *
             0.5;
-        NuLgtLaser(g_unk009cb0b4, g_unk009454c4, g_unk009454c8, g_unk009454cc,
+        NuLgtLaser(lightning_type, g_unk009454c4, g_unk009454c8, g_unk009454cc,
                    (nuvec_s *)(cb + 0xbc8 + (i1 << 6)), &dv, (u32)-1,
                    g_unk009454d0, t);
       }
     }
   }
-  nuvec_s *pv =
-      (player2 != 0 && s->flip != 0) ? &player2->v19c : &g_unk00ab3980->v19c;
+  nuvec_s *pv = (((Unk00501c60Player *)player2) != 0 && s->flip != 0)
+                    ? &((Unk00501c60Player *)player2)->v19c
+                    : &((Unk00501c60Player *)player)->v19c;
   t = g_unk009453dc * FRAMETIME;
   s->pos78.x = SeekLinearF(s->pos78.x, pv->x, t);
   s->pos78.y = pv->y;
@@ -459,7 +462,7 @@ i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,
   *(nuvec_s *)(cb + 0x1608) = c->pos5c;
   if (flagC != 0) {
     Unk00501c60Link *lk = *(Unk00501c60Link **)(cb + 0x112c);
-    lk->flags8 |= g_unk0095f72c;
+    lk->flags8 |= ((u32)g_unk0095f72c);
     *(nuvec_s *)(cb + 0x1108) = s->pos78;
     *(u32 *)(cb + 0x130c) |= 0x1000;
   }

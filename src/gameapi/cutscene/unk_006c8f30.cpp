@@ -98,11 +98,12 @@ void Unk_006c9050(i32 v) {
 
 struct GMemPool;
 struct GMemPool;
+struct GMemPool;
 // GLOBAL: LEGOBATMAN 0x00ad7584
-extern GMemPool *g_Unk00ad7584;
+extern GMemPool *g_unk00ad7584;
 
 // FUNCTION: LEGOBATMAN 0x006c9080
-void Unk_006c9080(GMemPool *alloc) { g_Unk00ad7584 = (GMemPool *)alloc; }
+void Unk_006c9080(GMemPool *alloc) { g_unk00ad7584 = (GMemPool *)alloc; }
 
 // GLOBAL: LEGOBATMAN 0x00ad7520
 i32 g_unk00ad7520;
@@ -136,11 +137,15 @@ struct FlagNodeView {
   char pad0[0x84];
   u32 flags;
 };
-extern FlagNodeView *g_flagList_ad7534;
+struct instnugcutscene_s;
+struct instnugcutscene_s;
+extern instnugcutscene_s *active_cutscene_instances;
 
 // FUNCTION: LEGOBATMAN 0x006c90d0
 i32 AnyNodeFlagged(void) {
-  for (FlagNodeView *n = g_flagList_ad7534; n != 0; n = n->next) {
+  for (FlagNodeView *n =
+           ((FlagNodeView *)((ActInst *)active_cutscene_instances));
+       n != 0; n = n->next) {
     u32 f = n->flags;
     if ((f & 2) && !(f & 4) && !(f & 0x1000) && (f & 0x400)) {
       return 1;
@@ -562,7 +567,8 @@ struct ActInst {
   int pad4;
   char name[1];
 };
-extern ActInst *active_cutscene_instances;
+struct instnugcutscene_s;
+extern instnugcutscene_s *active_cutscene_instances;
 
 // FUNCTION: LEGOBATMAN 0x006c94f0
 void Unk_006c94f0(void) {}
@@ -570,7 +576,7 @@ void Unk_006c94f0(void) {}
 // FUNCTION: LEGOBATMAN 0x006c9500
 ActInst *instNuGCutSceneFindActive(char *name) {
   ActInst *instance;
-  for (instance = active_cutscene_instances; instance != NULL;
+  for (instance = ((ActInst *)active_cutscene_instances); instance != NULL;
        instance = instance->next) {
     if (NuStrICmp(name, instance->name) == 0) {
       return instance;
@@ -613,11 +619,11 @@ struct Unk006c9570Node {
   Unk006c9570Entry **entries; // 0xa0
 };
 
-extern Unk006c9570Node *g_unk00ad7534;
-
 // FUNCTION: LEGOBATMAN 0x006c9570
 Unk006c9570Node *FUN_006c9570(CsUserView *key) {
-  for (Unk006c9570Node *node = g_unk00ad7534; node != NULL; node = node->next) {
+  for (Unk006c9570Node *node =
+           ((Unk006c9570Node *)((ActInst *)active_cutscene_instances));
+       node != NULL; node = node->next) {
     if (node->scene != NULL && node->scene->table != NULL) {
       for (i32 i = 0; i < node->scene->table->count; i++) {
         CsUserView *entry = (CsUserView *)&(*node->entries)[i];
@@ -893,14 +899,15 @@ struct Unk006c9a80Obj {
 // FUNCTION: LEGOBATMAN 0x006c9a50
 i32 Unk_006c9a50(void) { return 1; }
 
-extern int g_cutSceneLoadingInstance_ad7578;
+struct CutUpdateInst_s;
+extern CutUpdateInst_s *g_cutSceneLoadingInstance_ad7578;
 
 // FUNCTION: LEGOBATMAN 0x006c9a60
 i32 instNuGCutScenePreload(i32 inst) {
-  if (g_cutSceneLoadingInstance_ad7578 != 0) {
+  if (((i32)g_cutSceneLoadingInstance_ad7578) != 0) {
     return 0;
   }
-  g_cutSceneLoadingInstance_ad7578 = inst;
+  (*(i32 *)&g_cutSceneLoadingInstance_ad7578) = inst;
   return 1;
 }
 
@@ -1001,13 +1008,13 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
       *arena += *count * 4;
       memset((void *)out->data, 0, *count * 4);
     } else {
-      out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
+      out = (Unk006c9ca0Out *)g_unk00ad7584->FUN_00589260(
           0x10, 1,
           (i32) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn."
                 "cpp",
           0xbb4);
-      out->data = (u32)g_Unk00ad7584->FUN_00589260(
+      out->data = (u32)g_unk00ad7584->FUN_00589260(
           *count * 4, 1,
           (i32) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn.cpp",

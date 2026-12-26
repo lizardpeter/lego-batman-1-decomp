@@ -311,15 +311,15 @@ f32 g_unk0093604c = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00936050
 f32 g_unk00936050 = 20.0f;
 // GLOBAL: LEGOBATMAN 0x00936444
-extern u16 g_unk00936444;
+extern i16 g_unk00936444;
 // GLOBAL: LEGOBATMAN 0x00936470
-extern u16 g_unk00936470;
+extern i16 g_unk00936470;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x00937210
 extern CHEAT_s g_unk00937210;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x009ca8c0
@@ -426,7 +426,7 @@ void UpdateCables(void) {
           ((!target || (target->context == 0x17 && (cable->flags1f9 & 1))) &&
            !cable->target2) ||
           (cable->can_detach && cable->source->pad &&
-           (cable->source->pad->pressed & g_unk0095f730)) ||
+           (cable->source->pad->pressed & ((u32)g_unk0095f730))) ||
           (WORLD->current_level == g_unk009ca8c0 &&
            cable->source->id == g_unk009364fc)) {
         release = 1;
@@ -496,7 +496,8 @@ void UpdateCables(void) {
                     object == cable->source->linked ||
                     object == cable->target ||
                     (cable->target && object == cable->target->linked) ||
-                    (cable->flags1f9 & 1) || object->id == g_unk00936444) {
+                    (cable->flags1f9 & 1) ||
+                    object->id == ((u16)g_unk00936444)) {
                   continue;
                 }
                 line_distance = NuLineSegToPointDistSqrEx(
@@ -535,7 +536,8 @@ void UpdateCables(void) {
                 }
                 NuVecScale(&delta, &delta, FRAMETIME);
                 NuVecScale(&offset, &delta, g_unk00936038 * strength);
-                if (cable->source->id == g_unk00936470 && cable->target) {
+                if (cable->source->id == ((u16)g_unk00936470) &&
+                    cable->target) {
                   strength = 0.3f;
                 }
                 NuVecScale(&source_impulse, &delta, g_unk0093603c * strength);
@@ -727,10 +729,11 @@ f32 g_unk00936138 = 0.01f;
 f32 g_unk0093613c = 0.1f;
 // GLOBAL: LEGOBATMAN 0x009c57e4
 i32 g_unk009c57e4;
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00aca5b0
-extern void *g_unk00aca5b0;
-// GLOBAL: LEGOBATMAN 0x00ab05a8
+extern numtl_s *g_unk00aca5b0;
 struct USEFULMTL_s;
+// GLOBAL: LEGOBATMAN 0x00ab05a8
 extern USEFULMTL_s *SolidMtl3D;
 void FUN_005ffa50(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t,
                   f32 g, f32 spacing, f32 scale);
@@ -787,8 +790,9 @@ void FUN_00417720(void) {
         vertices[1].pos = cable->points[segment + 1];
         vertices[1].pos.y = y_span * fraction + cable->points[0].y;
         if (g_unk009c54b0) {
-          FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f, g_unk00aca5b0,
-                       fraction, fraction, 10.0f, 5.0f);
+          FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f,
+                       ((void *)g_unk00aca5b0), fraction, fraction, 10.0f,
+                       5.0f);
         } else {
           NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)SolidMtl3D, 0);
         }
@@ -874,7 +878,7 @@ void FUN_00417720(void) {
           }
           if (g_unk009c54b0) {
             FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f,
-                         g_unk00aca5b0, sag, sag, 10.0f, 5.0f);
+                         ((void *)g_unk00aca5b0), sag, sag, 10.0f, 5.0f);
           } else {
             NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)SolidMtl3D, 0);
           }
@@ -917,18 +921,21 @@ struct CableTargetWorld {
   i32 level;  // 0x12c
   i32 level2; // 0x130
 };
+struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern CableContextInfo *CInfo;
+extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c5a04
 extern i32 g_unk009c5a04;
+struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca8d8
-extern i32 g_unk009ca8d8;
+extern AREADATA_s *g_unk009ca8d8;
 // GLOBAL: LEGOBATMAN 0x009364c4
 extern u16 g_unk009364c4;
+struct GravityLevel;
 // GLOBAL: LEGOBATMAN 0x009ca864
-extern i32 g_unk009ca864;
+extern GravityLevel *g_unk009ca864;
 
 // FUNCTION: LEGOBATMAN 0x00418550
 GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
@@ -952,7 +959,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       continue;
     }
     i8 context = candidate->context;
-    if (CInfo[context].flags & 0x8000) {
+    if (((CableContextInfo *)CInfo)[context].flags & 0x8000) {
       continue;
     }
     if (g_unk009c5a04 != 0) {
@@ -962,7 +969,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       }
     } else if (g_unk00936e34 != 0) {
       i32 special = 0;
-      if (((CableTargetWorld *)WORLD)->level2 == g_unk009ca8d8) {
+      if (((CableTargetWorld *)WORLD)->level2 == ((i32)g_unk009ca8d8)) {
         special = 1;
       }
       if (context == 0x41 || context == 0x3d ||
@@ -980,7 +987,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       continue;
     }
     if (candidate->id == g_unk009364c4 &&
-        ((CableTargetWorld *)WORLD)->level != g_unk009ca864) {
+        ((CableTargetWorld *)WORLD)->level != ((i32)g_unk009ca864)) {
       continue;
     }
     if (candidate->pos.x < minimum.x || candidate->pos.x > maximum.x ||
@@ -1074,7 +1081,7 @@ Unk418870Slot *Unk_00418870(char *obj, i32 unused, f32 radius) {
 f32 Unk_00418970(void) { return g_cableUnk009c54a0; }
 
 // GLOBAL: LEGOBATMAN 0x00936448
-extern u16 g_unk00936448;
+extern i16 g_unk00936448;
 // GLOBAL: LEGOBATMAN 0x009364cc
 extern u16 g_unk009364cc;
 // GLOBAL: LEGOBATMAN 0x00936504
@@ -1114,7 +1121,7 @@ i32 FUN_00418980(i16 *ability) {
   switch (*ability) {
   case 0x1e9:
     if (VehicleArea != 0) {
-      u16 type = g_unk00936448;
+      u16 type = ((u16)g_unk00936448);
       if (CableUnkFlaggedIsType(3, Player[0], type) ||
           CableUnkFlaggedIsType(3, Player[1], type)) {
         g_unk009c61d4 &= ~8;
@@ -1124,7 +1131,7 @@ i32 FUN_00418980(i16 *ability) {
     break;
   case 0x1ea:
     if (VehicleArea != 0) {
-      u16 type = g_unk00936448;
+      u16 type = ((u16)g_unk00936448);
       if (CableUnkFlaggedIsType(2, Player[0], type) ||
           CableUnkFlaggedIsType(2, Player[1], type)) {
         g_unk009c61d4 &= ~4;
@@ -1134,7 +1141,7 @@ i32 FUN_00418980(i16 *ability) {
     break;
   case 0x1eb:
     if (VehicleArea != 0) {
-      u16 type = g_unk00936444;
+      u16 type = ((u16)g_unk00936444);
       if (CableUnkIsType(Player[0], type) || CableUnkIsType(Player[1], type)) {
         return 1;
       }
@@ -1142,7 +1149,7 @@ i32 FUN_00418980(i16 *ability) {
     break;
   case 0x1ec:
     if (VehicleArea != 0) {
-      u16 type = g_unk00936470;
+      u16 type = ((u16)g_unk00936470);
       if (CableUnkIsType(Player[0], type) || CableUnkIsType(Player[1], type)) {
         return 1;
       }

@@ -84,7 +84,8 @@ void MtlPair006567a0::Destroy() {
   }
 }
 
-extern char *g_defaultMtl29edb64;
+struct numtl_s;
+extern numtl_s *g_unk029edb64;
 
 struct Entry00656a10 {
   void *id;
@@ -131,8 +132,8 @@ void LightningManager::FUN_006567d0() {
   white.g = 0.25f;
   m3dc = NuMtlCreate(1);
   m3e0 = NuMtlCreate(1);
-  NuMemCpy((char *)m3dc + 0x40, g_defaultMtl29edb64 + 0x40, 8);
-  NuMemCpy((char *)m3e0 + 0x40, g_defaultMtl29edb64 + 0x40, 8);
+  NuMemCpy((char *)m3dc + 0x40, ((char *)g_unk029edb64) + 0x40, 8);
+  NuMemCpy((char *)m3e0 + 0x40, ((char *)g_unk029edb64) + 0x40, 8);
   m3dc->attribs.word = (m3dc->attribs.word & 0xfffffff2) | 2;
   m3dc->opacity = 0.0f;
   m3dc->diffuse = white;

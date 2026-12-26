@@ -105,8 +105,9 @@ void NuFrameSetMinDelay(int delay) { nuapi_min_delay = delay; }
 // --- PrintStartupString: one line of the startup log on screen ------------
 struct vufnt_s;
 #include "../nu3d/unk_00734e80_api.h"
+struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x029f3f30
-extern void *g_unk029f3f30;
+extern vufnt_s *system_qfont;
 // GLOBAL: LEGOBATMAN 0x00afa238
 int g_nuStartupStringY;
 
@@ -119,11 +120,11 @@ void PrintStartupString(int colour, char *fmt, ...) {
   vsprintf(buf, fmt, args);
   NuQFntPushPrintMode(2);
   NuQFntPushCoordinateSystem(1);
-  NuQFntSet((vufnt_s *)g_unk029f3f30);
-  NuQFntSetColour((vufnt_s *)g_unk029f3f30, colour);
-  NuQFntSetScale((vufnt_s *)g_unk029f3f30, 0.7f, 0.7f);
-  NuQFntPrintEx((vufnt_s *)g_unk029f3f30, 0x140, g_nuStartupStringY * 8, 0x10,
-                buf);
+  NuQFntSet((vufnt_s *)((void *)system_qfont));
+  NuQFntSetColour((vufnt_s *)((void *)system_qfont), colour);
+  NuQFntSetScale((vufnt_s *)((void *)system_qfont), 0.7f, 0.7f);
+  NuQFntPrintEx((vufnt_s *)((void *)system_qfont), 0x140,
+                g_nuStartupStringY * 8, 0x10, buf);
   NuQFntPopPrintMode();
   NuQFntPopCoordinateSystem();
   g_nuStartupStringY += 0x14;

@@ -268,7 +268,7 @@ extern "C" void NuMtlUpdatePS(NUMTL *mtl) {
 
 void NuMtlAnimateShaderMtlTextures(f32 frame_time);
 
-extern f32 FrameMaterialAnimationSpeed;
+f32 FrameMaterialAnimationSpeed = 1.0f;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // inline: keeps VC8 from using this body's register use in NuMtlSpecialSetUV,
@@ -405,12 +405,12 @@ static void FUN_006e5b20(i32 mode) {
     break;
   }
 }
-extern u8 g_unk0094e324;
+extern u8 PCDeviceStateCacheEnabled;
 extern i32 g_unk009d6b64;
 // Stand-in for 0x006e5bb0 (lives in pc/nutex_pc.cpp): gives FUN_006efba0 its
 // register convention.
 static void FUN_006e5bb0(i32 mode, u32 arg) {
-  if (g_unk0094e324 != 0 && g_unk009d6b64 == mode && mode != 10) {
+  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6b64 == mode && mode != 10) {
     return;
   }
   PCDeviceSetRenderState(0xce, 0);
@@ -630,8 +630,9 @@ struct Unk006effa0Dev {
   char pad44[0x270 - 0x44];
   u32 f270; // 0x270
 };
+struct Unk006f6410Obj;
 // GLOBAL: LEGOBATMAN 0x029dcbf4
-extern Unk006effa0Dev *g_unk029dcbf4;
+extern Unk006f6410Obj *g_unk029dcbf4;
 // GLOBAL: LEGOBATMAN 0x009a1e20
 extern char g_unk009a1e20[];
 // GLOBAL: LEGOBATMAN 0x009a1e30
@@ -640,7 +641,7 @@ extern char g_unk009a1e30[];
 // FUNCTION: LEGOBATMAN 0x006effa0
 void FUN_006effa0(i32 *p) {
   g_unk029dcd9c = *p;
-  Unk006effa0Dev *dev = g_unk029dcbf4;
+  Unk006effa0Dev *dev = ((Unk006effa0Dev *)g_unk029dcbf4);
   if (dev != NULL) {
     switch ((dev->f40 >> 12) & 3) {
     case 0:
@@ -1223,8 +1224,9 @@ struct Unk29e6960Packet {
   u8 sequence;       // 0x67
 };
 
+struct PC_HG_SHADOW_PACKET;
 // GLOBAL: LEGOBATMAN 0x029e6960
-extern Unk29e6960Packet g_unk029e6960[];
+extern PC_HG_SHADOW_PACKET PCShadowPackets[280];
 // GLOBAL: LEGOBATMAN 0x029f4630
 extern i32 g_unk029f4630;
 // GLOBAL: LEGOBATMAN 0x029f2b14
@@ -1254,38 +1256,45 @@ void FUN_00727880(i32, i32) {
   i32 sequence = -1;
   i32 mode = 1;
   for (i32 i = 0; i < g_unk029f4630; i++) {
-    if (g_unk029e6960[i].sequence != sequence) {
-      sequence = g_unk029e6960[i].sequence;
+    if (((Unk29e6960Packet *)&PCShadowPackets)[i].sequence != sequence) {
+      sequence = ((Unk29e6960Packet *)&PCShadowPackets)[i].sequence;
       low = 10000000.0f;
       high = -10000000.0f;
-      near_value = g_unk029e6960[i].near_value;
-      far_value = g_unk029e6960[i].far_value;
-      distance = (g_unk029e6960[i].matrix.m30 - g_unk029f3d50.x) *
-                     (g_unk029e6960[i].matrix.m30 - g_unk029f3d50.x) +
-                 (g_unk029e6960[i].matrix.m31 - g_unk029f3d50.y) *
-                     (g_unk029e6960[i].matrix.m31 - g_unk029f3d50.y) +
-                 (g_unk029e6960[i].matrix.m32 - g_unk029f3d50.z) *
-                     (g_unk029e6960[i].matrix.m32 - g_unk029f3d50.z);
+      near_value = ((Unk29e6960Packet *)&PCShadowPackets)[i].near_value;
+      far_value = ((Unk29e6960Packet *)&PCShadowPackets)[i].far_value;
+      distance = (((Unk29e6960Packet *)&PCShadowPackets)[i].matrix.m30 -
+                  g_unk029f3d50.x) *
+                     (((Unk29e6960Packet *)&PCShadowPackets)[i].matrix.m30 -
+                      g_unk029f3d50.x) +
+                 (((Unk29e6960Packet *)&PCShadowPackets)[i].matrix.m31 -
+                  g_unk029f3d50.y) *
+                     (((Unk29e6960Packet *)&PCShadowPackets)[i].matrix.m31 -
+                      g_unk029f3d50.y) +
+                 (((Unk29e6960Packet *)&PCShadowPackets)[i].matrix.m32 -
+                  g_unk029f3d50.z) *
+                     (((Unk29e6960Packet *)&PCShadowPackets)[i].matrix.m32 -
+                      g_unk029f3d50.z);
       if (distance >= far_value * far_value) {
         visible = 0;
         continue;
       }
       visible = 1;
-      if (g_unk029e6960[i].direction.x >= 65536.0f) {
+      if (((Unk29e6960Packet *)&PCShadowPackets)[i].direction.x >= 65536.0f) {
         offset.x = 0.0f;
         offset.y = -1.0f;
         offset.z = 0.0f;
         FUN_00727790(&offset);
         offset.y = -4.0f;
-        if (mode != 5 && g_unk029e6960[i].direction.z == 0.0f) {
+        if (mode != 5 &&
+            ((Unk29e6960Packet *)&PCShadowPackets)[i].direction.z == 0.0f) {
           mode = 5;
         }
-        low = g_unk029e6960[i].direction.y;
-        high = g_unk029e6960[i].direction.z;
+        low = ((Unk29e6960Packet *)&PCShadowPackets)[i].direction.y;
+        high = ((Unk29e6960Packet *)&PCShadowPackets)[i].direction.z;
       } else {
-        offset.x = g_unk029e6960[i].direction.x;
-        offset.y = g_unk029e6960[i].direction.y;
-        offset.z = g_unk029e6960[i].direction.z;
+        offset.x = ((Unk29e6960Packet *)&PCShadowPackets)[i].direction.x;
+        offset.y = ((Unk29e6960Packet *)&PCShadowPackets)[i].direction.y;
+        offset.z = ((Unk29e6960Packet *)&PCShadowPackets)[i].direction.z;
         if (mode != 1) {
           mode = 1;
         }
@@ -1300,23 +1309,34 @@ void FUN_00727880(i32, i32) {
     } else if (visible == 0) {
       continue;
     }
-    if (g_unk029e6960[i].cylinders != NULL) {
-      for (i32 j = 0; j < g_unk029e6960[i].cylinder_count; j++) {
-        FUN_007258f0((Unk7258f0Cyl *)(g_unk029e6960[i].cylinders + j * 0x40),
-                     &g_unk029e6960[i].matrix, &offset);
+    if (((Unk29e6960Packet *)&PCShadowPackets)[i].cylinders != NULL) {
+      for (i32 j = 0;
+           j < ((Unk29e6960Packet *)&PCShadowPackets)[i].cylinder_count; j++) {
+        FUN_007258f0((Unk7258f0Cyl *)(((Unk29e6960Packet *)&PCShadowPackets)[i]
+                                          .cylinders +
+                                      j * 0x40),
+                     &((Unk29e6960Packet *)&PCShadowPackets)[i].matrix,
+                     &offset);
       }
     }
-    if (g_unk029e6960[i].ellipses != NULL) {
-      for (i32 j = 0; j < g_unk029e6960[i].ellipse_count; j++) {
-        FUN_00726b80((NUVEC *)(g_unk029e6960[i].ellipses + j * 0x30),
-                     &g_unk029e6960[i].matrix, &offset, low, high);
+    if (((Unk29e6960Packet *)&PCShadowPackets)[i].ellipses != NULL) {
+      for (i32 j = 0;
+           j < ((Unk29e6960Packet *)&PCShadowPackets)[i].ellipse_count; j++) {
+        FUN_00726b80(
+            (NUVEC *)(((Unk29e6960Packet *)&PCShadowPackets)[i].ellipses +
+                      j * 0x30),
+            &((Unk29e6960Packet *)&PCShadowPackets)[i].matrix, &offset, low,
+            high);
       }
     }
-    if (g_unk029e6960[i].edges != NULL) {
-      for (i32 j = 0; j < g_unk029e6960[i].edge_count; j++) {
-        FUN_007272d0(&g_unk029e6960[i].matrix,
-                     (Unk7272d0Face *)g_unk029e6960[i].edges[0],
-                     (nuvec4_s *)g_unk029e6960[i].edges[1], &offset);
+    if (((Unk29e6960Packet *)&PCShadowPackets)[i].edges != NULL) {
+      for (i32 j = 0; j < ((Unk29e6960Packet *)&PCShadowPackets)[i].edge_count;
+           j++) {
+        FUN_007272d0(
+            &((Unk29e6960Packet *)&PCShadowPackets)[i].matrix,
+            (Unk7272d0Face *)((Unk29e6960Packet *)&PCShadowPackets)[i].edges[0],
+            (nuvec4_s *)((Unk29e6960Packet *)&PCShadowPackets)[i].edges[1],
+            &offset);
       }
     }
   }
@@ -2081,7 +2101,8 @@ typedef struct ANI3_JOINT { // size 0x30
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
-extern ANI3_BUFFER *globalbuffer;
+struct nuanimbuff_s;
+extern nuanimbuff_s *globalbuffer;
 
 extern i32 MaxAnimJoints;
 
@@ -2256,7 +2277,7 @@ InstSurfEntry44 *FUN_0070a1e0(void *key);
 void ANI_Ani3ExtractAllNodeCurves(ANI3_PLAYHEADER *anim, f32 frame, f32 *values,
                                   i32 node, char *curve_mask);
 extern i32 g_unk009a2478;
-extern u32 g_unk00adf68c;
+extern i32 g_unk00adf68c;
 
 struct IsgKey;
 i32 NuInstSurfGeom_Add(IsgKey *format);
@@ -2313,7 +2334,7 @@ i32 FUN_0072bf70(void *format, ANI3_PLAYHEADER *animation, f32 frame) {
   NuMtxSetIdentity(&geometry->matrices[0]);
   NuMtxSetIdentity(&geometry->matrices[1]);
   NuMtxSetIdentity(&geometry->matrices[2]);
-  if (g_unk009a2478 != 0 && geometry->frame_stamp < (i32)g_unk00adf68c &&
+  if (g_unk009a2478 != 0 && geometry->frame_stamp < (i32)((u32)g_unk00adf68c) &&
       animation != NULL) {
     for (i32 node = 0; node < animation->node_count; ++node) {
       f32 curves[9];
@@ -2362,7 +2383,7 @@ void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end) {
   buffer->addr += (u32)max_joints;
   header->max_joints = (i16)max_joints;
   header->joint_count = 0;
-  globalbuffer = header;
+  (*(ANI3_BUFFER **)&globalbuffer) = header;
 }
 
 #include <stddef.h>

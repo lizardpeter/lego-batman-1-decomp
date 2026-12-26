@@ -49,7 +49,7 @@ extern i16 g_unk009618b8;
 // GLOBAL: LEGOBATMAN 0x0096049c
 extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 g_unk009618d0;
+extern i16 LEGOACT_FALL;
 
 extern i32 g_unk00ac7454;
 extern f32 g_unk00965608;
@@ -139,7 +139,7 @@ void Unk005cf920(char *obj) {
   if (v != -1) {
     *(u8 *)(obj + 0x9db) = (u8)v;
     *(u8 *)(obj + 0x9df) = 0;
-    *(i16 *)(obj + 0x9d0) = g_unk009618d0;
+    *(i16 *)(obj + 0x9d0) = LEGOACT_FALL;
     *(f32 *)(obj + 0x978) = 0.0f;
     u32 f = *(u32 *)(obj + 0x9e4);
     f = (f & 0xfff6afff) | 0x48000;
@@ -184,7 +184,8 @@ struct Unk005cfd70Info {
   char pad0[8];
   u64 flags;
 };
-extern Unk005cfd70Info *CInfo;
+struct CHARCONTEXTINFO_s;
+extern CHARCONTEXTINFO_s *CInfo;
 struct Unk005cfd70Res {
   char pad0[0xc];
   i32 *list;
@@ -231,7 +232,7 @@ struct Unk5cfc30Obj {
   Mtx5cfc30 locators[1];
 };
 
-extern i32 (*g_unk00abe2e4)(Unk5cfc30Obj *);
+i32 (*g_unk00abe2e4)(Unk5cfc30Obj *);
 
 struct CharacterConfig {
   char pad0[0xc0];
@@ -414,7 +415,7 @@ i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode,
       AnimDuration((i16)object->id, object->context_animation, 0.0f, 0.0f, 0);
   if (object->context_duration == 0.0f) {
     object->context_duration = 1.0f;
-    object->context_animation = g_unk009618d0;
+    object->context_animation = LEGOACT_FALL;
   } else {
     ResetAnimPacket((ANIMPACKET_s *)object->anim_packet, -1);
   }
@@ -473,7 +474,7 @@ void FUN_005cfc30(Unk5cfc30Obj *obj, nuvec_s *start, nuvec_s *end) {
 i32 ObjLandReady(GameObject_s *obj_) {
   char *obj = (char *)obj_;
   i32 id = *(i8 *)(obj + 0x9db);
-  if ((CInfo[id].flags & 0x1004) != 0) {
+  if ((((Unk005cfd70Info *)CInfo)[id].flags & 0x1004) != 0) {
     if (g_unk00960520 == -1 || id != g_unk00960520 ||
         *(u8 *)(obj + 0x9d9) >= 1) {
       if (g_unk009604a4 == -1 || id != g_unk009604a4) {
@@ -486,10 +487,11 @@ i32 ObjLandReady(GameObject_s *obj_) {
 
 // FUNCTION: LEGOBATMAN 0x005cfd70
 i32 Unk005cfd70(char *obj) {
-  if ((CInfo[*(i8 *)(obj + 0x9db)].flags & 8) != 0 && g_unk009618d0 != -1) {
+  if ((((Unk005cfd70Info *)CInfo)[*(i8 *)(obj + 0x9db)].flags & 8) != 0 &&
+      LEGOACT_FALL != -1) {
     char *p = *(char **)(obj + 0x50);
     i32 *list = *(i32 **)(p + 0xc);
-    if (list[g_unk009618d0] != 0) {
+    if (list[LEGOACT_FALL] != 0) {
       return 1;
     }
   }
@@ -728,7 +730,7 @@ struct V3_5d0400 {
   f32 z;
 };
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern u32 g_unk0095f72c;
+extern i32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x00960474
 extern i32 g_unk00960474;
 // GLOBAL: LEGOBATMAN 0x00960bdc
@@ -749,7 +751,7 @@ void FUN_005d0400(char *obj) {
     if (*(u8 *)(obj + 0x24d) == 0 && *(f32 *)(obj + 0x21c) != 2000000.0 &&
         (*(f32 *)(obj + 0x17c) - *(f32 *)(obj + 0x21c)) >
             *(f32 *)(obj + 0x1e0) &&
-        (*(u32 *)(*(char **)(obj + 0x112c) + 8) & g_unk0095f72c) &&
+        (*(u32 *)(*(char **)(obj + 0x112c) + 8) & ((u32)g_unk0095f72c)) &&
         g_unk009619bc != -1 &&
         *(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) +
                  (i32)g_unk009619bc * 4) != 0 &&
@@ -842,8 +844,8 @@ void FUN_005d0400(char *obj) {
       return;
     }
     if (grab == 0 || !(*(f32 *)(obj + 0x11c0) <= 0.0f)) {
-      if (g_unk009618d0 == -1 ||
-          !AnimPlaying((ANIMPACKET_s *)(obj + 8), g_unk009618d0, 1, 0)) {
+      if (LEGOACT_FALL == -1 ||
+          !AnimPlaying((ANIMPACKET_s *)(obj + 8), LEGOACT_FALL, 1, 0)) {
         return;
       }
     }
@@ -863,6 +865,7 @@ struct Unk005c2250TerLayer {
   u32 flags;
   u32 pad4[6];
 };
+struct Unk005c2250TerLayer;
 // GLOBAL: LEGOBATMAN 0x0096274c
 extern Unk005c2250TerLayer g_unk0096274c[];
 struct ClimbTypeEnt {
@@ -877,7 +880,7 @@ f32 g_unk00960bcc = 0.3f;
 extern i16 g_unk00961a40;
 void FUN_005cf890(char *obj, f32 a, i32 b);
 
-extern f32 g_unk00abe2f0;
+f32 g_unk00abe2f0;
 
 // FUNCTION: LEGOBATMAN 0x005d0910
 i32 FUN_005d0910(char *obj) {
@@ -1058,11 +1061,11 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
 // GLOBAL: LEGOBATMAN 0x009618c8
 extern i16 g_unk009618c8;
 // GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 g_unk009618d0;
+extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x00960bd8
 extern i16 (*g_unk00960bd8)(char *);
 // GLOBAL: LEGOBATMAN 0x00abe2e0
-extern void (*g_unk00abe2e0)(char *);
+void (*g_unk00abe2e0)(char *);
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 struct SplashObjView;
@@ -1087,7 +1090,7 @@ void Hint_SetComplete(i32 id);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void FUN_0063a5a0(Unk0063a5a0View *o, u8 v);
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00960488
 extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x00960498
@@ -1157,13 +1160,13 @@ i32 g_unk00abe2d0;
 // GLOBAL: LEGOBATMAN 0x00abe2d4
 i32 g_unk00abe2d4;
 // GLOBAL: LEGOBATMAN 0x00abe2d8
-extern i32 (*g_unk00abe2d8)(GameObject_s *);
+i32 (*g_unk00abe2d8)(GameObject_s *);
 // GLOBAL: LEGOBATMAN 0x00abe2dc
-extern void (*g_unk00abe2dc)(GameObject_s *);
+void (*g_unk00abe2dc)(GameObject_s *);
 // GLOBAL: LEGOBATMAN 0x00abe2e8
-extern i32 (*g_unk00abe2e8)(GameObject_s *, i32);
+i32 (*g_unk00abe2e8)(GameObject_s *, i32);
 // GLOBAL: LEGOBATMAN 0x00abe2ec
-extern i32 (*g_unk00abe2ec)(GameObject_s *);
+i32 (*g_unk00abe2ec)(GameObject_s *);
 
 // from saga-pc legoapi/jumping.cpp JumpCode
 static inline bool ReachesSecondJumpHeight(GameObject_s *object) {
@@ -1632,7 +1635,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
     }
     if (((action_pressed != 0 &&
           ((object->character_data->config->flags_148 >> 9) & 1) == 0) ||
-         ((object->pad->pressed & g_unk0095f730) != 0 &&
+         ((object->pad->pressed & ((u32)g_unk0095f730)) != 0 &&
           ((object->character_data->config->flags_148 >> 9) & 1) != 0 &&
           (object->flags_1418 & 0x400000) == 0)) &&
         object->velocity.y > -1.25f && (object->flags_1418 & 0x20000) == 0 &&
@@ -1767,7 +1770,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
               ((object->flags_140c & 0x1000) != 0 && flip_kind != 0)) &&
              (object->ground_flags != 0 ||
               object->ground_contact_grace_timer > 0.0f) &&
-             ((CInfo[object->character_context].flags & 0x1000) != 0 ||
+             ((((Unk005cfd70Info *)CInfo)[object->character_context].flags &
+               0x1000) != 0 ||
               (LEGOCONTEXT_TECHNO != -1 &&
                object->character_context == LEGOCONTEXT_TECHNO &&
                Unk5a6520_TestBits((Unk5a6520Obj *)object->big_jump_destination,
@@ -1867,7 +1871,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
         if ((animation_set & 0x40) != 0 &&
             (object->context_animation == -1 ||
              object->character_model->list[object->context_animation] == 0)) {
-          object->context_animation = g_unk009618d0;
+          object->context_animation = LEGOACT_FALL;
         }
         if (object->action_movement_state != 5) {
           ResetAnimPacket((ANIMPACKET_s *)object->anim_packet,
@@ -1965,7 +1969,7 @@ void FUN_005d2c50(char *obj) {
   } else if (*(u8 *)(obj + 0x9d9) == 1) {
     *(f32 *)(obj + 0x98c) += FRAMETIME;
     if (*(f32 *)(obj + 0x98c) >= *(f32 *)(obj + 0x998)) {
-      if (g_unk009618d0 != -1 && *(i16 *)(obj + 0x9d0) == g_unk009618d0) {
+      if (LEGOACT_FALL != -1 && *(i16 *)(obj + 0x9d0) == LEGOACT_FALL) {
         *(i8 *)(obj + 0x9db) = -1;
       } else {
         world = WorldInfo_CurrentlyActive();

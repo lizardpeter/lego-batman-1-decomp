@@ -334,6 +334,7 @@ struct Unk664920Obj {
   char pad8c[0x1fc - 0x8c];
   unsigned int flags;
 };
+// GLOBAL: LEGOBATMAN 0x009c5828
 extern int MiniCutCam;
 
 struct Ent00663ec0 {
@@ -361,7 +362,7 @@ struct Obj00663ec0 {
   char pad9dc[0x1608 - 0x9dc];
   nuvec_s p1608;
 };
-extern char g_unk00960594;
+extern i32 g_unk00960594;
 
 // FUNCTION: LEGOBATMAN 0x00663ec0
 Ent00663ec0 *FUN_00663ec0(Obj00663ec0 *obj, void *key) {
@@ -371,7 +372,7 @@ Ent00663ec0 *FUN_00663ec0(Obj00663ec0 *obj, void *key) {
   for (; (i32)e < (i32)(A + 4); e++, i++) {
     if (e->key != 0 && e->owner == 0 && key == e->key) {
       Unk664920Mtx *m;
-      obj->b9db = g_unk00960594;
+      obj->b9db = (*(char *)&g_unk00960594);
       obj->f9bc = A[i].key;
       obj->f98c = 0.0f;
       obj->b9d9 = 2;
@@ -478,14 +479,16 @@ struct Unk663fb0Obj {
 f32 g_unk00ad2278[2];
 // GLOBAL: LEGOBATMAN 0x00ad2280
 i32 g_unk00ad2280;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
-extern Unk663fb0Plr *g_unk00ab3980;
+extern GameObject_s *player;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
-extern Unk663fb0Plr *player2;
+extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern u32 g_unk0095f728;
+extern i32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 Unk0095f734;
+extern i32 Unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00960e54
 extern i32 g_unk00960e54;
 // GLOBAL: LEGOBATMAN 0x00967c44
@@ -496,8 +499,7 @@ f32 g_unk00967c48 = 0.7f;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095ff24
 extern i32 obstacle_gizmotype_id;
-// GLOBAL: LEGOBATMAN 0x009c5828
-extern i32 g_unk009c5828;
+extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 struct Unk663fb0World {
@@ -506,8 +508,8 @@ struct Unk663fb0World {
   char pad2b10[0x2bf8 - 0x2b10];
   AISYS_s *aiSys2bf8;
 };
-// GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
+// GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 
 f32 SeekValF(f32 current, f32 target, f32 rate);
@@ -525,10 +527,10 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
   Unk663fb0Ent *e;
   nuvec_s tgt;
   Unk664920Mtx *dm;
-  if (*(i32 *)&g_unk00960594 == -1) {
+  if (*(i32 *)(char *)&g_unk00960594 == -1) {
     return;
   }
-  if (obj->b9db == *(i32 *)&g_unk00960594) {
+  if (obj->b9db == *(i32 *)(char *)&g_unk00960594) {
     e = (Unk663fb0Ent *)FUN_00663db0(obj->f9bc);
     if (e == 0) {
       return;
@@ -598,10 +600,10 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
       }
       found = 1;
       inArea = 0;
-      pa = g_unk00ab3980;
-      if (pa != 0 && player2 != 0) {
+      pa = ((Unk663fb0Plr *)player);
+      if (pa != 0 && ((Unk663fb0Plr *)player2) != 0) {
         g_unk00ad2280 = 1;
-        other = player2;
+        other = ((Unk663fb0Plr *)player2);
         if (e->owner != (Unk663fb0Obj *)pa) {
           other = pa;
         }
@@ -628,7 +630,8 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
           }
         }
       }
-      if (((obj->pad->f4 & g_unk0095f728) != 0 && found != 0) || inArea != 0) {
+      if (((obj->pad->f4 & ((u32)g_unk0095f728)) != 0 && found != 0) ||
+          inArea != 0) {
         if (g_unk00ad2278[obj->b24c] < 0.0f) {
           g_unk00ad2278[obj->b24c] = 0.0f;
         }
@@ -646,7 +649,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
         sh = NuSinApprox(ang + 0x4000);
         GameCam_NewShake(GameCam, sh + 1.0, 1.0f, 1.0f);
       } else {
-        if ((obj->pad->f8 & Unk0095f734) != 0) {
+        if ((obj->pad->f8 & ((u32)Unk0095f734)) != 0) {
           obj->b9d9 = 3;
         }
         g_unk00ad2278[obj->b24c] =
@@ -733,15 +736,15 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
     if (!(d < e->radius)) {
       return;
     }
-    if ((obj->pad->f8 & Unk0095f734) != 0) {
-      obj->b9db = g_unk00960594;
+    if ((obj->pad->f8 & ((u32)Unk0095f734)) != 0) {
+      obj->b9db = (*(char *)&g_unk00960594);
       obj->f9bc = e->ref;
       obj->f98c = 0.0f;
       obj->b9d9 = 0;
       e->owner = obj;
       return;
     }
-    if (g_unk009c5828 == 0) {
+    if (MiniCutCam == 0) {
       ((void (*)(Unk663fb0Obj *, f32, f32, const char *))FUN_00663ad0)(
           obj, 0.75f, 1.0f, "[T]");
     }

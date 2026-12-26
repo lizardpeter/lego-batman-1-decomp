@@ -354,10 +354,12 @@ i32 ClampPositiveF32(f32 x);
 extern i32 g_unk009d10c4;
 // GLOBAL: LEGOBATMAN 0x00adf68c
 extern i32 g_unk00adf68c;
+struct nuwind_s;
 // GLOBAL: LEGOBATMAN 0x00adf6cc
-extern NUWIND *g_unk00adf6cc;
+extern nuwind_s *g_unk00adf6cc;
+struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b109d0
-extern u8 g_unk00b109d0[];
+extern NuTexMat16 g_unk00b109d0;
 // GLOBAL: LEGOBATMAN 0x029f3f7c
 extern f32 g_unk029f3f7c;
 
@@ -645,7 +647,7 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
     case 106: {
       if (desc->rotation[0] == 0.0f && desc->rotation[1] == 0.0f &&
           desc->rotation[2] == 0.0f) {
-        parameter->SetMatrixValues(0, 1, (f32 *)g_unk00b109d0);
+        parameter->SetMatrixValues(0, 1, (f32 *)((u8 *)&g_unk00b109d0));
       } else {
         NuAngVecUnk angles;
         NUMTX rotation;
@@ -654,7 +656,7 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
         angles.y = (i32)(desc->rotation[1] * 182.04444885253906);
         angles.z = (i32)(desc->rotation[2] * 182.04444885253906);
         NuMtxSetRotateXYZUnk2(&rotation, &angles);
-        NuMtxMulH(&result, &rotation, (NUMTX *)g_unk00b109d0);
+        NuMtxMulH(&result, &rotation, (NUMTX *)((u8 *)&g_unk00b109d0));
         parameter->SetMatrixValues(0, 1, (f32 *)&result);
       }
       break;
@@ -1061,7 +1063,7 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
     }
     // wind
     case 86: {
-      NUWIND *wind = g_unk00adf6cc;
+      NUWIND *wind = ((NUWIND *)g_unk00adf6cc);
       if (wind != NULL) {
         f32 parameter4c = wind->f4c;
         f32 component0 =

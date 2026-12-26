@@ -208,8 +208,9 @@ typedef void (*SHARDSUCKPOSFN)(GameObject_s *obj, nuvec_s *out);
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *g_unk00ab3980;
+extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x009605b4
@@ -242,8 +243,8 @@ void Shards_UpdateAfterCharacters(void *world_ptr, void *unused, f32 dt) {
   f32 scale = Cheats_CheckFlags(0x80000000) ? 5.0f : 3.0f;
   i32 count = 0;
   i32 collect = Cheats_CheckFlags(0x100000000) &&
-                ((g_unk00ab3980 != NULL && g_unk00ab3980->p1144 != NULL &&
-                  (*((u8 *)g_unk00ab3980->p1144 + 0x14) & 0x80)) ||
+                ((player != NULL && player->p1144 != NULL &&
+                  (*((u8 *)player->p1144 + 0x14) & 0x80)) ||
                  (player2 != NULL && player2->p1144 != NULL &&
                   (*((u8 *)player2->p1144 + 0x14) & 0x80)));
   SHARD *list[128];

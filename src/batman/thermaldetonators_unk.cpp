@@ -205,8 +205,9 @@ struct TdPad {
   char pad0[0x28];
   f32 f28;
 };
-extern u8 *CInfo;
-extern i32 DAT_00965618;
+struct CHARCONTEXTINFO_s;
+extern CHARCONTEXTINFO_s *CInfo;
+extern i32 g_unk00965618;
 extern nuvec_s v001;
 i32 RotDiff(u16 current, u16 target);
 
@@ -276,7 +277,8 @@ struct TdAddPart {
   u8 padd5;
   u16 padd6;
 };
-extern TdAddPart Default_ADDPART;
+struct ADDPART_s;
+extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
@@ -295,7 +297,7 @@ void FUN_004fa390(GameObject_s *object) {
   nuvec_s origin;
   nuvec_s centre;
   nuvec_s velocity;
-  TdAddPart params = Default_ADDPART;
+  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
   numtx_s matrix;
   void *target = NULL;
   i32 locator;
@@ -410,7 +412,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
   f32 speed;
   f32 cur;
   f32 hi;
-  TdAddPart params = Default_ADDPART;
+  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
   numtx_s matrix;
   i32 locator;
   i32 blocked;
@@ -529,7 +531,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   nuvec_s movement;
   nuvec_s origin;
   nuvec_s centre;
-  TdAddPart params = Default_ADDPART;
+  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
   numtx_s matrix;
   i32 locator;
   PART_s *part;
@@ -589,7 +591,7 @@ PART_s *FindPart(nuvec_s *position, i32 player, void *owner);
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern u32 g_unk0095f730;
+extern i32 g_unk0095f730;
 
 static __forceinline void ThermalDetonator_StartThrow(GameObject_s *object) {
   TAT(object, 0x9db, i8) = 0x2e;
@@ -651,13 +653,14 @@ i32 FUN_004fb2d0(GameObject_s *object) {
     }
   } else if (WORLD->lev_objs[0xd0].active != 0 &&
              (TAT(object, 0x1fc, u8) & 0x80) &&
-             (TAT(TAT(object, 0x112c, char *), 8, u32) & g_unk0095f730) &&
+             (TAT(TAT(object, 0x112c, char *), 8, u32) &
+              ((u32)g_unk0095f730)) &&
              ((TAT(TAT(object, 0x54, char *), 4, u32) & 0x1000000) ||
               SuperWeirdo(object)) &&
              (TAT(object, 0x24d, u8) != 0 || TAT(object, 0x131c, u8) == 1)) {
     i8 context = TAT(object, 0x9db, i8);
     if (context == -1 || context == 6 || context == 7 ||
-        (TAT(CInfo, context * 16 + 8, u64) & 4)) {
+        (TAT(((u8 *)CInfo), context * 16 + 8, u64) & 4)) {
       PART_s *part = FindPart(0, 0, object);
       if (part != 0) {
         if (!(part->flags148 & 2) || part->f100 > 1.0f) {
@@ -719,7 +722,8 @@ i32 FUN_004fb660(GameObject_s *object, i32 alt) {
         KillPart(part, 0);
         result = 1;
       }
-    } else if (TAT(TAT(object, 0x112c, char *), 8, u32) & g_unk0095f730) {
+    } else if (TAT(TAT(object, 0x112c, char *), 8, u32) &
+               ((u32)g_unk0095f730)) {
       ThermalDetonator_StartThrow(object);
     }
   }
@@ -755,12 +759,12 @@ GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
       continue;
     if (TAT(TAT(TAT(other, 0x54, void *), 0x24, void *), 0x13c, u32) & 0x8000)
       continue;
-    if (TAT(CInfo, slot * 16 + 8, u64) & 0x8000)
+    if (TAT(((u8 *)CInfo), slot * 16 + 8, u64) & 0x8000)
       continue;
     GameObject_s *lock = TAT(object, 0x1158, GameObject_s *);
     if (lock != 0 && other == lock)
       continue;
-    if (DAT_00965618 == 0 && !(TAT(object, 0x1414, u32) & 0x4000) &&
+    if (g_unk00965618 == 0 && !(TAT(object, 0x1414, u32) & 0x4000) &&
         (TAT(other, 0x1414, u32) & 0x4000))
       continue;
     f32 dist = NuVecDistSqr((nuvec_s *)((char *)other + 0x5c),

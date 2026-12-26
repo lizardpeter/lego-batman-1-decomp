@@ -496,8 +496,6 @@ Unk00589550Obj *Unk00589550Make() { return new Unk00589550Obj; }
 
 // SYNTHETIC: LEGOBATMAN 0x00589550 Unk00589550Obj::`scalar deleting destructor'
 
-extern GMemPool *g_chain_owner;
-
 struct ChainPool : GMemPool {
   // Release() with a constant size, as inlined into the class deletes.
   __forceinline void Free(void *p, i32 size) {
@@ -761,7 +759,7 @@ void Counter0058a1e0::Release() {
   do {
     char *t = *p;
     if (t) {
-      ((GMemPool *)g_chain_owner)->Drop(t);
+      ((GMemPool *)g_unk02a125cc)->Drop(t);
       *p = 0;
     }
     p++;
@@ -1531,7 +1529,7 @@ typedef struct RTL_SET { // size 0x4f84
   RTL_FOG_MIGRATION fog[32]; // 0x4604
 } RTL_SET;
 
-extern RTL_SET *curr_set;
+RTL_SET *curr_set;
 
 struct nulst_s *NuLstCreateBuff(int count, int size, VARIPTR *buffer,
                                 VARIPTR end, int alignment);
@@ -1667,7 +1665,7 @@ RTL_FOG_MIGRATION *fogAlloc(void) {
   return NULL;
 }
 
-extern i32 modifier_cnt;
+i32 modifier_cnt = 1;
 
 extern char **modifier_names;
 
@@ -1717,13 +1715,13 @@ struct Unk0058b970Elem {
 struct Unk0058b970Owner {
   char pad[0x4f84];
 };
-extern Unk0058b970Owner *g_unk00a37420;
 
 // FUNCTION: LEGOBATMAN 0x0058b970
 void FUN_0058b970(Unk0058b970Elem *e) {
   *(i32 *)(e->d + 0x14) = 0;
   Unk0058b970Elem *n = e + 1;
-  while (n < (Unk0058b970Elem *)((char *)g_unk00a37420 + 0x4f84)) {
+  while (n <
+         (Unk0058b970Elem *)((char *)((Unk0058b970Owner *)curr_set) + 0x4f84)) {
     *e = *n;
     n++;
     e++;
@@ -1946,7 +1944,8 @@ extern "C" void *rtlLoadSet(char *path, VARIPTR *buffer, VARIPTR buffer_end) {
   return set;
 }
 
-extern nuvec_s g_unk009695f8;
+struct nuvec_s;
+extern nuvec_s LightingUnitDirection;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp
@@ -1960,7 +1959,7 @@ void rtlSaveSet(char *path, RTL_SET *set) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058bf60
-Unk0058b970Owner *Unk_0058bf60(void) { return g_unk00a37420; }
+Unk0058b970Owner *Unk_0058bf60(void) { return ((Unk0058b970Owner *)curr_set); }
 
 // FUNCTION: LEGOBATMAN 0x0058bf70
 extern "C" void rtlResetEx(char *o, i32 flag) {
@@ -1993,7 +1992,7 @@ extern "C" void rtlResetEx(char *o, i32 flag) {
   I(0x80) = 0;
   for (i32 q = 0; q < 3; q++) {
     ((nuvec_s *)(o + 0xb0))[q] = zero;
-    ((nuvec_s *)(o + 0xd4))[q] = g_unk009695f8;
+    ((nuvec_s *)(o + 0xd4))[q] = LightingUnitDirection;
   }
   F(0x2dc) = 1.0f;
   F(0x2e0) = 0.0f;
@@ -2192,8 +2191,8 @@ extern "C" i32 rtlGetDirection(RtlDirectionEntry *entries, u32 index,
   return 0;
 }
 
-extern i32 rtltimer1;
-extern f32 rtltimer1adv;
+i32 rtltimer1;
+f32 rtltimer1adv = 2500.0f;
 
 static __inline void NuVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
 
@@ -3204,7 +3203,7 @@ void rtlFrameUpdate(f32 frame_time) {
   NuTimeBarSlotReset(0, 6);
 }
 
-extern BURN_SET *edrtl_edit_burnset;
+BURN_SET *edrtl_edit_burnset;
 
 // GLOBAL: LEGOBATMAN 0x00a37488
 extern i32 rtl_light_mask;

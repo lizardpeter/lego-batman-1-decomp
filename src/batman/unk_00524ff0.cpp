@@ -62,9 +62,9 @@ extern u32 g_unk009a1a78;
 // GLOBAL: LEGOBATMAN 0x0099f270
 extern int g_unk0099f270;
 // GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_unk0094c0a4;
+extern u8 g_shadowsEnabled;
 // GLOBAL: LEGOBATMAN 0x0094c097
-extern u8 g_unk0094c097b;
+extern u8 g_unk0094c097;
 // GLOBAL: LEGOBATMAN 0x0094c09a
 extern u8 g_unk0094c09a;
 // GLOBAL: LEGOBATMAN 0x0094c0b2
@@ -88,7 +88,7 @@ extern i32 g_unk00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x0094c070
-extern u32 pc_aspect_mode;
+extern i32 pc_aspect_mode;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
 // GLOBAL: LEGOBATMAN 0x02a17bb4
@@ -591,8 +591,8 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
       ->FUN_00524d80((void *)registry_key, windowed == 1, flag);
   g_PCSettings.FUN_00524df0();
   if (flags == 0) {
-    g_unk0094c0a4 = 0;
-    g_unk0094c097b = 0;
+    g_shadowsEnabled = 0;
+    g_unk0094c097 = 0;
     g_unk0094c09a = 0;
     g_unk0094c0b2 = 0;
   }
@@ -677,7 +677,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   ((void (*)(VARIPTR *, u32))FUN_006f3720)(buffer, end->addr);
   Unk_0068f4b0();
   NuKeyboardPlatformStartup();
-  u32 mode = pc_aspect_mode;
+  u32 mode = ((u32)pc_aspect_mode);
   if (mode == 3) {
     mode = g_d3dCoreGrab.nominal_aspect2;
   }
