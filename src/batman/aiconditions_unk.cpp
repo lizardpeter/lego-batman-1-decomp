@@ -4887,7 +4887,7 @@ void GameAISysReset(AISYS_s *system) {
       (Unk447f30View *)g_unk00960894->ai_path_cnx_control_sys);
   AIPathCnxHelperSysReset(
       g_unk00960894, (Unk5e2130Buf *)g_unk00960894->ai_path_cnx_helper_sys);
-  InitAICreatures((Unk0042AiSys *)system);
+  InitAICreatures(system);
   ResetAICreatures(system);
   if (g_unk00960894->processor_count != 0)
     GizmoSysAddGizmos(g_unk00960894->gizmoSys2b0c,
@@ -6797,7 +6797,6 @@ f32 Condition_ImAGirl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-
 struct AIPATHFIND_s {
   u8 pad0[8];
   AIPATH_s *set; // 0x08
@@ -7966,8 +7965,10 @@ f32 Condition_EitherPlayerLocatorRangeXZ(AISYS_s *sys,
   return 1.0e9f;
 }
 
+// The game's own copy; the AI library's is in gameapi/ai/aisys/AIBugPit.cpp.
 // FUNCTION: LEGOBATMAN 0x0044ec00
-void *Condition_LocatorRangeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script) {
+void *Batman_Condition_LocatorRangeInit(AISYS_s *sys, char *arg,
+                                        AISCRIPT_s *script) {
   return arg != NULL ? AIPathFindLocator(sys, arg) : NULL;
 }
 
@@ -9170,7 +9171,7 @@ f32 Condition_GotGun(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-i32 Unk00461220(char *name);
+i32 AIPathCnxTypeFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x004530b0
 i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -9363,7 +9364,7 @@ i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 void *Condition_GotCnxCapabilityInit(AISYS_s *sys, char *name,
                                      AISCRIPT_s *script) {
   if (name != NULL)
-    return (void *)Unk00461220(name);
+    return (void *)AIPathCnxTypeFromName(name);
   return NULL;
 }
 

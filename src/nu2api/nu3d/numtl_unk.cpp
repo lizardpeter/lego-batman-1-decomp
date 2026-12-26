@@ -15,6 +15,7 @@
 #include "nutex.h"
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../../gameapi/unk_005912b0_api.h"
 #include "../gamelib/listman_gen_api.h"
 #include "../nucore/numem_unk_api.h"
@@ -30,7 +31,7 @@
 #include "pc/nutex_pc_api.h"
 #include "unk_00528e10_api.h"
 #include "unk_006f3b70_api.h"
-#include "../../batman/pc/d3dCore.h"
+#include "unk_00734e80_api.h"
 
 #if 0
 typedef int32_t i32;
@@ -857,6 +858,11 @@ void NuRndrInitStartupMaterials(void) {
 // FUNCTION: LEGOBATMAN 0x006f04e0
 i32 Unk_006f04e0(i32, i32) { return 0; }
 
+typedef struct NUGSCN_s NUGSCN;
+
+// FUNCTION: LEGOBATMAN 0x006f04f0
+void FUN_006f04f0(NUGSCN *scene) { NuGScnRndr(scene); }
+
 // Scene upload buffer (nugscn_dlist.cpp): start / cursor / end of the
 // temporary read buffer.
 // GLOBAL: LEGOBATMAN 0x029dcdd8
@@ -1491,7 +1497,6 @@ extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane) {
 }
 
 // from saga nu2api/nu3d/nu3d_includes.cpp
-typedef struct nugscn_s NUGSCN;
 
 // GLOBAL: LEGOBATMAN 0x029f1884
 static NUNATIVETEX **g_unk029f1884 = 0;
@@ -2257,6 +2262,26 @@ void ANI_Ani3ExtractAllNodeCurves(ANI3_PLAYHEADER *anim, f32 frame, f32 *values,
                                   i32 node, char *curve_mask);
 extern i32 g_unk009a2478;
 extern u32 g_unk00adf68c;
+
+struct IsgKey;
+i32 NuInstSurfGeom_Add(IsgKey *format);
+i32 Unk_0070a0a0(void *key);
+i32 FUN_0070a220(IsgKey *format, void *palette, void *morph);
+InstSurfEntry44 *FUN_0070a3e0(void *key);
+
+// FUNCTION: LEGOBATMAN 0x0072bf30
+i32 Unk_0072bf30(IsgKey *format) { return NuInstSurfGeom_Add(format); }
+
+// FUNCTION: LEGOBATMAN 0x0072bf40
+i32 Unk_0072bf40(void *key) { return Unk_0070a0a0(key); }
+
+// FUNCTION: LEGOBATMAN 0x0072bf50
+i32 Unk_0072bf50(IsgKey *format, void *palette, void *morph) {
+  return FUN_0070a220(format, palette, morph);
+}
+
+// FUNCTION: LEGOBATMAN 0x0072bf60
+InstSurfEntry44 *Unk_0072bf60(void *key) { return FUN_0070a3e0(key); }
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuInstSurfGeom::EvalAnim)
 // FUNCTION: LEGOBATMAN 0x0072bf70

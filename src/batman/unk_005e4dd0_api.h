@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct HeadObj;
 struct Unk005e54c0A;
 struct Unk005e54c0B;
@@ -16,7 +17,7 @@ struct WORLDINFO_s;
 struct nuvec_s;
 
 i32 FUN_005e54c0(Unk005e54c0A *a, Unk005e54c0B *b, f32 *out, i32 force);
-void FUN_005e5850(Unk5e5850Obj *obj, WORLDINFO_s *world);
+void FUN_005e5850(GameObject_s *obj, WORLDINFO_s *world);
 i32 FUN_005e5a20(Unk5e5a20Obj *o);
 void AddFootSteps(HeadObj *object);
 void SetHeadTarget(HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5,

@@ -45,6 +45,7 @@ void Unk_InlineUser_00629750(f32 *v, f32 a, i32 i) {
 // RegisterGizmo slot.
 
 #include "../batman/leveldata_unk.h"
+#include "../batman/unk_0041d1c0_api.h"
 #include "../batman/worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
@@ -950,9 +951,6 @@ extern SecCharSys_0062b540 *apicharsys;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void SetZeroLights(void);
 void SetLevelLights(void *set, f32 scale);
-i32 FUN_00401c58(char *model, void *animation, void *matrix, void *secondary,
-                 void *reflection, void *auxiliary, char *object, u32 flags,
-                 void *character_data);
 extern const f32 g_unk00850fac;
 extern const f32 g_unk008510a4;
 // GLOBAL: LEGOBATMAN 0x00a96020
@@ -1088,11 +1086,12 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
       if (((Unk62adf0Type *)SecurityDoorTypes)[door->type].callback != 0)
         flags = ((Unk62adf0Type *)SecurityDoorTypes)[door->type].callback(
             door, &UNK62ADF0_SYS->char_data[door->character_id], flags);
-      if (FUN_00401c58(
-              (char *)&UNK62ADF0_SYS
-                  ->models[UNK62ADF0_SYS->model_ids[door->character_id]],
-              &packet, &mtx, NULL, NULL, locators, NULL, flags,
-              &UNK62ADF0_SYS->char_data[door->character_id]))
+      if (GameDrawCharacterModel(
+              (CHARACTERMODEL_s
+                   *)(&UNK62ADF0_SYS->models
+                           [UNK62ADF0_SYS->model_ids[door->character_id]]),
+              (ANIMPACKET_s *)&packet, &mtx, NULL, NULL, locators, NULL, flags,
+              (CHARACTERDATA_s *)&UNK62ADF0_SYS->char_data[door->character_id]))
         door->flags |= 8;
       if (Cheats_CheckFlags(1))
         SetLevelLights(world->rtl_set, 1.0f);

@@ -29,3 +29,4 @@ extern "C" i32 NuRndrSetSpecularLightPS(const nuvec_s *direction,
 void NuRndrReleaseTextures(void);
 void Unk_SetGlobal_006ee540(i32 value);
 void FUN_006eea60(debris_info_s *effect);
+void FUN_006ed4e0(void *random);

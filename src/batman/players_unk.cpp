@@ -3930,7 +3930,7 @@ struct GIZFLOW_s {
 // from saga legoapi/gizmo/base/gizmo_sys.cpp
 // FUNCTION: LEGOBATMAN 0x005bd480
 void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW_s *giz_flow,
-                       void *world) {
+                       WORLDINFO_s *world) {
   if (gizmotypes != NULL && gizmo_sys != NULL) {
     GIZMOTYPE *type = gizmotypes->types;
     GIZMOSET *set = gizmo_sys->sets;
@@ -4090,12 +4090,12 @@ void Player_ClearContext(GameObject_s *object, i32 mode) {
   ReleasePush((Unk659fb0Obj *)object);
   if (Player_ClearContextFn != 0)
     Player_ClearContextFn(object, mode);
-  FUN_00606d20((WhipObjView0 *)object);
+  FUN_00606d20(object);
   SuperCarry_Release((Unk645490Obj *)object);
   FUN_0062fc50((char *)object);
   object->flags1310 &= ~0x6000;
   ClearInnerFlag4((ClearFlagObj *)object);
-  Unk005f1f50((Unk005f1f50Obj *)object);
+  Unk005f1f50(object);
   Lever_Release(object);
   ZipUp_Release(object);
 }

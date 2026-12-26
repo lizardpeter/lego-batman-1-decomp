@@ -2,14 +2,17 @@
 
 # --- inputs ------------------------------------------------------------------
 ORIG        ?= orig
-# make VERSION=gog: match or play GOG's build of the game instead of Steam's
+# make VERSION=steam|gog: that build of the game (tools/builds.py, which picks
+# one without it)
 ifdef VERSION
 export LB1_VERSION := $(VERSION)
 endif
-EXE         ?= $(or $(and $(filter gog,$(VERSION)),$(wildcard $(ORIG)/LEGOBatmanGOG.exe)),$(ORIG)/LEGOBatman.exe)
-SHA1SUM     ?= sha1sum
-# is file $(1) the build orig/checksum.sha1 calls orig/$(2)
-is_exe       = [ "$$($(SHA1SUM) < "$(1)" | cut -d' ' -f1)" = "$$(awk '$$2 == "orig/$(2)" { print $$1 }' orig/checksum.sha1)" ]
+# the exe the ghidra and refresh targets read: Steam's, or the demo
+EXE         ?= $(ORIG)/LEGOBatman.exe
+# fails unless file $(1) is Steam's exe
+steam_exe    = EXE="$(1)" LB1_VERSION=steam tools/builds.py --verify >/dev/null
+# the flags of make hybrid and make playtest
+HYBRID_OPTS  = $(if $(filter 0,$(STUBS)),--no-stubs) $(if $(SKIP),--skip $(SKIP)) $(if $(REPLAY),--replay "$(REPLAY)")
 
 # --- ghidra ------------------------------------------------------------------
 # Manual installs: set GHIDRA_INSTALL_DIR to the dir containing ghidraRun and
@@ -50,14 +53,13 @@ all: verify
 
 # Steam's LEGOBatman.exe is the build we match; GOG's works too (tools/gog.py)
 verify:
-	@if $(call is_exe,$(EXE),LEGOBatman.exe); then echo "$(EXE): OK (Steam)"; \
-	 elif $(call is_exe,$(EXE),LEGOBatmanGOG.exe); then echo "$(EXE): OK (GOG)"; \
-	 else echo "verify: $(EXE) is not a build orig/checksum.sha1 names" >&2; exit 1; fi
+	@tools/builds.py --verify
 
-# the Ghidra project and the tracked tables are made from Steam's only
+# the Ghidra project and the tracked tables are made from Steam's only, whatever
+# VERSION says
+refresh ghidra-import ghidra-sync ghidra: export LB1_VERSION := steam
 verify-steam:
-	@$(call is_exe,$(ORIG)/LEGOBatman.exe,LEGOBatman.exe) \
-	 || { echo "$(ORIG)/LEGOBatman.exe is missing or not Steam's build (orig/checksum.sha1)" >&2; exit 1; }
+	@$(call steam_exe,$(ORIG)/LEGOBatman.exe)
 
 # maintainer, with both exes: where GOG's build has everything Steam's has
 refresh-gog: verify-steam
@@ -66,6 +68,10 @@ refresh-gog: verify-steam
 # fetch + verify the August 2007 DirectX SDK (headers + x86 libs) into $(TOOLCHAIN)/dxsdk
 dxsdk:
 	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/dxsdk.sh
+
+# fetch + verify the later libcmt.lib/libcpmt.lib Steam's exe was linked with, into $(TOOLCHAIN)/steam-crt
+steam-crt:
+	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/steamcrt.sh
 
 # compile every annotated function in src/ and diff it against orig/ (FUNC=0x... for one)
 match:
@@ -84,7 +90,7 @@ match-v:
 fmt:
 	find src \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec clang-format -i {} +
 
-# fail if anything under src/ is not formatted (what CI will run)
+# fail if anything under src/ is not formatted (CI runs this)
 fmt-check:
 	find src \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec clang-format --dry-run -Werror {} +
 
@@ -93,9 +99,10 @@ fmt-check:
 new:
 	tools/new.py $(or $(FUNC),random) $(NAME)
 
-# the todo functions most ready to match, and why (N=15)
+# the todo functions and stubs most ready to match, and why (N=15; PLAYED=1:
+# only those a play session reached)
 next:
-	tools/brief.py --next $(N)
+	tools/brief.py --next $(N) $(if $(PLAYED),--played)
 
 # everything known about one function before you start (FUNC=0x...)
 brief:
@@ -107,10 +114,28 @@ brief:
 play:
 	tools/play.sh run
 
-play-setup: verify
+play-setup:
 	tools/play.sh setup
 
-# fetch + verify the VC8 SP1 compiler into $(TOOLCHAIN)/ (override: LB1_TOOLCHAIN)
+# the game running on our code: src/ linked into a copy of the exe, the original
+# bytes of matched functions erased. steam-hybrid and gog-hybrid name the build,
+# hybrid takes the one you have (make steam and make gog stay free for exes
+# built from src/ alone). CRASH=1 stops at the first undecompiled function no
+# earlier session needed; STUBS=0; SKIP=0x...,0x.... Each session leaves a log
+# and its inputs in play/logs/; REPLAY=play/logs/x.rec feeds them back, then
+# hands you the pad.
+steam-hybrid: export LB1_VERSION := steam
+gog-hybrid: export LB1_VERSION := gog
+hybrid steam-hybrid gog-hybrid:
+	tools/hybrid.py $(if $(CRASH),--crash) $(HYBRID_OPTS)
+	GAME_EXE=LB1.exe tools/play.sh run
+
+# the same, unattended and without a window: crashed, hung or alive (SECS=,
+# REPLAY=, STUBS=0, SKIP=; BISECT=1 finds the function behind a failure)
+playtest:
+	tools/playtest.py $(if $(SECS),--secs $(SECS)) $(if $(BISECT),--bisect) $(HYBRID_OPTS)
+
+# fetch + verify the VC8 SP1 and RTM compilers into $(TOOLCHAIN)/ (override: LB1_TOOLCHAIN)
 vc8:
 	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/vc8.sh
 
@@ -188,18 +213,18 @@ progress:
 # (docs/pipeline.md has the list). No change afterwards = nothing was stale;
 # otherwise commit what changed
 refresh:
-	@$(call is_exe,$(EXE),LEGOBatman.exe) \
-	 || { echo "refresh: $(EXE) is not the exe orig/checksum.sha1 names"; exit 1; }
+	@$(call steam_exe,$(EXE))
 	@mkdir -p build
 	@if [ -f "$(STATS)" ]; then tools/progress.py --functions "$(STATS)"; \
 	 else echo "refresh: no $(STATS) (make ghidra-import), tools/symbols/functions.tsv left as it is"; fi
 	@if [ -f "orig/donors/mac/LEGO Batman" ]; then tools/macnames.py; \
 	 else echo "refresh: no orig/donors/mac/LEGO Batman, tools/symbols/pc-names.csv left as it is"; fi
 	tools/manifest.py generate
-	tools/sagapc_match.py --names
 	tools/linkmap.py > build/linkmap.md && mv build/linkmap.md docs/linkmap.md
 	tools/progress.py --refresh
 	tools/linkstat.py
+	@if [ -f "$(ORIG)/LEGOBatmanGOG.exe" ]; then LB1_VERSION=gog EXE="$(ORIG)/LEGOBatmanGOG.exe" tools/linkstat.py; \
+	 else echo "refresh: no $(ORIG)/LEGOBatmanGOG.exe, tools/symbols/link-gog.tsv left as it is"; fi
 	@git status --short -- tools/symbols docs/linkmap.md
 
 # once per clone: pre-commit hook (format + match check) and submodules that
@@ -233,4 +258,4 @@ fid-apply: ghidra-check
 		-preScript ApplyFid.java $(FIDB) \
 		-postScript DumpStats.java $(STATS)
 
-.PHONY: all verify verify-steam refresh-gog check progress refresh hooks new next brief play play-setup dxsdk match match-v fmt fmt-check vc8 ghidra-import ghidra-sync ghidra ghidra-check ghidra-inputs fid fid-import fid-build fid-apply
+.PHONY: all verify verify-steam refresh-gog check progress refresh hooks new next brief play play-setup hybrid steam-hybrid gog-hybrid playtest dxsdk steam-crt match match-v fmt fmt-check vc8 ghidra-import ghidra-sync ghidra ghidra-check ghidra-inputs fid fid-import fid-build fid-apply

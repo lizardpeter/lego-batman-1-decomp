@@ -3,6 +3,8 @@
 
     tools/progress.py            print the summary. Reads tracked files only, so
                                  it prints the same with or without the exe
+    tools/progress.py --complete   CI: also fail unless every game function
+                                 functions.tsv and sizes.tsv list is matched
     tools/progress.py --refresh  maintainer (make refresh): first re-measure
                                  sizes.tsv and fuzzy.tsv against the exe, with
                                  VC8. The only thing that writes them
@@ -11,21 +13,14 @@
                                  ghidra-import, make fid): its rows in GAME
     tools/progress.py --write [DIR]   also build the progress site into DIR
                                  (default build/site): site/ plus data.json,
-                                 badge.json, report.json (an objdiff report,
+                                 badge*.json, report.json (an objdiff report,
                                  recomp.fyi's source for the match %) and
                                  todo.md. CI publishes it to GitHub Pages
                                  (.github/workflows/progress.yml);
                                  nothing generated is committed.
-        [--claims FILE]          open claims from a `gh issue list --json
-                                 number,author,title,body,labels,createdAt`
-                                 dump (default: ask gh, if it's installed and
-                                 logged in)
-        [--merged FILE]          merged PRs, from a `gh pr list -s merged
-                                 --json author,mergedAt,mergeCommit` dump
-                                 (default: ask gh the same way)
         [--contributors FILE]    a `gh api repos/OWNER/REPO/contributors` dump,
                                  for the site's contributor wall (default: ask
-                                 gh the same way)
+                                 gh, if it's installed and logged in)
         [--authors FILE]         {"shas": {commit sha: login}, "prs": {PR
                                  number: login}}: whose GitHub account each
                                  commit and merged PR is (default: ask gh)
@@ -37,11 +32,10 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
   tools/symbols/manifest.tsv    the least length each function can have
   tools/symbols/fuzzy.tsv       stub fuzzy %, keyed by source sha1
   tools/symbols/pc-names.csv    PC <-> Mac 1.0.1 names
-  tools/symbols/sagapc-names.csv  names saga-pc's byte matches give the rest
-                                (tools/sagapc_match.py --names); a Mac name wins
   docs/linkmap.md               leaked source-file anchors
   tools/symbols/link.tsv        how much of the whole exe src/ produces, per
                                 area, and what a link lacks (tools/linkstat.py)
+  tools/symbols/link-gog.tsv    the same areas of GOG's exe
   src/**                        // FUNCTION: / // STUB: annotations
   brain/fn/*.md                 what each stub waits on (the site's stub board)
   git history of src/           the site's progress chart, recent matches, and who matched what
@@ -57,9 +51,9 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from claims import ANNOT, REPO, holders, holdings
-
 ROOT = Path(__file__).resolve().parent.parent
+REPO = "wasdhjklxyz/lb1"  # where the issues and the site live, also for forks
+ANNOT = re.compile(r"//\s*(FUNCTION|STUB|SYNTHETIC):\s*LEGOBATMAN\s+0x([0-9a-fA-F]+)")
 # Game code in .text (docs/recon.md). The CRT and the other static libraries
 # lie between the two: the linker put the editor library (gameapi/edtools,
 # gameapi/edlevel) behind them. An annotation outside both is not counted,
@@ -73,8 +67,7 @@ FUZZY = ROOT / "tools/symbols/fuzzy.tsv"
 
 MATCHED, STUB, NAMED, UNKNOWN = "matched", "stub", "named", "unknown"
 METHOD = {}                   # addr -> how its name was paired (tools/macnames.py)
-WEAK = ("order", "gapfill", "saga-pc-guess")
-SAGAPC_NAMES = ROOT / "tools/symbols/sagapc-names.csv"
+WEAK = ("order", "gapfill")
 # Static-library code inside GAME that ghidra left as FUN_:
 # 0x532846 NvAPI_Initialize of NVIDIA's nvapi.lib. Hand-written asm (pushad,
 # popad) that fills the table at 0x94e8d0 through nvapi_QueryInterface.
@@ -118,27 +111,56 @@ def sources():
             for ext in ("c", "cpp") for f in ROOT.glob(f"src/**/*.{ext}")]
 
 
-def load(refresh=False):
-    """refresh: rewrite SIZES from the exe and the compile (make refresh).
-    Everything else reads SIZES, with or without an exe, so every run counts
-    the same bytes."""
-    funcs = {}  # addr -> (size, ghidra name)
+def read_funcs():
+    """{addr: (size, ghidra name)} of FUNCS."""
+    funcs = {}
     for line in open(FUNCS):
         if line.startswith("#"):
             continue
         a, s, n = line.rstrip("\n").split("\t")
         funcs[int(a, 16)] = (int(s), n)
-    lib = {a for a, (_, n) in funcs.items() if a in LIBRARY or not n.startswith(("FUN_", "thunk_"))}
+    return funcs
+
+
+def read_sizes():
+    """{addr: size} of SIZES. It is merge=union (.gitattributes), so an address
+    can appear twice after a merge; the smaller size is taken, which never
+    counts too much."""
+    sized = {}
+    if SIZES.exists():
+        for line in SIZES.read_text().splitlines():
+            if line and not line.startswith("#"):
+                a, s = line.split("\t")
+                a, s = int(a, 16), int(s)
+                sized[a] = min(s, sized.get(a, s))
+    return sized
+
+
+def library(funcs):
+    return {a for a, (_, n) in funcs.items() if a in LIBRARY or not n.startswith(("FUN_", "thunk_"))}
+
+
+def unmatched(state):
+    """The game functions the tracked tables list that src/ does not match.
+    From the tables, not load(): that drops a function only SIZES knows once
+    its annotation is gone."""
+    funcs = read_funcs()
+    sizes = {a: n for a, (n, _) in funcs.items()} | read_sizes()
+    lib = library(funcs)
+    return sorted(a for a, n in sizes.items() if n and a not in lib and state.get(a) != MATCHED)
+
+
+def load(refresh=False):
+    """refresh: rewrite SIZES from the exe and the compile (make refresh).
+    Everything else reads SIZES, with or without an exe, so every run counts
+    the same bytes."""
+    funcs = read_funcs()  # addr -> (size, ghidra name)
+    lib = library(funcs)
 
     names = {}
     for r in csv.DictReader(open(ROOT / "tools/symbols/pc-names.csv")):
         names[int(r["pc_addr"], 16)] = r["demangled"]
         METHOD[int(r["pc_addr"], 16)] = r["method"]
-    if SAGAPC_NAMES.exists():
-        for r in csv.DictReader(l for l in open(SAGAPC_NAMES) if not l.startswith("#")):
-            a = int(r["pc_addr"], 16)
-            if a not in names:
-                names[a], METHOD[a] = r["name"], r["method"]
     state = {}
     for _, text in sources():
         for kind, a in ANNOT.findall(text):
@@ -153,8 +175,6 @@ def load(refresh=False):
     #    first int3 or the next known start.
     #  - size 0: a start of ghidra's that lies inside a matched function, so
     #    it is no function.
-    # It is merge=union (.gitattributes), so an address can appear twice after
-    # a merge; the smaller size is taken, which never counts too much.
     annotated = sorted(a for a in state if in_game(a))
     man = manifest_sizes()
     sized = {}
@@ -199,12 +219,7 @@ def load(refresh=False):
                          "ghidra's inside a matched function. make refresh writes this where orig/ has the exe)\n" +
                          "".join(f"{a:08x}\t{sized[a]}\n" for a in sorted(sized)))
     else:
-        if SIZES.exists():
-            for line in SIZES.read_text().splitlines():
-                if line and not line.startswith("#"):
-                    a, s = line.split("\t")
-                    a, s = int(a, 16), int(s)
-                    sized[a] = min(s, sized.get(a, s))
+        sized = read_sizes()
         # annotated since the last refresh and unknown to ghidra: the manifest
         # has every function of the original, generated from the exe, so PRs
         # can't fake it
@@ -335,7 +350,7 @@ def summary(funcs, lib, state):
     for a, s in game.items():
         by[state[a]][0] += 1
         by[state[a]][1] += s
-    pct = 100.0 * by[MATCHED][1] / total if total else 0.0
+    pct = 10000 * by[MATCHED][1] // total / 100 if total else 0.0  # rounded down: 100 means nothing is left
     return total, by, pct
 
 
@@ -353,14 +368,15 @@ def group_of(name):
 
 
 def todo(funcs, state, names, saga):
-    """{group: [(size, addr, name, state, saga body)]}: named functions not done."""
+    """{group: [(size, addr, name, state, saga body)]}: named functions not done,
+    and every stub."""
     groups = defaultdict(list)
     anc = anchors()
     for a, (s, _) in funcs.items():
-        if state[a] in (NAMED, STUB) and a in names:
-            n = names[a]
+        if state[a] == STUB or state[a] == NAMED and a in names:
+            n = names.get(a) or f"FUN_{a:08x}"
             short = n.split("(")[0].lstrip("_")
-            g = group_of(n)
+            g = group_of(n) if a in names else None
             if g is None:
                 prev = [f for x, f in anc if x <= a]
                 g = f"near {prev[-1]}" if prev else "start of .text"
@@ -368,7 +384,7 @@ def todo(funcs, state, names, saga):
     return groups
 
 
-def write_todo(out, funcs, state, names, saga, by, claims, pc=None):
+def write_todo(out, funcs, state, names, saga, by, pc=None):
     groups = todo(funcs, state, names, saga)
     pc = pc or {}
 
@@ -379,9 +395,9 @@ def write_todo(out, funcs, state, names, saga, by, claims, pc=None):
         "",
         "Generated by `tools/progress.py` from `src/` on every push to main. A",
         "function disappears from here once a `// FUNCTION:` annotation for it",
-        "lands; `make new` picks from this list. Only functions whose name is known",
-        "(paired from the Mac build, or through saga-pc) are listed; the other "
-        f"{by[UNKNOWN][0]:,} are in `tools/symbols/functions.tsv`.",
+        "lands; `make new` picks from this list. Functions whose name is known",
+        "(paired from the Mac build, or through saga-pc) and every stub are listed;",
+        f"the other {by[UNKNOWN][0]:,} are in `tools/symbols/functions.tsv`.",
         "",
         "Smallest first inside each group. **saga-pc** = opensagadev/saga-pc (TCS PC,",
         "same compiler and flags) has it under `ref/saga-pc/`; *exact* there means",
@@ -390,10 +406,27 @@ def write_todo(out, funcs, state, names, saga, by, claims, pc=None):
         "**stub** = written but not byte-identical yet. **hint** = the name comes",
         "from a weak pairing (Mac order/gapfill, or saga-pc's own guess where TCS's",
         "symbols lack the name): check the code agrees; fix it in",
-        "`tools/symbols/confirmed.txt` or `rejected.txt`. **claimed** = someone's on it",
-        "(that issue): a notice, not a lock. Pick something else, or send the PR anyway.",
+        "`tools/symbols/confirmed.txt` or `rejected.txt`.",
         "",
     ]
+    if not by[STUB][0] + by[NAMED][0] + by[UNKNOWN][0]:
+        lines = [
+            "# todo",
+            "",
+            f"Nothing left to match: all {by[MATCHED][0]:,} functions of the game code are byte-identical.",
+            "(`LEGOBatman.exe` as a whole is not yet built from source.) What is left:",
+            "",
+            f"- one definition per type ([#55](https://github.com/{REPO}/issues/55)) and one prototype per "
+            f"function ([#35](https://github.com/{REPO}/issues/35))",
+            "- real names for the functions, fields and globals still named by address",
+            f"- the file layout of `src/` ([#12](https://github.com/{REPO}/issues/12), "
+            f"[#375](https://github.com/{REPO}/issues/375))",
+            f"- a standalone exe of our own ([#468](https://github.com/{REPO}/issues/468))",
+            "",
+        ]
+        (out / "todo.md").write_text("\n".join(lines))
+        return
+
     def exact(items):
         return sum(1 for x in items if (pc_of(x[2]) or (0, ""))[1] == "exact")
     order = sorted(groups.items(), key=lambda kv: (-exact(kv[1]), -sum(1 for x in kv[1] if x[4]), kv[0].lower()))
@@ -417,8 +450,6 @@ def write_todo(out, funcs, state, names, saga, by, claims, pc=None):
                 tags.append(f"**saga-pc** {'*exact*' if p[1] == 'exact' else p[1]} `{p[0]}`")
             if sg:
                 tags.append(f"**saga** `{sg}`")
-            if a in claims:
-                tags.append(f"**claimed** #{claims[a][0]}")
             lines.append(f"- [ ] `{a:08x}` {s} B `{n}`" + ("  " + " · ".join(tags) if tags else ""))
         lines.append("")
     (out / "todo.md").write_text("\n".join(lines))
@@ -624,17 +655,17 @@ def authors(path=None):
 # original engine layers, not by what a player sees).
 AREAS = (
     ("Sound and music", "playing sound effects and music", r"nusound|numusic|/sfx|radio|libvorbis|libogg|pc/nusound"),
-    ("Rendering", "drawing the 3D world: models, textures, lighting, effects", r"nu3d|nulgt|nuvp|nuportal|d3d|nuspecial|nuqfnt|lighting|fade|ripples|screen_|backdrop"),
+    ("Rendering", "drawing the 3D world: models, textures, lighting, effects", r"nu3d|nulgt|nuvp|nuportal|d3d|nuspecial|lighting|fade|ripples|screen_|backdrop"),
     ("Maths", "vectors, matrices and geometry helpers", r"numath"),
     ("Files and saves", "reading game files and save games", r"nufile|nufpar|saveload|textload"),
-    ("Engine core", "memory, timers, lists, input, the Windows layer", r"nucore|nuwin32|gamelib|nuapi|pcbatman|pcsettings|batman/pc/|nuconsole|cnuconsole|openautomate"),
-    ("Enemies and AI", "what enemies and companions do", r"/ai/|aiactions|aiconditions|aisys|aiscript|aistate|beast|traffic|bugpit"),
+    ("Engine core", "memory, timers, lists, input, the Windows layer", r"nucore|nuwin32|gamelib|pcbatman|batman/pc/|nuconsole|cnuconsole|openautomate"),
+    ("Enemies and AI", "what enemies and companions do", r"/ai/|aiactions|aiconditions|aisys|traffic|bugpit"),
     ("Cutscenes and credits", "story scenes and the end credits", r"cutscene|credits"),
-    ("Levels and hubs", "level setup, the hub, the world map, doors", r"level|hub|worldmap|worldinfo|area_|doors|terrain|collection|minikits|supercounter|scoremultiplier|arcade"),
+    ("Levels and hubs", "level setup, the hub, the world map, doors", r"level|hub|worldmap|area_|doors|terrain|collection|minikits|supercounter|scoremultiplier|arcade"),
     ("Menus and text", "menus, shops, on-screen text, cheats", r"menu|text_|shop|status|cheats|customiser|gamemessages"),
     ("Puzzles and gadgets", "buildable and interactive objects", r"giz|cable|sockpar|thermal|killobj|creaturecrate|bolts|techno|losehat"),
-    ("Characters and movement", "playable characters, abilities and controls", r"players|characters|charconfig|jumping|flight|move_|specialmove|grabber|carrying|powerup|playeritems|gamepads|parts_"),
-    ("Level editor tools", "tooling code left in the shipped game", r"edtools|edsplines|edfile|definedlocators"),
+    ("Characters and movement", "playable characters, abilities and controls", r"players|characters|charconfig|flight|move_|specialmove|grabber|carrying|powerup|playeritems|gamepads|parts_"),
+    ("Level editor tools", "tooling code left in the shipped game", r"edtools|edfile|definedlocators"),
 )
 AREA_REST = ("Everything else", "game code nobody has sorted yet")
 
@@ -743,7 +774,6 @@ AREA_FILES = {
     "Characters and movement": (
         "batman/unk_0041d1c0",  # player and creature reset, movement, drawing
         "batman/unk_0042f290",  # ElectricShock_MoveCode
-        "batman/unk_004d5280",  # Move_JEDI, Move_VEHICLE, Move_BEAST, DodgeCode
         "batman/unk_004fbc90",  # vehicle torpedoes
         "batman/unk_005be5b0",  # the game object list: add, find, snap, flicker
         "batman/gameobjects_unk",  # TakeOver*, Tag*: swapping characters
@@ -848,17 +878,18 @@ def credits(funcs, lib, people, who=({}, {})):
     return table, recent, sources
 
 
-def ready(claims, n=12):
+def ready(n=12):
     """[[addr, effort, why]]: what `make next` would hand out, for the site."""
     sys.path.insert(0, str(ROOT / "tools"))
     import brief
-    w = brief.World(claims)
+    w = brief.World()
     order, fuzzy = brief.ranked(w)
     return [[a, w.effort(a), "; ".join(brief.why(w, a, fuzzy))] for a in order[:n]]
 
 
 # --- the whole exe: link.tsv --------------------------------------------------
 LINK = ROOT / "tools/symbols/link.tsv"
+LINK_GOG = ROOT / "tools/symbols/link-gog.tsv"
 ZEROED = ".data zeroed"  # the end of .data that the file doesn't store (.bss)
 AREA_LABELS = {
     ("headers", "headers"): "PE headers",
@@ -888,12 +919,13 @@ AREA_LABELS = {
 }
 
 
-def exe_progress(funcs, lib, by):
+def exe_progress(funcs, lib, by, link=LINK):
     """{areas: [[section, what, size, done]], file: [done, size], steps}:
     what it takes for src/ to link into the original file. Game code is counted
-    now, the rest is as of the last make refresh."""
+    now, the rest is as of the last make refresh. Of LINK_GOG only areas and
+    file mean anything: it counts no symbols."""
     areas, syms = [], defaultdict(int)
-    for line in LINK.read_text(encoding="utf-8").splitlines():
+    for line in link.read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
             continue
         kind, *row = line.split("\t")
@@ -950,7 +982,7 @@ def exe_progress(funcs, lib, by):
 def badge(path, label, done, size):
     """https://shields.io/badges/endpoint-badge, for the README: red at 0%,
     through yellow, to green at 100%."""
-    share = done / size
+    share = 10000 * done // size / 10000  # rounded down, as summary() is
     color = "".join(f"{round(255 * c):02x}" for c in colorsys.hls_to_rgb(share / 3, 0.38, 0.8))
     path.write_text(json.dumps({"schemaVersion": 1, "label": label, "message": f"{100 * share:.2f}%",
                                 "color": color, "labelColor": "0b0d12"}))
@@ -965,7 +997,7 @@ def split_files():
                        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "LAYOUT_EXEMPT"))
 
 
-def write_site(out, funcs, lib, names, state, saga, total, by, pct, claims, hist, who, paid):
+def write_site(out, funcs, lib, names, state, saga, total, by, pct, hist, who, paid):
     where, src_name = {}, {}
     # the declarator after the annotation: past comments, #if 0 and statements
     # without a "(" (externs, data), up to its { or ;. A SYNTHETIC has no source
@@ -997,7 +1029,6 @@ def write_site(out, funcs, lib, names, state, saga, total, by, pct, claims, hist
                "confirmed" if METHOD.get(a) == "confirmed" else
                None if a in src_name else METHOD.get(a),
                fuzzy[a][0] if stub and a in fuzzy else None,
-               claims[a][0] if a in claims else None,
                notes[a][0] if stub else None,
                unit[home[a]] if a in home else None,
                1 if stub and a in fuzzy and not fuzzy[a][1] else None]
@@ -1028,13 +1059,12 @@ def write_site(out, funcs, lib, names, state, saga, total, by, pct, claims, hist
         sha = None
     data = {
         "generated": datetime.date.today().isoformat(), "sha": sha, "repo": REPO,
-        "text": GAME, "total": total, "pct": round(pct, 3),
+        "text": GAME, "total": total, "pct": pct,
         "counts": {k: by[k][0] for k in (MATCHED, STUB, NAMED, UNKNOWN)},
         "bytes": {k: by[k][1] for k in (MATCHED, STUB, NAMED, UNKNOWN)},
-        "claims": {n: who for n, who in set(claims.values())},
         # a function row: addr, size, state (m s n u l), name, unit it is
         # annotated in, saga body, how its name was paired, stub's fuzzy %,
-        # claim issue, stub's blocker, unit it probably belongs to, 1 when the
+        # stub's blocker, unit it probably belongs to, 1 when the
         # fuzzy % is from before its file last changed; trailing nulls dropped
         "units": units,
         # the files that are not one run of addresses
@@ -1053,12 +1083,16 @@ def write_site(out, funcs, lib, names, state, saga, total, by, pct, claims, hist
         "recent": paid[1],
         # [name, url, functions, bytes]: code that was someone else's before we matched it
         "sources": paid[2],
-        "next": ready(claims),
+        "next": ready(),
     }
     data["exe"] = exe_progress(funcs, lib, by)
+    data["exe"]["gog"] = exe_progress(funcs, lib, by, LINK_GOG)["file"]
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")))
     badge(out / "badge.json", "game code matched", by[MATCHED][1], total)
+    badge(out / "badge-exe.json", "whole exe", *data["exe"]["file"])
+    got = [a for a in data["exe"]["areas"] if a[0] in (".rdata", ".data")]
+    badge(out / "badge-data.json", "data", sum(a[3] for a in got), sum(a[2] for a in got))
     write_report(out, funcs, lib, names, state, where, home, src_name, fuzzy)
 
 
@@ -1137,8 +1171,9 @@ def main(argv):
     total, by, pct = summary(funcs, lib, state)
     print(f"{by[MATCHED][0]} functions matched, {by[MATCHED][1]:,} / {total:,} bytes of game code "
           f"({pct:.2f}%); {by[STUB][0]} stubs; {by[NAMED][0]} named todo; {by[UNKNOWN][0]} unnamed todo.")
-    done, size = exe_progress(funcs, lib, by)["file"]
-    print(f"LEGOBatman.exe: {done:,} / {size:,} bytes come out of src/ ({100 * done / size:.2f}%).")
+    for name, link in (("LEGOBatman.exe", LINK), ("LEGOBatmanGOG.exe", LINK_GOG)):
+        done, size = exe_progress(funcs, lib, by, link)["file"]
+        print(f"{name}: {done:,} / {size:,} bytes come out of src/ ({100 * done / size:.2f}%).")
     outside = sorted(a for a in state if a not in funcs)
     if outside:
         print(f"NOT COUNTED: {len(outside)} annotated functions outside the game code this counts "
@@ -1157,15 +1192,15 @@ def main(argv):
         out.mkdir(parents=True, exist_ok=True)
         saga = saga_bodies()
         pc = saga_pc()
-        dump = argv[argv.index("--claims") + 1] if "--claims" in argv else None
-        merged = argv[argv.index("--merged") + 1] if "--merged" in argv else None
-        claims = holders(holdings(funcs, state, sources(), dump, merged)) or {}
         who = crew(argv[argv.index("--contributors") + 1] if "--contributors" in argv else None)
         accounts = authors(argv[argv.index("--authors") + 1] if "--authors" in argv else None)
-        write_site(out, funcs, lib, names, state, saga, total, by, pct, claims, history(funcs, lib), who,
+        write_site(out, funcs, lib, names, state, saga, total, by, pct, history(funcs, lib), who,
                    credits(funcs, lib, who[0], accounts))
-        write_todo(out, funcs, state, names, saga, by, claims, pc)
+        write_todo(out, funcs, state, names, saga, by, pc)
         print(f"site: {out}/index.html, todo: {out}/todo.md")
+    if "--complete" in argv and (left := unmatched(state)):
+        sys.exit(f"progress: {len(left)} game functions are not matched: "
+                 + ", ".join(f"{a:#010x}" for a in left[:10]) + (" ..." if left[10:] else ""))
 
 
 if __name__ == "__main__":

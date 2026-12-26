@@ -21,6 +21,7 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00670cf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "fade_unk.h"
 
 // Mac: FadeSystem; starts with the FADEINFO_s handed to every fade.
@@ -76,7 +77,6 @@ struct FDMTL_s {
   f32 alpha; // 0x70
 };
 
-i32 NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene();
 

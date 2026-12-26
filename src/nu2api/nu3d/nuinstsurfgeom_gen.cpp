@@ -23,6 +23,9 @@ extern i32 g_nuInstSurfGeomUnk029f3ed8;
 // GLOBAL: LEGOBATMAN 0x029f3edc
 extern void *g_nuInstSurfGeomUnk029f3edc;
 
+// FUNCTION: LEGOBATMAN 0x00709d60
+void Unk_00709d60(Unk6f9060Obj *obj) { FUN_006f9060(obj); }
+
 // The four accessors and Initialise occur in this order on the Mac.
 // GLOBAL: LEGOBATMAN 0x009a2460
 extern i32 g_unk009a2460;

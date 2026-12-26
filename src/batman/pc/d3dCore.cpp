@@ -22,14 +22,14 @@
 #include <d3d9.h>
 
 #include "../../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../../nu2api/nu3d/pc/effectsurface.h"
 #include "../../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../../nu2api/nu3d/unk_00528e10_api.h"
+#include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../cnuconsole_unk_api.h"
 #include "d3dCore.h"
-#include "../../nu2api/nu3d/unk_006f3b70_api.h"
-#include "../../nu2api/nu3d/pc/effectsurface.h"
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
 CD3DCore d3dCore;
@@ -2105,6 +2105,9 @@ void CD3DCore::FUN_0052c230() {
   PCDeviceCreateVertexBuffer(0x80, 0x208, 0, 0, (void **)r6b8);
 }
 
+// FUNCTION: LEGOBATMAN 0x0052d030
+void CD3DCore::FUN_0052d030() { FUN_0052c230(); }
+
 // FUNCTION: LEGOBATMAN 0x0052d040
 void CD3DCore::FUN_0052d040() {
   u8 *p = (u8 *)this;
@@ -2251,6 +2254,9 @@ bool CD3DCore::FUN_0052d3f0() {
   g_unk0094c07c = count;
   return count > 1;
 }
+
+// FUNCTION: LEGOBATMAN 0x0052d440
+void CD3DCore::FUN_0052d440() { FUN_0052c160(); }
 
 // FUNCTION: LEGOBATMAN 0x0052d450
 void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
@@ -2598,8 +2604,6 @@ void CD3DCore::FUN_0052ddc0(char skip) {
   g_unk0968f64 = h / 2;
   FUN_0052b7b0();
 }
-// GLOBAL: LEGOBATMAN 0x008080ff
-extern u8 g_unk008080ff;
 
 // FUNCTION: LEGOBATMAN 0x0052df40
 void CD3DCore::FUN_0052df40(u32 color) {
@@ -2636,7 +2640,7 @@ void CD3DCore::FUN_0052df40(u32 color) {
     SetUnk6e5290Value(render_textures[1]);
     FUN_0052bb90(1, 0);
     FUN_0052bb90(0, target_surfaces[1]);
-    device->Clear(0, 0, 1, (u32)&g_unk008080ff, 1.0f, 0);
+    device->Clear(0, 0, 1, 0x008080ff, 1.0f, 0);
   }
   if (target_surfaces[2] != 0) {
     SetUnk6e5290Value(render_textures[2]);

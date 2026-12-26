@@ -1,22 +1,24 @@
 // nu2api/nu3d/unk_00696180.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "unk_00696180_api.h"
+
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
-#include "shaderbuilder.h"
 #include "nutex.h"
+#include "shaderbuilder.h"
 
+#include "../../batman/pc/d3dCore.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "numtl_unk_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_0069c950_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x00696180
 static f32 NuSinApprox(i32 angle);
@@ -1313,9 +1315,9 @@ void PreInterpretor::setCapabilities(int new_type, int a, int b) {
   color_count = b;
   if (lang == 0) {
     if (new_type == 2 || new_type == 3 || new_type == 4) {
-      profile_name = (const char *)0x86fb08;
+      profile_name = "_centroid";
     } else {
-      profile_name = (const char *)0x851479;
+      profile_name = "";
     }
   }
 }

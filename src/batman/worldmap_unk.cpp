@@ -1,6 +1,6 @@
 // batman/worldmap_unk.cpp: WorldMap (Mac WorldMap::*); file name unproven.
 
-#include "displaymaterials.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -8,9 +8,9 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "displaymaterials.h"
 #include "worldinfo_unk.h"
 #include "worldmap.h"
-#include "../nu2api/nu3d/numtl.h"
 
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/supercounter_unk_api.h"
@@ -202,19 +202,15 @@ u32 __stdcall Unk_005185d0(f32 r, f32 g, f32 b, u8 a) {
 // FUNCTION: LEGOBATMAN 0x00518630
 u32 WorldMap::PackMainlineColour(u8 a) const {
   WMCOLOUR_s c = info.colour_mainline;
-  u8 ab = (u8)(i64)(c.b * 255.0);
-  u16 t = (u16)(ab | (a << 8));
-  return ((((u32)t << 8 | ((u32)(i64)(c.g * 255.0) & 0xff)) << 8) |
-          ((u32)(i64)(c.r * 255.0) & 0xff));
+  return Unk_Pack((i32)(c.r * 255.0), (i32)(c.g * 255.0), (i32)(c.b * 255.0),
+                  a);
 }
 
 // FUNCTION: LEGOBATMAN 0x005186c0
 u32 WorldMap::PackNextLocationColour(u8 a) const {
   WMCOLOUR_s c = info.colour_nextlocation;
-  u8 ab = (u8)(i64)(c.b * 255.0);
-  u16 t = (u16)(ab | (a << 8));
-  return ((((u32)t << 8 | ((u32)(i64)(c.g * 255.0) & 0xff)) << 8) |
-          ((u32)(i64)(c.r * 255.0) & 0xff));
+  return Unk_Pack((i32)(c.r * 255.0), (i32)(c.g * 255.0), (i32)(c.b * 255.0),
+                  a);
 }
 
 extern f32 FRAMETIME;
@@ -848,9 +844,8 @@ void WorldMap::RenderSelectedLocationInfo() {
   VuVec icon = p + d * along;
   AREADATA_s *where = loc->area;
   u8 a = (u8)(f9ac * 0.65f * 128.0);
-  i32 status =
-      SuperCounter_AreaStatus(where->index, (Unk00653000Obj *)g_unk00ab096c,
-                              (u16 *)(g_unk009c59cc + 0x7e10));
+  i32 status = SuperCounter_AreaStatus(where->index, g_unk00ab096c,
+                                       (u16 *)(g_unk009c59cc + 0x7e10));
   if (status & 2) {
     u32 color = MakeColour32(0x80, 0x80, 0x80, a, mtl9a4, 0);
     RenderSquare(icon, size, color, mtl9a4, depth);
@@ -1012,9 +1007,3 @@ void Unk_InlineUser_AddSub_00518380(f32 *v) {
 
 // Keeps the vector wrapper copies above alive.
 void Unk_InlineUser_VecWrap_00518410(f32 *v) { NuVec4NormInline(v, v + 4); }
-
-// FUNCTION: LEGOBATMAN 0x0051c6a0
-void Unk_0051c6a0(void) {}
-
-// FUNCTION: LEGOBATMAN 0x0051c6b0
-void Unk_0051c6b0(void) {}

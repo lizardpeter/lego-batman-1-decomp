@@ -4,25 +4,27 @@
     tools/brief.py ADDR...       one function: name and how sure, size, state,
                                  likely file, saga-pc / saga bodies, calls / called by,
                                  globals, brain/ notes      (make brief FUNC=)
-    tools/brief.py --next [N]    the N todo functions most ready to match, and
-                                 why; what the rest wait on  (make next)
+    tools/brief.py --next [N]    the N todo functions and stubs most ready to
+                                 match, and why; what the rest wait on; with
+                                 nothing left to match, what is next  (make next)
+        --played                 only those a play session reached (play/logs/,
+                                 from make hybrid and make playtest), unnamed
+                                 ones too, with the level  (make next PLAYED=1)
 
 Reads tracked files only (no exe): src/ annotations via tools/progress.py,
-tools/symbols/pc-names.csv and sagapc-names.csv, the call graph in
+tools/symbols/pc-names.csv, the call graph in
 tools/symbols/manifest.tsv (relocation targets), ref/saga-pc/matching.json,
-ref/saga, brain/fn/<addr>.md; open claims (#6) via gh, when it's installed
-and logged in.
+ref/saga, brain/fn/<addr>.md.
 
 "Ready" is a heuristic: every function it calls is already matched, so their
 prototypes exist in src/. It says nothing about struct layouts nobody has
 worked out yet; brain/ notes and `struct` issues do.
 """
-import bisect, re, sys
+import bisect, os, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import progress  # noqa: E402
-from claims import holders, holdings  # noqa: E402
 
 ROOT = progress.ROOT
 ILT = (0x401005, 0x402996)  # incremental-link jmp thunks: calls go through these
@@ -37,6 +39,16 @@ def thunk_rule(man=None):
     inline or a library function aside)."""
     out = {t for a, (_, relocs, _) in (man or manifest()[0]).items() if ILT[0] <= a < ILT[1] for t in relocs}
     return frozenset(out), max(out)
+
+
+def done(funcs, lib, state):
+    """What to say when no game function is left to match, else None."""
+    if any(a not in lib and state.get(a) != progress.MATCHED for a in funcs):
+        return None
+    return (f"Everything is matched: all {len(funcs.keys() - lib)} game functions, 0 stubs, 0 todo "
+            "(the game's code, not the whole exe).\n"
+            "Next: naming and struct cleanup (issues #55, #35), a standalone exe of our own (#468), "
+            "source layout (#12, #375).")
 
 
 def manifest():
@@ -57,8 +69,7 @@ def manifest():
 
 
 class World:
-    def __init__(self, claims=None):
-        """claims: {addr: (issue, login)} if the caller already has them."""
+    def __init__(self):
         self.funcs, self.lib, self.names, self.state = progress.load()
         self.man, self.thunks = manifest()
         self.saga = progress.saga_bodies()
@@ -73,9 +84,6 @@ class World:
             for a, decl in GLOBAL.findall(text):
                 self.globals.setdefault(int(a, 16), decl.split()[-1].lstrip("*&"))
         self.matched = sorted(a for a, s in self.state.items() if s == progress.MATCHED and a in self.where)
-        if claims is None:  # stays None when GitHub can't be asked (no gh, offline)
-            claims = holders(holdings(self.funcs, self.state, progress.sources()))
-        self.claims = claims
         self.callers, self.takers = {}, {}  # who calls it, who has its address as a value (callbacks)
         for a in self.man:
             for c in self.callees(a):
@@ -104,9 +112,14 @@ class World:
         return g if g and not g.startswith(("FUN_", "thunk_")) else f"FUN_{a:08x}"
 
     def status(self, a):
-        if a in self.lib:
+        state = self.state.get(a)
+        if state == progress.MATCHED:
+            return "matched"
+        if state == progress.STUB:
+            return "stub"
+        if a in self.lib or not progress.in_game(a):  # a CRT callee is nobody's todo
             return "library"
-        return {progress.MATCHED: "matched", progress.STUB: "stub"}.get(self.state.get(a), "todo")
+        return "todo" if a in self.state else "not listed"  # a thunk, or inside another function
 
     def pc(self, a):
         """(unit, status, size) of this function in saga-pc, or None."""
@@ -154,13 +167,9 @@ def brief(w, a):
            + (f", {int(score[0])}% alike" + ("" if score[1] else " before its file last changed") if score else "")]
     if a in w.names:
         how = progress.METHOD.get(a, "?")
-        src = "saga-pc's byte match" if how.startswith("saga-pc") else "the Mac build"
-        out.append(f"  name: from {src} ({how}{', weak: check the code agrees' if how in progress.WEAK else ''})")
+        out.append(f"  name: from the Mac build ({how}{', weak: check the code agrees' if how in progress.WEAK else ''})")
     else:
         out.append("  name: none known (Mac pairing missing); name it by what it does")
-    if w.claims and a in w.claims:
-        n, who = w.claims[a]
-        out.append(f"  claim: #{n} by @{who}: https://github.com/{progress.REPO}/issues/{n}")
     if a in w.where:
         out.append(f"  file: {w.where[a]}")
     else:
@@ -205,19 +214,35 @@ def brief(w, a):
     return "\n".join(out)
 
 
-def ranked(w):
+def reached():
+    """{addr: level it was first called in}, from the logs in play/logs/ (PLAY=)."""
+    out = {}
+    plays = [Path(os.environ["PLAY"])] if os.environ.get("PLAY") else [ROOT / "play", ROOT / "play/gog"]
+    for log in sorted(log for play in plays for log in (play / "logs").glob("*.log")):
+        level = "startup"
+        for line in log.read_text(errors="replace").splitlines():
+            if line.startswith("level "):
+                level = line.split()[1]
+            elif line.startswith("0x"):
+                out.setdefault(int(line.split()[0], 16), level)
+    return out
+
+
+def ranked(w, played=None):
+    """The todo and stub functions, most ready first: the named todo ones and
+    every stub, or every one in `played`."""
     skip = ROOT / "tools/symbols/skip.txt"
     bad = set()
     if skip.exists():
         bad = {int(line.split()[0], 16) for line in skip.read_text().splitlines()
                if line.strip() and not line.startswith("#")}
-    todo = [a for a in w.funcs if a in w.names and a not in bad and a not in w.lib and w.status(a) in ("todo", "stub")]
+    todo = [a for a in w.funcs if a not in bad and a not in w.lib and w.status(a) in ("todo", "stub")
+            and (a in played if played is not None else a in w.names or w.status(a) == "stub")]
     fuzzy = progress.fuzzy_scores()
 
     def key(a):
-        short = w.names[a].split("(")[0].lstrip("_")
-        return (a in (w.claims or ()), len(w.blockers(a)), w.pc_rank(a), short not in w.saga, -fuzzy.get(a, 0),
-                w.size(a))
+        short = w.name(a).split("(")[0].lstrip("_")
+        return (len(w.blockers(a)), w.pc_rank(a), short not in w.saga, -fuzzy.get(a, 0), w.size(a))
     return sorted(todo, key=key), fuzzy
 
 
@@ -230,29 +255,39 @@ def why(w, a, fuzzy):
     r = w.pc_rank(a)
     if r < 3:
         out.append(("saga-pc exact, same size", "saga-pc exact", "in saga-pc, not exact")[r])
-    elif w.names[a].split("(")[0].lstrip("_") in w.saga:
+    elif w.name(a).split("(")[0].lstrip("_") in w.saga:
         out.append("saga has a body")
     if a in fuzzy:
         out.append(f"stub at {int(fuzzy[a])}%")
-    if a in (w.claims or ()):
-        out.append("claimed in #{} by @{}".format(*w.claims[a]))
     return out
 
 
-def next_up(w, n):
-    order, fuzzy = ranked(w)
-    taken = "claims unknown without gh: check the claim issues" if w.claims is None else f"{len(w.claims)} claimed, listed last"
-    out = [f"{len(order)} named todo functions ({taken}); the {min(n, len(order))} most ready "
+def next_up(w, n, played=None):
+    order, fuzzy = ranked(w, played)
+    what = "stubs and named todo functions" if played is None else "todo functions that play sessions reached"
+    out = [f"{len(order)} {what}; the {min(n, len(order))} most ready "
            "(make brief FUNC=0x... for one):"]
     for a in order[:n]:
-        out.append(f"  {a:08x} {w.size(a):5} B [{w.effort(a):6}] {w.names[a][:60]}  ({'; '.join(why(w, a, fuzzy))})")
+        reasons = why(w, a, fuzzy) + ([f"reached in {played[a]}"] if played else [])
+        out.append(f"  {a:08x} {w.size(a):5} B [{w.effort(a):6}] {w.name(a)[:60]}  ({'; '.join(reasons)})")
     return "\n".join(out)
 
 
 def main(argv):
+    if {"-h", "--help"} & set(argv):
+        sys.exit(__doc__)
     w = World()
     if argv[:1] == ["--next"]:
-        print(next_up(w, int(argv[1]) if len(argv) > 1 else 15))
+        if msg := done(w.funcs, w.lib, w.state):
+            print(msg)
+            return
+        played = None
+        if "--played" in argv:
+            argv.remove("--played")
+            played = reached()
+            if not played:
+                sys.exit("brief: nothing in play/logs/: run make hybrid or make playtest first")
+        print(next_up(w, int(argv[1]) if len(argv) > 1 else 15, played))
     elif argv:
         print("\n\n".join(brief(w, int(a, 16)) for a in argv))
     else:

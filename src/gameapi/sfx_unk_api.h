@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GameObject_s;
 struct debris_key_s;
 struct numtx_s;
 struct nuvec_s;
@@ -30,4 +31,4 @@ extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position,
                                             i32 count, i16 z_rotation,
                                             i16 y_rotation);
 void FUN_006757a0(char *obj, nuvec_s *out);
-void FUN_00675b60(char *obj, i32 a2, i32 a3, i32 a4);
+void FUN_00675b60(GameObject_s *obj, i32 a2, i32 a3, i32 a4);

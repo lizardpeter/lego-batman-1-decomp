@@ -1250,6 +1250,7 @@ void xxxNuDisplayListUpdateSpecial(Unk720f40Special *special) {
   FUN_006f1bc0(special, &matrix);
 }
 
+struct nuhspecial_s;
 // FUNCTION: LEGOBATMAN 0x00720f40
 extern "C" void NuDisplayListUpdateSpecial(Unk720f40Special *special) {
   Unk720f40Disp *display = special->disp;
@@ -1719,7 +1720,6 @@ static __forceinline void *DisplayListItemGetNext(NUDISPLAYLISTITEM *item) {
 #define DisplayListSetShadowCasterFlagPS(first, last, shadow)                  \
   Unk_006f1cd0((Unk006f1cd0Obj *)(first), (i32)(last), shadow)
 struct PartList_s;
-void FUN_006f4d60(PartList_s *list, void *state);
 extern u8 g_unkb102c8[];
 
 // The fields NuDisplayListBurstRndrSpecial reads.
@@ -2094,7 +2094,6 @@ void Unk_InlineUser_00733f50(void) {
 }
 
 struct PartList_s;
-void FUN_006f4d60(PartList_s *list, void *state);
 void FUN_006eb840(char *p);
 void Unk_006eaf40(void);
 
@@ -2250,7 +2249,7 @@ void Unk_00722700(void) {
 // FUNCTION: LEGOBATMAN 0x007227b0
 extern "C" void NuLgtLaser(i32 type, f32 width, f32 segment_length,
                            f32 width_wobble, NUVEC *start, NUVEC *delta,
-                           u32 colour, f32 end_width, f32 length) {
+                           i32 colour, f32 end_width, f32 length) {
   i32 i;
   if (NuLgtLaserCnt >= 64) {
     return;

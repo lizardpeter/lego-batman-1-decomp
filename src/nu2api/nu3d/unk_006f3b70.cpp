@@ -15,6 +15,7 @@
 #include <xmemory>
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nulgt_unk_api.h"
 #include "../numath/numaths_unk_api.h"
@@ -35,7 +36,6 @@
 #include "unk_00528e10_api.h"
 #include "unk_007040c0_api.h"
 #include "unk_00734e80_api.h"
-#include "../../batman/pc/d3dCore.h"
 #include <d3dx9math.h>
 
 // Stand-in for 0x006e40d0 (lives in nucore/pc/nufile_pc.cpp): the empty error
@@ -226,7 +226,6 @@ extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
                                            void **resource);
 // GLOBAL: LEGOBATMAN 0x029dcde8
 extern Unk6f0f50Arg *g_unk029dcde8[100];
-void FUN_00727b40(void *mtl);
 
 // FUNCTION: LEGOBATMAN 0x006f0da0
 void FUN_006f0da0(Unk006f0da0Scene *scene) {
@@ -275,7 +274,7 @@ void FUN_006f0da0(Unk006f0da0Scene *scene) {
   memcpy(native->vertex_buffers, g_unkb109ac, g_unkb109a8 * 4);
   memcpy(native->index_buffers, g_unkb109b4, g_unkb109b0 * 4);
   for (i32 m = 0; m < scene->material_count; ++m) {
-    FUN_00727b40(scene->materials[m]);
+    NuMtlUpdate((numtl_s *)scene->materials[m]);
   }
   NuPortalMaxDepth((NUGSCN_s *)scene, scene->max_portals);
 }
@@ -558,11 +557,7 @@ void PCBuildGammaTable(f32 exponent, f32 scale, u8 *table) {
   }
 }
 
-#include "nuspecial.h"
-
 #include <stddef.h>
-
-#include "../numath/numtx.h"
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
@@ -606,7 +601,6 @@ extern int g_unk029dcac4;
 extern unsigned int g_unk029f4490;
 // GLOBAL: LEGOBATMAN 0x029f4498
 extern int g_unk029f4498;
-struct Unk006f16d0Cursor;
 // GLOBAL: LEGOBATMAN 0x029f3d18
 extern Unk006f16d0Cursor *g_unk029f3d18;
 // GLOBAL: LEGOBATMAN 0x029ee87c
@@ -1073,6 +1067,13 @@ struct Unk006f1c10Packet {
   NUVEC4 values[1];
 };
 extern void FUN_00692d30(i32 a, i32 b, i32 c);
+
+struct Unk720f40Special;
+
+// FUNCTION: LEGOBATMAN 0x006f1bc0
+void FUN_006f1bc0(Unk720f40Special *special, NUMTX *m) {
+  Unk_006e40d0(special, m);
+}
 
 struct Unk006f1bd0Packet {
   i32 count;
@@ -2635,6 +2636,7 @@ struct NuMainFilterGen : NuPostFilterGen {
   NuMainFilterGen();
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
+  virtual void reset();
   virtual bool isEnabled();
 
   u8 pad0c[0x58 - 0xc];
@@ -2646,8 +2648,11 @@ struct NuMainFilterGen : NuPostFilterGen {
 
 struct NuMainFilter : NuMainFilterGen {
   NuMainFilter();
+  virtual void initResources();
+  virtual void destroyResources();
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
+  virtual void render();
   void RenderBloom(); // the shader model 1 render path
 
   PC_EFFECT_SURFACE attachment; // 0x134
@@ -2743,6 +2748,11 @@ void PCGraphicsResizeEffectTextureToScreen(nueffecttex_s *texture, u32 divisor,
                                            i32 levels) {
   PCGraphicsResizeEffectTexture(texture, d3dCore.pp.BackBufferWidth / divisor,
                                 d3dCore.pp.BackBufferHeight / divisor, levels);
+}
+
+// FUNCTION: LEGOBATMAN 0x006f3b00
+void Unk_006f3b00(nueffecttex_s *texture, i32 width, i32 height, i32 levels) {
+  PCGraphicsResizeEffectTexture(texture, width, height, levels);
 }
 
 // FUNCTION: LEGOBATMAN 0x006f3b10
@@ -3475,7 +3485,6 @@ extern "C" i32 NuRndrSetAmbientLightSpecular(const NUVEC4 *colour) {
   return 0;
 }
 
-struct PartList_s;
 struct RndrListState {
   u8 pad0[0xa];
   u16 id0a;
@@ -4102,7 +4111,6 @@ struct PartPacket_s {
 };
 // GLOBAL: LEGOBATMAN 0x00b102c8
 extern u8 g_unkb102c8[];
-void FUN_006f4d60(PartList_s *list, void *state);
 
 // FUNCTION: LEGOBATMAN 0x006f5a60
 void AddParticleGroupToDisplayList(PartPacket_s *group) {
@@ -4309,9 +4317,11 @@ void FUN_006ef490(void) {
   PCDeviceCreateVertexBuffer(g_unk029dcd4c, 0x208, 0, 0, &g_unk029d106c);
 }
 
+extern u8 NuPortalVisibilityBits[];
+
 // FUNCTION: LEGOBATMAN 0x006ef4b0
 extern "C" void Initialise_PS(void *state) {
-  *(u32 *)((u8 *)state + 0x13c) = 0x2993f80;
+  *(u8 **)((u8 *)state + 0x13c) = NuPortalVisibilityBits;
 }
 
 struct PFR_ROOM {
@@ -5445,6 +5455,12 @@ u32 *CopyPairs2(u32 *first, u32 *last, u32 *dest, void *, Unk006fbCat,
 
 extern "C" void PCDeviceClear(u32 count, const void *rectangles, u32 flags,
                               u32 color, f32 z, u32 stencil);
+
+// FUNCTION: LEGOBATMAN 0x006f6d10
+nueffecttex_s *Unk_006f6d10(i32 width, i32 height, i32 levels, i32 format,
+                            i32 usage) {
+  return NuEffectTexCreate2D(width, height, levels, format, usage);
+}
 
 // FUNCTION: LEGOBATMAN 0x006f6d20
 void FUN_006f6d20(void) {
@@ -6766,7 +6782,7 @@ static __forceinline void Unk6fa6d0Stretch(nueffecttex_s *a0, i32 a1,
   static PC_EFFECT_SURFACE s_dst;
   s_src.AttachTex2D(a2, a3, 0);
   s_dst.AttachTex2D(a0, a1, 0);
-  bool differs = s_src.width != s_dst.width || s_src.height != s_dst.height;
+  bool differs = s_dst.width != s_src.width || s_dst.height != s_src.height;
   PCDeviceStretchRect(s_src.surface, 0, s_dst.surface, 0,
                       differs ? D3DTEXF_LINEAR : D3DTEXF_NONE);
 }
@@ -6789,31 +6805,28 @@ struct Unk6f9820Obj {
 // GLOBAL: LEGOBATMAN 0x009a22d4
 extern f32 g_unk009a22d4;
 
-struct NuSpeedBlurFilterGen {
+struct NuSpeedBlurFilterGen : NuPostFilterGen {
   NUVEC4 computeBlurVec();
 };
 struct Unk6f87d0Cam {
   char pad0[0x88];
   f32 scale; // 0x88
 };
-struct Unk6f87d0Obj {
-  void FUN_006f87d0();
-  char pad0[8];
-  void **pair; // 0x08
+struct NuSpeedBlurFilter : NuSpeedBlurFilterGen {
+  virtual void render();
   char pad0c[0x18 - 0xc];
   Unk6f87d0Cam *cam; // 0x18
   u32 reg;           // 0x1c
 };
 
 // FUNCTION: LEGOBATMAN 0x006f87d0
-void Unk6f87d0Obj::FUN_006f87d0() {
+void NuSpeedBlurFilter::render() {
   __declspec(align(16)) NUVEC4 scale;
   scale.x = 0.0f;
   scale.y = cam->scale * g_unk009a22d4;
   i32 mode = g_unk029dcc24;
   nueffecttex_s *src = d3dCore.render_textures[0];
-  __declspec(align(16)) NUVEC4 blur =
-      ((NuSpeedBlurFilterGen *)this)->computeBlurVec();
+  __declspec(align(16)) NUVEC4 blur = computeBlurVec();
   d3dCore.FUN_0052d240(g_unk029dcc08);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
@@ -6825,7 +6838,7 @@ void Unk6f87d0Obj::FUN_006f87d0() {
     PCGraphicsBindStageTexture(0, src);
     d3dCore.FUN_0052b200();
   }
-  FUN_006e7020(pair);
+  FUN_006e7020((void **)program);
   PCDeviceSetVertexShaderConstantsF(reg, &scale.x, 2);
   SetStageFilter6f87d0(g_unk029dcc08, 2, 2);
   SetStageAddress6f87d0(g_unk029dcc08, 3, 3);

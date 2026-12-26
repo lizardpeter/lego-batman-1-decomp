@@ -202,6 +202,7 @@ void FUN_0071a710(NUVPCURRENT *out) {
     *out = g_unk009a7220;
 }
 
+#include "nu3d/numainfilter_gen_unk_api.h"
 #include "numath/numtx.h"
 // GLOBAL: LEGOBATMAN 0x029f19d8
 extern NUMTX g_unk029f19d8;
@@ -764,6 +765,9 @@ void FUN_0071b8c0(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
   }
   NuPrimFlushCount();
 }
+
+// FUNCTION: LEGOBATMAN 0x0071b980
+void Unk_0071b980(void) { Unk_006fceb0(); }
 
 // FUNCTION: LEGOBATMAN 0x0071b990
 extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,

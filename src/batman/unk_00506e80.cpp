@@ -179,6 +179,9 @@ void FUN_00507330(void) {
   }
 }
 
+// FUNCTION: LEGOBATMAN 0x005073b0
+void Unk_005073b0(void) { FUN_00507100(); }
+
 // FUNCTION: LEGOBATMAN 0x005073c0
 void EvilDocks_C_Reset(WORLDINFO_s *world) {
   g_unk009ca180 = (u8 **)GizmoFindByName(world->gizmoSys2b0c, door_gizmotype_id,
@@ -489,8 +492,8 @@ void EvilHarbourB_Update(WORLDINFO_s *world) {
 
 // FUNCTION: LEGOBATMAN 0x00507d50
 void EvilHarbourB_End(void *) {
-  FreeTorpedoPacket((TORPEDOPACKET **)0x9ceba4);
-  FreeTorpedoPacket((TORPEDOPACKET **)0x9cebcc);
+  FreeTorpedoPacket((TORPEDOPACKET **)&g_unk009ceba4);
+  FreeTorpedoPacket((TORPEDOPACKET **)&g_unk009cebcc);
 }
 
 struct Unk507d70Anim {
@@ -813,9 +816,9 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
 
 // FUNCTION: LEGOBATMAN 0x005086f0
 void EvilHarbourC_End(void *) {
-  FreeTorpedoPacket((TORPEDOPACKET **)0x9ceb0c);
-  FreeTorpedoPacket((TORPEDOPACKET **)0x9ceb34);
-  FreeTorpedoPacket((TORPEDOPACKET **)0x9ceb5c);
+  FreeTorpedoPacket((TORPEDOPACKET **)&g_unk507d70_packet1);
+  FreeTorpedoPacket((TORPEDOPACKET **)&g_unk507d70_packet2);
+  FreeTorpedoPacket((TORPEDOPACKET **)&g_unk507d70_packet3);
 }
 
 extern GIZTURRET_s *g_unk009ceaf0;

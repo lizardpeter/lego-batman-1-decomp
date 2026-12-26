@@ -15,6 +15,7 @@
 #include <d3dx9math.h>
 
 #include "../nu3d/unk_00693bf0_api.h"
+#include "numtx_api.h"
 #include "nuvec_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -25,8 +26,28 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00691cd0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
+typedef struct nuplane_s NUPLANE;
+i32 NuPlnLine(NUPLANE *plane, NUVEC *s, NUVEC *e, NUVEC *out);
+
+// FUNCTION: LEGOBATMAN 0x00691cf0
+i32 Unk_00691cf0(NUPLANE *plane, NUVEC *s, NUVEC *e, NUVEC *out) {
+  return NuPlnLine(plane, s, e, out);
+}
+
 // FUNCTION: LEGOBATMAN 0x00691d00
 i32 Unk_00691d00(void) { return 0; }
+
+struct NUANGVEC;
+struct NuAngVecUnk;
+void NuMtxScale(NUMTX *m, NUVEC *s);
+
+// FUNCTION: LEGOBATMAN 0x00691d10
+void NuMtxSetRotateXYZVU0(NUMTX *m, NUANGVEC *a) {
+  NuMtxSetRotateXYZUnk(m, (NuAngVecUnk *)a);
+}
+
+// FUNCTION: LEGOBATMAN 0x00691d20
+void NuMtxScaleVU0(NUMTX *m, NUVEC *s) { NuMtxScale(m, s); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/numaths.c
@@ -41,12 +62,18 @@ void NuMtxMulArrayVU0(NUMTX *out, NUMTX *left, NUMTX *right, i32 count) {
   }
 }
 
+// FUNCTION: LEGOBATMAN 0x00691d70
+void NuMtxMulRVU0(NUMTX *m, NUMTX *m0, NUMTX *m1) { NuMtxMulR(m, m0, m1); }
+
 void NuVec4Scale(NUVEC4 *out, NUVEC4 *input, f32 scale);
 
 // FUNCTION: LEGOBATMAN 0x00691d80
 void Unk_00691d80(NUVEC4 *out, NUVEC4 *input, f32 scale) {
   NuVec4Scale(out, input, scale);
 }
+
+// FUNCTION: LEGOBATMAN 0x00691da0
+void NuMtxPreScaleVU0(NUMTX *m, NUVEC *s) { NuMtxPreScale(m, s); }
 
 // FUNCTION: LEGOBATMAN 0x00691db0
 extern "C" void NuVec4MtxTransformVU0(nuvec4_s *out, nuvec4_s *in, numtx_s *m) {
@@ -414,6 +441,11 @@ extern "C" NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b) {
   return Unk_0076a176(dst, a, b);
 }
 
+// FUNCTION: LEGOBATMAN 0x00692950
+void FUN_00692950(NUVEC4 *out, NUVEC4 *in, NUMTX *m) {
+  NuVec4MtxTransformVU0(out, in, m);
+}
+
 // Nothing in the exe calls this one; its callers build the filter in place.
 struct Unk692960Filter : ShaderMtlDescFilter {
   Unk692960Filter(nushadermtldesc_s const *desc, numtl_s const *mtl, i32 a,
@@ -474,17 +506,22 @@ void *VirtualStackAllocator::Alloc(i32 size, i32 align) {
 // FUNCTION: LEGOBATMAN 0x00692a40
 i32 VirtualStackAllocator::GetUsed2() const { return cursor - base; }
 
-// FUNCTION: LEGOBATMAN 0x00692a50
-void *Unk_00692a50(i32 size, VirtualStackAllocator *allocator, i32 align) {
+void *operator new(size_t size, VirtualStackAllocator &allocator,
+                   i32 align = 0) throw();
+
+// SYNTHETIC: LEGOBATMAN 0x00692a50 operator new
+void *operator new(size_t size, VirtualStackAllocator &allocator,
+                   i32 align) throw() {
   if (align <= 0)
-    align = size < 0x10 ? size : 0x10;
-  i32 result = ((i32)allocator->cursor + align - 1) & ~(align - 1);
-  allocator->cursor = (u8 *)(result + size);
-  return (void *)result;
+    align = (i32)size < 0x10 ? (i32)size : 0x10;
+  allocator.cursor = (u8 *)((i32)(allocator.cursor + align - 1) & ~(align - 1));
+  void *result = allocator.cursor;
+  allocator.cursor += (i32)size;
+  return result;
 }
 
-// FUNCTION: LEGOBATMAN 0x00692a90
-void Unk_00692a90(void) {}
+// SYNTHETIC: LEGOBATMAN 0x00692a90 operator delete
+void operator delete(void *, VirtualStackAllocator &, i32) {}
 
 extern "C" void PCDeviceSetVertexShader(void *shader);
 extern "C" void PCDeviceSetPixelShader(void *shader);
@@ -698,11 +735,10 @@ struct ShaderManagerHLSL {
   void BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                               const char *vertex_text, i32 vertex_length,
                               const char *pixel_text, i32 pixel_length);
+  u8 data[0x1637b0];
 };
 
 extern ShaderManagerHLSL *g_unk00ad3c1c_sm;
-
-inline void *operator new(size_t, void *p, int) { return p; }
 
 // FUNCTION: LEGOBATMAN 0x00692c20
 void Unk_00692c20(void) {}
@@ -742,10 +778,7 @@ i32 *Unk_00692c60_s::Get() { return &value; }
 void FUN_00692c70(char **mem, char *end) {
   VirtualStackAllocator a;
   a.setExternalMemoryPool(*mem, end - *mem);
-  a.cursor = (u8 *)((unsigned long)(a.cursor + 0xf) & 0xfffffff0);
-  u8 *p = a.cursor;
-  a.cursor += 0x1637b0;
-  ShaderManagerHLSL *r = p ? new (p, 0) ShaderManagerHLSL(a) : 0;
+  ShaderManagerHLSL *r = new (a) ShaderManagerHLSL(a);
   *mem += a.cursor - a.base;
   g_unk00ad3c1c_sm = r;
 }

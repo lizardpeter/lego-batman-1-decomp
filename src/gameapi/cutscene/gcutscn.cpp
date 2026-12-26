@@ -1154,7 +1154,7 @@ struct CutLocView3 {
   u8 flags;
 };
 
-f32 FUN_0070a8b0(f32 *v, i32 t, i32 mode);
+f32 NuAnimCurve2CalcValEx(f32 *v, i32 t, i32 mode);
 i32 FUN_0073c990(f32 v);
 
 // FUNCTION: LEGOBATMAN 0x006ca1e0
@@ -2413,7 +2413,7 @@ i32 PCCutAni3CurveInteger(Ani3CurveView *animation, f32 *values, i32 index) {
   return raw;
 }
 
-void FUN_00691da0(numtx_s *m, nuvec_s *s);
+void NuMtxPreScaleVU0(numtx_s *m, nuvec_s *s);
 
 // FUNCTION: LEGOBATMAN 0x006cbed0
 void PCCutCharacterAni3(CUT_CHARACTER_ANIMATION *character, f32 frame,
@@ -2471,7 +2471,7 @@ void PCCutCharacterAni3(CUT_CHARACTER_ANIMATION *character, f32 frame,
     NuMtxSetIdentity(matrix);
   }
   scale = NuMtxGetScale(&character->base_matrix);
-  FUN_00691da0(matrix, &scale);
+  NuMtxPreScaleVU0(matrix, &scale);
   NuMtxTranslate(matrix, (NUVEC *)values);
   matrix->m02 = -matrix->m02;
   matrix->m12 = -matrix->m12;

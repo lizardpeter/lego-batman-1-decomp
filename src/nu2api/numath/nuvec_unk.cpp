@@ -396,7 +396,8 @@ void NuVecInvScale(nuvec_s *v, nuvec_s *v0, f32 k) {
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00684d30
-extern "C" void NuVecCross(nuvec_s *out, const nuvec_s *left, const nuvec_s *right) {
+extern "C" void NuVecCross(nuvec_s *out, const nuvec_s *left,
+                           const nuvec_s *right) {
   f32 y;
   f32 z;
 

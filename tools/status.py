@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import progress  # noqa: E402
-from claims import ANNOT  # noqa: E402
+from new import ANNOT  # noqa: E402
 
 FUNCTIONS = ROOT / "analysis/LEGOBatman/functions.tsv"
 GAP = ROOT / "analysis/LEGOBatman/link-gap.tsv"

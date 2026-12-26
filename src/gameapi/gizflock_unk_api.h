@@ -16,8 +16,8 @@ Ent006662d0 *GizFlock_FindAntinodeByName(const char *name);
 void GizFlock_ActivateAntinode(char *p, i32 on);
 Entry006663a0 *GizFlock_AddDynamicAntinodeSphere(Owner006663a0 *o,
                                                  Entry006663a0 *src, f32 val);
-void GizFlock_CalcSplineLengths(char *p);
-void GizFlockSpline_SetLengthPtr(char *p, i32 *q);
+void GizFlock_CalcSplineLengths(WORLDINFO_s *p);
+void GizFlockSpline_SetLengthPtr(WORLDINFO_s *p, i32 *q);
 void GizFlock_StoreProgress(i32 enable, Set00667340 *set, u32 *bits);
 void FUN_00667c60(void *world, sGizFlock *f);
 void FUN_006696e0(void *world, sGizFlock *f);

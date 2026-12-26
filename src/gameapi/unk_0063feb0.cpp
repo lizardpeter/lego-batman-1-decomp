@@ -11,6 +11,7 @@
 #include "gameapi_types.h"
 #include <string.h>
 
+#include "../batman/pc/d3dCore.h"
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
@@ -20,7 +21,6 @@
 #include "characters_unk_api.h"
 #include "lighting_unk_api.h"
 #include "unk_00648950_api.h"
-#include "../batman/pc/d3dCore.h"
 
 struct AREADATA;
 

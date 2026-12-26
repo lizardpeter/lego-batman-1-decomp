@@ -892,7 +892,7 @@ void FUN_0040c550(Unk40c550Obj *obj) {
       }
       if (ratio > 0.0f) {
         NuLgtLaser(0, 0.0001f, 0.02f, 0.001f, &top, &d,
-                   ((i64)(qrand() * 0.0019531548023223877) << 24) | 0xf0, 0.2f,
+                   ((i32)(qrand() * 0.0019531548023223877) << 24) | 0xf0, 0.2f,
                    len = NuVecDist(p, &top, &d));
       }
       NuSpecialDrawAt((nuhspecial_s *)&entry->special, &mtx);
@@ -1023,7 +1023,8 @@ struct Unk0040ca00Obj {
 };
 
 // FUNCTION: LEGOBATMAN 0x0040ca00
-void FUN_0040ca00(WORLDINFO_s *world, Unk0040ca00Obj *obj) {
+void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
+  Unk0040ca00Obj *obj = (Unk0040ca00Obj *)obj_;
   i32 held;
   f32 x;
   f32 y;

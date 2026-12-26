@@ -12,6 +12,7 @@ struct PrimMtl;
 struct Unk006f0bb0Obj;
 struct Unk006f0cd0Obj;
 struct Unk006f0da0Scene;
+struct Unk6f9060Obj;
 struct Unk006f16d0Cursor;
 struct Unk006f16d0Item;
 struct Unk006f1c80Obj;
@@ -51,6 +52,7 @@ struct nueffecttex_s *Unk006f3990(u32 div, i32 levels, i32 usage);
 struct DebrisPartHeader;
 struct DebrisChunk;
 struct DebrisMaterial;
+struct PartList_s;
 struct PartPacket_s;
 void AddParticleGroupToDisplayList(PartPacket_s *group);
 void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk,
@@ -107,4 +109,6 @@ void FillPairs(u32 *dest, u32 count, u32 *src, void *al, Unk006fbCat cat,
                Unk006fbTag t);
 void FillPairs2(u32 *dest, u32 count, u32 *src, void *al, Unk006fbCat cat,
                 Unk006fbTag t);
+void FUN_006f4d60(PartList_s *list, void *state);
+void FUN_006f9060(Unk6f9060Obj *obj);
 #endif

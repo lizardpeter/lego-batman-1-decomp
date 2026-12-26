@@ -21,7 +21,7 @@ SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
 i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_);
 i32 SuperCounter_CharCheck(i32 id1, nuvec_s *pos, i32 id3, char *base,
                            char *mask, i32 count);
-i32 SuperCounter_AreaStatus(i32 id, Unk00653000Obj *obj, u16 *mask);
+i32 SuperCounter_AreaStatus(i32 id, SUPERCOUNTER *obj, u16 *mask);
 i32 SuperCounter_AreaCheck(nuvec_s *pos, i32 id, char *base, char *mask,
                            i32 count);
 void Unk_00653440(char *);

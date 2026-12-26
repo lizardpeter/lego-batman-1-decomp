@@ -8,8 +8,7 @@
     tools/new.py random any          a random todo of any kind
 
 1. Name: from src/ if already written (then it just says where), else the
-   Mac name (tools/symbols/pc-names.csv), else saga-pc's
-   (tools/symbols/sagapc-names.csv), else FUN_<addr>.
+   Mac name (tools/symbols/pc-names.csv), else FUN_<addr>.
 2. File, by evidence, strongest first:
    - written neighbours on both sides in the same file (functions of one
      source file are contiguous in the exe) -> that file
@@ -321,8 +320,12 @@ def pick_random(kind):
     """A random todo function (tools/progress.py's list, computed from src/
     now); by default small, not a stub, saga has it."""
     import random
+    import brief
     import progress
-    funcs, _, names, state = progress.load()
+    funcs, lib, names, state = progress.load()
+    if msg := brief.done(funcs, lib, state):
+        print(msg)
+        sys.exit()
     groups = progress.todo(funcs, state, names, progress.saga_bodies())
     rows = [(a, size, name, st, body) for items in groups.values() for size, a, name, st, body in items]
     skip = ROOT / "tools/symbols/skip.txt"
@@ -340,6 +343,8 @@ def pick_random(kind):
 
 
 def main(argv):
+    if any(a.startswith("-") for a in argv):
+        sys.exit(__doc__)
     sys.stdout.reconfigure(line_buffering=True)
     if argv and argv[0] == "random":
         argv = [f"0x{pick_random(argv[1] if len(argv) > 1 else ''):08x}"]
@@ -354,14 +359,11 @@ def main(argv):
         print(f"  make match FUNC=0x{addr:08x}")
         return
     rows = {int(r["pc_addr"], 16): r for r in csv.DictReader(open(ROOT / "tools/symbols/pc-names.csv"))}
-    pc = ROOT / "tools/symbols/sagapc-names.csv"
-    for r in csv.DictReader(l for l in open(pc) if not l.startswith("#")) if pc.exists() else ():
-        rows.setdefault(int(r["pc_addr"], 16), {"demangled": r["name"], "method": r["method"]})
     names = {a: r["demangled"] for a, r in rows.items()}
     method = rows[addr]["method"] if addr in rows else None
     if given:
         names[addr], method = given, "given"
-    weak = method in ("order", "gapfill", "saga-pc-guess")
+    weak = method in ("order", "gapfill")
     full = names.get(addr)
     name = short_name(full) if full else None
     hits = saga.find(name) if name else []
@@ -374,7 +376,7 @@ def main(argv):
     if method:
         trust = {"confirmed": "confirmed by hand", "given": "given on the command line: prove it by matching",
                  "strings": "strong (shared strings)",
-                 "calls": "good (call order)", "saga-pc": "strong (saga-pc's byte match, a TCS symbol)"
+                 "calls": "good (call order)"
                  }.get(method, f"HINT ({method}): check the code agrees before trusting it")
         print(f"name:  {trust}")
     print(f"file:  {rel}  ({why})")

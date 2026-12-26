@@ -2,6 +2,7 @@
 
 #include "terrain_unk_api.h"
 
+#include "../batman/interactivedisplaymanager.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -11,7 +12,6 @@
 #include "gamelib/terrain_init.h"
 #include <stdio.h>
 #include <string.h>
-#include "../batman/interactivedisplaymanager.h"
 
 #include "../batman/credits_unk_api.h"
 #include "../batman/text_unk_api.h"
@@ -256,7 +256,6 @@ struct WorldView140 {
 };
 extern i32 g_unk00acb764;
 void NuPortalInit(void);
-void FUN_006f04f0(WorldScene110 *);
 
 // FUNCTION: LEGOBATMAN 0x005c82d0
 void FUN_005c82d0(WorldView140 *w) {
@@ -266,7 +265,7 @@ void FUN_005c82d0(WorldView140 *w) {
       NuPortalVisibility((PortalScene *)w->scene);
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
-    FUN_006f04f0(w->scene);
+    FUN_006f04f0((NUGSCN_s *)w->scene);
     if (w->scene->f110 != 0) {
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }

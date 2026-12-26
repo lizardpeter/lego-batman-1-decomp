@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct DETONATOR_s;
 struct GameObject_s;
 struct LEVELDATA_s;
 struct MENU_s;
@@ -14,7 +15,7 @@ struct WORLDINFO_s;
 void PartImpact_Seed(Unk504740Part *part);
 void PartImpact_BlackSeed(Unk504740Part *part);
 void BotanicGardens_D_FireSeed(GameObject_s *obj, i32 type);
-void FUN_0050a950(Unk0050a950Obj *obj, f32 *out);
+void FUN_0050a950(DETONATOR_s *obj, f32 *out);
 void FUN_0050b410(u8 *obj);
 void FUN_0050b530(void);
 void Unk_0050b6a0(void);

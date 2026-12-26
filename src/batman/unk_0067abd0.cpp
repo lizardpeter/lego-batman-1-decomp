@@ -1,11 +1,11 @@
 // batman/unk_0067abd0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
-#include "displaymaterials.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/numath/nuinline_unk.h"
-#include "worldmap.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "displaymaterials.h"
+#include "worldmap.h"
 
 // FUNCTION: LEGOBATMAN 0x0067abd0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -50,7 +50,7 @@ void WorldMapBase::RenderPointerSprite(f32 scale, f32 alpha) {
       numtl_s *mtl = pointer_mtls[i];
       RenderRectangle(a, b,
                       RingColour(mtl, base, base, base,
-                                 (i16)(i64)(tbl[i] * sc) / g_unk00968de4),
+                                 (i16)(i32)(tbl[i] * sc) / g_unk00968de4),
                       pointer_mtls[i], d, angles[i]);
     }
   }

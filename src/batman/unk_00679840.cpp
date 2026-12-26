@@ -8,9 +8,9 @@
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
-#include <string.h>
 #include "interactivedisplaymanager.h"
 #include "worldmap.h"
+#include <string.h>
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/unk_006763d0_api.h"

@@ -2,16 +2,10 @@
 """Alfred: what the repo's GitHub App (lb1-alfred) says, and the chores it does.
 
     tools/alfred.py note PR      write or amend his one comment on a pull request
-    tools/alfred.py tidy         after a push to main: tend the claims (below), bring
-                                 his note on every open PR up to date (conflicts, a
-                                 red one now behind), and bring a red src-only one
-                                 that fell behind up to date
+    tools/alfred.py tidy         after a push to main: bring his note on every open
+                                 PR up to date (conflicts, a red one now behind)
     tools/alfred.py checked SHA  after `check` finished on SHA: amend his note on
                                  the PR whose head it is (what failed, what to do)
-    tools/alfred.py claim ISSUE  after a claim is opened or edited: close it once it
-                                 holds nothing or its claimant has gone quiet, else
-                                 say what it holds and who else is on that
-    tools/alfred.py claims       that, for every open claim (claims.yml, hourly)
     tools/alfred.py credit SHA   after the site deployed SHA: tell the authors of
                                  the PRs in it that they are on lb1.dev
     tools/alfred.py audit        the nightly audit, where orig/ has the exe (the
@@ -21,24 +15,18 @@
     tools/alfred.py token        print an installation token
     --dry                        say what he would write, write nothing
 
-He writes one comment per pull request (or claim) and keeps it current, instead
+He writes one comment per pull request and keeps it current, instead
 of a new one per event: note() composes it from the PR's state alone, so running
 it twice changes nothing. Every word he says is in this file. Keep his voice:
 an English butler, and exact about what to type, since most readers are agents.
 
 Workflows run this from main's checkout, never a PR's, with the App's token in
-GH_TOKEN (pr.yml, alfred.yml, claims.yml). Without GH_TOKEN it mints one from
-the App's key in ~/.config/lb1-alfred/ (key.pem, client-id), so he never speaks
-as you. The checkout needs main's history: what a claim holds is read from it.
+GH_TOKEN (pr.yml, alfred.yml). Without GH_TOKEN it mints one from the App's key
+in ~/.config/lb1-alfred/ (key.pem, client-id), so he never speaks as you.
 """
 import base64, json, os, re, subprocess, sys, time
-from collections import defaultdict
-from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
-
-import progress
-from claims import REPO as CLAIMS_REPO, holders, holdings, is_claim
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "wasdhjklxyz/lb1")
@@ -49,18 +37,13 @@ MARK = "<!-- lb1-alfred -->"
 CREDITED = "<!-- credited -->"
 TITLE = re.compile(r"[a-z0-9][a-z0-9./_-]*(, [a-z0-9./_-]+)*: [^ ]")  # pr.yml's title check
 BRANCH = "alfred/refresh"
-QUIET = timedelta(days=3)  # a claim closes this long after its claimant last did anything about it
 DRY = False
 
 WELCOME = ("Good day, @{who}, and welcome to the household. Thank you for the contribution; "
            "a first visit is always an occasion.")
-AUTO = ("Your changes keep to `src/` and `brain/`, so nobody need review them. I shall merge this myself the "
-        "moment `check` is green. Should it turn red, its log names every function at fault (`DIFF`, `LINT`, "
-        "`DUP`, `LAYOUT`), and `make check` shows the same at home.")
-DRAFT = ("This is marked a draft, so I shall leave it be. Mark it ready for review and I shall merge it the "
-         "moment `check` is green.")
-HUMAN = ("This reaches beyond `src/` and `brain/` ({paths}), which is the maintainer's province: it waits for "
-         "a review there, and I am not permitted to merge it.")
+REVIEW = ("It waits for the maintainer's review, and he merges it. Should `check` turn red, its log names every "
+          "function at fault (`DIFF`, `LINT`, `DUP`, `LAYOUT`), and `make check` shows the same at home.")
+DRAFT = "This is marked a draft, so I shall leave it be. Mark it ready for review when it is."
 BAD_TITLE = ("If I may, the title wants attention. It becomes the commit's subject on `main` and must read "
              "`area: what changed`, for instance `gameapi: match Door_RegisterGizmo`. "
              "`gh pr edit {n} --title \"area: what changed\"` will set it right; until then the `pr` check "
@@ -68,15 +51,13 @@ BAD_TITLE = ("If I may, the title wants attention. It becomes the commit's subje
 CONFLICT = ("I regret to report that this no longer merges cleanly with `main`. "
             "`git fetch origin && git rebase origin/main`, settle the conflicts, then "
             "`git push --force-with-lease`, and I shall carry on from there.")
-UPDATED = ("`main` moved on while `check` was red here, so I have taken the liberty of bringing your branch up "
-           "to date ({sha}). Do `git pull` before you push to it again.")
 RED = "I am sorry to say `check` did not pass on {sha}: it fell at the step `{step}` ([the log]({url}))."
 RED_LINES = "What it had to say:\n\n```\n{lines}\n```"
 RED_MORE = "\n\nAnd {n} more of the kind, which `make check` will list for you."
 RED_KIND = {
     "DIFF": ("A `DIFF` is a function marked `// FUNCTION:` whose compiled bytes, or the things it refers to, "
              "disagree with the manifest. `make match FUNC=0x<address>` shows the difference at home; should it "
-             "resist, mark it `// STUB:` again rather than leave it claiming a match."),
+             "resist, put that function back as `main` has it rather than leave it claiming a match."),
     "LINT": "Each `LINT` line names a file and says what it wants done to it; do as it asks and it is satisfied.",
     "DUP": ("A `DUP` is something defined already, and each line names both places. If the two are one and "
             "the same, pray keep just one; if yours is another function, it wants another name."),
@@ -91,27 +72,8 @@ RED_BEHIND = ("Mind, too, that your branch is {n} commit{s} behind `main`, and `
               "`main`: rules that arrived since apply here, though not yet at home. "
               "`git fetch origin && git rebase origin/main`, then `make check`, shows you what I see; "
               "`git push --force-with-lease` once it is clean.")
-CLAIMED = "{which} in #{n}, claimed by @{who}."
-CLAIMED_END = ("A claim is a notice, not a lock: this work is welcome and nothing waits on it. I mention it so "
-               "that nobody does the same work twice.")
 ALSO_PR = ("{which} also in #{n}, by @{who}. Whichever merges first stands; the other then drops its copy, or "
            "`check` will call it a `DUP`. Pray settle between you which it shall be.")
-CLAIM_HELD = "Still held by this claim: {k} of the {m} function(s) it names.\n\n```\n{addrs}\n```"
-CLAIM_SO_FAR = "Of the others, {matched} matched and {worked} left as stubs by merged work of yours."
-CLAIM_CLAIM = "{which} claimed in #{n} as well, by @{who}."
-CLAIM_PR = "{which} already written in #{n}, by @{who}."
-CLAIM_END = "Nothing is locked and nothing need be withdrawn; a word between you will settle who takes what."
-CLAIM_LEAVES = ("A function leaves this list once anyone matches it, or once a merged PR of yours has worked on it "
-                "and left a stub; to keep such a one, open a new claim after that merge. In your PRs write `#{n}`, "
-                "not `Closes #{n}`, which would drop the whole claim.")
-CLAIM_UNTIL = ("I shall close this after {until:%Y-%m-%d %H:%M} UTC unless I see you at it before then: a comment "
-               "here, a PR of yours that mentions `#{n}`, or one merged that works on what it names.")
-CLAIM_NOTHING = ("I find nothing here to hold for you: no address, range or `src/` file under *What are you "
-                 "taking?* names a function I know. Pray edit the claim to name them.")
-CLAIM_DONE = ("Nothing this claim names is left to hold ({matched} matched, {worked} left as stubs by merged work "
-              "of yours), so I have closed it. Much obliged.")
-CLAIM_EXPIRED = ("I have seen nothing of you here for {days} days, so I have closed this, and what it held is free "
-                 "for anyone. Reopen it, or open a new claim, should you return to it.")
 MERGED = "It is done: merged into `main` as {sha}. The map at " + SITE + " follows within a few minutes."
 ON_SITE_FIRST = ("Your work is on `main` as {sha} and on the map at " + SITE + ", where you will find yourself "
                  "credited by name among [the contributors](" + SITE + "/#credits). Thank you, and do call again.")
@@ -127,8 +89,8 @@ EXE_BAD = "I regret that main is at odds with the original: {verdict}"
 AUDIT_TITLE = "The nightly audit finds main at odds with the original"
 AUDIT_BODY = ("I regret to report that `main` at {sha} does not stand up against the original executable. "
               "CI cannot see this: it compares against the manifest, and the manifest is evidently behind "
-              "or mistaken.\n\n```\n{log}\n```\n\nI ran `tools/match.py` and "
-              "`make check` where `orig/` has the exe; the commit carries the status `exe`. I shall close "
+              "or mistaken.\n\n```\n{log}\n```\n\nI ran `tools/match.py` (for GOG's build too where `orig/` "
+              "has its exe) and `make check`; the commit carries the status `exe`. I shall close "
               "this myself on the first night all is in order again.")
 AUDIT_AGAIN = "Still amiss as of {sha}, I am afraid.\n\n```\n{log}\n```"
 AUDIT_FIXED = "All is in order again as of {sha}: {verdict}. I have taken the liberty of closing this."
@@ -184,13 +146,6 @@ def settled(n):
             break
         time.sleep(2)
     return pr
-
-
-def brought_up_to_date(pr):
-    """The head commit's short sha if it is Alfred's own merge of main (tidy), else None."""
-    head = api(f"commits/{pr['head']['sha']}")
-    mine = (head.get("author") or {}).get("login") == BOT and len(head["parents"]) == 2
-    return head["sha"][:7] if mine else None
 
 
 def behind(pr):
@@ -278,19 +233,6 @@ def open_prs():
     return api("pulls?state=open&per_page=100")
 
 
-@lru_cache
-def held():
-    """{issue: Holding} of the open claims (tools/claims.py). Without all of it he writes nothing: a claim closed
-    on partial data stays closed. A fork has no claims to tend: they live in CLAIMS_REPO."""
-    if REPO != CLAIMS_REPO:
-        return {}
-    funcs, _, _, state = progress.load()
-    out = holdings(funcs, state, progress.sources())
-    if out is None:
-        sys.exit("alfred: could not list the open claims and merged PRs")
-    return out
-
-
 def some(addrs):
     """The subject of a sentence about these functions, with its verb."""
     listed = ", ".join(f"`{a:#010x}`" for a in sorted(addrs)[:5])
@@ -299,97 +241,13 @@ def some(addrs):
 
 
 def overlaps(pr):
-    """What to say of claims and other open PRs that have functions this PR
-    writes. It only links them: a claim blocks nothing."""
-    n, author, mine = pr["number"], pr["user"]["login"], written(pr["number"])
-    by, has = defaultdict(list), holders(held())
-    for a in mine:
-        if c := has.get(a):
-            by[c].append(a)
-    said = [CLAIMED.format(which=some(addrs), n=m, who=who) for (m, who), addrs in sorted(by.items()) if who != author]
-    if said:
-        said.append(CLAIMED_END)
+    """What to say of other open PRs that have functions this PR writes."""
+    n, mine = pr["number"], written(pr["number"])
+    said = []
     for p in open_prs():
         if p["number"] != n and (both := mine.keys() & written(p["number"]).keys()):
             said.append(ALSO_PR.format(which=some(both), n=p["number"], who=p["user"]["login"]))
     return said
-
-
-def deadline(n, h):
-    """When claim n closes: QUIET after its claimant last did anything about it: opened it, commented on or
-    reopened it, mentioned it in a PR of theirs, or had a PR merged that worked on what it names (h.last)."""
-    acts = [h.last]
-    for e in pages(f"issues/{n}/timeline"):
-        if e["event"] == "cross-referenced":
-            source = e["source"]["issue"]
-            theirs = "pull_request" in source and source["user"]["login"] == h.who
-        else:
-            theirs = e["event"] in ("commented", "reopened") and (e.get("actor") or {}).get("login") == h.who
-        if theirs:
-            acts.append(e["created_at"])
-    return datetime.fromisoformat(max(acts)) + QUIET
-
-
-def is_open(n):
-    """Asked again right before he writes: composing takes a while, and a claim may close meanwhile."""
-    return api(f"issues/{n}")["state"] == "open"
-
-
-def close(n, said, reason):
-    del held()[n]  # its functions are free: no other note counts it
-    notes = my_comments(n)
-    if is_open(n):
-        post(n, notes, [said])
-        write(f"issues/{n}", "PATCH", state="closed", state_reason=reason)
-
-
-def claim(n):
-    """Tend claim n: close it when it holds nothing any more or its claimant has been quiet for QUIET, else keep
-    his one comment on it current: what it still holds, the claims and open PRs of others on those functions, how
-    one leaves and when it closes. A file and an address in it are no overlap: the address wins (tools/claims.py).
-
-    A claim that is only titled so gets the label first. That is a `labeled`
-    event, which brings him back to say the rest."""
-    issue = api(f"issues/{n}")
-    if issue["state"] != "open" or not is_claim(issue):
-        return
-    if "claim" not in {l["name"] for l in issue["labels"]}:
-        write(f"issues/{n}/labels", "POST", labels=["claim"])
-        return
-    if not (h := held().get(n)):
-        return
-    keep = sorted(h.listed | h.filed)
-    if h.named and not keep:
-        close(n, CLAIM_DONE.format(matched=h.matched, worked=h.worked), "completed")
-        return
-    until = deadline(n, h)
-    if until < datetime.now(timezone.utc):
-        close(n, CLAIM_EXPIRED.format(days=QUIET.days), "not_planned")
-        return
-    if not h.named:
-        said = [CLAIM_NOTHING]
-    else:
-        rows = "\n".join(" ".join(f"{a:#010x}" for a in keep[i:i + 8]) for i in range(0, len(keep), 8))
-        said = [CLAIM_HELD.format(k=len(keep), m=h.named, addrs=rows)]
-        if h.matched or h.worked:
-            said.append(CLAIM_SO_FAR.format(matched=h.matched, worked=h.worked))
-        shared = [CLAIM_CLAIM.format(which=some(both), n=m, who=o.who) for m, o in held().items()
-                  if m != n and o.who != h.who and (both := h.listed & o.listed | h.filed & o.filed)]
-        for p in open_prs():
-            if p["user"]["login"] != h.who and (both := written(p["number"]).keys() & set(keep)):
-                shared.append(CLAIM_PR.format(which=some(both), n=p["number"], who=p["user"]["login"]))
-        if shared:
-            said += shared + [CLAIM_END]
-        said.append(CLAIM_LEAVES.format(n=n))
-    said.append(CLAIM_UNTIL.format(until=until, n=n))
-    notes = my_comments(n)
-    if is_open(n):
-        post(n, notes, said)
-
-
-def claims():
-    for n in list(held()):
-        claim(n)
 
 
 def my_comments(n):
@@ -428,7 +286,7 @@ def ask_review(pr):
 def note(n, credited=False):
     """Compose Alfred's comment on PR n from what the PR is now, and write it
     if it differs from what is there. He stays silent on a pull request that
-    needs nothing said: a returning contributor's src-only PR in good order.
+    needs nothing said: a returning contributor's PR in good order.
     A red `check` is read out on a draft as on any other."""
     pr = settled(n)
     labels = {l["name"] for l in pr["labels"]}
@@ -452,17 +310,8 @@ def note(n, credited=False):
         if pr["mergeable"] is False:
             said.append(CONFLICT)
             speak = True
-        elif up := brought_up_to_date(pr):
-            said.append(UPDATED.format(sha=up))
-            speak = True
-        # from the files, not the src-only label: pr.yml may not have set it yet (tidy gets here too)
-        out = sorted({f["filename"] for f in changed(n) if not f["filename"].startswith(("src/", "brain/"))})
-        if not out:
-            said.append(DRAFT if pr["draft"] else AUTO)
-        else:
-            said.append(HUMAN.format(paths=", ".join(f"`{p}`" for p in out[:3]) + (" and more" if out[3:] else "")))
-            speak = True
-            ask_review(pr)
+        said.append(DRAFT if pr["draft"] else REVIEW)
+        ask_review(pr)
         if shared := overlaps(pr):
             said += shared
             speak = True
@@ -474,23 +323,10 @@ def note(n, credited=False):
 
 
 def tidy():
-    claims()
     for p in open_prs():
         # main moved: what his note says of every open PR (conflicts, how far
         # behind a red one is) may have changed. note() is silent where it has not.
         note(p["number"])
-        pr = settled(p["number"])
-        if pr["mergeable"] is False or pr["draft"] or "src-only" not in {l["name"] for l in pr["labels"]} \
-                or brought_up_to_date(pr):
-            continue
-        runs = api(f"commits/{pr['head']['sha']}/check-runs?check_name=check")["check_runs"]
-        # only a red one: a green or running one merges as it is, and a second
-        # CI run for every PR on every merge would hold them all up
-        if runs and runs[0]["conclusion"] == "failure" and behind(pr):
-            try:
-                write(f"pulls/{pr['number']}/update-branch", "PUT", expected_head_sha=pr["head"]["sha"])
-            except Refused as e:  # a fork that does not let maintainers push
-                print(e)
 
 
 def checked(sha):
@@ -523,6 +359,8 @@ def sh(*cmd, check=True):
 # each check of the audit, and the line it prints once it has judged src/
 JUDGES = ((["tools/match.py"], r"\d+/\d+ bytes matched, \d+ function\(s\) differ"),
           (["make", "-s", "check"], r"\d+ functions match the manifest, \d+ differ"))
+# EXE= so that the build's own exe is read, whatever $EXE says
+GOG_JUDGE = (["make", "-s", "match", "VERSION=gog", "EXE="], r"GOG: \d+/\d+ bytes matched, \d+ function\(s\) differ")
 
 
 def audit():
@@ -536,17 +374,21 @@ def audit():
     if any(s["context"] == "exe" for s in api(f"commits/{sha}/statuses?per_page=100")):
         print(f"alfred: {sha[:7]} is already audited")
         return
-    log, ok, verdict = [], True, ""
-    for cmd, judged in JUDGES:
+    gog = (ROOT / "orig/LEGOBatmanGOG.exe").exists()
+    log = [] if gog else ["GOG's build: not judged, there is no orig/LEGOBatmanGOG.exe"]
+    verdict, failed = "", ""
+    for cmd, judged in JUDGES + ((GOG_JUDGE,) if gog else ()):
         r = sh(*cmd, check=False)
         lines = (r.stdout + r.stderr).strip().splitlines() or ["(no output)"]
         last = next((l for l in lines if re.match(judged, l)), None)
         if last is None:
             sys.exit(f"alfred: {' '.join(cmd)} judged nothing (exit {r.returncode}), so I post nothing: {lines[-1]}")
         verdict = verdict or last
-        ok = ok and r.returncode == 0
+        if r.returncode:
+            failed = failed or last
         log += [f"$ {' '.join(cmd)}  (exit {r.returncode})"]
-        log += [l for l in lines if re.match(r"(DIFF|MISS|LINT|DUP|LAYOUT|STALE)\b", l)][:40] + [last]
+        log += [l for l in lines if re.match(r"(DIFF|MISS|LINT|DUP|LAYOUT|STALE|WRONG|VTABLE|GAP)\b", l)][:40] + [last]
+    ok, verdict = not failed, failed or verdict
     log = "\n".join(log)
     print(log)
     sha7 = sha[:7]
@@ -603,19 +445,19 @@ def main(argv):
     global DRY
     DRY = "--dry" in argv
     argv = [a for a in argv if a != "--dry"]
-    if not argv or argv[0] not in ("note", "claim", "claims", "tidy", "credit", "checked", "audit", "token") or \
-            len(argv) != 1 + (argv[0] in ("note", "claim", "credit", "checked")):
+    if not argv or argv[0] not in ("note", "tidy", "credit", "checked", "audit", "token") or \
+            len(argv) != 1 + (argv[0] in ("note", "credit", "checked")):
         sys.exit(__doc__)
     if not os.environ.get("GH_TOKEN"):
         os.environ["GH_TOKEN"] = token()
     if argv[0] == "token":
         print(os.environ["GH_TOKEN"])
-    elif argv[0] in ("note", "claim"):
-        {"note": note, "claim": claim}[argv[0]](int(argv[1]))
+    elif argv[0] == "note":
+        note(int(argv[1]))
     elif argv[0] in ("credit", "checked"):
         {"credit": credit, "checked": checked}[argv[0]](argv[1])
     else:
-        {"claims": claims, "tidy": tidy, "audit": audit}[argv[0]]()
+        {"tidy": tidy, "audit": audit}[argv[0]]()
 
 
 if __name__ == "__main__":

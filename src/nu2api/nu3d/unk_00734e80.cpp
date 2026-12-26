@@ -38,9 +38,9 @@
 
 #include "numtl.h"
 
+#include "../../batman/pc/d3dCore.h"
 #include "numainfilter_gen_unk_api.h"
 #include "unk_007040c0_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 typedef struct QFntFile_s {
   u8 pad0[6];
@@ -853,9 +853,10 @@ static void drawSceneSphere(PortalScene *scene, i32 sphere_index) {
   }
 }
 
-NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum, i16 room_id);
+NUPORTAL_FRUSTUM *buildFrustrum(nuvec_s *minimum, nuvec_s *maximum,
+                                i16 room_id);
 NUPORTAL_FRUSTUM *copyFrustrum(NUPORTAL_FRUSTUM *source);
-void computePortalExtents(NUPORTAL *portal, NUVEC *maximum, NUVEC *minimum);
+void computePortalExtents(NUPORTAL *portal, nuvec_s *maximum, nuvec_s *minimum);
 NUPORTAL_FRUSTUM *allocateFrustrum(i32 plane_count);
 void transposeClipPlanes(NUPORTAL_FRUSTUM *frustum);
 extern NUMTX NuPortalLocalView;
@@ -1401,10 +1402,10 @@ struct Unk00731b70Dl {
   u32 local_state; // 0x80
 };
 struct Unk00731b70Scene {
-  u32 *tids;             // 0x00
-  i32 ntex;              // 0x04
-  NUNATIVETEX **texs;    // 0x08
-  u32 *mtls;             // 0x0c
+  u32 *tids;          // 0x00
+  i32 ntex;           // 0x04
+  NUNATIVETEX **texs; // 0x08
+  u32 *mtls;          // 0x0c
   char pad10[0x40 - 0x10];
   u32 f40, f44;
   char pad48[0x60 - 0x48];
@@ -1852,6 +1853,9 @@ extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf,
   DAT_00adf6d4 = i;
   return obj;
 }
+
+// FUNCTION: LEGOBATMAN 0x00732690
+void NuHGobjDestroy(void *obj) { NuGScnRemove((Unk007325c0Obj *)obj); }
 
 // FUNCTION: LEGOBATMAN 0x007326a0
 Unk00731b70Scene *FUN_007326a0(u32 *data) {
@@ -3557,6 +3561,13 @@ Unk00734f40Obj::Unk00734f40Obj() : flag(0) {
   fb8 = 1.0f;
 }
 
+struct Unk00734f80Obj : Unk7386c0 {
+  void Release();
+};
+
+// FUNCTION: LEGOBATMAN 0x00734f80
+void Unk00734f80Obj::Release() { Unk7386c0::Release(); }
+
 // FUNCTION: LEGOBATMAN 0x00734f90
 void FUN_00734f90(Unk007325c0Obj **obj) {
   NuErrorUnk006fced0();
@@ -3850,6 +3861,11 @@ struct DynLight738df0 {
 };
 extern DynLight738df0 g_dynamicLights[20];
 extern char g_dynamicLightUsed[20];
+
+struct Cam00705500;
+
+// FUNCTION: LEGOBATMAN 0x00735140
+extern "C" Cam00705500 *FUN_00735140(void) { return NuDynamicLightAlloc(); }
 
 // FUNCTION: LEGOBATMAN 0x00735150
 void FUN_00735150(DynLight738df0 *light) {
@@ -5083,7 +5099,9 @@ struct NuDeferredFilterBase7386e0 : NuPostFilterBase {
   f32 f3c;
   u8 pad40[0x54 - 0x40];
 };
-struct NuDeferredFilter : NuDeferredFilterBase7386e0 {};
+struct NuDeferredFilter : NuDeferredFilterBase7386e0 {
+  virtual void destroyTextureResources();
+};
 struct Unk897c70Filter : NuPostFilterBase {
   u8 pad08[0x10 - 0x8];
 };
@@ -7022,7 +7040,6 @@ struct Unk006f5070List;
 struct Unk006f5070State;
 struct Unk728050Obj;
 
-void FUN_006f4d60(PartList_s *list_in, void *global_in);
 void Unk_006f5070(Unk006f5070List *list, Unk006f5070State *src);
 void FUN_00703f10(char *a);
 void WindShear(NUMTX *output, NUMTX *input, i32 wind_scale, i32 wind_speed);
@@ -8063,7 +8080,7 @@ extern void *g_nutex_029dcbec;
 extern void *g_nutex_029dcbf0;
 
 // Stand-in for 0x006fe540 (lives in numainfilter_gen_unk.cpp): gives
-// FUN_0073b9c0 its register convention.
+// 0x0073b9c0 its register convention.
 static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
   if (shaders != 0) {
     if (g_nutex_029dcbec != shaders->vertex) {

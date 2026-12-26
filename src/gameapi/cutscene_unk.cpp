@@ -549,6 +549,7 @@ void CS_nextcutscene_inplayablelevel(NUFPAR *parser) {
 }
 
 #include "../batman/leveldata_unk.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca8b4
 extern LEVELDATA *g_unk00aca8b4;
@@ -1849,7 +1850,6 @@ static f32 g_unk00acb734;
 static f32 g_unk00acb730;
 void SetLevelLights(void *set, f32 scale);
 void NuGCutSceneSysRender(i32 paused);
-void FUN_006f04f0(void *scene);
 
 struct CutDrawWorld {
   u8 pad0[0x12c];
@@ -1893,7 +1893,7 @@ void FUN_0061b7f0(char *w) {
   NuGCutSceneSysRender(Paused);
   if (g_unk00acb798 != 0 && world->current_gscn != NULL) {
     SetLevelLights(world->rtl_set, 1.0f);
-    FUN_006f04f0(world->current_gscn);
+    FUN_006f04f0((NUGSCN_s *)world->current_gscn);
   }
 }
 
@@ -3451,7 +3451,6 @@ struct CutsceneOwner_s {
   CutsceneEntry_s *entries;
   i32 count;
 };
-void FUN_00732690(void *p);
 
 // FUNCTION: LEGOBATMAN 0x0061e000
 i32 FUN_0061e000(CutsceneOwner_s *o, i32 id) {
@@ -3466,7 +3465,7 @@ i32 FUN_0061e000(CutsceneOwner_s *o, i32 id) {
 // FUNCTION: LEGOBATMAN 0x0061e040
 void FUN_0061e040(CutsceneOwner_s *o) {
   for (i32 i = 0; i < o->count; i++) {
-    FUN_00732690(o->entries[i].ptr);
+    NuHGobjDestroy(o->entries[i].ptr);
   }
 }
 

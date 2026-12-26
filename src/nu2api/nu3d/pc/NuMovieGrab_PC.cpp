@@ -10,18 +10,18 @@
 #include <stdio.h>
 
 #include "../../../batman/cnuconsole_unk_api.h"
+#include "../../../batman/pc/d3dCore.h"
 #include "../../nucore/numem_unk_api.h"
 #include "../../nucore/nupad_gen_api.h"
 #include "../../nucore/pc/nufile_pc_api.h"
 #include "../../numath/nuvec_unk_api.h"
 #include "../nucamera_gen_api.h"
-#include "../numtl_unk_api.h"
-#include "../unk_00528e10_api.h"
-#include "nutex_pc_api.h"
-#include "../../../batman/pc/d3dCore.h"
-#include "../nutex.h"
 #include "../numoviegrab.h"
+#include "../numtl_unk_api.h"
+#include "../nutex.h"
+#include "../unk_00528e10_api.h"
 #include "effectsurface.h"
+#include "nutex_pc_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006e8f20
 i32 NuInstSurfGeom::DestroyPS() {
@@ -742,35 +742,24 @@ i32 NuMovieGrabGetFrame(numoviegrabinfo_s *info) {
 }
 
 // TCS layout, from saga-pc nu2api/nustencilshadows_PC.h
-struct PC_HG_SHADOW_STATE { // size 0x10
+// (there the colour follows in the same struct; here it is its own variable)
+union PC_HG_SHADOW_STATE { // size 0xc
 
-  union { // size 0xc
+  struct {      // size 0xc
+    i32 state0; // 0x0
+    i32 state1; // 0x4
+    i32 state2; // 0x8
+  };
 
-    struct {      // size 0xc
-      i32 state0; // 0x0
-      i32 state1; // 0x4
-      i32 state2; // 0x8
-    };
-
-    NUVEC direction;
-  }; // 0x0
-
-  union { // size 0x4
-
-    struct {            // size 0x4
-      u8 unknown_0c[3]; // 0xc
-      i8 state_byte;    // 0xf
-    };
-
-    u32 packed_colour;
-  }; // 0xc
+  NUVEC direction;
 };
 
 extern f32 PCShadowFarValue;
 
 extern f32 PCShadowNearValue;
 
-extern struct PC_HG_SHADOW_STATE PCShadowState;
+extern union PC_HG_SHADOW_STATE PCShadowState;
+extern u32 g_rndr_299658c;
 
 // FUNCTION: LEGOBATMAN 0x006ea3d0
 void Unk_006ea3d0(void) {}
@@ -900,8 +889,7 @@ void NuRndrShadowDirCol(const NUVEC *direction, u32 colour, f32 near_distance,
   PCShadowState.direction = *direction;
   PCShadowNearValue = near_distance;
   PCShadowFarValue = far_distance;
-  PCShadowState.packed_colour =
-      ((colour >> 1) & 0x007f7f7fu) + (colour & 0xff000000u) * 2u;
+  g_rndr_299658c = ((colour >> 1) & 0x007f7f7fu) + (colour & 0xff000000u) * 2u;
 }
 
 #include "../../numath/numtx.h"
@@ -1100,6 +1088,15 @@ void MovieReleaseTextureAndFinish() {
 // FUNCTION: LEGOBATMAN 0x006eab80
 void FUN_006eab80(i32 v) { g_unk029dcc50 = v; }
 
+// FUNCTION: LEGOBATMAN 0x006eab90
+void Unk_006eab90(void) { Unk_006e40d0(); }
+
+// FUNCTION: LEGOBATMAN 0x006eaba0
+void Unk_006eaba0(void) { Unk_006e40d0(); }
+
+// FUNCTION: LEGOBATMAN 0x006eabb0
+void Unk_006eabb0(void) { Unk_006e40d0(); }
+
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006eabc0
@@ -1115,7 +1112,7 @@ void PCEnqueueHierarchyShadowGroup(NUMTX *matrix, void *ellipse,
   PCShadowPackets[PCShadowPacketCount].state0 = PCShadowState.state0;
   PCShadowPackets[PCShadowPacketCount].state1 = PCShadowState.state1;
   PCShadowPackets[PCShadowPacketCount].state2 = PCShadowState.state2;
-  PCShadowPackets[PCShadowPacketCount].state_byte = PCShadowState.state_byte;
+  PCShadowPackets[PCShadowPacketCount].state_byte = ((i8 *)&g_rndr_299658c)[3];
   PCShadowPackets[PCShadowPacketCount].matrix = *matrix;
   PCShadowPackets[PCShadowPacketCount].ellipse = ellipse;
   PCShadowPackets[PCShadowPacketCount].ellipse_count = (u8)ellipse_count;

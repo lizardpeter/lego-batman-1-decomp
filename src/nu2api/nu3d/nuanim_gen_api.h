@@ -3,6 +3,8 @@
 
 #include "../nucore/common.h"
 
+struct nuinstanim_s;
+struct nugscn_s;
 struct ANI3_BUFFER;
 struct ANI3_JOINT;
 struct GScnEndFrameView;
@@ -23,8 +25,8 @@ struct vufnt_s;
 
 void FUN_0070b740(u32 *a, u32 param, u32);
 extern "C" f32 NuAnimEndFrameOld(void *animation_data);
-f32 NuGScnInstanceAnimEndFrame(GScnEndFrameView *scene,
-                               InstAnimEndFrameView *animation_instance);
+f32 NuGScnInstanceAnimEndFrame(nugscn_s *scene,
+                               nuinstanim_s *animation_instance);
 i32 FUN_0070c860(ani3_playheader_s *anim, f32 frame, ANI3_BUFFER *buffer,
                  i32 joint_count, i32 first_joint, void *object);
 i32 FUN_0070d900(ani3_playheader_s *anim, f32 frame, ANI3_BUFFER *buffer,

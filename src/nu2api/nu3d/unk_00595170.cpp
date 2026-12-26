@@ -9,6 +9,7 @@
 #include "../nucore/nuheap_unk_api.h"
 #include "nucamera_gen_api.h"
 #include "nuspecial_unk_api.h"
+#include "nutexanm_gen_api.h"
 #include "unk_006f3b70_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -97,7 +98,6 @@ struct Unk005951e0Obj {
 };
 
 void NuCameraDestroy(NUCAMERA *camera);
-void NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuSpecialConstAlpha(i32 enabled, f32 alpha);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);

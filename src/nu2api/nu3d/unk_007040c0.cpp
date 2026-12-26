@@ -16,15 +16,15 @@
 #include "nucamera.h"
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
 #include "numtl_unk_api.h"
+#include "nutex.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
-#include "../../batman/pc/d3dCore.h"
-#include "nutex.h"
 
 extern "C" f32 NuFsqrt(f32 f);
 

@@ -14,12 +14,12 @@
 #include "../../nu2api/nu3d/numtl.h"
 #include "../../nu2api/nu3d/numtl_unk_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nuvp_unk_api.h"
 #include "../unk_004aed90_api.h"
 #include "../unk_005262c0_api.h"
 #include "d3dCore.h"
-#include "../../nu2api/nucore/numem_unk_api.h"
 
 struct CURSORTEX_s {
   u8 pad0[0x74];
@@ -244,7 +244,7 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
   case WM_CLOSE:
     g_unk00ad31bc = 1;
     FUN_00527f00();
-    _exit(0);
+    exit(0);
   case WM_ACTIVATEAPP:
     if (wparam == 0) {
       wparam = 0;

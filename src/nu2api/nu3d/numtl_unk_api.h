@@ -39,3 +39,4 @@ extern "C" void NuGScnRemove(Unk007325c0Obj *obj);
 i32 FUN_007284b0(i32 a, i32 b);
 i32 FUN_006f0520(variptr_u *cursor, variptr_u end, i32 file, void *a4,
                  Unk6f0520Scene *scene);
+void FUN_006f04f0(struct NUGSCN_s *scene);

@@ -9,11 +9,11 @@
 #include "../numath/nuvec.h"
 
 #include "../../batman/cnuconsole_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
-#include "pc/nutex_pc_api.h"
 #include "../../batman/pc/d3dCore.h"
-#include "nutex.h"
 #include "../nucore/numem_unk_api.h"
+#include "../numath/nuvec_unk_api.h"
+#include "nutex.h"
+#include "pc/nutex_pc_api.h"
 
 struct Unk006fe540Shaders {
   void *vertex;
@@ -83,9 +83,9 @@ struct NuProcessColourFilterGen : NuPostFilterGen {
   virtual void destroyTextureResources();
   virtual void render();
 
-  const f32 *constants;              // 0x0c, two float4
-  nueffecttex_s *texture;            // 0x10
-  bool b14;                          // 0x14
+  const f32 *constants;   // 0x0c, two float4
+  nueffecttex_s *texture; // 0x10
+  bool b14;               // 0x14
 };
 
 // FUNCTION: LEGOBATMAN 0x00701e40
@@ -105,7 +105,7 @@ u8 *__stdcall NuProcessColourBuildGradient(i32 width, i32 height) {
   for (i32 j = 0; j < height; j++) {
     f32 v = (f32)j / (f32)(height - 1);
     v = (v - 0.5) / 0.3606737554073334;
-    v = (f32)log((f64)v);
+    v = (f32)exp((f64)v);
     f32 g = 1.0f / v;
     for (i32 i = 0; i < width; i++) {
       f32 u = (f32)i / (f32)(width - 1);

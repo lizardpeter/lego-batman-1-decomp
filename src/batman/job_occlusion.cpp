@@ -7,6 +7,7 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #pragma optimize("", off)
+#pragma inline_depth(0)
 
 // FUNCTION: LEGOBATMAN 0x0073bd30
 void JobOccVec4Set(float *v, float x, float y, float z, float w) {
@@ -266,9 +267,6 @@ int JobOccUnk0073c770(JobOccVec **out, JobOccSrc *src, const float *m) {
   return item - culled;
 }
 
-void __stdcall vector_constructor_iterator(void *p, unsigned int size,
-                                           int count, void *ctor);
-void JobOccVecCtorFn(void);
 // Tests the 8 corners of a box (item origin + cube corners * item extent)
 // projected with m against the clip box and the per-entry rectangles in buf
 // (0x60 each).
@@ -277,16 +275,14 @@ unsigned char JobOccUnk0073c1f0(const float *item, const float *m, void *buf,
                                 unsigned int count) {
   const float *a = item;
   const float *b = item + 4;
-  JobOccVecB vecs[8];
+  JobOccVec vecs[8];
   JobOccVecSet lo;
   JobOccVecSet hi;
-  vector_constructor_iterator(vecs, 0x10, 8, (void *)JobOccVecCtorFn);
   lo.Unk00404420(g_unk00851120, g_unk00851120, g_unk00851120, 1.0f);
   hi.Unk00404420(g_unk00854238, g_unk00854238, g_unk00854238, 1.0f);
   for (unsigned int i = 0; i < 8; i++) {
-    ((JobOccVec *)&vecs[i])
-        ->Set(((JobOccVecHolder *)&g_jobOccCube[i])->Mul(b).v);
-    ((JobOccVec *)&vecs[i])->Add(a);
+    vecs[i].Set(((JobOccVecHolder *)&g_jobOccCube[i])->Mul(b).v);
+    vecs[i].Add(a);
     vecs[i].v[3] = 1.0f;
     JobOccProject((JobOccVec *)&vecs[i], m);
     ((VuVec *)&lo)->Min((VuVec &)vecs[i]);
@@ -391,6 +387,7 @@ void JobOccRun(JobOccJob *job) {
 }
 
 // Empty functions at the end of the TU's address neighbourhood.
+#pragma inline_depth()
 #pragma optimize("", on)
 // FUNCTION: LEGOBATMAN 0x0073c8fa
 void Unk_0073c8fa() {}

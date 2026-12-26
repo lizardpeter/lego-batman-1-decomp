@@ -16,18 +16,18 @@
 #include <string.h>
 
 #include "../../../batman/cnuconsole_unk_api.h"
+#include "../../../batman/pc/d3dCore.h"
 #include "../../nucore/numem_unk_api.h"
 #include "../../nucore/nupad_gen_api.h"
 #include "../../nucore/pc/nufile_pc_api.h"
 #include "../../numath/nuvec4_unk_api.h"
 #include "../../numath/nuvec_unk_api.h"
 #include "../../nuwin32/d3dCalls_unk_api.h"
-#include "../nutex.h"
 #include "../numtl_unk_api.h"
 #include "../nuspecial_unk_api.h"
+#include "../nutex.h"
 #include "../unk_00528e10_api.h"
 #include "../unk_0069c950_api.h"
-#include "../../../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006e42b0
@@ -469,6 +469,7 @@ i32 Unk_006e47d0(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x006e47e0
 i32 Unk_006e47e0(void) { return 0; }
 
+struct nueffecttex_s;
 // FUNCTION: LEGOBATMAN 0x006e47f0
 extern "C" void NuEffectTexDestroy(nueffecttex_s *t) {
   if (t == 0) {
@@ -2168,11 +2169,20 @@ void _NuWaterPrepareVertexData(i32 unused, WaterGeom *geom,
   NudxFw_D3DEndCriticalSection();
 }
 
+// FUNCTION: LEGOBATMAN 0x006e6f90
+void Unk_006e6f90(void) { Unk_006e40e0(); }
+
 // FUNCTION: LEGOBATMAN 0x006e6fa0
 void NuTexUnk006e6fa0(float f) { NuShaderObjectBaseSetWaterSpeed(f); }
 
 // FUNCTION: LEGOBATMAN 0x006e6fb0
 void Unk_006e6fb0(void) {}
+
+// FUNCTION: LEGOBATMAN 0x006e6fc0
+void FUN_006e6fc0(void) { Unk_006e40e0(); }
+
+// FUNCTION: LEGOBATMAN 0x006e6fd0
+void Unk_006e6fd0(void) { Unk_006e40e0(); }
 
 extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count);
@@ -2527,6 +2537,9 @@ typedef struct vufnt_s VUFNT;
 
 // FUNCTION: LEGOBATMAN 0x006e7580
 void Unk_006e7580(i32 mode, u32 arg) { FUN_006e5bb0(mode, arg); }
+
+// FUNCTION: LEGOBATMAN 0x006e75a0
+void Unk_006e75a0(void) { Unk_006e40d0(); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp

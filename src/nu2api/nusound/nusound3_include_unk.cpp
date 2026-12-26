@@ -701,7 +701,7 @@ void GameCam_Reset(CamResetView *cam) {
   cam->f1e8 = 0.0f;
   cam->f1f4 = 0.0f;
   cam->f1f0 = 0.0f;
-  CamResetFloats_005a1720(cam);
+  CamResetFloats_005a1720((GAMECAMERA_s *)cam);
   FUN_00616390();
 }
 

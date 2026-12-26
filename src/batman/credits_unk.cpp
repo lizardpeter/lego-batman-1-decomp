@@ -14,9 +14,9 @@
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
 #include "interactivedisplay.h"
+#include "interactivedisplaymanager.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
-#include "interactivedisplaymanager.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
@@ -40,6 +40,7 @@
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -51,6 +52,7 @@
 #include "hub_unk_api.h"
 #include "levels_unk_api.h"
 #include "nuwin32_unk_api.h"
+#include "pc/d3dCore.h"
 #include "pc/nusound_api.h"
 #include "players_unk_api.h"
 #include "text_unk_api.h"
@@ -59,7 +61,6 @@
 #include "unk_004fbc90_api.h"
 #include "unk_0051e910_api.h"
 #include "unk_005be5b0_api.h"
-#include "pc/d3dCore.h"
 
 struct MISSIONDATA;
 
@@ -1608,7 +1609,6 @@ void APIResetCharacterRemap(void);
 void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
                              VARIPTR *buf, VARIPTR *buf_end, i32 area_models,
                              i32 area, void *a, void *b);
-void FUN_00732690(void *p);
 void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end);
 void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode);
 void SetupWorldBuffers(i32 size, i32 mode);
@@ -1725,7 +1725,7 @@ void LoadAreaData(bgprocinfo_s *) {
              g_unk00a94740->count > 0) {
         g_unk00a958bc.void_ptr =
             g_unk00a94740->entries[g_unk00a94740->count - 1].ptr;
-        FUN_00732690(g_unk00a94740->entries[g_unk00a94740->count - 1].ptr);
+        NuHGobjDestroy(g_unk00a94740->entries[g_unk00a94740->count - 1].ptr);
         g_unk00a94740
             ->remap[g_unk00a94740->entries[g_unk00a94740->count - 1].id] = -1;
         g_unk00a94740->count--;
@@ -2353,11 +2353,11 @@ void FixUpLevels(void) {
         music_man.GetTrackHandle(2, "titles");
     TITLES_LDATA->music_tracks[2][0] = TITLES_LDATA->music_tracks[2][1] =
         music_man.GetTrackHandle(0x20, "titles");
-    TitleSeqTracks[1] = TitleSeqTracks[0] =
+    TitleSeqTracks[0] = TitleSeqTracks[1] =
         music_man.GetTrackHandle(1, "title_seq");
-    TitleSeqTracks[3] = TitleSeqTracks[2] =
+    TitleSeqTracks[2] = TitleSeqTracks[3] =
         music_man.GetTrackHandle(2, "title_seq");
-    TitleSeqTracks[5] = TitleSeqTracks[4] =
+    TitleSeqTracks[4] = TitleSeqTracks[5] =
         music_man.GetTrackHandle(0x20, "title_seq");
   }
   level = Level_FindByName("status", 0);
@@ -2384,8 +2384,8 @@ void FixUpLevels(void) {
   BatcaveLevels[3] = Level_FindByName("batcave_d", 0);
   BatcaveLevels[4] = Level_FindByName("batcave_e", 0);
   BatcaveLevels[5] = Level_FindByName("batcave_f", 0);
-  BatcaveLevelA = BatcaveLevels[0];
   BatcaveLevelE = BatcaveLevels[4];
+  BatcaveLevelA = BatcaveLevels[0];
   level = LDataList;
   for (index = 0; index < LEVELCOUNT; ++index, ++level) {
     if ((level->flags & 0x1000000) != 0) {
@@ -3403,7 +3403,8 @@ void FUN_004abac0(i32 area, i32 flag) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004abc30
-void FUN_004abc30(char *edi, char *esi, i32 flag) {
+void FUN_004abc30(CreditsObj_s *edi_, char *esi, i32 flag) {
+  char *edi = (char *)edi_;
   i32 idx;
   if (edi == 0)
     return;
@@ -3444,7 +3445,7 @@ void FUN_004abc30(char *edi, char *esi, i32 flag) {
 void CreditsObjRelease(CreditsObj_s *obj) {
   FUN_00644650(obj);
   if (obj != 0) {
-    FUN_004abc30((char *)obj, (char *)obj->p134, 0);
+    FUN_004abc30(obj, (char *)obj->p134, 0);
   }
   FUN_005edce0(obj);
 }
@@ -3695,7 +3696,6 @@ void NuFrameBegin(void);
 f32 NuFrameEnd(void);
 void NuSound3Update();
 void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta);
-i32 NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 void SetQFont2D();
 void LevelStreaming_DrawDebugText(int idx, float time);

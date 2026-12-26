@@ -522,6 +522,8 @@ HLSLShaderBuilder *Unk_HLSLShaderBuilderUser(VirtualStackAllocator &memory) {
 }
 #pragma inline_depth()
 
+// SYNTHETIC: LEGOBATMAN 0x00694a60 HLSLShaderBuilder::~HLSLShaderBuilder
+
 // FUNCTION: LEGOBATMAN 0x00694a70
 i32 Unk_00694a70_s::Get() { return value >= 0; }
 

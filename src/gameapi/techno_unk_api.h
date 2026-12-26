@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct nuvec_s;
 struct GRAPPLE_s;
 struct GameObject_s;
 struct GrappleMoveObj;
@@ -24,6 +25,6 @@ void Grapple_MoveObject(GrappleMoveObj *obj);
 i32 FUN_005adc70(char *self);
 void Techno_SetUnk15c2(TechnoView_005ade50 *t);
 i32 Unk_005ade70(Unk005ade70 *o, f32 *out);
-void FUN_005adeb0(char *o, f32 *out);
+void FUN_005adeb0(char *o, nuvec_s *out);
 i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
                         GameObject_s **operator_object);

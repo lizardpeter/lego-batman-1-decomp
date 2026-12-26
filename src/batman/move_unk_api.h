@@ -50,7 +50,7 @@ u32 Jump_CheckFlags(FlagView *o);
 void Jump_CalcLaunchVel(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav);
 void Unk4c51b0_Clear(Unk4c51b0 *p);
 void FUN_004c51e0(Unk4c51e0 *p);
-void FUN_004c52d0(Unk4c52d0 *p);
+void FUN_004c52d0(GameObject_s *p);
 void Unk_ResetJumpCamera(Unk4c6980Obj *obj, i32);
 void ForceLightning_Origin(Unk4c6e90Obj *obj, f32 *out, f32 *p);
 void FUN_004c6fa0(Unk4c6fa0Obj *obj, i32 arg);

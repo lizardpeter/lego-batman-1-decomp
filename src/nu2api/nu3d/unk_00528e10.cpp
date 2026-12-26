@@ -12,15 +12,15 @@
 
 #include "../../batman/cd3dinput.h"
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../../batman/unk_004091a0_api.h"
 #include "../numath/nutrig_gen_api.h"
 #include "nuanim_gen_api.h"
 #include "nurndrstat_android_unk_api.h"
 #include "nuspecial_unk_api.h"
+#include "pc/effectsurface.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_00734e80_api.h"
-#include "../../batman/pc/d3dCore.h"
-#include "pc/effectsurface.h"
 
 // FUNCTION: LEGOBATMAN 0x00528e10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -617,6 +617,15 @@ i32 FUN_00529bb0(void) {
 // FUNCTION: LEGOBATMAN 0x00529bc0
 extern "C" i32 NudxInput_SetMouseExclusive(i32 value) {
   return d3dInput.SetMouseExclusive(value);
+}
+
+void Unk_0051fd20(void);
+
+// FUNCTION: LEGOBATMAN 0x00529bd0
+i32 Unk_00529bd0(void) {
+  d3dCore.FUN_0052e170(0, 0, 0, 0);
+  Unk_0051fd20();
+  return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00529bf0

@@ -23,6 +23,15 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "pc/d3dCore.h"
 
+// The C++ overload <wchar.h> defines inline.
+// SYNTHETIC: LEGOBATMAN 0x0051c690 wcsstr
+
+// FUNCTION: LEGOBATMAN 0x0051c6a0
+void Unk_0051c6a0(void) {}
+
+// FUNCTION: LEGOBATMAN 0x0051c6b0
+void Unk_0051c6b0(void) {}
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0051c6c0
 static f32 NuFabs(f32 f);
@@ -1850,8 +1859,7 @@ void InputRemapClass::DebugSaveMappingAsText(char *dir,
     FILE *f;
     MakeControllerName(m->name, name);
     sprintf(path, "%s%s_v%d.txt", dir, name, m->key);
-    f = (FILE *)PcOpenPlatformFile(path, (const char *)0x851479, 0,
-                                   (const char *)0x864eb4);
+    f = (FILE *)PcOpenPlatformFile(path, "", 0, "w");
     if (f != 0) {
       DebugGenMappingText(text, m);
       i32 len = NuStrLen(text);
@@ -5007,6 +5015,9 @@ void PCSettingsManager::xReadUseHiresPending(NUFPAR *parser) {
 void PCSettingsManager::xReadForceShaderModel(NUFPAR *parser) {
   g_PCSettings.force_shader_model = NuFParGetIntRDP(parser);
 }
+
+// FUNCTION: LEGOBATMAN 0x00524b60
+i32 Unk_00524b60(NUFPAR *parser) { return NuFParGetIntRDP(parser); }
 
 // Keeps the header-static copies above alive until their real callers are
 // matched.

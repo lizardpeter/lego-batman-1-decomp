@@ -9,9 +9,9 @@
 
 #include <stdarg.h>
 
+#include "../../batman/pc/d3dCore.h"
 #include "../nucore/pc/nufile_pc_api.h"
 #include "numainfilter_gen_unk_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 i32 Unk006fc180(i32 count, va_list shaders); // creates a program
 

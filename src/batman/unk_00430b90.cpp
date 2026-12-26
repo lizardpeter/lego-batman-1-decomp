@@ -360,7 +360,8 @@ extern f32 FRAMETIME;
 void Hint_SetComplete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x004317e0
-void FUN_004317e0(char *obj, f32 dt) {
+void FUN_004317e0(GameObject_s *obj_, f32 dt) {
+  char *obj = (char *)obj_;
   if (obj == 0)
     return;
   if (g_unk00960578 == -1)

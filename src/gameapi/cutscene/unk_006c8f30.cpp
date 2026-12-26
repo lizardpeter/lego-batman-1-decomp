@@ -275,6 +275,7 @@ struct Unk006c9390CutScene {
   u32 paused : 1;
 };
 
+struct instnugcutscene_s;
 // FUNCTION: LEGOBATMAN 0x006c9390
 extern "C" void instNuGCutScenePause(Unk006c9390CutScene *cutscene, i32 pause) {
   cutscene->paused = pause;

@@ -6,10 +6,10 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
-#include "nuvec4class.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
+#include "nuvec4class.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1135,7 +1135,7 @@ void TakeOverGameObject2(char *a, char *b, i32 c) {
       if (a[0x1414] & 0x10) {
         r = TakeOverStart_004a4750(a, b, c, 1);
       } else {
-        RegisterTakeOverObject(b);
+        RegisterTakeOverObject((GameObject_s *)b);
         r = TagCode((GameObject_s *)a, (GameObject_s *)b, 1, c, 1);
       }
       if (r == 2) {

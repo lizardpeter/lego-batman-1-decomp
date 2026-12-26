@@ -32,6 +32,7 @@ struct Unk4b5eb0View {
   u32 flags;
 };
 
+struct GAMECHARACTERDATA_s;
 // FUNCTION: LEGOBATMAN 0x004b5eb0
 i32 GetUnk4b5eb0Flag(Unk4b5eb0View *p) {
   if (p != 0)
@@ -98,7 +99,7 @@ extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour,
                                       nuvec_s *secondary);
 extern "C++" i32 rtlDynamicSetPos(i32 id, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x009caf2c
-extern i32 lightning_type;
+extern i32 g_unk009caf2c; // another lightning_type
 // GLOBAL: LEGOBATMAN 0x00941534
 extern f32 Unk941534;
 // GLOBAL: LEGOBATMAN 0x00941538
@@ -110,6 +111,7 @@ extern f32 Unk941540;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
+struct WORLDINFO_s;
 // FUNCTION: LEGOBATMAN 0x004b5f50
 // Force-lightning bolt between two points: dynamic light, laser, debris at
 // each end.
@@ -132,10 +134,10 @@ void FUN_004b5f50(WORLDINFO_s *world, Unk4b5f50Obj *obj, nuvec_s *a, nuvec_s *b,
   position.z = 0.5 * delta.z + obj->pos.z;
   rtlDynamicSetPos(obj->light, &position);
   if (prob == 0.0f || prob < 2.5f) {
-    NuLgtLaser(lightning_type, Unk941534, Unk941538, Unk94153c, a, &delta,
+    NuLgtLaser(g_unk009caf2c, Unk941534, Unk941538, Unk94153c, a, &delta,
                0xff00f000, Unk941540, radius);
   } else if ((f64)qrand() > (prob - 2.5) / 2.5 * 52428.8f) {
-    NuLgtLaser(lightning_type, Unk941534, Unk941538, Unk94153c, a, &delta,
+    NuLgtLaser(g_unk009caf2c, Unk941534, Unk941538, Unk94153c, a, &delta,
                0xff00f000, Unk941540, radius);
   }
   ray = delta;
@@ -307,7 +309,8 @@ extern i32 g_unk00960e8c;
 extern u32 g_unk009c61d4;
 
 // FUNCTION: LEGOBATMAN 0x004b6540
-void FUN_004b6540(Unk4b6540Obj *obj, i32 flag) {
+void FUN_004b6540(GameObject_s *obj_, i32 flag) {
+  Unk4b6540Obj *obj = (Unk4b6540Obj *)obj_;
   WORLDINFO_s *world;
   Unk4b6540Obj *best_target = 0;
   Unk4b6540Obj *target;

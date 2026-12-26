@@ -12,15 +12,17 @@
 #include <xutility>
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../../batman/unk_0051e910_api.h"
+#include "../nulgt_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../nuportal_unk_api.h"
 #include "nucamera_gen_api.h"
+#include "numainfilter_gen_unk_api.h"
 #include "numtl_unk_api.h"
 #include "nurndrstat_android_unk_api.h"
 #include "unk_00528e10_api.h"
 #include "unk_006f3b70_api.h"
-#include "../../batman/pc/d3dCore.h"
 
 struct nushaderprogram_s;
 
@@ -250,24 +252,10 @@ extern i32 g_unk029f3f80;
 // GLOBAL: LEGOBATMAN 0x029f3f84
 extern i32 g_unk029f3f84;
 
-i32 NuPostEffectIsInitialised(u32 mask);
-void NuPostEffectReset(void);
-void NuPostFiltersResetAll(void);
-void FUN_006ff1a0(i32 flag);
-void Unk_006ff500(Blk28 *src);
-void FilterParamsSet(FilterParamsSrc *s);
-void Unk_006ff540(Unk_006ff540Arg *a);
-void FUN_006ff600(i32 a, f32 b, f32 c, i32 d);
-void Unk_006ff660(i32 v);
-void FUN_006ff680(Unk6ff680Params *p);
 void SetUnk029f3e1c_v(i32 v);
-void FUN_006ff7c0(i32 final_pass);
 void Unk_006ede20(void);
 void FUN_00733f50(void);
 void Unk_ResetRndrState(void);
-void Unk_007207b0(void);
-void Unk_007207c0(void);
-void FUN_007216d0(void);
 void FUN_0052fef0();
 void FUN_00530350();
 i32 FUN_00531520(Unk_VtObj *o);
@@ -284,7 +272,6 @@ struct ShaderPair;
 void FUN_006ea9b0();
 void FUN_006f5590(void);
 void DrawBucketFlush_007330f0(i32 idx, u8 flag);
-bool IsUnk720790Positive(i32 index);
 
 static void Unk_006e40d0(...) {}
 

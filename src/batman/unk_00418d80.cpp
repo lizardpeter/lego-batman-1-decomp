@@ -590,8 +590,10 @@ void Unk_00419f70(void) {}
 // FUNCTION: LEGOBATMAN 0x00419f80
 void Unk_00419f80(void) {}
 
+struct GameObject_s;
 // FUNCTION: LEGOBATMAN 0x00419f90
-i32 FUN_00419f90(Unk00419f90Obj *o) {
+i32 FUN_00419f90(GameObject_s *o_) {
+  Unk00419f90Obj *o = (Unk00419f90Obj *)o_;
   if (o->f1325 != 0) {
     u16 a = o->f896;
     u16 b = o->f246;
@@ -1006,7 +1008,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     cam->mtx = cam->render_mtx;
     pNuCam->mtx = cam->render_mtx;
     NuCameraSet((nucamera_s *)pNuCam);
-    CamResetFloats_005a1720((CamResetView *)cam);
+    CamResetFloats_005a1720(cam);
     return;
   }
   if (g_unk009c5830 > 0) {
@@ -1643,7 +1645,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     if (g_unk00936144 > 1.0f) {
       g_unk00936144 = 1.0f;
     }
-    CamPadSway_005a1770((CamResetView *)cam);
+    CamPadSway_005a1770(cam);
     i32 matrices = 0;
     memset(&sum, 0, sizeof(sum));
     for (i = 0; i < 2; i++) {
@@ -1727,7 +1729,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     MakePlayPlanes((PlayCam *)cam);
     FUN_004199a0();
   } else {
-    CamResetFloats_005a1720((CamResetView *)cam);
+    CamResetFloats_005a1720(cam);
   }
 }
 

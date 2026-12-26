@@ -10,8 +10,8 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
-#include <string.h>
 #include "interactivedisplaymanager.h"
+#include <string.h>
 
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
@@ -22,9 +22,9 @@
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
+#include "pc/d3dCore.h"
 #include "unk_0051e910_api.h"
 #include "unk_005bd720_api.h"
-#include "pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -608,9 +608,9 @@ void FUN_004dd510(f32 y, f32 time, f32 limit, i32 flag, i32 show_hours) {
   Text3DEx(time_buf, 0.0f, y, 1.0f, scale, scale, scale, 0, 0xff, g, 0, 0x80);
   if (limit > 0.0f) {
     Text_MakeTime(limit, show_hours, 1, 1, time_buf);
-    NuStrCpy(text, (char *)0x854448);
+    NuStrCpy(text, "(");
     NuStrCat(text, time_buf);
-    NuStrCat(text, (char *)0x854444);
+    NuStrCat(text, ")");
     scale = g_unk00965308 * g_unk00851110;
     f32 x = flag == 0 ? -g_unk0094385c : g_unk0094385c;
     x += y;
@@ -662,9 +662,9 @@ static i32 FUN_004dd750(i32 source, i32 hide_target) {
     if (target > 0) {
       if (hide_target == 0) {
         Text_MakeScore(target, auxiliary);
-        NuStrCpy(text, (char *)0x854448);
+        NuStrCpy(text, "(");
         NuStrCat(text, auxiliary);
-        NuStrCat(text, (char *)0x854444);
+        NuStrCat(text, ")");
         f32 s = g_unk00965308 * g_unk00851110;
         Text3DEx(text, 0.0f, y + g_unk0094385c, 1.0f, s, s, s, 0, 255, 255, 255,
                  48);
@@ -1687,8 +1687,9 @@ extern f32 g_unk00ab0850;
 extern f32 g_unk008510d4;
 
 // FUNCTION: LEGOBATMAN 0x004e07b0
-void FUN_004e07b0(i16 *ids, u8 *flags, f32 *alphas, i32 count, void *normal,
-                  void *special) {
+void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count,
+                  void *normal, void *special) {
+  u8 *flags = (u8 *)flags_;
   i32 i = 0;
   i32 has_special = 0;
   f32 y;
@@ -1812,7 +1813,6 @@ extern i32 g_unk00b0bab8[];
 extern f32 FRAMETIME;
 extern f32 g_unk009cadec;
 extern i32 g_unk00a97cec;
-void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 void SetQFont2D(void);
 void FUN_0063e140(f32 a);
@@ -1838,6 +1838,7 @@ struct Unk004e0d90Player {
   u8 flags_1fc;
 };
 #include "../gameapi/gamepads_unk.h"
+#include "../nu2api/nu3d/nutexanm_gen_api.h"
 struct Unk004e0d90Level {
   char pad0[0x64];
   u32 flags; // 0x64

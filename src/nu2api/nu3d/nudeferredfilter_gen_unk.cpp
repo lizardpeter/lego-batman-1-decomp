@@ -6,15 +6,15 @@
 #include "../nucore/nuapi_unk.h"
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/pc/d3dCore.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
+#include "nutex.h"
+#include "pc/NuMovieGrab_PC_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
 #include "unk_007040c0_api.h"
-#include "../../batman/pc/d3dCore.h"
-#include "nutex.h"
-#include "pc/NuMovieGrab_PC_api.h"
 
 struct nushaderprogram_s;
 
@@ -53,6 +53,7 @@ struct NuDeferredFilterGen : NuPostFilterGen {
   virtual void destroyResources();
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
+  virtual void render();
   virtual void resetAll();
   virtual bool isEnabled();
   virtual void template_blurLuminanceMap(); // 9

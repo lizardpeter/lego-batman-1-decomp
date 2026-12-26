@@ -27,7 +27,7 @@ void FUN_0041e0c0(char *obj);
 void FUN_0041e3e0(void);
 void FUN_0041e4f0(char *obj);
 void ResetCharacterIdle(char *obj, i32 mode, i32 anim);
-void FUN_0041e930(char *obj);
+void FUN_0041e930(GameObject_s *obj);
 void TerrainPlayer(GameObject_s *obj);
 void FUN_00423780(char *obj, i32 flag);
 void FUN_00425ed0(i32 slot, CHARACTERMODEL_s *model, ANIMPACKET_s *packet,

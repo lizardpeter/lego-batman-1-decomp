@@ -10,9 +10,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
+#include "interactivedisplaymanager.h"
 #include "leveldata_unk.h"
 #include "windowoptions_unk.h"
-#include "interactivedisplaymanager.h"
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
@@ -28,6 +28,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "hub_unk_api.h"
 #include "levels_unk_api.h"
+#include "pc/d3dCore.h"
 #include "pcbatman_api.h"
 #include "players_unk_api.h"
 #include "shop_unk_api.h"
@@ -37,7 +38,6 @@
 #include "unk_0051e910_api.h"
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
-#include "pc/d3dCore.h"
 
 struct MISSIONDATA;
 
@@ -629,6 +629,11 @@ extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x009cadec
 extern f32 g_unk009cadec;
 
+void RestoreOptions(void);
+
+// FUNCTION: LEGOBATMAN 0x004b2a00
+void Unk_004b2a00(void) { RestoreOptions(); }
+
 // FUNCTION: LEGOBATMAN 0x004b2a10
 static i32 FUN_004b2a10(MENU *menu) {
   f32 music_volume;
@@ -735,7 +740,7 @@ void FUN_004b2d90(void) {
   SmartTextEx(
       TTab[g_unk009cd85c], v[1], v[0], 1.0f, 0.6f, 0.6f, 0.6f, 0, 0xff, 0xff,
       0xff, 1.0f, 1, 0, 0,
-      (u32)(i64)(g_unk009cadec * 128.0 * v[2] * g_unk009ca25c * g_unk009ca260));
+      (i32)(g_unk009cadec * 128.0 * v[2] * g_unk009ca25c * g_unk009ca260));
 }
 
 // from saga-pc legogame/menu.cpp
@@ -1198,6 +1203,11 @@ void FUN_004b3a40(MENU *) {
 extern i8 DropInConfigurationPlayer;
 
 extern f32 FRAMETIME;
+
+void PcControlDraw(void);
+
+// FUNCTION: LEGOBATMAN 0x004b3a70
+void Unk_004b3a70(void) { PcControlDraw(); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legogame/menu.cpp
@@ -1828,6 +1838,15 @@ void FUN_004b4c50(MENU *menu) {
     FUN_004efca0();
   }
 }
+
+void Hub_UpdateKit(void);
+void FUN_00497c60(MENU *menu);
+
+// FUNCTION: LEGOBATMAN 0x004b4db0
+void Unk_004b4db0(void) { Hub_UpdateKit(); }
+
+// FUNCTION: LEGOBATMAN 0x004b4dc0
+void Unk_004b4dc0(MENU *menu) { FUN_00497c60(menu); }
 
 // FUNCTION: LEGOBATMAN 0x004b4dd0
 void MenuDrawMiniKit(MENU *menu) {

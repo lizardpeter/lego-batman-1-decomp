@@ -39,6 +39,7 @@ extern "C" i32 NuPortalVisibility(PortalScene *scene);
 i32 FUN_00731760(Unk00731760Scene *scene, i32 id);
 i32 FUN_00731950(Unk00731950List *list, i32 tid);
 void NuTexDestroyId(i32 texture_id);
+void NuHGobjDestroy(void *obj);
 void FUN_007328a0(f32 *p, f32 r, i32 a, i32 b, i32 c, i32 d);
 void *FUN_00737650(u16 tag, Hdr00737650 **pp);
 extern "C" void NuAnimData2CalcMatrix(i32 a, i32 b, f32 c, numtx_s *d);
@@ -69,3 +70,4 @@ void NuQFntPrintEx(vufnt_s *font, i32 x, i32 y, i32 alignment,
                    const char *format, ...);
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u end, char *path);
 extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf, variptr_u end);
+extern "C" void NuGScnRndr(struct NUGSCN_s *scene);

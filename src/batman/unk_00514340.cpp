@@ -302,6 +302,12 @@ i32 ShopComputer::GetHighlightedMenuItemId() const {
   return GetUnk009ccbd4();
 }
 
+// FUNCTION: LEGOBATMAN 0x00514b60
+i32 Unk_00514b60(void) { return GetUnk009ccce8(); }
+
+// FUNCTION: LEGOBATMAN 0x00514b70
+i32 Unk_00514b70(void) { return FUN_004e5960(); }
+
 // FUNCTION: LEGOBATMAN 0x00514b80
 u8 ShopComputer::ScaledByte() const {
   f32 dummy = 0.0f;

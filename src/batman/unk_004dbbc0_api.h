@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct nuvec_s;
 struct HEARTPOS_s;
 struct PanelObjView_004dfc30;
 
@@ -17,7 +18,7 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
                   f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
                   HEARTPOS_s *slot_pointer);
 void DrawBossHitPoints(i32 a, i32 b);
-void FUN_004e07b0(i16 *ids, u8 *flags, f32 *alphas, i32 count, void *normal,
-                  void *special);
+void FUN_004e07b0(i16 *ids, nuvec_s *flags, f32 *alphas, i32 count,
+                  void *normal, void *special);
 void InitPanel(i32 flag);
 void DrawPanel(void);

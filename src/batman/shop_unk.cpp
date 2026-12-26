@@ -10,10 +10,10 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "interactivedisplaymanager.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
-#include "interactivedisplaymanager.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
@@ -34,21 +34,20 @@
 #include "unk_004dbbc0_api.h"
 #include "unk_005bd720_api.h"
 
-extern "C" void FUN_00691d10(i32 a, void *s);
-
-struct Unk004e5600AngVec {
+struct NUANGVEC {
   i32 x;
   i32 y;
   i32 z;
 };
+void NuMtxSetRotateXYZVU0(numtx_s *matrix, NUANGVEC *angles);
 
 // FUNCTION: LEGOBATMAN 0x004e5600
 static void FUN_004e5600(i32 matrix, i32 x, i32 y, i32 z) {
-  Unk004e5600AngVec angles;
+  NUANGVEC angles;
   angles.x = x;
   angles.y = y;
   angles.z = z;
-  FUN_00691d10(matrix, &angles);
+  NuMtxSetRotateXYZVU0((numtx_s *)matrix, &angles);
 }
 
 // Keeps FUN_004e5600 alive and static (its callers are not in this file).
@@ -503,8 +502,9 @@ static void Unk004e68c0() {
   }
 }
 
-extern "C" void FUN_00691d20(void *m, void *s);
+void NuMtxScaleVU0(numtx_s *matrix, nuvec_s *scale);
 
+#include "../nu2api/gamelib/crc_unk.h"
 #include "../nu2api/numath/nuvec.h"
 
 extern f32 g_unk00a96020;
@@ -581,12 +581,12 @@ static void FUN_004e6c90(void *sp, f32 *pos, f32 scale, f32 ypush, u16 xrot,
     r[0] = xrot;
     r[1] = yrot;
     r[2] = zrot;
-    FUN_00691d10((i32)m, r);
+    NuMtxSetRotateXYZVU0((numtx_s *)m, (NUANGVEC *)r);
     s[0] = s[1] = s[2] = scale;
     if (extra != 0.0f) {
       s[0] = extra + scale;
     }
-    FUN_00691d20(m, s);
+    NuMtxScaleVU0((numtx_s *)m, (nuvec_s *)s);
     *(nuvec_s *)(m + 12) = *(nuvec_s *)pos;
     m[13] = m[13] + ypush;
     NuSpecialDrawAt((nuhspecial_s *)sp, (numtx_s *)m);
@@ -603,9 +603,9 @@ static void Shop_DrawItem(char *item, f32 *pos, f32 scale, f32 alpha,
     r[0] = xrot;
     r[1] = yrot;
     r[2] = zrot;
-    FUN_00691d10((i32)m, r);
+    NuMtxSetRotateXYZVU0((numtx_s *)m, (NUANGVEC *)r);
     s[0] = s[1] = s[2] = scale;
-    FUN_00691d20(m, s);
+    NuMtxScaleVU0((numtx_s *)m, (nuvec_s *)s);
     *(nuvec_s *)(m + 12) = *(nuvec_s *)pos;
     m[13] = m[13] + ypush;
     if (opaque != 0) {
@@ -714,7 +714,6 @@ struct Unk4e70a0V3 {
   u32 x, y, z;
 };
 
-extern "C" u32 CRC_ProcessStringIgnoreCase(const char *str);
 i32 CutScenePlayer_GetId_0061d740(void);
 void *CutScenePlayer_Active_0061d730(void);
 extern "C" void *__cdecl memset(void *p, int c, size_t n);
@@ -1452,7 +1451,8 @@ char *FUN_004e8c40(i32 kind, i32 index, char *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004e8d00
-i32 Unk004e8d00(i32 kind, char *obj) {
+i32 Unk004e8d00(i32 kind, WORLDINFO_s *obj_) {
+  char *obj = (char *)obj_;
   char *p = *(char **)(obj + 0x53b0);
   if (p == 0) {
     return 0;
@@ -2751,10 +2751,14 @@ void FUN_004ecfc0(i32 i) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004ecff0
-f32 Unk_004ecff0(void) { return InteractiveDisplayManager::m_oSingleton.input_x; }
+f32 Unk_004ecff0(void) {
+  return InteractiveDisplayManager::m_oSingleton.input_x;
+}
 
 // FUNCTION: LEGOBATMAN 0x004ed000
-f32 Unk_004ed000(void) { return InteractiveDisplayManager::m_oSingleton.input_y; }
+f32 Unk_004ed000(void) {
+  return InteractiveDisplayManager::m_oSingleton.input_y;
+}
 
 // FUNCTION: LEGOBATMAN 0x004ed010
 static void ShopStickEdges_Get(ShopStickEdges *out) {
@@ -3126,7 +3130,6 @@ extern char g_unk00943d3c[];
 // GLOBAL: LEGOBATMAN 0x00ab08f0
 extern i32 g_unk00ab08f0;
 extern u8 *Game_CharacterSave;
-extern "C" u32 CRC_ProcessStringIgnoreCase(const char *str);
 void Shop_BuyCheatFx();
 extern i32 g_unk00ab08d0, g_unk00ab08f8;
 extern char **g_unk00960af4;
@@ -3615,8 +3618,8 @@ i32 FUN_004ef7a0(i32 a) {
     *(i32 *)(p + 0x1320) = 0;
     g_unk009ccd20 = -1;
     g_unk009ccc38 = (Unk4ecaa0Fn)FUN_004ee0a0;
-    g_unk009ccc10 = 0x4eebe0;
-    g_unk009ccc88 = (void (*)())0x4e68c0;
+    g_unk009ccc10 = (i32)FUN_004eebe0;
+    g_unk009ccc88 = Unk004e68c0;
     return 1;
   }
   g_unk009ccc38 = (Unk4ecaa0Fn)FUN_004ed2d0;
@@ -3675,7 +3678,7 @@ i32 FUN_004ef8e0(i32 x) {
       g_unk009ccc2c = 1;
       g_unk009ccce8 = picked;
       g_unk009ccd20 = 0;
-      g_unk009ccc88 = (void (*)())0x4e8b10;
+      g_unk009ccc88 = Unk_004e8b10;
       g_unk009ccc90 = 0;
       g_unk009ccca4 = 0;
       g_unk009ccd00[0] = 0;

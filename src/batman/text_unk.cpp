@@ -19,12 +19,12 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "levels_unk_api.h"
-#include "unk_004dbbc0_api.h"
 #include "pc/d3dCore.h"
-#include "../nu2api/nucore/numem_unk_api.h"
+#include "unk_004dbbc0_api.h"
 
 extern char **TTab;
 
@@ -423,8 +423,10 @@ i32 Text_GetMaxOverallStrings(void) { return Text_MaxStrings_Overall; }
 // FUNCTION: LEGOBATMAN 0x00408700
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
+// The library's copy, which reads its own tables, is in
+// gameapi/unk_005d4570.cpp.
 // FUNCTION: LEGOBATMAN 0x0059dea0
-void Text_ExpandAllButtonStrings(char *src, char *dst) {
+void Batman_Text_ExpandAllButtonStrings(char *src, char *dst) {
   char button[0x40];
   char name[0x100];
   i32 n;
@@ -1008,7 +1010,7 @@ void MenuDrawViewTextStrings(MENU_s *menu) {
                 MenuA);
     if (TTab[i] != NULL) {
       dme_rgb = 1;
-      Text_ExpandAllButtonStrings(TTab[i], text);
+      Batman_Text_ExpandAllButtonStrings(TTab[i], text);
       SmartTextEx(text, -0.74f, y, 1.0f, MenuTextScale, MenuTextScale,
                   MenuTextScale, 2, red, green, blue, 1.59f, 2, NULL, 0, MenuA);
     }

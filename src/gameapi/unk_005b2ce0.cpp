@@ -954,7 +954,10 @@ i32 FUN_005b4870(SpinnerAnimObj5b4870 *p, i32 dir) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005b49d0
-i32 GizSpinner_FillRingPoints(char *obj, f32 *out, f32 *out2) {
+i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
+  char *obj = (char *)obj_;
+  f32 *out = (f32 *)out_;
+  f32 *out2 = (f32 *)out2_;
   if (obj == NULL)
     return 0;
   i32 mode = *(u32 *)(obj + 0x84) & 6;
@@ -1811,8 +1814,7 @@ f32 GizSpinner_GetNearestTargetPoint(SPINNER *spinner, nuvec_s *origin,
   nuvec_s *nearest_position = NULL;
   nuvec_s *nearest_direction = NULL;
   i32 in_front = 0;
-  i32 count = GizSpinner_FillRingPoints((char *)spinner, (f32 *)positions,
-                                        (f32 *)directions);
+  i32 count = GizSpinner_FillRingPoints(spinner, positions, directions);
   if (count == 0 || origin == NULL) {
     return -1.0f;
   }
