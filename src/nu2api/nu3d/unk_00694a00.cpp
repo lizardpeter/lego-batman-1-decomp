@@ -491,15 +491,19 @@ struct NuShaderObject { // size 0x5b0
                 i32 version);
   i32 unk_00;
   i32 refs; // 0x4
-  char pad[0x5b0 - 8];
+  char pad[0x5ac - 8];
+  u32 flags; // 0x5ac
   void AddRef() { refs++; }
 };
 
-class Unk00695120Table {
+class ShaderManagerTemplate {
 public:
-  Unk00695120Table();
-  virtual ~Unk00695120Table();
-  Unk00695120Table *Destroy(u32 flags);
+  ShaderManagerTemplate();
+  virtual ~ShaderManagerTemplate();
+  virtual bool CreateShader(ShaderMtlDescFilter *filter, bool c,
+                            NuShaderObject *shader, u32 key);
+  virtual void AdaptDescriptor(struct AdaptDesc *desc,
+                               struct AdaptMaterial *material);
   NuShaderObject elems[1000];
   i32 unk_163784;
   i32 unk_163788;
@@ -638,18 +642,15 @@ void NuShaderObject::InitHLSL(const u32 *key, i32 index,
                            vertex_length, pixel_source, pixel_length, version);
 }
 
-struct Unk694f70Slot {
-  char pad0[0x5ac];
-  u32 flags;
-};
+class ShaderManagerHLSL : public ShaderManagerTemplate {
+public:
+  virtual bool CreateShader(ShaderMtlDescFilter *filter, bool c,
+                            NuShaderObject *shader, u32 key);
+  virtual void AdaptDescriptor(AdaptDesc *desc, AdaptMaterial *material);
 
-struct Unk694f70Mgr {
-  char pad0[0x16378c];
-  ShaderBuilderGen *gen;
+  ShaderBuilderGen *gen; // 0x16378c
   StringBuffer b0;
   StringBuffer b1;
-  bool Build(ShaderMtlDescFilter *filter, bool c, Unk694f70Slot *slot, u32 key);
-  void AdaptDescriptor(struct AdaptDesc *desc, struct AdaptMaterial *material);
 };
 
 struct AdaptDesc {
@@ -689,7 +690,8 @@ i32 Unk_00694bd0(void) { return PCDeviceHardwareVertexProcessingPC; }
 
 // after saga-pc nu2api/ShaderObjectKey_pc.cpp
 // FUNCTION: LEGOBATMAN 0x00694be0
-void Unk694f70Mgr::AdaptDescriptor(AdaptDesc *desc, AdaptMaterial *material) {
+void ShaderManagerHLSL::AdaptDescriptor(AdaptDesc *desc,
+                                        AdaptMaterial *material) {
   if ((desc->vertex_format & 0x4000000) != 0) {
     desc->layer_flags |= 0x80000000;
     desc->flags |= 0x200000;
@@ -818,8 +820,8 @@ void Unk694f70Mgr::AdaptDescriptor(AdaptDesc *desc, AdaptMaterial *material) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00694f70
-bool Unk694f70Mgr::Build(ShaderMtlDescFilter *filter, bool c,
-                         Unk694f70Slot *slot, u32 key) {
+bool ShaderManagerHLSL::CreateShader(ShaderMtlDescFilter *filter, bool c,
+                                     NuShaderObject *slot, u32 key) {
   u32 key2 = 0;
   char *f = (char *)filter;
   FUN_00693c70(&key2, (PC_SHADER_MATERIAL_FILTER *)filter, c != 0);
@@ -859,31 +861,25 @@ bool Unk694f70Mgr::Build(ShaderMtlDescFilter *filter, bool c,
 }
 
 // FUNCTION: LEGOBATMAN 0x006950d0
-Unk00695120Table::Unk00695120Table() {
+ShaderManagerTemplate::ShaderManagerTemplate() {
   unk_163788 = 0;
   unk_163784 = -1;
   elems[0].AddRef();
 }
 
 // FUNCTION: LEGOBATMAN 0x00695120
-Unk00695120Table::~Unk00695120Table() {}
+ShaderManagerTemplate::~ShaderManagerTemplate() {}
 
 // FUNCTION: LEGOBATMAN 0x00695140
-extern "C" bool __stdcall CreateShader(i32 a, i32 b, i32 c, i32 d) {
+bool ShaderManagerTemplate::CreateShader(ShaderMtlDescFilter *, bool,
+                                         NuShaderObject *, u32) {
   return false;
 }
 
 // FUNCTION: LEGOBATMAN 0x00695150
-extern "C" void __stdcall FUN_00695150(i32 a, i32 b) {}
+void ShaderManagerTemplate::AdaptDescriptor(AdaptDesc *, AdaptMaterial *) {}
 
-// FUNCTION: LEGOBATMAN 0x00695160
-Unk00695120Table *Unk00695120Table::Destroy(u32 flags) {
-  this->Unk00695120Table::~Unk00695120Table();
-  if (flags & 1) {
-    operator delete(this);
-  }
-  return this;
-}
+// SYNTHETIC: LEGOBATMAN 0x00695160 ShaderManagerTemplate::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x006951a0
 void Unk_006951a0(void) {}

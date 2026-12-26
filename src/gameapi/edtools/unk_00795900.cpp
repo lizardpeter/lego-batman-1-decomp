@@ -15,8 +15,9 @@
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/numath/nutrig_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
-#include "edclassinterface.h"
+#include "../thing.h"
 #include "baseeditor.h"
+#include "edclassinterface.h"
 #include "edref_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h/
@@ -856,9 +857,7 @@ struct Unk_00796600_s {
 i32 Unk_00796600_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00796610
-void BaseEditor::Initialise(variptr_u &, variptr_u &, i32 value) {
-  id = value;
-}
+void BaseEditor::Initialise(variptr_u &, variptr_u &, i32 value) { id = value; }
 
 // GLOBAL: LEGOBATMAN 0x02a12598
 i32 g_unk02a12598[8]; // saga BaseEditor::blockStart
@@ -1301,8 +1300,11 @@ void EdDrawPolyArrow(NUVEC *from, NUVEC *to, i32 segments, i32 colour,
 // theClassEditor (0x009a92e0) broadcasts; 0x796910 / 0x796960 are saga's
 // PreLoadInitialisation / PostLoadInitialisation (call sites in the multi-load
 // pair). from saga-pc editor/edlevelall.cpp
-struct LevelEditor {
-  u32 unk00[10];
+class LevelEditor : public BaseThing {
+public:
+  virtual void ProcessEvenWhenPaused(ThingProcessData *data);
+  virtual void Display(ThingRenderData *data);
+  u32 unk10[6];
   i32 editor_buffer_from_front; // 0x28
   u32 unk2c;
   i32 reset_pending; // 0x30 (scene count)
@@ -1479,17 +1481,11 @@ i32 LevelEditor::GetSceneFlag3(i32 index) {
   return 0;
 }
 
-// Empty virtual bodies of the vtable at 0x90b3b0.
-struct Unk_Vt90b3b0Bodies {
-  void V4(i32);
-  void V7(i32);
-};
-
 // FUNCTION: LEGOBATMAN 0x00798d20
-void Unk_Vt90b3b0Bodies::V4(i32) {}
+void LevelEditor::ProcessEvenWhenPaused(ThingProcessData *) {}
 
 // FUNCTION: LEGOBATMAN 0x00798d30
-void Unk_Vt90b3b0Bodies::V7(i32) {}
+void LevelEditor::Display(ThingRenderData *) {}
 
 // FUNCTION: LEGOBATMAN 0x00798d40
 EdString::~EdString() {
@@ -2234,15 +2230,6 @@ void Unk00797cb0(NUMTX *matrix, f32 half_height, f32 radius, f32 top_radius,
   NewMtl = 0;
   NewMtx = 0;
 }
-
-// Declared here as in unk_0079e2d0.cpp.
-class BaseThing {
-public:
-  virtual ~BaseThing();
-  u32 unknown_04;
-  u32 flags;
-  i32 timed;
-};
 
 // Destructor of a BaseThing with a member of the 0x90ace0 interface.
 struct __declspec(novtable) Unk_007989a0_s : BaseThing {

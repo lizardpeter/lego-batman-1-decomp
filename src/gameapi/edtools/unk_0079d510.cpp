@@ -11,10 +11,11 @@
 #include "../../batman/job_occlusion_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
+#include "baseeditor.h"
 #include "edclassinterface.h"
+#include "specialobject.h"
 #include "unk_00795900_api.h"
 #include "unk_007994c0_api.h"
-#include "baseeditor.h"
 
 // saga: EdType (0x10 bytes here).
 struct EdType {
@@ -335,8 +336,7 @@ static inline EdClass *GetClass(i32 id) {
 
 static inline i32 EdStreamIncludesMember(EdStream &stream, EdRef *member) {
   i32 result = 1;
-  if (static_cast<EdStream &>(stream).flags &
-      EDREF_ATTR_NOT_IN_STATE) {
+  if (static_cast<EdStream &>(stream).flags & EDREF_ATTR_NOT_IN_STATE) {
     if (member->attributes & EDREF_ATTR_NOT_IN_STATE)
       result = 0;
   } else {
@@ -600,34 +600,11 @@ void EditorSettings::Serialise(EdStream &stream) {
 
 void NuSpecialClear(nuhspecial_s *special) throw();
 
-class SpecialObject : public Placeable { // size 0x24
-public:
-  nuhspecial_s special; // 0x18
-  SpecialObject();
-  virtual const char *GetName() const;
-  virtual f32 GetRadius() const;
-  virtual void GetInitialTransform(struct VuMtx *out) const;
-  virtual void SetInitialTransform(const struct VuMtx *matrix);
-  virtual void GetCurrentTransform(struct VuMtx *out) const;
-  virtual void SetCurrentTransform(const struct VuMtx *matrix);
-  virtual void GetInitialPosition(struct VuVec *out) const;
-  virtual void SetInitialPosition(const struct VuVec *position);
-  virtual void GetCurrentPosition(struct VuVec *out) const;
-  virtual void SetCurrentPosition(const struct VuVec *position);
-  virtual void Render(const struct VuMtx *matrix) const;
-};
-
 // FUNCTION: LEGOBATMAN 0x0079e230
 SpecialObject::SpecialObject() { NuSpecialClear(&special); }
 
-struct Unk_0079e270 {
-  u8 pad0[0x18];
-  i32 unk18;
-  i32 *Unk_0079e270_Get();
-};
-
 // FUNCTION: LEGOBATMAN 0x0079e270
-i32 *Unk_0079e270::Unk_0079e270_Get() { return &unk18; }
+nuhspecial_s *SpecialObject::GetSpecial() { return &special; }
 
 // SYNTHETIC: LEGOBATMAN 0x0079e280 SpecialObject::~SpecialObject
 

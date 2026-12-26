@@ -96,17 +96,21 @@ extern char g_unk0096a100[];
 extern i32 PCDeviceHardwareVertexProcessingPC;
 extern bool g_unk009d10c8;
 
-class Unk00695120Table {
+class ShaderManagerTemplate {
 public:
   NuShaderObject slots[1000];
   i32 current;
   i32 f163788;
-  Unk00695120Table() {
+  ShaderManagerTemplate() {
     f163788 = 0;
     current = -1;
     slots[0].AddRef();
   }
-  virtual ~Unk00695120Table() {}
+  virtual ~ShaderManagerTemplate() {}
+  virtual bool CreateShader(struct ShaderMtlDescFilter *filter, bool c,
+                            NuShaderObject *shader, u32 key);
+  virtual void AdaptDescriptor(struct AdaptDesc *desc,
+                               struct AdaptMaterial *material);
 };
 
 // from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
@@ -116,12 +120,16 @@ struct PC_SHADER_LAYER_WORD {
   u32 selectors;
 };
 
-struct ShaderManagerHLSL : Unk00695120Table {
+struct ShaderManagerHLSL : ShaderManagerTemplate {
   HLSLShaderBuilder *compiler;
   StringBuffer a;
   StringBuffer b;
   ShaderManagerHLSL(VirtualStackAllocator &allocator);
   ~ShaderManagerHLSL();
+  virtual bool CreateShader(struct ShaderMtlDescFilter *filter, bool c,
+                            NuShaderObject *shader, u32 key);
+  virtual void AdaptDescriptor(struct AdaptDesc *desc,
+                               struct AdaptMaterial *material);
   void BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                               const char *vertex_text, i32 vertex_length,
                               const char *pixel_text, i32 pixel_length);

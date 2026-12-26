@@ -1836,8 +1836,8 @@ struct Unk4e2520Disp {
   virtual void v10(i32 a);
 };
 extern FadeSystem g_unk00a97d6c;
-class SfxThingManager;
-extern SfxThingManager *g_sfxThingManager;
+class GameThingManager;
+extern GameThingManager *g_sfxThingManager;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern i32 g_unk029dcd40;

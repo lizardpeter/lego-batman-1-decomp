@@ -3820,9 +3820,9 @@ extern f32 g_unk00a97d1c;
 extern f32 g_unk00a97d20;
 // GLOBAL: LEGOBATMAN 0x0095f83c
 extern f32 g_unk0095f83c;
-class SfxThingManager;
+class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+extern GameThingManager *g_sfxThingManager;
 // GLOBAL: LEGOBATMAN 0x009441a0
 extern i32 (*g_unk009441a0)(void);
 

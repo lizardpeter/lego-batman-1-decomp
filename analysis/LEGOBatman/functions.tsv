@@ -5166,7 +5166,7 @@ addr	size	status	named	counted	name	file
 00590df0	296	matches	no	yes	GMemPool::FUN_00590df0	src/gameapi/unk_005912b0.cpp
 00590f20	284	matches	yes	yes	MemoryManager::DrawText	src/gameapi/unk_005912b0.cpp
 00591040	588	matches	yes	yes	MemoryManager::RenderTypes	src/gameapi/unk_005912b0.cpp
-00591290	20	matches	yes	yes	VtblZero4::VtblZero4	src/gameapi/unk_005912b0.cpp
+00591290	20	matches	yes	yes	BaseThing::BaseThing	src/gameapi/unk_005912b0.cpp
 005912b0	8	matches	yes	yes	BaseThing::RemoveDependancies	src/gameapi/unk_005912b0.cpp
 005912c0	3	matches	yes	yes	BaseThing::EnterLevel	src/gameapi/unk_005912b0.cpp
 005912d0	3	matches	yes	yes	BaseThing::ExitLevel	src/gameapi/unk_005912b0.cpp
@@ -5244,12 +5244,12 @@ addr	size	status	named	counted	name	file
 005926a0	66	matches	no	yes	Unk005926a0Str::Unk005926a0Str	src/gameapi/unk_005912b0.cpp
 005926f0	69	matches	no	yes	Unk005926a0Str::Unk005926a0Str	src/gameapi/unk_005912b0.cpp
 00592740	69	matches	yes	yes	GMemPool::WalkChain	src/gameapi/unk_005912b0.cpp
-00592790	157	matches	no	yes	Unk00592790::Unk00592790	src/gameapi/unk_005912b0.cpp
-00592830	14	matches	no	yes	Unk00592840::~Unk00592840	src/gameapi/unk_005912b0.cpp
+00592790	157	matches	yes	yes	ParseNode::ParseNode	src/gameapi/unk_005912b0.cpp
+00592830	14	matches	yes	yes	ParseNode::~ParseNode	src/gameapi/unk_005912b0.cpp
 00592840	39	matches	no	yes		src/gameapi/unk_005912b0.cpp
-00592870	183	matches	no	yes	Unk00592870Obj::Unk00592870Obj	src/gameapi/unk_005912b0.cpp
-00592930	139	matches	yes	yes	Unk005929c0List::AddNode	src/gameapi/unk_005912b0.cpp
-005929c0	79	matches	yes	yes	Unk005929c0List::Add	src/gameapi/unk_005912b0.cpp
+00592870	183	matches	yes	yes	ParseNode::ParseNode	src/gameapi/unk_005912b0.cpp
+00592930	139	matches	yes	yes	ParseNode::AddNode	src/gameapi/unk_005912b0.cpp
+005929c0	79	matches	yes	yes	ParseNode::Add	src/gameapi/unk_005912b0.cpp
 00592a10	227	matches	yes	yes	Unk5924b0Node::Attach	src/gameapi/unk_005912b0.cpp
 00592b00	487	matches	no	yes	Unk00592df0Obj::FUN_00592b00	src/gameapi/unk_005912b0.cpp
 00592cf0	27	matches	yes	yes	Unk00592df0Obj::ReadFloat	src/gameapi/unk_005912b0.cpp
@@ -5322,12 +5322,12 @@ addr	size	status	named	counted	name	file
 00595080	28	matches	yes	yes	NuVec4Set	src/nu2api/nu3d/unk_00595170.cpp
 005950a0	105	matches	yes	yes	NuPrim2DAddCLR	src/nu2api/nu3d/unk_00595170.cpp
 00595110	22	matches	yes	yes	NuPrim2DAddUVInline	src/nu2api/nu3d/unk_00595170.cpp
-00595130	61	matches	yes	yes	Unk595130::Init	src/nu2api/nu3d/unk_00595170.cpp
+00595130	61	matches	yes	yes	NuFmvBuffer::Init	src/nu2api/nu3d/unk_00595170.cpp
 00595170	11	matches	yes	yes	NuFmvBuffer::Unlock	src/nu2api/nu3d/unk_00595170.cpp
 00595180	33	matches	yes	yes	NuFmvBuffer::Alloc	src/nu2api/nu3d/unk_00595170.cpp
 005951b0	24	matches	yes	yes	NuFmvBuffer::Free	src/nu2api/nu3d/unk_00595170.cpp
 005951d0	5	matches	yes	yes	NuFmvStream::ReOpen	src/nu2api/nu3d/unk_00595170.cpp
-005951e0	410	matches	yes	yes	Unk005951e0Obj::DrawWipe	src/nu2api/nu3d/unk_00595170.cpp
+005951e0	410	matches	yes	yes	NuFmvStream::DrawWipe	src/nu2api/nu3d/unk_00595170.cpp
 00595380	28	matches	yes	yes	NuVec4Set	src/nu2api/nu3d/unk_00595380.cpp
 005953a0	82	matches	yes	yes	Free_Bink_shaders	src/nu2api/nu3d/unk_00595380.cpp
 00595400	274	matches	yes	yes	Create_Bink_shaders	src/nu2api/nu3d/unk_00595380.cpp
@@ -9288,11 +9288,11 @@ addr	size	status	named	counted	name	file
 00674960	149	matches	no	yes	FUN_00674960	src/gameapi/unk_00674840.cpp
 00674a00	450	matches	no	yes	FUN_00674a00	src/gameapi/unk_00674840.cpp
 00674bd0	28	matches	yes	yes	NuVec4Set	src/gameapi/sfx_unk.cpp
-00674bf0	24	matches	yes	yes	SfxThingManager::SfxThingManager	src/gameapi/sfx_unk.cpp
-00674c10	17	matches	yes	yes	SfxThingManager::~SfxThingManager	src/gameapi/sfx_unk.cpp
+00674bf0	24	matches	yes	yes	GameThingManager::GameThingManager	src/gameapi/sfx_unk.cpp
+00674c10	17	matches	yes	yes	GameThingManager::~GameThingManager	src/gameapi/sfx_unk.cpp
 00674c30	1	matches	no	yes	Unk_00674c30	src/gameapi/sfx_unk.cpp
 00674c40	1	matches	no	yes	Unk_00674c40	src/gameapi/sfx_unk.cpp
-00674c50	121	matches	yes	yes	SfxThingManager_Create	src/gameapi/sfx_unk.cpp
+00674c50	121	matches	yes	yes	GameThingManager_Create	src/gameapi/sfx_unk.cpp
 00674cd0	41	matches	no	yes	Unk_00674d00	src/gameapi/sfx_unk.cpp
 00674d00	1	matches	no	yes	Unk_00674d00	src/gameapi/sfx_unk.cpp
 00674d10	28	matches	yes	yes	NuVec4Set	src/gameapi/unk_00674d10.cpp
@@ -10174,13 +10174,13 @@ addr	size	status	named	counted	name	file
 00694b90	47	matches	yes	yes	NuShaderObject::InitHLSL	src/nu2api/nu3d/unk_00694a00.cpp
 00694bc0	3	matches	yes	yes	Unk_00694bc0_s::Get	src/nu2api/nu3d/unk_00694a00.cpp
 00694bd0	6	matches	no	yes	Unk_00694bd0	src/nu2api/nu3d/unk_00694a00.cpp
-00694be0	902	matches	yes	yes	Unk694f70Mgr::AdaptDescriptor	src/nu2api/nu3d/unk_00694a00.cpp
-00694f70	337	matches	yes	yes	Unk694f70Mgr::Build	src/nu2api/nu3d/unk_00694a00.cpp
-006950d0	68	matches	no	yes	Unk00695120Table::Unk00695120Table	src/nu2api/nu3d/unk_00694a00.cpp
-00695120	31	matches	no	yes	Unk00695120Table::~Unk00695120Table	src/nu2api/nu3d/unk_00694a00.cpp
-00695140	5	matches	yes	yes	CreateShader	src/nu2api/nu3d/unk_00694a00.cpp
-00695150	3	matches	no	yes	FUN_00695150	src/nu2api/nu3d/unk_00694a00.cpp
-00695160	55	matches	yes	yes	Unk00695120Table::Destroy	src/nu2api/nu3d/unk_00694a00.cpp
+00694be0	902	matches	yes	yes	ShaderManagerHLSL::AdaptDescriptor	src/nu2api/nu3d/unk_00694a00.cpp
+00694f70	337	matches	yes	yes	ShaderManagerHLSL::CreateShader	src/nu2api/nu3d/unk_00694a00.cpp
+006950d0	68	matches	yes	yes	ShaderManagerTemplate::ShaderManagerTemplate	src/nu2api/nu3d/unk_00694a00.cpp
+00695120	31	matches	yes	yes	ShaderManagerTemplate::~ShaderManagerTemplate	src/nu2api/nu3d/unk_00694a00.cpp
+00695140	5	matches	yes	yes	ShaderManagerTemplate::CreateShader	src/nu2api/nu3d/unk_00694a00.cpp
+00695150	3	matches	yes	yes	ShaderManagerTemplate::AdaptDescriptor	src/nu2api/nu3d/unk_00694a00.cpp
+00695160	55	matches	no	yes	Unk_006951a0	src/nu2api/nu3d/unk_00694a00.cpp
 006951a0	1	matches	no	yes	Unk_006951a0	src/nu2api/nu3d/unk_00694a00.cpp
 006951b0	28	matches	yes	yes	NuVec4Set	src/nu2api/nu3d/unk_006951b0.cpp
 006951d0	30	matches	no	yes	FUN_00694660	src/nu2api/nu3d/unk_006951b0.cpp
@@ -14235,7 +14235,7 @@ addr	size	status	named	counted	name	file
 00795e40	4	matches	yes	yes	Unk_00795e40_s::Get	src/gameapi/edtools/unk_00795900.cpp
 00795e50	4	matches	yes	yes	Unk_00795e50_s::Get	src/gameapi/edtools/unk_00795900.cpp
 00795e60	10	matches	yes	yes	Unk_00795e60_s::Set	src/gameapi/edtools/unk_00795900.cpp
-00795e70	10	matches	yes	yes	EdStream::SetMemoryBuffer	src/gameapi/edtools/unk_00795900.cpp
+00795e70	10	matches	yes	yes	EdStream::SetLayer	src/gameapi/edtools/unk_00795900.cpp
 00795e80	31	matches	no	yes		src/gameapi/edtools/unk_00795900.cpp
 00795ea0	7	matches	no	yes	Unk_EdStreamDtorD::~Unk_EdStreamDtorD	src/gameapi/edtools/unk_00795900.cpp
 00795eb0	7	matches	no	yes	Unk_EdStreamDtorE::~Unk_EdStreamDtorE	src/gameapi/edtools/unk_00795900.cpp
@@ -14245,7 +14245,7 @@ addr	size	status	named	counted	name	file
 00795ef0	7	matches	no	yes	Unk_EdStreamDtorB::~Unk_EdStreamDtorB	src/gameapi/edtools/unk_00795900.cpp
 00795f00	5	matches	no	yes	Unk_00795f00	src/gameapi/edtools/unk_00795900.cpp
 00795f10	1	matches	no	yes	Unk_00795f10	src/gameapi/edtools/unk_00795900.cpp
-00795f20	16	matches	yes	yes	EdStream::HasFlags	src/gameapi/edtools/unk_00795900.cpp
+00795f20	16	matches	yes	yes	EdRef::HasAttributes	src/gameapi/edtools/unk_00795900.cpp
 00795f30	16	matches	yes	yes	EdClass::HasFlags	src/gameapi/edtools/unk_00795900.cpp
 00795f40	4	matches	yes	yes	Unk_00795f40_s::Get	src/gameapi/edtools/unk_00795900.cpp
 00795f50	26	matches	no	yes	Unk_00795f50	src/gameapi/edtools/unk_00795900.cpp
@@ -14264,17 +14264,17 @@ addr	size	status	named	counted	name	file
 007960a0	33	matches	yes	yes	Unk_007960a0_s::IsSame	src/gameapi/edtools/unk_00795900.cpp
 007960d0	3	matches	no	yes	Unk_007960d0	src/gameapi/edtools/unk_00795900.cpp
 007960e0	7	matches	no	yes	Unk_007961a0DtorA::~Unk_007961a0DtorA	src/gameapi/edtools/unk_00795900.cpp
-007960f0	6	matches	yes	yes	Unk_BaseEditorBodies::GetName	src/gameapi/edtools/unk_00795900.cpp
-00796100	5	matches	yes	yes	Unk_BaseEditorBodies::ReadBlock	src/gameapi/edtools/unk_00795900.cpp
-00796110	3	matches	yes	yes	Unk_BaseEditorBodies::V4	src/gameapi/edtools/unk_00795900.cpp
-00796120	3	matches	yes	yes	Unk_BaseEditorBodies::V5	src/gameapi/edtools/unk_00795900.cpp
-00796130	3	matches	yes	yes	Unk_BaseEditorBodies::V6	src/gameapi/edtools/unk_00795900.cpp
-00796140	3	matches	yes	yes	Unk_BaseEditorBodies::V7	src/gameapi/edtools/unk_00795900.cpp
-00796150	1	matches	yes	yes	Unk_BaseEditorBodies::Flush	src/gameapi/edtools/unk_00795900.cpp
-00796160	1	matches	yes	yes	Unk_BaseEditorBodies::Enter	src/gameapi/edtools/unk_00795900.cpp
-00796170	1	matches	yes	yes	Unk_BaseEditorBodies::Exit	src/gameapi/edtools/unk_00795900.cpp
-00796180	3	matches	yes	yes	Unk_BaseEditorBodies::V11	src/gameapi/edtools/unk_00795900.cpp
-00796190	1	matches	yes	yes	Unk_BaseEditorBodies::V12	src/gameapi/edtools/unk_00795900.cpp
+007960f0	6	matches	yes	yes	BaseEditor::GetName	src/gameapi/edtools/unk_00795900.cpp
+00796100	5	matches	yes	yes	BaseEditor::ReadBlock	src/gameapi/edtools/unk_00795900.cpp
+00796110	3	matches	yes	yes	BaseEditor::WriteBlock	src/gameapi/edtools/unk_00795900.cpp
+00796120	3	matches	yes	yes	BaseEditor::Serialise	src/gameapi/edtools/unk_00795900.cpp
+00796130	3	matches	yes	yes	BaseEditor::LoadLevel	src/gameapi/edtools/unk_00795900.cpp
+00796140	3	matches	yes	yes	BaseEditor::ClearLevel	src/gameapi/edtools/unk_00795900.cpp
+00796150	1	matches	yes	yes	BaseEditor::Flush	src/gameapi/edtools/unk_00795900.cpp
+00796160	1	matches	yes	yes	BaseEditor::Enter	src/gameapi/edtools/unk_00795900.cpp
+00796170	1	matches	yes	yes	BaseEditor::Exit	src/gameapi/edtools/unk_00795900.cpp
+00796180	3	matches	yes	yes	BaseEditor::Process	src/gameapi/edtools/unk_00795900.cpp
+00796190	1	matches	yes	yes	BaseEditor::Render	src/gameapi/edtools/unk_00795900.cpp
 007961a0	31	matches	no	yes	Unk_007961a0DtorB::~Unk_007961a0DtorB	src/gameapi/edtools/unk_00795900.cpp
 007961c0	7	matches	no	yes	Unk_007961a0DtorB::~Unk_007961a0DtorB	src/gameapi/edtools/unk_00795900.cpp
 007961d0	7	matches	no	yes	Unk_007961e0DtorA::~Unk_007961e0DtorA	src/gameapi/edtools/unk_00795900.cpp
@@ -14307,7 +14307,7 @@ addr	size	status	named	counted	name	file
 00796460	3	matches	yes	yes	EdSubSystem::SubProcess	src/gameapi/edtools/unk_00795900.cpp
 00796470	3	matches	no	yes	EdSubSystem::Unk10	src/gameapi/edtools/unk_00795900.cpp
 00796480	1	matches	yes	yes	EdSubSystem::SubRender	src/gameapi/edtools/unk_00795900.cpp
-00796490	11	matches	no	yes		src/gameapi/edtools/unk_00795900.cpp
+00796490	11	matches	no	yes	Unk_007964a0	src/gameapi/edtools/unk_00795900.cpp
 007964a0	26	matches	no	yes	Unk_007964a0	src/gameapi/edtools/unk_00795900.cpp
 007964c0	50	matches	no	yes	Unk_007964c0	src/gameapi/edtools/unk_00795900.cpp
 00796500	4	matches	yes	yes	Unk_00796500_s::Get	src/gameapi/edtools/unk_00795900.cpp
@@ -14326,18 +14326,18 @@ addr	size	status	named	counted	name	file
 00796670	96	matches	yes	yes	BaseEditor::WriteEndBlock	src/gameapi/edtools/unk_00795900.cpp
 007966d0	51	matches	yes	yes	BaseEditor::WriteMetaData	src/gameapi/edtools/unk_00795900.cpp
 00796710	39	matches	yes	yes	BaseEditor::ReadBuffer	src/gameapi/edtools/unk_00795900.cpp
-00796740	5	matches	yes	yes	Unk_ClassEditorBodies::V3	src/gameapi/edtools/unk_00795900.cpp
-00796750	3	matches	yes	yes	Unk_ClassEditorBodies::V4	src/gameapi/edtools/unk_00795900.cpp
-00796760	68	matches	no	yes	ClassEditorView::Unk796760	src/gameapi/edtools/unk_00795900.cpp
-007967b0	68	matches	no	yes	ClassEditorView::Unk7967b0	src/gameapi/edtools/unk_00795900.cpp
-00796800	59	matches	no	yes	ClassEditorView::Unk796800	src/gameapi/edtools/unk_00795900.cpp
-00796840	59	matches	no	yes	ClassEditorView::Unk796840	src/gameapi/edtools/unk_00795900.cpp
-00796880	59	matches	no	yes	ClassEditorView::Unk796880	src/gameapi/edtools/unk_00795900.cpp
-007968c0	80	matches	no	yes	ClassEditorView::Unk7968c0	src/gameapi/edtools/unk_00795900.cpp
-00796910	80	matches	no	yes	ClassEditorView::Unk796910	src/gameapi/edtools/unk_00795900.cpp
-00796960	80	matches	no	yes	ClassEditorView::Unk796960	src/gameapi/edtools/unk_00795900.cpp
-007969b0	58	matches	no	yes	ClassEditorView::Unk7969b0	src/gameapi/edtools/unk_00795900.cpp
-007969f0	58	matches	no	yes	ClassEditorView::Unk7969f0	src/gameapi/edtools/unk_00795900.cpp
+00796740	5	matches	yes	yes	ClassEditor::ReadBlock	src/gameapi/edtools/unk_00795900.cpp
+00796750	3	matches	yes	yes	ClassEditor::WriteBlock	src/gameapi/edtools/unk_00795900.cpp
+00796760	68	matches	yes	yes	ClassEditor::LoadLevel	src/gameapi/edtools/unk_00795900.cpp
+007967b0	68	matches	yes	yes	ClassEditor::ClearLevel	src/gameapi/edtools/unk_00795900.cpp
+00796800	59	matches	yes	yes	ClassEditor::Flush	src/gameapi/edtools/unk_00795900.cpp
+00796840	59	matches	yes	yes	ClassEditor::Enter	src/gameapi/edtools/unk_00795900.cpp
+00796880	59	matches	yes	yes	ClassEditor::Exit	src/gameapi/edtools/unk_00795900.cpp
+007968c0	80	matches	yes	yes	ClassEditor::UpdateLists	src/gameapi/edtools/unk_00795900.cpp
+00796910	80	matches	yes	yes	ClassEditor::PreLoadInitialisation	src/gameapi/edtools/unk_00795900.cpp
+00796960	80	matches	yes	yes	ClassEditor::PostLoadInitialisation	src/gameapi/edtools/unk_00795900.cpp
+007969b0	58	matches	yes	yes	ClassEditor::PreSaveInitialisation	src/gameapi/edtools/unk_00795900.cpp
+007969f0	58	matches	yes	yes	ClassEditor::PostSaveInitialisation	src/gameapi/edtools/unk_00795900.cpp
 00796a30	11	matches	no	yes	Unk_00796a30	src/gameapi/edtools/unk_00795900.cpp
 00796a40	7	matches	no	yes	Unk_00796a40	src/gameapi/edtools/unk_00795900.cpp
 00796a50	159	matches	no	yes	Unk796a50	src/gameapi/edtools/unk_00795900.cpp
@@ -14374,8 +14374,8 @@ addr	size	status	named	counted	name	file
 00798c90	48	matches	yes	yes	LevelEditor::IsEditable	src/gameapi/edtools/unk_00795900.cpp
 00798cc0	43	matches	yes	yes	LevelEditor::SetSceneFlag3	src/gameapi/edtools/unk_00795900.cpp
 00798cf0	48	matches	yes	yes	LevelEditor::GetSceneFlag3	src/gameapi/edtools/unk_00795900.cpp
-00798d20	3	matches	yes	yes	Unk_Vt90b3b0Bodies::V4	src/gameapi/edtools/unk_00795900.cpp
-00798d30	3	matches	yes	yes	Unk_Vt90b3b0Bodies::V7	src/gameapi/edtools/unk_00795900.cpp
+00798d20	3	matches	yes	yes	LevelEditor::ProcessEvenWhenPaused	src/gameapi/edtools/unk_00795900.cpp
+00798d30	3	matches	yes	yes	LevelEditor::Display	src/gameapi/edtools/unk_00795900.cpp
 00798d40	25	matches	yes	yes	EdString::~EdString	src/gameapi/edtools/unk_00795900.cpp
 00798d60	186	matches	yes	yes	EdString::Assign	src/gameapi/edtools/unk_00795900.cpp
 00798e20	56	matches	yes	yes	Placeable::GetInitialPosition	src/gameapi/edtools/unk_00795900.cpp
@@ -14481,9 +14481,9 @@ addr	size	status	named	counted	name	file
 0079b110	3	matches	no	yes	Unk_0079b110	src/gameapi/edtools/unk_007994c0.cpp
 0079b120	3	matches	yes	yes	SplineHelper::PreLoadInitialisation	src/gameapi/edtools/unk_007994c0.cpp
 0079b130	5	matches	yes	yes	KnotHelper::CreateObject	src/gameapi/edtools/unk_007994c0.cpp
-0079b140	33	matches	no	yes	Unk_0079b140_s::Unk_0079b140_s	src/gameapi/edtools/unk_007994c0.cpp
-0079b170	39	matches	no	yes	Unk_0079b140_s::Unk_0079b140_s	src/gameapi/edtools/unk_007994c0.cpp
-0079b1a0	43	matches	yes	yes	EdStreamUnk::EdStreamUnk	src/gameapi/edtools/unk_007994c0.cpp
+0079b140	33	matches	yes	yes	EdStream::EdStream	src/gameapi/edtools/unk_007994c0.cpp
+0079b170	39	matches	yes	yes	EdStream::EdStream	src/gameapi/edtools/unk_007994c0.cpp
+0079b1a0	43	matches	yes	yes	EdStream::EdStream	src/gameapi/edtools/unk_007994c0.cpp
 0079b1d0	39	matches	yes	yes	EdInputStream::SerialiseString	src/gameapi/edtools/unk_007994c0.cpp
 0079b200	19	matches	yes	yes	EdOutputStream::SerialiseString	src/gameapi/edtools/unk_007994c0.cpp
 0079b220	25	matches	yes	yes	EdOutputStream::SerialiseString	src/gameapi/edtools/unk_007994c0.cpp
@@ -14578,19 +14578,19 @@ addr	size	status	named	counted	name	file
 0079c5b0	19	matches	no	yes	EdStreamValueView::Unk_0079c5b0	src/gameapi/edtools/unk_007994c0.cpp
 0079c5d0	19	matches	no	yes	EdStreamValueView::Unk_0079c5d0	src/gameapi/edtools/unk_007994c0.cpp
 0079c5f0	10	matches	yes	yes	Unk_0079c5f0_Mtx::SetIdentity	src/gameapi/edtools/unk_007994c0.cpp
-0079c600	47	matches	yes	yes	EdInputStreamUnk::EdInputStreamUnk	src/gameapi/edtools/unk_007994c0.cpp
-0079c630	31	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
-0079c650	37	matches	no	yes	Unk_0079c650_s::Unk_0079c650_s	src/gameapi/edtools/unk_007994c0.cpp
+0079c600	47	matches	yes	yes	EdInputStream::EdInputStream	src/gameapi/edtools/unk_007994c0.cpp
+0079c630	31	matches	yes	yes	EdOutputStream::EdOutputStream	src/gameapi/edtools/unk_007994c0.cpp
+0079c650	37	matches	yes	yes	EdOutputStream::EdOutputStream	src/gameapi/edtools/unk_007994c0.cpp
 0079c680	31	matches	yes	yes	EdFileInputStream::EdFileInputStream	src/gameapi/edtools/unk_007994c0.cpp
 0079c6a0	75	matches	yes	yes	EdFileInputStream::EdFileInputStream	src/gameapi/edtools/unk_007994c0.cpp
-0079c6f0	31	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
-0079c710	50	matches	yes	yes	EdFileOutputStreamUnk::EdFileOutputStreamUnk	src/gameapi/edtools/unk_007994c0.cpp
+0079c6f0	31	matches	yes	yes	EdFileOutputStream::EdFileOutputStream	src/gameapi/edtools/unk_007994c0.cpp
+0079c710	50	matches	yes	yes	EdFileOutputStream::EdFileOutputStream	src/gameapi/edtools/unk_007994c0.cpp
 0079c750	31	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
-0079c770	29	matches	no	yes	Unk_0079c770_s::Unk_0079c770_s	src/gameapi/edtools/unk_007994c0.cpp
+0079c770	29	matches	no	yes	Unk_0079c770::Unk_0079c770	src/gameapi/edtools/unk_007994c0.cpp
 0079c790	34	matches	yes	yes	Unk_0079c790_s::GetAttributeData	src/gameapi/edtools/unk_007994c0.cpp
 0079c7c0	8	matches	yes	yes	Unk_0079c7c0_s::SetName	src/gameapi/edtools/unk_007994c0.cpp
-0079c7d0	29	matches	no	yes	Unk_0079c7d0_s::Unk_0079c7d0_s	src/gameapi/edtools/unk_007994c0.cpp
-0079c7f0	36	matches	no	yes	Unk_0079c7f0_s::Unk_0079c7f0_s	src/gameapi/edtools/unk_007994c0.cpp
+0079c7d0	29	matches	no	yes	Unk_0079c7d0::Unk_0079c7d0	src/gameapi/edtools/unk_007994c0.cpp
+0079c7f0	36	matches	no	yes	Unk_0079c7f0::Unk_0079c7f0	src/gameapi/edtools/unk_007994c0.cpp
 0079c820	5	matches	yes	yes	Placeable::Clone	src/gameapi/edtools/unk_007994c0.cpp
 0079c830	1	matches	yes	yes	Placeable::Reset	src/gameapi/edtools/unk_007994c0.cpp
 0079c840	18	matches	yes	yes	Placeable::GetName	src/gameapi/edtools/unk_007994c0.cpp
@@ -14604,7 +14604,7 @@ addr	size	status	named	counted	name	file
 0079c950	17	matches	yes	yes	Placeable::GetInitialTransform	src/gameapi/edtools/unk_007994c0.cpp
 0079c970	17	matches	yes	yes	Placeable::GetCurrentTransform	src/gameapi/edtools/unk_007994c0.cpp
 0079c990	30	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
-0079c9b0	31	matches	no	yes		src/gameapi/edtools/unk_00795900.cpp
+0079c9b0	31	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
 0079c9d0	13	matches	no	yes	Unk_0079c9d0_s::Unk_0079c9d0_s	src/gameapi/edtools/unk_007994c0.cpp
 0079c9e0	84	matches	yes	yes	SplinePointList::~SplinePointList	src/gameapi/edtools/unk_007994c0.cpp
 0079ca40	32	matches	no	yes	Unk_0079ca40_s::Unk_0079ca40_s	src/gameapi/edtools/unk_007994c0.cpp
@@ -14620,11 +14620,11 @@ addr	size	status	named	counted	name	file
 0079cd20	107	matches	yes	yes	SplineObject::~SplineObject	src/gameapi/edtools/unk_007994c0.cpp
 0079cd90	64	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
 0079cdd0	13	matches	no	yes	Unk_0079cdd0_s::Unk_0079cdd0_s	src/gameapi/edtools/unk_007994c0.cpp
-0079cde0	31	matches	yes	yes	KnotHelper::Flush	src/gameapi/edtools/unk_00795900.cpp
-0079ce00	29	matches	no	yes	Unk_0079ce00_s::Unk_0079ce00_s	src/gameapi/edtools/unk_007994c0.cpp
+0079cde0	31	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
+0079ce00	29	matches	no	yes	Unk_0079ce00::Unk_0079ce00	src/gameapi/edtools/unk_007994c0.cpp
 0079ce20	13	matches	no	yes	Unk_0079ce20_s::Unk_0079ce20_s	src/gameapi/edtools/unk_007994c0.cpp
-0079ce30	29	matches	no	yes	Unk_0079ce30_s::Unk_0079ce30_s	src/gameapi/edtools/unk_007994c0.cpp
-0079ce50	6	matches	no	yes	Unk0079ce50Obj::Unk_0079ce50	src/gameapi/edtools/unk_007994c0.cpp
+0079ce30	29	matches	yes	yes	ClassEditor::ClassEditor	src/gameapi/edtools/unk_007994c0.cpp
+0079ce50	6	matches	yes	yes	ClassEditor::GetName	src/gameapi/edtools/unk_007994c0.cpp
 0079ce60	31	matches	no	yes		src/gameapi/edtools/unk_007994c0.cpp
 0079ce80	45	matches	yes	yes	ClassObjectList::IsInList	src/gameapi/edtools/unk_007994c0.cpp
 0079ceb0	49	matches	yes	yes	ClassObjectList::IsInList	src/gameapi/edtools/unk_007994c0.cpp
@@ -14668,7 +14668,7 @@ addr	size	status	named	counted	name	file
 0079e170	136	matches	yes	yes	EdClass::FindMember	src/gameapi/edtools/unk_0079d510.cpp
 0079e200	47	matches	yes	yes	EditorSettings::Serialise	src/gameapi/edtools/unk_0079d510.cpp
 0079e230	58	matches	yes	yes	SpecialObject::SpecialObject	src/gameapi/edtools/unk_0079d510.cpp
-0079e270	4	matches	no	yes	Unk_0079e270::Unk_0079e270_Get	src/gameapi/edtools/unk_0079d510.cpp
+0079e270	4	matches	yes	yes	SpecialObject::GetSpecial	src/gameapi/edtools/unk_0079d510.cpp
 0079e280	5	matches	no	yes		src/gameapi/edtools/unk_0079d510.cpp
 0079e290	54	matches	yes	yes	EdRefSpecialObject::EdRefSpecialObject	src/gameapi/edtools/unk_0079d510.cpp
 0079e2d0	121	matches	yes	yes	EdRefSpecialObject::GetMemberData	src/gameapi/edtools/unk_0079e2d0.cpp
@@ -14743,9 +14743,9 @@ addr	size	status	named	counted	name	file
 007a0870	7	matches	yes	yes	SplineHelper::UpdateLists	src/gameapi/edtools/unk_0079e2d0.cpp
 007a0880	31	matches	yes	yes	SceneObjectHelper::SceneObjectHelper	src/gameapi/edtools/unk_0079e2d0.cpp
 007a08a0	81	matches	yes	yes	SceneObjectHelper::SceneObjectHelper	src/gameapi/edtools/unk_0079e2d0.cpp
-007a0900	8	matches	no	yes		src/gameapi/edtools/unk_0079e2d0.cpp
-007a0910	41	matches	no	yes		src/gameapi/edtools/unk_0079e2d0.cpp
-007a0940	43	matches	yes	yes	Unk007a0940Obj::Initialise	src/gameapi/edtools/unk_0079e2d0.cpp
+007a0900	8	matches	yes	yes	ClassEditor::Initialise	src/gameapi/edtools/unk_0079e2d0.cpp
+007a0910	41	matches	yes	yes	ClassEditor::Initialise	src/gameapi/edtools/unk_0079e2d0.cpp
+007a0940	43	matches	yes	yes	ClassEditor::Initialise	src/gameapi/edtools/unk_0079e2d0.cpp
 007a0970	314	matches	yes	yes	ClassObject::Set	src/gameapi/edtools/unk_0079e2d0.cpp
 007a0ab0	158	matches	yes	yes	ClassObject::GetName	src/gameapi/edtools/unk_0079e2d0.cpp
 007a0b50	178	matches	yes	yes	ClassObjectList::GetAveragePosition	src/gameapi/edtools/unk_0079e2d0.cpp
@@ -14790,7 +14790,7 @@ addr	size	status	named	counted	name	file
 007a38e0	276	matches	yes	yes	LevelEditor::SaveState	src/gameapi/edtools/unk_0079e2d0.cpp
 007a3a00	358	matches	yes	yes	EdRegistry::Serialise	src/gameapi/edtools/unk_0079e2d0.cpp
 007a3b70	2480	matches	yes	yes	EdRegistry::SerialiseObjects	src/gameapi/edtools/unk_0079e2d0.cpp
-007a4520	119	matches	yes	yes	ClassEditorView::Serialise	src/gameapi/edtools/unk_0079e2d0.cpp
+007a4520	119	matches	yes	yes	ClassEditor::Serialise	src/gameapi/edtools/unk_0079e2d0.cpp
 007a45a0	6	matches	no	yes	Unk_007a45a0	src/gameapi/edtools/unk_0079e2d0.cpp
 007a45b0	16	matches	no	yes	Unk007a45b0::Unk007a45b0	src/gameapi/edtools/unk_0079e2d0.cpp
 007a45c0	41	matches	yes	yes	PCVertexElementFill	src/gameapi/edtools/unk_0079e2d0.cpp

@@ -130,6 +130,7 @@ void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 extern i32 debrisseed;
 
 #include "../nu2api/numusic/debris_types.h"
+#include "thing.h"
 
 // FUNCTION: LEGOBATMAN 0x005798d0
 // from saga-pc gameapi/gameliball.cpp
@@ -2233,27 +2234,16 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
 // FUNCTION: LEGOBATMAN 0x00674bd0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-class ThingManager {
-public:
-  ThingManager();
-  virtual ~ThingManager() {}
-  char pad[0x114];
-};
-
-class SfxThingManager : public ThingManager {
-public:
-  SfxThingManager();
-  virtual ~SfxThingManager();
-};
-
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+extern GameThingManager *g_sfxThingManager;
+
+inline ThingManager::~ThingManager() {}
 
 // FUNCTION: LEGOBATMAN 0x00674bf0
-SfxThingManager::SfxThingManager() { g_sfxThingManager = this; }
+GameThingManager::GameThingManager() { g_sfxThingManager = this; }
 
 // FUNCTION: LEGOBATMAN 0x00674c10
-SfxThingManager::~SfxThingManager() { g_sfxThingManager = 0; }
+GameThingManager::~GameThingManager() { g_sfxThingManager = 0; }
 
 // FUNCTION: LEGOBATMAN 0x00674c30
 void Unk_00674c30(void) {}
@@ -2262,9 +2252,11 @@ void Unk_00674c30(void) {}
 void Unk_00674c40(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00674c50
-void SfxThingManager_Create(void) { g_sfxThingManager = new SfxThingManager(); }
+void GameThingManager_Create(void) {
+  g_sfxThingManager = new GameThingManager();
+}
 
-// SYNTHETIC: LEGOBATMAN 0x00674cd0 SfxThingManager::`scalar deleting destructor'
+// SYNTHETIC: LEGOBATMAN 0x00674cd0 GameThingManager::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x00674d00
 void Unk_00674d00(void) {}

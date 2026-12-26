@@ -553,9 +553,9 @@ i32 g_unk009cabf4;
 BlurParams004afd60 g_unk009cabc0;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
-class SfxThingManager;
+class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+extern GameThingManager *g_sfxThingManager;
 // GLOBAL: LEGOBATMAN 0x00acd7f4
 extern struct numtl_s *CharShadowMtl;
 // GLOBAL: LEGOBATMAN 0x00aca8a8

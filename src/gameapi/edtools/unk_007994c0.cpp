@@ -28,9 +28,10 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../gamelib/terrain_api.h"
-#include "edclassinterface.h"
-#include "unk_00795900_api.h"
 #include "baseeditor.h"
+#include "edclassinterface.h"
+#include "specialobject.h"
+#include "unk_00795900_api.h"
 
 // TCS layout, from saga-pc editor/edlevelall.cpp
 
@@ -644,29 +645,6 @@ EditorSettings::EditorSettings() {
   snap_terrain = 1;
 }
 
-class SpecialObject : public Placeable { // size 0x24
-public:
-  nuhspecial_s special; // 0x18
-  i32 GetCollision() const;
-  void SetCollision(i32 enabled);
-  void *GetMtl(i32 index);
-  i32 Exists();
-  i32 GetNumMtls();
-  i32 GetVisibility();
-  void SetVisibility(i32 visible);
-  virtual const char *GetName() const;
-  virtual f32 GetRadius() const;
-  virtual void GetInitialTransform(struct VuMtx *out) const;
-  virtual void SetInitialTransform(const struct VuMtx *matrix);
-  virtual void GetCurrentTransform(struct VuMtx *out) const;
-  virtual void SetCurrentTransform(const struct VuMtx *matrix);
-  virtual void GetInitialPosition(struct VuVec *out) const;
-  virtual void SetInitialPosition(const struct VuVec *position);
-  virtual void GetCurrentPosition(struct VuVec *out) const;
-  virtual void SetCurrentPosition(const struct VuVec *position);
-  virtual void Render(const struct VuMtx *matrix) const;
-};
-
 void NuSpecialSetMtx(nuhspecial_s *sp, numtx_s *matrix);
 
 i32 NuSpecialNumMtls(nuhspecial_s *special);
@@ -683,8 +661,8 @@ const char *SpecialObject::GetName() const {
 i32 SpecialObject::GetNumMtls() { return NuSpecialNumMtls(&special); }
 
 // FUNCTION: LEGOBATMAN 0x00799e50
-i32 SpecialObject::GetVisibility() {
-  return NuSpecialGetVisibilityFn(&special);
+i32 SpecialObject::GetVisibility() const {
+  return NuSpecialGetVisibilityFn((nuhspecial_s *)&special);
 }
 
 // FUNCTION: LEGOBATMAN 0x00799e30
@@ -1485,7 +1463,6 @@ i32 LineToSphereIntersection(VuVec &origin, VuVec &direction, VuVec &center,
   }
   return 1;
 }
-
 
 // Emits PlaceableInterface's and KnotHelper's vtables here, where the exe has
 // their deleting destructors.
@@ -2646,8 +2623,7 @@ void Unk_0079c5f0_Mtx::SetIdentity() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0079c600
-EdInputStream::EdInputStream(MemoryBuffer *buffer,
-                                   MemoryBuffer *secondary)
+EdInputStream::EdInputStream(MemoryBuffer *buffer, MemoryBuffer *secondary)
     : EdStream(buffer, secondary) {
   mode = 1;
 }

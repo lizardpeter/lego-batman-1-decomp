@@ -23,8 +23,9 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nuportal_unk_api.h"
-#include "edclassinterface.h"
+#include "../thing.h"
 #include "baseeditor.h"
+#include "edclassinterface.h"
 
 // saga: SpecialObject; only the special is evidenced.
 struct EDSPECIALOBJECT_s {
@@ -174,25 +175,12 @@ public:
   virtual void Render(const VuMtx *matrix) const;
 };
 
-class SpecialObject : public Placeable { // size 0x24
-public:
-  __forceinline SpecialObject() { NuSpecialClear(&special); }
-  virtual const char *GetName() const;
-  virtual f32 GetRadius() const;
-  virtual void GetInitialTransform(VuMtx *out) const;
-  virtual void SetInitialTransform(const VuMtx *matrix);
-  virtual void GetCurrentTransform(VuMtx *out) const;
-  virtual void SetCurrentTransform(const VuMtx *matrix);
-  virtual void GetInitialPosition(VuVec *out) const;
-  virtual void SetInitialPosition(const VuVec *position);
-  virtual void GetCurrentPosition(VuVec *out) const;
-  virtual void SetCurrentPosition(const VuVec *position);
-  virtual void Render(const VuMtx *matrix) const;
-  nuhspecial_s special; // 0x18
-};
+#include "specialobject.h"
 
 // theSceneObjectHelper.object_class is its registered class.
 struct EdClass;
+
+__forceinline SpecialObject::SpecialObject() { NuSpecialClear(&special); }
 
 class SceneObject : public SpecialObject { // size 0x2c
 public:
@@ -273,6 +261,8 @@ public:
   virtual void GetCurrentPosition(VuVec *out) const;
   virtual void SetCurrentPosition(const VuVec *position);
   virtual void Render(const VuMtx *matrix) const;
+  virtual i32 GetVisibility() const;
+  virtual void SetVisibility(i32 visible);
   __declspec(align(16)) VuMtx initial_transform; // 0x40
   VuMtx current_transform;                       // 0x80
   i32 visibility;                                // 0xc0
@@ -2480,18 +2470,6 @@ EdView::EdView() {
   items.Push(item);
 }
 
-// BaseThing (unk_005912b0.cpp) as far as LevelEditor needs it; the base
-// destructor stays out of line.
-class BaseThing {
-public:
-  BaseThing();
-  virtual ~BaseThing();
-  virtual const char *GetName();
-  u32 unknown_04;
-  u32 flags;
-  i32 timed;
-};
-
 inline EditorSettings::EditorSettings() {
   cursor_radius = 1.0f;
   snap_terrain = 1;
@@ -2501,6 +2479,8 @@ class LevelEditor : public BaseThing {
 public:
   LevelEditor();
   virtual const char *GetName();
+  virtual void ProcessEvenWhenPaused(ThingProcessData *data);
+  virtual void Display(ThingRenderData *data);
   i32 Load(char *filename, VARIPTR *buffer, VARIPTR *buffer_end, i32 flags);
   i32 Save();
   i32 ReadStream(EdFileInputStream &stream);
@@ -2524,18 +2504,18 @@ public:
     char name[0x20];
     char directory[0x80];
     u32 value;
-    u32 flags;                 // 2 editable, 4 saved
-  } scenes[0x20];              // 0x34
+    u32 flags;                // 2 editable, 4 saved
+  } scenes[0x20];             // 0x34
   CSList<BaseEditor> editors; // 0x1534
   BaseEditor *current_editor; // 0x1540
-  char save_filename[0x80];    // 0x1544
-  char editor_filename[0x80];  // 0x15c4
-  i32 file_version;            // 0x1644
-  i32 multi_load_active;       // 0x1648
-  char led_file_id;            // 0x164c
-  VARIPTR buffer_cursor;       // 0x1650
-  VARIPTR buffer_begin;        // 0x1654
-  VARIPTR buffer_end;          // 0x1658
+  char save_filename[0x80];   // 0x1544
+  char editor_filename[0x80]; // 0x15c4
+  i32 file_version;           // 0x1644
+  i32 multi_load_active;      // 0x1648
+  char led_file_id;           // 0x164c
+  VARIPTR buffer_cursor;      // 0x1650
+  VARIPTR buffer_begin;       // 0x1654
+  VARIPTR buffer_end;         // 0x1658
 };
 
 // FUNCTION: LEGOBATMAN 0x007a0e60

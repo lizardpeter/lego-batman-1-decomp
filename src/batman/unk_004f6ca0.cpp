@@ -1917,7 +1917,7 @@ void FUN_004a77c0(u32 *p);
 void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end,
                               i32 max, i32 name_table_size);
 void LevelSplines_InitForGame(LEVELSPLINE *splines);
-void SfxThingManager_Create(void);
+void GameThingManager_Create(void);
 void RegisterLswGizmoTypes(variptr_u *buffer, variptr_u *buffer_end);
 void GameAnimSys_AllocateLevelProgressData(variptr_u *buf, variptr_u *buf_end,
                                            i32 capacity, i32 level_count);
@@ -2192,9 +2192,9 @@ extern char g_unk00942cb8[];
 struct GIZAIMESSAGESYS_s;
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
-class SfxThingManager;
+class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+extern GameThingManager *g_sfxThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad7448
 extern vufnt_s *g_unk00ad7448;
 struct vufnt_s;
@@ -2249,7 +2249,7 @@ void Unk_004f7d80(i32 show_legal) {
   LevelSplines_InitForGame((LEVELSPLINE *)g_unk009381d8);
   LoadPermLoadSaveIconScene();
   g_unk00944054->FUN_004f6ad0((int *)THINGS_BUF, (int)THINGS_END, 0x200);
-  SfxThingManager_Create();
+  GameThingManager_Create();
   RegisterLswGizmoTypes(THINGS_BUF, THINGS_END);
   GameAnimSys_AllocateLevelProgressData(THINGS_BUF, THINGS_END, 0x280, 0xc);
   ((void (*)(variptr_u *, variptr_u *))FUN_00481af0)(THINGS_BUF, THINGS_END);

@@ -22,6 +22,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 #include "rtlhelper.h"
+#include "thing.h"
 #include "unk_0058b6d0_api.h"
 
 #pragma optimize("", off)
@@ -1076,65 +1077,6 @@ void Unk_00590bd0(void) {}
 // FUNCTION: LEGOBATMAN 0x00590be0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-struct ThingRemoveData;
-struct ThingLevelData;
-struct ThingResetData;
-struct ThingProcessData {
-  u32 u00;
-  i32 paused; // 0x04
-};
-struct ThingRenderData;
-
-class BaseThing {
-public:
-  virtual ~BaseThing();                                       // 0
-  virtual void Vfn1() = 0;                                    // 1
-  virtual i32 RemoveDependancies(ThingRemoveData *data);      // 2
-  virtual void EnterLevel(ThingLevelData *data);              // 3
-  virtual void ExitLevel(ThingLevelData *data);               // 4
-  virtual void Reset(ThingResetData *data);                   // 5
-  virtual void Process(ThingProcessData *data);               // 6
-  virtual void ProcessEvenWhenPaused(ThingProcessData *data); // 7
-  virtual void ProcessOnlyWhenPaused(ThingProcessData *data); // 8
-  virtual void Render(ThingRenderData *data);                 // 9
-  virtual void Display(ThingRenderData *data);                // 10
-  virtual void Effects(ThingRenderData *data);                // 11
-
-  u32 u04; // 0x04
-  // 0x08: bit 0 no RemoveDependancies, 1 no EnterLevel, 2 no ExitLevel,
-  // 3 no Reset
-  u32 flags; // 0x08
-  i32 timed; // 0x0c, wrap the calls in timing bars
-
-  i32 IsActionEnabled(i32 action);
-};
-
-class ThingManager {
-public:
-  ThingManager();
-  virtual ~ThingManager();
-  virtual BaseThing *AddThing(BaseThing *thing);
-  virtual BaseThing *AddThingAfterThis(BaseThing *thing);
-  virtual void RemoveTemporaryThings();
-  virtual i32 RemoveDependanciesThings(ThingRemoveData *data);
-  virtual void ResetThings(ThingResetData *data);
-  virtual void EnterLevelThings(ThingLevelData *data);
-  virtual void ExitLevelThings(ThingLevelData *data);
-  virtual void ProcessThings(ThingProcessData *data);
-  virtual void RenderThings(ThingRenderData *data);
-  virtual void DisplayThings(ThingRenderData *data);
-  virtual void EffectsThings(ThingRenderData *data);
-  void RenderTimingBars() const;
-  void EnableActions(u32 id, u32 flags, i32 clear);
-
-  BaseThing *things[0x40]; // 0x004
-  i32 count;               // 0x104
-  i32 permanent;           // 0x108, things below this survive
-  i32 pending;             // 0x10c
-  i32 timer;               // 0x110
-  i32 show_timing;         // 0x114
-};
-
 i32 NuTimeBarCreateSet(i32 *colours);
 
 // GLOBAL: LEGOBATMAN 0x00a93ffc
@@ -1200,13 +1142,6 @@ int Flag254View::GetBit() { return flag ? 0x10 : 0; }
 
 // FUNCTION: LEGOBATMAN 0x00590c90
 int Flag254View::GetBit2() { return flag ? 0x10 : 0; }
-
-class VtblZero4 {
-public:
-  VtblZero4();
-  virtual void Vf0();
-  int a, b, c;
-};
 
 struct vufnt_s;
 typedef struct vufnt_s VUFNT;
@@ -1428,7 +1363,7 @@ void MemoryManager::RenderTypes() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00591290
-VtblZero4::VtblZero4() : a(0), b(0), c(0) {}
+BaseThing::BaseThing() : u04(0), flags(0), timed(0) {}
 
 // FUNCTION: LEGOBATMAN 0x005912b0
 i32 BaseThing::RemoveDependancies(ThingRemoveData *data) { return 1; }
@@ -2360,48 +2295,60 @@ void GMemPool::WalkChain() {
   }
 }
 
-struct Unk00592840 {
-  virtual ~Unk00592840();
-  char pad4[0x38];
-  UnkList00591d20 list;
+class ParseNode;
+
+// Its constructor tests its own address (saga-pc CSListLink).
+struct ParseNodeLink {
+  ParseNodeLink() {
+    ParseNodeLink *link = this;
+    if (link != NULL) {
+      link->next = NULL;
+      link->previous = NULL;
+    }
+  }
+
+  ParseNode *next;     // 0x04
+  ParseNode *previous; // 0x08
 };
 
-struct Unk00592790Node {
-  int a;
-  int b;
-  Unk00592790Node() : a(0), b(0) {}
+// What a node is made from, as far as the constructor needs it.
+struct ParseNodeSource {
+  virtual void v0() = 0;
+  virtual void v1() = 0;
+  virtual void AddTo(ParseNode *node) = 0;
 };
 
-// The list links are placement-constructed: the original null-checks them.
-struct Unk00592790Link {
-  char node[sizeof(Unk00592790Node)];
-  Unk00592790Link() { new (node) Unk00592790Node; }
-};
+// RTTI .?AVParseNode@@, vtable 0x8686b4.
+class ParseNode : public ParseNodeLink { // size 0x4c
+public:
+  ParseNode(const char *name) throw();
+  ParseNode(ParseNodeSource *source);
+  virtual ~ParseNode();
+  ParseNode *Add(const char *name);
+  ParseNode *AddNode(ParseNodeSource *source);
 
-struct Unk00592790 : Unk00592790Link {
-  virtual ~Unk00592790();
-  Unk005925a0Str str;
-  int f38;
-  int f3c;
-  int f40;
-  int f44;
-  Unk00592790(const char *s);
+  Unk005925a0Str name;     // 0x0c
+  ParseNodeSource *source; // 0x38
+  ParseNode *head;         // 0x3c
+  ParseNode *tail;         // 0x40
+  int count;               // 0x44
+  ParseNode *owner;        // 0x48
 };
 
 // FUNCTION: LEGOBATMAN 0x00592790
-Unk00592790::Unk00592790(const char *s) {
-  f3c = 0;
-  f40 = 0;
-  f44 = 0;
+ParseNode::ParseNode(const char *s) throw() {
+  head = 0;
+  tail = 0;
+  count = 0;
   Unk005925a0Str tmp(s);
-  ((Unk00591bc0Obj *)&str)->Copy((Unk00591bc0Obj *)&tmp);
-  f38 = 0;
+  ((Unk00591bc0Obj *)&name)->Copy((Unk00591bc0Obj *)&tmp);
+  source = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00592830
-Unk00592840::~Unk00592840() { list.Clear(); }
+ParseNode::~ParseNode() { ((UnkList00591d20 *)&head)->Clear(); }
 
-// SYNTHETIC: LEGOBATMAN 0x00592840 Unk00592840::`scalar deleting destructor'
+// SYNTHETIC: LEGOBATMAN 0x00592840 ParseNode::`scalar deleting destructor'
 
 struct ChainNodeW {
   u32 low : 31;
@@ -2411,33 +2358,14 @@ struct ChainNodeW {
   Unk005912b0Link *prev;
 };
 
-struct Unk005929c0Node {
-  char pad0[4];
-  Unk005929c0Node *prev;
-  Unk005929c0Node *next;
-  char padc[0x3c];
-  void *owner;
-  Unk005929c0Node *Init(void *a);
-  Unk005929c0Node(void *a);
-};
-
-struct Unk005929c0List {
-  u8 pad0[0x3c - 0x0];
-  Unk005929c0Node *head; // 0x3c
-  Unk005929c0Node *tail; // 0x40
-  int count;             // 0x44
-  Unk005929c0Node *Add(void *a);
-  Unk005929c0Node *AddNode(void *a);
-};
-
 // FUNCTION: LEGOBATMAN 0x00592930
-Unk005929c0Node *Unk005929c0List::AddNode(void *a) {
-  Unk005929c0Node *n = new Unk005929c0Node(a);
+ParseNode *ParseNode::AddNode(ParseNodeSource *a) {
+  ParseNode *n = new ParseNode(a);
   n->owner = this;
-  n->prev = 0;
-  n->next = tail;
+  n->next = 0;
+  n->previous = tail;
   if (tail) {
-    tail->prev = n;
+    tail->next = n;
   }
   if (head) {
     tail = n;
@@ -2449,46 +2377,29 @@ Unk005929c0Node *Unk005929c0List::AddNode(void *a) {
   return n;
 }
 
-struct Unk00592870Obj : Unk00592790Link {
-  virtual ~Unk00592870Obj();
-  virtual void v1();
-  virtual void v2(Unk00592870Obj *o);
-  Unk005925a0Str str;
-  Unk00592870Obj *f38;
-  int f3c;
-  int f40;
-  int f44;
-  Unk00592870Obj(Unk00592870Obj *p);
-};
-
 extern const char g_Unk00851479[];
 
 // FUNCTION: LEGOBATMAN 0x00592870
-Unk00592870Obj::Unk00592870Obj(Unk00592870Obj *p) {
-  f3c = 0;
-  f40 = 0;
-  f44 = 0;
+ParseNode::ParseNode(ParseNodeSource *p) {
+  head = 0;
+  tail = 0;
+  count = 0;
   Unk005925a0Str tmp(g_Unk00851479);
-  ((Unk00591bc0Obj *)&str)->Copy((Unk00591bc0Obj *)&tmp);
-  f38 = p;
+  ((Unk00591bc0Obj *)&name)->Copy((Unk00591bc0Obj *)&tmp);
+  source = p;
   if (p && !g_Unk00a93ff0) {
-    p->v2(this);
+    p->AddTo(this);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x005929c0
-Unk005929c0Node *Unk005929c0List::Add(void *a) {
-  Unk005929c0Node *n = (Unk005929c0Node *)operator new(0x4c);
-  if (n) {
-    n = n->Init(a);
-  } else {
-    n = 0;
-  }
+ParseNode *ParseNode::Add(const char *a) {
+  ParseNode *n = new ParseNode(a);
   n->owner = this;
-  n->prev = 0;
-  n->next = tail;
+  n->next = 0;
+  n->previous = tail;
   if (tail) {
-    tail->prev = n;
+    tail->next = n;
   }
   if (!head) {
     tail = n;
@@ -2578,9 +2489,9 @@ void Unk5924b0Node::Attach(const char *name, UnkList00591df0 *list) {
       }
     }
   } else {
-    Unk005929c0Node *node = ((Unk005929c0List *)this)->Add((void *)name);
+    ParseNode *node = ((ParseNode *)this)->Add(name);
     for (UnkListObj *e = list->head; e; e = (UnkListObj *)e->next) {
-      ((Unk005929c0List *)node)->AddNode(e);
+      node->AddNode((ParseNodeSource *)e);
     }
   }
 }
@@ -2674,15 +2585,15 @@ struct Unk00592d30Obj {
   char pad4[0x334];
   char defnode[0x14];
   const char *defname;
-  Unk00592d30Node *Get(Unk00592d30Key *k, Unk005929c0List *list);
+  Unk00592d30Node *Get(Unk00592d30Key *k, ParseNode *list);
 };
 
 // FUNCTION: LEGOBATMAN 0x00592d30
-Unk00592d30Node *Unk00592d30Obj::Get(Unk00592d30Key *k, Unk005929c0List *list) {
+Unk00592d30Node *Unk00592d30Obj::Get(Unk00592d30Key *k, ParseNode *list) {
   Unk00592d30Node *n;
   void *r = Lookup(k, 0);
   if (r) {
-    n = (Unk00592d30Node *)((Unk005929c0List *)list)->AddNode(r);
+    n = (Unk00592d30Node *)list->AddNode((ParseNodeSource *)r);
     if (n) {
       goto done;
     }
@@ -2691,7 +2602,7 @@ Unk00592d30Node *Unk00592d30Obj::Get(Unk00592d30Key *k, Unk005929c0List *list) {
     n = (Unk00592d30Node *)defnode;
   } else {
     k = (Unk00592d30Key *)k->name;
-    n = (Unk00592d30Node *)list->Add(k);
+    n = (Unk00592d30Node *)list->Add((const char *)k);
   }
 done:
   if (n->child) {
@@ -2810,9 +2721,8 @@ struct Unk00593080Node {
 // FUNCTION: LEGOBATMAN 0x00593080
 void Unk00592df0Obj::FUN_00593080(void *list) {
   FUN_00592b00(0);
-  Unk00593080Node *node =
-      (Unk00593080Node *)((Unk00592d30Obj *)this)
-          ->Get((Unk00592d30Key *)&buf, (Unk005929c0List *)list);
+  Unk00593080Node *node = (Unk00593080Node *)((Unk00592d30Obj *)this)
+                              ->Get((Unk00592d30Key *)&buf, (ParseNode *)list);
   FUN_00592b00(0);
   while (NuStrCmp(buf.data, "begin") == 0) {
     FUN_00593080(node);
