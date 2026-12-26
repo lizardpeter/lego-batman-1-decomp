@@ -63,6 +63,9 @@
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009cabdc
+char g_unk009cabdc[16];
+
 struct MISSIONDATA;
 
 struct MISSIONDATA;
@@ -1512,7 +1515,7 @@ i32 Unk_00433850(void) { return -1; }
 i32 Unk_00433860(void) { return 0; }
 
 // GLOBAL: LEGOBATMAN 0x00937bdc
-extern i32 g_unk00937bdc;
+i32 g_unk00937bdc = (i32) "credits";
 
 // FUNCTION: LEGOBATMAN 0x00433870
 i32 Unk_00433870(void) { return g_unk00937bdc; }
@@ -1817,7 +1820,6 @@ struct CHEAT_s;
 extern void (*g_unk00ac6f40)();
 // GLOBAL: LEGOBATMAN 0x00aca560
 extern i32 AREACOUNT;
-// GLOBAL: LEGOBATMAN 0x00aca554
 
 // GLOBAL: LEGOBATMAN 0x009363b0
 extern i16 g_9363b0;
@@ -2066,21 +2068,21 @@ extern Unk004e59a0Ent *g_unk009ccd18;
 // GLOBAL: LEGOBATMAN 0x00ab08d0
 i32 g_unk00ab08d0; // points per character
 // GLOBAL: LEGOBATMAN 0x00ab08d4
-extern i32 g_unk00ab08d4; // points per super story
+i32 g_unk00ab08d4; // points per super story
 // GLOBAL: LEGOBATMAN 0x00ab08d8
-extern i32 g_unk00ab08d8; // points per super bonus
+i32 g_unk00ab08d8; // points per super bonus
 // GLOBAL: LEGOBATMAN 0x00ab08dc
-extern i32 g_unk00ab08dc; // points per time trial
+i32 g_unk00ab08dc; // points per time trial
 // GLOBAL: LEGOBATMAN 0x00ab08e0
-extern i32 g_unk00ab08e0; // points per story
+i32 g_unk00ab08e0; // points per story
 // GLOBAL: LEGOBATMAN 0x00ab08e4
-extern i32 g_unk00ab08e4; // points per challenge
+i32 g_unk00ab08e4; // points per challenge
 // GLOBAL: LEGOBATMAN 0x00ab08e8
-extern i32 g_unk00ab08e8; // points per minikit
+i32 g_unk00ab08e8; // points per minikit
 // GLOBAL: LEGOBATMAN 0x00ab08ec
-extern i32 g_unk00ab08ec; // points per true hero
+i32 g_unk00ab08ec; // points per true hero
 // GLOBAL: LEGOBATMAN 0x00ab08f0
-extern i32 g_unk00ab08f0; // points per red brick
+i32 g_unk00ab08f0; // points per red brick
 // GLOBAL: LEGOBATMAN 0x00ab08f4
 i32 g_unk00ab08f4; // points per mission
 // GLOBAL: LEGOBATMAN 0x00ab08f8
@@ -2534,7 +2536,7 @@ struct Object00435140 {
 #define PLAYERS00435140 ((Object00435140 **)Player)
 
 extern i32 g_unk00aca8f8;
-extern i32 ResetBits;
+i32 ResetBits;
 extern f32 g_unk00acb07c;
 extern i32 texanimbits;
 extern i32 g_unk00a28b4c;

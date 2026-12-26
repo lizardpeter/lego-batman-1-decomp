@@ -337,11 +337,11 @@ DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00acb068
-extern i32 Door_UseCutCam;
+i32 Door_UseCutCam;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00acb040
-extern char Door_ExitCameraSplineName[];
+char Door_ExitCameraSplineName[32];
 // GLOBAL: LEGOBATMAN 0x00acafd4
 nuvec_s Door_CutCamPos0;
 // GLOBAL: LEGOBATMAN 0x00acafe8
@@ -590,7 +590,7 @@ extern i32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00acafd0
 i32 g_unk00acafd0;
 // GLOBAL: LEGOBATMAN 0x00acaff8
-extern DOOR_s *g_unk00acaff8;
+DOOR_s *g_unk00acaff8;
 // GLOBAL: LEGOBATMAN 0x00acb070
 i32 g_unk00acb070;
 // GLOBAL: LEGOBATMAN 0x00acb084

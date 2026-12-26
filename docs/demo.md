@@ -24,6 +24,8 @@ would differ. A value taken from here stays unconfirmed until it is compared wit
    the one that uses it. That a file is the only user, or the only user between two units,
    is not enough: the ids at `009618a4` look like `unk_005e23d0.cpp`'s by that rule, and defining one there changes
    `ClimbObj_SelectAnim`.
+   Where neither says more, the variable is defined in the user nearest to its neighbours' files. That is a guess: it
+   changes nothing the game does, only the order of the data, and comparing a linked exe with the target settles it.
 2. **One type.** Every user declares it the same way. The type with the most behind it wins: a struct that has its
    original name over a partial view, a view over `void *` or `int`. The other files cast where they use it, and those
    casts go when their partial copies of the struct do. A form that reaches over a neighbour (`Player[8]`, whose entries
@@ -37,6 +39,8 @@ would differ. A value taken from here stays unconfirmed until it is compared wit
    `#ifdef LB1_GOG`. `g_unk00936024` is the one such value nothing else speaks for: 3 in the demo, 5 in GOG's.
    What the linker placed before `009a9950` starts as something other than zero, so a demo variable in its zero part
    there (`0096030c`) is a difference too, and GOG's value is the target's.
+   The 32 shaders with debug information hold the path of their source, which the target has another of:
+   `tools/shader_debug.py` makes the target's from GOG's.
 
 `tools/variables.py` compares each value with the target's records, GOG's exe and the demo, and writes
 `analysis/LEGOBatman/values.tsv` with the evidence for it, `strings.tsv` for the strings those values point at and

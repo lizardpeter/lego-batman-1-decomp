@@ -413,7 +413,7 @@ struct AISCRIPTCONST_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad43c0
-extern AISCRIPTCONST_s aiscript_const[];
+AISCRIPTCONST_s aiscript_const[8];
 // GLOBAL: LEGOBATMAN 0x00ad4520
 i32 aiscript_const_curr;
 
@@ -4353,7 +4353,6 @@ void UnkBuildPosRotMtx(UnkPosRot6a8570 *o) {
 }
 
 typedef void (*CHECK_ANTINODE_FN)(APIOBJECT_s *, AIANTINODE *, NUVEC *, f32);
-// GLOBAL: LEGOBATMAN 0x0099e2a4
 extern CHECK_ANTINODE_FN checkantinodefns[3];
 
 // FUNCTION: LEGOBATMAN 0x006a85a0
@@ -9310,7 +9309,6 @@ struct BugPitSplatterGrid : BugPitGrid48Full {
   void AddSplatterLight(AIVec &pos, float radius, float time);
 };
 
-// GLOBAL: LEGOBATMAN 0x00854398
 // GLOBAL: LEGOBATMAN 0x008543a4
 struct BugPitData {
   BugPitData *next;
@@ -16538,3 +16536,10 @@ void Unk_006bec10(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006bec20
 void Unk_006bec20(void) {}
+
+// GLOBAL: LEGOBATMAN 0x0099e2a4
+CHECK_ANTINODE_FN checkantinodefns[3] = {
+    (void (*)(APIOBJECT_s *, AIANTINODE *, nuvec_s *,
+              float))AISysCheckAntinode_Circle,
+    (void (*)(APIOBJECT_s *, AIANTINODE *, nuvec_s *, float))FUN_006a7c50,
+    (void (*)(APIOBJECT_s *, AIANTINODE *, nuvec_s *, float))FUN_006a8080};

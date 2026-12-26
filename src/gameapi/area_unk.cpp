@@ -76,7 +76,7 @@ i32 g_unk00aca598;
 i32 g_unk00aca59c;
 
 // GLOBAL: LEGOBATMAN 0x00aca554
-extern AREADATA *ADataList;
+AREADATA *ADataList;
 
 typedef struct nugscn_s NUGSCN;
 
@@ -1284,7 +1284,7 @@ struct AreaGCDataView {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca45c
-extern APICHARACTERMODELLIST_s Area_PlayerModelList[];
+APICHARACTERMODELLIST_s Area_PlayerModelList[9];
 struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb82c
 extern GAMECHARACTERDATA_s *GCDataList;
@@ -1457,13 +1457,13 @@ i32 Area_PlayerModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca34c
 i32 g_unk00aca34c;
 // GLOBAL: LEGOBATMAN 0x00aca274
-extern i16 Area_PlayerIDList[];
+i16 Area_PlayerIDList[10];
 // GLOBAL: LEGOBATMAN 0x00aca288
-extern APICHARACTERMODELLIST_s Area_StoryModelList[];
+APICHARACTERMODELLIST_s Area_StoryModelList[49];
 // GLOBAL: LEGOBATMAN 0x00aca488
 i32 Area_StoryModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca350
-extern APICHARACTERMODELLIST_s Area_FreePlayModelList[];
+APICHARACTERMODELLIST_s Area_FreePlayModelList[49];
 // GLOBAL: LEGOBATMAN 0x00aca414
 i32 Area_FreePlayModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca418
@@ -1487,7 +1487,7 @@ i32 g_unk00aca43c;
 // GLOBAL: LEGOBATMAN 0x00aca458
 i32 g_unk00aca458;
 // GLOBAL: LEGOBATMAN 0x00aca490
-extern APICHARACTERMODELLIST_s Area_MissionModelList[];
+APICHARACTERMODELLIST_s Area_MissionModelList[49];
 // GLOBAL: LEGOBATMAN 0x00aca484
 i32 Area_MissionModelCount;
 struct LevelLoad_unk;

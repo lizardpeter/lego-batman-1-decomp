@@ -4554,9 +4554,9 @@ extern APICHARSYS_s *apicharsys;
 struct GAMECHARACTERDATA_s;
 extern GAMECHARACTERDATA_s *GCDataList;
 
-extern u8 g_unk00936b4c[];
-extern u8 g_unk00936b50[];
-extern u8 g_unk00936b54[];
+u8 g_unk00936b4c[4] = {2, 4, 6};
+u8 g_unk00936b50[4] = {1, 3, 5};
+u8 g_unk00936b54[4] = {8, 9, 10};
 
 // FUNCTION: LEGOBATMAN 0x00426960
 struct gameobject_s *GetOtherActivePlayer(struct gameobject_s *object) {
@@ -4736,11 +4736,11 @@ static void FUN_00426c50(char *obj) {
   *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b4c[qrand() / 21846];
 }
 
-extern u8 g_unk00936b58[];
-extern u8 g_unk00936b5c[];
-extern u8 g_unk00936b60[];
-extern u8 g_unk00936b64[];
-extern u8 g_unk00936b68[];
+u8 g_unk00936b58[4] = {9, 11, 13};
+u8 g_unk00936b5c[4] = {8, 10, 12};
+u8 g_unk00936b60[4] = {18, 19, 20};
+u8 g_unk00936b64[4] = {3, 5, 7};
+u8 g_unk00936b68[4] = {2, 4, 6};
 extern u8 g_unk00936b6c[];
 
 // FUNCTION: LEGOBATMAN 0x00426d10
@@ -6211,7 +6211,6 @@ struct Unk42a440World {
   char pad130[0x2b04 - 0x130];
   char *f2b04;
 };
-// GLOBAL: LEGOBATMAN 0x00960894
 
 // GLOBAL: LEGOBATMAN 0x009363cc
 u16 g_unk009363cc = 65535;
@@ -6585,7 +6584,6 @@ extern f32 g_unk00a96078;
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern i32 g_unk0095f72c;
-// GLOBAL: LEGOBATMAN 0x00ab39cc
 struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
 extern NURAND_s GAMERAND;

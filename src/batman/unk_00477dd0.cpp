@@ -75,10 +75,10 @@ extern i32 g_unk00960e9c;
 extern i32 g_unk00960ea0;
 extern i32 g_unk00960ea4;
 extern i32 g_unk00960ea8;
-extern i32 g_unk00960eac;
-extern i32 g_unk00960eb0;
+i32 g_unk00960eac = -1;
+i32 g_unk00960eb0 = -1;
 extern i32 g_unk00960eb4;
-extern i32 g_unk00960eb8;
+i32 g_unk00960eb8 = -1;
 extern i32 g_unk00960ebc;
 extern i32 g_unk00960ec0;
 extern i32 g_unk00960ec8;
@@ -86,7 +86,7 @@ extern i32 g_unk00960ec4;
 extern i32 g_unk00960e88;
 extern i32 LEGOHINT_FREEPLAYTOGGLE;
 extern i32 g_unk00960ecc;
-extern i32 g_unk00960ed0;
+i32 g_unk00960ed0 = -1;
 extern i32 g_unk00960ed4;
 
 // FUNCTION: LEGOBATMAN 0x00477ec0

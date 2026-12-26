@@ -173,7 +173,7 @@ struct Unk533e40Obj {
   Unk533e40Slot *slots;
   void FreeSlot(int i);
 };
-extern char g_unk009e6db4[];
+char g_unk009e6db4[28];
 extern void(__stdcall *g_unk02a17938)(void *);
 extern void(__stdcall *g_unk02a17934)(void *);
 
@@ -475,7 +475,7 @@ int g_unk0094eae0 = 1;
 // GLOBAL: LEGOBATMAN 0x009e6de4
 i32 g_unk009e6de4;
 // GLOBAL: LEGOBATMAN 0x0090ac54
-extern Unk534180Guid g_unk0090ac54;
+Unk534180Guid g_unk0090ac54;
 
 // FUNCTION: LEGOBATMAN 0x00534180
 int Unk534180Obj::FUN_00534180(char *name, int index) {
@@ -963,7 +963,7 @@ struct Unk534600Obj {
   int field_d10;
   void FUN_00534600();
 };
-extern char g_unk009e6d98[];
+char g_unk009e6d98[28];
 extern i32 g_unk009e6de4;
 
 // FUNCTION: LEGOBATMAN 0x00534600

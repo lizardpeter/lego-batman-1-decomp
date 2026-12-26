@@ -2375,7 +2375,7 @@ struct Unk4483e0Anim {
   u8 pad0[0x5c];
   u16 index;
 };
-extern float g_unk009c5b50[];
+float g_unk009c5b50[1];
 
 // FUNCTION: LEGOBATMAN 0x004483e0
 void FUN_004483e0(char *o, i32 first, i32 last) {
@@ -4127,7 +4127,7 @@ i32 active_baddy_count;
 // GLOBAL: LEGOBATMAN 0x00ab080c
 u32 LEGO_AIPATHCNX_WALLSHUFFLE; // wall shuffle
 // GLOBAL: LEGOBATMAN 0x00ab0804
-extern u32 g_unk00ab0804;
+u32 g_unk00ab0804;
 // GLOBAL: LEGOBATMAN 0x00ab07fc
 u32 LEGO_AIPATHCNX_VARIANT_FLAG1; // climb
 // GLOBAL: LEGOBATMAN 0x00ab0808

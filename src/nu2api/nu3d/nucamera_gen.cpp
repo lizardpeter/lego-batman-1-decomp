@@ -18,6 +18,10 @@
 #include "numainfilter_gen_unk_api.h"
 #include "unk_006f3b70_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009a6fd0
+NUMTX g_unk009a6fd0 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+
 // FUNCTION: LEGOBATMAN 0x00715180
 extern "C" NUCAMERA *NuCameraCreate() {
   NUCAMERA *cam = (NUCAMERA *)NuMemAllocFn(sizeof(NUCAMERA), __FILE__, 0x12a);
@@ -77,7 +81,8 @@ f32 NuAtan2DAF(f32 dx, f32 dy);
 #include <string.h>
 
 // GLOBAL: LEGOBATMAN 0x009a7010
-extern numtx_s vpc_sci_mtx;
+numtx_s vpc_sci_mtx = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 
 // GLOBAL: LEGOBATMAN 0x009a7050
 extern numtx_s vpc_vport_mtx;
@@ -148,7 +153,8 @@ i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 extern i32 PS2_REZ_H;
 // GLOBAL: LEGOBATMAN 0x009a6f10
-extern NUMTX g_unk009a6f10;
+NUMTX g_unk009a6f10 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x029e3c70
 extern f32 g_unk029e3c70[16];
 // GLOBAL: LEGOBATMAN 0x029e3cb0
@@ -556,7 +562,8 @@ extern Unk006f2af0CameraState CameraSavedStates[];
 struct numtx_s;
 extern numtx_s vpc_sci_mtx;
 // GLOBAL: LEGOBATMAN 0x009a7110
-extern NUMTX g_unk009a7110;
+NUMTX g_unk009a7110 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x029f3fb0
 i32 g_unk029f3fb0;
 

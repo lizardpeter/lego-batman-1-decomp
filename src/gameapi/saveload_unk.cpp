@@ -759,12 +759,12 @@ extern VUFNT *SmartTextFont;
 
 extern VUFNT *SmartTextFont;
 // GLOBAL: LEGOBATMAN 0x0099efe4
-extern f32 TextScaleX;
+f32 TextScaleX = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0099efe8
-extern f32 TextScaleY;
+f32 TextScaleY = 1.0f;
 enum { TEXT_ALIGN_TOP = 1, TEXT_ALIGN_BOTTOM = 4 };
 // GLOBAL: LEGOBATMAN 0x00ad7290
-extern f32 text3d_width;
+f32 text3d_width;
 // GLOBAL: LEGOBATMAN 0x00ad69c8
 f32 text3d_height;
 // GLOBAL: LEGOBATMAN 0x00ad7468
@@ -2984,13 +2984,13 @@ void MenuSmartTextEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4b4
-extern u16 *apitxt_GAMESAVING;
+u16 *apitxt_GAMESAVING = (u16 *)"Saving game...";
 
 // GLOBAL: LEGOBATMAN 0x0099e4c8
-extern u16 *apitxt_NODATAAVAILABLE;
+u16 *apitxt_NODATAAVAILABLE = (u16 *)"No %s data present";
 
 // GLOBAL: LEGOBATMAN 0x0099f29c
-extern u16 *apiGameName;
+u16 *apiGameName = (u16 *)"Game";
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c6c10
@@ -3023,10 +3023,10 @@ static void MenuDrawSavedMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4c0
-extern u16 *apitxt_FAILEDTOSAVE;
+u16 *apitxt_FAILEDTOSAVE = (u16 *)"Failed to Save";
 
 // GLOBAL: LEGOBATMAN 0x0099e4c4
-extern u16 *apitxt_FAILEDTOOVERWRITE;
+u16 *apitxt_FAILEDTOOVERWRITE = (u16 *)"Failed to Overwrite";
 
 // GLOBAL: LEGOBATMAN 0x00ad72dc
 extern i32 Menu_Overwriteflag;
@@ -3069,7 +3069,7 @@ void Unk_006c6f30(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4bc
-extern u16 *apitxt_FAILEDTOLOAD;
+u16 *apitxt_FAILEDTOLOAD = (u16 *)"Failed to Load";
 // GLOBAL: LEGOBATMAN 0x0099e4dc
 char *g_unk0099e4dc = " ";
 // GLOBAL: LEGOBATMAN 0x00ad7334

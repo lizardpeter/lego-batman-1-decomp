@@ -1778,7 +1778,7 @@ extern i32 g_unk00ac73a8;
 // GLOBAL: LEGOBATMAN 0x009bf2f8
 extern char g_unk009bf2f8[][0x840];
 // GLOBAL: LEGOBATMAN 0x009bfb38
-extern u32 g_unk009bfb38[];
+u32 g_unk009bfb38[3696];
 // GLOBAL: LEGOBATMAN 0x0093588c
 f32 g_unk0093588c = 3.5f;
 // GLOBAL: LEGOBATMAN 0x00960c98

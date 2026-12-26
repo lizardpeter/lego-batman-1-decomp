@@ -136,11 +136,11 @@ extern i32 EPISODECOUNT;
 extern Unk_LastAData *LastAData;
 
 // GLOBAL: LEGOBATMAN 0x009ca3f0
-extern nuhspecial_s Credits_Specials[];
+nuhspecial_s Credits_Specials[1];
 // GLOBAL: LEGOBATMAN 0x009ca954
 i32 Credits_SpecialCount;
 // GLOBAL: LEGOBATMAN 0x00aca840
-extern f32 LevTime[];
+f32 LevTime[1];
 // GLOBAL: LEGOBATMAN 0x00aca844
 f32 g_unk_00aca844;
 
@@ -152,7 +152,7 @@ struct Unk4a64e0Entry {
 i32 FreePlayModelCount;
 extern i16 PlayerList[8];
 struct Unk4a64e0Entry;
-extern Unk4a64e0Entry FreePlayModelList[];
+Unk4a64e0Entry FreePlayModelList[50];
 
 // GLOBAL: LEGOBATMAN 0x00a958b8
 union variptr_u;
@@ -1603,7 +1603,7 @@ extern variptr_u g_wi1_start;
 extern variptr_u g_wi1_end;
 struct nugscn_s;
 // GLOBAL: LEGOBATMAN 0x00963c98
-extern char g_unk00963c98[];
+char g_unk00963c98[48] = "stuff\\icons\\icons_all.gsc";
 // GLOBAL: LEGOBATMAN 0x00aca45c
 extern APICHARACTERMODELLIST_s Area_PlayerModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca270
@@ -1888,7 +1888,7 @@ extern i32 g_unk00aca444;
 extern i32 g_unk00aca448;
 extern i32 g_unk00aca44c;
 i32 g_unk00aca454;
-extern i32 g_itemMask;
+i32 g_itemMask;
 extern i32 g_unk00aca458;
 extern i32 g_unk00ab0854;
 extern i32 g_unk00ab086c;
@@ -3542,10 +3542,10 @@ extern Unk14 g_unk00ab3660[8];
 extern TIMER g_unk00a96040;
 extern TIMER g_unk00a95fd0;
 extern f32 g_unk009cb090;
-extern i32 g_unk00ab0840;
-extern i32 g_unk00ab0844;
+i32 g_unk00ab0840;
+i32 g_unk00ab0844;
 extern i32 g_unk00ab0878[];
-extern i32 g_unk00ab087c;
+i32 g_unk00ab087c;
 extern i32 g_unk00ab0870;
 struct DOOR_s;
 extern DOOR_s *g_unk00acaff8;
@@ -4488,7 +4488,7 @@ extern char ConfigBuffer[];
 // GLOBAL: LEGOBATMAN 0x00aca8cc
 extern nufpcomjmp_s *g_unk_00aca8cc;
 // GLOBAL: LEGOBATMAN 0x009ca9a0
-extern char g_unk009ca9a0[];
+char g_unk009ca9a0[8];
 // GLOBAL: LEGOBATMAN 0x0093a4d0
 extern char *g_unk0093a4d0[];
 // GLOBAL: LEGOBATMAN 0x00acb820

@@ -354,7 +354,7 @@ u16 TurnRotAntiClockwise(u16 current, u16 target, i32 rate) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fd2c
-extern nuvec_s v001;
+nuvec_s v001 = {0.0f, 0.0f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x005ae950
 f32 PushingTowardsAngle(u16 input_angle, u16 direction) {

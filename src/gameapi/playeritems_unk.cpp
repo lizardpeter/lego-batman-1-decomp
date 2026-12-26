@@ -2837,7 +2837,7 @@ void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color) {
   }
 }
 
-extern f32 g_unk0096217c[];
+f32 g_unk0096217c[1];
 struct NURAND_s;
 extern NURAND_s GAMERAND;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
@@ -6161,14 +6161,14 @@ extern f32 g_unk00965308;
 extern f32 g_unk0096530c;
 extern f32 g_unk00965310;
 extern f32 text3d_width;
-extern i32 g_unk00965318[];
-extern i32 g_unk0096531c;
+i32 g_unk00965318[1] = {-1};
+i32 g_unk0096531c = -1;
 // GLOBAL: LEGOBATMAN 0x00965304
 f32 HudCoinAdjustY = -0.006f;
 // GLOBAL: LEGOBATMAN 0x009631d4
 i32 g_unk009631d4 = -1;
 // GLOBAL: LEGOBATMAN 0x00acd9c4
-extern f32 g_unk00acd9c4[2];
+f32 g_unk00acd9c4[2];
 
 // FUNCTION: LEGOBATMAN 0x00635e30
 void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions,

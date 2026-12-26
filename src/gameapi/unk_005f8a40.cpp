@@ -326,7 +326,7 @@ i32 Obj_CheckSurfaceHeight(Obj005f8fb0 *obj) {
   return 0;
 }
 
-extern char g_unk009623b8[];
+char g_unk009623b8[16] = "default";
 extern char g_unk00962738[];
 // GLOBAL: LEGOBATMAN 0x00aca200
 static u8 *g_unk00aca200 = 0;

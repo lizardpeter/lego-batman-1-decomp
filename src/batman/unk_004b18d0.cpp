@@ -793,7 +793,7 @@ struct Unk004b3560Progress {
 extern Unk004b3560Progress g_unk00ab365eProgress[2];
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
-extern LEVELDATA_s *NewLData;
+LEVELDATA_s *NewLData;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8b0
 extern LEVELDATA_s *g_unk00aca8b0;
@@ -1396,6 +1396,7 @@ extern "C" {
 i16 g_unk009cd928;
 }
 extern "C" i16 g_unk009cd86c;
+i16 g_unk009cd86c;
 extern "C" i16 g_unk009cd884;
 extern "C" i16 g_unk009cd948;
 extern "C" i32 ChallengeMode;
@@ -1584,11 +1585,11 @@ i16 g_unk009cd8a8;
 // GLOBAL: LEGOBATMAN 0x00ad72c8
 extern i32 MenuStopDraw;
 // GLOBAL: LEGOBATMAN 0x00941058
-extern u8 g_unk00941058[];
+u8 g_unk00941058[1] = {255};
 // GLOBAL: LEGOBATMAN 0x00941059
 u8 g_unk00941059 = 191;
 // GLOBAL: LEGOBATMAN 0x009cae40
-extern u8 g_unk009cae40[];
+u8 g_unk009cae40[1];
 
 // FUNCTION: LEGOBATMAN 0x004b4370
 void MenuDrawPauseRestart(MENU *menu) {

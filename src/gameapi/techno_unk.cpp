@@ -638,7 +638,7 @@ typedef struct GRAPPLE_s {
   struct GIZMO_s *gizmo;           // 0x198
 } GRAPPLE;
 
-extern u8 g_unk00a984b8[];
+u8 g_unk00a984b8[8];
 struct Unk5a9ab0Tech {
   u8 pad0[0x1dc];
   f32 f1dc;
@@ -2154,7 +2154,7 @@ struct Unk5abdf0Obj {
   u16 anim;
 };
 extern i16 g_unk00961960;
-extern i16 g_unk00961964;
+i16 g_unk00961964 = -1;
 extern u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x005abdf0

@@ -421,7 +421,7 @@ i32 g_unk0095e160 = 1;
 // FUNCTION: LEGOBATMAN 0x00583ef0
 void FUN_00583ef0(i32 v) { g_unk0095e160 = v; }
 
-extern u32 partseed;
+u32 partseed = 0x5c0999;
 // FUNCTION: LEGOBATMAN 0x00583f00
 void NuPartSetSeed(u32 seed) { partseed = seed; }
 
@@ -464,7 +464,7 @@ i32 part_emits_used; // part_emits_used
 // GLOBAL: LEGOBATMAN 0x00a37360
 i32 g_unk00a37360[8]; // part_page_used
 // GLOBAL: LEGOBATMAN 0x00a29590
-extern i32 edpart_page_stop[]; // part_page_on
+i32 edpart_page_stop[8]; // part_page_on
 
 // GLOBAL: LEGOBATMAN 0x00a361c0
 i32 g_unk00a361c0[32]; // part_scene_pageid

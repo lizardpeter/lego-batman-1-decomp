@@ -158,7 +158,7 @@ typedef struct SPINNERPROGRESS_s {
 } SPINNERPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x0095fe64
-extern char Spinner_OutputNameBuf[];
+char Spinner_OutputNameBuf[16] = "100% Complete";
 
 char *NuIToA(i32 value, char *buffer, i32 radix);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);

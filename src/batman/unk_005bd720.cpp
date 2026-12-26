@@ -70,7 +70,7 @@ extern TIMER PauseTimer;
 f32 DoubleScoreTime;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 struct TIMER_s;
-extern TIMER_s JoinInTimer;
+TIMER_s JoinInTimer;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -555,7 +555,7 @@ i32 g_unk00ab09b4;
 // GLOBAL: LEGOBATMAN 0x0096549c
 extern f32 g_unk0096549c;
 // GLOBAL: LEGOBATMAN 0x0095ed7c
-extern i32 g_unk0095ed7c[];
+i32 g_unk0095ed7c[1] = {-1};
 // GLOBAL: LEGOBATMAN 0x0095ed80
 i32 g_unk0095ed80 = -1;
 // GLOBAL: LEGOBATMAN 0x0095ed84

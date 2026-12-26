@@ -55,7 +55,7 @@ void Unk_InlineUser_00642690(f32 *v, f32 a, i32 i) {
 i32 Unk_InlineUser_NuASin_006426e0(f32 a) { return NuASin(a); }
 
 // GLOBAL: LEGOBATMAN 0x00966734
-extern f32 g_unk00966734[4];
+f32 g_unk00966734[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x00966744
 extern f32 g_unk00966744;
 // GLOBAL: LEGOBATMAN 0x00966748

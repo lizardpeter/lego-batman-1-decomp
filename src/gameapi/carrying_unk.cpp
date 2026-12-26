@@ -38,6 +38,9 @@
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00aca428
+i32 g_unk00aca428;
+
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 f32 g_unk00a95ff0;
 
@@ -199,7 +202,7 @@ void MiniKits_Init(VARIPTR *buffer, VARIPTR *end) {
   buffer->addr += (u32)CHARCOUNT * 4u;
 }
 
-extern char g_unk0096683c[];
+char g_unk0096683c[32] = "chars\\minikits\\";
 
 // FUNCTION: LEGOBATMAN 0x00647050
 void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,

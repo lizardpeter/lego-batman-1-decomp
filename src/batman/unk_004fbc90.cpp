@@ -996,11 +996,11 @@ struct Unk004fdce0Bolt {
 struct BTSys_s;
 extern BTSys_s *BoltSys;
 extern i32 g_unk00961c0c;
-extern i32 g_unk00961c10;
+i32 g_unk00961c10 = -1;
 extern i32 g_unk00961c38;
 extern i32 g_unk00961c3c;
 extern i32 g_unk00961c40;
-extern i32 g_unk00961c44;
+i32 g_unk00961c44 = -1;
 extern u16 g_unk009364c0;
 extern u16 g_unk0093648c;
 extern u16 g_unk009364c4;

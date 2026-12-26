@@ -887,7 +887,7 @@ fn	f9331e427c94f2d5222ec4be5776316e	src/batman/unk_0060ce80.cpp	void __cdecl Unk
 fn	2b08bb7aa7028ad8cc7eb274be3b1699	src/batman/unk_0060d0d0.cpp	void __cdecl Unk_InlineUser_0060d0d0(float *, float, int)
 fn	559bc4f2e1aaf21bd4d7676570fa73e0	src/batman/unk_0060f560.cpp	char * __cdecl Unk60f560Find(struct Unk60f560Obj *)
 fn	13449af0c36597542789b165fc4fcac2	src/batman/unk_00679840.cpp	float __cdecl PointerLength(struct VuVec const &)
-fn	09024b490e7e05f028ad550111d1a6d0	src/batman/unk_00679840.cpp	float __cdecl WMBlend(float, float)
+fn	52fd8f510842ecb0d5b7dd1c545b9125	src/batman/unk_00679840.cpp	float __cdecl WMBlend(float, float)
 fn	a2c66703c86d1a67f3f2694f7621de87	src/batman/unk_00679840.cpp	float __cdecl WMLerp(float, float, float)
 fn	b0c45f6d39d1d8dae17095926ed83fb6	src/batman/unk_00679840.cpp	public: __thiscall VuVec::VuVec(float, float, float)
 fn	caf182b4864d81f385260f1df640c1db	src/batman/unk_00679840.cpp	public: struct VuVec & __thiscall VuVec::operator+=(struct VuVec const &)
@@ -3096,8 +3096,6 @@ ref	gog:93e355:?g_unk0048dd90Tab@@3PAEA	src/batman/powerup_unk.cpp	unsigned char
 ref	steam:93e355:?g_unk0048dd90Tab@@3PAEA	src/batman/powerup_unk.cpp	unsigned char *g_unk0048dd90Tab
 ref	gog:4e3390:?NuSinApprox@@YAMH@Z	src/batman/radio_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:4e3390:?NuSinApprox@@YAMH@Z	src/batman/radio_unk.cpp	float __cdecl NuSinApprox(int)
-ref	gog:943cf0:_g_unk00943cf0	src/batman/shop_unk.cpp	_g_unk00943cf0
-ref	steam:943cf0:_g_unk00943cf0	src/batman/shop_unk.cpp	_g_unk00943cf0
 ref	gog:4e5520:?NuSinApprox@@YAMH@Z	src/batman/shop_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:4e5520:?NuSinApprox@@YAMH@Z	src/batman/shop_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:85d0f8:?wait@?1??FUN_004ed2d0@@YAHXZ@4MA	src/batman/shop_unk.cpp	float `int __cdecl FUN_004ed2d0(void)'::`2'::wait
@@ -3170,8 +3168,6 @@ ref	gog:936938:?ComplexShadowBase@@3MA	src/batman/unk_0041d1c0.cpp	float Complex
 ref	steam:936938:?ComplexShadowBase@@3MA	src/batman/unk_0041d1c0.cpp	float ComplexShadowBase
 ref	gog:41d1e0:?NuSinApprox@@YAMH@Z	src/batman/unk_0041d1c0.cpp	float __cdecl NuSinApprox(int)
 ref	steam:41d1e0:?NuSinApprox@@YAMH@Z	src/batman/unk_0041d1c0.cpp	float __cdecl NuSinApprox(int)
-ref	gog:9363cc:?g_unk009363cc@@3GA	src/batman/unk_0041d1c0.cpp	unsigned short g_unk009363cc
-ref	steam:9363cc:?g_unk009363cc@@3GA	src/batman/unk_0041d1c0.cpp	unsigned short g_unk009363cc
 ref	gog:41d340:?NuMtxCopyInline@@YAXPAM0@Z	src/batman/unk_0041d1c0.cpp	void __cdecl NuMtxCopyInline(float *, float *)
 ref	steam:41d340:?NuMtxCopyInline@@YAXPAM0@Z	src/batman/unk_0041d1c0.cpp	void __cdecl NuMtxCopyInline(float *, float *)
 ref	gog:41d480:?NuMtxRotateXInline@@YAXPAMH@Z	src/batman/unk_0041d1c0.cpp	void __cdecl NuMtxRotateXInline(float *, int)
@@ -3194,8 +3190,6 @@ ref	gog:430b90:?NuSinApprox@@YAMH@Z	src/batman/unk_00430b90.cpp	float __cdecl Nu
 ref	steam:430b90:?NuSinApprox@@YAMH@Z	src/batman/unk_00430b90.cpp	float __cdecl NuSinApprox(int)
 ref	gog:431950:?NuSinApprox@@YAMH@Z	src/batman/unk_00431950.cpp	float __cdecl NuSinApprox(int)
 ref	steam:431950:?NuSinApprox@@YAMH@Z	src/batman/unk_00431950.cpp	float __cdecl NuSinApprox(int)
-ref	gog:9363b0:?g_9363b0@@3FA	src/batman/unk_00431950.cpp	short g_9363b0
-ref	steam:9363b0:?g_9363b0@@3FA	src/batman/unk_00431950.cpp	short g_9363b0
 ref	gog:4395a0:?NuSinApprox@@YAMH@Z	src/batman/unk_004395a0.cpp	float __cdecl NuSinApprox(int)
 ref	steam:4395a0:?NuSinApprox@@YAMH@Z	src/batman/unk_004395a0.cpp	float __cdecl NuSinApprox(int)
 ref	gog:ab08b4:?CompletionPointInfo@@3PAHA	src/batman/unk_004395a0.cpp	int *CompletionPointInfo

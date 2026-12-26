@@ -1063,7 +1063,6 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
 extern i16 g_unk009618c8;
 // GLOBAL: LEGOBATMAN 0x009618d0
 extern i16 LEGOACT_FALL;
-// GLOBAL: LEGOBATMAN 0x00960bd8
 extern i16 (*g_unk00960bd8)(char *);
 // GLOBAL: LEGOBATMAN 0x00abe2e0
 void (*g_unk00abe2e0)(char *);
@@ -2042,3 +2041,9 @@ void FUN_005d2c50(char *obj) {
   if (*(i8 *)(obj + 0x9db) != -1)
     *(u32 *)(obj + 0x480) |= 0x2000000;
 }
+
+// GLOBAL: LEGOBATMAN 0x00960bd4
+i16 (*g_unk00960bd4)(GameObject_s *) = (i16(*)(GameObject_s *))Unk005cf990;
+
+// GLOBAL: LEGOBATMAN 0x00960bd8
+i16 (*g_unk00960bd8)(char *) = (i16(*)(char *))Unk005cf9e0;

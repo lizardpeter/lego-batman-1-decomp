@@ -787,7 +787,7 @@ i32 PC_CONTROL_SCREEN::CountPlayerRows(PC_CONTROL_ROW *row) {
 }
 
 extern PC_CONTROL_ITEM *PcControlRows[];
-extern const char *PcControlText[];
+const char *PcControlText[670];
 extern i16 *PcControlTextIds[];
 extern char **TTab;
 extern PC_CONTROL_SCREEN PcControlScreen;

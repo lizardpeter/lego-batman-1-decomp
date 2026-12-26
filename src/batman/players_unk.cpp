@@ -355,7 +355,7 @@ static void FUN_0043d9d0(Unk43d9d0Obj *o, f32 f) {
 // GLOBAL: LEGOBATMAN 0x0093ae68
 static i32 g_unk0093ae68 = 200000;
 f32 g_unk0093af4c = 0.1f;
-extern f32 g_unk0093af50[];
+f32 g_unk0093af50[4] = {0.0f, 0.0f, -0.05f};
 
 // FUNCTION: LEGOBATMAN 0x0043da90
 void FUN_0043da90(Unk43d9d0Obj *o, f32 f) {
@@ -922,7 +922,7 @@ i32 Move_CanGrabPair(MvPair *a, MvPair *b);
 i32 FUN_00597080(APIOBJECT_s *first, APIOBJECT_s *second);
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b);
-extern i16 g_unk009364f4;
+i16 g_unk009364f4 = -1;
 extern i16 g_unk009364a0;
 extern i16 g_unk00936408;
 i32 g_unk0096058c = -1;
@@ -988,7 +988,7 @@ f32 g_unk00ac7448;
 // GLOBAL: LEGOBATMAN 0x00ac744c
 struct bolt_s;
 struct BOLT_s;
-extern BOLT_s *g_unk00ac744c;
+BOLT_s *g_unk00ac744c;
 // GLOBAL: LEGOBATMAN 0x00ac7450
 i32 g_unk00ac7450;
 // GLOBAL: LEGOBATMAN 0x00ac7454
@@ -1137,7 +1137,7 @@ i32 g_unk00ab0854;
 // GLOBAL: LEGOBATMAN 0x00ab0874
 f32 BuildUpScale;
 // GLOBAL: LEGOBATMAN 0x00ab0848
-extern f32 DrawBuildUpTime;
+f32 DrawBuildUpTime;
 // GLOBAL: LEGOBATMAN 0x00ab0850
 f32 builduptime;
 // GLOBAL: LEGOBATMAN 0x00937030
@@ -4570,7 +4570,7 @@ u32 g_unk0095f73c = 10;
 // GLOBAL: LEGOBATMAN 0x0095f770
 u32 GAMEPAD_LIFT = 8;
 // GLOBAL: LEGOBATMAN 0x00960db8
-extern i32 LEGOHINT_FREEPLAYTOGGLE;
+i32 LEGOHINT_FREEPLAYTOGGLE = -1;
 // GLOBAL: LEGOBATMAN 0x009ca950
 extern i32 FreePlayModelCount;
 struct Unk4a64e0Entry;

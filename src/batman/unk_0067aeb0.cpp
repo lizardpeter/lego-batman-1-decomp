@@ -51,7 +51,7 @@ i32 memcard_autosave_blocked;
 #include <string.h>
 
 // GLOBAL: LEGOBATMAN 0x00ad3450
-extern char g_saveGameName[];
+char g_saveGameName[256];
 
 // FUNCTION: LEGOBATMAN 0x0067aed0
 char *slotname(i32 slot) {
@@ -59,8 +59,8 @@ char *slotname(i32 slot) {
   return g_saveGameName;
 }
 
-extern char g_savePath1[];
-extern char g_savePath2[];
+char g_savePath1[256];
+char g_savePath2[256];
 extern void PcCreateUserFolder(char *path);
 
 // FUNCTION: LEGOBATMAN 0x0067af00
@@ -82,7 +82,7 @@ void FUN_0067af40(i32 slot) {
   NuFileCreateDir(g_savePath2);
 }
 
-extern char g_savePath3[];
+char g_savePath3[256];
 extern char g_saveGameName[];
 
 // FUNCTION: LEGOBATMAN 0x0067afa0
@@ -101,7 +101,7 @@ char *fullslotname(i32 slot) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad3850
-extern char g_savePath4[];
+char g_savePath4[256];
 
 // FUNCTION: LEGOBATMAN 0x0067b070
 char *FUN_0067b070(void) {

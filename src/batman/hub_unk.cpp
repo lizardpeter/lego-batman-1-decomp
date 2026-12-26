@@ -863,12 +863,12 @@ struct APICHARACTERMODELLIST { // size 0x4
   i16 unknown_02;              // 0x2
 };
 
-u8 net_recievedFreePlayList;                         // 0x009cb358
-i8 net_FreePlayModelCount;                           // 0x009cb359
-extern APICHARACTERMODELLIST NetFreePlayModelList[]; // 0x009cb120
+u8 net_recievedFreePlayList;                    // 0x009cb358
+i8 net_FreePlayModelCount;                      // 0x009cb359
+APICHARACTERMODELLIST NetFreePlayModelList[49]; // 0x009cb120
 struct Unk4a64e0Entry;
 extern Unk4a64e0Entry FreePlayModelList[]; // 0x009ca018
-extern APICHARACTERMODELLIST fplist[];     // 0x009c9188
+APICHARACTERMODELLIST fplist[329];         // 0x009c9188
 // GLOBAL: LEGOBATMAN 0x009c9180
 static i32 fpcount;
 extern i32 NextArea_FreePlay; // 0x00ab0884
@@ -1450,7 +1450,7 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 extern "C" i32 ShadowInfo(void);
 
-extern f64 g_unk00851338;
+f64 g_unk00851338 = 2000000.0;
 // Raw views for the hub area entry setup.
 struct HubAreaBox {
   u32 pad0[4];
@@ -2240,16 +2240,16 @@ extern nuhspecial_s g_unk009ca390;
 extern nuhspecial_s g_unk009ca39c;
 // GLOBAL: LEGOBATMAN 0x009ca3b4
 extern nuhspecial_s g_unk009ca3b4;
-extern char g_unk009ca3c0[];
-extern char g_unk009ca3cc[];
-extern char g_unk009ca3d8[];
-extern char g_unk009ca3e4[];
+char g_unk009ca3c0[12];
+char g_unk009ca3cc[12];
+char g_unk009ca3d8[12];
+char g_unk009ca3e4[12];
 struct nuhspecial_s;
 extern nuhspecial_s Credits_Specials[];
-extern char g_unk009ca3fc[];
-extern char g_unk009ca408[];
-extern char g_unk009ca414[];
-extern char g_unk009ca420[];
+char g_unk009ca3fc[12];
+char g_unk009ca408[12];
+char g_unk009ca414[12];
+char g_unk009ca420[24];
 // GLOBAL: LEGOBATMAN 0x009ca438
 nuhspecial_s g_unk009ca438[2];
 // GLOBAL: LEGOBATMAN 0x009c9110
@@ -3300,9 +3300,9 @@ struct HubArcadeMode;
 // GLOBAL: LEGOBATMAN 0x0093f4f0
 extern HubArcadeMode Arcade_Mode[];
 // GLOBAL: LEGOBATMAN 0x0093f4dc
-extern i32 HubArcadePointGoals[];
+i32 HubArcadePointGoals[5] = {5, 10, 25, 50};
 // GLOBAL: LEGOBATMAN 0x009c972c
-extern char **HubArcadeLevels[];
+char **HubArcadeLevels[1];
 // GLOBAL: LEGOBATMAN 0x009c9730
 f32 HubArcadeMenuY;
 // GLOBAL: LEGOBATMAN 0x009c9170
@@ -4139,7 +4139,7 @@ enum HubFreePlayMenuMode {
   FREEPLAY_MENU_STARTING
 };
 // GLOBAL: LEGOBATMAN 0x009c98d8
-extern APICHARACTERMODELLIST HubFreePlayDrawList[];
+APICHARACTERMODELLIST HubFreePlayDrawList[414];
 // GLOBAL: LEGOBATMAN 0x0093ea50
 f32 HubFreePlayFinalSize = 0.35f;
 // GLOBAL: LEGOBATMAN 0x0093ea54
@@ -5296,7 +5296,7 @@ struct HubSpecialView;
 HubSpecialView *g_9c9fc0;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 f32 g_unk0093ea10 = 1.0f;
-extern f32 g_unk0093f5a0[];
+f32 g_unk0093f5a0[6] = {-0.4f, 0.0f, 0.4f, 99.99f, 99.99f, 99.99f};
 extern i32 obstacle_gizmotype_id;
 extern f32 LevTime[];
 extern f32 hub_episode_time;
@@ -5855,7 +5855,7 @@ struct ShopArg;
 struct GIZMOSYS_s;
 
 // GLOBAL: LEGOBATMAN 0x00859ed0
-extern const nuvec_s g_unk00859ed0;
+extern const nuvec_s g_unk00859ed0 = {0.7f};
 // GLOBAL: LEGOBATMAN 0x00859ee0
 extern const nuvec_s g_unk00859ee0;
 // GLOBAL: LEGOBATMAN 0x0093ea2c

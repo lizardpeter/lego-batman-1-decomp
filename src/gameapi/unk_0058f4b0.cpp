@@ -37,7 +37,7 @@ struct Unk58f350IV3 {
 struct nuvec_s;
 extern nuvec_s nuvec_zero;
 struct nuvec_s;
-extern Unk58f350IV3 g_unk00969610;
+Unk58f350IV3 g_unk00969610 = {0, 0, 1065353216};
 i32 g_unk00a37464;
 
 #include "../nu2api/numath/nuvec.h"

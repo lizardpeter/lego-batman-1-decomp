@@ -135,7 +135,7 @@ struct Unk0058f760Entry {
   i32 a;
   i32 b;
 };
-extern Unk0058f760Entry g_unk00a37550[];
+Unk0058f760Entry g_unk00a37550[16];
 
 #pragma optimize("", off)
 
@@ -482,7 +482,7 @@ struct Unk0058f820Obj {
 
 extern i32 g_unk00a375d8;
 u32 g_unk00a93e08;
-extern u32 g_unk00a93dfc[];
+u32 g_unk00a93dfc[3];
 u32 g_unk00a93e0c;
 // GLOBAL: LEGOBATMAN 0x02a17974
 extern u32(__stdcall *g_unk02a17974)(void *, i32, i32, void *);

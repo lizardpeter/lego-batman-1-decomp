@@ -851,7 +851,7 @@ extern nuvec_s g_unk00ad7510;
 // GLOBAL: LEGOBATMAN 0x0086e14c
 static const f32 g_unk0086e14c = 22.0f;
 // GLOBAL: LEGOBATMAN 0x008515b0
-extern f32 g_unk008515b0;
+f32 g_unk008515b0 = 20.0f;
 // FUNCTION: LEGOBATMAN 0x0063f0f0
 void FUN_0063f0f0(void) {
   Unk63f0f0Block blk;

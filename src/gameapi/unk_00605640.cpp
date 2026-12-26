@@ -573,7 +573,7 @@ struct WhipperView {
   WhipperObstacleData *data;
 };
 
-extern f32 g_unk008514d0;
+f32 g_unk008514d0 = -1.0f;
 
 struct SmashTarget {
   char pad0[0x74];
@@ -2192,3 +2192,9 @@ i32 FUN_00608980(Unk00608980Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x00608af0
 void Unk_00608af0(void) {}
+
+// GLOBAL: LEGOBATMAN 0x00962eb0
+i16 *g_unk00962eb0 = (i16 *)&g_unk009619f0;
+
+// GLOBAL: LEGOBATMAN 0x00962ebc
+i16 *g_unk00962ebc = (i16 *)&g_unk009619f4;

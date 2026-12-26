@@ -405,7 +405,7 @@ extern "C" __declspec(noinline) void FUN_00527f00(void) {
 
 struct HINSTANCE__;
 HINSTANCE__ *g_unk00ad31c0;
-extern i32 g_unk00ad31c8;
+i32 g_unk00ad31c8;
 extern void *g_unk0094d3f4;
 extern char *g_unk009d11a0[];
 extern "C" void SetAccessibility(u8 restore);
@@ -601,7 +601,7 @@ extern i32 g_unk0094c05c;
 // GLOBAL: LEGOBATMAN 0x0094c060
 extern i32 g_unk0094c060;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
-extern i32 g_unk0094d3a4;
+i32 g_unk0094d3a4 = (i32) "TitleNotSet";
 
 // from saga-pc nu2api/pc_window.cpp (CreateGameWindow)
 // FUNCTION: LEGOBATMAN 0x00528460

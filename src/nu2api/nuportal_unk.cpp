@@ -148,8 +148,13 @@ struct TbView {
 
 // GLOBAL: LEGOBATMAN 0x029f1a60
 static TbView *g_timeBarTable[16] = {0};
-extern i32 g_timeBarEngineColours[];
-extern i32 g_timeBarDefaultColours[];
+i32 g_timeBarEngineColours[10] = {2130706559, 2130738944, 2130739024,
+                                  2135981904, 2130706512, 2134917247,
+                                  2139029504, 2135949312};
+i32 g_timeBarDefaultColours[16] = {
+    64,         572662336,   17472,      34880,      1140850752, -2013265856,
+    1140868160, -2013231040, 0x440040,   0x880040,   0x444440,   0x888840,
+    1145307200, -2004352960, 1145324608, -2004318144};
 
 #define TB_ALIGN(x) (((x) + 3) & ~3)
 #define TB_FILE                                                                \

@@ -59,7 +59,7 @@ SpecialSlot g_unk009ccee0[2];
 char g_unk009440e8[2][0x20] = {"biplane", "prop"};
 
 extern f32 g_unk008515b0;
-extern f32 g_unk00944260;
+f32 g_unk00944260 = 0.075f;
 
 struct ClearView2 {
   i32 i0;
@@ -181,7 +181,10 @@ void ClearSpecialSlots(void) {
   g_unk009ccee0[1].v[2] = 0;
 }
 
-extern char g_unk0094409c[];
+char g_unk0094409c[64] = {115, 116, 117, 102, 102, 92,  98, 105, 112, 108,
+                          97,  110, 101, 46,  103, 115, 99, 0,   0,   0,
+                          0,   0,   0,   0,   0,   0,   0,  0,   0,   0,
+                          0,   0,   115, 116, 117, 102, 102};
 
 // FUNCTION: LEGOBATMAN 0x004f4680
 i32 FUN_004f4680(u32 *p, i32 a) {
@@ -313,8 +316,8 @@ struct SpecialMtx {
 };
 void *g_unk009cd0c8;
 // GLOBAL: LEGOBATMAN 0x00944058
-extern char g_unk00944058[];
-extern char g_unk00944078[];
+char g_unk00944058[32] = "esrb_ten";
+char g_unk00944078[32] = "esrb_ten";
 
 struct Unk4f4ea0Game {
   char pad0[0x10];
@@ -335,7 +338,7 @@ struct GAMESAVE_s;
 struct numtx_s;
 
 extern f32 g_unk00944148;
-extern f32 g_unk0094414c;
+f32 g_unk0094414c = 0.2f;
 
 // FUNCTION: LEGOBATMAN 0x004f4e40
 void FUN_004f4e40() {
@@ -772,8 +775,8 @@ void FUN_004f5d40() {
 
 extern f32 g_unk00944148;
 extern f32 g_unk0094414c;
-extern f32 g_unk0094419c;
-extern f32 g_unk00944198;
+f32 g_unk0094419c = -1.0f;
+f32 g_unk00944198 = 3.0f;
 volatile i32 g_unk009cced8; // set by the loading thread
 extern char *g_unk00944154;
 i32 g_unk009ccf04;
@@ -1047,7 +1050,42 @@ extern i32 g_unk009665e4;
 // GLOBAL: LEGOBATMAN 0x009665e8
 extern i32 g_unk009665e8;
 // GLOBAL: LEGOBATMAN 0x0093a4d0
-extern char *g_unk0093a4d0[];
+char *g_unk0093a4d0[400] = {
+    "SABRE_RED",      "SABER_GREEN",    "SABER_BLUE",     "SABER_PURPLE",
+    "COIN_BLUE",      "R2D2THRUSTER",   "SPLASH",         "BIGSPLASH",
+    "MUDSPLASH",      "HEART",          "HEART_BIG",      "MINI_01",
+    "MINI_02",        "MINI_03",        "TER_SPARK",      "SPEEDERDUST",
+    "EXPLO_05",       "EXPLO_06",       "EXPLO_07",       "EXPLO_11",
+    "TAG_BLUE",       "TAG_GREEN",      "BlueTrail",      "PurpleTrail",
+    "LavaDie",        "ComboRed",       "ComboGreen",     "ComboBlue",
+    "ComboPurple",    "SABER_RED1",     "SABER_GREEN1",   "SABER_BLUE1",
+    "SABER_PURPLE1",  "PHOTON",         "EXPLO_ORAN_1AV", "PHOTON_EXPLO_S",
+    "EXPLO_ORAN_1B",  "EXPLO_ORAN_1D",  "EXPLO_ORAN_2A",  "EXPLO_ORAN_2B",
+    "EXPLO_ORAN_2C",  "BUILD_IT1",      "BUILD_IT2",      "BUILD_IT3",
+    "BUILD_IT4",      "BUILD_IT5",      "BUILD_IT6",      "BUILD_IT7",
+    "DRAG_POP_1",     "DRAG_POP_2",     "DRAG_POP_4",     "LEVER_SPARK",
+    "ZAPPER_1",       "CHAR_SMOKE1",    "CHAR_SMOKE2",    "TIE_HIT1",
+    "BUMP_01",        "EXPLO_06",       "EXPLO_06b",      "FORCE_BLUE",
+    "FORCE_RED",      "EXPLO_02",       "RAIN",           "CHAR_GHOST",
+    "DEATH_1",        "DEATH_2",        "DISH_1",         "DISH_2",
+    "PUNCH_1",        "PUNCH_2",        "BLACKSLEEP1",    "BLACKSLEEP2",
+    "BLACKSLEEP3",    "FREEZE_1",       "Freeze_2",       "Freeze_3",
+    "Grow_1",         "Grow_2",         "Grow_3",         "EXPLO_ICE_1A",
+    "EXPLO_ICE_1B",   "SONAR_1",        "TORCH_1",        "TORCH_2",
+    "TORCH_3",        "DIG1",           "DIG2",           "MECH1",
+    "MECH2",          "JOKER_PAN1",     "ROBIN_TARG",     "SNOW",
+    "VEHICLE_DUST",   "VEHICLE_MUD",    "VEHICLE_WATER",  "CHAR_DUST",
+    "CHAR_MUD",       "CHAR_WATER",     "PISTOL_F",       "EXPLO_ORAN_1C",
+    "DIG_IN",         "CHROME1",        "CHROME2",        "MAGN0_1",
+    "MAGN0_2",        "ATTRACTO_1",     "ATTRACTO_2",     "ATTRACTO_3",
+    "FREEZE",         "EXPLO_ORAN_1A",  "EXPLO_ORAN_3A",  "EXPLO_ORAN_4A",
+    "EXPLO_ORAN_3C",  "TRANS_1A",       "TRANS_1B",       "MIND1",
+    "FLARE",          "VEHICLE_G1",     "VEHICLE_G2",     "VEHICLE_G3",
+    "EXPLO_ORAN_1AV", "EXPLO_ORAN_1BV", "EXPLO_ORAN_1CV", "EXPLO_ORAN_1C",
+    "BATCARJET",      "BATFLAME",       "BATICE",         "DRAG_DUST",
+    "DRAG_SPARK",     "MOB_SMOKE",      "MOB_SPARK",      "LOVE",
+    "GOOP",           "GOOPSTEP",       "DAMAGE_SMOKE",   "DAMAGE_FLAME",
+    "TRANS_IMP"};
 struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern APIDEBRISSYS_s *perm_debrissys;
@@ -1731,7 +1769,7 @@ void initHose();
 // GLOBAL: LEGOBATMAN 0x00936288
 extern char g_unk00936288[];
 // GLOBAL: LEGOBATMAN 0x00936570
-extern char g_unk00936570[];
+char g_unk00936570[8] = {-1, -1, 0, 0, -1, -1, -1, -1};
 struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58a0
 extern COLLECTION_s g_unk009c58a0;
@@ -1752,7 +1790,7 @@ struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c5934
 extern COLLECTION_s g_unk009c5934;
 // GLOBAL: LEGOBATMAN 0x009cd804
-extern i32 g_unk009cd804[];
+i32 g_unk009cd804[2];
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
 extern i32 g_unk00ad0bd8[];
 // GLOBAL: LEGOBATMAN 0x0096067c
@@ -2337,7 +2375,7 @@ f32 g_unk00a9601c;
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00936f04
-extern i32 g_unk00936f04[];
+i32 g_unk00936f04[3] = {0x935f30, -1, 206};
 
 // The start-up screens: shows the legal/logo objects, each faded in, held and
 // faded out in turn, while Unk_004f7d80 loads the permanent data in the

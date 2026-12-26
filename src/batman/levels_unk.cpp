@@ -103,7 +103,7 @@ struct Unk503870Entry {
   u8 flag;
   u8 pad[7];
 };
-extern Unk503870Entry g_unk009ce874[];
+Unk503870Entry g_unk009ce874[9];
 static i32 g_unk009ce9ec;
 i32 g_unk009cea00;
 extern u16 g_unk0093644c;
@@ -124,7 +124,7 @@ static nuvec_s g_unk009ce8d4;
 i32 g_unk009ce8f0;
 static i32 g_unk009ce8f4;
 static i32 g_unk009ce8ec;
-extern u32 g_unk009ce870[];
+u32 g_unk009ce870[1];
 static GameObject_s *g_unk009ce7a0;
 // GLOBAL: LEGOBATMAN 0x009ce990
 static i32 g_unk009ce990;
@@ -196,7 +196,7 @@ nuvec_s *g_unk009ce7ec;
 nuvec_s g_unk009ce7f0;
 // GLOBAL: LEGOBATMAN 0x009ce808
 nuvec_s g_unk009ce808;
-extern f32 g_unk009ce814[];
+f32 g_unk009ce814[16];
 // GLOBAL: LEGOBATMAN 0x009ce854
 f32 g_unk009ce854;
 // GLOBAL: LEGOBATMAN 0x00aa0560
@@ -1642,10 +1642,10 @@ struct Unk5103a0Obj {
 };
 Unk5103a0Obj *g_unk009cefb8;
 static f32 g_unk00945728 = 3.5f, g_unk0094572c = 7.0f, g_unk00945730 = 0.98f;
-extern f32 g_unk00945734;
-extern f32 g_unk00945738;
-extern f32 g_unk0094573c;
-extern i32 g_unk0094574c;
+f32 g_unk00945734 = -102.19f;
+f32 g_unk00945738 = 7.0f;
+f32 g_unk0094573c = 26.65f;
+i32 g_unk0094574c = 1065353216;
 extern i32 g_unk00945750;
 extern i32 g_unk00945754;
 i32 FUN_0050be00(f32 sin);
@@ -2283,7 +2283,7 @@ extern nuvec_s v000;
 static void FUN_00508a10(PART_s *part);
 
 // GLOBAL: LEGOBATMAN 0x009cea80
-extern u8 g_unk009cea80[];
+u8 g_unk009cea80[12];
 
 // FUNCTION: LEGOBATMAN 0x00508900
 void Zoo_D_Init(WORLDINFO_s *wi) { memset(g_unk009cea80, 0, 0x4c); }
@@ -4178,7 +4178,8 @@ i32 SecurityCamera::AreVillainLevelsAvailable() {
 extern i32 g_unk009631a8; // frame special index
 
 // GLOBAL: LEGOBATMAN 0x00945ce4
-extern char *g_shopIconNames[];
+char *g_shopIconNames[7] = {"hints_icon", "characters_icon", "extras_icon",
+                            "code_icon",  "clips_icon",      "suits_icon"};
 
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x009cd704
@@ -4368,7 +4369,7 @@ void ShopComputer::RenderCodeText(char *s, const VuVec &pos, f32 scale,
 // GLOBAL: LEGOBATMAN 0x009363e0
 extern i16 g_unk009363e0;
 // GLOBAL: LEGOBATMAN 0x0085f688
-extern u32 g_unk0085f688;
+u32 g_unk0085f688 = 0x3f000000;
 // GLOBAL: LEGOBATMAN 0x0085f68c
 extern u32 g_unk0085f68c;
 // GLOBAL: LEGOBATMAN 0x0085f690
@@ -4702,8 +4703,8 @@ void ShopComputer::Update(f32 dt) {
   i344 = IsInteractiveMode() != 0;
 }
 
-extern f32 g_unk0085f574[2];
-extern i32 g_unk0085f558[6];
+f32 g_unk0085f574[2] = {0.75f, 0.65f};
+i32 g_unk0085f558[6] = {0, 26000, 0, 0, 43000};
 
 // FUNCTION: LEGOBATMAN 0x00513a40
 void SecurityCamera::RenderCharacters() {
@@ -5366,7 +5367,7 @@ struct PlayerView_0060cfb0 {
 };
 extern u16 g_unk00aca814[];
 extern u8 HubMissionActive0[];
-extern u8 g_unk00aca81a[];
+u8 g_unk00aca81a[2];
 
 // FUNCTION: LEGOBATMAN 0x0060cfb0
 void MakeMenuPacket() {
@@ -6622,7 +6623,7 @@ void FUN_006748a0(const char *name, char *bik, char *sub);
 i32 NuFileExists(char *name);
 
 // GLOBAL: LEGOBATMAN 0x00aca910
-extern char g_unk00aca910[];
+char g_unk00aca910[80];
 
 // FUNCTION: LEGOBATMAN 0x0060f790
 i32 FUN_0060f790(void) {

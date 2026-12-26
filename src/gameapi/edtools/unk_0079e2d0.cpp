@@ -4205,7 +4205,7 @@ Unk007a4660Entry *Unk_007a4660(const Unk007a4660Entry *key,
 // GLOBAL: LEGOBATMAN 0x02a141a8
 i32 g_unk02a141a8;
 // GLOBAL: LEGOBATMAN 0x02a141b0
-extern Unk007a4660Entry g_unk02a141b0[];
+Unk007a4660Entry g_unk02a141b0[256];
 
 extern "C" void
 PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,

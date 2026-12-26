@@ -54,7 +54,7 @@ struct Unk0065a0a0Entry {
   char pad[0x18];
 };
 // GLOBAL: LEGOBATMAN 0x00ad1d60
-extern Unk0065a0a0Entry g_unk00ad1d60[];
+Unk0065a0a0Entry g_unk00ad1d60[2];
 
 struct Unk0065a0a0Obj {
   char pad0[0x5c];

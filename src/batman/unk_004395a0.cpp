@@ -1436,7 +1436,7 @@ extern i32 g_unk0096664c;
 // GLOBAL: LEGOBATMAN 0x00966650
 i32 g_unk00966650 = -1;
 // GLOBAL: LEGOBATMAN 0x00966654
-extern i32 g_unk00966654[];
+i32 g_unk00966654[1] = {-1};
 // GLOBAL: LEGOBATMAN 0x00966658
 i32 g_unk00966658 = -1;
 // GLOBAL: LEGOBATMAN 0x0096665c
@@ -1459,7 +1459,7 @@ extern i32 g_unk009c34f8;
 // GLOBAL: LEGOBATMAN 0x009c582c
 extern i32 g_unk009c582c;
 // GLOBAL: LEGOBATMAN 0x009c5a18
-extern i16 *g_unk009c5a18[];
+i16 *g_unk009c5a18[1];
 struct AiAlertObj;
 // GLOBAL: LEGOBATMAN 0x009c5ff0
 extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
@@ -1820,7 +1820,7 @@ extern void *g_unk00aca78c;
 // GLOBAL: LEGOBATMAN 0x00aca8a4
 extern i32 LEVELCOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca904
-extern i32 g_unk00aca904;
+i32 g_unk00aca904;
 // GLOBAL: LEGOBATMAN 0x00aca908
 i32 g_unk00aca908;
 struct Unk60f560Entry;

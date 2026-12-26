@@ -636,7 +636,8 @@ extern Unk006f6410Obj *g_unk029dcbf4;
 // GLOBAL: LEGOBATMAN 0x009a1e20
 extern char g_unk009a1e20[];
 // GLOBAL: LEGOBATMAN 0x009a1e30
-extern char g_unk009a1e30[];
+char g_unk009a1e30[16] = {0, 0, -128, 63, 0, 0, -128, -65,
+                          0, 0, -128, 63, 0, 0, -128, 63};
 
 // FUNCTION: LEGOBATMAN 0x006effa0
 void FUN_006effa0(i32 *p) {
@@ -1516,7 +1517,7 @@ extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane) {
 // GLOBAL: LEGOBATMAN 0x029f1884
 static NUNATIVETEX **g_unk029f1884 = 0;
 
-extern int g_unk_009a7280;
+int g_unk_009a7280 = 0xffffff;
 
 // FUNCTION: LEGOBATMAN 0x00727f40
 void SetUnk009a7280(int v) { g_unk_009a7280 = v; }
@@ -2102,7 +2103,7 @@ typedef struct ANI3_JOINT { // size 0x30
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
 struct nuanimbuff_s;
-extern nuanimbuff_s *globalbuffer;
+nuanimbuff_s *globalbuffer;
 
 extern i32 MaxAnimJoints;
 
@@ -2178,7 +2179,7 @@ extern i32 g_unk029f557c;
 // GLOBAL: LEGOBATMAN 0x029f82b0
 extern f32 g_unk029f82b0[16];
 // GLOBAL: LEGOBATMAN 0x00897c08
-extern i32 g_unk00897c08;
+i32 g_unk00897c08 = 1;
 
 struct Unk0072bd40Obj {
   u8 pad0[0x10];

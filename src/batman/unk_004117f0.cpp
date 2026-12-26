@@ -295,7 +295,7 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
 struct Unk5e5a20Obj;
 extern f32 ai_moveradius;
 // GLOBAL: LEGOBATMAN 0x00935974
-extern f32 BatmanJumpDistance[];
+f32 BatmanJumpDistance[3] = {0.8f, 1.2f, 10000.0f};
 // GLOBAL: LEGOBATMAN 0x0093afa0
 extern f32 jump_stuck_time;
 // GLOBAL: LEGOBATMAN 0x00ab3648
@@ -1286,7 +1286,6 @@ i32 Batman_PreparingForSpecialMove(Packet00411d90 *packet,
 
 extern f32 FRAMETIME;
 typedef i32 (*MidSpecialMoveFn00414850)(void *, void *, Object00412f80 *);
-// GLOBAL: LEGOBATMAN 0x00935998
 extern MidSpecialMoveFn00414850 g_unk00935998[];
 
 // from saga-pc legogame/batman_gameai.cpp (Batman_MidSpecialMove)
@@ -1539,7 +1538,7 @@ extern u32 LEGO_AIPATHCNX_JUMP_NOW;
 extern u32 LEGO_AIPATHCNX_DONT_JUMP_NOW;
 extern u32 g_unk00ab0804;
 extern u32 LEGO_AIPATHCNX_UNK8;
-extern u32 g_unk00ab0834;
+u32 g_unk00ab0834;
 extern void (*g_unkac74ec)(void *);
 void AISysClearAllPathCnxTypes(void);
 void AISysRegisterDefaultPathCnxTypes(void);
@@ -1626,3 +1625,16 @@ void Batman_GameAISysInit(void) {
   SetUnk00ad6958((i32)Batman_MidSpecialMove);
   (*(u32 *)&g_unkac74ec) = (u32)FUN_004151c0;
 }
+
+// GLOBAL: LEGOBATMAN 0x00935998
+MidSpecialMoveFn00414850 g_unk00935998[10] = {
+    (MidSpecialMoveFn00414850)FUN_00411d90,
+    (MidSpecialMoveFn00414850)FUN_004140a0,
+    (MidSpecialMoveFn00414850)FUN_00412da0,
+    (MidSpecialMoveFn00414850)FUN_00412f80,
+    (MidSpecialMoveFn00414850)FUN_00413080,
+    (MidSpecialMoveFn00414850)FUN_00413910,
+    (MidSpecialMoveFn00414850)FUN_00413a30,
+    (MidSpecialMoveFn00414850)Unk_00413b70,
+    (MidSpecialMoveFn00414850)FUN_00413cf0,
+    (MidSpecialMoveFn00414850)FUN_00413330};

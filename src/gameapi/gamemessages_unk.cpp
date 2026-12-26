@@ -1121,7 +1121,6 @@ struct DetDrawFlags {
   u8 b0 : 1;
   u8 drawn : 1;
 };
-// GLOBAL: LEGOBATMAN 0x00960894
 extern DetDrawWorld *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005d5e80
@@ -1965,3 +1964,7 @@ i32 Unk_005d7750(GameObject_s *owner) {
   }
   return 0;
 }
+
+extern WORLDINFO_s WorldInfo[];
+// GLOBAL: LEGOBATMAN 0x00960894
+DetDrawWorld *WORLD = (DetDrawWorld *)&WorldInfo;

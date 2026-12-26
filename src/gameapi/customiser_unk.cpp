@@ -298,8 +298,8 @@ void Unk_0060ff00(i32 v) { g_unk00963594 = v; }
 // FUNCTION: LEGOBATMAN 0x0060ff10
 i32 Unk_0060ff10(void) { return g_unk00963594; }
 
-extern i32 g_unk_acad38[];
-extern i32 g_unk_acad5c[];
+i32 g_unk_acad38[8];
+i32 g_unk_acad5c[2];
 
 // FUNCTION: LEGOBATMAN 0x0060ff20
 void Unk_0060ff20(i32 i, i32 v) {
@@ -586,7 +586,18 @@ struct Customiser00610360 {
   f32 z_offsets[11];
 };
 // GLOBAL: LEGOBATMAN 0x00963510
-extern CustomSet00963510 g_unk00963510[11];
+CustomSet00963510 g_unk00963510[11] = {
+    {"hat", 130817, (i32) "chars\\weirdo\\all\\hat_all.gsc"},
+    {"hair", 130817, (i32) "chars\\weirdo\\all\\hair_all.gsc"},
+    {"head", 65281, (i32) "chars\\weirdo\\all\\head_all.gsc"},
+    {0, 65280},
+    {0, 65280},
+    {"arm", 66048},
+    {"hand", 1024},
+    {"cape", 132864},
+    {"body", 196864},
+    {"under_pants", 67072},
+    {"leg", 132352}};
 extern i32 g_unk00963504;
 extern i32 g_unk00963508;
 i32 g_unk0096350c = -1;
@@ -1533,10 +1544,10 @@ struct World006118e0 {
 };
 extern f32 g_unk00acae00[32];
 extern i32 g_unk00acaea0[6];
-extern f32 g_unk00acacc8[];
+f32 g_unk00acacc8[10];
 // GLOBAL: LEGOBATMAN 0x00aca960
-extern f32 g_unk00aca960[];
-extern f32 g_unk00acaca0[];
+f32 g_unk00aca960[10];
+f32 g_unk00acaca0[10];
 f32 g_unk00acad58;
 struct nugscn_s;
 extern nugscn_s *things_scene;
@@ -2009,7 +2020,7 @@ struct Cv00612960 {
 struct ADDPART_s;
 extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
-extern char ZeroRTL[];
+char ZeroRTL[752];
 u64 Cheats_CheckFlags(u64 flags);
 
 struct ModelRef006125f0 {
@@ -2431,11 +2442,11 @@ extern f32 g_unk00acafa0;
 // GLOBAL: LEGOBATMAN 0x00acaee8
 extern f32 g_unk00acaee8[];
 // GLOBAL: LEGOBATMAN 0x00acad00
-extern f32 g_unk00acad00[];
+f32 g_unk00acad00[12];
 // GLOBAL: LEGOBATMAN 0x00acad58
 extern f32 g_unk00acad58;
 // GLOBAL: LEGOBATMAN 0x00acaeb8
-extern f32 g_unk00acaeb8[];
+f32 g_unk00acaeb8[11];
 // GLOBAL: LEGOBATMAN 0x00acae80
 extern f32 g_unk00acae80[][4];
 
@@ -2454,7 +2465,7 @@ f32 g_unk009635b0[3] = {0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009635c0
 extern f32 g_unk009635c0[3];
 i32 Unk_JumpSlotFromId(i32 id, i32 *next_out);
-extern f32 g_unk00acad68[];
+f32 g_unk00acad68[2];
 f32 SeekValF(f32 current, f32 target, f32 rate);
 float SeekLinearF(float current, float target, float step);
 i32 GetMenuID();
@@ -2698,7 +2709,7 @@ struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb82c
 extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00acad70
-extern i32 g_unk00acad70[];
+i32 g_unk00acad70[2];
 // GLOBAL: LEGOBATMAN 0x00acaef0
 extern f32 g_unk00acaef0[];
 // GLOBAL: LEGOBATMAN 0x00acaf10

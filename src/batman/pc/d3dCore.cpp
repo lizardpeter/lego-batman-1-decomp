@@ -2714,9 +2714,12 @@ extern "C" void
 PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
                                 IDirect3DVertexDeclaration9 **decl);
 // GLOBAL: LEGOBATMAN 0x0094dff0
-extern D3DVERTEXELEMENT9 g_unk0094dff0[];
+D3DVERTEXELEMENT9 g_unk0094dff0[6] = {{0, 0, 3},       {0, 16, 1, 0, 5},
+                                      {255, 0, 17},    {0, 0, 1, 0, 9},
+                                      {0, 8, 1, 0, 5}, {255, 0, 17}};
 // GLOBAL: LEGOBATMAN 0x0094e020
-extern D3DVERTEXELEMENT9 g_unk0094e020[];
+D3DVERTEXELEMENT9 g_unk0094e020[4] = {
+    {0, 0, 3, 0, 9}, {0, 16, 4, 0, 10}, {0, 20, 1, 0, 5}, {255, 0, 17}};
 
 // FUNCTION: LEGOBATMAN 0x0052e2d0
 void CD3DCore::FUN_0052e2d0() {

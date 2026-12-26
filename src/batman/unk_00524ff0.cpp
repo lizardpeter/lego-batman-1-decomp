@@ -46,9 +46,9 @@ i32 g_unk0094c0c4 = 90;
 u8 g_unk0094c0c8 = 0; // GLOBAL: LEGOBATMAN 0x0094c0cc
 i32 g_unk0094c0cc = 0;
 // GLOBAL: LEGOBATMAN 0x0094c274
-extern char *g_unk0094c274;
+char *g_unk0094c274 = "";
 // GLOBAL: LEGOBATMAN 0x0094c270
-extern char *g_unk0094c270;
+char *g_unk0094c270 = "";
 // GLOBAL: LEGOBATMAN 0x009d104c
 i32 g_unk009d104c;
 // GLOBAL: LEGOBATMAN 0x00adf714

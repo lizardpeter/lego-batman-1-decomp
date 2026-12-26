@@ -8,6 +8,9 @@
 
 #include "unk_0069c890_api.h"
 
+// GLOBAL: LEGOBATMAN 0x0086fb14
+extern const char g_str0086fb14[4] = "\r\n";
+
 // FUNCTION: LEGOBATMAN 0x00698530
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -30,8 +33,8 @@ struct NuPadUnk006d7400 {
 };
 extern "C" void ShaderLexicalClassesInit(void) throw(...);
 extern const char g_str0086fb90[];
-extern const char g_str0086fb08[];
-extern const char g_str0086fb88[];
+extern const char g_str0086fb08[12] = "_centroid";
+extern const char g_str0086fb88[8] = ": c%d";
 
 // FUNCTION: LEGOBATMAN 0x00698550
 PreInterpretor::PreInterpretor(VirtualStackAllocator &memory, int lang)

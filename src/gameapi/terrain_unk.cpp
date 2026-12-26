@@ -169,7 +169,6 @@ WORLDINFO *WORLD = &WorldInfo[0];
 // FUNCTION: LEGOBATMAN 0x005c8150
 WORLDINFO *WorldInfo_CurrentlyActive(void) { return WORLD; }
 
-// GLOBAL: LEGOBATMAN 0x00960898
 extern WORLDINFO *LWORLD;
 
 // FUNCTION: LEGOBATMAN 0x005c8160
@@ -654,7 +653,7 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern int g_unk009cae34;
 extern int g_unk00940f40;
-extern u8 g_unk00ab8db0[];
+u8 g_unk00ab8db0[256];
 
 void WorldInfo_Init(WORLDINFO *);
 
@@ -1052,3 +1051,6 @@ void FUN_005c9920(WorldView005c9920 *w) {
 
 // FUNCTION: LEGOBATMAN 0x005c9ab0
 void Unk_005c9ab0(void) {}
+
+// GLOBAL: LEGOBATMAN 0x00960898
+WORLDINFO *LWORLD = (WORLDINFO *)&WorldInfo;

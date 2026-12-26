@@ -490,7 +490,7 @@ extern f32 STATSPOSY;
 extern f32 PANEL_COINX;
 extern f32 PANEL_COINY;
 extern f32 PANEL_COINSCALE_END;
-extern f32 g_unk009437fc;
+f32 g_unk009437fc = 1.0f;
 extern f32 g_unk009652c8;
 extern f32 g_unk0096530c;
 extern f32 DrawCoinTotalTime;
@@ -1054,7 +1054,7 @@ struct Unk0048dd90Obj {
   u8 v25;
 };
 
-extern u8 g_unk0048dd90Tab[];
+u8 g_unk0048dd90Tab[3] = {4, 64};
 
 struct Unk0048d720Obj {
   char pad0[0x30];

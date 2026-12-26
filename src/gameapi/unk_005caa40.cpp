@@ -39,6 +39,9 @@
 #include "unk_0066ddd0_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00960a2c
+i16 g_unk00960a2c[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
+
 // GLOBAL: LEGOBATMAN 0x00960a28
 i32 g_unk00960a28 = 7;
 

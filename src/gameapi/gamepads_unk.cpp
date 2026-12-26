@@ -333,7 +333,6 @@ struct GAMEAUDIO {
 
 // GLOBAL: LEGOBATMAN 0x00a95908
 extern GAMEAUDIO GameAudio_Default;
-// GLOBAL: LEGOBATMAN 0x0095ed94
 extern GAMEAUDIO *GameAudio;
 
 typedef struct APIOBJECT_s {
@@ -439,7 +438,7 @@ void AddSfxIdUnique0059f2d0(i32 sfx, i32 *list, i32 *count, i32 max) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095ed74
-extern f32 sticky_attack_timeout[2];
+f32 sticky_attack_timeout[2] = {1.0f, 6.0f};
 
 // FUNCTION: LEGOBATMAN 0x0059f320
 void GameAudio_SetActionMusicTimes(f32 initial_delay, f32 hold_time) {
@@ -977,7 +976,7 @@ void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a95cb8
-extern u16 CurrentSFXTAB[];
+u16 CurrentSFXTAB[102];
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 
@@ -2227,3 +2226,6 @@ void Unk_InlineUser_gamepads_unk(f32 *v, f32 a, i32 i) {
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
 }
+
+// GLOBAL: LEGOBATMAN 0x0095ed94
+GAMEAUDIO *GameAudio = (GAMEAUDIO *)&GameAudio_Default;

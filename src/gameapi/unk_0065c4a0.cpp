@@ -691,3 +691,7 @@ void FUN_0065cc60(char *o) {
     }
   }
 }
+
+// GLOBAL: LEGOBATMAN 0x00967808
+i32 (*g_unk00967808)(char *obj,
+                     nuvec_s *v) = (i32(*)(char *, nuvec_s *))Unk0065ca80;

@@ -489,7 +489,7 @@ extern u32 g_unk00acb874;
 i32 g_unk00acb87c;
 u16 g_unk00acb888;
 i32 *g_unk00acb88c;
-extern char g_unk00acb894[][32];
+char g_unk00acb894[246][32];
 
 #define CCL ((CCList00621e10 *)g_unk00acb860)
 static __inline CCEntry00621e10 *CCEntries00621e10() {
@@ -2623,7 +2623,7 @@ struct AnimIncSlot {
 // GLOBAL: LEGOBATMAN 0x00acb890
 VARIPTR *g_unk00acb890;
 // GLOBAL: LEGOBATMAN 0x00aa0568
-extern char ConfigBuffer[];
+char ConfigBuffer[65536];
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 i32 Text_StripComments(char *text, char *dest, i32 separators);
 void FUN_00621fd0(NUFPAR *parser);
@@ -2840,7 +2840,7 @@ extern CHARACTERDATA_s *CDataList;
 #define CCDATA ((CCData00628a70 *)((CharData00629270 *)CDataList))
 
 // GLOBAL: LEGOBATMAN 0x00a98558
-extern char MiniBuffer[];
+char MiniBuffer[32768];
 // GLOBAL: LEGOBATMAN 0x00964030
 extern char ConfigChar_Keywords[];
 // GLOBAL: LEGOBATMAN 0x00963fc8

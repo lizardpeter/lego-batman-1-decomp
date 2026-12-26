@@ -346,7 +346,7 @@ extern i32 g_unk009629c4;
 // GLOBAL: LEGOBATMAN 0x00aca34c
 extern i32 g_unk00aca34c;
 // GLOBAL: LEGOBATMAN 0x00ab37a0
-extern char g_unk00ab37a0[][0x38];
+char g_unk00ab37a0[8][0x38];
 // GLOBAL: LEGOBATMAN 0x009be678
 extern char g_unk009be678[][0x190];
 // GLOBAL: LEGOBATMAN 0x009c5880
@@ -354,11 +354,11 @@ extern u32 g_unk009c5880[8];
 // GLOBAL: LEGOBATMAN 0x009cdd08
 u8 g_unk009cdd08[8];
 // GLOBAL: LEGOBATMAN 0x009c594c
-extern Unk42d220Score g_unk009c594c[];
+Unk42d220Score g_unk009c594c[2];
 // GLOBAL: LEGOBATMAN 0x009631f0
 extern i32 g_unk009631f0;
 // GLOBAL: LEGOBATMAN 0x009c62d8
-extern char g_unk009c62d8[][0x630];
+char g_unk009c62d8[2][0x630];
 // GLOBAL: LEGOBATMAN 0x009bf2f8
 extern char g_unk009bf2f8[][0x840];
 struct ItemTable;

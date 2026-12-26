@@ -781,7 +781,7 @@ i32 __stdcall Unk_NextSlotState_00672b30(i32 i) {
 // GLOBAL: LEGOBATMAN 0x0086ede8
 extern f32 g_unk0086ede8[];
 // GLOBAL: LEGOBATMAN 0x00ad2a20
-extern f32 g_unk00ad2a20[];
+f32 g_unk00ad2a20[8];
 
 // FUNCTION: LEGOBATMAN 0x00672b50
 static __declspec(noinline) i32 FUN_00672b50(i32 index) {
@@ -1226,7 +1226,13 @@ void Cls00673370::Fn() {
 }
 
 extern f32 g_unk00968670[3];
-extern char *g_unk00968568[];
+char *g_unk00968568[16] = {
+    "MenuIcon_Hat",        "MenuIcon_Hair",    "MenuIcon_Head",
+    "MenuIcon_Weapons",    "MenuIcon_Special", "MenuIcon_Arms",
+    "MenuIcon_Hands",      "MenuIcon_Cape",    "MenuIcon_Body",
+    "MenuIcon_Underpants", "MenuIcon_Legs",    "MenuIcon_Random",
+    "MenuIcon_ChangeName", "MenuIcon_Swap",    "MenuIcon_TestDrive",
+    "MenuIcon_Exit"};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 #include "../nu2api/nu3d/nuhspecial.h"

@@ -7746,7 +7746,7 @@ struct MINICAM_ADDSUBTITLE_s {
 };
 void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add);
 // GLOBAL: LEGOBATMAN 0x00963860
-extern const MINICAM_ADDSUBTITLE_s g_unk00963860;
+extern const MINICAM_ADDSUBTITLE_s g_unk00963860 = {-1};
 
 // FUNCTION: LEGOBATMAN 0x004678a0
 i32 Action_DynamicCameraCut_AddSubtitle(AISYS_s *sys,

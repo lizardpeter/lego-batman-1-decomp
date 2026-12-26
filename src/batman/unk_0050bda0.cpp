@@ -137,7 +137,7 @@ extern HubSpecialView *g_9c9fc0;
 struct Unk504850Giz;
 // GLOBAL: LEGOBATMAN 0x009c9fc4
 struct Unk504850Giz;
-extern Unk504850Giz *g_unk009c9fc4;
+Unk504850Giz *g_unk009c9fc4;
 struct Unk504850Giz;
 // GLOBAL: LEGOBATMAN 0x009c9fc8
 Unk504850Giz *g_unk009c9fc8;

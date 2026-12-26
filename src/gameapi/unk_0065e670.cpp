@@ -600,8 +600,6 @@ struct Unk65f4b0Entry {
   u8 pad16[2];
 };
 
-// GLOBAL: LEGOBATMAN 0x00967968
-// GLOBAL: LEGOBATMAN 0x0096796c
 // GLOBAL: LEGOBATMAN 0x00ad1fcc
 // FUNCTION: LEGOBATMAN 0x0065f4b0
 // Nearest point over every path of an object: the object's own table

@@ -20,27 +20,47 @@ extern i32 PCDeviceHardwareVertexProcessingPC; // pixel shader model
 
 // Shader bytecode blobs.
 // GLOBAL: LEGOBATMAN 0x008731b8
-extern u8 g_unk008731b8[]; // shared fullscreen vertex shader
+u8 g_unk008731b8[] = {
+#include "shaders/008731b8.h"
+}; // shared fullscreen vertex shader
 // GLOBAL: LEGOBATMAN 0x0088eee0
-extern u8 g_unk0088eee0[];
+u8 g_unk0088eee0[] = {
+#include "shaders/0088eee0.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088f030
-extern u8 g_unk0088f030[];
+u8 g_unk0088f030[] = {
+#include "shaders/0088f030.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088f2f0
-extern u8 g_unk0088f2f0[];
+u8 g_unk0088f2f0[] = {
+#include "shaders/0088f2f0.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088f500
-extern u8 g_unk0088f500[];
+u8 g_unk0088f500[] = {
+#include "shaders/0088f500.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088f7b8
-extern u8 g_unk0088f7b8[];
+u8 g_unk0088f7b8[] = {
+#include "shaders/0088f7b8.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088f948
-extern u8 g_unk0088f948[];
+u8 g_unk0088f948[] = {
+#include "shaders/0088f948.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088f9e0
-extern u8 g_unk0088f9e0[];
+u8 g_unk0088f9e0[] = {
+#include "shaders/0088f9e0.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088fc60
 extern u8 g_unk0088fc60[];
 // GLOBAL: LEGOBATMAN 0x0088fd08
-extern u8 g_unk0088fd08[];
+u8 g_unk0088fd08[] = {
+#include "shaders/0088fd08.h"
+};
 // GLOBAL: LEGOBATMAN 0x008930b0
-extern u8 g_unk008930b0[];
+u8 g_unk008930b0[] = {
+#include "shaders/008930b0.h"
+};
 
 struct NuPostFilterGen {
   virtual ~NuPostFilterGen();
@@ -104,15 +124,25 @@ extern u8 g_unk0094c0ba;
 // GLOBAL: LEGOBATMAN 0x0094c0bb
 extern u8 g_unk0094c0bb;
 // GLOBAL: LEGOBATMAN 0x0088fe58
-extern u8 g_unk0088fe58[];
+u8 g_unk0088fe58[] = {
+#include "shaders/0088fe58.h"
+};
 // GLOBAL: LEGOBATMAN 0x0088ff68
-extern u8 g_unk0088ff68[];
+u8 g_unk0088ff68[] = {
+#include "shaders/0088ff68.h"
+};
 // GLOBAL: LEGOBATMAN 0x00891028
-extern u8 g_unk00891028[];
+u8 g_unk00891028[] = {
+#include "shaders/00891028.h"
+};
 // GLOBAL: LEGOBATMAN 0x00891f08
-extern u8 g_unk00891f08[];
+u8 g_unk00891f08[] = {
+#include "shaders/00891f08.h"
+};
 // GLOBAL: LEGOBATMAN 0x00892fc8
-extern u8 g_unk00892fc8[];
+u8 g_unk00892fc8[] = {
+#include "shaders/00892fc8.h"
+};
 
 struct NuEdgeAAFilterGen : NuPostFilterGen {
   virtual void initResources();
@@ -137,21 +167,51 @@ i32 Unk006fc330(i32 count, ...) {
   return Unk006fc180(count, args);
 }
 
-extern u8 g_unk00873120[];
-extern u8 g_unk00873268[];
-extern u8 g_unk008733b0[];
-extern u8 g_unk00873458[];
-extern u8 g_unk00873598[];
-extern u8 g_unk00873640[];
-extern u8 g_unk008736f0[];
-extern u8 g_unk00873930[];
-extern u8 g_unk00873b28[];
-extern u8 g_unk00873bf8[];
-extern u8 g_unk00873ca8[];
-extern u8 g_unk00873d78[];
-extern u8 g_unk00873ef8[];
-extern u8 g_unk00874100[];
-extern u8 g_unk00874260[];
+u8 g_unk00873120[] = {
+#include "shaders/00873120.h"
+};
+u8 g_unk00873268[] = {
+#include "shaders/00873268.h"
+};
+u8 g_unk008733b0[] = {
+#include "shaders/008733b0.h"
+};
+u8 g_unk00873458[] = {
+#include "shaders/00873458.h"
+};
+u8 g_unk00873598[] = {
+#include "shaders/00873598.h"
+};
+u8 g_unk00873640[] = {
+#include "shaders/00873640.h"
+};
+u8 g_unk008736f0[] = {
+#include "shaders/008736f0.h"
+};
+u8 g_unk00873930[] = {
+#include "shaders/00873930.h"
+};
+u8 g_unk00873b28[] = {
+#include "shaders/00873b28.h"
+};
+u8 g_unk00873bf8[] = {
+#include "shaders/00873bf8.h"
+};
+u8 g_unk00873ca8[] = {
+#include "shaders/00873ca8.h"
+};
+u8 g_unk00873d78[] = {
+#include "shaders/00873d78.h"
+};
+u8 g_unk00873ef8[] = {
+#include "shaders/00873ef8.h"
+};
+u8 g_unk00874100[] = {
+#include "shaders/00874100.h"
+};
+u8 g_unk00874260[] = {
+#include "shaders/00874260.h"
+};
 extern i32 PCDeviceHardwareVertexProcessingPC;
 struct nushaderprogram_s;
 extern nushaderprogram_s *g_unk029f3e2c;
@@ -198,75 +258,213 @@ void InitPostFilterPrograms(u32 *, i32, u32, u32) {
   }
 }
 
-extern u8 g_unk00874418[];
-extern u8 g_unk008746b8[];
-extern u8 g_unk00874890[];
-extern u8 g_unk008749b0[];
-extern u8 g_unk00874dc8[];
-extern u8 g_unk00874ea8[];
-extern u8 g_unk00875000[];
-extern u8 g_unk00875118[];
-extern u8 g_unk008753c8[];
-extern u8 g_unk008754f0[];
-extern u8 g_unk008755e0[];
-extern u8 g_unk00875a00[];
-extern u8 g_unk00875af8[];
-extern u8 g_unk00875cb8[];
-extern u8 g_unk00875f60[];
-extern u8 g_unk00876120[];
-extern u8 g_unk008763c8[];
-extern u8 g_unk00876548[];
-extern u8 g_unk008767a0[];
-extern u8 g_unk00876920[];
-extern u8 g_unk00876b78[];
-extern u8 g_unk00876d38[];
-extern u8 g_unk00876fe0[];
-extern u8 g_unk008771a0[];
-extern u8 g_unk00877448[];
-extern u8 g_unk00877540[];
-extern u8 g_unk00877810[];
-extern u8 g_unk00877c08[];
-extern u8 g_unk00877e30[];
-extern u8 g_unk00878138[];
-extern u8 g_unk00878360[];
-extern u8 g_unk00878668[];
-extern u8 g_unk00878890[];
-extern u8 g_unk00878b98[];
-extern u8 g_unk00878e58[];
-extern u8 g_unk00878fc0[];
-extern u8 g_unk00879248[];
-extern u8 g_unk008794d8[];
-extern u8 g_unk00879d60[];
-extern u8 g_unk0087a738[];
-extern u8 g_unk0087b2b8[];
-extern u8 g_unk0087bf80[];
-extern u8 g_unk0087c6c0[];
-extern u8 g_unk0087cf50[];
-extern u8 g_unk0087da20[];
-extern u8 g_unk0087e640[];
-extern u8 g_unk0087eeb8[];
-extern u8 g_unk0087f880[];
-extern u8 g_unk00880400[];
-extern u8 g_unk008810c8[];
-extern u8 g_unk00881908[];
-extern u8 g_unk00882298[];
-extern u8 g_unk00882e18[];
-extern u8 g_unk00883ae0[];
-extern u8 g_unk00884538[];
-extern u8 g_unk00884e48[];
-extern u8 g_unk00885890[];
-extern u8 g_unk008862a0[];
-extern u8 g_unk00886e20[];
-extern u8 g_unk00887858[];
-extern u8 g_unk008883c8[];
-extern u8 g_unk00888f00[];
-extern u8 g_unk00889ac8[];
-extern u8 g_unk0088a558[];
-extern u8 g_unk0088b120[];
-extern u8 g_unk0088bca0[];
-extern u8 g_unk0088c990[];
-extern u8 g_unk0088d548[];
-extern u8 g_unk0088e238[];
+u8 g_unk00874418[] = {
+#include "shaders/00874418.h"
+};
+u8 g_unk008746b8[] = {
+#include "shaders/008746b8.h"
+};
+u8 g_unk00874890[] = {
+#include "shaders/00874890.h"
+};
+u8 g_unk008749b0[] = {
+#include "shaders/008749b0.h"
+};
+u8 g_unk00874dc8[] = {
+#include "shaders/00874dc8.h"
+};
+u8 g_unk00874ea8[] = {
+#include "shaders/00874ea8.h"
+};
+u8 g_unk00875000[] = {
+#include "shaders/00875000.h"
+};
+u8 g_unk00875118[] = {
+#include "shaders/00875118.h"
+};
+u8 g_unk008753c8[] = {
+#include "shaders/008753c8.h"
+};
+u8 g_unk008754f0[] = {
+#include "shaders/008754f0.h"
+};
+u8 g_unk008755e0[] = {
+#include "shaders/008755e0.h"
+};
+u8 g_unk00875a00[] = {
+#include "shaders/00875a00.h"
+};
+u8 g_unk00875af8[] = {
+#include "shaders/00875af8.h"
+};
+u8 g_unk00875cb8[] = {
+#include "shaders/00875cb8.h"
+};
+u8 g_unk00875f60[] = {
+#include "shaders/00875f60.h"
+};
+u8 g_unk00876120[] = {
+#include "shaders/00876120.h"
+};
+u8 g_unk008763c8[] = {
+#include "shaders/008763c8.h"
+};
+u8 g_unk00876548[] = {
+#include "shaders/00876548.h"
+};
+u8 g_unk008767a0[] = {
+#include "shaders/008767a0.h"
+};
+u8 g_unk00876920[] = {
+#include "shaders/00876920.h"
+};
+u8 g_unk00876b78[] = {
+#include "shaders/00876b78.h"
+};
+u8 g_unk00876d38[] = {
+#include "shaders/00876d38.h"
+};
+u8 g_unk00876fe0[] = {
+#include "shaders/00876fe0.h"
+};
+u8 g_unk008771a0[] = {
+#include "shaders/008771a0.h"
+};
+u8 g_unk00877448[] = {
+#include "shaders/00877448.h"
+};
+u8 g_unk00877540[] = {
+#include "shaders/00877540.h"
+};
+u8 g_unk00877810[] = {
+#include "shaders/00877810.h"
+};
+u8 g_unk00877c08[] = {
+#include "shaders/00877c08.h"
+};
+u8 g_unk00877e30[] = {
+#include "shaders/00877e30.h"
+};
+u8 g_unk00878138[] = {
+#include "shaders/00878138.h"
+};
+u8 g_unk00878360[] = {
+#include "shaders/00878360.h"
+};
+u8 g_unk00878668[] = {
+#include "shaders/00878668.h"
+};
+u8 g_unk00878890[] = {
+#include "shaders/00878890.h"
+};
+u8 g_unk00878b98[] = {
+#include "shaders/00878b98.h"
+};
+u8 g_unk00878e58[] = {
+#include "shaders/00878e58.h"
+};
+u8 g_unk00878fc0[] = {
+#include "shaders/00878fc0.h"
+};
+u8 g_unk00879248[] = {
+#include "shaders/00879248.h"
+};
+u8 g_unk008794d8[] = {
+#include "shaders/008794d8.h"
+};
+u8 g_unk00879d60[] = {
+#include "shaders/00879d60.h"
+};
+u8 g_unk0087a738[] = {
+#include "shaders/0087a738.h"
+};
+u8 g_unk0087b2b8[] = {
+#include "shaders/0087b2b8.h"
+};
+u8 g_unk0087bf80[] = {
+#include "shaders/0087bf80.h"
+};
+u8 g_unk0087c6c0[] = {
+#include "shaders/0087c6c0.h"
+};
+u8 g_unk0087cf50[] = {
+#include "shaders/0087cf50.h"
+};
+u8 g_unk0087da20[] = {
+#include "shaders/0087da20.h"
+};
+u8 g_unk0087e640[] = {
+#include "shaders/0087e640.h"
+};
+u8 g_unk0087eeb8[] = {
+#include "shaders/0087eeb8.h"
+};
+u8 g_unk0087f880[] = {
+#include "shaders/0087f880.h"
+};
+u8 g_unk00880400[] = {
+#include "shaders/00880400.h"
+};
+u8 g_unk008810c8[] = {
+#include "shaders/008810c8.h"
+};
+u8 g_unk00881908[] = {
+#include "shaders/00881908.h"
+};
+u8 g_unk00882298[] = {
+#include "shaders/00882298.h"
+};
+u8 g_unk00882e18[] = {
+#include "shaders/00882e18.h"
+};
+u8 g_unk00883ae0[] = {
+#include "shaders/00883ae0.h"
+};
+u8 g_unk00884538[] = {
+#include "shaders/00884538.h"
+};
+u8 g_unk00884e48[] = {
+#include "shaders/00884e48.h"
+};
+u8 g_unk00885890[] = {
+#include "shaders/00885890.h"
+};
+u8 g_unk008862a0[] = {
+#include "shaders/008862a0.h"
+};
+u8 g_unk00886e20[] = {
+#include "shaders/00886e20.h"
+};
+u8 g_unk00887858[] = {
+#include "shaders/00887858.h"
+};
+u8 g_unk008883c8[] = {
+#include "shaders/008883c8.h"
+};
+u8 g_unk00888f00[] = {
+#include "shaders/00888f00.h"
+};
+u8 g_unk00889ac8[] = {
+#include "shaders/00889ac8.h"
+};
+u8 g_unk0088a558[] = {
+#include "shaders/0088a558.h"
+};
+u8 g_unk0088b120[] = {
+#include "shaders/0088b120.h"
+};
+u8 g_unk0088bca0[] = {
+#include "shaders/0088bca0.h"
+};
+u8 g_unk0088c990[] = {
+#include "shaders/0088c990.h"
+};
+u8 g_unk0088d548[] = {
+#include "shaders/0088d548.h"
+};
+u8 g_unk0088e238[] = {
+#include "shaders/0088e238.h"
+};
 extern i32 g_unk029dcc14;
 struct Unk006fe540Shaders;
 extern Unk006fe540Shaders *g_unk029f3e70;

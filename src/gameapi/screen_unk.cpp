@@ -558,7 +558,7 @@ void FUN_005a4700(char *obj) {
 
 extern f32 DAT_00a97cb4;
 struct numtx_s;
-extern numtx_s *pNuCam;
+numtx_s *pNuCam;
 
 // FUNCTION: LEGOBATMAN 0x005a4780
 void FUN_005a4780(nuhspecial_s *sp) {
@@ -1300,6 +1300,7 @@ void Unk_InlineUser_Hs_005a3be0(f32 *v, i32 i) {
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 extern "C" f32 ScreenPauseFadeSpeed;
+f32 ScreenPauseFadeSpeed = 2.0f;
 
 extern f32 FRAMETIME;
 

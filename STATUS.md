@@ -20,18 +20,18 @@ Library code (the CRT, D3DX, ...) is not counted. A real name is one that isn't 
 
 ### Before it links
 
-A link of the objects from `src/` leaves 2,142 symbols undefined ([list](analysis/LEGOBatman/link-gap.tsv), `tools/link_gap.py`):
+A link of the objects from `src/` leaves 1,565 symbols undefined ([list](analysis/LEGOBatman/link-gap.tsv), `tools/link_gap.py`):
 
 | kind | symbols | what it takes |
 |---|---:|---|
-| data | 1,980 | define the variable, with its original value |
+| data | 1,403 | define the variable, with its original value |
 | declared differently | 0 | one declaration, in a shared header |
 | function | 145 | point the caller at the function's name in `src/`, or write it |
 | import | 17 | declare it as the library does, or add the import library |
 
 The same variable or function under two declarations is two symbols here, so the number of things to fix is lower.
 
-Starting values that `src/` gives without the target's exe to compare them with: 1,634. 1,605 are GOG's, 26 partly confirmed by the target's records, 1 confirmed, and 2 the demo's where GOG's differs ([list](analysis/LEGOBatman/values.tsv), `docs/demo.md`).
+Starting values that `src/` gives without the target's exe to compare them with: 2,017. 1,801 are GOG's, 188 partly confirmed by the target's records, 26 confirmed, and 2 the demo's where GOG's differs ([list](analysis/LEGOBatman/values.tsv), `docs/demo.md`).
 
 ### By directory
 

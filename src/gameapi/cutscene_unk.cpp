@@ -50,6 +50,9 @@
 #include "unk_00648950_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00851124
+f32 g_unk00851124 = 0.3f;
+
 // GLOBAL: LEGOBATMAN 0x00acb788
 i32 g_unk00acb788;
 
@@ -1397,7 +1400,7 @@ CUTINFO *CutScene_Find(CUTSYS *system, char *name) {
 
 struct CutStopInfo_unk;
 extern CutStopInfo_unk *g_unk00acb71c;
-extern void *g_unk00acb73c[];
+void *g_unk00acb73c[9];
 i32 g_unk00acb7b4;
 
 extern i32 texanimbits;
@@ -1937,7 +1940,7 @@ typedef void (*GCutsceneCallback)(void *);
 typedef void (*GCutsceneItemCallback)(int index, GCutscene *cs, float t,
                                       void *user);
 
-extern i32 g_unk00963b88;
+i32 g_unk00963b88 = (i32) "blaster";
 void Unk_006c9050(i32 v);
 void CutScene_Cb_0061bb10(int index, GCutscene *cs, float t, i32 paused);
 void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
@@ -3627,7 +3630,7 @@ struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 i32 CutInstEndCount;
 i32 g_unk00acb72c;
-extern void *g_unk00acb76c[];
+void *g_unk00acb76c[7];
 extern i32 g_unk00a97da0;
 
 extern i32 g_unk009c5a58;

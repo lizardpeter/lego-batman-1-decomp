@@ -2350,7 +2350,7 @@ struct DrawBucket007330f0 {
   i32 n1;
   void **l1;
 };
-extern DrawBucket007330f0 *g_unk029f4594[];
+DrawBucket007330f0 *g_unk029f4594[24];
 void NuDisplayListDrawItems(void *items);
 
 // FUNCTION: LEGOBATMAN 0x007330f0
@@ -3253,7 +3253,7 @@ extern RPV_PREFIX RenderPostViewportPrefix;
 // GLOBAL: LEGOBATMAN 0x029f3d20
 extern NUCAMERA global_camera;
 // GLOBAL: LEGOBATMAN 0x029e6410
-extern u8 g_unk029e6410[];
+u8 g_unk029e6410[256];
 
 void RenderPostViewportReset(void);
 extern "C" void RenderPostClearScreen(void);

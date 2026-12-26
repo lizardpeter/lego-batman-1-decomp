@@ -490,7 +490,7 @@ i32 Text_SelectFont(TextFontView *t);
 void TextResetState_0059ef00(TextResetView *view);
 
 // GLOBAL: LEGOBATMAN 0x009c58b8
-extern COLLECTION_s g_unk009c58b8;
+COLLECTION_s g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x00965968
 extern f32 g_unk00965968;
 // GLOBAL: LEGOBATMAN 0x00943810
@@ -989,7 +989,7 @@ extern GIZAIMESSAGESYS_s *gizaimessagesys;
 struct Unk0064cdd0Entry;
 void FUN_006506c0(Unk0064cdd0Entry *entry, u32 *src);
 extern char dat_0093d7b0[];
-extern char dat_009c621c[];
+char dat_009c621c[20];
 
 struct Unk4818e0Player {
   char pad0[0xb2];
@@ -1061,7 +1061,7 @@ extern "C" int sprintf(char *buf, const char *fmt, ...);
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00ab0878
-extern i32 g_unk00ab0878[];
+i32 g_unk00ab0878[1];
 // GLOBAL: LEGOBATMAN 0x00ad12a4
 extern f32 g_unk00ad12a4;
 // GLOBAL: LEGOBATMAN 0x00ad1958

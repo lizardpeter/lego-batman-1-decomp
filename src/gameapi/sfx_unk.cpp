@@ -553,7 +553,87 @@ DebScale *debscale;
 // GLOBAL: LEGOBATMAN 0x0095ded4
 extern i32 EDPP_SCALE_TYPES;
 // GLOBAL: LEGOBATMAN 0x0095da90
-extern DEBRIS_INFO DebrisNullEffect;
+DEBRIS_INFO DebrisNullEffect = {"null",
+                                0,
+                                0,
+                                0,
+                                0,
+                                100,
+                                60,
+                                0.0f,
+                                1.0f,
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40000.0f,
+                                0.0f,
+                                25.0f,
+                                0.0f,
+                                0.0f,
+                                0.5f,
+                                1.0f,
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                {0},
+                                {0},
+                                {0.0f},
+                                0.0f,
+                                1.0f,
+                                0,
+                                0,
+                                0,
+                                {0},
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                {{0.0f, 64, 64, 64}, {1.0f}},
+                                {{0.0f, 64.0f}, {1.0f}},
+                                0.125f,
+                                0.125f,
+                                0.0f,
+                                500.0f,
+                                {{0.0f, 500.0f}, {1.0f, 500.0f}},
+                                {{0.0f, 500.0f}, {1.0f, 500.0f}},
+                                -360.0f,
+                                360.0f,
+                                {{0}, {1.0f}},
+                                {{0}, {1.0f}},
+                                {{0}, {1.0f}},
+                                0.0f,
+                                0.0f,
+                                256.0f,
+                                256.0f,
+                                0,
+                                0.0f,
+                                {{0}, {1.0f}},
+                                0,
+                                0,
+                                3,
+                                0,
+                                4.0f,
+                                {1.0f, 1.0f, 1.0f},
+                                1.0f,
+                                0.1f,
+                                0.0f,
+                                {{0}, {1.0f, 1.0f}},
+                                {{0}, {1.0f, 1.0f}},
+                                {{0}, {1.0f, 1.0f}},
+                                {-1, -1, -1, -1, -1, -1, -1, -1},
+                                {-1, 0, 0, -1, 0, 0, -1, 0, 0, -1},
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.0f,
+                                0.0f,
+                                0.5f,
+                                1.0f};
 // GLOBAL: LEGOBATMAN 0x009f7980
 extern i32 numspherecolldata;
 // GLOBAL: LEGOBATMAN 0x009e818c
@@ -561,11 +641,11 @@ extern i32 numtoruscolldata;
 // GLOBAL: LEGOBATMAN 0x00a29558
 extern i32 edpp_types_used;
 // GLOBAL: LEGOBATMAN 0x009f79c0
-extern NUMTL *DebMat[];
+NUMTL *DebMat[5];
 // GLOBAL: LEGOBATMAN 0x009eaeec
 extern i32 freeDmaDebType;
 // GLOBAL: LEGOBATMAN 0x00a28c6c
-extern i32 debris_suspended;
+i32 debris_suspended;
 // GLOBAL: LEGOBATMAN 0x00a0f880
 NUMTX xzfacingmtx;
 // GLOBAL: LEGOBATMAN 0x00a28b14

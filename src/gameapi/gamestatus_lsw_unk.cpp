@@ -103,7 +103,7 @@ void NuQFntSetMtx(VUFNT *font, struct numtx_s *mtx);
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 void NuQFntPrintW(VUFNT *font, u16 *text);
-extern u8 g_unk00ad1a18[];
+u8 g_unk00ad1a18[64];
 struct vufnt_s;
 extern vufnt_s *QFont3DZ;
 f32 g_unk00966b6c = 350.0f;
@@ -1414,7 +1414,7 @@ struct StatusWorld64;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ad15b0
-extern StatusMiniKitCache64 g_unk00ad15b0[];
+StatusMiniKitCache64 g_unk00ad15b0[10];
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern NUVEC v000;
 // GLOBAL: LEGOBATMAN 0x00ad1274
@@ -1541,7 +1541,7 @@ struct Unk0064f380Entry {
   u8 flags;
 };
 extern i16 Area_PlayerIDList[];
-extern i16 g_unk00ad1260[];
+i16 g_unk00ad1260[8];
 extern Unk0064f380Entry *g_unk00ad0bd8;
 extern u16 g_unk00ad0bde;
 extern i32 g_unk00ab08d0;
@@ -2068,7 +2068,7 @@ f32 g_unk00966b44 = 6.0f;
 // GLOBAL: LEGOBATMAN 0x00966b50
 f32 g_unk00966b50 = 0.5f;
 extern f32 FadeSysFade;
-extern i32 g_unk0085ad44;
+i32 g_unk0085ad44;
 extern i32 GAMEDEMO;
 extern i32 g_unk0096030c;
 i32 g_unk00ad1a10;

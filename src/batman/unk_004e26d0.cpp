@@ -106,7 +106,7 @@ void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color);
 u32 FUN_005f2a60(int idx);
 void FUN_00636f40(f32 *pos, f32 r);
 // GLOBAL: LEGOBATMAN 0x00851120
-extern f32 g_unk00851120;
+f32 g_unk00851120 = 2.0f;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;

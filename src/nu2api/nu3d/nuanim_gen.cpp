@@ -157,7 +157,6 @@ typedef struct nuanimbuff_s {
   unsigned char *joint_flags; // 0x0c
 } NUANIMBUFF;
 
-// GLOBAL: LEGOBATMAN 0x029f3ef8
 struct ANI3_BUFFER;
 // GLOBAL: LEGOBATMAN 0x029f3ef8
 struct nuanimbuff_s;
@@ -4256,9 +4255,11 @@ struct numtx_s;
 extern numtx_s vpc_sci_mtx;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7050
-extern numtx_s vpc_vport_mtx;
+numtx_s vpc_vport_mtx = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                         0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009a70d0
-extern NUMTX g_unk009a70d0;
+NUMTX g_unk009a70d0 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009a7110
 extern NUMTX g_unk009a7110;
 // GLOBAL: LEGOBATMAN 0x009a7150

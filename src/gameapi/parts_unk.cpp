@@ -188,9 +188,9 @@ extern debris_chunk_control_s *debris_chunk_control_stack[2];
 void NuMtxMulR(NUMTX *m, NUMTX *m0, NUMTX *m1);
 
 // GLOBAL: LEGOBATMAN 0x008513fc
-extern f32 g_unk008513fc;
+f32 g_unk008513fc = 4.0f;
 extern f32 globaltime;
-extern f32 panelglobaltime;
+f32 panelglobaltime;
 f32 g_debrisSetterF32 = 0.016666668f;
 f32 debris_thinning_level = 1.0f;
 i32 forced_debris_thinning;
@@ -338,7 +338,7 @@ struct PtEff {
 u8 debris_object_switches[4];
 struct nuvec_s;
 struct nuvec_s;
-extern nuvec_s *g_unk_00a28c9c;
+nuvec_s *g_unk_00a28c9c;
 extern nuvec_s *g_unk_00a28c9c;
 
 struct SOUNDINFO_00558580 {
@@ -430,8 +430,8 @@ extern i32 *edbits_editor_enabled;
 i32 edbits_editmode;
 i32 g_renderingDebris;
 f32 debris_render_scale = 1.0f;
-extern f32 debris_render_global_time;
-extern f32 debris_render_panel_time;
+f32 debris_render_global_time;
+f32 debris_render_panel_time;
 extern NUMTX xzfacingmtx;
 struct nuvec_s;
 extern nuvec_s *g_unk_00a28c9c;
@@ -709,7 +709,7 @@ extern f32 debris_thinning_level;
 extern i32 forced_debris_thinning;
 i32 debris_render_group;
 i32 debris_detail_level = 4;
-extern i32 debrisseed;
+i32 debrisseed = 0x5c0999;
 struct nusoundinfo_s;
 extern nusoundinfo_s *g_soundInfo;
 extern u16 SfxBits[];
@@ -4059,7 +4059,7 @@ struct Fse2Key {
   f32 emission_epoch;
   char pad328[0x330 - 0x328];
 };
-extern i32 update_debris_enabled;
+i32 update_debris_enabled = 1;
 struct nuvec_s;
 extern nuvec_s *g_unk_00a28c9c;
 extern char *g_unk_00a28cc0;
@@ -4177,9 +4177,9 @@ void AddFiniteShotDebrisEffectUserData(i32 *handle, i32 effect, NUVEC *position,
 
 extern struct TERRAIN_SET *CurrentTerrain;
 
-extern i32 g_unk0095debc;
+i32 g_unk0095debc = 1;
 
-extern i32 globalframes;
+i32 globalframes;
 
 void FUN_0057e960(void);
 void FUN_005835b0(void);
@@ -4194,7 +4194,7 @@ struct Unk5835b0Eff {
   i32 f424;
 };
 i32 g_unk00a2958c;
-extern i32 g_unk0095e060;
+i32 g_unk0095e060 = 1;
 extern i32 freeDmaDebType;
 extern i32 debinf_count;
 #define DT ((Unk5835b0Eff **)((DebEffectView **)debtab))

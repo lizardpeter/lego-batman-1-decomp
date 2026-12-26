@@ -3778,6 +3778,7 @@ struct GameObject_s;
 extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00941774
 extern i16 g_unk00941774[][8];
+i16 g_unk00941774[1][8] = {{0, 25, 29, 8191, 0, 0, 92, 192}};
 
 // FUNCTION: LEGOBATMAN 0x004bf320
 static void FUN_004bf320(JObj *object) {
@@ -14245,9 +14246,9 @@ struct DragWorld {
 extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
 char *AREA_9ca8e8;
-extern char *AREA_9ca928;
+char *AREA_9ca928;
 struct CableWorldInner;
-extern CableWorldInner *g_unk009ca900;
+CableWorldInner *g_unk009ca900;
 extern void *g_unk009ca938;
 f32 SeekValF(f32 current, f32 target, f32 rate);
 

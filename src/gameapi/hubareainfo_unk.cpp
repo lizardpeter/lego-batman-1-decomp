@@ -273,9 +273,9 @@ i32 g_unk009630b4 = -1; // door menu for bonus areas
 // GLOBAL: LEGOBATMAN 0x009630b8
 i32 g_unk009630b8 = -1; // door menu otherwise
 // GLOBAL: LEGOBATMAN 0x00acb6ac
-extern f32 hub_episode_time;
+f32 hub_episode_time;
 // GLOBAL: LEGOBATMAN 0x00acb6a4
-extern f32 hub_area_time;
+f32 hub_area_time;
 // GLOBAL: LEGOBATMAN 0x00a97c58
 extern f32 MainRenderTargetTime;
 void MakeMenuPacket();

@@ -174,10 +174,10 @@ void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
                   const char *icon, const char *title, i32 flags);
 
 variptr_u permbuffer_end;
-extern char g_unk009be490[];
+char g_unk009be490[260];
 struct FRAME_PAD;
 // GLOBAL: LEGOBATMAN 0x00a97b88
-extern nupad_s *g_unk00a97b88[];
+nupad_s *g_unk00a97b88[2];
 extern char g_unk008511c0[];
 i32 g_unk009be48c;
 extern i32 g_unk00a96070;
@@ -185,13 +185,13 @@ i32 g_unk009be594;
 i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
 i32 g_unk009be59c;
-extern i32 g_unk0093555c;
+i32 g_unk0093555c = (i32) "GAME.DAT";
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern Unk408900Settings g_PCSettings;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 char *g_unk00940ef4 = "null.ico";
-extern char g_unk00940ef8[];
+char g_unk00940ef8[64] = "LEGO Batman";
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
@@ -416,7 +416,7 @@ i16 *g_unk00a95880;
 // GLOBAL: LEGOBATMAN 0x00a95884
 void (*Text_GameSetLanguageFn)(i32 language);
 // GLOBAL: LEGOBATMAN 0x0095eb64
-extern char *Text_ErrString;
+char *Text_ErrString = "";
 
 typedef struct vufnt_s VUFNT;
 
@@ -1105,8 +1105,8 @@ struct TextResetView {
 };
 struct vufnt_s;
 extern vufnt_s *QFont2D;
-extern f32 g_unk0095ebcc;
-extern f32 g_unk0095ebd0;
+f32 g_unk0095ebcc = 1.0f;
+f32 g_unk0095ebd0 = 1.0f;
 extern f32 TextScaleX;
 extern f32 TextScaleY;
 extern i32 Unk0099f070;
@@ -1118,8 +1118,8 @@ struct TextFontView {
   char pad0[0x53ac];
   VUFNT *font;
 };
-extern f32 g_unk0095ebd4;
-extern f32 g_unk0095ebd8;
+f32 g_unk0095ebd4 = 1.0f;
+f32 g_unk0095ebd8 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x0059ee70
 i32 Text_SelectFont(TextFontView *t) {

@@ -22,6 +22,9 @@
 #include "cnuconsole_unk_api.h"
 #include "pc/d3dCore.h"
 
+// GLOBAL: LEGOBATMAN 0x009d1340
+char g_unk009d1340[16];
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00525e30
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -363,7 +366,7 @@ extern "C" void *NuHwParameter33;
 void *NuHwParameter33;
 
 extern i32 g_unk0094d3b0;
-extern char g_unk009d1490[];
+char g_unk009d1490[264];
 extern "C"
     __declspec(dllimport) HRESULT __stdcall SHGetFolderPathA(HWND, int, HANDLE,
                                                              DWORD, LPSTR);
@@ -544,9 +547,9 @@ extern "C" void NuHwCallParameter33(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094d3a8
-extern i32 g_unk0094d3a8;
+i32 g_unk0094d3a8 = (i32) "TTales";
 // GLOBAL: LEGOBATMAN 0x0094d3ac
-extern i32 g_unk0094d3ac;
+i32 g_unk0094d3ac = (i32) "GameTitle";
 // GLOBAL: LEGOBATMAN 0x0094d3a4
 extern i32 g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x0094d3b0

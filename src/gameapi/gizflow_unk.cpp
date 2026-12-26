@@ -90,7 +90,6 @@ static i32 load_gizmotype;
 static GIZFLOW_s *load_gizflow;
 // GLOBAL: LEGOBATMAN 0x00ad1be0
 static FLOWBOX_s *load_flowbox;
-// GLOBAL: LEGOBATMAN 0x00966e48
 extern FLOWCONDITIONTYPE ConditionTypes[];
 
 struct FLOWREMAP {
@@ -200,7 +199,6 @@ typedef struct FLOWBOX_CALLBACKS {
   i32 (*check_output)(struct GIZFLOW *, FLOWBOX *, u8);
 } FLOWBOX_CALLBACKS;
 
-// GLOBAL: LEGOBATMAN 0x00966e24
 extern const FLOWBOX_CALLBACKS flowbox_callbacks[3];
 
 // GLOBAL: LEGOBATMAN 0x00ab07f4
@@ -1557,3 +1555,20 @@ i32 ProcessActionFlowBox(GIZFLOW *system, FLOWBOX *box, u8 frame) {
 
 // FUNCTION: LEGOBATMAN 0x00655760
 void Unk_00655760(void) {}
+
+// GLOBAL: LEGOBATMAN 0x00966e24
+extern const FLOWBOX_CALLBACKS flowbox_callbacks[3] = {
+    {(void (*)(GIZFLOW *, FLOWBOX *))ResetGizmoFlowBox,
+     (i32(*)(GIZFLOW *, FLOWBOX *, u8))ProcessGizmoFlowBox,
+     (i32(*)(GIZFLOW *, FLOWBOX *, u8))CheckOutputGizmoFlowBox},
+    {0, (i32(*)(GIZFLOW *, FLOWBOX *, u8))ProcessConditionFlowBox,
+     (i32(*)(GIZFLOW *, FLOWBOX *, u8))CheckOutputConditionFlowBox},
+    {0, (i32(*)(GIZFLOW *, FLOWBOX *, u8))ProcessActionFlowBox,
+     (i32(*)(GIZFLOW *, FLOWBOX *, u8))CheckOutputActionFlowBox}};
+
+// GLOBAL: LEGOBATMAN 0x00966e48
+FLOWCONDITIONTYPE ConditionTypes[7] = {
+    {0, "All"},  {1, "Any"},
+    {2, "None"}, {3, "Sum", (void (*)(NUFPAR *))GizFlowConfigSumBox},
+    {4, "loop"}, {5, "exactly", (void (*)(NUFPAR *))GizFlowConfigSumBox},
+    {-1}};

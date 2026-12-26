@@ -64,11 +64,11 @@ f32 CoinTotalScale;
 
 f32 cointotaltime;
 
-extern f32 DrawCoinTotalTime;
+f32 DrawCoinTotalTime;
 
 f32 RedBrickScale;
 
-extern f32 DrawRedBrickTime;
+f32 DrawRedBrickTime;
 
 f32 redbrickslidetime;
 
@@ -89,7 +89,7 @@ extern f32 g_unk00aca890;
 
 f32 g_unk009437d8 = -0.335f;
 f32 g_unk009437dc = -0.2f;
-extern f32 g_unk009c8f24[];
+f32 g_unk009c8f24[2];
 
 union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958bc
@@ -129,7 +129,7 @@ f32 FUN_004dbdd0(i32 index) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00943808
-extern f32 STATSPOSY;
+f32 STATSPOSY = 0.745f;
 // GLOBAL: LEGOBATMAN 0x00943834
 i32 g_unk00943834 = 255;
 // GLOBAL: LEGOBATMAN 0x00943838
@@ -805,9 +805,9 @@ f32 PANEL3DMULX;
 f32 PANEL3DMULY;
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x009606c8
-extern HeartSlot_004ddc80 g_unk009606c8;
+HeartSlot_004ddc80 g_unk009606c8 = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1};
 // GLOBAL: LEGOBATMAN 0x009606e0
-extern HeartSlot_004ddc80 g_unk009606e0;
+HeartSlot_004ddc80 g_unk009606e0 = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1};
 extern u32 g_unk009606f8;
 
 // from saga-pc legogame/panel.cpp DrawHitPoints
@@ -1013,8 +1013,8 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                             u8 green, u8 blue, f32 max_width, i32 max_lines,
                             void *message_box, i32 suppress_draw, i32 alpha);
-extern f32 g_unk009437cc;
-extern f32 g_unk009437d0;
+f32 g_unk009437cc = -0.5f;
+f32 g_unk009437d0 = 0.5f;
 extern char **TTab;
 i16 g_unk009cd9d4;
 
@@ -1136,7 +1136,7 @@ f32 HudScoreX = 0.61f;
 // GLOBAL: LEGOBATMAN 0x009437f0
 f32 PANEL_COINX = 0.65f;
 // GLOBAL: LEGOBATMAN 0x009437f4
-extern f32 PANEL_COINY;
+f32 PANEL_COINY = 0.045f;
 // GLOBAL: LEGOBATMAN 0x00943804
 f32 HudScoreScale = 0.375f;
 // GLOBAL: LEGOBATMAN 0x00965304
@@ -1148,9 +1148,9 @@ extern i32 g_unk00aca438;
 // GLOBAL: LEGOBATMAN 0x00aca42c
 extern i32 g_unk00aca42c;
 // GLOBAL: LEGOBATMAN 0x0094381c
-extern f32 REDBRICKPOSX;
+f32 REDBRICKPOSX = 0.725f;
 // GLOBAL: LEGOBATMAN 0x00943820
-extern f32 REDBRICKPOSY;
+f32 REDBRICKPOSY = -0.745f;
 // GLOBAL: LEGOBATMAN 0x00943824
 f32 REDBRICKPOS2X = 1.275f;
 // GLOBAL: LEGOBATMAN 0x00943828

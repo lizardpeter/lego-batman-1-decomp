@@ -151,7 +151,7 @@ void Unk_InlineUser_00709010(i32 file, i32 *value) {
 // GLOBAL: LEGOBATMAN 0x009a2358
 i32 g_unk009a2358 = 30;
 // GLOBAL: LEGOBATMAN 0x009a2360
-extern char g_unk009a2360[];
+char g_unk009a2360[256] = "moviegrab";
 // GLOBAL: LEGOBATMAN 0x029f3ea0
 i32 g_unk029f3ea0;
 // GLOBAL: LEGOBATMAN 0x029f3ea4

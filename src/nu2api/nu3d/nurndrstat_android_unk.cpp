@@ -964,11 +964,11 @@ void NuRndrSetSize(RndrSizePacket *p) {
 i32 g_dwa_limit = 61184;
 i32 g_dwa_count = 2048;
 i32 DwaBlockCount;
-extern i32 DwaWeightCapacity;
-extern i32 DwaPointerCapacity;
-extern i32 DwaBlockCapacity;
-extern i32 DwaEnabled;
-extern i32 DwaStreamCapacity;
+i32 DwaWeightCapacity = 16384;
+i32 DwaPointerCapacity = 16384;
+i32 DwaBlockCapacity = 8192;
+i32 DwaEnabled = 1;
+i32 DwaStreamCapacity = 8192;
 extern char DwaBlockTable[0x400];
 // FUNCTION: LEGOBATMAN 0x006ecb70
 void NuRndrDwaInit(void) {
@@ -999,8 +999,8 @@ struct RndrV3 {
 };
 union PC_HG_SHADOW_STATE;
 extern PC_HG_SHADOW_STATE PCShadowState;
-extern f32 PCShadowNearValue;
-extern f32 PCShadowFarValue;
+f32 PCShadowNearValue;
+f32 PCShadowFarValue;
 extern u32 g_rndr_299658c;
 extern RndrEntry28 g_rndr_entries_b0bb20[32];
 
@@ -1031,9 +1031,9 @@ extern i32 g_dwa_limit;
 // GLOBAL: LEGOBATMAN 0x009a1974
 extern i32 g_dwa_count;
 // GLOBAL: LEGOBATMAN 0x00b06080
-extern void *g_dwa_pool[];
+void *g_dwa_pool[2048];
 
-extern char g_dwa_block_pool[];
+char g_dwa_block_pool[7506528];
 
 // GLOBAL: LEGOBATMAN 0x029f3f70
 extern i32 g_unk029f3f70;
@@ -1283,11 +1283,11 @@ extern void *g_unk02996598;
 // GLOBAL: LEGOBATMAN 0x00b09888
 extern void *g_unk00b09888;
 // GLOBAL: LEGOBATMAN 0x00b09890
-extern u8 g_unk00b09890[];
+u8 g_unk00b09890[512];
 // GLOBAL: LEGOBATMAN 0x00b09a90
-extern u8 g_unk00b09a90[];
+u8 g_unk00b09a90[8192];
 // GLOBAL: LEGOBATMAN 0x029d1078
-extern u8 g_unk029d1078[];
+u8 g_unk029d1078[512];
 // GLOBAL: LEGOBATMAN 0x00b05ff0
 void *g_unk00b05ff0;
 // GLOBAL: LEGOBATMAN 0x00b05ff8
@@ -1913,7 +1913,7 @@ struct Unk6ede20Slot {
 // GLOBAL: LEGOBATMAN 0x029e3dfc
 extern Unk6ede20Slot g_unk029e3dfc[];
 // GLOBAL: LEGOBATMAN 0x029dcb28
-extern u32 g_unk029dcb28[];
+u32 g_unk029dcb28[32];
 // GLOBAL: LEGOBATMAN 0x029df988
 extern i32 g_unk029df988;
 // GLOBAL: LEGOBATMAN 0x0094c0a8
@@ -2127,7 +2127,7 @@ extern "C" i32 NuRndrSetSpecularLightPS(const NUVEC *direction,
 
 extern "C" void PCDeviceReleaseTexture(void **texture);
 struct Unk_VtObj2;
-extern Unk_VtObj2 *NuDebrisVertexBuffers[];
+Unk_VtObj2 *NuDebrisVertexBuffers[260];
 
 extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
                                            u32 vertex_format, i32 pool,
@@ -2135,7 +2135,7 @@ extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
 i32 NuDebrisCurrentBufferIndex;
 i32 NuDebrisUseSystemMemory;
 i32 NuDebrisCurrentVertexCount;
-extern i32 NuDebrisVertexBufferSize;
+i32 NuDebrisVertexBufferSize;
 struct DebrisVertex;
 // GLOBAL: LEGOBATMAN 0x029dcd24
 extern DebrisVertex *NuDebrisVertexData;

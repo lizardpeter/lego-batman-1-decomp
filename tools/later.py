@@ -29,6 +29,8 @@ class Recorded(hashes.Recorded):
         self.partial = False
         self.later = set()
         for a, size, h, pointers, *_, theirs in lines(VALUES):
+            if version == "gog" and ":" in theirs:
+                size, theirs = theirs.split(":")
             key = int(a, 16), int(size, 16)
             if key not in self.vars:
                 self.later.add(key)

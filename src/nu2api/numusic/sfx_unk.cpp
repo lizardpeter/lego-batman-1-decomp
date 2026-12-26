@@ -26,6 +26,9 @@
 #include "../numath/nuvec_unk_api.h"
 #include "../nuportal_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00a28c78
+f32 globaltime;
+
 // GLOBAL: LEGOBATMAN 0x009e89a4
 i32 freedebkeyptr;
 
@@ -420,9 +423,9 @@ extern REVERBDEF reverb_defs[];
 // GLOBAL: LEGOBATMAN 0x009e8948
 extern char reverb_buffer[];
 // GLOBAL: LEGOBATMAN 0x009f7800
-extern char plathitid[];
+char plathitid[8];
 // GLOBAL: LEGOBATMAN 0x00a28b60
-extern char g_audioBasePath[];
+char g_audioBasePath[256];
 // GLOBAL: LEGOBATMAN 0x0095da20
 extern char audioCom[];
 
@@ -480,7 +483,7 @@ i32 g_unk00a0f8cc[8];
 // GLOBAL: LEGOBATMAN 0x00a28b34
 static i32 g_soundNameIndex = 0;
 // GLOBAL: LEGOBATMAN 0x00a02fa0
-extern char g_soundNames[];
+char g_soundNames[51232];
 
 // FUNCTION: LEGOBATMAN 0x00559540
 void SfxResetEntry(i32 id) {
@@ -533,11 +536,11 @@ extern i32 g_sfxFileCount;
 // GLOBAL: LEGOBATMAN 0x00a28b30
 static i32 g_numSfxNames = 0;
 // GLOBAL: LEGOBATMAN 0x00a0fa50
-extern char g_sfxFilenameSlots[][64];
+char g_sfxFilenameSlots[1601][64];
 // GLOBAL: LEGOBATMAN 0x00a28b2c
 static i32 g_unk00a28b2c = 0;
 // GLOBAL: LEGOBATMAN 0x009e9580
-extern i32 g_sfxRefCounts[];
+i32 g_sfxRefCounts[1601];
 
 // Stand-in for 0x558440 (lives in ../gamelib/crc_unk.cpp): the original had the
 // hash in this translation unit, so VC8 knows the call leaves the sound
@@ -870,7 +873,7 @@ extern i32 g_unk00a28b4c;
 typedef struct sfxent_s {
   i32 a, b, c, d, e, f, g;
 } SFXENT;
-extern char g_reverbBase[];
+char g_reverbBase[4096];
 extern char *g_reverbBufPtr;
 extern char g_audioCom2[];
 i32 g_sfxEntIdx;
@@ -912,7 +915,7 @@ struct sfx_file_info_s;
 extern sfx_file_info_s *SfxFileTable;
 SFX_FILE_INFO *g_sfxFileTable;
 // GLOBAL: LEGOBATMAN 0x0095d918
-extern char g_sfxConfigFilename[];
+char g_sfxConfigFilename[256] = "Audio/audio.cfg";
 // GLOBAL: LEGOBATMAN 0x00a0f8f0
 extern u16 g_globalSfxBits[];
 // GLOBAL: LEGOBATMAN 0x009e9468

@@ -264,9 +264,9 @@ void Unk_006e87e0(bool flag) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00897c00
-extern i32 g_unk00897c00;
+i32 g_unk00897c00 = 2;
 // GLOBAL: LEGOBATMAN 0x008510f4
-extern const f32 g_unk008510f4;
+extern const f32 g_unk008510f4 = 1.5f;
 
 static __forceinline void Unk6e8810ReleaseTex(nueffecttex_s *t) {
   f32 m = t->mip_count != 1 ? g_unk008510f4 : 1.0f;

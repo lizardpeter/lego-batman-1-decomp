@@ -29,11 +29,15 @@
 extern "C" f32 NuFsqrt(f32 f);
 
 // GLOBAL: LEGOBATMAN 0x00897ae8
-extern u16 PostShadowCubeFaceIndices[6][4];
+u16 PostShadowCubeFaceIndices[6][4] = {{0, 1, 2, 3}, {3, 2, 6, 7},
+                                       {7, 6, 5, 4}, {4, 5, 1},
+                                       {1, 5, 6, 2}, {4, 0, 3, 7}};
 // GLOBAL: LEGOBATMAN 0x00897b60
 extern u16 cubeEdgeIndices[12][2];
 // GLOBAL: LEGOBATMAN 0x00897b90
-extern i32 cubeEdgeTopologies[12][2];
+i32 cubeEdgeTopologies[12][2] = {{3},    {4},    {1},    {5},
+                                 {2, 3}, {2, 4}, {2, 1}, {2, 5},
+                                 {5, 3}, {3, 4}, {4, 1}, {1, 5}};
 // GLOBAL: LEGOBATMAN 0x009a76c8
 f32 PostShadowPlaneExtrusion = 120.0f;
 

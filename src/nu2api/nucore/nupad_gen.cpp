@@ -604,7 +604,7 @@ typedef struct nustringbank_s {
 // GLOBAL: LEGOBATMAN 0x00b03900
 NUSTRINGBANK StringBank[3];
 // GLOBAL: LEGOBATMAN 0x0099f30c
-extern NUWCHAR *NuBlankString;
+NUWCHAR *NuBlankString = (NUWCHAR *)" ";
 
 // FUNCTION: LEGOBATMAN 0x006dc6b0
 int NuStringTableGetIdByName(char *name) {
@@ -956,7 +956,7 @@ struct NuFileDevice_s;
 extern NuFileDevice_s *g_unk0099f288;
 
 // GLOBAL: LEGOBATMAN 0x00af6528
-extern NUFILEDEVICE devices[];
+NUFILEDEVICE devices[16];
 // GLOBAL: LEGOBATMAN 0x00af318c
 int numdevices;
 int NuStrNICmp(const char *a, const char *b, int n);
@@ -985,7 +985,7 @@ extern "C" NUFILEDEVICE *NuFileGetDeviceFromPath(char *path) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00af41c0
-extern NUFILEDEVICE enum_devices[];
+NUFILEDEVICE enum_devices[16];
 // GLOBAL: LEGOBATMAN 0x00b00850
 int enum_numdevices;
 extern int nufile_lasterror;
@@ -5666,7 +5666,6 @@ typedef struct rdpfctxt_s {
 
 // Multi-character token list (double-NUL terminated), set by
 // NuRDPSetMultiCharTokens.
-// GLOBAL: LEGOBATMAN 0x0099f290
 extern char *rdp_multichar_tokens;
 
 static int GetMultiCharToken(char *s);
@@ -5841,7 +5840,7 @@ static void get_tok_rdpf(RDPFCTXT *ctx) {
 
 // Default list (0x00b038c8) of the multi-character tokens.
 // GLOBAL: LEGOBATMAN 0x00b038c8
-extern char rdp_default_multichar_tokens[];
+char rdp_default_multichar_tokens[1];
 
 // FUNCTION: LEGOBATMAN 0x006d4c00
 void NuRDPSetMultiCharTokens(char *tokens) {
@@ -8421,3 +8420,6 @@ int Unk006de9e0(int file, void *buf, int size, int offset) {
   }
   return read;
 }
+
+// GLOBAL: LEGOBATMAN 0x0099f290
+char *rdp_multichar_tokens = (char *)&rdp_default_multichar_tokens;
