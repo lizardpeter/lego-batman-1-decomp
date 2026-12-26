@@ -18,8 +18,8 @@
       `players_unk.cpp` (the inline helpers) and `worldmap_unk.cpp` (member by member).
    3. Define the globals with their original values, as `docs/demo.md` says. About 3,000 are defined; about 2,950 are left:
       runs no file is known to own (long tables of ids that many files share), arrays whose entries some files name one
-      by one, pointers and structs (their values are names of other things), and constants. The target's exe is needed
-      for the values the demo lacks and to confirm the others.
+      by one, pointers and structs (their values are names of other things), and constants. GOG's exe has the values.
+      Text ids (`tCHEAT_...`) have their original names once a table that pairs them with a string is defined.
    4. Link with the original's libraries, resources and import list, then compare section by section and run it.
       `docs/exe-inventory.md` is upstream's list of what that takes, by section, and `make steam-crt` gets the C runtime
       that Steam's exe has. Until then `make hybrid` runs the game on our code inside a copy of the original exe, which

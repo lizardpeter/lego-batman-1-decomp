@@ -3111,8 +3111,6 @@ void TerrainPlayer(GameObject_s *obj) {
 extern i32 LEGOCONTEXT_SPECIALMOVE;
 // GLOBAL: LEGOBATMAN 0x0096052c
 extern i32 LEGOCONTEXT_SPECIALMOVE2;
-// GLOBAL: LEGOBATMAN 0x009372c0
-extern u8 g_unk009372c0[];
 // GLOBAL: LEGOBATMAN 0x00961714
 extern f32 g_unk00961714;
 // GLOBAL: LEGOBATMAN 0x00961914
@@ -3424,16 +3422,14 @@ void FUN_00424090(char *obj) {
              *(u8 *)(obj + 0x9de) != 0) {
     m = FUN_0062f230(obj);
   } else if (mode == 0x43 && *(u8 *)(obj + 0x9dd) == 5 &&
-             Cheat_IsOn((CHEAT_s *)g_unk009372c0) &&
-             *(u16 *)(obj + 0x9d0) != 0xffff &&
+             Cheat_IsOn(&Cheat[59]) && *(u16 *)(obj + 0x9d0) != 0xffff &&
              (*(u16 *)(obj + 0x9d0) == ((u16)g_unk00961914) ||
               *(u16 *)(obj + 0x9d0) == ((u16)g_unk00961918) ||
               *(u16 *)(obj + 0x9d0) == ((u16)g_unk0096191c) ||
               *(u16 *)(obj + 0x9d0) == ((u16)g_unk00961920) ||
               *(u16 *)(obj + 0x9d0) == ((u16)ClimbOverride))) {
     m = g_unk00961714;
-  } else if (*(u8 *)(obj + 0x9db) == 0x4e &&
-             Cheat_IsOn((CHEAT_s *)g_unk009372c0) &&
+  } else if (*(u8 *)(obj + 0x9db) == 0x4e && Cheat_IsOn(&Cheat[59]) &&
              *(u8 *)(obj + 0x9dd) == 5 &&
              (*(u16 *)(obj + 0x9d0) == 0xc6 || *(u16 *)(obj + 0x9d0) == 0xc8)) {
     m = g_unk00961714;
@@ -4536,7 +4532,6 @@ void FUN_00426510(void) {
 }
 
 struct CHEAT_s;
-extern CHEAT_s g_unk009370f0;
 struct Unk426f80Obj {
   char pad0[0x1278];
   f32 f1278;
@@ -4787,7 +4782,7 @@ void FUN_00426ec0(void) {
 
 // FUNCTION: LEGOBATMAN 0x00426f80
 i32 FUN_00426f80(Unk426f80Obj *obj) {
-  if (Cheat_IsOn(&g_unk009370f0)) {
+  if (Cheat_IsOn(&Cheat[30])) {
     return 1;
   }
   if (obj != NULL && obj->f1278 > 0.0f) {
@@ -5662,8 +5657,6 @@ struct Unk429060TerLayer {
   u32 flags;
   u32 pad4[6];
 };
-// GLOBAL: LEGOBATMAN 0x00936f60
-extern CHEAT_s g_unk00936f60;
 // GLOBAL: LEGOBATMAN 0x0096323c
 extern i32 g_unk0096323c;
 // GLOBAL: LEGOBATMAN 0x009c5980
@@ -5815,7 +5808,7 @@ i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, ANIMPACKET_s *animation,
   drag_bomb = 0;
   if (object != NULL &&
       (OF(u8, OF(char *, OF(char *, object, 0x54), 0x24), 0x144) & 8) != 0 &&
-      Cheat_IsOn(&g_unk00936f60) && g_unk0096323c != -1 &&
+      Cheat_IsOn(&Cheat[5]) && g_unk0096323c != -1 &&
       WORLD->lev_objs[g_unk0096323c].active != 0) {
     ResetShadowMapRendering();
     special_matrix = *matrix;
@@ -6225,8 +6218,6 @@ struct Unk42a440World {
 extern Unk42a440World *g_unk42a440_world;
 // GLOBAL: LEGOBATMAN 0x009363cc
 u16 g_unk009363cc = 65535;
-// GLOBAL: LEGOBATMAN 0x009370c0
-extern CHEAT_s g_unk009370c0;
 i32 LevelObject_GetReflection(i32 index);
 i32 Draw3DObjectMtx(void *world, i32 object_index, void *matrix);
 // FUNCTION: LEGOBATMAN 0x0042a440
@@ -6263,7 +6254,7 @@ void DrawWeapons(Unk42a440Obj *o, i32 draw_reflection, f32 scale) {
       if (ids[0] != -1) {
         if (ids[0] == 0x5a || ids[0] == 0x5c || ids[0] == 0x5e ||
             ids[0] == 0x60) {
-          if (o->f24c != 0xff && Cheat_IsOn(&g_unk009370c0)) {
+          if (o->f24c != 0xff && Cheat_IsOn(&Cheat[27])) {
             flag_a = 1;
           } else if (o->f24c != 0xff && FUN_00426f80((Unk426f80Obj *)o) != 0) {
             flag_d = 1;
@@ -6548,8 +6539,6 @@ i32 g_unk0093691c = 1;
 u16 g_unk00936920[6] = {42323, 0, 59038, 65535, 45594, 65535};
 // GLOBAL: LEGOBATMAN 0x0093692c
 nuvec_s g_unk0093692c = {0.0295f, -0.0215f, -0.0548f};
-// GLOBAL: LEGOBATMAN 0x00936f30
-extern CHEAT_s g_unk00936f30;
 // GLOBAL: LEGOBATMAN 0x009363b4
 i16 g_unk009363b4 = -1;
 // GLOBAL: LEGOBATMAN 0x009363b8
@@ -6678,7 +6667,7 @@ void FUN_0042ad10(void *object) {
             locator, -1, (numtx_s *)(carried + 0xb98), OF(u8, carried, 0x15c4),
             OF(u32, carried, 0x1584), 0, 0, 1.0f, 1.0f, 0, 0);
       }
-      if (Cheat_IsOn(&g_unk00936f30)) {
+      if (Cheat_IsOn(&Cheat[2])) {
         i32 locator;
         if ((g_unk009363b4 >= 0 && OF(i16, carried, 0x15b0) == g_unk009363b4) ||
             (g_unk009363b8 >= 0 && OF(i16, carried, 0x15b0) == g_unk009363b8)) {
@@ -6843,7 +6832,7 @@ void FUN_0042ad10(void *object) {
                         OF(i16, obj, 0xb80),
                         OF(f32, obj, 0xb6c) / ForceGlowTime, obj);
   }
-  if (Cheat_IsOn(&g_unk00936f30)) {
+  if (Cheat_IsOn(&Cheat[2])) {
     i32 locator;
     if ((g_unk009363b4 >= 0 && OF(i16, obj, 0x15b0) == g_unk009363b4) ||
         (g_unk009363b8 >= 0 && OF(i16, obj, 0x15b0) == g_unk009363b8)) {

@@ -55,6 +55,7 @@
 #include "unk_00409200_api.h"
 #include "unk_0040d270_api.h"
 #include "unk_0041d1c0_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_0048eee0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004fbc90_api.h"
@@ -139,7 +140,7 @@ void AdaptiveDifficultyReset(void) {
 // FUNCTION: LEGOBATMAN 0x00431ac0
 f32 FUN_00431ac0(Unk431ac0Ctr *c, f32 delta) {
   if (c) {
-    if (Cheat_IsOn(&g_unk00937260) && BonusArea == 0 && GAMEDEMO == 0) {
+    if (Cheat_IsOn(&Cheat[53]) && BonusArea == 0 && GAMEDEMO == 0) {
       f32 v = delta + c->f;
       c->f = v;
       if (v >= 1.0f) {
@@ -168,7 +169,7 @@ extern f32 FRAMETIME;
 // FUNCTION: LEGOBATMAN 0x00431b90
 f32 FUN_00431b90(Unk431ac0Ctr *c) {
   if (c != 0) {
-    if (Cheat_IsOn(&g_unk00937260) && BonusArea == 0 && GAMEDEMO == 0) {
+    if (Cheat_IsOn(&Cheat[53]) && BonusArea == 0 && GAMEDEMO == 0) {
       i32 inc;
       if (c->f < 1.0f && c->f > 1.0f - g_unk0093a4a8) {
         inc = 1;
@@ -278,8 +279,6 @@ struct Unk432380Obj {
   char pad0[0x24c];
   u8 b24c;
 };
-// GLOBAL: LEGOBATMAN 0x009370c0
-extern CHEAT_s g_unk009370c0;
 // GLOBAL: LEGOBATMAN 0x00941774
 extern i16 g_unk00941774[][8];
 // GLOBAL: LEGOBATMAN 0x00941784
@@ -621,7 +620,7 @@ i32 FUN_00432330(Unk432290Obj *obj) {
 // FUNCTION: LEGOBATMAN 0x00432380
 i32 Unk_GetDefaultSfx(Unk432380Obj *obj, i32 sfx) {
   if (obj->b24c != 0xff) {
-    if (Cheat_IsOn(&g_unk009370c0))
+    if (Cheat_IsOn(&Cheat[27]))
       return (*(i16 *)&g_unk00941774);
     if (obj->b24c != 0xff && FUN_00426f80((Unk426f80Obj *)obj))
       return g_unk009417a4;
@@ -1813,8 +1812,6 @@ extern Save4_00434120 g_9c59f0;
 extern i32 EPISODECOUNT;
 
 struct CHEAT_s;
-// GLOBAL: LEGOBATMAN 0x00937260
-extern CHEAT_s g_unk00937260;
 // GLOBAL: LEGOBATMAN 0x00ac6f40
 extern void (*g_unk00ac6f40)();
 // GLOBAL: LEGOBATMAN 0x00aca560
@@ -1917,7 +1914,7 @@ void FUN_00434120() {
     ((char *)((EpisodeCheckGame *)Game_))[0x77da] = 1;
   }
   Cheats_TurnOff(0);
-  i32 c = Cheat_SetOn((CHEAT_s *)((char *)&g_unk00937260), 1, 1);
+  i32 c = Cheat_SetOn(&Cheat[53], 1, 1);
   if (c != -1) {
     UnlockCheat(c);
   }

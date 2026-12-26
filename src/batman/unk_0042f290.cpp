@@ -29,6 +29,7 @@
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "players_unk_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004b5e80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0042f290
@@ -233,10 +234,6 @@ struct Zap4e0Obj {
   i16 shoot_anim;
   char pad163a[0x1648 - 0x163a];
 };
-// GLOBAL: LEGOBATMAN 0x00937190
-char g_unk00937190 = 4;
-// GLOBAL: LEGOBATMAN 0x00937080
-char g_unk00937080 = 12;
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -289,8 +286,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           NuAtan2D(obj->pos80.x - target->pos80.x,
                    obj->pos80.z - target->pos80.z);
           i32 deactivated;
-          if ((obj->flags1fc & 0x80) != 0 &&
-              Cheat_IsOn((CHEAT_s *)&g_unk00937190) != 0 &&
+          if ((obj->flags1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[40]) != 0 &&
               (target->ch->flags4 & 0x10) != 0) {
             g_unk00ac7454 = 1;
             if (ObjHitObj((GameObject_s *)obj, (GameObject_s *)target, -1,
@@ -305,7 +301,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           }
           if (deactivated != 0 && (obj->flags1fc & 0x80) != 0) {
             GameCam_HitJudder();
-            if (Cheat_IsOn((CHEAT_s *)&g_unk00937080) != 0 &&
+            if (Cheat_IsOn(&Cheat[23]) != 0 &&
                 (target->ch->flags4 & 0x10) != 0 &&
                 (target->ch->game->f13c & 0x40) == 0) {
               target->b9df = 2;
@@ -434,8 +430,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           continue;
         }
         if ((obj->ch->flags4 & 0x40) == 0 || cand->ch->game->f22b != 1) {
-          if (Cheat_IsOn((CHEAT_s *)&g_unk00937190) == 0 ||
-              cand->model->table[0x41] == 0) {
+          if (Cheat_IsOn(&Cheat[40]) == 0 || cand->model->table[0x41] == 0) {
             continue;
           }
         }
@@ -661,8 +656,6 @@ i32 g_unk00936e38 = 1;
 f32 g_unk00936e3c = 0.01f;
 // GLOBAL: LEGOBATMAN 0x00936e40
 f32 g_unk00936e40 = -0.025f;
-// GLOBAL: LEGOBATMAN 0x00936fd0
-char Unk00936fd0 = -36;
 // GLOBAL: LEGOBATMAN 0x00936408
 extern i16 g_unk00936408;
 // GLOBAL: LEGOBATMAN 0x0095f624

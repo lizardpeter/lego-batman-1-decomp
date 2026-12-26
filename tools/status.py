@@ -98,7 +98,8 @@ def status(rows):
         if VALUES.exists():
             told = Counter(l.split("\t")[4] for l in VALUES.read_text().splitlines()[1:])
             starts = [f"Starting values that `src/` gives without the target's exe to compare them with: "
-                      f"{told.total():,}. {told['demo']:,} are the demo's alone and {told['partly']:,} partly confirmed "
+                      f"{told.total():,}. {told['gog']:,} are GOG's, {told['partly']:,} partly confirmed by the target's records, "
+                      f"{told['steam']:,} confirmed, and {told['demo']:,} the demo's where GOG's differs "
                       "([list](analysis/LEGOBatman/values.tsv), `docs/demo.md`)."]
         else:
             starts = []

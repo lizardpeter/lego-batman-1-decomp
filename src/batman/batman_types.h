@@ -28,7 +28,6 @@ struct Unk00acad34 {
 
 typedef float f32;
 
-extern CHEAT_s g_unk00937260;
 extern char g_unk00851578[];
 extern char g_unk009cabdc[];
 extern char g_unk009d1340[];

@@ -14,6 +14,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "players_unk_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004fbc90_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -699,8 +700,6 @@ extern nuhspecial_s g_unk5081e0_lights[6]; // beams, then searchlights
 extern Unk5081e0Player *g_unk5081e0_players[8];
 // GLOBAL: LEGOBATMAN 0x00936474
 extern u16 g_unk00936474;
-// GLOBAL: LEGOBATMAN 0x009371d0
-extern CHEAT_s g_unk009371d0;
 
 // FUNCTION: LEGOBATMAN 0x005081e0
 void EvilHarbourC_Update(Unk5081e0World *world) {
@@ -718,7 +717,7 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
     if (g_unk507d70_boss_state <= 1) {
       Unk5081e0Player *p = g_unk5081e0_players[n];
       if (p != 0 && p->f114c != 0 && *p->f114c != 0 &&
-          p->f15b0 != g_unk00936474 && !Cheat_IsOn(&g_unk009371d0)) {
+          p->f15b0 != g_unk00936474 && !Cheat_IsOn(&Cheat[44])) {
         *g_unk5081e0_players[n]->f114c = 0;
       }
       if (!(((Unk5081e0Anim **)&g_unk507d70_anims)[index]->flags & 1)) {

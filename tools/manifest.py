@@ -68,6 +68,7 @@ MANIFEST_GOG = SYMBOLS / "manifest-gog.tsv"  # the rows GOG's exe has differentl
 CONSTS_GOG = SYMBOLS / "consts-gog.tsv"      # likewise; hash "-": Steam has one, GOG none
 DATA = {"steam": SYMBOLS / "recorded.tsv", "gog": SYMBOLS / "recorded-gog.tsv"}
 VALUES = ROOT / "analysis/LEGOBatman/values.tsv"  # variables defined since the last run with the exe: tools/variables.py
+STRINGS = VALUES.with_name("strings.tsv")  # the strings they point at that consts.tsv doesn't have
 PAD = (0xCC, 0x90)
 STRMAX = 0x1000       # longest string or constant run hashed in consts.tsv
 MAXLEN = 0x8000       # longest region considered for a strong start
@@ -549,11 +550,14 @@ class Recorded:
         self.padding.sort()
         self.later = set()  # what recorded.tsv has no value for and tools/variables.py does
         for line in VALUES.read_text().splitlines()[1:] if VALUES.exists() else ():
-            a, size, h, ptrs = line.split("\t")[:4]
+            a, size, h, ptrs, *_, theirs = line.split("\t")
             key = int(a, 16), int(size, 16)
             if key not in self.vars:
                 self.later.add(key)
-                self.vars[key] = h, parse_pairs(ptrs)
+                self.vars[key] = version == "gog" and theirs or h, parse_pairs(ptrs)
+        for line in STRINGS.read_text().splitlines()[1:] if STRINGS.exists() else ():
+            a, tag, h = line.split("\t")
+            self.consts.setdefault((int(a, 16), tag), h)
 
     def original(self, va, size, ours, slots):
         """The original's bytes at va if they can be told: zeros where it has

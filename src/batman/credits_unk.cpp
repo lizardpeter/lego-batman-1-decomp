@@ -59,6 +59,7 @@
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_00431950_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004fbc90_api.h"
 #include "unk_0051e910_api.h"
 #include "unk_005be5b0_api.h"
@@ -1306,8 +1307,6 @@ extern i32 Paused;
 extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x009389ec
 extern char *g_unk009389ec;
-// GLOBAL: LEGOBATMAN 0x00936f30
-extern CHEAT_s g_unk00936f30;
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00a97cf0
 extern numtl_s *g_unk00a97cf0;
@@ -1447,7 +1446,7 @@ void LoadAreaData_DrawAreaVillain(Unk4a8340Entry *area, i32 fading,
       api.character_data = g_unk009ca96c;
       api.model = g_unk009ca968;
       *(Unk4a84c0Api *)&obj = api;
-      if (Cheat_IsOn(&g_unk00936f30) != 0) {
+      if (Cheat_IsOn(&Cheat[2]) != 0) {
         i32 locator = ((Unk4a6580Gc *)GCDataList)[g_unk0093fa60].b214;
         NuSpecialFind(things_scene, &special, g_unk009389ec, 0);
         DrawObjectOnCharacter(WORLD, &obj, -1, &special, locator, -1, locators,
@@ -3531,7 +3530,6 @@ extern i32 g_unk009c5a0c;
 extern f32 g_unk00960bc4;
 extern i32 Arcade;
 #define WRLD ((char *)WORLD)
-extern CHEAT_s g_unk00937240;
 extern i32 g_unk00960674;
 extern i32 g_unk00960678;
 struct Unk14 {
@@ -3581,7 +3579,7 @@ void FUN_004abda0(void) {
     char **q = Player;
     Unk14 *p = g_unk00ab3660;
     do {
-      p->b = Cheat_IsOn(&g_unk00937240) != 0 ? g_unk00960678 : g_unk00960674;
+      p->b = Cheat_IsOn(&Cheat[51]) != 0 ? g_unk00960678 : g_unk00960674;
       if (*q != 0)
         (*q)[0x15c7] = (*q)[0x15c6];
       p++;

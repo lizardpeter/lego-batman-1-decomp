@@ -1023,7 +1023,6 @@ struct HubFreePlayCollection {
 };
 struct AREADATA_s;
 struct COLLECTION_s;
-struct LEVELDATA;
 int DivCeil(int a, int b);
 void MenuRepeat(i32 *held, i32 *repeat, f32 *repeat_time, u8 *repeat_count,
                 f32 interval, f32 elapsed);

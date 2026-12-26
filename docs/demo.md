@@ -30,14 +30,21 @@ would differ. A value taken from here stays unconfirmed until it is compared wit
    some files name one by one) isn't settled this way: the neighbours are parts of it.
 3. **Its size.** It doesn't reach into the next variable. A struct or array that ends 16 bytes or more before the next one
    may be a partial view, and waits.
-4. **Its value.** Everything from `009a9950` to the end of `.data` starts as zero, as `tools/symbols/recorded.tsv` shows of
-   the target itself. For the others the demo has the value, unless something in that file contradicts it.
-   `LedgeTypes` (`00961398`) and the table at `0099af10` are two the demo has more in than the target.
+4. **Its value.** GOG's exe has it: the 2008 release, whose addresses `tools/symbols/gog.tsv` turns into the target's.
+   Where the demo has another value, the target can have either. The demo is a month newer than GOG's build (9 October
+   2008) and already has some of the changes the target has and GOG's lacks, such as rates by the second instead of by
+   the frame (`00945a08`, `00945a0c`). A value the demo changed is therefore taken for the target, and GOG's goes in an
+   `#ifdef LB1_GOG`. `g_unk00936024` is the one such value nothing else speaks for: 3 in the demo, 5 in GOG's.
+   What the linker placed before `009a9950` starts as something other than zero, so a demo variable in its zero part
+   there (`0096030c`) is a difference too, and GOG's value is the target's.
 
-`tools/variables.py` compares each value with the target's records and the demo, and writes
-`analysis/LEGOBatman/values.tsv` with the evidence for it. `tools/manifest.py verify` holds `src/` to that table, so CI
-needs no demo. Run it after giving a variable a value. The records cover little of `.data`: nearly all of these values
-are the demo's alone. A run with the target's exe (`make refresh`) settles them.
+`tools/variables.py` compares each value with the target's records, GOG's exe and the demo, and writes
+`analysis/LEGOBatman/values.tsv` with the evidence for it, and `strings.tsv` for the strings those values point at.
+`tools/manifest.py verify` holds `src/` to those tables, so CI needs no exe. Run it after giving a variable a value. A
+run with the target's exe (`make refresh`) settles what is left.
+
+A small value that differs between the two can also mean the type is wrong. Three `char`s were the first bytes of
+pointers in `Cheat[72]`, whose entries had been declared one by one.
 
 ## Getting it
 

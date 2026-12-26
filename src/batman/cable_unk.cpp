@@ -23,6 +23,7 @@
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
+#include "unk_004395a0_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00415fe0
@@ -303,7 +304,11 @@ f32 g_unk0093601c = 0.25f;
 // GLOBAL: LEGOBATMAN 0x00936020
 f32 g_unk00936020 = 2.5f;
 // GLOBAL: LEGOBATMAN 0x00936024
-f32 g_unk00936024 = 3.0f;
+#ifdef LB1_GOG
+f32 g_unk00936024 = 5.0f;
+#else
+f32 g_unk00936024 = 3.0f; // the demo's: it is newer than GOG's
+#endif
 // GLOBAL: LEGOBATMAN 0x00936048
 f32 g_unk00936048 = 3.0f;
 // GLOBAL: LEGOBATMAN 0x0093604c
@@ -316,8 +321,6 @@ extern i16 g_unk00936444;
 extern i16 g_unk00936470;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
-// GLOBAL: LEGOBATMAN 0x00937210
-extern CHEAT_s g_unk00937210;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x009623cc
@@ -580,7 +583,7 @@ void UpdateCables(void) {
               }
               if (cable->max_length == 1000000000.0) {
                 cable->latched_time = FRAMETIME + cable->latched_time;
-                if (Cheat_IsOn(&g_unk00937210)) {
+                if (Cheat_IsOn(&Cheat[48])) {
                   cable->latched_time = g_unk00936018 + cable->latched_time;
                 }
               }

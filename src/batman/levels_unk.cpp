@@ -67,6 +67,7 @@
 #include "shop_unk_api.h"
 #include "thermaldetonators_unk_api.h"
 #include "unk_00415b90_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004b5e80_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_005a63c0_api.h"
@@ -1509,7 +1510,6 @@ Unk0050b6a0Aim(Unk0050b6a0Obj **light, const Unk0050b6a0V3 &colour, f32 sine) {
 }
 
 struct CHEAT_s;
-extern CHEAT_s g_unk009370a0;
 struct GIZOBSTACLE_s;
 void **g_unk009cec60;
 
@@ -1523,7 +1523,7 @@ void FUN_0050b410(PART_s *obj_) {
     }
     u8 *p = *(u8 **)(obj + 0xd4);
     i32 id = 0x227;
-    if (p != NULL && (p[0x1fc] & 0x80) && Cheat_IsOn(&g_unk009370a0)) {
+    if (p != NULL && (p[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[25])) {
       id = 0x1227;
     }
     u8 *r = (u8 *)Detonate((nuvec_s *)(obj + 0x30), id, 0.75f);
@@ -2817,9 +2817,17 @@ f32 g_unk0094582c = 2.5f;
 // GLOBAL: LEGOBATMAN 0x00945830
 f32 g_unk00945830 = 0.2f;
 // GLOBAL: LEGOBATMAN 0x00945a08
+#ifdef LB1_GOG // a frame, not a second (unk_00511a40.cpp)
+f32 g_unk00945a08 = 5.0f;
+#else
 f32 g_unk00945a08 = 500.0f;
+#endif
 // GLOBAL: LEGOBATMAN 0x00945a0c
+#ifdef LB1_GOG
+f32 g_unk00945a0c = 10.0f;
+#else
 f32 g_unk00945a0c = 1000.0f;
+#endif
 
 // FUNCTION: LEGOBATMAN 0x0050bc50
 void FUN_0050bc50(Unk0050bc50Obj *p) {

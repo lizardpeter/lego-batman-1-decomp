@@ -11,6 +11,7 @@
 #include "gameapi_types.h"
 #include "timer_unk.h"
 
+#include "../batman/unk_004395a0_api.h"
 #include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
@@ -1111,8 +1112,6 @@ struct Unk5e4790Anims {
 
 f32 FUN_0065f200(void *surf, nuvec_s *pos, nuvec_s *out, i32 *a, i32 *b, f32 *c,
                  f32 *d, f32 *e);
-// GLOBAL: LEGOBATMAN 0x00936f10
-extern CHEAT_s g_unk00936f10[];
 // GLOBAL: LEGOBATMAN 0x00960b04
 extern i32 g_unk00960b04;
 // GLOBAL: LEGOBATMAN 0x0096190c
@@ -1179,7 +1178,7 @@ i32 FUN_005e4080(Unk5e4080Obj *o, u16 input) {
       ((Unk5e4790Anims *)o->model)->slots[(i16)o->anim] != 0 &&
       (speed = AnimSpeedZ((CHARACTERMODEL_s *)o->model, (i16)o->anim),
        speed = NuFabs(speed), speed != 0.0f)) {
-    if (Cheat_IsOn(&g_unk00936f10[g_unk00960b04]) && o->b9dd == 5)
+    if (Cheat_IsOn(&Cheat[g_unk00960b04]) && o->b9dd == 5)
       speed = g_unk00961714 * speed;
   } else {
     speed = 0.5f;
@@ -1365,7 +1364,7 @@ i32 Unk_ClimbVelocity_005e4790(Unk5e4790Obj *o) {
       if (speed < 0.25f)
         speed = 0.25f;
     }
-    if (Cheat_IsOn(&g_unk00936f10[g_unk00960b04]) && o->b9dd == 5)
+    if (Cheat_IsOn(&Cheat[g_unk00960b04]) && o->b9dd == 5)
       speed = g_unk00961714 * speed;
     o->vel.x = NuSinApprox(o->angle) * speed;
     o->vel.z = NuSinApprox(o->angle + 0x4000) * speed;

@@ -32,6 +32,7 @@
 #include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_00415b90_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_00501900_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -212,7 +213,6 @@ extern nuvec_s v001;
 i32 RotDiff(u16 current, u16 target);
 
 struct CHEAT_s;
-extern CHEAT_s g_unk009370a0;
 
 struct WorldInfoView {
   char pad0[0x12c];
@@ -228,7 +228,7 @@ void PartKill_ThermalDetonator(PART_s *obj_, i32 arg) {
     }
     u8 *p = *(u8 **)(obj + 0xd4);
     i32 id = 0x227;
-    if (p != NULL && (p[0x1fc] & 0x80) && Cheat_IsOn(&g_unk009370a0)) {
+    if (p != NULL && (p[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[25])) {
       id = 0x1227;
     }
     u8 *r = (u8 *)Detonate((nuvec_s *)(obj + 0x30), id, 0.75f);

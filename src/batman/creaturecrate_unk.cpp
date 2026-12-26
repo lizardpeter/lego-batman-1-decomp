@@ -38,6 +38,7 @@
 #include "players_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_00431950_api.h"
+#include "unk_004395a0_api.h"
 #include "unk_004fbc90_api.h"
 #include "unk_005be5b0_api.h"
 
@@ -719,8 +720,6 @@ extern i16 g_unk009363fc;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
-// GLOBAL: LEGOBATMAN 0x00936f60
-extern CHEAT_s g_unk00936f60;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x009c5a14
@@ -806,7 +805,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         NewRumbleAllPlayers(1.0f, 0.1f, 0, 0);
         AddExplosion(&object->v80, (f32)((f64)AreaPickupScale * 0.6f), 0.5f,
                      NULL, -1, 0x27, -1);
-        if (Cheat_IsOn(&g_unk00936f60)) {
+        if (Cheat_IsOn(&Cheat[5])) {
           debris[0] = 0x40;
           debris[1] = 0x41;
           PlaySfx("exp_thermalDet", &object->v80);

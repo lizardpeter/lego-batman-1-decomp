@@ -15,6 +15,7 @@
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "unk_00415b90_api.h"
+#include "unk_004395a0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004e26d0
 static f32 NuSinApprox(i32 angle);
@@ -44,7 +45,6 @@ void Unk_Shift_004e27f0(void) {
 #define NULL 0
 #endif
 struct CHEAT_s;
-extern CHEAT_s g_unk009370a0;
 struct nuvec_s;
 struct WORLDINFO_s;
 struct GameObject_s;
@@ -83,7 +83,7 @@ void FUN_004e2810(u8 *desc, u8 *target, u8 *owner) {
       if (*(u16 *)(desc + 0xc8) == 0x55) {
         if (owner != NULL) {
           flags = 0x200;
-          if ((owner[0x1fc] & 0x80) && Cheat_IsOn(&g_unk009370a0))
+          if ((owner[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[25]))
             flags = 0x1200;
         } else
           flags = 0x200;

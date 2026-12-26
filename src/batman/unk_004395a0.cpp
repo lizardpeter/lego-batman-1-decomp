@@ -536,6 +536,224 @@ extern i32 g_unk00936e34;
 extern char *g_unk00936e6c[5];
 // GLOBAL: LEGOBATMAN 0x00936eb0
 extern i16 g_unk00936eb0;
+// Text ids. The names are the Mac symbols'; the PC has them in the same order.
+// GLOBAL: LEGOBATMAN 0x009cd9d8
+extern i16 tCHEAT_EXTRATOGGLE;
+// GLOBAL: LEGOBATMAN 0x009cd9dc
+extern i16 tCHEAT_DISGUISE;
+// GLOBAL: LEGOBATMAN 0x009cd9e0
+extern i16 tCHEAT_SUPERBLASTERS;
+// GLOBAL: LEGOBATMAN 0x009cd9e4
+extern i16 tCHEAT_FASTFORCE;
+// GLOBAL: LEGOBATMAN 0x009cd9e8
+extern i16 tCHEAT_INVINCIBILITY;
+// GLOBAL: LEGOBATMAN 0x009cd9ec
+extern i16 tCHEAT_X2;
+// GLOBAL: LEGOBATMAN 0x009cd9f0
+extern i16 tCHEAT_FASTBUILD;
+// GLOBAL: LEGOBATMAN 0x009cd9f4
+extern i16 tCHEAT_X4;
+// GLOBAL: LEGOBATMAN 0x009cd9f8
+extern i16 tCHEAT_REGENERATE;
+// GLOBAL: LEGOBATMAN 0x009cd9fc
+extern i16 tCHEAT_MINIKITDETECTOR;
+// GLOBAL: LEGOBATMAN 0x009cda00
+extern i16 tCHEAT_X6;
+// GLOBAL: LEGOBATMAN 0x009cda04
+extern i16 tCHEAT_SUPERZAPPER;
+// GLOBAL: LEGOBATMAN 0x009cda08
+extern i16 tCHEAT_ROCKETS;
+// GLOBAL: LEGOBATMAN 0x009cda0c
+extern i16 tCHEAT_X8;
+// GLOBAL: LEGOBATMAN 0x009cda10
+extern i16 tCHEAT_X10;
+// GLOBAL: LEGOBATMAN 0x009cda14
+extern i16 tCHEAT_ADAPTIVEDIFFICULTY;
+// GLOBAL: LEGOBATMAN 0x009cda18
+extern i16 tCHEAT_SILHOUETTES;
+// GLOBAL: LEGOBATMAN 0x009cda1c
+extern i16 tCHEAT_SONAR_360;
+// GLOBAL: LEGOBATMAN 0x009cda20
+extern i16 tCHEAT_DETONATORX6;
+// GLOBAL: LEGOBATMAN 0x009cda24
+extern i16 tCHEAT_GLIDESLAM;
+// GLOBAL: LEGOBATMAN 0x009cda28
+extern i16 tCHEAT_MAGNETMOVE;
+// GLOBAL: LEGOBATMAN 0x009cda2c
+extern i16 tCHEAT_ATTRACTOSPEED;
+// GLOBAL: LEGOBATMAN 0x009cda30
+extern i16 tCHEAT_TECHNODECOY;
+// GLOBAL: LEGOBATMAN 0x009cda34
+extern i16 tCHEAT_HEATAURA;
+// GLOBAL: LEGOBATMAN 0x009cda38
+extern i16 tCHEAT_BATARANGSX10;
+// GLOBAL: LEGOBATMAN 0x009cda3c
+extern i16 tCHEAT_BATARANGMAXDMG;
+// GLOBAL: LEGOBATMAN 0x009cda40
+extern i16 tCHEAT_FASTBATARANGS;
+// GLOBAL: LEGOBATMAN 0x009cda44
+extern i16 tCHEAT_SHARDDETECTOR;
+// GLOBAL: LEGOBATMAN 0x009cda48
+extern i16 tCHEAT_SONAR_BATS;
+// GLOBAL: LEGOBATMAN 0x009cda4c
+extern i16 tCHEAT_FASTGRAPPLE;
+// GLOBAL: LEGOBATMAN 0x009cda50
+extern i16 tCHEAT_FLAMINGBATARANGS;
+// GLOBAL: LEGOBATMAN 0x009cda54
+extern i16 tCHEAT_FREEZINGBATARANGS;
+// GLOBAL: LEGOBATMAN 0x009cda58
+extern i16 tCHEAT_ARMOURPLATING;
+// GLOBAL: LEGOBATMAN 0x009cdab4
+extern i16 tCHEAT_PURPLEFORCE;
+// GLOBAL: LEGOBATMAN 0x009cdab8
+extern i16 tCHEAT_C3POBITS;
+// GLOBAL: LEGOBATMAN 0x009cdabc
+extern i16 tCHEAT_POO;
+// GLOBAL: LEGOBATMAN 0x009cdac8
+extern i16 tCHEAT_DAISYCHAINS;
+// GLOBAL: LEGOBATMAN 0x009cdacc
+extern i16 tCHEAT_TOWDEATHSTAR;
+// GLOBAL: LEGOBATMAN 0x009cdad0
+extern i16 tCHEAT_SELFDESTRUCT;
+// GLOBAL: LEGOBATMAN 0x009cdad4
+extern i16 tCHEAT_INFINITETORPEDOS;
+// GLOBAL: LEGOBATMAN 0x009cdad8
+extern i16 tCHEAT_TRACTORBEAM;
+// GLOBAL: LEGOBATMAN 0x009cdadc
+extern i16 tCHEAT_SUPEREWOKCATAPULT;
+// GLOBAL: LEGOBATMAN 0x009cdae0
+extern i16 tCHEAT_SUPERGONK;
+// GLOBAL: LEGOBATMAN 0x009cdae4
+extern i16 tCHEAT_BEEPBEEP;
+// GLOBAL: LEGOBATMAN 0x009cdae8
+extern i16 tCHEAT_COINMAGNET;
+// GLOBAL: LEGOBATMAN 0x009cdaec
+extern i16 tCHEAT_POOMONEY;
+// GLOBAL: LEGOBATMAN 0x009cdaf0
+extern i16 tCHEAT_POWERBRICKDETECTOR;
+// GLOBAL: LEGOBATMAN 0x009cdaf4
+extern i16 tCHEAT_SUPERSLAP;
+// GLOBAL: LEGOBATMAN 0x009cdaf8
+extern i16 tCHEAT_DEFLECTBOLTS;
+// GLOBAL: LEGOBATMAN 0x009cdafc
+extern i16 tCHEAT_FORCEZIPUP;
+// GLOBAL: LEGOBATMAN 0x009cdb00
+extern i16 tCHEAT_SUPERTHERMALDETONATOR;
+// GLOBAL: LEGOBATMAN 0x009cdb04
+extern i16 tCHEAT_DISARMTROOPERS;
+// GLOBAL: LEGOBATMAN 0x009cdb08
+extern i16 tCHEAT_EXPLODINGBLASTERBOLTS;
+// GLOBAL: LEGOBATMAN 0x009cdb0c
+extern i16 tCHEAT_VEHICLESMARTBOMB;
+// GLOBAL: LEGOBATMAN 0x009cdb10
+extern i16 tCHEAT_WALKIETALKIEDISABLE;
+// GLOBAL: LEGOBATMAN 0x009cdb14
+extern i16 tCHEAT_PERFECTDEFLECT;
+// GLOBAL: LEGOBATMAN 0x009cdb18
+extern i16 tCHEAT_FORCEPULL;
+// GLOBAL: LEGOBATMAN 0x009cdb1c
+extern i16 tCHEAT_SUPERASTROMECH;
+// GLOBAL: LEGOBATMAN 0x009cdb20
+extern i16 tCHEAT_DARKSIDE;
+// GLOBAL: LEGOBATMAN 0x009cdb24
+extern i16 tCHEAT_SUPERJEDISLAM;
+// GLOBAL: LEGOBATMAN 0x009cdb28
+extern i16 tCHEAT_CHARACTERSTUDS;
+// GLOBAL: LEGOBATMAN 0x009cdb2c
+extern i16 tCHEAT_FASTDIG;
+// GLOBAL: LEGOBATMAN 0x009cdb30
+extern i16 tCHEAT_FASTMECHANIC;
+// GLOBAL: LEGOBATMAN 0x009cdb34
+extern i16 tCHEAT_SONAR_DISABLE;
+// GLOBAL: LEGOBATMAN 0x009cdb38
+extern i16 tCHEAT_ICERINK;
+// GLOBAL: LEGOBATMAN 0x009cdb3c
+extern i16 tCHEAT_HIT_BUBBLES;
+// GLOBAL: LEGOBATMAN 0x009cdb40
+extern i16 tCHEAT_INSTANTCABLEZAP;
+// GLOBAL: LEGOBATMAN 0x009cdb44
+extern i16 tCHEAT_SUPERFREEZE;
+// GLOBAL: LEGOBATMAN 0x009cdb48
+extern i16 tCHEAT_IMMUNETOFREEZE;
+// GLOBAL: LEGOBATMAN 0x009cdb4c
+extern i16 tCHEAT_EXTRAHEARTS;
+// GLOBAL: LEGOBATMAN 0x009cdb50
+extern i16 tCHEAT_ALWAYSSCOREMULTIPLY;
+// GLOBAL: LEGOBATMAN 0x00936f10
+CHEAT_s Cheat[72] = {
+    {"extratoggle", &tCHEAT_EXTRATOGGLE, 0x100},                    // 0
+    {"poo", &tCHEAT_POO, 0},                                        // 1
+    {"disguises", &tCHEAT_DISGUISE, 0},                             // 2
+    {"daisychains", &tCHEAT_DAISYCHAINS, 0},                        // 3
+    {"c3pobits", &tCHEAT_C3POBITS, 0},                              // 4
+    {"towdeathstar", &tCHEAT_TOWDEATHSTAR, 0},                      // 5
+    {"silhouettes", &tCHEAT_SILHOUETTES, 0x1},                      // 6
+    {"beepbeep", &tCHEAT_BEEPBEEP, 0},                              // 7
+    {"hitbubbles", &tCHEAT_HIT_BUBBLES, 0},                         // 8
+    {"icerink", &tCHEAT_ICERINK, 0x20000000},                       // 9
+    {"supergonk", &tCHEAT_SUPERGONK, 0},                            // 10
+    {"poomoney", &tCHEAT_POOMONEY, 0x200000},                       // 11
+    {"walkietalkiedisable", &tCHEAT_WALKIETALKIEDISABLE, 0},        // 12
+    {"powerbrickdetector", &tCHEAT_POWERBRICKDETECTOR, 0x40000},    // 13
+    {"superslap", &tCHEAT_SUPERSLAP, 0},                            // 14
+    {"forcezipup", &tCHEAT_FORCEZIPUP, 0x800000},                   // 15
+    {"coinmagnet", &tCHEAT_COINMAGNET, 0x238000},                   // 16
+    {"disarmtroopers", &tCHEAT_DISARMTROOPERS, 0},                  // 17
+    {"characterstuds", &tCHEAT_CHARACTERSTUDS, 0x200000},           // 18
+    {"perfectdeflect", &tCHEAT_PERFECTDEFLECT, 0x100000},           // 19
+    {"explodingblasterbolts", &tCHEAT_EXPLODINGBLASTERBOLTS, 0},    // 20
+    {"forcepull", &tCHEAT_FORCEPULL, 0},                            // 21
+    {"vehiclesmartbomb", &tCHEAT_VEHICLESMARTBOMB, 0},              // 22
+    {"superastromech", &tCHEAT_SUPERASTROMECH, 0},                  // 23
+    {"superjedislam", &tCHEAT_SUPERJEDISLAM, 0},                    // 24
+    {"superthermaldetonator", &tCHEAT_SUPERTHERMALDETONATOR, 0},    // 25
+    {"deflectbolts", &tCHEAT_DEFLECTBOLTS, 0xb0000},                // 26
+    {"darkside", &tCHEAT_DARKSIDE, 0},                              // 27
+    {"superblasters", &tCHEAT_SUPERBLASTERS, 0x32002},              // 28
+    {"fastforce", &tCHEAT_FASTFORCE, 0x412000},                     // 29
+    {"supersabres", &tCHEAT_PURPLEFORCE, 0x12400},                  // 30
+    {"tractorbeam", &tCHEAT_TRACTORBEAM, 0x20000},                  // 31
+    {"invincibility", &tCHEAT_INVINCIBILITY, 0x32080},              // 32
+    {"scorex2", &tCHEAT_X2, 0x230004},                              // 33
+    {"selfdestruct", &tCHEAT_SELFDESTRUCT, 0},                      // 34
+    {"fastbuild", &tCHEAT_FASTBUILD, 0x16000},                      // 35
+    {"scorex4", &tCHEAT_X4, 0x200008},                              // 36
+    {"regenerate", &tCHEAT_REGENERATE, 0x33000},                    // 37
+    {"minikitdetector", &tCHEAT_MINIKITDETECTOR, 0x200},            // 38
+    {"scorex6", &tCHEAT_X6, 0x200010},                              // 39
+    {"superzapper", &tCHEAT_SUPERZAPPER, 0x2000},                   // 40
+    {"rockets", &tCHEAT_ROCKETS, 0x2000},                           // 41
+    {"scorex8", &tCHEAT_X8, 0x200020},                              // 42
+    {"superewokcatapult", &tCHEAT_SUPEREWOKCATAPULT, 0},            // 43
+    {"infinitetorpedos", &tCHEAT_INFINITETORPEDOS, 0},              // 44
+    {"scorex10", &tCHEAT_X10, 0x200040},                            // 45
+    {"fastdig", &tCHEAT_FASTDIG, 0x8012000},                        // 46
+    {"fastmechanic", &tCHEAT_FASTMECHANIC, 0x10012000},             // 47
+    {"instantcablezap", &tCHEAT_INSTANTCABLEZAP, 0},                // 48
+    {"superfreeze", &tCHEAT_SUPERFREEZE, 0},                        // 49
+    {"immunetofreeze", &tCHEAT_IMMUNETOFREEZE, 0},                  // 50
+    {"extrahearts", &tCHEAT_EXTRAHEARTS, 0},                        // 51
+    {"alwaysscoremultiply", &tCHEAT_ALWAYSSCOREMULTIPLY, 0x200000}, // 52
+    {"adaptivedifficulty", &tCHEAT_ADAPTIVEDIFFICULTY, 0x1000000},  // 53
+    {"sonardisable", &tCHEAT_SONAR_DISABLE, 0x2000000},             // 54
+    {"sonar360", &tCHEAT_SONAR_360, 0x2000000},                     // 55
+    {"sonarbats", &tCHEAT_SONAR_BATS, 0x2000000},                   // 56
+    {"moredetonators", &tCHEAT_DETONATORX6, 0x2000000},             // 57
+    {"glideslam", &tCHEAT_GLIDESLAM, 0x42000000},                   // 58
+    {"magnetmove", &tCHEAT_MAGNETMOVE, 0x2000000},                  // 59
+    {"attractospeed", &tCHEAT_ATTRACTOSPEED, 0x82000000},           // 60
+    {"technodecoy", &tCHEAT_TECHNODECOY, 0x2000000},                // 61
+    {"heataura", &tCHEAT_HEATAURA, 0x2000000},                      // 62
+    {"morebatarangtargets", &tCHEAT_BATARANGSX10, 0x2000000},       // 63
+    {"batarangmaxdmg", &tCHEAT_BATARANGMAXDMG, 0x2000000},          // 64
+    {"fastbatarangs", &tCHEAT_FASTBATARANGS, 0x2000000},            // 65
+    {"sharddetector", &tCHEAT_SHARDDETECTOR, 0x102000000i64},       // 66
+    {"fastgrapple", &tCHEAT_FASTGRAPPLE, 0x202000000i64},           // 67
+    {"flamingbatarangs", &tCHEAT_FLAMINGBATARANGS, 0x2000000},      // 68
+    {"freezingbatarangs", &tCHEAT_FREEZINGBATARANGS, 0x2000000},    // 69
+    {"armourplating", &tCHEAT_ARMOURPLATING, 0x2000000},            // 70
+    {0},
+};
 // GLOBAL: LEGOBATMAN 0x009375cc
 extern i16 g_unk009375cc;
 // GLOBAL: LEGOBATMAN 0x00937604
@@ -2640,7 +2858,6 @@ void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
 struct GameObject_s;
 struct EXPLOSION;
 struct CHEAT_s;
-extern CHEAT_s g_unk00937090;
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 
@@ -2653,7 +2870,7 @@ void FUN_00439d10(char *obj) {
   i32 b;
   FUN_005cfc30((Unk5cfc30Obj *)obj, (nuvec_s *)pos, NULL);
   flags = 0x17;
-  if ((obj[0x1fc] & 0x80) && Cheat_IsOn(&g_unk00937090)) {
+  if ((obj[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[24])) {
     radius = 1.0f;
     flags = 0x37;
     b = flags - 0x35;
