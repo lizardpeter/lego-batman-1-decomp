@@ -3054,7 +3054,8 @@ i32 InputRemapClass::DeviceIsKnown(i32 port, u8 mask) {
 
 extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_game);
-extern i32 g_unk0094d3a8, g_unk0094d3ac;
+extern i32 g_unk0094d3a8;
+extern i32 g_unk0094d3ac;
 extern "C" int sprintf(char *, const char *, ...);
 
 extern u8 g_unk0094c048;

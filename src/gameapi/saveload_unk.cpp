@@ -2778,9 +2778,18 @@ extern f32 dme_sy;
 f32 g_unk0099e3e4 = 1.25f;
 i32 dme_align;
 i32 dme_rgb;
-extern u8 MENUFLASH0R, MENUFLASH0G, MENUFLASH0B, MENUFLASH1R, MENUFLASH1G,
-    MENUFLASH1B, g_unk00ad6970, g_unk00ad6971, g_unk00ad6972, MENUENTRYR,
-    MENUENTRYG, MENUENTRYB;
+extern u8 MENUFLASH0R;
+extern u8 MENUFLASH0G;
+extern u8 MENUFLASH0B;
+extern u8 MENUFLASH1R;
+extern u8 MENUFLASH1G;
+extern u8 MENUFLASH1B;
+extern u8 dme_b;
+extern u8 dme_r;
+extern u8 dme_g;
+extern u8 MENUENTRYR;
+extern u8 MENUENTRYG;
+extern u8 MENUENTRYB;
 
 // FUNCTION: LEGOBATMAN 0x006c6480
 void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
@@ -2825,9 +2834,9 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
                          MENUFLASH1B * (1.0 - menu_pulsate));
       }
     } else if (dme_rgb != 0) {
-      red.byte = g_unk00ad6971;
-      green.byte = g_unk00ad6972;
-      blue.byte = g_unk00ad6970;
+      red.byte = dme_r;
+      green.byte = dme_g;
+      blue.byte = dme_b;
     } else {
       red.byte = MENUENTRYR;
       green.byte = MENUENTRYG;
@@ -3221,14 +3230,14 @@ void DrawMenuHeader(void) {
   }
 }
 
-extern char *apitxt_DELETEGAME;
+extern u16 *apitxt_DELETEGAME;
 
 extern char MenuHeader[64];
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7490
 void MenuDrawDeleting(MENU *menu) {
-  NuStrCpy(MenuHeader, apitxt_DELETEGAME);
+  NuStrCpy(MenuHeader, ((char *)apitxt_DELETEGAME));
   header_r = MENUHEADERR;
   header_g = MENUHEADERG;
   header_b = MENUHEADERB;

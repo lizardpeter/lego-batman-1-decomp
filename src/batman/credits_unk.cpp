@@ -603,7 +603,7 @@ void Unk_InlineUser_004a6f40(char *a, char *b) {
 
 extern i32 GAMEDEMO;
 extern i16 g_unk009363b0;
-extern i16 g_9363b2;
+extern i16 g_unk009363b2;
 extern f32 g_unk009cadec;
 extern char g_unk00ab365eProgress;
 extern char g_unk00ab3672;
@@ -629,7 +629,7 @@ void Titles_Init(WORLDINFO_s *world) {
   if (GAMEDEMO != 0)
     GAMEDEMO = 1;
   else
-    SetPlayerIDs(g_unk009363b0, g_9363b2);
+    SetPlayerIDs(g_unk009363b0, g_unk009363b2);
   Door_Reset();
   g_unk009cadec = 1.0f;
   if (GAMEDEMO == 0) {
@@ -657,7 +657,8 @@ void Titles_Update(WORLDINFO_s *world) {
 }
 
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 struct numtx_s;
 struct TitleFade {
   f32 x, y, z, t0, t1;
@@ -676,11 +677,11 @@ void Titles_Draw(void *world) {
 
   if (alpha <= 0.0f)
     return;
-  savedFov = ((nucamera_s *)pNuCam)->fov;
-  saved = ((nucamera_s *)pNuCam)->mtx;
-  ((nucamera_s *)pNuCam)->mtx = numtx_identity;
-  ((nucamera_s *)pNuCam)->fov = 0.75f;
-  NuCameraSet(((nucamera_s *)pNuCam));
+  savedFov = ((nucamera_s *)((nucamera_s *)pNuCam))->fov;
+  saved = ((nucamera_s *)((nucamera_s *)pNuCam))->mtx;
+  ((nucamera_s *)((nucamera_s *)pNuCam))->mtx = numtx_identity;
+  ((nucamera_s *)((nucamera_s *)pNuCam))->fov = 0.75f;
+  NuCameraSet(((nucamera_s *)((nucamera_s *)pNuCam)));
   for (i32 i = 0; i < 2; i++) {
     if (NuSpecialExistsFn(&g_unk009ca300[i]) != 0) {
       NUVEC pos;
@@ -709,9 +710,9 @@ void Titles_Draw(void *world) {
                         &g_unk009ca300[i], 0, a * alpha);
     }
   }
-  ((nucamera_s *)pNuCam)->mtx = saved;
-  ((nucamera_s *)pNuCam)->fov = savedFov;
-  NuCameraSet(((nucamera_s *)pNuCam));
+  ((nucamera_s *)((nucamera_s *)pNuCam))->mtx = saved;
+  ((nucamera_s *)((nucamera_s *)pNuCam))->fov = savedFov;
+  NuCameraSet(((nucamera_s *)((nucamera_s *)pNuCam)));
 }
 
 struct UnkBitWorld {
@@ -1874,12 +1875,24 @@ void FUN_004a9c60(f32 a) {
 extern i32 g_unk009629c4;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
-extern i32 g_unk00aca418, g_unk00aca420, g_unk00aca424, g_unk00aca428;
-extern i32 g_unk00aca42c, g_unk00aca430, g_unk00aca434, g_unk00aca43c;
-extern i32 g_unk00aca440, g_unk00aca444, g_unk00aca448, g_unk00aca44c;
+extern i32 g_unk00aca418;
+extern i32 g_unk00aca420;
+extern i32 g_unk00aca424;
+extern i32 g_unk00aca428;
+extern i32 g_unk00aca42c;
+extern i32 g_unk00aca430;
+extern i32 g_unk00aca434;
+extern i32 g_unk00aca43c;
+extern i32 g_unk00aca440;
+extern i32 g_unk00aca444;
+extern i32 g_unk00aca448;
+extern i32 g_unk00aca44c;
 i32 g_unk00aca454;
-extern i32 g_itemMask, g_unk00aca458;
-extern i32 g_unk00ab0854, g_unk00ab086c, g_unk00acb068;
+extern i32 g_itemMask;
+extern i32 g_unk00aca458;
+extern i32 g_unk00ab0854;
+extern i32 g_unk00ab086c;
+extern i32 Door_UseCutCam;
 
 // FUNCTION: LEGOBATMAN 0x004a7ad0
 void FUN_004a7ad0(void) {
@@ -1895,7 +1908,7 @@ void FUN_004a7ad0(void) {
   g_unk00aca434 = 0;
   g_itemMask = *(i32 *)(((char *)Game_) + 0x7bb4);
   g_unk00aca458 &= ~1;
-  g_unk00acb068 = 0;
+  Door_UseCutCam = 0;
   g_unk00ab086c = 0;
   g_unk00ab0854 = 0;
   g_unk00aca418 = 0;
@@ -3529,12 +3542,18 @@ extern Unk14 g_unk00ab3660[8];
 extern TIMER g_unk00a96040;
 extern TIMER g_unk00a95fd0;
 extern f32 g_unk009cb090;
-extern i32 g_unk00ab0840, g_unk00ab0844, g_unk00ab0878, g_unk00ab087c,
-    g_unk00ab0870;
+extern i32 g_unk00ab0840;
+extern i32 g_unk00ab0844;
+extern i32 g_unk00ab0878[];
+extern i32 g_unk00ab087c;
+extern i32 g_unk00ab0870;
 struct DOOR_s;
 extern DOOR_s *g_unk00acaff8;
 extern f32 g_unk00ac9fe8;
-extern i32 g_unk00ac9fec, g_unk009c6234, g_unk009c6238, g_unk00aca8c8;
+extern i32 g_unk00ac9fec;
+extern i32 g_unk009c6234;
+extern i32 g_unk009c6238;
+extern i32 g_unk00aca8c8;
 void SuperCounters_Reset(i32 area);
 void NewAreaMusicChanges(void);
 void ClearTakeOverObjectSys(void);
@@ -3577,7 +3596,7 @@ void FUN_004abda0(void) {
   NewAreaMusicChanges();
   g_unk009cb090 = 0.0f;
   ClearTakeOverObjectSys();
-  g_unk00ab0878 = g_unk00ab0840;
+  (*(i32 *)&g_unk00ab0878) = g_unk00ab0840;
   g_unk00ab087c = g_unk00ab0844;
   g_unk00ab0870 = 0;
   ResetTimer((TIMER_s *)&g_unk00a95fd0, 0.0f);
@@ -3963,8 +3982,8 @@ void FUN_004ac000(void) {
       }
       g_unk00a97d6c.SetStage(2);
       g_unk00a97d6c.rate = g_unk00940ee0;
-      ((nucamera_s *)pNuCam)->mtx = numtx_identity;
-      NuCameraSet(((nucamera_s *)pNuCam));
+      ((nucamera_s *)((nucamera_s *)pNuCam))->mtx = numtx_identity;
+      NuCameraSet(((nucamera_s *)((nucamera_s *)pNuCam)));
       time = 0.0f;
       icon_time = 0.0f;
       g_unk00a95fe0 = g_unk00a95fe4;
@@ -4058,9 +4077,9 @@ void FUN_004ac000(void) {
   }
   FUN_004a8340();
   g_unk009ca99c = 1;
-  ((nucamera_s *)pNuCam)->mtx = numtx_identity;
-  ((nucamera_s *)pNuCam)->fov = 0.75f;
-  NuCameraSet(((nucamera_s *)pNuCam));
+  ((nucamera_s *)((nucamera_s *)pNuCam))->mtx = numtx_identity;
+  ((nucamera_s *)((nucamera_s *)pNuCam))->fov = 0.75f;
+  NuCameraSet(((nucamera_s *)((nucamera_s *)pNuCam)));
   g_unk009ca1b8 = 0.0f;
   g_unk009ca150 = load_type != 2 ? 1.1f : 1.0f;
   g_unk009ca298 = g_unk009ca150;

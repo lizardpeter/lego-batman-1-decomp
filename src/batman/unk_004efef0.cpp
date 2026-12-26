@@ -1217,7 +1217,7 @@ struct SignalObject {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca450
-extern u32 g_itemMask;
+extern i32 g_itemMask;
 // GLOBAL: LEGOBATMAN 0x0094176c
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -1259,7 +1259,7 @@ void Signal_MoveCode(char *world, SignalObject *object) {
              i++) {
           if (object->suit ==
               &((SignalSuitTable *)((char **)g_itemTable))->items[i]) {
-            g_itemMask |= 1 << i;
+            (*(u32 *)&g_itemMask) |= 1 << i;
             break;
           }
         }

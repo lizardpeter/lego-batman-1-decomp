@@ -125,10 +125,21 @@ struct MenuFlagsView2 {
 // FUNCTION: LEGOBATMAN 0x006bedd0
 int MenuFlagsView2::Check() { return b && a; }
 
-extern i32 pc_aspect_mode, g_unk0094c074, g_unk0094c0a8;
-extern u8 g_shadowsEnabled, g_unk0094c097, g_unk0094c096, g_unk0094c09a,
-    g_unk0094c099, g_unk0094c0b2, g_unk0094c0b1, g_unk0094c0bc, g_unk0094c0b6,
-    g_unk0094c0b5, g_unk0094c0b8, g_unk0094c0b7;
+extern i32 pc_aspect_mode;
+extern i32 g_unk0094c074;
+extern i32 g_unk0094c0a8;
+extern u8 g_shadowsEnabled;
+extern u8 g_unk0094c097;
+extern u8 g_unk0094c096;
+extern u8 g_unk0094c09a;
+extern u8 g_unk0094c099;
+extern u8 g_unk0094c0b2;
+extern u8 g_unk0094c0b1;
+extern u8 g_unk0094c0bc;
+extern u8 g_unk0094c0b6;
+extern u8 g_unk0094c0b5;
+extern u8 g_unk0094c0b8;
+extern u8 g_unk0094c0b7;
 
 struct Unk6befa0 {
   i32 f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24;
@@ -1851,7 +1862,7 @@ char *apitxt_EMPTY = "Empty";
 extern u16 *apitxt_NOSPACE;
 extern unsigned short *g_txt_GEN_CONTINUE;
 // GLOBAL: LEGOBATMAN 0x0099e430
-extern unsigned short *apitxt_LOADGAME;
+extern char *apitxt_LOADGAME;
 // GLOBAL: LEGOBATMAN 0x0099e434
 extern unsigned short *apitxt_DELETEGAME;
 extern u16 *apitxt_GAMESAVED;
@@ -1961,7 +1972,7 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
   apitxt_NOSPACE = NuStringTableGetByName("GEN_NOSPACE");
   g_txt_GEN_CONTINUE = NuStringTableGetByName("GEN_CONTINUE");
   (*(u16 **)&apitxt_SAVEGAME) = NuStringTableGetByName("GEN_SAVEGAME");
-  (*(u16 **)&apitxt_LOADGAME) = NuStringTableGetByName("GEN_LOADGAME");
+  (*(u16 **)(u16 **)&apitxt_LOADGAME) = NuStringTableGetByName("GEN_LOADGAME");
   (*(u16 **)&apitxt_DELETEGAME) = NuStringTableGetByName("GEN_DELETEGAME");
   apitxt_GAMESAVED = NuStringTableGetByName("GEN_GAMESAVED");
   g_txt_GEN_GAMEOVERWRITTEN = NuStringTableGetByName("GEN_GAMEOVERWRITTEN");

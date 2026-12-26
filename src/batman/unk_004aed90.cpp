@@ -402,7 +402,8 @@ extern GAMECAMERA_s *GameCam;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x009cca68
 i32 g_unk009cca68;
 // GLOBAL: LEGOBATMAN 0x009c59d4
@@ -764,8 +765,9 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     SetUnk009a7284(0.0f);
     SetUnk009a6dd8(2);
     SetUnk029f3f84(1);
-    ((NuCam004aee90 *)pNuCam)->mtx = ((GameCam004aee90 *)GameCam)->render_mtx;
-    NuCameraSet((nucamera_s *)((NuCam004aee90 *)pNuCam));
+    ((NuCam004aee90 *)((nucamera_s *)pNuCam))->mtx =
+        ((GameCam004aee90 *)GameCam)->render_mtx;
+    NuCameraSet((nucamera_s *)((NuCam004aee90 *)((nucamera_s *)pNuCam)));
     FUN_004b3560(GamePad, 1);
     for (i = 0; i < 2; ++i) {
       object = Player[i];

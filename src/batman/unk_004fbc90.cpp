@@ -995,9 +995,16 @@ struct Unk004fdce0Bolt {
 };
 struct BTSys_s;
 extern BTSys_s *BoltSys;
-extern i32 g_unk00961c0c, g_unk00961c10, g_unk00961c38, g_unk00961c3c,
-    g_unk00961c40, g_unk00961c44;
-extern u16 g_unk009364c0, g_unk0093648c, g_unk009364c4, g_unk00936548;
+extern i32 g_unk00961c0c;
+extern i32 g_unk00961c10;
+extern i32 g_unk00961c38;
+extern i32 g_unk00961c3c;
+extern i32 g_unk00961c40;
+extern i32 g_unk00961c44;
+extern u16 g_unk009364c0;
+extern u16 g_unk0093648c;
+extern u16 g_unk009364c4;
+extern u16 g_unk00936548;
 void Hint_SetComplete(i32 id);
 
 struct Unk004fdce0Obj {

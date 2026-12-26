@@ -8055,7 +8055,8 @@ extern GAMECAMERA_s *GameCam;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 void ResetShadowMapRendering(void);
 void EnableShadowMapRendering(i32 enable);
 f32 NuFmod(f32 a, f32 b);
@@ -8399,7 +8400,8 @@ void DrawForceGlowSprite(nuvec_s *position, f32 radius, i32 model, f32 alpha,
     return;
   }
   ResetShadowMapRendering();
-  NuVecSub(&direction, position, &((MoveNuCam *)pNuCam)->translation);
+  NuVecSub(&direction, position,
+           &((MoveNuCam *)((nucamera_s *)pNuCam))->translation);
   offset = direction.x * direction.x + direction.y * direction.y +
            direction.z * direction.z;
   offset = NuFsqrt(offset);
@@ -8806,7 +8808,7 @@ void MoveForceThrowKeep(MoveObj *object, i32 pressed) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern u32 g_unk0095f734;
+extern i32 Unk0095f734;
 void PlaySfx(char *name, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x004cb910
@@ -8837,7 +8839,7 @@ static void FireBountyHunterRocket(MoveObj *object) {
     return;
   }
   if (object->character_context != 0xff ||
-      (object->pad->buttons_pressed & ((u32)g_unk0095f734)) == 0) {
+      (object->pad->buttons_pressed & ((u32)((u32)Unk0095f734))) == 0) {
     return;
   }
   if ((object->character_data->model_flags & 0x1000000) == 0) {
@@ -14243,7 +14245,10 @@ struct DragWorld {
 extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
 char *AREA_9ca8e8;
-extern char *AREA_9ca928, *AREA_9ca900, *AREA_9ca938;
+extern char *AREA_9ca928;
+struct CableWorldInner;
+extern CableWorldInner *g_unk009ca900;
+extern void *g_unk009ca938;
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
 struct ANIMPACKET_s;
@@ -15486,7 +15491,8 @@ void Move_BEAST(GameObject_s *go) {
     if (g_unk00965498 != 0) {
       FUN_006386f0(object, OF(PlayerPad *, 0x112c)->hi & ((u32)g_unk0095f728));
     } else {
-      FUN_006386f0(object, OF(PlayerPad *, 0x112c)->hi & ((u32)g_unk0095f734));
+      FUN_006386f0(object,
+                   OF(PlayerPad *, 0x112c)->hi & ((u32)((u32)Unk0095f734)));
     }
     FUN_004bf320((JObj *)go);
     FUN_004317e0(go, FRAMETIME);
@@ -15561,15 +15567,15 @@ void Move_DRAGBOMB(GameObject_s *object) {
   }
   if (((DragWorld *)WORLD)->area == AREA_9ca8e8 ||
       ((DragWorld *)WORLD)->area == AREA_9ca928 ||
-      ((DragWorld *)WORLD)->area == AREA_9ca900 ||
-      (((DragWorld *)WORLD)->area == AREA_9ca938 &&
+      ((DragWorld *)WORLD)->area == ((char *)g_unk009ca900) ||
+      (((DragWorld *)WORLD)->area == ((char *)g_unk009ca938) &&
        *(u8 *)(o + 0x9db) == 0xff)) {
     f32 a;
     f32 b;
     a = (*(f32 *)(o + 0x188) - *(f32 *)(o + 0x17c)) * Unk_0065c5b0(o) +
         *(f32 *)(o + 0x17c);
     a = *(f32 *)(o + 0x968) + a;
-    if (((DragWorld *)WORLD)->area != AREA_9ca938) {
+    if (((DragWorld *)WORLD)->area != ((char *)g_unk009ca938)) {
       b = *(f32 *)(o + 0x220);
     } else {
       b = 0.5f;
@@ -15735,7 +15741,7 @@ void Move_JEDI(GameObject_s *object) {
   PushCode((PushObj *)object, 0);
   FUN_005d0160((char *)object);
   TakeOverCode(object,
-               (*(PlayerPad **)(o + 0x112c))->hi & ((u32)g_unk0095f734));
+               (*(PlayerPad **)(o + 0x112c))->hi & ((u32)((u32)Unk0095f734)));
   FUN_005d0400((char *)object);
   jump_animations = 0x1b;
   if ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) & 0x400000) !=
@@ -16423,7 +16429,7 @@ void Move_CHARACTER(GameObject_s *object) {
   pa_28 = pad->lo & ((u32)g_unk0095f728);
   pb_30 = pad->hi & ((u32)g_unk0095f730);
   pa_30 = pad->lo & ((u32)g_unk0095f730);
-  pb_34 = pad->hi & ((u32)g_unk0095f734);
+  pb_34 = pad->hi & ((u32)((u32)Unk0095f734));
   if (*(u16 *)(c + 0x15b0) == (*(u16 *)&g_unk00936454)) {
     KeepWeaponOut(object);
   }

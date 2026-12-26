@@ -1190,11 +1190,21 @@ extern void (*g_unk009ccc18[])();
 static int g_unk009ccca4 = 0;
 static void (*g_unk009ccc88)() = 0;
 i32 g_unk009ccd14;
-extern f32 CoinTotalScale, g_unk009ccc28;
-extern i32 CHARCOUNT, g_unk00acb6c0, g_unk009c96e4;
-extern i32 g_unk00ab08d0, g_unk00ab08f8;
-extern u32 g_unk00acb6f0[3], g_unk00acb700[3], g_unk00943dd0[3];
-extern char *Player, *g_ab3964;
+extern f32 CoinTotalScale;
+extern f32 g_unk009ccc28;
+extern i32 CHARCOUNT;
+extern i32 g_unk00acb6c0;
+extern i32 g_unk009c96e4;
+extern i32 g_unk00ab08d0;
+extern i32 g_unk00ab08f8;
+struct nuvec_s;
+extern nuvec_s g_unk00acb6f0;
+struct nuvec_s;
+extern nuvec_s g_unk00acb700;
+extern u32 g_unk00943dd0[3];
+extern char *Player;
+struct JObj;
+extern JObj *g_ab3964;
 static i32 g_unk009ccc94[3] = {0}, g_unk009ccc3c[3] = {0};
 static i32 g_unk009ccc34 = 0, g_unk009ccd10 = 0, g_unk009ccc0c = 0,
            g_unk009ccc24 = 0, g_unk009ccc8c = 0;
@@ -1278,13 +1288,13 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     }
     g_unk00acb6c0 = (Hub_CheckPlayerFlag((WORLDINFO_s *)world) != 0) + 1;
     p = Player ? Player + 0x5c : (char *)g_unk00943dd0;
-    g_unk00acb6f0[0] = ((u32 *)p)[0];
-    g_unk00acb6f0[1] = ((u32 *)p)[1];
-    g_unk00acb6f0[2] = ((u32 *)p)[2];
-    p = g_ab3964 ? g_ab3964 + 0x5c : (char *)g_unk00943dd0;
-    g_unk00acb700[0] = ((u32 *)p)[0];
-    g_unk00acb700[1] = ((u32 *)p)[1];
-    g_unk00acb700[2] = ((u32 *)p)[2];
+    ((u32 *)&g_unk00acb6f0)[0] = ((u32 *)p)[0];
+    ((u32 *)&g_unk00acb6f0)[1] = ((u32 *)p)[1];
+    ((u32 *)&g_unk00acb6f0)[2] = ((u32 *)p)[2];
+    p = ((char *)g_ab3964) ? ((char *)g_ab3964) + 0x5c : (char *)g_unk00943dd0;
+    ((u32 *)&g_unk00acb700)[0] = ((u32 *)p)[0];
+    ((u32 *)&g_unk00acb700)[1] = ((u32 *)p)[1];
+    ((u32 *)&g_unk00acb700)[2] = ((u32 *)p)[2];
     g_unk009ccc34 = (i32)g_unk009ccc38;
     for (i32 i = 0; i < 3; i++) {
       g_unk009ccc94[i] = (i32)g_unk009ccc18[i];
@@ -1359,7 +1369,10 @@ i32 GetUnk009ccbd4() { return g_unk009ccbd4; }
 i16 g_unk009cd940;
 i16 g_unk009cd944;
 i16 g_unk009cd94c;
-extern i16 g_unk009cd724, g_unk009cd948, g_unk009cd830, tUNKNOWN;
+extern i16 g_unk009cd724;
+extern i16 g_unk009cd948;
+extern i16 g_unk009cd830;
+extern i16 tUNKNOWN;
 extern char **TTab;
 
 // FUNCTION: LEGOBATMAN 0x004e8a50
@@ -2184,7 +2197,8 @@ struct CHEATSYSTEM_s;
 struct CHEATSYSTEM_s;
 extern CHEATSYSTEM_s *CheatSystem;
 // GLOBAL: LEGOBATMAN 0x00aca894
-extern char *LDataList;
+struct LEVELDATA_s;
+extern LEVELDATA_s *LDataList;
 
 // name is a pairing hint (saga-pc-guess, DrawSubItems): verify
 // FUNCTION: LEGOBATMAN 0x004eb900
@@ -2305,7 +2319,7 @@ void FUN_004eb900(void) {
       char *film;
       if (*(char **)(s + 0x131c) != 0 && FUN_0061d770(id) != 0) {
         i32 episode =
-            *(i8 *)(LDataList +
+            *(i8 *)(((char *)LDataList) +
                     *(i16 *)(**(char ***)(s + 0x131c) + id * 0x48) * 0x150 +
                     0xaa);
         if (episode != -1 && (episode & 1)) {
@@ -3151,7 +3165,8 @@ extern char g_unk00943d3c[];
 extern i32 g_unk00ab08f0;
 extern u8 *Game_CharacterSave;
 void Shop_BuyCheatFx();
-extern i32 g_unk00ab08d0, g_unk00ab08f8;
+extern i32 g_unk00ab08d0;
+extern i32 g_unk00ab08f8;
 struct CHEATSYSTEM_s;
 struct CHEATSYSTEM_s;
 extern CHEATSYSTEM_s *CheatSystem;
@@ -3422,7 +3437,10 @@ i32 FUN_004ee0a0(void) {
   return 2;
 }
 
-extern f32 g_unk00943d64, g_unk00943d68, g_unk00943d6c, g_unk00943d70;
+extern f32 g_unk00943d64;
+extern f32 g_unk00943d68;
+extern f32 g_unk00943d6c;
+extern f32 g_unk00943d70;
 extern i32 menu_flash;
 
 // FUNCTION: LEGOBATMAN 0x004eebe0
@@ -3665,7 +3683,8 @@ i32 FUN_004ef7a0(i32 a) {
   return 1;
 }
 
-extern f32 g_unk00943d34, g_unk00943d38;
+extern f32 g_unk00943d34;
+extern f32 g_unk00943d38;
 extern f32 g_unk009ccc28;
 
 // FUNCTION: LEGOBATMAN 0x004ef8e0
@@ -3727,7 +3746,10 @@ i32 FUN_004ef8e0(i32 x) {
 
 extern i32 g_unk009ccd14;
 extern i32 g_unk009ccce8;
-extern i32 g_unk00943ccc, g_unk00943cd0, g_unk00943cc4, g_unk00943cc8;
+extern i32 g_unk00943ccc;
+extern i32 g_unk00943cd0;
+extern i32 g_unk00943cc4;
+extern i32 g_unk00943cc8;
 void FUN_004eebe0(void);
 void FUN_004ec4d0(void);
 void FUN_004ec710(void);

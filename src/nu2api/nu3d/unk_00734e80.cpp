@@ -264,7 +264,8 @@ struct Unk0072e970Glob {
   i16 count;
 };
 struct ANI3_BUFFER;
-extern ANI3_BUFFER *globalbuffer;
+struct nuanimbuff_s;
+extern nuanimbuff_s *globalbuffer;
 struct nuanimbuff_s;
 void (*JointProcAnimFn)(Unk0072e970Buf *, Unk0072e970Obj *, void *, void *);
 extern "C" void *NuScratchAlloc32(i32 size);
@@ -292,7 +293,7 @@ void FUN_0072e970(Unk0072e970Obj *obj, Unk0072e970Anim *anim, f32 time,
   NUVEC root_translation;
   f32 adjusted_time;
   root_translation.x = root_translation.y = root_translation.z = 0.0f;
-  buffer.max_joints = ((Unk0072e970Glob *)globalbuffer)->count;
+  buffer.max_joints = ((Unk0072e970Glob *)((ANI3_BUFFER *)globalbuffer))->count;
   buffer.joint_count = 0;
   buffer.joints =
       (void *)(((u32)NuScratchAlloc32((buffer.max_joints + 1) * 48) + 15u) &
@@ -493,7 +494,7 @@ void FUN_0072ee60(Unk0072e970Obj *obj, Unk0072ee60Anim *a1, f32 t1,
   Unk0072e970Buf buf;
   NUVEC root;
   __declspec(align(16)) f32 blend[12];
-  buf.max_joints = ((Unk0072e970Glob *)globalbuffer)->count;
+  buf.max_joints = ((Unk0072e970Glob *)((ANI3_BUFFER *)globalbuffer))->count;
   buf.joint_count = 0;
   void *p = NuScratchAlloc32((buf.max_joints + 1) * 0x30);
   buf.joints = (void *)(((u32)p + 0xf) & ~0xf);
@@ -561,7 +562,7 @@ extern NUCAMERA NuPortalRestoreCamera;
 void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
                        u32 colour);
 
-extern NUCAMERA NuPortalDebugCamera;
+extern i32 g_unk029f3d90;
 
 struct Cam716b20;
 extern Cam716b20 *NuPortalCameraSelect;
@@ -579,7 +580,7 @@ void NuPortalDrawDebugBox(NUVEC *center, NUVEC *extent, i32 colour) {
   minimum.y = center->y - extent->y;
   minimum.z = center->z - extent->z;
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet(&NuPortalDebugCamera);
+    NuCameraSet((nucamera_s *)&g_unk029f3d90);
   }
   NuRndrBoundingBox(&minimum, &maximum, &numtx_identity, colour);
   if (((i32)NuPortalCameraSelect) == 1) {
@@ -625,7 +626,7 @@ static void drawFullPortal(NUPORTAL *portal, NUGSCNROOM *room) {
     return;
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet(&NuPortalDebugCamera);
+    NuCameraSet((nucamera_s *)&g_unk029f3d90);
   }
   for (i = 0; i < portal->vertex_count; ++i) {
     NUVEC *a = &portal->vertices[i];
@@ -779,7 +780,7 @@ void drawInitialFrustum(void) {
     NuVecAdd(&corners[i], &corners[i], &NuPortalWorldCamera);
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet(&NuPortalDebugCamera);
+    NuCameraSet((nucamera_s *)&g_unk029f3d90);
   }
   for (i = 0; i < 4; ++i) {
     NUVEC *a = &corners[i];
@@ -825,7 +826,7 @@ static void drawPartialPortal(NUPORTAL *portal, NUGSCNROOM *room,
     NuPlnLine3(&portal->plane, &NuPortalWorldCamera, &rays[i], &corners[i]);
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet(&NuPortalDebugCamera);
+    NuCameraSet((nucamera_s *)&g_unk029f3d90);
   }
   drawPortalRectangle(minimum, maximum, 0xff00);
   for (i = 0; i < 4; ++i) {

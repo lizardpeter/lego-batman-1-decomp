@@ -193,7 +193,8 @@ extern GAMESAVE_s *Game_;
 char *g_unk00940ef4 = "null.ico";
 extern char g_unk00940ef8[];
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 struct numtx_s;
 i32 g_unk00a95fe8;
 i32 g_unk00a95fb4;
@@ -243,7 +244,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   ((Unk408900Game *)Game_)->options_save.widescreen = (m != 0);
   NuTimeBarInit();
-  (*(NUCAMERA **)&pNuCam) = (NUCAMERA *)NuCameraCreate();
+  (*(NUCAMERA **)(nucamera_s **)&pNuCam) = (NUCAMERA *)NuCameraCreate();
   InitPanel(((Unk408900Game *)Game_)->options_save.widescreen);
   g_unk00a95fe8 = NuTimeBarCreateSet(NULL);
   g_unk00a95fb4 = NuTimeBarCreateSet(NULL);
@@ -320,7 +321,11 @@ void FUN_004090c0(void) {
   }
 }
 
-extern f32 DAT_00a97cb0, DAT_00a97cb4, DAT_00a97cb8, DAT_00a97cd8, DAT_00a97cdc;
+extern f32 DAT_00a97cb0;
+extern f32 DAT_00a97cb4;
+extern f32 DAT_00a97cb8;
+extern f32 DAT_00a97cd8;
+extern f32 DAT_00a97cdc;
 extern i32 DAT_00a97cbc;
 void FUN_006f0220(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h,
                   f32 i);
@@ -1100,15 +1105,21 @@ struct TextResetView {
 };
 struct vufnt_s;
 extern vufnt_s *QFont2D;
-extern f32 g_unk0095ebcc, g_unk0095ebd0, g_unk0099efe4, g_unk0099efe8;
-extern i32 Unk0099f070, g_unk0099f074, g_unk0099f078;
+extern f32 g_unk0095ebcc;
+extern f32 g_unk0095ebd0;
+extern f32 TextScaleX;
+extern f32 TextScaleY;
+extern i32 Unk0099f070;
+extern i32 g_unk0099f074;
+extern i32 g_unk0099f078;
 void SetUnk00ad7448(i32 v);
 
 struct TextFontView {
   char pad0[0x53ac];
   VUFNT *font;
 };
-extern f32 g_unk0095ebd4, g_unk0095ebd8;
+extern f32 g_unk0095ebd4;
+extern f32 g_unk0095ebd8;
 
 // FUNCTION: LEGOBATMAN 0x0059ee70
 i32 Text_SelectFont(TextFontView *t) {
@@ -1116,13 +1127,13 @@ i32 Text_SelectFont(TextFontView *t) {
     NuQFntSet(t->font);
     SetUnk00ad7448((i32)t->font);
     NuQFntSetSpaceWidth(t->font, 24.0f);
-    g_unk0095ebcc = g_unk0099efe4;
-    g_unk0095ebd0 = g_unk0099efe8;
+    g_unk0095ebcc = TextScaleX;
+    g_unk0095ebd0 = TextScaleY;
     Unk0099f070 = 0xff;
     g_unk0099f074 = 0xff;
     g_unk0099f078 = 0xff;
-    g_unk0099efe4 = g_unk0099efe4 * g_unk0095ebd4;
-    g_unk0099efe8 = g_unk0099efe8 * g_unk0095ebd8;
+    TextScaleX = TextScaleX * g_unk0095ebd4;
+    TextScaleY = TextScaleY * g_unk0095ebd8;
     return 1;
   }
   return 0;
@@ -1133,9 +1144,9 @@ void TextResetState_0059ef00(TextResetView *view) {
   if (view->enabled != 0) {
     SetUnk00ad7448(((i32)QFont2D));
     SetQFont2D();
-    g_unk0099efe4 = g_unk0095ebcc;
+    TextScaleX = g_unk0095ebcc;
     Unk0099f070 = -1;
-    g_unk0099efe8 = g_unk0095ebd0;
+    TextScaleY = g_unk0095ebd0;
     g_unk0099f074 = -1;
     g_unk0099f078 = -1;
   }

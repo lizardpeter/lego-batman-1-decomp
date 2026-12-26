@@ -1820,7 +1820,7 @@ extern void *g_unk00aca78c;
 // GLOBAL: LEGOBATMAN 0x00aca8a4
 extern i32 LEVELCOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca904
-extern i32 dat_00aca904;
+extern i32 g_unk00aca904;
 // GLOBAL: LEGOBATMAN 0x00aca908
 i32 g_unk00aca908;
 struct Unk60f560Entry;
@@ -2574,7 +2574,7 @@ void InitGameAfterConfig(void) {
   (*(void **)&g_unk00ab08a0) = (void *)FUN_0040f1e0;
   (*(void **)&g_unk00ab08a4) = (void *)FUN_0040e790;
   (*(void **)&g_unk00ab08a8) = (void *)Unk_0040f840;
-  dat_00aca904 = 1;
+  g_unk00aca904 = 1;
   RegisterTransformTypes(g_unk009450e4, 2);
   RegisterTorpedoTypes(g_unk00944fd4, 4);
   g_unk00a9585c = &g_unk009cd6ec;

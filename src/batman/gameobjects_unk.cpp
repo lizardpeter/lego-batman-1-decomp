@@ -1585,8 +1585,13 @@ extern GameObject_s *Player[8];
 extern GameObject_s *player;
 extern GameObject_s *player2;
 struct GameObject_s;
-extern i32 g_unk00960e38, g_unk00960e3c, g_unk00960dcc, g_unk00960dc8,
-    g_unk00960dd0, g_unk00960dd4, g_unk00960dd8;
+extern i32 g_unk00960e38;
+extern i32 g_unk00960e3c;
+extern i32 g_unk00960dcc;
+extern i32 g_unk00960dc8;
+extern i32 g_unk00960dd0;
+extern i32 g_unk00960dd4;
+extern i32 g_unk00960dd8;
 i32 g_unk009c9f54;
 extern i32 VehicleArea;
 extern i32 g_unk00ab0938;

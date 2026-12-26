@@ -288,7 +288,8 @@ struct SCWorldView {
 };
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
-extern SCWorldView *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, u8 red, u8 green,
                      u8 blue, f32 scale);
 
@@ -374,7 +375,7 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
   }
   SCPickupView *pickup;
   SCCounterView *counter = (SCCounterView *)SuperCounters_FindPickup(
-      (u8 *)WORLD, gizmo, &position, (u8 **)&pickup);
+      (u8 *)((SCWorldView *)WORLD), gizmo, &position, (u8 **)&pickup);
   if (counter != NULL) {
     gizmo_pickup->flags &= (u16)~6;
     if (counter->collected_count < counter->pickup_count) {
@@ -386,7 +387,8 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
       void *special;
       if (pickup->position_gizmo != NULL) {
         message_position = (nuvec_s *)GizmoGetPos(
-            (GIZMOSYS_s *)WORLD->gizmo_sys, (GIZMO_s *)pickup->position_gizmo);
+            (GIZMOSYS_s *)((SCWorldView *)WORLD)->gizmo_sys,
+            (GIZMO_s *)pickup->position_gizmo);
       } else if (special = &pickup->position_special,
                  NuSpecialExistsFn((nuhspecial_s *)special) != 0) {
         message_position = NuSpecialGetDrawPos((nuhspecial_s *)special);

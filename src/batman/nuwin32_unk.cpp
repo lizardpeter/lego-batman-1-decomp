@@ -95,6 +95,7 @@ public:
 struct CNuConsole;
 struct CNuConsole;
 struct CNuConsole;
+struct CNuConsole;
 extern CNuConsole g_nuConsole;
 
 // from saga-pc nu2api/input_runtime.cpp (PcConfigureInputGraphicsCaps)
@@ -175,21 +176,21 @@ extern "C" i32 FUN_00525eb0(void) {
   if (!PCDeviceHardwareVertexProcessingPC) {
     switch (NuLanguageGet()) {
     case 5: // French
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow(
               "Impossible de lancer ce jeu sur votre ordinateur.\nUne carte "
               "graphique compatible avec Pixel Shaders v.1.1 est n\351cessaire."
               "\nLe jeu va maintenant \352tre ferm\351.");
       break;
     case 4: // German
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow(
               "Das Spiel kann auf diesem System leider nicht ausgef\374hrt "
               "werden.\nDu brauchst eine Pixel Shader v1.1-kompatible "
               "Grafikkarte.\nDas Spiel wird nun beendet.");
       break;
     case 7: // Italian
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow(
               "Purtroppo, il tuo sistema non \350 in grado di eseguire il "
               "gioco."
@@ -197,7 +198,7 @@ extern "C" i32 FUN_00525eb0(void) {
               "v1.1.\nIl gioco verr\340 chiuso.");
       break;
     case 6: // Spanish
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Lo sentimos, pero tu ordenador no puede ejecutar este "
                    "juego.\nSe "
                    "necesita una tarjeta gr\341fica compatible con Pixel "
@@ -205,21 +206,21 @@ extern "C" i32 FUN_00525eb0(void) {
                    "\nEl juego finalizar\341 ahora.");
       break;
     case 10: // Danish
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Beklager, men din maskine kan ikke k\370re dette "
                    "spil.\nDen skal "
                    "have et grafikkort der underst\370tter Pixel Shaders v1.1."
                    "\nSpillet vil nu blive lukket.");
       break;
     case 8: // Dutch
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Helaas is je pc niet geschikt voor dit spel.\nJe hebt een "
                    "grafische kaart met Pixel Shaders v1.1-ondersteuning "
                    "nodig.\nHet "
                    "spel wordt nu afgesloten.");
       break;
     default:
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Sorry, but your machine is unable to run this game.\nIt "
                    "requires "
                    "a graphics card which supports Pixel Shaders v1.1.\nThe "

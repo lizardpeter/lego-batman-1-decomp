@@ -896,11 +896,15 @@ static i32 FUN_0064aed0(char *o, i32 flag) {
 
 i32 RotDiff(u16 current, u16 target);
 void Hint_SetComplete(i32 id);
-extern i16 g_unk00961a7c, g_unk00961a80, g_unk00961ad4, g_unk00961b1c;
+extern i16 g_unk00961a7c;
+extern i16 g_unk00961a80;
+extern i16 g_unk00961ad4;
+extern i16 g_unk00961b1c;
 extern nuvec_s v010;
 extern i32 g_unk00960dac;
 extern nuvec_s v000;
-extern i32 g_unk009604ec, g_unk009604f0;
+extern i32 g_unk009604ec;
+extern i32 g_unk009604f0;
 
 struct Flags9e4_64b1f0 {
   u32 low : 11;

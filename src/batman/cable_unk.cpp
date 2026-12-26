@@ -76,8 +76,14 @@ struct CableWorldInner {
 struct Unk418870World;
 extern CableWorldInner *g_unk009ca900;
 f32 g_unk009c54ac;
-extern f32 g_unk00936028, g_unk0093602c, g_unk00936030, g_unk00936034;
-extern f32 g_unk00936038, g_unk0093603c, g_unk00936040, g_unk00936044;
+extern f32 g_unk00936028;
+extern f32 g_unk0093602c;
+extern f32 g_unk00936030;
+extern f32 g_unk00936034;
+extern f32 g_unk00936038;
+extern f32 g_unk0093603c;
+extern f32 g_unk00936040;
+extern f32 g_unk00936044;
 
 // FUNCTION: LEGOBATMAN 0x004161e0
 CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,

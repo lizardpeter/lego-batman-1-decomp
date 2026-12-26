@@ -130,8 +130,9 @@ struct Unk0042World {
   AISYS_s *ai_sys; // 0x2bf8
 };
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *g_unk00960894;
-#define WORLD ((Unk0042World *)g_unk00960894)
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
+#define WORLD ((Unk0042World *)((char *)WORLD))
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab3790

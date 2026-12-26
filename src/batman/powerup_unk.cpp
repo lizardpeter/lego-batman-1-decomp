@@ -91,7 +91,8 @@ struct Unk00647c10Msg;
 void FUN_00647c10(Unk00647c10Msg *msg, NUVEC *pos, f32 scale);
 struct Unk00647dd0Msg;
 extern f32 ICONX;
-extern f32 g_unk00851108, g_unk00851124;
+extern f32 g_unk00851108;
+extern f32 g_unk00851124;
 f32 FUN_004dbdd0(i32 index);
 
 // from saga-pc legogame/gizmopickup.cpp
@@ -235,7 +236,10 @@ struct Unk48be60Tbl {
 };
 f32 g_unk0093e344 = 5.0f;
 
-extern f32 g_unk0096681c, g_unk00966820, g_unk00966830, g_unk0096682c;
+extern f32 g_unk0096681c;
+extern f32 g_unk00966820;
+extern f32 g_unk00966830;
+extern f32 g_unk0096682c;
 extern f32 DrawMiniKitTime;
 extern i32 g_unk00aca434;
 
@@ -310,7 +314,10 @@ void FUN_0048bf40(void *unused, char *obj) {
 
 f32 g_unk0093e5b8 = 3.0f;
 
-extern f32 g_unk0094381c, g_unk00943820, PANEL_REDBRICKSCALE, g_unk009cca80;
+extern f32 REDBRICKPOSX;
+extern f32 REDBRICKPOSY;
+extern f32 PANEL_REDBRICKSCALE;
+extern f32 DrawRedBrickTime;
 extern i32 g_unk00aca420;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
@@ -479,12 +486,21 @@ struct CHEAT_s;
 extern CoinPlayerView *g_unkab3960[2];
 extern f32 DoubleScoreTime;
 extern f32 g_unk00acd9c4[2];
-extern f32 g_unk00943808, PANEL_COINX, g_unk009437f4, PANEL_COINSCALE_END,
-    g_unk009437fc, g_unk009652c8, g_unk0096530c, g_unk009cca7c, g_unkab0848;
+extern f32 STATSPOSY;
+extern f32 PANEL_COINX;
+extern f32 PANEL_COINY;
+extern f32 PANEL_COINSCALE_END;
+extern f32 g_unk009437fc;
+extern f32 g_unk009652c8;
+extern f32 g_unk0096530c;
+extern f32 DrawCoinTotalTime;
+extern f32 DrawBuildUpTime;
 struct StatusMiniKitRow64;
 extern StatusMiniKitRow64 g_unk0093e358[];
 extern i32 g_unk009cca68;
-extern i32 g_unk009c5a04, g_unk009c5a00, g_unk00960b0c;
+extern i32 g_unk009c5a04;
+extern i32 g_unk009c5a00;
+extern i32 g_unk00960b0c;
 struct CHEAT_s;
 void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
@@ -542,14 +558,14 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   if (CoinsGoToMainTotal()) {
     target.x = g_unk00acd9c4[player_index];
     main_total = 1;
-    target.y = g_unk00943808;
-    g_unk009cca7c = (f32)(g_unk009652c8 + 1.0);
+    target.y = STATSPOSY;
+    DrawCoinTotalTime = (f32)(g_unk009652c8 + 1.0);
     target_scale = g_unk0096530c;
   } else {
     target.x = player_index == 1 ? PANEL_COINX : -PANEL_COINX;
     main_total = 0;
-    target.y = g_unk009437f4 + g_unk00943808;
-    g_unkab0848 = (f32)(g_unk009652c8 + 1.0);
+    target.y = PANEL_COINY + STATSPOSY;
+    DrawBuildUpTime = (f32)(g_unk009652c8 + 1.0);
     target_scale = PANEL_COINSCALE_END;
   }
   target.z = 1.0f;
@@ -646,8 +662,8 @@ void FUN_0048c970(nuvec_s *pos) {
   if (i == -1 || !(((u8 *)Game_)[i * 12 + 0x77df] & 1)) {
     nuvec_s v;
     ADDGAMEMSG msg;
-    v.x = g_unk0094381c;
-    v.y = g_unk00943820;
+    v.x = REDBRICKPOSX;
+    v.y = REDBRICKPOSY;
     v.z = 1.0f;
     msg = AddGameMsg_Default;
     *(i16 *)((char *)&msg + 0x26) = 0xb4;
@@ -662,7 +678,7 @@ void FUN_0048c970(nuvec_s *pos) {
     *(u8 *)((char *)&msg + 0x4d) = 1;
     *(u32 *)((char *)&msg + 0x18) = 0x2112d;
     AddGameMsg((ADDGAMEMSG_s *)&msg);
-    g_unk009cca80 = 2.0f;
+    DrawRedBrickTime = 2.0f;
     if (*(i32 *)((char *)WORLD + 0x124) != -1)
       g_unk00aca420 = 1;
   }
@@ -676,7 +692,9 @@ struct Unk48cae0Piece {
 extern f32 g_unk00a95ff0;
 struct SC_MINI;
 extern SC_MINI g_unk00ad10e0[];
-extern i32 g_unk00aca428, g_unk00aca424, GAMEDEMO;
+extern i32 g_unk00aca428;
+extern i32 g_unk00aca424;
+extern i32 GAMEDEMO;
 f32 NuFmod(f32 a, f32 b);
 void Hint_SetHintFromId(i32 id, i32 force, i32 allow_completed);
 i32 RotDiff(u16 current, u16 target);
@@ -1679,15 +1697,15 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   target.x = player == 1 ? PANEL_COINX : -PANEL_COINX;
   if (CoinsGoToMainTotal()) {
     main_total = 1;
-    target.y = g_unk00943808;
+    target.y = STATSPOSY;
     target_scale = g_unk0096530c;
   } else {
     main_total = 0;
-    target.y = g_unk00943808 + g_unk009437f4;
+    target.y = STATSPOSY + PANEL_COINY;
     target_scale = PANEL_COINSCALE_END;
   }
   target.z = 1.0f;
-  g_unkab0848 = (f32)(g_unk009652c8 + 1.0);
+  DrawBuildUpTime = (f32)(g_unk009652c8 + 1.0);
   for (i = 0; i < 4; ++i) {
     type = CoinTab[i];
     pickup = &g_unk0093e348[type];

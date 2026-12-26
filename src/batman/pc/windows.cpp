@@ -369,9 +369,12 @@ struct PC_FILTERKEYS {
   u32 iRepeatMSec;
   u32 iBounceMSec;
 };
-extern PC_STICKYKEYS PcStickyKeys;
-extern PC_STICKYKEYS PcToggleKeys;
-extern PC_FILTERKEYS PcFilterKeys;
+struct tagSTICKYKEYS;
+extern tagSTICKYKEYS PcStickyKeys;
+struct tagTOGGLEKEYS;
+extern tagTOGGLEKEYS PcToggleKeys;
+struct tagFILTERKEYS;
+extern tagFILTERKEYS PcFilterKeys;
 void NudxFw_ReleaseThumbnailScreenshotData();
 void NuRndrShutdown_00528ea0(void);
 void PcDestroyPlatform(void);
@@ -387,12 +390,15 @@ extern "C" __declspec(noinline) void FUN_00527f00(void) {
   CoUninitialize();
   SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_pcScreenSaverEnabled, 0,
                         SPIF_SENDCHANGE);
-  SystemParametersInfoA(SPI_SETSTICKYKEYS, sizeof(PcStickyKeys), &PcStickyKeys,
-                        0);
-  SystemParametersInfoA(SPI_SETTOGGLEKEYS, sizeof(PcToggleKeys), &PcToggleKeys,
-                        0);
-  SystemParametersInfoA(SPI_SETFILTERKEYS, sizeof(PcFilterKeys), &PcFilterKeys,
-                        0);
+  SystemParametersInfoA(SPI_SETSTICKYKEYS,
+                        sizeof((*(PC_STICKYKEYS *)&PcStickyKeys)),
+                        (PC_STICKYKEYS *)&PcStickyKeys, 0);
+  SystemParametersInfoA(SPI_SETTOGGLEKEYS,
+                        sizeof((*(PC_STICKYKEYS *)&PcToggleKeys)),
+                        (PC_STICKYKEYS *)&PcToggleKeys, 0);
+  SystemParametersInfoA(SPI_SETFILTERKEYS,
+                        sizeof((*(PC_FILTERKEYS *)&PcFilterKeys)),
+                        (PC_FILTERKEYS *)&PcFilterKeys, 0);
   RelaunchMediaCenterIfNecessary();
   SetThreadExecutionState(ES_CONTINUOUS);
 }
@@ -415,12 +421,15 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
                                       i32 ncmdshow) {
   (*(void **)&g_unk00ad31c0) = hinst;
   g_unk00ad31c8 = ncmdshow;
-  SystemParametersInfoA(SPI_GETSTICKYKEYS, sizeof(PcStickyKeys), &PcStickyKeys,
-                        0);
-  SystemParametersInfoA(SPI_GETTOGGLEKEYS, sizeof(PcToggleKeys), &PcToggleKeys,
-                        0);
-  SystemParametersInfoA(SPI_GETFILTERKEYS, sizeof(PcFilterKeys), &PcFilterKeys,
-                        0);
+  SystemParametersInfoA(SPI_GETSTICKYKEYS,
+                        sizeof((*(PC_STICKYKEYS *)&PcStickyKeys)),
+                        (PC_STICKYKEYS *)&PcStickyKeys, 0);
+  SystemParametersInfoA(SPI_GETTOGGLEKEYS,
+                        sizeof((*(PC_STICKYKEYS *)&PcToggleKeys)),
+                        (PC_STICKYKEYS *)&PcToggleKeys, 0);
+  SystemParametersInfoA(SPI_GETFILTERKEYS,
+                        sizeof((*(PC_FILTERKEYS *)&PcFilterKeys)),
+                        (PC_FILTERKEYS *)&PcFilterKeys, 0);
   SetAccessibility(0);
   SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0, &g_pcScreenSaverEnabled,
                         SPIF_SENDCHANGE);

@@ -34,7 +34,7 @@ struct Item {
 // GLOBAL: LEGOBATMAN 0x00965a14
 extern ItemTable *g_itemTable;
 // GLOBAL: LEGOBATMAN 0x00aca450
-extern u32 g_itemMask;
+extern i32 g_itemMask;
 
 // FUNCTION: LEGOBATMAN 0x00641110
 void Unk_InitItemTable(char *items, i32 count) {
@@ -132,7 +132,7 @@ u32 *g_unk00ad0c10;
 
 // FUNCTION: LEGOBATMAN 0x006412f0
 void Unk_006412f0(void) {
-  g_itemMask = 0xffffffff;
+  (*(u32 *)&g_itemMask) = 0xffffffff;
   if (g_unk00ad0c10)
     *g_unk00ad0c10 = 0xffffffff;
 }
@@ -142,7 +142,7 @@ i32 Unk_ItemMaskTest(char *item) {
   i32 i = Unk_FindItemIndex(item);
   if (i < 0)
     return 0;
-  return (g_itemMask & (1u << i)) != 0;
+  return (((u32)g_itemMask) & (1u << i)) != 0;
 }
 
 extern u32 *g_unk00ad0c10;
@@ -178,7 +178,7 @@ char *Unk_FindItemByIdReverse(i32 id, i32 useMask) {
   if (i >= 0) {
     i32 off = i * 0x50;
     do {
-      if (!useMask || (g_itemMask & (1 << i))) {
+      if (!useMask || (((u32)g_itemMask) & (1 << i))) {
         char *p = t->items + off;
         if (*(i16 *)(p + 0x48) == id || *(i16 *)(p + 0x4a) == id)
           return t->items + i * 0x50;

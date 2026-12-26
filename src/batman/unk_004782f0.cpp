@@ -1525,7 +1525,8 @@ struct Unk47be50Packet {
   Unk47be50Area *area; // 0x20
 };
 // GLOBAL: LEGOBATMAN 0x00960894
-extern Unk47c860World *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00960af4
 extern CHEATSYSTEM_s *CheatSystem;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
@@ -1636,10 +1637,10 @@ void FUN_0047be50(Unk47e300State *stage, Unk47be50Packet *packet, i32 current) {
           ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58,
       0);
   u16 rotation = (u16)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0);
-  DrawPanel3DObjectNoAlpha(0.0f, 0.0f, kPanelZ, brick_scale, brick_scale,
-                           brick_scale,
-                           (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation,
-                           0, (nuhspecial_s *)(WORLD->panels + 180), 2);
+  DrawPanel3DObjectNoAlpha(
+      0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale,
+      (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
+      (nuhspecial_s *)(((Unk47c860World *)WORLD)->panels + 180), 2);
   FUN_0064c5d0(((void **)TTab)[g_unk009cd76c], title_angle, 0.0f,
                title_scale * -g_unk00966b50, title_scale,
                ((u32)(title_alpha * 255.0) << 24) |
@@ -1907,11 +1908,12 @@ void FUN_0047c860(Unk47e300State *stage, Unk47c860Player *packet, i32 current) {
       coin_x = PANEL_COINX;
       text_x = HudScoreX;
     }
-    if (WORLD->panels[object_index].on != 0) {
-      DrawPanel3DObject(coin_x, y_offset - (f64)0.04f, 1.0f,
-                        PANEL_COINSCALE_END, PANEL_COINSCALE_END,
-                        PANEL_COINSCALE_END, 0, 0, 0,
-                        (nuhspecial_s *)&WORLD->panels[object_index], 0, alpha);
+    if (((Unk47c860World *)WORLD)->panels[object_index].on != 0) {
+      DrawPanel3DObject(
+          coin_x, y_offset - (f64)0.04f, 1.0f, PANEL_COINSCALE_END,
+          PANEL_COINSCALE_END, PANEL_COINSCALE_END, 0, 0, 0,
+          (nuhspecial_s *)&((Unk47c860World *)WORLD)->panels[object_index], 0,
+          alpha);
     }
     Text_MakeScore(packet->score[player], text);
     FUN_0064c5d0(text, 0, (player != 0 ? 0.12f : -0.12f) + text_x, players_y,
@@ -1942,16 +1944,19 @@ void FUN_0047c860(Unk47e300State *stage, Unk47c860Player *packet, i32 current) {
     coin_scale = total_scale * 1.5;
     coin_size =
         g_unk0096530c * coin_scale * NuSinApprox((i32)(title_alpha * 16384.0));
-    if (WORLD->panels[(*(i32 *)&g_unk00965318)].on != 0) {
-      DrawPanel3DObject(
-          -(text3d_width * 0.5) - coin_scale * g_unk00965310, 0.0f, 1.0f,
-          coin_size, coin_size, coin_size, 0, 0, 0,
-          (nuhspecial_s *)&WORLD->panels[(*(i32 *)&g_unk00965318)], 0, 1.0f);
+    if (((Unk47c860World *)WORLD)->panels[(*(i32 *)&g_unk00965318)].on != 0) {
+      DrawPanel3DObject(-(text3d_width * 0.5) - coin_scale * g_unk00965310,
+                        0.0f, 1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
+                        (nuhspecial_s *)&((Unk47c860World *)WORLD)
+                            ->panels[(*(i32 *)&g_unk00965318)],
+                        0, 1.0f);
     }
-    if (WORLD->panels[g_unk0096531c].on != 0) {
-      DrawPanel3DObject(coin_scale * g_unk00965310 + text3d_width * 0.5, 0.0f,
-                        1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
-                        (nuhspecial_s *)&WORLD->panels[g_unk0096531c], 0, 1.0f);
+    if (((Unk47c860World *)WORLD)->panels[g_unk0096531c].on != 0) {
+      DrawPanel3DObject(
+          coin_scale * g_unk00965310 + text3d_width * 0.5, 0.0f, 1.0f,
+          coin_size, coin_size, coin_size, 0, 0, 0,
+          (nuhspecial_s *)&((Unk47c860World *)WORLD)->panels[g_unk0096531c], 0,
+          1.0f);
     }
   } else {
     CoinTotal_Draw(*packet->total, 0.0f, total_scale * 1.5, 1, title_alpha,
@@ -2228,10 +2233,10 @@ void FUN_0047d990(Unk47e300State *stage, Unk47d990Packet *packet, i32 current) {
                  ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
   }
   u16 rotation = (u16)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0);
-  DrawPanel3DObjectNoAlpha(0.0f, 0.0f, 1.0f, brick_scale, brick_scale,
-                           brick_scale,
-                           (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation,
-                           0, (nuhspecial_s *)(WORLD->panels + 181), 2);
+  DrawPanel3DObjectNoAlpha(
+      0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale,
+      (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
+      (nuhspecial_s *)(((Unk47c860World *)WORLD)->panels + 181), 2);
   if (stage->state == 6 && stage->time < 1.0f) {
     FUN_0064c930(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00966b50 * count_scale,
                  count_angle, count_scale, 0xbf00c8ff, stage->time, 1.0f);

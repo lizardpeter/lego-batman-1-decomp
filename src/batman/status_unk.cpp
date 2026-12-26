@@ -154,7 +154,7 @@ extern i32 g_unk00ad1a08;
 extern char **TTab;
 
 // GLOBAL: LEGOBATMAN 0x00aca450
-extern u32 g_itemMask;
+extern i32 g_itemMask;
 
 // FUNCTION: LEGOBATMAN 0x0047e7a0
 void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
@@ -185,7 +185,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     g_unk009c6210 = 0;
     do {
       if ((g_unk009c61f8 & (1 << g_unk009c6210)) == 0 &&
-          (g_itemMask & (1 << g_unk009c6210)) != 0) {
+          (((u32)g_itemMask) & (1 << g_unk009c6210)) != 0) {
         stage->timer = 0.0f;
         PlaySfx("LegoClicks", 0);
         g_unk009c6214 = 0;
@@ -206,7 +206,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
       g_unk009c61f8 |= 1 << g_unk009c6210;
       for (g_unk009c6210++; g_unk009c6210 < 10; g_unk009c6210++) {
         if ((g_unk009c61f8 & (1 << g_unk009c6210)) == 0 &&
-            (g_itemMask & (1 << g_unk009c6210)) != 0) {
+            (((u32)g_itemMask) & (1 << g_unk009c6210)) != 0) {
           stage->timer = 0.0f;
           PlaySfx("LegoClicks", 0);
           g_unk009c6214 = 0;

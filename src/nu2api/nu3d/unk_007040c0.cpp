@@ -1266,7 +1266,7 @@ struct Unk006fe540Shaders {
 extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
 extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
 // GLOBAL: LEGOBATMAN 0x029dcbec
-extern IDirect3DVertexShader9 *g_nutex_029dcbec;
+extern void *g_nutex_029dcbec;
 // GLOBAL: LEGOBATMAN 0x029dcbf0
 extern IDirect3DPixelShader9 *g_nutex_029dcbf0;
 
@@ -1274,9 +1274,9 @@ extern IDirect3DPixelShader9 *g_nutex_029dcbf0;
 // FUN_00706d40 its register convention.
 static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
   if (shaders != 0) {
-    if (g_nutex_029dcbec != shaders->vertex) {
+    if (((IDirect3DVertexShader9 *)g_nutex_029dcbec) != shaders->vertex) {
       PCDeviceSetVertexShader(shaders->vertex);
-      g_nutex_029dcbec = shaders->vertex;
+      (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = shaders->vertex;
     }
     if (g_nutex_029dcbf0 != shaders->pixel) {
       PCDeviceSetPixelShader(shaders->pixel);
@@ -1285,7 +1285,7 @@ static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    g_nutex_029dcbec = 0;
+    (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = 0;
     g_nutex_029dcbf0 = 0;
   }
 }
@@ -1509,9 +1509,9 @@ struct Unk7150Ctl {
 
 static void Unk7150BindShaders(Unk7150Shaders *s) {
   if (s != 0) {
-    if (g_nutex_029dcbec != s->vs) {
+    if (((IDirect3DVertexShader9 *)g_nutex_029dcbec) != s->vs) {
       PCDeviceSetVertexShader(s->vs);
-      g_nutex_029dcbec = s->vs;
+      (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = s->vs;
     }
     if (g_nutex_029dcbf0 != s->ps) {
       PCDeviceSetPixelShader(s->ps);
@@ -1520,7 +1520,7 @@ static void Unk7150BindShaders(Unk7150Shaders *s) {
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    g_nutex_029dcbec = 0;
+    (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = 0;
     g_nutex_029dcbf0 = 0;
   }
 }

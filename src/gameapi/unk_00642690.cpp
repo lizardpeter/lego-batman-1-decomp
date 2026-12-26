@@ -254,7 +254,8 @@ extern "C" void NewTerrPlatformsOff(void);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00960a28
 extern i32 g_unk00960a28;
 // GLOBAL: LEGOBATMAN 0x00960a2c
@@ -272,8 +273,8 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
   f32 a[3];
   f32 c[3];
   char *hit = (char *)Plug_FindNearest(
-      (Unk66e8b0List *)*(void **)(WORLD + 0x52f8), (nuvec_s *)pos, &dist, 1,
-      *(u16 *)(inner + 0xaa), 0);
+      (Unk66e8b0List *)*(void **)(((char *)WORLD) + 0x52f8), (nuvec_s *)pos,
+      &dist, 1, *(u16 *)(inner + 0xaa), 0);
   if (hit != 0 && dist < *(f32 *)(hit + 0x40) * *(f32 *)(hit + 0x40)) {
     if (from != 0) {
       i32 i;
@@ -288,11 +289,11 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
           c[1] = a[1] + t * (*(f32 *)(hit + 0x14) - a[1]);
           c[2] = a[2] + (*(f32 *)(hit + 0x18) - a[2]) * t;
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(char **)(*(char **)(WORLD + 0x138) + 8) +
+              *(i32 *)(*(char **)(*(char **)(((char *)WORLD) + 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
               (nuvec_s *)c, 1, 0, 0);
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(char **)(*(char **)(WORLD + 0x138) + 8) +
+              *(i32 *)(*(char **)(*(char **)(((char *)WORLD) + 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
               (nuvec_s *)a, 1, 0, 0);
           i++;
@@ -301,7 +302,8 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
     }
     Plug_MakeDrawMtx((carry_plug_s *)hit, (numtx_s *)inner);
     Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
-    *(i32 *)(hit + 0x28) = (i32)(inner - *(char **)(WORLD + 0x5230)) / 300;
+    *(i32 *)(hit + 0x28) =
+        (i32)(inner - *(char **)(((char *)WORLD) + 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
     GizmoBlowUp_AddEffects((nuvec_s *)(hit + 0x10), (GIZMOBLOWUP_s *)inner, 0,
                            3, 0);

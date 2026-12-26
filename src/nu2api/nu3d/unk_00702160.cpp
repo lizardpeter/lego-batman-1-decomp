@@ -641,7 +641,9 @@ struct Unk703f10Obj {
   void *f20c;
 };
 extern Unk703f10Obj *g_adf710;
-extern f32 g_adf700, g_adf704, g_adf708;
+extern f32 g_unkadf700;
+extern f32 g_unkadf704;
+extern f32 g_unkadf708;
 extern nuvec_s PCGlobalLightingState;
 extern nuvec_s g_29f1b4c[6];
 // Stand-in for 0x006fd220 (lives in numainfilter_gen_unk.cpp): gives
@@ -762,8 +764,12 @@ struct Unk703d20Set {
 };
 
 extern const f32 g_unk0085ca5c;
-extern const f32 g_unk00897da8, g_unk00897dac, g_unk00897db0, g_unk00897db4;
-extern const f32 g_unk00867c98, g_unk00adf70c;
+extern const f32 g_unk00897da8;
+extern const f32 g_unk00897dac;
+extern const f32 g_unk00897db0;
+extern const f32 g_unk00897db4;
+extern const f32 g_unk00867c98;
+extern const f32 g_unk00adf70c;
 void FUN_00702e00(char *a, f32 *v, f32 *out);
 
 // FUNCTION: LEGOBATMAN 0x00703d20
@@ -842,9 +848,9 @@ void FUN_00703f10(char *a) {
   if (g_adf710 != 0 && g_adf710->f20c != 0) {
     nuvec_s v[7];
     NuIrradianceApply(g_adf710->f20c, (nuvec_s *)(a + 0x30), &v[4], &v[1]);
-    v[0].x = g_adf700;
-    v[0].y = g_adf704;
-    v[0].z = g_adf708;
+    v[0].x = g_unkadf700;
+    v[0].y = g_unkadf704;
+    v[0].z = g_unkadf708;
     SetGlobalsAndCall(&v[1], &v[4], &v[2], &v[5], &v[3], &v[6]);
     PCGlobalLightingState = v[0];
     NuRndrSetAmbientLightPS(&v[0]);
@@ -874,8 +880,8 @@ void FUN_00703fc0(char *a, nuvec_s *out) {
       z += p[2].z;
       out->z = z * (f64)0.33333f;
     }
-    out->x += g_adf700;
-    out->y += g_adf704;
-    out->z += g_adf708;
+    out->x += g_unkadf700;
+    out->y += g_unkadf704;
+    out->z += g_unkadf708;
   }
 }

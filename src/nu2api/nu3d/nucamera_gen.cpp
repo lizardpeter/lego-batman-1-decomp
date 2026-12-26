@@ -773,7 +773,7 @@ struct Cam716b20 {
 };
 struct nucamera_s;
 nucamera_s NuPortalRestoreCamera;
-extern Cam716b20 g_cam29f3d90;
+extern i32 g_unk029f3d90;
 struct Cam716b20;
 Cam716b20 *NuPortalCameraSelect;
 
@@ -783,7 +783,7 @@ void SetCameraUnk716b20(Cam716b20 *cam) {
     (*(Cam716b20 *)&NuPortalRestoreCamera) = *(Cam716b20 *)&global_camera;
   }
   if (cam != 0) {
-    g_cam29f3d90 = *(Cam716b20 *)&global_camera;
+    (*(Cam716b20 *)&g_unk029f3d90) = *(Cam716b20 *)&global_camera;
     NuCameraSet((nucamera_s *)(Cam716b20 *)&NuPortalRestoreCamera);
   }
   NuPortalCameraSelect = cam;
@@ -792,7 +792,7 @@ void SetCameraUnk716b20(Cam716b20 *cam) {
 // FUNCTION: LEGOBATMAN 0x00716b80
 void Unk_00716b80(void) {
   if ((i32)NuPortalCameraSelect == 1) {
-    NuCameraSet((nucamera_s *)&g_cam29f3d90);
+    NuCameraSet((nucamera_s *)(Cam716b20 *)&g_unk029f3d90);
   }
 }
 
@@ -1024,13 +1024,13 @@ void NuVisiBoxTree(NuBoxTreeVisibility *visibility, NUGSCN *scene) {
   }
 }
 
-extern void *g_timeBarTable[16];
+extern char g_timeBarTable[0x40];
 
 // FUNCTION: LEGOBATMAN 0x00717370
 i32 TimeBarAddSet(void *timebar) {
   for (i32 i = 0; i < 16; ++i) {
-    if (g_timeBarTable[i] == NULL) {
-      g_timeBarTable[i] = timebar;
+    if (((void **)&g_timeBarTable)[i] == NULL) {
+      ((void **)&g_timeBarTable)[i] = timebar;
       return i - 1;
     }
   }
@@ -1041,7 +1041,7 @@ i32 TimeBarAddSet(void *timebar) {
 // g_timeBarTable[0] is the slot TimeBarAddSet reports as -1.
 // FUNCTION: LEGOBATMAN 0x007173a0
 static __declspec(noinline) void TimeBarRemoveSet(i32 set) {
-  g_timeBarTable[set + 1] = NULL;
+  ((void **)&g_timeBarTable)[set + 1] = NULL;
 }
 
 // Keeps TimeBarRemoveSet alive and static: its callers are not known.
@@ -1049,7 +1049,7 @@ void Unk_InlineUser_007173a0(i32 set) { TimeBarRemoveSet(set); }
 
 // FUNCTION: LEGOBATMAN 0x007173b0
 static __declspec(noinline) void *TimeBarGetSet(i32 set) {
-  return g_timeBarTable[set + 1];
+  return ((void **)&g_timeBarTable)[set + 1];
 }
 
 // Keeps TimeBarGetSet alive and static: its callers are not known.

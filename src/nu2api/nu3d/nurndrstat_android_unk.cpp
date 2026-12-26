@@ -199,7 +199,10 @@ skip:
 struct RndrQ4 {
   u32 a, b, c, d;
 };
-extern u32 g_rndr_b109c0, g_rndr_b109c4, g_rndr_b109c8, g_rndr_b109cc;
+extern u32 g_rndr_b109c0;
+extern u32 g_rndr_b109c4;
+extern u32 g_rndr_b109c8;
+extern u32 g_rndr_b109cc;
 struct Unk006f6410Obj;
 struct Unk006f6410Obj;
 Unk006f6410Obj *g_unk029dcbf4;
@@ -537,7 +540,10 @@ struct RndrVec5View {
   f32 w10;
 };
 extern i32 g_rndr_29dcc5c;
-extern u32 g_rndr_b109c0, g_rndr_b109c4, g_rndr_b109c8, g_rndr_b109cc;
+extern u32 g_rndr_b109c0;
+extern u32 g_rndr_b109c4;
+extern u32 g_rndr_b109c8;
+extern u32 g_rndr_b109cc;
 
 struct RndrFaceMtx {
   f32 m[16];
@@ -958,8 +964,11 @@ void NuRndrSetSize(RndrSizePacket *p) {
 i32 g_dwa_limit = 61184;
 i32 g_dwa_count = 2048;
 i32 DwaBlockCount;
-extern i32 DwaWeightCapacity, DwaPointerCapacity, DwaBlockCapacity, DwaEnabled,
-    DwaStreamCapacity;
+extern i32 DwaWeightCapacity;
+extern i32 DwaPointerCapacity;
+extern i32 DwaBlockCapacity;
+extern i32 DwaEnabled;
+extern i32 DwaStreamCapacity;
 extern char DwaBlockTable[0x400];
 // FUNCTION: LEGOBATMAN 0x006ecb70
 void NuRndrDwaInit(void) {
@@ -990,7 +999,8 @@ struct RndrV3 {
 };
 union PC_HG_SHADOW_STATE;
 extern PC_HG_SHADOW_STATE PCShadowState;
-extern f32 g_rndr_29f4628, g_rndr_29f462c;
+extern f32 PCShadowNearValue;
+extern f32 PCShadowFarValue;
 extern u32 g_rndr_299658c;
 extern RndrEntry28 g_rndr_entries_b0bb20[32];
 
@@ -1004,8 +1014,8 @@ void NuRndrStateInit006ecbd0(void) {
   v.y = -0.75f;
   v.z = -0.75f;
   (*(RndrV3 *)&PCShadowState) = v;
-  g_rndr_29f4628 = 4.0f;
-  g_rndr_29f462c = 6.0f;
+  PCShadowNearValue = 4.0f;
+  PCShadowFarValue = 6.0f;
   g_rndr_299658c = 0x101010;
   for (i32 i = 0; i < 32; i++) {
     g_rndr_entries_b0bb20[i].v = 0;
@@ -1128,7 +1138,9 @@ void Unk_006ece40(void) {}
 
 void FUN_007228d0(i32 paused);
 void FUN_007233b0(i32 paused);
-extern f32 NuRndrFxHeightOverride, NuRndrFxHeight, NuRndrFxPreviousHeight;
+extern f32 g_unk029dccf0;
+extern f32 g_unk009a19d4;
+extern f32 g_unk009a19d8;
 extern u32 NuRndrFxColour;
 extern i32 NuRndrFxClearFlags;
 
@@ -1250,14 +1262,14 @@ void NuRndrFxApplyHeight(i32 restore) {
 extern "C" void NuRndrFx(i32 paused, nuvec_s *) {
   FUN_007228d0(paused);
   FUN_007233b0(paused);
-  if (NuRndrFxHeightOverride != 0.0f) {
-    NuRndrFxHeight = NuRndrFxHeightOverride;
+  if (g_unk029dccf0 != 0.0f) {
+    g_unk009a19d4 = g_unk029dccf0;
     NuRndrFxColour = 0xc04080c0;
   }
   if (paused != 0) {
-    NuRndrFxHeight = NuRndrFxPreviousHeight;
+    g_unk009a19d4 = g_unk009a19d8;
   } else {
-    NuRndrFxPreviousHeight = NuRndrFxHeight;
+    g_unk009a19d8 = g_unk009a19d4;
   }
   NuRndrFxClearFlags = 1;
 }

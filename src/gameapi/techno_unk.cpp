@@ -2153,7 +2153,8 @@ struct Unk5abdf0Obj {
   char pad200[0x9d0 - 0x200];
   u16 anim;
 };
-extern i16 g_unk00961960, g_unk00961964;
+extern i16 g_unk00961960;
+extern i16 g_unk00961964;
 extern u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x005abdf0

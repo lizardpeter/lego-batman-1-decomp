@@ -71,7 +71,7 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
-extern NUGSCN_s *edanim_page_scene[8];
+extern i32 g_unk00a0f8cc[8];
 
 extern struct debris_key_s *debkeydata;
 
@@ -627,7 +627,8 @@ float edanimPlayerAnimDistance(i32 parameter_index) {
     nuhspecial_s special;
     NuGScnGetSpecial(
         (PortalRefOut *)&special,
-        (RiaScene *)edanim_page_scene[AnimParams[parameter_index].page],
+        (RiaScene *)((
+            NUGSCN_s **)&g_unk00a0f8cc)[AnimParams[parameter_index].page],
         AnimParams[parameter_index].instance_id);
     return NuVecDist(NuSpecialGetPos(&special), (nuvec_s *)edmainQueryLocVec(),
                      NULL);
@@ -933,7 +934,8 @@ void EdResetPages(void) {
 
 // FUNCTION: LEGOBATMAN 0x00561500
 extern "C" void edanimStartPage(i32 page) {
-  if (edanim_page_used[page] != 0 && ((i32 *)edanim_page_scene)[page] != 0 &&
+  if (edanim_page_used[page] != 0 &&
+      ((i32 *)((NUGSCN_s **)&g_unk00a0f8cc))[page] != 0 &&
       edanim_page_on[page] == 0) {
     edanim_page_on[page] = 1;
   }

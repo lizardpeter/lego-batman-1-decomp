@@ -1174,7 +1174,9 @@ void FUN_0062d160(void) {
 // GLOBAL: LEGOBATMAN 0x00964e54
 i32 g_unk00964e54 = 1;
 extern i32 g_shadowMethod;
-extern i32 g_unk009604ec, g_unk009604f0, g_unk009604f4;
+extern i32 g_unk009604ec;
+extern i32 g_unk009604f0;
+extern i32 g_unk009604f4;
 
 struct Unk42e480;
 

@@ -2807,7 +2807,8 @@ struct AIPathCnxType_s {
   char pad[0x44];
   char name[0x24];
 };
-extern AIPathCnxType_s aipathcnxtypes[];
+struct AIPATHCNXTYPE_s;
+extern AIPATHCNXTYPE_s aipathcnxtypes[32];
 extern i32 naipathcnxtypes;
 
 // FUNCTION: LEGOBATMAN 0x00461220
@@ -2815,8 +2816,9 @@ static i32 AIPathCnxTypeFromName(char *name) {
   i32 index;
 
   for (index = 0; index < naipathcnxtypes; ++index) {
-    if (NuStrICmp(aipathcnxtypes[index].name, name) == 0) {
-      return aipathcnxtypes[index].type;
+    if (NuStrICmp(((AIPathCnxType_s *)&aipathcnxtypes)[index].name, name) ==
+        0) {
+      return ((AIPathCnxType_s *)&aipathcnxtypes)[index].type;
     }
   }
   return 0;

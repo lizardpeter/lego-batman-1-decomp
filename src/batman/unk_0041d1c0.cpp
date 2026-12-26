@@ -6212,7 +6212,7 @@ struct Unk42a440World {
   char *f2b04;
 };
 // GLOBAL: LEGOBATMAN 0x00960894
-extern Unk42a440World *g_unk42a440_world;
+
 // GLOBAL: LEGOBATMAN 0x009363cc
 u16 g_unk009363cc = 65535;
 i32 LevelObject_GetReflection(i32 index);
@@ -6314,12 +6314,13 @@ void DrawWeapons(Unk42a440Obj *o, i32 draw_reflection, f32 scale) {
             Draw3DObjectMtx(0, ids[i], m);
             if (draw_reflection != 0) {
               i32 r = refl[i];
-              if (r == -1 ||
-                  *(u8 *)(g_unk42a440_world->f2b04 + r * 16 + 0xe) == 0) {
+              if (r == -1 || *(u8 *)(((Unk42a440World *)WORLD)->f2b04 + r * 16 +
+                                     0xe) == 0) {
                 r = ids[i];
               }
               if (MatrixReflection(m, o->f15c3, o->f1548,
-                                   g_unk42a440_world->f12c->fd0, &mtx3) != 0) {
+                                   ((Unk42a440World *)WORLD)->f12c->fd0,
+                                   &mtx3) != 0) {
                 NuRndrStartReflectionRender(0);
                 Draw3DObjectMtx(0, r, &mtx3);
                 NuRndrEndReflectionRender();

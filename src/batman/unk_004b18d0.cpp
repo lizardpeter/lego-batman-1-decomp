@@ -1395,9 +1395,16 @@ i16 g_unk009cd8d0;
 extern "C" {
 i16 g_unk009cd928;
 }
-extern "C" i16 g_unk009cd86c, g_unk009cd884, g_unk009cd948;
-extern "C" i32 ChallengeMode, SuperStory, GAMEDEMO, MenuA;
-extern "C" u8 g_unkad6970, g_unkad6971, g_unkad6972;
+extern "C" i16 g_unk009cd86c;
+extern "C" i16 g_unk009cd884;
+extern "C" i16 g_unk009cd948;
+extern "C" i32 ChallengeMode;
+extern "C" i32 SuperStory;
+extern "C" i32 GAMEDEMO;
+extern "C" i32 MenuA;
+extern "C" u8 g_unkad6970;
+extern "C" u8 g_unkad6971;
+extern "C" u8 g_unkad6972;
 struct WorldView {
   char pad0[0x12c];
   char *p12c;

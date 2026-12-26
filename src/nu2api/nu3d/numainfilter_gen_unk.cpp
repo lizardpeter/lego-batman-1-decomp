@@ -34,47 +34,80 @@ extern "C" void PCDeviceCreateVertexDeclaration(const void *elements,
 i32 Unk006fc310(i32 count, ...);
 
 extern i32 PCDeviceHardwareVertexProcessingPC;
-extern u8 g_unk00895b70[], g_unk00895ca0[], g_unk00895d50[], g_unk00895eb8[];
-extern u8 g_unk008960a8[], g_unk00896208[], g_unk008962e0[], g_unk00896708[];
-extern u8 g_unk00896838[], g_unk008969a8[], g_unk00896a58[], g_unk00896b08[];
-extern u8 g_unk00896b98[], g_unk00896c48[], g_unk00896db8[], g_unk00896fd8[];
-extern u8 g_unk00897090[], g_unk008971b8[], g_unk008972b0[], g_unk008974f0[];
-extern u8 g_unk00897590[], g_unk008731b8[], g_unk008733b0[], g_unk00873458[];
-extern u8 g_unk009a1df8[], g_unk009a1dd8[], g_unk009a1db8[], g_unk009a1a80[];
-extern i32 g_unk029dcd58, g_unk029dcd5c, g_unk029dcd60, g_unk029dcd64;
+extern u8 g_unk00895b70[];
+extern u8 g_unk00895ca0[];
+extern u8 g_unk00895d50[];
+extern u8 g_unk00895eb8[];
+extern u8 g_unk008960a8[];
+extern u8 g_unk00896208[];
+extern u8 g_unk008962e0[];
+extern u8 g_unk00896708[];
+extern u8 g_unk00896838[];
+extern u8 g_unk008969a8[];
+extern u8 g_unk00896a58[];
+extern u8 g_unk00896b08[];
+extern u8 g_unk00896b98[];
+extern u8 g_unk00896c48[];
+extern u8 g_unk00896db8[];
+extern u8 g_unk00896fd8[];
+extern u8 g_unk00897090[];
+extern u8 g_unk008971b8[];
+extern u8 g_unk008972b0[];
+extern u8 g_unk008974f0[];
+extern u8 g_unk00897590[];
+extern u8 g_unk008731b8[];
+extern u8 g_unk008733b0[];
+extern u8 g_unk00873458[];
+extern u8 g_unk009a1df8[];
+extern u8 g_unk009a1dd8[];
+extern u8 g_unk009a1db8[];
+extern u8 g_unk009a1a80[];
+extern void *g_unk029dcd58;
+extern void *g_unk029dcd5c;
+extern void *g_unk029dcd60;
+extern void *g_unk029dcd64;
 i32 g_unk029dcd70;
-extern i32 g_unk029dcd68, g_unk029dcd6c, g_unk029dcd74;
-extern i32 g_unk029dcd78, g_unk029dcd7c_shaders, g_unk029dcd80, g_unk029dcd84;
-extern void *g_unk029dcd88, *g_unk029dcd8c, *g_unk029dcd90;
+extern void *g_unk029dcd68;
+extern void *g_unk029dcd6c;
+extern void *g_unk029dcd74;
+extern void *g_unk029dcd78;
+extern void *g_unk029dcd7c_shaders;
+struct Unk6f5590Shaders;
+extern Unk6f5590Shaders *g_unk029dcd80;
+extern void *g_unk029dcd84;
+extern void *g_unk029dcd88;
+extern void *g_unk029dcd8c;
+extern void *g_unk029dcd90;
 extern i32 g_unk029dcd94;
 
 // FUNCTION: LEGOBATMAN 0x006fcc80
 extern "C" void Nu360MtlInit(void) {
-  g_unk029dcd58 = Unk006fc310(2, g_unk00895b70, g_unk00895ca0);
+  (*(i32 *)&g_unk029dcd58) = Unk006fc310(2, g_unk00895b70, g_unk00895ca0);
   if (PCDeviceHardwareVertexProcessingPC > 1) {
-    g_unk029dcd5c = Unk006fc310(2, g_unk00895d50, g_unk00895eb8);
+    (*(i32 *)&g_unk029dcd5c) = Unk006fc310(2, g_unk00895d50, g_unk00895eb8);
   } else {
-    g_unk029dcd5c = Unk006fc310(2, g_unk008960a8, g_unk00896208);
+    (*(i32 *)&g_unk029dcd5c) = Unk006fc310(2, g_unk008960a8, g_unk00896208);
   }
   if (PCDeviceHardwareVertexProcessingPC > 1) {
-    g_unk029dcd60 = Unk006fc310(2, g_unk008962e0, g_unk00896838);
+    (*(i32 *)&g_unk029dcd60) = Unk006fc310(2, g_unk008962e0, g_unk00896838);
   }
-  g_unk029dcd64 = Unk006fc310(2, g_unk008962e0, g_unk00896708);
+  (*(i32 *)&g_unk029dcd64) = Unk006fc310(2, g_unk008962e0, g_unk00896708);
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
-    g_unk029dcd6c = Unk006fc310(2, g_unk00896b98, g_unk00896db8);
-    g_unk029dcd68 = Unk006fc310(2, g_unk00896c48, g_unk00896db8);
+    (*(i32 *)&g_unk029dcd6c) = Unk006fc310(2, g_unk00896b98, g_unk00896db8);
+    (*(i32 *)&g_unk029dcd68) = Unk006fc310(2, g_unk00896c48, g_unk00896db8);
   } else {
-    g_unk029dcd6c = Unk006fc310(2, g_unk00896b98, g_unk00896fd8);
-    g_unk029dcd68 = Unk006fc310(2, g_unk00896c48, g_unk00896fd8);
+    (*(i32 *)&g_unk029dcd6c) = Unk006fc310(2, g_unk00896b98, g_unk00896fd8);
+    (*(i32 *)&g_unk029dcd68) = Unk006fc310(2, g_unk00896c48, g_unk00896fd8);
   }
   g_unk029dcd70 = Unk006fc310(2, g_unk008969a8, g_unk00896a58);
-  g_unk029dcd74 = Unk006fc310(2, g_unk00873458, g_unk00896b08);
-  g_unk029dcd78 = Unk006fc310(2, g_unk00897090, g_unk008971b8);
+  (*(i32 *)&g_unk029dcd74) = Unk006fc310(2, g_unk00873458, g_unk00896b08);
+  (*(i32 *)&g_unk029dcd78) = Unk006fc310(2, g_unk00897090, g_unk008971b8);
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
-    g_unk029dcd7c_shaders = Unk006fc310(2, g_unk008731b8, g_unk008972b0);
-    g_unk029dcd80 = Unk006fc310(2, g_unk008731b8, g_unk008733b0);
+    (*(i32 *)&g_unk029dcd7c_shaders) =
+        Unk006fc310(2, g_unk008731b8, g_unk008972b0);
+    (*(i32 *)&g_unk029dcd80) = Unk006fc310(2, g_unk008731b8, g_unk008733b0);
   }
-  g_unk029dcd84 = Unk006fc310(2, g_unk008974f0, g_unk00897590);
+  (*(i32 *)&g_unk029dcd84) = Unk006fc310(2, g_unk008974f0, g_unk00897590);
   PCDeviceCreateVertexDeclaration(g_unk009a1df8, &g_unk029dcd8c);
   PCDeviceCreateVertexDeclaration(g_unk009a1dd8, &g_unk029dcd88);
   PCDeviceCreateVertexDeclaration(g_unk009a1db8, &g_unk029dcd90);

@@ -922,7 +922,9 @@ i32 Move_CanGrabPair(MvPair *a, MvPair *b);
 i32 FUN_00597080(APIOBJECT_s *first, APIOBJECT_s *second);
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b);
-extern i16 g_unk009364f4, g_unk009364a0, g_unk00936408;
+extern i16 g_unk009364f4;
+extern i16 g_unk009364a0;
+extern i16 g_unk00936408;
 i32 g_unk0096058c = -1;
 extern WORLDINFO_s *WORLD;
 
@@ -985,7 +987,8 @@ f32 g_unk00ac7444;
 f32 g_unk00ac7448;
 // GLOBAL: LEGOBATMAN 0x00ac744c
 struct bolt_s;
-extern bolt_s *g_unk00ac744c;
+struct BOLT_s;
+extern BOLT_s *g_unk00ac744c;
 // GLOBAL: LEGOBATMAN 0x00ac7450
 i32 g_unk00ac7450;
 // GLOBAL: LEGOBATMAN 0x00ac7454
@@ -1207,8 +1210,8 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
   g_unk00ac745c = 0;
   g_unk00ac7464 = NULL;
   g_unk00ac7460 = 0;
-  bolt = (BOLT_s *)g_unk00ac744c;
-  g_unk00ac744c = (bolt_s *)(NULL);
+  bolt = (BOLT_s *)((bolt_s *)g_unk00ac744c);
+  (*(bolt_s **)&g_unk00ac744c) = (bolt_s *)(NULL);
   amplitude = 0.0f;
   if (vertical_scale == 0.0f && (target->p54->p24->flags14c & 0x80000000)) {
     vertical_scale = 2.25f;

@@ -290,7 +290,8 @@ void Flight_C_Reset(WORLDINFO *world) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00960894
-extern FLIGHTWORLD *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005116d0
 void Flight_C_Update(WORLDINFO *world) {
@@ -298,13 +299,13 @@ void Flight_C_Update(WORLDINFO *world) {
   if (FlightData.boss_chopper != NULL &&
       (FlightData.boss_chopper->flags1fc & 0x1000) &&
       FlightData.boss_chopper->current_hp <= 4) {
-    AddVariableShotDebrisEffectTimed1(WORLD->p138->effects->smoke,
-                                      (nuvec_s *)FlightData.boss_chopper->v80,
-                                      0x1e, FRAMETIME, 0, 0, 0);
+    AddVariableShotDebrisEffectTimed1(
+        ((FLIGHTWORLD_s *)WORLD)->p138->effects->smoke,
+        (nuvec_s *)FlightData.boss_chopper->v80, 0x1e, FRAMETIME, 0, 0, 0);
     if (FlightData.boss_chopper->current_hp <= 2)
-      AddVariableShotDebrisEffectTimed1(WORLD->p138->effects->fire,
-                                        (nuvec_s *)FlightData.boss_chopper->v80,
-                                        0x1e, FRAMETIME, 0, 0, 0);
+      AddVariableShotDebrisEffectTimed1(
+          ((FLIGHTWORLD_s *)WORLD)->p138->effects->fire,
+          (nuvec_s *)FlightData.boss_chopper->v80, 0x1e, FRAMETIME, 0, 0, 0);
   }
 }
 
@@ -313,7 +314,7 @@ extern void *g_unk009ca8a8; // the crane level's area
 
 // FUNCTION: LEGOBATMAN 0x005117b0
 i32 TurnOnCraneDirtyHack() {
-  return ((FLIGHTWORLD *)WORLD)->area == g_unk009ca8a8;
+  return ((FLIGHTWORLD *)((FLIGHTWORLD_s *)WORLD))->area == g_unk009ca8a8;
 }
 
 // GLOBAL: LEGOBATMAN 0x00936538

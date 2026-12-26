@@ -6157,8 +6157,12 @@ void Text_MakeScore(u32 score, char *text);
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 static f32 NuSinApprox(i32 angle);
-extern f32 g_unk00965308, g_unk0096530c, g_unk00965310, g_unk00ad7290;
-extern i32 g_unk00965318, g_unk0096531c;
+extern f32 g_unk00965308;
+extern f32 g_unk0096530c;
+extern f32 g_unk00965310;
+extern f32 text3d_width;
+extern i32 g_unk00965318[];
+extern i32 g_unk0096531c;
 // GLOBAL: LEGOBATMAN 0x00965304
 f32 HudCoinAdjustY = -0.006f;
 // GLOBAL: LEGOBATMAN 0x009631d4
@@ -6179,21 +6183,21 @@ void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions,
            green, blue, (u8)(i32)((f64)icon_phase * 128.0));
   i32 angle = (i32)((f64)icon_phase * 16384.0);
   size = g_unk0096530c * scale * NuSinApprox(angle);
-  if ((*(Unk00635e30Obj **)((char *)world + 0x2b04))[g_unk00965318].active !=
-      0) {
-    x = (f32)(-((f64)g_unk00ad7290 * 0.5) - (f64)(g_unk00965310 * scale));
+  if ((*(Unk00635e30Obj **)((char *)world + 0x2b04))[(*(i32 *)&g_unk00965318)]
+          .active != 0) {
+    x = (f32)(-((f64)text3d_width * 0.5) - (f64)(g_unk00965310 * scale));
     if (remember_positions != 0) {
       g_unk00acd9c4[0] = x;
     }
-    DrawPanel3DObject(
-        x, y, 1.0f, size, size, size, 0, 0, 0,
-        (nuhspecial_s *)&(
-            *(Unk00635e30Obj **)((char *)world + 0x2b04))[g_unk00965318],
-        0, 1.0f);
+    DrawPanel3DObject(x, y, 1.0f, size, size, size, 0, 0, 0,
+                      (nuhspecial_s *)&(*(
+                          Unk00635e30Obj **)((char *)world +
+                                             0x2b04))[(*(i32 *)&g_unk00965318)],
+                      0, 1.0f);
   }
   i32 object = g_unk0096531c;
   if ((*(Unk00635e30Obj **)((char *)world + 0x2b04))[object].active != 0) {
-    x = (f32)((f64)(g_unk00965310 * scale) + (f64)g_unk00ad7290 * 0.5);
+    x = (f32)((f64)(g_unk00965310 * scale) + (f64)text3d_width * 0.5);
     if (remember_positions != 0) {
       g_unk00acd9c4[1] = x;
     } else {

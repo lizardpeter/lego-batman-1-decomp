@@ -286,7 +286,9 @@ extern "C" void HintSys_Dismiss(void) {
 
 // from saga-pc legoapi/hint.cpp
 void *g_unk00ac6f00;
-extern i32 g_unk00ac6f20, g_unk00ac6f2c, g_unk00ac6f30;
+extern i32 g_unk00ac6f20;
+extern i32 g_unk00ac6f2c;
+extern i32 g_unk00ac6f30;
 extern u8 g_unk00ac6f29;
 extern f32 g_unk00ac6f34;
 

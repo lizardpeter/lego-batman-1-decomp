@@ -1275,7 +1275,8 @@ void DebrisSetFacing(i32 index, u8 val, i16 rot_x, i16 rot_y) {
 }
 
 extern i32 debinf_count;
-extern DEBRIS_INFO *g_debrisInfo_a28cbc;
+struct debris_info_s;
+extern debris_info_s *effecttypes;
 
 typedef struct DebScale {
   i32 base_effect_index;   // 0x0
@@ -1366,7 +1367,7 @@ extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
         for (i = 1; i < debinf_count; ++i) {
           if (debtab[i] == NULL) {
             result = i;
-            debtab[result] = &g_debrisInfo_a28cbc[result];
+            debtab[result] = &effecttypes[result];
             *debtab[result] = *debtab[effect_index];
             debtab[result]->native_data = NULL;
             for (i = 0; i < 8; ++i) {
@@ -1439,7 +1440,7 @@ i32 FUN_0057c640(i32 effect_index, i32 r, i32 g, i32 b) {
   for (i = 1; i < debinf_count; ++i) {
     if (debtab[i] == NULL) {
       result = i;
-      debtab[i] = &g_debrisInfo_a28cbc[i];
+      debtab[i] = &effecttypes[i];
       *debtab[i] = *debtab[effect_index];
       debtab[i]->native_data = NULL;
       debtab[i]->particle_keys[0] = -1;
@@ -1503,7 +1504,7 @@ extern DEBRISMOMENTUMADJUSTER g_gencodetab_95df20[];
 
 #define DEB5_RETURN()                                                          \
   {                                                                            \
-    g_debrisInfo_a28cbc[effect_index].disabled = 0;                            \
+    effecttypes[effect_index].disabled = 0;                                    \
     return;                                                                    \
   }
 
@@ -2055,7 +2056,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
   DebrisInfoLock(effect_index);
   effect = debtab[effect_index];
   if (effect == NULL) {
-    g_debrisInfo_a28cbc[effect_index].disabled = 0;
+    effecttypes[effect_index].disabled = 0;
     return;
   }
 
@@ -2065,7 +2066,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
   }
   key_index = *handle;
   if (key_index == -1) {
-    g_debrisInfo_a28cbc[effect_index].disabled = 0;
+    effecttypes[effect_index].disabled = 0;
     return;
   }
 
@@ -2145,7 +2146,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
     AddDebrisEffectToStack(debkeydata + key_index);
   }
   debkeydata[key_index].allocation_locked = 0;
-  g_debrisInfo_a28cbc[effect_index].disabled = 0;
+  effecttypes[effect_index].disabled = 0;
 }
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

@@ -86,7 +86,7 @@ extern u8 g_unk0094c0bd;
 // GLOBAL: LEGOBATMAN 0x0094c079
 extern u8 g_unk0094c079;
 // GLOBAL: LEGOBATMAN 0x00ad31c8
-extern i32 g_ncmdshow_00ad31c8;
+extern i32 g_unk00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x0094c070
@@ -665,13 +665,13 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuFileInitEx(hostfs, reboot, eject);
   if (window == NULL) {
     if (show == 0) {
-      g_ncmdshow_00ad31c8 = 0;
+      g_unk00ad31c8 = 0;
     }
-    if (!NuPCCreateWindow(g_unk00ad31c0, g_ncmdshow_00ad31c8, icon)) {
+    if (!NuPCCreateWindow(g_unk00ad31c0, g_unk00ad31c8, icon)) {
       exit(1);
     }
   } else {
-    if (!NuPCCreateWindowFromHWnd(window, g_ncmdshow_00ad31c8)) {
+    if (!NuPCCreateWindowFromHWnd(window, g_unk00ad31c8)) {
       exit(1);
     }
   }

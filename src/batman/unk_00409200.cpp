@@ -84,8 +84,12 @@ void FUN_00409230(char *p) {
   }
 }
 
-extern i32 lever_gizmotype_id, obstacle_gizmotype_id, spinner_gizmotype_id,
-    force_gizmotype_id, grapple_gizmotype_id, techno_gizmotype_id;
+extern i32 lever_gizmotype_id;
+extern i32 obstacle_gizmotype_id;
+extern i32 spinner_gizmotype_id;
+extern i32 force_gizmotype_id;
+extern i32 grapple_gizmotype_id;
+extern i32 techno_gizmotype_id;
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"

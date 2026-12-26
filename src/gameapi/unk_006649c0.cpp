@@ -198,7 +198,9 @@ void FUN_00664e00(char *o) {
   GizmoBlowupAddDefaultExplosionDebris((nuvec_s *)pos);
 }
 
-extern u32 g_unk00ab056c, g_unk00ab0570, g_unk00ab0574;
+extern u32 g_unk00ab056c;
+extern u32 g_unk00ab0570;
+extern u32 g_unk00ab0574;
 void FUN_00643d10(char *obj, f32 *out, f32 offset);
 
 // FUNCTION: LEGOBATMAN 0x00664f90

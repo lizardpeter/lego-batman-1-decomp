@@ -1021,7 +1021,8 @@ i32 g_unk00966474 = -1;
 i32 g_unk00966478 = -1;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x00ad0bd0
 i32 g_unk00ad0bd0;
 
@@ -1103,12 +1104,12 @@ void SetShadowLight(void) {
     view_direction.z = forward_z;
     view_direction.w = 1.0f;
     camera_position = *(nuvec_s *)(game_cam + 0xe8);
-    camera = ((void *)pNuCam);
+    camera = ((void *)((nucamera_s *)pNuCam));
   } else {
     NuVecSub((nuvec_s *)&view_direction, (nuvec_s *)((char *)GameCam + 0x128),
              (nuvec_s *)((char *)GameCam + 0x11c));
     camera_position = *(nuvec_s *)((char *)GameCam + 0x11c);
-    camera = ((void *)pNuCam);
+    camera = ((void *)((nucamera_s *)pNuCam));
   }
   NuVecNorm((nuvec_s *)&view_direction, (nuvec_s *)&view_direction);
   view_direction.w = 1.0f;
@@ -1119,7 +1120,7 @@ void SetShadowLight(void) {
   NuPowCached(weight32, g_unk00965940);
   f32 splits[3];
   if (((i32)g_unk00acb71c) != 0) {
-    splits[0] = *(f32 *)((char *)((void *)pNuCam) + 0x4c);
+    splits[0] = *(f32 *)((char *)((void *)((nucamera_s *)pNuCam)) + 0x4c);
     splits[1] = SHADOW_WORLD->shadow_editor->distance20;
   } else {
     splits[0] = g_unk0096593c;

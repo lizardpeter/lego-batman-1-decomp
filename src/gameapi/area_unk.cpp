@@ -785,7 +785,7 @@ Part8380 *FUN_005f7d90(void *owner, nuvec_s *position, f32 radius, u32 flags,
 extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x009623a0
 static i32 g_unk009623a0 = 30;
-extern u16 temp_zrot;
+extern i16 temp_zrot;
 extern u16 temp_xrot;
 extern f32 AreaPickupScale;
 extern f32 AreaPickupGravity;
@@ -803,7 +803,7 @@ void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale) {
                      ((g_unk009623a0 << 16) / 360));
     x_random = (u16)(qrand() / (65535 / ((spread << 16) / 360) + 1) -
                      ((g_unk009623a0 << 16) / 360));
-    NuVecRotateZ(out, out, (u16)(z_random + temp_zrot));
+    NuVecRotateZ(out, out, (u16)(z_random + ((u16)temp_zrot)));
     NuVecRotateX(out, out, (u16)(x_random + temp_xrot));
     NuVecScale(out, out, scale);
   } else {

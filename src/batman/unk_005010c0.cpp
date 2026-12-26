@@ -35,7 +35,10 @@ struct Slot005010c0 {
   char pad44[4];
   i32 v48[3];
 };
-extern f32 v001, g_unk0095fd30, g_unk0095fd34;
+struct nuvec_s;
+extern nuvec_s v001;
+extern f32 g_unk0095fd30;
+extern f32 g_unk0095fd34;
 Slot005010c0 *g_unk009ce750;
 int g_unk009ce754;
 
@@ -44,7 +47,8 @@ struct World00501100 {
   void *scn140;
 };
 typedef Slot005010c0 Obj00501100;
-extern i32 g_unk009ce758, g_unk009ce75c;
+extern i32 g_unk009ce758;
+extern i32 g_unk009ce75c;
 extern i32 g_unk0085e0b0;
 // FUNCTION: LEGOBATMAN 0x00500ee0
 static i16 NuASin(f32 sin);
@@ -132,7 +136,7 @@ void FUN_00501100(World00501100 *world) {
 
 // FUNCTION: LEGOBATMAN 0x00501270
 void FUN_00501270(void) {
-  nuvec_s v = *(nuvec_s *)&v001;
+  nuvec_s v = *(nuvec_s *)(f32 *)&v001;
   if (NuSpecialExistsFn((nuhspecial_s *)&g_unk009ce754)) {
     NuVecMtxRotate(&v, &v,
                    (numtx_s *)NuSpecialGetMtx((nuhspecial_s *)&g_unk009ce754));
