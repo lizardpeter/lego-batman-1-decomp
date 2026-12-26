@@ -421,9 +421,9 @@ extern u16 *g_unk00966a78;
 // GLOBAL: LEGOBATMAN 0x00966a7c
 f32 g_unk00966a7c = 0.004f;
 // GLOBAL: LEGOBATMAN 0x0096661c
-extern i32 g_unk0096661c;
+i32 g_unk0096661c = -1;
 // GLOBAL: LEGOBATMAN 0x00969604
-extern nuvec_s g_unk00969604;
+nuvec_s g_unk00969604 = {0.0f, 1.0f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x009696f0
 extern numtx_s numtx_identity;
 // GLOBAL: LEGOBATMAN 0x00961a88
@@ -793,9 +793,9 @@ void Unk005cf920(char *obj);
 // GLOBAL: LEGOBATMAN 0x00961a7c
 extern i16 g_unk00961a7c;
 // GLOBAL: LEGOBATMAN 0x00961a80
-extern i16 g_unk00961a80;
+i16 g_unk00961a80 = -1;
 // GLOBAL: LEGOBATMAN 0x00961a84
-extern i16 g_unk00961a84;
+i16 g_unk00961a84 = -1;
 // GLOBAL: LEGOBATMAN 0x00966a80
 i32 g_unk00966a80 = 60;
 // GLOBAL: LEGOBATMAN 0x00851120

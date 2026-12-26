@@ -739,7 +739,7 @@ struct ShaderManagerHLSL {
 };
 
 struct ShaderManagerHLSL;
-extern ShaderManagerHLSL *PCShaderSlots;
+ShaderManagerHLSL *PCShaderSlots;
 
 // FUNCTION: LEGOBATMAN 0x00692c20
 void Unk_00692c20(void) {}
@@ -864,7 +864,7 @@ void ShaderSlotsRetr::BindShader(Unk00692f20Slot *slot) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00969f00
-extern f32 g_unk00969f00;
+f32 g_unk00969f00 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x00692ec0
 void Unk_00692ec0(f32 value) { g_unk00969f00 = value; }

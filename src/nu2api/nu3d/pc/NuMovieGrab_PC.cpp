@@ -942,7 +942,7 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride);
 extern "C" void PCDeviceDrawPrimitive(i32 type, u32 start, u32 count);
 struct MovieVB;
-extern MovieVB *g_unk029dcc30_vb;
+MovieVB *g_unk029dcc30_vb;
 
 extern MovieVB *g_unk029dcc30_vb;
 
@@ -1171,7 +1171,7 @@ struct Unk6eac90Obj {
   u8 disabled;
 };
 extern i32 g_shadowMethod;
-extern i32 g_unk009a727c;
+i32 g_unk009a727c = 1;
 
 // FUNCTION: LEGOBATMAN 0x006eac90
 void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
@@ -1846,9 +1846,9 @@ void FUN_006eb8a0(void) { FUN_006eb840((char *)&DAT_00b102c8); }
 // GLOBAL: LEGOBATMAN 0x029960d0
 extern NUMTX RndrStateTransform;
 // GLOBAL: LEGOBATMAN 0x00b05940
-extern NUMTX RndrStateScaledTransform;
+NUMTX RndrStateScaledTransform;
 // GLOBAL: LEGOBATMAN 0x009a1958
-extern f32 RndrStateTransformScale;
+f32 RndrStateTransformScale = 1.0f;
 extern i32 g_i00b10514, g_i00b10518;
 
 // GLOBAL: LEGOBATMAN 0x00b102c8

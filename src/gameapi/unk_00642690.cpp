@@ -25,6 +25,9 @@
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00966720
+i32 g_unk00966720 = 1;
+
 // FUNCTION: LEGOBATMAN 0x00642690
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x006426b0
@@ -145,7 +148,7 @@ Unk00ad1080 *SuperCarry_FindCoopCarryByObj(GameObject_s *key) {
   return 0;
 }
 
-extern i32 (*CanSuperCarryFn)(char *);
+i32 (*CanSuperCarryFn)(char *);
 
 struct Unk00642b70Slot {
   u8 active;
@@ -245,7 +248,7 @@ u32 FUN_00642c00(char *obj, void *special, u16 target, f32 *out, f32 *out2,
 }
 
 extern f32 g_unk009ca98c;
-extern i32 g_unk00ad10a4;
+i32 g_unk00ad10a4;
 extern u32 ClimbTypes[][7];
 extern "C" void NewTerrPlatformsOff(void);
 extern "C" i32 ShadowInfo(void);
@@ -451,7 +454,7 @@ void FUN_00643460(char *obj) {
   }
 }
 
-extern f32 EShadY;
+f32 EShadY;
 struct Unk005c2250TerLayer;
 extern Unk005c2250TerLayer g_unk0096274c[];
 
@@ -496,7 +499,7 @@ extern u16 g_unk00966758;
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
 // GLOBAL: LEGOBATMAN 0x0096671c
-extern i32 g_unk0096671c;
+i32 g_unk0096671c = 1;
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;

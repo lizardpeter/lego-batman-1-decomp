@@ -133,7 +133,7 @@ struct FzObj {
   char pad5c[0x80 - 0x5c];
   nuvec_s v80;
 };
-extern i8 g_unk009ce749;
+signed char g_unk009ce749;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x009451c8
@@ -302,7 +302,7 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x009ce749
 extern i8 g_unk009ce749;
 // GLOBAL: LEGOBATMAN 0x009ce74a
-extern i8 g_unk009ce74a;
+signed char g_unk009ce74a;
 
 // GLOBAL: LEGOBATMAN 0x00936440
 extern u16 g_unk00936440;

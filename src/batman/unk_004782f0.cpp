@@ -442,7 +442,7 @@ extern f32 g_unk00966b50;
 // GLOBAL: LEGOBATMAN 0x009cca78
 extern f32 CoinTotalScale;
 // GLOBAL: LEGOBATMAN 0x009cd904
-extern i16 g_unk009cd904;
+i16 g_unk009cd904;
 // GLOBAL: LEGOBATMAN 0x009c61fc
 static u16 g_unk009c61fc;
 // GLOBAL: LEGOBATMAN 0x00a957f8
@@ -1667,7 +1667,7 @@ void FUN_0047c3c0(i32 unused, Unk0047c3c0Obj *obj) {
 // GLOBAL: LEGOBATMAN 0x00ad1270
 extern i32 g_unk00ad1270;
 // GLOBAL: LEGOBATMAN 0x009c6230
-extern i32 g_unk009c6230;
+i32 g_unk009c6230;
 
 // FUNCTION: LEGOBATMAN 0x0047c410
 void FUN_0047c410(Unk0047a600Stage *stage, StatusPacket64 *packet, f32 dt) {

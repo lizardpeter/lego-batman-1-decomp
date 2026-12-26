@@ -364,7 +364,7 @@ char *Rail_GetPoiMtx(List00632740 *list, i32 index, i32 side) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00966644
-extern i32 g_unk00966644;
+i32 g_unk00966644 = -1;
 struct Rail00632800Ent {
   char pad[0xa7c];
   f32 f7c;
@@ -647,7 +647,7 @@ f32 g_unk00965200 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x00acd99c
-extern f32 g_unk00acd99c;
+f32 g_unk00acd99c;
 
 // FUNCTION: LEGOBATMAN 0x00633360
 void FUN_00633360(List006326a0 *list, nuvec_s *a, nuvec_s *pos, char **objs,

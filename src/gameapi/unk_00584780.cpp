@@ -435,7 +435,7 @@ f32 partglobaltime;
 void FUN_00583f20(void) { partglobaltime = 0.0f; }
 
 PART_s *Part;
-extern i32 MAXPARTS;
+i32 MAXPARTS = 32;
 
 i32 g_unk0095e14c = -1;
 

@@ -161,7 +161,7 @@ struct FadeSpecial {
   void *b;
   void *special;
 };
-extern i32 NuFadeObjEnabled;
+i32 NuFadeObjEnabled = 1;
 FadeGrpView *NuFadeObjCurGrp;
 extern f32 FadeCamX, FadeCamY, FadeCamZ;
 

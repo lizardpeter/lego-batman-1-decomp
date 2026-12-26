@@ -427,9 +427,9 @@ i32 g_unk00acb844;
 // GLOBAL: LEGOBATMAN 0x00963cc8
 i32 drawcharicon_i_panel = -1;
 // GLOBAL: LEGOBATMAN 0x009631b4
-extern i32 g_unk009631b4;
+i32 g_unk009631b4 = -1;
 // GLOBAL: LEGOBATMAN 0x009631b8
-extern i32 g_unk009631b8;
+i32 g_unk009631b8 = -1;
 
 // FUNCTION: LEGOBATMAN 0x0061f8f0
 void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,

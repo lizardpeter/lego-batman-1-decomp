@@ -132,9 +132,8 @@ struct CutRigidInst_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad75b4
-extern void (*g_cutsceneCallback_ad75b4)(CutRigid_s *rigid,
-                                         nuhspecial_s *special,
-                                         numtx_s *matrix);
+void (*g_cutsceneCallback_ad75b4)(CutRigid_s *rigid, nuhspecial_s *special,
+                                  numtx_s *matrix);
 // GLOBAL: LEGOBATMAN 0x00ad75b0
 extern void (*g_unk00ad75b0)(CutRigid_s *rigid, numtx_s *matrix);
 
@@ -701,7 +700,7 @@ extern i32 g_unk00ad7580;
 // GLOBAL: LEGOBATMAN 0x00ad75c0
 extern void (*g_unk00ad75c0)(CutUpdateInst_s *instance);
 extern CutUpdateInst_s *g_cutSceneLoadingInstance_ad7578;
-extern i32 g_unk0099f174;
+i32 g_unk0099f174 = 2;
 extern i32 g_unk0099f178;
 extern i32 g_unk0099f17c;
 extern i32 g_unk0099f180;

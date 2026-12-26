@@ -39,6 +39,9 @@
 #include "unk_0066ddd0_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00960a28
+i32 g_unk00960a28 = 7;
+
 // FUNCTION: LEGOBATMAN 0x005caa40
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005caa60
@@ -137,7 +140,7 @@ typedef struct GIZBUILDITPROGRESS_s {
 // GLOBAL: LEGOBATMAN 0x009604c8
 extern i32 g_unk009604c8; // the build-it special move
 // GLOBAL: LEGOBATMAN 0x00abe218
-extern void (*GizBuildIt_FinishFn)(GIZBUILDIT_s *buildit);
+void (*GizBuildIt_FinishFn)(GIZBUILDIT_s *buildit);
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 i32 Player_HasFastBuild(GameObject_s *player);
@@ -194,8 +197,8 @@ static GameObject_s *BuildItFindActiveBuilder(GIZBUILDIT_s *buildit) {
 
 extern "C" {}
 // GLOBAL: LEGOBATMAN 0x00abe208
-extern i32 (*GizBuildit_AutoBuildPosFn)(void *context, nuvec_s *position,
-                                        nuvec_s *result, u16 *angle);
+i32 (*GizBuildit_AutoBuildPosFn)(void *context, nuvec_s *position,
+                                 nuvec_s *result, u16 *angle);
 
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s v010;
@@ -976,8 +979,7 @@ i32 FUN_005cc900(Unk5cc900Obj *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00abe214
-extern void (*g_unk00abe214)(WORLDINFO_s *world, GIZBUILDIT_s *buildit,
-                             i32 reflect);
+void (*g_unk00abe214)(WORLDINFO_s *world, GIZBUILDIT_s *buildit, i32 reflect);
 
 // FUNCTION: LEGOBATMAN 0x005cca60
 void GizBuildIts_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
@@ -1496,11 +1498,11 @@ extern i32 g_unk00960da4; // the build-it hint
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 g_unk0095f730; // special button
 // GLOBAL: LEGOBATMAN 0x00960a24
-extern f32 GIZBUILDITWOBBLEJUMPHEIGHT;
+f32 GIZBUILDITWOBBLEJUMPHEIGHT = 0.05f;
 // GLOBAL: LEGOBATMAN 0x00abe204
 f32 BuilditHopSfxWait;
 // GLOBAL: LEGOBATMAN 0x00abe20c
-extern void (*g_unk00abe20c)(GIZBUILDIT_s *buildit);
+void (*g_unk00abe20c)(GIZBUILDIT_s *buildit);
 
 // A set piece with its running animation (Unk5ccee0Part with the special).
 struct BuildItAnimPiece {
@@ -1903,10 +1905,10 @@ struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00961944
-extern i16 g_unk00961944; // build animation
+i16 g_unk00961944 = -1; // build animation
 // GLOBAL: LEGOBATMAN 0x00abe210
-extern i32 (*GizBuildIt_CanStartBuildingFn)(GIZBUILDIT_s *buildit,
-                                            GameObject_s *player);
+i32 (*GizBuildIt_CanStartBuildingFn)(GIZBUILDIT_s *buildit,
+                                     GameObject_s *player);
 
 struct ANIMPACKET_s;
 

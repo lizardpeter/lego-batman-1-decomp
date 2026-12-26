@@ -21,6 +21,9 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
+
+// GLOBAL: LEGOBATMAN 0x009e818c
+i32 numtoruscolldata;
 typedef struct debris_info_s debinftype;
 
 // from saga legoapi/render/fx/game_deb.cpp
@@ -323,7 +326,7 @@ struct TorusCollData {
   u32 flags;
 };
 struct DebCollEntry;
-extern DebCollEntry *toruscolldata;
+DebCollEntry *toruscolldata;
 // FUNCTION: LEGOBATMAN 0x00560530
 // from saga-pc gameapi/gameliball.cpp
 i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
@@ -433,7 +436,7 @@ struct SphereCollEntry {
   u32 flags;
 };
 struct DebCollEntry;
-extern DebCollEntry *spherecolldata;
+DebCollEntry *spherecolldata;
 
 // FUNCTION: LEGOBATMAN 0x00560870
 i32 DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
@@ -888,7 +891,7 @@ struct EdSlotAt561450 {
   char pad4[0x2d4 - 4];
 };
 struct edanim_param_s;
-extern edanim_param_s AnimParams[64];
+edanim_param_s AnimParams[64];
 // GLOBAL: LEGOBATMAN 0x00a0f878
 extern i32 edanim_next_param;
 

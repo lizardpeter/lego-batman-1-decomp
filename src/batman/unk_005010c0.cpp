@@ -231,19 +231,19 @@ extern i16 g_unk009363fc;
 // GLOBAL: LEGOBATMAN 0x00936564
 extern u16 g_unk00936564;
 // GLOBAL: LEGOBATMAN 0x009ce780
-extern u8 g_unk009ce780;
+u8 g_unk009ce780;
 // GLOBAL: LEGOBATMAN 0x009ce74c
-extern u8 g_unk009ce74c;
+u8 g_unk009ce74c;
 // GLOBAL: LEGOBATMAN 0x009ce74d
-extern u8 g_unk009ce74d;
+u8 g_unk009ce74d;
 // GLOBAL: LEGOBATMAN 0x009ce74e
-extern u8 g_unk009ce74e;
+u8 g_unk009ce74e;
 // GLOBAL: LEGOBATMAN 0x009ce74f
-extern u8 g_unk009ce74f;
+u8 g_unk009ce74f;
 // GLOBAL: LEGOBATMAN 0x009ce760
-extern i32 g_aabGhostCount;
+i32 g_aabGhostCount;
 // GLOBAL: LEGOBATMAN 0x009ce764
-extern Unk005014a0Obj *g_aabGhosts[7];
+Unk005014a0Obj *g_aabGhosts[7];
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 

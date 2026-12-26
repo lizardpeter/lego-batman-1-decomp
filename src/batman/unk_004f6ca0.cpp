@@ -775,7 +775,7 @@ extern i32 g_unk00a28b4c, NOMUSIC;
 extern f32 FRAMETIME;
 f32 g_unk009cd0b4;
 #include "../gameapi/gamepads_unk.h"
-extern volatile i32 g_unk00944098;
+volatile i32 g_unk00944098 = 1;
 extern void rtlFrameUpdate(f32 frame_time);
 extern void FUN_006d1e40(i32 a, i32 b, f32 c);
 extern i32 instNuGCutSceneIsFinished(void *cutscene);
@@ -1045,7 +1045,7 @@ struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern APIDEBRISSYS_s *perm_debrissys;
 // GLOBAL: LEGOBATMAN 0x009622f8
-extern i32 g_unk009622f8;
+i32 g_unk009622f8 = -1;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00935c04
@@ -1150,8 +1150,8 @@ void LoadPerm1(void) {
 }
 
 extern nugscn_s *g_unk00a958b4;
-extern char *g_unk00940f38;
-extern char *g_unk0093837c;
+char *g_unk00940f38 = "mem_card";
+char *g_unk0093837c = "save_icon";
 
 // FUNCTION: LEGOBATMAN 0x004f67d0
 void LoadPermLoadSaveIconScene(void) {
@@ -1757,7 +1757,7 @@ extern i32 g_unk00a94750;
 // GLOBAL: LEGOBATMAN 0x0096595c
 extern f32 g_unk0096595c;
 // GLOBAL: LEGOBATMAN 0x00acd808
-extern SPECIALMOVEFIXUP_s *g_unk00acd808;
+SPECIALMOVEFIXUP_s *g_unk00acd808;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
 // GLOBAL: LEGOBATMAN 0x00aca8a4
@@ -2318,7 +2318,7 @@ extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ad341c
 extern i32 saveload_status;
 // GLOBAL: LEGOBATMAN 0x00a9601c
-extern f32 g_unk00a9601c;
+f32 g_unk00a9601c;
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00936f04

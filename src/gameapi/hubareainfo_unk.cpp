@@ -267,11 +267,11 @@ extern AREADATA_s *ADataList;
 // GLOBAL: LEGOBATMAN 0x00963898
 i32 last_hub_area = -1;
 // GLOBAL: LEGOBATMAN 0x00963894
-extern i32 hub_new_level;
+i32 hub_new_level = -1;
 // GLOBAL: LEGOBATMAN 0x009630b4
-extern i32 g_unk009630b4; // door menu for bonus areas
+i32 g_unk009630b4 = -1; // door menu for bonus areas
 // GLOBAL: LEGOBATMAN 0x009630b8
-extern i32 g_unk009630b8; // door menu otherwise
+i32 g_unk009630b8 = -1; // door menu otherwise
 // GLOBAL: LEGOBATMAN 0x00acb6ac
 extern f32 HubAreaTime;
 // GLOBAL: LEGOBATMAN 0x00acb6a4
@@ -357,7 +357,7 @@ u32 Hub_CanStartMenu(u32 mask, u32 *out) {
   return players;
 }
 
-extern HUBEPISODEINFO *g_unk00acb6c8; // current hub episode (worldmap_unk.cpp)
+HUBEPISODEINFO *g_unk00acb6c8; // current hub episode (worldmap_unk.cpp)
 
 // FUNCTION: LEGOBATMAN 0x00618690
 i32 Hub_GetSelectAreaCamPos(nuvec_s *start, nuvec_s *next) {

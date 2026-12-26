@@ -1803,9 +1803,9 @@ extern i32 g_unk00960480;
 // GLOBAL: LEGOBATMAN 0x0096047c
 extern i32 g_unk0096047c;
 // GLOBAL: LEGOBATMAN 0x009618dc
-extern i16 g_unk009618dc;
+i16 g_unk009618dc = -1;
 // GLOBAL: LEGOBATMAN 0x009612e4
-extern f32 Unk009612e4;
+f32 Unk009612e4 = 8.0f;
 // GLOBAL: LEGOBATMAN 0x00aa0560
 extern u16 temp_xrot;
 struct BOLT_s;

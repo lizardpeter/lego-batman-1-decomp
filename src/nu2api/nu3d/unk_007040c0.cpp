@@ -35,7 +35,7 @@ extern u16 cubeEdgeIndices[12][2];
 // GLOBAL: LEGOBATMAN 0x00897b90
 extern i32 cubeEdgeTopologies[12][2];
 // GLOBAL: LEGOBATMAN 0x009a76c8
-extern f32 PostShadowPlaneExtrusion;
+f32 PostShadowPlaneExtrusion = 120.0f;
 
 static void OccluderVecSub(NUVEC &difference, const NUVEC &a, const NUVEC &b) {
   difference.x = a.x - b.x;
@@ -123,7 +123,7 @@ struct Obj_007040d0 {
   i32 v;
 };
 struct NuPostFilterGen;
-extern NuPostFilterGen *g_unk029f3e1c;
+NuPostFilterGen *g_unk029f3e1c;
 
 // FUNCTION: LEGOBATMAN 0x007040d0
 void SetUnk029f3e1c_v(i32 v) {
@@ -1483,7 +1483,7 @@ extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count);
 
 // GLOBAL: LEGOBATMAN 0x009a2348
-extern i32 g_unk009a2348;
+i32 g_unk009a2348 = 10;
 // GLOBAL: LEGOBATMAN 0x0094c0a8
 extern i32 g_unk0094c0a8;
 // GLOBAL: LEGOBATMAN 0x009d10c4
@@ -3172,7 +3172,7 @@ void NuShadowSlotAdd(ShadowSlotView *slot, int value) {
   }
 }
 
-extern unsigned char g_dynamicLightsInit;
+unsigned char g_dynamicLightsInit;
 
 // FUNCTION: LEGOBATMAN 0x0072afd0
 Cam00705500 *NuDynamicLightAlloc(void) {
@@ -3196,9 +3196,9 @@ Cam00705500 *NuDynamicLightAlloc(void) {
 // GLOBAL: LEGOBATMAN 0x00adf718
 extern i32 g_unk00adf718;
 // GLOBAL: LEGOBATMAN 0x009a782c
-extern f32 g_unk009a782c;
+f32 g_unk009a782c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009a7828
-extern f32 g_unk009a7828;
+f32 g_unk009a7828 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00898390
 extern NUMTX g_unk00898390;
 

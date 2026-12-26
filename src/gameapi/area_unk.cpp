@@ -198,7 +198,7 @@ struct EXPLOSION {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca018
-extern EXPLOSION Explosion[8];
+EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca1d8
 i32 i_explosion;
 
@@ -655,7 +655,7 @@ void AddPartDebris(PARTDEBRISSYS *sys, i32 index, NUVEC *position) {
 }
 
 extern nuvec_s g_unk009c59e4;
-extern f32 g_unk009622fc;
+f32 g_unk009622fc = 10.0f;
 f32 brickimpactwait;
 i32 FUN_0073c990(f32 v);
 
@@ -1997,7 +1997,7 @@ struct AreaSaveView5fcbd0 {
 };
 
 struct AREASAVE_s;
-extern AREASAVE_s *Game_AreaSave;
+AREASAVE_s *Game_AreaSave;
 
 struct AreaPosView5fc4d0 {
   char pad0[8];

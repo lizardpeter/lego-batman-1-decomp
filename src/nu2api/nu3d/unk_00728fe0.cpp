@@ -43,7 +43,7 @@ extern void *g_nutex_029dcbec;
 extern void *g_nutex_029dcbf0;
 
 // GLOBAL: LEGOBATMAN 0x009a22e0
-extern f32 g_unk009a22e0;
+f32 g_unk009a22e0 = 100000.0f;
 // GLOBAL: LEGOBATMAN 0x009a779c
 f32 g_unk009a779c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x029f3e2c
@@ -694,7 +694,7 @@ extern NuPostFilterGen *g_unk029f3e14;
 extern NuPostFilterGen *g_unk029f3e18;
 extern NuPostFilterGen *g_unk029f3e1c;
 extern NuPostFilterGen *g_unk029f3e20;
-extern NuPostFilterGen *g_unk029f3e24;
+NuPostFilterGen *g_unk029f3e24;
 extern u32 g_unk029f464c;
 // GLOBAL: LEGOBATMAN 0x029f4654
 extern u32 g_unk029f4654;
@@ -759,7 +759,7 @@ void NuTexSetViewport(int x, int y, int w, int h);
 // GLOBAL: LEGOBATMAN 0x029f3e44
 extern Unk006fe540Shaders *g_unk029f3e44;
 // GLOBAL: LEGOBATMAN 0x02a10c60
-extern f32 g_unk02a10c60;
+f32 g_unk02a10c60;
 
 // from saga-pc nu2api/nu3d_includes.cpp (PostBlurGaussianChain)
 // FUNCTION: LEGOBATMAN 0x007296c0

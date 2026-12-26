@@ -228,7 +228,7 @@ struct SPECIALMOVEFIXUP_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00acd804
-extern i32 SpecialMoveCount;
+i32 SpecialMoveCount;
 
 // FUNCTION: LEGOBATMAN 0x0062e360
 void SpecialMoves_Configure(char *filename, variptr_u *buffer,
@@ -869,8 +869,8 @@ i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type) {
   return -1;
 }
 
-extern i32 g_unk0096561c;
-extern f32 g_unk00965620;
+i32 g_unk0096561c = 10;
+f32 g_unk00965620 = 2.0f;
 extern i32 g_unk00ac745c;
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
@@ -884,7 +884,7 @@ extern i32 g_unk00960ea4;
 // GLOBAL: LEGOBATMAN 0x00960ea8
 extern i32 g_unk00960ea8;
 // GLOBAL: LEGOBATMAN 0x00964fb4
-extern f32 g_unk00964fb4;
+f32 g_unk00964fb4 = 8.0f;
 void SetWeaponIn(GameObject_s *object);
 void Hint_SetComplete(i32 id);
 
@@ -1371,14 +1371,14 @@ extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x00960578
 extern i32 g_unk00960578;
 // GLOBAL: LEGOBATMAN 0x00965608
-extern f32 g_unk00965608;
+f32 g_unk00965608 = 0.3f;
 // GLOBAL: LEGOBATMAN 0x00965614
-extern f32 g_unk00965614;
+f32 g_unk00965614 = 1.25f;
 // GLOBAL: LEGOBATMAN 0x00850fb4
 extern f32 g_unk00850fb4;
 extern i32 LEGOCONTEXT_SPECIALMOVE2;
 // GLOBAL: LEGOBATMAN 0x00965604
-extern f32 PUNCHGAP;
+f32 PUNCHGAP = 0.3f;
 
 // FUNCTION: LEGOBATMAN 0x006308f0
 // Exact, but this spelling is a guess: `flag` and the two equal arms make `a`

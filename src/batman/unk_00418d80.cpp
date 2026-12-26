@@ -467,7 +467,7 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00ab0938
 extern i32 g_unk00ab0938;
 // GLOBAL: LEGOBATMAN 0x00ab3998
-extern i32 (*g_unk00ab3998)(void *obj);
+i32 (*g_unk00ab3998)(void *obj);
 // GLOBAL: LEGOBATMAN 0x00a9602c
 extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00a97d70
@@ -809,19 +809,19 @@ extern Unk41a080ViewCam g_unk00936168v;
 
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00936144
-extern f32 g_unk00936144;
+f32 g_unk00936144 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00936148
-extern f32 g_unk00936148;
+f32 g_unk00936148 = 0.95f;
 // GLOBAL: LEGOBATMAN 0x0093614c
-extern NUVEC g_unk0093614c;
+NUVEC g_unk0093614c = {12.0f, 22.5f, -12.0f};
 // GLOBAL: LEGOBATMAN 0x00936158
-extern f32 g_unk00936158;
+f32 g_unk00936158 = 51.0f;
 // GLOBAL: LEGOBATMAN 0x0093615c
-extern f32 g_unk0093615c;
+f32 g_unk0093615c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00936160
 i32 movegamecamera_forcesock = -1;
 // GLOBAL: LEGOBATMAN 0x00936164
-extern f32 g_unk00936164;
+f32 g_unk00936164 = 0.005f;
 // GLOBAL: LEGOBATMAN 0x0095f724
 extern u32 g_unk0095f724;
 // GLOBAL: LEGOBATMAN 0x0095f728
@@ -864,7 +864,7 @@ extern i32 NewMode;
 // GLOBAL: LEGOBATMAN 0x009c9718
 extern f32 *g_unk009c9718;
 // GLOBAL: LEGOBATMAN 0x009cb344
-extern i32 g_unk009cb344;
+i32 g_unk009cb344;
 // GLOBAL: LEGOBATMAN 0x00a95fa4
 extern f32 g_unk00a95fa4;
 struct numtx_s;

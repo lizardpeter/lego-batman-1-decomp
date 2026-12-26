@@ -301,7 +301,7 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
   }
 }
 
-extern i32 g_unk00960a3c;
+i32 g_unk00960a3c = -1;
 extern i32 dig_gizmotype_id;
 struct GameObject_s;
 extern GameObject_s *Player[8];

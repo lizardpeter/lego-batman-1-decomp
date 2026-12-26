@@ -567,7 +567,7 @@ extern i32 freeDmaDebType;
 // GLOBAL: LEGOBATMAN 0x00a28c6c
 extern i32 debris_suspended;
 // GLOBAL: LEGOBATMAN 0x00a0f880
-extern NUMTX xzfacingmtx;
+NUMTX xzfacingmtx;
 // GLOBAL: LEGOBATMAN 0x00a28b14
 extern DEBRIS_RENDER_CHUNK *ParticleChunkToRender;
 // GLOBAL: LEGOBATMAN 0x009e89b0
@@ -2634,7 +2634,7 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
 // GLOBAL: LEGOBATMAN 0x009c5a00
 extern i32 g_unk009c5a00;
 // GLOBAL: LEGOBATMAN 0x00968c74
-extern f32 g_unk00968c74;
+f32 g_unk00968c74 = 4.0f;
 
 // FUNCTION: LEGOBATMAN 0x00679ca0
 void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,

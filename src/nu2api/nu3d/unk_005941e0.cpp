@@ -192,7 +192,7 @@ u8 g_unk00a94029; // video resources restored
 // GLOBAL: LEGOBATMAN 0x00a9402a
 static u8 g_unk00a9402a; // paused while inactive
 // GLOBAL: LEGOBATMAN 0x00a94030
-extern NuFmvStreamPCBink g_unk00a94030[2]; // the PC FMV streams
+NuFmvStreamPCBink g_unk00a94030[2]; // the PC FMV streams
 
 // GLOBAL: LEGOBATMAN 0x0095e6c0
 i32 NuFmvStreamPCBink::ms_OpenCriticalSection = -1;

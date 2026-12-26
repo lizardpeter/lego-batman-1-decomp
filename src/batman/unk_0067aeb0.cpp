@@ -13,6 +13,12 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/pc/nufile_pc_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad342c
+i32 saveload_savepresent;
+
+// GLOBAL: LEGOBATMAN 0x00ad341c
+i32 saveload_status;
+
 // FUNCTION: LEGOBATMAN 0x0067aeb0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -333,7 +339,7 @@ extern char g_saveGameName[];
 // GLOBAL: LEGOBATMAN 0x00ad3408
 extern i32 saveload_slotid;
 // GLOBAL: LEGOBATMAN 0x0096901c
-extern i32 saveload_autosave;
+i32 saveload_autosave = -1;
 
 // FUNCTION: LEGOBATMAN 0x0067b6d0
 void SaveGame_SetSlotName(i32 slot) {

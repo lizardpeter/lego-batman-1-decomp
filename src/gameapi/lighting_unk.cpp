@@ -241,7 +241,7 @@ struct nuvec_s;
 extern nuvec_s nuvec_zero;
 
 struct nuvec_s;
-extern nuvec_s LightingUnitDirection;
+nuvec_s LightingUnitDirection = {1.0f, 0.0f, 0.0f};
 
 extern char LevelLightingData[];
 extern f32 LevelLightingAmbient[3];
@@ -321,7 +321,8 @@ void SetLevelLights(void *set, f32 scale) {
 
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x009657e8
-extern nuvec_s PanelLightingColours[3];
+nuvec_s PanelLightingColours[3] = {
+    {1.0f, 0.5f, 0.5f}, {0.5f, 1.0f, 0.5f}, {0.5f, 0.5f, 1.0f}};
 // GLOBAL: LEGOBATMAN 0x0096580c
 extern NUVEC g_unk0096580c;
 // GLOBAL: LEGOBATMAN 0x00965818
@@ -665,7 +666,7 @@ i32 g_unk00965850 = 1;
 // GLOBAL: LEGOBATMAN 0x0096583c
 i32 g_unk0096583c = 1;
 // GLOBAL: LEGOBATMAN 0x009657e0
-extern f32 g_unk009657e0;
+f32 g_unk009657e0 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x0063e9b0
 extern "C" void FUN_0063e9b0(Unk63e9b0Owner *object) {
@@ -2023,8 +2024,8 @@ struct SCSlot {
   char pad14[0xc];
 };
 extern SCSlot g_unk00ad1080[1];
-extern i16 g_unk0096197c;
-extern i16 LEGOACT_SUPERCARRY_IDLE;
+i16 g_unk0096197c = -1;
+i16 LEGOACT_SUPERCARRY_IDLE = -1;
 struct Slot00ad1080;
 Slot00ad1080 *Unk_00642ac0(void *p);
 extern GameObject_s *player;
@@ -2145,7 +2146,7 @@ u16 SeekRot(u16 current, u16 target, f32 rate);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 
 // GLOBAL: LEGOBATMAN 0x00961984
-extern i16 LEGOACT_SUPERCARRY_WALK;
+i16 LEGOACT_SUPERCARRY_WALK = -1;
 
 #include "gamepads_unk.h"
 

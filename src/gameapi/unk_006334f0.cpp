@@ -103,7 +103,7 @@ typedef struct GIZMOPICKUPPROGRESS_s {
 } GIZMOPICKUPPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00965300
-extern char *GizmoPickup_OutputName;
+char *GizmoPickup_OutputName = "Collected";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
@@ -128,7 +128,7 @@ struct PickV {
   PickV1 *a;
   PickV2 *b;
 };
-extern i32 g_unk00acd810;
+i32 g_unk00acd810;
 // FUNCTION: LEGOBATMAN 0x006338d0
 i32 FUN_006338d0(PickV *o) {
   if (o->a->flags & 0x80000)
@@ -165,12 +165,12 @@ extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00acd9ac
-extern i32 (*g_unk00acd9ac)(void);
+i32 (*g_unk00acd9ac)(void);
 // GLOBAL: LEGOBATMAN 0x00acd9b0
-extern void (*g_unk00acd9b0)(i32 coins, u8 *counts);
+void (*g_unk00acd9b0)(i32 coins, u8 *counts);
 // GLOBAL: LEGOBATMAN 0x00acd9b4
-extern void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
-                             f32 speed, f32 lifetime, f32 scale);
+void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
+                      f32 speed, f32 lifetime, f32 scale);
 
 struct PickupValue00633910 {
   i16 icon;
@@ -807,7 +807,7 @@ extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 // GLOBAL: LEGOBATMAN 0x00ab0898
 extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00aca8fc
-extern PICKUPLEVELLIST_s *g_unk00aca8fc;
+PICKUPLEVELLIST_s *g_unk00aca8fc;
 // GLOBAL: LEGOBATMAN 0x00aca594
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;

@@ -59,6 +59,12 @@ static inline nueffecttex_s *NuEffectTexAlloc() {
 #include "nugscn_unk.h"
 #include "pc/effectsurface.h"
 
+// GLOBAL: LEGOBATMAN 0x029dddd0
+PC_EFFECT_SURFACE g_unk029dddd0;
+
+// GLOBAL: LEGOBATMAN 0x029ddd94
+PC_EFFECT_SURFACE g_unk029ddd94;
+
 struct NUGSCN_s *PCRegisteredNativeScenes[100];
 
 struct Unk006f0bb0Item {
@@ -1179,7 +1185,7 @@ struct Unk6f49e0Vp {
   f32 MinZ;
   f32 MaxZ;
 };
-extern Unk6f49e0Vp g_nutex_viewport;
+Unk6f49e0Vp g_nutex_viewport;
 
 static __inline void SetVp6f1cf0(i32 x, i32 y, i32 w, i32 h) {
   g_nutex_viewport.X = x;
@@ -3461,7 +3467,7 @@ struct UnkIBuf {
   UnkIBufVtbl *vtbl;
 };
 // GLOBAL: LEGOBATMAN 0x029dcc44
-extern UnkIBuf *g_unk029dcc44;
+UnkIBuf *g_unk029dcc44;
 // GLOBAL: LEGOBATMAN 0x029dcc48
 UnkIBuf *g_unk029dcc48;
 extern "C" void PCDeviceReleaseTexture(void *texture);
@@ -6563,7 +6569,7 @@ void NuRndrParticleSetRepeat(NUVEC *position);
 i32 FUN_006ee460(void);
 
 // GLOBAL: LEGOBATMAN 0x00b097c8
-extern NUMTX NuRndr_DebrisMtx;
+NUMTX NuRndr_DebrisMtx;
 // GLOBAL: LEGOBATMAN 0x00b111d8
 extern DebrisPlane NuRndr_DebrisPlane;
 // GLOBAL: LEGOBATMAN 0x029dcd10
@@ -7105,7 +7111,7 @@ extern Unk6f9060Peel g_unk009a1928;
 // GLOBAL: LEGOBATMAN 0x009a1940
 extern Unk6f9060Peel g_unk009a1940;
 // GLOBAL: LEGOBATMAN 0x009a18b8
-extern f32 g_unk009a18b8;
+f32 g_unk009a18b8 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x029dcbcc
 extern f32 g_unk029dcbcc;
 // GLOBAL: LEGOBATMAN 0x029dcbd0

@@ -1140,7 +1140,7 @@ extern f32 g_unk009c8fe8;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00960ce8
-extern f32 g_unk00960ce8;
+f32 g_unk00960ce8 = 4.0f;
 // GLOBAL: LEGOBATMAN 0x00859b84
 extern char g_unk00859b84[];
 

@@ -355,7 +355,7 @@ struct GameTimingWorld;
 struct LEVEL_DISPLAY_unk;
 
 // GLOBAL: LEGOBATMAN 0x00940f44
-extern i32 g_unk00940f44;
+i32 g_unk00940f44 = 1;
 // GLOBAL: LEGOBATMAN 0x00acd9a0
 extern f32 g_unk00acd9a0[2];
 // GLOBAL: LEGOBATMAN 0x009608a0
@@ -404,7 +404,7 @@ struct numtx_s;
 struct nucamera_s;
 extern nucamera_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x009cca68
-extern i32 g_unk009cca68;
+i32 g_unk009cca68;
 // GLOBAL: LEGOBATMAN 0x009c59d4
 extern i32 g_unk009c59d4;
 // GLOBAL: LEGOBATMAN 0x009c59d8
@@ -543,7 +543,7 @@ extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00ab0944
 extern i32 g_unk00ab0944;
 // GLOBAL: LEGOBATMAN 0x00ab0888
-extern i32 g_unk00ab0888;
+i32 g_unk00ab0888;
 // GLOBAL: LEGOBATMAN 0x00a97d30
 extern i32 screendump;
 // GLOBAL: LEGOBATMAN 0x009cabf4
@@ -1139,7 +1139,7 @@ i32 g_unk009cac24;
 // GLOBAL: LEGOBATMAN 0x009cac28
 i32 g_unk009cac28;
 // GLOBAL: LEGOBATMAN 0x00aca8c4
-extern i32 g_unk00aca8c4;
+i32 g_unk00aca8c4;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
 // GLOBAL: LEGOBATMAN 0x009629c4
@@ -1148,7 +1148,7 @@ extern i32 g_unk009629c4;
 extern i32 g_unk00aca34c;
 struct Unk_LastAData;
 // GLOBAL: LEGOBATMAN 0x00aca558
-extern Unk_LastAData *LastAData;
+Unk_LastAData *LastAData;
 // GLOBAL: LEGOBATMAN 0x00ab0884
 extern i32 NextArea_FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab0894
@@ -1158,7 +1158,7 @@ extern i32 g_unk009ca1dc;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00aca898
-extern LEVELDATA_s *LastLData;
+LEVELDATA_s *LastLData;
 // GLOBAL: LEGOBATMAN 0x00b03964
 extern i32 highallocaddr;
 // GLOBAL: LEGOBATMAN 0x009cabf0
@@ -1232,7 +1232,7 @@ class FadeSystem;
 // GLOBAL: LEGOBATMAN 0x009cabec
 extern FadeSystem *g_unk009cabec;
 // GLOBAL: LEGOBATMAN 0x00963c54
-extern i32 g_unk00963c54;
+i32 g_unk00963c54 = -1;
 // GLOBAL: LEGOBATMAN 0x00aca438
 extern i32 g_unk00aca438;
 // GLOBAL: LEGOBATMAN 0x00ab39d4
@@ -1252,7 +1252,7 @@ extern i32 g_unk0095f84c;
 // GLOBAL: LEGOBATMAN 0x009cac58
 i32 g_unk009cac58;
 // GLOBAL: LEGOBATMAN 0x00b05984
-extern i32 g_unk00b05984;
+i32 g_unk00b05984;
 // GLOBAL: LEGOBATMAN 0x009cabf8
 i32 g_unk009cabf8;
 // GLOBAL: LEGOBATMAN 0x009cabfc
@@ -1266,7 +1266,7 @@ extern i32 g_unk0095f834;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00aca8c8
-extern i32 g_unk00aca8c8;
+i32 g_unk00aca8c8;
 // GLOBAL: LEGOBATMAN 0x00ab0578
 extern OPTIONSSAVE_s *Game_OptionsSave;
 // GLOBAL: LEGOBATMAN 0x009ca960

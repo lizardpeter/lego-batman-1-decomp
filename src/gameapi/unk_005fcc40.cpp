@@ -629,13 +629,13 @@ extern i32 g_unk0096055c; // the zipup special move
 // GLOBAL: LEGOBATMAN 0x00960ddc
 extern i32 g_unk00960ddc; // the zipup hint
 // GLOBAL: LEGOBATMAN 0x009619e4
-extern i16 g_unk009619e4;
+i16 g_unk009619e4 = -1;
 // GLOBAL: LEGOBATMAN 0x00961a1c
-extern i16 g_unk00961a1c;
+i16 g_unk00961a1c = -1;
 // GLOBAL: LEGOBATMAN 0x00961a20
-extern i16 g_unk00961a20;
+i16 g_unk00961a20 = -1;
 // GLOBAL: LEGOBATMAN 0x00961a24
-extern i16 g_unk00961a24;
+i16 g_unk00961a24 = -1;
 
 // GLOBAL: LEGOBATMAN 0x00962b60
 static f32 ZipUpRiderOffsetScale = 0.9f;
@@ -1495,7 +1495,7 @@ void Unk_InlineUser_Hs_005fcf70(f32 *v, i32 i) {
   NuMtxRotateXInline(v + 16, i);
 }
 
-extern NUMTL *g_unk00aca5b0;
+NUMTL *g_unk00aca5b0;
 
 // FUNCTION: LEGOBATMAN 0x005ff920
 void FUN_005ff920(char *name, VARIPTR *buffer, void **tex) {

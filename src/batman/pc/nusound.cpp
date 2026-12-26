@@ -410,7 +410,7 @@ struct Unk5340f0Obj {
   Unk5340f0Slot *slots;
   void FUN_005340f0(const char *name, int i);
 };
-extern char *g_unk0094eaa0;
+char *g_unk0094eaa0 = ".ogg";
 
 // FUNCTION: LEGOBATMAN 0x005340f0
 void Unk5340f0Obj::FUN_005340f0(const char *name, int i) {
@@ -548,7 +548,7 @@ int Unk534180Obj::FUN_00534180(char *name, int index) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094eaa4
-extern char *g_unk0094eaa4;
+char *g_unk0094eaa4 = ".wav";
 
 struct Unk534510Obj : Unk534180Obj {
   int FUN_00534510(char *name, int index);

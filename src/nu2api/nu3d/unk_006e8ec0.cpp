@@ -60,8 +60,8 @@ struct NuEdgeAAFilter : NuEdgeAAFilterGen {
   PC_EFFECT_SURFACE attachment; // 0x0c
 };
 
-extern i32 g_unk009a18e8;
-extern i32 g_unk009a18ec;
+i32 g_unk009a18e8 = 512;
+i32 g_unk009a18ec = 512;
 
 // FUNCTION: LEGOBATMAN 0x006e83b0
 void FUN_006e83b0(u32 width, u32 height) {

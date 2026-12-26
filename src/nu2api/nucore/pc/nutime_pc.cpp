@@ -21,7 +21,7 @@ extern "C" unsigned int NuTimeGetTime(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00b05498
-extern LARGE_INTEGER g_nuTimeStart;
+LARGE_INTEGER g_nuTimeStart;
 // GLOBAL: LEGOBATMAN 0x00b039b0
 extern LARGE_INTEGER g_nuTimeFrequency;
 

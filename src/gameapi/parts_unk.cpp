@@ -78,13 +78,25 @@ void DebrisSetTrigger(i32, i32, i32, f32);
 
 void DebrisStartOffsetEx(struct debris_key_s *, f32);
 
-extern debris_key_s *debkeydata;
+debris_key_s *debkeydata;
 
 void AddDebrisEffect(i32 *, i32, f32, f32, f32);
 
 extern EDPP_PARTICLE edpp_ptls[512];
 
 #include <string.h>
+
+// GLOBAL: LEGOBATMAN 0x00a2953c
+i32 edgra_clumps_used;
+
+// GLOBAL: LEGOBATMAN 0x00a29534
+i32 edgra_ind_clumps_used;
+
+// GLOBAL: LEGOBATMAN 0x00a29530
+i32 *IndGrassClumpsUsed;
+
+// GLOBAL: LEGOBATMAN 0x00a2951c
+i32 EdgraMaxClumps;
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
@@ -323,7 +335,7 @@ struct PtEff {
   char pad44[0x3e0 - 0x44];
   i32 sound_data[12];
 };
-extern u8 debris_object_switches[4];
+u8 debris_object_switches[4];
 struct nuvec_s;
 extern nuvec_s *g_cameraEmitterPos;
 extern nuvec_s *g_unk_00a28c9c;
@@ -1710,7 +1722,7 @@ struct EdgraIndividualView { // size 0x20
   i16 rotation_y;            // 0x12
   u8 unknown_14[0xc];        // 0x14
 };
-extern EdgraClumpView *GrassClumps;
+EdgraClumpView *GrassClumps;
 extern void *CurTerr;
 
 struct FadeSource;
@@ -1858,7 +1870,7 @@ i32 edgra_elementthin = 1;
 i32 EdgraMaxIndividualClumps;
 i32 EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP;
 struct PC_EDGRAINDIVIDUAL;
-extern PC_EDGRAINDIVIDUAL *IndGrassClumps;
+PC_EDGRAINDIVIDUAL *IndGrassClumps;
 
 extern "C" void EdFileSetMedia(i32 media);
 extern "C" i32 EdFileOpen(char *filepath, i32 mode);

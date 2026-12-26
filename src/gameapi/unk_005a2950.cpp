@@ -8,6 +8,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+// GLOBAL: LEGOBATMAN 0x00a96384
+struct nupad_s **Game_NuPad;
+
 // FUNCTION: LEGOBATMAN 0x005a2950
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005a2a20
@@ -75,10 +78,10 @@ struct PlayerObj005a2b30 {
 struct GameObject_s;
 extern GameObject_s *Player[8];
 extern f32 FRAMETIME;
-extern f32 g_unk00a97b9c[2];
-extern f32 g_unk00a97b90[2];
-extern u16 g_unk00a96380[2];
-extern u16 g_unk00a97b98[2];
+f32 g_unk00a97b9c[2];
+f32 g_unk00a97b90[2];
+u16 g_unk00a96380[2];
+u16 g_unk00a97b98[2];
 
 // FUNCTION: LEGOBATMAN 0x005a2b00
 void Unk_005a2b00(void) {}

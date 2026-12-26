@@ -138,11 +138,11 @@ struct Unk504850Giz;
 extern void *g_unk009c9fc4;
 struct Unk504850Giz;
 // GLOBAL: LEGOBATMAN 0x009c9fc8
-extern Unk504850Giz *g_unk009c9fc8;
+Unk504850Giz *g_unk009c9fc8;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x0093e144
-extern i32 g_93e144;
+i32 g_93e144 = -1;
 // GLOBAL: LEGOBATMAN 0x009cedb8
 extern i32 g_9cedb8;
 

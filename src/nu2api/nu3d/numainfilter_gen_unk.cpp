@@ -214,11 +214,11 @@ void Unk_InlineUser_006fd2e0(NUVEC *a, NUVEC *b) {
 }
 
 // GLOBAL: LEGOBATMAN 0x029f1bdc
-extern NUVEC g_unk029f1bdc;
+NUVEC g_unk029f1bdc;
 // GLOBAL: LEGOBATMAN 0x029f1be8
 extern i32 g_unk029f1be8;
 // GLOBAL: LEGOBATMAN 0x029f1bec
-extern NUVEC4 g_unk029f1bec;
+NUVEC4 g_unk029f1bec;
 // GLOBAL: LEGOBATMAN 0x029f1bfc
 extern i32 g_unk029f1bfc;
 
@@ -1325,7 +1325,7 @@ extern nushaderprogram_s *g_unk029f3e2c;
 // GLOBAL: LEGOBATMAN 0x029f3e48
 extern nushaderprogram_s *g_unk029f3e48;
 // GLOBAL: LEGOBATMAN 0x009a7620
-extern f32 g_unk009a7620[4];
+f32 g_unk009a7620[4] = {1.0f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x006fe730
 void NuMainFilterGen::preprocessBlurTextures(nueffecttex_s *color,
@@ -1374,7 +1374,7 @@ extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
 void FUN_006e84a0();
 extern NUMTX g_unk029965b0;
 // GLOBAL: LEGOBATMAN 0x009a7630
-extern f32 g_unk009a7630;
+f32 g_unk009a7630 = 1.5f;
 
 // FUNCTION: LEGOBATMAN 0x006fe8b0
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -2136,7 +2136,7 @@ void __fastcall Unk_006ff0f0(void **self) { *self = NuPostFilterGen_vtable; }
 void __fastcall Unk_006ff100(void **self) { *self = NuPostFilterGen_vtable; }
 
 struct NuPostFilterGen;
-extern NuPostFilterGen *motionAccumFilter;
+NuPostFilterGen *motionAccumFilter;
 
 // FUNCTION: LEGOBATMAN 0x006ff110
 void FUN_006ff110(void) {
@@ -2155,9 +2155,9 @@ void NuPostEffectReset(void) {
 
 extern u32 NuPostEffectInitialisedFlags;
 
-extern NuPostFilterGen *g_unk029f3e04;
+NuPostFilterGen *g_unk029f3e04;
 extern NuPostFilterGen *g_unk029f3e08;
-extern NuPostFilterGen *g_unk029f3e0c;
+NuPostFilterGen *g_unk029f3e0c;
 struct NuPostFilterGen;
 extern NuPostFilterGen *motionAccumFilter;
 
@@ -2206,11 +2206,11 @@ struct Unk006ff7c0Filter18 : NuPostFilterGen {
   u8 pad0c[0x14 - 0xc];
   u8 f14; // 0x14
 };
-extern NuPostFilterGen *g_unk029f3e14;
+NuPostFilterGen *g_unk029f3e14;
 struct NuPostFilterGen;
-extern NuPostFilterGen *g_unk029f3e18;
+NuPostFilterGen *g_unk029f3e18;
 extern NuPostFilterGen *g_unk029f3e1c;
-extern NuPostFilterGen *g_unk029f3e20;
+NuPostFilterGen *g_unk029f3e20;
 
 static __inline void Mark6ff1a0(char *base, char *b) {
   if (*b == 0) {
@@ -2917,9 +2917,9 @@ static __forceinline void PostBlurTapSet(UnkPostBlurVec4 *v, f32 x, f32 y,
 }
 
 // GLOBAL: LEGOBATMAN 0x009a7654
-extern f32 g_unk009a7654; // saga: PostBlurHighInputBias
+f32 g_unk009a7654 = -0.5f; // saga: PostBlurHighInputBias
 // GLOBAL: LEGOBATMAN 0x009a7650
-extern f32 g_unk009a7650; // saga: PostBlurHighOutputBias
+f32 g_unk009a7650 = 1.0f; // saga: PostBlurHighOutputBias
 // GLOBAL: LEGOBATMAN 0x029f3e40
 extern Unk006fe540Shaders *g_unk029f3e40; // saga: PostCombineProgram
 

@@ -58,15 +58,15 @@ void Unk_InlineUser_Hs_004dbd60(f32 *v, i32 i) {
 
 void Arcade_ResetPanel();
 
-extern f32 goldbricktime;
+f32 goldbricktime;
 
-extern f32 CoinTotalScale;
+f32 CoinTotalScale;
 
-extern f32 cointotaltime;
+f32 cointotaltime;
 
 extern f32 DrawCoinTotalTime;
 
-extern f32 RedBrickScale;
+f32 RedBrickScale;
 
 extern f32 DrawRedBrickTime;
 
@@ -80,9 +80,9 @@ extern f32 DrawBuildUpTime;
 
 extern f32 MiniKitScale;
 
-extern f32 DrawMiniKitTime;
+f32 DrawMiniKitTime;
 
-extern f32 statstime;
+f32 statstime;
 
 extern i32 g_unk00aca904;
 extern f32 g_unk00aca890;
@@ -593,7 +593,7 @@ void PanelAddWobble(f32 *value) {
 struct NUGSPLINE;
 
 extern f32 g_unk00965308;
-extern f32 g_unk0094385c;
+f32 g_unk0094385c = -0.1f;
 void Text_MakeTime(float time, i32 show_hours, i32 show_minutes,
                    i32 show_centiseconds, char *text);
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
@@ -626,8 +626,8 @@ void FUN_004dd510(f32 y, f32 time, f32 limit, i32 flag, i32 show_hours) {
 }
 
 f32 g_unk0094380c = 1.255f;
-extern f32 g_unk00965314;
-extern f32 g_unk00943860;
+f32 g_unk00965314 = -0.005f;
+f32 g_unk00943860 = 2000000.0f;
 struct TIMER_s;
 extern TIMER_s SuperStoryTimer;
 extern i32 SuperStoryScore;
@@ -782,18 +782,18 @@ struct OPTIONSSAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ab0578
 extern OPTIONSSAVE_s *Game_OptionsSave;
 // GLOBAL: LEGOBATMAN 0x00ab3990
-extern i32 g_unk00ab3990;
+i32 g_unk00ab3990;
 // GLOBAL: LEGOBATMAN 0x009364d0
 extern i16 g_unk009364d0;
 struct Unk4208f0Level;
 // GLOBAL: LEGOBATMAN 0x009ca870
-extern Unk4208f0Level *g_unk009ca870;
+Unk4208f0Level *g_unk009ca870;
 // GLOBAL: LEGOBATMAN 0x009453e8
 extern i32 g_unk009453e8;
 // GLOBAL: LEGOBATMAN 0x009cca74
-extern f32 PANEL3DMULX;
+f32 PANEL3DMULX;
 // GLOBAL: LEGOBATMAN 0x009ccac4
-extern f32 PANEL3DMULY;
+f32 PANEL3DMULY;
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x009606c8
 extern HeartSlot_004ddc80 g_unk009606c8;
@@ -998,7 +998,7 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             void *message_box, i32 suppress_draw, i32 alpha);
 extern f32 g_unk009437cc, g_unk009437d0;
 extern char **TTab;
-extern i16 g_unk009cd9d4;
+i16 g_unk009cd9d4;
 
 // FUNCTION: LEGOBATMAN 0x004de7a0
 f32 FUN_004de7a0(void) {
@@ -1089,7 +1089,7 @@ f32 g_unk009437d4 = 0.25f;
 // GLOBAL: LEGOBATMAN 0x009ccacc
 u8 HudPausePromptBlue;
 // GLOBAL: LEGOBATMAN 0x009cd868
-extern i16 g_unk009cd868;
+i16 g_unk009cd868;
 // GLOBAL: LEGOBATMAN 0x009606a4
 extern f32 PANEL_HITPOINTSX;
 // GLOBAL: LEGOBATMAN 0x009606a8
@@ -1116,7 +1116,7 @@ extern i8 g_unk0093f550;
 // GLOBAL: LEGOBATMAN 0x009437f8
 f32 HudScoreX = 0.61f;
 // GLOBAL: LEGOBATMAN 0x009437f0
-extern f32 PANEL_COINX;
+f32 PANEL_COINX = 0.65f;
 // GLOBAL: LEGOBATMAN 0x009437f4
 extern f32 PANEL_COINY;
 // GLOBAL: LEGOBATMAN 0x00943804
@@ -1439,7 +1439,7 @@ void Panel_Clear() {
   Arcade_ResetPanel();
 }
 
-extern i32 g_unk009ccae0;
+i32 g_unk009ccae0;
 extern i32 g_unk009ccadc;
 extern f32 BOSSHEARTY;
 extern f32 BOSSHEARTSIZE;
@@ -1919,7 +1919,7 @@ extern i32 g_unk009cae74;
 // GLOBAL: LEGOBATMAN 0x00acb07c
 extern f32 g_unk00acb07c;
 // GLOBAL: LEGOBATMAN 0x009cda88
-extern i16 g_unk009cda88;
+i16 g_unk009cda88;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00ab0880
@@ -1934,7 +1934,7 @@ struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00ab085c
 extern TIMER_s ChallengeTimer;
 // GLOBAL: LEGOBATMAN 0x00a96074
-extern i32 FPSDISPLAY;
+i32 FPSDISPLAY;
 // GLOBAL: LEGOBATMAN 0x00acb838
 extern i32 g_unk00acb838;
 // GLOBAL: LEGOBATMAN 0x00acb83c
@@ -1961,9 +1961,9 @@ extern i32 editor_active;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x00943830
-extern f32 g_unk00943830;
+f32 g_unk00943830 = 0.75f;
 // GLOBAL: LEGOBATMAN 0x0094382c
-extern f32 g_unk0094382c;
+f32 g_unk0094382c = 0.15f;
 // GLOBAL: LEGOBATMAN 0x009ccad4
 f32 g_unk009ccad4;
 // GLOBAL: LEGOBATMAN 0x009ccad0

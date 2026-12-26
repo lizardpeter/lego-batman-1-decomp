@@ -26,6 +26,9 @@
 #include "../numath/nuvec_unk_api.h"
 #include "../nuportal_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009e89a4
+i32 freedebkeyptr;
+
 typedef struct nusoundinfo_s {
   char *sfx_name; // 0x00
   u32 pad4[3];
@@ -209,7 +212,7 @@ void NuSoundUnk00535320(int p1, int p2, int p3, int p4, float p5, int p6,
 // GLOBAL: LEGOBATMAN 0x0094eaac
 extern f32 g_nuSoundFadeStart;
 // GLOBAL: LEGOBATMAN 0x0094eaa8
-extern f32 g_unk0094eaa8;
+f32 g_unk0094eaa8 = 15.0f;
 // GLOBAL: LEGOBATMAN 0x0095d914
 u32 g_nuSoundSeed = 0x20558057;
 // GLOBAL: LEGOBATMAN 0x009e7bd8
@@ -1902,7 +1905,7 @@ void DebrisReserveTrashableSpace(VARIPTR *buffer, VARIPTR end, i32 chunk_count,
 struct debris_particle_chunk_s;
 struct debris_particle_chunk_s **freedebchunks;
 struct debris_particle_chunk_s **freedebchunksglass;
-extern DEBRIS_RENDER_CHUNK *ParticleChunkToRender;
+DEBRIS_RENDER_CHUNK *ParticleChunkToRender;
 i32 freedebchkptr;
 i32 freedebchkptrg;
 extern struct debris_part_header_s **DmaDebTypes;
@@ -2593,7 +2596,7 @@ i32 freechunkcontrolsptr;
 
 DEBRIS_CHUNK_CONTROL **freechunkcontrols;
 
-extern DEBRIS_CHUNK_CONTROL *debris_chunk_control_stack[2];
+DEBRIS_CHUNK_CONTROL *debris_chunk_control_stack[2];
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0055d5e0
@@ -2671,7 +2674,7 @@ void DebrisTypeStatusNormal(i32 index) {
   }
 }
 
-extern i32 freeDmaDebType;
+i32 freeDmaDebType;
 
 extern i32 debinf_count;
 

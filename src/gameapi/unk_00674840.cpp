@@ -82,7 +82,7 @@ struct GameThings004afd60 {
 };
 class SfxThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+SfxThingManager *g_sfxThingManager;
 
 // FUNCTION: LEGOBATMAN 0x00674960
 i32 FUN_00674960(void) {

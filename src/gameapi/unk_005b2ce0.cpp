@@ -438,9 +438,9 @@ extern "C" void PlatInstRotate(i32 id, i32 rotate);
 // GLOBAL: LEGOBATMAN 0x00ab05b8
 extern nuhspecial_s thingsSceneBase;
 // GLOBAL: LEGOBATMAN 0x0095fe54
-extern i32 LEGOTHINGSSCENE_TER_SPINBASE;
+i32 LEGOTHINGSSCENE_TER_SPINBASE = -1;
 // GLOBAL: LEGOBATMAN 0x0095fe58
-extern i32 LEGOTHINGSSCENE_TER_SPINARM;
+i32 LEGOTHINGSSCENE_TER_SPINARM = -1;
 
 // from saga legoapi/gizmos/door/gizspinner.cpp
 // FUNCTION: LEGOBATMAN 0x005b3a90
@@ -636,7 +636,7 @@ i32 GizSpinner_LookAtPos(GameObject_s *object, nuvec_s *position) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fe5c
-extern i16 GizSpinnerGDeb_Fail[3];
+i16 GizSpinnerGDeb_Fail[3] = {-1, -1, -1};
 
 // FUNCTION: LEGOBATMAN 0x005b45e0
 void GizSpinner_PushFail(GameObject_s *object, SPINNER *unused) {

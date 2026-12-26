@@ -771,8 +771,8 @@ void FUN_006f0220(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h,
   NuRndrStateSetFogState(a, b, c, g, h, i);
 }
 
-extern NUMTL *PCStartupMaterial1;
-extern NUMTL *PCStartupMaterial2;
+NUMTL *PCStartupMaterial1;
+NUMTL *PCStartupMaterial2;
 
 // FUNCTION: LEGOBATMAN 0x006f02a0
 void Unk_006f02a0(void) {}
@@ -784,7 +784,7 @@ void Unk_006f02b0(void) {}
 void Unk_006f02c0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x00b097c0
-extern f32 g_unk00b097c0;
+f32 g_unk00b097c0;
 // GLOBAL: LEGOBATMAN 0x02995e4c
 extern f32 g_unk02995e4c;
 

@@ -950,7 +950,7 @@ DIMOUSESTATE2 *CD3DInput::ReadMouse() {
 void Unk_0051ea60(void) {}
 
 // GLOBAL: LEGOBATMAN 0x0094aab8
-extern i32 g_unk0094aab8;
+i32 g_unk0094aab8 = 20;
 
 // FUNCTION: LEGOBATMAN 0x0051ea70
 i32 Unk_0051ea70(void) { return g_unk0094aab8; }
@@ -2076,7 +2076,11 @@ i32 InputRemapClass::ReadKeyBoard() {
 
 f32 PcInputAspectRatio(void);
 // GLOBAL: LEGOBATMAN 0x0094ba00
-extern const char *PcInputBindingKindNames[14];
+const char *PcInputBindingKindNames[14] = {
+    "NOTSET",        "PADDIGITAL",    "PADANALOGUEPOS",  "PADANALOGUENEG",
+    "MOUSEDIGITAL",  "MOUSEMOVEPOS",  "MOUSEMOVENEG",    "KEYDIGITAL",
+    "KEYDIGITALPOS", "KEYDIGITALNEG", "KEYANALOGUEPAIR", "PADANALOGUEPAIR",
+    "FORCEDMOUSEX",  "FORCEDMOUSEY"};
 // GLOBAL: LEGOBATMAN 0x0094ba38
 extern char PcInputPovBits[];
 

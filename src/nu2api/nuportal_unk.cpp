@@ -44,6 +44,9 @@ typedef struct NUPORTAL_s { // size 0x20
 
 #include "nu3d/nucamera.h"
 
+// GLOBAL: LEGOBATMAN 0x029f2d8c
+NUVEC NuPortalWorldCamera;
+
 // TCS layout, from saga-pc nu2api/nu3d_includes.cpp
 typedef struct visibility_extent_scratch_s { // size 0x10
   NUVEC xyz;                                 // 0x0
@@ -110,10 +113,10 @@ extern NUMTX VisibilityPrimaryWorldMatrix;
 extern "C" NUCAMERA CameraMtx;
 
 // GLOBAL: LEGOBATMAN 0x029f2b20
-extern NUPLANE VisibilityDepthPlane;
+NUPLANE VisibilityDepthPlane;
 
 // GLOBAL: LEGOBATMAN 0x029ee840
-extern NUPLANE VisibilityAbsoluteDepthPlane;
+NUPLANE VisibilityAbsoluteDepthPlane;
 
 #include "nucore/nuapi_unk.h"
 
@@ -744,7 +747,7 @@ struct Unk7183e0Result {
     } bits;
   };
 };
-extern i32 do_InstTree;
+i32 do_InstTree = 1;
 extern i32 TreeInitialised;
 void VisibilityTreeInitialise(void);
 
@@ -865,7 +868,7 @@ typedef struct NUPORTAL_FRUSTUM { // size 0xa0
   i16 room_id;                    // 0x9e
 } NUPORTAL_FRUSTUM;
 
-extern NUPLANE NuPortalCameraPlane;
+NUPLANE NuPortalCameraPlane;
 
 static i32 *NuPortalFrustumCount;
 static NUPORTAL_FRUSTUM **NuPortalFrusta;

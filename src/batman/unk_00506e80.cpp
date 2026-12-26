@@ -284,7 +284,7 @@ struct TORPEDOPACKET;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x009cebf4
-extern Obj00507520Y *g_unk009cebf4;
+Obj00507520Y *g_unk009cebf4;
 
 struct GIZTURRETSYS_s;
 struct GIZTURRET_s;
@@ -553,7 +553,7 @@ extern nuhspecial_s g_unk009ca300[];
 // GLOBAL: LEGOBATMAN 0x009ca324
 extern nuhspecial_s g_unk507d70_searchlights[3];
 // GLOBAL: LEGOBATMAN 0x009ceb68
-extern Unk507d70Anim *g_unk507d70_anims[3];
+Unk507d70Anim *g_unk507d70_anims[3];
 // GLOBAL: LEGOBATMAN 0x009c9fd0
 extern GameObject_s *g_unk009c9fd0;
 // GLOBAL: LEGOBATMAN 0x009ceb7c

@@ -125,7 +125,7 @@ struct AiMaskOwner {
   char pad0[0x21c];
   AiMaskList *list;
 };
-extern u32 LEGO_AIPATHCNX_BLOCKAGE;
+u32 LEGO_AIPATHCNX_BLOCKAGE;
 
 struct AiAlertObj;
 
@@ -354,11 +354,11 @@ extern i16 g_unk00936494;
 f32 g_unk0093b0a4 = 0.5f; // OpponentSelectionHysteresis
 // GLOBAL: LEGOBATMAN 0x009c5ff0
 extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
-extern i32 nbaddies_can_see_players;
+i32 nbaddies_can_see_players;
 // GLOBAL: LEGOBATMAN 0x009c5b54
 extern i32 g_unk009c5b54;
 // GLOBAL: LEGOBATMAN 0x009c5b4c
-extern i32 g_unk009c5b4c;
+i32 g_unk009c5b4c;
 
 // Ages who is aware of whom and picks an opponent for every creature
 // (saga-pc GameCreatureOpponentSelection).
@@ -2073,11 +2073,11 @@ extern AIACTIONENTRY_s g_unk0093bb98[];
 extern AICONDITIONENTRY_s g_unk0093b148[];
 extern SECURITYDOORTYPE_s g_unk00937be0[];
 void *g_unk00ad6948;
-extern void *g_unk00ad694c;
+void *g_unk00ad694c;
 extern f32 default_path_heighttol;
 extern u8 AiLoadActivationDifficulty;
-extern u8 g_unk00ad52cc;
-extern u8 g_unk00ad52cd;
+u8 g_unk00ad52cc;
+u8 g_unk00ad52cd;
 extern f32 AiLoadMinimumRespawnTime;
 extern f32 AiLoadMaximumRespawnTime;
 void RegisterAIScriptActions(AIACTIONENTRY_s *);
@@ -3062,9 +3062,9 @@ void LevelScriptReStoreProgress(WORLDINFO_s *world,
 void ResetAICreatures(AISYS_s *sys);
 
 // GLOBAL: LEGOBATMAN 0x0093b104
-extern i32 g_unk0093b104;
+i32 g_unk0093b104 = -1;
 // GLOBAL: LEGOBATMAN 0x0093b108
-extern i32 g_unk0093b108;
+i32 g_unk0093b108 = -1;
 
 // AIProcessor gizmo callbacks (RegisterGizmo 0x449e50, prefix "ai_"): one
 // gizmo per level script processor.
@@ -4127,23 +4127,23 @@ i32 active_goody_count;
 // GLOBAL: LEGOBATMAN 0x00ad68e8
 i32 active_baddy_count;
 // GLOBAL: LEGOBATMAN 0x00ab080c
-extern u32 LEGO_AIPATHCNX_WALLSHUFFLE; // wall shuffle
+u32 LEGO_AIPATHCNX_WALLSHUFFLE; // wall shuffle
 // GLOBAL: LEGOBATMAN 0x00ab0804
 extern u32 g_unk00ab0804;
 // GLOBAL: LEGOBATMAN 0x00ab07fc
-extern u32 LEGO_AIPATHCNX_VARIANT_FLAG1; // climb
+u32 LEGO_AIPATHCNX_VARIANT_FLAG1; // climb
 // GLOBAL: LEGOBATMAN 0x00ab0808
 u32 g_unk00ab0808;
 // GLOBAL: LEGOBATMAN 0x00ab0800
 extern u32 g_unk00ab0800; // blockage
 // GLOBAL: LEGOBATMAN 0x00ab0810
-extern u32 LEGO_AIPATHCNX_JUMP; // jump
+u32 LEGO_AIPATHCNX_JUMP; // jump
 // GLOBAL: LEGOBATMAN 0x00ab0814
 u32 g_unk00ab0814; // glide
 // GLOBAL: LEGOBATMAN 0x00ab0834
 extern u32 g_unk00ab0834; // don't toggle
 // GLOBAL: LEGOBATMAN 0x00ab083c
-extern u32 LEGO_AIPATHCNX_UNK8;
+u32 LEGO_AIPATHCNX_UNK8;
 // GLOBAL: LEGOBATMAN 0x00936b74
 extern i32 g_unk00936b74; // drop in teleport
 // GLOBAL: LEGOBATMAN 0x00936b78
@@ -4153,7 +4153,7 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00966620
-extern i32 g_unk00966620;
+i32 g_unk00966620 = -1;
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x009604e0
 extern i32 g_unk009604e0;

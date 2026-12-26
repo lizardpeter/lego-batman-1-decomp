@@ -144,7 +144,7 @@ static void FUN_0048b9d0(void *message) {
 
 extern i32 ONEPLAYERPOWERUPS;
 extern f32 g_unk009437d4;
-extern u16 g_unk009c8f2c[2];
+u16 g_unk009c8f2c[2];
 u16 FUN_005a28f0(struct Unk5a28f0 *camera);
 i32 RotDiff(u16 current, u16 target);
 struct nupad_s;
@@ -353,9 +353,9 @@ extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00ab0858
 extern i32 SuperStoryScore;
 // GLOBAL: LEGOBATMAN 0x00ab0870
-extern i32 g_unk00ab0870;
+i32 g_unk00ab0870;
 // GLOBAL: LEGOBATMAN 0x00ab0880
-extern u32 g_unkab0880;
+u32 g_unkab0880;
 // GLOBAL: LEGOBATMAN 0x00ab088c
 extern i32 BonusWinFlag;
 // GLOBAL: LEGOBATMAN 0x00960314
@@ -684,7 +684,7 @@ i32 RotDiff(u16 current, u16 target);
 // GLOBAL: LEGOBATMAN 0x00851bb8
 extern const f64 g_unk00851bb8;
 // GLOBAL: LEGOBATMAN 0x009c8f30
-extern f32 g_unk009c8f30;
+f32 g_unk009c8f30;
 extern i32 GAMEDEMO;
 
 struct CoinPartViewImpact {
@@ -891,8 +891,8 @@ struct Unk48d2c0Add {
 };
 struct ADDPART_s;
 extern ADDPART_s Default_ADDPART;
-extern f32 g_unk0093e53c;
-extern f32 g_unk0093e55c;
+f32 g_unk0093e53c = 0.1f;
+f32 g_unk0093e55c;
 extern f32 AreaPickupGravity;
 
 void PartCollide_2D(PART_s *part);
@@ -1027,7 +1027,7 @@ void Unk_InlineUser_powerup_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-extern u8 CoinTab[4];
+u8 CoinTab[4] = {0, 1, 2, 3};
 
 struct Unk0048dd90Obj {
   char pad0[0x16];
@@ -1071,8 +1071,8 @@ u32 GizmoPickups_TotalScore(void *world);
 u32 GizmoBlowups_TotalScore(void *world);
 u32 GizBuildIts_TotalScore(void *world);
 
-extern f32 g_unk0093e578;
-extern f32 g_unk0093e598;
+f32 g_unk0093e578 = 0.125f;
+f32 g_unk0093e598;
 // FUNCTION: LEGOBATMAN 0x0048d870
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;

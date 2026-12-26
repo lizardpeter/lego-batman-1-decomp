@@ -25,6 +25,9 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "unk_004395a0_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00936040
+f32 g_unk00936040 = 10.0f;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00415fe0
 static f32 NuFdiv(f32 a, f32 b);
@@ -1090,7 +1093,7 @@ extern u16 g_unk009364cc;
 // GLOBAL: LEGOBATMAN 0x00936504
 extern u16 g_unk00936504;
 // GLOBAL: LEGOBATMAN 0x009c61d4
-extern u32 g_unk009c61d4;
+u32 g_unk009c61d4;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 

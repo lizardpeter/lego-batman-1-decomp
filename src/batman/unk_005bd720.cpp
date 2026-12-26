@@ -53,7 +53,7 @@ void Cheats_TurnOff(i32 cheat);
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00ab0940
-extern i32 NetPaused;
+i32 NetPaused;
 
 #include "../gameapi/timer_unk.h"
 struct nuvec_s;
@@ -63,11 +63,11 @@ extern i32 memcard_autosaveenabled;
 // GLOBAL: LEGOBATMAN 0x00ad73a4
 extern i32 memcard_autosavedisabled;
 // GLOBAL: LEGOBATMAN 0x0096308c
-extern i32 g_unk0096308c;
+i32 g_unk0096308c = -1;
 // GLOBAL: LEGOBATMAN 0x00a95fc0
 extern TIMER PauseTimer;
 // GLOBAL: LEGOBATMAN 0x00a96008
-extern f32 DoubleScoreTime;
+f32 DoubleScoreTime;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 struct TIMER_s;
 extern TIMER_s JoinInTimer;
@@ -78,9 +78,9 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0096069c
 extern f32 TOGGLEHOLDTIME;
 // GLOBAL: LEGOBATMAN 0x00ab0948
-extern void (*PauseGame_ExtraCodeFn)(void);
+void (*PauseGame_ExtraCodeFn)(void);
 // GLOBAL: LEGOBATMAN 0x00ab0944
-extern i32 g_unk00ab0944;
+i32 g_unk00ab0944;
 
 // from saga legoapi/menus/screens/gamestructure.cpp
 // FUNCTION: LEGOBATMAN 0x005bd740
@@ -119,7 +119,7 @@ void NeedScreenGrab(i32 needed);
 // GLOBAL: LEGOBATMAN 0x00acb7b8
 extern i32 CutInstEndCount;
 // GLOBAL: LEGOBATMAN 0x00963090
-extern i32 g_unk00963090;
+i32 g_unk00963090 = -1;
 
 // from saga legoapi/menus/screens/gamestructure.cpp
 // FUNCTION: LEGOBATMAN 0x005bd980
@@ -183,7 +183,7 @@ void ClearPause() {
 // GLOBAL: LEGOBATMAN 0x009c5a10
 extern i32 NewMode;
 // GLOBAL: LEGOBATMAN 0x009608ac
-extern i32 reset_load;
+i32 reset_load = 1;
 
 // FUNCTION: LEGOBATMAN 0x005bdc30
 void NewGameMode() {
@@ -197,7 +197,7 @@ typedef struct OPTIONSSAVE_s {
 } OPTIONSSAVE_s;
 
 // GLOBAL: LEGOBATMAN 0x00ab0578
-extern OPTIONSSAVE_s *Game_OptionsSave;
+OPTIONSSAVE_s *Game_OptionsSave;
 
 f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options);
 f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
@@ -218,9 +218,9 @@ extern i32 SuperStoryEpisode;
 // GLOBAL: LEGOBATMAN 0x00a96030
 extern TIMER SuperStoryTimer;
 // GLOBAL: LEGOBATMAN 0x00ab0858
-extern i32 SuperStoryScore;
+i32 SuperStoryScore;
 // GLOBAL: LEGOBATMAN 0x00ab0884
-extern i32 NextArea_FreePlay;
+i32 NextArea_FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
 
@@ -253,19 +253,19 @@ i32 InStory() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad31bc
-extern i32 g_unk00ad31bc;
+i32 g_unk00ad31bc;
 // GLOBAL: LEGOBATMAN 0x00ab39e8
 extern WORLDINFO_s WorldInfo[];
 // GLOBAL: LEGOBATMAN 0x00a958b4
-extern nugscn_s *g_unk00a958b4;
+nugscn_s *g_unk00a958b4;
 // GLOBAL: LEGOBATMAN 0x00a958cc
-extern nugscn_s *big_icon_scene;
+nugscn_s *big_icon_scene;
 // GLOBAL: LEGOBATMAN 0x00a958c8
-extern nugscn_s *area_scene;
+nugscn_s *area_scene;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00a958c4
-extern nugscn_s *vehicle_scene;
+nugscn_s *vehicle_scene;
 
 void DumpAreaData(i32 mode, i32 last_area);
 void BackDrop_Dump();
@@ -317,13 +317,13 @@ LEVELDATA_s *CanSaveAndExit(WORLDINFO_s *world) {
 // GLOBAL: LEGOBATMAN 0x00ab08ac
 extern STATUSCOLLECT_s *Game_CompletionSave;
 // GLOBAL: LEGOBATMAN 0x00ab0904
-extern i32 COMPLETIONPOINTS;
+i32 COMPLETIONPOINTS;
 // GLOBAL: LEGOBATMAN 0x00ab0930
-extern i32 GOLDBRICKPOINTS;
+i32 GOLDBRICKPOINTS;
 // GLOBAL: LEGOBATMAN 0x00ab0960
-extern void (*Game_100PercentFn)(void);
+void (*Game_100PercentFn)(void);
 // GLOBAL: LEGOBATMAN 0x00ab0964
-extern void (*Game_AllGoldBricksFn)(void);
+void (*Game_AllGoldBricksFn)(void);
 
 // FUNCTION: LEGOBATMAN 0x005bde60
 void AddToCompletionPoints(u32 points) {
@@ -388,7 +388,7 @@ extern i32 BonusWinner;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a96370
-extern i32 LookAtBoth;
+i32 LookAtBoth;
 
 // FUNCTION: LEGOBATMAN 0x005bdf70
 void SetBonusWinner(i32 player) {
@@ -398,7 +398,7 @@ void SetBonusWinner(i32 player) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab085c
-extern TIMER ChallengeTimer;
+TIMER ChallengeTimer;
 // GLOBAL: LEGOBATMAN 0x00aca434
 extern i32 g_unk00aca434;
 
@@ -413,9 +413,9 @@ void InitChallenge(i32 area) {
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00ab088c
-extern i32 BonusWinFlag;
+i32 BonusWinFlag;
 // GLOBAL: LEGOBATMAN 0x009630c0
-extern i32 g_unk009630c0;
+i32 g_unk009630c0 = -1;
 
 // from saga legoapi/world/missions.cpp
 // FUNCTION: LEGOBATMAN 0x005bdfe0
@@ -477,7 +477,7 @@ extern i32 g_unk00aca438;
 // GLOBAL: LEGOBATMAN 0x00ad10c8
 extern f32 MiniKitScale;
 // GLOBAL: LEGOBATMAN 0x00ad10dc
-extern f32 minikittime;
+f32 minikittime;
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x005be100
@@ -508,7 +508,7 @@ void MenuDrawEndChallenge(MENU_s *menu) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab0970
-extern char VersionName[64];
+char VersionName[64];
 
 // FUNCTION: LEGOBATMAN 0x005be2a0
 void LoadVersionName(char *file) {
@@ -521,7 +521,7 @@ void LoadVersionName(char *file) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab090c
-extern i32 g_unk00ab090c;
+i32 g_unk00ab090c;
 
 // FUNCTION: LEGOBATMAN 0x005be300
 u32 TrueHeroBarActive() {
@@ -549,23 +549,23 @@ i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser);
 void SuperCounterConfig_Reset(SUPERCOUNTER *counter);
 
 // GLOBAL: LEGOBATMAN 0x00ab096c
-extern SUPERCOUNTER *g_unk00ab096c;
+SUPERCOUNTER *g_unk00ab096c;
 // GLOBAL: LEGOBATMAN 0x00ab09b4
-extern i32 g_unk00ab09b4;
+i32 g_unk00ab09b4;
 // GLOBAL: LEGOBATMAN 0x0096549c
 extern f32 g_unk0096549c;
 // GLOBAL: LEGOBATMAN 0x0095ed7c
 extern i32 g_unk0095ed7c[];
 // GLOBAL: LEGOBATMAN 0x0095ed80
-extern i32 g_unk0095ed80;
+i32 g_unk0095ed80 = -1;
 // GLOBAL: LEGOBATMAN 0x0095ed84
-extern i32 g_unk0095ed84;
+i32 g_unk0095ed84 = -1;
 // GLOBAL: LEGOBATMAN 0x0095ed88
-extern i32 g_unk0095ed88;
+i32 g_unk0095ed88 = -1;
 // GLOBAL: LEGOBATMAN 0x0095ed8c
-extern i32 g_unk0095ed8c;
+i32 g_unk0095ed8c = -1;
 // GLOBAL: LEGOBATMAN 0x0095ed90
-extern i32 g_unk0095ed90;
+i32 g_unk0095ed90 = -1;
 // GLOBAL: LEGOBATMAN 0x00adf738
 extern f32 g_unk00adf738;
 

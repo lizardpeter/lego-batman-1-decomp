@@ -65,6 +65,15 @@ void Unk_HookUser_006fceb0_00734e80(void *p) { NuErrorUnk006fceb0(p); }
 
 #include "numtl_inline.h"
 
+// GLOBAL: LEGOBATMAN 0x029f45f4
+i32 g_unk029f45f4;
+
+// GLOBAL: LEGOBATMAN 0x029f44b0
+NUMTL **g_unk029f44b0;
+
+// GLOBAL: LEGOBATMAN 0x029f44ac
+i32 g_unk029f44ac;
+
 static void NuErrorUnk006fced0(...) {}
 void Unk_HookUser_006fced0(void *p) { NuErrorUnk006fced0(p); }
 static void NuErrorUnk006fcec0(...) {}
@@ -257,8 +266,7 @@ struct Unk0072e970Glob {
 struct ANI3_BUFFER;
 extern ANI3_BUFFER *globalbuffer;
 struct nuanimbuff_s;
-extern void (*JointProcAnimFn)(Unk0072e970Buf *, Unk0072e970Obj *, void *,
-                               void *);
+void (*JointProcAnimFn)(Unk0072e970Buf *, Unk0072e970Obj *, void *, void *);
 extern "C" void *NuScratchAlloc32(i32 size);
 extern "C" void NuScratchRelease(void);
 struct NUHGOBJ_EVAL;
@@ -1120,7 +1128,7 @@ extern NUVEC NuPortalBoundsMinusOne;
 // GLOBAL: LEGOBATMAN 0x009695e0
 extern NUVEC NuPortalBoundsOne;
 // GLOBAL: LEGOBATMAN 0x009a7218
-extern i32 NuPortalDebugDraw;
+i32 NuPortalDebugDraw = -1;
 extern "C" void Initialise_PS(void *state);
 struct SAIV_SCN;
 void SetAllInstancesVisible(SAIV_SCN *scene);
@@ -2075,7 +2083,7 @@ static i32 g_unk009a7264 = 8;
 // GLOBAL: LEGOBATMAN 0x009a7268
 static i32 g_unk009a7268 = 6;
 // GLOBAL: LEGOBATMAN 0x009a7830
-extern char *g_unk009a7830;
+char *g_unk009a7830 = "Dynamic Material Display Scene";
 // GLOBAL: LEGOBATMAN 0x029f4424
 extern DynItem732a40 *g_unk029f4424;
 // GLOBAL: LEGOBATMAN 0x029f4470
@@ -3876,7 +3884,7 @@ struct DynLight738df0 {
   char pad2[0x12f0 - 0x12e8];
 };
 struct NuDynamicLight;
-extern NuDynamicLight g_dynamicLights[20];
+NuDynamicLight g_dynamicLights[20];
 extern u8 g_dynamicLightUsed[20];
 
 struct Cam00705500;
@@ -4737,10 +4745,10 @@ struct Unk7380a0Scene {
   char pad20[0x120 - 0x20];
   Unk7380a0Result visibility;
 };
-extern i32 g_unk009a6eb8;
+i32 g_unk009a6eb8 = 1;
 // GLOBAL: LEGOBATMAN 0x009a7210
 extern i32 do_InstTree;
-extern void *g_unk029f3fac;
+void *g_unk029f3fac;
 
 extern i32 g_unk029f3d90;
 struct PortalScene;
@@ -5362,7 +5370,7 @@ extern f32 g_unk029f3f28;
 // GLOBAL: LEGOBATMAN 0x029f3f34
 extern i32 g_unk029f3f34;
 // GLOBAL: LEGOBATMAN 0x009a2334
-extern i32 g_unk009a2334;
+i32 g_unk009a2334 = 1;
 
 extern i32 NuRndrDoingScreenGrab;
 extern i32 NuQFntCSModeStack[16];
@@ -5538,13 +5546,13 @@ public:
 };
 
 // GLOBAL: LEGOBATMAN 0x009a2338
-extern f32 g_unk009a2338;
+f32 g_unk009a2338 = 0.02f;
 // GLOBAL: LEGOBATMAN 0x009a233c
-extern f32 g_unk009a233c;
+f32 g_unk009a233c = 0.005f;
 
 void FUN_00688a70(NUMTX *mtx, f32 w, f32 h, f32 n, f32 f);
 // GLOBAL: LEGOBATMAN 0x009a2340
-extern f32 g_unk009a2340;
+f32 g_unk009a2340 = 110.0f;
 
 static inline void ClipSubTo(NUVEC *r, const NUVEC *a, const NUVEC *b) {
   r->x = a->x - b->x;
@@ -7900,7 +7908,7 @@ struct Unk73b110Local {
   i32 pad114[0x52];
 };
 
-extern i32 g_unk009a7270;
+i32 g_unk009a7270 = 1;
 i32 g_unk029f4618;
 struct DynLight738df0;
 extern DynLight738df0 *nuspecial_shadow_manager;

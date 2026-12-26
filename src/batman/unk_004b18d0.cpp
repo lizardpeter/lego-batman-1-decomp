@@ -360,11 +360,11 @@ extern i32 menu_flash;
 extern f32 dme_sy;
 i16 tAUDIOVOLUME;
 i16 tMUSIC;
-extern i16 tON;
-extern i16 tOFF;
+i16 tON;
+i16 tOFF;
 i16 tACCEPT;
-extern i16 tBACK;
-extern i16 tOPT_EXTRA;
+i16 tBACK;
+i16 tOPT_EXTRA;
 extern u8 TempOptions_master_volume;
 extern u8 TempOptions_music_enabled;
 extern char TempOptions[16];
@@ -445,7 +445,7 @@ struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8a8
 extern LEVELDATA_s *TITLES_LDATA;
 // GLOBAL: LEGOBATMAN 0x0094106c
-extern f32 g_unk0094106c;
+f32 g_unk0094106c = 1.5f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x009cae50
@@ -798,7 +798,7 @@ struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8b0
 extern LEVELDATA_s *g_unk00aca8b0;
 // GLOBAL: LEGOBATMAN 0x00ab398c
-extern i32 UsePlayerList;
+i32 UsePlayerList;
 struct SUPERCOUNTER;
 // GLOBAL: LEGOBATMAN 0x00ab096c
 extern SUPERCOUNTER *g_unk00ab096c;
@@ -825,9 +825,9 @@ extern u32 g_unk0095f748;
 // GLOBAL: LEGOBATMAN 0x0095f74c
 extern u32 g_unk0095f74c;
 // GLOBAL: LEGOBATMAN 0x00941070
-extern i32 g_unk00941070;
+i32 g_unk00941070 = -1;
 // GLOBAL: LEGOBATMAN 0x00960310
-extern i32 g_unk00960310;
+i32 g_unk00960310 = 1;
 extern "C" i32 g_unk00ab0950;
 void SuperCounters_SetFromSave(char *obj, u16 *mask, i32 n);
 f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options);
@@ -1094,7 +1094,7 @@ extern i32 readpads_always;
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 editor_active;
 // GLOBAL: LEGOBATMAN 0x00936284
-extern i32 g_unk00936284;
+i32 g_unk00936284 = -1;
 // GLOBAL: LEGOBATMAN 0x00ad341c
 extern i32 saveload_status;
 // GLOBAL: LEGOBATMAN 0x00a97d70
@@ -1102,7 +1102,7 @@ extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x009c5a10
 extern i32 NewMode;
 // GLOBAL: LEGOBATMAN 0x0095f754
-extern u32 g_unk0095f754;
+u32 g_unk0095f754 = 256;
 // GLOBAL: LEGOBATMAN 0x0095f778
 extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
@@ -1571,9 +1571,9 @@ void FUN_004b42e0(MENU *menu) {
 // GLOBAL: LEGOBATMAN 0x009cd874
 i16 g_unk009cd874;
 // GLOBAL: LEGOBATMAN 0x009cd898
-extern i16 g_unk009cd898;
+i16 g_unk009cd898;
 // GLOBAL: LEGOBATMAN 0x009cd8a8
-extern i16 g_unk009cd8a8;
+i16 g_unk009cd8a8;
 // GLOBAL: LEGOBATMAN 0x00ad72c8
 extern i32 MenuStopDraw;
 // GLOBAL: LEGOBATMAN 0x00941058
@@ -1636,7 +1636,7 @@ extern i16 tUNKNOWN;
 // GLOBAL: LEGOBATMAN 0x009cd780
 extern i16 g_unk009cd780;
 // GLOBAL: LEGOBATMAN 0x009cd8c4
-extern i16 g_unk009cd8c4;
+i16 g_unk009cd8c4;
 
 extern LEVELDATA_s *(*g_unk009638ac)(i32);
 struct FadeSystem {
@@ -1804,7 +1804,7 @@ extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x00943814
 extern f32 ICONX;
 // GLOBAL: LEGOBATMAN 0x00acb6dc
-extern i32 g_unk00acb6dc;
+i32 g_unk00acb6dc;
 // GLOBAL: LEGOBATMAN 0x009c910c
 extern i32 HubMiniKitArea;
 // GLOBAL: LEGOBATMAN 0x00aca594
@@ -2136,11 +2136,11 @@ f32 g_unk009caca8[2];
 // GLOBAL: LEGOBATMAN 0x009cacb0
 f32 g_unk009cacb0[2];
 // GLOBAL: LEGOBATMAN 0x009ca8e4
-extern Unk009cac90Area *g_unk009ca8e4;
+Unk009cac90Area *g_unk009ca8e4;
 // GLOBAL: LEGOBATMAN 0x009ca910
-extern Unk009cac90Area *g_unk009ca910;
+Unk009cac90Area *g_unk009ca910;
 // GLOBAL: LEGOBATMAN 0x009ca934
-extern Unk009cac90Area *g_unk009ca934;
+Unk009cac90Area *g_unk009ca934;
 
 // FUNCTION: LEGOBATMAN 0x004b59c0
 void FUN_004b59c0(MENU *menu) {
@@ -2164,9 +2164,9 @@ void FUN_004b59c0(MENU *menu) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009cd8d8
-extern i16 g_unk009cd8d8;
+i16 g_unk009cd8d8;
 // GLOBAL: LEGOBATMAN 0x009cd8dc
-extern i16 g_unk009cd8dc;
+i16 g_unk009cd8dc;
 
 // FUNCTION: LEGOBATMAN 0x004b5a70
 static void FUN_004b5a70(MENU *menu) {

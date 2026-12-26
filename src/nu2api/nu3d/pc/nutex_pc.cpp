@@ -2057,7 +2057,7 @@ WaterMaterial *g_nutex_029dcbe0;
 // GLOBAL: LEGOBATMAN 0x029dcbe4
 extern i32 g_nutex_029dcbe4;
 // GLOBAL: LEGOBATMAN 0x00ad31b8
-extern i32 g_unk00ad31b8;
+i32 g_unk00ad31b8;
 // GLOBAL: LEGOBATMAN 0x009a18bc
 f32 g_unk009a18bc = 0.26666668f;
 // GLOBAL: LEGOBATMAN 0x009a18c0

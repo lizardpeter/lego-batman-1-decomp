@@ -47,6 +47,15 @@
 #include "../../apiobject_unk_api.h"
 #include "../../gamelib/terrain_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad68ec
+u8 (*g_unk00ad68ec)(char *name);
+
+// GLOBAL: LEGOBATMAN 0x00ad4524
+i32 g_unk00ad4524;
+
+// GLOBAL: LEGOBATMAN 0x00ad4514
+i32 condition_has_no_goto;
+
 // FUNCTION: LEGOBATMAN 0x006a1370
 static void NuVecZeroInline(f32 *v);
 
@@ -5205,7 +5214,8 @@ void AIPathNodeBeenMoved(AISYS_s *context, AIPATH_s *path, AIPATHNODE_s *node) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006a9f40
-extern "C" void AIPathNodeUpdatePos(AISYS_s *context, AIPATH_s *path, AIPATHNODE_s *node) {
+extern "C" void AIPathNodeUpdatePos(AISYS_s *context, AIPATH_s *path,
+                                    AIPATHNODE_s *node) {
   i32 node_index;
   i32 connection_index;
   AIPATHCNX_s *connection;

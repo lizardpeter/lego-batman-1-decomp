@@ -728,7 +728,7 @@ extern i32 g_unk00ab0854;
 struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
-extern u8 *g_unk00acd7fc;
+u8 *g_unk00acd7fc;
 extern u32 g_unk00ab08d4, g_unk00ab08d8, g_unk00ab08dc, g_unk00ab08e0;
 extern u32 g_unk00ab08e4, g_unk00ab08e8, g_unk00ab08ec, g_unk00ab08f0;
 extern i32 g_unk00ab08f4;
@@ -751,13 +751,13 @@ extern i16 *g_unk00a95860;
 // GLOBAL: LEGOBATMAN 0x00a9585c
 extern i16 *g_unk00a9585c;
 extern i32 g_unk00aca420;
-extern i32 hub_from_superstory;
-extern i32 hub_startoutsidebonusdoor_area;
+i32 hub_from_superstory = -1;
+i32 hub_startoutsidebonusdoor_area = -1;
 i32 g_unk00ad12b4;
-extern u8 *g_unk00ad1164;
+u8 *g_unk00ad1164;
 i32 g_unk00ad15ac;
-extern u8 *g_unk00ad1160;
-extern u8 *g_unk00ad115c;
+u8 *g_unk00ad1160;
+u8 *g_unk00ad115c;
 // GLOBAL: LEGOBATMAN 0x00ad1a0c
 i16 *g_unk00ad1a0c;
 i32 g_unk00ad1270;
@@ -1298,7 +1298,7 @@ void FUN_0064d2c0(void *world) {
 
 struct HWND__;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
-extern HWND__ *g_hwnd_0ad31c4;
+HWND__ *g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x02a17b80
 extern i32(__stdcall *g_unk02a17b80)(void *, i32, i32, i32);
 
@@ -1313,8 +1313,8 @@ struct Obj64e720 {
 };
 extern f32 MissionPlayerIconSize;
 extern f32 ICONX;
-extern i32 g_unk00967724;
-extern i32 g_unk00967728;
+i32 g_unk00967724 = -1;
+i32 g_unk00967728 = -1;
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
 
@@ -1415,7 +1415,7 @@ extern f32 PANEL3DMULX;
 // GLOBAL: LEGOBATMAN 0x009ccac4
 extern f32 PANEL3DMULY;
 // GLOBAL: LEGOBATMAN 0x00967730
-extern i32 g_unk00967730;
+i32 g_unk00967730 = -1;
 
 // FUNCTION: LEGOBATMAN 0x0064e8a0
 void FUN_0064e8a0(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
@@ -1587,13 +1587,13 @@ extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x0093e358
 extern StatusMiniKitRow64 g_unk0093e358[];
 // GLOBAL: LEGOBATMAN 0x00acd9c4
-extern f32 g_unk00acd9c4[];
+f32 g_unk00acd9c4[];
 // GLOBAL: LEGOBATMAN 0x0096530c
-extern f32 g_unk0096530c;
+f32 g_unk0096530c = 0.5f;
 // GLOBAL: LEGOBATMAN 0x009652c8
 extern f32 g_unk009652c8;
 // GLOBAL: LEGOBATMAN 0x00966618
-extern i32 g_unk00966618;
+i32 g_unk00966618 = -1;
 extern f32 FRAMETIME;
 struct StatusWorld64;
 extern WORLDINFO_s *WORLD;
@@ -2047,7 +2047,7 @@ f32 g_unk00966b64 = -0.666f;
 // GLOBAL: LEGOBATMAN 0x00966b68
 f32 g_unk00966b68 = 0.6f;
 // GLOBAL: LEGOBATMAN 0x0096772c
-extern i32 g_unk0096772c;
+i32 g_unk0096772c = -1;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x00966b44
@@ -2278,7 +2278,7 @@ struct MISSIONSYS_s;
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 // GLOBAL: LEGOBATMAN 0x009638a0
-extern i32 g_unk009638a0;
+i32 g_unk009638a0 = -1;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009638ac
 extern LEVELDATA_s *(*g_unk009638ac)(i32);
@@ -2312,7 +2312,7 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *CREDITS_LDATA;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb6e0
-extern LEVELDATA_s *g_unk00acb6e0;
+LEVELDATA_s *g_unk00acb6e0;
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 void NeedScreenGrab(i32 needed);
 void FUN_005a57d0(void);

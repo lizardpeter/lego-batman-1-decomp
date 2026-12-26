@@ -1082,7 +1082,7 @@ int NuMemFileOpenSize(int file) {
 int NuMcFileOpenSize(int file) { return 0; }
 
 // GLOBAL: LEGOBATMAN 0x0099f280
-extern char *iop_image_name;
+char *iop_image_name = "ioprp300.img";
 
 // FUNCTION: LEGOBATMAN 0x006d91d0
 void NuFileSetCurrentSysDirectory(char *path) {
@@ -1819,7 +1819,7 @@ static FILEEXTINFO extensions[0x60];
 // GLOBAL: LEGOBATMAN 0x00ad7630
 static int num_extensions;
 // GLOBAL: LEGOBATMAN 0x0099f270
-extern int g_unk0099f270;
+int g_unk0099f270 = -1;
 
 // FUNCTION: LEGOBATMAN 0x006d3b30
 int NuFileExtGetExt(char *dst, int dst_size, int type) {

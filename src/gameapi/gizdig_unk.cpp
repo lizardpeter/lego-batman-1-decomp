@@ -628,21 +628,21 @@ struct DigDebrisSys {
 
 extern i32 dig_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x00966600
-extern i32 g_unk00966600;
+i32 g_unk00966600 = -1;
 // GLOBAL: LEGOBATMAN 0x00966608
-extern i32 g_unk00966608;
+i32 g_unk00966608 = -1;
 // GLOBAL: LEGOBATMAN 0x0096660c
-extern i32 g_unk0096660c;
+i32 g_unk0096660c = -1;
 // GLOBAL: LEGOBATMAN 0x00966610
-extern i32 g_unk00966610;
+i32 g_unk00966610 = -1;
 // GLOBAL: LEGOBATMAN 0x00966630
-extern i32 g_unk00966630;
+i32 g_unk00966630 = -1;
 // GLOBAL: LEGOBATMAN 0x00966634
-extern i32 g_unk00966634;
+i32 g_unk00966634 = -1;
 // GLOBAL: LEGOBATMAN 0x0096663c
-extern i32 g_unk0096663c;
+i32 g_unk0096663c = -1;
 // GLOBAL: LEGOBATMAN 0x00966640
-extern i32 g_unk00966640;
+i32 g_unk00966640 = -1;
 // GLOBAL: LEGOBATMAN 0x009657c0
 f32 g_unk009657c0 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x009657c4
@@ -1162,10 +1162,10 @@ struct Unk63c870Obj {
   char pad1[0x9d0 - 0x54];
   i16 sfx;
 };
-extern i16 g_unk00961a6c;
-extern i16 g_unk00961a70;
-extern i16 g_unk00961a74;
-extern i16 g_unk00961a78;
+i16 g_unk00961a6c = -1;
+i16 g_unk00961a70 = -1;
+i16 g_unk00961a74 = -1;
+i16 g_unk00961a78 = -1;
 
 // FUNCTION: LEGOBATMAN 0x0063c870
 static void FUN_0063c870(Unk63c870Obj *o) {
@@ -1297,11 +1297,11 @@ f32 g_unk009656d4 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x009656d8
 i32 g_unk009656d8 = -1;
 // GLOBAL: LEGOBATMAN 0x00966638
-extern i32 g_unk00966638;
+i32 g_unk00966638 = -1;
 // GLOBAL: LEGOBATMAN 0x009622f4
-extern i32 g_unk009622f4;
+i32 g_unk009622f4 = -1;
 // GLOBAL: LEGOBATMAN 0x00961948
-extern i16 g_unk00961948;
+i16 g_unk00961948 = -1;
 struct CHARACTERMODEL_s;
 struct ANIMPACKET_s;
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
@@ -1586,7 +1586,7 @@ struct Unk0063d1f0Target {
 // GLOBAL: LEGOBATMAN 0x00acedd8
 extern Unk0063d1f0Target g_unk00acedd8[];
 // GLOBAL: LEGOBATMAN 0x00a9606c
-extern i32 g_unk00a9606c;
+i32 g_unk00a9606c;
 
 extern "C" i32 TerrainPlatId(void);
 

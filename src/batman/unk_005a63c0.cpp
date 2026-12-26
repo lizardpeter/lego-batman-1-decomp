@@ -939,7 +939,7 @@ extern i16 g_unk00961acc;
 // GLOBAL: LEGOBATMAN 0x00966624
 extern i32 g_unk00966624;
 // GLOBAL: LEGOBATMAN 0x00a97dbc
-extern f32 g_unk00a97dbc[2];
+f32 g_unk00a97dbc[2];
 
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);

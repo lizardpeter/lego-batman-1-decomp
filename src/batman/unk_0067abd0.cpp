@@ -15,7 +15,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_0067abd0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 // GLOBAL: LEGOBATMAN 0x00968de4
-extern i16 g_unk00968de4;
+i16 g_unk00968de4 = 1;
 
 static __forceinline u32 RingColour(numtl_s *mtl, u8 bl, u8 g, u8 r, u8 al) {
   i32 dyn = DynamicMaterialManager::IsDynamicMaterial(mtl);

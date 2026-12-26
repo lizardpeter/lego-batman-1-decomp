@@ -420,7 +420,7 @@ struct Unk_00492f80_s {
 i32 Unk_00492f80_s::Get() { return value; }
 
 // GLOBAL: LEGOBATMAN 0x009c5870
-extern i32 g_unk009c5870;
+i32 g_unk009c5870;
 
 // FUNCTION: LEGOBATMAN 0x00492f90
 i32 FUN_00492f90(void) { return g_unk009c5870 == 0; }
@@ -467,7 +467,7 @@ void Hub_SetLevelSelectedCutscene(char *name) {
   }
 }
 
-extern i32 g_unk009c9f68;
+i32 g_unk009c9f68;
 extern i32 g_unk009ca990;
 extern f32 g_unk00a97d74;
 void BackupMenu(void);
@@ -1072,7 +1072,7 @@ extern u8 g_unk009cade8[2];
 // GLOBAL: LEGOBATMAN 0x009cacc8
 extern u8 g_unk009cacc8[2];
 // GLOBAL: LEGOBATMAN 0x009cac8c
-extern u8 g_unk009cac8c[2];
+u8 g_unk009cac8c[2];
 f32 g_unk0093f584 = 0.75f;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
@@ -1431,7 +1431,7 @@ void Unk_00495d30(HubMkWorld *w, variptr_u *buf, variptr_u *end) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0096685c
-extern f32 g_unk0096685c;
+f32 g_unk0096685c = 0.333f;
 extern char *CDataList;
 i32 FUN_0073c990(f64 v);
 struct GameObject_s;
@@ -1817,7 +1817,7 @@ extern char *ADataList;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern f32 *HubAreaPanelX;
-extern f32 HubEpisodeTitleY;
+f32 HubEpisodeTitleY = -0.595f;
 f32 HubEpisodeTitleSize = 0.5f;
 f32 HubEpisodeSubtitleY = -0.745f;
 f32 HubEpisodeSubtitleSize = 0.6f;
@@ -1837,7 +1837,7 @@ extern i16 g_unk009cd728;
 extern i32 g_unk00ab090c;
 // GLOBAL: LEGOBATMAN 0x00ab0930
 extern i32 GOLDBRICKPOINTS;
-extern i32 g_unk00ab0968;
+i32 g_unk00ab0968;
 extern i32 EpGoldBrickCount;
 extern i32 EpGoldBrickTotal;
 extern i32 EpCharKitCount;
@@ -2412,12 +2412,12 @@ extern "C" void Hub_ClearStats(void) {
 
 f32 HubStatsTime;
 
-extern i32 HubLastArea;
+i32 HubLastArea;
 
 // GLOBAL: LEGOBATMAN 0x00acb6a4
 extern f32 hub_area_time;
 
-extern i32 HubArea;
+i32 HubArea;
 
 // GLOBAL: LEGOBATMAN 0x00acb6ac
 extern f32 hub_episode_time;
@@ -4038,7 +4038,7 @@ f32 g_unk009c912c;
 f32 g_unk009c90b0;
 extern u8 g_unk00aca818[];
 extern u8 g_unk00aca82e;
-extern f32 g_unk00aca848;
+f32 g_unk00aca848;
 
 extern i32 g_unk00acb6dc;
 
@@ -4136,11 +4136,11 @@ extern f32 g_unk00965964; // collection y
 // GLOBAL: LEGOBATMAN 0x009cd878
 extern "C" i16 g_unk009cd878;
 // GLOBAL: LEGOBATMAN 0x009cda6c
-extern i16 g_unk009cda6c;
+i16 g_unk009cda6c;
 // GLOBAL: LEGOBATMAN 0x009cd8c4
 extern i16 g_unk009cd8c4;
 // GLOBAL: LEGOBATMAN 0x009cda94
-extern i16 g_unk009cda94;
+i16 g_unk009cda94;
 
 extern i32 last_hub_area;
 struct Unk00640b80Collection;
@@ -4538,7 +4538,7 @@ Unk009c96b4 *g_unk009c96b4;
 // GLOBAL: LEGOBATMAN 0x00acb6b4
 extern f32 g_unk00acb6b4[2];
 // GLOBAL: LEGOBATMAN 0x00acb6a0
-extern u16 g_unk00acb6a0[2];
+u16 g_unk00acb6a0[2];
 extern i32 g_unk0095f728;
 extern i32 g_unk0095f72c;
 extern u8 HubMissionActive0;
@@ -4820,7 +4820,7 @@ extern HubTerSurface TerSurface[32];
 // GLOBAL: LEGOBATMAN 0x00964e54
 extern i32 g_unk00964e54;
 // GLOBAL: LEGOBATMAN 0x00966860
-extern f32 g_unk00966860;
+f32 g_unk00966860 = 0.025f;
 extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x0093ea44
 static f32 HubMiniKitViewerBaseY = 0.143f;
@@ -5254,7 +5254,7 @@ struct nugspline_s;
 HubUpdateView9114 *g_unk009c9114;
 struct HubSpecialView;
 // GLOBAL: LEGOBATMAN 0x009c9fc0
-extern HubSpecialView *g_9c9fc0;
+HubSpecialView *g_9c9fc0;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 f32 g_unk0093ea10 = 1.0f;
 extern f32 g_unk0093f5a0[];
@@ -5822,7 +5822,7 @@ extern const nuvec_s g_unk00859ee0;
 // GLOBAL: LEGOBATMAN 0x0093ea2c
 extern i32 HubTrueJediTypeAlpha;
 // GLOBAL: LEGOBATMAN 0x0093ea6c
-extern f32 g_unk0093ea6c;
+f32 g_unk0093ea6c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0093f928
 static f32 g_unk0093f928 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
@@ -5851,7 +5851,7 @@ extern f32 DrawCoinTotalTime;
 // GLOBAL: LEGOBATMAN 0x009ccbe4
 extern f32 g_unk009ccbe4;
 // GLOBAL: LEGOBATMAN 0x009ccc28
-extern f32 g_unk009ccc28;
+f32 g_unk009ccc28;
 // GLOBAL: LEGOBATMAN 0x009ccd14
 extern i32 g_unk009ccd14;
 // GLOBAL: LEGOBATMAN 0x00ab0904
@@ -5871,7 +5871,7 @@ extern f32 LevTime[];
 // GLOBAL: LEGOBATMAN 0x00aca848
 extern f32 g_unk00aca848;
 // GLOBAL: LEGOBATMAN 0x00aca84c
-extern f32 g_unk00aca84c;
+f32 g_unk00aca84c;
 // GLOBAL: LEGOBATMAN 0x00aca850
 extern f32 g_unk00aca850;
 // GLOBAL: LEGOBATMAN 0x00aca890

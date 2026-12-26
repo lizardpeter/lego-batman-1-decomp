@@ -174,7 +174,7 @@ struct Unk00737dc0Scene {
 };
 
 // GLOBAL: LEGOBATMAN 0x009a2344
-extern f32 g_unk009a2344;
+f32 g_unk009a2344 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x029e3dc0
 extern Unk00737dc0Scene g_unk029e3dc0[];
 // GLOBAL: LEGOBATMAN 0x029df988
@@ -1436,7 +1436,7 @@ struct POST_SHADER_PROGRAM_POOL {
 };
 
 // GLOBAL: LEGOBATMAN 0x029dd988
-extern POST_SHADER_PROGRAM_POOL PostShaderProgramPool;
+POST_SHADER_PROGRAM_POOL PostShaderProgramPool;
 // A shader cache entry: {compiled shader, its token stream}.
 struct ShaderEntry006fc180 {
   void *shader;
@@ -1450,9 +1450,9 @@ struct ShaderEntry006fc180 {
 };
 
 // GLOBAL: LEGOBATMAN 0x029dddb0
-extern std::vector<ShaderEntry006fc180> PostVertexShaderCache;
+std::vector<ShaderEntry006fc180> PostVertexShaderCache;
 // GLOBAL: LEGOBATMAN 0x029dddc0
-extern std::vector<ShaderEntry006fc180> PostPixelShaderCache;
+std::vector<ShaderEntry006fc180> PostPixelShaderCache;
 
 extern "C" void PCDeviceCreateVertexShader(const u32 *function, void **shader);
 extern "C" void PCDeviceCreatePixelShader(const u32 *function, void **shader);

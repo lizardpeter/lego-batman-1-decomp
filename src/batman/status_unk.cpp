@@ -26,7 +26,7 @@
 // FUNCTION: LEGOBATMAN 0x00478110
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-extern i32 dat_009c61d8[4];
+i32 dat_009c61d8[4];
 extern i32 dat_00ad1fd0[4];
 extern char dat_0093d674[];
 

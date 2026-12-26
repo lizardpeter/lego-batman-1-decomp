@@ -346,7 +346,7 @@ extern unsigned int nuspecial_draw_state;
 
 struct Unk73a000Material;
 // GLOBAL: LEGOBATMAN 0x029f3f68
-extern Unk73a000Material **nurndr_forced_mtl_table;
+Unk73a000Material **nurndr_forced_mtl_table;
 
 // GLOBAL: LEGOBATMAN 0x029f3f6c
 extern int nurndr_nforced_mtls;
@@ -805,7 +805,7 @@ void NuSpecialClear(nuhspecial_s *special) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a248c
-extern int nuspecial_clip_state;
+int nuspecial_clip_state = -1;
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 typedef struct nuprim_vertex_group_source_s { // size 0x8
@@ -1111,17 +1111,17 @@ void NuQFntSetSpaceWidth(VUFNT *font, f32 width) { nuqfnt_space_width = width; }
 
 #define NUQFNT_CS_HALF_HEIGHT 2 /* unit width, half height */
 
-extern f32 qfnt_height_scale;
+f32 qfnt_height_scale = 1.0f;
 
-extern f32 qfnt_len_scale;
+f32 qfnt_len_scale = 1.0f;
 
 extern f32 qfnt_offscale_y;
 
 extern f32 qfnt_offscale_x;
 
-extern f32 qfnt_rezscale_h;
+f32 qfnt_rezscale_h = 1.0f;
 
-extern f32 qfnt_rezscale_w;
+f32 qfnt_rezscale_w = 1.0f;
 
 extern i32 nuqfnt_cs_mode;
 
@@ -1437,9 +1437,9 @@ extern "C" f32 NuQFntBaseline(VUFNT *font) {
   return *font->y_scale * font->baseline * qfnt_height_scale;
 }
 
-extern f32 qfnt_justify_stretch;
+f32 qfnt_justify_stretch = 1.0f;
 
-extern f32 qfnt_justify_squash;
+f32 qfnt_justify_squash = 1.0f;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00710830
@@ -1700,7 +1700,7 @@ typedef struct nunrand_s { // size 0x4
   i32 value;               // 0x0
 } NURAND;
 
-extern NURAND texanim_rand;
+nunrand_s texanim_rand;
 
 static u32 nta_sig_on = 0;
 

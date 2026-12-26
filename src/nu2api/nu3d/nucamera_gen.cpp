@@ -113,7 +113,7 @@ struct CamSrcView {
 };
 extern "C" void *FUN_0073cb80(void *p, int v, u32 n);
 #include "../numath/nutrig_unk.h"
-extern NUMTX g_unk02a10b60;
+NUMTX g_unk02a10b60;
 void FUN_006922f0(NUMTX *m, NUMTX *m0);
 
 // FUNCTION: LEGOBATMAN 0x00715200
@@ -144,7 +144,7 @@ extern i32 g_unk009a1e48;
 // GLOBAL: LEGOBATMAN 0x009a1e4c
 extern i32 g_unk009a1e4c;
 // GLOBAL: LEGOBATMAN 0x029f3f74
-extern i32 PS2_REZ_W;
+i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 extern i32 PS2_REZ_H;
 // GLOBAL: LEGOBATMAN 0x009a6f10
@@ -434,7 +434,7 @@ extern "C" void NuCameraSetReflect(NUCAMERA *camera, NUCAMERAREFLECT *reflect) {
   *reflect = global_reflect;
 }
 
-extern NUVEC cam_axes;
+NUVEC cam_axes = {1.0f, 1.0f, 1.0f};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -772,7 +772,7 @@ struct Cam716b20 {
   int d[27];
 };
 struct nucamera_s;
-extern nucamera_s NuPortalRestoreCamera;
+nucamera_s NuPortalRestoreCamera;
 extern Cam716b20 g_cam29f3d90;
 struct Cam716b20;
 Cam716b20 *NuPortalCameraSelect;

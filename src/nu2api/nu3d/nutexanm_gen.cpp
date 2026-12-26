@@ -1825,7 +1825,10 @@ extern NUVEC NuRndrDebRange;
 
 extern NUVEC NuRndrDebBase;
 
-extern NUVEC debris_box_corners[8];
+NUVEC debris_box_corners[8] = {{-0.2f, -0.2f, -0.05f}, {0.2f, -0.2f, -0.05f},
+                               {-0.2f, 0.2f, -0.05f},  {0.2f, 0.2f, -0.05f},
+                               {-0.5f, -0.5f, 0.8f},   {0.5f, -0.5f, 0.8f},
+                               {-0.5f, 0.5f, 0.8f},    {0.5f, 0.5f, 0.8f}};
 
 extern NUCAMERA global_camera;
 
@@ -2051,7 +2054,7 @@ struct Blk8 {
   i32 v[8];
 };
 extern Blk8 g_unk029f1920;
-extern i32 g_unk029f2b18;
+i32 g_unk029f2b18;
 extern u16 g_unk00b102e8;
 extern i32 g_unk00b10560;
 
@@ -2156,7 +2159,7 @@ struct PC_HG_SHADOW_GROUP { // size 0x10
   u8 joint_index;
 };
 // GLOBAL: LEGOBATMAN 0x009a7750
-extern i32 g_unk009a7750; // saga: PCShadowSurfaceSamplingEnabled
+i32 g_unk009a7750 = 1; // saga: PCShadowSurfaceSamplingEnabled
 
 // FUNCTION: LEGOBATMAN 0x007143f0
 // from saga-pc nu2api/nu3d_includes.cpp (NuHGobjRndrRandShadowSurfacePoints)
@@ -2694,7 +2697,7 @@ i32 FUN_00713aa0(i32, i32, i32) { return FUN_00713a10(); }
 void Unk_00713ab0(void) { g_unk029f2b54 = 1; }
 
 // GLOBAL: LEGOBATMAN 0x009a6ea0
-extern i32 g_unk009a6ea0;
+i32 g_unk009a6ea0 = 13;
 
 // FUNCTION: LEGOBATMAN 0x00714e80
 void Unk_00714e80(i32 value) { g_unk009a6ea0 = value; }

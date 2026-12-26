@@ -82,9 +82,9 @@ struct RndrMatView {
   u32 flags_26c;
   u32 flags_270;
 };
-extern RndrMatView *g_rndr_mat_b1ba7c;
+RndrMatView *g_rndr_mat_b1ba7c;
 extern f32 g_rndr_f_29de330;
-extern i32 g_unk009a1960;
+i32 g_unk009a1960 = 1;
 struct RndrSizePacket;
 
 void NuRndrResetStreamBuffer(void);
@@ -235,7 +235,7 @@ static void SetDepthMode(i32 mode) {
 // GLOBAL: LEGOBATMAN 0x0094e324
 extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009a195c
-extern f32 g_unk009a195c;
+f32 g_unk009a195c = -1.0f;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 
@@ -769,8 +769,8 @@ struct RndrTexState006ec890 {
   f32 c;
   f32 d;
 };
-extern RndrTexState006ec890 *g_rndr_tex_state_cur;
-extern RndrTexState006ec890 *g_rndr_tex_state_last;
+RndrTexState006ec890 *g_rndr_tex_state_cur;
+RndrTexState006ec890 *g_rndr_tex_state_last;
 extern u8 g_unk0094c0bb;
 
 // GLOBAL: LEGOBATMAN 0x02996110
@@ -1223,7 +1223,7 @@ void NuRndrFxSet(f32 height, u32 colour) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a19dc
-extern i32 g_unk009a19dc;
+i32 g_unk009a19dc = 1;
 
 // FUNCTION: LEGOBATMAN 0x006ed080
 void Unk_006ed080(i32 value) { g_unk009a19dc = value; }
@@ -1459,7 +1459,7 @@ struct VPST_MAT {
   f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32,
       m33;
 };
-extern VPST_MAT NuCameraScalingTemplate;
+VPST_MAT NuCameraScalingTemplate;
 
 // FUNCTION: LEGOBATMAN 0x006ed460
 i32 Unk_006ed460(void) {
@@ -2631,7 +2631,7 @@ void FUN_006eea60(DEBRIS_INFO *effect) {
   }
 }
 
-extern void *g_unk029d1040;
+void *g_unk029d1040;
 extern void *g_unk029d106c;
 struct PrimStream_s;
 extern PrimStream_s *NuPrimStreamBufferPointer;

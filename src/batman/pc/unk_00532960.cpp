@@ -11,7 +11,7 @@
 #include "../../nu2api/nucore/nutime_unk_api.h"
 #include "d3dCore.h"
 
-extern i32 g_unk0094e494;
+i32 g_unk0094e494 = -4;
 
 // FUNCTION: LEGOBATMAN 0x00532494
 i32 GetUnk0094e494() { return g_unk0094e494; }
@@ -135,7 +135,7 @@ struct NUTIME_ {
   i32 high;
 };
 // GLOBAL: LEGOBATMAN 0x009d6d0c
-extern NUTIME_ g_unk009d6d0c;
+NUTIME_ g_unk009d6d0c;
 // GLOBAL: LEGOBATMAN 0x0094c0cc
 extern i32 g_unk0094c0cc;
 extern "C" void oaStartBenchmark();

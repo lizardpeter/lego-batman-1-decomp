@@ -19,10 +19,13 @@
 #include "../numath/nuvec_unk_api.h"
 #include "../numusic/sfx_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00a95dc0
+NuMusic music_man;
+
 typedef struct nusound_filename_info_s nusound_filename_info_s;
 
 // GLOBAL: LEGOBATMAN 0x0095d910
-extern char *audio_ps2_music_ext;
+char *audio_ps2_music_ext = ".vag";
 // GLOBAL: LEGOBATMAN 0x00a958f0
 i16 *ActionPairTab;
 // GLOBAL: LEGOBATMAN 0x00a95d84
@@ -552,8 +555,8 @@ void SetCameraEffectMatrix(void) {
   Unk_ReturnOne_006ecb20(&effect_matrix);
 }
 
-extern i32 g_unk029f1be8;
-extern i32 g_unk029f1bfc;
+i32 g_unk029f1be8;
+i32 g_unk029f1bfc;
 // FUNCTION: LEGOBATMAN 0x005a24d0
 void SetCameraMatrices(void) {
   g_unk029f1be8 = 1;
@@ -640,7 +643,7 @@ static i32 NarrowSockPositionAllowed(SndBank *system, SndInst *position,
   return 1;
 }
 
-extern i32 g_unk00a9637c;
+i32 g_unk00a9637c;
 struct GameObject_s;
 
 struct NarrowSockObj {
@@ -709,7 +712,7 @@ struct CamResetWorld {
 };
 extern i32 MiniCutCam;
 struct Unk41a080Spline;
-extern Unk41a080Spline *ObstacleCamSpl;
+Unk41a080Spline *ObstacleCamSpl;
 extern void FUN_00616390(void);
 
 // FUNCTION: LEGOBATMAN 0x005a26f0

@@ -74,12 +74,12 @@ typedef struct MISSIONSYS_s {
 } MISSIONSYS;
 
 // GLOBAL: LEGOBATMAN 0x00acd7f8
-extern MISSIONSYS *MissionSys;
+MISSIONSYS *MissionSys;
 
 struct TIMER_s;
 
 // GLOBAL: LEGOBATMAN 0x00acd7f4
-extern NUMTL *CharShadowMtl;
+NUMTL *CharShadowMtl;
 
 struct Unk_0062c5b0Entry {
   i32 v[3];
@@ -792,8 +792,8 @@ struct Unk62c8e0Rgb {
 
 extern char g_unk00859b84[];
 extern f32 FadeSysFade;
-extern f32 ForceGlowTime;
-extern f32 ForceGlowHoldDuration;
+f32 ForceGlowTime = 0.1f;
+f32 ForceGlowHoldDuration = 0.1f;
 extern i32 MiniCutCam;
 extern char *g_unk00ab3960[];
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -1172,7 +1172,7 @@ void FUN_0062d160(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00964e54
-extern i32 g_unk00964e54;
+i32 g_unk00964e54 = 1;
 extern i32 g_shadowMethod;
 extern i32 g_unk009604ec, g_unk009604f0, g_unk009604f4;
 

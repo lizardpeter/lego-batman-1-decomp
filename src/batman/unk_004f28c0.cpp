@@ -165,7 +165,7 @@ struct Unk004f3110Slot {
 // GLOBAL: LEGOBATMAN 0x009cce50
 extern Unk004f3110Slot g_unk009cce50[2];
 // GLOBAL: LEGOBATMAN 0x00ab3648
-extern i32 HIGHGAMEOBJECT;
+i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;

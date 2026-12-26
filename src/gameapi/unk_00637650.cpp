@@ -70,7 +70,7 @@ static TAG_TRANSFER Tag_Transfer[2];
 
 i32 g_unk00ace070;
 
-extern i32 g_unk00965484;
+i32 g_unk00965484 = 2;
 f32 g_unk00ace06c;
 
 // FUNCTION: LEGOBATMAN 0x00637680
@@ -144,7 +144,7 @@ extern i32 g_unk00965484;
 extern i32 HIGHGAMEOBJECT;
 extern GameObject_s *Obj;
 struct GameObject_s;
-extern f32 g_unk00965488;
+f32 g_unk00965488 = 0.7f;
 extern GameObject_s *Player[8];
 
 // GLOBAL: LEGOBATMAN 0x00960544
@@ -489,7 +489,7 @@ struct TagObj {
 };
 
 extern i32 g_unk00960530;
-extern i16 g_unk009619e8;
+i16 g_unk009619e8 = -1;
 
 extern i32 HIGHGAMEOBJECT;
 
@@ -592,7 +592,7 @@ void FUN_006381c0(i32 effect0, i32 effect1, i32 count) {
   }
 }
 
-extern f32 g_unk0096549c;
+f32 g_unk0096549c = 1.0f;
 struct Unk00638420Inner {
   char padb8[0xb8];
   f32 fb8;
@@ -770,13 +770,13 @@ extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x009631b0
 extern i32 g_unk009631b0;
 // GLOBAL: LEGOBATMAN 0x009631ac
-extern i32 g_unk009631ac;
+i32 g_unk009631ac = -1;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009604c0
 extern i32 g_unk009604c0;
 // GLOBAL: LEGOBATMAN 0x009654a0
-extern f32 g_unk009654a0;
+f32 g_unk009654a0 = 0.125f;
 // GLOBAL: LEGOBATMAN 0x00943810
 extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x00a95800

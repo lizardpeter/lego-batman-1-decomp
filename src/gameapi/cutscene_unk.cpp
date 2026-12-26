@@ -50,6 +50,12 @@
 #include "unk_00648950_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00acb788
+i32 g_unk00acb788;
+
+// GLOBAL: LEGOBATMAN 0x00acb714
+i32 CUTSTOPGAME;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00618710
 static f32 NuFabs(f32 f);
@@ -1597,7 +1603,7 @@ struct CutsceneHolder_unk {
 
 i32 g_unk00acb798;
 i32 g_unk00acb728;
-extern f32 g_unk00aca83c;
+f32 g_unk00aca83c;
 extern f32 g_unk00aca890;
 void SetUnk00a28cd0(i32 v);
 void PcSetFlag009d58f8(u8 v);
@@ -2212,8 +2218,8 @@ i32 (*g_unk00acb7ec)(CutDrawWorld *world, CUTINFO_s *cut, i32 character_id);
 extern i32 g_unk00966470;
 struct ItemTable;
 extern ItemTable *g_itemTable;
-extern f32 g_unk00ad0c04;
-extern f32 g_unk00ad0c08;
+f32 g_unk00ad0c04;
+f32 g_unk00ad0c08;
 struct GAMECHARACTERDATA_s;
 extern GAMECHARACTERDATA_s *GCDataList;
 extern i32 g_shadowMethod;
@@ -3138,7 +3144,7 @@ extern CUT_PLAYER_ACTIVE *CutScenePlayer;
 extern WORLDINFO_s *WORLD;
 struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
-extern i32 g_unk009686d4;
+i32 g_unk009686d4 = -1;
 extern i32 NextArea_FreePlay;
 extern i32 FreePlay;
 
@@ -3515,7 +3521,7 @@ void FUN_0061e040(CutsceneOwner_s *o) {
 }
 
 void (*g_unk00acb7c4)(CUTINFO *);
-extern i32 g_unk0096399c;
+i32 g_unk0096399c = -1;
 extern i32 g_unkadf68c;
 // GLOBAL: LEGOBATMAN 0x00acb784
 static i32 g_unk00acb784;
@@ -3713,19 +3719,19 @@ void (*g_unk00acb7c8)(CUTINFO *);
 void (*g_unk00acb7cc)(void);
 void (*g_unk00acb7d0)(CUTINFO *);
 extern i32 (*g_unk009441a0)(void);
-extern i32 g_unk00963984;
-extern LEVELDATA_s *BatcaveLevelA;
+i32 g_unk00963984 = 1;
+LEVELDATA_s *BatcaveLevelA;
 extern LEVELDATA_s *STATUS_LDATA;
 extern LEVELDATA_s *Chapter1IntroALevel;
 extern LEVELDATA_s *GothamStreetsIntroLevel;
 extern AREADATA *g_unk00aca568;
 struct LEVELDATA_s;
 extern LEVELDATA_s *PrevLevelData;
-extern i32 RenderHubFromCutscenePlayer;
+i32 RenderHubFromCutscenePlayer;
 extern i32 SuperStory;
 extern i32 g_unk00ab39d0;
 extern volatile i32 g_unk00ab39dc;
-extern i32 g_unk00963954;
+i32 g_unk00963954 = 1;
 struct DOOR_s;
 struct GameObject_s;
 void FUN_006d1e40(i32 a, i32 b, f32 f);

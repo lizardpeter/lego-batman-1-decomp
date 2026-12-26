@@ -531,7 +531,7 @@ static i32 Ledge_LateralMiss(nuvec_s *pos, GameObject_s *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ac7468
-extern i32 g_unk00ac7468;
+i32 g_unk00ac7468;
 
 /* Takes these absolute values through the float's bit pattern. */
 static f32 LedgeFabs(f32 value) {
@@ -769,11 +769,11 @@ struct Unk5e1230Model {
 // GLOBAL: LEGOBATMAN 0x009618f4
 extern i16 g_unk009618f4;
 // GLOBAL: LEGOBATMAN 0x009618f8
-extern i16 g_unk009618f8;
+i16 g_unk009618f8 = -1;
 // GLOBAL: LEGOBATMAN 0x009618fc
 extern i16 g_unk009618fc;
 // GLOBAL: LEGOBATMAN 0x009619c4
-extern i16 g_unk009619c4;
+i16 g_unk009619c4 = -1;
 // GLOBAL: LEGOBATMAN 0x0096049c
 extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x0096048c
@@ -1260,7 +1260,7 @@ struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 
 // GLOBAL: LEGOBATMAN 0x00961664
-extern i32 g_unk00961664;
+i32 g_unk00961664 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005e1f10
 void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,

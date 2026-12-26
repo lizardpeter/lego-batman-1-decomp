@@ -12,6 +12,15 @@
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/nuportal_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00a28a90
+void *edgra_page_scene[8];
+
+// GLOBAL: LEGOBATMAN 0x009e8984
+i32 edgra_page_on[8];
+
+// GLOBAL: LEGOBATMAN 0x009e8198
+i32 edgra_page_used[8];
+
 struct nugscn_s;
 
 // GLOBAL: LEGOBATMAN 0x00a28d00
@@ -61,7 +70,7 @@ int NuStrNICmp(const char *a, const char *b, int n);
 i32 Unk_00561590(void) { return -1; }
 
 // GLOBAL: LEGOBATMAN 0x0095df50
-extern i32 g_unk0095df50;
+i32 g_unk0095df50 = 100;
 
 // FUNCTION: LEGOBATMAN 0x005615a0
 void Unk_005615a0(i32 value) { g_unk0095df50 = value; }
@@ -246,7 +255,7 @@ struct EdgraSample {
 };
 
 // GLOBAL: LEGOBATMAN 0x009f795c
-extern NUMTX *edgra_page_matrix_stack[8];
+NUMTX *edgra_page_matrix_stack[8];
 
 #include "../../nu2api/numath/nutrig_unk.h"
 extern "C" f32 NuFsqrt(f32 f);

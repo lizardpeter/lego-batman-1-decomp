@@ -1444,7 +1444,7 @@ struct View_00510220 {
 // GLOBAL: LEGOBATMAN 0x009cef58
 View_00510220 *g_unk009cef58;
 // GLOBAL: LEGOBATMAN 0x009cef4c
-extern const char *g_unk009cef4c;
+const char *g_unk009cef4c;
 // GLOBAL: LEGOBATMAN 0x009cef50
 nuvec_s *g_unk009cef50;
 // GLOBAL: LEGOBATMAN 0x009cef54
@@ -3657,9 +3657,9 @@ static void FUN_00505b70() {
 extern GameObject_s *player;
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x009364ec
-extern u16 g_unk009364ec;
+u16 g_unk009364ec = 65535;
 // GLOBAL: LEGOBATMAN 0x009364f0
-extern u16 g_unk009364f0;
+u16 g_unk009364f0 = 65535;
 
 #define UNK_PADCHECK(obj, msg, id)                                             \
   if (obj != NULL && msg != NULL && ((Unk504850Msg *)msg)->value != 0.0f) {    \
@@ -3761,9 +3761,9 @@ typedef struct MENU_s {
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00aca81c
-extern i32 PauseMenus_Align;
+i32 PauseMenus_Align;
 // GLOBAL: LEGOBATMAN 0x00aca820
-extern f32 PauseMenus_X;
+f32 PauseMenus_X;
 // GLOBAL: LEGOBATMAN 0x00ad735c
 extern i32 dme_align;
 // GLOBAL: LEGOBATMAN 0x00ad7304
@@ -5440,7 +5440,7 @@ typedef struct nufpcomjmp_s {
 } nufpcomjmp_s;
 
 // GLOBAL: LEGOBATMAN 0x00aca828
-extern LEVELDATA *levelconfig_ldata;
+LEVELDATA *levelconfig_ldata;
 // GLOBAL: LEGOBATMAN 0x0096324c
 extern nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[];
 
@@ -5597,9 +5597,9 @@ LEVELSPLINE *LevSplList;
 // GLOBAL: LEGOBATMAN 0x00aca8d8
 i32 LEVELSPLINECOUNT;
 // GLOBAL: LEGOBATMAN 0x00963188
-extern i32 levspl_i_start;
+i32 levspl_i_start = -1;
 // GLOBAL: LEGOBATMAN 0x0096318c
-extern i32 levspl_i_startcam;
+i32 levspl_i_startcam = -1;
 
 // FUNCTION: LEGOBATMAN 0x0060e640
 void LevelSplines_InitForGame(LEVELSPLINE *splines) {
@@ -5690,13 +5690,13 @@ void LevelSplines_InitForLevel(WORLDINFO_s *world) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00963198
-extern i32 LEVOBJREF_FIRSTOBJ;
+i32 LEVOBJREF_FIRSTOBJ = -1;
 // GLOBAL: LEGOBATMAN 0x0096319c
-extern i32 LEVOBJREF_LASTOBJ;
+i32 LEVOBJREF_LASTOBJ = -1;
 // GLOBAL: LEGOBATMAN 0x009631a0
-extern i32 LEVOBJREF_FIRSTREFOBJ;
+i32 LEVOBJREF_FIRSTREFOBJ = -1;
 // GLOBAL: LEGOBATMAN 0x009631a4
-extern i32 LEVOBJREF_LASTREFOBJ;
+i32 LEVOBJREF_LASTREFOBJ = -1;
 
 // from saga legoapi/world/levelobjects.cpp
 // FUNCTION: LEGOBATMAN 0x0060e8e0
@@ -6354,7 +6354,7 @@ void CompleteLevel(WORLDINFO_s *world) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00acb710
-extern GameObject_s *g_unk00acb710; // CutDeadVehiclePlayer
+GameObject_s *g_unk00acb710; // CutDeadVehiclePlayer
 // GLOBAL: LEGOBATMAN 0x00ab089c
 extern i32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -6397,7 +6397,7 @@ void FUN_0060f050(WORLDINFO_s *world, char *cutscene) {
 
 struct Unk5dfbd0;
 Unk5dfbd0 *FUN_005dfbd0(i32 id);
-extern i32 g_unk00aca880[4];
+i32 g_unk00aca880[4];
 extern f32 LevTime[];
 extern f32 FRAMETIME;
 
@@ -6417,7 +6417,7 @@ extern i32 SuperStoryEpisode;
 extern i32 hub_from_superstory;
 extern i32 g_unk009638a0;
 struct LEVELDATA_s;
-extern LEVELDATA_s *PrevLevelData;
+LEVELDATA_s *PrevLevelData;
 void Unk_00719d90Set(i32 v);
 void Door_Reset();
 
@@ -6604,12 +6604,12 @@ i32 FUN_0060f510(i32 id, i32 idx, f32 t, char *name) {
 }
 
 struct LEVELDATA_s;
-extern LEVELDATA_s *Chapter1IntroALevel;
+LEVELDATA_s *Chapter1IntroALevel;
 struct LEVELDATA_s;
-extern LEVELDATA_s *BatcaveLevelE;
+LEVELDATA_s *BatcaveLevelE;
 extern LEVELDATA *g_unk00aca8ac;
 struct LEVELDATA_s;
-extern LEVELDATA_s *GothamStreetsIntroLevel;
+LEVELDATA_s *GothamStreetsIntroLevel;
 struct LEVELDATA_s;
 extern LEVELDATA_s *PrevLevelData;
 extern i32 g_unk009686d4;

@@ -136,9 +136,9 @@ struct APICHARSYS_s {
 // GLOBAL: LEGOBATMAN 0x00a94740
 extern APICHARSYS_s *apicharsys;
 // GLOBAL: LEGOBATMAN 0x00ab0818
-extern u32 LEGO_AIPATHCNX_FORGOODIES;
+u32 LEGO_AIPATHCNX_FORGOODIES;
 // GLOBAL: LEGOBATMAN 0x00ab081c
-extern u32 LEGO_AIPATHCNX_FORBADDIES;
+u32 LEGO_AIPATHCNX_FORBADDIES;
 
 // FUNCTION: LEGOBATMAN 0x004541f0
 i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
@@ -1121,7 +1121,7 @@ extern i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x0093b118
 f32 aitol = 0.5f;
 extern i32 MiniCutCam;
-extern i32 g_unk009c61c4;
+i32 g_unk009c61c4;
 extern f32 FRAMETIME;
 i32 SpecialMove_IsInMultiPhase(GameObject_s *object);
 
@@ -10064,7 +10064,7 @@ int NuSplineFindAllBeg(nugscn_s *scene, char *name,
                        struct nugspline_s **results, int max);
 
 // GLOBAL: LEGOBATMAN 0x009c61c8
-extern struct nugspline_s *script_spline_selected;
+struct nugspline_s *script_spline_selected;
 
 // FUNCTION: LEGOBATMAN 0x0045c570
 i32 Action_SelectRandomSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -11148,9 +11148,9 @@ i32 Action_SetObstacleToEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab082c
-extern u32 LEGO_AIPATHCNX_JUMP_NOW;
+u32 LEGO_AIPATHCNX_JUMP_NOW;
 // GLOBAL: LEGOBATMAN 0x00ab0830
-extern u32 LEGO_AIPATHCNX_DONT_JUMP_NOW;
+u32 LEGO_AIPATHCNX_DONT_JUMP_NOW;
 
 // FUNCTION: LEGOBATMAN 0x004657c0
 i32 Action_SetPathCnxFlag(AISYS_s *sys, AISCRIPTPROCESS_s *process,

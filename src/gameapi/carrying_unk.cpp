@@ -38,6 +38,9 @@
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00a95ff0
+f32 g_unk00a95ff0;
+
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
 
@@ -180,12 +183,13 @@ struct CHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb81c
 extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00966804
-extern char *minikit_direction_names[6];
+char *minikit_direction_names[6] = {"NegX", "PosX", "NegY",
+                                    "PosY", "NegZ", "PosZ"};
 
 int sprintf(char *buf, const char *fmt, ...);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
-extern MINIKIT **Char_MiniKit;
+MINIKIT **Char_MiniKit;
 
 // from saga-pc legoapi/minikits.cpp
 // FUNCTION: LEGOBATMAN 0x00647020
@@ -522,19 +526,19 @@ extern i16 LEGOACT_SUPERCARRY_IDLE;
 // GLOBAL: LEGOBATMAN 0x00961984
 extern i16 LEGOACT_SUPERCARRY_WALK;
 // GLOBAL: LEGOBATMAN 0x00961988
-extern i16 LEGOACT_SUPERCARRY_THROW;
+i16 LEGOACT_SUPERCARRY_THROW = -1;
 // GLOBAL: LEGOBATMAN 0x0096198c
-extern i16 LEGOACT_SUPERCARRY_PUTDOWN;
+i16 LEGOACT_SUPERCARRY_PUTDOWN = -1;
 // GLOBAL: LEGOBATMAN 0x00961990
 extern i16 LEGOACT_SUPERCARRY_BASH;
 // GLOBAL: LEGOBATMAN 0x00961994
 extern i16 LEGOACT_SUPERCARRY_JUMP;
 // GLOBAL: LEGOBATMAN 0x00961998
-extern i16 LEGOACT_SUPERCARRY_LAND;
+i16 LEGOACT_SUPERCARRY_LAND = -1;
 // GLOBAL: LEGOBATMAN 0x0096199c
-extern i16 g_unk0096199c; // falling
+i16 g_unk0096199c = -1; // falling
 // GLOBAL: LEGOBATMAN 0x009619a0
-extern i16 LEGOACT_SUPERCARRY_FALLLAND;
+i16 LEGOACT_SUPERCARRY_FALLLAND = -1;
 // GLOBAL: LEGOBATMAN 0x00965604
 extern f32 PUNCHGAP;
 // GLOBAL: LEGOBATMAN 0x00966724
@@ -1509,12 +1513,12 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 float NuFmod(float a, float b);
 extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x009631bc
-extern i32 g_unk009631bc;
-extern i32 g_unk009631c0;
+i32 g_unk009631bc = -1;
+i32 g_unk009631c0 = -1;
 // GLOBAL: LEGOBATMAN 0x009631c4
-extern i32 g_unk009631c4;
+i32 g_unk009631c4 = -1;
 // GLOBAL: LEGOBATMAN 0x009631c8
-extern i32 g_unk009631c8;
+i32 g_unk009631c8 = -1;
 // GLOBAL: LEGOBATMAN 0x0096681c
 f32 g_unk0096681c = -0.725f;
 // GLOBAL: LEGOBATMAN 0x00966820

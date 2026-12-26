@@ -98,7 +98,7 @@ struct Unk659c10Obj {
   char b9db;
 };
 extern i32 g_unk009604b4;
-extern i32 g_unk009675c4;
+i32 g_unk009675c4 = 4;
 i32 FUN_00659a20(Unk659c10Obj *obj, i32 *out_angle, i32 *out_type,
                  i32 *out_diff, i32 force);
 
@@ -135,8 +135,8 @@ struct Unk659a20Climb {
 };
 extern i32 g_unk009604bc;
 extern i32 g_unk009604b8;
-extern i16 g_unk00961928;
-extern i16 g_unk0096192c;
+i16 g_unk00961928 = -1;
+i16 g_unk0096192c = -1;
 extern Unk659a20Climb ClimbTypes[];
 i32 ClimbType_Allowed(void *obj, u32 type);
 i32 RotDiff(u16 current, u16 target);
@@ -270,7 +270,7 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00961924
-extern i16 g_unk00961924;
+i16 g_unk00961924 = -1;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
@@ -739,15 +739,15 @@ extern i16 g_unk009619b4;
 // GLOBAL: LEGOBATMAN 0x00961930
 extern i16 g_unk00961930;
 // GLOBAL: LEGOBATMAN 0x00961934
-extern i16 g_unk00961934;
+i16 g_unk00961934 = -1;
 // GLOBAL: LEGOBATMAN 0x00961938
-extern i16 g_unk00961938;
+i16 g_unk00961938 = -1;
 // GLOBAL: LEGOBATMAN 0x0096193c
 extern i16 g_unk0096193c;
 // GLOBAL: LEGOBATMAN 0x00961940
-extern i16 g_unk00961940;
+i16 g_unk00961940 = -1;
 // GLOBAL: LEGOBATMAN 0x00961958
-extern i16 g_unk00961958;
+i16 g_unk00961958 = -1;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab3960

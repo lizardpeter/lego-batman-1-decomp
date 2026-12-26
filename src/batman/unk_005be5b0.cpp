@@ -635,7 +635,7 @@ extern i32 g_unk009604f8;
 // GLOBAL: LEGOBATMAN 0x009618d0
 extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x00961a88
-extern i16 g_unk00961a88;
+i16 g_unk00961a88 = -1;
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x00aa0560
@@ -1011,9 +1011,9 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00963244
-extern i32 LevSafePlatID[2];
+i32 LevSafePlatID[2] = {-1, -1};
 // GLOBAL: LEGOBATMAN 0x00ab3654
-extern i32 (*LastSafePosExtraFn)(GameObject_s *object);
+i32 (*LastSafePosExtraFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 

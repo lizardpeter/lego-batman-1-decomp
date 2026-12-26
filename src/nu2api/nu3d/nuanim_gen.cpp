@@ -4041,7 +4041,7 @@ struct OCTREE_STACK_ENTRY {
   NUVISIOCTREENODE *node;
   i32 next_child;
 };
-extern i32 OctreeDrawBounds;
+i32 OctreeDrawBounds = 1;
 i32 FUN_00715be0(NUVEC *, NUVEC *, NUMTX *, f32, i32, f32 *);
 
 // FUNCTION: LEGOBATMAN 0x00715140
@@ -4129,7 +4129,7 @@ void NuVisiOctree(Unk0072fd50Result *result) {
 }
 
 void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
-extern f32 g_unk009a6ecc;
+f32 g_unk009a6ecc = 0.1f;
 extern f32 g_unk029e3b10;
 extern f32 g_unk029e3b14;
 // GLOBAL: LEGOBATMAN 0x009a7090

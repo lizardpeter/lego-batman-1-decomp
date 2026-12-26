@@ -90,7 +90,7 @@ extern TIMER_s JoinInTimer; // customiser timer
 // GLOBAL: LEGOBATMAN 0x00aca830
 extern u8 g_unk00aca830;
 // GLOBAL: LEGOBATMAN 0x00aca850
-extern f32 g_unk00aca850;
+f32 g_unk00aca850;
 // GLOBAL: LEGOBATMAN 0x00acad78
 i32 g_unk00acad78;
 
@@ -422,7 +422,7 @@ struct CustomiserModel {
 struct CharPlayerView;
 CharPlayerView *g_unk00acad34;
 
-extern i32 g_unk009c5874;
+i32 g_unk009c5874;
 i32 g_unk00963508 = -1;
 struct CustomiserOwnerView {
   char pad0[0x2b08];
@@ -914,7 +914,7 @@ struct CustomiserCfg611070 {
   i16 ids[2];
 };
 // GLOBAL: LEGOBATMAN 0x00aca988
-extern CustSlot611070 g_unkaca988[2][11];
+CustSlot611070 g_unkaca988[2][11];
 struct APICHARSYS_s;
 extern APICHARSYS_s *apicharsys;
 
@@ -1291,7 +1291,7 @@ struct CData00611850 {
   char pad18[0x48 - 0x18];
 };
 extern char **TTab;
-extern i16 g_unk009cdaac;
+i16 g_unk009cdaac;
 
 struct Unk611640List {
   char pad0[0xc];
@@ -1860,13 +1860,13 @@ extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x00943814
 extern f32 ICONX;
 // GLOBAL: LEGOBATMAN 0x009631b0
-extern i32 g_unk009631b0;
+i32 g_unk009631b0 = -1;
 // GLOBAL: LEGOBATMAN 0x009cd8bc
 extern i16 g_unk009cd8bc;
 // GLOBAL: LEGOBATMAN 0x009cd8c0
 extern i16 tBACK;
 // GLOBAL: LEGOBATMAN 0x009cdb54
-extern i16 g_unk009cdb54;
+i16 g_unk009cdb54;
 // GLOBAL: LEGOBATMAN 0x009cda70
 extern i16 g_unk009cda70;
 
@@ -2438,7 +2438,7 @@ extern f32 g_unk00acae30_pos[][16];
 // GLOBAL: LEGOBATMAN 0x009618a4
 extern i16 ClimbDefault;
 // GLOBAL: LEGOBATMAN 0x0096195c
-extern u16 g_unk0096195c;
+u16 g_unk0096195c = 65535;
 // GLOBAL: LEGOBATMAN 0x00963504
 extern i32 g_unk00963504;
 // GLOBAL: LEGOBATMAN 0x009635a0

@@ -20,6 +20,9 @@
 #include "unk_004dbbc0_api.h"
 #include "unk_005be5b0_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009cb33c
+i32 netclient;
+
 // FUNCTION: LEGOBATMAN 0x004b69c0
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004b69e0
@@ -317,7 +320,7 @@ extern f32 MissionPlayerIconSize; // player icon size
 // GLOBAL: LEGOBATMAN 0x00943814
 extern f32 ICONX; // player icon x
 // GLOBAL: LEGOBATMAN 0x009cda80
-extern i16 MissionMenuInstructionText;
+i16 MissionMenuInstructionText;
 // GLOBAL: LEGOBATMAN 0x009cd8bc
 extern i16 g_unk009cd8bc;
 // GLOBAL: LEGOBATMAN 0x009cd878

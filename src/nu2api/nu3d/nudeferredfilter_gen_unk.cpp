@@ -28,9 +28,9 @@ struct NuPostFilter {
 };
 
 // GLOBAL: LEGOBATMAN 0x029f3e2c
-extern nushaderprogram_s *g_unk029f3e2c; // copy program
+nushaderprogram_s *g_unk029f3e2c; // copy program
 // GLOBAL: LEGOBATMAN 0x029f3e48
-extern nushaderprogram_s *g_unk029f3e48; // blur program
+nushaderprogram_s *g_unk029f3e48; // blur program
 
 struct NuPostFilterGen {
   virtual ~NuPostFilterGen() {}

@@ -568,7 +568,7 @@ i32 g_unk00acd75c;
 // GLOBAL: LEGOBATMAN 0x00acd764
 i32 g_unk00acd764;
 // GLOBAL: LEGOBATMAN 0x00963fe8
-extern i32 g_unk00963fe8;
+i32 g_unk00963fe8 = 1;
 
 // Stand-ins for the empty 0x00620780 and 0x00620790 as seen with arguments:
 // calls that survive with both arguments pushed fit an empty (...) function.
@@ -2458,7 +2458,7 @@ void CC_dance_action(NUFPAR *parser) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00acd770
-extern u8 (*g_unk00acd770)(char *name);
+u8 (*g_unk00acd770)(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00627ac0
 void CC_phobia(NUFPAR *parser) {
@@ -3404,7 +3404,7 @@ union variptr_u;
 extern variptr_u permbuffer_ptr;
 union variptr_u;
 extern variptr_u permbuffer_end;
-extern i32 g_unk00963fc4;
+i32 g_unk00963fc4 = 1;
 extern i32 g_unk00acd754;
 
 void *NuFilePakLoad(char *filepath, VARIPTR *buf, VARIPTR buf_end,

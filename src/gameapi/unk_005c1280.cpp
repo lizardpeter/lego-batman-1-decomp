@@ -71,7 +71,7 @@ extern PLAYERSTARTENTRY PlayerStart[8];
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00963194
-extern i32 PlayerStartSplineIndex;
+i32 PlayerStartSplineIndex = -1;
 // GLOBAL: LEGOBATMAN 0x0096389c
 extern i32 hub_from_superstory;
 // GLOBAL: LEGOBATMAN 0x009638a0
@@ -79,7 +79,7 @@ extern i32 g_unk009638a0;
 // GLOBAL: LEGOBATMAN 0x009638a4
 extern i32 hub_startoutsidebonusdoor_area;
 // GLOBAL: LEGOBATMAN 0x009638a8
-extern i32 hub_from_arcade;
+i32 hub_from_arcade = -1;
 // GLOBAL: LEGOBATMAN 0x00aca34c
 extern i32 g_unk00aca34c;
 // GLOBAL: LEGOBATMAN 0x00acb6bc

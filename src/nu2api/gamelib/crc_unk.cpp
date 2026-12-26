@@ -193,7 +193,7 @@ typedef struct SFX_GROUP { // size 0x8
   i16 unknown_0006;        // 0x6
 } SFX_GROUP;
 
-extern u32 nusound_seed;
+u32 nusound_seed = 0x20558057;
 
 extern i16 NuSound3GroupSampleIds[512];
 
@@ -474,7 +474,7 @@ typedef struct SOUNDINFO_00558c20 {
 } SOUNDINFO_00558c20;
 
 extern SOUNDINFO_00558c20 *g_soundInfoGroups;
-extern i32 g_soundNameIndex;
+i32 g_soundNameIndex;
 // GLOBAL: LEGOBATMAN 0x00a28b44
 extern i32 g_sfxFileCount;
 

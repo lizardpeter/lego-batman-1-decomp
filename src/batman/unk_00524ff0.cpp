@@ -18,6 +18,9 @@
 #include "pc/nusound_api.h"
 #include "unk_0051e910_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009d0888
+CD3DInput nu_keyboard_owner;
+
 // FUNCTION: LEGOBATMAN 0x00524ff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 

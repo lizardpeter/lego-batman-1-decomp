@@ -38,6 +38,9 @@
 #include "unk_005cf5c0_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00961960
+i16 g_unk00961960 = -1;
+
 // FUNCTION: LEGOBATMAN 0x005a7c80
 char *Unk_005a7c80(char *obj) {
   if (LEGOCONTEXT_TECHNO != -1 && obj) {
@@ -1140,7 +1143,7 @@ GRAPPLE *DynamicGrapple_FindByName(char *name) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009631ec
-extern i32 g_unk009631ec;
+i32 g_unk009631ec = -1;
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 editor_active;
 struct Unk005c2250TerLayer;
@@ -1320,9 +1323,9 @@ f32 g_unk0095fd00 = 0.20000002f;
 extern i32 g_unk009631c0;
 struct USEFULMTL_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-extern USEFULMTL_s *SolidMtl3D;
+USEFULMTL_s *SolidMtl3D;
 // GLOBAL: LEGOBATMAN 0x00961974
-extern i16 g_unk00961974;
+i16 g_unk00961974 = -1;
 i32 FUN_0073c990(f32 v);
 
 #define UNK5AA370_GRAPPLE(object) (*(GRAPPLE **)((object) + 0x9bc))
@@ -2507,13 +2510,13 @@ extern i16 g_unk009618fc;
 // GLOBAL: LEGOBATMAN 0x0096195c
 extern u16 g_unk0096195c;
 // GLOBAL: LEGOBATMAN 0x00961968
-extern i16 g_unk00961968;
+i16 g_unk00961968 = -1;
 // GLOBAL: LEGOBATMAN 0x0096196c
-extern i16 g_unk0096196c;
+i16 g_unk0096196c = -1;
 // GLOBAL: LEGOBATMAN 0x00961970
-extern i16 g_unk00961970;
+i16 g_unk00961970 = -1;
 // GLOBAL: LEGOBATMAN 0x00961978
-extern i16 g_unk00961978;
+i16 g_unk00961978 = -1;
 // GLOBAL: LEGOBATMAN 0x00ab08a4
 extern i32 (*g_unk00ab08a4)(char *);
 // GLOBAL: LEGOBATMAN 0x00ab08a8

@@ -1193,7 +1193,7 @@ void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960f94
-extern f32 g_unk00960f94;
+f32 g_unk00960f94 = 0.3f;
 // GLOBAL: LEGOBATMAN 0x00961048
 f32 g_unk00961048 = 0.010000001f;
 // GLOBAL: LEGOBATMAN 0x00961040
@@ -1522,7 +1522,7 @@ void FastWeaponIn(GameObject_s *object, i32 force_sound);
 // GLOBAL: LEGOBATMAN 0x0096056c
 extern i32 g_unk0096056c;
 // GLOBAL: LEGOBATMAN 0x00961a90
-extern u16 g_unk00961a90;
+u16 g_unk00961a90 = 65535;
 
 struct Unk005d6c10Data {
   u8 pad0[0xc];
@@ -1574,7 +1574,7 @@ extern i32 g_unk00960dbc;
 // GLOBAL: LEGOBATMAN 0x00960e68
 extern i32 g_unk00960e68;
 // GLOBAL: LEGOBATMAN 0x00961a8c
-extern u16 g_unk00961a8c;
+u16 g_unk00961a8c = 65535;
 
 struct Unk5d6d10Pad {
   u32 pad0;

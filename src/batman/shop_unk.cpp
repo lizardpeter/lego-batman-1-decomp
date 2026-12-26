@@ -3771,6 +3771,7 @@ extern i16 tBACK;
 i16 g_unk009cd8f4;
 // GLOBAL: LEGOBATMAN 0x009cd8f8
 extern "C" i16 g_unk009cd8f8;
+i16 g_unk009cd8f8;
 // GLOBAL: LEGOBATMAN 0x009cda70
 extern "C" i16 g_unk009cda70;
 // GLOBAL: LEGOBATMAN 0x00aca818
