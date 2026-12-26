@@ -89,9 +89,9 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
     }
   }
   g_unk009c9fd0[0] = GetNamedGameObject(
-      (AISYS_s *)*(void **)((char *)world + 0x2bf8), "water_cannon_1");
+      (AISYS_s *)*(AISYS_s **)((char *)world + 0x2bf8), "water_cannon_1");
   g_unk009c9fd0[1] = GetNamedGameObject(
-      (AISYS_s *)*(void **)((char *)world + 0x2bf8), "water_cannon_2");
+      (AISYS_s *)*(AISYS_s **)((char *)world + 0x2bf8), "water_cannon_2");
 }
 
 // FUNCTION: LEGOBATMAN 0x00501a40

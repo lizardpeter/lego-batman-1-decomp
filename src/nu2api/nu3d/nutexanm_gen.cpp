@@ -560,7 +560,7 @@ void pftaScriptname(NuParse *p) {
 // GLOBAL: LEGOBATMAN 0x009a6de0
 extern unsigned char g_texAnmComTab[];
 // GLOBAL: LEGOBATMAN 0x029f3f48
-NuTexAnmProg *g_texAnmProgs;
+NuTexAnmProg *GHGTextureProgramsPC;
 
 // FUNCTION: LEGOBATMAN 0x00712030
 NuTexAnmProg *NuTexAnimProgParseFile(int file, VARIPTR *buffer, VARIPTR end,
@@ -609,13 +609,13 @@ NuTexAnmProg *NuTexAnimProgParseFile(int file, VARIPTR *buffer, VARIPTR end,
     }
     NuFParClose((nufpar_s *)p);
     NuTexAnimProgAssembleEnd((TEXTURE_ANIM_PROGRAM *)prog);
-    head = g_texAnmProgs;
+    head = GHGTextureProgramsPC;
     prog->f0 = (int)head;
     if (head != NULL) {
       head->f4 = (int)prog;
     }
     prog->f4 = 0;
-    g_texAnmProgs = prog;
+    GHGTextureProgramsPC = prog;
     result = prog;
   }
   return result;
@@ -698,7 +698,6 @@ static void NuDebugUnk006fced0(...) {}
 i32 g_nuTexAnimUsePakFile = 1;
 // GLOBAL: LEGOBATMAN 0x029f3f54
 i32 g_unk029f3f54;
-i32 motionBlurAccumActiveThisFrame;
 
 // FUNCTION: LEGOBATMAN 0x007121e0
 // from saga-pc nu2api/nu3d_includes.cpp (NuTexAnimProgReadCFG)
@@ -849,8 +848,6 @@ struct TexAnmList712620 {
   TexAnmList712620 *next;
 };
 
-struct PC_TEXTURE_ANIM_LIST;
-// GLOBAL: LEGOBATMAN 0x029f3f4c
 PC_TEXTURE_ANIM_LIST *ntal_first;
 
 // FUNCTION: LEGOBATMAN 0x00712620
@@ -1149,6 +1146,7 @@ struct NuTexAnmNode {
   NuTexAnmNode *next;
   NuTexAnmNode *prev;
 };
+// GLOBAL: LEGOBATMAN 0x029f3f4c
 struct PC_TEXTURE_ANIM_LIST;
 extern PC_TEXTURE_ANIM_LIST *ntal_first;
 // GLOBAL: LEGOBATMAN 0x029f3f50
@@ -1204,7 +1202,7 @@ void FUN_00712d80(i32 key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00712e00
-void SetUnk009a6dd8(u16 v) { g_unk009a6dd8 = v; }
+void SetUnk009a6dd8(u16 v) { script_mask = v; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00712e10
@@ -1831,7 +1829,7 @@ extern NUVEC debris_box_corners[8];
 
 extern NUCAMERA global_camera;
 
-extern NUMTX debris_box_camera_cache;
+NUMTX debris_box_camera_cache;
 
 extern i32 NuRndrStopUpdate;
 
@@ -2513,14 +2511,12 @@ extern "C" void NuAccumulationMotionBlurParams(i32 frames, f32 blend,
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3f5c
-i32 g_unk029f3f5c;
+i32 motionBlurAccumActiveThisFrame;
 // GLOBAL: LEGOBATMAN 0x029f3f60
-i32 g_unk029f3f60;
-// GLOBAL: LEGOBATMAN 0x029f3f6c
+i32 g_unk029f3f60; // GLOBAL: LEGOBATMAN 0x029f3f6c
 int nurndr_nforced_mtls;
 // GLOBAL: LEGOBATMAN 0x029f3f70
-i32 g_unk029f3f70;
-// GLOBAL: LEGOBATMAN 0x029f3f78
+i32 g_unk029f3f70; // GLOBAL: LEGOBATMAN 0x029f3f78
 i32 PS2_REZ_H;
 
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -2533,7 +2529,7 @@ extern "C" void NuAccumulationMotionBlurEffect(i32 frames, f32 blend, f32 mode,
   currentScene.accumulation_frames = frames;
   currentScene.accumulation_mode = mode;
   currentScene.accumulation_speed_enabled = speed_enabled;
-  g_unk029f3f5c = 1;
+  motionBlurAccumActiveThisFrame = 1;
 }
 
 extern int g_shadowMethod;
@@ -2624,7 +2620,7 @@ void NuLightSpeedBlurOldCameraPos(NUMTX *camera) {
   NuMtxInv(&parameters->current, &parameters->current);
 }
 
-extern i32 g_unk029f2d88;
+i32 g_unk029f2d88;
 
 struct Unk714e50Params {
   i32 v[7];
@@ -2786,7 +2782,7 @@ struct Unk714f20Buf {
   Unk714f20Spot spot;
 };
 // GLOBAL: LEGOBATMAN 0x02a10a60
-extern Unk714f20Buf g_unk02a10a60;
+Unk714f20Buf g_unk02a10a60;
 
 // FUNCTION: LEGOBATMAN 0x00714f20
 void FUN_00714f20(i32 a, f32 *v) {

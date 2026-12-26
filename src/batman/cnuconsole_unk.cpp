@@ -460,10 +460,10 @@ struct Unk_0052fe80_s {
 i32 Unk_0052fe80_s::Get() { return value; }
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 
 // FUNCTION: LEGOBATMAN 0x0052fe90
-i32 Unk_0052fe90(void) { return g_unk009d10c4; }
+i32 Unk_0052fe90(void) { return PCDeviceHardwareVertexProcessingPC; }
 
 // FUNCTION: LEGOBATMAN 0x0052fea0
 void *Unk_0052fea0(void) { return g_d3dCoreGrab.device; }
@@ -541,8 +541,8 @@ extern "C" void PCDeviceCreateDepthSurface(u32 width, u32 height, i32 format,
 extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
                                           i32 pool, void **resource,
                                           HANDLE *shared_handle) {
-  extern i32 g_unk009d10c4;
-  if (g_unk009d10c4 == 0) {
+  extern i32 PCDeviceHardwareVertexProcessingPC;
+  if (PCDeviceHardwareVertexProcessingPC == 0) {
     usage |= 0x10;
   }
   IDirect3DDevice9 *device = g_d3dCoreGrab.device;
@@ -576,8 +576,8 @@ extern "C" void PCDeviceCreateTexture(u32 width, u32 height, u32 levels,
 extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
                                            u32 vertex_format, i32 pool,
                                            void **resource) {
-  extern i32 g_unk009d10c4;
-  if (g_unk009d10c4 == 0) {
+  extern i32 PCDeviceHardwareVertexProcessingPC;
+  if (PCDeviceHardwareVertexProcessingPC == 0) {
     usage |= 0x10;
   }
   IDirect3DDevice9 *device = g_d3dCoreGrab.device;
@@ -1194,11 +1194,11 @@ struct Unk_Vt2 {
 struct Unk_VtObj2 {
   struct Unk_Vt2 *vt;
 };
-extern i32 g_unk9d6970;
+extern i32 PCDeviceLastResult;
 
 // FUNCTION: LEGOBATMAN 0x005314f0
 void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
-  g_unk9d6970 = o->vt->fn(o, a, b, c, d);
+  PCDeviceLastResult = o->vt->fn(o, a, b, c, d);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531520
@@ -1206,7 +1206,7 @@ i32 FUN_00531520(Unk_VtObj *o) { return o->vt->fn(o); }
 
 // FUNCTION: LEGOBATMAN 0x00531530
 void FUN_00531530(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
-  g_unk9d6970 = o->vt->fn(o, a, b, c, d);
+  PCDeviceLastResult = o->vt->fn(o, a, b, c, d);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531560

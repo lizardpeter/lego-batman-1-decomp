@@ -770,7 +770,7 @@ Unk601a40Obj *Grabber_FindControllerObj(void) {
     }
     g_unk009ca220 = 0;
   }
-  o = (Unk601a40Obj *)((Unk601a40Obj *)Obj);
+  o = (Unk601a40Obj *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) &&
         (o->sub54->sub24->flags148 & 0x8000000)) {

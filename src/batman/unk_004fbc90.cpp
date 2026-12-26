@@ -358,8 +358,8 @@ struct Unk004fcca0Obj {
 extern u16 g_unk009364c4;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;

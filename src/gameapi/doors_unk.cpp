@@ -183,7 +183,7 @@ struct MENU_s {
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern struct GameObject_s *Player[8];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ab093c
@@ -573,8 +573,6 @@ struct Unk5f8e80View;
 
 typedef void (*DoorCallback)(WORLDINFO_s *world, DOOR_s *door);
 
-// GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3661
 extern Unk3661Entry g_unk00ab3661[8];
 struct LEVELDATA_s;
@@ -605,7 +603,7 @@ void NewGameMode(void);
 // GLOBAL: LEGOBATMAN 0x009630d0
 extern f32 g_unk009630d0;
 // GLOBAL: LEGOBATMAN 0x0099e3cc
-extern f32 g_unk0099e3cc;
+extern f32 MENUDY;
 // GLOBAL: LEGOBATMAN 0x0099e3e0
 extern f32 dme_sy;
 
@@ -615,8 +613,8 @@ void MenuDrawGotoDoor(MENU_s *menu) {
   i32 i;
   menu->scale = g_unk009630d0;
   menu->row_step =
-      (menu->last_row - menu->first_row) * g_unk0099e3cc * menu->scale * 0.5;
-  menu->y = -menu->selected_row * g_unk0099e3cc * menu->scale;
+      (menu->last_row - menu->first_row) * MENUDY * menu->scale * 0.5;
+  menu->y = -menu->selected_row * MENUDY * menu->scale;
   for (i = 0; i < WORLD->door_count; i++) {
     dme_sy = menu->scale;
     NuStrCpy(text, WORLD->doors[i].name);
@@ -653,8 +651,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       object->pos = door->spline->pts[4];
       object->vel_z = object->vel_x = 0.0f;
       object->pos3dc = object->pos;
-      AISysGetCharacterPathPos((AISYS *)WORLD->aisys, (APIOBJECT_s *)object,
-                               (AIPACKET *)object->packet, 0xff, 1);
+      AISysGetCharacterPathPos((AISYS_s *)WORLD->aisys, (APIOBJECT_s *)object,
+                               (AIPACKET_s *)object->packet, 0xff, 1);
       if (door->teleport_out == 1) {
         object->angle5a = object->angle58 = object->angle246 =
             NuAtan2D(pts[5].x - pts[4].x, pts[5].z - pts[4].z);
@@ -1603,14 +1601,13 @@ f32 g_unk00acb108;
 f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
 extern f32 ObstacleCamTime;
-struct Unk41a080Spline;
-Unk41a080Spline *ObstacleCamSpl;
+i32 ObstacleCamSpl;
 u16 g_unk00acb10c;
 u8 g_unk00acb10e;
-struct nuvec_s;
 extern nuvec_s *g_unk00acb694p;
-struct nuvec_s;
 extern nuvec_s *g_unk00acb698p;
+struct Unk41a080Spline;
+struct nuvec_s;
 extern i32 g_unk00acb68c;
 
 // FUNCTION: LEGOBATMAN 0x006170b0
@@ -1650,8 +1647,6 @@ struct DoorCamState {
 };
 DoorCamState g_unk00acb120;
 extern nuvec_s g_unk00acb670[2];
-extern nuvec_s *g_unk00acb694p;
-extern nuvec_s *g_unk00acb698p;
 
 // FUNCTION: LEGOBATMAN 0x006171a0
 void Door_SetCamState(nuvec_s *camera, nuvec_s *target, i32 target_guid,

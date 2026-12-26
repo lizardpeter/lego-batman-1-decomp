@@ -104,7 +104,7 @@ extern void *g_nutex_029dcbf0;
 extern CNuConsole g_nuConsole;
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4; // pixel shader model
+extern i32 PCDeviceHardwareVertexProcessingPC; // pixel shader model
 
 // Bink's BINKTEXTURESET (0xd8 bytes).
 struct BINKTEXTURESET_s {
@@ -213,7 +213,7 @@ void Unk_005940d0(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005940e0
-i32 Unk_005940e0(void) { return g_unk009d10c4; }
+i32 Unk_005940e0(void) { return PCDeviceHardwareVertexProcessingPC; }
 
 struct Unk_00594110_s {
   u8 value; // 0x0
@@ -305,7 +305,7 @@ bool NuFmvStreamPCBink::TrackExists(u32 track) {
 // FUNCTION: LEGOBATMAN 0x00594270
 void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
-  if (g_unk009d10c4 >= 4)
+  if (PCDeviceHardwareVertexProcessingPC >= 4)
     FUN_00595520((i32)g_d3dCoreGrab.device, (char *)&textures, all);
   else
     PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
@@ -334,7 +334,7 @@ void NuFmvStreamPCBink::MapBinkTexturesToTIDs() {
   tex[0].size = 0;
   tex[1] = tex[0];
   tex[2] = tex[0];
-  if (g_unk009d10c4 >= 4) {
+  if (PCDeviceHardwareVertexProcessingPC >= 4) {
     tex[0].width = textures.ya_width;
     tex[0].height = textures.ya_height;
     tex[0].d3dtex = textures.tex[4];
@@ -455,7 +455,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
   }
   if (g_unk00a9402a && g_unk00a94028 && !g_unk00a94029)
     return 1;
-  if (g_unk009d10c4 >= 4) {
+  if (PCDeviceHardwareVertexProcessingPC >= 4) {
     FUN_00595910((char *)&textures);
     BinkRegisterFrameBuffers(bink, &textures.total_frames);
   }
@@ -470,7 +470,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
     BinkNextFrame(bink);
     BinkDoFrame(bink);
   }
-  if (g_unk009d10c4 >= 4)
+  if (PCDeviceHardwareVertexProcessingPC >= 4)
     FUN_00595a20(g_d3dCoreGrab.device, (char *)&textures, bink);
   else
     BlitSM1Texture();
@@ -495,7 +495,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
 // FUNCTION: LEGOBATMAN 0x005948a0
 bool NuFmvStreamPCBink::CreateTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
-  if (g_unk009d10c4 >= 4) {
+  if (PCDeviceHardwareVertexProcessingPC >= 4) {
     if (all) {
       memset(textures.tex, 0, sizeof(textures.tex));
       memset(&textures.total_frames, 0, 0x78);
@@ -544,7 +544,7 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
     ms_OpenCriticalSection = NuThreadCreateCriticalSection();
   NuThreadCriticalSectionBegin(ms_OpenCriticalSection);
   if (!b31c) {
-    if (g_unk009d10c4 >= 4) {
+    if (PCDeviceHardwareVertexProcessingPC >= 4) {
       u10c = NuTexRegisterDimensions((nunativetex_s *)&tex[0]);
       u110 = NuTexRegisterDimensions((nunativetex_s *)&tex[1]);
       u114 = NuTexRegisterDimensions((nunativetex_s *)&tex[2]);
@@ -568,7 +568,8 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
   if (dev == NULL)
     dev = g_unk0099f288;
   dev->get_path(dev, path, name, 260);
-  u32 open_flags = 0x4000 | (g_unk009d10c4 >= 4 ? 0x400 : 0);
+  u32 open_flags =
+      0x4000 | (PCDeviceHardwareVertexProcessingPC >= 4 ? 0x400 : 0);
   bink = BinkOpen(path, open_flags);
   if (bink == NULL)
     goto fail;
@@ -602,7 +603,7 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
   filename = path;
   this->mtl = mtl;
   this->mtl->unk99 = 0xa8;
-  if (g_unk009d10c4 >= 4) {
+  if (PCDeviceHardwareVertexProcessingPC >= 4) {
     this->mtl->shader.tids[0] = u10c;
     this->mtl->shader.tids[1] = u110;
     this->mtl->shader.tids[2] = u114;

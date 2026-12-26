@@ -47,9 +47,9 @@ f32 g_unk0099dad4 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x0099dad8
 i32 g_unk0099dad8 = -1;
 // GLOBAL: LEGOBATMAN 0x0099da20
-f32 g_unk0099da20 = 0.26666668f;
+f32 PCShaderWaterThetaStep = 0.26666668f;
 // GLOBAL: LEGOBATMAN 0x00ad4240
-extern Unk0069cb00Material *g_unk00ad4240;
+Unk0069cb00Material *g_unk00ad4240;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nushaderobjectbase.cpp
@@ -61,7 +61,8 @@ void FUN_0069cb00(ShaderParamTableView *shader, Unk0069cb00Material *material) {
   // GLOBAL: LEGOBATMAN 0x00ad4040
   static Unk0069cb00Water table[32];
   if (g_unk0099dad8 != nuapi.frame_count)
-    g_unk0099dad4 = material->transform_scale * g_unk0099da20 + g_unk0099dad4;
+    g_unk0099dad4 =
+        material->transform_scale * PCShaderWaterThetaStep + g_unk0099dad4;
   if (g_unk00ad4240 != material || g_unk0099dad8 != nuapi.frame_count) {
     NUMTX inverse;
     NuMtxInvR(&inverse, &global_camera.mtx);

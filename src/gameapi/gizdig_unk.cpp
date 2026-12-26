@@ -553,7 +553,8 @@ struct Unk0063b970Player {
   i8 b9db;
 };
 
-extern Unk0063b970Player *Player[8];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0063b970
 static Unk0063b970Elem2 *
@@ -581,8 +582,9 @@ GizDig_FindNearest(Unk0063b970Obj *obj, Unk0063b970Ctx *ctx, i32 mode, i32 id) {
           continue;
         i32 j;
         for (j = 0; j < 8; j++) {
-          if (Player[j] != NULL && Player[j]->b9db == g_unk009604cc &&
-              Player[j]->p9bc == e)
+          if (((Unk0063b970Player *)Player[j]) != NULL &&
+              ((Unk0063b970Player *)Player[j])->b9db == g_unk009604cc &&
+              ((Unk0063b970Player *)Player[j])->p9bc == e)
             break;
         }
         if (j < 8)
@@ -651,7 +653,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x0095fd20
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
@@ -707,7 +709,7 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
         nuvec_s position;
         NuVecAdd(&position, &dig->v28, &dig->v84);
         nuvec_s direction;
-        NuVecRotateX(&direction, &g_unk0095fd20, (u16)dig->s80);
+        NuVecRotateX(&direction, &v010, (u16)dig->s80);
         NuVecRotateY(&direction, &direction, (u16)dig->s82);
         AddPickups(dig->score, hearts, 0, 0, &position, &direction, 2.0f, -1,
                    dig->f90, 2000000.0f, NULL, 1, 0);
@@ -812,7 +814,7 @@ i32 GizDig_UpdateHint(HINT_s *hint) {
       (world->area != NULL && (world->area->flags & 0x40)))
     return 0;
   for (i32 i = 0; i < 8; i++) {
-    Unk0063b970Player *p = Player[i];
+    Unk0063b970Player *p = (Unk0063b970Player *)Player[i];
     if (p != NULL && (p->b1fc & 0x80) &&
         (g_unk009604cc == -1 || p->b9db != g_unk009604cc)) {
       GIZDIG_s *dig = (GIZDIG_s *)GizDig_FindNearest(

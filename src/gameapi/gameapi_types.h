@@ -390,7 +390,7 @@ extern i32 g_unk00960a28;
 extern i32 g_unk00962144;
 extern i32 g_unk009631b8;
 extern i32 g_unk00966720;
-extern i32 g_unk0099e384;
+extern i32 GameMenuLevel;
 extern i32 g_unk009c5a00;
 extern i32 g_unk009c9f50;
 extern i32 g_unk009c9f54;

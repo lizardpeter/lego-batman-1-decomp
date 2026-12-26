@@ -28,7 +28,7 @@ void Unk_InlineUser_00481b80(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 struct UnkBitWorld;
 i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
 i32 NuAToI(const char *s);
-extern u8 debris_object_switches[4];
+extern u8 debris_object_switches[];
 
 // FUNCTION: LEGOBATMAN 0x00481bb0
 void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
@@ -303,7 +303,8 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
 
 extern i32 g_unk00960a3c;
 extern i32 dig_gizmotype_id;
-extern char *Player[2];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
 i32 FUN_0073c990(f32 v);
 i32 NuAToI(const char *s);
@@ -359,17 +360,21 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
         GizBuildIt_KillParts((GIZBUILDIT_s *)buildit);
     }
   } else if (name != 0) {
-    if (Player[0] != 0 && (*(u32 *)(Player[0] + 0x1fc) & 0x1000) &&
-        *(u8 *)(Player[0] + 0x257) == 0 && *(u8 *)(Player[0] + 0x3c8) != 0xff) {
+    if (((char *)Player[0]) != 0 &&
+        (*(u32 *)(((char *)Player[0]) + 0x1fc) & 0x1000) &&
+        *(u8 *)(((char *)Player[0]) + 0x257) == 0 &&
+        *(u8 *)(((char *)Player[0]) + 0x3c8) != 0xff) {
       char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(Player[0] + 0x3c8) * 0xa8;
+                *(u8 *)(((char *)Player[0]) + 0x3c8) * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[0], 0);
     }
-    if (Player[1] != 0 && (*(u32 *)(Player[1] + 0x1fc) & 0x1000) &&
-        *(u8 *)(Player[1] + 0x257) == 0 && *(u8 *)(Player[1] + 0x3c8) != 0xff) {
+    if (((char *)Player[1]) != 0 &&
+        (*(u32 *)(((char *)Player[1]) + 0x1fc) & 0x1000) &&
+        *(u8 *)(((char *)Player[1]) + 0x257) == 0 &&
+        *(u8 *)(((char *)Player[1]) + 0x3c8) != 0xff) {
       char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(Player[0] + 0x3c8) * 0xa8;
+                *(u8 *)(((char *)Player[0]) + 0x3c8) * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[1], 0);
     }

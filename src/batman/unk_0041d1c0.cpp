@@ -68,7 +68,7 @@
 #include "aiconditions_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "gameobjects_unk_api.h"
-#include "gizactions_unk_api.h"
+#include "gizforce_unk_api.h"
 #include "interactivedisplay.h"
 #include "killobj_unk_api.h"
 #include "move_unk_api.h"
@@ -302,8 +302,9 @@ u16 g_unk009364e0 = 65535;
 // GLOBAL: LEGOBATMAN 0x009364f8
 u16 g_unk009364f8 = 65535;
 // GLOBAL: LEGOBATMAN 0x009364b0
-i16 id_DRAGBOMBBONUS = -1;
+i16 id_DRAGBOMBLAND = -1;
 // GLOBAL: LEGOBATMAN 0x009364b4
+extern i16 id_DRAGBOMBSPACE;
 i16 id_DRAGBOMBBONUS2 = -1;
 
 // Batman's version of saga legoapi/characters/core/charconfig.cpp; the
@@ -330,10 +331,10 @@ void ExtraCharacterFixUpAfterConfig(void) {
     CDataList[id_DRAGBOMBAIR].move_fn = (void *)Move_DRAGBOMB;
   if (id_DRAGBOMBWATER != -1)
     CDataList[id_DRAGBOMBWATER].move_fn = (void *)Move_DRAGBOMB;
-  if (id_DRAGBOMBBONUS != -1)
-    CDataList[id_DRAGBOMBBONUS].move_fn = (void *)Move_DRAGBOMB;
-  if (id_DRAGBOMBBONUS2 != -1)
-    CDataList[id_DRAGBOMBBONUS2].move_fn = (void *)Move_DRAGBOMB;
+  if (id_DRAGBOMBLAND != -1)
+    CDataList[id_DRAGBOMBLAND].move_fn = (void *)Move_DRAGBOMB;
+  if (id_DRAGBOMBSPACE != -1)
+    CDataList[id_DRAGBOMBSPACE].move_fn = (void *)Move_DRAGBOMB;
 }
 
 template <class T> static inline T &At(void *base, int off) {
@@ -344,7 +345,7 @@ typedef struct CHARACTER_SHADOW_PACKET CHARACTER_SHADOW_PACKET;
 struct Unk0062bf20;
 void CharShadows_Reset(CHARACTER_SHADOW_PACKET *packet);
 void Unk0062bf20_Init(Unk0062bf20 *p);
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 
 // Batman's version of saga legoapi/characters/core/creature.cpp
 // ResetPlayerPacket (the original's character argument is unused).
@@ -404,7 +405,7 @@ void FUN_0041db30(GameObject_s *obj, void *) {
   At<u32>(obj, 0x1150) = 0;
   At<f32>(obj, 0x1260) = 0.0f;
   At<f32>(obj, 0x1268) = 0.0f;
-  At<nuvec_s>(obj, 0x1120) = g_unk0095fd20;
+  At<nuvec_s>(obj, 0x1120) = v010;
   // through a pointer: keeps the copy's last store ahead of these
   f32 *v4 = &At<f32>(obj, 0x11f4);
   v4[0] = 0.0f;
@@ -452,8 +453,8 @@ void ResetPlayerAI(GameObject_s *obj) {
   obj->b3cd = 0;
   obj->s3b4 = -1;
   obj->b3cc = 0xff;
-  AISysGetCharacterPathPos((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)obj,
-                           (AIPACKET *)obj->process290, 0xff, 1);
+  AISysGetCharacterPathPos((AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)obj,
+                           (AIPACKET_s *)obj->process290, 0xff, 1);
 }
 
 struct MISSIONSYS;
@@ -508,8 +509,8 @@ void FUN_0041e0c0(char *obj) {
 }
 
 extern i32 HIGHGAMEOBJECT;
-struct GameObject_s;
 extern GameObject_s *Obj;
+struct GameObject_s;
 
 // The original calls this out of line from InitCreature (other file of the
 // same unit); the register convention needs a same-TU caller.
@@ -536,7 +537,7 @@ struct Unk4a64e0Entry;
 // GLOBAL: LEGOBATMAN 0x009ca018
 extern Unk4a64e0Entry FreePlayModelList[];
 // GLOBAL: LEGOBATMAN 0x00ab3658
-extern Unk0041e150Rec g_unk00ab3658[8];
+extern Unk0041e150Rec PlayerProgress[8];
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern char *g_unk00ab3960[8];
 // GLOBAL: LEGOBATMAN 0x00ab36f8
@@ -560,7 +561,7 @@ i32 FUN_0041e150(i32 count) {
     } else if (g_unk009c5974 != 2) {
       PlayerList[n] = *(u16 *)(p + 0x15b0);
     }
-    Unk0041e150Rec *r = &g_unk00ab3658[n];
+    Unk0041e150Rec *r = &PlayerProgress[n];
     *(u8 *)((char *)r + 6) = (*(u32 *)(p + 0x1fc) >> 7) & 1;
     if (p[0x9db] != 6 && p[0x131d] != 2 &&
         ((*(u32 *)(p + 0x130c) & 0x80000) != 0 || p[0x131d] != 0)) {
@@ -627,8 +628,6 @@ i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Hint_SetComplete(i32 id);
 extern f32 FRAMETIME;
 extern i32 g_unk00960e48;
-
-extern nuvec_s g_unk0095fd20;
 
 struct Item41e6f0 {
   i32 f0;
@@ -1849,7 +1848,7 @@ void MovePlayer(GameObject_s *obj) {
 static __declspec(noinline) void FUN_00420680(char *obj) {
   obj[0x251] = 0;
   obj[0x132c] = 0;
-  *(nuvec_s *)(obj + 0x144c) = g_unk0095fd20;
+  *(nuvec_s *)(obj + 0x144c) = v010;
   *(f32 *)(obj + 0x220) = 2000000.0f;
   *(f32 *)(obj + 0x224) = 2000000.0f;
   obj[0x24f] = -1;
@@ -2446,7 +2445,7 @@ void TerrainPlayer(GameObject_s *obj) {
             if (shadow_grounding) {
               object->contact_normal = object->surface_normal;
             } else {
-              object->contact_normal = g_unk0095fd20;
+              object->contact_normal = v010;
             }
             object->terrain_impact_speed = -object->velocity.y;
           } else {
@@ -3557,7 +3556,7 @@ struct Unk424a20World {
   char pad0[0x12c];
   Unk424a20Pw *f12c;
 };
-extern u32 PickupFlickerFrame;
+
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
 
@@ -4213,7 +4212,7 @@ void Unk_Caller_004256d0(i32 l, GameObject_s *o, i32 m, i32 e, i32 r, i32 n) {
   FUN_004256d0(l, o, m, e, r, n);
 }
 
-extern struct gameobject_s *Player[8];
+extern GameObject_s *Player[8];
 
 extern i32 PLAYERCOUNT;
 
@@ -4372,7 +4371,7 @@ extern f32 g_unk009c58d0;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x029f4018
-extern i32 g_unk029f4018;
+extern i32 PCDisplaySceneList;
 union variptr_u;
 extern variptr_u characterbuffer_base;
 // GLOBAL: LEGOBATMAN 0x00960684
@@ -4426,7 +4425,7 @@ void FUN_00426510(void) {
     g_unk00936944 = g_unk00936944 - FRAMETIME;
     return;
   }
-  if (g_unk029f4018 > 0xfd) {
+  if (PCDisplaySceneList > 0xfd) {
     return;
   }
   if (*(u8 **)(((char *)WORLD) + 0x130) != 0 &&
@@ -4562,10 +4561,10 @@ extern u8 g_unk00936b54[];
 // FUNCTION: LEGOBATMAN 0x00426960
 struct gameobject_s *GetOtherActivePlayer(struct gameobject_s *object) {
   struct gameobject_s *other = 0;
-  if (object == Player[0]) {
-    other = Player[1];
-  } else if (object == Player[1]) {
-    other = Player[0];
+  if (object == (gameobject_s *)Player[0]) {
+    other = (gameobject_s *)Player[1];
+  } else if (object == (gameobject_s *)Player[1]) {
+    other = (gameobject_s *)Player[0];
   } else {
     return 0;
   }
@@ -5298,8 +5297,6 @@ struct Unk427de0F1fc {
 struct Unk427de0Path {
   u32 d[7];
 };
-// GLOBAL: LEGOBATMAN 0x00acb820
-extern i32 CHARCOUNT;
 // GLOBAL: LEGOBATMAN 0x00966620
 extern i32 g_unk00966620;
 void FUN_005f52c0(GameObject_s *object, i32 current);
@@ -5545,20 +5542,20 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
   OF(u16, object, 0x5a) = OF(u16, object, 0x58) = OF(u16, object, 0x246) =
       (u16)angle;
   NuVecSinCosScale(&OF(f32, object, 0x1464), 1.0f, (u16)angle);
-  AISysCharacterSetPath((AIPACKET *)(object + 0x290),
-                        (AIPATH *)OF(void *, path_info, 0));
+  AISysCharacterSetPath((AIPACKET_s *)(object + 0x290),
+                        (AIPATH_s *)OF(void *, path_info, 0));
   AISysCharacterSetPathCnx(
-      (AIPACKET *)(object + 0x290), &OF(NUVEC, object, 0x5c),
-      (AIPATHCNX *)OF(void *, path_info, 4), OF(u8, path_info, 8));
+      (AIPACKET_s *)(object + 0x290), &OF(NUVEC, object, 0x5c),
+      (AIPATHCNX_s *)OF(void *, path_info, 4), OF(u8, path_info, 8));
   OF(u8, object, 0x257) = 0;
   AIScriptProcessorInit(WORLD->aiSys2bf8, (AIPACKET_s *)(object + 0x290),
                         (AISCRIPTPROCESS_s *)(object + 0x290),
-                        (AICREATURE *)creature, creature + 0x10, 0, 1, 0, 0);
+                        (AICREATURE_s *)creature, creature + 0x10, 0, 1, 0, 0);
   OF(i16, object, 0x3b4) = -1;
   OF(u8, object, 0x3cc) = 0xff;
   OF(u8, object, 0x3cd) = 0;
-  AISysGetCharacterPathPos((AISYS *)WORLD->aiSys2bf8, (APIOBJECT_s *)object,
-                           (AIPACKET *)(object + 0x290), 0xff,
+  AISysGetCharacterPathPos((AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)object,
+                           (AIPACKET_s *)(object + 0x290), 0xff,
                            OF(i8, object, 0x24d));
   ResetAnimPacket((ANIMPACKET_s *)(object + 8), OF(i16, object, 0x162c));
   SetAnimTimeRandom((CHARACTERMODEL_s *)(OF(void *, object, 0x50)),
@@ -5625,7 +5622,7 @@ void ResetAICreatures(AISYS_s *system) {
       object->reset_mode = 0;
       AIScriptProcessorInit(WORLD->aiSys2bf8, (AIPACKET_s *)object->ai_packet,
                             (AISCRIPTPROCESS_s *)object->ai_packet,
-                            (AICREATURE *)creature, creature->script_name,
+                            (AICREATURE_s *)creature, creature->script_name,
                             (char *)"InActive", 1, NULL, NULL);
       if (object->state != NULL && object->state->name != NULL &&
           NuStrICmp(object->state->name, "InActive") == 0) {
@@ -6587,6 +6584,8 @@ extern f32 g_unk00a96078;
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern i32 g_unk0095f72c;
+// GLOBAL: LEGOBATMAN 0x00ab39cc
+struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
 extern NURAND_s GAMERAND;
 

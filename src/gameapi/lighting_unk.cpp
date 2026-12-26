@@ -459,7 +459,8 @@ struct ShadowObjView {
   ShadowModeView *info;
 };
 
-extern void *Player[];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 struct Unk63f480Player {
   char pad0[0x1fc];
   u32 flags;
@@ -467,7 +468,6 @@ struct Unk63f480Player {
   nuvec_s pos;
   f32 f808;
 };
-extern nuvec_s nuvec_zero;
 
 extern i32 SetUnk0095e230(i32 value);
 struct Unk2ec {
@@ -659,7 +659,8 @@ f32 g_unk00ad0bbc;
 // GLOBAL: LEGOBATMAN 0x00965848
 f32 g_unk00965848 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x0096584c
-f32 g_unk0096584c = 2.0f; // GLOBAL: LEGOBATMAN 0x00965850
+f32 g_unk0096584c = 2.0f;
+// GLOBAL: LEGOBATMAN 0x00965850
 i32 g_unk00965850 = 1;
 // GLOBAL: LEGOBATMAN 0x0096583c
 i32 g_unk0096583c = 1;
@@ -822,7 +823,7 @@ extern u8 g_unk00ad7556;
 // GLOBAL: LEGOBATMAN 0x00ad7558
 extern i32 g_unk00ad7558;
 // GLOBAL: LEGOBATMAN 0x009cabf4
-extern i32 g_unk009cabf4;
+extern i32 editor_active;
 // GLOBAL: LEGOBATMAN 0x00ad0bc8
 i32 g_unk00ad0bc8;
 // GLOBAL: LEGOBATMAN 0x00ad0bd4
@@ -863,7 +864,7 @@ void FUN_0063f0f0(void) {
   }
   blk.f5 = (((i32)g_unk00acb71c) == 0);
   if (CutSceneCameraCTRL == 0 && g_unk00ad7558 <= 0) {
-    if (Players_AveragePos(&pos, 0) != 0 || g_unk009cabf4 != 0) {
+    if (Players_AveragePos(&pos, 0) != 0 || editor_active != 0) {
       if (g_unk00ad0bc8 != 0) {
         g_unk00ad0bd4 = dof_fstop;
         g_unk00ad0bc8 = 0;
@@ -928,7 +929,8 @@ static i32 FUN_0063f480(nuvec_s *out, f32 *min_val) {
   *out = nuvec_zero;
   *min_val = -1.0f;
   i32 n = 0;
-  for (void **pp = Player; (i32)pp < (i32)(Player + 2); pp++) {
+  for (void **pp = (void **)Player; (i32)pp < (i32)(((void **)Player) + 2);
+       pp++) {
     if (*pp != 0 && (((Unk63f480Player *)*pp)->flags & 0x80) != 0) {
       NuVecAdd(out, out, &((Unk63f480Player *)*pp)->pos);
       f32 v = (*min_val > ((Unk63f480Player *)*pp)->f808)
@@ -1018,7 +1020,7 @@ i32 g_unk00966474 = -1;
 i32 g_unk00966478 = -1;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
-extern numtx_s *pNuCam;
+extern nucamera_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x00ad0bd0
 i32 g_unk00ad0bd0;
 
@@ -1451,7 +1453,7 @@ void FreeGameObjectLights() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad0c18
-extern nuhspecial_s snake_hspecials[3];
+nuhspecial_s snake_hspecials[3];
 struct SnakeSegment_s {
   NUVEC position;
   f32 ground_height; // 0x0c
@@ -1479,7 +1481,7 @@ struct SnakeObject_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad0c40
-extern SnakeBody_s snakebodies[4];
+SnakeBody_s snakebodies[4];
 // GLOBAL: LEGOBATMAN 0x00966538
 static f32 SnakeBodyDefaultScale = 1.0f;
 
@@ -1862,8 +1864,8 @@ extern "C" void edanimStartPage(i32 page);
 
 // FUNCTION: LEGOBATMAN 0x006424c0
 void FUN_006424c0(UnkWorldPage2 *w) {
-  if (g_unk009665ec != -1) {
-    FUN_005818d0(g_unk009665ec);
+  if (DEBPAGE_AREA != -1) {
+    FUN_005818d0(DEBPAGE_AREA);
   }
   if (*(i32 *)&w->page != -1) {
     FUN_005818d0(w->page);
@@ -1893,8 +1895,8 @@ void FUN_00642510(UnkWorldPage2 *w) {
   if (g_unk009665e4 != -1) {
     edppStopPage(g_unk009665e4);
   }
-  if (g_unk009665ec != -1) {
-    edppStopPage(g_unk009665ec);
+  if (DEBPAGE_AREA != -1) {
+    edppStopPage(DEBPAGE_AREA);
   }
   DebFreeAllCreatedEffects();
 }
@@ -2384,8 +2386,8 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
     } while (i < n);
   }
   if (Player[0] != 0 && Player[1] != 0 &&
-      ((void *)obj == Player[0] || (void *)obj == Player[1])) {
-    void *o = Player[OF(obj, i8, 0x24c) == 0];
+      ((void *)obj == Player[0] || (void *)obj == (void *)Player[1])) {
+    void *o = (void *)Player[OF(obj, i8, 0x24c) == 0];
     if (OF(o, i8, 0x9db) == LEGOCONTEXT_SUPERCARRY) {
       e = OF(o, char *, 0x9bc);
       if ((OF(e, u8, 0xa8) & 2) != 0) {

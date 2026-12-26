@@ -1053,9 +1053,10 @@ void FUN_005d0bf0(char *obj, f32 x, f32 y) {
 
 struct WORLDINFO_s;
 struct EXPLOSION;
-struct AISYS;
+struct AISYS_s;
+struct APIOBJECT_s;
+struct AIPACKET_s;
 typedef struct APIOBJECT_s APIOBJECT;
-struct AIPACKET;
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 // GLOBAL: LEGOBATMAN 0x009618c8
@@ -2013,9 +2014,9 @@ void FUN_005d2c50(char *obj) {
           AddExplosion((nuvec_s *)origin, 2.0f, 0.4f, (GameObject_s *)obj,
                        *(i8 *)(obj + 0x132a), 0x19, -1);
         }
-        AISysGetCharacterPathPos(*(AISYS **)((char *)world + 0x2bf8),
-                                 (APIOBJECT *)obj, (AIPACKET *)(obj + 0x290),
-                                 0xff, 1);
+        AISysGetCharacterPathPos(*(AISYS_s **)((char *)world + 0x2bf8),
+                                 (APIOBJECT_s *)obj,
+                                 (AIPACKET_s *)(obj + 0x290), 0xff, 1);
       }
     } else {
       fraction = *(f32 *)(obj + 0x98c) / *(f32 *)(obj + 0x998);

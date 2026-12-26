@@ -43,7 +43,7 @@ void Unk007002c0(nueffecttex_s *src, i32 src_level, nueffecttex_s *dst,
                  nushaderprogram_s *program); // shader model 2 path
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4; // pixel shader model
+extern i32 PCDeviceHardwareVertexProcessingPC; // pixel shader model
 
 // GLOBAL: LEGOBATMAN 0x029f3e48
 extern nushaderprogram_s *g_unk029f3e48; // blur program
@@ -97,7 +97,7 @@ struct NuDeferredFilter {
 void NuPostFilter::blur7x7(nueffecttex_s *src, i32 src_level,
                            nueffecttex_s *dst, i32 dst_level, i32 a, i32 b,
                            bool c, f32 scale, nushaderprogram_s *program) {
-  if (g_unk009d10c4 >= 2)
+  if (PCDeviceHardwareVertexProcessingPC >= 2)
     Unk007002c0(src, src_level, dst, dst_level, a, b, c, scale, program);
   else
     blurSM1(src, src_level, dst, dst_level, a, b, c, scale, blurSM1Program);
@@ -701,7 +701,8 @@ void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
     NuDebrisLastHeader = NULL;
     return;
   }
-  if (material == NULL || (material->kind == 0x97 && g_unk009d10c4 < 2)) {
+  if (material == NULL ||
+      (material->kind == 0x97 && PCDeviceHardwareVertexProcessingPC < 2)) {
     return;
   }
   if (header != NuDebrisLastHeader) {

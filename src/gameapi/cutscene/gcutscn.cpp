@@ -1274,7 +1274,7 @@ struct GMemPool {
 };
 struct GMemPool;
 // GLOBAL: LEGOBATMAN 0x00ad7584
-GMemPool *g_unk00ad7584;
+GMemPool *g_Unk00ad7584;
 #define CUT_SOURCE_FILE                                                        \
   "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\cutscene\\gcutscn.cpp"
 
@@ -1295,10 +1295,10 @@ FUN_006ca4f0(CUT_LOAD_LOCATOR_SYSTEM *system, VARIPTR *buffer) {
       memset(instance->locators, 0, system->count * 8);
     } else {
       instance =
-          (CUT_LOAD_LOCATOR_INSTANCE_SYSTEM *)g_unk00ad7584->FUN_00589260(
+          (CUT_LOAD_LOCATOR_INSTANCE_SYSTEM *)g_Unk00ad7584->FUN_00589260(
               4, 1, (i32)CUT_SOURCE_FILE, 0xf0c);
       instance->locators =
-          (CUT_LOAD_LOCATOR_INSTANCE *)g_unk00ad7584->FUN_00589260(
+          (CUT_LOAD_LOCATOR_INSTANCE *)g_Unk00ad7584->FUN_00589260(
               system->count * 8, 1, (i32)CUT_SOURCE_FILE, 0xf0d);
     }
     for (i = 0; i < system->count; ++i) {
@@ -1578,7 +1578,7 @@ struct debris_info_s;
 // GLOBAL: LEGOBATMAN 0x00a28cb8
 extern debris_info_s **debtab;
 // GLOBAL: LEGOBATMAN 0x0095dec0
-extern f32 debris_time_increment;
+extern f32 g_debrisSetterF32;
 // GLOBAL: LEGOBATMAN 0x00ad75d0
 f32 CutSceneDebrisAxisSize = 0;
 // GLOBAL: LEGOBATMAN 0x00ad75d4
@@ -1665,8 +1665,7 @@ static void CutSceneLocatorDebrisUpdate(CUT_LOAD_LOCATOR *locator,
         }
       } else {
         AddScaledVariableShotDebrisEffect2(effect, position, (i32)scale,
-                                           debris_time_increment, &matrix, 0,
-                                           rate);
+                                           g_debrisSetterF32, &matrix, 0, rate);
       }
       return;
     }
@@ -1930,9 +1929,9 @@ static CUT_LOAD_RIGID_INSTANCE_SYSTEM *FUN_006cb260(CUT_SCENE_LOAD *scene,
       buffer->addr += system->count * 16;
       memset(instance->rigids, 0, system->count * 16);
     } else {
-      instance = (CUT_LOAD_RIGID_INSTANCE_SYSTEM *)g_unk00ad7584->FUN_00589260(
+      instance = (CUT_LOAD_RIGID_INSTANCE_SYSTEM *)g_Unk00ad7584->FUN_00589260(
           4, 1, (i32)CUT_SOURCE_FILE, 0x12e3);
-      instance->rigids = (CUT_LOAD_RIGID_INSTANCE *)g_unk00ad7584->FUN_00589260(
+      instance->rigids = (CUT_LOAD_RIGID_INSTANCE *)g_Unk00ad7584->FUN_00589260(
           system->count * 16, 1, (i32)CUT_SOURCE_FILE, 0x12e4);
     }
     for (i = 0; i < system->count; ++i) {
@@ -2325,10 +2324,10 @@ static CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *FUN_006cbb40(CUT_SCENE_LOAD *scene,
       memset(instance->characters, 0, system->count * 24);
     } else {
       instance =
-          (CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *)g_unk00ad7584->FUN_00589260(
+          (CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *)g_Unk00ad7584->FUN_00589260(
               4, 1, (i32)CUT_SOURCE_FILE, 0x1626);
       instance->characters =
-          (CUT_LOAD_CHARACTER_INSTANCE *)g_unk00ad7584->FUN_00589260(
+          (CUT_LOAD_CHARACTER_INSTANCE *)g_Unk00ad7584->FUN_00589260(
               system->count * 24, 1, (i32)CUT_SOURCE_FILE, 0x1627);
     }
     for (i = 0; i < system->count; ++i) {
@@ -2846,10 +2845,10 @@ static Unk006cc7f0Out *Unk006cc7f0(Unk006cc7f0Cnt *self, u8 **arena, i32 a) {
     memset(o->b, 0, n * 4);
     return o;
   }
-  o = (Unk006cc7f0Out *)g_unk00ad7584->FUN_00589260(8, 1, (i32)__FILE__,
+  o = (Unk006cc7f0Out *)g_Unk00ad7584->FUN_00589260(8, 1, (i32)__FILE__,
                                                     0x18e3);
   o->a = a;
-  o->b = (void *)g_unk00ad7584->FUN_00589260(n * 4, 1, (i32)__FILE__, 0x18e5);
+  o->b = (void *)g_Unk00ad7584->FUN_00589260(n * 4, 1, (i32)__FILE__, 0x18e5);
   return o;
 }
 Unk006cc7f0Out *Unk_KeepUnk006cc7f0(Unk006cc7f0Cnt *self, u8 **arena, i32 a) {
@@ -4318,9 +4317,9 @@ static Unk006c9ca0Out *Unk_006c9ca0(i32 *count, u32 *arena) {
       *arena += *count * 4;
       memset((void *)out->data, 0, *count * 4);
     } else {
-      out = (Unk006c9ca0Out *)g_unk00ad7584->FUN_00589260(
+      out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
           0x10, 1, (i32)CUT_SOURCE_FILE, 0xbb4);
-      out->data = (u32)g_unk00ad7584->FUN_00589260(*count * 4, 1,
+      out->data = (u32)g_Unk00ad7584->FUN_00589260(*count * 4, 1,
                                                    (i32)CUT_SOURCE_FILE, 0xbb5);
     }
   }
@@ -4395,7 +4394,7 @@ struct instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
       instance = (INSTNUGCUTSCENE *)buffer->void_ptr;
       buffer->addr += sizeof(INSTNUGCUTSCENE);
     } else {
-      instance = (INSTNUGCUTSCENE *)g_unk00ad7584->FUN_00589260(
+      instance = (INSTNUGCUTSCENE *)g_Unk00ad7584->FUN_00589260(
           sizeof(INSTNUGCUTSCENE), 1, (i32)CUT_SOURCE_FILE, 0x3af);
       instance->flags_8c_bit_14 = 1;
     }
@@ -4846,9 +4845,8 @@ f32 g_unk00ad755c;
 f32 g_unk00ad7560;
 // GLOBAL: LEGOBATMAN 0x00ad7568
 f32 g_unk00ad7568;
-i32 g_cut_ad756c;
 // GLOBAL: LEGOBATMAN 0x00ad756c
-i32 g_unk00ad756c;
+i32 g_cut_ad756c;
 // GLOBAL: LEGOBATMAN 0x00ad7570
 i32 g_cut_ad7570;
 // GLOBAL: LEGOBATMAN 0x00ad7574
@@ -4886,7 +4884,7 @@ void FUN_006cf820(INSTNUGCUTSCENE *instance, f32 frame) {
                           &state->state_index, &value, frame) != 0) {
       state->camera_index = (i8)value;
       instance->flags_8c |= 0x1000;
-      g_unk00ad756c = 1;
+      g_cut_ad756c = 1;
     }
     if (state->state_index < system->state_animation->count) {
       f32 lead = (u8)system->target_camera_map[10];

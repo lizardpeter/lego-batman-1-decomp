@@ -481,8 +481,8 @@ struct HeadCharInfo {
   u32 pad0[2];
   u64 flags; // 0x08
 };
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00960474
 extern i32 g_unk00960474;

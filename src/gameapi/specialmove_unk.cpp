@@ -905,7 +905,7 @@ void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag) {
   if (a == 0 || b == 0 || idx < 0 || idx >= SpecialMoveCount)
     return;
   for (i = 0; i < HIGHGAMEOBJECT; i++) {
-    o = (char *)((char *)Obj) + i * 0x1648;
+    o = ((char *)Obj) + i * 0x1648;
     if ((*(u32 *)(o + 0x1fc) & 0x1000) && *(u8 *)(o + 0x257) == 0 &&
         *(i8 *)(o + 0x9db) == LEGOCONTEXT_SPECIALMOVE2 && o != b &&
         *(char **)(o + 0x9a8) == a)

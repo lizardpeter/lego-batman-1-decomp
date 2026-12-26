@@ -459,13 +459,15 @@ extern PART_EMIT part_emits[40];
 // GLOBAL: LEGOBATMAN 0x00a37410
 i32 g_unk00a37410; // part_types_used
 // GLOBAL: LEGOBATMAN 0x00a37414
-i32 g_unk00a37414; // part_emits_used
+i32 part_emits_used; // part_emits_used
+
 // GLOBAL: LEGOBATMAN 0x00a37360
-extern i32 g_unk00a37360[8]; // part_page_used
+i32 g_unk00a37360[8]; // part_page_used
 // GLOBAL: LEGOBATMAN 0x00a29590
 extern i32 edpart_page_stop[]; // part_page_on
+
 // GLOBAL: LEGOBATMAN 0x00a361c0
-extern i32 g_unk00a361c0[32]; // part_scene_pageid
+i32 g_unk00a361c0[32]; // part_scene_pageid
 // GLOBAL: LEGOBATMAN 0x00a37380
 i32 g_unk00a37380[32]; // part_scene
 // GLOBAL: LEGOBATMAN 0x00a36278
@@ -499,7 +501,7 @@ void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end) {
   for (i = 0; i < 32; ++i) {
     g_unk00a361c0[i] = -1;
   }
-  g_unk00a37414 = 0;
+  part_emits_used = 0;
   for (i = 0; i < 8; ++i) {
     g_unk00a37360[i] = 0;
     edpart_page_stop[i] = 0;
@@ -674,7 +676,7 @@ void *PartRTL;
 // FUNCTION: LEGOBATMAN 0x00584930
 void SetPartRTLSet(u32 rtl_set) { PartRTL = (void *)rtl_set; }
 
-extern i32 g_unk00a37414;
+extern i32 part_emits_used;
 // GLOBAL: LEGOBATMAN 0x00a36280
 extern PART_EMIT part_emits[40];
 // GLOBAL: LEGOBATMAN 0x0095e15c
@@ -813,7 +815,7 @@ void PARTStartOffset(i32 index, f32 offset);
 
 // FUNCTION: LEGOBATMAN 0x00584cb0
 i32 AddPARTEffect(i32 effect, nuvec_s *position) {
-  if (g_unk00a37414 >= 40)
+  if (part_emits_used >= 40)
     return -1;
   if (part_types[effect].effect_ids[0] == -1)
     return -1;
@@ -824,7 +826,7 @@ i32 AddPARTEffect(i32 effect, nuvec_s *position) {
       NuStrNCpy(part_emits[i].name, part_types[effect].name, 16);
       PARTStartOffset(i, 0.0f);
       part_emits[i].camera_distance = 9999.9f;
-      ++g_unk00a37414;
+      ++part_emits_used;
       part_emits[i].rotation_30 = 0;
       part_emits[i].rotation_2e = 0;
       part_emits[i].rotation_2c = 0;
@@ -843,7 +845,7 @@ i32 AddPARTEffect(i32 effect, nuvec_s *position) {
 // FUNCTION: LEGOBATMAN 0x00584db0
 void RemovePARTEffect(i32 index) {
   if (index != -1 && index < 40 && part_emits[index].effect_id != -1) {
-    --g_unk00a37414;
+    --part_emits_used;
     part_emits[index].effect_id = -1;
   }
 }
@@ -1325,8 +1327,6 @@ void edpartLoadSingleType(PARTTYPE_s *type, i32 version, i32 page) {
   }
 }
 
-i32 part_emits_used;
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00585a10
@@ -1401,8 +1401,8 @@ i32 edpartLoadPageEx(char *path, i8 mode, struct NUGSCN_s **scenes,
       }
       emitter_count = EdFileReadInt();
       emitter_slot = 0;
-      if (emitter_count + g_unk00a37414 > 40) {
-        emitter_count = 40 - g_unk00a37414;
+      if (emitter_count + part_emits_used > 40) {
+        emitter_count = 40 - part_emits_used;
       }
       for (i = 0; i < emitter_count; ++i) {
         while (part_emits[emitter_slot].effect_id != -1) {
@@ -1436,7 +1436,7 @@ i32 edpartLoadPageEx(char *path, i8 mode, struct NUGSCN_s **scenes,
           }
         }
         if (part_emits[emitter_slot].effect_id != -1) {
-          ++g_unk00a37414;
+          ++part_emits_used;
           PARTStartOffset(emitter_slot, 0.0f);
           part_emits[emitter_slot].state = 1;
         }
@@ -1479,7 +1479,6 @@ void edpartStopPage(char page) {
 }
 
 extern i32 g_unk00a37410;
-extern i32 g_unk00a37414;
 extern i32 g_unk00a37360[];
 extern i32 g_unk00a361c0[];
 extern i32 g_unk00a37380[];
@@ -1503,7 +1502,7 @@ void FUN_00585e20(char page) {
   while ((i32)s < (i32)&part_slots[40]) {
     if (s[0x26] == page && *(i32 *)s != -1) {
       *(i32 *)s = -1;
-      g_unk00a37414--;
+      part_emits_used--;
     }
     s += 0x6c;
   }
@@ -1756,7 +1755,7 @@ void FUN_005867a0(void) {
     if (part_types[idx].effect_ids[0] != -1) {
       if (partglobaltime > part_types[idx].last_used_time + 5.0) {
         if (part_types[idx].scale != 1.0f) {
-          i32 used = g_unk00a37414;
+          i32 used = part_emits_used;
           char *s = (char *)part_slots;
           while ((i32)s < (i32)&part_slots[40]) {
             i32 e = *(i32 *)s;
@@ -1767,7 +1766,7 @@ void FUN_005867a0(void) {
             s += 0x6c;
           }
           g_unk00a37410--;
-          g_unk00a37414 = used;
+          part_emits_used = used;
           part_types[idx].name[0] = 0;
           part_types[idx].effect_ids[0] = -1;
         }

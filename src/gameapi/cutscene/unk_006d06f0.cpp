@@ -476,7 +476,7 @@ void FUN_006d1200(CutEndInst_s *inst) {
   {
     u8 *q = inst->p9c;
     if (q != NULL && (i8)q[9] >= 0) {
-      g_unk00ad7555 = 0;
+      CutSceneCameraCTRL = 0;
     }
   }
 }
@@ -509,7 +509,7 @@ void FUN_006d1300(CutEndInst_s *inst) {
   }
   u8 *q = inst->p9c;
   if (q != NULL && (i8)q[9] >= 0) {
-    g_unk00ad7555 = 0;
+    CutSceneCameraCTRL = 0;
   }
 }
 
@@ -536,7 +536,7 @@ static void FUN_006d13f0(CutEndInst_s *inst, u16 flag) {
   ForcePlayEndFrame = 0;
   u8 *q = inst->p9c;
   if (q != NULL && (i8)q[9] >= 0) {
-    g_unk00ad7555 = 0;
+    CutSceneCameraCTRL = 0;
   }
 }
 
@@ -1194,7 +1194,7 @@ struct GMemPool {
   void Release(struct ChainNodeB *node, i32 size, char keep);
 };
 struct GMemPool;
-extern GMemPool *g_unk00ad7584;
+extern GMemPool *g_Unk00ad7584;
 struct CutDestroyChar_s {
   char pad0[0x5c];
   u32 flags;
@@ -1251,31 +1251,31 @@ extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst) {
   }
   if (inst->flags8c & 0x4000) {
     if (inst->p9c != 0) {
-      g_unk00ad7584->Release((ChainNodeB *)inst->p9c[1], *inst->sub58->p10 * 4,
+      g_Unk00ad7584->Release((ChainNodeB *)inst->p9c[1], *inst->sub58->p10 * 4,
                              0);
-      g_unk00ad7584->Release((ChainNodeB *)inst->p9c, 0x10, 0);
+      g_Unk00ad7584->Release((ChainNodeB *)inst->p9c, 0x10, 0);
     }
     if (inst->pa0 != 0) {
-      g_unk00ad7584->Release((ChainNodeB *)*inst->pa0, inst->sub58->p14[2] << 4,
+      g_Unk00ad7584->Release((ChainNodeB *)*inst->pa0, inst->sub58->p14[2] << 4,
                              0);
-      g_unk00ad7584->Release((ChainNodeB *)inst->pa0, 4, 0);
+      g_Unk00ad7584->Release((ChainNodeB *)inst->pa0, 4, 0);
     }
     if (inst->pa4 != 0) {
-      g_unk00ad7584->Release((ChainNodeB *)*inst->pa4, inst->sub58->p18[2] * 24,
+      g_Unk00ad7584->Release((ChainNodeB *)*inst->pa4, inst->sub58->p18[2] * 24,
                              0);
-      g_unk00ad7584->Release((ChainNodeB *)inst->pa4, 4, 0);
+      g_Unk00ad7584->Release((ChainNodeB *)inst->pa4, 4, 0);
     }
     if (inst->pa8 != 0) {
-      g_unk00ad7584->Release((ChainNodeB *)*inst->pa8,
+      g_Unk00ad7584->Release((ChainNodeB *)*inst->pa8,
                              (u32)inst->sub58->p1c[8] * 8, 0);
-      g_unk00ad7584->Release((ChainNodeB *)inst->pa8, 4, 0);
+      g_Unk00ad7584->Release((ChainNodeB *)inst->pa8, 4, 0);
     }
     if (inst->pac != 0) {
-      g_unk00ad7584->Release((ChainNodeB *)inst->pac[1], *inst->sub58->p24 * 4,
+      g_Unk00ad7584->Release((ChainNodeB *)inst->pac[1], *inst->sub58->p24 * 4,
                              0);
-      g_unk00ad7584->Release((ChainNodeB *)inst->pac, 8, 0);
+      g_Unk00ad7584->Release((ChainNodeB *)inst->pac, 8, 0);
     }
-    g_unk00ad7584->Release((ChainNodeB *)inst, 0xf8, 0);
+    g_Unk00ad7584->Release((ChainNodeB *)inst, 0xf8, 0);
   }
 }
 

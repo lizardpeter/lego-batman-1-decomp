@@ -13,7 +13,7 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "aiconditions_unk_api.h"
-#include "gizactions_unk_api.h"
+#include "gizforce_unk_api.h"
 #include "unk_005a63c0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00409200
@@ -674,7 +674,7 @@ void FUN_00409a20(char *sys) {
               }
             }
           }
-          object = ((Object00409a20 *)Obj);
+          object = (Object00409a20 *)Obj;
           for (object_index = 0; object_index < HIGHGAMEOBJECT;
                ++object_index, ++object) {
             nuvec_s difference;

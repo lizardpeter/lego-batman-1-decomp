@@ -273,9 +273,9 @@ extern i32 g_unk009630b4; // door menu for bonus areas
 // GLOBAL: LEGOBATMAN 0x009630b8
 extern i32 g_unk009630b8; // door menu otherwise
 // GLOBAL: LEGOBATMAN 0x00acb6ac
-extern f32 hub_episode_time;
+extern f32 HubAreaTime;
 // GLOBAL: LEGOBATMAN 0x00acb6a4
-extern f32 hub_area_time;
+extern f32 HubEpisodeTime;
 // GLOBAL: LEGOBATMAN 0x00a97c58
 extern f32 MainRenderTargetTime;
 void MakeMenuPacket();
@@ -306,8 +306,8 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
   MakeMenuPacket();
   hub_new_level = ((HIADATA_s *)ADataList)[area].levels[0];
   *level = NULL;
-  hub_episode_time = 0.0f;
-  hub_area_time = 0.0f;
+  HubAreaTime = 0.0f;
+  HubEpisodeTime = 0.0f;
   MainRenderTargetTime = 0.0f;
   NeedScreenGrab(1);
   BackDrop_ResetColours();

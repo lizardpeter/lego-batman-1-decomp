@@ -1535,7 +1535,7 @@ f32 g_unk00962ab4 = 0.01f;
 // GLOBAL: LEGOBATMAN 0x00962b70
 u32 g_unk00962b70 = 0xff505050;
 // GLOBAL: LEGOBATMAN 0x00aca634
-extern f32 g_unk00aca634;
+f32 g_unk00aca634;
 
 // FUNCTION: LEGOBATMAN 0x005ffa50
 void FUN_005ffa50(nuvec_s *start, nuvec_s *end, f32 scale, void *mtl, f32 t,

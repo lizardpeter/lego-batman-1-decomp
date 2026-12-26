@@ -335,7 +335,7 @@ struct Unk664920Obj {
   unsigned int flags;
 };
 // GLOBAL: LEGOBATMAN 0x009c5828
-extern int MiniCutCam;
+extern i32 MiniCutCam;
 
 struct Ent00663ec0 {
   void *key;

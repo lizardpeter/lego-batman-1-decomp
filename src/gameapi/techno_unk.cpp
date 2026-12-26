@@ -484,8 +484,9 @@ i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
   return 0;
 }
 
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00a984c0
-NUMTL *GrappleMtls[4];
+numtl_s *GrappleMtls[4];
 
 struct Unk5a9830Inner {
   char pad0[0xa0];
@@ -505,7 +506,7 @@ extern i32 HIGHGAMEOBJECT;
 char *FindGameObjectByOwner(i32 a, char *skip, i32 c) {
   if (g_unk009604e0 == -1 || g_unk009604e4 == -1 || g_unk009604e8 == -1)
     return 0;
-  char *obj = (char *)((char *)Obj);
+  char *obj = (char *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj += 0x1648) {
     u32 fl = *(u32 *)(obj + 0x1fc);
     if ((fl & 1) && (fl & 0x1000) && skip != obj) {
@@ -531,7 +532,7 @@ static i32 FindTwoGameObjects(char **out, i32 a, char *skip, i32 c) {
     out[0] = 0;
   }
   i32 n = 0;
-  char *obj = (char *)((char *)Obj);
+  char *obj = (char *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj += 0x1648) {
     u32 fl = *(u32 *)(obj + 0x1fc);
     if ((fl & 1) && (fl & 0x1000) && skip != obj) {
@@ -1141,7 +1142,7 @@ GRAPPLE *DynamicGrapple_FindByName(char *name) {
 // GLOBAL: LEGOBATMAN 0x009631ec
 extern i32 g_unk009631ec;
 // GLOBAL: LEGOBATMAN 0x009cabf4
-extern i32 g_unk009cabf4;
+extern i32 editor_active;
 struct Unk005c2250TerLayer;
 // GLOBAL: LEGOBATMAN 0x0096274c
 extern Unk005c2250TerLayer g_unk0096274c[];
@@ -1208,7 +1209,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
               }
             }
           }
-          if ((!g->disabled || g_unk009cabf4 != 0) &&
+          if ((!g->disabled || editor_active != 0) &&
               (g->has_terrain_platform == 0 || g->b4)) {
             FloorTarget_Draw((WORLDINFO_s *)world, &g->ground_position,
                              g->ground_x_rotation, g->ground_z_rotation, 1.0f,
@@ -1618,14 +1619,13 @@ struct Unk5aae80Plr {
   u8 pad200[0x257 - 0x200];
   u8 b257;
 };
-extern Unk5aae80Plr *g_unk00ab3960[8];
 // FUNCTION: LEGOBATMAN 0x005aae80
 i32 FUN_005aae80(void) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   if (world->grapple_count == 0) {
     return 0;
   }
-  for (i32 pp = (i32)g_unk00ab3960; pp < (i32)&g_unk00ab3960[8]; pp += 4) {
+  for (i32 pp = (i32)Player; pp < (i32)&Player[8]; pp += 4) {
     Unk5aae80Plr *p = *(Unk5aae80Plr **)pp;
     if (p && (p->flags1fc & 0x80) && (p->flags1fc & 0x1000) && !p->b257) {
       if (world->grapples) {
@@ -1794,17 +1794,17 @@ void Grapples_Update(char *world, void *, f32) {
       continue;
     }
     dg->b4 = 1;
-    if (g_unk00ab3960[0]) {
-      i32 id = *(i8 *)((char *)g_unk00ab3960[0] + 0x9db);
+    if (Player[0]) {
+      i32 id = *(i8 *)((char *)Player[0] + 0x9db);
       if ((id == g_unk009604e0 || id == g_unk009604e4 || id == g_unk009604e8) &&
-          *(GRAPPLE **)((char *)g_unk00ab3960[0] + 0x9bc) == dg) {
+          *(GRAPPLE **)((char *)Player[0] + 0x9bc) == dg) {
         dg->b4 = 0;
       }
     }
-    if (g_unk00ab3960[1]) {
-      i32 id = *(i8 *)((char *)g_unk00ab3960[1] + 0x9db);
+    if (Player[1]) {
+      i32 id = *(i8 *)((char *)Player[1] + 0x9db);
       if ((id == g_unk009604e0 || id == g_unk009604e4 || id == g_unk009604e8) &&
-          *(GRAPPLE **)((char *)g_unk00ab3960[1] + 0x9bc) == dg) {
+          *(GRAPPLE **)((char *)Player[1] + 0x9bc) == dg) {
         dg->b4 = 0;
       }
     }

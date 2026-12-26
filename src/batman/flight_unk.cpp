@@ -283,7 +283,7 @@ void Flight_C_Reset(WORLDINFO *world) {
       CheckGizAIMessage(gizaimessagesys, "MadTurret1", 0);
   FlightData.mad_turret[1] =
       CheckGizAIMessage(gizaimessagesys, "MadTurret2", 0);
-  FlightData.boss_chopper = (FLIGHTOBJ_s *)GetNamedGameObject(
+  FlightData.boss_chopper = (FLIGHTOBJ *)GetNamedGameObject(
       (AISYS_s *)world->ai_sys, "policeBossChopper");
   if (FlightData.boss_chopper != NULL)
     FlightData.boss_chopper->s1600 = g_unk00961c54;

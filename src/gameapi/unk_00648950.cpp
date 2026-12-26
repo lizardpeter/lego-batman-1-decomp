@@ -341,7 +341,7 @@ extern i32 EpMiniKitTotal;
 // GLOBAL: LEGOBATMAN 0x00ad118c
 extern i32 EpBuildUpCount;
 // GLOBAL: LEGOBATMAN 0x00ad1190
-extern i32 EpCompleteTotal;
+i32 EpCompleteTotal;
 // GLOBAL: LEGOBATMAN 0x00ad1194
 extern i32 EpGoldBrickCount;
 // GLOBAL: LEGOBATMAN 0x00ad1198
@@ -367,7 +367,7 @@ extern i32 EpCompleteCount;
 
 // FUNCTION: LEGOBATMAN 0x00648f60
 i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
-  AreaSaveEntry00648de0 *saves = ((AreaSaveEntry00648de0 *)Game_AreaSave);
+  AreaSaveEntry00648de0 *saves = (AreaSaveEntry00648de0 *)Game_AreaSave;
   i32 open = 0;
   EpCompleteCount = EpCompleteTotal = 0;
   EpMiniKitCount = EpMiniKitTotal = 0;

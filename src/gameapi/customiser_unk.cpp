@@ -2342,8 +2342,6 @@ struct WorldHdr00612dd0 {
   char *level;
 };
 #define PL00612DD0(n) ((Pl00612dd0 *)Player[n])
-// GLOBAL: LEGOBATMAN 0x00acae30
-extern Hold00612dd0 g_unk00acae30[2];
 // GLOBAL: LEGOBATMAN 0x00acaee4
 extern Near00612dd0 g_unk00acaee4[2];
 // GLOBAL: LEGOBATMAN 0x00acadf8

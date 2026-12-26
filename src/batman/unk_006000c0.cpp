@@ -82,7 +82,8 @@ struct IDMPLAYER_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern IDMPLAYER_s *Player[2];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0095f740
 extern u32 g_unk0095f740;
 // GLOBAL: LEGOBATMAN 0x0095f744
@@ -102,7 +103,8 @@ void InteractiveDisplayManager::UpdateInputs() {
   input_x = input_y = 0.0f;
   confirm = cancel = 0;
   for (i32 i = 0; i < 2; i++) {
-    if (GamePad[i].input_ready && Player[i] && (Player[i]->flags1fc & 0x80)) {
+    if (GamePad[i].input_ready && ((IDMPLAYER_s *)Player[i]) &&
+        (((IDMPLAYER_s *)Player[i])->flags1fc & 0x80)) {
       if (GamePad[i].bound_pad->digital_buttons_pressed &
           ((u32)g_unk0095f778)) {
         confirm = 1;

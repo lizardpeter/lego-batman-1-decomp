@@ -40,8 +40,7 @@ i32 g_unk009d1024[10];
 // GLOBAL: LEGOBATMAN 0x0094c0c4
 i32 g_unk0094c0c4 = 90;
 // GLOBAL: LEGOBATMAN 0x0094c0c8
-u8 g_unk0094c0c8 = 0;
-// GLOBAL: LEGOBATMAN 0x0094c0cc
+u8 g_unk0094c0c8 = 0; // GLOBAL: LEGOBATMAN 0x0094c0cc
 i32 g_unk0094c0cc = 0;
 // GLOBAL: LEGOBATMAN 0x0094c274
 extern char *g_unk0094c274;
@@ -74,7 +73,7 @@ extern i32 g_unk009d1338;
 // GLOBAL: LEGOBATMAN 0x009d133c
 extern i32 g_unk009d133c;
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 // GLOBAL: LEGOBATMAN 0x0094c0bb
 extern u8 g_unk0094c0bb;
 // GLOBAL: LEGOBATMAN 0x0094c0bc
@@ -84,7 +83,7 @@ extern u8 g_unk0094c0bd;
 // GLOBAL: LEGOBATMAN 0x0094c079
 extern u8 g_unk0094c079;
 // GLOBAL: LEGOBATMAN 0x00ad31c8
-extern i32 g_unk00ad31c8;
+extern i32 g_ncmdshow_00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x0094c070
@@ -266,7 +265,7 @@ struct Unk_005250d0_s {
 void Unk_005250d0_s::Set(i32 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x005250e0
-i32 Unk_005250e0(void) { return g_unk009d10c4; }
+i32 Unk_005250e0(void) { return PCDeviceHardwareVertexProcessingPC; }
 
 // FUNCTION: LEGOBATMAN 0x005250f0
 i32 Unk_005250f0(void) { return 0; }
@@ -613,7 +612,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
     show = 0;
   }
   g_d3dCoreGrab.requested_windowed = show == 1;
-  if (g_unk009d10c4 < 4) {
+  if (PCDeviceHardwareVertexProcessingPC < 4) {
     PcDisableHires();
   }
   if (g_unk0094c079 == 0) {
@@ -663,13 +662,13 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuFileInitEx(hostfs, reboot, eject);
   if (window == NULL) {
     if (show == 0) {
-      g_unk00ad31c8 = 0;
+      g_ncmdshow_00ad31c8 = 0;
     }
-    if (!NuPCCreateWindow(g_unk00ad31c0, g_unk00ad31c8, icon)) {
+    if (!NuPCCreateWindow(g_unk00ad31c0, g_ncmdshow_00ad31c8, icon)) {
       exit(1);
     }
   } else {
-    if (!NuPCCreateWindowFromHWnd(window, g_unk00ad31c8)) {
+    if (!NuPCCreateWindowFromHWnd(window, g_ncmdshow_00ad31c8)) {
       exit(1);
     }
   }

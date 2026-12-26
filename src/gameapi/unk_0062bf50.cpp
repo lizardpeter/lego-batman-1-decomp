@@ -375,7 +375,8 @@ struct Unk0062c240Player {
   f32 f1544;
 };
 extern i32 g_unk009604c8;
-extern Unk0062c240Player *Player[];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0062c240
 Unk0062c240Target *FUN_0062c240(Unk0062c240Obj *o) {
@@ -387,7 +388,7 @@ Unk0062c240Target *FUN_0062c240(Unk0062c240Obj *o) {
       if (b != -1) {
         i32 n = PLAYERCOUNT;
         for (i32 i = 0; i < n; i++) {
-          Unk0062c240Player *p = Player[i];
+          Unk0062c240Player *p = (Unk0062c240Player *)Player[i];
           if (p != 0 && (p->flags & 1) && (p->flags & 0x1000) && p->b257 == 0 &&
               !(p->f1544 > 0.0f) && p->b9db == b && p->p9bc == r) {
             r = 0;

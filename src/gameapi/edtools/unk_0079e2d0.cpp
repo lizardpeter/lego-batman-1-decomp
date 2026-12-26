@@ -391,7 +391,7 @@ struct PlaceableHelperView {
   void Initialise();
 };
 // GLOBAL: LEGOBATMAN 0x02a12620
-extern PlaceableHelperView g_unk02a12620; // thePlaceableHelper
+PlaceableHelperView g_unk02a12620; // thePlaceableHelper
 
 // The primary base of SceneObjectHelper (vtable 0x86805c).
 struct SceneObjectClassBase {
@@ -450,7 +450,8 @@ public:
 // GLOBAL: LEGOBATMAN 0x009a9350
 extern SceneObjectHelper theSceneObjectHelper;
 // GLOBAL: LEGOBATMAN 0x00969630
-extern NUMTX vumtx_identity;
+struct numtx_s;
+extern numtx_s vumtx_identity;
 
 // FUNCTION: LEGOBATMAN 0x0079e3d0
 SceneObject::SceneObject() {
@@ -4078,10 +4079,10 @@ void ClassEditorView::Serialise(EdStream &stream) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4;
+extern i32 PCDeviceHardwareVertexProcessingPC;
 
 // FUNCTION: LEGOBATMAN 0x007a45a0
-i32 Unk_007a45a0() { return g_unk009d10c4; }
+i32 Unk_007a45a0() { return PCDeviceHardwareVertexProcessingPC; }
 
 // saga-pc VertexDeclarations.cpp PCVertexElementFill
 // FUNCTION: LEGOBATMAN 0x007a45c0
@@ -4324,7 +4325,7 @@ i32 FUN_007a46d0(i32 a, i32 b) {
       offset += 12;
       break;
     case 2:
-      if (g_unk009d10c4 > 1) {
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
         Unk007a46d0ElementSet(&elements[element_count], 0, offset,
                               D3DDECLTYPE_UBYTE4N, D3DDECLUSAGE_NORMAL, 0);
         ++element_count;
@@ -4345,7 +4346,7 @@ i32 FUN_007a46d0(i32 a, i32 b) {
       offset += 12;
       break;
     case 2:
-      if (g_unk009d10c4 > 1) {
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
         Unk007a46d0ElementSet(&elements[element_count], 0, offset,
                               D3DDECLTYPE_UBYTE4N, D3DDECLUSAGE_TANGENT, 0);
         ++element_count;
@@ -4366,7 +4367,7 @@ i32 FUN_007a46d0(i32 a, i32 b) {
       offset += 12;
       break;
     case 2:
-      if (g_unk009d10c4 > 1) {
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
         Unk007a46d0ElementSet(&elements[element_count], 0, offset,
                               D3DDECLTYPE_UBYTE4N, D3DDECLUSAGE_TANGENT, 1);
         ++element_count;
@@ -4467,7 +4468,7 @@ i32 FUN_007a46d0(i32 a, i32 b) {
       offset += 8;
       break;
     case 2:
-      if (g_unk009d10c4 > 1) {
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
         Unk007a46d0ElementSet(&elements[element_count], 0, offset,
                               D3DDECLTYPE_UBYTE4N, D3DDECLUSAGE_BLENDWEIGHT, 0);
         ++element_count;
@@ -4489,7 +4490,7 @@ i32 FUN_007a46d0(i32 a, i32 b) {
       offset += 12;
       break;
     case 2:
-      if (g_unk009d10c4 > 1) {
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
         Unk007a46d0ElementSet(&elements[element_count], 0, offset,
                               D3DDECLTYPE_UBYTE4, D3DDECLUSAGE_BLENDINDICES, 0);
         ++element_count;
@@ -4504,7 +4505,7 @@ i32 FUN_007a46d0(i32 a, i32 b) {
       break;
     }
     if (skinned) {
-      if (g_unk009d10c4 > 1) {
+      if (PCDeviceHardwareVertexProcessingPC > 1) {
         Unk007a46d0ElementSet(&elements[element_count], 0, offset,
                               D3DDECLTYPE_UBYTE4N, D3DDECLUSAGE_TEXCOORD, 6);
         ++element_count;

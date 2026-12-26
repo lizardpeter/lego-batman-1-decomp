@@ -254,7 +254,7 @@ extern i16 id_DRAGBOMBAIR;
 // GLOBAL: LEGOBATMAN 0x009364ac
 extern i16 id_DRAGBOMBWATER;
 // GLOBAL: LEGOBATMAN 0x009364b0
-extern i16 id_DRAGBOMBBONUS;
+extern i16 id_DRAGBOMBLAND;
 // GLOBAL: LEGOBATMAN 0x009364b4
 extern i16 id_DRAGBOMBBONUS2;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -281,8 +281,8 @@ static __forceinline i32 Unk_DragBombModel() {
     return id_DRAGBOMBAIR;
   if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBWATER] != -1)
     return id_DRAGBOMBWATER;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBBONUS] != -1)
-    return id_DRAGBOMBBONUS;
+  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBLAND] != -1)
+    return id_DRAGBOMBLAND;
   if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBBONUS2] != -1)
     return id_DRAGBOMBBONUS2;
   return id_DRAGBOMBGROUND;

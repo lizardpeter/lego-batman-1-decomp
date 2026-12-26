@@ -427,12 +427,14 @@ struct TdWorld {
   TdInner *inner;
 };
 
-struct numtx_s;
-extern numtx_s *pNuCam;
-struct GAMECAMERA_s;
+struct nucamera_s;
+extern nucamera_s *pNuCam;
 extern GAMECAMERA_s *GameCam;
 struct NURAND_s;
 extern NURAND_s GAMERAND;
+struct numtx_s;
+struct GAMECAMERA_s;
+struct NURAND_s;
 extern f32 FRAMETIME;
 f32 g_unk009451cc = 0.3f;
 extern f32 g_unk00ab3708;

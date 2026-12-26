@@ -49,16 +49,20 @@ void NuInstSurfGeom::SetSkinUpdate(i32 value) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a2464
-extern i32 g_unk009a2464;
+extern i32 g_nuInstSurfGeomUnk009a2464;
 
 // FUNCTION: LEGOBATMAN 0x00709da0
-void NuInstSurfGeom::SetRenderDetail(i32 value) { g_unk009a2464 = value; }
+void NuInstSurfGeom::SetRenderDetail(i32 value) {
+  g_nuInstSurfGeomUnk009a2464 = value;
+}
 
 // FUNCTION: LEGOBATMAN 0x00709db0
 i32 NuInstSurfGeom::GetSkinUpdate(void) { return g_unk009a2460; }
 
 // FUNCTION: LEGOBATMAN 0x00709dc0
-i32 NuInstSurfGeom::GetRenderDetail(void) { return g_unk009a2464; }
+i32 NuInstSurfGeom::GetRenderDetail(void) {
+  return g_nuInstSurfGeomUnk009a2464;
+}
 
 // FUNCTION: LEGOBATMAN 0x00709dd0
 void NuInstSurfGeom::Initialise(void) {
@@ -94,7 +98,7 @@ struct InstSurfEntry44 {
 // GLOBAL: LEGOBATMAN 0x029f3ec0
 extern i32 g_unk029f3ec0;
 // GLOBAL: LEGOBATMAN 0x029f3ec4
-extern InstSurfEntry44 *g_unk029f3ec4;
+InstSurfEntry44 *g_unk029f3ec4;
 
 struct RelHolder;
 i32 FUN_006e92a0(RelHolder *h);
@@ -256,7 +260,7 @@ extern i32 NuAnimDataBitCountInitialized;
 extern u8 NuAnimDataBitCount[256];
 
 // from saga nu2api/nu3d/nu3d_includes.cpp
-f32 nu2api_paused = 0.0f;
+extern f32 nu2api_paused;
 
 struct InstSurfSlot {
   void *x0;
@@ -282,7 +286,7 @@ struct IsgEntry {
   char pad10[0x14];
   i32 f24;
 };
-extern i32 g_unk00adf68c;
+extern i32 g_unkadf68c;
 extern i32 g_unk009a246c;
 extern i32 g_unk009a2470;
 extern i32 g_unk009a2474;
@@ -295,7 +299,7 @@ i32 FUN_0070a220(IsgKey *format, void *palette, void *morph) {
   if (geometry == NULL) {
     return 0;
   }
-  if (geometry->f24 >= g_unk00adf68c) {
+  if (geometry->f24 >= g_unkadf68c) {
     return 1;
   }
   if (g_unk009a2470 == 0) {
@@ -353,7 +357,7 @@ i32 FUN_0070a220(IsgKey *format, void *palette, void *morph) {
   if (!FUN_006e9280((char *)geometry)) {
     return 0;
   }
-  geometry->f24 = g_unk00adf68c;
+  geometry->f24 = g_unkadf68c;
   return 1;
 }
 

@@ -616,8 +616,6 @@ void LoadPartFile(WORLDINFO_s *world) {
 
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
-i32 part_debris_count;
-
 void edpartStartPage(char page);
 
 struct Unk005f7b30View {
@@ -646,7 +644,7 @@ void FUN_005f7b50(Unk005f7b30View *a) {
 void AddPartDebris(PARTDEBRISSYS *sys, i32 index, NUVEC *position) {
   i32 effect;
 
-  if (sys == NULL || index < 0 || index >= part_debris_count) {
+  if (sys == NULL || index < 0 || index >= PDEBCOUNT) {
     return;
   }
   effect = sys->entries[index].id;
@@ -746,7 +744,7 @@ Part8380 *FUN_005f7d90(void *owner, nuvec_s *position, f32 radius, u32 flags,
                        f32 range) {
   f32 radius_squared = radius * radius;
   Part8380 *nearest = 0;
-  Part8380 *part = ((Part8380 *)Part);
+  Part8380 *part = (Part8380 *)Part;
   f32 nearest_distance = range > 0.0f ? range : 100.0f;
   f32 distance;
   i32 i;
@@ -784,7 +782,7 @@ Part8380 *FUN_005f7d90(void *owner, nuvec_s *position, f32 radius, u32 flags,
   return nearest;
 }
 
-extern nuvec_s g_unk0095fd20;
+extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x009623a0
 static i32 g_unk009623a0 = 30;
 extern u16 temp_zrot;
@@ -799,7 +797,7 @@ void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale) {
     u16 z_random;
     u16 x_random;
     FindAnglesZX(normal, 0, 0);
-    *out = g_unk0095fd20;
+    *out = v010;
     spread = g_unk009623a0 * 2 + 1;
     z_random = (u16)(qrand() / (65535 / ((spread << 16) / 360) + 1) -
                      ((g_unk009623a0 << 16) / 360));
@@ -851,7 +849,7 @@ Part8380 *FUN_005f80c0(TargeterView *object, nuvec_s *position,
   nuvec_s maximum;
   BoltTypeTargetView *bolt =
       (BoltTypeTargetView *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
-  Part8380 *part = ((Part8380 *)Part);
+  Part8380 *part = (Part8380 *)Part;
   Part8380 *best = 0;
   f32 nearest_distance = range_squared;
   f32 distance;
@@ -920,7 +918,7 @@ Part8380 *FindPartBySpecial(nuhspecial_s *special) {
   if (special == 0) {
     return 0;
   }
-  Part8380 *p = ((Part8380 *)Part);
+  Part8380 *p = (Part8380 *)Part;
   for (i32 i = 0; i < MAXPARTS; i++, p++) {
     if ((p->flags148 & 1) &&
         NuSpecialCompare((nuhspecial_s *)p->special150, special) != 0) {
@@ -1472,8 +1470,7 @@ i32 Area_FreePlayModelCount;
 i32 g_unk00aca418;
 // GLOBAL: LEGOBATMAN 0x00aca41c
 i32 g_unk00aca41c;
-i32 g_unkaca420;
-// GLOBAL: LEGOBATMAN 0x00aca420
+i32 g_unkaca420; // GLOBAL: LEGOBATMAN 0x00aca420
 i32 g_unk00aca420;
 // GLOBAL: LEGOBATMAN 0x00aca424
 i32 g_unk00aca424;
@@ -2180,7 +2177,7 @@ extern u8 MENUFLASH1G;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
 extern f32 MenuTextScale;
 // GLOBAL: LEGOBATMAN 0x0099e3cc
-extern f32 g_unk0099e3cc;
+extern f32 MENUDY;
 // GLOBAL: LEGOBATMAN 0x0099e3d2
 extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
@@ -2208,7 +2205,7 @@ static void DrawGoToArea(MENU_s *menu, i32 filtered) {
   menu->col_step = 0.85f;
   menu->x = (f32)((f64)(-(i32)menu->selected_column) * (f64)0.85f);
   temp13 = menu->f90;
-  menu->row_step = g_unk0099e3cc * temp13;
+  menu->row_step = MENUDY * temp13;
   for (col = menu->first_column; col <= menu->last_column; col++) {
     i32 id;
     i32 n;
@@ -2291,13 +2288,13 @@ void Unk005fcbb0(MENU_s *menu) { DrawGoToArea(menu, 1); }
 
 // FUNCTION: LEGOBATMAN 0x005fcbd0
 void FUN_005fcbd0(i32 v) {
-  AreaSaveView5fcbd0 *save = ((AreaSaveView5fcbd0 *)Game_AreaSave);
+  AreaSaveView5fcbd0 *save = (AreaSaveView5fcbd0 *)Game_AreaSave;
   if (save != NULL) {
     for (i32 i = 0; i < AREACOUNT; i++) {
       u8 r = ((AreaView5fcbd0 *)ADataList)[i].req7a;
       if (r != 0 && v >= r && save[i].f2 == 0) {
         save[i].f2 = 1;
-        save = ((AreaSaveView5fcbd0 *)Game_AreaSave);
+        save = (AreaSaveView5fcbd0 *)Game_AreaSave;
       }
     }
   }

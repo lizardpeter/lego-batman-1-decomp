@@ -2,7 +2,7 @@
 """Where the starting value of each variable src/ defines comes from. Needs orig/LEGOBatmanGOG.exe and
 orig/LEGOBatmanDemo.exe, not the target's.
 
-    python3 tools/variables.py           writes analysis/LEGOBatman/values.tsv and strings.tsv
+    python3 tools/variables.py           writes analysis/LEGOBatman/{values,strings,slots}.tsv
     python3 tools/variables.py --check   exits 1 if a value is wrong or the table is out of date
 
 tools/symbols/recorded.tsv, which only a run with the target's exe can extend, has the values of the variables that src/
@@ -16,8 +16,8 @@ hash, so that tools/manifest.py verify can compare src/ with it where there is n
             GOG's lacks
 
 Where src/ gives Steam's build another value than GOG's has, the last column is the hash of GOG's, for the check of that
-build. A string that one of these values points at has its hash in strings.tsv, if the target's records don't. It is GOG's, as
-its address is.
+build. A string that one of these values points at has its hash in strings.tsv, if the target's records don't, and a vtable slot
+that src/ declares and they lack is in slots.tsv. Both are GOG's.
 
 A value that a recorded range or hash contradicts is refused, whatever the others have.
 """
@@ -31,13 +31,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import builds  # noqa: E402
 import gog  # noqa: E402
+import later  # noqa: E402
 import manifest  # noqa: E402
 import match  # noqa: E402
 import reloccheck  # noqa: E402
 from demo_map import EXE, SHA1, Exe  # noqa: E402
 from fetch_originals import digest as file_digest  # noqa: E402
 
-OUT, STRINGS = manifest.VALUES, manifest.STRINGS
+OUT, STRINGS, SLOTS = later.VALUES, later.STRINGS, later.SLOTS
 DEMO = ROOT / "analysis/LEGOBatmanDemo"
 
 
@@ -123,13 +124,15 @@ def told_strings():
     return {(int(r["addr"], 16), r["kind"]) for r in rows(STRINGS)} if STRINGS.exists() else set()
 
 
-class Judged(manifest.Recorded):
+class Judged(later.Recorded):
     """Recorded, asking GOG's exe and the demo for what the target's records don't have."""
 
     def __init__(self, man, version, theirs, demo):
         super().__init__(man, version)
         self.gog, self.demo, self.found, self.untold = theirs, demo, {}, set()
-        self.strings = {}
+        self.strings, self.slots_found = {}, {}
+        for a, _ in later.lines(SLOTS):
+            self.slots.pop(int(a, 16), None)
         known = manifest.read_consts(version)
         self.consts = {key: h for key, h in self.consts.items() if key in known or key not in told_strings()}
         for key in self.later:  # what this run is here to write
@@ -163,6 +166,14 @@ class Judged(manifest.Recorded):
             self.strings[va, tag] = reloccheck.digest8(want)
             return None
         return why
+
+    def pointer_at(self, va):
+        got = super().pointer_at(va)
+        if got is None and (there := self.gog.read(va, 4, (0,))):
+            to, = struct.unpack("<I", there)
+            if self.in_code(to):
+                got = self.slots_found[va] = to
+        return got
 
     @staticmethod
     def mine(ours, va, slots):
@@ -226,7 +237,11 @@ def main():
     print(f"{len(orig.found):,} values the target's records don't have: "
           + ", ".join(f"{count[k]:,} {k}" for k in ("steam", "partly", "gog", "demo")) + f"; {len(bad)} wrong")
     strings = "addr\tkind\thash\n" + "".join(f"{va:08x}\t{tag}\t{h}\n" for (va, tag), h in sorted(orig.strings.items()))
-    for path, new in (OUT, text), (STRINGS, strings):
+    for *_, why in checker.vtables():  # asks for the slots
+        bad.append(why)
+        print(why)
+    slots = "addr\tpoints at\n" + "".join(f"{va:08x}\t{to:08x}\n" for va, to in sorted(orig.slots_found.items()))
+    for path, new in (OUT, text), (STRINGS, strings), (SLOTS, slots):
         if "--check" not in sys.argv:
             path.write_text(new)
         elif not path.exists() or path.read_text() != new:

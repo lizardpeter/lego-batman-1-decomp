@@ -1,5 +1,5 @@
 #pragma once
-// What other files use of batman/gizactions_unk.cpp.
+// What other files use of batman/gizforce_unk.cpp.
 
 #include "../nu2api/nucore/common.h"
 
@@ -24,3 +24,5 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
                        f32 gravity, i32);
 u32 GizForce_TotalScore(void *world);
 i32 FUN_00489c60(GIZFORCESYS_s *system, GameObject_s *game_object);
+void GizForce_PlayForwards(GIZFORCE_s *force);
+void GizForce_PlayBackwards(GIZFORCE_s *force);

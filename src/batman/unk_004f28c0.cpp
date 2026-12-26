@@ -460,8 +460,8 @@ struct Unk004f37e0CInfo {
   char pad0[8];
   u64 flags;
 };
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
 #define F32(o, off) (*(f32 *)((o) + (off)))
@@ -522,7 +522,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
       hi.y = F32(obj, 0x84) + 1.1f;
       hi.z = F32(obj, 0x88) + 1.1f;
       n = 0;
-      o = ((char *)Obj);
+      o = (char *)Obj;
       for (i = 0; i < HIGHGAMEOBJECT; i++, o += 0x1648) {
         if (!(*(u32 *)(o + 0x1fc) & 1) || !(*(u32 *)(o + 0x1fc) & 0x1000))
           continue;

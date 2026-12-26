@@ -80,12 +80,11 @@ u32 CD3DCore::GetAspectMode() {
 
 // GLOBAL: LEGOBATMAN 0x0093547c
 extern i32 g_unk0093547c;
-union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958a0
+union variptr_u;
 extern variptr_u permbuffer_base;
 // GLOBAL: LEGOBATMAN 0x00a9589c
 VARIPTR g_unk00a9589c;
-union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958d8
 extern variptr_u superbuffer_end;
 
@@ -174,18 +173,18 @@ f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
 void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
                   const char *icon, const char *title, i32 flags);
 
-union variptr_u;
 extern variptr_u permbuffer_end;
 extern char g_unk009be490[];
+struct FRAME_PAD;
 // GLOBAL: LEGOBATMAN 0x00a97b88
 extern nupad_s *g_unk00a97b88[];
 extern char g_unk008511c0[];
-extern i32 g_unk009be48c;
+i32 g_unk009be48c;
 extern i32 g_unk00a96070;
-extern i32 g_unk009be594;
+i32 g_unk009be594;
 extern i32 g_unk0093546c;
-extern i32 g_unk009be5a0;
-extern i32 g_unk009be59c;
+i32 g_unk009be5a0;
+i32 g_unk009be59c;
 extern i32 g_unk0093555c;
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern Unk408900Settings g_PCSettings;
@@ -193,12 +192,13 @@ struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern char *g_unk00940ef4;
 extern char g_unk00940ef8[];
+struct nucamera_s;
+extern nucamera_s *pNuCam;
 struct numtx_s;
-extern numtx_s *pNuCam;
 extern i32 g_unk00a95fe8;
-extern i32 g_unk00a95fb4;
-extern i32 g_unk00a95fb8;
-extern i32 g_unk00a95fbc;
+i32 g_unk00a95fb4;
+i32 g_unk00a95fb8;
+i32 g_unk00a95fbc;
 
 // FUNCTION: LEGOBATMAN 0x00408900
 extern "C" void InitOnce(i32 argc, char **argv) {
@@ -210,7 +210,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   NuFileSetAppDirectory(g_unk009be490);
   NuFileSetAppDirectory(g_unk009be490);
   Unk_006f11e0(1.0f, 0.5f, 0);
-  Game_NuPad = g_unk00a97b88;
+  Game_NuPad = (nupad_s **)(g_unk00a97b88);
   i16 first[] = {0x1e, 0x20, 0x11, 0x1f, -1,   -1,   -1,   -1, -1,
                  -1,   0x1d, 0x39, 0x25, 0x24, 0x16, 0x23, -1, -1,
                  -1,   0x1c, -1,   -1,   -1,   -1,   -1};
@@ -226,8 +226,9 @@ extern "C" void InitOnce(i32 argc, char **argv) {
                  "game.dat", 8, &__ImageBase, 0x12, g_unk00a96070 ? 8 : 0, 0x21,
                  0x200, g_unk00a96070 ? 0x100 : 0xe0, 0x1a, 0x602, 0x15, 1, 5,
                  &g_unk009be594, g_unk00a28b4c ? 0x1c : 0xa, 0, 0x640, 0, 0,
-                 0xb, 5, 0x1fff, 0xe, Game_NuPad, 0xf, Game_NuPad + 1, 0x2e,
-                 g_unk008511c0, 0x2d, g_unk008511c0, 0x2f,
+                 0xb, 5, 0x1fff, 0xe, (i32 *)Game_NuPad, 0xf,
+                 ((i32 *)Game_NuPad) + 1, 0x2e, g_unk008511c0, 0x2d,
+                 g_unk008511c0, 0x2f,
                  "Warner Bros Interactive Entertainment\\LEGOBatman", 0x30,
                  "Warner Bros. Interactive Entertainment", 0x31, "LEGO Batman",
                  0x35, g_unk009be48c, 0x33, 0, 0x48, 1, 0x49, 1, 0x4b, 1, 0x4d,
@@ -681,8 +682,8 @@ i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 void NuQFntPrintW(VUFNT *font, u16 *text);
 
-struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca554
+struct AREADATA_s;
 extern AREADATA_s *ADataList;
 struct EDATA_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c0
@@ -964,7 +965,7 @@ void MenuUpdateViewTextStrings(MENU_s *menu) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e3cc
-extern f32 g_unk0099e3cc;
+extern f32 MENUDY;
 // GLOBAL: LEGOBATMAN 0x0099e3dc
 extern f32 dme_sx;
 // GLOBAL: LEGOBATMAN 0x0099e3e0
@@ -1019,7 +1020,7 @@ void MenuDrawViewTextStrings(MENU_s *menu) {
   char text[2048];
   i32 i;
   menu->item_scale = 2.0f;
-  menu->centre_offset = g_unk0099e3cc * 2.0f;
+  menu->centre_offset = MENUDY * 2.0f;
   menu->draw_x = -0.75f;
   menu->draw_y = (f32)-menu->selected_row * menu->centre_offset;
   for (i = 0; i < Text_MaxStrings_Overall; ++i) {
@@ -1100,7 +1101,7 @@ struct TextResetView {
 struct vufnt_s;
 extern vufnt_s *QFont2D;
 extern f32 g_unk0095ebcc, g_unk0095ebd0, g_unk0099efe4, g_unk0099efe8;
-extern i32 g_unk0099f070, g_unk0099f074, g_unk0099f078;
+extern i32 Unk0099f070, g_unk0099f074, g_unk0099f078;
 void SetUnk00ad7448(i32 v);
 
 struct TextFontView {
@@ -1117,7 +1118,7 @@ i32 Text_SelectFont(TextFontView *t) {
     NuQFntSetSpaceWidth(t->font, 24.0f);
     g_unk0095ebcc = g_unk0099efe4;
     g_unk0095ebd0 = g_unk0099efe8;
-    g_unk0099f070 = 0xff;
+    Unk0099f070 = 0xff;
     g_unk0099f074 = 0xff;
     g_unk0099f078 = 0xff;
     g_unk0099efe4 = g_unk0099efe4 * g_unk0095ebd4;
@@ -1133,7 +1134,7 @@ void TextResetState_0059ef00(TextResetView *view) {
     SetUnk00ad7448(((i32)QFont2D));
     SetQFont2D();
     g_unk0099efe4 = g_unk0095ebcc;
-    g_unk0099f070 = -1;
+    Unk0099f070 = -1;
     g_unk0099efe8 = g_unk0095ebd0;
     g_unk0099f074 = -1;
     g_unk0099f078 = -1;
@@ -1370,10 +1371,10 @@ extern TIMER_s g_unk00a95fd0;
 // GLOBAL: LEGOBATMAN 0x009cca68
 extern i32 g_unk009cca68;
 // GLOBAL: LEGOBATMAN 0x00a9607c
-extern f32 g_unk00a9607c;
+f32 g_unk00a9607c;
 
 extern i32 Paused;
-extern i32 g_unk00a97d30;
+extern i32 screendump;
 extern TIMER PauseTimer;
 extern u8 LevelTimer[];
 struct TIMER_s;
@@ -1431,7 +1432,7 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   g_unk00acb07c = SeekLinearF(g_unk00acb07c, target, FRAMETIME + FRAMETIME);
 
   if (Paused != 0) {
-    if (g_unk00a97d30 == 0) {
+    if (screendump == 0) {
       UpdateTimer(&PauseTimer);
       if (g_unk00aca83c < 0.5f)
         g_unk00aca83c = 0.5f;
@@ -1517,7 +1518,7 @@ void ResetFrameCounters(void) {
   MainFrameCounters.fourth_frame = -1;
 }
 
-extern i32 do_multiframe_update;
+i32 do_multiframe_update;
 
 // from saga-pc legoapi/timing.cpp
 // FUNCTION: LEGOBATMAN 0x005a15d0

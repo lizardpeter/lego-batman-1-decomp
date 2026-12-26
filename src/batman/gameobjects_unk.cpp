@@ -29,7 +29,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "flight_unk_api.h"
-#include "gizactions_unk_api.h"
+#include "gizforce_unk_api.h"
 #include "move_unk_api.h"
 #include "players_unk_api.h"
 #include "text_unk_api.h"
@@ -726,8 +726,8 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
       void *script = destination->script;
       if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)script,
                                            "JustBeenTakenOver") != 0) {
-        AIScriptProcess((AISYS *)((World4a36c0 *)WORLD)->ai_sys,
-                        (APIOBJECT_s *)destination, (AIPACKET *)script,
+        AIScriptProcess((AISYS_s *)((World4a36c0 *)WORLD)->ai_sys,
+                        (APIOBJECT_s *)destination, (AIPACKET_s *)script,
                         (AISCRIPTPROCESS_s *)script, FRAMETIME);
       }
       memcpy(source->script, &destination_script, 0xcc);
@@ -938,6 +938,8 @@ struct Locator004a40f0 {
   nuvec_s pos; // 0x10
 };
 struct AILOCATOR_s;
+struct AIPACKET_s;
+struct APIOBJECT_s;
 struct WORLDINFO_s;
 struct Ai446990Sys;
 void FUN_004b62e0(GameObject_s *obj);
@@ -1037,14 +1039,14 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
     }
     if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&rider->ai,
                                          "ReleasedTakeOver") != 0) {
-      AIScriptProcess((AISYS *)((World004a40f0 *)WORLD)->ai_sys,
-                      (APIOBJECT_s *)rider, (AIPACKET *)&rider->ai,
+      AIScriptProcess((AISYS_s *)((World004a40f0 *)WORLD)->ai_sys,
+                      (APIOBJECT_s *)rider, (AIPACKET_s *)&rider->ai,
                       (AISCRIPTPROCESS_s *)&rider->ai, FRAMETIME);
     }
     if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&object->ai,
                                          "ReleasedTakeOver") != 0) {
-      AIScriptProcess((AISYS *)((World004a40f0 *)WORLD)->ai_sys,
-                      (APIOBJECT_s *)object, (AIPACKET *)&object->ai,
+      AIScriptProcess((AISYS_s *)((World004a40f0 *)WORLD)->ai_sys,
+                      (APIOBJECT_s *)object, (AIPACKET_s *)&object->ai,
                       (AISCRIPTPROCESS_s *)&object->ai, FRAMETIME);
     }
   }
@@ -1155,7 +1157,7 @@ struct ANIMPACKET_s;
 // FUNCTION: LEGOBATMAN 0x004a4970
 void TakeOver2GetIn(char *a, char *b) {
   i32 i;
-  char *o = ((char *)Obj);
+  char *o = (char *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++) {
     if ((*(u32 *)(o + 0x1fc) & 1) && (*(u32 *)(o + 0x1fc) & 0x1000) &&
         o[0x9db] == 0x3c && *(char **)(o + 0x9a8) == b) {
@@ -1579,12 +1581,10 @@ struct WORLDINFO_s;
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p);
 void Unk_005d5330(Unk005d5330View *h);
 extern WORLDINFO_s *WORLD;
-extern Tag4a54c0Obj *Player[8];
-struct GameObject_s;
+extern GameObject_s *Player[8];
 extern GameObject_s *player;
-struct GameObject_s;
 extern GameObject_s *player2;
-
+struct GameObject_s;
 extern i32 g_unk00960e38, g_unk00960e3c, g_unk00960dcc, g_unk00960dc8,
     g_unk00960dd0, g_unk00960dd4, g_unk00960dd8;
 extern i32 g_unk009c9f54;
@@ -1639,11 +1639,12 @@ i32 Tag_UpdateHint(HINT_s *hint) {
         *(GIZMOSYS_s **)((u8 *)info + 0x2b0c), buildit_gizmotype_id,
         "buildit5");
     for (i32 i = 0; i < 2; i++) {
-      if (Player[i] != NULL) {
+      if (((Tag4a54c0Obj *)Player[i]) != NULL) {
         ++count;
-        dist[i] = NuVecDistSqr(&target->pos, &Player[i]->pos, NULL);
-        if ((Player[i]->flags1fc & 0x1000) != 0 &&
-            (Player[i]->flags1fc & 0x80) != 0) {
+        dist[i] =
+            NuVecDistSqr(&target->pos, &((Tag4a54c0Obj *)Player[i])->pos, NULL);
+        if ((((Tag4a54c0Obj *)Player[i])->flags1fc & 0x1000) != 0 &&
+            (((Tag4a54c0Obj *)Player[i])->flags1fc & 0x80) != 0) {
           ++active;
         }
       }
@@ -1700,12 +1701,16 @@ i32 Tag_UpdateHint(HINT_s *hint) {
       }
     }
   } else if (id == g_unk00960dcc) {
-    if ((Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 &&
-         Player[0]->f1158 != NULL && Player[0]->f13bc == 0 &&
-         (Player[0]->f1418 & 0x800) == 0) ||
-        (Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0 &&
-         Player[1]->f1158 != NULL && Player[1]->f13bc == 0 &&
-         (Player[1]->f1418 & 0x800) == 0)) {
+    if ((((Tag4a54c0Obj *)Player[0]) != NULL &&
+         (((Tag4a54c0Obj *)Player[0])->flags1fc & 0x80) != 0 &&
+         ((Tag4a54c0Obj *)Player[0])->f1158 != NULL &&
+         ((Tag4a54c0Obj *)Player[0])->f13bc == 0 &&
+         (((Tag4a54c0Obj *)Player[0])->f1418 & 0x800) == 0) ||
+        (((Tag4a54c0Obj *)Player[1]) != NULL &&
+         (((Tag4a54c0Obj *)Player[1])->flags1fc & 0x80) != 0 &&
+         ((Tag4a54c0Obj *)Player[1])->f1158 != NULL &&
+         ((Tag4a54c0Obj *)Player[1])->f13bc == 0 &&
+         (((Tag4a54c0Obj *)Player[1])->f1418 & 0x800) == 0)) {
       return 1;
     }
   } else if (id == g_unk00960dc8 || id == g_unk00960dd0 ||
@@ -1729,10 +1734,12 @@ i32 Tag_UpdateHint(HINT_s *hint) {
       }
     }
   } else if (id == g_unk00960dd8) {
-    if ((Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 &&
-         (Player[0]->data->p24->f148 & 0x8000000) != 0) ||
-        (Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0 &&
-         (Player[1]->data->p24->f148 & 0x8000000) != 0)) {
+    if ((((Tag4a54c0Obj *)Player[0]) != NULL &&
+         (((Tag4a54c0Obj *)Player[0])->flags1fc & 0x80) != 0 &&
+         (((Tag4a54c0Obj *)Player[0])->data->p24->f148 & 0x8000000) != 0) ||
+        (((Tag4a54c0Obj *)Player[1]) != NULL &&
+         (((Tag4a54c0Obj *)Player[1])->flags1fc & 0x80) != 0 &&
+         (((Tag4a54c0Obj *)Player[1])->data->p24->f148 & 0x8000000) != 0)) {
       return 1;
     }
   }
@@ -1897,8 +1904,8 @@ void Tag_Check(GameObject_s *object) {
                 NewBuzzFrames(object->p112c->pad0, 2, 0);
                 if (AIScriptSetBaseScriptStateByName(
                         (AISCRIPTPROCESS_s *)to->ai290, "MapRunAway")) {
-                  AIScriptProcess((AISYS *)*(void **)((u8 *)WORLD + 0x2bf8),
-                                  (APIOBJECT_s *)to, (AIPACKET *)to->ai290,
+                  AIScriptProcess((AISYS_s *)*(void **)((u8 *)WORLD + 0x2bf8),
+                                  (APIOBJECT_s *)to, (AIPACKET_s *)to->ai290,
                                   (AISCRIPTPROCESS_s *)to->ai290, FRAMETIME);
                 }
                 from = NULL;
@@ -1999,9 +2006,13 @@ check:
     } else {
       GameCam_Blend((GAMECAMERA_s *)((void *)GameCam), 0.75f, 0.0f, 1);
     }
-    RememberPlayerIDs(
-        0, Player[0] != NULL ? ((GameObject_s *)Player[0])->type15b0 : -1,
-        Player[1] != NULL ? ((GameObject_s *)Player[1])->type15b0 : -1);
+    RememberPlayerIDs(0,
+                      ((Tag4a54c0Obj *)Player[0]) != NULL
+                          ? ((GameObject_s *)Player[0])->type15b0
+                          : -1,
+                      ((Tag4a54c0Obj *)Player[1]) != NULL
+                          ? ((GameObject_s *)Player[1])->type15b0
+                          : -1);
     FUN_006380a0((Unk006380a0Src *)from, (Unk006380a0Player *)to);
     Tag_SetDone((char *)to);
     if ((from->b24c == 0 || from->b24c == 1) &&

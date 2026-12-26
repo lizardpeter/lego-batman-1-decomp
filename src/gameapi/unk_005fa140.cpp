@@ -360,7 +360,7 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
     return;
   }
   *(u32 *)buffer = (*(u32 *)buffer + 3) & ~3u;
-  area = ((AREAX *)ADataList);
+  area = (AREAX *)ADataList;
   for (a = 0; a < AREACOUNT; a++, area++) {
     area->padA8 = 0;
     area->padAC = 0;

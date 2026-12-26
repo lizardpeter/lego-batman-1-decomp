@@ -1112,7 +1112,7 @@ struct Unk40f6a0Sys {
   u8 pad0[0x244];
   char *f244;
 };
-extern Unk40f6a0Obj *Player[8];
+extern GameObject_s *Player[8];
 struct GameObject_s;
 extern GameObject_s *player;
 struct GameObject_s;
@@ -1190,7 +1190,7 @@ void Unk_0040f480(WORLDINFO_s *sys_, Unk40f480Obj *obj) {
 i32 Batarang_UpdateHint(void *hint) {
   WorldInfo_CurrentlyActive();
   for (i32 i = 0; i < 8; i++) {
-    Unk40f6a0Obj *p = Player[i];
+    Unk40f6a0Obj *p = (Unk40f6a0Obj *)Player[i];
     i32 fl;
     if (p != 0 && (fl = p->f1fc, (fl & 0x80)) && (fl & 0x1000) &&
         p->f257 == 0 && p->f1144 != 0) {

@@ -38,6 +38,8 @@ extern i16 g_unk009618fc;
 struct GameObject_s;
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+
+struct AIPATHCNX_s;
 struct AISYS_s;
 struct nuhspecial_s;
 struct TeleportNodeView;
@@ -105,8 +107,8 @@ extern nuvec_s v000;
     hit = Ledge_AttachPoint(go, WORLD, &loc, 0, 0, &angle, 0, 0, 0);           \
     if (hit != 0)                                                              \
       Ledge_AttachTo(go, hit, &loc, angle);                                    \
-    AISysGetCharacterPathPos(UAT(WORLD, 0x2bf8, AISYS *), (APIOBJECT_s *)o,    \
-                             (AIPACKET *)(o + 0x290), 0xff, 1);                \
+    AISysGetCharacterPathPos(UAT(WORLD, 0x2bf8, AISYS_s *), (APIOBJECT_s *)o,  \
+                             (AIPACKET_s *)(o + 0x290), 0xff, 1);              \
     return 1;                                                                  \
   }
 
@@ -138,8 +140,8 @@ i32 FUN_00411890(GameObject_s *go) {
   return 0;
 }
 
-struct AIPATH;
-struct AIPATHNODE;
+struct AIPATH_s;
+struct AIPATHNODE_s;
 // GLOBAL: LEGOBATMAN 0x009f78f4
 extern "C" void *CurTerr;
 
@@ -247,7 +249,8 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
     if (path != 0) {
       i32 index = node - path->nodes;
       if ((path->updated_node_bits[index / 8] & (1 << (index % 8))) == 0)
-        AIPathNodeUpdatePos(system, (AIPATH *)path, (AIPATHNODE *)node);
+        AIPathNodeUpdatePos((AISYS_s *)system, (AIPATH_s *)path,
+                            (AIPATHNODE_s *)node);
     }
     if (UAT(go, 0x24d, u8) != 0 && UAT(go, 0x24a, i16) != -1 && CurTerr != 0 &&
         NuSpecialGetInstanceix(
@@ -490,7 +493,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
         return 1;
       connection = packet->connection;
       if ((connection->traversal_flags[packet->direction] & 0x200) == 0) {
-        other = ((char *)Obj);
+        other = (char *)Obj;
         for (index = 0; index < HIGHGAMEOBJECT; ++index, other += 0x1648) {
           if ((UAT(other, 0x1fc, u32) & 1) == 0 || other == owner ||
               (UAT(other, 0x1fc, u32) & 0x1000) == 0 ||
@@ -606,8 +609,8 @@ i32 FUN_00412da0(AISYS_s *system, Packet00411d90 *packet,
   u32 flags = UAT(owner, 0x48c, u32);
   UAT(owner, 0x15cb, u8) = 1;
   UAT(owner, 0x48c, u32) = flags & ~0x10;
-  AISysGetCharacterPathPos((AISYS *)system, (APIOBJECT_s *)owner,
-                           (AIPACKET *)(owner + 0x290), 0xff, 1);
+  AISysGetCharacterPathPos((AISYS_s *)system, (APIOBJECT_s *)owner,
+                           (AIPACKET_s *)(owner + 0x290), 0xff, 1);
   UAT(owner, 0x48c, u32) = flags;
   UnkAIReset((UnkAIResetView *)owner);
   return 0;
@@ -695,26 +698,25 @@ i32 FUN_00413080(void *system, void *packet, Object00412f80 *object) {
   return 1;
 }
 
-typedef struct climb_slot_s {   // size 0x20
-  nuvec_s normal;               // 0x00
-  f32 impact_x;                 // 0x0c
-  f32 impact_z;                 // 0x10
-  struct AIPATHCNX *connection; // 0x14
-  struct AIPATH *path;          // 0x18
-  u32 flags;                    // 0x1c
+typedef struct climb_slot_s { // size 0x20
+  nuvec_s normal;             // 0x00
+  f32 impact_x;               // 0x0c
+  f32 impact_z;               // 0x10
+  AIPATHCNX_s *connection;    // 0x14
+  AIPATH_s *path;             // 0x18
+  u32 flags;                  // 0x1c
 } CLIMB_SLOT;
 typedef struct climb_system_s CLIMB_SYSTEM;
-CLIMB_SLOT *FindClimbObject(CLIMB_SYSTEM *system, struct AIPATHCNX *connection);
+CLIMB_SLOT *FindClimbObject(CLIMB_SYSTEM *system, AIPATHCNX_s *connection);
 
 // from saga-pc legogame/hub.cpp (Indy_PrepareClimb)
 // FUNCTION: LEGOBATMAN 0x00413160
 i32 FUN_00413160(Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
   CLIMB_SLOT *slot = UAT(owner, 0x15f8, CLIMB_SLOT *);
-  if (slot == 0 || slot->connection != (struct AIPATHCNX *)packet->connection) {
-    UAT(owner, 0x15f8, CLIMB_SLOT *) =
-        FindClimbObject(UAT(WORLD, 0x478c, CLIMB_SYSTEM *),
-                        (struct AIPATHCNX *)packet->connection);
+  if (slot == 0 || slot->connection != (AIPATHCNX_s *)packet->connection) {
+    UAT(owner, 0x15f8, CLIMB_SLOT *) = FindClimbObject(
+        UAT(WORLD, 0x478c, CLIMB_SYSTEM *), (AIPATHCNX_s *)packet->connection);
   }
   if (UAT(owner, 0x15f8, CLIMB_SLOT *) != 0) {
     PathNode00411d90 *destination =
@@ -1527,8 +1529,10 @@ extern u32 LEGO_AIPATHCNX_VARIANT_FLAG0, LEGO_AIPATHCNX_VARIANT_FLAG1;
 extern u32 LEGO_AIPATHCNX_BLOCKAGE, LEGO_AIPATHCNX_WALLSHUFFLE;
 extern u32 LEGO_AIPATHCNX_JUMP, LEGO_AIPATHCNX_FORGOODIES,
     LEGO_AIPATHCNX_FORBADDIES;
-extern u32 LEGO_AIPATHCNX_BIGJUMP, LEGO_AIPATHCNX_REQUIRESPERMISSION;
-extern u32 LEGO_AIPATHCNX_NO_DESTINATION_CHECK, LEGO_AIPATHCNX_JUMP_NOW;
+u32 LEGO_AIPATHCNX_BIGJUMP;
+u32 LEGO_AIPATHCNX_REQUIRESPERMISSION;
+u32 LEGO_AIPATHCNX_NO_DESTINATION_CHECK;
+extern u32 LEGO_AIPATHCNX_JUMP_NOW;
 extern u32 LEGO_AIPATHCNX_DONT_JUMP_NOW, LEGO_AIPATHCNX_UNK1000000,
     LEGO_AIPATHCNX_UNK8, LEGO_AIPATHCNX_UNK2000000;
 extern void (*g_unkac74ec)(void *);

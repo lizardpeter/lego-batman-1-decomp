@@ -100,6 +100,7 @@ extern char *Whipper_OutputNames[];
 // GLOBAL: LEGOBATMAN 0x00960534
 extern i32 g_unk00960534; // the whip special move
 // GLOBAL: LEGOBATMAN 0x00ab3960
+struct GameObject_s;
 extern GameObject_s *Player[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);

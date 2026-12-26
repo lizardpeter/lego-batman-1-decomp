@@ -425,17 +425,18 @@ struct Unk6723e0Player {
   u32 flags1fc;
   u32 Bit7() const { return (flags1fc >> 7) & 1; }
 };
-extern Unk6723e0Player *Player[2];
+struct GameObject_s;
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x006723e0
-i32 Unk672310View::Select(i32 arg) {
-  u32 p1 = Player[0]->Bit7();
-  Unk6723e0Player *q = Player[1];
+i32 Unk672310View ::Select(i32 arg) {
+  u32 p1 = ((Unk6723e0Player *)Player[0])->Bit7();
+  Unk6723e0Player *q = (Unk6723e0Player *)Player[1];
 
   if (p1 && (q->flags1fc & 0x80)) {
     return arg;
   }
-  if (Player[0]->Bit7()) {
+  if (((Unk6723e0Player *)Player[0])->Bit7()) {
     if (f7c && arg == 1) {
       return 0;
     }
@@ -443,7 +444,7 @@ i32 Unk672310View::Select(i32 arg) {
       return 0;
     }
   }
-  if (Player[1]->Bit7()) {
+  if (((Unk6723e0Player *)Player[1])->Bit7()) {
     if (f7c && arg == 0) {
       return 1;
     }
@@ -850,10 +851,10 @@ i32 Unk672b80View::Exists(i32 a, i32 b) {
 
 // FUNCTION: LEGOBATMAN 0x00672c00
 i32 Cls00672d90::Check(Unk672c00View *p) {
-  if (p->mode28 == 1 && !AllMiniKitsDone(((char *)Game_AreaSave), 0x4000)) {
+  if (p->mode28 == 1 && !AllMiniKitsDone((char *)Game_AreaSave, 0x4000)) {
     return 0;
   }
-  if (p->mode28 == 2 && !AllMiniKitsDone(((char *)Game_AreaSave), 0x8000)) {
+  if (p->mode28 == 2 && !AllMiniKitsDone((char *)Game_AreaSave, 0x8000)) {
     return 0;
   }
   if ((p->flags12 & 0x180) && !Game_100PercentComplete()) {
@@ -1302,7 +1303,7 @@ extern i32 menu_flash;
 extern char *g_unk00960894;
 
 // FUNCTION: LEGOBATMAN 0x00673610
-void CustomiserInternal::MenuDrawNames() {
+void CustomiserInternal ::MenuDrawNames() {
   static f32 sx = ICONX - 0.1f;
   static f32 sy = -STATSPOSY;
   static f32 sx2 = ICONX;
@@ -1516,7 +1517,8 @@ void Customiser006101c0::FUN_00674010(i32 i) {
     FUN_00672490(0, 0xd);
     FUN_00672490(1, 0xd);
     GameCam_Blend((GAMECAMERA_s *)((char *)GameCam), 1.0f, 0.0f, 1);
-    NewBuzzFrames(**(nupad_s ***)((char *)Player[i] + 0x112c), 1, 0);
+    NewBuzzFrames(
+        **(nupad_s ***)((char *)((Unk6723e0Player *)Player[i]) + 0x112c), 1, 0);
     break;
   case 14:
     fc8[i] = 1;
@@ -1646,7 +1648,7 @@ void Cls00674230::Fn(i32 i, i32 d) {
   GameAudio_PlaySfx(0x42, (nuvec_s *)&g_unk00acae30[i], 0, 0);
 }
 
-extern f32 g_unk00ad29f4[8];
+extern f32 HubBlipL[8];
 extern i32 g_unk0095f72c;
 extern u32 g_unk0095f740;
 extern u32 g_unk0095f744;
@@ -1680,14 +1682,14 @@ static __inline i32 Unk_Slot00674420(i32 k, i32 solo) {
 // FUNCTION: LEGOBATMAN 0x00674420
 void Cls00674420::Fn() {
   u32 held = ((u32)g_unk0095f72c);
-  g_unk00ad29f4[7] = 0.0f;
-  g_unk00ad29f4[6] = 0.0f;
-  g_unk00ad29f4[5] = 0.0f;
-  g_unk00ad29f4[4] = 0.0f;
-  g_unk00ad29f4[3] = 0.0f;
-  g_unk00ad29f4[2] = 0.0f;
-  g_unk00ad29f4[1] = 0.0f;
-  g_unk00ad29f4[0] = 0.0f;
+  HubBlipL[7] = 0.0f;
+  HubBlipL[6] = 0.0f;
+  HubBlipL[5] = 0.0f;
+  HubBlipL[4] = 0.0f;
+  HubBlipL[3] = 0.0f;
+  HubBlipL[2] = 0.0f;
+  HubBlipL[1] = 0.0f;
+  HubBlipL[0] = 0.0f;
   for (i32 k = 0; k < 2; k++) {
     u32 b = GamePad[k].left_held | GamePad[k].buttons_held;
     u32 a = GamePad[k].left_pressed | GamePad[k].buttons_pressed;

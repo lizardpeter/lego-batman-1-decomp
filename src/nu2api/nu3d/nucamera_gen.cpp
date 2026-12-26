@@ -76,11 +76,9 @@ f32 NuAtan2DAF(f32 dx, f32 dy);
 #include <stddef.h>
 #include <string.h>
 
-struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7010
 extern numtx_s vpc_sci_mtx;
 
-struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7050
 extern numtx_s vpc_vport_mtx;
 
@@ -469,22 +467,18 @@ extern u8 g_unk009a6f50[];
 // FUNCTION: LEGOBATMAN 0x007163d0
 extern "C" u8 *NuCameraGetClippingMtx(void) { return g_unk009a6f50; }
 
-struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a6f90
 extern numtx_s g_unk009a6f90;
 
 // FUNCTION: LEGOBATMAN 0x007163e0
 u8 *Unk_007163e0(void) { return ((u8 *)&g_unk009a6f90); }
 
-struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a70d0
 extern numtx_s g_unk009a70d0;
 
 // FUNCTION: LEGOBATMAN 0x007163f0
 u8 *Unk_007163f0(void) { return ((u8 *)&g_unk009a70d0); }
 
-struct numtx_s;
-struct numtx_s;
 extern numtx_s vpc_vport_mtx;
 
 // FUNCTION: LEGOBATMAN 0x00716400
@@ -558,7 +552,7 @@ struct CameraSavedState { // size 0x410
 struct Unk006f2af0CameraState;
 // GLOBAL: LEGOBATMAN 0x029df990
 extern Unk006f2af0CameraState CameraSavedStates[];
-struct numtx_s;
+// GLOBAL: LEGOBATMAN 0x009a7010
 struct numtx_s;
 extern numtx_s vpc_sci_mtx;
 // GLOBAL: LEGOBATMAN 0x009a7110
@@ -681,7 +675,6 @@ extern "C" void NuCameraTransformScreenVU0(NUVEC4 *screen, NUVEC4 *world,
   }
 }
 
-extern f32 g_unk029f3d70;
 extern NUMTX g_unk009a7150;
 
 // FUNCTION: LEGOBATMAN 0x00716860

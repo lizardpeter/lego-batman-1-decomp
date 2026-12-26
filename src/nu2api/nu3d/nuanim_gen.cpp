@@ -158,7 +158,9 @@ typedef struct nuanimbuff_s {
 } NUANIMBUFF;
 
 // GLOBAL: LEGOBATMAN 0x029f3ef8
-extern NUANIMBUFF *globalbuffer;
+struct ANI3_BUFFER;
+// GLOBAL: LEGOBATMAN 0x029f3ef8
+extern ANI3_BUFFER *globalbuffer;
 
 extern "C" void *NuScratchAlloc32(int size);
 extern "C" void NuScratchRelease(void);
@@ -284,14 +286,15 @@ ANI3_BUFFER *NuAnimBuffCreate(i32 max_joints, VARIPTR *buffer, VARIPTR) {
 // FUNCTION: LEGOBATMAN 0x0070b660
 void NuAnimBuffInit(i32 max_joints, VARIPTR *buffer, VARIPTR end) {
   MaxAnimJoints = max_joints;
-  globalbuffer = (NUANIMBUFF *)NuAnimBuffCreate(max_joints, buffer, end);
+  globalbuffer =
+      (ANI3_BUFFER *)((NUANIMBUFF *)NuAnimBuffCreate(max_joints, buffer, end));
 }
 
 // FUNCTION: LEGOBATMAN 0x0070b6c0
 void NuAnimBuffCreateScratch(NUANIMBUFF *buffer) {
   if (buffer == 0)
     return;
-  buffer->max_joints = globalbuffer->max_joints;
+  buffer->max_joints = ((NUANIMBUFF *)globalbuffer)->max_joints;
   buffer->joint_count = 0;
   buffer->joints = NuScratchAlloc32((buffer->max_joints * 3 + 3) * 0x10);
   buffer->joints = (void *)(((unsigned int)buffer->joints + 0xf) & ~0xf);
@@ -2428,7 +2431,7 @@ static __declspec(noinline) void NuMtxCopyRaw(f32 *dst, f32 *src) {
 typedef void (*Unk0072d000RootFn)(NUMTX *matrix, void *data, NUVEC *values,
                                   NUVEC *out, NUVEC *translation, f32 blend);
 // GLOBAL: LEGOBATMAN 0x02a10c68
-extern NUVEC g_unk02a10c68[256];
+NUVEC g_unk02a10c68[256];
 void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
 void *NuScratchAlloc128(i32 size);
 void NuMtxPreScale(NUMTX *m, NUVEC *s);
@@ -3109,7 +3112,7 @@ struct QFntView {
   QFntGlyphView *glyphs;
   void *unicode_map;
 };
-extern u32 g_unk029f3f38;
+extern u32 NuQFntMode;
 struct vufnt_s;
 extern vufnt_s *system_qfont;
 
@@ -3295,7 +3298,7 @@ extern "C" void NuQFntSetPointSize(VUFNT *fontp, f32 width, f32 height) {
     x_scale = y_scale / height;
   }
   *font->scale_x = x_scale;
-  if (g_unk029f3f38 & 4) {
+  if (NuQFntMode & 4) {
     *font->scale_y = y_scale;
   } else {
     *font->scale_y = (f32)(y_scale * 0.5);
@@ -3497,7 +3500,7 @@ static __declspec(noinline) void NuPrim2DAddCLR(u32 c);
 
 struct PrimMtl;
 // GLOBAL: LEGOBATMAN 0x029f3f2c
-extern f32 g_unk029f3f2c;
+extern f32 nuqfnt_space_width;
 // Stand-in for 0x007103f0 (lives in nuspecial_unk.cpp): gives the copy below
 // its x87 usage.
 static __declspec(noinline) u16 UnicodeToIndexFast(QfVucharidx *map, i32 count,
@@ -3589,8 +3592,8 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
     }
 
     height = font->height * *font->y_scale;
-    if (g_unk029f3f2c != 0.0f) {
-      space_width = g_unk029f3f2c * *font->x_scale;
+    if (nuqfnt_space_width != 0.0f) {
+      space_width = nuqfnt_space_width * *font->x_scale;
     } else {
       space_width = font->space_width * *font->x_scale;
     }
@@ -3708,9 +3711,9 @@ extern Unk029f2cbcBlur g_unk029f2cbc;
 // GLOBAL: LEGOBATMAN 0x009a6ea8
 extern i32 g_unk009a6ea8;
 // GLOBAL: LEGOBATMAN 0x02a11868
-extern NUMTX g_unk02a11868;
+NUMTX g_unk02a11868;
 // GLOBAL: LEGOBATMAN 0x02a118a8
-extern NUMTX g_unk02a118a8;
+NUMTX g_unk02a118a8;
 extern NUMTX vmtx;
 extern NUMTX g_unk009a6f10;
 extern f32 g_unk00adf688;
@@ -3737,7 +3740,7 @@ void NuLightSpeedBlur(i32 reuse_camera, f32 scale) {
 
 NUMTX *NuCameraGetViewMtx(void);
 
-extern NUMTX g_unk029f3d20;
+extern NUMTX CameraMtx;
 
 // GLOBAL: LEGOBATMAN 0x029f3f94
 static NUMTL *g_unk029f3f94 = 0;
@@ -3806,14 +3809,6 @@ struct ScreenGrabBmpInfoHeader {
 static i32 dump_state = -1;
 // GLOBAL: LEGOBATMAN 0x029f3f9c
 extern i32 NuRndrDoingScreenGrab;
-// GLOBAL: LEGOBATMAN 0x029f3f74
-extern i32 PS2_REZ_W;
-// GLOBAL: LEGOBATMAN 0x029f3f78
-extern i32 PS2_REZ_H;
-// GLOBAL: LEGOBATMAN 0x009a1e40
-extern i32 PS2_VREZ_W;
-// GLOBAL: LEGOBATMAN 0x009a1e44
-extern i32 PS2_VREZ_H;
 
 float NuFmod(float a, float b);
 void Unk_ClearOut_006ed670(i32 *out);
@@ -4119,7 +4114,7 @@ struct Unk0072fd50Result {
   u32 flags; // 0x28
 };
 // GLOBAL: LEGOBATMAN 0x029f3fa8
-extern i32 do_octree;
+i32 do_octree;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0072fd50
@@ -4194,7 +4189,7 @@ extern f32 g_unk029e3b18;
 // GLOBAL: LEGOBATMAN 0x029e3b1c
 extern f32 g_unk029e3b1c;
 // GLOBAL: LEGOBATMAN 0x02a11910
-extern f32 g_unk02a11910[16];
+f32 g_unk02a11910[16];
 
 // Scissor clip matrix: rebuilds the cached projection unless `fast` is set.
 // FUNCTION: LEGOBATMAN 0x0072feb0
@@ -4243,8 +4238,6 @@ void NuMtxSetOrthoUnk(f32 *m, f32 a, f32 b, f32 n, f32 f);
 void FUN_00715310();
 int Unk_ReturnZero_006edfd0(void);
 void FUN_006eb340(void);
-// GLOBAL: LEGOBATMAN 0x009a6ed0
-extern NUMTX vmtx;
 // GLOBAL: LEGOBATMAN 0x009a6f10
 extern NUMTX g_unk009a6f10;
 // GLOBAL: LEGOBATMAN 0x009a6f90
@@ -4270,9 +4263,9 @@ extern NUMTX g_unk029f3394;
 // GLOBAL: LEGOBATMAN 0x029f3fb0
 extern i32 g_unk029f3fb0;
 // GLOBAL: LEGOBATMAN 0x029f3fbc
-extern i32 g_unk029f3fbc;
+i32 g_unk029f3fbc;
 // GLOBAL: LEGOBATMAN 0x029f3fc0
-extern i32 g_unk029f3fc0;
+i32 g_unk029f3fc0;
 // GLOBAL: LEGOBATMAN 0x029f3414
 extern f32 zy;
 // GLOBAL: LEGOBATMAN 0x029e640c
@@ -4296,7 +4289,7 @@ extern Unk0072ffc0Occlusion g_unk009a7330;
 // from saga-pc nu2api/nu3d_includes.cpp (NuCameraSetEx)
 // FUNCTION: LEGOBATMAN 0x0072ffc0
 void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
-  Unk0072fd90Cam *global_camera = (Unk0072fd90Cam *)&g_unk029f3d20;
+  Unk0072fd90Cam *global_camera = (Unk0072fd90Cam *)&CameraMtx;
   *global_camera = *camera;
   ((void (*)(i32))Unk_006edfe0)(
       NuAtan2D(-global_camera->mtx.m20, -global_camera->mtx.m22));
@@ -4396,7 +4389,7 @@ void NuMtxCalcFaceY(NUMTX *m, NUVEC *v) {
   NUVEC forward;
   NUVEC camera_position;
 
-  NuMtxGetTranslation(&g_unk029f3d20, &camera_position);
+  NuMtxGetTranslation(&CameraMtx, &camera_position);
   NuVecSub(&forward, &camera_position, v);
   NuVecCross(&right, &world_up, &forward);
   NuVecNorm(&right, &right);
@@ -4433,7 +4426,7 @@ void NuMtxCalcFaceOn(NUMTX *m, NUVEC *v) {
   NUVEC camera_position;
   f32 projection;
 
-  NuMtxGetTranslation(&g_unk029f3d20, &camera_position);
+  NuMtxGetTranslation(&CameraMtx, &camera_position);
   NuVecSub(&forward, &camera_position, v);
   NuVecNorm(&forward, &forward);
 

@@ -391,7 +391,7 @@ f32 g_unk00960b18 = 0.15f;
 // GLOBAL: LEGOBATMAN 0x00960b1c
 f32 g_unk00960b1c = 0.6f;
 // GLOBAL: LEGOBATMAN 0x0099e3cc
-extern f32 g_unk0099e3cc;
+extern f32 MENUDY;
 // GLOBAL: LEGOBATMAN 0x0099e3e0
 extern f32 dme_sy;
 // GLOBAL: LEGOBATMAN 0x00a9586c
@@ -408,8 +408,8 @@ extern i16 *g_unk00a9587c;
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
-struct AREASAVE_s;
 // GLOBAL: LEGOBATMAN 0x00aca594
+struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00aca81c
 extern i32 PauseMenus_Align;
@@ -432,7 +432,7 @@ extern i32 dme_align;
 void MenuDrawExtras(MENU *menu) {
   char text[256];
   char number[64];
-  menu->draw_y = -menu->selected_row * g_unk0099e3cc * menu->item_scale;
+  menu->draw_y = -menu->selected_row * MENUDY * menu->item_scale;
   for (i32 i = 0; i < CheatSystem->cheats_count; i++) {
     if (CheatHasFlag(i, 0x6000000))
       continue;

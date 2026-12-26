@@ -1739,7 +1739,6 @@ extern "C" void NuVec4MtxTransformVU0(CurveV4 *out, CurveV4 *in, void *m);
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7050
 extern numtx_s vpc_vport_mtx;
-
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 extern i32 NuPrimCoordSystemStack[];
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);

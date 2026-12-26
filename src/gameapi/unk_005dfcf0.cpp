@@ -71,6 +71,7 @@ extern LEDGETYPE LedgeTypes[8];
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab3960
+struct GameObject_s;
 extern GameObject_s *Player[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);

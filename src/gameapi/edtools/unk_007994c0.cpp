@@ -1023,7 +1023,7 @@ f32 BezierLineTolerance = 0.01f;
 // GLOBAL: LEGOBATMAN 0x009a9230
 i32 BezierLineMaxDepth = 2;
 // GLOBAL: LEGOBATMAN 0x02a12608
-extern i32 bezierline_depth;
+i32 bezierline_depth;
 
 f32 BezierLineLength(VuVec &start, VuVec &first_control, VuVec &end,
                      VuVec &second_control);

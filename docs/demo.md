@@ -39,7 +39,8 @@ would differ. A value taken from here stays unconfirmed until it is compared wit
    there (`0096030c`) is a difference too, and GOG's value is the target's.
 
 `tools/variables.py` compares each value with the target's records, GOG's exe and the demo, and writes
-`analysis/LEGOBatman/values.tsv` with the evidence for it, and `strings.tsv` for the strings those values point at.
+`analysis/LEGOBatman/values.tsv` with the evidence for it, `strings.tsv` for the strings those values point at and
+`slots.tsv` for virtual functions the records lack.
 `tools/manifest.py verify` holds `src/` to those tables, so CI needs no exe. Run it after giving a variable a value. A
 run with the target's exe (`make refresh`) settles what is left.
 

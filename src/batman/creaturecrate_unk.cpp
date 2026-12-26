@@ -386,9 +386,12 @@ extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00966620
 extern i32 g_unk00966620;
 
-struct AISYS;
+struct AISYS_s;
+struct AISYS_s;
+struct APIOBJECT_s;
 typedef struct APIOBJECT_s APIOBJECT;
-struct AIPACKET;
+struct AIPACKET_s;
+struct AIPACKET_s;
 struct AISCRIPTPROCESS_s;
 void ResetAICreature(GameObject_s *object, AISYS_s *system);
 void AiClear144(void *p);
@@ -425,8 +428,8 @@ static __forceinline void RemoveAIObject(MGO_Obj_s *object) {
 
 static __forceinline void ProcessAIScript(MGO_Sys_s *system,
                                           MGO_Obj_s *object) {
-  AIScriptProcess((AISYS *)system, (APIOBJECT *)object,
-                  (AIPACKET *)object->process290,
+  AIScriptProcess((AISYS_s *)system, (APIOBJECT *)object,
+                  (AIPACKET_s *)object->process290,
                   (AISCRIPTPROCESS_s *)object->process290, FRAMETIME);
 }
 
@@ -594,9 +597,9 @@ void FUN_0043acd0(void) {
                 NewBuzzFrames(object->p112c->pad0, 1, 0);
               }
             }
-            AISysGetCharacterPathPos((AISYS *)WORLD->aiSys2bf8,
-                                     (APIOBJECT *)object,
-                                     (AIPACKET *)object->process290, 0xff, 1);
+            AISysGetCharacterPathPos((AISYS_s *)WORLD->aiSys2bf8,
+                                     (APIOBJECT_s *)object,
+                                     (AIPACKET_s *)object->process290, 0xff, 1);
             MGO_Obj_s *vehicle = object->last_takeover;
             if (vehicle != 0 &&
                 (vehicle->rider == 0 || vehicle->rider == object) &&
@@ -918,8 +921,8 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         }
       }
       GameObjectOrigin(obj);
-      AISysGetCharacterPathPos((AISYS *)MGO_SYS, (APIOBJECT *)obj,
-                               (AIPACKET *)object->process290, 0xff, 1);
+      AISysGetCharacterPathPos((AISYS_s *)MGO_SYS, (APIOBJECT_s *)obj,
+                               (AIPACKET_s *)object->process290, 0xff, 1);
     }
     object->death_timer = 0.0f;
     if (object->dead != 2) {

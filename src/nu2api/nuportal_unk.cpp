@@ -387,7 +387,6 @@ i32 FUN_00717a90(i32 bar, i32 slot) {
 
 // GLOBAL: LEGOBATMAN 0x029f3fd8
 i32 g_unk029f3fd8;
-i32 NuPortalDebugEnabled;
 
 // FUNCTION: LEGOBATMAN 0x00717ac0
 void Unk_00717ac0(void) { g_unk029f3fd8 = 1; }
@@ -1586,10 +1585,10 @@ i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char **args, int argc, int flags, f32 time);
 
 // GLOBAL: LEGOBATMAN 0x029f3fec
-i32 g_unk029f3fec;
+i32 NuPortalDebugEnabled;
 
 // FUNCTION: LEGOBATMAN 0x00719880
-void Unk_00719880(i32 value) { g_unk029f3fec = value; }
+void Unk_00719880(i32 value) { NuPortalDebugEnabled = value; }
 
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x029f3ff0
@@ -1982,7 +1981,7 @@ extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object) {
   return -1;
 }
 
-// TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h
+// TCS layout, from saga-pc nu2api/nuwin32/g_d3dCoreGrab.h
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 

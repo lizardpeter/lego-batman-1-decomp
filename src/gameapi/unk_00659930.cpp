@@ -452,10 +452,7 @@ struct Unk65a100World {
 extern i32 g_unk009604b8;
 // GLOBAL: LEGOBATMAN 0x009604bc
 extern i32 g_unk009604bc;
-
 struct CHARCONTEXTINFO_s;
-// GLOBAL: LEGOBATMAN 0x0094176c
-extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x009618ac
@@ -754,7 +751,7 @@ extern i16 g_unk00961958;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern PushObj *Player[8];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960e40
 extern i32 g_unk00960e40;
 // GLOBAL: LEGOBATMAN 0x00960da0
@@ -929,9 +926,10 @@ void PushCode(PushObj *object, i32 allow_push) {
           if (spinner->room_index == -1 && spinner->spin_timer <= 0.0f) {
             i32 i;
             for (i = 0; i < 8; i++) {
-              if (Player[i] != NULL && Player[i] != object &&
-                  Player[i]->character_context == g_unk009604b4 &&
-                  Player[i]->spinner == spinner) {
+              if (((PushObj *)Player[i]) != NULL &&
+                  ((PushObj *)Player[i]) != object &&
+                  ((PushObj *)Player[i])->character_context == g_unk009604b4 &&
+                  ((PushObj *)Player[i])->spinner == spinner) {
                 break;
               }
             }

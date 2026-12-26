@@ -404,7 +404,7 @@ void MaskSounds(const u16 *mask) {
   }
 }
 
-extern i32 g_numGroups;
+i32 g_numGroups;
 extern i32 g_lenGroupBuffer;
 
 // from saga-pc gameapi/gameliball.cpp
@@ -475,6 +475,7 @@ typedef struct SOUNDINFO_00558c20 {
 
 extern SOUNDINFO_00558c20 *g_soundInfoGroups;
 extern i32 g_soundNameIndex;
+// GLOBAL: LEGOBATMAN 0x00a28b44
 extern i32 g_sfxFileCount;
 
 // from saga-pc gameapi/gameliball.cpp

@@ -282,7 +282,7 @@ extern "C" void HintSys_Dismiss(void) {
 }
 
 // from saga-pc legoapi/hint.cpp
-extern void *g_unk00ac6f00;
+void *g_unk00ac6f00;
 extern i32 g_unk00ac6f20, g_unk00ac6f2c, g_unk00ac6f30;
 extern u8 g_unk00ac6f29;
 extern f32 g_unk00ac6f34;
@@ -493,7 +493,6 @@ struct Unk5d51e0Hint {
   char pad17;
   f32 cooldown;
 };
-extern f32 g_unk00ac6f38;
 
 struct Sel005d5150 {
   char pad0[2];

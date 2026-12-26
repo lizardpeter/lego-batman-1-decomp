@@ -1831,7 +1831,7 @@ i32 dco_normalize;
 i32 DisguiseAdjustFn;
 struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
-extern LEVELOBJECT *IconObjTabList;
+extern LEVELOBJECT *ObjTabList;
 // GLOBAL: LEGOBATMAN 0x00963964
 extern DcoCutScene *CutSceneSys;
 extern "C" void NuRndrStartReflectionRender(i32 value);
@@ -1941,8 +1941,8 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   use_alpha = 0;
   if (object_id != -1) {
     special = &world->lev_objs[object_id].special;
-    if (((DcoObjTab *)IconObjTabList) != NULL) {
-      use_alpha = ((DcoObjTab *)IconObjTabList)[object_id].use_alpha;
+    if (((DcoObjTab *)ObjTabList) != NULL) {
+      use_alpha = ((DcoObjTab *)ObjTabList)[object_id].use_alpha;
     }
   }
   if (scale != 1.0f) {
@@ -2288,7 +2288,7 @@ union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958a8
 extern variptr_u permbuffer_end;
 // GLOBAL: LEGOBATMAN 0x00a958b0
-extern void *things_terrain;
+void *things_terrain;
 
 extern "C" void edbitsRegisterThingsScene(struct nugscn_s *scene);
 

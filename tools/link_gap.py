@@ -50,7 +50,7 @@ def main():
             sys.exit(f"link_gap: {obj.name} is missing: run tools/manifest.py verify -s first")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        for folder in ("vc8/LIB", "winsdk6/Lib", "dxsdk/Lib"):  # the SDKs' names differ in case
+        for folder in ("msvc8/lib", "msvc8/PlatformSDK/Lib", "dxsdk/Lib"):  # the SDKs' names differ in case
             for lib in sorted((TOOLCHAIN / folder).iterdir()):
                 if lib.suffix.lower() == ".lib":
                     for name in {lib.name.lower(), lib.stem.upper() + ".lib"}:

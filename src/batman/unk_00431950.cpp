@@ -280,7 +280,7 @@ struct Unk432380Obj {
   u8 b24c;
 };
 // GLOBAL: LEGOBATMAN 0x00941774
-extern i16 g_unk00941774[][8];
+extern i16 Unk00941774[][8];
 // GLOBAL: LEGOBATMAN 0x00941784
 extern i16 g_unk00941784;
 // GLOBAL: LEGOBATMAN 0x009417a4
@@ -328,7 +328,7 @@ extern u8 *g_unk00ad1160;
 // GLOBAL: LEGOBATMAN 0x00ad1164
 extern u8 *g_unk00ad1164;
 // GLOBAL: LEGOBATMAN 0x00ab0934
-extern i32 g_unk00ab0934;
+i32 g_unk00ab0934;
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x00a96050
 extern f32 g_unk00a96050;
@@ -401,7 +401,7 @@ void InitGameBeforeConfig(void) {
                          0x7e18, 1, (i32)Unk_004dbe60);
   (*(u8 **)&Game_OptionsSave) = SAVE_AT(4);
   (*(u8 **)&g_unk00aca8fc) = SAVE_AT(0x14);
-  (*(u8 **)&Game_AreaSave) = SAVE_AT(0x77d8);
+  Game_AreaSave = (AREASAVE_s *)(SAVE_AT(0x77d8));
   (*(u8 **)&EpisodeSave) = SAVE_AT(0x7b38);
   Game_CharacterSave = SAVE_AT(0x7cc4);
   (*(u8 **)&Game_CompletionSave) = SAVE_AT(0x7bd4);
@@ -603,7 +603,6 @@ i32 FUN_00432310(i32 a, char **name) {
 }
 
 struct Unk40f840Obj;
-extern i32 g_unk00936e34;
 
 // FUNCTION: LEGOBATMAN 0x00432330
 i32 FUN_00432330(Unk432290Obj *obj) {
@@ -621,7 +620,7 @@ i32 FUN_00432330(Unk432290Obj *obj) {
 i32 Unk_GetDefaultSfx(Unk432380Obj *obj, i32 sfx) {
   if (obj->b24c != 0xff) {
     if (Cheat_IsOn(&Cheat[27]))
-      return (*(i16 *)&g_unk00941774);
+      return (*(i16 *)&Unk00941774);
     if (obj->b24c != 0xff && FUN_00426f80((Unk426f80Obj *)obj))
       return g_unk009417a4;
   }
@@ -1724,7 +1723,8 @@ struct Unk433f50Area {
   u8 b8f;
   char pad90[0xbc - 0x90];
 };
-extern Unk433f50Area *g_unk00aca554_ad;
+struct AREADATA_s;
+extern AREADATA_s *ADataList;
 
 struct Unk433f50Obj {
   char pad0[0x64];
@@ -1737,17 +1737,17 @@ struct Unk433f50Obj {
 void *FUN_00433f50(Unk433f50Obj *obj) {
   if (obj != 0 && obj->area != -1) {
     void *result = 0;
-    if (g_unk00aca554_ad[obj->area].flags & 0x4000) {
-      if (g_unk00aca554_ad[obj->area].flags & 0x100) {
+    if (((Unk433f50Area *)ADataList)[obj->area].flags & 0x4000) {
+      if (((Unk433f50Area *)ADataList)[obj->area].flags & 0x100) {
         result = g_unk009ca7a8;
       } else if (FreePlay == 0 && (obj->flags & 0x400) &&
-                 g_unk00aca554_ad[obj->area].b8f == 4) {
+                 ((Unk433f50Area *)ADataList)[obj->area].b8f == 4) {
         result = g_unk009ca7a4;
       } else {
         result = g_unk009ca7b4;
       }
-    } else if (g_unk00aca554_ad[obj->area].flags & 0x8000) {
-      result = (g_unk00aca554_ad[obj->area].flags & 0x100)
+    } else if (((Unk433f50Area *)ADataList)[obj->area].flags & 0x8000) {
+      result = (((Unk433f50Area *)ADataList)[obj->area].flags & 0x100)
                    ? ((void *)g_unk009ca7ac)
                    : ((void *)g_unk009ca7b8);
     }
@@ -1810,7 +1810,6 @@ extern Save4_00434120 g_9c59f0;
 
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
-
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00ac6f40
 extern void (*g_unk00ac6f40)();
@@ -1826,7 +1825,6 @@ extern i16 g_unk009363b2;
 extern i16 g_unk009363b4;
 // GLOBAL: LEGOBATMAN 0x009363b8
 extern i16 g_unk009363b8;
-
 // GLOBAL: LEGOBATMAN 0x00937dc0
 extern u32 g_937dc0;
 // GLOBAL: LEGOBATMAN 0x00937dc4
@@ -2359,9 +2357,8 @@ struct Object00434f60 {
   char pad1414[0x1648 - 0x1414];
 };
 
-extern GameObject_s *Player[8];
-struct GameObject_s;
 extern GameObject_s *Obj;
+struct GameObject_s;
 extern i32 HIGHGAMEOBJECT;
 struct Unk0093e348;
 // GLOBAL: LEGOBATMAN 0x0093e348
@@ -2556,7 +2553,7 @@ extern f32 drop_back_in_timer;
 struct AiAlertObj;
 extern AiAlertObj *g_unk009c6000;
 // GLOBAL: LEGOBATMAN 0x009c6004
-extern f32 g_unk009c6004;
+extern f32 g_alertTimerB;
 extern u32 g_unk00aca1f0;
 // GLOBAL: LEGOBATMAN 0x00aca1f4
 extern u32 g_unk00aca1f4;
@@ -2594,7 +2591,6 @@ i32 g_unk009c5a54;
 // GLOBAL: LEGOBATMAN 0x009ca1b0
 extern u32 g_unk009ca1b0[2];
 extern nuhspecial_s g_unk009ca300[];
-extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c59f4
 extern u8 g_unk009c59f4;
 // GLOBAL: LEGOBATMAN 0x009c59f5
@@ -2746,7 +2742,7 @@ void CheckResetBits() {
   (*(i32 *)&g_unk009c5ff8) = 0;
   drop_back_in_timer = 0.0f;
   (*(i32 *)&g_unk009c6000) = 0;
-  g_unk009c6004 = 0.0f;
+  g_alertTimerB = 0.0f;
   SurfaceMaskOn(&g_unk009623b4);
   FUN_005f8b20((int *)&g_unk00aca1f0);
   FUN_005f8b20((int *)&g_unk00aca1f4);
@@ -3087,7 +3083,7 @@ void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed,
 
 extern char *g_unk00ab3960;
 struct JObj;
-extern JObj *g_unk00ab3964;
+extern JObj *g_ab3964;
 
 struct GameCharacter00436170 {
   char pad0[0xb0];
@@ -3178,7 +3174,6 @@ extern PART_s *Part;
 extern f32 ForceThrowSpeed;
 extern f32 ForceThrowGravity;
 extern CHARCONTEXTINFO *CInfo;
-extern GameObject_s *Obj;
 
 struct FlagView;
 struct Unk5f04d0Obj;
@@ -3290,7 +3285,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           ((api->flags1fc & 0x80) != 0 || (part->flags & 0x800000) == 0)) {
         if (ObjBlocking((FlagView *)object)) {
           effect = object->blade != -1
-                       ? ((i16 *)&g_unk00941774)[object->blade * 8]
+                       ? ((i16 *)&Unk00941774)[object->blade * 8]
                        : -1;
           DeflectPart(part, (Deflector00435ea0 *)object, ForceThrowSpeed,
                       ForceThrowGravity, 0, effect);
@@ -3398,11 +3393,11 @@ void Game_KillPart(char *obj, i32 mode) {
         }
       }
       if (obj[0x216] & 2) {
-        if (((char *)g_unk00ab3964) != 0) {
-          NewBuzz((nupad_s *)**(void ***)(((char *)g_unk00ab3964) + 0x112c),
-                  0.2f, 0);
-          NewRumble((nupad_s *)**(void ***)(((char *)g_unk00ab3964) + 0x112c),
-                    0.8f, 0);
+        if (((char *)g_ab3964) != 0) {
+          NewBuzz((nupad_s *)**(void ***)(((char *)g_ab3964) + 0x112c), 0.2f,
+                  0);
+          NewRumble((nupad_s *)**(void ***)(((char *)g_ab3964) + 0x112c), 0.8f,
+                    0);
         }
       }
     }
@@ -3419,17 +3414,16 @@ void PartKill_ForceThrow(PART_s *part, i32 reason) {
   GameAudio_PlaySfx(0x83, &part->position, 0, 0);
 }
 
-extern "C" char *ADataList;
-extern "C" i32 AREACOUNT;
+struct AREADATA_s;
 
 // FUNCTION: LEGOBATMAN 0x00436c80
 void Areas_OpenAll(i32 flag) {
   i32 i;
   for (i = 0; i < AREACOUNT; i++) {
-    if (flag == 0 || *(u16 *)(ADataList + i * 0xbc + 0x8c) != 0) {
+    if (flag == 0 || *(u16 *)(((char *)ADataList) + i * 0xbc + 0x8c) != 0) {
       ((char *)((EpisodeCheckGame *)Game_))[i * 12 + 0x77da] = 1;
       ((char *)((EpisodeCheckGame *)Game_))[i * 12 + 0x77db] = 1;
-      u16 n = *(u16 *)(ADataList + i * 0xbc + 0x8c);
+      u16 n = *(u16 *)(((char *)ADataList) + i * 0xbc + 0x8c);
       if (n > 0) {
         *(f32 *)((char *)((EpisodeCheckGame *)Game_) + i * 12 + 0x77e0) =
             (f32)((f64)n - 0.5);

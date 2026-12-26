@@ -247,8 +247,8 @@ extern i32 g_unk00960544;
 extern i32 g_unk009604a0;
 // GLOBAL: LEGOBATMAN 0x00960574
 extern i32 g_unk00960574;
-struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0094176c
+struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
 // GLOBAL: LEGOBATMAN 0x00acdb98
@@ -396,7 +396,7 @@ extern i32 g_unk00acde94;
 
 // FUNCTION: LEGOBATMAN 0x006374f0
 void FUN_006374f0(i32 a, i32 b) {
-  Unk006374f0Obj *o = ((Unk006374f0Obj *)Obj);
+  Unk006374f0Obj *o = (Unk006374f0Obj *)Obj;
   i32 i = 0;
   g_unk00acde90 = 0;
   g_unk00acde94 = 0;

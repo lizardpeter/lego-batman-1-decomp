@@ -714,7 +714,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x009cabf4
-extern i32 g_unk009cabf4;
+extern i32 editor_active;
 // GLOBAL: LEGOBATMAN 0x0096059c
 extern i32 g_unk0096059c;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
@@ -877,7 +877,7 @@ void SecurityDoors_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
           (MINIANIMPACKET_s *)&door->mini, (f32)(FRAMETIME * 30.0), 1.0f,
           FRAMETIME);
     }
-    if (g_unk009cabf4 != 0) {
+    if (editor_active != 0) {
       want = 1.0f;
     } else if ((door->flags & 1) && (door->flags & 2) && !(door->flags & 4) &&
                door->state != 0 && door->state != 1 && door->state != 6 &&
@@ -1326,9 +1326,9 @@ struct SecObj_0062b540 {
 };
 struct APICHARSYS_s;
 extern APICHARSYS_s *apicharsys;
-extern i16 g_unk00961ae0;
+extern i16 DAT_00961ae0;
 
-extern i16 g_unk00961af8;
+extern i16 DAT_00961af8;
 extern i16 g_unk00961b00;
 extern char DAT_00853230[];
 extern char DAT_00853264[];
@@ -1349,11 +1349,11 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
       *out1 = g_unk00961b00;
     }
   } else if (door->type == SecurityDoor_FindTypeIX(DAT_00853264)) {
-    if (g_unk00961af8 != -1 && door->c1b8 >= 0 &&
+    if (DAT_00961af8 != -1 && door->c1b8 >= 0 &&
         ((SecCharSys_0062b540 *)apicharsys)
                 ->ents[((SecCharSys_0062b540 *)apicharsys)->map[door->c1b8]]
-                .tab[g_unk00961af8] != 0) {
-      *out1 = g_unk00961af8;
+                .tab[DAT_00961af8] != 0) {
+      *out1 = DAT_00961af8;
     }
   }
   if (*out1 == -1 && g_unk00961ae4 != -1 && door->c1b8 >= 0 &&
@@ -1362,8 +1362,8 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
               .tab[g_unk00961ae4] != 0) {
     *out1 = g_unk00961ae4;
   }
-  if (g_unk00961ae0 != -1 && a->ent->tab[g_unk00961ae0] != 0) {
-    *out2 = g_unk00961ae0;
+  if (DAT_00961ae0 != -1 && a->ent->tab[DAT_00961ae0] != 0) {
+    *out2 = DAT_00961ae0;
   }
   if (*out1 == -1 || *out2 == -1) {
     return 0;

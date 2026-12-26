@@ -67,7 +67,8 @@ struct Unk593ff0 {
   Unk5936Slot *buf;      // 0x8
   Unk5936Stream *stream; // 0xc
 };
-NUMTL *g_unk00a94000;
+struct numtl_s;
+numtl_s *g_unk00a94000;
 // GLOBAL: LEGOBATMAN 0x00a94004
 Unk593ff0 g_unk00a94004[2];
 

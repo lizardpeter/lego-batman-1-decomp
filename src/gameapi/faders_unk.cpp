@@ -99,8 +99,9 @@ struct Unk006559e0Cam {
   u8 pad0[0x30];
   nuvec_s pos;
 };
+struct nucamera_s;
+extern nucamera_s *pNuCam;
 struct numtx_s;
-extern numtx_s *pNuCam;
 f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x006559e0

@@ -768,6 +768,7 @@ void Unk_006ea3d0(void) {}
 extern i32 g_unk_009d0a10;
 extern i32 g_unk_009d0a14;
 
+extern i32 g_unkadf68c;
 extern i32 g_unk00adf68c;
 extern "C" void PCDeviceClear(u32 count, const struct RECT *rectangles,
                               u32 flags, u32 colour, f32 depth, u32 stencil);
@@ -1026,13 +1027,12 @@ void FUN_006ea930() {
 extern i32 g_shadowMethod;
 extern "C" void PCDeviceSetWorldIdentity(void);
 extern u8 g_shadowsEnabled;
-extern i32 g_unk029f4630;
 extern void *g_unk029dcc40;
 
 // FUNCTION: LEGOBATMAN 0x006ea9b0
 void FUN_006ea9b0() {
-  if (!g_shadowsEnabled || g_shadowMethod != 1 || !g_unk029f4630) {
-    g_unk029f4630 = 0;
+  if (!g_shadowsEnabled || g_shadowMethod != 1 || !PCShadowPacketCount) {
+    PCShadowPacketCount = 0;
     g_unk029f4634 = 0;
     g_unk029f463c = 0;
     return;
@@ -1076,7 +1076,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x16, 3);
   g_unk029f463c = 0;
   g_unk029f4634 = 0;
-  g_unk029f4630 = 0;
+  PCShadowPacketCount = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006eab50
@@ -1129,6 +1129,7 @@ void PCEnqueueHierarchyShadowGroup(NUMTX *matrix, void *ellipse,
 }
 
 // GLOBAL: LEGOBATMAN 0x00b102d4
+extern i32 g_rndr_state_global_id;
 extern i32 g_rndr_fog_state;
 // GLOBAL: LEGOBATMAN 0x00b102d8
 extern u16 PCRndrAmbientId;
@@ -1169,7 +1170,6 @@ struct Unk6eac90Obj {
   Unk6eac90Group *groups;
   u8 disabled;
 };
-extern u8 g_shadowsEnabled;
 extern i32 g_shadowMethod;
 extern i32 g_unk009a727c;
 
@@ -1547,8 +1547,9 @@ extern i32 g_unkb104b8;
 extern f32 g_unkb104fc, g_unkb10500, g_unkb10504, g_unkb10508, g_unkb1050c,
     g_unkb10510;
 extern f32 g_unkb10538, g_unkb1053c, g_unkb10540, g_unkb10544;
+extern u16 DAT_00b102e0;
 extern u16 g_unk00b102e0;
-extern i32 g_unk029f3f74, PS2_REZ_H;
+extern i32 PS2_REZ_W, PS2_REZ_H;
 void NuVpGetPosition2(f32 *x, f32 *y);
 void NuVpGetSize2(f32 *width, f32 *height);
 
@@ -1565,7 +1566,7 @@ void FUN_006eb340(void) {
   NuVpGetPosition2(&g_unkb10538, &g_unkb1053c);
   NuVpGetSize2(&g_unkb10540, &g_unkb10544);
   {
-    f64 sx = (f64)g_unk029f3f74 / 640.0;
+    f64 sx = (f64)PS2_REZ_W / 640.0;
     g_rndr_fog_state += 1;
     g_unk00b102e0 += 1;
     g_unkb104b8 = 0;
@@ -1584,13 +1585,13 @@ extern i32 g_unk00b10518;
 // GLOBAL: LEGOBATMAN 0x00b10514
 extern i32 g_unk00b10514;
 // GLOBAL: LEGOBATMAN 0x00b102e2
-extern u16 g_unk00b102e2;
+extern u16 DAT_00b102e2;
 
 // FUNCTION: LEGOBATMAN 0x006eb420
 void FUN_006eb420(i32 value) {
   g_unk00b10518 = value;
   g_rndr_fog_state += 1;
-  g_unk00b102e2 += 1;
+  DAT_00b102e2 += 1;
   g_unk00b10514 = 0;
 }
 
@@ -1643,7 +1644,7 @@ void NuRndrStateSetFogState(f32 near_distance, f32 far_distance, u32 colour,
   g_unk00b1052c = a;
   g_unk00b10530 = b;
   ++g_rndr_fog_state;
-  ++g_unk00b102e2;
+  ++DAT_00b102e2;
 }
 
 // FUNCTION: LEGOBATMAN 0x006eb4c0
@@ -1834,8 +1835,8 @@ extern f32 g_unkb104a4;
 extern f32 DAT_00b104ac;
 extern f32 DAT_00b104b0;
 extern f32 DAT_00b104b4;
+extern i32 g_unkb10534;
 extern u16 g_unkb102d2;
-extern void *g_unkb10534;
 
 void FUN_006eb840(char *p);
 

@@ -30,7 +30,7 @@ i32 LookupDebrisEffectPage(char *name, i32 page) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a28cb4
-extern i32 EDPP_MAX_TYPES;
+extern i32 debinf_count;
 // GLOBAL: LEGOBATMAN 0x00a28cb8
 extern debinftype **debtab;
 // GLOBAL: LEGOBATMAN 0x009eaec4
@@ -42,13 +42,13 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
   if (name == NULL)
     return -1;
   if ((u8)page <= 7 && edpp_page_used[page] != 0) {
-    for (i32 i = 1; i < EDPP_MAX_TYPES; ++i) {
+    for (i32 i = 1; i < debinf_count; ++i) {
       if (debtab[i] != NULL && debtab[i]->page == (u8)page &&
           NuStrICmp(debtab[i]->name, name) == 0)
         return i;
     }
   }
-  for (i32 i = 1; i < EDPP_MAX_TYPES; ++i) {
+  for (i32 i = 1; i < debinf_count; ++i) {
     if (debtab[i] != NULL &&
         ((debtab[i]->page == 0 && edpp_page_used[0] != 0) ||
          (debtab[i]->page == 1 && edpp_page_used[1] != 0)) &&
@@ -68,7 +68,7 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
-extern NUGSCN *edanim_page_scene[8];
+extern NUGSCN_s *edanim_page_scene[8];
 
 extern struct debris_key_s *debkeydata;
 
@@ -521,7 +521,7 @@ extern i32 PS2_REZ_H;
 // GLOBAL: LEGOBATMAN 0x00a28ae4
 extern f32 DebrisGlassU1;
 // GLOBAL: LEGOBATMAN 0x009e8194
-extern f32 DebrisGlassV1;
+f32 DebrisGlassV1;
 i32 NuPower2(i32 value);
 
 // FUNCTION: LEGOBATMAN 0x00560a30
@@ -590,10 +590,10 @@ void DebrisSetThinningLevel(f32 level) {
 extern i32 forced_debris_thinning;
 
 // GLOBAL: LEGOBATMAN 0x0095dee8
-extern i32 g_unk0095dee8;
+extern i32 debris_detail_level;
 
 // FUNCTION: LEGOBATMAN 0x00560b90
-void Unk_00560b90(i32 value) { g_unk0095dee8 = value; }
+void Unk_00560b90(i32 value) { debris_detail_level = value; }
 
 // FUNCTION: LEGOBATMAN 0x00560ba0
 void Unk_SetGlobal_00560ba0(i32 v) { forced_debris_thinning = v; }
@@ -728,7 +728,7 @@ void edanimDetermineNearestParticle(f32 distance) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009e8188
-extern i32 edanim_nearest_sound;
+i32 edanim_nearest_sound;
 
 // from saga-pc gameapi/gameliball.cpp (edanimDetermineNearestSound)
 // FUNCTION: LEGOBATMAN 0x00560fb0
@@ -860,7 +860,7 @@ extern "C" void edanimStopPage(i32 page) { edanim_page_on[page] = 0; }
 // GLOBAL: LEGOBATMAN 0x00a28ab8
 extern i32 edanim_page_used[8];
 // GLOBAL: LEGOBATMAN 0x00a0f8cc
-extern i32 g_unk00a0f8cc[8];
+struct NUGSCN_s;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga legoapi/render/core/gameliball.cpp
@@ -890,9 +890,7 @@ struct EdSlotAt561450 {
 struct edanim_param_s;
 extern edanim_param_s AnimParams[64];
 // GLOBAL: LEGOBATMAN 0x00a0f878
-extern i32 g_unk00a0f878;
-// GLOBAL: LEGOBATMAN 0x00a28cec
-extern i32 g_unk00a28cec;
+extern i32 edanim_next_param;
 
 // FUNCTION: LEGOBATMAN 0x00561450
 void EdResetPages(void) {
@@ -902,8 +900,8 @@ void EdResetPages(void) {
     s->id = -1;
     s++;
   } while ((int)s < (int)&((EdSlotAt561450 *)&AnimParams)[64]);
-  g_unk00a0f878 = 0;
-  g_unk00a28cec = 0;
+  edanim_next_param = 0;
+  edanim_params_used = 0;
   edanim_page_used[0] = 0;
   g_unk009f78a0[0] = -1;
   edanim_page_on[0] = 0;
@@ -932,7 +930,7 @@ void EdResetPages(void) {
 
 // FUNCTION: LEGOBATMAN 0x00561500
 extern "C" void edanimStartPage(i32 page) {
-  if (edanim_page_used[page] != 0 && g_unk00a0f8cc[page] != 0 &&
+  if (edanim_page_used[page] != 0 && ((i32 *)edanim_page_scene)[page] != 0 &&
       edanim_page_on[page] == 0) {
     edanim_page_on[page] = 1;
   }
