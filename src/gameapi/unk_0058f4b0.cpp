@@ -12,17 +12,6 @@ struct Unk58f350Light;
 void FUN_0058ba30(RTL_SET *set, VARIPTR *buffer, void *buffer_end);
 void rtlFree(RTL_LIGHT *light);
 
-struct Unk0058f4b0Set {
-  char pad4[0xc - 4];
-  RTL_LIGHT *slots[32]; // 0x0c
-  virtual void Unk0();
-  virtual void Unk4();
-  virtual i32 GetNumObjects();
-  Unk58f350Light *Create(i32 a, i32 b, i32 c);
-  void Release(char *light, int unused);
-  RTL_SET *GetIndexedSet(u32 index);
-};
-
 struct RTL_SET;
 extern RTL_SET *curr_set;
 
@@ -42,6 +31,7 @@ i32 g_unk00a37464;
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "rtlhelper.h"
 
 // GLOBAL: LEGOBATMAN 0x0095e22c
 f32 g_unk0095e22c = 1.0f;
@@ -89,17 +79,17 @@ static inline Unk58f350Light *rtlAlloc(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f350
-Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
+void *RTLHelper::CreateObject(void *data, i32 guid, i32 flags) {
   i32 slot = Placeable_CurrentLedFile;
-  if (slots[slot] == 0) {
-    slots[slot] = (RTL_LIGHT *)g_unk02a125cc->FUN_00589260(
-        0x6fac, 1,
-        (i32) "c:\\tt\\legobatman1_clean\\batman_"
-              "resub2\\gameapi\\rtl\\rtleditor.cpp",
-        0x16d);
-    *(i32 *)((char *)slots[slot] + 0x4f84) = 0;
+  if (sets[slot] == 0) {
+    sets[slot] =
+        g_unk02a125cc->FUN_00589260(0x6fac, 1,
+                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
+                                    0x16d);
+    *(i32 *)((char *)sets[slot] + 0x4f84) = 0;
   }
-  (*(RTL_LIGHT **)&curr_set) = slots[slot];
+  curr_set = (RTL_SET *)sets[slot];
   Unk58f350Light *light = rtlAlloc();
   if (light != NULL) {
     g_unk00a37464 = 0;
@@ -137,28 +127,29 @@ Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f4b0
-void Unk0058f4b0Set::Release(char *light, int unused) {
+void RTLHelper::DestroyObject(void *object, i32 flags) {
+  char *light = (char *)object;
   char c = light[0x80];
-  (*(RTL_LIGHT **)&curr_set) = slots[c];
+  curr_set = (RTL_SET *)sets[c];
   if (((RTL_LIGHT *)curr_set)) {
     rtlFree((RTL_LIGHT *)light);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f4e0
-RTL_SET *Unk0058f4b0Set::GetIndexedSet(u32 i) {
-  if (i <= 31 && slots[i] != 0) {
-    (*(RTL_LIGHT **)&curr_set) = slots[i];
+RTL_SET *RTLHelper::GetIndexedSet(u32 i) {
+  if (i <= 31 && sets[i] != 0) {
+    curr_set = (RTL_SET *)sets[i];
     if (GetNumObjects() > 0) {
-      // The lookup grid is taken from the slot array itself, not slots[i].
-      u8 *set = (u8 *)slots;
+      // The lookup grid is taken from the slot array itself, not sets[i].
+      u8 *set = (u8 *)sets;
       u8 *index = set + 0x4f84;
       if (*(i32 *)index == 0) {
         VARIPTR buffer;
         buffer.void_ptr = index;
         FUN_0058ba30((RTL_SET *)set, &buffer, index + 0x2028);
       }
-      return (RTL_SET *)slots[i];
+      return (RTL_SET *)sets[i];
     }
   }
   return 0;

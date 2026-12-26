@@ -81,7 +81,8 @@ class Gog:
         path = ROOT / "orig" / builds.EXES["gog"]
         if not path.exists() or builds.build_of(path) != "gog":
             sys.exit(f"variables: {path.relative_to(ROOT)} is missing or not GOG's (docs/setup.md)")
-        self.image = reloccheck.Image(gog.View(pefile.PE(str(path), fast_load=True)))
+        self.view = gog.View(pefile.PE(str(path), fast_load=True))
+        self.image = reloccheck.Image(self.view)
 
     def read(self, va, size, slots):
         """GOG's bytes for the target's [va, va + size), with the target's addresses in the slots; None if it has no

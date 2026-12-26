@@ -1,0 +1,94 @@
+addr	status	variable	file
+0084bb40	same	g_unk0095f8f0	gameapi/screen_unk.cpp
+0084bb50	missing		
+0084bb60	missing		
+0084bb70	missing		
+0084bb80	missing		
+0084bb90	missing		
+0084bbb0	missing		
+0084bc40	missing		
+0084bc70	missing		
+0084bc90	missing		
+0084bcf0	missing		
+0084bd00	missing		
+0084bd20	same	nu_keyboard_owner	batman/unk_00524ff0.cpp
+0084bd40	missing		
+0084bd60	missing		
+0084bd70	missing		
+0084bda0	same	g_unk0095f8f8	gameapi/screen_unk.cpp
+0084bdb0	same	g_unk0095f900	gameapi/screen_unk.cpp
+0084bdc0	missing		
+0084bdf0	missing		
+0084be20	missing		
+0084be50	missing		
+0084be80	missing		
+0084beb0	missing		
+0084bee0	missing		
+0084bf50	missing		
+0084bf80	missing		
+0084bfb0	missing		
+0084bfe0	missing		
+0084c010	missing		
+0084c040	missing		
+0084c070	missing		
+0084c0e0	missing		
+0084c0f0	missing		
+0084c120	missing		
+0084c150	missing		
+0084c180	missing		
+0084c1b0	missing		
+0084c1e0	missing		
+0084c210	missing		
+0084c280	missing		
+0084c2b0	missing		
+0084c2e0	missing		
+0084c310	missing		
+0084c340	missing		
+0084c370	missing		
+0084c3a0	missing		
+0084c410	same	g_unk00a94030	nu2api/nu3d/unk_005941e0.cpp
+0084c4b0	missing		
+0084c4d0	missing		
+0084c520	same	music_man	nu2api/nusound/nusound3_include_unk.cpp
+0084c540	same	g_unk0095f908	gameapi/screen_unk.cpp
+0084c550	same	g_unk0095f910	gameapi/screen_unk.cpp
+0084c560	same	g_unk0095f918	gameapi/screen_unk.cpp
+0084c570	same	g_unk0095f920	gameapi/screen_unk.cpp
+0084c580	same	theRTLHelper	gameapi/unk_0058b6d0.cpp
+0084c590	same	theFogHelper	gameapi/unk_0058b6d0.cpp
+0084c5a0	same	PostVertexShaderCache	nu2api/nu3d/unk_006fa8f0.cpp
+0084c5b0	same	PostPixelShaderCache	nu2api/nu3d/unk_006fa8f0.cpp
+0084c5c0	missing		
+0084c5e0	missing		
+0084c630	missing		
+0084c6b0	missing		
+0084c700	missing		
+0084c710	missing		
+0084c720	missing		
+0084c730	missing		
+0084c740	missing		
+0084c750	missing		
+0084c760	missing		
+0084c770	missing		
+0084c780	same	g_unk029dddd0	nu2api/nu3d/unk_006f3b70.cpp
+0084c7a0	same	g_unk029ddd94	nu2api/nu3d/unk_006f3b70.cpp
+0084c7c0	missing		
+0084c7e0	missing		
+0084c810	missing		
+0084c860	missing		
+0084c890	missing		
+0084c8b0	missing		
+0084c8d0	missing		
+0084c900	missing		
+0084c930	missing		
+0084c960	missing		
+0084c990	missing		
+0084c9c0	missing		
+0084c9f0	missing		
+0084ca60	missing		
+0084ca80	missing		
+0084ca90	missing		
+0084caf0	missing		
+0084cb00	missing		
+0084cb10	missing		
+-	extra	d3dCore	batman/pc/d3dCore.cpp

@@ -21,6 +21,7 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nuportal_unk_api.h"
+#include "rtlhelper.h"
 #include "unk_0058b6d0_api.h"
 
 #pragma optimize("", off)
@@ -63,15 +64,15 @@ struct RtlSet0058f540 {
 
 static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
   i32 slot = g_unk02a125bf;
-  if (g_unk0095e39c[slot] == 0) {
-    g_unk0095e39c[slot] =
+  if (theRTLHelper.sets[slot] == 0) {
+    theRTLHelper.sets[slot] =
         g_unk02a125cc->FUN_00589260(0x6fac, 1,
                                     (i32) "c:\\tt\\legobatman1_clean\\batman_"
                                           "resub2\\gameapi\\rtl\\rtleditor.cpp",
                                     0x16d);
-    *(i32 *)(g_unk0095e39c[slot] + 0x4f84) = 0;
+    *(i32 *)(theRTLHelper.sets[slot] + 0x4f84) = 0;
   }
-  (*(char **)&curr_set) = g_unk0095e39c[slot];
+  (*(char **)&curr_set) = theRTLHelper.sets[slot];
   if (((char *)curr_set) != 0) {
     for (i32 i = 0; i < 32; ++i) {
       if (((RtlSet0058f540 *)((char *)curr_set))->fog[i].type == 0) {
@@ -83,7 +84,7 @@ static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f540
-char *__stdcall RtlLightCreate(i32 a, i32 b, i32 c) {
+void *FogHelper::CreateObject(void *data, i32 guid, i32 flags) {
   RtlFog0058f540 *fog = fogAlloc0058f540();
   if (fog != 0) {
     fog->type = 1;
@@ -109,8 +110,9 @@ char *__stdcall RtlLightCreate(i32 a, i32 b, i32 c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f640
-void __stdcall FUN_0058f640(char *light, int unused) {
-  char *p = g_unk0095e39c[light[0x38]];
+void FogHelper::DestroyObject(void *object, i32 flags) {
+  char *light = (char *)object;
+  char *p = theRTLHelper.sets[light[0x38]];
   (*(char **)&curr_set) = p;
   if (p) {
     FUN_0058b970((Unk0058b970Elem *)light);
