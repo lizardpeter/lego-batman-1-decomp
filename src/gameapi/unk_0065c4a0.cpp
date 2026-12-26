@@ -261,8 +261,8 @@ void FUN_0065c900(Obj0065c900 *o) {
     if (v > 1.0f) {
       v = 1.0f;
     }
-    NewRumble(*o->pads, v, 0);
-    NewBuzzFrames(*o->pads, 1, 0);
+    NewRumble((nupad_s *)(*o->pads), v, 0);
+    NewBuzzFrames((nupad_s *)(*o->pads), 1, 0);
   }
 }
 
@@ -408,7 +408,8 @@ extern i32 g_unk009665f4;
 // GLOBAL: LEGOBATMAN 0x009665f8
 extern i32 g_unk009665f8;
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *g_unk00960894;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961a9c
 extern i16 g_unk00961a9c;
 
@@ -422,7 +423,7 @@ struct Opp0065cc60 {
 };
 
 #define O65_DEBRIS(type)                                                       \
-  AddGameDebrisXYZ(*(APIDEBRISSYS_s **)(g_unk00960894 + 0x138), type,          \
+  AddGameDebrisXYZ(*(APIDEBRISSYS_s **)(((char *)WORLD) + 0x138), type,        \
                    *(f32 *)(o + 0x80), *(f32 *)(o + 0x220),                    \
                    *(f32 *)(o + 0x88))
 

@@ -312,7 +312,9 @@ void Flight_C_Update(WORLDINFO *world) {
 extern void *g_unk009ca8a8; // the crane level's area
 
 // FUNCTION: LEGOBATMAN 0x005117b0
-i32 TurnOnCraneDirtyHack() { return WORLD->area == g_unk009ca8a8; }
+i32 TurnOnCraneDirtyHack() {
+  return ((FLIGHTWORLD *)WORLD)->area == g_unk009ca8a8;
+}
 
 // GLOBAL: LEGOBATMAN 0x00936538
 extern i16 g_unk00936538; // character id the hack applies to

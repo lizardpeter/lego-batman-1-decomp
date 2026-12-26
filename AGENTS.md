@@ -47,10 +47,13 @@ python3 tools/status.py              # functions.tsv and STATUS.md
 python3 tools/progress.py --complete # fails if a game function is missing or a stub
 ```
 
-The first also checks what each call and data reference points at, and the order of the functions in each file. One file
+The first checks the Steam build and the GOG build (`LB1_GOG`), each against its own hashes. It also checks what each call and data reference points at, and the order of the functions in each file. One file
 is built with VC8 RTM in place of SP1 (`RTM_SRCS` in `tools/match.py`, `docs/toolchain.md`).
 
-Run all three and commit what they write with any change to `src/`; CI does the same and fails on a difference. Set
+`verify` refuses compiled code or data that nothing compares, unless `tools/unchecked.tsv` lists it (`docs/manifest.md`).
+After reviewing what is new, `python3 tools/manifest.py allow` rewrites that list.
+
+Run them all and commit what they write with any change to `src/`; CI does the same and fails on a difference. Set
 `TZ=UTC`: with some other time zones wibo aborts on `SystemTimeToTzSpecificLocalTime`.
 
 `make match`, `make refresh`, the Ghidra project and anything that shows the original's instructions need the exe:

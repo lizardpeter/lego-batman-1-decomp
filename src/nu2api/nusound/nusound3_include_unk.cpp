@@ -290,10 +290,11 @@ extern i32 (*g_unk00a95da0)(void);
 extern i32 g_unk009cca68;
 extern MusicPlayer005a0af0 *g_unk00ab3960[];
 extern i32 g_unk00ab093c;
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 extern f32 sticky_attack_timeout[];
 extern MusicCutInfo005a0af0 *g_unk00acb71c;
-extern MusicLevel005a0af0 *g_unk00aca894;
+struct LEVELDATA_s;
+extern LEVELDATA_s *LDataList;
 
 i32 Cheat_PowerUpActive(i32 index);
 void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta);
@@ -334,7 +335,7 @@ void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
     g_unk00a95aac = 0;
   }
   if (g_unk00ab093c == 0 && g_unk00a95d98 > 0.0f) {
-    g_unk00a95d98 -= g_unk00a95fe0;
+    g_unk00a95d98 -= FRAMETIME;
   }
   if (g_unk00a95d94 != g_unk00a95ab4 && g_unk00a95d98 <= 0.0f) {
     g_unk00a95d94 = g_unk00a95ab4;
@@ -342,9 +343,8 @@ void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
   }
   if (g_unk00acb71c != 0) {
     MusicCutInfo005a0af0 *cut = g_unk00acb71c;
-    if (cut->skip_level != -1 &&
-        (g_unk00aca894[cut->skip_level].flags & 1) != 0) {
-      level = (Unk5a08a0Obj *)&g_unk00aca894[cut->skip_level];
+    if (cut->skip_level != -1 && (LDataList[cut->skip_level].flags & 1) != 0) {
+      level = (Unk5a08a0Obj *)&LDataList[cut->skip_level];
     }
   }
   FUN_005a08a0(level, &a, &b, &c, 0);
@@ -368,7 +368,7 @@ void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
     else
       music_man.PlayTrack(0x20);
   }
-  NuMusic_Process_005380f0(&music_man, g_unk00a95fe0);
+  NuMusic_Process_005380f0(&music_man, FRAMETIME);
 }
 
 // FUNCTION: LEGOBATMAN 0x005a0dc0

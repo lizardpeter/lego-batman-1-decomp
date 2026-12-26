@@ -5179,7 +5179,7 @@ static void CutSceneLocatorLookAtUpdate(CUT_LOAD_LOCATOR_INSTANCE *instance,
   if (selected_frame < hierarchy->textures[state->texture - 1].frame_count) {
     material->tex_id =
         hierarchy->textures[state->texture - 1].frames[selected_frame];
-    NuMtlUpdate(material);
+    NuMtlUpdate((numtl_s *)material);
   }
 }
 

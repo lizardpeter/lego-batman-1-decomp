@@ -39,7 +39,7 @@ jobs:
       - id: toolchain
         uses: actions/cache@v4
         with:
-          path: |
+          path: &toolchain |
             toolchain/vc8
             toolchain/vc8-rtm
             toolchain/winsdk6

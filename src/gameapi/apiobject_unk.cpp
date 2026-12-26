@@ -3118,7 +3118,7 @@ void APITransparentInit(void) {
   g_unk02a14dc0->attribs.z_mode = 0;
   g_unk02a14dc0->attribs.alpha_ref = 0;
   g_unk02a14dc0->sort_priority = 0;
-  NuMtlUpdate(g_unk02a14dc0);
+  NuMtlUpdate((numtl_s *)g_unk02a14dc0);
 
   g_unk02a14dc4 = NuMtlCreate3D(1);
   g_unk02a14dc4->attribs.u_address = 1;
@@ -3131,7 +3131,7 @@ void APITransparentInit(void) {
   g_unk02a14dc4->attribs.z_mode = 1;
   g_unk02a14dc4->attribs.alpha_ref = 0;
   g_unk02a14dc4->sort_priority = 0;
-  NuMtlUpdate(g_unk02a14dc4);
+  NuMtlUpdate((numtl_s *)g_unk02a14dc4);
 }
 
 extern int g_unk00a94774;

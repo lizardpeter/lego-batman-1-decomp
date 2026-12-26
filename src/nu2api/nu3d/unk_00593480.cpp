@@ -93,7 +93,7 @@ void FUN_005934c0(void) {
     if (m != g) {
       m->attribs.word = w & 0xffff3fff;
     }
-    NuMtlUpdate(m);
+    NuMtlUpdate((numtl_s *)m);
   }
 }
 

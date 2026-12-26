@@ -2567,8 +2567,6 @@ void NuMemSet128(void *dst, u8 value, i32 count);
 void NuDisplaySceneAddPS(struct NuDisplayScene *scene);
 i32 Unk006f1b70(struct Unk006f1b70Obj *a, struct Unk006f1b70Obj *b, u32 *cursor,
                 u32 limit);
-// GLOBAL: LEGOBATMAN 0x029f4640
-extern i32 g_unk029f4640;
 // GLOBAL: LEGOBATMAN 0x029f45f8
 extern int g_unk029f45f8;
 
@@ -2886,8 +2884,8 @@ Scene733170 *NuDisplaySceneClone(Scene733170 *source, VARIPTR *buffer,
   ResetSceneBeforeFramePC(scene, 1);
   for (i = 0; i < scene->sort_count; ++i) {
     scene->sort_pris[i].sort_pri &= 0x1ffff;
-    if (g_unk029f4640 != 0) {
-      scene->sort_pris[i].sort_pri += g_unk029f4640 << 17;
+    if (numtl_renderplane != 0) {
+      scene->sort_pris[i].sort_pri += numtl_renderplane << 17;
     }
     InsertSort733170(&scene->sort_pris[i]);
   }
@@ -3781,7 +3779,7 @@ extern f32 g_unk029f3d60;
 extern f32 g_unk029f3d68;
 extern f32 g_unk029f3d6c;
 extern f32 g_unk029f3d70;
-extern NUMTX g_unk029f3d20;
+extern "C" NUMTX CameraMtx;
 extern f32 g_unk009a7878[3];
 extern i32 g_unk00adf718;
 extern i32 g_unk00adf71c;
@@ -3944,7 +3942,7 @@ void Frustum00736e20::FUN_00737020() {
     NuMtxMulH(&m200, &m180, &m1c0);
     FUN_006889b0(&m0a0, g_unk029f3d60 * 180.0 / 3.1415927410125732,
                  1.0f / g_unk029f3d68, g_unk029f3d6c, g_unk029f3d70);
-    NuMtxInv(&m060, &g_unk029f3d20);
+    NuMtxInv(&m060, &CameraMtx);
     if (on != 0) {
       FUN_00736e20();
     }
@@ -3953,7 +3951,7 @@ void Frustum00736e20::FUN_00737020() {
   if (mode == 1) {
     FUN_006889b0(&m0a0, g_unk029f3d60 * 180.0 / 3.1415927410125732,
                  1.0f / g_unk029f3d68, g_unk029f3d6c, g_unk029f3d70);
-    NuMtxInv(&m060, &g_unk029f3d20);
+    NuMtxInv(&m060, &CameraMtx);
     if (on != 0) {
       *g_unk029f3d18 = (u32 *)(((u32)*g_unk029f3d18 + 15) & ~15);
       u32 **g = g_unk029f3d18;
@@ -3982,7 +3980,7 @@ void Frustum00736e20::FUN_00737020() {
   }
   FUN_006889b0(&m0a0, g_unk029f3d60 * 180.0 / 3.1415927410125732,
                1.0f / g_unk029f3d68, g_unk029f3d6c, g_unk029f3d70);
-  NuMtxInv(&m060, &g_unk029f3d20);
+  NuMtxInv(&m060, &CameraMtx);
   if (on != 0) {
     *g_unk029f3d18 = (u32 *)(((u32)*g_unk029f3d18 + 15) & ~15);
     u32 **g = g_unk029f3d18;
@@ -6159,12 +6157,13 @@ static inline void SetCorner739020(nuvec_s *v, f32 x, f32 y, f32 z) {
 }
 
 #ifdef LB1_GOG
+// Only the GOG build compiles this block: prototype changes must reach it too.
 // 1 when no corner is inside the view on any axis.
 static __forceinline i32 ClipCorners739020(nuvec_s *pts, i32 count,
                                            numtx_s *m) {
   for (i32 i = 0; i != count; i++) {
     Vec4_739020 p;
-    NuVec4MtxTransform((ClipV4 *)&p, (NUVEC *)&pts[i], (NUMTX *)m);
+    NuVec4MtxTransform((nuvec4_s *)&p, (NUVEC *)&pts[i], (NUMTX *)m);
     if (ClipFabs(p.x / p.w) <= 1.0f || ClipFabs(p.y / p.w) <= 1.0f ||
         p.z >= 0.0f || p.z / p.w <= 1.0) {
       return 0;
@@ -7056,7 +7055,7 @@ extern u8 g_unkb102c8[];
 // GLOBAL: LEGOBATMAN 0x029f3f60
 extern i32 g_unk029f3f60;
 // GLOBAL: LEGOBATMAN 0x029f3f64
-extern Unk73a000Material *g_unk029f3f64;
+extern void *nurndr_forced_mtl;
 // GLOBAL: LEGOBATMAN 0x029f3f68
 extern Unk73a000Material **g_unk029f3f68;
 // GLOBAL: LEGOBATMAN 0x029f3f20
@@ -7307,8 +7306,8 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
       if (g_unk029f3f68[material->override_slot] != NULL) {
         replacement = g_unk029f3f68[material->override_slot];
       }
-    } else if (g_unk029f3f64 != NULL) {
-      replacement = g_unk029f3f64;
+    } else if (((Unk73a000Material *)nurndr_forced_mtl) != NULL) {
+      replacement = ((Unk73a000Material *)nurndr_forced_mtl);
     }
     if (replacement != NULL) {
       if (material->vertex_format != replacement->vertex_format) {

@@ -861,7 +861,7 @@ i32 Unk_006f04e0(i32, i32) { return 0; }
 typedef struct NUGSCN_s NUGSCN;
 
 // FUNCTION: LEGOBATMAN 0x006f04f0
-void FUN_006f04f0(NUGSCN *scene) { NuGScnRndr(scene); }
+void FUN_006f04f0(NUGSCN *scene) { NuGScnRndr((NUGSCN_s *)scene); }
 
 // Scene upload buffer (nugscn_dlist.cpp): start / cursor / end of the
 // temporary read buffer.

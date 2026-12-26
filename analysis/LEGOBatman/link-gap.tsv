@@ -172,7 +172,6 @@ symbol	kind
 ?CUTSUBTITLEDEFAULT_SCALEY@@3MA	data
 ?CUTSUBTITLEDEFAULT_X@@3MA	data
 ?CUTSUBTITLEDEFAULT_Y@@3MA	data
-?CameraMtx@@3Unumtx_s@@A	data
 ?CameraSavedStates@@3PAUCameraSavedState@@A	data
 ?CameraSavedStates@@3PAUUnk006f2af0CameraState@@A	data
 ?CanSuperCarryFn@@3P6AHPAUGameObject_s@@@ZA	data
@@ -406,7 +405,6 @@ symbol	kind
 ?EDataList@@3PAUTextCrawlEpisode@@A	data
 ?EDataList@@3PAUUnk478810Ent@@A	data
 ?EPISODECOUNT@@3HA	data
-?EShadNorm@@3Unuvec_s@@A	data
 ?EShadY@@3MA	data
 ?EXTRALEVELOBJECTCOUNT@@3HA	data
 ?EdDrawMtl@@3PAPAUnumtl_s@@A	data
@@ -661,7 +659,6 @@ symbol	kind
 ?HubIconWibbleAngle@@3PAGA	data
 ?HubIconWibbleRate@@3PAHA	data
 ?HubIconWibbleTime@@3PAMA	data
-?HubLDataBytes@@3PAEA	data
 ?HubLastArea@@3HA	data
 ?HubMiniKitArea@@3HA	data
 ?HubMiniKitPanelTime@@3MA	data
@@ -716,9 +713,7 @@ symbol	kind
 ?LANGUAGECOUNT@@3HA	data
 ?LAYER_HOVERIGNORE@@3IA	data
 ?LDataList@@3PADA	data
-?LDataList@@3PAULEVELDATA@@A	data
 ?LDataList@@3PAUMS_LDATA@@A	data
-?LDataList@@3PAUUnk006496c0Level@@A	data
 ?LEGOACT_FALL@@3FA	data
 ?LEGOACT_SUPERCARRY_BASH@@3FA	data
 ?LEGOACT_SUPERCARRY_FALLLAND@@3FA	data
@@ -950,7 +945,6 @@ symbol	kind
 ?NuPrimCSPos@@3HA	data
 ?NuPrimCoordSystemStack@@3PAHA	data
 ?NuPrimStreamBufferPointer@@3PATNUPRIM_SBP@@A	data
-?NuPrimVertexGroupSource@@3PAUDLVertexGroupSource@@A	data
 ?NuPrimXBias@@3MA	data
 ?NuPrimXScale@@3MA	data
 ?NuPrimYBias@@3MA	data
@@ -1224,7 +1218,6 @@ symbol	kind
 ?SfxFileTable@@3PAUsfx_file_info_s@@A	data
 ?ShadNorm@@3PAMA	data
 ?ShadNorm@@3Unuvec_s@@A	data
-?ShadRoofY@@3MA	data
 ?ShaderAssemble@@YGHPBDHHHHPAPAUShaderCompiler@@H@Z	function
 ?ShaderCreateBlob@@YGHHPAPAUShaderBlob@@@Z	function
 ?ShaderProgramHashPC@@3PAIA	data
@@ -1380,34 +1373,17 @@ symbol	kind
 ?VisibilityPrimaryWorldMatrix@@3Unumtx_s@@A	data
 ?WALKSTEALTH@@3HA	data
 ?WORLD@@3PADA	data
-?WORLD@@3PAEA	data
 ?WORLD@@3PAUAreaWorld5fc4d0@@A	data
 ?WORLD@@3PAUBTWorld_s@@A	data
 ?WORLD@@3PAUDetDrawWorld@@A	data
 ?WORLD@@3PAUDrawBeamWorld@@A	data
-?WORLD@@3PAUFDWORLD_s@@A	data
 ?WORLD@@3PAUFLIGHTWORLD_s@@A	data
-?WORLD@@3PAUGRVWorldPtr@@A	data
-?WORLD@@3PAUPuzzleWorldView@@A	data
-?WORLD@@3PAURADIOWORLD_s@@A	data
 ?WORLD@@3PAUSCWorldView@@A	data
 ?WORLD@@3PAUSplashWorldView@@A	data
-?WORLD@@3PAUTagWorld00637c00@@A	data
-?WORLD@@3PAUTechnoWorldView@@A	data
-?WORLD@@3PAUUnk0045c150World@@A	data
-?WORLD@@3PAUUnk005014a0Wld@@A	data
 ?WORLD@@3PAUUnk00501a40World@@A	data
-?WORLD@@3PAUUnk00649250World@@A	data
-?WORLD@@3PAUUnk418870World@@A	data
-?WORLD@@3PAUUnk4199a0World@@A	data
-?WORLD@@3PAUUnk4467c0World@@A	data
-?WORLD@@3PAUUnk5a1770World@@A	data
-?WORLD@@3PAUUnk5a5330World@@A	data
-?WORLD@@3PAUUnk5edc20World@@A	data
 ?WORLD@@3PAUWorld0041e4f0@@A	data
 ?WORLD@@3PAUWorld00430ff0@@A	data
 ?WORLD@@3PAUWorld00481d70@@A	data
-?WORLD@@3PAUWorld00499f20@@A	data
 ?WORLD@@3PAUWorld00610ce0@@A	data
 ?WORLD@@3PAUWorldInfoView@@A	data
 ?WORLD@@3PAUWorldView04de700@@A	data
@@ -1982,7 +1958,6 @@ symbol	kind
 ?g_cam29f3fb8@@3PAUCam716b20@@A	data
 ?g_cameraEmitterPos@@3PAUnuvec_s@@A	data
 ?g_camera_mtx_029f3d20@@3USceNumtx@@A	data
-?g_camera_mtx_029f3d20@@3Unumtx_s@@A	data
 ?g_chain_owner@@3PAUGMemPool@@A	data
 ?g_charClassTable@@3PAUCharClassBits@@A	data
 ?g_clampLimit_86f908@@3NA	data
@@ -2200,9 +2175,7 @@ symbol	kind
 ?g_savePath2@@3PADA	data
 ?g_savePath3@@3PADA	data
 ?g_savePath4@@3PADA	data
-?g_saveSlot@@3HA	data
 ?g_saveSlotPrev@@3HA	data
-?g_saveUnk00ad7414@@3HA	data
 ?g_saveUnk00ad741c@@3HA	data
 ?g_scriptErrorLevel@@3HA	data
 ?g_sfxBits@@3PAGA	data
@@ -3466,7 +3439,6 @@ symbol	kind
 ?g_unk0095f9fc@@3HA	data
 ?g_unk0095fb48@@3HA	data
 ?g_unk0095fb48@@3PAPAUTECHNOTYPE_s@@A	data
-?g_unk0095fb5c@@3HA	data
 ?g_unk0095fb5c@@3IA	data
 ?g_unk0095fc20@@3HA	data
 ?g_unk0095fc24@@3HA	data
@@ -3485,9 +3457,7 @@ symbol	kind
 ?g_unk0095fd48@@3_KA	data
 ?g_unk0095fe40@@3HA	data
 ?g_unk0095fe44@@3MA	data
-?g_unk0095ff24@@3HA	data
 ?g_unk00960044@@3MA	data
-?g_unk00960048@@3HA	data
 ?g_unk00960048@@3IA	data
 ?g_unk0096004c@@3HA	data
 ?g_unk00960304@@3HA	data
@@ -3608,8 +3578,6 @@ symbol	kind
 ?g_unk00960894@@3PAUUnk415d00World@@A	data
 ?g_unk00960894@@3PAUUnk432480World@@A	data
 ?g_unk00960894@@3PAUUnk47c860World@@A	data
-?g_unk00960894@@3PAUUnk62c8e0World@@A	data
-?g_unk00960894@@3PAUUnk663fb0World@@A	data
 ?g_unk00960894@@3PAUWORLDINFO_s@@A	data
 ?g_unk00960894@@3PAUWorld004afd60@@A	data
 ?g_unk00960894@@3PAUWorldLevel_unk@@A	data
@@ -3735,7 +3703,6 @@ symbol	kind
 ?g_unk00961224@@3MA	data
 ?g_unk00961228@@3HA	data
 ?g_unk009612e4@@3MA	data
-?g_unk00961394@@3HA	data
 ?g_unk009615a0@@3MA	data
 ?g_unk009615a4@@3HA	data
 ?g_unk00961664@@3EA	data
@@ -4286,7 +4253,6 @@ symbol	kind
 ?g_unk00967a1c@@3HA	data
 ?g_unk00967a20@@3MA	data
 ?g_unk00967ad0@@3GA	data
-?g_unk00967aec@@3HA	data
 ?g_unk00967c44@@3MA	data
 ?g_unk00967c48@@3MA	data
 ?g_unk00967cf4@@3MA	data
@@ -4771,7 +4737,6 @@ symbol	kind
 ?g_unk009ca180@@3PAPAEA	data
 ?g_unk009ca180@@3PAPAUUnk00501a40Gizmo@@A	data
 ?g_unk009ca180@@3PAPAXA	data
-?g_unk009ca180@@3PAUVehiclePadObstacle@@A	data
 ?g_unk009ca180@@3PAXA	data
 ?g_unk009ca184@@3PAUVehiclePadObstacle@@A	data
 ?g_unk009ca184@@3PAXA	data
@@ -5439,10 +5404,8 @@ symbol	kind
 ?g_unk009f7808@@3PAEA	data
 ?g_unk009f7890@@3PAPAUDsCtl@@A	data
 ?g_unk009f78a0@@3PAHA	data
-?g_unk009f78f4@@3PAUUnk5f2ad0Terr@@A	data
 ?g_unk009f79d4@@3PAUnumtl_s@@A	data
 ?g_unk009f7a10@@3PAHA	data
-?g_unk009f7a44@@3MA	data
 ?g_unk009f7a44@@3PAMA	data
 ?g_unk009f7a48@@3MA	data
 ?g_unk009f7a4c@@3MA	data
@@ -5550,7 +5513,6 @@ symbol	kind
 ?g_unk00a95800@@3PBDB	data
 ?g_unk00a95804@@3PADA	data
 ?g_unk00a95808@@3PADA	data
-?g_unk00a9580c@@3PADA	data
 ?g_unk00a95818@@3PAXA	data
 ?g_unk00a9581c@@3PAFA	data
 ?g_unk00a9581c@@3PAGA	data
@@ -6161,8 +6123,6 @@ symbol	kind
 ?g_unk00aca880@@3PAHA	data
 ?g_unk00aca890@@3MA	data
 ?g_unk00aca894@@3PADA	data
-?g_unk00aca894@@3PAULevelData004afd60@@A	data
-?g_unk00aca894@@3PAUMusicLevel005a0af0@@A	data
 ?g_unk00aca894@@3PAUStatusLevel64@@A	data
 ?g_unk00aca898@@3PAULEVELDATA_s@@A	data
 ?g_unk00aca898@@3PAULevelData004afd60@@A	data
@@ -6675,10 +6635,7 @@ symbol	kind
 ?g_unk00ad7304@@3HA	data
 ?g_unk00ad7314@@3MA	data
 ?g_unk00ad7334@@3HA	data
-?g_unk00ad7350@@3EA	data
 ?g_unk00ad7351@@3EA	data
-?g_unk00ad7353@@3EA	data
-?g_unk00ad7354@@3EA	data
 ?g_unk00ad7355@@3EA	data
 ?g_unk00ad7356@@3EA	data
 ?g_unk00ad7358@@3HA	data
@@ -7194,7 +7151,6 @@ symbol	kind
 ?g_unk029f3f54@@3HA	data
 ?g_unk029f3f5c@@3HA	data
 ?g_unk029f3f60@@3HA	data
-?g_unk029f3f64@@3PAUUnk73a000Material@@A	data
 ?g_unk029f3f68@@3PAPAUUnk73a000Material@@A	data
 ?g_unk029f3f70@@3HA	data
 ?g_unk029f3f74@@3HA	data
@@ -7272,7 +7228,6 @@ symbol	kind
 ?g_unk029f4638@@3IA	data
 ?g_unk029f4638@@3PADA	data
 ?g_unk029f463c@@3IA	data
-?g_unk029f4640@@3HA	data
 ?g_unk029f4644@@3PAUnulst_s@@A	data
 ?g_unk029f464c@@3IA	data
 ?g_unk029f4654@@3IA	data
@@ -7431,7 +7386,6 @@ symbol	kind
 ?g_unkaca688@@3MA	data
 ?g_unkaca68c@@3HA	data
 ?g_unkaca690@@3HA	data
-?g_unkaca894@@3PADA	data
 ?g_unkaca8c0@@3PADA	data
 ?g_unkaca988@@3PAY0L@UCustSlot611070@@A	data
 ?g_unkacd9c4@@3PAMA	data
@@ -7927,7 +7881,6 @@ _Unk_0073cd6b4	function
 _Unk_0076a176@12	function
 _WinMain@16	data
 ___invalid_parameter_noinfo	function
-__floor_P	data
 __imp__BinkClose@4	import
 __imp__BinkCopyToBuffer@28	import
 __imp__BinkCopyToBufferRect@44	import
@@ -7945,8 +7898,6 @@ __imp__BinkSetSoundTrack@8	import
 __imp__BinkSetVolume@12	import
 __imp__BinkShouldSkip@4	import
 __imp__BinkWait@4	import
-__mapping_P	data
-__residue_P	data
 _dat_029f1b40	data
 _dat_029f1b44	data
 _dat_029f1b48	data
