@@ -277,13 +277,13 @@ i32 saveloadLoadSlot(i32 slot, void *buffer, i32 size) {
   return 0;
 }
 
-extern "C++" void Unk_00743174(char *s);
+extern "C" int remove(const char *path);
 extern i32 g_unk0094d3ac;
 
 // FUNCTION: LEGOBATMAN 0x0067b590
 i32 FUN_0067b590(i32 slot) {
   sprintf(g_saveGameName, "SaveGame%d.%s_SavedGame", slot, g_unk0094d3ac);
-  Unk_00743174(g_saveGameName);
+  remove(g_saveGameName);
   return 1;
 }
 
@@ -330,8 +330,8 @@ void saveloadASCallEachFrame(void) {
 // FUNCTION: LEGOBATMAN 0x0067b6c0
 void Unk_0067b6c0(void) {}
 
-int sprintf(char *buf, const char *fmt, ...);
-extern "C++" void Unk_00743174(char *s);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
+extern "C" int remove(const char *path);
 // GLOBAL: LEGOBATMAN 0x0094d3ac
 extern i32 g_unk0094d3ac;
 // GLOBAL: LEGOBATMAN 0x00ad3450
@@ -344,7 +344,7 @@ i32 saveload_autosave = -1;
 // FUNCTION: LEGOBATMAN 0x0067b6d0
 void SaveGame_SetSlotName(i32 slot) {
   sprintf(g_saveGameName, "SaveGame%d.%s_SavedGame", slot, g_unk0094d3ac);
-  Unk_00743174(g_saveGameName);
+  remove(g_saveGameName);
   saveload_slotid = slot;
   if (saveload_autosave == slot) {
     saveload_autosave = -1;

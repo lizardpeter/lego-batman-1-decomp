@@ -110,7 +110,6 @@ symbol	kind
 ?FUN_006e8570@Unk6ff9c0Obj@@QAEXHH@Z	function
 ?FUN_006e8ca0@Unk6ff9c0Obj@@QAEXHH@Z	function
 ?FUN_006e8ce0@Unk6ff9c0Obj@@QAEXHH@Z	function
-?FUN_0073d2ca@@YAXPAX@Z	function
 ?FUN_0076a052@@YAXXZ	function
 ?FadeCamX@@3MA	data
 ?FadeSys@@3UPauseFadeView@@A	data
@@ -255,8 +254,6 @@ symbol	kind
 ?SfxBits@@3PAGA	data
 ?ShadNorm@@3PAMA	data
 ?ShadNorm@@3Unuvec_s@@A	data
-?ShaderAssemble@@YGHPBDHHHHPAPAUShaderCompiler@@H@Z	function
-?ShaderCreateBlob@@YGHHPAPAUShaderBlob@@@Z	function
 ?ShaderProgramHashPC@@3PAIA	data
 ?ShaderUniformRecords@@3PAUShaderUniformRecord@@A	data
 ?ShaderUniformRecords@@3PAUshader_uniform_record_s@@A	data
@@ -320,7 +317,6 @@ symbol	kind
 ?Unk4c@SplineHelper@@UAEXXZ	function
 ?Unk58@SplineHelper@@UAEXXZ	function
 ?Unk_0063fea0@@YAXZZ	function
-?Unk_00743174@@YAXPAD@Z	function
 ?Vf0@VtblZero4@@UAEXXZ	function
 ?Whipper_OutputNames@@3PAPADA	data
 ?Whipper_State@@3PAUWHIPPERSTATE_s@@A	data
@@ -1494,9 +1490,6 @@ _FUN_00556fc0_table	data
 _FUN_00557020_table	data
 _FUN_00557030_table1	data
 _FUN_00557030_table2	data
-_FUN_0073cb80	function
-_FUN_0073d2ca	function
-_FUN_0073dae0	function
 _GAMEDEMO	data
 _NuSound3GroupSampleIds	data
 _NuSound3Groups	data
@@ -1508,12 +1501,7 @@ _SfxBitsCopyToGlobal	function
 _SkinFlipTab	data
 _SuperStory	data
 _TerrImpact	data
-_Unk_0073cd6b	function
-_Unk_0073cd6b2	function
-_Unk_0073cd6b4	function
-_Unk_0076a176@12	function
 _WinMain@16	data
-___invalid_parameter_noinfo	function
 __imp__BinkClose@4	import
 __imp__BinkCopyToBuffer@28	import
 __imp__BinkCopyToBufferRect@44	import

@@ -45,7 +45,7 @@ char *g_unk009680d4 = "portal_"; // "portal_"
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void NuPortalSetActiveDirect(NUPORTAL *portal, i32 active);
 void PortalDoors_Reset(WORLDINFO_s *world);
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 // GLOBAL: LEGOBATMAN 0x00ad271c
 i32 portal_gizmotype_id;

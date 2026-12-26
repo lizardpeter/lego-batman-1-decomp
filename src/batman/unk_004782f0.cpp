@@ -692,7 +692,7 @@ f32 g_unk0093d78c = 0.7f;
 // GLOBAL: LEGOBATMAN 0x0093d79c
 f32 g_unk0093d79c = 1.0f;
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 static __inline f32 StatusFadeRatio(Unk47e300State *stage, f32 length) {
   f32 ratio = 0.0f;

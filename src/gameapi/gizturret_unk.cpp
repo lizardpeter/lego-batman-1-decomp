@@ -1465,7 +1465,7 @@ struct GIZAIMESSAGESYS_s {
 static char gizaimessage_prefix[5] = "msg_";
 
 i32 NuStrNICmp(const char *a, const char *b, i32 n);
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 struct TurretEntryView {
   char pad0[0x10c];

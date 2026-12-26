@@ -189,7 +189,7 @@ extern CHARACTERDATA_s *CDataList;
 char *minikit_direction_names[6] = {"NegX", "PosX", "NegY",
                                     "PosY", "NegZ", "PosZ"};
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
 MINIKIT **Char_MiniKit;

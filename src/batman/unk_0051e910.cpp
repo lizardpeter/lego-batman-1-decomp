@@ -200,11 +200,10 @@ void InputRemapClass::UpdateGlobalMapping(KNOWNJOYPADMAPPINGS *config) {
 extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_product);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
-extern "C" void *FUN_0073cb80(void *p, int v, u32 n);
+extern "C" void *memset(void *p, int v, u32 n);
 
 extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, int a,
                                     const char *mode);
-extern "C" size_t FUN_0073dae0(void *, size_t, size_t, void *);
 extern char g_unk00851479[];
 extern u8 g_unk0094c048;
 
@@ -219,22 +218,22 @@ void InputRemapClass::LoadKnownMappings(void *dest, const char *path) {
   if (g_unk0094c048 == 0) {
     NuStrCpy(name, path);
     NuStrCat(name, "Mappings.dat");
-    FUN_0073cb80(dest, 0, 0x2700);
+    memset(dest, 0, 0x2700);
     FILE *f = (FILE *)PcOpenPlatformFile(name, g_unk00851479, 0, "rb");
     if (f != NULL) {
       int size;
       fseek(f, 0, 2);
       size = ftell(f);
       fseek(f, 0, 0);
-      FUN_0073dae0(&magic, 4, 1, f);
+      fread(&magic, 4, 1, f);
       if (magic == 0x4d415056) {
-        FUN_0073dae0(&version, 4, 1, f);
+        fread(&version, 4, 1, f);
         size -= 8;
       } else {
         fseek(f, 0, 0);
       }
       if (version == 0x13) {
-        FUN_0073dae0(dest, size, 1, f);
+        fread(dest, size, 1, f);
       }
       fclose(f);
     }
@@ -246,7 +245,7 @@ void InputRemapClass::LoadGlobalKnownMappings() {
   char buf[0x400];
   sprintf(buf, "%s\\%s\\%s\\",
           PcGetUserFolder((char *)g_unk0094d3a8, (char *)g_unk0094d3ac));
-  FUN_0073cb80(this, 0, 0x2700);
+  memset(this, 0, 0x2700);
   LoadKnownMappings(this, buf);
 }
 

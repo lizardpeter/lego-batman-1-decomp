@@ -61,7 +61,7 @@ typedef struct MINICUT_s {
   f32 f2c;  // 0x2c
 } MINICUT;
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world);
 
 extern "C" i32 EdFileReadInt(void);

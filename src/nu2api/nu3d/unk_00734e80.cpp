@@ -4626,8 +4626,6 @@ extern "C" void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, ANI3_HEADER *animation,
                        time, override_count, overrides, matrices, NULL, NULL);
 }
 
-extern void FUN_0073d2ca(void *p);
-
 extern void NuRndrEndScene(void);
 
 // FUNCTION: LEGOBATMAN 0x00737d60
@@ -5043,7 +5041,7 @@ void *FUN_007386b0(void *unused, Pool00734d00 *pool) { return pool->Alloc(); }
 Unk7386c0 *Unk7386c0::FUN_007386c0(unsigned int flags) {
   Release();
   if (flags & 1) {
-    FUN_0073d2ca(this);
+    operator delete(this);
   }
   return this;
 }
@@ -5323,7 +5321,7 @@ void FUN_007386e0(u32 flags, u32 *time, i32 arg2) {
 Unk7386c0 *Unk7386c0::FUN_00738b70(unsigned int flags) {
   Release();
   if (flags & 1) {
-    FUN_0073d2ca(this);
+    operator delete(this);
   }
   return this;
 }
