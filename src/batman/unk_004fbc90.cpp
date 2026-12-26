@@ -962,7 +962,6 @@ f32 Torpedo_Scale(TorpBolt *bolt) {
 struct GAMECAMERA_s;
 struct EXPLOSION;
 struct GameObject_s;
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 // GLOBAL: LEGOBATMAN 0x0095f624
@@ -1114,7 +1113,6 @@ struct BoltSlotFind;
 BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 struct nupad_s;
 struct CHEAT_s;
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 // GLOBAL: LEGOBATMAN 0x00961c0c
 extern i32 g_unk00961c0c;
 struct Owner004919b0;

@@ -3,9 +3,7 @@
 
 #include "nucore/common.h"
 
-struct CURSORMTL_s;
 struct CurveV4;
-struct FADEMTL_s;
 struct NURND_VERTEX3D;
 struct RndrVtx3d_s;
 struct numtl_s;
@@ -22,12 +20,11 @@ extern "C" void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour,
                               numtl_s *material);
 extern "C" void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width,
                                       f32 height, f32 u0, f32 v0, f32 u1,
-                                      f32 v1, u32 colour,
-                                      CURSORMTL_s *material);
+                                      f32 v1, u32 colour, numtl_s *material);
 extern "C" void NuRndrRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
                                 f32 u1, f32 v1, u32 colour, numtl_s *material);
 extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
-                                  FADEMTL_s *material);
+                                  numtl_s *material);
 extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
                             void *matrix);
 extern "C" i32 NuRndrTriStrip3dClip(NURND_VERTEX3D *vertices, i32 count,

@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "shop_unk_api.h"
+#include "shopcomputer.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00514520
@@ -58,19 +59,6 @@ void Unk_InlineUser_AddSub_00514490(f32 *v) {
 void Unk_InlineUser_Hs_005145a0(f32 *v, i32 i) {
   NuMtxSetTransInline(v + 16, v);
 }
-
-struct FloatAt8 {
-  char pad0[4];
-  i32 count;
-  f32 value;
-  char pad1[0x14 - 0xc];
-  f32 ratio_a;
-  f32 ratio_b;
-  char pad2[4];
-  i32 index;
-  f32 GetValue();
-  void SetIndex(i32 idx, i32 update_ratio);
-};
 
 struct __declspec(align(16)) Vec3At514820 {
   f32 x, y, z;
@@ -131,13 +119,6 @@ Vec3At514820 Vec3At514820::Add(const Vec3At514820 &o) {
 
 extern f32 SeekValF(f32 current, f32 target, f32 rate);
 
-struct SeekSixAt514880 {
-  f32 cur[6];
-  f32 tgt[6];
-  i32 best;
-  void Update(f32 dt);
-};
-
 struct Unk_00514860_s {
   u8 unk_00[0x230];
   i32 value; // 0x230
@@ -157,7 +138,7 @@ struct Unk_00514870_s {
 f32 Unk_00514870_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00514880
-void SeekSixAt514880::Update(f32 dt) {
+void ShopBarChart::Update(f32 dt) {
   f32 bestVal = 0.0f;
   i32 i;
   dt = dt * 100.0;
@@ -182,7 +163,7 @@ struct Unk_00514950_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514950
-i32 Unk_00514950_s::Get() { return value; }
+i32 ShopBarChart::GetBest() const { return best; }
 
 // FUNCTION: LEGOBATMAN 0x00514960
 i32 Unk_00514960(void) { return 6; }
@@ -192,7 +173,7 @@ struct Unk_00514970_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514970
-f32 Unk_00514970_s::Get(i32 idx) { return ((f32 *)this)[idx]; }
+f32 ShopBarChart::GetValue(i32 idx) const { return cur[idx]; }
 
 struct Unk_005149e0_s {
   i32 *values; // 0x0
@@ -208,31 +189,31 @@ struct Unk_00514980_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514980
-void Unk_00514980_s::Set(i32 on) {
+void IconSlideMenu::ResetScroll(i32 on) {
   f1c = on ? 1.0f : 0.0f;
   f8 = on ? 0.0f : 1.0f;
 }
 
 // FUNCTION: LEGOBATMAN 0x005149e0
-i32 Unk_005149e0_s::Get(i32 idx) { return values[idx]; }
+numtl_s *IconSlideMenu::GetIcon(i32 idx) const { return icons[idx]; }
 
 // FUNCTION: LEGOBATMAN 0x005149f0
-void FloatAt8::SetIndex(i32 idx, i32 update_ratio) {
+void IconSlideMenu::SetIndex(i32 idx, i32 update_ratio) {
   i32 n, c;
   f32 ratio;
   if (idx >= 0) {
     n = count;
-    index = idx;
+    selected = idx;
     if (n - 1 < idx) {
       c = n - 1;
     } else {
       c = idx;
     }
-    index = c;
+    selected = c;
     if (update_ratio != 0) {
       ratio = (f32)c / n;
-      ratio_b = ratio;
-      ratio_a = ratio;
+      f18 = ratio;
+      target_offset = ratio;
     }
   }
 }
@@ -244,7 +225,7 @@ struct Unk_00514a50_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514a50
-i32 Unk_00514a50_s::Get() { return value; }
+i32 IconSlideMenu::GetIndex() const { return selected; }
 
 struct Unk_00514a60_s {
   u8 unk_00[0x18];
@@ -253,16 +234,10 @@ struct Unk_00514a60_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514a60
-f32 Unk_00514a60_s::Get() { return value; }
+f32 IconSlideMenu::GetOffset() const { return f18; }
 
 // FUNCTION: LEGOBATMAN 0x00514a70
-f32 FloatAt8::GetValue() { return value; }
-
-struct Unk00514ab0 {
-  char pad0[0x24];
-  i32 mode;
-  bool IsMode1Or3();
-};
+f32 IconSlideMenu::GetAlpha() const { return f8; }
 
 struct Unk_00514a80_s {
   u8 unk_00[0x1c];
@@ -271,7 +246,7 @@ struct Unk_00514a80_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514a80
-f32 Unk_00514a80_s::Get() { return value; }
+f32 IconSlideMenu::GetScroll() const { return f1c; }
 
 struct Unk_00514a90_s {
   u8 unk_00[0x4];
@@ -280,7 +255,7 @@ struct Unk_00514a90_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514a90
-i32 Unk_00514a90_s::Get() { return value; }
+i32 IconSlideMenu::GetCount() const { return count; }
 
 struct Unk_00514aa0_s {
   u8 unk_00[0x10];
@@ -289,16 +264,10 @@ struct Unk_00514aa0_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514aa0
-f32 Unk_00514aa0_s::Get(i32 idx) { return values[idx]; }
+f32 IconSlideMenu::GetScale(i32 idx) const { return sizes[idx]; }
 
 // FUNCTION: LEGOBATMAN 0x00514ab0
-bool Unk00514ab0::IsMode1Or3() { return mode == 1 || mode == 3; }
-
-struct Unk00514b80 {
-  char pad0[0x380];
-  f32 v;
-  u8 ScaledByte();
-};
+bool IconSlideMenu::IsMode1Or3() const { return mode == 1 || mode == 3; }
 
 struct Unk_00514ad0_s {
   u8 unk_00[0x24];
@@ -307,7 +276,7 @@ struct Unk_00514ad0_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514ad0
-void Unk_00514ad0_s::Set(i32 v) { value = v; }
+void IconSlideMenu::SetMode(i32 v) { mode = v; }
 
 struct Unk_00514ae0_s {
   u8 unk_00[8];
@@ -318,36 +287,23 @@ struct Unk_00514ae0_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00514ae0
-i32 Unk_00514ae0_s::Check() { return v1c < 0.001f && v8 > (f64)0.999f; }
-
-struct Unk00514b20 {
-  char pad0[8];
-  f32 v;
-  i32 IsAboveEpsilon();
-};
+i32 IconSlideMenu::IsOpen() const { return f1c < 0.001f && f8 > (f64)0.999f; }
 
 // FUNCTION: LEGOBATMAN 0x00514b20
-i32 Unk00514b20::IsAboveEpsilon() { return v > 0.001f; }
+i32 IconSlideMenu::IsVisible() const { return f8 > 0.001f; }
 
 i32 GetUnk009ccbd4();
 
-struct Unk00514b40 {
-  u8 pad0[0x38c];
-  u8 unk_38c[0x4a4 - 0x38c];
-  void *current; // 0x4a4
-  i32 Get();
-};
-
 // FUNCTION: LEGOBATMAN 0x00514b40
-i32 Unk00514b40::Get() {
-  if (current == unk_38c) {
+i32 ShopComputer::GetHighlightedMenuItemId() const {
+  if (menu == &main_menu) {
     return GetUnk009ccce8();
   }
   return GetUnk009ccbd4();
 }
 
 // FUNCTION: LEGOBATMAN 0x00514b80
-u8 Unk00514b80::ScaledByte() {
+u8 ShopComputer::ScaledByte() const {
   f32 dummy = 0.0f;
-  return (u8)(v * 128.0f);
+  return (u8)(f380 * 128.0f);
 }

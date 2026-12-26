@@ -5,6 +5,7 @@
 
 struct ANIMPACKET_s;
 struct AREADATA_s;
+struct CHARACTERDATA_s;
 struct CHARACTERMODEL_s;
 struct CHARFIXUP_s;
 struct COLLECTION_s;
@@ -39,6 +40,11 @@ void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
                  i32 snap_to_surface);
 i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused);
 i32 InitCreature(char *object, i32 id, i32 parameter);
+i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, ANIMPACKET_s *animation,
+                           numtx_s *matrix, numtx_s *secondary,
+                           numtx_s *reflection, numtx_s *auxiliary,
+                           GameObject_s *object, u32 flags,
+                           CHARACTERDATA_s *character_data);
 void FUN_0042aaf0(Unk42a990Obj *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5,
                   numtx_s *mtx, i32 a7, i32 a8);
 void InitPlayerAI(char *object);

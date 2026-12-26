@@ -527,7 +527,6 @@ void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 void GizObstacle_SetTechnoControlled(GIZOBSTACLE_s *obstacle, f32 amount);
 void Hint_SetComplete(i32 id);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 a, f32 b, f32 c);
 void FUN_00663ad0_4(Unk663fb0Obj *obj, f32 scale, f32 intensity,
                     const char *text);
 

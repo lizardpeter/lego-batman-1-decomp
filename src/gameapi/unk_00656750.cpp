@@ -6,6 +6,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
@@ -63,11 +64,10 @@ struct List00656910 {
   void Reset();
 };
 
-struct MtlFlags;
 struct MtlPair006567a0 {
   char pad0[0x3dc];
-  MtlFlags *a;
-  MtlFlags *b;
+  NUMTL *a;
+  NUMTL *b;
   void Destroy();
 };
 
@@ -84,23 +84,7 @@ void MtlPair006567a0::Destroy() {
   }
 }
 
-struct Colour006567d0 {
-  f32 r, g, b;
-};
-
-struct NUMTL_P;
-extern "C" NUMTL_P *NuMtlCreate(int n);
-extern "C" void NuMtlUpdate(NUMTL_P *mtl);
 extern char *g_defaultMtl29edb64;
-
-struct NUMTL_P {
-  char pad0[0x40];
-  u32 flags;
-  char pad1[0x54 - 0x44];
-  Colour006567d0 col;
-  char pad2[0x70 - 0x60];
-  f32 f70;
-};
 
 struct Entry00656a10 {
   void *id;
@@ -123,8 +107,8 @@ struct LightningManager {
   };
   f32 f3d0; // 0x3d0
   u8 pad3d4[0x3dc - 0x3d4];
-  NUMTL_P *m3dc; // 0x3dc
-  NUMTL_P *m3e0; // 0x3e0
+  NUMTL *m3dc; // 0x3dc
+  NUMTL *m3e0; // 0x3e0
   void FUN_006567d0();
   int Add(void *id, Special00656990 *sp);
   int AddId(void *id);
@@ -132,7 +116,7 @@ struct LightningManager {
 
 // FUNCTION: LEGOBATMAN 0x006567d0
 void LightningManager::FUN_006567d0() {
-  Colour006567d0 white;
+  numtldiffuse_s white;
   f3d0 = 0.0f;
   b0 = 0;
   flags1 = (flags1 & 0xe0) | 0x20;
@@ -149,13 +133,13 @@ void LightningManager::FUN_006567d0() {
   m3e0 = NuMtlCreate(1);
   NuMemCpy((char *)m3dc + 0x40, g_defaultMtl29edb64 + 0x40, 8);
   NuMemCpy((char *)m3e0 + 0x40, g_defaultMtl29edb64 + 0x40, 8);
-  m3dc->flags = (m3dc->flags & 0xfffffff2) | 2;
-  m3dc->f70 = 0.0f;
-  m3dc->col = white;
+  m3dc->attribs.word = (m3dc->attribs.word & 0xfffffff2) | 2;
+  m3dc->opacity = 0.0f;
+  m3dc->diffuse = white;
   NuMtlUpdate(m3dc);
-  m3e0->flags = (m3e0->flags & 0xfffffff3) | 3;
-  m3e0->f70 = 0.0f;
-  m3e0->col = white;
+  m3e0->attribs.word = (m3e0->attribs.word & 0xfffffff3) | 3;
+  m3e0->opacity = 0.0f;
+  m3e0->diffuse = white;
   NuMtlUpdate(m3e0);
 }
 

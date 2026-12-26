@@ -1362,7 +1362,6 @@ extern i32 g_unk009604e4;
 // GLOBAL: LEGOBATMAN 0x009604f0
 extern i32 g_unk009604f0;
 i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
-void NewBuzzFrames(void *pad, i32 frames, i32 unused);
 i32 FUN_0073c990(f32 v);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
@@ -1491,7 +1490,7 @@ void FUN_0040fc20(char *o) {
             (Cheat_IsOn(&g_unk00937300) &&
              *(u8 *)(OB(char *, 0x1148) + 0x188) < 10)) {
           if (FUN_0040d7a0(WORLD, o, 0) && (OB(u32, 0x1fc) & 0x80)) {
-            NewBuzzFrames(*(void **)OB(char *, 0x112c), 1, 0);
+            NewBuzzFrames(*(nupad_s **)OB(char *, 0x112c), 1, 0);
             GameAudio_PlaySfx(OB(u8, 0x24c) == 1 ? 0x7b : 0x7a,
                               (nuvec_s *)(o + 0x80), 0, 0);
           }

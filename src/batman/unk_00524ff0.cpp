@@ -15,6 +15,8 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "pc/nusound_api.h"
+#include "unk_0051e910_api.h"
+#include "pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x00524ff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -28,16 +30,9 @@ struct PcSettings {
   void FUN_00524df0();
   void FUN_00524330();
 };
-class CD3DCore {
-public:
-  void PreInitialize();
-};
-struct NUPAD;
 
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern PcSettings g_PCSettings;
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern CD3DCore g_unk009d08d0;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
 extern i32 g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x009d1024
@@ -72,8 +67,6 @@ extern u8 g_unk0094c0b2;
 extern i32 g_unk009d1338;
 // GLOBAL: LEGOBATMAN 0x009d133c
 extern i32 g_unk009d133c;
-// GLOBAL: LEGOBATMAN 0x009d0f34
-extern u8 g_unk009d0f34;
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 g_unk009d10c4;
 // GLOBAL: LEGOBATMAN 0x0094c0bb
@@ -84,26 +77,16 @@ extern u8 g_unk0094c0bc;
 extern u8 g_unk0094c0bd;
 // GLOBAL: LEGOBATMAN 0x0094c079
 extern u8 g_unk0094c079;
-// GLOBAL: LEGOBATMAN 0x009d0ea4
-extern i32 g_unk009d0ea4;
-// GLOBAL: LEGOBATMAN 0x009d0ea8
-extern i32 g_unk009d0ea8;
-// GLOBAL: LEGOBATMAN 0x009d0f40
-extern i32 g_unk009d0f40;
 // GLOBAL: LEGOBATMAN 0x00ad31c8
 extern i32 g_unk00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 g_unk0094c070;
-// GLOBAL: LEGOBATMAN 0x009d0efc
-extern i32 g_unk009d0efc;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
 // GLOBAL: LEGOBATMAN 0x02a17bb4
 extern i32(__stdcall *g_unk02a17bb4)(void *);
-// GLOBAL: LEGOBATMAN 0x009d0f2c
-extern u32 g_unk009d0f2c;
 
 void NuAPIInit(void);
 void NuFileInitEarly(void);
@@ -128,7 +111,6 @@ void FUN_006f6660(void);
 void NuDebrisViewportInit_006f5500(void);
 void FUN_006f1440(int a, int b);
 void FUN_00692c70(char **mem, char *end);
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 void NuTexInitEx(VARIPTR *buffer, i32 count);
 void FUN_007349e0(u32 *buffer, i32 material_count);
 void NuTimeBarInit(void);
@@ -147,9 +129,7 @@ void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
 #include "../nu2api/numusic/numusic_unk_api.h"
 void NuSound3Update();
 i32 NuQFntSetCoordinateSystem(i32 mode);
-void NuPadInit(void);
 void NuMtlInitOverride(int count, VARIPTR *buffer, VARIPTR *end);
-extern "C" void NuPadAutoConfigure(i32 count);
 extern "C" void NuOcclusionManagerInit(u32 capacity, VARIPTR *buffer,
                                        VARIPTR buffer_end);
 void FUN_005934c0(void);
@@ -159,7 +139,6 @@ void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene(void);
 void StreamProcessInit(u32 a);
 void bgProcInit(void);
-void NuPadUnk006d5ca0(int value);
 
 static __forceinline void PcDisableHires(void) {
   g_unk0094c0bb = 0;
@@ -302,10 +281,10 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   i32 sound_enabled = 0;
   i32 reverb_a = 0;
   i32 reverb_b = 0;
-  NUPAD **pad0 = NULL;
-  NUPAD **pad1 = NULL;
-  NUPAD **pad2 = NULL;
-  NUPAD **pad3 = NULL;
+  nupad_s **pad0 = NULL;
+  nupad_s **pad1 = NULL;
+  nupad_s **pad2 = NULL;
+  nupad_s **pad3 = NULL;
   i32 texture_count = 0x800;
   i32 eject = 0;
   i32 video_height = 0xe0;
@@ -461,16 +440,16 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
       reverb_b = va_arg(args, i32);
       break;
     case 0xe:
-      pad0 = va_arg(args, NUPAD **);
+      pad0 = va_arg(args, nupad_s **);
       break;
     case 0xf:
-      pad1 = va_arg(args, NUPAD **);
+      pad1 = va_arg(args, nupad_s **);
       break;
     case 0x10:
-      pad2 = va_arg(args, NUPAD **);
+      pad2 = va_arg(args, nupad_s **);
       break;
     case 0x11:
-      pad3 = va_arg(args, NUPAD **);
+      pad3 = va_arg(args, nupad_s **);
       break;
     case 0x12: {
       i32 mode = va_arg(args, i32);
@@ -601,7 +580,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   if (publisher != 0 && game_title != 0) {
     PcRegisterSaveFolder(publisher, game_title, title, parameter33);
   }
-  g_unk009d08d0.PreInitialize();
+  d3dCore.PreInitialize();
   ((PcSettings *)&g_PCSettings)
       ->FUN_00524d80((void *)registry_key, windowed == 1, flag);
   g_PCSettings.FUN_00524df0();
@@ -627,13 +606,13 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   } else if (g_unk009d133c != 0) {
     show = 0;
   }
-  g_unk009d0f34 = show == 1;
+  d3dCore.requested_windowed = show == 1;
   if (g_unk009d10c4 < 4) {
     PcDisableHires();
   }
   if (g_unk0094c079 == 0) {
-    if (g_unk009d0ea4 == 0x10de) {
-      switch (g_unk009d0ea8) {
+    if (d3dCore.GetVendorId() == 0x10de) {
+      switch (d3dCore.GetDeviceId()) {
       case 0xf3:
       case 0x14f:
       case 0x161:
@@ -645,8 +624,8 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
         PcDisableHires();
         break;
       }
-    } else if (g_unk009d0ea4 == 0x1002) {
-      switch (g_unk009d0ea8) {
+    } else if (d3dCore.GetVendorId() == 0x1002) {
+      switch (d3dCore.GetDeviceId()) {
       case 0x7142:
       case 0x7146:
       case 0x714d:
@@ -673,7 +652,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
     }
   }
   if (g_unk0094c0bb != 0) {
-    g_unk009d0f40 = 0;
+    d3dCore.next_multisample = 0;
   }
   NuFileInitEx(hostfs, reboot, eject);
   if (window == NULL) {
@@ -694,7 +673,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuKeyboardPlatformStartup();
   u32 mode = g_unk0094c070;
   if (mode == 3) {
-    mode = g_unk009d0efc;
+    mode = d3dCore.nominal_aspect2;
   }
   g_unk00adf658 = mode;
   NuVideoSetBrightness(1.0f);
@@ -737,7 +716,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   ((void (*)(VARIPTR *, u32))Unk_00710ff0)(buffer, end->addr);
   NuInitDebrisRenderer((unsigned int *)buffer, end->addr);
   Unk_006ea3d0();
-  FUN_007386e0(g_unk009d0f2c, (u32 *)buffer, end->addr);
+  FUN_007386e0(d3dCore.f65c, (u32 *)buffer, end->addr);
   FUN_006f4c90((int)buffer, end->addr);
   NuTexResetState();
   FUN_0072dc80((i32)buffer, end->addr);
@@ -754,16 +733,16 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuQFntSetCoordinateSystem(1);
   NuPadInit();
   if (pad0 != NULL) {
-    *pad0 = (NUPAD *)NuPadOpen(0, 0);
+    *pad0 = NuPadOpen(0, 0);
   }
   if (pad1 != NULL) {
-    *pad1 = (NUPAD *)NuPadOpen(1, 0);
+    *pad1 = NuPadOpen(1, 0);
   }
   if (pad2 != NULL) {
-    *pad2 = (NUPAD *)NuPadOpen(2, 0);
+    *pad2 = NuPadOpen(2, 0);
   }
   if (pad3 != NULL) {
-    *pad3 = (NUPAD *)NuPadOpen(3, 0);
+    *pad3 = NuPadOpen(3, 0);
   }
   NuMtlInitOverride(0x200, buffer, end);
   NuPadAutoConfigure(1);

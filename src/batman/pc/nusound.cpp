@@ -1273,8 +1273,6 @@ void NuSound3SetStreamVolume(int which, int vol) {
   ((UnkNuSoundObj *)g_nuSoundObjs[which])->SetValue(value);
 }
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // GLOBAL: LEGOBATMAN 0x009e6dd0
 int g_nuSoundUnk009e6dd0;
 // GLOBAL: LEGOBATMAN 0x009e6dd8

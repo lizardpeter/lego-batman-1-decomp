@@ -15,6 +15,7 @@
 #include "../../batman/pc/nusound_api.h"
 #include "../../lib/libvorbis/lib/lsp_api.h"
 #include "../gamelib/crc_unk_api.h"
+#include "../nu3d/numtl.h"
 #include "../nu3d/numtl_unk_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../nu3d/pc/nutex_pc_api.h"
@@ -166,8 +167,6 @@ struct SfxListenerView {
 extern "C" i32 GroupBuffer_GetSample(i32 group_id, i32 sequential);
 void *FUN_00533d90(void);
 extern "C" f32 numusicGetDuckVolume();
-unsigned int NuRandIntSeeded(unsigned int *seed);
-float NuRandFloatSeeded(unsigned int *seed);
 void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
                           float p6, int p7, float p8, float p9);
 void NuSoundUnk00535470(int p1, int p2, int p3, int p4, int p5, float p6,
@@ -1802,43 +1801,32 @@ extern i32 debrischunks;
 
 extern u32 debris_trash_space;
 
-struct CopyMtl {
-  char pad0[0x40];
-  u32 attr;
-  u32 flags;
-  char pad48[0xc];
-  f32 dx, dy, dz;
-  char pad60[0x10];
-  f32 opacity;
-  u16 tex;
-  u16 prio;
-};
-void NuMtlUpdate(CopyMtl *mtl);
 // FUNCTION: LEGOBATMAN 0x0055cd50
-CopyMtl *CreateCopyMat(CopyMtl *source, i32 enable_uv_mode, i32 alpha_mode,
-                       i32 depth_mode, i32 filter_mode) {
-  CopyMtl *material;
-  CopyMtl *original = source;
+extern "C" NUMTL *CreateCopyMat(NUMTL *source, i32 enable_uv_mode,
+                                i32 alpha_mode, i32 depth_mode,
+                                i32 filter_mode) {
+  NUMTL *material;
+  NUMTL *original = source;
   if (source == NULL) {
     return NULL;
   }
-  material = (CopyMtl *)NuMtlCreate3D(1);
-  material->dx = 1.0f;
-  material->dy = 1.0f;
-  material->dz = 1.0f;
+  material = NuMtlCreate3D(1);
+  material->diffuse_r = 1.0f;
+  material->diffuse_g = 1.0f;
+  material->diffuse_b = 1.0f;
   material->opacity = 0.999f;
-  material->attr =
-      (material->attr & 0xffff2fc0) |
+  material->attribs.word =
+      (material->attribs.word & 0xffff2fc0) |
       ((((((u32)depth_mode & 3) << 10) | ((u32)filter_mode & 3)) | 0x200)
        << 4) |
       ((u32)alpha_mode & 15);
   if (enable_uv_mode != 0) {
-    material->flags |= 4;
+    material->attribs.word2 |= 4;
   }
-  material->attr = (material->attr & 0xfffff5ff) | 0x500;
-  material->tex = original->tex;
-  material->prio = original->prio;
-  material->flags = (material->flags & 0xfffffffd) | 1;
+  material->attribs.word = (material->attribs.word & 0xfffff5ff) | 0x500;
+  material->tex_id = original->tex_id;
+  material->sort_priority = original->sort_priority;
+  material->attribs.word2 = (material->attribs.word2 & 0xfffffffd) | 1;
   NuMtlUpdate(material);
   return material;
 }
@@ -1869,33 +1857,32 @@ extern i32 freedebchkptrg;
 extern struct debris_part_header_s **DmaDebTypes;
 
 // FUNCTION: LEGOBATMAN 0x0055d0c0
-static CopyMtl *FUN_0055d0c0(char *path, VARIPTR *buffer, VARIPTR buffer_end,
-                             i32 disable_depth_write, i32 alpha_mode,
-                             i32 sort_priority, i32 depth_mode) {
+static NUMTL *FUN_0055d0c0(char *path, VARIPTR *buffer, VARIPTR buffer_end,
+                           i32 disable_depth_write, i32 alpha_mode,
+                           i32 sort_priority, i32 depth_mode) {
   i32 texture_id = NuTexRead(path, buffer, buffer_end);
-  CopyMtl *material;
+  NUMTL *material;
   buffer->addr = (buffer->addr + 15) & ~15;
-  material = (CopyMtl *)NuMtlCreate3D(1);
-  material->dx = 1.0f;
-  material->dy = 1.0f;
-  material->dz = 1.0f;
+  material = NuMtlCreate3D(1);
+  material->diffuse_r = 1.0f;
+  material->diffuse_g = 1.0f;
+  material->diffuse_b = 1.0f;
   material->opacity = 0.999f;
-  material->attr = (material->attr & 0xfffe2ff0) |
-                   (((u32)depth_mode & 3) << 14) | ((u32)alpha_mode & 15) |
-                   0x22000;
+  material->attribs.word = (material->attribs.word & 0xfffe2ff0) |
+                           (((u32)depth_mode & 3) << 14) |
+                           ((u32)alpha_mode & 15) | 0x22000;
   if (disable_depth_write != 0) {
-    material->flags |= 4;
+    material->attribs.word2 |= 4;
   }
-  material->tex = (u16)texture_id;
-  material->prio = (u16)sort_priority;
+  material->tex_id = (i16)texture_id;
+  material->sort_priority = (i16)sort_priority;
   NuMtlUpdate(material);
   return material;
 }
 
 // Keeps FUN_0055d0c0 alive and static until its caller is in this file.
-CopyMtl *Unk_InlineUser_0055d0c0(char *path, VARIPTR *buffer,
-                                 VARIPTR buffer_end, i32 a, i32 b, i32 c,
-                                 i32 d) {
+NUMTL *Unk_InlineUser_0055d0c0(char *path, VARIPTR *buffer, VARIPTR buffer_end,
+                               i32 a, i32 b, i32 c, i32 d) {
   return FUN_0055d0c0(path, buffer, buffer_end, a, b, c, d);
 }
 
@@ -1960,7 +1947,6 @@ void RemoveChunkFromRenderStack(DEBRIS_RENDER_CHUNK *chunk,
 }
 
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
-float NuRandFloatSeeded(unsigned int *seed);
 extern u32 debrisseed;
 
 // FUNCTION: LEGOBATMAN 0x0055bc40
@@ -2856,8 +2842,6 @@ void DebrisReflectionOrientation(i32 handle, i16 x, i16 y, f32 plane,
 #define DEBRIS_GENERATOR_RADIAL_ROTOR 7 /* GenDebIndexRadialRotor */
 
 #define DEBRIS_DRAW_PANEL 4 /* timed by panelglobaltime */
-
-float NuRandFloatSeeded(unsigned int *seed);
 
 extern u32 debrisseed;
 

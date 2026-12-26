@@ -143,7 +143,6 @@ struct TbView {
   i32 visible;
 };
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 // GLOBAL: LEGOBATMAN 0x029f1a60
 static TbView *g_timeBarTable[16] = {0};
 extern i32 g_timeBarEngineColours[];

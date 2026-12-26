@@ -6,6 +6,7 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "nuvec4class.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
@@ -49,15 +50,6 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x004a3500
 static void NuVecSubInline(f32 *out, f32 *a, f32 *b);
-
-struct __declspec(align(16)) NUVEC4 {
-  f32 x, y, z, w;
-
-  NUVEC4() {}
-  NUVEC4(const nuvec_s &v);
-  f32 Length() const;
-  NUVEC4 operator-(const NUVEC4 &o) const;
-};
 
 // FUNCTION: LEGOBATMAN 0x004a3570
 NUVEC4::NUVEC4(const nuvec_s &v) {
@@ -519,7 +511,7 @@ struct Obj4a36c0 {
   u8 padb90[0xb94 - 0xb90];
   void *pb94; // 0xb94
   u8 padb98[0x112c - 0xb98];
-  void **pad; // 0x112c
+  nupad_s **pad; // 0x112c
   u8 pad1130[0x1158 - 0x1130];
   Obj4a36c0 *rider;          // 0x1158
   Obj4a36c0 *takeover_owner; // 0x115c
@@ -553,14 +545,12 @@ struct Obj4a36c0 {
 struct AILOCATOR_s;
 struct AISYS_s;
 struct WORLDINFO_s;
-struct Unk006be0e0Proc;
 struct Ai446990Sys;
 struct Unk486120View;
 struct Obj0040f450;
 struct Unk0062bf20;
 void Unk0062bf20_Init(Unk0062bf20 *p);
 void SetWeaponIn(struct GameObject_s *object);
-void NewBuzzFrames(void *pad, i32 frames, i32);
 i32 GetMaxHitPoints(struct GameObject_s *obj);
 struct World4a36c0 {
   u8 pad0[0x2bf8];
@@ -592,8 +582,8 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
             i32 blend_camera, i32 unused) {
   Obj4a36c0 *source = (Obj4a36c0 *)source_in;
   Obj4a36c0 *destination = (Obj4a36c0 *)destination_in;
-  void **source_pad;
-  void **destination_pad;
+  nupad_s **source_pad;
+  nupad_s **destination_pad;
   f32 source_keep_time;
   i32 source_hp;
   i32 destination_hp;
@@ -734,7 +724,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
     }
     if (takeover != 0) {
       void *script = destination->script;
-      if (AIScriptSetBaseScriptStateByName((Unk006be0e0Proc *)script,
+      if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)script,
                                            "JustBeenTakenOver") != 0) {
         AIScriptProcess((AISYS *)((World4a36c0 *)g_unk00960894)->ai_sys,
                         (APIOBJECT_s *)destination, (AIPACKET *)script,
@@ -949,7 +939,6 @@ struct Locator004a40f0 {
 };
 struct AILOCATOR_s;
 struct WORLDINFO_s;
-struct Unk006be0e0Proc;
 struct Ai446990Sys;
 void FUN_004b62e0(GameObject_s *obj);
 void FUN_00638420(char *obj, char *target);
@@ -1047,13 +1036,13 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
     if (rider->f24c != -1 || object->f24c != -1) {
       GameCam_Blend((GAMECAMERA_s *)g_unk0095f624, g_unk00851124, 0.0f, 1);
     }
-    if (AIScriptSetBaseScriptStateByName((Unk006be0e0Proc *)&rider->ai,
+    if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&rider->ai,
                                          "ReleasedTakeOver") != 0) {
       AIScriptProcess((AISYS *)((World004a40f0 *)g_unk00960894)->ai_sys,
                       (APIOBJECT_s *)rider, (AIPACKET *)&rider->ai,
                       (AISCRIPTPROCESS_s *)&rider->ai, g_unk00a95fe0);
     }
-    if (AIScriptSetBaseScriptStateByName((Unk006be0e0Proc *)&object->ai,
+    if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&object->ai,
                                          "ReleasedTakeOver") != 0) {
       AIScriptProcess((AISYS *)((World004a40f0 *)g_unk00960894)->ai_sys,
                       (APIOBJECT_s *)object, (AIPACKET *)&object->ai,
@@ -1109,7 +1098,6 @@ extern f32 g_unk008510a4;
 extern f32 g_unk008514cc;
 extern void *g_unk0095f624;
 void SetWeaponIn(struct GameObject_s *object);
-void NewBuzzFrames(struct nupad_s *pad, i32 frames, i32);
 
 // FUNCTION: LEGOBATMAN 0x004a4750
 i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32) {
@@ -1133,7 +1121,7 @@ i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32) {
   if (blend != 0) {
     GameCam_Blend((GAMECAMERA_s *)g_unk0095f624, g_unk008510a4, 0.0f, 1);
   }
-  NewBuzzFrames(**(void ***)(other + 0x112c), 2, 0);
+  NewBuzzFrames(**(nupad_s ***)(other + 0x112c), 2, 0);
   GameCam_Judder((GAMECAMERA_s *)g_unk0095f624, g_unk008514cc, 0, 0);
   return 1;
 }
@@ -1790,7 +1778,7 @@ extern TIMER_s g_unk00a9600c;
 extern void (*g_unk00ace074)(GameObject_s *obj);
 
 struct Tag4a5ac0Pad {
-  void *pad0; // 0x00
+  nupad_s *pad0; // 0x00
   u8 pad4[8 - 4];
   u32 buttons8; // 0x08
 };
@@ -1902,7 +1890,7 @@ void Tag_Check(GameObject_s *object) {
                 GameAudio_PlaySfx(0x32, &object->v80, 0, 0);
                 NewBuzzFrames(object->p112c->pad0, 2, 0);
                 if (AIScriptSetBaseScriptStateByName(
-                        (Unk006be0e0Proc *)to->ai290, "MapRunAway")) {
+                        (AISCRIPTPROCESS_s *)to->ai290, "MapRunAway")) {
                   AIScriptProcess(
                       (AISYS *)*(void **)((u8 *)g_unk00960894 + 0x2bf8),
                       (APIOBJECT_s *)to, (AIPACKET *)to->ai290,

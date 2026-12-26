@@ -9,6 +9,8 @@
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "unk_004091a0_api.h"
+#include "pc/d3dCore.h"
+#include "../nu2api/nu3d/pc/effectsurface.h"
 
 // FUNCTION: LEGOBATMAN 0x00529c30
 void NudxFw_ReleaseThumbnailScreenshotData() {
@@ -22,18 +24,14 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
 struct CNuConsole {
   void FUN_0052e540();
 };
-struct CD3DCore {
-  void FUN_0052c160();
-};
 extern CNuConsole g_nuConsole;
-extern CD3DCore g_d3dCoreGrab;
 
 // FUNCTION: LEGOBATMAN 0x00529c60
 void PcDestroyPlatform(void) {
   g_nuConsole.FUN_0052e540();
   d3dInput.Release();
   FUN_00528eb0(0);
-  g_d3dCoreGrab.FUN_0052c160();
+  d3dCore.FUN_0052c160();
 }
 
 struct CoreView2 {
@@ -44,9 +42,6 @@ struct Unk529c90Obj {
   virtual void v1();
   virtual void v2();
   virtual void m3(int a, int b);
-};
-struct PC_EFFECT_SURFACE {
-  static void RestoreResources();
 };
 extern Unk529c90Obj *g_unk029f3e18;
 extern int g_unk029f3f74;
@@ -65,7 +60,7 @@ void FUN_006f6d20();
 
 // FUNCTION: LEGOBATMAN 0x00529c90
 void FUN_00529c90(int mode) {
-  ((CoreView2 *)&g_d3dCoreGrab)->FUN_0052d030();
+  ((CoreView2 *)&d3dCore)->FUN_0052d030();
   if (mode != 0) {
     FUN_006ff9c0();
   }

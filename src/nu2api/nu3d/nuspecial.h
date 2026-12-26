@@ -8,6 +8,7 @@
 #include "../numath/numath.h"
 #include "nuhspecial.h"
 
+struct numtl_s;
 struct NUGSPLINE;
 
 struct nuinstanim_s {
@@ -54,7 +55,7 @@ struct nuspecial_s {
 // Per-object bounds (saga NuSpecialLegacyObjectBoundsLayout).
 struct numtllink_s {
   numtllink_s *next; // 0x00
-  void *material;    // 0x04
+  numtl_s *material; // 0x04
 };
 
 struct nugobject_s {
@@ -130,7 +131,7 @@ struct nudisplaylist_s {
   unsigned char pad0[0x48];
   unsigned char *visibility_flags; // 0x48, per instance, bit 0 = visible
   unsigned char pad4c[0x50 - 0x4c];
-  void **mtls; // 0x50
+  numtl_s **mtls; // 0x50
   unsigned char pad54[0x6c - 0x54];
   int nspecials;              // 0x6c
   NUDISPLAYSPECIAL *specials; // 0x70

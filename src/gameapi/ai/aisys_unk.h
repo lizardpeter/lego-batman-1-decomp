@@ -9,7 +9,33 @@
 
 struct AISYS_s;
 struct AISCRIPT_s;
-struct AIPATH_s;
+struct AIPATHCNXIDX_s;
+
+struct AIPATHNODE_s { // size 0x5c
+  char *name;         // 0x00
+  nuvec_s pos;        // 0x04
+  u8 index;           // 0x10
+  u8 pad11[0x28 - 0x11];
+  u8 connection_count; // 0x28
+  u8 pad29;
+  u8 on_platform; // 0x2a
+  u8 pad2b[0x34 - 0x2b];
+  AIPATHCNXIDX_s **connections; // 0x34
+  u8 pad38[0x40 - 0x38];
+  nuhspecial_s platform; // 0x40
+  nuvec_s platform_pos;  // 0x4c, pos in the platform's space
+  u8 pad58[0x5c - 0x58];
+};
+
+struct AIPATH_s {
+  char name[0x10]; // 0x00
+  u8 node_count;   // 0x10
+  u8 pad11[0x7c - 0x11];
+  AIPATHNODE_s *nodes; // 0x7c
+  u8 pad80[4];
+  i8 **reachable; // 0x84, [from][to] != -1 when a route exists
+};
+
 struct AIPATHCNX_s;
 struct APIOBJECT_s;
 struct AISCRIPTPROCESS_s;
@@ -73,8 +99,8 @@ struct AIPACKET_s {
   u8 group_row;            // 0x14a
   u8 pad14b[0x14c - 0x14b];
   nuvec_s pos14c;                 // 0x14c, Action_SetLocator nearest origin
-  struct AIPATHSET_s *path_set;   // 0x158
-  struct AIPATHNODE_s *path_node; // 0x15c, node byte 0x10 = index
+  AIPATH_s *path_set;             // 0x158
+  AIPATHNODE_s *path_node;        // 0x15c, node byte 0x10 = index
   u8 pad160[0x174 - 0x160];
   nuvec_s last_path_position; // 0x174, AIMoveInstruction target
   u8 pad180[0x184 - 0x180];
@@ -230,6 +256,7 @@ typedef struct AISCRIPTPROCESS_s {
     u8 unknown_b0;
     u8 creature_set;
   }; // 0xb4
+  u8 flags_b5;    // 0xb5
   u16 unknown_b2; // 0xb6
 
   u8 interrupt_priority;

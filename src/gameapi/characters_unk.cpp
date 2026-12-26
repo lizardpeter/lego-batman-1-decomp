@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -317,7 +318,6 @@ NUGSCN *IconScene_FindById(i32 id) {
   return IconScene[id];
 }
 
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 plane);
 char *LevelObject_FindNameFromIndex(i32 index);
 
 typedef struct ICONLISTENT_s {
@@ -730,43 +730,24 @@ struct HOSEOBJ_s {
   f32 hose_width;                 // 0x11d4
 };
 
-struct HOSEMTL_s {
-  u8 pad0[0x40];
-  u32 attrib_lo : 4; // 0x40
-  u32 attrib_4 : 8;
-  u32 alpha_mode : 2; // 0x40 bits 12-13
-  u32 attrib_14 : 2;  // 0x40 bits 14-15
-  u32 attrib_hi : 16;
-  u8 pad44[0x54 - 0x44];
-  f32 r; // 0x54
-  f32 g; // 0x58
-  f32 b; // 0x5c
-  u8 pad60[0x70 - 0x60];
-  f32 alpha; // 0x70
-  u16 tid;   // 0x74
-};
-
 // GLOBAL: LEGOBATMAN 0x00acb814
-extern HOSEMTL_s *g_hoseMtl;
+extern NUMTL *g_hoseMtl;
 // GLOBAL: LEGOBATMAN 0x00acb818
-extern HOSEMTL_s *g_hoseMtlTextured;
+extern NUMTL *g_hoseMtlTextured;
 // GLOBAL: LEGOBATMAN 0x00963fb4
 extern i32 g_hoseUseCharTexture;
-
-void NuMtlUpdate(HOSEMTL_s *mtl);
-HOSEMTL_s *NuMtlCreate(i32 count);
 
 // same as the Mac's initHose
 // FUNCTION: LEGOBATMAN 0x006200e0
 void initHose() {
   g_hoseMtl = NuMtlCreate(1);
-  g_hoseMtl->r = 1.0f;
-  g_hoseMtl->g = 1.0f;
-  g_hoseMtl->b = 1.0f;
-  g_hoseMtl->alpha_mode = 2;
-  g_hoseMtl->attrib_14 = 0;
-  g_hoseMtl->alpha = 1.0f;
-  g_hoseMtl->attrib_lo = 0;
+  g_hoseMtl->diffuse_r = 1.0f;
+  g_hoseMtl->diffuse_g = 1.0f;
+  g_hoseMtl->diffuse_b = 1.0f;
+  g_hoseMtl->attribs.cull_mode = 2;
+  g_hoseMtl->attribs.z_mode = 0;
+  g_hoseMtl->opacity = 1.0f;
+  g_hoseMtl->attribs.alpha_mode = 0;
   NuMtlUpdate(g_hoseMtl);
   g_hoseMtlTextured = NuMtlCreate(1);
 }
@@ -776,7 +757,7 @@ extern f32 g_unk00851084;
 extern f32 g_unk00963fb0;
 
 // FUNCTION: LEGOBATMAN 0x00620160
-void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, HOSEMTL_s *mtl, f32 width) {
+void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, NUMTL *mtl, f32 width) {
   nuvec_s in[4];
   __declspec(align(16)) f32 out[4][4];
   i8 *loc;
@@ -814,13 +795,13 @@ void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, HOSEMTL_s *mtl, f32 width) {
 // FUNCTION: LEGOBATMAN 0x00620370
 void DrawHose(GameObject_s *object) {
   HOSEOBJ_s *obj = (HOSEOBJ_s *)object;
-  HOSEMTL_s *mtl = g_hoseMtl;
+  NUMTL *mtl = g_hoseMtl;
   if (obj != 0 && obj->p54->data->hose_locator != 0xff) {
     for (i32 i = 0; g_hoseUseCharTexture != 0 && i < obj->p50->parts->count;
          i++) {
       HOSEPART_s *part = obj->p50->parts->parts[i];
       if (part->type == 5) {
-        g_hoseMtlTextured->tid = part->tid;
+        g_hoseMtlTextured->tex_id = part->tid;
         NuMtlUpdate(g_hoseMtlTextured);
         mtl = g_hoseMtlTextured;
       }

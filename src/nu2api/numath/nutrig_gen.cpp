@@ -8,6 +8,7 @@
 #include "./nutrig_unk.h"
 #include <float.h>
 #include <math.h>
+#include "../nucore/numem_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0068f4c0
@@ -314,7 +315,6 @@ void NuAng2AltSol(NUANG *out_x, NUANG *out_y, NUANG *out_z, NUANG x, NUANG y,
   *out_z = z + 0x8000;
 }
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 static int NuExp10FirstTime = 1;
 static f32 *NuExp10Table;
 

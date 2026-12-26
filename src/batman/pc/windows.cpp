@@ -11,14 +11,15 @@
 
 #include <dbt.h>
 
+#include "../../nu2api/nu3d/numtl.h"
 #include "../../nu2api/nu3d/numtl_unk_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nuvp_unk_api.h"
 #include "../unk_004aed90_api.h"
 #include "../unk_005262c0_api.h"
-
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
+#include "d3dCore.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
 
 struct CURSORTEX_s {
   u8 pad0[0x74];
@@ -27,36 +28,12 @@ struct CURSORTEX_s {
   u8 pad7c[0x80 - 0x7c];
 };
 
-struct CURSORMTL_s {
-  u8 pad0[0x40];
-  u32 filter_mode : 4; // 0x40
-  u32 alpha_mode : 2;
-  u32 attrib6 : 2;
-  u32 attrib8 : 2;
-  u32 attrib10 : 2;
-  u32 attrib12 : 2;
-  u32 z_mode : 2;
-  u32 attrib16 : 2;
-  u32 attrib18 : 1;
-  u32 attrib19 : 13;
-  u8 pad44[0x54 - 0x44];
-  f32 f54; // 0x54
-  f32 f58; // 0x58
-  f32 f5c; // 0x5c
-  u8 pad60[0x70 - 0x60];
-  f32 f70; // 0x70
-  u16 tid; // 0x74
-};
-
 // GLOBAL: LEGOBATMAN 0x0094d3c8
 extern i32 g_mouseCursorTid; // -1 until created
 // GLOBAL: LEGOBATMAN 0x0094c320
 extern u8 g_mouseCursorBits[0x1080];
 // GLOBAL: LEGOBATMAN 0x009d1368
-extern CURSORMTL_s *g_mouseCursorMtl;
-
-CURSORMTL_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(CURSORMTL_s *mtl);
+extern NUMTL *g_mouseCursorMtl;
 
 // FUNCTION: LEGOBATMAN 0x00527d60
 void PCCreateMouseCursorMaterial() {
@@ -68,15 +45,15 @@ void PCCreateMouseCursorMaterial() {
     g_mouseCursorTid = NuTexCreateNative((nunativetex_s *)tex);
   }
   g_mouseCursorMtl = NuMtlCreate(1);
-  g_mouseCursorMtl->f54 = 1.0f;
-  g_mouseCursorMtl->f58 = 1.0f;
-  g_mouseCursorMtl->f5c = 1.0f;
-  g_mouseCursorMtl->attrib12 = 2;
-  g_mouseCursorMtl->z_mode = 3;
-  g_mouseCursorMtl->f70 = 1.0f;
-  g_mouseCursorMtl->filter_mode = 1;
-  g_mouseCursorMtl->attrib18 = 1;
-  g_mouseCursorMtl->tid = g_mouseCursorTid;
+  g_mouseCursorMtl->diffuse_r = 1.0f;
+  g_mouseCursorMtl->diffuse_g = 1.0f;
+  g_mouseCursorMtl->diffuse_b = 1.0f;
+  g_mouseCursorMtl->attribs.cull_mode = 2;
+  g_mouseCursorMtl->attribs.z_mode = 3;
+  g_mouseCursorMtl->opacity = 1.0f;
+  g_mouseCursorMtl->attribs.alpha_mode = 1;
+  g_mouseCursorMtl->attribs.vertex_colour = 1;
+  g_mouseCursorMtl->tex_id = g_mouseCursorTid;
   NuMtlUpdate(g_mouseCursorMtl);
 }
 
@@ -331,12 +308,6 @@ i32 NuPCCreateWindowFromHWnd(HWND hwnd, i32 show);
 extern WNDCLASSEXA g_pcWindowClass;
 // GLOBAL: LEGOBATMAN 0x009d1184
 extern MSG g_pcWindowMessage;
-// GLOBAL: LEGOBATMAN 0x009d0a30
-extern i32 g_unk009d0a30;
-// GLOBAL: LEGOBATMAN 0x009d0ed8
-extern i32 g_unk009d0ed8;
-// GLOBAL: LEGOBATMAN 0x009d0edc
-extern i32 g_unk009d0edc;
 // GLOBAL: LEGOBATMAN 0x0094c05c
 extern i32 g_unk0094c05c;
 // GLOBAL: LEGOBATMAN 0x0094c060
@@ -365,17 +336,18 @@ i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
     MessageBoxA(0, "Window Registration Failed!", "Error!", MB_ICONWARNING);
     return 0;
   }
-  u32 style = g_unk009d0a30 == 1 ? WS_OVERLAPPEDWINDOW : WS_POPUP | WS_VISIBLE;
+  u32 style =
+      d3dCore.pp.Windowed == 1 ? WS_OVERLAPPEDWINDOW : WS_POPUP | WS_VISIBLE;
   RECT rect;
   rect.left = g_unk0094c05c;
   rect.top = g_unk0094c060;
   i32 width = g_unk0094c054;
   i32 height = g_unk0094c058;
   if (rect.left < 0) {
-    rect.left = (u32)(g_unk009d0ed8 - width) >> 1;
+    rect.left = (u32)(d3dCore.desktop_mode.Width - width) >> 1;
   }
   if (rect.top < 0) {
-    rect.top = (u32)(g_unk009d0edc - height) >> 1;
+    rect.top = (u32)(d3dCore.desktop_mode.Height - height) >> 1;
   }
   rect.right = rect.left + width;
   rect.bottom = rect.top + height;

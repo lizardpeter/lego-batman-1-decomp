@@ -884,8 +884,6 @@ void GizObstacleUpdate_NoTrigger(GIZOBSTACLE *obstacle) {
   }
 }
 
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 unk);
-
 // FUNCTION: LEGOBATMAN 0x005b8350
 void Unk_005b8350(void) {}
 

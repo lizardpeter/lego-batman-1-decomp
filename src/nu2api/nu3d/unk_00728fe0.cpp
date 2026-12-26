@@ -13,13 +13,11 @@
 #include "numainfilter_gen_unk_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
+#include "../../batman/pc/d3dCore.h"
+#include "nutex.h"
+#include "pc/effectsurface.h"
 
-struct nueffecttex_s;
 struct nushaderprogram_s;
-struct UnkGraphicsRenderTexture;
-struct UnkRenderTexFilter;
-struct UnkRenderTexWrap;
-struct PCEffectTexView;
 struct Unk006fe540Shaders {
   void *vertex;
   void *pixel;
@@ -33,8 +31,6 @@ extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count);
 extern "C" void PCDeviceSetVertexShader(void *shader);
 extern "C" void PCDeviceSetPixelShader(void *shader);
-u32 *PCGraphicsEffectTextureSampler(UnkGraphicsRenderTexture *texture);
-void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
 void FUN_006f49e0(i32 mode);
 void FUN_006e84b0();
 void FUN_006e84a0();
@@ -50,20 +46,6 @@ extern void *g_nutex_029dcbf0;
 extern f32 g_unk009a22e0;
 // GLOBAL: LEGOBATMAN 0x009a779c
 extern f32 g_unk009a779c;
-// GLOBAL: LEGOBATMAN 0x009d0fc0
-extern UnkGraphicsRenderTexture *g_unk009d0fc0;
-// GLOBAL: LEGOBATMAN 0x029dcc0c
-extern UnkGraphicsRenderTexture *g_unk029dcc0c;
-// GLOBAL: LEGOBATMAN 0x009d0fbc
-extern UnkGraphicsRenderTexture *g_unk009d0fbc;
-// GLOBAL: LEGOBATMAN 0x009d0fc8
-extern UnkGraphicsRenderTexture *g_unk009d0fc8;
-// GLOBAL: LEGOBATMAN 0x009d0ff8
-extern UnkGraphicsRenderTexture *g_unk009d0ff8;
-// GLOBAL: LEGOBATMAN 0x00b09808
-extern i32 g_unk00b09808[][2];
-// GLOBAL: LEGOBATMAN 0x029dcc24
-extern i32 g_unk029dcc24;
 // GLOBAL: LEGOBATMAN 0x029f3e2c
 extern nushaderprogram_s *g_unk029f3e2c;
 
@@ -87,16 +69,15 @@ static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
   }
 }
 
-static __forceinline void BindEffectTexture(UnkGraphicsRenderTexture *texture,
-                                            u32 stage) {
+static __forceinline void BindEffectTexture(nueffecttex_s *texture, u32 stage) {
   if (texture != 0) {
     u32 *s = PCGraphicsEffectTextureSampler(texture);
-    if (g_unk00b09808[stage][0] != (i32)s[0] ||
-        g_unk00b09808[stage][1] != (i32)s[1]) {
+    if (PCDeviceSamplerInvalidation[stage][0] != s[0] ||
+        PCDeviceSamplerInvalidation[stage][1] != s[1]) {
       PCGraphicsSetSamplerTuple(stage, PCGraphicsEffectTextureSampler(texture));
     }
   }
-  PCGraphicsBindEffectTexture((PCEffectTexView *)texture, stage);
+  PCGraphicsBindEffectTexture(texture, stage);
 }
 
 struct NuFramebuffer;
@@ -149,7 +130,7 @@ struct NuMotionFilterGen {
 };
 
 struct NuProxyAttachment {
-  UnkGraphicsRenderTexture *texture; // 0x00
+  nueffecttex_s *texture;            // 0x00
   i32 kind;                          // 0x04
   bool enabled;                      // 0x08
   bool resolved;                     // 0x09
@@ -199,8 +180,8 @@ struct NuMainFilterGen : NuPostFilterGen {
   virtual void initResources();
   virtual void destroyResources();
   virtual void render();
-  void preprocessBlurTextures(nueffecttex_s *color, UnkRenderTexFilter *normal);
-  void preprocessDofMotionBlur(UnkGraphicsRenderTexture *depth);
+  void preprocessBlurTextures(nueffecttex_s *color, nueffecttex_s *normal);
+  void preprocessDofMotionBlur(nueffecttex_s *depth);
 
   Unk006fe540Shaders *programs[14]; // 0x0c
   u8 pad44[0x54 - 0x44];
@@ -214,9 +195,9 @@ struct NuMainFilterGen : NuPostFilterGen {
   bool motion_blur_enabled;                     // 0x56
   u8 u57;                                       // 0x57
   i32 active_filter_count;                      // 0x58
-  UnkGraphicsRenderTexture *blur_texture;       // 0x5c
-  UnkGraphicsRenderTexture *downsample_texture; // 0x60
-  UnkGraphicsRenderTexture *texture64;          // 0x64
+  nueffecttex_s *blur_texture;                  // 0x5c
+  nueffecttex_s *downsample_texture;            // 0x60
+  nueffecttex_s *texture64;                     // 0x64
   i32 texture64_size;                           // 0x68
   u32 texture64_levels;                         // 0x6c
   f32 f70;                                      // 0x70, saga's blur_gain
@@ -274,13 +255,13 @@ static inline void NuVec4Normalise(NUVEC4 *out, NUVEC4 *v) {
 // FUNCTION: LEGOBATMAN 0x007289d0
 void NuMainFilterGen::render() {
   i32 mode = g_unk029dcc24;
-  UnkGraphicsRenderTexture *color = g_unk009d0fbc;
-  UnkGraphicsRenderTexture *normal = g_unk009d0fc0;
-  UnkGraphicsRenderTexture *depth =
-      g_unk009d0ff8 != 0 ? g_unk009d0ff8 : g_unk009d0fc8;
+  nueffecttex_s *color = d3dCore.render_textures[0];
+  nueffecttex_s *normal = d3dCore.render_textures[1];
+  nueffecttex_s *depth = d3dCore.depth_texture != 0
+                             ? d3dCore.depth_texture
+                             : d3dCore.render_textures[3];
   if (bloom_enabled || dof_enabled) {
-    preprocessBlurTextures((nueffecttex_s *)color,
-                           (UnkRenderTexFilter *)normal);
+    preprocessBlurTextures(color, normal);
   }
   if (dof_enabled || motion_blur_enabled) {
     preprocessDofMotionBlur(depth);
@@ -331,10 +312,8 @@ void NuMainFilterGen::render() {
                      0.0f};
     PCDeviceSetVertexShaderConstantsF(0x80, params, 1);
     PCDeviceSetVertexShaderConstantsF(0x81, jitter, 1);
-    PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)blur_texture,
-                                           2, 2, 2);
-    PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)blur_texture, 2,
-                                         2);
+    PCGraphicsEffectTextureSetFilterFields(blur_texture, 2, 2, 2);
+    PCGraphicsEffectTextureSetWrapFields(blur_texture, 2, 2);
     PCGraphicsEffectTextureSetLowNibbles(blur_texture, 0, 13);
     BindEffectTexture(blur_texture, 1);
   }
@@ -370,29 +349,24 @@ void NuMainFilterGen::render() {
       direction.w = bloom->direction_bias;
       PCDeviceSetVertexShaderConstantsF(0x8a, &direction.x, 1);
     }
-    PCGraphicsEffectTextureSetFilterFields(
-        (UnkRenderTexFilter *)downsample_texture, 2, 2, 0);
-    PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)downsample_texture,
-                                         2, 2);
+    PCGraphicsEffectTextureSetFilterFields(downsample_texture, 2, 2, 0);
+    PCGraphicsEffectTextureSetWrapFields(downsample_texture, 2, 2);
     BindEffectTexture(downsample_texture, 3);
   }
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)color, 2, 2, 0);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)color, 2, 2);
+  PCGraphicsEffectTextureSetFilterFields(color, 2, 2, 0);
+  PCGraphicsEffectTextureSetWrapFields(color, 2, 2);
   BindEffectTexture(color, 0);
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)texture64, 2, 2,
-                                         2);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)texture64, 2, 2);
+  PCGraphicsEffectTextureSetFilterFields(texture64, 2, 2, 2);
+  PCGraphicsEffectTextureSetWrapFields(texture64, 2, 2);
   PCGraphicsEffectTextureSetLowNibbles(texture64, 0, texture64_levels);
   BindEffectTexture(texture64, 4);
   if (normal != 0) {
-    PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)normal, 2, 2,
-                                           0);
-    PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)normal, 2, 2);
+    PCGraphicsEffectTextureSetFilterFields(normal, 2, 2, 0);
+    PCGraphicsEffectTextureSetWrapFields(normal, 2, 2);
     BindEffectTexture(g_unk029dcc0c, 5);
   }
   if (depth != 0) {
-    PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)depth, 1, 1,
-                                           0);
+    PCGraphicsEffectTextureSetFilterFields(depth, 1, 1, 0);
     BindEffectTexture(depth, 2);
   }
   if (mode != 3) {
@@ -440,10 +414,10 @@ void NuMotionFilterGen::render() {
     ((void (*)(i32, i32))Unk_006e5f60)(velocity->kind, velocity->enabled);
     velocity->resolved = true;
   }
-  UnkGraphicsRenderTexture *color_texture = color->texture;
-  UnkGraphicsRenderTexture *velocity_texture = velocity->texture;
-  UnkGraphicsRenderTexture *destination =
-      ((UnkGraphicsRenderTexture * (*)(NuFramebuffer *, i32, i32, i32))
+  nueffecttex_s *color_texture = color->texture;
+  nueffecttex_s *velocity_texture = velocity->texture;
+  nueffecttex_s *destination =
+      ((nueffecttex_s * (*)(NuFramebuffer *, i32, i32, i32))
            Unk_006e5eb0)(output, 0, 0, 0);
   Nu3dSetShaders(programs[0]);
   f32 ratio = maximum / scale;
@@ -460,14 +434,11 @@ void NuMotionFilterGen::render() {
   params[3] = params[2] = 0.0f;
   PCDeviceSetPixelShaderConstantsF(0x8a, params, 1);
   PCDeviceSetPixelShaderConstantsF(0x8b, &weights[0][0], 7);
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)color_texture, 2,
-                                         2, 2);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)color_texture, 2, 2);
+  PCGraphicsEffectTextureSetFilterFields(color_texture, 2, 2, 2);
+  PCGraphicsEffectTextureSetWrapFields(color_texture, 2, 2);
   BindEffectTexture(color_texture, 0);
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)velocity_texture,
-                                         2, 2, 0);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)velocity_texture, 2,
-                                       2);
+  PCGraphicsEffectTextureSetFilterFields(velocity_texture, 2, 2, 0);
+  PCGraphicsEffectTextureSetWrapFields(velocity_texture, 2, 2);
   BindEffectTexture(velocity_texture, 2);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
@@ -485,8 +456,6 @@ void NuMotionFilterGen::render() {
 
 // The platform filters derived from the *Gen classes, constructed here with
 // their Gen constructors inlined.
-
-struct nueffecttex_s;
 
 struct NuMotionAccumFilterGen : NuPostFilterGen {
   NuMotionAccumFilterGen() {
@@ -588,7 +557,7 @@ struct NuSpeedBlurFilterGen : NuPostFilterGen {
   virtual void destroyTextureResources();
 
   u8 pad0c[0x14 - 0xc];
-  UnkGraphicsRenderTexture *texture; // 0x14
+  nueffecttex_s *texture;            // 0x14
   struct NuSpeedBlurCam *cam;        // 0x18
   NUVEC4 computeBlurVec();
 };
@@ -636,12 +605,6 @@ struct NuDeferredFilter : NuDeferredFilterGen {
   virtual void initResources();
   virtual void initTextureResources(i32 width, i32 height);
   virtual void template_blurLuminanceMap();
-};
-
-struct PC_EFFECT_SURFACE {
-  char pad[0x1c];
-  PC_EFFECT_SURFACE();
-  ~PC_EFFECT_SURFACE();
 };
 
 struct Unk7293f0Base {
@@ -761,14 +724,6 @@ f32 NuPostEffectTiming(i32 *last_frame) {
   return 0.0f;
 }
 
-struct GraphicsRenderTexture {
-  char pad0[0x38];
-};
-struct PcEffectTextureInfo;
-struct Unk006f4a80Tex;
-extern "C" void PCGraphicsEffectTextureDimensions(PcEffectTextureInfo *info,
-                                                  u16 shift, i32 *width,
-                                                  i32 *height);
 extern "C" void PostGaussianKernel(i32 width, i32 height, f32 *taps, f32 scale);
 void NuTexSetViewport(int x, int y, int w, int h);
 
@@ -779,14 +734,13 @@ extern f32 g_unk02a10c60;
 
 // from saga-pc nu2api/nu3d_includes.cpp (PostBlurGaussianChain)
 // FUNCTION: LEGOBATMAN 0x007296c0
-extern "C" void PostBlurGaussianChain(GraphicsRenderTexture *source,
-                                      i32 source_lod,
-                                      GraphicsRenderTexture *textures,
-                                      i32 first_lod, i32 iterations, i32 levels,
+extern "C" void PostBlurGaussianChain(nueffecttex_s *source, i32 source_lod,
+                                      nueffecttex_s *textures, i32 first_lod,
+                                      i32 iterations, i32 levels,
                                       bool mip_chain) {
   Nu3dSetShaders(g_unk029f3e44);
   for (i32 lod = 0; lod < levels; ++lod) {
-    GraphicsRenderTexture *input;
+    nueffecttex_s *input;
     i32 input_lod;
     if (lod == 0) {
       input = source;
@@ -795,8 +749,7 @@ extern "C" void PostBlurGaussianChain(GraphicsRenderTexture *source,
       input = mip_chain ? textures : &textures[first_lod + lod - 1];
       input_lod = mip_chain ? first_lod + lod - 1 : 0;
     }
-    GraphicsRenderTexture *output =
-        mip_chain ? textures : &textures[first_lod + lod];
+    nueffecttex_s *output = mip_chain ? textures : &textures[first_lod + lod];
     i32 output_lod = mip_chain ? first_lod + lod : 0;
     for (i32 pass = 0; pass < iterations; ++pass) {
       i32 width;
@@ -804,27 +757,22 @@ extern "C" void PostBlurGaussianChain(GraphicsRenderTexture *source,
       i32 output_width;
       i32 output_height;
       __declspec(align(16)) NUVEC4 taps[13];
-      PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)input, input_lod,
-                                        &width, &height);
-      PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)output,
-                                        output_lod, &output_width,
+      PCGraphicsEffectTextureDimensions(input, input_lod, &width, &height);
+      PCGraphicsEffectTextureDimensions(output, output_lod, &output_width,
                                         &output_height);
       PostGaussianKernel(width, height, &taps[0].x, 1.0f);
       f32 bias[4] = {1.0f, 1.0f, g_unk02a10c60 / (f32)width,
                      g_unk02a10c60 / (f32)height};
-      FUN_006f4a80((Unk006f4a80Tex *)output, 0, output_lod);
+      FUN_006f4a80(output, 0, output_lod);
       NuTexSetViewport(0, 0, output_width, output_height);
-      PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)input, 2, 2);
+      PCGraphicsEffectTextureSetWrapFields(input, 2, 2);
       if (width <= output_width && height <= output_height) {
-        PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)input, 1,
-                                               1, 1);
+        PCGraphicsEffectTextureSetFilterFields(input, 1, 1, 1);
       } else {
-        PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)input, 2,
-                                               2, 1);
+        PCGraphicsEffectTextureSetFilterFields(input, 2, 2, 1);
       }
-      PCGraphicsEffectTextureSetLowNibbles((UnkGraphicsRenderTexture *)input,
-                                           input_lod, input_lod);
-      BindEffectTexture((UnkGraphicsRenderTexture *)input, 0);
+      PCGraphicsEffectTextureSetLowNibbles(input, input_lod, input_lod);
+      BindEffectTexture(input, 0);
       PCDeviceSetVertexShaderConstantsF(0xa0, &taps[0].x, 13);
       PCDeviceSetVertexShaderConstantsF(0xad, bias, 1);
       FUN_006e84a0();
@@ -850,13 +798,13 @@ struct __declspec(align(16)) NuSpeedBlurConstants {
 // FUNCTION: LEGOBATMAN 0x007298d0
 void NuSpeedBlurFilter::render() {
   i32 mode = g_unk029dcc24;
-  UnkGraphicsRenderTexture *color = g_unk009d0fbc;
-  UnkGraphicsRenderTexture *depth =
-      g_unk009d0ff8 != 0 ? g_unk009d0ff8 : g_unk009d0fc8;
+  nueffecttex_s *color = d3dCore.render_textures[0];
+  nueffecttex_s *depth = d3dCore.depth_texture != 0
+                             ? d3dCore.depth_texture
+                             : d3dCore.render_textures[3];
   NuSpeedBlurConstants values(this);
   if (texture != 0) {
-    NuPostFilter::copy((nueffecttex_s *)texture, 0, (nueffecttex_s *)color, 0,
-                       g_unk029f3e2c, 0);
+    NuPostFilter::copy(texture, 0, color, 0, g_unk029f3e2c, 0);
   }
   Unk006fe540Shaders *shaders = (Unk006fe540Shaders *)program;
   PCDeviceSetRenderState(0x16, 1);
@@ -866,12 +814,12 @@ void NuSpeedBlurFilter::render() {
   PCDeviceSetRenderState(0x34, 0);
   Nu3dSetShaders(shaders);
   PCDeviceSetVertexShaderConstantsF(0x80, &values.zero, 2);
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)color, 2, 2, 1);
+  PCGraphicsEffectTextureSetFilterFields(color, 2, 2, 1);
   PCGraphicsEffectTextureSetLowNibbles(color, 0, 2);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)color, 2, 2);
+  PCGraphicsEffectTextureSetWrapFields(color, 2, 2);
   BindEffectTexture(color, 0);
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)depth, 2, 2, 1);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)depth, 2, 2);
+  PCGraphicsEffectTextureSetFilterFields(depth, 2, 2, 1);
+  PCGraphicsEffectTextureSetWrapFields(depth, 2, 2);
   BindEffectTexture(depth, 4);
   BindEffectTexture(texture != 0 ? texture : color, 9);
   FUN_006f49e0(mode);

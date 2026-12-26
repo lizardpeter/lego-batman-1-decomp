@@ -165,8 +165,6 @@ extern const f32 g_unk0085158c;
 extern const f32 g_unk008514cc;
 extern const f64 g_unk008510a8;
 extern GameObject_s *Player[8];
-void GameCam_NewShake(struct GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
 void GameCam_HitJudder(void);
 
 // FUNCTION: LEGOBATMAN 0x00664e00

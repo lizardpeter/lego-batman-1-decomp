@@ -17,8 +17,6 @@
 
 // --- NuSysDir ---------------------------------------------------------------
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // One NuSysDirRead result. Times are local, one byte per field.
 struct NUSYSDIRTIME_s {
   u8 second; // 0x0

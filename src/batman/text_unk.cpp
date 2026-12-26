@@ -23,6 +23,8 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "levels_unk_api.h"
 #include "unk_004dbbc0_api.h"
+#include "pc/d3dCore.h"
+#include "../nu2api/nucore/numem_unk_api.h"
 
 extern char **TTab;
 
@@ -68,17 +70,11 @@ u8 Unk_00408770_s::Get() { return value; }
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 g_unk0094c070;
 
-struct PC_DEVICE_BACKEND {
-  u8 unk_00[0x62c];
-  u32 aspect_mode; // 0x62c
-  u32 GetAspectMode();
-};
-
 // FUNCTION: LEGOBATMAN 0x00408780
-u32 PC_DEVICE_BACKEND::GetAspectMode() {
+u32 CD3DCore::GetAspectMode() {
   u32 mode = g_unk0094c070;
   if (mode == 3)
-    mode = aspect_mode;
+    mode = aspect_mode2;
   return mode;
 }
 
@@ -90,7 +86,6 @@ extern VARIPTR g_unk00a958a0;
 extern VARIPTR g_unk00a9589c;
 // GLOBAL: LEGOBATMAN 0x00a958d8
 extern VARIPTR g_unk00a958d8;
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
 // from saga-pc legogame/pcbatman.cpp
 // FUNCTION: LEGOBATMAN 0x004087e0
@@ -136,7 +131,6 @@ i32 PcInputCommandAllowed(i32 port, i32 command) {
   return 1;
 }
 extern "C" char __ImageBase;
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...);
 extern "C" void InitPadDescriptors(const u16 *first, const u16 *second,
                                    const u16 *third, const u16 *fourth,
@@ -179,8 +173,8 @@ void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
 
 extern VARIPTR g_unk00a958a8;
 extern char g_unk009be490[];
-extern i32 *g_unk00a96384;
-extern i32 g_unk00a97b88[];
+// GLOBAL: LEGOBATMAN 0x00a97b88
+extern nupad_s *g_unk00a97b88[];
 extern char g_unk008511c0[];
 extern i32 g_unk009be48c;
 extern i32 g_unk00a96070;
@@ -191,7 +185,6 @@ extern i32 g_unk009be59c;
 extern i32 g_unk0093555c;
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern Unk408900Settings g_PCSettings;
-extern i32 g_unk009d0efc;
 extern Unk408900Game *g_unk009c59cc;
 extern char *g_unk00940ef4;
 extern char g_unk00940ef8[];
@@ -210,7 +203,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   NuFileSetAppDirectory(g_unk009be490);
   NuFileSetAppDirectory(g_unk009be490);
   Unk_006f11e0(1.0f, 0.5f, 0);
-  g_unk00a96384 = g_unk00a97b88;
+  Game_NuPad = g_unk00a97b88;
   i16 first[] = {0x1e, 0x20, 0x11, 0x1f, -1,   -1,   -1,   -1, -1,
                  -1,   0x1d, 0x39, 0x25, 0x24, 0x16, 0x23, -1, -1,
                  -1,   0x1c, -1,   -1,   -1,   -1,   -1};
@@ -226,8 +219,8 @@ extern "C" void InitOnce(i32 argc, char **argv) {
                  "game.dat", 8, &__ImageBase, 0x12, g_unk00a96070 ? 8 : 0, 0x21,
                  0x200, g_unk00a96070 ? 0x100 : 0xe0, 0x1a, 0x602, 0x15, 1, 5,
                  &g_unk009be594, g_unk00a28b4c ? 0x1c : 0xa, 0, 0x640, 0, 0,
-                 0xb, 5, 0x1fff, 0xe, g_unk00a96384, 0xf, g_unk00a96384 + 1,
-                 0x2e, g_unk008511c0, 0x2d, g_unk008511c0, 0x2f,
+                 0xb, 5, 0x1fff, 0xe, Game_NuPad, 0xf, Game_NuPad + 1, 0x2e,
+                 g_unk008511c0, 0x2d, g_unk008511c0, 0x2f,
                  "Warner Bros Interactive Entertainment\\LEGOBatman", 0x30,
                  "Warner Bros. Interactive Entertainment", 0x31, "LEGO Batman",
                  0x35, g_unk009be48c, 0x33, 0, 0x48, 1, 0x49, 1, 0x4b, 1, 0x4d,
@@ -238,7 +231,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   i32 m = g_PCSettings.widescreen;
   if (m == 3) {
-    m = g_unk009d0efc;
+    m = d3dCore.nominal_aspect2;
   }
   g_unk009c59cc->options_save.widescreen = (m != 0);
   NuTimeBarInit();

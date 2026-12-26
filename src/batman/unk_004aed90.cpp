@@ -12,6 +12,7 @@
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
 #include "../gameapi/menu_unk_api.h"
+#include "../gameapi/ripples_unk_api.h"
 #include "../gameapi/screen_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
@@ -321,9 +322,6 @@ struct WORLDINFO_s;
 struct BoltWorld_s;
 struct MiniKitWorld;
 struct nuhspecial_s;
-struct ripple_set_s;
-typedef struct ripple_set_s RIPPLE_SET;
-struct SHADOWMTL_s;
 struct Unk714e50Params;
 struct nuvec_s;
 struct menu_s;
@@ -508,7 +506,6 @@ void UpdateRadios();
 void FUN_005d5360(f32 elapsed);
 void Cheats_Update(void);
 void FUN_004396c0(void);
-void UpdateRippleSet(RIPPLE_SET *set);
 void FUN_006425e0(Unk6425e0Obj *o, i32 i);
 void SetUnk009a7280(int v);
 void FUN_0041a080(GAMECAMERA_s *camera);
@@ -548,7 +545,7 @@ extern i32 Grass_Available;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
 extern GameThings004afd60 *g_unk00ad2a50;
 // GLOBAL: LEGOBATMAN 0x00acd7f4
-extern SHADOWMTL_s *CharShadowMtl;
+extern struct numtl_s *CharShadowMtl;
 // GLOBAL: LEGOBATMAN 0x00aca8a8
 extern LevelData004afd60 *g_unk00aca8a8;
 // GLOBAL: LEGOBATMAN 0x00aca8c0
@@ -563,8 +560,6 @@ extern f32 FRAMETIME;
 extern f32 MainRenderTime;
 // GLOBAL: LEGOBATMAN 0x00acb764
 extern i32 g_unk00acb764;
-// GLOBAL: LEGOBATMAN 0x009c5b24
-extern RIPPLE_SET *g_unk009c5b24;
 // GLOBAL: LEGOBATMAN 0x00965850
 extern i32 g_unk00965850;
 // GLOBAL: LEGOBATMAN 0x00ab3790
@@ -620,7 +615,6 @@ void FUN_0071de90(i32 material);
 void FUN_007228d0(i32 paused);
 void Unk_006ed480(void);
 void Unk_SetGlobal_00560b50(i32 v);
-void DrawRippleSet(RIPPLE_SET *set);
 void FUN_0063f0f0(void);
 void TextNoOp(void);
 void FUN_00439fd0(void *view);

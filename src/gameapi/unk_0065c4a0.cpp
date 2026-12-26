@@ -232,9 +232,6 @@ i32 FUN_0065c880(char *obj) {
   return 0;
 }
 
-struct Pad0065c900 {
-  int x;
-};
 struct Stats0065c900 {
   char pad0[0xb0];
   f32 fb0;
@@ -251,9 +248,8 @@ struct Obj0065c900 {
   char pad2[0x1fc - 0x70];
   u32 flags;
   char pad3[0x112c - 0x200];
-  Pad0065c900 **pads;
+  nupad_s **pads;
 };
-void NewBuzzFrames(Pad0065c900 *pad, i32 frames, i32 b);
 
 // FUNCTION: LEGOBATMAN 0x0065c900
 void FUN_0065c900(Obj0065c900 *o) {
@@ -265,7 +261,7 @@ void FUN_0065c900(Obj0065c900 *o) {
     if (v > 1.0f) {
       v = 1.0f;
     }
-    NewRumble((nupad_s *)*o->pads, v, 0);
+    NewRumble(*o->pads, v, 0);
     NewBuzzFrames(*o->pads, 1, 0);
   }
 }

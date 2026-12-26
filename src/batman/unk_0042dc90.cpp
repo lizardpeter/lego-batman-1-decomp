@@ -3,6 +3,8 @@
 
 #include "unk_0042dc90_api.h"
 
+#include "shopcomputer.h"
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -142,8 +144,6 @@ extern void *g_unk009ca890;
 extern u16 g_unk009364f8;
 
 void ResetAICreature(GameObject_s *obj, AISYS_s *sys);
-void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
-                              i32 checks, i32 ground);
 void InitSurfaceInfo(GameObject_s *obj);
 struct Unk5f8e80View;
 struct LgoObj;
@@ -162,7 +162,7 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
     if (object->creature_index == 0xff) {
       object->flags1fc |= 0x1000;
       AIScriptSetBaseScriptStateByName(
-          (Unk006be0e0Proc *)((char *)object + 0x290), "Base");
+          (AISCRIPTPROCESS_s *)((char *)object + 0x290), "Base");
     } else {
       ResetAICreature((GameObject_s *)object, WORLD->ai_sys);
       if (WORLD->level == g_unk009ca890 && object->f15b0 == g_unk009364f8) {
@@ -175,8 +175,8 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
     }
     if (pos != 0) {
       object->position = *(nuvec_s *)pos;
-      AISysGetCharacterPathPos(WORLD->ai_sys, object, (char *)object + 0x290,
-                               0xff, 1);
+      AISysGetCharacterPathPos((AISYS *)WORLD->ai_sys, (APIOBJECT_s *)object,
+                               (AIPACKET *)((char *)object + 0x290), 0xff, 1);
       object->collision_position = object->position;
       object->initial_position = object->position;
       plr_lastpos = object->collision_position;
@@ -982,11 +982,6 @@ struct Unk42def0Fl148 {
 struct menu_s;
 struct Unk486120View;
 struct Obj0040f450;
-class SecurityCamera {
-public:
-  static i32 AllowPlayerDropOut();
-};
-
 // GLOBAL: LEGOBATMAN 0x009cae58
 extern i32 g_unk009cae58;
 // GLOBAL: LEGOBATMAN 0x00ab093c
@@ -1020,8 +1015,6 @@ extern f32 TOGGLEHOLDTIME;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s g_unk00a9600c;
 
-i32 NuPadGetPort(i32 player);
-void NuPadMapPlayerToPort(int player, int port);
 extern "C" i32 PcInput_GetFirstKeyboardPort(void);
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
 extern "C" i32 PcInput_RemapVirtualKeyboard(i32 port, i32 slot);

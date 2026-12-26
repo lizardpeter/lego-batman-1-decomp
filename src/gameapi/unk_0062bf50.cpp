@@ -12,6 +12,7 @@
 #include "../batman/unk_0042dc90_api.h"
 #include "../batman/unk_005a63c0_api.h"
 #include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -75,36 +76,8 @@ extern MISSIONSYS *MissionSys;
 
 struct TIMER_s;
 
-struct SHADOWMTL_s {
-  u8 pad0[0x40];
-  u32 filter_mode : 4; // 0x40
-  u32 alpha_mode : 2;
-  u32 attrib6 : 2;
-  u32 attrib8 : 2;
-  u32 attrib10 : 2;
-  u32 attrib12 : 2;
-  u32 z_mode : 2;
-  u32 attrib16 : 2;
-  u32 attrib18 : 1;
-  u32 attrib19 : 1;
-  u32 attrib20 : 3;
-  u32 attrib23 : 9;
-  u8 pad44[0x54 - 0x44];
-  f32 f54; // 0x54
-  f32 f58; // 0x58
-  f32 f5c; // 0x5c
-  u8 pad60[0x70 - 0x60];
-  f32 f70; // 0x70
-  u16 tid; // 0x74
-  u16 w76; // 0x76
-  u8 pad78[0x270 - 0x78];
-  u32 flags270; // 0x270
-};
-
 // GLOBAL: LEGOBATMAN 0x00acd7f4
-extern SHADOWMTL_s *CharShadowMtl;
-
-void NuMtlUpdate(SHADOWMTL_s *mtl);
+extern NUMTL *CharShadowMtl;
 
 struct Unk_0062c5b0Entry {
   i32 v[3];
@@ -996,20 +969,20 @@ void Unk_InlineUser_0062d010(f32 *v, f32 a) { Unk_0062d010(v, a, a, a, a); }
 // FUNCTION: LEGOBATMAN 0x0062d030
 void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
   buffer->addr = (buffer->addr + 3) & ~3;
-  CharShadowMtl = (SHADOWMTL_s *)NuMtlCreate3D(1);
-  CharShadowMtl->f54 = 1.0f;
-  CharShadowMtl->f58 = 1.0f;
-  CharShadowMtl->f5c = 1.0f;
-  CharShadowMtl->attrib12 = 2;
-  CharShadowMtl->z_mode = 1;
-  CharShadowMtl->f70 = 0.999f;
-  CharShadowMtl->filter_mode = 1;
-  CharShadowMtl->attrib20 = 1;
-  CharShadowMtl->w76 = 0xff;
-  CharShadowMtl->attrib16 = 2;
-  CharShadowMtl->tid = NuTexRead("stuff\\gradient", buffer, buffer_end);
-  CharShadowMtl->flags270 |= 0x100000;
-  CharShadowMtl->flags270 |= 0x4000;
+  CharShadowMtl = NuMtlCreate3D(1);
+  CharShadowMtl->diffuse_r = 1.0f;
+  CharShadowMtl->diffuse_g = 1.0f;
+  CharShadowMtl->diffuse_b = 1.0f;
+  CharShadowMtl->attribs.cull_mode = 2;
+  CharShadowMtl->attribs.z_mode = 1;
+  CharShadowMtl->opacity = 0.999f;
+  CharShadowMtl->attribs.alpha_mode = 1;
+  CharShadowMtl->attribs.alpha_test = 1;
+  CharShadowMtl->sort_priority = 0xff;
+  CharShadowMtl->attribs.lighting = 2;
+  CharShadowMtl->tex_id = NuTexRead("stuff\\gradient", buffer, buffer_end);
+  CharShadowMtl->shader.flags1bc |= 0x100000;
+  CharShadowMtl->shader.flags1bc |= 0x4000;
   NuMtlUpdate(CharShadowMtl);
 }
 

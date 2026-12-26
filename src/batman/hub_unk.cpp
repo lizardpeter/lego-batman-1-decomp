@@ -55,7 +55,11 @@
 #include "unk_0051e910_api.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
-#include <string.h>
+#include "../nu2api/nucore/numem.h"
+#include "interactivedisplaymanager.h"
+#include "pc/d3dCore.h"
+#include "worldmap.h"
+#include "shopcomputer.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00492660
@@ -116,15 +120,6 @@ extern nuhspecial_s g_unk009c9148;
 GameObject_s *g_unk009c9154;
 // GLOBAL: LEGOBATMAN 0x009c9158
 extern nuhspecial_s g_unk009c9158;
-
-struct __declspec(align(16)) NUVEC4 {
-  f32 x;
-  f32 y;
-  f32 z;
-  f32 w;
-
-  void NormaliseXYZ();
-};
 
 struct Unk00492ab0 {
   Unk00492ab0();
@@ -222,7 +217,7 @@ void Unk_00492be0_s::Set(i32 a) { FUN_00492720((nuvec_s *)this, a); }
 
 // FUNCTION: LEGOBATMAN 0x00492c00
 nuvec_s *Unk_00492c00(nuvec_s *out, nuvec_s *v, numtx_s *m) {
-  NUVEC4 tmp = {0.0f, 0.0f, 0.0f, 0.0f};
+  __declspec(align(16)) _vuv_s tmp = {0.0f, 0.0f, 0.0f, 0.0f};
   NuVecMtxTransform(out, v, m);
   return out;
 }
@@ -379,36 +374,41 @@ void Unk_00492e70(f32 duration, i32 mode) {
   GameCam_Blend(g_unk0095f624, duration, 0.0f, mode);
 }
 
-extern i32 g_unk009cf570;
-extern i32 g_unk009cf574;
-extern i32 g_unk009cf578;
-extern i32 g_unk009cf57c;
-extern f32 m_noFocusCameraTime;
+// GLOBAL: LEGOBATMAN 0x009cf570
+SecurityCamera::SecurityCameraType SecurityCamera::m_focusCameraType;
+// GLOBAL: LEGOBATMAN 0x009cf574
+i32 SecurityCamera::m_bFocusCameraWhiteNoise;
+// GLOBAL: LEGOBATMAN 0x009cf578
+i32 SecurityCamera::m_bFocusCameraBeginStatic[2];
 
 // FUNCTION: LEGOBATMAN 0x00492ea0
 i32 Unk_00492ea0(void) { return 1; }
 
 // FUNCTION: LEGOBATMAN 0x00492eb0
-i32 FUN_00492eb0(void) { return g_unk009cf570; }
+SecurityCamera::SecurityCameraType SecurityCamera::GetTypeWithCameraFocus() {
+  return m_focusCameraType;
+}
 
 // FUNCTION: LEGOBATMAN 0x00492ec0
-void FUN_00492ec0(i32 a, i32 b) {
-  if (a == 0) {
-    g_unk009cf57c = 0;
-    g_unk009cf578 = 0;
+void SecurityCamera::SetTypeWithCameraFocus(SecurityCameraType type,
+                                            i32 white_noise) {
+  if (type == 0) {
+    m_bFocusCameraBeginStatic[1] = 0;
+    m_bFocusCameraBeginStatic[0] = 0;
   }
-  if (b != 0 && a != 0 && g_unk009cf578 == 0 && g_unk009cf57c == 0) {
-    g_unk009cf57c = 1;
-    g_unk009cf578 = 1;
+  if (white_noise != 0 && type != 0 && m_bFocusCameraBeginStatic[0] == 0 &&
+      m_bFocusCameraBeginStatic[1] == 0) {
+    m_bFocusCameraBeginStatic[1] = 1;
+    m_bFocusCameraBeginStatic[0] = 1;
   }
-  if (a == 0 || g_unk009cf570 == 0) {
-    if (a == 0) {
+  if (type == 0 || m_focusCameraType == 0) {
+    if (type == 0) {
       m_noFocusCameraTime = 0.0f;
     }
     GameCam_Blend(g_unk0095f624, 1.2f, 0.0f, 1);
   }
-  g_unk009cf570 = a;
-  g_unk009cf574 = b;
+  m_focusCameraType = type;
+  m_bFocusCameraWhiteNoise = white_noise;
 }
 
 struct Unk_00492f80_s {
@@ -1344,7 +1344,6 @@ void Unk_00494f30(void) {
 // FUNCTION: LEGOBATMAN 0x00495d20
 void FUN_00495d20(WORLDINFO_s *wi, i32 unused) { Customiser::LoadAll(wi); }
 
-extern "C" void *memset(void *, int, unsigned int);
 // Raw view of the hub's WORLDINFO_s: only what the mini-kit code touches.
 struct HubMkLevel {
   u16 pad0[0x62 / 2];
@@ -1801,14 +1800,6 @@ void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
              g_unk00966834, 0, 0xff, 0, 0x7f, (u8)(i32)(alpha * 128.0));
   }
 }
-
-struct InteractiveDisplay;
-struct HubWmDisp;
-struct InteractiveDisplayManager {
-  static class InteractiveDisplay *
-  IsDisplayOfClassInteractiveMode(char const *name);
-  static InteractiveDisplay *IsDisplayOfClassPresent(char const *name);
-};
 
 extern char *ADataList;
 extern char *g_unk009c59cc;
@@ -2659,11 +2650,10 @@ extern "C" void Hub_ResetPanel(void) {
   HubMiniKitArea = -1;
 }
 
-struct HubWmArea;
 // GLOBAL: LEGOBATMAN 0x009c9764
 extern f32 g_unk009c9764;
 // GLOBAL: LEGOBATMAN 0x009c9768
-extern HubWmArea *g_unk009c9768;
+extern AREADATA_s *g_unk009c9768;
 
 // FUNCTION: LEGOBATMAN 0x00499220
 void Unk_00499220(void) {
@@ -2704,17 +2694,6 @@ extern APICHARACTERMODELLIST_s Hub_ModelList[16];
 // GLOBAL: LEGOBATMAN 0x00ab36f8
 extern i16 g_unk00ab36f8[3];
 
-struct HubWmArea {
-  u32 pad0[0x60 / 4];
-  i16 levels[0xe]; // 0x60, as in AREADATA (area_unk.h)
-  u32 pad7c;
-  u32 pad80;
-  u8 area; // 0x84
-};
-struct HubWmDisp {
-  u32 pad0[0x954 / 4];
-  HubWmArea *sel; // 0x954
-};
 struct IconDrawName;
 // GLOBAL: LEGOBATMAN 0x00ad7314
 extern f32 menu_pulsate;
@@ -2761,10 +2740,10 @@ void Unk_00499250(void) {
     return;
   }
   if (g_unk009c5870 == 0) {
-    HubWmDisp *disp =
-        (HubWmDisp *)InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
+    WorldMap *disp =
+        (WorldMap *)InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
             "WorldMap");
-    HubWmArea *sel = disp != 0 ? disp->sel : 0;
+    AREADATA_s *sel = disp != 0 ? disp->hover_area : 0;
     if (sel != g_unk009c9768) {
       if (g_unk009c98cc != 1 && g_unk009c98d0 == 0.0f) {
         g_unk009c9764 = 0.0f;
@@ -2793,7 +2772,7 @@ void Unk_00499250(void) {
       }
     }
     if (g_unk009c9768 != 0) {
-      FUN_00496b60(g_unk009c98d0, g_unk009c9768->area, -1);
+      FUN_00496b60(g_unk009c98d0, g_unk009c9768->index, -1);
     }
   } else {
     f32 y = (f32)(0.0 - (g_unk00acb6c8->inner->count - 1) *
@@ -3023,18 +3002,9 @@ extern "C" i32 Hub_PanelBusy(void) {
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 g_unk0094c070;
 
-// TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h; only the custom aspect is
-// kept.
-struct PC_DEVICE_BACKEND { // size 0x700
-  u8 pad00[0x630];         // 0x000
-  f32 custom_aspect;       // 0x630
-
-  f32 GetActiveAspect();
-};
-
 // 0: 4:3, 1: 16:9, 2: 16:10, 3: custom.
 // FUNCTION: LEGOBATMAN 0x00492c30
-inline f32 PC_DEVICE_BACKEND::GetActiveAspect() {
+inline f32 CD3DCore::GetActiveAspect() {
   switch (g_unk0094c070) {
   case 0:
     return 4.0f / 3.0f;
@@ -3043,7 +3013,7 @@ inline f32 PC_DEVICE_BACKEND::GetActiveAspect() {
   case 2:
     return 1.6f;
   case 3:
-    return custom_aspect;
+    return aspect2;
   default:
     return 4.0f / 3.0f;
   }
@@ -3701,16 +3671,15 @@ void Unk_00499ff0_s::CopyFromGlobal() { NuMtxCopyInline(m, g_unk00969630); }
 // FUNCTION: LEGOBATMAN 0x0049a000
 void Unk_0049a000(i32 value) { g_unk00acad64 = value; }
 
-// GLOBAL: LEGOBATMAN 0x00aca68c
-extern i32 g_unk00aca68c;
-// GLOBAL: LEGOBATMAN 0x00aca690
-extern i32 g_unk00aca690;
-
 // FUNCTION: LEGOBATMAN 0x0049a010
-i32 FUN_0049a010(void) { return g_unk00aca68c; }
+i32 FUN_0049a010(void) {
+  return InteractiveDisplayManager::m_oSingleton.confirm;
+}
 
 // FUNCTION: LEGOBATMAN 0x0049a020
-i32 FUN_0049a020(void) { return g_unk00aca690; }
+i32 FUN_0049a020(void) {
+  return InteractiveDisplayManager::m_oSingleton.cancel;
+}
 
 // FUNCTION: LEGOBATMAN 0x0049a590
 static void HubDrawSuperBonusStats(HubStatsArea *area, f32 alpha) {
@@ -4147,8 +4116,6 @@ extern i16 g_unk009cda6c;
 extern i16 g_unk009cd8c4;
 // GLOBAL: LEGOBATMAN 0x009cda94
 extern i16 g_unk009cda94;
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern PC_DEVICE_BACKEND g_unk009d08d0;
 extern f32 g_unk00a97d70;
 extern i32 last_hub_area;
 struct Unk00640b80Collection;
@@ -4445,7 +4412,7 @@ void HubDrawFreePlaySelect(void) {
   eased = size / g_unk00965960;
   f32 dx = g_unk00965954 * eased;
   if (g_unk00ab0578 != NULL && g_unk00ab0578[0xc] != 0) {
-    dx = (f32)(dx * ((f64)(4.0f / 3.0f) / g_unk009d08d0.GetActiveAspect()));
+    dx = (f32)(dx * ((f64)(4.0f / 3.0f) / d3dCore.GetActiveAspect()));
   }
   const f32 dy = (f32)(g_unk00965958 * eased * .5 * .875);
   x = (f32) - ((count - 1) * dx * .5 * .5);
@@ -4553,7 +4520,6 @@ i32 RotDiff(u16 current, u16 target);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 extern i32 AREACOUNT;
 
 // FUNCTION: LEGOBATMAN 0x0049c700
@@ -6048,11 +6014,16 @@ void Hub_Update(WORLDINFO_s *world) {
   }
   if (g_unk009c9720 != 0) {
     g_unk009c9724 += FRAMETIME;
-    i32 mode = g_unk009c9720 == 1 ? 2 : 1;
-    FUN_00492ec0(mode, g_unk009c9724 > 0.7f);
+    SecurityCamera::SecurityCameraType mode = g_unk009c9720 == 1
+                                                  ? SecurityCamera::Projector
+                                                  : SecurityCamera::Hologram;
+    SecurityCamera::SetTypeWithCameraFocus(mode, g_unk009c9724 > 0.7f);
     if (g_unk009c9724 > 2.0f) {
       FUN_006158f0((WORLDINFO_s *)WORLD, (DOOR_s *)g_unk009c9728, 0, 1);
-      FUN_00492ec0(g_unk009c9720 == 1 ? 1 : 2, 1);
+      SecurityCamera::SetTypeWithCameraFocus(g_unk009c9720 == 1
+                                                 ? SecurityCamera::Hologram
+                                                 : SecurityCamera::Projector,
+                                             1);
       i32 *pair = g_unk009c9720 == 1 ? g_unk00960684 : g_unk0096068c;
       NewPlayerCharacter((char *)Player[0], pair[0], Player[0]->type15b0, 0);
       NewPlayerCharacter((char *)Player[1], pair[1], Player[0]->type15b0, 0);
@@ -6060,10 +6031,10 @@ void Hub_Update(WORLDINFO_s *world) {
       PlayerID[1] = Player[1]->type15b0;
       g_unk009c9720 = 0;
     }
-  } else if (g_unk009cf570 != 0) {
+  } else if (SecurityCamera::m_focusCameraType != SecurityCamera::NoFocus) {
     g_unk009c9724 += FRAMETIME;
     if (g_unk009c9724 > 3.0f) {
-      FUN_00492ec0(0, 0);
+      SecurityCamera::SetTypeWithCameraFocus(SecurityCamera::NoFocus, 0);
     }
   }
   if (g_unk009c5a00 != 0 &&
@@ -6511,15 +6482,15 @@ void Unk_004a1e10(void) {
   if (!(g_unk00a97d70 > 0.0f)) {
     g_unk009c9764 = FRAMETIME + g_unk009c9764;
     if (g_unk009c5870 == 0) {
-      i32 confirm = g_unk00aca68c;
-      i32 cancel = g_unk00aca690;
+      i32 confirm = InteractiveDisplayManager::m_oSingleton.confirm;
+      i32 cancel = InteractiveDisplayManager::m_oSingleton.cancel;
       if (confirm != 0) {
-        HubWmDisp *disp = (HubWmDisp *)
+        WorldMap *disp = (WorldMap *)
             InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
                 "WorldMap");
-        HubWmArea *sel;
+        AREADATA_s *sel;
         if (disp != 0) {
-          sel = disp->sel;
+          sel = disp->hover_area;
         } else {
           sel = 0;
         }
@@ -6528,7 +6499,7 @@ void Unk_004a1e10(void) {
         for (i32 level = 0; level < 1; level++) {
           if (sel != 0) {
             GameAudio_PlaySfx(0x43, NULL, 0, 0);
-            last_hub_area = sel->area;
+            last_hub_area = sel->index;
             hub_new_level = sel->levels[level];
             g_unk00acb6ac = 0.0f;
             g_unk00acb6a4 = 0.0f;
@@ -6657,7 +6628,7 @@ void HubUpdateSelectMode(void) {
       if (g_unk00aca818[player] != 0) {
         if (g_unk0095f778 & GamePad[player].buttons_pressed) {
           confirm = 1;
-        } else if (g_unk00aca690 != 0) {
+        } else if (InteractiveDisplayManager::m_oSingleton.cancel != 0) {
           cancel = 1;
         } else if ((g_unk0095f740 & GamePad[player].left_pressed) != 0 ||
                    (g_unk0095f740 & GamePad[player].buttons_pressed) != 0) {

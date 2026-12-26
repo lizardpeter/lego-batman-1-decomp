@@ -189,7 +189,6 @@ extern i16 POWERUP_TEXTID;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
 void GameCam_HitRoll(void);
 
 // FUNCTION: LEGOBATMAN 0x005ceb80

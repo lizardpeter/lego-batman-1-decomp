@@ -23,6 +23,7 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "ai/aisys/AIBugPit_api.h"
 #include "area_unk_api.h"
 #include "cutscene_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -592,8 +593,6 @@ extern DoorCallback g_unk00acb084;
 extern void *g_unk00acb7a8;
 
 #include "../nu2api/numath/nurand.h"
-void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
-                              i32 checks, i32 ground);
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
                           HIDOORLEVEL_s **level);
 void NewGameMode(void);
@@ -649,7 +648,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       object->pos = door->spline->pts[4];
       object->vel_z = object->vel_x = 0.0f;
       object->pos3dc = object->pos;
-      AISysGetCharacterPathPos(WORLD->aisys, object, object->packet, 0xff, 1);
+      AISysGetCharacterPathPos((AISYS *)WORLD->aisys, (APIOBJECT_s *)object,
+                               (AIPACKET *)object->packet, 0xff, 1);
       if (door->teleport_out == 1) {
         object->angle5a = object->angle58 = object->angle246 =
             NuAtan2D(pts[5].x - pts[4].x, pts[5].z - pts[4].z);

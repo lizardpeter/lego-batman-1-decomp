@@ -8,11 +8,14 @@
 #include "../numath/nuvec4_state.h"
 #include "shader_alloc_unk.h"
 #include "shaderbuilder.h"
+#include "nutex.h"
 #include <stddef.h>
 
 #include "../numath/nuvec4_unk_api.h"
+#include "numtl_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "unk_00694a00_api.h"
+#include "../../batman/pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x006951b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -501,12 +504,6 @@ void Unk_InlineUser_00695c10(f32 *v, f32 a) { NuVec4Set695c10(v, a, a, a, a); }
 // FUNCTION: LEGOBATMAN 0x00695c30
 i32 Unk_00695c30_s::Get() { return value >= 0; }
 
-struct NUNATIVETEX {
-  u8 pad0[0x7c];
-  i32 value; // 0x7c
-};
-NUNATIVETEX *NuTextureGetDimensions(i32 tex_id);
-
 struct Unk00695c40Obj {
   u8 pad0[0x74];
   i16 tex74; // 0x74
@@ -524,7 +521,7 @@ i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
       return 0;
     tex = NuTextureGetDimensions(obj->tex[layer]);
   }
-  return tex->value;
+  return (i32)tex->resource;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -631,11 +628,8 @@ extern u8 g_unk00b109d0[];
 // FUNCTION: LEGOBATMAN 0x00695cc0
 u8 *Unk_00695cc0(void) { return g_unk00b109d0; }
 
-// GLOBAL: LEGOBATMAN 0x029dcc08
-extern i32 g_unk029dcc08;
-
 // FUNCTION: LEGOBATMAN 0x00695cd0
-i32 Unk_00695cd0(void) { return g_unk029dcc08; }
+nueffecttex_s *Unk_00695cd0(void) { return g_unk029dcc08; }
 
 // FUNCTION: LEGOBATMAN 0x00695ce0
 void Unk_00695ce0(void) {}
@@ -845,11 +839,12 @@ void NuShaderObjectInit(NUSHADEROBJECT *shader, const u32 *key, i32 index,
   shader->version = version;
 }
 
-// GLOBAL: LEGOBATMAN 0x009d0920
-extern u32 g_unk009d0920;
-
 // FUNCTION: LEGOBATMAN 0x00696140
-u32 Unk_00696140(void) { return (g_unk009d0920 & 0x400) != 0 ? 3 : 2; }
+u32 Unk_00696140(void) {
+  return (d3dCore.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
+}
 
 // FUNCTION: LEGOBATMAN 0x00696160
-u32 Unk_00696160(void) { return (g_unk009d0920 & 0x4000000) != 0 ? 3 : 2; }
+u32 Unk_00696160(void) {
+  return (d3dCore.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
+}

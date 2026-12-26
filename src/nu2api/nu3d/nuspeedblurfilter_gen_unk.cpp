@@ -9,12 +9,8 @@
 
 #include "../numath/nuvec_unk_api.h"
 #include "pc/nutex_pc_api.h"
+#include "unk_006f3b70_api.h"
 void NuVec4Scale(NUVEC4 *out, NUVEC4 *input, f32 scale);
-
-struct nueffecttex_s;
-
-extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
-                                              i32 format, i32 usage);
 
 struct NuPostFilterGen {
   NuPostFilterGen() : enabled(false) {}
@@ -59,14 +55,13 @@ void NuSpeedBlurFilterGen::destroyResources() {}
 // FUNCTION: LEGOBATMAN 0x00701c40
 void NuSpeedBlurFilterGen::initTextureResources(i32 width, i32 height) {
   texture = NuEffectTexCreate2D(width / 2, height / 2, 1, 0x21, 2);
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)texture, 2, 2,
-                                         0);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)texture, 2, 2);
+  PCGraphicsEffectTextureSetFilterFields(texture, 2, 2, 0);
+  PCGraphicsEffectTextureSetWrapFields(texture, 2, 2);
 }
 
 // FUNCTION: LEGOBATMAN 0x00701c90
 void NuSpeedBlurFilterGen::destroyTextureResources() {
-  NuEffectTexDestroy((Unk6e47f0Tex *)texture);
+  NuEffectTexDestroy(texture);
 }
 
 static f32 motionFactorPanClamp = 0.02f;

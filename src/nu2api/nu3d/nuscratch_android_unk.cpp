@@ -8,6 +8,8 @@
 #include "nu3d_types.h"
 #include <stddef.h>
 
+#include "../../batman/unk_0051e910_api.h"
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00528690
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -181,8 +183,6 @@ void Unk_InlineUser_nuscratch_android_unk(f32 *v, f32 a, i32 i) {
 
 // TCS layout, from saga-pc gameapi/edtools/edui.h
 
-i32 GamePadReadBackend(struct FRAME_PAD *pad, i32 ignored);
-
 // FUNCTION: LEGOBATMAN 0x00528950
 void Unk_00528950(void) {}
 
@@ -204,7 +204,7 @@ i32 Unk_005289a0(void) { return 1; }
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nuwin32/Stubs.cpp
 // FUNCTION: LEGOBATMAN 0x005289b0
-i32 NuDebugPadRead(FRAME_PAD *pad) { return GamePadReadBackend(pad, -1); }
+i32 NuDebugPadRead(nupad_s *pad) { return GamePadReadBackend(pad, -1); }
 
 // FUNCTION: LEGOBATMAN 0x005289c0
 void Unk_005289c0(void) {}

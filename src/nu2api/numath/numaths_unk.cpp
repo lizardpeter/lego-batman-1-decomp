@@ -59,7 +59,8 @@ extern "C" f32 NuVecXZDist(NUVEC *v0, NUVEC *v1, NUVEC *d) {
   }
 }
 
-static void NuVecCross(NUVEC *out, const NUVEC *left, const NUVEC *right) {
+// Local copy of NuVecCross for the inlined call in NuLineLineIntersect.
+static void NuVecCrossLocal(NUVEC *out, const NUVEC *left, const NUVEC *right) {
   f32 y;
   f32 z;
 
@@ -87,7 +88,7 @@ i32 NuLineLineIntersect(NUVEC *pnt0, NUVEC *v0, NUVEC *pnt1, NUVEC *v1, f32 *s,
   f32 inv_len;
   NUMTX m;
 
-  NuVecCross(&cross, v0_local, v1);
+  NuVecCrossLocal(&cross, v0_local, v1);
   len = NuVecMag(&cross);
 
   if (len == 0.0f) {
@@ -137,7 +138,6 @@ __declspec(noinline) void NuVecInvMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m) {
   out->z = x * m->m20 + y * m->m21 + z * m->m22;
 }
 i32 NuPointRelToBoundingBox(NUVEC *point, NUVEC *maximum, NUVEC *minimum);
-f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 void NuClipXPlane(NUVEC *out, NUVEC *point, NUVEC *direction, f32 *plane);
 void NuClipYPlane(NUVEC *out, NUVEC *point, NUVEC *direction, f32 *plane);
 void NuClipZPlane(NUVEC *out, NUVEC *point, NUVEC *direction, f32 *plane);
@@ -408,8 +408,6 @@ i32 NuPtInPoly(NUVEC *pnt, NUVEC *t0, NUVEC *t1, NUVEC *t2, NUPLANE *plane) {
   }
   return NuPtInPolyYX(pnt, t0, t1, t2);
 }
-
-void NuVecCross(NUVEC *dst, const NUVEC *a, const NUVEC *b);
 
 f32 NuVecDot(NUVEC *a, NUVEC *b);
 

@@ -11,6 +11,7 @@
 #include "gamelib/terrain_init.h"
 #include <stdio.h>
 #include <string.h>
+#include "../batman/interactivedisplaymanager.h"
 
 #include "../batman/credits_unk_api.h"
 #include "../batman/text_unk_api.h"
@@ -27,6 +28,7 @@
 #include "gameobjects_unk_api.h"
 #include "menu_unk_api.h"
 #include "parts_unk_api.h"
+#include "ripples_unk_api.h"
 #include "unk_005e23d0_api.h"
 #include "unk_0062bf50_api.h"
 
@@ -551,18 +553,12 @@ struct Unk00648040Obj;
 struct CSWORLD_s;
 struct CutsceneOwner_s;
 struct Unk007325c0Obj;
-struct RippleMtlOwner;
 struct ShadowObjView;
 struct BTWorld_s;
 struct Unk5e30f0World;
 struct TIMER_s;
 
 i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
-class InteractiveDisplayManager {
-public:
-  static void ActivateLevel(WORLDINFO_s *world);
-  static void DumpLevel(WORLDINFO_s *world);
-};
 void NuQFntDestroy(struct vufnt_s *fontp);
 void FUN_00665f10(Unk665f10 *o);
 void ClearLinkedCutSceneMusic(void *context);
@@ -578,7 +574,6 @@ extern "C" void edanimStopPage(i32 page);
 void FUN_0057fa50(i32 page);
 void FUN_0061e040(CutsceneOwner_s *o);
 void FUN_007329e0(int *obj, int idx);
-void FUN_00656610(RippleMtlOwner *owner);
 
 void ShadowLightSetFlag(ShadowObjView *obj);
 void GizmoPickups_SetAreaGlobals(WORLDINFO_s *world);
@@ -870,7 +865,7 @@ void WorldInfo_Dump(WORLDINFO *world) {
     world->lightning->DestroyMtls();
   }
   FUN_007329e0((int *)&world->ripple_mtls, 0);
-  FUN_00656610((RippleMtlOwner *)world);
+  DestroyRippleMtls(world);
   if (world->current_gscn != NULL) {
     NuGScnRemove((Unk007325c0Obj *)world->current_gscn);
     world->current_gscn = NULL;

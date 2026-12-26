@@ -15,6 +15,7 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "ai/aisys/AIBugPit_api.h"
 #include "apiobject_unk_api.h"
 #include "carrying_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -52,7 +53,6 @@ extern i16 g_unk009618d0;
 
 extern i32 g_unk00ac7454;
 extern f32 g_unk00965608;
-void NewBuzzFrames(void *pad, i32 frames, i32 c);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 // FUNCTION: LEGOBATMAN 0x005cf690
@@ -64,10 +64,10 @@ static void Unk005cf690(char *obj) {
     if (((i32)FUN_0063a750((Unk63a750Obj *)obj,
                            (Unk63a750Obj *)*(i32 *)(obj + 0x9a8), 1.0f,
                            1.0f))) {
-      NewBuzzFrames(**(void ***)(obj + 0x112c), 2, 0);
+      NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 2, 0);
       sfx = 0x70;
     } else {
-      NewBuzzFrames(**(void ***)(obj + 0x112c), 1, 0);
+      NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 1, 0);
       sfx = 0x71;
     }
     GameAudio_PlaySfx(sfx, (nuvec_s *)(obj + 0x80),
@@ -598,7 +598,7 @@ i32 FUN_005cfe60(char *obj, i32 action) {
       if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) &
           0x800000) {
         GameCam_Judder(GameCam, 0.5f, 0, (nuvec_s *)(obj + 0x80));
-        NewRumble((nupad_s *)**(void ***)(obj + 0x112c), g_unk008510bc, 0);
+        NewRumble(**(nupad_s ***)(obj + 0x112c), g_unk008510bc, 0);
       }
       return 1;
     }
@@ -659,7 +659,7 @@ void FUN_005d0160(char *obj) {
       if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) &
           0x800000) {
         GameCam_Judder(GameCam, 0.25f, 0, (nuvec_s *)(obj + 0x80));
-        NewRumble((nupad_s *)*(void **)(*(char **)(obj + 0x112c)), 0.3f, 0);
+        NewRumble(**(nupad_s ***)(obj + 0x112c), 0.3f, 0);
       }
       if ((*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728) &&
           !(*(u32 *)(obj + 0x130c) & 0x400000)) {
@@ -686,7 +686,7 @@ i32 FUN_005d02a0(char *obj, f32 a) {
     *(f32 *)(obj + 0x6c) = a;
     *(u8 *)(obj + 0x9e0) = 0;
     PlayJumpSfx((GameObject_s *)obj, 4);
-    NewRumble((nupad_s *)**(void ***)(obj + 0x112c), 0.5f, 0);
+    NewRumble(**(nupad_s ***)(obj + 0x112c), 0.5f, 0);
     v = *(u32 *)(obj + 0x9e4);
     *(f32 *)(obj + 0x978) = 0.0f;
     v &= 0xfff7ffff;
@@ -1036,7 +1036,7 @@ void FUN_005d0bf0(char *obj, f32 x, f32 y) {
   } else {
     PlayJumpSfx((GameObject_s *)obj, 3);
   }
-  NewBuzzFrames(**(void ***)(obj + 0x112c), 1, 0);
+  NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 1, 0);
   i32 anim = *(i16 *)(obj + 0x9d0);
   if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + anim * 4) != 0) {
     *(f32 *)(obj + 0x988) =
@@ -1056,11 +1056,8 @@ struct EXPLOSION;
 struct AISYS;
 typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-void AISysGetCharacterPathPos(AISYS *system, APIOBJECT *object,
-                              AIPACKET *packet, i32 checks, i32 ground);
 // GLOBAL: LEGOBATMAN 0x009618c8
 extern i16 g_unk009618c8;
 // GLOBAL: LEGOBATMAN 0x009618d0

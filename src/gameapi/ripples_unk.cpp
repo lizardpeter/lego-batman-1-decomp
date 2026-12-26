@@ -1,12 +1,16 @@
 // gameapi/ripples_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "ripples_unk_api.h"
+
 #include "../batman/worldinfo_unk.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nuvec.h"
+#include "ripples_unk.h"
 #include <stddef.h>
 
 #include "../batman/unk_004395a0_api.h"
@@ -18,16 +22,6 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
-
-struct RIPPLEEFFECT_s {
-  u8 start_color[4];       // 0x00
-  u8 end_color[4];         // 0x04
-  f32 lifetime;            // 0x08
-  f32 initial_size;        // 0x0c
-  f32 end_size;            // 0x10
-  char texture_name[0x10]; // 0x14
-  void *material;          // 0x24
-};
 
 // GLOBAL: LEGOBATMAN 0x00967130
 extern u8 RippleEffect_ConfigKeywords[];
@@ -44,18 +38,18 @@ void RE_texture_name(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x00655ba0
 void RE_start_colour(NUFPAR *parser) {
-  RE_rippleeffect->start_color[0] = NuFParGetInt(parser);
-  RE_rippleeffect->start_color[1] = NuFParGetInt(parser);
-  RE_rippleeffect->start_color[2] = NuFParGetInt(parser);
-  RE_rippleeffect->start_color[3] = NuFParGetInt(parser);
+  RE_rippleeffect->start_color.r = NuFParGetInt(parser);
+  RE_rippleeffect->start_color.g = NuFParGetInt(parser);
+  RE_rippleeffect->start_color.b = NuFParGetInt(parser);
+  RE_rippleeffect->start_color.a = NuFParGetInt(parser);
 }
 
 // FUNCTION: LEGOBATMAN 0x00655bf0
 void RE_end_colour(NUFPAR *parser) {
-  RE_rippleeffect->end_color[0] = NuFParGetInt(parser);
-  RE_rippleeffect->end_color[1] = NuFParGetInt(parser);
-  RE_rippleeffect->end_color[2] = NuFParGetInt(parser);
-  RE_rippleeffect->end_color[3] = NuFParGetInt(parser);
+  RE_rippleeffect->end_color.r = NuFParGetInt(parser);
+  RE_rippleeffect->end_color.g = NuFParGetInt(parser);
+  RE_rippleeffect->end_color.b = NuFParGetInt(parser);
+  RE_rippleeffect->end_color.a = NuFParGetInt(parser);
 }
 
 // FUNCTION: LEGOBATMAN 0x00655ca0
@@ -93,14 +87,14 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
       effect->initial_size = 0.0f;
       effect->texture_name[0] = 0;
       effect->end_size = 1.0f;
-      effect->start_color[0] = 0x40;
-      effect->start_color[1] = 0x40;
-      effect->start_color[2] = 0x40;
-      effect->start_color[3] = 0xff;
-      effect->end_color[0] = 0;
-      effect->end_color[1] = 0;
-      effect->end_color[2] = 0;
-      effect->end_color[3] = 0;
+      effect->start_color.r = 0x40;
+      effect->start_color.g = 0x40;
+      effect->start_color.b = 0x40;
+      effect->start_color.a = 0xff;
+      effect->end_color.r = 0;
+      effect->end_color.g = 0;
+      effect->end_color.b = 0;
+      effect->end_color.a = 0;
       effect->material = 0;
     }
   }
@@ -109,10 +103,9 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
     world->buf104.addr =
         ((u32)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
     for (i32 i = 0; i < world->ripple_effect_count; i++)
-      MaterialCreateFromName(
-          world->ripple_effects[i].texture_name,
-          (MtlView439e00 **)&world->ripple_effects[i].material,
-          (i32 *)&world->buf104, (void **)&world->bufEnd108);
+      MaterialCreateFromName(world->ripple_effects[i].texture_name,
+                             &world->ripple_effects[i].material,
+                             (i32 *)&world->buf104, (void **)&world->bufEnd108);
   } else {
     world->ripple_effects = 0;
   }
@@ -131,28 +124,24 @@ i32 LookupRippleEffectIndex(char *name) {
 }
 
 struct RIPPLE_NODE {
-  u8 pad0[0x30];
-  f32 m30, m31, m32; // 0x30
-  u8 pad3c[4];
-  f32 vx, vy, vz; // 0x40
-  u8 pad4c[4];
-  f32 initial_size; // 0x50
-  f32 size;         // 0x54
-  f32 growth;       // 0x58
-  u8 start_rgba[4]; // 0x5c
-  u8 rgba[4];       // 0x60
-  u8 end_rgba[4];   // 0x64
-  f32 age;          // 0x68
-  f32 lifetime;     // 0x6c
-  f32 delay;        // 0x70
-  u16 flags;        // 0x74
+  NUMTX matrix;      // 0x00
+  NUVEC velocity;    // 0x40
+  numtl_s *material; // 0x4c
+  f32 size;          // 0x50
+  f32 initial_size;  // 0x54
+  f32 end_size;      // 0x58
+  RGBA color;        // 0x5c
+  RGBA start_color;  // 0x60
+  RGBA end_color;    // 0x64
+  f32 age;           // 0x68
+  f32 lifetime;      // 0x6c
+  f32 delay;         // 0x70
+  u16 flags;         // 0x74
   u8 pad76[2];
   RIPPLE_NODE *next;     // 0x78
   RIPPLE_NODE *previous; // 0x7c
 };
 
-struct ripple_set_s;
-typedef struct ripple_set_s RIPPLE_SET;
 struct ripple_set_s {
   u16 capacity;           // 0x00
   u16 active_count;       // 0x02
@@ -204,25 +193,16 @@ static RIPPLE_NODE *RippleAllocPool(VARIPTR *buffer, i32 count) {
   return nodes;
 }
 
-struct RippleResetView {
-  u16 count;
-  u16 pad2;
-  RIPPLE_NODE *nodes;
-  RIPPLE_NODE *head;
-  u32 f0c;
-  u32 f10;
-};
-
 // FUNCTION: LEGOBATMAN 0x00655ef0
-void RippleReset(RippleResetView *v) {
-  u16 count = v->count;
-  RIPPLE_NODE *nodes = v->nodes;
-  memset(v->nodes, 0, v->count * sizeof(*v->nodes));
-  memset(v, 0, sizeof(*v));
-  v->nodes = nodes;
-  v->count = count;
-  SetupMainPoolPtrs(v->nodes, v->count);
-  v->head = v->nodes;
+void ResetRippleSet(RIPPLE_SET *set) {
+  u16 count = set->capacity;
+  RIPPLE_NODE *nodes = set->nodes;
+  memset(set->nodes, 0, set->capacity * sizeof(*set->nodes));
+  memset(set, 0, sizeof(*set));
+  set->nodes = nodes;
+  set->capacity = count;
+  SetupMainPoolPtrs(set->nodes, set->capacity);
+  set->free_head = set->nodes;
 }
 
 // FUNCTION: LEGOBATMAN 0x00655f90
@@ -359,31 +339,30 @@ void UpdateRippleSet(RIPPLE_SET *set) {
       } else {
         f32 ratio = node->age / node->lifetime;
         u16 flags = node->flags;
-        /* Existing original reader labels: +50 is animated size,
-         * +54 base size, +5c current colour, +60 initial colour. */
         if ((flags & 1) != 0) {
-          node->initial_size = node->size + (node->growth - node->size) * ratio;
+          node->size = node->initial_size +
+                       (node->end_size - node->initial_size) * ratio;
         }
         if ((flags & 2) != 0) {
-          node->start_rgba[3] =
-              (u8)(i32)(node->rgba[3] +
-                        (node->end_rgba[3] - node->rgba[3]) * ratio);
+          node->color.a =
+              (u8)(i32)(node->start_color.a +
+                        (node->end_color.a - node->start_color.a) * ratio);
         }
         if ((flags & 4) != 0) {
-          node->start_rgba[0] =
-              (u8)(i32)(node->rgba[0] +
-                        (node->end_rgba[0] - node->rgba[0]) * ratio);
-          node->start_rgba[1] =
-              (u8)(i32)(node->rgba[1] +
-                        (node->end_rgba[1] - node->rgba[1]) * ratio);
-          node->start_rgba[2] =
-              (u8)(i32)(node->rgba[2] +
-                        (node->end_rgba[2] - node->rgba[2]) * ratio);
+          node->color.r =
+              (u8)(i32)(node->start_color.r +
+                        (node->end_color.r - node->start_color.r) * ratio);
+          node->color.g =
+              (u8)(i32)(node->start_color.g +
+                        (node->end_color.g - node->start_color.g) * ratio);
+          node->color.b =
+              (u8)(i32)(node->start_color.b +
+                        (node->end_color.b - node->start_color.b) * ratio);
         }
         if ((flags & 8) != 0) {
-          node->m30 += node->vx;
-          node->m31 += node->vy;
-          node->m32 += node->vz;
+          node->matrix.m30 += node->velocity.x;
+          node->matrix.m31 += node->velocity.y;
+          node->matrix.m32 += node->velocity.z;
         }
       }
       node->age += FRAMETIME;
@@ -399,16 +378,6 @@ void UpdateRippleSet(RIPPLE_SET *set) {
   }
   RippleEraseCount = 0;
 }
-
-struct RippleMtlEntry {
-  char pad0[0x24];
-  char *mtl;
-};
-struct RippleMtlOwner {
-  char pad0[0x4808];
-  RippleMtlEntry *entries;
-  int count;
-};
 
 extern u32 PickupFlickerFrame;
 extern "C" void DrawRipple(RIPPLE_NODE *node);
@@ -441,7 +410,7 @@ extern "C" void DrawRipple(RIPPLE_NODE *node) {
   NUMTX matrix;
   NUVEC extent;
   NUVEC corners[4];
-  extent.y = node->initial_size;
+  extent.y = node->size;
   corners[0].x = 0;
   corners[0].y = extent.y;
   corners[0].z = 0;
@@ -467,23 +436,22 @@ extern "C" void DrawRipple(RIPPLE_NODE *node) {
   vertices[2].v = 1;
   vertices[3].u = 1;
   vertices[3].v = 0;
-  u32 colour = *(u32 *)(node->start_rgba);
+  u32 colour = node->color.value;
   vertices[0].colour = colour;
   vertices[1].colour = colour;
   vertices[2].colour = colour;
   vertices[3].colour = colour;
-  matrix = *(NUMTX *)node;
-  NuRndrTriStrip3dClip(vertices, 4, &matrix, *(void **)((char *)node + 0x4c));
+  matrix = node->matrix;
+  NuRndrTriStrip3dClip(vertices, 4, &matrix, node->material);
 }
 
 // FUNCTION: LEGOBATMAN 0x00656610
-void FUN_00656610(RippleMtlOwner *owner) {
-  int i;
-  for (i = 0; i < owner->count; i++) {
-    char *m = owner->entries[i].mtl;
-    if (m != NULL) {
-      NuTexDestroy(*(short *)(m + 0x74));
-      NuMtlDestroy((MtlFlags *)owner->entries[i].mtl);
+void DestroyRippleMtls(WORLDINFO_s *world) {
+  for (i32 i = 0; i < world->ripple_effect_count; i++) {
+    numtl_s *material = world->ripple_effects[i].material;
+    if (material != NULL) {
+      NuTexDestroy(material->tex_id);
+      NuMtlDestroy(world->ripple_effects[i].material);
     }
   }
 }
@@ -515,8 +483,8 @@ static __forceinline RIPPLE_NODE *RippleTakeNode(RIPPLE_SET *set) {
 
 // FUNCTION: LEGOBATMAN 0x00656130
 void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
-               f32 lifetime, f32 delay, u32 start_color, u32 end_color,
-               i32 flags, void *material, NUVEC *velocity) {
+               f32 lifetime, f32 delay, RGBA start_color, RGBA end_color,
+               i32 flags, numtl_s *material, NUVEC *velocity) {
   if (material == NULL) {
     return;
   }
@@ -527,22 +495,22 @@ void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
   if (node == NULL) {
     return;
   }
-  *(NUMTX *)node->pad0 = *matrix;
-  node->size = size;
-  node->growth = growth;
+  node->matrix = *matrix;
   node->initial_size = size;
-  *(void **)node->pad4c = material;
+  node->end_size = growth;
+  node->size = size;
+  node->material = material;
   node->age = 0.0f;
   node->lifetime = lifetime;
   node->delay = delay;
   node->flags = flags;
-  *(u32 *)node->rgba = start_color;
-  *(u32 *)node->start_rgba = start_color;
-  *(u32 *)node->end_rgba = end_color;
+  node->start_color = start_color;
+  node->color = start_color;
+  node->end_color = end_color;
   if (velocity != NULL) {
-    *(NUVEC *)&node->vx = *velocity;
+    node->velocity = *velocity;
   } else {
-    *(NUVEC *)&node->vx = v000;
+    node->velocity = v000;
   }
 }
 
@@ -636,10 +604,10 @@ LightningManager::LightningManager() { FUN_006567d0(); }
 // FUNCTION: LEGOBATMAN 0x00657270
 void LightningMtlView::DestroyMtls() {
   if (mtl_b != NULL) {
-    NuMtlDestroy((MtlFlags *)mtl_b);
+    NuMtlDestroy((numtl_s *)mtl_b);
   }
   if (mtl_a != NULL) {
-    NuMtlDestroy((MtlFlags *)mtl_a);
+    NuMtlDestroy((numtl_s *)mtl_a);
   }
 }
 

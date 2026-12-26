@@ -3,15 +3,18 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct FRAME_PAD;
 struct NuPad;
+struct nupad_s;
 
 extern "C" void NuMouseRead(void);
 void PcInputCopyCapture(i32 idx, i32 flag, i32 slot);
 extern "C" i32 NuPad_Interface_GetMaxDevices(void);
-extern "C" void NuPadOpenPS(FRAME_PAD *pad);
-extern "C" void NuPadClosePS(FRAME_PAD *pad);
+i32 GamePadReadBackend(nupad_s *pad, i32 ignored);
+extern "C" void NuPadOpenPS(nupad_s *pad);
+extern "C" void NuPadClosePS(nupad_s *pad);
 extern "C" void NuPadInitPS(NuPad *);
+extern "C" void NuPadSetMotorsPS(i32 port, i32 motor0, i32 motor1);
+extern "C" void NuPadAutoConfigure(i32 count);
 void PcInput_SetCtrlStringPlayer(i8 v);
 i32 PcInput_GetCtrlStringPlayer(void);
 extern "C" void PcInput_DisableAllKeyboards(void);

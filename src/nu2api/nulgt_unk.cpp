@@ -1592,7 +1592,7 @@ extern "C" void NuDisplayListAnimateMtls(f32 frame_time) {
         if (material->shader.animation_ids[layer] == -1) {
           continue;
         }
-        animation = &material->uv_animations[layer];
+        animation = &material->shader.uv_animations[layer];
         u = 0.0f;
         switch (animation->u_mode) {
         case 2:
@@ -2333,7 +2333,6 @@ void *NuScratchAlloc128(i32 size);
 extern "C" void NuScratchRelease(void);
 extern "C" void NuVec4MtxTransformVU0(nuvec4_s *out, nuvec4_s *in, numtx_s *m);
 void Unk_00691d80(NUVEC4 *out, NUVEC4 *input, f32 scale);
-f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 extern "C" f32 NuFsqrt(f32 f);
 
 // FUNCTION: LEGOBATMAN 0x007228d0
@@ -3666,8 +3665,6 @@ void FUN_00726b80(NUVEC *axes, NUMTX *matrix, NUVEC *offset, f32 near_value,
     g_unk029f4634 += 6;
   }
 }
-
-void NuVecCross(nuvec_s *out, const nuvec_s *left, const nuvec_s *right);
 
 struct Unk7258f0Cyl {
   f32 centre[3];

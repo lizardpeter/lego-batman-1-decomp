@@ -819,7 +819,6 @@ struct Unk606640View {
 };
 
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 
 // FUNCTION: LEGOBATMAN 0x00606640
 static void FUN_00606640(Unk606640View *o, Unk606640Target *a,

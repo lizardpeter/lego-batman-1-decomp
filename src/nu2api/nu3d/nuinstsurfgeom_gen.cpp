@@ -13,7 +13,7 @@
 #include "unk_006f3b70_api.h"
 
 // GLOBAL: LEGOBATMAN 0x029f3ebc
-extern i32 g_nuInstSurfGeomUnk029f3ebc;
+i32 g_nuInstSurfGeomUnk029f3ebc;
 // GLOBAL: LEGOBATMAN 0x029f3ecc
 extern i32 g_nuInstSurfGeomUnk029f3ecc;
 // GLOBAL: LEGOBATMAN 0x029f3ed0
@@ -23,15 +23,42 @@ extern i32 g_nuInstSurfGeomUnk029f3ed8;
 // GLOBAL: LEGOBATMAN 0x029f3edc
 extern void *g_nuInstSurfGeomUnk029f3edc;
 
-extern i32 g_nuInstSurfGeomUnk009a2464;
+// The four accessors and Initialise occur in this order on the Mac.
+// GLOBAL: LEGOBATMAN 0x009a2460
+extern i32 g_unk009a2460;
+// GLOBAL: LEGOBATMAN 0x009a246c
+extern i32 g_unk009a246c;
+// GLOBAL: LEGOBATMAN 0x009a2470
+extern i32 g_unk009a2470;
+// GLOBAL: LEGOBATMAN 0x009a2474
+extern i32 g_unk009a2474;
+// GLOBAL: LEGOBATMAN 0x009a2478
+extern i32 g_unk009a2478;
+
+// FUNCTION: LEGOBATMAN 0x00709d70
+void NuInstSurfGeom::SetSkinUpdate(i32 value) {
+  g_unk009a2460 = value;
+  g_unk009a246c = 1;
+  g_unk009a2470 = 1;
+  g_unk009a2478 = g_unk009a2474 = value != 0;
+}
+
+// GLOBAL: LEGOBATMAN 0x009a2464
+extern i32 g_unk009a2464;
+
+// FUNCTION: LEGOBATMAN 0x00709da0
+void NuInstSurfGeom::SetRenderDetail(i32 value) { g_unk009a2464 = value; }
+
+// FUNCTION: LEGOBATMAN 0x00709db0
+i32 NuInstSurfGeom::GetSkinUpdate(void) { return g_unk009a2460; }
 
 // FUNCTION: LEGOBATMAN 0x00709dc0
-i32 NuInstSurfGeom_GetUnk009a2464(void) { return g_nuInstSurfGeomUnk009a2464; }
-
-i32 FUN_006f3f00(void);
+i32 NuInstSurfGeom::GetRenderDetail(void) { return g_unk009a2464; }
 
 // FUNCTION: LEGOBATMAN 0x00709dd0
-void Unk_00709dd0(void) { g_nuInstSurfGeomUnk029f3ebc = FUN_006f3f00(); }
+void NuInstSurfGeom::Initialise(void) {
+  g_nuInstSurfGeomUnk029f3ebc = FUN_006f3f00();
+}
 
 // FUNCTION: LEGOBATMAN 0x00709de0
 i32 NuInstSurfGeom::Destroy() {
@@ -66,7 +93,6 @@ extern InstSurfEntry44 *g_unk029f3ec4;
 
 struct RelHolder;
 i32 FUN_006e92a0(RelHolder *h);
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
 struct IsgMesh {
   u32 skin_id;

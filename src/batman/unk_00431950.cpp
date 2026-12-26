@@ -22,6 +22,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/ripples_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
@@ -2377,7 +2378,6 @@ struct Unk63fd30Owner;
 struct List00656910 {
   void Reset();
 };
-struct RippleResetView;
 struct GRVWorld;
 struct Unk00655990Obj;
 struct level_sfx_pulse_prefix_s;
@@ -2394,10 +2394,7 @@ struct List006323a0;
 struct List00430f30;
 struct cutsys_s;
 struct OPTIONSSAVE_s;
-struct Unk006be0e0Proc;
 struct GIZMOBLOWUPTYPE_s;
-struct ripple_set_s;
-typedef struct ripple_set_s RIPPLE_SET;
 #include "../nu2api/nu3d/nuhspecial.h"
 
 struct Level00435140 {
@@ -2504,7 +2501,6 @@ extern u32 g_unk00aca1f0;
 // GLOBAL: LEGOBATMAN 0x00aca1f4
 extern u32 g_unk00aca1f4;
 extern u8 g_unk00aca1f8;
-extern RIPPLE_SET *g_unk009c5b24;
 extern f32 chattersfxwait;
 // GLOBAL: LEGOBATMAN 0x009c5b30
 extern f32 g_unk009c5b30;
@@ -2587,7 +2583,6 @@ void FUN_0063fd30(Unk63fd30Owner *owner);
 void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed);
 void ResetRepeatSfx(void);
 void SurfaceMaskOn(u32 *surface_mask);
-void RippleReset(RippleResetView *v);
 void Grabber_Reset(GRVWorld *world);
 void HideAllFaderSpecials(Unk00655990Obj *obj);
 void GizmoSysClearLevelProgress(void *world, i32 progress_index);
@@ -2695,7 +2690,7 @@ void CheckResetBits() {
   FUN_005f8b20((int *)&g_unk00aca1f0);
   FUN_005f8b20((int *)&g_unk00aca1f4);
   FUN_005f8b20((int *)&g_unk00aca1f8);
-  RippleReset((RippleResetView *)g_unk009c5b24);
+  ResetRippleSet(g_unk009c5b24);
   Grabber_Reset((GRVWorld *)g_unk00960894);
   HideAllFaderSpecials((Unk00655990Obj *)g_unk00960894);
   chattersfxwait = 3.0f;
@@ -2750,7 +2745,7 @@ void CheckResetBits() {
       if (FreePlay == 0 && (MISSIONDATA *)Mission_Active(0) == 0 &&
           PLAYERS00435140[i]->rider == 0 &&
           AIScriptSetBaseScriptStateByName(
-              (Unk006be0e0Proc *)((char *)Player[i] + 0x290), "InActive") !=
+              (AISCRIPTPROCESS_s *)((char *)Player[i] + 0x290), "InActive") !=
               0) {
         PLAYERS00435140[i]->flags1fc &= ~0x1000;
       } else {
@@ -3351,10 +3346,6 @@ void Game_KillPart(char *obj, i32 mode) {
     }
   }
 }
-
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
 
 // GLOBAL: LEGOBATMAN 0x008510b8
 extern f32 g_unk008510b8;

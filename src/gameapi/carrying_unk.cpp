@@ -199,7 +199,6 @@ void MiniKits_Init(VARIPTR *buffer, VARIPTR *end) {
 }
 
 extern char g_unk0096683c[];
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 
 // FUNCTION: LEGOBATMAN 0x00647050
 void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
@@ -744,7 +743,6 @@ done:
 }
 
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 GameObject_s *FindNearestBoss(nuvec_s *position, f32 range,
                               GameObject_s *exclude);
 i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
@@ -1614,7 +1612,6 @@ void MiniKit_Tick(Unk00647b60Obj *o) {
   o->fe0 = (u16)(i32)(NuSinApprox(o->fe2 * 2) * 1820.0);
 }
 
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 struct GAMECAMERA_s;
 void EndChallenge(i32 mode, i32 b);
 // GLOBAL: LEGOBATMAN 0x0095f624

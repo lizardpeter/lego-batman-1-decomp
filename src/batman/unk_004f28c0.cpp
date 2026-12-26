@@ -455,7 +455,6 @@ struct ANIMPACKET_s;
 struct GIZMOBLOWUP_s;
 i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void NewBuzzFrames(void *pad, i32 frames, i32 arg);
 void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00937270
 extern CHEAT_s g_unk00937270;
@@ -608,7 +607,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
         GIZMOBLOWUP_s *blowup =
             (GIZMOBLOWUP_s *)list2[qrand() / (0xffff / n + 1)];
         GizmoBlowupBlowup(blowup, 1, 6, 1, 0, 1);
-        NewBuzzFrames(*(void **)PTR(obj, 0x112c), 2, 0);
+        NewBuzzFrames(*(nupad_s **)PTR(obj, 0x112c), 2, 0);
         if (*(u8 *)(obj + 0x1fc) & 0x80)
           Hint_SetComplete(g_unk00960e1c);
       }

@@ -14,9 +14,11 @@
 #include "../../batman/unk_0051e910_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
+#include "nutex.h"
 #include "numtl_unk_api.h"
 #include "unk_00528e10_api.h"
 #include "unk_00595380_api.h"
+#include "../../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005940b0
@@ -76,7 +78,6 @@ struct NuFileDevice_s {
 };
 // GLOBAL: LEGOBATMAN 0x0099f288
 extern NuFileDevice_s *g_unk0099f288; // default file device
-void NuMtlUpdate(numtl_s *mtl);
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif
@@ -104,8 +105,6 @@ extern CNuConsole g_nuConsole;
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 g_unk009d10c4; // pixel shader model
-// GLOBAL: LEGOBATMAN 0x009d08d8
-extern void *g_unk009d08d8; // the D3D device
 
 // Bink's BINKTEXTURESET (0xd8 bytes).
 struct BINKTEXTURESET_s {
@@ -117,35 +116,6 @@ struct BINKTEXTURESET_s {
   u32 crcb_height;  // 0x50
   u8 pad54[0xb8 - 0x54];
   IDirect3DTexture9 *tex[8]; // 0xb8
-};
-
-// Texture descriptor the FMV planes are mapped to (0x80 bytes, as in
-// nutex_pc.cpp).
-struct NuTex {
-  i32 width;  // 0x00
-  i32 height; // 0x04
-  u8 pad08[0x18 - 0x8];
-  u32 u18;
-  u32 u1c;
-  u32 u20;
-  u32 u24;
-  u32 u28;
-  u32 b2c : 5; // 0x2c
-  u32 b2c_rest : 27;
-  u32 u30;
-  u32 u34;
-  u32 u38;
-  u32 u3c;
-  u32 u40;
-  u32 u44;
-  u32 u48;
-  u32 u4c;
-  u32 u50;
-  u32 u54;
-  u8 pad58[0x74 - 0x58];
-  u32 u74;
-  u32 u78;
-  IDirect3DTexture9 *d3dtex; // 0x7c
 };
 
 // Mac typeinfo: NuFmvStream (and NuFmvBuffer) have one public base at offset
@@ -208,9 +178,9 @@ public:
   u32 u10c;                  // 0x10c
   u32 u110;                  // 0x110
   u32 u114;                  // 0x114
-  NuTex tex[3];              // 0x118, Y/cR/cB planes
+  NUNATIVETEX tex[3];        // 0x118, Y/cR/cB planes
   u32 u298;                  // 0x298
-  NuTex sm1;                 // 0x29c, shader model 1 path
+  NUNATIVETEX sm1;           // 0x29c, shader model 1 path
   u8 b31c;                   // 0x31c
   u8 pad31d[0x320 - 0x31d];
 };
@@ -336,7 +306,7 @@ bool NuFmvStreamPCBink::TrackExists(u32 track) {
 void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
   if (g_unk009d10c4 >= 4)
-    FUN_00595520((i32)g_unk009d08d8, (char *)&textures, all);
+    FUN_00595520((i32)d3dCore.device, (char *)&textures, all);
   else
     PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
   NudxFw_D3DEndCriticalSection();
@@ -345,7 +315,7 @@ void NuFmvStreamPCBink::ReleaseTextures(bool all) {
 // FUNCTION: LEGOBATMAN 0x005942c0
 void NuFmvStreamPCBink::MapBinkTexturesToTIDs() {
   tex[0].b2c = 0;
-  tex[0].u18 = 0;
+  tex[0].ref_count = 0;
   tex[0].u1c = 0;
   tex[0].u20 = u10c;
   tex[0].u24 = 0;
@@ -360,8 +330,8 @@ void NuFmvStreamPCBink::MapBinkTexturesToTIDs() {
   tex[0].u4c = 0;
   tex[0].u50 = 0;
   tex[0].u54 = 0;
-  tex[0].u74 = 0;
-  tex[0].u78 = 0;
+  tex[0].image_data = 0;
+  tex[0].size = 0;
   tex[1] = tex[0];
   tex[2] = tex[0];
   if (g_unk009d10c4 >= 4) {
@@ -448,10 +418,10 @@ NuFmvStreamPCBink::NuFmvStreamPCBink() {
   u114 = 0;
   u298 = 0;
   b31c = 0;
-  memset(&tex[0], 0, sizeof(NuTex));
-  memset(&tex[1], 0, sizeof(NuTex));
-  memset(&tex[2], 0, sizeof(NuTex));
-  memset(&sm1, 0, sizeof(NuTex));
+  memset(&tex[0], 0, sizeof(NUNATIVETEX));
+  memset(&tex[1], 0, sizeof(NUNATIVETEX));
+  memset(&tex[2], 0, sizeof(NUNATIVETEX));
+  memset(&sm1, 0, sizeof(NUNATIVETEX));
 }
 
 // FUNCTION: LEGOBATMAN 0x00594690
@@ -501,7 +471,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
     BinkDoFrame(bink);
   }
   if (g_unk009d10c4 >= 4)
-    FUN_00595a20(g_unk009d08d8, (char *)&textures, (char *)bink);
+    FUN_00595a20(d3dCore.device, (char *)&textures, (char *)bink);
   else
     BlitSM1Texture();
   if (BinkWait(bink))
@@ -533,7 +503,7 @@ bool NuFmvStreamPCBink::CreateTextures(bool all) {
       memset(&textures, 0, sizeof(textures));
     }
     BinkGetFrameBuffersInfo(bink, &textures.total_frames);
-    if (!FUN_00595670((Unk595670Dev *)g_unk009d08d8, (char *)&textures, all))
+    if (!FUN_00595670((Unk595670Dev *)d3dCore.device, (char *)&textures, all))
       BinkClose(bink);
     else
       BinkRegisterFrameBuffers(bink, &textures.total_frames);
@@ -574,11 +544,11 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
   NuThreadCriticalSectionBegin(ms_OpenCriticalSection);
   if (!b31c) {
     if (g_unk009d10c4 >= 4) {
-      u10c = NuTexRegisterDimensions((nunativetex_s *)&tex[0]);
-      u110 = NuTexRegisterDimensions((nunativetex_s *)&tex[1]);
-      u114 = NuTexRegisterDimensions((nunativetex_s *)&tex[2]);
+      u10c = NuTexRegisterDimensions(&tex[0]);
+      u110 = NuTexRegisterDimensions(&tex[1]);
+      u114 = NuTexRegisterDimensions(&tex[2]);
     } else {
-      u298 = NuTexRegisterDimensions((nunativetex_s *)&sm1);
+      u298 = NuTexRegisterDimensions(&sm1);
     }
     b31c = 1;
   }

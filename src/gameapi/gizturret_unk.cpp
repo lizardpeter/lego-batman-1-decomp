@@ -1567,7 +1567,6 @@ struct Unk661d60Player {
   char pad200[0x112c - 0x200];
   Unk661d60Pad *pad;
 };
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
 void Hint_SetComplete(i32 id);
 extern nuvec_s g_unk0095fd20;
 extern i32 g_unk00960d98;

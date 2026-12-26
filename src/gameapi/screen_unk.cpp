@@ -12,6 +12,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -22,6 +23,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "utilities_unk_api.h"
+#include "../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005a3aa0
@@ -234,63 +236,45 @@ extern f32 g_backdropColourTarget4;
 // GLOBAL: LEGOBATMAN 0x0095f838
 extern f32 g_backdropColourBlend;
 
-struct FADEMTL_s {
-  u8 pad0[0x40];
-  u32 b0 : 4;
-  u32 b4 : 2;
-  u32 b6 : 2;
-  u32 b8 : 2;
-  u32 b10 : 2;
-  u32 b12 : 2;
-  u32 b14 : 2;
-  u32 b16 : 2;
-  u32 b18 : 1;
-  u8 pad1[0x70 - 0x44];
-  f32 opacity;
-  u16 texture_id;
-  u16 sort_priority;
-};
-FADEMTL_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(FADEMTL_s *mtl);
 // GLOBAL: LEGOBATMAN 0x00a97ce8
-extern FADEMTL_s *g_unk00a97ce8;
+extern NUMTL *g_unk00a97ce8;
 // GLOBAL: LEGOBATMAN 0x00a97cec
-extern FADEMTL_s *g_unk00a97cec;
+extern NUMTL *g_unk00a97cec;
 // GLOBAL: LEGOBATMAN 0x00a97cf0
-extern FADEMTL_s *g_unk00a97cf0;
+extern NUMTL *g_unk00a97cf0;
 
 // FUNCTION: LEGOBATMAN 0x005a3f60
 extern "C" void CreateFadeMaterials(void) {
   g_unk00a97ce8 = NuMtlCreate(1);
-  g_unk00a97ce8->b14 = 3;
-  g_unk00a97ce8->b4 = 1;
-  g_unk00a97ce8->b16 = 2;
-  g_unk00a97ce8->b8 = 1;
-  g_unk00a97ce8->b10 = 1;
-  g_unk00a97ce8->b18 = 1;
-  g_unk00a97ce8->b0 = 3;
+  g_unk00a97ce8->attribs.z_mode = 3;
+  g_unk00a97ce8->attribs.filter_mode = 1;
+  g_unk00a97ce8->attribs.lighting = 2;
+  g_unk00a97ce8->attribs.u_address = 1;
+  g_unk00a97ce8->attribs.v_address = 1;
+  g_unk00a97ce8->attribs.vertex_colour = 1;
+  g_unk00a97ce8->attribs.alpha_mode = 3;
   NuMtlUpdate(g_unk00a97ce8);
 
   g_unk00a97cec = NuMtlCreate(1);
-  g_unk00a97cec->b14 = 3;
-  g_unk00a97cec->b4 = 1;
-  g_unk00a97cec->b16 = 2;
-  g_unk00a97cec->b8 = 1;
-  g_unk00a97cec->b10 = 1;
-  g_unk00a97cec->b18 = 1;
-  g_unk00a97cec->b0 = 1;
+  g_unk00a97cec->attribs.z_mode = 3;
+  g_unk00a97cec->attribs.filter_mode = 1;
+  g_unk00a97cec->attribs.lighting = 2;
+  g_unk00a97cec->attribs.u_address = 1;
+  g_unk00a97cec->attribs.v_address = 1;
+  g_unk00a97cec->attribs.vertex_colour = 1;
+  g_unk00a97cec->attribs.alpha_mode = 1;
   NuMtlUpdate(g_unk00a97cec);
 
   g_unk00a97cf0 = NuMtlCreate(1);
-  g_unk00a97cf0->b14 = 3;
-  g_unk00a97cf0->b8 = 1;
-  g_unk00a97cf0->b10 = 1;
-  g_unk00a97cf0->b4 = 1;
-  g_unk00a97cf0->b16 = 2;
-  g_unk00a97cf0->b18 = 1;
+  g_unk00a97cf0->attribs.z_mode = 3;
+  g_unk00a97cf0->attribs.u_address = 1;
+  g_unk00a97cf0->attribs.v_address = 1;
+  g_unk00a97cf0->attribs.filter_mode = 1;
+  g_unk00a97cf0->attribs.lighting = 2;
+  g_unk00a97cf0->attribs.vertex_colour = 1;
   g_unk00a97cf0->opacity = 1.0f;
-  g_unk00a97cf0->b0 = 1;
-  g_unk00a97cf0->texture_id = 0;
+  g_unk00a97cf0->attribs.alpha_mode = 1;
+  g_unk00a97cf0->tex_id = 0;
   g_unk00a97cf0->sort_priority = 0x7ffe;
   NuMtlUpdate(g_unk00a97cf0);
 }
@@ -896,8 +880,6 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
 
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 g_unk0094c070;
-// GLOBAL: LEGOBATMAN 0x009d0f00
-extern f32 g_unk009d0f00;
 // GLOBAL: LEGOBATMAN 0x00ad7555
 extern u8 g_unk00ad7555;
 // GLOBAL: LEGOBATMAN 0x00ad755c
@@ -920,7 +902,7 @@ void FUN_005a5020(i32 widescreen) {
       ratio = 1.6f;
       break;
     case 3:
-      ratio = g_unk009d0f00;
+      ratio = d3dCore.aspect2;
       break;
     case 0:
       ratio = 1.3333334f;
@@ -948,7 +930,7 @@ void FUN_005a5020(i32 widescreen) {
       ratio = 1.6f;
       break;
     case 3:
-      ratio = g_unk009d0f00;
+      ratio = d3dCore.aspect2;
       break;
     case 0:
       ratio = 1.3333334f;
@@ -1028,10 +1010,6 @@ void FUN_005a5280(void) {
   g_unk00a97d4c = SeekLinearF(g_unk00a97d4c, target, FRAMETIME * 2.0f);
 }
 
-#include "../nu2api/nu3d/numtl.h"
-
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
-void NuMtlUpdate(numtl_s *mtl);
 extern i32 g_unk00a97d58;
 extern i32 g_unk00a97d34;
 
@@ -1081,10 +1059,9 @@ void FUN_005a5330(i32 widescreen) {
   }
   height = (i32)(NuSinApprox((i32)(g_unk00a97d4c * 16384.0)) *
                  (border_scale * 3616.0));
-  NuRndrRect2di(-10, -10, 0x2814, height + 10, 0x80ffffff,
-                (numtl_s *)g_unk00a97ce8);
+  NuRndrRect2di(-10, -10, 0x2814, height + 10, 0x80ffffff, g_unk00a97ce8);
   NuRndrRect2di(-10, 0xe20 - height, 0x2814, height + 10, 0x80ffffff,
-                (numtl_s *)g_unk00a97ce8);
+                g_unk00a97ce8);
   if (g_unk00acb71c != NULL) {
     FUN_0061ce10(g_unk00acb71c);
   }
@@ -1347,7 +1324,7 @@ extern u8 g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x00a97d74
 extern f32 g_unk00a97d74;
 // GLOBAL: LEGOBATMAN 0x00ab05a4
-extern void *SolidMtl;
+extern NUMTL *SolidMtl;
 
 // GLOBAL: LEGOBATMAN 0x00a97d9c
 extern i32 g_unk00a97d9c; // FadeSys.pending_type
@@ -1563,8 +1540,7 @@ extern "C" void DrawFadeScreenWipe(void) {
                       g_unk00a97cec);
   }
   if (skip_solid == 0) {
-    NuRndrRect2di(x - 0x10, y - 0x10, width + 0x10, height + 0x10, 0,
-                  (numtl_s *)SolidMtl);
+    NuRndrRect2di(x - 0x10, y - 0x10, width + 0x10, height + 0x10, 0, SolidMtl);
   }
   NuRndrEndScene();
 }

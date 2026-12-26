@@ -3361,10 +3361,6 @@ extern "C++" void FUN_005f52c0(GameObject_s *obj, i32 current);
 extern "C++" void InitSurfaceInfo(GameObject_s *obj);
 extern "C++" i32 rtlDynamicSetType(i32 id, i32 type);
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
-extern "C++" void AISysGetCharacterPathPos(struct AISYS *system,
-                                           struct APIOBJECT_s *object,
-                                           struct AIPACKET *packet, i32 checks,
-                                           i32 ground);
 extern "C++" void FUN_0063e260(void *c, void *b, void *a);
 extern "C++" void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
 extern "C++" void PortalGameObject(GameObject_s *object, i32 enabled,
@@ -3654,9 +3650,11 @@ struct PathPosPacket {
   u8 pad180[0x2a0 - 0x180];
 };
 
+// Callers through 0x0040283d pass a sixth argument that the body never reads.
 // FUNCTION: LEGOBATMAN 0x00449a10
-void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
-                  nuvec_s *path_position, struct AIPATH *path, i32 mask) {
+void AISysGetPathPos2(AISYS_s *system, nuvec_s *position,
+                      AIPATHINFO_s *path_info, nuvec_s *path_position,
+                      AIPATH_s *path, i32 mask) {
   if (system != NULL && position != NULL && path_info != NULL) {
     PathPosPacket packet;
     PathPosObject object;
@@ -3666,10 +3664,10 @@ void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
     object.position = *position;
     packet.terrain_origin = *position;
     if (path != NULL) {
-      AISysCharacterSetPath((struct AIPACKET *)&packet, path);
+      AISysCharacterSetPath((AIPACKET *)&packet, (AIPATH *)path);
     }
-    AISysGetCharacterPathPos(system, (struct APIOBJECT_s *)&object,
-                             (struct AIPACKET *)&packet, 0xff, 1);
+    AISysGetCharacterPathPos((AISYS *)system, (APIOBJECT_s *)&object,
+                             (AIPACKET *)&packet, 0xff, 1);
     memcpy(path_info, packet.path_info, 0x1c);
     if (path_position != NULL) {
       *path_position = packet.last_path_position;
@@ -6799,22 +6797,10 @@ f32 Condition_ImAGirl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-struct AIPATHNODE_s {
-  u8 pad0[0x10];
-  u8 index; // 0x10
-  u8 pad11[0x5c - 0x11];
-};
-
-struct AIPATHSET_s {
-  u8 pad0[0x7c];
-  AIPATHNODE_s *nodes; // 0x7c
-  u8 pad80[4];
-  i8 **reachable; // 0x84, [from][to] != -1 when a route exists
-};
 
 struct AIPATHFIND_s {
   u8 pad0[8];
-  AIPATHSET_s *set; // 0x08
+  AIPATH_s *set; // 0x08
 };
 
 // AISYS_s is opaque here; only the path finder is evidenced.
@@ -6828,9 +6814,8 @@ void *Condition_CanGetToNodeInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   AIPATHNODE_s *node;
   if (sys != NULL && ((AISysPathFind_s *)sys)->pathfind != NULL &&
       ((AISysPathFind_s *)sys)->pathfind->set != NULL &&
-      (node = AIPathFindNode(
-           sys, (AIPATH_s *)((AISysPathFind_s *)sys)->pathfind->set, name)) !=
-          NULL)
+      (node = AIPathFindNode(sys, ((AISysPathFind_s *)sys)->pathfind->set,
+                             name)) != NULL)
     return (void *)(node - ((AISysPathFind_s *)sys)->pathfind->set->nodes);
   return (void *)-1;
 }

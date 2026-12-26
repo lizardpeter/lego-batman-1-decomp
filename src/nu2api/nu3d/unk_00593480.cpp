@@ -10,6 +10,7 @@
 
 #include "../nucore/nupad_gen_api.h"
 #include "../nucore/nutime_unk_api.h"
+#include "numtl.h"
 #include "numtl_unk_api.h"
 #include "unk_006fa8f0_api.h"
 
@@ -40,12 +41,6 @@ void Unk_InlineUser_005934b0(u32 ms) { Unk_005934b0(ms); }
 // GLOBAL: LEGOBATMAN 0x0095e610
 static i32 g_unk0095e610[3] = {-1};
 
-struct Unk5934Mtl {
-  char pad0[0x40];
-  u32 word;
-  char pad44[0x70 - 0x44];
-  f32 opacity;
-};
 // The movie's memory block and video stream, and the two movie slots.
 struct Unk5936Slot {
   virtual bool Init(void *start, i32 size, i32 flag);
@@ -67,37 +62,36 @@ struct Unk5936Stream {
   u8 open;
 };
 struct Unk593ff0 {
-  Unk5934Mtl *mtl;
+  NUMTL *mtl;
   u8 open;               // 0x4
   Unk5936Slot *buf;      // 0x8
   Unk5936Stream *stream; // 0xc
 };
-extern Unk5934Mtl *g_unk00a94000;
+extern NUMTL *g_unk00a94000;
 // GLOBAL: LEGOBATMAN 0x00a94004
 extern Unk593ff0 g_unk00a94004[2];
-void NuMtlUpdate(Unk5934Mtl *mtl);
 
 // FUNCTION: LEGOBATMAN 0x005934c0
 void FUN_005934c0(void) {
   g_unk00a94004[0].open = 0;
   g_unk00a94004[1].open = 0;
-  g_unk00a94000 = (Unk5934Mtl *)NuMtlCreateEx(1, 10);
-  g_unk00a94004[0].mtl = (Unk5934Mtl *)NuMtlCreateEx3D(1, 10);
-  g_unk00a94004[1].mtl = (Unk5934Mtl *)NuMtlCreateEx3D(1, 10);
+  g_unk00a94000 = NuMtlCreateEx(1, 10);
+  g_unk00a94004[0].mtl = NuMtlCreateEx3D(1, 10);
+  g_unk00a94004[1].mtl = NuMtlCreateEx3D(1, 10);
   for (i32 i = 0; i < 3; i++) {
-    Unk5934Mtl *g = g_unk00a94000;
-    Unk5934Mtl *m;
+    NUMTL *g = g_unk00a94000;
+    NUMTL *m;
     if (i == 2) {
       m = g;
     } else {
       m = g_unk00a94004[i].mtl;
     }
-    u32 w = m->word;
+    u32 w = m->attribs.word;
     m->opacity = 1.0f;
     w = (w & 0xff9ff5f0) | (u32)(i != 2 ? 1 : 0) & 0xf | 0x14c500;
-    m->word = w;
+    m->attribs.word = w;
     if (m != g) {
-      m->word = w & 0xffff3fff;
+      m->attribs.word = w & 0xffff3fff;
     }
     NuMtlUpdate(m);
   }
@@ -151,7 +145,6 @@ i32 NuVideoSetSwapMode(i32 mode);
 void NuRndrBeginScene(i32 flags);
 void NuRndrEndScene(void);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
-void NuPadUpdatePads(void);
 void FUN_00594f50(f32 dt);
 void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
                          u32 arg);

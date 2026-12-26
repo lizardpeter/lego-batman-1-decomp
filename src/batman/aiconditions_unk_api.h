@@ -4,6 +4,8 @@
 #include "../nu2api/nucore/common.h"
 
 struct AILOCATOR;
+struct AIPATHINFO_s;
+struct AIPATH_s;
 struct AISYS_s;
 struct AiAlertObj;
 struct AiMaskOwner;
@@ -33,6 +35,9 @@ GameObject_s *AddDynamicCreature(i32 model, nuvec_s *position, i32 angle,
                                  nugspline_s *spline, nuvec_s *spline_offset,
                                  i32 spline_mode, i32 creature_set,
                                  PLAYERITEMTYPE_s *item);
+void AISysGetPathPos2(AISYS_s *system, nuvec_s *position,
+                      AIPATHINFO_s *path_info, nuvec_s *path_position,
+                      AIPATH_s *path, i32 mask);
 i32 FUN_00449f70(void);
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 AILOCATOR *LocalGetRandomLocator(AILOCATOR **locators, i32 count,

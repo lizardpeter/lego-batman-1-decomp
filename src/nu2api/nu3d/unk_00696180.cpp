@@ -8,12 +8,15 @@
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 #include "shaderbuilder.h"
+#include "nutex.h"
 
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
+#include "numtl_unk_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_0069c950_api.h"
+#include "../../batman/pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x00696180
 static f32 NuSinApprox(i32 angle);
@@ -151,7 +154,6 @@ struct NuShaderObject {                         // size 0x4d8
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 extern i32 g_unk00adf6ec;
 extern i32 g_unk00adf6f0;
-extern i32 g_unk009d094c;
 
 // FUNCTION: LEGOBATMAN 0x00696340
 static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
@@ -171,8 +173,8 @@ static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
   }
   if (level < 1) {
     level = 1;
-  } else if (level > g_unk009d094c) {
-    level = g_unk009d094c;
+  } else if (level > (i32)d3dCore.caps_10.MaxAnisotropy) {
+    level = d3dCore.caps_10.MaxAnisotropy;
   }
   PCDeviceSetSamplerState(*stage, 10, level);
 }
@@ -321,12 +323,6 @@ struct ShaderUniformRecord {
 // GLOBAL: LEGOBATMAN 0x0099af10
 extern ShaderUniformRecord ShaderUniformRecords[118];
 
-struct NUNATIVETEX {
-  u8 pad0[0x7c];
-  void *resource; // 0x7c
-};
-NUNATIVETEX *NuTextureGetDimensions(i32 tex_id);
-
 struct NuAngVecUnk {
   i32 x, y, z;
 };
@@ -346,15 +342,12 @@ struct NUWIND {
 
 struct ShaderParamTableView;
 struct Unk0069cb00Material;
-struct PCEffectTexView;
 void FUN_0069cb00(ShaderParamTableView *shader, Unk0069cb00Material *material);
 void FUN_006ea520(i32 v);
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 f32 NuVec4Unk00969f00(void);
 i32 ClampPositiveF32(f32 x);
 
-// GLOBAL: LEGOBATMAN 0x009d0920
-extern u32 g_unk009d0920;
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 g_unk009d10c4;
 // GLOBAL: LEGOBATMAN 0x00adf68c
@@ -363,20 +356,8 @@ extern i32 g_unk00adf68c;
 extern NUWIND *g_unk00adf6cc;
 // GLOBAL: LEGOBATMAN 0x00b109d0
 extern u8 g_unk00b109d0[];
-// GLOBAL: LEGOBATMAN 0x029dcc08
-extern PCEffectTexView *g_unk029dcc08;
 // GLOBAL: LEGOBATMAN 0x029f3f7c
 extern f32 g_unk029f3f7c;
-struct IDirect3DBaseTexture9;
-struct IDirect3DTexture9;
-// GLOBAL: LEGOBATMAN 0x029dcbbc
-extern IDirect3DBaseTexture9 *g_LegoEnvTexture;
-// GLOBAL: LEGOBATMAN 0x029dcbc0
-extern IDirect3DBaseTexture9 *g_PhongEnvTexture;
-// GLOBAL: LEGOBATMAN 0x00b0988c
-extern IDirect3DTexture9 *g_permTexture2d;
-// GLOBAL: LEGOBATMAN 0x02996568
-extern IDirect3DTexture9 *g_permGradTexture;
 
 // The next three are copies of 0x00695cf0, 0x00695d50 and 0x00695df0
 // (unk_006951b0.cpp), statics that take register arguments: the original file
@@ -689,14 +670,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (g_unk009d0920 & 0x400) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (g_unk009d0920 & 0x4000000) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;
@@ -716,14 +697,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (g_unk009d0920 & 0x400) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (g_unk009d0920 & 0x4000000) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;
@@ -743,14 +724,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (g_unk009d0920 & 0x400) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (g_unk009d0920 & 0x4000000) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;
@@ -770,14 +751,14 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
                           parameter->register_index,
                           (material->attribs >> 10) & 3);
       u32 min_filter;
-      if (g_unk009d0920 & 0x400) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x400) {
         min_filter = 3;
       } else {
         min_filter = 2;
       }
       PCDeviceSetSamplerState(parameter->register_index, 6, min_filter);
       u32 mag_filter;
-      if (g_unk009d0920 & 0x4000000) {
+      if (d3dCore.caps_10.TextureFilterCaps & 0x4000000) {
         mag_filter = 3;
       } else {
         mag_filter = 2;

@@ -20,6 +20,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufile_unk_api.h"
 #include "cnuconsole_unk_api.h"
+#include "pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00525e30
@@ -75,24 +76,6 @@ extern "C" void PcFrameStatsReset(void) {
   memset(&PcFrameStats, 0, sizeof(PcFrameStats));
 }
 
-// The fields of the D3D device object (class in pc/d3dCore.cpp) read here.
-struct Unk525eb0Device {
-  u8 pad0[0xd4];
-  u32 vertex_shader_version; // caps.VertexShaderVersion
-  u8 padd8[0xdc - 0xd8];
-  u32 pixel_shader_version; // caps.PixelShaderVersion
-  u8 pade0[0x5d4 - 0xe0];
-  u32 vendor_id;
-  u32 device_id;
-  u8 pad5dc[0x600 - 0x5dc];
-  u8 force_software;
-
-  u32 GetVendorId() { return vendor_id; }
-  i32 GetDeviceId() { return device_id; }
-  void SetForceSoftware(u8 value) { force_software = value; }
-};
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern Unk525eb0Device g_unk009d08d0;
 // GLOBAL: LEGOBATMAN 0x009d10d0
 extern u8 g_unk009d10d0;
 // GLOBAL: LEGOBATMAN 0x009d10c4
@@ -116,8 +99,8 @@ extern "C" i32 FUN_00525eb0(void) {
   if (g_unk009d10d0) {
     return 1;
   }
-  u32 vertex = g_unk009d08d0.vertex_shader_version;
-  u32 pixel = g_unk009d08d0.pixel_shader_version;
+  u32 vertex = d3dCore.caps_10.VertexShaderVersion;
+  u32 pixel = d3dCore.caps_10.PixelShaderVersion;
   g_unk009d10d0 = 1;
   if (vertex >= 0xfffe0101 && pixel >= 0xffff0101) {
     g_unk009d10c4 = 1;
@@ -133,21 +116,19 @@ extern "C" i32 FUN_00525eb0(void) {
   }
   if (!g_unk009d10c4) {
     if (pixel >= 0xffff0100) {
-      g_unk009d08d0.SetForceSoftware(1);
+      d3dCore.SetForceSoftware(1);
       g_unk009d10c4 = 1;
-    } else if (g_unk009d08d0.GetVendorId() == 0x8086) {
-      g_unk009d08d0.SetForceSoftware(1);
+    } else if (d3dCore.GetVendorId() == 0x8086) {
+      d3dCore.SetForceSoftware(1);
       g_unk009d10c4 = 1;
-      if (g_unk009d08d0.GetDeviceId() == 0x2572 ||
-          g_unk009d08d0.GetDeviceId() == 0x3582 ||
-          g_unk009d08d0.GetDeviceId() == 0x2562 ||
-          g_unk009d08d0.GetDeviceId() == 0x3577) {
+      if (d3dCore.GetDeviceId() == 0x2572 || d3dCore.GetDeviceId() == 0x3582 ||
+          d3dCore.GetDeviceId() == 0x2562 || d3dCore.GetDeviceId() == 0x3577) {
         g_unk009d10c8 = true;
       }
     }
   }
-  if (g_unk009d08d0.GetVendorId() == 0x10de) {
-    switch (g_unk009d08d0.GetDeviceId()) {
+  if (d3dCore.GetVendorId() == 0x10de) {
+    switch (d3dCore.GetDeviceId()) {
     case 0x311:
     case 0x312:
     case 0x314:
@@ -164,8 +145,8 @@ extern "C" i32 FUN_00525eb0(void) {
       }
       break;
     }
-  } else if (g_unk009d08d0.GetVendorId() == 0x8086) {
-    switch (g_unk009d08d0.GetDeviceId()) {
+  } else if (d3dCore.GetVendorId() == 0x8086) {
+    switch (d3dCore.GetDeviceId()) {
     case 0x2582:
     case 0x2772:
     case 0x29b2:

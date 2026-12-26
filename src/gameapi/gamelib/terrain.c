@@ -26,6 +26,7 @@
 #include "../../nu2api/numath/nuvec4_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/numusic/sfx_unk_api.h"
+#include "../../nu2api/nucore/numem_unk_api.h"
 
 // saga's tertype, 0x64 bytes.
 typedef struct tertype {
@@ -731,8 +732,6 @@ typedef struct TERRAIN_GSCENE {
   u8 pad_0x60[0x110 - 0x60];
   TERRAIN_DISPLAY_SCENE *display_scene; // 0x110
 } TERRAIN_GSCENE;
-
-void *NuMemAllocFn(int size, const char *file, int line);
 
 // GLOBAL: LEGOBATMAN 0x009f78ec
 u16 g_unk009f78ec;

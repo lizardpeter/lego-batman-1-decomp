@@ -826,8 +826,6 @@ void Unk_SubSystemBodies::V5() {}
 
 // SYNTHETIC: LEGOBATMAN 0x00796490 EdSubSystem::`scalar deleting destructor'
 
-i32 NuFileWriteInt(i32 file, i32 value);
-
 class BaseEditor {
 public:
   u32 unknown_00[3]; // 0x00: vptr + CSListLink, not modelled
@@ -963,7 +961,6 @@ void BaseEditor::WriteBeginBlock(i32 file, i32 type) {
 }
 
 int NuFileAlign(int file, int mask);
-__int64 NuFileSeek(int file, __int64 offset, int whence);
 
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00796670
@@ -1200,8 +1197,6 @@ i32 Unk796a50(NUVEC *p) {
 
 // from saga-pc nu3d/numtl.h (attribs word at 0x40)
 #include "../../nu2api/nu3d/numtl.h"
-
-void NuMtlUpdate(NUMTL *mtl);
 
 // GLOBAL: LEGOBATMAN 0x02a12590
 extern NUMTL *EdDrawMtl[2];

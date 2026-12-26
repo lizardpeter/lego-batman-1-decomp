@@ -9,6 +9,7 @@
 #include "worldinfo_unk.h"
 
 #include "../gameapi/utilities_unk_api.h"
+#include "aiconditions_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00511810
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -33,9 +34,6 @@ void fairgroundBad_a_Init(WORLDINFO_s *world) {
   g_unk009cf568 =
       (Unk00511870Locator *)AIPathFindLocator(world->aiSys2bf8, "Split_Party");
 }
-
-void FUN_00449a10(struct AISYS *system, nuvec_s *position, void *path_info,
-                  nuvec_s *path_position, struct AIPATH *path, i32 mask);
 
 // FUNCTION: LEGOBATMAN 0x00511870
 void FUN_00511870(WORLDINFO_s *world) {
@@ -70,8 +68,9 @@ void FUN_00511870(WORLDINFO_s *world) {
   }
   g_unk009cf568->position.y =
       GameShadow(NULL, &g_unk009cf568->position, 0.2f, -1);
-  FUN_00449a10((struct AISYS *)world->aiSys2bf8, &g_unk009cf568->position,
-               g_unk009cf568->path_info, &g_unk009cf568->position, NULL, 0xff);
+  AISysGetPathPos2(world->aiSys2bf8, &g_unk009cf568->position,
+                   (AIPATHINFO_s *)g_unk009cf568->path_info,
+                   &g_unk009cf568->position, NULL, 0xff);
 }
 
 // FUNCTION: LEGOBATMAN 0x00511a10

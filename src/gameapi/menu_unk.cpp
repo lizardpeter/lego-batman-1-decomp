@@ -12,9 +12,11 @@
 #include <string.h>
 
 #include "../batman/unk_0051e910_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../batman/pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006bec30
@@ -72,9 +74,6 @@ extern i32 MenuFadeEnabled;
 extern i32 MenuDrawDropShadows;
 // GLOBAL: LEGOBATMAN 0x00ad7330
 extern NUMTL *MenuFadeMtl;
-
-NUMTL *NuMtlCreate(i32 count);
-void NuMtlUpdate(NUMTL *mtl);
 
 extern i32 g_shadowMethod;
 extern i32 g_menuShadowsLocked;
@@ -150,30 +149,9 @@ struct Unk_006bee10_s {
 // FUNCTION: LEGOBATMAN 0x006bee10
 void Unk_006bee10_s::Set(i32 v) { value = v; }
 
-struct PC_DISPLAY_MODE {
-  u8 unk_00[0x10];
-};
-
-// TCS layout; only the fields the functions below read are kept.
-struct PC_DEVICE_BACKEND {
-  u8 unk_00[0x61c];
-  PC_DISPLAY_MODE *display_modes; // 0x61c
-  u8 unk_620[0x1c];
-  u8 multisample_enabled;     // 0x63c
-  u8 pad63d[3];               // 0x63d
-  i32 multisample_quality[5]; // 0x640
-  bool SupportsMultisample(i32 type) {
-    return multisample_enabled && multisample_quality[type] != -1;
-  }
-  PC_DISPLAY_MODE *GetDisplayMode(i32 index);
-  u8 SupportsAnyMultisample();
-};
-
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x006bee20
-PC_DISPLAY_MODE *PC_DEVICE_BACKEND::GetDisplayMode(i32 index) {
-  return &display_modes[index];
-}
+D3DDISPLAYMODE *CD3DCore::GetDisplayMode(i32 index) { return &modes[index]; }
 
 struct Unk_006bee30_s {
   u8 unk_00[0x638];
@@ -186,9 +164,9 @@ i32 Unk_006bee30_s::Get() { return value; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x006bee40
-u8 PC_DEVICE_BACKEND::SupportsAnyMultisample() {
+u8 CD3DCore::SupportsAnyMultisample() {
   for (i32 index = 0; index != 5; index++) {
-    if (index != 0 && SupportsMultisample(index)) {
+    if (index != 0 && multisample_tested && quality[index] != -1) {
       return 1;
     }
   }
@@ -272,7 +250,7 @@ struct PcSettings {
   void SetV(i32 v);
   void FUN_00524330();
 };
-extern i32 g_unk009d0efc, g_unk00adf658;
+extern i32 g_unk00adf658;
 
 // FUNCTION: LEGOBATMAN 0x006bf090
 void Unk6befa0::Apply() {
@@ -281,7 +259,7 @@ void Unk6befa0::Apply() {
   ((PcSettings *)g_unk0094bc40)->FUN_00524330();
   i32 t = g_unk0094c070;
   if (t == 3)
-    t = g_unk009d0efc;
+    t = d3dCore.nominal_aspect2;
   g_unk00adf658 = t;
   g_unk0094c0a4 = s->f4 == 1;
   g_unk0094c0a8 = s->f8;
@@ -569,7 +547,7 @@ const char *Unk_InlineUser_006bed90(i32 *ids) {
   return a != 0 ? a : b;
 }
 
-extern "C" i32 saveload_slotused[];
+extern i32 saveload_slotused[6];
 
 extern i32 memcard_slot;
 

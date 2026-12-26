@@ -14,6 +14,7 @@
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_004db8b0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
@@ -603,7 +604,6 @@ struct ZipUpMoveObj {
 i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode,
                  f32 height, f32 duration_scale, i32 animation, i32 use_dest);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 i32 RotDiff(u16 current, u16 target);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void Hint_SetComplete(i32 id);
@@ -1501,15 +1501,7 @@ void Unk_InlineUser_Hs_005fcf70(f32 *v, i32 i) {
   NuMtxRotateXInline(v + 16, i);
 }
 
-struct Unk5ff920Mtl {
-  char pad0[0x40];
-  u32 flags40;
-  char pad44[0x70 - 0x44];
-  f32 f70;
-  i16 s74;
-};
-extern Unk5ff920Mtl *g_unk00aca5b0;
-void NuMtlUpdate(Unk5ff920Mtl *mtl);
+extern NUMTL *g_unk00aca5b0;
 
 // FUNCTION: LEGOBATMAN 0x005ff920
 void FUN_005ff920(char *name, VARIPTR *buffer, void **tex) {
@@ -1523,15 +1515,16 @@ void FUN_005ff920(char *name, VARIPTR *buffer, void **tex) {
       g_unk00aca5b0 = 0;
       return;
     }
-    g_unk00aca5b0 = (Unk5ff920Mtl *)NuMtlCreate3D(1);
-    g_unk00aca5b0->flags40 &= 0xfffffcff;
-    g_unk00aca5b0->flags40 &= 0xfffff3ff;
-    g_unk00aca5b0->f70 = 1.0f;
-    g_unk00aca5b0->flags40 &= 0xffff3fff;
-    g_unk00aca5b0->flags40 &= 0xfffffff0;
-    g_unk00aca5b0->flags40 = (g_unk00aca5b0->flags40 & 0xffffffdf) | 0x10;
-    g_unk00aca5b0->flags40 &= 0xfffcffff;
-    g_unk00aca5b0->s74 = (i16)id;
+    g_unk00aca5b0 = NuMtlCreate3D(1);
+    g_unk00aca5b0->attribs.word &= 0xfffffcff;
+    g_unk00aca5b0->attribs.word &= 0xfffff3ff;
+    g_unk00aca5b0->opacity = 1.0f;
+    g_unk00aca5b0->attribs.word &= 0xffff3fff;
+    g_unk00aca5b0->attribs.word &= 0xfffffff0;
+    g_unk00aca5b0->attribs.word =
+        (g_unk00aca5b0->attribs.word & 0xffffffdf) | 0x10;
+    g_unk00aca5b0->attribs.word &= 0xfffcffff;
+    g_unk00aca5b0->tex_id = (i16)id;
     NuMtlUpdate(g_unk00aca5b0);
   }
 }

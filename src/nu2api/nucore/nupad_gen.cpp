@@ -10,6 +10,7 @@
 #include "nuapi_unk.h"
 #include "nufile.h"
 #include "numem.h"
+#include "nupad.h"
 #include "nustring.h"
 #include "nuthread.h"
 #include "virtualstackallocator.h"
@@ -21,7 +22,7 @@
 #include "../../batman/nuwin32_unk_api.h"
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
-#include "../nu3d/nudeferredfilter_gen_unk_api.h"
+#include "../nu3d/numoviegrab_gen_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
 #include "../nufile/pc/nufile_ps_unk_api.h"
 #include "../nulgt_unk_api.h"
@@ -96,59 +97,6 @@ NUAPI nuapi;
 // GLOBAL: LEGOBATMAN 0x00b03924
 short g_nuPadUnk0b03924; // CurrentStringBank
 
-// LB layout of NUPAD (saga nupad.h), from NuPadRead.
-typedef struct nupad_s {
-  int port;  // 0x00
-  int slot;  // 0x04
-  int stage; // 0x08
-  unsigned char unknown_0c[0x10 - 0xc];
-  int digital_left_x;
-  int digital_left_y;
-  int digital_right_x;
-  int digital_right_y;
-  float left_x_normal;
-  float left_y_normal;
-  float left_x_unknown;
-  float left_y_unknown;
-  float left_x_unknown2;
-  float left_y_unknown2;
-  float right_x_normal;
-  float right_y_normal;
-  float right_x_unknown;
-  float right_y_unknown;
-  float right_x_unknown2;
-  float right_y_unknown2;
-  unsigned char unknown_50[0x70 - 0x50];
-  unsigned int digital_buttons;
-  unsigned int digital_buttons_prev;
-  unsigned int digital_buttons_pressed;
-  unsigned int digital_buttons_released;
-  int has_analog_sticks : 1;
-  int has_analog_buttons : 1;
-  int is_valid : 1;
-  unsigned char unknown_84[0x88 - 0x84];
-  char deadzone;
-  unsigned char unknown_89[0x90 - 0x89];
-  unsigned char analog_right_x;
-  unsigned char analog_right_y;
-  unsigned char analog_left_x;
-  unsigned char analog_left_y;
-  unsigned char analog_left_pad_right;
-  unsigned char analog_left_pad_left;
-  unsigned char analog_left_pad_up;
-  unsigned char analog_left_pad_down;
-  unsigned char unknown_98[0x9c - 0x98];
-  unsigned char analog_l1;
-  unsigned char analog_r1;
-  unsigned char analog_l2;
-  unsigned char analog_r2;
-  unsigned char unknown_b0;
-  unsigned char unknown_b1;
-  unsigned char unknown_a2[0xa4 - 0xa2];
-} NUPAD;
-
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // FUNCTION: LEGOBATMAN 0x006d24e0
 i32 Unk_006d24e0(void) { return 0; }
 
@@ -192,13 +140,13 @@ void Unk_006d31e0(void) {}
 void Unk_006d3b00(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006d5700
-extern "C" NUPAD *NuPadOpen(int port, int slot) {
-  NUPAD *pad;
+extern "C" nupad_s *NuPadOpen(int port, int slot) {
+  nupad_s *pad;
 
-  pad = (NUPAD *)NuMemAllocFn(sizeof(NUPAD) + 0x800, __FILE__, 0xb4);
+  pad = (nupad_s *)NuMemAllocFn(sizeof(nupad_s) + 0x800, __FILE__, 0xb4);
 
   if (pad != 0) {
-    memset(pad, 0, sizeof(NUPAD));
+    memset(pad, 0, sizeof(nupad_s));
 
     pad->port = port;
     pad->slot = slot;
@@ -208,7 +156,7 @@ extern "C" NUPAD *NuPadOpen(int port, int slot) {
         pad->analog_left_y = 0x80;
   }
 
-  NuPadOpenPS((FRAME_PAD *)pad);
+  NuPadOpenPS(pad);
 
   return pad;
 }
@@ -232,14 +180,14 @@ void NuPadSetConnected(int pad, char connected) {
 void NuPadUnk006d5ca0(int value) { g_nuPadUnk099f2dc = value; }
 
 // FUNCTION: LEGOBATMAN 0x006d5df0
-int NuPadGetPort(int i) {
+extern "C" int NuPadGetPort(int i) {
   if (g_nuPadUnk0aecb64[i].valid)
     return g_nuPadUnk0aecb64[i].value;
   return -1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006d5e10
-int NuPadGetPlayer(int pad) {
+extern "C" int NuPadGetPlayer(int pad) {
   int result = -1;
   if (g_nuPads[pad].connected)
     result = g_nuPads[pad].i4;
@@ -793,8 +741,6 @@ unsigned char *NuUTF8CharFromUnicode(unsigned char *dst, unsigned short c) {
 
 // --- probably nupad proper ---------------------------------------------------
 
-extern "C" void NuPadSetMotorsPS(i32 port, i32 motor0, i32 motor1);
-
 // GLOBAL: LEGOBATMAN 0x0099f2d8
 int g_nuPadUnk099f2d8 = -1;
 // GLOBAL: LEGOBATMAN 0x00b038f4
@@ -820,21 +766,21 @@ extern "C" void NuPadSetStatus(int slot, int state) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d6100
-extern "C" void NuPadSetMotors(int *slot, i32 motor0, i32 motor1) {
+extern "C" void NuPadSetMotors(nupad_s *controller, i32 motor0, i32 motor1) {
   if (g_nuPadUnk0b038f4) {
-    int pad = *slot;
+    int pad = controller->port;
     if (g_nuPads[pad].connected) {
       NuPadSetMotorsPS(pad, motor0, motor1);
       return;
     }
   }
-  int pad = g_nuPadUnk0aecb64[*slot].value;
+  int pad = g_nuPadUnk0aecb64[controller->port].value;
   if (pad != -1)
     NuPadSetMotorsPS(pad, motor0, motor1);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d6150
-void NuPadResetState(int keep) {
+extern "C" void NuPadResetState(int keep) {
   g_nuPadUnk0b038f8 = 0;
   g_nuPadUnk099f2d8 = -1;
   g_nuPadUnk0aecb64[0].value = -1;
@@ -3535,7 +3481,6 @@ int NuDatFileOpen(NUDATHDR *hdr, char *filepath, int mode) {
 
   return 0;
 }
-__int64 NuFileSeek(int file, __int64 offset, int whence);
 
 // FUNCTION: LEGOBATMAN 0x006dd990
 extern "C" int NuFileExistQuiet(char *filepath) {
@@ -3593,7 +3538,6 @@ extern "C" __int64 NuFileSize(char *filepath) {
   nufile_buffering_enabled = buffering;
   return pos;
 }
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
 static inline int NuFileReadInt(int file) {
   int v;
@@ -3840,7 +3784,6 @@ void NuSoundSystemSuspend(void);
 void NuSoundSystemResume(void);
 extern "C" void NuIsRenderingPossible();
 extern "C" i32 NuRndrSwapScreenEx(i32 mode, void (*callback)(void));
-void NuPadUpdatePads(void);
 f32 NuPostEffectTiming(int *grab);
 extern "C" void NuScreenDump(void);
 class InstSurfSlots {
@@ -4102,9 +4045,6 @@ int GetLineW(u16 *line, int file) {
   }
 }
 
-int NuFileWriteInt(int file, int value);
-unsigned int NuFileWriteUnsignedInt(int file, unsigned int value);
-
 // Saves a finished pad recording (size, data, 0xe0f trailer) to filepath.
 // FUNCTION: LEGOBATMAN 0x006ddca0
 void Unk006ddca0(char *filepath) {
@@ -4215,8 +4155,8 @@ void NuStringTableSaveCharacterList(char *filepath, char *scratch,
 // NuPadRecordSetPlayEndButtons, NuPadRecordSetRecordEndButtons) -------------
 
 // FUNCTION: LEGOBATMAN 0x006d5770
-void NuPadClose(NUPAD *pad) {
-  NuPadClosePS((FRAME_PAD *)pad);
+extern "C" void NuPadClose(nupad_s *pad) {
+  NuPadClosePS(pad);
   NuMemFreeFn(pad, __FILE__, 0xcc);
 }
 
@@ -4451,7 +4391,7 @@ void NuPadProcessReadData(NUGENERICPAD *pad) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d5ef0
-int NuPadRead(NUPAD *pad) {
+extern "C" int NuPadRead(nupad_s *pad) {
   int port;
 
   if (g_nuPadUnk0aecb64[pad->port].value != -1 ||
@@ -4503,8 +4443,8 @@ int NuPadRead(NUPAD *pad) {
         ((NUGENERICPAD *)g_nuPads)[port].analog_left_pad_up;
     pad->analog_left_pad_down =
         ((NUGENERICPAD *)g_nuPads)[port].analog_left_pad_down;
-    pad->unknown_b0 = ((NUGENERICPAD *)g_nuPads)[port].unknown_82;
-    pad->unknown_b1 = ((NUGENERICPAD *)g_nuPads)[port].unknown_83;
+    pad->extra_axis_x = ((NUGENERICPAD *)g_nuPads)[port].unknown_82;
+    pad->extra_axis_y = ((NUGENERICPAD *)g_nuPads)[port].unknown_83;
     pad->is_valid = ((NUGENERICPAD *)g_nuPads)[port].is_valid;
     return pad->is_valid;
   }
@@ -4533,7 +4473,7 @@ void NuPadMapPortToPS2Port(int pad, int port) {
 short PlayerLastPort[4] = {-1, -1, -1, -1};
 
 // FUNCTION: LEGOBATMAN 0x006d5d00
-void NuPadMapPlayerToPort(int player, int port) {
+extern "C" void NuPadMapPlayerToPort(int player, int port) {
   if (port >= 0) {
     PcInput_DisableAllKeyboards();
     NuPadSetStatus(player, 0);
@@ -4560,7 +4500,7 @@ int NuPadPortUsedByPlayer(int port) {
 extern int g_nuPadUnk0b038f8;
 
 // FUNCTION: LEGOBATMAN 0x006d5e60
-void NuPadInit(void) {
+extern "C" void NuPadInit(void) {
   int i;
 
   memset(g_nuPads, 0, sizeof(g_nuPads));
@@ -4640,7 +4580,7 @@ int g_nuPadUnk0b03940;
 #define SCANNED ((NUGENERICPAD *)g_nuPads)
 
 // FUNCTION: LEGOBATMAN 0x006de440
-void NuPadUpdatePads(void) {
+extern "C" void NuPadUpdatePads(void) {
   int max_interface_devices;
   int max_game_pads;
   int i;

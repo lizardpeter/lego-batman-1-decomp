@@ -7,15 +7,19 @@
 #include "../numath/nufloat.h"
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4_state.h"
+#include "nutex.h"
 #include <stddef.h>
 #include <string.h>
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
+#include "numtl_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "unk_00528e10_api.h"
 #include "unk_00694a00_api.h"
 #include "unk_00734e80_api.h"
+#include "../../batman/pc/d3dCore.h"
+#include "../nucore/numem_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00b102d4
 extern i32 g_rndr_state_global_id;
@@ -83,7 +87,6 @@ extern f32 g_rndr_f_29de330;
 extern i32 g_rndr_9a1960;
 struct RndrSizePacket;
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 void NuRndrResetStreamBuffer(void);
 // GLOBAL: LEGOBATMAN 0x00b1bf68
 extern VARIPTR g_stream_b1bf68;
@@ -592,7 +595,6 @@ void NuDisplayListFaceOnTransform(void *arg) {
 
 struct nuvec_s;
 struct nuvec4_s;
-f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 void NuVec4Add(nuvec4_s *out, nuvec4_s *a, nuvec4_s *b);
 extern i32 dat_00b10a48[12];
 extern i32 dat_00b10a18[12];
@@ -752,12 +754,6 @@ void NuRndrSetVec006ec7f0(RndrVec5View *p) {
 
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-struct RndrTexView {
-  char pad0[0x7c];
-  void *resource;
-};
-struct nunativetex_s *NuTextureGetDimensions(i32 tex_id);
-
 struct RndrTexState006ec890 {
   i32 mode;
   i32 tex;
@@ -839,11 +835,11 @@ void FUN_006ec890(void) {
     if (g_unk009d10c4 == 1) {
       stage = 1;
     }
-    RndrTexView *t;
+    NUNATIVETEX *t;
     if (s->tex > 0) {
-      t = (RndrTexView *)NuTextureGetDimensions(s->tex);
+      t = NuTextureGetDimensions(s->tex);
     } else {
-      t = (RndrTexView *)NuTextureGetDimensions(1);
+      t = NuTextureGetDimensions(1);
     }
     PCDeviceSetTexture(stage, t->resource);
     PCDeviceSetSamplerState(stage, 1, 1);
@@ -860,11 +856,11 @@ void FUN_006ec890(void) {
     FUN_00692d10(0x5f, v);
   } else if (s->mode == 2 || s->mode == 4) {
     for (i32 i = 0; i < 3; i++) {
-      RndrTexView *t;
+      NUNATIVETEX *t;
       if (s->tex_ids[i] > 0) {
-        t = (RndrTexView *)NuTextureGetDimensions(s->tex_ids[i]);
+        t = NuTextureGetDimensions(s->tex_ids[i]);
       } else {
-        t = (RndrTexView *)NuTextureGetDimensions(1);
+        t = NuTextureGetDimensions(1);
       }
       PCDeviceSetTexture(i, t->resource);
       PCDeviceSetSamplerState(i, 1, 1);
@@ -890,11 +886,11 @@ void RndrSetTextures006eca10(i32 *tex_ids) {
   v[1] = 0.0f;
   v[2] = 0.0f;
   for (i32 i = 0; i < 3; i++) {
-    RndrTexView *t;
+    NUNATIVETEX *t;
     if (tex_ids[i] != -1) {
-      t = (RndrTexView *)NuTextureGetDimensions(tex_ids[i]);
+      t = NuTextureGetDimensions(tex_ids[i]);
     } else {
-      t = (RndrTexView *)NuTextureGetDimensions(1);
+      t = NuTextureGetDimensions(1);
     }
     PCDeviceSetTexture(i, t->resource);
     PCDeviceSetSamplerState(i, 1, 1);
@@ -914,11 +910,11 @@ void RndrSetTextures006eca90(RndrTexParams006eca90 *p) {
   f32 v[3];
   i32 i;
   for (i = 0; i < 3; i++) {
-    RndrTexView *t;
+    NUNATIVETEX *t;
     if (p->tex_ids[i] != -1) {
-      t = (RndrTexView *)NuTextureGetDimensions(p->tex_ids[i]);
+      t = NuTextureGetDimensions(p->tex_ids[i]);
     } else {
-      t = (RndrTexView *)NuTextureGetDimensions(1);
+      t = NuTextureGetDimensions(1);
     }
     PCDeviceSetTexture(i, t->resource);
     PCDeviceSetSamplerState(i, 1, 1);
@@ -1357,9 +1353,6 @@ struct RndrVtx2d {
   f32 uv[2];        // 0x14
 };
 
-// GLOBAL: LEGOBATMAN 0x009d0fb4
-extern void *g_unk009d0fb4;
-
 extern "C" void PCDeviceSetVertexDeclaration(void *decl);
 extern "C" void PCDeviceDrawPrimitiveUPPc(i32 type, u32 count,
                                           const void *vertices, u32 stride);
@@ -1428,7 +1421,7 @@ void NuRndrRect2dUV(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0, f32 v0,
   vertices[5].colour = colour;
   vertices[5].uv[0] = u0;
   vertices[5].uv[1] = v1;
-  PCDeviceSetVertexDeclaration(g_unk009d0fb4);
+  PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
   PCDeviceDrawPrimitiveUPPc(4, 2, vertices, sizeof(RndrVtx2d));
 }
 
@@ -1975,7 +1968,6 @@ extern NUMTX g_camera_mtx_029f3d20;
 extern NUMTX numtx_identity;
 void NuVecInvMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
 void NuVecLerp(NUVEC *out, NUVEC *left, NUVEC *right, f32 t);
-f32 NuVecNorm(NUVEC *out, NUVEC *v);
 f32 NuVecDot(NUVEC *a, NUVEC *b);
 #include "../numath/nuvec_api.h"
 void NuRndrStateSetSpecularLightEx(const NUVEC *direction, const NUMTX *m,

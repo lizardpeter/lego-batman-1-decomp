@@ -396,7 +396,7 @@ void NuVecInvScale(nuvec_s *v, nuvec_s *v0, f32 k) {
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00684d30
-void NuVecCross(nuvec_s *out, const nuvec_s *left, const nuvec_s *right) {
+extern "C" void NuVecCross(nuvec_s *out, const nuvec_s *left, const nuvec_s *right) {
   f32 y;
   f32 z;
 
@@ -452,7 +452,7 @@ extern "C" float NuVecMagSqr(nuvec_s *v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00684f80
-float NuVecNorm(nuvec_s *out, nuvec_s *v) {
+extern "C" float NuVecNorm(nuvec_s *out, nuvec_s *v) {
   float mag = NuFsqrt(v->x * v->x + v->y * v->y + v->z * v->z);
   float inv;
   if (mag > 0.0f)
@@ -3217,7 +3217,7 @@ void NuRandSeed(unsigned int seed) { fseed = seed; }
 unsigned int NuRandGetSeed(void) { return fseed; }
 
 // FUNCTION: LEGOBATMAN 0x0068b4f0
-float NuRandFloatSeeded(unsigned int *seed) {
+extern "C" float NuRandFloatSeeded(unsigned int *seed) {
   unsigned int bits;
   *seed = *seed * 0x19660d + 0x3c6ef35f;
   bits = (*seed & 0x7fffff) | 0x3f800000;
@@ -3233,7 +3233,7 @@ float NuRandFloat(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0068b570
-unsigned int NuRandIntSeeded(unsigned int *seed) {
+extern "C" unsigned int NuRandIntSeeded(unsigned int *seed) {
   *seed = *seed * 0x19660d + 0x3c6ef35f;
   return *seed;
 }

@@ -20,6 +20,7 @@
 #include "characters_unk_api.h"
 #include "lighting_unk_api.h"
 #include "unk_00648950_api.h"
+#include "../batman/pc/d3dCore.h"
 
 struct AREADATA;
 
@@ -580,12 +581,6 @@ extern i32 g_unk00ad0bfc;
 // GLOBAL: LEGOBATMAN 0x00ad0c00
 extern void (*g_unk00ad0c00)(i16 *ids);
 
-struct PC_DEVICE_BACKEND {
-  f32 GetActiveAspect();
-};
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern PC_DEVICE_BACKEND g_unk009d08d0;
-
 struct Unk00640b80Collection {
   COLLECTID *list;
   u16 columns; // 0x04
@@ -619,7 +614,7 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   const i32 rows = DivCeil(count, columns);
   const i32 layout_rows = DivCeil(collection->layout_count, columns);
   if (g_unk00ab0578 != 0 && g_unk00ab0578[0xc] != 0) {
-    dx = (f32)(1.3333333730697632 / g_unk009d08d0.GetActiveAspect() * dx);
+    dx = (f32)(1.3333333730697632 / d3dCore.GetActiveAspect() * dx);
     size = (f32)(size * .875);
   }
   i32 found = 0;

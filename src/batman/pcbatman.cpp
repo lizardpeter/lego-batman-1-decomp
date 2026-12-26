@@ -1,12 +1,14 @@
 #include "pcbatman_api.h"
 
 #include "../nu2api/nucore/numem.h"
+#include "../nu2api/nucore/nupad.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/saveload_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -214,7 +216,7 @@ struct PC_CONTROL_SCREEN {                // size 0xec4
   i32 HashConfiguration(void);
   void SaveConfiguration(void);
   i32 WaitForRelease(void);
-  i32 Update(struct FRAME_PAD *, struct FRAME_PAD *, f32);
+  i32 Update(nupad_s *, nupad_s *, f32);
   void DrawDeadzone(f32, f32, f32, f32, f32, f32, f32, f32);
   void QueueText(char *, f32, f32, f32, i32, f32, f32, u32, f32, f32, u32);
   f32 DrawText(char *, f32, f32, f32, i32, f32, f32, u32, i32, f32);
@@ -282,9 +284,6 @@ PC_CONTROL_SCREEN *PC_CONTROL_SCREEN::InitDefaults(void) {
 
 #include "../nu2api/nu3d/numtl.h"
 extern "C" void PcInputSetBlockedKeys(const char *keys);
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 plane);
-numtl_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(numtl_s *mtl);
 
 // FUNCTION: LEGOBATMAN 0x00404690
 void Unk_00404690(void) {}
@@ -938,14 +937,6 @@ void PC_CONTROL_SCREEN::RefreshItems(void) {
   AdvanceSelection(row);
 }
 
-struct FRAME_PAD {
-  char pad0[0x70];
-  u32 digital_buttons; // 0x70
-  char pad74[0x92 - 0x74];
-  u8 analog_left_x; // 0x92
-  u8 analog_left_y; // 0x93
-};
-
 extern "C" {
 // GLOBAL: LEGOBATMAN 0x009be458
 extern u32 PcControlButtons;
@@ -972,10 +963,9 @@ extern "C" void PcInputSuppressKeyOne(u8 key);
 extern "C" void PcInputResetMouseMotion(void);
 extern "C" i32 PcInputAlternateDeadzone(i32 port);
 void PcInput_Call520220(i32 a, i32 b);
-void NuPadMapPlayerToPort(i32 player, i32 port);
 
 // FUNCTION: LEGOBATMAN 0x00406050
-i32 PC_CONTROL_SCREEN::Update(FRAME_PAD *first, FRAME_PAD *second, f32 dt) {
+i32 PC_CONTROL_SCREEN::Update(nupad_s *first, nupad_s *second, f32 dt) {
   i32 player = PcInput_GetCtrlStringPlayer();
   i32 device;
   if (player >= 0) {
@@ -1027,7 +1017,7 @@ i32 PC_CONTROL_SCREEN::Update(FRAME_PAD *first, FRAME_PAD *second, f32 dt) {
     opacity = fade;
     break;
   case 2: {
-    FRAME_PAD *pads[2] = {first, second};
+    nupad_s *pads[2] = {first, second};
     u32 buttons[2];
     i32 escape = NuKeyboard(1);
     for (i32 i = 0; i < player_count; ++i) {
@@ -1840,15 +1830,13 @@ void PC_CONTROL_SCREEN::Draw(void) {
 
 // FUNCTION: LEGOBATMAN 0x004084c0
 extern PC_CONTROL_SCREEN PcControlScreen;
-i32 PcControlUpdate(struct FRAME_PAD *first, struct FRAME_PAD *second,
-                    f32 elapsed) {
+i32 PcControlUpdate(nupad_s *first, nupad_s *second, f32 elapsed) {
   return PcControlScreen.Update(first, second, elapsed);
 }
 
 // FUNCTION: LEGOBATMAN 0x004084f0
 void PcControlDraw(void) { PcControlScreen.Draw(); }
 
-i32 NuPadGetPort(i32 i);
 extern "C" i32 PcInputAlternateDeadzone(i32 port);
 extern "C" void PcInputSuppressKeyOne(u8 key);
 void PcInput_Call520220(i32 a, i32 b);

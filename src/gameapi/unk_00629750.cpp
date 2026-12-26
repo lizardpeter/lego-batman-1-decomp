@@ -716,7 +716,6 @@ extern i32 g_unk009cabf4;
 // GLOBAL: LEGOBATMAN 0x0096059c
 extern i32 g_unk0096059c;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 
 #define UNK62A600_TYPE(d) (&((Unk62a600Type *)SecurityDoorTypes)[(d)->type])
 
@@ -1394,7 +1393,6 @@ extern i16 ClimbDefault;
 extern i16 DAT_00961ae8;
 // GLOBAL: LEGOBATMAN 0x00851af4
 extern const f32 g_unk00851af4;
-void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 // Player in esi (custom convention), door on the stack.
 // FUNCTION: LEGOBATMAN 0x0062b6e0
 static void FUN_0062b6e0(char *pl, char *door) {

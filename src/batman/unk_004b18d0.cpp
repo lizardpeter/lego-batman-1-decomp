@@ -12,6 +12,7 @@
 #include "batman_types.h"
 #include "leveldata_unk.h"
 #include "windowoptions_unk.h"
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
@@ -36,6 +37,7 @@
 #include "unk_0051e910_api.h"
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
+#include "pc/d3dCore.h"
 
 struct MISSIONDATA;
 
@@ -441,8 +443,6 @@ extern i32 g_unk0099e380;
 extern i32 g_unk00ad343c;
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 g_unk0094c070;
-// GLOBAL: LEGOBATMAN 0x009d0efc
-extern u32 g_unk009d0efc;
 
 struct PcSettings {
   char pad000[0x440];
@@ -461,7 +461,7 @@ struct PcSettings {
 extern PcSettings g_PCSettings;
 
 static inline u32 Unk_004b2300_State() {
-  return g_unk0094c070 == 3 ? g_unk009d0efc : g_unk0094c070;
+  return g_unk0094c070 == 3 ? d3dCore.aspect_mode2 : g_unk0094c070;
 }
 
 // from saga-pc legogame/menu.cpp (MenuUpdateOptions)
@@ -829,7 +829,7 @@ void FUN_004b2f10(MENU *menu) {
 
   for (i32 player = 0; player < 2; ++player) {
     if ((GamePad[player].buttons_held & g_unk0095f724) != 0) {
-      NuPadSetStatus(GamePad[player].bound_pad->device, 1);
+      NuPadSetStatus(GamePad[player].bound_pad->port, 1);
     }
     if (GamePad[player].input_ready == 0 ||
         (GamePad[player].bound_pad->flags & 4) == 0) {
@@ -971,8 +971,6 @@ extern i32 menu_flash;
 void Text_MakeScore(u32 score, char *text);
 
 void BackupMenu(void);
-
-void NuPadMapPlayerToPort(int player, int port);
 
 extern i8 DropInPendingPlayer;
 
@@ -1199,8 +1197,6 @@ void FUN_004b3a40(MENU *) {
 
 extern i8 DropInConfigurationPlayer;
 
-i32 PcControlUpdate(struct FRAME_PAD *, struct FRAME_PAD *, f32);
-
 extern f32 FRAMETIME;
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -1261,8 +1257,6 @@ extern f32 g_unk_009cca7c;
 extern char GameMenu[];
 extern const f32 g_unk_00851108;
 extern const f32 g_unk_00851120;
-void *
-InteractiveDisplayManager_IsDisplayOfClassInteractiveMode(const char *name);
 void MenuReset(void);
 void Hint_Reset(void);
 
@@ -1270,18 +1264,11 @@ extern f32 g_unk00a96020;
 extern i32 g_unk009cacc4;
 extern i32 saveload_savepresent;
 extern "C" i32 PcInput_RemapVirtualKeyboard(i32 port, i32 slot);
-void NuPadUpdatePads(void);
-
-i32 PcControlUpdate(struct FRAME_PAD *first, struct FRAME_PAD *second,
-                    f32 elapsed);
-// GLOBAL: LEGOBATMAN 0x00a96384
-extern struct FRAME_PAD **g_unk00a96384;
 
 // from saga-pc legogame/menu.cpp
 // FUNCTION: LEGOBATMAN 0x004b3be0
 void FUN_004b3be0(MENU *unused0) {
-  i32 result =
-      PcControlUpdate(g_unk00a96384[0], g_unk00a96384[1], g_unk00a95fe0);
+  i32 result = PcControlUpdate(Game_NuPad[0], Game_NuPad[1], g_unk00a95fe0);
   if (result == 2) {
     BackupMenu();
   } else if (result == 3) {
@@ -1572,7 +1559,6 @@ extern i16 g_unk009cd780;
 extern i16 g_unk009cd8c4;
 
 extern LEVELDATA_s *(*g_unk009638ac)(i32);
-void NuPadResetState(int keep);
 struct FadeSystem {
   i32 SetFade(FADETYPE const &type, u32 frames);
 };
@@ -1707,7 +1693,7 @@ void FUN_004b49e0(void) {
   g_unk_00aca840 = 0.6f;
   g_unk_00aca82c = 1;
   if (FUN_004e5ae0((ShopArg *)WORLD) != 0 ||
-      InteractiveDisplayManager_IsDisplayOfClassInteractiveMode(
+      InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
           "ShopComputer") != 0) {
     g_unk_009cca7c = 2.0f;
   }

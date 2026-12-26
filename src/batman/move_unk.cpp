@@ -142,8 +142,8 @@ struct JPull {
   u8 flags;         // 0x1a, bit 0: pull, bit 1: turn
 };
 struct JPad {
-  u32 pad0[1];
-  u32 buttons_held; // 0x4
+  nupad_s *bound_pad; // 0x0
+  u32 buttons_held;   // 0x4
   u32 pad8[8];
   f32 input_magnitude; // 0x28
   u32 pad2c[4];
@@ -1414,7 +1414,7 @@ struct Obj4b9d10 {
   char pad5[0x9db - 0x8c0];
   u8 f9db;
   char pad6[0x112c - 0x9dc];
-  u32 **f112c;
+  nupad_s **f112c;
   char pad7[0x128c - 0x1130];
   f32 f128c;
   char pad8[0x1294 - 0x1290];
@@ -1423,7 +1423,6 @@ struct Obj4b9d10 {
   u8 f15c0;
 };
 extern f32 g_unk00a95fa4;
-void NewBuzzFrames(u32 *pad, i32 frames, i32 unused);
 
 // FUNCTION: LEGOBATMAN 0x004b9d10
 static void FUN_004b9d10(Obj4b9d10 *p) {
@@ -4459,9 +4458,9 @@ static void FUN_004c0be0(JObj *object, JBolt *bolt, i32 bolt_id, i32 flags) {
     return;
   }
   if ((object->character_data->model_flags & 0x2000) != 0) {
-    NewBuzzFrames((u32 *)object->pad->pad0[0], 1, 0);
+    NewBuzzFrames(object->pad->bound_pad, 1, 0);
   } else {
-    NewBuzzFrames((u32 *)object->pad->pad0[0], 2, 0);
+    NewBuzzFrames(object->pad->bound_pad, 2, 0);
   }
   object->b1328 = (u8)bolt_id;
   object->b131a = (u8)flags;
@@ -9383,8 +9382,6 @@ struct Unk4c6fa0Obj;
 // 0x40147e is the thunk of 0x4c6980 (saga EndForce), 0x4c6fa0 is ReleaseForce.
 void FastWeaponIn(GameObject_s *obj, i32 force_sound);
 void KillRumble(GameObject_s *object);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
 i32 RotDiff(u16 current, u16 target);
 extern "C" int abs(int);
 
@@ -10301,7 +10298,6 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
                                i32 directional, i32 require_drawn, i32 bolt_id,
                                f32 min_range_squared, GameObject_s *only,
                                i32 any_side);
-void NewBuzzFrames(u32 *pad, i32 frames, i32 unused);
 void SetWeaponIn(GameObject_s *object);
 void FUN_005f44e0(MoveObj *object, i32 mode);
 
@@ -11138,10 +11134,6 @@ extern f32 AreaPickupScale;
 extern const f32 g_unk008514cc;
 EXPLOSION *AddExplosion(nuvec_s *position, f32 radius, f32 strength,
                         GameObject_s *object, i32 a, i32 flags, i32 b);
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 a);
 
 // FUNCTION: LEGOBATMAN 0x004cd690
 static void SmartBombCode(SmartBombObj *object) {
@@ -14295,7 +14287,6 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
                                i32 any_side);
 i32 FUN_004cb620(char *a, char *b);
 void SetWeaponIn(GameObject_s *o);
-void NewBuzzFrames(u32 *pad, i32 frames, i32 unused);
 void FUN_005f44e0(GameObject_s *o, i32 mode);
 
 struct MoveVehCInfoEntry {
@@ -15365,9 +15356,6 @@ struct CollectEntry_s;
 struct EXPLOSION;
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
-void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
-                      float speed);
 void PlaySfxAndSetVolume(char *name, nuvec_s *position, f32 volume);
 extern CHEAT_s g_unk00936f10[];
 extern f32 AreaPickupScale;

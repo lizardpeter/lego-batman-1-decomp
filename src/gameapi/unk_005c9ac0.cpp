@@ -76,7 +76,6 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s g_unk0095fd20;

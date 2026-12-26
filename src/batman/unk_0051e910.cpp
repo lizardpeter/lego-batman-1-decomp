@@ -2,6 +2,7 @@
 
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/numem.h"
+#include "../nu2api/nucore/nupad.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -20,6 +21,7 @@
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
+#include "pc/d3dCore.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0051c6c0
@@ -873,8 +875,6 @@ CD3DInput::~CD3DInput() {
 // GLOBAL: LEGOBATMAN 0x009d02a9
 extern signed char g_pcInputUnk009d02a9;
 
-i32 NuPadGetPort(i32 player);
-
 // from saga-pc nu2api/PCInput.cpp; mouse.position[0] at 0x62fc+0x30 (PCInput.h)
 
 extern HWND g_hwnd_0ad31c4;
@@ -1382,12 +1382,8 @@ extern "C" i32 PcInputFindActionForMasks(u32 buttons, u32 axes) {
   return -1;
 }
 
-struct nupad_s;
-int NuPadRead(struct nupad_s *pad);
 // FUNCTION: LEGOBATMAN 0x0051f220
-i32 GamePadReadBackend(struct FRAME_PAD *pad, i32 ignored) {
-  return NuPadRead((struct nupad_s *)pad);
-}
+i32 GamePadReadBackend(nupad_s *pad, i32 ignored) { return NuPadRead(pad); }
 
 // FUNCTION: LEGOBATMAN 0x0051f230
 void Unk_0051f230(void) {}
@@ -1505,14 +1501,14 @@ extern "C" i32 NuPad_Interface_GetMaxDevices(void) { return 14; }
 
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051f2b0
-extern "C" void NuPadOpenPS(FRAME_PAD *pad) { pad->flags |= 4; }
+extern "C" void NuPadOpenPS(nupad_s *pad) { pad->flags |= 4; }
 
 // FUNCTION: LEGOBATMAN 0x0051f2c0
 void Unk_0051f2c0(void) {}
 
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051f2d0
-extern "C" void NuPadClosePS(FRAME_PAD *pad) { pad->flags &= ~4; }
+extern "C" void NuPadClosePS(nupad_s *pad) { pad->flags &= ~4; }
 
 // FUNCTION: LEGOBATMAN 0x0051f530
 void PcInput_SetCtrlStringPlayer(signed char v) { g_pcInputUnk009d02a9 = v; }
@@ -1943,8 +1939,6 @@ i32 InputRemapClass::InputCanBeSet(i32 bank, i32 bank_count, i32 kind,
   }
   return 1;
 }
-
-int NuPadGetPort(int i);
 
 // FUNCTION: LEGOBATMAN 0x00520480
 i32 InputRemapClass::SafeGetMapping(i32 port, i32 key, i32 auxiliary_index) {
@@ -4208,9 +4202,6 @@ extern "C" void PcInputSavePlayerConfig(i32 player) {
 struct PadAutoCfgDevice {
   char pad0[0x4e34];
 };
-int NuPadGetPort(int i);
-void NuPadMapPlayerToPort(int player, int port);
-void NuPadSetConnected(int pad, char connected);
 
 // FUNCTION: LEGOBATMAN 0x00523b60
 void InputRemapClass::AutoPickControllers(i32 count) {
@@ -4511,7 +4502,6 @@ extern "C" const DIDATAFORMAT c_dfDIMouse2;
 
 BOOL CALLBACK DIEnumDevicesCallback(const DIDEVICEINSTANCEA *instance, void *);
 f32 NuTimeGetFrameTime(void);
-i32 NuPadGetPort(i32 player);
 
 static inline i32 PcInput_OutputEnabled() {
   return !(nu_keyboard_device_flags & 4) && g_unk0094d3a0;
@@ -4660,8 +4650,6 @@ extern "C" i32 NuPadReadOutputs(i32 port, u8 *lx, u8 *ly, u8 *rx, u8 *ry,
   return 0;
 }
 
-int NuPadGetPort(int i);
-
 // FUNCTION: LEGOBATMAN 0x005235c0
 extern "C" char *PcInput_GetInputName(int pad, int ctrl, int a3, int a4) {
   g_inputRemap->MakeCtrlStringEx(pad, ctrl, g_pcInputName, a3, a4, 1, 1, "()");
@@ -4684,9 +4672,6 @@ struct PcLoadDevice {
   i32 kind;
   u8 unknown_004[0x178];
 };
-
-void NuPadMapPlayerToPort(int player, int port);
-int NuPadGetPlayer(int pad);
 
 // FUNCTION: LEGOBATMAN 0x00523650
 extern "C" void PcInputLoadPlayerConfigs(i32 player) {
@@ -4803,7 +4788,6 @@ struct PcSettings {
   void FUN_00524d80(void *a, bool b, u8 c);
 };
 extern i32 g_unk0094c070;
-extern i32 g_unk009d0efc;
 extern i32 g_unk00adf658;
 
 struct Unk_00524100_s {
@@ -4843,7 +4827,7 @@ void PcSettings::SetV(i32 v) {
   f430 = v;
   i32 t = g_unk0094c070;
   if (t == 3)
-    t = g_unk009d0efc;
+    t = d3dCore.nominal_aspect2;
   g_unk00adf658 = t;
 }
 
@@ -5032,22 +5016,18 @@ void Unk_InlineUser_pcsettingsmanager_unk(f32 *v, f32 a, i32 i) {
 
 extern u8 g_unk0094c0bb;
 
-extern i32 g_unk009d0ed8;
-extern i32 g_unk009d0edc;
-extern i32 g_unk009d0ee0;
-
 // FUNCTION: LEGOBATMAN 0x00524b70
 void PcSettings::Validate() {
   if (f40c <= 0)
-    f40c = g_unk009d0ed8;
+    f40c = d3dCore.desktop_mode.Width;
   if (f410 <= 0)
-    f410 = g_unk009d0edc;
+    f410 = d3dCore.desktop_mode.Height;
   if (f414 <= 0)
     f414 = f40c;
   if (f418 <= 0)
     f418 = f410;
   if (f424 < 0)
-    f424 = g_unk009d0ee0;
+    f424 = d3dCore.desktop_mode.RefreshRate;
   if (f42c < 0 || f42c >= 5)
     f42c = 0;
   if (f430 < 0 || f430 > 3)
@@ -5229,13 +5209,6 @@ void PcSettings::FUN_00524df0() {
   Validate();
 }
 
-struct CD3DCore {
-  i32 DetermineNominalAspectRatio(unsigned int width,
-                                  unsigned int height) const;
-};
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern CD3DCore g_d3dCoreGrab;
-
 // FUNCTION: LEGOBATMAN 0x00524140
 void PcSettings::FUN_00524140() {
   char buf[0x100];
@@ -5243,25 +5216,27 @@ void PcSettings::FUN_00524140() {
   unsigned long size;
   i32 value;
 #ifdef LB1_GOG // GOG's defaults stop at 1024x768
-  f40c = (u32)g_unk009d0ed8 > 1024 ? 1024 : g_unk009d0ed8;
-  f410 = (u32)g_unk009d0ed8 > 1024 ? 768 : g_unk009d0edc;
+  f40c = (u32)d3dCore.desktop_mode.Width > 1024 ? 1024
+                                                : d3dCore.desktop_mode.Width;
+  f410 = (u32)d3dCore.desktop_mode.Width > 1024 ? 768
+                                                : d3dCore.desktop_mode.Height;
   f414 = 1024;
   f418 = 768;
 #else
   struct Res {
     i32 w, h;
   };
-  f40c = g_unk009d0ed8;
-  f410 = g_unk009d0edc;
+  f40c = d3dCore.desktop_mode.Width;
+  f410 = d3dCore.desktop_mode.Height;
   *(Res *)&f414 = *(Res *)&f40c;
 #endif
   f41c = 0;
   f420 = 0;
-  f424 = g_unk009d0ee0;
+  f424 = d3dCore.desktop_mode.RefreshRate;
   f428 = 0;
   f42c = 0;
-  f430 =
-      g_d3dCoreGrab.DetermineNominalAspectRatio(g_unk009d0ed8, g_unk009d0edc);
+  f430 = d3dCore.DetermineNominalAspectRatio(d3dCore.desktop_mode.Width,
+                                             d3dCore.desktop_mode.Height);
   f440 = 10;
   f448 = 10;
   f450 = 10;

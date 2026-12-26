@@ -34,8 +34,6 @@ struct nulst_s {
   unsigned char pad1c[4];
 };
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // GLOBAL: LEGOBATMAN 0x009d5824
 extern int nu_current_thread_id;
 

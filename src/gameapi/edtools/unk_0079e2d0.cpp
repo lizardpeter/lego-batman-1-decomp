@@ -1091,7 +1091,6 @@ struct ClassObjectList;
 extern char *g_unk009a9304;
 // GLOBAL: LEGOBATMAN 0x009a9320
 extern i32 g_unk009a9320;
-__int64 NuFileSeek(i32 file, __int64 offset, i32 whence);
 
 struct EdRefAttribute : EdRef {
   i32 GetAttributeData(void *object, i32 attribute, i32 requested_type,

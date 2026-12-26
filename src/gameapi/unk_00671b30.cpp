@@ -1084,7 +1084,6 @@ struct Cls00674140 {
 };
 
 void PlaySfx(char *name, nuvec_s *position);
-void NewBuzzFrames(void *pad, i32 frames, i32 a);
 void FUN_00611850(i32 x, i32 y);
 #include "gamepads_unk.h"
 struct Ent00673ef0 {
@@ -1514,7 +1513,7 @@ void Customiser006101c0::FUN_00674010(i32 i) {
     FUN_00672490(0, 0xd);
     FUN_00672490(1, 0xd);
     GameCam_Blend((GAMECAMERA_s *)GameCam, 1.0f, 0.0f, 1);
-    NewBuzzFrames(**(void ***)((char *)Player[i] + 0x112c), 1, 0);
+    NewBuzzFrames(**(nupad_s ***)((char *)Player[i] + 0x112c), 1, 0);
     break;
   case 14:
     fc8[i] = 1;

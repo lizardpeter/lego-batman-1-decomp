@@ -17,6 +17,9 @@ void NuVecMtxRotate(struct nuvec_s *out, struct nuvec_s *v, struct numtx_s *m);
 void NuVecRotateX(struct nuvec_s *v, struct nuvec_s *v0, i32 a);
 void NuVecRotateZ(struct nuvec_s *out, struct nuvec_s *v, i32 angle);
 void NuVecScale(struct nuvec_s *out, struct nuvec_s *v, f32 s);
+void NuVecCross(struct nuvec_s *out, const struct nuvec_s *left,
+                const struct nuvec_s *right);
+f32 NuVecNorm(struct nuvec_s *out, struct nuvec_s *v);
 void NuVecMax(struct nuvec_s *v, struct nuvec_s *v0, struct nuvec_s *v1);
 void NuVecMin(struct nuvec_s *v, struct nuvec_s *v0, struct nuvec_s *v1);
 f32 NuVecMagSqr(struct nuvec_s *v);
@@ -58,6 +61,8 @@ void VuQuatSlerpFast(struct nuquat_s *out, struct nuquat_s *from,
 f32 NuPlnDist(struct nuvec4_s *p, struct nuvec4_s *v);
 i32 NuRand(struct nurand_s *rand);
 f32 NuFloatRand(struct nurand_s *rand);
+f32 NuRandFloatSeeded(u32 *seed);
+u32 NuRandIntSeeded(u32 *seed);
 i32 NuWindRand(void);
 void NuVecMtxTransform(struct nuvec_s *out, struct nuvec_s *v,
                        struct numtx_s *m);

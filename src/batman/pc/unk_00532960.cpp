@@ -9,6 +9,7 @@
 
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nucore/nutime_unk_api.h"
+#include "d3dCore.h"
 
 extern i32 g_unk0094e494;
 
@@ -335,11 +336,6 @@ struct Unk532ee0Message {
   i32 type;
   const char *text;
 };
-struct CD3DCore {
-  void SetNextDisplayMode(u32 width, u32 height, u32 depth);
-  bool HaveVideoChangesPending();
-  void BuildDeviceFromResolution(i32 flag);
-};
 struct PcSettings {
   void SetV(i32 v);
   void FUN_00524330();
@@ -348,22 +344,14 @@ extern "C" const Unk532ee0Option *oaGetNextOption();
 extern "C" void oaInitMessage(Unk532ee0Message *message);
 extern "C" i32 oaSendSignal(i32 signal, Unk532ee0Message *message);
 extern "C" void PcQuitToWindows(void);
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern CD3DCore g_unk009d08d0;
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern PcSettings g_unk0094bc40;
 // GLOBAL: LEGOBATMAN 0x0094c064
 extern u32 g_unk0094c064;
-// GLOBAL: LEGOBATMAN 0x009d0f3c
-extern u8 g_unk009d0f3c;
-// GLOBAL: LEGOBATMAN 0x009d0efc
-extern i32 g_unk009d0efc;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
 // GLOBAL: LEGOBATMAN 0x0094c0bc
 extern u8 g_unk0094c0bc;
-// GLOBAL: LEGOBATMAN 0x009d0f40
-extern i32 g_unk009d0f40;
 
 // FUNCTION: LEGOBATMAN 0x00532ee0
 namespace OpenAutomate {
@@ -372,24 +360,24 @@ void SetOptions() {
   while ((opt = oaGetNextOption()) != 0) {
     if (NuStrICmp(opt->name, "Resolution") == 0) {
       if (NuStrICmp(opt->value.s, "800x600") == 0) {
-        g_unk009d08d0.SetNextDisplayMode(800, 600, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(800, 600, g_unk0094c064);
       } else if (NuStrICmp(opt->value.s, "1024x768") == 0) {
-        g_unk009d08d0.SetNextDisplayMode(1024, 768, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1024, 768, g_unk0094c064);
       } else if (NuStrICmp(opt->value.s, "1280x1024") == 0) {
-        g_unk009d08d0.SetNextDisplayMode(1280, 1024, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1280, 1024, g_unk0094c064);
       } else if (NuStrICmp(opt->value.s, "1600x1200") == 0) {
-        g_unk009d08d0.SetNextDisplayMode(1600, 1200, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1600, 1200, g_unk0094c064);
       } else {
-        g_unk009d08d0.SetNextDisplayMode(1024, 768, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1024, 768, g_unk0094c064);
       }
     } else if (NuStrICmp(opt->name, "VSync") == 0) {
-      g_unk009d0f3c = opt->value.i == 1;
+      d3dCore.next_vsync = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Widescreen") == 0) {
       g_unk0094bc40.SetV(opt->value.i == 1);
       g_unk0094bc40.FUN_00524330();
       i32 t = g_unk0094c070;
       if (t == 3) {
-        t = g_unk009d0efc;
+        t = d3dCore.nominal_aspect2;
       }
       g_unk00adf658 = t;
     } else if (NuStrICmp(opt->name, "HiresTextures") == 0) {
@@ -398,15 +386,15 @@ void SetOptions() {
       g_unk0094c0bc = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "FSAA") == 0) {
       if (NuStrICmp(opt->value.s, "OFF") == 0) {
-        g_unk009d0f40 = 0;
+        d3dCore.next_multisample = 0;
       } else if (NuStrICmp(opt->value.s, "2x") == 0) {
-        g_unk009d0f40 = 1;
+        d3dCore.next_multisample = 1;
       } else if (NuStrICmp(opt->value.s, "4x") == 0) {
-        g_unk009d0f40 = 2;
+        d3dCore.next_multisample = 2;
       } else if (NuStrICmp(opt->value.s, "8x") == 0) {
-        g_unk009d0f40 = 3;
+        d3dCore.next_multisample = 3;
       } else {
-        g_unk009d0f40 = NuStrICmp(opt->value.s, "16x") == 0 ? 4 : 0;
+        d3dCore.next_multisample = NuStrICmp(opt->value.s, "16x") == 0 ? 4 : 0;
       }
     } else if (NuStrICmp(opt->name, "EdgeAA") == 0) {
       g_unk0094c0b6 = opt->value.i == 1;
@@ -418,13 +406,13 @@ void SetOptions() {
       g_unk0094c09a = opt->value.i == 1;
     }
   }
-  if (g_unk009d08d0.HaveVideoChangesPending()) {
+  if (d3dCore.HaveVideoChangesPending()) {
     Unk532ee0Message msg;
     oaInitMessage(&msg);
     msg.type = 2;
     msg.text = "Rebuilding D3D device due to options changes!";
     oaSendSignal(1, &msg);
-    g_unk009d08d0.BuildDeviceFromResolution(0);
+    d3dCore.BuildDeviceFromResolution(0);
   }
   if (g_unk0094c0bc == g_unk0094c0bb) {
     return;

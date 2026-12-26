@@ -19,7 +19,9 @@
 #include "../batman/levels_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/text_unk_api.h"
+#include "../batman/unk_0041d1c0_api.h"
 #include "../batman/unk_004dbbc0_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
@@ -40,18 +42,6 @@
 #include "unk_00584780_api.h"
 #include "unk_0058b6d0_api.h"
 #include "utilities_unk_api.h"
-
-struct NUMTL;
-
-struct NUMTL;
-
-struct NUMTL;
-
-struct NUMTL;
-
-struct NUMTL;
-
-struct NUMTL;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
@@ -895,15 +885,11 @@ struct CustSlot611070 {
 };
 struct CustSlotMtlList611070 {
   char pad0[0xc];
-  void **arr;
+  NUMTL **arr;
 };
 struct CustSlotHolder611070 {
   char pad0[4];
   CustSlotMtlList611070 *list;
-};
-struct CustSlotMtl611070 {
-  char pad0[0x74];
-  i16 v74;
 };
 struct CustApiChars611070 {
   char pad0[0x1c];
@@ -919,7 +905,6 @@ struct CustomiserCfg611070 {
 };
 extern CustSlot611070 g_unkaca988[2][11];
 extern CustApiChars611070 *apicharsys;
-void NuMtlUpdate(CustSlotMtl611070 *mtl);
 
 // FUNCTION: LEGOBATMAN 0x00611070
 void CustomiserFlushMaterials(i32 a) {
@@ -947,10 +932,8 @@ void CustomiserFlushMaterials(i32 a) {
         resource->ptr0 = 0;
       } else if (resource->p14 != 0) {
         i32 material_index = resource->idx1c;
-        ((CustSlotMtl611070 *)resource->h20->list->arr[material_index])->v74 =
-            resource->v10;
-        NuMtlUpdate(
-            (CustSlotMtl611070 *)resource->h20->list->arr[material_index]);
+        resource->h20->list->arr[material_index]->tex_id = resource->v10;
+        NuMtlUpdate(resource->h20->list->arr[material_index]);
         NuTexDestroy((i32)(void *)resource->p14);
       }
     }
@@ -1139,29 +1122,13 @@ struct World006111a0 {
   void *shared[11];
   void *pack;
 };
-struct Mtl006111a0 {
-  char pad0[0x40];
-  u32 flags;
-  char pad44[0x10];
-  f32 f54;
-  f32 f58;
-  f32 f5c;
-  char pad60[0x10];
-  f32 f70;
-  i16 f74;
-  char pad76[0x9a - 0x76];
-  u8 f9a;
-};
 
 // GLOBAL: LEGOBATMAN 0x00acacf0
 extern i32 g_unk00acacf0;
 // GLOBAL: LEGOBATMAN 0x00963594
 extern i32 g_unk00963594;
 // GLOBAL: LEGOBATMAN 0x00acaf80
-extern void *g_unk00acaf80;
-#define MTL006111A0 ((Mtl006111a0 *)g_unk00acaf80)
-struct NUMTL *NuMtlCreate(i32 count);
-void NuMtlUpdate(Mtl006111a0 *mtl);
+extern NUMTL *g_unk00acaf80;
 extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
 i32 NuFilePakGetItem(void *hdr_ptr, char *item_name);
 i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
@@ -1265,14 +1232,15 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
     }
   }
   g_unk00acaf80 = NuMtlCreate(1);
-  MTL006111A0->f54 = 0.0f;
-  MTL006111A0->f58 = 0.0f;
-  MTL006111A0->f5c = 0.0f;
-  MTL006111A0->flags = (MTL006111A0->flags & 0xffffefff) | 0x2000;
-  MTL006111A0->flags &= 0xffff3fff;
-  MTL006111A0->f70 = 1.0f;
-  MTL006111A0->f74 = 0;
-  NuMtlUpdate(MTL006111A0);
+  g_unk00acaf80->diffuse_r = 0.0f;
+  g_unk00acaf80->diffuse_g = 0.0f;
+  g_unk00acaf80->diffuse_b = 0.0f;
+  g_unk00acaf80->attribs.word =
+      (g_unk00acaf80->attribs.word & 0xffffefff) | 0x2000;
+  g_unk00acaf80->attribs.word &= 0xffff3fff;
+  g_unk00acaf80->opacity = 1.0f;
+  g_unk00acaf80->tex_id = 0;
+  NuMtlUpdate(g_unk00acaf80);
   g_unk00acacf4 |= 2;
 }
 #undef world
@@ -1312,15 +1280,9 @@ struct CData00611850 {
 extern char **TTab;
 extern i16 g_unk009cdaac;
 
-struct Unk611640Mtl {
-  char pad0[0x74];
-  u16 f74;
-  char pad76[0x9a - 0x76];
-  u8 f9a;
-};
 struct Unk611640List {
   char pad0[0xc];
-  Unk611640Mtl **arr;
+  NUMTL **arr;
   i32 count;
 };
 struct Unk611640Model {
@@ -1332,7 +1294,6 @@ struct Unk611640Slot {
   char pad0[5];
   i8 f5;
 };
-void NuMtlUpdate(Unk611640Mtl *mtl);
 struct Unk611640Chars {
   Unk611640Slot *slots[11];
   char pad2c[0x84 - 0x2c];
@@ -1351,8 +1312,8 @@ void FUN_00611640() {
         for (i32 j = 0; j < 11; j++) {
           if (obj->vals[i][j] != -1) {
             for (i32 k = 0; k < model->list->count; k++) {
-              if (model->list->arr[k]->f9a == obj->slots[j]->f5) {
-                model->list->arr[k]->f74 = (u16)obj->vals[i][j];
+              if (model->list->arr[k]->material_tag == obj->slots[j]->f5) {
+                model->list->arr[k]->tex_id = (i16)obj->vals[i][j];
                 NuMtlUpdate(model->list->arr[k]);
               }
             }
@@ -2025,7 +1986,7 @@ struct ModelRef006125f0 {
 };
 struct Hier006125f0 {
   char pad0[0xc];
-  Mtl006111a0 **materials;
+  NUMTL **materials;
   i32 material_count;
 };
 struct Model006125f0 {
@@ -2123,16 +2084,16 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
             continue;
           }
           for (i = 0; i < model->hierarchy->material_count; ++i) {
-            Mtl006111a0 *mtl = model->hierarchy->materials[i];
-            if (mtl->f9a !=
+            NUMTL *mtl = model->hierarchy->materials[i];
+            if (mtl->material_tag !=
                 ((Cust006111a0 *)g_unk00acad34)->cats[cat]->material_tag) {
               continue;
             }
             res->material_index = i;
             res->original_tex =
                 mode != 0 ? ((Chars006115a0 *)g_unk00acad34)->v[side * 11 + cat]
-                          : model->hierarchy->materials[i]->f74;
-            model->hierarchy->materials[i]->f74 = (i16)res->tex;
+                          : model->hierarchy->materials[i]->tex_id;
+            model->hierarchy->materials[i]->tex_id = (i16)res->tex;
             NuMtlUpdate(model->hierarchy->materials[i]);
           }
         }
@@ -2249,7 +2210,6 @@ struct CustCounts00612c20 {
   i32 counts[0xb];
 };
 extern i32 g_unk00acacf0;
-extern void *g_unk00acaf80;
 void FUN_00611640();
 
 // FUNCTION: LEGOBATMAN 0x00612c20
@@ -2286,7 +2246,7 @@ void FUN_00612c20(CustOwner00612c20 *owner) {
       }
     }
     if (g_unk00acaf80 != NULL) {
-      NuMtlDestroy((MtlFlags *)g_unk00acaf80);
+      NuMtlDestroy(g_unk00acaf80);
     }
     if (owner->f52ec != 0) {
       NuGScnRemove((Unk007325c0Obj *)owner->f52ec);
@@ -2607,14 +2567,14 @@ void FUN_006130b0(CustomiserOwnerView *world) {
           continue;
         }
         for (material = 0; material < model->list->count; ++material) {
-          if (model->list->arr[material]->f9a ==
+          if (model->list->arr[material]->material_tag ==
                   customiser->categories[category]->material_tag &&
-              (i16)model->list->arr[material]->f74 != resource->tex) {
+              model->list->arr[material]->tex_id != resource->tex) {
             if (customiser->texture_ids[side][category] == -1) {
               customiser->texture_ids[side][category] =
-                  (i16)model->list->arr[material]->f74;
+                  model->list->arr[material]->tex_id;
             }
-            model->list->arr[material]->f74 = (u16)resource->tex;
+            model->list->arr[material]->tex_id = (i16)resource->tex;
             NuMtlUpdate(model->list->arr[material]);
           }
         }
@@ -2680,13 +2640,8 @@ struct __declspec(align(16)) VuMtx {
 };
 struct Unk5a73d0World;
 struct nuvec_s;
-struct Unk429060Mtx;
 void FUN_0063de30(void *a, f32 b);
 void FUN_0071ddc0(f32 *p, f32 r, u16 a, u16 b, u16 c, u16 d, int flag);
-i32 GameDrawCharacterModel(char *model, void *animation, Unk429060Mtx *matrix,
-                           Unk429060Mtx *secondary, Unk429060Mtx *reflection,
-                           Unk429060Mtx *auxiliary, char *object, u32 flags,
-                           void *character_data);
 i32 GetMenuID();
 void SetLevelLights(void *set, f32 scale);
 // GLOBAL: LEGOBATMAN 0x00acb82c
@@ -2705,8 +2660,6 @@ extern i32 g_unk00963640;
 extern i32 g_unk00963644;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
-// GLOBAL: LEGOBATMAN 0x00acaf80
-extern void *g_unk00acaf80;
 
 static __forceinline Unk610260Item *CustomiserItem006137e0(i32 i) {
   return ((Unk610260Chars *)g_unk00acad34)->items +
@@ -2817,9 +2770,9 @@ void Customiser::Draw3D() {
         m[14] = p[2];
         m[15] = 1.0f;
         drawn = GameDrawCharacterModel(
-            (char *)model, CUST006137E0->anim[i], (Unk429060Mtx *)m, 0, 0,
-            (Unk429060Mtx *)CUST006137E0->mtx[i * 20], 0, r[j],
-            (void *)(((u8 *)g_unk00acb81c) + id * 0x48));
+            (CHARACTERMODEL_s *)model, (ANIMPACKET_s *)CUST006137E0->anim[i],
+            (numtx_s *)m, 0, 0, (numtx_s *)CUST006137E0->mtx[i * 20], 0, r[j],
+            (CHARACTERDATA_s *)(((u8 *)g_unk00acb81c) + id * 0x48));
         if (j != 0) {
           SetLevelLights(world->lights, 1.0f);
         }

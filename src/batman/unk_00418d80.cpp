@@ -6,6 +6,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/gamelib/terrain_api.h"
@@ -94,11 +95,10 @@ struct Unk_00418ed0_s {
 // FUNCTION: LEGOBATMAN 0x00418ed0
 f32 Unk_00418ed0_s::Get() { return value; }
 
-// GLOBAL: LEGOBATMAN 0x00aca638
-extern u8 g_unk00aca638[];
-
 // FUNCTION: LEGOBATMAN 0x00418ee0
-u8 *Unk_00418ee0(void) { return g_unk00aca638; }
+InteractiveDisplayManager *Unk_00418ee0() {
+  return &InteractiveDisplayManager::m_oSingleton;
+}
 
 // FUNCTION: LEGOBATMAN 0x00418ef0
 // Camera look-at point for one player object (custom convention: obj in eax).
@@ -476,7 +476,7 @@ extern Unk4199a0Cam *GameCam;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern Unk4199a0World *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern "C" f32 FRAMETIME;
+extern f32 FRAMETIME;
 i32 GetMenuID();
 extern "C" i32 TerrainPlatId(void);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
@@ -608,16 +608,9 @@ i32 FUN_00419f90(Unk00419f90Obj *o) {
   return 0;
 }
 
-struct nuvec_s;
-class InteractiveDisplayManager {
-public:
-  void UpdateCamera_Internal(nuvec_s &pos, nuvec_s &target);
-};
-
 // FUNCTION: LEGOBATMAN 0x0041a060
-void FUN_0041a060(nuvec_s *pos, nuvec_s *target) {
-  ((InteractiveDisplayManager *)g_unk00aca638)
-      ->UpdateCamera_Internal(*pos, *target);
+void InteractiveDisplayManager::UpdateCamera(nuvec_s &pos, nuvec_s &target) {
+  m_oSingleton.UpdateCamera_Internal(pos, target);
 }
 
 #include "../nu2api/numath/numtx_api.h"
@@ -1494,7 +1487,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       break;
     }
     }
-    FUN_0041a060(&pos, &target);
+    InteractiveDisplayManager::UpdateCamera(pos, target);
     if (cam->mode == old_mode) {
       if (old_sock.sock_index != -1 && cam->sock_position.sock_index != -1 &&
           (cam->sock_position.candidate_count != old_sock.candidate_count ||

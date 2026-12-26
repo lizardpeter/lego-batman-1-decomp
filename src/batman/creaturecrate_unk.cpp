@@ -51,7 +51,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 i32 PARTLookupType(char *name);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
-void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 
 // Body in nutrig_unk.h: a static that every user TU gets its own copy of.
 // FUNCTION: LEGOBATMAN 0x0043a870
@@ -387,12 +386,9 @@ struct AISYS;
 typedef struct APIOBJECT_s APIOBJECT;
 struct AIPACKET;
 struct AISCRIPTPROCESS_s;
-void AISysGetCharacterPathPos(AISYS *system, APIOBJECT *object,
-                              AIPACKET *packet, i32 checks, i32 ground);
 void ResetAICreature(GameObject_s *object, AISYS_s *system);
 void AiClear144(void *p);
 void SetToLastSafePos(GameObject_s *object);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 struct Vec3_004a3fc0;
 struct Obj_004a3fc0;
 void PlaySfx(char *name, struct nuvec_s *position);
@@ -704,7 +700,6 @@ struct APIDEBRISSYS_s;
 struct LightingWorld_s;
 struct SnakeObject_s;
 struct GRAPPLE;
-struct Unk006be0e0Proc;
 struct Unk4c6fa0Obj;
 
 // GLOBAL: LEGOBATMAN 0x0093ae64
@@ -744,8 +739,6 @@ extern i32 g_unk0093a4c4[2];
 
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 void Unk_00535c90(void);
-void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
-                      float speed);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 void PlayDieSfx(GameObject_s *object);
@@ -948,8 +941,8 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
     if (object->death_delay <= 0.0f) {
       object->lean_angle = 0;
     }
-    if (AIScriptSetBaseScriptStateByName((Unk006be0e0Proc *)object->process290,
-                                         "BeenKilled")) {
+    if (AIScriptSetBaseScriptStateByName(
+            (AISCRIPTPROCESS_s *)object->process290, "BeenKilled")) {
       ProcessAIScript(MGO_SYS, object);
     }
     group = object->group;

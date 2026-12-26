@@ -673,9 +673,6 @@ void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, unsigned char red,
 
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
-void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
 
 // FUNCTION: LEGOBATMAN 0x005d40a0
 void AddFancyMessageRGB(char *text, f32 x, f32 y, f32 scale, f32 duration,

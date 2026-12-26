@@ -1,0 +1,131 @@
+#pragma once
+
+#include "../nucore/common.h"
+
+struct IDirect3DTexture9;
+struct IDirect3DCubeTexture9;
+
+extern IDirect3DCubeTexture9 *g_LegoEnvTexture;
+extern IDirect3DCubeTexture9 *g_PhongEnvTexture;
+extern IDirect3DTexture9 *g_permTexture2d;
+extern IDirect3DTexture9 *g_permGradTexture;
+extern IDirect3DTexture9 *g_unk029dcc1c;
+
+// PC native texture. NuTexRead advances by 0x80 and the FMV player embeds
+// three consecutive descriptors for its video planes.
+typedef struct nunativetex_s {
+  i32 width;
+  i32 height;
+  u8 checksum[16]; // 0x08
+  i32 ref_count;   // 0x18
+  u32 u1c;
+  u32 u20;
+  u32 u24;
+  u32 u28;
+  u32 b2c : 5;
+  u32 b2c_rest : 27;
+  u32 u30;
+  u32 u34;
+  u32 u38;
+  u32 u3c;
+  u32 u40;
+  u32 u44;
+  u32 u48;
+  u32 u4c;
+  u32 u50;
+  u32 u54;
+  u8 pad58[0x74 - 0x58];
+  void *image_data; // 0x74
+  u32 size;         // 0x78
+  union {
+    IDirect3DTexture9 *d3dtex; // 0x7c
+    void *resource;
+  };
+} NUNATIVETEX;
+
+struct Unk00731760Scene {
+  i32 *table;
+  i32 count;
+  NUNATIVETEX **texs;
+  u8 pad0c[0x110 - 0xc];
+  i32 *p110;
+};
+
+extern i32 g_unk029ee878;
+// nutex_pc.cpp owns the 16 stages. Specifying the outer bound here
+// changes the x87 load order in NuMainFilterGen::render under VC8.
+extern u32 PCDeviceSamplerInvalidation[][2];
+
+// The Mac symbols call this nueffecttex_s. The fields are local names,
+// based on the PC create, resize and sampler functions. The 32 slots
+// occupy 0x700 bytes. Each descriptor has a two-word sampler at 0x20.
+struct IDirect3DSurface9;
+struct nueffecttex_s {
+  union {
+    void *resource;
+    IDirect3DTexture9 *d3dtex;
+  };
+  u16 width;
+  u16 height;
+  u16 depth;
+  u16 mip_count; // 0x0a
+  u16 requested_levels;
+  u8 pade[2];
+  i32 f10;
+  i32 format;
+  i32 usage;
+  i32 pool;
+  union {
+    u32 sampler[2]; // 0x20
+    struct {
+      union {
+        u32 flags;
+        void *sampler_default;
+        struct {
+          u32 low : 8;
+          u32 address_u : 3;
+          u32 address_v : 3;
+          u32 address_w : 3;
+          u32 min_filter : 3;
+          u32 mag_filter : 3;
+          u32 mip_filter : 3;
+        };
+      };
+      u32 sampler_extra;
+    };
+  };
+  IDirect3DSurface9 *surface; // 0x28
+  i32 texture_id;
+  i32 f30;
+  i32 f34;
+};
+
+extern nueffecttex_s g_unk00b10ad8[32];
+extern u8 g_unk0299656c[32];
+extern i32 g_unk029dcbb8;
+extern nueffecttex_s *g_unk029dcc08;
+extern nueffecttex_s *g_unk029dcc0c;
+extern i32 g_unk029dcc24;
+extern nueffecttex_s *g_unk029dcc28; // active color target
+extern nueffecttex_s *g_unk029dcc2c; // active depth target
+extern nueffecttex_s *g_unk029f3e5c;
+extern nueffecttex_s *g_nuInstSurfGeomUnk029f1b38;
+extern nueffecttex_s *g_nuInstSurfGeomUnk029f1b3c;
+
+// Only the 16 textures backed by render targets have these last 0x10 bytes.
+struct Unk006f6a30Item {
+  NUNATIVETEX native;
+  nueffecttex_s *target; // 0x80
+  i32 texture_id;        // 0x84
+  u8 pad88[0x90 - 0x88];
+};
+
+struct Unk006f6a30Pool {
+  Unk006f6a30Item items[16];
+  u8 occupied[4]; // 0x900
+  i32 cursor;
+  void Free(Unk006f6a30Item *p);
+  Unk006f6a30Item *Alloc();
+};
+
+extern Unk006f6a30Pool g_Unk029dd080;

@@ -690,7 +690,6 @@ struct SpecialObject {
   void GetDrawPosCopy(nuvec_s *out);
 };
 
-extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, i32 index);
 void NuSpecialSetMtx(nuhspecial_s *sp, numtx_s *matrix);
 
 i32 NuSpecialNumMtls(nuhspecial_s *special);
@@ -1287,7 +1286,6 @@ i32 EdOutputStream::SerialiseString(char **text, i32) {
   return SerialiseString(*text, 0);
 }
 
-i64 NuFileSeek(i32 file, i64 offset, i32 whence);
 extern "C" void EdFileSwapEndianess16(void *value);
 extern "C" void EdFileSwapEndianess32(void *value);
 

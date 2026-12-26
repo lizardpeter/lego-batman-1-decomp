@@ -15,6 +15,7 @@
 #include "../../batman/unk_0051e910_api.h"
 #include "../../nu2api/nu3d/nuanim_gen_api.h"
 #include "../../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
+#include "../../nu2api/nu3d/numtl.h"
 #include "../../nu2api/nu3d/numtl_unk_api.h"
 #include "../../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
@@ -5007,14 +5008,6 @@ void FUN_006cf820(INSTNUGCUTSCENE *instance, f32 frame) {
   *(NUVEC *)&g_unk00ad7490.m30 = translation;
 }
 
-struct CutNUMTL {
-  char pad0[0x74];
-  i16 texture_id; // 0x74
-  char pad76[0xa];
-  f32 delta_u; // 0x80
-  f32 delta_v; // 0x84
-};
-typedef struct CutNUMTL NUMTL;
 typedef struct nuhgobj_texture_anim_s { // size 0x20
   char *name;                           // 0x00
   u32 unknown_04;                       // 0x04
@@ -5031,7 +5024,6 @@ struct NUHGOBJ_EVAL {
   CUT_HGOBJ_TEXTURE_ANIM *textures; // 0x64
 };
 void NuVec4MtxRotateVU0(NUVEC4 *out, NUVEC4 *input, NUMTX *matrix);
-void NuMtlUpdate(NUMTL *mtl);
 
 // FUNCTION: LEGOBATMAN 0x006cfdf0
 static void CutSceneLocatorLookAtUpdate(CUT_LOAD_LOCATOR_INSTANCE *instance,
@@ -5185,7 +5177,7 @@ static void CutSceneLocatorLookAtUpdate(CUT_LOAD_LOCATOR_INSTANCE *instance,
   }
   material = hierarchy->materials[state->material - 1];
   if (selected_frame < hierarchy->textures[state->texture - 1].frame_count) {
-    material->texture_id =
+    material->tex_id =
         hierarchy->textures[state->texture - 1].frames[selected_frame];
     NuMtlUpdate(material);
   }

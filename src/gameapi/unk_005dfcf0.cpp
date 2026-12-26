@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
+#include "ledge.h"
 
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
@@ -59,33 +60,6 @@ typedef struct LEDGETYPE_s {
   nuhspecial_s special;     // 0x28
   nuhspecial_s hot_special; // 0x34
 } LEDGETYPE;
-
-typedef struct LEDGE_s {
-  char name[8];           // 0x00
-  nuvec_s position;       // 0x08
-  nuvec_s min;            // 0x14
-  nuvec_s max;            // 0x20
-  nuhspecial_s special;   // 0x2c, the ledge rides on this special
-  nuvec_s local_position; // 0x38
-  u16 angle;              // 0x44
-  char code;              // 0x46
-  u8 active : 1;          // 0x47
-  u8 visible : 1;         // 0x47 bit 1
-  u8 type;                // 0x48
-  union {
-    struct {
-      u8 hot : 1;   // 0x49
-      u8 b49_1 : 1; // 0x49 bit 1
-      u8 b49_2 : 1; // 0x49 bit 2
-    };
-    u8 b49; // 0x49
-  };
-  i16 s4a;         // 0x4a
-  i16 s4c;         // 0x4c
-  u16 local_angle; // 0x4e
-  u16 turn;        // 0x50
-  u8 pad52[0x54 - 0x52];
-} LEDGE;
 
 typedef struct LEDGEPROGRESS_s {
   u32 active[8];  // 0x00
@@ -402,8 +376,7 @@ i32 Ledge_GetOutput(GIZMO *gizmo, i32 output, i32 b) {
     if (ledge->visible && ledge->active && g_unk0096048c != -1) {
       for (i32 i = 0; i < 8; i++) {
         GameObject_s *obj = g_unk00ab3960[i];
-        if (obj != NULL && obj->b9db == g_unk0096048c &&
-            (LEDGE *)obj->techno == ledge)
+        if (obj != NULL && obj->b9db == g_unk0096048c && obj->ledge == ledge)
           return 1;
       }
     }
@@ -514,14 +487,6 @@ struct Unk5e1e80 {
   f32 o1440, o1444, o1448;
 };
 
-struct Unk5e0970Obj {
-  char pad0[0x5c];
-  f32 f5c;
-  char pad60[4];
-  f32 f64;
-  char pad68[0x1dc - 0x68];
-  f32 f1dc;
-};
 struct Unk5e0970Cam {
   char pad0[0x1fc];
   i32 angle;
@@ -531,75 +496,42 @@ extern f32 g_unk009615a0;
 
 #include <math.h>
 
-struct Unk5e0870Cam {
-  char pad0[8];
-  nuvec_s pos;
-  char pad14[0x44 - 0x14];
-  u16 angle;
-};
-struct Unk5e0870Obj {
-  char pad0[0x5a];
-  u16 angle;
-  char pad5c[0x1dc - 0x5c];
-  f32 f1dc;
-  char pad1e0[0x94c - 0x1e0];
-  nuvec_s p94c;
-  nuvec_s p958;
-  nuvec_s p964;
-  nuvec_s p970;
-  char pad97c[0x9bc - 0x97c];
-  Unk5e0870Cam *cam;
-};
-
 // FUNCTION: LEGOBATMAN 0x005e0870
-void Ledge_SetPlayerAttach(Unk5e0870Obj *o, nuvec_s *pos, u16 angle) {
-  o->angle = angle;
-  o->p94c = *pos;
+void Ledge_SetPlayerAttach(GameObject_s *o, nuvec_s *pos, u16 angle) {
+  o->facing_angle = angle;
+  o->ledge_attach = *pos;
   nuvec_s d;
-  d.x = -NuSinApprox(angle) * o->f1dc;
-  d.z = -NuCosApprox(angle) * o->f1dc;
-  o->p958.x = d.x + o->p94c.x;
-  o->p958.y = o->p94c.y;
-  o->p958.z = o->p94c.z + d.z;
-  o->p964.x = o->p958.x - o->cam->pos.x;
-  o->p964.y = 0.0f;
-  o->p964.z = o->p958.z - o->cam->pos.z;
-  NuVecRotateY(&o->p964, &o->p964, -o->cam->angle);
-  NuVecSub(&o->p970, &o->p94c, &o->cam->pos);
-  NuVecRotateY(&o->p970, &o->p970, -o->cam->angle);
+  d.x = -NuSinApprox(angle) * o->radius;
+  d.z = -NuCosApprox(angle) * o->radius;
+  o->v958.x = d.x + o->ledge_attach.x;
+  o->v958.y = o->ledge_attach.y;
+  o->v958.z = o->ledge_attach.z + d.z;
+  o->ledge_body_offset.x = o->v958.x - o->ledge->position.x;
+  o->ledge_body_offset.y = 0.0f;
+  o->ledge_body_offset.z = o->v958.z - o->ledge->position.z;
+  NuVecRotateY(&o->ledge_body_offset, &o->ledge_body_offset, -o->ledge->angle);
+  NuVecSub(&o->ledge_attach_offset, &o->ledge_attach, &o->ledge->position);
+  NuVecRotateY(&o->ledge_attach_offset, &o->ledge_attach_offset,
+               -o->ledge->angle);
 }
 
 // FUNCTION: LEGOBATMAN 0x005e0970
-static i32 Ledge_LateralMiss(nuvec_s *pos, Unk5e0970Obj *obj) {
+static i32 Ledge_LateralMiss(nuvec_s *pos, GameObject_s *obj) {
   nuvec_s v;
-  v.x = pos->x - obj->f5c;
-  v.z = pos->z - obj->f64;
+  v.x = pos->x - obj->position.x;
+  v.z = pos->z - obj->position.z;
   NuVecRotateY(&v, &v, -GameCam->angle);
   f32 a = v.x;
   u32 bits = *(u32 *)&a;
   bits &= 0x7fffffff;
   a = *(f32 *)&bits;
-  if (a > obj->f1dc * g_unk009615a0)
+  if (a > obj->radius * g_unk009615a0)
     return 1;
   return 0;
 }
 
 // GLOBAL: LEGOBATMAN 0x00ac7468
 extern i32 g_unk00ac7468;
-struct Unk5e09e0Obj {
-  char pad0[0x1fc];
-  u32 f1fc;
-  char pad200[0x1144 - 0x200];
-  Unk_GameObject1144 *p1144;
-  char pad1148[0x141c - 0x1148];
-  LEDGE *p141c;
-  u8 b1420;
-};
-struct Unk5e09e0World {
-  char pad0[0x5214];
-  LEDGE *ledges;
-  i32 count;
-};
 
 /* Takes these absolute values through the float's bit pattern. */
 static f32 LedgeFabs(f32 value) {
@@ -609,17 +541,10 @@ static f32 LedgeFabs(f32 value) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005e09e0
-i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
-                      i32 *d, i32 *e, i32 f) {
-  Unk5e09e0Obj *obj = (Unk5e09e0Obj *)a;
-  Unk5e09e0World *world = (Unk5e09e0World *)b;
-  nuvec_s *position = (nuvec_s *)pos;
-  nuvec_s *bounds_min = (nuvec_s *)dir;
-  nuvec_s *bounds_max = (nuvec_s *)c;
-  u16 *angle = (u16 *)out;
-  i32 *can_right = (i32 *)d;
-  i32 *can_left = (i32 *)e;
-  LEDGE *forced = (LEDGE *)f;
+LEDGE *Ledge_AttachPoint(GameObject_s *obj, WORLDINFO_s *world,
+                         nuvec_s *position, nuvec_s *bounds_min,
+                         nuvec_s *bounds_max, u16 *angle, i32 *can_right,
+                         i32 *can_left, LEDGE *forced) {
   LEDGE *ledge = world->ledges;
   LEDGE *nearest_segment;
   LEDGE *nearest_endpoint;
@@ -653,7 +578,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
     if (can_left) {
       *can_left = 0;
     }
-    for (i32 i = 0; i < world->count; i++, ledge++) {
+    for (i32 i = 0; i < world->ledge_count; i++, ledge++) {
       nuvec_s local;
       if (forced) {
         if (i != 0) {
@@ -661,12 +586,12 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
         }
         ledge = forced;
       } else if (obj) {
-        i32 is_player = (obj->f1fc >> 7) & 1;
-        if (!is_player && obj->b1420 == 6 && obj->p141c) {
+        i32 is_player = (obj->flags1fc >> 7) & 1;
+        if (!is_player && obj->use_action == 6 && obj->can_use_object) {
           if (i != 0) {
             break;
           }
-          ledge = obj->p141c;
+          ledge = (LEDGE *)obj->can_use_object;
         }
         if (!ledge->visible || !ledge->active) {
           continue;
@@ -695,7 +620,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
       if (type->straight != 0) {
         nuvec_s start = local;
         snapped = 0;
-        if (obj && (obj->f1fc & 0x80)) {
+        if (obj && (obj->flags1fc & 0x80)) {
           if (ledge->s4a == -1 && ledge->s4c == -1 &&
               type->v18.x - type->v0c.x <= (f64)0.2f) {
             if (ledge->b49 & 6) {
@@ -740,8 +665,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
             local.z = 0.0f;
             NuVecRotateY(&local, &local, ledge->angle);
             NuVecAdd(&attach, &local, &ledge->position);
-            if (!check_camera ||
-                !Ledge_LateralMiss(&attach, (Unk5e0970Obj *)obj)) {
+            if (!check_camera || !Ledge_LateralMiss(&attach, obj)) {
               segment_distance = distance;
               segment_position = attach;
               nearest_segment = ledge;
@@ -759,7 +683,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
           check_end = 1;
         }
       } else {
-        if (obj && (obj->f1fc & 0x80)) {
+        if (obj && (obj->flags1fc & 0x80)) {
           if ((ledge->s4a == -1 && ledge->s4c != -1) ||
               (ledge->s4a != -1 && ledge->s4c == -1)) {
             continue;
@@ -777,8 +701,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
           if (distance < segment_distance) {
             NuVecRotateY(&local, &point, ledge->angle);
             NuVecAdd(&attach, &local, &ledge->position);
-            if (!check_camera ||
-                !Ledge_LateralMiss(&attach, (Unk5e0970Obj *)obj)) {
+            if (!check_camera || !Ledge_LateralMiss(&attach, obj)) {
               segment_distance = distance;
               segment_position = attach;
               nearest_segment = ledge;
@@ -798,7 +721,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
         if (distance < endpoint_distance) {
           NuVecRotateY(&local, &type->v0c, ledge->angle);
           NuVecAdd(&attach, &local, &ledge->position);
-          if (check_camera && Ledge_LateralMiss(&attach, (Unk5e0970Obj *)obj)) {
+          if (check_camera && Ledge_LateralMiss(&attach, obj)) {
             continue;
           }
           endpoint_distance = distance;
@@ -812,7 +735,7 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
         if (distance < endpoint_distance) {
           NuVecRotateY(&local, &type->v18, ledge->angle);
           NuVecAdd(&attach, &local, &ledge->position);
-          if (check_camera && Ledge_LateralMiss(&attach, (Unk5e0970Obj *)obj)) {
+          if (check_camera && Ledge_LateralMiss(&attach, obj)) {
             continue;
           }
           endpoint_distance = distance;
@@ -828,12 +751,12 @@ i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
     if (nearest_segment != NULL) {
       *position = segment_position;
       *angle = segment_angle;
-      return (i32)nearest_segment;
+      return nearest_segment;
     }
     if (nearest_endpoint != NULL) {
       *position = endpoint_position;
       *angle = endpoint_angle;
-      return (i32)nearest_endpoint;
+      return nearest_endpoint;
     }
   }
   return 0;
@@ -842,37 +765,6 @@ struct Unk5e1230Model {
   char pad0[0xc];
   i32 *anims;
 };
-struct Unk5e1230Pad {
-  i32 *pad;
-};
-struct Unk5e1230Obj {
-  char pad0[8];
-  f32 f8;
-  char padc[0x50 - 0xc];
-  Unk5e1230Model *model;
-  char pad54[0x58 - 0x54];
-  u16 f58;
-  u16 f5a;
-  char pad5c[0x68 - 0x5c];
-  u32 f68, f6c, f70;
-  char pad74[0x988 - 0x74];
-  f32 f988;
-  char pad98c[0x9bc - 0x98c];
-  u32 f9bc;
-  char pad9c0[0x9d0 - 0x9c0];
-  i16 s9d0;
-  char pad9d2[0x9db - 0x9d2];
-  u8 b9db;
-  char pad9dc[0x9e4 - 0x9dc];
-  u32 f9e4;
-  char pad9e8[0x112c - 0x9e8];
-  Unk5e1230Pad *pad112c;
-  char pad1130[0x15b0 - 0x1130];
-  i16 s15b0;
-  char pad15b2[2];
-};
-
-void NewBuzzFrames(i32 *pad, i32 frames, i32 unused);
 
 // GLOBAL: LEGOBATMAN 0x009618f4
 extern i16 g_unk009618f4;
@@ -887,58 +779,57 @@ extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab056c
-extern u32 g_unkab056c[3];
+extern nuvec_s g_unkab056c;
 
 // FUNCTION: LEGOBATMAN 0x005e1230
-i32 Ledge_AttachTo(Unk5e1230Obj *obj, u32 a, nuvec_s *pos, u16 angle) {
-  i32 has8 = g_unk009618f8 != -1 && obj->model->anims[g_unk009618f8] != 0;
-  obj->f9bc = a;
-  if (g_unk009618f4 == -1 || obj->model->anims[g_unk009618f4] == 0) {
+i32 Ledge_AttachTo(GameObject_s *obj, LEDGE *ledge, nuvec_s *pos, u16 angle) {
+  i32 has8 =
+      g_unk009618f8 != -1 && ((void **)obj->p50->p0c)[g_unk009618f8] != 0;
+  obj->ledge = ledge;
+  if (g_unk009618f4 == -1 || ((void **)obj->p50->p0c)[g_unk009618f4] == 0) {
     if (has8)
       goto use8;
   } else {
-    if (g_unk0096049c != -1 && (i8)obj->b9db == g_unk0096049c &&
+    if (g_unk0096049c != -1 && obj->b9db == g_unk0096049c &&
         g_unk009619c4 != -1 && obj->s9d0 == g_unk009619c4) {
       obj->s9d0 = g_unk009618f4;
-      obj->f988 = AnimDuration(obj->s15b0, obj->s9d0, 0.0f, 0.0f, 1);
-      ResetAnimPacket((ANIMPACKET_s *)&obj->f8, -1);
-      obj->f9e4 |= 0x200;
+      obj->f988 = AnimDuration(obj->type15b0, obj->s9d0, 0.0f, 0.0f, 1);
+      ResetAnimPacket((ANIMPACKET_s *)obj->pad08, -1);
+      obj->flags9e4 |= 0x200;
       goto done;
     }
     if (has8)
       goto use8;
-    f32 frame = AnimListFrame((CHARACTERMODEL_s *)obj->model, g_unk009618f4, 0);
+    f32 frame = AnimListFrame((CHARACTERMODEL_s *)obj->p50, g_unk009618f4, 0);
     if (frame >= 1.0f) {
-      f32 dur = AnimDuration(obj->s15b0, g_unk009618f4, frame, 0.0f, 1);
+      f32 dur = AnimDuration(obj->type15b0, g_unk009618f4, frame, 0.0f, 1);
       if (dur > 0.0f) {
         obj->s9d0 = g_unk009618f4;
-        ResetAnimPacket((ANIMPACKET_s *)&obj->f8, obj->s9d0);
-        obj->f9e4 |= 0x200;
+        ResetAnimPacket((ANIMPACKET_s *)obj->pad08, obj->s9d0);
+        obj->flags9e4 |= 0x200;
         obj->f988 = dur;
-        obj->f8 = frame;
+        obj->anim_frame = frame;
         goto done;
       }
     }
   }
   obj->s9d0 = g_unk009618fc;
-  obj->f9e4 &= 0xfffffdff;
-  ResetAnimPacket((ANIMPACKET_s *)&obj->f8, -1);
+  obj->flags9e4 &= 0xfffffdff;
+  ResetAnimPacket((ANIMPACKET_s *)obj->pad08, -1);
   goto done;
 use8:
   obj->s9d0 = g_unk009618f8;
-  obj->f988 = AnimDuration(obj->s15b0, obj->s9d0, 0.0f, 0.0f, 1);
-  obj->f9e4 |= 0x200;
-  ResetAnimPacket((ANIMPACKET_s *)&obj->f8, -1);
+  obj->f988 = AnimDuration(obj->type15b0, obj->s9d0, 0.0f, 0.0f, 1);
+  obj->flags9e4 |= 0x200;
+  ResetAnimPacket((ANIMPACKET_s *)obj->pad08, -1);
 done:
-  obj->b9db = (u8)g_unk0096048c;
-  obj->f68 = g_unkab056c[0];
-  obj->f6c = g_unkab056c[1];
-  obj->f70 = g_unkab056c[2];
-  Ledge_SetPlayerAttach((Unk5e0870Obj *)obj, pos, (u16)(angle + 0x8000));
-  *(u16 *)((char *)obj + 0x246) = obj->f5a;
-  obj->f58 = obj->f5a;
-  NewBuzzFrames(obj->pad112c->pad, 2, 0);
-  PlayGruntSfx((GameObject_s *)obj);
+  obj->b9db = (char)g_unk0096048c;
+  obj->velocity = g_unkab056c;
+  Ledge_SetPlayerAttach(obj, pos, (u16)(angle + 0x8000));
+  obj->u246 = obj->facing_angle;
+  obj->yaw58 = obj->facing_angle;
+  NewBuzzFrames(obj->p112c->pad0, 2, 0);
+  PlayGruntSfx(obj);
   return 0;
 }
 
@@ -1217,13 +1108,13 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
     NuVecAdd(&maximum, &maximum, &move);
     nuvec_s previous = obj->attach;
     {
-      ledge = (LEDGE *)Ledge_AttachPoint(
-          obj, world, (f32 *)&position, (f32 *)&minimum, (f32 *)&maximum,
-          (i32 *)&angle, &can_right, &can_left, 0);
+      ledge = Ledge_AttachPoint((GameObject_s *)obj, (WORLDINFO_s *)world,
+                                &position, &minimum, &maximum, &angle,
+                                &can_right, &can_left, 0);
       if (ledge != NULL) {
         if (Ledge_Usable(obj, ledge)) {
           obj->ledge = ledge;
-          Ledge_SetPlayerAttach((Unk5e0870Obj *)obj, &position, angle + 0x8000);
+          Ledge_SetPlayerAttach((GameObject_s *)obj, &position, angle + 0x8000);
           obj->end_right = can_right != 0;
           obj->end_left = can_left != 0;
           if (speed != 0.0f) {
@@ -1275,9 +1166,9 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
     g_unk00ac7468 = 1;
   }
   {
-    ledge = (LEDGE *)Ledge_AttachPoint(obj, world, (f32 *)&position,
-                                       (f32 *)&minimum, (f32 *)&maximum,
-                                       (i32 *)&angle, &can_right, &can_left, 0);
+    ledge =
+        Ledge_AttachPoint((GameObject_s *)obj, (WORLDINFO_s *)world, &position,
+                          &minimum, &maximum, &angle, &can_right, &can_left, 0);
     if (ledge != NULL) {
       if (obj->flags1310 & 0x400000) {
         return;
@@ -1294,7 +1185,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
           return;
         }
       }
-      Ledge_AttachTo((Unk5e1230Obj *)obj, (u32)ledge, &position, angle);
+      Ledge_AttachTo((GameObject_s *)obj, ledge, &position, angle);
       obj->end_right = can_right != 0;
       obj->end_left = can_left != 0;
       GameCam_Blend((GAMECAMERA_s *)GameCam, 0.4f, 0.0f, 1);
@@ -1366,8 +1257,6 @@ struct Unk5e2220Entry {
 struct Unk5e2220Table;
 struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
-i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
-                      i32 *d, i32 *e, i32 f);
 // GLOBAL: LEGOBATMAN 0x00851018
 extern const f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x008515ec
@@ -1380,33 +1269,36 @@ extern u8 g_unk00961664;
 // FUNCTION: LEGOBATMAN 0x005e1f10
 void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
                     i32 b, i32 mode) {
-  f32 pos[3], dir[3], c[3];
-  i32 angle;
+  nuvec_s pos, minimum, maximum;
+  u16 angle;
   Unk5e1f10Node *nodes, *n1, *n0;
   Unk5e2220Entry *e;
   if (link != 0) {
     nodes = world->ai->mid->tbl->nodes;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
-    pos[0] = (n1->f4 + n0->f4) * g_unk00851018;
-    pos[1] = (n1->f8 + n0->f8) * g_unk00851018;
-    pos[2] = (n1->fc + n0->fc) * g_unk00851018;
-    dir[0] = g_unk008515ec;
-    dir[1] = (n1->f18 + n0->f18) * g_unk00851018;
-    dir[2] = g_unk008515ec;
-    c[0] = g_unk00851344;
-    c[1] = (n1->f20 + n0->f20) * g_unk00851018;
-    c[2] = g_unk00851344;
+    pos.x = (n1->f4 + n0->f4) * g_unk00851018;
+    pos.y = (n1->f8 + n0->f8) * g_unk00851018;
+    pos.z = (n1->fc + n0->fc) * g_unk00851018;
+    minimum.x = g_unk008515ec;
+    minimum.y = (n1->f18 + n0->f18) * g_unk00851018;
+    minimum.z = g_unk008515ec;
+    maximum.x = g_unk00851344;
+    maximum.y = (n1->f20 + n0->f20) * g_unk00851018;
+    maximum.z = g_unk00851344;
     if (mode < 0 || mode > 1) {
       mode = 0;
-      i32 hit;
+      LEDGE *hit;
       if (a != 0)
-        hit = Ledge_AttachPoint(0, world, pos, dir, c, &angle, 0, 0, a);
+        hit = Ledge_AttachPoint(0, (WORLDINFO_s *)world, &pos, &minimum,
+                                &maximum, &angle, 0, 0, (LEDGE *)a);
       else if (b != 0)
-        hit = Ledge_AttachPoint(0, world, pos, dir, c, &angle, 0, 0, b);
+        hit = Ledge_AttachPoint(0, (WORLDINFO_s *)world, &pos, &minimum,
+                                &maximum, &angle, 0, 0, (LEDGE *)b);
       else
-        hit = Ledge_AttachPoint(0, world, pos, dir, c, &angle, 0, 0, 0);
-      if (hit != 0 && RotDiff(link->angle12, (u16)angle) < 0)
+        hit = Ledge_AttachPoint(0, (WORLDINFO_s *)world, &pos, &minimum,
+                                &maximum, &angle, 0, 0, 0);
+      if (hit != 0 && RotDiff(link->angle12, angle) < 0)
         mode = 1;
     }
     e = FUN_005e2220(world->tbl4784, 0, (i32)link, id, g_unk00961664, 0);

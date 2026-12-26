@@ -285,7 +285,6 @@ extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
 void PartCollide_3D(PART_s *part);
 i32 PartDraw_ThermalDetonator(PART_s *part);
-void NewBuzzFrames(void *pad, i32 frames, i32 c);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 extern nuvec_s v000;
@@ -400,7 +399,7 @@ done:
   }
   GameAudio_PlaySfx(0x91, (nuvec_s *)(TAT(object, 0x9bc, char *) + 0x10),
                     GameAudio_GetPlrSfxBits(object), 0);
-  NewBuzzFrames(*TAT(object, 0x112c, void **), 2, 0);
+  NewBuzzFrames(*TAT(object, 0x112c, nupad_s **), 2, 0);
 }
 
 // Throws a spread of thermal detonators (mode 3: -spread..2*spread, mode 1:
@@ -526,7 +525,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
     GameAudio_PlaySfx(0x91, (nuvec_s *)(TAT(object, 0x9bc, char *) + 0x10),
                       GameAudio_GetPlrSfxBits(object), 0);
   }
-  NewBuzzFrames(*TAT(object, 0x112c, void **), 2, 0);
+  NewBuzzFrames(*TAT(object, 0x112c, nupad_s **), 2, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x004fafb0
@@ -585,7 +584,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
     TAT(part, 0x148, u32) &= ~0x38000;
   }
   PlaySfx("ThrowDet", (nuvec_s *)((char *)object + 0x80));
-  NewBuzzFrames(*TAT(object, 0x112c, void **), 2, 0);
+  NewBuzzFrames(*TAT(object, 0x112c, nupad_s **), 2, 0);
 }
 
 struct ANIMPACKET_s;

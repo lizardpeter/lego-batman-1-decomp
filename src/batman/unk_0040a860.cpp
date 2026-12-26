@@ -31,6 +31,7 @@
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
+#include "interactivedisplay.h"
 #include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0040a860
@@ -43,8 +44,6 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef struct vufnt_s VUFNT;
-// GLOBAL: LEGOBATMAN 0x00ab39cc
-extern VUFNT *InteractiveDisplayQFont3DZ;
 
 // FUNCTION: LEGOBATMAN 0x0040a990
 VUFNT *Unk_0040a990(void) { return InteractiveDisplayQFont3DZ; }
@@ -945,7 +944,6 @@ static void FUN_0040c990(Unk0040c990Obj *obj) {
 
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
-void NewBuzzFrames(void *pad, i32 frames, i32 c);
 void Hint_SetComplete(i32 id);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 u64 Cheats_CheckFlags(u64 flags);
@@ -954,9 +952,9 @@ void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name);
 char g_unk008514a4[];
 
 struct Unk0040ca00Pad {
-  void *pad;   // 0x00
-  u32 held;    // 0x04
-  u32 pressed; // 0x08
+  nupad_s *pad; // 0x00
+  u32 held;     // 0x04
+  u32 pressed;  // 0x08
   char padc[0x2c - 0xc];
   f32 stick_x; // 0x2c
   f32 stick_y; // 0x30
@@ -1115,8 +1113,8 @@ void FUN_0040ca00(WORLDINFO_s *world, Unk0040ca00Obj *obj) {
             Shard_Collect((SHARD_s *)shard, (GameObject_s *)obj);
           } else {
             shard->f3c_5 = 1;
-            NewRumble((nupad_s *)obj->pad->pad,
-                      qrand() * 1.5259021893143654e-05 * 0.25, 0);
+            NewRumble(obj->pad->pad, qrand() * 1.5259021893143654e-05 * 0.25,
+                      0);
           }
         }
       }

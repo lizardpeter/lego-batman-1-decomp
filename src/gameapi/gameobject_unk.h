@@ -111,8 +111,13 @@ struct GameObjectLight_s {
 struct GameObject_s {
   GameObject_s *objptr;       // 0x00, AddGameObject: itself
   struct Unk_GameObject4 *p4; // 0x04, AddGameObject: &process290
-  u8 pad08[0x42 - 8];
-  i16 requested_anim; // 0x42, anim packet: animation to play
+  union {
+    struct {
+      u8 pad08[0x42 - 8];
+      i16 requested_anim; // 0x42, anim packet: animation to play
+    };
+    f32 anim_frame; // 0x08, first field of the animation packet
+  };
   u8 pad44[0x50 - 0x44];
   Unk_GameObject50 *p50; // 0x50
   Unk_GameObject54 *p54; // 0x54
@@ -247,11 +252,21 @@ struct GameObject_s {
   u16 sock_mid_rot_y; // 0x896
   u8 pad898[0x89c - 0x898];
   f32 sock_distance; // 0x89c, distance along the current sock
-  u8 pad8a0[0x950 - 0x8a0];
-  f32 f950; // 0x950, GameObjectOrigin: terrain origin y for one context
-  u8 pad954[0x958 - 0x954];
+  union {
+    struct {
+      u8 pad8a0[0x950 - 0x8a0];
+      f32 f950; // 0x950, GameObjectOrigin: terrain origin y for one context
+      u8 pad954[0x958 - 0x954];
+    };
+    struct {
+      u8 pad8a0_ledge[0x94c - 0x8a0];
+      nuvec_s ledge_attach; // 0x94c, Ledge_SetPlayerAttach
+    };
+  };
   nuvec_s v958; // 0x958, GameObjectOrigin: terrain origin for one context
-  u8 pad964[0x988 - 0x964];
+  nuvec_s ledge_body_offset;   // 0x964, relative to the ledge
+  nuvec_s ledge_attach_offset; // 0x970, relative to the ledge
+  u8 pad97c[0x988 - 0x97c];
   f32 f988; // 0x988
   f32 f98c; // 0x98c
   u8 pad8[0x998 - 0x990];
@@ -262,7 +277,10 @@ struct GameObject_s {
   void *p9b0;                    // 0x9b0, Action_ThrowDetonator clears
   void *p9b4;                    // 0x9b4
   u8 pad9b8[0x9bc - 0x9b8];
-  struct TECHNO_s *techno; // 0x9bc
+  union {
+    struct TECHNO_s *techno; // 0x9bc
+    struct LEDGE_s *ledge;   // 0x9bc, Ledge_AttachTo
+  };
   u8 pad9c[0x9d0 - 0x9c0];
   i16 s9d0; // 0x9d0
   i16 s9d2; // 0x9d2

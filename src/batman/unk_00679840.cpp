@@ -9,6 +9,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include <string.h>
+#include "interactivedisplaymanager.h"
+#include "worldmap.h"
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/unk_006763d0_api.h"
@@ -43,222 +45,22 @@ static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 // FUNCTION: LEGOBATMAN 0x00678c50
 static f32 NuVecMagSqrInline(f32 *v);
 
-struct WORLDINFO_s;
-struct nugscn_s;
-union variptr_u;
+static inline VuVec operator-(const VuVec &a, const VuVec &b) {
+  return VuVec(a.x - b.x, a.y - b.y, a.z - b.z);
+}
 
-// Raw view of AREADATA_s.
-struct WMAREA_s {
-  u8 pad00[0x40];
-  char name[0x3c]; // 0x40
-  u32 flags;       // 0x7c
-  u8 pad80[0x84 - 0x80];
-  u8 id; // 0x84
-  u8 pad85[0x8e - 0x85];
-  i8 b8e; // 0x8e
-};
-
-// Mac: class VuVec.
-struct __declspec(align(16)) VuVec {
-  VuVec() {}
-  VuVec(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
-  VuVec &operator=(const VuVec &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    w = v.w;
-    return *this;
-  }
-  VuVec operator-(const VuVec &v) const {
-    return VuVec(x - v.x, y - v.y, z - v.z);
-  }
-  VuVec &operator+=(const VuVec &v) {
-    x += v.x;
-    y += v.y;
-    z += v.z;
-    return *this;
-  }
-  VuVec &operator-=(const VuVec &v) {
-    x -= v.x;
-    y -= v.y;
-    z -= v.z;
-    return *this;
-  }
-  VuVec operator*(f32 s) const { return VuVec(x * s, y * s, z * s); }
-  VuVec &operator*=(f32 s) {
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-  }
-  f32 LengthSq() const { return x * x + y * y + z * z; }
-  f32 Length() const { return NuFsqrt(LengthSq()); }
-  void SetOrigin();
-  f32 x, y, z, w;
-};
-
-// Mac: WorldMapLocation (0x50 bytes, 16 of them in WorldMapInfo).
-struct WorldMapLocation {
-  WorldMapLocation &operator=(const WorldMapLocation &o);
-
-  VuVec pos;      // 0x00
-  VuVec v10;      // 0x10
-  WMAREA_s *area; // 0x20
-  f32 f24;        // 0x24
-  i32 type;       // 0x28, 2 = not on the path
-  i32 i2c;        // 0x2c
-  i32 open;       // 0x30
-  i32 complete;   // 0x34
-  i32 id;         // 0x38
-  f32 scale;      // 0x3c
-  i32 scaling;    // 0x40
-  i32 i44;        // 0x44
-};
-
-struct WMCOLOUR_s {
-  f32 r, g, b;
-};
-
-class WorldMapBase {
-public:
-  static void parse_worldmap_end(NUFPAR *fp);
-  static void parse_levelpath(NUFPAR *fp);
-  static void parse_location(NUFPAR *fp);
-  static void parse_reversedirection(NUFPAR *fp);
-  static void parse_zoomplaybackminmax(NUFPAR *fp);
-  static void parse_zoominteractiveminmax(NUFPAR *fp);
-  static void parse_pointerradius(NUFPAR *fp);
-  static void parse_magnificationfactor(NUFPAR *fp);
-  static void parse_colour_mainline(NUFPAR *fp);
-  static void parse_colour_nextlocationnode(NUFPAR *fp);
-  static void parse_mapimagefilename(NUFPAR *fp);
-  static void parse_overlayimagefilename(NUFPAR *fp);
-  static void parse_episodeid(NUFPAR *fp);
-  static void parse_specialobjectname(NUFPAR *fp);
-  static void parse_mapimageaspectratio(NUFPAR *fp);
-  void LoadSettings(char *name);
-  static void parse_worldmap_start(NUFPAR *fp);
-  i32 GetLocationId(int id) const;
-  i32 GetLocationId(char *name) const;
-  WorldMapLocation *GetLocation(WMAREA_s const *area);
-  i32 GetLastCompletedLocationId() const;
-  void GetBounds(VuVec *mn, VuVec *mx);
-  void SetAreaOpenComplete(i32 area_id, i32 open, i32 complete);
-  void FadeIn(f32 duration, f32 target);
-  void FadeOut(f32 duration);
-  void UpdateFade(f32 dt);
-  void UpdateLocationNodesScale(f32 dt, i32 reset);
-  void FUN_00679c90();
-  f32 GetTotalDistance(int from, int to);
-  VuVec GetDefaultCameraPosition() const;
-  void ZoomFull(f32 duration);
-  void UpdatePointer(f32 dt);
-  void Unk00679170(f32 dt);
-  void Unk005c40b0(VuVec *out, VuVec *in);
-  void ToggleInteractive(int a, int b);
-  void Unk006792c0(f32 dt);
-  void Unk00679020(i32 id, f32 duration, f32 scale);
-  // Slots 0..16 as in InteractiveDisplay (src/batman/unk_006000c0.cpp).
-  virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
-  virtual void InitializeLevel(WORLDINFO_s *world);
-  virtual void ActivateLevel(WORLDINFO_s *world);
-  virtual void DumpLevel(WORLDINFO_s *world);
-  virtual i32 GetDoesLevelLoadRender() const;
-  virtual const char *GetClassNameA() const;
-  virtual i32 GetUsesStrobePattern() const;
-  virtual i32 GetUsesWhiteNoise() const;
-  virtual i32 GetUsesInterlacePattern() const;
-  virtual i32 GetUsesOverlayTexture() const;
-  virtual void Update(f32 dt);
-  virtual void Render();
-  virtual i32 ShouldUpdate() const;
-  virtual i32 IsVisible() const;
-  virtual i32 RenderWhenPaused() const;
-  virtual i32 IsCameraTarget() const;
-  virtual i32 IsInteractiveMode() const;
-  virtual f32 Unk00000044();
-  virtual void Unk00000048();
-  virtual void Unk0000004c();
-  virtual void Unk00000050();
-  virtual i32 Unk00000054();
-  virtual void Unk00000058();
-  virtual f32 Unk0000005c();
-
-  // members start at 0x10: the vfptr is padded to the 16-byte alignment
-  char level_name[0x40];      // 0x010
-  char transition_name[0x40]; // 0x050
-  u8 pad090[0x100 - 0x90];
-  VuVec v100; // 0x100
-  u8 pad110[0x220 - 0x110];
-  f32 f220; // 0x220
-  u8 pad224[0x230 - 0x224];
-  i32 reverse_direction; // 0x230
-  u8 pad234[0x23c - 0x234];
-  char map_name[0x40];     // 0x23c
-  char overlay_name[0x40]; // 0x27c
-  u8 pad2bc[0x340 - 0x2bc];
-  i32 active;     // 0x340
-  i32 episode_id; // 0x344
-  i32 mode;       // 0x348, 1 = interactive, 2 = playback
-  u8 pad34c[0x360 - 0x34c];
-  i32 i360; // 0x360, WorldMapInfo starts here
-  u8 pad364[0x370 - 0x364];
-  WorldMapLocation locations[16]; // 0x370
-  i32 location_count;             // 0x870
-  // 0x874..0x8a8 sit in the WorldMapInfo member at 0x360 (its defaults are
-  // set in WorldMapInfo::WorldMapInfo, 0x4f4540).
-  f32 map_aspect_ratio;           // 0x874
-  f32 zoom_playback_min;          // 0x878
-  f32 zoom_playback_max;          // 0x87c
-  f32 zoom_interactive_min;       // 0x880
-  f32 zoom_interactive_max;       // 0x884
-  f32 pointer_radius;             // 0x888
-  f32 magnification;              // 0x88c
-  WMCOLOUR_s colour_mainline;     // 0x890
-  WMCOLOUR_s colour_nextlocation; // 0x89c
-  u8 pad8a8[0x8b0 - 0x8a8];
-  i32 fade_mode;     // 0x8b0, 1 = in, 2 = out
-  f32 f8b4;          // 0x8b4
-  f32 fade_from;     // 0x8b8
-  f32 alpha;         // 0x8bc
-  f32 fade_end;      // 0x8c0
-  f32 zoom_rate;     // 0x8c4
-  f32 zoom_scale;    // 0x8c8
-  VuVec zoom_from;   // 0x8d0
-  VuVec zoom_to;     // 0x8e0
-  f32 fade_target;   // 0x8f0
-  f32 fade_duration; // 0x8f4
-  u8 pad8f8[0x900 - 0x8f8];
-  VuVec v900;       // 0x900
-  VuVec camera_pos; // 0x910
-  f32 f920;         // 0x920
-  i32 i924;         // 0x924
-  i32 location_idx; // 0x928
-  u8 pad92c[0x930 - 0x92c];
-  VuVec v930;           // 0x930
-  VuVec v940;           // 0x940
-  i32 i950;             // 0x950, hovered location index
-  WMAREA_s *hover_area; // 0x954
-  nugscn_s *scene;      // 0x958
-  struct {
-    i32 a, b, c;
-  } v95c; // 0x95c
-};
+static inline VuVec operator*(const VuVec &a, f32 s) {
+  return VuVec(a.x * s, a.y * s, a.z * s);
+}
 
 // GLOBAL: LEGOBATMAN 0x00ad2af4
 static WorldMapBase *pCurrentLoadDataMap; // Mac: local bss
 // GLOBAL: LEGOBATMAN 0x00968b38
-extern u8 g_unk00968b38[]; // WorldMapBase keyword table
+extern nufpcomjmp_s WorldMap_ConfigKeywords[];
 // GLOBAL: LEGOBATMAN 0x009c5870
 extern i32 g_unk009c5870;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
-
-class InteractiveDisplay {
-public:
-  void DumpLevel(WORLDINFO_s *world);
-  void Update(f32 dt);
-};
 
 // FUNCTION: LEGOBATMAN 0x00678cd0
 void VuVec::SetOrigin() {
@@ -268,93 +70,44 @@ void VuVec::SetOrigin() {
   w = 1.0f;
 }
 
-struct VecMinView {
-  float x, y, z;
-  void Min(VecMinView *o);
-  void Max(VecMinView *o);
-};
-
 // FUNCTION: LEGOBATMAN 0x00678ce0
-void VecMinView::Min(VecMinView *o) {
-  NuVecMin((struct nuvec_s *)this, (struct nuvec_s *)this, (struct nuvec_s *)o);
+void VuVec::Min(const VuVec &v) {
+  NuVecMin((struct nuvec_s *)this, (struct nuvec_s *)this,
+           (struct nuvec_s *)&v);
 }
 
 // FUNCTION: LEGOBATMAN 0x00678d00
-void VecMinView::Max(VecMinView *o) {
-  NuVecMax((struct nuvec_s *)this, (struct nuvec_s *)this, (struct nuvec_s *)o);
+void VuVec::Max(const VuVec &v) {
+  NuVecMax((struct nuvec_s *)this, (struct nuvec_s *)this,
+           (struct nuvec_s *)&v);
 }
 
-struct Unk_00678d20_s {
-  u8 unk_00[0x220];
-  f32 value; // 0x220
-  void Set(f32 v);
-};
-
 // FUNCTION: LEGOBATMAN 0x00678d20
-void Unk_00678d20_s::Set(f32 v) { value = v; }
-
-struct Unk_00678d30_s {
-  u8 unk_00[0x38];
-  i32 value; // 0x38
-  i32 Get();
-};
+void WorldMapBase::Unk00678d20(f32 v) { f220 = v; }
 
 // FUNCTION: LEGOBATMAN 0x00678d30
-i32 Unk_00678d30_s::Get() { return value; }
-
-struct Unk_00678d40_s {
-  u8 unk_00[0x28];
-  i32 value; // 0x28
-  i32 *Get();
-};
+i32 WorldMapLocation::GetId() const { return id; }
 
 // FUNCTION: LEGOBATMAN 0x00678d40
-i32 *Unk_00678d40_s::Get() { return &value; }
-
-struct Unk_00678df0_s {
-  u8 unk_00[0x884];
-  f32 value; // 0x884
-  f32 Get();
-};
-
-struct Unk_00678d50_s {
-  u8 unk_00[0x8b0];
-  i32 state; // 0x8b0
-  i32 IsState1();
-  i32 IsState2();
-  i32 IsState3();
-  i32 IsState4();
-  i32 IsState1Or2();
-  i32 IsState3Or4();
-};
-
-struct Unk_00678de0_Entry {
-  u8 unk_00[0x50];
-};
-
-struct Unk_00678de0_s {
-  u8 unk_00[0x370];
-  Unk_00678de0_Entry entries[1]; // 0x370
-  Unk_00678de0_Entry *Get(i32 i);
-};
+i32 *WorldMapLocation::GetType() { return &type; }
 
 // FUNCTION: LEGOBATMAN 0x00678d50
-i32 Unk_00678d50_s::IsState1() { return state == 1; }
+i32 WorldMapBase::IsFadingIn() const { return fade_mode == 1; }
 
 // FUNCTION: LEGOBATMAN 0x00678d60
-i32 Unk_00678d50_s::IsState2() { return state == 2; }
+i32 WorldMapBase::IsFadingOut() const { return fade_mode == 2; }
 
 // FUNCTION: LEGOBATMAN 0x00678d70
-i32 Unk_00678d50_s::IsState1Or2() { return state == 1 || state == 2; }
+i32 WorldMapBase::IsFading() const { return fade_mode == 1 || fade_mode == 2; }
 
 // FUNCTION: LEGOBATMAN 0x00678d90
-i32 Unk_00678d50_s::IsState3() { return state == 3; }
+i32 WorldMapBase::IsZoomingToLocation() const { return fade_mode == 3; }
 
 // FUNCTION: LEGOBATMAN 0x00678da0
-i32 Unk_00678d50_s::IsState4() { return state == 4; }
+i32 WorldMapBase::IsZoomingFull() const { return fade_mode == 4; }
 
 // FUNCTION: LEGOBATMAN 0x00678db0
-i32 Unk_00678d50_s::IsState3Or4() { return state == 3 || state == 4; }
+i32 WorldMapBase::IsZooming() const { return fade_mode == 3 || fade_mode == 4; }
 
 // FUNCTION: LEGOBATMAN 0x00678dd0
 const char *FUN_00678dd0() {
@@ -362,17 +115,22 @@ const char *FUN_00678dd0() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00678de0
-Unk_00678de0_Entry *Unk_00678de0_s::Get(i32 i) { return &entries[i]; }
+WorldMapLocation *WorldMapBase::GetLocationAt(i32 i) {
+  return &info.locations[i];
+}
 
 // FUNCTION: LEGOBATMAN 0x00678df0
-f32 Unk_00678df0_s::Get() { return value; }
+f32 WorldMapBase::GetMaxInteractiveZoom() const {
+  return info.zoom_interactive_max;
+}
 
 // FUNCTION: LEGOBATMAN 0x00678e00
 void WorldMapBase::SetAreaOpenComplete(i32 area_id, i32 open, i32 complete) {
-  for (i32 i = 0; i < location_count; i++) {
-    if (locations[i].area != 0 && locations[i].area->id == area_id) {
-      locations[i].complete = complete;
-      locations[i].open = open;
+  for (i32 i = 0; i < info.location_count; i++) {
+    if (info.locations[i].area != 0 &&
+        info.locations[i].area->index == area_id) {
+      info.locations[i].complete = complete;
+      info.locations[i].open = open;
     }
   }
 }
@@ -385,8 +143,8 @@ f32 WorldMapBase::GetTotalDistance(int from, int to) {
   if (from > hi)
     hi = from;
   for (int i = lo; i < hi; i++) {
-    if (locations[i].type != 2) {
-      VuVec d = locations[i + 1].pos - locations[i].pos;
+    if (info.locations[i].type != 2) {
+      VuVec d = info.locations[i + 1].pos - info.locations[i].pos;
       d.z = 0.0f;
       total += d.Length();
     }
@@ -396,25 +154,25 @@ f32 WorldMapBase::GetTotalDistance(int from, int to) {
 
 // FUNCTION: LEGOBATMAN 0x00678fc0
 void WorldMapBase::DumpLevel(WORLDINFO_s *world) {
-  ((InteractiveDisplay *)this)->DumpLevel(world);
+  InteractiveDisplay::DumpLevel(world);
   if (NuStrICmp((char *)world, level_name) == 0) {
-    if (scene != 0) {
-      NuGScnRemove((Unk007325c0Obj *)scene);
-      scene = 0;
-      memset(&v95c, 0, sizeof(v95c));
+    if (pointer_scene != 0) {
+      NuGScnRemove((Unk007325c0Obj *)pointer_scene);
+      pointer_scene = 0;
+      memset(pointer_mtls, 0, sizeof(pointer_mtls));
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00679020
-void WorldMapBase::Unk00679020(i32 id, f32 duration, f32 scale) {
+void WorldMapBase::ZoomTo(i32 id, f32 duration, f32 scale) {
   fade_mode = 3;
   zoom_rate = 1.0f / f920;
   zoom_scale = scale;
   fade_duration = duration;
   fade_target = 0.0f;
   zoom_from = camera_pos;
-  zoom_to = locations[id].pos;
+  zoom_to = info.locations[id].pos;
 }
 
 // FUNCTION: LEGOBATMAN 0x006790c0
@@ -447,19 +205,19 @@ void WorldMapBase::FadeOut(f32 duration) {
 extern const f32 g_unk0086f028;
 
 // FUNCTION: LEGOBATMAN 0x00679170
-void WorldMapBase::Unk00679170(f32 dt) {
+void WorldMapBase::UpdateDisplayCamera(f32 dt) {
   VuVec v;
   VuVec out;
   VuVec tmp;
   VuVec *p;
-  v = v930;
-  f32 u = (f32)((Unk00000044() - 1.0) * 0.375);
+  v = pointer_pos;
+  f32 u = (f32)((GetDisplayAspectRatio() - 1.0) * 0.375);
   v.x = (f32)((v.x - 0.5) * u + 0.5);
   v.y = (f32)((v.y - 0.5) * u + 0.5);
   camera_pos = v;
-  Unk005c40b0(&out, &v);
-  if (Unk00000054()) {
-    f32 *pos = (f32 *)NuSpecialGetPos((nuhspecial_s *)((char *)this + 0x90));
+  TransformDisplayToWorld(out, v);
+  if (IsCameraTransitioning()) {
+    f32 *pos = (f32 *)NuSpecialGetPos(&screen);
     tmp.x = pos[0];
     tmp.y = pos[1];
     tmp.z = pos[2];
@@ -469,7 +227,10 @@ void WorldMapBase::Unk00679170(f32 dt) {
     p = &out;
   }
   out = *p;
-  v100 = out;
+  v100.x = out.x;
+  v100.y = out.y;
+  v100.z = out.z;
+  v100.w = out.w;
   f220 = g_unk0086f028;
 }
 
@@ -479,7 +240,7 @@ static inline f32 WMLerp(f32 a, f32 b, f32 t) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006792c0
-void WorldMapBase::UpdateFade(f32 dt) {
+void WorldMapBase::UpdateAlpha(f32 dt) {
   i32 s = fade_mode;
   if (s == 1 || s == 2) {
     f32 a = (fade_mode == 2) ? fade_from : fade_end;
@@ -505,22 +266,22 @@ void WorldMapBase::UpdateFade(f32 dt) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00679510
-i32 IsBonusArea(WMAREA_s *area) {
+i32 IsBonusArea(AREADATA_s *area) {
   if (area->flags & 4)
     return 1;
   if (area->flags & 0x40)
     return 0;
-  return area->b8e < 0;
+  return (i8)area->episode_index < 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006793f0
 void WorldMapBase::UpdateLocationNodesScale(f32 dt, i32 reset) {
-  for (i32 i = 0; i < location_count; i++) {
-    f32 *s = &locations[i].scale;
+  for (i32 i = 0; i < info.location_count; i++) {
+    f32 *s = &info.locations[i].scale;
     if (reset) {
       *s = 0.0f;
-      locations[i].scaling = 0;
-    } else if (locations[i].scaling != 0) {
+      info.locations[i].scaling = 0;
+    } else if (info.locations[i].scaling != 0) {
       *s += dt / 0.075f;
       *s = 1.0f < *s ? 1.0f : *s;
       *s = 0.0f > *s ? 0.0f : *s;
@@ -529,29 +290,30 @@ void WorldMapBase::UpdateLocationNodesScale(f32 dt, i32 reset) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006794c0
-WorldMapLocation *WorldMapBase::GetLocation(WMAREA_s const *area) {
+WorldMapLocation *WorldMapBase::GetLocation(AREADATA_s const *area) {
   if (area == 0)
     return 0;
-  for (u32 i = 0; i < (u32)location_count; i++) {
-    if (locations[i].area == area)
-      return &locations[i];
+  for (u32 i = 0; i < (u32)info.location_count; i++) {
+    if (info.locations[i].area == area)
+      return &info.locations[i];
   }
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00679540
 i32 WorldMapBase::GetLocationId(int id) const {
-  for (i32 i = 0; i < location_count; i++) {
-    if (locations[i].id == id)
+  for (i32 i = 0; i < info.location_count; i++) {
+    if (info.locations[i].id == id)
       return i;
   }
-  return i360;
+  return info.current_location;
 }
 
 // FUNCTION: LEGOBATMAN 0x00679580
 i32 WorldMapBase::GetLocationId(char *name) const {
-  for (i32 i = 0; i < location_count; i++) {
-    if (locations[i].area != 0 && NuStrICmp(name, locations[i].area->name) == 0)
+  for (i32 i = 0; i < info.location_count; i++) {
+    if (info.locations[i].area != 0 &&
+        NuStrICmp(name, info.locations[i].area->file) == 0)
       return i;
   }
   return -1;
@@ -571,7 +333,7 @@ static inline f32 WMBlend(f32 x, f32 t) {
 
 // FUNCTION: LEGOBATMAN 0x006795e0
 VuVec WorldMapBase::GetDefaultCameraPosition() const {
-  f32 zmax = zoom_interactive_max;
+  f32 zmax = info.zoom_interactive_max;
   VuVec half;
   VuVec v;
   half.x = (f32)(g_unk00968c60[0] * g_unk00851018);
@@ -580,8 +342,8 @@ VuVec WorldMapBase::GetDefaultCameraPosition() const {
   v.x = half.x * zmax;
   v.y = half.y * zmax;
   v.z = half.z * zmax;
-  v.x = (f32)((f64)v.x / ((WorldMapBase *)this)->Unk00000044());
-  VuVec r = v930;
+  v.x = (f32)((f64)v.x / GetDisplayAspectRatio());
+  VuVec r = pointer_pos;
   r.x = WMBlend(r.x, v.x);
   r.y = WMBlend(r.y, v.y);
   r.z = r.z + v.z;
@@ -589,18 +351,16 @@ VuVec WorldMapBase::GetDefaultCameraPosition() const {
 }
 
 // FUNCTION: LEGOBATMAN 0x006796e0
-void WorldMapBase::GetBounds(VuVec *mn, VuVec *mx) {
+void WorldMapBase::GetMaxMinDestinationPosition(VuVec &mn, VuVec &mx) const {
   i32 n = 0;
-  for (i32 i = 0; i < location_count; i++) {
-    if (locations[i].area != 0) {
-      VuVec p = locations[i].pos;
+  for (i32 i = 0; i < info.location_count; i++) {
+    if (info.locations[i].area != 0) {
+      VuVec p = info.locations[i].pos;
       if (n == 0) {
-        *mn = *mx = p;
+        mn = mx = p;
       } else {
-        NuVecMin((struct nuvec_s *)mn, (struct nuvec_s *)mn,
-                 (struct nuvec_s *)&p);
-        NuVecMax((struct nuvec_s *)mx, (struct nuvec_s *)mx,
-                 (struct nuvec_s *)&p);
+        mn.Min(p);
+        mx.Max(p);
       }
       n++;
     }
@@ -609,13 +369,13 @@ void WorldMapBase::GetBounds(VuVec *mn, VuVec *mx) {
 
 // FUNCTION: LEGOBATMAN 0x006797c0
 i32 WorldMapBase::GetLastCompletedLocationId() const {
-  i32 current = i360;
-  i32 count = location_count;
+  i32 current = info.current_location;
+  i32 count = info.location_count;
   i32 last = -1;
   for (i32 i = 0; i < count; i++) {
-    if (locations[i].area == 0 || (locations[i].area->flags & 4))
+    if (info.locations[i].area == 0 || (info.locations[i].area->flags & 4))
       break;
-    if (i != current && locations[i].complete == 0)
+    if (i != current && info.locations[i].complete == 0)
       break;
     last = i;
   }
@@ -625,9 +385,9 @@ i32 WorldMapBase::GetLastCompletedLocationId() const {
 // FUNCTION: LEGOBATMAN 0x00679810
 void WorldMapBase::parse_worldmap_start(NUFPAR *fp) {
   WorldMapBase *map = pCurrentLoadDataMap;
-  map->i360 = 0;
-  map->location_count = 0;
-  NuStrCpy(map->map_name, "");
+  map->info.current_location = 0;
+  map->info.location_count = 0;
+  NuStrCpy(map->background_name, "");
 }
 
 // FUNCTION: LEGOBATMAN 0x00679840
@@ -646,24 +406,24 @@ void WorldMapBase::parse_reversedirection(NUFPAR *fp) {
 
 // FUNCTION: LEGOBATMAN 0x006798b0
 void WorldMapBase::parse_zoomplaybackminmax(NUFPAR *fp) {
-  pCurrentLoadDataMap->zoom_playback_min = NuFParGetFloat(fp);
-  pCurrentLoadDataMap->zoom_playback_max = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.zoom_playback_min = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.zoom_playback_max = NuFParGetFloat(fp);
 }
 
 // FUNCTION: LEGOBATMAN 0x006798e0
 void WorldMapBase::parse_zoominteractiveminmax(NUFPAR *fp) {
-  pCurrentLoadDataMap->zoom_interactive_min = NuFParGetFloat(fp);
-  pCurrentLoadDataMap->zoom_interactive_max = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.zoom_interactive_min = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.zoom_interactive_max = NuFParGetFloat(fp);
 }
 
 // FUNCTION: LEGOBATMAN 0x00679910
 void WorldMapBase::parse_pointerradius(NUFPAR *fp) {
-  pCurrentLoadDataMap->pointer_radius = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.pointer_radius = NuFParGetFloat(fp);
 }
 
 // FUNCTION: LEGOBATMAN 0x00679930
 void WorldMapBase::parse_magnificationfactor(NUFPAR *fp) {
-  pCurrentLoadDataMap->magnification = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.magnification = NuFParGetFloat(fp);
 }
 
 // FUNCTION: LEGOBATMAN 0x00679950
@@ -672,7 +432,7 @@ void WorldMapBase::parse_colour_mainline(NUFPAR *fp) {
   colour.r = NuFParGetFloat(fp) / 255.0f;
   colour.g = NuFParGetFloat(fp) / 255.0f;
   colour.b = NuFParGetFloat(fp) / 255.0f;
-  pCurrentLoadDataMap->colour_mainline = colour;
+  pCurrentLoadDataMap->info.colour_mainline = colour;
 }
 
 // FUNCTION: LEGOBATMAN 0x006799c0
@@ -681,13 +441,13 @@ void WorldMapBase::parse_colour_nextlocationnode(NUFPAR *fp) {
   colour.r = NuFParGetFloat(fp) / 255.0f;
   colour.g = NuFParGetFloat(fp) / 255.0f;
   colour.b = NuFParGetFloat(fp) / 255.0f;
-  pCurrentLoadDataMap->colour_nextlocation = colour;
+  pCurrentLoadDataMap->info.colour_nextlocation = colour;
 }
 
 // FUNCTION: LEGOBATMAN 0x00679a30
 void WorldMapBase::parse_mapimagefilename(NUFPAR *fp) {
   if (NuFParGetWord(fp) && NuStrLen(fp->word_buf) < 0x40)
-    NuStrCpy(pCurrentLoadDataMap->map_name, fp->word_buf);
+    NuStrCpy(pCurrentLoadDataMap->background_name, fp->word_buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00679a80
@@ -710,7 +470,7 @@ void WorldMapBase::parse_specialobjectname(NUFPAR *fp) {
 
 // FUNCTION: LEGOBATMAN 0x00679b40
 void WorldMapBase::parse_mapimageaspectratio(NUFPAR *fp) {
-  pCurrentLoadDataMap->map_aspect_ratio = NuFParGetFloat(fp);
+  pCurrentLoadDataMap->info.map_aspect_ratio = NuFParGetFloat(fp);
 }
 
 // FUNCTION: LEGOBATMAN 0x00679b60
@@ -726,7 +486,7 @@ WorldMapLocation &WorldMapLocation::operator=(const WorldMapLocation &o) {
   id = o.id;
   scale = o.scale;
   scaling = o.scaling;
-  i44 = o.i44;
+  owner = o.owner;
   return *this;
 }
 
@@ -739,7 +499,7 @@ void WorldMapBase::LoadSettings(char *name) {
     return;
   }
   pCurrentLoadDataMap = this;
-  NuFParPushCom(fp, (nufpcomjmp_s *)g_unk00968b38);
+  NuFParPushCom(fp, WorldMap_ConfigKeywords);
   while (NuFParGetLine(fp)) {
     if (NuFParGetWord(fp))
       NuFParInterpretWord(fp);
@@ -748,13 +508,10 @@ void WorldMapBase::LoadSettings(char *name) {
   pCurrentLoadDataMap = 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00aca67c
-extern f32 g_unk00aca67c;
-// GLOBAL: LEGOBATMAN 0x00aca680
-extern f32 g_unk00aca680;
-
 // FUNCTION: LEGOBATMAN 0x00679c70
-f32 FUN_00679c70() { return g_unk00aca67c - g_unk00aca680; }
+f32 InteractiveDisplayManager::GetTimeSinceLastInput() {
+  return m_oSingleton.time - m_oSingleton.last_input_time;
+}
 
 // FUNCTION: LEGOBATMAN 0x00679c90
 void WorldMapBase::FUN_00679c90() { UpdateLocationNodesScale(0.0f, 1); }
@@ -764,16 +521,12 @@ void WorldMapBase::ZoomFull(f32 duration) {
   fade_duration = duration;
   fade_mode = 4;
   zoom_rate = 1.0f / f920;
-  zoom_scale = zoom_interactive_max;
+  zoom_scale = info.zoom_interactive_max;
   fade_target = 0.0f;
   zoom_from = camera_pos;
   zoom_to = GetDefaultCameraPosition();
 }
 
-// GLOBAL: LEGOBATMAN 0x00aca684
-extern f32 g_unk00aca684;
-// GLOBAL: LEGOBATMAN 0x00aca688
-extern f32 g_unk00aca688;
 // GLOBAL: LEGOBATMAN 0x00968c10
 extern VuVec g_unk00968c10;
 // GLOBAL: LEGOBATMAN 0x00968c60
@@ -785,12 +538,14 @@ extern f32 g_unk0086efd0;
 void WorldMapBase::UpdatePointer(f32 dt) {
   i950 = -1;
   hover_area = 0;
-  if (IsInteractiveMode() != 0 && Unk00000054() == 0) {
-    f32 a = g_unk00aca684;
-    f32 b = g_unk00aca688;
-    if ((a < 0.0f && v930.x < (f64)0.1f) || (a > 0.0f && v930.x > 1.0 - 0.1f))
+  if (IsInteractiveMode() != 0 && IsCameraTransitioning() == 0) {
+    f32 a = InteractiveDisplayManager::m_oSingleton.input_x;
+    f32 b = InteractiveDisplayManager::m_oSingleton.input_y;
+    if ((a < 0.0f && pointer_pos.x < (f64)0.1f) ||
+        (a > 0.0f && pointer_pos.x > 1.0 - 0.1f))
       a = 0.0f;
-    if ((b > 0.0f && v930.y < (f64)0.1f) || (b < 0.0f && v930.y > 1.0 - 0.1f))
+    if ((b > 0.0f && pointer_pos.y < (f64)0.1f) ||
+        (b < 0.0f && pointer_pos.y > 1.0 - 0.1f))
       b = 0.0f;
     VuVec target;
     target.x = a;
@@ -799,47 +554,52 @@ void WorldMapBase::UpdatePointer(f32 dt) {
     step.x = v940.x;
     step.y = v940.y;
     step.z = v940.z;
-    target -= step;
+    target.x -= step.x;
+    target.y -= step.y;
+    target.z -= step.z;
     v940 += target * 10.0f * dt;
     v940.z = 0.0f;
-    f32 len = v940.Length();
+    f32 len = PointerLength(v940);
     f32 max = 0.5f;
     if (len > max) {
       f32 s = max / len;
       v940 *= s;
     }
-    v930 += v940 * dt;
+    pointer_pos += v940 * dt;
     VuVec limit = g_unk00968c10;
-    NuVecMax((struct nuvec_s *)&v930, (struct nuvec_s *)&v930,
+    NuVecMax((struct nuvec_s *)&pointer_pos, (struct nuvec_s *)&pointer_pos,
              (struct nuvec_s *)&limit);
     limit = *(VuVec *)g_unk00968c60;
-    NuVecMin((struct nuvec_s *)&v930, (struct nuvec_s *)&v930,
+    NuVecMin((struct nuvec_s *)&pointer_pos, (struct nuvec_s *)&pointer_pos,
              (struct nuvec_s *)&limit);
     f32 best = g_unk0086efd0;
-    for (i32 i = 0; i <= location_count; i++) {
-      if (locations[i].area == 0 || i == i360)
+    for (i32 i = 0; i <= info.location_count; i++) {
+      if (info.locations[i].area == 0 || i == info.current_location)
         continue;
-      if (locations[i].open == 0 && locations[i].complete == 0)
+      if (info.locations[i].open == 0 && info.locations[i].complete == 0)
         continue;
-      VuVec d = locations[i].pos - v930;
+      VuVec d = info.locations[i].pos - pointer_pos;
       d.z = 0.0f;
-      d.x = Unk00000044() * d.x;
+      d.x = GetDisplayAspectRatio() * d.x;
       f32 dist2 = d.LengthSq();
-      if (dist2 > Unk0000005c() * Unk0000005c())
+      if (dist2 >
+          GetPointerRadiusWithMaxScale() * GetPointerRadiusWithMaxScale())
         continue;
       if (dist2 < best)
         best = dist2;
       if (dist2 == best) {
         i950 = i;
-        hover_area = locations[i].area;
+        hover_area = info.locations[i].area;
       }
     }
   }
-  if (FUN_00679c70() > 0.0f || fade_mode == 3 || fade_mode == 4) {
+  if (InteractiveDisplayManager::GetTimeSinceLastInput() > 0.0f ||
+      fade_mode == 3 || fade_mode == 4) {
     if (i950 >= 0) {
-      VuVec p = locations[i950].pos;
-      VuVec d = p - v930;
-      v930 += d * 0.02f;
+      VuVec p = info.locations[i950].pos;
+      VuVec d = p - pointer_pos;
+      VuVec step = d * 0.02f;
+      pointer_pos += step;
     }
   }
 }
@@ -848,13 +608,13 @@ void WorldMapBase::UpdatePointer(f32 dt) {
 void WorldMapBase::Update(f32 dt) {
   if (active == 0)
     return;
-  ((InteractiveDisplay *)this)->Update(dt);
+  InteractiveDisplay::Update(dt);
   if (Paused && !IsInteractiveMode())
     dt = 0.0f;
   UpdatePointer(dt);
   UpdateLocationNodesScale(dt, 0);
-  Unk00679170(dt);
-  Unk006792c0(dt);
+  UpdateDisplayCamera(dt);
+  UpdateAlpha(dt);
 }
 
 // GLOBAL: LEGOBATMAN 0x0086efe0
@@ -888,7 +648,7 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
   v940.z = 0.0f;
   v940.w = 1.0f;
   if (b != 0)
-    v930 = locations[location_idx].pos;
+    pointer_pos = info.locations[location_idx].pos;
   camera_pos = GetDefaultCameraPosition();
   f32 *v = &v900.x;
   v[0] = 0.0f;
@@ -897,26 +657,19 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
   v[3] = 1.0f;
   mode = 1;
   fade_mode = 1;
-  f920 = 1.0f / zoom_interactive_max;
+  f920 = 1.0f / info.zoom_interactive_max;
   fade_end = 1.0f;
   fade_duration = g_unk0086efe0;
   fade_target = g_unk00859b64;
   fade_from = alpha;
-  Unk00679170(0.0f);
+  UpdateDisplayCamera(0.0f);
 }
-
-struct WorldMapInfoView {
-  i32 cur; // 0x360
-  u8 pad4[0x10 - 4];
-  WorldMapLocation locations[16];
-  i32 count; // 0x870
-};
 
 // FUNCTION: LEGOBATMAN 0x0067a590
 void WorldMapBase::parse_location(NUFPAR *fp) {
   WorldMapBase *map = pCurrentLoadDataMap;
-  WorldMapInfoView *info = (WorldMapInfoView *)&map->i360;
-  WorldMapLocation *loc = &info->locations[info->count];
+  WorldMapInfo *info = &map->info;
+  WorldMapLocation *loc = &info->locations[info->location_count];
   WorldMapLocation tmp;
   tmp.pos.z = 0.0f;
   tmp.pos.y = 0.0f;
@@ -926,7 +679,7 @@ void WorldMapBase::parse_location(NUFPAR *fp) {
   tmp.v10.x = 0.0f;
   tmp.f24 = 20.0f;
   tmp.scale = 1.0f;
-  info->count++;
+  info->location_count++;
   tmp.area = 0;
   tmp.complete = 0;
   tmp.open = 0;
@@ -937,7 +690,7 @@ void WorldMapBase::parse_location(NUFPAR *fp) {
   tmp.id = -1;
   tmp.scaling = 0;
   *loc = tmp;
-  loc->i44 = (i32)map;
+  loc->owner = map;
   while (NuFParGetWord(fp) != 0) {
     if (NuStrICmp(fp->word_buf, "position") == 0) {
       loc->pos.x = NuFParGetFloat(fp);
@@ -947,9 +700,9 @@ void WorldMapBase::parse_location(NUFPAR *fp) {
       loc->v10.y = NuFParGetFloat(fp);
     } else if (NuStrICmp(fp->word_buf, "levelfilename") == 0 &&
                NuFParGetWord(fp) != 0) {
-      loc->area = (WMAREA_s *)Area_FindByName(fp->word_buf, 0);
+      loc->area = Area_FindByName(fp->word_buf, 0);
       if (loc->area != 0 && (loc->area->flags & 0x40) != 0)
-        info->cur = info->count - 1;
+        info->current_location = info->location_count - 1;
     } else if (NuStrICmp(fp->word_buf, "levelloadtime") == 0) {
       loc->f24 = NuFParGetFloat(fp);
     } else if (NuStrICmp(fp->word_buf, "nextleggoby") == 0 &&

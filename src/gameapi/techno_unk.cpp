@@ -19,6 +19,7 @@
 #include "../batman/unk_005be5b0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
@@ -49,7 +50,6 @@ char *Unk_005a7c80(char *obj) {
 
 struct nupad_s;
 struct nuvec_s;
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void Hint_SetComplete(i32 id);
 extern i32 g_unk00960df8;
@@ -486,30 +486,8 @@ i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
   return 0;
 }
 
-// Material view for the rope setup (bitfields as in menu_unk.cpp).
-struct GRAPPLEMTL_s {
-  u32 head; // 0x00
-  u8 pad4[0x40 - 4];
-  u32 filter_mode : 4; // 0x40
-  u32 alpha_mode : 2;
-  u32 attrib6 : 2;
-  u32 attrib8 : 2;
-  u32 attrib10 : 2;
-  u32 attrib12 : 2;
-  u32 z_mode : 2;
-  u32 attrib16 : 2;
-  u32 attrib18 : 1;
-  u32 attrib19 : 13;
-  u8 pad44[0x70 - 0x44];
-  f32 f70; // 0x70
-  u16 tid; // 0x74
-};
-
 // GLOBAL: LEGOBATMAN 0x00a984c0
-extern GRAPPLEMTL_s *GrappleMtls[4];
-
-GRAPPLEMTL_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(GRAPPLEMTL_s *mtl);
+extern NUMTL *GrappleMtls[4];
 
 struct Unk5a9830Inner {
   char pad0[0xa0];
@@ -881,7 +859,7 @@ static __declspec(noinline) i32 Grapple_GetAttachPoints(char *obj, nuvec_s *out,
 }
 
 // GLOBAL: LEGOBATMAN 0x00a984bc
-static GRAPPLEMTL_s *g_unk00a984bc;
+static NUMTL *g_unk00a984bc;
 
 // FUNCTION: LEGOBATMAN 0x005aa170
 void InitGrappleMtl(char *name, variptr_u *buffer, variptr_u *buffer_end) {
@@ -892,17 +870,17 @@ void InitGrappleMtl(char *name, variptr_u *buffer, variptr_u *buffer_end) {
     if (tid == 0) {
       g_unk00a984bc = 0;
     } else {
-      GRAPPLEMTL_s *mtl = (GRAPPLEMTL_s *)NuMtlCreate3D(1);
+      NUMTL *mtl = NuMtlCreate3D(1);
       g_unk00a984bc = mtl;
-      mtl->f70 = 1.0f;
-      mtl->filter_mode = 0;
-      mtl->alpha_mode = 1;
-      mtl->attrib8 = 0;
-      mtl->attrib10 = 0;
-      mtl->attrib12 = 2;
-      mtl->z_mode = 0;
-      mtl->attrib16 = 2;
-      mtl->tid = tid;
+      mtl->opacity = 1.0f;
+      mtl->attribs.alpha_mode = 0;
+      mtl->attribs.filter_mode = 1;
+      mtl->attribs.u_address = 0;
+      mtl->attribs.v_address = 0;
+      mtl->attribs.cull_mode = 2;
+      mtl->attribs.z_mode = 0;
+      mtl->attribs.lighting = 2;
+      mtl->tex_id = tid;
       NuMtlUpdate(mtl);
     }
   }
@@ -914,23 +892,23 @@ void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end) {
   if (GrappleMtls[0] != 0)
     GrappleMtls[0]->head = 0x04040404;
   for (i32 i = 0; i < 4; i++) {
-    GRAPPLEMTL_s *mtl = NuMtlCreate(1);
+    NUMTL *mtl = NuMtlCreate(1);
     if (mtl != 0) {
-      mtl->f70 = 1.0f;
-      mtl->filter_mode = 1;
-      mtl->alpha_mode = 1;
-      mtl->attrib8 = 0;
-      mtl->attrib10 = 0;
-      mtl->attrib12 = 2;
-      mtl->z_mode = 0;
-      mtl->attrib16 = 2;
+      mtl->opacity = 1.0f;
+      mtl->attribs.alpha_mode = 1;
+      mtl->attribs.filter_mode = 1;
+      mtl->attribs.u_address = 0;
+      mtl->attribs.v_address = 0;
+      mtl->attribs.cull_mode = 2;
+      mtl->attribs.z_mode = 0;
+      mtl->attribs.lighting = 2;
       sprintf(name, "stuff\\Rope%i", i + 1);
       buffer->addr = (buffer->addr + 0xf) & ~0xf;
       i32 tid = NuTexRead(name, buffer, *buffer_end);
       if (tid == 0) {
-        NuMtlDestroy((MtlFlags *)mtl);
+        NuMtlDestroy(mtl);
       } else {
-        mtl->tid = tid;
+        mtl->tex_id = tid;
         GrappleMtls[i] = mtl;
         NuMtlUpdate(mtl);
       }
@@ -1225,7 +1203,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
               b = g->rope_length;
             }
             DrawRopeCurvedDC(start, (nuvtx_tc1_s *)g->rope_points, 6, 0,
-                             (numtl_s *)GrappleMtls[g->b6], a, b, g->b8);
+                             GrappleMtls[g->b6], a, b, g->b8);
             nuvec_s pos = g->rope_points[5].pos;
             pos.y = GameShadow(0, &pos, 0.0f, -1);
             if (pos.y != 2000000.0) {
@@ -1455,7 +1433,7 @@ void FUN_005aa370(void *a, i32 b) {
     if (UNK5AA370_GRAPPLE(obj)->b6 == 3)
       r = 21.875f;
     DrawRopeCurvedDC((nuvtx_tc1_s *)&start, (nuvtx_tc1_s *)vtx, k, 0,
-                     (numtl_s *)GrappleMtls[UNK5AA370_GRAPPLE(obj)->b6], r,
+                     GrappleMtls[UNK5AA370_GRAPPLE(obj)->b6], r,
                      UNK5AA370_GRAPPLE(obj)->rope_length,
                      UNK5AA370_GRAPPLE(obj)->b8);
     shadow = UNK5AA370_GRAPPLE(obj)->rope_points[5].pos;
@@ -3188,7 +3166,6 @@ i32 FUN_005adb00(TechnoView_005adb00 *t) {
 }
 
 i32 FUN_0073c990(f32 v);
-f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 
 // FUNCTION: LEGOBATMAN 0x005adb60
 void FUN_005adb60(char *self, nuvec_s *out) {

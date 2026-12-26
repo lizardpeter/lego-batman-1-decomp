@@ -639,7 +639,7 @@ int NuSpecialNumMtls(nuhspecial_s *special) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070f930
-extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index) {
+extern "C" numtl_s *NuSpecialGetMtl(nuhspecial_s *special, i32 index) {
   nuspecial_s *legacy = special->special;
   if (legacy != 0) {
     nugobject_s *object =
@@ -1965,8 +1965,6 @@ static i32 TextureAnimationLabelOffsetsPrivate[64] = {0};
 
 // TCS layout, from saga-pc nu2api/nufile/nufile.h
 typedef i32 NUFILE;
-
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00711320

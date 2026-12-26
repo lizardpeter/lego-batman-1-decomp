@@ -328,7 +328,6 @@ extern u8 *g_unk009c59cc;
 extern f32 RedBrickScale;
 extern char *GameCam;
 struct GAMECAMERA_s;
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 
 struct Unk48bf70Msg {
   char pad0[0xdc];
@@ -519,7 +518,6 @@ extern CoinPickupType g_unk0093e358[];
 extern u32 g_unk009cca68;
 extern i32 g_unk009c5a04, g_unk009c5a00, g_unk00960b0c;
 extern char g_unk00936f10[];
-void NewBuzzFrames(void *pad, i32 frames, i32 flags);
 void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
 
@@ -561,7 +559,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   case 3:
     if (object != 0) {
       if (world->area != 0 && (world->area->flags & 0x104) == 4) {
-        NewBuzzFrames(**(void ***)((char *)object + 0x112c), 1, 0);
+        NewBuzzFrames(**(nupad_s ***)((char *)object + 0x112c), 1, 0);
       } else {
         NewBuzz((nupad_s *)**(void ***)((char *)object + 0x112c), 0.1f, 0);
       }

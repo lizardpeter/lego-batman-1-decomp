@@ -6,6 +6,7 @@
 struct debris_info_s;
 struct debris_key_s;
 struct debris_render_chunk_s;
+struct numtl_s;
 struct nuvec_s;
 struct sfx_file_info_s;
 
@@ -14,6 +15,8 @@ extern "C" {
 #endif
 i32 GetSfxId(const char *name);
 void PlaySfxAndSetPitch(char *name, struct nuvec_s *position, f32 pitch);
+struct numtl_s *CreateCopyMat(struct numtl_s *source, i32 enable_uv_mode,
+                              i32 alpha_mode, i32 depth_mode, i32 filter_mode);
 void AddChunkToRenderStack(struct debris_render_chunk_s *chunk,
                            struct debris_render_chunk_s **stack);
 void DebrisStatusAlwaysOff(i32 *handle);

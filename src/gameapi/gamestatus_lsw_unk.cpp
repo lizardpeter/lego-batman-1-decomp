@@ -448,7 +448,6 @@ extern char *Game_OptionsSave;
 extern double g_unk00850fd8;
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *packet);
 i32 FUN_0073c990(f32 v);
-extern "C" void NuPadSetMotors(int *slot, i32 motor0, i32 motor1);
 
 // FUNCTION: LEGOBATMAN 0x0064cf80
 void Unk_UpdateAllRumble() {
@@ -463,10 +462,10 @@ void Unk_UpdateAllRumble() {
       } else {
         motor1 = 0;
       }
-      NuPadSetMotors((int *)GamePad[player].bound_pad,
+      NuPadSetMotors(GamePad[player].bound_pad,
                      packet->f3 > 0.0f || packet->b > 0, motor1);
     } else {
-      NuPadSetMotors((int *)GamePad[player].bound_pad, 0, 0);
+      NuPadSetMotors(GamePad[player].bound_pad, 0, 0);
     }
   }
 }

@@ -510,9 +510,6 @@ void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end) {
   g_unk00a36278 = 0;
 }
 
-u32 NuRandIntSeeded(u32 *seed);
-f32 NuRandFloatSeeded(u32 *seed);
-
 // FUNCTION: LEGOBATMAN 0x005841f0
 void PartRandomizeSeedsUnk(char *p) {
   for (i32 i = 0; i < 2; i++) {
@@ -684,7 +681,6 @@ extern PART_EMIT part_emits[40];
 
 // GLOBAL: LEGOBATMAN 0x0095e15c
 extern u32 partseed;
-f32 NuRandFloatSeeded(u32 *seed);
 i32 FUN_0073c990(f32 v);
 
 // FUNCTION: LEGOBATMAN 0x00584940
@@ -816,7 +812,6 @@ f32 PARTGetTotalOffTime(i32 index) {
 extern u32 partseed;
 
 i32 AddPARTEffect(i32 effect, nuvec_s *position);
-f32 NuRandFloatSeeded(u32 *seed);
 
 void PARTStartOffset(i32 index, f32 offset);
 

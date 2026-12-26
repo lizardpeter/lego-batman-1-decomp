@@ -18,50 +18,15 @@
 #include "../numtl_unk_api.h"
 #include "../unk_00528e10_api.h"
 #include "nutex_pc_api.h"
-
-struct CD3DCore {
-  i32 FUN_0052afb0();
-  void SetViewport(const struct _D3DVIEWPORT9 *vp);
-  void FUN_0052af60();
-  i32 SaveBackBufferAsBMPInMemory(i32 width, i32 height, void **bitmap);
-  void FUN_0052b1c0();
-  void FUN_0052b0e0(char flag);
-  void FUN_0052bb00(char a, char b, i32 mode);
-  void FUN_0052d240(struct GRAPHICS_RENDER_TEXTURE *obj);
-  void FUN_0052d320(struct GRAPHICS_RENDER_TEXTURE *obj);
-};
-
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
-typedef struct numoviegrabinfo_s {
-  i32 width;    // 0x00
-  i32 height;   // 0x04
-  i32 bpp;      // 0x08
-  void *buffer; // 0x0c
-} NUMOVIEGRABINFO;
-
-typedef struct nudisplaymode_s {
-  i32 width;
-  i32 height;
-  i32 f8;
-  i32 fc;
-} NUDISPLAYMODE;
-
-// GLOBAL: LEGOBATMAN 0x009d0eec
-extern NUDISPLAYMODE *g_unk009d0eec; // display mode table
-
-// GLOBAL: LEGOBATMAN 0x009d0ef0
-extern i32 g_unk009d0ef0; // current display mode index
-
-// GLOBAL: LEGOBATMAN 0x029f1b38
-extern void *g_nuInstSurfGeomUnk029f1b38;
-// GLOBAL: LEGOBATMAN 0x029f1b3c
-extern void *g_nuInstSurfGeomUnk029f1b3c;
+#include "../../../batman/pc/d3dCore.h"
+#include "../nutex.h"
+#include "../numoviegrab.h"
+#include "effectsurface.h"
 
 // FUNCTION: LEGOBATMAN 0x006e8f20
 i32 NuInstSurfGeom::DestroyPS() {
-  NuEffectTexDestroy((Unk6e47f0Tex *)g_nuInstSurfGeomUnk029f1b38);
-  NuEffectTexDestroy((Unk6e47f0Tex *)g_nuInstSurfGeomUnk029f1b3c);
+  NuEffectTexDestroy(g_nuInstSurfGeomUnk029f1b38);
+  NuEffectTexDestroy(g_nuInstSurfGeomUnk029f1b3c);
   return 1;
 }
 
@@ -726,36 +691,33 @@ extern "C" void NuScreenDump(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea240
-i32 NuMovieGrabAttachFrameBuffer(NUMOVIEGRABINFO *info) {
-  NUDISPLAYMODE mode = g_unk009d0eec[g_unk009d0ef0];
-  info->width = mode.width;
-  info->height = mode.height;
+i32 NuMovieGrabAttachFrameBuffer(numoviegrabinfo_s *info) {
+  D3DDISPLAYMODE mode = d3dCore.modes[d3dCore.current_mode];
+  info->width = mode.Width;
+  info->height = mode.Height;
   info->buffer =
-      NuMemAllocFn(info->bpp * mode.height * mode.width + 0x3c, __FILE__, 0x2e);
+      NuMemAllocFn(info->bpp * mode.Height * mode.Width + 0x3c, __FILE__, 0x2e);
   return info->buffer != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea2a0
-void NuMovieGrabDetachFrameBuffer(NUMOVIEGRABINFO *info) {
+void NuMovieGrabDetachFrameBuffer(numoviegrabinfo_s *info) {
   if (info->buffer != 0) {
     NuMemFreeFn(info->buffer, __FILE__, 0x3f);
     info->buffer = 0;
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern CD3DCore g_d3dCoreGrab;
-
 // Grabs the back buffer as a .bmp image and copies its pixels out.
 // FUNCTION: LEGOBATMAN 0x006ea2d0
-i32 NuMovieGrabGetFrame(NUMOVIEGRABINFO *info) {
+i32 NuMovieGrabGetFrame(numoviegrabinfo_s *info) {
   if (info->buffer == 0)
     return 0;
   i32 width = info->width;
   i32 height = info->height;
   u8 *bitmap = 0;
-  i32 size = g_d3dCoreGrab.SaveBackBufferAsBMPInMemory(width, height,
-                                                       (void **)&bitmap);
+  i32 size =
+      d3dCore.SaveBackBufferAsBMPInMemory(width, height, (void **)&bitmap);
   if (size == *(i32 *)(bitmap + 2)) {
     u8 *pixels = bitmap + 0x36;
     if (info->bpp == 4) {
@@ -813,34 +775,22 @@ extern struct PC_HG_SHADOW_STATE PCShadowState;
 // FUNCTION: LEGOBATMAN 0x006ea3d0
 void Unk_006ea3d0(void) {}
 
-struct Unk006ea580Surface {
-  char pad0[4];
-  u16 width;
-  u16 height;
-};
-extern i32 g_unk_029dcc24;
-extern Unk006ea580Surface *g_unk_029dcc28;
 extern i32 g_unk_009d0a10;
 extern i32 g_unk_009d0a14;
 
-struct Unk006ea3e0Surface {
-  char pad0[0x34];
-  i32 f34;
-};
-extern i32 g_unk_029dcc2c;
 extern i32 g_unk_00adf68c;
 extern "C" void PCDeviceClear(u32 count, const struct RECT *rectangles,
                               u32 flags, u32 colour, f32 depth, u32 stencil);
 
 // FUNCTION: LEGOBATMAN 0x006ea3e0
 void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
-  i32 mode = g_unk_029dcc24;
+  i32 mode = g_unk029dcc24;
   u32 f = 0;
-  if (mode != 4 || g_unk_029dcc28 != 0) {
+  if (mode != 4 || g_unk029dcc28 != 0) {
     if (flags & 0x100)
       f = 1;
   }
-  if (mode != 4 || g_unk_029dcc2c != 0) {
+  if (mode != 4 || g_unk029dcc2c != 0) {
     if (flags & 0x200)
       f |= 6;
     if (flags & 0x800)
@@ -851,40 +801,35 @@ void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
                   ((color & 0xff) << 16) + ((color >> 16) & 0xff) +
                       (color & 0xff000000) + (color & 0xff00),
                   z, 0);
-    mode = g_unk_029dcc24;
+    mode = g_unk029dcc24;
   }
   if (mode > 0) {
     if (mode > 2) {
-      if (mode == 4 && g_unk_029dcc28 != 0) {
-        ((Unk006ea3e0Surface *)g_unk_029dcc28)->f34 = g_unk_00adf68c;
+      if (mode == 4 && g_unk029dcc28 != 0) {
+        g_unk029dcc28->f34 = g_unk_00adf68c;
         return;
       }
     } else {
-      g_d3dCoreGrab.FUN_0052b0e0(mode == 2);
+      d3dCore.FUN_0052b0e0(mode == 2);
     }
   }
 }
 
-struct Unk006ea520Obj {
-  char pad0[0x30];
-  i32 f30;
-};
 extern i32 g_unk_009a2194;
-extern Unk006ea520Obj *g_unk029dcc08;
 
 // FUNCTION: LEGOBATMAN 0x006ea4b0
-void FUN_006ea4b0(Unk006ea520Obj *obj) {
-  switch (g_unk_029dcc24) {
+void FUN_006ea4b0(nueffecttex_s *obj) {
+  switch (g_unk029dcc24) {
   case 1:
   case 2:
     if (obj != 0)
       obj->f30 = g_unk_00adf68c;
-    ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052d240((GRAPHICS_RENDER_TEXTURE *)obj);
+    d3dCore.FUN_0052d240(obj);
     return;
   case 3:
     if (obj != 0)
       obj->f30 = g_unk_00adf68c;
-    ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052d320((GRAPHICS_RENDER_TEXTURE *)obj);
+    d3dCore.FUN_0052d320(obj);
     return;
   case 4:
     Unk_006e40d0(obj);
@@ -910,15 +855,15 @@ void FUN_006ea520(i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea560
-void FUN_006ea560(char flag) { g_d3dCoreGrab.FUN_0052bb00(flag, flag, 0); }
+void FUN_006ea560(char flag) { d3dCore.FUN_0052bb00(flag, flag, 0); }
 
 // FUNCTION: LEGOBATMAN 0x006ea580
 void Unk_006ea580(i32 *width, i32 *height) {
-  if (g_unk_029dcc24 > 0) {
-    if (g_unk_029dcc24 > 3) {
-      if (g_unk_029dcc24 == 4) {
-        *width = g_unk_029dcc28->width;
-        *height = g_unk_029dcc28->height;
+  if (g_unk029dcc24 > 0) {
+    if (g_unk029dcc24 > 3) {
+      if (g_unk029dcc24 == 4) {
+        *width = g_unk029dcc28->width;
+        *height = g_unk029dcc28->height;
         return;
       }
     } else {
@@ -932,23 +877,17 @@ void Unk_006ea580(i32 *width, i32 *height) {
   *width = 0;
 }
 
-struct PC_EFFECT_SURFACE {
-  void Reset();
-};
-extern PC_EFFECT_SURFACE g_unk_029dddd0;
-extern PC_EFFECT_SURFACE g_unk_029ddd94;
-
 // FUNCTION: LEGOBATMAN 0x006ea5f0
 void FUN_006ea5f0(void) {
-  g_unk_029dddd0.Reset();
-  g_unk_029ddd94.Reset();
+  g_unk029dddd0.Reset();
+  g_unk029ddd94.Reset();
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea610
 void Unk_006ea610(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ea620
-void FUN_006ea620(void) { g_d3dCoreGrab.FUN_0052b1c0(); }
+void FUN_006ea620(void) { d3dCore.FUN_0052b1c0(); }
 
 // FUNCTION: LEGOBATMAN 0x006ea630
 void Unk_006ea630(void) {}
@@ -1011,12 +950,9 @@ extern "C" void PCDeviceSetVertexDeclaration(void *decl);
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride);
 extern "C" void PCDeviceDrawPrimitive(i32 type, u32 start, u32 count);
-extern void *g_unk009d0fb4;
 extern void *g_unk029dcc30;
 
 extern MovieVB *g_unk029dcc30_vb;
-extern u32 g_unk009d0a10;
-extern u32 g_unk009d0a14;
 
 // FUNCTION: LEGOBATMAN 0x006ea690
 void MovieGrab_CreateQuadVB() {
@@ -1033,18 +969,18 @@ void MovieGrab_CreateQuadVB() {
     v[0].z = 0.5f;
     v[0].rhw = 1.0f;
     v[0].color = 0x80000000;
-    v[1].x = (f32)g_unk009d0a10;
+    v[1].x = (f32)d3dCore.pp.BackBufferWidth;
     v[1].y = 0.0f;
     v[1].z = 0.5f;
     v[1].rhw = 1.0f;
     v[1].color = 0x80000000;
-    v[2].x = (f32)g_unk009d0a10;
-    v[2].y = (f32)g_unk009d0a14;
+    v[2].x = (f32)d3dCore.pp.BackBufferWidth;
+    v[2].y = (f32)d3dCore.pp.BackBufferHeight;
     v[2].z = 0.5f;
     v[2].rhw = 1.0f;
     v[2].color = 0x80000000;
     v[3].x = 0.0f;
-    v[3].y = (f32)g_unk009d0a14;
+    v[3].y = (f32)d3dCore.pp.BackBufferHeight;
     v[3].z = 0.5f;
     v[3].rhw = 1.0f;
     v[3].color = 0x80000000;
@@ -1082,7 +1018,7 @@ void MovieGrab_SetupQuadState() {
   PCDeviceSetRenderState(0xab, 1);
   PCDeviceSetRenderState(0x13, 8);
   PCDeviceSetRenderState(0x14, 7);
-  PCDeviceSetVertexDeclaration(g_unk009d0fb4);
+  PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
   PCDeviceSetStreamSource(0, g_unk029dcc30, 0, 0x1c);
   PCDeviceDrawPrimitive(6, 0, 2);
 }
@@ -1123,7 +1059,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x1b, 1);
   PCDeviceSetRenderState(0x13, 1);
   PCDeviceSetRenderState(0x14, 2);
-  g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
+  d3dCore.FUN_0052bb00(1, 1, 0);
   PCDeviceSetRenderState(0x34, 1);
   PCDeviceSetRenderState(0xb9, 0);
   PCDeviceSetRenderState(0x38, 8);
@@ -1140,7 +1076,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x36, 5);
   FUN_006ea930();
   PCDeviceSetRenderState(0x1b, 0);
-  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+  d3dCore.FUN_0052bb00(0, 0, 0);
   MovieGrab_SetupQuadState();
   PCDeviceSetRenderState(7, 1);
   PCDeviceSetRenderState(0x34, 0);

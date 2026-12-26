@@ -576,7 +576,6 @@ extern i16 g_unk00961a48;
 extern i32 g_unk00960544;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *g_unk0095f624;
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
 void Hint_SetComplete(i32 id);
 extern nuvec_s g_unkab056c;

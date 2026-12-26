@@ -26,7 +26,6 @@ struct AISYS_s;
 struct APIOBJECT_s;
 struct BugPitCyl;
 struct BugPitPos;
-struct Unk006be0e0Proc;
 struct Unk6a63a0Obj;
 struct Unk6af250Arg;
 struct Unk6af2e0Ent;
@@ -94,6 +93,9 @@ extern "C" void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet,
 extern "C" void AIScriptProcess(AISYS *system_, APIOBJECT_s *object,
                                 AIPACKET *packet_, AISCRIPTPROCESS_s *processor,
                                 f32 elapsed);
-extern "C" i32 AIScriptSetBaseScriptStateByName(Unk006be0e0Proc *processor,
+extern "C" i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor,
                                                 char *name);
+extern "C" void AISysGetCharacterPathPos(AISYS *system, APIOBJECT_s *object,
+                                         AIPACKET *packet, i32 checks,
+                                         i32 ground);
 extern "C" void AISysCharacterSetPath(AIPACKET *packet, AIPATH *path);

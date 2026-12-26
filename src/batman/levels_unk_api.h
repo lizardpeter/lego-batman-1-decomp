@@ -8,7 +8,6 @@ struct LEVELDATA_s;
 struct MENU_s;
 struct Unk0050a950Obj;
 struct Unk0050bc50Obj;
-struct Unk00512cf0Mtl;
 struct Unk504740Part;
 struct WORLDINFO_s;
 
@@ -19,7 +18,6 @@ void FUN_0050a950(Unk0050a950Obj *obj, f32 *out);
 void FUN_0050b410(u8 *obj);
 void FUN_0050b530(void);
 void Unk_0050b6a0(void);
-u32 Unk_00512cf0(u8 r, u8 g, u8 b, u8 a, Unk00512cf0Mtl *mtl, i32 flag);
 void GameDrawMenuEntry(MENU_s *menu, char *text);
 LEVELDATA_s *Level_FindByName(char *name, i32 *idx_out);
 void Level_SetCurrent(i32 level_index);

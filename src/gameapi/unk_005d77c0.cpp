@@ -6,6 +6,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -361,11 +362,10 @@ struct Unk5d7fe0Vtx {
   f32 u;
   f32 v;
 };
-struct Unk5d8480Mtl;
 // GLOBAL: LEGOBATMAN 0x00ac6f6c
-extern Unk5d8480Mtl *g_unk00ac6f6c;
+extern NUMTL *g_unk00ac6f6c;
 // GLOBAL: LEGOBATMAN 0x00ac6f54
-extern Unk5d8480Mtl *g_unk00ac6f54;
+extern NUMTL *g_unk00ac6f54;
 // GLOBAL: LEGOBATMAN 0x00961054
 extern f32 g_unk00961054;
 
@@ -445,21 +445,6 @@ void FUN_005d83f0(void) {
   g_unk00ac6f5c = b;
 }
 
-struct Unk5d8480Mtl {
-  char pad0[0x40];
-  u32 flags40;
-  char pad44[0x64 - 0x44];
-  f32 f64;
-  char pad68[0x70 - 0x68];
-  f32 f70;
-  u16 s74;
-  u16 s76;
-  char pad78[0x99 - 0x78];
-  u8 b99;
-  char pad9a[0x270 - 0x9a];
-  u32 flags270;
-};
-void NuMtlUpdate(Unk5d8480Mtl *mtl);
 extern u32 g_unk00ac6f68_u;
 extern u32 g_unk00ac6f50_u;
 
@@ -468,36 +453,42 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
   g_unk00ac6f50_u = (*cursor + 3) & 0xfffffffc;
   g_unk00ac6f68_u = (g_unk00ac6f50_u + 0x7403) & 0xfffffffc;
   *cursor = g_unk00ac6f68_u + 0x400;
-  g_unk00ac6f6c = (Unk5d8480Mtl *)NuMtlCreate3D(1);
-  g_unk00ac6f6c->flags40 &= 0xfffffcff;
-  g_unk00ac6f6c->flags40 &= 0xfffff3ff;
-  g_unk00ac6f6c->f70 = 1.0f;
-  g_unk00ac6f6c->flags40 = (g_unk00ac6f6c->flags40 & 0xffff7fff) | 0x4000;
-  g_unk00ac6f6c->flags40 = (g_unk00ac6f6c->flags40 & 0xfffffff2) | 2;
-  g_unk00ac6f6c->flags40 = (g_unk00ac6f6c->flags40 & 0xffffffdf) | 0x10;
-  g_unk00ac6f6c->s76 = 500;
-  g_unk00ac6f6c->flags40 = (g_unk00ac6f6c->flags40 & 0xfffeffff) | 0x20000;
-  g_unk00ac6f6c->flags40 |= 0x40000;
+  g_unk00ac6f6c = NuMtlCreate3D(1);
+  g_unk00ac6f6c->attribs.word &= 0xfffffcff;
+  g_unk00ac6f6c->attribs.word &= 0xfffff3ff;
+  g_unk00ac6f6c->opacity = 1.0f;
+  g_unk00ac6f6c->attribs.word =
+      (g_unk00ac6f6c->attribs.word & 0xffff7fff) | 0x4000;
+  g_unk00ac6f6c->attribs.word = (g_unk00ac6f6c->attribs.word & 0xfffffff2) | 2;
+  g_unk00ac6f6c->attribs.word =
+      (g_unk00ac6f6c->attribs.word & 0xffffffdf) | 0x10;
+  g_unk00ac6f6c->sort_priority = 500;
+  g_unk00ac6f6c->attribs.word =
+      (g_unk00ac6f6c->attribs.word & 0xfffeffff) | 0x20000;
+  g_unk00ac6f6c->attribs.word |= 0x40000;
   *cursor = (*cursor + 3) & 0xfffffffc;
-  g_unk00ac6f6c->b99 = 0x90;
-  g_unk00ac6f6c->f64 = 5.0f;
-  g_unk00ac6f6c->s74 = NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)&tex);
-  g_unk00ac6f6c->flags270 |= 0x100000;
-  g_unk00ac6f6c->flags270 |= 0x4000;
+  g_unk00ac6f6c->unk99 = 0x90;
+  g_unk00ac6f6c->unk64 = 5.0f;
+  g_unk00ac6f6c->tex_id =
+      NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)&tex);
+  g_unk00ac6f6c->shader.flags1bc |= 0x100000;
+  g_unk00ac6f6c->shader.flags1bc |= 0x4000;
   NuMtlUpdate(g_unk00ac6f6c);
-  g_unk00ac6f54 = (Unk5d8480Mtl *)NuMtlCreate3D(1);
-  g_unk00ac6f54->flags40 &= 0xfffffcff;
-  g_unk00ac6f54->flags40 &= 0xfffff3ff;
-  g_unk00ac6f54->f70 = 1.0f;
-  g_unk00ac6f54->flags40 &= 0xffff3fff;
-  g_unk00ac6f54->flags40 = (g_unk00ac6f54->flags40 & 0xfffffff2) | 2;
-  g_unk00ac6f54->flags40 = (g_unk00ac6f54->flags40 & 0xffffffdf) | 0x10;
-  g_unk00ac6f54->flags40 = (g_unk00ac6f54->flags40 & 0xfffeffff) | 0x20000;
-  g_unk00ac6f54->flags40 |= 0x40000;
-  g_unk00ac6f54->b99 = 0x90;
-  g_unk00ac6f54->f64 = 5.0f;
-  g_unk00ac6f54->s76 = 1;
-  g_unk00ac6f54->s74 = g_unk00ac6f6c->s74;
+  g_unk00ac6f54 = NuMtlCreate3D(1);
+  g_unk00ac6f54->attribs.word &= 0xfffffcff;
+  g_unk00ac6f54->attribs.word &= 0xfffff3ff;
+  g_unk00ac6f54->opacity = 1.0f;
+  g_unk00ac6f54->attribs.word &= 0xffff3fff;
+  g_unk00ac6f54->attribs.word = (g_unk00ac6f54->attribs.word & 0xfffffff2) | 2;
+  g_unk00ac6f54->attribs.word =
+      (g_unk00ac6f54->attribs.word & 0xffffffdf) | 0x10;
+  g_unk00ac6f54->attribs.word =
+      (g_unk00ac6f54->attribs.word & 0xfffeffff) | 0x20000;
+  g_unk00ac6f54->attribs.word |= 0x40000;
+  g_unk00ac6f54->unk99 = 0x90;
+  g_unk00ac6f54->unk64 = 5.0f;
+  g_unk00ac6f54->sort_priority = 1;
+  g_unk00ac6f54->tex_id = g_unk00ac6f6c->tex_id;
   NuMtlUpdate(g_unk00ac6f54);
 }
 

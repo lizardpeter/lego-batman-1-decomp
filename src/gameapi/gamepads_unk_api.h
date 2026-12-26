@@ -3,6 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct GAMECAMERA_s;
 struct GAMEPAD_s;
 struct GameObject_s;
 struct TECHNO_s;
@@ -23,8 +24,12 @@ void PlayFootStepSfx(GameObject_s *object_);
 void PlayGruntSfx(GameObject_s *object);
 void PlayHurtSfx(GameObject_s *object);
 void FUN_005a0200(char *obj);
+void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
+                      f32 speed);
 void NewRumble(nupad_s *pad, f32 strength, i32);
 void NewBuzz(nupad_s *pad, f32 duration, i32);
+void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
+void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32);
 void HitRumble(GameObject_s *object);
 void ConstantRumble(GameObject_s *object, f32 strength, f32 phase);
 u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);

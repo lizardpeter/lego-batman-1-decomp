@@ -2,6 +2,8 @@
 
 #include "sfx_unk_api.h"
 
+#include "../batman/displaymaterials.h"
+
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -13,6 +15,7 @@
 #include <string.h>
 
 #include "../batman/players_unk_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -122,7 +125,6 @@ struct SpEff {
   char pad411[3];
   f32 trail_time;
 };
-float NuRandFloatSeeded(unsigned int *seed);
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 extern i32 g_unk_0095dedc;
 
@@ -459,99 +461,57 @@ DEBRISPARTICLE *GenDebIndexBounceXZ(DEBRISKEY *key, DEBRIS_INFO *effect,
   return particle;
 }
 
-// Local view of the debris materials (NUMTL).
-struct CopyMtl {
-  u8 pad0[0x40];
-  union {
-    u32 attr;
-    struct {
-      u32 alpha_mode : 4;
-      u32 filter_mode : 2;
-      u32 attrib6 : 2;
-      u32 u_address : 2;
-      u32 v_address : 2;
-      u32 cull_mode : 2;
-      u32 z_mode : 2;
-      u32 lighting : 2;
-      u32 vertex_colour : 1;
-      u32 attrib19 : 1;
-      u32 alpha_test : 3;
-      u32 attrib23 : 9;
-    };
-  };
-  union {
-    u32 flags;
-    struct {
-      u32 alpha_fail : 2;
-      u32 flags2 : 30;
-    };
-  };
-  u8 pad48[0x54 - 0x48];
-  f32 dx, dy, dz;      // 0x54
-  f32 transform_scale; // 0x60
-  u8 pad64[0x70 - 0x64];
-  f32 opacity; // 0x70
-  i16 tex;     // 0x74
-  u16 prio;    // 0x76
-  u8 pad78[0x99 - 0x78];
-  u8 material_kind; // 0x99
-  u8 pad9a[0x1f0 - 0x9a];
-  u32 vertex_format; // 0x1f0
-};
-void NuMtlUpdate(CopyMtl *mtl);
-CopyMtl *CreateCopyMat(CopyMtl *source, i32 enable_uv_mode, i32 alpha_mode,
-                       i32 depth_mode, i32 filter_mode);
-
 // The copy of CreateCopyMat (0x55cd50) that is inlined into DebrisSetup2.
-static __forceinline CopyMtl *
-CreateCopyMatInline(CopyMtl *source, i32 enable_uv_mode, i32 alpha_mode,
-                    i32 depth_mode, i32 filter_mode) {
-  CopyMtl *material;
-  CopyMtl *original = source;
+static __forceinline NUMTL *CreateCopyMatInline(NUMTL *source,
+                                                i32 enable_uv_mode,
+                                                i32 alpha_mode, i32 depth_mode,
+                                                i32 filter_mode) {
+  NUMTL *material;
+  NUMTL *original = source;
   if (source == NULL) {
     return NULL;
   }
-  material = (CopyMtl *)NuMtlCreate3D(1);
-  material->dx = 1.0f;
-  material->dy = 1.0f;
-  material->dz = 1.0f;
+  material = NuMtlCreate3D(1);
+  material->diffuse_r = 1.0f;
+  material->diffuse_g = 1.0f;
+  material->diffuse_b = 1.0f;
   material->opacity = 0.999f;
-  material->attr =
-      (material->attr & 0xffff2fc0) |
+  material->attribs.word =
+      (material->attribs.word & 0xffff2fc0) |
       ((((((u32)depth_mode & 3) << 10) | ((u32)filter_mode & 3)) | 0x200)
        << 4) |
       ((u32)alpha_mode & 15);
   if (enable_uv_mode != 0) {
-    material->flags |= 4;
+    material->attribs.word2 |= 4;
   }
-  material->attr = (material->attr & 0xfffff5ff) | 0x500;
-  material->tex = original->tex;
-  material->prio = original->prio;
-  material->flags = (material->flags & 0xfffffffd) | 1;
+  material->attribs.word = (material->attribs.word & 0xfffff5ff) | 0x500;
+  material->tex_id = original->tex_id;
+  material->sort_priority = original->sort_priority;
+  material->attribs.word2 = (material->attribs.word2 & 0xfffffffd) | 1;
   NuMtlUpdate(material);
   return material;
 }
 
-static __forceinline CopyMtl *
+static __forceinline NUMTL *
 CreateAlphaBlendTexture(variptr_u *buffer, variptr_u buffer_end, char *name,
                         i32 disable_depth_write, i32 alpha_mode,
                         i32 sort_priority, i32 depth_mode) {
   i32 texture_id = NuTexRead(name, buffer, buffer_end);
   buffer->addr = (buffer->addr + 15) & ~15;
-  CopyMtl *material = (CopyMtl *)NuMtlCreate3D(1);
-  material->dx = 1.0f;
-  material->dy = 1.0f;
-  material->dz = 1.0f;
+  NUMTL *material = NuMtlCreate3D(1);
+  material->diffuse_r = 1.0f;
+  material->diffuse_g = 1.0f;
+  material->diffuse_b = 1.0f;
   material->opacity = 0.999f;
-  material->cull_mode = 2;
-  material->z_mode = depth_mode;
-  material->lighting = 2;
-  material->alpha_mode = alpha_mode;
+  material->attribs.cull_mode = 2;
+  material->attribs.z_mode = depth_mode;
+  material->attribs.lighting = 2;
+  material->attribs.alpha_mode = alpha_mode;
   if (disable_depth_write != 0) {
-    material->flags |= 4;
+    material->attribs.word2 |= 4;
   }
-  material->tex = (i16)texture_id;
-  material->prio = (u16)sort_priority;
+  material->tex_id = (i16)texture_id;
+  material->sort_priority = (i16)sort_priority;
   NuMtlUpdate(material);
   return material;
 }
@@ -603,7 +563,7 @@ extern i32 numtoruscolldata;
 // GLOBAL: LEGOBATMAN 0x00a29558
 extern i32 edpp_types_used;
 // GLOBAL: LEGOBATMAN 0x009f79c0
-extern CopyMtl *DebMat[];
+extern NUMTL *DebMat[];
 // GLOBAL: LEGOBATMAN 0x009eaeec
 extern i32 freeDmaDebType;
 // GLOBAL: LEGOBATMAN 0x00a28c6c
@@ -763,9 +723,9 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   edpp_types_used = 1;
   DebMat[0] =
       CreateAlphaBlendTexture(buffer, buffer_end, texture_name, 1, 2, 256, 0);
-  texture_id = DebMat[0]->tex;
-  DebMat[0]->z_mode = 1;
-  DebMat[0]->alpha_test = 1;
+  texture_id = DebMat[0]->tex_id;
+  DebMat[0]->attribs.z_mode = 1;
+  DebMat[0]->attribs.alpha_test = 1;
   NuMtlUpdate(DebMat[0]);
   DebMat[1] = CreateCopyMat(DebMat[0], 1, 0, 3, 0);
   DebMat[2] = CreateCopyMat(DebMat[0], 1, 1, 1, 1);
@@ -773,39 +733,39 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   DebMat[4] = CreateCopyMatInline(DebMat[0], 0, 1, 1, 1);
   DebMat[5] = CreateCopyMatInline(DebMat[0], 0, 2, 1, 1);
   DebMat[6] = CreateCopyMatInline(DebMat[0], 0, 0, 0, 1);
-  DebMat[0]->vertex_format |= 0x100000;
-  DebMat[1]->vertex_format |= 0x100000;
-  DebMat[2]->vertex_format |= 0x100000;
-  DebMat[3]->vertex_format |= 0x100000;
-  DebMat[4]->vertex_format |= 0x100000;
-  DebMat[5]->vertex_format |= 0x100000;
-  DebMat[6]->vertex_format |= 0x100000;
-  DebMat[6]->tex = texture_id;
-  DebMat[5]->tex = texture_id;
-  DebMat[4]->tex = texture_id;
-  DebMat[3]->tex = texture_id;
-  DebMat[2]->tex = texture_id;
-  DebMat[1]->tex = texture_id;
-  DebMat[0]->tex = texture_id;
-  DebMat[7] = (CopyMtl *)NuMtlCreateEx3D(1, 2);
-  DebMat[7]->dx = 1.0f;
-  DebMat[7]->dy = 1.0f;
-  DebMat[7]->dz = 1.0f;
-  DebMat[7]->cull_mode = 2;
-  DebMat[7]->z_mode = 1;
-  DebMat[7]->filter_mode = 0;
-  DebMat[7]->lighting = 2;
-  DebMat[7]->vertex_colour = 1;
-  DebMat[7]->u_address = 1;
-  DebMat[7]->v_address = 1;
+  DebMat[0]->shader.vertex_format |= 0x100000;
+  DebMat[1]->shader.vertex_format |= 0x100000;
+  DebMat[2]->shader.vertex_format |= 0x100000;
+  DebMat[3]->shader.vertex_format |= 0x100000;
+  DebMat[4]->shader.vertex_format |= 0x100000;
+  DebMat[5]->shader.vertex_format |= 0x100000;
+  DebMat[6]->shader.vertex_format |= 0x100000;
+  DebMat[6]->tex_id = texture_id;
+  DebMat[5]->tex_id = texture_id;
+  DebMat[4]->tex_id = texture_id;
+  DebMat[3]->tex_id = texture_id;
+  DebMat[2]->tex_id = texture_id;
+  DebMat[1]->tex_id = texture_id;
+  DebMat[0]->tex_id = texture_id;
+  DebMat[7] = NuMtlCreateEx3D(1, 2);
+  DebMat[7]->diffuse_r = 1.0f;
+  DebMat[7]->diffuse_g = 1.0f;
+  DebMat[7]->diffuse_b = 1.0f;
+  DebMat[7]->attribs.cull_mode = 2;
+  DebMat[7]->attribs.z_mode = 1;
+  DebMat[7]->attribs.filter_mode = 0;
+  DebMat[7]->attribs.lighting = 2;
+  DebMat[7]->attribs.vertex_colour = 1;
+  DebMat[7]->attribs.u_address = 1;
+  DebMat[7]->attribs.v_address = 1;
   DebMat[7]->opacity = 0.999f;
-  DebMat[7]->alpha_mode = 1;
-  DebMat[7]->alpha_fail = 1;
-  DebMat[7]->tex = 1;
-  DebMat[7]->prio = 128;
-  DebMat[7]->vertex_format |= 0x100000;
+  DebMat[7]->attribs.alpha_mode = 1;
+  DebMat[7]->attribs.alpha_fail = 1;
+  DebMat[7]->tex_id = 1;
+  DebMat[7]->sort_priority = 128;
+  DebMat[7]->shader.vertex_format |= 0x100000;
   DebMat[7]->transform_scale = 0.25f;
-  DebMat[7]->material_kind = 0x97;
+  DebMat[7]->unk99 = 0x97;
   NuMtlUpdate(DebMat[7]);
   DebMat[8] = CreateCopyMatInline(DebMat[0], 0, 6, 0, 1);
   DebMat[10] = CreateCopyMatInline(DebMat[2], 0, 1, 1, 1);
@@ -813,12 +773,12 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   DebMat[12] = CreateCopyMat(DebMat[0], 1, 2, 1, 1);
   DebMat[13] = CreateCopyMat(DebMat[0], 1, 1, 1, 1);
   DebMat[14] = CreateCopyMat(DebMat[0], 1, 3, 1, 1);
-  DebMat[12]->vertex_format |= 0x100000;
-  DebMat[13]->vertex_format |= 0x100000;
-  DebMat[14]->vertex_format |= 0x100000;
-  DebMat[14]->tex = texture_id;
-  DebMat[13]->tex = texture_id;
-  DebMat[12]->tex = texture_id;
+  DebMat[12]->shader.vertex_format |= 0x100000;
+  DebMat[13]->shader.vertex_format |= 0x100000;
+  DebMat[14]->shader.vertex_format |= 0x100000;
+  DebMat[14]->tex_id = texture_id;
+  DebMat[13]->tex_id = texture_id;
+  DebMat[12]->tex_id = texture_id;
   for (i = 0; debtab[i] != NULL; ++i) {
     if (debtab[i]->frame_divisor == 0) {
       debtab[i]->frame_divisor = 1;
@@ -2299,7 +2259,6 @@ extern u16 g_unk0093648c;
 extern i32 g_unk00aca588;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
-f32 NuVecNorm(NUVEC *out, NUVEC *v);
 i32 ClimbType_Allowed(void *obj, u32 type);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
@@ -2667,80 +2626,8 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
   }
 }
 
-#include "../nu2api/nu3d/nuhspecial.h"
+#include "../batman/worldmap.h"
 
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
-extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
-
-// Slot order from the PC vtable at 0x0085d75c (src/batman/worldmap_unk.cpp).
-class InteractiveDisplay {
-public:
-  virtual void InitializePerm(char *name, variptr_u *buffer,
-                              variptr_u *buffer_end); // 0
-  virtual void InitializeLevel(WORLDINFO_s *world);   // 1
-  virtual void ActivateLevel(WORLDINFO_s *world);     // 2
-  virtual void DumpLevel(WORLDINFO_s *world);         // 3
-  virtual i32 GetDoesLevelLoadRender() const;         // 4
-  virtual const char *GetClassNameA() const;          // 5
-  virtual i32 GetUsesStrobePattern() const;           // 6
-  virtual i32 GetUsesWhiteNoise() const;              // 7
-  virtual i32 GetUsesInterlacePattern() const;        // 8
-  virtual i32 GetUsesOverlayTexture() const;          // 9
-  virtual void Update(f32 dt);                        // 10
-  virtual void Render();                              // 11
-  virtual i32 ShouldUpdate() const;                   // 12
-  virtual i32 IsVisible() const;                      // 13
-  virtual i32 RenderWhenPaused() const;               // 14
-  virtual i32 IsCameraTarget() const;                 // 15
-  virtual i32 IsInteractiveMode() const;              // 16
-
-  u8 pad4[0x10 - 4];
-  char level_name[0x224 - 0x10]; // 0x10
-  u8 pad224[0x340 - 0x224];
-  i32 i340; // 0x340
-  u8 pad344[4];
-  i32 i348; // 0x348
-  f32 f34c; // 0x34c
-  f32 f350; // 0x350
-  u8 pad354[0x8b0 - 0x354];
-  i32 i8b0; // 0x8b0
-  u8 pad8b4[0x8bc - 0x8b4];
-  f32 f8bc; // 0x8bc
-  f32 f8c0; // 0x8c0
-  u8 pad8c4[0x8f4 - 0x8c4];
-  f32 f8f4; // 0x8f4
-  u8 pad8f8[0x930 - 0x8f8];
-  f32 f930; // 0x930
-  f32 f934; // 0x934
-  f32 f938; // 0x938
-  u8 pad93c[0x958 - 0x93c];
-};
-
-class WorldMapBase : public InteractiveDisplay {
-public:
-  virtual f32 Slot17();                     // 17
-  virtual void InitializeItems(char *name); // 18
-  virtual void Slot19();
-  virtual void Slot20();
-  virtual void Slot21();
-  // 22: name of the i-th pointer special
-  virtual char *GetPointerSpecialName(WORLDINFO_s *world, int pointer) const;
-  void InitializeLevel(WORLDINFO_s *world);
-  void InitializePerm(char *name, variptr_u *buffer, variptr_u *buffer_end);
-
-  nugscn_s *pointer_scene; // 0x958
-  void *pointer_mtls[3];   // 0x95c
-  void *p968[3];           // 0x968
-  void *material;          // 0x974
-};
-
-class DynamicMaterialManager {
-public:
-  struct numtl_s *GetMaterial(char const *a, char const *b, int c);
-};
-
-// GLOBAL: LEGOBATMAN 0x00ad2af8
-extern DynamicMaterialManager g_dynamicMaterialManager;
 // GLOBAL: LEGOBATMAN 0x009c5a00
 extern i32 g_unk009c5a00;
 // GLOBAL: LEGOBATMAN 0x00968c74
@@ -2749,25 +2636,26 @@ extern f32 g_unk00968c74;
 // FUNCTION: LEGOBATMAN 0x00679ca0
 void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,
                                   variptr_u *buffer_end) {
-  f8c0 = 1.0f;
-  f8bc = 1.0f;
-  f8f4 = 2.0f;
-  f934 = 0.5f;
-  f930 = 0.5f;
-  f938 = 0.0f;
-  i348 = 0;
-  i8b0 = 0;
-  InitializeItems(name);
+  fade_end = 1.0f;
+  alpha = 1.0f;
+  fade_duration = 2.0f;
+  pointer_pos.y = 0.5f;
+  pointer_pos.x = 0.5f;
+  pointer_pos.z = 0.0f;
+  mode = 0;
+  fade_mode = 0;
+  LoadSettings(name);
   InteractiveDisplay::InitializePerm(name, buffer, buffer_end);
-  material = (void *)g_dynamicMaterialManager.GetMaterial(NULL, NULL, 2);
+  mtl974 =
+      DynamicMaterialManager::m_oSingleton.GetMaterial_Internal(NULL, NULL, 2);
   f34c = 0.005f;
   if (g_unk009c5a00)
     f350 = g_unk00968c74;
   else
     f350 = g_unk00968c74 * 0.5;
   pointer_scene = NULL;
-  memset(pointer_mtls, 0, sizeof(pointer_mtls) + sizeof(p968));
-  i340 = 1;
+  memset(pointer_mtls, 0, sizeof(pointer_mtls) + sizeof(angles));
+  active = 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x00678ef0

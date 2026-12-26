@@ -19,6 +19,8 @@
 #include "nuspecial_unk_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_00734e80_api.h"
+#include "../../batman/pc/d3dCore.h"
+#include "pc/effectsurface.h"
 
 // FUNCTION: LEGOBATMAN 0x00528e10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -44,19 +46,9 @@ extern f32 pc_aspect_3;
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 
-struct CD3DCore {
-  void FUN_0052e2d0();
-  void FUN_0052ada0();
-  void FUN_0052d040();
-  void FUN_0052e160();
-  void SetNextDisplayMode(unsigned int width, unsigned int height,
-                          unsigned int depth);
-  void BuildDeviceFromResolution(i32 reposition);
-};
 extern char g_unk_0094c078;
 extern i32 g_unk_009d58f4;
 extern CNuConsole g_nuConsole;
-extern CD3DCore g_d3dCoreGrab;
 void FUN_006ef490(void);
 
 struct Unk_00528e30_s {
@@ -91,7 +83,7 @@ void FUN_00528e60(i32 a, i32 b) {
   if (g_unk_0094c078 == 0) {
     g_unk_009d58f4 = NuThreadCreateCriticalSection();
   }
-  g_d3dCoreGrab.FUN_0052e2d0();
+  d3dCore.FUN_0052e2d0();
   d3dInput.Initialize((HWND)a, (HINSTANCE)b);
   FUN_006ef490();
   g_nuConsole.Initialize();
@@ -113,9 +105,6 @@ struct Unk00528eb0Vt {
 };
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 extern Unk00528eb0Vt *g_unk029f3e18;
-struct PC_EFFECT_SURFACE {
-  static void ReleaseResources();
-};
 i32 FUN_0052fee0();
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride);
@@ -143,7 +132,7 @@ void FUN_00528eb0(i32) {
   if (g_unk029f3e18) {
     g_unk029f3e18->v4();
   }
-  g_d3dCoreGrab.FUN_0052ada0();
+  d3dCore.FUN_0052ada0();
   PCFMVReleaseVideoResources();
   PC_EFFECT_SURFACE::ReleaseResources();
   FUN_006e5300();
@@ -157,32 +146,27 @@ void FUN_00528eb0(i32) {
   Unk_006e6320();
 }
 
-extern u8 g_unk009d0f34;
-
 // FUNCTION: LEGOBATMAN 0x00528f70
 extern "C" void PCDeviceSetMode(u32 width, u32 height, u32 refresh,
                                 i32 windowed, i32 reposition_window) {
-  ((CD3DCore *)&g_d3dCoreGrab)->SetNextDisplayMode(width, height, refresh);
-  g_unk009d0f34 = windowed == 1;
-  ((CD3DCore *)&g_d3dCoreGrab)->BuildDeviceFromResolution(reposition_window);
+  d3dCore.SetNextDisplayMode(width, height, refresh);
+  d3dCore.requested_windowed = windowed == 1;
+  d3dCore.BuildDeviceFromResolution(reposition_window);
 }
 
 // FUNCTION: LEGOBATMAN 0x00528fb0
 void Unk_00528fb0(u32 width, u32 height, u32 depth) {
-  ((CD3DCore *)&g_d3dCoreGrab)->SetNextDisplayMode(width, height, depth);
+  d3dCore.SetNextDisplayMode(width, height, depth);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x00528fd0
 extern "C" void PCDeviceRequestWindowed(i32 windowed) {
-  g_unk009d0f34 = windowed == 1;
+  d3dCore.requested_windowed = windowed == 1;
 }
 
-// GLOBAL: LEGOBATMAN 0x009d0f08
-extern i32 g_unk009d0f08;
-
 // FUNCTION: LEGOBATMAN 0x00528fe0
-i32 Unk_00528fe0(void) { return g_unk009d0f08 != 0; }
+i32 Unk_00528fe0(void) { return d3dCore.multisample_index_638 != 0; }
 
 // FUNCTION: LEGOBATMAN 0x00528ff0
 i32 Unk_00528ff0(void) { return 0; }
@@ -193,27 +177,18 @@ i32 Unk_00529000(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x00529010
 i32 Unk_00529010(void) { return 0; }
 
-// GLOBAL: LEGOBATMAN 0x009d0a30
-extern i32 g_unk009d0a30;
-
 // FUNCTION: LEGOBATMAN 0x00529020
-i32 Unk_00529020(void) { return g_unk009d0a30 == 0; }
-
-// GLOBAL: LEGOBATMAN 0x009d0a10
-extern i32 g_unk009d0a10;
+i32 Unk_00529020(void) { return d3dCore.pp.Windowed == 0; }
 
 // FUNCTION: LEGOBATMAN 0x00529030
-i32 Unk_00529030(void) { return g_unk009d0a10; }
-
-// GLOBAL: LEGOBATMAN 0x009d0efc
-extern u32 g_unk009d0efc;
+i32 Unk_00529030(void) { return d3dCore.pp.BackBufferWidth; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x00529040
 extern "C" u32 PCDeviceGetAspectMode(void) {
   u32 mode = pc_aspect_mode;
   if (mode == 3) {
-    mode = g_unk009d0efc;
+    mode = d3dCore.aspect_mode2;
   }
   return mode;
 }
@@ -245,11 +220,8 @@ extern u8 pc_flag_009d58f8;
 
 extern i32 g_unk009d58f4;
 
-// GLOBAL: LEGOBATMAN 0x009d0a14
-extern i32 g_unk009d0a14;
-
 // FUNCTION: LEGOBATMAN 0x005290b0
-i32 Unk_005290b0(void) { return g_unk009d0a14; }
+i32 Unk_005290b0(void) { return d3dCore.pp.BackBufferHeight; }
 
 // FUNCTION: LEGOBATMAN 0x005290c0
 extern "C" void NudxFw_D3DBeginCriticalSection(void) {
@@ -431,7 +403,6 @@ extern "C" void PCDeviceSetWorldIdentity(void) {
 }
 
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
-extern u32 g_unk009d0978;
 
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 extern "C" void PCDeviceSetTextureStageState(u32 stage, u32 type, u32 value);
@@ -463,7 +434,7 @@ void PCDeviceSetDefaultRenderStates(void) {
 // FUNCTION: LEGOBATMAN 0x005297e0
 extern "C" void PCDeviceResetSamplerDefaults(void) {
   u32 stage = 0;
-  if (g_unk009d0978 == 0) {
+  if (d3dCore.caps_10.MaxSimultaneousTextures == 0) {
     return;
   }
   do {
@@ -472,7 +443,7 @@ extern "C" void PCDeviceResetSamplerDefaults(void) {
     PCDeviceSetSamplerState(stage, 7, 2);
     PCDeviceSetSamplerState(stage, 9, 0);
     ++stage;
-  } while (stage != g_unk009d0978);
+  } while (stage != d3dCore.caps_10.MaxSimultaneousTextures);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -649,10 +620,10 @@ extern "C" i32 NudxInput_SetMouseExclusive(i32 value) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00529bf0
-void FUN_00529bf0(void) { g_d3dCoreGrab.FUN_0052d040(); }
+void FUN_00529bf0(void) { d3dCore.FUN_0052d040(); }
 
 // FUNCTION: LEGOBATMAN 0x00529c00
-void FUN_00529c00(void) { g_d3dCoreGrab.FUN_0052e160(); }
+void FUN_00529c00(void) { d3dCore.FUN_0052e160(); }
 
 // FUNCTION: LEGOBATMAN 0x00529c10
 i32 PcGetValue009d5900(void) { return pc_value_009d5900; }

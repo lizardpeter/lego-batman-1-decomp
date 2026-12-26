@@ -654,8 +654,6 @@ i32 GizSpinner_LookAtPos(GameObject_s *object, nuvec_s *position) {
                                    position, 2, 1, 1);
 }
 
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
-
 // GLOBAL: LEGOBATMAN 0x0095fe5c
 extern i16 GizSpinnerGDeb_Fail[3];
 
@@ -1450,7 +1448,6 @@ i32 GizSpinner_GetOutput(GIZMO *gizmo, i32 output, i32 b) {
 }
 
 extern "C" f32 NuFsqrt(f32 f);
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x009c5828

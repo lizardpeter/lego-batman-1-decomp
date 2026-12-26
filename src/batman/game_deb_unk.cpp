@@ -14,6 +14,7 @@
 #include "../nu2api/numusic/debris_types.h"
 
 #include "../gameapi/edtools/edfile_unk_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -478,12 +479,10 @@ extern i32 freedebchkptrg;
 // FUNCTION: LEGOBATMAN 0x005609b0
 i32 FUN_005609b0(void) { return freedebchkptrg > 0; }
 
-struct DebrisGlassMtl;
 // GLOBAL: LEGOBATMAN 0x00a28ce4
-static DebrisGlassMtl *DebrisGlassCopyMaterial = 0;
+static NUMTL *DebrisGlassCopyMaterial = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ce8
 static i32 DebrisGlassInitialized = 0;
-struct MtlFlags;
 // GLOBAL: LEGOBATMAN 0x00a28ccc
 extern i32 g_unk00a28ccc;
 
@@ -493,7 +492,7 @@ extern i32 g_unk00a28ccc;
 void DebrisGlassClose(void) {
   if (DebrisGlassInitialized != 0) {
     if (DebrisGlassCopyMaterial != NULL) {
-      NuMtlDestroy((MtlFlags *)DebrisGlassCopyMaterial);
+      NuMtlDestroy(DebrisGlassCopyMaterial);
       DebrisGlassCopyMaterial = NULL;
     }
     if (g_unk00a28ccc != 0) {
@@ -513,30 +512,6 @@ void Unk_00560a20(void) {}
 // GLOBAL: LEGOBATMAN 0x0095dedc
 extern i32 g_unk_0095dedc;
 
-struct DebrisGlassAttribs {
-  u32 alpha_mode : 4;    // 0x000:0
-  u32 filter_mode : 2;   // 0x000:4
-  u32 mip_mode : 2;      // 0x000:6
-  u32 u_address : 2;     // 0x000:8
-  u32 v_address : 2;     // 0x000:10
-  u32 cull_mode : 2;     // 0x000:12
-  u32 z_mode : 2;        // 0x000:14
-  u32 lighting : 2;      // 0x000:16
-  u32 vertex_colour : 1; // 0x000:18
-  u32 alpha_write : 1;   // 0x000:19
-  u32 alpha_test : 3;    // 0x000:20
-  u32 alpha_ref : 8;     // 0x000:23
-};
-
-struct DebrisGlassMtl {
-  char pad0[0x40];
-  DebrisGlassAttribs attribs;
-  char pad44[0x10];
-  f32 r, g, b;
-  char pad60[0x10];
-  f32 opacity;
-  u16 texture_id;
-};
 extern i32 PS2_REZ_W;
 extern i32 PS2_REZ_H;
 // GLOBAL: LEGOBATMAN 0x00a28ae4
@@ -544,11 +519,10 @@ extern f32 DebrisGlassU1;
 // GLOBAL: LEGOBATMAN 0x009e8194
 extern f32 DebrisGlassV1;
 i32 NuPower2(i32 value);
-void NuMtlUpdate(DebrisGlassMtl *mtl);
 
 // FUNCTION: LEGOBATMAN 0x00560a30
 void DebrisGlassInit(void) {
-  DebrisGlassMtl *material;
+  NUMTL *material;
   f32 size;
 
   if (DebrisGlassInitialized != 0) {
@@ -559,10 +533,10 @@ void DebrisGlassInit(void) {
   size = (f32)NuPower2(PS2_REZ_H);
   DebrisGlassV1 = (f32)((PS2_REZ_H - 1.0) / size);
   if (DebrisGlassCopyMaterial == 0) {
-    material = (DebrisGlassMtl *)NuMtlCreateEx(1, 14);
-    material->r = 1.0f;
-    material->g = 1.0f;
-    material->b = 1.0f;
+    material = NuMtlCreateEx(1, 14);
+    material->diffuse_r = 1.0f;
+    material->diffuse_g = 1.0f;
+    material->diffuse_b = 1.0f;
     material->opacity = 0.999f;
     DebrisGlassCopyMaterial = material;
     material->attribs.u_address = 1;  // NUMTL_ADDRESS_CLAMP
@@ -573,7 +547,7 @@ void DebrisGlassInit(void) {
     material->attribs.filter_mode = 0;
     material->attribs.lighting = 2; // NUMTL_LIGHTING_NONE
     material->attribs.vertex_colour = 1;
-    material->texture_id = 1;
+    material->tex_id = 1;
     NuMtlUpdate(material);
   }
   DebrisGlassInitialized = 1;

@@ -1547,8 +1547,6 @@ void FUN_005f08a0(Unk5f08a0Obj *o) {
   o->vel.y = PlayerItems_Fdiv(o->pos.y - o->prev.y, FRAMETIME);
   o->vel.z = PlayerItems_Fdiv(o->pos.z - o->prev.z, FRAMETIME);
 }
-struct Unk5f0ec0Pad;
-void NewBuzzFrames(Unk5f0ec0Pad *pad, i32 frames, i32 unused);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 struct Unk5f0ec0Type {
@@ -1559,7 +1557,7 @@ struct Unk5f0ec0Obj {
   char pad0[0x80];
   nuvec_s pos;
   char pad8c[0x112c - 0x8c];
-  Unk5f0ec0Pad **pad;
+  nupad_s **pad;
 };
 struct nuhspecial_s;
 struct MkdCam;
@@ -3332,7 +3330,7 @@ void FUN_005f3160(GameObject_s *obj, PLAYERITEM_s *item) {
         *((u8 *)r + 0x21a) |= 0x10;
     }
     GameAudio_PlaySfx(0x91, &o->pos, GameAudio_GetPlrSfxBits(obj), 0);
-    NewBuzzFrames(**(Unk5f0ec0Pad ***)((char *)o + 0x112c), 1, 0);
+    NewBuzzFrames(**(nupad_s ***)((char *)o + 0x112c), 1, 0);
   }
 }
 
@@ -7682,7 +7680,6 @@ struct Obj005dfb50;
 struct AiAlertObj;
 i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
                           f32 gap);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 void GameCam_HitJudder(void);
 // GLOBAL: LEGOBATMAN 0x009604ac
 extern i32 g_unk009604ac;

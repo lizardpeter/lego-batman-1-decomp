@@ -16,6 +16,7 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
@@ -53,12 +54,6 @@ void Cheats_TurnOff(i32 cheat);
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00ab0940
 extern i32 NetPaused;
-
-class InteractiveDisplay;
-class InteractiveDisplayManager {
-public:
-  static InteractiveDisplay *GetTransitioningDisplay();
-};
 
 #include "../gameapi/timer_unk.h"
 struct nuvec_s;

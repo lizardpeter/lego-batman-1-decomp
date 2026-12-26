@@ -1489,8 +1489,6 @@ void GizmoBuildit_Activate(GIZMO *gizmo, i32 active) {
 
 extern "C" {}
 void Hint_SetComplete(i32 id);
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32);
-void NewBuzzFrames(void *pad, i32 frames, i32);
 
 // GLOBAL: LEGOBATMAN 0x00960da4
 extern i32 g_unk00960da4; // the build-it hint
@@ -1725,9 +1723,9 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
           }
           if (builder != NULL) {
             if (buzz_time > 0.0f) {
-              NewBuzz((nupad_s *)*(void **)builder->p112c, buzz_time, 0);
+              NewBuzz(builder->p112c->pad0, buzz_time, 0);
             } else if (buzz_frames != 0) {
-              NewBuzzFrames(*(void **)builder->p112c, buzz_frames, 0);
+              NewBuzzFrames(builder->p112c->pad0, buzz_frames, 0);
             }
             if (buildit->build_state == 0 &&
                 ((*(u32 *)((u8 *)builder->p112c + 4) & g_unk0095f730) ||

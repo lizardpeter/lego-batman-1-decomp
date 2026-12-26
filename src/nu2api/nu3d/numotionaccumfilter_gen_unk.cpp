@@ -9,11 +9,8 @@
 #include "../numath/nutrig_gen_api.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
-
-struct nueffecttex_s;
-
-extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
-                                              i32 format, i32 usage);
+#include "../../batman/pc/d3dCore.h"
+#include "nutex.h"
 
 struct NuPostFilterGen {
   NuPostFilterGen() : enabled(false) {}
@@ -78,7 +75,7 @@ void NuMotionAccumFilterGen::initTextureResources(i32 width, i32 height) {
 
 // FUNCTION: LEGOBATMAN 0x007013a0
 void NuMotionAccumFilterGen::destroyTextureResources() {
-  NuEffectTexDestroy((Unk6e47f0Tex *)accumulation_texture);
+  NuEffectTexDestroy(accumulation_texture);
 }
 
 struct IDirect3DVertexShader9;
@@ -88,22 +85,9 @@ extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 
-struct UnkRenderTexFilter;
-struct UnkRenderTexWrap;
-struct UnkGraphicsRenderTexture;
-struct PCEffectTexView;
-struct Unk006f4a80Tex;
-u32 *PCGraphicsEffectTextureSampler(UnkGraphicsRenderTexture *texture);
-void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
 void FUN_006f49e0(i32 mode);
 void FUN_006e84a0();
 
-// GLOBAL: LEGOBATMAN 0x009d0fbc
-extern PCEffectTexView *g_unk009d0fbc;
-// GLOBAL: LEGOBATMAN 0x029dcc24
-extern i32 g_unk029dcc24;
-// GLOBAL: LEGOBATMAN 0x00b09808
-extern u32 g_unk00b09808[][2];
 extern void *g_nutex_029dcbec;
 extern void *g_nutex_029dcbf0;
 
@@ -130,13 +114,12 @@ static inline void MotionAccumSetShaders(MotionAccumShaders *shaders) {
   }
 }
 
-static inline void MotionAccumBindTexture(PCEffectTexView *texture, u32 stage) {
+static inline void MotionAccumBindTexture(nueffecttex_s *texture, u32 stage) {
   if (texture != 0) {
-    u32 *t =
-        PCGraphicsEffectTextureSampler((UnkGraphicsRenderTexture *)texture);
-    if (g_unk00b09808[stage][0] != t[0] || g_unk00b09808[stage][1] != t[1]) {
-      PCGraphicsSetSamplerTuple(stage, PCGraphicsEffectTextureSampler((
-                                           UnkGraphicsRenderTexture *)texture));
+    u32 *t = PCGraphicsEffectTextureSampler(texture);
+    if (PCDeviceSamplerInvalidation[stage][0] != t[0] ||
+        PCDeviceSamplerInvalidation[stage][1] != t[1]) {
+      PCGraphicsSetSamplerTuple(stage, PCGraphicsEffectTextureSampler(texture));
     }
   }
   PCGraphicsBindEffectTexture(texture, stage);
@@ -145,16 +128,15 @@ static inline void MotionAccumBindTexture(PCEffectTexView *texture, u32 stage) {
 // By reference: the member is re-read for each call.
 template <class T>
 static inline void MotionAccumSetSampling(T *const &texture) {
-  PCGraphicsEffectTextureSetFilterFields((UnkRenderTexFilter *)texture, 1, 1,
-                                         0);
-  PCGraphicsEffectTextureSetWrapFields((UnkRenderTexWrap *)texture, 2, 2);
+  PCGraphicsEffectTextureSetFilterFields(texture, 1, 1, 0);
+  PCGraphicsEffectTextureSetWrapFields(texture, 2, 2);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x007013b0
 void NuMotionAccumFilterGen::render() {
   i32 saved = g_unk029dcc24;
-  PCEffectTexView *color = g_unk009d0fbc;
+  nueffecttex_s *color = d3dCore.render_textures[0];
   f32 weights[256];
   f32 sum = 0.0f;
   i32 i;
@@ -190,8 +172,8 @@ void NuMotionAccumFilterGen::render() {
   MotionAccumSetSampling(color);
   MotionAccumBindTexture(color, 0);
   MotionAccumSetSampling(accumulation_texture);
-  MotionAccumBindTexture((PCEffectTexView *)accumulation_texture, 1);
-  FUN_006f4a80((Unk006f4a80Tex *)accumulation_texture, 0, 0);
+  MotionAccumBindTexture(accumulation_texture, 1);
+  FUN_006f4a80(accumulation_texture, 0, 0);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
   PCDeviceSetRenderState(0x1b, 0);
@@ -201,9 +183,9 @@ void NuMotionAccumFilterGen::render() {
   MotionAccumSetShaders((MotionAccumShaders *)program);
   PCDeviceSetPixelShaderConstantsF(0x8a, params, 1);
   MotionAccumSetSampling(color);
-  MotionAccumBindTexture((PCEffectTexView *)accumulation_texture, 0);
+  MotionAccumBindTexture(accumulation_texture, 0);
   MotionAccumSetSampling(accumulation_texture);
-  MotionAccumBindTexture((PCEffectTexView *)accumulation_texture, 1);
+  MotionAccumBindTexture(accumulation_texture, 1);
   FUN_006f49e0(saved);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);

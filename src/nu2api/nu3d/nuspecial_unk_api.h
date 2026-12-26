@@ -10,6 +10,7 @@ struct nugscn_s;
 struct nugspline_s;
 struct nuhspecial_s;
 struct nuinstanim_s;
+struct numtl_s;
 struct numtx_s;
 struct nuvec_s;
 struct vucharidx_s;
@@ -24,6 +25,7 @@ extern "C" void NuSpecialConstTint(i32 enabled, nuvec_s *tint);
 extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 extern "C" i32 NuSpecialGetOnScreenFn(nuhspecial_s *special);
 extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" numtl_s *NuSpecialGetMtl(nuhspecial_s *special, i32 index);
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,
                                    nuvec_s *max);
 extern "C" void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center,

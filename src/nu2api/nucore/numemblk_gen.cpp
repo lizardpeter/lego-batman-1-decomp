@@ -7,8 +7,6 @@
 
 #include "numem_unk_api.h"
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 typedef struct numemblklink_s {
   struct numemblklink_s *next;
 } NUMEMBLKLINK;

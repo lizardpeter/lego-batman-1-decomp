@@ -6,6 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+void *NuMemAllocFn(i32 size, const char *file, i32 line);
 void NuMemFreeFn(void *addr, const char *file, i32 line);
 void NuMemCpy(void *destination, const void *source, u32 count);
 #ifdef __cplusplus

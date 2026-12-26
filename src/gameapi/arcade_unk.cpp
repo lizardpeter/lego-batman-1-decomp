@@ -211,10 +211,8 @@ extern i32 g_unk009630a4;
 extern f32 g_unk00966918;
 extern i32 g_unk009631b0;
 extern i32 g_unk009631ac;
-extern void *GameCam;
+extern GAMECAMERA_s *GameCam;
 void SetBonusWinner(i32 player);
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flag);
-void GameCam_NewShake(void *camera, f32 amount, f32 duration, f32 extra);
 
 // FUNCTION: LEGOBATMAN 0x00648390
 void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {

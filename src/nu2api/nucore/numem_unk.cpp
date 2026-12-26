@@ -464,8 +464,6 @@ void NuMemFree(void *ptr) {
 // Mac order after NuMemCpy: numeminit, NuMemGetExternal, NuMemSet128,
 // NuMemCheck, NuMemAllocFn, NuMemCreateDiscardable, NuMemCopy128.
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // FUNCTION: LEGOBATMAN 0x006e24d0
 int numeminit(void) { return 0; }
 

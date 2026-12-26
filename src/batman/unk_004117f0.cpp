@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/unk_005dfcf0_api.h"
 #include "../gameapi/unk_005e20c0_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
@@ -38,11 +39,6 @@ struct GameObject_s;
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 struct AISYS_s;
-i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
-                      i32 *d, i32 *e, i32 f);
-i32 Ledge_AttachTo(struct Unk5e1230Obj *o, u32 hit, nuvec_s *pos, u16 v);
-void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
-                              i32 checks, i32 ground);
 struct nuhspecial_s;
 struct TeleportNodeView;
 struct UnkAIResetView;
@@ -61,7 +57,7 @@ void UnkAISet(UnkAIResetView *o, u32 a, u32 b, u8 c);
 void UnkAIReset(UnkAIResetView *o);
 i32 FUN_005adb00(TechnoView_005adb00 *t);
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *WORLD_;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00935980
@@ -98,21 +94,19 @@ extern nuvec_s v000;
     }                                                                          \
     if (UAT(o, 0x15d0, i32) == 0)                                              \
       UAT(o, 0x15d0, void *) =                                                 \
-          FUN_005e2220(UAT(WORLD_, 0x4784, Unk5e2220Table *), (Unk5e22c0 *)o,  \
+          FUN_005e2220(UAT(WORLD, 0x4784, Unk5e2220Table *), (Unk5e22c0 *)o,   \
                        UAT(o, 0x3ec, i32), UAT(o, 0x3f0, u8), 2, 0);           \
     if (UAT(o, 0x15d0, i32) != 0)                                              \
       GameObjectSetCanUse(go,                                                  \
                           UAT(UAT(o, 0x15d0, char *),                          \
                               4 + (UAT(o, 0x3f0, u8) == 0) * 4, void *),       \
                           6, 0, 1.0f);                                         \
-    loc[0] = UAT(o, 0x80, u32);                                                \
-    loc[1] = UAT(o, 0x84, u32);                                                \
-    loc[2] = UAT(o, 0x88, u32);                                                \
-    hit = Ledge_AttachPoint(o, WORLD_, (f32 *)loc, 0, 0, &out, 0, 0, 0);       \
+    loc = UAT(o, 0x80, nuvec_s);                                               \
+    hit = Ledge_AttachPoint(go, WORLD, &loc, 0, 0, &angle, 0, 0, 0);           \
     if (hit != 0)                                                              \
-      Ledge_AttachTo((Unk5e1230Obj *)o, hit, (nuvec_s *)loc, out);             \
-    AISysGetCharacterPathPos(UAT(WORLD_, 0x2bf8, AISYS_s *), o, o + 0x290,     \
-                             0xff, 1);                                         \
+      Ledge_AttachTo(go, hit, &loc, angle);                                    \
+    AISysGetCharacterPathPos(UAT(WORLD, 0x2bf8, AISYS *), (APIOBJECT_s *)o,    \
+                             (AIPACKET *)(o + 0x290), 0xff, 1);                \
     return 1;                                                                  \
   }
 
@@ -121,8 +115,9 @@ i32 FUN_00411890(GameObject_s *go) {
   char *o = (char *)go;
   char *e = UAT(o, 0x418, char *);
   u32 *tp;
-  i32 hit, out;
-  u32 loc[3];
+  LEDGE_s *hit;
+  u16 angle;
+  nuvec_s loc;
   if (e != 0) {
     if (UAT(o, 0x15ca, u8) == 9) {
       tp = (u32 *)(e + 4);
@@ -224,7 +219,7 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
     }
     if (UAT(go, 0x15d0, i32) == 0)
       UAT(go, 0x15d0, void *) =
-          FUN_005e2220(UAT(WORLD_, 0x4784, Unk5e2220Table *), (Unk5e22c0 *)go,
+          FUN_005e2220(UAT(WORLD, 0x4784, Unk5e2220Table *), (Unk5e22c0 *)go,
                        UAT(go, 0x3ec, i32), UAT(go, 0x3f0, u8), 2, 0);
     if (UAT(go, 0x15d0, char *) != 0)
       GameObjectSetCanUse((GameObject_s *)go,
@@ -610,7 +605,8 @@ i32 FUN_00412da0(AISYS_s *system, Packet00411d90 *packet,
   u32 flags = UAT(owner, 0x48c, u32);
   UAT(owner, 0x15cb, u8) = 1;
   UAT(owner, 0x48c, u32) = flags & ~0x10;
-  AISysGetCharacterPathPos(system, owner, owner + 0x290, 0xff, 1);
+  AISysGetCharacterPathPos((AISYS *)system, (APIOBJECT_s *)owner,
+                           (AIPACKET *)(owner + 0x290), 0xff, 1);
   UAT(owner, 0x48c, u32) = flags;
   UnkAIReset((UnkAIResetView *)owner);
   return 0;
@@ -718,7 +714,7 @@ i32 FUN_00413160(Packet00411d90 *packet, Object00412f80 *object) {
   CLIMB_SLOT *slot = UAT(owner, 0x15f8, CLIMB_SLOT *);
   if (slot == 0 || slot->connection != (struct AIPATHCNX *)packet->connection) {
     UAT(owner, 0x15f8, CLIMB_SLOT *) =
-        FindClimbObject(UAT(WORLD_, 0x478c, CLIMB_SYSTEM *),
+        FindClimbObject(UAT(WORLD, 0x478c, CLIMB_SYSTEM *),
                         (struct AIPATHCNX *)packet->connection);
   }
   if (UAT(owner, 0x15f8, CLIMB_SLOT *) != 0) {
@@ -784,10 +780,11 @@ i32 FUN_00413330(void *system, Packet00411d90 *packet, Object00412f80 *object) {
       6, 0, 1.0f);
   UnkAIReset((UnkAIResetView *)owner);
   nuvec_s pos = UAT(owner, 0x80, nuvec_s);
-  i32 angle;
-  i32 hit = Ledge_AttachPoint(owner, WORLD_, &pos.x, 0, 0, &angle, 0, 0, 0);
+  u16 angle;
+  LEDGE_s *hit = Ledge_AttachPoint((GameObject_s *)owner, WORLD, &pos, 0, 0,
+                                   &angle, 0, 0, 0);
   if (hit != 0)
-    Ledge_AttachTo((Unk5e1230Obj *)owner, hit, (nuvec_s *)&pos, angle);
+    Ledge_AttachTo((GameObject_s *)owner, hit, &pos, angle);
   return 0;
 }
 
@@ -816,7 +813,7 @@ i32 FUN_00413470(Packet00411d90 *packet, void *p2, void *p3) {
     }
     if (UAT(go, 0x15d0, i32) == 0)
       UAT(go, 0x15d0, void *) =
-          FUN_005e2220(UAT(WORLD_, 0x4784, Unk5e2220Table *), (Unk5e22c0 *)go,
+          FUN_005e2220(UAT(WORLD, 0x4784, Unk5e2220Table *), (Unk5e22c0 *)go,
                        UAT(go, 0x3ec, i32), UAT(go, 0x3f0, u8), 2, 0);
     if (UAT(go, 0x15d0, i32) != 0) {
       void *other = UAT(UAT(go, 0x15d0, char *),
@@ -1220,7 +1217,6 @@ i32 FUN_004145c0(Packet00411d90 *packet, Object00412f80 *object) {
   return 0;
 }
 
-struct Unk006be0e0Proc;
 // GLOBAL: LEGOBATMAN 0x009c600c
 extern f32 drop_back_in_timer;
 typedef i32 (*PrepareSpecialMoveFn00414670)(Packet00411d90 *, Object00412f80 *,
@@ -1252,7 +1248,7 @@ i32 Batman_PreparingForSpecialMove(Packet00411d90 *packet,
             0 &&
         UAT(owner, 0x13bc, void *) == 0 && UAT(owner, 0x9db, u8) != 0x3c &&
         (capabilities & 0xffff7fff) == 0) {
-      AIScriptSetBaseScriptStateByName(UAT(object, 4, Unk006be0e0Proc *),
+      AIScriptSetBaseScriptStateByName(UAT(object, 4, AISCRIPTPROCESS_s *),
                                        "TakeOverJump");
       return 1;
     }
@@ -1488,7 +1484,7 @@ void FUN_004151c0(void *ent) {
               nuvec_s pos;
               nuvec_s mx;
               nuvec_s mn;
-              i32 out;
+              u16 out;
               pos.x = (UAT(a, 4, f32) + UAT(b, 4, f32)) * 0.5;
               pos.y = (UAT(a, 8, f32) + UAT(b, 8, f32)) * 0.5;
               pos.z = (UAT(a, 0xc, f32) + UAT(b, 0xc, f32)) * 0.5;
@@ -1498,26 +1494,26 @@ void FUN_004151c0(void *ent) {
               mx.x = 1000000000.0f;
               mx.y = (UAT(a, 0x20, f32) + UAT(b, 0x20, f32)) * 0.5;
               mx.z = 1000000000.0f;
-              if (Ledge_AttachPoint(0, ent, &pos.x, &mn.x, &mx.x, &out, 0, 0,
-                                    0) != 0 &&
+              if (Ledge_AttachPoint(0, (WORLDINFO_s *)ent, &pos, &mn, &mx, &out,
+                                    0, 0, 0) != 0 &&
                   RotDiff(UAT(e, 0x12, u16), out) < 0)
                 flag = 1;
               pos = UAT(b, 4, nuvec_s);
               mn.y = UAT(b, 0x18, f32);
               mx.y = UAT(b, 0x20, f32);
-              i32 r1 = Ledge_AttachPoint(0, ent, &pos.x, &mn.x, &mx.x, &out, 0,
-                                         0, 0);
+              LEDGE_s *r1 = Ledge_AttachPoint(0, (WORLDINFO_s *)ent, &pos, &mn,
+                                              &mx, &out, 0, 0, 0);
               pos = UAT(a, 4, nuvec_s);
               mn.y = UAT(a, 0x18, f32);
               mx.y = UAT(a, 0x20, f32);
-              i32 r2 = Ledge_AttachPoint(0, ent, &pos.x, &mn.x, &mx.x, &out, 0,
-                                         0, 0);
+              LEDGE_s *r2 = Ledge_AttachPoint(0, (WORLDINFO_s *)ent, &pos, &mn,
+                                              &mx, &out, 0, 0, 0);
               void *n = AIPathCnxHelperSys_AddHelper(
-                  (Unk5e2220Table *)UAT(ent, 0x4784, void *), (i32)e, 0xff, r1,
-                  2);
+                  (Unk5e2220Table *)UAT(ent, 0x4784, void *), (i32)e, 0xff,
+                  (i32)r1, 2);
               if (n != 0) {
                 UAT(n, 0xe, u8) = flag;
-                UAT(n, 8, i32) = r2;
+                UAT(n, 8, LEDGE_s *) = r2;
               }
             }
           }

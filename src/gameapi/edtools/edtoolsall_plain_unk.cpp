@@ -248,8 +248,6 @@ extern NUMTX *edgra_page_matrix_stack[8];
 
 #include "../../nu2api/numath/nutrig_unk.h"
 extern "C" f32 NuFsqrt(f32 f);
-u32 NuRandIntSeeded(u32 *seed);
-f32 NuRandFloatSeeded(u32 *seed);
 f32 *FUN_0067b920(f32 *out, void *pos);
 
 // from saga-pc gameapi/gameliball.cpp (edgraCalculatePage)

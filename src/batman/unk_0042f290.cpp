@@ -657,8 +657,6 @@ extern f32 g_unk00936d48;
 extern i16 g_unk00936408;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *g_unk0095f624;
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
 void Hint_SetComplete(i32 id);
 void SlowWeaponIn(GameObject_s *object);
 void FastWeaponIn(GameObject_s *obj, i32 force_sound);

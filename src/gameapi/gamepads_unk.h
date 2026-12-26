@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../nu2api/nu3d/nu3d_types.h"
+#include "../nu2api/nucore/nupad.h"
 
 struct nuvec_s;
 
@@ -26,7 +27,7 @@ typedef struct RUMBLE_PACKET_RESOURCE { // size 0x14
 // TCS layout, from saga-pc legoapi/characters/motion/move.h. The tag is the Mac
 // signatures' (GamePad_InputAngle).
 struct GAMEPAD_s {               // size 0x60
-  struct FRAME_PAD *bound_pad;   // 0x00
+  nupad_s *bound_pad;            // 0x00
   u32 buttons_held;              // 0x04
   u32 buttons_pressed;           // 0x08
   u32 left_held;                 // 0x0c

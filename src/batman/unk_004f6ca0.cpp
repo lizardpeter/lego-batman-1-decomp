@@ -11,8 +11,12 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
+#include "interactivedisplay.h"
+#include "shopcomputer.h"
+#include "worldmap.h"
 #include "leveldata_unk.h"
 #include <string.h>
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
@@ -22,11 +26,13 @@
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/parts_unk_api.h"
+#include "../gameapi/ripples_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_0058b6d0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -43,6 +49,7 @@
 #include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004f28c0_api.h"
+#include "pc/d3dCore.h"
 
 struct SpecialSlot {
   u32 v[3];
@@ -51,35 +58,6 @@ extern void *g_unk009ccedc;
 extern SpecialSlot g_unk009ccee0[2];
 extern char g_unk009440e8[2][0x20];
 
-struct SpecialE {
-  f32 f0, f1, f2, pad0c, f4, f5, f6, pad1c;
-  i32 i20;
-  f32 f24;
-  i32 i28, i2c, i30, i34, i38;
-  f32 f3c;
-  i32 i40;
-  char pad44[0xc];
-};
-struct WorldMapInfo {
-  u8 pad0[0x10 - 0x0];
-  SpecialE e[16]; // 0x10
-  u8 pad510[0x514 - 0x510];
-  f32 f514;           // 0x514
-  f32 f518;           // 0x518
-  f32 f51c;           // 0x51c
-  f32 f520;           // 0x520
-  f32 f524;           // 0x524
-  f32 pointer_radius; // 0x528
-  f32 f52c;           // 0x52c
-  f32 f530;           // 0x530
-  f32 f534;           // 0x534
-  f32 f538;           // 0x538
-  f32 f53c;           // 0x53c
-  f32 f540;           // 0x540
-  f32 f544;           // 0x544
-  u8 pad548[0x554 - 0x548];
-  WorldMapInfo();
-};
 extern f32 g_unk008515b0, g_unk00851108, g_unk0085d410, g_unk0085d418,
     g_unk0085d41c, g_unk00859ad4, g_unk00944260;
 
@@ -116,18 +94,10 @@ struct Unk_004f44c0_s {
 // FUNCTION: LEGOBATMAN 0x004f44c0
 void Unk_004f44c0_s::SetName(const char *src) { NuStrCpy(name, src); }
 
-struct Unk_004f44e0_s {
-  u8 unk_00[0x4];
-  i32 field_04; // 0x4
-  u8 unk_08[0x1c];
-  i32 field_24; // 0x24
-  Unk_004f44e0_s();
-};
-
 // FUNCTION: LEGOBATMAN 0x004f44e0
-Unk_004f44e0_s::Unk_004f44e0_s() {
-  field_04 = 0;
-  field_24 = 0;
+IconSlideMenu::IconSlideMenu() {
+  count = 0;
+  mode = 0;
 }
 
 struct Unk_004f44f0_s {
@@ -166,39 +136,39 @@ WorldMapInfo::WorldMapInfo() {
   f32 zero = 0.0f;
   f32 twenty = 20.0f;
   f32 one = 1.0f;
-  SpecialE *p = e;
+  WorldMapLocation *p = locations;
   i32 i = 15;
   do {
-    p->i20 = 0;
-    p->f2 = zero;
-    p->i28 = 0;
-    p->f1 = zero;
+    p->area = 0;
+    p->pos.z = zero;
+    p->type = 0;
+    p->pos.y = zero;
     p->i2c = -1;
-    p->f0 = zero;
-    p->i30 = 0;
-    p->f6 = zero;
-    p->i34 = 0;
-    p->f5 = zero;
-    p->i38 = -1;
-    p->f4 = zero;
-    p->i40 = 0;
+    p->pos.x = zero;
+    p->open = 0;
+    p->v10.z = zero;
+    p->complete = 0;
+    p->v10.y = zero;
+    p->id = -1;
+    p->v10.x = zero;
+    p->scaling = 0;
     p->f24 = twenty;
-    p->f3c = one;
+    p->scale = one;
     p++;
   } while (--i >= 0);
-  f518 = g_unk0085d41c;
-  f51c = g_unk0085d418;
-  f520 = g_unk00851108;
-  f524 = g_unk0085d410;
-  f514 = one;
+  zoom_playback_min = g_unk0085d41c;
+  zoom_playback_max = g_unk0085d418;
+  zoom_interactive_min = g_unk00851108;
+  zoom_interactive_max = g_unk0085d410;
+  map_aspect_ratio = one;
   pointer_radius = g_unk00944260;
-  f52c = g_unk00859ad4;
-  f530 = one;
-  f540 = one;
-  f534 = zero;
-  f538 = zero;
-  f53c = zero;
-  f544 = zero;
+  magnification = g_unk00859ad4;
+  colour_mainline.r = one;
+  colour_nextlocation.g = one;
+  colour_mainline.g = zero;
+  colour_mainline.b = zero;
+  colour_nextlocation.r = zero;
+  colour_nextlocation.b = zero;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f4650
@@ -357,7 +327,6 @@ struct Unk4f4ea0Cam {
 extern Unk4f4ea0Game *g_unk009c59cc;
 extern u32 g_unk0094c070;
 extern Unk4f4ea0Cam *pNuCam;
-extern f32 g_unk009d0f00;
 
 extern f32 g_unk00944148, g_unk0094414c;
 
@@ -387,7 +356,7 @@ void FUN_004f4ea0() {
       r = 1.6f;
       break;
     case 3:
-      r = g_unk009d0f00;
+      r = d3dCore.aspect2;
       break;
     case 0:
       r = 4.0f / 3.0f;
@@ -998,22 +967,8 @@ extern variptr_u things_buffer_end;
 
 typedef union variptr_u VARIPTR;
 union PartVariPtr;
-struct ripple_set_s;
-typedef struct ripple_set_s RIPPLE_SET;
 struct BTSys_s;
 struct AISYS_s;
-
-// The fields of NUMTL that LoadPerm1 writes.
-struct UnkMtl4f6230 {
-  u8 pad00[0x40];
-  u32 attribs;
-  u32 attribs2;
-  u8 pad48[0x54 - 0x48];
-  f32 diffuse_r, diffuse_g, diffuse_b;
-  u8 pad60[0x70 - 0x60];
-  f32 opacity;
-  i16 texture_id;
-};
 
 struct numtl_s;
 i32 rtlInitDynamic(VARIPTR *buffer, VARIPTR end, i32 max_lights);
@@ -1023,7 +978,6 @@ void Unk_SetGlobal_00560ba0(i32 v);
 void Unk_SetGlobal_0055fe60(i32 v);
 void edgraSetup(VARIPTR *buffer, VARIPTR *end, i32 clumps,
                 i32 individual_clumps, i32 units_per_clump);
-void NuMtlUpdate(numtl_s *mtl);
 extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d);
 void FUN_006e6fc0();
 void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end);
@@ -1032,8 +986,6 @@ int NuFileExists(char *name);
 struct APIDEBRISSYS_s;
 void FUN_005d8480(u32 *cursor, void *tex, char *path);
 void FUN_005ff920(char *name, VARIPTR *buffer, void **tex);
-void InitRipples(RIPPLE_SET **result, VARIPTR *buffer, VARIPTR *unused_end,
-                 i32 count);
 void FUN_00649e40(void *a, u32 *cursor, i32 *c);
 void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end);
 void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end);
@@ -1050,7 +1002,6 @@ void FloorTarget_Init(char *name, f32 period, char *name2, f32 period2,
                       f32 cycle);
 void FUN_00620950(char *path, void *buf, void *buf_end);
 void BackDrop_Init(char *path, VARIPTR *buffer, VARIPTR *end);
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 void edpartSetParticlePage(i32 page);
 struct NUGSCN;
 void PlayerItemTypeSys_LoadGlobal(char *file, nugscn_s *scene,
@@ -1065,9 +1016,9 @@ extern NUVEC g_unk029f3d50;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
 // GLOBAL: LEGOBATMAN 0x009cd0cc
-extern UnkMtl4f6230 *g_unk009cd0cc;
+extern NUMTL *g_unk009cd0cc;
 // GLOBAL: LEGOBATMAN 0x009f79d4
-extern UnkMtl4f6230 *g_unk009f79d4;
+extern NUMTL *g_unk009f79d4;
 // GLOBAL: LEGOBATMAN 0x009665e4
 extern i32 g_unk009665e4;
 // GLOBAL: LEGOBATMAN 0x009665e8
@@ -1076,8 +1027,6 @@ extern i32 g_unk009665e8;
 extern char *g_unk0093a4d0[];
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern i32 g_unk00ab057c;
-// GLOBAL: LEGOBATMAN 0x009c5b24
-extern RIPPLE_SET *g_unk009c5b24;
 // GLOBAL: LEGOBATMAN 0x009622f8
 extern i32 g_unk009622f8;
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -1115,20 +1064,24 @@ void LoadPerm1(void) {
   if (Grass_Available != 0)
     edgraSetup(&things_buffer, *(VARIPTR **)&things_buffer_end, 0x80, 0x10,
                0x20);
-  g_unk009cd0cc = (UnkMtl4f6230 *)NuMtlCreateEx(1, 10);
+  g_unk009cd0cc = NuMtlCreateEx(1, 10);
   g_unk009cd0cc->diffuse_b = 1.0f;
   g_unk009cd0cc->diffuse_g = 1.0f;
   g_unk009cd0cc->diffuse_r = 1.0f;
-  g_unk009cd0cc->attribs = (g_unk009cd0cc->attribs & ~0x1000u) | 0x2000u;
-  g_unk009cd0cc->attribs = (g_unk009cd0cc->attribs & ~0x8000u) | 0x4000u;
-  g_unk009cd0cc->attribs = (g_unk009cd0cc->attribs & ~0x20u) | 0x10u;
+  g_unk009cd0cc->attribs.word =
+      (g_unk009cd0cc->attribs.word & ~0x1000u) | 0x2000u;
+  g_unk009cd0cc->attribs.word =
+      (g_unk009cd0cc->attribs.word & ~0x8000u) | 0x4000u;
+  g_unk009cd0cc->attribs.word = (g_unk009cd0cc->attribs.word & ~0x20u) | 0x10u;
   g_unk009cd0cc->opacity = 0.999f;
-  g_unk009cd0cc->attribs = (g_unk009cd0cc->attribs & ~0xdu) | 2u;
-  g_unk009cd0cc->attribs = (g_unk009cd0cc->attribs & ~0x200u) | 0x100u;
-  g_unk009cd0cc->attribs = (g_unk009cd0cc->attribs & ~0x800u) | 0x400u;
-  g_unk009cd0cc->texture_id = g_unk009f79d4->texture_id;
-  g_unk009cd0cc->attribs2 = (g_unk009cd0cc->attribs2 & ~2u) | 1u;
-  NuMtlUpdate((numtl_s *)g_unk009cd0cc);
+  g_unk009cd0cc->attribs.word = (g_unk009cd0cc->attribs.word & ~0xdu) | 2u;
+  g_unk009cd0cc->attribs.word =
+      (g_unk009cd0cc->attribs.word & ~0x200u) | 0x100u;
+  g_unk009cd0cc->attribs.word =
+      (g_unk009cd0cc->attribs.word & ~0x800u) | 0x400u;
+  g_unk009cd0cc->tex_id = g_unk009f79d4->tex_id;
+  g_unk009cd0cc->attribs.word2 = (g_unk009cd0cc->attribs.word2 & ~2u) | 1u;
+  NuMtlUpdate(g_unk009cd0cc);
   NuLgtSetArcMat((i32)g_unk009cd0cc, 0.0f, 0.50390625f, 0.25f, 0.5625f);
   FUN_006e6fc0();
   ((void (*)(i32, variptr_u *, variptr_u *))InitParts)(0x40, &things_buffer,
@@ -1339,179 +1292,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 struct WORLDINFO_s;
 union variptr_u;
 
-// Mac: class VuVec (16 bytes, the display corners and axes).
-struct VuVec {
-  f32 x, y, z, w;
-  f32 LengthSq() const { return x * x + y * y + z * z; }
-  f32 Length() const { return NuFsqrt(LengthSq()); }
-};
-
-// Mac: WorldMapInfo (0x554 bytes on both), constructed in WorldMapBase.
-
-// Slot order from the PC vtable at 0x0085d75c; names of the inline ones from
-// the Mac emission order (ActivateLevel, GetDoesLevelLoadRender,
-// GetUsesStrobePattern, GetUsesWhiteNoise, GetUsesInterlacePattern,
-// GetUsesOverlayTexture, RenderWhenPaused, IsCameraTarget, IsInteractiveMode,
-// LoadSettings, GetTextScaleMultiplier, IsCameraTransitioning), which the PC
-// emission order follows.
-class InteractiveDisplay {
-public:
-  InteractiveDisplay();
-  char *Unk004f7000();
-  i32 Unk004f6d40() const;
-  f32 Unk005c6270() const;
-
-  virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end); // 0
-  virtual void InitializeLevel(WORLDINFO_s *world);                        // 1
-  virtual void ActivateLevel(WORLDINFO_s *world);                          // 2
-  virtual void DumpLevel(WORLDINFO_s *world);                              // 3
-  virtual i32 GetDoesLevelLoadRender() const;                              // 4
-  virtual const char *GetClassNameA() const;                               // 5
-  virtual i32 GetUsesStrobePattern() const;                                // 6
-  virtual i32 GetUsesWhiteNoise() const;                                   // 7
-  virtual i32 GetUsesInterlacePattern() const;                             // 8
-  virtual i32 GetUsesOverlayTexture() const;                               // 9
-  virtual void Vfn10();                                                    // 10
-  virtual void Vfn11();                                                    // 11
-  virtual i32 ShouldUpdate() const;                                        // 12
-  virtual i32 IsVisible() const;                                           // 13
-  virtual i32 RenderWhenPaused() const;                                    // 14
-  virtual i32 IsCameraTarget() const;                                      // 15
-  virtual i32 IsInteractiveMode() const;                                   // 16
-  virtual f32 GetDisplayAspectRatio() const;                               // 17
-  virtual void LoadSettings(char *name);                                   // 18
-  virtual f32 GetTextScaleMultiplier() const;                              // 19
-  virtual void Vfn20();                                                    // 20
-  virtual i32 IsCameraTransitioning() const;                               // 21
-
-  u8 pad004[0x10 - 4];
-  char level_name[0x40];      // 0x010
-  char transition_name[0x40]; // 0x050
-  u8 pad090[0x1c0 - 0x90];
-  VuVec v1c0; // 0x1c0
-  VuVec v1d0; // 0x1d0
-  u8 pad1e0[0x220 - 0x1e0];
-  f32 f220; // 0x220
-  u8 pad224[0x228 - 0x224];
-  i32 i228; // 0x228
-  u8 pad22c[0x230 - 0x22c];
-  i32 i230; // 0x230
-  f32 f234; // 0x234
-  u8 pad238[0x338 - 0x238];
-  f32 transition; // 0x338
-};
-
-// vtable 0x0085d7e4: overrides slots 8 and 16, adds 22..24.
-class WorldMapBase : public InteractiveDisplay {
-public:
-  WorldMapBase();
-  virtual const char *GetClassNameA() const;
-  virtual i32 GetUsesInterlacePattern() const;
-  virtual i32 IsInteractiveMode() const;
-  virtual char *GetPointerSpecialName(WORLDINFO_s *world, i32 pointer) const;
-  virtual f32 GetPointerRadiusWithMaxScale() const;
-  virtual f32 GetPointerRadiusWithScale() const;
-
-  f32 Unk004f6fb0() const;
-  i32 Unk004f7070() const;
-
-  u8 pad33c[0x340 - 0x33c];
-  i32 i340; // 0x340
-  i32 i344; // 0x344
-  i32 mode; // 0x348, 1 = interactive, 2 = playback
-  u8 pad34c[0x360 - 0x34c];
-  WorldMapInfo info; // 0x360
-  f32 f8b4;          // 0x8b4
-};
-
-// vtable 0x0085d874.
-class WorldMap : public WorldMapBase {
-public:
-  WorldMap();
-  virtual i32 GetDoesLevelLoadRender() const;
-  virtual const char *GetClassNameA() const;
-  virtual i32 GetUsesInterlacePattern() const;
-  virtual i32 GetUsesOverlayTexture() const;
-  virtual i32 GetUsesWhiteNoise() const;
-  virtual i32 IsCameraTransitioning() const;
-  virtual i32 IsCameraTarget() const;
-  virtual f32 GetPointerRadiusWithMaxScale() const;
-  virtual f32 GetPointerRadiusWithScale() const;
-  virtual f32 GetTextScaleMultiplier() const;
-  virtual i32 IsVisible() const;
-
-  u8 pad8b8[0x984 - 0x8b8];
-  f32 pointer_scale; // 0x984
-  u8 pad988[0x990 - 0x988];
-  i32 i990; // 0x990
-};
-
-// vtable 0x0085d96c.
-class SecurityCamera : public InteractiveDisplay {
-public:
-  SecurityCamera();
-  virtual const char *GetClassNameA() const;
-  virtual i32 GetUsesInterlacePattern() const;
-  virtual i32 GetUsesOverlayTexture() const;
-  virtual i32 GetUsesWhiteNoise() const;
-  virtual i32 IsCameraTarget() const;
-  virtual i32 RenderWhenPaused() const;
-
-  enum SecurityCameraType {};
-  void InitializePerm(SecurityCameraType type, variptr_u *buf, variptr_u *end);
-  u8 pad33c[0x3ec - 0x33c];
-  i32 kind; // 0x3ec
-};
-
-// vtable 0x0085d8f4: Mac inline order IsVillainMode, IsInteractiveMode,
-// GetClassNameA, GetUsesWhiteNoise, GetUsesInterlacePattern,
-// GetUsesOverlayTexture, (GetHighlightedMenuItemId), RenderWhenPaused,
-// IsCameraTransitioning.
-// Seven of these from 0x390; one plus six is what the ctor's code needs.
-struct ShopSlot_004f7210 {
-  i32 a;
-  u8 pad04[0x20 - 4];
-  i32 b;
-  u8 pad24[4];
-  ShopSlot_004f7210() {
-    a = 0;
-    b = 0;
-  }
-};
-class ShopComputer : public InteractiveDisplay {
-public:
-  ShopComputer();
-  virtual const char *GetClassNameA() const;
-  virtual i32 GetUsesWhiteNoise() const;
-  virtual i32 GetUsesInterlacePattern() const;
-  virtual i32 GetUsesOverlayTexture() const;
-  virtual i32 RenderWhenPaused() const;
-  virtual i32 IsInteractiveMode() const;
-  virtual i32 IsCameraTransitioning() const;
-  virtual i32 IsVillainMode() const; // 22
-
-  u8 pad33c[0x340 - 0x33c];
-  i32 villain_mode; // 0x340
-  u8 pad344[0x390 - 0x344];
-  ShopSlot_004f7210 s0;
-  ShopSlot_004f7210 slot[6];
-};
-
 i32 GetMenuID();
-
-// GLOBAL: LEGOBATMAN 0x009cf570
-extern i32 g_unk009cf570; // security camera type the camera follows
-
-// vtable 0x0085d9f4: overrides slots 12 (ShouldUpdate) and 13 (IsVisible);
-// the bodies are identical, the base vtable fixes which is which.
-class LightFlickerOverlay : public InteractiveDisplay {
-public:
-  LightFlickerOverlay();
-  i32 Unk004f74d0() const;
-  virtual const char *GetClassNameA() const;
-  virtual i32 IsVisible() const;
-  virtual i32 ShouldUpdate() const;
-};
 
 // Raw view of WORLD->area (0x130) and its flags byte (0x7c).
 struct LFO_AREADATA {
@@ -1531,7 +1312,7 @@ InteractiveDisplay::InteractiveDisplay() {
   NuStrCpy(level_name, "");
   memset(transition_name, 0, sizeof(transition_name));
   f234 = 0.0f;
-  i230 = 0;
+  reverse_direction = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f6c80
@@ -1575,7 +1356,9 @@ i32 InteractiveDisplay::Unk004f6d40() const { return i228; }
 
 // FUNCTION: LEGOBATMAN 0x004f6d50
 f32 InteractiveDisplay::GetDisplayAspectRatio() const {
-  return v1d0.LengthSq() != 0.0f ? v1c0.Length() / v1d0.Length() : 1.0f;
+  return ((const VuVec *)v1d0)->LengthSq() != 0.0f
+             ? ((const VuVec *)v1c0)->Length() / ((const VuVec *)v1d0)->Length()
+             : 1.0f;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f6e60
@@ -1601,8 +1384,8 @@ i32 InteractiveDisplay::ShouldUpdate() const {
 // FUNCTION: LEGOBATMAN 0x004f6ee0
 WorldMapBase::WorldMapBase() {
   f8b4 = 0.0f;
-  i344 = -1;
-  i340 = 0;
+  episode_id = -1;
+  active = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f6f70
@@ -1722,7 +1505,7 @@ i32 ShopComputer::IsVillainMode() const { return villain_mode; }
 
 // FUNCTION: LEGOBATMAN 0x004f72f0
 i32 ShopComputer::IsInteractiveMode() const {
-  if (GetMenuID() == 13 && Unk005c6270() < 3.0f)
+  if (GetMenuID() == 13 && GetMinPlayerDistance() < 3.0f)
     return 1;
   return 0;
 }
@@ -1761,7 +1544,7 @@ i32 SecurityCamera::GetUsesOverlayTexture() const { return 1; }
 i32 SecurityCamera::GetUsesWhiteNoise() const { return 1; }
 
 // FUNCTION: LEGOBATMAN 0x004f7430
-i32 SecurityCamera::IsCameraTarget() const { return g_unk009cf570 == kind; }
+i32 SecurityCamera::IsCameraTarget() const { return m_focusCameraType == kind; }
 
 // FUNCTION: LEGOBATMAN 0x004f7450
 i32 SecurityCamera::RenderWhenPaused() const { return 1; }
@@ -1816,11 +1599,6 @@ void Unk_InlineUser_2_unk_004f6ca0(f32 *v, f32 a, i32 i) {
 inline void *operator new(size_t, void *p) { return p; }
 #define PERMPTR (*(u32 *)&things_buffer)
 #define PERMALIGN (PERMPTR = (PERMPTR + 15) & ~15u)
-class InteractiveDisplayManager {
-public:
-  static void InitializePerm(variptr_u *buf, variptr_u *end);
-  static void AddDisplay(InteractiveDisplay *display);
-};
 
 // FUNCTION: LEGOBATMAN 0x004f7560
 void LoadPerm2(void) {
@@ -1833,7 +1611,7 @@ void LoadPerm2(void) {
   for (i = 0; i < 6; i++) {
     PERMALIGN;
     maps[i] = new ((void *)PERMPTR) WorldMap();
-    PERMPTR += 0x9f0;
+    PERMPTR += sizeof(WorldMap);
   }
   maps[0]->InitializePerm(
       "stuff\\interactivedisplay\\worldmap\\worldmap_hero1.txt", &things_buffer,
@@ -1858,7 +1636,7 @@ void LoadPerm2(void) {
   for (i = 0; i < 2; i++) {
     PERMALIGN;
     shops[i] = new ((void *)PERMPTR) ShopComputer();
-    PERMPTR += 0x520;
+    PERMPTR += sizeof(ShopComputer);
   }
   shops[0]->InitializePerm(
       "stuff\\interactivedisplay\\shopcomputer\\shopcomputer_hero.txt",
@@ -1871,17 +1649,17 @@ void LoadPerm2(void) {
   for (i = 0; i < 2; i++) {
     PERMALIGN;
     cams[i] = new ((void *)PERMPTR) SecurityCamera();
-    PERMPTR += 0x410;
+    PERMPTR += sizeof(SecurityCamera);
   }
-  cams[0]->InitializePerm((SecurityCamera::SecurityCameraType)1, &things_buffer,
+  cams[0]->InitializePerm(SecurityCamera::Hologram, &things_buffer,
                           &things_buffer_end);
-  cams[1]->InitializePerm((SecurityCamera::SecurityCameraType)2, &things_buffer,
+  cams[1]->InitializePerm(SecurityCamera::Projector, &things_buffer,
                           &things_buffer_end);
   for (i = 0; i < 2; i++)
     InteractiveDisplayManager::AddDisplay(cams[i]);
   PERMALIGN;
   flicker = new ((void *)PERMPTR) LightFlickerOverlay();
-  PERMPTR += 0x360;
+  PERMPTR += sizeof(LightFlickerOverlay);
   flicker->InitializePerm("", &things_buffer, &things_buffer_end);
   InteractiveDisplayManager::AddDisplay(flicker);
 }

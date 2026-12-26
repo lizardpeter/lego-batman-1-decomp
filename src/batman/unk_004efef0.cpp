@@ -523,7 +523,7 @@ static void Signal_ResetAnim(SignalAnimView *signal) {
 
 extern f32 g_unk00851344;
 
-extern "C" f32 FRAMETIME;
+extern f32 FRAMETIME;
 extern char *g_unk00ab3960[8];
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 

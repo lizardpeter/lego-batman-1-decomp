@@ -24,6 +24,7 @@
 #include "../nu2api/gamelib/crc_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
@@ -258,8 +259,6 @@ static f32 NuFabs(f32 f);
 static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x005a2a10
 static f32 NuCosApprox(i32 angle);
-
-typedef struct nupad_s nupad_s;
 
 #include "gamepads_unk.h"
 
@@ -1118,11 +1117,6 @@ extern i32 BeenAttacked;
 // FUNCTION: LEGOBATMAN 0x005a0770
 void NewAreaMusicChanges(void) { BeenAttacked = 0; }
 
-__declspec(noinline) void GameCam_NewShake(GAMECAMERA_s *camera, float amount,
-                                           float duration, float speed);
-__declspec(noinline) void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
-__declspec(noinline) void NewRumbleAllPlayers(float strength, float duration,
-                                              i32 frames, i32);
 struct FSGame {
   u8 pad0[0x13c];
   u32 flags13c;
@@ -1333,8 +1327,8 @@ void Unk_InlineUser_005a1670(const NUVEC *direction, const NUVEC4 *intensity) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a1fb0
-void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
-                      float speed) {
+__declspec(noinline) void GameCam_NewShake(GAMECAMERA_s *camera, float amount,
+                                           float duration, float speed) {
   if (camera == 0) {
     camera = GameCam;
   }
@@ -1417,13 +1411,14 @@ void NewBuzz(nupad_s *pad, float duration, i32) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a2d90
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32) {
+__declspec(noinline) void NewBuzzFrames(nupad_s *pad, i32 frames, i32) {
   if (pad != 0)
     NuSoundAddRumble(pad, (f32)frames / DEFAULTFPS, 0, 0.0f, 0.0f);
 }
 
 // FUNCTION: LEGOBATMAN 0x005a2dd0
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32) {
+__declspec(noinline) void NewRumbleAllPlayers(float strength, float duration,
+                                              i32 frames, i32) {
   if (frames > 0) {
     f32 frame_duration = (f32)frames / DEFAULTFPS;
     if (frame_duration > duration)
@@ -1432,8 +1427,8 @@ void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32) {
   for (i32 i = 0; i < 8; i++) {
     GameObject_s *object = Player[i];
     if (object != 0 && (object->flags_low & 0x80)) {
-      if ((nupad_s *)object->pad_gamepad->bound_pad != 0) {
-        NuSoundAddRumble((nupad_s *)object->pad_gamepad->bound_pad, duration,
+      if (object->pad_gamepad->bound_pad != 0) {
+        NuSoundAddRumble(object->pad_gamepad->bound_pad, duration,
                          (i32)(strength * 255.0f), 0.0f, strength);
       }
     }
@@ -1446,8 +1441,8 @@ extern TIMER_s GameTimer;
 // FUNCTION: LEGOBATMAN 0x005a2e70
 void PlayerRumblePulse(GameObject_s *object) {
   if (object != 0 && (object->flags_low & 0x80)) {
-    NewRumble((nupad_s *)object->pad_gamepad->bound_pad, 1.0f, 0);
-    nupad_s *pad = (nupad_s *)object->pad_gamepad->bound_pad;
+    NewRumble(object->pad_gamepad->bound_pad, 1.0f, 0);
+    nupad_s *pad = object->pad_gamepad->bound_pad;
     if (pad != 0) {
       NuSoundAddRumble(pad, 0.1f, 0, 0.0f, 0.0f);
     }
@@ -1457,8 +1452,8 @@ void PlayerRumblePulse(GameObject_s *object) {
 // FUNCTION: LEGOBATMAN 0x005a2ed0
 void KillRumble(GameObject_s *object) {
   if (object != 0 && (object->flags_low & 0x80)) {
-    NewRumble((nupad_s *)object->pad_gamepad->bound_pad, 0.5f, 0);
-    nupad_s *pad = (nupad_s *)object->pad_gamepad->bound_pad;
+    NewRumble(object->pad_gamepad->bound_pad, 0.5f, 0);
+    nupad_s *pad = object->pad_gamepad->bound_pad;
     if (pad != 0) {
       NuSoundAddRumble(pad, 2.0 / DEFAULTFPS, 0, 0.0f, 0.0f);
     }
@@ -1468,8 +1463,8 @@ void KillRumble(GameObject_s *object) {
 // FUNCTION: LEGOBATMAN 0x005a2f40
 void HitRumble(GameObject_s *object) {
   if (object != 0 && (object->flags_low & 0x80)) {
-    NewRumble((nupad_s *)object->pad_gamepad->bound_pad, 0.25f, 0);
-    nupad_s *pad = (nupad_s *)object->pad_gamepad->bound_pad;
+    NewRumble(object->pad_gamepad->bound_pad, 0.25f, 0);
+    nupad_s *pad = object->pad_gamepad->bound_pad;
     if (pad != 0) {
       NuSoundAddRumble(pad, 1.0f / DEFAULTFPS, 0, 0.0f, 0.0f);
     }
@@ -1479,8 +1474,8 @@ void HitRumble(GameObject_s *object) {
 // FUNCTION: LEGOBATMAN 0x005a2fb0
 void TakeHitRumble(GameObject_s *object) {
   if (object != 0 && (object->flags_low & 0x80)) {
-    NewRumble((nupad_s *)object->pad_gamepad->bound_pad, 0.5f, 0);
-    nupad_s *pad = (nupad_s *)object->pad_gamepad->bound_pad;
+    NewRumble(object->pad_gamepad->bound_pad, 0.5f, 0);
+    nupad_s *pad = object->pad_gamepad->bound_pad;
     if (pad != 0) {
       NuSoundAddRumble(pad, 1.0f / DEFAULTFPS, 0, 0.0f, 0.0f);
     }
@@ -1502,7 +1497,7 @@ void ConstantRumble(GameObject_s *object, float strength, float phase) {
   strength = weight * strength;
   if (object != 0) {
     if (object->flags_low & 0x80)
-      NewRumble((nupad_s *)object->pad_gamepad->bound_pad, strength, 0);
+      NewRumble(object->pad_gamepad->bound_pad, strength, 0);
   } else {
     NewRumbleAllPlayers(strength, 0.0f, 0, 0);
   }
@@ -1612,13 +1607,12 @@ struct PadPlayerView {
   u8 pad0[0x1fc];
   u8 flags1fc;
 };
-i32 GamePadReadBackend(struct FRAME_PAD *pad, i32 ignored);
 // GLOBAL: LEGOBATMAN 0x00ab3988
 extern i32 g_unk00ab3988;
 // GLOBAL: LEGOBATMAN 0x00aca8c0
 extern LEVELDATA_s *g_unk00aca8c0;
 // GLOBAL: LEGOBATMAN 0x00a97ba4
-extern FRAME_PAD *g_unk00a97ba4;
+extern nupad_s *g_unk00a97ba4;
 // GLOBAL: LEGOBATMAN 0x0095f724
 extern u32 g_unk0095f724;
 // GLOBAL: LEGOBATMAN 0x0095f740
@@ -1647,7 +1641,7 @@ i32 Unk_005a3280(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x005a3290
 i32 ReadPad(i32 port) {
   GAMEPAD_s *gamepad = &GamePad[port];
-  FRAME_PAD *pad = gamepad->bound_pad;
+  nupad_s *pad = gamepad->bound_pad;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   i32 mode;
   f32 axis_x;
@@ -1767,7 +1761,6 @@ struct DoInputMenu {
   u8 pad2[0xe0 - 2];
 };
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
-int NuPadGetPort(int i);
 i32 NuKeyboard_db(i32 key);
 void RestoreOptions(void);
 // GLOBAL: LEGOBATMAN 0x00acb714
@@ -1826,7 +1819,7 @@ void DoInput(WORLDINFO_s *world) {
   changed = PlayersDropInOut();
   for (index = 0; index < 2; ++index) {
     DoInputPlayer *player = (DoInputPlayer *)Player[index];
-    FRAME_PAD *pad = GamePad[index].bound_pad;
+    nupad_s *pad = GamePad[index].bound_pad;
     if (g_unk00acb714 == 0 && (g_unk00ab39dc == -1 || g_unk00acb7a4 == 0) &&
         MiniCutCam == 0) {
       if (world != 0 && (world->current_level == g_unk00aca8a8 ||

@@ -846,9 +846,6 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 struct GAMECAMERA_s;
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 extra);
-void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -2951,10 +2948,7 @@ struct Unk675ab0Obj;
 int FUN_00675ab0(Unk675ab0Obj *obj, void **out, int *flags, f32 *vals,
                  int count);
 void Hint_SetComplete(i32 id);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 extra);
 void GameCam_HitJudder(void);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 
 // GLOBAL: LEGOBATMAN 0x0096110c
 extern i32 g_unk0096110c;

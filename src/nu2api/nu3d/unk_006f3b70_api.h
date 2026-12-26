@@ -16,10 +16,10 @@ struct Unk006f16d0Cursor;
 struct Unk006f16d0Item;
 struct Unk006f1c80Obj;
 struct Unk006f4920Arg;
-struct Unk006f4a80Tex;
-struct Unk006fa630Src;
+struct nueffecttex_s;
 struct Unk6f0f50Arg;
 struct nucamera_s;
+struct numtl_s;
 struct numtx_s;
 struct nuvec4_s;
 struct nuvec_s;
@@ -27,6 +27,9 @@ struct nuvec_s;
 #ifdef __cplusplus
 extern "C" {
 #endif
+struct nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
+                                          i32 format, i32 usage);
+void NuMtlCreatePS(struct numtl_s *mtl, i32 is_3d);
 void NuDisplayListAddMaterialState(void *state, u32 value);
 void NuCameraSet(struct nucamera_s *a);
 i32 NuCameraClipTestExtents(struct nuvec_s *min, struct nuvec_s *max,
@@ -43,6 +46,18 @@ struct Unk006f16d0Cursor *NuDisplayListLinkItems(struct Unk006f16d0Item *item,
 #endif
 
 #ifdef __cplusplus
+struct nueffecttex_s *Unk006f38d0(u32 div, i32 levels);
+struct nueffecttex_s *Unk006f3990(u32 div, i32 levels, i32 usage);
+struct DebrisPartHeader;
+struct DebrisChunk;
+struct DebrisMaterial;
+struct PartPacket_s;
+void AddParticleGroupToDisplayList(PartPacket_s *group);
+void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk,
+                      DebrisMaterial *material, f32 time, numtx_s *matrix,
+                      i32 particle_type, f32 unused_a, f32 unused_b,
+                      f32 unused_c, f32 near_clip);
+i32 FUN_006f3f00(void);
 void NuPrimFlushCount(void);
 void NuPrimFlushCount2(void);
 void NuRndrRoundDownTo24(u32 *, i32);
@@ -62,7 +77,7 @@ void Unk_006f1b00(void *);
 i32 Unk_006f1b10(i32 a, i32 b, i32);
 void Unk_006f1b50(void *);
 bool FUN_006f4920(struct Unk006f4920Arg *arg, void *b, void *c, bool d);
-void FUN_006f4a80(struct Unk006f4a80Tex *color, struct Unk006f4a80Tex *depth,
+void FUN_006f4a80(struct nueffecttex_s *color, struct nueffecttex_s *depth,
                   u32 level);
 void FUN_006f5b20(u32 primitive_type, u32 vertex_format,
                   struct PrimMtl *material);
@@ -70,7 +85,8 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format,
                   struct PrimMtl *material, struct DLMtx *world_matrix);
 void FUN_006fa4a0(struct Pair8B *first, struct Pair8B *last,
                   const struct Pair8B *value);
-i32 FUN_006fa630(struct Unk006fa630Src *src);
+nueffecttex_s *FUN_006f3890(i32 tex_id);
+i32 FUN_006fa630(struct nueffecttex_s *src);
 void Unk_006f11e0(f32, f32, i32);
 void NuSetInnerClamped(struct Unk006f1c80Obj *obj, i32, f32 v);
 #endif

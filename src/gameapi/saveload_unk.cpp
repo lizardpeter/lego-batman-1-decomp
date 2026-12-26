@@ -12,6 +12,8 @@
 
 #include "../batman/unk_0051e910_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/numtl.h"
+#include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -20,8 +22,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "menu_unk_api.h"
-
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
+#include "../batman/pc/d3dCore.h"
 
 // GLOBAL: LEGOBATMAN 0x0099efd0
 extern i32 SAVESLOTS;
@@ -1064,21 +1065,7 @@ void Text3DEx2(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
   }
 }
 
-struct MSGMTL_s {
-  u8 pad0[0x40];
-  u32 b0 : 4;
-  u32 b4 : 2;
-  u32 b6 : 2;
-  u32 b8 : 2;
-  u32 b10 : 2;
-  u32 b12 : 2;
-  u32 b14 : 2;
-  u32 b16 : 2;
-  u32 b18 : 1;
-};
-MSGMTL_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(struct numtl_s *mtl);
-extern MSGMTL_s *MessageMtl;
+extern NUMTL *MessageMtl;
 extern i32 MessageMtlInit;
 
 #define NULANGUAGE_JAPANESE 0
@@ -1250,14 +1237,14 @@ i32 FindNearestBreak(u8 *text, i32 index) {
 // FUNCTION: LEGOBATMAN 0x006c3500
 void MessageBoxInitMtl(void) {
   MessageMtl = NuMtlCreate(1);
-  MessageMtl->b14 = 3;
-  MessageMtl->b4 = 1;
-  MessageMtl->b16 = 2;
-  MessageMtl->b8 = 1;
-  MessageMtl->b10 = 1;
-  MessageMtl->b18 = 1;
-  MessageMtl->b0 = 1;
-  NuMtlUpdate((struct numtl_s *)MessageMtl);
+  MessageMtl->attribs.z_mode = 3;
+  MessageMtl->attribs.filter_mode = 1;
+  MessageMtl->attribs.lighting = 2;
+  MessageMtl->attribs.u_address = 1;
+  MessageMtl->attribs.v_address = 1;
+  MessageMtl->attribs.vertex_colour = 1;
+  MessageMtl->attribs.alpha_mode = 1;
+  NuMtlUpdate(MessageMtl);
   MessageMtlInit = 1;
 }
 
@@ -1294,7 +1281,7 @@ void DrawMessageBox(i32 unused, f32 x, f32 y, f32 width, f32 height) {
   screen_x = -(box_width / 2) - (i32)((x + 1.0f) * g_unk00851018 * -10240.0);
   screen_y = -(box_height / 2) - (i32)((y + 1.0f) * g_unk00851018 * -3584.0);
   NuRndrRect2di(screen_x, screen_y, box_width, box_height, 0x80808080,
-                (numtl_s *)MessageMtl);
+                MessageMtl);
   DRAW_MESSAGE_EDGE(screen_x - 30, screen_y, 60, box_height, 0.0f, 0.0f, 0.0f,
                     1.0f, 0x808080, 0x80808080, 0x808080, 0x80808080);
   DRAW_MESSAGE_EDGE(screen_x + box_width, screen_y, 60, box_height, 1.0f, 0.0f,
@@ -1658,7 +1645,6 @@ void FUN_006c3f10(Fnt006c3f10 *dst, Fnt006c3f10 *src) {
 }
 
 extern "C" char *PcInput_GetInputName(int pad, int ctrl, int a3, int a4);
-int NuPadGetPort(int i);
 extern char g_getbutton_buf[];
 
 // GLOBAL: LEGOBATMAN 0x00851479
@@ -1718,24 +1704,6 @@ extern u8 g_unk0094c0bb;
 // GLOBAL: LEGOBATMAN 0x0094c0bc
 extern u8 g_unk0094c0bc;
 
-struct CD3DCore {
-  bool HaveVideoChangesPending();
-  void FUN_0052a890();
-  void FUN_0052a9a0();
-  void FUN_0052aab0();
-  void FUN_0052ab20();
-  void FUN_0052ab90();
-  void SetNextDisplayMode(unsigned int width, unsigned int height,
-                          unsigned int depth);
-  void BuildDeviceFromResolution(i32 reposition);
-  void FUN_0052e230();
-};
-struct PC_DEVICE_BACKEND : CD3DCore {
-  bool SupportsMultisample(i32 type);
-};
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern PC_DEVICE_BACKEND g_unk009d08d0;
-
 // The video options being edited by the menu.
 struct Unk6befa0 {
   i32 f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24;
@@ -1750,10 +1718,6 @@ extern Unk6befa0 g_unk00ad7294;
 extern i32 MENUSFX_MENUMOVE;
 // GLOBAL: LEGOBATMAN 0x0099e39c
 extern i32 MENUSFX_MENUNOENTRY;
-// GLOBAL: LEGOBATMAN 0x009d0f3c
-extern u8 g_unk009d0f3c;
-// GLOBAL: LEGOBATMAN 0x009d0f40
-extern i32 g_unk009d0f40;
 // GLOBAL: LEGOBATMAN 0x0094c096
 extern u8 g_unk0094c096;
 // GLOBAL: LEGOBATMAN 0x0094c099
@@ -1801,15 +1765,14 @@ void FUN_006c4140(bool confirmed) {
     g_unk0094c0c0 = d;
     g_unk00ad7294.Fill();
     g_unk00ad7294.f18 = c;
-    g_unk009d08d0.SetNextDisplayMode(g_unk0094c04c, g_unk0094c050,
-                                     g_unk0094c064);
-    g_unk009d0f3c = g_unk0094c068;
-    g_unk009d0f40 = g_unk0094c06c;
+    d3dCore.SetNextDisplayMode(g_unk0094c04c, g_unk0094c050, g_unk0094c064);
+    d3dCore.next_vsync = g_unk0094c068;
+    d3dCore.next_multisample = g_unk0094c06c;
   }
-  if (g_unk009d08d0.HaveVideoChangesPending()) {
+  if (d3dCore.HaveVideoChangesPending()) {
     MenuSFX = g_unk0099e394;
     g_unk00ad7294.Apply();
-    g_unk009d08d0.BuildDeviceFromResolution(1);
+    d3dCore.BuildDeviceFromResolution(1);
     BackupMenu();
     NewMenuBatte(0x403, 0, -1);
   } else if (g_unk00ad7294.Differs()) {
@@ -1827,7 +1790,7 @@ void FUN_006c4140(bool confirmed) {
 }
 
 static inline void MenuCancelVideo(void) {
-  g_unk009d08d0.FUN_0052ab90();
+  d3dCore.FUN_0052ab90();
   g_unk00ad7294.Fill();
   MenuSFX = MENUSFX_MENUBACK;
   BackupMenu();
@@ -1846,25 +1809,25 @@ void Unk_006c42c0(MENU *menu) {
   case 0:
     if (menu->right_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      g_unk009d08d0.FUN_0052a890();
+      d3dCore.FUN_0052a890();
     } else if (menu->left_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      g_unk009d08d0.FUN_0052a9a0();
+      d3dCore.FUN_0052a9a0();
     }
     break;
   case 1:
     if (menu->right_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      g_unk009d08d0.FUN_0052aab0();
+      d3dCore.FUN_0052aab0();
     } else if (menu->left_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      g_unk009d08d0.FUN_0052ab20();
+      d3dCore.FUN_0052ab20();
     }
     break;
   case 2:
     if (menu->right_pressed != 0 || menu->left_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      g_unk009d0f3c = g_unk009d0f3c == 0;
+      d3dCore.next_vsync = d3dCore.next_vsync == 0;
     }
     break;
   case 3:
@@ -1926,13 +1889,13 @@ void Unk_006c44b0(MENU *menu) {
         } else {
           MenuSFX = MENUSFX_MENUMOVE;
           g_unk00ad7294.f20 = g_unk00ad7294.f20 == 0;
-          g_unk009d0f40 = 0;
+          d3dCore.next_multisample = 0;
         }
       } else if (!(u8)MenuCanChangeMultisample()) {
         MenuSFX = MENUSFX_MENUNOENTRY;
       } else {
         MenuSFX = MENUSFX_MENUMOVE;
-        i32 index = g_unk009d0f40;
+        i32 index = d3dCore.next_multisample;
         if (menu->left_pressed != 0) {
           --index;
         } else {
@@ -1943,12 +1906,12 @@ void Unk_006c44b0(MENU *menu) {
         } else if (index >= 5) {
           index = 0;
         }
-        while (!g_unk009d08d0.SupportsMultisample(index)) {
+        while (!d3dCore.SupportsMultisample(index)) {
           if (++index >= 5) {
             index = 0;
           }
         }
-        g_unk009d0f40 = index;
+        d3dCore.next_multisample = index;
       }
     }
     break;
@@ -2026,7 +1989,7 @@ void Unk_006c4710(MENU *menu) {
   }
   if ((menu->selected_row == 1 && menu->confirm_pressed != 0) ||
       menu->menu_time >= MenuVideoConfirmDuration) {
-    g_unk009d08d0.FUN_0052e230();
+    d3dCore.FUN_0052e230();
     g_unk00ad7294.Fill();
     MenuSFX = MENUSFX_MENUBACK;
     BackupMenu();
@@ -3608,30 +3571,20 @@ static inline const char *MenuSettingsString(i32 index) {
   return g_pcStringTable[index];
 }
 
-struct DisplayMode006c80d0 {
-  i32 width;
-  i32 height;
-  i32 refresh_rate;
-  i32 fc;
-};
-// GLOBAL: LEGOBATMAN 0x009d0eec
-extern DisplayMode006c80d0 *g_unk009d0eec;
-// GLOBAL: LEGOBATMAN 0x009d0f38
-extern i32 g_unk009d0f38;
 // GLOBAL: LEGOBATMAN 0x00ad7300
 extern f32 g_unk00ad7300;
 
 // FUNCTION: LEGOBATMAN 0x006c80d0
 extern "C" void MenuPCVideoSettingsDraw(MENU *menu) {
   char text[256];
-  DisplayMode006c80d0 *mode = &g_unk009d0eec[g_unk009d0f38];
-  NuSPrintf(text, "%s: %d x %d", MenuSettingsString(19), mode->width,
-            mode->height);
+  D3DDISPLAYMODE *mode = &d3dCore.modes[d3dCore.next_mode];
+  NuSPrintf(text, "%s: %d x %d", MenuSettingsString(19), mode->Width,
+            mode->Height);
   _DrawMenuEntryEx(menu, text, (u8)MenuA);
-  NuSPrintf(text, "%s: %dHz", MenuSettingsString(20), mode->refresh_rate);
+  NuSPrintf(text, "%s: %dHz", MenuSettingsString(20), mode->RefreshRate);
   _DrawMenuEntryEx(menu, text, (u8)MenuA);
   const char *value;
-  if (g_unk009d0f3c) {
+  if (d3dCore.next_vsync) {
     value = MenuSettingsString(15);
   } else {
     value = MenuSettingsString(16);
@@ -3673,7 +3626,7 @@ extern "C" void MenuPCVideoSettingsDraw(MENU *menu) {
   NuSPrintf(text, "%s: %s", MenuSettingsString(23), value);
   _DrawMenuEntryEx(menu, text,
                    (u8)((g_unk0094c0bd ? 255 : 64) * g_unk00ad7300));
-  if (!g_unk009d08d0.HaveVideoChangesPending() && !g_unk00ad7294.Differs()) {
+  if (!d3dCore.HaveVideoChangesPending() && !g_unk00ad7294.Differs()) {
     NuSPrintf(text, "%s", MenuSettingsString(10));
     _DrawMenuEntryEx(menu, text, (u8)MenuA);
   } else {
@@ -3688,7 +3641,7 @@ extern "C" void MenuPCVideoSettingsDraw(MENU *menu) {
 extern i32 g_shadowMethod;
 
 static inline bool MenuShadowsChangeable(void) {
-  return g_unk009d0f40 == 0 || g_shadowMethod == 1;
+  return d3dCore.next_multisample == 0 || g_shadowMethod == 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006c8510
@@ -3696,7 +3649,7 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
   char text[256];
   const char *value;
   if (g_unk0094c0bb) {
-    if (g_unk009d0f40 == 6) {
+    if (d3dCore.next_multisample == 6) {
       value = MenuSettingsString(31);
       NuSPrintf(text, "%s: %s", MenuSettingsString(30), value);
     } else if (g_unk00ad7294.f20) {
@@ -3708,7 +3661,7 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
     }
     _DrawMenuEntryEx(menu, text, (u8)(g_unk00ad7300 * 255.0));
   } else {
-    switch (g_unk009d0f40) {
+    switch (d3dCore.next_multisample) {
     case 1:
       NuSPrintf(text, "%s: 2X", MenuSettingsString(30));
       break;
@@ -3766,7 +3719,7 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
   NuSPrintf(text, "%s: %s", MenuSettingsString(38), value);
   _DrawMenuEntryEx(menu, text,
                    (u8)((g_unk0094c0b7 ? 255 : 64) * g_unk00ad7300));
-  if (!g_unk009d08d0.HaveVideoChangesPending() && !g_unk00ad7294.Differs()) {
+  if (!d3dCore.HaveVideoChangesPending() && !g_unk00ad7294.Differs()) {
     NuSPrintf(text, "%s", MenuSettingsString(10));
     _DrawMenuEntryEx(menu, text, (u8)MenuA);
   } else {

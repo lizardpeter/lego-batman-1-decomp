@@ -1785,7 +1785,6 @@ void Particles_Load(WORLDINFO_s *world, char **debris_name, i32 count,
 }
 
 extern "C" void PlatOnOff(i32 index, i32 enabled);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
 
 // The carried object's view of the +0x9bc pointer.
 struct SUPERCARRYOBJ_s {

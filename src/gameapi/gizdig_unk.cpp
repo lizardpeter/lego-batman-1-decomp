@@ -1229,9 +1229,9 @@ struct Unk63c990World {
   void *part_debris; // 0x13c
 };
 struct Unk63ca10Pad {
-  void *pad;   // 0x00
-  u32 held;    // 0x04
-  u32 pressed; // 0x08
+  nupad_s *pad; // 0x00
+  u32 held;     // 0x04
+  u32 pressed;  // 0x08
 };
 struct Unk63ca10Target {
   char pad0[0x10];
@@ -1319,7 +1319,6 @@ extern i16 g_unk00961948;
 struct CHARACTERMODEL_s;
 struct ANIMPACKET_s;
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void GameCam_HitJudder(void);
 void Hint_SetComplete(i32 id);
@@ -1361,7 +1360,7 @@ void FUN_0063ca10(Unk63ca10Obj *o) {
     if (o->target->mode == 1) {
       GameAudio_PlaySfx(0xa0, &o->pos80, 0, 0);
       if (ParticlesPerSecond(5.0f, g_unk00a95fe0) > 0) {
-        NewBuzzFrames((nupad_s *)o->pad->pad, 1, 0);
+        NewBuzzFrames(o->pad->pad, 1, 0);
       }
     } else if (o->target->mode == 0) {
       if (o->model->anims[o->s9d0] != 0 &&
@@ -1370,13 +1369,13 @@ void FUN_0063ca10(Unk63ca10Obj *o) {
         anim_hit = 1;
         if (o->f48 & 1) {
           GameAudio_PlaySfx(0x9b, &o->pos19c, 0, 0);
-          NewBuzzFrames((nupad_s *)o->pad->pad, 2, 0);
+          NewBuzzFrames(o->pad->pad, 2, 0);
           FUN_0063c990(o, g_unk00966638, -1);
         }
         if (o->f48 & 2) {
           GameAudio_PlaySfx(0x9c, &o->pos19c, 0, 0);
           PlayGruntSfx((GameObject_s *)o);
-          NewBuzzFrames((nupad_s *)o->pad->pad, 1, 0);
+          NewBuzzFrames(o->pad->pad, 1, 0);
           FUN_0063c990(o, -1, g_unk009622f4);
         }
       }
@@ -1401,7 +1400,7 @@ void FUN_0063ca10(Unk63ca10Obj *o) {
           GameCam_HitJudder();
           GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
           GameAudio_PlaySfx(0x4d, &o->target->pos, 0, 0);
-          NewBuzzFrames((nupad_s *)o->pad->pad, 2, 0);
+          NewBuzzFrames(o->pad->pad, 2, 0);
           o->b9db = -1;
           o->target->w70 = 1;
           if (o->f1fc & 0x80) {

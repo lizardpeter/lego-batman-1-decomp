@@ -10,6 +10,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "area_unk.h"
 #include "gameapi_types.h"
+#include "../batman/interactivedisplaymanager.h"
 
 #include "../batman/shop_unk_api.h"
 #include "../batman/unk_005bd720_api.h"
@@ -144,12 +145,6 @@ u32 Hint_isComplete(i32 id) {
 // FUNCTION: LEGOBATMAN 0x005d4830
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p) { return p[0x16]; }
 
-struct IDISPLAY;
-class InteractiveDisplayManager {
-public:
-  static class InteractiveDisplay *
-  IsDisplayOfClassInteractiveMode(char const *name);
-};
 f32 CurrentHintAlpha(void);
 void Text_ExpandAllButtonStrings(char *src, char *dst);
 float NuFmod(float a, float b);
@@ -195,8 +190,8 @@ void DrawHint_005d4840(HINT *hint, i32 max_lines) {
   i32 green;
   i32 blue;
   char expanded[1024];
-  if (((IDISPLAY *)InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
-          "ShopComputer")) ||
+  if (InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
+          "ShopComputer") ||
       hint == NULL || g_unk00a97d70 != 0.0f) {
     return;
   }

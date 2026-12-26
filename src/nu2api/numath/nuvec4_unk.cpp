@@ -12,6 +12,7 @@
 #include "numath_types.h"
 #include "nuvec4.h"
 #include "nuvec4_state.h"
+#include <d3dx9math.h>
 
 #include "../nu3d/unk_00693bf0_api.h"
 #include "nuvec_unk_api.h"
@@ -24,12 +25,6 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00691cd0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-// TCS layout, from saga-pc externals.h
-typedef struct D3DXMATRIX D3DXMATRIX;
-
-D3DXMATRIX *__stdcall D3DXMatrixMultiply(D3DXMATRIX *, const D3DXMATRIX *,
-                                         const D3DXMATRIX *);
-
 // FUNCTION: LEGOBATMAN 0x00691d00
 i32 Unk_00691d00(void) { return 0; }
 
@@ -38,8 +33,8 @@ i32 Unk_00691d00(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x00691d30
 void NuMtxMulArrayVU0(NUMTX *out, NUMTX *left, NUMTX *right, i32 count) {
   while (count-- != 0) {
-    D3DXMatrixMultiply(((D3DXMATRIX *)(out)), ((D3DXMATRIX *)(left)),
-                       ((D3DXMATRIX *)(right)));
+    D3DXMatrixMultiply((D3DXMATRIX *)out, (const D3DXMATRIX *)left,
+                       (const D3DXMATRIX *)right);
     ++out;
     ++left;
     ++right;
@@ -72,11 +67,6 @@ void Unk_InlineUser_nuvec4_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-// d3dx9math.h
-extern "C" numtx_s *__stdcall D3DXMatrixMultiply(numtx_s *out,
-                                                 const numtx_s *m1,
-                                                 const numtx_s *m2);
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/numaths.c
 // FUNCTION: LEGOBATMAN 0x00691e60
@@ -95,7 +85,8 @@ void NuVec4MtxRotateVU0(NUVEC4 *out, NUVEC4 *input, NUMTX *matrix) {
 // from saga-pc nu2api/numaths.c
 // FUNCTION: LEGOBATMAN 0x00691ed0
 void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right) {
-  D3DXMatrixMultiply(result, left, right);
+  D3DXMatrixMultiply((D3DXMATRIX *)result, (const D3DXMATRIX *)left,
+                     (const D3DXMATRIX *)right);
 }
 
 #include <stdarg.h>

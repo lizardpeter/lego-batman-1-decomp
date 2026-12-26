@@ -242,7 +242,6 @@ OggReader::~OggReader() {
   Close();
 }
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 u32 ovcb_read(void *ptr, u32 size, u32 nmemb, void *datasource);
 i32 ovcb_seek(void *datasource, __int64 offset, i32 whence);
 i32 ovcb_close(void *datasource);

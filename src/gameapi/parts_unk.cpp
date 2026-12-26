@@ -676,7 +676,6 @@ extern i32 debris_detail_level;
 extern u32 debrisseed;
 extern char *g_soundInfo;
 extern u16 g_sfxBits[];
-f32 NuRandFloatSeeded(u32 *seed);
 void DebrisProcessSpheres(DEBRISPARTICLE *particle, f32 time,
                           DEBRIS_INFO *effect, DEBRISKEY *key, i32 finite);
 

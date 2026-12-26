@@ -13,6 +13,7 @@
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
@@ -105,7 +106,6 @@ void FUN_004e5970(char *s, i32 b, f32 t) {
 }
 void PlaySfx(char *name, nuvec_s *pos);
 void GameCam_HitJudder(void);
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flag);
 
 struct ShopArg {
   char pad0[0x53b0];
@@ -115,8 +115,6 @@ struct ShopSub {
   char pad0[0x1334];
   i32 mode;
 };
-struct InteractiveDisplay;
-InteractiveDisplay *IsDisplayOfClassInteractiveMode(char const *name);
 
 struct Unk004e59a0Ent {
   i16 id;
@@ -177,7 +175,8 @@ i32 FUN_004e5ae0(ShopArg *a) {
   if (s->mode == 4) {
     return 0;
   }
-  return IsDisplayOfClassInteractiveMode("ShopComputer") == 0;
+  return InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
+             "ShopComputer") == 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004e5b30
@@ -2736,9 +2735,6 @@ struct ShopRepeatDelay {
   ShopRepeatDelay() : time(0.0f) {}
 };
 
-// GLOBAL: LEGOBATMAN 0x00aca684
-extern f32 g_unk00aca684;
-
 // FUNCTION: LEGOBATMAN 0x004ecf90
 void FUN_004ecf90(void) {
   for (i32 i = 0; i < g_unk009ccca0; i++) {
@@ -2755,13 +2751,10 @@ void FUN_004ecfc0(i32 i) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004ecff0
-f32 Unk_004ecff0(void) { return g_unk00aca684; }
-
-// GLOBAL: LEGOBATMAN 0x00aca688
-extern f32 g_unk00aca688;
+f32 Unk_004ecff0(void) { return InteractiveDisplayManager::m_oSingleton.input_x; }
 
 // FUNCTION: LEGOBATMAN 0x004ed000
-f32 Unk_004ed000(void) { return g_unk00aca688; }
+f32 Unk_004ed000(void) { return InteractiveDisplayManager::m_oSingleton.input_y; }
 
 // FUNCTION: LEGOBATMAN 0x004ed010
 static void ShopStickEdges_Get(ShopStickEdges *out) {
@@ -3692,9 +3685,6 @@ i32 FUN_004ef8e0(i32 x) {
   return FUN_004ecaa0(x, s) != 0;
 }
 
-struct InteractiveDisplayManager {
-  static class InteractiveDisplay *IsDisplayOfClassRegistered(char const *name);
-};
 extern i32 g_unk009ccd14;
 extern i32 g_unk009ccce8;
 extern i32 g_unk00943ccc, g_unk00943cd0, g_unk00943cc4, g_unk00943cc8;
@@ -3711,8 +3701,8 @@ void FUN_004efba0(char *w) {
   if (p == 0) {
     return;
   }
-  if ((void *)InteractiveDisplayManager::IsDisplayOfClassRegistered(
-          "ShopComputer") != 0) {
+  if (InteractiveDisplayManager::IsDisplayOfClassRegistered("ShopComputer") !=
+      0) {
     return;
   }
   if (g_unk009ccd14 != 0) {

@@ -2,6 +2,7 @@
 // This TU is unoptimized in the original (frame pointers, spilled locals).
 
 #include "job_occlusion_api.h"
+#include "worldmap.h"
 
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -222,13 +223,6 @@ struct JobOccSrc {
   unsigned int *countPtr; // 0x8
 };
 
-struct VecMinView {
-  float v[4];
-  void Min(VecMinView *o);
-  void Max(VecMinView *o);
-};
-
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 // GLOBAL: LEGOBATMAN 0x00851120
 extern float g_unk00851120;
 // GLOBAL: LEGOBATMAN 0x00854238
@@ -262,8 +256,8 @@ int JobOccUnk0073c770(JobOccVec **out, JobOccSrc *src, const float *m) {
       (*out)[outs + j].Set(source[j + box * 4].v);
       numP = &(*out)[outs + j];
       JobOccProject(numP, m);
-      ((VecMinView *)loPtr)->Min((VecMinView *)numP);
-      ((VecMinView *)max)->Max((VecMinView *)numP);
+      ((VuVec *)loPtr)->Min(*(VuVec *)numP);
+      ((VuVec *)max)->Max(*(VuVec *)numP);
     }
     if (JobOccBoxOutsideClip(loPtr->v, max->v)) {
       culled++;
@@ -295,8 +289,8 @@ unsigned char JobOccUnk0073c1f0(const float *item, const float *m, void *buf,
     ((JobOccVec *)&vecs[i])->Add(a);
     vecs[i].v[3] = 1.0f;
     JobOccProject((JobOccVec *)&vecs[i], m);
-    ((VecMinView *)&lo)->Min((VecMinView *)&vecs[i]);
-    ((VecMinView *)&hi)->Max((VecMinView *)&vecs[i]);
+    ((VuVec *)&lo)->Min((VuVec &)vecs[i]);
+    ((VuVec *)&hi)->Max((VuVec &)vecs[i]);
   }
   if (JobOccBoxOutsideClip(lo.v, hi.v)) {
     return 1;

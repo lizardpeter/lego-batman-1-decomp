@@ -70,6 +70,7 @@
 #include "gizactions_unk_api.h"
 #include "killobj_unk_api.h"
 #include "move_unk_api.h"
+#include "interactivedisplay.h"
 #include "players_unk_api.h"
 #include "powerup_unk_api.h"
 #include "unk_0040d270_api.h"
@@ -302,9 +303,6 @@ void ExtraCharacterFixUpAfterConfig(void) {
     g_unk00acb81c[id_DRAGBOMBBONUS2].move_fn = (void *)Move_DRAGBOMB;
 }
 
-void AISysGetCharacterPathPos(AISYS_s *sys, GameObject_s *obj, void *ai, i32 a,
-                              i32 b);
-
 template <class T> static inline T &At(void *base, int off) {
   return *(T *)((char *)base + off);
 }
@@ -421,8 +419,9 @@ void ResetPlayerAI(GameObject_s *obj) {
   obj->b3cd = 0;
   obj->s3b4 = -1;
   obj->b3cc = 0xff;
-  AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8, obj, obj->process290, 0xff,
-                           1);
+  AISysGetCharacterPathPos((AISYS *)g_unk00960894->aiSys2bf8,
+                           (APIOBJECT_s *)obj, (AIPACKET *)obj->process290,
+                           0xff, 1);
 }
 
 struct MISSIONSYS;
@@ -443,7 +442,7 @@ void DeactivateGameObject(GameObject_s *obj) {
   FUN_004c52d0((Unk4c52d0 *)obj);
   obj->flags1fc &= ~0x1000u;
   if (obj->b3c8 != 0xff &&
-      AIScriptSetBaseScriptStateByName((Unk006be0e0Proc *)obj->process290,
+      AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)obj->process290,
                                        "InActive") != 0) {
     obj->b3ce = 0;
     *(u8 *)(*(char **)((char *)g_unk00960894->aiSys2bf8 + 0x224) +
@@ -591,7 +590,6 @@ void FUN_0041e3e0() {
 }
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void NewBuzzFrames(void *pad, i32 frames, i32 unused);
 void Hint_SetComplete(i32 id);
 extern f32 FRAMETIME;
 extern i32 g_unk00960e48;
@@ -1825,7 +1823,7 @@ static __declspec(noinline) void FUN_00420680(char *obj) {
 // FUNCTION: LEGOBATMAN 0x00420700
 static __declspec(noinline) void FUN_00420700(char *obj) {
   if (ParticlesPerSecond(3.0f, FRAMETIME) > 0) {
-    NewBuzzFrames(**(void ***)(obj + 0x112c), 1, 0);
+    NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 1, 0);
   }
   if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x148) & 0x1000) {
     Hint_SetComplete(g_unk00960e48);
@@ -4897,8 +4895,6 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
                                   i32 def, f32 f);
 void InitSurfaceInfo(GameObject_s *obj);
 void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
-void AISysGetCharacterPathPos(AISYS_s *system, void *object, void *packet,
-                              i32 checks, i32 ground);
 void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room,
                       i16 room, nugscn_s *scene);
 
@@ -5509,8 +5505,9 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
   OF(i16, object, 0x3b4) = -1;
   OF(u8, object, 0x3cc) = 0xff;
   OF(u8, object, 0x3cd) = 0;
-  AISysGetCharacterPathPos(((WORLDINFO_s *)WORLD_)->aiSys2bf8, object,
-                           object + 0x290, 0xff, OF(i8, object, 0x24d));
+  AISysGetCharacterPathPos((AISYS *)((WORLDINFO_s *)WORLD_)->aiSys2bf8,
+                           (APIOBJECT_s *)object, (AIPACKET *)(object + 0x290),
+                           0xff, OF(i8, object, 0x24d));
   ResetAnimPacket((ANIMPACKET_s *)(object + 8), OF(i16, object, 0x162c));
   SetAnimTimeRandom((CHARACTERMODEL_s *)OF(void *, object, 0x50),
                     (ANIMPACKET_s *)(object + 8));
@@ -5740,10 +5737,11 @@ i32 InitCreature(char *object, i32 id, i32 parameter) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00429060
-i32 GameDrawCharacterModel(char *model, void *animation, numtx_s *matrix,
-                           numtx_s *secondary, numtx_s *reflection,
-                           numtx_s *auxiliary, char *object, u32 flags,
-                           void *character_data) {
+i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, ANIMPACKET_s *animation,
+                           numtx_s *matrix, numtx_s *secondary,
+                           numtx_s *reflection, numtx_s *auxiliary,
+                           GameObject_s *object, u32 flags,
+                           CHARACTERDATA_s *character_data) {
   numtx_s special_matrix;
   numtx_s scaled_matrix;
   numtx_s scaled_reflection;
@@ -5797,12 +5795,12 @@ i32 GameDrawCharacterModel(char *model, void *animation, numtx_s *matrix,
   drawcharactermodel_keepmergeaction = g_unk009c5980;
   g_unk0095ea64 = OF(void *, GCDataList, OF(i16, model, 0) * 0x240);
   if (character_data == NULL && object != NULL) {
-    character_data = OF(void *, object, 0x54);
+    character_data = OF(CHARACTERDATA_s *, object, 0x54);
   }
   result = FUN_0059b990(
       model, character_data, animation, matrix, secondary, reflection, NULL,
       auxiliary, object, flags,
-      object != NULL && g_unk00961b30 != 0 ? object + 0x1470 : NULL,
+      object != NULL && g_unk00961b30 != 0 ? (char *)object + 0x1470 : NULL,
       object != NULL && g_unk00961b30 != 0 ? OF(u8, object, 0x15c5) : 0, Paused,
       g_unk00a95fe0, &output_matrices, (void *)FUN_00439de0,
       ((WORLDINFO_s *)WORLD_)->p138);
@@ -6452,8 +6450,6 @@ extern f32 g_unk00a96078;
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern u32 g_unk0095f72c;
-// GLOBAL: LEGOBATMAN 0x00ab39cc
-extern void *InteractiveDisplayQFont3DZ;
 // GLOBAL: LEGOBATMAN 0x0095fd58
 extern NURAND_s GAMERAND;
 

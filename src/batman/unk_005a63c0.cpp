@@ -802,13 +802,12 @@ struct Unk5a7970Obj {
   char pad9d2[0x9db - 0x9d2];
   i8 f9db;
   char pad9dc[0x112c - 0x9dc];
-  void **pad;
+  nupad_s **pad;
 };
 extern i32 obstacle_gizmotype_id;
 extern f32 FRAMETIME;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void NewBuzzFrames(void *pad, i32 frames, i32);
 
 // FUNCTION: LEGOBATMAN 0x005a7970
 i32 FUN_005a7970(Unk5a7970Obj *obj, i32 anim, f32 *out) {

@@ -28,6 +28,7 @@
 
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -1767,25 +1768,11 @@ i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
   return NuSpecialDrawAt(special, matrix);
 }
 
-struct USEFULMTL_s {
-  u8 pad0[0x40];
-  u32 filter_mode : 4; // 0x40
-  u32 attrib4 : 10;
-  u32 z_mode : 2;
-  u32 attrib16 : 2;
-  u32 attrib18 : 1;
-  u32 attrib19 : 13;
-};
-
-// Names after saga (0x727d90, 0x727dd0).
-USEFULMTL_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(USEFULMTL_s *mtl);
-
 // GLOBAL: LEGOBATMAN 0x00ab05a4
-USEFULMTL_s *SolidMtl;
+NUMTL *SolidMtl;
 
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-USEFULMTL_s *SolidMtl3D;
+NUMTL *SolidMtl3D;
 
 struct DcoModel {
   u8 pad0[0x14];
@@ -1971,15 +1958,15 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
 // FUNCTION: LEGOBATMAN 0x005b1e50
 void CreateUsefulMaterials(void) {
   SolidMtl = NuMtlCreate(1);
-  SolidMtl->z_mode = 0;
-  SolidMtl->filter_mode = 0;
-  SolidMtl->attrib18 = 1;
+  SolidMtl->attribs.z_mode = 0;
+  SolidMtl->attribs.alpha_mode = 0;
+  SolidMtl->attribs.vertex_colour = 1;
   NuMtlUpdate(SolidMtl);
 
-  SolidMtl3D = (USEFULMTL_s *)NuMtlCreate3D(1);
-  SolidMtl3D->z_mode = 0;
-  SolidMtl3D->filter_mode = 0;
-  SolidMtl3D->attrib18 = 1;
+  SolidMtl3D = NuMtlCreate3D(1);
+  SolidMtl3D->attribs.z_mode = 0;
+  SolidMtl3D->attribs.alpha_mode = 0;
+  SolidMtl3D->attribs.vertex_colour = 1;
   NuMtlUpdate(SolidMtl3D);
 }
 
@@ -2253,7 +2240,7 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
   previous.z = ((f64)current->pnt.z - start->z) * 0.5 + start->z;
   line[0].pnt = *start;
   line[1].pnt = previous;
-  NuRndrLine3d((RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
+  NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
   f32 step = 1.0 / g_unk0095fe40;
   for (index = 0; index < count - 1; ++index) {
     next = &verts[index + 1];
@@ -2276,14 +2263,14 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
       line[1].pnt.z =
           ((f64)phase_squared * previous.z + current->pnt.z * mixed) +
           (f64)complement_squared * middle.z;
-      NuRndrLine3d((RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
+      NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
       line[0] = line[1];
     }
     previous = middle;
     current = next;
   }
   line[1].pnt = verts[index].pnt;
-  NuRndrLine3d((RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
+  NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fe44
@@ -2311,7 +2298,6 @@ extern variptr_u things_buffer_end;
 // GLOBAL: LEGOBATMAN 0x00a958b0
 extern void *things_terrain;
 
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 extern "C" void edbitsRegisterThingsScene(struct nugscn_s *scene);
 
 // FUNCTION: LEGOBATMAN 0x005b2a40

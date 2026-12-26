@@ -427,7 +427,8 @@ extern i32 numspherecolldata;
 extern i32 numtoruscolldata;
 extern i32 saveload_savepresent;
 extern i32 saveload_status;
-extern struct FRAME_PAD **Game_NuPad;
+// GLOBAL: LEGOBATMAN 0x00a96384
+extern struct nupad_s **Game_NuPad;
 extern struct vufnt_s *QFont2D;
 extern struct vufnt_s *QFont3DZ;
 extern u32 g_unk00aca1f0;

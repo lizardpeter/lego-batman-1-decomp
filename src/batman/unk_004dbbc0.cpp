@@ -11,6 +11,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include <string.h>
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
@@ -23,6 +24,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "unk_0051e910_api.h"
 #include "unk_005bd720_api.h"
+#include "pc/d3dCore.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -146,7 +148,6 @@ extern f32 g_unk00a95ff8;
 extern f32 g_unk00a97d70;
 extern char **TTab;
 extern "C" i32 PcInput_PortIsUC(i32 port);
-i32 NuPadGetPort(i32 i);
 i32 GetMenuID();
 i32 Text_ExpandButtonString(char *input, char *output);
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
@@ -1476,7 +1477,6 @@ void DrawBossHitPoints(i32 a, i32 b) {
 }
 
 extern i32 g_unk0094c070;
-extern i32 g_unk009d0efc;
 extern f32 g_unk00943794;
 extern f32 g_unk00943798;
 extern f32 g_unk00943898;
@@ -1770,7 +1770,7 @@ void InitPanel(i32 flag) {
   if (flag) {
     i32 mode = g_unk0094c070;
     if (mode == 3) {
-      mode = g_unk009d0efc;
+      mode = d3dCore.nominal_aspect2;
     }
     if (mode == 2) {
       w = 700.0f;
@@ -1787,12 +1787,6 @@ void InitPanel(i32 flag) {
   PANEL3DMULY = (f32)(224.0 / (224.0 / h * g_unk00943798));
 }
 
-class InteractiveDisplayManager {
-public:
-  void UpdateInternal(f32 dt);
-  static void Render(i32 scene);
-  static InteractiveDisplayManager m_oSingleton;
-};
 struct FadeSystem {
   void Update();
   void Draw();
@@ -2044,7 +2038,7 @@ void DrawPanel(void) {
   if (Player[0] != NULL && (PLAYER(Player[0])->flags_1fc & 0x80) != 0 &&
       GamePad_InputAllowed(0, 1) != 0 &&
       (LEVEL == NULL || (LEVEL->flags & 0xe0) == 0) && FUN_006c1050() == 0) {
-    removed_controller = GamePad[0].bound_pad->device;
+    removed_controller = GamePad[0].bound_pad->port;
     NuSPrintf(first_text, g_unk0099e498, removed_controller + 1,
               removed_controller + 1);
     SmartTextEx(first_text, 0.0f, 0.5f, 1.0f, 0.4f, 0.4f, 0.4f, 0, 63, 127, 255,
@@ -2053,7 +2047,7 @@ void DrawPanel(void) {
   if (Player[1] != NULL && (PLAYER(Player[1])->flags_1fc & 0x80) != 0 &&
       GamePad_InputAllowed(1, 1) != 0 &&
       (LEVEL == NULL || (LEVEL->flags & 0xe0) == 0) && FUN_006c1050() == 0) {
-    removed_controller = GamePad[1].bound_pad->device;
+    removed_controller = GamePad[1].bound_pad->port;
     NuSPrintf(second_text, g_unk0099e498, removed_controller + 1,
               removed_controller + 1);
     SmartTextEx(second_text, 0.0f, -0.5f, 1.0f, 0.4f, 0.4f, 0.4f, 0, 0, 255, 0,

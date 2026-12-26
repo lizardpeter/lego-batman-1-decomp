@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/ripples_unk.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx.h"
@@ -22,6 +23,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/hubareainfo_unk_api.h"
+#include "../gameapi/ripples_unk_api.h"
 #include "../gameapi/sfx_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_0058b6d0_api.h"
@@ -30,6 +32,7 @@
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
@@ -2398,7 +2401,7 @@ extern i16 temp_yrot;
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 
 struct SplashPadView {
-  void *pad;
+  nupad_s *pad;
 };
 struct SplashObjView {
   char pad0[0x80];
@@ -2417,12 +2420,16 @@ struct SplashWorldView {
   void *debris;
   char pad13c[0x2aec - 0x13c];
   void *burnset;
-  char pad2af0[0x5284 - 0x2af0];
+  char pad2af0[0x4808 - 0x2af0];
+  RIPPLEEFFECT_s *ripple_effects; // 0x4808
+  i32 ripple_effect_count;        // 0x480c
+  i32 water_ripple_effect;        // 0x4810
+  i32 sabre_ripple_effect;        // 0x4814
+  char pad4818[0x5284 - 0x4818];
   ShadowEd00439fd0 *shadow_editor;
 };
 extern SplashWorldView *WORLD;
 extern i32 g_unk009665f0;
-void NewBuzzFrames(void *pad, i32 frames, i32);
 
 struct Fun4396c0Inner {
   char pad0[0x24];
@@ -2585,7 +2592,7 @@ void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
   AddGameDebrisXYZ((APIDEBRISSYS_s *)WORLD->debris, type, pos->x, obj->f220,
                    pos->z);
   GameAudio_PlaySfx(s2, &obj->pos80, 0, 0);
-  NewRumble((nupad_s *)obj->p112c->pad, 0.3f, 0);
+  NewRumble(obj->p112c->pad, 0.3f, 0);
   NewBuzzFrames(obj->p112c->pad, 1, 0);
 }
 
@@ -2628,34 +2635,24 @@ void FUN_00439de0(i32 unused, GameObject_s **object) {
   PlayFootStepSfx(*object);
 }
 
-struct MtlView439e00 {
-  u8 pad0[0x40];
-  u32 f40;
-  u8 pad44[0x70 - 0x44];
-  f32 f70;
-  u16 s74;
-};
-
-void NuMtlUpdate(MtlView439e00 *mtl);
-
 // FUNCTION: LEGOBATMAN 0x00439e00
-void MaterialCreateFromName(char *name, MtlView439e00 **out, i32 *cursor,
-                            void **tex) {
+void MaterialCreateFromName(char *name, NUMTL **out, i32 *cursor, void **tex) {
   char path[0x40] = "stuff\\";
   if (name != NULL) {
-    *out = (MtlView439e00 *)NuMtlCreateEx3D(1, 1);
-    (*out)->f40 &= 0xfffffcff;
-    (*out)->f40 &= 0xfffff3ff;
-    (*out)->f70 = 1.0f;
-    (*out)->f40 = ((*out)->f40 & 0xffff7fff) | 0x4000;
-    (*out)->f40 = ((*out)->f40 & 0xfffffff2) | 2;
-    (*out)->f40 = ((*out)->f40 & 0xffffffdf) | 0x10;
-    (*out)->f40 = ((*out)->f40 & 0xfffeffff) | 0x20000;
+    *out = NuMtlCreateEx3D(1, 1);
+    (*out)->attribs.word &= 0xfffffcff;
+    (*out)->attribs.word &= 0xfffff3ff;
+    (*out)->opacity = 1.0f;
+    (*out)->attribs.word = ((*out)->attribs.word & 0xffff7fff) | 0x4000;
+    (*out)->attribs.word = ((*out)->attribs.word & 0xfffffff2) | 2;
+    (*out)->attribs.word = ((*out)->attribs.word & 0xffffffdf) | 0x10;
+    (*out)->attribs.word = ((*out)->attribs.word & 0xfffeffff) | 0x20000;
     NuStrCat(path, name);
     *cursor = (*cursor + 0xf) & 0xfffffff0;
-    (*out)->s74 = (u16)NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)tex);
-    if ((*out)->s74 == 0) {
-      NuMtlDestroy((MtlFlags *)*out);
+    (*out)->tex_id =
+        (i16)NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)tex);
+    if ((*out)->tex_id == 0) {
+      NuMtlDestroy(*out);
       *out = NULL;
     } else {
       NuMtlUpdate(*out);
@@ -2723,37 +2720,6 @@ void FUN_00439fd0(void *view) {
   }
 }
 
-// 0x28 bytes, the array at world+0x4808
-union RGBA {
-  u32 value;
-  struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-  };
-};
-struct RippleType0043a110 {
-  RGBA start_color;
-  RGBA end_color;
-  f32 lifetime;
-  f32 initial_size;
-  f32 end_size;
-  char pad14[0x24 - 0x14];
-  void *material;
-};
-struct World0043a110 {
-  char pad0[0x4808];
-  RippleType0043a110 *ripple_effects;
-  i32 ripple_effect_count;
-  union {
-    struct {
-      i32 water_ripple_effect;
-      i32 sabre_ripple_effect;
-    };
-    i32 ripple_effect_of_type[2];
-  };
-};
 struct Obj0043a110 {
   char pad0[0x54];
   struct {
@@ -2790,27 +2756,21 @@ struct Obj0043a110 {
   char pad1130[0x15c0 - 0x1130];
   u8 contact_count;
 };
-// GLOBAL: LEGOBATMAN 0x009c5b24
-extern struct ripple_set_s *g_unk009c5b24;
 // GLOBAL: LEGOBATMAN 0x00aca588
 extern i32 g_unk00aca588;
 extern "C" f32 NuFsqrt(f32 f);
 void PlaySfx(char *name, struct nuvec_s *position);
 void VecRotateAxis(nuvec_s *vector, u16 angle, nuvec_s *axis);
-void AddRipple(struct ripple_set_s *set, NUMTX *matrix, f32 size, f32 growth,
-               f32 lifetime, f32 delay, RGBA start_color, RGBA end_color,
-               i32 flags, void *material, NUVEC *velocity);
 
 // FUNCTION: LEGOBATMAN 0x0043a110
 void AddSurfaceRipples(GameObject_s *obj) {
   Obj0043a110 *object = (Obj0043a110 *)obj;
-#define RIPPLE_WORLD ((World0043a110 *)WORLD)
   NUVEC position;
   NUVEC normal;
   NUVEC seed;
   NUVEC velocity;
   NUMTX matrix;
-  if (RIPPLE_WORLD->ripple_effects == NULL || object->dead != 0) {
+  if (WORLD->ripple_effects == NULL || object->dead != 0) {
     return;
   }
   if (object->contact_count == 1 && object->contact_material == 12) {
@@ -2839,20 +2799,12 @@ void AddSurfaceRipples(GameObject_s *obj) {
         VecRotateAxis(&velocity, angle, &normal);
         AddRipple(
             g_unk009c5b24, &matrix,
-            RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->sabre_ripple_effect]
-                .initial_size,
-            RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->sabre_ripple_effect]
-                .end_size,
-            RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->sabre_ripple_effect]
-                .lifetime,
-            0.0f,
-            RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->sabre_ripple_effect]
-                .start_color,
-            RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->sabre_ripple_effect]
-                .end_color,
-            15,
-            RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->sabre_ripple_effect]
-                .material,
+            WORLD->ripple_effects[WORLD->sabre_ripple_effect].initial_size,
+            WORLD->ripple_effects[WORLD->sabre_ripple_effect].end_size,
+            WORLD->ripple_effects[WORLD->sabre_ripple_effect].lifetime, 0.0f,
+            WORLD->ripple_effects[WORLD->sabre_ripple_effect].start_color,
+            WORLD->ripple_effects[WORLD->sabre_ripple_effect].end_color, 15,
+            WORLD->ripple_effects[WORLD->sabre_ripple_effect].material,
             &velocity);
       }
     }
@@ -2911,21 +2863,14 @@ void AddSurfaceRipples(GameObject_s *obj) {
           growth = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + 0.25;
         }
       }
-      AddRipple(g_unk009c5b24, &matrix, size, growth,
-                RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->water_ripple_effect]
-                    .lifetime,
-                0.0f,
-                RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->water_ripple_effect]
-                    .start_color,
-                RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->water_ripple_effect]
-                    .end_color,
-                7,
-                RIPPLE_WORLD->ripple_effects[RIPPLE_WORLD->water_ripple_effect]
-                    .material,
-                NULL);
+      AddRipple(
+          g_unk009c5b24, &matrix, size, growth,
+          WORLD->ripple_effects[WORLD->water_ripple_effect].lifetime, 0.0f,
+          WORLD->ripple_effects[WORLD->water_ripple_effect].start_color,
+          WORLD->ripple_effects[WORLD->water_ripple_effect].end_color, 7,
+          WORLD->ripple_effects[WORLD->water_ripple_effect].material, NULL);
     }
   }
-#undef RIPPLE_WORLD
 }
 
 // FUNCTION: LEGOBATMAN 0x0043a810

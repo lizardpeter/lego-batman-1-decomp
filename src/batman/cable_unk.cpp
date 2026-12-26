@@ -289,7 +289,6 @@ struct CableLink {
   u8 unused1fa : 4;
   u8 pad1fb;
 };
-struct Unk006be0e0Proc;
 struct CHEAT_s;
 struct GIZOBSTACLE;
 
@@ -523,7 +522,7 @@ void UpdateCables(void) {
               if (cable->target && cable->target->id != 0) {
                 cable->target->flags1414 |= 0x1000;
                 AIScriptSetBaseScriptStateByName(
-                    (Unk006be0e0Proc *)cable->target->script_processor,
+                    (AISCRIPTPROCESS_s *)cable->target->script_processor,
                     "BeingTowed");
               }
               if (distance > g_unk00936044 * g_unk00936044) {

@@ -13,8 +13,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
+#include "interactivedisplay.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
+#include "interactivedisplaymanager.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
@@ -26,6 +28,7 @@
 #include "../gameapi/gamestatus_lsw_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
+#include "../gameapi/ripples_unk_api.h"
 #include "../gameapi/screen_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
@@ -56,6 +59,7 @@
 #include "unk_004fbc90_api.h"
 #include "unk_0051e910_api.h"
 #include "unk_005be5b0_api.h"
+#include "pc/d3dCore.h"
 
 struct MISSIONDATA;
 
@@ -151,11 +155,6 @@ extern VARIPTR g_unk00a958bc;
 extern VARIPTR g_unk00a958c0;
 // GLOBAL: LEGOBATMAN 0x00935480
 extern i32 g_unk00935480;
-
-// Annotated where the class is defined (unk_00512060.cpp).
-struct LoadScreenDisplay {
-  static i32 m_bForceAllVisible;
-};
 
 // FUNCTION: LEGOBATMAN 0x004a64a0
 i32 Unk_004a64a0(void) { return g_unk00a958bc.addr - g_unk00a958b8.addr; }
@@ -1600,7 +1599,6 @@ extern volatile i32 g_unk0093fa20;
 i32 FUN_005fa160(i32 area);
 i32 FUN_006115a0();
 extern "C" void NuWin32SetDFS(i32 index);
-extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                                             variptr_u *buffer,
                                             variptr_u *buffer_end);
@@ -2199,8 +2197,6 @@ void Credits_Update_Game(void) {
   g_unk_00aca840 =
       SeekLinearF(g_unk_00aca840, g_unk_00aca844, FRAMETIME * 2.0f);
 }
-
-extern i32 g_unk_00aca694;
 
 struct LEVELFIXUP;
 void Levels_FixUp(LEVELFIXUP *fixup);
@@ -3348,19 +3344,13 @@ void FUN_004aba20(WORLDINFO_s *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004aba90
-i32 Credits_GetUnk00aca694(void) { return g_unk_00aca694; }
-
-class InteractiveDisplayManager {
-public:
-  static void InitializeLevel(WORLDINFO_s *world);
-  void UpdateInternal(f32 dt);
-  static void Render(i32 scene);
-  static InteractiveDisplayManager m_oSingleton;
-};
+i32 Credits_GetUnk00aca694(void) {
+  return InteractiveDisplayManager::m_oSingleton.level_load_render;
+}
 
 // FUNCTION: LEGOBATMAN 0x004abaa0
-void FUN_004abaa0(f32 dt) {
-  InteractiveDisplayManager::m_oSingleton.UpdateInternal(dt);
+void InteractiveDisplayManager::Update(f32 dt) {
+  m_oSingleton.UpdateInternal(dt);
 }
 
 struct CreditsObj_s {
@@ -3552,14 +3542,6 @@ struct FadeSystem {
   void SetStage(char stage);
   i32 SetFade(FADETYPE const &type, u32 frames);
 };
-struct PC_DEVICE_BACKEND {
-  f32 GetActiveAspect();
-};
-class InteractiveDisplay {
-public:
-  // GLOBAL: LEGOBATMAN 0x009cf56c
-  static i32 m_bForceAllVisible;
-};
 struct Unk00ad2a50 {
   virtual void v00();
   virtual void v04();
@@ -3668,8 +3650,6 @@ extern f32 g_unk0093fa54;
 extern f32 g_unk0093fa9c;
 // GLOBAL: LEGOBATMAN 0x00a95d8c
 extern char *(*g_unk00a95d8c)(void);
-// GLOBAL: LEGOBATMAN 0x00aca694
-extern i32 g_unk00aca694;
 // GLOBAL: LEGOBATMAN 0x029f3d20
 extern NUCAMERA g_unk029f3d20;
 // GLOBAL: LEGOBATMAN 0x00a97ba8
@@ -3684,8 +3664,6 @@ extern f32 g_unk00a95ff8;
 extern i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x00ab0578
 extern char *g_unk00ab0578;
-// GLOBAL: LEGOBATMAN 0x009d08d0
-extern PC_DEVICE_BACKEND g_unk009d08d0;
 // GLOBAL: LEGOBATMAN 0x00acb844
 extern i32 g_unk00acb844;
 // GLOBAL: LEGOBATMAN 0x0096067c
@@ -4023,7 +4001,7 @@ void FUN_004ac000(void) {
   bgPostRequest((void *)LoadAreaData, 0, 0, 0);
   faded_in = 0;
   faded_out = 0;
-  if (g_unk00aca694 == 0) {
+  if (InteractiveDisplayManager::m_oSingleton.level_load_render == 0) {
     g_unk00a97d6c.SetStage(1);
   }
   while (g_unk0093fa20 == 0 || g_unk009ca298 > 0.0f) {
@@ -4119,7 +4097,8 @@ void FUN_004ac000(void) {
     loadsaveCallEachFrame();
     NuRndrBeginScene(1);
     draw_fade = 1;
-    if (g_unk00aca694 != 0 && g_unk00acb6c0 == 0) {
+    if (InteractiveDisplayManager::m_oSingleton.level_load_render != 0 &&
+        g_unk00acb6c0 == 0) {
       if (faded_in == 0) {
         FADETYPE type = {6};
         g_unk00a97d6c.SetFade(type, 2);
@@ -4137,11 +4116,12 @@ void FUN_004ac000(void) {
         g_unk009ca298 = 1.0f;
       }
       NuRndrGradClear(0xf00, 0x80000000, 0x80000000, 1.0f);
-      InteractiveDisplay::m_bForceAllVisible = 1;
+      LoadScreenDisplay::m_bForceAllVisible = 1;
       InteractiveDisplayManager::m_oSingleton.UpdateInternal(g_unk00a95fe0);
       InteractiveDisplayManager::Render(0);
       draw_fade = 0;
-    } else if (load_type != 2 && g_unk00aca694 == 0) {
+    } else if (load_type != 2 &&
+               InteractiveDisplayManager::m_oSingleton.level_load_render == 0) {
       if (AREA_HAS(0x40)) {
         draw_fade = 0;
       }
@@ -4158,7 +4138,7 @@ void FUN_004ac000(void) {
             f32 base_x = 0.1425f;
             f32 icon_scale = 0.4f;
             if (g_unk00ab0578 != 0 && g_unk00ab0578[0xc] != 0) {
-              base_x = 1.3333334f / g_unk009d08d0.GetActiveAspect() * 0.1425f;
+              base_x = 1.3333334f / d3dCore.GetActiveAspect() * 0.1425f;
               icon_scale = 0.35f;
             }
             for (i32 i = 0; i < 2; i++) {
@@ -4441,7 +4421,6 @@ void LoadLights(WORLDINFO_s *world, char *path);
 extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, u32 user_id);
 extern "C" i32 rtlGetDirection(RtlDirectionEntry *entries, u32 index,
                                void **out);
-void RippleEffects_Configure(WORLDINFO_s *world, char *config);
 void PortalDoors_Configure(WORLDINFO_s *world, char *config);
 void Surfaces_ConfigureOverrides(char *world, char *buffer);
 GIZFLOW *LoadGizFlow(void *world, void *gizmo_sys, char *path, VARIPTR *buffer,

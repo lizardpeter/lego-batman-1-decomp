@@ -490,8 +490,7 @@ extern "C" void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour,
 // FUNCTION: LEGOBATMAN 0x0071b050
 extern "C" void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width,
                                       f32 height, f32 u0, f32 v0, f32 u1,
-                                      f32 v1, u32 colour,
-                                      CURSORMTL_s *material) {
+                                      f32 v1, u32 colour, numtl_s *material) {
   FUN_006f5b20(16, 7, (PrimMtl *)material);
   PrimVtx_s *o = g_unk029dcd34->vertex_ptr;
   o->u = u0;
@@ -592,7 +591,7 @@ void FUN_0071b270(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material) {
 
 // FUNCTION: LEGOBATMAN 0x0071b3d0
 extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
-                                  FADEMTL_s *material) {
+                                  numtl_s *material) {
   f32 sx = (f32)((f64)x * 0.0625);
   f32 sy = (f64)y * 0.0625;
   f32 sw = (f64)w * 0.0625;

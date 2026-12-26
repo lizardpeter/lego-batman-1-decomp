@@ -12,6 +12,7 @@
 
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
@@ -278,15 +279,7 @@ TIGHTROPE *FUN_00649c50(char *o, WORLDINFO_s *world, nuvec_s *position) {
   return NULL;
 }
 
-struct Unk649e40Mtl {
-  char pad0[0x40];
-  u32 attrib;
-  char pad44[0x70 - 0x44];
-  f32 f70;
-  u16 tex_id;
-};
-void NuMtlUpdate(Unk649e40Mtl *mtl);
-static Unk649e40Mtl *g_unk00ad11d4;
+static NUMTL *g_unk00ad11d4;
 
 // FUNCTION: LEGOBATMAN 0x00649e40
 void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
@@ -298,10 +291,11 @@ void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
       g_unk00ad11d4 = 0;
       return;
     }
-    g_unk00ad11d4 = (Unk649e40Mtl *)NuMtlCreate3D(1);
-    g_unk00ad11d4->f70 = 1.0f;
-    g_unk00ad11d4->attrib = (g_unk00ad11d4->attrib & 0xfffe20d0) | 0x22010;
-    g_unk00ad11d4->tex_id = (u16)tex;
+    g_unk00ad11d4 = NuMtlCreate3D(1);
+    g_unk00ad11d4->opacity = 1.0f;
+    g_unk00ad11d4->attribs.word =
+        (g_unk00ad11d4->attribs.word & 0xfffe20d0) | 0x22010;
+    g_unk00ad11d4->tex_id = (i16)tex;
     NuMtlUpdate(g_unk00ad11d4);
   }
 }

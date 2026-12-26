@@ -18,8 +18,6 @@
 #include "numainfilter_gen_unk_api.h"
 #include "unk_006f3b70_api.h"
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // FUNCTION: LEGOBATMAN 0x00715180
 extern "C" NUCAMERA *NuCameraCreate() {
   NUCAMERA *cam = (NUCAMERA *)NuMemAllocFn(sizeof(NUCAMERA), __FILE__, 0x12a);

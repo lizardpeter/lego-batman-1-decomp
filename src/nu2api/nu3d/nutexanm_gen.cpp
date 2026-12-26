@@ -27,9 +27,9 @@
 #include "numainfilter_gen_unk_api.h"
 #include "nuspecial_unk_api.h"
 #include "unk_006f3b70_api.h"
+#include "nutex.h"
 
 // Not yet named (nupad_gen.cpp / numemblk_gen.cpp ranges).
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 // An empty inline function in TT.s build (0x006fceb0 is a lone `ret`): the
 // compiler knows it clobbers nothing, so callers keep values in ecx across it.
 static void NuErrorUnk006fceb0(...) {}
@@ -1186,8 +1186,6 @@ void NuTexAnimDestroy(TEXTURE_ANIMATION *animation) {
   }
 }
 
-extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00712f50
 TEXTURE_ANIMATION *NuTexAnimCreate(VARIPTR *buffer, void *program,
@@ -1840,7 +1838,6 @@ extern f32 NuTrigTable[32768];
 // GLOBAL: LEGOBATMAN 0x00adf694
 extern f32 g_unk00adf694;
 
-float NuRandFloatSeeded(unsigned int *seed);
 #include "../numath/nutrig_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x009a6e98
@@ -2639,8 +2636,6 @@ static __declspec(noinline) Unk714f20Light **Unk_006ff530(void) {
   return 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x029dcc24
-extern i32 g_unk029dcc24;
 struct Unk714f20Vec {
   f32 x, y, z, w;
 };

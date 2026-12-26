@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/nu3d/unk_00595380_api.h"
@@ -3103,53 +3104,34 @@ i32 Unk59b640(Unk59b640Info *info, i32 a, i32 b) {
   return 0;
 }
 
-struct TransMtlView {
-  char pad0[0x40];
-  u32 f0 : 4;
-  u32 f4 : 4;
-  u32 u_addr : 2;
-  u32 v_addr : 2;
-  u32 f12 : 2;
-  u32 z_mode : 2;
-  u32 f16 : 7;
-  u32 alpha_ref : 8;
-  u32 f31 : 1;
-  char pad44[0x54 - 0x44];
-  f32 r, g, b;
-  char pad60[0x70 - 0x60];
-  f32 opacity;
-  char pad74[2];
-  u16 sort_priority;
-};
-extern TransMtlView *g_unk02a14dc0;
-extern TransMtlView *g_unk02a14dc4;
-void NuMtlUpdate(TransMtlView *mtl);
+extern NUMTL *g_unk02a14dc0;
+extern NUMTL *g_unk02a14dc4;
 
 // FUNCTION: LEGOBATMAN 0x0059b710
 void APITransparentInit(void) {
-  g_unk02a14dc0 = (TransMtlView *)NuMtlCreate3D(1);
-  g_unk02a14dc0->u_addr = 1;
-  g_unk02a14dc0->v_addr = 1;
-  g_unk02a14dc0->r = 0.0f;
-  g_unk02a14dc0->g = 0.0f;
-  g_unk02a14dc0->b = 0.0f;
+  g_unk02a14dc0 = NuMtlCreate3D(1);
+  g_unk02a14dc0->attribs.u_address = 1;
+  g_unk02a14dc0->attribs.v_address = 1;
+  g_unk02a14dc0->diffuse_r = 0.0f;
+  g_unk02a14dc0->diffuse_g = 0.0f;
+  g_unk02a14dc0->diffuse_b = 0.0f;
   g_unk02a14dc0->opacity = 1.0f;
-  g_unk02a14dc0->f0 = 2;
-  g_unk02a14dc0->z_mode = 0;
-  g_unk02a14dc0->alpha_ref = 0;
+  g_unk02a14dc0->attribs.alpha_mode = 2;
+  g_unk02a14dc0->attribs.z_mode = 0;
+  g_unk02a14dc0->attribs.alpha_ref = 0;
   g_unk02a14dc0->sort_priority = 0;
   NuMtlUpdate(g_unk02a14dc0);
 
-  g_unk02a14dc4 = (TransMtlView *)NuMtlCreate3D(1);
-  g_unk02a14dc4->u_addr = 1;
-  g_unk02a14dc4->v_addr = 1;
-  g_unk02a14dc4->r = 0.0f;
-  g_unk02a14dc4->g = 0.0f;
-  g_unk02a14dc4->b = 0.0f;
+  g_unk02a14dc4 = NuMtlCreate3D(1);
+  g_unk02a14dc4->attribs.u_address = 1;
+  g_unk02a14dc4->attribs.v_address = 1;
+  g_unk02a14dc4->diffuse_r = 0.0f;
+  g_unk02a14dc4->diffuse_g = 0.0f;
+  g_unk02a14dc4->diffuse_b = 0.0f;
   g_unk02a14dc4->opacity = 1.0f;
-  g_unk02a14dc4->f0 = 2;
-  g_unk02a14dc4->z_mode = 1;
-  g_unk02a14dc4->alpha_ref = 0;
+  g_unk02a14dc4->attribs.alpha_mode = 2;
+  g_unk02a14dc4->attribs.z_mode = 1;
+  g_unk02a14dc4->attribs.alpha_ref = 0;
   g_unk02a14dc4->sort_priority = 0;
   NuMtlUpdate(g_unk02a14dc4);
 }

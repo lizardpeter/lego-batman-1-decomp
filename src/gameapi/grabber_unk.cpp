@@ -17,10 +17,8 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
-#include "ai/aisys/AIBugPit_api.h"
 #include "apiobject_unk_api.h"
 #include "gamelib/terrain_api.h"
-#include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "sfx_unk_api.h"
@@ -375,6 +373,11 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
   NuMtxRotateXInline(v + 16, i);
 }
 
+// VC8 changes the load order at the end of Grabber_Configure if the
+// following declarations are already visible.
+#include "ai/aisys/AIBugPit_api.h"
+#include "gamepads_unk_api.h"
+
 struct GRVVicModel {
   char pad0[0xc];
   void **anims;
@@ -416,7 +419,6 @@ struct GRVVictim {
 };
 
 struct GameObject_s;
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
 void Hint_SetComplete(i32 id);
 extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x0096054c
@@ -635,9 +637,6 @@ void PlaySfx(char *name, nuvec_s *pos);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration,
-                      float speed);
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 a);
 extern WORLDINFO_s *g_unk00960894;
 
 // FUNCTION: LEGOBATMAN 0x00601630

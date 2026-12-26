@@ -12,6 +12,7 @@
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
+#include "aiconditions_unk_api.h"
 #include "gizactions_unk_api.h"
 #include "unk_005a63c0_api.h"
 
@@ -92,13 +93,9 @@ struct GameObject_s;
 struct GIZMO_s;
 struct AISYS_s;
 struct AILOCATOR_s;
-struct AIPATHINFO_s;
-struct AIPATHSET_s;
 
 char *GizmoGetName(GIZMO_s *gizmo);
 AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
-void AISysGetPathPos2(AISYS_s *sys, nuvec_s *pos, AIPATHINFO_s *info,
-                      nuvec_s *out, AIPATHSET_s *path, i32 a);
 extern f32 g_unk009ca98c;
 
 struct Gizmo004092e0 {

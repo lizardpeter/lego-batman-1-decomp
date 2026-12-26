@@ -203,7 +203,6 @@ extern f32 g_unk00965078;
 extern f32 g_unk0096507c;
 
 void Hint_SetComplete(i32 id);
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 mode);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 
 #define UNK631120_CLIMB_200(o)                                                 \
@@ -420,7 +419,6 @@ extern i32 g_unk00960590;
 extern i32 g_unk009604f8;
 extern i16 g_unk00961ad0;
 extern i16 g_unk009618d0;
-void NewBuzzFrames(nupad_s *pad, i32 frames, i32 mode);
 
 // FUNCTION: LEGOBATMAN 0x00631670
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b) {

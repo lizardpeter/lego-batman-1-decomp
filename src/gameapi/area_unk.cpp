@@ -254,7 +254,6 @@ struct Unk5f6eb0Obj {
   char pad0c[0x24 - 0xc];
   u32 flags;
 };
-void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 void GameCam_HitJudder(void);
 
 // FUNCTION: LEGOBATMAN 0x005f6eb0

@@ -778,12 +778,10 @@ i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 void Unk005cf920(char *obj);
 void FUN_005d0bf0(char *obj, f32 x, f32 y);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
-void NewBuzzFrames(struct nupad_s *pad, i32 frames, i32);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void Hint_SetComplete(i32 id);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 unk);
 i32 FUN_00609660(Unk609660Src *src);
 
 // from saga-pc legoapi/pushing.cpp PushCode; Batman adds the wall shuffle

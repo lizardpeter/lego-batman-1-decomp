@@ -5,6 +5,7 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include <math.h>
 #include <stddef.h>
 
 #include "../gameapi/apiobject_unk_api.h"
@@ -80,9 +81,6 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x008510a4
 extern const f32 g_unk008510a4;
 
-void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
 void PlaySfx(char *name, nuvec_s *position);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
@@ -91,7 +89,6 @@ struct NUVEC;
 struct CHEAT_s;
 extern CHEAT_s g_unk009370a0;
 extern f32 g_unk0085158c;
-f64 ceil(f64);
 
 struct Unk415c20Set {
   char pad0[0x17c];
