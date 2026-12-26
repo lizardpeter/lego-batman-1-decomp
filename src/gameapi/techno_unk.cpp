@@ -145,7 +145,7 @@ struct TechnoWorldView {
   char pad0[0x2b0c];
   GIZMOSYS_s *gizmo_sys;
 };
-extern TechnoWorldView *WORLD;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005a7dd0
 void *FUN_005a7dd0(char *obj) {
@@ -161,7 +161,8 @@ void *FUN_005a7dd0(char *obj) {
   case 2:
     return NuSpecialGetPos(*(nuhspecial_s **)(obj + 0xb8));
   case 3:
-    return GizmoGetPos(WORLD->gizmo_sys, *(GIZMO **)(obj + 0xb8));
+    return GizmoGetPos(((TechnoWorldView *)WORLD)->gizmo_sys,
+                       *(GIZMO **)(obj + 0xb8));
   }
   return 0;
 }
@@ -910,7 +911,7 @@ void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end) {
       } else {
         mtl->tex_id = tid;
         GrappleMtls[i] = mtl;
-        NuMtlUpdate(mtl);
+        NuMtlUpdate((numtl_s *)mtl);
       }
     }
   }

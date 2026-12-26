@@ -182,6 +182,8 @@ struct NuMainFilterGen : NuPostFilterGen {
   virtual void initTextureResources(i32 width, i32 height);
   virtual void destroyTextureResources();
   virtual void render();
+  virtual void reset();
+  virtual bool isEnabled();
   void preprocessBlurTextures(nueffecttex_s *color, nueffecttex_s *normal);
   void preprocessDofMotionBlur(nueffecttex_s *depth);
 

@@ -141,7 +141,7 @@ i32 FUN_00411890(GameObject_s *go) {
 struct AIPATH;
 struct AIPATHNODE;
 // GLOBAL: LEGOBATMAN 0x009f78f4
-extern void *CurTerr;
+extern "C" void *CurTerr;
 
 struct PathNode00411d90 { // 0x5c
   char pad0[4];

@@ -507,7 +507,8 @@ struct Unk00649250World {
   i32 area;  // 0x124
 };
 // GLOBAL: LEGOBATMAN 0x00960894
-extern Unk00649250World *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 struct MISSIONDATA;
@@ -532,7 +533,8 @@ struct Unk006496c0Level {
   char padd9[0x150 - 0xd9];
 };
 // GLOBAL: LEGOBATMAN 0x00aca894
-extern Unk006496c0Level *LDataList;
+struct LEVELDATA_s;
+extern LEVELDATA_s *LDataList;
 
 typedef struct LEVELDATA_s LEVELDATA;
 
@@ -550,7 +552,8 @@ void Unk_00649250(MENU_s *menu) {
     }
     g_unk00ad11cc = menu->selected_row - menu->first_row;
     i32 level_index;
-    if (FindEpisodeOfLevel(WORLD->area, &level_index) != g_unk00ad11cc) {
+    if (FindEpisodeOfLevel(((Unk00649250World *)WORLD)->area, &level_index) !=
+        g_unk00ad11cc) {
       level_index = -1;
     }
     NewMenuBatte(g_unk009630ac, level_index, -1);
@@ -601,8 +604,9 @@ void MenuUpdateGotoEpisodeArea(MENU_s *menu) {
     }
     g_unk00ad11d0 = EDataList[g_unk00ad11cc].levels[row];
     i32 y;
-    if (g_unk00ad11d0 == WORLD->area) {
-      y = LDataList[WORLD->level].sd8;
+    if (g_unk00ad11d0 == ((Unk00649250World *)WORLD)->area) {
+      y = ((Unk006496c0Level *)LDataList)[((Unk00649250World *)WORLD)->level]
+              .sd8;
     } else {
       y = -1;
     }
@@ -643,8 +647,10 @@ void Unk_006495f0(MENU_s *menu) {
       Mission_Clear((MISSIONSYS *)MissionSys);
     }
     ChallengeMode = 0;
-    FUN_0060f100((LEVELDATA *)&LDataList[ADataList[g_unk00ad11d0].levels[row]],
-                 -1, -1, 1);
+    FUN_0060f100(
+        (LEVELDATA *)&((
+            Unk006496c0Level *)LDataList)[ADataList[g_unk00ad11d0].levels[row]],
+        -1, -1, 1);
   } else if (menu->cancel != 0) {
     BackupMenu();
   }
@@ -654,7 +660,9 @@ void Unk_006495f0(MENU_s *menu) {
 void Unk_006496c0(MENU_s *menu) {
   char text[0x80];
   for (i32 i = 0; i < ADataList[g_unk00ad11d0].level_count; i++) {
-    NuStrCpy(text, LDataList[ADataList[g_unk00ad11d0].levels[i]].name);
+    NuStrCpy(text,
+             ((Unk006496c0Level *)LDataList)[ADataList[g_unk00ad11d0].levels[i]]
+                 .name);
     GameDrawMenuEntry(menu, text);
   }
 }

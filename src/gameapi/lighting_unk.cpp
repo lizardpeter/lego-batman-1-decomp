@@ -1669,8 +1669,6 @@ struct SnakeAddPart_s {
 
 // GLOBAL: LEGOBATMAN 0x0095e070
 extern SnakeAddPart_s Default_ADDPART;
-// GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
 // GLOBAL: LEGOBATMAN 0x00966534
 extern f32 g_unk00966534;
 
@@ -1710,7 +1708,7 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
       params.end_radius = 0.1f;
       params.gravity = -5.0f;
       params.special = special;
-      params.time_step = g_unk00a95fe0;
+      params.time_step = FRAMETIME;
       params.lighting_data = &object->lighting_packet;
       params.flags = 0x90;
       params.stop_fn = PartStop_Flickerer;
@@ -1763,7 +1761,7 @@ void SnakeBeenHit(SnakeObject_s *object) {
       params.end_radius = 0.1f;
       params.gravity = -5.0f;
       params.special = special;
-      params.time_step = g_unk00a95fe0;
+      params.time_step = FRAMETIME;
       params.lighting_data = &object->lighting_packet;
       params.flags = 0x90;
       params.stop_fn = PartStop_Flickerer;

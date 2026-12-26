@@ -830,7 +830,7 @@ i32 FUN_005a7970(Unk5a7970Obj *obj, i32 anim, f32 *out) {
         bits &= 0x7fffffff;
         a = *(f32 *)&bits;
         if (ParticlesPerSecond(a * 2.5, FRAMETIME) > 0) {
-          NewBuzzFrames(*obj->pad, 1, 0);
+          NewBuzzFrames((nupad_s *)(*obj->pad), 1, 0);
         } else {
           *out = 0.0f;
         }

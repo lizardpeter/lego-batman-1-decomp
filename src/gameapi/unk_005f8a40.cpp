@@ -152,15 +152,15 @@ extern "C" i32 ShadowRoofInfo(void);
 extern "C" i32 NewShadowOnPlatform(void);
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 extern "C" f32 EShadY;       // C data in terrain.c (Mac: _EShadY)
-extern f32 ShadRoofY;
-extern nuvec_s EShadNorm;
+extern "C" f32 ShadRoofY;
+extern "C" nuvec_s EShadNorm;
 extern nuvec_s g_unk0095fd20;
 extern u32 g_unk009623b4;
 extern u32 g_unk00aca1f0;
 extern i32 BonusArea;
 extern i32 g_unk00aca574;
 extern i16 temp_zrot;
-extern u16 g_unk00aa0560;
+extern i16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aca1fc
 extern void (*g_unk00aca1fc)(GameObject_s *obj);
 
@@ -224,7 +224,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
       FindAnglesZX(&EShadNorm, 0, 0);
       object->water_normal = EShadNorm;
       FindAnglesZX(&object->water_normal, 0, 0);
-      object->tilt_target_pitch = g_unk00aa0560;
+      object->tilt_target_pitch = temp_xrot;
       object->tilt_target_roll = temp_zrot;
     }
   } else {
@@ -900,8 +900,8 @@ void InitSurfaceInfo(GameObject_s *game_object) {
   if (object->floor_height != 2000000.0) {
     GetSurfaceInfo(game_object, 1, object->floor_height);
     FindAnglesZX(&object->surface_normal, 0, 0);
-    object->surface_pitch = g_unk00aa0560;
-    object->shadow_pitch = g_unk00aa0560;
+    object->surface_pitch = temp_xrot;
+    object->shadow_pitch = temp_xrot;
     object->surface_roll = temp_zrot;
     object->shadow_roll = temp_zrot;
   } else {

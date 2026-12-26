@@ -1164,7 +1164,7 @@ i32 Unk_00433130(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x00433140
 int ReturnZero_00433140(i32) { return 0; }
 
-extern i32 g_unk00ad1178;
+extern i32 Arcade;
 extern i32 g_unk009cca68;
 extern i32 g_unk_00ab39c4;
 extern void *g_unk009ca7f0;
@@ -1185,7 +1185,7 @@ i32 FUN_00433150(void) {
       g_unk009c5a14 = 0.0f;
     }
   }
-  if (g_unk00ad1178 != 0 || g_unk009cca68 != 0 || Cheat_PowerUpActive(-1)) {
+  if (Arcade != 0 || g_unk009cca68 != 0 || Cheat_PowerUpActive(-1)) {
     return 1;
   }
   if (w->level != g_unk009ca7f0 && w->level != g_unk009ca7f4) {

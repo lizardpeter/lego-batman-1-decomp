@@ -1050,7 +1050,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
             obj->attracto->collected_count++;
             obj->f998 = 0.2f;
             obj->attracto->timer = 0.1f;
-            NewBuzzFrames(obj->pad->pad, 1, 0);
+            NewBuzzFrames((nupad_s *)obj->pad->pad, 1, 0);
             if (obj->attracto->collected_count == obj->attracto->capacity) {
               obj->attracto->filled = 1;
               obj->attracto->timer = 0.0f;
@@ -1114,8 +1114,8 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
             Shard_Collect((SHARD_s *)shard, (GameObject_s *)obj);
           } else {
             shard->f3c_5 = 1;
-            NewRumble(obj->pad->pad, qrand() * 1.5259021893143654e-05 * 0.25,
-                      0);
+            NewRumble((nupad_s *)obj->pad->pad,
+                      qrand() * 1.5259021893143654e-05 * 0.25, 0);
           }
         }
       }
