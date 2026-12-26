@@ -33,13 +33,13 @@ i32 NuInstSurfGeom::DestroyPS() {
 // GLOBAL: LEGOBATMAN 0x029dcc11
 extern char g_nuScreenDumpPending;
 // GLOBAL: LEGOBATMAN 0x029d1048
-extern char *g_nuScreenDumpName;
+char *g_nuScreenDumpName;
 // GLOBAL: LEGOBATMAN 0x029d104c
-extern i32 g_nuScreenDumpIndex;
+i32 g_nuScreenDumpIndex;
 // GLOBAL: LEGOBATMAN 0x029d1050
-extern i32 g_nuScreenDumpUnk029d1050;
+i32 g_nuScreenDumpUnk029d1050;
 // GLOBAL: LEGOBATMAN 0x029d1054
-extern i32 g_nuScreenDumpUnk029d1054;
+i32 g_nuScreenDumpUnk029d1054;
 
 void NudxFw_GrabThumbnailScreenshotAsBMP(i32 a, i32 b);
 void NudxFw_ReleaseThumbnailScreenshotData();

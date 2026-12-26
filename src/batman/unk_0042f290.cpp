@@ -233,9 +233,9 @@ struct Zap4e0Obj {
   char pad163a[0x1648 - 0x163a];
 };
 // GLOBAL: LEGOBATMAN 0x00937190
-extern char g_unk00937190;
+char g_unk00937190 = 4;
 // GLOBAL: LEGOBATMAN 0x00937080
-extern char g_unk00937080;
+char g_unk00937080 = 12;
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -516,9 +516,9 @@ struct Unk42fec0Obj {
   f32 f1448;
 };
 
-extern i32 g_unk00936c74;
-extern i32 g_unk00936c78;
-extern i32 g_unk00936c7c;
+i32 g_unk00936c74 = 1033476506;
+i32 g_unk00936c78 = 0;
+i32 g_unk00936c7c = 1053609165;
 
 // FUNCTION: LEGOBATMAN 0x0042fec0
 void FUN_0042fec0(Unk42fec0Obj *obj) {
@@ -652,7 +652,15 @@ struct ShockObj {
   char pad1636[0x1648 - 0x1636];
 };
 // GLOBAL: LEGOBATMAN 0x00936d48
-extern f32 g_unk00936d48;
+f32 g_unk00936d48 = 32768.0f;
+// GLOBAL: LEGOBATMAN 0x00936e38
+i32 g_unk00936e38 = 1;
+// GLOBAL: LEGOBATMAN 0x00936e3c
+f32 g_unk00936e3c = 0.01f;
+// GLOBAL: LEGOBATMAN 0x00936e40
+f32 g_unk00936e40 = -0.025f;
+// GLOBAL: LEGOBATMAN 0x00936fd0
+char Unk00936fd0 = -36;
 // GLOBAL: LEGOBATMAN 0x00936408
 extern i16 g_unk00936408;
 // GLOBAL: LEGOBATMAN 0x0095f624

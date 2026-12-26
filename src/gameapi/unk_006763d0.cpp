@@ -90,7 +90,7 @@ typedef struct PUZZLESYS_s {
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00ad2a58
-extern nuhspecial_s g_puzzleTarget;
+nuhspecial_s g_puzzleTarget;
 // GLOBAL: LEGOBATMAN 0x00ad2a64
 extern nuhspecial_s g_puzzleGlow;
 

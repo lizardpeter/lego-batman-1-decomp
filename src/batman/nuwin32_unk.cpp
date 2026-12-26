@@ -30,7 +30,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 extern "C" void *NuDatSet(void *value);
 
 // GLOBAL: LEGOBATMAN 0x009d10cc
-extern i32 g_nuWin32Unk009d10cc;
+i32 g_nuWin32Unk009d10cc;
 // GLOBAL: LEGOBATMAN 0x009d109c
 extern void *g_nuWin32Unk009d109c[];
 
@@ -77,11 +77,11 @@ extern "C" void PcFrameStatsReset(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009d10d0
-extern u8 g_unk009d10d0;
+u8 g_unk009d10d0;
 // GLOBAL: LEGOBATMAN 0x009d10c4
-extern i32 g_unk009d10c4;
+i32 g_unk009d10c4;
 // GLOBAL: LEGOBATMAN 0x009d10c8
-extern bool g_unk009d10c8;
+bool g_unk009d10c8;
 
 // PcWindowOptions.forceshadermodel (the struct is declared further down).
 // GLOBAL: LEGOBATMAN 0x0094c0c0
@@ -442,9 +442,9 @@ extern "C" i32 PcWriteUserFile(const char *name, const char *prefix,
 }
 
 // GLOBAL: LEGOBATMAN 0x009d1698
-extern char PcFileDirectory[256];
+char PcFileDirectory[256];
 // GLOBAL: LEGOBATMAN 0x009d1598
-extern char PcFilePath[256];
+char PcFilePath[256];
 
 extern "C"
     __declspec(dllimport) int __stdcall SHCreateDirectoryExA(HWND, LPCSTR,
@@ -507,7 +507,7 @@ i32 Unk_00527af0(void) { return 1; }
 // FUNCTION: LEGOBATMAN 0x00527b00
 void SetSaveFolderParam(i32 v) { g_unk0094d3a4 = v; }
 
-extern i32 g_unk009d136c;
+i32 g_unk009d136c;
 
 // FUNCTION: LEGOBATMAN 0x00527b50
 void FUN_00527b50(void *src) {
@@ -536,7 +536,7 @@ extern i32 g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x0094d3b0
 extern i32 g_unk0094d3b0;
 // GLOBAL: LEGOBATMAN 0x009d1350
-extern i32 g_unk009d1350;
+i32 g_unk009d1350;
 
 // FUNCTION: LEGOBATMAN 0x00527b10
 extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
@@ -550,7 +550,7 @@ extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
 extern "C" i32 PCDeviceShowCursor(i32 show);
 extern i32 g_unk0094d3a0;
 extern void *g_unk009d1170;
-extern i32 g_unk009d1370;
+i32 g_unk009d1370;
 extern i32(__stdcall *g_unk02a17ba4)(i32);
 extern i32(__stdcall *g_unk02a17bb4)(void *);
 
@@ -564,7 +564,13 @@ u8 *Unk_00527b90(void) { return g_unk009d1154; }
 void Unk_00527ba0(i32 value) { g_unk009d1370 = value; }
 
 // GLOBAL: LEGOBATMAN 0x009d1330
-extern i32 g_unk009d1330;
+i32 g_unk009d1330;
+// GLOBAL: LEGOBATMAN 0x009d1334
+i32 g_unk009d1334;
+// GLOBAL: LEGOBATMAN 0x009d1338
+i32 g_unk009d1338;
+// GLOBAL: LEGOBATMAN 0x009d133c
+i32 g_unk009d133c;
 
 // FUNCTION: LEGOBATMAN 0x00527bb0
 void Unk_00527bb0(i32 value) { g_unk009d1330 = value; }
@@ -614,9 +620,17 @@ void Unk_00527c50(f32 *a, f32 *b) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009d1360
-extern i32 g_pcClientX;
+i32 g_pcClientX;
 // GLOBAL: LEGOBATMAN 0x009d1364
-extern i32 g_pcClientY;
+i32 g_pcClientY;
+// GLOBAL: LEGOBATMAN 0x009d1374
+u32 g_unk009d1374;
+// GLOBAL: LEGOBATMAN 0x009d1378
+u32 g_unk009d1378;
+// GLOBAL: LEGOBATMAN 0x009d137c
+i32 g_pcWindowCallbackCount;
+// GLOBAL: LEGOBATMAN 0x009d1380
+u32 g_pcScreenSaverEnabled;
 // GLOBAL: LEGOBATMAN 0x0094d3c0
 extern u32 g_unk0094d3c0;
 // GLOBAL: LEGOBATMAN 0x0094d3c4

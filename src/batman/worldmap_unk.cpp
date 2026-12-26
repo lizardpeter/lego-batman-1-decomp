@@ -307,7 +307,7 @@ VuVec FUN_0051a0e0(const VuVec &v, f32 s) {
 }
 
 extern const f64 g_unk00851438;
-extern f32 g_unk00945f28;
+f32 g_unk00945f28 = 0.08f;
 
 // GLOBAL: LEGOBATMAN 0x0085f90c
 extern const f32 g_unk0085f90c;
@@ -316,9 +316,9 @@ extern VuVec g_unk00945e70;
 // GLOBAL: LEGOBATMAN 0x00945e80
 extern VuVec g_unk00945e80;
 // GLOBAL: LEGOBATMAN 0x00945f2c
-extern f32 g_unk00945f2c;
+f32 g_unk00945f2c = 0.001f;
 // GLOBAL: LEGOBATMAN 0x00945f30
-extern f32 g_unk00945f30;
+f32 g_unk00945f30 = 0.035f;
 
 // The material's colour scaled by k, or r, g, b if it cannot be read.
 static __forceinline u32 MtlColour(numtl_s *mtl, u8 r, u8 g, u8 b, u8 a,
@@ -582,8 +582,8 @@ i32 WorldMap::IsBeaconVisible(int index) const {
   return 0;
 }
 
-extern u8 g_unk00945f61;
-extern u8 g_unk00945f62;
+u8 g_unk00945f61 = 128;
+u8 g_unk00945f62 = 32;
 char *NuIToA(i32 value, char *buffer, i32 radix);
 
 // Mac: InteractiveDisplay::MakeColour32. The material's colour scales r, g, b;

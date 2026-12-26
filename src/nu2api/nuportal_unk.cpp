@@ -386,7 +386,7 @@ i32 FUN_00717a90(i32 bar, i32 slot) {
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3fd8
-extern i32 g_unk029f3fd8;
+i32 g_unk029f3fd8;
 
 // FUNCTION: LEGOBATMAN 0x00717ac0
 void Unk_00717ac0(void) { g_unk029f3fd8 = 1; }
@@ -438,13 +438,13 @@ void NuMtxSetZero(numtx_s *m);
 void Unk_00717af0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x029f3fd0
-extern i32 g_unk029f3fd0;
+i32 g_unk029f3fd0;
 
 // FUNCTION: LEGOBATMAN 0x00717b00
 void Unk_00717b00(i32 value) { g_unk029f3fd0 = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3fd4
-extern i32 g_unk029f3fd4;
+i32 g_unk029f3fd4;
 
 // FUNCTION: LEGOBATMAN 0x00717b10
 void Unk_00717b10(i32 value) { g_unk029f3fd4 = value; }
@@ -1581,7 +1581,7 @@ i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char **args, int argc, int flags, f32 time);
 
 // GLOBAL: LEGOBATMAN 0x029f3fec
-extern i32 g_unk029f3fec;
+i32 g_unk029f3fec;
 
 // FUNCTION: LEGOBATMAN 0x00719880
 void Unk_00719880(i32 value) { g_unk029f3fec = value; }
@@ -1940,25 +1940,25 @@ void NuHGobjPOIMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix,
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3ff4
-extern i32 g_unk029f3ff4;
+i32 g_unk029f3ff4;
 
 // FUNCTION: LEGOBATMAN 0x00719f70
 void Unk_00719f70(i32 value) { g_unk029f3ff4 = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3ff8
-extern i32 g_unk029f3ff8;
+i32 g_unk029f3ff8;
 
 // FUNCTION: LEGOBATMAN 0x00719f80
 void Unk_00719f80(i32 value) { g_unk029f3ff8 = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3ffc
-extern i32 g_unk029f3ffc;
+i32 g_unk029f3ffc;
 
 // FUNCTION: LEGOBATMAN 0x00719f90
 void Unk_00719f90(i32 value) { g_unk029f3ffc = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f4000
-extern i32 g_unk029f4000;
+i32 g_unk029f4000;
 
 // FUNCTION: LEGOBATMAN 0x00719fa0
 void Unk_00719fa0(i32 value) { g_unk029f4000 = value; }

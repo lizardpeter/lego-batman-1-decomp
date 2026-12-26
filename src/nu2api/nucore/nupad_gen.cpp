@@ -955,7 +955,7 @@ extern NUFILEDEVICE *g_unk0099f288;
 // GLOBAL: LEGOBATMAN 0x00af6528
 extern NUFILEDEVICE devices[];
 // GLOBAL: LEGOBATMAN 0x00af318c
-extern int numdevices;
+int numdevices;
 int NuStrNICmp(const char *a, const char *b, int n);
 
 // FUNCTION: LEGOBATMAN 0x006dc9e0
@@ -2993,7 +2993,7 @@ typedef struct nudathdr_s {
   char *name;                      // 0xbc
 } NUDATHDR;
 // GLOBAL: LEGOBATMAN 0x00b0388c
-extern int nufile_buffering_enabled;
+int nufile_buffering_enabled;
 
 // FUNCTION: LEGOBATMAN 0x006dc7a0
 int NuStrFixExtPlatform(char *dst, char *src, char *ext, int dst_size,
@@ -3809,9 +3809,9 @@ extern i32 g_unk009d1334;
 // GLOBAL: LEGOBATMAN 0x00b038d0
 extern void (*nuapi_endframe_callbackfn)(void);
 // GLOBAL: LEGOBATMAN 0x0099f298
-extern int nuapi_min_delay;
+int nuapi_min_delay = 20;
 // GLOBAL: LEGOBATMAN 0x00af6500
-extern f32 elapsedShaderTimeAPI;
+f32 elapsedShaderTimeAPI;
 // GLOBAL: LEGOBATMAN 0x029f3ee4
 extern f32 g_unk029f3ee4;
 
@@ -6194,7 +6194,7 @@ void *NuMemFileUnk006db2d0(int file) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00b03938
-extern i32 g_unk00b03938;
+i32 g_unk00b03938;
 // GLOBAL: LEGOBATMAN 0x009d5844
 extern volatile i32 g_unk009d5844;
 
@@ -7137,6 +7137,10 @@ typedef struct nufilepakitem_s {
 
 // GLOBAL: LEGOBATMAN 0x00b038b4
 static i32 fpk_err;
+// GLOBAL: LEGOBATMAN 0x00b038b8
+NUFPAR *fpars;
+// GLOBAL: LEGOBATMAN 0x00b038bc
+char *fparbuffers;
 
 extern "C" i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
 
@@ -7447,7 +7451,7 @@ int NuFileSmallFileOpen(char *path) {
 // GLOBAL: LEGOBATMAN 0x00b038a0
 int nufile_lasterror;
 // GLOBAL: LEGOBATMAN 0x00b03890
-extern int nufile_try_packed;
+int nufile_try_packed;
 int NuDatFileLoadBuffer(NUDATHDR *dat, char *name, void *dest, int buf_size);
 struct NUPPHEADER {
   unsigned int magic;

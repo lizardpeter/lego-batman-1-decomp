@@ -568,9 +568,9 @@ struct GizPanelDrawInfo {
 // GLOBAL: LEGOBATMAN 0x0093e714
 extern GizPanelDrawInfo g_unk0093e714[];
 // GLOBAL: LEGOBATMAN 0x0093e704
-extern f32 g_unk0093e704;
+f32 g_unk0093e704 = -0.123f;
 // GLOBAL: LEGOBATMAN 0x0093e708
-extern f32 g_unk0093e708;
+f32 g_unk0093e708 = 0.0775f;
 // GLOBAL: LEGOBATMAN 0x00a96020
 extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00a96028
@@ -1149,7 +1149,7 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
 
 extern const f32 g_unk008510bc;
 extern const f32 g_unk00851af4;
-extern const f32 g_unk0093e70c;
+f32 g_unk0093e70c = 0.001f;
 extern nuvec_s ShadNorm;
 
 // FUNCTION: LEGOBATMAN 0x004910e0

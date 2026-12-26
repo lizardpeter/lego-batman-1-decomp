@@ -336,7 +336,7 @@ extern u32 ZeroRTL;
 extern void *GameCam;
 // GLOBAL: LEGOBATMAN 0x0093ab10
 extern char *g_unk0093ab10[];
-extern i32 g_unk009c5a00;
+i32 g_unk009c5a00;
 extern i32 g_unk00936e34;
 extern i32 g_unk00961b30;
 extern u8 g_unk00941058[];
@@ -541,7 +541,7 @@ struct Unk432290Obj {
 };
 
 extern i32 g_unk009c5a00;
-extern i32 g_unk009c5a04;
+i32 g_unk009c5a04;
 
 // FUNCTION: LEGOBATMAN 0x00432290
 u32 FUN_00432290(Unk432290Obj *obj) {
@@ -1170,7 +1170,9 @@ extern i32 g_unk_00ab39c4;
 extern void *g_unk009ca7f0;
 extern void *g_unk009ca7f4;
 // GLOBAL: LEGOBATMAN 0x009c5a14
-extern f32 g_unk009c5a14;
+f32 g_unk009c5a14;
+// GLOBAL: LEGOBATMAN 0x009c5a0c
+i32 g_unk009c5a0c;
 extern GameObject_s *Player[8];
 i32 Cheat_PowerUpActive(i32 index);
 GameObject_s *FindNearestBoss(nuvec_s *position, f32 range,
@@ -2025,7 +2027,7 @@ struct PointInfo00434630 {
   i32 got[7];
 };
 // GLOBAL: LEGOBATMAN 0x009c5a1c
-extern PointInfo00434630 g_unk009c5a1c;
+PointInfo00434630 g_unk009c5a1c;
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
 extern Collection00434630 g_unk00ad0bd8;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
@@ -2541,7 +2543,7 @@ extern f32 g_unk_00aca844, g_unk_00aca840;
 extern GIZMOBLOWUPTYPE_s *g_unk00ac739c;
 extern GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
 // GLOBAL: LEGOBATMAN 0x009c5a54
-extern i32 g_unk009c5a54;
+i32 g_unk009c5a54;
 // GLOBAL: LEGOBATMAN 0x009ca1b0
 extern u32 g_unk009ca1b0[2];
 extern nuhspecial_s g_unk009ca300[];

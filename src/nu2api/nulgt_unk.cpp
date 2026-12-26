@@ -2238,7 +2238,7 @@ extern "C" void NuDisplayListExecute(NUDISPLAYLISTITEM *item,
 }
 
 // GLOBAL: LEGOBATMAN 0x009a7278
-extern i32 g_unk009a7278;
+i32 g_unk009a7278 = 12345;
 
 // FUNCTION: LEGOBATMAN 0x00722700
 void Unk_00722700(void) {

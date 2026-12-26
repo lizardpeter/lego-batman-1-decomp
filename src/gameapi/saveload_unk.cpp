@@ -26,16 +26,18 @@
 #include "menu_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x0099efd0
-extern i32 SAVESLOTS;
+i32 SAVESLOTS = 6;
 typedef void (*SAVE_VOID_FN)(void);
 // GLOBAL: LEGOBATMAN 0x0099efd4
-extern f32 memcard_autosavecanceldelay;
+f32 memcard_autosavecanceldelay = 1.5f;
+// GLOBAL: LEGOBATMAN 0x0099efd8
+i32 SAVESIZE = 50;
 // GLOBAL: LEGOBATMAN 0x00ad73d0
-extern f32 memcard_loadmessage_delay;
+f32 memcard_loadmessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73e4
-extern f32 memcard_loadresult_delay;
+f32 memcard_loadresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73d4
-extern f32 memcard_savemessage_delay;
+f32 memcard_savemessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73e8
 extern f32 memcard_saveresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad7398
@@ -45,25 +47,25 @@ extern f32 memcard_autosavepostdelay;
 // GLOBAL: LEGOBATMAN 0x00ad73a0
 extern i32 memcard_autosaveinprogress;
 // GLOBAL: LEGOBATMAN 0x00ad73d8
-extern f32 memcard_formatmessage_delay;
+f32 memcard_formatmessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73ec
-extern f32 memcard_formatresult_delay;
+f32 memcard_formatresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73dc
-extern f32 memcard_createmessage_delay;
+f32 memcard_createmessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73f0
-extern f32 memcard_createresult_delay;
+f32 memcard_createresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73e0
-extern f32 memcard_deletemessage_delay;
+f32 memcard_deletemessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73f4
-extern f32 memcard_deleteresult_delay;
+f32 memcard_deleteresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73f8
-extern f32 memcard_message_delay;
+f32 memcard_message_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73fc
-extern f32 memcard_result_delay;
+f32 memcard_result_delay;
 // GLOBAL: LEGOBATMAN 0x00969010
 extern i32 saveload_cardtype;
 // GLOBAL: LEGOBATMAN 0x00ad73c0
-extern i32 memcard_justformatted;
+i32 memcard_justformatted;
 // GLOBAL: LEGOBATMAN 0x00ad3434
 extern i32 saveload_autosavedisabled;
 // GLOBAL: LEGOBATMAN 0x00ad7394
@@ -113,7 +115,7 @@ extern i32 memcard_formatfailed;
 // GLOBAL: LEGOBATMAN 0x00ad72d4
 extern i32 MenuSaveOccurred;
 // GLOBAL: LEGOBATMAN 0x00ad7430
-extern SAVE_VOID_FN savesuccessfn;
+SAVE_VOID_FN savesuccessfn;
 
 // GLOBAL: LEGOBATMAN 0x00ad6974
 extern i32 menu_flash;
@@ -144,7 +146,7 @@ extern i32 MenuA;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
 extern f32 MenuTextScale;
 // GLOBAL: LEGOBATMAN 0x00ad742c
-extern i32 memcard_slotsused;
+i32 memcard_slotsused;
 // GLOBAL: LEGOBATMAN 0x00ad7350
 extern u8 MENUNORMALB;
 // GLOBAL: LEGOBATMAN 0x0099e3d0
@@ -174,17 +176,17 @@ extern void (*drawslotinfofn)(f32, f32, i32, i32);
 
 typedef i32 (*SAVE_HASH_FN)(void);
 // GLOBAL: LEGOBATMAN 0x00ad7418
-extern SAVE_HASH_FN memcard_hashfn;
+SAVE_HASH_FN memcard_hashfn;
 // GLOBAL: LEGOBATMAN 0x00ad7408
-extern void *memcard_savedata;
+void *memcard_savedata;
 // GLOBAL: LEGOBATMAN 0x00ad7410
-extern i32 memcard_savedatasize;
+i32 memcard_savedatasize;
 // GLOBAL: LEGOBATMAN 0x00ad740c
-extern void *memcard_savedatabuffer;
+void *memcard_savedatabuffer;
 // GLOBAL: LEGOBATMAN 0x00ad7414
 extern i32 memcard_autosave;
 // GLOBAL: LEGOBATMAN 0x00ad741c
-extern i32 g_saveUnk00ad741c;
+i32 g_saveUnk00ad741c;
 
 // Batman's version: no header data, at most 6 slots.
 // FUNCTION: LEGOBATMAN 0x006c1590
@@ -203,11 +205,11 @@ extern "C" void SaveSystemInitialiseEx(i32 slots, SAVE_HASH_FN make_save_hash,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7420
-extern void *memcard_headerdata;
+void *memcard_headerdata;
 // GLOBAL: LEGOBATMAN 0x00ad7428
-extern i32 memcard_headerdatasize;
+i32 memcard_headerdatasize;
 // GLOBAL: LEGOBATMAN 0x00ad7424
-extern void *memcard_headerdatabuffer;
+void *memcard_headerdatabuffer;
 
 // The version with header data (the Mac build's SaveSystemInitialiseEx; the C
 // name is taken by the one above, which src/batman calls).
@@ -495,7 +497,7 @@ extern "C" i32 TriggerAutoSave(void) {
 extern void (*buttonmapfn)(char *, char *);
 extern "C" i32 PcInput_GetCtrlInputString(int pad, int ctrl, char *out);
 
-extern i32 g_unk00ad746c;
+i32 g_unk00ad746c;
 
 typedef struct vufnt_s VUFNT;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
@@ -637,12 +639,12 @@ void TextDecodeCodeword(char *source, char *destination) {
   PcInput_GetCtrlInputString(device, button, destination);
 }
 
-extern i32 g_unk00ad7470;
+i32 g_unk00ad7470;
 
 extern i32 g_unk00ad7448;
 extern void *g_unk00ad7434;
-extern void *g_unk00ad744c;
-extern f32 g_unk0099f02c;
+void *g_unk00ad744c;
+f32 g_unk0099f02c = 1.0f;
 extern f32 g_unk0099eff0;
 extern f32 g_unk0099efec;
 struct Fnt006c2370 {
@@ -759,13 +761,13 @@ extern f32 text3d_width;
 // GLOBAL: LEGOBATMAN 0x00ad69c8
 extern f32 text3d_height;
 // GLOBAL: LEGOBATMAN 0x00ad7468
-extern i32 TextPrintMode;
+i32 TextPrintMode;
 // GLOBAL: LEGOBATMAN 0x00ad7464
-extern i32 followon_line;
+i32 followon_line;
 // GLOBAL: LEGOBATMAN 0x0099f024
-extern i32 Unk0099f024;
+i32 Unk0099f024 = 1;
 // GLOBAL: LEGOBATMAN 0x0099f020
-extern u32 Unk0099f020;
+u32 Unk0099f020 = 0x80808080;
 // GLOBAL: LEGOBATMAN 0x0099f070
 extern i32 Unk0099f070;
 // GLOBAL: LEGOBATMAN 0x0099f074
@@ -773,11 +775,11 @@ extern i32 Unk0099f074;
 // GLOBAL: LEGOBATMAN 0x0099f078
 extern i32 Unk0099f078;
 // GLOBAL: LEGOBATMAN 0x0099effc
-extern u8 text_preset_r[12];
+u8 text_preset_r[12] = {128, 128, 0, 0, 0, 128, 128, 128};
 // GLOBAL: LEGOBATMAN 0x0099f008
-extern u8 text_preset_g[12];
+u8 text_preset_g[12] = {128, 0, 128, 0, 128, 0, 128, 96};
 // GLOBAL: LEGOBATMAN 0x0099f014
-extern u8 text_preset_b[12];
+u8 text_preset_b[12] = {128, 0, 0, 128, 128, 128};
 
 #define IS_BUTTON(d, i)                                                        \
   (((d)[i] == 0xd4 && (d)[(i) + 1] >= 0xb1 && (d)[(i) + 1] <= 0xbf) ||         \
@@ -1561,7 +1563,7 @@ void NuQFntSetICGap(VUFNT *font, f32 gap);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 void NuQFntPrintW(VUFNT *font, u16 *text);
 extern void *g_unk00ad7444;
-extern f32 g_unk0099eff8;
+f32 g_unk0099eff8 = 0.004f;
 
 // FUNCTION: LEGOBATMAN 0x006c3d00
 extern "C" void MatrixText(void *font, unsigned char *text, f32 x, f32 y, f32 z,
@@ -2032,7 +2034,7 @@ void MenuText3DShadow(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 
 extern char *g_unk0099e480;
 extern char *g_unk0099e484;
-extern f32 g_unk0099e3cc;
+f32 g_unk0099e3cc = -0.10664f;
 extern f32 g_unk0099e3c4;
 extern f32 g_unk0099f02c;
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
@@ -2160,9 +2162,9 @@ extern void (*predrawfn)(MENU *menu);
 // GLOBAL: LEGOBATMAN 0x0099e3b0
 extern void (*headerdrawfn)(void);
 // GLOBAL: LEGOBATMAN 0x0099e3a0
-extern i32 g_enableButtonPrompts;
+i32 g_enableButtonPrompts = 1;
 // GLOBAL: LEGOBATMAN 0x0099e3a4
-extern f32 g_menuPromptAlphaMin;
+f32 g_menuPromptAlphaMin = 0.3f;
 
 // FUNCTION: LEGOBATMAN 0x006c4c90
 void DrawMenu(i32 paused) {
@@ -2380,7 +2382,7 @@ extern f32 QFONTSCALEX;
 // GLOBAL: LEGOBATMAN 0x0099eff0
 extern f32 QFONTSCALEY;
 // GLOBAL: LEGOBATMAN 0x0099eff4
-extern f32 SmartTextDefaultWidth;
+f32 SmartTextDefaultWidth = 1.5f;
 // GLOBAL: LEGOBATMAN 0x00ad697c
 extern f32 SmartTextLongestWidth;
 
@@ -2740,7 +2742,7 @@ extern "C" VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e3b4
-extern f32 g_unk0099e3b4;
+f32 g_unk0099e3b4 = 0.8f;
 
 // FUNCTION: LEGOBATMAN 0x006c6360
 void Unk_006c6360(char *text, i32 red, i32 green, i32 blue) {
@@ -2763,7 +2765,7 @@ void Unk_006c6420(char *text, i32 red, i32 green, i32 blue) {
 extern f32 g_unk0099e3cc;
 extern f32 g_unk0099e3dc;
 extern f32 g_unk0099e3e0;
-extern f32 g_unk0099e3e4;
+f32 g_unk0099e3e4 = 1.25f;
 extern f32 g_unk00ad7314;
 extern i32 g_unk00ad735c;
 extern i32 g_unk00ad6974;
@@ -3332,7 +3334,7 @@ extern char *apitxt_RETRY;
 extern f32 MENUDY;
 
 // GLOBAL: LEGOBATMAN 0x0099e3b8
-extern f32 MENUBOTY;
+f32 MENUBOTY = -0.75f;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gamemenuall.cpp

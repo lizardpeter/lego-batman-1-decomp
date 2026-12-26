@@ -46,10 +46,10 @@ struct IndexEntryView {
   char *name;
   i32 *idx;
 };
-extern i32 g_unk00967968;
-extern i32 g_unk0096796c;
+i32 g_unk00967968 = -2;
+i32 g_unk0096796c = -1;
 static IndexEntryView *g_unk00ad1fc8;
-extern i32 g_unk00ad1fcc;
+i32 g_unk00ad1fcc;
 
 // FUNCTION: LEGOBATMAN 0x0065e6e0
 void edSpline_RegisterSplineTypes(IndexEntryView *entries) {
@@ -416,7 +416,7 @@ struct Unk65efe0Obj {
   i32 count;
   Unk65efe0Entry *entries;
 };
-extern i32 g_unk00ad1fe4;
+i32 g_unk00ad1fe4;
 
 // FUNCTION: LEGOBATMAN 0x0065efe0
 void FUN_0065efe0(Unk65efe0Obj *obj) {
@@ -447,7 +447,7 @@ void FUN_0065efe0(Unk65efe0Obj *obj) {
   }
 }
 
-extern i32 g_unk00ad1fe8;
+i32 g_unk00ad1fe8;
 extern i32 g_unk009cac60;
 
 struct Unk65f0d0Hdr {

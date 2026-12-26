@@ -150,17 +150,19 @@ BlackCrossFade g_unk0095f920;
 u8 ScreenGrabNeeded;
 
 // GLOBAL: LEGOBATMAN 0x00a97c54
-extern f32 MainRenderTime;
+f32 MainRenderTime;
+// GLOBAL: LEGOBATMAN 0x00a97c58
+f32 MainRenderTargetTime;
 // GLOBAL: LEGOBATMAN 0x00a97bfc
 static numtl_s *pause_rndr_mtl;
 // GLOBAL: LEGOBATMAN 0x00a97db0
-extern i32 g_unk00a97db0; // screen rect x
+i32 g_unk00a97db0; // screen rect x
 // GLOBAL: LEGOBATMAN 0x00a97db4
-extern i32 g_unk00a97db4; // screen rect y
+i32 g_unk00a97db4; // screen rect y
 // GLOBAL: LEGOBATMAN 0x0095f9f8
-extern i32 g_unk0095f9f8; // screen rect width
+i32 g_unk0095f9f8 = 10240; // screen rect width
 // GLOBAL: LEGOBATMAN 0x0095f9fc
-extern i32 g_unk0095f9fc; // screen rect height
+i32 g_unk0095f9fc = 3584; // screen rect height
 
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene();
@@ -173,10 +175,10 @@ void NuRndrEndScene();
 #include "../nu2api/numath/nuvec.h"
 
 // GLOBAL: LEGOBATMAN 0x00a97c48
-extern nuhspecial_s FadeLoop_ObjHSpecial;
+nuhspecial_s FadeLoop_ObjHSpecial;
 
 // GLOBAL: LEGOBATMAN 0x00a97cf4
-extern struct NUGSCN_s *FadeLoop_ObjScene;
+struct NUGSCN_s *FadeLoop_ObjScene;
 
 struct Unk_005a3e80_s {
   Unk_005a3e80_s *Get();
@@ -223,17 +225,17 @@ void FadeLoop_DrawObj(float alpha) {
 extern struct NUGSCN_s *backdrop_scene;
 
 // GLOBAL: LEGOBATMAN 0x00a97cfc
-extern f32 g_backdropColourTarget0;
+f32 g_backdropColourTarget0;
 // GLOBAL: LEGOBATMAN 0x00a97d00
-extern f32 g_backdropColourTarget1;
+f32 g_backdropColourTarget1;
 // GLOBAL: LEGOBATMAN 0x00a97d04
-extern f32 g_backdropColourTarget2;
+f32 g_backdropColourTarget2;
 // GLOBAL: LEGOBATMAN 0x00a97d08
-extern f32 g_backdropColourTarget3;
+f32 g_backdropColourTarget3;
 // GLOBAL: LEGOBATMAN 0x00a97d0c
-extern f32 g_backdropColourTarget4;
+f32 g_backdropColourTarget4;
 // GLOBAL: LEGOBATMAN 0x0095f838
-extern f32 g_backdropColourBlend;
+f32 g_backdropColourBlend = 24.0f;
 
 // GLOBAL: LEGOBATMAN 0x00a97ce8
 extern NUMTL *g_unk00a97ce8;
@@ -289,19 +291,19 @@ void BackDrop_ClearColourTargets(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a97d10
-extern f32 g_unk00a97d10;
+f32 g_unk00a97d10;
 // GLOBAL: LEGOBATMAN 0x00a97d14
-extern f32 g_unk00a97d14;
+f32 g_unk00a97d14;
 // GLOBAL: LEGOBATMAN 0x00a97d18
-extern f32 g_unk00a97d18;
+f32 g_unk00a97d18;
 // GLOBAL: LEGOBATMAN 0x00a97d1c
-extern f32 g_unk00a97d1c;
+f32 g_unk00a97d1c;
 // GLOBAL: LEGOBATMAN 0x00a97d20
-extern f32 g_unk00a97d20;
+f32 g_unk00a97d20;
 // GLOBAL: LEGOBATMAN 0x0095f83c
-extern f32 g_unk0095f83c;
+f32 g_unk0095f83c = 24.0f;
 // GLOBAL: LEGOBATMAN 0x00a97d24
-extern f32 g_unk00a97d24;
+f32 g_unk00a97d24;
 // GLOBAL: LEGOBATMAN 0x00867c08
 extern const f32 g_unk00867c08; // 0.0001f
 
@@ -322,7 +324,7 @@ void BackDrop_ResetColours(void) {
   g_backdropColourBlend = 0.0f;
 }
 
-extern i32 g_unk00a97d28;
+i32 g_unk00a97d28;
 extern f32 FRAMETIME;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 #define RenderBackdropBlack g_unk00a97d28
@@ -427,7 +429,7 @@ void BackDrop_Update(f32 dt) {
 }
 
 extern nuhspecial_s g_unk00a97bc0[4];
-extern i32 g_unk00a97cf8;
+i32 g_unk00a97cf8;
 extern const f64 g_unk00852278;
 extern void (*g_unk00a97d48)(f32 *);
 
@@ -632,6 +634,10 @@ GameFog_unk GameFogOld;
 static GameFog_unk GameFogNew;
 // GLOBAL: LEGOBATMAN 0x00a97ca0
 GameFog_unk GameFog;
+// GLOBAL: LEGOBATMAN 0x00a97cbc
+i32 DAT_00a97cbc;
+// GLOBAL: LEGOBATMAN 0x00a97ce0
+i32 g_unk00a97ce0[2];
 // GLOBAL: LEGOBATMAN 0x00a97c40
 extern f32 dof_fstop;
 // GLOBAL: LEGOBATMAN 0x0095f840
@@ -1009,8 +1015,8 @@ void FUN_005a5280(void) {
   g_unk00a97d4c = SeekLinearF(g_unk00a97d4c, target, FRAMETIME * 2.0f);
 }
 
-extern i32 g_unk00a97d58;
-extern i32 g_unk00a97d34;
+i32 g_unk00a97d58;
+i32 g_unk00a97d34;
 
 extern "C" i32 FUN_0073c990(f32 v);
 struct Unk5a5330Flags {
@@ -1175,13 +1181,13 @@ extern "C" void DrawPauseScreenWipe(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a97d64
-extern i32 g_unk00a97d64;
+i32 g_unk00a97d64;
 // GLOBAL: LEGOBATMAN 0x00a97dac
-extern i32 g_unk00a97dac;
+i32 g_unk00a97dac;
 // GLOBAL: LEGOBATMAN 0x0094c07c
 extern i32 g_unk0094c07c;
 // GLOBAL: LEGOBATMAN 0x00a97d60
-extern f32 g_unk00a97d60;
+f32 g_unk00a97d60;
 // GLOBAL: LEGOBATMAN 0x00851070
 extern f32 g_unk00851070;
 // GLOBAL: LEGOBATMAN 0x009a1e40
@@ -1335,15 +1341,15 @@ extern i32 g_unk00a97d34; // pause_rndr_on
 // GLOBAL: LEGOBATMAN 0x00a97d58
 extern i32 g_unk00a97d58; // pause_rt
 // GLOBAL: LEGOBATMAN 0x00a97d5c
-extern i32 g_unk00a97d5c; // LevelCompletionFallbackFlagPC
+i32 g_unk00a97d5c; // LevelCompletionFallbackFlagPC
 // GLOBAL: LEGOBATMAN 0x00a97d54
-extern i32 g_unk00a97d54; // old_pause_state
+i32 g_unk00a97d54; // old_pause_state
 // GLOBAL: LEGOBATMAN 0x00a97d30
-extern i32 g_unk00a97d30; // screendump
+i32 g_unk00a97d30; // screendump
 // GLOBAL: LEGOBATMAN 0x00a97d68
 extern i32 (*g_unk00a97d68)(void); // PauseRenderOffFn
 // GLOBAL: LEGOBATMAN 0x0095f84c
-extern i32 g_unk0095f84c; // clear_screen_onstill
+i32 g_unk0095f84c = 1; // clear_screen_onstill
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 g_unk00ab093c; // Paused
 // GLOBAL: LEGOBATMAN 0x00ab0950
@@ -1564,7 +1570,7 @@ extern "C" void NoRender(void) {
   NuRndrEndScene();
 }
 
-extern i32 g_unk00a97d3c;
+i32 g_unk00a97d3c;
 extern i32 g_unk00a97d9c;
 extern NUMTX numtx_identity;
 void NuFrameBegin(void);

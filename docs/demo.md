@@ -15,6 +15,26 @@ The functions are counted per object, so one that several files compile counts e
 What it can't tell: that a value is the same in the target. Tables of levels, characters and menus are where a demo
 would differ. A value taken from here stays unconfirmed until it is compared with the target's exe.
 
+## Taking values from it
+
+`src/` defines a variable once four things are settled:
+
+1. **Its owner.** The linker lays out each unit's variables together, in the order of the units' code. A variable belongs
+   to the file whose variables lie on both sides of it. That a file is the only user, or the only user between two units,
+   is not enough: the ids at `009618a4` look like `unk_005e23d0.cpp`'s by that rule, and defining one there changes
+   `ClimbObj_SelectAnim`.
+2. **One type.** Every user declares it the same way.
+3. **Its size.** It doesn't reach into the next variable. A struct or array that ends 16 bytes or more before the next one
+   may be a partial view, and waits.
+4. **Its value.** Everything from `009a9950` to the end of `.data` starts as zero, as `tools/symbols/recorded.tsv` shows of
+   the target itself. For the others the demo has the value, unless something in that file contradicts it.
+   `LedgeTypes` (`00961398`) and the table at `0099af10` are two the demo has more in than the target.
+
+`tools/variables.py` compares each value with the target's records and the demo, and writes
+`analysis/LEGOBatman/values.tsv` with the evidence for it. `tools/manifest.py verify` holds `src/` to that table, so CI
+needs no demo. Run it after giving a variable a value. The records cover little of `.data`: nearly all of these values
+are the demo's alone. A run with the target's exe (`make refresh`) settles them.
+
 ## Getting it
 
 Download `LEGOBatmanDemoSetup.exe` (the link and hash are in `target.toml`) and install it, or unpack it, and put

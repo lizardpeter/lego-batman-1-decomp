@@ -636,9 +636,9 @@ i32 SockSysTrackInSplineInfo(SOCKSYS *system, SOCKPOSITION *position,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad39c0
-extern NUVEC temp_sockmidpos;
+NUVEC temp_sockmidpos;
 // GLOBAL: LEGOBATMAN 0x00ad39d0
-extern NUVEC temp_sockcampos;
+NUVEC temp_sockcampos;
 
 // FUNCTION: LEGOBATMAN 0x0067f0b0
 static void FillSockPosition(SOCKSYS *sock_sys, SOCKPOSITION *position) {
@@ -2919,7 +2919,7 @@ struct SockCameraResult { // size 0x64
 };
 
 // GLOBAL: LEGOBATMAN 0x009693f4
-extern i32 LastSingleSockWeWereIn;
+i32 LastSingleSockWeWereIn = -1;
 
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x006839d0

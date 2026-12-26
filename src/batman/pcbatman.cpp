@@ -938,15 +938,15 @@ void PC_CONTROL_SCREEN::RefreshItems(void) {
 
 extern "C" {
 // GLOBAL: LEGOBATMAN 0x009be458
-extern u32 PcControlButtons;
+u32 PcControlButtons;
 // GLOBAL: LEGOBATMAN 0x009be45c
-extern i32 PcControlPulseAngle;
+i32 PcControlPulseAngle;
 // GLOBAL: LEGOBATMAN 0x009be460
-extern f32 PcControlRepeat[2];
+f32 PcControlRepeat[2];
 // GLOBAL: LEGOBATMAN 0x009be46c
-extern u32 PcControlHeld[2];
+u32 PcControlHeld[2];
 // GLOBAL: LEGOBATMAN 0x009be478
-extern u32 PcControlPressed[2];
+u32 PcControlPressed[2];
 }
 extern "C" i32 NuKeyboard(i32 key);
 extern "C" i32 PcInput_RemapVirtualKeyboard(i32 port, i32 slot);

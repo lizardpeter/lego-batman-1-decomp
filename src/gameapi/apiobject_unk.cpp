@@ -745,7 +745,7 @@ static void FUN_00596f10(Unk596f10Obj *a, Unk596f10Obj *b) {
 struct APIOBJECT_s;
 
 // GLOBAL: LEGOBATMAN 0x0095ea60
-extern i32 g_unk0095ea60;
+i32 g_unk0095ea60 = 1;
 // GLOBAL: LEGOBATMAN 0x00a9473c
 extern f32 (*g_unk00a9473c)(f32, f32, f32);
 // GLOBAL: LEGOBATMAN 0x00851084
@@ -1613,8 +1613,8 @@ struct Unk598e00Sys {
   i32 count;
 };
 extern Unk598e00Sys *g_unk00a94740;
-extern i32 g_unk00a94744;
-extern i32 g_unk00a94748;
+i32 g_unk00a94744;
+i32 g_unk00a94748;
 
 static inline i32 CopyLen598e00(char *dst, const char *src) {
   i32 n = 0;
@@ -1718,10 +1718,10 @@ static void *FUN_00598f60(char *name, i32 *block, i32 flag, i32 tag,
 }
 
 // GLOBAL: LEGOBATMAN 0x00a94754
-extern i32 (*RedirectAnimFn)(char *dir, void *list, CHARACTERANIM_s *animation,
-                             char *path);
+i32 (*RedirectAnimFn)(char *dir, void *list, CHARACTERANIM_s *animation,
+                      char *path);
 // GLOBAL: LEGOBATMAN 0x00a94758
-extern void *RedirectAnimList;
+void *RedirectAnimList;
 // GLOBAL: LEGOBATMAN 0x0095ea68
 extern char RedirectAnimDir[];
 
@@ -1842,9 +1842,9 @@ i32 NuFilePakCondenseTo(void *hdr_ptr, VARIPTR *buf);
 i32 NuFilePakCondense(void *hdr_ptr);
 
 // GLOBAL: LEGOBATMAN 0x00a9474c
-extern i32 g_unk00a9474c;
+i32 g_unk00a9474c;
 // GLOBAL: LEGOBATMAN 0x00a94750
-extern i32 g_unk00a94750;
+i32 g_unk00a94750;
 // FUNCTION: LEGOBATMAN 0x00599350
 void APILoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
                             VARIPTR *buffer, VARIPTR buffer_end,
@@ -3134,7 +3134,7 @@ void APITransparentInit(void) {
   NuMtlUpdate((numtl_s *)g_unk02a14dc4);
 }
 
-extern int g_unk00a94774;
+int g_unk00a94774;
 extern void *nurndr_forced_mtl;
 void NuSpecialMtlMap(int count, void **materials);
 void NuSpecialConstAlpha(int enabled, float alpha);
@@ -3188,31 +3188,31 @@ void FUN_0059b860(char *hierarchy, int world, int render_count, short *indices,
 }
 
 // GLOBAL: LEGOBATMAN 0x00a94760
-extern i32 drawcharactermodel_nobsa;
+i32 drawcharactermodel_nobsa;
 // GLOBAL: LEGOBATMAN 0x00a94764
-extern i32 drawcharactermodel_noani;
+i32 drawcharactermodel_noani;
 // GLOBAL: LEGOBATMAN 0x00a94768
-extern i32 drawcharactermodel_restpose;
+i32 drawcharactermodel_restpose;
 // GLOBAL: LEGOBATMAN 0x00a9476c
-extern i32 drawcharactermodel_keepmergeaction;
+i32 drawcharactermodel_keepmergeaction;
 // GLOBAL: LEGOBATMAN 0x00a94770
-extern i32 drawcharactermodel_locatorsupdated;
+i32 drawcharactermodel_locatorsupdated;
 // GLOBAL: LEGOBATMAN 0x00a94778
-extern void (*APIObjResetShadowMapRenderingFn)(void);
+void (*APIObjResetShadowMapRenderingFn)(void);
 // GLOBAL: LEGOBATMAN 0x00a9477c
-extern void (*APIObjEnableShadowMapRenderingFn)(void);
+void (*APIObjEnableShadowMapRenderingFn)(void);
 // GLOBAL: LEGOBATMAN 0x00a94738
 extern f32 g_unk00a94738;
 // GLOBAL: LEGOBATMAN 0x0095ea48
-extern f32 g_unk0095ea48;
+f32 g_unk0095ea48 = 0.2f;
 // GLOBAL: LEGOBATMAN 0x0095ea4c
-extern f32 g_unk0095ea4c;
+f32 g_unk0095ea4c = 2.0f;
 // GLOBAL: LEGOBATMAN 0x0095ea50
-extern f32 g_unk0095ea50;
+f32 g_unk0095ea50 = 0.3f;
 // GLOBAL: LEGOBATMAN 0x0095ea54
-extern f32 g_unk0095ea54;
+f32 g_unk0095ea54 = 0.75f;
 // GLOBAL: LEGOBATMAN 0x0095ea58
-extern f32 g_unk0095ea58;
+f32 g_unk0095ea58 = 3.0f;
 // GLOBAL: LEGOBATMAN 0x029f3f60
 extern i32 g_unk029f3f60;
 

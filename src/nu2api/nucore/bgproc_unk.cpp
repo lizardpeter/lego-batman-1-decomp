@@ -29,17 +29,19 @@ nulst_s *NuLstCreate(int element_count, int element_size);
 static DWORD WINAPI bgThreadMain(LPVOID param);
 
 // GLOBAL: LEGOBATMAN 0x00b05930
-extern int bgProcInitialised;
+int bgProcInitialised;
 // GLOBAL: LEGOBATMAN 0x00b058a0
-extern CRITICAL_SECTION g_bgCritSec;
+CRITICAL_SECTION g_bgCritSec;
+// GLOBAL: LEGOBATMAN 0x00b058b8
+i32 DisableDebugMsg;
 // GLOBAL: LEGOBATMAN 0x00b03bd8
-extern HANDLE g_bgWorkToDoEvent;
+HANDLE g_bgWorkToDoEvent;
 // GLOBAL: LEGOBATMAN 0x00b03bdc
-extern HANDLE g_bgFreezeEvent;
+HANDLE g_bgFreezeEvent;
 // GLOBAL: LEGOBATMAN 0x00b058c4
-extern HANDLE g_bgProcThread;
+HANDLE g_bgProcThread;
 // GLOBAL: LEGOBATMAN 0x00b058c8
-extern DWORD g_bgProcThreadId;
+DWORD g_bgProcThreadId;
 
 struct BGPROCREQ {
   void *fn;     // 0x000
@@ -215,6 +217,8 @@ void bgProcInit(void) {
 volatile int g_bgFrozen;
 // GLOBAL: LEGOBATMAN 0x00b058d0
 volatile int g_bgFreezing;
+// GLOBAL: LEGOBATMAN 0x00b05920
+u8 g_nuThreadUsed[16];
 
 // FUNCTION: LEGOBATMAN 0x006e2ef0
 void bgProcCancelPending(void) {

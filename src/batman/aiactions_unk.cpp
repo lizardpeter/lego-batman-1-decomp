@@ -694,7 +694,7 @@ struct Unk_WorldApiObjSys {
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern u32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x0093b11c
-extern f32 direction_scale;
+f32 direction_scale = 100.0f;
 
 // GLOBAL: LEGOBATMAN 0x00851344
 extern const f32 g_unk00851344; // nearest-player start distance
@@ -1123,7 +1123,7 @@ extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x009c5fec
 extern i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x0093b118
-extern f32 aitol;
+f32 aitol = 0.5f;
 extern i32 MiniCutCam;
 extern i32 g_unk009c61c4;
 extern f32 FRAMETIME;
@@ -2540,13 +2540,13 @@ struct Unk0045ef10Part {
 };
 
 // GLOBAL: LEGOBATMAN 0x0093b120
-extern f32 guided_speed;
+f32 guided_speed = 30.0f;
 // GLOBAL: LEGOBATMAN 0x0093b124
-extern f32 guided_life;
+f32 guided_life = 8.0f;
 // GLOBAL: LEGOBATMAN 0x0093b128
-extern f32 guided_start_time;
+f32 guided_start_time = 0.5f;
 // GLOBAL: LEGOBATMAN 0x0093b12c
-extern i32 guided_rotate_speed;
+i32 guided_rotate_speed = 240000;
 
 i32 NuAngAdd(i32 a, i32 b);
 u16 SeekRot(u16 current, u16 target, f32 rate);
@@ -2658,7 +2658,7 @@ void FUN_0045f340(Unk0045ef10Part *part) {
 // GLOBAL: LEGOBATMAN 0x0095e070
 extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x0093b130
-extern f32 test_missile_scale;
+f32 test_missile_scale = 8.0f;
 
 void PartCollide_3D(PART_s *part);
 void FUN_0045f340(Unk0045ef10Part *part);
@@ -11967,7 +11967,7 @@ struct CableTargetView;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern CableTargetView *g_unk00ab364c;
 // GLOBAL: LEGOBATMAN 0x0093b140
-extern f32 g_unk0093b140;
+f32 g_unk0093b140 = 0.1f;
 
 // FUNCTION: LEGOBATMAN 0x00469d80
 i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {

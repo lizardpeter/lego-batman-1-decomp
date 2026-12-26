@@ -2642,13 +2642,13 @@ extern "C" void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7588
-extern i32 g_unk00ad7588;
+i32 g_unk00ad7588;
 
 // FUNCTION: LEGOBATMAN 0x006cc600
 void Unk_006cc600(i32 value) { g_unk00ad7588 = value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad758c
-extern i32 g_unk00ad758c;
+i32 g_unk00ad758c;
 
 // FUNCTION: LEGOBATMAN 0x006cc610
 void Unk_006cc610(i32 value) { g_unk00ad758c = value; }
@@ -2664,7 +2664,7 @@ void GCutsceneSetCallback_ad7598(GCutsceneCallback fn) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7594
-extern i32 g_unk00ad7594;
+i32 g_unk00ad7594;
 
 // FUNCTION: LEGOBATMAN 0x006cc640
 void Unk_006cc640(i32 value) { g_unk00ad7594 = value; }
@@ -2690,7 +2690,7 @@ void GCutsceneSetCallback_ad75a8(GCutsceneCallback fn) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad75ac
-extern i32 g_unk00ad75ac;
+i32 g_unk00ad75ac;
 
 // FUNCTION: LEGOBATMAN 0x006cc690
 void Unk_006cc690(i32 value) { g_unk00ad75ac = value; }
@@ -2702,16 +2702,18 @@ extern i32 g_unk00ad75b0;
 void Unk_006cc6a0(i32 value) { g_unk00ad75b0 = value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad75b8
-extern i32 g_unk00ad75b8;
+i32 g_unk00ad75b8;
+// GLOBAL: LEGOBATMAN 0x00ad75c4
+i32 g_unk00ad75c4;
 
 // FUNCTION: LEGOBATMAN 0x006cc6b0
 void Unk_006cc6b0(i32 value) { g_unk00ad75b8 = value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad75bc
-extern void (*NuCutSceneSFXUpdate)(CUT_LOAD_LOCATOR_SYSTEM *system,
-                                   CUT_LOAD_LOCATOR_INSTANCE *instance,
-                                   CUT_LOAD_LOCATOR *locator, f32 frame,
-                                   NUMTX *parent, i32 paused);
+void (*NuCutSceneSFXUpdate)(CUT_LOAD_LOCATOR_SYSTEM *system,
+                            CUT_LOAD_LOCATOR_INSTANCE *instance,
+                            CUT_LOAD_LOCATOR *locator, f32 frame, NUMTX *parent,
+                            i32 paused);
 
 // FUNCTION: LEGOBATMAN 0x006cc6c0
 void Unk_006cc6c0(void (*update)(CUT_LOAD_LOCATOR_SYSTEM *,
@@ -2950,17 +2952,19 @@ extern CUT_CLEANUP_ENTRY *g_Defrag_ad7500;
 // GLOBAL: LEGOBATMAN 0x00ad7508
 extern void *g_Defrag_ad7508;
 // GLOBAL: LEGOBATMAN 0x00ad7524
-extern void *g_Defrag_ad7524;
+void *g_Defrag_ad7524;
 // GLOBAL: LEGOBATMAN 0x00ad7528
-extern void *g_Defrag_ad7528;
+void *g_Defrag_ad7528;
 // GLOBAL: LEGOBATMAN 0x00ad752c
-extern void *g_Defrag_ad752c;
+void *g_Defrag_ad752c;
 // GLOBAL: LEGOBATMAN 0x00ad7530
 extern INSTNUGCUTSCENE *(*g_Defrag_ad7530)(void *);
 // GLOBAL: LEGOBATMAN 0x00ad7538
-extern CUT_CLEANUP_ENTRY *g_Defrag_ad7538;
+CUT_CLEANUP_ENTRY *g_Defrag_ad7538;
+// GLOBAL: LEGOBATMAN 0x00ad7540
+i32 g_unk00ad7540;
 // GLOBAL: LEGOBATMAN 0x00ad75d8
-extern i32 g_Defrag_ad75d8;
+i32 g_Defrag_ad75d8;
 // GLOBAL: LEGOBATMAN 0x00ad74f8
 extern INSTNUGCUTSCENE *(*g_Defrag_ad74f8)(void *, CUT_SCENE_LOAD *, VARIPTR *);
 // GLOBAL: LEGOBATMAN 0x00ad753c
@@ -3481,7 +3485,7 @@ CUT_SCRIPT *NuScriptSetLoadBuff(char *file, CutVariPtr *buffer, i32 unused) {
 
 struct CsAppCommand;
 // GLOBAL: LEGOBATMAN 0x00ad75dc
-extern CsAppCommand *g_unk00ad75dc;
+CsAppCommand *g_unk00ad75dc;
 
 // FUNCTION: LEGOBATMAN 0x006cdda0
 void Unk_006cdda0(CsAppCommand *commands) { g_unk00ad75dc = commands; }
@@ -4691,7 +4695,7 @@ void instNuGCutScenePlay(INSTNUGCUTSCENE *instance, i32 forward);
 extern i32 g_Unk0099f174;
 extern volatile INSTNUGCUTSCENE *g_Unk00ad7578;
 // GLOBAL: LEGOBATMAN 0x00ad75cc
-extern i32 g_unk00ad75cc;
+i32 g_unk00ad75cc;
 char *NuStrStr(char *haystack, const char *needle);
 // Stand-in for 0x006c8d50 (lives elsewhere, a bare ret): lets
 // instNuGCutSceneServiceLoad keep values in caller-saved registers across it.
@@ -4820,21 +4824,23 @@ extern numtx_s g_unk00ad7490;
 // GLOBAL: LEGOBATMAN 0x00ad7510
 extern nuvec_s g_unk00ad7510;
 // GLOBAL: LEGOBATMAN 0x00ad7554
-extern u8 g_unk00ad7554;
+u8 g_unk00ad7554;
 // GLOBAL: LEGOBATMAN 0x00ad7555
 extern u8 g_unk00ad7555;
 // GLOBAL: LEGOBATMAN 0x00ad7556
-extern u8 g_unk00ad7556;
+u8 g_unk00ad7556;
 // GLOBAL: LEGOBATMAN 0x00ad7558
-extern i32 g_unk00ad7558;
+i32 g_unk00ad7558;
 // GLOBAL: LEGOBATMAN 0x00ad755c
-extern f32 g_unk00ad755c;
+f32 g_unk00ad755c;
 // GLOBAL: LEGOBATMAN 0x00ad7560
-extern f32 g_unk00ad7560;
+f32 g_unk00ad7560;
 // GLOBAL: LEGOBATMAN 0x00ad7568
-extern f32 g_unk00ad7568;
+f32 g_unk00ad7568;
 // GLOBAL: LEGOBATMAN 0x00ad756c
-extern i32 g_unk00ad756c;
+i32 g_unk00ad756c;
+// GLOBAL: LEGOBATMAN 0x00ad7580
+i32 g_unk00ad7580;
 
 // FUNCTION: LEGOBATMAN 0x006cf820
 void FUN_006cf820(INSTNUGCUTSCENE *instance, f32 frame) {

@@ -123,7 +123,7 @@ struct Unk004e59a0Ent {
 };
 
 extern Unk004e59a0Ent *g_unk009ccd18;
-extern i32 g_unk009ccca0;
+i32 g_unk009ccca0;
 extern i32 g_unk00ab08fc;
 extern i32 COMPLETIONPOINTS;
 extern i32 g_unk00ab08c8;
@@ -617,13 +617,13 @@ static void Shop_DrawItem(char *item, f32 *pos, f32 scale, f32 alpha,
 }
 
 // GLOBAL: LEGOBATMAN 0x00943e7c
-extern f32 g_unk00943e7c;
+f32 g_unk00943e7c = -0.005f;
 // GLOBAL: LEGOBATMAN 0x00943e80
-extern f32 g_unk00943e80;
+f32 g_unk00943e80 = 0.005f;
 // GLOBAL: LEGOBATMAN 0x00943e84
-extern f32 g_unk00943e84;
+f32 g_unk00943e84 = -0.006f;
 // GLOBAL: LEGOBATMAN 0x009ccd98
-extern f32 g_unk009ccd98;
+f32 g_unk009ccd98;
 
 // FUNCTION: LEGOBATMAN 0x004e6e80
 void FUN_004e6e80(char *s, i32) {
@@ -727,26 +727,26 @@ extern char *g_unk009c59cc;
 extern char *g_unk00acb81c;
 extern i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x009ccbd4
-extern i32 g_unk009ccbd4;
+i32 g_unk009ccbd4;
 // GLOBAL: LEGOBATMAN 0x009ccbdc
-extern f32 g_unk009ccbdc;
+f32 g_unk009ccbdc;
 // GLOBAL: LEGOBATMAN 0x009ccc14
 static f32 g_unk009ccc14 = 0.0f;
 // GLOBAL: LEGOBATMAN 0x009cccfc
-extern f32 g_unk009cccfc;
+f32 g_unk009cccfc;
 // GLOBAL: LEGOBATMAN 0x009ccd0c
-extern f32 g_unk009ccd0c;
+f32 g_unk009ccd0c;
 // GLOBAL: LEGOBATMAN 0x009ccc04
-extern f32 g_unk009ccc04;
+f32 g_unk009ccc04;
 // GLOBAL: LEGOBATMAN 0x009ccbd0
-extern f32 g_unk009ccbd0;
+f32 g_unk009ccbd0;
 // GLOBAL: LEGOBATMAN 0x009ccc30
-extern i32 g_unk009ccc30;
+i32 g_unk009ccc30;
 // GLOBAL: LEGOBATMAN 0x008510bc
 extern f32 g_unk008510bc;
 extern i32 g_unk009ccca0;
-extern i32 g_unk00943cd4;
-extern i32 g_unk009ccce8;
+i32 g_unk00943cd4 = 128;
+i32 g_unk009ccce8;
 extern Unk004e59a0Ent *g_unk009ccd18;
 // GLOBAL: LEGOBATMAN 0x00943ce0
 static f32 g_unk00943ce0 = 0.9f;
@@ -1174,7 +1174,7 @@ static int g_unk009ccc90 = 0;
 extern void (*g_unk009ccc18[])();
 static int g_unk009ccca4 = 0;
 static void (*g_unk009ccc88)() = 0;
-extern i32 g_unk009ccd14;
+i32 g_unk009ccd14;
 extern const f32 g_unk008510f4;
 extern f32 g_unk009cca78, g_unk009ccc28;
 extern i32 g_unk00acb820, g_unk00acb6c0, g_unk009c96e4;
@@ -1373,15 +1373,15 @@ char *FUN_004e8a50(i32 n) {
 void Unk_004e8b10(void) {}
 
 // FUNCTION: LEGOBATMAN 0x004e8b20
-extern i32 g_unk009ccca8;
+i32 g_unk009ccca8;
 i32 *GetUnk009ccca8Ptr() { return &g_unk009ccca8; }
 
 // FUNCTION: LEGOBATMAN 0x004e8b30
-extern i32 g_unk009ccc48;
+i32 g_unk009ccc48;
 i32 *GetUnk009ccc48Ptr() { return &g_unk009ccc48; }
 
 // FUNCTION: LEGOBATMAN 0x004e8b40
-extern i32 g_unk00943d74;
+i32 g_unk00943d74 = 1094795585;
 i32 *GetUnk00943d74Ptr() { return &g_unk00943d74; }
 
 extern void (*g_unk009ccc88)();
@@ -1472,7 +1472,7 @@ i32 Unk004e8d00(i32 kind, WORLDINFO_s *obj_) {
   return 0;
 }
 
-extern i32 g_unk009ccd48;
+i32 g_unk009ccd48;
 
 // FUNCTION: LEGOBATMAN 0x004e8d80
 i32 GetUnk009ccd48() { return g_unk009ccd48; }
@@ -1491,7 +1491,7 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 extern i32 g_unk009ccce8;
 static i32 g_unk009ccd30 = 0, g_unk009ccd34 = 0, g_unk009ccd38 = 0;
-extern f32 g_unk009ccbe4;
+f32 g_unk009ccbe4;
 extern char g_str00859e14[];
 
 extern char *WORLD;
@@ -1593,17 +1593,17 @@ static i32 g_unk009ccbd8;
 // GLOBAL: LEGOBATMAN 0x009ccbd0
 extern f32 g_unk009ccbd0;
 // GLOBAL: LEGOBATMAN 0x009ccbe8
-extern f32 g_unk009ccbe8;
+f32 g_unk009ccbe8;
 // GLOBAL: LEGOBATMAN 0x009ccbec
-extern f32 g_unk009ccbec;
+f32 g_unk009ccbec;
 // GLOBAL: LEGOBATMAN 0x009ccbf0
-extern f32 g_unk009ccbf0;
+f32 g_unk009ccbf0;
 // GLOBAL: LEGOBATMAN 0x009ccbf8
-extern f32 g_unk009ccbf8;
+f32 g_unk009ccbf8;
 // GLOBAL: LEGOBATMAN 0x009ccbfc
-extern f32 g_unk009ccbfc;
+f32 g_unk009ccbfc;
 // GLOBAL: LEGOBATMAN 0x009ccc00
-extern f32 g_unk009ccc00;
+f32 g_unk009ccc00;
 // GLOBAL: LEGOBATMAN 0x00850fa4
 extern f32 g_unk00850fa4;
 
@@ -2149,9 +2149,9 @@ void FUN_004eb810(char *s) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009ccbe0
-extern f32 g_unk009ccbe0;
+f32 g_unk009ccbe0;
 // GLOBAL: LEGOBATMAN 0x00943cdc
-extern f32 g_unk00943cdc;
+f32 g_unk00943cdc = 0.5f;
 // GLOBAL: LEGOBATMAN 0x00943ce0
 // GLOBAL: LEGOBATMAN 0x00943cf0
 extern f32 g_unk00943cf0;
@@ -2678,7 +2678,7 @@ void Unk004eced0(i32 index) {
 
 extern const f32 g_unk008510d4;
 extern f32 g_unk009ccbe0;
-extern f32 g_unk009ccd1c;
+f32 g_unk009ccd1c;
 static i32 g_unk009ccd20 = 0;
 
 extern char *g_unk009c59cc;
@@ -3124,7 +3124,7 @@ static i32 g_unk009ccd24 = 0;
 // GLOBAL: LEGOBATMAN 0x009ccc08
 static i32 g_unk009ccc08 = 0;
 // GLOBAL: LEGOBATMAN 0x00943e88
-extern f32 g_unk00943e88;
+f32 g_unk00943e88 = 0.125f;
 // GLOBAL: LEGOBATMAN 0x00943d3c
 extern char g_unk00943d3c[];
 // GLOBAL: LEGOBATMAN 0x00ab08f0

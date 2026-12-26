@@ -1537,9 +1537,9 @@ struct Unk5ffa50Vtx {
 };
 
 // GLOBAL: LEGOBATMAN 0x00962ab4
-extern f32 g_unk00962ab4;
+f32 g_unk00962ab4 = 0.01f;
 // GLOBAL: LEGOBATMAN 0x00962b70
-extern u32 g_unk00962b70;
+u32 g_unk00962b70 = 0xff505050;
 // GLOBAL: LEGOBATMAN 0x00aca634
 extern f32 g_unk00aca634;
 

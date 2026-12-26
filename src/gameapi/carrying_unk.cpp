@@ -125,7 +125,7 @@ void SuperCarry_Release(Unk645490Obj *o) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad10b8
-extern i32 g_unk00ad10b8;
+i32 g_unk00ad10b8;
 
 // FUNCTION: LEGOBATMAN 0x006454f0
 i32 FUN_006454f0(void) { return g_unk00ad10b8 != 0; }
@@ -280,7 +280,7 @@ struct Unk645660Obj {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad10c0
-extern u32 g_unk00ad10c0;
+u32 g_unk00ad10c0;
 // GLOBAL: LEGOBATMAN 0x008514cc
 extern f32 g_unk008514cc;
 // GLOBAL: LEGOBATMAN 0x00851084
@@ -368,7 +368,11 @@ extern i32 g_unk00966720;
 // GLOBAL: LEGOBATMAN 0x0096671c
 extern i32 g_unk0096671c;
 // GLOBAL: LEGOBATMAN 0x00966750
-extern i32 g_unk00966750;
+i32 g_unk00966750 = 5599;
+// GLOBAL: LEGOBATMAN 0x00966754
+u16 g_unk00966754 = 70;
+// GLOBAL: LEGOBATMAN 0x00966758
+u16 g_unk00966758 = 10;
 // GLOBAL: LEGOBATMAN 0x00ab0598
 extern i32 dco_locatorposonly;
 // GLOBAL: LEGOBATMAN 0x009ca98c
@@ -552,13 +556,17 @@ extern i16 LEGOACT_SUPERCARRY_FALLLAND;
 // GLOBAL: LEGOBATMAN 0x00965604
 extern f32 PUNCHGAP;
 // GLOBAL: LEGOBATMAN 0x00966724
-extern i32 SuperCarry_PutDownDrop;
+i32 SuperCarry_PutDownDrop = 1;
 // GLOBAL: LEGOBATMAN 0x00966728
-extern f32 SUPERCARRY_JUMPSPEED;
+f32 SUPERCARRY_JUMPSPEED = 1.4f;
 // GLOBAL: LEGOBATMAN 0x0096672c
-extern f32 g_unk0096672c; // boss lock-on range
+f32 g_unk0096672c = 2.0f; // boss lock-on range
 // GLOBAL: LEGOBATMAN 0x00966730
-extern f32 g_unk00966730; // boss lock-off range
+f32 g_unk00966730 = 2.5f; // boss lock-off range
+// GLOBAL: LEGOBATMAN 0x00966744
+f32 g_unk00966744 = 1.0f;
+// GLOBAL: LEGOBATMAN 0x00966748
+f32 g_unk00966748 = 0.5f;
 // GLOBAL: LEGOBATMAN 0x009696f0
 extern Unk642e40Mtx g_unk009696f0;
 // GLOBAL: LEGOBATMAN 0x009cb0d4
@@ -570,15 +578,15 @@ extern i32 (*CanSuperCarryFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00ad10a4
 extern i32 g_unk00ad10a4;
 // GLOBAL: LEGOBATMAN 0x00ad10a8
-extern i32 g_unk00ad10a8; // SuperCarry_UseActionButton
+i32 g_unk00ad10a8; // SuperCarry_UseActionButton
 // GLOBAL: LEGOBATMAN 0x00ad10ac
-extern i32 g_unk00ad10ac; // throwing allowed
+i32 g_unk00ad10ac; // throwing allowed
 // GLOBAL: LEGOBATMAN 0x00ad10b0
-extern i32 g_unk00ad10b0; // bashing allowed
+i32 g_unk00ad10b0; // bashing allowed
 // GLOBAL: LEGOBATMAN 0x00ad10b4
-extern i32 g_unk00ad10b4; // jumping allowed
+i32 g_unk00ad10b4; // jumping allowed
 // GLOBAL: LEGOBATMAN 0x00ad10bc
-extern i32 g_unk00ad10bc;
+i32 g_unk00ad10bc;
 // GLOBAL: LEGOBATMAN 0x00864eb0
 extern f32 g_unk00864eb0;
 // GLOBAL: LEGOBATMAN 0x008513a0
@@ -1350,7 +1358,7 @@ struct MiniKitCollection00647430 {
 // GLOBAL: LEGOBATMAN 0x00acb82c
 extern GameCharData00647430 *g_unk00acb82c;
 // GLOBAL: LEGOBATMAN 0x00ad10cc
-extern i32 g_unk00ad10cc;
+i32 g_unk00ad10cc;
 // GLOBAL: LEGOBATMAN 0x00a958bc
 extern i32 g_unk00a958bc;
 // GLOBAL: LEGOBATMAN 0x00a958c0
@@ -1521,20 +1529,20 @@ extern i32 g_unk009631c4;
 // GLOBAL: LEGOBATMAN 0x009631c8
 extern i32 g_unk009631c8;
 // GLOBAL: LEGOBATMAN 0x0096681c
-extern f32 g_unk0096681c;
+f32 g_unk0096681c = -0.725f;
 // GLOBAL: LEGOBATMAN 0x00966820
-extern f32 g_unk00966820;
+f32 g_unk00966820 = -0.7f;
 // GLOBAL: LEGOBATMAN 0x00966824
-extern f32 g_unk00966824;
+f32 g_unk00966824 = -1.275f;
 // GLOBAL: LEGOBATMAN 0x00966828
-extern f32 g_unk00966828;
-extern f32 g_unk0096682c;
+f32 g_unk00966828 = -1.3f;
+f32 g_unk0096682c = 0.25f;
 // GLOBAL: LEGOBATMAN 0x00966830
-extern f32 g_unk00966830;
+f32 g_unk00966830 = 0.03f;
 // GLOBAL: LEGOBATMAN 0x00966834
-extern f32 g_unk00966834;
+f32 g_unk00966834 = 0.5f;
 // GLOBAL: LEGOBATMAN 0x00966838
-extern f32 g_unk00966838;
+f32 g_unk00966838 = -0.1f;
 
 // from saga-pc legoapi/minikits.cpp (_DrawMiniKitCount)
 // FUNCTION: LEGOBATMAN 0x00647850

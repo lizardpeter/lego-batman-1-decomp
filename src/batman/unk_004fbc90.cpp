@@ -364,13 +364,13 @@ extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x009ca8c0
 extern u32 g_unk009ca8c0;
 // GLOBAL: LEGOBATMAN 0x009ce590
-extern i8 g_unk009ce590;
+i8 g_unk009ce590;
 // GLOBAL: LEGOBATMAN 0x009ce591
-extern i8 g_unk009ce591;
+i8 g_unk009ce591;
 // GLOBAL: LEGOBATMAN 0x009ce592
-extern i8 g_unk009ce592;
+i8 g_unk009ce592;
 // GLOBAL: LEGOBATMAN 0x009ce593
-extern i8 g_unk009ce593;
+i8 g_unk009ce593;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern Unk004fcca0Obj *Player[8];
 
@@ -407,9 +407,9 @@ struct TorpObj {
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00944ffc
-extern f32 g_unk00944ffc;
+f32 g_unk00944ffc = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00945000
-extern f32 g_unk00945000;
+f32 g_unk00945000 = 2.0f;
 
 i32 NuAngAdd(i32 a, i32 b);
 void GetRotationAngles(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
@@ -696,7 +696,7 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 struct BoltTypeKw_s *BoltType_FindByName(char *name, struct BTWorld_s *world);
 // GLOBAL: LEGOBATMAN 0x009450dc
-extern f32 g_unk009450dc;
+f32 g_unk009450dc = 10.0f;
 
 // FUNCTION: LEGOBATMAN 0x004fd180
 void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {

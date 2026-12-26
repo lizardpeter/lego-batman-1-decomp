@@ -38,7 +38,7 @@ struct Unk663db0Entry {
   void *key;
   char pad[0x34];
 };
-extern Unk663db0Entry lbl_00ad2198[4];
+Unk663db0Entry lbl_00ad2198[4];
 
 #include <string.h>
 
@@ -486,9 +486,9 @@ struct Unk663fb0Obj {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad2278
-extern f32 g_unk00ad2278[2];
+f32 g_unk00ad2278[2];
 // GLOBAL: LEGOBATMAN 0x00ad2280
-extern i32 g_unk00ad2280;
+i32 g_unk00ad2280;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern Unk663fb0Plr *g_unk00ab3980;
 // GLOBAL: LEGOBATMAN 0x00ab3984
@@ -500,9 +500,9 @@ extern u32 g_unk0095f734;
 // GLOBAL: LEGOBATMAN 0x00960e54
 extern i32 g_unk00960e54;
 // GLOBAL: LEGOBATMAN 0x00967c44
-extern f32 g_unk00967c44;
+f32 g_unk00967c44 = 0.4f;
 // GLOBAL: LEGOBATMAN 0x00967c48
-extern f32 g_unk00967c48;
+f32 g_unk00967c48 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095ff24

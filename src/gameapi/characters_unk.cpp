@@ -73,7 +73,7 @@ extern i32 CHARCOUNT;
 // GLOBAL: LEGOBATMAN 0x00acb81c
 extern CHARACTERDATA *CDataList;
 
-extern u32 *g_unk00acb840;
+u32 *g_unk00acb840;
 
 // FUNCTION: LEGOBATMAN 0x0061f100
 void CharacterBitsClear() { memset(g_unk00acb840, 0, 0x2c); }
@@ -159,6 +159,12 @@ typedef struct CHARSCENE_s {
 
 // GLOBAL: LEGOBATMAN 0x00acb824
 static CHARSCENE *CharScene_Area;
+// GLOBAL: LEGOBATMAN 0x00acb834
+u32 g_unk00acb834;
+// GLOBAL: LEGOBATMAN 0x00acb838
+i32 g_unk00acb838;
+// GLOBAL: LEGOBATMAN 0x00acb83c
+i32 g_unk00acb83c;
 
 // from saga legoapi/characters/core/characters.cpp
 // FUNCTION: LEGOBATMAN 0x0061f2a0
@@ -295,7 +301,7 @@ void CharScenes_AreaDump() {
 // GLOBAL: LEGOBATMAN 0x00acb810
 static NUGSCN **IconScene;
 // GLOBAL: LEGOBATMAN 0x00963c58
-extern char IconPath[64];
+char IconPath[64] = "stuff\\icons\\";
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x0061f630
@@ -731,11 +737,11 @@ struct HOSEOBJ_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00acb814
-extern NUMTL *g_hoseMtl;
+NUMTL *g_hoseMtl;
 // GLOBAL: LEGOBATMAN 0x00acb818
-extern NUMTL *g_hoseMtlTextured;
+NUMTL *g_hoseMtlTextured;
 // GLOBAL: LEGOBATMAN 0x00963fb4
-extern i32 g_hoseUseCharTexture;
+i32 g_hoseUseCharTexture = 1;
 
 // same as the Mac's initHose
 // FUNCTION: LEGOBATMAN 0x006200e0
@@ -754,7 +760,7 @@ void initHose() {
 // GLOBAL: LEGOBATMAN 0x00851084
 extern f32 g_unk00851084;
 // GLOBAL: LEGOBATMAN 0x00963fb0
-extern f32 g_unk00963fb0;
+f32 g_unk00963fb0 = 0.03f;
 
 // FUNCTION: LEGOBATMAN 0x00620160
 void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, NUMTL *mtl, f32 width) {

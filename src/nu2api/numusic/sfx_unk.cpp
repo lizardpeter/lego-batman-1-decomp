@@ -37,7 +37,7 @@ typedef struct nusoundinfo_s {
 i32 NuStrNICmp(const char *a, const char *b, i32 n);
 
 // GLOBAL: LEGOBATMAN 0x009f7a30
-extern i16 *g_soundMap;
+i16 *g_soundMap;
 // GLOBAL: LEGOBATMAN 0x00a0f7e4
 extern NUSOUNDINFO *g_soundInfo;
 
@@ -100,13 +100,27 @@ char *FUN_00558e80(i32 sfx_id) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095da18
-extern f32 g_masterVolume;
+f32 g_masterVolume = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x00558ea0
 void SetSfxGlobalF32(f32 v) { g_masterVolume = v; }
 
 // GLOBAL: LEGOBATMAN 0x0095da1c
-extern f32 g_audioFadeLevel;
+f32 g_audioFadeLevel = 1.0f;
+// GLOBAL: LEGOBATMAN 0x009e89a8
+i32 g_unk009e89a8;
+// GLOBAL: LEGOBATMAN 0x009e89c4
+i32 terrhitflags;
+// GLOBAL: LEGOBATMAN 0x009eae90
+i32 g_unk009eae90;
+// GLOBAL: LEGOBATMAN 0x009f78f4
+void *CurTerr;
+// GLOBAL: LEGOBATMAN 0x009f797c
+i32 edanim_nearest_particle;
+// GLOBAL: LEGOBATMAN 0x009f7980
+i32 numspherecolldata;
+// GLOBAL: LEGOBATMAN 0x009f79d4
+NUMTL *g_unk009f79d4;
 
 // FUNCTION: LEGOBATMAN 0x00558eb0
 f32 Unk_00558eb0(void) { return g_masterVolume; }
@@ -182,7 +196,7 @@ extern f32 g_nuSoundFadeStart;
 // GLOBAL: LEGOBATMAN 0x0094eaa8
 extern f32 g_nuSoundFadeEnd;
 // GLOBAL: LEGOBATMAN 0x0095d914
-extern u32 g_nuSoundSeed;
+u32 g_nuSoundSeed = 0x20558057;
 // GLOBAL: LEGOBATMAN 0x009e7bd8
 extern f32 g_nuSoundListenerPos[];
 // GLOBAL: LEGOBATMAN 0x00a2957c
@@ -380,7 +394,7 @@ extern i16 g_groupBuffer[];
 // GLOBAL: LEGOBATMAN 0x00a28b38
 extern i32 g_lenGroupBuffer;
 // GLOBAL: LEGOBATMAN 0x00a28c60
-extern i32 num_reverb_defs;
+i32 num_reverb_defs;
 // GLOBAL: LEGOBATMAN 0x009f5f00
 extern REVERBDEF reverb_defs[];
 // GLOBAL: LEGOBATMAN 0x009e8948
@@ -436,7 +450,11 @@ struct SfxEntryView {
 };
 
 // GLOBAL: LEGOBATMAN 0x009f7a34
-extern SfxEntryView *g_soundInfoDefaults;
+SfxEntryView *g_soundInfoDefaults;
+// GLOBAL: LEGOBATMAN 0x00a0f878
+i32 g_unk00a0f878;
+// GLOBAL: LEGOBATMAN 0x00a0f8cc
+i32 g_unk00a0f8cc[8];
 // GLOBAL: LEGOBATMAN 0x00a28b34
 static i32 g_soundNameIndex = 0;
 // GLOBAL: LEGOBATMAN 0x00a02fa0
@@ -480,7 +498,11 @@ void SfxResetEntry(i32 id) {
 void fnAudioAudio(NUFPAR *fpar) { g_audioVersion = NuFParGetFloat(fpar); }
 
 // GLOBAL: LEGOBATMAN 0x00a0f9b8
-extern SFX_FILE_INFO *g_sfxFileInfo;
+SFX_FILE_INFO *g_sfxFileInfo;
+// GLOBAL: LEGOBATMAN 0x00a0fa10
+NUVEC TerrImpactNormal;
+// GLOBAL: LEGOBATMAN 0x00a28ae4
+f32 DebrisGlassU1;
 // GLOBAL: LEGOBATMAN 0x00a28b44
 extern i32 g_sfxFileCount;
 // GLOBAL: LEGOBATMAN 0x00a28b30
@@ -861,7 +883,7 @@ void LoadAudioConfig(char *filename, i32 a, i32 b) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a28b40
-extern SFX_FILE_INFO *g_sfxFileTable;
+SFX_FILE_INFO *g_sfxFileTable;
 // GLOBAL: LEGOBATMAN 0x0095d918
 extern char g_sfxConfigFilename[];
 // GLOBAL: LEGOBATMAN 0x00a0f8f0
@@ -1021,11 +1043,11 @@ extern f32 g_unk0095da7c;
 void Unk_0055a790(f32 value) { g_unk0095da7c = value; }
 
 // GLOBAL: LEGOBATMAN 0x0095d908
-extern f32 MusicVolume;
+f32 MusicVolume = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00a28b4c
-extern i32 g_unk00a28b4c;
+i32 g_unk00a28b4c;
 // GLOBAL: LEGOBATMAN 0x00a28b50
-extern i32 g_unk00a28b50;
+i32 g_unk00a28b50;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0055a7a0
@@ -1041,7 +1063,7 @@ void SetMusicVolume(f32 volume) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095d90c
-extern f32 g_unk0095d90c;
+f32 g_unk0095d90c = 0.8f;
 
 // FUNCTION: LEGOBATMAN 0x0055a800
 void Unk_0055a800(f32 value) { g_unk0095d90c = value; }
@@ -1855,10 +1877,10 @@ void DebrisReserveTrashableSpace(VARIPTR *buffer, VARIPTR end, i32 chunk_count,
 }
 
 struct debris_particle_chunk_s;
-extern struct debris_particle_chunk_s **freedebchunks;
-extern struct debris_particle_chunk_s **freedebchunksglass;
+struct debris_particle_chunk_s **freedebchunks;
+struct debris_particle_chunk_s **freedebchunksglass;
 extern DEBRIS_RENDER_CHUNK *ParticleChunkToRender;
-extern i32 freedebchkptr;
+i32 freedebchkptr;
 extern i32 freedebchkptrg;
 extern struct debris_part_header_s **DmaDebTypes;
 

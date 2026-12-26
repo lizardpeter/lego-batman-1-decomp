@@ -52,7 +52,7 @@ struct BACKDROP_s {
 
 // The backdrop piece being configured.
 // GLOBAL: LEGOBATMAN 0x00ad1bfc
-extern BACKDROP_s *g_unk00ad1bfc;
+BACKDROP_s *g_unk00ad1bfc;
 // The piece being configured.
 // GLOBAL: LEGOBATMAN 0x00ad1c00
 static BDPIECE_s *g_unk00ad1c00;
@@ -79,7 +79,7 @@ struct BDWORLD_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad1c04
-extern BDWORLD_s *g_unk00ad1c04;
+BDWORLD_s *g_unk00ad1c04;
 
 // FUNCTION: LEGOBATMAN 0x00657e60
 // only the g_unk00ad1c00 store is scheduled earlier than the original

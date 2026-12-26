@@ -139,7 +139,7 @@ static void Lever_SetColour(LEVER *lever) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00960044
-extern f32 g_unk00960044;
+f32 g_unk00960044 = 0.1441f;
 
 extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
@@ -210,7 +210,7 @@ i32 Levers_Load(void *world_ptr, void *unused) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0096004c
-extern i32 g_unk0096004c; // lever platform type
+i32 g_unk0096004c = -1; // lever platform type
 
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
 

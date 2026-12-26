@@ -200,8 +200,8 @@ struct Unk608c40View {
   u8 complete;
 };
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
-extern Unk608c40Vec g_unk00aca774;
-extern i32 g_unk00aca780;
+Unk608c40Vec g_unk00aca774;
+i32 g_unk00aca780;
 
 // FUNCTION: LEGOBATMAN 0x00608c40
 void PushBlock_ActivateUnk00608c40(WORLDINFO_s *world, PUSHBLOCK *block,
@@ -311,7 +311,7 @@ struct Unk608fc0Obj {
 // GLOBAL: LEGOBATMAN 0x009604b0
 extern i32 g_unk009604b0;
 // GLOBAL: LEGOBATMAN 0x00963050
-extern u16 g_unk00963050;
+u16 g_unk00963050 = 910;
 // GLOBAL: LEGOBATMAN 0x00962f84
 static f32 g_unk00962f84 = 0.01f;
 static __inline f32 PushblocksFabs(f32 value) {
@@ -506,7 +506,7 @@ i32 FUN_00609660(Unk609660Src *src) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca790
-extern f32 g_unk00aca790;
+f32 g_unk00aca790;
 
 // FUNCTION: LEGOBATMAN 0x006096c0
 PUSHBLOCK *FUN_006096c0(void *world_ptr, void *block_ptr, i32 excluded,
@@ -676,9 +676,9 @@ f32 NuFmod(f32 a, f32 b);
 // GLOBAL: LEGOBATMAN 0x00a96020
 extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00963058
-extern f32 g_unk00963058;
+f32 g_unk00963058 = 0.25f;
 // GLOBAL: LEGOBATMAN 0x00963054
-extern f32 g_unk00963054;
+f32 g_unk00963054 = 0.1f;
 void FUN_00609a00(void *world_ptr, void *block_ptr, i32 excluded,
                   nuvec_s *delta);
 
@@ -1958,11 +1958,13 @@ struct Unk60c770World {
 // GLOBAL: LEGOBATMAN 0x00aca780
 extern i32 g_unk00aca780;
 // GLOBAL: LEGOBATMAN 0x00aca784
-extern i32 g_unk00aca784;
+i32 g_unk00aca784;
+// GLOBAL: LEGOBATMAN 0x00aca78c
+void *g_unk00aca78c;
 // GLOBAL: LEGOBATMAN 0x0096307c
 static f32 g_unk0096307c = -0.006f; // corner inset
 // GLOBAL: LEGOBATMAN 0x00963078
-extern f32 g_unk00963078;
+f32 g_unk00963078 = -0.001f;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 extern "C" void PlatOnOff(i32 id, i32 on);

@@ -341,7 +341,7 @@ extern i16 id_DRAGBOMBSPACE;
 // GLOBAL: LEGOBATMAN 0x00936494
 extern i16 g_unk00936494;
 // GLOBAL: LEGOBATMAN 0x0093b0a4
-extern f32 g_unk0093b0a4; // OpponentSelectionHysteresis
+f32 g_unk0093b0a4 = 0.5f; // OpponentSelectionHysteresis
 // GLOBAL: LEGOBATMAN 0x009c5ff0
 extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
 extern i32 nbaddies_can_see_players;
@@ -2704,9 +2704,9 @@ struct Unk448a10Row {
   Unk448a10Ent ents[17];
 };
 extern Unk448a10Row g_unk009c5b68[9];
-extern i32 g_unk0093af7c;
-extern f32 g_unk0093af80;
-extern f32 g_unk0093af84;
+i32 g_unk0093af7c = 32;
+f32 g_unk0093af80 = 0.75f;
+f32 g_unk0093af84 = 0.75f;
 
 // FUNCTION: LEGOBATMAN 0x00448a10
 f32 oneAtOnce_GetHoldRange(Unk448a10Owner *owner) {
@@ -4039,13 +4039,15 @@ void AISysProcessCharacter(struct AISYS *system, struct APIOBJECT_s *object,
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x0093afa4
-extern f32 draw_attention_distance;
+f32 draw_attention_distance = 2.0f;
 // GLOBAL: LEGOBATMAN 0x0093afa8
 static f32 GameAiPartyFollowSpacing = 0.2f;
 // GLOBAL: LEGOBATMAN 0x0093afa0
-extern f32 jump_stuck_time;
+f32 jump_stuck_time = 0.1f;
 // GLOBAL: LEGOBATMAN 0x0093af90
-extern i32 GameAiLosDivisor;
+i32 GameAiLosDivisor = 2;
+// GLOBAL: LEGOBATMAN 0x0093af94
+f32 DEFENDTIME = 4.0f;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x0095f724
@@ -4910,7 +4912,7 @@ struct TeleportNodeView {
 // GLOBAL: LEGOBATMAN 0x009ca7dc
 extern i32 g_unk009ca7dc;
 // GLOBAL: LEGOBATMAN 0x0093af9c
-extern f32 g_unk0093af9c;
+f32 g_unk0093af9c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00936550
 extern i16 g_unk00936550;
 // GLOBAL: LEGOBATMAN 0x00936554

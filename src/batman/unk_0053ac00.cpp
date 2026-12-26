@@ -52,9 +52,9 @@ struct OGGMEM_s {
 extern "C" unsigned int NuTimeGetTime(void);
 
 // GLOBAL: LEGOBATMAN 0x009e8178
-extern i32 g_unk009e8178; // OggReader critical section
+i32 g_unk009e8178; // OggReader critical section
 // GLOBAL: LEGOBATMAN 0x009e7c28
-extern u8 g_unk009e7c28[0x550];
+u8 g_unk009e7c28[0x550];
 
 class OggReader : public WavReader {
 public:

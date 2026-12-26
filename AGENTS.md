@@ -19,12 +19,12 @@ follows `lizardpeter/black-ops-2-decomp` where the two methods agree; the differ
 |---|---|
 | `target.toml` | Every original build: kind, R2 key, hash |
 | `src/` | The original source, faithful to the byte. `nu2api/` is TT's engine, `gameapi/` the shared game layer, `batman/` the game, `lib/` libogg and libvorbis |
-| `analysis/LEGOBatman/` | `functions.tsv` (address, size, status, name, file) and `link-gap.tsv` (what a link still lacks) |
+| `analysis/LEGOBatman/` | `functions.tsv` (address, size, status, name, file), `link-gap.tsv` (what a link still lacks) and `values.tsv` (evidence for variables' starting values) |
 | `analysis/LEGOBatmanDemo/` | Where the 2008 demo keeps our functions and the target's variables (`docs/demo.md`) |
 | `records/bugs.tsv` | Anything in the original worth fixing or improving: the enhanced build's queue |
 | `brain/` | What has been learned about the compiler (`brain/vc8/`), and notes on the hard functions (`brain/fn/`) |
 | `docs/matching-agents.md` | Upstream's guide to matching a function: read it before working on one |
-| `tools/` | Upstream's matching tools, plus `status.py`, `link_gap.py`, `demo_map.py` and `fetch_originals.py` |
+| `tools/` | Upstream's matching tools, plus `status.py`, `link_gap.py`, `variables.py`, `demo_map.py` and `fetch_originals.py` |
 
 `CONTRIBUTING.md`, `docs/upstream-readme.md`, `site/` and `tools/alfred.py` are upstream's and kept so that merges stay
 clean. Claims, Alfred and lb1.dev belong to upstream's repository: none of that applies here.
@@ -42,6 +42,7 @@ clean. Claims, Alfred and lb1.dev belong to upstream's repository: none of that 
 ```sh
 make vc8 dxsdk                       # once: the compilers and the DirectX SDK, about 1.7 GB, hash-checked
 python3 tools/manifest.py verify -s  # every function against the hashes of the original; no exe needed
+python3 tools/variables.py           # before it, after giving a variable a value: needs the demo (docs/demo.md)
 python3 tools/link_gap.py            # after it: what a link still lacks
 python3 tools/status.py              # functions.tsv and STATUS.md
 python3 tools/progress.py --complete # fails if a game function is missing or a stub

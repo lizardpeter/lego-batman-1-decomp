@@ -230,6 +230,8 @@ char Door_ExitName[64];
 
 // GLOBAL: LEGOBATMAN 0x00acb060
 i32 Door_Start;
+// GLOBAL: LEGOBATMAN 0x00acb064
+nugspline_s *Door_CutSpline;
 
 // GLOBAL: LEGOBATMAN 0x00963654
 i32 Door_NextSock = -1;
@@ -339,17 +341,17 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00acb040
 extern char Door_ExitCameraSplineName[];
 // GLOBAL: LEGOBATMAN 0x00acafd4
-extern nuvec_s Door_CutCamPos0;
+nuvec_s Door_CutCamPos0;
 // GLOBAL: LEGOBATMAN 0x00acafe8
-extern nuvec_s Door_CutCamPos1;
+nuvec_s Door_CutCamPos1;
 // GLOBAL: LEGOBATMAN 0x00acafc8
-extern f32 Door_CutCamWaitTime;
+f32 Door_CutCamWaitTime;
 // GLOBAL: LEGOBATMAN 0x00acafe4
-extern f32 Door_CutCamWait;
+f32 Door_CutCamWait;
 // GLOBAL: LEGOBATMAN 0x00acaff4
-extern f32 Door_CutCamBlendTime;
+f32 Door_CutCamBlendTime;
 // GLOBAL: LEGOBATMAN 0x00acb06c
-extern i32 Door_CutLookAtPlayers;
+i32 Door_CutLookAtPlayers;
 
 // FUNCTION: LEGOBATMAN 0x006151e0
 void Door_SetCutCam(DOOR_s *door) {
@@ -425,7 +427,7 @@ u8 *FindDoorEntry_00615490(WORLDINFO_s *ctx_, i32 level, i32 id, nuvec_s *pos) {
 
 i32 FUN_0061b460(i32 *key);
 // GLOBAL: LEGOBATMAN 0x00acafcc
-extern i32 g_unk00acafcc;
+i32 g_unk00acafcc;
 
 // FUNCTION: LEGOBATMAN 0x006152c0
 static void *Door_UnplayedCutScene(DOOR_s *door) {
@@ -583,11 +585,11 @@ extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ab089c
 extern u32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00acafd0
-extern i32 g_unk00acafd0;
+i32 g_unk00acafd0;
 // GLOBAL: LEGOBATMAN 0x00acaff8
 extern DOOR_s *g_unk00acaff8;
 // GLOBAL: LEGOBATMAN 0x00acb070
-extern i32 g_unk00acb070;
+i32 g_unk00acb070;
 // GLOBAL: LEGOBATMAN 0x00acb084
 extern DoorCallback g_unk00acb084;
 // GLOBAL: LEGOBATMAN 0x00acb7a8
@@ -736,7 +738,11 @@ i32 NuPtInPoly(NUVEC *pnt, NUVEC *t0, NUVEC *t1, NUVEC *t2, NUPLANE *plane);
 typedef i32 (*DoorCheckCallback)(WORLDINFO_s *world, DOOR_s *door,
                                  GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00acb074
-extern DoorCheckCallback g_unk00acb074;
+DoorCheckCallback g_unk00acb074;
+// GLOBAL: LEGOBATMAN 0x00acb078
+f32 g_unk00acb078;
+// GLOBAL: LEGOBATMAN 0x00acb07c
+f32 g_unk00acb07c;
 // GLOBAL: LEGOBATMAN 0x00960488
 extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x00960544
@@ -1589,14 +1595,14 @@ struct ObsCamGameCamView {
 extern ObsCamGameCamView *GameCam;
 extern i32 VehicleArea;
 extern f32 g_unk00acb688;
-extern f32 ObstacleCamEnd;
-extern f32 g_unk00acb108;
-extern f32 ObstacleCamBlendOutTime;
+f32 ObstacleCamEnd;
+f32 g_unk00acb108;
+f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
 extern f32 ObstacleCamTime;
 extern i32 g_unk00acb114;
-extern u16 g_unk00acb10c;
-extern u8 g_unk00acb10e;
+u16 g_unk00acb10c;
+u8 g_unk00acb10e;
 extern i32 g_unk00acb694;
 extern i32 g_unk00acb698;
 extern i32 g_unk00acb68c;
@@ -1635,7 +1641,7 @@ struct DoorCamState {
   nuvec_s *pts;
   i32 v;
 };
-extern DoorCamState g_unk00acb120;
+DoorCamState g_unk00acb120;
 extern nuvec_s g_unk00acb670[2];
 extern nuvec_s *g_unk00acb694p;
 extern nuvec_s *g_unk00acb698p;
