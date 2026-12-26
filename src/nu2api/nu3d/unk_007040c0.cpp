@@ -22,6 +22,7 @@
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
 #include "numtl_unk_api.h"
+#include "nupostfilter_inl.h"
 #include "nutex.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
@@ -92,31 +93,6 @@ struct __declspec(align(16)) nuvec4_s {
     result.w = 1.0f;
     return result;
   }
-};
-
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen() {}
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuSSAOFilterGen : NuPostFilterGen {
-  NuSSAOFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
 };
 
 // FUNCTION: LEGOBATMAN 0x007040c0
@@ -1246,7 +1222,7 @@ void FUN_00706c10(f32 *m, f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11,
 }
 
 // FUNCTION: LEGOBATMAN 0x00706c90
-void FUN_00706c90(char *p, Unk006fe540Shaders *) {
+void FUN_00706c90(char *p, nushaderprogram_s *) {
   PCDeviceSetPixelShaderConstantsF(0x85, (f32 *)(p + 0x12c), 1);
   PCDeviceSetPixelShaderConstantsF(0x86, (f32 *)(p + 0x13c), 1);
   PCDeviceSetPixelShaderConstantsF(0x88, (f32 *)(p + 0x14c), 1);
@@ -1261,26 +1237,20 @@ void FUN_00706c90(char *p, Unk006fe540Shaders *) {
                                      ((Unk706c90 *)p)->lights[i].c, 1);
   }
 }
-struct IDirect3DVertexShader9;
-struct IDirect3DPixelShader9;
-struct Unk006fe540Shaders {
-  IDirect3DVertexShader9 *vertex;
-  IDirect3DPixelShader9 *pixel;
-};
-extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
-extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
+extern "C" void PCDeviceSetVertexShader(void *shader);
+extern "C" void PCDeviceSetPixelShader(void *shader);
 // GLOBAL: LEGOBATMAN 0x029dcbec
 extern void *g_nutex_029dcbec;
 // GLOBAL: LEGOBATMAN 0x029dcbf0
-extern IDirect3DPixelShader9 *g_nutex_029dcbf0;
+extern void *g_nutex_029dcbf0;
 
 // Stand-in for 0x006fe540 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_00706d40 its register convention.
-static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
+static void Nu3dSetShaders(nushaderprogram_s *shaders) {
   if (shaders != 0) {
-    if (((IDirect3DVertexShader9 *)g_nutex_029dcbec) != shaders->vertex) {
+    if (g_nutex_029dcbec != shaders->vertex) {
       PCDeviceSetVertexShader(shaders->vertex);
-      (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = shaders->vertex;
+      g_nutex_029dcbec = shaders->vertex;
     }
     if (g_nutex_029dcbf0 != shaders->pixel) {
       PCDeviceSetPixelShader(shaders->pixel);
@@ -1289,7 +1259,7 @@ static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = 0;
+    g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
   }
 }
@@ -1303,11 +1273,11 @@ extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x029f3e50
-extern Unk006fe540Shaders *g_unk029f3e50;
+extern nushaderprogram_s *g_unk029f3e50;
 // GLOBAL: LEGOBATMAN 0x029f3e90
-extern Unk006fe540Shaders *g_unk029f3e90;
+extern nushaderprogram_s *g_unk029f3e90;
 // GLOBAL: LEGOBATMAN 0x029f3e94
-extern Unk006fe540Shaders *g_unk029f3e94;
+extern nushaderprogram_s *g_unk029f3e94;
 
 static void Unk_BindSampled706d40(nueffecttex_s *tex, u32 stage) {
   if (tex != 0) {
@@ -1496,8 +1466,8 @@ struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b08080
 extern NuTexMat16 g_unkb08080;
 struct Unk7150Shaders {
-  IDirect3DVertexShader9 *vs;
-  IDirect3DPixelShader9 *ps;
+  void *vs;
+  void *ps;
 };
 struct Unk7150Ctl {
   i32 mode; // 0x0: 1 or 2
@@ -1513,9 +1483,9 @@ struct Unk7150Ctl {
 
 static void Unk7150BindShaders(Unk7150Shaders *s) {
   if (s != 0) {
-    if (((IDirect3DVertexShader9 *)g_nutex_029dcbec) != s->vs) {
+    if (g_nutex_029dcbec != s->vs) {
       PCDeviceSetVertexShader(s->vs);
-      (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = s->vs;
+      g_nutex_029dcbec = s->vs;
     }
     if (g_nutex_029dcbf0 != s->ps) {
       PCDeviceSetPixelShader(s->ps);
@@ -1524,7 +1494,7 @@ static void Unk7150BindShaders(Unk7150Shaders *s) {
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    (*(IDirect3DVertexShader9 **)&g_nutex_029dcbec) = 0;
+    g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
   }
 }

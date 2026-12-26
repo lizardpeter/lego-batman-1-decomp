@@ -25,6 +25,7 @@
 #include "../../numath/nuvec_unk_api.h"
 #include "../../nuwin32/d3dCalls_unk_api.h"
 #include "../numtl_unk_api.h"
+#include "../nupostfilter.h"
 #include "../nuspecial_unk_api.h"
 #include "../nutex.h"
 #include "../unk_00528e10_api.h"
@@ -91,24 +92,6 @@ f32 g_rndr_fog_b10554;
 f32 g_rndr_fog_b10558;
 // GLOBAL: LEGOBATMAN 0x00b10560
 i32 g_unk00b10560;
-
-// NuPostFilterGen's inline members (saga NuPostFilterGen.h), emitted in this
-// TU in class order.
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(int width, int height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  int program;  // 0x08
-};
 
 #include "../../numath/numtx.h"
 #include "../../numath/numtx_api.h"
@@ -412,7 +395,7 @@ static u32 PCGraphicsUsageToD3d(i32 format, i32 usage) {
 NuPostFilterGen::~NuPostFilterGen() {}
 
 // FUNCTION: LEGOBATMAN 0x006e46c0
-void NuPostFilterGen::initTextureResources(int width, int height) {}
+void NuPostFilterGen::initTextureResources(i32 width, i32 height) {}
 
 // FUNCTION: LEGOBATMAN 0x006e46d0
 void NuPostFilterGen::destroyTextureResources() {}

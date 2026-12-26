@@ -139,14 +139,15 @@ typedef struct NUHGOBJ_TEXTURE_ANIM { // size 0x20
 } NUHGOBJ_TEXTURE_ANIM;
 
 struct NuDataPortEntry {
-  u32 u00;
-  u32 u04;
-  i32 refs; // 0x08
+  void *value; // 0x00
+  i32 hash;    // 0x04, of the name
+  i32 refs;    // 0x08
 };
 
 struct NuDataPortManager {
-  NuDataPortEntry ports[1]; // 0x0
-  i32 registerPort(char const *name, void *data);
+  NuDataPortEntry ports[256]; // 0x0
+  i32 registerPort(const char *name, void *value);
+  i32 FUN_00702340(const char *name);
 };
 
 struct NuDynamicLight {
@@ -224,12 +225,6 @@ typedef struct vucharidx_s { // size 0x4
   u16 unicode;               // 0x0
   u16 index;                 // 0x2
 } VUCHARIDX;
-
-typedef struct vufntchar_s { // size 0xc
-  f32 x;                     // 0x0
-  f32 y;                     // 0x4
-  f32 width;                 // 0x8
-} VUFNTCHAR;
 
 struct OcclusionManager;
 struct numtx_s;

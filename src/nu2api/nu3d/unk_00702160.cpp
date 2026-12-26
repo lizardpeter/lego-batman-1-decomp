@@ -10,32 +10,8 @@
 
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "nupostfilter_inl.h"
 #include "pc/NuMovieGrab_PC_api.h"
-
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen() {}
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuEdgeAAFilterGen : NuPostFilterGen {
-  NuEdgeAAFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-};
 
 // FUNCTION: LEGOBATMAN 0x00702160
 NuEdgeAAFilterGen::NuEdgeAAFilterGen() {}
@@ -105,35 +81,23 @@ u32 g_unk009a22f0[8] = {0x361b000, 0x1b0d8, 0x6c36000, 0x361b0,
                         0x6c3600,  13851,   0xd86c00,  27702};
 i32 g_unk009a2310[8] = {13, 4, 14, 5, 10, 1, 11, 2};
 
-struct Unk7022b0Entry {
-  void *value;
-  i32 hash;
-  i32 count;
-};
-
-struct NuDataPortManager {
-  Unk7022b0Entry e[256];
-  i32 registerPort(const char *name, void *value);
-  i32 FUN_00702340(const char *name);
-};
-
 // FUNCTION: LEGOBATMAN 0x007022b0
 i32 NuDataPortManager::registerPort(const char *name, void *value) {
   i32 h = FUN_007021e0(NuStrLen(name), (const i16 *)name);
-  Unk7022b0Entry *end = e + 256;
-  Unk7022b0Entry *p;
-  for (p = e; p < end; p++) {
-    if (p->count > 0 && p->hash == h) {
+  NuDataPortEntry *end = ports + 256;
+  NuDataPortEntry *p;
+  for (p = ports; p < end; p++) {
+    if (p->refs > 0 && p->hash == h) {
       p->value = value;
-      return p - e;
+      return p - ports;
     }
   }
-  for (p = e; p < end; p++) {
-    if (p->count == 0) {
-      p->count++;
+  for (p = ports; p < end; p++) {
+    if (p->refs == 0) {
+      p->refs++;
       p->hash = h;
       p->value = value;
-      return p - e;
+      return p - ports;
     }
   }
   return -1;
@@ -142,10 +106,10 @@ i32 NuDataPortManager::registerPort(const char *name, void *value) {
 // FUNCTION: LEGOBATMAN 0x00702340
 i32 NuDataPortManager::FUN_00702340(const char *name) {
   i32 h = FUN_007021e0(NuStrLen(name), (const i16 *)name);
-  Unk7022b0Entry *end = e + 256;
-  for (Unk7022b0Entry *p = e; p < end; p++) {
-    if (p->count > 0 && p->hash == h)
-      return p - e;
+  NuDataPortEntry *end = ports + 256;
+  for (NuDataPortEntry *p = ports; p < end; p++) {
+    if (p->refs > 0 && p->hash == h)
+      return p - ports;
   }
   return -1;
 }

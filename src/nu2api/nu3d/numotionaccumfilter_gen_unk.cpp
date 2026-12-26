@@ -8,46 +8,10 @@
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
 #include "../numath/nutrig_gen_api.h"
+#include "nupostfilter_inl.h"
 #include "nutex.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
-
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen() {}
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuMotionAccumFilterGen : NuPostFilterGen {
-  NuMotionAccumFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-
-  nueffecttex_s *accumulation_texture; // 0x0c
-  i32 f10;                             // 0x10
-  f32 blend;                           // 0x14
-  f32 f18;                             // 0x18
-  i32 frames;                          // 0x1c
-  i32 mode;                            // 0x20
-  i32 current_frame;                   // 0x24
-  bool b28;                            // 0x28
-  bool b29;                            // 0x29
-  f32 FUN_007017a0(i32 *out);
-  f32 *FUN_00701810();
-};
 
 // FUNCTION: LEGOBATMAN 0x00701300
 NuMotionAccumFilterGen::NuMotionAccumFilterGen() {
@@ -79,10 +43,8 @@ void NuMotionAccumFilterGen::destroyTextureResources() {
   NuEffectTexDestroy(accumulation_texture);
 }
 
-struct IDirect3DVertexShader9;
-struct IDirect3DPixelShader9;
-extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
-extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
+extern "C" void PCDeviceSetVertexShader(void *shader);
+extern "C" void PCDeviceSetPixelShader(void *shader);
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 
@@ -92,12 +54,7 @@ void FUN_006e84a0();
 extern void *g_nutex_029dcbec;
 extern void *g_nutex_029dcbf0;
 
-struct MotionAccumShaders {
-  IDirect3DVertexShader9 *vertex;
-  IDirect3DPixelShader9 *pixel;
-};
-
-static inline void MotionAccumSetShaders(MotionAccumShaders *shaders) {
+static inline void MotionAccumSetShaders(nushaderprogram_s *shaders) {
   if (shaders != 0) {
     if (g_nutex_029dcbec != shaders->vertex) {
       PCDeviceSetVertexShader(shaders->vertex);
@@ -163,7 +120,7 @@ void NuMotionAccumFilterGen::render() {
   if (++current_frame == mode) {
     current_frame = 0;
   }
-  MotionAccumSetShaders((MotionAccumShaders *)program);
+  MotionAccumSetShaders(program);
   f32 params[4];
   params[1] = 0.0f;
   params[2] = 0.0f;
@@ -181,7 +138,7 @@ void NuMotionAccumFilterGen::render() {
   PCDeviceSetRenderState(7, 0);
   PCDeviceSetRenderState(0x34, 0);
   FUN_006e84a0();
-  MotionAccumSetShaders((MotionAccumShaders *)program);
+  MotionAccumSetShaders(program);
   PCDeviceSetPixelShaderConstantsF(0x8a, params, 1);
   MotionAccumSetSampling(color);
   MotionAccumBindTexture(accumulation_texture, 0);

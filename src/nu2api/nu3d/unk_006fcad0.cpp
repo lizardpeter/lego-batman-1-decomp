@@ -12,8 +12,9 @@
 #include "../../batman/pc/d3dCore.h"
 #include "../nucore/pc/nufile_pc_api.h"
 #include "numainfilter_gen_unk_api.h"
+#include "nupostfilter.h"
 
-i32 Unk006fc180(i32 count, va_list shaders); // creates a program
+nushaderprogram_s *Unk006fc180(i32 count, va_list shaders); // creates a program
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 PCDeviceHardwareVertexProcessingPC; // pixel shader model
@@ -62,61 +63,6 @@ u8 g_unk008930b0[] = {
 #include "shaders/008930b0.h"
 };
 
-struct NuPostFilterGen {
-  virtual ~NuPostFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuMotionAccumFilterGen : NuPostFilterGen {
-  virtual void initResources();
-};
-
-struct NuMotionAccumFilter : NuMotionAccumFilterGen {
-  virtual void initResources();
-};
-
-struct NuSpeedBlurFilterGen : NuPostFilterGen {
-  virtual void initResources();
-
-  u8 pad0c[0x1c - 0xc];
-  i32 i1c; // 0x1c
-};
-
-struct NuSpeedBlurFilter : NuSpeedBlurFilterGen {
-  virtual void initResources();
-};
-
-struct NuProcessColourFilterGen : NuPostFilterGen {
-  virtual void initResources();
-
-  u8 pad0c[0x18 - 0xc];
-  i32 i18; // 0x18
-};
-
-struct NuProcessColourFilter : NuProcessColourFilterGen {
-  virtual void initResources();
-};
-
-struct NuSSAOFilterGen : NuPostFilterGen {
-  virtual void initResources();
-
-  i32 program2; // 0x0c
-};
-
-struct NuSSAOFilter : NuSSAOFilterGen {
-  virtual void initResources();
-};
-
 // GLOBAL: LEGOBATMAN 0x0094c0b7
 extern u8 g_unk0094c0b7; // SSAO available
 // GLOBAL: LEGOBATMAN 0x0094c0ba
@@ -144,24 +90,16 @@ u8 g_unk00892fc8[] = {
 #include "shaders/00892fc8.h"
 };
 
-struct NuEdgeAAFilterGen : NuPostFilterGen {
-  virtual void initResources();
-};
-
-struct NuEdgeAAFilter : NuEdgeAAFilterGen {
-  virtual void initResources();
-};
-
 // Both take a shader count and that many shader bytecode pointers.
 // FUNCTION: LEGOBATMAN 0x006fc310
-i32 Unk006fc310(i32 count, ...) {
+nushaderprogram_s *Unk006fc310(i32 count, ...) {
   va_list args;
   va_start(args, count);
   return Unk006fc180(count, args);
 }
 
 // FUNCTION: LEGOBATMAN 0x006fc330
-i32 Unk006fc330(i32 count, ...) {
+nushaderprogram_s *Unk006fc330(i32 count, ...) {
   va_list args;
   va_start(args, count);
   return Unk006fc180(count, args);
@@ -213,45 +151,38 @@ u8 g_unk00874260[] = {
 #include "shaders/00874260.h"
 };
 extern i32 PCDeviceHardwareVertexProcessingPC;
-struct nushaderprogram_s;
 extern nushaderprogram_s *g_unk029f3e2c;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e38;
+extern nushaderprogram_s *g_unk029f3e38;
 extern i32 g_unk029f3e3c;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e44;
-struct nushaderprogram_s;
+extern nushaderprogram_s *g_unk029f3e44;
 extern nushaderprogram_s *g_unk029f3e48;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e4c;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e50;
-extern void *g_unk029f3e54;
-struct nushaderprogram_s;
+extern nushaderprogram_s *g_unk029f3e4c;
+extern nushaderprogram_s *g_unk029f3e50;
+extern nushaderprogram_s *g_unk029f3e54;
 extern nushaderprogram_s *blurSM1Program;
-extern void **g_unk029dcbfc;
-extern i32 g_unk029dcc00;
-extern i32 g_unk029dcc04;
+extern nushaderprogram_s *g_unk029dcbfc;
+extern nushaderprogram_s *g_unk029dcc00;
+extern nushaderprogram_s *g_unk029dcc04;
 
 // FUNCTION: LEGOBATMAN 0x006fc350
 void InitPostFilterPrograms(u32 *, i32, u32, u32) {
   Unk_006ffb40();
-  (*(i32 *)&g_unk029f3e2c) = Unk006fc310(2, g_unk00873120, g_unk00873640);
+  g_unk029f3e2c = Unk006fc310(2, g_unk00873120, g_unk00873640);
   g_unk029f3e3c = 0;
   (*(i32 *)&g_unk029f3e44) = 0;
   if (PCDeviceHardwareVertexProcessingPC > 1) {
-    (*(i32 *)&g_unk029f3e48) = Unk006fc310(2, g_unk008736f0, g_unk00873930);
-    (*(i32 *)&g_unk029f3e4c) = Unk006fc310(2, g_unk00873b28, g_unk00873bf8);
+    g_unk029f3e48 = Unk006fc310(2, g_unk008736f0, g_unk00873930);
+    g_unk029f3e4c = Unk006fc310(2, g_unk00873b28, g_unk00873bf8);
   }
   (*(i32 *)&g_unk029f3e38) = 0;
-  (*(i32 *)&g_unk029f3e54) = Unk006fc310(2, g_unk00873120, g_unk00873598);
+  g_unk029f3e54 = Unk006fc310(2, g_unk00873120, g_unk00873598);
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
-    (*(i32 *)&g_unk029f3e50) = Unk006fc310(2, g_unk00873268, g_unk008733b0);
+    g_unk029f3e50 = Unk006fc310(2, g_unk00873268, g_unk008733b0);
   } else {
-    (*(i32 *)&g_unk029f3e50) = Unk006fc310(2, g_unk00873458, g_unk00873598);
+    g_unk029f3e50 = Unk006fc310(2, g_unk00873458, g_unk00873598);
   }
-  (*(i32 *)&blurSM1Program) = Unk006fc310(2, g_unk00873d78, g_unk00873ef8);
-  (*(i32 *)&g_unk029dcbfc) = Unk006fc310(2, g_unk00873ca8, g_unk00873bf8);
+  blurSM1Program = Unk006fc310(2, g_unk00873d78, g_unk00873ef8);
+  g_unk029dcbfc = Unk006fc310(2, g_unk00873ca8, g_unk00873bf8);
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
     g_unk029dcc00 = Unk006fc310(2, g_unk008731b8, g_unk00874100);
     g_unk029dcc04 = Unk006fc310(2, g_unk008731b8, g_unk00874260);
@@ -465,63 +396,16 @@ u8 g_unk0088d548[] = {
 u8 g_unk0088e238[] = {
 #include "shaders/0088e238.h"
 };
-extern i32 g_unk029dcc14;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e70;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e74;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e78;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e7c;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e80;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e84;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e88;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e90;
-struct Unk006fe540Shaders;
-extern Unk006fe540Shaders *g_unk029f3e94;
-
-struct NuMainFilterGen : NuPostFilterGen {
-  virtual void initResources();
-
-  i32 f0c;
-  i32 f10;
-  i32 f14;
-  i32 f18;
-  i32 f1c;
-  i32 f20;
-  i32 f24;
-  i32 f28;
-  i32 f2c;
-  i32 f30[5];
-  i32 f44;
-  i32 f48;
-  i32 f4c;
-  i32 f50;
-  i32 f54[63];
-  i32 f150;
-  i32 f154;
-  i32 f158;
-  i32 f15c;
-  i32 f160;
-  i32 f164;
-};
-
-struct NuMainFilter : NuMainFilterGen {
-  virtual void initResources();
-};
-
-struct NuDeferredFilterGen : NuPostFilterGen {
-  virtual void initResources();
-};
-
-struct NuDeferredFilter : NuDeferredFilterGen {
-  virtual void initResources();
-};
+extern nushaderprogram_s *g_unk029dcc14;
+extern nushaderprogram_s *g_unk029f3e70;
+extern nushaderprogram_s *g_unk029f3e74;
+extern nushaderprogram_s *g_unk029f3e78;
+extern nushaderprogram_s *g_unk029f3e7c;
+extern nushaderprogram_s *g_unk029f3e80;
+extern nushaderprogram_s *g_unk029f3e84;
+extern nushaderprogram_s *g_unk029f3e88;
+extern nushaderprogram_s *g_unk029f3e90;
+extern nushaderprogram_s *g_unk029f3e94;
 
 // FUNCTION: LEGOBATMAN 0x006fc470
 void NuMainFilter::initResources() {
@@ -529,95 +413,94 @@ void NuMainFilter::initResources() {
   if (g_unk0094c0bb) {
     if (g_d3dCoreGrab.depth_texture != 0) {
       if (!g_d3dCoreGrab.f751) {
-        f1c = Unk006fc310(2, g_unk00877448, g_unk00878668);
-        f24 = Unk006fc310(2, g_unk00877540, g_unk00878890);
-        f2c = Unk006fc310(2, g_unk00877810, g_unk00878890);
-        program = Unk006fc310(2, g_unk00875a00, g_unk00876b78);
-        f10 = Unk006fc310(2, g_unk00875a00, g_unk00876d38);
-        f14 = Unk006fc310(2, g_unk00875a00, g_unk00876fe0);
-        f18 = Unk006fc310(2, g_unk00875a00, g_unk008771a0);
+        programs[5] = Unk006fc310(2, g_unk00877448, g_unk00878668);
+        programs[7] = Unk006fc310(2, g_unk00877540, g_unk00878890);
+        programs[9] = Unk006fc310(2, g_unk00877810, g_unk00878890);
+        programs[0] = Unk006fc310(2, g_unk00875a00, g_unk00876b78);
+        programs[2] = Unk006fc310(2, g_unk00875a00, g_unk00876d38);
+        programs[3] = Unk006fc310(2, g_unk00875a00, g_unk00876fe0);
+        programs[4] = Unk006fc310(2, g_unk00875a00, g_unk008771a0);
       } else {
-        f1c = Unk006fc310(2, g_unk00877448, g_unk00878138);
-        f24 = Unk006fc310(2, g_unk00877540, g_unk00878360);
-        f2c = Unk006fc310(2, g_unk00877810, g_unk00878360);
-        program = Unk006fc310(2, g_unk00875a00, g_unk008763c8);
-        f10 = Unk006fc310(2, g_unk00875a00, g_unk00876548);
-        f14 = Unk006fc310(2, g_unk00875a00, g_unk008767a0);
-        f18 = Unk006fc310(2, g_unk00875a00, g_unk00876920);
+        programs[5] = Unk006fc310(2, g_unk00877448, g_unk00878138);
+        programs[7] = Unk006fc310(2, g_unk00877540, g_unk00878360);
+        programs[9] = Unk006fc310(2, g_unk00877810, g_unk00878360);
+        programs[0] = Unk006fc310(2, g_unk00875a00, g_unk008763c8);
+        programs[2] = Unk006fc310(2, g_unk00875a00, g_unk00876548);
+        programs[3] = Unk006fc310(2, g_unk00875a00, g_unk008767a0);
+        programs[4] = Unk006fc310(2, g_unk00875a00, g_unk00876920);
       }
     } else if (!g_unk0094c0ba || !g_d3dCoreGrab.f751) {
-      f1c = Unk006fc310(2, g_unk00877448, g_unk00877c08);
-      f24 = Unk006fc310(2, g_unk00877540, g_unk00877e30);
-      f2c = Unk006fc310(2, g_unk00877810, g_unk00877e30);
-      program = Unk006fc310(2, g_unk00875a00, g_unk00875af8);
-      f10 = Unk006fc310(2, g_unk00875a00, g_unk00875cb8);
-      f14 = Unk006fc310(2, g_unk00875a00, g_unk00875f60);
-      f18 = Unk006fc310(2, g_unk00875a00, g_unk00876120);
+      programs[5] = Unk006fc310(2, g_unk00877448, g_unk00877c08);
+      programs[7] = Unk006fc310(2, g_unk00877540, g_unk00877e30);
+      programs[9] = Unk006fc310(2, g_unk00877810, g_unk00877e30);
+      programs[0] = Unk006fc310(2, g_unk00875a00, g_unk00875af8);
+      programs[2] = Unk006fc310(2, g_unk00875a00, g_unk00875cb8);
+      programs[3] = Unk006fc310(2, g_unk00875a00, g_unk00875f60);
+      programs[4] = Unk006fc310(2, g_unk00875a00, g_unk00876120);
     } else {
       Unk_006e40d0();
     }
-    f44 = Unk006fc310(2, g_unk008736f0, g_unk00878b98);
+    programs[15] = Unk006fc310(2, g_unk008736f0, g_unk00878b98);
     if (g_unk0094c0bb) {
-      f20 = Unk006fc310(2, g_unk00874418, g_unk008746b8);
-      f28 = Unk006fc310(2, g_unk008749b0, g_unk008746b8);
-      f150 = Unk006fc310(2, g_unk00874418, g_unk00874890);
-      f154 = Unk006fc310(2, g_unk008749b0, g_unk00874890);
-      f50 = Unk006fc310(2, g_unk00874dc8, g_unk00874ea8);
-      f48 = Unk006fc310(2, g_unk00873120, g_unk00875000);
-      f158 = 0x82;
-      f15c = 0x88;
-      f160 = 0x89;
-      f164 = 0x8a;
+      programs[6] = Unk006fc310(2, g_unk00874418, g_unk008746b8);
+      programs[8] = Unk006fc310(2, g_unk008749b0, g_unk008746b8);
+      pc_programs[0] = Unk006fc310(2, g_unk00874418, g_unk00874890);
+      pc_programs[1] = Unk006fc310(2, g_unk008749b0, g_unk00874890);
+      programs[18] = Unk006fc310(2, g_unk00874dc8, g_unk00874ea8);
+      programs[16] = Unk006fc310(2, g_unk00873120, g_unk00875000);
+      constants[0] = 0x82;
+      constants[1] = 0x88;
+      constants[2] = 0x89;
+      constants[3] = 0x8a;
       return;
     }
   }
-  f20 = Unk006fc310(2, g_unk00875118, g_unk008753c8);
-  f28 = Unk006fc310(2, g_unk008755e0, g_unk008753c8);
-  f150 = Unk006fc310(2, g_unk00875118, g_unk008754f0);
-  f154 = Unk006fc310(2, g_unk008755e0, g_unk008754f0);
-  f158 = 0;
-  f15c = 1;
-  f160 = 2;
-  f164 = 3;
+  programs[6] = Unk006fc310(2, g_unk00875118, g_unk008753c8);
+  programs[8] = Unk006fc310(2, g_unk008755e0, g_unk008753c8);
+  pc_programs[0] = Unk006fc310(2, g_unk00875118, g_unk008754f0);
+  pc_programs[1] = Unk006fc310(2, g_unk008755e0, g_unk008754f0);
+  constants[0] = 0;
+  constants[1] = 1;
+  constants[2] = 2;
+  constants[3] = 3;
 }
 
 // FUNCTION: LEGOBATMAN 0x006fc7b0
 void NuDeferredFilter::initResources() {
   NuDeferredFilterGen::initResources();
-  (*(i32 *)&g_unk029f3e88) = g_unk029dcc14 =
-      Unk006fc310(2, g_unk008731b8, g_unk00878fc0);
+  g_unk029f3e88 = g_unk029dcc14 = Unk006fc310(2, g_unk008731b8, g_unk00878fc0);
   if (g_d3dCoreGrab.depth_texture != 0) {
     if (!g_d3dCoreGrab.f750) {
       if (!g_d3dCoreGrab.f751) {
-        (*(i32 *)&g_unk029f3e70) = Unk006fc310(2, g_unk00878e58, g_unk0087e640);
-        (*(i32 *)&g_unk029f3e74) = Unk006fc310(2, g_unk00879248, g_unk00884e48);
-        (*(i32 *)&g_unk029f3e78) = Unk006fc310(2, g_unk00879248, g_unk0088a558);
-        (*(i32 *)&g_unk029f3e7c) = Unk006fc310(2, g_unk00878e58, g_unk0087eeb8);
-        (*(i32 *)&g_unk029f3e80) = Unk006fc310(2, g_unk00879248, g_unk00887858);
-        (*(i32 *)&g_unk029f3e84) = Unk006fc310(2, g_unk00879248, g_unk0088d548);
-        (*(i32 *)&g_unk029f3e90) = Unk006fc310(2, g_unk00879248, g_unk0087f880);
-        (*(i32 *)&g_unk029f3e94) = Unk006fc310(2, g_unk00879248, g_unk00880400);
+        g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk0087e640);
+        g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00884e48);
+        g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk0088a558);
+        g_unk029f3e7c = Unk006fc310(2, g_unk00878e58, g_unk0087eeb8);
+        g_unk029f3e80 = Unk006fc310(2, g_unk00879248, g_unk00887858);
+        g_unk029f3e84 = Unk006fc310(2, g_unk00879248, g_unk0088d548);
+        g_unk029f3e90 = Unk006fc310(2, g_unk00879248, g_unk0087f880);
+        g_unk029f3e94 = Unk006fc310(2, g_unk00879248, g_unk00880400);
       } else {
-        (*(i32 *)&g_unk029f3e70) = Unk006fc310(2, g_unk00878e58, g_unk0087bf80);
-        (*(i32 *)&g_unk029f3e74) = Unk006fc310(2, g_unk00879248, g_unk00884538);
-        (*(i32 *)&g_unk029f3e78) = Unk006fc310(2, g_unk00879248, g_unk00889ac8);
-        (*(i32 *)&g_unk029f3e7c) = Unk006fc310(2, g_unk00878e58, g_unk0087c6c0);
-        (*(i32 *)&g_unk029f3e80) = Unk006fc310(2, g_unk00879248, g_unk00886e20);
-        (*(i32 *)&g_unk029f3e84) = Unk006fc310(2, g_unk00879248, g_unk0088c990);
-        (*(i32 *)&g_unk029f3e90) = Unk006fc310(2, g_unk00879248, g_unk0087cf50);
-        (*(i32 *)&g_unk029f3e94) = Unk006fc310(2, g_unk00879248, g_unk0087da20);
+        g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk0087bf80);
+        g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00884538);
+        g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk00889ac8);
+        g_unk029f3e7c = Unk006fc310(2, g_unk00878e58, g_unk0087c6c0);
+        g_unk029f3e80 = Unk006fc310(2, g_unk00879248, g_unk00886e20);
+        g_unk029f3e84 = Unk006fc310(2, g_unk00879248, g_unk0088c990);
+        g_unk029f3e90 = Unk006fc310(2, g_unk00879248, g_unk0087cf50);
+        g_unk029f3e94 = Unk006fc310(2, g_unk00879248, g_unk0087da20);
       }
       return;
     }
   } else if (!g_d3dCoreGrab.f750 && !g_d3dCoreGrab.f751) {
-    (*(i32 *)&g_unk029f3e70) = Unk006fc310(2, g_unk00878e58, g_unk008810c8);
-    (*(i32 *)&g_unk029f3e74) = Unk006fc310(2, g_unk00879248, g_unk00885890);
-    (*(i32 *)&g_unk029f3e78) = Unk006fc310(2, g_unk00879248, g_unk0088b120);
-    (*(i32 *)&g_unk029f3e7c) = Unk006fc310(2, g_unk00878e58, g_unk00881908);
-    (*(i32 *)&g_unk029f3e80) = Unk006fc310(2, g_unk00879248, g_unk008883c8);
-    (*(i32 *)&g_unk029f3e84) = Unk006fc310(2, g_unk00879248, g_unk0088e238);
-    (*(i32 *)&g_unk029f3e90) = Unk006fc310(2, g_unk00879248, g_unk00882298);
-    (*(i32 *)&g_unk029f3e94) = Unk006fc310(2, g_unk00879248, g_unk00882e18);
+    g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk008810c8);
+    g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00885890);
+    g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk0088b120);
+    g_unk029f3e7c = Unk006fc310(2, g_unk00878e58, g_unk00881908);
+    g_unk029f3e80 = Unk006fc310(2, g_unk00879248, g_unk008883c8);
+    g_unk029f3e84 = Unk006fc310(2, g_unk00879248, g_unk0088e238);
+    g_unk029f3e90 = Unk006fc310(2, g_unk00879248, g_unk00882298);
+    g_unk029f3e94 = Unk006fc310(2, g_unk00879248, g_unk00882e18);
     return;
   }
   if (g_unk0094c0ba && (g_d3dCoreGrab.depth_texture != 0 ||
@@ -625,14 +508,14 @@ void NuDeferredFilter::initResources() {
     Unk_006e40d0();
     return;
   }
-  (*(i32 *)&g_unk029f3e70) = Unk006fc310(2, g_unk00878e58, g_unk008794d8);
-  (*(i32 *)&g_unk029f3e74) = Unk006fc310(2, g_unk00879248, g_unk00883ae0);
-  (*(i32 *)&g_unk029f3e78) = Unk006fc310(2, g_unk00879248, g_unk00888f00);
-  (*(i32 *)&g_unk029f3e7c) = Unk006fc310(2, g_unk00878e58, g_unk00879d60);
-  (*(i32 *)&g_unk029f3e80) = Unk006fc310(2, g_unk00879248, g_unk008862a0);
-  (*(i32 *)&g_unk029f3e84) = Unk006fc310(2, g_unk00879248, g_unk0088bca0);
-  (*(i32 *)&g_unk029f3e90) = Unk006fc310(2, g_unk00879248, g_unk0087a738);
-  (*(i32 *)&g_unk029f3e94) = Unk006fc310(2, g_unk00879248, g_unk0087b2b8);
+  g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk008794d8);
+  g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00883ae0);
+  g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk00888f00);
+  g_unk029f3e7c = Unk006fc310(2, g_unk00878e58, g_unk00879d60);
+  g_unk029f3e80 = Unk006fc310(2, g_unk00879248, g_unk008862a0);
+  g_unk029f3e84 = Unk006fc310(2, g_unk00879248, g_unk0088bca0);
+  g_unk029f3e90 = Unk006fc310(2, g_unk00879248, g_unk0087a738);
+  g_unk029f3e94 = Unk006fc310(2, g_unk00879248, g_unk0087b2b8);
 }
 
 // FUNCTION: LEGOBATMAN 0x006fcad0
@@ -646,10 +529,10 @@ void NuSpeedBlurFilter::initResources() {
   NuSpeedBlurFilterGen::initResources();
   if (PCDeviceHardwareVertexProcessingPC > 1) {
     program = Unk006fc310(2, g_unk0088f030, g_unk0088f2f0);
-    i1c = 0x80;
+    constant = 0x80;
   } else {
     program = Unk006fc310(2, g_unk0088f500, g_unk0088f7b8);
-    i1c = 0;
+    constant = 0;
   }
 }
 
@@ -658,10 +541,10 @@ void NuProcessColourFilter::initResources() {
   NuProcessColourFilterGen::initResources();
   if (PCDeviceHardwareVertexProcessingPC > 1) {
     program = Unk006fc310(2, g_unk0088f948, g_unk0088f9e0);
-    i18 = 0x1e;
+    constant = 0x1e;
   } else {
     program = Unk006fc310(2, g_unk0088fc60, g_unk0088fd08);
-    i18 = 0;
+    constant = 0;
   }
 }
 

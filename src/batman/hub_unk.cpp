@@ -439,9 +439,7 @@ extern LEVELDATA_s *LDataList;
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 extern char *EDataList;
-struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
-struct LEVELDATA_s;
 extern LEVELDATA_s *PrevLevelData;
 
 // FUNCTION: LEGOBATMAN 0x00492fc0
@@ -737,7 +735,6 @@ void FUN_004935c0() {
   g_unk009cac58 = 1;
 }
 
-struct AREADATA_s;
 struct COLLECTION_s;
 struct Unk49b2e0Inner {
   i16 f0;
@@ -749,7 +746,6 @@ struct Unk49b2e0Area {
   char pad4[0x16 - 4];
   u8 f16;
 };
-struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58b8
 extern COLLECTION_s g_unk009c58b8;
 
@@ -769,9 +765,7 @@ COLLECTION_s *Unk_InlineUser_00493630(i32 *areas) {
 }
 
 extern i32 hub_new_level;
-struct AREADATA_s;
 extern AREADATA_s *ADataList;
-struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 i32 g_unk009c90b8;
 i32 g_unk009c90ac;
@@ -822,7 +816,6 @@ extern char **TTab;
 
 // from saga-pc legogame/hub.cpp
 void PlaySfx(char *name, struct nuvec_s *position);
-struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
 
 // FUNCTION: LEGOBATMAN 0x00494350
@@ -915,7 +908,6 @@ struct HubCollectionView {
   u16 pad4;
   u16 count;
 };
-struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c591c
 extern COLLECTION_s MiniKitCollection;
 // GLOBAL: LEGOBATMAN 0x00ab36f8
@@ -1034,8 +1026,6 @@ struct HubFreePlayCollection {
   u16 columns;
   u16 count;
 };
-struct AREADATA_s;
-struct COLLECTION_s;
 int DivCeil(int a, int b);
 void MenuRepeat(i32 *held, i32 *repeat, f32 *repeat_time, u8 *repeat_count,
                 f32 interval, f32 elapsed);
@@ -1043,7 +1033,6 @@ void InitChallenge(i32 area);
 float SeekLinearF(float current, float target, float step);
 void BackupMenu(void);
 extern i32 hub_new_level;
-struct AREADATA_s;
 extern AREADATA_s *ADataList;
 i32 g_unk009c96b0;
 // GLOBAL: LEGOBATMAN 0x009c9124
@@ -1090,7 +1079,6 @@ extern i32 netclient;
 i32 g_unk009c96ac;
 extern i32 g_unk009c90b8;
 extern i32 g_unk009c90a4;
-struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
 extern i32 g_unk009c5974;
 extern i32 NextArea_FreePlay;
@@ -1741,11 +1729,9 @@ extern f32 g_unk008513fc;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x00a96020
-struct TIMER_s;
 extern TIMER_s GameTimer;
 // GLOBAL: LEGOBATMAN 0x009c974c
 i32 g_unk009c974c;
-struct nuhspecial_s;
 i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
                              f32 scale_z, u16 rotate_x, u16 rotate_y,
                              u16 rotate_z, nuhspecial_s *special,
@@ -1826,9 +1812,7 @@ void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
   }
 }
 
-struct AREADATA_s;
 extern AREADATA_s *ADataList;
-struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern f32 *HubAreaPanelX;
 f32 HubEpisodeTitleY = -0.595f;
@@ -2244,7 +2228,6 @@ char g_unk009ca3c0[12];
 char g_unk009ca3cc[12];
 char g_unk009ca3d8[12];
 char g_unk009ca3e4[12];
-struct nuhspecial_s;
 extern nuhspecial_s Credits_Specials[];
 char g_unk009ca3fc[12];
 char g_unk009ca408[12];
@@ -2461,7 +2444,6 @@ void MakeMenuPacket();
 struct HUBEPISODEINFO_s;
 extern HUBEPISODEINFO_s *g_unk00acb6c8;
 
-struct LEVELDATA_s;
 extern LEVELDATA_s *BatcaveLevelE;
 
 struct STATUSCOLLECT_s {
@@ -2730,7 +2712,6 @@ extern i32 g_unk0096068c[2];
 // GLOBAL: LEGOBATMAN 0x009c90c0
 APICHARACTERMODELLIST_s Hub_ModelList[16];
 
-struct IconDrawName;
 // GLOBAL: LEGOBATMAN 0x00ad7314
 extern f32 menu_pulsate;
 extern u8 MENUENTRYR;
@@ -3006,7 +2987,6 @@ extern HubCharInfo *g_9ca7a4;
 
 struct Unk4a8340Level;
 extern Unk4a8340Level *g_unk009ca7b0;
-struct HubCharInfo;
 extern HubCharInfo *g_unk009ca7b8;
 
 // FUNCTION: LEGOBATMAN 0x00499c60
@@ -3082,7 +3062,6 @@ void fun_00476b70() {
 extern i32 g_unk009c96cc;
 
 extern GAMESAVE_s *Game_;
-struct GAMESAVE_s;
 struct HubAreaSaveView {
   char pad0[5];
   u8 b5;
@@ -3090,7 +3069,6 @@ struct HubAreaSaveView {
   u8 flags7;
   char pad8[4];
 };
-struct AREASAVE_s;
 
 // FUNCTION: LEGOBATMAN 0x00499d70
 i32 FUN_00499d70() {
@@ -4546,7 +4524,6 @@ extern char g_unk009ca3c0[];
 extern char g_unk009ca3cc[];
 extern char g_unk009ca3d8[];
 extern char g_unk009ca3e4[];
-struct nuhspecial_s;
 extern nuhspecial_s Credits_Specials[];
 extern char g_unk009ca3fc[];
 extern char g_unk009ca408[];
@@ -5232,7 +5209,6 @@ extern f32 g_unk009c96d0;
 extern i32 SuperStoryEpisode;
 // GLOBAL: LEGOBATMAN 0x0095f834
 extern i32 g_unk0095f834;
-struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
 extern LEVELDATA_s *NewLData;
 // GLOBAL: LEGOBATMAN 0x009ca990
@@ -5524,7 +5500,6 @@ struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 extern i32 g_unk00ab092c;
 extern HubSpecialView *g_9c9fc0;
-struct HubSpecialView;
 // GLOBAL: LEGOBATMAN 0x009c9118
 extern i32 HubEpisode;
 // GLOBAL: LEGOBATMAN 0x009c917c
@@ -5847,12 +5822,8 @@ struct HubPlayerPad {
   f32 stick; // 0x28
 };
 
-struct MISSIONSYS;
-struct DOOR_s;
 struct GIZBUILDIT_s;
-struct CustomiserOwnerView;
 struct ShopArg;
-struct GIZMOSYS_s;
 
 // GLOBAL: LEGOBATMAN 0x00859ed0
 extern const nuvec_s g_unk00859ed0 = {0.7f};
@@ -5922,7 +5893,6 @@ extern i32 g_unk00acad64;
 extern i32 g_unk00acb6d8;
 // GLOBAL: LEGOBATMAN 0x00acb6dc
 extern i32 g_unk00acb6dc;
-struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
 

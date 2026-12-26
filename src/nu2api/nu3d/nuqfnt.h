@@ -5,6 +5,12 @@
 #include "../numath/numtx.h"
 #include "nu3d_types.h"
 
+typedef struct vufntchar_s { // size 0xc
+  f32 x;                     // 0x0
+  f32 y;                     // 0x4
+  f32 width;                 // 0x8
+} VUFNTCHAR;
+
 struct numtl_s;
 
 typedef struct nuqfnt_render_data_s { // size 0x58

@@ -111,23 +111,23 @@ u8 g_unk029f3e03;
 // GLOBAL: LEGOBATMAN 0x029f3e28
 u32 g_unk029f3e28;
 // GLOBAL: LEGOBATMAN 0x029f3e30
-Unk006fe540Shaders *g_unk029f3e30;
+nushaderprogram_s *g_unk029f3e30;
 // GLOBAL: LEGOBATMAN 0x029f3e34
-Unk006fe540Shaders *g_unk029f3e34;
+nushaderprogram_s *g_unk029f3e34;
 // GLOBAL: LEGOBATMAN 0x029f3e38
-Unk006fe540Shaders *g_unk029f3e38;
+nushaderprogram_s *g_unk029f3e38;
 // GLOBAL: LEGOBATMAN 0x029f3e3c
 i32 g_unk029f3e3c;
 // GLOBAL: LEGOBATMAN 0x029f3e40
-Unk006fe540Shaders *g_unk029f3e40;
+nushaderprogram_s *g_unk029f3e40;
 // GLOBAL: LEGOBATMAN 0x029f3e44
-Unk006fe540Shaders *g_unk029f3e44;
+nushaderprogram_s *g_unk029f3e44;
 // GLOBAL: LEGOBATMAN 0x029f3e4c
-Unk006fe540Shaders *g_unk029f3e4c;
+nushaderprogram_s *g_unk029f3e4c;
 // GLOBAL: LEGOBATMAN 0x029f3e50
-Unk006fe540Shaders *g_unk029f3e50;
+nushaderprogram_s *g_unk029f3e50;
 // GLOBAL: LEGOBATMAN 0x029f3e54
-void *g_unk029f3e54;
+nushaderprogram_s *g_unk029f3e54;
 // GLOBAL: LEGOBATMAN 0x029f3e60
 struct numtl_s *g_unk029f3e60;
 // GLOBAL: LEGOBATMAN 0x029f3e64
@@ -137,23 +137,23 @@ struct numtl_s *g_unk029f3e68;
 // GLOBAL: LEGOBATMAN 0x029f3e6c
 struct numtl_s *g_unk029f3e6c;
 // GLOBAL: LEGOBATMAN 0x029f3e70
-Unk006fe540Shaders *g_unk029f3e70;
+nushaderprogram_s *g_unk029f3e70;
 // GLOBAL: LEGOBATMAN 0x029f3e74
-Unk006fe540Shaders *g_unk029f3e74;
+nushaderprogram_s *g_unk029f3e74;
 // GLOBAL: LEGOBATMAN 0x029f3e78
-Unk006fe540Shaders *g_unk029f3e78;
+nushaderprogram_s *g_unk029f3e78;
 // GLOBAL: LEGOBATMAN 0x029f3e7c
-Unk006fe540Shaders *g_unk029f3e7c;
+nushaderprogram_s *g_unk029f3e7c;
 // GLOBAL: LEGOBATMAN 0x029f3e80
-Unk006fe540Shaders *g_unk029f3e80;
+nushaderprogram_s *g_unk029f3e80;
 // GLOBAL: LEGOBATMAN 0x029f3e84
-Unk006fe540Shaders *g_unk029f3e84;
+nushaderprogram_s *g_unk029f3e84;
 // GLOBAL: LEGOBATMAN 0x029f3e88
-Unk006fe540Shaders *g_unk029f3e88;
+nushaderprogram_s *g_unk029f3e88;
 // GLOBAL: LEGOBATMAN 0x029f3e90
-Unk006fe540Shaders *g_unk029f3e90;
+nushaderprogram_s *g_unk029f3e90;
 // GLOBAL: LEGOBATMAN 0x029f3e94
-Unk006fe540Shaders *g_unk029f3e94;
+nushaderprogram_s *g_unk029f3e94;
 // GLOBAL: LEGOBATMAN 0x029f3e98
 i32 g_unk029f3e98;
 // GLOBAL: LEGOBATMAN 0x029f3ec0

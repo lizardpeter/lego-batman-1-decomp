@@ -8,39 +8,10 @@
 #include "../numath/nuvec4.h"
 
 #include "../numath/nuvec_unk_api.h"
+#include "nupostfilter_inl.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
 void NuVec4Scale(NUVEC4 *out, NUVEC4 *input, f32 scale);
-
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen() {}
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuSpeedBlurFilterGen : NuPostFilterGen {
-  NuSpeedBlurFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-
-  u8 pad0c[0x14 - 0xc];
-  nueffecttex_s *texture;     // 0x14
-  struct NuSpeedBlurCam *cam; // 0x18
-  NUVEC4 computeBlurVec();
-};
 
 // FUNCTION: LEGOBATMAN 0x00701bf0
 NuSpeedBlurFilterGen::NuSpeedBlurFilterGen() {}
@@ -70,14 +41,6 @@ static f32 motionFactorPanClamp = 0.02f;
 static f32 motionFactorPull = -0.024f;
 
 static f32 motionFactorPan = 0.01f;
-
-struct NuSpeedBlurCam {
-  char pad0[4];
-  NUMTX view;
-  NUMTX proj;
-  char pad84[4];
-  f32 scale;
-};
 
 // FUNCTION: LEGOBATMAN 0x00701ca0
 NUVEC4 NuSpeedBlurFilterGen::computeBlurVec() {
