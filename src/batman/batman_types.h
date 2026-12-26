@@ -41,6 +41,6 @@ extern i32 g_unk0094d3ac;
 extern i32 g_unk00960578;
 extern i32 g_unk009c5a04;
 extern i32 g_unk009ca868;
-extern i32 saveload_autosave;
+extern i32 g_saveSlotPrev;
 extern int g_unk009d5900;
 extern void *g_unk009d58fc;

@@ -296,9 +296,9 @@ extern f32 BatmanJumpDistance[];
 // GLOBAL: LEGOBATMAN 0x0093afa0
 extern f32 jump_stuck_time;
 // GLOBAL: LEGOBATMAN 0x00ab3648
-extern i32 g_unk00ab3648;
+extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern char *g_unk00ab364c;
+extern char *Obj;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 
@@ -489,8 +489,8 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
         return 1;
       connection = packet->connection;
       if ((connection->traversal_flags[packet->direction] & 0x200) == 0) {
-        other = g_unk00ab364c;
-        for (index = 0; index < g_unk00ab3648; ++index, other += 0x1648) {
+        other = Obj;
+        for (index = 0; index < HIGHGAMEOBJECT; ++index, other += 0x1648) {
           if ((UAT(other, 0x1fc, u32) & 1) == 0 || other == owner ||
               (UAT(other, 0x1fc, u32) & 0x1000) == 0 ||
               UAT(other, 0x257, u8) != 0)
@@ -704,8 +704,6 @@ typedef struct climb_slot_s {   // size 0x20
 } CLIMB_SLOT;
 typedef struct climb_system_s CLIMB_SYSTEM;
 CLIMB_SLOT *FindClimbObject(CLIMB_SYSTEM *system, struct AIPATHCNX *connection);
-// GLOBAL: LEGOBATMAN 0x00850fac
-extern const f32 g_unk00850fac;
 
 // from saga-pc legogame/hub.cpp (Indy_PrepareClimb)
 // FUNCTION: LEGOBATMAN 0x00413160
@@ -732,7 +730,7 @@ i32 FUN_00413160(Packet00411d90 *packet, Object00412f80 *object) {
     }
     if ((packet->connection->traversal_flags[packet->direction] & 0x200000) !=
         0) {
-      GameObjectSetCanUse((GameObject_s *)owner, 0, 0xb, 0, g_unk00850fac);
+      GameObjectSetCanUse((GameObject_s *)owner, 0, 0xb, 0, 5.0f);
       if (UAT(owner, 0x9db, u8) != 0x43) {
         packet->movement_destination.x =
             UAT(owner, 0x15f8, CLIMB_SLOT *)->impact_x -
@@ -1248,8 +1246,9 @@ i32 Batman_PreparingForSpecialMove(Packet00411d90 *packet,
             0 &&
         UAT(owner, 0x13bc, void *) == 0 && UAT(owner, 0x9db, u8) != 0x3c &&
         (capabilities & 0xffff7fff) == 0) {
-      AIScriptSetBaseScriptStateByName(UAT(object, 4, AISCRIPTPROCESS_s *),
-                                       "TakeOverJump");
+      AIScriptSetBaseScriptStateByName(
+          (AISCRIPTPROCESS_s *)UAT(object, 4, AISCRIPTPROCESS_s *),
+          "TakeOverJump");
       return 1;
     }
     if (capabilities != 0 &&

@@ -5,5 +5,5 @@
 
 struct PART_s;
 
-void PartKill_ThermalDetonator(u8 *obj, i32 arg);
+void PartKill_ThermalDetonator(PART_s *obj, i32 arg);
 void PartImpact_ThermalDetonator(PART_s *part);

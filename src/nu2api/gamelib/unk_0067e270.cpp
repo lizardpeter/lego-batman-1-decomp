@@ -45,6 +45,7 @@ void Unk_InlineUser_0067e270(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 
 #include "../numath/nuvec.h"
+#include "sock_unk.h"
 
 // TCS layout, from saga-pc nu2api/nu3d/nuspline.h
 typedef struct nugspline_s { // size 0xc
@@ -53,11 +54,6 @@ typedef struct nugspline_s { // size 0xc
   char *name;                // 0x4
   NUVEC *pts;                // 0x8
 } NUGSPLINE;
-
-typedef struct SOCKROT_s {
-  u16 x;
-  u16 y;
-} SOCKROT;
 
 typedef struct SOCKSEGMENT_s { // size 0x80
   NUVEC min;                   // 0x00
@@ -2307,7 +2303,7 @@ extern "C" void SockSys_GenerateData(SOCKSYS *sock_sys, VARIPTR *buf,
 }
 
 // GLOBAL: LEGOBATMAN 0x009693f0
-static i32 complexsockposition_forcesock = -1;
+i32 complexsockposition_forcesock = -1;
 
 // FUNCTION: LEGOBATMAN 0x00682430
 extern "C" void ComplexSockPosition(SOCKSYS *sock_sys, NUVEC *position,

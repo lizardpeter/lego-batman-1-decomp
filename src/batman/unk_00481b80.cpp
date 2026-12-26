@@ -302,8 +302,8 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
 }
 
 extern i32 g_unk00960a3c;
-extern i32 g_unk009656d8;
-extern char *g_unk00ab3960[2];
+extern i32 dig_gizmotype_id;
+extern char *Player[2];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
 i32 FUN_0073c990(f32 v);
 i32 NuAToI(const char *s);
@@ -333,8 +333,8 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
         buildit = (char *)*gizmo;
     } else if ((value = NuStrIStr(params[i], "mechanic=")) != 0) {
       value += NuStrLen("mechanic=");
-      void **gizmo =
-          (void **)GizmoFindByName((GIZMOSYS_s *)*flow, g_unk009656d8, value);
+      void **gizmo = (void **)GizmoFindByName((GIZMOSYS_s *)*flow,
+                                              dig_gizmotype_id, value);
       if (gizmo != 0 && *gizmo != 0)
         mechanic = (char *)*gizmo;
     } else if ((value = NuStrIStr(params[i], "roty=")) != 0) {
@@ -359,23 +359,19 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
         GizBuildIt_KillParts((GIZBUILDIT_s *)buildit);
     }
   } else if (name != 0) {
-    if (g_unk00ab3960[0] != 0 &&
-        (*(u32 *)(g_unk00ab3960[0] + 0x1fc) & 0x1000) &&
-        *(u8 *)(g_unk00ab3960[0] + 0x257) == 0 &&
-        *(u8 *)(g_unk00ab3960[0] + 0x3c8) != 0xff) {
+    if (Player[0] != 0 && (*(u32 *)(Player[0] + 0x1fc) & 0x1000) &&
+        *(u8 *)(Player[0] + 0x257) == 0 && *(u8 *)(Player[0] + 0x3c8) != 0xff) {
       char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(g_unk00ab3960[0] + 0x3c8) * 0xa8;
+                *(u8 *)(Player[0] + 0x3c8) * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
-        ReleaseTakeOver((GameObject_s *)g_unk00ab3960[0], 0);
+        ReleaseTakeOver((GameObject_s *)Player[0], 0);
     }
-    if (g_unk00ab3960[1] != 0 &&
-        (*(u32 *)(g_unk00ab3960[1] + 0x1fc) & 0x1000) &&
-        *(u8 *)(g_unk00ab3960[1] + 0x257) == 0 &&
-        *(u8 *)(g_unk00ab3960[1] + 0x3c8) != 0xff) {
+    if (Player[1] != 0 && (*(u32 *)(Player[1] + 0x1fc) & 0x1000) &&
+        *(u8 *)(Player[1] + 0x257) == 0 && *(u8 *)(Player[1] + 0x3c8) != 0xff) {
       char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(g_unk00ab3960[0] + 0x3c8) * 0xa8;
+                *(u8 *)(Player[0] + 0x3c8) * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
-        ReleaseTakeOver((GameObject_s *)g_unk00ab3960[1], 0);
+        ReleaseTakeOver((GameObject_s *)Player[1], 0);
     }
     DeactivateCharacter(name);
   }

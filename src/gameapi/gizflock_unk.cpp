@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
+#include "anim_unk.h"
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
 #include "sfx_unk.h"
@@ -1295,11 +1296,8 @@ void GizFlock_StoreProgress(i32 enable, Set00667340 *set, u32 *bits) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00851344
-extern f32 g_unk00851344; // 1.0e9: "no hit" distance
-
 // Distance along dir d from o to the entry of a sphere at c (radius t, margin
-// x); g_unk00851344 when the ray points away or misses. original takes d/o in
+// x); 1e9f when the ray points away or misses. original takes d/o in
 // eax/ecx.
 // FUNCTION: LEGOBATMAN 0x006673f0
 static f32 FlockRaySphere_006673f0(f32 *c, f32 *o, f32 *d, f32 a, f32 x,
@@ -1323,7 +1321,7 @@ static f32 FlockRaySphere_006673f0(f32 *c, f32 *o, f32 *d, f32 a, f32 x,
       }
     }
   }
-  return g_unk00851344;
+  return 1e9f;
 }
 // FUNCTION: LEGOBATMAN 0x00667530
 static f32 FlockRayHit(f32 *q, f32 *p, f32 *d, f32 a, f32 x, f32 y) {
@@ -1341,7 +1339,7 @@ static f32 FlockRayHit(f32 *q, f32 *p, f32 *d, f32 a, f32 x, f32 y) {
     disc = FlockSq(b) - disc;
     return NuSqrtSafe(disc) - b;
   }
-  return g_unk00851344;
+  return 1e9f;
 }
 
 // Pushes pos back onto the sphere of radius a + b around center when it left
@@ -1398,11 +1396,11 @@ static f32 FlockRayCircle_00668f60(f32 *c, f32 *o, f32 *d, f32 a, f32 x,
       }
     }
   }
-  return g_unk00851344;
+  return 1e9f;
 }
 
 // Far (exit) hit of a ray from o along d with the xz circle at c, for a point
-// o that lies inside radius t - x: g_unk00851344 otherwise. original takes
+// o that lies inside radius t - x: 1e9f otherwise. original takes
 // o/d in eax/edx.
 // FUNCTION: LEGOBATMAN 0x006690a0
 static f32 FlockRayCircleExit_006690a0(f32 *c, f32 *o, f32 *d, f32 a, f32 x,
@@ -1421,7 +1419,7 @@ static f32 FlockRayCircleExit_006690a0(f32 *c, f32 *o, f32 *d, f32 a, f32 x,
     disc = FlockSq(b) - disc;
     return NuSqrtSafe(disc) - b;
   }
-  return g_unk00851344;
+  return 1e9f;
 }
 
 static __inline void FlockSetX_00669500(nuvec_s *p, f64 x, const f32 *u) {
@@ -1466,7 +1464,7 @@ static f32 FlockRayBox3_006677c0(f32 *b, f32 *ext, f32 *u, f32 *a, f32 len,
     p.z += d.z;
     if ((-h.x > d.x && p.x < -h.x) || (d.x > h.x && p.x > h.x) ||
         (-h.z > d.z && p.z < -h.z) || (d.z > h.z && p.z > h.z)) {
-      return g_unk00851344;
+      return 1e9f;
     }
     if (u[0] > 0.0f) {
       if (d.x < 0.0f) {
@@ -1486,7 +1484,7 @@ static f32 FlockRayBox3_006677c0(f32 *b, f32 *ext, f32 *u, f32 *a, f32 len,
     f32 d_b = p.x * p.x + p.y * p.y + p.z * p.z;
     return d_a < d_b ? d_a : d_b;
   }
-  return g_unk00851344;
+  return 1e9f;
 }
 
 static __inline void FlockSetZ_00667aa0(nuvec_s *p, f64 z, const f32 *u) {
@@ -1576,7 +1574,7 @@ static void FUN_006691c0(f32 *q, f32 *p, f32 a, f32 b) {
 }
 
 // Squared distance along (u * len) from point a-b to the entry face of an
-// xz box of half extents ext[0..1] + margin; g_unk00851344 on a miss.
+// xz box of half extents ext[0..1] + margin; 1e9f on a miss.
 // original takes u/a/b in ecx/edx/esi.
 // FUNCTION: LEGOBATMAN 0x00669280
 static f32 FlockRayBox_00669280(f32 *b, f32 *ext, f32 *u, f32 *a, f32 len,
@@ -1597,7 +1595,7 @@ static f32 FlockRayBox_00669280(f32 *b, f32 *ext, f32 *u, f32 *a, f32 len,
     p.z += d.z;
     if ((-h.x > d.x && p.x < -h.x) || (d.x > h.x && p.x > h.x) ||
         (-h.z > d.z && p.z < -h.z) || (d.z > h.z && p.z > h.z)) {
-      return g_unk00851344;
+      return 1e9f;
     }
     if (u[0] > 0.0f) {
       if (d.x < 0.0f) {
@@ -1617,7 +1615,7 @@ static f32 FlockRayBox_00669280(f32 *b, f32 *ext, f32 *u, f32 *a, f32 len,
     f32 d_b = p.x * p.x + p.z * p.z;
     return d_a < d_b ? d_a : d_b;
   }
-  return g_unk00851344;
+  return 1e9f;
 }
 
 // Like FlockRayBox_00669280 but with a single entry face pick per axis, and a
@@ -1632,7 +1630,7 @@ static f32 FlockRayBox2_00669500(f32 *ext, f32 *b, f32 *a, f32 *u, f32 margin) {
   d.x = a[0] - b[0];
   d.z = a[2] - b[2];
   if (NuFabs(u[2] + u[0]) < (f64)0.0001f) {
-    return g_unk00851344;
+    return 1e9f;
   }
   if (u[0] < 0.0f) {
     FlockSetX_00669500(&p, -h.x - d.x, u);
@@ -1692,9 +1690,7 @@ Boid0066b400 g_unk00ad2288[32];
 // GLOBAL: LEGOBATMAN 0x00ad2588
 static i32 g_unk00ad2588;
 // GLOBAL: LEGOBATMAN 0x00ab3648
-extern i32 g_unk00ab3648;
-// GLOBAL: LEGOBATMAN 0x00ab364c
-extern char *g_unk00ab364c;
+extern i32 HIGHGAMEOBJECT;
 #define GFO(p, T, o) (*(T *)((char *)(p) + (o)))
 
 // FUNCTION: LEGOBATMAN 0x0066b400
@@ -1709,8 +1705,8 @@ static void GizFlock_UpdateBoids(GIZFLOCK *flocks, u16 count,
       continue;
     if ((*fl & 0xc) == 0) {
       if ((*fl & 0x10) != 0) {
-        for (i32 i = 0; i < g_unk00ab3648; i++) {
-          GameObject_s *obj = (GameObject_s *)g_unk00ab364c + i;
+        for (i32 i = 0; i < HIGHGAMEOBJECT; i++) {
+          GameObject_s *obj = (GameObject_s *)((char *)Obj) + i;
           if ((obj->flags1fc & 0x1000) == 0 || obj->b257 != 0)
             continue;
           u8 mask = flock->b191;
@@ -1740,8 +1736,8 @@ static void GizFlock_UpdateBoids(GIZFLOCK *flocks, u16 count,
       g_unk00ad2588 = 0;
       if ((flock->flags_lo & 0x200) != 0) {
         Boid0066b400 *b = g_unk00ad2288;
-        for (i32 i = 0; i < g_unk00ab3648; i++) {
-          GameObject_s *obj = (GameObject_s *)g_unk00ab364c + i;
+        for (i32 i = 0; i < HIGHGAMEOBJECT; i++) {
+          GameObject_s *obj = (GameObject_s *)((char *)Obj) + i;
           if ((obj->flags1fc & 1) != 0 && (obj->flags1fc & 0x1000) != 0 &&
               obj->b257 == 0) {
             b->kind = 0;
@@ -1802,24 +1798,6 @@ void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
 #include "../batman/unk_0041d1c0_api.h"
 #include "../nu2api/numath/numtx.h"
 
-struct MINIANIMPACKET_s {
-  f32 current_time;           // 0x00
-  f32 previous_time;          // 0x04
-  f32 blend_elapsed;          // 0x08
-  f32 blend_duration;         // 0x0c
-  f32 blend_source_time;      // 0x10
-  f32 blend_target_time;      // 0x14
-  u8 flags;                   // 0x18
-  u8 blending;                // 0x19
-  i16 blend_animation_a;      // 0x1a
-  i16 blend_animation_b;      // 0x1c
-  i16 current_animation_id;   // 0x1e
-  i16 previous_animation_id;  // 0x20
-  i16 requested_animation_id; // 0x22
-};
-struct ANIMPACKET_s {
-  u32 words[0x12];
-};
 struct CHARACTER_MODEL_LAYERS;
 struct Blk8 {
   f32 weight; // 0x00
@@ -1861,7 +1839,7 @@ struct FlockPlayerView {
   u32 flags; // 0x1fc
 };
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern FlockPlayerView *g_unk00ab3960;
+extern FlockPlayerView *Player;
 // GLOBAL: LEGOBATMAN 0x00ab3964
 extern FlockPlayerView *g_unk00ab3964;
 
@@ -3017,9 +2995,9 @@ static void FUN_0066ad60(FlockDrawView *f) {
     c = f->creatures;
     p1 = 0;
     p2 = 0;
-    if (g_unk00ab3960 != 0 && (g_unk00ab3960->flags & 1) &&
-        (g_unk00ab3960->flags & 0x1000) && (g_unk00ab3960->flags & 0x80))
-      p1 = g_unk00ab3960;
+    if (Player != 0 && (Player->flags & 1) && (Player->flags & 0x1000) &&
+        (Player->flags & 0x80))
+      p1 = Player;
     if (g_unk00ab3964 != 0 && (g_unk00ab3964->flags & 1) &&
         (g_unk00ab3964->flags & 0x1000) && (g_unk00ab3964->flags & 0x80))
       p2 = g_unk00ab3964;

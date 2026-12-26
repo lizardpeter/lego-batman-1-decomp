@@ -86,9 +86,9 @@ NUVEC4 NuSpeedBlurFilterGen::computeBlurVec() {
   NUVEC4 motion;
   NuMtxInvH(&previous_inverse, &cam->view);
   NuMtxInvH(&current_inverse, &cam->proj);
-  NuVec4Mtx4Transform(&motion, (NUVEC4 *)&previous_inverse.m30, &cam->proj);
+  NuVec4MtxTransformH(&motion, (NUVEC4 *)&previous_inverse.m30, &cam->proj);
   if (motion.z < 0.0f) {
-    NuVec4Mtx4Transform(&motion, (NUVEC4 *)&current_inverse.m30, &cam->view);
+    NuVec4MtxTransformH(&motion, (NUVEC4 *)&current_inverse.m30, &cam->view);
     motion.x = motion.x * -1.0;
     motion.y = motion.y * -1.0;
     motion.z = motion.z * -1.0;

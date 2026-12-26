@@ -201,8 +201,7 @@ void WorldMapBase::FadeOut(f32 duration) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x0086f028
-extern const f32 g_unk0086f028;
+struct nuhspecial_s;
 
 // FUNCTION: LEGOBATMAN 0x00679170
 void WorldMapBase::UpdateDisplayCamera(f32 dt) {
@@ -231,7 +230,7 @@ void WorldMapBase::UpdateDisplayCamera(f32 dt) {
   v100.y = out.y;
   v100.z = out.z;
   v100.w = out.w;
-  f220 = g_unk0086f028;
+  f220 = 0.8f;
 }
 
 static inline f32 WMLerp(f32 a, f32 b, f32 t) {
@@ -321,8 +320,6 @@ i32 WorldMapBase::GetLocationId(char *name) const {
 
 // GLOBAL: LEGOBATMAN 0x00968c60
 f32 g_unk00968c60[4] = {1.0f, 1.0f, 0.0f, 1.0f};
-// GLOBAL: LEGOBATMAN 0x00851018
-extern const f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x00852290
 extern const f64 g_unk00852290;
 
@@ -336,9 +333,9 @@ VuVec WorldMapBase::GetDefaultCameraPosition() const {
   f32 zmax = info.zoom_interactive_max;
   VuVec half;
   VuVec v;
-  half.x = (f32)(g_unk00968c60[0] * g_unk00851018);
-  half.y = (f32)(g_unk00968c60[1] * g_unk00851018);
-  half.z = (f32)(g_unk00968c60[2] * g_unk00851018);
+  half.x = (f32)(g_unk00968c60[0] * 0.5);
+  half.y = (f32)(g_unk00968c60[1] * 0.5);
+  half.z = (f32)(g_unk00968c60[2] * 0.5);
   v.x = half.x * zmax;
   v.y = half.y * zmax;
   v.z = half.z * zmax;
@@ -531,8 +528,6 @@ void WorldMapBase::ZoomFull(f32 duration) {
 extern VuVec g_unk00968c10;
 // GLOBAL: LEGOBATMAN 0x00968c60
 extern f32 g_unk00968c60[4];
-// GLOBAL: LEGOBATMAN 0x0086efd0
-extern f32 g_unk0086efd0;
 
 // FUNCTION: LEGOBATMAN 0x00679e40
 void WorldMapBase::UpdatePointer(f32 dt) {
@@ -572,7 +567,7 @@ void WorldMapBase::UpdatePointer(f32 dt) {
     limit = *(VuVec *)g_unk00968c60;
     NuVecMin((struct nuvec_s *)&pointer_pos, (struct nuvec_s *)&pointer_pos,
              (struct nuvec_s *)&limit);
-    f32 best = g_unk0086efd0;
+    f32 best = 2.0f;
     for (i32 i = 0; i <= info.location_count; i++) {
       if (info.locations[i].area == 0 || i == info.current_location)
         continue;
@@ -617,17 +612,12 @@ void WorldMapBase::Update(f32 dt) {
   UpdateAlpha(dt);
 }
 
-// GLOBAL: LEGOBATMAN 0x0086efe0
-extern f32 g_unk0086efe0;
-// GLOBAL: LEGOBATMAN 0x00859b64
-extern f32 g_unk00859b64;
-
 // FUNCTION: LEGOBATMAN 0x0067a3e0
 void WorldMapBase::ToggleInteractive(int a, int b) {
   i950 = -1;
   if (IsInteractiveMode() != 0) {
     if (a != 0) {
-      FadeOut(g_unk0086efe0);
+      FadeOut(0.6f);
       fade_target = fade_target - (f64)0.2f;
       return;
     }
@@ -659,8 +649,8 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
   fade_mode = 1;
   f920 = 1.0f / info.zoom_interactive_max;
   fade_end = 1.0f;
-  fade_duration = g_unk0086efe0;
-  fade_target = g_unk00859b64;
+  fade_duration = 0.6f;
+  fade_target = -0.0f;
   fade_from = alpha;
   UpdateDisplayCamera(0.0f);
 }

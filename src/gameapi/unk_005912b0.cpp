@@ -1203,9 +1203,11 @@ public:
   int a, b, c;
 };
 
+struct vufnt_s;
 typedef struct vufnt_s VUFNT;
 void NuQFntSetColour2d(VUFNT *font, u32 colour);
 void NuQFntPrint2dU(VUFNT *font, char *text);
+float NuQFntGetHeightScale(void);
 
 struct FreeNode00590df0 {
   FreeNode00590df0 *next;

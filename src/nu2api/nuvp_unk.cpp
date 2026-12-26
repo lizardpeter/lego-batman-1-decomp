@@ -233,8 +233,6 @@ void NuViewPortSet(f32 left, f32 top, f32 right, f32 bottom) {
   NuVpUpdate();
 }
 
-extern const f64 NuQFntHalfScale;
-
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0071a7a0
 void NuVpSetSourceRect(f32 left, f32 top, f32 right, f32 bottom) {
@@ -244,8 +242,8 @@ void NuVpSetSourceRect(f32 left, f32 top, f32 right, f32 bottom) {
   f32 scaled_width = width / source_width * width;
   f32 height = (f32)PS2_VREZ_H;
   f32 scaled_height = height / source_height * height;
-  f32 position_y = -top * (scaled_height / source_height) * NuQFntHalfScale;
-  f32 position_x = -left * (scaled_width / source_width) * NuQFntHalfScale;
+  f32 position_y = -top * (scaled_height / source_height) * 0.5;
+  f32 position_x = -left * (scaled_width / source_width) * 0.5;
   NuVpSetPosition2(position_x, position_y);
   NuVpSetSize2(scaled_width, scaled_height);
 }
@@ -772,7 +770,7 @@ void Unk_0071b980(void) { Unk_006fceb0(); }
 // FUNCTION: LEGOBATMAN 0x0071b990
 extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
                                     f32 u1, f32 v1, u32 *colours,
-                                    void *material) {
+                                    numtl_s *material) {
   f64 k = 0.0625;
   f32 fx = (f32)(x * k);
   f32 fy = (f32)(y * k);

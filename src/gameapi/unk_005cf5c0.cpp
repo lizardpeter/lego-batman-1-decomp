@@ -470,7 +470,8 @@ void FUN_005cfc30(Unk5cfc30Obj *obj, nuvec_s *start, nuvec_s *end) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005cfd10
-i32 ObjLandReady(char *obj) {
+i32 ObjLandReady(GameObject_s *obj_) {
+  char *obj = (char *)obj_;
   i32 id = *(i8 *)(obj + 0x9db);
   if ((CInfo[id].flags & 0x1004) != 0) {
     if (g_unk00960520 == -1 || id != g_unk00960520 ||
@@ -542,7 +543,6 @@ extern i32 (*g_unk00ac757c)(char *, i32);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
-extern f32 g_unk008510bc;
 
 struct Vehicle005cfe60 {
   u8 pad0[0x14];
@@ -598,7 +598,7 @@ i32 FUN_005cfe60(char *obj, i32 action) {
       if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) &
           0x800000) {
         GameCam_Judder(GameCam, 0.5f, 0, (nuvec_s *)(obj + 0x80));
-        NewRumble(**(nupad_s ***)(obj + 0x112c), g_unk008510bc, 0);
+        NewRumble(**(nupad_s ***)(obj + 0x112c), 0.4f, 0);
       }
       return 1;
     }
@@ -884,7 +884,7 @@ i32 FUN_005d0910(char *obj) {
   i32 anim = *(i16 *)(obj + 0x9d0);
   f32 speed;
   if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + anim * 4) != 0) {
-    speed = AnimSpeedZ((CHARACTERMODEL_s *)*(void **)(obj + 0x50), anim);
+    speed = AnimSpeedZ((CHARACTERMODEL_s *)(*(void **)(obj + 0x50)), anim);
   } else if (*(u32 *)(*(char **)(obj + 0x54) + 4) & 0x2000) {
     speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xac);
   } else {
@@ -988,10 +988,7 @@ i32 FUN_005d0ab0(char *obj) {
 extern i32 g_unk009604dc;
 // GLOBAL: LEGOBATMAN 0x009619b4
 extern i16 g_unk009619b4;
-// GLOBAL: LEGOBATMAN 0x008510f4
-extern f32 g_unk008510f4;
-// GLOBAL: LEGOBATMAN 0x00851120
-extern f32 g_unk00851120;
+struct CONTEXTOPPONENT_s;
 
 // FUNCTION: LEGOBATMAN 0x005d0bf0
 void FUN_005d0bf0(char *obj, f32 x, f32 y) {
@@ -1040,11 +1037,11 @@ void FUN_005d0bf0(char *obj, f32 x, f32 y) {
   i32 anim = *(i16 *)(obj + 0x9d0);
   if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + anim * 4) != 0) {
     *(f32 *)(obj + 0x988) =
-        AnimSpeedZ((CHARACTERMODEL_s *)*(void **)(obj + 0x50), anim);
+        AnimSpeedZ((CHARACTERMODEL_s *)(*(void **)(obj + 0x50)), anim);
   } else {
-    *(f32 *)(obj + 0x988) = g_unk008510f4;
+    *(f32 *)(obj + 0x988) = 1.5f;
   }
-  SelectOpponent((GameObject_s *)obj, g_unk00851120, 1.0f, 2, 0,
+  SelectOpponent((GameObject_s *)obj, 2.0f, 1.0f, 2, 0,
                  (CONTEXTOPPONENT_s *)(obj + 0x9a8), mode);
   if (*(u8 *)(*(char **)(obj + 0x54) + 4) & 8) {
     SetWeaponOut((GameObject_s *)obj);

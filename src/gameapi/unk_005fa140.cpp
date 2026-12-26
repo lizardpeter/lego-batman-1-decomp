@@ -306,7 +306,7 @@ AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
   return 0;
 }
 
-extern i32 g_unk00aca560;
+extern i32 AREACOUNT;
 
 typedef struct AreaModelEntry {
   i16 id;
@@ -360,7 +360,7 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
   }
   *(u32 *)buffer = (*(u32 *)buffer + 3) & ~3u;
   area = ADataList;
-  for (a = 0; a < g_unk00aca560; a++, area++) {
+  for (a = 0; a < AREACOUNT; a++, area++) {
     area->padA8 = 0;
     area->padAC = 0;
     if (area->flags & 2) {

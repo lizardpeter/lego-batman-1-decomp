@@ -299,7 +299,7 @@ struct Cam00705500 {
   void Init();
 };
 
-struct PcShadowLight00705430 {
+struct Unk63dc90Obj {
   void SetParam(i32 parameter, f32 value);
 };
 
@@ -562,8 +562,8 @@ i32 FUN_007053e0(Unk_007053e0_owner *owner, i32 index, Unk_007053e0_s *p) {
 u8 *Unk_00705420(u8 *p) { return p + 0xe0; }
 
 // FUNCTION: LEGOBATMAN 0x00705430
-extern "C" void NuDynamicLightSetParameterf(PcShadowLight00705430 *light,
-                                            i32 parameter, f32 value) {
+extern "C" void NuDynamicLightSetParameterf(Unk63dc90Obj *light, i32 parameter,
+                                            f32 value) {
   light->SetParam(parameter, value);
 }
 
@@ -1589,7 +1589,7 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     NuMtxTranspose((numtx_s *)&vp, (numtx_s *)&g_unkb08080);
     PCDeviceSetVertexShaderConstantsF(0, vp.f, 4);
     PCDeviceSetVertexShaderConstantsF(0x10, proj.f, 4);
-    d3dCore.FUN_0052bb00(1, 1, 0);
+    g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
     PCDeviceSetRenderState(0x16, 1);
     PCDeviceSetRenderState(0xf, 0);
     PCDeviceSetRenderState(0x1b, 0);
@@ -1597,7 +1597,7 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     PCDeviceSetRenderState(0xe, 0);
     PCDeviceSetRenderState(0x17, 4);
     Unk7150BindShaders((Unk7150Shaders *)g_unk029f3e50);
-    if (d3dCore.caps_10.StencilCaps & 0x100) {
+    if (g_d3dCoreGrab.caps_10.StencilCaps & 0x100) {
       PCDeviceSetRenderState(0x34, 1);
       PCDeviceSetRenderState(0xb9, 1);
       PCDeviceSetRenderState(0x38, 6);
@@ -1615,9 +1615,9 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       PCDeviceSetRenderState(0x3a, 0x7f);
       PCDeviceSetRenderState(0x3b, 0x80);
       if (p->mode == 1)
-        d3dCore.FUN_0052b370(0);
+        g_d3dCoreGrab.FUN_0052b370(0);
       else
-        d3dCore.FUN_0052b3f0(0);
+        g_d3dCoreGrab.FUN_0052b3f0(0);
     } else {
       PCDeviceSetRenderState(0x16, 2);
       PCDeviceSetRenderState(0x34, 1);
@@ -1633,9 +1633,9 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       PCDeviceSetRenderState(0x3a, 0x7f);
       PCDeviceSetRenderState(0x3b, 0x80);
       if (p->mode == 1)
-        d3dCore.FUN_0052b370(0);
+        g_d3dCoreGrab.FUN_0052b370(0);
       else
-        d3dCore.FUN_0052b3f0(0);
+        g_d3dCoreGrab.FUN_0052b3f0(0);
       PCDeviceSetRenderState(0x16, 3);
       PCDeviceSetRenderState(0x34, 1);
       PCDeviceSetRenderState(0xb9, 0);
@@ -1650,11 +1650,11 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       PCDeviceSetRenderState(0x3a, 0x7f);
       PCDeviceSetRenderState(0x3b, 0x80);
       if (p->mode == 1)
-        d3dCore.FUN_0052b370(0);
+        g_d3dCoreGrab.FUN_0052b370(0);
       else
-        d3dCore.FUN_0052b3f0(0);
+        g_d3dCoreGrab.FUN_0052b3f0(0);
     }
-    d3dCore.FUN_0052bb00(0, 1, 0);
+    g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
     PCDeviceSetRenderState(0x16, 2);
     PCDeviceSetRenderState(0xb9, 0);
     PCDeviceSetRenderState(7, 0);
@@ -1687,9 +1687,9 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     PCDeviceSetPixelShaderConstantsF(g_unk009d10c4 >= 4 ? 0x85 : 0, ps, 1);
     Unk7150BindShaders((Unk7150Shaders *)g_unk029f3e50);
     if (p->mode == 1)
-      d3dCore.FUN_0052b370(0);
+      g_d3dCoreGrab.FUN_0052b370(0);
     else
-      d3dCore.FUN_0052b3f0(0);
+      g_d3dCoreGrab.FUN_0052b3f0(0);
   }
   PCDeviceSetRenderState(0xab, 1);
   PCDeviceSetRenderState(0x34, 0);

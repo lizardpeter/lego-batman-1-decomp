@@ -450,7 +450,7 @@ public:
 // GLOBAL: LEGOBATMAN 0x009a9350
 extern SceneObjectHelper theSceneObjectHelper;
 // GLOBAL: LEGOBATMAN 0x00969630
-extern NUMTX g_unk00969630;
+extern NUMTX vumtx_identity;
 
 // FUNCTION: LEGOBATMAN 0x0079e3d0
 SceneObject::SceneObject() {
@@ -464,8 +464,8 @@ SceneObject::SceneObject() {
 SceneInstance::SceneInstance() {
   scene_id = (i16)theSceneObjectHelper.scene_id;
   editor_owned = 1;
-  NuMtxCopyInline(&initial_transform.matrix.m00, &g_unk00969630.m00);
-  NuMtxCopyInline(&current_transform.matrix.m00, &g_unk00969630.m00);
+  NuMtxCopyInline(&initial_transform.matrix.m00, &vumtx_identity.m00);
+  NuMtxCopyInline(&current_transform.matrix.m00, &vumtx_identity.m00);
   visibility = 1;
 }
 

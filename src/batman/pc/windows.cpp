@@ -298,6 +298,7 @@ u8 g_mouseCursorBits[0x1080] = {
     0,   1,   0,   0,   0,   0,   0,   0,   255, 255};
 // GLOBAL: LEGOBATMAN 0x009d1368
 extern NUMTL *g_mouseCursorMtl;
+struct nunativetex_s;
 
 // FUNCTION: LEGOBATMAN 0x00527d60
 void PCCreateMouseCursorMaterial() {
@@ -355,9 +356,21 @@ extern PcSettings g_PCSettings;
 extern HWND g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009d1380
 extern u32 g_pcScreenSaverEnabled;
-extern STICKYKEYS PcStickyKeys;
-extern TOGGLEKEYS PcToggleKeys;
-extern FILTERKEYS PcFilterKeys;
+struct PC_STICKYKEYS {
+  u32 cbSize;
+  u32 dwFlags;
+};
+struct PC_FILTERKEYS {
+  u32 cbSize;
+  u32 dwFlags;
+  u32 iWaitMSec;
+  u32 iDelayMSec;
+  u32 iRepeatMSec;
+  u32 iBounceMSec;
+};
+extern PC_STICKYKEYS PcStickyKeys;
+extern PC_STICKYKEYS PcToggleKeys;
+extern PC_FILTERKEYS PcFilterKeys;
 void NudxFw_ReleaseThumbnailScreenshotData();
 void NuRndrShutdown_00528ea0(void);
 void PcDestroyPlatform(void);
@@ -464,8 +477,6 @@ extern f32 g_pcMouseY;
 extern i32 g_unk009d1370;
 // GLOBAL: LEGOBATMAN 0x009d1170
 extern HCURSOR g_unk009d1170;
-// GLOBAL: LEGOBATMAN 0x00851120
-extern f32 g_unk00851120;
 // GLOBAL: LEGOBATMAN 0x00850fe4
 extern f32 g_unk00850fe4;
 i32 FUN_0052fee0();
@@ -558,7 +569,7 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
     return DefWindowProcA(hwnd, WM_IME_SETCONTEXT, wparam, 0);
   case WM_DEVICECHANGE:
     if (wparam == DBT_DEVNODES_CHANGED || wparam == DBT_DEVICEARRIVAL) {
-      d3dInput.ResetDetectionTimer(g_unk00851120, 3);
+      nu_keyboard_owner.ResetDetectionTimer(2.0f, 3);
     }
   case WM_SYSKEYDOWN:
     return 1;
@@ -602,18 +613,18 @@ i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
     MessageBoxA(0, "Window Registration Failed!", "Error!", MB_ICONWARNING);
     return 0;
   }
-  u32 style =
-      d3dCore.pp.Windowed == 1 ? WS_OVERLAPPEDWINDOW : WS_POPUP | WS_VISIBLE;
+  u32 style = g_d3dCoreGrab.pp.Windowed == 1 ? WS_OVERLAPPEDWINDOW
+                                             : WS_POPUP | WS_VISIBLE;
   RECT rect;
   rect.left = g_unk0094c05c;
   rect.top = g_unk0094c060;
   i32 width = g_unk0094c054;
   i32 height = g_unk0094c058;
   if (rect.left < 0) {
-    rect.left = (u32)(d3dCore.desktop_mode.Width - width) >> 1;
+    rect.left = (u32)(g_d3dCoreGrab.desktop_mode.Width - width) >> 1;
   }
   if (rect.top < 0) {
-    rect.top = (u32)(d3dCore.desktop_mode.Height - height) >> 1;
+    rect.top = (u32)(g_d3dCoreGrab.desktop_mode.Height - height) >> 1;
   }
   rect.right = rect.left + width;
   rect.bottom = rect.top + height;

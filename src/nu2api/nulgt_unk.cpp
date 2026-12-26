@@ -1720,7 +1720,7 @@ static __forceinline void *DisplayListItemGetNext(NUDISPLAYLISTITEM *item) {
 #define DisplayListSetShadowCasterFlagPS(first, last, shadow)                  \
   Unk_006f1cd0((Unk006f1cd0Obj *)(first), (i32)(last), shadow)
 struct PartList_s;
-extern u8 g_unkb102c8[];
+extern u8 g_unk00b102c8[];
 
 // The fields NuDisplayListBurstRndrSpecial reads.
 struct Unk721a80ClipObject { // size 0xc
@@ -1793,7 +1793,7 @@ void NuDisplayListBurstRndrSpecial(nuhspecial_s *handle, u32 count,
     ((u8 *)scene->material_used[(scene->render_flags >> 15) &
                                 1])[list->material_id / 8] |=
         (u8)(1 << (list->material_id % 8));
-    FUN_006f4d60((PartList_s *)list, g_unkb102c8);
+    FUN_006f4d60((PartList_s *)list, g_unk00b102c8);
     VARIPTR *buffer = (variptr_u *)NuDisplayListLinkItems(
         (Unk006f16d0Item *)list, visible_count * 2);
     u32 i;
@@ -2319,7 +2319,7 @@ extern NUMTX g_unk009a6f90;
 // GLOBAL: LEGOBATMAN 0x029f3f74
 extern i32 g_unk029f3f74;
 // GLOBAL: LEGOBATMAN 0x029f3f78
-extern i32 g_unk029f3f78;
+extern i32 PS2_REZ_H;
 extern i32 g_unk009a1e40;
 extern i32 g_unk009a1e44;
 // One of the header's statics, renamed: this file also defines the global
@@ -2382,7 +2382,7 @@ void FUN_007228d0(i32 paused) {
   vertices = (NUVEC4 *)NuScratchAlloc128(0x80);
   g_unk009a6f90.m22 = 1.0f;
   NuMtxMulH(&g_unk009a7050, &g_unk009a7050, &g_unk009a6f90);
-  aspect = (f32)g_unk029f3f74 / g_unk029f3f78;
+  aspect = (f32)g_unk029f3f74 / PS2_REZ_H;
 
   for (i = 0; i < NuLgtLaserCnt; ++i) {
     vertices[4].x = NuLgtLaserData[i].start.x;
@@ -2483,8 +2483,7 @@ void FUN_007228d0(i32 paused) {
     if (vertices[4].y < 0.0f && vertices[5].y < 0.0f) {
       continue;
     }
-    if (vertices[4].y > (f32)g_unk029f3f78 &&
-        vertices[5].y > (f32)g_unk029f3f78) {
+    if (vertices[4].y > (f32)PS2_REZ_H && vertices[5].y > (f32)PS2_REZ_H) {
       continue;
     }
 
@@ -2492,7 +2491,7 @@ void FUN_007228d0(i32 paused) {
     perpendicular.y = vertices[4].x - vertices[5].x;
     perpendicular.z = 0.0f;
     NuVecNorm(&perpendicular, &perpendicular);
-    static f32 height_scale = (f32)g_unk029f3f78 / 720.0;
+    static f32 height_scale = (f32)PS2_REZ_H / 720.0;
     perpendicular.x =
         perpendicular.x *
         (aspect * (NuLgtLaserData[i].width * 500.0) * height_scale);
@@ -2614,7 +2613,7 @@ void FUN_007228d0(i32 paused) {
         vertex->u = tex_u[k];
         vertex->v = tex_v[k];
         NuPrim2DAddXYZ(vertices[k].x * ((f32)g_unk009a1e40 / g_unk029f3f74),
-                       vertices[k].y * ((f32)g_unk009a1e44 / g_unk029f3f78),
+                       vertices[k].y * ((f32)g_unk009a1e44 / PS2_REZ_H),
                        vertices[k].z);
       }
       NuPrimFlushCount();
@@ -2690,7 +2689,7 @@ void FUN_007233b0(i32 paused) {
     }
   }
   vertices = (NUVEC4 *)NuScratchAlloc128(0x80);
-  aspect = (f32)g_unk029f3f74 / g_unk029f3f78;
+  aspect = (f32)g_unk029f3f74 / PS2_REZ_H;
 
   for (g = 0; g < 4; ++g) {
     if (counts[g] == 0) {
@@ -2767,8 +2766,7 @@ void FUN_007233b0(i32 paused) {
       if (vertices[4].y < 0.0f && vertices[5].y < 0.0f) {
         continue;
       }
-      if (vertices[4].y > (f32)g_unk029f3f78 &&
-          vertices[5].y > (f32)g_unk029f3f78) {
+      if (vertices[4].y > (f32)PS2_REZ_H && vertices[5].y > (f32)PS2_REZ_H) {
         continue;
       }
       perpendicular.x = (vertices[5].y - vertices[4].y) * aspect;
@@ -2873,7 +2871,7 @@ void FUN_007233b0(i32 paused) {
           vertex->u = tex_u[k];
           vertex->v = tex_v[k];
           NuPrim2DAddXYZ(vertices[k].x * ((f32)g_unk009a1e40 / g_unk029f3f74),
-                         vertices[k].y * ((f32)g_unk009a1e44 / g_unk029f3f78),
+                         vertices[k].y * ((f32)g_unk009a1e44 / PS2_REZ_H),
                          vertices[k].z);
         }
         NuPrimFlushCount();

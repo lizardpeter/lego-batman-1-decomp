@@ -306,7 +306,7 @@ bool NuFmvStreamPCBink::TrackExists(u32 track) {
 void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
   if (g_unk009d10c4 >= 4)
-    FUN_00595520((i32)d3dCore.device, (char *)&textures, all);
+    FUN_00595520((i32)g_d3dCoreGrab.device, (char *)&textures, all);
   else
     PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
   NudxFw_D3DEndCriticalSection();
@@ -471,7 +471,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
     BinkDoFrame(bink);
   }
   if (g_unk009d10c4 >= 4)
-    FUN_00595a20(d3dCore.device, (char *)&textures, bink);
+    FUN_00595a20(g_d3dCoreGrab.device, (char *)&textures, bink);
   else
     BlitSM1Texture();
   if (BinkWait(bink))
@@ -503,7 +503,8 @@ bool NuFmvStreamPCBink::CreateTextures(bool all) {
       memset(&textures, 0, sizeof(textures));
     }
     BinkGetFrameBuffersInfo(bink, &textures.total_frames);
-    if (!FUN_00595670((Unk595670Dev *)d3dCore.device, (char *)&textures, all))
+    if (!FUN_00595670((Unk595670Dev *)g_d3dCoreGrab.device, (char *)&textures,
+                      all))
       BinkClose(bink);
     else
       BinkRegisterFrameBuffers(bink, &textures.total_frames);
@@ -544,11 +545,11 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
   NuThreadCriticalSectionBegin(ms_OpenCriticalSection);
   if (!b31c) {
     if (g_unk009d10c4 >= 4) {
-      u10c = NuTexRegisterDimensions(&tex[0]);
-      u110 = NuTexRegisterDimensions(&tex[1]);
-      u114 = NuTexRegisterDimensions(&tex[2]);
+      u10c = NuTexRegisterDimensions((nunativetex_s *)&tex[0]);
+      u110 = NuTexRegisterDimensions((nunativetex_s *)&tex[1]);
+      u114 = NuTexRegisterDimensions((nunativetex_s *)&tex[2]);
     } else {
-      u298 = NuTexRegisterDimensions(&sm1);
+      u298 = NuTexRegisterDimensions((nunativetex_s *)&sm1);
     }
     b31c = 1;
   }

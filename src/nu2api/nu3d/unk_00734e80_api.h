@@ -23,7 +23,6 @@ struct nuhspecial_s;
 struct numtx_s;
 struct nuvec_s;
 struct vufnt_s;
-struct vufntrndr_s;
 
 extern "C" QFntFile_s *NuQFntDuplicate(QFntFile_s *font, i32 flags, i32 plane,
                                        variptr_u *buffer, variptr_u *end);
@@ -40,10 +39,10 @@ i32 FUN_00731760(Unk00731760Scene *scene, i32 id);
 i32 FUN_00731950(Unk00731950List *list, i32 tid);
 void NuTexDestroyId(i32 texture_id);
 void NuHGobjDestroy(void *obj);
-void FUN_007328a0(f32 *p, f32 r, i32 a, i32 b, i32 c, i32 d);
+void FUN_007328a0(nuvec_s *p, f32 r, i32 a, i32 b, i32 c, i32 d);
 void *FUN_00737650(u16 tag, Hdr00737650 **pp);
 extern "C" void NuAnimData2CalcMatrix(i32 a, i32 b, f32 c, numtx_s *d);
-void NuQFntPrintVU(vufnt_s *font, const char *fmt, char *args);
+void NuQFntPrintV(vufnt_s *font, const char *fmt, char *args);
 extern "C" void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, ANI3_HEADER *animation,
                                  f32 time, i32 override_count,
                                  NUHGOBJ_JOINT_OVERRIDE *overrides,
@@ -53,7 +52,7 @@ void FUN_00737d60(CutDrawHier *a, u32 *b, f32 c, i32 d, f32 e, f32 f, i32 g,
 void FUN_00737e10(i32);
 extern "C" void NuGScnUpdate(NUGSCN_s *scene, f32 delta);
 void *FUN_007398c0(Hdr00737650 *block, i32 tag);
-extern "C" f32 NuQFntPrintJustifiedW(vufntrndr_s *font, u16 *text, f32 x, f32 y,
+extern "C" f32 NuQFntPrintJustifiedW(vufnt_s *font, u16 *text, f32 x, f32 y,
                                      f32 z, f32 sx, f32 sy, f32 width,
                                      f32 line_spacing, u32 colour,
                                      numtx_s *matrix);

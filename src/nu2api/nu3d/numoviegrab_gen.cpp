@@ -1,6 +1,7 @@
 // nu2api/nu3d/numoviegrab_gen.cpp is named by the allocations in
-// NuMovieGrabBegin. The Mac symbols place StartChunk, EndChunk and
-// WriteAVIIndexEntry immediately before the public NuMovieGrab functions.
+// NuMovieGrabBegin. The Mac symbols place NuFileWriteBlockHeader,
+// NuFileEndBlock and WriteAVIIndexEntry immediately before the public
+// NuMovieGrab functions.
 
 #include "numoviegrab_gen_api.h"
 
@@ -20,7 +21,7 @@ i32 g_unk029e6518;
 i32 g_unk029f18a0[32]; // chunk stack, up to the next object at 0x029f1920
 
 // FUNCTION: LEGOBATMAN 0x00708d00
-static i32 StartChunk(i32 file, char *data, char *data2) {
+static i32 NuFileWriteBlockHeader(i32 file, char *data, char *data2) {
   NuFileWrite(file, data, 4);
   g_unk029f18a0[g_unk029e6518] = NuFilePos(file);
   g_unk029e6518++;
@@ -46,7 +47,7 @@ static i32 FUN_00708d50(i32 file, const char *tag, u32 size, u32 *extra) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00708dc0
-static void EndChunk(i32 file) {
+static void NuFileEndBlock(i32 file) {
   g_unk029e6518--;
   i32 start = g_unk029f18a0[g_unk029e6518];
   i32 end = NuFilePos(file);
@@ -269,18 +270,18 @@ opened:
                             "c:\\tt\\legobatman1_clean\\batman_"
                             "resub2\\nu2api\\nu3d\\numoviegrab_gen.cpp",
                             0x1a2);
-    StartChunk(file, "RIFF", "AVI ");
-    StartChunk(file, "LIST", "hdrl");
-    StartChunk(file, "avih", 0);
+    NuFileWriteBlockHeader(file, "RIFF", "AVI ");
+    NuFileWriteBlockHeader(file, "LIST", "hdrl");
+    NuFileWriteBlockHeader(file, "avih", 0);
     g_unk029ee86c = NuFilePos(file);
     NuFileWrite(file, avih, 0x38);
-    EndChunk(file);
-    StartChunk(file, "LIST", "strl");
-    StartChunk(file, "strh", 0);
+    NuFileEndBlock(file);
+    NuFileWriteBlockHeader(file, "LIST", "strl");
+    NuFileWriteBlockHeader(file, "strh", 0);
     g_unk029f1a18 = NuFilePos(file);
     NuFileWrite(file, strh, 0x38);
-    EndChunk(file);
-    StartChunk(file, "strf", 0);
+    NuFileEndBlock(file);
+    NuFileWriteBlockHeader(file, "strf", 0);
     hdr.a = 0x28;
     hdr.b = g_unk009a2350;
     hdr.c = g_unk009a2354;
@@ -293,23 +294,23 @@ opened:
     hdr.j = 0;
     hdr.k = 0;
     Unk_WriteHeader(file, &hdr);
-    EndChunk(file);
-    EndChunk(file);
+    NuFileEndBlock(file);
+    NuFileEndBlock(file);
     if (g_unk029f3eb8 != 0) {
-      StartChunk(file, "LIST", "odml");
-      StartChunk(file, "dmlh", 0);
+      NuFileWriteBlockHeader(file, "LIST", "odml");
+      NuFileWriteBlockHeader(file, "dmlh", 0);
       g_unk029df92c = NuFilePos(file);
       NuFileWrite(file, &dmlh, 4);
-      EndChunk(file);
-      EndChunk(file);
+      NuFileEndBlock(file);
+      NuFileEndBlock(file);
     }
-    EndChunk(file);
-    StartChunk(file, "JUNK", 0);
+    NuFileEndBlock(file);
+    NuFileWriteBlockHeader(file, "JUNK", 0);
     i32 pos = NuFilePos(file);
     if (pos < 0x7f4)
       NuFileWrite(file, g_unk029ee7a4, 0x7f4 - pos);
-    EndChunk(file);
-    StartChunk(file, "LIST", "movi");
+    NuFileEndBlock(file);
+    NuFileWriteBlockHeader(file, "LIST", "movi");
     return 1;
   }
   sprintf_s(message, 0x400, "Failed to write TGA to path %s!", path);
@@ -328,10 +329,10 @@ extern "C" void NuMovieGrabEnd(void) {
   if (g_unk029f1898 == 0)
     return;
   NuMovieGrabDetachFrameBuffer(&g_unk029f1940);
-  EndChunk(g_unk029f1898);
+  NuFileEndBlock(g_unk029f1898);
   file = g_unk029f1898;
   if (g_unk029f3eb8 != 0) {
-    StartChunk(file, "idx1", 0);
+    NuFileWriteBlockHeader(file, "idx1", 0);
     for (i = 0; i < g_unk029e3ad0; i++) {
       entry[0] = 0x62643030;
       entry[1] = 0x10;
@@ -339,19 +340,19 @@ extern "C" void NuMovieGrabEnd(void) {
       entry[3] = g_unk029edc94[i];
       WriteAVIIndexEntry(g_unk029f1898, entry);
     }
-    EndChunk(g_unk029f1898);
+    NuFileEndBlock(g_unk029f1898);
   } else {
     entry[0] = 0x62643030;
     entry[1] = 0x10;
     entry[3] = g_unk009a2350 * g_unk009a2354 * 3;
-    StartChunk(file, "idx1", 0);
+    NuFileWriteBlockHeader(file, "idx1", 0);
     for (i = 0; i < g_unk029e3ad0; i++) {
       entry[2] = g_unk029ee7a4[i];
       WriteAVIIndexEntry(g_unk029f1898, entry);
     }
-    EndChunk(g_unk029f1898);
+    NuFileEndBlock(g_unk029f1898);
   }
-  EndChunk(g_unk029f1898);
+  NuFileEndBlock(g_unk029f1898);
   NuFileSeek(g_unk029f1898, g_unk029ee86c, 0);
   avih[0] = g_unk009a235c * 1000000 / g_unk009a2358;
   avih[1] = g_unk009a2358 * g_unk009a2354 * g_unk009a2350 * 3 / g_unk009a235c;

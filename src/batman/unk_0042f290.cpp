@@ -398,7 +398,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
     anim = 0x3c;
   } else {
     void **table;
-    if (obj->b24d == 0 || ObjLandReady((char *)obj) == 0) {
+    if (obj->b24d == 0 || ObjLandReady((GameObject_s *)obj) == 0) {
       return;
     }
     table = obj->model->table;
@@ -561,8 +561,7 @@ extern i32 g_unk00936c78;
 extern i32 g_unk00936c7c;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c; // GameShadow probe height
-// GLOBAL: LEGOBATMAN 0x00851338
-extern const f64 g_unk00851338;
+
 extern "C" i32 ShadowInfo(void);
 void ResetShadowMapRendering(void);
 i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane,
@@ -664,7 +663,7 @@ char Unk00936fd0 = -36;
 // GLOBAL: LEGOBATMAN 0x00936408
 extern i16 g_unk00936408;
 // GLOBAL: LEGOBATMAN 0x0095f624
-extern GAMECAMERA_s *g_unk0095f624;
+extern GAMECAMERA_s *GameCam;
 void Hint_SetComplete(i32 id);
 void SlowWeaponIn(GameObject_s *object);
 void FastWeaponIn(GameObject_s *obj, i32 force_sound);
@@ -726,7 +725,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
           if ((f32)qrand() < g_unk00936d48) {
             target->flags9e4 |= 1;
             obj->flags9e4 |= 1;
-            GameCam_NewShake(g_unk0095f624, 1.0f, 0.5f, 1.0f);
+            GameCam_NewShake(GameCam, 1.0f, 0.5f, 1.0f);
           } else {
             target->flags9e4 &= ~1;
             obj->flags9e4 &= ~1;
@@ -785,7 +784,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
   if ((obj->ch->game->f150 & 1) == 0) {
     return;
   }
-  if (ObjLandReady((char *)obj) == 0) {
+  if (ObjLandReady((GameObject_s *)obj) == 0) {
     return;
   }
   if (obj->model->table[0x117] == 0) {
@@ -794,7 +793,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
   if (obj->b24d == 0) {
     return;
   }
-  if (ObjLandReady((char *)obj) == 0) {
+  if (ObjLandReady((GameObject_s *)obj) == 0) {
     return;
   }
   temp = 0.36f;
@@ -898,7 +897,7 @@ void FUN_00430970(Unk430970Obj *obj) {
     NuSpecialDrawAt(&WORLD->lev_objs[0xf3].special, &mtx);
     NuMtxGetTranslation(&mtx, &pos);
     f32 h = GameShadow(0, &pos, g_unk009ca98c, -1);
-    if (h != g_unk00851338 && ShadowInfo() == 2) {
+    if (h != 2000000.0 && ShadowInfo() == 2) {
       ResetShadowMapRendering();
       if (MatrixReflectionVU0_AXISY(&mtx, h, WORLD->current_level->reflect_y,
                                     &refl) != 0) {

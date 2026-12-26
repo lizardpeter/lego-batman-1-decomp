@@ -24,14 +24,17 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
 struct CNuConsole {
   void FUN_0052e540();
 };
+struct NuKeyboardOwner {
+  void Shutdown();
+};
 extern CNuConsole g_nuConsole;
 
 // FUNCTION: LEGOBATMAN 0x00529c60
 void PcDestroyPlatform(void) {
   g_nuConsole.FUN_0052e540();
-  d3dInput.Release();
+  nu_keyboard_owner.Release();
   FUN_00528eb0(0);
-  d3dCore.FUN_0052c160();
+  g_d3dCoreGrab.FUN_0052c160();
 }
 
 struct Unk529c90Obj {
@@ -42,7 +45,7 @@ struct Unk529c90Obj {
 };
 extern Unk529c90Obj *g_unk029f3e18;
 extern int g_unk029f3f74;
-extern int g_unk029f3f78;
+extern int PS2_REZ_H;
 void FUN_006ff9c0();
 void Unk_006ea610(void);
 void PCFMVRestoreVideoResources();
@@ -57,7 +60,7 @@ void FUN_006f6d20();
 
 // FUNCTION: LEGOBATMAN 0x00529c90
 void FUN_00529c90(int mode) {
-  d3dCore.FUN_0052d030();
+  g_d3dCoreGrab.FUN_0052d030();
   if (mode != 0) {
     FUN_006ff9c0();
   }
@@ -65,7 +68,7 @@ void FUN_00529c90(int mode) {
   PC_EFFECT_SURFACE::RestoreResources();
   Unk_006ea610();
   if (g_unk029f3e18) {
-    g_unk029f3e18->m3(g_unk029f3f74, g_unk029f3f78);
+    g_unk029f3e18->m3(g_unk029f3f74, PS2_REZ_H);
   }
   PCFMVRestoreVideoResources();
   FUN_006ef490();

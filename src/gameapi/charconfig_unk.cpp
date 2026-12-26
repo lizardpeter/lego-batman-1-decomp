@@ -218,7 +218,7 @@ static void ParseFlagOnOff(FlagTarget *t, u32 mask, NUFPAR *parser) {
 
 struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00ab057c
-extern i32 g_unk00ab057c;
+extern i32 perm_debrissys;
 // GLOBAL: LEGOBATMAN 0x00aca1e8
 extern u32 g_unkaca1e8;
 
@@ -288,9 +288,9 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
     }
     if (NuStrICmp(parser->word_buf, "deb_name") == 0) {
       if (NuFParGetWord(parser) != 0) {
-        if (g_unk00ab057c != 0) {
+        if (perm_debrissys != 0) {
           effect->debris_id = (i16)FindGameDebris(
-              (APIDEBRISSYS_s *)g_unk00ab057c, parser->word_buf);
+              (APIDEBRISSYS_s *)perm_debrissys, parser->word_buf);
         } else {
           effect->debris_id = -1;
         }
@@ -2272,7 +2272,8 @@ struct TRANSFORMATRONTYPE_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ac73b8
-extern TRANSFORMATRONTYPE_s *g_unk00ac73b8;
+struct TRANSFORM_TYPE_s;
+extern TRANSFORM_TYPE_s *TransformTypes;
 
 // FUNCTION: LEGOBATMAN 0x00627240
 void CC_transformatron(NUFPAR *parser) {
@@ -2280,9 +2281,12 @@ void CC_transformatron(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
     charconfig.runtime->gcdata_flags &= ~0x1000000;
   charconfig.runtime->transformatron_type = 0;
-  if (g_unk00ac73b8 != 0 && parser->word_buf[0] != '\0') {
-    for (i32 i = 0; g_unk00ac73b8[i].name != 0; i++) {
-      if (NuStrICmp(parser->word_buf, g_unk00ac73b8[i].name) == 0) {
+  if (((TRANSFORMATRONTYPE_s *)TransformTypes) != 0 &&
+      parser->word_buf[0] != '\0') {
+    for (i32 i = 0; ((TRANSFORMATRONTYPE_s *)TransformTypes)[i].name != 0;
+         i++) {
+      if (NuStrICmp(parser->word_buf,
+                    ((TRANSFORMATRONTYPE_s *)TransformTypes)[i].name) == 0) {
         charconfig.runtime->transformatron_type = i + 1;
         return;
       }
@@ -2728,7 +2732,7 @@ void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2) {
   }
 }
 
-extern CHARCONFIG_RUNTIME_s *g_unk00acb82c;
+extern CHARCONFIG_RUNTIME_s *GCDataList;
 
 #include <stddef.h>
 
@@ -2756,13 +2760,13 @@ void CharConfig_CalculateJumpStats(float jump_speed, float gravity,
 // FUNCTION: LEGOBATMAN 0x006289f0
 void CharConfig_SetGCDataFlagsOnAll(u32 flags) {
   for (i32 i = 0; i < CHARCOUNT; i++)
-    g_unk00acb82c[i].gcdata_flags |= flags;
+    GCDataList[i].gcdata_flags |= flags;
 }
 
 // FUNCTION: LEGOBATMAN 0x00628a30
 void CharConfig_ClearGCDataFlagsOnAll(u32 flags) {
   for (i32 i = 0; i < CHARCOUNT; i++)
-    g_unk00acb82c[i].gcdata_flags &= ~flags;
+    GCDataList[i].gcdata_flags &= ~flags;
 }
 
 struct CCAnim00628a70 {

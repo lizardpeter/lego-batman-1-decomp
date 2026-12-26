@@ -88,7 +88,7 @@ extern i32 g_unk00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x0094c070
-extern u32 g_unk0094c070;
+extern u32 pc_aspect_mode;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
 // GLOBAL: LEGOBATMAN 0x02a17bb4
@@ -586,7 +586,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   if (publisher != 0 && game_title != 0) {
     PcRegisterSaveFolder(publisher, game_title, title, parameter33);
   }
-  d3dCore.PreInitialize();
+  g_d3dCoreGrab.PreInitialize();
   ((PcSettings *)&g_PCSettings)
       ->FUN_00524d80((void *)registry_key, windowed == 1, flag);
   g_PCSettings.FUN_00524df0();
@@ -612,13 +612,13 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   } else if (g_unk009d133c != 0) {
     show = 0;
   }
-  d3dCore.requested_windowed = show == 1;
+  g_d3dCoreGrab.requested_windowed = show == 1;
   if (g_unk009d10c4 < 4) {
     PcDisableHires();
   }
   if (g_unk0094c079 == 0) {
-    if (d3dCore.GetVendorId() == 0x10de) {
-      switch (d3dCore.GetDeviceId()) {
+    if (g_d3dCoreGrab.GetVendorId() == 0x10de) {
+      switch (g_d3dCoreGrab.GetDeviceId()) {
       case 0xf3:
       case 0x14f:
       case 0x161:
@@ -630,8 +630,8 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
         PcDisableHires();
         break;
       }
-    } else if (d3dCore.GetVendorId() == 0x1002) {
-      switch (d3dCore.GetDeviceId()) {
+    } else if (g_d3dCoreGrab.GetVendorId() == 0x1002) {
+      switch (g_d3dCoreGrab.GetDeviceId()) {
       case 0x7142:
       case 0x7146:
       case 0x714d:
@@ -658,7 +658,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
     }
   }
   if (g_unk0094c0bb != 0) {
-    d3dCore.next_multisample = 0;
+    g_d3dCoreGrab.next_multisample = 0;
   }
   NuFileInitEx(hostfs, reboot, eject);
   if (window == NULL) {
@@ -677,9 +677,9 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   ((void (*)(VARIPTR *, u32))FUN_006f3720)(buffer, end->addr);
   Unk_0068f4b0();
   NuKeyboardPlatformStartup();
-  u32 mode = g_unk0094c070;
+  u32 mode = pc_aspect_mode;
   if (mode == 3) {
-    mode = d3dCore.nominal_aspect2;
+    mode = g_d3dCoreGrab.nominal_aspect2;
   }
   g_unk00adf658 = mode;
   NuVideoSetBrightness(1.0f);
@@ -722,7 +722,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   ((void (*)(VARIPTR *, u32))Unk_00710ff0)(buffer, end->addr);
   NuInitDebrisRenderer((unsigned int *)buffer, end->addr);
   Unk_006ea3d0();
-  FUN_007386e0(d3dCore.f65c, (u32 *)buffer, end->addr);
+  FUN_007386e0(g_d3dCoreGrab.f65c, (u32 *)buffer, end->addr);
   FUN_006f4c90((int)buffer, end->addr);
   NuTexResetState();
   FUN_0072dc80((i32)buffer, end->addr);
@@ -766,7 +766,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
 
 // FUNCTION: LEGOBATMAN 0x00525df0
 extern "C" i32 NuKeyboardDevicePresent(i32 index) {
-  return d3dInput.device_present[index];
+  return nu_keyboard_owner.device_present[index];
 }
 
 // FUNCTION: LEGOBATMAN 0x00525e00

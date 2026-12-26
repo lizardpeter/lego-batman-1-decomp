@@ -166,13 +166,13 @@ static DWORD WINAPI bgThreadMain(LPVOID param) {
       g_bgFrozen = 0;
     }
     if (bgProcActive) {
-      NuFmvLock(0, 1);
+      NuFmvCriticalSection(0, 1);
       BGACTIVE->done = 1;
       if (BGACTIVE->fn)
         ((bgprocfn *)BGACTIVE->fn)(BGACTIVE);
       if (BGACTIVE->param)
         ((bgprocfn *)BGACTIVE->param)(BGACTIVE);
-      NuFmvLock(0, 0);
+      NuFmvCriticalSection(0, 0);
     }
     EnterCriticalSection(&g_bgCritSec);
     if (bgProcActive)

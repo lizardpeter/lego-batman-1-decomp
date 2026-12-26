@@ -259,11 +259,11 @@ static inline void NuVec4Normalise(NUVEC4 *out, NUVEC4 *v) {
 // FUNCTION: LEGOBATMAN 0x007289d0
 void NuMainFilterGen::render() {
   i32 mode = g_unk029dcc24;
-  nueffecttex_s *color = d3dCore.render_textures[0];
-  nueffecttex_s *normal = d3dCore.render_textures[1];
-  nueffecttex_s *depth = d3dCore.depth_texture != 0
-                             ? d3dCore.depth_texture
-                             : d3dCore.render_textures[3];
+  nueffecttex_s *color = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *normal = g_d3dCoreGrab.render_textures[1];
+  nueffecttex_s *depth = g_d3dCoreGrab.depth_texture != 0
+                             ? g_d3dCoreGrab.depth_texture
+                             : g_d3dCoreGrab.render_textures[3];
   if (bloom_enabled || dof_enabled) {
     preprocessBlurTextures(color, normal);
   }
@@ -821,10 +821,10 @@ struct __declspec(align(16)) NuSpeedBlurConstants {
 // FUNCTION: LEGOBATMAN 0x007298d0
 void NuSpeedBlurFilterGen::render() {
   i32 mode = g_unk029dcc24;
-  nueffecttex_s *color = d3dCore.render_textures[0];
-  nueffecttex_s *depth = d3dCore.depth_texture != 0
-                             ? d3dCore.depth_texture
-                             : d3dCore.render_textures[3];
+  nueffecttex_s *color = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *depth = g_d3dCoreGrab.depth_texture != 0
+                             ? g_d3dCoreGrab.depth_texture
+                             : g_d3dCoreGrab.render_textures[3];
   NuSpeedBlurConstants values(this);
   if (texture != 0) {
     NuPostFilter::copy(texture, 0, color, 0, g_unk029f3e2c, 0);

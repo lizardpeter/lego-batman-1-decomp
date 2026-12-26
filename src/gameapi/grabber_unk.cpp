@@ -3,7 +3,6 @@
 
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
-#include "../nu2api/numusic/sfx_id.h"
 
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
@@ -274,7 +273,7 @@ void Grab_drop_when_disabled(NUFPAR *parser) { Grab_grabber->flags |= 0x1000; }
 // GLOBAL: LEGOBATMAN 0x00962c48
 extern char g_unk00962c48[];
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 g_unk00aca574;
+extern i32 VehicleArea;
 
 i32 GameAudio_GetSfxId(i32 sfx);
 
@@ -283,7 +282,7 @@ void Grabber_Configure(WORLDINFO_s *world, char *config) {
   nuhspecial_s special;
   NUFPAR *parser;
   u8 active;
-  if (g_unk00aca574 != 0 || (world->current_level->flags & 0xe0) != 0 ||
+  if (VehicleArea != 0 || (world->current_level->flags & 0xe0) != 0 ||
       world->grabber_sys != 0)
     return;
   if (NuSpecialFind(world->scn140, &special, "grabber", 1) == 0)
@@ -520,9 +519,6 @@ void *FUN_00601460(Unk00601460 *p, Unk00601460Mtx *out) {
   return (char *)p + 0x58c;
 }
 
-// GLOBAL: LEGOBATMAN 0x00852224
-extern f32 g_unk00852224;
-
 struct Unk601a40Sub {
   char pad0[0x24];
   struct Unk601a40Sub2 *sub24;
@@ -541,8 +537,7 @@ struct Unk601a40Obj {
   char padc14[0x1648 - 0xc14];
 };
 extern Unk601a40Obj *g_unk009ca220;
-extern Unk601a40Obj *g_unk00ab364c;
-extern i32 g_unk00ab3648;
+extern i32 HIGHGAMEOBJECT;
 
 extern i32 blowup_gizmotype_id;
 extern const char g_unk0086b268[];
@@ -635,7 +630,7 @@ void PlaySfx(char *name, nuvec_s *pos);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00601630
 void PartKill_Grabber(PART_s *part_in, i32 unused) {
@@ -647,7 +642,7 @@ void PartKill_Grabber(PART_s *part_in, i32 unused) {
   GameCam_Judder(GameCam, 0.5f, 0, position);
   for (i = 4; i < 7; ++i) {
     if (blowup->type->particle_types[i] != -1) {
-      AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->p138,
+      AddGameDebris((APIDEBRISSYS_s *)WORLD->p138,
                     blowup->type->particle_types[i], position);
     }
   }
@@ -679,8 +674,6 @@ struct Unk601750Obj {
   char padec[0x220 - 0xec];
   char *p220;
 };
-extern f32 g_unk008510bc;
-extern f32 g_unk0085d328;
 extern f32 g_unk00962c44;
 static f32 g_unk00962db0 = 0.5f;
 
@@ -697,7 +690,7 @@ void PartMove_Grabber(Unk601750Obj *obj, f32 dt) {
   temp3 = probe.y;
   temp = temp3 - (f64)0.4f;
   probe.y = temp;
-  PushAway(&probe, g_unk008510bc, 0, 0, 0, 0, 0, g_unk0085d328, 1);
+  PushAway(&probe, 0.4f, 0, 0, 0, 0, 0, 5.5f, 1);
   f32 ground = GameShadow(0, pos, 1.0f, 0);
   nuvec_s probe2 = *pos;
   probe2.y = ground;
@@ -777,8 +770,8 @@ Unk601a40Obj *Grabber_FindControllerObj(void) {
     }
     g_unk009ca220 = 0;
   }
-  o = g_unk00ab364c;
-  for (i = 0; i < g_unk00ab3648; i++, o++) {
+  o = (Unk601a40Obj *)((Unk601a40Obj *)Obj);
+  for (i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) &&
         (o->sub54->sub24->flags148 & 0x8000000)) {
       g_unk009ca220 = o;
@@ -1000,13 +993,13 @@ i32 FUN_0059b990(void *model, void *character_data, void *animation,
 i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane,
                               numtx_s *result);
 // GLOBAL: LEGOBATMAN 0x00960894
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095ea64
-extern i32 g_unk0095ea64;
+extern i32 MakeLayerList;
 // GLOBAL: LEGOBATMAN 0x00acb81c
 extern GRVCData *CDataList;
 // GLOBAL: LEGOBATMAN 0x00acb82c
-extern GRVGCData *g_unk00acb82c;
+extern GRVGCData *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1029,8 +1022,8 @@ void Grabber_Draw(WORLDINFO_s *world) {
   if (g->model != 0) {
     grab_position = (nuvec_s *)Grabber_GetGrabPos(g);
     rtlResetEx((char *)&lights, 1);
-    rtlApplySetScale(g_unk00960894->rtl_set, (RtlSrchView *)&lights,
-                     grab_position, 0, (void *)-1, 1.0f, 0);
+    rtlApplySetScale(WORLD->rtl_set, (RtlSrchView *)&lights, grab_position, 0,
+                     (void *)-1, 1.0f, 0);
     FUN_0058c440((char *)&lights);
   } else if (!NuSpecialGetVisibilityFn(&g->special)) {
     return;
@@ -1055,19 +1048,18 @@ void Grabber_Draw(WORLDINFO_s *world) {
         NuMtxTranslate(&reflection, &position);
         NuSpecialDrawAt(&g->shadow_special, &reflection);
       } else {
-        FUN_007328a0(&position.x, g->radius, 0x80, g->shadow_z_angle, 0,
-                     g->shadow_x_angle);
+        FUN_007328a0((nuvec_s *)&position.x, g->radius, 0x80, g->shadow_z_angle,
+                     0, g->shadow_x_angle);
       }
     }
     if (g->shadow_h != 2000000.0f) {
       MatrixReflectionVU0_AXISY(&matrix, g->shadow_h,
-                                g_unk00960894->current_level->reflect_y,
-                                &reflection);
+                                WORLD->current_level->reflect_y, &reflection);
     }
   }
   if (g->model != 0) {
     g->flags &= ~1;
-    g_unk0095ea64 = g_unk00acb82c[g->model->id].make_layer_list;
+    MakeLayerList = GCDataList[g->model->id].make_layer_list;
     if (g->flags & 0x20) {
       g->model->hierarchy->suppress_shadow_points = 0;
       EnableShadowMapRendering(0);
@@ -1084,7 +1076,7 @@ void Grabber_Draw(WORLDINFO_s *world) {
     if (FUN_0059b990(g->model, &CDataList[g->model->id], g->anim, &matrix, 0,
                      g->shadow_h != 2000000.0f ? &reflection : 0, 0,
                      &g->grab_matrix, 0, 0xffff, 0, 0, Paused, FRAMETIME,
-                     joints, 0, g_unk00960894->p138)) {
+                     joints, 0, WORLD->p138)) {
       g->flags |= 1;
     }
     if (g->flags & 0x20) {
@@ -1101,8 +1093,7 @@ void Grabber_Draw(WORLDINFO_s *world) {
     NuSpecialDrawAt(&((GRVBlowup *)g->blowup)->type->animated_special, &matrix);
     if (g->shadow_h != 2000000.0f &&
         MatrixReflection(&matrix, 2, g->shadow_h,
-                         g_unk00960894->current_level->reflect_y,
-                         &reflection)) {
+                         WORLD->current_level->reflect_y, &reflection)) {
       NuSpecialDrawAt(&((GRVBlowup *)g->blowup)->type->animated_special,
                       &reflection);
     }
@@ -1120,7 +1111,7 @@ void Unk00601f70(char *a, char *b) {
       *(u8 *)(b + 0x281c) = *(u8 *)(p + 0x692);
       *(u8 *)(b + 0x281d) = *(u8 *)(p + 0x693);
     } else {
-      *(f32 *)(b + 0x2814) = g_unk00852224;
+      *(f32 *)(b + 0x2814) = 2000000.0f;
     }
   }
 }
@@ -1342,6 +1333,7 @@ struct GRDAddPart {
 };
 extern GRDAddPart Default_ADDPART;
 extern f32 FRAMETIME;
+struct AddPartParams;
 void PartStop_Grabber(Unk6014c0Part *part);
 void PartKill_Grabber(PART_s *part_in, i32 unused);
 void PartImpact_Grabber(PART_s *part);
@@ -1933,8 +1925,8 @@ void Grabber_Update(GRVWorld *world) {
   }
   mask = 0;
   found = 0;
-  object = (GameObject_s *)g_unk00ab364c;
-  for (i = 0; i < g_unk00ab3648; ++i, ++object) {
+  object = (GameObject_s *)((Unk601a40Obj *)Obj);
+  for (i = 0; i < HIGHGAMEOBJECT; ++i, ++object) {
     if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0) {
       continue;
     }

@@ -20,11 +20,11 @@ struct UnkTargetView;
 struct nugspline_s;
 struct nuvec_s;
 
-void AiSetAlert(AiAlertObj *obj, nuvec_s *pos, i32 flag);
+void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, i32 flag);
 void AiApplyMask(AiMaskOwner *owner);
 void AIPathCnxControlSysReset(Unk447f30View *system);
-i32 oneAtOnce_CanAttack(UnkPlayerSlotView *obj, UnkTargetView *target);
-f32 oneAtOnce_GetHoldRange(Unk448a10Owner *owner);
+i32 oneAtOnce_CanAttack(GameObject_s *obj, GameObject_s *target);
+f32 oneAtOnce_GetHoldRange(GameObject_s *owner);
 void oneAtOnce_SetNumAttackers(i32 attackers);
 void oneAtOnce_SetAttackersPerRow(i32 attackers);
 void UnkSetClampedF32(f32 x);

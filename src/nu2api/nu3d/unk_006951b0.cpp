@@ -517,11 +517,11 @@ struct Unk00695c40Obj {
 i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
   NUNATIVETEX *tex;
   if (layer == 0 && obj->tex74 != 0) {
-    tex = NuTextureGetDimensions(obj->tex74);
+    tex = (NUNATIVETEX *)NuTextureGetDimensions(obj->tex74);
   } else {
     if (obj->tex[layer] == 0)
       return 0;
-    tex = NuTextureGetDimensions(obj->tex[layer]);
+    tex = (NUNATIVETEX *)NuTextureGetDimensions(obj->tex[layer]);
   }
   return (i32)tex->resource;
 }
@@ -843,15 +843,15 @@ void NuShaderObjectInit(NUSHADEROBJECT *shader, const u32 *key, i32 index,
 
 // FUNCTION: LEGOBATMAN 0x00696130
 void FUN_00696130(void *shader) {
-  NuShaderObjectBaseReset((ShaderObjView0069c9f0 *)shader);
+  NuShaderObjectBaseUnInit((ShaderObjView0069c9f0 *)shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x00696140
 u32 Unk_00696140(void) {
-  return (d3dCore.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
+  return (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
 }
 
 // FUNCTION: LEGOBATMAN 0x00696160
 u32 Unk_00696160(void) {
-  return (d3dCore.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
+  return (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
 }

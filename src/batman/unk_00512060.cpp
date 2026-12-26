@@ -88,7 +88,7 @@ void LightFlickerOverlay::Update(f32 dt) {
   InteractiveDisplay::Update(dt);
   f234 = 0.0f;
   f34c += dt;
-  if (Hub_CheckPlayerFlag((HubObjView *)WorldInfo_CurrentlyActive()) == 0) {
+  if (Hub_CheckPlayerFlag((WORLDINFO_s *)(WorldInfo_CurrentlyActive())) == 0) {
     return;
   }
   f32 v = 0.0f;

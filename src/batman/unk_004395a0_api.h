@@ -14,6 +14,6 @@ struct nuvec_s;
 void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup);
 void Unk004374c0(World004afd60 *);
 void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag);
-void MaterialCreateFromName(char *name, numtl_s **out, i32 *cursor, void **tex);
+void InitRippleMtl(char *name, numtl_s **out, i32 *cursor, void **tex);
 void GizObstacle_SetDefaultSFXFn_BATMAN(void *world, GIZOBSTACLE_s *obstacle);
 void FUN_00439de0(i32 unused, GameObject_s **object);

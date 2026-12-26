@@ -5,6 +5,7 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -43,6 +44,7 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x0040a960
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
+struct vufnt_s;
 typedef struct vufnt_s VUFNT;
 
 // FUNCTION: LEGOBATMAN 0x0040a990
@@ -174,7 +176,7 @@ void Attracto_SetVisibility(GIZMO *gizmo, i32 visible) {
   ATTRACTO *attracto = (ATTRACTO *)gizmo->object;
   attracto->visible = visible != 0;
   if (attracto->visible && attracto->platform_id == -1) {
-    FindPlatInst(NuSpecialGetInstanceix(&g_unk00960894->lev_objs[55].special));
+    FindPlatInst(NuSpecialGetInstanceix(&WORLD->lev_objs[55].special));
     numtx_s matrix;
     NuMtxSetIdentity(&matrix);
     NuMtxSetRotationY(&matrix, 0);
@@ -249,8 +251,6 @@ void Attractos_Reset(void *context, void *unused, void *data) {
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 g_unk009cabf4;
 // GLOBAL: LEGOBATMAN 0x00960a28
@@ -275,7 +275,7 @@ void Attractos_Update(void *context, void *unused, f32 dt) {
         if (attracto->timer < 0.1f) {
           attracto->timer += FRAMETIME * 3.0f;
         } else {
-          f32 t = attracto->collected_count * 2.25f + g_unk00a96020;
+          f32 t = attracto->collected_count * 2.25f + GameTimer.time_elapsed;
           nuvec_s pos;
           pos.x =
               NuSinApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
@@ -348,8 +348,6 @@ typedef struct GIZBUILDIT_s {
   u8 built_object_count; // 0x73
 } GIZBUILDIT_s;
 
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x00a96078
 extern f32 g_unk00a96078;
 
@@ -362,8 +360,8 @@ void Attractos_Draw(void *context, void *unused, f32 dt) {
   ATTRACTO *attracto = world->attractos;
   if (attracto == NULL)
     return;
-  f32 spin = NuFmod(g_unk00a96020, 5.0f);
-  f32 phase = NuFmod(g_unk00a96028, 0.5f);
+  f32 spin = NuFmod(GameTimer.time_elapsed, 5.0f);
+  f32 phase = NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
   for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
     attracto->drawn = 0;
     if (!attracto->visible)
@@ -389,7 +387,7 @@ void Attractos_Draw(void *context, void *unused, f32 dt) {
                      0xffffff,
                  &text_mtx, 0);
     }
-    f32 t = g_unk00a96020;
+    f32 t = GameTimer.time_elapsed;
     i32 shard = attracto->f62;
     for (i32 k = 0; k < attracto->collected_count; k++) {
       for (i32 j = 0; j < ShardSys->count; j++) {
@@ -830,9 +828,6 @@ struct Unk40c550Obj {
   u8 built_object_count; // 0x73
 };
 
-// GLOBAL: LEGOBATMAN 0x00851344
-extern const f32 g_unk00851344;
-
 // FUNCTION: LEGOBATMAN 0x0040c550
 void FUN_0040c550(Unk40c550Obj *obj) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
@@ -859,7 +854,7 @@ void FUN_0040c550(Unk40c550Obj *obj) {
     entry = obj->entries[obj->built_object_count];
     m = entry->mtx;
     nearest = NULL;
-    best = g_unk00851344;
+    best = 1e9f;
     ATTRACTO *attracto = world->attractos;
     for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
       f32 dist = NuVecDistSqr(&obj->pos, &attracto->pos, NULL);
@@ -911,8 +906,6 @@ static void FUN_0040c920(Unk0040c920Obj *obj) {
   obj->v[2] = v000[2];
 }
 
-extern f32 f_851364;
-
 struct Unk0040c990Obj {
   char pad0[0x80];
   nuvec_s pos;
@@ -933,7 +926,7 @@ struct Unk0040c990Obj {
 static void FUN_0040c990(Unk0040c990Obj *obj) {
   f32 z = 0.0f;
   obj->f98c = z;
-  obj->f998 = f_851364;
+  obj->f998 = 0.2f;
   obj->flags9e4 &= ~0x200;
   obj->b9db = 0x52;
   obj->w9d0 = 0x9a;
@@ -1134,7 +1127,8 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       }
       GameAudio_PlaySfx(0xad, &obj->pos, 0, 0);
     }
-  } else if (held != 0 && obj->b24d != 0 && ObjLandReady((char *)obj) != 0) {
+  } else if (held != 0 && obj->b24d != 0 &&
+             ObjLandReady((GameObject_s *)obj) != 0) {
     f32 reach = obj->radius + 0.25;
     ATTRACTO *attracto = Attracto_FindNearest(world, &obj->collision_pos,
                                               (GameObject_s *)obj, &distance);

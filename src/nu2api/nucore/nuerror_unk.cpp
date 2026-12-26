@@ -41,7 +41,7 @@ void (*nudebug_handler)(char *);
 extern i32 DisableDebugMsg;
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/d3dCore.cpp
+// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
 // FUNCTION: LEGOBATMAN 0x006e2610
 i32 PC_WINDOW_OPTIONS::GetDeviceWidth() { return device_width; }
 

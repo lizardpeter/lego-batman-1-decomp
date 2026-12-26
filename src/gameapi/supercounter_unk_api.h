@@ -13,7 +13,8 @@ struct Unk00653000Obj;
 struct WORLDINFO_s;
 struct nuvec_s;
 
-u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, void *position, u8 **out);
+u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
+                             u8 **out);
 void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
                                       SCGizmoPickup *gizmo_pickup);
 SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,

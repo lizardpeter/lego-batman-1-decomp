@@ -24,3 +24,11 @@ Files that conflict, and what to do:
 | a function both sides matched | either: the bytes are the same. Prefer the one with better names |
 
 Use a merge commit, never a squash: a squash drops the authorship and makes the next merge conflict everywhere.
+
+## When both sides renamed
+
+Upstream and this repository both rename and retype, so a plain merge has a conflict for nearly every shared name. What
+works: find each function's and variable's name by its address in all three versions (merge base, ours, upstream), rename
+all three to the best one, format them, and merge those. Then the conflicts left are real: a definition of ours against a
+declaration of theirs, or two types for one parameter. The headers follow the definitions, and the checks decide the rest.
+Take a name with evidence (Mac symbols) over one without, whichever side it is from.

@@ -1,6 +1,7 @@
 #include "listman_gen_api.h"
 
 #include "../numath/nuinline_unk.h"
+#include "listman.h"
 #include <stddef.h>
 
 #include "../nucore/numem_unk_api.h"
@@ -12,14 +13,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // List node header is 16 bytes; user data follows it.
 struct nulst_s;
-
-struct nulstnode_s {
-  nulst_s *owner;
-  nulstnode_s *next;
-  nulstnode_s *prev;
-  unsigned short id;       // 0xc
-  unsigned short used : 1; // 0xe
-};
 
 struct nulst_s {
   nulstnode_s *free;                 // 0x0

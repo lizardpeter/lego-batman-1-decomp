@@ -85,7 +85,7 @@ extern "C" void Nu360MtlInit(void) {
   memset(tex, 0, sizeof(*tex));
   tex->image_data = g_unk009a1a80;
   tex->size = 0x338;
-  g_unk029dcd94 = NuTexCreateNative(tex);
+  g_unk029dcd94 = NuTexCreateNative((nunativetex_s *)tex);
 }
 
 // FUNCTION: LEGOBATMAN 0x006fce60
@@ -1574,12 +1574,12 @@ void NuMotionFilterGen_febd0::SetMotion(const NUMTX *previous,
 }
 
 extern i32 g_unk029f3f74;
-extern i32 g_unk029f3f78;
+extern i32 PS2_REZ_H;
 
 // FUNCTION: LEGOBATMAN 0x006fec20
 static __declspec(noinline) void Unk_006fec20(i32 *width, i32 *height) {
   *width = g_unk029f3f74;
-  *height = g_unk029f3f78;
+  *height = PS2_REZ_H;
 }
 
 // Keeps Unk_006fec20 alive and static until its caller is in this file.
@@ -2471,7 +2471,7 @@ struct Unk6ff9c0Obj {
   void FUN_006e8810(i32 a, i32 b);
 };
 extern i32 g_unk029f3f74;
-extern i32 g_unk029f3f78;
+extern i32 PS2_REZ_H;
 void FUN_006e83b0(u32 width, u32 height);
 
 struct Unk6ff680Params {
@@ -2596,7 +2596,7 @@ void FUN_006ff7c0(i32 final_pass) {
 // FUNCTION: LEGOBATMAN 0x006ff9c0
 void FUN_006ff9c0() {
   i32 a = g_unk029f3f74;
-  i32 b = g_unk029f3f78;
+  i32 b = PS2_REZ_H;
   if (g_unk029f3e04) {
     ((Unk6ff9c0Obj *)g_unk029f3e04)->FUN_006e8570(a, b);
   }

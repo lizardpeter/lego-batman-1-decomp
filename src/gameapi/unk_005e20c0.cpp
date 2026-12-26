@@ -69,6 +69,7 @@ struct Unk5e2130Buf {
 };
 extern void (*g_unk00ac74ec)(void *);
 
+struct WORLDINFO_s;
 // FUNCTION: LEGOBATMAN 0x005e2130
 void AIPathCnxHelperSysReset(WORLDINFO_s *ctx, Unk5e2130Buf *b) {
   if (b != 0) {

@@ -14,6 +14,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "area_unk.h"
+#include "bolt_unk.h"
 #include "gameapi_types.h"
 #include <stdio.h>
 
@@ -279,9 +280,9 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00ab3648
-extern i32 g_unk00ab3648;
+extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00ab364c
-extern GameObject_s *g_unk00ab364c;
+extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ad1178
@@ -293,22 +294,9 @@ struct APIDEBRISSYS_s;
 struct BoltTypeKw_s;
 struct BTWorld_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 struct BoltObj_s;
 struct BOLT_s;
-struct bolt_s { // size 0x138
-  BoltTypeKw_s *type;
-  BoltObj_s *owner;
-  u32 pad008[(0x88 - 8) / 4];
-  nuvec_s position; // 0x88
-  u32 pad094[(0xf0 - 0x94) / 4];
-  unsigned __int64 flags; // 0xf0
-  u32 pad0f8[2];
-  u16 pad100;
-  u8 active;  // 0x102
-  u8 type_id; // 0x103
-  u32 pad104[(0x138 - 0x104) / 4];
-};
 typedef struct bolt_s BOLT;
 struct BoltPart_s;
 
@@ -369,7 +357,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
       position.x = rim_x;
       position.y = vertical_offset + centre_y;
       position.z = rim_z;
-      AddGameDebrisRot(*(APIDEBRISSYS_s **)((u8 *)g_unk00960894 + 0x138),
+      AddGameDebrisRot(*(APIDEBRISSYS_s **)((u8 *)WORLD + 0x138),
                        (i16)explosion->field_0x2e, &position, count, 0, 0);
       angle += 0x3333;
     }
@@ -381,8 +369,8 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
   minimum.y = explosion->position.y - radius;
   maximum.y = radius + explosion->position.y;
   if ((explosion->field_0x24 & 0x100) == 0) {
-    target = g_unk00ab364c;
-    for (i = 0; i < g_unk00ab3648; ++i, ++target) {
+    target = Obj;
+    for (i = 0; i < HIGHGAMEOBJECT; ++i, ++target) {
       object = target;
       if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
           object->b257 != 0) {
@@ -508,7 +496,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
             if (object->b24c == 0 || object->b24c == 1) {
               Arcade_PlayerKilled(object->b24c == 0, 0);
             } else if (object->b24c == -1) {
-              Arcade_PadLight((i8)explosion->field_0x33);
+              Arcade_AIKilled((i8)explosion->field_0x33);
             }
           }
         }
@@ -543,7 +531,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
   points[1] = explosion->position;
   bolt.position = explosion->position;
   bolt.type_id = 1;
-  bolt.type = BoltType_FindByID(1, (BTWorld_s *)g_unk00960894);
+  bolt.type = BoltType_FindByID(1, (BTWorld_s *)WORLD);
   if (Bolt_HitParts(&bolt, points, &minimum, &maximum, radius, 0) != 0) {
     FUN_005f6eb0((Unk5f6eb0Obj *)explosion);
   }
@@ -643,7 +631,6 @@ void AddPartDebris(PARTDEBRISSYS *sys, i32 index, NUVEC *position) {
 extern nuvec_s g_unk009c59e4;
 extern f32 g_unk009622fc;
 f32 brickimpactwait;
-extern f32 g_unk008514cc;
 i32 FUN_0073c990(f32 v);
 
 // FUNCTION: LEGOBATMAN 0x005f7bb0
@@ -666,7 +653,7 @@ void PartImpact_Brick(PART_s *part) {
       GameAudio_PlaySfxAndSetVolume(
           0x50, (nuvec_s *)((char *)part + 0x30),
           NuSinApprox(0x4000 - (i32)((1.0f - m) * -16384.0)));
-      brickimpactwait = g_unk008514cc;
+      brickimpactwait = 0.1f;
     }
   }
 }
@@ -833,8 +820,8 @@ Part8380 *FUN_005f80c0(TargeterView *object, nuvec_s *position,
   nuvec_s delta;
   nuvec_s minimum;
   nuvec_s maximum;
-  BoltTypeTargetView *bolt = (BoltTypeTargetView *)BoltType_FindByID(
-      bolt_id, (BTWorld_s *)g_unk00960894);
+  BoltTypeTargetView *bolt =
+      (BoltTypeTargetView *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
   Part8380 *part = Part;
   Part8380 *best = 0;
   f32 nearest_distance = range_squared;
@@ -1001,7 +988,7 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960574
 extern i32 g_unk00960574;
 // GLOBAL: LEGOBATMAN 0x0095ea64
-extern void *g_unk0095ea64;
+extern void *MakeLayerList;
 // GLOBAL: LEGOBATMAN 0x0095e070
 extern KpPartParams Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
@@ -1033,7 +1020,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
   } else if (excluded != -1) {
     layers &= ~(1u << excluded);
   }
-  g_unk0095ea64 = obj->cd->gc->make_layer_list;
+  MakeLayerList = obj->cd->gc->make_layer_list;
   EvalModelAnim((CHARACTER_MODEL_LAYERS *)obj->model,
                 (ANIMPACKET_s *)obj->packet, (numtx_s *)&obj->world,
                 (numtx_s *)joints, 0, 0, 0, layers);
@@ -1995,14 +1982,13 @@ struct AreaWorld5fc4d0 {
   char pad124[8];
   AreaWorldInner5fc4d0 *p12c;
 };
-extern AreaWorld5fc4d0 *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005fc4d0
 static void FUN_005fc4d0(AreaPosView5fc4d0 *v, i32 flag) {
   i32 id;
   v->fdc = 1;
   v->s12 = 0xb;
-  id = WORLD->p12c->bab;
+  id = ((AreaWorld5fc4d0 *)WORLD)->p12c->bab;
   if (flag != 0 && g_AreaIdList_aca5a8 != 0) {
     v->s10 = (i16)(g_AreaIdCount_aca5ac - 1);
     if (id != -1) {
@@ -2025,7 +2011,7 @@ found: {
   i32 n = a->level_count;
   i32 i;
   for (i = 0; i < n; i++) {
-    if (ADataList[id].levels[i] == WORLD->f120) {
+    if (ADataList[id].levels[i] == ((AreaWorld5fc4d0 *)WORLD)->f120) {
       v->sa = v->se + i;
       return;
     }
@@ -2134,31 +2120,31 @@ extern f32 g_unk009630d0;
 // GLOBAL: LEGOBATMAN 0x00aca594
 extern AreaMark5fc730 *g_unk00aca594;
 // GLOBAL: LEGOBATMAN 0x00ad6974
-extern i32 g_unk00ad6974;
+extern i32 menu_flash;
 // GLOBAL: LEGOBATMAN 0x00ad7314
-extern f32 g_unk00ad7314;
+extern f32 menu_pulsate;
 // GLOBAL: LEGOBATMAN 0x00ad7351
 extern u8 g_unk00ad7351;
 // GLOBAL: LEGOBATMAN 0x00ad7355
 extern u8 g_unk00ad7355;
 // GLOBAL: LEGOBATMAN 0x00ad7356
-extern u8 g_unk00ad7356;
+extern u8 MENUFLASH1G;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
-extern f32 g_unk0099e3c4;
+extern f32 MenuTextScale;
 // GLOBAL: LEGOBATMAN 0x0099e3cc
 extern f32 g_unk0099e3cc;
 // GLOBAL: LEGOBATMAN 0x0099e3d2
-extern u8 g_unk0099e3d2;
+extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
-extern u8 g_unk0099e3d3;
+extern u8 MENUENTRYB;
 // GLOBAL: LEGOBATMAN 0x0099e3d7
 extern u8 g_unk0099e3d7;
 // GLOBAL: LEGOBATMAN 0x0099e3d8
-extern u8 g_unk0099e3d8;
+extern u8 MENUFLASH0B;
 // GLOBAL: LEGOBATMAN 0x0099e3d9
 extern u8 g_unk0099e3d9;
 // GLOBAL: LEGOBATMAN 0x0099e3da
-extern u8 g_unk0099e3da;
+extern u8 MENUFLASH1B;
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 // FUNCTION: LEGOBATMAN 0x005fc730
@@ -2170,7 +2156,7 @@ static void DrawGoToArea(MENU_s *menu, i32 filtered) {
   f32 scale;
   f32 temp13;
   menu->f90 = g_unk009630d0;
-  scale = g_unk0099e3c4 * menu->f90;
+  scale = MenuTextScale * menu->f90;
   menu->col_step = 0.85f;
   menu->x = (f32)((f64)(-(i32)menu->selected_column) * (f64)0.85f);
   temp13 = menu->f90;
@@ -2218,27 +2204,27 @@ static void DrawGoToArea(MENU_s *menu, i32 filtered) {
       i32 blue;
       if (menu->selected_column - (i32)menu->first_column == col &&
           menu->selected_row - (i32)menu->first_row == row) {
-        if (g_unk00ad6974 != 0) {
+        if (menu_flash != 0) {
           red = g_unk00ad7355;
           green = g_unk0099e3d7;
-          blue = g_unk0099e3d8;
+          blue = MENUFLASH0B;
         } else {
           red = g_unk0099e3d9;
-          green = g_unk00ad7356;
-          blue = g_unk0099e3da;
+          green = MENUFLASH1G;
+          blue = MENUFLASH1B;
         }
-        if (g_unk00ad7314 > 0.0f) {
-          red = (i32)(g_unk00ad7355 * (f64)g_unk00ad7314 +
-                      g_unk0099e3d9 * (1.0 - g_unk00ad7314));
-          green = (i32)(g_unk0099e3d7 * (f64)g_unk00ad7314 +
-                        g_unk00ad7356 * (1.0 - g_unk00ad7314));
-          blue = (i32)(g_unk0099e3d8 * (f64)g_unk00ad7314 +
-                       g_unk0099e3da * (1.0 - g_unk00ad7314));
+        if (menu_pulsate > 0.0f) {
+          red = (i32)(g_unk00ad7355 * (f64)menu_pulsate +
+                      g_unk0099e3d9 * (1.0 - menu_pulsate));
+          green = (i32)(g_unk0099e3d7 * (f64)menu_pulsate +
+                        MENUFLASH1G * (1.0 - menu_pulsate));
+          blue = (i32)(MENUFLASH0B * (f64)menu_pulsate +
+                       MENUFLASH1B * (1.0 - menu_pulsate));
         }
       } else {
         red = g_unk00ad7351;
-        green = g_unk0099e3d2;
-        blue = g_unk0099e3d3;
+        green = MENUENTRYG;
+        blue = MENUENTRYB;
       }
       NuStrCpy(text, (char *)LDataList + area->levels[row] * 0x150 + 0x40);
       Text3DEx(text, menu->x, menu->y, 1.0f, scale, scale, scale, 0, red, green,

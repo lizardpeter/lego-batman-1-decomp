@@ -269,8 +269,6 @@ void *GetUnk00936168();
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
-// GLOBAL: LEGOBATMAN 0x00ab364c
-extern char *g_unk00ab364c;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00ad1dc8
@@ -299,7 +297,7 @@ void GameAntinode_Update(void *opaque_system) {
   }
   memset(GameAntinodeGrid, 0, 64 * sizeof(u64));
   object_count = HIGHGAMEOBJECT;
-  object = (AntObject *)g_unk00ab364c;
+  object = (AntObject *)((char *)Obj);
   for (i = 0; i < object_count; ++i, ++object) {
     if (!(object->flags & 0x1000) || object->dead) {
       continue;

@@ -31,8 +31,8 @@ void NuDisplayListResetStateCache(Unk6eaf10 *o);
 extern "C" void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1,
                                              nuvec_s *a2, nuvec_s *a3,
                                              nuvec_s *a4, nuvec_s *a5);
-void *FUN_006eb5c0(char *o);
-void *FUN_006eb650(char *o);
+void *FUN_006eb5c0(RndrGlobal *o);
+void *FUN_006eb650(RndrGlobal *o);
 void *FUN_006eb680(RndrGlobal *o);
 extern "C" void RndrStateSetConstAlphaTint(i32 a, i32 b, f32 c, f32 *v);
 extern "C" i32 NuRndrSetAmbientLightPS(nuvec_s *colour);

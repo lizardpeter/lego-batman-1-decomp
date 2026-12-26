@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 void SfxBitsCopyToGlobal(u16 *bits);
-i32 AddSoundGroup(i32 sound_index);
+i32 GroupBuffer_MakeGroup(i32 sound_index);
 #ifdef __cplusplus
 }
 #endif

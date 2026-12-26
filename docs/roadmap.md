@@ -4,8 +4,8 @@
 
 1. **An exe built from source.** The functions are done, the program is not: nothing defines most of the global
    variables, and many types and declarations are still copied from file to file. In order:
-   1. One declaration per function, in the defining file's `_api.h` (`AGENTS.md`, Declarations). No two declarations
-      disagree any more. Left: about 3,300 local ones that repeat what the header says or should say, methods called
+   1. One declaration per function, in the defining file's `_api.h` (`AGENTS.md`, Declarations). Two functions
+      (`GizForce_PlayForwards` and `GizForce_PlayBackwards`) have two declarations, until `gizactions_unk.cpp` is split. Left: about 3,300 local ones that repeat what the header says or should say, methods called
       through a partial copy of their class, file statics with callers in another file (they need the joined units of
       step 2), and functions that get inlined until their file is split.
    2. One definition per struct, in a shared header, in place of the partial copies.

@@ -49,11 +49,11 @@ i32 MenuLanguages = 1;
 // GLOBAL: LEGOBATMAN 0x00ad7352
 static u8 g_unk00ad7352 = 0;
 extern u8 MENUNORMALB;
-extern u8 g_unk00ad7351;
+extern u8 MENUENTRYR;
 extern u8 MENUWARNG;
 extern u8 MENUWARNB;
-extern u8 g_unk00ad7355;
-extern u8 g_unk00ad7356;
+extern u8 MENUFLASH0R;
+extern u8 MENUFLASH1G;
 // GLOBAL: LEGOBATMAN 0x00ad69cc
 static i32 g_unk00ad69cc = 0;
 // GLOBAL: LEGOBATMAN 0x00ad6988
@@ -107,7 +107,7 @@ struct MenuFlagsView2 {
 // FUNCTION: LEGOBATMAN 0x006bedd0
 int MenuFlagsView2::Check() { return b && a; }
 
-extern i32 g_unk0094c070, g_unk0094c074, g_unk0094c0a8;
+extern i32 pc_aspect_mode, g_unk0094c074, g_unk0094c0a8;
 extern u8 g_unk0094c0a4, g_unk0094c097, g_unk0094c096, g_unk0094c09a,
     g_unk0094c099, g_unk0094c0b2, g_unk0094c0b1, g_unk0094c0bc, g_unk0094c0b6,
     g_unk0094c0b5, g_unk0094c0b8, g_unk0094c0b7;
@@ -122,7 +122,7 @@ struct Unk6befa0 {
 struct Unk005329c0View {
   i32 FUN_005329c0();
 };
-extern char g_unk0094bc40[];
+extern char g_PCSettings[];
 
 struct Unk_006bedf0_s {
   u8 unk_00[0x47d];
@@ -206,7 +206,7 @@ i32 Unk_006bee90_s::Get() { return value; }
 bool Unk6befa0::Differs() {
   i32 both97;
   i32 both9a;
-  if (f0 != g_unk0094c070)
+  if (f0 != pc_aspect_mode)
     return true;
   if ((f4 == 1) != g_unk0094c0a4)
     return true;
@@ -216,22 +216,22 @@ bool Unk6befa0::Differs() {
     return true;
   if ((f10 == 1) != (u8)(both9a = g_unk0094c09a && g_unk0094c099))
     return true;
-  if ((f14 == 1) != (u8)((MenuFlagsView *)g_unk0094bc40)->Check())
+  if ((f14 == 1) != (u8)((MenuFlagsView *)g_PCSettings)->Check())
     return true;
   if ((f18 == 1) != g_unk0094c0bc)
     return true;
   if (f1c != g_unk0094c074)
     return true;
-  if ((f20 == 1) != (u8)((Unk005329c0View *)g_unk0094bc40)->FUN_005329c0())
+  if ((f20 == 1) != (u8)((Unk005329c0View *)g_PCSettings)->FUN_005329c0())
     return true;
-  if ((f24 == 1) != (u8)((MenuFlagsView2 *)g_unk0094bc40)->Check())
+  if ((f24 == 1) != (u8)((MenuFlagsView2 *)g_PCSettings)->Check())
     return true;
   return false;
 }
 
 // FUNCTION: LEGOBATMAN 0x006befa0
 void Unk6befa0::Fill() {
-  f0 = g_unk0094c070;
+  f0 = pc_aspect_mode;
   f4 = g_unk0094c0a4 != 0;
   f8 = g_unk0094c0a8;
   i32 v = g_unk0094c097 && g_unk0094c096;
@@ -248,7 +248,7 @@ void Unk6befa0::Fill() {
   f24 = (u8)v;
 }
 
-struct PcSettings {
+struct PCSettingsView2 {
   void SetV(i32 v);
   void FUN_00524330();
 };
@@ -257,11 +257,11 @@ extern i32 g_unk00adf658;
 // FUNCTION: LEGOBATMAN 0x006bf090
 void Unk6befa0::Apply() {
   Unk6befa0 *s = this;
-  ((PcSettings *)g_unk0094bc40)->SetV(s->f0);
-  ((PcSettings *)g_unk0094bc40)->FUN_00524330();
-  i32 t = g_unk0094c070;
+  ((PCSettingsView2 *)g_PCSettings)->SetV(s->f0);
+  ((PCSettingsView2 *)g_PCSettings)->FUN_00524330();
+  i32 t = pc_aspect_mode;
   if (t == 3)
-    t = d3dCore.nominal_aspect2;
+    t = g_d3dCoreGrab.nominal_aspect2;
   g_unk00adf658 = t;
   g_unk0094c0a4 = s->f4 == 1;
   g_unk0094c0a8 = s->f8;
@@ -272,7 +272,7 @@ void Unk6befa0::Apply() {
   g_unk0094c074 = s->f1c;
   g_unk0094c0b6 = s->f20 == 1;
   g_unk0094c0b8 = s->f24 == 1;
-  ((PcSettings *)g_unk0094bc40)->FUN_00524330();
+  ((PCSettingsView2 *)g_PCSettings)->FUN_00524330();
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7294
@@ -397,15 +397,15 @@ extern i32 MenuSFX;
 extern i32 GameMenuLevel;
 
 // from saga-pc gameapi/gamemenuall.cpp
-struct menu_s;
+struct MENU_s;
 
 // GLOBAL: LEGOBATMAN 0x0099e3ac
-extern void (*drawslotsfn)(struct menu_s *, f32);
+extern void (*drawslotsfn)(struct MENU_s *, f32);
 
 // FUNCTION: LEGOBATMAN 0x006bf410
 void MenuInitialise(MENUFNINFO *menu_info, i32 menu_id_count,
                     i32 language_count,
-                    void (*draw_save_slots_fn)(struct menu_s *, f32),
+                    void (*draw_save_slots_fn)(struct MENU_s *, f32),
                     i32 is_fade_enabled, i32 is_shadow_enabled) {
   MenuInitialiseEx(menu_info, menu_id_count, language_count, NULL,
                    is_fade_enabled, is_shadow_enabled);
@@ -491,15 +491,15 @@ void _MenuSetTopBottom(f32 top, f32 bottom) {
   MENUBOTY = bottom;
 }
 
-struct menu_s;
+struct MENU_s;
 
 // GLOBAL: LEGOBATMAN 0x00ad7318
-void (*predrawfn)(menu_s *menu);
+void (*predrawfn)(MENU_s *menu);
 // GLOBAL: LEGOBATMAN 0x0099e3b0
 extern void (*headerdrawfn)(void);
 
 // FUNCTION: LEGOBATMAN 0x006bf530
-void MenuSetPreDrawFn(void (*fn)(menu_s *menu)) { predrawfn = fn; }
+void MenuSetPreDrawFn(void (*fn)(MENU_s *menu)) { predrawfn = fn; }
 
 // FUNCTION: LEGOBATMAN 0x006bf540
 void MenuSetHeaderDrawFn(void (*fn)(void)) { headerdrawfn = fn; }
@@ -1572,7 +1572,7 @@ void FUN_006c0bc0(MENU *menu) {
 
 void FUN_006c0480(MENU *menu);
 // GLOBAL: LEGOBATMAN 0x00ad33f0
-extern i32 g_unk00ad33f0[];
+extern i32 saveload_slotused[6];
 // GLOBAL: LEGOBATMAN 0x00ad7368
 extern i32 g_unk00ad7368;
 
@@ -1587,7 +1587,7 @@ void FUN_006c0c20(MENU *menu) {
     MenuSFX = g_Unk0099e394;
     if (menu->selected_row == 0) {
       g_unk00ad7368 = menu->selected_column - menu->first_column;
-      if (g_unk00ad33f0[g_unk00ad7368] != 0) {
+      if (saveload_slotused[g_unk00ad7368] != 0) {
         NewMenuBatte(0x3f5, 1, -1);
       } else {
         MenuSFX = g_Unk0099e39c;

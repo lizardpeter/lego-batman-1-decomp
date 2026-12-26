@@ -73,10 +73,10 @@ i32 nugraphCalcCurve(nugraph_s *graph, i32 point_count) {
   }
   switch (graph->interpolation) {
   case 0:
-    NuGraphLinearSample(graph->point_count - 1, control, curve, curve_points);
+    nugraph_linear(graph->point_count - 1, control, curve, curve_points);
     break;
   case 1:
-    NuGraphCatmullSample(graph->point_count - 1, control, curve, curve_points);
+    nugraph_catmullrom(graph->point_count - 1, control, curve, curve_points);
     break;
   case 2:
     nugraph_bspline(graph->point_count - 1, 3, control, curve, curve_points);

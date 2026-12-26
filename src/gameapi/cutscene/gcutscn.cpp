@@ -995,7 +995,6 @@ struct CutLocAni3Ref {
 struct CutAngVec3 {
   i32 x, y, z;
 };
-extern f64 AIPathAngularScale;
 f32 *NuAnimCurveExtractAllNodeCurves_3(void *anim, i32 node, f32 frame,
                                        char *curve_mask);
 // FUNCTION: LEGOBATMAN 0x006c9e40
@@ -1009,9 +1008,9 @@ f32 *PCCutLocatorAni3(CutLocAni3Ref *locator, numtx_s *matrix, f32 frame) {
     rotation.x = values[3];
     rotation.y = values[4];
     rotation.z = values[5];
-    angle.x = (i32)(rotation.x * AIPathAngularScale);
-    angle.y = (i32)(rotation.y * AIPathAngularScale);
-    angle.z = (i32)(rotation.z * AIPathAngularScale);
+    angle.x = (i32)(rotation.x * (f64)10430.378f);
+    angle.y = (i32)(rotation.y * (f64)10430.378f);
+    angle.z = (i32)(rotation.z * (f64)10430.378f);
     NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angle);
   } else {
     NuMtxSetIdentity(matrix);
@@ -1062,9 +1061,9 @@ f32 *NuGCutLocatorCalcMtx(CUT_LOAD_LOCATOR *locator, f32 frame, NUMTX *matrix,
       rotation.z = types[5] == 0
                        ? curves[5].constant
                        : NuAnimCurve2CalcValEx(&curves[5], time, (types)[5]);
-      angle.x = (i32)(rotation.x * AIPathAngularScale);
-      angle.y = (i32)(rotation.y * AIPathAngularScale);
-      angle.z = (i32)(rotation.z * AIPathAngularScale);
+      angle.x = (i32)(rotation.x * (f64)10430.378f);
+      angle.y = (i32)(rotation.y * (f64)10430.378f);
+      angle.z = (i32)(rotation.z * (f64)10430.378f);
       NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angle);
     } else {
       NuMtxSetIdentity(matrix);
@@ -1615,8 +1614,8 @@ static void CutSceneLocatorDebrisUpdate(CUT_LOAD_LOCATOR *locator,
     Unk_006c8d20(types[locator->type_index].name);
   }
   if (locator->animation != NULL) {
-    NuAnimDataCalcTimeV2((AnimHdrView *)&locator->animation->prefix, frame,
-                         &time);
+    NuAnimData2CalcTime((AnimHdrView *)&locator->animation->prefix, frame,
+                        &time);
   }
   if (NuGCutLocatorIsVisble(locator, frame, &time, &scale, &rate) != 0) {
     if (scale < 0.0f && (locator->flags & CUTLOC_FINITE_SHOT) == 0) {
@@ -1697,8 +1696,8 @@ static void CutSceneLocatorVfxUpdate(CUT_LOAD_LOCATOR_SYSTEM *system,
     return;
   }
   if (locator->animation != NULL) {
-    NuAnimDataCalcTimeV2((AnimHdrView *)&locator->animation->prefix, frame,
-                         &time);
+    NuAnimData2CalcTime((AnimHdrView *)&locator->animation->prefix, frame,
+                        &time);
   }
   if (NuGCutLocatorIsVisble(locator, frame, &time, &scale, NULL) != 0 &&
       (f64)scale > 0.10000000149011612) {
@@ -1990,9 +1989,9 @@ void PCCutRigidAni3(CutRigAni3Ref *rigid, f32 frame, numtx_s *matrix) {
     rotation.x = values[3];
     rotation.y = values[4];
     rotation.z = values[5];
-    angle.x = (i32)(rotation.x * AIPathAngularScale);
-    angle.y = (i32)(rotation.y * AIPathAngularScale);
-    angle.z = (i32)(rotation.z * AIPathAngularScale);
+    angle.x = (i32)(rotation.x * (f64)10430.378f);
+    angle.y = (i32)(rotation.y * (f64)10430.378f);
+    angle.z = (i32)(rotation.z * (f64)10430.378f);
     NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angle);
   } else {
     NuMtxSetIdentity(matrix);
@@ -2032,8 +2031,7 @@ void NuGCutRigidCalcMtx(CUT_LOAD_RIGID *rigid, f32 frame, NUMTX *matrix) {
     types = rigid->animation->prefix.curve_types;
     curves = rigid->animation->prefix.curves;
     flags = rigid->animation->node_flags[0];
-    NuAnimDataCalcTimeV2((AnimHdrView *)&rigid->animation->prefix, frame,
-                         &time);
+    NuAnimData2CalcTime((AnimHdrView *)&rigid->animation->prefix, frame, &time);
     if (flags & 1) {
       f32 rx = types[3] == 0
                    ? curves[3].constant
@@ -2045,9 +2043,9 @@ void NuGCutRigidCalcMtx(CUT_LOAD_RIGID *rigid, f32 frame, NUMTX *matrix) {
                    ? curves[5].constant
                    : NuAnimCurve2CalcValEx(&curves[5], &time, (types)[5]);
       CutAngVec3 angle;
-      angle.x = (i32)(rx * AIPathAngularScale);
-      angle.y = (i32)(ry * AIPathAngularScale);
-      angle.z = (i32)(rz * AIPathAngularScale);
+      angle.x = (i32)(rx * (f64)10430.378f);
+      angle.y = (i32)(ry * (f64)10430.378f);
+      angle.z = (i32)(rz * (f64)10430.378f);
       NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angle);
     } else {
       NuMtxSetIdentity(matrix);
@@ -2400,13 +2398,12 @@ struct Ani3CurveView {
   char pad0[0x2c];
   i16 *curve_types;
 };
-extern f64 g_unk00851018;
 
 // FUNCTION: LEGOBATMAN 0x006cbe80
 i32 PCCutAni3CurveInteger(Ani3CurveView *animation, f32 *values, i32 index) {
   if (animation->curve_types[index] != 10) {
-    return (i32)(values[index] < 0.0f ? values[index] - g_unk00851018
-                                      : values[index] + g_unk00851018);
+    return (i32)(values[index] < 0.0f ? values[index] - 0.5
+                                      : values[index] + 0.5);
   }
   i32 raw;
   memcpy(&raw, &values[index], sizeof(raw));
@@ -2463,9 +2460,9 @@ void PCCutCharacterAni3(CUT_CHARACTER_ANIMATION *character, f32 frame,
     }
   }
   if (flags & 1) {
-    angle.x = (i32)(values[3] * AIPathAngularScale);
-    angle.y = (i32)(values[4] * AIPathAngularScale);
-    angle.z = (i32)(values[5] * AIPathAngularScale);
+    angle.x = (i32)(values[3] * (f64)10430.378f);
+    angle.y = (i32)(values[4] * (f64)10430.378f);
+    angle.z = (i32)(values[5] * (f64)10430.378f);
     NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angle);
   } else {
     NuMtxSetIdentity(matrix);
@@ -2516,8 +2513,8 @@ extern "C" void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame,
                          start_frame, layer_mask);
       return;
     }
-    NuAnimDataCalcTimeV2((AnimHdrView *)&character->animation->prefix, frame,
-                         &time);
+    NuAnimData2CalcTime((AnimHdrView *)&character->animation->prefix, frame,
+                        &time);
     curves = character->animation->prefix.curves;
     types = character->animation->prefix.curve_types;
     flags = character->animation->node_flags[0];
@@ -2581,9 +2578,9 @@ extern "C" void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame,
       rotation.z = types[5] == 0
                        ? curves[5].constant
                        : NuAnimCurve2CalcValEx(&curves[5], &time, (types)[5]);
-      angle.x = (i32)(rotation.x * AIPathAngularScale);
-      angle.y = (i32)(rotation.y * AIPathAngularScale);
-      angle.z = (i32)(rotation.z * AIPathAngularScale);
+      angle.x = (i32)(rotation.x * (f64)10430.378f);
+      angle.y = (i32)(rotation.y * (f64)10430.378f);
+      angle.z = (i32)(rotation.z * (f64)10430.378f);
       NuMtxSetRotateXYZUnk(matrix, (NuAngVecUnk *)&angle);
     } else {
       NuMtxSetIdentity(matrix);
@@ -4122,7 +4119,7 @@ void *NuGCutSceneLoadAddr(char *path, CUT_SCENE_LOAD *scene, i32 loaded_size,
 
 // Tail-calls the callback (jmp) with the argument written back to the slot.
 // FUNCTION: LEGOBATMAN 0x006cecf0
-void GCutsceneNotify_ad75a0(GCutscene *cs) {
+void NuGCutSceneDestroy(GCutscene *cs) {
   if (cs->field_18 != 0 && g_cutsceneCallback_ad75a0 != 0)
     g_cutsceneCallback_ad75a0(cs);
 }
@@ -4367,7 +4364,7 @@ static void FUN_006cedc0(char *name, VARIPTR *buffer, INSTNUGCUTSCENE *instance,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad74d0
-extern INSTNUGCUTSCENE *g_unk00ad74d0;
+extern INSTNUGCUTSCENE *g_listA_ad74d0;
 // GLOBAL: LEGOBATMAN 0x00ad7534
 extern INSTNUGCUTSCENE *g_unk00ad7534;
 // GLOBAL: LEGOBATMAN 0x00ad75f0
@@ -4416,12 +4413,12 @@ struct instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
     FUN_006cedc0(name, buffer, instance, scene, (nugscn_s *)a,
                  (CUT_LOAD_TRIGGER_OWNER *)b, NULL);
     if (c != 0) {
-      INSTNUGCUTSCENE *head = g_unk00ad74d0;
+      INSTNUGCUTSCENE *head = g_listA_ad74d0;
       instance->next = head;
       if (head != NULL) {
         head->previous = instance;
       }
-      g_unk00ad74d0 = instance;
+      g_listA_ad74d0 = instance;
     } else {
       INSTNUGCUTSCENE *head = g_unk00ad7534;
       instance->next = head;

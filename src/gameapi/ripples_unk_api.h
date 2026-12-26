@@ -14,7 +14,7 @@ typedef struct ripple_set_s RIPPLE_SET;
 extern RIPPLE_SET *g_unk009c5b24;
 
 void RippleEffects_Configure(WORLDINFO_s *world, char *config);
-void ResetRippleSet(RIPPLE_SET *set);
+void RippleReset(RIPPLE_SET *set);
 void InitRipples(RIPPLE_SET **result, VARIPTR *buffer, VARIPTR *unused_end,
                  i32 count);
 void AddRipple(RIPPLE_SET *set, numtx_s *matrix, f32 size, f32 growth,

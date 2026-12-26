@@ -45,8 +45,10 @@ struct Unk415bc0Obj {
   Unk415bc0Sub *sub;
 };
 
+struct GameObject_s;
 // FUNCTION: LEGOBATMAN 0x00415bc0
-i32 PlayerItems_GetSlotValue(Unk415bc0Obj *obj, i32 fallback) {
+i32 PlayerItems_GetSlotValue(GameObject_s *obj_, i32 fallback) {
+  Unk415bc0Obj *obj = (Unk415bc0Obj *)obj_;
   if (obj != 0) {
     Unk415bc0Mid *mid =
         (Unk415bc0Mid *)PlayerItems_CurrentItem((Unk5f1330Obj *)obj);
@@ -75,11 +77,9 @@ struct Unk415d00World {
 };
 
 // GLOBAL: LEGOBATMAN 0x00960894
-extern Unk415d00World *g_unk00960894;
+extern Unk415d00World *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
-// GLOBAL: LEGOBATMAN 0x008510a4
-extern const f32 g_unk008510a4;
 
 void PlaySfx(char *name, nuvec_s *position);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
@@ -88,7 +88,6 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
 struct NUVEC;
 struct CHEAT_s;
 extern CHEAT_s g_unk009370a0;
-extern f32 g_unk0085158c;
 
 struct Unk415c20Set {
   char pad0[0x17c];
@@ -101,9 +100,8 @@ struct Unk415c20Debris {
 
 // FUNCTION: LEGOBATMAN 0x00415c20
 static void FUN_00415c20(char *part) {
-  AddVariableShotDebrisEffect(
-      ((Unk415c20Debris *)g_unk00960894->debris)->set->effect,
-      (nuvec_s *)(part + 0x88), 2, 0, 0);
+  AddVariableShotDebrisEffect(((Unk415c20Debris *)WORLD->debris)->set->effect,
+                              (nuvec_s *)(part + 0x88), 2, 0, 0);
 }
 
 // Keeps FUN_00415c20 alive and static until its address-taking user is in this
@@ -142,13 +140,13 @@ void *Unk_InlineUser_00415c60(void) { return (void *)FUN_00415c60; }
 
 // FUNCTION: LEGOBATMAN 0x00415d00
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
-  AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->debris, 0x26, position);
-  AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->debris, 0x27, position);
-  AddGameDebris((APIDEBRISSYS_s *)g_unk00960894->debris, 0x28, position);
-  AddPartDebris((partdebrissys_s *)g_unk00960894->part_debris, 0, position);
-  NewRumbleAllPlayers(g_unk008510a4, 0.0f, 2, 0);
+  AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, 0x26, position);
+  AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, 0x27, position);
+  AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, 0x28, position);
+  AddPartDebris((partdebrissys_s *)WORLD->part_debris, 0, position);
+  NewRumbleAllPlayers(0.5f, 0.0f, 2, 0);
   GameAudio_PlaySfx(0x86, position, 0, 0);
-  f32 strength = g_unk008510a4;
+  f32 strength = 0.5f;
   if (flags & 0x1000) {
     radius *= 1.75;
     strength = 0.875f;
@@ -172,8 +170,7 @@ static void FUN_00415ef0(u8 *part) {
   if (owner != NULL && (owner[0x1fc] & 0x80) && Cheat_IsOn(&g_unk009370a0)) {
     flags = 0x1227;
   }
-  u8 *explosion =
-      (u8 *)Detonate((nuvec_s *)(part + 0x88), flags, g_unk0085158c);
+  u8 *explosion = (u8 *)Detonate((nuvec_s *)(part + 0x88), flags, 0.75f);
   if (explosion != NULL) {
     u8 *who = *(u8 **)(part + 4);
     if (who != NULL) {

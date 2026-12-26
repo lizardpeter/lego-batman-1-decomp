@@ -10,6 +10,8 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
 #include "gameapi_types.h"
+#include "gamemsg_unk.h"
+#include "timer_unk.h"
 
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
@@ -132,8 +134,8 @@ struct HatAddPart {
   u8 padd5c;
 };
 extern HatAddPart Default_ADDPART;
-extern f32 DAT_008514cc;
-extern f32 DAT_00854284;
+struct PART_s;
+struct AddPartParams;
 void FUN_0065bb40(void *);
 struct PART_s;
 void PartCollide_3D(PART_s *part);
@@ -155,10 +157,6 @@ extern char *Part;
 extern i32 g_unk009631cc;
 // GLOBAL: LEGOBATMAN 0x00966734
 extern f32 g_unk00966734[];
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
-// GLOBAL: LEGOBATMAN 0x008514d0
-extern f32 g_unk008514d0;
 
 void SetLevelLights(void *set, f32 scale);
 float NuFmod(float a, float b);
@@ -171,30 +169,6 @@ struct HatPartHit {
   u8 pade8[0x148 - 0xe8];
   u32 flags; // 0x148
 };
-
-typedef struct ADDGAMEMSG_s {
-  char *text;       // 0x00
-  void *position;   // 0x04
-  void *target;     // 0x08
-  f32 scale;        // 0x0c
-  f32 target_scale; // 0x10
-  u8 red;           // 0x14
-  u8 green;         // 0x15
-  u8 blue;          // 0x16
-  u8 alpha;         // 0x17
-  u32 flags;        // 0x18
-  f32 duration;     // 0x1c
-  f32 delay;        // 0x20
-  u32 pad24;
-  void *p28; // 0x28
-  u32 pad2c[3];
-  void *end_fn; // 0x38
-  u32 pad3c[4];
-  i8 player; // 0x4c
-  u8 b4d;
-  u8 b4e;
-  u8 b4f;
-} ADDGAMEMSG;
 
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -209,19 +183,13 @@ extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00961a60
 extern i16 g_unk00961a60;
 // GLOBAL: LEGOBATMAN 0x009618a4
-extern i16 g_unk009618a4;
-// GLOBAL: LEGOBATMAN 0x008510a4
-extern const f32 g_unk008510a4;
-// GLOBAL: LEGOBATMAN 0x00851120
-extern const f32 g_unk00851120;
+extern i16 ClimbDefault;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x0095eb6c
 extern char *txt_UNKNOWN;
 // GLOBAL: LEGOBATMAN 0x00960694
 extern u8 g_unk00960694[][3];
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 
 struct KpObj;
 void LoseHat(GameObject_s *object);
@@ -239,7 +207,7 @@ void FUN_0065bb40(void *vp) {
       GameObject_s *obj = Player[i];
       if (obj != 0 && (obj->flags1fc & 1) && (obj->flags1fc & 0x1000) &&
           obj->b257 == 0 && (obj->flags1fc & 0x80) && obj->b24d != 0 &&
-          ObjLandReady((char *)obj)) {
+          ObjLandReady((GameObject_s *)obj)) {
         nuvec_s delta;
         f32 dist = NuVecXZDistSqr(&p->pos, &obj->v80, &delta);
         f32 range = obj->radius + p->radius + 0.2f;
@@ -257,8 +225,8 @@ void FUN_0065bb40(void *vp) {
             f32 t = AnimDuration(obj->type15b0, obj->s9d0, 0.0f, 0.0f, 1);
             obj->f98c = t;
             if (t <= 0.0f) {
-              obj->f98c = g_unk008510a4;
-              obj->s9d0 = g_unk009618a4;
+              obj->f98c = 0.5f;
+              obj->s9d0 = ClimbDefault;
             }
             if (obj->hat != 0) {
               LoseHat(obj);
@@ -277,7 +245,7 @@ void FUN_0065bb40(void *vp) {
     if (other != 0 && (p->flags & 1)) {
       ADDGAMEMSG msg = AddGameMsg_Default;
       msg.text = g_unk00a95800 ? g_unk00a95800 : txt_UNKNOWN;
-      msg.scale = g_unk00851120;
+      msg.scale = 2.0f;
       msg.position = &p->pos;
       msg.flags = 0x87;
       msg.b4f = 4;
@@ -287,11 +255,13 @@ void FUN_0065bb40(void *vp) {
       msg.red = g_unk00960694[other->b24c][0];
       msg.green = g_unk00960694[other->b24c][1];
       msg.blue = g_unk00960694[other->b24c][2];
-      msg.alpha = (u8)(i32)(NuSinApprox((
-                                u16)(i32)(NuFmod(g_unk00a96028, g_unk008510a4) *
-                                          2.0f * 65536.0)) *
-                                48.0 +
-                            80.0);
+      msg.alpha =
+          (u8)(i32)(NuSinApprox(
+                        (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
+                                          0.5f) *
+                                   2.0f * 65536.0)) *
+                        48.0 +
+                    80.0);
       AddGameMsg(&msg);
     }
   }
@@ -310,21 +280,20 @@ i32 FUN_0065bed0(HatPartDraw *p) {
       u16 t;
       u32 idx = (u32)((char *)p - Part) / 0x250;
       m = *(numtx_s *)p;
-      SetLevelLights(g_unk00960894->rtl_set, g_unk00966734[(i32)(idx & 3)]);
+      SetLevelLights(WORLD->rtl_set, g_unk00966734[(i32)(idx & 3)]);
       if (NuSpecialDrawAt((nuhspecial_s *)p->special, &m) != 0) {
         p->flags |= 0x600;
-        if (g_unk009631cc != -1 &&
-            g_unk00960894->lev_objs[g_unk009631cc].active != 0) {
-          sign = (idx & 1) ? 1.0f : g_unk008514d0;
-          t = (u16)(NuFmod(g_unk00a96020, 15.0f) / 15.0 * 65536.0);
+        if (g_unk009631cc != -1 && WORLD->lev_objs[g_unk009631cc].active != 0) {
+          sign = (idx & 1) ? 1.0f : -1.0f;
+          t = (u16)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0);
           i32 ang = (i32)((((i32)(idx & 3) << 14) - t) * sign);
           NuMtxSetRotationZ(&m, ang);
-          NuMtxMulR(&m, &m, (numtx_s *)((u8 *)g_unk0095f624 + 0xb8));
+          NuMtxMulR(&m, &m, (numtx_s *)((u8 *)GameCam + 0xb8));
           NuMtxTranslate(&m, &p->pos);
-          NuSpecialDrawAt(&g_unk00960894->lev_objs[g_unk009631cc].special, &m);
+          NuSpecialDrawAt(&WORLD->lev_objs[g_unk009631cc].special, &m);
         }
       }
-      SetLevelLights(g_unk00960894->rtl_set, 1.0f);
+      SetLevelLights(WORLD->rtl_set, 1.0f);
     }
     r = 0;
   }
@@ -346,9 +315,9 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
     vel = &dir;
   }
   HatAddPart params = Default_ADDPART;
-  params.f14 = DAT_008514cc;
-  params.f18 = DAT_008514cc;
-  params.gravity = DAT_00854284;
+  params.f14 = 0.1f;
+  params.f18 = 0.1f;
+  params.gravity = -5.0f;
   params.matrix = mtx;
   params.velocity = vel;
   params.flags = 0x42d2;
@@ -373,7 +342,7 @@ void HatTimerUpdate(GameObject_s *o_) {
     return;
   o->timer = o->timer - FRAMETIME;
   if (o->part != 0)
-    o->part->f100 = DAT_00850fac;
+    o->part->f100 = 5.0f;
   f32 a = AnimListFrame((CHARACTERMODEL_s *)o->model, o->anim, 0);
   f32 b = AnimListFrame((CHARACTERMODEL_s *)o->model, o->anim, 1);
   f32 *p = AnimPlaying((ANIMPACKET_s *)o->packet, o->anim, 1, 0);

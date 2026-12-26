@@ -12,6 +12,7 @@
 #include "area_unk.h"
 #include "gameapi_types.h"
 #include "gizmo_unk.h"
+#include "timer_unk.h"
 
 #include "../batman/players_unk_api.h"
 #include "../batman/powerup_unk_api.h"
@@ -373,12 +374,6 @@ struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
 i32 Missions_PickupsOff(MISSIONSYS_s *ms);
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
-// GLOBAL: LEGOBATMAN 0x0095f624
-extern u8 *GameCam;
 struct Unk633ef0Bits {
   u16 pad : 4;
   u16 drawn : 1;
@@ -424,7 +419,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
   if (pickup == NULL || Missions_PickupsOff(MissionSys)) {
     return;
   }
-  NuFmod(g_unk00a96028, 0.5f);
+  NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
   draw_distance = world->p5220->draw_distance;
   if (VehicleArea != 0 && draw_distance < 100.0) {
     draw_distance = 100.0f;
@@ -451,8 +446,8 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
     if (type->disabled != 0) {
       continue;
     }
-    dx = pickup->position.x - *(f32 *)(GameCam + 0x11c);
-    dz = pickup->position.z - *(f32 *)(GameCam + 0x124);
+    dx = pickup->position.x - *(f32 *)(((u8 *)GameCam) + 0x11c);
+    dz = pickup->position.z - *(f32 *)(((u8 *)GameCam) + 0x124);
     distance_squared = dx * dx + dz * dz;
     if (distance_squared > maximum_distance_squared) {
       continue;
@@ -486,20 +481,21 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
         if (world->lev_objs[type->overlay_model_id].active != 0) {
           NuMtxSetScale((numtx_s *)matrix, (nuvec_s *)&scale);
           NuMtxRotateZInline(
-              matrix,
-              -(i32)(u16)(i32)(NuFmod(g_unk00a96020, 15.0f) / 15.0 * 65536.0));
+              matrix, -(i32)(u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) /
+                                       15.0 * 65536.0));
           NuMtxMulR((numtx_s *)matrix, (numtx_s *)matrix,
-                    (numtx_s *)(GameCam + 0xb8));
+                    (numtx_s *)(((u8 *)GameCam) + 0xb8));
           NuMtxTranslate((numtx_s *)matrix, &pickup->position);
           NuSpecialDrawAt(&world->lev_objs[type->overlay_model_id].special,
                           (numtx_s *)matrix);
         }
         if (world->lev_objs[type->overlay_model_id2].active != 0) {
           NuMtxSetScale((numtx_s *)matrix, (nuvec_s *)&scale);
-          NuMtxRotateZInline(matrix, (u16)(i32)(NuFmod(g_unk00a96020, 15.0f) /
-                                                15.0 * 65536.0));
+          NuMtxRotateZInline(matrix,
+                             (u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) /
+                                        15.0 * 65536.0));
           NuMtxMulR((numtx_s *)matrix, (numtx_s *)matrix,
-                    (numtx_s *)(GameCam + 0xb8));
+                    (numtx_s *)(((u8 *)GameCam) + 0xb8));
           NuMtxTranslate((numtx_s *)matrix, &pickup->position);
           NuSpecialDrawAt(&world->lev_objs[type->overlay_model_id2].special,
                           (numtx_s *)matrix);
@@ -517,7 +513,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
       shadow_position.z = pickup->position.z;
       factor = 1.0f - distance_squared / shadow_distance_squared;
       FUN_007328a0(
-          (f32 *)&shadow_position, type->shadow_radius_x,
+          (nuvec_s *)&shadow_position, type->shadow_radius_x,
           (i32)(factor * ((Unk633ef0Level *)world->current_level)->intensity),
           pickup->rot_x, 0, pickup->rot_z);
     }
@@ -808,7 +804,7 @@ extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00aca8fc
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *g_unk00aca594;
+extern u8 *Game_AreaSave;
 
 extern "C" void NewTerrPlatformsOff(void);
 
@@ -902,8 +898,8 @@ void GizmoPickups_Reset(void *world_ptr, void *unused, void *progress_ptr) {
       }
       if (GizmoPickupSys->type_d != -1 &&
           pickup->type_index == GizmoPickupSys->type_d) {
-        if (SuperStory != 0 || (g_unk00aca594 != NULL &&
-                                (g_unk00aca594[world->i124 * 12 + 7] & 1)))
+        if (SuperStory != 0 || (Game_AreaSave != NULL &&
+                                (Game_AreaSave[world->i124 * 12 + 7] & 1)))
           pickup->state |= 0x100;
       }
     }

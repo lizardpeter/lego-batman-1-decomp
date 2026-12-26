@@ -130,12 +130,8 @@ struct Unk0048acaBoltSys {
 
 // GLOBAL: LEGOBATMAN 0x00962094
 extern Unk0048acaBoltSys *BoltSys;
-// GLOBAL: LEGOBATMAN 0x00851344
-extern const f32 g_unk00851344;
-// GLOBAL: LEGOBATMAN 0x00851108
-extern const f32 g_unk00851108;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 g_unk00aca574;
+extern i32 VehicleArea;
 
 typedef void *(*UnkGizmoBestBoltTargetFn)(GIZMOSET *set, f32 *distance,
                                           nuvec_s *target_position,
@@ -161,7 +157,7 @@ i32 GizmoSys_SetBestBoltTarget(GIZMOSYS_s *system, WORLDINFO_s *world,
   void *best = NULL;
   void *previous = NULL;
   void *target;
-  f32 best_distance = g_unk00851344;
+  f32 best_distance = 1e9f;
   f32 distance;
   nuvec_s best_position;
   nuvec_s best_velocity;
@@ -199,14 +195,14 @@ i32 GizmoSys_SetBestBoltTarget(GIZMOSYS_s *system, WORLDINFO_s *world,
       *(nuvec_s *)(object + 0x1108) = best_position;
       *(nuvec_s *)(object + 0x1114) = best_velocity;
       *(u32 *)(object + 0x130c) |= 0x800;
-      *(void **)(object + 0x1150) = g_unk00aca574 != 0 ? NULL : best;
+      *(void **)(object + 0x1150) = VehicleArea != 0 ? NULL : best;
       return 1;
     }
     if (previous != NULL) {
       *(nuvec_s *)(object + 0x1108) = previous_position;
       *(nuvec_s *)(object + 0x1114) = previous_velocity;
       *(u32 *)(object + 0x130c) |= 0x800;
-      *(void **)(object + 0x1150) = g_unk00aca574 != 0 ? NULL : previous;
+      *(void **)(object + 0x1150) = VehicleArea != 0 ? NULL : previous;
       return 1;
     }
   }
@@ -239,7 +235,7 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
               maximum, bolt, 1, hit_flags) != 0) {
         BoltSys->debris(bolt, points, -1, NULL, 0);
         if (bolt->owner != NULL) {
-          NewRumble(**(nupad_s ***)(bolt->owner + 0x112c), g_unk00851108, 0);
+          NewRumble(**(nupad_s ***)(bolt->owner + 0x112c), 0.6f, 0);
         }
         Bolt_End((bolt_s *)bolt, 1);
         Bolt_PlayHitSfx((bolt_s *)bolt);
@@ -293,7 +289,7 @@ extern u16 g_unk009364c4;
 // GLOBAL: LEGOBATMAN 0x00936548
 extern u16 g_unk00936548;
 // GLOBAL: LEGOBATMAN 0x009ca128
-extern i32 g_unk009ca128[8];
+extern i32 g_fa0[8];
 // GLOBAL: LEGOBATMAN 0x009ca854
 extern i32 g_unk009ca854;
 // GLOBAL: LEGOBATMAN 0x009cf40c
@@ -316,7 +312,7 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
     return 0;
   }
   if (*(i32 *)(((char *)WORLD) + 0x12c) == g_unk009ca854 &&
-      (i32)obstacle == g_unk009ca128[0] && g_unk009cf40c == 0)
+      (i32)obstacle == g_fa0[0] && g_unk009cf40c == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;

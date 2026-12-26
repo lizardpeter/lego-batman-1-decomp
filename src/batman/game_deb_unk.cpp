@@ -34,7 +34,7 @@ extern i32 EDPP_MAX_TYPES;
 // GLOBAL: LEGOBATMAN 0x00a28cb8
 extern debinftype **debtab;
 // GLOBAL: LEGOBATMAN 0x009eaec4
-extern i32 edpp_page_used[8];
+extern "C" i32 edpp_page_used[8];
 
 // from saga legoapi/render/fx/game_deb.cpp
 // FUNCTION: LEGOBATMAN 0x0055fd60
@@ -482,7 +482,7 @@ i32 FUN_005609b0(void) { return freedebchkptrg > 0; }
 // GLOBAL: LEGOBATMAN 0x00a28ce4
 static NUMTL *DebrisGlassCopyMaterial = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ce8
-static i32 DebrisGlassInitialized = 0;
+i32 DebrisGlassInitialized = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ccc
 extern i32 g_unk00a28ccc;
 
@@ -848,10 +848,10 @@ void edanimParticleCreate(NUVEC *position) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009f7a10
-extern i32 g_unk009f7a10[8];
+extern i32 edanim_page_on[8];
 
 // FUNCTION: LEGOBATMAN 0x00560c30
-extern "C" void edanimStopPage(i32 page) { g_unk009f7a10[page] = 0; }
+extern "C" void edanimStopPage(i32 page) { edanim_page_on[page] = 0; }
 
 // GLOBAL: LEGOBATMAN 0x00a28ab8
 extern i32 g_unk00a28ab8[8];
@@ -901,35 +901,35 @@ void EdResetPages(void) {
   g_unk00a28cec = 0;
   g_unk00a28ab8[0] = 0;
   g_unk009f78a0[0] = -1;
-  g_unk009f7a10[0] = 0;
+  edanim_page_on[0] = 0;
   g_unk00a28ab8[1] = 0;
   g_unk009f78a0[1] = -1;
-  g_unk009f7a10[1] = 0;
+  edanim_page_on[1] = 0;
   g_unk00a28ab8[2] = 0;
   g_unk009f78a0[2] = -1;
-  g_unk009f7a10[2] = 0;
+  edanim_page_on[2] = 0;
   g_unk00a28ab8[3] = 0;
   g_unk009f78a0[3] = -1;
-  g_unk009f7a10[3] = 0;
+  edanim_page_on[3] = 0;
   g_unk00a28ab8[4] = 0;
   g_unk009f78a0[4] = -1;
-  g_unk009f7a10[4] = 0;
+  edanim_page_on[4] = 0;
   g_unk00a28ab8[5] = 0;
   g_unk009f78a0[5] = -1;
-  g_unk009f7a10[5] = 0;
+  edanim_page_on[5] = 0;
   g_unk00a28ab8[6] = 0;
   g_unk009f78a0[6] = -1;
-  g_unk009f7a10[6] = 0;
+  edanim_page_on[6] = 0;
   g_unk00a28ab8[7] = 0;
   g_unk009f78a0[7] = -1;
-  g_unk009f7a10[7] = 0;
+  edanim_page_on[7] = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00561500
 extern "C" void edanimStartPage(i32 page) {
   if (g_unk00a28ab8[page] != 0 && g_unk00a0f8cc[page] != 0 &&
-      g_unk009f7a10[page] == 0) {
-    g_unk009f7a10[page] = 1;
+      edanim_page_on[page] == 0) {
+    edanim_page_on[page] = 1;
   }
 }
 

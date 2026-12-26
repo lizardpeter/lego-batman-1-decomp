@@ -289,7 +289,6 @@ extern SCWorldView *WORLD;
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, u8 red, u8 green,
                      u8 blue, f32 scale);
 
-extern const f32 g_unk00851344;
 struct SCFPickup {
   void *gizmo;
   void *position_gizmo;
@@ -327,7 +326,7 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
     }
     return 0;
   }
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   u8 *best_counter = 0;
   u8 *best_pickup = 0;
   for (i32 i = 0; i < (i32)(*(SCFArea **)(world + 0x130))->count; i++) {

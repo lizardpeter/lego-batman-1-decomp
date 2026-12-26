@@ -3,7 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
-typedef struct menu_s {     // size 0xe0
+typedef struct MENU_s {     // size 0xe0
   f32 menu_time;            // 0x00
   f32 time_04;              // 0x04
   i16 selected_column;      // 0x08

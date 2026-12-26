@@ -13,7 +13,7 @@ struct Unk5d6d10Obj;
 struct nuvec_s;
 
 void ResetGameMessages(void);
-void *AddGameMsg(ADDGAMEMSG_s *message);
+struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG_s *message);
 void *AddGameMessage(char *text, nuvec_s *position, f32 scale,
                      nuvec_s *target_position, f32 target_scale, u8 red,
                      u8 green, u8 blue, u32 flags, f32 duration);

@@ -410,7 +410,7 @@ extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00aca594
-extern u8 *g_unk00aca594;
+extern u8 *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00aca81c
 extern i32 g_unk00aca81c;
 // GLOBAL: LEGOBATMAN 0x00aca820
@@ -439,7 +439,7 @@ void MenuDrawExtras(MENU *menu) {
     f32 alpha;
     CHEAT_s *cheat = CheatSystem->cheats[i].cheat;
     if (!CheatUnlocked(i) && CheatSystem->cheats[i].b0f != -1 &&
-        !(g_unk00aca594[CheatSystem->cheats[i].b0f * 12 + 7] & 1)) {
+        !(Game_AreaSave[CheatSystem->cheats[i].b0f * 12 + 7] & 1)) {
       alpha = 0.5f;
       NuStrCpy(text, g_unk00a9586c ? TTab[*g_unk00a9586c] : "Power Brick");
       NuSPrintf(number, " %i: ",

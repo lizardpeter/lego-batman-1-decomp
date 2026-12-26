@@ -36,6 +36,7 @@ void Unk_InlineUser_00485150(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 // GizBombGen_RegisterGizmo 0x485e90); callbacks named by their
 // RegisterGizmo slot.
 
+#include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
@@ -84,17 +85,12 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 
-typedef struct GAMEANIMOBJ_s {
-  u8 pad0[0x24];
-  i16 *data; // 0x24
-} GAMEANIMOBJ;
-
 // FUNCTION: LEGOBATMAN 0x00485180
 static void Gizbombgen_ReadAnimSetData(void *obj_ptr, u8 version) {
   GAMEANIMOBJ *obj = (GAMEANIMOBJ *)obj_ptr;
   if (obj != NULL) {
     i16 dummy;
-    i16 *data = obj->data;
+    i16 *data = (i16 *)obj->object_data;
     if (data == NULL)
       data = &dummy;
     if (version > 1)
@@ -264,19 +260,6 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009c6234
 extern void *BombGenerator_PlayerBomb[2];
 
-typedef struct GAMEANIMOBJLINK_s {
-  struct GAMEANIMOBJLINK_s *next; // 0x00
-  nuhspecial_s special;           // 0x04
-  u8 pad10[0x24 - 0x10];
-  i16 *data; // 0x24
-} GAMEANIMOBJLINK;
-
-struct GAMEANIMSET_s {
-  u8 pad0[0x18];
-  i32 state; // 0x18
-  u8 pad1c[0x24 - 0x1c];
-  GAMEANIMOBJLINK *objects; // 0x24
-};
 struct DynPathInfo;
 struct DynGroup;
 struct nugspline_s;
@@ -362,9 +345,9 @@ static void FUN_00485540(GIZBOMBGENSYS *system, GIZBOMBGENPROGRESS *progress) {
 
 static __forceinline void Unk_SetAnimSetVisibility(GAMEANIMSET_s *set,
                                                    i32 visible) {
-  GAMEANIMOBJLINK *obj;
+  GAMEANIMOBJ *obj;
   for (obj = set->objects; obj != NULL; obj = obj->next) {
-    if (visible || !(*obj->data & 1))
+    if (visible || !(*(i16 *)obj->object_data & 1))
       NuSpecialSetVisibility(&obj->special, visible);
   }
 }

@@ -44,8 +44,6 @@ void IconSlideMenu::InitializeLevel(WORLDINFO_s *world, i32 n, numtl_s *icon) {
 }
 
 extern const f64 g_unk00851130;
-extern const f64 g_unk00851088;
-extern const f32 g_unk00859ad4;
 extern f32 g_unk00945a0c;
 extern f32 g_unk00945a08;
 f32 SeekValF(f32 current, f32 target, f32 step);
@@ -61,7 +59,7 @@ f32 SeekValF(f32 current, f32 target, f32 step);
 // FUNCTION: LEGOBATMAN 0x00511b40
 void IconSlideMenu::Update(f32 dt) {
   for (i32 i = 0; i < count; i++) {
-    sizes[i] = SeekValF(sizes[i], i == selected ? g_unk00859ad4 : g_unk00945924,
+    sizes[i] = SeekValF(sizes[i], i == selected ? 1.6f : g_unk00945924,
                         UNK00511B40_RATE(dt * g_unk00945a0c, g_unk00945a0c));
   }
   switch (mode) {
@@ -80,7 +78,7 @@ void IconSlideMenu::Update(f32 dt) {
     break;
   case 2:
     f1c = 5.0 * dt + f1c;
-    f1c = g_unk00851088 < f1c ? 1.0f : f1c;
+    f1c = 1.0 < f1c ? 1.0f : f1c;
     if (f1c == 1.0f && f8 <= 0.001f)
       mode = 0;
     target_alpha = 0.0f;

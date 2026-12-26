@@ -187,7 +187,7 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
       object->reset_velocity = v000;
       object->velocity = object->reset_velocity;
       InitSurfaceInfo((GameObject_s *)object);
-      SetObjOnSurface((Unk5f8e80View *)object, 0);
+      SetObjOnSurface((GameObject_s *)object, 0);
     }
     LightGameObject((LgoObj *)object, WORLD->rtl_set);
     return object;
@@ -217,7 +217,7 @@ GameObject_s *FUN_0042d1c0(u32 idx, void *arg) {
     if (obj == 0) {
       return 0;
     }
-    InitCreature((char *)obj, idx, (i32)arg);
+    InitCreature((GameObject_s *)obj, idx, (i32)arg);
     return obj;
   }
   return 0;
@@ -412,9 +412,9 @@ void Players_Init() {
       if (object == 0) {
         continue;
       }
-      InitCreature((char *)object, id, 1);
+      InitCreature((GameObject_s *)object, id, 1);
       FUN_004b8eb0((GameObject_s *)object);
-      FUN_004d9290((Unk4d9290 *)object);
+      FUN_004d9290((GameObject_s *)object);
       PLAYER(PLAYERCOUNT) = object;
       object->batarang = g_unk00ab37a0[PLAYERCOUNT];
       PLAYER(PLAYERCOUNT)->player_index = (i8)PLAYERCOUNT;
@@ -564,7 +564,7 @@ void InitAICreatures(AISYS_s *system_) {
       if (object == 0) {
         continue;
       }
-      InitCreature((char *)object, type, 1);
+      InitCreature((GameObject_s *)object, type, 1);
       object->flags1f8 |= 0x400;
       object->flags1fc &= ~0x1000;
       if (WORLD->area != 0 && (WORLD->area->flags & 0x8000) != 0) {
@@ -644,7 +644,6 @@ struct Unk42de40 {
 extern f32 FRAMETIME;
 extern Unk42de40 *Player[8];
 extern Unk42de40 *g_unk00ab3964;
-extern const f32 g_unk00852304;
 
 struct Unk42ddb0Fl {
   u32 f0;
@@ -710,7 +709,7 @@ void DropInOutCode(Unk42de40 *o) {
       }
       o->type = 0xff;
       if (!(o->fl->flags & 0x2000)) {
-        o->f6c = g_unk00852304;
+        o->f6c = -0.1f;
         o->f24d = 0;
       }
     }
@@ -802,7 +801,7 @@ extern i32 g_unk00936b74;
 // GLOBAL: LEGOBATMAN 0x00936b78
 extern i32 g_unk00936b78;
 // GLOBAL: LEGOBATMAN 0x00ad1178
-extern i32 g_unk00ad1178;
+extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00966620
@@ -815,7 +814,7 @@ i32 NuCameraClipTestSphere(nuvec_s *v, f32 r, numtx_s *m);
 i32 FUN_0042e010(Unk0042Obj *object) {
   if (FreePlay != 0 && g_unk00936b74 >= 2 &&
       (VehicleArea == 0 || g_unk00ab0938 == 0) &&
-      (g_unk00ad1178 != 0 || g_unk00936b78 != 0) && object->takeover == 0 &&
+      (Arcade != 0 || g_unk00936b78 != 0) && object->takeover == 0 &&
       (CInfo[object->context].flags & 0x8000) == 0 && object->context != 0x2b &&
       object->draw_result == 0 && (object->tag_flags & 2) == 0) {
     nuvec_s position = ((Unk0042Obj *)player)->last_safe_position;
@@ -826,17 +825,17 @@ i32 FUN_0042e010(Unk0042Obj *object) {
     }
     if (NuCameraClipTestSphere(&position, object->radius, &numtx_identity) ==
         0) {
-      ResetPlayerMoves((char *)object);
+      ResetPlayerMoves((GameObject_s *)object);
       Player_ClearContext((GameObject_s *)object, 1);
       Player_ResetContexts((GameObject_s *)object);
       object->start_position = position;
       object->position = position;
       object->velocity = v000;
       object->angle = ((Unk0042Obj *)player)->angle;
-      ResetPlayerMoves((char *)object);
+      ResetPlayerMoves((GameObject_s *)object);
       object->respawn_timer = 0.0f;
       InitSurfaceInfo((GameObject_s *)object);
-      SetObjOnSurface((Unk5f8e80View *)object, 1);
+      SetObjOnSurface((GameObject_s *)object, 1);
       GameObjectOrigin((GameObject_s *)object);
       AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, g_unk00966620,
                     &object->collision_position);
@@ -874,9 +873,9 @@ struct Unk42e280Obj {
 };
 extern Unk42e280Obj *g_unk00ab3960[8];
 extern Unk42e280Slot g_unk00ab3660[8];
-extern u8 g_unk00aca818[2];
+extern u8 HubMissionActive0[2];
 extern i32 g_unk00ab0938;
-extern void *g_unk0095f624;
+extern void *GameCam;
 
 // FUNCTION: LEGOBATMAN 0x0042e280
 void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
@@ -890,7 +889,7 @@ void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
     i32 a = o->f1306;
     i32 b = o->f1304;
     i32 c = o->f1308;
-    ReleaseEat((Unk4bf8c0Obj *)o);
+    ReleaseEat((GameObject_s *)o);
     if (VehicleArea != 0 && g_unk00ab0938 != 0) {
       FUN_0041db30((GameObject_s *)o, o->f54);
       o->f1306 = a;
@@ -909,15 +908,15 @@ void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
     }
     o->f1278 = 0.0f;
     if (VehicleArea != 0 && g_unk00ab0938 != 0) {
-      GameCam_Blend((GAMECAMERA_s *)g_unk0095f624, 0.5f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
     } else {
-      GameCam_Blend((GAMECAMERA_s *)g_unk0095f624, 1.0f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)GameCam, 1.0f, 0.0f, 1);
     }
     if (resume != 0) {
       ResumeGame(1);
     }
     if (Unk_00499190() != 0) {
-      g_unk00aca818[player] = 0;
+      HubMissionActive0[player] = 0;
     }
   }
 }
@@ -980,13 +979,13 @@ struct Unk42def0Fl148 {
   u32 flags148;
 };
 #include "../gameapi/timer_unk.h"
-struct menu_s;
+struct MENU_s;
 struct Unk486120View;
 struct Obj0040f450;
 // GLOBAL: LEGOBATMAN 0x009cae58
 extern i32 g_unk009cae58;
 // GLOBAL: LEGOBATMAN 0x00ab093c
-extern i32 g_unk00ab093c;
+extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x009c600c
 extern f32 drop_back_in_timer;
 // GLOBAL: LEGOBATMAN 0x00936c58
@@ -1047,7 +1046,7 @@ i32 PlayersDropInOut() {
     return 0;
   }
   menu = GetMenuID();
-  if (g_unk00ab093c == 0 && menu == -1 && drop_back_in_timer > 0.0f) {
+  if (Paused == 0 && menu == -1 && drop_back_in_timer > 0.0f) {
     drop_back_in_timer -= FRAMETIME;
     if (drop_back_in_timer < 0.0f) {
       drop_back_in_timer = 0.0f;
@@ -1146,7 +1145,7 @@ i32 PlayersDropInOut() {
     if (input_join) {
       NuPadMapPlayerToPort(index, port);
     }
-    if (g_unk00ab093c != 0 || menu != -1 || (object->b1fc & 0x80)) {
+    if (Paused != 0 || menu != -1 || (object->b1fc & 0x80)) {
       continue;
     }
     join = g_unk00aca574 != 0 && g_unk00ab0938 != 0 && object->context != 0x24;
@@ -1197,13 +1196,13 @@ i32 PlayersDropInOut() {
       ResetTimer(&g_unk00a9600c, 0.0f);
       changed = 1;
       SetHitPoints((GameObject_s *)object, g_unk00ab3660[index].b0);
-      FUN_00486120((Unk486120View *)object);
-      FUN_0040f450((Obj0040f450 *)object);
+      FUN_00486120((GameObject_s *)object);
+      FUN_0040f450((GameObject_s *)object);
       object->flags1410 &= 0xfe7fffff;
       object->f13fc = 0.0f;
       object->f1400 = 0.0f;
       if (MiniCutCam != 2 && (g_unk00aca574 == 0 || g_unk00ab0938 == 0)) {
-        GameCam_Blend((GAMECAMERA_s *)g_unk0095f624, 1.0f, 0.0f, 1);
+        GameCam_Blend((GAMECAMERA_s *)GameCam, 1.0f, 0.0f, 1);
       }
       if (g_unk00aca574 != 0 && g_unk00ab0938 != 0 && object->context != 0x24) {
         FUN_0042ddb0((Unk42ddb0 *)object);

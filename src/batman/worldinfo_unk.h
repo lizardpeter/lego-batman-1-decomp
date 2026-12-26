@@ -203,15 +203,17 @@ struct WORLDINFO_s {
   u8 pad528c[0x52f8 - 0x528c];
   struct PLUGSYS_s *plug_sys;     // 0x52f8
   struct PUZZLESYS_s *puzzle_sys; // 0x52fc
-  u8 pad5300[0x53c8 - 0x5300];    // WorldInfo[] stride is 0x53c8
+  u8 pad5300[0x53b0 - 0x5300];
+  void *shop;                  // 0x53b0, shop_unk.cpp
+  u8 pad53b4[0x53c8 - 0x53b4]; // WorldInfo[] stride is 0x53c8
 };
 
 // GLOBAL: LEGOBATMAN 0x00960894
-extern WORLDINFO_s *g_unk00960894;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095f624
-extern GAMECAMERA_s *g_unk0095f624;
+extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095eb8c
-extern i32 g_unk0095eb8c; // language
+extern i32 Text_Language; // language
 // GLOBAL: LEGOBATMAN 0x00a96070
 extern i32 g_unk00a96070;
 

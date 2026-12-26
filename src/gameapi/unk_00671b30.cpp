@@ -1001,15 +1001,15 @@ i32 Unk672310View::GetCharacterIcon(i32 x) {
   return g_unk009631b8;
 }
 
-extern f32 g_unk00969630[16];
-
 struct Mtx00672f60 {
   f32 m[16];
   void FUN_00672f60();
 };
 
 // FUNCTION: LEGOBATMAN 0x00672f60
-void Mtx00672f60::FUN_00672f60() { MtxCopy_00671d10(m, g_unk00969630); }
+void Mtx00672f60::FUN_00672f60() {
+  MtxCopy_00671d10(m, ((f32 *)&vumtx_identity));
+}
 
 // GLOBAL: LEGOBATMAN 0x00acaea4
 extern i32 g_unk00acaea4[];
@@ -1223,7 +1223,6 @@ void Cls00673370::Fn() {
 
 extern f32 g_unk00968670[3];
 extern char *g_unk00968568[];
-extern f32 g_unk00969630[16];
 extern char *WORLD;
 #include "../nu2api/nu3d/nuhspecial.h"
 typedef struct numtx_s numtx_s;
@@ -1269,7 +1268,7 @@ void CustomiserInternal::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type,
     NuSPrintf(name, g_unk00968568[type]);
   }
   if (NuSpecialFind(*(nugscn_s **)(WORLD + 0x52ec), &h, name, 1) != 0) {
-    MtxCopy_00671d10(m1, g_unk00969630);
+    MtxCopy_00671d10(m1, ((f32 *)&vumtx_identity));
     m1[0] = scale;
     m1[5] = scale;
     m1[10] = scale;
@@ -1296,7 +1295,7 @@ extern f32 g_unk00943808;
 extern f32 g_unk00943810;
 extern char *g_unk00936e70;
 extern i32 g_unk009631a8;
-extern i32 g_unk00ad6974;
+extern i32 menu_flash;
 extern char *g_unk00960894;
 
 // FUNCTION: LEGOBATMAN 0x00673610
@@ -1348,7 +1347,7 @@ void CustomiserInternal::MenuDrawNames() {
         i32 ci = pl != 0 ? rev - 1 : 12 - rev;
         c[0] = ((char *)Unk_0060ff90(pl, 0))[0x18 + ci];
         if (ci == f2c[pl]) {
-          u32 sh = g_unk00ad6974 != 0 ? 0xff - 0x40 : 0xff;
+          u32 sh = menu_flash != 0 ? 0xff - 0x40 : 0xff;
           SmartTextEx(g_unk00936e6c, cx, sy + 0.075f, 1.0f, sc, sc, sc, align,
                       sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
           SmartTextEx(g_unk00936e70, cx, sy - 0.075f, 1.0f, sc, sc, sc, align,
@@ -1796,7 +1795,8 @@ void Cls00674610::Fn(i32 a) {
   *(nuvec_s *)((Pl00674610 *)Player[idx])->vel = *(nuvec_s *)g_unk00968670;
   fc0[idx] = 1;
   u16 anim = *(u16 *)(p4 + 0xc2 + a * 0x48);
-  ResetAnimPacket((ANIMPACKET_s *)((Pl00674610 *)Player[idx])->anim, (i16)anim);
+  ResetAnimPacket((ANIMPACKET_s *)(((Pl00674610 *)Player[idx])->anim),
+                  (i16)anim);
   ((Pl00674610 *)Player[idx])->f9d0 = anim;
   ((Pl00674610 *)Player[idx])->f98c = AnimDuration(
       ((Pl00674610 *)Player[idx])->f15b0, (i16)anim, 0.0f, 0.0f, 1);

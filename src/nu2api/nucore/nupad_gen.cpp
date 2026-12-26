@@ -3813,7 +3813,7 @@ int nuapi_min_delay = 20;
 // GLOBAL: LEGOBATMAN 0x00af6500
 f32 elapsedShaderTimeAPI;
 // GLOBAL: LEGOBATMAN 0x029f3ee4
-extern f32 g_unk029f3ee4;
+extern f32 nu2api_paused;
 
 static inline void NuTimeGetChecked(NUTIME *t) {
   NuTimeGetTicksPS(&t->low, (u32 *)&t->high);
@@ -3903,7 +3903,7 @@ f32 NuFrameEnd(void) {
   }
   nuapi.nuframe_begin_cnt--;
   nuapi.disable_os_menu_freeze = 0;
-  if (g_unk029f3ee4 == 0.0f)
+  if (nu2api_paused == 0.0f)
     nuapi.unk4c += nuapi.frametime;
   NuScreenDump();
   nuspecial_shadow_manager.Reset();
@@ -6196,7 +6196,7 @@ void *NuMemFileUnk006db2d0(int file) {
 // GLOBAL: LEGOBATMAN 0x00b03938
 i32 g_unk00b03938;
 // GLOBAL: LEGOBATMAN 0x009d5844
-extern volatile i32 g_unk009d5844;
+extern volatile i32 nuapi_forced_frame_time;
 
 // FUNCTION: LEGOBATMAN 0x006db310
 void NuFrameLimitUnk006db310(void) {
@@ -6223,9 +6223,9 @@ void NuFrameLimitUnk006db310(void) {
   }
   base = 1.0f / nuapi.fps;
   per = base * frames;
-  if (g_unk00b03938 == 0 || g_unk009d5844 - nuapi.unk50 < frames) {
-    if (g_unk009d5844 - nuapi.unk50 < frames) {
-      while (g_unk009d5844 - nuapi.unk50 < frames) {
+  if (g_unk00b03938 == 0 || nuapi_forced_frame_time - nuapi.unk50 < frames) {
+    if (nuapi_forced_frame_time - nuapi.unk50 < frames) {
+      while (nuapi_forced_frame_time - nuapi.unk50 < frames) {
       }
     }
   } else {
@@ -6240,7 +6240,7 @@ void NuFrameLimitUnk006db310(void) {
       }
     }
   }
-  nuapi.unk50 = g_unk009d5844;
+  nuapi.unk50 = nuapi_forced_frame_time;
 }
 
 typedef struct rdpictxt_s {

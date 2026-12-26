@@ -33,8 +33,6 @@
 
 struct EdClass;
 struct numtx_s;
-// GLOBAL: LEGOBATMAN 0x00969630
-extern f32 g_unk00969630[16];
 
 // LB1 view of the editor object-class interface (saga EdClassInterface).
 class EdClassInterface {
@@ -778,7 +776,7 @@ void SpecialObject::GetCurrentPosition(VuVec *out) const {
 
 // FUNCTION: LEGOBATMAN 0x00799ff0
 void SpecialObject::SetCurrentPosition(const VuVec *position) {
-  NuSpecialSetDrawPos((SetPosSpecial *)&special, (f32 *)position);
+  NuSpecialSetDrawPos((SetPosSpecial *)&special, (nuvec_s *)position);
 }
 
 // FUNCTION: LEGOBATMAN 0x0079a010
@@ -2744,7 +2742,9 @@ struct Unk_0079c5f0_Mtx {
 };
 
 // FUNCTION: LEGOBATMAN 0x0079c5f0
-void Unk_0079c5f0_Mtx::SetIdentity() { NuMtxCopyInline(m, g_unk00969630); }
+void Unk_0079c5f0_Mtx::SetIdentity() {
+  NuMtxCopyInline(m, ((f32 *)&vumtx_identity));
+}
 
 // FUNCTION: LEGOBATMAN 0x0079c600
 EdInputStreamUnk::EdInputStreamUnk(MemoryBuffer *buffer,
@@ -2887,7 +2887,7 @@ struct Unk_0079c7f0_s {
 Unk_0079c7f0_s::Unk_0079c7f0_s() {
   vtable = g_unk0090af44;
   unk_04 = 0;
-  led_file = g_Placeable_CurrentLedFile;
+  led_file = Placeable_CurrentLedFile;
   unk_08[0] = 0;
   unk_08[1] = 0;
   unk_08[2] = 0;
@@ -2952,12 +2952,12 @@ void Placeable::SetName(const char *value) { name.Assign(value); }
 
 // FUNCTION: LEGOBATMAN 0x0079c950
 void Placeable::GetInitialTransform(VuMtx *out) const {
-  NuMtxCopyInline((f32 *)out, g_unk00969630);
+  NuMtxCopyInline((f32 *)out, ((f32 *)&vumtx_identity));
 }
 
 // FUNCTION: LEGOBATMAN 0x0079c970
 void Placeable::GetCurrentTransform(VuMtx *out) const {
-  NuMtxCopyInline((f32 *)out, g_unk00969630);
+  NuMtxCopyInline((f32 *)out, ((f32 *)&vumtx_identity));
 }
 
 // SYNTHETIC: LEGOBATMAN 0x0079c990 Placeable::`scalar deleting destructor'
@@ -3058,7 +3058,7 @@ struct Unk_0079ca40_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x0079ca40
-Unk_0079ca40_s::Unk_0079ca40_s() { led_file = (i8)g_Placeable_CurrentLedFile; }
+Unk_0079ca40_s::Unk_0079ca40_s() { led_file = (i8)Placeable_CurrentLedFile; }
 
 struct Unk_0079ca60_s {
   i32 field_00; // 0x0

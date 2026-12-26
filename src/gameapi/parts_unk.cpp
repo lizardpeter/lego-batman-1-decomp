@@ -70,7 +70,7 @@ typedef struct edpp_particle_s { // size 0x58
 
 void DebrisSetRoomID(i32, struct NUGSCN_s *);
 
-extern struct NUGSCN_s *EdppPageScenes[8];
+extern "C" struct NUGSCN_s *EdppPageScenes[8];
 
 void DebrisReflectionOrientation(i32, i16, i16, f32, f32);
 
@@ -98,7 +98,7 @@ extern i32 edanim_sound_type;
 void AddRotatedDebrisEffect(i32 *handle, i32 effect, f32 x, f32 y, f32 z,
                             i16 rotation_x, i16 rotation_y) {
   AddDebrisEffect(handle, effect, x, y, z);
-  SfxResetEntryMtx3(*handle, rotation_x, rotation_y, 0);
+  DebrisEmitterOrientation(*handle, rotation_x, rotation_y, 0);
 }
 
 struct Unk57faSlot {
@@ -518,7 +518,7 @@ void DebrisDraw(i32 unused, i32 pass) {
           drawn = 1;
           NuMtxTranslate(&matrix, &position);
           if (pass == 4) {
-            NuMtxMulVU0(&matrix, &matrix, (numtx_s *)NuCameraGetAxes2());
+            NuMtxMulVU0(&matrix, &matrix, NuCameraGetMtx());
             render_time = debris_render_panel_time;
             effect->last_render_time = panelglobaltime;
           } else {
@@ -1057,7 +1057,7 @@ i32 DebrisPreCheckCollisions(void *position, f32 radius) {
   return numspherecolldata + numtoruscolldata;
 }
 
-i32 g_unk00a28ce8;
+i32 DebrisGlassInitialized;
 i32 g_unk00a28ccc;
 i32 g_unk0095da8c = -1;
 extern i32 g_unk00a0f9c4;
@@ -1065,8 +1065,8 @@ void NuRndrEndScene(void);
 
 // FUNCTION: LEGOBATMAN 0x0057f370
 void FUN_0057f370(i32 flicker) {
-  if (g_unk00a28ce8 != 0) {
-    int h = NuTexReserve(NuTexUnk006e6220(g_unk00a28ccc, 0));
+  if (DebrisGlassInitialized != 0) {
+    int h = NuTexUnk006e6230(NuTexUnk006e6220(g_unk00a28ccc, 0));
     g_unk0095da8c = h;
     // Both arms are the same call: only a branch here keeps the argument pops
     // above apart from this call's.
@@ -1086,8 +1086,8 @@ void FUN_0057f370(i32 flicker) {
 
 // FUNCTION: LEGOBATMAN 0x0057f3e0
 void FUN_0057f3e0(void) {
-  if (g_unk00a28ce8 != 0) {
-    int h = NuTexReserve(NuTexUnk006e6220(g_unk00a28ccc, 0));
+  if (DebrisGlassInitialized != 0) {
+    int h = NuTexUnk006e6230(NuTexUnk006e6220(g_unk00a28ccc, 0));
     g_unk0095da8c = h;
     FUN_00713aa0(1, 2, 1);
     if (g_unk00a0f9c4 > 0) {
@@ -1368,7 +1368,7 @@ struct RiaScene;
 extern "C" void PlatInstBounce(i32 index, f32 impulse, f32 spring, f32 damping);
 extern i32 edanim_params_used;
 extern i32 edanim_next_param;
-extern RiaScene *edbits_base_scene;
+extern void *unk_00a28d00;
 extern i32 edbits_anim_page;
 extern RiaScene *edanim_page_scene[8];
 
@@ -1604,7 +1604,8 @@ i32 edanimParamCreate(i32 instance_id) {
   if (found != 0) {
     AnimParams[edanim_next_param].instance_id = instance_id;
     AnimParams[edanim_next_param].effect_count = 0;
-    NuGScnGetSpecial((PortalRefOut *)&special, edbits_base_scene, instance_id);
+    NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)unk_00a28d00,
+                     instance_id);
     AnimParams[edanim_next_param].platform_id =
         FindPlatInst(NuSpecialGetInstanceix(&special));
     AnimParams[edanim_next_param].bounce_impulse = 0.0f;
@@ -1620,7 +1621,7 @@ i32 edanimParamCreate(i32 instance_id) {
     edanim_page_used[edbits_anim_page] = 1;
     edanim_page_on[edbits_anim_page] = 1;
     if (!edanim_page_scene[edbits_anim_page]) {
-      edanim_page_scene[edbits_anim_page] = edbits_base_scene;
+      edanim_page_scene[edbits_anim_page] = (RiaScene *)unk_00a28d00;
     }
     index = edanim_next_param++;
     ++edanim_params_used;
@@ -2137,7 +2138,7 @@ extern "C" char EdFileReadChar(void);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 void FileLoadSingleEffectType(DEBRIS_INFO *destination, i32 version,
                               i8 category);
-extern i32 edpp_page_used[8];
+extern "C" i32 edpp_page_used[8];
 extern i32 edpp_instances_used;
 extern i32 EDPP_MAX_TYPES;
 // GLOBAL: LEGOBATMAN 0x00a2954c
@@ -2391,9 +2392,9 @@ void FUN_005813b0(void) {
                     edpp_ptls[i].position.z);
     if (edpp_ptls[i].instance_id != -1) {
       debkeydata[edpp_ptls[i].instance_id].runtime_created = 0;
-      SfxResetEntryMtx(edpp_ptls[i].instance_id, edpp_ptls[i].rotation_z,
-                       edpp_ptls[i].rotation_y);
-      SfxResetEntryMtx3(
+      DebrisOrientation(edpp_ptls[i].instance_id, edpp_ptls[i].rotation_z,
+                        edpp_ptls[i].rotation_y);
+      DebrisEmitterOrientation(
           edpp_ptls[i].instance_id, edpp_ptls[i].emitter_rotation_z,
           edpp_ptls[i].emitter_rotation_y, edpp_ptls[i].emitter_rotation_x);
       DebrisStartOffsetEx(&debkeydata[edpp_ptls[i].instance_id],
@@ -2404,9 +2405,9 @@ void FUN_005813b0(void) {
           edpp_ptls[i].instance_id, edpp_ptls[i].reflection_rotation_z,
           edpp_ptls[i].reflection_rotation_y, edpp_ptls[i].reflection_offset,
           edpp_ptls[i].reflection_bounce);
-      SfxSetEntryMtx(edpp_ptls[i].instance_id, edpp_ptls[i].facing_mode,
-                     edpp_ptls[i].facing_rotation_x,
-                     edpp_ptls[i].facing_rotation_y);
+      DebrisSetFacing(edpp_ptls[i].instance_id, edpp_ptls[i].facing_mode,
+                      edpp_ptls[i].facing_rotation_x,
+                      edpp_ptls[i].facing_rotation_y);
       if (edpp_ptls[i].instance_id != -1) {
         debkeydata[edpp_ptls[i].instance_id].render_group =
             edpp_ptls[i].render_group;
@@ -2433,9 +2434,9 @@ void edppStartSingleEffect(i32 index) {
     return;
   }
   debkeydata[edpp_ptls[index].instance_id].runtime_created = 0;
-  SfxResetEntryMtx(edpp_ptls[index].instance_id, edpp_ptls[index].rotation_z,
-                   edpp_ptls[index].rotation_y);
-  SfxResetEntryMtx3(
+  DebrisOrientation(edpp_ptls[index].instance_id, edpp_ptls[index].rotation_z,
+                    edpp_ptls[index].rotation_y);
+  DebrisEmitterOrientation(
       edpp_ptls[index].instance_id, edpp_ptls[index].emitter_rotation_z,
       edpp_ptls[index].emitter_rotation_y, edpp_ptls[index].emitter_rotation_x);
   DebrisStartOffsetEx(&debkeydata[edpp_ptls[index].instance_id],
@@ -2447,9 +2448,9 @@ void edppStartSingleEffect(i32 index) {
       edpp_ptls[index].instance_id, edpp_ptls[index].reflection_rotation_z,
       edpp_ptls[index].reflection_rotation_y,
       edpp_ptls[index].reflection_offset, edpp_ptls[index].reflection_bounce);
-  SfxSetEntryMtx(edpp_ptls[index].instance_id, edpp_ptls[index].facing_mode,
-                 edpp_ptls[index].facing_rotation_x,
-                 edpp_ptls[index].facing_rotation_y);
+  DebrisSetFacing(edpp_ptls[index].instance_id, edpp_ptls[index].facing_mode,
+                  edpp_ptls[index].facing_rotation_x,
+                  edpp_ptls[index].facing_rotation_y);
   if (edpp_ptls[index].instance_id != -1) {
     debkeydata[edpp_ptls[index].instance_id].render_group =
         edpp_ptls[index].render_group;
@@ -2643,7 +2644,7 @@ struct PageFreeKey {
   i16 effect_index;
   char pad184[0x330 - 0x184];
 };
-extern i32 edpp_page_used[8];
+extern "C" i32 edpp_page_used[8];
 extern i32 g_unk00a28cb4;
 extern PageFreeEff **g_pf_debtab;
 extern PageFreeLock *g_pf_lock;
@@ -3287,9 +3288,9 @@ static inline SyTrackSlot *SyScanTerrId(void *id) {
 // GLOBAL: LEGOBATMAN 0x0095df74
 static f32 TerConTol = 0.1f;
 // GLOBAL: LEGOBATMAN 0x009f7a58
-extern NUMTX tertempmat;
+extern "C" NUMTX tertempmat;
 // GLOBAL: LEGOBATMAN 0x009e956c
-extern nuvec4_s tertempvec4;
+extern "C" nuvec4_s tertempvec4;
 
 extern "C" void FullDeflect(NUVEC *normal, NUVEC *movement, NUVEC *result);
 extern "C" i32 FullDeflectTest(NUVEC *normal, NUVEC *movement, NUVEC *result);

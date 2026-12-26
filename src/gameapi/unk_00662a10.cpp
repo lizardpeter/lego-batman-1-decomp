@@ -27,6 +27,7 @@ void Unk_InlineUser_00662a10(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
+#include "gameanim_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -76,7 +77,6 @@ void GizSpecial_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr,
 }
 
 i32 NuStrNCat(char *dst, const char *src, i32 n);
-extern f32 g_unk00851344;
 
 // FUNCTION: LEGOBATMAN 0x00662ac0
 GIZMO_s *createGizSpecial(void *unused, char *name) {
@@ -98,7 +98,7 @@ GIZMO_s *createGizSpecial(void *unused, char *name) {
         GIZSPECIAL *entry =
             &world->giz_special_sys->specials[world->giz_special_sys->count];
         GameAnimSet_AddObject((GAMEANIMSET_s *)entry->anim_set, &special, 1.0f,
-                              g_unk00851344, 0, 1);
+                              1e9f, 0, 1);
         world->giz_special_sys->count++;
         NuStrCpy(entry->name, gizSpec_prefix);
         NuStrNCat(entry->name, name, 0x20 - NuStrLen(gizSpec_prefix));
@@ -132,31 +132,15 @@ char *GizSpecial_GetGizmoName(GIZMO *gizmo) {
   return NULL;
 }
 
-typedef struct GAMEANIMSETSPECIAL_s {
-  u8 pad0[4];
-  nuhspecial_s special; // 0x04
-} GAMEANIMSETSPECIAL;
-
-typedef struct GAMEANIMSET_s {
-  u8 pad0[8];
-  u8 loaded; // 0x08
-  u8 pad9;
-  u8 flags; // 0x0a
-  u8 padb[0x18 - 0xb];
-  i32 state; // 0x18
-  u8 pad1c[0x24 - 0x1c];
-  GAMEANIMSETSPECIAL *anim; // 0x24
-} GAMEANIMSET;
-
 // FUNCTION: LEGOBATMAN 0x00662ca0
 i32 GizSpecial_GetOutput(GIZMO *gizmo, i32 output, i32 query) {
   if (gizmo != NULL) {
     GIZSPECIAL *special = (GIZSPECIAL *)gizmo->object;
     if (special != NULL) {
       GAMEANIMSET *set = (GAMEANIMSET *)special->anim_set;
-      if (set->loaded && NuSpecialExistsFn(&set->anim->special) &&
+      if (set->object_count && NuSpecialExistsFn(&set->objects->special) &&
           (special->is_active || query != 0)) {
-        if (!(((GAMEANIMSET *)special->anim_set)->flags & 4))
+        if (!(((GAMEANIMSET *)special->anim_set)->flags_low & 4))
           GameAnimSet_EvaluateState((GAMEANIMSET *)special->anim_set);
         switch (output) {
         case 0:
@@ -233,10 +217,11 @@ void GizSpecial_SetVisibility(GIZMO *gizmo, i32 visibility) {
 nuvec_s *GizSpecial_GetPos(GIZMO *gizmo) {
   if (gizmo != NULL) {
     GIZSPECIAL *special = (GIZSPECIAL *)gizmo->object;
-    if (special != NULL && ((GAMEANIMSET *)special->anim_set)->loaded &&
-        NuSpecialExistsFn(&((GAMEANIMSET *)special->anim_set)->anim->special))
+    if (special != NULL && ((GAMEANIMSET *)special->anim_set)->object_count &&
+        NuSpecialExistsFn(
+            &((GAMEANIMSET *)special->anim_set)->objects->special))
       return NuSpecialGetPos(
-          &((GAMEANIMSET *)special->anim_set)->anim->special);
+          &((GAMEANIMSET *)special->anim_set)->objects->special);
     return NULL;
   }
   return NULL;

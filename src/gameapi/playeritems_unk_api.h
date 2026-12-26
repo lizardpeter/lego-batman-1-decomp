@@ -39,7 +39,7 @@ u8 *PlayerItemType_FindFromSpecial(nuhspecial_s *special);
 i16 PlayerItemType_FindIXFromName(char *name);
 PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
 void PlayerItem_ReleaseBlowup(u32 *id, u32 flag);
-i64 GetUnk5f10f0(Unk5f10f0View *p);
+i64 GetUnk5f10f0(GameObject_s *p);
 u64 PlayerItems_GetAllCarriedItemFlags(GameObject_s *object);
 i32 PlayerItems_DontPickUpItemType(GameObject_s *obj, PLAYERITEMTYPE_s *type);
 Unk5f1330Mid *PlayerItems_CurrentItem(Unk5f1330Obj *p);

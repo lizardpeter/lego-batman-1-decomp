@@ -42,7 +42,7 @@ void FUN_0072d530(ANI3_BUFFER *buffer, ani3_playheader_s *anim, f32 frame,
                   ANI3_JOINT *out);
 void FUN_0072d640(Unk0072d640Anim *anim, i32 node, f32 frame, numtx_s *matrix);
 extern "C" void NuSpecialSetDrawMtx(SetMtxSpecial *special, SetMtxM *matrix);
-extern "C" void NuSpecialSetDrawPos(SetPosSpecial *special, f32 *position);
+extern "C" void NuSpecialSetDrawPos(SetPosSpecial *special, nuvec_s *position);
 extern "C" void NuSpecialUpdate(nuhspecial_s *special);
 extern "C" void NuQFntSetPointSize(vufnt_s *fontp, f32 width, f32 height);
 void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast);

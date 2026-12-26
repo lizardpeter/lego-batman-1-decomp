@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "timer_unk.h"
 
 #include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
@@ -100,7 +101,7 @@ i32 RotDiff(u16 current, u16 target);
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 g_unk009623cc[][7];
 // GLOBAL: LEGOBATMAN 0x009f7a44
-extern nuvec_s ShadNorm;
+extern "C" NUVEC ShadNorm;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 
@@ -502,11 +503,11 @@ extern i32 g_unk0096664c;
 // GLOBAL: LEGOBATMAN 0x00ad1fdc
 extern i32 g_unk00ad1fdc;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005e2e90
 void FUN_005e2e90(Unk5e2e90World *w) {
-  f32 rate = g_unk00a95fe0 / (f64)(1.0f / 60.0f);
+  f32 rate = FRAMETIME / (f64)(1.0f / 60.0f);
   i32 i;
   for (i = 0; i < w->count; i++) {
     if (w->ents[i].id == g_unk00ad1fdc &&
@@ -545,8 +546,8 @@ void FUN_005e2e90(Unk5e2e90World *w) {
       } while (a < 0x1680000);
       if (bestd != 10.0f) {
         AddVariableShotDebrisEffectTimed1(w->p138->effects[g_unk0096664c * 5],
-                                          (nuvec_s *)&best, 0x35, g_unk00a95fe0,
-                                          0, 0, 0);
+                                          (nuvec_s *)&best, 0x35, FRAMETIME, 0,
+                                          0, 0);
       }
     }
   }
@@ -644,7 +645,7 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
 }
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *tmp);
-extern char *g_unk00ab3960[8];
+extern char *Player[8];
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 g_unk00acb714;
 // GLOBAL: LEGOBATMAN 0x00960494
@@ -660,7 +661,7 @@ f32 g_unk0096172c = 0.4f;
 
 // FUNCTION: LEGOBATMAN 0x005e3410
 void FUN_005e3410(Unk5e30f0World *w) {
-  f32 rate = g_unk00a95fe0 / (1.0f / 60.0f);
+  f32 rate = FRAMETIME / (1.0f / 60.0f);
   nuvec_s tmp;
   if (g_unk00acb714 != 0)
     return;
@@ -672,23 +673,21 @@ void FUN_005e3410(Unk5e30f0World *w) {
       i32 k = (i32)(NuRandFloat() * w->tbl[i].n);
       AddVariableShotDebrisEffectTimed1(
           ((Unk5e2e90World *)w)->p138->effects[g_unk0096664c * 5],
-          (nuvec_s *)&w->tbl[i].pts[k], 0x35, g_unk00a95fe0, 0, 0, 0);
+          (nuvec_s *)&w->tbl[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
     }
   }
   for (i32 j = 0; j < 8; j++) {
-    if (g_unk00ab3960[j] != 0 &&
-        (*(u8 *)(g_unk00ab3960[j] + 0x1fc) & 0x80) != 0 &&
-        *(i8 *)(g_unk00ab3960[j] + 0x9db) != g_unk00960494 &&
-        g_unk00ac74f4 != 0 && g_unk00ac74f4(g_unk00ab3960[j]) != 0) {
+    if (Player[j] != 0 && (*(u8 *)(Player[j] + 0x1fc) & 0x80) != 0 &&
+        *(i8 *)(Player[j] + 0x9db) != g_unk00960494 && g_unk00ac74f4 != 0 &&
+        g_unk00ac74f4(Player[j]) != 0) {
       f32 best = 1000000000.0f;
       for (i32 i = 0; i < w->tblcount; i++) {
-        f32 d = NuVecDist(w->tbl[i].pts, (nuvec_s *)(g_unk00ab3960[j] + 0x80),
-                          &tmp);
+        f32 d = NuVecDist(w->tbl[i].pts, (nuvec_s *)(Player[j] + 0x80), &tmp);
         if (d < best)
           best = d;
         if (w->tbl[i].n != 1) {
           d = NuVecDist(&w->tbl[i].pts[w->tbl[i].n - 1],
-                        (nuvec_s *)(g_unk00ab3960[j] + 0x80), &tmp);
+                        (nuvec_s *)(Player[j] + 0x80), &tmp);
           if (d < best)
             best = d;
         }
@@ -696,10 +695,10 @@ void FUN_005e3410(Unk5e30f0World *w) {
       if (best < g_unk00961724) {
         if (best <= 0.0f)
           best = 0.0001f;
-        FUN_005e2de0((Unk5e2de0A *)w, (Unk5e2de0B *)g_unk00ab3960[j],
+        FUN_005e2de0((Unk5e2de0A *)w, (Unk5e2de0B *)Player[j],
                      NuFmin(0.2f, NuFmax(0.05f / best, 0.001f)));
         if (best < g_unk00961728)
-          ConstantRumble((GameObject_s *)g_unk00ab3960[j],
+          ConstantRumble((GameObject_s *)Player[j],
                          (1.0f - best / g_unk00961728) * g_unk0096172c, 0.0f);
       }
     }
@@ -853,7 +852,7 @@ extern i16 g_unk00961918;
 // GLOBAL: LEGOBATMAN 0x00961720
 f32 g_unk00961720 = 0.1f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -923,7 +922,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
         o->v958 = o->v8a8;
         FindAnglesXY(&o->v94c, &o->a9c8, 0);
       } else {
-        o->f998 -= g_unk00a95fe0;
+        o->f998 -= FRAMETIME;
         if (o->f998 <= 0.0f) {
           o->b9db = -1;
         }
@@ -1154,8 +1153,6 @@ struct Unk5e4080Obj {
 
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 float NuFmod(float a, float b);
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 
 // how hard the surface pulls: GOG's is a third of Steam's
 #ifdef LB1_GOG
@@ -1174,7 +1171,7 @@ i32 FUN_005e4080(Unk5e4080Obj *o, u16 input) {
   u32 bit7;
   nuvec_s *verts;
 
-  NuFmod(g_unk00a96028, 0.5f);
+  NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
   if (o->anim != 0xffff &&
       (o->anim == (u16)g_unk00961914 || o->anim == (u16)g_unk00961918 ||
        o->anim == (u16)g_unk0096191c || o->anim == (u16)g_unk00961920 ||
@@ -1327,7 +1324,7 @@ void FUN_005e4500(Unk5e4500Obj *o) {
       o->v94c = o->normal;
       return;
     }
-    o->f998 -= g_unk00a95fe0;
+    o->f998 -= FRAMETIME;
     if (o->f998 <= 0.0f)
       o->b9db = -1;
     return;
@@ -1429,7 +1426,7 @@ struct ClimbType_s {
 };
 extern ClimbType_s ClimbTypes[32];
 i32 g_unk00961730 = 8;
-extern nuvec_s ShadNorm;
+extern "C" NUVEC ShadNorm;
 
 // FUNCTION: LEGOBATMAN 0x005e49d0
 void ClimbObject_FindNormal(char *p) {

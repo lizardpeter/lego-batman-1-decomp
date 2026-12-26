@@ -128,7 +128,7 @@ void *g_nuInstSurfGeomUnk029f3edc;
 // GLOBAL: LEGOBATMAN 0x029f3ee0
 i32 g_unk029f3ee0;
 // GLOBAL: LEGOBATMAN 0x029f3ee4
-f32 g_unk029f3ee4;
+f32 nu2api_paused;
 // GLOBAL: LEGOBATMAN 0x029f3ee8
 i32 MaxAnimJoints;
 // GLOBAL: LEGOBATMAN 0x029f3f00
@@ -1081,7 +1081,7 @@ void NuTexAnimResetList(TEXTURE_ANIMATION *animation) {
 
 void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *environment);
 
-static i32 nutexanm_critical_section = -1;
+i32 nutexanm_critical_section = -1;
 
 u16 g_unk009a6dd8 = 65535;
 
@@ -1557,8 +1557,7 @@ void **NuHGobjEvalDwaBlend(i32 count, i16 *indices, DwaAnim *animation,
   void **result = NULL;
   i32 render;
   if (animation != NULL && count != 0) {
-    NuAnimDataCalcTimeV2((AnimHdrView *)animation, frame,
-                         (NUANIM_TIME2 *)&time);
+    NuAnimData2CalcTime((AnimHdrView *)animation, frame, (NUANIM_TIME2 *)&time);
     if (indices == NULL) {
       count = 1;
     }
@@ -1621,12 +1620,12 @@ extern "C" void **NuHGobjEvalDwaBlend2(i32 count, i16 *indices,
   i32 render;
   if ((animation_a != NULL || animation_b != NULL) && count != 0) {
     if (animation_a != NULL) {
-      NuAnimDataCalcTimeV2((AnimHdrView *)animation_a, frame_a,
-                           (NUANIM_TIME2 *)&time_a);
+      NuAnimData2CalcTime((AnimHdrView *)animation_a, frame_a,
+                          (NUANIM_TIME2 *)&time_a);
     }
     if (animation_b != NULL) {
-      NuAnimDataCalcTimeV2((AnimHdrView *)animation_b, frame_b,
-                           (NUANIM_TIME2 *)&time_b);
+      NuAnimData2CalcTime((AnimHdrView *)animation_b, frame_b,
+                          (NUANIM_TIME2 *)&time_b);
     }
     if (indices == NULL) {
       count = 1;
@@ -2003,7 +2002,7 @@ extern i32 g_unk00b10560;
 i32 SetRndrBlock(Blk8 *src, i32 value) {
   g_unk029f1920 = *src;
   g_unk029f2b18 = value;
-  g_rndr_state_global_id += 1;
+  g_rndr_fog_state += 1;
   g_unk00b102e8 += 1;
   g_unk00b10560 = 0;
   return 1;
