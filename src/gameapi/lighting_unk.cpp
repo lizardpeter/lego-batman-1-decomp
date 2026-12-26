@@ -241,7 +241,7 @@ struct nuvec_s;
 extern nuvec_s nuvec_zero;
 
 struct nuvec_s;
-extern nuvec_s LightingUnitDirection;
+nuvec_s LightingUnitDirection = {1.0f, 0.0f, 0.0f};
 
 extern char LevelLightingData[];
 extern f32 LevelLightingAmbient[3];
@@ -321,7 +321,8 @@ void SetLevelLights(void *set, f32 scale) {
 
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x009657e8
-extern nuvec_s PanelLightingColours[3];
+nuvec_s PanelLightingColours[3] = {
+    {1.0f, 0.5f, 0.5f}, {0.5f, 1.0f, 0.5f}, {0.5f, 0.5f, 1.0f}};
 // GLOBAL: LEGOBATMAN 0x0096580c
 extern NUVEC g_unk0096580c;
 // GLOBAL: LEGOBATMAN 0x00965818
@@ -665,7 +666,7 @@ i32 g_unk00965850 = 1;
 // GLOBAL: LEGOBATMAN 0x0096583c
 i32 g_unk0096583c = 1;
 // GLOBAL: LEGOBATMAN 0x009657e0
-extern f32 g_unk009657e0;
+f32 g_unk009657e0 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x0063e9b0
 extern "C" void FUN_0063e9b0(Unk63e9b0Owner *object) {
@@ -850,7 +851,7 @@ extern nuvec_s g_unk00ad7510;
 // GLOBAL: LEGOBATMAN 0x0086e14c
 static const f32 g_unk0086e14c = 22.0f;
 // GLOBAL: LEGOBATMAN 0x008515b0
-extern f32 g_unk008515b0;
+f32 g_unk008515b0 = 20.0f;
 // FUNCTION: LEGOBATMAN 0x0063f0f0
 void FUN_0063f0f0(void) {
   Unk63f0f0Block blk;
@@ -1020,7 +1021,8 @@ i32 g_unk00966474 = -1;
 i32 g_unk00966478 = -1;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x00ad0bd0
 i32 g_unk00ad0bd0;
 
@@ -1102,12 +1104,12 @@ void SetShadowLight(void) {
     view_direction.z = forward_z;
     view_direction.w = 1.0f;
     camera_position = *(nuvec_s *)(game_cam + 0xe8);
-    camera = ((void *)pNuCam);
+    camera = ((void *)((nucamera_s *)pNuCam));
   } else {
     NuVecSub((nuvec_s *)&view_direction, (nuvec_s *)((char *)GameCam + 0x128),
              (nuvec_s *)((char *)GameCam + 0x11c));
     camera_position = *(nuvec_s *)((char *)GameCam + 0x11c);
-    camera = ((void *)pNuCam);
+    camera = ((void *)((nucamera_s *)pNuCam));
   }
   NuVecNorm((nuvec_s *)&view_direction, (nuvec_s *)&view_direction);
   view_direction.w = 1.0f;
@@ -1118,7 +1120,7 @@ void SetShadowLight(void) {
   NuPowCached(weight32, g_unk00965940);
   f32 splits[3];
   if (((i32)g_unk00acb71c) != 0) {
-    splits[0] = *(f32 *)((char *)((void *)pNuCam) + 0x4c);
+    splits[0] = *(f32 *)((char *)((void *)((nucamera_s *)pNuCam)) + 0x4c);
     splits[1] = SHADOW_WORLD->shadow_editor->distance20;
   } else {
     splits[0] = g_unk0096593c;
@@ -2023,8 +2025,8 @@ struct SCSlot {
   char pad14[0xc];
 };
 extern SCSlot g_unk00ad1080[1];
-extern i16 g_unk0096197c;
-extern i16 LEGOACT_SUPERCARRY_IDLE;
+i16 g_unk0096197c = -1;
+i16 LEGOACT_SUPERCARRY_IDLE = -1;
 struct Slot00ad1080;
 Slot00ad1080 *Unk_00642ac0(void *p);
 extern GameObject_s *player;
@@ -2145,7 +2147,7 @@ u16 SeekRot(u16 current, u16 target, f32 rate);
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 
 // GLOBAL: LEGOBATMAN 0x00961984
-extern i16 LEGOACT_SUPERCARRY_WALK;
+i16 LEGOACT_SUPERCARRY_WALK = -1;
 
 #include "gamepads_unk.h"
 

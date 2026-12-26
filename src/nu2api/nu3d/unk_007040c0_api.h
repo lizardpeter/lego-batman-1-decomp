@@ -5,13 +5,13 @@
 
 struct Cam00705500;
 struct nueffecttex_s;
-struct Unk006fe540Shaders;
+struct nushaderprogram_s;
 struct Unk706d40Light;
 struct Unk7150Ctl;
 struct nucamera_s;
 struct nuvec4_s;
 
-void FUN_00706c90(char *p, Unk006fe540Shaders *);
+void FUN_00706c90(char *p, nushaderprogram_s *);
 void FUN_00706d40(Unk706d40Light *light, nueffecttex_s *tex6,
                   nueffecttex_s *tex2, nueffecttex_s *tex0);
 void FUN_00707150(Unk7150Ctl *p, i32 level);

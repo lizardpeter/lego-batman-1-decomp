@@ -278,7 +278,7 @@ extern "C" nuvec_s ShadNorm;
 extern "C" f32 ShadRoofY;
 extern nuvec_s v010;
 extern f32 g_unk009ca98c;
-extern f32 g_unk00943e94;
+f32 g_unk00943e94 = 1.8f;
 extern i16 g_unk009363bc;
 extern i16 g_unk009363c0;
 struct ItemTable;
@@ -1217,7 +1217,7 @@ struct SignalObject {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca450
-extern u32 g_itemMask;
+extern i32 g_itemMask;
 // GLOBAL: LEGOBATMAN 0x0094176c
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -1259,7 +1259,7 @@ void Signal_MoveCode(char *world, SignalObject *object) {
              i++) {
           if (object->suit ==
               &((SignalSuitTable *)((char **)g_itemTable))->items[i]) {
-            g_itemMask |= 1 << i;
+            (*(u32 *)&g_itemMask) |= 1 << i;
             break;
           }
         }

@@ -74,7 +74,7 @@ struct ClimbObj_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x009618a4
-extern i16 ClimbDefault;
+i16 ClimbDefault = -1;
 // GLOBAL: LEGOBATMAN 0x009618a8
 extern i16 ClimbAlt;
 // GLOBAL: LEGOBATMAN 0x009619a4
@@ -212,13 +212,13 @@ extern i32 g_unk00960494;
 // GLOBAL: LEGOBATMAN 0x0096049c
 extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x009618f4
-extern i16 g_unk009618f4;
+i16 g_unk009618f4 = -1;
 // GLOBAL: LEGOBATMAN 0x009618fc
-extern i16 g_unk009618fc;
+i16 g_unk009618fc = -1;
 // GLOBAL: LEGOBATMAN 0x00961900
-extern i16 g_unk00961900;
+i16 g_unk00961900 = -1;
 // GLOBAL: LEGOBATMAN 0x00961904
-extern i16 g_unk00961904;
+i16 g_unk00961904 = -1;
 // GLOBAL: LEGOBATMAN 0x00961718
 i32 g_unk00961718 = 1;
 // GLOBAL: LEGOBATMAN 0x0095f728
@@ -412,7 +412,7 @@ void ClimbObj_SelectAnim(ClimbObj_s *obj) {
   }
 }
 
-extern f32 g_unk00ac74f8;
+f32 g_unk00ac74f8;
 
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
@@ -435,7 +435,7 @@ void SeekRotToFacing(RotSeekView *o) {
 }
 
 extern f32 FRAMETIME;
-extern i32 g_unk00966648;
+i32 g_unk00966648 = -1;
 
 struct Unk5e2de0Inner {
   char pad0[0x174];
@@ -504,7 +504,7 @@ struct SPLINEPOS_s {
 };
 
 f32 NuVecMag(nuvec_s *v);
-extern i32 g_unk0096664c;
+i32 g_unk0096664c = -1;
 // GLOBAL: LEGOBATMAN 0x00ad1fdc
 extern i32 g_unk00ad1fdc;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -656,7 +656,7 @@ extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00960494
 extern i32 g_unk00960494;
 // GLOBAL: LEGOBATMAN 0x00ac74f4
-extern i32 (*ClimbCheckFn)(char *);
+i32 (*ClimbCheckFn)(char *);
 // GLOBAL: LEGOBATMAN 0x00961724
 f32 g_unk00961724 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00961728
@@ -851,11 +851,11 @@ extern i32 g_unk009604a4;
 // GLOBAL: LEGOBATMAN 0x00960478
 extern i32 g_unk00960478;
 // GLOBAL: LEGOBATMAN 0x00961910
-extern i16 g_unk00961910;
+i16 g_unk00961910 = -1;
 // GLOBAL: LEGOBATMAN 0x00961914
-extern i16 g_unk00961914;
+i16 g_unk00961914 = -1;
 // GLOBAL: LEGOBATMAN 0x00961918
-extern i16 g_unk00961918;
+i16 g_unk00961918 = -1;
 // GLOBAL: LEGOBATMAN 0x00961720
 f32 g_unk00961720 = 0.1f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1121,13 +1121,13 @@ f32 FUN_0065f200(void *surf, nuvec_s *pos, nuvec_s *out, i32 *a, i32 *b, f32 *c,
 // GLOBAL: LEGOBATMAN 0x00960b04
 extern i32 g_unk00960b04;
 // GLOBAL: LEGOBATMAN 0x0096190c
-extern i16 g_unk0096190c;
+i16 g_unk0096190c = -1;
 // GLOBAL: LEGOBATMAN 0x0096191c
-extern i16 g_unk0096191c;
+i16 g_unk0096191c = -1;
 // GLOBAL: LEGOBATMAN 0x00961920
-extern i16 g_unk00961920;
+i16 g_unk00961920 = -1;
 // GLOBAL: LEGOBATMAN 0x00961714
-extern f32 g_unk00961714;
+f32 g_unk00961714 = 2.0f;
 
 struct Unk5e4080Obj {
   char pad0[0x50];
@@ -1293,7 +1293,7 @@ struct Unk5e4500Obj {
 // GLOBAL: LEGOBATMAN 0x00960498
 extern i32 g_unk00960498;
 // GLOBAL: LEGOBATMAN 0x00961908
-extern i16 g_unk00961908;
+i16 g_unk00961908 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005e4500
 void FUN_005e4500(Unk5e4500Obj *o) {
@@ -1494,7 +1494,7 @@ struct Unk5e4b30World {
   char pad2bfc[0x478c - 0x2bfc];
   Unk5e4b30Buf *buf;
 };
-extern u32 LEGO_AIPATHCNX_VARIANT_FLAG0;
+u32 LEGO_AIPATHCNX_VARIANT_FLAG0;
 extern u32 LEGO_AIPATHCNX_VARIANT_FLAG1;
 
 // FUNCTION: LEGOBATMAN 0x005e4b30

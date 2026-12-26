@@ -25,6 +25,12 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00a97d4c
+f32 g_unk00a97d4c;
+
+// GLOBAL: LEGOBATMAN 0x0095f834
+i32 g_unk0095f834 = 1;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005a3aa0
 static f32 NuSinApprox(i32 angle);
@@ -552,7 +558,7 @@ void FUN_005a4700(char *obj) {
 
 extern f32 DAT_00a97cb4;
 struct numtx_s;
-extern numtx_s *pNuCam;
+numtx_s *pNuCam;
 
 // FUNCTION: LEGOBATMAN 0x005a4780
 void FUN_005a4780(nuhspecial_s *sp) {
@@ -827,7 +833,7 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA; // TITLES_LDATA
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8bc
-extern LEVELDATA_s *STATUS_LDATA;
+LEVELDATA_s *STATUS_LDATA;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8c0
 extern LEVELDATA_s *CREDITS_LDATA;
@@ -1000,8 +1006,8 @@ struct Unk5a5280Cam {
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 g_unk00acb7e8;
-extern i32 g_unk0095f628;
-extern i32 g_unk0095f62c;
+i32 g_unk0095f628 = -1;
+i32 g_unk0095f62c = -1;
 
 // FUNCTION: LEGOBATMAN 0x005a5280
 void FUN_005a5280(void) {
@@ -1294,6 +1300,7 @@ void Unk_InlineUser_Hs_005a3be0(f32 *v, i32 i) {
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 extern "C" f32 ScreenPauseFadeSpeed;
+f32 ScreenPauseFadeSpeed = 2.0f;
 
 extern f32 FRAMETIME;
 
@@ -1341,7 +1348,7 @@ extern u8 g_unk00a97d6c;
 extern f32 g_unk00a97d74;
 struct USEFULMTL_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a4
-extern USEFULMTL_s *SolidMtl;
+USEFULMTL_s *SolidMtl;
 
 // GLOBAL: LEGOBATMAN 0x00a97d9c
 extern i32 g_unk00a97d9c; // FadeSys.pending_type
@@ -1360,13 +1367,13 @@ i32 (*g_unk00a97d68)(void); // PauseRenderOffFn
 // GLOBAL: LEGOBATMAN 0x0095f84c
 i32 g_unk0095f84c = 1; // clear_screen_onstill
 // GLOBAL: LEGOBATMAN 0x00ab093c
-extern i32 Paused; // Paused
+i32 Paused; // Paused
 // GLOBAL: LEGOBATMAN 0x00ab0950
 extern i32 GAMEDEMO; // GAMEDEMO
 // GLOBAL: LEGOBATMAN 0x00ab39dc
 extern volatile i32 g_unk00ab39dc; // waiting_for_level
 // GLOBAL: LEGOBATMAN 0x00ab39e0
-extern i32 g_unk00ab39e0;
+i32 g_unk00ab39e0;
 // GLOBAL: LEGOBATMAN 0x00acafd0
 extern i32 g_unk00acafd0;
 // GLOBAL: LEGOBATMAN 0x00acb7a4
@@ -1633,7 +1640,7 @@ void FinishLoop(i32 frames) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a95fe4
-extern f32 g_unk00a95fe4; // DEFAULTFRAMETIME
+f32 g_unk00a95fe4; // DEFAULTFRAMETIME
 void SetQFont2D();
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,

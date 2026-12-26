@@ -157,10 +157,10 @@ typedef struct nuanimbuff_s {
   unsigned char *joint_flags; // 0x0c
 } NUANIMBUFF;
 
-// GLOBAL: LEGOBATMAN 0x029f3ef8
 struct ANI3_BUFFER;
 // GLOBAL: LEGOBATMAN 0x029f3ef8
-extern ANI3_BUFFER *globalbuffer;
+struct nuanimbuff_s;
+extern nuanimbuff_s *globalbuffer;
 
 extern "C" void *NuScratchAlloc32(int size);
 extern "C" void NuScratchRelease(void);
@@ -215,7 +215,8 @@ NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
                               i32 override_count,
                               NUHGOBJ_JOINT_OVERRIDE *overrides) {
   i32 i;
-  ANI3_BUFFER *target = buffer != NULL ? buffer : (ANI3_BUFFER *)globalbuffer;
+  ANI3_BUFFER *target =
+      buffer != NULL ? buffer : (ANI3_BUFFER *)((ANI3_BUFFER *)globalbuffer);
   for (i = 0; i < override_count; ++i) {
     NUHGOBJ_JOINT_OVERRIDE *item = &overrides[i];
     ANI3_JOINT *joint;
@@ -286,7 +287,7 @@ ANI3_BUFFER *NuAnimBuffCreate(i32 max_joints, VARIPTR *buffer, VARIPTR) {
 // FUNCTION: LEGOBATMAN 0x0070b660
 void NuAnimBuffInit(i32 max_joints, VARIPTR *buffer, VARIPTR end) {
   MaxAnimJoints = max_joints;
-  globalbuffer =
+  (*(ANI3_BUFFER **)&globalbuffer) =
       (ANI3_BUFFER *)((NUANIMBUFF *)NuAnimBuffCreate(max_joints, buffer, end));
 }
 
@@ -294,7 +295,8 @@ void NuAnimBuffInit(i32 max_joints, VARIPTR *buffer, VARIPTR end) {
 void NuAnimBuffCreateScratch(NUANIMBUFF *buffer) {
   if (buffer == 0)
     return;
-  buffer->max_joints = ((NUANIMBUFF *)globalbuffer)->max_joints;
+  buffer->max_joints =
+      ((NUANIMBUFF *)((ANI3_BUFFER *)globalbuffer))->max_joints;
   buffer->joint_count = 0;
   buffer->joints = NuScratchAlloc32((buffer->max_joints * 3 + 3) * 0x10);
   buffer->joints = (void *)(((unsigned int)buffer->joints + 0xf) & ~0xf);
@@ -1863,7 +1865,8 @@ void ANI_Ani3ExtractAllNodeCurves(ANI3_PLAYHEADER *anim, f32 frame, f32 *values,
 // FUNCTION: LEGOBATMAN 0x0070e060
 f32 *NuAnimCurveExtractAllNodeCurves_3(void *anim, i32 node, f32 frame,
                                        char *curve_mask) {
-  f32 *values = ((GlobalBufView *)globalbuffer)->animation_values;
+  f32 *values =
+      ((GlobalBufView *)((ANI3_BUFFER *)globalbuffer))->animation_values;
   ANI_Ani3ExtractAllNodeCurves((ANI3_PLAYHEADER *)anim, frame - 1.0, values,
                                node, curve_mask);
   return values;
@@ -2525,7 +2528,8 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
   quaternions = (NUQUAT *)(((u32)quaternions + 15) & ~15);
   rotation = quaternions;
   identity.w = 1.0f;
-  evaluated = buffer != NULL ? buffer : (ANI3_BUFFER *)globalbuffer;
+  evaluated =
+      buffer != NULL ? buffer : (ANI3_BUFFER *)((ANI3_BUFFER *)globalbuffer);
   if (g_unk029f3ef0 != NULL && g_unk029f3ef4 != NULL) {
     memset(callback_data, 0, object->joint_count * sizeof(void *));
     for (index = 0; g_unk029f3ef0[index] != NULL; ++index) {
@@ -2689,7 +2693,8 @@ void FUN_0072d000(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, NUMTX *matrices,
   u8 *joint_flags;
   ANI3_BUFFER *requested = buffer;
 
-  current = buffer != NULL ? buffer : (ANI3_BUFFER *)globalbuffer;
+  current =
+      buffer != NULL ? buffer : (ANI3_BUFFER *)((ANI3_BUFFER *)globalbuffer);
   if (current->use_quaternions != 0) {
     FUN_0072c870(NULL, current, object, matrices, root_fn, root_translation,
                  root_data);
@@ -2830,7 +2835,7 @@ void FUN_0072d530(ANI3_BUFFER *buffer, ANI3_PLAYHEADER *anim, f32 frame,
   i32 count;
   NUHGOBJ_EVAL *eval = (NUHGOBJ_EVAL *)object;
   if (buffer == NULL) {
-    buffer = (ANI3_BUFFER *)globalbuffer;
+    buffer = (ANI3_BUFFER *)((ANI3_BUFFER *)globalbuffer);
   }
   buffer->joint_count = anim->node_count;
   if (first_joint != 0) {
@@ -2877,7 +2882,8 @@ void FUN_0072d640(Unk0072d640Anim *anim, i32 node, f32 frame, numtx_s *matrix) {
   Unk0072d640Ang angles;
   u32 flags = anim->node_flags[node];
   Unk0072d640Vals *values =
-      (Unk0072d640Vals *)((GlobalBufView *)globalbuffer)->animation_values;
+      (Unk0072d640Vals *)((GlobalBufView *)((ANI3_BUFFER *)globalbuffer))
+          ->animation_values;
   ANI_Ani3ExtractAllNodeCurves((ANI3_PLAYHEADER *)anim, frame - 1.0,
                                (f32 *)values, node, 0);
   if (flags & 1) {
@@ -3389,7 +3395,7 @@ struct QfVufnt {
   QfRender *platform_data;
 };
 extern NUNATIVETEX **g_unk029f1884;
-extern "C" void *FUN_0073cb80(void *p, int v, u32 n);
+extern "C" void *memset(void *p, int v, u32 n);
 
 // FUNCTION: LEGOBATMAN 0x0072dde0
 QfVufnt *NuQFntCreate(QfLegacy *font, i32 flags, i32 options, VARIPTR *buffer,
@@ -3403,7 +3409,7 @@ QfVufnt *NuQFntCreate(QfLegacy *font, i32 flags, i32 options, VARIPTR *buffer,
   i32 index;
   buffer->addr =
       ((buffer->addr + 15) & ~15U) + sizeof(*result) + sizeof(QfRender);
-  FUN_0073cb80(result, 0, sizeof(*result) + sizeof(QfRender));
+  memset(result, 0, sizeof(*result) + sizeof(QfRender));
   result->platform_data = (QfRender *)(result + 1);
   result->glyph_count = font->glyph_count;
   result->legacy_font = font;
@@ -4041,7 +4047,7 @@ struct OCTREE_STACK_ENTRY {
   NUVISIOCTREENODE *node;
   i32 next_child;
 };
-extern i32 OctreeDrawBounds;
+i32 OctreeDrawBounds = 1;
 i32 FUN_00715be0(NUVEC *, NUVEC *, NUMTX *, f32, i32, f32 *);
 
 // FUNCTION: LEGOBATMAN 0x00715140
@@ -4129,7 +4135,7 @@ void NuVisiOctree(Unk0072fd50Result *result) {
 }
 
 void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
-extern f32 g_unk009a6ecc;
+f32 g_unk009a6ecc = 0.1f;
 extern f32 g_unk029e3b10;
 extern f32 g_unk029e3b14;
 // GLOBAL: LEGOBATMAN 0x009a7090
@@ -4249,9 +4255,11 @@ struct numtx_s;
 extern numtx_s vpc_sci_mtx;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7050
-extern numtx_s vpc_vport_mtx;
+numtx_s vpc_vport_mtx = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                         0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009a70d0
-extern NUMTX g_unk009a70d0;
+NUMTX g_unk009a70d0 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                       0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009a7110
 extern NUMTX g_unk009a7110;
 // GLOBAL: LEGOBATMAN 0x009a7150

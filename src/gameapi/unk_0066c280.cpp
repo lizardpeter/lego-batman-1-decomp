@@ -363,7 +363,7 @@ void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
 extern WORLDINFO_s *WORLD;
 
 // GLOBAL: LEGOBATMAN 0x00ad2614
-extern i32 g_unk00ad2614;
+i32 g_unk00ad2614;
 
 struct TpFindObj {
   u8 pad0[0xac];
@@ -567,7 +567,7 @@ extern i32 g_unk00960dc0;
 // GLOBAL: LEGOBATMAN 0x00960dc4
 extern i32 g_unk00960dc4;
 // GLOBAL: LEGOBATMAN 0x00961a48
-extern i16 g_unk00961a48;
+i16 g_unk00961a48 = -1;
 // GLOBAL: LEGOBATMAN 0x00960544
 extern i32 g_unk00960544;
 // GLOBAL: LEGOBATMAN 0x0095f624

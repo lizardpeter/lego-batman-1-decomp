@@ -857,10 +857,43 @@ extern nugscn_s *things_scene;
 extern nugscn_s *area_scene;
 extern nugscn_s *vehicle_scene;
 // GLOBAL: LEGOBATMAN 0x00961d10
-extern BoltFlagName_s g_unk00961d10[];
+BoltFlagName_s g_unk00961d10[32] = {{"none"},
+                                    {"can_deactivate", 0, 8388608},
+                                    {"no_deflect", 0, 256},
+                                    {"no_deflected_bolt", 0, 1048576},
+                                    {"converge", 0, 1024},
+                                    {"2d_angle_check", 0, 131072},
+                                    {"no_angle_checks", 0, 16384},
+                                    {"no_steal", 0, 8},
+                                    {"single", 0, 512},
+                                    {"orientate", 0, 4096},
+                                    {"no_bounce", 0, 32768},
+                                    {"no_scale", 0, 33554432},
+                                    {"no_terrain", 0, 4},
+                                    {"droideka", 0, 8192},
+                                    {"can_damage_shields", 0, 67108864},
+                                    {"flung_10", 0, 2097152},
+                                    {"flung_20", 0, 4194304},
+                                    {"can_adjust_flung_angle", 0, 1073741824},
+                                    {"freeze", 0, 2147483648},
+                                    {"water", 0, 8589934592},
+                                    {"shoot_flash", 0, 137438953472},
+                                    {"can_destroy_shiny", 0, 4294967296},
+                                    {"shoot_along_barrel", 0, 34359738368},
+                                    {"only_target_bosses", 0, 68719476736},
+                                    {"torpedo", 0, 17179869184},
+                                    {"TypeA", 0, 274877906944},
+                                    {"TypeB", 0, 549755813888},
+                                    {"TypeC", 0, 1099511627776},
+                                    {"TypeD", 0, 2199023255552},
+                                    {"poison", 0, 4398046511104},
+                                    {"No_offscreen_cull", 0, 32}};
 
 // GLOBAL: LEGOBATMAN 0x00961c60
-extern BoltTypeKw_s GlobalBoltType_Default;
+BoltTypeKw_s GlobalBoltType_Default = {
+    "null",   4.0f, 2.0f,  0.0f,   0.125f, 1.0f, 0.1f, -1,  {-1, -1, -1},
+    {-1, -1}, {0},  -1,    1,      -1,     0,    {0},  {0}, 0,
+    -1,       -1,   6.25f, 100.0f, 10922,  8192, 5461};
 // GLOBAL: LEGOBATMAN 0x00961f10
 extern u8 BoltType_ConfigKeywords[];
 
@@ -1803,9 +1836,9 @@ extern i32 g_unk00960480;
 // GLOBAL: LEGOBATMAN 0x0096047c
 extern i32 g_unk0096047c;
 // GLOBAL: LEGOBATMAN 0x009618dc
-extern i16 g_unk009618dc;
+i16 g_unk009618dc = -1;
 // GLOBAL: LEGOBATMAN 0x009612e4
-extern f32 Unk009612e4;
+f32 Unk009612e4 = 8.0f;
 // GLOBAL: LEGOBATMAN 0x00aa0560
 extern u16 temp_xrot;
 struct BOLT_s;

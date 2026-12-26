@@ -147,7 +147,7 @@ extern i32 Arcade_PlayerKills[2];
 
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00ad117c
-extern i16 *g_unk00ad117c;
+i16 *g_unk00ad117c;
 
 // alpha as i32 here: with u32 VC8 folds the cast into a float-to-unsigned.
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
@@ -193,12 +193,12 @@ extern CHARACTERDATA_s *CDataList;
 struct GAMECHARACTERDATA_s;
 extern GAMECHARACTERDATA_s *GCDataList;
 extern WORLDINFO_s *WORLD;
-extern i32 g_unk00ad1168[2];
-extern i32 HubArcadeScore[2];
+i32 g_unk00ad1168[2];
+i32 HubArcadeScore[2];
 extern i32 HubArcadePointGoals[];
 extern signed char g_unk0093f558;
-extern i32 g_unk009630a4;
-extern f32 g_unk00966918;
+i32 g_unk009630a4 = -1;
+f32 g_unk00966918 = -0.55f;
 extern i32 g_unk009631b0;
 extern i32 g_unk009631ac;
 extern GAMECAMERA_s *GameCam;

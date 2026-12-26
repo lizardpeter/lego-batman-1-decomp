@@ -369,7 +369,7 @@ numtl_s *g_unk00ac6f6c;
 // GLOBAL: LEGOBATMAN 0x00ac6f54
 numtl_s *g_unk00ac6f54;
 // GLOBAL: LEGOBATMAN 0x00961054
-extern f32 g_unk00961054;
+f32 g_unk00961054 = 2.0f;
 
 #define STREAK_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define STREAK_ALPHA(c, t)                                                     \

@@ -553,7 +553,87 @@ DebScale *debscale;
 // GLOBAL: LEGOBATMAN 0x0095ded4
 extern i32 EDPP_SCALE_TYPES;
 // GLOBAL: LEGOBATMAN 0x0095da90
-extern DEBRIS_INFO DebrisNullEffect;
+DEBRIS_INFO DebrisNullEffect = {"null",
+                                0,
+                                0,
+                                0,
+                                0,
+                                100,
+                                60,
+                                0.0f,
+                                1.0f,
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40000.0f,
+                                0.0f,
+                                25.0f,
+                                0.0f,
+                                0.0f,
+                                0.5f,
+                                1.0f,
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                {0},
+                                {0},
+                                {0.0f},
+                                0.0f,
+                                1.0f,
+                                0,
+                                0,
+                                0,
+                                {0},
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                0.0f,
+                                {{0.0f, 64, 64, 64}, {1.0f}},
+                                {{0.0f, 64.0f}, {1.0f}},
+                                0.125f,
+                                0.125f,
+                                0.0f,
+                                500.0f,
+                                {{0.0f, 500.0f}, {1.0f, 500.0f}},
+                                {{0.0f, 500.0f}, {1.0f, 500.0f}},
+                                -360.0f,
+                                360.0f,
+                                {{0}, {1.0f}},
+                                {{0}, {1.0f}},
+                                {{0}, {1.0f}},
+                                0.0f,
+                                0.0f,
+                                256.0f,
+                                256.0f,
+                                0,
+                                0.0f,
+                                {{0}, {1.0f}},
+                                0,
+                                0,
+                                3,
+                                0,
+                                4.0f,
+                                {1.0f, 1.0f, 1.0f},
+                                1.0f,
+                                0.1f,
+                                0.0f,
+                                {{0}, {1.0f, 1.0f}},
+                                {{0}, {1.0f, 1.0f}},
+                                {{0}, {1.0f, 1.0f}},
+                                {-1, -1, -1, -1, -1, -1, -1, -1},
+                                {-1, 0, 0, -1, 0, 0, -1, 0, 0, -1},
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.0f,
+                                0.0f,
+                                0.5f,
+                                1.0f};
 // GLOBAL: LEGOBATMAN 0x009f7980
 extern i32 numspherecolldata;
 // GLOBAL: LEGOBATMAN 0x009e818c
@@ -561,13 +641,13 @@ extern i32 numtoruscolldata;
 // GLOBAL: LEGOBATMAN 0x00a29558
 extern i32 edpp_types_used;
 // GLOBAL: LEGOBATMAN 0x009f79c0
-extern NUMTL *DebMat[];
+NUMTL *DebMat[5];
 // GLOBAL: LEGOBATMAN 0x009eaeec
 extern i32 freeDmaDebType;
 // GLOBAL: LEGOBATMAN 0x00a28c6c
-extern i32 debris_suspended;
+i32 debris_suspended;
 // GLOBAL: LEGOBATMAN 0x00a0f880
-extern NUMTX xzfacingmtx;
+NUMTX xzfacingmtx;
 // GLOBAL: LEGOBATMAN 0x00a28b14
 extern DEBRIS_RENDER_CHUNK *ParticleChunkToRender;
 // GLOBAL: LEGOBATMAN 0x009e89b0
@@ -1275,7 +1355,8 @@ void DebrisSetFacing(i32 index, u8 val, i16 rot_x, i16 rot_y) {
 }
 
 extern i32 debinf_count;
-extern DEBRIS_INFO *g_debrisInfo_a28cbc;
+struct debris_info_s;
+extern debris_info_s *effecttypes;
 
 typedef struct DebScale {
   i32 base_effect_index;   // 0x0
@@ -1366,7 +1447,7 @@ extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale) {
         for (i = 1; i < debinf_count; ++i) {
           if (debtab[i] == NULL) {
             result = i;
-            debtab[result] = &g_debrisInfo_a28cbc[result];
+            debtab[result] = &effecttypes[result];
             *debtab[result] = *debtab[effect_index];
             debtab[result]->native_data = NULL;
             for (i = 0; i < 8; ++i) {
@@ -1439,7 +1520,7 @@ i32 FUN_0057c640(i32 effect_index, i32 r, i32 g, i32 b) {
   for (i = 1; i < debinf_count; ++i) {
     if (debtab[i] == NULL) {
       result = i;
-      debtab[i] = &g_debrisInfo_a28cbc[i];
+      debtab[i] = &effecttypes[i];
       *debtab[i] = *debtab[effect_index];
       debtab[i]->native_data = NULL;
       debtab[i]->particle_keys[0] = -1;
@@ -1503,7 +1584,7 @@ extern DEBRISMOMENTUMADJUSTER g_gencodetab_95df20[];
 
 #define DEB5_RETURN()                                                          \
   {                                                                            \
-    g_debrisInfo_a28cbc[effect_index].disabled = 0;                            \
+    effecttypes[effect_index].disabled = 0;                                    \
     return;                                                                    \
   }
 
@@ -2055,7 +2136,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
   DebrisInfoLock(effect_index);
   effect = debtab[effect_index];
   if (effect == NULL) {
-    g_debrisInfo_a28cbc[effect_index].disabled = 0;
+    effecttypes[effect_index].disabled = 0;
     return;
   }
 
@@ -2065,7 +2146,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
   }
   key_index = *handle;
   if (key_index == -1) {
-    g_debrisInfo_a28cbc[effect_index].disabled = 0;
+    effecttypes[effect_index].disabled = 0;
     return;
   }
 
@@ -2145,7 +2226,7 @@ void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z) {
     AddDebrisEffectToStack(debkeydata + key_index);
   }
   debkeydata[key_index].allocation_locked = 0;
-  g_debrisInfo_a28cbc[effect_index].disabled = 0;
+  effecttypes[effect_index].disabled = 0;
 }
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -2634,7 +2715,7 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
 // GLOBAL: LEGOBATMAN 0x009c5a00
 extern i32 g_unk009c5a00;
 // GLOBAL: LEGOBATMAN 0x00968c74
-extern f32 g_unk00968c74;
+f32 g_unk00968c74 = 4.0f;
 
 // FUNCTION: LEGOBATMAN 0x00679ca0
 void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,

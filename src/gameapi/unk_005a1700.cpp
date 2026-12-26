@@ -83,15 +83,15 @@ extern i32 MiniCutCam;
 struct GameObject_s;
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00a96094
-extern i32 (*g_unk00a96094)(Unk5a1770Pl *);
+i32 (*g_unk00a96094)(Unk5a1770Pl *);
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+u32 g_unk0095f740 = 4096;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+u32 g_unk0095f744 = 16384;
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
+u32 g_unk0095f748 = 32768;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
+u32 g_unk0095f74c = 8192;
 // GLOBAL: LEGOBATMAN 0x0095f630
 static i32 g_unk0095f630 = 10;
 // GLOBAL: LEGOBATMAN 0x0095f634
@@ -247,9 +247,12 @@ struct PlayCam {
 };
 extern f32 PANEL3DMULX;
 extern f32 PANEL3DMULY;
-extern NUVEC PlayPlaneCorners[4];
-extern f32 PP_dist;
-extern i32 PlayPlanesUseRenderMtx;
+NUVEC PlayPlaneCorners[4] = {{-0.85f, 0.85f, 1.0f},
+                             {0.85f, 0.85f, 1.0f},
+                             {-0.85f, -0.85f, 1.0f},
+                             {0.85f, -0.85f, 1.0f}};
+f32 PP_dist = 5.0f;
+i32 PlayPlanesUseRenderMtx;
 extern KEEP_SCREEN_PLANE PlayPlane[6];
 
 // FUNCTION: LEGOBATMAN 0x005a1e30

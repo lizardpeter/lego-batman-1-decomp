@@ -100,7 +100,8 @@ struct Unk006559e0Cam {
   nuvec_s pos;
 };
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 struct numtx_s;
 f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
 
@@ -125,8 +126,9 @@ void DrawFaders(WORLDINFO_s *world) {
         alpha = 1.0f - alpha;
       }
     } else {
-      f32 distance = NuVecDist((nuvec_s *)((u8 *)&matrix + 0x30),
-                               &((Unk006559e0Cam *)pNuCam)->pos, NULL);
+      f32 distance =
+          NuVecDist((nuvec_s *)((u8 *)&matrix + 0x30),
+                    &((Unk006559e0Cam *)((nucamera_s *)pNuCam))->pos, NULL);
       if (distance < 0.5f) {
         continue;
       }

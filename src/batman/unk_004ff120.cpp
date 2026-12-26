@@ -133,7 +133,7 @@ struct FzObj {
   char pad5c[0x80 - 0x5c];
   nuvec_s v80;
 };
-extern i8 g_unk009ce749;
+signed char g_unk009ce749;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x009451c8
@@ -296,13 +296,14 @@ struct DrawBeamObj {
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x00960894
-extern DrawBeamWorld *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x009ce749
 extern i8 g_unk009ce749;
 // GLOBAL: LEGOBATMAN 0x009ce74a
-extern i8 g_unk009ce74a;
+signed char g_unk009ce74a;
 
 // GLOBAL: LEGOBATMAN 0x00936440
 extern u16 g_unk00936440;
@@ -383,18 +384,20 @@ void Transform_DrawBeam(DrawBeamObj *obj, nuvec_s *target) {
     }
     NuMtxSetRotationX((numtx_s *)&m, ang + 0x4000);
     NuMtxRotateY((numtx_s *)&m, obj->f246);
-    AddVariableShotDebrisEffectTimed5(WORLD->p138->p8->e870, from, &v, &v, 0x40,
-                                      FRAMETIME, (numtx_s *)&m, 0, 20000, 0);
-    AddVariableShotDebrisEffectTimed5(WORLD->p138->p8->e870, from, &v, &v, 0x40,
-                                      FRAMETIME, (numtx_s *)&m, 0, 20000, 0);
-    AddVariableShotDebrisEffectTimed1(WORLD->p138->p8->e5dc, target, 0x12,
-                                      FRAMETIME, 0, 0, 0);
+    AddVariableShotDebrisEffectTimed5(((DrawBeamWorld *)WORLD)->p138->p8->e870,
+                                      from, &v, &v, 0x40, FRAMETIME,
+                                      (numtx_s *)&m, 0, 20000, 0);
+    AddVariableShotDebrisEffectTimed5(((DrawBeamWorld *)WORLD)->p138->p8->e870,
+                                      from, &v, &v, 0x40, FRAMETIME,
+                                      (numtx_s *)&m, 0, 20000, 0);
+    AddVariableShotDebrisEffectTimed1(((DrawBeamWorld *)WORLD)->p138->p8->e5dc,
+                                      target, 0x12, FRAMETIME, 0, 0, 0);
     if (ParticlesPerSecond(3.0f, FRAMETIME) != 0) {
       PlaySfxById(GetSfxId("FreezeGun_Shoot"), target);
     }
   } else if (kind == g_unk009ce74a) {
-    AddVariableShotDebrisEffectTimed5(WORLD->p138->p8->e348, from, &v, 0, 5,
-                                      FRAMETIME, 0, 0, 0, 0);
+    AddVariableShotDebrisEffectTimed5(((DrawBeamWorld *)WORLD)->p138->p8->e348,
+                                      from, &v, 0, 5, FRAMETIME, 0, 0, 0, 0);
     if (ParticlesPerSecond(3.0f, FRAMETIME) != 0) {
       PlaySfxById(GetSfxId("Jump"), target);
     }
@@ -428,7 +431,8 @@ struct TdWorld {
 };
 
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 extern GAMECAMERA_s *GameCam;
 struct NURAND_s;
 extern NURAND_s GAMERAND;
@@ -448,7 +452,7 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
   f32 d2;
   nuvec_s p;
   nuvec_s dir;
-  NuVecSub(&dir, pos, (nuvec_s *)(((char *)pNuCam) + 0x30));
+  NuVecSub(&dir, pos, (nuvec_s *)(((char *)((nucamera_s *)pNuCam)) + 0x30));
   d2 = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
   NuFsqrt(d2);
   NuVecNorm(&dir, &dir);

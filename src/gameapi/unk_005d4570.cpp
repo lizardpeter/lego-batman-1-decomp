@@ -21,6 +21,9 @@
 #include "unk_0063feb0_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009c9f50
+i32 g_unk009c9f50;
+
 // FUNCTION: LEGOBATMAN 0x005d4570
 static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x005d4610
@@ -168,11 +171,11 @@ extern f32 SmartTextLongestWidth;
 // GLOBAL: LEGOBATMAN 0x00960ed8
 extern u8 g_unk00960ed8[][3]; // HintRGB
 // GLOBAL: LEGOBATMAN 0x009631e0
-extern i32 g_unk009631e0;
+i32 g_unk009631e0 = -1;
 // GLOBAL: LEGOBATMAN 0x009631e4
-extern i32 g_unk009631e4;
+i32 g_unk009631e4 = -1;
 // GLOBAL: LEGOBATMAN 0x009631e8
-extern i32 g_unk009631e8;
+i32 g_unk009631e8 = -1;
 
 // from saga-pc legogame/gamehint.cpp (DrawHint_LSW)
 // FUNCTION: LEGOBATMAN 0x005d4840
@@ -283,7 +286,9 @@ extern "C" void HintSys_Dismiss(void) {
 
 // from saga-pc legoapi/hint.cpp
 void *g_unk00ac6f00;
-extern i32 g_unk00ac6f20, g_unk00ac6f2c, g_unk00ac6f30;
+extern i32 g_unk00ac6f20;
+extern i32 g_unk00ac6f2c;
+extern i32 g_unk00ac6f30;
 extern u8 g_unk00ac6f29;
 extern f32 g_unk00ac6f34;
 
@@ -774,7 +779,7 @@ extern f32 FadeSysFade;
 extern f32 g_unk00aca890;
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00acb6c4
-extern i32 (*g_unk00acb6c4)(void);
+i32 (*g_unk00acb6c4)(void);
 // GLOBAL: LEGOBATMAN 0x00ac6f44
 extern f32 (*g_unk00ac6f44)(void);
 

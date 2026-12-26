@@ -290,7 +290,8 @@ extern u16 g_unk009364c4;
 // GLOBAL: LEGOBATMAN 0x00936548
 extern u16 g_unk00936548;
 // GLOBAL: LEGOBATMAN 0x009ca128
-extern i32 g_fa0[8];
+struct GIZOBSTACLE_s;
+extern GIZOBSTACLE_s *g_fa0;
 // GLOBAL: LEGOBATMAN 0x009ca854
 extern void *g_unk009ca854;
 struct JObj;
@@ -314,7 +315,7 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
     return 0;
   }
   if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)g_unk009ca854) &&
-      (i32)obstacle == g_fa0[0] && ((i32)g_unk009cf40c) == 0)
+      (i32)obstacle == ((i32 *)&g_fa0)[0] && ((i32)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;

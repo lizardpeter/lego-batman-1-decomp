@@ -14,9 +14,10 @@ hash, so that tools/manifest.py verify can compare src/ with it where there is n
     gog     GOG's build has it, which is the 2008 release
     demo    GOG's has another value, and src/ has the demo's: it is a month newer, and has changes of the target's that
             GOG's lacks
+    path    GOG's shader, compiled from the source at the target's path (tools/shader_debug.py)
 
 Where src/ gives Steam's build another value than GOG's has, the last column is the hash of GOG's, for the check of that
-build. A string that one of these values points at has its hash in strings.tsv, if the target's records don't, and a vtable slot
+build, after its size if that is another. A string that one of these values points at has its hash in strings.tsv, if the target's records don't, and a vtable slot
 that src/ declares and they lack is in slots.tsv. Both are GOG's.
 
 A value that a recorded range or hash contradicts is refused, whatever the others have.
@@ -35,6 +36,7 @@ import later  # noqa: E402
 import manifest  # noqa: E402
 import match  # noqa: E402
 import reloccheck  # noqa: E402
+import shader_debug  # noqa: E402
 from demo_map import EXE, SHA1, Exe  # noqa: E402
 from fetch_originals import digest as file_digest  # noqa: E402
 
@@ -92,6 +94,12 @@ class Gog:
             struct.pack_into("<I", value, off, self.image.pointer(got, off))
         return value
 
+    def shader(self, va):
+        """The compiled shader GOG's exe has there, or None."""
+        there = self.image.read(va, 8192)
+        size = shader_debug.length(there)
+        return size and bytes(there[:size])
+
     def has(self, va, want):
         return self.image.read(va, len(want)) == want
 
@@ -146,9 +154,11 @@ class Judged(later.Recorded):
         mine = self.mine(ours, va, slots)
         value, told = theirs, "gog"
         if theirs is None or mine(theirs) is False:
-            newer = self.from_demo(va, size, slots)
+            newer, shader = self.from_demo(va, size, slots), self.gog.shader(va)
             if newer is not None and mine(newer):
                 value, told = newer, "demo"
+            elif shader and (there := shader_debug.moved(shader)) and len(there) == size:
+                value, theirs, told = there, shader, "path"
         if value is None:
             self.untold.add(va)
             return None
@@ -156,7 +166,7 @@ class Judged(later.Recorded):
         if wrong:
             return None
         pointers = {off: struct.unpack_from("<I", value, off)[0] for off in slots}
-        told = "steam" if known == size else "partly" if known else told
+        told = "steam" if known == size else "partly" if known and told != "path" else told
         self.found[va, size] = (value, pointers, told, theirs if theirs is not None and theirs != value else None)
         return bytearray(value)
 
@@ -230,12 +240,15 @@ def main():
     for (va, size), (value, pointers, evidence, theirs) in sorted(orig.found.items()):
         points = ",".join(f"{o:x}:{t:x}" for o, t in sorted(pointers.items()))
         name = reloccheck.data_key(names.get((va, size), ""), "")
-        text += f"{va:08x}\t{size:x}\t{manifest.digest(bytes(value))}\t{points}\t{evidence}\t{name}\t{manifest.digest(theirs) if theirs else ''}\n"
+        other = manifest.digest(theirs) if theirs else ""
+        if theirs and len(theirs) != size:
+            other = f"{len(theirs):x}:{other}"
+        text += f"{va:08x}\t{size:x}\t{manifest.digest(bytes(value))}\t{points}\t{evidence}\t{name}\t{other}\n"
     count = Counter(e for _, _, e, _ in orig.found.values())
     for va in sorted(orig.untold):
         print(f"{va:08x}: neither the target's records nor GOG's exe nor the demo tell its value")
     print(f"{len(orig.found):,} values the target's records don't have: "
-          + ", ".join(f"{count[k]:,} {k}" for k in ("steam", "partly", "gog", "demo")) + f"; {len(bad)} wrong")
+          + ", ".join(f"{count[k]:,} {k}" for k in ("steam", "partly", "gog", "demo", "path")) + f"; {len(bad)} wrong")
     strings = "addr\tkind\thash\n" + "".join(f"{va:08x}\t{tag}\t{h}\n" for (va, tag), h in sorted(orig.strings.items()))
     for *_, why in checker.vtables():  # asks for the slots
         bad.append(why)

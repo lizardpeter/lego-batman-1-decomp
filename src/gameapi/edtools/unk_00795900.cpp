@@ -427,7 +427,7 @@ struct GMemPool {
   }
 };
 // GLOBAL: LEGOBATMAN 0x02a125cc
-extern GMemPool *g_unk02a125cc;
+GMemPool *g_unk02a125cc;
 
 struct Unk_00795f40_s {
   u8 unk_00[0x30];
@@ -1444,7 +1444,7 @@ struct LevelEditor {
 };
 
 // GLOBAL: LEGOBATMAN 0x009a9228
-extern char *EdLevelFileExtension;
+char *EdLevelFileExtension = ".led";
 // GLOBAL: LEGOBATMAN 0x009a92e0
 extern ClassEditorView theClassEditor;
 

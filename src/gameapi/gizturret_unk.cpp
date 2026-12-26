@@ -132,7 +132,7 @@ struct GAMEANIMSYS_s;
 struct GAMEANIMSET_s;
 
 // GLOBAL: LEGOBATMAN 0x00ad1fec
-extern char GizTurret_OutputNameBuf[];
+char GizTurret_OutputNameBuf[288];
 
 typedef struct TURRETANIMOBJ_s {
   struct TURRETANIMOBJ_s *next; // 0x00
@@ -1465,7 +1465,7 @@ struct GIZAIMESSAGESYS_s {
 static char gizaimessage_prefix[5] = "msg_";
 
 i32 NuStrNICmp(const char *a, const char *b, i32 n);
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 struct TurretEntryView {
   char pad0[0x10c];
@@ -2067,7 +2067,7 @@ NULISTLNK *QueryGizAIMessage(GIZAIMESSAGESYS_s *sys, GIZAIMESSAGE_s *message) {
 typedef struct GIZMOSYS_s GIZMOSYS;
 
 // GLOBAL: LEGOBATMAN 0x00ad210c
-extern GIZAIMESSAGESYS_s *gizaimessagesys;
+GIZAIMESSAGESYS_s *gizaimessagesys;
 // GLOBAL: LEGOBATMAN 0x00967b94
 i32 gizaimessage_gizmotype_id = -1;
 

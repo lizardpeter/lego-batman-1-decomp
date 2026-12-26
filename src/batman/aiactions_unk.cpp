@@ -136,9 +136,9 @@ struct APICHARSYS_s {
 // GLOBAL: LEGOBATMAN 0x00a94740
 extern APICHARSYS_s *apicharsys;
 // GLOBAL: LEGOBATMAN 0x00ab0818
-extern u32 LEGO_AIPATHCNX_FORGOODIES;
+u32 LEGO_AIPATHCNX_FORGOODIES;
 // GLOBAL: LEGOBATMAN 0x00ab081c
-extern u32 LEGO_AIPATHCNX_FORBADDIES;
+u32 LEGO_AIPATHCNX_FORBADDIES;
 
 // FUNCTION: LEGOBATMAN 0x004541f0
 i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
@@ -460,7 +460,7 @@ i32 Action_SetScriptState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 struct AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
 
 // The game's own copy; the AI library's is in gameapi/ai/aisys/AIBugPit.cpp.
@@ -1121,7 +1121,7 @@ extern i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x0093b118
 f32 aitol = 0.5f;
 extern i32 MiniCutCam;
-extern i32 g_unk009c61c4;
+i32 g_unk009c61c4;
 extern f32 FRAMETIME;
 i32 SpecialMove_IsInMultiPhase(GameObject_s *object);
 
@@ -2807,7 +2807,8 @@ struct AIPathCnxType_s {
   char pad[0x44];
   char name[0x24];
 };
-extern AIPathCnxType_s aipathcnxtypes[];
+struct AIPATHCNXTYPE_s;
+extern AIPATHCNXTYPE_s aipathcnxtypes[32];
 extern i32 naipathcnxtypes;
 
 // FUNCTION: LEGOBATMAN 0x00461220
@@ -2815,8 +2816,9 @@ static i32 AIPathCnxTypeFromName(char *name) {
   i32 index;
 
   for (index = 0; index < naipathcnxtypes; ++index) {
-    if (NuStrICmp(aipathcnxtypes[index].name, name) == 0) {
-      return aipathcnxtypes[index].type;
+    if (NuStrICmp(((AIPathCnxType_s *)&aipathcnxtypes)[index].name, name) ==
+        0) {
+      return ((AIPathCnxType_s *)&aipathcnxtypes)[index].type;
     }
   }
   return 0;
@@ -3231,7 +3233,7 @@ i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   return 1;
 }
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 // FUNCTION: LEGOBATMAN 0x00457460
 i32 Action_SetDoomedEscapeLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -7744,7 +7746,7 @@ struct MINICAM_ADDSUBTITLE_s {
 };
 void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add);
 // GLOBAL: LEGOBATMAN 0x00963860
-extern const MINICAM_ADDSUBTITLE_s g_unk00963860;
+extern const MINICAM_ADDSUBTITLE_s g_unk00963860 = {-1};
 
 // FUNCTION: LEGOBATMAN 0x004678a0
 i32 Action_DynamicCameraCut_AddSubtitle(AISYS_s *sys,
@@ -10064,7 +10066,7 @@ int NuSplineFindAllBeg(nugscn_s *scene, char *name,
                        struct nugspline_s **results, int max);
 
 // GLOBAL: LEGOBATMAN 0x009c61c8
-extern struct nugspline_s *script_spline_selected;
+struct nugspline_s *script_spline_selected;
 
 // FUNCTION: LEGOBATMAN 0x0045c570
 i32 Action_SelectRandomSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -11148,9 +11150,9 @@ i32 Action_SetObstacleToEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab082c
-extern u32 LEGO_AIPATHCNX_JUMP_NOW;
+u32 LEGO_AIPATHCNX_JUMP_NOW;
 // GLOBAL: LEGOBATMAN 0x00ab0830
-extern u32 LEGO_AIPATHCNX_DONT_JUMP_NOW;
+u32 LEGO_AIPATHCNX_DONT_JUMP_NOW;
 
 // FUNCTION: LEGOBATMAN 0x004657c0
 i32 Action_SetPathCnxFlag(AISYS_s *sys, AISCRIPTPROCESS_s *process,

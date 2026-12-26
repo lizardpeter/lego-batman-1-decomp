@@ -44,6 +44,9 @@ typedef struct NUPORTAL_s { // size 0x20
 
 #include "nu3d/nucamera.h"
 
+// GLOBAL: LEGOBATMAN 0x029f2d8c
+NUVEC NuPortalWorldCamera;
+
 // TCS layout, from saga-pc nu2api/nu3d_includes.cpp
 typedef struct visibility_extent_scratch_s { // size 0x10
   NUVEC xyz;                                 // 0x0
@@ -110,10 +113,10 @@ extern NUMTX VisibilityPrimaryWorldMatrix;
 extern "C" NUCAMERA CameraMtx;
 
 // GLOBAL: LEGOBATMAN 0x029f2b20
-extern NUPLANE VisibilityDepthPlane;
+NUPLANE VisibilityDepthPlane;
 
 // GLOBAL: LEGOBATMAN 0x029ee840
-extern NUPLANE VisibilityAbsoluteDepthPlane;
+NUPLANE VisibilityAbsoluteDepthPlane;
 
 #include "nucore/nuapi_unk.h"
 
@@ -145,8 +148,13 @@ struct TbView {
 
 // GLOBAL: LEGOBATMAN 0x029f1a60
 static TbView *g_timeBarTable[16] = {0};
-extern i32 g_timeBarEngineColours[];
-extern i32 g_timeBarDefaultColours[];
+i32 g_timeBarEngineColours[10] = {2130706559, 2130738944, 2130739024,
+                                  2135981904, 2130706512, 2134917247,
+                                  2139029504, 2135949312};
+i32 g_timeBarDefaultColours[16] = {
+    64,         572662336,   17472,      34880,      1140850752, -2013265856,
+    1140868160, -2013231040, 0x440040,   0x880040,   0x444440,   0x888840,
+    1145307200, -2004352960, 1145324608, -2004318144};
 
 #define TB_ALIGN(x) (((x) + 3) & ~3)
 #define TB_FILE                                                                \
@@ -744,7 +752,7 @@ struct Unk7183e0Result {
     } bits;
   };
 };
-extern i32 do_InstTree;
+i32 do_InstTree = 1;
 extern i32 TreeInitialised;
 void VisibilityTreeInitialise(void);
 
@@ -865,7 +873,7 @@ typedef struct NUPORTAL_FRUSTUM { // size 0xa0
   i16 room_id;                    // 0x9e
 } NUPORTAL_FRUSTUM;
 
-extern NUPLANE NuPortalCameraPlane;
+NUPLANE NuPortalCameraPlane;
 
 static i32 *NuPortalFrustumCount;
 static NUPORTAL_FRUSTUM **NuPortalFrusta;

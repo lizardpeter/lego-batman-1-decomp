@@ -173,7 +173,7 @@ struct Unk533e40Obj {
   Unk533e40Slot *slots;
   void FreeSlot(int i);
 };
-extern char g_unk009e6db4[];
+char g_unk009e6db4[28];
 extern void(__stdcall *g_unk02a17938)(void *);
 extern void(__stdcall *g_unk02a17934)(void *);
 
@@ -410,7 +410,7 @@ struct Unk5340f0Obj {
   Unk5340f0Slot *slots;
   void FUN_005340f0(const char *name, int i);
 };
-extern char *g_unk0094eaa0;
+char *g_unk0094eaa0 = ".ogg";
 
 // FUNCTION: LEGOBATMAN 0x005340f0
 void Unk5340f0Obj::FUN_005340f0(const char *name, int i) {
@@ -475,7 +475,7 @@ int g_unk0094eae0 = 1;
 // GLOBAL: LEGOBATMAN 0x009e6de4
 i32 g_unk009e6de4;
 // GLOBAL: LEGOBATMAN 0x0090ac54
-extern Unk534180Guid g_unk0090ac54;
+Unk534180Guid g_unk0090ac54;
 
 // FUNCTION: LEGOBATMAN 0x00534180
 int Unk534180Obj::FUN_00534180(char *name, int index) {
@@ -548,7 +548,7 @@ int Unk534180Obj::FUN_00534180(char *name, int index) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094eaa4
-extern char *g_unk0094eaa4;
+char *g_unk0094eaa4 = ".wav";
 
 struct Unk534510Obj : Unk534180Obj {
   int FUN_00534510(char *name, int index);
@@ -963,7 +963,7 @@ struct Unk534600Obj {
   int field_d10;
   void FUN_00534600();
 };
-extern char g_unk009e6d98[];
+char g_unk009e6d98[28];
 extern i32 g_unk009e6de4;
 
 // FUNCTION: LEGOBATMAN 0x00534600

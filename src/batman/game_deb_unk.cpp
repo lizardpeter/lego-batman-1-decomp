@@ -21,6 +21,9 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
+
+// GLOBAL: LEGOBATMAN 0x009e818c
+i32 numtoruscolldata;
 typedef struct debris_info_s debinftype;
 
 // from saga legoapi/render/fx/game_deb.cpp
@@ -68,7 +71,7 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
-extern NUGSCN_s *edanim_page_scene[8];
+extern i32 g_unk00a0f8cc[8];
 
 extern struct debris_key_s *debkeydata;
 
@@ -323,7 +326,7 @@ struct TorusCollData {
   u32 flags;
 };
 struct DebCollEntry;
-extern DebCollEntry *toruscolldata;
+DebCollEntry *toruscolldata;
 // FUNCTION: LEGOBATMAN 0x00560530
 // from saga-pc gameapi/gameliball.cpp
 i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
@@ -433,7 +436,7 @@ struct SphereCollEntry {
   u32 flags;
 };
 struct DebCollEntry;
-extern DebCollEntry *spherecolldata;
+DebCollEntry *spherecolldata;
 
 // FUNCTION: LEGOBATMAN 0x00560870
 i32 DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
@@ -624,7 +627,8 @@ float edanimPlayerAnimDistance(i32 parameter_index) {
     nuhspecial_s special;
     NuGScnGetSpecial(
         (PortalRefOut *)&special,
-        (RiaScene *)edanim_page_scene[AnimParams[parameter_index].page],
+        (RiaScene *)((
+            NUGSCN_s **)&g_unk00a0f8cc)[AnimParams[parameter_index].page],
         AnimParams[parameter_index].instance_id);
     return NuVecDist(NuSpecialGetPos(&special), (nuvec_s *)edmainQueryLocVec(),
                      NULL);
@@ -888,7 +892,7 @@ struct EdSlotAt561450 {
   char pad4[0x2d4 - 4];
 };
 struct edanim_param_s;
-extern edanim_param_s AnimParams[64];
+edanim_param_s AnimParams[64];
 // GLOBAL: LEGOBATMAN 0x00a0f878
 extern i32 edanim_next_param;
 
@@ -930,7 +934,8 @@ void EdResetPages(void) {
 
 // FUNCTION: LEGOBATMAN 0x00561500
 extern "C" void edanimStartPage(i32 page) {
-  if (edanim_page_used[page] != 0 && ((i32 *)edanim_page_scene)[page] != 0 &&
+  if (edanim_page_used[page] != 0 &&
+      ((i32 *)((NUGSCN_s **)&g_unk00a0f8cc))[page] != 0 &&
       edanim_page_on[page] == 0) {
     edanim_page_on[page] = 1;
   }

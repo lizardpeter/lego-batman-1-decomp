@@ -86,7 +86,8 @@ struct World00481d70 {
   char pad0[0x140];
   void *scn140;
 };
-extern World00481d70 *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00481d70
 void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
@@ -97,7 +98,8 @@ void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
     char *s = NuStrIStr(args[i], "name=");
     if (s != 0) {
       s += NuStrLen("name=");
-      NuSpecialFind((nugscn_s *)WORLD->scn140, (nuhspecial_s *)&special, s, 1);
+      NuSpecialFind((nugscn_s *)((World00481d70 *)WORLD)->scn140,
+                    (nuhspecial_s *)&special, s, 1);
     } else if (NuStrIStr(args[i], "FALSE") != 0) {
       visible = 0;
     }
@@ -182,8 +184,8 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
     char *value = NuStrIStr(params[i], "name=");
     if (value != NULL) {
       value += NuStrLen("name=");
-      pickup =
-          (Entry00481fa0 *)GizmoPickup_FindByName((WORLDINFO_s *)WORLD, value);
+      pickup = (Entry00481fa0 *)GizmoPickup_FindByName(
+          (WORLDINFO_s *)((World00481d70 *)WORLD), value);
     } else if ((value = NuStrIStr(params[i], "id=")) != NULL) {
       value += NuStrLen("id") + 1;
       id = NuAToI(value);
@@ -200,8 +202,9 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
   if (id < 0) {
     return;
   }
-  pickup = ((World00481fa0 *)WORLD)->list->first;
-  for (i = 0; pickup != NULL && i < ((World00481fa0 *)WORLD)->list->count;
+  pickup = ((World00481fa0 *)((World00481d70 *)WORLD))->list->first;
+  for (i = 0; pickup != NULL &&
+              i < ((World00481fa0 *)((World00481d70 *)WORLD))->list->count;
        ++i, ++pickup) {
     if (pickup->f3 == 0 && pickup->id == id) {
       pickup->f1 = visible;
@@ -301,7 +304,7 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
   }
 }
 
-extern i32 g_unk00960a3c;
+i32 g_unk00960a3c = -1;
 extern i32 dig_gizmotype_id;
 struct GameObject_s;
 extern GameObject_s *Player[8];
@@ -490,9 +493,11 @@ void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
     return;
   }
   void **gizmo = (void **)GizmoFindByName(
-      (GIZMOSYS_s *)((GizWorld00482aa0 *)WORLD)->gizmo_sys,
-      GizmoGetTypeIDByName((GIZMOSYS_s *)((GizWorld00482aa0 *)WORLD)->gizmo_sys,
-                           "Techno"),
+      (GIZMOSYS_s *)((GizWorld00482aa0 *)((World00481d70 *)WORLD))->gizmo_sys,
+      GizmoGetTypeIDByName(
+          (GIZMOSYS_s *)((GizWorld00482aa0 *)((World00481d70 *)WORLD))
+              ->gizmo_sys,
+          "Techno"),
       techno_name);
   Techno00482aa0 *techno = (Techno00482aa0 *)(gizmo != 0 ? *gizmo : 0);
   if (techno == 0) {

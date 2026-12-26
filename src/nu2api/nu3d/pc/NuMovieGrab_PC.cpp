@@ -769,7 +769,7 @@ extern i32 g_unk_009d0a10;
 extern i32 g_unk_009d0a14;
 
 extern i32 g_unkadf68c;
-extern i32 g_unk00adf68c;
+
 extern "C" void PCDeviceClear(u32 count, const struct RECT *rectangles,
                               u32 flags, u32 colour, f32 depth, u32 stencil);
 
@@ -797,7 +797,7 @@ void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
   if (mode > 0) {
     if (mode > 2) {
       if (mode == 4 && g_unk029dcc28 != 0) {
-        g_unk029dcc28->f34 = g_unk00adf68c;
+        g_unk029dcc28->f34 = g_unkadf68c;
         return;
       }
     } else {
@@ -814,12 +814,12 @@ void FUN_006ea4b0(nueffecttex_s *obj) {
   case 1:
   case 2:
     if (obj != 0)
-      obj->f30 = g_unk00adf68c;
+      obj->f30 = g_unkadf68c;
     g_d3dCoreGrab.FUN_0052d240(obj);
     return;
   case 3:
     if (obj != 0)
-      obj->f30 = g_unk00adf68c;
+      obj->f30 = g_unkadf68c;
     g_d3dCoreGrab.FUN_0052d320(obj);
     return;
   case 4:
@@ -840,7 +840,7 @@ void FUN_006ea520(i32 v) {
     g_unk_009a2194 = v;
   }
   if (g_unk029dcc08 != 0) {
-    g_unk029dcc08->f30 = g_unk00adf68c;
+    g_unk029dcc08->f30 = g_unkadf68c;
   }
   FUN_006ea4b0(g_unk029dcc08);
 }
@@ -942,7 +942,7 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride);
 extern "C" void PCDeviceDrawPrimitive(i32 type, u32 start, u32 count);
 struct MovieVB;
-extern MovieVB *g_unk029dcc30_vb;
+MovieVB *g_unk029dcc30_vb;
 
 extern MovieVB *g_unk029dcc30_vb;
 
@@ -1171,7 +1171,7 @@ struct Unk6eac90Obj {
   u8 disabled;
 };
 extern i32 g_shadowMethod;
-extern i32 g_unk009a727c;
+i32 g_unk009a727c = 1;
 
 // FUNCTION: LEGOBATMAN 0x006eac90
 void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
@@ -1384,8 +1384,12 @@ struct SpecState {
 extern SpecState PCRndrSpecular; // 0x00b10448
 
 struct numtx_s;
-extern nuvec_s g_unkb102fc, g_unkb10308, g_unkb10314, g_unkb10320, g_unkb1032c,
-    g_unkb10338;
+extern nuvec_s g_unkb102fc;
+extern nuvec_s g_unkb10308;
+extern nuvec_s g_unkb10314;
+extern nuvec_s g_unkb10320;
+extern nuvec_s g_unkb1032c;
+extern nuvec_s g_unkb10338;
 
 // FUNCTION: LEGOBATMAN 0x006eaf90
 extern "C" void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1,
@@ -1406,8 +1410,12 @@ extern "C" void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1,
   PCRndrAmbientFlag = 0;
 }
 
-extern nuvec_s g_unkb10344, g_unkb10350, g_unkb1035c, g_unkb10368, g_unkb10374,
-    g_unkb10380;
+extern nuvec_s g_unkb10344;
+extern nuvec_s g_unkb10350;
+extern nuvec_s g_unkb1035c;
+extern nuvec_s g_unkb10368;
+extern nuvec_s g_unkb10374;
+extern nuvec_s g_unkb10380;
 
 // FUNCTION: LEGOBATMAN 0x006eb080
 void FUN_006eb080(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
@@ -1544,12 +1552,20 @@ extern void *nuspecial_vertex_states;
 
 extern numtx_s g_unkb104bc;
 extern i32 g_unkb104b8;
-extern f32 g_unkb104fc, g_unkb10500, g_unkb10504, g_unkb10508, g_unkb1050c,
-    g_unkb10510;
-extern f32 g_unkb10538, g_unkb1053c, g_unkb10540, g_unkb10544;
+extern f32 g_unkb104fc;
+extern f32 g_unkb10500;
+extern f32 g_unkb10504;
+extern f32 g_unkb10508;
+extern f32 g_unkb1050c;
+extern f32 g_unkb10510;
+extern f32 g_unkb10538;
+extern f32 g_unkb1053c;
+extern f32 g_unkb10540;
+extern f32 g_unkb10544;
 extern u16 DAT_00b102e0;
 extern u16 g_unk00b102e0;
-extern i32 PS2_REZ_W, PS2_REZ_H;
+extern i32 PS2_REZ_W;
+extern i32 PS2_REZ_H;
 void NuVpGetPosition2(f32 *x, f32 *y);
 void NuVpGetSize2(f32 *width, f32 *height);
 
@@ -1835,7 +1851,7 @@ extern f32 g_unkb104a4;
 extern f32 DAT_00b104ac;
 extern f32 DAT_00b104b0;
 extern f32 DAT_00b104b4;
-extern i32 g_unkb10534;
+extern void *g_unkb10534;
 extern u16 g_unkb102d2;
 
 void FUN_006eb840(char *p);
@@ -1846,10 +1862,9 @@ void FUN_006eb8a0(void) { FUN_006eb840((char *)&DAT_00b102c8); }
 // GLOBAL: LEGOBATMAN 0x029960d0
 extern NUMTX RndrStateTransform;
 // GLOBAL: LEGOBATMAN 0x00b05940
-extern NUMTX RndrStateScaledTransform;
+NUMTX RndrStateScaledTransform;
 // GLOBAL: LEGOBATMAN 0x009a1958
-extern f32 RndrStateTransformScale;
-extern i32 g_i00b10514, g_i00b10518;
+f32 RndrStateTransformScale = 1.0f;
 
 // GLOBAL: LEGOBATMAN 0x00b102c8
 extern u8 g_unk00b102c8[];
@@ -1865,8 +1880,8 @@ void FUN_006eb8c0(void) {
   RndrStateTransformScale = 1.0f;
   g_rndr_fog_state += 1;
   DAT_00b102e2 += 1;
-  g_i00b10518 = 0;
-  g_i00b10514 = 0;
+  g_unk00b10518 = 0;
+  g_unk00b10514 = 0;
   FUN_006eb340();
 }
 
@@ -1883,7 +1898,7 @@ extern "C" void RndrStateSetConstAlphaTint(i32 a, i32 b, f32 c, f32 *v) {
   i32 one = 1;
   g_rndr_fog_state += one;
   g_unkb102d2 += one;
-  (*(i32 *)&g_unkb10534) = 0;
+  (*(i32 *)(i32 *)&g_unkb10534) = 0;
 }
 
 struct NuRndrStateMtl {

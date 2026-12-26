@@ -86,7 +86,7 @@ typedef struct SECURITYDOORPROGRESS_s {
 } SECURITYDOORPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00964b08
-extern char *SecurityDoor_OutputName;
+char *SecurityDoor_OutputName = "Opened";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
@@ -426,7 +426,7 @@ struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00a94740
 extern APICHARSYS_s *apicharsys;
 // GLOBAL: LEGOBATMAN 0x00acd774
-extern char *g_unk00acd774;
+char *g_unk00acd774;
 // GLOBAL: LEGOBATMAN 0x00961ae4
 extern i16 g_unk00961ae4;
 // GLOBAL: LEGOBATMAN 0x00961ae8

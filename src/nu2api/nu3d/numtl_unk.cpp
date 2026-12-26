@@ -636,7 +636,8 @@ extern Unk006f6410Obj *g_unk029dcbf4;
 // GLOBAL: LEGOBATMAN 0x009a1e20
 extern char g_unk009a1e20[];
 // GLOBAL: LEGOBATMAN 0x009a1e30
-extern char g_unk009a1e30[];
+char g_unk009a1e30[16] = {0, 0, -128, 63, 0, 0, -128, -65,
+                          0, 0, -128, 63, 0, 0, -128, 63};
 
 // FUNCTION: LEGOBATMAN 0x006effa0
 void FUN_006effa0(i32 *p) {
@@ -771,8 +772,8 @@ void FUN_006f0220(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h,
   NuRndrStateSetFogState(a, b, c, g, h, i);
 }
 
-extern NUMTL *PCStartupMaterial1;
-extern NUMTL *PCStartupMaterial2;
+NUMTL *PCStartupMaterial1;
+NUMTL *PCStartupMaterial2;
 
 // FUNCTION: LEGOBATMAN 0x006f02a0
 void Unk_006f02a0(void) {}
@@ -784,7 +785,7 @@ void Unk_006f02b0(void) {}
 void Unk_006f02c0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x00b097c0
-extern f32 g_unk00b097c0;
+f32 g_unk00b097c0;
 // GLOBAL: LEGOBATMAN 0x02995e4c
 extern f32 g_unk02995e4c;
 
@@ -1516,7 +1517,7 @@ extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane) {
 // GLOBAL: LEGOBATMAN 0x029f1884
 static NUNATIVETEX **g_unk029f1884 = 0;
 
-extern int g_unk_009a7280;
+int g_unk_009a7280 = 0xffffff;
 
 // FUNCTION: LEGOBATMAN 0x00727f40
 void SetUnk009a7280(int v) { g_unk_009a7280 = v; }
@@ -2102,7 +2103,7 @@ typedef struct ANI3_JOINT { // size 0x30
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
 struct nuanimbuff_s;
-extern nuanimbuff_s *globalbuffer;
+nuanimbuff_s *globalbuffer;
 
 extern i32 MaxAnimJoints;
 
@@ -2178,7 +2179,7 @@ extern i32 g_unk029f557c;
 // GLOBAL: LEGOBATMAN 0x029f82b0
 extern f32 g_unk029f82b0[16];
 // GLOBAL: LEGOBATMAN 0x00897c08
-extern i32 g_unk00897c08;
+i32 g_unk00897c08 = 1;
 
 struct Unk0072bd40Obj {
   u8 pad0[0x10];
@@ -2277,7 +2278,7 @@ InstSurfEntry44 *FUN_0070a1e0(void *key);
 void ANI_Ani3ExtractAllNodeCurves(ANI3_PLAYHEADER *anim, f32 frame, f32 *values,
                                   i32 node, char *curve_mask);
 extern i32 g_unk009a2478;
-extern i32 g_unk00adf68c;
+extern i32 g_unkadf68c;
 
 struct IsgKey;
 i32 NuInstSurfGeom_Add(IsgKey *format);
@@ -2334,7 +2335,7 @@ i32 FUN_0072bf70(void *format, ANI3_PLAYHEADER *animation, f32 frame) {
   NuMtxSetIdentity(&geometry->matrices[0]);
   NuMtxSetIdentity(&geometry->matrices[1]);
   NuMtxSetIdentity(&geometry->matrices[2]);
-  if (g_unk009a2478 != 0 && geometry->frame_stamp < (i32)((u32)g_unk00adf68c) &&
+  if (g_unk009a2478 != 0 && geometry->frame_stamp < (i32)((u32)g_unkadf68c) &&
       animation != NULL) {
     for (i32 node = 0; node < animation->node_count; ++node) {
       f32 curves[9];

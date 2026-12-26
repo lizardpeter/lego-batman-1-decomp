@@ -20,23 +20,12 @@
 #include "nucamera_gen_api.h"
 #include "numainfilter_gen_unk_api.h"
 #include "numtl_unk_api.h"
+#include "nupostfilter.h"
 #include "nurndrstat_android_unk_api.h"
 #include "unk_00528e10_api.h"
 #include "unk_006f3b70_api.h"
 
 struct nushaderprogram_s;
-
-struct NuPostFilter {
-  static void blurSM1(nueffecttex_s *src, i32 src_level, nueffecttex_s *dst,
-                      i32 dst_level, i32 a, i32 b, bool c, f32 scale,
-                      nushaderprogram_s *program);
-  static void blur7x7(nueffecttex_s *src, i32 src_level, nueffecttex_s *dst,
-                      i32 dst_level, i32 a, i32 b, bool c, f32 scale,
-                      nushaderprogram_s *program);
-
-  // GLOBAL: LEGOBATMAN 0x029dcbf8
-  static nushaderprogram_s *blurSM1Program;
-};
 
 void Unk007002c0(nueffecttex_s *src, i32 src_level, nueffecttex_s *dst,
                  i32 dst_level, i32 a, i32 b, bool c, f32 scale,
@@ -51,48 +40,6 @@ extern nushaderprogram_s *g_unk029f3e48; // blur program
 // GLOBAL: LEGOBATMAN 0x0094c0bb
 extern u8 g_unk0094c0bb;
 
-// RTTI vtable 0x8982bc.
-struct NuMainFilterGen {
-  virtual ~NuMainFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-
-  bool enabled; // 0x04
-  u8 pad05[0x55 - 0x5];
-  bool bloom_enabled; // 0x55
-};
-
-// RTTI vtable 0x8979e4.
-struct NuMainFilter : NuMainFilterGen {
-  virtual void render();
-
-  void RenderBloom(); // the shader model 1 render path
-};
-
-// Slot order from the NuDeferredFilterGen vtable 0x897e34
-// (src/nu2api/nu3d/nudeferredfilter_gen_unk.cpp).
-struct NuDeferredFilter {
-  virtual ~NuDeferredFilter();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-  virtual void template_blurLuminanceMap(); // 9
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08, mip levels
-  u8 pad0c[0x14 - 0xc];
-  nueffecttex_s *tex14; // 0x14
-  nueffecttex_s *tex18; // 0x18
-};
-
 // FUNCTION: LEGOBATMAN 0x006fa830
 void NuPostFilter::blur7x7(nueffecttex_s *src, i32 src_level,
                            nueffecttex_s *dst, i32 dst_level, i32 a, i32 b,
@@ -101,21 +48,6 @@ void NuPostFilter::blur7x7(nueffecttex_s *src, i32 src_level,
     Unk007002c0(src, src_level, dst, dst_level, a, b, c, scale, program);
   else
     blurSM1(src, src_level, dst, dst_level, a, b, c, scale, blurSM1Program);
-}
-
-class Unk6fa8b0Gen {
-public:
-  ~Unk6fa8b0Gen();
-  Unk6fa8b0Gen *ScalarDelete(u32 flags);
-};
-
-// FUNCTION: LEGOBATMAN 0x006fa8b0
-Unk6fa8b0Gen *Unk6fa8b0Gen::ScalarDelete(u32 flags) {
-  this->~Unk6fa8b0Gen();
-  if (flags & 1) {
-    operator delete(this);
-  }
-  return this;
 }
 
 // FUNCTION: LEGOBATMAN 0x006fa8d0
@@ -133,7 +65,7 @@ void NuDeferredFilter::template_blurLuminanceMap() {
   PCDeviceSetRenderState(0x1b, 0);
   PCDeviceSetRenderState(7, 0);
   PCDeviceSetRenderState(0x34, 0);
-  NuPostFilter::blur7x7(tex14, 0, tex18, 0, 1, program, true, 1.0f,
+  NuPostFilter::blur7x7(tex14, 0, tex18, 0, 1, levels, true, 1.0f,
                         g_unk029f3e48);
 }
 
@@ -174,7 +106,7 @@ struct Unk00737dc0Scene {
 };
 
 // GLOBAL: LEGOBATMAN 0x009a2344
-extern f32 g_unk009a2344;
+f32 g_unk009a2344 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x029e3dc0
 extern Unk00737dc0Scene g_unk029e3dc0[];
 // GLOBAL: LEGOBATMAN 0x029df988
@@ -775,7 +707,7 @@ void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
   }
 }
 
-extern "C" void __cdecl __invalid_parameter_noinfo(void);
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 // MSVC8 _SECURE_SCL checked vector iterator: the base ctor zeroes the
 // container, the derived one validates the pointer and adopts it.
@@ -788,7 +720,7 @@ struct Iter006fb4a0 : IterBase006fb4a0 {
   u32 ptr;
   Iter006fb4a0(u32 p, u32 first, u32 last, const void *c) {
     if (!(first <= p && p <= last)) {
-      __invalid_parameter_noinfo();
+      _invalid_parameter_noinfo();
     }
     cont = c;
     ptr = p;
@@ -1140,7 +1072,7 @@ bool Vec006fba10::Buy(u32 n) {
   return true;
 }
 
-extern "C" void __invalid_parameter_noinfo(void);
+extern "C" void _invalid_parameter_noinfo(void);
 
 struct Pair006fc060 {
   u32 a;
@@ -1156,7 +1088,7 @@ struct Iter006fc060 {
   Iter006fc060(Pair006fc060 *p, Vec006fc060 *c);
   int operator-(const Iter006fc060 &r) const {
     if (cont == 0 || cont != r.cont) {
-      __invalid_parameter_noinfo();
+      _invalid_parameter_noinfo();
     }
     return ptr - r.ptr;
   }
@@ -1186,7 +1118,7 @@ struct Vec006fc060 {
 
 inline Iter006fc060::Iter006fc060(Pair006fc060 *p, Vec006fc060 *c) : ptr(p) {
   if (!(c == 0 || (c->first <= p && p <= c->last))) {
-    __invalid_parameter_noinfo();
+    _invalid_parameter_noinfo();
   }
   cont = c;
 }
@@ -1198,10 +1130,10 @@ inline Iter006fc060 Iter006fc060::operator+(int off) const {
 
 inline Iter006fc060 &Iter006fc060::operator+=(int off) {
   if (cont == 0) {
-    __invalid_parameter_noinfo();
+    _invalid_parameter_noinfo();
   }
   if (ptr + off > cont->last || ptr + off < cont->first) {
-    __invalid_parameter_noinfo();
+    _invalid_parameter_noinfo();
   }
   ptr += off;
   return *this;
@@ -1398,7 +1330,7 @@ void Vec006fc060::FUN_006fc060(u32 *val) {
   }
   Pair006fc060 *w = last;
   if (first > w) {
-    __invalid_parameter_noinfo();
+    _invalid_parameter_noinfo();
   }
   Iter006fc060 wi;
   wi.cont = this;
@@ -1418,7 +1350,7 @@ void Vec006fc060::FUN_006fc0f0(u32 *val) {
   }
   Pair006fc060 *w = last;
   if (first > w) {
-    __invalid_parameter_noinfo();
+    _invalid_parameter_noinfo();
   }
   Iter006fc060 wi;
   wi.cont = this;
@@ -1436,7 +1368,7 @@ struct POST_SHADER_PROGRAM_POOL {
 };
 
 // GLOBAL: LEGOBATMAN 0x029dd988
-extern POST_SHADER_PROGRAM_POOL PostShaderProgramPool;
+POST_SHADER_PROGRAM_POOL PostShaderProgramPool;
 // A shader cache entry: {compiled shader, its token stream}.
 struct ShaderEntry006fc180 {
   void *shader;
@@ -1450,15 +1382,15 @@ struct ShaderEntry006fc180 {
 };
 
 // GLOBAL: LEGOBATMAN 0x029dddb0
-extern std::vector<ShaderEntry006fc180> PostVertexShaderCache;
+std::vector<ShaderEntry006fc180> PostVertexShaderCache;
 // GLOBAL: LEGOBATMAN 0x029dddc0
-extern std::vector<ShaderEntry006fc180> PostPixelShaderCache;
+std::vector<ShaderEntry006fc180> PostPixelShaderCache;
 
 extern "C" void PCDeviceCreateVertexShader(const u32 *function, void **shader);
 extern "C" void PCDeviceCreatePixelShader(const u32 *function, void **shader);
 
 // FUNCTION: LEGOBATMAN 0x006fc180
-i32 Unk006fc180(i32 count, va_list shaders) {
+nushaderprogram_s *Unk006fc180(i32 count, va_list shaders) {
   ShaderEntry006fc180 vertex = {0, va_arg(shaders, const u32 *)};
   ShaderEntry006fc180 pixel = {0, va_arg(shaders, const u32 *)};
   for (std::vector<ShaderEntry006fc180>::iterator i =
@@ -1492,5 +1424,5 @@ i32 Unk006fc180(i32 count, va_list shaders) {
   POST_SHADER_PROGRAM *program = PostShaderProgramPool.Allocate();
   program->vertex_shader = (u32)vertex_shader;
   program->pixel_shader = (u32)pixel.shader;
-  return (i32)program;
+  return (nushaderprogram_s *)program;
 }

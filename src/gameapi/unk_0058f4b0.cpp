@@ -34,13 +34,17 @@ struct Unk58f350IV3 {
   i32 a, b, c;
 };
 // GLOBAL: LEGOBATMAN 0x00ad3b60
-extern Unk58f350IV3 nuvec_zero;
 struct nuvec_s;
-extern Unk58f350IV3 g_unk00969610;
-extern i32 g_unk00a37464;
+extern nuvec_s nuvec_zero;
+struct nuvec_s;
+Unk58f350IV3 g_unk00969610 = {0, 0, 1065353216};
+i32 g_unk00a37464;
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+
+// GLOBAL: LEGOBATMAN 0x0095e22c
+f32 g_unk0095e22c = 1.0f;
 
 struct Unk58f350Light {
   Unk58f350IV3 pos;
@@ -99,7 +103,7 @@ Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
   Unk58f350Light *light = rtlAlloc();
   if (light != NULL) {
     g_unk00a37464 = 0;
-    light->pos = (*(Unk58f350IV3 *)&nuvec_zero);
+    light->pos = (*(Unk58f350IV3 *)(Unk58f350IV3 *)&nuvec_zero);
     light->f3c = g_unk0095e22c;
     light->f40 = g_unk0095e228;
     light->colour.x = 1.0f;

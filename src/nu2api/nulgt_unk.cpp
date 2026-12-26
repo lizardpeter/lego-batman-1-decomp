@@ -162,13 +162,13 @@ typedef struct nudisplay_scene_view_s {
 // GLOBAL: LEGOBATMAN 0x00851018
 extern f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x00851088
-extern f64 g_unk00851088;
+f64 g_unk00851088 = 1.0;
 // GLOBAL: LEGOBATMAN 0x0085ad50
-extern f64 g_unk0085ad50;
+f64 g_unk0085ad50 = 0.0078125;
 // GLOBAL: LEGOBATMAN 0x00898298
-extern f64 g_unk00898298;
+f64 g_unk00898298 = 256.0;
 // GLOBAL: LEGOBATMAN 0x008982a0
-extern f64 g_unk008982a0;
+f64 g_unk008982a0 = -256.0;
 
 // Vertex-colour/normal lookup: reads the 256x256 table at +0x40 (+0x44 in
 // the twin below) bilinearly at the wrapped (a, b) position.
@@ -1580,7 +1580,7 @@ struct Unk721800Set {
   i32 *material_indices;          // 0x08
   Unk721800Set *next;             // 0x0c
 };
-extern f32 g_unk02a10c44;
+f32 g_unk02a10c44;
 void NuMtlSetUVOffsetPS(NUMTL *mtl, u32 layer, f32 u, f32 v);
 
 // FUNCTION: LEGOBATMAN 0x00721800
@@ -1757,7 +1757,7 @@ struct Unk721a80Scene {
 #include "nu3d/nuhspecial.h"
 
 // GLOBAL: LEGOBATMAN 0x009a7274
-extern i32 g_unk009a7274;
+i32 g_unk009a7274 = 1;
 
 // FUNCTION: LEGOBATMAN 0x00721a70
 void Unk_00721a70(i32 value) { g_unk009a7274 = value; }
@@ -2306,7 +2306,7 @@ struct Unk00723da0Entry {
   i32 rnd;
 };
 // GLOBAL: LEGOBATMAN 0x029e6520
-extern Unk00723da0Entry g_unk029e6520[16];
+Unk00723da0Entry g_unk029e6520[16];
 extern u32 g_unk029f2d9c;
 
 // GLOBAL: LEGOBATMAN 0x029e3ad4
@@ -3537,7 +3537,7 @@ extern u32 g_unk029f463c;
 // GLOBAL: LEGOBATMAN 0x029f1968
 extern NUVEC g_unk029f1968[8];
 // GLOBAL: LEGOBATMAN 0x029f2b14
-extern i32 g_unk029f2b14;
+i32 g_unk029f2b14;
 
 static f32 Unk726b80Fdiv(f32 a, f32 b) {
   if (a == 0.0f || b == 0.0f)

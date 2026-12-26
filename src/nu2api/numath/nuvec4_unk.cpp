@@ -425,8 +425,6 @@ struct Unk00693010Shader {
   i32 ref_count;
 };
 
-extern "C" NUMTX *__stdcall Unk_0076a176(NUMTX *, const NUMTX *, const NUMTX *);
-
 // FUNCTION: LEGOBATMAN 0x006928c0
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m) {
   f32 y = m->m01 * v->x + m->m11 * v->y + m->m21 * v->z + m->m31;
@@ -438,7 +436,8 @@ void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m) {
 
 // FUNCTION: LEGOBATMAN 0x00692930
 extern "C" NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b) {
-  return Unk_0076a176(dst, a, b);
+  return (NUMTX *)D3DXMatrixMultiply((D3DXMATRIX *)dst, (const D3DXMATRIX *)a,
+                                     (const D3DXMATRIX *)b);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692950
@@ -739,7 +738,7 @@ struct ShaderManagerHLSL {
 };
 
 struct ShaderManagerHLSL;
-extern ShaderManagerHLSL *PCShaderSlots;
+ShaderManagerHLSL *PCShaderSlots;
 
 // FUNCTION: LEGOBATMAN 0x00692c20
 void Unk_00692c20(void) {}
@@ -794,7 +793,33 @@ extern "C" void NuShaderManagerBuildPrecompiledShader(
 }
 
 // GLOBAL: LEGOBATMAN 0x00969d60
-extern char g_unk00969d60[];
+char g_unk00969d60[416] = {
+    115, 104, 97,   100, 101, 114, 115,  0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   -128, 63,  0,   0,   0,    0,   0, 0, 0,    0,  0, 0, -128, 63,
+    0,   0,   0,    0,   0,   0,   -128, 63,  0, 0, 0,    0,  0, 0, -128, 63,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, -128, 63, 0, 0, -128, 63,
+    0,   0,   0,    0,   0,   0,   -128, 63,  0, 0, 0,    0,  0, 0, -128, 63,
+    0,   0,   0,    0,   0,   0,   -128, -65, 0, 0, 0,    0,  0, 0, -128, 63,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, -128, 63,
+    0,   0,   -128, 63,  0,   0,   0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   -128, 63,  0, 0, 0,    0,  0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, -128, 63, 0, 0, 0,    0,
+    0,   0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,  0, 0, -128, 63};
 
 // FUNCTION: LEGOBATMAN 0x00692da0
 void Unk_00692da0(const char *src) { strcpy(g_unk00969d60, src); }
@@ -864,7 +889,7 @@ void ShaderSlotsRetr::BindShader(Unk00692f20Slot *slot) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00969f00
-extern f32 g_unk00969f00;
+f32 g_unk00969f00 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x00692ec0
 void Unk_00692ec0(f32 value) { g_unk00969f00 = value; }

@@ -489,7 +489,7 @@ extern u32 g_unk00acb874;
 i32 g_unk00acb87c;
 u16 g_unk00acb888;
 i32 *g_unk00acb88c;
-extern char g_unk00acb894[][32];
+char g_unk00acb894[246][32];
 
 #define CCL ((CCList00621e10 *)g_unk00acb860)
 static __inline CCEntry00621e10 *CCEntries00621e10() {
@@ -568,7 +568,7 @@ i32 g_unk00acd75c;
 // GLOBAL: LEGOBATMAN 0x00acd764
 i32 g_unk00acd764;
 // GLOBAL: LEGOBATMAN 0x00963fe8
-extern i32 g_unk00963fe8;
+i32 g_unk00963fe8 = 1;
 
 // Stand-ins for the empty 0x00620780 and 0x00620790 as seen with arguments:
 // calls that survive with both arguments pushed fit an empty (...) function.
@@ -2458,7 +2458,7 @@ void CC_dance_action(NUFPAR *parser) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00acd770
-extern u8 (*g_unk00acd770)(char *name);
+u8 (*g_unk00acd770)(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00627ac0
 void CC_phobia(NUFPAR *parser) {
@@ -2623,7 +2623,7 @@ struct AnimIncSlot {
 // GLOBAL: LEGOBATMAN 0x00acb890
 VARIPTR *g_unk00acb890;
 // GLOBAL: LEGOBATMAN 0x00aa0568
-extern char ConfigBuffer[];
+char ConfigBuffer[65536];
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 i32 Text_StripComments(char *text, char *dest, i32 separators);
 void FUN_00621fd0(NUFPAR *parser);
@@ -2840,7 +2840,7 @@ extern CHARACTERDATA_s *CDataList;
 #define CCDATA ((CCData00628a70 *)((CharData00629270 *)CDataList))
 
 // GLOBAL: LEGOBATMAN 0x00a98558
-extern char MiniBuffer[];
+char MiniBuffer[32768];
 // GLOBAL: LEGOBATMAN 0x00964030
 extern char ConfigChar_Keywords[];
 // GLOBAL: LEGOBATMAN 0x00963fc8
@@ -3404,7 +3404,7 @@ union variptr_u;
 extern variptr_u permbuffer_ptr;
 union variptr_u;
 extern variptr_u permbuffer_end;
-extern i32 g_unk00963fc4;
+i32 g_unk00963fc4 = 1;
 extern i32 g_unk00acd754;
 
 void *NuFilePakLoad(char *filepath, VARIPTR *buf, VARIPTR buf_end,

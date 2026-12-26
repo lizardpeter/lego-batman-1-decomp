@@ -1221,7 +1221,8 @@ void CD3DCore::SetViewport(const D3DVIEWPORT9 *vp) {
   viewport = *vp;
 }
 
-extern i32 PS2_REZ_W, PS2_REZ_H;
+extern i32 PS2_REZ_W;
+extern i32 PS2_REZ_H;
 void Unk_0071a200(f32 a, f32 b);
 void NuVpSetPosition(f32 x, f32 y);
 void NuVpSetSize2(f32 width, f32 height);
@@ -1654,7 +1655,6 @@ void CD3DCore::PreInitialize() {
 }
 
 extern void FUN_005328b6();
-extern "C" void FUN_0073d2ca(void *p);
 
 // FUNCTION: LEGOBATMAN 0x0052c160
 void CD3DCore::FUN_0052c160() {
@@ -1662,7 +1662,7 @@ void CD3DCore::FUN_0052c160() {
   if (*(i32 *)(p + 0x5d4) == 0x10de)
     FUN_005328b6();
   if (*(void **)(p + 0x61c) != 0) {
-    FUN_0073d2ca(*(void **)(p + 0x61c));
+    operator delete(*(void **)(p + 0x61c));
     *(void **)(p + 0x61c) = 0;
   }
   FUN_0052ada0();
@@ -1744,8 +1744,10 @@ void Unk_InlineUser_VecWrap_00529f60(f32 *v) {
   NuVecMtxTransformInline(v, v + 4, v + 8);
 }
 
-extern i32 PS2_REZ_W, PS2_REZ_H;
-extern i32 g_unk0968f60, g_unk0968f64;
+extern i32 PS2_REZ_W;
+extern i32 PS2_REZ_H;
+extern i32 PS2_VCNTR_X;
+extern i32 PS2_VCNTR_Y;
 
 struct Unk_VtObj;
 struct Unk_VtObj2;
@@ -2130,9 +2132,9 @@ void CD3DCore::FUN_0052d040() {
   i32 w = *(i32 *)(p + 0x140);
   PS2_REZ_W = w;
   i32 h = *(i32 *)(p + 0x144);
-  g_unk0968f60 = w / 2;
+  PS2_VCNTR_X = w / 2;
   PS2_REZ_H = h;
-  g_unk0968f64 = h / 2;
+  PS2_VCNTR_Y = h / 2;
   FUN_0052b7b0();
 }
 
@@ -2166,8 +2168,8 @@ void CD3DCore::FUN_0052d130(PC_EFFECT_SURFACE *rt, i32 index) {
     FUN_0052bb90(index, NULL);
   }
   if (index == 0) {
-    g_unk0968f60 = PS2_REZ_W / 2;
-    g_unk0968f64 = PS2_REZ_H / 2;
+    PS2_VCNTR_X = PS2_REZ_W / 2;
+    PS2_VCNTR_Y = PS2_REZ_H / 2;
     FUN_0052b7b0();
   }
 }
@@ -2200,7 +2202,8 @@ extern "C" i32 PCDeviceTestCooperativeLevel();
 
 extern i32 g_shadowMethod;
 extern i32 g_unk0094c0a8;
-extern u8 g_unk0094c099, g_unk0094c09a;
+extern u8 g_unk0094c099;
+extern u8 g_unk0094c09a;
 
 // GLOBAL: LEGOBATMAN 0x0094c04c
 extern i32 g_unk0094c04c;
@@ -2430,9 +2433,9 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
     i32 w = s->pp.BackBufferWidth;
     PS2_REZ_W = w;
     i32 h = s->pp.BackBufferHeight;
-    g_unk0968f60 = w / 2;
+    PS2_VCNTR_X = w / 2;
     PS2_REZ_H = h;
-    g_unk0968f64 = h / 2;
+    PS2_VCNTR_Y = h / 2;
   } else if (g_unk0094d3a0 != 0) {
     HRESULT cooperative = PCDeviceTestCooperativeLevel();
     if (cooperative < 0) {
@@ -2465,9 +2468,9 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
       i32 w = s->pp.BackBufferWidth;
       PS2_REZ_W = w;
       i32 h = s->pp.BackBufferHeight;
-      g_unk0968f60 = w / 2;
+      PS2_VCNTR_X = w / 2;
       PS2_REZ_H = h;
-      g_unk0968f64 = h / 2;
+      PS2_VCNTR_Y = h / 2;
       FUN_00529c90(1);
       rebuild = false;
     }
@@ -2595,9 +2598,9 @@ void CD3DCore::FUN_0052ddc0(char skip) {
   i32 w = *(i32 *)(p + 0x140);
   PS2_REZ_W = w;
   i32 h = *(i32 *)(p + 0x144);
-  g_unk0968f60 = w / 2;
+  PS2_VCNTR_X = w / 2;
   PS2_REZ_H = h;
-  g_unk0968f64 = h / 2;
+  PS2_VCNTR_Y = h / 2;
   FUN_0052b7b0();
 }
 
@@ -2710,9 +2713,12 @@ extern "C" void
 PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
                                 IDirect3DVertexDeclaration9 **decl);
 // GLOBAL: LEGOBATMAN 0x0094dff0
-extern D3DVERTEXELEMENT9 g_unk0094dff0[];
+D3DVERTEXELEMENT9 g_unk0094dff0[6] = {{0, 0, 3},       {0, 16, 1, 0, 5},
+                                      {255, 0, 17},    {0, 0, 1, 0, 9},
+                                      {0, 8, 1, 0, 5}, {255, 0, 17}};
 // GLOBAL: LEGOBATMAN 0x0094e020
-extern D3DVERTEXELEMENT9 g_unk0094e020[];
+D3DVERTEXELEMENT9 g_unk0094e020[4] = {
+    {0, 0, 3, 0, 9}, {0, 16, 4, 0, 10}, {0, 20, 1, 0, 5}, {255, 0, 17}};
 
 // FUNCTION: LEGOBATMAN 0x0052e2d0
 void CD3DCore::FUN_0052e2d0() {
@@ -2764,7 +2770,8 @@ void CD3DCore::FUN_0052e2d0() {
   PCDeviceCreateVertexDeclaration(g_unk0094e020, &screen_uv_declaration);
 }
 
-extern i32 PS2_REZ_W, PS2_REZ_H;
+extern i32 PS2_REZ_W;
+extern i32 PS2_REZ_H;
 
 // FUNCTION: LEGOBATMAN 0x0052d320
 void CD3DCore::FUN_0052d320(struct nueffecttex_s *texture) {

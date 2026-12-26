@@ -321,7 +321,7 @@ i32 WorldMapBase::GetLocationId(char *name) const {
 // GLOBAL: LEGOBATMAN 0x00968c60
 f32 g_unk00968c60[4] = {1.0f, 1.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x00852290
-extern const f64 g_unk00852290;
+extern const f64 g_unk00852290 = 2.0;
 
 static inline f32 WMBlend(f32 x, f32 t) {
   f32 p = (f32)((1.0 - t * g_unk00852290) * x);

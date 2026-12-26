@@ -36,8 +36,8 @@
 #include "unk_005be5b0_api.h"
 extern NUCAMERA global_camera;
 extern i32 VehicleArea;
-extern f32 DrawGameObjectsVehicleFarClip;
-extern f32 DrawGameObjectsFarClip;
+f32 DrawGameObjectsVehicleFarClip = 50.0f;
+f32 DrawGameObjectsFarClip = 20.0f;
 extern "C" void DrawGameObjectsDraw(i32 a);
 
 // FUNCTION: LEGOBATMAN 0x0042ce40
@@ -130,8 +130,9 @@ struct Unk0042World {
   AISYS_s *ai_sys; // 0x2bf8
 };
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *g_unk00960894;
-#define WORLD ((Unk0042World *)g_unk00960894)
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
+#define WORLD ((Unk0042World *)((char *)WORLD))
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab3790
@@ -345,19 +346,19 @@ extern i32 g_unk009629c4;
 // GLOBAL: LEGOBATMAN 0x00aca34c
 extern i32 g_unk00aca34c;
 // GLOBAL: LEGOBATMAN 0x00ab37a0
-extern char g_unk00ab37a0[][0x38];
+char g_unk00ab37a0[8][0x38];
 // GLOBAL: LEGOBATMAN 0x009be678
 extern char g_unk009be678[][0x190];
 // GLOBAL: LEGOBATMAN 0x009c5880
 extern u32 g_unk009c5880[8];
 // GLOBAL: LEGOBATMAN 0x009cdd08
-extern u8 g_unk009cdd08[8];
+u8 g_unk009cdd08[8];
 // GLOBAL: LEGOBATMAN 0x009c594c
-extern Unk42d220Score g_unk009c594c[];
+Unk42d220Score g_unk009c594c[2];
 // GLOBAL: LEGOBATMAN 0x009631f0
 extern i32 g_unk009631f0;
 // GLOBAL: LEGOBATMAN 0x009c62d8
-extern char g_unk009c62d8[][0x630];
+char g_unk009c62d8[2][0x630];
 // GLOBAL: LEGOBATMAN 0x009bf2f8
 extern char g_unk009bf2f8[][0x840];
 struct ItemTable;
@@ -819,9 +820,9 @@ struct CHARCONTEXTINFO {
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936b74
-extern i32 g_unk00936b74;
+i32 g_unk00936b74 = 3;
 // GLOBAL: LEGOBATMAN 0x00936b78
-extern i32 g_unk00936b78;
+i32 g_unk00936b78 = 1;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -1013,11 +1014,11 @@ extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x009c600c
 extern f32 drop_back_in_timer;
 // GLOBAL: LEGOBATMAN 0x00936c58
-extern u8 g_unk00936c58[2];
+u8 g_unk00936c58[2] = {5, 5};
 // GLOBAL: LEGOBATMAN 0x00936c5c
-extern i16 g_unk00936c5c[2];
+i16 g_unk00936c5c[2] = {-1, -1};
 // GLOBAL: LEGOBATMAN 0x00936b7c
-extern i8 DropInPendingPlayer;
+i8 DropInPendingPlayer = -1;
 i8 g_unk00936b7c = -1;
 // GLOBAL: LEGOBATMAN 0x00936b7d
 i8 DropInConfigurationPlayer = -1;
@@ -1033,7 +1034,7 @@ extern i32 g_unk00a97d9c;
 // GLOBAL: LEGOBATMAN 0x00960314
 extern i32 BonusWinner;
 // GLOBAL: LEGOBATMAN 0x0093af98
-extern f32 g_unk0093af98;
+f32 g_unk0093af98 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x0096069c
 extern f32 TOGGLEHOLDTIME;
 // GLOBAL: LEGOBATMAN 0x00a9600c

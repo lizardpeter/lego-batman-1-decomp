@@ -161,9 +161,11 @@ struct FadeSpecial {
   void *b;
   void *special;
 };
-extern i32 NuFadeObjEnabled;
+i32 NuFadeObjEnabled = 1;
 FadeGrpView *NuFadeObjCurGrp;
-extern f32 FadeCamX, FadeCamY, FadeCamZ;
+extern f32 FadeCamX;
+extern f32 g_nuWindCamY;
+extern f32 g_nuWindCamZ;
 
 struct FadeDispSpecial {
   u8 pad[0xc0];
@@ -325,8 +327,8 @@ extern "C" void NuFadeObjUpdateArray(nuvec_s **positions) {
   for (g = 0; g < NuFadeMaxGroupsPC; ++g, ++group) {
     if (group->active) {
       if ((group->cx - FadeCamX) * (group->cx - FadeCamX) +
-              (group->cy - FadeCamY) * (group->cy - FadeCamY) +
-              (group->cz - FadeCamZ) * (group->cz - FadeCamZ) <
+              (group->cy - g_nuWindCamY) * (group->cy - g_nuWindCamY) +
+              (group->cz - g_nuWindCamZ) * (group->cz - g_nuWindCamZ) <
           group->cull_distance_squared) {
         group->in_range = 1;
         if (group->flags) {
@@ -404,9 +406,10 @@ void NuFadeObjDraw(void) {
         continue;
       }
       for (i = 0; i < group->count; ++i, ++matrix) {
-        distance_squared = (matrix->m30 - FadeCamX) * (matrix->m30 - FadeCamX) +
-                           (matrix->m31 - FadeCamY) * (matrix->m31 - FadeCamY) +
-                           (matrix->m32 - FadeCamZ) * (matrix->m32 - FadeCamZ);
+        distance_squared =
+            (matrix->m30 - FadeCamX) * (matrix->m30 - FadeCamX) +
+            (matrix->m31 - g_nuWindCamY) * (matrix->m31 - g_nuWindCamY) +
+            (matrix->m32 - g_nuWindCamZ) * (matrix->m32 - g_nuWindCamZ);
         if (distance_squared < far_squared) {
           if (distance_squared < near_squared) {
             matrix->m23 = 0.0f;

@@ -25,6 +25,9 @@
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00966720
+i32 g_unk00966720 = 1;
+
 // FUNCTION: LEGOBATMAN 0x00642690
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x006426b0
@@ -52,7 +55,7 @@ void Unk_InlineUser_00642690(f32 *v, f32 a, i32 i) {
 i32 Unk_InlineUser_NuASin_006426e0(f32 a) { return NuASin(a); }
 
 // GLOBAL: LEGOBATMAN 0x00966734
-extern f32 g_unk00966734[4];
+f32 g_unk00966734[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x00966744
 extern f32 g_unk00966744;
 // GLOBAL: LEGOBATMAN 0x00966748
@@ -145,7 +148,7 @@ Unk00ad1080 *SuperCarry_FindCoopCarryByObj(GameObject_s *key) {
   return 0;
 }
 
-extern i32 (*CanSuperCarryFn)(char *);
+i32 (*CanSuperCarryFn)(char *);
 
 struct Unk00642b70Slot {
   u8 active;
@@ -245,13 +248,14 @@ u32 FUN_00642c00(char *obj, void *special, u16 target, f32 *out, f32 *out2,
 }
 
 extern f32 g_unk009ca98c;
-extern i32 g_unk00ad10a4;
+i32 g_unk00ad10a4;
 extern u32 ClimbTypes[][7];
 extern "C" void NewTerrPlatformsOff(void);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00960a28
 extern i32 g_unk00960a28;
 // GLOBAL: LEGOBATMAN 0x00960a2c
@@ -269,8 +273,8 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
   f32 a[3];
   f32 c[3];
   char *hit = (char *)Plug_FindNearest(
-      (Unk66e8b0List *)*(void **)(WORLD + 0x52f8), (nuvec_s *)pos, &dist, 1,
-      *(u16 *)(inner + 0xaa), 0);
+      (Unk66e8b0List *)*(void **)(((char *)WORLD) + 0x52f8), (nuvec_s *)pos,
+      &dist, 1, *(u16 *)(inner + 0xaa), 0);
   if (hit != 0 && dist < *(f32 *)(hit + 0x40) * *(f32 *)(hit + 0x40)) {
     if (from != 0) {
       i32 i;
@@ -285,11 +289,11 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
           c[1] = a[1] + t * (*(f32 *)(hit + 0x14) - a[1]);
           c[2] = a[2] + (*(f32 *)(hit + 0x18) - a[2]) * t;
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(char **)(*(char **)(WORLD + 0x138) + 8) +
+              *(i32 *)(*(char **)(*(char **)(((char *)WORLD) + 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
               (nuvec_s *)c, 1, 0, 0);
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(char **)(*(char **)(WORLD + 0x138) + 8) +
+              *(i32 *)(*(char **)(*(char **)(((char *)WORLD) + 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
               (nuvec_s *)a, 1, 0, 0);
           i++;
@@ -298,7 +302,8 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
     }
     Plug_MakeDrawMtx((carry_plug_s *)hit, (numtx_s *)inner);
     Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
-    *(i32 *)(hit + 0x28) = (i32)(inner - *(char **)(WORLD + 0x5230)) / 300;
+    *(i32 *)(hit + 0x28) =
+        (i32)(inner - *(char **)(((char *)WORLD) + 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
     GizmoBlowUp_AddEffects((nuvec_s *)(hit + 0x10), (GIZMOBLOWUP_s *)inner, 0,
                            3, 0);
@@ -451,7 +456,7 @@ void FUN_00643460(char *obj) {
   }
 }
 
-extern f32 EShadY;
+f32 EShadY;
 struct Unk005c2250TerLayer;
 extern Unk005c2250TerLayer g_unk0096274c[];
 
@@ -496,7 +501,7 @@ extern u16 g_unk00966758;
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
 // GLOBAL: LEGOBATMAN 0x0096671c
-extern i32 g_unk0096671c;
+i32 g_unk0096671c = 1;
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;

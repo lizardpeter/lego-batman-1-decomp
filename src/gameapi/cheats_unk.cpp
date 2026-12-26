@@ -192,7 +192,7 @@ i32 g_unk00960b00 = -1;
 // GLOBAL: LEGOBATMAN 0x00960b04
 i32 g_unk00960b04 = -1;
 // GLOBAL: LEGOBATMAN 0x00abe2bc
-extern i16 POWERUP_TEXTID;
+i16 POWERUP_TEXTID;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
@@ -283,7 +283,7 @@ void Cheat_SetArea(i32 cheat, i32 area_id) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00abe2c0
-extern u32 *g_unk00abe2c0;
+u32 *g_unk00abe2c0;
 
 // FUNCTION: LEGOBATMAN 0x005cee40
 void UnlockCheat(i32 cheat) {

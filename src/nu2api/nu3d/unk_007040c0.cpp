@@ -22,6 +22,7 @@
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
 #include "numtl_unk_api.h"
+#include "nupostfilter_inl.h"
 #include "nutex.h"
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
@@ -29,13 +30,17 @@
 extern "C" f32 NuFsqrt(f32 f);
 
 // GLOBAL: LEGOBATMAN 0x00897ae8
-extern u16 PostShadowCubeFaceIndices[6][4];
+u16 PostShadowCubeFaceIndices[6][4] = {{0, 1, 2, 3}, {3, 2, 6, 7},
+                                       {7, 6, 5, 4}, {4, 5, 1},
+                                       {1, 5, 6, 2}, {4, 0, 3, 7}};
 // GLOBAL: LEGOBATMAN 0x00897b60
 extern u16 cubeEdgeIndices[12][2];
 // GLOBAL: LEGOBATMAN 0x00897b90
-extern i32 cubeEdgeTopologies[12][2];
+i32 cubeEdgeTopologies[12][2] = {{3},    {4},    {1},    {5},
+                                 {2, 3}, {2, 4}, {2, 1}, {2, 5},
+                                 {5, 3}, {3, 4}, {4, 1}, {1, 5}};
 // GLOBAL: LEGOBATMAN 0x009a76c8
-extern f32 PostShadowPlaneExtrusion;
+f32 PostShadowPlaneExtrusion = 120.0f;
 
 static void OccluderVecSub(NUVEC &difference, const NUVEC &a, const NUVEC &b) {
   difference.x = a.x - b.x;
@@ -90,31 +95,6 @@ struct __declspec(align(16)) nuvec4_s {
   }
 };
 
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen() {}
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuSSAOFilterGen : NuPostFilterGen {
-  NuSSAOFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-};
-
 // FUNCTION: LEGOBATMAN 0x007040c0
 NuSSAOFilterGen::NuSSAOFilterGen() {}
 
@@ -123,7 +103,7 @@ struct Obj_007040d0 {
   i32 v;
 };
 struct NuPostFilterGen;
-extern NuPostFilterGen *g_unk029f3e1c;
+NuPostFilterGen *g_unk029f3e1c;
 
 // FUNCTION: LEGOBATMAN 0x007040d0
 void SetUnk029f3e1c_v(i32 v) {
@@ -1242,7 +1222,7 @@ void FUN_00706c10(f32 *m, f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11,
 }
 
 // FUNCTION: LEGOBATMAN 0x00706c90
-void FUN_00706c90(char *p, Unk006fe540Shaders *) {
+void FUN_00706c90(char *p, nushaderprogram_s *) {
   PCDeviceSetPixelShaderConstantsF(0x85, (f32 *)(p + 0x12c), 1);
   PCDeviceSetPixelShaderConstantsF(0x86, (f32 *)(p + 0x13c), 1);
   PCDeviceSetPixelShaderConstantsF(0x88, (f32 *)(p + 0x14c), 1);
@@ -1257,22 +1237,16 @@ void FUN_00706c90(char *p, Unk006fe540Shaders *) {
                                      ((Unk706c90 *)p)->lights[i].c, 1);
   }
 }
-struct IDirect3DVertexShader9;
-struct IDirect3DPixelShader9;
-struct Unk006fe540Shaders {
-  IDirect3DVertexShader9 *vertex;
-  IDirect3DPixelShader9 *pixel;
-};
-extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
-extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
+extern "C" void PCDeviceSetVertexShader(void *shader);
+extern "C" void PCDeviceSetPixelShader(void *shader);
 // GLOBAL: LEGOBATMAN 0x029dcbec
-extern IDirect3DVertexShader9 *g_nutex_029dcbec;
+extern void *g_nutex_029dcbec;
 // GLOBAL: LEGOBATMAN 0x029dcbf0
-extern IDirect3DPixelShader9 *g_nutex_029dcbf0;
+extern void *g_nutex_029dcbf0;
 
 // Stand-in for 0x006fe540 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_00706d40 its register convention.
-static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
+static void Nu3dSetShaders(nushaderprogram_s *shaders) {
   if (shaders != 0) {
     if (g_nutex_029dcbec != shaders->vertex) {
       PCDeviceSetVertexShader(shaders->vertex);
@@ -1299,11 +1273,11 @@ extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x029f3e50
-extern Unk006fe540Shaders *g_unk029f3e50;
+extern nushaderprogram_s *g_unk029f3e50;
 // GLOBAL: LEGOBATMAN 0x029f3e90
-extern Unk006fe540Shaders *g_unk029f3e90;
+extern nushaderprogram_s *g_unk029f3e90;
 // GLOBAL: LEGOBATMAN 0x029f3e94
-extern Unk006fe540Shaders *g_unk029f3e94;
+extern nushaderprogram_s *g_unk029f3e94;
 
 static void Unk_BindSampled706d40(nueffecttex_s *tex, u32 stage) {
   if (tex != 0) {
@@ -1483,7 +1457,7 @@ extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count);
 
 // GLOBAL: LEGOBATMAN 0x009a2348
-extern i32 g_unk009a2348;
+i32 g_unk009a2348 = 10;
 // GLOBAL: LEGOBATMAN 0x0094c0a8
 extern i32 g_unk0094c0a8;
 // GLOBAL: LEGOBATMAN 0x009d10c4
@@ -1492,8 +1466,8 @@ struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b08080
 extern NuTexMat16 g_unkb08080;
 struct Unk7150Shaders {
-  IDirect3DVertexShader9 *vs;
-  IDirect3DPixelShader9 *ps;
+  void *vs;
+  void *ps;
 };
 struct Unk7150Ctl {
   i32 mode; // 0x0: 1 or 2
@@ -3172,7 +3146,7 @@ void NuShadowSlotAdd(ShadowSlotView *slot, int value) {
   }
 }
 
-extern unsigned char g_dynamicLightsInit;
+unsigned char g_dynamicLightsInit;
 
 // FUNCTION: LEGOBATMAN 0x0072afd0
 Cam00705500 *NuDynamicLightAlloc(void) {
@@ -3196,9 +3170,9 @@ Cam00705500 *NuDynamicLightAlloc(void) {
 // GLOBAL: LEGOBATMAN 0x00adf718
 extern i32 g_unk00adf718;
 // GLOBAL: LEGOBATMAN 0x009a782c
-extern f32 g_unk009a782c;
+f32 g_unk009a782c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009a7828
-extern f32 g_unk009a7828;
+f32 g_unk009a7828 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00898390
 extern NUMTX g_unk00898390;
 

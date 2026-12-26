@@ -352,7 +352,7 @@ struct nuhspecial_s;
 // GLOBAL: LEGOBATMAN 0x0093e71c
 extern GizPanelModelInfo g_unk0093e71c[];
 // GLOBAL: LEGOBATMAN 0x0093e74c
-extern char *g_unk0093e74c;
+char *g_unk0093e74c = "Joker_Buzzer_Motor_lp";
 struct GameObject_s;
 extern GameObject_s *Player[8];
 struct nugscn_s;
@@ -892,7 +892,7 @@ void GizPanels_StoreProgress(void *world_ptr, void *unused, void *data) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0093e748
-extern char *g_unk0093e748;
+char *g_unk0093e748 = "ElecHand_Mach";
 
 void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count,
                          i32 max_sfx_count);
@@ -1021,15 +1021,15 @@ struct GizPanelMoveObject {
 };
 
 // GLOBAL: LEGOBATMAN 0x00936c64
-extern f32 g_unk00936c64;
+f32 g_unk00936c64 = 0.02f;
 // GLOBAL: LEGOBATMAN 0x00936c68
-extern f32 g_unk00936c68;
+f32 g_unk00936c68 = 0.1f;
 // GLOBAL: LEGOBATMAN 0x00936c6c
-extern f32 g_unk00936c6c;
+f32 g_unk00936c6c = 0.01f;
 // GLOBAL: LEGOBATMAN 0x00936c70
-extern f32 g_unk00936c70;
+f32 g_unk00936c70 = 0.1f;
 // GLOBAL: LEGOBATMAN 0x009c59c8
-extern i32 g_unk009c59c8;
+i32 g_unk009c59c8;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 

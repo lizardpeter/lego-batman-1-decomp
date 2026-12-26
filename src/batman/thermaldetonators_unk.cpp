@@ -208,7 +208,7 @@ struct TdPad {
 };
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
-extern i32 DAT_00965618;
+i32 DAT_00965618 = 1;
 extern nuvec_s v001;
 i32 RotDiff(u16 current, u16 target);
 

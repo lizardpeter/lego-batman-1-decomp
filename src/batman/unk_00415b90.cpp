@@ -78,7 +78,8 @@ struct Unk415d00World {
 };
 
 // GLOBAL: LEGOBATMAN 0x00960894
-extern Unk415d00World *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 
@@ -100,8 +101,9 @@ struct Unk415c20Debris {
 
 // FUNCTION: LEGOBATMAN 0x00415c20
 static void FUN_00415c20(char *part) {
-  AddVariableShotDebrisEffect(((Unk415c20Debris *)WORLD->debris)->set->effect,
-                              (nuvec_s *)(part + 0x88), 2, 0, 0);
+  AddVariableShotDebrisEffect(
+      ((Unk415c20Debris *)((Unk415d00World *)WORLD)->debris)->set->effect,
+      (nuvec_s *)(part + 0x88), 2, 0, 0);
 }
 
 // Keeps FUN_00415c20 alive and static until its address-taking user is in this
@@ -140,10 +142,14 @@ void *Unk_InlineUser_00415c60(void) { return (void *)FUN_00415c60; }
 
 // FUNCTION: LEGOBATMAN 0x00415d00
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
-  AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, 0x26, position);
-  AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, 0x27, position);
-  AddGameDebris((APIDEBRISSYS_s *)WORLD->debris, 0x28, position);
-  AddPartDebris((partdebrissys_s *)WORLD->part_debris, 0, position);
+  AddGameDebris((APIDEBRISSYS_s *)((Unk415d00World *)WORLD)->debris, 0x26,
+                position);
+  AddGameDebris((APIDEBRISSYS_s *)((Unk415d00World *)WORLD)->debris, 0x27,
+                position);
+  AddGameDebris((APIDEBRISSYS_s *)((Unk415d00World *)WORLD)->debris, 0x28,
+                position);
+  AddPartDebris((partdebrissys_s *)((Unk415d00World *)WORLD)->part_debris, 0,
+                position);
   NewRumbleAllPlayers(0.5f, 0.0f, 2, 0);
   GameAudio_PlaySfx(0x86, position, 0, 0);
   f32 strength = 0.5f;

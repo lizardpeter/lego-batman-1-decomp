@@ -76,7 +76,7 @@ i32 g_unk00aca598;
 i32 g_unk00aca59c;
 
 // GLOBAL: LEGOBATMAN 0x00aca554
-extern AREADATA *ADataList;
+AREADATA *ADataList;
 
 typedef struct nugscn_s NUGSCN;
 
@@ -198,7 +198,7 @@ struct EXPLOSION {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca018
-extern EXPLOSION Explosion[8];
+EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca1d8
 i32 i_explosion;
 
@@ -655,7 +655,7 @@ void AddPartDebris(PARTDEBRISSYS *sys, i32 index, NUVEC *position) {
 }
 
 extern nuvec_s g_unk009c59e4;
-extern f32 g_unk009622fc;
+f32 g_unk009622fc = 10.0f;
 f32 brickimpactwait;
 i32 FUN_0073c990(f32 v);
 
@@ -785,7 +785,7 @@ Part8380 *FUN_005f7d90(void *owner, nuvec_s *position, f32 radius, u32 flags,
 extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x009623a0
 static i32 g_unk009623a0 = 30;
-extern u16 temp_zrot;
+extern i16 temp_zrot;
 extern u16 temp_xrot;
 extern f32 AreaPickupScale;
 extern f32 AreaPickupGravity;
@@ -803,7 +803,7 @@ void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale) {
                      ((g_unk009623a0 << 16) / 360));
     x_random = (u16)(qrand() / (65535 / ((spread << 16) / 360) + 1) -
                      ((g_unk009623a0 << 16) / 360));
-    NuVecRotateZ(out, out, (u16)(z_random + temp_zrot));
+    NuVecRotateZ(out, out, (u16)(z_random + ((u16)temp_zrot)));
     NuVecRotateX(out, out, (u16)(x_random + temp_xrot));
     NuVecScale(out, out, scale);
   } else {
@@ -1284,7 +1284,7 @@ struct AreaGCDataView {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca45c
-extern APICHARACTERMODELLIST_s Area_PlayerModelList[];
+APICHARACTERMODELLIST_s Area_PlayerModelList[9];
 struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb82c
 extern GAMECHARACTERDATA_s *GCDataList;
@@ -1457,13 +1457,13 @@ i32 Area_PlayerModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca34c
 i32 g_unk00aca34c;
 // GLOBAL: LEGOBATMAN 0x00aca274
-extern i16 Area_PlayerIDList[];
+i16 Area_PlayerIDList[10];
 // GLOBAL: LEGOBATMAN 0x00aca288
-extern APICHARACTERMODELLIST_s Area_StoryModelList[];
+APICHARACTERMODELLIST_s Area_StoryModelList[49];
 // GLOBAL: LEGOBATMAN 0x00aca488
 i32 Area_StoryModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca350
-extern APICHARACTERMODELLIST_s Area_FreePlayModelList[];
+APICHARACTERMODELLIST_s Area_FreePlayModelList[49];
 // GLOBAL: LEGOBATMAN 0x00aca414
 i32 Area_FreePlayModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca418
@@ -1487,7 +1487,7 @@ i32 g_unk00aca43c;
 // GLOBAL: LEGOBATMAN 0x00aca458
 i32 g_unk00aca458;
 // GLOBAL: LEGOBATMAN 0x00aca490
-extern APICHARACTERMODELLIST_s Area_MissionModelList[];
+APICHARACTERMODELLIST_s Area_MissionModelList[49];
 // GLOBAL: LEGOBATMAN 0x00aca484
 i32 Area_MissionModelCount;
 struct LevelLoad_unk;
@@ -1997,7 +1997,7 @@ struct AreaSaveView5fcbd0 {
 };
 
 struct AREASAVE_s;
-extern AREASAVE_s *Game_AreaSave;
+AREASAVE_s *Game_AreaSave;
 
 struct AreaPosView5fc4d0 {
   char pad0[8];

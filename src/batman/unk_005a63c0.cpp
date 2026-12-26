@@ -929,7 +929,7 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+i32 Unk0095f734 = 16;
 // GLOBAL: LEGOBATMAN 0x00960550
 extern i32 g_unk00960550;
 // GLOBAL: LEGOBATMAN 0x00960dfc
@@ -939,7 +939,7 @@ extern i16 g_unk00961acc;
 // GLOBAL: LEGOBATMAN 0x00966624
 extern i32 g_unk00966624;
 // GLOBAL: LEGOBATMAN 0x00a97dbc
-extern f32 g_unk00a97dbc[2];
+f32 g_unk00a97dbc[2];
 
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);

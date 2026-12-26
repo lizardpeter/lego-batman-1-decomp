@@ -183,7 +183,7 @@ extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00961a60
-extern i16 g_unk00961a60;
+i16 g_unk00961a60 = -1;
 // GLOBAL: LEGOBATMAN 0x009618a4
 extern i16 ClimbDefault;
 // GLOBAL: LEGOBATMAN 0x00a95800

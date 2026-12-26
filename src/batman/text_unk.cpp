@@ -79,10 +79,10 @@ u32 CD3DCore::GetAspectMode() {
 }
 
 // GLOBAL: LEGOBATMAN 0x0093547c
-extern i32 g_unk0093547c;
+i32 g_unk0093547c = 157286400;
 // GLOBAL: LEGOBATMAN 0x00a958a0
 union variptr_u;
-extern variptr_u permbuffer_base;
+variptr_u permbuffer_base;
 // GLOBAL: LEGOBATMAN 0x00a9589c
 VARIPTR g_unk00a9589c;
 // GLOBAL: LEGOBATMAN 0x00a958d8
@@ -173,29 +173,30 @@ f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
 void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
                   const char *icon, const char *title, i32 flags);
 
-extern variptr_u permbuffer_end;
-extern char g_unk009be490[];
+variptr_u permbuffer_end;
+char g_unk009be490[260];
 struct FRAME_PAD;
 // GLOBAL: LEGOBATMAN 0x00a97b88
-extern nupad_s *g_unk00a97b88[];
+nupad_s *g_unk00a97b88[2];
 extern char g_unk008511c0[];
 i32 g_unk009be48c;
 extern i32 g_unk00a96070;
 i32 g_unk009be594;
-extern i32 g_unk0093546c;
+i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
 i32 g_unk009be59c;
-extern i32 g_unk0093555c;
+i32 g_unk0093555c = (i32) "GAME.DAT";
 // GLOBAL: LEGOBATMAN 0x0094bc40
 extern Unk408900Settings g_PCSettings;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
-extern char *g_unk00940ef4;
-extern char g_unk00940ef8[];
+char *g_unk00940ef4 = "null.ico";
+char g_unk00940ef8[64] = "LEGO Batman";
 struct nucamera_s;
-extern nucamera_s *pNuCam;
 struct numtx_s;
-extern i32 g_unk00a95fe8;
+extern numtx_s *pNuCam;
+struct numtx_s;
+i32 g_unk00a95fe8;
 i32 g_unk00a95fb4;
 i32 g_unk00a95fb8;
 i32 g_unk00a95fbc;
@@ -243,7 +244,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   ((Unk408900Game *)Game_)->options_save.widescreen = (m != 0);
   NuTimeBarInit();
-  (*(NUCAMERA **)&pNuCam) = (NUCAMERA *)NuCameraCreate();
+  (*(NUCAMERA **)(nucamera_s **)&pNuCam) = (NUCAMERA *)NuCameraCreate();
   InitPanel(((Unk408900Game *)Game_)->options_save.widescreen);
   g_unk00a95fe8 = NuTimeBarCreateSet(NULL);
   g_unk00a95fb4 = NuTimeBarCreateSet(NULL);
@@ -299,12 +300,12 @@ i32 Text_ExpandButtonString(char *input, char *output) {
 // FUNCTION: LEGOBATMAN 0x004090b0
 void TextNoOp(void) {}
 
-extern i32 g_unk0095f728;
+i32 g_unk0095f728 = 64;
 extern i32 g_unk0095f72c;
 extern i32 g_unk0095f730;
 extern i32 Unk0095f734;
-extern i32 g_unk0095f778;
-extern i32 g_unk0095f77c;
+i32 g_unk0095f778 = 64;
+i32 g_unk0095f77c = 16;
 
 // FUNCTION: LEGOBATMAN 0x004090c0
 void FUN_004090c0(void) {
@@ -320,7 +321,11 @@ void FUN_004090c0(void) {
   }
 }
 
-extern f32 DAT_00a97cb0, DAT_00a97cb4, DAT_00a97cb8, DAT_00a97cd8, DAT_00a97cdc;
+extern f32 DAT_00a97cb0;
+extern f32 DAT_00a97cb4;
+extern f32 DAT_00a97cb8;
+extern f32 DAT_00a97cd8;
+extern f32 DAT_00a97cdc;
 extern i32 DAT_00a97cbc;
 void FUN_006f0220(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h,
                   f32 i);
@@ -411,7 +416,7 @@ i16 *g_unk00a95880;
 // GLOBAL: LEGOBATMAN 0x00a95884
 void (*Text_GameSetLanguageFn)(i32 language);
 // GLOBAL: LEGOBATMAN 0x0095eb64
-extern char *Text_ErrString;
+char *Text_ErrString = "";
 
 typedef struct vufnt_s VUFNT;
 
@@ -1100,15 +1105,21 @@ struct TextResetView {
 };
 struct vufnt_s;
 extern vufnt_s *QFont2D;
-extern f32 g_unk0095ebcc, g_unk0095ebd0, g_unk0099efe4, g_unk0099efe8;
-extern i32 Unk0099f070, g_unk0099f074, g_unk0099f078;
+f32 g_unk0095ebcc = 1.0f;
+f32 g_unk0095ebd0 = 1.0f;
+extern f32 TextScaleX;
+extern f32 TextScaleY;
+extern i32 Unk0099f070;
+extern i32 g_unk0099f074;
+extern i32 g_unk0099f078;
 void SetUnk00ad7448(i32 v);
 
 struct TextFontView {
   char pad0[0x53ac];
   VUFNT *font;
 };
-extern f32 g_unk0095ebd4, g_unk0095ebd8;
+f32 g_unk0095ebd4 = 1.0f;
+f32 g_unk0095ebd8 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x0059ee70
 i32 Text_SelectFont(TextFontView *t) {
@@ -1116,13 +1127,13 @@ i32 Text_SelectFont(TextFontView *t) {
     NuQFntSet(t->font);
     SetUnk00ad7448((i32)t->font);
     NuQFntSetSpaceWidth(t->font, 24.0f);
-    g_unk0095ebcc = g_unk0099efe4;
-    g_unk0095ebd0 = g_unk0099efe8;
+    g_unk0095ebcc = TextScaleX;
+    g_unk0095ebd0 = TextScaleY;
     Unk0099f070 = 0xff;
     g_unk0099f074 = 0xff;
     g_unk0099f078 = 0xff;
-    g_unk0099efe4 = g_unk0099efe4 * g_unk0095ebd4;
-    g_unk0099efe8 = g_unk0099efe8 * g_unk0095ebd8;
+    TextScaleX = TextScaleX * g_unk0095ebd4;
+    TextScaleY = TextScaleY * g_unk0095ebd8;
     return 1;
   }
   return 0;
@@ -1133,9 +1144,9 @@ void TextResetState_0059ef00(TextResetView *view) {
   if (view->enabled != 0) {
     SetUnk00ad7448(((i32)QFont2D));
     SetQFont2D();
-    g_unk0099efe4 = g_unk0095ebcc;
+    TextScaleX = g_unk0095ebcc;
     Unk0099f070 = -1;
-    g_unk0099efe8 = g_unk0095ebd0;
+    TextScaleY = g_unk0095ebd0;
     g_unk0099f074 = -1;
     g_unk0099f078 = -1;
   }
@@ -1149,7 +1160,7 @@ static f32 NuSinApprox(i32 angle);
 void Text_InsertCommasIntoNumber(char *number, char *text, i32 length);
 
 // GLOBAL: LEGOBATMAN 0x0095eb8c
-extern i32 Text_Language;
+i32 Text_Language = 2;
 
 struct TEXTENTRY {
   i16 *text_id;
@@ -1353,7 +1364,7 @@ void UpdateGameMessages(void);
 // GLOBAL: LEGOBATMAN 0x00aca83c
 extern f32 g_unk00aca83c;
 // GLOBAL: LEGOBATMAN 0x009630cc
-extern i32 g_unk009630cc;
+i32 g_unk009630cc = -1;
 // GLOBAL: LEGOBATMAN 0x00aca890
 extern f32 g_unk00aca890;
 // GLOBAL: LEGOBATMAN 0x00aca458
@@ -1364,10 +1375,10 @@ extern f32 g_unk00acb078;
 extern f32 g_unk00acb07c;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a96040
-extern TIMER_s g_unk00a96040;
+TIMER_s g_unk00a96040;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a95fd0
-extern TIMER_s g_unk00a95fd0;
+TIMER_s g_unk00a95fd0;
 // GLOBAL: LEGOBATMAN 0x009cca68
 extern i32 g_unk009cca68;
 // GLOBAL: LEGOBATMAN 0x00a9607c
@@ -1375,17 +1386,17 @@ f32 g_unk00a9607c;
 
 extern i32 Paused;
 extern i32 screendump;
-extern TIMER PauseTimer;
+TIMER PauseTimer;
 extern u8 LevelTimer[];
 struct TIMER_s;
 extern TIMER_s JoinInTimer;
 extern i32 CUTSTOPGAME;
 extern i32 g_unk00a97d34;
 extern GameObject_s *Player[8];
-extern f32 g_unk00a95fa4;
-extern f32 g_unk00a96050;
+f32 g_unk00a95fa4;
+f32 g_unk00a96050;
 extern i32 BonusWinner;
-extern TIMER SuperStoryTimer;
+TIMER SuperStoryTimer;
 extern i32 ChallengeMode;
 extern TIMER ChallengeTimer;
 struct AREASAVE_s;
@@ -1397,7 +1408,7 @@ extern f32 DoubleScoreTime;
 extern f32 g_unk00a95ff0;
 extern f32 g_unk00a95ff8;
 extern i32 menu_flash;
-extern f32 g_unk00a96078;
+f32 g_unk00a96078;
 extern f32 MainRenderTargetTime;
 extern f32 MainRenderTime;
 

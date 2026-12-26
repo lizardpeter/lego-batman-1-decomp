@@ -131,10 +131,10 @@ i32 Obj0065c5e0::Check() {
 
 extern f32 FRAMETIME;
 extern i16 ClimbDefault;
-extern i16 g_unk00961a94;
-extern i16 g_anim0065cc10;
-extern i16 g_unk00961aa0;
-extern i16 (*g_unk00ad1dc4)(void *);
+i16 g_unk00961a94 = -1;
+i16 g_anim0065cc10 = -1;
+i16 g_unk00961aa0 = -1;
+i16 (*g_unk00ad1dc4)(void *);
 struct Obj65c720Tab {
   char pad0[0xc];
   i32 *tbl;
@@ -372,7 +372,7 @@ i32 g_unk00ad1db8;
 // GLOBAL: LEGOBATMAN 0x00ad1dbc
 f32 g_unk00ad1dbc;
 // GLOBAL: LEGOBATMAN 0x00ad1dc0
-extern i32 (*g_unk00ad1dc0)(char *obj);
+i32 (*g_unk00ad1dc0)(char *obj);
 // GLOBAL: LEGOBATMAN 0x00aca588
 extern i32 g_unk00aca588;
 // GLOBAL: LEGOBATMAN 0x00960488
@@ -396,16 +396,16 @@ extern i32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x009665f0
-extern i32 g_unk009665f0;
+i32 g_unk009665f0 = -1;
 // GLOBAL: LEGOBATMAN 0x009665f4
-extern i32 g_unk009665f4;
+i32 g_unk009665f4 = -1;
 // GLOBAL: LEGOBATMAN 0x009665f8
-extern i32 g_unk009665f8;
+i32 g_unk009665f8 = -1;
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961a9c
-extern i16 g_unk00961a9c;
+i16 g_unk00961a9c = -1;
 
 struct APIDEBRISSYS_s;
 struct ANIMPACKET_s;
@@ -691,3 +691,7 @@ void FUN_0065cc60(char *o) {
     }
   }
 }
+
+// GLOBAL: LEGOBATMAN 0x00967808
+i32 (*g_unk00967808)(char *obj,
+                     nuvec_s *v) = (i32(*)(char *, nuvec_s *))Unk0065ca80;

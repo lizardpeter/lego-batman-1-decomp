@@ -169,7 +169,6 @@ WORLDINFO *WORLD = &WorldInfo[0];
 // FUNCTION: LEGOBATMAN 0x005c8150
 WORLDINFO *WorldInfo_CurrentlyActive(void) { return WORLD; }
 
-// GLOBAL: LEGOBATMAN 0x00960898
 extern WORLDINFO *LWORLD;
 
 // FUNCTION: LEGOBATMAN 0x005c8160
@@ -241,7 +240,7 @@ struct World005c8350 {
   char pad0[0x2b08];
   Wall005c8350 **walls;
 };
-extern i32 g_unk00963190;
+i32 g_unk00963190 = -1;
 i32 InsideLineXZ(f32 x, f32 z, f32 x0, f32 z0, f32 x1, f32 z1);
 
 void FUN_00657270(void);
@@ -322,7 +321,7 @@ i32 Door_DestinationLevel(DOOR_s *door);
 i32 InStory(void);
 
 // GLOBAL: LEGOBATMAN 0x009608a0
-extern i32 g_unk009608a0;
+i32 g_unk009608a0 = -1;
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00acb71c
 extern CutStopInfo_unk *g_unk00acb71c;
@@ -464,7 +463,7 @@ struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
 extern LEVELDATA_s *NewLData;
 // GLOBAL: LEGOBATMAN 0x00acb6d8
-extern i32 g_unk00acb6d8;
+i32 g_unk00acb6d8;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
 extern i32 FUN_005fa160(i32 area);
@@ -518,7 +517,7 @@ void LoadTerrainFile(WORLDINFO *world) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00abe184
-extern i32 Grass_Available;
+i32 Grass_Available;
 
 // FUNCTION: LEGOBATMAN 0x005c8f30
 void LoadGrassFile(WORLDINFO *world) {
@@ -623,11 +622,11 @@ extern BTSys_s *BoltSys;
 struct GameObject_s;
 extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x00abe178
-extern void (*g_unk00abe178)(WORLDINFO_s *, i32 *, i32 *);
+void (*g_unk00abe178)(WORLDINFO_s *, i32 *, i32 *);
 // GLOBAL: LEGOBATMAN 0x00963274
-extern i32 g_unk00963274;
+i32 g_unk00963274 = -1;
 // GLOBAL: LEGOBATMAN 0x00aca900
-extern i32 g_unk00aca900;
+i32 g_unk00aca900;
 // GLOBAL: LEGOBATMAN 0x00ab0884
 extern i32 NextArea_FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab0894
@@ -640,7 +639,7 @@ extern u8 LevelTimer[];
 // GLOBAL: LEGOBATMAN 0x009c5a58
 extern i32 g_unk009c5a58;
 // GLOBAL: LEGOBATMAN 0x00abe17c
-extern void (*g_unk00abe17c)(WORLDINFO_s *);
+void (*g_unk00abe17c)(WORLDINFO_s *);
 // GLOBAL: LEGOBATMAN 0x00a0fa1c
 extern i32 g_unk00a0fa1c[];
 // GLOBAL: LEGOBATMAN 0x00a29590
@@ -654,7 +653,7 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern int g_unk009cae34;
 extern int g_unk00940f40;
-extern u8 g_unk00ab8db0[];
+u8 g_unk00ab8db0[256];
 
 void WorldInfo_Init(WORLDINFO *);
 
@@ -997,9 +996,9 @@ void FUN_005c9860(i32) {
 // GLOBAL: LEGOBATMAN 0x009cac38
 extern i32 g_unk009cac38;
 // GLOBAL: LEGOBATMAN 0x0096089c
-extern i32 g_unk0096089c;
+i32 g_unk0096089c = -1;
 // GLOBAL: LEGOBATMAN 0x00ab39e4
-extern i32 g_unk00ab39e4;
+i32 g_unk00ab39e4;
 struct BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size);
 void Unk_00719d90Set(i32 v);
 
@@ -1052,3 +1051,6 @@ void FUN_005c9920(WorldView005c9920 *w) {
 
 // FUNCTION: LEGOBATMAN 0x005c9ab0
 void Unk_005c9ab0(void) {}
+
+// GLOBAL: LEGOBATMAN 0x00960898
+WORLDINFO *LWORLD = (WORLDINFO *)&WorldInfo;

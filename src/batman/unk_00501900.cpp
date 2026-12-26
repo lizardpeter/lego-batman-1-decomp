@@ -62,8 +62,10 @@ struct Unk00501a40World {
   void *gizmoSys;
 };
 struct GameObject_s;
-extern Unk00501a40World *WORLD;
-extern Unk00501a40Gizmo *g_unk009ca180[];
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
+struct GIZMO_s;
+extern GIZMO_s *g_unk009ca180;
 extern GameObject_s *g_unk009c9fd0[];
 struct WORLDINFO_s;
 struct numtx_s;
@@ -78,14 +80,18 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
   NuSpecialFind((nugscn_s *)*(void **)((char *)world + 0x140), g_unk009ca300,
                 "parallax", 0);
   NuSpecialSetVisibility(g_unk009ca300, 0);
-  g_unk009ca180[0] = (Unk00501a40Gizmo *)GizmoFindByName(
-      (GIZMOSYS_s *)WORLD->gizmoSys, blowup_gizmotype_id, "Police_van31");
-  g_unk009ca180[1] = (Unk00501a40Gizmo *)GizmoFindByName(
-      (GIZMOSYS_s *)WORLD->gizmoSys, blowup_gizmotype_id, "Police_van32");
+  ((Unk00501a40Gizmo **)&g_unk009ca180)[0] =
+      (Unk00501a40Gizmo *)GizmoFindByName(
+          (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+          blowup_gizmotype_id, "Police_van31");
+  ((Unk00501a40Gizmo **)&g_unk009ca180)[1] =
+      (Unk00501a40Gizmo *)GizmoFindByName(
+          (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+          blowup_gizmotype_id, "Police_van32");
   for (i32 i = 0; i < 2; i++) {
-    if (g_unk009ca180[i] != 0) {
-      GizmoActivate((GIZMOSYS_s *)WORLD->gizmoSys, (GIZMO_s *)g_unk009ca180[i],
-                    0, 1);
+    if (((Unk00501a40Gizmo **)&g_unk009ca180)[i] != 0) {
+      GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180)[i], 0, 1);
     }
   }
   g_unk009c9fd0[0] = GetNamedGameObject(
@@ -100,11 +106,13 @@ void Unk00501a40(Unk00501a40Obj *obj, i32) {
   if (v == 0)
     return;
   for (i32 i = 0; i < 2; i++) {
-    if (g_unk009ca180[i] != 0 && g_unk009ca180[i]->first == v) {
-      GizmoActivate((GIZMOSYS_s *)WORLD->gizmoSys, (GIZMO_s *)g_unk009ca180[i],
-                    1, 1);
-      GizmoBlowupBlowup((GIZMOBLOWUP_s *)g_unk009ca180[i]->first, 1, -1, 1, 0,
-                        1);
+    if (((Unk00501a40Gizmo **)&g_unk009ca180)[i] != 0 &&
+        ((Unk00501a40Gizmo **)&g_unk009ca180)[i]->first == v) {
+      GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180)[i], 1, 1);
+      GizmoBlowupBlowup(
+          (GIZMOBLOWUP_s *)((Unk00501a40Gizmo **)&g_unk009ca180)[i]->first, 1,
+          -1, 1, 0, 1);
       if (g_unk009c9fd0[i] != 0) {
         KillParts((GameObject_s *)g_unk009c9fd0[i], -1, -1, 1, 0.0f, 0, 0,
                   0.0f);
@@ -213,9 +221,9 @@ extern nuvec_s g_unk00945394[4];
 // GLOBAL: LEGOBATMAN 0x009ce790
 static nuvec_s g_unk009ce790;
 // GLOBAL: LEGOBATMAN 0x009ce78c
-extern i32 g_unk009ce78c;
+i32 g_unk009ce78c;
 // GLOBAL: LEGOBATMAN 0x009453e8
-extern i32 g_unk009453e8;
+i32 g_unk009453e8 = 4;
 // GLOBAL: LEGOBATMAN 0x009453c4
 static f32 g_unk009453c4 = 10.0f;
 // GLOBAL: LEGOBATMAN 0x009453c8

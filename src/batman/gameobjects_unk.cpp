@@ -561,12 +561,12 @@ struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 g_unk00acb78c;
 extern f32 TOGGLEHOLDTIME;
-extern struct GameObject_s *g_unk009c9f58;
-extern struct GameObject_s *g_unk009c9f5c;
-extern f32 g_unk009c9f60;
-extern i32 g_unk009c9f64;
-extern f32 g_unk0096548c;
-extern f32 g_unk00965494;
+GameObject_s *g_unk009c9f58;
+GameObject_s *g_unk009c9f5c;
+f32 g_unk009c9f60;
+i32 g_unk009c9f64;
+f32 g_unk0096548c = 1.0f;
+f32 g_unk00965494 = 1.0f;
 extern f32 FRAMETIME;
 extern void (*g_unk00ab08a0)(struct GameObject_s *obj);
 
@@ -1585,9 +1585,14 @@ extern GameObject_s *Player[8];
 extern GameObject_s *player;
 extern GameObject_s *player2;
 struct GameObject_s;
-extern i32 g_unk00960e38, g_unk00960e3c, g_unk00960dcc, g_unk00960dc8,
-    g_unk00960dd0, g_unk00960dd4, g_unk00960dd8;
-extern i32 g_unk009c9f54;
+i32 g_unk00960e38 = -1;
+i32 g_unk00960e3c = -1;
+extern i32 g_unk00960dcc;
+extern i32 g_unk00960dc8;
+extern i32 g_unk00960dd0;
+extern i32 g_unk00960dd4;
+extern i32 g_unk00960dd8;
+i32 g_unk009c9f54;
 extern i32 VehicleArea;
 extern i32 g_unk00ab0938;
 extern i32 g_unk009ca7c0;
@@ -1784,7 +1789,7 @@ extern f32 g_unk009c9f60;
 // GLOBAL: LEGOBATMAN 0x009c9f64
 extern i32 g_unk009c9f64;
 // GLOBAL: LEGOBATMAN 0x00965490
-extern f32 g_unk00965490;
+f32 g_unk00965490 = 0.5f;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s JoinInTimer;

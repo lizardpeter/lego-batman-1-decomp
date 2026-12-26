@@ -1093,9 +1093,22 @@ f32 *NuGCutLocatorCalcMtx(CUT_LOAD_LOCATOR *locator, f32 frame, NUMTX *matrix,
 }
 f32 *NuAnimCurveExtractAllNodeCurves_3(void *anim, i32 node, f32 frame,
                                        char *curve_mask);
-extern char CutLocatorSfxFilter[];
-extern char CutLocatorFilter[];
-extern char CutLocatorScaleFilter[];
+char CutLocatorSfxFilter[4] = {3, -1};
+char CutLocatorFilter[4] = {6, 7, -1};
+char CutLocatorScaleFilter[208] = {
+    6, 7, 8,    -1, 0, 0, 0,    0,   0, 0, 0,    63, 0, 0, 0,    0,
+    0, 0, 0,    63, 0, 0, 0,    0,   0, 0, 0,    0,  0, 0, 0,    63,
+    0, 0, 0,    63, 0, 0, 0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0, 0, -128, 63, 0, 0, 0,    0,   0, 0, 0,    0,  0, 0, -128, 63,
+    0, 0, 0,    0,  0, 0, -128, 63,  0, 0, 0,    0,  0, 0, -128, 63,
+    0, 0, 0,    0,  0, 0, 0,    0,   0, 0, -128, 63, 0, 0, -128, 63,
+    0, 0, 0,    0,  0, 0, -128, 63,  0, 0, 0,    0,  0, 0, -128, 63,
+    0, 0, 0,    0,  0, 0, -128, -65, 0, 0, 0,    0,  0, 0, -128, 63,
+    0, 0, 0,    0,  0, 0, 0,    0,   0, 0, 0,    0,  0, 0, -128, 63,
+    0, 0, -128, 63, 0, 0, 0,    0,   0, 0, 0,    0,  0, 0, 0,    0,
+    0, 0, 0,    0,  0, 0, -128, 63,  0, 0, 0,    0,  0, 0, 0,    0,
+    0, 0, 0,    0,  0, 0, 0,    0,   0, 0, -128, 63, 0, 0, 0,    0,
+    0, 0, 0,    0,  0, 0, 0,    0,   0, 0, 0,    0,  0, 0, -128, 63};
 // FUNCTION: LEGOBATMAN 0x006ca120
 i32 NuGCutLocatorIsVisble_3(CutLoadLocatorView *locator, f32 frame, f32 *scale,
                             f32 *rate) {
@@ -2951,7 +2964,7 @@ void instNuGCutSceneCalculateAverageCentre(INSTNUGCUTSCENE *instance,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7500
-extern CUT_CLEANUP_ENTRY *g_Defrag_ad7500;
+CUT_CLEANUP_ENTRY *g_Defrag_ad7500;
 // GLOBAL: LEGOBATMAN 0x00ad7508
 extern void *g_Defrag_ad7508;
 // GLOBAL: LEGOBATMAN 0x00ad7524
@@ -2972,9 +2985,8 @@ i32 g_Defrag_ad75d8;
 struct CutCleanupInst_s;
 struct CutCleanupScene_s;
 // GLOBAL: LEGOBATMAN 0x00ad74f8
-extern CutCleanupInst_s *(*g_Defrag_ad74f8)(i32 handle,
-                                            CutCleanupScene_s *scene,
-                                            u32 *cursor);
+CutCleanupInst_s *(*g_Defrag_ad74f8)(i32 handle, CutCleanupScene_s *scene,
+                                     u32 *cursor);
 // GLOBAL: LEGOBATMAN 0x00ad753c
 void (*g_Defrag_ad753c)(i32 handle);
 
@@ -4376,7 +4388,7 @@ static void FUN_006cedc0(char *name, VARIPTR *buffer, INSTNUGCUTSCENE *instance,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad74d0
-extern INSTNUGCUTSCENE *g_listA_ad74d0;
+INSTNUGCUTSCENE *g_listA_ad74d0;
 struct instnugcutscene_s;
 // GLOBAL: LEGOBATMAN 0x00ad7534
 instnugcutscene_s *active_cutscene_instances;
@@ -4829,7 +4841,7 @@ extern "C" f32 NuFsign(f32 value);
 int NuAnimNumNodes(void *animation);
 struct Unk0072d640Anim;
 // GLOBAL: LEGOBATMAN 0x00ad7490
-extern numtx_s g_unk00ad7490;
+numtx_s g_unk00ad7490;
 // GLOBAL: LEGOBATMAN 0x00ad7510
 extern nuvec_s g_unk00ad7510;
 // GLOBAL: LEGOBATMAN 0x00ad7554

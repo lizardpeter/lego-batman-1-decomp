@@ -16,6 +16,9 @@
 #include "menu_unk_api.h"
 #include "unk_0062bf50_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad11c4
+i32 EPISODECOUNT;
+
 // FUNCTION: LEGOBATMAN 0x00648950
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -315,7 +318,7 @@ struct EpSaveEntry00648f60 {
 
 struct EPISODESAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c8
-extern EPISODESAVE_s *EpisodeSave;
+EPISODESAVE_s *EpisodeSave;
 // GLOBAL: LEGOBATMAN 0x00ab090c
 extern i32 g_unk00ab090c; // both true hero bricks count
 // GLOBAL: LEGOBATMAN 0x00ab0910
@@ -333,37 +336,37 @@ extern i32 g_unk00ab0924; // gold brick for challenge
 // GLOBAL: LEGOBATMAN 0x00ab0928
 extern i32 g_unk00ab0928; // gold brick for time trial
 // GLOBAL: LEGOBATMAN 0x00ad1180
-extern i32 EpBuildUpTotal;
+i32 EpBuildUpTotal;
 // GLOBAL: LEGOBATMAN 0x00ad1184
-extern i32 EpStoryBuildUpTotal;
+i32 EpStoryBuildUpTotal;
 // GLOBAL: LEGOBATMAN 0x00ad1188
-extern i32 EpMiniKitTotal;
+i32 EpMiniKitTotal;
 // GLOBAL: LEGOBATMAN 0x00ad118c
-extern i32 EpBuildUpCount;
+i32 EpBuildUpCount;
 // GLOBAL: LEGOBATMAN 0x00ad1190
 i32 EpCompleteTotal;
 // GLOBAL: LEGOBATMAN 0x00ad1194
-extern i32 EpGoldBrickCount;
+i32 EpGoldBrickCount;
 // GLOBAL: LEGOBATMAN 0x00ad1198
-extern i32 EpGoldBrickTotal;
+i32 EpGoldBrickTotal;
 // GLOBAL: LEGOBATMAN 0x00ad119c
-extern i32 EpMiniKitCount;
+i32 EpMiniKitCount;
 // GLOBAL: LEGOBATMAN 0x00ad11a0
-extern i32 EpStoryBuildUpCount;
+i32 EpStoryBuildUpCount;
 // GLOBAL: LEGOBATMAN 0x00ad11a4
-extern i32 EpRedBrickCount;
+i32 EpRedBrickCount;
 // GLOBAL: LEGOBATMAN 0x00ad11a8
-extern i32 EpFreePlayBuildUpCount;
+i32 EpFreePlayBuildUpCount;
 // GLOBAL: LEGOBATMAN 0x00ad11ac
-extern i32 EpFreePlayBuildUpTotal;
+i32 EpFreePlayBuildUpTotal;
 // GLOBAL: LEGOBATMAN 0x00ad11b0
-extern i32 EpRedBrickTotal;
+i32 EpRedBrickTotal;
 // GLOBAL: LEGOBATMAN 0x00ad11b4
-extern i32 EpCharKitCount;
+i32 EpCharKitCount;
 // GLOBAL: LEGOBATMAN 0x00ad11b8
-extern i32 EpCharKitTotal;
+i32 EpCharKitTotal;
 // GLOBAL: LEGOBATMAN 0x00ad11bc
-extern i32 EpCompleteCount;
+i32 EpCompleteCount;
 
 // FUNCTION: LEGOBATMAN 0x00648f60
 i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
@@ -528,9 +531,9 @@ extern i32 g_unk009629c4;
 // GLOBAL: LEGOBATMAN 0x00ab084c
 extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x009630ac
-extern i32 g_unk009630ac;
+i32 g_unk009630ac = -1;
 // GLOBAL: LEGOBATMAN 0x009630b0
-extern i32 g_unk009630b0;
+i32 g_unk009630b0 = -1;
 
 struct MENU;
 void BackupMenu(void);

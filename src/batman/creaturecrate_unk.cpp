@@ -377,7 +377,7 @@ extern GameObject_s *Obj;
 // GLOBAL: LEGOBATMAN 0x009c5b58
 extern u8 aicreature_sets_alive[16];
 // GLOBAL: LEGOBATMAN 0x009cb340
-extern i32 g_unk009cb340;
+i32 g_unk009cb340;
 struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *Game_;
@@ -710,7 +710,7 @@ struct GRAPPLE;
 struct Unk4c6fa0Obj;
 
 // GLOBAL: LEGOBATMAN 0x0093ae64
-extern i32 g_unk0093ae64;
+i32 g_unk0093ae64 = 1;
 // GLOBAL: LEGOBATMAN 0x00aca418
 extern i32 g_unk00aca418;
 // GLOBAL: LEGOBATMAN 0x009ca95c

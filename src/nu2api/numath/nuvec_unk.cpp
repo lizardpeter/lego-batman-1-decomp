@@ -16,6 +16,10 @@
 
 #include "nuvec4_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009696f0
+NUMTX numtx_identity = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+
 // FUNCTION: LEGOBATMAN 0x00683f90
 f32 FUN_00683f90(f32 a, f32 b, f32 c) {
   if (a > 0.0f) {
@@ -3255,7 +3259,7 @@ typedef struct nurand_s {
 } NURAND;
 
 // GLOBAL: LEGOBATMAN 0x00969730
-extern NURAND global_rand;
+NURAND global_rand = {1};
 
 // FUNCTION: LEGOBATMAN 0x0068b5d0
 void NuRandSetSeed(NURAND *rand, int seed) {

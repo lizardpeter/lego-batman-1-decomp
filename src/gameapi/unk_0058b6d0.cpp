@@ -21,6 +21,9 @@
 #include "edtools/edfile_unk_api.h"
 #include "unk_00584780_api.h"
 
+// GLOBAL: LEGOBATMAN 0x0095e39c
+char *g_unk0095e39c[32];
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00588d80
 static void NuVecZeroInline(f32 *v);
@@ -2142,7 +2145,9 @@ void rtlSetModifiers(f32 *values, char **names, i32 count) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095e268
-extern char *g_unk0095e268[16];
+char *g_unk0095e268[16] = {"ID 0",  "ID 1",  "ID 2",  "ID 3", "ID 4",  "ID 5",
+                           "ID 6",  "ID 7",  "ID 8",  "ID 9", "ID 10", "ID 11",
+                           "ID 12", "ID 13", "ID 14", "ID 15"};
 // GLOBAL: LEGOBATMAN 0x0095e2a8
 extern char *g_unk0095e2a8[16];
 

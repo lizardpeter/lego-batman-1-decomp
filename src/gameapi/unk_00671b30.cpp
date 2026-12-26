@@ -781,7 +781,7 @@ i32 __stdcall Unk_NextSlotState_00672b30(i32 i) {
 // GLOBAL: LEGOBATMAN 0x0086ede8
 extern f32 g_unk0086ede8[];
 // GLOBAL: LEGOBATMAN 0x00ad2a20
-extern f32 g_unk00ad2a20[];
+f32 g_unk00ad2a20[8];
 
 // FUNCTION: LEGOBATMAN 0x00672b50
 static __declspec(noinline) i32 FUN_00672b50(i32 index) {
@@ -1226,8 +1226,15 @@ void Cls00673370::Fn() {
 }
 
 extern f32 g_unk00968670[3];
-extern char *g_unk00968568[];
-extern char *WORLD;
+char *g_unk00968568[16] = {
+    "MenuIcon_Hat",        "MenuIcon_Hair",    "MenuIcon_Head",
+    "MenuIcon_Weapons",    "MenuIcon_Special", "MenuIcon_Arms",
+    "MenuIcon_Hands",      "MenuIcon_Cape",    "MenuIcon_Body",
+    "MenuIcon_Underpants", "MenuIcon_Legs",    "MenuIcon_Random",
+    "MenuIcon_ChangeName", "MenuIcon_Swap",    "MenuIcon_TestDrive",
+    "MenuIcon_Exit"};
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 #include "../nu2api/nu3d/nuhspecial.h"
 typedef struct numtx_s numtx_s;
 
@@ -1271,7 +1278,8 @@ void CustomiserInternal::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type,
   } else {
     NuSPrintf(name, g_unk00968568[type]);
   }
-  if (NuSpecialFind(*(nugscn_s **)(WORLD + 0x52ec), &h, name, 1) != 0) {
+  if (NuSpecialFind(*(nugscn_s **)(((char *)WORLD) + 0x52ec), &h, name, 1) !=
+      0) {
     MtxCopy_00671d10(m1, ((f32 *)&vumtx_identity));
     m1[0] = scale;
     m1[5] = scale;
@@ -1300,7 +1308,9 @@ extern f32 MissionPlayerIconSize;
 extern char *g_unk00936e70;
 extern i32 g_unk009631a8;
 extern i32 menu_flash;
-extern char *g_unk00960894;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00673610
 void CustomiserInternal ::MenuDrawNames() {
@@ -1380,11 +1390,12 @@ void CustomiserInternal ::MenuDrawNames() {
       }
     }
     f32 alpha = (1.0f - f18[pl]) * f28;
-    DrawPanel3DObject(px, sy2, 1.0f, MissionPlayerIconSize,
-                      MissionPlayerIconSize, MissionPlayerIconSize, 0, 0, 0,
-                      (nuhspecial_s *)(g_unk009631a8 * 0x10 +
-                                       *(i32 *)(g_unk00960894 + 0x2b04)),
-                      0, alpha);
+    DrawPanel3DObject(
+        px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
+        MissionPlayerIconSize, 0, 0, 0,
+        (nuhspecial_s *)(g_unk009631a8 * 0x10 +
+                         *(i32 *)(((char *)((char *)WORLD)) + 0x2b04)),
+        0, alpha);
     i32 sel = ((Unk672310View *)this)->GetCharacterIcon(pl);
     if (sel != -1) {
       if (sel != g_unk009631b8) {
@@ -1393,8 +1404,9 @@ void CustomiserInternal ::MenuDrawNames() {
       DrawPanel3DObject(
           px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
           MissionPlayerIconSize, 0, 0, 0,
-          (nuhspecial_s *)(sel * 0x10 + *(i32 *)(g_unk00960894 + 0x2b04)), 0,
-          alpha);
+          (nuhspecial_s *)(sel * 0x10 +
+                           *(i32 *)(((char *)((char *)WORLD)) + 0x2b04)),
+          0, alpha);
     }
     pl++;
   }

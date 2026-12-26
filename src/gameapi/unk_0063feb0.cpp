@@ -22,6 +22,9 @@
 #include "lighting_unk_api.h"
 #include "unk_00648950_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad0bf0
+i32 g_unk00ad0bf0;
+
 struct AREADATA;
 
 struct AREADATA;
@@ -574,13 +577,13 @@ extern f32 g_unk00965958; // icon dy
 // GLOBAL: LEGOBATMAN 0x00965960
 extern f32 g_unk00965960; // icon size
 // GLOBAL: LEGOBATMAN 0x009631a8
-extern i32 g_unk009631a8; // neutral frame
+i32 g_unk009631a8 = -1; // neutral frame
 // GLOBAL: LEGOBATMAN 0x009631ac
 extern i32 g_unk009631ac; // green frame
 // GLOBAL: LEGOBATMAN 0x009631b0
 extern i32 g_unk009631b0; // blue frame
 // GLOBAL: LEGOBATMAN 0x00a95ff8
-extern f32 g_unk00a95ff8;
+f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00a97d70
 extern f32 FadeSysFade; // fade
 struct OPTIONSSAVE_s;
@@ -589,7 +592,7 @@ extern OPTIONSSAVE_s *Game_OptionsSave;
 // GLOBAL: LEGOBATMAN 0x00ad0bfc
 i32 g_unk00ad0bfc;
 // GLOBAL: LEGOBATMAN 0x00ad0c00
-extern void (*g_unk00ad0c00)(i16 *ids);
+void (*g_unk00ad0c00)(i16 *ids);
 
 struct Unk00640b80Collection {
   COLLECTID *list;

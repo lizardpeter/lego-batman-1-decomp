@@ -18,6 +18,9 @@
 #include "pc/nusound_api.h"
 #include "unk_0051e910_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009d0888
+CD3DInput nu_keyboard_owner;
+
 // FUNCTION: LEGOBATMAN 0x00524ff0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -43,9 +46,9 @@ i32 g_unk0094c0c4 = 90;
 u8 g_unk0094c0c8 = 0; // GLOBAL: LEGOBATMAN 0x0094c0cc
 i32 g_unk0094c0cc = 0;
 // GLOBAL: LEGOBATMAN 0x0094c274
-extern char *g_unk0094c274;
+char *g_unk0094c274 = "";
 // GLOBAL: LEGOBATMAN 0x0094c270
-extern char *g_unk0094c270;
+char *g_unk0094c270 = "";
 // GLOBAL: LEGOBATMAN 0x009d104c
 i32 g_unk009d104c;
 // GLOBAL: LEGOBATMAN 0x00adf714
@@ -83,7 +86,7 @@ extern u8 g_unk0094c0bd;
 // GLOBAL: LEGOBATMAN 0x0094c079
 extern u8 g_unk0094c079;
 // GLOBAL: LEGOBATMAN 0x00ad31c8
-extern i32 g_ncmdshow_00ad31c8;
+extern i32 g_unk00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x0094c070
@@ -662,13 +665,13 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuFileInitEx(hostfs, reboot, eject);
   if (window == NULL) {
     if (show == 0) {
-      g_ncmdshow_00ad31c8 = 0;
+      g_unk00ad31c8 = 0;
     }
-    if (!NuPCCreateWindow(g_unk00ad31c0, g_ncmdshow_00ad31c8, icon)) {
+    if (!NuPCCreateWindow(g_unk00ad31c0, g_unk00ad31c8, icon)) {
       exit(1);
     }
   } else {
-    if (!NuPCCreateWindowFromHWnd(window, g_ncmdshow_00ad31c8)) {
+    if (!NuPCCreateWindowFromHWnd(window, g_unk00ad31c8)) {
       exit(1);
     }
   }

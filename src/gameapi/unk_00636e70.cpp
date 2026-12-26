@@ -29,8 +29,8 @@ void Unk_InlineUser_00636e70(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-extern i16 g_unk00961a64;
-extern i16 g_unk00961a68;
+i16 g_unk00961a64 = -1;
+i16 g_unk00961a68 = -1;
 
 struct Unk006371b0Aux {
   char pad0[0x28];
@@ -72,7 +72,7 @@ struct Unk636f40World {
   Unk636f40Aux *aux;
 };
 i32 g_unk00acde90;
-extern Unk006370f0Ent g_unk00acda50[];
+Unk006370f0Ent g_unk00acda50[16];
 
 // FUNCTION: LEGOBATMAN 0x00636f40
 void FUN_00636f40(f32 *pos, f32 r) {

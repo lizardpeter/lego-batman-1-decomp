@@ -37,10 +37,10 @@ void Unk_InlineUser_00651200(f32 *v, f32 a, i32 i) {
 #include <stdio.h>
 
 // GLOBAL: LEGOBATMAN 0x00ad1a70
-extern f32 CreditsAlpha;
+f32 CreditsAlpha;
 
 // GLOBAL: LEGOBATMAN 0x00ad1a6c
-extern i32 CreditsFlag;
+i32 CreditsFlag;
 
 static f32 Credits_Duration = 120.0f;
 

@@ -80,7 +80,7 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960f94
 extern f32 g_unk00960f94;
 // GLOBAL: LEGOBATMAN 0x009c5834
-extern void *g_unk009c5834[];
+void *g_unk009c5834[15];
 
 struct nuvec_s;
 struct Unk418efVec {
@@ -467,7 +467,7 @@ extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00ab0938
 extern i32 g_unk00ab0938;
 // GLOBAL: LEGOBATMAN 0x00ab3998
-extern i32 (*g_unk00ab3998)(void *obj);
+i32 (*g_unk00ab3998)(void *obj);
 // GLOBAL: LEGOBATMAN 0x00a9602c
 extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00a97d70
@@ -809,19 +809,19 @@ extern Unk41a080ViewCam g_unk00936168v;
 
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00936144
-extern f32 g_unk00936144;
+f32 g_unk00936144 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00936148
-extern f32 g_unk00936148;
+f32 g_unk00936148 = 0.95f;
 // GLOBAL: LEGOBATMAN 0x0093614c
-extern NUVEC g_unk0093614c;
+NUVEC g_unk0093614c = {12.0f, 22.5f, -12.0f};
 // GLOBAL: LEGOBATMAN 0x00936158
-extern f32 g_unk00936158;
+f32 g_unk00936158 = 51.0f;
 // GLOBAL: LEGOBATMAN 0x0093615c
-extern f32 g_unk0093615c;
+f32 g_unk0093615c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00936160
 i32 movegamecamera_forcesock = -1;
 // GLOBAL: LEGOBATMAN 0x00936164
-extern f32 g_unk00936164;
+f32 g_unk00936164 = 0.005f;
 // GLOBAL: LEGOBATMAN 0x0095f724
 extern u32 g_unk0095f724;
 // GLOBAL: LEGOBATMAN 0x0095f728
@@ -864,13 +864,14 @@ extern i32 NewMode;
 // GLOBAL: LEGOBATMAN 0x009c9718
 extern f32 *g_unk009c9718;
 // GLOBAL: LEGOBATMAN 0x009cb344
-extern i32 g_unk009cb344;
+i32 g_unk009cb344;
 // GLOBAL: LEGOBATMAN 0x00a95fa4
 extern f32 g_unk00a95fa4;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 // GLOBAL: LEGOBATMAN 0x00a97c54
 extern f32 MainRenderTime;
 // GLOBAL: LEGOBATMAN 0x00a97d4c
@@ -1017,8 +1018,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
   if (MainRenderTime < 1.0f) {
     cam->render_mtx = numtx_identity;
     cam->mtx = cam->render_mtx;
-    ((Unk41a080Camera *)pNuCam)->mtx = cam->render_mtx;
-    NuCameraSet((nucamera_s *)pNuCam);
+    ((Unk41a080Camera *)((nucamera_s *)pNuCam))->mtx = cam->render_mtx;
+    NuCameraSet((nucamera_s *)((nucamera_s *)pNuCam));
 
     CamResetFloats_005a1720(cam);
     return;
@@ -1033,16 +1034,17 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     cam->render_mtx = g_unk00ad7490;
     cam->mtx = cam->render_mtx;
     g_unk00ad7554 = 0;
-    ((Unk41a080Camera *)pNuCam)->mtx = cam->render_mtx;
+    ((Unk41a080Camera *)((nucamera_s *)pNuCam))->mtx = cam->render_mtx;
     if (g_unk00ad755c > 0.0f) {
-      ((Unk41a080Camera *)pNuCam)->fov = NuCameraFocalLenToFOV(g_unk00ad755c);
+      ((Unk41a080Camera *)((nucamera_s *)pNuCam))->fov =
+          NuCameraFocalLenToFOV(g_unk00ad755c);
       if (((Unk41a080Save *)Game_)->b10 != 0) {
-        ((Unk41a080Camera *)pNuCam)->fov =
-            ((Unk41a080Camera *)pNuCam)->fov * 0.75f;
+        ((Unk41a080Camera *)((nucamera_s *)pNuCam))->fov =
+            ((Unk41a080Camera *)((nucamera_s *)pNuCam))->fov * 0.75f;
       }
     }
 
-    NuCameraSet((nucamera_s *)pNuCam);
+    NuCameraSet((nucamera_s *)((nucamera_s *)pNuCam));
 
     g_unk009c57e8 = cam->render_mtx;
     g_unk00acb764 = 1;
@@ -1742,8 +1744,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     cam->shaken_right = *(NUVEC *)&cam->render_mtx.m00;
     cam->shaken_up = *(NUVEC *)&cam->render_mtx.m10;
     cam->dir = *(NUVEC *)&cam->render_mtx.m20;
-    ((Unk41a080Camera *)pNuCam)->mtx = cam->render_mtx;
-    NuCameraSet((nucamera_s *)pNuCam);
+    ((Unk41a080Camera *)((nucamera_s *)pNuCam))->mtx = cam->render_mtx;
+    NuCameraSet((nucamera_s *)((nucamera_s *)pNuCam));
     MakePlayPlanes((PlayCam *)cam);
     FUN_004199a0();
   } else {

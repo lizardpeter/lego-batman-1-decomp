@@ -354,7 +354,7 @@ u16 TurnRotAntiClockwise(u16 current, u16 target, i32 rate) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fd2c
-extern nuvec_s v001;
+nuvec_s v001 = {0.0f, 0.0f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x005ae950
 f32 PushingTowardsAngle(u16 input_angle, u16 direction) {
@@ -1624,7 +1624,7 @@ union variptr_u;
 extern variptr_u permbuffer_ptr;
 
 // GLOBAL: LEGOBATMAN 0x00a95fec
-extern f32 DEFAULTFPS;
+f32 DEFAULTFPS;
 
 // FUNCTION: LEGOBATMAN 0x005b13c0
 void InitTexAnimScripts(char *dir, char *file, variptr_u *buffer,
@@ -2124,7 +2124,7 @@ typedef struct FLOORTARGET_s {
 static FLOORTARGET FloorTarget = {{}, 0.5f};
 
 // GLOBAL: LEGOBATMAN 0x00a958ac
-extern nugscn_s *things_scene;
+nugscn_s *things_scene;
 
 // FUNCTION: LEGOBATMAN 0x005b22d0
 void FloorTarget_Init(char *name, f32 period, char *name2, f32 period2,

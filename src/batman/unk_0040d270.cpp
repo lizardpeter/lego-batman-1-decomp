@@ -1747,7 +1747,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x009c3500
-extern f32 g_unk009c3500;
+f32 g_unk009c3500;
 // GLOBAL: LEGOBATMAN 0x009363e8
 extern u16 g_unk009363e8;
 // GLOBAL: LEGOBATMAN 0x00936438
@@ -1778,7 +1778,7 @@ extern i32 g_unk00ac73a8;
 // GLOBAL: LEGOBATMAN 0x009bf2f8
 extern char g_unk009bf2f8[][0x840];
 // GLOBAL: LEGOBATMAN 0x009bfb38
-extern u32 g_unk009bfb38[];
+u32 g_unk009bfb38[3696];
 // GLOBAL: LEGOBATMAN 0x0093588c
 f32 g_unk0093588c = 3.5f;
 // GLOBAL: LEGOBATMAN 0x00960c98

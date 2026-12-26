@@ -61,7 +61,7 @@ struct RADIO_ENTRY;
 // GLOBAL: LEGOBATMAN 0x009ccb08
 extern RADIO_ENTRY radios[8];
 // GLOBAL: LEGOBATMAN 0x009ccb00
-extern i32 radios_playing;
+i32 radios_playing;
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;

@@ -33,6 +33,9 @@
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00acb110
+i32 g_unk00acb110;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00614760
 static f32 NuFabs(f32 f);
@@ -334,11 +337,11 @@ DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00acb068
-extern i32 Door_UseCutCam;
+i32 Door_UseCutCam;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00acb040
-extern char Door_ExitCameraSplineName[];
+char Door_ExitCameraSplineName[32];
 // GLOBAL: LEGOBATMAN 0x00acafd4
 nuvec_s Door_CutCamPos0;
 // GLOBAL: LEGOBATMAN 0x00acafe8
@@ -587,7 +590,7 @@ extern i32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00acafd0
 i32 g_unk00acafd0;
 // GLOBAL: LEGOBATMAN 0x00acaff8
-extern DOOR_s *g_unk00acaff8;
+DOOR_s *g_unk00acaff8;
 // GLOBAL: LEGOBATMAN 0x00acb070
 i32 g_unk00acb070;
 // GLOBAL: LEGOBATMAN 0x00acb084
@@ -601,7 +604,7 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
 void NewGameMode(void);
 
 // GLOBAL: LEGOBATMAN 0x009630d0
-extern f32 g_unk009630d0;
+f32 g_unk009630d0 = 0.8f;
 // GLOBAL: LEGOBATMAN 0x0099e3cc
 extern f32 MENUDY;
 // GLOBAL: LEGOBATMAN 0x0099e3e0
@@ -1595,20 +1598,20 @@ struct ObsCamGameCamView {
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 VehicleArea;
-extern f32 g_unk00acb688;
+f32 g_unk00acb688;
 f32 ObstacleCamEnd;
 f32 g_unk00acb108;
 f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
-extern f32 ObstacleCamTime;
+f32 ObstacleCamTime;
 i32 ObstacleCamSpl;
 u16 g_unk00acb10c;
 u8 g_unk00acb10e;
-extern nuvec_s *g_unk00acb694p;
-extern nuvec_s *g_unk00acb698p;
+nuvec_s *g_unk00acb694p;
+nuvec_s *g_unk00acb698p;
 struct Unk41a080Spline;
 struct nuvec_s;
-extern i32 g_unk00acb68c;
+i32 g_unk00acb68c;
 
 // FUNCTION: LEGOBATMAN 0x006170b0
 void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {
@@ -1646,7 +1649,7 @@ struct DoorCamState {
   i32 v;
 };
 DoorCamState g_unk00acb120;
-extern nuvec_s g_unk00acb670[2];
+nuvec_s g_unk00acb670[2];
 
 // FUNCTION: LEGOBATMAN 0x006171a0
 void Door_SetCamState(nuvec_s *camera, nuvec_s *target, i32 target_guid,

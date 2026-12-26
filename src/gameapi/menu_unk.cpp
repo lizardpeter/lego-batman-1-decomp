@@ -18,6 +18,9 @@
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad72dc
+i32 Menu_Overwriteflag;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006bec30
 static f32 NuSinApprox(i32 angle);
@@ -64,7 +67,7 @@ extern u8 MENUFLASH1G;
 // GLOBAL: LEGOBATMAN 0x00ad69cc
 static i32 g_unk00ad69cc = 0;
 // GLOBAL: LEGOBATMAN 0x00ad6988
-extern char MenuHeader[];
+char MenuHeader[64];
 // GLOBAL: LEGOBATMAN 0x0099e3d4
 static u8 MENUHEADERR = 0x7f;
 // GLOBAL: LEGOBATMAN 0x0099e3d5
@@ -122,10 +125,21 @@ struct MenuFlagsView2 {
 // FUNCTION: LEGOBATMAN 0x006bedd0
 int MenuFlagsView2::Check() { return b && a; }
 
-extern i32 pc_aspect_mode, g_unk0094c074, g_unk0094c0a8;
-extern u8 g_shadowsEnabled, g_unk0094c097, g_unk0094c096, g_unk0094c09a,
-    g_unk0094c099, g_unk0094c0b2, g_unk0094c0b1, g_unk0094c0bc, g_unk0094c0b6,
-    g_unk0094c0b5, g_unk0094c0b8, g_unk0094c0b7;
+extern i32 pc_aspect_mode;
+extern i32 g_unk0094c074;
+extern i32 g_unk0094c0a8;
+extern u8 g_shadowsEnabled;
+extern u8 g_unk0094c097;
+extern u8 g_unk0094c096;
+extern u8 g_unk0094c09a;
+extern u8 g_unk0094c099;
+extern u8 g_unk0094c0b2;
+extern u8 g_unk0094c0b1;
+extern u8 g_unk0094c0bc;
+extern u8 g_unk0094c0b6;
+extern u8 g_unk0094c0b5;
+extern u8 g_unk0094c0b8;
+extern u8 g_unk0094c0b7;
 
 struct Unk6befa0 {
   i32 f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24;
@@ -407,9 +421,9 @@ void MenuInitialiseEx(MENUFNINFO *menu_info, i32 menu_id_count,
 // GLOBAL: LEGOBATMAN 0x00ad69d0
 extern GAMEMENU_s GameMenu[10];
 // GLOBAL: LEGOBATMAN 0x0099e380
-extern i32 MenuSFX;
+i32 MenuSFX = -1;
 // GLOBAL: LEGOBATMAN 0x0099e384
-extern i32 GameMenuLevel;
+i32 GameMenuLevel = -1;
 
 // from saga-pc gameapi/gamemenuall.cpp
 struct MENU_s;
@@ -1127,11 +1141,11 @@ extern i32 SAVESIZE;
 // GLOBAL: LEGOBATMAN 0x0099efdc
 extern i32 SAVESIZE_ADDITIONAL;
 // GLOBAL: LEGOBATMAN 0x00969014
-extern i32 saveload_freespace;
+i32 saveload_freespace = 2048;
 // GLOBAL: LEGOBATMAN 0x00969010
-extern i32 saveload_cardtype;
+i32 saveload_cardtype = 2;
 // GLOBAL: LEGOBATMAN 0x00969018
-extern i32 saveload_cardformatted;
+i32 saveload_cardformatted = 1;
 // GLOBAL: LEGOBATMAN 0x00ad3440
 extern i32 saveload_filecorrupt;
 // GLOBAL: LEGOBATMAN 0x00ad342c
@@ -1155,7 +1169,7 @@ i32 slideright;
 // GLOBAL: LEGOBATMAN 0x00ad732c
 i32 slideleft;
 // GLOBAL: LEGOBATMAN 0x0099e42c
-extern char *apitxt_SAVEGAME;
+char *apitxt_SAVEGAME = "Save Game";
 
 // FUNCTION: LEGOBATMAN 0x006c0240
 void MenuEnterSave(MENU *menu) {
@@ -1832,58 +1846,67 @@ extern void NuStringTableSetFormat(int value);
 extern int NuStringTableLoadCSV(char *filepath, VARIPTR *buf, VARIPTR buf_end,
                                 char *label, char *language);
 extern u16 *apiGameName;
-extern unsigned short *g_txt_GAMETITLE;
-extern unsigned short *g_txt_GAMESUBTITLE;
+unsigned short *g_txt_GAMETITLE = (unsigned short *)"Game";
+unsigned short *g_txt_GAMESUBTITLE = (unsigned short *)"";
 // GLOBAL: LEGOBATMAN 0x0099e404
-extern char *apitxt_YES;
+char *apitxt_YES = "Yes";
 // GLOBAL: LEGOBATMAN 0x0099e408
-extern u16 *apitxt_NO;
-extern u16 *apitxt_OK;
-extern char *apitxt_CANCEL;
+u16 *apitxt_NO = (u16 *)"No";
+u16 *apitxt_OK = (u16 *)"OK";
+char *apitxt_CANCEL = "Cancel";
 // GLOBAL: LEGOBATMAN 0x0099e414
-extern u16 *apitxt_RETRY;
-extern u16 *apitxt_SLOT;
-extern u16 *apitxt_PRESENT;
-extern char *apitxt_EMPTY;
-extern u16 *apitxt_NOSPACE;
-extern unsigned short *g_txt_GEN_CONTINUE;
+u16 *apitxt_RETRY = (u16 *)"Retry";
+u16 *apitxt_SLOT = (u16 *)"Profile";
+u16 *apitxt_PRESENT = (u16 *)"Present";
+char *apitxt_EMPTY = "Empty";
+u16 *apitxt_NOSPACE = (u16 *)"No Space";
+unsigned short *g_txt_GEN_CONTINUE = (unsigned short *)"Continue";
 // GLOBAL: LEGOBATMAN 0x0099e430
-extern unsigned short *apitxt_LOADGAME;
+char *apitxt_LOADGAME = "Load Game";
 // GLOBAL: LEGOBATMAN 0x0099e434
-extern unsigned short *apitxt_DELETEGAME;
-extern u16 *apitxt_GAMESAVED;
-extern unsigned short *g_txt_GEN_GAMEOVERWRITTEN;
-extern u16 *apitxt_GAMELOADED;
-extern char *apitxt_DELETING;
-extern u16 *apitxt_FORMATTING;
-extern char *g_txt_GEN_CORRUPTLOAD;
+unsigned short *apitxt_DELETEGAME = (unsigned short *)"Delete Game";
+u16 *apitxt_GAMESAVED = (u16 *)"Save Successful";
+unsigned short *g_txt_GEN_GAMEOVERWRITTEN =
+    (unsigned short *)"Overwrite Successful";
+u16 *apitxt_GAMELOADED = (u16 *)"Game Loaded";
+char *apitxt_DELETING = "Deleting data.";
+u16 *apitxt_FORMATTING = (u16 *)"Formatting.";
+char *g_txt_GEN_CORRUPTLOAD = "Load Corrupted";
 // GLOBAL: LEGOBATMAN 0x0099e454
-extern char *apitxt_CONFIRMLOAD;
-extern char *apitxt_CONFIRMSAVE;
-extern char *apitxt_CONFIRMOVERWRITE;
-extern unsigned short *g_txt_GEN_DOYOUWANTTOSTART;
-extern char *apitxt_DOYOUWANTTOABORT;
-extern u16 *apitxt_DOYOUWANTTOABORTLOAD;
+char *apitxt_CONFIRMLOAD = "Confirm Load?";
+char *apitxt_CONFIRMSAVE = "Confirm Save?";
+char *apitxt_CONFIRMOVERWRITE =
+    "Are you sure you wish to overwrite this save file?";
+unsigned short *g_txt_GEN_DOYOUWANTTOSTART =
+    (unsigned short *)"Do you want to start the game?";
+char *apitxt_DOYOUWANTTOABORT = "Do you want to cancel the Save?";
+u16 *apitxt_DOYOUWANTTOABORTLOAD = (u16 *)"Do you want to cancel the Load?";
 // GLOBAL: LEGOBATMAN 0x0099e46c
-extern char *apitxt_DOYOUWANTTOABORTFORMAT;
-extern unsigned short *g_txt_GEN_CONTINUEWITHOUTSAVING;
-extern unsigned short *g_txt_GEN_GAMEOVERWRITING;
-extern u16 *apitxt_NEWSAVE;
-extern unsigned short *g_txt_GEN_CONTINUEWITHOUTLOADING;
-extern unsigned short *g_txt_GEN_COMPLETED;
-extern char *g_txt_GEN_SELECT;
-extern unsigned short *g_txt_GEN_BACK;
-extern unsigned short *g_txt_GEN_VIBRATION;
+char *apitxt_DOYOUWANTTOABORTFORMAT = "Do you want to cancel the Format?";
+unsigned short *g_txt_GEN_CONTINUEWITHOUTSAVING =
+    (unsigned short *)"Continue without Saving";
+unsigned short *g_txt_GEN_GAMEOVERWRITING =
+    (unsigned short *)"Overwriting data.";
+u16 *apitxt_NEWSAVE = (u16 *)"New Save";
+unsigned short *g_txt_GEN_CONTINUEWITHOUTLOADING =
+    (unsigned short *)"Continue without loading";
+unsigned short *g_txt_GEN_COMPLETED = (unsigned short *)"Completed";
+char *g_txt_GEN_SELECT = "Select";
+unsigned short *g_txt_GEN_BACK = (unsigned short *)"Back";
+unsigned short *g_txt_GEN_VIBRATION = (unsigned short *)"Vibration";
 // GLOBAL: LEGOBATMAN 0x0099e48c
-extern char *apitxt_CONFIRMDELETE;
-extern unsigned short *g_txt_GEN_PROGRESS;
-extern unsigned short *g_txt_GEN_TIMEPLAYED;
-extern char *g_txt_GEN_PCPRESSSTART;
-extern unsigned short *g_txt_GEN_PCPRESSSTARTFE;
-extern char *apitxt_PCPRESSSTARTP1;
-extern unsigned short *g_txt_GEN_PCPRESSSTARTP2;
-extern char *g_txt_GEN_OVERWRITEWARNING;
-extern unsigned short *g_txt_GEN_CONFIRMDISABLESAVE;
+char *apitxt_CONFIRMDELETE = "Are you sure you wish to delete this save file?";
+unsigned short *g_txt_GEN_PROGRESS = (unsigned short *)"Progress: %.1f%%";
+unsigned short *g_txt_GEN_TIMEPLAYED = (unsigned short *)"Time Played: %s";
+char *g_txt_GEN_PCPRESSSTART = "Press START";
+unsigned short *g_txt_GEN_PCPRESSSTARTFE = (unsigned short *)"FE Start?";
+char *apitxt_PCPRESSSTARTP1 = "P1 ?";
+unsigned short *g_txt_GEN_PCPRESSSTARTP2 = (unsigned short *)"P2 ?";
+char *g_txt_GEN_OVERWRITEWARNING = "Overwriting this save file will delete all "
+                                   "previous progress stored in that file.";
+unsigned short *g_txt_GEN_CONFIRMDISABLESAVE =
+    (unsigned short
+         *)"Are you sure you want to continue without progress being saved?";
 extern u16 *apitxt_GAMESAVING;
 extern char *apitxt_GAMELOADING;
 extern u16 *apitxt_FAILEDTOLOAD;
@@ -1895,7 +1918,10 @@ extern char *apitxt_FORMATTINGCOMPLETE;
 extern char *apitxt_DELETECOMPLETE;
 // GLOBAL: LEGOBATMAN 0x0099e4d8
 extern char *apitxt_NOTENOUGHSPACE;
-extern unsigned short *g_txt_PC_CONTROLLERREMOVED;
+unsigned short *g_txt_PC_CONTROLLERREMOVED =
+    (unsigned short *)"The controller in controller port %i has been removed. "
+                      "Please insert a controller into controller port %i to "
+                      "continue with the game.";
 
 struct PrimMtl;
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
@@ -1912,7 +1938,7 @@ i32 Menu_CurrentId(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7478
-extern i32 MenuMemCardFade;
+i32 MenuMemCardFade;
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c1140
@@ -1956,7 +1982,7 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
   apitxt_NOSPACE = NuStringTableGetByName("GEN_NOSPACE");
   g_txt_GEN_CONTINUE = NuStringTableGetByName("GEN_CONTINUE");
   (*(u16 **)&apitxt_SAVEGAME) = NuStringTableGetByName("GEN_SAVEGAME");
-  (*(u16 **)&apitxt_LOADGAME) = NuStringTableGetByName("GEN_LOADGAME");
+  (*(u16 **)(u16 **)&apitxt_LOADGAME) = NuStringTableGetByName("GEN_LOADGAME");
   (*(u16 **)&apitxt_DELETEGAME) = NuStringTableGetByName("GEN_DELETEGAME");
   apitxt_GAMESAVED = NuStringTableGetByName("GEN_GAMESAVED");
   g_txt_GEN_GAMEOVERWRITTEN = NuStringTableGetByName("GEN_GAMEOVERWRITTEN");

@@ -141,7 +141,19 @@ typedef struct PUSHBLOCKPROGRESS_s {
 } PUSHBLOCKPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00962f9c
-extern char PushBlock_OutputNameBuf[];
+char PushBlock_OutputNameBuf[180] = {
+    65, 110, 121,  32, 67, 111, 109,  112, 108, 101, 116,  101, 0, 0, 0,    0,
+    0,  0,   0,    0,  0,  0,   -128, 63,  0,   0,   0,    0,   0, 0, 0,    0,
+    0,  0,   -128, 63, 0,  0,   0,    0,   0,   0,   -128, 63,  0, 0, 0,    0,
+    0,  0,   -128, 63, 0,  0,   0,    0,   0,   0,   0,    0,   0, 0, -128, 63,
+    0,  0,   -128, 63, 0,  0,   0,    0,   0,   0,   -128, 63,  0, 0, 0,    0,
+    0,  0,   -128, 63, 0,  0,   0,    0,   0,   0,   -128, -65, 0, 0, 0,    0,
+    0,  0,   -128, 63, 0,  0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,
+    0,  0,   -128, 63, 0,  0,   -128, 63,  0,   0,   0,    0,   0, 0, 0,    0,
+    0,  0,   0,    0,  0,  0,   0,    0,   0,   0,   -128, 63,  0, 0, 0,    0,
+    0,  0,   0,    0,  0,  0,   0,    0,   0,   0,   0,    0,   0, 0, -128, 63,
+    0,  0,   0,    0,  0,  0,   0,    0,   0,   0,   0,    0,   0, 0, 0,    0,
+    0,  0,   -128, 63};
 
 char *NuIToA(i32 value, char *buffer, i32 radix);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
@@ -897,7 +909,7 @@ extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960d9c
-extern i32 PushBlockHintId;
+i32 PushBlockHintId = -1;
 // GLOBAL: LEGOBATMAN 0x00962f98
 static f32 g_unk00962f98 = 20.0f; // slide slow-down
 // GLOBAL: LEGOBATMAN 0x0096305c
@@ -1431,7 +1443,7 @@ NearBoxEnt *FUN_0060b890(NearBoxWorld *world, nuvec_s *position, f32 range) {
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961930
-extern i16 g_unk00961930;
+i16 g_unk00961930 = -1;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

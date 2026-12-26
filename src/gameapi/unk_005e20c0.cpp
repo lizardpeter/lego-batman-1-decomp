@@ -67,7 +67,7 @@ struct Unk5e2130Buf {
   short count;
   void *data;
 };
-extern void (*g_unkac74ec)(void *);
+void (*g_unkac74ec)(void *);
 
 struct WORLDINFO_s;
 // FUNCTION: LEGOBATMAN 0x005e2130

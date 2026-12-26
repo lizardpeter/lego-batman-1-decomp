@@ -25,6 +25,9 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "menu_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad7404
+i32 memcard_cardchanged;
+
 // GLOBAL: LEGOBATMAN 0x0099efd0
 i32 SAVESLOTS = 6;
 typedef void (*SAVE_VOID_FN)(void);
@@ -43,9 +46,9 @@ f32 memcard_saveresult_delay;
 // GLOBAL: LEGOBATMAN 0x00ad7398
 f32 memcard_autosavepredelay;
 // GLOBAL: LEGOBATMAN 0x00ad739c
-extern f32 memcard_autosavepostdelay;
+f32 memcard_autosavepostdelay;
 // GLOBAL: LEGOBATMAN 0x00ad73a0
-extern i32 memcard_autosaveinprogress;
+i32 memcard_autosaveinprogress;
 // GLOBAL: LEGOBATMAN 0x00ad73d8
 f32 memcard_formatmessage_delay;
 // GLOBAL: LEGOBATMAN 0x00ad73ec
@@ -71,25 +74,25 @@ extern i32 saveload_autosavedisabled;
 // GLOBAL: LEGOBATMAN 0x00ad7394
 i32 memcard_autosavestarted;
 // GLOBAL: LEGOBATMAN 0x00ad738c
-extern i32 memcard_savefailed;
+i32 memcard_savefailed;
 // GLOBAL: LEGOBATMAN 0x00ad7390
-extern i32 memcard_autosaveneeded;
+i32 memcard_autosaveneeded;
 // GLOBAL: LEGOBATMAN 0x00ad73a4
-extern i32 memcard_autosavedisabled;
+i32 memcard_autosavedisabled;
 // GLOBAL: LEGOBATMAN 0x00ad7374
-extern i32 memcard_loadneeded;
+i32 memcard_loadneeded;
 // GLOBAL: LEGOBATMAN 0x00ad341c
 extern i32 saveload_status;
 // GLOBAL: LEGOBATMAN 0x00969018
 extern i32 saveload_cardformatted;
 // GLOBAL: LEGOBATMAN 0x00ad7368
-extern i32 memcard_slot;
+i32 memcard_slot;
 // GLOBAL: LEGOBATMAN 0x00ad7380
-extern i32 memcard_loadcorrupt;
+i32 memcard_loadcorrupt;
 // GLOBAL: LEGOBATMAN 0x00ad7378
-extern i32 memcard_loadstarted;
+i32 memcard_loadstarted;
 // GLOBAL: LEGOBATMAN 0x00ad737c
-extern i32 memcard_loadfailed;
+i32 memcard_loadfailed;
 // GLOBAL: LEGOBATMAN 0x00ad3420
 extern i32 saveload_error;
 // GLOBAL: LEGOBATMAN 0x0096901c
@@ -97,28 +100,28 @@ extern i32 saveload_autosave;
 // GLOBAL: LEGOBATMAN 0x00ad72cc
 extern i32 MenuLoadOccurred;
 // GLOBAL: LEGOBATMAN 0x00ad7384
-extern i32 memcard_saveneeded;
+i32 memcard_saveneeded;
 // GLOBAL: LEGOBATMAN 0x00ad7388
-extern i32 memcard_savestarted;
+i32 memcard_savestarted;
 // GLOBAL: LEGOBATMAN 0x00ad73a8
-extern i32 memcard_deleteneeded;
+i32 memcard_deleteneeded;
 // GLOBAL: LEGOBATMAN 0x00ad73ac
-extern i32 memcard_deletestarted;
+i32 memcard_deletestarted;
 // GLOBAL: LEGOBATMAN 0x00ad73b0
-extern i32 memcard_deletefailed;
+i32 memcard_deletefailed;
 // GLOBAL: LEGOBATMAN 0x00ad73b4
-extern i32 memcard_formatme;
+i32 memcard_formatme;
 // GLOBAL: LEGOBATMAN 0x00ad73b8
-extern i32 memcard_formatting;
+i32 memcard_formatting;
 // GLOBAL: LEGOBATMAN 0x00ad73bc
-extern i32 memcard_formatfailed;
+i32 memcard_formatfailed;
 // GLOBAL: LEGOBATMAN 0x00ad72d4
 extern i32 MenuSaveOccurred;
 // GLOBAL: LEGOBATMAN 0x00ad7430
 SAVE_VOID_FN savesuccessfn;
 
 // GLOBAL: LEGOBATMAN 0x00ad6974
-extern i32 menu_flash;
+i32 menu_flash;
 // GLOBAL: LEGOBATMAN 0x00ad7355
 extern u8 MENUFLASH0R;
 // GLOBAL: LEGOBATMAN 0x0099e3d7
@@ -756,12 +759,12 @@ extern VUFNT *SmartTextFont;
 
 extern VUFNT *SmartTextFont;
 // GLOBAL: LEGOBATMAN 0x0099efe4
-extern f32 TextScaleX;
+f32 TextScaleX = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0099efe8
-extern f32 TextScaleY;
+f32 TextScaleY = 1.0f;
 enum { TEXT_ALIGN_TOP = 1, TEXT_ALIGN_BOTTOM = 4 };
 // GLOBAL: LEGOBATMAN 0x00ad7290
-extern f32 text3d_width;
+f32 text3d_width;
 // GLOBAL: LEGOBATMAN 0x00ad69c8
 f32 text3d_height;
 // GLOBAL: LEGOBATMAN 0x00ad7468
@@ -2392,7 +2395,7 @@ extern "C" void SmartTextExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 // GLOBAL: LEGOBATMAN 0x0099eff4
 f32 SmartTextDefaultWidth = 1.5f;
 // GLOBAL: LEGOBATMAN 0x00ad697c
-extern f32 SmartTextLongestWidth;
+f32 SmartTextLongestWidth;
 
 i32 NuStrFindPosU(u8 *, i32);
 
@@ -2714,7 +2717,7 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 void MenuSmartTextEx(char *, f32, f32, f32, f32, f32, f32, u32, u8, u8, u8, f32,
                      i32, void *, i32, i32);
 
-extern char *apitxt_NOTENOUGHSPACE;
+char *apitxt_NOTENOUGHSPACE = "Insufficient drive space to save games.";
 
 // FUNCTION: LEGOBATMAN 0x006c6110
 VUFNT *FUN_006c6110(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
@@ -2775,9 +2778,18 @@ extern f32 dme_sy;
 f32 g_unk0099e3e4 = 1.25f;
 i32 dme_align;
 i32 dme_rgb;
-extern u8 MENUFLASH0R, MENUFLASH0G, MENUFLASH0B, MENUFLASH1R, MENUFLASH1G,
-    MENUFLASH1B, g_unk00ad6970, g_unk00ad6971, g_unk00ad6972, MENUENTRYR,
-    MENUENTRYG, MENUENTRYB;
+extern u8 MENUFLASH0R;
+extern u8 MENUFLASH0G;
+extern u8 MENUFLASH0B;
+extern u8 MENUFLASH1R;
+extern u8 MENUFLASH1G;
+extern u8 MENUFLASH1B;
+extern u8 dme_b;
+extern u8 dme_r;
+extern u8 dme_g;
+extern u8 MENUENTRYR;
+extern u8 MENUENTRYG;
+extern u8 MENUENTRYB;
 
 // FUNCTION: LEGOBATMAN 0x006c6480
 void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
@@ -2822,9 +2834,9 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
                          MENUFLASH1B * (1.0 - menu_pulsate));
       }
     } else if (dme_rgb != 0) {
-      red.byte = g_unk00ad6971;
-      green.byte = g_unk00ad6972;
-      blue.byte = g_unk00ad6970;
+      red.byte = dme_r;
+      green.byte = dme_g;
+      blue.byte = dme_b;
     } else {
       red.byte = MENUENTRYR;
       green.byte = MENUENTRYG;
@@ -2972,13 +2984,13 @@ void MenuSmartTextEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4b4
-extern u16 *apitxt_GAMESAVING;
+u16 *apitxt_GAMESAVING = (u16 *)"Saving game...";
 
 // GLOBAL: LEGOBATMAN 0x0099e4c8
-extern u16 *apitxt_NODATAAVAILABLE;
+u16 *apitxt_NODATAAVAILABLE = (u16 *)"No %s data present";
 
 // GLOBAL: LEGOBATMAN 0x0099f29c
-extern u16 *apiGameName;
+u16 *apiGameName = (u16 *)"Game";
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c6c10
@@ -3011,10 +3023,10 @@ static void MenuDrawSavedMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4c0
-extern u16 *apitxt_FAILEDTOSAVE;
+u16 *apitxt_FAILEDTOSAVE = (u16 *)"Failed to Save";
 
 // GLOBAL: LEGOBATMAN 0x0099e4c4
-extern u16 *apitxt_FAILEDTOOVERWRITE;
+u16 *apitxt_FAILEDTOOVERWRITE = (u16 *)"Failed to Overwrite";
 
 // GLOBAL: LEGOBATMAN 0x00ad72dc
 extern i32 Menu_Overwriteflag;
@@ -3035,7 +3047,7 @@ static void MenuDrawSaveFailedMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4b8
-extern char *apitxt_GAMELOADING;
+char *apitxt_GAMELOADING = "Loading game...";
 
 // FUNCTION: LEGOBATMAN 0x006c6eb0
 void Unk_006c6eb0(void) {
@@ -3057,9 +3069,9 @@ void Unk_006c6f30(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4bc
-extern u16 *apitxt_FAILEDTOLOAD;
+u16 *apitxt_FAILEDTOLOAD = (u16 *)"Failed to Load";
 // GLOBAL: LEGOBATMAN 0x0099e4dc
-extern char *g_unk0099e4dc;
+char *g_unk0099e4dc = " ";
 // GLOBAL: LEGOBATMAN 0x00ad7334
 extern i32 g_unk00ad7334;
 
@@ -3102,7 +3114,7 @@ static void MenuDrawFormattingMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4d0
-extern char *apitxt_FORMATTINGCOMPLETE;
+char *apitxt_FORMATTINGCOMPLETE = "Formatting complete";
 
 // FUNCTION: LEGOBATMAN 0x006c71a0
 static void MenuDrawFormattedMessage(void) {
@@ -3124,7 +3136,7 @@ static void MenuDrawDeletingMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4d4
-extern char *apitxt_DELETECOMPLETE;
+char *apitxt_DELETECOMPLETE = "Delete complete";
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7290
@@ -3136,7 +3148,7 @@ static void MenuDrawDeletedMessage(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099e4cc
-extern char *g_txt_PC_AUTOSAVE_ENABLED;
+char *g_txt_PC_AUTOSAVE_ENABLED = "Autosave will now use Game %i";
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7300
@@ -3218,14 +3230,14 @@ void DrawMenuHeader(void) {
   }
 }
 
-extern char *apitxt_DELETEGAME;
+extern u16 *apitxt_DELETEGAME;
 
 extern char MenuHeader[64];
 
 // from saga-pc gameapi/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x006c7490
 void MenuDrawDeleting(MENU *menu) {
-  NuStrCpy(MenuHeader, apitxt_DELETEGAME);
+  NuStrCpy(MenuHeader, ((char *)apitxt_DELETEGAME));
   header_r = MENUHEADERR;
   header_g = MENUHEADERG;
   header_b = MENUHEADERB;

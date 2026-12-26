@@ -19,7 +19,7 @@ void Unk_InlineUser_0060d0d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 struct nufpcomjmp_s;
 // GLOBAL: LEGOBATMAN 0x00aca8cc
-extern nufpcomjmp_s *g_unk_00aca8cc;
+nufpcomjmp_s *g_unk_00aca8cc;
 // GLOBAL: LEGOBATMAN 0x00aca8d0
 i32 g_unk_00aca8d0;
 // FUNCTION: LEGOBATMAN 0x0060d0f0
@@ -33,11 +33,11 @@ void Unk_SetPair_0060d0f0(i32 a, i32 b) {
 struct NuPadUnk006dd5b0;
 
 // GLOBAL: LEGOBATMAN 0x00963184
-extern i32 g_unk00963184;
+i32 g_unk00963184 = 100;
 // GLOBAL: LEGOBATMAN 0x00aca8ac
-extern LEVELDATA *g_unk00aca8ac;
+LEVELDATA *g_unk00aca8ac;
 // GLOBAL: LEGOBATMAN 0x00aca8b0
-extern LEVELDATA *g_unk00aca8b0;
+LEVELDATA *g_unk00aca8b0;
 
 // FUNCTION: LEGOBATMAN 0x0060d110
 LEVELDATA *Levels_ConfigureList(char *path, VARIPTR *buffer,

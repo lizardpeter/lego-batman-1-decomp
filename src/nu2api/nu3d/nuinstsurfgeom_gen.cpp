@@ -16,12 +16,12 @@
 i32 g_nuInstSurfGeomUnk029f3ebc;
 struct Unk006f3fe0Out;
 // GLOBAL: LEGOBATMAN 0x029f3ecc
-extern Unk006f3fe0Out *g_unk029f3ecc;
+Unk006f3fe0Out *g_unk029f3ecc;
 // GLOBAL: LEGOBATMAN 0x029f3ed0
 extern void *g_nuInstSurfGeomUnk029f3ed0;
 struct PC_GEOMETRY_OUTPUT;
 // GLOBAL: LEGOBATMAN 0x029f3ed8
-extern PC_GEOMETRY_OUTPUT *g_nuInstSurfGeomUnk029f3ed8;
+PC_GEOMETRY_OUTPUT *g_nuInstSurfGeomUnk029f3ed8;
 // GLOBAL: LEGOBATMAN 0x029f3edc
 extern void *g_nuInstSurfGeomUnk029f3edc;
 
@@ -38,7 +38,7 @@ i32 g_unk009a2470 = 1;
 // GLOBAL: LEGOBATMAN 0x009a2474
 i32 g_unk009a2474 = 1;
 // GLOBAL: LEGOBATMAN 0x009a2478
-extern i32 g_unk009a2478;
+i32 g_unk009a2478 = 1;
 
 // FUNCTION: LEGOBATMAN 0x00709d70
 void NuInstSurfGeom::SetSkinUpdate(i32 value) {
@@ -49,7 +49,7 @@ void NuInstSurfGeom::SetSkinUpdate(i32 value) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a2464
-extern i32 g_nuInstSurfGeomUnk009a2464;
+i32 g_nuInstSurfGeomUnk009a2464 = 1;
 
 // FUNCTION: LEGOBATMAN 0x00709da0
 void NuInstSurfGeom::SetRenderDetail(i32 value) {
@@ -257,7 +257,7 @@ i32 Unk_0070a0a0(void *key) {
 
 extern i32 NuAnimDataBitCountInitialized;
 
-extern u8 NuAnimDataBitCount[256];
+u8 NuAnimDataBitCount[256];
 
 // from saga nu2api/nu3d/nu3d_includes.cpp
 extern f32 nu2api_paused;

@@ -13,6 +13,12 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/pc/nufile_pc_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00ad342c
+i32 saveload_savepresent;
+
+// GLOBAL: LEGOBATMAN 0x00ad341c
+i32 saveload_status;
+
 // FUNCTION: LEGOBATMAN 0x0067aeb0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -45,7 +51,7 @@ i32 memcard_autosave_blocked;
 #include <string.h>
 
 // GLOBAL: LEGOBATMAN 0x00ad3450
-extern char g_saveGameName[];
+char g_saveGameName[256];
 
 // FUNCTION: LEGOBATMAN 0x0067aed0
 char *slotname(i32 slot) {
@@ -53,8 +59,8 @@ char *slotname(i32 slot) {
   return g_saveGameName;
 }
 
-extern char g_savePath1[];
-extern char g_savePath2[];
+char g_savePath1[256];
+char g_savePath2[256];
 extern void PcCreateUserFolder(char *path);
 
 // FUNCTION: LEGOBATMAN 0x0067af00
@@ -76,7 +82,7 @@ void FUN_0067af40(i32 slot) {
   NuFileCreateDir(g_savePath2);
 }
 
-extern char g_savePath3[];
+char g_savePath3[256];
 extern char g_saveGameName[];
 
 // FUNCTION: LEGOBATMAN 0x0067afa0
@@ -95,7 +101,7 @@ char *fullslotname(i32 slot) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad3850
-extern char g_savePath4[];
+char g_savePath4[256];
 
 // FUNCTION: LEGOBATMAN 0x0067b070
 char *FUN_0067b070(void) {
@@ -271,13 +277,13 @@ i32 saveloadLoadSlot(i32 slot, void *buffer, i32 size) {
   return 0;
 }
 
-extern "C++" void Unk_00743174(char *s);
+extern "C" int remove(const char *path);
 extern i32 g_unk0094d3ac;
 
 // FUNCTION: LEGOBATMAN 0x0067b590
 i32 FUN_0067b590(i32 slot) {
   sprintf(g_saveGameName, "SaveGame%d.%s_SavedGame", slot, g_unk0094d3ac);
-  Unk_00743174(g_saveGameName);
+  remove(g_saveGameName);
   return 1;
 }
 
@@ -324,8 +330,8 @@ void saveloadASCallEachFrame(void) {
 // FUNCTION: LEGOBATMAN 0x0067b6c0
 void Unk_0067b6c0(void) {}
 
-int sprintf(char *buf, const char *fmt, ...);
-extern "C++" void Unk_00743174(char *s);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
+extern "C" int remove(const char *path);
 // GLOBAL: LEGOBATMAN 0x0094d3ac
 extern i32 g_unk0094d3ac;
 // GLOBAL: LEGOBATMAN 0x00ad3450
@@ -333,12 +339,12 @@ extern char g_saveGameName[];
 // GLOBAL: LEGOBATMAN 0x00ad3408
 extern i32 saveload_slotid;
 // GLOBAL: LEGOBATMAN 0x0096901c
-extern i32 saveload_autosave;
+i32 saveload_autosave = -1;
 
 // FUNCTION: LEGOBATMAN 0x0067b6d0
 void SaveGame_SetSlotName(i32 slot) {
   sprintf(g_saveGameName, "SaveGame%d.%s_SavedGame", slot, g_unk0094d3ac);
-  Unk_00743174(g_saveGameName);
+  remove(g_saveGameName);
   saveload_slotid = slot;
   if (saveload_autosave == slot) {
     saveload_autosave = -1;

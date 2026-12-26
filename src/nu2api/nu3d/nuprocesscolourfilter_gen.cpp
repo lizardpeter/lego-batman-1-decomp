@@ -12,13 +12,10 @@
 #include "../../batman/pc/d3dCore.h"
 #include "../nucore/numem_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "nupostfilter_inl.h"
 #include "nutex.h"
 #include "pc/nutex_pc_api.h"
 
-struct Unk006fe540Shaders {
-  void *vertex;
-  void *pixel;
-};
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 extern "C" void PCDeviceSetVertexShader(void *shader);
@@ -30,7 +27,7 @@ extern void *g_nutex_029dcbf0;
 
 // Stand-in for 0x006fe540 (lives in numainfilter_gen_unk.cpp): gives render
 // its register convention.
-static void Nu3dSetShaders(Unk006fe540Shaders *shaders) {
+static void Nu3dSetShaders(nushaderprogram_s *shaders) {
   if (shaders != 0) {
     if (g_nutex_029dcbec != shaders->vertex) {
       PCDeviceSetVertexShader(shaders->vertex);
@@ -58,35 +55,6 @@ static __forceinline void BindEffectTexture(nueffecttex_s *texture, u32 stage) {
   }
   PCGraphicsBindEffectTexture(texture, stage);
 }
-
-struct NuPostFilterGen {
-  NuPostFilterGen() : enabled(false) {}
-  virtual ~NuPostFilterGen() {}
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-  virtual void reset();
-  virtual void resetAll();
-  virtual bool isEnabled();
-
-  bool enabled; // 0x04
-  i32 program;  // 0x08
-};
-
-struct NuProcessColourFilterGen : NuPostFilterGen {
-  NuProcessColourFilterGen();
-  virtual void initResources();
-  virtual void destroyResources();
-  virtual void initTextureResources(i32 width, i32 height);
-  virtual void destroyTextureResources();
-  virtual void render();
-
-  const f32 *constants;   // 0x0c, two float4
-  nueffecttex_s *texture; // 0x10
-  bool b14;               // 0x14
-};
 
 // FUNCTION: LEGOBATMAN 0x00701e40
 NuProcessColourFilterGen::NuProcessColourFilterGen() {
@@ -205,7 +173,7 @@ void NuProcessColourFilterGen::render() {
   PCDeviceSetRenderState(0x1b, 0);
   PCDeviceSetRenderState(7, 0);
   PCDeviceSetRenderState(0x34, 0);
-  Nu3dSetShaders((Unk006fe540Shaders *)program);
+  Nu3dSetShaders(program);
   PCDeviceSetPixelShaderConstantsF(0xa0, constants, 1);
   PCDeviceSetPixelShaderConstantsF(0xa1, constants + 4, 1);
   PCGraphicsEffectTextureSetFilterFields(scene, 2, 2, 1);

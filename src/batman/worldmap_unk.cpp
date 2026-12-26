@@ -312,7 +312,7 @@ VuVec FUN_0051a0e0(const VuVec &v, f32 s) {
 f32 g_unk00945f28 = 0.08f;
 
 // GLOBAL: LEGOBATMAN 0x0085f90c
-extern const f32 g_unk0085f90c;
+extern const f32 g_unk0085f90c = 0.12f;
 // GLOBAL: LEGOBATMAN 0x00945e70
 extern VuVec g_unk00945e70;
 // GLOBAL: LEGOBATMAN 0x00945e80

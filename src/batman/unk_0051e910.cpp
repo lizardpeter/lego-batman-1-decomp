@@ -200,11 +200,10 @@ void InputRemapClass::UpdateGlobalMapping(KNOWNJOYPADMAPPINGS *config) {
 extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_product);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
-extern "C" void *FUN_0073cb80(void *p, int v, u32 n);
+extern "C" void *memset(void *p, int v, u32 n);
 
 extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, int a,
                                     const char *mode);
-extern "C" size_t FUN_0073dae0(void *, size_t, size_t, void *);
 extern char g_unk00851479[];
 extern u8 g_unk0094c048;
 
@@ -219,22 +218,22 @@ void InputRemapClass::LoadKnownMappings(void *dest, const char *path) {
   if (g_unk0094c048 == 0) {
     NuStrCpy(name, path);
     NuStrCat(name, "Mappings.dat");
-    FUN_0073cb80(dest, 0, 0x2700);
+    memset(dest, 0, 0x2700);
     FILE *f = (FILE *)PcOpenPlatformFile(name, g_unk00851479, 0, "rb");
     if (f != NULL) {
       int size;
       fseek(f, 0, 2);
       size = ftell(f);
       fseek(f, 0, 0);
-      FUN_0073dae0(&magic, 4, 1, f);
+      fread(&magic, 4, 1, f);
       if (magic == 0x4d415056) {
-        FUN_0073dae0(&version, 4, 1, f);
+        fread(&version, 4, 1, f);
         size -= 8;
       } else {
         fseek(f, 0, 0);
       }
       if (version == 0x13) {
-        FUN_0073dae0(dest, size, 1, f);
+        fread(dest, size, 1, f);
       }
       fclose(f);
     }
@@ -246,7 +245,7 @@ void InputRemapClass::LoadGlobalKnownMappings() {
   char buf[0x400];
   sprintf(buf, "%s\\%s\\%s\\",
           PcGetUserFolder((char *)g_unk0094d3a8, (char *)g_unk0094d3ac));
-  FUN_0073cb80(this, 0, 0x2700);
+  memset(this, 0, 0x2700);
   LoadKnownMappings(this, buf);
 }
 
@@ -645,7 +644,8 @@ struct IWbemLocator {
                                        BSTR locale, long flags, BSTR authority,
                                        void *ctx, IWbemServices **out);
 };
-extern const GUID PcWbemClassId;
+extern const GUID PcWbemClassId = {
+    0x4590f811, 7482, 4560, {137, 31, 0, 170, 0, 75, 46, 36}};
 extern const GUID PcWbemInterfaceId;
 
 // FUNCTION: LEGOBATMAN 0x0051e280
@@ -950,7 +950,7 @@ DIMOUSESTATE2 *CD3DInput::ReadMouse() {
 void Unk_0051ea60(void) {}
 
 // GLOBAL: LEGOBATMAN 0x0094aab8
-extern i32 g_unk0094aab8;
+i32 g_unk0094aab8 = 20;
 
 // FUNCTION: LEGOBATMAN 0x0051ea70
 i32 Unk_0051ea70(void) { return g_unk0094aab8; }
@@ -2076,9 +2076,13 @@ i32 InputRemapClass::ReadKeyBoard() {
 
 f32 PcInputAspectRatio(void);
 // GLOBAL: LEGOBATMAN 0x0094ba00
-extern const char *PcInputBindingKindNames[14];
+const char *PcInputBindingKindNames[14] = {
+    "NOTSET",        "PADDIGITAL",    "PADANALOGUEPOS",  "PADANALOGUENEG",
+    "MOUSEDIGITAL",  "MOUSEMOVEPOS",  "MOUSEMOVENEG",    "KEYDIGITAL",
+    "KEYDIGITALPOS", "KEYDIGITALNEG", "KEYANALOGUEPAIR", "PADANALOGUEPAIR",
+    "FORCEDMOUSEX",  "FORCEDMOUSEY"};
 // GLOBAL: LEGOBATMAN 0x0094ba38
-extern char PcInputPovBits[];
+char PcInputPovBits[8] = {1, 3, 2, 6, 4, 12, 8, 9};
 
 // GLOBAL: LEGOBATMAN 0x009cff68
 f32 PcMouseAxisIdle[3];
@@ -2290,11 +2294,13 @@ extern void (*g_unk009cff88)(i32 code, char *text);
 TextLabels005219d0 *g_unk009cfb1c;
 TextLabels005219d0 *g_unk009cfae8;
 // GLOBAL: LEGOBATMAN 0x0094aaa0
-extern u8 g_unk0094aaa0[];
+u8 g_unk0094aaa0[24] = {0,   0,   0,   0,   0,  0, 0,  0,
+                        200, 205, 208, 203, 60, 1, 28, 59};
 // GLOBAL: LEGOBATMAN 0x0094ba50
-extern i8 g_unk0094ba50[];
+i8 g_unk0094ba50[16] = {24, 23, 25, 22, 26, 27, 33, 32, 30, 31};
 // GLOBAL: LEGOBATMAN 0x0094ba40
-extern i8 g_unk0094ba40[];
+i8 g_unk0094ba40[16] = {14, 15, 16, 17, 0,  0,  18, 19,
+                        20, 21, 0,  0,  28, 28, 29, 29};
 extern char **g_unk0094aa98;
 extern const char g_str00851479[];
 extern "C" int sprintf(char *, const char *, ...);
@@ -3050,7 +3056,8 @@ i32 InputRemapClass::DeviceIsKnown(i32 port, u8 mask) {
 
 extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_game);
-extern i32 g_unk0094d3a8, g_unk0094d3ac;
+extern i32 g_unk0094d3a8;
+extern i32 g_unk0094d3ac;
 extern "C" int sprintf(char *, const char *, ...);
 
 extern u8 g_unk0094c048;
@@ -4350,7 +4357,7 @@ struct PCSettingsManager {
 extern PCSettingsManager g_PCSettings;
 
 // GLOBAL: LEGOBATMAN 0x009d0300
-extern char g_pcInputName[];
+char g_pcInputName[128];
 // FUNCTION: LEGOBATMAN 0x00523740
 void PcInputSaveConfiguration(void) { g_inputRemap->SaveGlobalKnownMappings(); }
 // GLOBAL: LEGOBATMAN 0x009cff54
@@ -4368,7 +4375,21 @@ extern char g_unk00946760[];
 extern char g_unk00946840[];
 extern char g_unk00946920[];
 extern char g_unk00946a00[];
-extern char g_unk00946ae0[];
+char g_unk00946ae0[224] = {
+    120,  28, -122, 0, 104,  28, -122, 0, 92,   28, -122, 0, 80,   28, -122, 0,
+    64,   28, -122, 0, 48,   28, -122, 0, 32,   28, -122, 0, 0,    28, -122, 0,
+    -12,  27, -122, 0, -24,  27, -122, 0, -36,  27, -122, 0, -60,  27, -122, 0,
+    -84,  27, -122, 0, -108, 27, -122, 0, 104,  27, -122, 0, 60,   27, -122, 0,
+    16,   27, -122, 0, -24,  26, -122, 0, -68,  26, -122, 0, -116, 26, -122, 0,
+    96,   26, -122, 0, 52,   26, -122, 0, 36,   26, -122, 0, 20,   26, -122, 0,
+    4,    26, -122, 0, -12,  25, -122, 0, -40,  25, -122, 0, -68,  25, -122, 0,
+    -92,  25, -122, 0, -116, 25, -122, 0, 112,  25, -122, 0, 80,   25, -122, 0,
+    68,   25, -122, 0, 56,   25, -122, 0, 36,   25, -122, 0, 16,   25, -122, 0,
+    -4,   24, -122, 0, -24,  24, -122, 0, -44,  24, -122, 0, -76,  24, -122, 0,
+    -100, 24, -122, 0, -120, 24, -122, 0, 100,  24, -122, 0, 64,   24, -122, 0,
+    28,   24, -122, 0, -12,  23, -122, 0, -36,  23, -122, 0, -76,  23, -122, 0,
+    124,  23, -122, 0, 84,   23, -122, 0, 24,   23, -122, 0, -36,  22, -122, 0,
+    -60,  22, -122, 0, -84,  22, -122, 0, -104, 22, -122, 0, -128, 22, -122};
 extern char g_unk00946bc0[];
 extern char g_unk00946ca0[];
 extern char g_unk00947058[];
@@ -5307,3 +5328,6 @@ void Unk_InlineUser_00524fc0(f32 *out, const f32 *v) {
 
 // FUNCTION: LEGOBATMAN 0x00524fe0
 void Unk_00524fe0(void) {}
+
+// GLOBAL: LEGOBATMAN 0x0094aa98
+char **g_unk0094aa98 = (char **)&g_unk00946ca0;

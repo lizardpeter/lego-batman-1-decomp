@@ -1102,7 +1102,7 @@ i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
 i32 NuFileExtractPath(char *dest, char *path);
 i32 NuFileExtractFile(char *dest, char *path);
 extern "C" i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 struct ClassEditorView {
   void Serialise(EdStream &stream);
@@ -4205,7 +4205,7 @@ Unk007a4660Entry *Unk_007a4660(const Unk007a4660Entry *key,
 // GLOBAL: LEGOBATMAN 0x02a141a8
 i32 g_unk02a141a8;
 // GLOBAL: LEGOBATMAN 0x02a141b0
-extern Unk007a4660Entry g_unk02a141b0[];
+Unk007a4660Entry g_unk02a141b0[256];
 
 extern "C" void
 PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,

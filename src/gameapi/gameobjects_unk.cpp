@@ -65,7 +65,7 @@ struct RememberGameCharData_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00acb6c0
-extern i32 g_unk00acb6c0;
+i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00ab0950
@@ -178,7 +178,7 @@ struct Unk00ad2110 {
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
-extern GameObject_s *player2;
+GameObject_s *player2;
 struct GIZAIMESSAGE_s;
 // GLOBAL: LEGOBATMAN 0x00ad2110
 extern GIZAIMESSAGE_s *g_unk00ad2110;

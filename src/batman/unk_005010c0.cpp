@@ -35,7 +35,10 @@ struct Slot005010c0 {
   char pad44[4];
   i32 v48[3];
 };
-extern f32 v001, g_unk0095fd30, g_unk0095fd34;
+struct nuvec_s;
+extern nuvec_s v001;
+extern f32 g_unk0095fd30;
+extern f32 g_unk0095fd34;
 Slot005010c0 *g_unk009ce750;
 int g_unk009ce754;
 
@@ -44,7 +47,8 @@ struct World00501100 {
   void *scn140;
 };
 typedef Slot005010c0 Obj00501100;
-extern i32 g_unk009ce758, g_unk009ce75c;
+extern i32 g_unk009ce758;
+extern i32 g_unk009ce75c;
 extern i32 g_unk0085e0b0;
 // FUNCTION: LEGOBATMAN 0x00500ee0
 static i16 NuASin(f32 sin);
@@ -132,7 +136,7 @@ void FUN_00501100(World00501100 *world) {
 
 // FUNCTION: LEGOBATMAN 0x00501270
 void FUN_00501270(void) {
-  nuvec_s v = *(nuvec_s *)&v001;
+  nuvec_s v = *(nuvec_s *)(f32 *)&v001;
   if (NuSpecialExistsFn((nuhspecial_s *)&g_unk009ce754)) {
     NuVecMtxRotate(&v, &v,
                    (numtx_s *)NuSpecialGetMtx((nuhspecial_s *)&g_unk009ce754));
@@ -231,19 +235,19 @@ extern i16 g_unk009363fc;
 // GLOBAL: LEGOBATMAN 0x00936564
 extern u16 g_unk00936564;
 // GLOBAL: LEGOBATMAN 0x009ce780
-extern u8 g_unk009ce780;
+u8 g_unk009ce780;
 // GLOBAL: LEGOBATMAN 0x009ce74c
-extern u8 g_unk009ce74c;
+u8 g_unk009ce74c;
 // GLOBAL: LEGOBATMAN 0x009ce74d
-extern u8 g_unk009ce74d;
+u8 g_unk009ce74d;
 // GLOBAL: LEGOBATMAN 0x009ce74e
-extern u8 g_unk009ce74e;
+u8 g_unk009ce74e;
 // GLOBAL: LEGOBATMAN 0x009ce74f
-extern u8 g_unk009ce74f;
+u8 g_unk009ce74f;
 // GLOBAL: LEGOBATMAN 0x009ce760
-extern i32 g_aabGhostCount;
+i32 g_aabGhostCount;
 // GLOBAL: LEGOBATMAN 0x009ce764
-extern Unk005014a0Obj *g_aabGhosts[7];
+Unk005014a0Obj *g_aabGhosts[7];
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 

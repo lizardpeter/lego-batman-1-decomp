@@ -22,6 +22,9 @@
 #include "cnuconsole_unk_api.h"
 #include "pc/d3dCore.h"
 
+// GLOBAL: LEGOBATMAN 0x009d1340
+char g_unk009d1340[16];
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00525e30
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -92,6 +95,7 @@ class CNuConsole {
 public:
   void ExitNow(char *fmt, ...);
 };
+struct CNuConsole;
 struct CNuConsole;
 struct CNuConsole;
 struct CNuConsole;
@@ -175,21 +179,21 @@ extern "C" i32 FUN_00525eb0(void) {
   if (!PCDeviceHardwareVertexProcessingPC) {
     switch (NuLanguageGet()) {
     case 5: // French
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow(
               "Impossible de lancer ce jeu sur votre ordinateur.\nUne carte "
               "graphique compatible avec Pixel Shaders v.1.1 est n\351cessaire."
               "\nLe jeu va maintenant \352tre ferm\351.");
       break;
     case 4: // German
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow(
               "Das Spiel kann auf diesem System leider nicht ausgef\374hrt "
               "werden.\nDu brauchst eine Pixel Shader v1.1-kompatible "
               "Grafikkarte.\nDas Spiel wird nun beendet.");
       break;
     case 7: // Italian
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow(
               "Purtroppo, il tuo sistema non \350 in grado di eseguire il "
               "gioco."
@@ -197,7 +201,7 @@ extern "C" i32 FUN_00525eb0(void) {
               "v1.1.\nIl gioco verr\340 chiuso.");
       break;
     case 6: // Spanish
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Lo sentimos, pero tu ordenador no puede ejecutar este "
                    "juego.\nSe "
                    "necesita una tarjeta gr\341fica compatible con Pixel "
@@ -205,21 +209,21 @@ extern "C" i32 FUN_00525eb0(void) {
                    "\nEl juego finalizar\341 ahora.");
       break;
     case 10: // Danish
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Beklager, men din maskine kan ikke k\370re dette "
                    "spil.\nDen skal "
                    "have et grafikkort der underst\370tter Pixel Shaders v1.1."
                    "\nSpillet vil nu blive lukket.");
       break;
     case 8: // Dutch
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Helaas is je pc niet geschikt voor dit spel.\nJe hebt een "
                    "grafische kaart met Pixel Shaders v1.1-ondersteuning "
                    "nodig.\nHet "
                    "spel wordt nu afgesloten.");
       break;
     default:
-      (*(CNuConsole *)&g_nuConsole)
+      (*(CNuConsole *)(CNuConsole *)&g_nuConsole)
           .ExitNow("Sorry, but your machine is unable to run this game.\nIt "
                    "requires "
                    "a graphics card which supports Pixel Shaders v1.1.\nThe "
@@ -362,7 +366,7 @@ extern "C" void *NuHwParameter33;
 void *NuHwParameter33;
 
 extern i32 g_unk0094d3b0;
-extern char g_unk009d1490[];
+char g_unk009d1490[264];
 extern "C"
     __declspec(dllimport) HRESULT __stdcall SHGetFolderPathA(HWND, int, HANDLE,
                                                              DWORD, LPSTR);
@@ -543,9 +547,9 @@ extern "C" void NuHwCallParameter33(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094d3a8
-extern i32 g_unk0094d3a8;
+i32 g_unk0094d3a8 = (i32) "TTales";
 // GLOBAL: LEGOBATMAN 0x0094d3ac
-extern i32 g_unk0094d3ac;
+i32 g_unk0094d3ac = (i32) "GameTitle";
 // GLOBAL: LEGOBATMAN 0x0094d3a4
 extern i32 g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x0094d3b0

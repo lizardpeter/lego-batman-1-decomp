@@ -20,6 +20,9 @@
 #include "unk_004dbbc0_api.h"
 #include "unk_005be5b0_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009cb33c
+i32 netclient;
+
 // FUNCTION: LEGOBATMAN 0x004b69c0
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004b69e0
@@ -150,7 +153,8 @@ extern i32 NextArea_FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
 // GLOBAL: LEGOBATMAN 0x00aca894
-extern MS_LDATA *LDataList;
+struct LEVELDATA_s;
+extern LEVELDATA_s *LDataList;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
 extern LEVELDATA_s *NewLData;
@@ -228,7 +232,7 @@ void MenuUpdateMissions(MENU *menu) {
     NextArea_FreePlay = 0;
     FreePlay = 0;
     (*(MS_LDATA **)&NewLData) =
-        &LDataList[((MS_SYS *)MissionSys)->active_mission->level];
+        &((MS_LDATA *)LDataList)[((MS_SYS *)MissionSys)->active_mission->level];
   } else if (cancel != 0) {
     GameAudio_PlaySfx(0x44, 0, 0, 0);
     EndMissionsMenu();
@@ -317,7 +321,7 @@ extern f32 MissionPlayerIconSize; // player icon size
 // GLOBAL: LEGOBATMAN 0x00943814
 extern f32 ICONX; // player icon x
 // GLOBAL: LEGOBATMAN 0x009cda80
-extern i16 MissionMenuInstructionText;
+i16 MissionMenuInstructionText;
 // GLOBAL: LEGOBATMAN 0x009cd8bc
 extern i16 g_unk009cd8bc;
 // GLOBAL: LEGOBATMAN 0x009cd878

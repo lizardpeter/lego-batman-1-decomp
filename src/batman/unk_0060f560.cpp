@@ -20,7 +20,7 @@ struct Unk60f560Obj {
   char *f12c;
   char *f130;
 };
-extern Unk60f560Entry *g_unk00aca90c;
+Unk60f560Entry *g_unk00aca90c;
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern char **TTab;
@@ -64,15 +64,15 @@ char *FUN_0060f560(Unk60f560Obj *obj) {
   return TTab[(i16)i];
 }
 
-extern f32 g_unk00aca890;
+f32 g_unk00aca890;
 struct LEVELDATA_s;
-extern LEVELDATA_s *TITLES_LDATA;
-extern LEVELDATA_s *CREDITS_LDATA;
+LEVELDATA_s *TITLES_LDATA;
+LEVELDATA_s *CREDITS_LDATA;
 extern f32 FadeSysFade;
-extern f32 g_unk00963450;
-extern f32 g_unk00963454;
-extern f32 g_unk00963458;
-extern f32 g_unk0096345c;
+f32 g_unk00963450 = -0.745f;
+f32 g_unk00963454 = 0.5f;
+f32 g_unk00963458 = 1.0f;
+f32 g_unk0096345c = 1.0f;
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                             u8 green, u8 blue, f32 max_width, i32 max_lines,

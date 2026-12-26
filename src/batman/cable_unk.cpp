@@ -25,6 +25,9 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "unk_004395a0_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00936040
+f32 g_unk00936040 = 10.0f;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00415fe0
 static f32 NuFdiv(f32 a, f32 b);
@@ -73,8 +76,14 @@ struct CableWorldInner {
 struct Unk418870World;
 extern CableWorldInner *g_unk009ca900;
 f32 g_unk009c54ac;
-extern f32 g_unk00936028, g_unk0093602c, g_unk00936030, g_unk00936034;
-extern f32 g_unk00936038, g_unk0093603c, g_unk00936040, g_unk00936044;
+f32 g_unk00936028 = 4.0f;
+f32 g_unk0093602c = 5.0f;
+f32 g_unk00936030 = 10.0f;
+f32 g_unk00936034 = 6.0f;
+f32 g_unk00936038 = 4.0f;
+f32 g_unk0093603c = 5.0f;
+extern f32 g_unk00936040;
+f32 g_unk00936044 = 6.0f;
 
 // FUNCTION: LEGOBATMAN 0x004161e0
 CABLE_s *CreateCable(GameObject_s *source, GameObject_s *target, i32 sfx,
@@ -1090,7 +1099,7 @@ extern u16 g_unk009364cc;
 // GLOBAL: LEGOBATMAN 0x00936504
 extern u16 g_unk00936504;
 // GLOBAL: LEGOBATMAN 0x009c61d4
-extern u32 g_unk009c61d4;
+u32 g_unk009c61d4;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 

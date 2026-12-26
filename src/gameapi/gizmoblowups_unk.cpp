@@ -66,7 +66,38 @@ void *GizmoBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 id, i32 on);
 
 // GLOBAL: LEGOBATMAN 0x00961110
-extern u32 flagremaptab[32][2];
+u32 flagremaptab[32][2] = {{1, 2},
+                           {2, 64},
+                           {4, 1},
+                           {8, 4},
+                           {16, 8},
+                           {32, 16},
+                           {64, 32},
+                           {128, 128},
+                           {256, 256},
+                           {512, 512},
+                           {1024, 1024},
+                           {2048, 2048},
+                           {4096, 4096},
+                           {8192, 0x20000000},
+                           {16384, 32768},
+                           {32768, 0x10000},
+                           {0x10000, 0x20000},
+                           {0x20000, 0x40000},
+                           {0x40000, 0x80000},
+                           {0x80000, 0x100000},
+                           {0x100000, 0x200000},
+                           {0x200000, 0x400000},
+                           {0x400000, 0x800000},
+                           {0x800000, 0x1000000},
+                           {0x1000000, 0x2000000},
+                           {0x2000000, 0x4000000},
+                           {0x4000000, 0x10000000},
+                           {0x8000000, 0x40000000},
+                           {0x10000000, 16384},
+                           {0x20000000, 0x8000000},
+                           {0x40000000, 8192},
+                           {0x80000000, 0x80000000}};
 
 // FUNCTION: LEGOBATMAN 0x005d8750
 u32 RemapTypeFlagToBlowupFlag(u32 flag) {
@@ -518,7 +549,7 @@ void GizmoBlowups_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids,
 }
 
 // GLOBAL: LEGOBATMAN 0x00966624
-extern i32 g_unk00966624; // default explosion debris type, -1 = none
+i32 g_unk00966624 = -1; // default explosion debris type, -1 = none
 
 void GameAntiNodeData_Init(void *data, nuhspecial_s *special);
 
@@ -1357,9 +1388,9 @@ extern GameObject_s *player2;
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00966628
-extern i32 g_unk00966628;
+i32 g_unk00966628 = -1;
 // GLOBAL: LEGOBATMAN 0x0096662c
-extern i32 g_unk0096662c;
+i32 g_unk0096662c = -1;
 // GLOBAL: LEGOBATMAN 0x00961224
 f32 g_unk00961224 = 10.0f;
 // GLOBAL: LEGOBATMAN 0x009652cc
@@ -1618,7 +1649,7 @@ f32 g_unk00ac7384;
 // GLOBAL: LEGOBATMAN 0x00ac7390
 i32 g_unk00ac7390;
 // GLOBAL: LEGOBATMAN 0x009618e0
-extern i16 g_unk009618e0;
+i16 g_unk009618e0 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005dd240
 BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
@@ -2298,7 +2329,7 @@ TORPEDO_TYPE_s *TorpedoTypes;
 i32 NumTorpedoTypes;
 
 // GLOBAL: LEGOBATMAN 0x00968eb4
-extern i32 g_unk00968eb4;
+i32 g_unk00968eb4 = 45;
 
 struct GAMEANTINODEDATA_s;
 extern "C" i32 EdFileReadInt(void);
@@ -3255,7 +3286,7 @@ void Blowups_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00961104
-extern i32 blowup_gizmotype_id;
+i32 blowup_gizmotype_id = -1;
 
 void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt);
 void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt);

@@ -50,7 +50,7 @@ char UseCorrectDeadZoning;
 // GLOBAL: LEGOBATMAN 0x009d5844
 extern volatile int nuapi_forced_frame_time;
 // GLOBAL: LEGOBATMAN 0x0099f294
-extern int nuapi_padrec_buffersize;
+int nuapi_padrec_buffersize = 0x500000;
 
 // The whole struct, for the memset (its fields are declared above).
 // FUNCTION: LEGOBATMAN 0x006d5210

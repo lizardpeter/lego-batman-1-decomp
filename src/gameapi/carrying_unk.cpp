@@ -38,6 +38,12 @@
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 
+// GLOBAL: LEGOBATMAN 0x00aca428
+i32 g_unk00aca428;
+
+// GLOBAL: LEGOBATMAN 0x00a95ff0
+f32 g_unk00a95ff0;
+
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
 
@@ -180,12 +186,13 @@ struct CHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb81c
 extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00966804
-extern char *minikit_direction_names[6];
+char *minikit_direction_names[6] = {"NegX", "PosX", "NegY",
+                                    "PosY", "NegZ", "PosZ"};
 
-int sprintf(char *buf, const char *fmt, ...);
+extern "C" int sprintf(char *buf, const char *fmt, ...);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
-extern MINIKIT **Char_MiniKit;
+MINIKIT **Char_MiniKit;
 
 // from saga-pc legoapi/minikits.cpp
 // FUNCTION: LEGOBATMAN 0x00647020
@@ -195,7 +202,7 @@ void MiniKits_Init(VARIPTR *buffer, VARIPTR *end) {
   buffer->addr += (u32)CHARCOUNT * 4u;
 }
 
-extern char g_unk0096683c[];
+char g_unk0096683c[32] = "chars\\minikits\\";
 
 // FUNCTION: LEGOBATMAN 0x00647050
 void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
@@ -522,19 +529,19 @@ extern i16 LEGOACT_SUPERCARRY_IDLE;
 // GLOBAL: LEGOBATMAN 0x00961984
 extern i16 LEGOACT_SUPERCARRY_WALK;
 // GLOBAL: LEGOBATMAN 0x00961988
-extern i16 LEGOACT_SUPERCARRY_THROW;
+i16 LEGOACT_SUPERCARRY_THROW = -1;
 // GLOBAL: LEGOBATMAN 0x0096198c
-extern i16 LEGOACT_SUPERCARRY_PUTDOWN;
+i16 LEGOACT_SUPERCARRY_PUTDOWN = -1;
 // GLOBAL: LEGOBATMAN 0x00961990
 extern i16 LEGOACT_SUPERCARRY_BASH;
 // GLOBAL: LEGOBATMAN 0x00961994
 extern i16 LEGOACT_SUPERCARRY_JUMP;
 // GLOBAL: LEGOBATMAN 0x00961998
-extern i16 LEGOACT_SUPERCARRY_LAND;
+i16 LEGOACT_SUPERCARRY_LAND = -1;
 // GLOBAL: LEGOBATMAN 0x0096199c
-extern i16 g_unk0096199c; // falling
+i16 g_unk0096199c = -1; // falling
 // GLOBAL: LEGOBATMAN 0x009619a0
-extern i16 LEGOACT_SUPERCARRY_FALLLAND;
+i16 LEGOACT_SUPERCARRY_FALLLAND = -1;
 // GLOBAL: LEGOBATMAN 0x00965604
 extern f32 PUNCHGAP;
 // GLOBAL: LEGOBATMAN 0x00966724
@@ -575,15 +582,14 @@ void Hint_SetComplete(i32 id);
 
 // Stand-in for 0x00642e40 (lives in unk_00642690.cpp): gives FUN_00645f20 its
 // register convention.
-extern WORLDINFO_s *g_unk00960894;
 
 static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
   f32 dist;
   f32 a[3];
   f32 c[3];
   char *hit = (char *)Plug_FindNearest(
-      (Unk66e8b0List *)OF(g_unk00960894, void *, 0x52f8), (nuvec_s *)pos, &dist,
-      1, *(u16 *)(inner + 0xaa), 0);
+      (Unk66e8b0List *)OF(WORLD, void *, 0x52f8), (nuvec_s *)pos, &dist, 1,
+      *(u16 *)(inner + 0xaa), 0);
   if (hit != 0 && dist < *(f32 *)(hit + 0x40) * *(f32 *)(hit + 0x40)) {
     if (from != 0) {
       i32 i;
@@ -598,11 +604,11 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
           c[1] = a[1] + t * (*(f32 *)(hit + 0x14) - a[1]);
           c[2] = a[2] + (*(f32 *)(hit + 0x18) - a[2]) * t;
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(char **)(OF(g_unk00960894, char *, 0x138) + 8) +
+              *(i32 *)(*(char **)(OF(WORLD, char *, 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
               (nuvec_s *)c, 1, 0, 0);
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(char **)(OF(g_unk00960894, char *, 0x138) + 8) +
+              *(i32 *)(*(char **)(OF(WORLD, char *, 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
               (nuvec_s *)a, 1, 0, 0);
           i++;
@@ -611,8 +617,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
     }
     Plug_MakeDrawMtx((carry_plug_s *)hit, (numtx_s *)inner);
     Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
-    *(i32 *)(hit + 0x28) =
-        (i32)(inner - OF(g_unk00960894, char *, 0x5230)) / 300;
+    *(i32 *)(hit + 0x28) = (i32)(inner - OF(WORLD, char *, 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
     GizmoBlowUp_AddEffects((nuvec_s *)(hit + 0x10), (GIZMOBLOWUP_s *)inner, 0,
                            3, 0);
@@ -1509,12 +1514,12 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 float NuFmod(float a, float b);
 extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x009631bc
-extern i32 g_unk009631bc;
-extern i32 g_unk009631c0;
+i32 g_unk009631bc = -1;
+i32 g_unk009631c0 = -1;
 // GLOBAL: LEGOBATMAN 0x009631c4
-extern i32 g_unk009631c4;
+i32 g_unk009631c4 = -1;
 // GLOBAL: LEGOBATMAN 0x009631c8
-extern i32 g_unk009631c8;
+i32 g_unk009631c8 = -1;
 // GLOBAL: LEGOBATMAN 0x0096681c
 f32 g_unk0096681c = -0.725f;
 // GLOBAL: LEGOBATMAN 0x00966820

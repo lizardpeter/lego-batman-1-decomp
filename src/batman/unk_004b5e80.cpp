@@ -99,7 +99,7 @@ extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour,
                                       nuvec_s *secondary);
 extern "C++" i32 rtlDynamicSetPos(i32 id, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x009caf2c
-extern i32 g_unk009caf2c; // another lightning_type
+i32 g_unk009caf2c; // another lightning_type
 // GLOBAL: LEGOBATMAN 0x00941534
 f32 Unk941534 = 0.03f;
 // GLOBAL: LEGOBATMAN 0x00941538

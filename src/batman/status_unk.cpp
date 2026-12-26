@@ -26,7 +26,7 @@
 // FUNCTION: LEGOBATMAN 0x00478110
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-extern i32 dat_009c61d8[4];
+i32 dat_009c61d8[4];
 extern i32 dat_00ad1fd0[4];
 extern char dat_0093d674[];
 
@@ -154,7 +154,7 @@ extern i32 g_unk00ad1a08;
 extern char **TTab;
 
 // GLOBAL: LEGOBATMAN 0x00aca450
-extern u32 g_itemMask;
+extern i32 g_itemMask;
 
 // FUNCTION: LEGOBATMAN 0x0047e7a0
 void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
@@ -185,7 +185,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     g_unk009c6210 = 0;
     do {
       if ((g_unk009c61f8 & (1 << g_unk009c6210)) == 0 &&
-          (g_itemMask & (1 << g_unk009c6210)) != 0) {
+          (((u32)g_itemMask) & (1 << g_unk009c6210)) != 0) {
         stage->timer = 0.0f;
         PlaySfx("LegoClicks", 0);
         g_unk009c6214 = 0;
@@ -206,7 +206,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
       g_unk009c61f8 |= 1 << g_unk009c6210;
       for (g_unk009c6210++; g_unk009c6210 < 10; g_unk009c6210++) {
         if ((g_unk009c61f8 & (1 << g_unk009c6210)) == 0 &&
-            (g_itemMask & (1 << g_unk009c6210)) != 0) {
+            (((u32)g_itemMask) & (1 << g_unk009c6210)) != 0) {
           stage->timer = 0.0f;
           PlaySfx("LegoClicks", 0);
           g_unk009c6214 = 0;
@@ -490,7 +490,7 @@ i32 Text_SelectFont(TextFontView *t);
 void TextResetState_0059ef00(TextResetView *view);
 
 // GLOBAL: LEGOBATMAN 0x009c58b8
-extern COLLECTION_s g_unk009c58b8;
+COLLECTION_s g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x00965968
 extern f32 g_unk00965968;
 // GLOBAL: LEGOBATMAN 0x00943810
@@ -989,7 +989,7 @@ extern GIZAIMESSAGESYS_s *gizaimessagesys;
 struct Unk0064cdd0Entry;
 void FUN_006506c0(Unk0064cdd0Entry *entry, u32 *src);
 extern char dat_0093d7b0[];
-extern char dat_009c621c[];
+char dat_009c621c[20];
 
 struct Unk4818e0Player {
   char pad0[0xb2];
@@ -1061,7 +1061,7 @@ extern "C" int sprintf(char *buf, const char *fmt, ...);
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00ab0878
-extern i32 g_unk00ab0878[];
+i32 g_unk00ab0878[1];
 // GLOBAL: LEGOBATMAN 0x00ad12a4
 extern f32 g_unk00ad12a4;
 // GLOBAL: LEGOBATMAN 0x00ad1958

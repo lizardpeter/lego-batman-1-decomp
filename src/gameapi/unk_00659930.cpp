@@ -54,7 +54,7 @@ struct Unk0065a0a0Entry {
   char pad[0x18];
 };
 // GLOBAL: LEGOBATMAN 0x00ad1d60
-extern Unk0065a0a0Entry g_unk00ad1d60[];
+Unk0065a0a0Entry g_unk00ad1d60[2];
 
 struct Unk0065a0a0Obj {
   char pad0[0x5c];
@@ -83,7 +83,8 @@ struct Unk00659cc0Data {
 typedef void *(*Unk00659cc0Fn)(void *, void *);
 extern Unk00659cc0Fn g_unk00ad1d58;
 extern i32 obstacle_gizmotype_id;
-extern Unk00659cc0World *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 
 struct Unk659c10Inner {
   char pad0[0x84];
@@ -98,7 +99,7 @@ struct Unk659c10Obj {
   char b9db;
 };
 extern i32 g_unk009604b4;
-extern i32 g_unk009675c4;
+i32 g_unk009675c4 = 4;
 i32 FUN_00659a20(Unk659c10Obj *obj, i32 *out_angle, i32 *out_type,
                  i32 *out_diff, i32 force);
 
@@ -135,8 +136,8 @@ struct Unk659a20Climb {
 };
 extern i32 g_unk009604bc;
 extern i32 g_unk009604b8;
-extern i16 g_unk00961928;
-extern i16 g_unk0096192c;
+i16 g_unk00961928 = -1;
+i16 g_unk0096192c = -1;
 extern Unk659a20Climb ClimbTypes[];
 i32 ClimbType_Allowed(void *obj, u32 type);
 i32 RotDiff(u16 current, u16 target);
@@ -258,9 +259,10 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
     dst = (void **)&out;
   }
   if (g_unk00ad1d58 == 0 || (*dst = g_unk00ad1d58(a, data)) != 0) {
-    if (GizmoGetOutput((GIZMOSYS_s *)WORLD->gizmoSys,
-                       (GIZMO_s *)GizmoFindByData((GIZMOSYS_s *)WORLD->gizmoSys,
-                                                  obstacle_gizmotype_id, data),
+    if (GizmoGetOutput((GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
+                       (GIZMO_s *)GizmoFindByData(
+                           (GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
+                           obstacle_gizmotype_id, data),
                        0, 1) == 0 ||
         data->f_c4 != 0) {
       return 1;
@@ -270,7 +272,7 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00961924
-extern i16 g_unk00961924;
+i16 g_unk00961924 = -1;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
@@ -526,10 +528,13 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
           void *prev = e->timer > 0.0f ? e->obstacle : 0;
           f32 dist;
           NuVecAdd(&e->pos, &a, &b);
-          if (!GizSpinner_Find((WORLDINFO_s *)WORLD, &e->pos, 1)) {
+          if (!GizSpinner_Find((WORLDINFO_s *)((Unk00659cc0World *)WORLD),
+                               &e->pos, 1)) {
             Unk65a100Obstacle *ob =
                 (Unk65a100Obstacle *)GizObstacle_FindNearest(
-                    (GIZOBSTACLESYS_s *)((Unk65a100World *)WORLD)->obstacles,
+                    (GIZOBSTACLESYS_s *)((Unk65a100World *)((
+                                             Unk00659cc0World *)WORLD))
+                        ->obstacles,
                     &e->pos, (GameObject_s *)obj, &dist, 7);
             e->obstacle = ob;
             if (ob && (ob->f94 & g_unk00ab06d4) &&
@@ -739,15 +744,15 @@ extern i16 g_unk009619b4;
 // GLOBAL: LEGOBATMAN 0x00961930
 extern i16 g_unk00961930;
 // GLOBAL: LEGOBATMAN 0x00961934
-extern i16 g_unk00961934;
+i16 g_unk00961934 = -1;
 // GLOBAL: LEGOBATMAN 0x00961938
-extern i16 g_unk00961938;
+i16 g_unk00961938 = -1;
 // GLOBAL: LEGOBATMAN 0x0096193c
 extern i16 g_unk0096193c;
 // GLOBAL: LEGOBATMAN 0x00961940
-extern i16 g_unk00961940;
+i16 g_unk00961940 = -1;
 // GLOBAL: LEGOBATMAN 0x00961958
-extern i16 g_unk00961958;
+i16 g_unk00961958 = -1;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -921,8 +926,8 @@ void PushCode(PushObj *object, i32 allow_push) {
         PushSpinner *spinner;
         if (g_unk009604b4 != -1 &&
             (spinner = (PushSpinner *)GizSpinner_Find(
-                 (WORLDINFO_s *)WORLD, &object->collision_position, 1)) !=
-                NULL) {
+                 (WORLDINFO_s *)((Unk00659cc0World *)WORLD),
+                 &object->collision_position, 1)) != NULL) {
           if (spinner->room_index == -1 && spinner->spin_timer <= 0.0f) {
             i32 i;
             for (i = 0; i < 8; i++) {
@@ -954,7 +959,9 @@ void PushCode(PushObj *object, i32 allow_push) {
           }
         } else if (g_unk009604bc != -1) {
           PushObstacle *obstacle = (PushObstacle *)GizObstacle_FindNearest(
-              (GIZOBSTACLESYS_s *)((Unk65a100World *)WORLD)->obstacles,
+              (GIZOBSTACLESYS_s *)((Unk65a100World *)((
+                                       Unk00659cc0World *)WORLD))
+                  ->obstacles,
               &object->collision_position, (GameObject_s *)object, &distance,
               7);
           if (obstacle != NULL && distance < 5.0625f &&
@@ -1042,8 +1049,9 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
     if (FUN_00659cc0(object, (Unk00659cc0Data *)object->obstacle,
                      (void **)&can_push)) {
-      if (FUN_0065f4b0((char *)WORLD, &object->collision_position,
-                       &path_distance, NULL, g_unk00ad1fd8, &path) != NULL &&
+      if (FUN_0065f4b0((char *)((Unk00659cc0World *)WORLD),
+                       &object->collision_position, &path_distance, NULL,
+                       g_unk00ad1fd8, &path) != NULL &&
           path_distance < (f64)0.2f) {
         object->p1578 = path;
       } else {
@@ -1149,7 +1157,8 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
     if (stopped) {
       PushObstacle *obstacle = (PushObstacle *)GizObstacle_FindNearest(
-          (GIZOBSTACLESYS_s *)((Unk65a100World *)WORLD)->obstacles,
+          (GIZOBSTACLESYS_s *)((Unk65a100World *)((Unk00659cc0World *)WORLD))
+              ->obstacles,
           &object->collision_position, (GameObject_s *)object, &distance, 7);
       if (obstacle != NULL && distance < 6.25) {
         object->obstacle = obstacle;

@@ -1647,7 +1647,7 @@ i32 (*RedirectAnimFn)(char *dir, void *list, CHARACTERANIM_s *animation,
 // GLOBAL: LEGOBATMAN 0x00a94758
 void *RedirectAnimList;
 // GLOBAL: LEGOBATMAN 0x0095ea68
-extern char RedirectAnimDir[];
+char RedirectAnimDir[72] = "chars\\commonanims\\";
 
 // FUNCTION: LEGOBATMAN 0x00599030
 void APIObjectRegisterAnimRedirect(i32 (*callback)(char *dir, void *list,
@@ -2290,7 +2290,6 @@ extern "C" void StoreLocatorCoordinates(PoiLayersAt59a2c0 *layers, NUMTX *world,
 }
 
 struct DwaAnim;
-// GLOBAL: LEGOBATMAN 0x0095ea64
 extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
 struct ANI3_HEADER;
 struct NUHGOBJ_JOINT_OVERRIDE;
@@ -3742,3 +3741,8 @@ void APICharacterSysInit(VARIPTR *cursor, VARIPTR end, i32 character_count,
   ((APICHARACTERSYS_s *)apicharsys)->char_data = characters;
   ((APICHARACTERSYS_s *)apicharsys)->set_creature_lights = lights;
 }
+
+// GLOBAL: LEGOBATMAN 0x0095ea64
+i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *,
+                     u32) = (i32(*)(CHARACTER_MODEL_LAYERS *, i16 *,
+                                    u32))MakeLayerList_Index;

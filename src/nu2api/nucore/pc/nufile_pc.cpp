@@ -347,7 +347,7 @@ struct nuthread_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00b03be0
-extern nuthread_s g_nuThreads[];
+nuthread_s g_nuThreads[16];
 
 // GLOBAL: LEGOBATMAN 0x00b05920
 extern u8 g_nuThreadUsed[16];
@@ -411,7 +411,7 @@ void NuThreadSignalRecieveTimeout(i32 thread, i32 timeout) {
 
 extern HANDLE g_nuPSFileHandles[64]; // nufile_ps_unk.cpp
 // GLOBAL: LEGOBATMAN 0x0099f820
-extern volatile i32 g_nuPSFileCritSec; // -1 until the first open
+volatile i32 g_nuPSFileCritSec = -1; // -1 until the first open
 
 // getpointer (nufile_ps_unk.cpp 0x006e3220), inlined here: this file and
 // that one are one translation unit in the original.

@@ -364,7 +364,7 @@ char *Rail_GetPoiMtx(List00632740 *list, i32 index, i32 side) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00966644
-extern i32 g_unk00966644;
+i32 g_unk00966644 = -1;
 struct Rail00632800Ent {
   char pad[0xa7c];
   f32 f7c;
@@ -437,7 +437,8 @@ f32 g_unk009652b0 = 40.0f;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern char *Player;
 // GLOBAL: LEGOBATMAN 0x00960894
-extern char *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 struct GameObject_s;
 struct nuinstanim_s;
 struct Unk632a00Ent {
@@ -631,7 +632,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
           NuSpecialGetVisibilityFn((nuhspecial_s *)&sys->entries[idx]);
         }
       }
-      FUN_005de070((WORLDINFO_s *)WORLD, (GameObject_s *)object);
+      FUN_005de070((WORLDINFO_s *)((char *)WORLD), (GameObject_s *)object);
       return 1;
     }
   }
@@ -647,7 +648,7 @@ f32 g_unk00965200 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x00acd99c
-extern f32 g_unk00acd99c;
+f32 g_unk00acd99c;
 
 // FUNCTION: LEGOBATMAN 0x00633360
 void FUN_00633360(List006326a0 *list, nuvec_s *a, nuvec_s *pos, char **objs,

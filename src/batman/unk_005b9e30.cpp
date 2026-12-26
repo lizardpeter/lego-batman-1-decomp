@@ -109,13 +109,14 @@ typedef struct LEVERPROGRESS_s {
 } LEVERPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00960050
-extern char *Lever_OutputName;
+char *Lever_OutputName = "Down";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 
 // GLOBAL: LEGOBATMAN 0x00963200
-extern i32 g_unk00963200[9]; // lever colour ids: y o r b g p w u l
+i32 g_unk00963200[9] = {-1, -1, -1, -1, -1,
+                        -1, -1, -1, -1}; // lever colour ids: y o r b g p w u l
 
 // FUNCTION: LEGOBATMAN 0x005b9f20
 static void Lever_SetColour(LEVER *lever) {
@@ -310,17 +311,17 @@ LEVER *Lever_FindNearest(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj,
 }
 
 // GLOBAL: LEGOBATMAN 0x009631f4
-extern i32 g_unk009631f4; // lever animated special ids
+i32 g_unk009631f4 = -1; // lever animated special ids
 // GLOBAL: LEGOBATMAN 0x009631f8
-extern i32 g_unk009631f8;
+i32 g_unk009631f8 = -1;
 // GLOBAL: LEGOBATMAN 0x009631fc
-extern i32 g_unk009631fc; // base
+i32 g_unk009631fc = -1; // base
 // GLOBAL: LEGOBATMAN 0x00963224
-extern i32 g_unk00963224; // ready
+i32 g_unk00963224 = -1; // ready
 // GLOBAL: LEGOBATMAN 0x00963228
-extern i32 g_unk00963228; // complete
+i32 g_unk00963228 = -1; // complete
 // GLOBAL: LEGOBATMAN 0x0096322c
-extern i32 g_unk0096322c; // incomplete
+i32 g_unk0096322c = -1; // incomplete
 // GLOBAL: LEGOBATMAN 0x0096661c
 extern i32 g_unk0096661c; // debris type
 // GLOBAL: LEGOBATMAN 0x00a95fe0

@@ -58,7 +58,8 @@ void *g_unk009ccedc;
 SpecialSlot g_unk009ccee0[2];
 char g_unk009440e8[2][0x20] = {"biplane", "prop"};
 
-extern f32 g_unk008515b0, g_unk00944260;
+extern f32 g_unk008515b0;
+f32 g_unk00944260 = 0.075f;
 
 struct ClearView2 {
   i32 i0;
@@ -180,7 +181,10 @@ void ClearSpecialSlots(void) {
   g_unk009ccee0[1].v[2] = 0;
 }
 
-extern char g_unk0094409c[];
+char g_unk0094409c[64] = {115, 116, 117, 102, 102, 92,  98, 105, 112, 108,
+                          97,  110, 101, 46,  103, 115, 99, 0,   0,   0,
+                          0,   0,   0,   0,   0,   0,   0,  0,   0,   0,
+                          0,   0,   115, 116, 117, 102, 102};
 
 // FUNCTION: LEGOBATMAN 0x004f4680
 i32 FUN_004f4680(u32 *p, i32 a) {
@@ -312,8 +316,8 @@ struct SpecialMtx {
 };
 void *g_unk009cd0c8;
 // GLOBAL: LEGOBATMAN 0x00944058
-extern char g_unk00944058[];
-extern char g_unk00944078[];
+char g_unk00944058[32] = "esrb_ten";
+char g_unk00944078[32] = "esrb_ten";
 
 struct Unk4f4ea0Game {
   char pad0[0x10];
@@ -327,12 +331,14 @@ struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern i32 pc_aspect_mode;
 struct nucamera_s;
-extern nucamera_s *pNuCam;
+struct numtx_s;
+extern numtx_s *pNuCam;
 extern f32 pc_aspect_3;
 struct GAMESAVE_s;
 struct numtx_s;
 
-extern f32 g_unk00944148, g_unk0094414c;
+extern f32 g_unk00944148;
+f32 g_unk0094414c = 0.2f;
 
 // FUNCTION: LEGOBATMAN 0x004f4e40
 void FUN_004f4e40() {
@@ -369,9 +375,9 @@ void FUN_004f4ea0() {
       r = 4.0f / 3.0f;
       break;
     }
-    ((Unk4f4ea0Cam *)pNuCam)->f48 = 1.0f / r;
+    ((Unk4f4ea0Cam *)((nucamera_s *)pNuCam))->f48 = 1.0f / r;
   } else {
-    ((Unk4f4ea0Cam *)pNuCam)->f48 = 0.75f;
+    ((Unk4f4ea0Cam *)((nucamera_s *)pNuCam))->f48 = 0.75f;
   }
 }
 
@@ -767,15 +773,19 @@ void FUN_004f5d40() {
   }
 }
 
-extern f32 g_unk00944148, g_unk0094414c, g_unk0094419c, g_unk00944198;
+extern f32 g_unk00944148;
+extern f32 g_unk0094414c;
+f32 g_unk0094419c = -1.0f;
+f32 g_unk00944198 = 3.0f;
 volatile i32 g_unk009cced8; // set by the loading thread
 extern char *g_unk00944154;
 i32 g_unk009ccf04;
-extern i32 g_unk00a28b4c, NOMUSIC;
+extern i32 g_unk00a28b4c;
+extern i32 NOMUSIC;
 extern f32 FRAMETIME;
 f32 g_unk009cd0b4;
 #include "../gameapi/gamepads_unk.h"
-extern volatile i32 g_unk00944098;
+volatile i32 g_unk00944098 = 1;
 extern void rtlFrameUpdate(f32 frame_time);
 extern void FUN_006d1e40(i32 a, i32 b, f32 c);
 extern i32 instNuGCutSceneIsFinished(void *cutscene);
@@ -872,22 +882,22 @@ struct F8View {
 // FUNCTION: LEGOBATMAN 0x004f5ae0
 void Unk_004f5ae0(void) {
   if (g_unk00944150 != 0 && g_unk009cd0b8 == 6 && CutSceneCameraCTRL != 0) {
-    *(SpecialMtx *)(*(Unk4f4ea0Cam **)&pNuCam) =
+    *(SpecialMtx *)(*(Unk4f4ea0Cam **)(nucamera_s **)&pNuCam) =
         (*(SpecialMtx *)&g_unk00ad7490);
     if (g_unk00ad755c > 0.0f) {
-      ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f40 =
+      ((Cam4f5ae0 *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)))->f40 =
           NuCameraFocalLenToFOV(g_unk00ad755c);
       if (((Unk4f4ea0Game *)Game_)->f10 != 0) {
-        ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f40 =
-            ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f40 * 0.75;
+        ((Cam4f5ae0 *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)))->f40 =
+            ((Cam4f5ae0 *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)))->f40 * 0.75;
       }
     } else {
-      ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f40 = 0.75f;
+      ((Cam4f5ae0 *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)))->f40 = 0.75f;
     }
     FUN_004f4ea0();
-    ((Cam4f5ae0 *)pNuCam)->f4c = 0.01f;
-    ((Cam4f5ae0 *)pNuCam)->f50 = 2000.0f;
-    NuCameraSet((nucamera_s *)pNuCam);
+    ((Cam4f5ae0 *)((nucamera_s *)pNuCam))->f4c = 0.01f;
+    ((Cam4f5ae0 *)((nucamera_s *)pNuCam))->f50 = 2000.0f;
+    NuCameraSet((nucamera_s *)((nucamera_s *)pNuCam));
     FUN_0063e140(1.0f);
     NuGCutSceneSysRender(0);
     if (g_unk009ccef8 != 0) {
@@ -1040,12 +1050,47 @@ extern i32 g_unk009665e4;
 // GLOBAL: LEGOBATMAN 0x009665e8
 extern i32 g_unk009665e8;
 // GLOBAL: LEGOBATMAN 0x0093a4d0
-extern char *g_unk0093a4d0[];
+char *g_unk0093a4d0[400] = {
+    "SABRE_RED",      "SABER_GREEN",    "SABER_BLUE",     "SABER_PURPLE",
+    "COIN_BLUE",      "R2D2THRUSTER",   "SPLASH",         "BIGSPLASH",
+    "MUDSPLASH",      "HEART",          "HEART_BIG",      "MINI_01",
+    "MINI_02",        "MINI_03",        "TER_SPARK",      "SPEEDERDUST",
+    "EXPLO_05",       "EXPLO_06",       "EXPLO_07",       "EXPLO_11",
+    "TAG_BLUE",       "TAG_GREEN",      "BlueTrail",      "PurpleTrail",
+    "LavaDie",        "ComboRed",       "ComboGreen",     "ComboBlue",
+    "ComboPurple",    "SABER_RED1",     "SABER_GREEN1",   "SABER_BLUE1",
+    "SABER_PURPLE1",  "PHOTON",         "EXPLO_ORAN_1AV", "PHOTON_EXPLO_S",
+    "EXPLO_ORAN_1B",  "EXPLO_ORAN_1D",  "EXPLO_ORAN_2A",  "EXPLO_ORAN_2B",
+    "EXPLO_ORAN_2C",  "BUILD_IT1",      "BUILD_IT2",      "BUILD_IT3",
+    "BUILD_IT4",      "BUILD_IT5",      "BUILD_IT6",      "BUILD_IT7",
+    "DRAG_POP_1",     "DRAG_POP_2",     "DRAG_POP_4",     "LEVER_SPARK",
+    "ZAPPER_1",       "CHAR_SMOKE1",    "CHAR_SMOKE2",    "TIE_HIT1",
+    "BUMP_01",        "EXPLO_06",       "EXPLO_06b",      "FORCE_BLUE",
+    "FORCE_RED",      "EXPLO_02",       "RAIN",           "CHAR_GHOST",
+    "DEATH_1",        "DEATH_2",        "DISH_1",         "DISH_2",
+    "PUNCH_1",        "PUNCH_2",        "BLACKSLEEP1",    "BLACKSLEEP2",
+    "BLACKSLEEP3",    "FREEZE_1",       "Freeze_2",       "Freeze_3",
+    "Grow_1",         "Grow_2",         "Grow_3",         "EXPLO_ICE_1A",
+    "EXPLO_ICE_1B",   "SONAR_1",        "TORCH_1",        "TORCH_2",
+    "TORCH_3",        "DIG1",           "DIG2",           "MECH1",
+    "MECH2",          "JOKER_PAN1",     "ROBIN_TARG",     "SNOW",
+    "VEHICLE_DUST",   "VEHICLE_MUD",    "VEHICLE_WATER",  "CHAR_DUST",
+    "CHAR_MUD",       "CHAR_WATER",     "PISTOL_F",       "EXPLO_ORAN_1C",
+    "DIG_IN",         "CHROME1",        "CHROME2",        "MAGN0_1",
+    "MAGN0_2",        "ATTRACTO_1",     "ATTRACTO_2",     "ATTRACTO_3",
+    "FREEZE",         "EXPLO_ORAN_1A",  "EXPLO_ORAN_3A",  "EXPLO_ORAN_4A",
+    "EXPLO_ORAN_3C",  "TRANS_1A",       "TRANS_1B",       "MIND1",
+    "FLARE",          "VEHICLE_G1",     "VEHICLE_G2",     "VEHICLE_G3",
+    "EXPLO_ORAN_1AV", "EXPLO_ORAN_1BV", "EXPLO_ORAN_1CV", "EXPLO_ORAN_1C",
+    "BATCARJET",      "BATFLAME",       "BATICE",         "DRAG_DUST",
+    "DRAG_SPARK",     "MOB_SMOKE",      "MOB_SPARK",      "LOVE",
+    "GOOP",           "GOOPSTEP",       "DAMAGE_SMOKE",   "DAMAGE_FLAME",
+    "TRANS_IMP"};
 struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00ab057c
 extern APIDEBRISSYS_s *perm_debrissys;
 // GLOBAL: LEGOBATMAN 0x009622f8
-extern i32 g_unk009622f8;
+i32 g_unk009622f8 = -1;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 // GLOBAL: LEGOBATMAN 0x00935c04
@@ -1150,8 +1195,8 @@ void LoadPerm1(void) {
 }
 
 extern nugscn_s *g_unk00a958b4;
-extern char *g_unk00940f38;
-extern char *g_unk0093837c;
+char *g_unk00940f38 = "mem_card";
+char *g_unk0093837c = "save_icon";
 
 // FUNCTION: LEGOBATMAN 0x004f67d0
 void LoadPermLoadSaveIconScene(void) {
@@ -1724,7 +1769,7 @@ void initHose();
 // GLOBAL: LEGOBATMAN 0x00936288
 extern char g_unk00936288[];
 // GLOBAL: LEGOBATMAN 0x00936570
-extern char g_unk00936570[];
+char g_unk00936570[8] = {-1, -1, 0, 0, -1, -1, -1, -1};
 struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58a0
 extern COLLECTION_s g_unk009c58a0;
@@ -1745,7 +1790,7 @@ struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c5934
 extern COLLECTION_s g_unk009c5934;
 // GLOBAL: LEGOBATMAN 0x009cd804
-extern i32 g_unk009cd804[];
+i32 g_unk009cd804[2];
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
 extern i32 g_unk00ad0bd8[];
 // GLOBAL: LEGOBATMAN 0x0096067c
@@ -1757,7 +1802,7 @@ extern i32 g_unk00a94750;
 // GLOBAL: LEGOBATMAN 0x0096595c
 extern f32 g_unk0096595c;
 // GLOBAL: LEGOBATMAN 0x00acd808
-extern SPECIALMOVEFIXUP_s *g_unk00acd808;
+SPECIALMOVEFIXUP_s *g_unk00acd808;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
 // GLOBAL: LEGOBATMAN 0x00aca8a4
@@ -2053,22 +2098,30 @@ extern i32 LevelHackDataSize;
 // GLOBAL: LEGOBATMAN 0x00a97d6c
 extern FadeSystem g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x0095f8f0
-extern FadeBase g_unk0095f8f0;
+class Fade;
+extern Fade g_unk0095f8f0;
 // GLOBAL: LEGOBATMAN 0x0095f8f8
-extern FadeBase g_unk0095f8f8;
+class BlackWipe;
+extern BlackWipe g_unk0095f8f8;
 // GLOBAL: LEGOBATMAN 0x0095f900
-extern FadeBase g_unk0095f900;
+class StillScreenWipe;
+extern StillScreenWipe g_unk0095f900;
 // GLOBAL: LEGOBATMAN 0x0095f908
-extern FadeBase g_unk0095f908;
+class StillScreen;
+extern StillScreen g_unk0095f908;
 // GLOBAL: LEGOBATMAN 0x0095f910
-extern FadeBase g_unk0095f910;
+class SpinWipe;
+extern SpinWipe g_unk0095f910;
 // GLOBAL: LEGOBATMAN 0x0095f918
-extern FadeBase g_unk0095f918;
+class CrossFade;
+extern CrossFade g_unk0095f918;
 // GLOBAL: LEGOBATMAN 0x0095f920
-extern FadeBase g_unk0095f920;
+class BlackCrossFade;
+extern BlackCrossFade g_unk0095f920;
 struct FadeSystem;
 struct FadeSystem;
 // GLOBAL: LEGOBATMAN 0x009cabec
+struct FadeSystem;
 extern FadeSystem *g_unk009cabec;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
@@ -2179,14 +2232,14 @@ void Unk_004f7d80(i32 show_legal) {
   LevelHackDataSize = 0;
   ((void (*)(variptr_u *, variptr_u))FUN_004a77c0)(THINGS_BUF, permbuffer_end);
   g_unk00a97d6c.Init();
-  g_unk00a97d6c.AddFade(&g_unk0095f8f0);
-  g_unk00a97d6c.AddFade(&g_unk0095f8f8);
-  g_unk00a97d6c.AddFade(&g_unk0095f900);
-  g_unk00a97d6c.AddFade(&g_unk0095f908);
-  g_unk00a97d6c.AddFade(&g_unk0095f918);
-  g_unk00a97d6c.AddFade(&g_unk0095f910);
-  g_unk00a97d6c.AddFade(&g_unk0095f920);
-  (*(FadeSystem **)&g_unk009cabec) = &g_unk00a97d6c;
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f8f0);
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f8f8);
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f900);
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f908);
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f918);
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f910);
+  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f920);
+  (*(FadeSystem **)(FadeSystem **)&g_unk009cabec) = &g_unk00a97d6c;
   if (g_unk00936e34 != 0) {
     g_unk00ad10a4 = 1;
     g_unk00962144 = 0;
@@ -2318,11 +2371,11 @@ extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ad341c
 extern i32 saveload_status;
 // GLOBAL: LEGOBATMAN 0x00a9601c
-extern f32 g_unk00a9601c;
+f32 g_unk00a9601c;
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00936f04
-extern i32 g_unk00936f04[];
+i32 g_unk00936f04[3] = {0x935f30, -1, 206};
 
 // The start-up screens: shows the legal/logo objects, each faded in, held and
 // faded out in turn, while Unk_004f7d80 loads the permanent data in the
@@ -2360,11 +2413,11 @@ void FUN_004f84b0(void) {
     FRAMETIME = g_unk00a95fe4;
     elapsed = 0.0f;
     fade_out = g_unk0094414c;
-    *(SpecialMtx *)(*(Unk4f4ea0Cam **)&pNuCam) =
+    *(SpecialMtx *)(*(Unk4f4ea0Cam **)(nucamera_s **)&pNuCam) =
         (*(SpecialMtx *)&numtx_identity);
-    ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f4c = 0.15f;
-    ((Cam4f5ae0 *)((Unk4f4ea0Cam *)pNuCam))->f50 = 10000.0f;
-    NuCameraSet((nucamera_s *)((Unk4f4ea0Cam *)pNuCam));
+    ((Cam4f5ae0 *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)))->f4c = 0.15f;
+    ((Cam4f5ae0 *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)))->f50 = 10000.0f;
+    NuCameraSet((nucamera_s *)((Unk4f4ea0Cam *)((nucamera_s *)pNuCam)));
     InitPanel(((Unk4f4ea0Game *)Game_)->f10);
     NuQFntSetCoordinateSystem(3);
     memset(&save_icon, 0, sizeof(save_icon));
@@ -2507,12 +2560,12 @@ void FUN_004f84b0(void) {
       NuRndrBeginScene(1);
       NuRndrGradClear(0xf00, 0x80000000, 0x80000000, 1.0f);
       Unk_004f5ae0();
-      *(SpecialMtx *)(*(Unk4f4ea0Cam **)&pNuCam) =
+      *(SpecialMtx *)(*(Unk4f4ea0Cam **)(nucamera_s **)&pNuCam) =
           (*(SpecialMtx *)&numtx_identity);
       FUN_004f4ea0();
-      ((Cam4f5ae0 *)pNuCam)->f4c = 0.15f;
-      ((Cam4f5ae0 *)pNuCam)->f50 = 10000.0f;
-      NuCameraSet((nucamera_s *)pNuCam);
+      ((Cam4f5ae0 *)((nucamera_s *)pNuCam))->f4c = 0.15f;
+      ((Cam4f5ae0 *)((nucamera_s *)pNuCam))->f50 = 10000.0f;
+      NuCameraSet((nucamera_s *)((nucamera_s *)pNuCam));
       if (fade_out >= 0.1f && g_unk0094419c > 0.0f) {
         if (fade_out < g_unk0094414c) {
           alpha = (fade_out - 0.1f) / (g_unk0094414c - 0.1f);

@@ -138,7 +138,7 @@ struct GRABBER_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca69c
-extern GRABBER_s *Grab_grabber;
+GRABBER_s *Grab_grabber;
 
 // FUNCTION: LEGOBATMAN 0x006009e0
 void Grab_radius(NUFPAR *parser) {
@@ -421,7 +421,7 @@ extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x0096054c
 extern i32 g_unk0096054c;
 // GLOBAL: LEGOBATMAN 0x00961a4c
-extern i16 g_unk00961a4c;
+i16 g_unk00961a4c = -1;
 // GLOBAL: LEGOBATMAN 0x00960dd8
 extern i32 g_unk00960dd8;
 
@@ -674,7 +674,7 @@ struct Unk601750Obj {
   char padec[0x220 - 0xec];
   char *p220;
 };
-extern f32 g_unk00962c44;
+f32 g_unk00962c44 = 1.0f;
 static f32 g_unk00962db0 = 0.5f;
 
 // FUNCTION: LEGOBATMAN 0x00601750
@@ -1474,13 +1474,13 @@ GameObject_s *FindNearestGameObject(nuvec_s *position, GameObject_s *exclude,
 // GLOBAL: LEGOBATMAN 0x00960558
 extern i32 LEGOCONTEXT_TECHNO;
 // GLOBAL: LEGOBATMAN 0x00961a50
-extern i16 g_unk00961a50; // the drop animation
+i16 g_unk00961a50 = -1; // the drop animation
 // GLOBAL: LEGOBATMAN 0x00961a54
-extern i16 g_unk00961a54; // the idle animation
+i16 g_unk00961a54 = -1; // the idle animation
 // GLOBAL: LEGOBATMAN 0x00961a58
-extern i16 g_unk00961a58; // the carrying idle animation
+i16 g_unk00961a58 = -1; // the carrying idle animation
 // GLOBAL: LEGOBATMAN 0x00961a5c
-extern i16 g_unk00961a5c; // the pickup animation
+i16 g_unk00961a5c = -1; // the pickup animation
 // GLOBAL: LEGOBATMAN 0x00962db4
 i32 g_unk00962db4 = 200;
 // GLOBAL: LEGOBATMAN 0x00962db8
