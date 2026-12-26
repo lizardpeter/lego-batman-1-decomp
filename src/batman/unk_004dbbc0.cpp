@@ -87,8 +87,8 @@ extern f32 statstime;
 extern i32 dat_00aca904;
 extern f32 dat_00aca890;
 
-extern f32 g_unk009437d8;
-extern f32 g_unk009437dc;
+f32 g_unk009437d8 = -0.335f;
+f32 g_unk009437dc = -0.2f;
 extern f32 g_unk009c8f24[];
 
 // GLOBAL: LEGOBATMAN 0x00a958bc
@@ -124,25 +124,25 @@ f32 FUN_004dbdd0(i32 index) {
 // GLOBAL: LEGOBATMAN 0x00943808
 extern f32 STATSPOSY;
 // GLOBAL: LEGOBATMAN 0x00943834
-extern i32 g_unk00943834;
+i32 g_unk00943834 = 255;
 // GLOBAL: LEGOBATMAN 0x00943838
-extern i32 g_unk00943838;
+i32 g_unk00943838 = 255;
 // GLOBAL: LEGOBATMAN 0x0094383c
-extern i32 g_unk0094383c;
+i32 g_unk0094383c = 255;
 // GLOBAL: LEGOBATMAN 0x00943840
-extern i32 g_unk00943840;
+i32 g_unk00943840 = 223;
 // GLOBAL: LEGOBATMAN 0x00943844
-extern i32 g_unk00943844;
+i32 g_unk00943844 = 223;
 // GLOBAL: LEGOBATMAN 0x00943848
-extern i32 g_unk00943848;
+i32 g_unk00943848 = 223;
 // GLOBAL: LEGOBATMAN 0x0094384c
-extern f32 g_unk0094384c;
+f32 g_unk0094384c = 0.65f;
 // GLOBAL: LEGOBATMAN 0x00943850
-extern f32 g_unk00943850;
+f32 g_unk00943850 = -0.1f;
 // GLOBAL: LEGOBATMAN 0x00943854
-extern f32 g_unk00943854;
+f32 g_unk00943854 = 0.61f;
 // GLOBAL: LEGOBATMAN 0x00943858
-extern f32 g_unk00943858;
+f32 g_unk00943858 = 0.275f;
 extern i32 menu_flash;
 extern f32 g_unk00a95ff8;
 extern f32 g_unk00a97d70;
@@ -161,7 +161,7 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             void *message_box, i32 suppress_draw, i32 alpha);
 
 // GLOBAL: LEGOBATMAN 0x009ccad8
-extern i32 g_unk009ccad8;
+i32 g_unk009ccad8;
 
 // FUNCTION: LEGOBATMAN 0x004dbe60
 void Unk_004dbe60(void) { g_unk009ccad8 = 1; }
@@ -624,7 +624,7 @@ extern f32 g_unk009cca6c;
 extern f32 g_unk009ccaa8;
 extern f32 g_unk009cca78;
 extern f32 g_unk00943808;
-extern f32 g_unk0094380c;
+f32 g_unk0094380c = 1.255f;
 extern f32 g_unk00965314;
 extern f32 g_unk00943860;
 extern f32 g_unk00a96030;
@@ -683,10 +683,10 @@ static i32 FUN_004dd750(i32 source, i32 hide_target) {
   return 1;
 }
 
-extern i32 g_unk00943864;
-extern f32 g_unk00943868;
-extern f32 g_unk0094386c;
-extern f32 g_unk00943870;
+i32 g_unk00943864 = 10;
+f32 g_unk00943868 = 0.035f;
+f32 g_unk0094386c = 0.1f;
+f32 g_unk00943870 = 0.85f;
 extern f32 g_unk00a95ff8;
 
 // FUNCTION: LEGOBATMAN 0x004dda50
@@ -768,13 +768,13 @@ struct nuhspecial_s;
 i32 GetMenuID();
 i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha);
 
-extern i32 g_unk009ccadc;
+i32 g_unk009ccadc;
 // GLOBAL: LEGOBATMAN 0x009606b0
 extern f32 g_unk009606b0;
 // GLOBAL: LEGOBATMAN 0x009606b4
 extern f32 g_unk009606b4;
 // GLOBAL: LEGOBATMAN 0x00943874
-extern f32 g_unk00943874;
+f32 g_unk00943874 = 0.85f;
 // GLOBAL: LEGOBATMAN 0x009c59fc
 extern u8 g_unk009c59fc;
 // GLOBAL: LEGOBATMAN 0x00ab0578
@@ -1047,7 +1047,7 @@ extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x009437e8
 extern f32 MissionDropInAlpha;
 // GLOBAL: LEGOBATMAN 0x009437e0
-extern f32 g_unk009437e0;
+f32 g_unk009437e0 = -0.4f;
 // GLOBAL: LEGOBATMAN 0x00963cc8
 extern i32 drawcharicon_i_panel;
 // GLOBAL: LEGOBATMAN 0x00936488
@@ -1055,31 +1055,33 @@ extern i16 g_unk00936488;
 // GLOBAL: LEGOBATMAN 0x0093648c
 extern i16 g_unk0093648c;
 // GLOBAL: LEGOBATMAN 0x009437b4
-extern f32 HudNameOffsetX;
+f32 HudNameOffsetX = 0.075f;
 // GLOBAL: LEGOBATMAN 0x009437b8
-extern f32 HudNameOffsetY;
+f32 HudNameOffsetY = -0.125f;
 // GLOBAL: LEGOBATMAN 0x009437b0
-extern f32 HudNameWideWidth;
+f32 HudNameWideWidth = 0.7f;
 // GLOBAL: LEGOBATMAN 0x009437ac
-extern f32 HudNameWidth;
+f32 HudNameWidth = 0.5f;
 // GLOBAL: LEGOBATMAN 0x0094379c
-extern f32 HudNameScale;
+f32 HudNameScale = 0.35f;
 // GLOBAL: LEGOBATMAN 0x009437a0
-extern i32 HudNameRed;
+i32 HudNameRed = 255;
 // GLOBAL: LEGOBATMAN 0x009437a4
-extern i32 HudNameGreen;
+i32 HudNameGreen = 255;
 // GLOBAL: LEGOBATMAN 0x009437a8
-extern i32 HudNameBlue;
+i32 HudNameBlue = 255;
 // GLOBAL: LEGOBATMAN 0x009437bc
-extern i32 HudPausePromptEnabled;
+i32 HudPausePromptEnabled = 1;
 // GLOBAL: LEGOBATMAN 0x009437c0
-extern f32 HudPausePromptOffsetY;
+f32 HudPausePromptOffsetY = -0.285f;
 // GLOBAL: LEGOBATMAN 0x009437c4
-extern i32 HudPausePromptRed;
+i32 HudPausePromptRed = 255;
 // GLOBAL: LEGOBATMAN 0x009437c8
-extern i32 HudPausePromptGreen;
+i32 HudPausePromptGreen = 191;
+// GLOBAL: LEGOBATMAN 0x009437d4
+f32 g_unk009437d4 = 0.25f;
 // GLOBAL: LEGOBATMAN 0x009ccacc
-extern u8 HudPausePromptBlue;
+u8 HudPausePromptBlue;
 // GLOBAL: LEGOBATMAN 0x009cd868
 extern i16 g_unk009cd868;
 // GLOBAL: LEGOBATMAN 0x009606a4
@@ -1089,9 +1091,9 @@ extern f32 PANEL_HEARTY;
 // GLOBAL: LEGOBATMAN 0x009606ac
 extern f32 HEARTSIZE;
 // GLOBAL: LEGOBATMAN 0x009437e4
-extern f32 HudDropInX;
+f32 HudDropInX = 0.685f;
 // GLOBAL: LEGOBATMAN 0x009437ec
-extern f32 HudDropInScale;
+f32 HudDropInScale = 0.35f;
 // GLOBAL: LEGOBATMAN 0x0099e4ac
 extern char *apitxt_PCPRESSSTARTP1;
 // GLOBAL: LEGOBATMAN 0x0099e4b0
@@ -1125,9 +1127,9 @@ extern f32 REDBRICKPOSX;
 // GLOBAL: LEGOBATMAN 0x00943820
 extern f32 REDBRICKPOSY;
 // GLOBAL: LEGOBATMAN 0x00943824
-extern f32 REDBRICKPOS2X;
+f32 REDBRICKPOS2X = 1.275f;
 // GLOBAL: LEGOBATMAN 0x00943828
-extern f32 REDBRICKPOS2Y;
+f32 REDBRICKPOS2Y = -1.255f;
 // GLOBAL: LEGOBATMAN 0x00943818
 extern f32 PANEL_REDBRICKSCALE;
 // GLOBAL: LEGOBATMAN 0x00a96008
@@ -1477,10 +1479,10 @@ void DrawBossHitPoints(i32 a, i32 b) {
 }
 
 extern i32 g_unk0094c070;
-extern f32 g_unk00943794;
-extern f32 g_unk00943798;
-extern f32 g_unk00943898;
-extern f32 g_unk0094389c;
+f32 g_unk00943794 = 1222.0f;
+f32 g_unk00943798 = 1145.0f;
+f32 g_unk00943898 = 740.0f;
+f32 g_unk0094389c = 387.5f;
 extern f32 PANEL3DMULX;
 extern f32 PANEL3DMULY;
 
@@ -1488,16 +1490,16 @@ void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 extern f32 FRAMETIME;
-extern f32 g_unk0094388c;
-extern f32 g_unk00943890;
-extern f32 g_unk00943894;
+f32 g_unk0094388c = 0.75f;
+f32 g_unk00943890 = 1.0f;
+f32 g_unk00943894 = 1.0f;
 extern f32 g_unk009606c0;
 extern f32 g_unk00a97d70;
 
-extern f32 g_unk00943878;
+f32 g_unk00943878 = 0.8f;
 extern f32 g_unk009606c4;
-extern f32 g_unk00943880;
-extern f32 g_unk00943884;
+f32 g_unk00943880 = 0.15f;
+f32 g_unk00943884 = -0.175f;
 #include "../nu2api/nu3d/nuhspecial.h"
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,
@@ -1510,7 +1512,7 @@ static i8 meleeTarg_localCount[4];
 static f32 meleeTarg_scaleSize[4];
 
 // GLOBAL: LEGOBATMAN 0x0094387c
-extern f32 g_unk0094387c;
+f32 g_unk0094387c = 0.25f;
 
 // FUNCTION: LEGOBATMAN 0x004dfe30
 void FUN_004dfe30(i16 *targets, char *defeated, f32 *values, i32 count,
@@ -1680,7 +1682,7 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset,
 
 struct nuhspecial_s;
 // GLOBAL: LEGOBATMAN 0x00943888
-extern f32 g_unk00943888;
+f32 g_unk00943888 = -0.1f;
 // GLOBAL: LEGOBATMAN 0x00ab0850
 extern f32 g_unk00ab0850;
 // GLOBAL: LEGOBATMAN 0x008510d4
@@ -1967,9 +1969,9 @@ extern f32 g_unk00943830;
 // GLOBAL: LEGOBATMAN 0x0094382c
 extern f32 g_unk0094382c;
 // GLOBAL: LEGOBATMAN 0x009ccad4
-extern f32 g_unk009ccad4;
+f32 g_unk009ccad4;
 // GLOBAL: LEGOBATMAN 0x009ccad0
-extern f32 g_unk009ccad0;
+f32 g_unk009ccad0;
 // GLOBAL: LEGOBATMAN 0x00a96128
 extern NUMTX *g_unk00a96128; // pNuCam
 

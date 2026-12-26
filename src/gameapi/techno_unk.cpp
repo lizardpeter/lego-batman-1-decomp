@@ -488,7 +488,7 @@ i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
 }
 
 // GLOBAL: LEGOBATMAN 0x00a984c0
-extern NUMTL *GrappleMtls[4];
+NUMTL *GrappleMtls[4];
 
 struct Unk5a9830Inner {
   char pad0[0xa0];
@@ -693,7 +693,7 @@ struct Unk5a9860Tech {
     };
   };
 };
-extern GRAPPLE DynamicGrapple[4];
+GRAPPLE DynamicGrapple[4];
 
 // FUNCTION: LEGOBATMAN 0x005a9860
 __declspec(noinline) static void FUN_005a9860(Unk5a9860Ent *e, i32 count,
@@ -814,7 +814,7 @@ Unk5a9b80Ent *FUN_005a9b80(Unk5a9b80Obj *obj, nuvec_s *pos) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a984d0
-extern i32 g_unk00a984d0;
+i32 g_unk00a984d0;
 // GLOBAL: LEGOBATMAN 0x00851018
 extern const f64 g_unk00851018;
 
@@ -1111,7 +1111,7 @@ static void Grapple_Reset(GRAPPLE *grapple, nuvec_s *offset) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fc14
-extern nuvec_s GrapplePointOffset;
+nuvec_s GrapplePointOffset = {0.0f, -0.023f, 0.169f};
 // GLOBAL: LEGOBATMAN 0x00a97e48
 extern GRAPPLE DynamicGrapple[4];
 extern f32 g_unk00851344;
@@ -1329,9 +1329,9 @@ struct Unk5aa370Vtx {
 };
 
 // GLOBAL: LEGOBATMAN 0x0095fc2c
-extern u32 g_unk0095fc2c;
+u32 g_unk0095fc2c = 0xffffffff;
 // GLOBAL: LEGOBATMAN 0x0095fd00
-extern f32 g_unk0095fd00;
+f32 g_unk0095fd00 = 0.20000002f;
 // GLOBAL: LEGOBATMAN 0x009631c0
 extern i32 g_unk009631c0;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
@@ -1663,7 +1663,7 @@ i32 FUN_005aae80(void) {
 extern f32 FRAMETIME;
 extern f32 g_unk00a96020;
 extern const f64 g_unk00869f28;
-extern f32 g_unk0095fc38[6];
+f32 g_unk0095fc38[6] = {24.0f, 12.0f, 8.0f, 6.0f, 4.5f, 3.0f};
 extern i32 g_unk009604c0;
 f32 NuFmod(f32 a, f32 b);
 
@@ -2035,7 +2035,7 @@ struct Unk5abb10 {
   u8 pad9cc[0x112c - 0x9cc];
   Unk5abb10Inner *p112c;
 };
-extern i32 g_unk0095fc20;
+i32 g_unk0095fc20 = 1;
 
 // FUNCTION: LEGOBATMAN 0x005abb10
 static void Unk_005abb10(Unk5abb10 *obj) {
@@ -2515,11 +2515,11 @@ extern u32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095fc24
-extern i32 g_unk0095fc24;
+i32 g_unk0095fc24 = 1;
 // GLOBAL: LEGOBATMAN 0x0095fc28
-extern u16 g_unk0095fc28;
+u16 g_unk0095fc28 = 21845;
 // GLOBAL: LEGOBATMAN 0x0095fc50
-extern i32 g_unk0095fc50;
+i32 g_unk0095fc50 = 45;
 // GLOBAL: LEGOBATMAN 0x00960478
 extern i32 g_unk00960478;
 // GLOBAL: LEGOBATMAN 0x009618fc

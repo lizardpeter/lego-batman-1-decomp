@@ -946,9 +946,9 @@ void BaseEditor::Initialise(void *begin, void *finish, i32 value) {
 }
 
 // GLOBAL: LEGOBATMAN 0x02a12598
-extern i32 g_unk02a12598[8]; // saga BaseEditor::blockStart
+i32 g_unk02a12598[8]; // saga BaseEditor::blockStart
 // GLOBAL: LEGOBATMAN 0x02a125b8
-extern i32 g_unk02a125b8; // saga BaseEditor::blockDepth
+i32 g_unk02a125b8; // saga BaseEditor::blockDepth
 
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00796620
@@ -1165,7 +1165,7 @@ void ClassEditorView::Unk7969f0() {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a9224
-extern f32 g_unk009a9224;
+f32 g_unk009a9224 = 50.0f;
 // GLOBAL: LEGOBATMAN 0x029f3d50
 extern NUVEC g_unk029f3d50;
 
@@ -1199,7 +1199,7 @@ i32 Unk796a50(NUVEC *p) {
 #include "../../nu2api/nu3d/numtl.h"
 
 // GLOBAL: LEGOBATMAN 0x02a12590
-extern NUMTL *EdDrawMtl[2];
+NUMTL *EdDrawMtl[2];
 
 // saga EdDrawBegin's first-use material setup; LB1 splits it off.
 // FUNCTION: LEGOBATMAN 0x00796af0
@@ -1220,7 +1220,7 @@ void Unk796af0(void) {
 #define EDDRAW_PRIM_PENDING 1
 
 // GLOBAL: LEGOBATMAN 0x02a125c4
-extern i32 NewMtl;
+i32 NewMtl;
 
 // saga EdDrawBegin without the material setup, which is Unk796af0.
 // FUNCTION: LEGOBATMAN 0x00796b90
@@ -1256,7 +1256,7 @@ struct NUANGVEC {
 };
 
 // GLOBAL: LEGOBATMAN 0x02a125c8
-extern NUMTX *NewMtx;
+NUMTX *NewMtx;
 
 // from saga-pc editor/edlevelall.cpp (EdDrawMtx)
 // FUNCTION: LEGOBATMAN 0x00796be0

@@ -26,9 +26,9 @@
 // GLOBAL: LEGOBATMAN 0x00967130
 extern u8 RippleEffect_ConfigKeywords[];
 // GLOBAL: LEGOBATMAN 0x00ad1bec
-extern WORLDINFO_s *RE_worldinfo;
+WORLDINFO_s *RE_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00ad1bf0
-extern RIPPLEEFFECT_s *RE_rippleeffect;
+RIPPLEEFFECT_s *RE_rippleeffect;
 
 // FUNCTION: LEGOBATMAN 0x00655b50
 void RE_texture_name(NUFPAR *parser) {

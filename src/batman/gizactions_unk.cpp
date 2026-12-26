@@ -904,11 +904,11 @@ typedef struct nufpcomjmp_s {
 } NUFPCOMJMP;
 
 // GLOBAL: LEGOBATMAN 0x0093e148
-extern i32 GizForceSFX_load_version;
+i32 GizForceSFX_load_version = 99999;
 // GLOBAL: LEGOBATMAN 0x009c6f3c
-extern WORLDINFO_s *GizForceSFX_worldinfo;
+WORLDINFO_s *GizForceSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x009c6f38
-extern GIZFORCE_s *GizForceSFX_force;
+GIZFORCE_s *GizForceSFX_force;
 // GLOBAL: LEGOBATMAN 0x0093e14c
 extern NUFPCOMJMP GizForceSFX_ConfigKeywords[];
 
@@ -1554,7 +1554,7 @@ static void ForceResetSingle(WORLDINFO_s *world, GIZFORCE_s *force) {
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 // GLOBAL: LEGOBATMAN 0x0093e24c
-extern f32 g_unk0093e24c;
+f32 g_unk0093e24c = 5.0f;
 
 // FUNCTION: LEGOBATMAN 0x00486ec0
 static f32 ForceUpdateSpeed(GIZFORCE_s *force, GameObject_s *object) {

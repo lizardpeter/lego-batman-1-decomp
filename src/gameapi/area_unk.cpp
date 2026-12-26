@@ -175,7 +175,7 @@ struct EXPLOSION {
 // GLOBAL: LEGOBATMAN 0x00aca018
 extern EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca1d8
-extern i32 i_explosion;
+i32 i_explosion;
 
 #include <string.h>
 
@@ -229,9 +229,17 @@ struct WORLDINFO_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca1dc
-extern i32 PDEBCOUNT;
+i32 PDEBCOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca1e0
-extern char **PDebNameList;
+char **PDebNameList;
+// GLOBAL: LEGOBATMAN 0x00aca1e8
+u32 g_unkaca1e8;
+// GLOBAL: LEGOBATMAN 0x00aca1f0
+u32 g_unk00aca1f0;
+// GLOBAL: LEGOBATMAN 0x00aca1f4
+u32 g_unk00aca1f4;
+// GLOBAL: LEGOBATMAN 0x00aca208
+i32 g_unk00aca208;
 
 void edpartSetParticlePage(i32 page);
 i32 NuFileExists(char *name);
@@ -634,7 +642,7 @@ void AddPartDebris(PARTDEBRISSYS *sys, i32 index, NUVEC *position) {
 
 extern nuvec_s g_unk009c59e4;
 extern f32 g_unk009622fc;
-extern f32 brickimpactwait;
+f32 brickimpactwait;
 extern f32 g_unk008514cc;
 i32 FUN_0073c990(f32 v);
 
@@ -1425,21 +1433,43 @@ extern i32 AreaMusic;
 // GLOBAL: LEGOBATMAN 0x00a958bc
 extern VARIPTR g_unk00a958bc;
 // GLOBAL: LEGOBATMAN 0x00aca270
-extern i32 Area_PlayerModelCount;
+i32 Area_PlayerModelCount;
+// GLOBAL: LEGOBATMAN 0x00aca34c
+i32 g_unk00aca34c;
 // GLOBAL: LEGOBATMAN 0x00aca274
 extern i16 Area_PlayerIDList[];
 // GLOBAL: LEGOBATMAN 0x00aca288
 extern APICHARACTERMODELLIST_s Area_StoryModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca488
-extern i32 Area_StoryModelCount;
+i32 Area_StoryModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca350
 extern APICHARACTERMODELLIST_s Area_FreePlayModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca414
-extern i32 Area_FreePlayModelCount;
+i32 Area_FreePlayModelCount;
+// GLOBAL: LEGOBATMAN 0x00aca418
+i32 g_unk00aca418;
+// GLOBAL: LEGOBATMAN 0x00aca41c
+i32 g_unk00aca41c;
+// GLOBAL: LEGOBATMAN 0x00aca420
+i32 g_unk00aca420;
+// GLOBAL: LEGOBATMAN 0x00aca424
+i32 g_unk00aca424;
+// GLOBAL: LEGOBATMAN 0x00aca42c
+i32 g_unk00aca42c;
+// GLOBAL: LEGOBATMAN 0x00aca430
+i32 g_unk00aca430;
+// GLOBAL: LEGOBATMAN 0x00aca434
+i32 g_unk00aca434;
+// GLOBAL: LEGOBATMAN 0x00aca438
+i32 g_unk00aca438;
+// GLOBAL: LEGOBATMAN 0x00aca43c
+i32 g_unk00aca43c;
+// GLOBAL: LEGOBATMAN 0x00aca458
+i32 g_unk00aca458;
 // GLOBAL: LEGOBATMAN 0x00aca490
 extern APICHARACTERMODELLIST_s Area_MissionModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca484
-extern i32 Area_MissionModelCount;
+i32 Area_MissionModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca210
 extern AreaLevelLoad LevelLoad[];
 // GLOBAL: LEGOBATMAN 0x00aca480

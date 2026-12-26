@@ -327,7 +327,7 @@ extern NUVEC g_unk00965824;
 // GLOBAL: LEGOBATMAN 0x00965830
 extern NUVEC PanelLightingAmbient;
 // GLOBAL: LEGOBATMAN 0x00965854
-extern NUVEC g_unk00965854;
+NUVEC g_unk00965854 = {0.5f, 1.0f, -1.0f};
 // GLOBAL: LEGOBATMAN 0x029f1bdc
 extern NUVEC g_unk029f1bdc;
 // GLOBAL: LEGOBATMAN 0x029f1be8
@@ -641,31 +641,33 @@ struct Unk63e9b0Owner {
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 
 // GLOBAL: LEGOBATMAN 0x00965868
-extern f32 g_unk00965868;
+f32 g_unk00965868 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0096586c
-extern f32 g_unk0096586c;
+f32 g_unk0096586c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00965870
-extern f32 g_unk00965870;
+f32 g_unk00965870 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00965844
-extern f32 g_unk00965844;
+f32 g_unk00965844 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00ad0bb4
-extern f32 g_unk00ad0bb4;
+f32 g_unk00ad0bb4;
 // GLOBAL: LEGOBATMAN 0x00ad0bb8
-extern f32 g_unk00ad0bb8;
+f32 g_unk00ad0bb8;
 // GLOBAL: LEGOBATMAN 0x00965840
-extern i32 g_unk00965840;
+i32 g_unk00965840 = 1;
 // GLOBAL: LEGOBATMAN 0x00ad0bc0
 extern i32 (*g_unk00ad0bc0)(Unk63e9b0Obj *);
 // GLOBAL: LEGOBATMAN 0x00ad0bbc
-extern f32 g_unk00ad0bbc;
+f32 g_unk00ad0bbc;
 // GLOBAL: LEGOBATMAN 0x00965848
-extern f32 g_unk00965848;
+f32 g_unk00965848 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x0096584c
-extern f32 g_unk0096584c;
+f32 g_unk0096584c = 2.0f;
+// GLOBAL: LEGOBATMAN 0x00965850
+i32 g_unk00965850 = 1;
 // GLOBAL: LEGOBATMAN 0x00a96028
 extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x0096583c
-extern i32 g_unk0096583c;
+i32 g_unk0096583c = 1;
 // GLOBAL: LEGOBATMAN 0x009657e0
 extern f32 g_unk009657e0;
 
@@ -815,7 +817,7 @@ extern "C" f32 NuCameraCalcAperture(f32 focal, f32 root);
 // GLOBAL: LEGOBATMAN 0x00acb71c
 extern i32 g_unk00acb71c;
 // GLOBAL: LEGOBATMAN 0x00965928
-extern u32 g_unk00965928;
+u32 g_unk00965928 = 1;
 // GLOBAL: LEGOBATMAN 0x00ad7555
 extern u8 g_unk00ad7555;
 // GLOBAL: LEGOBATMAN 0x00ad7556
@@ -825,9 +827,9 @@ extern i32 g_unk00ad7558;
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 g_unk009cabf4;
 // GLOBAL: LEGOBATMAN 0x00ad0bc8
-extern i32 g_unk00ad0bc8;
+i32 g_unk00ad0bc8;
 // GLOBAL: LEGOBATMAN 0x00ad0bd4
-extern f32 g_unk00ad0bd4;
+f32 g_unk00ad0bd4;
 // GLOBAL: LEGOBATMAN 0x00a97c40
 extern f32 g_unk00a97c40;
 // GLOBAL: LEGOBATMAN 0x009c5828
@@ -835,9 +837,9 @@ extern i32 g_unk009c5828;
 // GLOBAL: LEGOBATMAN 0x029f3d60
 extern f32 g_unk029f3d60;
 // GLOBAL: LEGOBATMAN 0x00965924
-extern f32 g_unk00965924;
+f32 g_unk00965924 = 0.004f;
 // GLOBAL: LEGOBATMAN 0x00965920
-extern f32 g_unk00965920;
+f32 g_unk00965920 = 4.0f;
 // GLOBAL: LEGOBATMAN 0x00ad7568
 extern f32 g_unk00ad7568;
 // GLOBAL: LEGOBATMAN 0x00ad755c
@@ -988,23 +990,41 @@ struct Unk736ba0 {
 };
 
 // GLOBAL: LEGOBATMAN 0x0096592c
-extern nuvec_s g_unk0096592c;
+nuvec_s g_unk0096592c = {0.0f, 1.0f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x00965938
 static f32 g_unk00965938 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x0096593c
-extern f32 g_unk0096593c;
+f32 g_unk0096593c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00965940
-extern f32 g_unk00965940;
+f32 g_unk00965940 = 3.0f;
 // GLOBAL: LEGOBATMAN 0x00965944
-extern f32 g_unk00965944;
+f32 g_unk00965944 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x00965948
-extern f32 g_unk00965948;
+f32 g_unk00965948 = 20.0f;
 // GLOBAL: LEGOBATMAN 0x0096594c
-extern f32 g_unk0096594c;
+f32 g_unk0096594c = -2.0f;
+// GLOBAL: LEGOBATMAN 0x00965954
+f32 g_unk00965954 = 0.15f;
+// GLOBAL: LEGOBATMAN 0x00965958
+f32 g_unk00965958 = -0.2f;
+// GLOBAL: LEGOBATMAN 0x0096595c
+f32 g_unk0096595c = 0.6f;
+// GLOBAL: LEGOBATMAN 0x00965960
+f32 g_unk00965960 = 0.16f;
+// GLOBAL: LEGOBATMAN 0x00965964
+f32 g_unk00965964 = -0.5f;
+// GLOBAL: LEGOBATMAN 0x00965968
+f32 g_unk00965968 = -0.5f;
+// GLOBAL: LEGOBATMAN 0x00966470
+i32 g_unk00966470 = -1;
+// GLOBAL: LEGOBATMAN 0x00966474
+i32 g_unk00966474 = -1;
+// GLOBAL: LEGOBATMAN 0x00966478
+i32 g_unk00966478 = -1;
 // GLOBAL: LEGOBATMAN 0x00a96128
 extern void *g_unk00a96128;
 // GLOBAL: LEGOBATMAN 0x00ad0bd0
-extern i32 g_unk00ad0bd0;
+i32 g_unk00ad0bd0;
 
 // from saga-pc legoapi/lighting.cpp SetShadowLight
 // FUNCTION: LEGOBATMAN 0x0063f580
@@ -1528,7 +1548,7 @@ void LightingWorldFreeBuf(LightingWorld_s *w) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00966530
-extern f32 g_unk00966530;
+f32 g_unk00966530 = 0.02f;
 i32 NuAngAdd(i32 a, i32 b);
 void FUN_006921e0(NUMTX *m, i32 *a);
 
@@ -1536,11 +1556,11 @@ struct GameObject_s;
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
 // GLOBAL: LEGOBATMAN 0x00966524
-extern f32 g_unk00966524;
+f32 g_unk00966524 = 0.15f;
 // GLOBAL: LEGOBATMAN 0x00966528
-extern f32 g_unk00966528;
+f32 g_unk00966528 = 0.15f;
 // GLOBAL: LEGOBATMAN 0x0096652c
-extern f32 g_unk0096652c;
+f32 g_unk0096652c = 5.0f;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 
@@ -1670,7 +1690,7 @@ struct SnakeAddPart_s {
 // GLOBAL: LEGOBATMAN 0x0095e070
 extern SnakeAddPart_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00966534
-extern f32 g_unk00966534;
+f32 g_unk00966534 = 1.0f;
 
 // from saga-pc legoapi/snake.cpp BlowUpSnakeBody
 // FUNCTION: LEGOBATMAN 0x00641f00
@@ -1839,7 +1859,7 @@ struct UnkWorldPage2 {
   char pad1[7];
   i32 startPage;
 };
-extern i32 g_unk009665ec;
+i32 g_unk009665ec = -1;
 void FUN_005818d0(i32 v);
 void SetUnk00a28cd0(i32 v);
 extern "C" void edanimStartPage(i32 page);
@@ -1860,8 +1880,8 @@ void FUN_006424c0(UnkWorldPage2 *w) {
 
 extern "C" void edanimStopPage(i32 page);
 void DebFreeAllCreatedEffects(void);
-extern i32 g_unk009665e8;
-extern i32 g_unk009665e4;
+i32 g_unk009665e8 = -1;
+i32 g_unk009665e4 = -1;
 
 // FUNCTION: LEGOBATMAN 0x00642510
 void FUN_00642510(UnkWorldPage2 *w) {

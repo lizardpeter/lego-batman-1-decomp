@@ -455,7 +455,7 @@ void InputRemapClass::GenerateAsciiKeyTable(i32 layout_id) {
   }
 }
 
-extern i32 g_unk009cff60;
+i32 g_unk009cff60;
 
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051df30
@@ -882,7 +882,7 @@ CD3DInput::~CD3DInput() {
 }
 
 // GLOBAL: LEGOBATMAN 0x009d02a9
-extern signed char g_pcInputUnk009d02a9;
+signed char g_pcInputUnk009d02a9;
 
 // from saga-pc nu2api/PCInput.cpp; mouse.position[0] at 0x62fc+0x30 (PCInput.h)
 
@@ -922,7 +922,7 @@ i32 CD3DInput::SetMouseExclusive(i32 value) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009cff58
-extern u8 nu_keyboard_device_flags;
+u8 nu_keyboard_device_flags;
 extern i8 PcMouseSampleIndex;
 extern DIMOUSESTATE2 PcMouseSamples[2];
 
@@ -1007,11 +1007,11 @@ void CD3DInput::ResetDetectionTimer(f32 interval, i32 count) {
 
 static u8 g_unk009cff58;
 // GLOBAL: LEGOBATMAN 0x009cff5c
-extern i32 g_unk009cff5c;
+i32 g_unk009cff5c;
 extern i32 g_unk009cff60;
 // GLOBAL: LEGOBATMAN 0x009cff90
-extern i32 g_unk009cff90;
-extern i32 g_unk009cff94;
+i32 g_unk009cff90;
+i32 g_unk009cff94;
 
 // FUNCTION: LEGOBATMAN 0x0051eb70
 i32 CD3DInput::MouseExist() { return mouse != NULL; }
@@ -1302,7 +1302,7 @@ KNOWNJOYPADMAPPINGS *InputRemapClass::FindNamedCTRLMappings(u8 mask,
 }
 
 // GLOBAL: LEGOBATMAN 0x009cff54
-extern void (*g_unk009cff54)(void *);
+void (*g_unk009cff54)(void *);
 
 // FUNCTION: LEGOBATMAN 0x0051f030
 void PcInputSetRuntimeCallback(void (*callback)(void *)) {
@@ -1690,7 +1690,7 @@ f32 NuTimeGetFrameTime(void);
 
 // The window procedure writes these key states; retail reads each one into a
 // register, as a volatile array does.
-extern volatile u8 PcPressedScanCodes[256];
+volatile u8 PcPressedScanCodes[256];
 
 // FUNCTION: LEGOBATMAN 0x0051fbf0
 extern "C" void PcKeyDown(i32 scan_code) {
@@ -2285,8 +2285,8 @@ struct TextLabels005219d0 {
 };
 // GLOBAL: LEGOBATMAN 0x009cff88
 extern void (*g_unk009cff88)(i32 code, char *text);
-extern TextLabels005219d0 *g_unk009cfb1c;
-extern TextLabels005219d0 *g_unk009cfae8;
+TextLabels005219d0 *g_unk009cfb1c;
+TextLabels005219d0 *g_unk009cfae8;
 // GLOBAL: LEGOBATMAN 0x0094aaa0
 extern u8 g_unk0094aaa0[];
 // GLOBAL: LEGOBATMAN 0x0094ba50
@@ -3052,7 +3052,7 @@ extern i32 g_unk0094d3a8, g_unk0094d3ac;
 extern "C" int sprintf(char *, const char *, ...);
 
 extern u8 g_unk0094c048;
-extern u8 g_unk009cff50;
+u8 g_unk009cff50;
 
 // FUNCTION: LEGOBATMAN 0x00522be0
 void InputRemapClass::SaveKnownMappings(KNOWNJOYPADMAPPINGS *records, i32 count,
@@ -4005,7 +4005,7 @@ void InputRemapClass::DebugGenMappingText(char *destination,
 // GLOBAL: LEGOBATMAN 0x0094aa9c
 static i32 PcInputSelectedPort = -1;
 // GLOBAL: LEGOBATMAN 0x009d02d0
-extern DIDEVCAPS PcKeyboardCapabilities;
+DIDEVCAPS PcKeyboardCapabilities;
 // GLOBAL: LEGOBATMAN 0x00909eb4
 extern "C" const DIDATAFORMAT c_dfDIJoystick2;
 // GLOBAL: LEGOBATMAN 0x00909cac
@@ -5114,7 +5114,7 @@ void PcSettings::FUN_00524d80(void *a, bool b, u8 c) {
 extern char g_pcConfigKeywords[];
 
 // GLOBAL: LEGOBATMAN 0x0094bb90
-extern i32 g_unk0094bb90; // config file version
+i32 g_unk0094bb90 = 2; // config file version
 
 // Writes the settings back to the config file (and the Hires registry value).
 // FUNCTION: LEGOBATMAN 0x00524330

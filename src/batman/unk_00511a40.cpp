@@ -46,8 +46,8 @@ void IconSlideMenu::InitializeLevel(WORLDINFO_s *world, i32 n, numtl_s *icon) {
 extern const f64 g_unk00851130;
 extern const f64 g_unk00851088;
 extern const f32 g_unk00859ad4;
-extern const f32 g_unk00945a0c;
-extern const f32 g_unk00945a08;
+extern f32 g_unk00945a0c;
+extern f32 g_unk00945a08;
 f32 SeekValF(f32 current, f32 target, f32 step);
 
 // Steam's scales the rates by dt; GOG's passes a step a frame, out of smaller

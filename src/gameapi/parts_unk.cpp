@@ -110,7 +110,7 @@ struct Unk57faSlot {
 // GLOBAL: LEGOBATMAN 0x009f7a10
 extern i32 edanim_page_on[8];
 extern Unk57faSlot g_slots_009f7aa0[64];
-extern i32 g_unk00a28cec;
+i32 g_unk00a28cec;
 // GLOBAL: LEGOBATMAN 0x00a28ab8
 extern i32 edanim_page_used[8];
 extern i32 g_unk00a0f8cc[8];
@@ -173,7 +173,7 @@ extern f32 g_unk008513fc;
 extern f32 globaltime;
 extern f32 panelglobaltime;
 extern f32 debris_time_increment;
-extern f32 debris_thinning_level;
+f32 debris_thinning_level = 1.0f;
 extern i32 forced_debris_thinning;
 void DebrisProcessSpheres(DEBRISPARTICLE *particle, f32 time,
                           DEBRIS_INFO *effect, DEBRISKEY *key, i32 finite);
@@ -392,7 +392,7 @@ extern DdChunk *ParticleChunkRenderStack[];
 extern i32 DebrisCutSceneMode;
 extern i32 DebrisSuspendDrawObjectSwitch;
 extern i32 freeDmaDebType;
-extern i32 EDPP_MAX_DMADEBTYPES;
+i32 EDPP_MAX_DMADEBTYPES = 64;
 extern i32 *edbits_editor_enabled;
 extern i32 edbits_editmode;
 extern i32 g_renderingDebris;
@@ -1057,9 +1057,9 @@ i32 DebrisPreCheckCollisions(void *position, f32 radius) {
   return numspherecolldata + numtoruscolldata;
 }
 
-extern i32 g_unk00a28ce8;
-extern i32 g_unk00a28ccc;
-extern i32 g_unk0095da8c;
+i32 g_unk00a28ce8;
+i32 g_unk00a28ccc;
+i32 g_unk0095da8c = -1;
 extern i32 g_unk00a0f9c4;
 void NuRndrEndScene(void);
 
@@ -1387,7 +1387,13 @@ extern NUVEC nuvec_zero;
 // GLOBAL: LEGOBATMAN 0x009eaeac
 extern i32 edanim_sound_mode;
 // GLOBAL: LEGOBATMAN 0x00a29588
-extern i32 g_unk00a29588;
+i32 g_unk00a29588;
+// GLOBAL: LEGOBATMAN 0x0095ded4
+i32 EDPP_SCALE_TYPES = 20;
+// GLOBAL: LEGOBATMAN 0x0095dee8
+i32 g_unk0095dee8 = 4;
+// GLOBAL: LEGOBATMAN 0x0095df3c
+i32 g_unk0095df3c = 6;
 
 static f32 EdAnimFabs(f32 value) {
   f32 result;
@@ -2135,15 +2141,21 @@ extern i32 edpp_page_used[8];
 extern i32 edpp_instances_used;
 extern i32 EDPP_MAX_TYPES;
 // GLOBAL: LEGOBATMAN 0x00a2954c
-extern i32 EdppUseMemcard;
+i32 EdppUseMemcard;
 // GLOBAL: LEGOBATMAN 0x00a29558
 extern i32 edpp_types_used;
 // GLOBAL: LEGOBATMAN 0x00a29554
-extern i32 edpp_num_orphans;
+i32 edpp_num_orphans;
+// GLOBAL: LEGOBATMAN 0x00a2955c
+i32 g_unk00a2955c;
+// GLOBAL: LEGOBATMAN 0x00a29560
+i32 g_unk00a29560;
 // GLOBAL: LEGOBATMAN 0x00a28d10
-extern i32 EdppTypesError;
+i32 EdppTypesError;
 // GLOBAL: LEGOBATMAN 0x00a28cbc
-extern DEBRIS_INFO *effecttypes;
+DEBRIS_INFO *effecttypes;
+// GLOBAL: LEGOBATMAN 0x00a28cd0
+i32 g_unk00a28cd0;
 
 // FUNCTION: LEGOBATMAN 0x00580e30
 extern "C" i32 edppLoadPage(char *path, i8 flag, struct NUGSCN_s *scene) {
@@ -2452,7 +2464,7 @@ void edppStartSingleEffect(i32 index) {
 
 void DebFreeInstantly(i32 *);
 
-extern i32 g_unk00a29564;
+i32 g_unk00a29564;
 
 struct Unk581730Eff {
   char pad0[0x34];
@@ -2891,8 +2903,16 @@ static i32 PlatCrush;
 extern i32 terrhitflags;
 // GLOBAL: LEGOBATMAN 0x00a28b08
 static i16 castnum;
+// GLOBAL: LEGOBATMAN 0x00a28c8c
+u32 debris_trash_space;
+// GLOBAL: LEGOBATMAN 0x00a28c94
+i32 debris_setup_called;
+// GLOBAL: LEGOBATMAN 0x00a28c98
+i32 DebrisArenaInitialized;
 // GLOBAL: LEGOBATMAN 0x00a29578
 static SyImpactRecord *TerImpactData;
+// GLOBAL: LEGOBATMAN 0x00a2957c
+nuvec_s g_listenerLoopPosition;
 // GLOBAL: LEGOBATMAN 0x00a0fa40
 static i32 *TerImpactDataCount;
 // GLOBAL: LEGOBATMAN 0x00a0fa3c

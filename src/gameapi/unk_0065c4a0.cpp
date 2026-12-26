@@ -50,8 +50,8 @@ i32 Unk_0065c500(char *obj) {
   return 0;
 }
 
-extern f32 g_unk009677fc;
-extern f32 g_unk00967800;
+f32 g_unk009677fc = 0.625f;
+f32 g_unk00967800 = 0.2f;
 
 struct nuvec_s;
 struct GameObject_s;
@@ -370,11 +370,11 @@ f32 Obj_GetAnimSpeed(Obj0065cc10 *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1db4
-extern i32 g_unk00ad1db4;
+i32 g_unk00ad1db4;
 // GLOBAL: LEGOBATMAN 0x00ad1db8
-extern i32 g_unk00ad1db8;
+i32 g_unk00ad1db8;
 // GLOBAL: LEGOBATMAN 0x00ad1dbc
-extern f32 g_unk00ad1dbc;
+f32 g_unk00ad1dbc;
 // GLOBAL: LEGOBATMAN 0x00ad1dc0
 extern i32 (*g_unk00ad1dc0)(char *obj);
 // GLOBAL: LEGOBATMAN 0x00a96020

@@ -259,7 +259,9 @@ template <class T> void CSList<T>::InsertAfter(T *entry, T *position) {
 }
 
 // GLOBAL: LEGOBATMAN 0x02a126cd
-extern u8 g_unk02a126cd; // saga: theLevelEditor.destroying_objects
+u8 g_unk02a126cd; // saga: theLevelEditor.destroying_objects
+// GLOBAL: LEGOBATMAN 0x02a126d8
+i32 g_unk02a126d8;
 
 class SceneInstance : public SceneObject, public CSListLink<SceneInstance> {
 public:
@@ -376,7 +378,7 @@ extern EdClass *g_unk009a930c; // theRegistry.classes
 // GLOBAL: LEGOBATMAN 0x009a9330
 extern i32 g_unk009a9330; // theRegistry.class_count
 // GLOBAL: LEGOBATMAN 0x02a12614
-extern EdSubSystemList g_unk02a12614; // theEdSystem.subsystems
+EdSubSystemList g_unk02a12614; // theEdSystem.subsystems
 struct PlaceableObjectType {
   char *name;
   void *object_interface;
@@ -1259,7 +1261,7 @@ static i32 g_unk02a125c0;
 // GLOBAL: LEGOBATMAN 0x02a125c4
 static i32 NewMtl;
 // GLOBAL: LEGOBATMAN 0x02a126c4
-extern i32 g_unk02a126c4;
+i32 g_unk02a126c4;
 
 // Slot 14 draws a scene instance.
 struct SceneInstanceRenderView {
@@ -1926,7 +1928,9 @@ void SplineHelper::SerialiseObject(EdStream &stream, void *object) {
 i32 SplineHelper::GetObjectCount() const { return objects.count; }
 
 // GLOBAL: LEGOBATMAN 0x02a1260c
-extern i32 g_unk02a1260c;
+i32 g_unk02a1260c;
+// GLOBAL: LEGOBATMAN 0x02a12610
+i32 g_unk02a12610;
 
 // FUNCTION: LEGOBATMAN 0x0079fd60
 void *SplineHelper::GetNextObject(void *current) {
@@ -3324,7 +3328,7 @@ Placeable *SceneObject::Clone(i32 new_attributes) const {
 // SYNTHETIC: LEGOBATMAN 0x007a22c0 SceneInstance::`scalar deleting destructor'
 
 // GLOBAL: LEGOBATMAN 0x009a9234
-extern f32 g_unk009a9234; // saga: SplineMinStep
+f32 g_unk009a9234 = 0.1f; // saga: SplineMinStep
 
 // FUNCTION: LEGOBATMAN 0x007a2310
 void SceneObjectHelper::Initialise() {
@@ -4198,7 +4202,7 @@ Unk007a4660Entry *Unk_007a4660(const Unk007a4660Entry *key,
 }
 
 // GLOBAL: LEGOBATMAN 0x02a141a8
-extern i32 g_unk02a141a8;
+i32 g_unk02a141a8;
 // GLOBAL: LEGOBATMAN 0x02a141b0
 extern Unk007a4660Entry g_unk02a141b0[];
 

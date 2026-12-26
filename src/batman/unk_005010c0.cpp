@@ -36,8 +36,8 @@ struct Slot005010c0 {
   i32 v48[3];
 };
 extern f32 g_unk0095fd2c, g_unk0095fd30, g_unk0095fd34;
-extern Slot005010c0 *g_unk009ce750;
-extern int g_unk009ce754;
+Slot005010c0 *g_unk009ce750;
+int g_unk009ce754;
 
 struct World00501100 {
   char pad0[0x140];

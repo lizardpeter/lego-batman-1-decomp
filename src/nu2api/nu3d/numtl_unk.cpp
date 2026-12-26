@@ -1441,7 +1441,7 @@ extern "C" NUMTL *NuMtlCreateBuff3D(i32 count, VARIPTR *buffer,
 }
 
 // FUNCTION: LEGOBATMAN 0x00727ea0
-extern f32 g_unk_009a7284;
+f32 g_unk_009a7284 = 1.0f;
 void SetUnk009a7284(f32 v) { g_unk_009a7284 = v; }
 
 // The parts of a special that NuMtlSpecialSetUV walks.

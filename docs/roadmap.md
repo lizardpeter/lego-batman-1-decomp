@@ -16,8 +16,10 @@
       (`unk_0069c7f0.cpp`): those files saw a definition that is now in another file.
       `VuVec` is still open. It has 14 partial copies, and no one spelling of `+` and `-` matches both
       `players_unk.cpp` (the inline helpers) and `worldmap_unk.cpp` (member by member).
-   3. Define the globals with their original values. Most start as zero. For the others the demo has 94% of
-      the values (`docs/demo.md`); the target's exe is needed for the rest and to confirm them.
+   3. Define the globals with their original values, as `docs/demo.md` says. Under way: about 2,300 are done, the ones
+      with one type and a certain owner. Next: one type for those declared several ways, pointers and structs (their
+      values are names of other things), then the runs no file is known to own. The target's exe is needed for the
+      values the demo lacks and to confirm the others.
    4. Link with the original's libraries, resources and import list, then compare section by section and run it.
       `docs/exe-inventory.md` is upstream's list of what that takes, by section, and `make steam-crt` gets the C runtime
       that Steam's exe has. Until then `make hybrid` runs the game on our code inside a copy of the original exe, which

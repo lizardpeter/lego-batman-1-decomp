@@ -2076,17 +2076,19 @@ extern DynList732a40 **g_unk029f4470;
 extern i32 g_unk029f447c;
 extern u32 g_unk029f4490;
 // GLOBAL: LEGOBATMAN 0x029f44b4
-extern u32 g_unk029f44b4;
+u32 g_unk029f44b4;
 // GLOBAL: LEGOBATMAN 0x029f44b8
 extern u32 g_unk029f44b8;
 // GLOBAL: LEGOBATMAN 0x029f44bc
-extern u8 *g_unk029f44bc;
+u8 *g_unk029f44bc;
+// GLOBAL: LEGOBATMAN 0x029f44c0
+int g_unk029f44c0;
 // GLOBAL: LEGOBATMAN 0x029f44c4
-extern u32 g_unk029f44c4;
+u32 g_unk029f44c4;
 // GLOBAL: LEGOBATMAN 0x029f44c8
-extern u32 g_unk029f44c8;
+u32 g_unk029f44c8;
 // GLOBAL: LEGOBATMAN 0x029f44cc
-extern u8 *g_unk029f44cc;
+u8 *g_unk029f44cc;
 // GLOBAL: LEGOBATMAN 0x029f44d8
 extern Unk6eaf10 *g_unk029f44d8;
 extern DynItem732a40 *g_unk029f44e0;
@@ -2204,12 +2206,12 @@ struct SceneList732d50 {
 extern u32 **g_unk029f3d18;
 extern volatile i32 g_unk00adf6fc;
 // GLOBAL: LEGOBATMAN 0x029f4528
-extern i32 g_unk029f4528;
+i32 g_unk029f4528;
 // GLOBAL: LEGOBATMAN 0x029f452c
 extern int g_unk029f452c;
 // GLOBAL: LEGOBATMAN 0x029f4530
-extern i32 g_unk029f4530;
-extern void *g_unk029f4534[24];
+i32 g_unk029f4530;
+void *g_unk029f4534[24];
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuDisplayListAddRenderScene)
 // FUNCTION: LEGOBATMAN 0x00732d50
@@ -2423,7 +2425,7 @@ struct Unk722300 {
 };
 
 extern void Unk_0058fc70(i32 id);
-extern i32 g_unk029f557c;
+i32 g_unk029f557c;
 extern i32 g_unk009d10c4;
 
 // Stand-in for 0x007213d0 (lives in nulgt_unk.cpp): gives FUN_00733f50 its
@@ -3780,7 +3782,7 @@ extern f32 g_unk029f3d68;
 extern f32 g_unk029f3d6c;
 extern f32 g_unk029f3d70;
 extern "C" NUMTX CameraMtx;
-extern f32 g_unk009a7878[3];
+f32 g_unk009a7878[3] = {0.0f, 1.0f};
 extern i32 g_unk00adf718;
 extern i32 g_unk00adf71c;
 void FUN_006889b0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar);
@@ -5113,7 +5115,11 @@ extern u32 g_unk029f3f74;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 extern u32 g_unk029f3f78;
 // GLOBAL: LEGOBATMAN 0x029f464c
-extern u32 g_unk029f464c;
+u32 g_unk029f464c;
+// GLOBAL: LEGOBATMAN 0x029f4654
+u32 g_unk029f4654;
+// GLOBAL: LEGOBATMAN 0x029f82b0
+f32 g_unk029f82b0[16];
 // GLOBAL: LEGOBATMAN 0x029f3e04
 extern NuPostFilterBase *g_unk029f3e04;
 // GLOBAL: LEGOBATMAN 0x029f3e08
@@ -5289,7 +5295,7 @@ Unk7386c0 *Unk7386c0::FUN_00738b70(unsigned int flags) {
 }
 
 extern f32 g_unk008570a4;
-extern Pool00734d00 g_pool029f5580;
+Pool00734d00 g_pool029f5580;
 
 struct Unk738fb0 {
   u8 pad0[0xc0 - 0x0];
@@ -7912,7 +7918,7 @@ struct Unk73b110Local {
 };
 
 extern i32 g_unk009a7270;
-extern i32 g_unk029f4618;
+i32 g_unk029f4618;
 struct DynLight738df0;
 extern DynLight738df0 *nuspecial_shadow_manager;
 void *FUN_007380a0(void *a, void *b);
@@ -7983,7 +7989,15 @@ struct nudisplay_list_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x029f4614
-extern i32 g_unk029f4614;
+i32 g_unk029f4614;
+// GLOBAL: LEGOBATMAN 0x029f4630
+i32 g_unk029f4630;
+// GLOBAL: LEGOBATMAN 0x029f4634
+i32 g_unk029f4634;
+// GLOBAL: LEGOBATMAN 0x029f463c
+u32 g_unk029f463c;
+// GLOBAL: LEGOBATMAN 0x029f4644
+struct nulst_s *g_unk029f4644;
 
 struct MovieInitBlock;
 void FUN_006eb810(MovieInitBlock *p);

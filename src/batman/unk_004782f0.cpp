@@ -116,11 +116,11 @@ struct Unk4785a0Ent {
   char pad10[0x2c - 0x10];
 };
 extern Unk4785a0Ent g_unk0093d7bc[];
-extern f32 g_unk0093d774;
-extern f32 g_unk0093d778;
-extern f32 g_unk009c61ec;
-extern f32 g_unk009c61f0;
-extern f32 g_unk009c61f4;
+f32 g_unk0093d774 = 2.3f;
+f32 g_unk0093d778 = 2.3f;
+f32 g_unk009c61ec;
+f32 g_unk009c61f0;
+f32 g_unk009c61f4;
 // GLOBAL: LEGOBATMAN 0x00965318
 extern i32 g_unk00965318;
 // GLOBAL: LEGOBATMAN 0x0096531c
@@ -252,8 +252,8 @@ struct Unk478900Obj {
   Unk478900Sel *p134;
   Unk478900Sel *p138;
 };
-extern i32 g_unk0093d784;
-extern f32 g_unk0093d780;
+i32 g_unk0093d784 = 3;
+f32 g_unk0093d780 = 1.5f;
 extern f32 g_unk009c61f4;
 extern f32 g_unk00a95fe0;
 // GLOBAL: LEGOBATMAN 0x00ab056c
@@ -684,13 +684,13 @@ extern i16 g_unk009cd908;
 // GLOBAL: LEGOBATMAN 0x009cd90c
 extern i16 g_unk009cd90c;
 // GLOBAL: LEGOBATMAN 0x009c6204
-extern f32 g_unk009c6204;
+f32 g_unk009c6204;
 // GLOBAL: LEGOBATMAN 0x0093d788
-extern f32 g_unk0093d788;
+f32 g_unk0093d788 = 0.333f;
 // GLOBAL: LEGOBATMAN 0x0093d78c
-extern f32 g_unk0093d78c;
+f32 g_unk0093d78c = 0.7f;
 // GLOBAL: LEGOBATMAN 0x0093d79c
-extern f32 g_unk0093d79c;
+f32 g_unk0093d79c = 1.0f;
 
 int sprintf(char *buf, const char *fmt, ...);
 
@@ -1365,7 +1365,7 @@ extern char *g_unk00acb81c;
 // GLOBAL: LEGOBATMAN 0x009cd764
 extern i16 g_unk009cd764;
 // GLOBAL: LEGOBATMAN 0x0093d7ac
-extern f32 g_unk0093d7ac;
+f32 g_unk0093d7ac = 0.7f;
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                             u8 green, u8 blue, f32 max_width, i32 max_lines,

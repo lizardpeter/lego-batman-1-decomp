@@ -351,7 +351,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00944024
-extern const f32 g_unk00944024;
+f32 g_unk00944024 = 0.25f;
 
 #define S g_unk009cce50[index]
 #define SOBJ ((Unk004f3070Obj *)S.obj)
@@ -465,7 +465,7 @@ extern i32 g_unk009cceb0;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x00944020
-extern f32 g_unk00944020;
+f32 g_unk00944020 = 1.21f;
 // GLOBAL: LEGOBATMAN 0x00960e1c
 extern i32 g_unk00960e1c;
 // GLOBAL: LEGOBATMAN 0x00961b10

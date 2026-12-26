@@ -243,15 +243,15 @@ struct Unk0048d210Obj {
   char pad14c[4];
   char special150[4];
 };
-extern f32 g_unk0093e5b4;
-extern f32 g_unk0093e5bc;
+f32 g_unk0093e5b4 = 1.0f;
+f32 g_unk0093e5bc = 5.0f;
 
 extern WORLDINFO_s *WORLD;
 struct Unk48be60Tbl {
   char pad0[8];
   i32 *ids;
 };
-extern f32 g_unk0093e344;
+f32 g_unk0093e344 = 5.0f;
 
 extern f32 g_unk0096681c, g_unk00966820, g_unk00966830, g_unk0096682c;
 extern f32 g_unk00ad10d8;
@@ -326,7 +326,7 @@ void FUN_0048bf40(void *unused, char *obj) {
   }
 }
 
-extern f32 g_unk0093e5b8;
+f32 g_unk0093e5b8 = 3.0f;
 
 extern f32 g_unk0094381c, g_unk00943820, g_unk00943818, g_unk00851120,
     g_unk009cca80;
@@ -984,8 +984,8 @@ void AddOffsetToVec80(char *obj);
 void PartUpdate_Heart(struct Unk00636080Obj *o);
 void PartCollide_2D(PART_s *part);
 void PartCollide_3D(PART_s *part);
-extern f32 g_unk0093e488;
-extern f32 g_unk0093e4a8;
+f32 g_unk0093e488 = 0.1f;
+f32 g_unk0093e4a8 = 0.0f;
 
 // FUNCTION: LEGOBATMAN 0x0048d480
 void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {

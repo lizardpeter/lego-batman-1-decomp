@@ -301,7 +301,7 @@ extern "C" i32 TerrainPlatId(void);
 i32 PartRayCastPlatId(void) { return TerrainPlatId(); }
 
 // GLOBAL: LEGOBATMAN 0x0095e158
-extern f32 PARTSCALEUPTIME;
+f32 PARTSCALEUPTIME = 0.5f;
 
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x005839c0
@@ -419,7 +419,7 @@ void CastPart(PartX *part, f32 time) {
   part->impact_normal = PartImpactNormalPrivate;
 }
 
-extern i32 g_unk0095e160;
+i32 g_unk0095e160 = 1;
 
 // FUNCTION: LEGOBATMAN 0x00583ef0
 void FUN_00583ef0(i32 v) { g_unk0095e160 = v; }
@@ -432,7 +432,7 @@ void NuPartSetSeed(u32 seed) { partseed = seed; }
 u32 FUN_00583f10(void) { return partseed; }
 
 // GLOBAL: LEGOBATMAN 0x00a3740c
-extern f32 partglobaltime;
+f32 partglobaltime;
 
 // FUNCTION: LEGOBATMAN 0x00583f20
 void FUN_00583f20(void) { partglobaltime = 0.0f; }
@@ -440,7 +440,7 @@ void FUN_00583f20(void) { partglobaltime = 0.0f; }
 extern PART_s *Part;
 extern i32 MAXPARTS;
 
-extern i32 g_unk0095e14c;
+i32 g_unk0095e14c = -1;
 
 // FUNCTION: LEGOBATMAN 0x00583f30
 void PartsClear(void) {
@@ -460,9 +460,9 @@ extern PARTTYPE_s part_types[128];
 // GLOBAL: LEGOBATMAN 0x00a36280
 extern PART_EMIT part_emits[40];
 // GLOBAL: LEGOBATMAN 0x00a37410
-extern i32 g_unk00a37410; // part_types_used
+i32 g_unk00a37410; // part_types_used
 // GLOBAL: LEGOBATMAN 0x00a37414
-extern i32 g_unk00a37414; // part_emits_used
+i32 g_unk00a37414; // part_emits_used
 // GLOBAL: LEGOBATMAN 0x00a37360
 extern i32 g_unk00a37360[8]; // part_page_used
 // GLOBAL: LEGOBATMAN 0x00a29590
@@ -470,9 +470,9 @@ extern i32 g_unk00a29590[8]; // part_page_on
 // GLOBAL: LEGOBATMAN 0x00a361c0
 extern i32 g_unk00a361c0[32]; // part_scene_pageid
 // GLOBAL: LEGOBATMAN 0x00a37380
-extern i32 g_unk00a37380[32]; // part_scene
+i32 g_unk00a37380[32]; // part_scene
 // GLOBAL: LEGOBATMAN 0x00a36278
-extern i32 g_unk00a36278; // part_platimpactcnt
+i32 g_unk00a36278; // part_platimpactcnt
 
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00583f60
@@ -907,7 +907,7 @@ void KillPartsByScene(void *scene) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095e164
-extern i32 edpart_load_particle_page;
+i32 edpart_load_particle_page = -1;
 
 // TCS layout, from saga-pc nu2api/nu3d/nugscn.h
 typedef struct nuvisibilityresult_s {                 // size 0x2c
@@ -1800,8 +1800,8 @@ void AddVariableShotPARTEffect(i32, NUVEC *, f32, f32, NUMTX *);
 
 i32 CreateScaledPARTEffect(i32, f32);
 
-extern i32 g_unk00a37418;
-extern i32 g_unk00a3741c;
+i32 g_unk00a37418;
+i32 g_unk00a3741c;
 
 // FUNCTION: LEGOBATMAN 0x005867a0
 void FUN_005867a0(void) {
@@ -2288,11 +2288,11 @@ i32 rtlDynamicSetPos(i32 id, NUVEC *position);
 void NuMtxLookAtY(NUMTX *m, NUVEC *v);
 
 // GLOBAL: LEGOBATMAN 0x00a37400
-extern i16 g_unk00a37400[4]; // PartPlatformImpactList
+i16 g_unk00a37400[4]; // PartPlatformImpactList
 // GLOBAL: LEGOBATMAN 0x0095e150
-extern f32 g_unk0095e150; // PartCollisionInterval
+f32 g_unk0095e150 = 0.1f; // PartCollisionInterval
 // GLOBAL: LEGOBATMAN 0x0095e154
-extern f32 g_unk0095e154; // PartStopSpeedSquared
+f32 g_unk0095e154 = 0.1f; // PartStopSpeedSquared
 // GLOBAL: LEGOBATMAN 0x0095e160
 extern i32 g_unk0095e160; // PartRaycastsEnabledPrivate
 

@@ -418,6 +418,10 @@ bool NuPostFilterGen::isEnabled() { return enabled; }
 nueffecttex_s g_unk00b10ad8[32];
 // GLOBAL: LEGOBATMAN 0x0299656c
 u8 g_unk0299656c[32];
+// GLOBAL: LEGOBATMAN 0x02996590
+u32 g_unk02996590;
+// GLOBAL: LEGOBATMAN 0x02996598
+void *g_unk02996598;
 // GLOBAL: LEGOBATMAN 0x029dcbb8
 i32 g_unk029dcbb8;
 // GLOBAL: LEGOBATMAN 0x029dcc08
@@ -1056,7 +1060,9 @@ extern NuTexMat16 g_unk029965b0;
 // GLOBAL: LEGOBATMAN 0x00b08080
 extern NuTexMat16 g_unk00b08080;
 // GLOBAL: LEGOBATMAN 0x0299659c
-extern u32 g_unk0299659c;
+u32 g_unk0299659c;
+// GLOBAL: LEGOBATMAN 0x029965ac
+u32 g_unk029965ac;
 
 // FUNCTION: LEGOBATMAN 0x006e56e0
 NuTexMat16 *Unk_006e56e0(void) { return &g_unk00b109d0; }
@@ -1369,7 +1375,7 @@ struct Unk006e5de0State {
   i32 f18;
 };
 // GLOBAL: LEGOBATMAN 0x009a18c8
-extern i32 g_unk009a18c8;
+i32 g_unk009a18c8 = 1;
 // GLOBAL: LEGOBATMAN 0x009a18cc
 extern Unk006e5de0State g_unk009a18cc;
 
@@ -2029,9 +2035,9 @@ extern i32 g_nutex_029dcbe4;
 // GLOBAL: LEGOBATMAN 0x00ad31b8
 extern i32 g_unk00ad31b8;
 // GLOBAL: LEGOBATMAN 0x009a18bc
-extern f32 g_unk009a18bc;
+f32 g_unk009a18bc = 0.26666668f;
 // GLOBAL: LEGOBATMAN 0x009a18c0
-extern f32 g_unk009a18c0;
+f32 g_unk009a18c0 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x029be638
 extern NUVEC4 g_unk029be638[32];
 // GLOBAL: LEGOBATMAN 0x029f3d20
@@ -2240,19 +2246,19 @@ void Unk_InlineUser_006e7020(void **a, void **b, void **c) {
 }
 
 extern NuTexMat16 g_unk029965f8;
-extern NuTexMat16 g_unk02996118;
+NuTexMat16 g_unk02996118;
 extern u32 g_unk00ad3b80;
 extern u32 g_unk00ad3b84;
 extern u32 g_unk00ad3b88;
 extern u32 g_unk00ad3b8c;
 extern u32 g_unk0299659c;
-extern u32 g_unk029965a0;
-extern u32 g_unk029965a4;
-extern u32 g_unk029965a8;
+u32 g_unk029965a0;
+u32 g_unk029965a4;
+u32 g_unk029965a8;
 // GLOBAL: LEGOBATMAN 0x00b09808
 u32 PCDeviceSamplerInvalidation[16][2];
 extern char g_unk00b10a18[];
-extern u8 g_unk02993f74;
+u8 g_unk02993f74;
 extern char g_unk012449d0[];
 
 // FUNCTION: LEGOBATMAN 0x006e7090
@@ -2706,7 +2712,23 @@ i32 NuQFntFindGlyphEnd32(NUTEXBMP *bitmap, i32 count, i32 *x, i32 *y) {
 #endif
 
 // GLOBAL: LEGOBATMAN 0x00b1ba78
-extern i32 g_unk00b1ba78;
+i32 g_unk00b1ba78;
+// GLOBAL: LEGOBATMAN 0x00b1ba7c
+void *g_unkb1ba7c;
+// GLOBAL: LEGOBATMAN 0x00b1bf68
+VARIPTR g_stream_b1bf68;
+// GLOBAL: LEGOBATMAN 0x00b1bf6c
+f32 g_unk00b1bf6c;
+// GLOBAL: LEGOBATMAN 0x02993f78
+u32 g_stream_used_2993f78;
+// GLOBAL: LEGOBATMAN 0x02995e00
+NUMTX clip_test_mtx;
+// GLOBAL: LEGOBATMAN 0x02995e4c
+f32 g_unk02995e4c;
+// GLOBAL: LEGOBATMAN 0x029960d0
+NUMTX RndrStateTransform;
+// GLOBAL: LEGOBATMAN 0x02996110
+i32 g_unk02996110;
 // GLOBAL: LEGOBATMAN 0x029d1070
 extern i32 g_unk029d1070;
 

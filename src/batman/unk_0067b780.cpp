@@ -28,7 +28,7 @@ extern i16 *NuFadeData;
 static i32 NuFadeMaxDataPC;
 
 // GLOBAL: LEGOBATMAN 0x00ad3954
-extern i32 NuFadeObjDataIndex;
+i32 NuFadeObjDataIndex;
 
 // saga-pc nu2api/nu3d/nuobject.h, size 0x40; only `active` has evidence here.
 struct PC_NUFADEGROUP_s {
@@ -49,11 +49,11 @@ static i32 NuFadeMaxGroupsPC;
 struct PC_NUFADEGROUP_s *NuFadeObjGroup = NULL;
 
 // GLOBAL: LEGOBATMAN 0x00ad3958
-extern i32 NuFadeObjDir;
+i32 NuFadeObjDir;
 // GLOBAL: LEGOBATMAN 0x00ad395c
-extern i32 NuFadeObjDir2;
+i32 NuFadeObjDir2;
 // GLOBAL: LEGOBATMAN 0x00ad3950
-extern i32 NuFadeObjWave;
+i32 NuFadeObjWave;
 
 extern "C" struct TERRSET *TerrainGetCur(void);
 extern "C" void TerrainSetCur(void *terrain);
@@ -86,9 +86,9 @@ void NuFadeObjInit(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad3960
-extern i32 g_unk00ad3960;
+i32 g_unk00ad3960;
 // GLOBAL: LEGOBATMAN 0x00ad3964
-extern i32 g_unk00ad3964;
+i32 g_unk00ad3964;
 
 // FUNCTION: LEGOBATMAN 0x0067b860
 void FUN_0067b860(i32 a, i32 b) {

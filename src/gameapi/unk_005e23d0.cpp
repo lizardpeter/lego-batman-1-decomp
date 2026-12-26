@@ -75,7 +75,7 @@ extern i16 ClimbAlt;
 extern i16 ClimbOverride;
 
 // GLOBAL: LEGOBATMAN 0x0096171c
-extern f32 g_unk0096171c;
+f32 g_unk0096171c = 0.02f;
 
 struct LedgeObj_s {
   char pad0[0x5c];
@@ -214,7 +214,7 @@ extern i16 g_unk00961900;
 // GLOBAL: LEGOBATMAN 0x00961904
 extern i16 g_unk00961904;
 // GLOBAL: LEGOBATMAN 0x00961718
-extern i32 g_unk00961718;
+i32 g_unk00961718 = 1;
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern u32 g_unk0095f728;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -652,11 +652,11 @@ extern i32 g_unk00960494;
 // GLOBAL: LEGOBATMAN 0x00ac74f4
 extern i32 (*g_unk00ac74f4)(char *);
 // GLOBAL: LEGOBATMAN 0x00961724
-extern f32 g_unk00961724;
+f32 g_unk00961724 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00961728
-extern f32 g_unk00961728;
+f32 g_unk00961728 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0096172c
-extern f32 g_unk0096172c;
+f32 g_unk0096172c = 0.4f;
 
 // FUNCTION: LEGOBATMAN 0x005e3410
 void FUN_005e3410(Unk5e30f0World *w) {
@@ -851,7 +851,7 @@ extern i16 g_unk00961914;
 // GLOBAL: LEGOBATMAN 0x00961918
 extern i16 g_unk00961918;
 // GLOBAL: LEGOBATMAN 0x00961720
-extern f32 g_unk00961720;
+f32 g_unk00961720 = 0.1f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 g_unk00a95fe0;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -1428,7 +1428,7 @@ struct ClimbType_s {
   u8 pad4[0x1c - 4];
 };
 extern ClimbType_s ClimbTypes[32];
-extern i32 g_unk00961730;
+i32 g_unk00961730 = 8;
 extern nuvec_s ShadNorm;
 
 // FUNCTION: LEGOBATMAN 0x005e49d0

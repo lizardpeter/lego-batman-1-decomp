@@ -148,7 +148,7 @@ void Unk_InlineUser_00709010(i32 file, i32 *value) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a2358
-extern i32 g_unk009a2358;
+i32 g_unk009a2358 = 30;
 // GLOBAL: LEGOBATMAN 0x009a2360
 extern char g_unk009a2360[];
 // GLOBAL: LEGOBATMAN 0x029f3ea0
@@ -185,13 +185,13 @@ i32 g_unk029f3eb8;
 // GLOBAL: LEGOBATMAN 0x029f3e9c
 i32 g_unk029f3e9c;
 // GLOBAL: LEGOBATMAN 0x009a2350
-extern i32 g_unk009a2350;
+i32 g_unk009a2350 = 720;
 // GLOBAL: LEGOBATMAN 0x009a2354
-extern i32 g_unk009a2354;
+i32 g_unk009a2354 = 480;
 // GLOBAL: LEGOBATMAN 0x009a235c
-extern i32 g_unk009a235c;
+i32 g_unk009a235c = 1;
 // GLOBAL: LEGOBATMAN 0x009a234c
-extern u32 g_unk009a234c;
+u32 g_unk009a234c = 1200;
 // GLOBAL: LEGOBATMAN 0x029e3ad0
 static i32 g_unk029e3ad0;
 // GLOBAL: LEGOBATMAN 0x029df928

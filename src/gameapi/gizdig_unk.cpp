@@ -145,11 +145,11 @@ struct GIZDIGSYS_s {
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x009656e0
-extern i32 GizDigSFX_load_version;
+i32 GizDigSFX_load_version = 99999;
 // GLOBAL: LEGOBATMAN 0x00aced24
-extern WORLDINFO_s *GizDigSFX_worldinfo;
+WORLDINFO_s *GizDigSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00aced20
-extern GIZDIG_s *GizDigSFX_dig;
+GIZDIG_s *GizDigSFX_dig;
 // GLOBAL: LEGOBATMAN 0x009656e4
 extern NUFPCOMJMP GizDigSFX_ConfigKeywords[];
 
@@ -662,9 +662,9 @@ extern i32 g_unk0096663c;
 // GLOBAL: LEGOBATMAN 0x00966640
 extern i32 g_unk00966640;
 // GLOBAL: LEGOBATMAN 0x009657c0
-extern f32 g_unk009657c0;
+f32 g_unk009657c0 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x009657c4
-extern f32 g_unk009657c4;
+f32 g_unk009657c4 = 25.0f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 g_unk00a95fe0;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -1162,7 +1162,7 @@ struct DigObjView {
 };
 i32 Player_HasFastDig(GameObject_s *object);
 i32 Player_HasFastMech(GameObject_s *object);
-extern f32 g_unk00aced18;
+f32 g_unk00aced18;
 
 struct Unk63c870Tbl {
   char pad0[0xc];
@@ -1299,7 +1299,7 @@ struct Unk63ca10Obj {
 };
 
 // GLOBAL: LEGOBATMAN 0x00965710
-extern nuvec_s g_unk00965710;
+nuvec_s g_unk00965710 = {0.1f, 0.0f, 0.2f};
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0095f624
@@ -1307,9 +1307,11 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 g_unk00a95fe0;
 // GLOBAL: LEGOBATMAN 0x0096570c
-extern f32 g_unk0096570c;
+f32 g_unk0096570c = 1.5f;
 // GLOBAL: LEGOBATMAN 0x009656d4
-extern f32 g_unk009656d4;
+f32 g_unk009656d4 = 2.0f;
+// GLOBAL: LEGOBATMAN 0x009656d8
+i32 g_unk009656d8 = -1;
 // GLOBAL: LEGOBATMAN 0x00966638
 extern i32 g_unk00966638;
 // GLOBAL: LEGOBATMAN 0x009622f4

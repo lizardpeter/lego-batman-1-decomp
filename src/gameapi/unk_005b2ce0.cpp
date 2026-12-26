@@ -162,7 +162,7 @@ extern char Spinner_OutputNameBuf[];
 char *NuIToA(i32 value, char *buffer, i32 radix);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
-extern nuhspecial_s g_unk00ab05ac;
+nuhspecial_s g_unk00ab05ac;
 extern nuhspecial_s thingsSceneBase;
 
 struct Unk5b2ff0Obj {

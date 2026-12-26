@@ -103,13 +103,17 @@ extern GMemPool *g_unk00ad7584_6c9ca0;
 void Unk_006c9080(GMemPool *alloc) { g_unk00ad7584_6c9ca0 = alloc; }
 
 // GLOBAL: LEGOBATMAN 0x00ad7520
-extern i32 g_unk00ad7520;
+i32 g_unk00ad7520;
 // GLOBAL: LEGOBATMAN 0x00ad7504
-extern i32 g_unk00ad7504;
+i32 g_unk00ad7504;
+// GLOBAL: LEGOBATMAN 0x00ad7508
+void *g_Defrag_ad7508;
 // GLOBAL: LEGOBATMAN 0x00ad750c
-extern i32 g_unk00ad750c;
+i32 g_unk00ad750c;
+// GLOBAL: LEGOBATMAN 0x00ad7510
+nuvec_s g_unk00ad7510;
 // GLOBAL: LEGOBATMAN 0x00ad74fc
-extern i32 g_unk00ad74fc;
+i32 g_unk00ad74fc;
 
 // FUNCTION: LEGOBATMAN 0x006c9090
 void Unk_006c9090(i32 a, i32 b, i32 c, i32 d) {

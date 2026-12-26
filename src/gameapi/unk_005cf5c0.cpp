@@ -732,7 +732,7 @@ extern u32 g_unk0095f72c;
 // GLOBAL: LEGOBATMAN 0x00960474
 extern i32 g_unk00960474;
 // GLOBAL: LEGOBATMAN 0x00960bdc
-extern f32 g_unk00960bdc;
+f32 g_unk00960bdc = 3.0f;
 // GLOBAL: LEGOBATMAN 0x009619bc
 extern i16 g_unk009619bc;
 u64 Cheats_CheckFlags(u64 flags);
@@ -871,8 +871,8 @@ struct ClimbTypeEnt {
 };
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern ClimbTypeEnt ClimbTypes[];
-extern f32 g_unk00960bc8;
-extern f32 g_unk00960bcc;
+f32 g_unk00960bc8 = 1.0f;
+f32 g_unk00960bcc = 0.3f;
 // GLOBAL: LEGOBATMAN 0x00961a40
 extern i16 g_unk00961a40;
 void FUN_005cf890(char *obj, f32 a, i32 b);
@@ -1150,13 +1150,15 @@ extern i16 g_unk009619d8;
 // GLOBAL: LEGOBATMAN 0x009619dc
 extern i16 g_unk009619dc;
 // GLOBAL: LEGOBATMAN 0x00abe2c4
-extern f32 g_unk00abe2c4;
+f32 g_unk00abe2c4;
 // GLOBAL: LEGOBATMAN 0x00abe2c8
-extern i32 g_unk00abe2c8;
+i32 g_unk00abe2c8;
+// GLOBAL: LEGOBATMAN 0x00abe2cc
+i32 g_unk00abe2cc;
 // GLOBAL: LEGOBATMAN 0x00abe2d0
-extern i32 g_unk00abe2d0;
+i32 g_unk00abe2d0;
 // GLOBAL: LEGOBATMAN 0x00abe2d4
-extern i32 g_unk00abe2d4;
+i32 g_unk00abe2d4;
 // GLOBAL: LEGOBATMAN 0x00abe2d8
 extern i32 (*g_unk00abe2d8)(GameObject_s *);
 // GLOBAL: LEGOBATMAN 0x00abe2dc

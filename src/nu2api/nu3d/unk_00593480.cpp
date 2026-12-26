@@ -67,9 +67,9 @@ struct Unk593ff0 {
   Unk5936Slot *buf;      // 0x8
   Unk5936Stream *stream; // 0xc
 };
-extern NUMTL *g_unk00a94000;
+NUMTL *g_unk00a94000;
 // GLOBAL: LEGOBATMAN 0x00a94004
-extern Unk593ff0 g_unk00a94004[2];
+Unk593ff0 g_unk00a94004[2];
 
 // FUNCTION: LEGOBATMAN 0x005934c0
 void FUN_005934c0(void) {

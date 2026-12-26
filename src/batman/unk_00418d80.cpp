@@ -357,7 +357,7 @@ struct Unk4198e0Player {
 };
 extern Unk4198e0Player *Player[2];
 extern i32 LookAtBoth;
-extern i32 g_unk009c5830;
+i32 g_unk009c5830;
 
 // FUNCTION: LEGOBATMAN 0x004198e0
 static void FUN_004198e0(i32 arg, Unk4198e0Vec *out) {
@@ -815,7 +815,7 @@ extern f32 g_unk00936158;
 // GLOBAL: LEGOBATMAN 0x0093615c
 extern f32 g_unk0093615c;
 // GLOBAL: LEGOBATMAN 0x00936160
-extern i32 movegamecamera_forcesock;
+i32 movegamecamera_forcesock = -1;
 // GLOBAL: LEGOBATMAN 0x00936164
 extern f32 g_unk00936164;
 // GLOBAL: LEGOBATMAN 0x0095f724
@@ -845,7 +845,9 @@ extern numtx_s numtx_identity;
 // GLOBAL: LEGOBATMAN 0x009a6ecc
 extern f32 g_unk009a6ecc;
 // GLOBAL: LEGOBATMAN 0x009c57e8
-extern numtx_s g_unk009c57e8;
+numtx_s g_unk009c57e8;
+// GLOBAL: LEGOBATMAN 0x009c582c
+i32 g_unk009c582c;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x009c59cc

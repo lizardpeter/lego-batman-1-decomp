@@ -168,14 +168,16 @@ void Unk_InlineUser_00588f40(const NUVEC *direction, const NUVEC4 *intensity) {
 
 // GLOBAL: LEGOBATMAN 0x0095e230
 int g_unk_0095e230 = 1;
+// GLOBAL: LEGOBATMAN 0x0095e228
+f32 g_unk0095e228 = 2.0f;
 
 struct nulsthdr_s;
 struct nulnkhdr_s;
 
 // GLOBAL: LEGOBATMAN 0x00a37468
-extern struct nulsthdr_s *rtl_dynamic_pool;
+struct nulsthdr_s *rtl_dynamic_pool;
 // GLOBAL: LEGOBATMAN 0x00a3746c
-extern int rtl_dynamic_max;
+int rtl_dynamic_max;
 // GLOBAL: LEGOBATMAN 0x00a37470
 static int rtl_dynamic_cnt = 0;
 
@@ -1738,7 +1740,7 @@ static NUVEC g_unk0095e23c = {0.1f, 0.1f, 0.1f};
 void rtlSetShadowFlickerScale(NUVEC *scale) { g_unk0095e23c = *scale; }
 
 // GLOBAL: LEGOBATMAN 0x0095e238
-extern f32 g_unk0095e238;
+f32 g_unk0095e238 = 2.0f;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp
@@ -1877,7 +1879,7 @@ void FUN_0058ba30(RTL_SET *set, VARIPTR *buffer, void *buffer_end) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095e234
-extern i32 g_unk0095e234;
+i32 g_unk0095e234 = 7;
 // GLOBAL: LEGOBATMAN 0x00851084
 extern const f32 g_unk00851084;
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
@@ -2010,7 +2012,7 @@ extern "C" void rtlResetEx(char *o, i32 flag) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a3747c
-extern i32 g_unk00a3747c;
+i32 g_unk00a3747c;
 
 // FUNCTION: LEGOBATMAN 0x0058c0f0
 void Unk_0058c0f0(char *o) { rtlResetEx(o, 0); }
@@ -2476,9 +2478,9 @@ void Unk_0058cbc0(char *p, f32 v) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a3748c
-extern i32 g_unk00a3748c; // point and spot tables in use
+i32 g_unk00a3748c; // point and spot tables in use
 // GLOBAL: LEGOBATMAN 0x0095e2e8
-extern f32 rtlwob;
+f32 rtlwob = 0.05f;
 
 // FUNCTION: LEGOBATMAN 0x0058cbe0
 void Unk_0058cbe0(i32 v) { g_unk00a3748c = v; }
@@ -2825,7 +2827,7 @@ static void FUN_0058cc00(RTL_SET *set, RTL_DATA *data, NUVEC *position,
   }
 }
 
-extern f32 g_unk00a37484;
+f32 g_unk00a37484;
 f32 NuRandFloat(void);
 
 // from saga-pc gameapi/rtl.cpp (rtlCalcShadow)
@@ -3052,7 +3054,7 @@ static void RtlApplyModifiersToSinglePrivate(RTL_LIGHT *light) {
 }
 
 extern f32 g_unk00a37484;
-extern i32 rtl_light_mask;
+i32 rtl_light_mask;
 struct RtlUpdItem {
   char pad0[0x18];
   f32 f18[3];
@@ -3607,7 +3609,7 @@ void EdRefRTL::GetMemberData(void *object, i32 requested_type, void *data,
   }
 }
 
-extern f32 g_unk0095e224;
+f32 g_unk0095e224 = 0.25f;
 
 struct Unk58f250V4 {
   f32 x, y, z, w;

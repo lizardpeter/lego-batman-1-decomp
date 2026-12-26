@@ -90,7 +90,7 @@ extern u8 g_unk00aca830;
 // GLOBAL: LEGOBATMAN 0x00aca850
 extern f32 g_unk00aca850;
 // GLOBAL: LEGOBATMAN 0x00acad78
-extern i32 g_unk00acad78;
+i32 g_unk00acad78;
 
 // GLOBAL: LEGOBATMAN 0x009c59d0
 extern u8 *g_unk009c59d0; // the current character settings (0x78 bytes)
@@ -100,7 +100,7 @@ extern u8 *g_unk00acad30; // the settings as last saved
 // GLOBAL: LEGOBATMAN 0x00ab0950
 extern i32 g_unk00ab0950;
 // GLOBAL: LEGOBATMAN 0x00acad64
-extern i32 g_unk00acad64;
+i32 g_unk00acad64;
 
 struct WORLDINFO_s;
 class Customiser {
@@ -121,7 +121,7 @@ extern u32 g_unk00acaf88;
 extern u32 g_unk00acaf8c;
 extern u32 g_unk00acaf90;
 
-extern i32 g_unk00acacf4;
+i32 g_unk00acacf4;
 
 // FUNCTION: LEGOBATMAN 0x0060fb00
 static void CustomiserEulerToMtxUnk(f32 *m, i32 *angles) {
@@ -273,7 +273,7 @@ i32 Customiser_BothPlayersActive(void) {
          Player[1] != NULL && (Player[1]->flags_1fc & 0x80) != 0;
 }
 
-extern i32 g_unk00963504;
+i32 g_unk00963504 = -1;
 
 // FUNCTION: LEGOBATMAN 0x0060fec0
 i32 Unk_0060fec0(void) { return g_unk00963504; }
@@ -287,7 +287,7 @@ void Unk_0060fee0(i32 flags) { g_unk00acacf4 &= ~flags; }
 // FUNCTION: LEGOBATMAN 0x0060fef0
 i32 Customiser_GetUnk00acacf4(void) { return g_unk00acacf4; }
 
-extern i32 g_unk00963594;
+i32 g_unk00963594 = 1;
 
 // FUNCTION: LEGOBATMAN 0x0060ff00
 void Unk_0060ff00(i32 v) { g_unk00963594 = v; }
@@ -419,7 +419,7 @@ struct CustomiserModel {
 extern CustomiserChars *g_unk00acad34;
 
 extern i32 g_unk009c5874;
-extern i32 g_unk00963508;
+i32 g_unk00963508 = -1;
 struct CustomiserOwnerView {
   char pad0[0x2b08];
   i32 *table;
@@ -581,7 +581,7 @@ struct Customiser00610360 {
 extern CustomSet00963510 g_unk00963510[11];
 extern i32 g_unk00963504;
 extern i32 g_unk00963508;
-extern i32 g_unk0096350c;
+i32 g_unk0096350c = -1;
 struct CustomiserInternal {
   void MenuDrawNames();
   i32 FindSetFromName(char *name);
@@ -1124,7 +1124,7 @@ struct World006111a0 {
 };
 
 // GLOBAL: LEGOBATMAN 0x00acacf0
-extern i32 g_unk00acacf0;
+i32 g_unk00acacf0;
 // GLOBAL: LEGOBATMAN 0x00963594
 extern i32 g_unk00963594;
 // GLOBAL: LEGOBATMAN 0x00acaf80
@@ -1515,7 +1515,7 @@ extern i32 g_unk00acaea0[6];
 extern f32 g_unk00acacc8[];
 extern f32 g_unk00aca960[];
 extern f32 g_unk00acaca0[];
-extern f32 g_unk00acad58;
+f32 g_unk00acad58;
 extern void *g_unk00a958ac;
 extern CData006118e0 *g_unk00acb81c;
 
@@ -1618,7 +1618,7 @@ extern u8 HubMissionActive0;
 // GLOBAL: LEGOBATMAN 0x00a96020
 extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00acadac
-extern i32 g_unk00acadac;
+i32 g_unk00acadac;
 f32 NuFmod(f32 a, f32 b);
 
 // FUNCTION: LEGOBATMAN 0x00611d20
@@ -2299,7 +2299,7 @@ extern Hold00612dd0 g_unk00acae30[2];
 // GLOBAL: LEGOBATMAN 0x00acaee4
 extern Near00612dd0 g_unk00acaee4[2];
 // GLOBAL: LEGOBATMAN 0x00acadf8
-extern i32 g_unk00acadf8[2];
+i32 g_unk00acadf8[2];
 extern "C" f32 NuFsqrt(f32 f);
 
 // FUNCTION: LEGOBATMAN 0x00612dd0
@@ -2401,9 +2401,9 @@ extern u16 g_unk0096195c;
 // GLOBAL: LEGOBATMAN 0x00963504
 extern i32 g_unk00963504;
 // GLOBAL: LEGOBATMAN 0x009635a0
-extern f32 g_unk009635a0[3];
+f32 g_unk009635a0[3] = {1.0f};
 // GLOBAL: LEGOBATMAN 0x009635b0
-extern f32 g_unk009635b0[3];
+f32 g_unk009635b0[3] = {0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009635c0
 extern f32 g_unk009635c0[3];
 i32 Unk_JumpSlotFromId(i32 id, i32 *next_out);
@@ -2653,11 +2653,11 @@ extern f32 g_unk00acaef0[];
 // GLOBAL: LEGOBATMAN 0x00acaf10
 extern i32 g_unk00acaf10[];
 // GLOBAL: LEGOBATMAN 0x00acafa4
-extern i32 g_unk00acafa4;
+i32 g_unk00acafa4;
 // GLOBAL: LEGOBATMAN 0x00963640
-extern i32 g_unk00963640;
+i32 g_unk00963640 = -5000;
 // GLOBAL: LEGOBATMAN 0x00963644
-extern i32 g_unk00963644;
+i32 g_unk00963644 = -9000;
 // GLOBAL: LEGOBATMAN 0x00a95ff0
 extern f32 g_unk00a95ff0;
 

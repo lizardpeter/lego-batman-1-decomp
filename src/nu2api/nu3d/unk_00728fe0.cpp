@@ -45,7 +45,7 @@ extern void *g_nutex_029dcbf0;
 // GLOBAL: LEGOBATMAN 0x009a22e0
 extern f32 g_unk009a22e0;
 // GLOBAL: LEGOBATMAN 0x009a779c
-extern f32 g_unk009a779c;
+f32 g_unk009a779c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x029f3e2c
 extern nushaderprogram_s *g_unk029f3e2c;
 
@@ -137,7 +137,7 @@ struct NuProxyAttachment {
 };
 
 // GLOBAL: LEGOBATMAN 0x009a77a0
-extern f32 g_unk009a77a0;
+f32 g_unk009a77a0 = 0.5f;
 
 // RTTI vtable 0x8982bc; fields as in src/nu2api/nu3d/numainfilter_gen_unk.cpp.
 struct NuPostFilterGen {

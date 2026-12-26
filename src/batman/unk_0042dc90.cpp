@@ -994,9 +994,9 @@ extern u8 g_unk00936c58[2];
 // GLOBAL: LEGOBATMAN 0x00936c5c
 extern i16 g_unk00936c5c[2];
 // GLOBAL: LEGOBATMAN 0x00936b7c
-extern i8 g_unk00936b7c;
+i8 g_unk00936b7c = -1;
 // GLOBAL: LEGOBATMAN 0x00936b7d
-extern i8 g_unk00936b7d;
+i8 g_unk00936b7d = -1;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00aca574

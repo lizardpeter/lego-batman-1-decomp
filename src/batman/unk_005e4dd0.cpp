@@ -491,7 +491,7 @@ extern i32 g_unk00960474;
 // GLOBAL: LEGOBATMAN 0x0096058c
 extern i32 g_unk0096058c;
 // GLOBAL: LEGOBATMAN 0x00ac74fc
-extern u16 g_unk00ac74fc;
+u16 g_unk00ac74fc;
 
 // FUNCTION: LEGOBATMAN 0x005e5850
 void FUN_005e5850(GameObject_s *obj_, WORLDINFO_s *world) {
@@ -1442,8 +1442,8 @@ struct Unk005e7ab0Entry {
   short a;
   unsigned short b;
 };
-extern Unk005e7ab0Entry *g_unk00ac7580;
-extern int g_unk00ac7584;
+Unk005e7ab0Entry *g_unk00ac7580;
+int g_unk00ac7584;
 
 struct Unk5e7900Obj {
   char pad0[8];

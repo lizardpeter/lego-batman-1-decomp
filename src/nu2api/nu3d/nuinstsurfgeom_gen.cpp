@@ -28,13 +28,13 @@ void Unk_00709d60(Unk6f9060Obj *obj) { FUN_006f9060(obj); }
 
 // The four accessors and Initialise occur in this order on the Mac.
 // GLOBAL: LEGOBATMAN 0x009a2460
-extern i32 g_unk009a2460;
+i32 g_unk009a2460 = 1;
 // GLOBAL: LEGOBATMAN 0x009a246c
-extern i32 g_unk009a246c;
+i32 g_unk009a246c = 1;
 // GLOBAL: LEGOBATMAN 0x009a2470
-extern i32 g_unk009a2470;
+i32 g_unk009a2470 = 1;
 // GLOBAL: LEGOBATMAN 0x009a2474
-extern i32 g_unk009a2474;
+i32 g_unk009a2474 = 1;
 // GLOBAL: LEGOBATMAN 0x009a2478
 extern i32 g_unk009a2478;
 

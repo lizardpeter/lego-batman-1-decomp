@@ -19,6 +19,7 @@ from new import ANNOT  # noqa: E402
 
 FUNCTIONS = ROOT / "analysis/LEGOBatman/functions.tsv"
 GAP = ROOT / "analysis/LEGOBatman/link-gap.tsv"
+VALUES = ROOT / "analysis/LEGOBatman/values.tsv"
 STATUS = ROOT / "STATUS.md"
 ADDRESS = re.compile(r"(?<![0-9A-Za-z])[A-Za-z_]*?_?(?:0x)?00[4-7][0-9a-f]{5}", re.I)
 
@@ -94,6 +95,13 @@ def status(rows):
     if GAP.exists():
         gap = [l.split("\t") for l in GAP.read_text().splitlines()[1:]]
         n = Counter(kind for _, kind in gap)
+        if VALUES.exists():
+            told = Counter(l.split("\t")[4] for l in VALUES.read_text().splitlines()[1:])
+            starts = [f"Starting values that `src/` gives without the target's exe to compare them with: "
+                      f"{told.total():,}. {told['demo']:,} are the demo's alone and {told['partly']:,} partly confirmed "
+                      "([list](analysis/LEGOBatman/values.tsv), `docs/demo.md`)."]
+        else:
+            starts = []
         out += ["", "### Before it links", "",
                 f"A link of the objects from `src/` leaves {len(gap):,} symbols undefined "
                 "([list](analysis/LEGOBatman/link-gap.tsv), `tools/link_gap.py`):", "",
@@ -103,7 +111,7 @@ def status(rows):
                 f"| function | {n['function']:,} | point the caller at the function's name in `src/`, or write it |",
                 f"| import | {n['import']:,} | declare it as the library does, or add the import library |", "",
                 "The same variable or function under two declarations is two symbols here, so the number of things to "
-                "fix is lower."]
+                "fix is lower.", "", *starts]
     area = defaultdict(lambda: [0, 0, 0])
     for r in code:
         parts = r[6].split("/")

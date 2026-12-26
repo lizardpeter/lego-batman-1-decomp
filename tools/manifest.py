@@ -67,6 +67,7 @@ CONSTS = SYMBOLS / "consts.tsv"
 MANIFEST_GOG = SYMBOLS / "manifest-gog.tsv"  # the rows GOG's exe has differently
 CONSTS_GOG = SYMBOLS / "consts-gog.tsv"      # likewise; hash "-": Steam has one, GOG none
 DATA = {"steam": SYMBOLS / "recorded.tsv", "gog": SYMBOLS / "recorded-gog.tsv"}
+VALUES = ROOT / "analysis/LEGOBatman/values.tsv"  # variables defined since the last run with the exe: tools/variables.py
 PAD = (0xCC, 0x90)
 STRMAX = 0x1000       # longest string or constant run hashed in consts.tsv
 MAXLEN = 0x8000       # longest region considered for a strong start
@@ -513,7 +514,7 @@ class Recorded:
     """The original as the files under tools/symbols/ record it (reloccheck.Exe's
     counterpart for runs without the exe)."""
 
-    unread = "don't match what tools/symbols/recorded.tsv records (a new or resized variable needs `make refresh`)"
+    unread = "don't match what tools/symbols/recorded.tsv records (a new or resized variable needs `make refresh`, or tools/variables.py)"
 
     def __init__(self, man, version):
         self.man = man
@@ -546,6 +547,13 @@ class Recorded:
                 {"z": self.zeros, "g": self.padding}[kind].append((a, int(rest[0], 16)))
         self.zeros.sort()
         self.padding.sort()
+        self.later = set()  # what recorded.tsv has no value for and tools/variables.py does
+        for line in VALUES.read_text().splitlines()[1:] if VALUES.exists() else ():
+            a, size, h, ptrs = line.split("\t")[:4]
+            key = int(a, 16), int(size, 16)
+            if key not in self.vars:
+                self.later.add(key)
+                self.vars[key] = h, parse_pairs(ptrs)
 
     def original(self, va, size, ours, slots):
         """The original's bytes at va if they can be told: zeros where it has

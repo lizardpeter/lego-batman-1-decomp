@@ -67,16 +67,16 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961104
 extern i32 blowup_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x00943b04
-extern f32 g_unk00943b04; // radio play time
+f32 g_unk00943b04 = 20.0f; // radio play time
 
 numtx_s *NuSpecialGetInstanceMtx(NUHSPECIAL *sp);
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00943b08
-extern f32 g_unk00943b08; // radio pulse period
+f32 g_unk00943b08 = 0.5f; // radio pulse period
 // GLOBAL: LEGOBATMAN 0x00943b0c
-extern f32 g_unk00943b0c; // radio pulse scale
+f32 g_unk00943b0c = 0.1f; // radio pulse scale
 
 // TCS layout, from saga-pc legoapi/audio/radio.h
 typedef struct RADIO_ENTRY {  // size 0x14

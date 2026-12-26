@@ -23,18 +23,18 @@ void Unk_InlineUser_0067c070(f32 *v, f32 a, i32 i) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad3988
-extern i32 g_nuWindArg;
+i32 g_nuWindArg;
 // GLOBAL: LEGOBATMAN 0x00ad398c
-extern i32 g_nuWindCount;
+i32 g_nuWindCount;
 // GLOBAL: LEGOBATMAN 0x00ad3990
-extern u8 *g_nuWindBuf;
+u8 *g_nuWindBuf;
 
 // GLOBAL: LEGOBATMAN 0x00ad397c
-extern i32 g_nuWindState0;
+i32 g_nuWindState0;
 // GLOBAL: LEGOBATMAN 0x00ad3980
-extern i32 g_nuWindState1;
+i32 g_nuWindState1;
 // GLOBAL: LEGOBATMAN 0x00ad3984
-extern i32 g_nuWindState2;
+i32 g_nuWindState2;
 
 // FUNCTION: LEGOBATMAN 0x0067c140
 void NuWindInit(void) {

@@ -41,13 +41,13 @@ struct Unk0069cb00Water {
 };
 
 // GLOBAL: LEGOBATMAN 0x0099dad0
-extern f32 g_unk0099dad0;
+f32 g_unk0099dad0 = 4.0f;
 // GLOBAL: LEGOBATMAN 0x0099dad4
-extern f32 g_unk0099dad4;
+f32 g_unk0099dad4 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x0099dad8
-extern i32 g_unk0099dad8;
+i32 g_unk0099dad8 = -1;
 // GLOBAL: LEGOBATMAN 0x0099da20
-extern f32 g_unk0099da20;
+f32 g_unk0099da20 = 0.26666668f;
 // GLOBAL: LEGOBATMAN 0x00ad4240
 extern Unk0069cb00Material *g_unk00ad4240;
 

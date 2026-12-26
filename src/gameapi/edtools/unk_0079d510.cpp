@@ -32,9 +32,9 @@ extern EdType *g_unk009a9308;
 // GLOBAL: LEGOBATMAN 0x009a9328
 extern i32 g_unk009a9328;
 // GLOBAL: LEGOBATMAN 0x02a125fc
-extern i32 g_unk02a125fc; // a type id accepted for g_unk02a12600 (saga: VuVec)
+i32 g_unk02a125fc; // a type id accepted for g_unk02a12600 (saga: VuVec)
 // GLOBAL: LEGOBATMAN 0x02a12600
-extern i32 g_unk02a12600; // saga: EdType_NuVec
+i32 g_unk02a12600; // saga: EdType_NuVec
 
 static inline EdType *GetType(i32 id) {
   if (id >= 0 && id < g_unk009a9328)
@@ -191,13 +191,13 @@ extern i32 g_unk02a125e4;
 // GLOBAL: LEGOBATMAN 0x02a125e8
 extern i32 g_unk02a125e8;
 // GLOBAL: LEGOBATMAN 0x02a125ec
-extern i32 g_unk02a125ec;
+i32 g_unk02a125ec;
 // GLOBAL: LEGOBATMAN 0x02a125f0
-extern i32 g_unk02a125f0;
+i32 g_unk02a125f0;
 // GLOBAL: LEGOBATMAN 0x02a125f4
-extern i32 g_unk02a125f4;
+i32 g_unk02a125f4;
 // GLOBAL: LEGOBATMAN 0x02a125f8
-extern i32 g_unk02a125f8;
+i32 g_unk02a125f8;
 // GLOBAL: LEGOBATMAN 0x02a12604
 extern i32 g_unk02a12604;
 

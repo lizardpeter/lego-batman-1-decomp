@@ -854,7 +854,7 @@ extern nuvec_s g_unk0095fd20;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00961108
-extern i32 g_unk00961108;
+i32 g_unk00961108 = 60;
 // GLOBAL: LEGOBATMAN 0x0095e070
 extern AddPartParams Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00961220
@@ -1459,7 +1459,7 @@ static u8 *g_unk00ac7398;
 // GLOBAL: LEGOBATMAN 0x00ac739c
 extern GIZMOBLOWUPTYPE_s *g_unk00ac739c;
 // GLOBAL: LEGOBATMAN 0x00ac73a0
-extern GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
+GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
 // GLOBAL: LEGOBATMAN 0x00960e1c
 extern i32 g_unk00960e1c;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -1473,7 +1473,7 @@ extern i32 g_unk00966628;
 // GLOBAL: LEGOBATMAN 0x0096662c
 extern i32 g_unk0096662c;
 // GLOBAL: LEGOBATMAN 0x00961224
-extern f32 g_unk00961224;
+f32 g_unk00961224 = 10.0f;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00960c94
@@ -1739,11 +1739,11 @@ typedef struct BlowupOpponentObj_s {
 struct BlowupTarget_s;
 
 // GLOBAL: LEGOBATMAN 0x00ac7380
-extern i32 g_unk00ac7380;
+i32 g_unk00ac7380;
 // GLOBAL: LEGOBATMAN 0x00ac7384
-extern f32 g_unk00ac7384;
+f32 g_unk00ac7384;
 // GLOBAL: LEGOBATMAN 0x00ac7390
-extern i32 g_unk00ac7390;
+i32 g_unk00ac7390;
 // GLOBAL: LEGOBATMAN 0x009618e0
 extern i16 g_unk009618e0;
 
@@ -2951,7 +2951,7 @@ void Hint_SetComplete(i32 id);
 void GameCam_HitJudder(void);
 
 // GLOBAL: LEGOBATMAN 0x0096110c
-extern i32 g_unk0096110c;
+i32 g_unk0096110c = 1;
 // GLOBAL: LEGOBATMAN 0x00ac73b4
 extern i32 g_unk00ac73b4;
 // GLOBAL: LEGOBATMAN 0x00960e30
@@ -3394,7 +3394,7 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt);
 i32 gizmoblowup_Load(void *world_ptr, void *unused);
 
 // GLOBAL: LEGOBATMAN 0x00ac73a4
-extern i32 g_unk00ac73a4;
+i32 g_unk00ac73a4;
 // GLOBAL: LEGOBATMAN 0x00ac73a8
 extern i32 g_unk00ac73a8;
 // GLOBAL: LEGOBATMAN 0x00ac73ac

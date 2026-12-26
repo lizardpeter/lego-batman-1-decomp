@@ -371,7 +371,9 @@ void AnglesBetweenPoints(nuvec_s *from, nuvec_s *to, u16 *vertical,
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fd14
-extern nuvec_s v100;
+nuvec_s v100 = {1.0f, 0.0f, 0.0f};
+// GLOBAL: LEGOBATMAN 0x0095fd20
+nuvec_s g_unk0095fd20 = {0.0f, 1.0f, 0.0f};
 
 // FUNCTION: LEGOBATMAN 0x005aea20
 i32 RotatingSameDirection(u16 a, u16 b, u16 c) {
@@ -540,7 +542,7 @@ struct CHARPLATFORMSYS_s {
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095fd44
-extern u32 LAYER_HOVERIGNORE;
+u32 LAYER_HOVERIGNORE = 0xffffffff;
 
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 extern "C" f32 NewShadowEx(nuvec_s *position, f32 unk, f32 height_above,
@@ -1801,9 +1803,9 @@ struct DcoCutScene {
 };
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x0095fd60
-extern i32 dco_id;
+i32 dco_id = -1;
 // GLOBAL: LEGOBATMAN 0x0095fd64
-extern f32 dco_reflectcoord;
+f32 dco_reflectcoord = 2000000.0f;
 // GLOBAL: LEGOBATMAN 0x00ab0588
 extern void *dco_gcdata;
 // GLOBAL: LEGOBATMAN 0x00ab058c
@@ -2218,7 +2220,7 @@ struct nuvtx_tc1_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x0095fe40
-extern i32 g_unk0095fe40;
+i32 g_unk0095fe40 = 3;
 
 // FUNCTION: LEGOBATMAN 0x005b2600
 void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
@@ -2274,7 +2276,7 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fe44
-extern f32 g_unk0095fe44;
+f32 g_unk0095fe44 = 0.5f;
 
 // FUNCTION: LEGOBATMAN 0x005b2890
 void DrawRopeCurvedDC(nuvtx_tc1_s *start, nuvtx_tc1_s *verts, i32 count,

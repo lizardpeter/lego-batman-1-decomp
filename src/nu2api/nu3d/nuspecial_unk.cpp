@@ -379,10 +379,10 @@ void NuSpecialForceMtl(void *material) {
 void NuSpecialMtl(void *material) { nurndr_forced_mtl = material; }
 
 // GLOBAL: LEGOBATMAN 0x009a247c
-extern float nuspecial_const_alpha;
+float nuspecial_const_alpha = 1.0f;
 
 // GLOBAL: LEGOBATMAN 0x009a2480
-extern nuvec_s nuspecial_const_tint;
+nuvec_s nuspecial_const_tint = {1.0f, 1.0f, 1.0f};
 
 // GLOBAL: LEGOBATMAN 0x029f3f08
 int nuspecial_const_alpha_enabled;

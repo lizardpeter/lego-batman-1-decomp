@@ -55,8 +55,8 @@ typedef struct AREAX {
   f32 icon_scale;
 } AREAX;
 
-extern i16 g_unk009629c8;
-extern i16 g_unk009629cc;
+i16 g_unk009629c8 = 300;
+i16 g_unk009629cc = 600;
 
 i32 NuAToI(const char *s);
 i32 Cheat_FindByName(char *name);
