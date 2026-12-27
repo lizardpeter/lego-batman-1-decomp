@@ -14,6 +14,7 @@
 #include "../gameapi/playeritems_unk_vars.h"
 #include "../gameapi/unk_005a63c0_types.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
+#include "../gameapi/unk_006410f0_types.h"
 #include "../gameapi/unk_00659930_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/gamelib/unk_0067e270_vars.h"
@@ -504,7 +505,7 @@ struct TORPEDO_TYPE_s;
 i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out);
 struct nufpcomjmp_s;
 void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, i32 b);
-void Unk_InitItemTable(char *items, i32 count);
+void Unk_InitItemTable(SUITTYPE *items, i32 count);
 void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end);
 void SurfaceMaskOn(u32 *surface_mask);
 void LoadGameAudioSfx(char *filename, i32 a, i32 b);
@@ -1987,8 +1988,18 @@ void LC_BL_lateral_slide_speed(NUFPAR *parser);
 nufpcomjmp_s g_unk0093faa8[56] = {{"max_tightropes", LC_BL_max_tightropes}, {"max_signals", LC_BL_max_signals}, {"max_levers", LC_BL_max_levers}, {"max_technos", LC_BL_max_technos}, {"max_zipups", LC_BL_max_zipups}, {"max_grapples", LC_BL_max_grapples}, {"max_obstacles", LC_BL_max_obstacles}, {"max_obstacle_objects", LC_BL_max_obstacle_objects}, {"maxdig", LC_BL_maxdig}, {"maxdig_objects", LC_BL_maxdig_objects}, {"max_turrets", LC_BL_max_turrets}, {"max_buildits", LC_BL_max_buildits}, {"max_buildit_objects", LC_BL_max_buildit_objects}, {"max_spinneranim_objs", LC_BL_max_spinneranim_objs}, {"max_shards", LC_BL_max_shards}, {"max_spinners", LC_BL_max_spinners}, {"max_minicuts", LC_BL_max_minicuts}, {"max_minicut_stages", LC_BL_max_minicutParts}, {"maxgizmoblowuptypes", LC_BL_max_gizmoblowuptypes}, {"maxgizmoblowups", LC_BL_max_gizmoblowups}, {"max_climb_objects", LC_BL_max_climb_objects}, {"max_attractos", LC_BL_max_attractos}, {"max_timers", LC_BL_max_timers}, {"max_ledges", LC_BL_max_ledges}, {"max_securitydoors", LC_BL_max_securitydoors}, {"max_tubes", LC_BL_max_tubes}, {"max_pickups", LC_BL_max_pickups}, {"max_gameantinodes", LC_BL_max_gameantinodes}, {"max_gizpanels", LC_BL_max_gizpanels}, {"max_force", LC_BL_max_force}, {"max_force_objects", LC_BL_max_force_objects}, {"max_pushblocks", LC_BL_max_pushblocks}, {"max_pushblock_endpos", LC_BL_max_pushblock_endpos}, {"max_gizspecials", LC_BL_max_gizspecials}, {"max_doors", LC_BL_max_doors}, {"max_teleports", LC_BL_max_teleports}, {"max_puzzles", LC_BL_max_puzzles}, {"max_gizrandoms", LC_BL_max_gizrandoms}, {"max_torpmachines", LC_BL_max_torpmachines}, {"max_plugs", LC_BL_max_plugs}, {"max_bombgen_objects", LC_BL_max_bombgen_objects}, {"max_bombgens", LC_BL_max_bombgens}, {"max_railcreatures", LC_BL_max_railcreatures}, {"max_whippers", LC_BL_max_whippers}, {"max_flocks", LC_BL_max_flocks}, {"max_flock_creatures", LC_BL_max_flock_creatures}, {"max_flock_antinodes", LC_BL_max_flock_antinodes}, {"max_dynamic_flocks", LC_BL_max_dynamic_flocks}, {"max_dynamic_flock_creatures", LC_BL_max_dynamic_flock_creatures}, {"max_dynamic_flock_antinodes", LC_BL_max_dynamic_flock_antinodes}, {"flock_extras", LC_BL_flock_extras}, {"windspeed", LC_BL_wind_speed}, {"windsize", LC_BL_wind_size}, {"slide_speed", LC_BL_slide_speed}, {"lateral_slide_speed", LC_BL_lateral_slide_speed}};
 // GLOBAL: LEGOBATMAN 0x009ca9a0
 extern nufpcomjmp_s g_unk009ca9a0[1];
+extern short g_unk009443b8_Default_9cd9ac;
+extern short g_unk009443b8_Default_9cd9b0;
+extern short g_unk009443b8_Default_9cd9b4;
+extern short g_unk009443b8_Default_9cd9b8;
+extern short g_unk009443b8_Default_9cd9bc;
+extern short g_unk009443b8_Default_9cd9c0;
+extern short g_unk009443b8_Default_9cd9c4;
+extern short g_unk009443b8_Default_9cd9c8;
+extern short g_unk009443b8_Default_9cd9cc;
+extern short g_unk009443b8_Default_9cd9d0;
 // GLOBAL: LEGOBATMAN 0x00937608
-extern char g_unk00937608[];
+SUITTYPE g_unk00937608[10] = {{"batman", "batgirl", "batman", 0, (i16 *)&g_unk009443b8_Default_9cd9ac, 0, {98, 98}, -1, {0x100919, 0x100919, 0x100919, 0x100919}, 0x110008, {0x100900, 0x100900, 0x100900, 0x100900}}, {"batman", "batgirl", "batman_heat", "heat", (i16 *)&g_unk009443b8_Default_9cd9b0, 1, {98, 105}, -1, {0x40448c, 0x40448c, 0x40448c, 0x40448c}, 0x480008, {0x404400, 0x404400, 0x404400, 0x404400}}, {"batman", "batgirl", "batman_glide", "glide", (i16 *)&g_unk009443b8_Default_9cd9b4, 770, {98, 97}, -1, {0x100819, 0x100819, 0x100819, 0x100819}, 0x110008, {0x100800, 0x100800, 0x100800, 0x100800}, 0, 4}, {"batman", "batgirl", "batman_demolition", "demolition", (i16 *)&g_unk009443b8_Default_9cd9b8, 772, {98, 99}, -1, {0x80a029, 0x80a029, 0x80a029, 0x80a029}, 0x828008, {0x80a000, 0x80a000, 0x80a000, 0x80a000}}, {"batman", "batgirl", "batman_sonar", "sonar", (i16 *)&g_unk009443b8_Default_9cd9bc, 8, {98, 104}, -1, {0x20124a, 0x20124a, 0x20124a, 0x20124a}, 0x240008, {0x201200, 0x201200, 0x201200, 0x201200}}, {"robin", "nightwing", "robin", 0, (i16 *)&g_unk009443b8_Default_9cd9c0, 0, {114, 114}, -1, {0x200399, 0x200399, 0x200399, 0x200399}, 0x20018, {0x2002a0, 0x2002a0, 0x2002a0, 0x2002a0}}, {"robin", "nightwing", "robin_water", "scuba", (i16 *)&g_unk009443b8_Default_9cd9c4, 272, {114, 119}, -1, {0x404589, 0x404589, 0x404589, 0x404589}, 0x44008, {0x404420, 0x404420, 0x404420, 0x404420}}, {"robin", "nightwing", "robin_technology", "techno", (i16 *)&g_unk009443b8_Default_9cd9c8, 288, {114, 116}, -1, {37273, 37273, 37273, 37273}, 0x108018, {36896, 36896, 36896, 36896}}, {"robin", "nightwing", "robin_magnet", "magno", (i16 *)&g_unk009443b8_Default_9cd9cc, 64, {114, 109}, -1, {10649, 10649, 10649, 10649}, 0x82018, {10272, 10272, 10272, 10272}, 0, 0x200000}, {"robin", "nightwing", "robin_attract", "attracto", (i16 *)&g_unk009443b8_Default_9cd9d0, 384, {114, 100}, -1, {0x10399, 0x10399, 0x10399, 0x10399}, 0x30018, {0x10220, 0x10220, 0x10220, 0x10220}}};
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x009373d0
 Unk5a64b0Entry g_unk009373cc_List_9373d0[3] = {{"Default", {0, 0, 0, 0, 0, 0, 0, 0, -51, -52, 76, 62, -103, 0, 3, 0, -1, -1, -1, -1, 63, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, 61, 0, 0, 0, 0, -65, 14, -100, 61, 30, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, -67, 0, 0, 0, 0, -65, 14, -100, 61}}, {"MindControl", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 108, 0, -127, 0, -1, -1, -1, -1, 63, 0, 0, 0, -12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -20, 81, 56, 62, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 102, 102, 63, 0, 0, 0, 0, -1, -1}}, {0}};

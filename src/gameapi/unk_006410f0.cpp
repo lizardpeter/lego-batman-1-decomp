@@ -9,6 +9,7 @@
 
 #include "characters_unk_api.h"
 #include "terrain_unk_api.h"
+#include "unk_006410f0_types.h"
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -33,19 +34,19 @@ struct Item {
 
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00965a18
-char g_itemTable_Default = 28;
+SUITTYPE g_itemTable_Default[1] = {{"?", "?", "?", 0, 0, 0, {63, 63}, 0, {0}, 0, {0}, 0, 0, -1, -1}};
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00965a68
-ItemTable g_itemTable_Default_965a68 = {(char *)&g_itemTable_Default, 1};
+ItemTable g_itemTable_Default_965a68 = {(char *)g_itemTable_Default, 1};
 // GLOBAL: LEGOBATMAN 0x00965a14
-ItemTable *g_itemTable = (ItemTable *)&g_itemTable_Default_965a68;
+ItemTable *g_itemTable = &g_itemTable_Default_965a68;
 // GLOBAL: LEGOBATMAN 0x00aca450
 extern i32 g_itemMask;
 
 // FUNCTION: LEGOBATMAN 0x00641110
-void Unk_InitItemTable(char *items, i32 count) {
+void Unk_InitItemTable(SUITTYPE *items, i32 count) {
   if (items != 0 && count >= 1) {
-    g_itemTable->items = items;
+    g_itemTable->items = (char *)items;
     g_itemTable->count = count;
     if (g_itemTable->count > 0x20) {
       g_itemTable->count = 0x20;
