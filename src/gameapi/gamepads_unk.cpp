@@ -391,6 +391,7 @@ typedef struct GAMECAMERA_s {
   f32 shake_speed;         // 0x1dc
   u32 pad1e0[(0x1fc - 0x1e0) / 4];
   i32 input_yaw; // 0x1fc
+  u32 pad200[(0x240 - 0x200) / 4];
 } GAMECAMERA_s;
 
 // Made-up name.

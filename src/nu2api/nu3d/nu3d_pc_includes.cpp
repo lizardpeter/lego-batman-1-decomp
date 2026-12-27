@@ -14495,7 +14495,9 @@ void NuSSAOFilter::render() {
     i32 width, height;
     Unk_006ea580(&width, &height);
   }
-  Unk6f8c00Size size = *(Unk6f8c00Size *)&PS2_REZ_W;
+  Unk6f8c00Size size;
+  size.width = PS2_REZ_W;
+  size.height = PS2_REZ_H;
   c[0] = (f32)size.width;
   c[1] = (f32)size.height;
   c[2] = 1.0f / c[0];
