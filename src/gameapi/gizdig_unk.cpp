@@ -67,11 +67,6 @@ void Unk_0063af50(Unk0063af50Obj *obj) {
   }
 }
 
-typedef struct nufpcomjmp_s {
-  char *fn_name;
-  void (*fn)(NUFPAR *parser);
-} NUFPCOMJMP;
-
 struct GIZDIG_s {
   char name[0x10];  // 0x00
   nuvec_s position; // 0x10
@@ -131,8 +126,12 @@ i32 GizDigSFX_load_version = 99999;
 WORLDINFO_s *GizDigSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00aced20
 GIZDIG_s *GizDigSFX_dig;
+void GizDigSFX_digname(NUFPAR *parser);
+void GizDigSFX_processsfx(NUFPAR *parser);
+void GizDigSFX_completesfx(NUFPAR *parser);
+void GizDigSFX_returnsfx(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x009656e4
-extern NUFPCOMJMP GizDigSFX_ConfigKeywords[];
+NUFPCOMJMP GizDigSFX_ConfigKeywords[5] = {{"digname", (void (*)(NUFPAR *))GizDigSFX_digname}, {"processsfx", (void (*)(NUFPAR *))GizDigSFX_processsfx}, {"completesfx", (void (*)(NUFPAR *))GizDigSFX_completesfx}, {"returnsfx", (void (*)(NUFPAR *))GizDigSFX_returnsfx}};
 
 // FUNCTION: LEGOBATMAN 0x0063af70
 static GIZDIG_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world, char *name) {

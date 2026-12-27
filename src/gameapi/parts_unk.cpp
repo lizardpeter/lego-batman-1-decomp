@@ -432,7 +432,11 @@ extern i32 DebrisCutSceneMode;
 i32 DebrisSuspendDrawObjectSwitch = -1;
 extern i32 freeDmaDebType;
 i32 EDPP_MAX_DMADEBTYPES = 64;
-extern i32 *edbits_editor_enabled;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00a28cf8
+int edbits_editor_enabled_Default;
+// GLOBAL: LEGOBATMAN 0x0095df48
+i32 *edbits_editor_enabled = (i32 *)&edbits_editor_enabled_Default;
 i32 edbits_editmode;
 i32 g_renderingDebris;
 f32 debris_render_scale = 1.0f;

@@ -1653,7 +1653,7 @@ struct CharSysNameView {
 struct APICHARSYS_s;
 
 // GLOBAL: LEGOBATMAN 0x0093afb8
-extern char *g_unk0093afb8[];
+char *g_unk0093afb8[4] = {"Batman", "Robin", "Glide_Pack"};
 
 // FUNCTION: LEGOBATMAN 0x00446d50
 char FindStoryCharByName(char *name) {

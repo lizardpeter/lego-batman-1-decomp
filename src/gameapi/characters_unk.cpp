@@ -628,9 +628,7 @@ i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability,
   return 0;
 }
 
-typedef struct CHARVARIANT_s {
-  char *name;
-} CHARVARIANT;
+#include "characters_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00acb848
 CHARVARIANT *CharVariants;

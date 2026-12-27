@@ -1580,8 +1580,32 @@ void RemoveChunkControlFromStack(DEBRIS_CHUNK_CONTROL *control,
                                  DEBRIS_CHUNK_CONTROL **stack);
 i32 DebAlloc(void);
 void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
-extern DEBRISGENERATOR g_gensorttab_95deec[];
-extern DEBRISMOMENTUMADJUSTER g_gencodetab_95df20[];
+DEBRISPARTICLE *GenDebIndex(DEBRISKEY *key, DEBRIS_INFO *effect, float time);
+DEBRISPARTICLE *FUN_0055cbf0(DEBRISKEY *key, DEBRIS_INFO *effect, f32 time);
+DEBRISPARTICLE *GenDebIndexRadial(DEBRISKEY *key, DEBRIS_INFO *effect,
+                                  float time);
+DEBRISPARTICLE *GenDebIndexRadialRotor(DEBRISKEY *key, DEBRIS_INFO *effect,
+                                       float time);
+DEBRISPARTICLE *GenDebIndexImprovedRadial(DEBRISKEY *key, DEBRIS_INFO *effect,
+                                          float time);
+DEBRISPARTICLE *GenDebIndexRadialStar(DEBRISKEY *key, DEBRIS_INFO *effect,
+                                      float time);
+// GLOBAL: LEGOBATMAN 0x0095deec
+DEBRISGENERATOR g_gensorttab_95deec[13] = {(debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndex, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))FUN_0055cbf0, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))FUN_0055cbf0, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))FUN_0055cbf0, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))FUN_0055cbf0, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))FUN_0055cbf0, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexRadial, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexRadialRotor, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexSpheroid, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexBounceY, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexBounceXZ, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexImprovedRadial, (debris_particle_s *(*)(debris_key_s *, debris_info_s *, float))GenDebIndexRadialStar};
+void FUN_0055cc10(DEBRISKEY *key, DEBRIS_INFO *effect,
+                  DEBRISPARTICLE *particle);
+void GenDebMomAdjFromPosRev(DEBRISKEY *key, DEBRIS_INFO *effect,
+                            DEBRISPARTICLE *particle);
+void FUN_0055cc80(DEBRISKEY *key, DEBRIS_INFO *effect,
+                  DEBRISPARTICLE *particle);
+void FUN_0055cca0(DEBRISKEY *key, DEBRIS_INFO *effect,
+                  DEBRISPARTICLE *particle);
+void GenDebMomAdjFromPosRevTree(DEBRISKEY *key, DEBRIS_INFO *effect,
+                                DEBRISPARTICLE *particle);
+void GenDebMomAdjFromPosAll(DEBRISKEY *key, DEBRIS_INFO *effect,
+                            DEBRISPARTICLE *particle);
+// GLOBAL: LEGOBATMAN 0x0095df20
+DEBRISMOMENTUMADJUSTER g_gencodetab_95df20[7] = {0, (void (*)(debris_key_s *, debris_info_s *, debris_particle_s *))FUN_0055cc10, (void (*)(debris_key_s *, debris_info_s *, debris_particle_s *))GenDebMomAdjFromPosRev, (void (*)(debris_key_s *, debris_info_s *, debris_particle_s *))FUN_0055cc80, (void (*)(debris_key_s *, debris_info_s *, debris_particle_s *))FUN_0055cca0, (void (*)(debris_key_s *, debris_info_s *, debris_particle_s *))GenDebMomAdjFromPosRevTree, (void (*)(debris_key_s *, debris_info_s *, debris_particle_s *))GenDebMomAdjFromPosAll};
 
 #define DEB5_RETURN()                                                          \
   {                                                                            \

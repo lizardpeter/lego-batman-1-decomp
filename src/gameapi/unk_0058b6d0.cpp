@@ -1589,10 +1589,17 @@ RTL_FOG_MIGRATION *fogAlloc(void) {
 
 i32 modifier_cnt = 1;
 
-extern char **modifier_names;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095e254
+char * modifier_names_Default = "default";
+// GLOBAL: LEGOBATMAN 0x0095e25c
+char **modifier_names = (char **)&modifier_names_Default;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095e250
+float modifiers_Default = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0095e258
-extern f32 *modifiers;
+f32 *modifiers = (f32 *)&modifiers_Default;
 
 typedef struct RTL_DATA {                  // size 0x2ec
   struct RTL_LIGHT *directional_lights[3]; // 0x000
@@ -2068,7 +2075,7 @@ char *g_unk0095e268[16] = {"ID 0",  "ID 1",  "ID 2",  "ID 3", "ID 4",  "ID 5",
                            "ID 6",  "ID 7",  "ID 8",  "ID 9", "ID 10", "ID 11",
                            "ID 12", "ID 13", "ID 14", "ID 15"};
 // GLOBAL: LEGOBATMAN 0x0095e2a8
-extern char *g_unk0095e2a8[16];
+char *g_unk0095e2a8[16] = {"NO ID", "ID 1", "ID 2", "ID 3", "ID 4", "ID 5", "ID 6", "ID 7", "ID 8", "ID 9", "ID 10", "ID 11", "ID 12", "ID 13", "ID 14", "ID 15"};
 
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058b070

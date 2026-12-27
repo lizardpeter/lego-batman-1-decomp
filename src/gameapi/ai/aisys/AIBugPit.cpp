@@ -117,21 +117,13 @@ static f32 NuVecDotInline(f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x006a1470
 static f32 NuVecMagSqrInline(f32 *v);
 
-typedef struct AIACTIONENTRY_s {
-  void *func;    // 0x0
-  u8 pad[5];     // 0x4
-  u8 registered; // 0x9
-  u16 id;        // 0xa
-} AIACTIONENTRY;
+#include "AIBugPit_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4504
 AIACTIONENTRY *g_unk00ad4504;
 extern AIACTIONENTRY ai_builtin_actions[];
 
-typedef struct AICONDITIONENTRY_s {
-  char *name; // 0x0
-  u8 pad[8];  // 0x4
-} AICONDITIONENTRY;
+#include "AIBugPit_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4500
 AICONDITIONENTRY *ai_script_conditions;

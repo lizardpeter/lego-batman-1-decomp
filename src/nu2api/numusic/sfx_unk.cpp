@@ -426,8 +426,9 @@ char reverb_buffer[6];
 char plathitid[8];
 // GLOBAL: LEGOBATMAN 0x00a28b60
 char g_audioBasePath[256];
+void Unk_0055a1f0(NUFPAR *fpar);
 // GLOBAL: LEGOBATMAN 0x0095da20
-extern char audioCom[];
+nufpcomjmp_s audioCom[2] = {{"EndIfPlatform", (void (*)(NUFPAR *))Unk_0055a1f0}};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -817,7 +818,7 @@ void fnIfPlatform(NUFPAR *fpar) {
     NuFParGetWord(fpar);
   }
   if (!match) {
-    NuFParPushCom(fpar, (nufpcomjmp_s *)audioCom);
+    NuFParPushCom(fpar, audioCom);
   }
 }
 
@@ -874,7 +875,8 @@ typedef struct sfxent_s {
   i32 a, b, c, d, e, f, g;
 } SFXENT;
 char g_reverbBase[4096];
-extern char g_audioCom2[];
+// GLOBAL: LEGOBATMAN 0x0095da30
+nufpcomjmp_s g_audioCom2[7] = {{"IfPlatform", (void (*)(NUFPAR *))fnIfPlatform}, {"BasePath", (void (*)(NUFPAR *))fnBasePath}, {"Audio", (void (*)(NUFPAR *))fnAudioAudio}, {"Sample", (void (*)(NUFPAR *))fnAudioSample}, {"Group", (void (*)(NUFPAR *))fnAudioGroup}, {"Reverb", (void (*)(NUFPAR *))fnReverb}};
 i32 g_sfxEntIdx;
 extern i32 g_unk00a28b4c;
 // GLOBAL: LEGOBATMAN 0x009e9468
@@ -888,7 +890,7 @@ void LoadAudioConfig(char *filename, i32 a, i32 b) {
   num_reverb_defs = 0;
   fpar = NuFParCreate(filename);
   if (fpar != 0) {
-    NuFParPushCom(fpar, (nufpcomjmp_s *)g_audioCom2);
+    NuFParPushCom(fpar, g_audioCom2);
     while (NuFParGetLine(fpar) != 0) {
       NuFParGetWord(fpar);
       if (*fpar->word_buf != 0) {

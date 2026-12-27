@@ -4172,7 +4172,7 @@ void SecurityCamera::Render() {
 // GLOBAL: LEGOBATMAN 0x009cf618
 ShopComputer *pCurrentLoadDataShopComputer; // the shop computer being parsed
 // GLOBAL: LEGOBATMAN 0x00945d00
-extern u8 ShopComputer_ConfigKeywords[]; // ShopComputer keyword table
+nufpcomjmp_s ShopComputer_ConfigKeywords[7] = {{"levelpath", (void (*)(NUFPAR *))ShopComputer::parse_levelpath}, {"specialobjectname", (void (*)(NUFPAR *))ShopComputer::parse_specialobjectname}, {"bgimagefilename", (void (*)(NUFPAR *))ShopComputer::parse_bgimagefilename}, {"overlayimagefilename", (void (*)(NUFPAR *))ShopComputer::parse_overlayimagefilename}, {"reversedirection", (void (*)(NUFPAR *))ShopComputer::parse_reversedirection}, {"villainmode", (void (*)(NUFPAR *))ShopComputer::parse_villainmode}};
 
 // FUNCTION: LEGOBATMAN 0x00514330
 void Unk_00514330(...) {}
@@ -4758,7 +4758,7 @@ void ShopComputer::LoadSettings(char *name) {
     return;
   }
   pCurrentLoadDataShopComputer = this;
-  NuFParPushCom(fp, (nufpcomjmp_s *)ShopComputer_ConfigKeywords);
+  NuFParPushCom(fp, ShopComputer_ConfigKeywords);
   while (NuFParGetLine(fp)) {
     if (NuFParGetWord(fp))
       NuFParInterpretWord(fp);
@@ -5365,15 +5365,14 @@ LEVELDATA *Level_FindByFlags(u32 mask, u32 value, i32 *idx_out) {
   return 0;
 }
 
-typedef struct nufpcomjmp_s {
-  char *name;
-  void (*fn)(NUFPAR *parser);
-} nufpcomjmp_s;
-
 // GLOBAL: LEGOBATMAN 0x00aca828
 LEVELDATA *levelconfig_ldata;
+void LC_BL_mipmapmode(NUFPAR *parser);
+void LC_BL_fix_strobing_anims(NUFPAR *parser);
+void LC_BL_max_ter_groups(NUFPAR *parser);
+void LC_BL_max_ter_platforms(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0096324c
-extern nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[];
+nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[5] = {{"mipmapmode", (void (*)(NUFPAR *))LC_BL_mipmapmode}, {"fix_strobing_anims", (void (*)(NUFPAR *))LC_BL_fix_strobing_anims}, {"max_ter_groups", (void (*)(NUFPAR *))LC_BL_max_ter_groups}, {"max_ter_platforms", (void (*)(NUFPAR *))LC_BL_max_ter_platforms}};
 
 typedef void (*LEVELFIXUPFN)(void);
 
@@ -5514,14 +5513,7 @@ i32 EXTRALEVELOBJECTCOUNT;
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 
-struct LEVELSPLINE {
-  struct nugscn_s **scene;
-  const char *name;
-  u16 min_points;
-  u16 max_points;
-  i16 level;
-  i16 area;
-};
+#include "levels_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca8d4
 LEVELSPLINE *LevSplList;

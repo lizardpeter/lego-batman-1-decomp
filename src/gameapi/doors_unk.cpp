@@ -242,8 +242,24 @@ nugspline_s *Door_CutSpline;
 // GLOBAL: LEGOBATMAN 0x00963654
 i32 Door_NextSock = -1;
 
+void D_spline(NUFPAR *parser);
+void D_level(NUFPAR *parser);
+void D_level_again(NUFPAR *parser);
+void D_level_freeplay(NUFPAR *parser);
+void D_cam_spline(NUFPAR *parser);
+void D_cam_wait(NUFPAR *parser);
+void D_cam_blend_time(NUFPAR *parser);
+void D_cam_lookatplayers(NUFPAR *parser);
+void D_one_way(NUFPAR *parser);
+void D_two_player_only(NUFPAR *parser);
+void D_do_not_use(NUFPAR *parser);
+void D_next_sock(NUFPAR *parser);
+void D_vehicle(NUFPAR *parser);
+void D_use_as_start(NUFPAR *parser);
+void D_cut_scene(NUFPAR *parser);
+void D_teleport_player(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00963658
-extern u8 Door_ConfigKeywords[];
+nufpcomjmp_s Door_ConfigKeywords[22] = {{"spline", (void (*)(NUFPAR *))D_spline}, {"level", (void (*)(NUFPAR *))D_level}, {"level_again", (void (*)(NUFPAR *))D_level_again}, {"level_freeplay", (void (*)(NUFPAR *))D_level_freeplay}, {"cam_spline", (void (*)(NUFPAR *))D_cam_spline}, {"cam_wait", (void (*)(NUFPAR *))D_cam_wait}, {"cam_blend_time", (void (*)(NUFPAR *))D_cam_blend_time}, {"cam_lookatplayers", (void (*)(NUFPAR *))D_cam_lookatplayers}, {"1_way", (void (*)(NUFPAR *))D_one_way}, {"one_way", (void (*)(NUFPAR *))D_one_way}, {"2_player_only", (void (*)(NUFPAR *))D_two_player_only}, {"2_players_only", (void (*)(NUFPAR *))D_two_player_only}, {"two_player_only", (void (*)(NUFPAR *))D_two_player_only}, {"two_players_only", (void (*)(NUFPAR *))D_two_player_only}, {"do_not_use", (void (*)(NUFPAR *))D_do_not_use}, {"next_sock", (void (*)(NUFPAR *))D_next_sock}, {"vehicle", (void (*)(NUFPAR *))D_vehicle}, {"use_as_start", (void (*)(NUFPAR *))D_use_as_start}, {"cut_scene", (void (*)(NUFPAR *))D_cut_scene}, {"cutscene", (void (*)(NUFPAR *))D_cut_scene}, {"teleport_player", (void (*)(NUFPAR *))D_teleport_player}};
 // GLOBAL: LEGOBATMAN 0x00acaffc
 static WORLDINFO_s *D_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00acafe0
@@ -266,7 +282,7 @@ void Doors_Configure(WORLDINFO_s *world, char *config) {
   }
   world->buf104.addr = (world->buf104.addr + 15) & ~15u;
   world->doors = door = (DOOR_s *)world->buf104.addr;
-  NuFParPushCom(parser, (nufpcomjmp_s *)Door_ConfigKeywords);
+  NuFParPushCom(parser, Door_ConfigKeywords);
   in_door = 0;
   while (NuFParGetLine(parser) != 0) {
     if (NuFParGetWord(parser) == 0) {

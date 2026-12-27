@@ -395,8 +395,11 @@ typedef struct GAMECAMERA_s {
   i32 input_yaw; // 0x1fc
 } GAMECAMERA_s;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00a96130
+GAMECAMERA_s GameCam_Default;
 // GLOBAL: LEGOBATMAN 0x0095f624
-extern GAMECAMERA_s *GameCam;
+GAMECAMERA_s *GameCam = (GAMECAMERA_s *)&GameCam_Default;
 
 // from saga legoapi/audio/sfx.cpp
 // FUNCTION: LEGOBATMAN 0x0059f260

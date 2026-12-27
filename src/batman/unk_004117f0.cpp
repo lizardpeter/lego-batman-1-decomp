@@ -1226,7 +1226,7 @@ struct PrepareSpecialMove00414670 {
   PrepareSpecialMoveFn00414670 prepare;
 };
 // GLOBAL: LEGOBATMAN 0x009359c0
-extern PrepareSpecialMove00414670 g_unk009359c0[];
+PrepareSpecialMove00414670 g_unk009359c0[12] = {{0x1000000, (PrepareSpecialMoveFn00414670)FUN_00413830}, {4, (PrepareSpecialMoveFn00414670)FUN_004121f0}, {35, (PrepareSpecialMoveFn00414670)FUN_004121f0}, {8, (PrepareSpecialMoveFn00414670)FUN_00413b80}, {0x20000000, (PrepareSpecialMoveFn00414670)FUN_00414140}, {16, (PrepareSpecialMoveFn00414670)FUN_00412be0}, {64, (PrepareSpecialMoveFn00414670)FUN_004143a0}, {4096, (PrepareSpecialMoveFn00414670)FUN_00412e60}, {32768, (PrepareSpecialMoveFn00414670)FUN_004145c0}, {0xc0000, (PrepareSpecialMoveFn00414670)FUN_00412fe0}, {0x300000, (PrepareSpecialMoveFn00414670)FUN_00413160}};
 
 // from saga-pc legogame/starwars_gameai.cpp
 // (StarWars_PreparingForSpecialMove)

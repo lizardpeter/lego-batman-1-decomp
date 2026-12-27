@@ -359,7 +359,7 @@ extern char ZeroRTL[];
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0093ab10
-extern char *g_unk0093ab10[];
+char *g_unk0093ab10[7] = {"PART_BLACK_3", "DRAG_PART_1", "RED_BRICK", "PART_ICE", "PART_PURPLE_2", "RUBBISH"};
 i32 g_unk009c5a00;
 extern i32 g_unk00936e34;
 extern i32 g_unk00961b30;

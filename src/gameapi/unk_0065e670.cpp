@@ -116,7 +116,7 @@ extern "C" char EdFileReadChar(void);
 extern "C" void *memset(void *dst, int c, unsigned int n);
 
 // GLOBAL: LEGOBATMAN 0x00967964
-extern char *g_unk00967964;
+char *g_unk00967964 = "EDSPLINE v. ";
 
 // FUNCTION: LEGOBATMAN 0x0065e780
 i32 LoadEditorSplines(WORLDINFO_s *world, char *path, variptr_u *buf,

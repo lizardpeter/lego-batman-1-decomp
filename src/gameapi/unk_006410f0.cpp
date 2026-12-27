@@ -31,8 +31,14 @@ struct Item {
   char pad4c[4];
 };
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00965a18
+char g_itemTable_Default = 28;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00965a68
+ItemTable g_itemTable_Default_965a68 = {(char *)&g_itemTable_Default, 1};
 // GLOBAL: LEGOBATMAN 0x00965a14
-extern ItemTable *g_itemTable;
+ItemTable *g_itemTable = (ItemTable *)&g_itemTable_Default_965a68;
 // GLOBAL: LEGOBATMAN 0x00aca450
 extern i32 g_itemMask;
 

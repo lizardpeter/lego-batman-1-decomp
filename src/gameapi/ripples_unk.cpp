@@ -24,8 +24,15 @@
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
 
+void RE_texture_name(NUFPAR *parser);
+void RE_effect_type(NUFPAR *parser);
+void RE_start_colour(NUFPAR *parser);
+void RE_end_colour(NUFPAR *parser);
+void RE_life(NUFPAR *parser);
+void RE_start_radius(NUFPAR *parser);
+void RE_end_radius(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00967130
-extern u8 RippleEffect_ConfigKeywords[];
+nufpcomjmp_s RippleEffect_ConfigKeywords[8] = {{"texture_name", (void (*)(NUFPAR *))RE_texture_name}, {"effect_type", (void (*)(NUFPAR *))RE_effect_type}, {"start_colour", (void (*)(NUFPAR *))RE_start_colour}, {"end_colour", (void (*)(NUFPAR *))RE_end_colour}, {"life", (void (*)(NUFPAR *))RE_life}, {"start_radius", (void (*)(NUFPAR *))RE_start_radius}, {"end_radius", (void (*)(NUFPAR *))RE_end_radius}};
 // GLOBAL: LEGOBATMAN 0x00ad1bec
 WORLDINFO_s *RE_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00ad1bf0
@@ -63,7 +70,7 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
   world->buf104.addr = (world->buf104.addr + 3) & ~3;
   world->ripple_effects = (RIPPLEEFFECT_s *)world->buf104.addr;
   RIPPLEEFFECT_s *effect = world->ripple_effects;
-  NuFParPushCom(parser, (nufpcomjmp_s *)RippleEffect_ConfigKeywords);
+  NuFParPushCom(parser, RippleEffect_ConfigKeywords);
   i32 active = 0;
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
@@ -587,8 +594,11 @@ void LMC_AddCutSceneStrike(NUFPAR *parser) {
   }
 }
 
+void Unk_00657110(void);
+struct ParserView;
+void ParseHiddenSpecial(ParserView *parser);
 // GLOBAL: LEGOBATMAN 0x00967218
-extern u8 Lightning_ConfigKeywords[];
+nufpcomjmp_s Lightning_ConfigKeywords[4] = {{"set_automate", (void (*)(NUFPAR *))Unk_00657110}, {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial}, {"add_cutscene_strike", (void (*)(NUFPAR *))LMC_AddCutSceneStrike}};
 
 struct LightningMtlView {
   char pad0[0x3dc];
@@ -615,7 +625,7 @@ void LightningManager::Lightning_Configure(WORLDINFO_s *world, char *buffer) {
   if (LM_OF(world) == NULL) {
     NUFPAR *parser = NuFParCreateMem("lightning", buffer, 0xffff);
     if (parser != NULL) {
-      NuFParPushCom(parser, (nufpcomjmp_s *)Lightning_ConfigKeywords);
+      NuFParPushCom(parser, Lightning_ConfigKeywords);
       while (NuFParGetLine(parser)) {
         if (NuFParGetWord(parser)) {
           if (NuStrICmp(parser->word_buf, "lightning_start") == 0) {

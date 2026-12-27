@@ -43,8 +43,11 @@ typedef struct CHEATSYSTEM_s {
   unsigned __int64 flags; // 0x10
 } CHEATSYSTEM_s;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00abe2a0
+CHEATSYSTEM_s CheatSystem_Default;
 // GLOBAL: LEGOBATMAN 0x00960af4
-extern CHEATSYSTEM_s *CheatSystem;
+CHEATSYSTEM_s *CheatSystem = (CHEATSYSTEM_s *)&CheatSystem_Default;
 // GLOBAL: LEGOBATMAN 0x00960b14
 i32 ONEPLAYERPOWERUPS = 1;
 // GLOBAL: LEGOBATMAN 0x00abe2b8

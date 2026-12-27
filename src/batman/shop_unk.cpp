@@ -123,12 +123,7 @@ struct ShopSub {
   i32 mode;
 };
 
-struct Unk004e59a0Ent {
-  i16 id;
-  u8 b2;
-  char pad3[5];
-  u32 f8;
-};
+#include "shop_unk_types.h"
 
 Unk004e59a0Ent *g_unk009ccd18;
 i32 g_unk009ccca0;

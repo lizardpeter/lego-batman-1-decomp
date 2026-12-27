@@ -238,10 +238,7 @@ typedef struct CHARACTERDATA_s {
   u8 pad20[0x48 - 0x20];
 } CHARACTERDATA;
 
-typedef struct CHARFIXUP_s {
-  char *name;
-  i16 *id;
-} CHARFIXUP;
+#include "unk_0041d1c0_types.h"
 
 extern i32 CHARCOUNT;
 // GLOBAL: LEGOBATMAN 0x00963cd0
@@ -6519,7 +6516,7 @@ struct RemoteNumberText_unk {
   f32 scale_add;  // 0x10
 };
 // GLOBAL: LEGOBATMAN 0x00935750
-extern RemoteNumberText_unk g_unk00935750[3];
+RemoteNumberText_unk g_unk00935750[3] = {{0, 0.04f, -0.0175f, 0.7f, 0.3f}, {(i16 *)&g_unk009363c0, 0.0375f, -0.035f, 0.65f, 0.3f}, {(i16 *)&g_unk009364e4, 0.0375f, -0.035f, 0.65f, 0.3f}};
 // GLOBAL: LEGOBATMAN 0x0093691c
 i32 g_unk0093691c = 1;
 // GLOBAL: LEGOBATMAN 0x00936920

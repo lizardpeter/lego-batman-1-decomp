@@ -97,7 +97,7 @@ typedef struct WHIPPERPROGRESS_s {
 // GLOBAL: LEGOBATMAN 0x00962ea4
 extern WHIPPERSTATE *Whipper_State;
 // GLOBAL: LEGOBATMAN 0x00962ea8
-extern char *Whipper_OutputNames[];
+char *Whipper_OutputNames[1] = {"Done"};
 // GLOBAL: LEGOBATMAN 0x00960534
 extern i32 g_unk00960534; // the whip special move
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -607,8 +607,16 @@ extern i32 g_unk00960dec;
 void Hint_SetComplete(i32 id);
 
 extern i16 *g_unk00962eb0;
-extern i16 *g_unk00962eb4;
-extern i16 *g_unk00962eb8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009619f8
+short g_unk00962eb4_Default = -1;
+// GLOBAL: LEGOBATMAN 0x00962eb4
+i16 *g_unk00962eb4 = (i16 *)&g_unk00962eb4_Default;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961a00
+short g_unk00962eb8_Default = -1;
+// GLOBAL: LEGOBATMAN 0x00962eb8
+i16 *g_unk00962eb8 = (i16 *)&g_unk00962eb8_Default;
 extern i16 *g_unk00962ebc;
 extern i16 g_unk009619fc;
 // GLOBAL: LEGOBATMAN 0x00962ec0

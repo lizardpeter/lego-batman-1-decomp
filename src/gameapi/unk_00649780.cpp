@@ -419,8 +419,11 @@ struct Unk64a130World {
   TIGHTROPE *ropes;
   i32 count;
 };
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00966a74
+unsigned short g_unk00966a78_Default = 65535;
 // GLOBAL: LEGOBATMAN 0x00966a78
-extern u16 *g_unk00966a78;
+u16 *g_unk00966a78 = (u16 *)&g_unk00966a78_Default;
 // GLOBAL: LEGOBATMAN 0x00966a7c
 f32 g_unk00966a7c = 0.004f;
 // GLOBAL: LEGOBATMAN 0x0096661c

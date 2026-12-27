@@ -287,7 +287,7 @@ i32 Blowup_GetOutput(GIZMO *gizmo, i32 output_index, i32 unused) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00961210
-extern char *Blowup_OutputName[4];
+char *Blowup_OutputName[4] = {"Blownup", "Punched", "Plugging", "BeenPickedUp"};
 
 // FUNCTION: LEGOBATMAN 0x005d8c40
 char *Blowup_GetOutputName(GIZMO *gizmo, i32 output_index) {
@@ -774,7 +774,7 @@ extern GAMECAMERA_s *GameCam;
 i32 g_unk00961108 = 60;
 struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x00961220
-extern void (*g_unk00961220)(GIZMOBLOWUP_s *blowup, nuvec_s *position);
+void (*g_unk00961220)(GIZMOBLOWUP_s *blowup, nuvec_s *position) = (void (*)(GIZMOBLOWUP_s *, nuvec_s *))GizmoBlowUp_PlaySfx;
 
 // from saga-pc legoapi/gizmoblowups.cpp (GizmoBlowUp_AddEffects)
 // FUNCTION: LEGOBATMAN 0x005d9840
@@ -2306,15 +2306,9 @@ void gizmoblowup_PreLoad(void *world_ptr) {
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
 
-typedef struct TRANSFORM_TYPE_s {
-  char *name; // 0x00
-  u8 *id;     // 0x04
-} TRANSFORM_TYPE_s;
+#include "gizmoblowups_unk_types.h"
 
-typedef struct TORPEDO_TYPE_s {
-  char *name; // 0x00
-  u8 *id;     // 0x04
-} TORPEDO_TYPE_s;
+#include "gizmoblowups_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 TRANSFORM_TYPE_s *TransformTypes;

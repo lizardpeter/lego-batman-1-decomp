@@ -92,8 +92,14 @@ typedef struct TECHNOTYPE_s {
   u8 pad16[0xa0 - 0x16];
 } TECHNOTYPE;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095fa08
+TECHNOTYPE_s g_unk0095fb48_Default = {"Default", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255}, 255, -1, {255, 255, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255}};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095fa04
+TECHNOTYPE_s * g_unk0095fb48_Default_95fa04 = (TECHNOTYPE_s *)&g_unk0095fb48_Default;
 // GLOBAL: LEGOBATMAN 0x0095fb48
-extern TECHNOTYPE **g_unk0095fb48;
+TECHNOTYPE **g_unk0095fb48 = (TECHNOTYPE **)&g_unk0095fb48_Default_95fa04;
 
 extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);

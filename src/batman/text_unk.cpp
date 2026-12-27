@@ -1136,11 +1136,7 @@ void Text_InsertCommasIntoNumber(char *number, char *text, i32 length);
 // GLOBAL: LEGOBATMAN 0x0095eb8c
 i32 Text_Language = 2;
 
-struct TEXTENTRY {
-  i16 *text_id;
-  i16 value;
-  i16 pad;
-};
+#include "text_unk_types.h"
 
 // FUNCTION: LEGOBATMAN 0x0059db20
 void Text_InitTable(TEXTENTRY *entry, i32 first, i32 last) {

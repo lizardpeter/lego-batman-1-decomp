@@ -10,6 +10,7 @@
 #include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -19,6 +20,7 @@
 #include "interactivedisplay.h"
 #include "interactivedisplaymanager.h"
 #include "leveldata_unk.h"
+#include "levels_unk_types.h"
 #include "shop_unk_vars.h"
 #include "shopcomputer.h"
 #include "text_unk_vars.h"
@@ -786,7 +788,8 @@ extern f32 g_unk0094414c;
 f32 g_unk0094419c = -1.0f;
 f32 g_unk00944198 = 3.0f;
 volatile i32 g_unk009cced8; // set by the loading thread
-extern char *g_unk00944154;
+// GLOBAL: LEGOBATMAN 0x00944154
+char *g_unk00944154 = "Ident_WB_Batman";
 i32 g_unk009ccf04;
 extern i32 g_unk00a28b4c;
 extern i32 NOMUSIC;
@@ -1773,8 +1776,11 @@ void SpecialMoves_Configure(char *filename, variptr_u *buffer,
                             variptr_u *buffer_end, SPECIALMOVEFIXUP_s *fixup);
 void initHose();
 
+void CC_variant(NUFPAR *parser);
+void CC_security_guard(NUFPAR *parser);
+void CC_security_access(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00936288
-extern char g_unk00936288[];
+nufpcomjmp_s g_unk00936288[5] = {{"variant", (void (*)(NUFPAR *))CC_variant}, {"security_type", (void (*)(NUFPAR *))CC_security_guard}, {"security_guard", (void (*)(NUFPAR *))CC_security_guard}, {"security_access", (void (*)(NUFPAR *))CC_security_access}};
 // GLOBAL: LEGOBATMAN 0x00936570
 char g_unk00936570[8] = {-1, -1, 0, 0, -1, -1, -1, -1};
 struct COLLECTION_s;
@@ -1811,7 +1817,7 @@ void Unk_004f7920() {
   AnimInclude_Init("chars\\animincludes.txt", &permbuffer_ptr, &permbuffer_end);
   ((void (*)(char *, variptr_u *, variptr_u *))Unk_LoadActionIndex)(
       "chars\\animindexes.txt", &permbuffer_ptr, &permbuffer_end);
-  CharConfig_ConfigureAll(1, (nufpcomjmp_s *)g_unk00936288);
+  CharConfig_ConfigureAll(1, g_unk00936288);
   SetPlayerIDs(PlayerID[0], PlayerID[1]);
   ExtraCharacterFixUpAfterConfig();
   g_unk00a94750 = g_unk00963fc4 == 0;
@@ -2125,9 +2131,12 @@ struct Unk426270Sc;
 // GLOBAL: LEGOBATMAN 0x00938378
 extern Unk426270Sc g_unk00938378[];
 // GLOBAL: LEGOBATMAN 0x009381d8
-extern char g_unk009381d8[];
+LEVELSPLINE g_unk009381d8[26] = {{0, "start", 2, 0, -1, -1}, {0, "start_cam", 2, 0, -1, -1}, {0, "point_cam", 2, 2, -1, -1}, {0, "finish_line", 2, 2, -1, -1}, {0, "cam_start", 2, 2, -1, -1}, {0, "split", 2, 2, -1, -1}, {0, "map_cam", 2, 0, -1, -1}, {0, "map_look", 2, 0, -1, -1}, {0, "e1_entrance", 2, 2, -1, -1}, {0, "e2_entrance", 2, 2, -1, -1}, {0, "e3_entrance", 2, 2, -1, -1}, {0, "e4_entrance", 2, 2, -1, -1}, {0, "e5_entrance", 2, 2, -1, -1}, {0, "e6_entrance", 2, 2, -1, -1}, {0, "jabba_entrance1", 2, 2, -1, -1}, {0, "custom_cam", 2, 2, -1, -1}, {0, "Turn_Around_1", 2, 1024, -1, -1}, {0, "Turn_Around_2", 2, 1024, -1, -1}, {0, "custard", 4, 4, -1, -1}, {0, "bonus_zone_1", 3, 0, -1, -1}, {0, "bonus_zone_2", 3, 0, -1, -1}, {0, "bonus_zone_3", 3, 0, -1, -1}, {0, "bonus_zone_4", 3, 0, -1, -1}, {0, "bonus_zone_5", 3, 0, -1, -1}, {0, "mission_cam", 2, 2, -1, -1}};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd0e0
+Unk4f6ad0 g_unk00944054_Default;
 // GLOBAL: LEGOBATMAN 0x00944054
-extern Unk4f6ad0 *g_unk00944054;
+Unk4f6ad0 *g_unk00944054 = (Unk4f6ad0 *)&g_unk00944054_Default;
 // GLOBAL: LEGOBATMAN 0x00ab06e0
 extern void (*g_unk00ab06e0)();
 // GLOBAL: LEGOBATMAN 0x00acb820
@@ -2232,7 +2241,7 @@ void Unk_004f7d80(i32 show_legal) {
   }
   LevelObjects_InitForGame((LEVELOBJECT *)((char *)&g_unk00938378), THINGS_BUF,
                            THINGS_END, 0x2ee, 0x1f40);
-  LevelSplines_InitForGame((LEVELSPLINE *)g_unk009381d8);
+  LevelSplines_InitForGame(g_unk009381d8);
   LoadPermLoadSaveIconScene();
   g_unk00944054->FUN_004f6ad0((int *)THINGS_BUF, (int)THINGS_END, 0x200);
   GameThingManager_Create();

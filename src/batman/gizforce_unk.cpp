@@ -247,19 +247,18 @@ struct GIZFORCESYS_s {
   GfGroup groups[8];  // 0x18
 };
 
-typedef struct nufpcomjmp_s {
-  char *fn_name;
-  void (*fn)(NUFPAR *parser);
-} NUFPCOMJMP;
-
 // GLOBAL: LEGOBATMAN 0x0093e148
 i32 GizForceSFX_load_version = 99999;
 // GLOBAL: LEGOBATMAN 0x009c6f3c
 WORLDINFO_s *GizForceSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x009c6f38
 GIZFORCE_s *GizForceSFX_force;
+void GizForceSFX_forcename(NUFPAR *parser);
+void GizForceSFX_processsfx(NUFPAR *parser);
+void GizForceSFX_completesfx(NUFPAR *parser);
+void GizForceSFX_returnsfx(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0093e14c
-extern NUFPCOMJMP GizForceSFX_ConfigKeywords[];
+NUFPCOMJMP GizForceSFX_ConfigKeywords[5] = {{"forcename", (void (*)(NUFPAR *))GizForceSFX_forcename}, {"processsfx", (void (*)(NUFPAR *))GizForceSFX_processsfx}, {"completesfx", (void (*)(NUFPAR *))GizForceSFX_completesfx}, {"returnsfx", (void (*)(NUFPAR *))GizForceSFX_returnsfx}};
 
 void NuFParPopCom(NUFPAR *parser);
 

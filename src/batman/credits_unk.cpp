@@ -173,7 +173,7 @@ extern variptr_u characterbuffer_ptr;
 // GLOBAL: LEGOBATMAN 0x00a958c0
 extern variptr_u characterbuffer_end;
 // GLOBAL: LEGOBATMAN 0x00935480
-extern i32 CHARACTERBUFFERSIZE;
+i32 CHARACTERBUFFERSIZE = 0x2800000;
 
 // FUNCTION: LEGOBATMAN 0x004a64a0
 i32 Unk_004a64a0(void) {

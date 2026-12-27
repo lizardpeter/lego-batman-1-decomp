@@ -1780,7 +1780,11 @@ void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
 
 extern AREADATA_s *ADataList;
 extern GAMESAVE_s *Game_;
-extern f32 *HubAreaPanelX;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093f588
+float HubAreaPanelX_Default = -0.3f;
+// GLOBAL: LEGOBATMAN 0x0093f5b8
+f32 *HubAreaPanelX = (f32 *)&HubAreaPanelX_Default;
 f32 HubEpisodeTitleY = -0.595f;
 f32 HubEpisodeTitleSize = 0.5f;
 f32 HubEpisodeSubtitleY = -0.745f;
@@ -2462,8 +2466,6 @@ struct EDATA_s {
 extern i32 EpCompleteCount;
 // GLOBAL: LEGOBATMAN 0x00ab090c
 extern i32 g_unk00ab090c;
-// GLOBAL: LEGOBATMAN 0x0093f5b8
-extern f32 *HubAreaPanelX;
 // GLOBAL: LEGOBATMAN 0x00ad11a0
 extern i32 EpStoryBuildUpCount;
 // GLOBAL: LEGOBATMAN 0x00ad1184

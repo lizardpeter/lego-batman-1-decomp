@@ -825,8 +825,9 @@ void GizObstacle_ShakeUnk005b8370(void) {
   GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
 }
 
+void FUN_005b9c80(GIZOBSTACLE *obstacle);
 // GLOBAL: LEGOBATMAN 0x0095ff68
-extern void (*GizObstacleUpdateFns[])(GIZOBSTACLE *obstacle);
+void (*GizObstacleUpdateFns[9])(GIZOBSTACLE *obstacle) = {(void (*)(GIZOBSTACLE_s *))FUN_005b9c80, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_NoTrigger, (void (*)(GIZOBSTACLE_s *))Unk_005b8350, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))Unk_005b8360};
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s v010;
 // GLOBAL: LEGOBATMAN 0x00a9602c

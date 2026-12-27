@@ -896,8 +896,28 @@ BoltTypeKw_s GlobalBoltType_Default = {
     "null",   4.0f, 2.0f,  0.0f,   0.125f, 1.0f, 0.1f, -1,  {-1, -1, -1},
     {-1, -1}, {0},  -1,    1,      -1,     0,    {0},  {0}, 0,
     -1,       -1,   6.25f, 100.0f, 10922,  8192, 5461};
+void BT_name(NUFPAR *parser);
+void BT_sceneconfig(NUFPAR *parser);
+void BT_obj(NUFPAR *parser);
+void BT_ref_obj(NUFPAR *parser);
+void BT_glow_obj(NUFPAR *parser);
+void BT_ref_glow_obj(NUFPAR *parser);
+void BT_shadow_obj(NUFPAR *parser);
+void BT_debris_shoot(NUFPAR *parser);
+void BT_debris_hit(NUFPAR *parser);
+void BT_debris_moving(NUFPAR *parser);
+void BT_part_hit(NUFPAR *parser);
+void BT_sfx_shoot(NUFPAR *parser);
+void BT_sfx_hit(NUFPAR *parser);
+void BT_TargetDist_Near(NUFPAR *parser);
+void BT_TargetDist_Mid(NUFPAR *parser);
+void BT_TargetDeg_Near(NUFPAR *parser);
+void BT_TargetDeg_Mid(NUFPAR *parser);
+void BT_TargetDeg_Far(NUFPAR *parser);
+void BT_NoOffscreenCull(NUFPAR *parser);
+void BT_flags(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00961f10
-extern u8 BoltType_ConfigKeywords[];
+nufpcomjmp_s BoltType_ConfigKeywords[44] = {{"name", (void (*)(NUFPAR *))BT_name}, {"speed", (void (*)(NUFPAR *))BT_speed}, {"duration", (void (*)(NUFPAR *))BT_duration}, {"radius", (void (*)(NUFPAR *))BT_radius}, {"scale", (void (*)(NUFPAR *))BT_scale}, {"scaletime", (void (*)(NUFPAR *))BT_scaletime}, {"gravity", (void (*)(NUFPAR *))BT_gravity}, {"rand_angle", (void (*)(NUFPAR *))BT_rand_angle}, {"scene", (void (*)(NUFPAR *))BT_sceneconfig}, {"obj", (void (*)(NUFPAR *))BT_obj}, {"ref_obj", (void (*)(NUFPAR *))BT_ref_obj}, {"glow_obj", (void (*)(NUFPAR *))BT_glow_obj}, {"ref_glow_obj", (void (*)(NUFPAR *))BT_ref_glow_obj}, {"shadow_obj", (void (*)(NUFPAR *))BT_shadow_obj}, {"debris_shoot", (void (*)(NUFPAR *))BT_debris_shoot}, {"debris", (void (*)(NUFPAR *))BT_debris_hit}, {"debris_hit", (void (*)(NUFPAR *))BT_debris_hit}, {"debris_moving", (void (*)(NUFPAR *))BT_debris_moving}, {"part_hit", (void (*)(NUFPAR *))BT_part_hit}, {"sfx", (void (*)(NUFPAR *))BT_sfx_shoot}, {"sfx_shoot", (void (*)(NUFPAR *))BT_sfx_shoot}, {"sfx_hit", (void (*)(NUFPAR *))BT_sfx_hit}, {"TargetDist_Near", (void (*)(NUFPAR *))BT_TargetDist_Near}, {"TargetDist_Mid", (void (*)(NUFPAR *))BT_TargetDist_Mid}, {"TargetDeg_Near", (void (*)(NUFPAR *))BT_TargetDeg_Near}, {"TargetDeg_Mid", (void (*)(NUFPAR *))BT_TargetDeg_Mid}, {"TargetDeg_Far", (void (*)(NUFPAR *))BT_TargetDeg_Far}, {"damage", (void (*)(NUFPAR *))BT_damage}, {"nodeflect", (void (*)(NUFPAR *))BT_nodeflect}, {"converge", (void (*)(NUFPAR *))BT_converge}, {"canonlyhitplayers", (void (*)(NUFPAR *))BT_canonlyhitplayers}, {"no_terrain", (void (*)(NUFPAR *))BT_no_terrain}, {"no_collide", (void (*)(NUFPAR *))BT_no_collide}, {"trooper_bolt", (void (*)(NUFPAR *))BT_trooper_bolt}, {"single_debris", (void (*)(NUFPAR *))BT_single_debris}, {"torpedo", (void (*)(NUFPAR *))BT_torpedo}, {"TypeA", (void (*)(NUFPAR *))BT_typea}, {"TypeB", (void (*)(NUFPAR *))BT_typeb}, {"TypeC", (void (*)(NUFPAR *))BT_typec}, {"TypeD", (void (*)(NUFPAR *))BT_typed}, {"No_offscreen_cull", (void (*)(NUFPAR *))BT_NoOffscreenCull}, {"bolt_water", (void (*)(NUFPAR *))BT_bolt_water}, {"flags", (void (*)(NUFPAR *))BT_flags}};
 
 // FUNCTION: LEGOBATMAN 0x005e8700
 // Adds a bolt type to the first free world slot (inlined on the Mac); type in
@@ -1090,18 +1110,7 @@ struct BTFixUp_s {
   void (*fn[5])(struct bolt_s *); // 0x08, copied to the type at 0x40
 };
 
-struct BTSys_s {
-  BoltTypeKw_s *types;                                         // 0x0
-  BTFixUp_s *fixups;                                           // 0x4
-  i32 count;                                                   // 0x8
-  void (*stop_targeting)(struct BoltObj_s *, NUVEC *, i32);    // 0xc
-  void (*debris)(struct bolt_s *, NUVEC *, i32, NUVEC *, i32); // 0x10
-  void (*shoot_origin)(struct BoltObj_s *, NUVEC *);           // 0x14
-  i32 (*shoot_direction)(struct BoltObj_s *, NUVEC *,
-                         struct BoltTypeKw_s *);  // 0x18
-  i32 (*hit_part)(struct bolt_s *, void *);       // 0x1c
-  i32 (*alternate_fire)(struct BoltObj_s *, i32); // 0x20
-};
+#include "bolts_unk_types.h"
 
 // Raw view of the per-character runtime data (0x240 bytes).
 struct BTCharData_s {
@@ -1274,7 +1283,7 @@ void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end) {
               (variptr_u *)buf, (variptr_u *)buf_end, count * 0xb0);
           BoltSys->count = 0;
           parser = NuFParOpen(file);
-          NuFParPushCom(parser, (nufpcomjmp_s *)BoltType_ConfigKeywords);
+          NuFParPushCom(parser, BoltType_ConfigKeywords);
           inside = 0;
           if (parser != 0) {
             while (NuFParGetLine(parser) != 0) {
@@ -1492,7 +1501,7 @@ void BoltTypes_Configure(BTWorld_s *world, char *config) {
     return;
   }
 
-  NuFParPushCom(parser, (nufpcomjmp_s *)BoltType_ConfigKeywords);
+  NuFParPushCom(parser, BoltType_ConfigKeywords);
   BoltTypeKw_s type;
   i32 reading_type = 0;
   while (NuFParGetLine(parser) != 0) {

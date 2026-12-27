@@ -244,11 +244,7 @@ void FUN_0064c930(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale,
   NuQFntSetCoordinateSystem(3);
 }
 
-struct Unk0064cdd0Entry {
-  char pad0[0xc];
-  i32 id;
-  char pad1[0x2c - 0x10];
-};
+#include "gamestatus_lsw_unk_types.h"
 Unk0064cdd0Entry *g_unk00ad1880;
 
 // FUNCTION: LEGOBATMAN 0x0064cdd0
@@ -1576,11 +1572,6 @@ struct StatusWorldObjects64 {
   void *debris;
   char pad13c[0x2b04 - 0x13c];
   StatusObject64 *objects;
-};
-struct StatusMiniKitRow64 {
-  i16 icon;
-  u16 score;
-  char pad4[0x3c - 4];
 };
 // GLOBAL: LEGOBATMAN 0x00ad12c0
 StatusLighting64 g_unk00ad12c0;

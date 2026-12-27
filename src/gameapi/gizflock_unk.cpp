@@ -535,7 +535,7 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 #include "../nu2api/nufile/nufpar.h"
 
 // GLOBAL: LEGOBATMAN 0x00967db8
-extern void *g_unk00967db8[];
+void *g_unk00967db8[3] = {(void *)"anim_speed", (void *)GizFlock_Config_anim_speed};
 
 // FUNCTION: LEGOBATMAN 0x00665f80
 void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,

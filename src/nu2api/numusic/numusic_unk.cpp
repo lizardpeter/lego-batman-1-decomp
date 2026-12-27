@@ -646,7 +646,7 @@ void NuMusic::BuildSoundTable(VARIPTR *cursor, VARIPTR end) {
 
 // The top-level command table (NUFPCOMJMP).
 // GLOBAL: LEGOBATMAN 0x0094ec30
-extern u8 top_jmp_tab[];
+nufpcomjump_s top_jmp_tab[11] = {{"ALBUM", (void (*)(NUFPAR *, void *))NuMusic::xsAlbum}, {"ACTION", (void (*)(NUFPAR *, void *))NuMusic::xsAction}, {"QUIET", (void (*)(NUFPAR *, void *))NuMusic::xsQuiet}, {"OVERLAY", (void (*)(NUFPAR *, void *))NuMusic::xsOverlay}, {"SIGNATURE", (void (*)(NUFPAR *, void *))NuMusic::xsSignature}, {"CUTSCENE", (void (*)(NUFPAR *, void *))NuMusic::xsCutscene}, {"NOMUSIC", (void (*)(NUFPAR *, void *))NuMusic::xsNoMusicC}, {"GLOBALATTENUATION", (void (*)(NUFPAR *, void *))NuMusic::xsGlobalAttenuation}, {"PATH", (void (*)(NUFPAR *, void *))NuMusic::xsPath}, {"STRICT", (void (*)(NUFPAR *, void *))NuMusic::xsStrict}};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nusound_music.cpp
@@ -1649,7 +1649,8 @@ void NuMusic::xAttenuation(NUFPAR *parser) {
 }
 
 // track keyword table
-extern u8 track_jmp_tab[];
+// GLOBAL: LEGOBATMAN 0x0094ebb8
+nufpcomjump_s track_jmp_tab[15] = {{"IDENT", (void (*)(NUFPAR *, void *))NuMusic::xsIdent}, {"ID", (void (*)(NUFPAR *, void *))NuMusic::xsIdent}, {"IDENT", (void (*)(NUFPAR *, void *))NuMusic::xsIdent}, {"INDEX", (void (*)(NUFPAR *, void *))NuMusic::xsIndex}, {"IX", (void (*)(NUFPAR *, void *))NuMusic::xsIndex}, {"NOMUSIC", (void (*)(NUFPAR *, void *))NuMusic::xsNoMusic}, {"STARTPOINT", (void (*)(NUFPAR *, void *))NuMusic::xsIndex}, {"NODUCK", (void (*)(NUFPAR *, void *))NuMusic::xsNoDuck}, {"DUCK", (void (*)(NUFPAR *, void *))NuMusic::xsDuck}, {"LOOPING", (void (*)(NUFPAR *, void *))NuMusic::xsLooping}, {"LOOP", (void (*)(NUFPAR *, void *))NuMusic::xsLooping}, {"NONLOOPING", (void (*)(NUFPAR *, void *))NuMusic::xsNonLooping}, {"NOLOOP", (void (*)(NUFPAR *, void *))NuMusic::xsNonLooping}, {"ATTENUATION", (void (*)(NUFPAR *, void *))NuMusic::xsAttenuation}};
 
 // FUNCTION: LEGOBATMAN 0x00538c90
 void NuMusic::ParseTrack(i32 track_class, NUFPAR *parser) {

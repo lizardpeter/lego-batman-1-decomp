@@ -1077,13 +1077,19 @@ void CC_backpack_locators(NUFPAR *parser) {
 i16 DefinedLocators_FindIX(char *name);
 
 #include "../nu2api/numath/nutrig_unk.h"
-typedef struct nufpcomjmp_s NUFPCOMJMP;
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963fec
 i32 g_unk00963fec = -1;
+void CC_headlight_locator(NUFPAR *parser);
+void CC_headlight_colour(NUFPAR *parser);
+void CC_headlight_angle(NUFPAR *parser);
+void CC_headlight_xang(NUFPAR *parser);
+void CC_headlight_yrot_speed(NUFPAR *parser);
+void CC_headlight_flash_on_time(NUFPAR *parser);
+void CC_headlight_flash_off_time(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00963ff0
-extern NUFPCOMJMP g_unk00963ff0[];
+NUFPCOMJMP g_unk00963ff0[8] = {{"locator", (void (*)(NUFPAR *))CC_headlight_locator}, {"colour", (void (*)(NUFPAR *))CC_headlight_colour}, {"angle", (void (*)(NUFPAR *))CC_headlight_angle}, {"xang", (void (*)(NUFPAR *))CC_headlight_xang}, {"yrot_speed", (void (*)(NUFPAR *))CC_headlight_yrot_speed}, {"flash_on_time", (void (*)(NUFPAR *))CC_headlight_flash_on_time}, {"flash_off_time", (void (*)(NUFPAR *))CC_headlight_flash_off_time}};
 
 // parser arrives in esi (static custom convention)
 // FUNCTION: LEGOBATMAN 0x00623850

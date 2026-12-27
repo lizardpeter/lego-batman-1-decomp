@@ -6,6 +6,7 @@
 
 #include "../gameapi/area_unk.h"
 #include "../gameapi/doors_unk_vars.h"
+#include "../gameapi/gizmoblowups_unk_types.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/playeritems_unk_vars.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
@@ -56,6 +57,7 @@
 #include "players_unk_api.h"
 #include "powerup_unk_api.h"
 #include "shop_unk_api.h"
+#include "shop_unk_types.h"
 #include "sockpar_unk_api.h"
 #include "unk_0040a860_api.h"
 #include "unk_0040d270_api.h"
@@ -1907,7 +1909,7 @@ extern i32 (*g_unk00ad1dc0)(char *obj);
 // GLOBAL: LEGOBATMAN 0x00ad1dc4
 extern i16 (*g_unk00ad1dc4)(void *);
 // GLOBAL: LEGOBATMAN 0x00937928
-extern char g_unk00937928[];
+Unk004e59a0Ent g_unk00937928[13] = {{860, 0, {-1}}, {861, 0, {-1}}, {862, 0, {-1}}, {863, 0, {-1}, 1000}, {864, 0, {-1}, 2000}, {865, 0, {-1}, 3000}, {866, 0, {-1}, 4000}, {867, 0, {-1}, 5000}, {868, 0, {-1}, 6000}, {869, 0, {-1}, 7000}, {870, 0, {-1}, 8000}, {871, 0, {-1}, 9000}, {872, 0, {-1}, 10000}};
 // GLOBAL: LEGOBATMAN 0x0093faa8
 extern char g_unk0093faa8[];
 // GLOBAL: LEGOBATMAN 0x009ca9a0
@@ -1922,10 +1924,16 @@ extern HUBAREAINFO g_unk0093ea80;
 extern HUBEPISODEINFO g_unk0093f2c0;
 // GLOBAL: LEGOBATMAN 0x009375c0
 extern SHARDSYS_s g_unk009375c0;
+extern i8 g_unk009ce749;
+extern i8 g_unk009ce74a;
 // GLOBAL: LEGOBATMAN 0x009450e4
-extern TRANSFORM_TYPE_s g_unk009450e4[];
+TRANSFORM_TYPE_s g_unk009450e4[3] = {{"Transform_Freeze", (u8 *)&g_unk009ce749}, {"Transform_Plant", (u8 *)&g_unk009ce74a}};
+extern i8 g_unk009ce590;
+extern i8 g_unk009ce591;
+extern i8 g_unk009ce592;
+extern i8 g_unk009ce593;
 // GLOBAL: LEGOBATMAN 0x00944fd4
-extern TORPEDO_TYPE_s g_unk00944fd4[];
+TORPEDO_TYPE_s g_unk00944fd4[5] = {{"Torpedo - Batwing", (u8 *)&g_unk009ce590}, {"Torpedo - Robin Jetski", (u8 *)&g_unk009ce591}, {"Torpedo - Penguin U-Boat", (u8 *)&g_unk009ce592}, {"Torpedo - Scarecrow Plane", (u8 *)&g_unk009ce593}};
 
 // from saga-pc legogame/game.cpp
 // FUNCTION: LEGOBATMAN 0x004375e0
@@ -1944,7 +1952,7 @@ void InitGameAfterConfig(void) {
   g_unk00ab08f8 = 1;
   g_unk00ab08fc = 1;
   g_unk00ab0900 = 1;
-  Unk_004e59a0((Unk004e59a0Ent *)g_unk00937928);
+  Unk_004e59a0(g_unk00937928);
   for (i = 0; i < EPISODECOUNT; i++) {
     COMPLETIONPOINTS += g_unk00ab08d4;
     CompletionPointInfo.f_0[0] += g_unk00ab08d4;

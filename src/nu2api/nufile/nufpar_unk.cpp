@@ -164,19 +164,6 @@ extern "C" i32 NuFParGetInt(NUFPAR *parser) {
 }
 
 typedef void nufpcomfn(NUFPAR *parser);
-typedef void nufpcomctxfn(NUFPAR *parser, void *ctx);
-
-typedef struct nufpcomjump_s {
-  char *fn_name;
-  nufpcomctxfn *fn;
-} NUFPCOMJUMP;
-
-// The same table as the context-less parser reads it.
-typedef struct nufpcomjmp_noctx_s {
-  char *fn_name;
-  nufpcomfn *fn;
-} NUFPCOMJMP;
-
 // NuStrICmp (0x006dc3a0, nucore/nupad_gen.cpp). The original's two interpreters
 // were compiled with its body in sight: VC8 then knows it writes no memory and
 // keeps the keyword and table loads across the call. Inline, so this copy adds

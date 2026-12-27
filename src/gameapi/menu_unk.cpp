@@ -34,12 +34,7 @@ static void NuPrimPushCoordSystemInline(i32 cs);
 // FUNCTION: LEGOBATMAN 0x006bed70
 static void NuPrimPopCoordSystemInline(void);
 
-typedef struct MENUFNINFO_s {
-  u32 data[5];
-  i16 memory_x;
-  i16 memory_y;
-  u32 data2;
-} MENUFNINFO;
+#include "menu_unk_types.h"
 
 #include "../nu2api/nu3d/numtl.h"
 #include "menu_unk_vars.h"

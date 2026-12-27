@@ -735,7 +735,141 @@ i32 PC_CONTROL_SCREEN::CountPlayerRows(PC_CONTROL_ROW *row) {
 
 extern PC_CONTROL_ITEM *PcControlRows[];
 const char *PcControlText[670];
-extern i16 *PcControlTextIds[];
+extern i16 g_unk009cd8c4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8b8
+short PcControlTextIds_Default_9cd8b8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb58
+short PcControlTextIds_Default_9cdb58;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb5c
+short PcControlTextIds_Default_9cdb5c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb60
+short PcControlTextIds_Default_9cdb60;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb64
+short PcControlTextIds_Default_9cdb64;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb68
+short PcControlTextIds_Default_9cdb68;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb6c
+short PcControlTextIds_Default_9cdb6c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb70
+short PcControlTextIds_Default_9cdb70;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb74
+short PcControlTextIds_Default_9cdb74;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb78
+short PcControlTextIds_Default_9cdb78;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb7c
+short PcControlTextIds_Default_9cdb7c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb80
+short PcControlTextIds_Default_9cdb80;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb84
+short PcControlTextIds_Default_9cdb84;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb88
+short PcControlTextIds_Default_9cdb88;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb8c
+short PcControlTextIds_Default_9cdb8c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb90
+short PcControlTextIds_Default_9cdb90;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb94
+short PcControlTextIds_Default_9cdb94;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb98
+short PcControlTextIds_Default_9cdb98;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb9c
+short PcControlTextIds_Default_9cdb9c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba0
+short PcControlTextIds_Default_9cdba0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba4
+short PcControlTextIds_Default_9cdba4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba8
+short PcControlTextIds_Default_9cdba8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8c8
+short PcControlTextIds_Default_9cd8c8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8cc
+short PcControlTextIds_Default_9cd8cc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbac
+short PcControlTextIds_Default_9cdbac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb0
+short PcControlTextIds_Default_9cdbb0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb4
+short PcControlTextIds_Default_9cdbb4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc0
+short PcControlTextIds_Default_9cdbc0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb8
+short PcControlTextIds_Default_9cdbb8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc4
+short PcControlTextIds_Default_9cdbc4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbbc
+short PcControlTextIds_Default_9cdbbc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc8
+short PcControlTextIds_Default_9cdbc8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbcc
+short PcControlTextIds_Default_9cdbcc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd0
+short PcControlTextIds_Default_9cdbd0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd4
+short PcControlTextIds_Default_9cdbd4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd8
+short PcControlTextIds_Default_9cdbd8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe0
+short PcControlTextIds_Default_9cdbe0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe4
+short PcControlTextIds_Default_9cdbe4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbdc
+short PcControlTextIds_Default_9cdbdc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe8
+short PcControlTextIds_Default_9cdbe8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbec
+short PcControlTextIds_Default_9cdbec;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf0
+short PcControlTextIds_Default_9cdbf0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf4
+short PcControlTextIds_Default_9cdbf4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf8
+short PcControlTextIds_Default_9cdbf8;
+// GLOBAL: LEGOBATMAN 0x00934000
+i16 *PcControlTextIds[46] = {(short *)&PcControlTextIds_Default_9cd8b8, (short *)&g_unk009cd8c4, (short *)&PcControlTextIds_Default_9cdb58, (short *)&PcControlTextIds_Default_9cdb5c, (short *)&PcControlTextIds_Default_9cdb60, (short *)&PcControlTextIds_Default_9cdb64, (short *)&PcControlTextIds_Default_9cdb68, (short *)&PcControlTextIds_Default_9cdb6c, (short *)&PcControlTextIds_Default_9cdb70, (short *)&PcControlTextIds_Default_9cdb74, (short *)&PcControlTextIds_Default_9cdb78, (short *)&PcControlTextIds_Default_9cdb7c, (short *)&PcControlTextIds_Default_9cdb80, (short *)&PcControlTextIds_Default_9cdb84, (short *)&PcControlTextIds_Default_9cdb88, (short *)&PcControlTextIds_Default_9cdb8c, (short *)&PcControlTextIds_Default_9cdb90, (short *)&PcControlTextIds_Default_9cdb94, (short *)&PcControlTextIds_Default_9cdb98, (short *)&PcControlTextIds_Default_9cdb9c, (short *)&PcControlTextIds_Default_9cdba0, (short *)&PcControlTextIds_Default_9cdba4, (short *)&PcControlTextIds_Default_9cdba8, (short *)&PcControlTextIds_Default_9cd8c8, (short *)&PcControlTextIds_Default_9cd8cc, (short *)&PcControlTextIds_Default_9cdbac, (short *)&PcControlTextIds_Default_9cdbb0, (short *)&PcControlTextIds_Default_9cdbb4, (short *)&PcControlTextIds_Default_9cdbc0, (short *)&PcControlTextIds_Default_9cdbb8, (short *)&PcControlTextIds_Default_9cdbc4, (short *)&PcControlTextIds_Default_9cdbbc, (short *)&PcControlTextIds_Default_9cdbc8, (short *)&PcControlTextIds_Default_9cdbcc, (short *)&PcControlTextIds_Default_9cdbd0, (short *)&PcControlTextIds_Default_9cdbd4, (short *)&PcControlTextIds_Default_9cdbd8, (short *)&PcControlTextIds_Default_9cdbe0, (short *)&PcControlTextIds_Default_9cdbe4, (short *)&PcControlTextIds_Default_9cdbdc, (short *)&PcControlTextIds_Default_9cdbe8, (short *)&PcControlTextIds_Default_9cdbec, (short *)&PcControlTextIds_Default_9cdbf0, (short *)&PcControlTextIds_Default_9cdbf4, (short *)&PcControlTextIds_Default_9cdbf8};
 extern char **TTab;
 extern PC_CONTROL_SCREEN PcControlScreen;
 // FUNCTION: LEGOBATMAN 0x00405b60

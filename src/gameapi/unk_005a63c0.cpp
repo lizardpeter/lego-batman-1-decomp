@@ -46,9 +46,7 @@ struct Unk5a64b0Entry {
   i16 sfx1;
   i16 sfx2;
 };
-struct Unk5a64b0Block {
-  Unk5a64b0Entry *entries;
-};
+#include "unk_005a63c0_types.h"
 
 // FUNCTION: LEGOBATMAN 0x005a64b0
 void FUN_005a64b0(Unk5a64b0Block *b) {

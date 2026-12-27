@@ -440,8 +440,9 @@ struct AREADATA_s;
 extern AREADATA_s *ADataList;
 // GLOBAL: LEGOBATMAN 0x00acb6c0
 extern i32 g_unk00acb6c0;
+int Ret6_004f6850();
 // GLOBAL: LEGOBATMAN 0x009441a4
-extern i32 (*g_unk009441a4)(void);
+i32 (*g_unk009441a4)(void) = (i32 (*)())Ret6_004f6850;
 
 void UpdateFrameCounters(void);
 void PortalDoors_Update(WORLDINFO_s *world);

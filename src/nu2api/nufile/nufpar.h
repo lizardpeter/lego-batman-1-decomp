@@ -36,3 +36,15 @@ typedef struct nufpar_s {
   void *separator_list;   // 0x97c
   void *separator_tokens; // 0x980
 } NUFPAR;
+
+// A keyword and what reads the rest of its line. A table ends with an empty one.
+typedef struct nufpcomjmp_s {
+  char *fn_name;
+  void (*fn)(NUFPAR *parser);
+} NUFPCOMJMP;
+
+// The same for NuFParPushComCTX, whose functions get the caller's object too.
+typedef struct nufpcomjump_s {
+  char *fn_name;
+  void (*fn)(NUFPAR *parser, void *context);
+} NUFPCOMJUMP;

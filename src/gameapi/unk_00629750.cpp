@@ -92,10 +92,7 @@ char *SecurityDoor_OutputName = "Opened";
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 
-typedef struct SECURITYDOORTYPE_s {
-  char *name;
-  u8 pad4[0x8c - 4];
-} SECURITYDOORTYPE;
+#include "unk_00629750_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00acd774
 static SECURITYDOORTYPE *SecurityDoorTypes = 0;
