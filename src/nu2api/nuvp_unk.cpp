@@ -930,7 +930,7 @@ struct __declspec(align(16)) BoxCorner {
 };
 u16 g_unk00897b18[36] = {0, 1, 2, 2, 3, 0, 3, 2, 6, 6, 7, 3, 7, 6, 5, 5, 4, 7,
                          4, 5, 1, 1, 0, 4, 1, 5, 6, 6, 2, 1, 4, 0, 3, 3, 7, 4};
-extern u16 cubeEdgeIndices[24];
+extern const u16 cubeEdgeIndices[12][2];
 struct numtl_s;
 extern numtl_s *g_unk029e3c5c;
 

@@ -1214,6 +1214,7 @@ __declspec(noinline) SplinePointBlock::SplinePointBlock() {
                                                 EDSPLINE_FILE, 0x105);
 }
 
+// SYNTHETIC: LEGOBATMAN 0x0079b0c0 SplinePointBlock::~SplinePointBlock
 // SYNTHETIC: LEGOBATMAN 0x0079ec30 SplinePointBlock::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x0079ec90

@@ -182,7 +182,7 @@ bool PreInterpretor::evaluateExpressionRecurse(OpNode *node, int &result) {
 }
 
 const char *ShaderRegisterComponents(i32 first, i32 variable_count);
-extern i32 g_unk0086f9d0[];
+extern const i32 g_unk0086f9d0[];
 struct Unk699740Uniform {
   char pad0[0x14];
   i32 register_index; // 0x14

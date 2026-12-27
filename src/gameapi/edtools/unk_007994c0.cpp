@@ -1068,25 +1068,6 @@ void Unk_0079b0b0(void) {}
 // GLOBAL: LEGOBATMAN 0x02a125cc
 extern GMemPool *g_unk02a125cc;
 
-// GLOBAL: LEGOBATMAN 0x0090ae98
-extern char g_unk0090ae98[];
-
-struct Unk_0079b0c0_s {
-  const void *vtable; // 0x0
-  u32 unk_04[2];
-  i32 capacity; // 0xc
-  u32 unk_10;
-  ChainNodeB *data; // 0x14
-  void Destroy();
-};
-
-// FUNCTION: LEGOBATMAN 0x0079b0c0
-void Unk_0079b0c0_s::Destroy() {
-  vtable = g_unk0090ae98;
-  if (data != NULL)
-    g_unk02a125cc->Release(data, capacity << 4, 0);
-}
-
 // FUNCTION: LEGOBATMAN 0x0079b0f0
 void Unk_0079b0f0(void) {}
 

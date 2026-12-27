@@ -44,7 +44,7 @@ u16 PostShadowCubeFaceIndices[6][4] = {{0, 1, 2, 3}, {3, 2, 6, 7},
                                        {7, 6, 5, 4}, {4, 5, 1},
                                        {1, 5, 6, 2}, {4, 0, 3, 7}};
 // GLOBAL: LEGOBATMAN 0x00897b60
-extern u16 cubeEdgeIndices[12][2];
+extern const u16 cubeEdgeIndices[12][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 0}, {4, 5}, {5, 6}, {6, 7}, {7, 4}, {0, 4}, {1, 5}, {2, 6}, {3, 7}};
 // GLOBAL: LEGOBATMAN 0x00897b90
 i32 cubeEdgeTopologies[12][2] = {{3},    {4},    {1},    {5},
                                  {2, 3}, {2, 4}, {2, 1}, {2, 5},
@@ -2029,7 +2029,7 @@ void Unk_00707da0_Caller(Unk707da0Mtx *in, char *out) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00897df0
-extern NUMTX g_unk00897df0;
+extern const NUMTX g_unk00897df0 = {0.5f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.0f, 0.5f, 0.5f, 0.5f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x00707f20
 static void FUN_00707f20(char *light, char *out) {
@@ -3166,7 +3166,7 @@ f32 g_unk009a782c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009a7828
 f32 g_unk009a7828 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00898390
-extern NUMTX g_unk00898390;
+extern const NUMTX g_unk00898390 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 
 struct Vec4Copy007287d0 {
   f32 x, y, z, w;

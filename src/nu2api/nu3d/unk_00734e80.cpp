@@ -3394,7 +3394,7 @@ struct Src00737320 {
   i32 first;
 };
 void FUN_0072b170(Out00737320 *out, Src00737320 *src, Item00737320 *in);
-extern NUMTX g_unk00897df0;
+extern const NUMTX g_unk00897df0;
 
 struct Unk707da0Mtx {
   f32 f[16];

@@ -8385,7 +8385,8 @@ extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj_,
   }
 }
 
-extern i32 g_unk00871b64[];
+// GLOBAL: LEGOBATMAN 0x00871b64
+extern const i32 g_unk00871b64[5] = {-65536, -16711936, -16711681, -65281, -256};
 
 // FUNCTION: LEGOBATMAN 0x006af7e0
 i32 FUN_006af7e0(i32 index) { return g_unk00871b64[index]; }

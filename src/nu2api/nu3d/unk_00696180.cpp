@@ -1221,7 +1221,7 @@ StringBuffer &StringBuffer::FUN_00697bb0(i32 v) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0086f9d0
-extern i32 g_unk0086f9d0[]; // component count per type
+extern const i32 g_unk0086f9d0[22] = {-1, 1, 1, 2, 3, 4, 9, 16, 1, 1, 2, 3, 4, 9, 16, 1, 1, -1, -1, -1, -1, -1};
 // GLOBAL: LEGOBATMAN 0x0099ac20
 extern const char *g_unk0099ac20[]; // name per type
 

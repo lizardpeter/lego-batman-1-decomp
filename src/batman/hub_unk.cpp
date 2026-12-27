@@ -5722,7 +5722,7 @@ struct ShopArg;
 // GLOBAL: LEGOBATMAN 0x00859ed0
 extern const nuvec_s g_unk00859ed0 = {0.7f};
 // GLOBAL: LEGOBATMAN 0x00859ee0
-extern const nuvec_s g_unk00859ee0;
+extern const nuvec_s g_unk00859ee0 = {1.1f, 1.0f, 0.4f};
 // GLOBAL: LEGOBATMAN 0x0093ea2c
 extern i32 HubTrueJediTypeAlpha;
 // GLOBAL: LEGOBATMAN 0x0093ea6c

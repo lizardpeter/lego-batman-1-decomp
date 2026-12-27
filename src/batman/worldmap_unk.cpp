@@ -894,7 +894,7 @@ extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0085fb04
-extern i32 g_unk0085fb04[3];
+extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 // GLOBAL: LEGOBATMAN 0x00945f64
 char *g_unk00945f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5", "dummychar_1", "dummychar_2", "dummychar_3"};
 i32 Episode_CountOpenAreas(i32 episode, i32 filter);

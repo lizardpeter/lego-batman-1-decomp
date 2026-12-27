@@ -642,7 +642,7 @@ i32 CustomiserInternal::GetNextMode(i32 i) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0086ede8
-extern f32 g_unk0086ede8[];
+extern const f32 g_unk0086ede8[2] = {0.25f, 0.25f};
 // GLOBAL: LEGOBATMAN 0x00ad2a20
 f32 g_unk00ad2a20[8];
 
@@ -872,7 +872,6 @@ i32 FUN_00672f70(i32 i) { return g_customiserInternal.angles[i][1]; }
 // GLOBAL: LEGOBATMAN 0x009686c0
 static f32 g_unk009686c0 = 1.0f;
 extern f32 g_unk00ad2a20[];
-extern f32 g_unk0086ede8[];
 struct Vec00674140 {
   char pad[0x40];
 };

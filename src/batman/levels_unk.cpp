@@ -3281,9 +3281,9 @@ extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 ClimbTypes[];
 // GLOBAL: LEGOBATMAN 0x0085e144
-extern f32 g_unk0085e144[];
+extern const f32 g_unk0085e144[4] = {5e+01f, 0.0f, 0.0f, 5e+01f};
 // GLOBAL: LEGOBATMAN 0x0085e154
-extern f32 g_unk0085e154[];
+extern const f32 g_unk0085e154[4] = {0.0f, 5e+01f, 5e+01f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x00851344
 extern const f32 g_unk00851344;
 void FUN_00416380(CABLE_s *c);
@@ -4296,9 +4296,7 @@ void ShopComputer::RenderCodeText(char *s, const VuVec &pos, f32 scale,
 // GLOBAL: LEGOBATMAN 0x009363e0
 extern i16 g_unk009363e0;
 // GLOBAL: LEGOBATMAN 0x0085f688
-u32 g_unk0085f688 = 0x3f000000;
-// GLOBAL: LEGOBATMAN 0x0085f68c
-extern u32 g_unk0085f68c;
+extern const numtldiffuse_s g_unk0085f688 = {0.5f, 0.5f, 0.5f};
 // GLOBAL: LEGOBATMAN 0x0085f690
 extern u32 g_unk0085f690;
 
@@ -4311,7 +4309,7 @@ void ShopComputer ::RenderHackingScreen() {
     i32 id = icon->shader.tids[0];
     if (id != mtls[0]->tex_id) {
       mtls[0]->tex_id = (i16)id;
-      mtls[0]->diffuse = *(numtldiffuse_s *)&g_unk0085f688;
+      mtls[0]->diffuse = g_unk0085f688;
       mtls[0]->opacity = icon->opacity;
       NuMtlUpdate(mtls[0]);
     }
@@ -4973,7 +4971,7 @@ void ShopComputer::RenderCostText(u32 score, f32 x, f32 y, f32 scale,
 // GLOBAL: LEGOBATMAN 0x0085caec
 extern const f32 g_unk0085caec;
 // GLOBAL: LEGOBATMAN 0x0085f694
-extern numtldiffuse_s g_unk0085f694;
+extern const numtldiffuse_s g_unk0085f694 = {0.0f, 0.0f, 0.0f};
 char *FUN_004e8a50(i32 n);
 i32 FUN_004e8d90(i32 kind, i32 idx);
 i32 FUN_004ed1e0(i32 index, i32 *out);
@@ -5031,7 +5029,7 @@ void ShopComputer::RenderMainMenu() {
         } else {
           mat = mtls[k];
           mtls[k]->diffuse =
-              (tmp != 0) ? *(numtldiffuse_s *)&g_unk0085f688 : g_unk0085f694;
+              (tmp != 0) ? g_unk0085f688 : g_unk0085f694;
           mtls[k]->opacity = ic->opacity;
           mtls[k]->tex_id = (ic->tex_id != 0) ? ic->tex_id : ic->shader.tids[0];
           NuMtlUpdate(mtls[k]);
