@@ -87,13 +87,13 @@ i32 NuInstSurfGeom::Destroy() {
 
 struct InstSurfEntry44 {
   void *key;
-  i32 x4; // element count
-  i32 x8;
+  i32 count;
+  i32 matrix_count; // 0x08
   void *xc;
   void *x10;
-  void *x14;
+  NUMTX *matrices; // 0x14
   char pad18[0x24 - 0x18];
-  i32 x24;
+  i32 frame_stamp; // 0x24
   char pad28[0x2c - 0x28];
 };
 // GLOBAL: LEGOBATMAN 0x029f3ec0
@@ -173,10 +173,10 @@ i32 NuInstSurfGeom_Add(IsgKey *format) {
   g_unk029f3ec0++;
   InstSurfEntry44 *record = &g_unk029f3ec4[g_unk029f3ec0 - 1];
   record->key = format;
-  record->x4 = count;
-  record->x24 = 0;
-  record->x8 = 0;
-  record->x14 = 0;
+  record->count = count;
+  record->frame_stamp = 0;
+  record->matrix_count = 0;
+  record->matrices = 0;
   record->xc = 0;
   record->x10 = 0;
   if (!FUN_006e90b0((GeomStrip *)record, count)) {
@@ -242,8 +242,8 @@ i32 Unk_0070a0a0(void *key) {
         if (old != NULL) {
           if (old->x10 != NULL)
             NuMemFreeFn(old->x10, __FILE__, 0x124);
-          if (old->x14 != NULL)
-            NuMemFreeFn(old->x14, __FILE__, 0x126);
+          if (old->matrices != NULL)
+            NuMemFreeFn(old->matrices, __FILE__, 0x126);
           NuMemFreeFn(old, __FILE__, 0x128);
         }
         g_unk029f3ec0--;

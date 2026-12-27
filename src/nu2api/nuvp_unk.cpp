@@ -20,6 +20,7 @@
 #include "numath/nuvec_unk_api.h"
 #include "nuvp_unk_vars.h"
 #include "nucore/nuapi_unk.h"
+#include "nu3d/nuwind.h"
 
 typedef struct PC_SPECIAL_PROJECTION_ADJUST { // size 0x10
   f32 x_scale;                                // 0x0
@@ -1869,24 +1870,6 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
   FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
 }
 
-struct NUWIND {
-  i32 texture_ids[8];  // 0x00
-  i32 texture_ids2[8]; // 0x20
-  u8 unk40[0x48 - 0x40];
-  i32 current; // 0x48
-  f32 unk4c;   // 0x4c
-  f32 unk50;   // 0x50
-  u8 unk54[0x58 - 0x54];
-  f32 unk58; // 0x58
-  u8 unk5c[0x64 - 0x5c];
-  f32 unk64; // 0x64
-  f32 unk68; // 0x68
-  f32 unk6c; // 0x6c
-  f32 unk70; // 0x70
-  f32 unk74; // 0x74
-};
-
-struct nuwind_s;
 
 struct Unk71f0e0 {
   i32 a[8];
@@ -1964,9 +1947,9 @@ void FUN_0071f1d0(NUWIND *wind, f32 value) {
 void FUN_0071f200(NUWIND *wind, f32 value) {
   if (wind != NULL) {
     if (value > 0.0f) {
-      wind->unk58 = value;
+      wind->phase_speed_scale = value;
     } else {
-      wind->unk58 = 0.0f;
+      wind->phase_speed_scale = 0.0f;
     }
   }
 }
@@ -1975,9 +1958,9 @@ void FUN_0071f200(NUWIND *wind, f32 value) {
 void FUN_0071f230(NUWIND *wind, f32 value) {
   if (wind != NULL) {
     if (value > 0.0f) {
-      wind->unk64 = value;
+      wind->scale64 = value;
     } else {
-      wind->unk64 = 0.0f;
+      wind->scale64 = 0.0f;
     }
   }
 }

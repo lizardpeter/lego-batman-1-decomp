@@ -24,6 +24,7 @@
 #include "numath/nuvec4_unk_api.h"
 #include "numath/nuvec_unk_api.h"
 #include "nucore/nuapi_unk.h"
+#include "nu3d/nuwind.h"
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 i32 g_unk00b0bab8[16];
 
@@ -100,14 +101,6 @@ typedef struct nudisplaysortnode_s {
 extern i32 g_unk029f4528;
 extern NUDISPLAYSORTNODE *g_unk029f452c;
 
-typedef struct nuwind_s { // size 0x38
-  u8 pad0[0x54];
-  f32 phase;                   // 0x54
-  f32 phase_speed_scale;       // 0x58
-  f32 accumulated_time;        // 0x5c
-  f32 scaled_accumulated_time; // 0x60
-  f32 scale64;                 // 0x64
-} NUWIND;
 
 const f64 nu_wind_phase_scale = 1.0 / 256.0;
 
@@ -2322,9 +2315,7 @@ extern i32 PS2_VREZ_H; // One of the header's statics, renamed: this file also
                        // defines the global
                        // NuPrim2DAddCLR (0x723fc0).
 
-#define NuPrim2DAddCLR NuPrim2DAddCLRLocal
 #include "numath/nuinline_unk.h"
-#undef NuPrim2DAddCLR
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 void *NuScratchAlloc128(i32 size);
 extern "C" void NuScratchRelease(void);
@@ -2603,7 +2594,7 @@ void FUN_007228d0(i32 paused) {
       FUN_006ef3d0(0);
       FUN_006f5b20(13, 7, (PrimMtl *)g_unk029ee7f0.f_0);
       for (k = 0; k < 4; ++k) {
-        NuPrim2DAddCLRLocal(
+        NuPrim2DAddCLR(
             (alphas[1 - (k & 1)] << 24) | ((blues[1 - (k & 1)] & 0xff) << 16) |
             ((greens[1 - (k & 1)] & 0xff) << 8) | (reds[1 - (k & 1)] & 0xff));
         Unk029dcd34 *vertex = *g_unk029dcd34;
@@ -2860,7 +2851,7 @@ void FUN_007233b0(i32 paused) {
         FUN_006ef3d0(0);
         FUN_006f5b20(13, 7, (PrimMtl *)g_unk029ee7f0.f_0);
         for (k = 0; k < 4; ++k) {
-          NuPrim2DAddCLRLocal(e->color);
+          NuPrim2DAddCLR(e->color);
           Unk029dcd34 *vertex = *g_unk029dcd34;
           vertex->u = tex_u[k];
           vertex->v = tex_v[k];
@@ -2962,10 +2953,8 @@ void Unk_00723f90(void) {}
 // FUNCTION: LEGOBATMAN 0x00723fa0
 i32 Unk_00723fa0(void) { return NuLgtLaserCnt + NuLgtArcLaserCnt > 0; }
 
-// name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00723fc0
-extern "C" u8 NuPrim2DAddCLR(i32 minimum_unused, i32 maximum_unused,
+extern "C" u8 FUN_00723fc0(i32 minimum_unused, i32 maximum_unused,
                              f32 value) {
   return (u8)MIN(255.0f, MAX(0.0f, value));
 }
@@ -2999,22 +2988,22 @@ extern "C" void RenderPostClearScreen(void) {
   ++NuPrimCSPos;
   FUN_006ef3d0(1);
   FUN_006f5b20(13, 7, NULL);
-  NuPrim2DAddCLRLocal(0x80000000);
+  NuPrim2DAddCLR(0x80000000);
   vertex = *g_unk029dcd34;
   vertex->u = 0.0f;
   vertex->v = 0.0f;
   NuPrim2DAddXYZ(-1.0f, -1.0f, 0.0f);
-  NuPrim2DAddCLRLocal(0x80000000);
+  NuPrim2DAddCLR(0x80000000);
   vertex = *g_unk029dcd34;
   vertex->u = 1.0f;
   vertex->v = 0.0f;
   NuPrim2DAddXYZ(1.0f, -1.0f, 0.0f);
-  NuPrim2DAddCLRLocal(0x80000000);
+  NuPrim2DAddCLR(0x80000000);
   vertex = *g_unk029dcd34;
   vertex->u = 0.0f;
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(-1.0f, 1.0f, 0.0f);
-  NuPrim2DAddCLRLocal(0x80000000);
+  NuPrim2DAddCLR(0x80000000);
   vertex = *g_unk029dcd34;
   vertex->u = 1.0f;
   vertex->v = 1.0f;
@@ -3151,7 +3140,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
         colour = ((u32)(u8)MIN(255.0f, MAX(0.0f, brightness)) << 16) |
                  ((u32)(u8)MIN(255.0f, MAX(0.0f, brightness)) << 8) |
                  (u32)(u8)MIN(255.0f, MAX(0.0f, brightness)) | ((u32)128 << 24);
-        NuPrim2DAddCLRLocal(colour);
+        NuPrim2DAddCLR(colour);
         NuPrim2DAddXYZ(x0, y0 * -1.0f, 0.0f);
       }
       {
@@ -3195,7 +3184,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
         colour = ((u32)(u8)MIN(255.0f, MAX(0.0f, brightness)) << 16) |
                  ((u32)(u8)MIN(255.0f, MAX(0.0f, brightness)) << 8) |
                  (u32)(u8)MIN(255.0f, MAX(0.0f, brightness)) | ((u32)128 << 24);
-        NuPrim2DAddCLRLocal(colour);
+        NuPrim2DAddCLR(colour);
         NuPrim2DAddXYZ(x1, y0 * -1.0f, 0.0f);
       }
       if (col != cols - 1) {
@@ -3239,11 +3228,11 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
             }
           }
           {
-            const u8 component = NuPrim2DAddCLR(0, 255, brightness);
+            const u8 component = FUN_00723fc0(0, 255, brightness);
             colour = (component | (component << 8) | (component << 16) |
                       ((u32)128 << 24));
           }
-          NuPrim2DAddCLRLocal(colour);
+          NuPrim2DAddCLR(colour);
           NuPrim2DAddXYZ(x0, y0 * -1.0f, 0.0f);
         }
         {
@@ -3286,11 +3275,11 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
             }
           }
           {
-            const u8 component = NuPrim2DAddCLR(0, 255, brightness);
+            const u8 component = FUN_00723fc0(0, 255, brightness);
             colour = (component | (component << 8) | (component << 16) |
                       ((u32)128 << 24));
           }
-          NuPrim2DAddCLRLocal(colour);
+          NuPrim2DAddCLR(colour);
           NuPrim2DAddXYZ(x0, y1 * -1.0f, 0.0f);
         }
         {
@@ -3333,11 +3322,11 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
             }
           }
           {
-            const u8 component = NuPrim2DAddCLR(0, 255, brightness);
+            const u8 component = FUN_00723fc0(0, 255, brightness);
             colour = (component | (component << 8) | (component << 16) |
                       ((u32)128 << 24));
           }
-          NuPrim2DAddCLRLocal(colour);
+          NuPrim2DAddCLR(colour);
           NuPrim2DAddXYZ(x1, y0 * -1.0f, 0.0f);
         }
         {
@@ -3380,11 +3369,11 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
             }
           }
           {
-            const u8 component = NuPrim2DAddCLR(0, 255, brightness);
+            const u8 component = FUN_00723fc0(0, 255, brightness);
             colour = (component | (component << 8) | (component << 16) |
                       ((u32)128 << 24));
           }
-          NuPrim2DAddCLRLocal(colour);
+          NuPrim2DAddCLR(colour);
           NuPrim2DAddXYZ(x1, y1 * -1.0f, 0.0f);
         }
         {
@@ -3427,11 +3416,11 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
             }
           }
           {
-            const u8 component = NuPrim2DAddCLR(0, 255, brightness);
+            const u8 component = FUN_00723fc0(0, 255, brightness);
             colour = (component | (component << 8) | (component << 16) |
                       ((u32)128 << 24));
           }
-          NuPrim2DAddCLRLocal(colour);
+          NuPrim2DAddCLR(colour);
           NuPrim2DAddXYZ(x1, y0 * -1.0f, 0.0f);
         }
         {
@@ -3474,11 +3463,11 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
             }
           }
           {
-            const u8 component = NuPrim2DAddCLR(0, 255, brightness);
+            const u8 component = FUN_00723fc0(0, 255, brightness);
             colour = (component | (component << 8) | (component << 16) |
                       ((u32)128 << 24));
           }
-          NuPrim2DAddCLRLocal(colour);
+          NuPrim2DAddCLR(colour);
           NuPrim2DAddXYZ(x0, y1 * -1.0f, 0.0f);
         }
       }

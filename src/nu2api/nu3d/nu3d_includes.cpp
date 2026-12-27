@@ -52,7 +52,7 @@ static i32 NuSpecialFindDisplay(nugscn_s *scene, nuhspecial_s *handle,
     return 0;
   }
   special = scene->display_list->specials;
-  for (index = 0; index < scene->display_list->nspecials; ++index, ++special) {
+  for (index = 0; index < scene->display_list->special_count; ++index, ++special) {
     if (NuStrICmp(name, special->name) == 0) {
       handle->scene = scene;
       handle->display_special = special;
@@ -106,7 +106,7 @@ static int NuSpecialFindMultiWC(nuhspecial_s *dest, nugscn_s *scene,
   int count = 0;
   int index = 0;
   NUDISPLAYSPECIAL *special = scene->display_list->specials;
-  for (; index < scene->display_list->nspecials; index++, special++) {
+  for (; index < scene->display_list->special_count; index++, special++) {
     int result;
     if (wildcards != NULL) {
       result = NuStrICmpWC(pattern, special->name, *wildcards);
@@ -182,7 +182,7 @@ static int NuSpecialFindMulti(nuhspecial_s *dest, nugscn_s *scene,
   int count = 0;
   int index = 0;
   NUDISPLAYSPECIAL *special = scene->display_list->specials;
-  for (; index < scene->display_list->nspecials; index++, special++) {
+  for (; index < scene->display_list->special_count; index++, special++) {
     if (NuStrIStr(special->name, pattern) != NULL) {
       dest->scene = scene;
       dest->display_special = special;
@@ -561,8 +561,8 @@ extern "C" int NuSpecialGetOnScreenFn(nuhspecial_s *special) {
 int NuSpecialGetNumSpecials(nugscn_s *scene) {
   if (scene->numspecial != 0)
     return scene->numspecial;
-  if (scene->display_list != 0 && scene->display_list->nspecials != 0)
-    return scene->display_list->nspecials;
+  if (scene->display_list != 0 && scene->display_list->special_count != 0)
+    return scene->display_list->special_count;
   return 0;
 }
 
@@ -577,7 +577,7 @@ int NuSpecialGetFirst(nugscn_s *scene, nuhspecial_s *special, int flags) {
     special->display_special = 0;
     return 1;
   }
-  if (scene->display_list->nspecials != 0) {
+  if (scene->display_list->special_count != 0) {
     special->scene = scene;
     special->special = 0;
     special->display_special = scene->display_list->specials;
@@ -663,7 +663,7 @@ extern "C" numtl_s *NuSpecialGetMtl(nuhspecial_s *special, i32 index) {
     while (display->clip_range[level] != 0.0f)
       ++level;
     return special->scene->display_list
-        ->mtls[display->clip_objects[level].material_ids[index]];
+        ->display_materials[display->clip_objects[level].material_ids[index]];
   }
   return 0;
 }
@@ -10020,7 +10020,7 @@ u8 g_unk029e6410[256];
 
 void RenderPostViewportReset(void);
 extern "C" void RenderPostClearScreen(void);
-extern "C" u8 NuPrim2DAddCLR(i32 minimum_unused, i32 maximum_unused, f32 value);
+extern "C" u8 FUN_00723fc0(i32 minimum_unused, i32 maximum_unused, f32 value);
 float NuVecDot(nuvec_s *a, nuvec_s *b);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 
@@ -10146,7 +10146,7 @@ void FUN_007340f0(i32 rows, i32 cols, Mtl7340f0 *material,
                 128.0;
           }
         }
-        NuPrim2DAddCLR(((u32)NuPrim2DAddCLR(0, 255, brightness) << 24) |
+        NuPrim2DAddCLR(((u32)FUN_00723fc0(0, 255, brightness) << 24) |
                        0x808080);
       }
       NuPrim2DAddUVInline((f32)row * inv_row + pixelOffsetX,
