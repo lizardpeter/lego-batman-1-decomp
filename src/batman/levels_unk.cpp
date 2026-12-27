@@ -11,6 +11,7 @@ struct AIPATH_s;
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/gamemenuall_types.h"
 #include "../gameapi/terrain_unk_vars.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/unk_00674840_types.h"
@@ -3301,8 +3302,6 @@ GameObject_s *g_unk009ce858;
 extern i16 g_unk00936444;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 ClimbTypes[];
 // GLOBAL: LEGOBATMAN 0x0085e144
 extern const f32 g_unk0085e144[4] = {5e+01f, 0.0f, 0.0f, 5e+01f};
 // GLOBAL: LEGOBATMAN 0x0085e154
@@ -3398,7 +3397,7 @@ static void FUN_00505b70() {
           if (cable != NULL && cable->target == HELI_LIST[j].obj) {
             if ((u16)obj->type15b0 == ((u16)g_unk00936444) && obj->b24d != 0 &&
                 (obj->surface < 0 || obj->surface >= 0x20 ||
-                 !(ClimbTypes[obj->surface * 7] & 0x200))) {
+                 !(TerSurface[obj->surface].flags & 0x200))) {
               *(GameObject_s **)((char *)cable->target->p4 + 0xe4) = obj;
             } else {
               *(GameObject_s **)((char *)cable->target->p4 + 0xe4) = NULL;

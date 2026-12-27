@@ -5,6 +5,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/common.h"
@@ -49,10 +50,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Both tables are 0x1c-byte entries tested at +0x9623cc / +0x96274c, 0x380
 // (32 entries) apart; the +4 flags offset (and so both bases) is assumed.
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x009e81c4
 extern "C" f32 EShadY; // C data in terrain.c (Mac: _EShadY)
 // GLOBAL: LEGOBATMAN 0x009ca98c

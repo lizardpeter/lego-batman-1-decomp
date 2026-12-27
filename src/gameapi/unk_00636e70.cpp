@@ -64,6 +64,7 @@ struct Unk636f40V3 {
   u32 x, y, z;
 };
 #include "../nu2api/numath/nuvec.h"
+#include "terrsurface.h"
 #include "unk_005cf5c0_vars.h"
 struct Unk636f40Aux {
   char pad0[0x30];
@@ -141,15 +142,13 @@ struct Unk00637080Obj {
   u32 flags1418;
 };
 
-struct Unk005c2250TerLayer;
-extern Unk005c2250TerLayer g_unk0096274c[];
 
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(Unk00637080Obj *o) {
   if (!(o->flags1418 & 0x100)) {
     u8 b = o->mid54->info24->b232;
     if (b) {
-      u32 m = ((u32(*)[7]) & g_unk0096274c)[o->b24f][0];
+      u32 m = TerLayer[o->b24f].flags;
       if (m & 0x700000) {
         if ((m & 0x100000) && (b & 1)) {
           return 1;
@@ -166,7 +165,6 @@ static i32 Unk_00637080(Unk00637080Obj *o) {
   return 0;
 }
 
-extern u32 ClimbTypes[][7];
 extern i32 g_unk00960e34;
 void Hint_SetComplete(i32 id);
 
@@ -184,7 +182,7 @@ i32 Unk_006370f0(f32 *pos, Unk00637080Obj *o) {
         if (o != 0 && Unk_00637080(o)) {
           if (*(i8 *)((char *)o + 0x251) >= 0 &&
               *(i8 *)((char *)o + 0x251) < 0x20 &&
-              (ClimbTypes[*(i8 *)((char *)o + 0x251)][0] & 0x80000)) {
+              (TerSurface[*(i8 *)((char *)o + 0x251)].flags & 0x80000)) {
             Hint_SetComplete(g_unk00960e34);
           }
         }

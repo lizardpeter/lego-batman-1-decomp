@@ -11,6 +11,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 #include <stdlib.h>
 
@@ -135,16 +136,11 @@ struct Unk659a20Obj {
   char pad1418[0x15c0 - 0x1418];
   u8 b15c0;
 };
-struct Unk659a20Climb {
-  u32 flags;
-  char pad4[0x1c - 4];
-};
 // GLOBAL: LEGOBATMAN 0x009604bc
 extern i32 g_9604bc;
 extern i32 g_unk009604b8;
 i16 g_unk00961928 = -1;
 i16 g_unk0096192c = -1;
-extern Unk659a20Climb ClimbTypes[];
 i32 ClimbType_Allowed(void *obj, u32 type);
 i32 RotDiff(u16 current, u16 target);
 
@@ -167,7 +163,7 @@ i32 FUN_00659a20(Unk659c10Obj *o, i32 *out_angle, i32 *out_type, i32 *out_diff,
       (obj->f112c->f28 > 0.0f || pushing_obstacle) && obj->b15c0 &&
       ClimbType_Allowed(obj, obj->b8c0) == 0 &&
       !(obj->b8c0 >= 0 && obj->b8c0 < 0x20 &&
-        (ClimbTypes[obj->b8c0].flags & 0x800000)) &&
+        (TerSurface[obj->b8c0].flags & 0x800000)) &&
       NuFabs(obj->f8b8) < NuSinApprox(0x78e3)) {
     input_angle =
         pushing_obstacle
@@ -803,7 +799,7 @@ void PushCode(PushObj *object, i32 allow_push) {
     always_push = allow_push;
   }
   terrain_flags = object->floor_surface >= 0 && object->floor_surface < 0x20
-                      ? ClimbTypes[object->floor_surface].flags
+                      ? TerSurface[object->floor_surface].flags
                       : 0;
   if (object->character_context == g_unk009604a4 && !object->player_active &&
       object->use_action != 7) {
@@ -999,7 +995,7 @@ void PushCode(PushObj *object, i32 allow_push) {
                     object->action_movement_state == 9;
     if ((object->data->character->flags13c & 0x8000000) &&
         g_unk009604dc != -1 && object->supporting_platform_id == -1 &&
-        !((u32)surface <= 31 && (ClimbTypes[surface].flags & 0x810581)) &&
+        !((u32)surface <= 31 && (TerSurface[surface].flags & 0x810581)) &&
         (object->pad->input_magnitude == object->data->character->run_speed ||
          jump_nine) &&
         pushing && abs(angle_difference) > 0x6aaa &&

@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
 #include "gameapi_types.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 
 #include "../batman/move_unk_api.h"
@@ -324,9 +325,6 @@ struct Obj0065cc10 {
   AnimSet0065cc10 *anims;
 };
 
-struct Unk005c2250TerLayer;
-extern Unk005c2250TerLayer g_unk0096274c[];
-struct Unk005c2250TerLayer;
 #include "../nu2api/numath/nuvec.h"
 extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
 
@@ -337,7 +335,7 @@ i32 FUN_0065cad0(char *obj) {
       *(signed char *)(obj + 0x9db) == g_unk00960574) {
     if (*(signed char *)(obj + 0x24f) >= 0) {
       if (*(signed char *)(obj + 0x24f) < 0x11 &&
-          (((u8 *)&g_unk0096274c)[*(signed char *)(obj + 0x24f) * 28] & 8) !=
+          (TerLayer[*(signed char *)(obj + 0x24f)].flags & 8) !=
               0) {
         v = g_unk00ab056c.v000_2;
         if (g_unk00967808 != 0 && g_unk00967808(obj, &v) != 0) {
@@ -453,7 +451,7 @@ void FUN_0065cc60(char *o) {
              ? 1
              : 0;
   hang = (*(i8 *)(o + 0x24f) >= 0 && *(i8 *)(o + 0x24f) < 0x11 &&
-          (((u8 *)&g_unk0096274c)[*(i8 *)(o + 0x24f) * 28] & 8) != 0)
+          (TerLayer[*(i8 *)(o + 0x24f)].flags & 8) != 0)
              ? 1
              : 0;
   if ((hang || *(i8 *)(o + 0x24f) == 6) && *(f32 *)(o + 0x220) > hi &&

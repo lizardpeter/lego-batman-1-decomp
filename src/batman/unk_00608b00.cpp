@@ -7,6 +7,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
@@ -903,10 +904,6 @@ struct PushBlockAnim {
   f32 saved_tfactor; // 0x54
 };
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960d9c
@@ -1081,7 +1078,7 @@ void PushBlocks_Update(void *world_ptr, void *unused, f32 dt) {
         i8 type = p->terrain_info[0];
         if (type == p->terrain_info[1] && type == p->terrain_info[2] &&
             type == p->terrain_info[3]) {
-          f32 rate = TerSurface[type].f0 * g_unk00962f98;
+          f32 rate = TerSurface[type].movement_scale * g_unk00962f98;
           p->target_velocity.x = SeekValF(p->target_velocity.x, 0.0f, rate);
           p->target_velocity.z = SeekValF(p->target_velocity.z, 0.0f, rate);
         } else {

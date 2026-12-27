@@ -21,6 +21,7 @@
 #include "screen_unk_vars.h"
 #include "sfx_unk_vars.h"
 #include "terrain_unk_vars.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 #include <string.h>
 
@@ -1142,10 +1143,6 @@ struct FSFlagObj {
   u8 pad0[0x14];
   u8 flags14;
 };
-struct FSClimb {
-  u32 flags;
-  u8 pad4[24];
-};
 struct FSObj {
   u8 pad0[0x39];
   u8 blending; // 0x39
@@ -1190,8 +1187,6 @@ extern i32 g_unk0096048c;
 extern i32 g_unk00960574;
 // GLOBAL: LEGOBATMAN 0x009604ec
 extern i32 g_unk009604ec;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern FSClimb ClimbTypes[];
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00a95da8
@@ -1228,7 +1223,7 @@ void PlayFootStepSfx(GameObject_s *object_) {
   if (sound == -1) {
     if (object->s15b8 != -1 || object->s24a != -1 ||
         (object->surface != -1 &&
-         (ClimbTypes[object->surface].flags & 2) != 0)) {
+         (TerSurface[object->surface].flags & 2) != 0)) {
       on_platform = 1;
     } else {
       on_platform = 0;

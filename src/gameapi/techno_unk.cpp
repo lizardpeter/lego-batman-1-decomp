@@ -13,6 +13,7 @@
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -1145,9 +1146,6 @@ GRAPPLE *DynamicGrapple_FindByName(char *name) {
 i32 g_unk009631ec = -1;
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 editor_active;
-struct Unk005c2250TerLayer;
-// GLOBAL: LEGOBATMAN 0x0096274c
-extern Unk005c2250TerLayer g_unk0096274c[];
 extern "C" f32 EShadY;
 extern "C" i32 EShadowInfo(void);
 struct nuvtx_tc1_s {
@@ -1201,7 +1199,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
             if (pos.y != 2000000.0) {
               i32 layer = EShadowInfo();
               if (EShadY == 2000000.0 || (u32)layer > 0x10 ||
-                  (((u32(*)[7]) & g_unk0096274c)[layer][0] & 1) == 0) {
+                  (TerLayer[layer].flags & 1) == 0) {
                 pos.y = pos.y + 0.004999999888241291;
                 u32 xr;
                 u32 zr;

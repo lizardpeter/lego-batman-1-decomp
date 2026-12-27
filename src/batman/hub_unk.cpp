@@ -27,6 +27,7 @@
 #include "../gameapi/sfx_unk.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/terrain_unk_vars.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_005caa40_api.h"
 #include "../gameapi/unk_005d4570_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
@@ -4718,13 +4719,6 @@ static char *FUN_0049d190(i32 area, i32 mode) {
 struct HubLightState {
   i32 d[0xbb];
 };
-struct HubTerSurface {
-  u32 f0;
-  u32 flags; // 0x4
-  u32 pad8[5];
-};
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern HubTerSurface TerSurface[32];
 // GLOBAL: LEGOBATMAN 0x00964e54
 extern i32 g_unk00964e54;
 // GLOBAL: LEGOBATMAN 0x00966860

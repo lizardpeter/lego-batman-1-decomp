@@ -7,6 +7,7 @@
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gizflow_unk_types.h"
 #include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/unk_006f3b70_vars.h"
@@ -4482,10 +4483,6 @@ struct Unk005c2250CharData54 {
   u8 pad0[0x18];
   void (*move_fn)(GameObject_s *); // 0x18
 };
-struct Unk005c2250TerLayer {
-  u32 flags;
-  u32 pad4[6];
-};
 struct Unk005c2250AreaSave {
   u8 pad0[6];
   u8 minikit_complete; // 0x06
@@ -4570,9 +4567,6 @@ extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00aca594
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
-struct Unk005c2250TerLayer;
-// GLOBAL: LEGOBATMAN 0x0096274c
-extern Unk005c2250TerLayer g_unk0096274c[];
 
 // from saga-pc legoapi/players.cpp
 // FUNCTION: LEGOBATMAN 0x005c2250
@@ -4746,7 +4740,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
           continue;
         }
         if (object->b24f >= 0 && object->b24f < 17 &&
-            (g_unk0096274c[object->b24f].flags & 1) &&
+            (TerLayer[object->b24f].flags & 1) &&
             ((Unk005c2250GameChar *)GCDataList)[id].hover_height <= 0.0f) {
           continue;
         }

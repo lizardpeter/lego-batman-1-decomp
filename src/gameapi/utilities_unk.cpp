@@ -40,6 +40,7 @@
 #include "gamelib/terrain_api.h"
 #include "gamemessages_unk_api.h"
 #include "terrain_unk_api.h"
+#include "terrsurface.h"
 #include "unk_00584780_api.h"
 #include "utilities_unk_vars.h"
 
@@ -2321,8 +2322,6 @@ u8 StreakTimeCharFromFloat(f32 time) {
 // FUNCTION: LEGOBATMAN 0x005b2b90
 f32 StreakTimeFloatFromChar(u8 time) { return time * 0.0078125f; }
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;

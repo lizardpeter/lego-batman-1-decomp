@@ -24,6 +24,7 @@
 #include "sfx_unk_api.h"
 #include "techno_unk_api.h"
 #include "terrain_unk_api.h"
+#include "terrsurface.h"
 #include "unk_00584780_api.h"
 #include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
@@ -469,11 +470,6 @@ struct GrabberTerrainView {
   char pad67c[0x694 - 0x67c];
   u32 flags694;
 };
-struct ClimbTypeEnt {
-  u32 flags;
-  char pad4[0x18];
-};
-extern ClimbTypeEnt ClimbTypes[];
 extern f32 g_unk009ca98c;
 extern f32 ShadNorm[];
 extern "C" i32 ShadowInfo(void);
@@ -491,11 +487,10 @@ static i32 Grabber_Terrain(GrabberTerrainView *g, nuvec_s *pos, i32 off) {
   if (h != 2000000.0) {
     u32 idx = ShadowInfo();
     if (idx <= 0x1f) {
-      ClimbTypeEnt *c = &ClimbTypes[idx];
-      if ((c->flags & 0x200) || (g->flags694 & 0x200)) {
+      if ((TerSurface[idx].flags & 0x200) || (g->flags694 & 0x200)) {
         g->f660 = h;
         FindAnglesZX((nuvec_s *)ShadNorm, &g->a678, &g->a67a);
-        if (c->flags & 2) {
+        if (TerSurface[idx].flags & 2) {
           g->f668 = h;
         } else {
           g->f668 = 2000000.0f;

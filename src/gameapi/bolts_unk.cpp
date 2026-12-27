@@ -44,6 +44,7 @@
 #include "sfx_unk_api.h"
 #include "sfx_unk_vars.h"
 #include "terrain_unk_api.h"
+#include "terrsurface.h"
 #include "unk_00584780_api.h"
 #include "utilities_unk_api.h"
 
@@ -1647,13 +1648,6 @@ BoltPart_s *Bolt_HitParts(BOLT *bolt, NUVEC *points, NUVEC *minimum,
   return NULL;
 }
 
-struct BoltTerSurface_s {
-  u32 pad0;
-  u32 flags; // 0x4
-  u32 pad8[5];
-};
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern BoltTerSurface_s TerSurface[32];
 // GLOBAL: LEGOBATMAN 0x00aa0558
 extern i32 i_temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00ab0568

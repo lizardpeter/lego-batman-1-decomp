@@ -9,6 +9,7 @@
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
@@ -638,8 +639,6 @@ extern i32 g_unk009604f4;
 extern i32 g_unk009604f8;
 // GLOBAL: LEGOBATMAN 0x00961a88
 i16 g_unk00961a88 = -1;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x00aa0560
 extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aa055c
@@ -758,7 +757,7 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
       (object->character_data->game_character->flags14c & 0x2000) != 0 &&
       !vehicle) {
     if (object->surface >= 0 && object->surface < 0x20 &&
-        (ClimbTypes[object->surface][0] & 0x200) != 0)
+        (TerSurface[object->surface].flags & 0x200) != 0)
       surface_slide = 1;
     else if (g_unk009604f8 != -1 && object->character_context == g_unk009604f8)
       surface_slide = 1;
@@ -1000,10 +999,6 @@ extern i32 g_unk00960524;
 // GLOBAL: LEGOBATMAN 0x00960574
 extern i32 g_unk00960574;
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca578

@@ -9,6 +9,7 @@
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
@@ -12026,8 +12027,6 @@ extern u16 g_unk00936514;
 extern i16 g_unk00961a88;
 // GLOBAL: LEGOBATMAN 0x00960578
 extern i32 g_unk00960578;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x00942e14
 f32 g_unk00942e14 = 0.2f;
 // GLOBAL: LEGOBATMAN 0x00942e3c
@@ -12218,7 +12217,7 @@ void ApplyGravity(void *obj, f32 *gravity, f32 hover_height, f32 seek_rate,
     }
   }
   if ((object->data->type->flags14c & 0x2000) != 0 && object->surface >= 0 &&
-      object->surface < 0x20 && (ClimbTypes[object->surface][0] & 0x200) != 0) {
+      object->surface < 0x20 && (TerSurface[object->surface].flags & 0x200) != 0) {
     hover_height = 0.1f;
   }
   if (object->character == MoveAimCharacterId && object->i1164 == 2 &&
@@ -12896,8 +12895,6 @@ extern i16 g_unk00961b24;
 f32 g_unk009677f8 = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00ad1fd8
 extern i32 LEGO_SPLINETYPE_PUSHOBSTACLE;
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
 
 struct WORLDINFO_s;
 struct Unk5d7ee0Node;
@@ -13664,7 +13661,7 @@ void FUN_004d1100(Unk4d1100Obj *object) {
         object->target_velocity.z = 0.0f;
         if (!(object->ground_flags != 0 && object->floor_surface >= 0 &&
               object->floor_surface < 32 &&
-              (TerSurface[object->floor_surface].f0 < 1.0f ||
+              (TerSurface[object->floor_surface].movement_scale < 1.0f ||
                Cheats_CheckFlags(0x20000000) != 0))) {
           object->velocity.x = 0.0f;
           object->velocity.z = 0.0f;
@@ -13973,7 +13970,7 @@ void FUN_004d1100(Unk4d1100Obj *object) {
         object->target_velocity.z = 0.0f;
         if (!(object->ground_flags != 0 && object->floor_surface >= 0 &&
               object->floor_surface < 32 &&
-              (TerSurface[object->floor_surface].f0 < 1.0f ||
+              (TerSurface[object->floor_surface].movement_scale < 1.0f ||
                Cheats_CheckFlags(0x20000000) != 0))) {
           object->velocity.x = 0.0f;
           object->velocity.z = 0.0f;

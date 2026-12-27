@@ -51,6 +51,7 @@
 #include "screen_unk_vars.h"
 #include "terrain_unk_api.h"
 #include "terrain_unk_vars.h"
+#include "terrsurface.h"
 #include "unk_00648950_api.h"
 #include "unk_00648950_vars.h"
 #include "utilities_unk_api.h"
@@ -2008,12 +2009,6 @@ void CutScenes_BGLoadManager() {
 struct CamResetView;
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
-struct Unk0061b9d0Surf {
-  u32 pad0;
-  u32 flags;
-  u32 pad8[5];
-};
-extern Unk0061b9d0Surf TerSurface[32];
 i32 (*g_unk00acb800)();
 extern f32 g_unk009ca98c;
 struct CutLevelObject {

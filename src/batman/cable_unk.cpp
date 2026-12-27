@@ -3,6 +3,7 @@
 #include "cable_unk_api.h"
 
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/terrsurface.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -333,8 +334,6 @@ extern i16 g_unk00936470;
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x009ca8c0
 extern void *g_unk009ca8c0;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -485,7 +484,7 @@ void UpdateCables(void) {
                   (cable->source->context == 0x70 ||
                    (cable->target->surface >= 0 &&
                     cable->target->surface < 32 &&
-                    (ClimbTypes[cable->target->surface][0] & 0x200)))) {
+                    (TerSurface[cable->target->surface].flags & 0x200)))) {
                 return;
               }
               release = 1;

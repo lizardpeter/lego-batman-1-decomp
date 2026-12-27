@@ -17,6 +17,7 @@
 #include "area_unk_api.h"
 #include "gamemenuall_api.h"
 #include "screen_unk_api.h"
+#include "terrsurface.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_005d4570_api.h"
 #include "unk_00648950_vars.h"
@@ -284,7 +285,6 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
   NewMenuBatte(menu, -1, -1);
 }
 
-extern TERRSURFACE_s TerSurface[32];
 // GLOBAL: LEGOBATMAN 0x0096057c
 extern i32 g_unk0096057c;
 // GLOBAL: LEGOBATMAN 0x00960580

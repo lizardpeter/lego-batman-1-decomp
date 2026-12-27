@@ -22,6 +22,7 @@
 #include "playeritems_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_vars.h"
+#include "terrsurface.h"
 #include "unk_005d77c0_api.h"
 #include "unk_005f8a40_api.h"
 #include "unk_00605640_api.h"
@@ -862,19 +863,6 @@ void FUN_005d0400(char *obj) {
   }
 }
 
-struct Unk005c2250TerLayer {
-  u32 flags;
-  u32 pad4[6];
-};
-struct Unk005c2250TerLayer;
-// GLOBAL: LEGOBATMAN 0x0096274c
-extern Unk005c2250TerLayer g_unk0096274c[];
-struct ClimbTypeEnt {
-  u32 flags;
-  char pad4[0x18];
-};
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern ClimbTypeEnt ClimbTypes[];
 f32 g_unk00960bc8 = 1.0f;
 f32 g_unk00960bcc = 0.3f;
 // GLOBAL: LEGOBATMAN 0x00961a40
@@ -961,7 +949,7 @@ i32 FUN_005d0ab0(char *obj) {
   }
   if ((*(u8 *)(obj + 0x24d) & 2) && *(i8 *)(obj + 0x251) >= 0 &&
       *(i8 *)(obj + 0x251) < 0x20 &&
-      (ClimbTypes[*(i8 *)(obj + 0x251)].flags & 0x40000)) {
+      (TerSurface[*(i8 *)(obj + 0x251)].flags & 0x40000)) {
     i32 r;
     if (*(i8 *)(obj + 0x9db) == g && *(f32 *)(obj + 0x978) > 0.0f) {
       r = 1;
@@ -1925,7 +1913,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
     object->jump_press_timer = 0.0f;
     object->flags_1310 &= ~0x800000;
     if (object->ground_layer >= 0 && object->ground_layer < 0x11 &&
-        (g_unk0096274c[object->ground_layer].flags & 8) != 0 &&
+        (TerLayer[object->ground_layer].flags & 8) != 0 &&
         object->collision_min_y < object->water_height && object->b253 != 0) {
       FUN_00439bf0((SplashObjView *)object,
                    (nuvec_s *)&object->collision_position, 1);

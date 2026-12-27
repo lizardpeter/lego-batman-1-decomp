@@ -15,6 +15,7 @@
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/parts_unk_vars.h"
 #include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
@@ -1938,20 +1939,16 @@ static __declspec(noinline) void FUN_00420700(char *obj) {
   }
 }
 
-extern struct {
-  u32 flags;
-  char pad[24];
-} ClimbTypes[];
 
 // FUNCTION: LEGOBATMAN 0x00420770
 static __declspec(noinline) i32 FUN_00420770(i32 idx, char *obj, f32 *p) {
-  u32 flags = ClimbTypes[idx].flags;
+  u32 flags = TerSurface[idx].flags;
   i32 ebp = 0;
   if (flags & 0x80000) {
     if (Unk_006370f0((f32 *)(obj + 0x5c), (Unk00637080Obj *)obj) == 0)
       ebp = 1;
   }
-  flags = ClimbTypes[idx].flags;
+  flags = TerSurface[idx].flags;
   if (!(flags & 1)) {
     if (flags & 0x20) {
       char *h = *(char **)(obj + 0x1144);
@@ -2051,21 +2048,7 @@ struct Unk4208f0Context9bc {
     u8 b12; // 0x12
   } *p78;   // 0x78
 };
-struct Unk4208f0Surface {
-  f32 movement_scale; // 0x00
-  u32 flags;          // 0x04
-  u8 pad08[0x1c - 8];
-};
-struct Unk4208f0Layer {
-  u32 flags; // 0x00
-  u8 pad04[0x1c - 4];
-};
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern Unk4208f0Surface TerSurface[];
-struct Unk005c2250TerLayer;
-// GLOBAL: LEGOBATMAN 0x0096274c
-extern Unk005c2250TerLayer g_unk0096274c[];
 // GLOBAL: LEGOBATMAN 0x0095f734
 extern i32 GAMEPAD_TAG;
 // GLOBAL: LEGOBATMAN 0x009623b4
@@ -2933,7 +2916,7 @@ void TerrainPlayer(GameObject_s *obj) {
               object->character_context != 0x5d) {
             i32 sinking = 0;
             u32 layer_flags =
-                ((Unk4208f0Layer *)&g_unk0096274c)[object->ground_layer].flags;
+                TerLayer[object->ground_layer].flags;
             if (((layer_flags & 1) != 0 &&
                  object->position.y < object->water_height &&
                  !(VehicleArea != 0 && BonusArea != 0 &&
@@ -3036,7 +3019,7 @@ void TerrainPlayer(GameObject_s *obj) {
                         AddPickups(coins, 0, 0, 0, &object->collision_position,
                                    NULL, 2.0f, object->player_index, 1.0f,
                                    object->water_height != 2000000.0f &&
-                                           (((Unk4208f0Layer *)&g_unk0096274c)
+                                           (TerLayer
                                                 [object->ground_layer]
                                                     .flags &
                                             1) != 0
@@ -5703,10 +5686,6 @@ void ResetAICreatures(AISYS_s *system) {
 struct Unk429060Out {
   u32 d[0x400];
 };
-struct Unk429060TerLayer {
-  u32 flags;
-  u32 pad4[6];
-};
 // GLOBAL: LEGOBATMAN 0x0096323c
 i32 g_unk0096323c = -1;
 // GLOBAL: LEGOBATMAN 0x009c5980
@@ -5923,7 +5902,7 @@ i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, ANIMPACKET_s *animation,
       if (level_alpha > 0 && OF(f32, object, 0x1554) > 0.0f &&
           OF(f32, object, 0x1450) > 0.0f &&
           (OF(f32, object, 0x220) == -1.0f ||
-           (((Unk429060TerLayer *)&g_unk0096274c)[OF(i8, object, 0x24f)].flags &
+           (TerLayer[OF(i8, object, 0x24f)].flags &
             1) == 0) &&
           g_unk00964e54 != 0) {
         config = OF(char *, OF(char *, object, 0x54), 0x24);

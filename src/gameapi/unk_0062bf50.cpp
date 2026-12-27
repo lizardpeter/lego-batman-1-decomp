@@ -11,6 +11,7 @@
 #include "gamemsg_unk.h"
 #include "gizmoblowups_unk_vars.h"
 #include "screen_unk_vars.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 
 #include "../batman/pcsettings.h"
@@ -1092,8 +1093,6 @@ extern f32 g_unk009ca98c;
 extern "C" f32 EShadY;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 
 struct GameObject_s;
 extern "C" i32 EShadowInfo(void);

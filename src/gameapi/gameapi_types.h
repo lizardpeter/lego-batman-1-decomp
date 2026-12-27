@@ -301,11 +301,6 @@ typedef struct SHARDSYS_s {
   i32 count; // 0x08
 } SHARDSYS;
 
-struct TERRSURFACE_s {
-  f32 f0;
-  u32 flags; // 0x04
-  u32 pad8[5];
-};
 
 struct Unk5e7600Ent {
   i32 a;

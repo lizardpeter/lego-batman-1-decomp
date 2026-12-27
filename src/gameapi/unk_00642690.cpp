@@ -8,6 +8,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 #include <stdlib.h>
 
@@ -249,7 +250,6 @@ u32 FUN_00642c00(char *obj, void *special, u16 target, f32 *out, f32 *out2,
 
 extern f32 g_unk009ca98c;
 i32 g_unk00ad10a4;
-extern u32 ClimbTypes[][7];
 extern "C" void NewTerrPlatformsOff(void);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
@@ -360,9 +360,9 @@ void FUN_006430b0(char *obj) {
       EShadowInfo();
     }
     if (((*(u32 *)(obj + 0x148) & 0x10) ||
-         ((u32)info <= 0x1f && (ClimbTypes[info][0] & 0x40450)) ||
+         ((u32)info <= 0x1f && (TerSurface[info].flags & 0x40450)) ||
          (*(i8 *)(obj + 0x219) >= 0 && *(i8 *)(obj + 0x219) < 0x20 &&
-          (ClimbTypes[*(i8 *)(obj + 0x219)][0] & 0x40450))) &&
+          (TerSurface[*(i8 *)(obj + 0x219)].flags & 0x40450))) &&
         *(f32 *)(obj + 0x22c) < 5.0f) {
       nuvec_s v;
       NuMemCpy(&v, obj + 0x80, 0xc);
@@ -435,7 +435,7 @@ void FUN_00643460(char *obj) {
     layer = EShadowInfo();
   }
   if ((*(u32 *)(obj + 0x148) & 0x10) ||
-      ((u32)info <= 0x1f && (ClimbTypes[info][0] & 0x1001)) || layer == 3 ||
+      ((u32)info <= 0x1f && (TerSurface[info].flags & 0x1001)) || layer == 3 ||
       layer == 6) {
     *(f32 *)(inner + 0xdc) = 5.0f;
     *(u32 *)(inner + 0xa0) |= 0x800000;
@@ -457,8 +457,6 @@ void FUN_00643460(char *obj) {
 }
 
 f32 EShadY;
-struct Unk005c2250TerLayer;
-extern Unk005c2250TerLayer g_unk0096274c[];
 
 // FUNCTION: LEGOBATMAN 0x006435c0
 void FUN_006435c0(char *obj) {
@@ -473,7 +471,7 @@ void FUN_006435c0(char *obj) {
       u32 flags;
       if ((u32)layer <= 0x10 && !((flags = *(u32 *)(obj + 0x148)) & 0x8000) &&
           *(f32 *)(obj + 0x34) < shady) {
-        u32 ct = *(volatile u32 *)&((u32(*)[7]) & g_unk0096274c)[layer][0];
+        u32 ct = *(volatile u32 *)&TerLayer[layer].flags;
         if ((ct & 9) != 0 || layer == 9) {
           *(u32 *)(obj + 0x148) = flags | 0x8000;
         }

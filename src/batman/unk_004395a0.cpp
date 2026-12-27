@@ -12,6 +12,7 @@
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/hubareainfo_unk_types.h"
 #include "../gameapi/playeritems_unk_vars.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_005a63c0_types.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
 #include "../gameapi/unk_006410f0_types.h"
@@ -2852,9 +2853,6 @@ void FUN_004396c0(void) {
   }
 }
 
-struct Unk005c2250TerLayer;
-// GLOBAL: LEGOBATMAN 0x0096274c
-extern Unk005c2250TerLayer g_unk0096274c[];
 extern f32 FRAMETIME;
 struct CHARACTERMODEL_s;
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
@@ -2866,7 +2864,7 @@ void FUN_00439850(char *obj) {
     return;
   }
   i8 c = *(i8 *)(obj + 0x24f);
-  if (c != -1 && (((i32 *)&g_unk0096274c)[c * 7] & 1) != 0) {
+  if (c != -1 && (TerLayer[c].flags & 1) != 0) {
     return;
   }
   if (*(f32 *)(obj + 0x21c) == 2000000.0 || c != 4 ||

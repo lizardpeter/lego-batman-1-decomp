@@ -10,6 +10,7 @@
 #include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 
 #include "../batman/unk_004395a0_api.h"
@@ -105,8 +106,6 @@ struct LedgeObj_s {
 };
 
 i32 RotDiff(u16 current, u16 target);
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 g_unk009623cc[][7];
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" NUVEC ShadNorm;
 // GLOBAL: LEGOBATMAN 0x009ca98c
@@ -118,7 +117,7 @@ static i32 LedgeTerrain_Attach(LedgeObj_s *object, u16 facing,
   if (object->contact_count == 0)
     return 0;
   if (object->surface >= 0 && object->surface < 32 &&
-      (g_unk009623cc[object->surface][0] & 0x581) != 0)
+      (TerSurface[object->surface].flags & 0x581) != 0)
     return 0;
   if (object->contact_position.y <= object->collision_position.y - (f64)0.05f)
     return 0;
@@ -1425,11 +1424,6 @@ struct World005e4c60 {
   CLIMB_SYSTEM *climb;
 };
 
-struct ClimbType_s {
-  u32 flags; // 0x00
-  u8 pad4[0x1c - 4];
-};
-extern ClimbType_s ClimbTypes[32];
 i32 g_unk00961730 = 8;
 extern "C" NUVEC ShadNorm;
 
@@ -1457,7 +1451,7 @@ void ClimbObject_FindNormal(char *p) {
     if (NewRayCastScaleYMask(&w, &v, 0.0f, 1.0f, 0,
                              g_unk009623b4 | g_unk00aca1f0 | 0x5f)) {
       i32 t = (i8)NewRayCastGetImpactTerrainType();
-      if (ClimbTypes[t].flags & 0x10000) {
+      if (TerSurface[t].flags & 0x10000) {
         *(u32 *)(p + 0x1c) |= 1;
         *(nuvec_s *)p = ShadNorm;
         *(f32 *)(p + 0xc) = w.x + v.x;
@@ -1584,7 +1578,7 @@ extern i32 (*ClimbCheckFn)(char *);
 
 // FUNCTION: LEGOBATMAN 0x005e2ce0
 i32 ClimbType_Allowed(void *obj, u32 type) {
-  if (type <= 0x1f && (ClimbTypes[type].flags & 0x10000)) {
+  if (type <= 0x1f && (TerSurface[type].flags & 0x10000)) {
     if (type == 5) {
       if ((*(i32(**)(void *obj)) & ClimbCheckFn) == NULL)
         return 0;

@@ -16,6 +16,7 @@
 #include "apiobject_unk_api.h"
 #include "characters_unk_vars.h"
 #include "gamepads_unk_api.h"
+#include "terrsurface.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
@@ -166,12 +167,6 @@ struct Unk631120Obj {
   i16 f15b0; // 0x15b0
 };
 
-struct Unk631120ClimbType {
-  u32 flags;
-  char pad[24];
-};
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern Unk631120ClimbType ClimbTypes[];
 // GLOBAL: LEGOBATMAN 0x00960588
 extern i32 g_unk00960588;
 // GLOBAL: LEGOBATMAN 0x00960574
@@ -209,7 +204,7 @@ void Hint_SetComplete(i32 id);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 
 #define UNK631120_CLIMB_200(o)                                                 \
-  ((o)->b251 >= 0 && (o)->b251 < 0x20 && (ClimbTypes[(o)->b251].flags & 0x200))
+  ((o)->b251 >= 0 && (o)->b251 < 0x20 && (TerSurface[(o)->b251].flags & 0x200))
 
 // FUNCTION: LEGOBATMAN 0x00631120
 void FUN_00631120(Unk631120Obj *obj) {
