@@ -240,14 +240,14 @@ static AIACTIONENTRY *AIActionFind(char *name) {
   a = g_unk00ad4504;
   if (a != NULL) {
     char *n;
-    while ((n = (char *)a->func) != NULL) {
+    while ((n = a->name) != NULL) {
       if (NuStrICmp(name, n) == 0)
         return a;
       a++;
     }
   }
-  for (a = ai_builtin_actions; a->func != NULL; a++) {
-    if (NuStrICmp(name, (char *)a->func) == 0)
+  for (a = ai_builtin_actions; a->name != NULL; a++) {
+    if (NuStrICmp(name, a->name) == 0)
       return a;
   }
   return NULL;
@@ -260,12 +260,12 @@ void RegisterAIScriptActions(AIACTIONENTRY *actions) {
 
   i = 0;
   g_unk00ad4504 = actions;
-  for (a = actions; a->func != NULL; a++, i++) {
+  for (a = actions; a->name != NULL; a++, i++) {
     a->registered = 1;
     a->id = (u16)i;
   }
   i = 0;
-  for (a = ai_builtin_actions; a->func != NULL; a++, i++) {
+  for (a = ai_builtin_actions; a->name != NULL; a++, i++) {
     a->registered = 0;
     a->id = (u16)i;
   }
@@ -744,7 +744,7 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path,
 void NuFParPopCom(NUFPAR *parser);
 extern "C" void NuListInsert(NULISTHDR *list, NULISTLNK *node);
 // GLOBAL: LEGOBATMAN 0x0099dcb8
-extern char g_unk0099dcb8[];
+extern nufpcomjmp_s g_unk0099dcb8[];
 // GLOBAL: LEGOBATMAN 0x00ad4508
 NULISTHDR *g_unk00ad4508;
 // GLOBAL: LEGOBATMAN 0x00ad4510
@@ -779,7 +779,7 @@ void xState(NUFPAR *parser) {
     NuListAppend(&load_aiscript->states, &g_unk00ad44fc->list_node);
   }
 
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk0099dcb8);
+  NuFParPushCom(parser, g_unk0099dcb8);
   while (NuFParGetLine(parser) != 0) {
     NuFParGetWord(parser);
     load_conditionshdr = &g_unk00ad44fc->conditions;
@@ -819,7 +819,7 @@ void xConst(NUFPAR *parser) {
   aiscript_const_curr++;
 }
 
-extern char g_unk0099dce0[];
+extern nufpcomjmp_s g_unk0099dce0[];
 
 // FUNCTION: LEGOBATMAN 0x006a2540
 static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff,
@@ -832,7 +832,7 @@ static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff,
   load_endbuff = endbuff;
   load_aiscript = script;
   aiscript_const_curr = 0;
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk0099dce0);
+  NuFParPushCom(parser, g_unk0099dce0);
   if (NuFParGetLine(parser) != 0) {
     cur = (char *)script + 0x44;
     do {
@@ -10359,7 +10359,7 @@ void xRefScript(struct nufpar_s *parser) {
   }
 }
 
-extern char g_unk0099dce0[];
+extern nufpcomjmp_s g_unk0099dce0[];
 // GLOBAL: LEGOBATMAN 0x00ad4520
 extern i32 aiscript_const_curr;
 

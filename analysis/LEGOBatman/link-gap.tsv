@@ -16,7 +16,6 @@ symbol	kind
 ?ClimbTypes@@3PAUUnk659a20Climb@@A	data
 ?ClimbTypes@@3PAY06IA	data
 ?CpuHasSse@@3IA	data
-?CurveGroupMasks@@3PAEA	data
 ?DAT_00adf6d4@@3HA	data
 ?Detonator@@3PAUDETONATORSYS_s@@A	data
 ?FUN_0041d1e0@@YAMH@Z	function
@@ -32,7 +31,6 @@ symbol	kind
 ?HubMissionActive0@@3EA	data
 ?HubMissionActive0@@3PAEA	data
 ?HubMissionActive1@@3EA	data
-?KeyStructSizes@@3PAEA	data
 ?LedgeTypes@@3PAULEDGETYPE_s@@A	data
 ?LevelFixupTable@@3PAULEVELFIXUP@@A	data
 ?LevelProgressData@@3IA	data
@@ -86,7 +84,6 @@ symbol	kind
 ?blurSM1Program@@3PAUnushaderprogram_s@@A	data
 ?blurSM1Program@NuPostFilter@@2PAUnushaderprogram_s@@A	data
 ?cubeEdgeIndices@@3PAGA	data
-?cubeEdgeIndices@@3PAY01GA	data
 ?dat_0093d7b0@@3PADA	data
 ?dat_00b10a48@@3PAHA	data
 ?dat_00b10a78@@3PAHA	data
@@ -123,23 +120,9 @@ symbol	kind
 ?g_timeBarTable@@3PADA	data
 ?g_timeBarTable@@3PAPAUTbView@@A	data
 ?g_unk0062c340Table@@3PAUUnk0062c340Entry@@A	data
-?g_unk00859ee0@@3Unuvec_s@@B	data
-?g_unk0085e144@@3PAMA	data
-?g_unk0085e154@@3PAMA	data
-?g_unk0085eb1c@@3Unuvec_s@@B	data
 ?g_unk0085f694@@3Unumtldiffuse_s@@A	data
-?g_unk0085fb04@@3PAHA	data
-?g_unk00866a80@@3PAGA	data
 ?g_unk0086ede8@@3PAMA	data
 ?g_unk0086f9d0@@3PAHA	data
-?g_unk00871b64@@3PAHA	data
-?g_unk0088fc60@@3PAEA	data
-?g_unk008933b0@@3PAIA	data
-?g_unk00893be0@@3PAIA	data
-?g_unk00894a68@@3PAIA	data
-?g_unk00895830@@3PAIA	data
-?g_unk00895a20@@3PAIA	data
-?g_unk00896b08@@3PAEA	data
 ?g_unk00897df0@@3Unumtx_s@@A	data
 ?g_unk00898390@@3Unumtx_s@@A	data
 ?g_unk008a6aa4@@3QBDB	data
@@ -326,7 +309,6 @@ symbol	kind
 ?g_unk02a17958@@3P6GXPAX@ZA	data
 ?g_unk02a1795c@@3P6GXH@ZA	data
 ?g_unk02a17960@@3P6GIHPAXHH@ZA	data
-?g_unk02a17b80@@3P6GHPAUHWND__@@HHH@ZA	data
 ?g_unk02a17b80@@3P6GHPAXHHH@ZA	data
 ?g_unk02a17ba4@@3P6GHH@ZA	data
 ?g_unk02a17bb4@@3P6GHPAX@ZA	data

@@ -4,6 +4,7 @@
 #include "aiconditions_unk_api.h"
 
 #include "../gameapi/ai/ai_types.h"
+#include "../gameapi/ai/aisys/AIBugPit_types.h"
 #include "../gameapi/ai/aisys_alloc.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/apiobject_unk_vars.h"
@@ -2071,8 +2072,6 @@ struct GameObject_s;
 struct AISYS_s;
 GameObject_s *GetNamedAPIObject(AISYS_s *, char *);
 i32 GameAIActionParseSpeed(char *, u8 *);
-struct AIACTIONENTRY_s;
-struct AICONDITIONENTRY_s;
 struct SECURITYDOORTYPE_s;
 extern AIACTIONENTRY_s g_unk0093bb98[];
 extern AICONDITIONENTRY_s g_unk0093b148[];
