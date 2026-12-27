@@ -422,7 +422,8 @@ struct DdMaterial {
 extern i32 debris_suspended;
 struct numtl_s;
 extern numtl_s *DebMat[];
-i16 debris_rt;
+// GLOBAL: LEGOBATMAN 0x00a28ccc
+i32 debris_rt;
 struct debris_render_chunk_s;
 extern debris_render_chunk_s *ParticleChunkRenderStack[];
 extern i32 DebrisCutSceneMode;
@@ -469,7 +470,7 @@ void DebrisDraw(i32 unused, i32 pass) {
     pass = saved_pass;
   }
   NuTimeBarSlotBegin(0, 12, (i32) "deb");
-  ((DdMaterial **)&DebMat)[7]->texture_id = debris_rt;
+  ((DdMaterial **)&DebMat)[7]->texture_id = (i16)debris_rt;
   chunk = ((DdChunk **)&ParticleChunkRenderStack)[pass];
   while (chunk != NULL) {
     if (chunk->particle_chunk != NULL) {
@@ -1099,7 +1100,6 @@ i32 DebrisPreCheckCollisions(void *position, f32 radius) {
 }
 
 extern i32 DebrisGlassInitialized;
-i32 g_unk00a28ccc;
 i32 g_unk0095da8c = -1;
 extern i32 freedebchkptrg;
 void NuRndrEndScene(void);
@@ -1107,7 +1107,7 @@ void NuRndrEndScene(void);
 // FUNCTION: LEGOBATMAN 0x0057f370
 void FUN_0057f370(i32 flicker) {
   if (DebrisGlassInitialized != 0) {
-    int h = NuTexUnk006e6230(NuTexUnk006e6220(g_unk00a28ccc, 0));
+    int h = NuTexUnk006e6230(NuTexUnk006e6220(debris_rt, 0));
     g_unk0095da8c = h;
     // Both arms are the same call: only a branch here keeps the argument pops
     // above apart from this call's.
@@ -1128,7 +1128,7 @@ void FUN_0057f370(i32 flicker) {
 // FUNCTION: LEGOBATMAN 0x0057f3e0
 void FUN_0057f3e0(void) {
   if (DebrisGlassInitialized != 0) {
-    int h = NuTexUnk006e6230(NuTexUnk006e6220(g_unk00a28ccc, 0));
+    int h = NuTexUnk006e6230(NuTexUnk006e6220(debris_rt, 0));
     g_unk0095da8c = h;
     FUN_00713aa0(1, 2, 1);
     if (freedebchkptrg > 0) {
@@ -1408,7 +1408,7 @@ struct PortalRefOut;
 struct RiaScene;
 extern "C" void PlatInstBounce(i32 index, f32 impulse, f32 spring, f32 damping);
 extern i32 edanim_next_param;
-extern void *unk_00a28d00;
+extern void *edbits_base_scene;
 extern i32 edbits_anim_page;
 
 // Flags and lap time of nuinstanim_s, read as one dword here.
@@ -1428,7 +1428,8 @@ extern i32 edanim_sound_mode;
 i32 g_unk00a29588;
 // GLOBAL: LEGOBATMAN 0x0095ded4
 i32 EDPP_SCALE_TYPES = 20;
-i32 g_unk0095df3c = 6; // GLOBAL: LEGOBATMAN 0x0095df40
+i32 g_unk0095df3c = 6;
+// GLOBAL: LEGOBATMAN 0x0095df40
 i32 debris_update_delay = 3;
 
 static f32 EdAnimFabs(f32 value) {
@@ -1642,7 +1643,7 @@ i32 edanimParamCreate(i32 instance_id) {
   if (found != 0) {
     AnimParams[edanim_next_param].instance_id = instance_id;
     AnimParams[edanim_next_param].effect_count = 0;
-    NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)unk_00a28d00,
+    NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)edbits_base_scene,
                      instance_id);
     AnimParams[edanim_next_param].platform_id =
         FindPlatInst(NuSpecialGetInstanceix(&special));
@@ -1660,7 +1661,7 @@ i32 edanimParamCreate(i32 instance_id) {
     edanim_page_on[edbits_anim_page] = 1;
     if (!((RiaScene **)&g_unk00a0f8cc)[edbits_anim_page]) {
       ((RiaScene **)&g_unk00a0f8cc)[edbits_anim_page] =
-          (RiaScene *)unk_00a28d00;
+          (RiaScene *)edbits_base_scene;
     }
     index = edanim_next_param++;
     ++edanim_params_used;

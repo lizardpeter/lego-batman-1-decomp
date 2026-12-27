@@ -3773,6 +3773,8 @@ void NuVpSetRegions(f32 source_x, f32 source_y, f32 source_right,
                     f32 source_bottom, f32 dest_x, f32 dest_y, f32 dest_right,
                     f32 dest_bottom);
 
+void RenderPostViewportReset(void);
+
 // FUNCTION: LEGOBATMAN 0x0072f1f0
 i32 NuRndrHighResScreenGrab(char *prefix, f32 scale, f32 a, f32 b, f32 c,
                             i32 number) {

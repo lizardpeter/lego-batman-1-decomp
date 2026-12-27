@@ -126,7 +126,6 @@ struct ANI3_HEADER;
 struct CutDrawHier;
 struct Hdr00737650;
 struct NUGSCN_s;
-struct PortalScene;
 struct QFntFile_s;
 struct Unk0072eb50Anim;
 struct Unk0072eb50Obj;
@@ -145,7 +144,6 @@ extern "C" void NuHGobjEvalAnim2Root(
     i32 override_count, NUHGOBJ_JOINT_OVERRIDE *overrides, numtx_s *matrices,
     void (*root_fn)(numtx_s *, void *, nuvec_s *, void *, nuvec_s *, f32),
     void *root_data);
-extern "C" i32 NuPortalVisibility(PortalScene *scene);
 i32 FUN_00731760(Unk00731760Scene *scene, i32 id);
 i32 FUN_00731950(Unk00731950List *list, i32 tid);
 void NuTexDestroyId(i32 texture_id);

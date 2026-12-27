@@ -61,7 +61,6 @@ struct KNOWNJOYPADMAPPINGS {
       i16 button_count;
       i16 pov_count;
       i16 axis_count;
-      i16 unknown_5a;
     };
     u8 unknown_44[0x16];
   };

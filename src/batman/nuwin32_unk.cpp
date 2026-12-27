@@ -353,8 +353,8 @@ void NuWindowsSetConfigValue(i32 index, i32 value) {
   NuWindowsConfigValues[index] = value;
 }
 
-extern "C" void *NuHwParameter33;
-void *NuHwParameter33;
+// GLOBAL: LEGOBATMAN 0x009d136c
+extern "C" void *NuHwParameter33 = 0;
 
 extern i32 g_unk0094d3b0;
 char g_unk009d1490[264];
@@ -516,7 +516,6 @@ i32 Unk_00527af0(void) { return 1; }
 // FUNCTION: LEGOBATMAN 0x00527b00
 void SetSaveFolderParam(i32 v) { g_unk0094d3a4 = v; }
 
-i32 g_unk009d136c;
 
 // FUNCTION: LEGOBATMAN 0x00527b50
 void FUN_00527b50(void *src) {
@@ -525,7 +524,7 @@ void FUN_00527b50(void *src) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00527b70
-void SetUnk009d136c(i32 v) { g_unk009d136c = v; }
+void SetUnk009d136c(i32 v) { NuHwParameter33 = (void *)v; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/save_folder.cpp

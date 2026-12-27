@@ -495,7 +495,7 @@ static NUMTL *DebrisGlassCopyMaterial = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ce8
 i32 DebrisGlassInitialized = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ccc
-extern i32 g_unk00a28ccc;
+extern i32 debris_rt;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -506,9 +506,9 @@ void DebrisGlassClose(void) {
       NuMtlDestroy(DebrisGlassCopyMaterial);
       DebrisGlassCopyMaterial = NULL;
     }
-    if (g_unk00a28ccc != 0) {
-      NuTexDestroy(g_unk00a28ccc);
-      g_unk00a28ccc = 0;
+    if (debris_rt != 0) {
+      NuTexDestroy(debris_rt);
+      debris_rt = 0;
     }
     DebrisGlassInitialized = 0;
   }
@@ -642,11 +642,13 @@ float edanimPlayerAnimDistance(i32 parameter_index) {
 
 extern i32 edanim_nearest;
 
-NUGSCN *edbits_base_scene;
 
 extern NUVEC edanim_cam_pos;
 
 // from saga-pc gameapi/gameliball.cpp
+// GLOBAL: LEGOBATMAN 0x00a28d00
+extern void *edbits_base_scene;
+
 // FUNCTION: LEGOBATMAN 0x00560cb0
 void edanimDetermineNearestAnim(f32 distance) {
   nuhspecial_s special;

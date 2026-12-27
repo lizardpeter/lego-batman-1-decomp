@@ -36,6 +36,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 i32 Arcade;
 
+// GLOBAL: LEGOBATMAN 0x00966914
 static f32 Arcade_NeedTwoPlayers_Scale = 1.0f;
 
 f32 FRAMETIME;
@@ -132,6 +133,7 @@ void Arcade_ResetPanel() { Arcade_NeedTwoPlayers_Scale = 1.0f; }
 // FUNCTION: LEGOBATMAN 0x00648200
 void Arcade_UpdatePanel(i32 paused) {
   if (Arcade == 0 || paused != 0 || Players_BothActive()) {
+// GLOBAL: LEGOBATMAN 0x00966914
     Arcade_NeedTwoPlayers_Scale = 1.0f;
   } else {
     Arcade_NeedTwoPlayers_Scale =
@@ -267,6 +269,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     return;
   }
   if (earned == 0) {
+// GLOBAL: LEGOBATMAN 0x00966914
     Arcade_NeedTwoPlayers_Scale = 1.5f;
     return;
   }
@@ -336,8 +339,6 @@ struct ArcadeMode_004de8f0;
 // GLOBAL: LEGOBATMAN 0x0093f4f4
 Unk_0093f4f4_s g_unk0093f4f4;
 extern signed char g_unk0093f550;
-// GLOBAL: LEGOBATMAN 0x00966914
-static f32 g_unk00966914 = 1.0f;
 
 // GLOBAL: LEGOBATMAN 0x00aca448
 Unk_00aca448_s g_unk00aca448;
@@ -368,7 +369,8 @@ void Arcade_AIKilled(i32 p) {
       if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
         ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
       }
-      g_unk00966914 = 1.5f;
+// GLOBAL: LEGOBATMAN 0x00966914
+      Arcade_NeedTwoPlayers_Scale = 1.5f;
     }
   }
 }
@@ -412,7 +414,8 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     }
   } else {
     *score = previous_score;
-    g_unk00966914 = 1.25f;
+// GLOBAL: LEGOBATMAN 0x00966914
+    Arcade_NeedTwoPlayers_Scale = 1.25f;
   }
 }
 

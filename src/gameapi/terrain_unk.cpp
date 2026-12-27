@@ -230,6 +230,7 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
   }
 }
 
+#include "../nu2api/nuportal_unk_api.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 struct Line005c8350 {
@@ -264,7 +265,7 @@ void FUN_005c82d0(WorldView140 *w) {
   if (w->scene != 0) {
     if (g_unk00acb764 == 0 && w->scene->f110 == 0) {
       NuPortalInit();
-      NuPortalVisibility((PortalScene *)w->scene);
+      NuPortalVisibility((NUGSCN_s *)w->scene);
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
     FUN_006f04f0((NUGSCN_s *)w->scene);

@@ -25,14 +25,14 @@ i32 edgra_page_used[8];
 struct nugscn_s;
 
 // GLOBAL: LEGOBATMAN 0x00a28d00
-void *unk_00a28d00;
+void *edbits_base_scene;
 // GLOBAL: LEGOBATMAN 0x00a28d04
 struct nugscn_s *edbits_things_scene;
 // GLOBAL: LEGOBATMAN 0x00a28d08
 void *unk_00a28d08;
 
 // FUNCTION: LEGOBATMAN 0x00561560
-extern "C" void SetUnk00a28d00(void *value) { unk_00a28d00 = value; }
+extern "C" void SetUnk00a28d00(void *value) { edbits_base_scene = value; }
 
 // FUNCTION: LEGOBATMAN 0x00561570
 extern "C" void edbitsRegisterThingsScene(struct nugscn_s *scene) {

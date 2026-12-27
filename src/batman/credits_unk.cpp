@@ -973,7 +973,8 @@ i32 LevelChangesInArea;
 // GLOBAL: LEGOBATMAN 0x00aca880
 extern i32 g_unk00aca880[4];
 // GLOBAL: LEGOBATMAN 0x00ad52d0
-char g_unk00ad52d0[0x1600];
+#include "../gameapi/ai/aisys_unk.h"
+extern AIANTINODE dynamic_antinodes[64];
 
 // FUNCTION: LEGOBATMAN 0x004a7b80
 void ClearLevData(void) {
@@ -982,7 +983,7 @@ void ClearLevData(void) {
   memset((f32 *)&LevTime, 0, 0x40);
   memset(g_unk009ca22c, 0, sizeof(g_unk009ca22c));
   memset(g_unk009ca300.f_0_2, 0, 0x420);
-  memset(g_unk00ad52d0, 0, sizeof(g_unk00ad52d0));
+  memset(dynamic_antinodes, 0, sizeof(dynamic_antinodes));
   memset(g_unk009c9ff0.f_0, 0, sizeof(g_unk009c9ff0.f_0));
   memset(g_unk009ca160, 0, sizeof(g_unk009ca160));
   memset(g_unk009ca2bc, 0, sizeof(g_unk009ca2bc));

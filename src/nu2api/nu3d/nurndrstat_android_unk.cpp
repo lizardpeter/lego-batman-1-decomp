@@ -1271,16 +1271,23 @@ i32 g_unk00b05f88;
 // GLOBAL: LEGOBATMAN 0x029dcba8
 void *g_unk029dcba8;
 // GLOBAL: LEGOBATMAN 0x029dcbcc
-f32 g_unk029dcbcc;    // GLOBAL: LEGOBATMAN 0x029dcbd0
-f32 g_unk029dcbd0;    // GLOBAL: LEGOBATMAN 0x029dcbd8
-i32 g_unk029dcbd8;    // GLOBAL: LEGOBATMAN 0x029dcbe4
-i32 g_nutex_029dcbe4; // GLOBAL: LEGOBATMAN 0x029dcbf0
+f32 g_unk029dcbcc;
+// GLOBAL: LEGOBATMAN 0x029dcbd0
+f32 g_unk029dcbd0;
+// GLOBAL: LEGOBATMAN 0x029dcbd8
+i32 g_unk029dcbd8;
+// GLOBAL: LEGOBATMAN 0x029dcbe4
+i32 g_nutex_029dcbe4;
+// GLOBAL: LEGOBATMAN 0x029dcbf0
 IDirect3DPixelShader9 *g_nutex_029dcbf0;
 struct nushaderprogram_s;
 // GLOBAL: LEGOBATMAN 0x029dcbfc
-nushaderprogram_s *g_unk029dcbfc; // GLOBAL: LEGOBATMAN 0x029dcc00
-nushaderprogram_s *g_unk029dcc00; // GLOBAL: LEGOBATMAN 0x029dcc04
-nushaderprogram_s *g_unk029dcc04; // GLOBAL: LEGOBATMAN 0x029dcc11
+nushaderprogram_s *g_unk029dcbfc;
+// GLOBAL: LEGOBATMAN 0x029dcc00
+nushaderprogram_s *g_unk029dcc00;
+// GLOBAL: LEGOBATMAN 0x029dcc04
+nushaderprogram_s *g_unk029dcc04;
+// GLOBAL: LEGOBATMAN 0x029dcc11
 char g_nuScreenDumpPending;
 
 // GLOBAL: LEGOBATMAN 0x029d1064

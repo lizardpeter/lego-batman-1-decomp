@@ -524,11 +524,14 @@ void fnAudioAudio(NUFPAR *fpar) { g_audioVersion = NuFParGetFloat(fpar); }
 // GLOBAL: LEGOBATMAN 0x00a0f9b8
 SFX_FILE_INFO *g_sfxFileInfo;
 // GLOBAL: LEGOBATMAN 0x00a0fa10
-NUVEC TerrImpactNormal; // GLOBAL: LEGOBATMAN 0x00a28ab4
+NUVEC TerrImpactNormal;
+// GLOBAL: LEGOBATMAN 0x00a28ab4
 i32 edanim_particle_mode;
 // GLOBAL: LEGOBATMAN 0x00a28ab8
-i32 edanim_page_used[8]; // GLOBAL: LEGOBATMAN 0x00a28ae4
-f32 DebrisGlassU1;       // GLOBAL: LEGOBATMAN 0x00a28b28
+i32 edanim_page_used[8];
+// GLOBAL: LEGOBATMAN 0x00a28ae4
+f32 DebrisGlassU1;
+// GLOBAL: LEGOBATMAN 0x00a28b28
 i32 edanim_nearest_param_id;
 // GLOBAL: LEGOBATMAN 0x00a28b44
 i32 g_sfxFileCount;
@@ -537,7 +540,7 @@ static i32 g_numSfxNames = 0;
 // GLOBAL: LEGOBATMAN 0x00a0fa50
 char g_sfxFilenameSlots[1601][64];
 // GLOBAL: LEGOBATMAN 0x00a28b2c
-static i32 g_unk00a28b2c = 0;
+static i32 g_sfxEntIdx = 0;
 // GLOBAL: LEGOBATMAN 0x009e9580
 i32 g_sfxRefCounts[1601];
 
@@ -614,7 +617,7 @@ void fnAudioSample(NUFPAR *fpar) {
 
       if ((SFXE.flags & 0xc0000) == 0) {
         i = 0;
-        for (; i < g_unk00a28b2c; i++) {
+        for (; i < g_sfxEntIdx; i++) {
           if (NuStrICmp(g_sfxFileInfo[i].filename, path) == 0) {
             SFXE.flags = (SFXE.flags & ~0x7fffu) | (i & 0x7fff);
             SFXE.f3c = g_sfxFileInfo[i].filename;
@@ -622,29 +625,29 @@ void fnAudioSample(NUFPAR *fpar) {
             break;
           }
         }
-        if (i == g_unk00a28b2c) {
-          g_sfxFileInfo[g_unk00a28b2c].filename =
+        if (i == g_sfxEntIdx) {
+          g_sfxFileInfo[g_sfxEntIdx].filename =
               g_sfxFilenameSlots[g_numSfxNames];
-          g_sfxFileInfo[g_unk00a28b2c].pitch = 0x75a;
-          g_sfxFileInfo[g_unk00a28b2c].index = i - g_sfxFileCount + 0x1000;
-          g_sfxFileInfo[g_unk00a28b2c].static_sample = 0;
+          g_sfxFileInfo[g_sfxEntIdx].pitch = 0x75a;
+          g_sfxFileInfo[g_sfxEntIdx].index = i - g_sfxFileCount + 0x1000;
+          g_sfxFileInfo[g_sfxEntIdx].static_sample = 0;
           NuStrNCpy(g_sfxFilenameSlots[g_numSfxNames++], path, 0x40);
-          g_sfxRefCounts[g_unk00a28b2c] = 1;
-          SFXE.f3c = g_sfxFileInfo[g_unk00a28b2c].filename;
-          SFXE.flags = (SFXE.flags & ~0x7fffu) | (g_unk00a28b2c & 0x7fff);
-          g_unk00a28b2c++;
+          g_sfxRefCounts[g_sfxEntIdx] = 1;
+          SFXE.f3c = g_sfxFileInfo[g_sfxEntIdx].filename;
+          SFXE.flags = (SFXE.flags & ~0x7fffu) | (g_sfxEntIdx & 0x7fff);
+          g_sfxEntIdx++;
         }
       } else {
         SFXE.flags = (SFXE.flags & ~0x7fffu) | (-1 & 0x7fff);
         i = 0;
-        for (; i < g_unk00a28b2c; i++) {
+        for (; i < g_sfxEntIdx; i++) {
           if (NuStrICmp(g_sfxFileInfo[i].filename, path) == 0) {
             SFXE.f3c = g_sfxFileInfo[i].filename;
             g_sfxRefCounts[i]++;
             break;
           }
         }
-        if (i == g_unk00a28b2c) {
+        if (i == g_sfxEntIdx) {
           NuStrNCpy(g_sfxFilenameSlots[g_numSfxNames++], path, 0x40);
           SFXE.f3c = g_sfxFilenameSlots[g_numSfxNames - 1];
         }
@@ -876,7 +879,6 @@ typedef struct sfxent_s {
 } SFXENT;
 // GLOBAL: LEGOBATMAN 0x0095da30
 nufpcomjmp_s g_audioCom2[7] = {{"IfPlatform", (void (*)(NUFPAR *))fnIfPlatform}, {"BasePath", (void (*)(NUFPAR *))fnBasePath}, {"Audio", (void (*)(NUFPAR *))fnAudioAudio}, {"Sample", (void (*)(NUFPAR *))fnAudioSample}, {"Group", (void (*)(NUFPAR *))fnAudioGroup}, {"Reverb", (void (*)(NUFPAR *))fnReverb}};
-i32 g_sfxEntIdx;
 extern i32 g_unk00a28b4c;
 // GLOBAL: LEGOBATMAN 0x009e9468
 u16 SfxBits[100];
@@ -988,7 +990,7 @@ SFX_FILE_INFO *SfxFileTable;
 void Unk_0055a620(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0055a630
-i32 Unk_0055a630(void) { return g_unk00a28b2c; }
+i32 Unk_0055a630(void) { return g_sfxEntIdx; }
 
 // FUNCTION: LEGOBATMAN 0x0055a640
 i32 Unk_0055a640(void) { return g_soundNameIndex; }

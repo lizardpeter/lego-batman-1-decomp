@@ -141,12 +141,16 @@ static inline f32 NuFabs(f32 f) {
 // GLOBAL: LEGOBATMAN 0x00a95d98
 f32 g_unk00a95d98;
 // GLOBAL: LEGOBATMAN 0x00a95da4
-f32 chattersfxwait;            // GLOBAL: LEGOBATMAN 0x00a95da8
-void (*g_unk00a95da8)(void *); // GLOBAL: LEGOBATMAN 0x00a95dac
+f32 chattersfxwait;
+// GLOBAL: LEGOBATMAN 0x00a95da8
+void (*g_unk00a95da8)(void *);
+// GLOBAL: LEGOBATMAN 0x00a95dac
 void (*ExtraHurtSfxFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00a95db0
-void (*ExtraDieSfxFn)(GameObject_s *object); // GLOBAL: LEGOBATMAN 0x00a95db4
-i32 ticktock;                                // GLOBAL: LEGOBATMAN 0x00a95db8
+void (*ExtraDieSfxFn)(GameObject_s *object);
+// GLOBAL: LEGOBATMAN 0x00a95db4
+i32 ticktock;
+// GLOBAL: LEGOBATMAN 0x00a95db8
 i32 BeenAttacked;
 // GLOBAL: LEGOBATMAN 0x00a958f4
 f32 g_unk00a958f4;

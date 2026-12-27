@@ -1868,7 +1868,7 @@ void _NuTexAnimProgDestroy(TEXTURE_ANIM_PROGRAM *program) {
   if ((program->flags & 1) != 0) {
     NuMemFreeFn(program,
                 "c:\\tt\\legobatman1_clean\\batman_resub2\\nu2api\\nu3d\\"
-                "nu3d_includes.cpp",
+                "nutexanm_gen.cpp",
                 353);
   }
 }
@@ -1940,7 +1940,7 @@ TEXTURE_ANIM_PROGRAM *NuTexAnimProgCreate(VARIPTR *buffer, i32 extra_bytes,
     program = (TEXTURE_ANIM_PROGRAM *)NuMemAllocFn(
         sizeof(*program) + extra_bytes,
         "c:\\tt\\legobatman1_clean\\batman_resub2\\nu2api\\nu3d\\"
-        "nu3d_includes.cpp",
+        "nutexanm_gen.cpp",
         402);
   }
   if (program != NULL) {
@@ -1983,7 +1983,7 @@ TEXTURE_ANIM_PROGRAM *NuTexAnimProgRead(VARIPTR *buffer, char *path) {
       program = (TEXTURE_ANIM_PROGRAM *)NuMemAllocFn(
           size,
           "c:\\tt\\legobatman1_clean\\batman_resub2\\nu2api\\nu3d\\"
-          "nu3d_includes.cpp",
+          "nutexanm_gen.cpp",
           460);
     }
     NuFileRead(file, program, size);
@@ -2073,7 +2073,7 @@ void _NuTexAnimEnvDestroy(PC_TEXTURE_ANIM_ENV *environment) {
   if ((environment->flags & 1) != 0) {
     NuMemFreeFn(environment,
                 "c:\\tt\\legobatman1_clean\\batman_resub2\\nu2api\\nu3d\\"
-                "nu3d_includes.cpp",
+                "nutexanm_gen.cpp",
                 536);
   }
 }
@@ -4525,10 +4525,12 @@ extern "C" void NuAccumulationMotionBlurParams(i32 frames, f32 blend,
 // GLOBAL: LEGOBATMAN 0x029f3f5c
 i32 motionBlurAccumActiveThisFrame;
 // GLOBAL: LEGOBATMAN 0x029f3f60
-i32 g_unk029f3f60; // GLOBAL: LEGOBATMAN 0x029f3f6c
+i32 g_unk029f3f60;
+// GLOBAL: LEGOBATMAN 0x029f3f6c
 int nurndr_nforced_mtls;
 // GLOBAL: LEGOBATMAN 0x029f3f70
-i32 g_unk029f3f70; // GLOBAL: LEGOBATMAN 0x029f3f78
+i32 g_unk029f3f70;
+// GLOBAL: LEGOBATMAN 0x029f3f78
 i32 PS2_REZ_H;
 
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -11623,7 +11625,6 @@ extern i32 do_InstTree;
 void *g_unk029f3fac;
 
 extern i32 g_unk029f3d90;
-struct PortalScene;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007380a0
@@ -11644,7 +11645,7 @@ void *FUN_007380a0(void *scene_in, void *context) {
   }
   result->flags &= ~0x15u;
   if (result->portal_marker != 0 && PCPortalsEnabled != 0) {
-    NuPortalVisibility((PortalScene *)scene);
+    NuPortalVisibility((NUGSCN_s *)scene);
   } else if (result->instance_tree != 0 && do_InstTree != 0) {
     result->clip_results = (u8 *)context;
     NuVisiInstTree((Unk7183e0Result *)result, scene);
@@ -14688,10 +14689,14 @@ i32 g_unk029f4614;
 i32 PCShadowPacketSequence;
 i32 PCShadowPacketCount;
 // GLOBAL: LEGOBATMAN 0x029f4630
-i32 g_unk029f4630;   // GLOBAL: LEGOBATMAN 0x029f4634
-i32 g_unk029f4634;   // GLOBAL: LEGOBATMAN 0x029f4638
-char *g_unk029f4638; // GLOBAL: LEGOBATMAN 0x029f463c
-u32 g_unk029f463c;   // GLOBAL: LEGOBATMAN 0x029f4644
+i32 g_unk029f4630;
+// GLOBAL: LEGOBATMAN 0x029f4634
+i32 g_unk029f4634;
+// GLOBAL: LEGOBATMAN 0x029f4638
+char *g_unk029f4638;
+// GLOBAL: LEGOBATMAN 0x029f463c
+u32 g_unk029f463c;
+// GLOBAL: LEGOBATMAN 0x029f4644
 struct nulst_s *g_unk029f4644;
 
 void FUN_006eb810(nuglobalrndrstate_s *p);

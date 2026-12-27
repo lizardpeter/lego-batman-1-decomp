@@ -2266,6 +2266,7 @@ extern "C" f32 NuFneg(f32 v) {
   return rv;
 }
 
+// GLOBAL: LEGOBATMAN 0x00969628
 static f32 fetol = 0.01f;
 
 // The global NuFsign (0x00688fe0) lives in nusign_unk.cpp: this TU already
@@ -2278,8 +2279,6 @@ extern "C" i32 NuEquiv(f32 a, f32 b) {
   return NumathIncludesFabs(a - b) < fetol;
 }
 
-// GLOBAL: LEGOBATMAN 0x00969628
-f32 g_unk00969628 = 0.01f;
 
 // FUNCTION: LEGOBATMAN 0x00689050
 void Unk_00689050(f32 value) { fetol = value; }

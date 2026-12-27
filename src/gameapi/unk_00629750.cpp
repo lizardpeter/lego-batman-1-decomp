@@ -100,6 +100,7 @@ i32 g_unk00964b04 = -1;
 
 // FUNCTION: LEGOBATMAN 0x00629810
 void SecurityDoorType_SetTable(SECURITYDOORTYPE *types) {
+// GLOBAL: LEGOBATMAN 0x00acd774
   SecurityDoorTypes = types;
   g_unk00964b04 = -1;
   if (types != 0) {
@@ -420,8 +421,6 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
 struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00acd774
-char *g_unk00acd774;
 // GLOBAL: LEGOBATMAN 0x00961ae4
 extern i16 g_unk00961ae4;
 // GLOBAL: LEGOBATMAN 0x00961ae8
@@ -532,7 +531,8 @@ static void FUN_00629fa0(char *o) {
       }
     }
   }
-  if ((*(u8 *)(*(i8 *)(o + 0x1ba) * 0x8c + 0x44 + g_unk00acd774) & 1) &&
+  if ((*(u8 *)(*(i8 *)(o + 0x1ba) * 0x8c + 0x44 +
+                (char *)SecurityDoorTypes) & 1) &&
       (*(u16 *)(o + 0x16c) & 0x400)) {
     ResetMiniAnimPacket((MINIANIMPACKET_s *)(o + 0x194), g_unk00961b04);
   } else {

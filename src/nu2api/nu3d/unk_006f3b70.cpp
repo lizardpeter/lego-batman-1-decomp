@@ -3840,16 +3840,24 @@ vpCurrent_vars vpCurrent;
 // GLOBAL: LEGOBATMAN 0x029edbb0
 VpDevViewF vpDevice_29edbb0;
 // GLOBAL: LEGOBATMAN 0x029df930
-NUMTX NuPortalLocalView; // GLOBAL: LEGOBATMAN 0x029df970
+NUMTX NuPortalLocalView;
+// GLOBAL: LEGOBATMAN 0x029df970
 unsigned char g_dynamicLightUsed[20];
 // GLOBAL: LEGOBATMAN 0x029df984
-u32 g_unk029df984;                 // GLOBAL: LEGOBATMAN 0x029df988
-i32 g_unk029df988;                 // GLOBAL: LEGOBATMAN 0x029e3a90
-i32 NuQFntCSModeStack[16];         // GLOBAL: LEGOBATMAN 0x029e3ad4
-i32 g_unk029e3ad4;                 // GLOBAL: LEGOBATMAN 0x029e3ad8
-i16 NuPortalRoomsVisited[16];      // GLOBAL: LEGOBATMAN 0x029e3c58
-u32 *g_unk029e3c58;                // GLOBAL: LEGOBATMAN 0x029e3c5c
-NUMTL *g_unk029e3c5c;              // GLOBAL: LEGOBATMAN 0x029e3c64
+u32 g_unk029df984;
+// GLOBAL: LEGOBATMAN 0x029df988
+i32 g_unk029df988;
+// GLOBAL: LEGOBATMAN 0x029e3a90
+i32 NuQFntCSModeStack[16];
+// GLOBAL: LEGOBATMAN 0x029e3ad4
+i32 g_unk029e3ad4;
+// GLOBAL: LEGOBATMAN 0x029e3c24
+i16 NuPortalRoomsVisited[16];
+// GLOBAL: LEGOBATMAN 0x029e3c58
+u32 *g_unk029e3c58;
+// GLOBAL: LEGOBATMAN 0x029e3c5c
+NUMTL *g_unk029e3c5c;
+// GLOBAL: LEGOBATMAN 0x029e3c64
 // GLOBAL: LEGOBATMAN 0x029f3f74
 extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78

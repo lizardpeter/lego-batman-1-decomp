@@ -905,7 +905,7 @@ extern i32 Door_CutLookAtPlayers;
 // GLOBAL: LEGOBATMAN 0x00acb108
 extern f32 g_unk00acb108;
 // GLOBAL: LEGOBATMAN 0x00acb10c
-extern u16 g_unk00acb10c;
+extern i16 ObstacleCamRotZ;
 // GLOBAL: LEGOBATMAN 0x00acb10e
 extern u8 g_unk00acb10e;
 // GLOBAL: LEGOBATMAN 0x00acb114
@@ -1368,8 +1368,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       if (g_unk00acb10e != 0) {
         angle_seek = position_seek = 10.0f;
       }
-      if (g_unk00acb10c != 0) {
-        roll = g_unk00acb10c;
+      if ((u16)ObstacleCamRotZ != 0) {
+        roll = (u16)ObstacleCamRotZ;
       }
       Hint_CancelCurrent();
       break;

@@ -195,7 +195,6 @@ typedef struct SFX_GROUP { // size 0x8
   i16 unknown_0006;        // 0x6
 } SFX_GROUP;
 
-u32 nusound_seed = 0x20558057;
 
 
 // GLOBAL: LEGOBATMAN 0x009e81c8
@@ -558,12 +557,12 @@ i32 GroupBuffer_GetSample(i32 group_id, i32 sequential) {
     return ((i16 *)g_groupBuffer)[first_sample + cursor];
   }
 
-  nusound_seed = NuRandIntSeeded(&nusound_seed);
+  g_nuSoundSeed = NuRandIntSeeded(&g_nuSoundSeed);
   if (sample_count == 0) {
     sample_count = 1;
   }
   return ((i16 *)g_groupBuffer)[first_sample +
-                                ((nusound_seed >> 16) % sample_count)];
+                                ((g_nuSoundSeed >> 16) % sample_count)];
 }
 
 // from saga-pc gameapi/gameliball.cpp

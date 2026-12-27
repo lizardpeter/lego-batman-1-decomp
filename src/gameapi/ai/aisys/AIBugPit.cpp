@@ -4018,6 +4018,7 @@ static AIPATHSYS_s *AISysLoadPaths(VARIPTR *cursor, i32 version,
   return system;
 }
 
+// GLOBAL: LEGOBATMAN 0x00ad52d0
 AIANTINODE dynamic_antinodes[64];
 
 struct Slot006a7200 {
@@ -4135,6 +4136,7 @@ void FUN_006a7440(AISYS_s *system, APIOBJECT_s *player_1,
     i32 antinode_count = system->antinode_count;
     antinode = index < antinode_count
                    ? &system->antinodes[index]
+// GLOBAL: LEGOBATMAN 0x00ad52d0
                    : &dynamic_antinodes[index - antinode_count];
     if (antinode->has_special == 0) {
       continue;

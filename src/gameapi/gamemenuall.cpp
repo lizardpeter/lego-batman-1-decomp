@@ -2500,10 +2500,10 @@ extern "C" i32 TriggerAutoSave(void) {
   return 0;
 }
 
+// GLOBAL: LEGOBATMAN 0x00ad746c
 void (*buttonmapfn)(char *, char *);
 extern "C" i32 PcInput_GetCtrlInputString(int pad, int ctrl, char *out);
 
-i32 g_unk00ad746c;
 
 typedef struct vufnt_s VUFNT;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
@@ -2561,7 +2561,7 @@ extern "C" void Text3DStringEncode(char *source, u16 *destination) {
 // FUNCTION: LEGOBATMAN 0x006c1e80
 extern "C" void TextRegisterButtonMapFn(i32 v) {
   if (v) {
-    g_unk00ad746c = v;
+    buttonmapfn = (void (*)(char *, char *))v;
   }
 }
 

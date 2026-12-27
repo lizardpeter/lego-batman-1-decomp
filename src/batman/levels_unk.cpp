@@ -1678,32 +1678,56 @@ Unk0050b6a0Obj *g_unk009cec78;
 // GLOBAL: LEGOBATMAN 0x009ceaec
 Unk0050b6a0Obj *g_unk009ceaec;
 // GLOBAL: LEGOBATMAN 0x009ceb7c
-i32 g_unk507d70_boss_state;      // GLOBAL: LEGOBATMAN 0x009ceb80
-AIAREA_s *g_unk507d70_boss_area; // GLOBAL: LEGOBATMAN 0x009ceb84
+i32 g_unk507d70_boss_state;
+// GLOBAL: LEGOBATMAN 0x009ceb80
+AIAREA_s *g_unk507d70_boss_area;
+// GLOBAL: LEGOBATMAN 0x009ceb84
 GIZAIMESSAGE_s *g_unk507d70_attack_message;
 // GLOBAL: LEGOBATMAN 0x009ceb88
-GIZTURRET_s *g_unk009ceb88;          // GLOBAL: LEGOBATMAN 0x009ceb8c
-struct GIZOBSTACLE_s *g_unk009ceb8c; // GLOBAL: LEGOBATMAN 0x009ceb90
-GIZAIMESSAGE_s *g_unk009ceb90;       // GLOBAL: LEGOBATMAN 0x009ceb94
-nuhspecial_s g_unk009ceb94;          // GLOBAL: LEGOBATMAN 0x009ceba0
-AIAREA_s *g_unk009ceba0;             // GLOBAL: LEGOBATMAN 0x009ceba4
-void *g_unk009ceba4;                 // GLOBAL: LEGOBATMAN 0x009ceba8
-u8 *g_unk009ceba8;                   // GLOBAL: LEGOBATMAN 0x009cebac
-u8 *g_unk009cebac;                   // GLOBAL: LEGOBATMAN 0x009cebb0
-GIZTURRET_s *g_unk009cebb0;          // GLOBAL: LEGOBATMAN 0x009cebb4
-struct GIZOBSTACLE_s *g_unk009cebb4; // GLOBAL: LEGOBATMAN 0x009cebb8
-GIZAIMESSAGE_s *g_unk009cebb8;       // GLOBAL: LEGOBATMAN 0x009cebbc
-nuhspecial_s g_unk009cebbc;          // GLOBAL: LEGOBATMAN 0x009cebc8
-AIAREA_s *g_unk009cebc8;             // GLOBAL: LEGOBATMAN 0x009cebcc
-void *g_unk009cebcc;                 // GLOBAL: LEGOBATMAN 0x009cebd0
-u8 *g_unk009cebd0;                   // GLOBAL: LEGOBATMAN 0x009cebd4
-u8 *g_unk009cebd4;                   // GLOBAL: LEGOBATMAN 0x009cebd8
-GIZTURRET_s *g_unk009cebd8;          // GLOBAL: LEGOBATMAN 0x009cebdc
-struct GIZOBSTACLE_s *g_unk009cebdc; // GLOBAL: LEGOBATMAN 0x009cebe0
-GIZAIMESSAGE_s *g_unk009cebe0;       // GLOBAL: LEGOBATMAN 0x009cebe4
-nuhspecial_s g_unk009cebe4;          // GLOBAL: LEGOBATMAN 0x009cebf0
-AIAREA_s *g_unk009cebf0;             // GLOBAL: LEGOBATMAN 0x009cebf8
-u8 *g_unk009cebf8;                   // GLOBAL: LEGOBATMAN 0x009cebfc
+GIZTURRET_s *g_unk009ceb88;
+// GLOBAL: LEGOBATMAN 0x009ceb8c
+struct GIZOBSTACLE_s *g_unk009ceb8c;
+// GLOBAL: LEGOBATMAN 0x009ceb90
+GIZAIMESSAGE_s *g_unk009ceb90;
+// GLOBAL: LEGOBATMAN 0x009ceb94
+nuhspecial_s g_unk009ceb94;
+// GLOBAL: LEGOBATMAN 0x009ceba0
+AIAREA_s *g_unk009ceba0;
+// GLOBAL: LEGOBATMAN 0x009ceba4
+void *g_unk009ceba4;
+// GLOBAL: LEGOBATMAN 0x009ceba8
+u8 *g_unk009ceba8;
+// GLOBAL: LEGOBATMAN 0x009cebac
+u8 *g_unk009cebac;
+// GLOBAL: LEGOBATMAN 0x009cebb0
+GIZTURRET_s *g_unk009cebb0;
+// GLOBAL: LEGOBATMAN 0x009cebb4
+struct GIZOBSTACLE_s *g_unk009cebb4;
+// GLOBAL: LEGOBATMAN 0x009cebb8
+GIZAIMESSAGE_s *g_unk009cebb8;
+// GLOBAL: LEGOBATMAN 0x009cebbc
+nuhspecial_s g_unk009cebbc;
+// GLOBAL: LEGOBATMAN 0x009cebc8
+AIAREA_s *g_unk009cebc8;
+// GLOBAL: LEGOBATMAN 0x009cebcc
+void *g_unk009cebcc;
+// GLOBAL: LEGOBATMAN 0x009cebd0
+u8 *g_unk009cebd0;
+// GLOBAL: LEGOBATMAN 0x009cebd4
+u8 *g_unk009cebd4;
+// GLOBAL: LEGOBATMAN 0x009cebd8
+GIZTURRET_s *g_unk009cebd8;
+// GLOBAL: LEGOBATMAN 0x009cebdc
+struct GIZOBSTACLE_s *g_unk009cebdc;
+// GLOBAL: LEGOBATMAN 0x009cebe0
+GIZAIMESSAGE_s *g_unk009cebe0;
+// GLOBAL: LEGOBATMAN 0x009cebe4
+nuhspecial_s g_unk009cebe4;
+// GLOBAL: LEGOBATMAN 0x009cebf0
+AIAREA_s *g_unk009cebf0;
+// GLOBAL: LEGOBATMAN 0x009cebf8
+u8 *g_unk009cebf8;
+// GLOBAL: LEGOBATMAN 0x009cebfc
 u8 *g_unk009cebfc;
 f32 g_unk0094562c = 0.2f;
 

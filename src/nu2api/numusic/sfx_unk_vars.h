@@ -51,3 +51,5 @@ typedef struct Music_vars { // size 0x24
 } Music_vars;
 // GLOBAL: LEGOBATMAN 0x0095da68
 extern Music_vars Music;
+// GLOBAL: LEGOBATMAN 0x0095d914
+extern u32 g_nuSoundSeed;

@@ -1465,7 +1465,8 @@ i32 Area_FreePlayModelCount;
 i32 g_unk00aca418;
 // GLOBAL: LEGOBATMAN 0x00aca41c
 i32 g_unk00aca41c;
-i32 g_unkaca420; // GLOBAL: LEGOBATMAN 0x00aca420
+// GLOBAL: LEGOBATMAN 0x00aca420
+i32 g_unkaca420;
 // GLOBAL: LEGOBATMAN 0x00aca424
 i32 g_unk00aca424;
 // GLOBAL: LEGOBATMAN 0x00aca42c

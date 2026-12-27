@@ -3508,7 +3508,8 @@ void FUN_00433b50(Unk433b50Obj *obj, NUVEC *position);
 // GLOBAL: LEGOBATMAN 0x00937be0
 SECURITYDOORTYPE_s g_unk00937be0[3] = {{"NoDoor", 1, 0, {56, -1, 58, -1, 57, -1, -1, -1, -1, -1}, 0.15f, 0.0f, 0.05f, {0.0f}, -0.2f, 0.1f, 0, 0, "Umbrella_Open", "Umbrella_Close", -1, {0}, 65535, Unk_00433910, (void (*)(Unk433b50Obj *, NUVEC *))FUN_00433970}, {"LoveHearts", 1, 0, {56, -1, 59, -1, 60, -1, -1, -1, -1, -1}, 0.15f, 0.0f, 0.05f, {0.0f}, -0.2f, 0.1f, 0, 0, "Umbrella_Open", "Umbrella_Close", -1, {0}, 65535, 0, (void (*)(Unk433b50Obj *, NUVEC *))FUN_00433b50}};
 void *g_unk00ad6948;
-void *g_unk00ad694c;
+// GLOBAL: LEGOBATMAN 0x00ad694c
+extern i32 (*g_unk00ad694c)(i32 type, char *name);
 extern f32 default_path_heighttol;
 extern u8 AiLoadActivationDifficulty;
 // GLOBAL: LEGOBATMAN 0x00ad52cc
@@ -3572,7 +3573,7 @@ void FUN_00447d00() {
   SetUnk00ad6960((i32)FUN_00447740);
   if (g_unk00962144 != 0) {
     g_unk00ad6948 = (void *)FUN_00447180;
-    g_unk00ad694c = (void *)FindCharItemByName;
+    g_unk00ad694c = (i32 (*)(i32, char *))FindCharItemByName;
   }
   default_path_heighttol = 0.2f;
   AiLoadActivationDifficulty = 1;
@@ -4160,10 +4161,10 @@ struct Unk448a10Row {
   Unk448a10Ent ents[17];
 };
 extern Unk448a10Row g_unk009c5b68[9];
+// GLOBAL: LEGOBATMAN 0x0093af7c
 static i32 AtOnce_attackersPerRow = 32;
 f32 g_unk0093af80 = 0.75f;
 f32 g_unk0093af84 = 0.75f;
-i32 g_unk0093af7c = 32;
 
 // FUNCTION: LEGOBATMAN 0x00448a10
 f32 oneAtOnce_GetHoldRange(GameObject_s *owner_) {
@@ -4211,6 +4212,7 @@ void oneAtOnce_SetAttackersPerRow(i32 attackers) {
   if (attackers < 0) {
     attackers = 0;
   }
+// GLOBAL: LEGOBATMAN 0x0093af7c
   AtOnce_attackersPerRow = attackers;
 }
 

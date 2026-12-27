@@ -935,11 +935,12 @@ i32 CD3DInput::SetMouseExclusive(i32 value) {
   return previous;
 }
 
-// GLOBAL: LEGOBATMAN 0x009cff58
-u8 nu_keyboard_device_flags;
 i8 PcMouseSampleIndex;
 // GLOBAL: LEGOBATMAN 0x009cfb24
 Unk_009cfb24_s g_unk009cfb24;
+
+// GLOBAL: LEGOBATMAN 0x009cff58
+static i32 nu_keyboard_device_flags;
 
 // FUNCTION: LEGOBATMAN 0x0051e9c0
 void CD3DInput::SetMouseEnabled(bool enabled) { mouse_enabled = enabled; }
@@ -1020,7 +1021,6 @@ void CD3DInput::ResetDetectionTimer(f32 interval, i32 count) {
   rescan_timer = interval;
 }
 
-static u8 g_unk009cff58;
 // GLOBAL: LEGOBATMAN 0x009cff5c
 i32 nu_keyboard_key_index;
 extern i32 g_unk009cff60;
@@ -1043,7 +1043,7 @@ u8 *CD3DInput::ReadKey() {
   i32 pressed;
 
   poll_status = 0;
-  if ((g_unk009cff58 & 2) == 0 && keyboard != 0) {
+  if ((nu_keyboard_device_flags & 2) == 0 && keyboard != 0) {
     poll_status = 1;
     if (keyboard->Poll() < 0) {
       if (keyboard->Acquire() < 0) {
@@ -2871,17 +2871,17 @@ extern "C" void PcInputSetKeyboardDeadzone(i32 value) {
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051f340
 extern "C" void NuKeyboardEnableAllDevices(void) {
-  *(i32 *)&nu_keyboard_device_flags = 7;
+  nu_keyboard_device_flags = 7;
 }
 
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051f350
 extern "C" void NuKeyboardEnableKeyboardMouse(void) {
-  *(i32 *)&nu_keyboard_device_flags = 3;
+  nu_keyboard_device_flags = 3;
 }
 
 // FUNCTION: LEGOBATMAN 0x0051f360
-void Unk_0051f360(void) { *(i32 *)&nu_keyboard_device_flags = 0; }
+void Unk_0051f360(void) { nu_keyboard_device_flags = 0; }
 
 // GLOBAL: LEGOBATMAN 0x009cff60
 extern i32 g_unk009cff60;
@@ -4390,8 +4390,6 @@ InputRemapClass::InputRemapClass() {
 
 #undef SET_TEXT_INPUT_TABLES
 
-// GLOBAL: LEGOBATMAN 0x009cff58
-extern u8 nu_keyboard_device_flags;
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0;
 // GLOBAL: LEGOBATMAN 0x009d02a9

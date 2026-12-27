@@ -33,3 +33,4 @@ extern "C" i32 NuGScnNumSpecials(RiaScene *scene);
 extern "C" void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx);
 extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object);
 i32 FUN_00719db0(NUHGOBJ_EVAL *object, numtx_s *mtx, numtx_s *mtxs);
+extern "C" i32 NuPortalVisibility(struct NUGSCN_s *scene);

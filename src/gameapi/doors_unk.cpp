@@ -1565,6 +1565,7 @@ void Minicam_ResetForNextCommand(void) {
 // FUNCTION: LEGOBATMAN 0x00617010
 void FUN_00617010(void) { memset(&(*(MINICAM *)&MiniCam), 0, sizeof((*(MINICAM *)&MiniCam))); }
 
+// GLOBAL: LEGOBATMAN 0x00acb10c
 i16 ObstacleCamRotZ;
 
 // from saga-pc legoapi/minicamcut.cpp
@@ -1575,6 +1576,7 @@ void Minicam_CalcCamPos(void) {
     (*(MINICAM *)&MiniCam).position.z = (*(MINICAM *)&MiniCam).distance;
     NuVecRotateX(&(*(MINICAM *)&MiniCam).position, &(*(MINICAM *)&MiniCam).position, (*(MINICAM *)&MiniCam).pitch);
     NuVecRotateY(&(*(MINICAM *)&MiniCam).position, &(*(MINICAM *)&MiniCam).position, (*(MINICAM *)&MiniCam).yaw);
+// GLOBAL: LEGOBATMAN 0x00acb10c
     ObstacleCamRotZ = (*(MINICAM *)&MiniCam).roll;
     NuVecAdd(&(*(MINICAM *)&MiniCam).position, &(*(MINICAM *)&MiniCam).position, &(*(MINICAM *)&MiniCam).target);
   }
@@ -1605,7 +1607,6 @@ f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
 f32 ObstacleCamTime;
 i32 ObstacleCamSpl;
-u16 g_unk00acb10c;
 u8 g_unk00acb10e;
 nuvec_s *g_unk00acb694p;
 nuvec_s *g_unk00acb698p;
@@ -1622,7 +1623,8 @@ void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {
     ObstacleCamTime = 0.0f;
     (*(i32 *)&ObstacleCamSpl) = a0;
     g_unk00acb108 = a3;
-    g_unk00acb10c = 0;
+// GLOBAL: LEGOBATMAN 0x00acb10c
+    ObstacleCamRotZ = 0;
     ObstacleCamBlendOutTime = a4;
     (*(i32 *)&g_unk00acb694p) = 0;
     (*(i32 *)&g_unk00acb698p) = 0;
