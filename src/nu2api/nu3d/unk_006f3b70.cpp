@@ -6264,8 +6264,9 @@ struct DebrisFrame { // 0x28
 };
 struct DebrisPartHeader {
   u8 pad0[0x10];
-  f32 gravity; // 0x10
-  u8 pad14[0x28 - 0x14];
+  f32 gravity;          // 0x10
+  f32 last_render_time; // 0x14
+  u8 pad18[0x28 - 0x18];
   f32 u0; // 0x28
   f32 v0; // 0x2c
   f32 u1; // 0x30
@@ -7260,3 +7261,211 @@ void (**CurrentItemTable)(void *) =
 
 // GLOBAL: LEGOBATMAN 0x009a2010
 Unk006f1ff0Entry *g_unk009a2010 = (Unk006f1ff0Entry *)&g_unk029941f8;
+
+struct DdMaterial {
+  u8 pad0[0x40];
+  u32 attribs_low : 16;
+  u32 lighting : 2;
+  u32 vertex_colour : 1;
+  u32 attribs_high : 13;
+  u8 pad44[0x99 - 0x44];
+  u8 kind;
+};
+struct Unk7162f0Block {
+  u32 d[27]; // starts with the camera matrix
+};
+void NuMtxCalcDebrisFaceOn(NUMTX *m);
+void GetUnk7162f0(Unk7162f0Block *out);
+struct DebrisChunk;
+struct DebrisMaterial;
+struct DebrisVertex;
+struct ParticleChunk {
+  i8 command;
+  ParticleChunk *next;
+};
+struct Unk_VtObj2;
+struct PartPacket_s;
+
+// GLOBAL: LEGOBATMAN 0x00b097c8
+extern NUMTX NuRndr_DebrisMtx;
+// GLOBAL: LEGOBATMAN 0x029dcd0c
+extern NUMTX *g_unk_029dcd0c; // NuRndr_DebrisRotMtxPtr
+// GLOBAL: LEGOBATMAN 0x029dcd1c
+extern i32 NuDebrisVertexBufferSize;
+// GLOBAL: LEGOBATMAN 0x029dcd24
+extern DebrisVertex *NuDebrisVertexData;
+// GLOBAL: LEGOBATMAN 0x029dcd2c
+extern DebrisPartHeader *NuDebrisLastHeader;
+// GLOBAL: LEGOBATMAN 0x02996158
+extern Unk_VtObj2 *NuDebrisVertexBuffers[];
+union variptr_u;
+extern variptr_u *NuDisplayListStreamCursor;
+
+// from saga-pc nu2api/nu3d_pc_includes.cpp (NuRndrParticleGroup)
+// FUNCTION: LEGOBATMAN 0x006fb1e0
+void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
+                  NUMTX *matrix, i32 particle_type, f32 a, f32 b, f32 c,
+                  f32 near_clip) {
+  DebrisPartHeader *header = (DebrisPartHeader *)header_p;
+  ParticleChunk *chunk;
+  ParticleChunk *data;
+  i32 count;
+  i32 done;
+  i32 command;
+  ParticleChunk *next;
+  if (header == NULL) {
+    NuDebrisLastHeader = NULL;
+    return;
+  }
+  if (material == NULL ||
+      (material->kind == 0x97 && PCDeviceHardwareVertexProcessingPC < 2)) {
+    return;
+  }
+  if (header != NuDebrisLastHeader) {
+    NUCAMERA camera;
+    VARIPTR *buffer;
+    if (material->lighting != 2 || material->vertex_colour == 0) {
+      material->lighting = 2;
+      material->vertex_colour = 1;
+      NuMtlUpdate((NUMTL *)material);
+    }
+    if (g_unk_029dcd0c == NULL) {
+      NuMtxCalcDebrisFaceOn(&NuRndr_DebrisMtx);
+    } else {
+      NuRndr_DebrisMtx = *g_unk_029dcd0c;
+    }
+    GetUnk7162f0((Unk7162f0Block *)&camera);
+    (*(DebrisPlane *)&g_unk00b111d8).x = camera.mtx.m20;
+    (*(DebrisPlane *)&g_unk00b111d8).y = camera.mtx.m21;
+    (*(DebrisPlane *)&g_unk00b111d8).z = camera.mtx.m22;
+    (*(DebrisPlane *)&g_unk00b111d8).w =
+        -(camera.mtx.m30 * camera.mtx.m20 + camera.mtx.m31 * camera.mtx.m21 +
+          camera.mtx.m32 * camera.mtx.m22);
+    header->last_render_time = time;
+    NuDisplayListStreamCursor->addr =
+        (NuDisplayListStreamCursor->addr + 15) & ~15;
+    buffer = NuDisplayListStreamCursor;
+    NuDebrisCurrentPacket = (DebrisPacket *)buffer->void_ptr;
+    buffer->addr += sizeof(DebrisPacket);
+    NuDebrisCurrentPacket->use_system_memory = NuDebrisUseSystemMemory;
+    NuDebrisCurrentPacket->buffer_index = NuDebrisCurrentBufferIndex;
+    NuDebrisCurrentPacket->first_vertex = (i32)NuDebrisCurrentVertexCount;
+    NuDebrisCurrentPacket->material = material;
+    NuDebrisCurrentPacket->vertex_count = 0;
+    if (NuDebrisVertexData == NULL) {
+      NudxFw_D3DBeginCriticalSection();
+      FUN_005314f0(0, NuDebrisVertexBufferSize, (i32)&NuDebrisVertexData,
+                   0x2000, NuDebrisVertexBuffers[NuDebrisUseSystemMemory]);
+      NudxFw_D3DEndCriticalSection();
+    }
+    AddParticleGroupToDisplayList((PartPacket_s *)NuDebrisCurrentPacket);
+    NuDebrisLastHeader = header;
+  }
+  done = 0;
+  count = 0;
+  chunk = (ParticleChunk *)chunks;
+  data = (ParticleChunk *)chunks;
+  while (done == 0) {
+    command = (i8)chunk->command;
+    next = chunk->next;
+    switch (command) {
+    case 0x4e:
+      if (next != NULL) {
+        BuildDebrisVerts(header, (DebrisChunk *)data,
+                         (DebrisMaterial *)material, time, matrix,
+                         particle_type, a, b, c, near_clip);
+        data = next;
+        chunk = next;
+      }
+      break;
+    case 0x52:
+      BuildDebrisVerts(header, (DebrisChunk *)data, (DebrisMaterial *)material,
+                       time, matrix, particle_type, a, b, c, near_clip);
+      done = 1;
+      break;
+    }
+    count++;
+    if (count > 0x100) {
+      break;
+    }
+  }
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006ee350
+void FUN_006ee350(void) {
+  NuDebrisUseSystemMemory = 0;
+  NuDebrisCurrentBufferIndex = 0;
+  NuDebrisCurrentVertexCount = 0;
+  (*(i32 *)&NuDebrisLastHeader) = 0;
+  NudxFw_D3DBeginCriticalSection();
+  for (void **p = ((void **)&NuDebrisVertexBuffers);
+       p != ((void **)&NuDebrisVertexBuffers) + 4; p++) {
+    PCDeviceCreateVertexBuffer(NuDebrisVertexBufferSize, 0x208, 0, 0, p);
+  }
+  FUN_005314f0(
+      0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
+      (Unk_VtObj2 *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
+  NudxFw_D3DEndCriticalSection();
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006ee400
+void Unk_ResetRndrState(void) {
+  if (NuDebrisCurrentBufferIndex == 0 && ((i32)NuDebrisVertexData) != 0) {
+    NudxFw_D3DBeginCriticalSection();
+    FUN_00531520((
+        Unk_VtObj *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
+    NudxFw_D3DEndCriticalSection();
+  }
+  (*(i32 *)&NuDebrisVertexData) = 0;
+  NuDebrisUseSystemMemory = 0;
+  NuDebrisCurrentBufferIndex = 0;
+  NuDebrisCurrentVertexCount = 0;
+  (*(i32 *)&NuDebrisLastHeader) = 0;
+  NuDebrisFrameVertexCount = 0;
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006ee460
+i32 FUN_006ee460(void) {
+  i32 flag = NuDebrisCurrentBufferIndex;
+  u32 idx;
+  if (flag == 0 && ((i32)NuDebrisVertexData) != 0) {
+    NudxFw_D3DBeginCriticalSection();
+    FUN_00531520((
+        Unk_VtObj *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
+    NudxFw_D3DEndCriticalSection();
+    flag = NuDebrisCurrentBufferIndex;
+  }
+  if (flag != 0) {
+    idx = NuDebrisUseSystemMemory + 1;
+    if (idx >= 8) {
+      Unk_006e40d0();
+      return 0;
+    }
+    idx &= 7;
+  } else {
+    idx = NuDebrisUseSystemMemory + 1;
+    if (idx >= 4) {
+      flag = 1;
+      idx = 0;
+      NuDebrisCurrentBufferIndex = flag;
+    } else {
+      idx &= 3;
+    }
+  }
+  NuDebrisUseSystemMemory = idx;
+  NuDebrisCurrentVertexCount = 0;
+  if (flag != 0) {
+    (*(i32 *)&NuDebrisVertexData) = NuDebrisSystemBuffers[idx];
+    return 1;
+  }
+  NudxFw_D3DBeginCriticalSection();
+  FUN_005314f0(
+      0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
+      (Unk_VtObj2 *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
+  NudxFw_D3DEndCriticalSection();
+  return 1;
+}
+

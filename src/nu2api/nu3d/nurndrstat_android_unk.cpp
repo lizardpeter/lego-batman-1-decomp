@@ -2094,9 +2094,6 @@ Unk_VtObj2 *NuDebrisVertexBuffers[260];
 extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
                                            u32 vertex_format, i32 pool,
                                            void **resource);
-i32 NuDebrisCurrentBufferIndex;
-i32 NuDebrisUseSystemMemory;
-i32 NuDebrisCurrentVertexCount;
 i32 NuDebrisVertexBufferSize;
 struct DebrisVertex;
 // GLOBAL: LEGOBATMAN 0x029dcd24
@@ -2104,23 +2101,6 @@ extern DebrisVertex *NuDebrisVertexData;
 struct DebrisPartHeader;
 // GLOBAL: LEGOBATMAN 0x029dcd2c
 extern DebrisPartHeader *NuDebrisLastHeader;
-
-// FUNCTION: LEGOBATMAN 0x006ee350
-void FUN_006ee350(void) {
-  NuDebrisUseSystemMemory = 0;
-  NuDebrisCurrentBufferIndex = 0;
-  NuDebrisCurrentVertexCount = 0;
-  (*(i32 *)&NuDebrisLastHeader) = 0;
-  NudxFw_D3DBeginCriticalSection();
-  for (void **p = ((void **)&NuDebrisVertexBuffers);
-       p != ((void **)&NuDebrisVertexBuffers) + 4; p++) {
-    PCDeviceCreateVertexBuffer(NuDebrisVertexBufferSize, 0x208, 0, 0, p);
-  }
-  FUN_005314f0(
-      0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
-      (Unk_VtObj2 *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
-  NudxFw_D3DEndCriticalSection();
-}
 
 // FUNCTION: LEGOBATMAN 0x006ee3d0
 void NuRndrReleaseTextures(void) {
@@ -2139,66 +2119,8 @@ struct DebrisVertex;
 struct DebrisPartHeader;
 extern DebrisPartHeader *NuDebrisLastHeader;
 
-// FUNCTION: LEGOBATMAN 0x006ee400
-void Unk_ResetRndrState(void) {
-  if (NuDebrisCurrentBufferIndex == 0 && ((i32)NuDebrisVertexData) != 0) {
-    NudxFw_D3DBeginCriticalSection();
-    FUN_00531520((
-        Unk_VtObj *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
-    NudxFw_D3DEndCriticalSection();
-  }
-  (*(i32 *)&NuDebrisVertexData) = 0;
-  NuDebrisUseSystemMemory = 0;
-  NuDebrisCurrentBufferIndex = 0;
-  NuDebrisCurrentVertexCount = 0;
-  (*(i32 *)&NuDebrisLastHeader) = 0;
-  NuDebrisFrameVertexCount = 0;
-}
-
 unsigned int NuDebrisSystemBuffers[8];
 extern i32 NuDebrisVertexBufferSize;
-
-// FUNCTION: LEGOBATMAN 0x006ee460
-i32 FUN_006ee460(void) {
-  i32 flag = NuDebrisCurrentBufferIndex;
-  u32 idx;
-  if (flag == 0 && ((i32)NuDebrisVertexData) != 0) {
-    NudxFw_D3DBeginCriticalSection();
-    FUN_00531520((
-        Unk_VtObj *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
-    NudxFw_D3DEndCriticalSection();
-    flag = NuDebrisCurrentBufferIndex;
-  }
-  if (flag != 0) {
-    idx = NuDebrisUseSystemMemory + 1;
-    if (idx >= 8) {
-      Unk_006e40d0();
-      return 0;
-    }
-    idx &= 7;
-  } else {
-    idx = NuDebrisUseSystemMemory + 1;
-    if (idx >= 4) {
-      flag = 1;
-      idx = 0;
-      NuDebrisCurrentBufferIndex = flag;
-    } else {
-      idx &= 3;
-    }
-  }
-  NuDebrisUseSystemMemory = idx;
-  NuDebrisCurrentVertexCount = 0;
-  if (flag != 0) {
-    (*(i32 *)&NuDebrisVertexData) = NuDebrisSystemBuffers[idx];
-    return 1;
-  }
-  NudxFw_D3DBeginCriticalSection();
-  FUN_005314f0(
-      0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
-      (Unk_VtObj2 *)((void **)&NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]);
-  NudxFw_D3DEndCriticalSection();
-  return 1;
-}
 
 // FUNCTION: LEGOBATMAN 0x006ee540
 void Unk_SetGlobal_006ee540(i32 value) { (*(i32 *)&g_unk_029dcd0c) = value; }
