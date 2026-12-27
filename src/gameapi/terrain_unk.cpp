@@ -28,7 +28,7 @@
 #include "cutscene_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "gameobjects_unk_api.h"
-#include "menu_unk_api.h"
+#include "gamemenuall_api.h"
 #include "parts_unk_api.h"
 #include "parts_unk_vars.h"
 #include "ripples_unk_api.h"

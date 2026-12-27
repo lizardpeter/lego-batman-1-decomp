@@ -11,13 +11,13 @@
 #include "cheat_types.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
-#include "menu_unk.h"
+#include "gamemenuall.h"
 
 #include "../batman/unk_004395a0_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
-#include "saveload_unk_api.h"
+#include "gamemenuall_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

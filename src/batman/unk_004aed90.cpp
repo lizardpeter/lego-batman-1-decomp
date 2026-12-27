@@ -5,7 +5,7 @@
 
 #include "../gameapi/cutscene_unk_vars.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
-#include "../gameapi/menu_unk_types.h"
+#include "../gameapi/gamemenuall_types.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrain_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -16,7 +16,7 @@
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
-#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/ripples_unk_api.h"
 #include "../gameapi/screen_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
@@ -41,7 +41,7 @@
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_vars.h"
 #include "unk_0067b780_api.h"
-#include "../gameapi/menu_unk.h"
+#include "../gameapi/gamemenuall.h"
 #include "levels_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004aed90

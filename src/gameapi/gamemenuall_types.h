@@ -1,6 +1,6 @@
 #pragma once
 
-// Types of menu_unk.cpp that other files use too.
+// Types of gamemenuall.cpp that other files use too.
 
 #include "../nu2api/nucore/common.h"
 

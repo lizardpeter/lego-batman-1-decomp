@@ -23,7 +23,7 @@
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
-#include "menu_unk_api.h"
+#include "gamemenuall_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

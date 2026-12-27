@@ -16,7 +16,7 @@
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
-#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
