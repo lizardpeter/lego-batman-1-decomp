@@ -5152,9 +5152,8 @@ void FUN_0049e860(i32 mode) {
     NUVEC4 src = i == 2 ? (*(NUVEC4 *)&g_unk0093f600) : (*(NUVEC4 *)&g_unk0093f5e0);
     NUVEC4 out;
     NuVecMtxTransform((nuvec_s *)&out, (nuvec_s *)&src, (numtx_s *)m);
-    NuVec4Copy(&src.x, &out.x);
-    NuVecNorm((nuvec_s *)&src, (nuvec_s *)&src);
-    src.w = 1.0f;
+    ((Vec4Rot_492b00 *)&src)->Rot((Vec4Rot_492b00 *)&out);
+    src.NormaliseXYZ();
     i32 a = (i16)(0x4000 - NuASin(src.x));
     i32 yaw = (src.z < 0.0f ? 1 : -1) * a + (i >= 2 ? 0 : 0x8000);
     slots[i].obj->u246 = yaw;
@@ -5168,7 +5167,7 @@ void FUN_0049e860(i32 mode) {
     NUVEC4 off = *(NUVEC4 *)&offs[i];
     NUVEC4 res;
     NuVecMtxTransform((nuvec_s *)&res, (nuvec_s *)&off, (numtx_s *)m);
-    NuVec4Copy(&off.x, &res.x);
+    ((Vec4Rot_492b00 *)&off)->Rot((Vec4Rot_492b00 *)&res);
     NUVEC4 pos;
     pos.x = dm->m30;
     pos.y = dm->m31;

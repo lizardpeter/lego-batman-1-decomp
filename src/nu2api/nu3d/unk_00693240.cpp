@@ -250,3 +250,11 @@ bool LayerCheck::Check(i32 idx) {
   }
   return false;
 }
+
+// The copies of these inline members are in this file; what uses them here is
+// not known.
+bool Unk_InlineUser_00693240(PC_SHADER_MATERIAL_FILTER *filter) {
+  return filter->HasVertexRaw() || filter->HasVertexSkin() ||
+         filter->HasVertexSkinAlt() || filter->HasVertexGroup() ||
+         filter->HasWaterCoefAmplitude() || filter->HasVertexPlant();
+}

@@ -878,5 +878,11 @@ void ShaderManagerTemplate::AdaptDescriptor(AdaptDesc *, AdaptMaterial *) {}
 
 // SYNTHETIC: LEGOBATMAN 0x00695160 ShaderManagerTemplate::`scalar deleting destructor'
 
+// The copies of the constructor and the destructor are in this file; what uses
+// them here is not known.
+void Unk_InlineUser_ShaderManagerTemplate() {
+  delete new ShaderManagerTemplate;
+}
+
 // FUNCTION: LEGOBATMAN 0x006951a0
 void Unk_006951a0(void) {}
