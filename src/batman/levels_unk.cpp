@@ -5461,8 +5461,62 @@ void LC_AL_conveyor(NUFPAR *fp) {
   }
 }
 
+void LC_AL_backr(NUFPAR *parser);
+void LC_AL_backg(NUFPAR *parser);
+void LC_AL_backb(NUFPAR *parser);
+void LC_AL_backr_top(NUFPAR *parser);
+void LC_AL_backg_top(NUFPAR *parser);
+void LC_AL_backb_top(NUFPAR *parser);
+void LC_AL_backr_bottom(NUFPAR *parser);
+void LC_AL_backg_bottom(NUFPAR *parser);
+void LC_AL_backb_bottom(NUFPAR *parser);
+void LC_AL_farclip_hack(NUFPAR *parser);
+void LC_AL_farclip(NUFPAR *parser);
+void LC_AL_nearclip(NUFPAR *parser);
+void LC_AL_hover_height(NUFPAR *parser);
+void LC_AL_blobshadow_alpha(NUFPAR *parser);
+void LC_AL_blobshadow_fadenear(NUFPAR *parser);
+void LC_AL_blobshadow_fadefar(NUFPAR *parser);
+void LC_AL_reflect_range(NUFPAR *parser);
+void LC_AL_reflect_y(NUFPAR *parser);
+void LC_AL_metal(NUFPAR *parser);
+void LC_AL_in_space(NUFPAR *parser);
+void LC_AL_override_nopickupgravity(NUFPAR *parser);
+void LC_AL_hidden_icons(NUFPAR *parser);
+void LC_AL_underwater_hidden_icons(NUFPAR *parser);
+void LC_AL_pickups_to_panel(NUFPAR *parser);
+void LC_AL_forget_takeovers(NUFPAR *parser);
+void LC_AL_narrow_socks(NUFPAR *parser);
+void LC_AL_camera_rain(NUFPAR *parser);
+void LC_AL_terrain_rain(NUFPAR *parser);
+void LC_AL_double_score(NUFPAR *parser);
+void LC_AL_flat_terrain(NUFPAR *parser);
+void LC_AL_cam_tilt(NUFPAR *parser);
+void LC_AL_raycaststep(NUFPAR *parser);
+void LC_AL_plat_scan_dist(NUFPAR *parser);
+void LC_AL_waterripple_startcol_r(NUFPAR *parser);
+void LC_AL_waterripple_startcol_g(NUFPAR *parser);
+void LC_AL_waterripple_startcol_b(NUFPAR *parser);
+void LC_AL_waterripple_startcol_a(NUFPAR *parser);
+void LC_AL_waterripple_endcol_r(NUFPAR *parser);
+void LC_AL_waterripple_endcol_g(NUFPAR *parser);
+void LC_AL_waterripple_endcol_b(NUFPAR *parser);
+void LC_AL_waterripple_endcol_a(NUFPAR *parser);
+void LC_AL_waterripple_life(NUFPAR *parser);
+void LC_AL_cam_pullback_dist(NUFPAR *parser);
+void LC_AL_cam_lateral_dist(NUFPAR *parser);
+void LC_AL_cam_look_rot_mul(NUFPAR *parser);
+void LC_AL_cam_look_rot_mul_x(NUFPAR *parser);
+void LC_AL_cam_look_rot_mul_y(NUFPAR *parser);
+void LC_AL_campos_seek(NUFPAR *parser);
+void LC_AL_camang_seek(NUFPAR *parser);
+void LC_AL_shadowtype(NUFPAR *parser);
+void LC_AL_music(NUFPAR *parser);
+void LC_AL_music_other(NUFPAR *parser);
+void LC_AL_sfx_ambient(NUFPAR *parser);
+void LC_AL_char_clip_dist(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00963278
-extern nufpcomjmp_s LevelConfig_AfterLoad_GenericKeywords[];
+nufpcomjmp_s LevelConfig_AfterLoad_GenericKeywords[59] = {{"backr", (void (*)(NUFPAR *))LC_AL_backr}, {"backg", (void (*)(NUFPAR *))LC_AL_backg}, {"backb", (void (*)(NUFPAR *))LC_AL_backb}, {"backr_top", (void (*)(NUFPAR *))LC_AL_backr_top}, {"backg_top", (void (*)(NUFPAR *))LC_AL_backg_top}, {"backb_top", (void (*)(NUFPAR *))LC_AL_backb_top}, {"backr_bottom", (void (*)(NUFPAR *))LC_AL_backr_bottom}, {"backg_bottom", (void (*)(NUFPAR *))LC_AL_backg_bottom}, {"backb_bottom", (void (*)(NUFPAR *))LC_AL_backb_bottom}, {"farclip_hack", (void (*)(NUFPAR *))LC_AL_farclip_hack}, {"farclip", (void (*)(NUFPAR *))LC_AL_farclip}, {"nearclip", (void (*)(NUFPAR *))LC_AL_nearclip}, {"farclip_pc", (void (*)(NUFPAR *))LC_AL_farclip}, {"nearclip_pc", (void (*)(NUFPAR *))LC_AL_nearclip}, {"hover_height", (void (*)(NUFPAR *))LC_AL_hover_height}, {"blobshadow_alpha", (void (*)(NUFPAR *))LC_AL_blobshadow_alpha}, {"blobshadow_fadenear", (void (*)(NUFPAR *))LC_AL_blobshadow_fadenear}, {"blobshadow_fadefar", (void (*)(NUFPAR *))LC_AL_blobshadow_fadefar}, {"reflect_range", (void (*)(NUFPAR *))LC_AL_reflect_range}, {"reflect_y", (void (*)(NUFPAR *))LC_AL_reflect_y}, {"metal", (void (*)(NUFPAR *))LC_AL_metal}, {"in_space", (void (*)(NUFPAR *))LC_AL_in_space}, {"override_nopickupgravity", (void (*)(NUFPAR *))LC_AL_override_nopickupgravity}, {"hidden_icons", (void (*)(NUFPAR *))LC_AL_hidden_icons}, {"underwater_hidden_icons", (void (*)(NUFPAR *))LC_AL_underwater_hidden_icons}, {"pickups_to_panel", (void (*)(NUFPAR *))LC_AL_pickups_to_panel}, {"forget_takeovers", (void (*)(NUFPAR *))LC_AL_forget_takeovers}, {"narrow_socks", (void (*)(NUFPAR *))LC_AL_narrow_socks}, {"camera_rain", (void (*)(NUFPAR *))LC_AL_camera_rain}, {"terrain_rain", (void (*)(NUFPAR *))LC_AL_terrain_rain}, {"double_score", (void (*)(NUFPAR *))LC_AL_double_score}, {"flat_terrain", (void (*)(NUFPAR *))LC_AL_flat_terrain}, {"cam_tilt", (void (*)(NUFPAR *))LC_AL_cam_tilt}, {"raycaststep", (void (*)(NUFPAR *))LC_AL_raycaststep}, {"plat_scan_dist", (void (*)(NUFPAR *))LC_AL_plat_scan_dist}, {"waterripple_startcol_r", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_r}, {"waterripple_startcol_g", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_g}, {"waterripple_startcol_b", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_b}, {"waterripple_startcol_a", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_a}, {"waterripple_endcol_r", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_r}, {"waterripple_endcol_g", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_g}, {"waterripple_endcol_b", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_b}, {"waterripple_endcol_a", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_a}, {"waterripple_life", (void (*)(NUFPAR *))LC_AL_waterripple_life}, {"cam_pullback_dist", (void (*)(NUFPAR *))LC_AL_cam_pullback_dist}, {"cam_lateral_dist", (void (*)(NUFPAR *))LC_AL_cam_lateral_dist}, {"cam_look_rot_mul", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul}, {"cam_look_rot_mul_x", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul_x}, {"cam_look_rot_mul_y", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul_y}, {"campos_seek", (void (*)(NUFPAR *))LC_AL_campos_seek}, {"camang_seek", (void (*)(NUFPAR *))LC_AL_camang_seek}, {"shadowtype", (void (*)(NUFPAR *))LC_AL_shadowtype}, {"shadow_type", (void (*)(NUFPAR *))LC_AL_shadowtype}, {"music", (void (*)(NUFPAR *))LC_AL_music}, {"music_other", (void (*)(NUFPAR *))LC_AL_music_other}, {"sfx_ambient", (void (*)(NUFPAR *))LC_AL_sfx_ambient}, {"conveyor", (void (*)(NUFPAR *))LC_AL_conveyor}, {"char_clip_dist", (void (*)(NUFPAR *))LC_AL_char_clip_dist}};
 
 // FUNCTION: LEGOBATMAN 0x0060e5b0
 void LevelConfig_AfterLoad(LEVELDATA *level, char *buffer,
