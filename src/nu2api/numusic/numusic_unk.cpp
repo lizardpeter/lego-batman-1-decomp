@@ -1316,9 +1316,7 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
       i32 stream_status = NuSoundGetStateUnk(voice->stream_index * 2);
       if (voice->status == NUMUSIC_VOICE_PLAYING && voice->fade_rate != 0.0f) {
         voice->gain += voice->fade_rate * delta;
-        voice->gain = MIN(1.0f, voice->gain) < g_unk00851130
-                          ? 0.0f
-                          : MIN(1.0f, voice->gain);
+        voice->gain = 0.0 > MIN(1.0f, voice->gain) ? 0.0f : MIN(1.0f, voice->gain);
         if (voice->gain == 0.0f) {
           voice->fade_rate = 0.0f;
           if ((voice->flags_word & 1) != 0) {

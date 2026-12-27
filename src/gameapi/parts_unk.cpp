@@ -2141,7 +2141,7 @@ extern const f64 g_unk00851130;
 static void UpdateTotalPtls(DEBRIS_INFO *effect) {
   f32 active = 0.0f;
   f32 elapsed = 0.0f;
-  if (effect->particle_lifetime > g_unk00851130) {
+  if (elapsed < effect->particle_lifetime) {
     f64 emission =
         (f64)effect->emission_period_random + effect->emission_period;
     do {

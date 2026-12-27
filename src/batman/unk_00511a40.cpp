@@ -65,7 +65,7 @@ void IconSlideMenu::Update(f32 dt) {
   switch (mode) {
   case 1:
     f1c = f1c - dt * 5.0;
-    f1c = f1c < g_unk00851130 ? 0.0f : f1c;
+    f1c = 0.0 > f1c ? 0.0f : f1c;
     if (f1c == 0.0f && (f64)0.999f <= f8)
       mode = 0;
     target_alpha = 1.0f;

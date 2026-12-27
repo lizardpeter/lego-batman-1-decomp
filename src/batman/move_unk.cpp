@@ -1475,9 +1475,7 @@ f32 FUN_004b9f70(void) {
     if (w > 1.0f) {
       sum = sum / w;
     }
-    if (g_unk008510d4 > sum) {
-      sum = g_unk008510d4;
-    }
+sum = sum < 0.25f ? 0.25f : sum;
   }
   return sum;
 }
@@ -9059,7 +9057,7 @@ i32 ForcePushed_SetTargetMom(MoveObj *object, f32 *seek_rate) {
         vectors[0].z = source->external_force_z;
         distance_squared =
             NuVecDistSqr(&*vectors, &object->position, &vectors[1]);
-        if (!(ForcePushApproachInnerSquare > distance_squared)) {
+        if (!(distance_squared < 0.1f * 0.1f)) {
           distance_squared =
               distance_squared < 0.2f * 0.2f
                   ? (f32)((NuFsqrt(distance_squared) - 0.1f) / 0.1f)
