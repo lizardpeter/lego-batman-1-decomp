@@ -739,7 +739,7 @@ extern void *g_unk029dcd90;
 extern i32 g_unk029dcd94;
 
 // FUNCTION: LEGOBATMAN 0x006fcc80
-extern "C" void Nu360MtlInit(void) {
+extern "C" void Nu360MtlInit(u32 *) {
   g_unk029dcd58 = Unk006fc310(2, g_unk00895b70, g_unk00895ca0);
   if (PCDeviceHardwareVertexProcessingPC > 1) {
     g_unk029dcd5c = Unk006fc310(2, g_unk00895d50, g_unk00895eb8);
@@ -780,7 +780,7 @@ extern "C" void Nu360MtlInit(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006fce60
-void FUN_006fce60(u32 *) { Nu360MtlInit(); }
+void FUN_006fce60(u32 *buffer) { Nu360MtlInit(buffer); }
 
 // FUNCTION: LEGOBATMAN 0x006fce70
 static i32 Unk_006fce70(const u8 *a, const u8 *b) {
@@ -33313,7 +33313,7 @@ void *FUN_00737650(u16 tag, Hdr00737650 **pp) {
   if (a != 2) {
     NuErrorUnk006fceb0("");
   }
-  u32 base = (u32)p - p->off;
+  u32 base = (u32)p - (*pp)->off;
   (*pp)->ptr = (u8 *)FUN_0072c390((AnimFixHdr0072c390 *)p->ptr, base, 0, 0);
   *(u16 *)((*pp)->ptr + 0xa) = tag;
   (*pp)->off = (u32)*pp;
