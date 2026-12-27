@@ -864,8 +864,6 @@ extern i32 NewMode;
 extern f32 *g_unk009c9718;
 // GLOBAL: LEGOBATMAN 0x009cb344
 i32 g_unk009cb344;
-// GLOBAL: LEGOBATMAN 0x00a95fa4
-extern f32 g_unk00a95fa4;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
 struct nucamera_s;
@@ -1453,7 +1451,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       break;
     case 12: {
       tmp = ((u8 *)&g_unk00aca880)[0] == 2 ? g_unk00936158 : 6.0f;
-      tmp = (g_unk00a95fa4 + tmp) / 100.0f;
+      tmp = (g_unk00a95fa4.time_elapsed + tmp) / 100.0f;
       f32 t2 = tmp;
       if (g_unk00936148 < tmp) {
         ((u8 *)&g_unk00aca880)[1] = 1;

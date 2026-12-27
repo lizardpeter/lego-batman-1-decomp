@@ -14,6 +14,7 @@
 #include "gizflock_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "terrain_unk_api.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00636e70
 static f32 NuSinApprox(i32 angle);
@@ -107,7 +108,7 @@ void FUN_00636f40(f32 *pos, f32 r) {
       v.y = f.y;
       v.z = f.z;
       v.w = 1.0f;
-      a->bugs.BugPitAddLight(v, r, (*(f32 *)LevelTimer));
+      a->bugs.BugPitAddLight(v, r, LevelTimer.time_elapsed);
     }
   }
 }

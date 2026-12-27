@@ -43,7 +43,6 @@ int g_nuSoundUnk009e6e18;
 int g_unk0094eabc = 2;
 i32 PCStereoChannel1B = 3;
 
-int g_nuSoundUnk009e7b48;
 
 void *g_unk009e6e20;
 
@@ -291,6 +290,79 @@ Unk535df0If *g_nuSoundUnk009e6e1c;
 // GLOBAL: LEGOBATMAN 0x008a6ab4
 extern "C" const GUID IID_IDirectSound3DListener;
 
+struct Unk533e40If;
+struct Unk533e40Slot;
+struct UnkNuSoundChannel;
+struct Unk534ac0If;
+struct Unk534ac0Ent {
+  Unk534ac0If *obj;
+  Unk534ac0If *obj3d;
+};
+struct Unk5346b0Ent {
+  Unk533e40If *obj;
+  char pad4[4];
+  void *slot;
+  char padc[4];
+  int arg;
+  char pad14[0x34 - 0x14];
+};
+struct Unk5347c0If;
+struct Unk5347c0Ent {
+  char pad0[0xc];
+  Unk5347c0If *obj;
+  char pad10[8];
+  int f18;
+  int slot;
+  char pad20[0x14];
+};
+struct Unk535f30Ent {
+  NuDSoundBuffer *a;
+  NuDSoundBuffer *b;
+  char pad8[0x14 - 8];
+  int f14;
+  char f18;
+  char f19;
+  char pad1a[0x28 - 0x1a];
+  int f28;
+  int f2c;
+  char pad30[4];
+};
+struct Unk5346b0If;
+struct UnkNuSoundMgr {
+  union {
+    Unk5347c0Ent ents[1]; // 0x0
+    struct {
+      u8 pad0_ents[0xc - 0x0];
+      Unk534ac0Ent ents_c_Unk534ac0Ent_1[1]; // 0xc
+    };
+    struct {
+      u8 pad0_ents[0xc - 0x0];
+      Unk5346b0Ent ents_c[64]; // 0xc
+    };
+    struct {
+      u8 pad0_ents[0xc - 0x0];
+      Unk535f30Ent e[0x40]; // 0xc
+    };
+  };
+  union {
+    Unk533e40Slot *slots; // 0xd0c
+    char *tab;            // 0xd0c
+    UnkNuSoundChannel *channels; // 0xd0c
+  };
+  int count; // 0xd10
+  unsigned char reverb; // 0xd14
+  u8 padd15[0xd18 - 0xd15];
+  Unk5346b0If *dev; // 0xd18
+  u8 padd1c[0xda8 - 0xd1c];
+  UnkNuSoundMgr();
+  ~UnkNuSoundMgr();
+  void FUN_00534ac0(int i, float *pos, int flag);
+  int FUN_005346b0(int i, int flag);
+  void FUN_005347c0(int i, char b, float f, int v);
+  void FUN_00535f30();
+};
+extern UnkNuSoundMgr g_nuSoundMgr;
+
 struct Unk533eb0Mgr {
   char pad0[5];
   unsigned char b5;
@@ -344,9 +416,9 @@ void Unk533eb0Mgr::FUN_00533eb0(int a, unsigned char b, unsigned char c) {
     }
     memset((char *)this + 0xc, 0, 0xd00);
     g_nuSoundObjs[0] =
-        (UnkNuSoundObj *)new SoundQueue((SqSound *)g_nuSoundUnk009e7b48, 6);
+        (UnkNuSoundObj *)new SoundQueue((SqSound *)g_nuSoundMgr.dev, 6);
     g_nuSoundObjs[1] =
-        (UnkNuSoundObj *)new SoundQueue((SqSound *)g_nuSoundUnk009e7b48, 6);
+        (UnkNuSoundObj *)new SoundQueue((SqSound *)g_nuSoundMgr.dev, 6);
   }
 }
 
@@ -606,71 +678,6 @@ struct Unk534ac0Vt {
 };
 struct Unk534ac0If {
   Unk534ac0Vt *vt;
-};
-struct Unk534ac0Ent {
-  Unk534ac0If *obj;
-  Unk534ac0If *obj3d;
-};
-struct Unk5346b0Ent {
-  Unk533e40If *obj;
-  char pad4[4];
-  void *slot;
-  char padc[4];
-  int arg;
-  char pad14[0x34 - 0x14];
-};
-struct Unk5347c0If;
-struct Unk5347c0Ent {
-  char pad0[0xc];
-  Unk5347c0If *obj;
-  char pad10[8];
-  int f18;
-  int slot;
-  char pad20[0x14];
-};
-struct Unk535f30Ent {
-  NuDSoundBuffer *a;
-  NuDSoundBuffer *b;
-  char pad8[0x14 - 8];
-  int f14;
-  char f18;
-  char f19;
-  char pad1a[0x28 - 0x1a];
-  int f28;
-  int f2c;
-  char pad30[4];
-};
-struct Unk5346b0If;
-struct UnkNuSoundMgr {
-  union {
-    Unk5347c0Ent ents[1]; // 0x0
-    struct {
-      u8 pad0_ents[0xc - 0x0];
-      Unk534ac0Ent ents_c_Unk534ac0Ent_1[1]; // 0xc
-    };
-    struct {
-      u8 pad0_ents[0xc - 0x0];
-      Unk5346b0Ent ents_c[64]; // 0xc
-    };
-    struct {
-      u8 pad0_ents[0xc - 0x0];
-      Unk535f30Ent e[0x40]; // 0xc
-    };
-  };
-  union {
-    Unk533e40Slot *slots; // 0xd0c
-    char *tab;            // 0xd0c
-  };
-  int count; // 0xd10
-  u8 padd14[0xd18 - 0xd14];
-  Unk5346b0If *dev; // 0xd18
-  u8 padd1c[0xda8 - 0xd1c];
-  UnkNuSoundMgr();
-  ~UnkNuSoundMgr();
-  void FUN_00534ac0(int i, float *pos, int flag);
-  int FUN_005346b0(int i, int flag);
-  void FUN_005347c0(int i, char b, float f, int v);
-  void FUN_00535f30();
 };
 // FUNCTION: LEGOBATMAN 0x00533e00
 UnkNuSoundMgr::UnkNuSoundMgr() {
@@ -1036,13 +1043,12 @@ void Unk534bd0Mgr::FUN_00534bd0(int i, int v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00534c60
-int NuSoundGetUnk009e7b48(void) { return g_nuSoundUnk009e7b48; }
+int NuSoundGetUnk009e7b48(void) { return (int)g_nuSoundMgr.dev; }
 
-unsigned char g_unk009e7b44;
 // FUNCTION: LEGOBATMAN 0x00534c70
 int NuSound3SetReverb(int v) {
-  int old = g_unk009e7b44;
-  g_unk009e7b44 = v != 0;
+  int old = g_nuSoundMgr.reverb;
+  g_nuSoundMgr.reverb = v != 0;
   return old;
 }
 
@@ -1055,7 +1061,6 @@ struct UnkNuSoundInitParam {
   int count;
 };
 struct UnkNuSoundChannel;
-extern UnkNuSoundChannel *g_nuSoundChannels;
 extern i32 g_unk009e6de4;
 extern HANDLE g_nuSoundThreadEvent;
 extern int g_nuSoundThreadRunning;
@@ -1064,12 +1069,12 @@ DWORD WINAPI FUN_00534e00(LPVOID p);
 
 // FUNCTION: LEGOBATMAN 0x00534ff0
 extern "C" int NuSoundInitPS(UnkNuSoundInitParam *p) {
-  g_nuSoundChannels = (UnkNuSoundChannel *)((*p->mem + 3) & ~3);
+  g_nuSoundMgr.channels = (UnkNuSoundChannel *)((*p->mem + 3) & ~3);
   *p->mem = (*p->mem + 3) & ~3;
   *p->mem += p->count * 0x40c;
   if (*p->mem > p->limit)
     Unk_00533c40();
-  memset(g_nuSoundChannels, 0, p->count * 0x40c);
+  memset(g_nuSoundMgr.channels, 0, p->count * 0x40c);
   g_unk009e6de4 = p->count;
   int args[2];
   memset(args, 0, sizeof args);
@@ -1195,8 +1200,6 @@ struct UnkNuSoundChannel {
 
 // Methods live past this file; thiscall on the global object below.
 
-// GLOBAL: LEGOBATMAN 0x009e7b3c
-UnkNuSoundChannel *g_nuSoundChannels;
 // GLOBAL: LEGOBATMAN 0x0094eae4
 int g_nuSoundVolumeScale = 16384;
 // GLOBAL: LEGOBATMAN 0x009e6e30
@@ -1342,7 +1345,7 @@ void NuSoundUnk00535780(UnkNuSoundRequest *req) {
       flags |= 1;
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])->FUN_005398d0();
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])
-        ->FUN_00539860((const char *)&g_nuSoundChannels[req->chan].pad[4],
+        ->FUN_00539860((const char *)&g_nuSoundMgr.channels[req->chan].pad[4],
                        req->unk20);
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])->FUN_005398b0(flags);
   }
@@ -1402,7 +1405,7 @@ void NuSoundUnk00535360(const float *pos, int chan, int vol, int p4, int p5,
       vol = g_nuSoundVolumeScale * vol >> 15;
     int v = FUN_005349f0(&local, (NUVEC *)pos, vol);
     if (v) {
-      int handle = ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_005346b0(chan, 0);
+      int handle = g_nuSoundMgr.FUN_005346b0(chan, 0);
       if (handle > -1) {
         ((UnkNuSoundMgr *)&g_nuSoundMgr)
             ->FUN_00534ac0(handle, (f32 *)&local, 1);
@@ -1433,8 +1436,8 @@ int g_unk009e6dfc;
 extern int g_unk0094ead8;
 
 static inline unsigned char Unk_00534e00Active(int i) {
-  if (g_nuSoundChannels != 0)
-    return g_nuSoundChannels[i].active;
+  if (g_nuSoundMgr.channels != 0)
+    return g_nuSoundMgr.channels[i].active;
   return 0;
 }
 
@@ -1468,15 +1471,15 @@ void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
       ->FUN_00534940(h, (int)pos, chan, g_nuSoundFadeStart, g_nuSoundFadeEnd,
                      scaled_volume);
   if (!r) {
-    ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_00534ac0(h, (float *)&local, 1);
+    g_nuSoundMgr.FUN_00534ac0(h, (float *)&local, 1);
     table_index = v;
     if (table_index > 0x3fff)
       table_index = 0;
-    ((UnkNuSoundMgr *)&g_nuSoundMgr)
-        ->FUN_005347c0(h, 1, g_nuSoundVolumeTable[table_index], p5);
+    g_nuSoundMgr
+        .FUN_005347c0(h, 1, g_nuSoundVolumeTable[table_index], p5);
     g_unk009e6df8++;
   } else {
-    ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_00534ac0(h, (float *)&local, 0);
+    g_nuSoundMgr.FUN_00534ac0(h, (float *)&local, 0);
     ((Unk534b60Mgr *)&g_nuSoundMgr)->FUN_00534b60(h, v);
     ((Unk534bd0Mgr *)&g_nuSoundMgr)->FUN_00534bd0(h, p5);
     g_unk009e6dfc++;
@@ -1942,7 +1945,7 @@ void FUN_00536080(int signal) {
     Unk5360e0If *g = (Unk5360e0If *)g_nuSoundUnk009e6e1c;
     if (g)
       g->vt->fn44(g);
-    ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_00535f30();
+    g_nuSoundMgr.FUN_00535f30();
   }
 }
 
@@ -1957,7 +1960,7 @@ void NuSound3Update() {
     Unk5360e0If *g = (Unk5360e0If *)g_nuSoundUnk009e6e1c;
     if (g)
       g->vt->fn44(g);
-    ((UnkNuSoundMgr *)&g_nuSoundMgr)->FUN_00535f30();
+    g_nuSoundMgr.FUN_00535f30();
   }
 }
 

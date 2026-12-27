@@ -1055,8 +1055,6 @@ struct Unk0050df70Gizmo {
 };
 struct nuinstanim_s;
 extern i32 obstacle_gizmotype_id;
-// GLOBAL: LEGOBATMAN 0x00aca840
-extern f32 LevTime[];
 // GLOBAL: LEGOBATMAN 0x009ca1b0
 extern u32 g_unk009ca1b0[2];
 // GLOBAL: LEGOBATMAN 0x009ceff0
@@ -1079,7 +1077,7 @@ void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
       obstacle->p34->flags &= ~1;
     }
   }
-  (*(f32 *)&LevTime) = 0.0f;
+  LevTime[0] = 0.0f;
   NuSpecialFind((nugscn_s *)world->scn140, (nuhspecial_s *)&g_unk009ca300.f_0_4,
                 "sliders1", 0);
   NuSpecialFind((nugscn_s *)world->scn140, (nuhspecial_s *)&g_unk009ca300.f_c,
@@ -1212,14 +1210,14 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
       }
       if (NuFabs(g_unk009cefe4.x - g_unk009ceff0) > 0.0005f) {
         g_unk009cefe4.x = SeekValF(g_unk009cefe4.x, g_unk009ceff0, 3.0f);
-      } else if (g_unk009ceff5 != 0 && (*(f32 *)&LevTime) < 0.75f) {
+      } else if (g_unk009ceff5 != 0 && LevTime[0] < 0.75f) {
         nuvec_s *draw_pos = NuSpecialGetDrawPos(&g_unk009ca300.f_0_4);
         NuVecAdd(&draw, draw_pos, &g_unk009cefe4);
         FUN_0050de30(&draw);
         AddGameMessage("X", &draw, 1.0f, &draw, 1.0f, 0xff, 0, 0, 7, 1.0f);
         g_unk009ceff5 = 0;
-        (*(f32 *)&LevTime) -= FRAMETIME;
-      } else if ((*(f32 *)&LevTime) < 0.0f) {
+        LevTime[0] -= FRAMETIME;
+      } else if (LevTime[0] < 0.0f) {
         f32 lo =
             ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set))->f14;
         f32 hi =
@@ -1254,9 +1252,9 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
         GameAnimSet_PlayToFrame((GAMEANIMSET_s *)obstacle->set, frame,
                                 obstacle->f60, obstacle->f64);
         g_unk009ceff5 = 1;
-        (*(f32 *)&LevTime) = 1.0f;
+        LevTime[0] = 1.0f;
       } else {
-        (*(f32 *)&LevTime) -= FRAMETIME;
+        LevTime[0] -= FRAMETIME;
       }
     }
   }

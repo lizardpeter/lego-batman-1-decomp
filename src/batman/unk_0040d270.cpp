@@ -1137,7 +1137,6 @@ struct Unk40f480Obj {
   char pad8c[0xb94 - 0x8c];
   u32 *mask;
 };
-extern i32 g_unk00a9606c;
 
 // FUNCTION: LEGOBATMAN 0x0040f480
 void Unk_0040f480(WORLDINFO_s *sys_, Unk40f480Obj *obj) {
@@ -1173,7 +1172,7 @@ void Unk_0040f480(WORLDINFO_s *sys_, Unk40f480Obj *obj) {
         struct {
           f32 x, y, z;
         } tmp;
-        mask[bestIdx + 0x10] = g_unk00a9606c;
+        mask[bestIdx + 0x10] = LevelTimer.update_count;
         ClearBit40f480(mask, bestIdx);
         NuVecSub((nuvec_s *)&tmp, (nuvec_s *)(bestEnt + 0x58),
                  (nuvec_s *)obj->pos);

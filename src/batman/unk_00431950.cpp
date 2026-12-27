@@ -340,9 +340,6 @@ extern u8 *g_unk00ad1160;
 extern u8 *g_unk00ad1164;
 // GLOBAL: LEGOBATMAN 0x00ab0934
 i32 g_unk00ab0934;
-extern f32 g_unk00a95ff0;
-// GLOBAL: LEGOBATMAN 0x00a96050
-extern f32 g_unk00a96050;
 extern i32 Text_Language;
 extern void (*Text_GameSetLanguageFn)(i32 language);
 // GLOBAL: LEGOBATMAN 0x00a95820
@@ -435,8 +432,8 @@ void InitGameBeforeConfig(void) {
   g_unk00ab0934 = 1;
   g_unk00ad1164 = SAVE_AT(0x7bdc);
   ResetSeeds();
-  ResetTimer((TIMER_s *)&g_unk00a95ff0, 0.0f);
-  ResetTimer((TIMER_s *)&g_unk00a96050, 0.0f);
+  ResetTimer(&g_unk00a95ff0, 0.0f);
+  ResetTimer(&g_unk00a96050, 0.0f);
   SetAnimBlendMode(2);
   SetAPIObjPlaySfxByIdFn(PlaySfxById);
   SetUnk009a6ea4(0);
@@ -2516,7 +2513,6 @@ i32 ResetBits;
 extern f32 g_unk00acb07c;
 extern i32 texanimbits;
 extern i32 g_unk00a28b4c;
-extern f32 g_unk00a95fa4;
 struct TIMER_s;
 extern TIMER PauseTimer;
 struct TIMER_s;
@@ -2561,8 +2557,6 @@ extern i32 nbaddies_can_see_players;
 extern i32 g_unk009c5b54;
 // GLOBAL: LEGOBATMAN 0x009c5b4c
 extern i32 g_unk009c5b4c;
-extern f32 g_unk_00aca844;
-extern f32 LevTime[];
 extern GIZMOBLOWUPTYPE_s *g_unk00ac739c;
 extern GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
 // GLOBAL: LEGOBATMAN 0x009c5a54
@@ -2692,7 +2686,7 @@ void CheckResetBits() {
   Pulses_Reset(WORLD00435140->pulses);
   NuSound3StopRumble();
   ResetTimer(&GameTimer, 0.0f);
-  ResetTimer((TIMER_s *)&g_unk00a95fa4, 0.0f);
+  ResetTimer(&g_unk00a95fa4, 0.0f);
   ResetTimer((TIMER_s *)&PauseTimer, 0.0f);
   ResetTimer((TIMER_s *)&JoinInTimer, 0.0f);
   Unk_ClearShort_004e27e0();
@@ -2740,8 +2734,8 @@ void CheckResetBits() {
   g_unk009c5b54 = 0;
   g_unk009c5b4c = 0;
   if (g_unk009c5a58 != 0) {
-    g_unk_00aca844 = 0.0f;
-    (*(f32 *)&LevTime) = 0.0f;
+    LevTime[1] = 0.0f;
+    LevTime[0] = 0.0f;
   }
   if (WORLD00435140->objectSys != 0) {
     WORLD00435140->objectSys->flags &= ~1;

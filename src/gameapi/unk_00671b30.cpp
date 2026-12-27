@@ -33,6 +33,7 @@
 #include "unk_00671b30_vars.h"
 #include "utilities_unk_api.h"
 #include "../batman/levels_unk_vars.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00671d10
 static void MtxCopy_00671d10(f32 *dst, f32 *src) {
@@ -650,9 +651,9 @@ f32 g_unk00ad2a20[8];
 
 // FUNCTION: LEGOBATMAN 0x00672b50
 static __declspec(noinline) i32 FUN_00672b50(i32 index) {
-  if (g_unk00a95ff0 - g_unk00ad2a20[index] < g_unk0086ede8[index])
+  if (g_unk00a95ff0.time_elapsed - g_unk00ad2a20[index] < g_unk0086ede8[index])
     return 0;
-  g_unk00ad2a20[index] = g_unk00a95ff0;
+  g_unk00ad2a20[index] = g_unk00a95ff0.time_elapsed;
   return 1;
 }
 
@@ -1334,10 +1335,10 @@ void CustomiserInternal::SignalCycleMenu(i32 i, i32 d) {
   if (d == 0) {
     return;
   }
-  if (g_unk00a95ff0 - g_unk00ad2a20[i] < g_unk0086ede8[i]) {
+  if (g_unk00a95ff0.time_elapsed - g_unk00ad2a20[i] < g_unk0086ede8[i]) {
     return;
   }
-  g_unk00ad2a20[i] = g_unk00a95ff0;
+  g_unk00ad2a20[i] = g_unk00a95ff0.time_elapsed;
   f2c[i] += d;
   while (f2c[i] < 0) {
     f2c[i] += 12;
@@ -1352,10 +1353,10 @@ void CustomiserInternal::SignalCyclePart(i32 i, i32 d) {
   if (d == 0) {
     return;
   }
-  if (g_unk00a95ff0 - g_unk00ad2a20[i] < g_unk0086ede8[i]) {
+  if (g_unk00a95ff0.time_elapsed - g_unk00ad2a20[i] < g_unk0086ede8[i]) {
     return;
   }
-  g_unk00ad2a20[i] = g_unk00a95ff0;
+  g_unk00ad2a20[i] = g_unk00a95ff0.time_elapsed;
   if (Customiser_GetSlotState_00610300(i) == 0) {
     if (f6c[i] != 0.0f) {
       return;

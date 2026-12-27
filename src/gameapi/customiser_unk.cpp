@@ -2492,8 +2492,6 @@ i32 g_unk00acafa4;
 i32 g_unk00963640 = -5000;
 // GLOBAL: LEGOBATMAN 0x00963644
 i32 g_unk00963644 = -9000;
-// GLOBAL: LEGOBATMAN 0x00a95ff0
-extern f32 g_unk00a95ff0;
 
 static __forceinline Unk610260Item *CustomiserItem006137e0(i32 i) {
   return ((Unk610260Chars *)g_customiserInternal.data)->items +
@@ -2540,7 +2538,7 @@ void Customiser::Draw3D() {
     inMenu = 0;
   }
   f32 pulse =
-      (f32)(NuSinApprox((i32)(g_unk00a95ff0 * 360.0 * 3.0 * 65536.0 / 360.0)) *
+      (f32)(NuSinApprox((i32)(g_unk00a95ff0.time_elapsed * 360.0 * 3.0 * 65536.0 / 360.0)) *
                 0.5 +
             1.0);
   if (g_customiserInternal.data != NULL && g_unk009c5874 == 0 &&

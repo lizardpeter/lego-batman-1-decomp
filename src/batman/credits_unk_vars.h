@@ -140,3 +140,7 @@ typedef struct Unk_0093fa28_s { // size 0x28
 } Unk_0093fa28_s;
 // GLOBAL: LEGOBATMAN 0x0093fa28
 extern Unk_0093fa28_s g_unk0093fa28;
+
+// Four fades of the menus, each from 0 to 1. The first name is the Mac symbol.
+// GLOBAL: LEGOBATMAN 0x00aca840
+extern f32 LevTime[4];

@@ -23,6 +23,7 @@
 #include "unk_005be5b0_api.h"
 #include "../gameapi/gamemenuall_vars.h"
 #include "levels_unk_vars.h"
+#include "credits_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x009cb33c
 i32 netclient;
@@ -54,7 +55,6 @@ static f32 MissionIconTargetX[20]; // 0x009cafd0
 static f32 MissionIconX[20];       // 0x009caf80
 
 typedef struct MENU_s MENU;
-extern f32 LevTime[];
 struct TIMER_s;
 extern TIMER_s JoinInTimer;
 void MenuReset(void);

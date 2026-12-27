@@ -9,6 +9,7 @@
 #include "cheat_types.h"
 #include "gameliball_vars.h"
 #include "unk_005cf5c0_vars.h"
+#include "timer_unk.h"
 
 struct ChainNodeB;
 struct PLAYERITEMTYPE_s;
@@ -363,7 +364,6 @@ extern f32 STATSPOSY;
 extern f32 default_path_heighttol;
 extern f32 g_unk00851124;
 extern f32 g_unk0095e22c;
-extern f32 g_unk00a95ff0;
 extern f32 g_unk00a97d4c;
 extern f32 memcard_deletemessage_delay;
 extern f32 memcard_formatmessage_delay;

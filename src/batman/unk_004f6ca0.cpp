@@ -64,6 +64,7 @@
 #include "hub_unk_vars.h"
 #include "aiconditions_unk_api.h"
 #include "../nu2api/nu3d/nucamera.h"
+#include "../gameapi/timer_unk.h"
 
 struct SpecialSlot {
   u32 v[3];
@@ -3110,7 +3111,6 @@ void Unk_004f7d80(i32 show_legal) {
   g_unk00944098 = 1;
 }
 
-struct TIMER;
 struct MENU;
 struct APIOBJECTSYS_s;
 struct vufnt_s;
@@ -3145,8 +3145,6 @@ extern i32 g_unk00940f40;
 extern i32 g_unk009cac38;
 // GLOBAL: LEGOBATMAN 0x00a97ba8
 extern i32 readpads_always;
-// GLOBAL: LEGOBATMAN 0x00a95ff8
-extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00ad6974
 extern i32 menu_flash;
 // GLOBAL: LEGOBATMAN 0x0099e384
@@ -3245,8 +3243,8 @@ void FUN_004f84b0(void) {
         }
       }
       elapsed += FRAMETIME;
-      UpdateTimer((TIMER_s *)&g_unk00a95ff0);
-      menu_flash = NuFmod(g_unk00a95ff8, 0.2f) < 0.1f ? 1 : 0;
+      UpdateTimer(&g_unk00a95ff0);
+      menu_flash = NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.2f) < 0.1f ? 1 : 0;
       if (g_unk00a28b4c == 0) {
         NuSound3Update();
         NuMusic_Process_005380f0(&music_man, FRAMETIME);

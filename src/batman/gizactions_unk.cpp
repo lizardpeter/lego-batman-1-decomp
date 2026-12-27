@@ -56,6 +56,7 @@
 #include "powerup_unk_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004efef0_api.h"
+#include "../gameapi/timer_unk.h"
 
 struct GIZFLOW_s;
 struct FLOWBOX_s;
@@ -1371,7 +1372,5 @@ struct Unk489c60Pool {
 
 // GLOBAL: LEGOBATMAN 0x009c71c0
 extern Unk489c60Target g_unk009c71c0[];
-// GLOBAL: LEGOBATMAN 0x00a9606c
-extern i32 g_unk00a9606c;
 
 extern "C" i32 TerrainPlatId(void);

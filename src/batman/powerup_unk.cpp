@@ -699,7 +699,6 @@ struct Unk48cae0Piece {
   i16 level;
   i16 pad;
 };
-extern f32 g_unk00a95ff0;
 struct SC_MINI;
 extern i32 g_unk00aca428;
 extern i32 g_unk00aca424;
@@ -752,7 +751,7 @@ void FUN_0048cae0(nuvec_s *position, char *name, u16 rotation) {
         RotDiff(*(u16 *)(((char *)GameCam) + 0x1fc), rotation);
     *(u16 *)(queued + 0xfa) =
         RotDiff(*(u16 *)(queued + 0xe2),
-                (u16)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0));
+                (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0));
   }
   DrawMiniKitTime = 2.0f;
   if (area_id != -1 && ((u8 *)Game_)[area_id * 12 + 0x77dd] < 10) {

@@ -58,6 +58,7 @@
 #include "powerup_unk_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004efef0_api.h"
+#include "../gameapi/timer_unk.h"
 
 struct GIZFLOW_s;
 struct FLOWBOX_s;
@@ -2154,8 +2155,6 @@ struct Unk489c60Pool {
 
 // GLOBAL: LEGOBATMAN 0x009c71c0
 Unk489c60Target g_unk009c71c0[470];
-// GLOBAL: LEGOBATMAN 0x00a9606c
-extern i32 g_unk00a9606c;
 
 extern "C" i32 TerrainPlatId(void);
 
@@ -2274,7 +2273,7 @@ i32 FUN_00489c60(GIZFORCESYS_s *system, GameObject_s *game_object) {
       }
     }
     if (oldest != NULL) {
-      object->los->queried_at[oldest->index] = g_unk00a9606c;
+      object->los->queried_at[oldest->index] = LevelTimer.update_count;
       if (oldest->force->flags74 & 0x800) {
         object->los->clear_bits[oldest->index >> 5] &=
             ~(1u << (oldest->index & 31));

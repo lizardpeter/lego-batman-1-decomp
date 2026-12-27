@@ -148,9 +148,7 @@ nuhspecial_s Credits_Specials[1];
 // GLOBAL: LEGOBATMAN 0x009ca954
 i32 Credits_SpecialCount;
 // GLOBAL: LEGOBATMAN 0x00aca840
-f32 LevTime[1];
-// GLOBAL: LEGOBATMAN 0x00aca844
-f32 g_unk_00aca844;
+f32 LevTime[4];
 
 struct Unk4a64e0Entry {
   i16 id;
@@ -490,7 +488,7 @@ void Credits_Init_Game(WORLDINFO_s *world) {
       }
     }
   }
-  (*(f32 *)&LevTime) = g_unk_00aca844 = 0.0f;
+  LevTime[0] = LevTime[1] = 0.0f;
 }
 
 // GLOBAL: LEGOBATMAN 0x0085ad44
@@ -643,10 +641,10 @@ void Titles_Update(WORLDINFO_s *world) {
         SeekLinearF((*(f32 *)&g_unk009ca25c), target, FRAMETIME + FRAMETIME);
   }
   g_unk009ca260 = SeekLinearF(g_unk009ca260, 1.0f, FRAMETIME + FRAMETIME);
-  g_unk_00aca844 =
+  LevTime[1] =
       (GetMenuID() == 0 && GameTimer.time_elapsed >= 4.0f) ? 1.0f : 0.0f;
-  (*(f32 *)&LevTime) =
-      SeekLinearF((*(f32 *)&LevTime), g_unk_00aca844, FRAMETIME + FRAMETIME);
+  LevTime[0] =
+      SeekLinearF(LevTime[0], LevTime[1], FRAMETIME + FRAMETIME);
 }
 
 struct nucamera_s;
@@ -2217,9 +2215,9 @@ void Credits_Update_Game(void) {
   i32 flag;
 
   Credits_GetInfo(0, &flag, 0);
-  g_unk_00aca844 = (flag == 0) ? 1.0f : 0.0f;
-  (*(f32 *)&LevTime) =
-      SeekLinearF((*(f32 *)&LevTime), g_unk_00aca844, FRAMETIME * 2.0f);
+  LevTime[1] = (flag == 0) ? 1.0f : 0.0f;
+  LevTime[0] =
+      SeekLinearF(LevTime[0], LevTime[1], FRAMETIME * 2.0f);
 }
 
 void Levels_FixUp(LEVELFIXUP *fixup);
@@ -2538,13 +2536,13 @@ void NuMtxPreScale(numtx_s *m, nuvec_s *s);
 
 // FUNCTION: LEGOBATMAN 0x004aafa0
 void Credits_Draw_Game(WORLDINFO_s *world) {
-  if (Credits_SpecialCount > 0 && (*(f32 *)&LevTime) > 0.0f &&
+  if (Credits_SpecialCount > 0 && LevTime[0] > 0.0f &&
       CreditsFlag == 0) {
     f32 time = CreditsTime;
     f32 duration;
     f32 alpha;
     Credits_GetInfo(&duration, NULL, &alpha);
-    alpha = g_unk0093fa24 * (*(f32 *)&LevTime) * alpha;
+    alpha = g_unk0093fa24 * LevTime[0] * alpha;
     duration -= 1.0f;
     f32 interval = (f32)(((f64)duration - 1.0) / Credits_SpecialCount);
     f32 picture_duration = interval + 1.0f;
@@ -2590,7 +2588,7 @@ void Level_StatusUpdate2(WORLDINFO_s *world) {
     NuSpecialFind(world->scn148, g_unk009ca300.f_0_2, name, 1);
   }
   if (GAMEDEMO != 0) {
-    (*(f32 *)&LevTime) = 0.0f;
+    LevTime[0] = 0.0f;
   }
 }
 
@@ -2603,19 +2601,19 @@ i32 FUN_0073c990(f32 v);
 // FUNCTION: LEGOBATMAN 0x004ab2f0
 void FUN_004ab2f0(void) {
   f32 ft = FRAMETIME;
-  (*(f32 *)&LevTime) = (*(f32 *)&LevTime) + ft;
-  if ((*(f32 *)&LevTime) > 9.3f && GAMEDEMO == 1 && ((i32)NewLData) == 0) {
-    (*(f32 *)&LevTime) = 9.3f;
+  LevTime[0] = LevTime[0] + ft;
+  if (LevTime[0] > 9.3f && GAMEDEMO == 1 && ((i32)NewLData) == 0) {
+    LevTime[0] = 9.3f;
   }
-  if (NuSpecialExistsFn(g_unk009ca300.f_0_2) != 0 && (*(f32 *)&LevTime) < 9.9f) {
+  if (NuSpecialExistsFn(g_unk009ca300.f_0_2) != 0 && LevTime[0] < 9.9f) {
     numtx_s mtx = *NuSpecialGetDrawMtx(g_unk009ca300.f_0_2);
     f32 alpha;
-    if ((*(f32 *)&LevTime) <= 9.3f) {
+    if (LevTime[0] <= 9.3f) {
       alpha = 1.0f;
     } else {
       alpha = NuSinApprox(
           0x4000 -
-          (i32)((((*(f32 *)&LevTime) - (f64)9.3f) / (f64)0.6f) * -16384.0));
+          (i32)(((LevTime[0] - (f64)9.3f) / (f64)0.6f) * -16384.0));
     }
     NuSpecialDrawAtAlpha(g_unk009ca300.f_0_2, &mtx, alpha);
   }
@@ -4053,8 +4051,6 @@ extern i32 readpads_always;
 extern f32 g_unk00944140;
 // GLOBAL: LEGOBATMAN 0x0094413c
 extern f32 g_unk0094413c;
-// GLOBAL: LEGOBATMAN 0x00a95ff8
-extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00acb6c0
 extern i32 g_unk00acb6c0;
 struct OPTIONSSAVE_s;
@@ -4449,7 +4445,7 @@ void FUN_004ac000(void) {
         g_unk009cd0d8 += FRAMETIME;
       }
     }
-    UpdateTimer((TIMER_s *)&g_unk00a95ff0);
+    UpdateTimer(&g_unk00a95ff0);
     *(f32 *)(((char *)Game_) + 0x7be4) =
         *(f32 *)(((char *)Game_) + 0x7be4) + FRAMETIME;
     g_unk009ca1b8 += FRAMETIME;
@@ -4664,7 +4660,7 @@ void FUN_004ac000(void) {
       }
       if (alpha > 0.0f) {
         alpha =
-            (NuSinApprox((i32)(NuFmod(g_unk00a95ff8, 0.5f) * 2.0f * 65536.0f)) *
+            (NuSinApprox((i32)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0f)) *
                  (alpha * 0.1f) +
              0.9f) *
             alpha;

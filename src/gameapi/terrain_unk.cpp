@@ -34,6 +34,7 @@
 #include "terrain_unk_vars.h"
 #include "unk_005e23d0_api.h"
 #include "unk_0062bf50_api.h"
+#include "timer_unk.h"
 
 struct MISSIONDATA;
 
@@ -460,8 +461,6 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
 // GLOBAL: LEGOBATMAN 0x00acb6d8
 i32 g_unk00acb6d8;
-// GLOBAL: LEGOBATMAN 0x00a95ff0
-extern f32 g_unk00a95ff0;
 extern i32 FUN_005fa160(i32 area);
 
 // FUNCTION: LEGOBATMAN 0x005c8820
@@ -476,10 +475,10 @@ void LevelStreaming_DrawDebugDestination(WorldView005c9920 *world) {
       if (idx != -1) {
         NuSPrintf(buf, "''%s''", (char *)LDataList + idx * 0x150 + 0x40);
         Text3D(buf,
-               (f32)NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0, 0.479f) /
+               (f32)NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 0.479f) /
                                            (f64)0.479f * 65536.0)) *
                    (f64)0.035f,
-               NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0, 0.43f) /
+               NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 0.43f) /
                                       (f64)0.43f * 65536.0)) *
                        (f64)0.035f -
                    STATSPOSY,
@@ -769,7 +768,7 @@ void WorldInfo_Init(WORLDINFO *world) {
   if (((i32)PrevLevelData) != 0 && (world->current_level->flags & 0xe0) == 0) {
     (*(i32 *)&PrevLevelData) = 0;
   }
-  ResetTimer((TIMER_s *)LevelTimer, 0.0f);
+  ResetTimer(&LevelTimer, 0.0f);
   if ((world->current_level->flags & 0xe0) == 0) {
     WorldInfo_LoadObjectAnimFile(world);
   }

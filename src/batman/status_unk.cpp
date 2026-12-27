@@ -2847,8 +2847,6 @@ struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00960af4
 extern CHEATSYSTEM_s *CheatSystem;
-// GLOBAL: LEGOBATMAN 0x00a95ff0
-extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x009cd76c
 extern i16 g_unk009cd76c;
 float NuFmod(float a, float b);
@@ -2954,7 +2952,7 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
       ((u32)(cheat_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad1a08 << 16) |
           ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58,
       0);
-  u16 rotation = (u16)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0);
+  u16 rotation = (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
   DrawPanel3DObjectNoAlpha(
       0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale,
       (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
@@ -3550,7 +3548,7 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
                  title_scale * g_unk00966b50, title_scale,
                  ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
   }
-  u16 rotation = (u16)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0);
+  u16 rotation = (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
   DrawPanel3DObjectNoAlpha(
       0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale,
       (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,

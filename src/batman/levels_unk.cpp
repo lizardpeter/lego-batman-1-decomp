@@ -116,11 +116,6 @@ struct Unk00503f10View {
   f32 value;
 };
 
-struct Unk503870Entry {
-  u8 flag;
-  u8 pad[7];
-};
-Unk503870Entry g_unk009ce874[9];
 static i32 g_unk009ce9ec;
 i32 g_unk009cea00;
 extern u16 g_unk0093644c;
@@ -141,7 +136,12 @@ static nuvec_s g_unk009ce8d4;
 i32 g_unk009ce8f0;
 static i32 g_unk009ce8f4;
 static i32 g_unk009ce8ec;
-u32 g_unk009ce870[1];
+struct Unk505b70Entry {
+  GameObject_s *obj;
+  u8 flag;
+  char pad5[3];
+};
+Unk505b70Entry g_unk009ce870[10];
 static GameObject_s *g_unk009ce7a0;
 // GLOBAL: LEGOBATMAN 0x009ce990
 static i32 g_unk009ce990;
@@ -346,7 +346,7 @@ static void StreetsChase_Reset(WORLDINFO_s *world) {
   g_unk009ce8f0 = 0;
   g_unk009ce9ec = 0;
   g_unk009ce8f4 = 0;
-  memset(g_unk009ce870, 0, 0x50);
+  memset(g_unk009ce870, 0, sizeof(g_unk009ce870));
   g_unk009ce8ec = -1;
   GameObject_s *o = Obj;
   for (i32 i = 0; i < 0x40; i++, o++) {
@@ -374,7 +374,7 @@ void FUN_00503870(void) {
     for (i = 0; i < g_unk009ce9ec; i++) {
       b[i] = g_unk0093644c;
       a[i] = 1.0f;
-      if (g_unk009ce874[i].flag == 0) {
+      if (g_unk009ce870[i].flag == 0) {
         g_unk009cea00++;
       }
     }
@@ -3261,12 +3261,6 @@ struct CABLE_s {
   u8 pad2c[0x1f7 - 0x2c];
   u8 point_count; // 0x1f7
 };
-struct Unk505b70Entry {
-  GameObject_s *obj;
-  u8 flag;
-  char pad5[3];
-};
-#define HELI_LIST ((Unk505b70Entry *)g_unk009ce870)
 
 // FUNCTION: LEGOBATMAN 0x00505b70
 static void FUN_00505b70() {
@@ -3284,16 +3278,16 @@ static void FUN_00505b70() {
       if ((u16)obj->type15b0 == g_unk0093644c ||
           ((u16)obj->type15b0 == (u16)g_unk009364a0 && (u8)obj->b24c == 0xff)) {
         for (j = 0; j < g_unk009ce9ec; j++) {
-          if (HELI_LIST[j].obj == obj) {
-            if (HELI_LIST[j].obj->flags1414 & 0x1000) {
-              HELI_LIST[j].obj->s9d0 = 0x42;
+          if (g_unk009ce870[j].obj == obj) {
+            if (g_unk009ce870[j].obj->flags1414 & 0x1000) {
+              g_unk009ce870[j].obj->s9d0 = 0x42;
             }
-            if (HELI_LIST[j].obj->current_hp <= 0 &&
-                HELI_LIST[j].obj->b9db != 0x17 &&
-                HELI_LIST[j].obj->b9db != 0x34) {
-              DeactivatePlayer(HELI_LIST[j].obj, 1000000000.0f, obj);
+            if (g_unk009ce870[j].obj->current_hp <= 0 &&
+                g_unk009ce870[j].obj->b9db != 0x17 &&
+                g_unk009ce870[j].obj->b9db != 0x34) {
+              DeactivatePlayer(g_unk009ce870[j].obj, 1000000000.0f, obj);
             }
-            if (HELI_LIST[j].obj->current_hp <= 0 &&
+            if (g_unk009ce870[j].obj->current_hp <= 0 &&
                 NuSpecialExistsFn(&g_unk009ce914) &&
                 NuSpecialExistsFn(&g_unk009ce908) && g_unk009ce8f0 < 2 &&
                 !NuSpecialGetVisibilityFn(&g_unk009ce914)) {
@@ -3306,7 +3300,7 @@ static void FUN_00505b70() {
           }
         }
         if (j >= 0) {
-          HELI_LIST[g_unk009ce9ec].obj = obj;
+          g_unk009ce870[g_unk009ce9ec].obj = obj;
           obj->flags1418 |= 0x200;
           g_unk009ce9ec++;
         }
@@ -3320,7 +3314,7 @@ static void FUN_00505b70() {
       if (obj->cable157c != NULL && obj->f1254 > 0.5f) {
         for (j = 0; j < g_unk009ce9ec; j++) {
           cable = obj->cable157c;
-          if (cable != NULL && cable->target == HELI_LIST[j].obj) {
+          if (cable != NULL && cable->target == g_unk009ce870[j].obj) {
             if ((u16)obj->type15b0 == ((u16)g_unk00936444) && obj->b24d != 0 &&
                 (obj->surface < 0 || obj->surface >= 0x20 ||
                  !(TerSurface[obj->surface].flags & 0x200))) {
@@ -3329,9 +3323,9 @@ static void FUN_00505b70() {
               *(GameObject_s **)((char *)cable->target->p4 + 0xe4) = NULL;
             }
             g_unk009ce858 = obj;
-            StreetsChase_VanParticles((char *)HELI_LIST[j].obj, 4);
-            StreetsChase_VanParticles((char *)HELI_LIST[j].obj, 5);
-            StreetsChase_VanParticles((char *)HELI_LIST[j].obj, 6);
+            StreetsChase_VanParticles((char *)g_unk009ce870[j].obj, 4);
+            StreetsChase_VanParticles((char *)g_unk009ce870[j].obj, 5);
+            StreetsChase_VanParticles((char *)g_unk009ce870[j].obj, 6);
           }
         }
       }
@@ -3353,11 +3347,11 @@ static void FUN_00505b70() {
     }
     if (g_unk009ce8ec < 0) {
       for (j = 0; j < g_unk009ce9ec; j++) {
-        if (HELI_LIST[j].obj != NULL && HELI_LIST[j].obj->b9db == 0x17) {
-          f32 dx = HELI_LIST[j].obj->v80.x - g_unk009ce978.x;
-          f32 dz = HELI_LIST[j].obj->v80.z - g_unk009ce978.z;
+        if (g_unk009ce870[j].obj != NULL && g_unk009ce870[j].obj->b9db == 0x17) {
+          f32 dx = g_unk009ce870[j].obj->v80.x - g_unk009ce978.x;
+          f32 dz = g_unk009ce870[j].obj->v80.z - g_unk009ce978.z;
           f32 range =
-              HELI_LIST[j].obj->radius * HELI_LIST[j].obj->radius + 1.4f * 1.4f;
+              g_unk009ce870[j].obj->radius * g_unk009ce870[j].obj->radius + 1.4f * 1.4f;
           if (dx * dx + dz * dz < range) {
             g_unk009ce904 = 0.0f;
             if (g_unk009ce858 != NULL) {
@@ -3366,22 +3360,22 @@ static void FUN_00505b70() {
                 FUN_00416380(cable);
               }
             }
-            if ((u16)HELI_LIST[j].obj->type15b0 == g_unk0093644c &&
-                !(HELI_LIST[j].obj->flags1414 & 0x1000)) {
+            if ((u16)g_unk009ce870[j].obj->type15b0 == g_unk0093644c &&
+                !(g_unk009ce870[j].obj->flags1414 & 0x1000)) {
               FUN_004cc1e0(g_unk009ce7a0, (u32)GAMEPAD_SPECIAL, 0.5f);
               g_unk009ce8f0++;
               g_unk009ce8ec = j;
-            } else if ((u16)HELI_LIST[j].obj->type15b0 == (u16)g_unk009364a0 &&
-                       HELI_LIST[j].obj->b9db == 0x17) {
+            } else if ((u16)g_unk009ce870[j].obj->type15b0 == (u16)g_unk009364a0 &&
+                       g_unk009ce870[j].obj->b9db == 0x17) {
               g_unk009ce7a0->p112c->buttons8 |= ((u32)GAMEPAD_SPECIAL);
-              HELI_LIST[j].obj->velocity.z = 0.0f;
-              HELI_LIST[j].obj->velocity.x = 0.0f;
-              HELI_LIST[j].obj->velocity.y = 0.0f;
+              g_unk009ce870[j].obj->velocity.z = 0.0f;
+              g_unk009ce870[j].obj->velocity.x = 0.0f;
+              g_unk009ce870[j].obj->velocity.y = 0.0f;
               *(GameObject_s **)((char *)g_unk009ce7a0->p4 + 0xe4) =
-                  HELI_LIST[j].obj;
+                  g_unk009ce870[j].obj;
               FUN_004fb660(g_unk009ce7a0, 0);
             }
-            if (HELI_LIST[j].obj->flags1414 & 0x1000) {
+            if (g_unk009ce870[j].obj->flags1414 & 0x1000) {
               obj->s9d0 = 0x43;
             }
             g_unk009ce984->value = 1.0f;
@@ -3398,11 +3392,11 @@ static void FUN_00505b70() {
       g_unk009ce904 = 0.0f;
       g_unk009ce8d4.y = -4.0f;
       if (g_unk009ce8ec >= 0) {
-        HELI_LIST[g_unk009ce8ec].obj->flags140c |= 0x400000;
-        HELI_LIST[g_unk009ce8ec].obj->flags1410 |= 8;
+        g_unk009ce870[g_unk009ce8ec].obj->flags140c |= 0x400000;
+        g_unk009ce870[g_unk009ce8ec].obj->flags1410 |= 8;
         NuMtxGetTranslation(&(*(numtx_s *)&g_unk009ce9a0), &g_unk009ce8e0);
         NuVecAdd(&g_unk009ce8e0, &g_unk009ce8e0, &g_unk009ce8d4);
-        NuVecSub(&g_unk009ce8e0, &HELI_LIST[g_unk009ce8ec].obj->v80,
+        NuVecSub(&g_unk009ce8e0, &g_unk009ce870[g_unk009ce8ec].obj->v80,
                  &g_unk009ce8e0);
         g_unk009ce8e0.y -= -3.7f;
       }
@@ -3451,8 +3445,8 @@ static void FUN_00505b70() {
       if (g_unk009ce8ec >= 0) {
         *(u16 *)&g_unk009ce7a0->facing_angle = 0xc000;
         FUN_00416380(g_unk009ce7a0->cable157c);
-        KillGameObject(HELI_LIST[g_unk009ce8ec].obj, 2, 0);
-        HELI_LIST[g_unk009ce8ec].flag = 1;
+        KillGameObject(g_unk009ce870[g_unk009ce8ec].obj, 2, 0);
+        g_unk009ce870[g_unk009ce8ec].flag = 1;
         g_unk009ce8ec = -1;
         g_unk009ce8f4++;
         if (g_unk009ce8f4 == g_unk009ce9ec) {
@@ -3507,30 +3501,30 @@ static void FUN_00505b70() {
       pos.x = ((f32 *)&m)[12];
       pos.y = 0.5f;
       pos.z = ((f32 *)&m)[14];
-      SeekVec(&HELI_LIST[g_unk009ce8ec].obj->position,
-              &HELI_LIST[g_unk009ce8ec].obj->position, &pos, 1.0f);
-      HELI_LIST[g_unk009ce8ec].obj->velocity.z = 0.0f;
-      HELI_LIST[g_unk009ce8ec].obj->velocity.x = 0.0f;
-      HELI_LIST[g_unk009ce8ec].obj->flags1414 &= 0xffdfffff;
-      HELI_LIST[g_unk009ce8ec].obj->flags1418 |= 0x10000;
+      SeekVec(&g_unk009ce870[g_unk009ce8ec].obj->position,
+              &g_unk009ce870[g_unk009ce8ec].obj->position, &pos, 1.0f);
+      g_unk009ce870[g_unk009ce8ec].obj->velocity.z = 0.0f;
+      g_unk009ce870[g_unk009ce8ec].obj->velocity.x = 0.0f;
+      g_unk009ce870[g_unk009ce8ec].obj->flags1414 &= 0xffdfffff;
+      g_unk009ce870[g_unk009ce8ec].obj->flags1418 |= 0x10000;
       g_unk009ce8d0 += FRAMETIME;
       f32 angle = g_unk009ce8d0 * 1.884955644607544;
-      HELI_LIST[g_unk009ce8ec].obj->position.x +=
+      g_unk009ce870[g_unk009ce8ec].obj->position.x +=
           NuSinApprox((i32)(angle * 10430.3779296875)) * 0.05f;
       angle = g_unk009ce8d0 * 1.884955644607544;
-      HELI_LIST[g_unk009ce8ec].obj->position.z -=
+      g_unk009ce870[g_unk009ce8ec].obj->position.z -=
           NuSinApprox(0x4000 - (i32)(angle * -10430.3779296875)) * 0.05f;
-      HELI_LIST[g_unk009ce8ec].obj->v80 =
-          HELI_LIST[g_unk009ce8ec].obj->position;
-      g_unk009ce7a0->cable157c->points[0] = HELI_LIST[g_unk009ce8ec].obj->v80;
-      *(nuvec_s *)((char *)HELI_LIST[g_unk009ce8ec].obj + 0x3dc) =
+      g_unk009ce870[g_unk009ce8ec].obj->v80 =
+          g_unk009ce870[g_unk009ce8ec].obj->position;
+      g_unk009ce7a0->cable157c->points[0] = g_unk009ce870[g_unk009ce8ec].obj->v80;
+      *(nuvec_s *)((char *)g_unk009ce870[g_unk009ce8ec].obj + 0x3dc) =
           g_unk009ce7a0->cable157c->points[0];
-      HELI_LIST[g_unk009ce8ec].obj->saved_position =
-          *(nuvec_s *)((char *)HELI_LIST[g_unk009ce8ec].obj + 0x3dc);
-    } else if ((u16)HELI_LIST[g_unk009ce8ec].obj->type15b0 == g_unk0093644c) {
-      HELI_LIST[g_unk009ce8ec].obj->velocity.z = 0.0f;
-      HELI_LIST[g_unk009ce8ec].obj->velocity.x = 0.0f;
-      HELI_LIST[g_unk009ce8ec].obj->velocity.y = 0.0f;
+      g_unk009ce870[g_unk009ce8ec].obj->saved_position =
+          *(nuvec_s *)((char *)g_unk009ce870[g_unk009ce8ec].obj + 0x3dc);
+    } else if ((u16)g_unk009ce870[g_unk009ce8ec].obj->type15b0 == g_unk0093644c) {
+      g_unk009ce870[g_unk009ce8ec].obj->velocity.z = 0.0f;
+      g_unk009ce870[g_unk009ce8ec].obj->velocity.x = 0.0f;
+      g_unk009ce870[g_unk009ce8ec].obj->velocity.y = 0.0f;
     }
   }
 }
@@ -6284,7 +6278,6 @@ void FUN_0060f050(WORLDINFO_s *world, char *cutscene) {
 struct Unk5dfbd0;
 Unk5dfbd0 *FUN_005dfbd0(i32 id);
 i32 g_unk00aca880[4];
-extern f32 LevTime[];
 extern f32 FRAMETIME;
 
 struct Unk60f100Mission {
@@ -6442,8 +6435,8 @@ static i32 FUN_0060f420(i32 id, f32 t, i32 idx) {
   switch (((u8 *)&g_unk00aca880)[idx]) {
   case 1: {
     f32 ft = FRAMETIME;
-    (*(f32 *)&LevTime) = (*(f32 *)&LevTime) + ft;
-    if ((*(f32 *)&LevTime) >= t) {
+    LevTime[0] = LevTime[0] + ft;
+    if (LevTime[0] >= t) {
       goto done;
     }
     return 0;

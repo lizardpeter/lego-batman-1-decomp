@@ -1314,7 +1314,6 @@ struct Unk4b9a00Obj {
   f32 f1440;
   f32 f1444;
 };
-extern f32 g_unk00a95fa4;
 i32 OnOrInsidePlane(nuvec_s *point, nuvec_s *plane_point, nuvec_s *plane_normal,
                     nuvec_s *corrected_point, float normal_offset,
                     float *distance_out);
@@ -1326,7 +1325,7 @@ void FUN_004b9a00(Unk4b9a00Obj *obj, i32 check_x, i32 check_near,
                   i32 check_far) {
   f32 dist;
   obj->flags |= 0x40000000;
-  if (g_unk00a95fa4 < 1.0f) {
+  if (g_unk00a95fa4.time_elapsed < 1.0f) {
     return;
   }
   if (check_x != 0) {
@@ -1423,13 +1422,12 @@ struct Obj4b9d10 {
   char pad9[0x15c0 - 0x1298];
   u8 f15c0;
 };
-extern f32 g_unk00a95fa4;
 
 // FUNCTION: LEGOBATMAN 0x004b9d10
 static void FUN_004b9d10(Obj4b9d10 *p) {
   if (p->f9db != 0xff && p->f9db != 0x3a)
     return;
-  if (g_unk00a95fa4 < 1.0f)
+  if (g_unk00a95fa4.time_elapsed < 1.0f)
     return;
   if (p->f24c == 0xff)
     return;
@@ -12033,8 +12031,6 @@ f32 g_unk00942e3c = 10.0f;
 f32 g_unk00942e10 = -0.25f;
 // GLOBAL: LEGOBATMAN 0x00960be0
 f32 g_unk00960be0 = -15.0f;
-// GLOBAL: LEGOBATMAN 0x00a95fa4
-extern f32 g_unk00a95fa4;
 f32 NuSinApprox(i32 angle);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 i32 Unk_0065c4c0(char *obj);
@@ -12404,7 +12400,7 @@ void ApplyGravity(void *obj, f32 *gravity, f32 hover_height, f32 seek_rate,
       hover_height += offset;
       origin_height = object->origin_y;
       if ((object->data->type->flags144 & 0x20000) != 0 ||
-          !(g_unk00a95fa4 >= 1.0f) ||
+          !(g_unk00a95fa4.time_elapsed >= 1.0f) ||
           !((f32)(hover_height * 5.0) + floor_height < origin_height)) {
         object->terrain_offset = hover_height;
         acceleration = object->data->type->gravity;

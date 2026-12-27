@@ -52,6 +52,7 @@
 #include "players_unk_vars.h"
 #include "../gameapi/gamemenuall_vars.h"
 #include "levels_unk_vars.h"
+#include "credits_unk_vars.h"
 
 struct MISSIONDATA;
 
@@ -95,8 +96,6 @@ i32 g_unk009cadf0[15];
 
 #include "../nu2api/numath/nufloat.h"
 
-// GLOBAL: LEGOBATMAN 0x00a95ff8
-extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x0094105a
 u8 g_unk0094105a = 191;
 // GLOBAL: LEGOBATMAN 0x0094105b
@@ -183,7 +182,7 @@ void FUN_004b1a20(char *text, Unk004b1a20Obj *obj, f32 y_offset, i32 big) {
   i32 alpha;
   f32 k;
   if (text != 0) {
-    t = NuSinApprox((u16)(NuFmod(g_unk00a95ff8, 0.5f) * 2.0 * 65536.0)) * 0.5 +
+    t = NuSinApprox((u16)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) * 2.0 * 65536.0)) * 0.5 +
         0.5;
     red = (i32)(t * (g_unk0094105d - g_unk0094105a) + g_unk0094105a);
     green = (i32)(t * (g_unk0094105e - g_unk0094105b) + g_unk0094105b);
@@ -741,7 +740,7 @@ i16 g_unk009cd85c;
 void FUN_004b2d90(void) {
   f32 v[3]; // v[2] pulse, v[0] and v[1] the two screen offsets
   v[2] =
-      NuSinApprox((i32)(NuFmod(g_unk00a95ff8, 0.25f) * 4.0 * 65536.0)) * 0.25 +
+      NuSinApprox((i32)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.25f) * 4.0 * 65536.0)) * 0.25 +
       0.75;
   v[0] = (((Unk004b2d90Opts *)Game_OptionsSave) != 0 &&
           ((Unk004b2d90Opts *)Game_OptionsSave)->flag != 0)
@@ -1308,7 +1307,6 @@ void MenuPlayBonusSfx(void) {
 
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-extern f32 LevTime[];
 extern f32 DrawCoinTotalTime;
 extern const f32 g_unk_00851108;
 extern const f32 g_unk_00851120;
@@ -1753,7 +1751,7 @@ void FUN_004b46c0(MENU *menu) {
 
 // FUNCTION: LEGOBATMAN 0x004b49e0
 void FUN_004b49e0(void) {
-  (*(f32 *)&LevTime) = 0.6f;
+  LevTime[0] = 0.6f;
   LevLock.f_0_4 = 1;
   if (FUN_004e5ae0((ShopArg *)WORLD) != 0 ||
       InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
@@ -1954,9 +1952,9 @@ void MenuDrawMiniKit(MENU *menu) {
   }
   // The original tests the whole of eax here.
   if (((i32(*)())Hub_HasUnk009c9130)() != 0) {
-    NuFmod(g_unk00a95ff8, 0.5f);
+    NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f);
     pulse =
-        NuSinApprox((u16)(NuFmod(g_unk00a95ff8, 0.5f) * 2.0 * 65536.0)) * 0.05f;
+        NuSinApprox((u16)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) * 2.0 * 65536.0)) * 0.05f;
     colour = menu_flash != 0 ? 191 : 255;
     opacity = (i32)(MenuAlpha * 128.0);
     if (g_unk009c96fc > 0.0f) {

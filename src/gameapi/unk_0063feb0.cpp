@@ -23,6 +23,7 @@
 #include "lighting_unk_api.h"
 #include "screen_unk_vars.h"
 #include "unk_00648950_api.h"
+#include "timer_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad0bf0
 i32 g_unk00ad0bf0;
@@ -581,8 +582,6 @@ i32 g_unk009631a8 = -1; // neutral frame
 extern i32 g_unk009631ac; // green frame
 // GLOBAL: LEGOBATMAN 0x009631b0
 extern i32 g_unk009631b0; // blue frame
-// GLOBAL: LEGOBATMAN 0x00a95ff8
-f32 g_unk00a95ff8;
 struct OPTIONSSAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ab0578
 extern OPTIONSSAVE_s *Game_OptionsSave;
@@ -684,7 +683,7 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
               opacity = .25f;
             } else {
               opacity =
-                  (f32)(NuSinApprox((i32)(g_unk00a95ff8 * 65536.0)) * .125 +
+                  (f32)(NuSinApprox((i32)(g_unk00a95ff0.time_elapsed_mod_seconds * 65536.0)) * .125 +
                         .375);
             }
           }
@@ -729,7 +728,7 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
               opacity = (f32)(opacity * .6660000085830688);
             }
             if ((item->can_buy & 1) == 0 ||
-                !(NuFmod(g_unk00a95ff8, .25f) < 0.125f)) {
+                !(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, .25f) < 0.125f)) {
               FUN_0061f8f0(id, 0, px, py, .002f, size, frame, opacity, opacity,
                            1, 0);
             }
