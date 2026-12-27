@@ -175,7 +175,7 @@ void Unk_InlineUser_Hs_00795ce0(f32 *v, i32 i) {
 
 #define EDDRAW_PRIM_NONE 0
 
-i32 NewPrim;
+static i32 NewPrim;
 
 #include <stddef.h>
 
@@ -1115,7 +1115,7 @@ void Unk796af0(void) {
 #define EDDRAW_PRIM_PENDING 1
 
 // GLOBAL: LEGOBATMAN 0x02a125c4
-i32 NewMtl;
+static i32 NewMtl;
 
 // saga EdDrawBegin without the material setup, which is Unk796af0.
 // FUNCTION: LEGOBATMAN 0x00796b90
@@ -1133,6 +1133,75 @@ void EdDrawEnd(void) {
       NuPrimFlushCount2();
     }
     NewPrim = EDDRAW_PRIM_NONE;
+  }
+}
+
+// Slot 14 draws a scene instance.
+struct SceneInstanceRenderView {
+  virtual void Unk00();
+  virtual void Unk04();
+  virtual void Unk08();
+  virtual void Unk0c();
+  virtual void Unk10();
+  virtual void Unk14();
+  virtual void Unk18();
+  virtual void Unk1c();
+  virtual void Unk20();
+  virtual void Unk24();
+  virtual void Unk28();
+  virtual void Unk2c();
+  virtual void Unk30();
+  virtual void Unk34();
+  virtual void Render(void *context);
+  u8 pad4[2];
+  i8 led_file; // 0x06
+  u8 pad7[0x28 - 0x7];
+  i32 hidden;                    // 0x28
+  SceneInstanceRenderView *next; // 0x2c
+  u8 pad30[0xc0 - 0x30];
+  i32 visibility; // 0xc0
+};
+
+// The fields that SubRender uses; see unk_0079e2d0.cpp.
+class SceneObjectHelper : public PlaceableInterface,
+                          public EdSubSystem { // 0x0c
+public:
+  virtual void SubRender();
+  u8 pad10[0x148 - 0x10];
+  struct {
+    SceneInstanceRenderView *first, *last;
+    i32 count;
+  } owned;               // 0x148
+  i32 show_hidden_solid; // 0x154
+};
+
+// Objects outside any scene are always visible.
+static inline i32 SceneSlotVisible(i32 scene) {
+  if (scene < 0) {
+    return 1;
+  }
+  if (scene < 32) {
+    return theLevelEditor.scenes[scene].flag3;
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x0079eb30
+void SceneObjectHelper::SubRender() {
+  for (SceneInstanceRenderView *object = owned.first; object != NULL;
+       object = object->next) {
+    if (object->hidden != 0) {
+      continue;
+    }
+    if (SceneSlotVisible(object->led_file) != 0) {
+      if (object->visibility == 0 &&
+          (show_hidden_solid == 0 || theLevelEditor.f1c == 0)) {
+        continue;
+      }
+      EdDrawBegin(0);
+      object->Render(NULL);
+      EdDrawEnd();
+    }
   }
 }
 

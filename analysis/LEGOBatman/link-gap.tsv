@@ -5,7 +5,6 @@ symbol	kind
 ?CameraMtx@@3Unucamera_s@@A	data
 ?CameraMtx@@3Unumtx_s@@A	data
 ?CpuHasSse@@3IA	data
-?CutSceneLocatorFunctions@@3PAUCUT_LOCATOR_FUNCTION_ENTRY@@A	data
 ?DAT_00adf6d4@@3HA	data
 ?Detonator@@3PAUDETONATORSYS_s@@A	data
 ?FUN_0041d1e0@@YAMH@Z	function
@@ -76,7 +75,6 @@ symbol	kind
 ?g_nutex_viewport@@3UUnk6f49e0Vp@@A	data
 ?g_pcStringTable@@3PAPBDA	data
 ?g_pcStringsInit@@3HA	data
-?g_soundInfo@@3PAUnusoundinfo_s@@A	data
 ?g_timeBarTable@@3PADA	data
 ?g_timeBarTable@@3PAPAUTbView@@A	data
 ?g_unk00851018@@3NB	data
@@ -178,7 +176,6 @@ symbol	kind
 ?g_unk029f1a60@@3PADA	data
 ?g_unk029f3d20@@3UUnk7162f0Block@@A	data
 ?g_unk029f3d40@@3Unuvec_s@@A	data
-?g_unk029f3d50@@3PADA	data
 ?g_unk029f3d50@@3Unuvec_s@@A	data
 ?g_unk029f3d60@@3MA	data
 ?g_unk029f3d68@@3MA	data
@@ -222,8 +219,7 @@ __imp__BinkSetSoundTrack@8	import
 __imp__BinkSetVolume@12	import
 __imp__BinkShouldSkip@4	import
 __imp__BinkWait@4	import
-_g_soundInfo	data
-_g_soundInfoGroups	data
+_g_soundInfo	declared
 _g_unk009d697c	data
 _g_unk009d6980	data
 _g_unk009d6984	data
