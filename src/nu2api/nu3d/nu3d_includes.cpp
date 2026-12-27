@@ -27059,14 +27059,25 @@ struct Unk72b080Buf {
   char pad18[0x44 - 0x18];
 };
 
-struct Unk72b080Draw {
-  char pad0[0x160];
-  f32 minv[4];
-  f32 maxv[4];
-  char pad180[0x284 - 0x180];
-  Unk72b080Buf *bufs[2];
-  Unk6eaf10 *srcs[2];
-  char pad294[0x2cc - 0x294];
+// One of a light's shadow maps: up to six, one for each cascade.
+struct Unk72b080 {
+  NUMTX view;       // 0x0
+  NUMTX projection; // 0x40
+  NUMTX viewproj;   // 0x80
+  u8 padc0[0xe0 - 0xc0];
+  VuVec corners[8]; // 0xe0
+  f32 minv[4];      // 0x160
+  f32 maxv[4];      // 0x170
+  VuVec planes[12]; // 0x180
+  i32 plane_count;  // 0x240
+  u8 pad244[0x250 - 0x244];
+  VuVec far_plane;       // 0x250
+  VuVec center;          // 0x260
+  VuVec endpoint;        // 0x270
+  f32 radius;            // 0x280
+  Unk72b080Buf *bufs[2]; // 0x284
+  Unk6eaf10 *srcs[2];    // 0x28c
+  u8 pad294[0x2cc - 0x294];
   i32 f2cc;
   void FUN_0072b080(u32 *mem, VARIPTR end);
 };
@@ -27077,7 +27088,7 @@ struct Unk72b080Draw {
 void Unk_0072b070(void) { NuErrorUnk006fcec0("", ""); }
 
 // FUNCTION: LEGOBATMAN 0x0072b080
-void Unk72b080Draw::FUN_0072b080(u32 *mem, VARIPTR end) {
+void Unk72b080::FUN_0072b080(u32 *mem, VARIPTR end) {
   f2cc = 0;
   u8 *hdr = (u8 *)((*mem + 0xf) & 0xfffffff0);
   *mem = ((*mem + 0xf) & 0xfffffff0) + 0x20;
@@ -31180,7 +31191,7 @@ static Unk00731b70Scene *FUN_00731b70(char *path, u32 *buf, variptr_u end,
   }
   QfntTexAnimAddList(scene->anims);
   if (scene->dl != 0) {
-    FUN_00720810((nudisplay_scene_view_s *)scene->dl, buf);
+    FUN_00720810((NUDISPLAY_LIST *)scene->dl, buf);
   }
   scene->fe4 = scene->f6c;
   FUN_006f0da0((Unk006f0da0Scene *)scene);
@@ -31282,7 +31293,7 @@ Unk00731b70Scene *FUN_00732220(Unk00731b70Scene *scene, u32 *buf) {
            0x29c);
   FUN_00731a50((Unk00731950List *)scene);
   FUN_00712d80((i32)scene->anims);
-  FUN_00720900((nudisplay_scene_view_s *)scene->dl);
+  FUN_00720900((NUDISPLAY_LIST *)scene->dl);
   for (i = 0; i < scene->ntex; i++) {
     QfntTexDestroy(scene->tids[i]);
   }
@@ -31318,7 +31329,7 @@ Unk00731b70Scene *FUN_00732220(Unk00731b70Scene *scene, u32 *buf) {
   moved->f40 = 0;
   moved->f44 = 0;
   if (moved->dl != 0) {
-    FUN_00720810((nudisplay_scene_view_s *)moved->dl, buf);
+    FUN_00720810((NUDISPLAY_LIST *)moved->dl, buf);
   }
   return moved;
 }
@@ -31499,10 +31510,10 @@ extern "C" void NuGScnRemove(Unk007325c0Obj *obj) {
   }
   if (obj->p40 != 0) {
     for (i32 i = 0; obj->p40[i] != 0; i++) {
-      FUN_00720900((nudisplay_scene_view_s *)obj->p40[i]->f110);
+      FUN_00720900((NUDISPLAY_LIST *)obj->p40[i]->f110);
     }
   }
-  FUN_00720900((nudisplay_scene_view_s *)obj->f110);
+  FUN_00720900((NUDISPLAY_LIST *)obj->f110);
   FUN_006f0f50((Unk6f0f50Arg *)obj);
 }
 
@@ -32787,73 +32798,22 @@ extern "C" i32 NuOcclusionManagerIsOccludedOBB(const NUVEC *minimum,
   return g_OcclusionManager.IsOccludedOBB(minimum, maximum, matrix) ? 1 : 0;
 }
 
-struct Unk72b080 {
-  NUMTX view;       // 0x0
-  NUMTX projection; // 0x40
-  NUMTX viewproj;   // 0x80
-  u8 padc0[0xe0 - 0xc0];
-  NUVEC4 corners[10]; // 0xe0
-  NUVEC4 planes[12];  // 0x180
-  i32 plane_count;    // 0x240
-  u8 pad244[0x250 - 0x244];
-  NUVEC4 far_plane; // 0x250
-  NUVEC4 center;    // 0x260
-  NUVEC4 endpoint;  // 0x270
-  f32 radius;       // 0x280
-  u8 pad284[0x2d0 - 0x284];
-  void FUN_0072b080(u32 *mem, VARIPTR end);
-};
-
-// Light-like object: mode 0/1 use the sub-object array at +0x180, mode 2 the
-// matrices and planes that overlap it.
+// Saga's PC_SPECIAL_SHADOW_LIGHT. Mode 2 has one shadow map; the others have
+// set_count of them.
 struct Frustum00736e20 {
   i32 mode;
   u16 pad04;
   u8 on;
   u8 pad07;
   u32 pad08[2];
-  f32 pos[4];
-  f32 dir[4];
+  f32 pos[4];      // 0x010
+  VuVec direction; // 0x020
   u32 pad30;
   f32 f34;
   f32 f38;
   f32 f3c;
   f32 f40;
   u32 pad44[7];
-  NUMTX m060;
-  NUMTX m0a0;
-  NUMTX m0e0;
-  NUMTX m120;
-  u32 pad160[8];
-  union {
-    Unk72b080 subs[6];
-    struct {
-      NUMTX m180;
-      NUMTX m1c0;
-      NUMTX m200;
-      u32 pad240[(0x300 - 0x240) / 4];
-      f32 planes[6][4];
-      u32 pad360[24];
-      i32 count;
-    };
-  };
-  i32 i1260;
-  f32 f1264;
-  f32 f1268;
-  void FUN_00736e20();
-  void FUN_00737020();
-};
-
-f32 g_unk009a7878[3] = {0.0f, 1.0f};
-void FUN_006889b0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar);
-
-// One cascade of the light below, saga NURNDRLIGHTRECORD.
-
-// Same object as Frustum00736e20, seen as saga PC_SPECIAL_SHADOW_LIGHT.
-struct Unk736ba0 {
-  u32 pad0[8];
-  NUVEC4 direction; // 0x020
-  u32 pad30[12];
   NUMTX inverse_view; // 0x060
   NUMTX perspective;  // 0x0a0
   NUMTX view;         // 0x0e0
@@ -32864,11 +32824,16 @@ struct Unk736ba0 {
   f32 distances[7];       // 0x1264
   NUVEC4 split_planes[6]; // 0x1280
   void FUN_00736ba0(void *camera, f32 *splits, i32 count);
+  void FUN_00736e20();
+  void FUN_00737020();
 };
+
+f32 g_unk009a7878[3] = {0.0f, 1.0f};
+void FUN_006889b0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar);
 
 // from saga-pc nu2api/nu3d_includes.cpp (SetupCustomCameraFrustum)
 // FUNCTION: LEGOBATMAN 0x00736ba0
-void Unk736ba0::FUN_00736ba0(void *camera_ptr, f32 *splits, i32 count) {
+void Frustum00736e20::FUN_00736ba0(void *camera_ptr, f32 *splits, i32 count) {
   if (nuapi.unkd0 != 0 && nuapi.unkd4 != 0) {
     return;
   }
@@ -32990,22 +32955,22 @@ void FUN_00735150(DynLight738df0 *light) {
 // FUNCTION: LEGOBATMAN 0x00736e20
 void Frustum00736e20::FUN_00736e20() {
   NUMTX t;
-  i1260 = 1;
-  f1264 = f3c;
-  f1268 = f34;
+  set_count = 1;
+  distances[0] = f3c;
+  distances[1] = f34;
   ((VARIPTR *)((u32 **)NuDisplayListStreamCursor))->addr =
       (((VARIPTR *)((u32 **)NuDisplayListStreamCursor))->addr + 15) & ~15;
   VARIPTR end = *(VARIPTR *)(u32 *)&g_unk029ee87c;
-  subs[0].FUN_0072b080((u32 *)((u32 **)NuDisplayListStreamCursor), end);
-  NuMtxMulH(&t, &m0e0, &m120);
+  sets[0].FUN_0072b080((u32 *)((u32 **)NuDisplayListStreamCursor), end);
+  NuMtxMulH(&t, &view, &projection);
   NuMtxTranspose(&t, &t);
-  count = 6;
-  f32 *p0 = planes[0];
-  f32 *p1 = planes[1];
-  f32 *p2 = planes[2];
-  f32 *p3 = planes[3];
-  f32 *p4 = planes[4];
-  f32 *p5 = planes[5];
+  sets[0].plane_count = 6;
+  f32 *p0 = (f32 *)&sets[0].planes[0];
+  f32 *p1 = (f32 *)&sets[0].planes[1];
+  f32 *p2 = (f32 *)&sets[0].planes[2];
+  f32 *p3 = (f32 *)&sets[0].planes[3];
+  f32 *p4 = (f32 *)&sets[0].planes[4];
+  f32 *p5 = (f32 *)&sets[0].planes[5];
   p0[0] = t.m30 - t.m20;
   p0[1] = t.m31 - t.m21;
   p0[2] = t.m32 - t.m22;
@@ -33030,8 +32995,8 @@ void Frustum00736e20::FUN_00736e20() {
   p5[1] = t.m21;
   p5[2] = t.m22;
   p5[3] = t.m23;
-  f32 *q = planes[0];
-  for (i32 i = 0; i != count; i++, q += 4) {
+  f32 *q = (f32 *)&sets[0].planes[0];
+  for (i32 i = 0; i != sets[0].plane_count; i++, q += 4) {
     f32 inv = 1.0f / NuVecMag((nuvec_s *)q);
     q[0] *= inv;
     q[1] *= inv;
@@ -33045,43 +33010,43 @@ void Frustum00736e20::FUN_00737020() {
   if (mode == 2) {
     __declspec(align(16)) nuvec_s t;
     f32 *pp = pos;
-    t.x = dir[0] + pp[0];
-    t.y = dir[1] + pp[1];
-    t.z = dir[2] + pp[2];
-    NuMtxLookAtD3D(&m0e0, (nuvec_s *)pp, (nuvec_s *)&t.x,
+    t.x = direction.x + pp[0];
+    t.y = direction.y + pp[1];
+    t.z = direction.z + pp[2];
+    NuMtxLookAtD3D(&view, (nuvec_s *)pp, (nuvec_s *)&t.x,
                    (nuvec_s *)g_unk009a7878);
-    m180 = m0e0;
-    FUN_006889b0(&m120, f38, f40, f3c, f34);
-    m1c0 = m120;
-    NuMtxMulH(&m200, &m180, &m1c0);
-    FUN_006889b0(&m0a0, global_camera.fov * 180.0 / 3.1415927410125732,
+    sets[0].view = view;
+    FUN_006889b0(&projection, f38, f40, f3c, f34);
+    sets[0].projection = projection;
+    NuMtxMulH(&sets[0].viewproj, &sets[0].view, &sets[0].projection);
+    FUN_006889b0(&perspective, global_camera.fov * 180.0 / 3.1415927410125732,
                  1.0f / global_camera.aspect, global_camera.near_clip, global_camera.far_clip);
-    NuMtxInv(&m060, &global_camera.mtx);
+    NuMtxInv(&inverse_view, &global_camera.mtx);
     if (on != 0) {
       FUN_00736e20();
     }
     return;
   }
   if (mode == 1) {
-    FUN_006889b0(&m0a0, global_camera.fov * 180.0 / 3.1415927410125732,
+    FUN_006889b0(&perspective, global_camera.fov * 180.0 / 3.1415927410125732,
                  1.0f / global_camera.aspect, global_camera.near_clip, global_camera.far_clip);
-    NuMtxInv(&m060, &global_camera.mtx);
+    NuMtxInv(&inverse_view, &global_camera.mtx);
     if (on != 0) {
       *((u32 **)NuDisplayListStreamCursor) =
           (u32 *)(((u32) * ((u32 **)NuDisplayListStreamCursor) + 15) & ~15);
       u32 **g = ((u32 **)NuDisplayListStreamCursor);
       VARIPTR g2 = *(VARIPTR *)(u32 *)&g_unk029ee87c;
       i32 i = 0;
-      if (i1260 != 0) {
-        Unk72b080 *s = &subs[0];
+      if (set_count != 0) {
+        Unk72b080 *s = &sets[0];
         do {
           s->FUN_0072b080((u32 *)g, g2);
           i++;
           s++;
-        } while (i != i1260);
+        } while (i != set_count);
       }
     }
-    i1260 = 0;
+    set_count = 0;
     return;
   }
   if (mode != 0) {
@@ -33093,25 +33058,25 @@ void Frustum00736e20::FUN_00737020() {
   if (nuapi.unkd4 == 0) {
     return;
   }
-  FUN_006889b0(&m0a0, global_camera.fov * 180.0 / 3.1415927410125732,
+  FUN_006889b0(&perspective, global_camera.fov * 180.0 / 3.1415927410125732,
                1.0f / global_camera.aspect, global_camera.near_clip, global_camera.far_clip);
-  NuMtxInv(&m060, &global_camera.mtx);
+  NuMtxInv(&inverse_view, &global_camera.mtx);
   if (on != 0) {
     *((u32 **)NuDisplayListStreamCursor) =
         (u32 *)(((u32) * ((u32 **)NuDisplayListStreamCursor) + 15) & ~15);
     u32 **g = ((u32 **)NuDisplayListStreamCursor);
     VARIPTR g2 = *(VARIPTR *)(u32 *)&g_unk029ee87c;
     i32 i = 0;
-    if (i1260 != 0) {
-      Unk72b080 *s = &subs[0];
+    if (set_count != 0) {
+      Unk72b080 *s = &sets[0];
       do {
         s->FUN_0072b080((u32 *)g, g2);
         i++;
         s++;
-      } while (i != i1260);
+      } while (i != set_count);
     }
   }
-  i1260 = 0;
+  set_count = 0;
 }
 
 struct ShadowItem00737410 {
@@ -36446,7 +36411,7 @@ Gscn738510 *FUN_00738510(VARIPTR *buf, VARIPTR end, char *name, i32 count) {
     copies[i]->display = NuDisplaySceneClone(scene->display, buf, end);
     if (copies[i]->display == 0) {
       for (i32 j = 0; j < i; j++)
-        FUN_00720900((nudisplay_scene_view_s *)copies[j]->display);
+        FUN_00720900((NUDISPLAY_LIST *)copies[j]->display);
       NuGScnRemove((Unk007325c0Obj *)scene);
       buf->addr = original;
       NuErrorUnk006fcea0("", name);
@@ -36695,7 +36660,7 @@ void OcclusionManager::RenderStats() const {
 void FUN_00738dc0() { g_OcclusionManager.RenderStats(); }
 
 // FUNCTION: LEGOBATMAN 0x00738dd0
-void FUN_00738dd0(Unk736ba0 *self, void *camera_ptr, f32 *splits, i32 count) {
+void FUN_00738dd0(Frustum00736e20 *self, void *camera_ptr, f32 *splits, i32 count) {
   self->FUN_00736ba0(camera_ptr, splits, count);
 }
 

@@ -47,13 +47,6 @@ void FUN_00706d40(Unk706d40Light *light, nueffecttex_s *tex6,
 void FUN_00707150(Unk7150Ctl *p, i32 level);
 extern "C" void NuOcclusionManagerBeginFrame(void);
 Cam00705500 *NuDynamicLightAlloc(void);
-void PostShadowComputeFrustumCube(const nucamera_s *camera, nuvec4_s *corners,
-                                  nuvec4_s *plane);
-i32 PostShadowComputePlanes(const nuvec4_s *direction, const nuvec4_s *corners,
-                            nuvec4_s *planes);
-void PostShadowComputeCapsule(const nuvec4_s *direction,
-                              const nuvec4_s *corners, nuvec4_s *center,
-                              nuvec4_s *endpoint, f32 *radius);
 
 extern "C" i32 NuMovieGrabFrame(void);
 
@@ -367,8 +360,6 @@ struct nudisplaylistitem_s;
 struct nuwind_s;
 
 extern "C" void NuWindAnimate(nuwind_s *wind, f32 frame_time);
-void FUN_00720810(nudisplay_scene_view_s *sc, u32 *p);
-void FUN_00720900(nudisplay_scene_view_s *sc);
 extern "C" void NuDisplayListUpdateSpecial(Unk720f40Special *special);
 extern "C" void NuDisplayListAnimateMtls(f32 frame_time);
 extern "C" void NuDisplayListExecute(nudisplaylistitem_s *item,
