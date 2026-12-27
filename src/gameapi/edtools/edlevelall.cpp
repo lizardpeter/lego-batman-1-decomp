@@ -9006,13 +9006,14 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
   i32 count;
   i32 index;
   EdClass *source_class;
+  EdClass *object_class;
   i32 object_index;
   void *object;
 
   if (stream.mode == 2) {
     count = 0;
     for (index = 0; index < class_count; index++) {
-      EdClass *object_class = &classes[index];
+      object_class = &classes[index];
       if (object_class->object_interface == NULL) {
         continue;
       }
@@ -9023,7 +9024,7 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
     }
     stream.SerialiseBuffer(&count, sizeof(count), 1);
     for (index = 0; index < class_count; index++) {
-      EdClass *object_class = (EdClass *)&classes[index];
+      object_class = (EdClass *)&classes[index];
       if (object_class->object_interface == NULL) {
         continue;
       }
@@ -9080,8 +9081,7 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
           char class_name[128];
           stream.SerialiseString(class_name, sizeof(class_name));
           source_class = source->FindClass(class_name);
-          EdClass *object_class =
-              FindClass(MapName(source_class->name));
+          object_class = FindClass(MapName(source_class->name));
           if (object_class != NULL && object_class->object_interface != NULL) {
             stream.SerialiseBuffer(&object_count, sizeof(object_count), 1);
             if (object_count > 0 &&
@@ -9136,8 +9136,7 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
     } else {
       for (index = 0; index < source->class_count; index++) {
         source_class = source->GetClass(index);
-        EdClass *object_class =
-            FindClass(MapName(source_class->name));
+        object_class = FindClass(MapName(source_class->name));
         if (object_class != NULL && object_class->object_interface != NULL) {
           if (stream.BeginBlock("ObjectList") != NULL) {
             stream.SerialiseBuffer(&object_count, sizeof(object_count), 1);
