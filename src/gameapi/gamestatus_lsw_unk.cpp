@@ -49,6 +49,7 @@
 #include "unk_00648950_vars.h"
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
+#include <windows.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0064c3e0
@@ -1312,12 +1313,10 @@ void FUN_0064d2c0(void *world) {
 struct HWND__;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 HWND__ *g_hwnd_0ad31c4;
-// GLOBAL: LEGOBATMAN 0x02a17b80
-extern i32(__stdcall *g_unk02a17b80)(void *, i32, i32, i32);
 
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x0064e700
-void fun_00485010(void) { g_unk02a17b80(((void *)g_hwnd_0ad31c4), 0x10, 0, 0); }
+void fun_00485010(void) { SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0); }
 
 struct Obj64e720 {
   char pad0[0xac];
@@ -2670,7 +2669,7 @@ void UpdateStatusScreen(void) {
           GameAudio_PlaySfx(0x43, 0, 0, 0);
           switch (g_unk00ad1a10) {
           case 1:
-            g_unk02a17b80(((void *)g_hwnd_0ad31c4), 0x10, 0, 0);
+            SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0);
             break;
           }
         } else if (up != 0) {
@@ -2687,7 +2686,7 @@ void UpdateStatusScreen(void) {
         break;
       case 2:
         if (GameTimer.time_elapsed >= 8.0f) {
-          g_unk02a17b80(((void *)g_hwnd_0ad31c4), 0x10, 0, 0);
+          SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0);
         }
         break;
       }

@@ -562,8 +562,6 @@ struct HICON__;
 // GLOBAL: LEGOBATMAN 0x009d1154
 g_pcWindowClass_vars g_pcWindowClass;
 i32 g_unk009d1370;
-extern i32(__stdcall *g_unk02a17ba4)(i32);
-extern i32(__stdcall *g_unk02a17bb4)(void *);
 
 
 // FUNCTION: LEGOBATMAN 0x00527b90
@@ -588,25 +586,23 @@ void Unk_00527bb0(i32 value) { g_unk009d1330 = value; }
 void NuPCShowWinCursor(i32 show) {
   g_unk009d1370 = show;
   if (show == 1) {
-    g_unk02a17bb4(((void *)g_pcWindowClass.f_1c));
+    SetCursor((HCURSOR)g_pcWindowClass.f_1c);
     if (g_unk0094d3a0 != 0) {
       PCDeviceShowCursor(1);
       return;
     }
-    i32(__stdcall * sc)(i32) = g_unk02a17ba4;
-    if (sc(1) <= 0) {
-      while (sc(1) <= 0) {
+    if (ShowCursor(1) <= 0) {
+      while (ShowCursor(1) <= 0) {
       }
     }
   } else {
-    g_unk02a17bb4(NULL);
+    SetCursor((HCURSOR)NULL);
     if (g_unk0094d3a0 != 0) {
       PCDeviceShowCursor(0);
       return;
     }
-    i32(__stdcall * sc)(i32) = g_unk02a17ba4;
-    if (sc(0) > 0) {
-      while (sc(0) > 0) {
+    if (ShowCursor(0) > 0) {
+      while (ShowCursor(0) > 0) {
       }
     }
   }

@@ -2148,7 +2148,6 @@ void CD3DCore::FUN_0052d240(struct nueffecttex_s *texture) {
 }
 
 extern HWND g_hwnd_0ad31c4;
-extern i32(__stdcall *g_unk02a17b80)(HWND, i32, i32, i32);
 void FUN_00533400();
 extern "C" i32 PCDeviceTestCooperativeLevel();
 
@@ -2604,9 +2603,9 @@ void CD3DCore::FUN_0052e170(const RECT *a, const RECT *b, HWND c,
     } else {
       Unk_00529dd0();
       if (hr != (i32)0x88760827) {
-        g_unk02a17b80(g_hwnd_0ad31c4, 0x10, 0, 0);
+        SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0);
       } else {
-        g_unk02a17b80(g_hwnd_0ad31c4, 0x10, 0, 0);
+        SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0);
       }
     }
   }

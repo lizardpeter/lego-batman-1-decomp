@@ -14,6 +14,9 @@
 #include <string.h>
 #include <windows.h>
 
+#include <rpcsal.h>
+#include <gameux.h>
+
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "pcsettings.h"
 
@@ -423,9 +426,6 @@ void NuPCProcessCommandLineArguments(char *cmd) {
   }
 }
 
-extern const GUID PcPlatformPolicyClassId = {
-    0x9a5ea990, 12340, 19823, {145, 40, 1, 243, 198, 16, 34, 188}};
-extern const GUID PcPlatformPolicyInterfaceId;
 extern HWND g_hwnd_0ad31c4;
 
 // FUNCTION: LEGOBATMAN 0x00526e40
@@ -443,33 +443,19 @@ extern "C" BOOL PcIsWindowsVistaOrLater(void) {
                             condition);
 }
 
-struct PC_PLATFORM_POLICY;
-struct PC_PLATFORM_POLICY_METHODS {
-  void *query_interface;
-  void *add_ref;
-  ULONG(__stdcall *release)(PC_PLATFORM_POLICY *self);
-  void *pad0c;
-  void *pad10;
-  void *pad14;
-  HRESULT(__stdcall *check)(PC_PLATFORM_POLICY *self, BSTR name, BOOL *out);
-};
-struct PC_PLATFORM_POLICY {
-  PC_PLATFORM_POLICY_METHODS *methods;
-};
-
 // FUNCTION: LEGOBATMAN 0x00526ec0
 extern "C" i32 PcPlatformPolicy(u8 report_error) {
   BOOL allowed = TRUE;
-  PC_PLATFORM_POLICY *policy = NULL;
+  IGameExplorer *policy = NULL;
   u8 initialized_com = CoInitialize(NULL) >= 0;
   HRESULT result =
-      CoCreateInstance(PcPlatformPolicyClassId, NULL, 1,
-                       PcPlatformPolicyInterfaceId, (void **)&policy);
+      CoCreateInstance(__uuidof(GameExplorer), NULL, CLSCTX_INPROC_SERVER,
+                       __uuidof(IGameExplorer), (void **)&policy);
   if (result >= 0 && policy != NULL) {
     WCHAR executable[260] = {0};
     MultiByteToWideChar(0, 0, PcExecutableFilename, 260, executable, 260);
     BSTR name = SysAllocString(executable);
-    HRESULT check_result = policy->methods->check(policy, name, &allowed);
+    HRESULT check_result = policy->VerifyAccess(name, &allowed);
     if (name != NULL) {
       SysFreeString(name);
     }
@@ -480,7 +466,7 @@ extern "C" i32 PcPlatformPolicy(u8 report_error) {
     allowed = TRUE;
   }
   if (policy != NULL) {
-    policy->methods->release(policy);
+    policy->Release();
   }
   if (initialized_com) {
     CoUninitialize();

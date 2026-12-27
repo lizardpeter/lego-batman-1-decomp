@@ -410,14 +410,11 @@ extern "C" void SetAccessibility(u8 restore);
 extern "C" i32 PcPlatformPolicy(u8 report_error);
 extern "C" void CpuDetectFeatures(void);
 extern "C" void Hub_ResetPanel(void);
-extern void *(__stdcall *g_fn_02a17908)(i32);
-extern void(__stdcall *g_fn_02a17904)(void *);
-extern void(__stdcall *g_fn_02a17d80)(i32, i32);
 
 // FUNCTION: LEGOBATMAN 0x00527f80
-extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
-                                      i32 ncmdshow) {
-  (*(void **)&g_unk00ad31c0) = hinst;
+int WINAPI WinMain(HINSTANCE hinst, HINSTANCE prev, LPSTR cmdline,
+                   int ncmdshow) {
+  g_unk00ad31c0 = hinst;
   g_unk00ad31c8 = ncmdshow;
   SystemParametersInfoA(SPI_GETSTICKYKEYS,
                         sizeof((*(PC_STICKYKEYS *)&PcStickyKeys)),
@@ -435,11 +432,11 @@ extern "C" i32 __stdcall FUN_00527f80(void *hinst, void *prev, char *cmdline,
   SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED |
                           ES_DISPLAY_REQUIRED);
   CpuDetectFeatures();
-  g_fn_02a17d80(0, 2);
+  CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
   NuLanguageSet(2);
   NuPCProcessCommandLineArguments(cmdline);
   if ((u8)PcPlatformPolicy(1)) {
-    g_fn_02a17904(g_fn_02a17908(1));
+    SetThreadAffinityMask(GetCurrentThread(), 1);
     Batte_main((i32)g_unk0094d3f4, (char **)((char *)&g_unk009d11a0));
   }
   FUN_00527f00();

@@ -30,6 +30,7 @@
 #include "../unk_00528e10_api.h"
 #include "effectsurface.h"
 #include "nutex_pc_api.h"
+#include <windows.h>
 
 // FUNCTION: LEGOBATMAN 0x006e8f20
 i32 NuInstSurfGeom::DestroyPS() {
@@ -66,11 +67,10 @@ extern MovieGrabChunk g_unk029f1ac4[];
 // the chunks reload the count.
 struct MovieGrabThreads {
   i32 count;
-  i32 handles[4];
+  HANDLE handles[4];
   MovieGrabChunk chunks[4];
 };
-extern i32(__stdcall *g_unk02a17948)(i32, i32, void *, void *, i32, i32);
-i32 FUN_006e8f40(i32 n, i32 *handles);
+i32 FUN_006e8f40(i32 n, HANDLE *handles);
 
 extern "C"
     __declspec(dllimport) unsigned long __stdcall WaitForMultipleObjectsEx(
@@ -82,17 +82,17 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
 // Waits for the worker threads and closes their handles; 0 on failure.
 // FUNCTION: LEGOBATMAN 0x006e8f40
-i32 FUN_006e8f40(i32 n, i32 *handles) {
+i32 FUN_006e8f40(i32 n, HANDLE *handles) {
   if (n > 1) {
-    if (WaitForMultipleObjectsEx(n, (void *const *)handles, 1, 0xffffffff, 1)) {
+    if (WaitForMultipleObjectsEx(n, handles, 1, 0xffffffff, 1)) {
       Unk_006e40d0();
       return 0;
     }
     for (i32 i = 0; i < n; i++) {
       i32 code;
-      if (GetExitCodeThread((void *)handles[i], (unsigned long *)&code) ==
+      if (GetExitCodeThread(handles[i], (unsigned long *)&code) ==
               0x103 ||
-          !CloseHandle((void *)handles[i])) {
+          !CloseHandle(handles[i])) {
         Unk_006e40d0();
         return 0;
       }
@@ -133,7 +133,7 @@ i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz,
   (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[count - 1].f8 = end;
   for (i32 i = 1; i < count; i++) {
     (*(MovieGrabThreads *)&g_movieGrabThreads).handles[i] =
-        g_unk02a17948(0, 0, (void *)fn, &(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i], 0, 0);
+        CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)fn, &(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i], 0, NULL);
   }
   fn(&(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[0]);
   return FUN_006e8f40(count - 1, &(*(MovieGrabThreads *)&g_movieGrabThreads).handles[1]) != 0;

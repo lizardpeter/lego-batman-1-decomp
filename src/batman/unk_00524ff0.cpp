@@ -65,8 +65,6 @@ extern i32 g_unk00ad31c8;
 extern HINSTANCE g_unk00ad31c0;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
-// GLOBAL: LEGOBATMAN 0x02a17bb4
-extern i32(__stdcall *g_unk02a17bb4)(void *);
 
 void NuAPIInit(void);
 void NuFileInitEarly(void);
@@ -656,7 +654,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   }
   g_unk00adf658 = mode;
   NuVideoSetBrightness(1.0f);
-  g_unk02a17bb4(NULL);
+  SetCursor((HCURSOR)NULL);
   if (!FUN_0052fee0()) {
     PCDeviceShowCursor(0);
   }

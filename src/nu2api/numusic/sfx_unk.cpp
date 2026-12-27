@@ -28,6 +28,7 @@
 #include "../nufile/nufpar_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "../nuportal_unk_api.h"
+#include <windows.h>
 
 // GLOBAL: LEGOBATMAN 0x00a28c78
 f32 globaltime;
@@ -1699,11 +1700,9 @@ i32 Unk_0055ba10(void) { return (*(MUSICPLAYBACK *)&Music).state; }
 // FUNCTION: LEGOBATMAN 0x0055ba20
 i32 Unk_0055ba20(void) { return 0; }
 
-// GLOBAL: LEGOBATMAN 0x02a1790c
-extern void(__stdcall *g_unk02a1790c)(void *);
 
 // FUNCTION: LEGOBATMAN 0x0055ba30
-static __declspec(noinline) void Unk_0055ba30(void *p) { g_unk02a1790c(p); }
+static __declspec(noinline) void Unk_0055ba30(void *p) { Sleep((DWORD)p); }
 
 // Keeps Unk_0055ba30 alive and static until its caller is in this file.
 void Unk_InlineUser_0055ba30(void *p) { Unk_0055ba30(p); }

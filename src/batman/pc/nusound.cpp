@@ -174,8 +174,6 @@ struct Unk533e40Obj {
   void FreeSlot(int i);
 };
 char g_unk009e6db4[28];
-extern void(__stdcall *g_unk02a17938)(void *);
-extern void(__stdcall *g_unk02a17934)(void *);
 
 
 // SYNTHETIC: LEGOBATMAN 0x00533da0 UnkNuSoundObj::`scalar deleting destructor'
@@ -198,14 +196,14 @@ int Unk_InlineUser_00533dc0(int value, int rate) {
 
 // FUNCTION: LEGOBATMAN 0x00533e40
 void Unk533e40Obj::FreeSlot(int i) {
-  g_unk02a17938(g_unk009e6db4);
+  EnterCriticalSection((CRITICAL_SECTION *)g_unk009e6db4);
   if (slots[i].obj) {
     slots[i].obj->Release();
     slots[i].obj = 0;
   }
   slots[i].obj = 0;
   slots[i].flag = 0;
-  g_unk02a17934(g_unk009e6db4);
+  LeaveCriticalSection((CRITICAL_SECTION *)g_unk009e6db4);
 }
 
 #include <string.h>
@@ -290,7 +288,7 @@ extern HWND__ *g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009e6e1c
 Unk535df0If *g_nuSoundUnk009e6e1c;
 // GLOBAL: LEGOBATMAN 0x008a6ab4
-extern char g_unk008a6ab4[16];
+extern "C" const GUID IID_IDirectSound3DListener;
 
 struct Unk533eb0Mgr {
   char pad0[5];
@@ -335,7 +333,7 @@ void Unk533eb0Mgr::FUN_00533eb0(int a, unsigned char b, unsigned char c) {
       fmt.cb = 0;
       buf->SetFormat(&fmt);
     }
-    buf->QueryInterface(g_unk008a6ab4, (void **)&g_nuSoundUnk009e6e1c);
+    buf->QueryInterface(&IID_IDirectSound3DListener, (void **)&g_nuSoundUnk009e6e1c);
     NuDSound3DListener *&l = (NuDSound3DListener *&)g_nuSoundUnk009e6e1c;
     if (l) {
       l->SetPosition(0.0f, 0.0f, 0.0f, 1);
@@ -682,7 +680,8 @@ UnkNuSoundMgr::UnkNuSoundMgr() {
   }
 }
 
-extern const char g_unk008a6aa4[];
+// GLOBAL: LEGOBATMAN 0x008a6aa4
+extern "C" const GUID IID_IDirectSound3DBuffer;
 
 struct Unk5346b0If;
 struct Unk5346b0Vt {
@@ -727,12 +726,12 @@ int UnkNuSoundMgr::FUN_005346b0(int i, int flag) {
   for (j = lo; j < hi; j++) {
     if (ents_c[j].obj == 0) {
       hr = 0x80004005;
-      g_unk02a17938(g_unk009e6db4);
+      EnterCriticalSection((CRITICAL_SECTION *)g_unk009e6db4);
       o = slots[i].obj;
       if (o != 0) {
         hr = dev->vt->f14(dev, o, &ents_c[j]);
       }
-      g_unk02a17934(g_unk009e6db4);
+      LeaveCriticalSection((CRITICAL_SECTION *)g_unk009e6db4);
       if (hr >= 0) {
         ents_c[j].arg = i;
         ents_c[j].slot = &slots[i];
@@ -932,7 +931,7 @@ void UnkNuSoundMgr::FUN_00534ac0(int i, float *pos, int flag) {
       (Unk534ac0Ent *)((char *)&ents_c_Unk534ac0Ent_1[0] + i * 0x34);
   int imm = (flag == 0);
   if (e->obj3d == 0) {
-    if (e->obj->vt->query(e->obj, g_unk008a6aa4, &e->obj3d) < 0) {
+    if (e->obj->vt->query(e->obj, &IID_IDirectSound3DBuffer, &e->obj3d) < 0) {
       return;
     }
     e->obj3d->vt->f40(e->obj3d, 1e9f, imm);
@@ -960,7 +959,7 @@ extern i32 g_unk009e6de4;
 // FUNCTION: LEGOBATMAN 0x00534600
 void Unk534600Obj::FUN_00534600() {
   int i;
-  g_unk02a17938(g_unk009e6d98);
+  EnterCriticalSection((CRITICAL_SECTION *)g_unk009e6d98);
   for (i = 0; i < 64; i++) {
     if (ents[i].obj != 0) {
       ents[i].obj->Release();
@@ -977,7 +976,7 @@ void Unk534600Obj::FUN_00534600() {
   }
   field_d10 = 0;
   field0 = 0;
-  g_unk02a17934(g_unk009e6d98);
+  LeaveCriticalSection((CRITICAL_SECTION *)g_unk009e6d98);
 }
 
 extern float g_nuSoundVolumeTable[0x4000];
