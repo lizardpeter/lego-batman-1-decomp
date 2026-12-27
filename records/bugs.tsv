@@ -1,1 +1,2 @@
 id	build	va	function	source	kind	priority	description	evidence	enhanced
+B0001	LEGOBatmanGOG	006d1e40	FUN_006d1e40	src/gameapi/cutscene/gcutscn.cpp	crash	low	The list of running cutscenes keeps an instance of a level that was left in the middle of its cutscene; the update then reads freed memory.	Going from rooftops_introA to introB to introC by setting NewLData ends the original and the exe built from src/ at the same instruction. No normal way through the game is known to do it.	planned
