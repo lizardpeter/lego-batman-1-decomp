@@ -70,6 +70,7 @@ static inline nueffecttex_s *NuEffectTexAlloc() {
 #include "nupostfilter_inl.h"
 #include "pc/effectsurface.h"
 #include "unk_00734e80_vars.h"
+#include "../../batman/move_unk_api.h"
 // GLOBAL: LEGOBATMAN 0x029f1ab0
 g_movieGrabThreads_vars g_movieGrabThreads;
 
@@ -1042,9 +1043,15 @@ struct Unk006f1c80Obj {
 
 // FUNCTION: LEGOBATMAN 0x006f1b50
 void Unk_006f1b50(void *) {}
+struct Unk006efb80Obj;
 
-extern void (*PCDisplayItemHandlerPrefix[])(void *);
-extern void (*PCDisplayShadowItemHandlers[])(void *);
+void FUN_006f5e60(Unk006efb80Obj *o);
+// GLOBAL: LEGOBATMAN 0x009a1e78
+void (*PCDisplayItemHandlerPrefix[2])(void *) = {(void (*)(void *))FUN_006f5e60};
+struct Unk006f6410Obj;
+void FUN_006f6410(Unk006f6410Obj *o);
+// GLOBAL: LEGOBATMAN 0x009a1f40
+void (*PCDisplayShadowItemHandlers[2])(void *) = {(void (*)(void *))FUN_006f6410};
 
 struct Unk006f1b70Obj {
   char pad0[0x7c];

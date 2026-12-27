@@ -4107,7 +4107,7 @@ f32 NuAtan2(f32 x, f32 y);
 i32 NuAngAdd(i32 a, i32 b);
 
 // GLOBAL: LEGOBATMAN 0x0099e298
-extern i32 AiLevelPathName;
+i32 AiLevelPathName = 0x851479;
 
 // FUNCTION: LEGOBATMAN 0x006a7430
 void Unk_006a7430(i32 value) { AiLevelPathName = value; }

@@ -151,8 +151,14 @@ struct NUFILEDEVICE {
                         i32 size); // 0x22c
 };
 
+struct nudev_s;
+i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
+                   i32 buf_size);
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0099f4a0
+NUFILEDEVICE nudir_default_device_Default = {0, {0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 4, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 111, 115, 116, 32, 112, 99, 32, 102, 105, 108, 101, 115, 121, 115, 116, 101, 109}, (i32 (*)(NUFILEDEVICE *, char *, char *, i32))DEV_FormatName};
 // GLOBAL: LEGOBATMAN 0x0099f6d4
-extern NUFILEDEVICE *nudir_default_device;
+NUFILEDEVICE *nudir_default_device = (NUFILEDEVICE *)&nudir_default_device_Default;
 
 // What NuFileReadDir returns (saga saveload reads it as raw bytes).
 struct NUFILEDIRTIME_s {

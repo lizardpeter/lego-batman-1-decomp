@@ -492,7 +492,17 @@ extern f32 g_unk009652c8;
 extern f32 g_unk0096530c;
 extern f32 DrawCoinTotalTime;
 extern f32 DrawBuildUpTime;
-extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
+struct PupPickupView;
+void Pup_CollectCoin(void *world, PupPickupView *pickup, int type, void *object,
+                     int flags);
+void FUN_0048e440(void *world, PupPickupView *pickup, int type, void *object,
+                  int flags);
+void Pup_CollectHeart(void *world, PupPickupView *pickup, int type,
+                      void *object, int flags);
+void FUN_0048e4a0(void *world, PupPickupView *pickup, int type, void *object,
+                  int flags);
+// GLOBAL: LEGOBATMAN 0x0093e348
+GIZMOPICKUPTYPE_s g_unk0093e348[10] = {{"Silver Coin", 0, 0, 115, 4, 64, 0, 150, 10, 0.045f, 0.045f, 10.0f, 0.0f, 0, (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, -1, -1, -1}, {"Gold Coin", 0, 0, 103, 4, 64, 0, 158, 100, 0.045f, 0.045f, 10.0f, 0.0f, 0, (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, -1, -1, -1}, {"Blue Coin", "PickupCoinB", 0, 98, 4, 64, 0, 166, 1000, 0.045f, 0.045f, 6.0f, 0.0f, FUN_0048bf10, (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, 4, -1, -1}, {"Purple Coin", "PickupCoinB", 0, 112, 4, 64, 0, 184, 10000, 0.045f, 0.045f, 6.0f, 0.0f, FUN_0048bf40, (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, 4, -1, -1}, {"Minikit", "MK-Appear", 0, 109, 0, 69, 0, 173, 0, 0.125f, 0.15f, 2.0f, 0.05f, 0, (void (*)(void *, char *, i32, char *, i32))FUN_0048e440, 13, 174, 175}, {"Heart", 0, 0, 104, 0, 130, 0, 170, 0, 0.1f, 0.08f, 4.0f, 0.0f, 0, (void (*)(void *, char *, i32, char *, i32))Pup_CollectHeart, -1, -1, -1}, {"Red Brick", "MK-Appear", 0, 114, 0, 73, 0, 180, 0, 0.12f, 0.06f, 2.0f, 0.1f, 0, (void (*)(void *, char *, i32, char *, i32))FUN_0048e4a0, 9, -1, -1}, {"Charkit", "MK-Appear", "MK-Pickup", 99, 0, 33, 0, 177, 0, 0.125f, 0.15f, 2.0f, 0.05f, 0, FUN_0048bd00, 13, -1, -1}, {"Torpedo", 0, 0, 116, 0, 2, 0, 108, 0, 0.1f, 0.1f, 5.0f, 0.0f, 0, 0, -1, -1, -1}, {"Power Up", "MK-Appear", 0, 117, 0, 1, 0, 178, 0, 0.125f, 0.125f, 2.0f, 0.05f, (void (*)(void *, char *))Pup_UpdatePowerUp, Pup_CollectPowerUp, -1, 179, -1}};
 extern i32 g_unk009cca68;
 extern i32 g_unk009c5a04;
 extern i32 g_unk009c5a00;
@@ -1297,7 +1307,6 @@ extern "C" i32 IsACoinType(i32 type) {
   return 0;
 }
 
-extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 
 // FUNCTION: LEGOBATMAN 0x0048de90
 void FUN_0048de90(i32 coins, u8 *counts) {
