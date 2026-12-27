@@ -176,7 +176,7 @@ annotated.matching.parse_annotations = parse_annotations
 # have the same name without the arguments. It is the demangled name without the types of the result and the allocators;
 # a parameter list tells overloads apart here too.
 def is_instance(name):
-    return re.search(r"\w<", name) is not None
+    return re.search(r"\w<", re.sub("operator<+", "operator", name)) is not None
 
 
 @lru_cache(maxsize=None)

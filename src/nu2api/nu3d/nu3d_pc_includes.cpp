@@ -1593,6 +1593,7 @@ void Unk_006e6040(void) {}
 void Unk_006e6050(void) {
   NuErrorUnk006e40d0("", "");
   NuErrorUnk006e40e0("", "");
+  NuErrorUnk006e40f0("", "");
 }
 
 union variptr_u;
@@ -8887,11 +8888,8 @@ void NuMtlAnimateShaderMtlTextures(f32 frame_time);
 extern f32 FrameMaterialAnimationSpeed;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
-// inline: keeps VC8 from using this body's register use in NuMtlSpecialSetUV,
-// whose callee is in another object in the original.
 // FUNCTION: LEGOBATMAN 0x006efa40
-__declspec(noinline) inline void NuMtlSetUVOffsetPS(NUMTL *mtl, u32 layer,
-                                                    f32 u, f32 v) {
+void NuMtlSetUVOffsetPS(NUMTL *mtl, u32 layer, f32 u, f32 v) {
   mtl->shader.animation_offsets[layer][0] = u;
   mtl->shader.animation_offsets[layer][1] = v;
 }

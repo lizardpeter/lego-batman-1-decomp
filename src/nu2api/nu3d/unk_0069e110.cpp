@@ -60,20 +60,7 @@ struct Unk_0069dc80_s {
 // FUNCTION: LEGOBATMAN 0x0069dc80
 i32 Unk_0069dc80_s::Get() { return value; }
 
-// std::string's buffer pointer, two out-of-line copies (StdString below).
-struct Unk_0069dc90_s {
-  u32 proxy;
-  union {
-    char buf[16];
-    char *ptr;
-  } u;
-  u32 size;
-  u32 cap; // 0x18
-  char *Myptr();
-};
-
-// FUNCTION: LEGOBATMAN 0x0069dc90
-char *Unk_0069dc90_s::Myptr() { return cap >= 16 ? u.ptr : u.buf; }
+// SYNTHETIC: LEGOBATMAN 0x0069dc90 std::basic_string<char, std::char_traits<char>>::_Myptr(void) const
 
 struct Unk_0069dca0_s {
   Unk_0069dca0_s *Get(i32 a);
@@ -1663,6 +1650,8 @@ bool ShaderParserIncludeConstIterator::operator<(
   }
   return ptr < other.ptr;
 }
+
+// SYNTHETIC: LEGOBATMAN 0x0069dbf0 std::basic_string<char, std::char_traits<char>>::_Myptr(void)
 
 // FUNCTION: LEGOBATMAN 0x0069dc00
 template unsigned int std::vector<ShaderParserInclude *>::capacity() const;
