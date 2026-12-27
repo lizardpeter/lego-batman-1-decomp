@@ -324,7 +324,7 @@ void FUN_00665120(char *o) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 void *FUN_00664ab0(void *world, char *player);
 
 struct Unk665380V3 {
@@ -344,7 +344,7 @@ void FUN_00665380(GameObject_s *o_) {
     if (st == -1) {
       void *p = FUN_00664ab0(((WORLDINFO *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {
-        if (*(u32 *)(*(char **)(o + 0x112c) + 4) & ((u32)g_unk0095f730)) {
+        if (*(u32 *)(*(char **)(o + 0x112c) + 4) & ((u32)GAMEPAD_SPECIAL)) {
           Unk_00664c20(o, (i32)p, 0);
         } else {
           FUN_0062c880(o, (i32)p, 0x26);

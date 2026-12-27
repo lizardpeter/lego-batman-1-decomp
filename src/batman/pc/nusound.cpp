@@ -194,11 +194,6 @@ CRITICAL_SECTION g_unk009d6d78;
 // GLOBAL: LEGOBATMAN 0x009e6df0
 int g_unk009e6df0;
 
-struct Unk533e00Obj {
-  char pad[0xda8];
-  Unk533e00Obj();
-};
-
 // FUNCTION: LEGOBATMAN 0x00533dc0
 static __declspec(noinline) int Unk_00533dc0(int value, int rate) {
   return ((abs(value) * rate) / 4096) * 48 / (rate / 1000);
@@ -206,15 +201,6 @@ static __declspec(noinline) int Unk_00533dc0(int value, int rate) {
 // Keeps Unk_00533dc0 alive and static until its caller is in this file.
 int Unk_InlineUser_00533dc0(int value, int rate) {
   return Unk_00533dc0(value, rate);
-}
-
-// FUNCTION: LEGOBATMAN 0x00533e00
-Unk533e00Obj::Unk533e00Obj() {
-  memset(this, 0, 0xda8);
-  if (!g_unk009e6df0) {
-    InitializeCriticalSection(&g_unk009d6d78);
-    g_unk009e6df0 = 1;
-  }
 }
 
 // FUNCTION: LEGOBATMAN 0x00533e40
@@ -686,11 +672,23 @@ struct UnkNuSoundMgr {
   int count; // 0xd10
   u8 padd14[0xd18 - 0xd14];
   Unk5346b0If *dev; // 0xd18
+  u8 padd1c[0xda8 - 0xd1c];
+  UnkNuSoundMgr();
+  ~UnkNuSoundMgr();
   void FUN_00534ac0(int i, float *pos, int flag);
   int FUN_005346b0(int i, int flag);
   void FUN_005347c0(int i, char b, float f, int v);
   void FUN_00535f30();
 };
+// FUNCTION: LEGOBATMAN 0x00533e00
+UnkNuSoundMgr::UnkNuSoundMgr() {
+  memset(this, 0, 0xda8);
+  if (!g_unk009e6df0) {
+    InitializeCriticalSection(&g_unk009d6d78);
+    g_unk009e6df0 = 1;
+  }
+}
+
 extern const char g_unk008a6aa4[];
 
 struct Unk5346b0If;
@@ -1798,7 +1796,6 @@ struct Unk535df0Mgr {
   char pad_d1c[0xd80 - 0xd1c];
   Unk535df0If *d80;
   void Shutdown();
-  void FUN_00536240();
 };
 
 // FUNCTION: LEGOBATMAN 0x00535dc0
@@ -2017,4 +2014,4 @@ void NuSoundSystemSuspend() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00536240
-void Unk535df0Mgr::FUN_00536240() { Shutdown(); }
+UnkNuSoundMgr::~UnkNuSoundMgr() { ((Unk535df0Mgr *)this)->Shutdown(); }

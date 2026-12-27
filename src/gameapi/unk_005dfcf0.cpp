@@ -840,9 +840,9 @@ extern i16 g_unk00961904;
 // GLOBAL: LEGOBATMAN 0x009615a4
 i32 g_unk009615a4 = 1;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00960494
 extern i32 g_unk00960494;
 // GLOBAL: LEGOBATMAN 0x00960478
@@ -990,7 +990,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
     f32 magnitude = obj->pad->magnitude;
     i32 held = 0;
     if (ledge->active && ledge->visible) {
-      if (((u32)g_unk0095f728) & obj->pad->pressed) {
+      if (((u32)GAMEPAD_JUMP) & obj->pad->pressed) {
         FUN_005cf760((char *)obj, 0, -1);
         obj->flags1310 |= 0x8000;
         obj->velocity.x = 0.0f;
@@ -1001,7 +1001,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         }
         return;
       }
-      if (!(((u32)g_unk0095f730) & obj->pad->pressed)) {
+      if (!(((u32)GAMEPAD_SPECIAL) & obj->pad->pressed)) {
         if (ground & 2) {
           obj->context = -1;
           return;

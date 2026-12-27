@@ -1,47 +1,12 @@
 #pragma once
 
 #include "../gameapi/area_unk.h"
+#include "../nu2api/nucore/nuvuvec_inl.h"
 #include "../nu2api/numath/nufloat.h"
 #include "interactivedisplay.h"
 
 struct nufpar_s;
 class WorldMapBase;
-
-// Mac: class VuVec.
-struct __declspec(align(16)) VuVec : _vuv_s {
-  VuVec() {}
-  VuVec(f32 a, f32 b, f32 c) {
-    x = a;
-    y = b;
-    z = c;
-  }
-  VuVec &operator=(const VuVec &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    w = v.w;
-    return *this;
-  }
-  VuVec &operator+=(const VuVec &v) {
-    x += v.x;
-    y += v.y;
-    z += v.z;
-    return *this;
-  }
-  VuVec &operator*=(f32 s) {
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-  }
-  f32 LengthSq() const { return x * x + y * y + z * z; }
-  f32 Length() const { return NuFsqrt(LengthSq()); }
-  VuVec &operator-=(const VuVec &v);
-  VuVec operator/(f32 s) const;
-  void SetOrigin();
-  void Min(const VuVec &v);
-  void Max(const VuVec &v);
-};
 
 // VC8 schedules the pointer geometry differently with LengthSq inlined.
 static inline f32 PointerLength(const VuVec &v) {

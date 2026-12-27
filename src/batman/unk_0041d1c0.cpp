@@ -1477,15 +1477,15 @@ typedef struct CHARCONTEXTINFO_s CHARCONTEXTINFO;
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740; // GAMEPAD_DUP
+extern i32 GAMEPAD_DUP; // GAMEPAD_DUP
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744; // GAMEPAD_DDOWN
+extern i32 GAMEPAD_DDOWN; // GAMEPAD_DDOWN
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748; // GAMEPAD_DLEFT
+extern i32 GAMEPAD_DLEFT; // GAMEPAD_DLEFT
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c; // GAMEPAD_DRIGHT
+extern i32 GAMEPAD_DRIGHT; // GAMEPAD_DRIGHT
 // GLOBAL: LEGOBATMAN 0x0095f770
-extern u32 GAMEPAD_LIFT;
+extern i32 GAMEPAD_LIFT;
 // GLOBAL: LEGOBATMAN 0x0095f780
 f32 g_unk0095f780 = 0.4f;
 // GLOBAL: LEGOBATMAN 0x0093af9c
@@ -1598,14 +1598,14 @@ void MovePlayer(GameObject_s *obj) {
       } else if ((i32)object->pad == GetUnk0093618c()) {
         pad->input_magnitude = 0.0f;
       } else {
-        if ((pad->buttons_held & (g_unk0095f740 | g_unk0095f744 |
-                                  g_unk0095f748 | g_unk0095f74c)) != 0) {
-          x = (pad->buttons_held & g_unk0095f748) != 0   ? -127.5f
-              : (pad->buttons_held & g_unk0095f74c) != 0 ? 127.5f
-                                                         : 0.0f;
-          z = (pad->buttons_held & g_unk0095f744) != 0   ? -127.5f
-              : (pad->buttons_held & g_unk0095f740) != 0 ? 127.5f
-                                                         : 0.0f;
+        if ((pad->buttons_held & (GAMEPAD_DUP | GAMEPAD_DDOWN | GAMEPAD_DLEFT |
+                                  GAMEPAD_DRIGHT)) != 0) {
+          x = (pad->buttons_held & GAMEPAD_DLEFT) != 0    ? -127.5f
+              : (pad->buttons_held & GAMEPAD_DRIGHT) != 0 ? 127.5f
+                                                          : 0.0f;
+          z = (pad->buttons_held & GAMEPAD_DDOWN) != 0 ? -127.5f
+              : (pad->buttons_held & GAMEPAD_DUP) != 0 ? 127.5f
+                                                       : 0.0f;
           if (x != 0.0f || z != 0.0f) {
             pad->input_mode = 1;
           }
@@ -1995,7 +1995,7 @@ struct Unk005c2250TerLayer;
 // GLOBAL: LEGOBATMAN 0x0096274c
 extern Unk005c2250TerLayer g_unk0096274c[];
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+extern i32 GAMEPAD_TAG;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 // GLOBAL: LEGOBATMAN 0x00aca1f0
@@ -2119,7 +2119,7 @@ void TerrainPlayer(GameObject_s *obj) {
 
   if (object->dead == 0) {
     if (object->takeover_source != NULL && object->character_context == 0x3b) {
-      u32 tag_buttons = object->pad->buttons_pressed & ((u32)Unk0095f734);
+      u32 tag_buttons = object->pad->buttons_pressed & ((u32)GAMEPAD_TAG);
       TakeOverCode(obj, tag_buttons);
     } else {
       i32 terrain_mask = g_unk009623b4;
@@ -6581,9 +6581,9 @@ extern f32 ForceGlowTime;
 // GLOBAL: LEGOBATMAN 0x00a96078
 extern f32 g_unk00a96078;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
 extern NURAND_s GAMERAND;
@@ -7012,10 +7012,10 @@ drawn:
       u32 pressed;
       if ((OF(u32, OF(char *, OF(char *, obj, 0x54), 0x24), 0x13c) & 0x800) !=
           0) {
-        pressed = (((u32)g_unk0095f72c) | ((u32)g_unk0095f730)) &
+        pressed = (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL)) &
                   OF(u32, OF(char *, obj, 0x112c), 4);
       } else {
-        pressed = OF(u32, OF(char *, obj, 0x112c), 4) & ((u32)g_unk0095f730);
+        pressed = OF(u32, OF(char *, obj, 0x112c), 4) & ((u32)GAMEPAD_SPECIAL);
       }
       if (pressed != 0) {
         if (OF(u8, obj, 0x9d9) == 4) {

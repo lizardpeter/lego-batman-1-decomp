@@ -694,7 +694,7 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 i32 IsSfxLooping(i32 id);
 
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x00967a20
 f32 g_unk00967a20 = 0.2f;
 // GLOBAL: LEGOBATMAN 0x00967ad0
@@ -808,7 +808,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                 turret->yaw = SeekRot(turret->yaw, desired_yaw, yaw_rate);
                 if (turret->fire_cooldown > 0.0f &&
                     (turret->controller->pad->buttons_pressed &
-                     ((u32)g_unk0095f72c))) {
+                     ((u32)GAMEPAD_ACTION))) {
                   if (turret->fire_cooldown > turret->ffc * g_unk00967a20) {
                     turret->fire_cooldown = turret->ffc * g_unk00967a20;
                   }
@@ -816,7 +816,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                 }
                 if (turret->fire_cooldown == 0.0f &&
                     ((turret->controller->pad->buttons_held &
-                      ((u32)g_unk0095f72c)) ||
+                      ((u32)GAMEPAD_ACTION)) ||
                      (turret->b6))) {
                   should_fire = 1;
                   if (turret->b6) {

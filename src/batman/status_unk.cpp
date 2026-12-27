@@ -26,17 +26,26 @@
 // FUNCTION: LEGOBATMAN 0x00478110
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 dat_009c61d8[4];
-extern i32 dat_00ad1fd0[4];
-extern char dat_0093d674[];
+static i32 splinetype_flock_batman = LEGO_SPLINETYPE_INVALID;
+static i32 splinetype_climbguide_batman = LEGO_SPLINETYPE_INVALID;
+static i32 splinetype_pushobstacle_batman = LEGO_SPLINETYPE_INVALID;
+static i32 splinetype_penguin_bomb = LEGO_SPLINETYPE_INVALID;
+
+static SPLINETYPE_s splineTypes_Batman[] = {
+    {"flock_batman", &splinetype_flock_batman},
+    {"climb_batman", &splinetype_climbguide_batman},
+    {"pushobstacle_batman", &splinetype_pushobstacle_batman},
+    {"penguin_bomb", &splinetype_penguin_bomb},
+    {0, 0},
+};
 
 // FUNCTION: LEGOBATMAN 0x00478140
-void Status_LoadVec(void) {
-  edSpline_RegisterSplineTypes((IndexEntryView *)dat_0093d674);
-  dat_00ad1fd0[3] = dat_009c61d8[1];
-  dat_00ad1fd0[0] = dat_009c61d8[2];
-  dat_00ad1fd0[2] = dat_009c61d8[0];
-  dat_00ad1fd0[1] = dat_009c61d8[3];
+void RegisterSplineTypes_Batman(void) {
+  edSpline_RegisterSplineTypes(splineTypes_Batman);
+  LEGO_SPLINETYPE_CLIMBGUIDE = splinetype_climbguide_batman;
+  LEGO_SPLINETYPE_FLOCK = splinetype_flock_batman;
+  LEGO_SPLINETYPE_PUSHOBSTACLE = splinetype_pushobstacle_batman;
+  LEGO_SPLINETYPE_DETONATORGUIDE = splinetype_penguin_bomb;
 }
 
 // FUNCTION: LEGOBATMAN 0x00478190

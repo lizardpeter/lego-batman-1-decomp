@@ -45,10 +45,6 @@ static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 // FUNCTION: LEGOBATMAN 0x00678c50
 static f32 NuVecMagSqrInline(f32 *v);
 
-static inline VuVec operator-(const VuVec &a, const VuVec &b) {
-  return VuVec(a.x - b.x, a.y - b.y, a.z - b.z);
-}
-
 static inline VuVec operator*(const VuVec &a, f32 s) {
   return VuVec(a.x * s, a.y * s, a.z * s);
 }

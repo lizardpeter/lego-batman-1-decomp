@@ -13,6 +13,7 @@
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
+#include "../../batman/pcsettings.h"
 #include "../nucore/numem_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
@@ -777,7 +778,6 @@ struct RndrTexState006ec890 {
 };
 RndrTexState006ec890 *g_rndr_tex_state_cur;
 RndrTexState006ec890 *g_rndr_tex_state_last;
-extern u8 g_unk0094c0bb;
 
 // GLOBAL: LEGOBATMAN 0x02996110
 extern i32 g_unk02996110;
@@ -838,7 +838,7 @@ void FUN_006ec890(void) {
     return;
   }
   g_rndr_tex_state_last = s;
-  if ((s->mode == 2 || s->mode == 4) && g_unk0094c0bb == 0) {
+  if ((s->mode == 2 || s->mode == 4) && g_PCSettings.use_hires == 0) {
     s->mode = 3;
   }
   if (s->mode == 1 || s->mode == 3) {
@@ -1461,7 +1461,7 @@ void NuRndrRect2dUV(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0, f32 v0,
   vertices[5].colour = colour;
   vertices[5].uv[0] = u0;
   vertices[5].uv[1] = v1;
-  PCDeviceSetVertexDeclaration(g_d3dCoreGrab.screen_uv_declaration);
+  PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
   PCDeviceDrawPrimitiveUPPc(4, 2, vertices, sizeof(RndrVtx2d));
 }
 
@@ -1917,12 +1917,6 @@ extern Unk6ede20Slot g_unk029e3dfc[];
 u32 g_unk029dcb28[32];
 // GLOBAL: LEGOBATMAN 0x029df988
 extern i32 g_unk029df988;
-// GLOBAL: LEGOBATMAN 0x0094c0a8
-extern i32 g_unk0094c0a8;
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c09c
-extern i32 g_shadowMethod;
 // GLOBAL: LEGOBATMAN 0x029e6380
 extern void *nuspecial_shadow_manager;
 // GLOBAL: LEGOBATMAN 0x029e6384
@@ -1972,7 +1966,7 @@ void Unk_006ede20(void) {
       break;
     }
   }
-  if (idx == -1 && g_unk0094c0a8 < 2) {
+  if (idx == -1 && g_PCSettings.dynamic_light_quality < 2) {
     idx = 0;
   }
   if (idx != -1) {
@@ -1985,7 +1979,8 @@ void Unk_006ede20(void) {
                      (void **)&g_unk029dcb28[n], &count);
         n += count;
       }
-      if (nuspecial_shadow_manager && g_shadowsEnabled && g_shadowMethod == 2) {
+      if (nuspecial_shadow_manager && g_PCSettings.shadows_enabled &&
+          g_PCSettings.shadow_method == 2) {
         i32 count = 0;
         FUN_0073a5e0((Unk73a5e0Light *)nuspecial_shadow_manager, (char **)mem,
                      extra, (void **)&g_unk029e3dfc[idx].flag10, &count);
@@ -2003,7 +1998,7 @@ void Unk_006ede20(void) {
       g_unk029e3dfc[idx].active = 0;
     }
   }
-  if (g_unk0094c0a8 == 1 && idx != -1 &&
+  if (g_PCSettings.dynamic_light_quality == 1 && idx != -1 &&
       (g_unk029dcc12 = 1, g_unk029e3dfc[idx].count > 0)) {
     return;
   }

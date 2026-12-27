@@ -379,7 +379,7 @@ extern i32 edgra_ind_clumps_used;
 extern i32 edgra_page_on[8];
 extern i32 edgra_page_used[8];
 extern i32 g_a96070;
-extern i32 g_unk0095f750;
+extern i32 GAMEPAD_SKIP;
 extern i32 g_unk0095f834;
 extern i32 g_unk00960478;
 extern i32 g_unk0096049c;

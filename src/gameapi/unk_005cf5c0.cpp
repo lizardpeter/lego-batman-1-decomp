@@ -637,14 +637,14 @@ i32 FUN_005d0080(char *obj) {
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern f32 FRAMETIME;
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 
 // FUNCTION: LEGOBATMAN 0x005d0160
 void FUN_005d0160(char *obj) {
   if (g_unk009604d8 != -1) {
     if (*(i8 *)(obj + 0x9db) == g_unk009604d8) {
       if ((*(u32 *)(obj + 0x130c) & 0x400000) &&
-          !(*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728)) {
+          !(*(u32 *)(*(char **)(obj + 0x112c) + 4) & GAMEPAD_JUMP)) {
         *(u32 *)(obj + 0x130c) &= ~0x400000;
       }
       *(f32 *)(obj + 0x98c) = *(f32 *)(0x98c + obj);
@@ -663,7 +663,7 @@ void FUN_005d0160(char *obj) {
         GameCam_Judder(GameCam, 0.25f, 0, (nuvec_s *)(obj + 0x80));
         NewRumble(**(nupad_s ***)(obj + 0x112c), 0.3f, 0);
       }
-      if ((*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728) &&
+      if ((*(u32 *)(*(char **)(obj + 0x112c) + 4) & GAMEPAD_JUMP) &&
           !(*(u32 *)(obj + 0x130c) & 0x400000)) {
         FUN_005d0080(obj);
       } else {
@@ -730,7 +730,7 @@ struct V3_5d0400 {
   f32 z;
 };
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x00960474
 extern i32 g_unk00960474;
 // GLOBAL: LEGOBATMAN 0x00960bdc
@@ -751,7 +751,7 @@ void FUN_005d0400(char *obj) {
     if (*(u8 *)(obj + 0x24d) == 0 && *(f32 *)(obj + 0x21c) != 2000000.0 &&
         (*(f32 *)(obj + 0x17c) - *(f32 *)(obj + 0x21c)) >
             *(f32 *)(obj + 0x1e0) &&
-        (*(u32 *)(*(char **)(obj + 0x112c) + 8) & ((u32)g_unk0095f72c)) &&
+        (*(u32 *)(*(char **)(obj + 0x112c) + 8) & ((u32)GAMEPAD_ACTION)) &&
         g_unk009619bc != -1 &&
         *(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) +
                  (i32)g_unk009619bc * 4) != 0 &&
@@ -783,7 +783,7 @@ void FUN_005d0400(char *obj) {
       return;
     }
     if (*(u8 *)(obj + 0x251) != 0x1a) {
-      if (*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728) {
+      if (*(u32 *)(*(char **)(obj + 0x112c) + 4) & GAMEPAD_JUMP) {
         if (*(f32 *)(obj + 0x998) < (f64)0.1f) {
           *(f32 *)(obj + 0x998) = 0.1f;
         }
@@ -822,7 +822,7 @@ void FUN_005d0400(char *obj) {
     i32 grab =
         (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x144) >> 0x12) &
         1;
-    i32 act = (*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728) &&
+    i32 act = (*(u32 *)(*(char **)(obj + 0x112c) + 4) & GAMEPAD_JUMP) &&
               g_unk0096049c != -1 && id == g_unk0096049c &&
               *(f32 *)(obj + 0x98c) > (f64)0.1f && *(f32 *)(obj + 0x6c) <= 0.0f;
     if (act && grab == 0 && *(char **)(obj + 0x1144) != 0 &&
@@ -836,7 +836,7 @@ void FUN_005d0400(char *obj) {
                        (*(u8 *)(*(char **)(obj + 0x1144) + 0x14) & 2))) {
       return;
     }
-    if (!((*(u32 *)(*(char **)(obj + 0x112c) + 8) & g_unk0095f728) ||
+    if (!((*(u32 *)(*(char **)(obj + 0x112c) + 8) & GAMEPAD_JUMP) ||
           act != 0)) {
       return;
     }
@@ -975,7 +975,7 @@ i32 FUN_005d0ab0(char *obj) {
       *(i16 *)(obj + 0x9d0) = g_unk00961a40;
     }
     if ((*(u8 *)(obj + 0x1fc) & 0x80) &&
-        !(*(u32 *)(*(char **)(obj + 0x112c) + 4) & g_unk0095f728) && !r) {
+        !(*(u32 *)(*(char **)(obj + 0x112c) + 4) & GAMEPAD_JUMP) && !r) {
       FUN_005cf890(obj, g_unk00960bcc, 1);
       GameAudio_PlaySfx(0x95, (nuvec_s *)(obj + 0x19c), r, r);
       return r + 1;
@@ -1090,7 +1090,7 @@ void Hint_SetComplete(i32 id);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void FUN_0063a5a0(Unk0063a5a0View *o, u8 v);
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00960488
 extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x00960498
@@ -1635,7 +1635,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
     }
     if (((action_pressed != 0 &&
           ((object->character_data->config->flags_148 >> 9) & 1) == 0) ||
-         ((object->pad->pressed & ((u32)g_unk0095f730)) != 0 &&
+         ((object->pad->pressed & ((u32)GAMEPAD_SPECIAL)) != 0 &&
           ((object->character_data->config->flags_148 >> 9) & 1) != 0 &&
           (object->flags_1418 & 0x400000) == 0)) &&
         object->velocity.y > -1.25f && (object->flags_1418 & 0x20000) == 0 &&

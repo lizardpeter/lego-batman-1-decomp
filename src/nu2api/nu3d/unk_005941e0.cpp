@@ -313,7 +313,7 @@ bool NuFmvStreamPCBink::TrackExists(u32 track) {
 void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
   if (PCDeviceHardwareVertexProcessingPC >= 4)
-    FUN_00595520((i32)g_d3dCoreGrab.device, (char *)&textures, all);
+    FUN_00595520((i32)d3dCore.device, (char *)&textures, all);
   else
     PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
   NudxFw_D3DEndCriticalSection();
@@ -478,7 +478,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
     BinkDoFrame(bink);
   }
   if (PCDeviceHardwareVertexProcessingPC >= 4)
-    FUN_00595a20(g_d3dCoreGrab.device, (char *)&textures, bink);
+    FUN_00595a20(d3dCore.device, (char *)&textures, bink);
   else
     BlitSM1Texture();
   if (BinkWait(bink))
@@ -510,8 +510,7 @@ bool NuFmvStreamPCBink::CreateTextures(bool all) {
       memset(&textures, 0, sizeof(textures));
     }
     BinkGetFrameBuffersInfo(bink, &textures.total_frames);
-    if (!FUN_00595670((Unk595670Dev *)g_d3dCoreGrab.device, (char *)&textures,
-                      all))
+    if (!FUN_00595670((Unk595670Dev *)d3dCore.device, (char *)&textures, all))
       BinkClose(bink);
     else
       BinkRegisterFrameBuffers(bink, &textures.total_frames);

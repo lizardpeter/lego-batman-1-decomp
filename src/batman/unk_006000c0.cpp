@@ -85,13 +85,13 @@ struct IDMPLAYER_s {
 struct GameObject_s;
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+extern i32 GAMEPAD_DUP;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+extern i32 GAMEPAD_DDOWN;
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
+extern i32 GAMEPAD_DLEFT;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
+extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x0095f778
 extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
@@ -121,15 +121,15 @@ void InteractiveDisplayManager::UpdateInputs() {
         f32 ay = NuFabs(y);
         if (ay < deadzone)
           y = 0.0f;
-        if (GamePad[i].bound_pad->digital_buttons & g_unk0095f740)
+        if (GamePad[i].bound_pad->digital_buttons & GAMEPAD_DUP)
           input_y = input_y + 1.0f;
-        else if (GamePad[i].bound_pad->digital_buttons & g_unk0095f744)
+        else if (GamePad[i].bound_pad->digital_buttons & GAMEPAD_DDOWN)
           input_y = input_y - 1.0f;
         else
           input_y = y + input_y;
-        if (GamePad[i].bound_pad->digital_buttons & g_unk0095f748)
+        if (GamePad[i].bound_pad->digital_buttons & GAMEPAD_DLEFT)
           input_x = input_x - 1.0f;
-        else if (GamePad[i].bound_pad->digital_buttons & g_unk0095f74c)
+        else if (GamePad[i].bound_pad->digital_buttons & GAMEPAD_DRIGHT)
           input_x = input_x + 1.0f;
         else
           input_x = input_x + x;

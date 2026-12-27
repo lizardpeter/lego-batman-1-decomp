@@ -3,6 +3,7 @@
 #include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/nucore/nuvuvec.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -1197,10 +1198,7 @@ extern i32 g_unk00acb6c0;
 extern i32 g_unk009c96e4;
 extern i32 g_unk00ab08d0;
 extern i32 g_unk00ab08f8;
-struct nuvec_s;
-nuvec_s g_unk00acb6f0;
-struct nuvec_s;
-nuvec_s g_unk00acb700;
+extern VuVec g_unk00acb6f0[2];
 extern u32 g_unk00943dd0[3];
 extern char *Player;
 struct JObj;
@@ -1288,13 +1286,13 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     }
     g_unk00acb6c0 = (Hub_CheckPlayerFlag((WORLDINFO_s *)world) != 0) + 1;
     p = Player ? Player + 0x5c : (char *)g_unk00943dd0;
-    ((u32 *)&g_unk00acb6f0)[0] = ((u32 *)p)[0];
-    ((u32 *)&g_unk00acb6f0)[1] = ((u32 *)p)[1];
-    ((u32 *)&g_unk00acb6f0)[2] = ((u32 *)p)[2];
+    ((u32 *)&g_unk00acb6f0[0])[0] = ((u32 *)p)[0];
+    ((u32 *)&g_unk00acb6f0[0])[1] = ((u32 *)p)[1];
+    ((u32 *)&g_unk00acb6f0[0])[2] = ((u32 *)p)[2];
     p = ((char *)g_ab3964) ? ((char *)g_ab3964) + 0x5c : (char *)g_unk00943dd0;
-    ((u32 *)&g_unk00acb700)[0] = ((u32 *)p)[0];
-    ((u32 *)&g_unk00acb700)[1] = ((u32 *)p)[1];
-    ((u32 *)&g_unk00acb700)[2] = ((u32 *)p)[2];
+    ((u32 *)&g_unk00acb6f0[1])[0] = ((u32 *)p)[0];
+    ((u32 *)&g_unk00acb6f0[1])[1] = ((u32 *)p)[1];
+    ((u32 *)&g_unk00acb6f0[1])[2] = ((u32 *)p)[2];
     g_unk009ccc34 = (i32)g_unk009ccc38;
     for (i32 i = 0; i < 3; i++) {
       g_unk009ccc94[i] = (i32)g_unk009ccc18[i];

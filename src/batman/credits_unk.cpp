@@ -4291,7 +4291,7 @@ void FUN_004ac000(void) {
             f32 icon_scale = 0.4f;
             if (((char *)Game_OptionsSave) != 0 &&
                 ((char *)Game_OptionsSave)[0xc] != 0) {
-              base_x = 1.3333334f / g_d3dCoreGrab.GetActiveAspect() * 0.1425f;
+              base_x = 1.3333334f / d3dCore.GetActiveAspect() * 0.1425f;
               icon_scale = 0.35f;
             }
             for (i32 i = 0; i < 2; i++) {
@@ -4512,7 +4512,7 @@ u32 g_unk00940ee4 = 1;
 // GLOBAL: LEGOBATMAN 0x0093e824
 f32 g_unk0093e824 = 5.76f;
 // GLOBAL: LEGOBATMAN 0x009c8fe8
-f32 g_unk009c8fe8;
+f32 g_unk009c8fe8 = g_unk0093e824 * 3.0;
 // GLOBAL: LEGOBATMAN 0x00ad435c
 extern NULISTHDR global_aiscripts;
 

@@ -19,6 +19,7 @@
 #include "baseeditor.h"
 #include "edclassinterface.h"
 #include "edref_unk.h"
+#include "leveleditor.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h/
 // numtx_inline_unk.h).
@@ -1297,49 +1298,6 @@ void EdDrawPolyArrow(NUVEC *from, NUVEC *to, i32 segments, i32 colour,
   }
 }
 
-// theClassEditor (0x009a92e0) broadcasts; 0x796910 / 0x796960 are saga's
-// PreLoadInitialisation / PostLoadInitialisation (call sites in the multi-load
-// pair). from saga-pc editor/edlevelall.cpp
-class LevelEditor : public BaseThing {
-public:
-  virtual void ProcessEvenWhenPaused(ThingProcessData *data);
-  virtual void Display(ThingRenderData *data);
-  u32 unk10[6];
-  i32 editor_buffer_from_front; // 0x28
-  u32 unk2c;
-  i32 reset_pending; // 0x30 (scene count)
-  struct Scene {
-    char name[0xa0];
-    void *scene;    // 0xa0
-    i32 active : 1; // 0xa4
-    i32 editable : 1;
-    i32 flag2 : 1;
-    i32 flag3 : 1;
-  } scenes[32]; // 0x34, stride 0xa8
-  u32 unk1534[4];
-  char save_filename[0x80];   // 0x1544
-  char editor_filename[0x80]; // 0x15c4
-  u32 unk1644;
-  i32 multi_load_active; // 0x1648
-  u8 current_led_file;   // 0x164c
-  u8 unk164d[3];
-  VARIPTR editor_buffer_cursor; // 0x1650
-  VARIPTR editor_buffer_begin;  // 0x1654
-  VARIPTR editor_buffer_end;    // 0x1658
-
-  void BeginMultiLoad(VARIPTR *buffer, VARIPTR *buffer_end);
-  void EndMultiLoad(VARIPTR *buffer, VARIPTR *buffer_end);
-  void SetSaveFilename(char *name);
-  void *FindScene(char *name);
-  i32 FindSceneId(char *name);
-  i32 IsSceneActive(void *scene);
-  i32 IsEditable(i32 index);
-  Scene *GetScene(u32 index);
-  void *GetSceneHandle(u32 index);
-  void SetSceneFlag3(u32 index, i32 value);
-  i32 GetSceneFlag3(i32 index);
-};
-
 // GLOBAL: LEGOBATMAN 0x009a9228
 char *EdLevelFileExtension = ".led";
 // GLOBAL: LEGOBATMAN 0x009a92e0
@@ -1349,12 +1307,12 @@ void LevelEditor::BeginMultiLoad(VARIPTR *buffer, VARIPTR *buffer_end) {
   MemoryBuffer source;
   MemoryBuffer scratch;
   source.Set(buffer, buffer_end);
-  if (editor_buffer_from_front == 0) {
-    editor_buffer_end = *buffer_end;
-    editor_buffer_begin.addr = buffer_end->addr - 0x40000;
+  if (buffer_from_front == 0) {
+    this->buffer_end = *buffer_end;
+    this->buffer_begin.addr = buffer_end->addr - 0x40000;
   }
-  editor_buffer_cursor = editor_buffer_begin;
-  scratch.Set(&editor_buffer_cursor, &editor_buffer_end);
+  buffer_cursor = buffer_begin;
+  scratch.Set(&buffer_cursor, &this->buffer_end);
   multi_load_active = 1;
   theClassEditor.PreLoadInitialisation(&source, &scratch);
 }
@@ -1364,12 +1322,12 @@ void LevelEditor::EndMultiLoad(VARIPTR *buffer, VARIPTR *buffer_end) {
   MemoryBuffer source;
   MemoryBuffer scratch;
   source.Set(buffer, buffer_end);
-  if (editor_buffer_from_front == 0) {
-    editor_buffer_end = *buffer_end;
-    editor_buffer_begin.addr = buffer_end->addr - 0x40000;
+  if (buffer_from_front == 0) {
+    this->buffer_end = *buffer_end;
+    this->buffer_begin.addr = buffer_end->addr - 0x40000;
   }
-  editor_buffer_cursor = editor_buffer_begin;
-  scratch.Set(&editor_buffer_cursor, &editor_buffer_end);
+  buffer_cursor = buffer_begin;
+  scratch.Set(&buffer_cursor, &this->buffer_end);
   theClassEditor.PostLoadInitialisation(&source, &scratch);
   multi_load_active = 0;
   current_led_file = 0xff;
@@ -1416,7 +1374,7 @@ i32 LevelEditor::FindSceneId(char *name) {
 
 // FUNCTION: LEGOBATMAN 0x00798bb0
 void *LevelEditor::FindScene(char *name) {
-  for (i32 i = 0; i < reset_pending; i++) {
+  for (i32 i = 0; i < scene_count; i++) {
     if (NuStrICmp(name, scenes[i].name) == 0) {
       return scenes[i].scene;
     }
@@ -1443,7 +1401,7 @@ LevelEditor::Scene *LevelEditor::GetScene(u32 index) {
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00798c40
 i32 LevelEditor::IsSceneActive(void *scene) {
-  for (i32 i = 0; i < reset_pending; i++) {
+  for (i32 i = 0; i < scene_count; i++) {
     if (scene == scenes[i].scene) {
       return scenes[i].active;
     }

@@ -34,7 +34,7 @@ void PcDestroyPlatform(void) {
   g_nuConsole.FUN_0052e540();
   nu_keyboard_owner.Release();
   FUN_00528eb0(0);
-  g_d3dCoreGrab.FUN_0052c160();
+  d3dCore.FUN_0052c160();
 }
 
 struct Unk529c90Obj {
@@ -61,7 +61,7 @@ void FUN_006f6d20();
 
 // FUNCTION: LEGOBATMAN 0x00529c90
 void FUN_00529c90(int mode) {
-  g_d3dCoreGrab.FUN_0052d030();
+  d3dCore.FUN_0052d030();
   if (mode != 0) {
     FUN_006ff9c0();
   }

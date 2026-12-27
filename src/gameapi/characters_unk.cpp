@@ -1,6 +1,7 @@
 // gameapi/characters_unk.cpp: placed by tools/new.py; file name unproven.
 
 #include "characters_unk_api.h"
+#include "customiser.h"
 
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -837,7 +838,6 @@ struct CharPlayerView {
   i16 a;
   i16 b;
 };
-extern CharPlayerView *g_unk00acad34;
 
 // FUNCTION: LEGOBATMAN 0x00620410
 void CharacterBitsAlloc(u32 *cursor) {
@@ -854,7 +854,7 @@ char *FUN_00620440(u32 mask) {
     i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
     if (Collection_Got(id) &&
         (((GCDATA_s *)GCDataList)[id].abilities & mask) == mask) {
-      CharPlayerView *p = g_unk00acad34;
+      CharPlayerView *p = ((CharPlayerView *)g_customiserInternal.data);
       if (p == NULL || (id != p->a && id != p->b))
         return ((CharSysView *)apicharsys)->chars + i * 0x6c;
     }
@@ -876,8 +876,9 @@ i32 FUN_006204d0(u32 mask, u8 *list, i32 flag) {
       continue;
     if (flag != 0 && FUN_00620440(mask) != NULL)
       continue;
-    if (g_unk00acad34 != NULL &&
-        (i == g_unk00acad34->a || i == g_unk00acad34->b))
+    if (((CharPlayerView *)g_customiserInternal.data) != NULL &&
+        (i == ((CharPlayerView *)g_customiserInternal.data)->a ||
+         i == ((CharPlayerView *)g_customiserInternal.data)->b))
       continue;
     if ((void *)c->move_fn == (void *)Move_DEFAULT)
       continue;
@@ -904,7 +905,7 @@ i32 FUN_00620640(u32 mask, i32 want) {
   GCDATA *g = ((GCDATA_s *)GCDataList);
   for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
     CharPlayerView *value4;
-    value4 = g_unk00acad34;
+    value4 = ((CharPlayerView *)g_customiserInternal.data);
     if (value4 != NULL && (i == value4->a || i == value4->b))
       continue;
     if ((void *)c->move_fn == (void *)Move_DEFAULT)

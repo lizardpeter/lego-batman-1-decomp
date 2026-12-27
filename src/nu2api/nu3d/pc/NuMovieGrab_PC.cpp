@@ -11,6 +11,7 @@
 
 #include "../../../batman/cnuconsole_unk_api.h"
 #include "../../../batman/pc/d3dCore.h"
+#include "../../../batman/pcsettings.h"
 #include "../../nucore/numem_unk_api.h"
 #include "../../nucore/nupad_gen_api.h"
 #include "../../nucore/pc/nufile_pc_api.h"
@@ -693,7 +694,7 @@ extern "C" void NuScreenDump(void) {
 
 // FUNCTION: LEGOBATMAN 0x006ea240
 i32 NuMovieGrabAttachFrameBuffer(numoviegrabinfo_s *info) {
-  D3DDISPLAYMODE mode = g_d3dCoreGrab.modes[g_d3dCoreGrab.current_mode];
+  D3DDISPLAYMODE mode = d3dCore.modes[d3dCore.current_mode];
   info->width = mode.Width;
   info->height = mode.Height;
   info->buffer =
@@ -717,8 +718,8 @@ i32 NuMovieGrabGetFrame(numoviegrabinfo_s *info) {
   i32 width = info->width;
   i32 height = info->height;
   u8 *bitmap = 0;
-  i32 size = g_d3dCoreGrab.SaveBackBufferAsBMPInMemory(width, height,
-                                                       (void **)&bitmap);
+  i32 size =
+      d3dCore.SaveBackBufferAsBMPInMemory(width, height, (void **)&bitmap);
   if (size == *(i32 *)(bitmap + 2)) {
     u8 *pixels = bitmap + 0x36;
     if (info->bpp == 4) {
@@ -801,7 +802,7 @@ void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
         return;
       }
     } else {
-      g_d3dCoreGrab.FUN_0052b0e0(mode == 2);
+      d3dCore.FUN_0052b0e0(mode == 2);
     }
   }
 }
@@ -815,12 +816,12 @@ void FUN_006ea4b0(nueffecttex_s *obj) {
   case 2:
     if (obj != 0)
       obj->f30 = g_unkadf68c;
-    g_d3dCoreGrab.FUN_0052d240(obj);
+    d3dCore.FUN_0052d240(obj);
     return;
   case 3:
     if (obj != 0)
       obj->f30 = g_unkadf68c;
-    g_d3dCoreGrab.FUN_0052d320(obj);
+    d3dCore.FUN_0052d320(obj);
     return;
   case 4:
     Unk_006e40d0(obj);
@@ -846,7 +847,7 @@ void FUN_006ea520(i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea560
-void FUN_006ea560(char flag) { g_d3dCoreGrab.FUN_0052bb00(flag, flag, 0); }
+void FUN_006ea560(char flag) { d3dCore.FUN_0052bb00(flag, flag, 0); }
 
 // FUNCTION: LEGOBATMAN 0x006ea580
 void Unk_006ea580(i32 *width, i32 *height) {
@@ -878,7 +879,7 @@ void FUN_006ea5f0(void) {
 void Unk_006ea610(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ea620
-void FUN_006ea620(void) { g_d3dCoreGrab.FUN_0052b1c0(); }
+void FUN_006ea620(void) { d3dCore.FUN_0052b1c0(); }
 
 // FUNCTION: LEGOBATMAN 0x006ea630
 void Unk_006ea630(void) {}
@@ -961,18 +962,18 @@ void MovieGrab_CreateQuadVB() {
     v[0].z = 0.5f;
     v[0].rhw = 1.0f;
     v[0].color = 0x80000000;
-    v[1].x = (f32)g_d3dCoreGrab.pp.BackBufferWidth;
+    v[1].x = (f32)d3dCore.pp.BackBufferWidth;
     v[1].y = 0.0f;
     v[1].z = 0.5f;
     v[1].rhw = 1.0f;
     v[1].color = 0x80000000;
-    v[2].x = (f32)g_d3dCoreGrab.pp.BackBufferWidth;
-    v[2].y = (f32)g_d3dCoreGrab.pp.BackBufferHeight;
+    v[2].x = (f32)d3dCore.pp.BackBufferWidth;
+    v[2].y = (f32)d3dCore.pp.BackBufferHeight;
     v[2].z = 0.5f;
     v[2].rhw = 1.0f;
     v[2].color = 0x80000000;
     v[3].x = 0.0f;
-    v[3].y = (f32)g_d3dCoreGrab.pp.BackBufferHeight;
+    v[3].y = (f32)d3dCore.pp.BackBufferHeight;
     v[3].z = 0.5f;
     v[3].rhw = 1.0f;
     v[3].color = 0x80000000;
@@ -1010,7 +1011,7 @@ void MovieGrab_SetupQuadState() {
   PCDeviceSetRenderState(0xab, 1);
   PCDeviceSetRenderState(0x13, 8);
   PCDeviceSetRenderState(0x14, 7);
-  PCDeviceSetVertexDeclaration(g_d3dCoreGrab.screen_uv_declaration);
+  PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
   PCDeviceSetStreamSource(0, ((void *)g_unk029dcc30_vb), 0, 0x1c);
   PCDeviceDrawPrimitive(6, 0, 2);
 }
@@ -1024,14 +1025,13 @@ void FUN_006ea930() {
   }
 }
 
-extern i32 g_shadowMethod;
 extern "C" void PCDeviceSetWorldIdentity(void);
-extern u8 g_shadowsEnabled;
 extern void *g_unk029dcc40;
 
 // FUNCTION: LEGOBATMAN 0x006ea9b0
 void FUN_006ea9b0() {
-  if (!g_shadowsEnabled || g_shadowMethod != 1 || !PCShadowPacketCount) {
+  if (!g_PCSettings.shadows_enabled || g_PCSettings.shadow_method != 1 ||
+      !PCShadowPacketCount) {
     PCShadowPacketCount = 0;
     g_unk029f4634 = 0;
     g_unk029f463c = 0;
@@ -1050,7 +1050,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x1b, 1);
   PCDeviceSetRenderState(0x13, 1);
   PCDeviceSetRenderState(0x14, 2);
-  g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
+  d3dCore.FUN_0052bb00(1, 1, 0);
   PCDeviceSetRenderState(0x34, 1);
   PCDeviceSetRenderState(0xb9, 0);
   PCDeviceSetRenderState(0x38, 8);
@@ -1067,7 +1067,7 @@ void FUN_006ea9b0() {
   PCDeviceSetRenderState(0x36, 5);
   FUN_006ea930();
   PCDeviceSetRenderState(0x1b, 0);
-  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+  d3dCore.FUN_0052bb00(0, 0, 0);
   MovieGrab_SetupQuadState();
   PCDeviceSetRenderState(7, 1);
   PCDeviceSetRenderState(0x34, 0);
@@ -1170,12 +1170,11 @@ struct Unk6eac90Obj {
   Unk6eac90Group *groups;
   u8 disabled;
 };
-extern i32 g_shadowMethod;
 i32 g_unk009a727c = 1;
 
 // FUNCTION: LEGOBATMAN 0x006eac90
 void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
-  if (g_shadowsEnabled != 0 && g_shadowMethod == 1) {
+  if (g_PCSettings.shadows_enabled != 0 && g_PCSettings.shadow_method == 1) {
     Unk6eac90Group *g = obj->groups;
     if (g != NULL && obj->disabled == 0 && g->joint != 0xff) {
       do {

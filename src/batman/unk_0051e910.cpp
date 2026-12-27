@@ -22,6 +22,7 @@
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "pc/d3dCore.h"
+#include "pcsettings.h"
 
 // The C++ overload <wchar.h> defines inline.
 // SYNTHETIC: LEGOBATMAN 0x0051c690 wcsstr
@@ -205,7 +206,6 @@ extern "C" void *memset(void *p, int v, u32 n);
 extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, int a,
                                     const char *mode);
 extern char g_unk00851479[];
-extern u8 g_unk0094c048;
 
 // FUNCTION: LEGOBATMAN 0x0051cb80
 void InputRemapClass::UpdateLocalMapping(KNOWNJOYPADMAPPINGS *) {}
@@ -215,7 +215,7 @@ void InputRemapClass::LoadKnownMappings(void *dest, const char *path) {
   char name[0x400];
   int magic;
   int version = 0;
-  if (g_unk0094c048 == 0) {
+  if (g_PCSettings.f408 == 0) {
     NuStrCpy(name, path);
     NuStrCat(name, "Mappings.dat");
     memset(dest, 0, 0x2700);
@@ -3060,13 +3060,12 @@ extern i32 g_unk0094d3a8;
 extern i32 g_unk0094d3ac;
 extern "C" int sprintf(char *, const char *, ...);
 
-extern u8 g_unk0094c048;
 u8 g_unk009cff50;
 
 // FUNCTION: LEGOBATMAN 0x00522be0
 void InputRemapClass::SaveKnownMappings(KNOWNJOYPADMAPPINGS *records, i32 count,
                                         char *directory) {
-  if (!g_unk0094c048) {
+  if (!g_PCSettings.f408) {
     char path[1024];
     i32 i;
     NuStrCpy(path, directory);
@@ -4265,97 +4264,6 @@ typedef struct nufpar_s NUFPAR;
 // (NuFParGetInt, NuFParGetOptionalInt, NuFParGetIntRDP).
 i32 NuFParGetIntRDP(NUFPAR *parser);
 
-// Settings the xRead* keyword parsers fill. The base is inferred: FileVersion
-// is read first and the rest follow from +0x40c.
-struct PCSettingsManager {
-  i32 file_version; // 0x0
-  u8 pad4[0x40c - 0x4];
-  i32 screen_width;        // 0x40c
-  i32 screen_height;       // 0x410
-  i32 window_width;        // 0x414
-  i32 window_height;       // 0x418
-  i32 window_left;         // 0x41c
-  i32 window_top;          // 0x420
-  i32 screen_refresh_rate; // 0x424
-  bool vertical_sync;      // 0x428
-  u8 pad429[0x42c - 0x429];
-  i32 fsaa;                      // 0x42c
-  i32 widescreen;                // 0x430
-  i32 texture_quality;           // 0x434
-  bool force_multithreaded_d3_d; // 0x438
-  bool ignore_vendor_presets;    // 0x439
-  u8 pad43a[0x440 - 0x43a];
-  i32 sfxvolume;      // 0x440
-  i32 music_volume;   // 0x444
-  i32 master_volume;  // 0x448
-  bool music_enabled; // 0x44c
-  u8 pad44d[0x450 - 0x44d];
-  i32 mouse_sensitivity; // 0x450
-  bool invert_y;         // 0x454
-  bool vibration;        // 0x455
-  u8 pad456[0x457 - 0x456];
-  bool bloom_enabled; // 0x457
-  u8 pad458[0x45a - 0x458];
-  bool dof_enabled; // 0x45a
-  u8 pad45b[0x460 - 0x45b];
-  i32 desired_shadow_method; // 0x460
-  bool shadows_enabled;      // 0x464
-  u8 pad465[0x46c - 0x465];
-  i32 desired_dynamic_light_quality; // 0x46c
-  u8 pad470[0x472 - 0x470];
-  bool speed_blur_enabled; // 0x472
-  u8 pad473[0x474 - 0x473];
-  bool process_colour_enabled; // 0x474
-  u8 pad475[0x476 - 0x475];
-  bool edge_aaenabled; // 0x476
-  u8 pad477[0x478 - 0x477];
-  bool ssaoenabled; // 0x478
-  u8 pad479[0x47a - 0x479];
-  bool allow_vendor_extensions; // 0x47a
-  bool use_hires;               // 0x47b
-  bool use_hires_pending;       // 0x47c
-  u8 pad47d[0x480 - 0x47d];
-  i32 force_shader_model; // 0x480
-
-  static void xReadFileVersion(NUFPAR *parser);
-  static void xReadScreenWidth(NUFPAR *parser);
-  static void xReadScreenHeight(NUFPAR *parser);
-  static void xReadWindowWidth(NUFPAR *parser);
-  static void xReadWindowHeight(NUFPAR *parser);
-  static void xReadWindowLeft(NUFPAR *parser);
-  static void xReadWindowTop(NUFPAR *parser);
-  static void xReadScreenRefreshRate(NUFPAR *parser);
-  static void xReadVerticalSync(NUFPAR *parser);
-  static void xReadFSAA(NUFPAR *parser);
-  static void xReadWidescreen(NUFPAR *parser);
-  static void xReadTextureQuality(NUFPAR *parser);
-  static void xReadForceMultithreadedD3D(NUFPAR *parser);
-  static void xReadIgnoreVendorPresets(NUFPAR *parser);
-  static void xReadSFXVolume(NUFPAR *parser);
-  static void xReadMusicVolume(NUFPAR *parser);
-  static void xReadMasterVolume(NUFPAR *parser);
-  static void xReadMusicEnabled(NUFPAR *parser);
-  static void xReadMouseSensitivity(NUFPAR *parser);
-  static void xReadInvertY(NUFPAR *parser);
-  static void xReadVibration(NUFPAR *parser);
-  static void xReadBloomEnabled(NUFPAR *parser);
-  static void xReadDofEnabled(NUFPAR *parser);
-  static void xReadDesiredShadowMethod(NUFPAR *parser);
-  static void xReadShadowsEnabled(NUFPAR *parser);
-  static void xReadDesiredDynamicLightQuality(NUFPAR *parser);
-  static void xReadSpeedBlurEnabled(NUFPAR *parser);
-  static void xReadProcessColourEnabled(NUFPAR *parser);
-  static void xReadEdgeAAEnabled(NUFPAR *parser);
-  static void xReadSSAOEnabled(NUFPAR *parser);
-  static void xReadAllowVendorExtensions(NUFPAR *parser);
-  static void xReadUseHires(NUFPAR *parser);
-  static void xReadUseHiresPending(NUFPAR *parser);
-  static void xReadForceShaderModel(NUFPAR *parser);
-};
-
-// GLOBAL: LEGOBATMAN 0x0094bc40
-extern PCSettingsManager g_PCSettings;
-
 // GLOBAL: LEGOBATMAN 0x009d0300
 char g_pcInputName[128];
 // FUNCTION: LEGOBATMAN 0x00523740
@@ -4732,91 +4640,6 @@ extern "C" void PcInputLoadPlayerConfigs(i32 player) {
   }
 }
 
-struct PCSettingsView {
-  char pad0[0x456];
-  bool flag456;
-  char pad457;
-  bool flag458;
-  void SetFlag(bool v);
-};
-
-struct PcSettings {
-  i32 f0;           // 0x0
-  char path[0x400]; // 0x4
-  union {
-    const char *p404; // 0x404
-    void *p404_404;   // 0x404
-  };
-  u8 f408; // 0x408
-  u8 pad409[0x40c - 0x409];
-  i32 f40c; // 0x40c
-  i32 f410; // 0x410
-  i32 f414; // 0x414
-  i32 f418; // 0x418
-  i32 f41c; // 0x41c
-  i32 f420; // 0x420
-  i32 f424; // 0x424
-  u8 f428;  // 0x428
-  u8 pad429[0x42c - 0x429];
-  i32 f42c; // 0x42c
-  i32 f430; // 0x430
-  i32 f434; // 0x434
-  u8 f438;  // 0x438
-  u8 f439;  // 0x439
-  u8 pad43a[0x43c - 0x43a];
-  i32 f43c; // 0x43c
-  i32 f440; // 0x440
-  i32 f444; // 0x444
-  i32 f448; // 0x448
-  u8 f44c;  // 0x44c
-  u8 pad44d[0x450 - 0x44d];
-  i32 f450; // 0x450
-  u8 f454;  // 0x454
-  u8 f455;  // 0x455
-  u8 f456;  // 0x456
-  u8 f457;  // 0x457
-  u8 f458;  // 0x458
-  u8 f459;  // 0x459
-  u8 f45a;  // 0x45a
-  u8 pad45b[0x45c - 0x45b];
-  i32 f45c; // 0x45c
-  i32 f460; // 0x460
-  u8 f464;  // 0x464
-  u8 pad465[0x468 - 0x465];
-  i32 f468; // 0x468
-  i32 f46c; // 0x46c
-  u8 f470;  // 0x470
-  u8 f471;  // 0x471
-  u8 f472;  // 0x472
-  u8 f473;  // 0x473
-  u8 f474;  // 0x474
-  u8 f475;  // 0x475
-  u8 f476;  // 0x476
-  u8 f477;  // 0x477
-  u8 f478;  // 0x478
-  u8 f479;  // 0x479
-  u8 f47a;  // 0x47a
-  u8 f47b;  // 0x47b
-  u8 f47c;  // 0x47c
-  u8 f47d;  // 0x47d
-  u8 f47e;  // 0x47e
-  u8 pad47f[0x480 - 0x47f];
-  i32 f480; // 0x480
-  i32 f484; // 0x484
-  u8 f488;  // 0x488
-  u8 pad489[0x48c - 0x489];
-  i32 f48c; // 0x48c
-  u8 f490;  // 0x490
-  u8 pad491[0x494 - 0x491];
-  void SetV(i32 v);
-  void Validate();
-  void FUN_00524140();
-  void FUN_00524330();
-  void FUN_00524df0();
-  PcSettings();
-  void FUN_00524d80(void *a, bool b, u8 c);
-};
-extern i32 pc_aspect_mode;
 extern i32 g_unk00adf658;
 
 struct Unk_00524100_s {
@@ -4852,19 +4675,19 @@ u8 Unk_00524120_s::Get(i32 mode) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005246d0
-void PcSettings::SetV(i32 v) {
-  f430 = v;
-  i32 t = pc_aspect_mode;
+void PCSettingsManager::SetWidescreen(i32 v) {
+  widescreen = v;
+  i32 t = g_PCSettings.widescreen;
   if (t == 3)
-    t = g_d3dCoreGrab.nominal_aspect2;
+    t = d3dCore.nominal_aspect2;
   g_unk00adf658 = t;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524700
-void PCSettingsView::SetFlag(bool v) {
-  flag456 = v;
+void PCSettingsManager::SetBloomSupported(bool v) {
+  bloom_supported = v;
   if (!v)
-    flag458 = v;
+    f458 = v;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524720
@@ -4929,7 +4752,7 @@ void PCSettingsManager::xReadTextureQuality(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x005248a0
 void PCSettingsManager::xReadForceMultithreadedD3D(NUFPAR *parser) {
-  g_PCSettings.force_multithreaded_d3_d = NuFParGetIntRDP(parser) > 0;
+  g_PCSettings.force_multithreaded_d3d = NuFParGetIntRDP(parser) > 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x005248c0
@@ -4939,7 +4762,7 @@ void PCSettingsManager::xReadIgnoreVendorPresets(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x005248e0
 void PCSettingsManager::xReadSFXVolume(NUFPAR *parser) {
-  g_PCSettings.sfxvolume = NuFParGetIntRDP(parser);
+  g_PCSettings.sfx_volume = NuFParGetIntRDP(parser);
 }
 
 // FUNCTION: LEGOBATMAN 0x00524900
@@ -5009,12 +4832,12 @@ void PCSettingsManager::xReadProcessColourEnabled(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x00524aa0
 void PCSettingsManager::xReadEdgeAAEnabled(NUFPAR *parser) {
-  g_PCSettings.edge_aaenabled = NuFParGetIntRDP(parser) > 0;
+  g_PCSettings.edge_aa_enabled = NuFParGetIntRDP(parser) > 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524ac0
 void PCSettingsManager::xReadSSAOEnabled(NUFPAR *parser) {
-  g_PCSettings.ssaoenabled = NuFParGetIntRDP(parser) > 0;
+  g_PCSettings.ssao_enabled = NuFParGetIntRDP(parser) > 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524ae0
@@ -5046,86 +4869,86 @@ void Unk_InlineUser_pcsettingsmanager_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-extern u8 g_unk0094c0bb;
-
 // FUNCTION: LEGOBATMAN 0x00524b70
-void PcSettings::Validate() {
-  if (f40c <= 0)
-    f40c = g_d3dCoreGrab.desktop_mode.Width;
-  if (f410 <= 0)
-    f410 = g_d3dCoreGrab.desktop_mode.Height;
-  if (f414 <= 0)
-    f414 = f40c;
-  if (f418 <= 0)
-    f418 = f410;
-  if (f424 < 0)
-    f424 = g_d3dCoreGrab.desktop_mode.RefreshRate;
-  if (f42c < 0 || f42c >= 5)
-    f42c = 0;
-  if (f430 < 0 || f430 > 3)
-    f430 = 3;
-  if (f434 < 0 || f434 >= 2)
-    f434 = 1;
-  if (f440 < 0 || f440 > 10)
-    f440 = 10;
-  if (f444 < 0 || f444 > 10)
-    f444 = 10;
-  if (f448 < 0 || f448 > 10)
-    f448 = 10;
-  if (f45c < 0 || f45c >= 3)
-    f45c = 2;
-  if (f460 < 0 || f460 >= 3)
-    f460 = 2;
-  if (f468 < 0 || f468 >= 3)
-    f468 = 2;
-  if (f46c < 0 || f46c >= 3)
-    f46c = 2;
-  if (f480 < 0 || f480 > 3)
-    f480 = 0;
+void PCSettingsManager::ValidateSettings() {
+  if (screen_width <= 0)
+    screen_width = d3dCore.desktop_mode.Width;
+  if (screen_height <= 0)
+    screen_height = d3dCore.desktop_mode.Height;
+  if (window_width <= 0)
+    window_width = screen_width;
+  if (window_height <= 0)
+    window_height = screen_height;
+  if (screen_refresh_rate < 0)
+    screen_refresh_rate = d3dCore.desktop_mode.RefreshRate;
+  if (fsaa < 0 || fsaa >= 5)
+    fsaa = 0;
+  if (widescreen < 0 || widescreen > 3)
+    widescreen = 3;
+  if (texture_quality < 0 || texture_quality >= 2)
+    texture_quality = 1;
+  if (sfx_volume < 0 || sfx_volume > 10)
+    sfx_volume = 10;
+  if (music_volume < 0 || music_volume > 10)
+    music_volume = 10;
+  if (master_volume < 0 || master_volume > 10)
+    master_volume = 10;
+  if (shadow_method < 0 || shadow_method >= 3)
+    shadow_method = 2;
+  if (desired_shadow_method < 0 || desired_shadow_method >= 3)
+    desired_shadow_method = 2;
+  if (dynamic_light_quality < 0 || dynamic_light_quality >= 3)
+    dynamic_light_quality = 2;
+  if (desired_dynamic_light_quality < 0 || desired_dynamic_light_quality >= 3)
+    desired_dynamic_light_quality = 2;
+  if (force_shader_model < 0 || force_shader_model > 3)
+    force_shader_model = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524ce0
-void FUN_00524ce0(void) { ((PcSettings *)&g_PCSettings)->FUN_00524330(); }
+void FUN_00524ce0(void) { g_PCSettings.Save(); }
 
 // FUNCTION: LEGOBATMAN 0x00524cf0
-extern "C" i32 PCSettingsUseHires(void) { return g_unk0094c0bb != 0; }
+extern "C" i32 PCSettingsUseHires(void) { return g_PCSettings.use_hires != 0; }
 
 #include <string.h>
 
 void PcCreateUserFolder(char *path);
 
 // FUNCTION: LEGOBATMAN 0x00524d00
-PcSettings::PcSettings() {
-  f0 = -1;
+PCSettingsManager::PCSettingsManager() {
+  file_version = -1;
   f43c = 1;
   f408 = 0;
-  f475 = 0;
-  f477 = 0;
-  f479 = 0;
+  edge_aa_supported = 0;
+  ssao_supported = 0;
+  vendor_extensions_supported = 0;
   f488 = 0;
   f48c = 0;
   f490 = 0;
-  f456 = 1;
+  bloom_supported = 1;
   f458 = 1;
-  f459 = 1;
+  dof_supported = 1;
   f470 = 1;
-  f471 = 1;
-  f473 = 1;
+  speed_blur_supported = 1;
+  process_colour_supported = 1;
   f47d = 1;
   f484 = 0x5a;
-  FUN_00524140();
+  ApplyDefaults();
 }
 
+PCSettingsManager g_PCSettings;
+
 // FUNCTION: LEGOBATMAN 0x00524d80
-void PcSettings::FUN_00524d80(void *a, bool b, u8 c) {
+void PCSettingsManager::Initialise(char *a, bool b, bool c) {
   f408 = c;
   if (!c) {
     PcCreateUserFolder(path);
     strcat(path, "pcconfig.txt");
   }
-  p404_404 = a;
+  registry_key = a;
   f47e = b;
-  FUN_00524140();
+  ApplyDefaults();
 }
 
 #include "../nu2api/nucore/nustring.h"
@@ -5139,7 +4962,7 @@ i32 g_unk0094bb90 = 2; // config file version
 
 // Writes the settings back to the config file (and the Hires registry value).
 // FUNCTION: LEGOBATMAN 0x00524330
-void PcSettings::FUN_00524330() {
+void PCSettingsManager::Save() {
   char buf[0x100];
   HKEY key;
   i32 value;
@@ -5150,44 +4973,45 @@ void PcSettings::FUN_00524330() {
   if (fp == 0)
     return;
   fprintf(fp, "FileVersion                 %d\n", g_unk0094bb90);
-  fprintf(fp, "ScreenWidth                 %d\n", f40c);
-  fprintf(fp, "ScreenHeight                %d\n", f410);
-  fprintf(fp, "WindowWidth                 %d\n", f414);
-  fprintf(fp, "WindowHeight                %d\n", f418);
-  fprintf(fp, "WindowLeft                  %d\n", f41c);
-  fprintf(fp, "WindowTop                   %d\n", f420);
-  fprintf(fp, "ScreenRefreshRate           %d\n", f424);
-  fprintf(fp, "VerticalSync                %d\n", f428);
-  fprintf(fp, "FSAA                        %d\n", f42c);
-  fprintf(fp, "Widescreen                  %d\n", f430);
-  fprintf(fp, "TextureQuality              %d\n", f434);
-  fprintf(fp, "ForceMultithreadedD3D       %d\n", f438);
-  fprintf(fp, "IgnoreVendorPresets         %d\n", f439);
-  fprintf(fp, "SFXVolume                   %d\n", f440);
-  fprintf(fp, "MusicVolume                 %d\n", f444);
-  fprintf(fp, "MasterVolume                %d\n", f448);
-  fprintf(fp, "MusicEnabled                %d\n", f44c != 0);
-  fprintf(fp, "MouseSensitivity            %d\n", f450);
-  fprintf(fp, "InvertY                     %d\n", f454);
-  fprintf(fp, "Vibration                   %d\n", f455);
-  fprintf(fp, "BloomEnabled                %d\n", f457 != 0);
-  fprintf(fp, "DofEnabled                  %d\n", f45a != 0);
-  fprintf(fp, "DesiredShadowMethod         %d\n", f460);
-  fprintf(fp, "ShadowsEnabled              %d\n", f464 != 0);
-  fprintf(fp, "DesiredDynamicLightQuality  %d\n", f46c);
-  fprintf(fp, "SpeedBlurEnabled            %d\n", f472 != 0);
-  fprintf(fp, "ProcessColourEnabled        %d\n", f474 != 0);
-  fprintf(fp, "EdgeAAEnabled               %d\n", f476 != 0);
-  fprintf(fp, "SSAOEnabled                 %d\n", f478 != 0);
-  fprintf(fp, "AllowVendorExtensions       %d\n", f47a != 0);
-  fprintf(fp, "UseHires                    %d\n", f47b != 0);
-  fprintf(fp, "UseHiresPending             %d\n", f47c != 0);
-  fprintf(fp, "ForceShaderModel            %d\n", f480);
-  if (p404 != 0 && f47e != 0) {
+  fprintf(fp, "ScreenWidth                 %d\n", screen_width);
+  fprintf(fp, "ScreenHeight                %d\n", screen_height);
+  fprintf(fp, "WindowWidth                 %d\n", window_width);
+  fprintf(fp, "WindowHeight                %d\n", window_height);
+  fprintf(fp, "WindowLeft                  %d\n", window_left);
+  fprintf(fp, "WindowTop                   %d\n", window_top);
+  fprintf(fp, "ScreenRefreshRate           %d\n", screen_refresh_rate);
+  fprintf(fp, "VerticalSync                %d\n", vertical_sync);
+  fprintf(fp, "FSAA                        %d\n", fsaa);
+  fprintf(fp, "Widescreen                  %d\n", widescreen);
+  fprintf(fp, "TextureQuality              %d\n", texture_quality);
+  fprintf(fp, "ForceMultithreadedD3D       %d\n", force_multithreaded_d3d);
+  fprintf(fp, "IgnoreVendorPresets         %d\n", ignore_vendor_presets);
+  fprintf(fp, "SFXVolume                   %d\n", sfx_volume);
+  fprintf(fp, "MusicVolume                 %d\n", music_volume);
+  fprintf(fp, "MasterVolume                %d\n", master_volume);
+  fprintf(fp, "MusicEnabled                %d\n", music_enabled != 0);
+  fprintf(fp, "MouseSensitivity            %d\n", mouse_sensitivity);
+  fprintf(fp, "InvertY                     %d\n", invert_y);
+  fprintf(fp, "Vibration                   %d\n", vibration);
+  fprintf(fp, "BloomEnabled                %d\n", bloom_enabled != 0);
+  fprintf(fp, "DofEnabled                  %d\n", dof_enabled != 0);
+  fprintf(fp, "DesiredShadowMethod         %d\n", desired_shadow_method);
+  fprintf(fp, "ShadowsEnabled              %d\n", shadows_enabled != 0);
+  fprintf(fp, "DesiredDynamicLightQuality  %d\n",
+          desired_dynamic_light_quality);
+  fprintf(fp, "SpeedBlurEnabled            %d\n", speed_blur_enabled != 0);
+  fprintf(fp, "ProcessColourEnabled        %d\n", process_colour_enabled != 0);
+  fprintf(fp, "EdgeAAEnabled               %d\n", edge_aa_enabled != 0);
+  fprintf(fp, "SSAOEnabled                 %d\n", ssao_enabled != 0);
+  fprintf(fp, "AllowVendorExtensions       %d\n", allow_vendor_extensions != 0);
+  fprintf(fp, "UseHires                    %d\n", use_hires != 0);
+  fprintf(fp, "UseHiresPending             %d\n", use_hires_pending != 0);
+  fprintf(fp, "ForceShaderModel            %d\n", force_shader_model);
+  if (registry_key != 0 && f47e != 0) {
     NuStrCpy(buf, "SOFTWARE\\");
-    NuStrCat(buf, p404);
+    NuStrCat(buf, registry_key);
     if (RegOpenKeyExA((HKEY)0x80000001, buf, 0, 2, &key) == 0) {
-      value = f47c != 0;
+      value = use_hires_pending != 0;
       RegSetValueExA(key, "Hires", 0, 4, (const unsigned char *)&value, 4);
       RegCloseKey(key);
     }
@@ -5196,7 +5020,7 @@ void PcSettings::FUN_00524330() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00524df0
-void PcSettings::FUN_00524df0() {
+void PCSettingsManager::Load() {
   char buf[0x104];
   HKEY key;
   unsigned long size;
@@ -5210,8 +5034,8 @@ void PcSettings::FUN_00524df0() {
     strcat(buf, "pcconfig.txt");
     fp = NuFParCreate(buf);
     if (fp == 0) {
-      FUN_00524140();
-      FUN_00524330();
+      ApplyDefaults();
+      Save();
       return;
     }
   }
@@ -5223,93 +5047,93 @@ void PcSettings::FUN_00524df0() {
     NuFParGetLine(fp);
   }
   NuFParDestroy((NuPadUnk006dd5b0 *)fp);
-  if (f47c != f47b)
-    f47b = f47c;
-  if (p404 != 0 && f47e != 0) {
+  if (use_hires_pending != use_hires)
+    use_hires = use_hires_pending;
+  if (registry_key != 0 && f47e != 0) {
     NuStrCpy(buf, "SOFTWARE\\");
-    NuStrCat(buf, p404);
+    NuStrCat(buf, registry_key);
     if (RegOpenKeyExA((HKEY)0x80000001, buf, 0, 1, &key) == 0) {
       size = 4;
       if (RegQueryValueExA(key, "Hires", 0, 0, (unsigned char *)&value,
                            &size) == 0) {
-        f47b = value == 1;
-        f47c = value == 1;
+        use_hires = value == 1;
+        use_hires_pending = value == 1;
       }
       RegCloseKey(key);
     }
   }
-  Validate();
+  ValidateSettings();
 }
 
 // FUNCTION: LEGOBATMAN 0x00524140
-void PcSettings::FUN_00524140() {
+void PCSettingsManager::ApplyDefaults() {
   char buf[0x100];
   HKEY key;
   unsigned long size;
   i32 value;
 #ifdef LB1_GOG // GOG's defaults stop at 1024x768
-  f40c = (u32)g_d3dCoreGrab.desktop_mode.Width > 1024
-             ? 1024
-             : g_d3dCoreGrab.desktop_mode.Width;
-  f410 = (u32)g_d3dCoreGrab.desktop_mode.Width > 1024
-             ? 768
-             : g_d3dCoreGrab.desktop_mode.Height;
-  f414 = 1024;
-  f418 = 768;
+  screen_width = (u32)d3dCore.desktop_mode.Width > 1024
+                     ? 1024
+                     : d3dCore.desktop_mode.Width;
+  screen_height = (u32)d3dCore.desktop_mode.Width > 1024
+                      ? 768
+                      : d3dCore.desktop_mode.Height;
+  window_width = 1024;
+  window_height = 768;
 #else
   struct Res {
     i32 w, h;
   };
-  f40c = g_d3dCoreGrab.desktop_mode.Width;
-  f410 = g_d3dCoreGrab.desktop_mode.Height;
-  *(Res *)&f414 = *(Res *)&f40c;
+  screen_width = d3dCore.desktop_mode.Width;
+  screen_height = d3dCore.desktop_mode.Height;
+  *(Res *)&window_width = *(Res *)&screen_width;
 #endif
-  f41c = 0;
-  f420 = 0;
-  f424 = g_d3dCoreGrab.desktop_mode.RefreshRate;
-  f428 = 0;
-  f42c = 0;
-  f430 = g_d3dCoreGrab.DetermineNominalAspectRatio(
-      g_d3dCoreGrab.desktop_mode.Width, g_d3dCoreGrab.desktop_mode.Height);
-  f440 = 10;
-  f448 = 10;
-  f450 = 10;
-  f434 = 1;
-  f438 = 0;
-  f439 = 0;
+  window_left = 0;
+  window_top = 0;
+  screen_refresh_rate = d3dCore.desktop_mode.RefreshRate;
+  vertical_sync = 0;
+  fsaa = 0;
+  widescreen = d3dCore.DetermineNominalAspectRatio(d3dCore.desktop_mode.Width,
+                                                   d3dCore.desktop_mode.Height);
+  sfx_volume = 10;
+  master_volume = 10;
+  mouse_sensitivity = 10;
+  texture_quality = 1;
+  force_multithreaded_d3d = 0;
+  ignore_vendor_presets = 0;
   f43c = 1;
-  f444 = 8;
-  f44c = 1;
-  f454 = 0;
-  f455 = 0;
-  f457 = 1;
-  f45a = 1;
-  f45c = 2;
-  f460 = 2;
-  f464 = 1;
-  f468 = 2;
-  f46c = 2;
-  f472 = 1;
-  f474 = 1;
-  f476 = 0;
-  f478 = 0;
-  f47a = 1;
-  f47b = 1;
-  f47c = 1;
-  if (p404 != 0 && f47e != 0) {
+  music_volume = 8;
+  music_enabled = 1;
+  invert_y = 0;
+  vibration = 0;
+  bloom_enabled = 1;
+  dof_enabled = 1;
+  shadow_method = 2;
+  desired_shadow_method = 2;
+  shadows_enabled = 1;
+  dynamic_light_quality = 2;
+  desired_dynamic_light_quality = 2;
+  speed_blur_enabled = 1;
+  process_colour_enabled = 1;
+  edge_aa_enabled = 0;
+  ssao_enabled = 0;
+  allow_vendor_extensions = 1;
+  use_hires = 1;
+  use_hires_pending = 1;
+  if (registry_key != 0 && f47e != 0) {
     NuStrCpy(buf, "SOFTWARE\\");
-    NuStrCat(buf, p404);
+    NuStrCat(buf, registry_key);
     if (RegOpenKeyExA((HKEY)0x80000001, buf, 0, 1, &key) == 0) {
       size = 4;
       if (RegQueryValueExA(key, "Hires", 0, 0, (unsigned char *)&value,
                            &size) == 0) {
-        f47b = value == 1;
-        f47c = value == 1;
+        use_hires = value == 1;
+        use_hires_pending = value == 1;
       }
       RegCloseKey(key);
     }
   }
-  f480 = 0;
+  force_shader_model = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524fc0

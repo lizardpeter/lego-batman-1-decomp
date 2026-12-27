@@ -32,6 +32,7 @@
 #include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/customiser.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
@@ -4564,11 +4565,11 @@ i32 g_unk0096050c = -1;
 // GLOBAL: LEGOBATMAN 0x00960510
 i32 g_unk00960510 = -1;
 // GLOBAL: LEGOBATMAN 0x0095f738
-u32 GAMEPAD_TOGGLELEFT = 5;
+i32 GAMEPAD_TOGGLELEFT = 5;
 // GLOBAL: LEGOBATMAN 0x0095f73c
-u32 g_unk0095f73c = 10;
+i32 GAMEPAD_TOGGLERIGHT = 10;
 // GLOBAL: LEGOBATMAN 0x0095f770
-u32 GAMEPAD_LIFT = 8;
+i32 GAMEPAD_LIFT = 8;
 // GLOBAL: LEGOBATMAN 0x00960db8
 i32 LEGOHINT_FREEPLAYTOGGLE = -1;
 // GLOBAL: LEGOBATMAN 0x009ca950
@@ -4640,7 +4641,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     }
   } else {
     left_mask = GAMEPAD_TOGGLELEFT;
-    right_mask = g_unk0095f73c;
+    right_mask = GAMEPAD_TOGGLERIGHT;
     if (LIFTPLAYER != 0) {
       left_mask &= ~GAMEPAD_LIFT;
       right_mask &= ~GAMEPAD_LIFT;
@@ -5280,8 +5281,6 @@ i32 g_unk00ab39c0;
 
 // The two customisable character ids (saga CharacterCustomiser).
 struct CharPlayerView;
-// GLOBAL: LEGOBATMAN 0x00acad34
-extern CharPlayerView *g_unk00acad34;
 
 // saga misc/supportall.cpp body (player, 100% flag, customiser ids) behind
 // one more Batman global; Mac file order puts SuperWeirdo here.
@@ -5289,9 +5288,11 @@ extern CharPlayerView *g_unk00acad34;
 i32 SuperWeirdo(GameObject_s *object) {
   if (g_unk00ab39c0 != 0 && (object->b1fc & 0x80) &&
       Game_CompletionSave != NULL && (Game_CompletionSave->flags & 1) &&
-      ((Unk00acad34 *)g_unk00acad34) != NULL &&
-      (object->type15b0 == ((Unk00acad34 *)g_unk00acad34)->id_weirdo1 ||
-       object->type15b0 == ((Unk00acad34 *)g_unk00acad34)->id_weirdo2))
+      ((Unk00acad34 *)g_customiserInternal.data) != NULL &&
+      (object->type15b0 ==
+           ((Unk00acad34 *)g_customiserInternal.data)->id_weirdo1 ||
+       object->type15b0 ==
+           ((Unk00acad34 *)g_customiserInternal.data)->id_weirdo2))
     return 1;
   return 0;
 }

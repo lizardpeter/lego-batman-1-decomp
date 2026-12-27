@@ -482,7 +482,7 @@ struct PlayerView_0060cfb0;
 extern GameObject_s *Player[8];
 extern GIZMOBLOWUP_s *g_unk009ca23c;
 extern u16 g_unk00936540;
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 f32 NuVecDot(nuvec_s *a, nuvec_s *b);
 static f32 NuSinApprox(i32 angle);
@@ -506,7 +506,7 @@ void FUN_00503d50(void) {
     if (*pp != NULL && *(u8 *)(*pp + 0x257) == 0 &&
         (*(u32 *)(*pp + 0x1fc) & 0x1000) &&
         *(u16 *)(*pp + 0x15b0) == g_unk00936540 &&
-        (*(u32 *)(*(char **)(*pp + 0x112c) + 4) & ((u32)g_unk0095f72c))) {
+        (*(u32 *)(*(char **)(*pp + 0x112c) + 4) & ((u32)GAMEPAD_ACTION))) {
       for (i32 i = 0; i < 8; i++) {
         if ((&g_unk009ca23c)[i] != NULL) {
           f32 dist;
@@ -1321,7 +1321,7 @@ void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
   }
 }
 
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 
 // FUNCTION: LEGOBATMAN 0x0050a6a0
 void FUN_0050a6a0(void) {
@@ -1346,7 +1346,7 @@ void FUN_0050a6a0(void) {
           ((GameObject_s *)Player[i])->b9db = -1;
           return;
         }
-        if (*(u32 *)((u8 *)p->p112c + 8) & ((u32)g_unk0095f730)) {
+        if (*(u32 *)((u8 *)p->p112c + 8) & ((u32)GAMEPAD_SPECIAL)) {
           nuvec_s vec;
           vec.y = GameShadow(g_unk009cead8.copter,
                              &g_unk009cead8.copter->position, 1.0f, -1);
@@ -3242,7 +3242,7 @@ void FUN_005051d0(char *self) {
           if (d < best) {
             best = d;
             off = *(nuvec_s *)(*pp + 0x80);
-            *(u32 *)(*(char **)(self + 0x112c) + 8) |= ((u32)g_unk0095f72c);
+            *(u32 *)(*(char **)(self + 0x112c) + 8) |= ((u32)GAMEPAD_ACTION);
             *(nuvec_s *)(self + 0x1108) = g_unk009ce96c;
             *(u32 *)(self + 0x130c) |= 0x1000;
           }
@@ -3283,7 +3283,7 @@ void BotanicVillain_B_Update(WORLDINFO_s *world) {
       char *p = *pp;
       if (p != NULL && *(u16 *)(p + 0x15b0) == ((u16)g_unk009363fc) &&
           *(u8 *)(p + 0x257) == 0 && (*(u32 *)(p + 0x1fc) & 0x1000) &&
-          (*(u32 *)(*(char **)(p + 0x112c) + 4) & ((u32)g_unk0095f72c))) {
+          (*(u32 *)(*(char **)(p + 0x112c) + 4) & ((u32)GAMEPAD_ACTION))) {
         f32 dist;
         nuvec_s dir;
         nuvec_s d;
@@ -3311,7 +3311,7 @@ void BotanicVillain_B_Update(WORLDINFO_s *world) {
         char *p = *pp;
         if (p != NULL && *(u16 *)(p + 0x15b0) == ((u16)g_unk009363fc) &&
             *(u8 *)(p + 0x257) == 0 && (*(u32 *)(p + 0x1fc) & 0x1000) &&
-            (*(u32 *)(*(char **)(p + 0x112c) + 4) & ((u32)g_unk0095f72c))) {
+            (*(u32 *)(*(char **)(p + 0x112c) + 4) & ((u32)GAMEPAD_ACTION))) {
           f32 dist;
           nuvec_s dir;
           nuvec_s d;
@@ -3348,7 +3348,7 @@ GameObject_s *g_unk009ce858;
 // GLOBAL: LEGOBATMAN 0x00936444
 extern i16 g_unk00936444;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 ClimbTypes[];
 // GLOBAL: LEGOBATMAN 0x0085e144
@@ -3491,12 +3491,12 @@ static void FUN_00505b70() {
             }
             if ((u16)HELI_LIST[j].obj->type15b0 == g_unk0093644c &&
                 !(HELI_LIST[j].obj->flags1414 & 0x1000)) {
-              FUN_004cc1e0(g_unk009ce7a0, ((u32)g_unk0095f730), 0.5f);
+              FUN_004cc1e0(g_unk009ce7a0, ((u32)GAMEPAD_SPECIAL), 0.5f);
               g_unk009ce8f0++;
               g_unk009ce8ec = j;
             } else if ((u16)HELI_LIST[j].obj->type15b0 == (u16)g_unk009364a0 &&
                        HELI_LIST[j].obj->b9db == 0x17) {
-              g_unk009ce7a0->p112c->buttons8 |= ((u32)g_unk0095f730);
+              g_unk009ce7a0->p112c->buttons8 |= ((u32)GAMEPAD_SPECIAL);
               HELI_LIST[j].obj->velocity.z = 0.0f;
               HELI_LIST[j].obj->velocity.x = 0.0f;
               HELI_LIST[j].obj->velocity.y = 0.0f;

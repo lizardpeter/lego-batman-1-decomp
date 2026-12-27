@@ -2,6 +2,7 @@
 // (Mac: InitializePerm, Render, Update) and LoadScreenDisplay's,
 // 0x512060..0x512620; the Mac keeps both classes in one file too.
 
+#include "../nu2api/nucore/nuvuvec_inl.h"
 #include "interactivedisplay.h"
 
 #include "../nu2api/nu3d/numtl.h"
@@ -29,18 +30,11 @@ static void NuVecAddInline(f32 *out, f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x00512000
 static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 
-struct Vec3Scale00512030 {
-  f32 x, y, z;
-  Vec3Scale00512030 *Scale(f32 s);
-};
-
-// FUNCTION: LEGOBATMAN 0x00512030
-Vec3Scale00512030 *Vec3Scale00512030::Scale(f32 s) {
-  x *= s;
-  y *= s;
-  z *= s;
-  return this;
-}
+// VuVec's inline member, which the files built without optimization call.
+// SYNTHETIC: LEGOBATMAN 0x00512030 VuVec::operator*=
+#pragma inline_depth(0)
+void Unk_InlineUser_VuVec_00512030(VuVec *v) { *v *= 2.0f; }
+#pragma inline_depth()
 
 // FUNCTION: LEGOBATMAN 0x00512060
 void LightFlickerOverlay::Unk00512060(f32 value) { depth = value; }

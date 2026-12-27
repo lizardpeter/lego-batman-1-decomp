@@ -433,6 +433,10 @@ CRC16::CRC16() {
   }
 }
 
+// Fills the table; nothing else refers to it.
+// GLOBAL: LEGOBATMAN 0x00ad4030
+static CRC16 g_unk00ad4030;
+
 // from saga-pc nu2api/CRC16.cpp
 // FUNCTION: LEGOBATMAN 0x00695b90
 u32 CRC16::hash(const unsigned char *data, i32 length) {
@@ -859,10 +863,10 @@ void FUN_00696130(void *shader) {
 
 // FUNCTION: LEGOBATMAN 0x00696140
 u32 Unk_00696140(void) {
-  return (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
+  return (d3dCore.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
 }
 
 // FUNCTION: LEGOBATMAN 0x00696160
 u32 Unk_00696160(void) {
-  return (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
+  return (d3dCore.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
 }

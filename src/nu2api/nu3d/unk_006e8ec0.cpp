@@ -22,8 +22,7 @@ void FUN_006e83b0(u32 width, u32 height) {
   (*(u32 *)&g_unk009a18e8) = w;
   u32 h = height < 0x200 ? height : 0x200;
   (*(u32 *)&g_unk009a18ec) = h;
-  if (g_d3dCoreGrab.caps_10.TextureCaps & 2 ||
-      g_d3dCoreGrab.caps_10.TextureCaps & 0x100) {
+  if (d3dCore.caps_10.TextureCaps & 2 || d3dCore.caps_10.TextureCaps & 0x100) {
     w = 1;
     h = w;
     while (w <= (width < 0x200 ? width : 0x200)) {
@@ -44,21 +43,21 @@ void FUN_006e83b0(u32 width, u32 height) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e84a0
-void FUN_006e84a0() { g_d3dCoreGrab.FUN_0052b200(); }
+void FUN_006e84a0() { d3dCore.FUN_0052b200(); }
 
 // FUNCTION: LEGOBATMAN 0x006e84b0
-void FUN_006e84b0() { g_d3dCoreGrab.DrawGrid(); }
+void FUN_006e84b0() { d3dCore.DrawGrid(); }
 
 // FUNCTION: LEGOBATMAN 0x006e84c0
-void FUN_006e84c0(char flag) { g_d3dCoreGrab.FUN_0052b2f0(flag); }
+void FUN_006e84c0(char flag) { d3dCore.FUN_0052b2f0(flag); }
 
 // FUNCTION: LEGOBATMAN 0x006e84d0
-void FUN_006e84d0(char flag) { g_d3dCoreGrab.FUN_0052b3f0(flag); }
+void FUN_006e84d0(char flag) { d3dCore.FUN_0052b3f0(flag); }
 
 // FUNCTION: LEGOBATMAN 0x006e84e0
 void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
                   char flag) {
-  g_d3dCoreGrab.FUN_0052b470(mtx, fov, width, depth, farDepth, flag);
+  d3dCore.FUN_0052b470(mtx, fov, width, depth, farDepth, flag);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e8520
@@ -248,7 +247,7 @@ void NuDeferredFilter::destroyTextureResources() {
 // FUNCTION: LEGOBATMAN 0x006e8810
 void NuDeferredFilter::resize(i32 width, i32 height) {
   i32 i;
-  if (g_d3dCoreGrab.f750 != 0) {
+  if (d3dCore.f750 != 0) {
     for (i = 0; i < g_unk00897c00; i++) {
       if (shadow_color[i] != 0)
         Unk6e8810ReleaseTex(shadow_color[i]);

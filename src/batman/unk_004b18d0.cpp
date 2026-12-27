@@ -31,6 +31,7 @@
 #include "levels_unk_api.h"
 #include "pc/d3dCore.h"
 #include "pcbatman_api.h"
+#include "pcsettings.h"
 #include "players_unk_api.h"
 #include "shop_unk_api.h"
 #include "text_unk_api.h"
@@ -454,28 +455,10 @@ i32 g_unk009cae50;
 extern i32 MenuSFX;
 // GLOBAL: LEGOBATMAN 0x00ad343c
 extern i32 g_unk00ad343c;
-// GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 pc_aspect_mode;
-
-struct PcSettings {
-  char pad000[0x440];
-  i32 sfx_volume;    // 0x440
-  i32 music_volume;  // 0x444
-  i32 master_volume; // 0x448
-  u8 music_enabled;  // 0x44c
-
-  void SetSfxVolume(i32 value) { sfx_volume = value; }
-  void SetMusicVolume(i32 value) { music_volume = value; }
-  void SetMasterVolume(i32 value) { master_volume = value; }
-  void SetMusicEnabled(bool value) { music_enabled = value; }
-  void FUN_00524330();
-};
-// GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcSettings g_PCSettings;
 
 static inline u32 Unk_004b2300_State() {
-  return ((u32)pc_aspect_mode) == 3 ? g_d3dCoreGrab.aspect_mode2
-                                    : ((u32)pc_aspect_mode);
+  return ((u32)g_PCSettings.widescreen) == 3 ? d3dCore.aspect_mode2
+                                             : ((u32)g_PCSettings.widescreen);
 }
 
 // from saga-pc legogame/menu.cpp (MenuUpdateOptions)
@@ -528,11 +511,11 @@ void FUN_004b2300(MENU *menu) {
     i32 sound = GameAudio_GetSfxId(different == 0 ? 0x44 : 0x43);
     *(OPTIONSSAVE_s *)(((char *)Game_) + 4) = *options;
     g_unk00ad343c = ((u8 *)options)[pause_i_pad] == 0;
-    g_PCSettings.SetSfxVolume(options->sfx_volume);
-    g_PCSettings.SetMusicVolume(options->music_volume);
-    g_PCSettings.SetMasterVolume(options->master_volume);
-    g_PCSettings.SetMusicEnabled(options->music_enabled != 0);
-    g_PCSettings.FUN_00524330();
+    g_PCSettings.sfx_volume = options->sfx_volume;
+    g_PCSettings.music_volume = options->music_volume;
+    g_PCSettings.master_volume = options->master_volume;
+    g_PCSettings.music_enabled = options->music_enabled != 0;
+    g_PCSettings.Save();
     BackupMenu();
     MenuSFX = sound;
   }
@@ -803,27 +786,27 @@ struct SUPERCOUNTER;
 // GLOBAL: LEGOBATMAN 0x00ab096c
 extern SUPERCOUNTER *g_unk00ab096c;
 // GLOBAL: LEGOBATMAN 0x0095f724
-extern u32 g_unk0095f724;
+extern i32 GAMEPAD_START;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+extern i32 GAMEPAD_TAG;
 // GLOBAL: LEGOBATMAN 0x0095f738
-extern u32 GAMEPAD_TOGGLELEFT;
+extern i32 GAMEPAD_TOGGLELEFT;
 // GLOBAL: LEGOBATMAN 0x0095f73c
-extern u32 g_unk0095f73c;
+extern i32 GAMEPAD_TOGGLERIGHT;
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+extern i32 GAMEPAD_DUP;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+extern i32 GAMEPAD_DDOWN;
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
+extern i32 GAMEPAD_DLEFT;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
+extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x00941070
 i32 g_unk00941070 = -1;
 // GLOBAL: LEGOBATMAN 0x00960310
@@ -869,19 +852,19 @@ void FUN_004b2f10(MENU *menu) {
   }
 
   for (i32 player = 0; player < 2; ++player) {
-    if ((GamePad[player].buttons_held & g_unk0095f724) != 0) {
+    if ((GamePad[player].buttons_held & GAMEPAD_START) != 0) {
       NuPadSetStatus(GamePad[player].bound_pad->port, 1);
     }
     if (GamePad[player].input_ready == 0 ||
         (GamePad[player].bound_pad->flags & 4) == 0) {
       g_unk00ab365eProgress[player].active = 0;
     } else if ((GamePad[player].buttons_held &
-                (g_unk0095f740 | g_unk0095f744 | g_unk0095f748 | g_unk0095f74c |
-                 g_unk0095f724 | ((u32)g_unk0095f728) | ((u32)g_unk0095f72c) |
-                 ((u32)g_unk0095f730) | ((u32)Unk0095f734) |
-                 GAMEPAD_TOGGLELEFT | g_unk0095f73c)) != 0 ||
-               (GamePad[player].left_held & (g_unk0095f740 | g_unk0095f744 |
-                                             g_unk0095f748 | g_unk0095f74c)) !=
+                (GAMEPAD_DUP | GAMEPAD_DDOWN | GAMEPAD_DLEFT | GAMEPAD_DRIGHT |
+                 GAMEPAD_START | ((u32)GAMEPAD_JUMP) | ((u32)GAMEPAD_ACTION) |
+                 ((u32)GAMEPAD_SPECIAL) | ((u32)GAMEPAD_TAG) |
+                 GAMEPAD_TOGGLELEFT | GAMEPAD_TOGGLERIGHT)) != 0 ||
+               (GamePad[player].left_held & (GAMEPAD_DUP | GAMEPAD_DDOWN |
+                                             GAMEPAD_DLEFT | GAMEPAD_DRIGHT)) !=
                    0) {
       g_unk00ab365eProgress[player].active = 1;
     }
@@ -1047,6 +1030,23 @@ typedef struct LANGUAGEDATA_s {
   char *name;
 } LANGUAGEDATA;
 extern LANGUAGEDATA *Text_LanguageList;
+extern char *g_unk0099e3e8;
+extern char *g_unk0099e3ec;
+extern char *g_unk0099e3f0;
+extern char *g_unk0099e3f4;
+extern char *g_unk0099e3f8;
+extern char *g_unk0099e3fc;
+
+// GLOBAL: LEGOBATMAN 0x00944cd0
+LANGUAGEDATA Game_LanguageList[] = {
+    {2, g_unk0099e3e8},
+    {5, g_unk0099e3ec},
+    {4, g_unk0099e3f0},
+    {7, g_unk0099e3f4},
+    {6, g_unk0099e3f8},
+    {10, g_unk0099e3fc},
+    {-1, 0},
+};
 extern i32 LANGUAGECOUNT;
 void BackupMenu(void);
 
@@ -1102,7 +1102,7 @@ extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x009c5a10
 extern i32 NewMode;
 // GLOBAL: LEGOBATMAN 0x0095f754
-u32 g_unk0095f754 = 256;
+i32 GAMEPAD_SELECT = 256;
 // GLOBAL: LEGOBATMAN 0x0095f778
 extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
@@ -1236,7 +1236,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     previous_column = menu->selected_item_column;
     result = FUN_006bfaf0(held, pressed, alternate_held, alternate_pressed,
                           FRAMETIME, ((u32)g_unk0095f778), ((u32)g_unk0095f77c),
-                          g_unk0095f724, g_unk0095f754);
+                          GAMEPAD_START, GAMEPAD_SELECT);
     if (MenuSFX == -1 && menu->selected_item != -1 &&
         menu->selected_item_column != -1 && previous_item != -1 &&
         previous_column != -1 &&
@@ -1844,6 +1844,15 @@ extern "C" void Hub_ClearStats(void);
 void Unk_006506b0(void);
 // GLOBAL: LEGOBATMAN 0x009cae78
 i32 g_unk009cae78;
+
+// Buttons to press in order. Nothing reads them, in the original either.
+// GLOBAL: LEGOBATMAN 0x009cae7c
+static i32 g_unk009cae7c[15] = {
+    GAMEPAD_TAG,    GAMEPAD_SPECIAL, GAMEPAD_SPECIAL, GAMEPAD_JUMP,
+    GAMEPAD_JUMP,   GAMEPAD_JUMP,    GAMEPAD_ACTION,  GAMEPAD_ACTION,
+    GAMEPAD_ACTION, GAMEPAD_ACTION,  GAMEPAD_TAG,     GAMEPAD_TAG,
+    GAMEPAD_TAG,    GAMEPAD_TAG,     GAMEPAD_TAG,
+};
 // GLOBAL: LEGOBATMAN 0x009c96e4
 extern i32 g_unk009c96e4;
 // GLOBAL: LEGOBATMAN 0x009ccbe4

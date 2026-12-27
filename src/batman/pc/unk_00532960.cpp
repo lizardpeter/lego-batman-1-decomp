@@ -9,6 +9,7 @@
 
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nucore/nutime_unk_api.h"
+#include "../pcsettings.h"
 #include "d3dCore.h"
 
 i32 g_unk0094e494 = -4;
@@ -136,8 +137,6 @@ struct NUTIME_ {
 };
 // GLOBAL: LEGOBATMAN 0x009d6d0c
 NUTIME_ g_unk009d6d0c;
-// GLOBAL: LEGOBATMAN 0x0094c0cc
-extern i32 g_unk0094c0cc;
 extern "C" void oaStartBenchmark();
 extern "C" void oaEndBenchmark();
 
@@ -150,7 +149,7 @@ void FUN_00532a30() {
 // FUNCTION: LEGOBATMAN 0x00532a50
 void FUN_00532a50() {
   oaEndBenchmark();
-  g_unk0094c0cc = 0;
+  g_PCSettings.f48c = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00532a60
@@ -236,34 +235,6 @@ static i32 Unk532cb0Both(u8 x, u8 y) {
   return 1;
 }
 
-// GLOBAL: LEGOBATMAN 0x0094c04c
-extern i32 g_unk0094c04c;
-// GLOBAL: LEGOBATMAN 0x0094c050
-extern i32 g_unk0094c050;
-// GLOBAL: LEGOBATMAN 0x0094c068
-extern u8 g_unk0094c068;
-// GLOBAL: LEGOBATMAN 0x0094c06c
-extern i32 g_unk0094c06c;
-// GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 pc_aspect_mode;
-// GLOBAL: LEGOBATMAN 0x0094c074
-extern i32 g_unk0094c074;
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
-// GLOBAL: LEGOBATMAN 0x0094c0b6
-extern u8 g_unk0094c0b6;
-// GLOBAL: LEGOBATMAN 0x0094c0b5
-extern u8 g_unk0094c0b5;
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c097
-extern u8 g_unk0094c097;
-// GLOBAL: LEGOBATMAN 0x0094c096
-extern u8 g_unk0094c096;
-// GLOBAL: LEGOBATMAN 0x0094c09a
-extern u8 g_unk0094c09a;
-// GLOBAL: LEGOBATMAN 0x0094c099
-extern u8 g_unk0094c099;
 extern "C" void oaAddOptionValue(const char *name, i32 type, const void *value);
 
 // FUNCTION: LEGOBATMAN 0x00532cb0
@@ -273,20 +244,20 @@ void FUN_00532cb0(void) {
     u32 v;
     u32 pad[2];
   } val;
-  if (g_unk0094c04c == 800) {
-    if (g_unk0094c050 == 600) {
+  if (g_PCSettings.screen_width == 800) {
+    if (g_PCSettings.screen_height == 600) {
       val.s = "800x600";
       goto add_resolution;
     }
-  } else if (g_unk0094c04c != 0x400) {
-    if (g_unk0094c04c == 0x500) {
-      if (g_unk0094c050 == 0x400) {
+  } else if (g_PCSettings.screen_width != 0x400) {
+    if (g_PCSettings.screen_width == 0x500) {
+      if (g_PCSettings.screen_height == 0x400) {
         val.s = "1280x1024";
         goto add_resolution;
       }
-    } else if (g_unk0094c04c == 0x640) {
+    } else if (g_PCSettings.screen_width == 0x640) {
       val.s = "1600x1200";
-      if (g_unk0094c050 == 0x4b0) {
+      if (g_PCSettings.screen_height == 0x4b0) {
         goto add_resolution;
       }
     }
@@ -294,33 +265,36 @@ void FUN_00532cb0(void) {
   val.s = "1024x768";
 add_resolution:
   oaAddOptionValue("Resolution", 4, &val);
-  val.v = g_unk0094c068 != 0;
+  val.v = g_PCSettings.vertical_sync != 0;
   oaAddOptionValue("VSync", 5, &val);
-  val.v = pc_aspect_mode != 0;
+  val.v = g_PCSettings.widescreen != 0;
   oaAddOptionValue("Widescreen", 5, &val);
-  val.v = g_unk0094c074 == 1;
+  val.v = g_PCSettings.texture_quality == 1;
   oaAddOptionValue("HiresTextures", 5, &val);
-  val.v = g_unk0094c0bb != 0;
+  val.v = g_PCSettings.use_hires != 0;
   oaAddOptionValue("EnhancedGraphics", 5, &val);
-  if (g_unk0094c06c == 0) {
+  if (g_PCSettings.fsaa == 0) {
     val.s = "OFF";
-  } else if (g_unk0094c06c == 1) {
+  } else if (g_PCSettings.fsaa == 1) {
     val.s = "2x";
-  } else if (g_unk0094c06c == 2) {
+  } else if (g_PCSettings.fsaa == 2) {
     val.s = "4x";
-  } else if (g_unk0094c06c == 3) {
+  } else if (g_PCSettings.fsaa == 3) {
     val.s = "8x";
-  } else if (g_unk0094c06c == 4) {
+  } else if (g_PCSettings.fsaa == 4) {
     val.s = "16x";
   }
   oaAddOptionValue("FSAA", 4, &val);
-  val.v = (u8)Unk532cb0Both(g_unk0094c0b6, g_unk0094c0b5) != 0;
+  val.v = (u8)Unk532cb0Both(g_PCSettings.edge_aa_enabled,
+                            g_PCSettings.edge_aa_supported) != 0;
   oaAddOptionValue("EdgeAA", 5, &val);
-  val.v = g_shadowsEnabled != 0;
+  val.v = g_PCSettings.shadows_enabled != 0;
   oaAddOptionValue("Shadows", 5, &val);
-  val.v = (u8)Unk532cb0Both(g_unk0094c097, g_unk0094c096) != 0;
+  val.v = (u8)Unk532cb0Both(g_PCSettings.bloom_enabled,
+                            g_PCSettings.bloom_supported) != 0;
   oaAddOptionValue("Bloom", 5, &val);
-  val.v = (u8)Unk532cb0Both(g_unk0094c09a, g_unk0094c099) != 0;
+  val.v = (u8)Unk532cb0Both(g_PCSettings.dof_enabled,
+                            g_PCSettings.dof_supported) != 0;
   oaAddOptionValue("DoF", 5, &val);
 }
 
@@ -336,22 +310,12 @@ struct Unk532ee0Message {
   i32 type;
   const char *text;
 };
-struct PCSettingsView2 {
-  void SetV(i32 v);
-  void FUN_00524330();
-};
 extern "C" const Unk532ee0Option *oaGetNextOption();
 extern "C" void oaInitMessage(Unk532ee0Message *message);
 extern "C" i32 oaSendSignal(i32 signal, Unk532ee0Message *message);
 extern "C" void PcQuitToWindows(void);
-// GLOBAL: LEGOBATMAN 0x0094bc40
-extern PCSettingsView2 g_PCSettings;
-// GLOBAL: LEGOBATMAN 0x0094c064
-extern u32 g_unk0094c064;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
-// GLOBAL: LEGOBATMAN 0x0094c0bc
-extern u8 g_unk0094c0bc;
 
 // FUNCTION: LEGOBATMAN 0x00532ee0
 namespace OpenAutomate {
@@ -360,62 +324,63 @@ void SetOptions() {
   while ((opt = oaGetNextOption()) != 0) {
     if (NuStrICmp(opt->name, "Resolution") == 0) {
       if (NuStrICmp(opt->value.s, "800x600") == 0) {
-        g_d3dCoreGrab.SetNextDisplayMode(800, 600, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(800, 600, g_PCSettings.screen_refresh_rate);
       } else if (NuStrICmp(opt->value.s, "1024x768") == 0) {
-        g_d3dCoreGrab.SetNextDisplayMode(1024, 768, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1024, 768, g_PCSettings.screen_refresh_rate);
       } else if (NuStrICmp(opt->value.s, "1280x1024") == 0) {
-        g_d3dCoreGrab.SetNextDisplayMode(1280, 1024, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1280, 1024,
+                                   g_PCSettings.screen_refresh_rate);
       } else if (NuStrICmp(opt->value.s, "1600x1200") == 0) {
-        g_d3dCoreGrab.SetNextDisplayMode(1600, 1200, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1600, 1200,
+                                   g_PCSettings.screen_refresh_rate);
       } else {
-        g_d3dCoreGrab.SetNextDisplayMode(1024, 768, g_unk0094c064);
+        d3dCore.SetNextDisplayMode(1024, 768, g_PCSettings.screen_refresh_rate);
       }
     } else if (NuStrICmp(opt->name, "VSync") == 0) {
-      g_d3dCoreGrab.next_vsync = opt->value.i == 1;
+      d3dCore.next_vsync = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Widescreen") == 0) {
-      g_PCSettings.SetV(opt->value.i == 1);
-      g_PCSettings.FUN_00524330();
-      i32 t = pc_aspect_mode;
+      g_PCSettings.SetWidescreen(opt->value.i == 1);
+      g_PCSettings.Save();
+      i32 t = g_PCSettings.widescreen;
       if (t == 3) {
-        t = g_d3dCoreGrab.nominal_aspect2;
+        t = d3dCore.nominal_aspect2;
       }
       g_unk00adf658 = t;
     } else if (NuStrICmp(opt->name, "HiresTextures") == 0) {
-      g_unk0094c074 = opt->value.i == 1;
+      g_PCSettings.texture_quality = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "EnhancedGraphics") == 0) {
-      g_unk0094c0bc = opt->value.i == 1;
+      g_PCSettings.use_hires_pending = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "FSAA") == 0) {
       if (NuStrICmp(opt->value.s, "OFF") == 0) {
-        g_d3dCoreGrab.next_multisample = 0;
+        d3dCore.next_multisample = 0;
       } else if (NuStrICmp(opt->value.s, "2x") == 0) {
-        g_d3dCoreGrab.next_multisample = 1;
+        d3dCore.next_multisample = 1;
       } else if (NuStrICmp(opt->value.s, "4x") == 0) {
-        g_d3dCoreGrab.next_multisample = 2;
+        d3dCore.next_multisample = 2;
       } else if (NuStrICmp(opt->value.s, "8x") == 0) {
-        g_d3dCoreGrab.next_multisample = 3;
+        d3dCore.next_multisample = 3;
       } else {
-        g_d3dCoreGrab.next_multisample =
-            NuStrICmp(opt->value.s, "16x") == 0 ? 4 : 0;
+        d3dCore.next_multisample = NuStrICmp(opt->value.s, "16x") == 0 ? 4 : 0;
       }
     } else if (NuStrICmp(opt->name, "EdgeAA") == 0) {
-      g_unk0094c0b6 = opt->value.i == 1;
+      g_PCSettings.edge_aa_enabled = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Shadows") == 0) {
-      g_shadowsEnabled = opt->value.i == 1;
+      g_PCSettings.shadows_enabled = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "Bloom") == 0) {
-      g_unk0094c097 = opt->value.i == 1;
+      g_PCSettings.bloom_enabled = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "DoF") == 0) {
-      g_unk0094c09a = opt->value.i == 1;
+      g_PCSettings.dof_enabled = opt->value.i == 1;
     }
   }
-  if (g_d3dCoreGrab.HaveVideoChangesPending()) {
+  if (d3dCore.HaveVideoChangesPending()) {
     Unk532ee0Message msg;
     oaInitMessage(&msg);
     msg.type = 2;
     msg.text = "Rebuilding D3D device due to options changes!";
     oaSendSignal(1, &msg);
-    g_d3dCoreGrab.BuildDeviceFromResolution(0);
+    d3dCore.BuildDeviceFromResolution(0);
   }
-  if (g_unk0094c0bc == g_unk0094c0bb) {
+  if (g_PCSettings.use_hires_pending == g_PCSettings.use_hires) {
     return;
   }
   {
@@ -439,7 +404,7 @@ void FUN_005332b0() { oaAddBenchmark("Test1"); }
 
 // FUNCTION: LEGOBATMAN 0x005332c0
 void FUN_005332c0(const char *name) {
-  g_unk0094c0cc = NuStrICmp(name, "Test1") == 0;
+  g_PCSettings.f48c = NuStrICmp(name, "Test1") == 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x005332e0
@@ -451,7 +416,7 @@ void FUN_005332e0() {
 // FUNCTION: LEGOBATMAN 0x00533300
 void FUN_00533300() {
   oaEndBenchmark();
-  g_unk0094c0cc = 0;
+  g_PCSettings.f48c = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00533310
@@ -469,13 +434,11 @@ struct oaCommand {
   const char *name;
 };
 extern "C" int oaGetNextCommand(struct oaCommand *command);
-// GLOBAL: LEGOBATMAN 0x0094c0c8
-extern u8 g_unk0094c0c8;
 
 // FUNCTION: LEGOBATMAN 0x00533340
 namespace OpenAutomate {
 void RunCommandLoop() {
-  if (g_unk0094c0c8) {
+  if (g_PCSettings.f488) {
     for (;;) {
       oaCommand command;
       switch (oaGetNextCommand(&command)) {
@@ -510,7 +473,7 @@ void RunCommandLoop() {
         return;
       }
       case 6:
-        g_unk0094c0cc = NuStrICmp(command.name, "Test1") == 0;
+        g_PCSettings.f48c = NuStrICmp(command.name, "Test1") == 0;
         return;
       }
     }

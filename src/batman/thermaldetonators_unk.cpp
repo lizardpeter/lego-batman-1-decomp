@@ -591,7 +591,7 @@ PART_s *FindPart(nuvec_s *position, i32 player, void *owner);
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 
 static __forceinline void ThermalDetonator_StartThrow(GameObject_s *object) {
   TAT(object, 0x9db, i8) = 0x2e;
@@ -654,7 +654,7 @@ i32 FUN_004fb2d0(GameObject_s *object) {
   } else if (WORLD->lev_objs[0xd0].active != 0 &&
              (TAT(object, 0x1fc, u8) & 0x80) &&
              (TAT(TAT(object, 0x112c, char *), 8, u32) &
-              ((u32)g_unk0095f730)) &&
+              ((u32)GAMEPAD_SPECIAL)) &&
              ((TAT(TAT(object, 0x54, char *), 4, u32) & 0x1000000) ||
               SuperWeirdo(object)) &&
              (TAT(object, 0x24d, u8) != 0 || TAT(object, 0x131c, u8) == 1)) {
@@ -723,7 +723,7 @@ i32 FUN_004fb660(GameObject_s *object, i32 alt) {
         result = 1;
       }
     } else if (TAT(TAT(object, 0x112c, char *), 8, u32) &
-               ((u32)g_unk0095f730)) {
+               ((u32)GAMEPAD_SPECIAL)) {
       ThermalDetonator_StartThrow(object);
     }
   }

@@ -85,13 +85,13 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00a96094
 i32 (*g_unk00a96094)(Unk5a1770Pl *);
 // GLOBAL: LEGOBATMAN 0x0095f740
-u32 g_unk0095f740 = 4096;
+i32 GAMEPAD_DUP = 4096;
 // GLOBAL: LEGOBATMAN 0x0095f744
-u32 g_unk0095f744 = 16384;
+i32 GAMEPAD_DDOWN = 16384;
 // GLOBAL: LEGOBATMAN 0x0095f748
-u32 g_unk0095f748 = 32768;
+i32 GAMEPAD_DLEFT = 32768;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-u32 g_unk0095f74c = 8192;
+i32 GAMEPAD_DRIGHT = 8192;
 // GLOBAL: LEGOBATMAN 0x0095f630
 static i32 g_unk0095f630 = 10;
 // GLOBAL: LEGOBATMAN 0x0095f634
@@ -131,17 +131,17 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
           Unk5a1770Pad *pad = ((Unk5a1770Pl *)Player[i])->pad;
           if (pad->type == 1) {
             u32 btn = pad->btn;
-            u32 m = btn & (g_unk0095f748 | g_unk0095f74c);
-            if (m == g_unk0095f748)
+            u32 m = btn & (GAMEPAD_DLEFT | GAMEPAD_DRIGHT);
+            if (m == GAMEPAD_DLEFT)
               xv = -1.0f;
-            else if (m == g_unk0095f74c)
+            else if (m == GAMEPAD_DRIGHT)
               xv = 1.0f;
             else
               xv = 0.0f;
-            m = btn & (g_unk0095f740 | g_unk0095f744);
-            if (m == g_unk0095f740)
+            m = btn & (GAMEPAD_DUP | GAMEPAD_DDOWN);
+            if (m == GAMEPAD_DUP)
               yv = -1.0f;
-            else if (m == g_unk0095f744)
+            else if (m == GAMEPAD_DDOWN)
               yv = 1.0f;
             else
               yv = 0.0f;

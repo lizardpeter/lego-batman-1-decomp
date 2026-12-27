@@ -1989,7 +1989,7 @@ extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object) {
   return -1;
 }
 
-// TCS layout, from saga-pc nu2api/nuwin32/g_d3dCoreGrab.h
+// TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 

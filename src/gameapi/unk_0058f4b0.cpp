@@ -1,7 +1,10 @@
 // gameapi/unk_0058f4b0.cpp: placed by tools/new.py; file name unproven.
 
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/nucore/numem.h"
 #include "gameapi_types.h"
+#include "rtlhelper.h"
+#include "unk_0058b6d0_api.h"
 #include <stddef.h>
 
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -153,4 +156,94 @@ RTL_SET *RTLHelper::GetIndexedSet(u32 i) {
     }
   }
   return 0;
+}
+
+struct RTL_SET;
+extern RTL_SET *curr_set;
+
+extern GMemPool *g_unk02a125cc;
+struct nuvec_s;
+
+struct RtlFog0058f540 {
+  f32 start;
+  f32 end;
+  u32 colour;
+  i32 low_quality_density;
+  i32 low_quality_colour;
+  i32 type;
+  u8 depth_of_field_fstop;
+  char pad19[0x1c - 0x19];
+  f32 radius;
+  i32 position[3];
+  f32 density;
+  f32 start_psp;
+  f32 end_psp;
+  u8 led_file;
+  char pad39[0x3c - 0x39];
+  f32 density_wii;
+  f32 f40;
+  f32 f44;
+  char pad48[0x4c - 0x48];
+};
+
+struct RtlSet0058f540 {
+  char pad0[0x4604];
+  RtlFog0058f540 fog[32];
+};
+
+static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
+  i32 slot = Placeable_CurrentLedFile;
+  if (theRTLHelper.sets[slot] == 0) {
+    theRTLHelper.sets[slot] =
+        g_unk02a125cc->FUN_00589260(0x6fac, 1,
+                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
+                                    0x16d);
+    *(i32 *)(theRTLHelper.sets[slot] + 0x4f84) = 0;
+  }
+  (*(char **)&curr_set) = theRTLHelper.sets[slot];
+  if (((char *)curr_set) != 0) {
+    for (i32 i = 0; i < 32; ++i) {
+      if (((RtlSet0058f540 *)((char *)curr_set))->fog[i].type == 0) {
+        return &((RtlSet0058f540 *)((char *)curr_set))->fog[i];
+      }
+    }
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x0058f540
+void *FogHelper::CreateObject(void *data, i32 guid, i32 flags) {
+  RtlFog0058f540 *fog = fogAlloc0058f540();
+  if (fog != 0) {
+    fog->type = 1;
+    fog->position[0] = ((i32 *)&nuvec_zero)[0];
+    fog->position[1] = ((i32 *)&nuvec_zero)[1];
+    fog->position[2] = ((i32 *)&nuvec_zero)[2];
+    fog->radius = g_unk0095e22c;
+    fog->start = 10.0f;
+    fog->end = 100.0f;
+    fog->start_psp = 10.0f;
+    fog->end_psp = 100.0f;
+    fog->colour = 0x80808080;
+    fog->low_quality_density = 0;
+    fog->low_quality_colour = 0;
+    fog->density = 0.0f;
+    fog->density_wii = 0.0f;
+    fog->f40 = 0.0f;
+    fog->f44 = 1.0f;
+    fog->depth_of_field_fstop = 1;
+    fog->led_file = Placeable_CurrentLedFile;
+  }
+  return (char *)fog;
+}
+
+// FUNCTION: LEGOBATMAN 0x0058f640
+void FogHelper::DestroyObject(void *object, i32 flags) {
+  char *light = (char *)object;
+  char *p = theRTLHelper.sets[light[0x38]];
+  (*(char **)&curr_set) = p;
+  if (p) {
+    FUN_0058b970((Unk0058b970Elem *)light);
+  }
 }

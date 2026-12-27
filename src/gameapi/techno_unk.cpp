@@ -374,7 +374,7 @@ void Technos_LateUpdate(TechnoArrayWorld_005a7e40 *world, void *, f32) {
 
 // GLOBAL: LEGOBATMAN 0x00ab07f4
 extern GIZMOTYPES_s *gizmotypes;
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 
 // FUNCTION: LEGOBATMAN 0x005a81a0
 i32 Techno_GetOutput(GIZMO_s *gizmo, i32 output, i32 unused) {
@@ -416,7 +416,7 @@ i32 Techno_GetOutput(GIZMO_s *gizmo, i32 output, i32 unused) {
           if (o->use_action == 2)
             return 1;
         } else {
-          if (((u32 *)o->p112c)[1] & ((u32)g_unk0095f730))
+          if (((u32 *)o->p112c)[1] & ((u32)GAMEPAD_SPECIAL))
             return 1;
           if (o->techno->f74 > 0.0f)
             return 1;
@@ -2495,9 +2495,9 @@ struct GrappleCameraView {
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095fc24
 i32 g_unk0095fc24 = 1;
 // GLOBAL: LEGOBATMAN 0x0095fc28
@@ -2545,7 +2545,7 @@ void Grapple_MoveObject(GrappleMoveObj *obj) {
   GrappleMoveObj *both[2];
   nuvec_s offset;
 
-  u32 pressed = obj->pad->pressed & ((u32)g_unk0095f730);
+  u32 pressed = obj->pad->pressed & ((u32)GAMEPAD_SPECIAL);
   obj->flags1310 &= ~0x400;
   if (g_unk009604e0 == -1 || g_unk009604e4 == -1 || g_unk009604e8 == -1)
     return;
@@ -2586,7 +2586,7 @@ void Grapple_MoveObject(GrappleMoveObj *obj) {
     NuVecRotateY(&offset, &offset, obj->target->angle);
     NuVecAdd(&obj->rope_end, &obj->target->position, &offset);
     if (obj->state == 1) {
-      if (obj->pad->pressed & ((u32)g_unk0095f728)) {
+      if (obj->pad->pressed & ((u32)GAMEPAD_JUMP)) {
         Unk5abbd0((Unk5abbd0Obj *)obj);
         return;
       }
@@ -2640,7 +2640,7 @@ void Grapple_MoveObject(GrappleMoveObj *obj) {
     if (obj->animation != g_unk00961974) {
       obj->throw_timer += FRAMETIME;
     }
-    if (obj->pad->pressed & ((u32)g_unk0095f728)) {
+    if (obj->pad->pressed & ((u32)GAMEPAD_JUMP)) {
       if (obj->target->swings) {
         obj->target->cooldown = 1.0f;
       }

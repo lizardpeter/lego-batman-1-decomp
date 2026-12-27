@@ -35,7 +35,7 @@
 #include "utilities_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x0095f750
-i32 g_unk0095f750 = 2128;
+i32 GAMEPAD_SKIP = 2128;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0059ef50
@@ -1634,15 +1634,15 @@ struct FRAME_PAD;
 // GLOBAL: LEGOBATMAN 0x00a97ba4
 nupad_s *g_unk00a97ba4;
 // GLOBAL: LEGOBATMAN 0x0095f724
-u32 g_unk0095f724 = 2048;
+i32 GAMEPAD_START = 2048;
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+extern i32 GAMEPAD_DUP;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+extern i32 GAMEPAD_DDOWN;
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
+extern i32 GAMEPAD_DLEFT;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
+extern i32 GAMEPAD_DRIGHT;
 
 // FUNCTION: LEGOBATMAN 0x005a3260
 void Unk_005a3260(void) {}
@@ -1696,20 +1696,20 @@ i32 ReadPad(i32 port) {
     }
   } else if (mode != 1) {
     if (mode == 3) {
-      gamepad->buttons_pressed |= pad->digital_buttons_pressed & g_unk0095f724;
+      gamepad->buttons_pressed |= pad->digital_buttons_pressed & GAMEPAD_START;
     } else {
       gamepad->left_held = 0;
       axis_x = pad->analog_left_x - 127.5;
       if (axis_x < -85.0f) {
-        gamepad->left_held = g_unk0095f748;
+        gamepad->left_held = GAMEPAD_DLEFT;
       } else if (axis_x > 85.0f) {
-        gamepad->left_held = g_unk0095f74c;
+        gamepad->left_held = GAMEPAD_DRIGHT;
       }
       axis_y = pad->analog_left_y - 127.5;
       if (axis_y < -85.0f) {
-        gamepad->left_held |= g_unk0095f740;
+        gamepad->left_held |= GAMEPAD_DUP;
       } else if (axis_y > 85.0f) {
-        gamepad->left_held |= g_unk0095f744;
+        gamepad->left_held |= GAMEPAD_DDOWN;
       }
       gamepad->left_pressed =
           (gamepad->left_previous ^ gamepad->left_held) & gamepad->left_held;
@@ -1717,15 +1717,15 @@ i32 ReadPad(i32 port) {
       gamepad->right_held = 0;
       axis_x = pad->analog_right_x - 127.5;
       if (axis_x < -85.0f) {
-        gamepad->right_held = g_unk0095f748;
+        gamepad->right_held = GAMEPAD_DLEFT;
       } else if (axis_x > 85.0f) {
-        gamepad->right_held = g_unk0095f74c;
+        gamepad->right_held = GAMEPAD_DRIGHT;
       }
       axis_y = pad->analog_right_y - 127.5;
       if (axis_y < -85.0f) {
-        gamepad->right_held |= g_unk0095f740;
+        gamepad->right_held |= GAMEPAD_DUP;
       } else if (axis_y > 85.0f) {
-        gamepad->right_held |= g_unk0095f744;
+        gamepad->right_held |= GAMEPAD_DDOWN;
       }
       gamepad->right_pressed =
           (gamepad->right_previous ^ gamepad->right_held) & gamepad->right_held;
@@ -1891,7 +1891,7 @@ void DoInput(WORLDINFO_s *world) {
         continue;
       }
     }
-    i32 start = pad->digital_buttons_pressed & g_unk0095f724;
+    i32 start = pad->digital_buttons_pressed & GAMEPAD_START;
     if (!start && GetMenuID() == -1) {
       if (keyboard_port >= 0) {
         if (NuKeyboard_db(1)) {
@@ -1967,8 +1967,8 @@ i32 FUN_005a39b0(void) {
       pressed_device = 1;
     }
   }
-  if ((GamePad[0].buttons_held & g_unk0095f750) != 0 || pressed_device != 0 ||
-      (GamePad[1].buttons_held & g_unk0095f750) != 0) {
+  if ((GamePad[0].buttons_held & GAMEPAD_SKIP) != 0 || pressed_device != 0 ||
+      (GamePad[1].buttons_held & GAMEPAD_SKIP) != 0) {
     skipped = 1;
   }
   NudxInput_Clearflags();
@@ -2095,9 +2095,9 @@ void GizObstacle_SetTechnoControlled(GIZOBSTACLE_s *obstacle, f32 control);
 void Hint_SetComplete(i32 id);
 
 // GLOBAL: LEGOBATMAN 0x0095f72c
-i32 g_unk0095f72c = 128;
+i32 GAMEPAD_ACTION = 128;
 // GLOBAL: LEGOBATMAN 0x0095f730
-i32 g_unk0095f730 = 32;
+i32 GAMEPAD_SPECIAL = 32;
 // GLOBAL: LEGOBATMAN 0x0095ff24
 extern i32 obstacle_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x00960e00
@@ -2127,12 +2127,12 @@ void FUN_005a6750(char *t, char *o) {
       }
       switch (*(u8 *)(t + 0x82)) {
       case 0: {
-        u32 b = ((u32)g_unk0095f730);
+        u32 b = ((u32)GAMEPAD_SPECIAL);
         u32 m =
-            *(u32 *)(*(char **)(o + 0x112c) + 4) & (((u32)g_unk0095f72c) | b);
+            *(u32 *)(*(char **)(o + 0x112c) + 4) & (((u32)GAMEPAD_ACTION) | b);
         if (m == b) {
           *(f32 *)(t + 0x74) = 1.0f;
-        } else if (m == ((u32)g_unk0095f72c)) {
+        } else if (m == ((u32)GAMEPAD_ACTION)) {
           *(f32 *)(t + 0x74) = -1.0f;
           if ((t[0x84] & 1) == 0) {
             Hint_SetComplete(g_unk00960e00);
@@ -2149,10 +2149,10 @@ void FUN_005a6750(char *t, char *o) {
       case 2:
         if ((*(u8 *)(*(char **)(t + 0x78) + 0x12) & 0x10) != 0) {
           u32 m = *(u32 *)(*(char **)(o + 0x112c) + 4) &
-                  (((u32)g_unk0095f72c) | ((u32)g_unk0095f730));
-          if (m == ((u32)g_unk0095f730)) {
+                  (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL));
+          if (m == ((u32)GAMEPAD_SPECIAL)) {
             *(f32 *)(t + 0x74) = 1.0f;
-          } else if (m == ((u32)g_unk0095f72c)) {
+          } else if (m == ((u32)GAMEPAD_ACTION)) {
             *(f32 *)(t + 0x74) = -1.0f;
             if ((t[0x84] & 1) == 0) {
               Hint_SetComplete(g_unk00960e00);
@@ -2193,7 +2193,7 @@ void FUN_005a6750(char *t, char *o) {
       f32 step;
       if (((*(u8 *)(*(char **)(t + 0x78) + 0x12) & 0x10) != 0 &&
            (*(u32 *)(*(char **)(o + 0x112c) + 4) &
-            (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) != 0) ||
+            (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) != 0) ||
           *(f32 *)(*(char **)(o + 0x112c) + 0x3c) != 0.0f) {
         step = FRAMETIME * 3.0;
       } else {

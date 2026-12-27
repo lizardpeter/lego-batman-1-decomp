@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../nu2api/nu3d/nuspecial.h"
+#include "../nu2api/nucore/nuvuvec_consts.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -102,10 +103,9 @@ extern i32 Door_UseCutCam;
 extern nuvec_s Door_CutCamPos0;
 // GLOBAL: LEGOBATMAN 0x00acafe8
 extern nuvec_s Door_CutCamPos1;
+// Where the two players start after a cutscene.
 // GLOBAL: LEGOBATMAN 0x00acb6f0
-extern nuvec_s g_unk00acb6f0;
-// GLOBAL: LEGOBATMAN 0x00acb700
-extern nuvec_s g_unk00acb700;
+VuVec g_unk00acb6f0[2] = {VuVec_Zero, VuVec_Zero};
 
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 i32 StartDoorPositions(void);
@@ -209,8 +209,8 @@ void Players_InitPositions(WORLDINFO_s *world) {
   }
   Door_ExitCameraSplineName[0] = '\0';
   if (g_unk00acb6c0 != 0) {
-    PlayerStart[0].pos = &g_unk00acb6f0;
-    PlayerStart[1].pos = &g_unk00acb700;
+    PlayerStart[0].pos = (nuvec_s *)&g_unk00acb6f0[0];
+    PlayerStart[1].pos = (nuvec_s *)&g_unk00acb6f0[1];
   }
   for (index = 0; index < 8; ++index) {
     PLAYER_POSITION_SOCK position;

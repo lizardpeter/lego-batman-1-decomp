@@ -627,7 +627,7 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   const i32 rows = DivCeil(count, columns);
   const i32 layout_rows = DivCeil(collection->layout_count, columns);
   if (((char *)Game_OptionsSave) != 0 && ((char *)Game_OptionsSave)[0xc] != 0) {
-    dx = (f32)(1.3333333730697632 / g_d3dCoreGrab.GetActiveAspect() * dx);
+    dx = (f32)(1.3333333730697632 / d3dCore.GetActiveAspect() * dx);
     size = (f32)(size * .875);
   }
   i32 found = 0;

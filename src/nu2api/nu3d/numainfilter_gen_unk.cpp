@@ -727,30 +727,27 @@ static f32 NuVecDotInline(f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x006fd6d0
 static f32 NuVecMagSqrInline(f32 *v);
 
-struct Unk_006fdba0_s {
-  i32 key;    // 0x0
-  i32 unk_04; // 0x4
-  i32 count;  // 0x8
-  Unk_006fdba0_s();
-  ~Unk_006fdba0_s();
+// FUNCTION: LEGOBATMAN 0x006fdb90
+NuDataPortEntry::NuDataPortEntry() { refs = 0; }
+
+// FUNCTION: LEGOBATMAN 0x006fdba0
+NuDataPortEntry::~NuDataPortEntry() {}
+
+// The entry's other methods. They are here because declaring them in
+// nu3d_types.h changes the code of unk_006fa8f0.cpp.
+struct NuDataPortEntryMethods : NuDataPortEntry {
   i32 IsKey(i32 v);
   void Push(i32 v, i32 k);
 };
 
-// FUNCTION: LEGOBATMAN 0x006fdb90
-Unk_006fdba0_s::Unk_006fdba0_s() { count = 0; }
-
-// FUNCTION: LEGOBATMAN 0x006fdba0
-Unk_006fdba0_s::~Unk_006fdba0_s() {}
-
 // FUNCTION: LEGOBATMAN 0x006fdbb0
-i32 Unk_006fdba0_s::IsKey(i32 v) { return unk_04 == v; }
+i32 NuDataPortEntryMethods::IsKey(i32 v) { return hash == v; }
 
 // FUNCTION: LEGOBATMAN 0x006fdbc0
-void Unk_006fdba0_s::Push(i32 v, i32 k) {
-  ++count;
-  unk_04 = v;
-  key = k;
+void NuDataPortEntryMethods::Push(i32 v, i32 k) {
+  ++refs;
+  hash = v;
+  value = (void *)k;
 }
 
 struct Unk_006fdbe0_s {
@@ -1613,7 +1610,7 @@ void Unk_InlineUser_006fec20(i32 *width, i32 *height) {
 void Unk_006fec40(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006fec50
-void Unk_006fec50(void) {}
+NuDynamicLight::~NuDynamicLight() {}
 
 struct NuPostFilterParams_fee10 {
   char pad0[0x160];
@@ -2628,17 +2625,11 @@ void FUN_006ff9c0() {
   FUN_006e83b0(a, b);
 }
 
-struct Unk_006ffa40_s {
-  Unk_006fdba0_s entries[256];
-  Unk_006ffa40_s();
-  ~Unk_006ffa40_s();
-};
-
 // FUNCTION: LEGOBATMAN 0x006ffa20
-Unk_006ffa40_s::Unk_006ffa40_s() {}
+NuDataPortManager::NuDataPortManager() {}
 
 // FUNCTION: LEGOBATMAN 0x006ffa40
-Unk_006ffa40_s::~Unk_006ffa40_s() {}
+NuDataPortManager::~NuDataPortManager() {}
 
 // FUNCTION: LEGOBATMAN 0x006ffa60
 void FUN_006ffa60(nueffecttex_s *texture, f32 x, f32 y) {

@@ -10,6 +10,7 @@
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
+#include "../nustreamprocess/nustreamprocess.h"
 #include "nupostfilter_inl.h"
 #include "nutex.h"
 #include "pc/NuMovieGrab_PC_api.h"
@@ -280,7 +281,7 @@ void NuDeferredFilterGen::FUN_007082f0(DeferredLight7082f0 *light, bool first,
   Unk_BindSampled(g_unk029dcc0c, 1);
   Unk_BindSampled(normal, 2);
   Unk_BindSampled(previous, 3);
-  if (g_d3dCoreGrab.f750 != 0) {
+  if (d3dCore.f750 != 0) {
     Unk_BindSampled(shadow_color[0], 4);
     Unk_BindSampled(shadow_color[1], 5);
   } else {
@@ -374,9 +375,9 @@ void NuDeferredFilterGen::FUN_00708a40(nueffecttex_s *a, nueffecttex_s *b,
   i32 n = b1c ? 1 : 2;
   PCGraphicsEffectTextureSetFilterFields(tex14, n, n, 0);
   Unk_BindSampled(tex14, 5);
-  g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
+  d3dCore.FUN_0052bb00(0, 1, 0);
   FUN_006e84a0();
-  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+  d3dCore.FUN_0052bb00(0, 0, 0);
   PCGraphicsBindEffectTexture(0, 5);
 }
 
@@ -404,9 +405,10 @@ u32 Unk_InlineUser_00708ce0(u32 value, u32 align) {
   return Unk_00708ce0(value, align);
 }
 
-void Unk_0058fc70(i32 id);
 // GLOBAL: LEGOBATMAN 0x029f557c
 extern i32 g_unk029f557c;
 
 // FUNCTION: LEGOBATMAN 0x00708cf0
-void NuWaitForOcclusionCalculation(void) { Unk_0058fc70(g_unk029f557c); }
+void NuWaitForOcclusionCalculation(void) {
+  NuStreamProcessManager::WaitForJobs(g_unk029f557c);
+}

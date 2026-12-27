@@ -13,7 +13,7 @@
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
-#include "../../gameapi/unk_005912b0_api.h"
+#include "../../batman/pcsettings.h"
 #include "../gamelib/listman_gen_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
@@ -22,6 +22,7 @@
 #include "../numath/nutrig_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "../nustreamprocess/nustreamprocess.h"
 #include "../nuwin32/d3dCalls_unk_api.h"
 #include "nuanim_gen_api.h"
 #include "numtl.h"
@@ -257,9 +258,9 @@ extern "C" void NuMtlUpdatePS(NUMTL *mtl) {
         *(i16 *)NuShaderManagerRetrieveShader(&mtl->shader, mtl);
   } else {
     i16 *a = (i16 *)NuShaderManagerRetrieveShaderVariant(
-        &mtl->shader, mtl, g_d3dCoreGrab.FUN_0052bac0());
+        &mtl->shader, mtl, d3dCore.FUN_0052bac0());
     i16 *b = (i16 *)NuShaderManagerRetrieveShaderVariant(
-        &mtl->shader, mtl, g_d3dCoreGrab.FUN_0052bae0());
+        &mtl->shader, mtl, d3dCore.FUN_0052bae0());
     mtl->shader.shader_id = *a;
     mtl->shader.shader_variant_id = *b;
   }
@@ -517,9 +518,6 @@ void FUN_006efba0(Unk006efba0Mtl *m) {
   g_unk009a195c = -1.0f;
 }
 
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
-
 struct Unk006efcf0Obj {
   u8 pad0[0x40];
   u8 f40; // 0x40
@@ -553,27 +551,27 @@ void FUN_006efcf0(Unk006efcf0Obj *obj) {
   char a = (obj->f9c & 0xffffff) != 0;
 
   if ((obj->f270 & 0x2000) != 0) {
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 1);
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 3);
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 4);
+    d3dCore.FUN_0052bb00(1, 1, 0);
+    d3dCore.FUN_0052bb00(1, 1, 1);
+    d3dCore.FUN_0052bb00(1, 1, 3);
+    d3dCore.FUN_0052bb00(1, 1, 4);
   } else if ((obj->f40 & 0xf) == 0) {
-    g_d3dCoreGrab.FUN_0052bb00(a, 0, 0);
-    g_d3dCoreGrab.FUN_0052bb00(!mtl->b1, 0, 1);
-    g_d3dCoreGrab.FUN_0052bb00(!mtl->b3, !mtl->b3, 3);
-    g_d3dCoreGrab.FUN_0052bb00(mtl->b5 != 0, mtl->b5 != 0, 4);
+    d3dCore.FUN_0052bb00(a, 0, 0);
+    d3dCore.FUN_0052bb00(!mtl->b1, 0, 1);
+    d3dCore.FUN_0052bb00(!mtl->b3, !mtl->b3, 3);
+    d3dCore.FUN_0052bb00(mtl->b5 != 0, mtl->b5 != 0, 4);
   } else if ((obj->f26e & 1) != 0) {
-    g_d3dCoreGrab.FUN_0052bb00(a, 1, 0);
-    g_d3dCoreGrab.FUN_0052bb00(1, 0, 1);
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 3);
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 4);
+    d3dCore.FUN_0052bb00(a, 1, 0);
+    d3dCore.FUN_0052bb00(1, 0, 1);
+    d3dCore.FUN_0052bb00(1, 1, 3);
+    d3dCore.FUN_0052bb00(1, 1, 4);
   } else {
-    g_d3dCoreGrab.FUN_0052bb00(a, 1, 0);
-    g_d3dCoreGrab.FUN_0052bb00(!mtl->b1, 0, 1);
-    g_d3dCoreGrab.FUN_0052bb00(!mtl->b3, 1, 3);
-    g_d3dCoreGrab.FUN_0052bb00(mtl->b5 != 0, 1, 4);
+    d3dCore.FUN_0052bb00(a, 1, 0);
+    d3dCore.FUN_0052bb00(!mtl->b1, 0, 1);
+    d3dCore.FUN_0052bb00(!mtl->b3, 1, 3);
+    d3dCore.FUN_0052bb00(mtl->b5 != 0, 1, 4);
   }
-  if (g_unk0094c0bb != 0) {
+  if (g_PCSettings.use_hires != 0) {
     u32 f = obj->f270;
     if ((f & 0x100000) != 0) {
       PCDeviceSetRenderState(0x34, 0);
@@ -617,9 +615,9 @@ void FUN_006efcf0(Unk006efcf0Obj *obj) {
   } else {
     PCDeviceSetRenderState(0x34, 0);
     if ((obj->f270 & 0x100) != 0) {
-      g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+      d3dCore.FUN_0052bb00(0, 0, 0);
     } else {
-      g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
+      d3dCore.FUN_0052bb00(0, 1, 0);
     }
   }
 }
@@ -660,7 +658,7 @@ void FUN_006effa0(i32 *p) {
       }
       break;
     }
-    if (g_unk0094c0bb && !g_unk029dcd9c && !(dev->f270 & 0x100000) &&
+    if (g_PCSettings.use_hires && !g_unk029dcd9c && !(dev->f270 & 0x100000) &&
         (!(dev->f40 & 0xf) || (dev->f270 & 0x400000))) {
       PCDeviceSetRenderState(0x34, 1);
     } else {
@@ -883,8 +881,6 @@ extern void **g_unkb109b4;
 extern u32 g_unkb109b8;
 // GLOBAL: LEGOBATMAN 0x00b109bc
 extern void **g_unkb109bc;
-// GLOBAL: LEGOBATMAN 0x0094c074
-extern i32 g_unk0094c074;
 
 struct Unk6f0520Buf;
 struct Unk6f0520BufVtbl {
@@ -1053,7 +1049,7 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
           i += 5;
         } else {
           i32 skip = 0;
-          if (g_unk0094c074 == 0)
+          if (g_PCSettings.texture_quality == 0)
             skip = 1;
           SceneVideoResourcesPC.textures[i] = 0;
           NudxFw_D3DBeginCriticalSection();
@@ -1792,8 +1788,8 @@ extern i32 Unk_006e47a0(void);
 // FUNCTION: LEGOBATMAN 0x007284b0
 i32 FUN_007284b0(i32 a, i32 b) {
   Unk_006e4790(a, b);
-  i32 w = g_d3dCoreGrab.pp.BackBufferWidth;
-  i32 h = g_d3dCoreGrab.pp.BackBufferHeight;
+  i32 w = d3dCore.pp.BackBufferWidth;
+  i32 h = d3dCore.pp.BackBufferHeight;
   NudxFw_D3DBeginCriticalSection();
   nueffecttex_s *tex = NuEffectTexCreate2D(w, h, 1, 1, 1);
   NudxFw_D3DEndCriticalSection();
@@ -2165,13 +2161,6 @@ void Unk72b080::FUN_0072b080(u32 *mem, VARIPTR end) {
   maxv[3] = -3.402823466e+38f;
 }
 
-struct Unk005909e0Obj {
-  void Add(i32 a, u32 b, u32 c, void *src, i32 size, u8 f, u8 g);
-};
-struct Unk005909b0Obj {
-  void Fn();
-};
-
 // GLOBAL: LEGOBATMAN 0x029f3e98
 extern i32 g_unk029f3e98;
 // GLOBAL: LEGOBATMAN 0x029f557c
@@ -2205,7 +2194,7 @@ void FUN_0072bd40(Unk0072bd40Obj *obj) {
   __declspec(align(16)) f32 m[16];
   i32 n;
   i32 sz;
-  Unk005909e0Obj *o;
+  NuStreamProcessJob *o;
 
   if (g_unk029f3e98 != 0) {
     g_unk029f82b0[0] = 5.0f;
@@ -2245,13 +2234,14 @@ void FUN_0072bd40(Unk0072bd40Obj *obj) {
       m[14] = s[14];
       m[15] = s[15];
     }
-    o = (Unk005909e0Obj *)Unk_00590970(g_unk029f557c);
-    o->Add((i32)obj->buf30[(obj->flags74 >> 15) & 1], sz, 0, &obj->f3c, 4, 1,
-           1);
-    o->Add((i32)((Unk0072bd40Src *)obj->p78)->f12c, n, 0, &obj->count, 4, 1, 0);
-    o->Add((i32)obj->f44, obj->f3c << 5, 0x100, &m, 0x40, 1, 0);
-    o->Add((i32)g_unk029f82b0, 0x40, 0, &g_unk00897c08, 4, 1, 0);
-    ((Unk005909b0Obj *)o)->Fn();
+    o = NuStreamProcessJob::Create(g_unk029f557c);
+    o->AddArgument(obj->buf30[(obj->flags74 >> 15) & 1], sz, 0, &obj->f3c, 4, 1,
+                   1);
+    o->AddArgument(((Unk0072bd40Src *)obj->p78)->f12c, n, 0, &obj->count, 4, 1,
+                   0);
+    o->AddArgument(obj->f44, obj->f3c << 5, 0x100, &m, 0x40, 1, 0);
+    o->AddArgument(g_unk029f82b0, 0x40, 0, &g_unk00897c08, 4, 1, 0);
+    o->Run();
   }
 }
 

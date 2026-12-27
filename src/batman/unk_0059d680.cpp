@@ -26,8 +26,25 @@ typedef struct LANGUAGEDATA_s {
   char *name;
 } LANGUAGEDATA;
 
+extern char *g_unk0099e3e8;
+extern char *g_unk0099e3ec;
+extern char *g_unk0099e3f0;
+extern char *g_unk0099e3f4;
+extern char *g_unk0099e3f8;
+extern char *g_unk0099e3fc;
+
+// GLOBAL: LEGOBATMAN 0x0095ec80
+static LANGUAGEDATA Text_LanguageList_Default[] = {
+    {2, g_unk0099e3e8},
+    {5, g_unk0099e3ec},
+    {4, g_unk0099e3f0},
+    {7, g_unk0099e3f4},
+    {6, g_unk0099e3f8},
+    {10, g_unk0099e3fc},
+    {-1, 0},
+};
 // GLOBAL: LEGOBATMAN 0x0095eb90
-extern LANGUAGEDATA *Text_LanguageList;
+LANGUAGEDATA *Text_LanguageList = Text_LanguageList_Default;
 // GLOBAL: LEGOBATMAN 0x0095eb94
 i32 LANGUAGECOUNT = 6;
 

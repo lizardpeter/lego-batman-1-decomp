@@ -4227,7 +4227,7 @@ void FUN_0072feb0(NUMTX *out, NUMTX *view, Unk0072fd90Cam *cam, i32 fast) {
   NuMtxMulVU0(out, view, (NUMTX *)g_unk02a11910);
 }
 
-struct Unk0072ffc0Occlusion {
+struct OcclusionManager {
   u8 initialized;
   u8 enabled;
   char pad2[0x152];
@@ -4292,7 +4292,7 @@ extern i32 g_unk029f1be8;
 // GLOBAL: LEGOBATMAN 0x029f1bfc
 extern i32 g_unk029f1bfc;
 // GLOBAL: LEGOBATMAN 0x009a7330
-extern Unk0072ffc0Occlusion g_unk009a7330;
+extern OcclusionManager g_OcclusionManager;
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuCameraSetEx)
 // FUNCTION: LEGOBATMAN 0x0072ffc0
@@ -4384,8 +4384,8 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
   g_unk029f1bfc = 0;
   NuRndrSetSpecularLightPS(NULL, NULL);
   FUN_006eb340();
-  if (g_unk009a7330.initialized != 0 && g_unk009a7330.enabled != 0) {
-    g_unk009a7330.current_set->queries_prepared = 0;
+  if (g_OcclusionManager.initialized != 0 && g_OcclusionManager.enabled != 0) {
+    g_OcclusionManager.current_set->queries_prepared = 0;
   }
 }
 

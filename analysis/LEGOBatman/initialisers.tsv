@@ -1,94 +1,93 @@
 addr	status	variable	file
-0084bb40	same	g_unk0095f8f0	gameapi/screen_unk.cpp
-0084bb50	missing		
-0084bb60	missing		
-0084bb70	missing		
-0084bb80	missing		
-0084bb90	missing		
-0084bbb0	missing		
-0084bc40	missing		
-0084bc70	missing		
-0084bc90	missing		
-0084bcf0	missing		
-0084bd00	missing		
+0084bb40	missing		
+0084bb50	same	splinetype_flock_batman	batman/status_unk.cpp
+0084bb60	same	splinetype_climbguide_batman	batman/status_unk.cpp
+0084bb70	same	splinetype_pushobstacle_batman	batman/status_unk.cpp
+0084bb80	same	splinetype_penguin_bomb	batman/status_unk.cpp
+0084bb90	same	g_unk009c8fe8	batman/credits_unk.cpp
+0084bbb0	same	g_unk009cae7c	batman/unk_004b18d0.cpp
+0084bc40	same	g_unk009cb360	batman/unk_004db8b0.cpp
+0084bc70	same	g_unk009cd0d8	batman/unk_004f6ca0.cpp
+0084bc90	same	Game_LanguageList	batman/unk_004b18d0.cpp
+0084bcf0	same	g_PCSettings	batman/unk_0051e910.cpp
+0084bd00	same	d3dCore	batman/unk_00524ff0.cpp
 0084bd20	same	nu_keyboard_owner	batman/unk_00524ff0.cpp
-0084bd40	missing		
-0084bd60	missing		
-0084bd70	missing		
-0084bda0	same	g_unk0095f8f8	gameapi/screen_unk.cpp
-0084bdb0	same	g_unk0095f900	gameapi/screen_unk.cpp
-0084bdc0	missing		
-0084bdf0	missing		
-0084be20	missing		
-0084be50	missing		
-0084be80	missing		
-0084beb0	missing		
-0084bee0	missing		
-0084bf50	missing		
-0084bf80	missing		
-0084bfb0	missing		
-0084bfe0	missing		
-0084c010	missing		
-0084c040	missing		
-0084c070	missing		
-0084c0e0	missing		
-0084c0f0	missing		
-0084c120	missing		
-0084c150	missing		
-0084c180	missing		
-0084c1b0	missing		
-0084c1e0	missing		
-0084c210	missing		
-0084c280	missing		
-0084c2b0	missing		
-0084c2e0	missing		
-0084c310	missing		
-0084c340	missing		
-0084c370	missing		
-0084c3a0	missing		
+0084bd40	same	g_nuConsole	nu2api/nuwin32/d3dCalls_unk.cpp
+0084bd60	same	g_unk009d6978	nu2api/nuwin32/d3dCalls_unk.cpp
+0084bd70	same	g_nuSoundMgr	batman/pc/nusound.cpp
+0084bda0	same	theRTLHelper	gameapi/unk_0058b6d0.cpp
+0084bdb0	same	theFogHelper	gameapi/unk_0058b6d0.cpp
+0084bdc0	same	VuVec_X	batman/job_occlusion.cpp
+0084bdf0	same	VuVec_Y	batman/job_occlusion.cpp
+0084be20	same	VuVec_Z	batman/job_occlusion.cpp
+0084be50	same	VuVec_Up	batman/job_occlusion.cpp
+0084be80	same	VuVec_Down	batman/job_occlusion.cpp
+0084beb0	same	VuVec_Zero	batman/job_occlusion.cpp
+0084bee0	same	VuMtx_Identity	batman/job_occlusion.cpp
+0084bf50	same	VuVec_X	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084bf80	same	VuVec_Y	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084bfb0	same	VuVec_Z	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084bfe0	same	VuVec_Up	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084c010	same	VuVec_Down	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084c040	same	VuVec_Zero	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084c070	same	VuMtx_Identity	nu2api/nustreamprocess/nustreamprocessjob.cpp
+0084c0e0	same	?m_oSingleton	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c0f0	same	VuVec_X	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c120	same	VuVec_Y	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c150	same	VuVec_Z	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c180	same	VuVec_Up	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c1b0	same	VuVec_Down	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c1e0	same	VuVec_Zero	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c210	same	VuMtx_Identity	nu2api/nustreamprocess/nustreamprocessjob_pc.cpp
+0084c280	same	VuVec_X	nu2api/nustreamprocess/nustreamprocessmanager.cpp
+0084c2b0	same	VuVec_Y	nu2api/nustreamprocess/nustreamprocessmanager.cpp
+0084c2e0	same	VuVec_Z	nu2api/nustreamprocess/nustreamprocessmanager.cpp
+0084c310	same	VuVec_Up	nu2api/nustreamprocess/nustreamprocessmanager.cpp
+0084c340	same	VuVec_Down	nu2api/nustreamprocess/nustreamprocessmanager.cpp
+0084c370	same	VuVec_Zero	nu2api/nustreamprocess/nustreamprocessmanager.cpp
+0084c3a0	same	VuMtx_Identity	nu2api/nustreamprocess/nustreamprocessmanager.cpp
 0084c410	same	g_unk00a94030	nu2api/nu3d/unk_005941e0.cpp
-0084c4b0	missing		
-0084c4d0	missing		
+0084c4b0	same	g_unk00a94670	nu2api/nu3d/unk_005941e0.cpp
+0084c4d0	same	Text_LanguageList_Default	batman/unk_0059d680.cpp
 0084c520	same	music_man	nu2api/nusound/nusound3_include_unk.cpp
-0084c540	same	g_unk0095f908	gameapi/screen_unk.cpp
-0084c550	same	g_unk0095f910	gameapi/screen_unk.cpp
-0084c560	same	g_unk0095f918	gameapi/screen_unk.cpp
-0084c570	same	g_unk0095f920	gameapi/screen_unk.cpp
-0084c580	same	theRTLHelper	gameapi/unk_0058b6d0.cpp
-0084c590	same	theFogHelper	gameapi/unk_0058b6d0.cpp
-0084c5a0	same	PostVertexShaderCache	nu2api/nu3d/unk_006fa8f0.cpp
-0084c5b0	same	PostPixelShaderCache	nu2api/nu3d/unk_006fa8f0.cpp
-0084c5c0	missing		
-0084c5e0	missing		
-0084c630	missing		
-0084c6b0	missing		
-0084c700	missing		
-0084c710	missing		
-0084c720	missing		
-0084c730	missing		
-0084c740	missing		
-0084c750	missing		
-0084c760	missing		
-0084c770	missing		
+0084c540	missing		
+0084c550	same	g_unk0095f8f0	gameapi/screen_unk.cpp
+0084c560	same	g_unk0095f8f8	gameapi/screen_unk.cpp
+0084c570	same	g_unk0095f900	gameapi/screen_unk.cpp
+0084c580	same	g_unk0095f908	gameapi/screen_unk.cpp
+0084c590	same	g_unk0095f910	gameapi/screen_unk.cpp
+0084c5a0	same	g_unk0095f918	gameapi/screen_unk.cpp
+0084c5b0	same	g_unk0095f920	gameapi/screen_unk.cpp
+0084c5c0	same	g_unk00ac6f4c	gameapi/gamemessages_unk.cpp
+0084c5e0	same	g_customiserInternal	gameapi/customiser_unk.cpp
+0084c630	same	g_unk00963860	gameapi/cutscene_unk.cpp
+0084c6b0	same	g_unk00acb6f0	gameapi/unk_005c1280.cpp
+0084c700	same	LEGO_SPLINETYPE_PUSHOBSTACLE	gameapi/unk_0065e670.cpp
+0084c710	same	LEGO_SPLINETYPE_CLIMBGUIDE	gameapi/unk_0065e670.cpp
+0084c720	same	LEGO_SPLINETYPE_FLOCK	gameapi/unk_0065e670.cpp
+0084c730	same	LEGO_SPLINETYPE_DETONATORGUIDE	gameapi/unk_0065e670.cpp
+0084c740	same	LEGO_SPLINETYPE_BUGWRAPPER	gameapi/unk_0065e670.cpp
+0084c750	same	g_unk00ad4030	nu2api/nu3d/unk_006951b0.cpp
+0084c760	same	PostVertexShaderCache	nu2api/nu3d/unk_006fa8f0.cpp
+0084c770	same	PostPixelShaderCache	nu2api/nu3d/unk_006fa8f0.cpp
 0084c780	same	g_unk029dddd0	nu2api/nu3d/unk_006f3b70.cpp
 0084c7a0	same	g_unk029ddd94	nu2api/nu3d/unk_006f3b70.cpp
-0084c7c0	missing		
-0084c7e0	missing		
-0084c810	missing		
-0084c860	missing		
-0084c890	missing		
-0084c8b0	missing		
-0084c8d0	missing		
-0084c900	missing		
-0084c930	missing		
-0084c960	missing		
-0084c990	missing		
-0084c9c0	missing		
-0084c9f0	missing		
-0084ca60	missing		
-0084ca80	missing		
-0084ca90	missing		
-0084caf0	missing		
-0084cb00	missing		
-0084cb10	missing		
--	extra	d3dCore	batman/pc/d3dCore.cpp
+0084c7c0	same	g_unk029f4648	nu2api/nu3d/unk_00734e80.cpp
+0084c7e0	same	g_unk029f82f0	nu2api/nu3d/unk_00734e80.cpp
+0084c810	same	g_OcclusionManager	nu2api/nu3d/unk_007040c0.cpp
+0084c860	same	g_dynamicLights	nu2api/nu3d/unk_00734e80.cpp
+0084c890	same	g_unk029f82a4	nu2api/nu3d/unk_00734e80.cpp
+0084c8b0	same	g_unk029f557c	nu2api/nu3d/unk_00734e80.cpp
+0084c8d0	same	VuVec_X	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c900	same	VuVec_Y	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c930	same	VuVec_Z	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c960	same	VuVec_Up	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c990	same	VuVec_Down	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c9c0	same	VuVec_Zero	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084c9f0	same	VuMtx_Identity	nu2api/nustreamprocess/nustreamprocessmanager_pc.cpp
+0084ca60	same	g_jobOccCube	batman/job_occlusion.cpp
+0084ca80	same	theClassEditor	gameapi/edtools/unk_0079e2d0.cpp
+0084ca90	same	theLevelEditor	gameapi/edtools/unk_0079e2d0.cpp
+0084caf0	same	theSceneObjectHelper	gameapi/edtools/unk_0079e2d0.cpp
+0084cb00	same	theSplineHelper	gameapi/edtools/unk_0079e2d0.cpp
+0084cb10	same	theKnotHelper	gameapi/edtools/unk_0079e2d0.cpp

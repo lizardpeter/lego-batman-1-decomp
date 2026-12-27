@@ -15,6 +15,7 @@
 #include "nu3d_types.h"
 #include <string.h>
 
+#include "../../batman/pcsettings.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
@@ -2535,14 +2536,13 @@ extern "C" void NuAccumulationMotionBlurEffect(i32 frames, f32 blend, f32 mode,
   motionBlurAccumActiveThisFrame = 1;
 }
 
-extern int g_shadowMethod;
-extern u8 g_shadowsEnabled;
-extern int g_unk0094c0a8;
 extern int g_unk029f2b6c;
 
 // FUNCTION: LEGOBATMAN 0x00714cd0
 void UpdateShadowFlag(void) {
-  if ((g_shadowMethod == 2 && ((char)g_shadowsEnabled)) || g_unk0094c0a8 == 2) {
+  if ((g_PCSettings.shadow_method == 2 &&
+       ((char)g_PCSettings.shadows_enabled)) ||
+      g_PCSettings.dynamic_light_quality == 2) {
     g_unk029f2b6c = 1;
   } else {
     g_unk029f2b6c = 0;

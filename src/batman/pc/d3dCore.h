@@ -1,6 +1,6 @@
 #pragma once
 
-// CD3DCore and g_d3dCoreGrab are the Mac names. Field names are local. Several
+// CD3DCore and d3dCore are the Mac names. Field names are local. Several
 // PC getters were previously attributed to saga-pc's PC_DEVICE_BACKEND.
 #include "../../nu2api/nucore/common.h"
 #include <d3d9.h>
@@ -226,7 +226,6 @@ struct CD3DCore {
   void FUN_0052c160();
   void FUN_0052c230();
   void FUN_0052d030();
-  void FUN_0052d440();
   void FUN_0052ac00();
   void FUN_0052ada0();
   void FUN_0052af60();
@@ -265,6 +264,7 @@ struct CD3DCore {
   void FUN_0052e160();
   void BuildDeviceFromResolution(i32 reposition);
   CD3DCore();
+  ~CD3DCore();
   void FUN_0052e230();
   void SaveSettings();
   void FUN_0052d240(struct nueffecttex_s *texture);
@@ -272,5 +272,5 @@ struct CD3DCore {
   void FUN_0052d320(struct nueffecttex_s *texture);
 };
 
-extern CD3DCore g_d3dCoreGrab;
+extern CD3DCore d3dCore;
 extern i32 PCDeviceLastResult;

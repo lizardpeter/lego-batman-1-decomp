@@ -15,13 +15,16 @@
 #include <string.h>
 
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/job_occlusion_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
+#include "../nucore/virtualstackallocator.h"
 #include "../nulgt_unk_api.h"
 #include "../numath/numaths_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "../nuportal_unk_api.h"
+#include "../nustreamprocess/nustreamprocess.h"
 #include "../nuvp_unk_api.h"
 #include "nuanim_gen_api.h"
 #include "nucamera_gen_api.h"
@@ -40,6 +43,7 @@
 #include "numtl.h"
 
 #include "../../batman/pc/d3dCore.h"
+#include "../../batman/pcsettings.h"
 #include "numainfilter_gen_unk_api.h"
 #include "unk_007040c0_api.h"
 
@@ -1914,6 +1918,15 @@ struct NuProxyAttachment;
 
 // Entries first.
 
+// GLOBAL: LEGOBATMAN 0x029edfa0
+static u8 g_unk029edfa0[0x800];
+// GLOBAL: LEGOBATMAN 0x029f4648
+static VirtualStackAllocator g_unk029f4648(g_unk029edfa0, 0x800);
+
+// The original has all of nu3d in one unit, so this is inlined.
+inline NuDataPortManager::NuDataPortManager() {}
+inline NuDataPortManager::~NuDataPortManager() {}
+
 // GLOBAL: LEGOBATMAN 0x029f82f0
 NuDataPortManager g_unk029f82f0; // the data port manager
 
@@ -2390,8 +2403,7 @@ struct Unk722300 {
   u32 flags;
 };
 
-extern void Unk_0058fc70(i32 id);
-i32 g_unk029f557c;
+extern i32 g_unk029f557c;
 extern i32 PCDeviceHardwareVertexProcessingPC;
 
 // Stand-in for 0x007213d0 (lives in nulgt_unk.cpp): gives FUN_00733f50 its
@@ -2432,7 +2444,7 @@ static void FUN_007213d0(Unk007213d0 *self) {
 // register convention.
 static void FUN_00721520(Unk007213d0 *self) {
   Unk007213d0 *s = self;
-  Unk_0058fc70(g_unk029f557c);
+  NuStreamProcessManager::WaitForJobs(g_unk029f557c);
   u16 *cnt = s->counts;
   u8 *prev = s->tab[(~(s->flags >> 15)) & 1];
   u8 *p = s->tab[(s->flags >> 15) & 1];
@@ -3794,8 +3806,13 @@ struct DynLight738df0 {
   int f12e4;
   char pad2[0x12f0 - 0x12e8];
 };
-struct NuDynamicLight;
 NuDynamicLight g_dynamicLights[20];
+
+// The occlusion job: its registration and its id.
+// GLOBAL: LEGOBATMAN 0x029f82a4
+static i32 g_unk029f82a4 =
+    NuStreamProcessManager::RegisterBinary("job_occlusion", job_occlusion);
+i32 g_unk029f557c = NuUtilNameToHash("job_occlusion");
 extern u8 g_dynamicLightUsed[20];
 
 struct Cam00705500;
@@ -5298,10 +5315,6 @@ struct ClipBox00738e60 {
   ClipV4 mn;
   ClipV4 mx;
 };
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c09c
-extern i32 g_shadowMethod;
 
 // Local copies of the vec4 min/max statics of unk_007040c0.cpp (register
 // convention only reproduces with a same-TU definition).
@@ -5874,7 +5887,8 @@ int ClipLight738e60::FUN_00736250(ClipV4 *a, ClipV4 *b) {
 // FUNCTION: LEGOBATMAN 0x00738e60
 int ClipLight738e60::FUN_00738e60(ClipV4 *a, ClipV4 *b) {
   i32 i = 0;
-  if (((char)g_shadowsEnabled) == 0 || g_shadowMethod != 2) {
+  if (((char)g_PCSettings.shadows_enabled) == 0 ||
+      g_PCSettings.shadow_method != 2) {
     return 0;
   }
   ClipV4 mn;
@@ -6055,7 +6069,8 @@ void FUN_00739020(Unk739020Light *l, char **cursor, i32 arg, void **arr,
     d->fe0 = 0.0f;
   }
   u8 shadow = l->b6;
-  if (((char)g_shadowsEnabled) == 0 || g_shadowMethod != 2) {
+  if (((char)g_PCSettings.shadows_enabled) == 0 ||
+      g_PCSettings.shadow_method != 2) {
     shadow = 0;
   }
   if (shadow != 0) {
@@ -6401,7 +6416,7 @@ void NuDeferredFilterGen::FUN_00739780(Set00739780 *set) {
   NuShaderManagerBindShader(0);
   for (i32 i = 0; i < set_local->count; i++) {
     FUN_006f4a80(shadow_color[i], shadow_depth[i], 0);
-    if (g_d3dCoreGrab.f750 == 0) {
+    if (d3dCore.f750 == 0) {
       FUN_006ea560(1);
     }
     NuMovieGrabClear(0x300, 0xffffffff, 1.0f);
@@ -6411,7 +6426,7 @@ void NuDeferredFilterGen::FUN_00739780(Set00739780 *set) {
     PCDeviceSetRenderState(7, 1);
     PCDeviceSetRenderState(0x17, 4);
     FUN_00737410((ShadowSet00737410 *)set_local->sets[i]);
-    if (g_d3dCoreGrab.f750 == 0) {
+    if (d3dCore.f750 == 0) {
       FUN_006ea560(0);
     }
   }
@@ -7166,20 +7181,13 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
   return clip;
 }
 
-struct Unk0073a5b0 {
-  char pad[0x180];
-  char sub[6][0x2d0];
-  Unk0073a5b0 *Init();
-};
-
 // FUNCTION: LEGOBATMAN 0x0073a5b0
-Unk0073a5b0 *Unk0073a5b0::Init() {
-  char *p = sub[0];
+NuDynamicLight::NuDynamicLight() {
+  char *p = (char *)data + 0x180; // six of 0x2d0
   for (int i = 5; i >= 0; i--) {
     ((Unk738fb0 *)p)->FUN_00738fb0();
     p += 0x2d0;
   }
-  return this;
 }
 
 struct Src007395c0;
@@ -7248,10 +7256,6 @@ struct Unk73a5e0Out {
 extern i32 g_unk00adf718;
 // GLOBAL: LEGOBATMAN 0x00adf71c
 extern i32 g_unk00adf71c;
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c09c
-extern i32 g_shadowMethod;
 
 static inline void NuVecScaleInline(nuvec_s *out, nuvec_s *v, f32 s) {
   out->x = v->x * s;
@@ -7345,7 +7349,8 @@ void FUN_0073a5e0(Unk73a5e0Light *light, char **cursor, i32 arg, void **arr,
     }
   }
   shadow = light->b6;
-  if (((char)g_shadowsEnabled) == 0 || g_shadowMethod != 2) {
+  if (((char)g_PCSettings.shadows_enabled) == 0 ||
+      g_PCSettings.shadow_method != 2) {
     shadow = 0;
   }
   if (shadow != 0) {
@@ -8185,13 +8190,12 @@ void Unk73b470Shadows::FUN_0073b470(Unk73b470Scene *scene) {
 
 // FUNCTION: LEGOBATMAN 0x0073b9c0
 void NuDeferredFilterGen::render() {
-  nueffecttex_s *tex = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *tex = d3dCore.render_textures[0];
   i32 mode = g_unk029dcc24;
-  nueffecttex_s *b = g_d3dCoreGrab.render_textures[2];
-  nueffecttex_s *a = g_d3dCoreGrab.render_textures[1];
-  nueffecttex_s *c = g_d3dCoreGrab.depth_texture != 0
-                         ? g_d3dCoreGrab.depth_texture
-                         : g_d3dCoreGrab.render_textures[3];
+  nueffecttex_s *b = d3dCore.render_textures[2];
+  nueffecttex_s *a = d3dCore.render_textures[1];
+  nueffecttex_s *c = d3dCore.depth_texture != 0 ? d3dCore.depth_texture
+                                                : d3dCore.render_textures[3];
   i32 width;
   NuMovieGrabClear(0x800, 0, 1.0f);
   char ok = (char)FUN_0073a920(a, c);

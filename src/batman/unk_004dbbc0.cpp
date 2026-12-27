@@ -14,6 +14,7 @@
 #include <string.h>
 
 #include "../gameapi/characters_unk_api.h"
+#include "../gameapi/customiser.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
@@ -23,6 +24,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "pc/d3dCore.h"
+#include "pcsettings.h"
 #include "unk_0051e910_api.h"
 #include "unk_005bd720_api.h"
 
@@ -1513,7 +1515,6 @@ void DrawBossHitPoints(i32 a, i32 b) {
   g_unk_00ab39c8 = b;
 }
 
-extern i32 pc_aspect_mode;
 f32 g_unk00943794 = 1222.0f;
 f32 g_unk00943798 = 1145.0f;
 f32 g_unk00943898 = 740.0f;
@@ -1799,9 +1800,9 @@ void InitPanel(i32 flag) {
   f32 w;
   f32 h;
   if (flag) {
-    i32 mode = pc_aspect_mode;
+    i32 mode = g_PCSettings.widescreen;
     if (mode == 3) {
-      mode = g_d3dCoreGrab.nominal_aspect2;
+      mode = d3dCore.nominal_aspect2;
     }
     if (mode == 2) {
       w = 700.0f;
@@ -1853,11 +1854,8 @@ void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 extern "C" void DrawPauseFade(void);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 
-// GLOBAL: LEGOBATMAN 0x00acad64
-extern i32 g_unk00acad64;
-
 // FUNCTION: LEGOBATMAN 0x004e0d80
-i32 Unk_004e0d80(void) { return g_unk00acad64; }
+i32 Unk_004e0d80(void) { return g_customiserInternal.f34; }
 
 struct GIZMOSYS_s;
 struct WorldView005c9920;
@@ -2106,7 +2104,7 @@ void DrawPanel(void) {
     if (menu != 0x11 && menu != 0x12 && menu != 0x13 && menu != 0x10 &&
         CUTSTOPGAME == 0) {
       i32 hide_target;
-      if ((menu != 0xc || g_unk00acad64 != 0) &&
+      if ((menu != 0xc || g_customiserInternal.f34 != 0) &&
           (menu != 0xd || g_unk009cae74 != 0) && menu != 0xe && menu != 8 &&
           menu != 0xf) {
         FUN_004de8f0(paused);

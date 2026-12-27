@@ -30,6 +30,7 @@
 #include "../gamelib/terrain_api.h"
 #include "baseeditor.h"
 #include "edclassinterface.h"
+#include "leveleditor.h"
 #include "specialobject.h"
 #include "unk_00795900_api.h"
 
@@ -150,20 +151,9 @@ void Unk_00799380(EdStream &stream, void *data, i32) {
   stream.SerialiseBuffer(data, 4, 3);
 }
 
-struct Unk_007993a0_SceneSlot {
-  nugscn_s *scene; // 0x00
-  u8 unknown_04[0xa4];
-};
-
-// GLOBAL: LEGOBATMAN 0x02a126d8
-extern i32 g_unk02a126d8;
-struct SceneSlotEntry;
-// GLOBAL: LEGOBATMAN 0x02a1277c
-extern SceneSlotEntry g_unk02a1277c[32];
-
 static inline nugscn_s *Unk_007993a0_GetScene(i32 index) {
   if ((u32)index <= 31) {
-    return ((Unk_007993a0_SceneSlot *)&g_unk02a1277c)[index].scene;
+    return (nugscn_s *)theLevelEditor.scenes[index].scene;
   }
   return NULL;
 }
@@ -180,7 +170,7 @@ void Unk_007993a0(EdStream &stream, void *data, i32) {
     char name[128];
     stream.SerialiseString(name, 128);
     NuSpecialFind(NULL, special, name, 0);
-    for (i32 index = 0; index < g_unk02a126d8; index++) {
+    for (i32 index = 0; index < theLevelEditor.scene_count; index++) {
       if (NuSpecialFind(Unk_007993a0_GetScene(index), special, name, 0)) {
         break;
       }
@@ -3211,27 +3201,6 @@ void ViewStackOwner::Unk_0079cfe0(u32 a, u32 b) {
   list->count++;
 }
 
-// from saga-pc editor/edlevelall.cpp
-struct LevelEditor {
-  u32 unknown_00[12];
-  i32 reset_pending; // 0x30
-  struct SceneEntry {
-    char name[0x20];
-    u32 unknown_20[0x20];
-    u32 value;     // 0xa0
-    i32 flag0 : 1; // 0xa4
-    i32 flag1 : 2;
-    i32 flag3 : 1;
-  } scenes[0x20];          // 0x34
-  BaseEditor *editors;     // 0x1534
-  BaseEditor *last_editor; // 0x1538
-  i32 editor_count;        // 0x153c
-  void RegisterEditor(BaseEditor *editor);
-  void Flush();
-  i32 AddScene(char *name, u32 value, u32 flag, u32 extra);
-  void ClearLevel(i32 index);
-};
-
 struct Unk_0079d060_s {
   i32 field_00; // 0x0
   i32 field_04; // 0x4
@@ -3250,55 +3219,58 @@ Unk_0079d060_s::Unk_0079d060_s() {
 // FUNCTION: LEGOBATMAN 0x0079d070
 void LevelEditor::RegisterEditor(BaseEditor *editor) {
   editor->next = NULL;
-  editor->previous = last_editor;
-  if (last_editor != NULL) {
-    last_editor->next = editor;
+  editor->previous = editors.last;
+  if (editors.last != NULL) {
+    editors.last->next = editor;
   }
-  editor_count++;
-  last_editor = editor;
-  if (editors == NULL) {
-    editors = editor;
+  editors.count++;
+  editors.last = editor;
+  if (editors.first == NULL) {
+    editors.first = editor;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0079d0b0
-i32 LevelEditor::AddScene(char *name, u32 value, u32 flag, u32 extra) {
+i32 LevelEditor::AddScene(char *name, void *scene, u32 flag, u32 extra) {
   i32 found = -1;
-  for (i32 i = 0; i < reset_pending; i++) {
+  for (i32 i = 0; i < scene_count; i++) {
     if (NuStrICmp(scenes[i].name, name) == 0) {
-      scenes[i].value = value;
-      scenes[i].flag0 = flag;
+      scenes[i].scene = scene;
+      scenes[i].active = flag;
       scenes[i].flag3 = flag;
       found = i;
     }
   }
-  if (found == -1 && reset_pending < 0x20) {
-    found = reset_pending++;
+  if (found == -1 && scene_count < 0x20) {
+    found = scene_count++;
     NuStrNCpy(scenes[found].name, name, 0x20);
-    scenes[found].value = value;
-    scenes[found].flag0 = flag;
+    scenes[found].scene = scene;
+    scenes[found].active = flag;
     scenes[found].flag3 = flag;
   }
-  for (BaseEditor *editor = editors; editor != NULL; editor = editor->next)
+  for (BaseEditor *editor = editors.first; editor != NULL;
+       editor = editor->next)
     editor->LoadLevel(found);
   return found;
 }
 
 // FUNCTION: LEGOBATMAN 0x0079d1b0
 void LevelEditor::ClearLevel(i32 index) {
-  scenes[index].flag0 = 0;
-  scenes[index].value = 0;
-  for (BaseEditor *editor = editors; editor != NULL; editor = editor->next) {
+  scenes[index].active = 0;
+  scenes[index].scene = NULL;
+  for (BaseEditor *editor = editors.first; editor != NULL;
+       editor = editor->next) {
     editor->ClearLevel(index);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0079d200
 void LevelEditor::Flush() {
-  for (BaseEditor *editor = editors; editor != NULL; editor = editor->next) {
+  for (BaseEditor *editor = editors.first; editor != NULL;
+       editor = editor->next) {
     editor->Flush();
   }
-  reset_pending = 0;
+  scene_count = 0;
   memset(scenes, 0, sizeof(scenes));
 }
 

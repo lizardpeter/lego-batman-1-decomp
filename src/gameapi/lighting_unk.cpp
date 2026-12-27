@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "../batman/pcsettings.h"
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
@@ -433,12 +434,6 @@ void SetZeroLights(void) {
                         &black, &LightingUnitDirection, &black);
   LightingSetAmbientLight(&nuvec_zero);
 }
-
-// GLOBAL: LEGOBATMAN 0x0094c09c
-extern i32 g_shadowMethod;
-
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
 
 struct nulight_s;
 
@@ -1183,7 +1178,7 @@ void NuRndrEndScene(void);
 
 // FUNCTION: LEGOBATMAN 0x0063faa0
 void FUN_0063faa0(i32) {
-  if (g_shadowsEnabled != 0 && g_shadowMethod == 2 &&
+  if (g_PCSettings.shadows_enabled != 0 && g_PCSettings.shadow_method == 2 &&
       PCShadowCurrentLight != NULL &&
       ((ShadowLightView *)PCShadowCurrentLight)->flag != 0) {
     int old = NuSpecialSetClipping(1, 1);
@@ -1205,7 +1200,7 @@ void FUN_0063faa0(i32) {
 // from saga legoapi/render/light/lighting.cpp
 // FUNCTION: LEGOBATMAN 0x0063fb40
 void EnableShadowMapRendering(i32) {
-  if (g_shadowsEnabled != 0 && g_shadowMethod == 2)
+  if (g_PCSettings.shadows_enabled != 0 && g_PCSettings.shadow_method == 2)
     NuSpecialAddShadowLight(PCShadowCurrentLight);
 }
 
@@ -1222,7 +1217,7 @@ void FUN_0063fb90(void) { NuSpecialClearShadowLights(); }
 
 // FUNCTION: LEGOBATMAN 0x0063fba0
 void Unk_0063fba0(void) {
-  if (g_shadowsEnabled != 0 && g_shadowMethod == 2)
+  if (g_PCSettings.shadows_enabled != 0 && g_PCSettings.shadow_method == 2)
     NuSpecialAddShadowLight(PCShadowCurrentLight);
 }
 

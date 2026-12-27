@@ -4122,7 +4122,7 @@ i32 FUN_005f4550(Unk5f4550Obj *a, u8 *b, i32 c) {
 extern i32 g_unk00960584b;
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 struct Unk5f4730Anim {
   char pad0[0xce];
   i16 sce;
@@ -4264,7 +4264,7 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
         o->b9db = -1;
         return;
       }
-      if (ready == 0 && !(o->p112c->f8 & ((u32)g_unk0095f730))) {
+      if (ready == 0 && !(o->p112c->f8 & ((u32)GAMEPAD_SPECIAL))) {
         if (o->f998 > 0.0f) {
           o->f998 = o->f998 - FRAMETIME;
         } else {
@@ -7237,7 +7237,7 @@ void Unk_InlineUser_playeritems_unk(f32 *v, f32 a, i32 i) {
 }
 
 extern i32 g_unk00960480;
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 extern f32 FRAMETIME;
 
 struct Unk0063a2f0Def {
@@ -7674,7 +7674,7 @@ void FUN_0063a690(GameObject_s *obj_) {
     if (*(f32 *)(obj + 0x98c) > 0.0f) {
       *(f32 *)(obj + 0x98c) = *(f32 *)(obj + 0x98c) - FRAMETIME;
     } else if ((*(u32 *)(*(char **)(obj + 0x112c) + 4) &
-                ((u32)g_unk0095f72c)) == 0) {
+                ((u32)GAMEPAD_ACTION)) == 0) {
       *(i8 *)(obj + 0x9db) = -1;
     }
   }
@@ -7686,7 +7686,7 @@ void FUN_0063a6f0(char *obj) {
     if (*(f32 *)(obj + 0x98c) > 0.0f) {
       *(f32 *)(obj + 0x98c) = *(f32 *)(obj + 0x98c) - FRAMETIME;
     } else if ((*(u32 *)(*(char **)(obj + 0x112c) + 4) &
-                ((u32)g_unk0095f72c)) == 0) {
+                ((u32)GAMEPAD_ACTION)) == 0) {
       *(i8 *)(obj + 0x9db) = -1;
     }
   }

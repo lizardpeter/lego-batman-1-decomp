@@ -10,6 +10,7 @@
 #include "gamemsg_unk.h"
 #include "timer_unk.h"
 
+#include "../batman/pcsettings.h"
 #include "../batman/text_unk_api.h"
 #include "../batman/unk_0042dc90_api.h"
 #include "../batman/unk_005a63c0_api.h"
@@ -1173,7 +1174,6 @@ void FUN_0062d160(void) {
 
 // GLOBAL: LEGOBATMAN 0x00964e54
 i32 g_unk00964e54 = 1;
-extern i32 g_shadowMethod;
 extern i32 g_unk009604ec;
 extern i32 g_unk009604f0;
 extern i32 g_unk009604f4;
@@ -1182,7 +1182,7 @@ struct Unk42e480;
 
 // FUNCTION: LEGOBATMAN 0x0062d440
 void FUN_0062d440(void) {
-  if (g_unk00964e54 == 0 || g_shadowMethod == 2)
+  if (g_unk00964e54 == 0 || g_PCSettings.shadow_method == 2)
     return;
   Unk0062d160Obj *object = (Unk0062d160Obj *)Obj;
   nuvec_s position;

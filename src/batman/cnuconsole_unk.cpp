@@ -189,8 +189,6 @@ typedef struct PC_NATIVE_DEBUG_STATE {    // size 0x508
   u8 write_log;                           // 0x504
   u8 unknown_505[3];                      // 0x505
 #ifdef __cplusplus
-  PC_NATIVE_DEBUG_STATE();
-  ~PC_NATIVE_DEBUG_STATE();
   void InitializeHeader();
   void UpdateGeometry();
   void Initialize();
@@ -332,17 +330,17 @@ void CNuConsole::FUN_0052e8e0() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0052fcd0
-PC_NATIVE_DEBUG_STATE::PC_NATIVE_DEBUG_STATE() {
-  enabled = 1;
-  write_log = 0;
+CNuConsole::CNuConsole() {
+  debug_enabled = 1;
+  output_enabled = 0;
   cursor_x = 0;
   cursor_y = 0;
   line_count = 0;
-  log_file = 0;
+  output = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x0052fcf0
-void CNuConsole::FUN_0052fcf0() {
+CNuConsole::~CNuConsole() {
   if (active) {
     active = 0;
     if (output_enabled) {
@@ -376,19 +374,7 @@ void Unk_InlineUser_cnuconsole_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct PC_DEVICE_STATE_CACHE {
-  void *vertex_declaration;
-  void *index_buffer;
-  void *vertex_buffer;
-  u32 stream_stride;
-  u32 stream_number;
-  u32 stream_offset;
-  void *textures[5];
-  i32 sampler_states[8][14];
-  i32 state_key;
-  i32 render_states[12];
-  void Invalidate();
-};
+#include "../nu2api/nuwin32/pcdevicestatecache.h"
 
 // FUNCTION: LEGOBATMAN 0x0052fdc0
 void PC_DEVICE_STATE_CACHE::Invalidate() {
@@ -466,26 +452,24 @@ extern i32 PCDeviceHardwareVertexProcessingPC;
 i32 Unk_0052fe90(void) { return PCDeviceHardwareVertexProcessingPC; }
 
 // FUNCTION: LEGOBATMAN 0x0052fea0
-void *Unk_0052fea0(void) { return g_d3dCoreGrab.device; }
+void *Unk_0052fea0(void) { return d3dCore.device; }
 
 // FUNCTION: LEGOBATMAN 0x0052feb0
-i32 Unk_0052feb0(void) { return g_d3dCoreGrab.d3d_4; }
+i32 Unk_0052feb0(void) { return d3dCore.d3d_4; }
 
 // FUNCTION: LEGOBATMAN 0x0052fec0
-i32 GetUnk009d08d0() { return g_d3dCoreGrab.f0; }
+i32 GetUnk009d08d0() { return d3dCore.f0; }
 
 // FUNCTION: LEGOBATMAN 0x0052fed0
 void Unk_0052fed0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0052fee0
-i32 FUN_0052fee0() { return g_d3dCoreGrab.device == 0; }
-
-extern PC_DEVICE_STATE_CACHE g_unk009d6978_cache;
+i32 FUN_0052fee0() { return d3dCore.device == 0; }
 
 // FUNCTION: LEGOBATMAN 0x0052fef0
 void FUN_0052fef0() {
-  g_unk009d6978_cache.Invalidate();
-  g_d3dCoreGrab.FUN_0052af60();
+  g_unk009d6978.Invalidate();
+  d3dCore.FUN_0052af60();
 }
 
 // FUNCTION: LEGOBATMAN 0x0052ff10
@@ -494,7 +478,7 @@ void Unk_0052ff10(void) {}
 // FUNCTION: LEGOBATMAN 0x0052ff20
 extern "C" void PCDeviceClear(u32 count, const RECT *rectangles, u32 flags,
                               u32 colour, f32 depth, u32 stencil) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->Clear(count, (const D3DRECT *)rectangles, flags,
                                      colour, depth, stencil);
 }
@@ -502,7 +486,7 @@ extern "C" void PCDeviceClear(u32 count, const RECT *rectangles, u32 flags,
 // FUNCTION: LEGOBATMAN 0x0052ff60
 extern "C" void PCDeviceColorFill(IDirect3DSurface9 *surface, const RECT *rect,
                                   u32 colour) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->ColorFill(surface, rect, colour);
 }
 
@@ -510,7 +494,7 @@ extern "C" void PCDeviceColorFill(IDirect3DSurface9 *surface, const RECT *rect,
 extern "C" void
 PCDeviceCreateAdditionalSwapChain(D3DPRESENT_PARAMETERS *parameters,
                                   IDirect3DSwapChain9 **swap_chain) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->CreateAdditionalSwapChain(parameters, swap_chain);
 }
@@ -519,7 +503,7 @@ PCDeviceCreateAdditionalSwapChain(D3DPRESENT_PARAMETERS *parameters,
 extern "C" void PCDeviceCreateCubeTexture(u32 edge_length, u32 levels,
                                           u32 usage, i32 format, i32 pool,
                                           void **texture, HANDLE *shared) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateCubeTexture(
       edge_length, levels, usage, (D3DFORMAT)format, (D3DPOOL)pool,
       (IDirect3DCubeTexture9 **)texture, shared);
@@ -531,7 +515,7 @@ extern "C" void PCDeviceCreateDepthSurface(u32 width, u32 height, i32 format,
                                            i32 multisample, u32 quality,
                                            BOOL discard, void **surface,
                                            HANDLE *shared_handle) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateDepthStencilSurface(
       width, height, (D3DFORMAT)format, (D3DMULTISAMPLE_TYPE)multisample,
       quality, discard, (IDirect3DSurface9 **)surface, shared_handle);
@@ -545,7 +529,7 @@ extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
   if (PCDeviceHardwareVertexProcessingPC == 0) {
     usage |= 0x10;
   }
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateIndexBuffer(
       size, usage, (D3DFORMAT)format, (D3DPOOL)pool,
       (IDirect3DIndexBuffer9 **)resource, shared_handle);
@@ -556,7 +540,7 @@ extern "C" void PCDeviceCreateOffscreenPlainSurface(u32 width, u32 height,
                                                     i32 format, i32 pool,
                                                     void **surface,
                                                     HANDLE *shared) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateOffscreenPlainSurface(
       width, height, (D3DFORMAT)format, (D3DPOOL)pool,
       (IDirect3DSurface9 **)surface, shared);
@@ -566,7 +550,7 @@ extern "C" void PCDeviceCreateOffscreenPlainSurface(u32 width, u32 height,
 extern "C" void PCDeviceCreateTexture(u32 width, u32 height, u32 levels,
                                       u32 usage, i32 format, i32 pool,
                                       void **texture) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->CreateTexture(width, height, levels, usage, (D3DFORMAT)format,
                             (D3DPOOL)pool, (IDirect3DTexture9 **)texture, NULL);
@@ -580,7 +564,7 @@ extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
   if (PCDeviceHardwareVertexProcessingPC == 0) {
     usage |= 0x10;
   }
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->CreateVertexBuffer(size, usage, vertex_format, (D3DPOOL)pool,
                                  (IDirect3DVertexBuffer9 **)resource, NULL);
@@ -596,7 +580,7 @@ extern "C" void PCDeviceDrawIndexedPrimitive(i32 type, i32 base_vertex,
                                              u32 primitive_count) {
   IDirect3DDevice9 *device;
   extern i32 g_unk009d1080;
-  device = g_d3dCoreGrab.device;
+  device = d3dCore.device;
   ++g_unk009d1080;
   PCDeviceLastResult = device->DrawIndexedPrimitive(
       (D3DPRIMITIVETYPE)type, base_vertex, minimum_vertex, vertex_count,
@@ -613,7 +597,7 @@ extern "C" void PCDeviceDrawIndexedPrimitiveUPPc(
   ++g_unk009d1088;
   g_unk009d6980 = NULL;
   g_unk009d697c = NULL;
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->DrawIndexedPrimitiveUP(
       (D3DPRIMITIVETYPE)type, minimum_vertex, vertex_count, primitive_count,
       indices, (D3DFORMAT)index_format, vertices, stride);
@@ -628,7 +612,7 @@ extern "C" void PCDeviceDrawPrimitiveUPPc(i32 type, u32 count,
   ++g_unk009d1084;
   g_unk009d6980 = NULL;
   g_unk009d697c = NULL;
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->DrawPrimitiveUP((D3DPRIMITIVETYPE)type, count, vertices, stride);
 }
@@ -640,55 +624,55 @@ void Unk_00530330(void) {}
 void Unk_00530340(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00530350
-void FUN_00530350() { g_d3dCoreGrab.FUN_0052afb0(); }
+void FUN_00530350() { d3dCore.FUN_0052afb0(); }
 
 // FUNCTION: LEGOBATMAN 0x00530360
 extern "C" void PCDeviceEndStateBlock(IDirect3DStateBlock9 **block) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->EndStateBlock(block);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530380
 extern "C" void PCDeviceEvictManagedResources() {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->EvictManagedResources();
 }
 
 // FUNCTION: LEGOBATMAN 0x005303a0
 extern "C" i32 PCDeviceGetAvailableTextureMem() {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetAvailableTextureMem();
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x005303c0
 extern "C" void PCDeviceGetClipPlane(u32 index, f32 *plane) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetClipPlane(index, plane);
 }
 
 // FUNCTION: LEGOBATMAN 0x005303e0
 extern "C" void PCDeviceGetClipStatus(D3DCLIPSTATUS9 *status) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetClipStatus(status);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530400
 extern "C" void
 PCDeviceGetCreationParameters(D3DDEVICE_CREATION_PARAMETERS *parameters) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetCreationParameters(parameters);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530420
 extern "C" void PCDeviceGetCurrentTexturePalette(u32 *palette) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetCurrentTexturePalette((UINT *)palette);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530440
 extern "C" void PCDeviceGetDepthStencilSurface(IDirect3DSurface9 **surface) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetDepthStencilSurface(surface);
 }
 
@@ -697,53 +681,53 @@ extern "C" HRESULT PCDeviceCheckFormat(i32 format, i32 resource_type,
                                        u32 usage) {
   D3DCAPS9 caps;
   D3DDISPLAYMODE mode;
-  g_d3dCoreGrab.device->GetDeviceCaps(&caps);
-  g_d3dCoreGrab.d3d->GetAdapterDisplayMode(caps.AdapterOrdinal, &mode);
-  return g_d3dCoreGrab.d3d->CheckDeviceFormat(
+  d3dCore.device->GetDeviceCaps(&caps);
+  d3dCore.d3d->GetAdapterDisplayMode(caps.AdapterOrdinal, &mode);
+  return d3dCore.d3d->CheckDeviceFormat(
       caps.AdapterOrdinal, caps.DeviceType, mode.Format, usage,
       (D3DRESOURCETYPE)resource_type, (D3DFORMAT)format);
 }
 
 // FUNCTION: LEGOBATMAN 0x005304d0
 extern "C" void PCDeviceGetDisplayMode(u32 swap_chain, D3DDISPLAYMODE *mode) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetDisplayMode(swap_chain, mode);
 }
 
 // FUNCTION: LEGOBATMAN 0x005304f0
 extern "C" void PCDeviceGetFrontBufferData(u32 swap_chain,
                                            IDirect3DSurface9 *surface) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetFrontBufferData(swap_chain, surface);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530510
 extern "C" void PCDeviceGetFVFPc(u32 *fvf) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetFVF((DWORD *)fvf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530530
 extern "C" void PCDeviceGetIndices(IDirect3DIndexBuffer9 **indices) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetIndices(indices);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530550
 extern "C" void PCDeviceGetLight(u32 index, D3DLIGHT9 *light) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetLight(index, light);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530570
 extern "C" void PCDeviceGetLightEnable(u32 index, BOOL *enable) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetLightEnable(index, enable);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530590
 extern "C" void PCDeviceGetMaterial(D3DMATERIAL9 *material) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetMaterial(material);
 }
 
@@ -752,41 +736,41 @@ f32 FUN_005305b0(void) { return 0.0f; }
 
 // FUNCTION: LEGOBATMAN 0x005305c0
 extern "C" i32 PCDeviceGetNumberOfSwapChains() {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetNumberOfSwapChains();
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x005305e0
 extern "C" void PCDeviceGetPaletteEntries(u32 palette, PALETTEENTRY *entries) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetPaletteEntries(palette, entries);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530600
 extern "C" void PCDeviceGetPixelShader(IDirect3DPixelShader9 **shader) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetPixelShader(shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530620
 extern "C" void PCDeviceGetPixelShaderConstantBPc(u32 start, BOOL *data,
                                                   u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetPixelShaderConstantB(start, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530650
 extern "C" void PCDeviceGetPixelShaderConstantFPc(u32 start, f32 *data,
                                                   u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetPixelShaderConstantF(start, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530680
 extern "C" void PCDeviceGetPixelShaderConstantIPc(u32 start, i32 *data,
                                                   u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->GetPixelShaderConstantI(start, (int *)data, count);
 }
@@ -794,13 +778,13 @@ extern "C" void PCDeviceGetPixelShaderConstantIPc(u32 start, i32 *data,
 // FUNCTION: LEGOBATMAN 0x005306b0
 extern "C" void PCDeviceGetRasterStatus(u32 swap_chain,
                                         D3DRASTER_STATUS *status) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetRasterStatus(swap_chain, status);
 }
 
 // FUNCTION: LEGOBATMAN 0x005306d0
 extern "C" void PCDeviceGetRenderState(u32 state, u32 *value) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->GetRenderState((D3DRENDERSTATETYPE)state, (DWORD *)value);
 }
@@ -808,33 +792,33 @@ extern "C" void PCDeviceGetRenderState(u32 state, u32 *value) {
 // FUNCTION: LEGOBATMAN 0x005306f0
 extern "C" void PCDeviceGetRenderTarget(u32 index,
                                         IDirect3DSurface9 **surface) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetRenderTarget(index, surface);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530710
 extern "C" void PCDeviceGetRenderTargetData(IDirect3DSurface9 *target,
                                             IDirect3DSurface9 *dest) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetRenderTargetData(target, dest);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530730
 extern "C" void PCDeviceGetSamplerState(u32 stage, i32 state, u32 *value) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetSamplerState(
       stage, (D3DSAMPLERSTATETYPE)state, (DWORD *)value);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530760
 extern "C" void PCDeviceGetScissorRect(RECT *rect) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetScissorRect(rect);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530780
 extern "C" i32 PCDeviceGetSoftwareVertexProcessing() {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetSoftwareVertexProcessing();
   return 0;
 }
@@ -842,33 +826,33 @@ extern "C" i32 PCDeviceGetSoftwareVertexProcessing() {
 // FUNCTION: LEGOBATMAN 0x005307a0
 extern "C" void PCDeviceGetStreamSource(u32 stream, void **buffer, u32 *offset,
                                         u32 *stride) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetStreamSource(
       stream, (IDirect3DVertexBuffer9 **)buffer, offset, stride);
 }
 
 // FUNCTION: LEGOBATMAN 0x005307d0
 extern "C" void PCDeviceGetStreamSourceFreq(u32 stream, u32 *setting) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetStreamSourceFreq(stream, (UINT *)setting);
 }
 
 // FUNCTION: LEGOBATMAN 0x005307f0
 extern "C" void PCDeviceGetSwapChain(u32 index,
                                      IDirect3DSwapChain9 **swap_chain) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetSwapChain(index, swap_chain);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530810
 extern "C" void PCDeviceGetTexture(u32 stage, IDirect3DBaseTexture9 **texture) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetTexture(stage, texture);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530830
 extern "C" void PCDeviceGetTextureStageState(u32 stage, i32 state, u32 *value) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetTextureStageState(
       stage, (D3DTEXTURESTAGESTATETYPE)state, (DWORD *)value);
 }
@@ -876,41 +860,41 @@ extern "C" void PCDeviceGetTextureStageState(u32 stage, i32 state, u32 *value) {
 // FUNCTION: LEGOBATMAN 0x00530860
 extern "C" void PCDeviceGetTransform(D3DTRANSFORMSTATETYPE state,
                                      D3DMATRIX *matrix) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetTransform(state, matrix);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530880
 extern "C" void
 PCDeviceGetVertexDeclaration(IDirect3DVertexDeclaration9 **declaration) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetVertexDeclaration(declaration);
 }
 
 // FUNCTION: LEGOBATMAN 0x005308a0
 extern "C" void PCDeviceGetVertexShader(IDirect3DVertexShader9 **shader) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetVertexShader(shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x005308c0
 extern "C" void PCDeviceGetVertexShaderConstantBPc(u32 start, BOOL *data,
                                                    u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetVertexShaderConstantB(start, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x005308f0
 extern "C" void PCDeviceGetVertexShaderConstantFPc(u32 start, f32 *data,
                                                    u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->GetVertexShaderConstantF(start, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530920
 extern "C" void PCDeviceGetVertexShaderConstantIPc(u32 start, i32 *data,
                                                    u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->GetVertexShaderConstantI(start, (int *)data, count);
 }
@@ -918,27 +902,25 @@ extern "C" void PCDeviceGetVertexShaderConstantIPc(u32 start, i32 *data,
 // FUNCTION: LEGOBATMAN 0x00530950
 extern "C" void NuPs2GetViewport(PC_VIEWPORT *viewport) {
   if (viewport != NULL) {
-    viewport->x = g_d3dCoreGrab.viewport.X;
-    viewport->y = g_d3dCoreGrab.viewport.Y;
-    viewport->width = g_d3dCoreGrab.viewport.Width;
-    viewport->height = g_d3dCoreGrab.viewport.Height;
-    memcpy(&viewport->min_z, &g_d3dCoreGrab.viewport.MinZ,
-           sizeof(viewport->min_z));
-    memcpy(&viewport->max_z, &g_d3dCoreGrab.viewport.MaxZ,
-           sizeof(viewport->max_z));
+    viewport->x = d3dCore.viewport.X;
+    viewport->y = d3dCore.viewport.Y;
+    viewport->width = d3dCore.viewport.Width;
+    viewport->height = d3dCore.viewport.Height;
+    memcpy(&viewport->min_z, &d3dCore.viewport.MinZ, sizeof(viewport->min_z));
+    memcpy(&viewport->max_z, &d3dCore.viewport.MaxZ, sizeof(viewport->max_z));
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00530990
 extern "C" void PCDeviceLightEnable(u32 index, i32 enable) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->LightEnable(index, enable);
 }
 
 // FUNCTION: LEGOBATMAN 0x005309b0
 extern "C" void PCDeviceMultiplyTransform(D3DTRANSFORMSTATETYPE state,
                                           const D3DMATRIX *matrix) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->MultiplyTransform(state, matrix);
 }
 
@@ -946,7 +928,7 @@ extern "C" void PCDeviceMultiplyTransform(D3DTRANSFORMSTATETYPE state,
 extern "C" void PCDeviceProcessVertices(u32 source_start, u32 destination_index,
                                         u32 vertex_count, void *destination,
                                         void *declaration, u32 flags) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->ProcessVertices(
       source_start, destination_index, vertex_count,
       (IDirect3DVertexBuffer9 *)destination,
@@ -955,57 +937,57 @@ extern "C" void PCDeviceProcessVertices(u32 source_start, u32 destination_index,
 
 // FUNCTION: LEGOBATMAN 0x00530a10
 extern "C" void PCDeviceSetClipPlane(u32 index, const f32 *plane) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetClipPlane(index, plane);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530a30
 extern "C" void PCDeviceSetClipStatus(const D3DCLIPSTATUS9 *status) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetClipStatus(status);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530a50
 extern "C" void PCDeviceSetCurrentTexturePalette(u32 palette) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetCurrentTexturePalette(palette);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530a70
 extern "C" void PCDeviceSetCursorPositionEx(i32 x, i32 y, u32 flags) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   device->SetCursorPosition(x, y, flags);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530a90
 extern "C" void PCDeviceSetCursorProperties(u32 x_hot_spot, u32 y_hot_spot,
                                             IDirect3DSurface9 *bitmap) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->SetCursorProperties(x_hot_spot, y_hot_spot, bitmap);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530ac0
 extern "C" void PCDeviceSetDepthStencilSurface(IDirect3DSurface9 *surface) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetDepthStencilSurface(surface);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530ae0
 extern "C" void PCDeviceSetDialogBoxMode(i32 enable) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetDialogBoxMode(enable);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530b70
 extern "C" void PCDeviceSetLight(u32 index, const D3DLIGHT9 *light) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetLight(index, light);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530b90
 extern "C" void PCDeviceSetMaterial(const D3DMATERIAL9 *material) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetMaterial(material);
 }
 
@@ -1068,7 +1050,7 @@ extern "C" void PCDeviceSetRenderState(i32 state, u32 value) {
 submit:
   g_unk009d6b64 = -1;
   PCDeviceLastResult =
-      g_d3dCoreGrab.device->SetRenderState((D3DRENDERSTATETYPE)state, value);
+      d3dCore.device->SetRenderState((D3DRENDERSTATETYPE)state, value);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530e40
@@ -1085,13 +1067,13 @@ extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value) {
     }
     g_unk009d69a4[stage][state] = (i32)value;
   }
-  PCDeviceLastResult = g_d3dCoreGrab.device->SetSamplerState(
-      stage, (D3DSAMPLERSTATETYPE)state, value);
+  PCDeviceLastResult =
+      d3dCore.device->SetSamplerState(stage, (D3DSAMPLERSTATETYPE)state, value);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530eb0
 extern "C" void PCDeviceSetScissorRect(const RECT *rect) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetScissorRect(rect);
 }
 
@@ -1114,7 +1096,7 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
     g_unk009d6984 = stride;
     g_unk009d698c = offset;
   }
-  PCDeviceLastResult = g_d3dCoreGrab.device->SetStreamSource(
+  PCDeviceLastResult = d3dCore.device->SetStreamSource(
       stream, (IDirect3DVertexBuffer9 *)buffer, offset, stride);
 }
 
@@ -1128,7 +1110,7 @@ extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
     }
     g_unk009d6990[stage] = texture;
   }
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->SetTexture(stage, (IDirect3DBaseTexture9 *)texture);
 }
@@ -1136,15 +1118,15 @@ extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
 // FUNCTION: LEGOBATMAN 0x00531110
 extern "C" void NuVpSubmit(const void *viewport) {
   if (viewport != NULL) {
-    g_d3dCoreGrab.SetViewport((const _D3DVIEWPORT9 *)viewport);
+    d3dCore.SetViewport((const _D3DVIEWPORT9 *)viewport);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00531130
 extern "C" i32 PCDeviceShowCursor(i32 show) {
-  if (g_d3dCoreGrab.device != NULL) {
+  if (d3dCore.device != NULL) {
     NudxFw_D3DBeginCriticalSection();
-    IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+    IDirect3DDevice9 *device = d3dCore.device;
     PCDeviceLastResult = device->ShowCursor(show);
     NudxFw_D3DEndCriticalSection();
   }
@@ -1153,7 +1135,7 @@ extern "C" i32 PCDeviceShowCursor(i32 show) {
 
 // FUNCTION: LEGOBATMAN 0x005311b0
 extern "C" i32 PCDeviceTestCooperativeLevel() {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   return device->TestCooperativeLevel();
 }
 
@@ -1162,20 +1144,20 @@ extern "C" void PCDeviceUpdateSurface(IDirect3DSurface9 *src,
                                       const RECT *src_rect,
                                       IDirect3DSurface9 *dst,
                                       const POINT *dst_point) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->UpdateSurface(src, src_rect, dst, dst_point);
 }
 
 // FUNCTION: LEGOBATMAN 0x005311f0
 extern "C" void PCDeviceUpdateTexture(IDirect3DBaseTexture9 *src,
                                       IDirect3DBaseTexture9 *dst) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->UpdateTexture(src, dst);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531210
 extern "C" void PCDeviceValidateDevice(DWORD *passes) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->ValidateDevice(passes);
 }
 
@@ -1217,79 +1199,77 @@ void Unk_00531570(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00531580
 extern "C" void PCDeviceSetVertexShaderMatrix(u32 start, const f32 *matrix) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetVertexShaderConstantF(start, matrix, 4);
 }
 
 // FUNCTION: LEGOBATMAN 0x005315b0
 extern "C" void PCDeviceSetVertexShaderRows(u32 start, const f32 *rows) {
+  PCDeviceLastResult = d3dCore.device->SetVertexShaderConstantF(start, rows, 1);
   PCDeviceLastResult =
-      g_d3dCoreGrab.device->SetVertexShaderConstantF(start, rows, 1);
+      d3dCore.device->SetVertexShaderConstantF(start + 1, rows + 3, 1);
   PCDeviceLastResult =
-      g_d3dCoreGrab.device->SetVertexShaderConstantF(start + 1, rows + 3, 1);
-  PCDeviceLastResult =
-      g_d3dCoreGrab.device->SetVertexShaderConstantF(start + 2, rows + 6, 1);
+      d3dCore.device->SetVertexShaderConstantF(start + 2, rows + 6, 1);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531620
 extern "C" void PCDeviceSetGammaRamp(const D3DGAMMARAMP *ramp) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   device->SetGammaRamp(0, D3DSGR_CALIBRATE, ramp);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531640
 extern "C" void PCDeviceGetGammaRamp(D3DGAMMARAMP *ramp) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   device->GetGammaRamp(0, ramp);
 }
 
-extern i32 g_unk009d6978;
 extern i32 g_unk009d697c;
 extern i32 g_unk009d107c;
 extern u8 PCDeviceStateCacheEnabled;
 
 // FUNCTION: LEGOBATMAN 0x00530bb0
 extern "C" void PCDeviceSetNPatchMode(f32 segments) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetNPatchMode(segments);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530bd0
 extern "C" void PCDeviceSetPaletteEntries(u32 palette,
                                           const PALETTEENTRY *entries) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetPaletteEntries(palette, entries);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530bf0
 extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetPixelShader(shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530c10
 extern "C" void PCDeviceSetPixelShaderConstantBPc(u32 start, const BOOL *data,
                                                   u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetPixelShaderConstantB(start, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530ed0
 extern "C" void PCDeviceSetSoftwareVertexProcessing(BOOL software) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetSoftwareVertexProcessing(software);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531060
 extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetVertexShader(shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531080
 extern "C" void PCDeviceSetVertexShaderConstantBPc(u32 start, const BOOL *data,
                                                    u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetVertexShaderConstantB(start, data, count);
 }
 
@@ -1303,7 +1283,7 @@ extern "C" void PCDeviceReleaseTexture(IDirect3DBaseTexture9 **texture) {
 
 // FUNCTION: LEGOBATMAN 0x00531160
 extern "C" i32 PCDeviceSetCursorPosition(i32 x, i32 y) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   device->SetCursorPosition(x, y, 0);
   return 0;
 }
@@ -1311,21 +1291,21 @@ extern "C" i32 PCDeviceSetCursorPosition(i32 x, i32 y) {
 // FUNCTION: LEGOBATMAN 0x005300b0
 extern "C" void PCDeviceCreatePixelShader(const DWORD *function,
                                           IDirect3DPixelShader9 **shader) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreatePixelShader(function, shader);
 }
 
 // FUNCTION: LEGOBATMAN 0x005300d0
 extern "C" void PCDeviceCreateQuery(D3DQUERYTYPE type,
                                     IDirect3DQuery9 **query) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateQuery(type, query);
 }
 
 // FUNCTION: LEGOBATMAN 0x005300f0
 extern "C" void PCDeviceCreateStateBlock(D3DSTATEBLOCKTYPE type,
                                          IDirect3DStateBlock9 **block) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateStateBlock(type, block);
 }
 
@@ -1333,14 +1313,14 @@ extern "C" void PCDeviceCreateStateBlock(D3DSTATEBLOCKTYPE type,
 extern "C" void
 PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
                                 IDirect3DVertexDeclaration9 **decl) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateVertexDeclaration(elements, decl);
 }
 
 // FUNCTION: LEGOBATMAN 0x005301b0
 extern "C" void PCDeviceCreateVertexShader(const DWORD *function,
                                            IDirect3DVertexShader9 **shader) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateVertexShader(function, shader);
 }
 
@@ -1348,7 +1328,7 @@ extern "C" void PCDeviceCreateVertexShader(const DWORD *function,
 extern "C" void PCDeviceCreateVolumeTexture(u32 width, u32 height, u32 depth,
                                             u32 levels, u32 usage, i32 format,
                                             i32 pool, void **texture) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->CreateVolumeTexture(
       width, height, depth, levels, usage, (D3DFORMAT)format, (D3DPOOL)pool,
       (IDirect3DVolumeTexture9 **)texture, NULL);
@@ -1356,35 +1336,35 @@ extern "C" void PCDeviceCreateVolumeTexture(u32 width, u32 height, u32 depth,
 
 // FUNCTION: LEGOBATMAN 0x00530f70
 extern "C" void PCDeviceSetStreamSourceFreq(u32 stream, u32 setting) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetStreamSourceFreq(stream, setting);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531000
 extern "C" void PCDeviceSetTransform(D3DTRANSFORMSTATETYPE state,
                                      const D3DMATRIX *matrix) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetTransform(state, matrix);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530b00
 extern "C" void PCDeviceSetFVFPc(DWORD fvf) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
-  g_unk009d6978 = 0;
+  IDirect3DDevice9 *device = d3dCore.device;
+  g_unk009d6978.vertex_declaration = 0;
   PCDeviceLastResult = device->SetFVF(fvf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530c40
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetPixelShaderConstantF(reg, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x00530c70
 extern "C" void PCDeviceSetPixelShaderConstantIPc(u32 start, const i32 *data,
                                                   u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->SetPixelShaderConstantI(start, (const int *)data, count);
 }
@@ -1393,28 +1373,28 @@ extern "C" void PCDeviceSetPixelShaderConstantIPc(u32 start, const i32 *data,
 extern "C" void PCDeviceSetTextureStageState(DWORD stage,
                                              D3DTEXTURESTAGESTATETYPE type,
                                              DWORD value) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetTextureStageState(stage, type, value);
 }
 
 // FUNCTION: LEGOBATMAN 0x005310b0
 extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
                                                   u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetVertexShaderConstantF(reg, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x005310e0
 extern "C" void PCDeviceSetVertexShaderConstantI(u32 reg, const i32 *data,
                                                  u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetVertexShaderConstantI(reg, data, count);
 }
 
 // FUNCTION: LEGOBATMAN 0x005302c0
 extern "C" void PCDeviceDrawPrimitive(D3DPRIMITIVETYPE type, u32 start,
                                       u32 count) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   g_unk009d107c++;
   PCDeviceLastResult = device->DrawPrimitive(type, start, count);
 }
@@ -1425,7 +1405,7 @@ extern "C" void PCDeviceStretchRect(IDirect3DSurface9 *src,
                                     IDirect3DSurface9 *dst,
                                     const RECT *dst_rect,
                                     D3DTEXTUREFILTERTYPE filter) {
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->StretchRect(src, src_rect, dst, dst_rect, filter);
 }
@@ -1437,7 +1417,7 @@ extern "C" void PCDeviceSetIndices(IDirect3DIndexBuffer9 *indices) {
       return;
     g_unk009d697c = (i32)indices;
   }
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetIndices(indices);
 }
 
@@ -1445,10 +1425,10 @@ extern "C" void PCDeviceSetIndices(IDirect3DIndexBuffer9 *indices) {
 extern "C" void
 PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl) {
   if (PCDeviceStateCacheEnabled) {
-    if ((IDirect3DVertexDeclaration9 *)g_unk009d6978 == decl)
+    if (g_unk009d6978.vertex_declaration == decl)
       return;
-    g_unk009d6978 = (i32)decl;
+    g_unk009d6978.vertex_declaration = decl;
   }
-  IDirect3DDevice9 *device = g_d3dCoreGrab.device;
+  IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetVertexDeclaration(decl);
 }

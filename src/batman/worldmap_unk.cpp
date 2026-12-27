@@ -129,7 +129,8 @@ static inline VuVec operator+(const VuVec &a, const VuVec &b) {
   return r;
 }
 
-static inline VuVec operator-(const VuVec &a, const VuVec &b) {
+// operator- with a named result, which VC8 orders differently.
+static inline VuVec Difference(const VuVec &a, const VuVec &b) {
   VuVec r;
   r.x = a.x - b.x;
   r.y = a.y - b.y;
@@ -708,7 +709,7 @@ void WorldMap::RenderPointer() {
         WMBEACON_s *b = &beacons[i];
         WorldMapLocation *loc = b->location;
         VuVec dir;
-        dir = loc->pos - GetPointerPos();
+        dir = Difference(loc->pos, GetPointerPos());
         dir.z = dir.w = 0.0f;
         NuVec4NormInline(&dir.x, &dir.x);
         line[0] = dir * (GetPointerRadius() + 0.0075f);
@@ -725,7 +726,7 @@ void WorldMap::RenderPointer() {
           f32 r = (GetPointerRadiusWithScale() - GetPointerRadius()) * 0.5f -
                   0.0075f;
           for (i32 k = 0; k < placed_count; k++) {
-            if (PointerLength(mid - placed[k]) < r * 2.0f) {
+            if (PointerLength(Difference(mid, placed[k])) < r * 2.0f) {
               depth += 0.05f;
               break;
             }

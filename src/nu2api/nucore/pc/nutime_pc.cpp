@@ -6,6 +6,7 @@
 #include "../common.h"
 #include <windows.h>
 
+#include "../../../batman/pcsettings.h"
 #include "../nutime_unk_api.h"
 
 typedef struct nutime_s {
@@ -61,13 +62,12 @@ void NuTimeInitPS(void) {
 // Mac order after NuTimeInitPS: NuLanguageInitPS, NuLanguageSetPS,
 // NuRegionSetPS, NuLanguageConsoleSelectable.
 
-// GLOBAL: LEGOBATMAN 0x0094c044
-extern i32 g_nuPCLanguageDefault;
-
-i32 NuPCDetermineLanguage(i32 language);
+i32 NuPCDetermineLanguage(const char *registry_key);
 
 // FUNCTION: LEGOBATMAN 0x006e3c80
-void NuLanguageInitPS(void) { NuPCDetermineLanguage(g_nuPCLanguageDefault); }
+void NuLanguageInitPS(void) {
+  NuPCDetermineLanguage(g_PCSettings.registry_key);
+}
 
 // FUNCTION: LEGOBATMAN 0x006e3c90
 void NuLanguageSetPS(void) {}

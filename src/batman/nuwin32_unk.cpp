@@ -21,6 +21,7 @@
 #include "../nu2api/nufile/nufile_unk_api.h"
 #include "cnuconsole_unk_api.h"
 #include "pc/d3dCore.h"
+#include "pcsettings.h"
 
 // GLOBAL: LEGOBATMAN 0x009d1340
 char g_unk009d1340[16];
@@ -88,8 +89,6 @@ i32 PCDeviceHardwareVertexProcessingPC;
 bool g_unk009d10c8;
 
 // PcWindowOptions.forceshadermodel (the struct is declared further down).
-// GLOBAL: LEGOBATMAN 0x0094c0c0
-extern i32 g_unk0094c0c0;
 
 class CNuConsole {
 public:
@@ -107,8 +106,8 @@ extern "C" i32 FUN_00525eb0(void) {
   if (g_unk009d10d0) {
     return 1;
   }
-  u32 vertex = g_d3dCoreGrab.caps_10.VertexShaderVersion;
-  u32 pixel = g_d3dCoreGrab.caps_10.PixelShaderVersion;
+  u32 vertex = d3dCore.caps_10.VertexShaderVersion;
+  u32 pixel = d3dCore.caps_10.PixelShaderVersion;
   g_unk009d10d0 = 1;
   if (vertex >= 0xfffe0101 && pixel >= 0xffff0101) {
     PCDeviceHardwareVertexProcessingPC = 1;
@@ -124,21 +123,19 @@ extern "C" i32 FUN_00525eb0(void) {
   }
   if (!PCDeviceHardwareVertexProcessingPC) {
     if (pixel >= 0xffff0100) {
-      g_d3dCoreGrab.SetForceSoftware(1);
+      d3dCore.SetForceSoftware(1);
       PCDeviceHardwareVertexProcessingPC = 1;
-    } else if (g_d3dCoreGrab.GetVendorId() == 0x8086) {
-      g_d3dCoreGrab.SetForceSoftware(1);
+    } else if (d3dCore.GetVendorId() == 0x8086) {
+      d3dCore.SetForceSoftware(1);
       PCDeviceHardwareVertexProcessingPC = 1;
-      if (g_d3dCoreGrab.GetDeviceId() == 0x2572 ||
-          g_d3dCoreGrab.GetDeviceId() == 0x3582 ||
-          g_d3dCoreGrab.GetDeviceId() == 0x2562 ||
-          g_d3dCoreGrab.GetDeviceId() == 0x3577) {
+      if (d3dCore.GetDeviceId() == 0x2572 || d3dCore.GetDeviceId() == 0x3582 ||
+          d3dCore.GetDeviceId() == 0x2562 || d3dCore.GetDeviceId() == 0x3577) {
         g_unk009d10c8 = true;
       }
     }
   }
-  if (g_d3dCoreGrab.GetVendorId() == 0x10de) {
-    switch (g_d3dCoreGrab.GetDeviceId()) {
+  if (d3dCore.GetVendorId() == 0x10de) {
+    switch (d3dCore.GetDeviceId()) {
     case 0x311:
     case 0x312:
     case 0x314:
@@ -155,8 +152,8 @@ extern "C" i32 FUN_00525eb0(void) {
       }
       break;
     }
-  } else if (g_d3dCoreGrab.GetVendorId() == 0x8086) {
-    switch (g_d3dCoreGrab.GetDeviceId()) {
+  } else if (d3dCore.GetVendorId() == 0x8086) {
+    switch (d3dCore.GetDeviceId()) {
     case 0x2582:
     case 0x2772:
     case 0x29b2:
@@ -165,7 +162,7 @@ extern "C" i32 FUN_00525eb0(void) {
       break;
     }
   }
-  switch (g_unk0094c0c0) {
+  switch (g_PCSettings.force_shader_model) {
   case 1:
     PCDeviceHardwareVertexProcessingPC = 1;
     break;
@@ -468,7 +465,6 @@ char PcFilePath[256];
 extern "C"
     __declspec(dllimport) int __stdcall SHCreateDirectoryExA(HWND, LPCSTR,
                                                              void *);
-extern u8 g_unk0094c048;
 
 // FUNCTION: LEGOBATMAN 0x00527670
 void PcCreateUserFolder(char *path) {
@@ -479,7 +475,7 @@ void PcCreateUserFolder(char *path) {
   strcat(path, (char *)g_unk0094d3ac);
   DWORD attr = GetFileAttributesA(path);
   strcat(path, "\\");
-  if (attr == INVALID_FILE_ATTRIBUTES && !((char)g_unk0094c048)) {
+  if (attr == INVALID_FILE_ATTRIBUTES && !((char)g_PCSettings.f408)) {
     SHCreateDirectoryExA(NULL, path, NULL);
   }
 }

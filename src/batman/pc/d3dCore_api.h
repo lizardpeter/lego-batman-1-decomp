@@ -1,5 +1,5 @@
 #pragma once
-// What other files use of batman/pc/g_d3dCoreGrab.cpp.
+// What other files use of batman/pc/d3dCore.cpp.
 
 #include "../../nu2api/nucore/common.h"
 

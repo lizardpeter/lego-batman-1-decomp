@@ -166,7 +166,7 @@ void NuProcessColourFilterGen::destroyTextureResources() {}
 
 // FUNCTION: LEGOBATMAN 0x00702000
 void NuProcessColourFilterGen::render() {
-  nueffecttex_s *scene = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *scene = d3dCore.render_textures[0];
   i32 mode = g_unk029dcc24;
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);

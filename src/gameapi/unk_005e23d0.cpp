@@ -222,7 +222,7 @@ i16 g_unk00961904 = -1;
 // GLOBAL: LEGOBATMAN 0x00961718
 i32 g_unk00961718 = 1;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00ab056c
@@ -249,7 +249,7 @@ void FUN_005e25e0(GameObject_s *object) {
     nuvec_s offset;
     if (o->b1fc & 0x80)
       GameObjectSetCanUse(object, 0, 6, 0, 1.0f);
-    if (o->pad->buttons_pressed & ((u32)g_unk0095f728)) {
+    if (o->pad->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
       FUN_005cf760((char *)o, 0, -1);
       o->flags1310 |= 0x8000;
       f32 ledge_height = o->external_force.y;
@@ -506,7 +506,7 @@ struct SPLINEPOS_s {
 f32 NuVecMag(nuvec_s *v);
 i32 g_unk0096664c = -1;
 // GLOBAL: LEGOBATMAN 0x00ad1fdc
-extern i32 g_unk00ad1fdc;
+extern i32 LEGO_SPLINETYPE_CLIMBGUIDE;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -515,7 +515,7 @@ void FUN_005e2e90(Unk5e2e90World *w) {
   f32 rate = FRAMETIME / (f64)(1.0f / 60.0f);
   i32 i;
   for (i = 0; i < w->count; i++) {
-    if (w->ents[i].id == g_unk00ad1fdc &&
+    if (w->ents[i].id == LEGO_SPLINETYPE_CLIMBGUIDE &&
         NuSpecialExistsFn((nuhspecial_s *)w->ents[i].sp) != 0 &&
         NuSpecialGetVisibilityFn((nuhspecial_s *)w->ents[i].sp) != 0 &&
         !(NuRandFloat() > rate * (f64)0.1f)) {
@@ -591,7 +591,7 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
     memset(w->tbl, 0, 0x2a0);
     w->tblcount = 0;
     for (i = 0; i < w->count; i++) {
-      if (w->ents[i].id == g_unk00ad1fdc &&
+      if (w->ents[i].id == LEGO_SPLINETYPE_CLIMBGUIDE &&
           NuSpecialExistsFn((nuhspecial_s *)w->ents[i].sp) == 0) {
         i16 *sp = (i16 *)w->ents[i].spline;
         if (sp != 0 && *sp >= 1) {
@@ -866,7 +866,7 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 struct GameObject_s;
 struct WORLDINFO_s;
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
@@ -895,7 +895,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
       }
     }
     if (o->b9dd != 5) {
-      if (!(o->info->buttons & ((u32)g_unk0095f728))) {
+      if (!(o->info->buttons & ((u32)GAMEPAD_JUMP))) {
         if (!(o->b1fc & 0x80)) {
           goto read_input;
         }
@@ -1079,8 +1079,8 @@ try_enter:
     o->v958 = o->v8a8;
     FindAnglesXY(&o->v94c, &o->a9c8, 0);
     o->f68 = o->f70 = 0.0f;
-    if (FUN_0065f4b0((char *)WORLD, &o->pos80, &dist, 0, g_unk00ad1fdc,
-                     &entry) &&
+    if (FUN_0065f4b0((char *)WORLD, &o->pos80, &dist, 0,
+                     LEGO_SPLINETYPE_CLIMBGUIDE, &entry) &&
         dist < (f64)0.2f) {
       o->surf = entry;
     } else {
@@ -1300,7 +1300,7 @@ void FUN_005e4500(Unk5e4500Obj *o) {
   if (g_unk00960498 == -1)
     return;
   if (o->b9db == g_unk00960498) {
-    if ((o->input->buttons & ((u32)g_unk0095f728)) != 0) {
+    if ((o->input->buttons & ((u32)GAMEPAD_JUMP)) != 0) {
       o->vel_y = 0.0f;
       o->b9db = -1;
       return;
@@ -1347,8 +1347,8 @@ void FUN_005e4500(Unk5e4500Obj *o) {
   o->v94c = o->normal;
   f32 dist;
   void *entry;
-  if (FUN_0065f4b0((char *)WORLD, &o->pos, &dist, 0, g_unk00ad1fdc, &entry) !=
-          0 &&
+  if (FUN_0065f4b0((char *)WORLD, &o->pos, &dist, 0, LEGO_SPLINETYPE_CLIMBGUIDE,
+                   &entry) != 0 &&
       dist < 0.2f)
     o->surf = entry;
 }

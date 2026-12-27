@@ -7,7 +7,8 @@
 A variable whose starting value is not a constant, or whose class has a constructor, gets a function that the C runtime
 calls through a table, in the order of the units in the link. No annotation names these functions, so the match of
 src/ doesn't cover them. This lists the table's entries, in GOG's exe at the target's addresses, with the variable whose
-initialiser in src/ has that code and refers to the same places:
+initialiser in src/ has that code and refers to the same places. What it leaves for the end of the program (the
+destructor) has to be the same too.
 
     same     src/ has it
     differs  src/ has an initialiser for that variable, with other code
@@ -15,7 +16,7 @@ initialiser in src/ has that code and refers to the same places:
 
 and after them, as "extra", what src/ would run that the original doesn't.
 """
-import struct, sys
+import pefile, struct, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -79,7 +80,9 @@ def compare(tu, symbol, places, theirs, at, orig):
         got = orig.target(at + o, want, relative)
         have = places.of(tu, r.symbol)
         name = r.symbol.name
-        if have and orig.thunk(got) not in {(a + (0 if relative else addend)) & 0xffffffff for a in have}:
+        if name.startswith("??__F"):  # what it registers with atexit
+            why = why or compare(tu, r.symbol, places, theirs, orig.thunk(got), orig)
+        elif have and orig.thunk(got) not in {(a + (0 if relative else addend)) & 0xffffffff for a in have}:
             why = why or f"{name} at +{o:#x} is {got:08x} there"
         mine[o:o + 4] = code[o:o + 4] = bytes(4)
     return "the code" if mine != code else why
@@ -92,7 +95,14 @@ class Original:
         self.view, self.thunk = gog.view, recorded.thunk
 
     def read(self, at, size):
-        return self.view.real.get_data(self.view.placed(at) - self.view.base, size)
+        """Zeros where nothing is: a constant can look like an address."""
+        placed = self.view.placed(at)
+        if placed is None:
+            return bytes(size)
+        try:
+            return self.view.real.get_data(placed - self.view.base, size).ljust(size, b"\0")
+        except pefile.PEFormatError:
+            return bytes(size)
 
     def target(self, at, value, relative):
         if relative:
