@@ -12,10 +12,8 @@
 #include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numath_includes_api.h"
 #include "gameliball_api.h"
-#include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "characters_unk_vars.h"
-#include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
@@ -51,6 +49,7 @@ i32 Grabber_IsActiveGrabber(GameObject_s *object) {
 }
 
 #include "../batman/leveldata_unk.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
@@ -373,6 +372,7 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 // VC8 changes the load order at the end of Grabber_Configure if the
 // following declarations are already visible.
 #include "ai/aisys/AIBugPit_api.h"
+#include "gamelib/terrain_api.h"
 #include "unk_0066e490_api.h"
 
 struct GRVVicModel {

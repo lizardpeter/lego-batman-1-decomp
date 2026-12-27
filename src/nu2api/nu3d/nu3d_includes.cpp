@@ -1584,8 +1584,6 @@ static void FUN_006fdec0(i32 p) {
 // Keeps FUN_006fdec0 alive and static until its caller is in this file.
 void Unk_InlineUser_006fdec0(i32 p) { FUN_006fdec0(p); }
 
-extern void *g_nutex_029dcbec;
-extern void *g_nutex_029dcbf0;
 struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b109d0
 extern NuTexMat16 g_unk00b109d0;
@@ -1887,26 +1885,26 @@ void Unk_InlineUser_006fe500(u32 reg, const f32 *data, i32 floats) {
 // FUNCTION: LEGOBATMAN 0x006fe540
 static void Nu3dSetShaders(nushaderprogram_s *shaders) {
   if (shaders != 0) {
-    if (g_nutex_029dcbec != shaders->vertex) {
+    if (g_curShaders.vertex != shaders->vertex) {
       PCDeviceSetVertexShader((IDirect3DVertexShader9 *)shaders->vertex);
-      g_nutex_029dcbec = shaders->vertex;
+      g_curShaders.vertex = shaders->vertex;
     }
-    if (g_nutex_029dcbf0 != shaders->pixel) {
+    if (g_curShaders.pixel != shaders->pixel) {
       PCDeviceSetPixelShader((IDirect3DPixelShader9 *)shaders->pixel);
-      g_nutex_029dcbf0 = shaders->pixel;
+      g_curShaders.pixel = shaders->pixel;
     }
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    g_nutex_029dcbec = 0;
-    g_nutex_029dcbf0 = 0;
+    g_curShaders.vertex = 0;
+    g_curShaders.pixel = 0;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x006fe5b0
 void Unk_006fe5b0(void) {
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006fe5c0
@@ -3204,8 +3202,8 @@ void FUN_006ff7c0(i32 final_pass) {
     active[n] = g_unk029f3e20;
     n++;
   }
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
   PCDeviceSetRenderState(0x1b, 0);
@@ -3876,19 +3874,19 @@ void NuMotionAccumFilterGen::destroyTextureResources() {
 
 static inline void MotionAccumSetShaders(nushaderprogram_s *shaders) {
   if (shaders != 0) {
-    if (g_nutex_029dcbec != shaders->vertex) {
+    if (g_curShaders.vertex != shaders->vertex) {
       PCDeviceSetVertexShader((IDirect3DVertexShader9 *)shaders->vertex);
-      g_nutex_029dcbec = shaders->vertex;
+      g_curShaders.vertex = shaders->vertex;
     }
-    if (g_nutex_029dcbf0 != shaders->pixel) {
+    if (g_curShaders.pixel != shaders->pixel) {
       PCDeviceSetPixelShader((IDirect3DPixelShader9 *)shaders->pixel);
-      g_nutex_029dcbf0 = shaders->pixel;
+      g_curShaders.pixel = shaders->pixel;
     }
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    g_nutex_029dcbec = 0;
-    g_nutex_029dcbf0 = 0;
+    g_curShaders.vertex = 0;
+    g_curShaders.pixel = 0;
   }
 }
 
@@ -6592,19 +6590,19 @@ struct Unk7150Ctl {
 
 static void Unk7150BindShaders(Unk7150Shaders *s) {
   if (s != 0) {
-    if (g_nutex_029dcbec != s->vs) {
+    if (g_curShaders.vertex != s->vs) {
       PCDeviceSetVertexShader((IDirect3DVertexShader9 *)s->vs);
-      g_nutex_029dcbec = s->vs;
+      g_curShaders.vertex = s->vs;
     }
-    if (g_nutex_029dcbf0 != s->ps) {
+    if (g_curShaders.pixel != s->ps) {
       PCDeviceSetPixelShader((IDirect3DPixelShader9 *)s->ps);
-      g_nutex_029dcbf0 = s->ps;
+      g_curShaders.pixel = s->ps;
     }
   } else {
     PCDeviceSetVertexShader(0);
     PCDeviceSetPixelShader(0);
-    g_nutex_029dcbec = 0;
-    g_nutex_029dcbf0 = 0;
+    g_curShaders.vertex = 0;
+    g_curShaders.pixel = 0;
   }
 }
 
@@ -7809,8 +7807,8 @@ void NuDeferredFilterGen::FUN_007082f0(DeferredLight7082f0 *light, bool first,
     NuMovieGrabClear(0x100, 0xff0000, 1.0f);
   } else if (light->type != 0) {
     DeferredSetOpaqueState();
-    g_nutex_029dcbec = 0;
-    g_nutex_029dcbf0 = 0;
+    g_curShaders.vertex = 0;
+    g_curShaders.pixel = 0;
     Nu3dSetShaders(g_unk029f3e2c);
     PCGraphicsEffectTextureSetFilterFields(previous, 1, 1, 0);
     Unk_BindSampled(previous, 0);
@@ -7841,8 +7839,8 @@ void NuDeferredFilterGen::FUN_007082f0(DeferredLight7082f0 *light, bool first,
                  light->f44, false);
     FUN_006ea560(0);
   }
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
   nushaderprogram_s *shaders;
   if (light->type == 0) {
     if (first) {
@@ -34293,8 +34291,8 @@ void NuDeferredFilterGen::FUN_00739780(Set00739780 *set) {
   M16_00739780 saved_a = (*(M16_00739780 *)&g_unk00b109d0);
   M16_00739780 saved_b = (*(M16_00739780 *)&g_unk029965b0);
   Set00739780 *set_local = set;
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
   NuShaderManagerBindShader(0);
   for (i32 i = 0; i < set_local->count; i++) {
     FUN_006f4a80(shadow_color[i], shadow_depth[i], 0);

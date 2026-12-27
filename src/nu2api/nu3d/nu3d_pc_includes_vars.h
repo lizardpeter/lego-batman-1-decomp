@@ -5,6 +5,15 @@
 
 #include "../nucore/common.h"
 
+// A pair of Direct3D shaders.
+struct nushaderprogram_s {
+  void *vertex; // 0x00
+  void *pixel;  // 0x04
+};
+// The pair that is set in the device.
+// GLOBAL: LEGOBATMAN 0x029dcbec
+extern nushaderprogram_s g_curShaders;
+
 typedef struct Unk_00b08080_s { // size 0x40
   u8 pad_0[0x40];
 } Unk_00b08080_s;

@@ -27,6 +27,7 @@
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // Raw view of the material the FMV draws into.
+#include "nu3d_pc_includes_vars.h"
 #include "numtl.h"
 struct NuFmvBuffer;
 #ifndef MIN
@@ -45,10 +46,6 @@ extern "C" void NuIsRenderingPossible();
 
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0; // app active
-// GLOBAL: LEGOBATMAN 0x029dcbec
-extern void *g_nutex_029dcbec;
-// GLOBAL: LEGOBATMAN 0x029dcbf0
-extern void *g_nutex_029dcbf0;
 
 // GLOBAL: LEGOBATMAN 0x009d0380
 extern CNuConsole g_nuConsole;
@@ -164,8 +161,8 @@ NuFmvBuffer g_unk00a94670[2];
 
 // FUNCTION: LEGOBATMAN 0x005940d0
 void Unk_005940d0(void) {
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x005940e0
@@ -444,8 +441,8 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
   BinkNextFrame(bink);
   NudxInput_Clearflags();
   NuShaderManagerBindShader(0);
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
   return 1;
 }
 
