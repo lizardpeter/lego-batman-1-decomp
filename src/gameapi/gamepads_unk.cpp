@@ -41,6 +41,7 @@
 #include "screen_unk_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
+#include "gamemenuall_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x0095f750
 i32 GAMEPAD_SKIP = 2128;
@@ -1769,17 +1770,12 @@ extern "C" i32 g_unk009cae30;
 extern i32 editor_active;
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
-struct Unk00ad69e4;
-// GLOBAL: LEGOBATMAN 0x00ad69e4
-extern Unk00ad69e4 g_unk00ad69e4[];
 // GLOBAL: LEGOBATMAN 0x00ad7394
 extern i32 memcard_autosavestarted;
 // GLOBAL: LEGOBATMAN 0x00ad739c
 extern f32 memcard_autosavepostdelay;
 // GLOBAL: LEGOBATMAN 0x00ad7398
 extern f32 memcard_autosavepredelay;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00ab0940
 extern i32 NetPaused;
 // GLOBAL: LEGOBATMAN 0x00960308
@@ -1883,10 +1879,10 @@ void DoInput(WORLDINFO_s *world) {
       continue;
     }
     if (Paused == 0 &&
-        ((DoInputMenu *)&g_unk00ad69e4)[GameMenuLevel].menu == -1 &&
+        GameMenu[GameMenuLevel].menu == -1 &&
         g_unk00acb788 == 0 && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
         memcard_autosavestarted == 0 && !(memcard_autosavepostdelay > 0.0f) &&
-        !(memcard_autosavepredelay > 0.0f) && PickupFlickerFrame > 0) {
+        !(memcard_autosavepredelay > 0.0f) && ((u32)GameTimer.update_count) > 0) {
       PauseGame(player->gamepad - GamePad);
       changed = 1;
     } else if ((Paused != 0 || NetPaused != 0) &&

@@ -43,6 +43,7 @@
 #include "../gameapi/gameapi_types.h"
 
 #include "../nu2api/nu3d/nu3d_types.h"
+#include "levels_unk_vars.h"
 void NuMtxSetRotateXYZVU0(numtx_s *matrix, NUANGVEC *angles);
 
 // FUNCTION: LEGOBATMAN 0x004e5600
@@ -3778,10 +3779,6 @@ i16 g_unk009cd8f4;
 // GLOBAL: LEGOBATMAN 0x009cd8f8
 extern "C" i16 g_unk009cd8f8;
 i16 g_unk009cd8f8;
-// GLOBAL: LEGOBATMAN 0x00aca818
-extern u8 HubMissionActive0;
-// GLOBAL: LEGOBATMAN 0x00aca819
-extern u8 HubMissionActive1;
 
 // FUNCTION: LEGOBATMAN 0x004efca0
 void FUN_004efca0(void) {
@@ -3810,8 +3807,8 @@ void FUN_004efca0(void) {
     select = g_unk009cd8bc;
   }
   if (select != -1 || back != -1) {
-    DrawPlayerIconPrompts(HubMissionActive0, select, alpha, -1, back, -1,
-                          g_unk009cda70, HubMissionActive1, select, alpha, -1,
+    DrawPlayerIconPrompts(HubMissionActive[0], select, alpha, -1, back, -1,
+                          g_unk009cda70, HubMissionActive[1], select, alpha, -1,
                           back, -1, g_unk009cda70);
   }
 }

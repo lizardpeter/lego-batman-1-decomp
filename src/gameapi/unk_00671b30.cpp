@@ -32,6 +32,7 @@
 #include "unk_0063feb0_api.h"
 #include "unk_00671b30_vars.h"
 #include "utilities_unk_api.h"
+#include "../batman/levels_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x00671d10
 static void MtxCopy_00671d10(f32 *dst, f32 *src) {
@@ -535,8 +536,6 @@ char *CustomiserInternal::MenuGetItemName(MenuItemType type) {
   return "!UNKNOWN!";
 }
 
-extern char g_flag_00aca818;
-extern u8 HubMissionActive1;
 
 struct Unk672870Vec {
   f32 x, y, z, w;
@@ -622,13 +621,13 @@ void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
 
 // FUNCTION: LEGOBATMAN 0x00672ad0
 void CustomiserInternal::GetActiveWeirdoIndex(i32 *a, i32 *b) {
-  if (g_flag_00aca818) {
-    if (!((char)HubMissionActive1)) {
+  if (HubMissionActive[0]) {
+    if (!((char)HubMissionActive[1])) {
       *a = 0;
       *b = 1;
       return;
     }
-  } else if ((char)HubMissionActive1) {
+  } else if ((char)HubMissionActive[1]) {
     *a = 1;
     *b = 1;
     return;
@@ -995,12 +994,12 @@ void CustomiserInternal::MenuInitialise() {
   }
   visible[14] = 0;
   visible[15] = 0;
-  if (g_flag_00aca818 != 0) {
-    if (((char)HubMissionActive1) != 0) {
+  if (HubMissionActive[0] != 0) {
+    if (((char)HubMissionActive[1]) != 0) {
       goto set;
     }
   } else {
-    if (((char)HubMissionActive1) == 0) {
+    if (((char)HubMissionActive[1]) == 0) {
     set:
       visible[13] = 0;
     }
@@ -1423,11 +1422,9 @@ extern i32 GAMEPAD_DRIGHT;
 extern i32 g_unk0095f778;
 extern i32 g_unk0095f77c;
 
-extern u8 HubMissionActive0;
-extern u8 HubMissionActive1;
 
 static __inline i32 Unk_Slot00674420(i32 k, i32 solo) {
-  if ((!HubMissionActive0 || !HubMissionActive1) && solo != 0) {
+  if ((!HubMissionActive[0] || !HubMissionActive[1]) && solo != 0) {
     return (k + 1) % 2;
   }
   return k;
@@ -1451,7 +1448,7 @@ void CustomiserInternal::MenuProcessInput() {
     if (Customiser_GetSlotState_00610300(sl) == 0) {
       f74[sl] = 0.0f;
     }
-    // HubMissionActive0/1 lie right after HubFreePlayModel.f_0[2].
+    // HubMissionActive[0]/1 lie right after HubFreePlayModel.f_0[2].
     if (((u8 *)&HubFreePlayModel.f_0[2])[k] != 0) {
       if ((a & GAMEPAD_DUP) != 0 || (b & GAMEPAD_DUP) != 0) {
         SignalCyclePart(sl, 1);

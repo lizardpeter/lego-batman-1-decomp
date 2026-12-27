@@ -2752,10 +2752,10 @@ extern CrossFade g_unk0095f918;
 // GLOBAL: LEGOBATMAN 0x0095f920
 class BlackCrossFade;
 extern BlackCrossFade g_unk0095f920;
-struct FadeSystem;
-struct FadeSystem;
+class FadeSystem;
+class FadeSystem;
 // GLOBAL: LEGOBATMAN 0x009cabec
-struct FadeSystem;
+class FadeSystem;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00ad10a4
@@ -3026,7 +3026,7 @@ void Unk_004f7d80(i32 show_legal) {
   (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f918);
   (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f910);
   (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f920);
-  (*(FadeSystem **)(FadeSystem **)&g_unk009cabec) = &(*(FadeSystem *)&g_unk00a97d6c);
+  g_unk009cabec = &(*(FadeSystem *)&g_unk00a97d6c);
   if (g_unk00936e34 != 0) {
     g_unk00ad10a4 = 1;
     g_unk00962144 = 0;

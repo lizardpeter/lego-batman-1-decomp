@@ -24,6 +24,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
+#include "../gameapi/timer_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00478110
@@ -2322,8 +2323,6 @@ extern i32 g_unk00ad125c;
 static f32 g_unk009c622c;
 // GLOBAL: LEGOBATMAN 0x0093dd50
 extern nuvec_s g_unk0093dd50;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 
 struct GAMEMESSAGE_s;
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, unsigned char red,
@@ -2481,7 +2480,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
         NextStatusStage((StatusPacket64 *)pkt);
       }
     } else {
-      u32 frame = PickupFlickerFrame;
+      u32 frame = ((u32)GameTimer.update_count);
       if (frame % 6 < 3 && (frame - 1) % 6 >= 3) {
         NewStatusRumbleBuzz(-1, 0.0f, 0.0f, 2);
       }

@@ -30,6 +30,7 @@
 #include "unk_006334f0_api.h"
 #include "unk_0066ddd0_api.h"
 #include "utilities_unk_api.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x005b6c50
 static f32 NuSinApprox(i32 angle);
@@ -829,8 +830,6 @@ void FUN_005b9c80(GIZOBSTACLE *obstacle);
 void (*GizObstacleUpdateFns[9])(GIZOBSTACLE *obstacle) = {(void (*)(GIZOBSTACLE_s *))FUN_005b9c80, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_NoTrigger, (void (*)(GIZOBSTACLE_s *))Unk_005b8350, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))Unk_005b8360};
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s v010;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 extern i32 obstacle_gizmotype_id;
 
 void AddShoveObject(nuhspecial_s *special, i16 platform_id);
@@ -984,7 +983,7 @@ void GizObstacles_Update(void *world_ptr, void *sys_ptr, f32 dt) {
             }
           } else {
             GameAnimSet_SetVisibility((GAMEANIMSET_s *)obstacle->parts,
-                                      PickupFlickerFrame % 6 < 3);
+                                      ((u32)GameTimer.update_count) % 6 < 3);
           }
         }
       }

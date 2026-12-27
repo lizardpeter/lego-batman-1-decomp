@@ -6501,8 +6501,6 @@ struct SC_PICKUP {
 struct SUPERCOUNTER;
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00967a14
@@ -6728,7 +6726,7 @@ static void FUN_00636930(Unk636d00Obj *world, Unk636930Item *pickup, i32 count,
       if (pickup->timer <= 2.0f) {
         if (pickup->timer <= 0.0f) {
           pickup->flags &= ~2;
-        } else if (PickupFlickerFrame % 6 >= 3) {
+        } else if (((u32)GameTimer.update_count) % 6 >= 3) {
           pickup->flags &= ~0x20;
         }
       }

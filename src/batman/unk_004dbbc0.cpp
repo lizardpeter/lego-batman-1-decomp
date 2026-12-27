@@ -1814,7 +1814,8 @@ void InitPanel(i32 flag) {
   PANEL3DMULY = (f32)(224.0 / (224.0 / h * g_unk00943798));
 }
 
-struct FadeSystem {
+class FadeSystem {
+public:
   void Update();
   void Draw();
 };

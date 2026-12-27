@@ -49,6 +49,8 @@
 #include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
 #include "utilities_unk_api.h"
+#include "gamemenuall_vars.h"
+#include "../batman/levels_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
@@ -86,8 +88,6 @@ extern "C" void Hub_ClearStats(void);
 struct TIMER_s;
 void MenuReset(void);
 
-// GLOBAL: LEGOBATMAN 0x00ad69d0
-extern GAMEMENU_s GameMenu[10];
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 struct TIMER_s;
@@ -1515,8 +1515,6 @@ struct CamWorld00611d20 {
 // GLOBAL: LEGOBATMAN 0x0096350c
 extern i32 g_unk0096350c;
 struct Hold00612dd0;
-// GLOBAL: LEGOBATMAN 0x00aca818
-extern u8 HubMissionActive0;
 f32 NuFmod(f32 a, f32 b);
 
 // FUNCTION: LEGOBATMAN 0x00611d20
@@ -1543,7 +1541,7 @@ void FUN_00611d20(nuvec_s *position, nuvec_s *target) {
     look.y = look.y + (f64)0.34f;
     if (mode_b == 1) {
       i32 idx = g_customiserInternal.swapped;
-      if (HubMissionActive0 == 0) {
+      if (HubMissionActive[0] == 0) {
         idx = (idx + 1) % 2;
       }
       look.x = CAMSLOTS[idx].x;
@@ -1719,8 +1717,6 @@ void Customiser::MenuSaveAndExit() {
 
 // GLOBAL: LEGOBATMAN 0x00ad72c8
 extern i32 MenuStopDraw;
-// GLOBAL: LEGOBATMAN 0x00aca819
-extern u8 HubMissionActive1;
 // GLOBAL: LEGOBATMAN 0x009437e8
 extern f32 MissionDropInAlpha;
 // GLOBAL: LEGOBATMAN 0x00943808
@@ -1749,13 +1745,13 @@ void FUN_00612340() {
   for (i32 i = 0; i < 2; i++) {
     i32 side;
     f32 alpha;
-    if ((HubMissionActive0 == 0 || HubMissionActive1 == 0) &&
+    if ((HubMissionActive[0] == 0 || HubMissionActive[1] == 0) &&
         g_customiserInternal.swapped != 0) {
       side = (i + 1) % 2;
     } else {
       side = i;
     }
-    // HubMissionActive0/1 lie right after HubFreePlayModel.f_0[2].
+    // HubMissionActive[0]/1 lie right after HubFreePlayModel.f_0[2].
     alpha = ((u8 *)&HubFreePlayModel.f_0[2])[i] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(HubFreePlayModel.f_0[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY,
                  0.0f, MissionPlayerIconSize, g_unk009631b0, alpha, alpha, 1,
@@ -1768,9 +1764,9 @@ void FUN_00612340() {
     select[i] = (Customiser_GetSlotState_00610300(side) == 0) & (type >= 11) &
                 select[i];
   }
-  DrawPlayerIconPrompts(HubMissionActive0, select[0] ? g_unk009cd8bc : -1, 1.0f,
+  DrawPlayerIconPrompts(HubMissionActive[0], select[0] ? g_unk009cd8bc : -1, 1.0f,
                         action[0] ? g_unk009cdb54 : -1, cancel[0] ? tBACK : -1,
-                        -1, g_unk009cda70, HubMissionActive1,
+                        -1, g_unk009cda70, HubMissionActive[1],
                         select[1] ? g_unk009cd8bc : -1, 1.0f,
                         action[1] ? g_unk009cdb54 : -1, cancel[1] ? tBACK : -1,
                         -1, g_unk009cda70);

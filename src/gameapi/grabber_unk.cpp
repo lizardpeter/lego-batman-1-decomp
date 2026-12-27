@@ -30,6 +30,7 @@
 #include "unk_00603a30_api.h"
 #include "unk_006334f0_api.h"
 #include "utilities_unk_api.h"
+#include "gameapi_types.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00600790
@@ -965,8 +966,7 @@ struct GRVWorld {
 extern i32 obstacle_gizmotype_id;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-struct LEVELPROGRESS_s;
-extern LEVELPROGRESS_s *LevelProgressData;
+extern LEVELPROGRESS *LevelProgressData;
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 

@@ -1393,10 +1393,6 @@ i32 Unk_004334c0(void) { return 0; }
 
 // GLOBAL: LEGOBATMAN 0x009c9124
 extern i32 g_unk009c9124;
-// GLOBAL: LEGOBATMAN 0x00aca818
-extern u8 HubMissionActive0;
-// GLOBAL: LEGOBATMAN 0x00aca819
-extern u8 HubMissionActive1;
 
 // FUNCTION: LEGOBATMAN 0x004334d0
 void FUN_004334d0(i16 *ids) {
@@ -1409,11 +1405,11 @@ void FUN_004334d0(i16 *ids) {
     return;
   }
   count = 0;
-  if (HubMissionActive0 != 0 && g_unk009c911c.f_0[0] <= 2) {
+  if (HubMissionActive[0] != 0 && g_unk009c911c.f_0[0] <= 2) {
     ids[0] = HubFreePlayModel.f_0[0];
     count = 1;
   }
-  if (HubMissionActive1 != 0 && g_unk009c911c.f_0[1] <= 2) {
+  if (HubMissionActive[1] != 0 && g_unk009c911c.f_0[1] <= 2) {
     ids[count] = HubFreePlayModel.f_0[1];
   }
 }

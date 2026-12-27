@@ -41,6 +41,9 @@
 #include "unk_0067b780_api.h"
 #include "../gameapi/gamemenuall.h"
 #include "levels_unk_api.h"
+#include "players_unk_vars.h"
+#include "../gameapi/gamemenuall_vars.h"
+#include "../gameapi/gameapi_types.h"
 
 // FUNCTION: LEGOBATMAN 0x004aed90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -246,10 +249,8 @@ struct Mission004aee90 {
   u8 pad0[0xc];
   i32 state; // 0xc
 };
-struct FADETYPE {
-  i32 type;
-};
-struct FadeSystem {
+class FadeSystem {
+public:
   i32 SetFade(FADETYPE const &type, u32 frames);
   void SetStage(char stage);
   i32 f0;
@@ -273,13 +274,6 @@ struct MissionSys004b01d0 {
 struct FadeInfo004b01d0 {
   u8 pad0[0xc];
   i32 busy; // 0xc
-};
-struct PlayerProgress004b01d0 {
-  i32 coins;
-  u8 pad4[6 - 4];
-  u8 active;     // 0x6
-  u8 weapon_out; // 0x7
-  u8 pad8[0x14 - 8];
 };
 struct StatusPacket004b01d0 {
   u8 pad0[0xac];
@@ -375,9 +369,6 @@ extern i32 MiniCutCam;
 extern i32 g_unk00acb788;
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
-struct Unk00ad69e4;
-// GLOBAL: LEGOBATMAN 0x00ad69e4
-extern Unk00ad69e4 g_unk00ad69e4[];
 // GLOBAL: LEGOBATMAN 0x0099e4e0
 extern MENUFNINFO_s MenuInfo[0x64];
 struct GameObject_s;
@@ -677,13 +668,13 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
       (*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f && editor_active == 0 &&
       (g_unk00a97bb4 == 0 || g_unk00a97bb4(world) == 0)) {
     if (CUTSTOPGAME == 0 && MiniCutCam == 0 && g_unk00acb788 == 0) {
-      if (((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu != -1) {
+      if (GameMenu[GameMenuLevel].menu != -1) {
         if (MenuAutosaveBusyCheck() == 0 &&
             MenuInfo
-                    [((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu]
+                    [GameMenu[GameMenuLevel].menu]
                         .id != 1 &&
             MenuInfo
-                    [((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu]
+                    [GameMenu[GameMenuLevel].menu]
                         .id != 4) {
           NewMenuBatte(0x3f3, 0, -1);
         } else {
@@ -714,7 +705,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
   ((GameThings004afd60 *)g_sfxThingManager)->ProcessThings(&packet);
   if (g_unk00a28b4c == 0) {
     if (Paused != 0 &&
-        ((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu == 4) {
+        GameMenu[GameMenuLevel].menu == 4) {
       Unk_00535a80((*(Options004aee90 *)&TempOptions).dolby_surround, 0);
     } else {
       Unk_00535a80(((GameSave004aee90 *)Game_)->options.dolby_surround, 0);
@@ -1312,10 +1303,6 @@ extern i32 Arcade;
 extern i32 hub_from_arcade;
 // GLOBAL: LEGOBATMAN 0x00ad12ac
 extern u8 g_unk00ad12ac[8];
-// GLOBAL: LEGOBATMAN 0x00ab3658
-extern PlayerProgress004b01d0 PlayerProgress[8];
-// GLOBAL: LEGOBATMAN 0x00ab36f8
-extern i16 PlayerList[8];
 // GLOBAL: LEGOBATMAN 0x00ab398c
 extern i32 UsePlayerList;
 // GLOBAL: LEGOBATMAN 0x00ab0954
@@ -1958,10 +1945,10 @@ i32 Batte_main(i32 argc, char **argv) {
               ((LevelData004afd60 *)CREDITS_LDATA)))) {
       for (i = 0; i < 8; ++i) {
         if (i < 2) {
-          ((i16 *)&PlayerList)[i] = (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[i];
+          PlayerList[i] = (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[i];
           PlayerProgress[i].active = (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_active[i];
         } else {
-          ((i16 *)&PlayerList)[i] = -1;
+          PlayerList[i] = -1;
           PlayerProgress[i].active = 0;
         }
         PlayerProgress[i].weapon_out = 0;

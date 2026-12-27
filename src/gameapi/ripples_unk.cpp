@@ -20,6 +20,7 @@
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
+#include "timer_unk.h"
 
 void RE_texture_name(NUFPAR *parser);
 void RE_effect_type(NUFPAR *parser);
@@ -384,12 +385,11 @@ void UpdateRippleSet(RIPPLE_SET *set) {
   RippleEraseCount = 0;
 }
 
-extern u32 PickupFlickerFrame;
 extern "C" void DrawRipple(RIPPLE_NODE *node);
 
 // FUNCTION: LEGOBATMAN 0x006565d0
 void DrawRippleSet(RIPPLE_SET *set) {
-  if (PickupFlickerFrame >= 3) {
+  if (((u32)GameTimer.update_count) >= 3) {
     if (set != NULL) {
       RIPPLE_NODE *node = set->newest;
       for (i32 i = 0; i < set->active_count; i++) {

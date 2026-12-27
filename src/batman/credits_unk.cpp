@@ -75,6 +75,7 @@
 #include "unk_0051e910_api.h"
 #include "unk_005be5b0_api.h"
 #include "move_unk_vars.h"
+#include "players_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ab086c
 i32 g_unk00ab086c;
@@ -157,7 +158,6 @@ struct Unk4a64e0Entry {
   u8 b3;
 };
 i32 FreePlayModelCount;
-extern i16 PlayerList[8];
 struct Unk4a64e0Entry;
 Unk4a64e0Entry FreePlayModelList[50];
 
@@ -200,7 +200,7 @@ static i32 Unk_AddCreditEntry(i32 id, u8 flag) {
     goto full;
   }
   if (count < 2) {
-    ((i16 *)&PlayerList)[count] = (i16)id;
+    PlayerList[count] = (i16)id;
   }
   for (i = 0; i < count; i++) {
     if (FreePlayModelList[i].id == id) {
@@ -342,9 +342,9 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
                    0x4000000, ids, 0, 0, 0);
     for (i = 0; ids[i] != -1; i++)
       Unk_AddCreditEntry(ids[i], 0);
-    ((i16 *)&PlayerList)[1] = FreePlayModelCount == 1 ? ((i16 *)&PlayerList)[0]
-                                                      : ((i16 *)&PlayerList)[1];
-    ((i16 *)&PlayerList)[2] = -1;
+    PlayerList[1] = FreePlayModelCount == 1 ? PlayerList[0]
+                                                      : PlayerList[1];
+    PlayerList[2] = -1;
   } else {
     for (i = 0; i < 2; i++) {
       i32 m = models[i];
@@ -357,10 +357,10 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
       Unk_AddCreditEntry(m, 4);
     }
     if (FreePlayModelCount == 1) {
-      ((i16 *)&PlayerList)[1] = ((i16 *)&PlayerList)[0];
-      ((i16 *)&PlayerList)[2] = -1;
+      PlayerList[1] = PlayerList[0];
+      PlayerList[2] = -1;
     } else {
-      ((i16 *)&PlayerList)[FreePlayModelCount] = -1;
+      PlayerList[FreePlayModelCount] = -1;
     }
   }
   if (area != -1 && (flags & 8) == 0) {
@@ -376,20 +376,20 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
   if ((((Unk4a6580Area *)ADataList)[area].flags & 1) != 0) {
     i16 second;
     if ((((Unk4a6580Area *)ADataList)[area].flags & 4) != 0) {
-      second = ((i16 *)&PlayerList)[1];
+      second = PlayerList[1];
       if (second == -1 ||
           (((Unk4a6580Cdata *)CDataList)[second].flags & 0x4000000) == 0 ||
           Collection_Got(second) == 0)
-        ((i16 *)&PlayerList)[1] = ((i16 *)&PlayerList)[0];
+        PlayerList[1] = PlayerList[0];
     } else {
       Unk4a6580Coll *c;
       i32 n;
       i32 bonus;
-      second = ((i16 *)&PlayerList)[1];
+      second = PlayerList[1];
       if (second == -1 ||
           (((Unk4a6580Cdata *)CDataList)[second].flags & 0x2000) == 0 ||
           Collection_Got(second) == 0)
-        ((i16 *)&PlayerList)[1] = ((i16 *)&PlayerList)[0];
+        PlayerList[1] = PlayerList[0];
       c = (Unk4a6580Coll *)VehicleArea_GetCollection(
           (AREADATA_s *)&((Unk4a6580Area *)ADataList)[area]);
       i32 k = 0;
@@ -600,8 +600,6 @@ extern i16 g_unk009363b0;
 // GLOBAL: LEGOBATMAN 0x009363b2
 extern i16 g_unk009363b2;
 extern f32 g_unk009cadec;
-extern char g_unk00ab365eProgress;
-extern char g_unk00ab3672;
 extern i32 g_unk009cacc4;
 extern i32 g_unk009cae54;
 void SetPlayerIDs(i32 id0, i32 id1);
@@ -628,8 +626,8 @@ void Titles_Init(WORLDINFO_s *world) {
   Door_Reset();
   g_unk009cadec = 1.0f;
   if (GAMEDEMO == 0) {
-    g_unk00ab3672 = 0;
-    g_unk00ab365eProgress = 0;
+    PlayerProgress[1].active = 0;
+    PlayerProgress[0].active = 0;
     g_unk009cacc4 = 0;
     g_unk009cae54 = 0;
   }
@@ -726,7 +724,7 @@ i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009ca958
-u32 LevelProgressData;
+LEVELPROGRESS *LevelProgressData;
 
 void Particles_SetDebrisAlwaysOn(char *name, i32 on);
 
@@ -798,7 +796,7 @@ void CreditsClearDebris(char *obj) {
 // FUNCTION: LEGOBATMAN 0x004a77c0
 void FUN_004a77c0(u32 *p) {
   *p = (*p + 0xf) & ~0xfU;
-  LevelProgressData = *p;
+  LevelProgressData = *(LEVELPROGRESS **)p;
   *p += 0x22ec0;
 }
 
@@ -835,13 +833,12 @@ void GameAnimSys_ClearProgress(i32 index);
 // FUNCTION: LEGOBATMAN 0x004a77e0
 void FUN_004a77e0(i32 index, char *src) {
   if (index >= 0) {
-    memset(*(char **)&LevelProgressData + index * 0x2e90, 0, 0x2e90);
-    *(i32 *)(*(char **)&LevelProgressData + index * 0x2e90 + 0x2824) = 0;
-    *(f32 *)(*(char **)&LevelProgressData + index * 0x2e90 + 0x2814) =
-        2000000.0f;
+    memset(&LevelProgressData[index], 0, sizeof(LEVELPROGRESS));
+    LevelProgressData[index].f_2824 = 0;
+    LevelProgressData[index].f_2814 = 2000000.0f;
     if (src) {
-      memcpy(*(char **)&LevelProgressData + index * 0x2e90, src + 0x164,
-             0x2800);
+      memcpy(&LevelProgressData[index], src + 0x164,
+             sizeof(LevelProgressData[index].scene_progress));
     }
   }
   GizmoSysClearLevelProgress(0, index);
@@ -1141,7 +1138,6 @@ i32 g_unk0093fa64 = -1;
 extern i32 FreePlay;
 struct LEVELDATA_s;
 extern LEVELDATA_s *LastLData;
-extern char g_unk00ab3672;
 extern i16 g_unk009363b4;
 extern i16 g_unk009363b8;
 
@@ -1164,20 +1160,20 @@ void FUN_004a8340(void) {
       if (((Unk4a8340Level *)LastLData) != 0 &&
           (((Unk4a8340Level *)LastLData)->f64 & 0x1000000)) {
         i32 r;
-        if (g_unk00ab365eProgress != 0) {
-          if (g_unk00ab3672 == 0) {
+        if (PlayerProgress[0].active != 0) {
+          if (PlayerProgress[1].active == 0) {
             r = 0;
           } else {
             r = qrand() / 0x8000;
           }
-        } else if (g_unk00ab3672 != 0) {
+        } else if (PlayerProgress[1].active != 0) {
           r = 1;
         } else {
           r = qrand() / 0x8000;
         }
-        g_unk0093fa60 = ((i16 *)&PlayerList)[r];
+        g_unk0093fa60 = PlayerList[r];
         if (g_unk0093fa60 == g_unk009363b4 || g_unk0093fa60 == g_unk009363b8) {
-          i32 v = ((i16 *)&PlayerList)[(r - 1) & 1];
+          i32 v = PlayerList[(r - 1) & 1];
           if (v == g_unk009363b4 || v == g_unk009363b8) {
             g_unk0093fa60 = -1;
           } else {
@@ -3826,13 +3822,6 @@ extern i32 Arcade;
 #define WRLD ((char *)WORLD)
 extern i32 g_unk00960674;
 extern i32 g_unk00960678;
-struct Unk14 {
-  u8 b;
-  u8 p1;
-  u16 p2;
-  u32 p4, p8, pc, p10;
-};
-extern Unk14 g_unk00ab3660[8];
 extern TIMER g_unk00a96040;
 extern TIMER g_unk00a95fd0;
 extern f32 g_unk009cb090;
@@ -3872,16 +3861,11 @@ void FUN_004abda0(void) {
   }
   SuperCounters_Reset(g_unk009629c4);
   FUN_004a7ad0();
-  {
-    char **q = (char **)Player;
-    Unk14 *p = g_unk00ab3660;
-    do {
-      p->b = Cheat_IsOn(&Cheat[51]) != 0 ? g_unk00960678 : g_unk00960674;
-      if (*q != 0)
-        (*q)[0x15c7] = (*q)[0x15c6];
-      p++;
-      q++;
-    } while ((i32)p < (i32)&g_unk00ab3660[8]);
+  for (i32 i = 0; i < 8; i++) {
+    PlayerProgress[i].hitpoints =
+        Cheat_IsOn(&Cheat[51]) != 0 ? g_unk00960678 : g_unk00960674;
+    if (Player[i] != 0)
+      ((char *)Player[i])[0x15c7] = ((char *)Player[i])[0x15c6];
   }
   ResetTimer((TIMER_s *)&g_unk00a96040, 0.0f);
   memcpy(g_unk009c59e0, (char *)Game_, 0x7e18);

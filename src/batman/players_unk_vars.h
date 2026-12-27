@@ -43,3 +43,22 @@ extern f32 g_unk009607d0[4];
 
 // GLOBAL: LEGOBATMAN 0x00960820
 extern f32 g_unk00960820[4];
+
+struct GameObject_s;
+
+// What a player has when their character is not in the level.
+struct PLAYERPROGRESS { // size 0x14
+  i32 coins;            // 0x00
+  u16 helmet;           // 0x04
+  u8 active;            // 0x06
+  u8 weapon_out;        // 0x07
+  u8 hitpoints;         // 0x08
+  u8 f_9;               // 0x09
+  u8 f_a;               // 0x0a
+  f32 powerup_time;     // 0x0c
+  i32 attract_count;    // 0x10
+};
+// GLOBAL: LEGOBATMAN 0x00ab3658
+extern PLAYERPROGRESS PlayerProgress[8];
+// GLOBAL: LEGOBATMAN 0x00ab36f8
+extern i16 PlayerList[8];

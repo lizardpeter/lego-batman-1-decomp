@@ -430,6 +430,20 @@ extern u8 (*g_unk00ad68ec)(char *name);
 extern u8 *Game_CharacterSave;
 extern void *edgra_page_scene[8];
 
+// What the game keeps of a level of the current area. Names of the form
+// f_<offset> are made up.
+typedef struct LEVELPROGRESS_s { // size 0x2e90
+  u8 scene_progress[0x2800];     // 0x0000
+  u32 flags;                     // 0x2800: 1 completed
+  u8 pad_2804[0x10];
+  f32 f_2814; // 0x2814
+  u8 pad_2818[0xc];
+  u32 f_2824; // 0x2824
+  u8 pad_2828[0x654];
+  u32 debris_off[4]; // 0x2e7c
+  u8 pad_2e8c[4];
+} LEVELPROGRESS;
+
 typedef struct CHARCONTEXTINFO_s {
   char *name;
   i32 f_4;

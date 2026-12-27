@@ -391,8 +391,6 @@ void MenuInitialiseEx(MENUFNINFO *menu_info, i32 menu_id_count,
   NudxInput_SetMenuInput(-1);
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad69d0
-extern GAMEMENU_s GameMenu[10];
 // GLOBAL: LEGOBATMAN 0x0099e380
 i32 MenuSFX = -1;
 // GLOBAL: LEGOBATMAN 0x0099e384
@@ -508,6 +506,9 @@ void MenuSetPreDrawFn(void (*fn)(MENU_s *menu)) { predrawfn = fn; }
 void MenuSetHeaderDrawFn(void (*fn)(void)) { headerdrawfn = fn; }
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
+// GLOBAL: LEGOBATMAN 0x00ad69d0
+GAMEMENU_s GameMenu[10];
+
 // FUNCTION: LEGOBATMAN 0x006bf550
 void MenuReset(void) {
   memset(GameMenu, 0, sizeof(GameMenu));
@@ -1755,8 +1756,6 @@ struct MenuIdB {
   i32 id;
   char pad[0x18];
 };
-struct Unk00ad69e4;
-extern Unk00ad69e4 g_unk00ad69e4[];
 struct MENUFNINFO_s;
 extern MENUFNINFO_s MenuInfo[0x64];
 
@@ -1773,7 +1772,7 @@ i32 MenuAutosaveBusyCheck(void) {
         !(memcard_autosavepostdelay > 0.0f)) {
       if (MenuValidated == 0)
         return 0;
-      i32 id = ((MenuIdB *)&MenuInfo)[((MenuIdxA *)&g_unk00ad69e4)[i].menu].id;
+      i32 id = ((MenuIdB *)&MenuInfo)[GameMenu[i].menu].id;
       if (id < 1000)
         return 0;
       if (id >= 1031)
@@ -1791,7 +1790,7 @@ i32 FUN_006c1050(void) {
       if (MenuValidated == 0)
         return 0;
       switch (((
-          MenuIdB *)&MenuInfo)[((MenuIdxA *)&g_unk00ad69e4)[GameMenuLevel].menu]
+          MenuIdB *)&MenuInfo)[GameMenu[GameMenuLevel].menu]
                   .id) {
       case 1001:
       case 1007:
@@ -1900,7 +1899,7 @@ i32 Unk_006c1100(void) { return MenuValidated != 0 ? g_unk00ad72f4 : 0; }
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x006c1110
 i32 Menu_CurrentId(void) {
-  return MenuInfo[((MenuIdxA *)&g_unk00ad69e4)[GameMenuLevel].menu].id;
+  return MenuInfo[GameMenu[GameMenuLevel].menu].id;
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7478

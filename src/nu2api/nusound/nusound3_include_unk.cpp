@@ -741,7 +741,7 @@ void GameCam_Reset(GAMECAMERA_s *cam_) {
   cam->f1dc = 1.0f;
   cam->f1c0 = 0.0f;
   cam->f1bc = 0.0f;
-  (*(i32 *)&ObstacleCamSpl) = 0;
+  ObstacleCamSpl = 0;
   MiniCutCam = 0;
   cam->f1e0 = (f32)((CamResetWorld *)WORLD)->level->b0db;
   cam->f1e4 = (f32)((CamResetWorld *)WORLD)->level->b0dc;

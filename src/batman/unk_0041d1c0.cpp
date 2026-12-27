@@ -600,26 +600,14 @@ static __declspec(noinline) void InitCreatureModelFlags(GameObject_s *obj) {
   }
 }
 
-struct Unk0041e150Rec {
-  u32 a;
-  u16 b;
-  u8 c, d, e, f, g;
-  u8 pad;
-  f32 h;
-  u32 i;
-};
 // GLOBAL: LEGOBATMAN 0x009c5974
 i32 g_unk009c5974;
 struct Unk4a64e0Entry;
 // GLOBAL: LEGOBATMAN 0x009ca018
 extern Unk4a64e0Entry FreePlayModelList[];
-// GLOBAL: LEGOBATMAN 0x00ab3658
-extern Unk0041e150Rec PlayerProgress[8];
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-// GLOBAL: LEGOBATMAN 0x00ab36f8
-extern u16 PlayerList[8];
 // GLOBAL: LEGOBATMAN 0x009c5880
 u32 g_unk009c5880[8];
 // GLOBAL: LEGOBATMAN 0x009cdd08
@@ -639,30 +627,30 @@ i32 FUN_0041e150(i32 count) {
     } else if (g_unk009c5974 != 2) {
       PlayerList[n] = *(u16 *)(p + 0x15b0);
     }
-    Unk0041e150Rec *r = &PlayerProgress[n];
-    *(u8 *)((char *)r + 6) = (*(u32 *)(p + 0x1fc) >> 7) & 1;
+    PLAYERPROGRESS *r = &PlayerProgress[n];
+    r->active = (*(u32 *)(p + 0x1fc) >> 7) & 1;
     if (p[0x9db] != 6 && p[0x131d] != 2 &&
         ((*(u32 *)(p + 0x130c) & 0x80000) != 0 || p[0x131d] != 0)) {
-      r->d = 1;
+      r->weapon_out = 1;
     } else {
-      r->d = 0;
+      r->weapon_out = 0;
     }
     u32 *q = *(u32 **)(p + 0xb88);
     if (q)
-      r->a = *q;
+      r->coins = *q;
     else
-      r->a = 0;
-    r->g = p[0x131c] == 1;
+      r->coins = 0;
+    r->f_a = p[0x131c] == 1;
     if (p[0x257] != 0) {
-      r->e = p[0x15c6];
-      r->f = 4;
+      r->hitpoints = p[0x15c6];
+      r->f_9 = 4;
     } else {
-      r->e = p[0x15c7];
-      r->f = p[0x1322];
+      r->hitpoints = p[0x15c7];
+      r->f_9 = p[0x1322];
     }
-    r->i = *(u32 *)(p + 0x1574);
-    r->b = *(u16 *)(p + 0x15ac);
-    r->h = *(f32 *)(p + 0x1278);
+    r->attract_count = *(u32 *)(p + 0x1574);
+    r->helmet = *(u16 *)(p + 0x15ac);
+    r->powerup_time = *(f32 *)(p + 0x1278);
     g_unk009c5880[n] = *(u32 *)(p + 0x1144);
     u8 *t = *(u8 **)(p + 0x114c);
     if (t)
@@ -673,7 +661,7 @@ i32 FUN_0041e150(i32 count) {
   }
   g_unk009c5974 = 0;
   for (i32 j = n; j < 8; j++)
-    PlayerList[j] = 0xffff;
+    PlayerList[j] = -1;
   return n;
 }
 
@@ -2081,8 +2069,6 @@ extern i32 g_unk00960e88;
 extern i32 g_unk00aca208;
 // GLOBAL: LEGOBATMAN 0x009696f0
 extern NUMTX numtx_identity;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00960578
 extern i32 g_unk00960578;
 // GLOBAL: LEGOBATMAN 0x00936904
@@ -2395,7 +2381,7 @@ void TerrainPlayer(GameObject_s *obj) {
           object->player_active == 0 && (object->flags130c & 0x40000000) == 0 &&
           object->jump_variant_state == 0 && object->character_context != 0 &&
           object->character_context != 0x1c && object->floor_surface != 8 &&
-          (PickupFlickerFrame >= 2 || (object->flags1f8 & 5) != 0) &&
+          (((u32)GameTimer.update_count) >= 2 || (object->flags1f8 & 5) != 0) &&
           (object->ground_flags & 3) != 0 &&
           object->supporting_platform_id == -1 &&
           speed_sq <= movement_threshold * movement_threshold &&
@@ -3734,7 +3720,7 @@ static __declspec(noinline) void FUN_00424a20(Unk424a20Obj *obj, i32 reflect) {
   i32 idx = ch->f213;
   nuvec_s s;
   if (obj->f1321 == 0 && ch->f227 > 0 && obj->f11d0 > 0.0f) {
-    if ((PickupFlickerFrame & 3) >= 2)
+    if ((((u32)GameTimer.update_count) & 3) >= 2)
       return;
     s.x = 1.0f;
   } else {
@@ -5160,8 +5146,6 @@ extern i32 complexsockposition_forcesock;
 extern i32 movegamecamera_forcesock;
 // GLOBAL: LEGOBATMAN 0x00ab089c
 extern i32 ResetBits;
-// GLOBAL: LEGOBATMAN 0x00ab3661
-extern u8 g_unk00ab3661[];
 i32 GetMaxHitPoints(GameObject_s *object);
 void SetHitPoints(GameObject_s *object, i32 hp);
 
@@ -5266,10 +5250,10 @@ void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
     }
     if (((*(u8 *)&ResetBits) & 8) != 0) {
       player_index = OF(i8, object, 0x24c);
-      if (g_unk00ab3661[player_index * 20 + 1] != 0) {
+      if (PlayerProgress[player_index].f_a != 0) {
         OF(u8, object, 0x131c) = 1;
       }
-      OF(u8, object, 0x1322) = g_unk00ab3661[player_index * 20];
+      OF(u8, object, 0x1322) = PlayerProgress[player_index].f_9;
     }
     ResetPlayerAI((GameObject_s *)object);
     OF(nuvec_s, object, 0x1b4) = OF(nuvec_s, object, 0x5c);

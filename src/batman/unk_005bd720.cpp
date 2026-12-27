@@ -38,6 +38,7 @@
 #include "text_unk_api.h"
 #include "unk_0051e910_api.h"
 #include "../nu2api/nucore/nuapi_unk.h"
+#include "../gameapi/gamemenuall_vars.h"
 
 // Header statics: this TU's copies (Game_Configure inlines NuFabs).
 // FUNCTION: LEGOBATMAN 0x005bd700
@@ -149,8 +150,6 @@ void NetworkSyncPause() {
     PauseGame_ExtraCodeFn();
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad69d0
-extern GAMEMENU_s GameMenu[10];
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ab094c

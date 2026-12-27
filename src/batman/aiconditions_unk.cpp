@@ -794,7 +794,9 @@ struct Ai445230Obj {
   Ai445230Data *disguise; // 0x1574
   u8 pad1578[0x1648 - 0x1578];
 };
-extern struct Unk449f70Obj *g_unk00ab364c;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab364c
+extern GameObject_s *Obj;
 extern i32 HIGHGAMEOBJECT;
 extern i32 FreePlay;
 extern i32 g_unk00936e34;
@@ -835,7 +837,7 @@ void FUN_00445230(i32 check_hostility) {
   Ai445230Obj *party[64];
   Ai445230Obj **baddie_cursor = baddies;
   Ai445230Obj **party_cursor = party;
-  Ai445230Obj *object = (Ai445230Obj *)g_unk00ab364c;
+  Ai445230Obj *object = (Ai445230Obj *)Obj;
   i32 count = HIGHGAMEOBJECT;
   i32 i;
   i32 j;
@@ -870,7 +872,7 @@ void FUN_00445230(i32 check_hostility) {
       baddies[i]->awareness &= ~((u64)1 << party[j]->object_id);
     }
   }
-  object = (Ai445230Obj *)g_unk00ab364c;
+  object = (Ai445230Obj *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; ++i, ++object) {
     if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
         object->dead != 0) {
@@ -1493,7 +1495,6 @@ struct Unk4467c0World {
   Unk4467c0Sub *sub;
 };
 struct Unk449f70Obj;
-extern struct Unk449f70Obj *g_unk00ab364c;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -1501,7 +1502,7 @@ extern WORLDINFO_s *WORLD;
 static void GameAIUpdateArea(Unk4467c0Area *area) {
   i32 idx = area - ((Unk4467c0World *)WORLD)->sub->areas;
   area->flags &= 0xf8;
-  Unk4467c0Obj *o = (Unk4467c0Obj *)g_unk00ab364c;
+  Unk4467c0Obj *o = (Unk4467c0Obj *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->f1fc & 1) && (o->f1fc & 0x1000)) {
       if (o->b257 != 0 && !(o->f1544 > 0.0f) && !(o->f1fc & 0x80)) {
@@ -2036,7 +2037,7 @@ struct Unk447c70Obj {
 // FUNCTION: LEGOBATMAN 0x00447c70
 void *FUN_00447c70(u8 id) {
   if (id < HIGHGAMEOBJECT) {
-    Unk447c70Obj *object = &((Unk447c70Obj *)g_unk00ab364c)[id];
+    Unk447c70Obj *object = &((Unk447c70Obj *)Obj)[id];
     u32 flags = object->flags;
     if ((flags & 1) == 0) {
       return NULL;
@@ -3821,7 +3822,9 @@ struct Unk4483e0Anim {
   u8 pad0[0x5c];
   u16 index;
 };
-float g_unk009c5b50[1];
+f32 fakeanimendframe[1];
+// GLOBAL: LEGOBATMAN 0x009c5fe0
+f32 fakeanimframe[1];
 
 // FUNCTION: LEGOBATMAN 0x004483e0
 void FUN_004483e0(char *o, i32 first, i32 last) {
@@ -3863,7 +3866,7 @@ void FUN_004483e0(char *o, i32 first, i32 last) {
     }
     break;
   case 5:
-    n = (i32)g_unk009c5b50[*(i32 *)(o + 0xc)];
+    n = (i32)fakeanimendframe[*(i32 *)(o + 0xc)];
     if (n > 0x400) {
       n = 0x400;
     }
@@ -3940,7 +3943,6 @@ struct Ai448540Obstacle {
 struct GIZMOSYS_s;
 struct GIZMO_s;
 struct Giz004875b0;
-extern float g_unk009c5fe0[];
 
 // Updates which path connections the controllers have opened (saga-pc
 // AIPathCnxControlSysUpdate).
@@ -4039,11 +4041,11 @@ void FUN_00448540(Ai447fb0System *system) {
       }
       break;
     case 5:
-      end = (i32)g_unk009c5b50[controller->fake_animation_id];
+      end = (i32)fakeanimendframe[controller->fake_animation_id];
       if (end > 1024) {
         end = 1024;
       }
-      frame = (i32)g_unk009c5fe0[controller->fake_animation_id];
+      frame = (i32)fakeanimframe[controller->fake_animation_id];
       if (frame < 1) {
         frame = 1;
       } else if (frame > end) {
@@ -4283,12 +4285,11 @@ struct Unk449f70Obj {
   char pad3c9[0x1648 - 0x3c9];
 };
 
-extern Unk449f70Obj *g_unk00ab364c;
 
 // FUNCTION: LEGOBATMAN 0x00449f70
 i32 FUN_00449f70() {
   i32 sum = 0;
-  Unk449f70Obj *o = g_unk00ab364c;
+  Unk449f70Obj *o = (Unk449f70Obj *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->f1fc & 1) && (o->f1f8 & 0x400) && o->f3c8 != 0xff &&
         (o->mid->inner->f13c & 0x40) == 0) {
@@ -4537,7 +4538,7 @@ void oneAtOnce_MaintainArray(void) {
   f32 distance;
 
   for (index = 0; index < HIGHGAMEOBJECT; ++index) {
-    object = &((Unk448a10Obj *)g_unk00ab364c)[index];
+    object = &((Unk448a10Obj *)Obj)[index];
     if (object == NULL || (object->flags_1fc & 1) == 0 ||
         (object->flags_1fc & 0x1000) == 0 || object->opponent == NULL ||
         (object->flags_1416 & 1) == 0) {
@@ -5686,7 +5687,7 @@ void FUN_00449ff0(void) {
   FUN_006a7440((AISYS_s *)GAME_AI_WORLD->ai_sys, (APIOBJECT_s *)first_player,
                (APIOBJECT_s *)second_player);
 
-  object = (GameAIObj *)g_unk00ab364c;
+  object = (GameAIObj *)Obj;
   for (index = 0; index < HIGHGAMEOBJECT; ++object, ++index) {
     if (!((object->flags_1fc & 0x1000) != 0 && object->dead == 0)) {
       continue;
@@ -5826,7 +5827,7 @@ void FUN_00449ff0(void) {
       follow_offset += GameAiPartyFollowSpacing;
     }
   }
-  object = (GameAIObj *)g_unk00ab364c;
+  object = (GameAIObj *)Obj;
   for (index = 0; index < HIGHGAMEOBJECT; ++index, ++object) {
     object->active_trigger_set = NULL;
     if ((object->flags_1fc & 1) == 0 || (object->flags_1fc & 0x1000) == 0 ||
@@ -8127,9 +8128,8 @@ void *Condition_BeenToLevelInit(AISYS_s *system, char *arg,
   return (void *)-1;
 }
 
-struct LEVELPROGRESS_s;
 // GLOBAL: LEGOBATMAN 0x009ca958
-extern LEVELPROGRESS_s *LevelProgressData;
+extern LEVELPROGRESS *LevelProgressData;
 
 // FUNCTION: LEGOBATMAN 0x0044fe20
 f32 Condition_BeenToLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,

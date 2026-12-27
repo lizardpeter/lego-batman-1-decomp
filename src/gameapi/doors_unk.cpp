@@ -470,9 +470,8 @@ struct Unk009ca958 {
   u8 pad2801[0x2e90 - 0x2801];
 };
 
-struct LEVELPROGRESS_s;
 // GLOBAL: LEGOBATMAN 0x009ca958
-extern LEVELPROGRESS_s *LevelProgressData;
+extern LEVELPROGRESS *LevelProgressData;
 
 i32 InStory(void);
 
@@ -580,20 +579,12 @@ struct AREADATA_s {
 };
 
 // Per-player state at 0x00ab3661, stride 0x14.
-struct Unk3661Entry {
-  u8 value;
-  u8 flag;
-  u8 pad2[0x12];
-};
-
 struct AISYS_s;
 struct GAMECAMERA_s;
 struct Unk5f8e80View;
 
 typedef void (*DoorCallback)(WORLDINFO_s *world, DOOR_s *door);
 
-// GLOBAL: LEGOBATMAN 0x00ab3661
-extern Unk3661Entry g_unk00ab3661[8];
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
 extern LEVELDATA_s *NewLData;
@@ -722,8 +713,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       NewGameMode();
       for (i = 0; i < 8; i++) {
         if (Player[i] != NULL) {
-          g_unk00ab3661[i].flag = Player[i]->b131c == 1;
-          g_unk00ab3661[i].value = Player[i]->b257 ? 4 : Player[i]->b1322;
+          PlayerProgress[i].f_a = Player[i]->b131c == 1;
+          PlayerProgress[i].f_9 = Player[i]->b257 ? 4 : Player[i]->b1322;
         }
       }
       g_unk00acb070 = 1;
@@ -1606,7 +1597,8 @@ f32 g_unk00acb108;
 f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
 f32 ObstacleCamTime;
-i32 ObstacleCamSpl;
+struct Unk41a080Spline;
+Unk41a080Spline *ObstacleCamSpl;
 u8 g_unk00acb10e;
 nuvec_s *g_unk00acb694p;
 nuvec_s *g_unk00acb698p;
@@ -1621,7 +1613,7 @@ void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {
     ObstacleCamEnd = a2;
     i32 v = VehicleArea != 0 ? 0 : a6;
     ObstacleCamTime = 0.0f;
-    (*(i32 *)&ObstacleCamSpl) = a0;
+    ObstacleCamSpl = (Unk41a080Spline *)a0;
     g_unk00acb108 = a3;
 // GLOBAL: LEGOBATMAN 0x00acb10c
     ObstacleCamRotZ = 0;

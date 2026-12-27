@@ -55,11 +55,6 @@ typedef struct AREADATA_s {
   unsigned char pad8f[0xbc - 0x8f];
 } AREADATA;
 
-typedef struct LEVELPROGRESS_s {
-  unsigned char scene_progress[0x2800];
-  u32 flags; // 0x2800
-  unsigned char pad2804[0x2e90 - 0x2804];
-} LEVELPROGRESS;
 
 struct CutSceneRecord_unk {
   u32 pad0;

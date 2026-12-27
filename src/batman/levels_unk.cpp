@@ -1,4 +1,5 @@
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gamemenuall_vars.h"
 
 struct AIPATH_s;
 // batman/, per-level files unknown: small level Init/Reset functions.
@@ -5266,22 +5267,14 @@ __declspec(noinline) void GameDrawMenuEntry(MENU_s *menu, char *text) {
   _DrawMenuEntryEx((MENU_s *)menu, text, (*(u8 *)&MenuA));
 }
 
-struct Unk00ad69e4 {
-  i16 menu;
-  u16 pad2;
-  u32 pad4[(0xe0 - 4) / 4];
-};
-
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
-// GLOBAL: LEGOBATMAN 0x00ad69e4
-extern Unk00ad69e4 g_unk00ad69e4[];
 // GLOBAL: LEGOBATMAN 0x0099e4e0
 extern MENUFNINFO_s MenuInfo[0x64];
 
 // FUNCTION: LEGOBATMAN 0x0060cee0
 i32 GetMenuID() {
-  i16 menu = g_unk00ad69e4[GameMenuLevel].menu;
+  i16 menu = GameMenu[GameMenuLevel].menu;
   if (menu == -1) {
     return -1;
   }
@@ -5295,11 +5288,11 @@ i32 GetParentMenuID() {
     return -1;
   }
   i--;
-  i16 menu = g_unk00ad69e4[i].menu;
+  i16 menu = GameMenu[i].menu;
   if (menu == -1) {
     return -1;
   }
-  return MenuInfo[g_unk00ad69e4[i].menu].id;
+  return MenuInfo[GameMenu[i].menu].id;
 }
 
 struct PlayerView_0060cfb0 {
@@ -5308,8 +5301,8 @@ struct PlayerView_0060cfb0 {
   char pad1[0x15b0 - 0x200];
   u16 w;
 };
-extern u8 HubMissionActive0[];
-u8 g_unk00aca81a[2];
+// GLOBAL: LEGOBATMAN 0x00aca818
+u8 HubMissionActive[4];
 
 // FUNCTION: LEGOBATMAN 0x0060cfb0
 void MakeMenuPacket() {
@@ -5318,29 +5311,22 @@ void MakeMenuPacket() {
     PlayerView_0060cfb0 *p = (PlayerView_0060cfb0 *)Player[i];
     if (p != NULL) {
       HubFreePlayModel.f_0_2[i] = p->w;
-      HubMissionActive0[i] = (p->flags >> 7) & 1;
+      HubMissionActive[i] = (p->flags >> 7) & 1;
     } else {
       HubFreePlayModel.f_0_2[i] = 0xffff;
-      HubMissionActive0[i] = 0;
+      HubMissionActive[i] = 0;
     }
-    g_unk00aca81a[i] = 0;
+    HubMissionActive[i + 2] = 0;
     i++;
   } while (i < 2);
 }
 
 // FUNCTION: LEGOBATMAN 0x0060cf50
 i32 MenuHasParentWithId(i32 id) {
-  i32 i = GameMenuLevel - 1;
-  if (i > 0) {
-    Unk00ad69e4 *p = &g_unk00ad69e4[i];
-    do {
-      i16 menu = p->menu;
-      if (menu >= 0 && MenuInfo[menu].id == id) {
-        return 1;
-      }
-      i--;
-      p--;
-    } while (i > 0);
+  for (i32 i = GameMenuLevel - 1; i > 0; i--) {
+    if (GameMenu[i].menu >= 0 && MenuInfo[GameMenu[i].menu].id == id) {
+      return 1;
+    }
   }
   return 0;
 }

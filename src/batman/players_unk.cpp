@@ -202,7 +202,6 @@ struct Unk43d6a0Obj {
   u32 hidden_layers;
   u8 lod;
 };
-extern u32 PickupFlickerFrame;
 struct APICHARSYS_s;
 
 // from saga-pc legogame/game_obj.cpp
@@ -211,7 +210,7 @@ void FUN_0043d6a0(Unk43d6a0Obj *object) {
   Unk43d6a0GameChar *data;
   u32 mask;
 
-  if (PickupFlickerFrame != 0 &&
+  if (((u32)GameTimer.update_count) != 0 &&
       object->distance <
           ((Unk43d6a0Level *)WORLD->current_level)->blob_shadow_fade_far) {
     if (object->distance >
@@ -228,7 +227,7 @@ void FUN_0043d6a0(Unk43d6a0Obj *object) {
   } else {
     object->shadow_opacity = 0.0f;
   }
-  if (PickupFlickerFrame > 0) {
+  if (((u32)GameTimer.update_count) > 0) {
     data = object->data->gc;
     if ((data->flags144 & 0x8000) == 0) {
       if (object->dead != 0 && (mask = ((Unk43d6a0CharSys *)apicharsys)
@@ -1913,10 +1912,15 @@ struct Unk440fd0Obj {
 
 extern CHARCONTEXTINFO *CInfo;
 extern i32 HIGHGAMEOBJECT;
-extern GameObject_s *Obj;
 struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab364c
+GameObject_s *Obj;
+// GLOBAL: LEGOBATMAN 0x00ab3658
+PLAYERPROGRESS PlayerProgress[8];
+// GLOBAL: LEGOBATMAN 0x00ab36f8
+i16 PlayerList[8];
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
+GameObject_s *Player[8];
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 void APIObjectCollisions(i32 count, APIOBJECT_s **objects, nuvec_s *minimums,
                          nuvec_s *maximums,
@@ -2370,7 +2374,6 @@ Unk_00960694_s g_unk00960694 = {{0, 127, 255, 0, 255}};
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 extern f32 FRAMETIME;
-extern u32 PickupFlickerFrame;
 
 struct RUMBLE_PACKET_RESOURCE;
 struct Obj005dfad0;
@@ -2606,7 +2609,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
       object->b1414_7 = 1;
     else
       object->b1414_7 = 0;
-    if ((object->index + PickupFlickerFrame) % interval == 0) {
+    if ((object->index + ((u32)GameTimer.update_count)) % interval == 0) {
       object->b1414_6 = 1;
       if (object->b1f8_10 && !object->b1f8_18)
         object->position = object->saved_position;
@@ -4816,7 +4819,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *player;
+GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 

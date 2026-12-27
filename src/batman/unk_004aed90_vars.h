@@ -5,7 +5,7 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct FadeSystem;
+class FadeSystem;
 // GLOBAL: LEGOBATMAN 0x009cabec
 extern FadeSystem *g_unk009cabec;
 

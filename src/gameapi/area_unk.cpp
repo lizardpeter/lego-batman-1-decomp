@@ -41,6 +41,7 @@
 #include "unk_00584780_vars.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
+#include "timer_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005f6d00
@@ -716,12 +717,11 @@ struct Part8380 {
 struct PART_s;
 extern PART_s *Part;
 
-extern u32 PickupFlickerFrame;
 
 // FUNCTION: LEGOBATMAN 0x005f7d00
 i32 PartDraw_Flickerer(PART_s *part) {
   i32 result = 1;
-  if (part->f100 > 0.0f && PickupFlickerFrame % 6 >= 3) {
+  if (part->f100 > 0.0f && ((u32)GameTimer.update_count) % 6 >= 3) {
     u8 b = part->b21a;
     if (b & 0x40) {
       if (((Part8380 *)part)->flags148 & 2) {

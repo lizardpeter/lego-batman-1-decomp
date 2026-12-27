@@ -26,3 +26,7 @@ extern char *TextInputAxisGlyphs[4];
 
 // GLOBAL: LEGOBATMAN 0x0099f120
 extern char g_getbutton_buf[80];
+
+struct GAMEMENU_s;
+// GLOBAL: LEGOBATMAN 0x00ad69d0
+extern GAMEMENU_s GameMenu[10];
