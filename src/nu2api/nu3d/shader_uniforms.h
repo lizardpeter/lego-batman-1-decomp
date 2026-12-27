@@ -13,5 +13,4 @@ struct ShaderUniformRecord { // size 0x5c
   f32 values[16];            // 0x1c
   bool HasRegister() const { return register_index >= 0; }
 };
-// GLOBAL: LEGOBATMAN 0x0099af10
 extern ShaderUniformRecord ShaderUniformRecords[118];
