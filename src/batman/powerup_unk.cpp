@@ -901,8 +901,6 @@ struct Unk48d2c0Add {
   u32 padd4;
 };
 struct ADDPART_s;
-f32 g_unk0093e53c = 0.1f;
-f32 g_unk0093e55c;
 extern f32 AreaPickupGravity;
 
 void PartCollide_2D(PART_s *part);
@@ -914,8 +912,8 @@ void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
   p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  p.f14 = g_unk0093e53c * 4.0;
-  p.f18 = 4.0 * g_unk0093e55c;
+  p.f14 = g_unk0093e348[8].f14 * 4.0;
+  p.f18 = 4.0 * g_unk0093e348[8].f34;
   p.matrix = a;
   p.velocity = b;
   p.f28 = 0x6c;
@@ -959,8 +957,6 @@ void AddOffsetToVec80(char *obj);
 void PartUpdate_Heart(struct Unk00636080Obj *o);
 void PartCollide_2D(PART_s *part);
 void PartCollide_3D(PART_s *part);
-f32 g_unk0093e488 = 0.1f;
-f32 g_unk0093e4a8 = 0.0f;
 
 // FUNCTION: LEGOBATMAN 0x0048d480
 void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
@@ -970,8 +966,8 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
     return;
   }
   p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  p.f14 = g_unk0093e488 * d;
-  p.f18 = d * g_unk0093e4a8;
+  p.f14 = g_unk0093e348[5].f14 * d;
+  p.f18 = d * g_unk0093e348[5].f34;
   p.gravity = AreaPickupGravity;
   p.matrix = b;
   p.velocity = c;
@@ -1081,15 +1077,13 @@ u32 GizmoPickups_TotalScore(void *world);
 u32 GizmoBlowups_TotalScore(void *world);
 u32 GizBuildIts_TotalScore(void *world);
 
-f32 g_unk0093e578 = 0.125f;
-f32 g_unk0093e598;
 // FUNCTION: LEGOBATMAN 0x0048d870
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
   p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  p.f14 = g_unk0093e578 * c;
-  p.f18 = g_unk0093e598 * c;
+  p.f14 = g_unk0093e348[9].f14 * c;
+  p.f18 = g_unk0093e348[9].f34 * c;
   p.gravity = AreaPickupGravity;
   p.matrix = a;
   p.velocity = b;

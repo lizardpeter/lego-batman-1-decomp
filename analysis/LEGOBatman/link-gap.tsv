@@ -27,7 +27,6 @@ symbol	kind
 ?GameMenu@@3PAUMENU_s@@A	data
 ?GameMsgs@@3PAUGAMEMESSAGE_s@@A	data
 ?GamePad@@3PAUGAMEPAD_s@@A	data
-?GizmoPickupSys@@3PAUGIZMOPICKUPSYS_s@@A	data
 ?HubArcadeEntries@@3PAUHubArcadeEntry@@A	data
 ?HubMissionActive0@@3EA	data
 ?HubMissionActive0@@3PAEA	data
@@ -36,11 +35,6 @@ symbol	kind
 ?LevelFixupTable@@3PAULEVELFIXUP@@A	data
 ?LevelProgressData@@3IA	data
 ?LevelProgressData@@3PAULEVELPROGRESS_s@@A	data
-?MenuDrawEndMission@@YAXPAUMENU_s@@@Z	declared
-?MenuDrawMissions@@YAXPAUMENU_s@@@Z	declared
-?MenuInitMissions@@YAXPAUMENU_s@@@Z	declared
-?MenuUpdateEndMission@@YAXPAUMENU_s@@@Z	declared
-?MenuUpdateMissions@@YAXPAUMENU_s@@@Z	declared
 ?NuDisplayHandlerZMode@@3HA	data
 ?Obj@@3PAUGameObject_s@@A	data
 ?PCDisplayItemHandlerPrefix@@3PAP6AXPAX@ZA	data
@@ -83,7 +77,6 @@ symbol	kind
 ?aicreature_sets_alive@@3PAEA	data
 ?blurSM1Program@@3PAUnushaderprogram_s@@A	data
 ?blurSM1Program@NuPostFilter@@2PAUnushaderprogram_s@@A	data
-?dat_0093d7b0@@3PAUSTATUS_STAGE_s@@A	data
 ?dat_00b10a48@@3PAHA	data
 ?dat_00b10a78@@3PAHA	data
 ?dat_00b10aa8@@3PAHA	data

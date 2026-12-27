@@ -51,7 +51,7 @@ static i32 MissionMenuSelection;   // 0x009cb024
 static f32 MissionIconTargetX[20]; // 0x009cafd0
 static f32 MissionIconX[20];       // 0x009caf80
 
-struct MENU;
+typedef struct MENU_s MENU;
 extern f32 LevTime[];
 struct GAMEMENU_e0 {
   char pad[0xe0];
@@ -445,9 +445,9 @@ void MenuDrawMissions(MENU *menu) {
                         back1, -1, status1);
 }
 
-struct MENU {
+typedef struct MENU_s {
   f32 menu_time;
-};
+} MENU;
 
 struct WORLDINFO_s;
 void PlaySfx(char *name, nuvec_s *position);

@@ -113,12 +113,12 @@ struct GIZMOPICKUPTYPE_s;
 extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x0093e5a0
-unsigned char GizmoPickupSys_Default;
+static u8 GizmoPickupSys_CoinTypes[4] = {0, 1, 2, 3};
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x0093e5a4
-GIZMOPICKUPSYS_s GizmoPickupSys_Default_93e5a4 = {(GIZMOPICKUPTYPE_s *)&g_unk0093e348, (u8 *)&GizmoPickupSys_Default, 10, 4, 4, 2, 6, 3};
+static GIZMOPICKUPSYS_s GizmoPickupSys_Default = {g_unk0093e348, GizmoPickupSys_CoinTypes, 10, 4, 4, 2, 6, 3};
 // GLOBAL: LEGOBATMAN 0x009652e4
-GIZMOPICKUPSYS_s *GizmoPickupSys = (GIZMOPICKUPSYS_s *)&GizmoPickupSys_Default_93e5a4;
+GIZMOPICKUPSYS_s *GizmoPickupSys = &GizmoPickupSys_Default;
 
 // FUNCTION: LEGOBATMAN 0x006338b0
 void Unk_006338b0(GIZMOPICKUPSYS_s *value) { GizmoPickupSys = value; }
