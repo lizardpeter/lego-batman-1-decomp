@@ -12,6 +12,7 @@
 #include "../nulgt_unk_vars.h"
 #include "../numath/nufloat.h"
 #include "nu3d_types.h"
+#include "nucamera_gen_vars.h"
 #include "numtl_unk_vars.h"
 #include "nurndrstat.h"
 #include "nurndrstat_android_unk_vars.h"
@@ -851,11 +852,6 @@ static void PCSpecialTransposeMatrix(DLMtx *out, DLMtx *matrix) {
   out->m[14] = saved;
   out->m[15] = matrix->m[15];
 }
-// GLOBAL: LEGOBATMAN 0x009a1a24
-extern f32 g_unk009a1a24;
-extern f32 g_unk009a1a18;
-extern f32 g_unk009a1a1c;
-extern f32 g_unk009a1a20;
 // GLOBAL: LEGOBATMAN 0x029de388
 DLMtx g_unk029de348, g_unk029de388;
 
@@ -870,11 +866,11 @@ void *DisplayListCreateGeomTransformPS(DLVari *buffer, DLMtx *matrix,
   NuCameraGetViewportMtx();
   scale.z = 1.0f;
   translation.z = translation.y = translation.x = 0.0f;
-  scale.x = g_unk009a1a18;
-  scale.y = g_unk009a1a1c;
+  scale.x = RenderPostViewportPrefix.f_30;
+  scale.y = RenderPostViewportPrefix.f_34;
   NuMtxSetScale((numtx_s *)&g_unk029de388, (nuvec_s *)&scale);
-  translation.x = g_unk009a1a20;
-  translation.y = g_unk009a1a24;
+  translation.x = RenderPostViewportPrefix.f_38;
+  translation.y = RenderPostViewportPrefix.f_3c;
   NuMtxSetTranslation((numtx_s *)&g_unk029de348, (nuvec_s *)&translation);
   buffer->p = (DLMtx *)(((u32)buffer->p + 3) & ~3u);
   result = buffer->p;
@@ -1253,8 +1249,6 @@ extern NUCAMERA global_camera;
 struct Unk6f1e80Vp {
   char pad[0x80];
 };
-// GLOBAL: LEGOBATMAN 0x009a6f50
-extern Unk6f1e80Vp g_unk009a6f50;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7010
 extern numtx_s vpc_sci_mtx;
@@ -1265,8 +1259,8 @@ extern numtx_s vpc_vport_mtx;
 // FUNCTION: LEGOBATMAN 0x006f1e80
 extern "C" void NuCameraSet(nucamera_s *a) {
   FUN_0072ffc0((Unk0072fd90Cam *)a, 0);
-  FUN_0071a710((nuvpcurrent_s *)&g_unk009a6f50);
-  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&g_unk009a6f50);
+  FUN_0071a710((nuvpcurrent_s *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
+  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   vpc_sci_mtx = vpc_vport_mtx;
 }
 
@@ -1295,10 +1289,10 @@ void FUN_006f1ed0(NUMTX *m, f32 a, f32 b, f32 c, f32 d, f32 e) {
   cam.f50 = d;
   cam.f5c = e;
   FUN_0072ffc0((Unk0072fd90Cam *)&cam, 0);
-  FUN_0071a710((nuvpcurrent_s *)&g_unk009a6f50);
-  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&g_unk009a6f50);
+  FUN_0071a710((nuvpcurrent_s *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
+  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   vpc_sci_mtx = vpc_vport_mtx;
-  PCDeviceSetTransform(2, &g_unk009a6ed0);
+  PCDeviceSetTransform(2, &(*(NUMTX *)&g_unk009a6ed0));
   PCDeviceSetTransform(3, &g_unk009a6f10);
 }
 
@@ -1351,11 +1345,10 @@ void FUN_006f2030(void) {
   }
 }
 
-extern NUMTX vmtx;
 
 // FUNCTION: LEGOBATMAN 0x006f2080
 NUMTX *FUN_006f2080(NUMTX *m) {
-  *m = vmtx;
+  *m = (*(NUMTX *)&g_unk009a6ed0);
   return m;
 }
 
@@ -1600,9 +1593,9 @@ extern "C" i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world,
                    : global_camera.far_clip;
   }
   if (world == 0 || world == &numtx_identity) {
-    clip_test_mtx = g_unk009a6ed0;
+    clip_test_mtx = (*(NUMTX *)&g_unk009a6ed0);
   } else {
-    NuMtxMul(&clip_test_mtx, world, &g_unk009a6ed0);
+    NuMtxMul(&clip_test_mtx, world, &(*(NUMTX *)&g_unk009a6ed0));
   }
 
   ClipFarLimits[3] = far_clip;
@@ -1806,11 +1799,7 @@ NUMTX VisibilityAlternateAbsoluteMatrix;
 // GLOBAL: LEGOBATMAN 0x029f1aa0
 NUVEC NuRndrDebRange;
 extern NUMTX g_unk009a6fd0;
-// GLOBAL: LEGOBATMAN 0x009a6ed0
-extern NUMTX vmtx;
 struct numtx_s;
-// GLOBAL: LEGOBATMAN 0x009a6f90
-extern numtx_s g_unk009a6f90;
 // GLOBAL: LEGOBATMAN 0x009a7090
 extern NUMTX g_unk009a7090;
 // GLOBAL: LEGOBATMAN 0x009a70d0
@@ -1824,9 +1813,9 @@ void FUN_006f2af0(i32 handle) {
   if (index < g_unk029f3fb4) {
     Unk006f2af0CameraState *state = &CameraSavedStates[index];
     global_camera = state->camera;
-    vmtx = state->view;
+    (*(NUMTX *)&g_unk009a6ed0) = state->view;
     g_unk009a6f10 = state->projection;
-    *(NUMTX *)((u8 *)&g_unk009a6f90) = state->screen;
+    *(NUMTX *)((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))) = state->screen;
     g_unk009a6fd0 = state->view_projection;
     vpc_sci_mtx = state->view_projection_scissor;
     vpc_vport_mtx = state->view_projection_viewport;
@@ -1843,7 +1832,7 @@ void FUN_006f2af0(i32 handle) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006f2c20
-u8 *Unk_006f2c20(void) { return ((u8 *)&g_unk009a6f90); }
+u8 *Unk_006f2c20(void) { return ((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))); }
 
 // FUNCTION: LEGOBATMAN 0x006f2c30
 void NuMtxSetPerspectiveUnk(f32 *m, f32 fov, f32 aspect, f32 n, f32 f) {
@@ -4389,7 +4378,6 @@ void SetAllInstancesHidden(SAIV_SCN *scene) {
   }
 }
 
-struct NUPLANE;
 struct NUPORTALSPHERE {
   char pad0[0x10];
 };
@@ -4814,8 +4802,6 @@ char g_unk009a1e20[16] = {0, 0, -128, 63, 0, 0, -128, 63,
                           0, 0, -128, 63, 0, 0, -128, 63};
 // GLOBAL: LEGOBATMAN 0x009a18c8
 extern i32 g_unk009a18c8;
-// GLOBAL: LEGOBATMAN 0x009a18cc
-extern Unk6f5e60Cache g_unk009a18cc;
 
 static __forceinline void Unk6f5e60Mtx(void) {
   f32 a[16];
@@ -4974,7 +4960,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
   i32 two = (o->f40 & 0xf) == 2;
   if (g_unk009a18c8 != two) {
     g_unk009a18c8 = two;
-    FUN_006e5cf0(&g_unk009a18cc, two);
+    FUN_006e5cf0(&(*(Unk6f5e60Cache *)&g_unk009a18cc), two);
   }
   FUN_006efba0((Unk006efba0Mtl *)o);
   FUN_006efcf0((Unk006efcf0Obj *)o);

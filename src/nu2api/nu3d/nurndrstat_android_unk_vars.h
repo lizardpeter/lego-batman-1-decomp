@@ -31,3 +31,13 @@ typedef struct Unk_00b0bb00_s { // size 0x520
 } Unk_00b0bb00_s;
 // GLOBAL: LEGOBATMAN 0x00b0bb00
 extern Unk_00b0bb00_s g_unk00b0bb00;
+
+typedef struct RenderPostViewportPrefix_vars { // size 0x40
+  u8 pad_0[0x30];
+  f32 f_30; // 0x30
+  f32 f_34; // 0x34
+  f32 f_38; // 0x38
+  f32 f_3c; // 0x3c
+} RenderPostViewportPrefix_vars;
+// GLOBAL: LEGOBATMAN 0x009a19e8
+extern RenderPostViewportPrefix_vars RenderPostViewportPrefix;

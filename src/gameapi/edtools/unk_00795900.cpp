@@ -62,6 +62,7 @@ static void NuMtxSetTransInline(f32 *m, f32 *v);
 static __declspec(noinline) f32 *NuMtxGetTransInline(f32 *m) { return m + 12; }
 
 #include "../../nu2api/numath/nuvec.h"
+#include "unk_0079e2d0_vars.h"
 
 // TCS layout, from saga-pc nu2api/nucore/nuvuvectype.h
 struct VuVec { // size 0x10
@@ -946,10 +947,6 @@ struct EdClassView {
 };
 
 struct EdClass;
-// GLOBAL: LEGOBATMAN 0x009a930c
-extern EdClass *g_unk009a930c; // theRegistry.classes
-// GLOBAL: LEGOBATMAN 0x009a9330
-extern i32 g_unk009a9330; // theRegistry.class_count
 
 // FUNCTION: LEGOBATMAN 0x00796740
 i32 ClassEditor::ReadBlock(void *) { return 0; }
@@ -960,9 +957,9 @@ void ClassEditor::WriteBlock(i32) {}
 // FUNCTION: LEGOBATMAN 0x00796760
 void ClassEditor::LoadLevel(i32 level) {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
-      ((EdClassView *)g_unk009a930c)[i].object_interface->V19(level);
+  for (i = 0; i < theRegistry.f_40; i++) {
+    if (((EdClassView *)theRegistry.f_1c)[i].object_interface != NULL) {
+      ((EdClassView *)theRegistry.f_1c)[i].object_interface->V19(level);
     }
   }
 }
@@ -970,9 +967,9 @@ void ClassEditor::LoadLevel(i32 level) {
 // FUNCTION: LEGOBATMAN 0x007967b0
 void ClassEditor::ClearLevel(i32 level) {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
-      ((EdClassView *)g_unk009a930c)[i].object_interface->V20(level);
+  for (i = 0; i < theRegistry.f_40; i++) {
+    if (((EdClassView *)theRegistry.f_1c)[i].object_interface != NULL) {
+      ((EdClassView *)theRegistry.f_1c)[i].object_interface->V20(level);
     }
   }
 }
@@ -980,9 +977,9 @@ void ClassEditor::ClearLevel(i32 level) {
 // FUNCTION: LEGOBATMAN 0x00796800
 void ClassEditor::Flush() {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
-      ((EdClassView *)g_unk009a930c)[i].object_interface->V1();
+  for (i = 0; i < theRegistry.f_40; i++) {
+    if (((EdClassView *)theRegistry.f_1c)[i].object_interface != NULL) {
+      ((EdClassView *)theRegistry.f_1c)[i].object_interface->V1();
     }
   }
 }
@@ -990,9 +987,9 @@ void ClassEditor::Flush() {
 // FUNCTION: LEGOBATMAN 0x00796840
 void ClassEditor::Enter() {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
-      ((EdClassView *)g_unk009a930c)[i].object_interface->V15();
+  for (i = 0; i < theRegistry.f_40; i++) {
+    if (((EdClassView *)theRegistry.f_1c)[i].object_interface != NULL) {
+      ((EdClassView *)theRegistry.f_1c)[i].object_interface->V15();
     }
   }
 }
@@ -1000,9 +997,9 @@ void ClassEditor::Enter() {
 // FUNCTION: LEGOBATMAN 0x00796880
 void ClassEditor::Exit() {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    if (((EdClassView *)g_unk009a930c)[i].object_interface != NULL) {
-      ((EdClassView *)g_unk009a930c)[i].object_interface->V16();
+  for (i = 0; i < theRegistry.f_40; i++) {
+    if (((EdClassView *)theRegistry.f_1c)[i].object_interface != NULL) {
+      ((EdClassView *)theRegistry.f_1c)[i].object_interface->V16();
     }
   }
 }
@@ -1010,8 +1007,8 @@ void ClassEditor::Exit() {
 // FUNCTION: LEGOBATMAN 0x007968c0
 void ClassEditor::UpdateLists(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
+  for (i = 0; i < theRegistry.f_40; i++) {
+    EdClassView *c = &((EdClassView *)theRegistry.f_1c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V21(a, b);
     }
@@ -1021,8 +1018,8 @@ void ClassEditor::UpdateLists(MemoryBuffer *a, MemoryBuffer *b) {
 // FUNCTION: LEGOBATMAN 0x00796910
 void ClassEditor::PreLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
+  for (i = 0; i < theRegistry.f_40; i++) {
+    EdClassView *c = &((EdClassView *)theRegistry.f_1c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V22(a, b);
     }
@@ -1032,8 +1029,8 @@ void ClassEditor::PreLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
 // FUNCTION: LEGOBATMAN 0x00796960
 void ClassEditor::PostLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
+  for (i = 0; i < theRegistry.f_40; i++) {
+    EdClassView *c = &((EdClassView *)theRegistry.f_1c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V23(a, b);
     }
@@ -1043,8 +1040,8 @@ void ClassEditor::PostLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
 // FUNCTION: LEGOBATMAN 0x007969b0
 void ClassEditor::PreSaveInitialisation() {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
+  for (i = 0; i < theRegistry.f_40; i++) {
+    EdClassView *c = &((EdClassView *)theRegistry.f_1c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V24();
     }
@@ -1054,8 +1051,8 @@ void ClassEditor::PreSaveInitialisation() {
 // FUNCTION: LEGOBATMAN 0x007969f0
 void ClassEditor::PostSaveInitialisation() {
   i32 i;
-  for (i = 0; i < g_unk009a9330; i++) {
-    EdClassView *c = &((EdClassView *)g_unk009a930c)[i];
+  for (i = 0; i < theRegistry.f_40; i++) {
+    EdClassView *c = &((EdClassView *)theRegistry.f_1c)[i];
     if (c->object_interface != NULL) {
       c->object_interface->V25();
     }

@@ -11,9 +11,11 @@
 #include "../numath/nutrig_gen_vars.h"
 #include "../nuportal_unk_vars.h"
 #include "nu3d_types.h"
+#include "nucamera_gen_vars.h"
 #include "nuqfnt.h"
 #include "nurndr_dbg.h"
 #include "nurndrstat.h"
+#include "nurndrstat_android_unk_vars.h"
 #include "nutex.h"
 #include <stddef.h>
 #include <string.h>
@@ -2308,8 +2310,6 @@ struct ClipVisibility7338b0 {
 
 union variptr_u;
 extern variptr_u *NuDisplayListStreamCursor;
-// GLOBAL: LEGOBATMAN 0x009a7214
-extern i32 PCPortalsEnabled;
 extern NUVEC g_unk029f3d50;
 extern f32 g_nuWindCamY;
 extern f32 g_nuWindCamZ;
@@ -2585,8 +2585,6 @@ struct BloomParams7340f0 {
 struct RPV_PREFIX {
   u32 words[16];
 };
-// GLOBAL: LEGOBATMAN 0x009a19e8
-extern RPV_PREFIX RenderPostViewportPrefix;
 // GLOBAL: LEGOBATMAN 0x029f3d20
 extern NUCAMERA global_camera;
 // GLOBAL: LEGOBATMAN 0x029e6410
@@ -2615,7 +2613,7 @@ void FUN_007340f0(i32 rows, i32 cols, Mtl7340f0 *material,
   f32 far_angle = parameters->far_angle / 180.0f;
   f32 scale_delta = far_scale - near_scale;
   f32 angle_delta = far_angle - near_angle;
-  RPV_PREFIX saved_prefix = RenderPostViewportPrefix;
+  RPV_PREFIX saved_prefix = (*(RPV_PREFIX *)&RenderPostViewportPrefix);
   __declspec(align(16)) NUCAMERA camera;
   // GLOBAL: LEGOBATMAN 0x02a11964
   static f32 pixelOffsetX = 0;
@@ -2781,7 +2779,7 @@ void FUN_007340f0(i32 rows, i32 cols, Mtl7340f0 *material,
   }
   i32 restore_mode = g_unk00b0bab8[--g_unk029dcd40];
   FUN_006ef3d0(restore_mode);
-  RenderPostViewportPrefix = saved_prefix;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix) = saved_prefix;
 }
 
 // FUNCTION: LEGOBATMAN 0x00734bd0
@@ -2994,7 +2992,7 @@ bool OcclusionManager::IsOccludedSphere(const NUVEC *center, f32 radius) {
     return false;
   }
   if (!current_set->queries_prepared) {
-    current_set->PrepareForQueries(&vmtx, &g_unk009a6fd0);
+    current_set->PrepareForQueries(&(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6fd0);
   }
   query_count++;
   bool r = current_set->IsOccludedSphere(center, radius);
@@ -3011,7 +3009,7 @@ bool OcclusionManager::IsOccludedOBB(const NUVEC *a, const NUVEC *b,
     return false;
   }
   if (!current_set->queries_prepared) {
-    current_set->PrepareForQueries(&vmtx, &g_unk009a6fd0);
+    current_set->PrepareForQueries(&(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6fd0);
   }
   query_count++;
   bool r = current_set->IsOccludedOBB(a, b, m);
@@ -7087,7 +7085,7 @@ void FUN_0073b110(Unk73b110Item *item, Unk73b110Vis *vis, i32 param3) {
   } h;
 
   vis = (Unk73b110Vis *)FUN_007380a0(item->vis, &param3);
-  a = (vis != 0 && g_unk009a7270 != 0 && vis->f18 != 0 && g_unk009a7214 != 0);
+  a = (vis != 0 && g_unk009a7270 != 0 && vis->f18 != 0 && PCPortalsEnabled != 0);
   b = (g_unk029f2b30.f_38 != 0 && g_unk029e6380.nuspecial_shadow_manager != 0);
   if ((item->flags & 1) == 0 && g_unk029f4618 == 0) {
     p = item->vis;
@@ -7198,7 +7196,7 @@ void NuDisplaySceneRndr(nudisplay_list_s *scene) {
     handle.scene = gscene;
   }
   portal_filter =
-      g_unk009a7270 != 0 && visibility->f18 != 0 && g_unk009a7214 != 0;
+      g_unk009a7270 != 0 && visibility->f18 != 0 && PCPortalsEnabled != 0;
   if ((*((u8 *)scene + 0x76) & 1) != 0 || g_unk029f4618 != 0) {
     return;
   }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "nu3d/nucamera_gen_vars.h"
 #include "nucore/common.h"
 
 struct numtl_s;
@@ -131,7 +132,6 @@ typedef struct vufnt_s VUFNT;
 
 // GLOBAL: LEGOBATMAN 0x009696f0
 extern NUMTX numtx_identity;
-extern NUMTX vmtx;
 extern NUVEC NuPortalWorldCamera;
 extern VUFNT *system_qfont;
 extern f32 g_unk029f3d6c;

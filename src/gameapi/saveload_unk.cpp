@@ -27,6 +27,7 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "menu_unk_api.h"
 #include "menu_unk_vars.h"
+#include "saveload_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad7404
 i32 memcard_cardchanged;
@@ -564,9 +565,9 @@ extern "C" void TextRegisterButtonMapFn(i32 v) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099f030
-extern char *TextInputButtonGlyphs[12];
+char *TextInputButtonGlyphs[12] = {"\324\261", "\324\262", "\324\263", "\324\264", "\324\265", "\324\266", "\324\275", "\324\276", "", "", "\324\270", "\324\267"};
 // GLOBAL: LEGOBATMAN 0x0099f060
-extern char *TextInputAxisGlyphs[4];
+char *TextInputAxisGlyphs[4] = {"\324\274", "\324\272", "\324\271", "\324\273"};
 
 // FUNCTION: LEGOBATMAN 0x006c1e90
 extern "C" void _UCToString(i32 code, char *destination) {
@@ -1662,7 +1663,8 @@ void FUN_006c3f10(Fnt006c3f10 *dst, Fnt006c3f10 *src) {
 }
 
 extern "C" char *PcInput_GetInputName(int pad, int ctrl, int a3, int a4);
-extern char g_getbutton_buf[];
+// GLOBAL: LEGOBATMAN 0x0099f120
+char g_getbutton_buf[84] = {63, 63, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 116, 17, -123};
 
 // GLOBAL: LEGOBATMAN 0x00851479
 extern const char g_str00851479[];

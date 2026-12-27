@@ -43,3 +43,11 @@ typedef struct Unk_009eaef8_s { // size 0xc908
 } Unk_009eaef8_s;
 // GLOBAL: LEGOBATMAN 0x009eaef8
 extern Unk_009eaef8_s g_unk009eaef8;
+
+typedef struct Music_vars { // size 0x24
+  u8 pad_0[0x14];
+  f32 f_14; // 0x14
+  u8 pad_18[0xc];
+} Music_vars;
+// GLOBAL: LEGOBATMAN 0x0095da68
+extern Music_vars Music;

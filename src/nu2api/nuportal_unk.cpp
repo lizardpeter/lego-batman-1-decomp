@@ -2,6 +2,7 @@
 
 #include "nuportal_unk_api.h"
 
+#include "nu3d/nucamera_gen_vars.h"
 #include "nu3d/unk_006f3b70_vars.h"
 #include "nucore/common.h"
 #include <stddef.h>
@@ -424,8 +425,6 @@ extern "C" void NuTimeBarSetRender(i32) {}
     (destination) = storage.value;                                             \
   } while (0)
 
-// GLOBAL: LEGOBATMAN 0x009a6ed0
-extern NUMTX vmtx;
 // GLOBAL: LEGOBATMAN 0x029edb70
 extern NUMTX VisibilityPrimaryPlaneMatrix;
 // GLOBAL: LEGOBATMAN 0x029edc30
@@ -533,9 +532,9 @@ void NuSortByCameraDistance(i32 *index, NUVEC *position, f32 *distances) {
 // FUNCTION: LEGOBATMAN 0x00717d80
 void VisibilityTreePrepare(void) {
   f32 distance;
-  NuMtxMulH(&VisibilityPrimaryWorldMatrix, &vmtx,
+  NuMtxMulH(&VisibilityPrimaryWorldMatrix, &(*(NUMTX *)&g_unk009a6ed0),
             &VisibilityPrimaryPlaneMatrix);
-  NuMtxMulH(&VisibilityAlternateWorldMatrix, &vmtx,
+  NuMtxMulH(&VisibilityAlternateWorldMatrix, &(*(NUMTX *)&g_unk009a6ed0),
             &VisibilityAlternatePlaneMatrix);
   *(NUVEC *)&VisibilityDepthPlane = *(NUVEC *)&CameraMtx.mtx.m20;
   distance = CameraMtx.mtx.m30 * CameraMtx.mtx.m20 +
@@ -782,7 +781,7 @@ extern "C" void NuVisiInstTree(Unk7183e0Result *result, void *scene) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a7214
-extern i32 PCPortalsEnabled;
+i32 PCPortalsEnabled = 1;
 
 // FUNCTION: LEGOBATMAN 0x00718450
 i32 Unk_00718450(i32 enabled) {

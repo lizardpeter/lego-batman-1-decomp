@@ -668,9 +668,8 @@ struct numtx_s;
 struct TitleFade {
   f32 x, y, z, t0, t1;
 };
-extern TitleFade g_unk0093fa28[2];
-// GLOBAL: LEGOBATMAN 0x0093fa38
-extern f32 g_unk0093fa38;
+// GLOBAL: LEGOBATMAN 0x0093fa28
+Unk_0093fa28_s g_unk0093fa28 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 192, 63}, 3.0f, {0, 0, 32, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 64, 0, 0, 64, 64}};
 
 // FUNCTION: LEGOBATMAN 0x004a72d0
 void Titles_Draw(void *world) {
@@ -694,19 +693,19 @@ void Titles_Draw(void *world) {
       pos.y = 0.5f;
       pos.z = 1.0f;
       f32 a;
-      if (GameTimer.time_elapsed < g_unk0093fa28[i].t1) {
+      if (GameTimer.time_elapsed < ((TitleFade *)&g_unk0093fa28)[i].t1) {
         f32 f;
-        if (GameTimer.time_elapsed < g_unk0093fa28[i].t0)
+        if (GameTimer.time_elapsed < ((TitleFade *)&g_unk0093fa28)[i].t0)
           f = 1.0f;
-        else if (GameTimer.time_elapsed < g_unk0093fa28[i].t1)
+        else if (GameTimer.time_elapsed < ((TitleFade *)&g_unk0093fa28)[i].t1)
           f = 1.0f - NuSinApprox((
-                         i32)((GameTimer.time_elapsed - g_unk0093fa28[i].t0) /
-                              (g_unk0093fa38 - g_unk0093fa28[i].t0) * 16384.0));
+                         i32)((GameTimer.time_elapsed - ((TitleFade *)&g_unk0093fa28)[i].t0) /
+                              (g_unk0093fa28.f_10 - ((TitleFade *)&g_unk0093fa28)[i].t0) * 16384.0));
         else
           f = 0.0f;
-        pos.x = g_unk0093fa28[i].x * f + 0.0;
-        pos.y = g_unk0093fa28[i].y * f + 0.5;
-        pos.z = g_unk0093fa28[i].z * f + 1.0f;
+        pos.x = ((TitleFade *)&g_unk0093fa28)[i].x * f + 0.0;
+        pos.y = ((TitleFade *)&g_unk0093fa28)[i].y * f + 0.5;
+        pos.z = ((TitleFade *)&g_unk0093fa28)[i].z * f + 1.0f;
         a = 1.0f - f;
       } else {
         a = 1.0f;

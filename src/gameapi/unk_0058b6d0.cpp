@@ -9,6 +9,7 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "edtools/edref_unk.h"
+#include "edtools/unk_0079e2d0_vars.h"
 #include "gameapi_types.h"
 #include <stdio.h>
 
@@ -620,7 +621,6 @@ void EdRefRTL::SetMemberData(void *object, i32 requested_type, void *data, i32,
 }
 
 struct EdRegistry;
-extern EdRegistry theRegistry;
 struct EdRegistry {
   u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);
   void DestroyObject(struct EdClassInterface *a, void *b, i32 c, i32 d);
@@ -632,7 +632,7 @@ struct EdClass {
 // FUNCTION: LEGOBATMAN 0x00589920
 void __fastcall FUN_00589920(u32 *prev) {
   EdClass *table =
-      (EdClass *)((EdRegistry *)&theRegistry)
+      (EdClass *)((EdRegistry *)&(*(EdRegistry *)&theRegistry))
           ->AddTable1cEntry((u32) "Light", prev, 0x8400000, "_rtl");
   table->AddType(
       new EdRefRTL("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
@@ -747,7 +747,6 @@ void *RTLHelper::GetNextObject(void *object) {
   return 0;
 }
 
-extern EdRegistry theRegistry;
 
 // FUNCTION: LEGOBATMAN 0x0058a390
 void RTLHelper::ClearLevel(i32 pi) {
@@ -758,7 +757,7 @@ void RTLHelper::ClearLevel(i32 pi) {
     i32 *b = (i32 *)(p + 0x5c);
     for (; j < 0x80; j++, b = (i32 *)((char *)b + 0x8c), a += 0x8c) {
       if (*(char *)b != 0) {
-        theRegistry.DestroyObject(&theRTLHelper, a, 0, 0);
+        (*(EdRegistry *)&theRegistry).DestroyObject(&theRTLHelper, a, 0, 0);
         j--;
         b = (i32 *)((char *)b - 0x8c);
         a -= 0x8c;
@@ -888,7 +887,7 @@ void EdRefFog::SetMemberData(void *object, i32 requested_type, void *data, i32,
 
 // FUNCTION: LEGOBATMAN 0x0058a880
 void __fastcall FUN_0058a880(u32 *prev) {
-  EdClass *table = (EdClass *)((EdRegistry *)&theRegistry)
+  EdClass *table = (EdClass *)((EdRegistry *)&(*(EdRegistry *)&theRegistry))
                        ->AddTable1cEntry((u32) "Fog", prev, 0x8400000, "_rtl");
   table->AddType(
       new EdRefFog("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
@@ -979,7 +978,7 @@ void FogHelper::ClearLevel(i32 pi) {
     i32 *b = (i32 *)(p + 0x4618);
     for (; j < 32; j++, b = (i32 *)((char *)b + 0x4c), a += 0x4c) {
       if (*b != 0) {
-        theRegistry.DestroyObject(&theFogHelper, a, 0, 0);
+        (*(EdRegistry *)&theRegistry).DestroyObject(&theFogHelper, a, 0, 0);
         j--;
         b = (i32 *)((char *)b - 0x4c);
         a -= 0x4c;

@@ -22,6 +22,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "aiconditions_unk_vars.h"
 #include "batman_types.h"
 #include "unk_004e26d0_vars.h"
 #include "unk_005bd720_vars.h"
@@ -3079,7 +3080,7 @@ typedef struct AIPROCESSORGIZMO_s {
 } AIPROCESSORGIZMO;
 
 // GLOBAL: LEGOBATMAN 0x0093b0a8
-extern char AIProcessor_OutputName[];
+char AIProcessor_OutputName[92] = {80, 114, 111, 99, 101, 115, 115, 105, 110, 103, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 116, 17, -123};
 
 // FUNCTION: LEGOBATMAN 0x00448bc0
 void oneAtOnce_MaintainArray(void) {

@@ -32,6 +32,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "players_unk_vars.h"
+#include "unk_00418d80_vars.h"
 #include "unk_005bd720_vars.h"
 #include "unk_00608b00_api.h"
 
@@ -71,11 +72,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00936168
-extern void *g_unk00936168;
-// GLOBAL: LEGOBATMAN 0x0093616c
-extern nuvec_s g_unk0093616c;
-// GLOBAL: LEGOBATMAN 0x0093618c
-extern i32 g_unk0093618c;
+Unk_00936168_s g_unk00936168 = {0, {1000000000.0f}, {0, 224, 196, 140, 113, 61, 42, 64, 0, 0, 0, 0, 0, 0, 240, 66, 0, 0, 72, 67}};
 
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -311,23 +308,23 @@ static void Unk418ef0(u8 *obj, Unk418efVec *out, i32 arg) {
 void ViewCamSetActive(void *cam, i32 flag) {
   if (((Unk00419830Player *)player) == 0)
     return;
-  g_unk00936168 = cam;
+  g_unk00936168.f_0 = cam;
   if (cam != 0) {
-    g_unk0093618c = flag;
-    g_unk0093616c = ((Unk00419830Player *)player)->pos;
+    g_unk00936168.f_24 = flag;
+    g_unk00936168.f_4 = ((Unk00419830Player *)player)->pos;
   } else {
-    g_unk0093618c = 0;
+    g_unk00936168.f_24 = 0;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x004198a0
-void *GetUnk00936168() { return g_unk00936168; }
+void *GetUnk00936168() { return g_unk00936168.f_0; }
 
 // FUNCTION: LEGOBATMAN 0x004198b0
-i32 GetUnk0093618c() { return g_unk0093618c; }
+i32 GetUnk0093618c() { return g_unk00936168.f_24; }
 
 // FUNCTION: LEGOBATMAN 0x004198c0
-nuvec_s *GetUnk0093616cPtr() { return &g_unk0093616c; }
+nuvec_s *GetUnk0093616cPtr() { return &g_unk00936168.f_4; }
 
 // FUNCTION: LEGOBATMAN 0x004198d0
 void Unk004198d0(void) {}
@@ -807,8 +804,6 @@ struct Unk41a080ViewCam {
   f32 f20;        // 0x20
   GAMEPAD_s *pad; // 0x24
 };
-// GLOBAL: LEGOBATMAN 0x00936168
-extern Unk41a080ViewCam g_unk00936168v;
 
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00936144
@@ -1050,7 +1045,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     cam->previous_mode = cam->mode;
     old_sock = cam->sock_position;
     cam->mode = -1;
-    if (g_unk00936168v.pad != 0) {
+    if ((*(Unk41a080ViewCam *)&g_unk00936168).pad != 0) {
       cam->mode = 5;
     }
     if ((menu == 0xe || menu == 0xf) && Unk_004963e0() != 0) {
@@ -1175,7 +1170,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     has_roll = 0;
     alt_roll = 0;
     target = (*(NUVEC *)&g_unk00ab056c);
-    GAMEPAD_s *pad = cam->mode == 5 ? g_unk00936168v.pad : GamePad;
+    GAMEPAD_s *pad = cam->mode == 5 ? (*(Unk41a080ViewCam *)&g_unk00936168).pad : GamePad;
     if (pad != 0 && pad->bound_pad != 0) {
       ry = pad->bound_pad->analog_left_y - 127.5f;
       if (NuFabs(ry) < 34.0f) {
@@ -1395,40 +1390,40 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       }
       break;
     case 5: {
-      f32 step = NuFabs(g_unk00936168v.distance) * g_unk00936164 * FRAMETIME;
-      if (g_unk00936168v.pad != 0) {
+      f32 step = NuFabs((*(Unk41a080ViewCam *)&g_unk00936168).distance) * g_unk00936164 * FRAMETIME;
+      if ((*(Unk41a080ViewCam *)&g_unk00936168).pad != 0) {
         move.x = rx * 127.5f * step;
-        move.y = g_unk00936168v.pad->bound_pad->analog_l1 * step;
-        move.y -= g_unk00936168v.pad->bound_pad->analog_l2 * step;
+        move.y = (*(Unk41a080ViewCam *)&g_unk00936168).pad->bound_pad->analog_l1 * step;
+        move.y -= (*(Unk41a080ViewCam *)&g_unk00936168).pad->bound_pad->analog_l2 * step;
         move.z = -ry * 127.5f * step;
         NuVecRotateY(&move, &move, cam->yaw);
-        NuVecAdd(&g_unk00936168v.target, &g_unk00936168v.target, &move);
-        g_unk00936168v.pitch += (i32)(ly * 16384.0f * FRAMETIME);
-        if (g_unk00936168v.pitch > 0x4000) {
-          g_unk00936168v.pitch = 0x4000;
-        } else if (g_unk00936168v.pitch < -0x4000) {
-          g_unk00936168v.pitch = -0x4000;
+        NuVecAdd(&(*(Unk41a080ViewCam *)&g_unk00936168).target, &(*(Unk41a080ViewCam *)&g_unk00936168).target, &move);
+        (*(Unk41a080ViewCam *)&g_unk00936168).pitch += (i32)(ly * 16384.0f * FRAMETIME);
+        if ((*(Unk41a080ViewCam *)&g_unk00936168).pitch > 0x4000) {
+          (*(Unk41a080ViewCam *)&g_unk00936168).pitch = 0x4000;
+        } else if ((*(Unk41a080ViewCam *)&g_unk00936168).pitch < -0x4000) {
+          (*(Unk41a080ViewCam *)&g_unk00936168).pitch = -0x4000;
         }
-        g_unk00936168v.yaw += (i32)(lx * -16384.0f * FRAMETIME);
-        if ((g_unk00936168v.pad->bound_pad->digital_buttons & GAMEPAD_SELECT) ==
+        (*(Unk41a080ViewCam *)&g_unk00936168).yaw += (i32)(lx * -16384.0f * FRAMETIME);
+        if (((*(Unk41a080ViewCam *)&g_unk00936168).pad->bound_pad->digital_buttons & GAMEPAD_SELECT) ==
             0) {
-          g_unk00936168v.distance -= g_unk00936168v.pad->bound_pad->analog_r1 *
-                                     (0.1f / g_unk00936168v.f1c);
-          g_unk00936168v.distance += g_unk00936168v.pad->bound_pad->analog_r2 *
-                                     (0.1f / g_unk00936168v.f1c);
-          if (g_unk00936168v.distance < 0.1f) {
-            g_unk00936168v.distance = 0.1f;
+          (*(Unk41a080ViewCam *)&g_unk00936168).distance -= (*(Unk41a080ViewCam *)&g_unk00936168).pad->bound_pad->analog_r1 *
+                                     (0.1f / (*(Unk41a080ViewCam *)&g_unk00936168).f1c);
+          (*(Unk41a080ViewCam *)&g_unk00936168).distance += (*(Unk41a080ViewCam *)&g_unk00936168).pad->bound_pad->analog_r2 *
+                                     (0.1f / (*(Unk41a080ViewCam *)&g_unk00936168).f1c);
+          if ((*(Unk41a080ViewCam *)&g_unk00936168).distance < 0.1f) {
+            (*(Unk41a080ViewCam *)&g_unk00936168).distance = 0.1f;
           }
         }
       }
-      pos = g_unk00936168v.target;
-      target = g_unk00936168v.target;
-      target.y += g_unk00936168v.height;
-      NuVecRotateX(&v8c, &v001, g_unk00936168v.pitch);
-      NuVecRotateY(&v8c, &v8c, g_unk00936168v.yaw);
-      pos.x += g_unk00936168v.distance * v8c.x;
-      pos.y += g_unk00936168v.distance * v8c.y;
-      pos.z += g_unk00936168v.distance * v8c.z;
+      pos = (*(Unk41a080ViewCam *)&g_unk00936168).target;
+      target = (*(Unk41a080ViewCam *)&g_unk00936168).target;
+      target.y += (*(Unk41a080ViewCam *)&g_unk00936168).height;
+      NuVecRotateX(&v8c, &v001, (*(Unk41a080ViewCam *)&g_unk00936168).pitch);
+      NuVecRotateY(&v8c, &v8c, (*(Unk41a080ViewCam *)&g_unk00936168).yaw);
+      pos.x += (*(Unk41a080ViewCam *)&g_unk00936168).distance * v8c.x;
+      pos.y += (*(Unk41a080ViewCam *)&g_unk00936168).distance * v8c.y;
+      pos.z += (*(Unk41a080ViewCam *)&g_unk00936168).distance * v8c.z;
       break;
     }
     case 7:

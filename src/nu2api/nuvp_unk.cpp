@@ -4,6 +4,7 @@
 
 #include "nu2api_types.h"
 #include "nu3d/nurndr_dbg.h"
+#include "nu3d/nurndrstat_android_unk_vars.h"
 #include "nu3d/unk_006f3b70_vars.h"
 #include "nucore/common.h"
 #include "nulgt_unk_vars.h"
@@ -17,6 +18,7 @@
 #include "nu3d/unk_006f3b70_api.h"
 #include "nucore/nupad_gen_api.h"
 #include "numath/nuvec_unk_api.h"
+#include "nuvp_unk_vars.h"
 
 typedef struct PC_SPECIAL_PROJECTION_ADJUST { // size 0x10
   f32 x_scale;                                // 0x0
@@ -56,13 +58,12 @@ extern i32 PS2_VREZ_W;
 extern i32 PS2_REZ_W;
 
 
-extern RENDER_POST_VIEWPORT_PREFIX RenderPostViewportPrefix;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0071a280
 void NuVpSetPosition2(f32 x, f32 y) {
-  x += RenderPostViewportPrefix.x_offset;
-  y += RenderPostViewportPrefix.y_offset;
+  x += (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).x_offset;
+  y += (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).y_offset;
   vpCurrent.f_0.x = (i32)((PS2_REZ_W * x / PS2_VREZ_W +
                        ((f32)PS2_VCNTR_X - (PS2_REZ_W >> 1))) *
                       16.0f);
@@ -93,8 +94,8 @@ void NuVpGetPosition2(f32 *x, f32 *y) {
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0071a490
 void NuVpSetSize2(f32 width, f32 height) {
-  width *= RenderPostViewportPrefix.width_scale;
-  height *= RenderPostViewportPrefix.height_scale;
+  width *= (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).width_scale;
+  height *= (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).height_scale;
   vpCurrent.f_0.width = (i32)((f64)PS2_REZ_W * width / PS2_VREZ_W * 16.0);
   vpCurrent.f_0.height = (i32)((f64)PS2_REZ_H * height / PS2_VREZ_H * 16.0);
   vport_inval = 1;
@@ -195,11 +196,12 @@ f32 FUN_0071a6f0(f32 y) {
 }
 
 struct numtx_s;
-extern numtx_s g_unk009a7220;
+// GLOBAL: LEGOBATMAN 0x009a7220
+Unk_009a7220_s g_unk009a7220 = {{0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 // FUNCTION: LEGOBATMAN 0x0071a710
 void FUN_0071a710(NUVPCURRENT *out) {
   if (out)
-    *out = (*(nuvpcurrent_s *)&g_unk009a7220);
+    *out = (*(nuvpcurrent_s *)&(*(numtx_s *)&g_unk009a7220));
 }
 
 #include "nu3d/numainfilter_gen_unk_api.h"
@@ -260,14 +262,14 @@ void NuVpSetDestRect(f32 left, f32 top, f32 right, f32 bottom) {
 void NuVpGetRegions(f32 *source_x, f32 *source_y, f32 *source_right,
                     f32 *source_bottom, f32 *dest_x, f32 *dest_y,
                     f32 *dest_right, f32 *dest_bottom) {
-  *source_x = RenderPostViewportPrefix.source_x;
-  *source_y = RenderPostViewportPrefix.source_y;
-  *source_right = RenderPostViewportPrefix.source_right;
-  *source_bottom = RenderPostViewportPrefix.source_bottom;
-  *dest_x = RenderPostViewportPrefix.dest_x;
-  *dest_y = RenderPostViewportPrefix.dest_y;
-  *dest_right = RenderPostViewportPrefix.dest_right;
-  *dest_bottom = RenderPostViewportPrefix.dest_bottom;
+  *source_x = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).source_x;
+  *source_y = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).source_y;
+  *source_right = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).source_right;
+  *source_bottom = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).source_bottom;
+  *dest_x = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).dest_x;
+  *dest_y = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).dest_y;
+  *dest_right = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).dest_right;
+  *dest_bottom = (*(RENDER_POST_VIEWPORT_PREFIX *)&RenderPostViewportPrefix).dest_bottom;
 }
 
 // name is a pairing hint (saga-pc-guess): verify

@@ -27,6 +27,7 @@
 #include "baseeditor.h"
 #include "edclassinterface.h"
 #include "leveleditor.h"
+#include "unk_0079e2d0_vars.h"
 
 // saga: SpecialObject; only the special is evidenced.
 struct EDSPECIALOBJECT_s {
@@ -275,10 +276,8 @@ public:
   virtual void DefunctObject(void *object, i32 scene_id, i32 a, i32 b);
 };
 
-// GLOBAL: LEGOBATMAN 0x009a9340
-extern i32 g_unk009a9340;
-// GLOBAL: LEGOBATMAN 0x009a9314
-extern SceneClassInterface **g_unk009a9314;
+// GLOBAL: LEGOBATMAN 0x009a92f0
+theRegistry_vars theRegistry = {{0, 0, 0, 0, 16, 0, 0, 0, 16, 0, 0, 0, 16}};
 
 // Slot names from saga-pc where it has them. Instances are never
 // heap-deleted.
@@ -353,10 +352,6 @@ struct EdClass {
                        void *data, i32 data_size);
 };
 
-// GLOBAL: LEGOBATMAN 0x009a930c
-extern EdClass *g_unk009a930c; // theRegistry.classes
-// GLOBAL: LEGOBATMAN 0x009a9330
-extern i32 g_unk009a9330; // theRegistry.class_count
 // GLOBAL: LEGOBATMAN 0x02a12614
 CSList<EdSubSystem> g_unk02a12614; // theEdSystem.subsystems
 struct PlaceableObjectType {
@@ -451,8 +446,8 @@ void SceneObjectHelper::Flush() {
     if (instance->reserved_14 != 0) {
       theLevelEditor.destroying_objects = 1;
       i32 scene = (i32)object_class;
-      for (i32 index = 0; index < g_unk009a9340; index++) {
-        g_unk009a9314[index]->DefunctObject(instance, scene, 0, 0);
+      for (i32 index = 0; index < theRegistry.f_50; index++) {
+        theRegistry.f_24[index]->DefunctObject(instance, scene, 0, 0);
       }
       DestroyObject(instance, 0);
       theLevelEditor.destroying_objects = 0;
@@ -555,8 +550,8 @@ void SceneObjectHelper::LoadLevel(u32 slot) {
     object->led_file = (char)slot;
     NuSpecialSetAppData(&object->special, object);
     i32 scene_id_copy = (i32)object_class;
-    for (i32 client = 0; client < g_unk009a9340; client++) {
-      g_unk009a9314[client]->Unk00(object, scene_id_copy, 0, 0, 0, 0);
+    for (i32 client = 0; client < theRegistry.f_50; client++) {
+      theRegistry.f_24[client]->Unk00(object, scene_id_copy, 0, 0, 0, 0);
     }
     unknown_11c[0]++;
   }
@@ -651,12 +646,10 @@ struct EdRegistry { // size 0x60
                      i32 flags);
 };
 
-// GLOBAL: LEGOBATMAN 0x009a92f0
-extern EdRegistry g_unk009a92f0;
 
 static inline void SceneDefunctObject(void *object, i32 scene) {
-  for (i32 client = 0; client < g_unk009a9340; client++) {
-    g_unk009a9314[client]->DefunctObject(object, scene, 0, 0);
+  for (i32 client = 0; client < theRegistry.f_50; client++) {
+    theRegistry.f_24[client]->DefunctObject(object, scene, 0, 0);
   }
 }
 
@@ -668,7 +661,7 @@ void SceneObjectHelper::ClearLevel(i32 index) {
     following = instance->next;
     if ((char)instance->led_file == index) {
       theLevelEditor.destroying_objects = 1;
-      g_unk009a92f0.NotifyDestroyObject(instance, object_class, 0, 0);
+      (*(EdRegistry *)&theRegistry).NotifyDestroyObject(instance, object_class, 0, 0);
       DestroyObject(instance, 0);
       theLevelEditor.destroying_objects = 0;
     }
@@ -1051,10 +1044,6 @@ extern "C" int sprintf(char *buf, const char *fmt, ...);
 // GLOBAL: LEGOBATMAN 0x009a92e0
 
 struct ClassObjectList;
-// GLOBAL: LEGOBATMAN 0x009a9304
-extern char *g_unk009a9304;
-// GLOBAL: LEGOBATMAN 0x009a9320
-extern i32 g_unk009a9320;
 
 struct EdRefAttribute : EdRef {
   i32 GetAttributeData(void *object, i32 attribute, i32 requested_type,
@@ -1694,8 +1683,6 @@ void SplineHelper::Flush() {
   objects.Clear();
 }
 
-// GLOBAL: LEGOBATMAN 0x009a9318
-extern i32 (*g_unk009a9318)(i32);
 
 // FUNCTION: LEGOBATMAN 0x0079f9b0
 void SplineHelper::LoadLevel(u32 slot) {
@@ -1710,9 +1697,9 @@ void SplineHelper::LoadLevel(u32 slot) {
   SceneSplineEntry *entry = scene->splines;
   for (i32 index = 0; index < scene->spline_count; index++, entry++) {
     i32 hook_result = 0;
-    if (g_unk009a9318 != NULL && object_class != NULL &&
+    if (theRegistry.f_28 != NULL && object_class != NULL &&
         (object_class->flags & 0x100000) != 0) {
-      hook_result = g_unk009a9318(6);
+      hook_result = theRegistry.f_28(6);
     }
     SplineObject *spline = (SplineObject *)CreateObject(0, 0, 6);
     if (spline != NULL) {
@@ -1735,7 +1722,7 @@ void SplineHelper::LoadLevel(u32 slot) {
       if (length < 0.1f) {
         spline->closed = 1;
       }
-      g_unk009a92f0.NotifyCreateObject(spline, object_class, 0, 0, 0, 4);
+      (*(EdRegistry *)&theRegistry).NotifyCreateObject(spline, object_class, 0, 0, 0, 4);
     }
   }
 }
@@ -1749,7 +1736,7 @@ void SplineHelper::ClearLevel(i32 level) {
       if ((i8)spline->led_file == level) {
         if (spline->knots.count == 0) {
           theLevelEditor.destroying_objects = 1;
-          g_unk009a92f0.NotifyDestroyObject(spline, object_class, 0, 0);
+          (*(EdRegistry *)&theRegistry).NotifyDestroyObject(spline, object_class, 0, 0);
           DestroyObject(spline, 0);
           theLevelEditor.destroying_objects = 0;
         } else {
@@ -1758,8 +1745,8 @@ void SplineHelper::ClearLevel(i32 level) {
             SplineKnot *following = knot->next;
             i32 knot_class = (i32)theKnotHelper.object_class;
             theLevelEditor.destroying_objects = 1;
-            for (i32 index = 0; index < g_unk009a9340; index++) {
-              g_unk009a9314[index]->DefunctObject(knot, knot_class, 0, 0);
+            for (i32 index = 0; index < theRegistry.f_50; index++) {
+              theRegistry.f_24[index]->DefunctObject(knot, knot_class, 0, 0);
             }
             KnotHelper &helper = theKnotHelper;
             helper.DestroyObject(knot, 0);
@@ -1860,8 +1847,8 @@ void SplineHelper::DestroyObject(void *object, i32) {
           SplineKnot *following = knot->next;
           i32 knot_class = (i32)theKnotHelper.object_class;
           theLevelEditor.destroying_objects = 1;
-          for (i32 index = 0; index < g_unk009a9340; index++) {
-            g_unk009a9314[index]->DefunctObject(knot, knot_class, 0, 0);
+          for (i32 index = 0; index < theRegistry.f_50; index++) {
+            theRegistry.f_24[index]->DefunctObject(knot, knot_class, 0, 0);
           }
           KnotHelper &helper = theKnotHelper;
           helper.DestroyObject(knot, 0);
@@ -1942,7 +1929,7 @@ void KnotHelper::DestroyObject(void *object, i32) {
   delete knot;
   if (spline->knots.count == 0) {
     theLevelEditor.destroying_objects = 1;
-    g_unk009a92f0.NotifyDestroyObject(spline, theSplineHelper.object_class, 0,
+    (*(EdRegistry *)&theRegistry).NotifyDestroyObject(spline, theSplineHelper.object_class, 0,
                                       0);
     SplineHelper &helper = theSplineHelper;
     helper.DestroyObject(spline, 0);
@@ -2240,8 +2227,8 @@ SceneObjectHelper::SceneObjectHelper() : show_hidden_wire(1) {}
 
 // FUNCTION: LEGOBATMAN 0x007a0940
 void ClassEditor::Initialise(VARIPTR &buffer, VARIPTR &buffer_end, i32) {
-  g_unk009a92f0.Initialise(buffer, buffer_end, 0x20, 0x20, 0xa, 4, 4);
-  g_unk009a92f0.RegisterBaseTypes();
+  (*(EdRegistry *)&theRegistry).Initialise(buffer, buffer_end, 0x20, 0x20, 0xa, 4, 4);
+  (*(EdRegistry *)&theRegistry).RegisterBaseTypes();
 }
 
 struct ClassObjectListEntry {
@@ -2303,7 +2290,7 @@ void ClassObject::Set(char *name) {
   NuStrCpy(class_name, name);
   *separator = '.';
   NuStrCpy(object_name, separator + 1);
-  ed_class = (EdClass *)g_unk009a92f0.FindTable1cEntry(class_name);
+  ed_class = (EdClass *)(*(EdRegistry *)&theRegistry).FindTable1cEntry(class_name);
   if (ed_class == NULL || !(ed_class->flags & 2) ||
       ((EdClass *)ed_class)->object_interface == NULL) {
     return;
@@ -2564,8 +2551,8 @@ i32 LevelEditor::WriteStream(EdFileOutputStream &stream) {
 
 // FUNCTION: LEGOBATMAN 0x007a11e0
 void PlaceableHelperView::Initialise() {
-  i32 class_index = g_unk009a9330++;
-  EdClass *object_class = &g_unk009a930c[class_index];
+  i32 class_index = theRegistry.f_40++;
+  EdClass *object_class = &theRegistry.f_1c[class_index];
   object_class->name = "Placeable";
   object_class->object_interface = NULL;
   object_class->flags = 0;
@@ -2996,10 +2983,6 @@ struct EdObjectSerialiseView {
   virtual void SerialiseObject(EdStream &stream, void *object);
 };
 
-// GLOBAL: LEGOBATMAN 0x009a9308
-extern EdType *g_unk009a9308; // theRegistry.types
-// GLOBAL: LEGOBATMAN 0x009a9328
-extern i32 g_unk009a9328; // theRegistry.type_count
 
 // FUNCTION: LEGOBATMAN 0x007a1de0
 void EdClass::SerialiseObject(EdStream &stream, void *object,
@@ -3018,15 +3001,15 @@ void EdClass::SerialiseObject(EdStream &stream, void *object,
              EdStreamIncludesMember(stream, member, NULL))) {
           if (member->attributes & 0x80000000) {
             EdClass *source_class = source->GetClass(stream_member->type_id);
-            EdClass *member_class = g_unk009a92f0.GetClass(member->type_id);
+            EdClass *member_class = (*(EdRegistry *)&theRegistry).GetClass(member->type_id);
             void *member_object = member->GetMemberObject(object);
             member_class->SerialiseObject(stream, member_object, source_class,
                                           source);
           } else {
             EdType *stream_type = source->GetType(stream_member->type_id);
-            u8 *entry = g_unk009a92f0.FindTable18Entry(
-                g_unk009a92f0.MapName(stream_type->name));
-            EdType *type = g_unk009a92f0.GetType(member->type_id);
+            u8 *entry = (*(EdRegistry *)&theRegistry).FindTable18Entry(
+                (*(EdRegistry *)&theRegistry).MapName(stream_type->name));
+            EdType *type = (*(EdRegistry *)&theRegistry).GetType(member->type_id);
             i32 type_size = member->size > 0 ? member->size : type->size;
             if (stream.mode == 2) {
               member->GetMemberData(object, member->type_id, data,
@@ -3102,8 +3085,8 @@ f32 g_unk009a9234 = 0.1f; // saga: SplineMinStep
 
 // FUNCTION: LEGOBATMAN 0x007a2310
 void SceneObjectHelper::Initialise() {
-  i32 class_index = g_unk009a9330++;
-  EdClass *scene_class = &g_unk009a930c[class_index];
+  i32 class_index = theRegistry.f_40++;
+  EdClass *scene_class = &theRegistry.f_1c[class_index];
   scene_class->name = "SceneObject";
   scene_class->object_interface = this;
   scene_class->flags = 0x100;
@@ -3270,7 +3253,7 @@ __declspec(noinline) void EdClassAddStandIn::AddType(EdRef *member) {
   if (member->attributes & 0x80000000) {
     i32 id = member->type_id;
     EdClass *member_class =
-        id >= 0 && id < g_unk009a9330 ? &g_unk009a930c[id] : NULL;
+        id >= 0 && id < theRegistry.f_40 ? &theRegistry.f_1c[id] : NULL;
     flags |= member_class->flags & 0x17a;
   }
 }
@@ -3278,8 +3261,8 @@ __declspec(noinline) void EdClassAddStandIn::AddType(EdRef *member) {
 
 // FUNCTION: LEGOBATMAN 0x007a2ae0
 void SplineHelper::Initialise() {
-  i32 class_index = g_unk009a9330++;
-  EdClass *spline_class = (EdClass *)&g_unk009a930c[class_index];
+  i32 class_index = theRegistry.f_40++;
+  EdClass *spline_class = (EdClass *)&theRegistry.f_1c[class_index];
   spline_class->name = "Spline";
   spline_class->object_interface = this;
   spline_class->flags = 0x8400100;
@@ -3305,9 +3288,9 @@ void SplineHelper::Initialise() {
   type->object_interface = this;
   scene_id = g_unk02a12620.object_type_count;
 
-  class_index = g_unk009a9330++;
+  class_index = theRegistry.f_40++;
   EdClassAddStandIn *knot_class =
-      (EdClassAddStandIn *)&g_unk009a930c[class_index];
+      (EdClassAddStandIn *)&theRegistry.f_1c[class_index];
   knot_class->name = "Knot";
   knot_class->object_interface = &theKnotHelper;
   knot_class->flags = 0x18400000;
@@ -3393,9 +3376,9 @@ i32 LevelEditor::Load(char *filename, VARIPTR *buffer, VARIPTR *buffer_end_in,
   }
   char *suffix = NULL;
   loaded = 0;
-  for (i32 level = 0; level < g_unk009a9320; level++) {
-    if (level >= 0 && level < g_unk009a9320) {
-      suffix = (char *)g_unk009a9304 + level * 0x20;
+  for (i32 level = 0; level < theRegistry.f_30; level++) {
+    if (level >= 0 && level < theRegistry.f_30) {
+      suffix = (char *)theRegistry.f_14 + level * 0x20;
     } else {
       suffix = NULL;
     }
@@ -3470,10 +3453,10 @@ i32 LevelEditor::Save() {
   i32 saved_any = 0;
   for (i32 scene = 0; scene < 0x20; scene++) {
     theClassEditor.PreSaveInitialisation();
-    for (i32 level = 0; level < g_unk009a9320; level++) {
+    for (i32 level = 0; level < theRegistry.f_30; level++) {
       char *suffix;
-      if (level >= 0 && level < g_unk009a9320) {
-        suffix = (char *)g_unk009a9304 + level * 0x20;
+      if (level >= 0 && level < theRegistry.f_30) {
+        suffix = (char *)theRegistry.f_14 + level * 0x20;
       } else {
         suffix = NULL;
       }
@@ -3631,9 +3614,9 @@ static __forceinline char *MapClassName(EdRegistry *registry, char *name) {
 static __forceinline void *CreateClassObject(EdObjectClassView *interface_view,
                                              void *source, i32 context) {
   i32 hook_result = 0;
-  if (g_unk009a9318 != NULL && interface_view->object_class != NULL &&
+  if (theRegistry.f_28 != NULL && interface_view->object_class != NULL &&
       (interface_view->object_class->flags & 0x100000) != 0) {
-    hook_result = g_unk009a9318(context);
+    hook_result = theRegistry.f_28(context);
   }
   void *object = interface_view->CreateObject(source, 4, context);
   if (object != NULL) {
@@ -3644,8 +3627,8 @@ static __forceinline void *CreateClassObject(EdObjectClassView *interface_view,
 
 static __forceinline void
 NotifyCreateClassObject(void *object, EdClass *object_class, i32 flags) {
-  for (i32 client = 0; client < g_unk009a9340; client++) {
-    g_unk009a9314[client]->Unk00(object, (i32)object_class, 0, 0, 0, flags);
+  for (i32 client = 0; client < theRegistry.f_50; client++) {
+    theRegistry.f_24[client]->Unk00(object, (i32)object_class, 0, 0, 0, flags);
   }
 }
 
@@ -3830,8 +3813,8 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
 // FUNCTION: LEGOBATMAN 0x007a4520
 void ClassEditor::Serialise(EdStream &stream) {
   if (stream.mode == 2) {
-    g_unk009a92f0.Serialise(stream);
-    g_unk009a92f0.SerialiseObjects(stream, NULL);
+    (*(EdRegistry *)&theRegistry).Serialise(stream);
+    (*(EdRegistry *)&theRegistry).SerialiseObjects(stream, NULL);
   }
   if (stream.mode == 1) {
     MemoryBuffer *saved = stream.memory_buffer;
@@ -3841,7 +3824,7 @@ void ClassEditor::Serialise(EdStream &stream) {
                        *stream.secondary_buffer->end, 50, 50, 0, 0, 1);
     source->Serialise(stream);
     stream.memory_buffer = saved;
-    g_unk009a92f0.SerialiseObjects(stream, source);
+    (*(EdRegistry *)&theRegistry).SerialiseObjects(stream, source);
   }
 }
 

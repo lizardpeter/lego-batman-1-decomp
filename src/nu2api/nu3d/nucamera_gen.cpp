@@ -81,6 +81,8 @@ f32 NuAtan2DAF(f32 dx, f32 dy);
 #include <float.h>
 #include <stddef.h>
 #include <string.h>
+// GLOBAL: LEGOBATMAN 0x009a6ed0
+Unk_009a6ed0_s g_unk009a6ed0 = {{0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // GLOBAL: LEGOBATMAN 0x009a7010
 numtx_s vpc_sci_mtx = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
@@ -281,7 +283,7 @@ void FUN_00715310() {
   m.m11 *= sy;
   m.m21 *= sy;
   m.m21 *= sy; // the game scales m21 twice and leaves m31
-  NuMtxMulH(&r, &g_unk009a6ed0, &m);
+  NuMtxMulH(&r, &(*(NUMTX *)&g_unk009a6ed0), &m);
   ExtractSidePlanes(pb, &r);
 
   for (i32 i = 0; i < 4; i++) {
@@ -347,9 +349,9 @@ i32 FUN_00715be0(NUVEC *min, NUVEC *max, NUMTX *world_mtx, f32 far_clip,
     far_clip = g_unk029f3d70;
   }
   if (world_mtx == NULL || world_mtx == &numtx_identity) {
-    transform = vmtx;
+    transform = (*(NUMTX *)&g_unk009a6ed0);
   } else {
-    NuMtxMul(&transform, world_mtx, &vmtx);
+    NuMtxMul(&transform, world_mtx, &(*(NUMTX *)&g_unk009a6ed0));
   }
   corners[0].x = min->x;
   corners[0].y = min->y;
@@ -465,22 +467,20 @@ NUCAMERA *NuCameraGetAxes(void) { return &global_camera; }
 NUMTX *NuCameraGetMtx(void) { return &global_camera.mtx; }
 
 // FUNCTION: LEGOBATMAN 0x007163b0
-NUMTX *NuCameraGetViewportMtx(void) { return &vmtx; }
+NUMTX *NuCameraGetViewportMtx(void) { return &(*(NUMTX *)&g_unk009a6ed0); }
 
 // FUNCTION: LEGOBATMAN 0x007163c0
 NUMTX *NuCameraGetScissorMtx(void) { return &g_unk009a6f10; }
 
 // GLOBAL: LEGOBATMAN 0x009a6f50
-extern u8 g_unk009a6f50[];
+Unk_009a6f50_s g_unk009a6f50 = {{0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x007163d0
-extern "C" u8 *NuCameraGetClippingMtx(void) { return g_unk009a6f50; }
+extern "C" u8 *NuCameraGetClippingMtx(void) { return g_unk009a6f50.f_0; }
 
-// GLOBAL: LEGOBATMAN 0x009a6f90
-extern numtx_s g_unk009a6f90;
 
 // FUNCTION: LEGOBATMAN 0x007163e0
-u8 *Unk_007163e0(void) { return ((u8 *)&g_unk009a6f90); }
+u8 *Unk_007163e0(void) { return ((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))); }
 
 // GLOBAL: LEGOBATMAN 0x009a70d0
 extern numtx_s g_unk009a70d0;
@@ -502,7 +502,8 @@ extern NUMTX g_unk009a7090;
 // FUNCTION: LEGOBATMAN 0x00716420
 u8 *Unk_00716420(void) { return (u8 *)&g_unk009a7090; }
 
-extern NUMTX g_unk009a7150;
+// GLOBAL: LEGOBATMAN 0x009a7150
+Unk_009a7150_s g_unk009a7150 = {{0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00716430
@@ -516,7 +517,7 @@ void NuCameraGetClipMtx(NUMTX *viewport, NUMTX *scissor) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00716460
-NUMTX *Unk_00716460(void) { return &g_unk009a7150; }
+NUMTX *Unk_00716460(void) { return &(*(NUMTX *)&g_unk009a7150); }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00716470
@@ -583,9 +584,9 @@ i32 FUN_007164c0(void) {
     state->zy = zy;
     state->zxs = g_unk029e3c6c;
     state->zys = g_unk029edc9c;
-    state->view = g_unk009a6ed0;
+    state->view = (*(NUMTX *)&g_unk009a6ed0);
     state->projection = g_unk009a6f10;
-    state->screen = *(NUMTX *)((u8 *)&g_unk009a6f90);
+    state->screen = *(NUMTX *)((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40)));
     state->view_projection = g_unk009a6fd0;
     state->view_projection_scissor = vpc_sci_mtx;
     state->view_projection_viewport = *(NUMTX *)((u8 *)&vpc_vport_mtx);
@@ -606,9 +607,9 @@ void NuCameraTransformView(NUVEC *view, NUVEC *world, i32 count,
   NUMTX transform;
   NUVEC *end = world + count;
   if (matrix != NULL) {
-    NuMtxMul(&transform, matrix, &vmtx);
+    NuMtxMul(&transform, matrix, &(*(NUMTX *)&g_unk009a6ed0));
   } else {
-    transform = vmtx;
+    transform = (*(NUMTX *)&g_unk009a6ed0);
   }
   while (world < end) {
     NuVecMtxTransform(view++, world++, &transform);
@@ -685,17 +686,16 @@ extern "C" void NuCameraTransformScreenVU0(NUVEC4 *screen, NUVEC4 *world,
   }
 }
 
-extern NUMTX g_unk009a7150;
 
 // FUNCTION: LEGOBATMAN 0x00716860
 i32 NuCameraClipTestSphere(NUVEC *v, f32 r, NUMTX *m) {
   NUVEC a;
   NUVEC4 b;
   NuVecMtxTransform(&a, v, m);
-  NuVecMtxTransform(&a, &a, &vmtx);
+  NuVecMtxTransform(&a, &a, &(*(NUMTX *)&g_unk009a6ed0));
   if (!(0.0f > (a.z - g_unk029f3d6c) + r) &&
       !(0.0f > (g_unk029f3d70 - a.z) + r)) {
-    NuVec4MtxTransform(&b, &a, &g_unk009a7150);
+    NuVec4MtxTransform(&b, &a, &(*(NUMTX *)&g_unk009a7150));
     r = -r;
     if (!(b.x < r) && !(b.y < r) && !(b.z < r) && !(b.w < r))
       return 0;
@@ -711,9 +711,9 @@ int FUN_00716930(NUVEC *pts, int count, NUMTX *m) {
   int common;
   int i;
   if (m != 0) {
-    NuMtxMulH(&mtx, m, &vmtx);
+    NuMtxMulH(&mtx, m, &(*(NUMTX *)&g_unk009a6ed0));
   } else {
-    mtx = vmtx;
+    mtx = (*(NUMTX *)&g_unk009a6ed0);
   }
   common = -1;
   for (i = 0; i < count; ++i) {

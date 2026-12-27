@@ -870,7 +870,7 @@ extern u8 *g_unk029dcddc;
 // GLOBAL: LEGOBATMAN 0x029dcde0
 extern u8 *g_unk029dcde0;
 // GLOBAL: LEGOBATMAN 0x009a1e70
-extern i32 g_unk009a1e70;
+i32 g_unk009a1e70 = 0x2800000;
 // GLOBAL: LEGOBATMAN 0x00b109a8
 extern u32 g_unkb109a8;
 // GLOBAL: LEGOBATMAN 0x00b109a8

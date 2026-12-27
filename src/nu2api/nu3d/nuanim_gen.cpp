@@ -3707,7 +3707,6 @@ extern i32 g_unk009a6ea8;
 NUMTX g_unk02a11868;
 // GLOBAL: LEGOBATMAN 0x02a118a8
 NUMTX g_unk02a118a8;
-extern NUMTX vmtx;
 extern NUMTX g_unk009a6f10;
 extern f32 g_unk00adf688;
 
@@ -3722,7 +3721,7 @@ void NuLightSpeedBlur(i32 reuse_camera, f32 scale) {
   parameters->enabled = 1;
   if (reuse_camera == 0) {
     NuMtxMulH(&g_unk02a118a8, &parameters->current, &g_unk009a6f10);
-    NuMtxMulH(&g_unk02a11868, &vmtx, &g_unk009a6f10);
+    NuMtxMulH(&g_unk02a11868, &(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6f10);
   }
   frame_time = g_unk00adf688;
   parameters->previous = g_unk02a11868;
@@ -4227,8 +4226,6 @@ int Unk_ReturnZero_006edfd0(void);
 void FUN_006eb340(void);
 // GLOBAL: LEGOBATMAN 0x009a6f10
 extern NUMTX g_unk009a6f10;
-// GLOBAL: LEGOBATMAN 0x009a6f90
-extern NUMTX g_unk009a6f90;
 // GLOBAL: LEGOBATMAN 0x009a6fd0
 extern NUMTX g_unk009a6fd0;
 struct numtx_s;
@@ -4243,8 +4240,6 @@ NUMTX g_unk009a70d0 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x009a7110
 extern NUMTX g_unk009a7110;
-// GLOBAL: LEGOBATMAN 0x009a7150
-extern NUMTX g_unk009a7150;
 // GLOBAL: LEGOBATMAN 0x029f19d8
 extern NUMTX g_unk029f19d8;
 // GLOBAL: LEGOBATMAN 0x029f3fb0
@@ -4284,8 +4279,8 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
     NuVpUpdate();
   }
   if (g_unk029f3fb0 == 0) {
-    FUN_006922f0(&vmtx, &global_camera->mtx);
-    NuMtxScaleVU0(&vmtx, &global_camera->scale);
+    FUN_006922f0(&(*(NUMTX *)&g_unk009a6ed0), &global_camera->mtx);
+    NuMtxScaleVU0(&(*(NUMTX *)&g_unk009a6ed0), &global_camera->scale);
   } else {
     NUMTX mirror;
     NUMTX camera_inverse;
@@ -4294,12 +4289,12 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
     mirror.m11 = -1.0f;
     NuMtxInv(&camera_inverse, &global_camera->mtx);
     NuMtxInv(&reflection_inverse, &(*(NUMTX *)((u8 *)&global_reflect + 0x4)));
-    vmtx = reflection_inverse;
+    (*(NUMTX *)&g_unk009a6ed0) = reflection_inverse;
     if (g_unk029f3fb0 == 1) {
-      NuMtxMul(&vmtx, &vmtx, &mirror);
+      NuMtxMul(&(*(NUMTX *)&g_unk009a6ed0), &(*(NUMTX *)&g_unk009a6ed0), &mirror);
     }
-    NuMtxMul(&vmtx, &vmtx, &(*(NUMTX *)((u8 *)&global_reflect + 0x4)));
-    NuMtxMul(&vmtx, &vmtx, &camera_inverse);
+    NuMtxMul(&(*(NUMTX *)&g_unk009a6ed0), &(*(NUMTX *)&g_unk009a6ed0), &(*(NUMTX *)((u8 *)&global_reflect + 0x4)));
+    NuMtxMul(&(*(NUMTX *)&g_unk009a6ed0), &(*(NUMTX *)&g_unk009a6ed0), &camera_inverse);
   }
   if (fast == 0) {
     if (global_camera->f44 == 0.0f) {
@@ -4312,20 +4307,20 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
                        global_camera->f50);
     }
   }
-  FUN_0072fd90(&vpc_vport_mtx, &vmtx, global_camera, fast);
+  FUN_0072fd90(&vpc_vport_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
   if (g_unk029f3fbc != g_unk029f3fc0) {
     fast = 0;
     g_unk029f3fc0 = g_unk029f3fbc;
   }
   if (g_unk029f3fbc != 0) {
-    FUN_0072fd90(&vpc_sci_mtx, &vmtx, global_camera, fast);
+    FUN_0072fd90(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
   } else {
-    FUN_0072feb0(&vpc_sci_mtx, &vmtx, global_camera, fast);
+    FUN_0072feb0(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
   }
-  g_unk009a6f90 = g_unk029f19d8;
-  NuMtxMulH(&g_unk009a6fd0, &vmtx, &g_unk009a6f10);
-  NuMtxMulH(&g_unk009a70d0, &g_unk009a6fd0, &g_unk009a6f90);
-  NuMtxMulH(&g_unk009a7110, &g_unk009a6f10, &g_unk009a6f90);
+  (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)) = g_unk029f19d8;
+  NuMtxMulH(&g_unk009a6fd0, &(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6f10);
+  NuMtxMulH(&g_unk009a70d0, &g_unk009a6fd0, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
+  NuMtxMulH(&g_unk009a7110, &g_unk009a6f10, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
   if (fast == 0) {
     f32 half_fov = (f32)((f64)global_camera->f40 * 0.5);
     i32 angle = (i32)((f64)half_fov * 10430.3779296875);
@@ -4336,25 +4331,25 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
     zx = zy / global_camera->f48;
     g_unk029e3c6c = g_unk009a1e48 * zx / PS2_REZ_W;
     g_unk029edc9c = zy * g_unk009a1e4c / PS2_REZ_H;
-    g_unk009a7150.m02 = 0.0f;
-    g_unk009a7150.m12 = NuSinApprox(angle + 0x4000);
-    g_unk009a7150.m22 = NuSinApprox(angle);
-    g_unk009a7150.m32 = 0.0f;
-    g_unk009a7150.m03 = 0.0f;
-    g_unk009a7150.m13 = -g_unk009a7150.m12;
-    g_unk009a7150.m23 = g_unk009a7150.m22;
-    g_unk009a7150.m33 = 0.0f;
-    side = (g_unk009a7150.m22 / g_unk009a7150.m12) / camera->f48;
+    (*(NUMTX *)&g_unk009a7150).m02 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m12 = NuSinApprox(angle + 0x4000);
+    (*(NUMTX *)&g_unk009a7150).m22 = NuSinApprox(angle);
+    (*(NUMTX *)&g_unk009a7150).m32 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m03 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m13 = -(*(NUMTX *)&g_unk009a7150).m12;
+    (*(NUMTX *)&g_unk009a7150).m23 = (*(NUMTX *)&g_unk009a7150).m22;
+    (*(NUMTX *)&g_unk009a7150).m33 = 0.0f;
+    side = ((*(NUMTX *)&g_unk009a7150).m22 / (*(NUMTX *)&g_unk009a7150).m12) / camera->f48;
     squared = side * side + 1.0;
     reciprocal = 1.0f / NuFsqrt(squared);
-    g_unk009a7150.m00 = -reciprocal;
-    g_unk009a7150.m10 = 0.0f;
-    g_unk009a7150.m20 = reciprocal * side;
-    g_unk009a7150.m30 = 0.0f;
-    g_unk009a7150.m11 = 0.0f;
-    g_unk009a7150.m01 = reciprocal;
-    g_unk009a7150.m21 = g_unk009a7150.m20;
-    g_unk009a7150.m31 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m00 = -reciprocal;
+    (*(NUMTX *)&g_unk009a7150).m10 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m20 = reciprocal * side;
+    (*(NUMTX *)&g_unk009a7150).m30 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m11 = 0.0f;
+    (*(NUMTX *)&g_unk009a7150).m01 = reciprocal;
+    (*(NUMTX *)&g_unk009a7150).m21 = (*(NUMTX *)&g_unk009a7150).m20;
+    (*(NUMTX *)&g_unk009a7150).m31 = 0.0f;
     FUN_00715310();
   }
   ((int (*)(NUMTX *, NUMTX *, NUMTX *))Unk_ReturnZero_006edfd0)(
@@ -4445,7 +4440,7 @@ void NuMtxCalcFaceOn(NUMTX *m, NUVEC *v) {
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007305d0
 void NuMtxCalcCheapFaceOn(NUMTX *m, NUVEC *position) {
-  NUMTX *view = &vmtx;
+  NUMTX *view = &(*(NUMTX *)&g_unk009a6ed0);
 
   m->m00 = -view->m00;
   m->m10 = view->m01;
@@ -4466,7 +4461,7 @@ void NuMtxCalcCheapFaceOn(NUMTX *m, NUVEC *position) {
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00730660
 extern "C" void NuMtxCalcCheapFaceY(NUMTX *m, NUVEC *position) {
-  NUMTX *view = &g_unk009a6ed0;
+  NUMTX *view = &(*(NUMTX *)&g_unk009a6ed0);
   NUVEC right;
   NUVEC forward;
 
@@ -4518,7 +4513,7 @@ void FUN_00730730(f32 *m, NUVEC *dir) {
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00730790
 void NuMtxCalcDebrisFaceOn(NUMTX *m) {
-  NUMTX *view = &g_unk009a6ed0;
+  NUMTX *view = &(*(NUMTX *)&g_unk009a6ed0);
 
   m->m00 = -view->m00;
   m->m10 = view->m01;

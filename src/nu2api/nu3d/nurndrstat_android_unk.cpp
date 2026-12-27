@@ -8,6 +8,7 @@
 #include "../numath/nufloat.h"
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4_state.h"
+#include "../nuvp_unk_vars.h"
 #include "nurndrstat.h"
 #include "nurndrstat_android_unk_vars.h"
 #include "nutex.h"
@@ -797,13 +798,12 @@ struct Unk006ec850State {
   i32 f18;
 };
 extern i32 g_unk009a18c8;
-extern Unk006ec850State g_unk009a18cc;
 
 // FUNCTION: LEGOBATMAN 0x006ec850
 void Unk_006ec850(const Unk006ec850State *src) {
-  g_unk009a18cc = *src;
+  (*(Unk006ec850State *)&g_unk009a18cc) = *src;
   if (g_unk009a18c8 == 0) {
-    FUN_006e5cf0(&g_unk009a18cc.tex, 0);
+    FUN_006e5cf0(&(*(Unk006ec850State *)&g_unk009a18cc).tex, 0);
   }
 }
 
@@ -1616,11 +1616,9 @@ void NuVpSetClipRect(f32 min_x, f32 min_y, f32 max_x, f32 max_y) {
   vport_inval = 1;
 }
 
-// GLOBAL: LEGOBATMAN 0x009a7220
-extern numtx_s g_unk009a7220;
 
 // FUNCTION: LEGOBATMAN 0x006ed8d0
-void Unk_006ed8d0(void) { NuMtxSetIdentity(&g_unk009a7220); }
+void Unk_006ed8d0(void) { NuMtxSetIdentity(&(*(numtx_s *)&g_unk009a7220)); }
 
 // FUNCTION: LEGOBATMAN 0x006ed8e0
 void NuVpBuildScalingTemplate(void) {
@@ -1739,7 +1737,7 @@ extern "C" void NuVpUpdate(void) {
   NudxFw_D3DBeginCriticalSection();
   NuVpSubmit(&viewport);
   NudxFw_D3DEndCriticalSection();
-  NuMtxSetIdentity(&g_unk009a7220);
+  NuMtxSetIdentity(&(*(numtx_s *)&g_unk009a7220));
   NuVpBuildScalingTemplate();
   if ((*(VpDevView *)&vpCurrent).clip_min_x == 0.0f &&
       (*(VpDevView *)&vpCurrent).clip_max_x == 1.0f) {
@@ -1773,7 +1771,8 @@ struct RPV_PREFIX {
     f32 x_scale, y_scale, x_offset, y_offset;
   } projection_adjust;
 };
-extern RPV_PREFIX RenderPostViewportPrefix;
+// GLOBAL: LEGOBATMAN 0x009a19e8
+RenderPostViewportPrefix_vars RenderPostViewportPrefix = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 68, 0, 0, 96, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 68, 0, 0, 96, 67, 0, 0, 128, 63, 0, 0, 128, 63}, 1.0f, 1.0f};
 extern i32 PS2_VREZ_W;
 extern i32 PS2_VREZ_H;
 
@@ -1781,27 +1780,27 @@ extern i32 PS2_VREZ_H;
 void NuVpSetRegions(f32 source_x, f32 source_y, f32 source_right,
                     f32 source_bottom, f32 dest_x, f32 dest_y, f32 dest_right,
                     f32 dest_bottom) {
-  RenderPostViewportPrefix.source_x = source_x;
-  RenderPostViewportPrefix.source_y = source_y;
-  RenderPostViewportPrefix.source_right = source_right;
-  RenderPostViewportPrefix.source_bottom = source_bottom;
-  RenderPostViewportPrefix.dest_x = dest_x;
-  RenderPostViewportPrefix.dest_y = dest_y;
-  RenderPostViewportPrefix.dest_right = dest_right;
-  RenderPostViewportPrefix.dest_bottom = dest_bottom;
-  RenderPostViewportPrefix.x_offset = dest_x;
-  RenderPostViewportPrefix.y_offset = dest_y;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).source_x = source_x;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).source_y = source_y;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).source_right = source_right;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).source_bottom = source_bottom;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).dest_x = dest_x;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).dest_y = dest_y;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).dest_right = dest_right;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).dest_bottom = dest_bottom;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).x_offset = dest_x;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).y_offset = dest_y;
   f32 width = (f32)PS2_VREZ_W;
-  RenderPostViewportPrefix.width_scale = (dest_right - dest_x) / width;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).width_scale = (dest_right - dest_x) / width;
   f32 height = (f32)PS2_VREZ_H;
-  RenderPostViewportPrefix.height_scale = (dest_bottom - dest_y) / height;
-  RenderPostViewportPrefix.projection_adjust.x_scale =
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).height_scale = (dest_bottom - dest_y) / height;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).projection_adjust.x_scale =
       width / (source_right - source_x);
-  RenderPostViewportPrefix.projection_adjust.y_scale =
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).projection_adjust.y_scale =
       height / (source_bottom - source_y);
-  RenderPostViewportPrefix.projection_adjust.x_offset =
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).projection_adjust.x_offset =
       ((width - source_right) - source_x) * 2.0f / width;
-  RenderPostViewportPrefix.projection_adjust.y_offset =
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).projection_adjust.y_offset =
       ((height - source_bottom) - source_y) * -2.0f / height;
 }
 

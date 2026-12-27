@@ -23,6 +23,7 @@
 #include "../../batman/pcsettings.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "nucamera_gen_vars.h"
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
 #include "numtl_unk_api.h"
@@ -33,6 +34,7 @@
 #include "pc/nutex_pc_vars.h"
 #include "unk_006f3b70_api.h"
 #include "unk_006f3b70_vars.h"
+#include "unk_007040c0_vars.h"
 #include "unk_00734e80_vars.h"
 
 extern "C" f32 NuFsqrt(f32 f);
@@ -852,9 +854,9 @@ static inline void NuVec4Transform(NUVEC4 *out, const NUVEC4 *in,
 }
 
 // GLOBAL: LEGOBATMAN 0x009a74a0
-extern NUVEC4 PostShadowSymmetricCorners[8];
+Unk_009a74a0_s g_unk009a74a0 = {{0, 0, 128, 191, 0, 0, 128, 191, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x009a7520
-extern NUVEC4 PostShadowPositiveCorners[8];
+Unk_009a7520_s g_unk009a7520 = {{0, 0, 128, 191, 0, 0, 128, 191, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 191, 0, 0, 128, 63, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x00705ab0
 void PostShadowComputeBoundingSpace(const NUVEC4 *points, NUMTX *matrix) {
@@ -897,7 +899,7 @@ void PostShadowComputeClippingPlanes(const NUMTX *matrix, bool zero_near,
                                      NUVEC4 *bottom, NUVEC4 *top,
                                      NUVEC4 *near_plane, NUVEC4 *far_plane) {
   const NUVEC4 *source =
-      zero_near ? PostShadowPositiveCorners : PostShadowSymmetricCorners;
+      zero_near ? ((NUVEC4 *)&g_unk009a7520) : ((NUVEC4 *)&g_unk009a74a0);
   NUVEC4 corners[8];
   for (i32 i = 0; i < 8; ++i) {
     NUVEC4 &out = corners[i];
@@ -2753,7 +2755,7 @@ void OcclusionManager::AddOccluder(const NUVEC *center, f32 radius) {
   if (initialized && enabled) {
     __declspec(align(16)) OccCorner v[4];
     __declspec(align(16)) f32 m[16];
-    NuMtxCopyInline(m, (f32 *)&vmtx);
+    NuMtxCopyInline(m, (f32 *)&(*(NUMTX *)&g_unk009a6ed0));
     OccCorner r, u, f;
     r.x = m[0] * radius, r.y = m[4] * radius, r.z = m[8] * radius;
     u.x = m[1] * radius, u.y = m[5] * radius, u.z = m[9] * radius;

@@ -9,6 +9,7 @@
 
 #include "../../nucore/common.h"
 #include "../../nucore/nustring.h"
+#include "../../nucore/pc/nufile_pc_vars.h"
 #include "../nupsfile.h"
 #include <windows.h>
 
@@ -102,14 +103,12 @@ void NuFileSetBadGameDisc(void) {}
 // FUNCTION: LEGOBATMAN 0x006e3210
 i32 NuFileCheckBadGameDiscStatus(void) { return 0; }
 
-// GLOBAL: LEGOBATMAN 0x0099f6f0
-extern HANDLE g_nuPSFileHandles[64];
 
 // FUNCTION: LEGOBATMAN 0x006e3220
 i32 getpointer(void) {
   i32 i;
   for (i = 0; i < 64; i++) {
-    if (g_nuPSFileHandles[i] == INVALID_HANDLE_VALUE)
+    if (((HANDLE *)&g_nuPSFileHandles)[i] == INVALID_HANDLE_VALUE)
       return i;
   }
   return -1;
@@ -117,22 +116,22 @@ i32 getpointer(void) {
 
 // FUNCTION: LEGOBATMAN 0x006e3240
 i32 NuPSFileClose(i32 fh) {
-  BOOL ok = CloseHandle(g_nuPSFileHandles[fh]);
-  g_nuPSFileHandles[fh] = INVALID_HANDLE_VALUE;
+  BOOL ok = CloseHandle(((HANDLE *)&g_nuPSFileHandles)[fh]);
+  ((HANDLE *)&g_nuPSFileHandles)[fh] = INVALID_HANDLE_VALUE;
   return ok == FALSE;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e3270
 i32 NuPSFileRead(i32 fh, void *buf, i32 size) {
   DWORD read = 0;
-  ReadFile(g_nuPSFileHandles[fh], buf, size, &read, NULL);
+  ReadFile(((HANDLE *)&g_nuPSFileHandles)[fh], buf, size, &read, NULL);
   return read;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e32b0
 i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
   DWORD written = 0;
-  if (WriteFile(g_nuPSFileHandles[fh], buf, size, &written, NULL))
+  if (WriteFile(((HANDLE *)&g_nuPSFileHandles)[fh], buf, size, &written, NULL))
     return written;
   return 0;
 }
@@ -156,7 +155,7 @@ __int64 NuPSFileLSeek(i32 fh, __int64 offset, i32 whence) {
   }
   pos.QuadPart = 0;
   dist.QuadPart = offset;
-  if (SetFilePointerEx(g_nuPSFileHandles[fh], dist, &pos, method))
+  if (SetFilePointerEx(((HANDLE *)&g_nuPSFileHandles)[fh], dist, &pos, method))
     return pos.QuadPart;
   return -1;
 }

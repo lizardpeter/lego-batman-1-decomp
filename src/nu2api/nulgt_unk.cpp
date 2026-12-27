@@ -2,6 +2,7 @@
 
 #include "nulgt_unk_api.h"
 
+#include "nu3d/nucamera_gen_vars.h"
 #include "nu3d/nurndrstat.h"
 #include "nu3d/unk_006f3b70_vars.h"
 #include "nucore/common.h"
@@ -2316,8 +2317,6 @@ Unk_029ee7f0_s g_unk029ee7f0;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x009a7050
 extern numtx_s vpc_vport_mtx;
-// GLOBAL: LEGOBATMAN 0x009a6f90
-extern NUMTX g_unk009a6f90;
 // GLOBAL: LEGOBATMAN 0x029f3f74
 extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
@@ -2383,8 +2382,8 @@ void FUN_007228d0(i32 paused) {
   tex_v[3] = g_unk029ee7f0.f_10;
   saved_seed = NuLgtSeed;
   vertices = (NUVEC4 *)NuScratchAlloc128(0x80);
-  g_unk009a6f90.m22 = 1.0f;
-  NuMtxMulH(&vpc_vport_mtx, &vpc_vport_mtx, &g_unk009a6f90);
+  (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)).m22 = 1.0f;
+  NuMtxMulH(&vpc_vport_mtx, &vpc_vport_mtx, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
   aspect = (f32)PS2_REZ_W / PS2_REZ_H;
 
   for (i = 0; i < NuLgtLaserCnt; ++i) {

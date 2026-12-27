@@ -13,6 +13,7 @@
 #include "../nu3d_types.h"
 #include "../nuqfnt.h"
 #include "nutex_pc_vars.h"
+#include "../nurndrstat_android_unk_vars.h"
 #include "pc_types.h"
 #include <d3d9.h>
 #include <stdio.h>
@@ -1341,13 +1342,13 @@ struct Unk006e5de0State {
 // GLOBAL: LEGOBATMAN 0x009a18c8
 i32 g_unk009a18c8 = 1;
 // GLOBAL: LEGOBATMAN 0x009a18cc
-extern Unk006e5de0State g_unk009a18cc;
+Unk_009a18cc_s g_unk009a18cc = {{0}, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x006e5de0
 static __declspec(noinline) void Unk_006e5de0(const Unk006e5de0State *src) {
-  g_unk009a18cc = *src;
+  (*(Unk006e5de0State *)&g_unk009a18cc) = *src;
   if (g_unk009a18c8 == 0) {
-    FUN_006e5cf0(&g_unk009a18cc.tex, 0);
+    FUN_006e5cf0(&(*(Unk006e5de0State *)&g_unk009a18cc).tex, 0);
   }
 }
 
@@ -1358,7 +1359,7 @@ void Unk_InlineUser_006e5de0(const Unk006e5de0State *src) { Unk_006e5de0(src); }
 static __declspec(noinline) void Unk_006e5e10(i32 value) {
   if (g_unk009a18c8 != value) {
     g_unk009a18c8 = value;
-    FUN_006e5cf0(&g_unk009a18cc.tex, value);
+    FUN_006e5cf0(&(*(Unk006e5de0State *)&g_unk009a18cc).tex, value);
   }
 }
 
@@ -2841,16 +2842,6 @@ void FUN_006e7250(i32 *x, i32 *y, i32 *width, i32 *height) {
   *height = g_nutex_viewport.Height;
 }
 
-// GLOBAL: LEGOBATMAN 0x009a18e4
-extern f32 g_unk009a18e4;
-// GLOBAL: LEGOBATMAN 0x009a1a18
-extern f32 g_unk009a1a18;
-// GLOBAL: LEGOBATMAN 0x009a1a1c
-extern f32 g_unk009a1a1c;
-// GLOBAL: LEGOBATMAN 0x009a1a20
-extern f32 g_unk009a1a20;
-// GLOBAL: LEGOBATMAN 0x009a1a24
-extern f32 g_unk009a1a24;
 // GLOBAL: LEGOBATMAN 0x029de270
 extern NUMTX g_unk029de270;
 // GLOBAL: LEGOBATMAN 0x029de2b0
@@ -2864,11 +2855,11 @@ void FUN_006e7280(NUMTX *view, NUMTX *projection) {
   NUVEC translation;
   scale.z = 1.0f;
   translation.z = translation.y = translation.x = 0.0f;
-  scale.x = g_unk009a1a18;
-  scale.y = g_unk009a1a1c;
+  scale.x = RenderPostViewportPrefix.f_30;
+  scale.y = RenderPostViewportPrefix.f_34;
   NuMtxSetScale(&g_unk029de2f0, &scale);
-  translation.x = g_unk009a1a20;
-  translation.y = g_unk009a1a24;
+  translation.x = RenderPostViewportPrefix.f_38;
+  translation.y = RenderPostViewportPrefix.f_3c;
   NuMtxSetTranslation(&g_unk029de2b0, &translation);
   NuMtxMulH(&g_unk029de270, projection, &g_unk029de2f0);
   NuMtxMulH(&g_unk029de270, &g_unk029de270, &g_unk029de2b0);
@@ -2880,7 +2871,7 @@ void FUN_006e7280(NUMTX *view, NUMTX *projection) {
   origin->x = view_inverse.m30 / view_inverse.m33;
   origin->y = view_inverse.m31 / view_inverse.m33;
   origin->z = view_inverse.m32 / view_inverse.m33;
-  origin->w = g_unk009a18e4;
+  origin->w = g_unk009a18cc.f_18;
   FUN_00692d10(0x59, &PcGeometryDistanceOrigin.f_0);
   NuMtxMulH((NUMTX *)&(*(NuTexMat16 *)&g_unk00b08080), (NUMTX *)&g_unk00b109d0,
             (NUMTX *)(NuTexMat16 *)&g_unk029965b0);

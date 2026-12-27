@@ -33,6 +33,7 @@
 #include "leveleditor.h"
 #include "specialobject.h"
 #include "unk_00795900_api.h"
+#include "unk_0079e2d0_vars.h"
 
 // TCS layout, from saga-pc editor/edlevelall.cpp
 
@@ -3314,8 +3315,6 @@ void Unk_0079d310(EdStream &stream, void *data, i32) {
 }
 
 // theRegistry
-// GLOBAL: LEGOBATMAN 0x009a92f0
-extern EdRegistry g_unk009a92f0;
 
 // FUNCTION: LEGOBATMAN 0x0079d330
 EdRef::EdRef(char *type_name, char *member_name, i32 offset, i32 member_size,
@@ -3330,16 +3329,16 @@ EdRef::EdRef(char *type_name, char *member_name, i32 offset, i32 member_size,
     direct_type[length - 1] = '\0';
     type_name = direct_type;
   }
-  type_id = g_unk009a92f0.FindTable18Index(g_unk009a92f0.MapName(type_name));
+  type_id = (*(EdRegistry *)&theRegistry).FindTable18Index((*(EdRegistry *)&theRegistry).MapName(type_name));
   if (type_id >= 0) {
-    u8 *type = type_id < g_unk009a92f0.table_18_count
-                   ? g_unk009a92f0.table_18 + type_id * 0x10
+    u8 *type = type_id < (*(EdRegistry *)&theRegistry).table_18_count
+                   ? (*(EdRegistry *)&theRegistry).table_18 + type_id * 0x10
                    : NULL;
     if (*(i32 *)(type + 4) < 0 && member_size <= 0) {
       Unk_007958e0(*(char **)type);
     }
   } else {
-    type_id = g_unk009a92f0.FindTable1cIndex(type_name);
+    type_id = (*(EdRegistry *)&theRegistry).FindTable1cIndex(type_name);
     attributes |= 0x80000000;
   }
   name = member_name;

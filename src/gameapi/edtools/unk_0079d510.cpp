@@ -17,6 +17,7 @@
 #include "specialobject.h"
 #include "unk_00795900_api.h"
 #include "unk_007994c0_api.h"
+#include "unk_0079e2d0_vars.h"
 
 // saga: EdType (0x10 bytes here).
 struct EdType {
@@ -32,18 +33,14 @@ typedef void (*EdTypeSerialiseFn)(EdStream &stream, void *data, i32 size,
                                   i32 count);
 
 // theRegistry's type table.
-// GLOBAL: LEGOBATMAN 0x009a9308
-extern EdType *g_unk009a9308;
-// GLOBAL: LEGOBATMAN 0x009a9328
-extern i32 g_unk009a9328;
 // GLOBAL: LEGOBATMAN 0x02a125fc
 i32 g_unk02a125fc; // a type id accepted for g_unk02a12600 (saga: VuVec)
 // GLOBAL: LEGOBATMAN 0x02a12600
 i32 g_unk02a12600; // saga: EdType_NuVec
 
 static inline EdType *GetType(i32 id) {
-  if (id >= 0 && id < g_unk009a9328)
-    return &g_unk009a9308[id];
+  if (id >= 0 && id < theRegistry.f_38)
+    return &theRegistry.f_18[id];
   return 0;
 }
 
@@ -244,8 +241,6 @@ void EdRegistry::RegisterBaseTypes() {
 #include <stddef.h>
 #include <string.h>
 
-// GLOBAL: LEGOBATMAN 0x009a92f0
-extern EdRegistry theRegistry;
 
 struct EdCreatedObject {
   u8 pad0[8];
@@ -327,8 +322,8 @@ struct EdClass {     // size 0x28
 };
 
 static inline EdClass *GetClass(i32 id) {
-  if (id >= 0 && id < theRegistry.class_count)
-    return &theRegistry.classes[id];
+  if (id >= 0 && id < (*(EdRegistry *)&theRegistry).class_count)
+    return &(*(EdRegistry *)&theRegistry).classes[id];
   return 0;
 }
 
@@ -397,7 +392,7 @@ void EdDefunctList::ReviveAll(i32 flags) {
   for (EdDefunctListEntry *entry = first; entry != NULL; entry = first) {
     entry->object_class->object_interface->ReviveObject(entry->object);
     if (!(flags & 2)) {
-      theRegistry.NotifyReviveObject(entry->object, entry->object_class, flags);
+      (*(EdRegistry *)&theRegistry).NotifyReviveObject(entry->object, entry->object_class, flags);
     }
     Remove(entry);
     delete entry;
@@ -490,7 +485,7 @@ i32 EdClass::GetStreamClasses(EdStream &stream, i32 *stream_classes, i32 &count,
                               i32 capacity) {
   i32 result = 0;
   if (count < capacity) {
-    stream_classes[count] = this - theRegistry.classes;
+    stream_classes[count] = this - (*(EdRegistry *)&theRegistry).classes;
     count++;
   }
   for (EdRef *member = members.first; member != NULL; member = member->next) {

@@ -11,3 +11,6 @@ extern NUPLANE NuPortalNearPlane;
 
 // GLOBAL: LEGOBATMAN 0x029f4004
 extern i32 g_unk029f4004;
+
+// GLOBAL: LEGOBATMAN 0x009a7214
+extern i32 PCPortalsEnabled;
