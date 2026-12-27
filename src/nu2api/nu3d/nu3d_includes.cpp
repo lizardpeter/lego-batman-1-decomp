@@ -8211,6 +8211,11 @@ static u32 *g_unk029ee7a4;
 static u32 *g_unk029edc94;
 extern "C" int sprintf(char *, const char *, ...);
 
+// The name of a frame saved as a picture. Its name is made up.
+static inline void NuMovieGrabFrameName(char *path, i32 frame) {
+  sprintf(path, "%s_%05d.tga", g_unk009a2360, frame);
+}
+
 // FUNCTION: LEGOBATMAN 0x00709080
 extern "C" i32 NuMovieGrabBegin(void) {
   char path[0x100];
@@ -8239,7 +8244,7 @@ extern "C" i32 NuMovieGrabBegin(void) {
   g_unk029df928 = 0;
   NuFileGetAppDirectory(app_dir);
   if (g_unk029f3ea0 != 0) {
-    sprintf(path, "%s_%05d.tga", g_unk009a2360, g_unk029e3ad0 + g_unk029f3ea4);
+    NuMovieGrabFrameName(path, g_unk029e3ad0 + g_unk029f3ea4);
   } else {
     sprintf(path, "%s_%03d.avi", g_unk009a2360, g_unk029f3e9c);
     if (g_unk029f3eb0 == 0) {
@@ -8427,8 +8432,7 @@ extern "C" i32 NuMovieGrabFrame(void) {
       }
       NuMovieGrabGetFrame(&g_unk029f1940);
       NuFileGetAppDirectory(app_dir);
-      sprintf(path, "%s_%05d.tga", g_unk009a2360,
-              g_unk029e3ad0 + g_unk029f3ea4);
+      NuMovieGrabFrameName(path, g_unk029e3ad0 + g_unk029f3ea4);
       file = NuFileOpen(path, 1);
       if (file == 0)
         return 0;
