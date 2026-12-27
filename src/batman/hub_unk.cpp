@@ -1106,7 +1106,7 @@ void Unk_00494f30(void) {
       i32 cancel = 0;
       const i32 previous = g_unk009c9174[player];
       i32 index = previous;
-      if (HubMissionActive[player] != 0) {
+      if (HubFreePlayModel.active[player] != 0) {
         if (GamePad[player].bound_pad->digital_buttons_pressed &
             ((u32)g_unk0095f778)) {
           select = 1;
@@ -1220,7 +1220,7 @@ void Unk_00494f30(void) {
         if (cancel) {
           switch (g_unk009c911c.f_0[player]) {
           case 2:
-            if (HubMissionActive[other] != 0 &&
+            if (HubFreePlayModel.active[other] != 0 &&
                 g_unk009c911c.f_0[other] < g_unk009c911c.f_0[player]) {
               g_unk009c911c.f_0[player] = 1;
               GameAudio_PlaySfx(0x44, NULL, 0, 0);
@@ -1551,7 +1551,7 @@ static void HubDrawIconCursors(HubCursorCollection *collection,
       model = -1;
     }
     const i32 frame = player != 0 ? 0x84 : 0x85;
-    if (active_cursors != 0 && HubMissionActive[player] != 0) {
+    if (active_cursors != 0 && HubFreePlayModel.active[player] != 0) {
       z = (f32)(z - 0.0024999999441206455);
       f32 size = g_unk0093ea68;
       f32 amount;
@@ -2021,7 +2021,7 @@ void MakeMenuPacket();
 void FUN_00497c60(MENU *menu) {
   if (g_unk009c96fc <= 0.0f) {
     for (i32 i = 0; i < 2; i++) {
-      if (HubMissionActive[i] == 0) {
+      if (HubFreePlayModel.active[i] == 0) {
         continue;
       }
       if ((GamePad[i].buttons_pressed & ((u32)g_unk0095f77c)) != 0) {
@@ -2770,20 +2770,20 @@ void Unk_00499250(void) {
                   1.7f, 1, NULL, 0, (i32)(f32)opacity);
     }
   }
-  f64 d0 = HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha;
+  f64 d0 = HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
   f32 a = (f32)d0;
   FUN_0061f8f0(
       PlayerID[0],
       Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144) : 0, -ICONX,
       STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, a, a, 1, 0);
-  f64 d1 = HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha;
+  f64 d1 = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
   a = (f32)d1;
   FUN_0061f8f0(PlayerID[1],
                Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144)
                               : 0,
                ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, a, a, 1, 0);
-  DrawPlayerIconPrompts(HubMissionActive[0], g_unk009cd8bc, 1.0f, -1, tBACK, -1,
-                        g_unk009cda70, HubMissionActive[1], g_unk009cd8bc, 1.0f,
+  DrawPlayerIconPrompts(HubFreePlayModel.active[0], g_unk009cd8bc, 1.0f, -1, tBACK, -1,
+                        g_unk009cda70, HubFreePlayModel.active[1], g_unk009cd8bc, 1.0f,
                         -1, tBACK, -1, g_unk009cda70);
 }
 
@@ -3361,8 +3361,8 @@ void HubDrawArcadeStats(f32 alpha) {
     first = Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0;
     second = Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0;
   } else {
-    first = HubMissionActive[0];
-    second = HubMissionActive[1];
+    first = HubFreePlayModel.active[0];
+    second = HubFreePlayModel.active[1];
   }
   FUN_004de370(STATSPOSY, first, second, alpha, HubArcadeScore);
   i32 text;
@@ -3773,14 +3773,14 @@ void HubDrawSelectMode(void) {
   }
 
   const f32 first_alpha =
-      (HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
+      (HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[0],
                Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144)
                               : 0,
                -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85,
                first_alpha, first_alpha, 1, 0);
   const f32 second_alpha =
-      (HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
+      (HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[1],
                Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144)
                               : 0,
@@ -3803,8 +3803,8 @@ void HubDrawSelectMode(void) {
     }
   }
   if (g_unk009c90ac == 0 && alpha == 1.0f) {
-    DrawPlayerIconPrompts(HubMissionActive[0], g_unk009cd8bc, 1.0f, -1, tBACK, -1,
-                          g_unk009cda70, HubMissionActive[1], g_unk009cd8bc, 1.0f,
+    DrawPlayerIconPrompts(HubFreePlayModel.active[0], g_unk009cd8bc, 1.0f, -1, tBACK, -1,
+                          g_unk009cda70, HubFreePlayModel.active[1], g_unk009cd8bc, 1.0f,
                           -1, tBACK, -1, g_unk009cda70);
   }
 }
@@ -3844,13 +3844,13 @@ void HubDrawBonusMode(void) {
         alpha);
   }
 
-  f32 icon_alpha = (HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
+  f32 icon_alpha = (HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[0],
                Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144)
                               : 0,
                -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, icon_alpha,
                icon_alpha, 1, 0);
-  icon_alpha = (HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
+  icon_alpha = (HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[1],
                Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144)
                               : 0,
@@ -3879,7 +3879,7 @@ void HubDrawBonusMode(void) {
     const i32 colour = menu_flash != 0 ? 191 : 255;
     const f32 y = (f32)(STATSPOSY - 0.22499999403953552);
     for (i32 player = 0; player < 2; ++player) {
-      if (HubMissionActive[player] == 0) {
+      if (HubFreePlayModel.active[player] == 0) {
         continue;
       }
       const f32 x = player == 0 ? -ICONX : ICONX;
@@ -3908,8 +3908,8 @@ void HubDrawBonusMode(void) {
                g_unk009c9170 >= 4 ? 32 : 128);
     }
   }
-  DrawPlayerIconPrompts(HubMissionActive[0], g_unk009cd8bc, prompt_alpha, -1,
-                        tBACK, -1, -1, HubMissionActive[1], g_unk009cd8bc,
+  DrawPlayerIconPrompts(HubFreePlayModel.active[0], g_unk009cd8bc, prompt_alpha, -1,
+                        tBACK, -1, -1, HubFreePlayModel.active[1], g_unk009cd8bc,
                         prompt_alpha, -1, tBACK, -1, -1);
 }
 
@@ -4088,7 +4088,7 @@ void HubDrawFreePlaySelect(void) {
     }
     {
       i32 model = PlayerID[0];
-      opacity = (HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
+      opacity = (HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
       if (g_unk009c96b8[0] > 0.0f) {
         progress = g_unk009c96b8[0] / g_unk0093f584;
         if (g_unk009c911c.f_0[0] == 0) {
@@ -4108,7 +4108,7 @@ void HubDrawFreePlaySelect(void) {
     }
     {
       i32 model = PlayerID[1];
-      opacity = (HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
+      opacity = (HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
       if (g_unk009c96b8[1] > 0.0f) {
         progress = g_unk009c96b8[1] / g_unk0093f584;
         if (g_unk009c911c.f_0[1] == 0) {
@@ -4129,14 +4129,14 @@ void HubDrawFreePlaySelect(void) {
     if (g_unk009c9124 == FREEPLAY_MENU_CHOOSING) {
       for (i32 player = 0; player < 2; ++player) {
         const i32 other = (player + 1) & 1;
-        if (HubMissionActive[player] == 0) {
+        if (HubFreePlayModel.active[player] == 0) {
           continue;
         }
         i32 model = HubFreePlayModel.f_0[player];
         if (Collection_Got(model) == 0) {
           model = -1;
         }
-        opacity = HubMissionActive[player] != 0 ? 1.0f : MissionDropInAlpha;
+        opacity = HubFreePlayModel.active[player] != 0 ? 1.0f : MissionDropInAlpha;
         if (g_unk009c96b8[player] <= 0.0f) {
           opacity *= g_unk009c9104[player];
         }
@@ -4151,7 +4151,7 @@ void HubDrawFreePlaySelect(void) {
           frame = 0x84;
           target_x = ICONX;
         }
-        if (HubMissionActive[other] == 0) {
+        if (HubFreePlayModel.active[other] == 0) {
           x = 0.0f;
         }
         base_y = HubFreePlayBigY;
@@ -4247,7 +4247,7 @@ void HubDrawFreePlaySelect(void) {
         break;
       case 2:
       case 3:
-        if (HubMissionActive[other] != 0 &&
+        if (HubFreePlayModel.active[other] != 0 &&
             g_unk009c911c.f_0[other] < g_unk009c911c.f_0[player]) {
           back[player] = g_unk009cd8c4;
           status[player] = g_unk009cda94;
@@ -4255,8 +4255,8 @@ void HubDrawFreePlaySelect(void) {
         break;
       }
     }
-    DrawPlayerIconPrompts(HubMissionActive[0], select[0], 1.0f, -1, back[0], -1,
-                          status[0], HubMissionActive[1], select[1], 1.0f, -1,
+    DrawPlayerIconPrompts(HubFreePlayModel.active[0], select[0], 1.0f, -1, back[0], -1,
+                          status[0], HubFreePlayModel.active[1], select[1], 1.0f, -1,
                           back[1], -1, status[1]);
     return;
   }
@@ -4335,13 +4335,13 @@ void HubDrawFreePlaySelect(void) {
         source_x = -ICONX;
         base_y = STATSPOSY;
         base_size = g_unk00965960;
-        opacity = HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha;
+        opacity = HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
         frame = 0x85;
       } else if (i == 1) {
         source_x = ICONX;
         base_y = STATSPOSY;
         base_size = g_unk00965960;
-        opacity = HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha;
+        opacity = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
         frame = 0x84;
       } else {
         const i32 index = InCollectList_Index(
@@ -4530,10 +4530,10 @@ void Hub_UpdateMiniKits(WORLDINFO_s *wi) {
       }
       kit->target_count = count[i];
       if (viewer && visible >= pieces->piece_count) {
-        if ((HubMissionActive[0] != 0 &&
+        if ((HubFreePlayModel.active[0] != 0 &&
              (GamePad[0].buttons_held &
               (((u32)GAMEPAD_JUMP) | ((u32)GAMEPAD_ACTION))) != 0) ||
-            (HubMissionActive[1] != 0 &&
+            (HubFreePlayModel.active[1] != 0 &&
              (GamePad[1].buttons_held &
               (((u32)GAMEPAD_JUMP) | ((u32)GAMEPAD_ACTION))) != 0)) {
           kit->target_count = 1;
@@ -4947,7 +4947,7 @@ void Hub_UpdateKit(void) {
   }
   if (g_unk009c96fc <= 0.0f) {
     for (i32 i = 0; i < 2; i++) {
-      if (HubMissionActive[i] == 0) {
+      if (HubFreePlayModel.active[i] == 0) {
         continue;
       }
       if ((GamePad[i].buttons_held & GAMEPAD_TOGGLELEFT) != 0 &&
@@ -6354,7 +6354,7 @@ void Unk_004a1e10(void) {
       Hub4988f0Inner *inner = ((Hub4988f0Obj *)g_unk00acb6c8)->inner;
       i32 last = inner->count - 1;
       for (; i < 2 && enter == 0 && back == 0; i++) {
-        if (HubMissionActive[i] != 0) {
+        if (HubFreePlayModel.active[i] != 0) {
           if ((((u32)g_unk0095f778) & GamePad[i].buttons_pressed) != 0) {
             enter = 1;
           } else if ((((u32)g_unk0095f77c) & GamePad[i].buttons_pressed) != 0) {
@@ -6459,7 +6459,7 @@ void HubUpdateSelectMode(void) {
       }
     }
     for (i32 player = 0; player < 2 && !confirm && !cancel; ++player) {
-      if (HubMissionActive[player] != 0) {
+      if (HubFreePlayModel.active[player] != 0) {
         if (((u32)g_unk0095f778) & GamePad[player].buttons_pressed) {
           confirm = 1;
         } else if (InteractiveDisplayManager::m_oSingleton.cancel != 0) {
@@ -6640,7 +6640,7 @@ void HubUpdateBonusMode(void) {
     i32 right;
     confirm = cancel = up = down = left = right = 0;
     for (i32 player = 0; player < 2 && !confirm && !cancel; ++player) {
-      if (HubMissionActive[player] != 0) {
+      if (HubFreePlayModel.active[player] != 0) {
         if ((GamePad[player].buttons_pressed & ((u32)g_unk0095f778)) != 0) {
           confirm = 1;
         } else if ((GamePad[player].buttons_pressed & ((u32)g_unk0095f77c)) !=

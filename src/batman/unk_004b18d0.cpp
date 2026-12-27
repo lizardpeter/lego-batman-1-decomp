@@ -1870,7 +1870,7 @@ void FUN_004b4a70(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x004b4c50
 void FUN_004b4c50(MENU *menu) {
   if (MenuStopDraw == 0 && g_unk009cae74 == 0) {
-    const f32 first_alpha = HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha;
+    const f32 first_alpha = HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
         HubFreePlayModel.f_0[0],
         ((Unk004b3560Player *)Player[0]) != 0
@@ -1879,7 +1879,7 @@ void FUN_004b4c50(MENU *menu) {
             : 0,
         -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, first_alpha,
         first_alpha, 1, 0);
-    const f32 second_alpha = HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha;
+    const f32 second_alpha = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
         HubFreePlayModel.f_0[1],
         ((Unk004b3560Player *)Player[1]) != 0
@@ -1913,7 +1913,7 @@ void MenuDrawMiniKit(MENU *menu) {
   if (MenuStopDraw != 0) {
     return;
   }
-  alpha = HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha;
+  alpha = HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[0],
       ((Unk004b3560Player *)Player[0]) != 0
@@ -1921,7 +1921,7 @@ void MenuDrawMiniKit(MENU *menu) {
                                0x1144)
           : 0,
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, alpha, alpha, 1, 0);
-  alpha = HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha;
+  alpha = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[1],
       ((Unk004b3560Player *)Player[1]) != 0
@@ -1942,8 +1942,8 @@ void MenuDrawMiniKit(MENU *menu) {
     prompt_scale = 0.0f;
     text_id = -1;
   }
-  DrawPlayerIconPrompts(HubMissionActive[0], text_id, prompt_scale, -1,
-                        g_unk009cd878, -1, g_unk009cda70, HubMissionActive[1],
+  DrawPlayerIconPrompts(HubFreePlayModel.active[0], text_id, prompt_scale, -1,
+                        g_unk009cd878, -1, g_unk009cda70, HubFreePlayModel.active[1],
                         text_id, prompt_scale, -1, g_unk009cd878, -1,
                         g_unk009cda70);
   if (g_unk00acb6dc != 0 && MenuStopDraw == 0 && FUN_00499d70() != 0) {
@@ -1961,7 +1961,7 @@ void MenuDrawMiniKit(MENU *menu) {
       opacity =
           (i32)((1.0 - NuSinApprox((i32)(g_unk009c96fc * 32768.0))) * opacity);
     }
-    if (HubMissionActive[0] != 0) {
+    if (HubFreePlayModel.active[0] != 0) {
       scale = (f32)(0.5 - pulse);
       Text3DEx("[[lb]]", -ICONX, g_unk00941084 + STATSPOSY, 1.0f, scale, scale,
                scale, 0, 0xff, 0xff, 0xff, opacity);
@@ -1972,7 +1972,7 @@ void MenuDrawMiniKit(MENU *menu) {
                   0.3f, 0.3f, 0.3f, 0, colour, colour, colour, 0.15f, 1, 0, 0,
                   opacity);
     }
-    if (HubMissionActive[1] != 0) {
+    if (HubFreePlayModel.active[1] != 0) {
       scale = (f32)(0.5 - pulse);
       Text3DEx("[[lb]]", ICONX, g_unk00941084 + STATSPOSY, 1.0f, scale, scale,
                scale, 0, 0xff, 0xff, 0xff, opacity);
@@ -2007,7 +2007,7 @@ void FUN_004b54b0(MENU *menu) {
       FUN_004b1a20(TTab[g_unk009cd9a8], (Unk004b1a20Obj *)menu, 1.5f, 0);
     }
     DrawCoinTotalTime = 1.0f;
-    const f32 first_alpha = HubMissionActive[0] != 0 ? 1.0f : MissionDropInAlpha;
+    const f32 first_alpha = HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
         HubFreePlayModel.f_0[0],
         ((Unk004b3560Player *)Player[0]) != 0
@@ -2016,7 +2016,7 @@ void FUN_004b54b0(MENU *menu) {
             : 0,
         -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, first_alpha,
         first_alpha, 1, 0);
-    const f32 second_alpha = HubMissionActive[1] != 0 ? 1.0f : MissionDropInAlpha;
+    const f32 second_alpha = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
         HubFreePlayModel.f_0[1],
         ((Unk004b3560Player *)Player[1]) != 0
@@ -2025,8 +2025,8 @@ void FUN_004b54b0(MENU *menu) {
             : 0,
         ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, second_alpha,
         second_alpha, 1, 0);
-    DrawPlayerIconPrompts(HubMissionActive[0], g_unk009cd8bc, 1.0f, -1, tBACK, -1,
-                          g_unk009cda70, HubMissionActive[1], g_unk009cd8bc, 1.0f,
+    DrawPlayerIconPrompts(HubFreePlayModel.active[0], g_unk009cd8bc, 1.0f, -1, tBACK, -1,
+                          g_unk009cda70, HubFreePlayModel.active[1], g_unk009cd8bc, 1.0f,
                           -1, tBACK, -1, g_unk009cda70);
   }
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd898]);

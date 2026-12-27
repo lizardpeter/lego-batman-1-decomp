@@ -622,13 +622,13 @@ void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
 
 // FUNCTION: LEGOBATMAN 0x00672ad0
 void CustomiserInternal::GetActiveWeirdoIndex(i32 *a, i32 *b) {
-  if (HubMissionActive[0]) {
-    if (!((char)HubMissionActive[1])) {
+  if (HubFreePlayModel.active[0]) {
+    if (!((char)HubFreePlayModel.active[1])) {
       *a = 0;
       *b = 1;
       return;
     }
-  } else if ((char)HubMissionActive[1]) {
+  } else if ((char)HubFreePlayModel.active[1]) {
     *a = 1;
     *b = 1;
     return;
@@ -995,12 +995,12 @@ void CustomiserInternal::MenuInitialise() {
   }
   visible[14] = 0;
   visible[15] = 0;
-  if (HubMissionActive[0] != 0) {
-    if (((char)HubMissionActive[1]) != 0) {
+  if (HubFreePlayModel.active[0] != 0) {
+    if (((char)HubFreePlayModel.active[1]) != 0) {
       goto set;
     }
   } else {
-    if (((char)HubMissionActive[1]) == 0) {
+    if (((char)HubFreePlayModel.active[1]) == 0) {
     set:
       visible[13] = 0;
     }
@@ -1425,7 +1425,7 @@ extern i32 g_unk0095f77c;
 
 
 static __inline i32 Unk_Slot00674420(i32 k, i32 solo) {
-  if ((!HubMissionActive[0] || !HubMissionActive[1]) && solo != 0) {
+  if ((!HubFreePlayModel.active[0] || !HubFreePlayModel.active[1]) && solo != 0) {
     return (k + 1) % 2;
   }
   return k;
@@ -1449,7 +1449,7 @@ void CustomiserInternal::MenuProcessInput() {
     if (Customiser_GetSlotState_00610300(sl) == 0) {
       f74[sl] = 0.0f;
     }
-    if (HubMissionActive[k] != 0) {
+    if (HubFreePlayModel.active[k] != 0) {
       if ((a & GAMEPAD_DUP) != 0 || (b & GAMEPAD_DUP) != 0) {
         SignalCyclePart(sl, 1);
       } else if ((a & GAMEPAD_DDOWN) != 0 || (b & GAMEPAD_DDOWN) != 0) {

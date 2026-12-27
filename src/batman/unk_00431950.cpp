@@ -1402,11 +1402,11 @@ void FUN_004334d0(i16 *ids) {
     return;
   }
   count = 0;
-  if (HubMissionActive[0] != 0 && g_unk009c911c.f_0[0] <= 2) {
+  if (HubFreePlayModel.active[0] != 0 && g_unk009c911c.f_0[0] <= 2) {
     ids[0] = HubFreePlayModel.f_0[0];
     count = 1;
   }
-  if (HubMissionActive[1] != 0 && g_unk009c911c.f_0[1] <= 2) {
+  if (HubFreePlayModel.active[1] != 0 && g_unk009c911c.f_0[1] <= 2) {
     ids[count] = HubFreePlayModel.f_0[1];
   }
 }

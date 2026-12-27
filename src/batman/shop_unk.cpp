@@ -3807,8 +3807,8 @@ void FUN_004efca0(void) {
     select = g_unk009cd8bc;
   }
   if (select != -1 || back != -1) {
-    DrawPlayerIconPrompts(HubMissionActive[0], select, alpha, -1, back, -1,
-                          g_unk009cda70, HubMissionActive[1], select, alpha, -1,
+    DrawPlayerIconPrompts(HubFreePlayModel.active[0], select, alpha, -1, back, -1,
+                          g_unk009cda70, HubFreePlayModel.active[1], select, alpha, -1,
                           back, -1, g_unk009cda70);
   }
 }

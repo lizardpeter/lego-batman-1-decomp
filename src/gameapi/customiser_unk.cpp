@@ -1541,7 +1541,7 @@ void FUN_00611d20(nuvec_s *position, nuvec_s *target) {
     look.y = look.y + (f64)0.34f;
     if (mode_b == 1) {
       i32 idx = g_customiserInternal.swapped;
-      if (HubMissionActive[0] == 0) {
+      if (HubFreePlayModel.active[0] == 0) {
         idx = (idx + 1) % 2;
       }
       look.x = CAMSLOTS[idx].x;
@@ -1745,13 +1745,13 @@ void FUN_00612340() {
   for (i32 i = 0; i < 2; i++) {
     i32 side;
     f32 alpha;
-    if ((HubMissionActive[0] == 0 || HubMissionActive[1] == 0) &&
+    if ((HubFreePlayModel.active[0] == 0 || HubFreePlayModel.active[1] == 0) &&
         g_customiserInternal.swapped != 0) {
       side = (i + 1) % 2;
     } else {
       side = i;
     }
-    alpha = HubMissionActive[i] != 0 ? 1.0f : MissionDropInAlpha;
+    alpha = HubFreePlayModel.active[i] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(HubFreePlayModel.f_0[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY,
                  0.0f, MissionPlayerIconSize, g_unk009631b0, alpha, alpha, 1,
                  0);
@@ -1763,9 +1763,9 @@ void FUN_00612340() {
     select[i] = (Customiser_GetSlotState_00610300(side) == 0) & (type >= 11) &
                 select[i];
   }
-  DrawPlayerIconPrompts(HubMissionActive[0], select[0] ? g_unk009cd8bc : -1, 1.0f,
+  DrawPlayerIconPrompts(HubFreePlayModel.active[0], select[0] ? g_unk009cd8bc : -1, 1.0f,
                         action[0] ? g_unk009cdb54 : -1, cancel[0] ? tBACK : -1,
-                        -1, g_unk009cda70, HubMissionActive[1],
+                        -1, g_unk009cda70, HubFreePlayModel.active[1],
                         select[1] ? g_unk009cd8bc : -1, 1.0f,
                         action[1] ? g_unk009cdb54 : -1, cancel[1] ? tBACK : -1,
                         -1, g_unk009cda70);

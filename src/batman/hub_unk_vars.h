@@ -29,15 +29,18 @@ typedef struct Unk_009c911c_s { // size 0x8
 // GLOBAL: LEGOBATMAN 0x009c911c
 extern Unk_009c911c_s g_unk009c911c;
 
-typedef struct HubFreePlayModel_vars { // size 0x4
+// What the two players chose in the menu (MakeMenuPacket fills it).
+typedef struct HubFreePlayModel_vars { // size 0x8
   union {
-    i16 f_0[2];   // 0x0
+    i16 f_0[2];   // 0x0, their characters
     u16 f_0_2[2]; // 0x0
     struct {
       u16 f_0_3; // 0x0
       u16 f_2;   // 0x2
     };
   };
+  u8 active[2];   // 0x4, whether each is in the menu
+  u8 selected[2]; // 0x6, whether each has made a selection
 } HubFreePlayModel_vars;
 // GLOBAL: LEGOBATMAN 0x00aca814
 extern HubFreePlayModel_vars HubFreePlayModel;

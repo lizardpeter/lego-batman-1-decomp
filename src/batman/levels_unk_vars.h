@@ -129,12 +129,6 @@ typedef struct Unk_009cec88_s { // size 0x70
 // GLOBAL: LEGOBATMAN 0x009cec88
 extern Unk_009cec88_s g_unk009cec88;
 
-// Whether each of the two players is in the menu, then whether each has made a
-// selection. Name made up. Without a size as in the original: VC8 reads
-// neighbouring bytes of an array of known size at once.
-// GLOBAL: LEGOBATMAN 0x00aca818
-extern u8 HubMissionActive[];
-
 struct AIAREA_s;
 struct GIZOBSTACLE_s;
 struct GIZTURRET_s;

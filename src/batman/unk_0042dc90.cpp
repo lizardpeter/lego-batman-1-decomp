@@ -40,6 +40,7 @@
 #include "unk_005be5b0_api.h"
 #include "players_unk_vars.h"
 #include "levels_unk_vars.h"
+#include "hub_unk_vars.h"
 extern i32 VehicleArea;
 f32 DrawGameObjectsVehicleFarClip = 50.0f;
 f32 DrawGameObjectsFarClip = 20.0f;
@@ -923,7 +924,7 @@ void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
       ResumeGame(1);
     }
     if (Unk_00499190() != 0) {
-      HubMissionActive[player] = 0;
+      HubFreePlayModel.active[player] = 0;
     }
   }
 }

@@ -188,30 +188,30 @@ void MenuUpdateMissions(MENU *menu) {
     if (start != 0 || cancel != 0) {
       break;
     }
-    if (HubMissionActive[player] == 0) {
+    if (HubFreePlayModel.active[player] == 0) {
       continue;
     }
     pad = &GamePad[player];
     if (pad->buttons_pressed & ((u32)g_unk0095f778)) {
-      if (HubMissionActive[0] == 0 || HubMissionActive[1] == 0) {
+      if (HubFreePlayModel.active[0] == 0 || HubFreePlayModel.active[1] == 0) {
         start = 1;
-      } else if (HubMissionActive[player + 2] == 0) {
-        HubMissionActive[player + 2] = 1;
-        if (HubMissionActive[2] != 0 && HubMissionActive[3] != 0) {
+      } else if (HubFreePlayModel.selected[player] == 0) {
+        HubFreePlayModel.selected[player] = 1;
+        if (HubFreePlayModel.selected[0] != 0 && HubFreePlayModel.selected[1] != 0) {
           start = 1;
         } else {
           GameAudio_PlaySfx(0x43, 0, 0, 0);
         }
       }
     } else if (pad->buttons_pressed & ((u32)g_unk0095f77c)) {
-      if (HubMissionActive[0] == 0 || HubMissionActive[1] == 0 ||
-          HubMissionActive[player + 2] == 0) {
+      if (HubFreePlayModel.active[0] == 0 || HubFreePlayModel.active[1] == 0 ||
+          HubFreePlayModel.selected[player] == 0) {
         cancel = 1;
       } else {
-        HubMissionActive[player + 2] = 0;
+        HubFreePlayModel.selected[player] = 0;
         GameAudio_PlaySfx(0x44, 0, 0, 0);
       }
-    } else if (HubMissionActive[2] == 0 && HubMissionActive[3] == 0) {
+    } else if (HubFreePlayModel.selected[0] == 0 && HubFreePlayModel.selected[1] == 0) {
       if ((pad->left_pressed & GAMEPAD_DLEFT) != 0 ||
           (pad->buttons_pressed & GAMEPAD_DLEFT) != 0) {
         left = 1;
@@ -396,24 +396,24 @@ void MenuDrawMissions(MENU *menu) {
       }
     }
   }
-  size = HubMissionActive[0] ? 1.0f : MissionDropInAlpha;
+  size = HubFreePlayModel.active[0] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[0],
       ((Unk4b7890Player *)Player[0]) ? ((Unk4b7890Player *)Player[0])->icon_name
                                      : 0,
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1, 0);
-  size = HubMissionActive[1] ? 1.0f : MissionDropInAlpha;
+  size = HubFreePlayModel.active[1] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[1],
       ((Unk4b7890Player *)Player[1]) ? ((Unk4b7890Player *)Player[1])->icon_name
                                      : 0,
       ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1, 0);
-  if (HubMissionActive[0] != 0 && HubMissionActive[1] != 0) {
+  if (HubFreePlayModel.active[0] != 0 && HubFreePlayModel.active[1] != 0) {
     const i16 select = g_unk009cd8bc;
     const i16 back = g_unk009cd878;
     const i16 status = g_unk009cda70;
     const i16 unselect = g_unk009cd8c4;
-    if (HubMissionActive[2] != 0) {
+    if (HubFreePlayModel.selected[0] != 0) {
       select0 = -1;
       back0 = unselect;
       status0 = g_unk009cda6c;
@@ -422,7 +422,7 @@ void MenuDrawMissions(MENU *menu) {
       back0 = back;
       status0 = status;
     }
-    if (HubMissionActive[3] != 0) {
+    if (HubFreePlayModel.selected[1] != 0) {
       select1 = -1;
       back1 = unselect;
       status1 = g_unk009cda6c;
@@ -436,8 +436,8 @@ void MenuDrawMissions(MENU *menu) {
     back0 = back1 = g_unk009cd878;
     status0 = status1 = g_unk009cda70;
   }
-  DrawPlayerIconPrompts(HubMissionActive[0], select0, 1.0f, -1, back0, -1,
-                        status0, HubMissionActive[1], select1, 1.0f, -1,
+  DrawPlayerIconPrompts(HubFreePlayModel.active[0], select0, 1.0f, -1, back0, -1,
+                        status0, HubFreePlayModel.active[1], select1, 1.0f, -1,
                         back1, -1, status1);
 }
 

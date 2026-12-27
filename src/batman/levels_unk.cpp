@@ -5218,8 +5218,6 @@ struct PlayerView_0060cfb0 {
   char pad1[0x15b0 - 0x200];
   u16 w;
 };
-// GLOBAL: LEGOBATMAN 0x00aca818
-u8 HubMissionActive[4];
 
 // FUNCTION: LEGOBATMAN 0x0060cfb0
 void MakeMenuPacket() {
@@ -5228,12 +5226,12 @@ void MakeMenuPacket() {
     PlayerView_0060cfb0 *p = (PlayerView_0060cfb0 *)Player[i];
     if (p != NULL) {
       HubFreePlayModel.f_0_2[i] = p->w;
-      HubMissionActive[i] = (p->flags >> 7) & 1;
+      HubFreePlayModel.active[i] = (p->flags >> 7) & 1;
     } else {
       HubFreePlayModel.f_0_2[i] = 0xffff;
-      HubMissionActive[i] = 0;
+      HubFreePlayModel.active[i] = 0;
     }
-    HubMissionActive[i + 2] = 0;
+    HubFreePlayModel.selected[i] = 0;
     i++;
   } while (i < 2);
 }
