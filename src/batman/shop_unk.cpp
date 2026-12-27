@@ -2853,7 +2853,7 @@ struct ShopStickIn {
 extern i32 g_unk009ccce8;
 void FUN_005d50f0(i32 id, f32 duration, f32 repeat);
 // GLOBAL: LEGOBATMAN 0x00ac6f04
-extern i16 g_unk00ac6f04;
+i16 g_unk00ac6f04;
 // GLOBAL: LEGOBATMAN 0x00ac6f34
 extern f32 g_unk00ac6f34;
 // GLOBAL: LEGOBATMAN 0x00ac6f38

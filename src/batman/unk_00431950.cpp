@@ -1806,9 +1806,9 @@ extern void (*g_unk00ac6f40)();
 extern i32 AREACOUNT;
 
 // GLOBAL: LEGOBATMAN 0x009363b0
-extern i16 g_9363b0;
+i16 g_9363b0 = -1;
 // GLOBAL: LEGOBATMAN 0x009363b2
-extern i16 g_unk009363b2;
+i16 g_unk009363b2 = -1;
 // GLOBAL: LEGOBATMAN 0x009363b4
 extern i16 g_unk009363b4;
 // GLOBAL: LEGOBATMAN 0x009363b8

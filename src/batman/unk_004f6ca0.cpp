@@ -24,6 +24,7 @@
 #include "levels_unk_types.h"
 #include "shop_unk_vars.h"
 #include "shopcomputer.h"
+#include "text_unk_types.h"
 #include "text_unk_vars.h"
 #include "unk_0041d1c0_types.h"
 #include "unk_0041d1c0_vars.h"
@@ -64,6 +65,8 @@
 #include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004f28c0_api.h"
+#include "unk_004b18d0_vars.h"
+#include "hub_unk_vars.h"
 
 struct SpecialSlot {
   u32 v[3];
@@ -1976,8 +1979,596 @@ extern "C" void FUN_0063e9b0(struct Unk63e9b0Owner *object);
 
 // GLOBAL: LEGOBATMAN 0x009cd0d0
 volatile i32 g_unk009cd0d0;
+extern i16 tNULL;
+extern i16 tUNKNOWN;
+extern i16 g_unk009cd6cc;
+extern i16 g_unk009cd6d0;
+extern i16 g_unk009cd6d4;
+extern i16 g_unk009cd6d8;
+extern i16 g_unk009cd6dc;
+extern i16 g_unk009cd6e0;
+extern i16 g_unk009cd6f4;
+extern i16 g_unk009cd708;
+extern i16 g_unk009cd6f8;
+extern i16 g_unk009cd718;
+extern i16 g_unk009cd70c;
+extern i16 g_unk009cd710;
+extern i16 g_unk009cd714;
+extern i16 g_unk009cd71c;
+extern i16 g_unk009cd720;
+extern i16 g_unk009cd724;
+extern i16 g_unk009cd728;
+extern i16 g_unk009cd730;
+extern i16 g_unk009cd734;
+extern i16 g_unk009cd738;
+extern i16 g_unk009cd740;
+extern i16 g_unk009cd744;
+extern i16 g_unk009cd748;
+extern i16 g_unk009cd74c;
+extern i16 g_unk009cd750;
+extern i16 g_unk009cd758;
+extern i16 g_unk009cd760;
+extern i16 g_unk009cd764;
+extern i16 g_unk009cd768;
+extern i16 g_unk009cd76c;
+extern i16 g_unk009cd770;
+extern i16 g_unk009cd780;
+extern i16 g_unk009cd788;
+extern i16 g_unk009cd790;
+extern i16 g_unk009cd798;
+extern i16 g_unk009cd7a4;
+extern i16 g_unk009cd7a8;
+extern i16 g_unk009cd7b8;
+extern i16 g_unk009cd7bc;
+extern i16 g_unk009cd7c0;
+extern i16 g_unk009cd830;
+extern i16 g_unk009cd834;
+extern i16 g_unk009cd6ec;
+extern "C" i16 g_unk009cd850;
+extern "C" i16 g_unk009cd854;
+extern "C" i16 g_unk009cd858;
+extern i16 g_unk009cd85c;
+extern i16 g_unk009cd868;
+extern "C" i16 g_unk009cd86c;
+extern i16 g_unk009cd870;
+extern i16 g_unk009cd874;
+extern i16 g_unk009cd880;
+extern "C" i16 g_unk009cd884;
+extern "C" i16 g_unk009cd894;
+extern i16 g_unk009cd898;
+extern i16 g_unk009cd8a8;
+extern i16 tON;
+extern i16 tOFF;
+extern i16 tBACK;
+extern i16 g_unk009cd8c4;
+extern "C" i16 g_unk009cd8d0;
+extern i16 g_unk009cd8d8;
+extern i16 g_unk009cd8dc;
+extern i16 g_unk009cd8ec;
+extern i16 g_unk009cd8f4;
+extern "C" i16 g_unk009cd8f8;
+extern i16 g_unk009cd904;
+extern i16 g_unk009cd910;
+extern "C" i16 g_unk009cd928;
+extern i16 g_unk009cd92c;
+extern "C" i16 g_unk009cd938;
+extern i16 g_unk009cd940;
+extern i16 g_unk009cd944;
+extern i16 g_unk009cd954;
+extern i16 g_unk009cd958;
+extern i16 g_unk009cd9d4;
+extern i16 g_unk009cd6f0;
+extern i16 g_unk009cd94c;
+extern i16 g_unk009cda5c;
+extern i16 g_unk009cda60;
+extern i16 g_unk009cda64;
+extern i16 g_unk009cda68;
+extern i16 g_unk009cda88;
+extern "C" i16 g_unk009cda8c;
+extern "C" i16 g_unk009cda90;
+extern i16 g_unk009cda94;
+extern "C" i16 g_unk009cda98;
+extern i16 g_unk009cda9c;
+extern i16 g_unk009cdaa0;
+extern i16 g_unk009cdaa8;
+extern i16 g_unk009cdaac;
+extern i16 g_unk009cd700;
+extern i16 g_unk009cd838;
+extern i16 g_unk009cd83c;
+extern i16 g_unk009cd840;
+extern i16 g_unk009cd844;
+extern i16 g_unk009cd848;
+extern i16 g_unk009cd84c;
+extern i16 g_unk009cd82c;
+extern i16 g_unk009cd704;
+extern i16 g_unk009cd908;
+extern i16 g_unk009cd90c;
+extern i16 g_unk009cdb54;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd6e4
+short g_unk009443b8_Default_9cd6e4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd6e8
+short g_unk009443b8_Default_9cd6e8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd72c
+short g_unk009443b8_Default_9cd72c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd73c
+short g_unk009443b8_Default_9cd73c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd754
+short g_unk009443b8_Default_9cd754;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd75c
+short g_unk009443b8_Default_9cd75c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd77c
+short g_unk009443b8_Default_9cd77c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd784
+short g_unk009443b8_Default_9cd784;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd78c
+short g_unk009443b8_Default_9cd78c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd794
+short g_unk009443b8_Default_9cd794;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7a0
+short g_unk009443b8_Default_9cd7a0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7ac
+short g_unk009443b8_Default_9cd7ac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7b0
+short g_unk009443b8_Default_9cd7b0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7b4
+short g_unk009443b8_Default_9cd7b4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd860
+short g_unk009443b8_Default_9cd860;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd864
+short g_unk009443b8_Default_9cd864;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd87c
+short g_unk009443b8_Default_9cd87c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd888
+short g_unk009443b8_Default_9cd888;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd88c
+short g_unk009443b8_Default_9cd88c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd890
+short g_unk009443b8_Default_9cd890;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd89c
+short g_unk009443b8_Default_9cd89c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8a0
+short g_unk009443b8_Default_9cd8a0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8a4
+short g_unk009443b8_Default_9cd8a4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8b4
+short g_unk009443b8_Default_9cd8b4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8b8
+short g_unk009443b8_Default_9cd8b8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8c8
+short g_unk009443b8_Default_9cd8c8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8cc
+short g_unk009443b8_Default_9cd8cc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8d4
+short g_unk009443b8_Default_9cd8d4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8e0
+short g_unk009443b8_Default_9cd8e0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8e4
+short g_unk009443b8_Default_9cd8e4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8e8
+short g_unk009443b8_Default_9cd8e8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8f0
+short g_unk009443b8_Default_9cd8f0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8fc
+short g_unk009443b8_Default_9cd8fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd900
+short g_unk009443b8_Default_9cd900;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd914
+short g_unk009443b8_Default_9cd914;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd918
+short g_unk009443b8_Default_9cd918;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd91c
+short g_unk009443b8_Default_9cd91c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd920
+short g_unk009443b8_Default_9cd920;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd924
+short g_unk009443b8_Default_9cd924;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd930
+short g_unk009443b8_Default_9cd930;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd934
+short g_unk009443b8_Default_9cd934;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd93c
+short g_unk009443b8_Default_9cd93c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd95c
+short g_unk009443b8_Default_9cd95c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd960
+short g_unk009443b8_Default_9cd960;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd964
+short g_unk009443b8_Default_9cd964;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd968
+short g_unk009443b8_Default_9cd968;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd96c
+short g_unk009443b8_Default_9cd96c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd970
+short g_unk009443b8_Default_9cd970;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd974
+short g_unk009443b8_Default_9cd974;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd978
+short g_unk009443b8_Default_9cd978;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd97c
+short g_unk009443b8_Default_9cd97c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd980
+short g_unk009443b8_Default_9cd980;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd984
+short g_unk009443b8_Default_9cd984;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd988
+short g_unk009443b8_Default_9cd988;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd98c
+short g_unk009443b8_Default_9cd98c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd990
+short g_unk009443b8_Default_9cd990;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd994
+short g_unk009443b8_Default_9cd994;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd99c
+short g_unk009443b8_Default_9cd99c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9a0
+short g_unk009443b8_Default_9cd9a0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9ac
+short g_unk009443b8_Default_9cd9ac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9b0
+short g_unk009443b8_Default_9cd9b0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9b4
+short g_unk009443b8_Default_9cd9b4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9b8
+short g_unk009443b8_Default_9cd9b8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9bc
+short g_unk009443b8_Default_9cd9bc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9c0
+short g_unk009443b8_Default_9cd9c0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9c4
+short g_unk009443b8_Default_9cd9c4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9c8
+short g_unk009443b8_Default_9cd9c8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9cc
+short g_unk009443b8_Default_9cd9cc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9d0
+short g_unk009443b8_Default_9cd9d0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd950
+short g_unk009443b8_Default_9cd950;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda84
+short g_unk009443b8_Default_9cda84;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdaa4
+short g_unk009443b8_Default_9cdaa4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdab0
+short g_unk009443b8_Default_9cdab0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd6fc
+short g_unk009443b8_Default_9cd6fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd774
+short g_unk009443b8_Default_9cd774;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd778
+short g_unk009443b8_Default_9cd778;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda14
+short g_unk009443b8_Default_9cda14;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9d8
+short g_unk009443b8_Default_9cd9d8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9dc
+short g_unk009443b8_Default_9cd9dc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda18
+short g_unk009443b8_Default_9cda18;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdae4
+short g_unk009443b8_Default_9cdae4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb3c
+short g_unk009443b8_Default_9cdb3c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdaf0
+short g_unk009443b8_Default_9cdaf0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdae8
+short g_unk009443b8_Default_9cdae8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb04
+short g_unk009443b8_Default_9cdb04;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb28
+short g_unk009443b8_Default_9cdb28;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9e8
+short g_unk009443b8_Default_9cd9e8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9ec
+short g_unk009443b8_Default_9cd9ec;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9f4
+short g_unk009443b8_Default_9cd9f4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda00
+short g_unk009443b8_Default_9cda00;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda0c
+short g_unk009443b8_Default_9cda0c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda10
+short g_unk009443b8_Default_9cda10;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9f0
+short g_unk009443b8_Default_9cd9f0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9f8
+short g_unk009443b8_Default_9cd9f8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9fc
+short g_unk009443b8_Default_9cd9fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb40
+short g_unk009443b8_Default_9cdb40;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdad4
+short g_unk009443b8_Default_9cdad4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb38
+short g_unk009443b8_Default_9cdb38;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb44
+short g_unk009443b8_Default_9cdb44;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb48
+short g_unk009443b8_Default_9cdb48;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb4c
+short g_unk009443b8_Default_9cdb4c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb50
+short g_unk009443b8_Default_9cdb50;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda38
+short g_unk009443b8_Default_9cda38;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda3c
+short g_unk009443b8_Default_9cda3c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda20
+short g_unk009443b8_Default_9cda20;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda24
+short g_unk009443b8_Default_9cda24;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda34
+short g_unk009443b8_Default_9cda34;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda1c
+short g_unk009443b8_Default_9cda1c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda2c
+short g_unk009443b8_Default_9cda2c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda28
+short g_unk009443b8_Default_9cda28;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda30
+short g_unk009443b8_Default_9cda30;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda40
+short g_unk009443b8_Default_9cda40;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda44
+short g_unk009443b8_Default_9cda44;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb34
+short g_unk009443b8_Default_9cdb34;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda48
+short g_unk009443b8_Default_9cda48;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda4c
+short g_unk009443b8_Default_9cda4c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda50
+short g_unk009443b8_Default_9cda50;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda54
+short g_unk009443b8_Default_9cda54;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda58
+short g_unk009443b8_Default_9cda58;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb58
+short g_unk009443b8_Default_9cdb58;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb5c
+short g_unk009443b8_Default_9cdb5c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb68
+short g_unk009443b8_Default_9cdb68;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb60
+short g_unk009443b8_Default_9cdb60;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb64
+short g_unk009443b8_Default_9cdb64;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb98
+short g_unk009443b8_Default_9cdb98;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb9c
+short g_unk009443b8_Default_9cdb9c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba0
+short g_unk009443b8_Default_9cdba0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba4
+short g_unk009443b8_Default_9cdba4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba8
+short g_unk009443b8_Default_9cdba8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbac
+short g_unk009443b8_Default_9cdbac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb0
+short g_unk009443b8_Default_9cdbb0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb4
+short g_unk009443b8_Default_9cdbb4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc0
+short g_unk009443b8_Default_9cdbc0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb8
+short g_unk009443b8_Default_9cdbb8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc4
+short g_unk009443b8_Default_9cdbc4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbbc
+short g_unk009443b8_Default_9cdbbc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc8
+short g_unk009443b8_Default_9cdbc8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbcc
+short g_unk009443b8_Default_9cdbcc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd0
+short g_unk009443b8_Default_9cdbd0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd4
+short g_unk009443b8_Default_9cdbd4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb6c
+short g_unk009443b8_Default_9cdb6c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb70
+short g_unk009443b8_Default_9cdb70;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb74
+short g_unk009443b8_Default_9cdb74;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb78
+short g_unk009443b8_Default_9cdb78;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb7c
+short g_unk009443b8_Default_9cdb7c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb80
+short g_unk009443b8_Default_9cdb80;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb84
+short g_unk009443b8_Default_9cdb84;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb88
+short g_unk009443b8_Default_9cdb88;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb8c
+short g_unk009443b8_Default_9cdb8c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb90
+short g_unk009443b8_Default_9cdb90;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb94
+short g_unk009443b8_Default_9cdb94;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe4
+short g_unk009443b8_Default_9cdbe4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbdc
+short g_unk009443b8_Default_9cdbdc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe0
+short g_unk009443b8_Default_9cdbe0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd8
+short g_unk009443b8_Default_9cdbd8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe8
+short g_unk009443b8_Default_9cdbe8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf0
+short g_unk009443b8_Default_9cdbf0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbec
+short g_unk009443b8_Default_9cdbec;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf4
+short g_unk009443b8_Default_9cdbf4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf8
+short g_unk009443b8_Default_9cdbf8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd998
+short g_unk009443b8_Default_9cd998;
 // GLOBAL: LEGOBATMAN 0x009443b8
-extern char g_unk009443b8[];
+TEXTENTRY g_unk009443b8[271] = {{(i16 *)&tNULL}, {(i16 *)&tUNKNOWN, 1}, {(i16 *)&g_unk009cd6cc, 2}, {(i16 *)&g_unk009cd6d0, 3}, {(i16 *)&g_unk009cd6d4, 4}, {(i16 *)&g_unk009cd6d8, 5}, {(i16 *)&g_unk009cd6dc, 6}, {(i16 *)&g_unk009cd6e0, 7}, {(i16 *)&g_unk009443b8_Default_9cd6e4, 8}, {(i16 *)&g_unk009443b8_Default_9cd6e8, 200}, {(i16 *)&g_unk009cd6f4, -1}, {(i16 *)&g_unk009cd708, -1}, {(i16 *)&g_unk009cd6f8, -1}, {(i16 *)&g_unk009cd718, -1}, {(i16 *)&g_unk009cd70c, -1}, {(i16 *)&g_unk009cd710, -1}, {(i16 *)&g_unk009cd714, -1}, {(i16 *)&g_unk009cd71c, -1}, {(i16 *)&g_unk009cd720, -1}, {(i16 *)&g_unk009cd724, -1}, {(i16 *)&g_unk009cd728, -1}, {(i16 *)&g_unk009443b8_Default_9cd72c, -1}, {(i16 *)&g_unk009cd730, -1}, {(i16 *)&g_unk009cd734, -1}, {(i16 *)&g_unk009cd738, -1}, {(i16 *)&g_unk009443b8_Default_9cd73c, -1}, {(i16 *)&g_unk009cd740, -1}, {(i16 *)&g_unk009cd744, -1}, {(i16 *)&g_unk009cd748, -1}, {(i16 *)&g_unk009cd74c, -1}, {(i16 *)&g_unk009cd750, -1}, {(i16 *)&g_unk009443b8_Default_9cd754, -1}, {(i16 *)&g_unk009cd758, -1}, {(i16 *)&g_unk009443b8_Default_9cd75c, -1}, {(i16 *)&g_unk009cd760, -1}, {(i16 *)&g_unk009cd764, -1}, {(i16 *)&g_unk009cd768, -1}, {(i16 *)&g_unk009cd76c, -1}, {(i16 *)&g_unk009cd770, -1}, {(i16 *)&g_unk009443b8_Default_9cd77c, -1}, {(i16 *)&g_unk009cd780, -1}, {(i16 *)&g_unk009443b8_Default_9cd784, -1}, {(i16 *)&g_unk009cd788, -1}, {(i16 *)&g_unk009443b8_Default_9cd78c, -1}, {(i16 *)&g_unk009cd790, -1}, {(i16 *)&g_unk009443b8_Default_9cd794, -1}, {(i16 *)&g_unk009cd798, -1}, {(i16 *)&g_unk009443b8_Default_9cd7a0, -1}, {(i16 *)&g_unk009cd7a4, -1}, {(i16 *)&g_unk009cd7a8, -1}, {(i16 *)&g_unk009443b8_Default_9cd7ac, 241}, {(i16 *)&g_unk009443b8_Default_9cd7b0, -1}, {(i16 *)&g_unk009443b8_Default_9cd7b4, -1}, {(i16 *)&g_unk009cd7b8, -1}, {(i16 *)&g_unk009cd7bc, -1}, {(i16 *)&g_unk009cd7c0, -1}, {(i16 *)&g_unk009cd830, -1}, {(i16 *)&g_unk009cd834, -1}, {(i16 *)&g_unk009cd6ec, -1}, {(i16 *)&g_unk009cd850, -1}, {(i16 *)&g_unk009cd854, -1}, {(i16 *)&g_unk009cd858, -1}, {(i16 *)&g_unk009cd85c, -1}, {(i16 *)&g_unk009443b8_Default_9cd860, -1}, {(i16 *)&g_unk009443b8_Default_9cd864, -1}, {(i16 *)&g_unk009cd868, -1}, {(i16 *)&g_unk009cd86c, -1}, {(i16 *)&g_unk009cd870, -1}, {(i16 *)&g_unk009cd874, -1}, {(i16 *)&g_unk009cd878, -1}, {(i16 *)&g_unk009443b8_Default_9cd87c, -1}, {(i16 *)&g_unk009cd880, -1}, {(i16 *)&g_unk009cd884, -1}, {(i16 *)&g_unk009443b8_Default_9cd888, -1}, {(i16 *)&g_unk009443b8_Default_9cd88c, -1}, {(i16 *)&g_unk009443b8_Default_9cd890, -1}, {(i16 *)&g_unk009cd894, -1}, {(i16 *)&g_unk009cd898, -1}, {(i16 *)&g_unk009443b8_Default_9cd89c, -1}, {(i16 *)&g_unk009443b8_Default_9cd8a0, -1}, {(i16 *)&g_unk009443b8_Default_9cd8a4, -1}, {(i16 *)&g_unk009cd8a8, -1}, {(i16 *)&tON, -1}, {(i16 *)&tOFF, -1}, {(i16 *)&g_unk009443b8_Default_9cd8b4, -1}, {(i16 *)&g_unk009443b8_Default_9cd8b8, -1}, {(i16 *)&g_unk009cd8bc, -1}, {(i16 *)&tBACK, -1}, {(i16 *)&g_unk009cd8c4, -1}, {(i16 *)&g_unk009443b8_Default_9cd8c8, -1}, {(i16 *)&g_unk009443b8_Default_9cd8cc, -1}, {(i16 *)&g_unk009cd8d0, -1}, {(i16 *)&g_unk009443b8_Default_9cd8d4, -1}, {(i16 *)&g_unk009cd8d8, -1}, {(i16 *)&g_unk009cd8dc, -1}, {(i16 *)&g_unk009443b8_Default_9cd8e0, -1}, {(i16 *)&g_unk009443b8_Default_9cd8e4, -1}, {(i16 *)&g_unk009443b8_Default_9cd8e8, -1}, {(i16 *)&g_unk009cd8ec, -1}, {(i16 *)&g_unk009443b8_Default_9cd8f0, -1}, {(i16 *)&g_unk009cd8f4, -1}, {(i16 *)&g_unk009cd8f8, -1}, {(i16 *)&g_unk009443b8_Default_9cd8fc, -1}, {(i16 *)&g_unk009443b8_Default_9cd900, -1}, {(i16 *)&g_unk009cd904, -1}, {(i16 *)&g_unk009cd910, -1}, {(i16 *)&g_unk009443b8_Default_9cd914, -1}, {(i16 *)&g_unk009443b8_Default_9cd918, -1}, {(i16 *)&g_unk009443b8_Default_9cd91c, -1}, {(i16 *)&g_unk009443b8_Default_9cd920, -1}, {(i16 *)&g_unk009443b8_Default_9cd924, -1}, {(i16 *)&g_unk009cd928, -1}, {(i16 *)&g_unk009cd92c, -1}, {(i16 *)&g_unk009443b8_Default_9cd930, -1}, {(i16 *)&g_unk009443b8_Default_9cd934, -1}, {(i16 *)&g_unk009cd938, -1}, {(i16 *)&g_unk009443b8_Default_9cd93c, -1}, {(i16 *)&g_unk009cd940, -1}, {(i16 *)&g_unk009cd944, -1}, {(i16 *)&g_unk009cd948, -1}, {(i16 *)&g_unk009cd954, -1}, {(i16 *)&g_unk009cd958, -1}, {(i16 *)&g_unk009443b8_Default_9cd95c, -1}, {(i16 *)&g_unk009443b8_Default_9cd960, -1}, {(i16 *)&g_unk009443b8_Default_9cd964, -1}, {(i16 *)&g_unk009443b8_Default_9cd968, -1}, {(i16 *)&g_unk009443b8_Default_9cd96c, -1}, {(i16 *)&g_unk009443b8_Default_9cd970, -1}, {(i16 *)&g_unk009443b8_Default_9cd974, -1}, {(i16 *)&g_unk009443b8_Default_9cd978, -1}, {(i16 *)&g_unk009443b8_Default_9cd97c, -1}, {(i16 *)&g_unk009443b8_Default_9cd980, -1}, {(i16 *)&g_unk009443b8_Default_9cd984, -1}, {(i16 *)&g_unk009443b8_Default_9cd988, -1}, {(i16 *)&g_unk009443b8_Default_9cd98c, -1}, {(i16 *)&g_unk009443b8_Default_9cd990, -1}, {(i16 *)&g_unk009443b8_Default_9cd994, -1}, {(i16 *)&g_unk009443b8_Default_9cd99c, -1}, {(i16 *)&g_unk009443b8_Default_9cd9a0, -1}, {(i16 *)&g_unk009443b8_Default_9cd9ac, -1}, {(i16 *)&g_unk009443b8_Default_9cd9b0, -1}, {(i16 *)&g_unk009443b8_Default_9cd9b4, -1}, {(i16 *)&g_unk009443b8_Default_9cd9b8, -1}, {(i16 *)&g_unk009443b8_Default_9cd9bc, -1}, {(i16 *)&g_unk009443b8_Default_9cd9c0, -1}, {(i16 *)&g_unk009443b8_Default_9cd9c4, -1}, {(i16 *)&g_unk009443b8_Default_9cd9c8, -1}, {(i16 *)&g_unk009443b8_Default_9cd9cc, -1}, {(i16 *)&g_unk009443b8_Default_9cd9d0, -1}, {(i16 *)&g_unk009cd9d4, -1}, {(i16 *)&g_unk009cd6f0, -1}, {(i16 *)&g_unk009cd94c, -1}, {(i16 *)&g_unk009443b8_Default_9cd950, -1}, {(i16 *)&g_unk009cda5c, 206}, {(i16 *)&g_unk009cda60, 207}, {(i16 *)&g_unk009cda64, 345}, {(i16 *)&g_unk009cda68, 346}, {(i16 *)&g_unk009443b8_Default_9cda84, 347}, {(i16 *)&g_unk009cda88, -1}, {(i16 *)&g_unk009cda8c, -1}, {(i16 *)&g_unk009cda90, -1}, {(i16 *)&g_unk009cda94, -1}, {(i16 *)&g_unk009cda98, -1}, {(i16 *)&g_unk009cda9c, -1}, {(i16 *)&g_unk009cdaa0, -1}, {(i16 *)&g_unk009443b8_Default_9cdaa4, -1}, {(i16 *)&g_unk009cdaa8, -1}, {(i16 *)&g_unk009cdaac, -1}, {(i16 *)&g_unk009443b8_Default_9cdab0, -1}, {(i16 *)&g_unk009443b8_Default_9cd6fc, -1}, {(i16 *)&g_unk009cd700, -1}, {(i16 *)&g_unk009443b8_Default_9cd774, 368}, {(i16 *)&g_unk009443b8_Default_9cd778, -1}, {(i16 *)&g_unk009cd838, 372}, {(i16 *)&g_unk009cd83c, -1}, {(i16 *)&g_unk009cd840, -1}, {(i16 *)&g_unk009cd844, -1}, {(i16 *)&g_unk009cd848, -1}, {(i16 *)&g_unk009cd84c, -1}, {(i16 *)&g_unk009cd82c, 382}, {(i16 *)&g_unk009cd704, 383}, {(i16 *)&g_unk009cd908, 563}, {(i16 *)&g_unk009cd90c, 564}, {(i16 *)&g_unk009443b8_Default_9cda14, 600}, {(i16 *)&g_unk009443b8_Default_9cd9d8, -1}, {(i16 *)&g_unk009443b8_Default_9cd9dc, -1}, {(i16 *)&g_unk009443b8_Default_9cda18, -1}, {(i16 *)&g_unk009443b8_Default_9cdae4, -1}, {(i16 *)&g_unk009443b8_Default_9cdb3c, -1}, {(i16 *)&g_unk009443b8_Default_9cdaf0, -1}, {(i16 *)&g_unk009443b8_Default_9cdae8, -1}, {(i16 *)&g_unk009443b8_Default_9cdb04, -1}, {(i16 *)&g_unk009443b8_Default_9cdb28, -1}, {(i16 *)&g_unk009443b8_Default_9cd9e8, -1}, {(i16 *)&g_unk009443b8_Default_9cd9ec, -1}, {(i16 *)&g_unk009443b8_Default_9cd9f4, -1}, {(i16 *)&g_unk009443b8_Default_9cda00, -1}, {(i16 *)&g_unk009443b8_Default_9cda0c, -1}, {(i16 *)&g_unk009443b8_Default_9cda10, -1}, {(i16 *)&g_unk009443b8_Default_9cd9f0, -1}, {(i16 *)&g_unk009443b8_Default_9cd9f8, -1}, {(i16 *)&g_unk009443b8_Default_9cd9fc, -1}, {(i16 *)&g_unk009443b8_Default_9cdb40, -1}, {(i16 *)&g_unk009443b8_Default_9cdad4, -1}, {(i16 *)&g_unk009443b8_Default_9cdb38, -1}, {(i16 *)&g_unk009443b8_Default_9cdb44, -1}, {(i16 *)&g_unk009443b8_Default_9cdb48, -1}, {(i16 *)&g_unk009443b8_Default_9cdb4c, -1}, {(i16 *)&g_unk009443b8_Default_9cdb50, -1}, {(i16 *)&g_unk009443b8_Default_9cda38, 640}, {(i16 *)&g_unk009443b8_Default_9cda3c, -1}, {(i16 *)&g_unk009443b8_Default_9cda20, -1}, {(i16 *)&g_unk009443b8_Default_9cda24, -1}, {(i16 *)&g_unk009443b8_Default_9cda34, -1}, {(i16 *)&g_unk009443b8_Default_9cda1c, -1}, {(i16 *)&g_unk009443b8_Default_9cda2c, -1}, {(i16 *)&g_unk009443b8_Default_9cda28, -1}, {(i16 *)&g_unk009443b8_Default_9cda30, -1}, {(i16 *)&g_unk009443b8_Default_9cda40, -1}, {(i16 *)&g_unk009443b8_Default_9cda44, -1}, {(i16 *)&g_unk009443b8_Default_9cdb34, -1}, {(i16 *)&g_unk009443b8_Default_9cda48, -1}, {(i16 *)&g_unk009443b8_Default_9cda4c, -1}, {(i16 *)&g_unk009443b8_Default_9cda50, -1}, {(i16 *)&g_unk009443b8_Default_9cda54, -1}, {(i16 *)&g_unk009443b8_Default_9cda58, -1}, {(i16 *)&g_unk009cdb54, 700}, {(i16 *)&g_unk009443b8_Default_9cdab0, 920}, {(i16 *)&g_unk009443b8_Default_9cdb58, -1}, {(i16 *)&g_unk009443b8_Default_9cdb5c, -1}, {(i16 *)&g_unk009443b8_Default_9cdb68, -1}, {(i16 *)&g_unk009443b8_Default_9cdb60, -1}, {(i16 *)&g_unk009443b8_Default_9cdb64, -1}, {(i16 *)&g_unk009443b8_Default_9cdb98, -1}, {(i16 *)&g_unk009443b8_Default_9cdb9c, -1}, {(i16 *)&g_unk009443b8_Default_9cdba0, -1}, {(i16 *)&g_unk009443b8_Default_9cdba4, -1}, {(i16 *)&g_unk009443b8_Default_9cdba8, -1}, {(i16 *)&g_unk009443b8_Default_9cdbac, -1}, {(i16 *)&g_unk009443b8_Default_9cdbb0, -1}, {(i16 *)&g_unk009443b8_Default_9cdbb4, -1}, {(i16 *)&g_unk009443b8_Default_9cdbc0, -1}, {(i16 *)&g_unk009443b8_Default_9cdbb8, -1}, {(i16 *)&g_unk009443b8_Default_9cdbc4, -1}, {(i16 *)&g_unk009443b8_Default_9cdbbc, -1}, {(i16 *)&g_unk009443b8_Default_9cdbc8, -1}, {(i16 *)&g_unk009443b8_Default_9cdbcc, -1}, {(i16 *)&g_unk009443b8_Default_9cdbd0, -1}, {(i16 *)&g_unk009443b8_Default_9cdbd4, -1}, {(i16 *)&g_unk009443b8_Default_9cdb6c, -1}, {(i16 *)&g_unk009443b8_Default_9cdb70, -1}, {(i16 *)&g_unk009443b8_Default_9cdb74, -1}, {(i16 *)&g_unk009443b8_Default_9cdb78, -1}, {(i16 *)&g_unk009443b8_Default_9cdb7c, -1}, {(i16 *)&g_unk009443b8_Default_9cdb80, -1}, {(i16 *)&g_unk009443b8_Default_9cdb84, -1}, {(i16 *)&g_unk009443b8_Default_9cdb88, -1}, {(i16 *)&g_unk009443b8_Default_9cdb8c, -1}, {(i16 *)&g_unk009443b8_Default_9cdb90, -1}, {(i16 *)&g_unk009443b8_Default_9cdb94, -1}, {(i16 *)&g_unk009443b8_Default_9cdbe4, -1}, {(i16 *)&g_unk009443b8_Default_9cdbdc, -1}, {(i16 *)&g_unk009443b8_Default_9cdbe0, -1}, {(i16 *)&g_unk009443b8_Default_9cdbd8, -1}, {(i16 *)&g_unk009443b8_Default_9cdbe8, -1}, {(i16 *)&g_unk009443b8_Default_9cdbf0, -1}, {(i16 *)&g_unk009443b8_Default_9cdbec, -1}, {(i16 *)&g_unk009443b8_Default_9cdbf4, -1}, {(i16 *)&g_unk009443b8_Default_9cdbf8, -1}, {(i16 *)&g_unk009443b8_Default_9cd998, 990}, {0, -1}};
 // GLOBAL: LEGOBATMAN 0x009cd0d4
 volatile i32 g_unk009cd0d4;
 // GLOBAL: LEGOBATMAN 0x009cd6c4
@@ -2363,7 +2954,7 @@ void Unk_004f7d80(i32 show_legal) {
   while (g_unk009cd0d0 != 3) {
   }
   Text_InitStringTable(0x3e8, THINGS_BUF, THINGS_END);
-  Text_InitTable((TEXTENTRY *)g_unk009443b8, 0, 0x3e7);
+  Text_InitTable(g_unk009443b8, 0, 0x3e7);
   Text_LoadStrings(THINGS_BUF, THINGS_END);
   Text_InitDefaultStrings();
   g_unk009cd0d4 = 1;
