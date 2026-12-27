@@ -121,7 +121,186 @@ static f32 NuVecMagSqrInline(f32 *v);
 
 // GLOBAL: LEGOBATMAN 0x00ad4504
 AIACTIONENTRY *g_unk00ad4504;
-extern AIACTIONENTRY ai_builtin_actions[];
+i32 Action_Idle(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPACKET_s *packet,
+                char **params, i32 param_count, i32 is_first_time,
+                f32 elapsed);
+i32 Action_SetState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_ResetTimer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 is_first_time, f32 time);
+i32 Action_RetreatFromNearestOpponent(AISYS_s *sys,
+                                      AISCRIPTPROCESS_s *processor,
+                                      AIPACKET_s *packet, char **params,
+                                      i32 param_count, i32 first_time,
+                                      f32 elapsed);
+i32 Action_RetreatFromOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                               AIPACKET_s *packet, char **params,
+                               i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                              AIPACKET_s *packet, char **params,
+                              i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromPlayer2(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                               AIPACKET_s *packet, char **params,
+                               i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_SetCircleDirection(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **params,
+                              i32 param_count, i32 first_time, f32 time);
+i32 Action_Circle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                  AIPACKET_s *packet, char **params, i32 param_count,
+                  i32 first_time, f32 elapsed);
+i32 Action_CircleOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 elapsed);
+i32 Action_CirclePlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 elapsed);
+i32 Action_FollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                                AIPACKET_s *packet, char **params,
+                                i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_FollowOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 elapsed);
+i32 Action_FacePlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_FaceOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 elapsed);
+i32 Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                       AIPACKET_s *packet, char **params, i32 param_count,
+                       i32 first_time, f32 elapsed);
+i32 Action_IgnoreWallSplines(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_CheckWallSplines(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_NoTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_FlatTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_ShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_DontUseShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_DontPush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_CanSeeBehind(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_RequiresLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_SetFullPathSearch(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_SetViewDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetMaxViewHeight(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SetMinViewHeight(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SetHearDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetMoveRadius(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                    AIPACKET_s *packet, char **params, i32 param_count,
+                    i32 first_time, f32 elapsed);
+i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 elapsed);
+i32 Action_GoToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                       AIPACKET_s *packet, char **params, i32 param_count,
+                       i32 is_first_time, f32 elapsed);
+i32 Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_SetRespawnLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                             AIPACKET_s *packet, char **params, i32 param_count,
+                             i32 first_time, f32 elapsed);
+i32 Action_FollowPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                            AIPACKET_s *packet, char **params, i32 param_count,
+                            i32 first_time, f32 elapsed);
+i32 Action_OverrideAnimation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_BlockPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                     AIPACKET_s *packet, char **params, i32 param_count,
+                     i32 first_time, f32 elapsed);
+i32 Action_PathConnectionObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                                  AIPACKET_s *packet, char **params,
+                                  i32 param_count, i32 first_time,
+                                  f32 elapsed);
+i32 Action_PathConnectionMaxLength(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                                   AIPACKET_s *packet, char **params,
+                                   i32 param_count, i32 first_time,
+                                   f32 elapsed);
+i32 Action_NoLosCheck(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_ResetToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SetInterrupt(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 is_first_time, f32 dt);
+i32 Action_ClearInterrupt(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 is_first_time, f32 dt);
+i32 Action_SetIgnoreAntinodes(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_NoShadows(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_SetParam(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                    AIPACKET_s *packet, char **params, i32 param_count,
+                    i32 first_time, f32 elapsed);
+i32 Action_SetReturnToState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_ReturnToState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_NotifyStateChange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_If(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+              char **args, int argc, int flags, f32 time);
+i32 Action_Else(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                char **args, int argc, int flags, f32 time);
+i32 Action_ElseIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char **args, int argc, int flags, f32 time);
+i32 Action_AndIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char **args, int argc, int flags, f32 time);
+i32 Action_OrIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                char **args, int argc, int flags, f32 time);
+i32 Action_EndIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char **args, int argc, int flags, f32 time);
+// GLOBAL: LEGOBATMAN 0x0099df98
+AIACTIONENTRY ai_builtin_actions[61] = {{"Idle", Action_Idle}, {"SetState", Action_SetState}, {"ResetTimer", Action_ResetTimer}, {"RetreatFromNearestOpponent", Action_RetreatFromNearestOpponent}, {"RetreatFromOpponent", Action_RetreatFromOpponent}, {"MoveAwayFromPlayer", Action_MoveAwayFromPlayer}, {"MoveAwayFromPlayer2", Action_MoveAwayFromPlayer2}, {"SetCircleDirection", Action_SetCircleDirection}, {"Circle", Action_Circle}, {"CircleOpponent", Action_CircleOpponent}, {"CirclePlayer", Action_CirclePlayer}, {"FollowPlayer", Action_FollowPlayer}, {"MoveAwayFromOpponent", Action_MoveAwayFromOpponent}, {"FollowOpponent", Action_FollowOpponent}, {"FacePlayer", Action_FacePlayer}, {"FaceOpponent", Action_FaceOpponent}, {"FaceLocator", Action_FaceLocator}, {"IgnoreWallSplines", Action_IgnoreWallSplines}, {"CheckWallSplines", Action_CheckWallSplines}, {"NoTerrain", Action_NoTerrain}, {"FlatTerrain", Action_FlatTerrain}, {"ShadowTerrain", Action_ShadowTerrain}, {"DontUseShadowTerrain", Action_DontUseShadowTerrain}, {"DontPush", Action_DontPush}, {"CanSeeBehind", Action_CanSeeBehind}, {"RequiresLOS", Action_RequiresLOS}, {"SetFullPathSearch", Action_SetFullPathSearch}, {"SetViewDistance", Action_SetViewDistance}, {"SetMaxViewHeight", Action_SetMaxViewHeight}, {"SetMinViewHeight", Action_SetMinViewHeight}, {"SetHearDistance", Action_SetHearDistance}, {"SetMoveRadius", Action_SetMoveRadius}, {"GoToNode", Action_GoToNode}, {"GoToNodeRandom", Action_GoToNodeRandom}, {"GoToOrigin", Action_GoToOrigin}, {"GoToLocator", Action_GoToLocator}, {"SetLocator", Action_SetLocator}, {"SetRespawnLocator", Action_SetRespawnLocator}, {"FollowPath", Action_FollowPath}, {"MoveAwayFromNode", Action_MoveAwayFromNode}, {"OverrideAnimation", Action_OverrideAnimation}, {"BlockPath", Action_BlockPath}, {"PathConnectionObstacle", Action_PathConnectionObstacle}, {"PathConnectionMaxLength", Action_PathConnectionMaxLength}, {"NoLosCheck", Action_NoLosCheck}, {"ResetToOrigin", Action_ResetToOrigin}, {"SetInterrupt", Action_SetInterrupt}, {"ClearInterrupt", Action_ClearInterrupt}, {"SetIgnoreAntinodes", Action_SetIgnoreAntinodes}, {"NoShadows", Action_NoShadows}, {"SetParam", Action_SetParam}, {"SetReturnToState", Action_SetReturnToState}, {"ReturnToState", Action_ReturnToState}, {"NotifyStateChange", Action_NotifyStateChange}, {"If", Action_If}, {"Else", Action_Else}, {"ElseIf", Action_ElseIf}, {"AndIf", Action_AndIf}, {"OrIf", Action_OrIf}, {"EndIf", Action_EndIf}};
 
 #include "AIBugPit_types.h"
 
@@ -743,8 +922,11 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path,
 
 void NuFParPopCom(NUFPAR *parser);
 extern "C" void NuListInsert(NULISTHDR *list, NULISTLNK *node);
+void xConditions(struct nufpar_s *parser);
+void xActions(struct nufpar_s *parser);
+void xRefScript(struct nufpar_s *parser);
 // GLOBAL: LEGOBATMAN 0x0099dcb8
-extern nufpcomjmp_s g_unk0099dcb8[];
+nufpcomjmp_s g_unk0099dcb8[5] = {{"CONDITIONS", xConditions}, {"ACTIONS", xActions}, {"REFERENCESCRIPT", xRefScript}, {"}", xEndState}};
 // GLOBAL: LEGOBATMAN 0x00ad4508
 NULISTHDR *g_unk00ad4508;
 // GLOBAL: LEGOBATMAN 0x00ad4510
@@ -819,7 +1001,12 @@ void xConst(NUFPAR *parser) {
   aiscript_const_curr++;
 }
 
-extern nufpcomjmp_s g_unk0099dce0[];
+void xConditionMacro(struct nufpar_s *parser);
+void xActionMacro(struct nufpar_s *parser);
+void xDeriveFromScript(NUFPAR *parser);
+void xInclude(struct nufpar_s *parser);
+// GLOBAL: LEGOBATMAN 0x0099dce0
+nufpcomjmp_s g_unk0099dce0[9] = {{"STATE", xState}, {"PARAM", xParam}, {"CONST", xConst}, {"CONDITIONMACRO", xConditionMacro}, {"ACTIONMACRO", xActionMacro}, {"REFERENCESCRIPT", xRefScript}, {"DERIVEFROMSCRIPT", xDeriveFromScript}, {"INCLUDE", xInclude}};
 
 // FUNCTION: LEGOBATMAN 0x006a2540
 static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff,
@@ -10359,7 +10546,6 @@ void xRefScript(struct nufpar_s *parser) {
   }
 }
 
-extern nufpcomjmp_s g_unk0099dce0[];
 // GLOBAL: LEGOBATMAN 0x00ad4520
 extern i32 aiscript_const_curr;
 
