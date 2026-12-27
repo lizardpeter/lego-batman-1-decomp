@@ -42,6 +42,7 @@
 #include "unk_00642690_api.h"
 #include "utilities_unk_api.h"
 #include "../nu2api/nu3d/nucamera.h"
+#include "carrying_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0063d930
@@ -1995,28 +1996,17 @@ void FUN_00644650(CreditsObj_s *) {
   }
 }
 
-struct SCSlot {
-  u8 used;
-  u8 b1;
-  u8 pad2[2];
-  f32 f4;
-  void *p[2];
-  void *blowup;
-  char pad14[0xc];
-};
-extern SCSlot g_unk00ad1080[1];
 i16 g_unk0096197c = -1;
 i16 LEGOACT_SUPERCARRY_IDLE = -1;
-struct Slot00ad1080;
-Slot00ad1080 *Unk_00642ac0(void *p);
+SUPERCARRYSLOT *Unk_00642ac0(void *p);
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
 
-static __inline SCSlot *SCSlot_Alloc() {
+static __inline SUPERCARRYSLOT *SCSlot_Alloc() {
   for (i32 i = 0; i < 1; i++) {
-    if (!g_unk00ad1080[i].used)
+    if (!g_unk00ad1080[i].active)
       return &g_unk00ad1080[i];
   }
   return 0;
@@ -2027,7 +2017,7 @@ static __inline SCSlot *SCSlot_Alloc() {
 // FUNCTION: LEGOBATMAN 0x00644700
 void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate) {
   f32 f = 0.0f;
-  SCSlot *s = 0;
+  SUPERCARRYSLOT *s = 0;
   i32 idx = -1;
   i32 angle;
   if ((OF(OF(OF(obj, void *, 0x54), void *, 0x24), u32, 0x148) & 0x80000000) &&
@@ -2044,24 +2034,24 @@ void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate) {
   if (FUN_005f5350(obj, (Unk5f5350TgtA *)blowup, 0))
     return;
   if (OF(blowup, u8, 0xa8) & 2) {
-    s = (SCSlot *)Unk_00642ac0(blowup);
+    s = Unk_00642ac0(blowup);
     if (s) {
-      if (s->p[0]) {
-        if (s->p[1])
+      if (s->carriers[0]) {
+        if (s->carriers[1])
           return;
       }
-      idx = (s->p[0] == 0);
+      idx = (s->carriers[0] == 0);
       if (idx != -1) {
-        angle = OF(s->p[idx], u16, 0x9ca);
+        angle = OF(s->carriers[idx], u16, 0x9ca);
         goto have_angle;
       }
     } else {
       s = SCSlot_Alloc();
       if (s == 0)
         return;
-      s->used = 1;
-      s->p[0] = obj;
-      s->blowup = blowup;
+      s->active = 1;
+      s->carriers[0] = (GameObject_s *)obj;
+      s->object = blowup;
     }
   }
   angle = (u16)NuAtan2D(OF(blowup, f32, 0x20), OF(blowup, f32, 0x28));
@@ -2074,8 +2064,8 @@ have_angle:
     if (idx == -1) {
       OF(obj, u16, 0x5a) = r - OF(obj, u16, 0x9ca);
     } else {
-      OF(obj, u16, 0x5a) = -OF(s->p[idx], u16, 0x5a);
-      OF(obj, u16, 0x9ca) = -OF(s->p[idx], u16, 0x9ca);
+      OF(obj, u16, 0x5a) = -OF(s->carriers[idx], u16, 0x5a);
+      OF(obj, u16, 0x9ca) = -OF(s->carriers[idx], u16, 0x9ca);
     }
   } else {
     NuMtxRotateY((numtx_s *)blowup, 0x8000 - OF(obj, u16, 0x5a));
@@ -2085,10 +2075,10 @@ have_angle:
   }
   if (s) {
     if (idx != -1) {
-      s->p[idx == 0] = obj;
-      s->b1 = 1;
+      s->carriers[idx == 0] = (GameObject_s *)obj;
+      s->f_1 = 1;
     } else {
-      s->f4 = f;
+      s->f_4 = f;
     }
   }
   OF(obj, u8, 0x9db) = (u8)LEGOCONTEXT_SUPERCARRY;
@@ -2142,28 +2132,28 @@ static __forceinline i32 SuperCarry_Walk(GameObject_s *obj, u16 angle,
 
 // FUNCTION: LEGOBATMAN 0x00644dc0
 i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
-  SCSlot *s = (SCSlot *)SuperCarry_FindCoopCarryByObj(obj);
+  SUPERCARRYSLOT *s = SuperCarry_FindCoopCarryByObj(obj);
   OF(obj, nuvec_s, 0x1440).x = 0.0f;
   OF(obj, nuvec_s, 0x1440).z = 0.0f;
   if (s != NULL) {
-    if (s->b1 == 0) {
+    if (s->f_1 == 0) {
       OF(obj, nuvec_s, 0x1440).x = 0.0f;
       OF(obj, nuvec_s, 0x1440).y = 0.0f;
       OF(obj, nuvec_s, 0x1440).z = 0.0f;
     } else {
-      i32 k = obj != s->p[0];
+      i32 k = obj != s->carriers[0];
       f32 half;
       f32 dist;
       nuvec_s d;
       if (OF(obj, u8, 0x1fc) & 0x80) {
-        dist = NuFabs(NuVecDist((nuvec_s *)((char *)s->p[k] + 0x80),
-                                (nuvec_s *)((char *)s->p[k == 0] + 0x80), &d));
+        dist = NuFabs(NuVecDist((nuvec_s *)((char *)s->carriers[k] + 0x80),
+                                (nuvec_s *)((char *)s->carriers[k == 0] + 0x80), &d));
         NuAtan2D(-d.x, -d.z);
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
         if (speed > 0.0f) {
-          if (dist > s->f4 + 0.12f) {
+          if (dist > s->f_4 + 0.12f) {
             return SuperCarry_Walk(obj, NuAtan2D(-d.x, -d.z), half);
-          } else if (s->f4 + 0.1f > dist) {
+          } else if (s->f_4 + 0.1f > dist) {
             return SuperCarry_Walk(obj, NuAtan2D(d.x, d.z), half);
           } else {
             OF(obj, nuvec_s, 0x1440).x =
@@ -2180,13 +2170,13 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
           OF(obj, nuvec_s, 0x1440).z = 0.0f;
         }
       } else {
-        GameObject_s *other = (GameObject_s *)s->p[k == 0];
+        GameObject_s *other = (GameObject_s *)s->carriers[k == 0];
         dist = NuFabs(NuVecDist((nuvec_s *)((char *)obj + 0x80),
                                 (nuvec_s *)((char *)other + 0x80), &d));
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
-        if (dist > s->f4 + 0.12f) {
+        if (dist > s->f_4 + 0.12f) {
           return SuperCarry_Walk(obj, NuAtan2D(-d.x, -d.z), half);
-        } else if (s->f4 + 0.1f > dist) {
+        } else if (s->f_4 + 0.1f > dist) {
           return SuperCarry_Walk(obj, NuAtan2D(d.x, d.z), half);
         } else if (OF(other, GAMEPAD_s *, 0x112c)->input_magnitude == 0.0f) {
           OF(obj, nuvec_s, 0x1440).x = 0.0f;
@@ -2231,8 +2221,8 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
       OF(obj, nuvec_s, 0x1440).x = NuSinApprox(a) * spd;
       OF(obj, nuvec_s, 0x1440).z = NuSinApprox(a + 0x4000) * spd;
     }
-  } else if (s != NULL && s->b1 != 0 && !(OF(obj, u8, 0x1fc) & 0x80)) {
-    void *other = s->p[obj == s->p[0]];
+  } else if (s != NULL && s->f_1 != 0 && !(OF(obj, u8, 0x1fc) & 0x80)) {
+    void *other = s->carriers[obj == s->carriers[0]];
     if (OF(other, GAMEPAD_s *, 0x112c)->input_magnitude != 0.0f) {
       OF(obj, nuvec_s, 0x1440) = OF(other, nuvec_s, 0x1440);
     }
@@ -2256,14 +2246,14 @@ i32 FUN_006451c0(GameObject_s *obj, u16 target) {
   } else {
     if (mode != 2 && mode != 3 && mode != 6)
       return 1;
-    SCSlot *s = (SCSlot *)SuperCarry_FindCoopCarryByObj(obj);
+    SUPERCARRYSLOT *s = SuperCarry_FindCoopCarryByObj(obj);
     if (s != 0) {
-      if (s->b1 == 0)
+      if (s->f_1 == 0)
         return 1;
-      u32 k = (obj != s->p[0]);
+      u32 k = (obj != s->carriers[0]);
       nuvec_s d;
-      NuVecDist((nuvec_s *)((char *)s->p[k] + 0x80),
-                (nuvec_s *)((char *)s->p[k == 0] + 0x80), &d);
+      NuVecDist((nuvec_s *)((char *)s->carriers[k] + 0x80),
+                (nuvec_s *)((char *)s->carriers[k == 0] + 0x80), &d);
       i32 a = NuAtan2D(-d.x, -d.z);
       OF(obj, u16, 0x58) = (u16)a;
       if (OF(OF(obj, void *, 0x112c), f32, 0x28) > 0.0f)

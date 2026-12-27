@@ -85,6 +85,7 @@
 #include "unk_005a63c0_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
+#include "../gameapi/carrying_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad6918
 extern i32 (*AIActionParseSpeedFn)(char *str, u8 *out);
@@ -11951,13 +11952,6 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0;
 }
 
-struct Unk00ad1080 {
-  u8 unk0;
-  u8 busy; // 0x01
-  u8 pad2[0x10 - 2];
-  GIZMOBLOWUP_s *blowup; // 0x10
-  nuvec_s position;      // 0x14
-};
 i32 RotDiff(u16 current, u16 target);
 struct CableTargetView;
 struct GameObject_s;
@@ -11974,10 +11968,10 @@ i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
   u8 *other = (u8 *)Obj;
   if (obj == other)
     other += 0x1648;
-  Unk00ad1080 *carry = SuperCarry_FindCoopCarryByObj((GameObject_s *)other);
+  SUPERCARRYSLOT *carry = SuperCarry_FindCoopCarryByObj((GameObject_s *)other);
   if (carry == NULL)
     return 0;
-  if (carry->busy != 0) {
+  if (carry->f_1 != 0) {
     if (*(f32 *)(*(u8 **)(other + 0x112c) + 0x28) != 0.0f) {
       u16 angle = *(u16 *)(other + 0x246) + 0x8000;
       *(f32 *)(obj + 0x1440) =
@@ -11996,7 +11990,7 @@ i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
           0x2d8) {
         *(u16 *)(obj + 0x5a) = *(u16 *)(other + 0x58) + 0x8000;
       } else {
-        SuperCarry_Start((GameObject_s *)obj, carry->blowup, 0);
+        SuperCarry_Start((GameObject_s *)obj, ((GIZMOBLOWUP_s *)carry->object), 0);
       }
     } else {
       AIMoveInstruction(packet, &carry->position, 0.0f, NULL, 7,

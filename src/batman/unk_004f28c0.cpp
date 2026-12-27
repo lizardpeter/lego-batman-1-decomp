@@ -22,6 +22,7 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "players_unk_api.h"
+#include "../nu2api/numath/nuvec.h"
 
 // FUNCTION: LEGOBATMAN 0x004f28c0
 static f32 NuFabs(f32 f);
@@ -49,15 +50,19 @@ u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
 struct nuhspecial_s;
-struct Unk004f2bc0Slot {
-  char *obj;
-  i32 a;
-  f32 b;
-  char p0c[8];
-  u16 c;
-  char pad[0x30 - 0x16];
+struct Unk004f3110Slot {
+  nuvec_s pos;   // 0x00
+  nuvec_s hit;   // 0x0c
+  char *obj;     // 0x18
+  char *target;  // 0x1c
+  f32 f20;       // 0x20
+  f32 best_dist; // 0x24
+  f32 f28;       // 0x28
+  u16 state;     // 0x2c
+  i16 index;     // 0x2e
 };
-extern Unk004f2bc0Slot g_unk009cce68[2];
+// GLOBAL: LEGOBATMAN 0x009cce50
+Unk004f3110Slot g_unk009cce50[2];
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "unk_004395a0_api.h"
@@ -105,12 +110,12 @@ f32 FUN_004f29c0(f32 value) {
 void FUN_004f2bc0(char *world) {
   for (i32 i = 0; i < 2; i++) {
     char *o = FUN_0066b920((GizFlockAllocOwner *)world, 10);
-    g_unk009cce68[i].obj = o;
+    g_unk009cce50[i].obj = o;
     if (o == 0)
       continue;
-    g_unk009cce68[i].c = 0;
-    g_unk009cce68[i].b = 0.0f;
-    g_unk009cce68[i].a = 0;
+    g_unk009cce50[i].state = 0;
+    g_unk009cce50[i].f20 = 0.0f;
+    g_unk009cce50[i].target = 0;
     *(f32 *)(o + 0x84) = 0.0f;
     *(u16 *)(o + 0x54) = *(u16 *)(o + 0x14);
     *(u16 *)(o + 0x1d0) &= 0xfff0;
@@ -153,19 +158,6 @@ void FUN_004f2bc0(char *world) {
 }
 
 #include "../nu2api/numath/nuvec.h"
-struct Unk004f3110Slot {
-  nuvec_s pos;   // 0x00
-  nuvec_s hit;   // 0x0c
-  char *obj;     // 0x18
-  char *target;  // 0x1c
-  f32 f20;       // 0x20
-  f32 best_dist; // 0x24
-  f32 f28;       // 0x28
-  u16 state;     // 0x2c
-  i16 index;     // 0x2e
-};
-// GLOBAL: LEGOBATMAN 0x009cce50
-extern Unk004f3110Slot g_unk009cce50[2];
 // GLOBAL: LEGOBATMAN 0x00ab3648
 i32 HIGHGAMEOBJECT;
 struct GameObject_s;
