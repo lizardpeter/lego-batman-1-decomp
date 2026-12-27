@@ -25,6 +25,7 @@
 #include "../numath/nuvec_unk_api.h"
 #include "nuinstsurfgeom_gen_api.h"
 #include "numainfilter_gen_unk_api.h"
+#include "nurndrstat.h"
 #include "nuspecial_unk_api.h"
 #include "nutex.h"
 #include "unk_006f3b70_api.h"
@@ -2056,16 +2057,14 @@ struct Blk8 {
 };
 extern Blk8 g_unk029f1920;
 i32 g_unk029f2b18;
-extern u16 g_unk00b102e8;
-extern i32 g_unk00b10560;
 
 // FUNCTION: LEGOBATMAN 0x00713ed0
 i32 SetRndrBlock(Blk8 *src, i32 value) {
   g_unk029f1920 = *src;
   g_unk029f2b18 = value;
-  g_rndr_fog_state += 1;
-  (*(i16 *)&g_unk00b102e8) += 1;
-  g_unk00b10560 = 0;
+  render_state.global_id += 1;
+  (*(i16 *)&render_state.id_020) += 1;
+  render_state.value_298 = 0;
   return 1;
 }
 

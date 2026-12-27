@@ -2,6 +2,7 @@
 
 #include "nulgt_unk_api.h"
 
+#include "nu3d/nurndrstat.h"
 #include "nucore/common.h"
 #include "numath/nutrig_unk.h"
 #include <stddef.h>
@@ -1731,7 +1732,6 @@ static __forceinline void *DisplayListItemGetNext(NUDISPLAYLISTITEM *item) {
 #define DisplayListSetShadowCasterFlagPS(first, last, shadow)                  \
   Unk_006f1cd0((Unk006f1cd0Obj *)(first), (i32)(last), shadow)
 struct PartList_s;
-extern u8 g_unk00b102c8[];
 
 // The fields NuDisplayListBurstRndrSpecial reads.
 struct Unk721a80ClipObject { // size 0xc
@@ -1804,7 +1804,7 @@ void NuDisplayListBurstRndrSpecial(nuhspecial_s *handle, u32 count,
     ((u8 *)scene->material_used[(scene->render_flags >> 15) &
                                 1])[list->material_id / 8] |=
         (u8)(1 << (list->material_id % 8));
-    FUN_006f4d60((PartList_s *)list, g_unk00b102c8);
+    FUN_006f4d60((PartList_s *)list, &render_state);
     VARIPTR *buffer = (variptr_u *)NuDisplayListLinkItems(
         (Unk006f16d0Item *)list, visible_count * 2);
     u32 i;

@@ -81,18 +81,6 @@ D3DVIEWPORT9 g_nutex_viewport;
 f32 g_unk00b0bab0;
 // GLOBAL: LEGOBATMAN 0x00b0baf8
 f32 g_unk00b0baf8;
-// GLOBAL: LEGOBATMAN 0x00b10548
-i32 g_rndr_state_reflection;
-// GLOBAL: LEGOBATMAN 0x00b1054c
-void *g_rndr_state_reflection_state;
-// GLOBAL: LEGOBATMAN 0x00b10550
-f32 g_rndr_fog_far_b10550;
-// GLOBAL: LEGOBATMAN 0x00b10554
-f32 g_rndr_fog_b10554;
-// GLOBAL: LEGOBATMAN 0x00b10558
-f32 g_rndr_fog_b10558;
-// GLOBAL: LEGOBATMAN 0x00b10560
-i32 g_unk00b10560;
 
 #include "../../numath/numtx.h"
 #include "../../numath/numtx_api.h"

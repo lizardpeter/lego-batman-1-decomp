@@ -10,6 +10,7 @@
 #include "nu3d_types.h"
 #include "nuqfnt.h"
 #include "nurndr_dbg.h"
+#include "nurndrstat.h"
 #include "nutex.h"
 #include <stddef.h>
 #include <string.h>
@@ -6229,7 +6230,6 @@ extern int nuspecial_clip_state;
 extern i32 nuspecial_nshadowlights;
 extern i32 nuspecial_shadowLightHaveClipOverrides;
 extern i32 PCDeviceHardwareVertexProcessingPC;
-extern u8 g_unk00b102c8[];
 // GLOBAL: LEGOBATMAN 0x029f3f60
 extern i32 g_unk029f3f60;
 // GLOBAL: LEGOBATMAN 0x029f3f64
@@ -6517,7 +6517,7 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
             ->material_used[(((Unk73a000Scene *)list->scene)->flags >> 15) & 1]
                            [list->material_id / 8] |=
             1 << (list->material_id % 8);
-        FUN_006f4d60((PartList_s *)list, g_unk00b102c8);
+        FUN_006f4d60((PartList_s *)list, &render_state);
         i32 index = object->item_indices[i];
         Unk73a000Item *geometry = scene->items + index;
         DisplayListProcessSpecialItemPC(
@@ -6547,7 +6547,7 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
             list->items->next = material;
             list->items++;
             Unk_006f5070((Unk006f5070List *)list,
-                         (Unk006f5070State *)g_unk00b102c8);
+                         (Unk006f5070State *)&render_state);
             i32 index = object->item_indices[i];
             Unk73a000Item *geometry = scene->items + index;
             DisplayListProcessSpecialItemPC(
@@ -7146,7 +7146,7 @@ struct nudisplay_list_s {
   u32 render_flags;         // 0x74: bit 2 clipped, byte 0x76 bit 0 hidden
   Unk73b110Item *gscene;    // 0x78
   u32 pad7c;
-  struct MovieInitBlock *local_state; // 0x80
+  struct nuglobalrndrstate_s *local_state; // 0x80
 };
 
 // GLOBAL: LEGOBATMAN 0x029f4614
@@ -7161,8 +7161,7 @@ char *g_unk029f4638; // GLOBAL: LEGOBATMAN 0x029f463c
 u32 g_unk029f463c;   // GLOBAL: LEGOBATMAN 0x029f4644
 struct nulst_s *g_unk029f4644;
 
-struct MovieInitBlock;
-void FUN_006eb810(MovieInitBlock *p);
+void FUN_006eb810(nuglobalrndrstate_s *p);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp

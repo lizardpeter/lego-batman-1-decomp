@@ -9,6 +9,7 @@
 #include "../nucore/nuthread.h"
 #include "../numath/nufloat.h"
 #include "nu3d_types.h"
+#include "nurndrstat.h"
 #include "nutex.h"
 #include <math.h>
 #include <stdio.h>
@@ -1330,8 +1331,6 @@ struct Unk006f1ff0Entry {
 extern Unk006f1ff0Entry *g_unk009a2010;
 // GLOBAL: LEGOBATMAN 0x029941f8
 Unk006f1ff0Entry g_unk029941f8[64];
-// GLOBAL: LEGOBATMAN 0x00b102e0
-extern u16 g_unk00b102e0;
 
 // FUNCTION: LEGOBATMAN 0x006f1fe0
 void FUN_006f1fe0(void) { g_unk009a2010 = g_unk029941f8; }
@@ -1340,7 +1339,7 @@ void FUN_006f1fe0(void) { g_unk009a2010 = g_unk029941f8; }
 void FUN_006f1ff0(void) {
   if (g_unk009a2010 != g_unk029941f8 + 64) {
     g_unk009a2010->camera = global_camera;
-    g_unk009a2010->camera_id = ((i16)g_unk00b102e0);
+    g_unk009a2010->camera_id = ((i16)render_state.camera_id);
     g_unk009a2010++;
   } else {
     Unk_006e40d0();
@@ -1351,9 +1350,9 @@ void FUN_006f1ff0(void) {
 void FUN_006f2030(void) {
   if (g_unk009a2010 != g_unk029941f8) {
     g_unk009a2010--;
-    if (g_unk009a2010->camera_id != ((i16)g_unk00b102e0)) {
+    if (g_unk009a2010->camera_id != ((i16)render_state.camera_id)) {
       FUN_0072ffc0((Unk0072fd90Cam *)&g_unk009a2010->camera, 0);
-      (*(i16 *)&g_unk00b102e0) = g_unk009a2010->camera_id;
+      (*(i16 *)&render_state.camera_id) = g_unk009a2010->camera_id;
     }
   } else {
     Unk_006e40d0();
@@ -2594,28 +2593,16 @@ std::_Copy_backward_opt<Unk006f3620Pair *, Unk006f3620Pair *,
     std::forward_iterator_tag, std::_Nonscalar_ptr_iterator_tag,
     std::_Range_checked_iterator_tag);
 
-// GLOBAL: LEGOBATMAN 0x00b102d4
-extern i32 g_rndr_fog_state;
-// GLOBAL: LEGOBATMAN 0x00b102d8
-extern u16 PCRndrAmbientId;
-// GLOBAL: LEGOBATMAN 0x00b102ec
-extern i32 PCRndrAmbientFlag;
-// GLOBAL: LEGOBATMAN 0x00b102f0
-extern f32 PCRndrAmbientR;
-// GLOBAL: LEGOBATMAN 0x00b102f4
-extern f32 PCRndrAmbientG;
-// GLOBAL: LEGOBATMAN 0x00b102f8
-extern f32 PCRndrAmbientB;
 // GLOBAL: LEGOBATMAN 0x029f1b40
 extern NUVEC PCGlobalLightingState;
 
 static inline void SetAmbientIntensity_006f3650(const NUVEC *colour) {
-  PCRndrAmbientR = colour->x;
-  PCRndrAmbientG = colour->y;
-  PCRndrAmbientB = colour->z;
-  ++g_rndr_fog_state;
-  ++PCRndrAmbientId;
-  PCRndrAmbientFlag = 0;
+  render_state.ambient_intensity.x = colour->x;
+  render_state.ambient_intensity.y = colour->y;
+  render_state.ambient_intensity.z = colour->z;
+  ++render_state.global_id;
+  ++render_state.lights_id;
+  render_state.light_packet_cache = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006f3650
@@ -2922,7 +2909,6 @@ NuSSAOFilter::~NuSSAOFilter() {}
 // GLOBAL: LEGOBATMAN 0x029dccb4
 extern i32 PCFogEnabled;
 
-extern f32 g_rndr_global_specular;
 extern nuvec_s PCGlobalLightingState;
 
 struct VtxElem {
@@ -3481,14 +3467,14 @@ void FUN_006f4c90(int a, int b) {
 
 // FUNCTION: LEGOBATMAN 0x006f4d00
 extern "C" i32 NuRndrSetAmbientLightSpecular(const NUVEC4 *colour) {
-  g_rndr_global_specular = colour->w;
+  render_state.global_specular = colour->w;
   PCGlobalLightingState = *(const NUVEC *)colour;
-  PCRndrAmbientR = colour->x;
-  PCRndrAmbientG = colour->y;
-  PCRndrAmbientB = colour->z;
-  g_rndr_fog_state += 1;
-  PCRndrAmbientId += 1;
-  PCRndrAmbientFlag = 0;
+  render_state.ambient_intensity.x = colour->x;
+  render_state.ambient_intensity.y = colour->y;
+  render_state.ambient_intensity.z = colour->z;
+  render_state.global_id += 1;
+  render_state.lights_id += 1;
+  render_state.light_packet_cache = 0;
   return 0;
 }
 
@@ -4126,8 +4112,6 @@ struct PartPacket_s {
     PartList_s *display_list;
   } *material;
 };
-// GLOBAL: LEGOBATMAN 0x00b102c8
-extern u8 g_unk00b102c8[];
 
 // FUNCTION: LEGOBATMAN 0x006f5a60
 void AddParticleGroupToDisplayList(PartPacket_s *group) {
@@ -4137,7 +4121,7 @@ void AddParticleGroupToDisplayList(PartPacket_s *group) {
   list->scene->material_used[(list->scene->render_flags >> 15) & 1]
                             [list->material_id / 8] |=
       (u8)(1 << (list->material_id % 8));
-  FUN_006f4d60(list, g_unk00b102c8);
+  FUN_006f4d60(list, &render_state);
   ((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p =
       (u8 *)(((u32)((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p + 15) &
              ~15);
@@ -4198,16 +4182,6 @@ numtl_s *g_unk029de420;
 extern u8 g_unk029dcc13;
 // GLOBAL: LEGOBATMAN 0x029f44d0
 extern PartList_s g_unk029f44d0;
-// GLOBAL: LEGOBATMAN 0x00b102d2
-extern u16 g_unkb102d2;
-// GLOBAL: LEGOBATMAN 0x00b104a4
-extern f32 g_unkb104a4;
-// GLOBAL: LEGOBATMAN 0x00b104a1
-extern u8 g_unkb104a1;
-// GLOBAL: LEGOBATMAN 0x00b104a2
-extern u8 g_unkb104a2;
-// GLOBAL: LEGOBATMAN 0x00b10534
-extern void *g_unkb10534;
 // GLOBAL: LEGOBATMAN 0x029dcd38
 i32 g_unk029dcd38;
 // GLOBAL: LEGOBATMAN 0x029dcd3c
@@ -4589,13 +4563,13 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
     list = &g_unk029f44d0;
     FUN_0071ff40((DLCtx71ff40 *)list, (DLMtl71ff40 *)material);
   }
-  g_rndr_fog_state++;
-  g_unkb102d2++;
-  g_unkb104a4 = 0.0f;
-  g_unkb104a1 = 0;
-  g_unkb104a2 = 0;
-  g_unkb10534 = 0;
-  FUN_006f4d60(list, g_unk00b102c8);
+  render_state.global_id++;
+  render_state.konst_id++;
+  render_state.const_alpha = 0.0f;
+  render_state.const_alpha_enabled = 0;
+  render_state.const_tint_enabled = 0;
+  render_state.konst_packet_cache = 0;
+  FUN_006f4d60(list, &render_state);
   ((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p =
       (u8 *)(((u32)((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p + 15) &
              ~15);
@@ -4660,7 +4634,7 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
     Unk_006e40d0();
     list = ((PrimMtl *)g_unk029de420)->display_list;
   }
-  FUN_006f4d60(list, g_unk00b102c8);
+  FUN_006f4d60(list, &render_state);
   ((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p =
       (u8 *)(((u32)((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p + 15) &
              ~15);

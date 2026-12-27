@@ -176,7 +176,6 @@ char g_unk009e6db4[28];
 extern void(__stdcall *g_unk02a17938)(void *);
 extern void(__stdcall *g_unk02a17934)(void *);
 
-void operator delete(void *);
 
 // SYNTHETIC: LEGOBATMAN 0x00533da0 UnkNuSoundObj::`scalar deleting destructor'
 
@@ -1569,6 +1568,7 @@ void NuSoundAddRumble(nupad_s *pad, f32 duration, i32 amount, f32 unk,
                       f32 strength) {}
 
 #include "../../nu2api/numath/nuinline_unk.h"
+#include "../../nu2api/nu3d/shaderbuilder.h"
 #include <stdio.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

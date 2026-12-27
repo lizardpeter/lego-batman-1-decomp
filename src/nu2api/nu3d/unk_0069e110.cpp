@@ -856,7 +856,7 @@ char *Unk_006a00b0_s::Myptr() { return cap >= 16 ? u.ptr : u.buf; }
 
 // SYNTHETIC: LEGOBATMAN 0x006a00c0 std::logic_error::what
 
-// SYNTHETIC: LEGOBATMAN 0x006a00d0 std::length_error::`scalar deleting destructor'
+// SYNTHETIC: LEGOBATMAN 0x006a00d0 std::logic_error::`scalar deleting destructor'
 
 extern "C" void ShaderLexicalClassesInit(void);
 
@@ -1748,7 +1748,7 @@ struct ExceptionBase0 {
 // SYNTHETIC: LEGOBATMAN 0x006a0570 std::length_error::length_error(const std::basic_string &)
 
 // SYNTHETIC: LEGOBATMAN 0x006a0590 std::logic_error::~logic_error
-// SYNTHETIC: LEGOBATMAN 0x006a05d0 std::logic_error::`scalar deleting destructor'
+// SYNTHETIC: LEGOBATMAN 0x006a05d0 std::length_error::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x006a0620
 GraphBuilder::~GraphBuilder() { ClearIncludes(); }
