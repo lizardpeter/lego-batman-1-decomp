@@ -2012,7 +2012,7 @@ i16 g_unk009cd9a4;
 i16 g_unk009cd9a8;
 
 // FUNCTION: LEGOBATMAN 0x004b54b0
-static void FUN_004b54b0(MENU *menu) {
+void FUN_004b54b0(MENU *menu) {
   if (MenuStopDraw == 0) {
     SmartTextEx(TTab[g_unk009cd9a4], PauseMenus_X,
                 (f32)(menu->draw_y - MENUDY * 1.5), 1.0f, MenuTextScale,
@@ -2048,9 +2048,6 @@ static void FUN_004b54b0(MENU *menu) {
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd898]);
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd8a8]);
 }
-
-// Keeps FUN_004b54b0 alive and static: it has no direct caller in the exe.
-void *Unk_InlineUser_004b54b0() { return (void *)FUN_004b54b0; }
 
 // from saga-pc legogame/missions.cpp
 // FUNCTION: LEGOBATMAN 0x004b5790
@@ -2166,7 +2163,7 @@ i16 g_unk009cd8d8;
 i16 g_unk009cd8dc;
 
 // FUNCTION: LEGOBATMAN 0x004b5a70
-static void FUN_004b5a70(MENU *menu) {
+void FUN_004b5a70(MENU *menu) {
   i32 alpha = (i32)((f32)MenuA * g_unk009cadec);
   menu->draw_y = g_unk00941054 - menu->centre_offset;
   _DrawMenuEntryEx(
@@ -2186,9 +2183,6 @@ static void FUN_004b5a70(MENU *menu) {
       alpha);
 }
 
-// Keeps FUN_004b5a70 alive and static: it has no direct caller in the exe.
-void *Unk_InlineUser_004b5a70() { return (void *)FUN_004b5a70; }
-
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
 // GLOBAL: LEGOBATMAN 0x00ab0884
@@ -2198,7 +2192,7 @@ extern LEVELDATA_s *LDataList;
 extern "C" void CollectAllCharacters(i32 only_story);
 
 // FUNCTION: LEGOBATMAN 0x004b5b60
-static void FUN_004b5b60(MENU *menu) {
+void FUN_004b5b60(MENU *menu) {
   if (menu->cancel_pressed) {
     BackupMenu();
     return;
@@ -2220,9 +2214,6 @@ static void FUN_004b5b60(MENU *menu) {
   }
 }
 
-// Keeps FUN_004b5b60 alive and static: it has no direct caller in the exe.
-void *Unk_InlineUser_004b5b60() { return (void *)FUN_004b5b60; }
-
 // FUNCTION: LEGOBATMAN 0x004b5c70
 void FUN_004b5c70(MENU *menu) {
   i32 alpha = (i32)((f32)MenuA * g_unk009cadec);
@@ -2235,7 +2226,7 @@ void FUN_004b5c70(MENU *menu) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004b5d20
-static void FUN_004b5d20(MENU *menu) {
+void FUN_004b5d20(MENU *menu) {
   if (menu->cancel_pressed) {
     BackupMenu();
     return;
@@ -2252,9 +2243,6 @@ static void FUN_004b5d20(MENU *menu) {
     }
   }
 }
-
-// Keeps FUN_004b5d20 alive and static: it has no direct caller in the exe.
-void *Unk_InlineUser_004b5d20() { return (void *)FUN_004b5d20; }
 
 // GLOBAL: LEGOBATMAN 0x00941528
 f32 g_unk00941528 = -0.07f;

@@ -41,6 +41,8 @@
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_vars.h"
 #include "unk_0067b780_api.h"
+#include "../gameapi/menu_unk.h"
+#include "levels_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004aed90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -1084,8 +1086,76 @@ static __declspec(noinline) void NuMainRenderWorld(World004afd60 *world) {
   }
 }
 
+void Unk_004b3c50(void);
+void FUN_004b3d60(MENU *menu);
+void FUN_004b3c60(MENU *menu);
+void MenuEnterNewGame(MENU *menu);
+void FUN_004b32d0(MENU *menu);
+void FUN_004b2f10(MENU *menu);
+void FUN_004b40f0(MENU *menu);
+void FUN_004b3e80(MENU *menu);
+void MenuDrawPauseRestart(MENU *menu);
+void FUN_004b42e0(MENU *menu);
+void FUN_004b22b0(void);
+void MenuDrawOptions(MENU *menu);
+void FUN_004b2300(MENU *menu);
+void Unk_004b2a00(void);
+void MenuDrawExtras(MENU *menu);
+struct CHEATMENU_s;
+void Unk_005ceeb0(CHEATMENU_s *menu);
+void FUN_004b46c0(MENU *menu);
+void FUN_004b4480(MENU *menu);
+void MenuDrawSelectLanguage(MENU *menu);
+void FUN_004b34d0(MENU *menu);
+void MenuInitMissions(MENU *menu);
+void MenuDrawMissions(MENU *menu);
+void MenuUpdateMissions(MENU *menu);
+void MenuDrawEndMission(MENU *menu);
+void MenuUpdateEndMission(MENU *menu);
+void MenuDrawEndChallenge(MENU_s *menu);
+void MenuUpdateEndChallenge(MENU_s *menu);
+extern "C" void Arcade_DrawEndMenu(MENU *menu);
+void Unk_00494350(MENU *menu);
+void FUN_00610110();
+void FUN_00612340();
+void FUN_00614400(f32 *timer);
+void FUN_004b4c50(MENU *menu);
+void FUN_004b4a70(MENU *menu);
+void MenuDrawMiniKit(MENU *menu);
+void Unk_004b4db0(void);
+void FUN_004b54b0(MENU *menu);
+void Unk_004b4dc0(MENU *menu);
+void Unk_00499220(void);
+void Unk_00499250(void);
+void Unk_004a1e10(void);
+void Unk_00499850(void);
+void FUN_004a2150(void);
+void Unk_004a33d0(void);
+void Unk_00499860(void);
+void FUN_004a2170(void);
+void Unk_004a33e0(void);
+void Unk_004998c0(void);
+void FUN_004a2190(void);
+void Unk_004998d0(void);
+void Credits_UpdateMenu(MENU_s *menu);
+void MenuDrawBonusWin(MENU *unused0);
+void FUN_004b5790(MENU *menu);
+void MenuDrawBonusComplete(MENU *menu);
+void FUN_004b58c0(MENU *menu);
+void FUN_004b3a40(MENU *);
+void Unk_004b3a70(void);
+void MenuUpdateControlSetup(MENU *);
+void Unk_004b3c40(void);
+void MenuPlayBonusSfx(void);
+void FUN_004b3be0(MENU *unused0);
+void FUN_004b5a70(MENU *menu);
+void FUN_004b59c0(MENU *menu);
+void FUN_004b5c70(MENU *menu);
+void FUN_004b5b60(MENU *menu);
+void MenuE3DrawConfirmReset(MENU *menu);
+void FUN_004b5d20(MENU *menu);
 // GLOBAL: LEGOBATMAN 0x00941090
-extern MENUFNINFO_s g_unk00941090[];
+MENUFNINFO_s g_unk00941090[28] = {{0, (MENUFN)Unk_004b3c50, FUN_004b3d60, FUN_004b3c60, 0, -1, -1}, {1, MenuEnterNewGame, FUN_004b32d0, FUN_004b2f10, 0, -1, -1, 0, 1}, {2, 0, FUN_004b40f0, FUN_004b3e80, 0, -1, -1}, {3, 0, MenuDrawPauseRestart, FUN_004b42e0, 0, -1, -1}, {4, (MENUFN)FUN_004b22b0, MenuDrawOptions, FUN_004b2300, (MENUFN)Unk_004b2a00, 0, 0, 0, 1, 1}, {5, 0, MenuDrawExtras, (MENUFN)Unk_005ceeb0}, {6, 0, FUN_004b46c0, FUN_004b4480, 0, -1, -1}, {7, 0, MenuDrawSelectLanguage, FUN_004b34d0}, {8, MenuInitMissions, MenuDrawMissions, MenuUpdateMissions, 0, -1, -1}, {9, 0, MenuDrawEndMission, MenuUpdateEndMission, 0, -1, -1}, {10, 0, MenuDrawEndChallenge, MenuUpdateEndChallenge, 0, -1, -1}, {11, 0, Arcade_DrawEndMenu, Unk_00494350, 0, -1, -1}, {12, (MENUFN)FUN_00610110, (MENUFN)FUN_00612340, (MENUFN)FUN_00614400, 0, -1, -1}, {13, 0, FUN_004b4c50, FUN_004b4a70, 0, -1, -1}, {14, 0, MenuDrawMiniKit, (MENUFN)Unk_004b4db0, 0, -1, -1}, {15, 0, FUN_004b54b0, Unk_004b4dc0, 0, -1, -1}, {16, (MENUFN)Unk_00499220, (MENUFN)Unk_00499250, (MENUFN)Unk_004a1e10, 0, -1, -1}, {17, (MENUFN)Unk_00499850, (MENUFN)FUN_004a2150, (MENUFN)Unk_004a33d0, 0, -1, -1}, {18, (MENUFN)Unk_00499860, (MENUFN)FUN_004a2170, (MENUFN)Unk_004a33e0, 0, -1, -1}, {19, (MENUFN)Unk_004998c0, (MENUFN)FUN_004a2190, (MENUFN)Unk_004998d0, 0, -1, -1}, {20, 0, 0, Credits_UpdateMenu, 0, -1, -1}, {21, 0, MenuDrawBonusWin, FUN_004b5790, 0, -1, -1}, {22, 0, MenuDrawBonusComplete, FUN_004b58c0, 0, -1, -1}, {23, FUN_004b3a40, (MENUFN)Unk_004b3a70, MenuUpdateControlSetup, (MENUFN)Unk_004b3c40}, {24, (MENUFN)MenuPlayBonusSfx, (MENUFN)Unk_004b3a70, FUN_004b3be0, (MENUFN)Unk_004b3c40}, {25, 0, FUN_004b5a70, FUN_004b59c0, 0, -1, -1}, {26, 0, FUN_004b5c70, FUN_004b5b60, 0, -1, -1}, {27, 0, MenuE3DrawConfirmReset, FUN_004b5d20, 0, -1, -1}};
 // GLOBAL: LEGOBATMAN 0x0095eb94
 extern i32 LANGUAGECOUNT;
 // GLOBAL: LEGOBATMAN 0x00944cd0
