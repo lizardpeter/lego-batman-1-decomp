@@ -6462,7 +6462,7 @@ void FUN_006748a0(const char *name, char *bik, char *sub);
 i32 NuFileExists(char *name);
 
 // GLOBAL: LEGOBATMAN 0x00aca910
-char g_unk00aca910[80];
+char g_unk00aca910[64];
 
 // FUNCTION: LEGOBATMAN 0x0060f790
 i32 FUN_0060f790(void) {

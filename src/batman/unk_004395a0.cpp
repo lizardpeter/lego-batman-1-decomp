@@ -793,7 +793,7 @@ short g_unk00937bbc_Default_9363c8 = -1;
 // GLOBAL: LEGOBATMAN 0x00937bbc
 i16 *g_unk00937bbc[8] = {(short *)&id_BAT, (short *)&g_unk00936418, (short *)&g_unk009363b4, (short *)&g_unk009363b8, (short *)&g_unk00937bbc_Default_9363c8, (short *)&g_unk00936410, (short *)&g_unk00936420};
 // GLOBAL: LEGOBATMAN 0x00937d84
-Unk60f560Entry g_unk00937d84[4] = {{(i32 *)&BatcaveLevels, 4, 562}, {(i32 *)&BatcaveLevels, 8, 365}, {(i32 *)&BatcaveLevels, 16, 365}, {(i32 *)&BatcaveLevels, 32, 365}};
+Unk60f560Entry g_unk00937d84[5] = {{(i32 *)&BatcaveLevels, 4, 562}, {(i32 *)&BatcaveLevels, 8, 365}, {(i32 *)&BatcaveLevels, 16, 365}, {(i32 *)&BatcaveLevels, 32, 365}};
 // GLOBAL: LEGOBATMAN 0x0093f57c
 extern i32 Arcade_TextCrawlID;
 // GLOBAL: LEGOBATMAN 0x0093f580

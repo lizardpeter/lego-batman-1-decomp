@@ -372,3 +372,4 @@ void FUN_007216d0(void);
 bool IsUnk720790Positive(i32 index);
 void Unk_007207b0(void);
 void Unk_007207c0(void);
+extern "C" void NuSpecialClear(struct nuhspecial_s *special);

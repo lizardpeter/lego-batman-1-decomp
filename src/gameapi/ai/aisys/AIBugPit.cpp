@@ -4102,10 +4102,10 @@ f32 NuAtan2(f32 x, f32 y);
 i32 NuAngAdd(i32 a, i32 b);
 
 // GLOBAL: LEGOBATMAN 0x0099e298
-i32 AiLevelPathName = 0x851479;
+char *AiLevelPathName = "";
 
 // FUNCTION: LEGOBATMAN 0x006a7430
-void Unk_006a7430(i32 value) { AiLevelPathName = value; }
+void Unk_006a7430(char *path) { AiLevelPathName = path; }
 
 // FUNCTION: LEGOBATMAN 0x006a7440
 void FUN_006a7440(AISYS_s *system, APIOBJECT_s *player_1,
@@ -6744,7 +6744,6 @@ f32 NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 f32 NuVecDot(nuvec_s *a, nuvec_s *b);
 // GLOBAL: LEGOBATMAN 0x0099e294
 extern f32 ai_moveradius;
-void NuSpecialClear(nuhspecial_s *special);
 void AIScriptProcess(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet,
                      AISCRIPTPROCESS_s *processor, f32 elapsed);
 

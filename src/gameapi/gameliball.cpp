@@ -718,7 +718,7 @@ i32 edanim_sound_mode;
 // GLOBAL: LEGOBATMAN 0x009eaeb0
 i32 edanim_sound_type;
 // GLOBAL: LEGOBATMAN 0x009f78f4
-void *CurTerr;
+extern "C" void *CurTerr;
 // GLOBAL: LEGOBATMAN 0x009f797c
 i32 edanim_nearest_particle;
 // GLOBAL: LEGOBATMAN 0x009f7980
@@ -8002,7 +8002,6 @@ struct LpTerrain {
   i32 max_platforms; // 0xa48c
 };
 // GLOBAL: LEGOBATMAN 0x009f78f4
-extern void *CurTerr;
 #define CurrentTerrain_x ((LpTerrain *)CurTerr)
 i32 NuGScnFindSpecialByName(char *name, struct NUGSCN_s *scene);
 extern i32 edanim_next_param;
@@ -8569,7 +8568,6 @@ struct EdgraIndividualView { // size 0x20
   u8 unknown_14[0xc];        // 0x14
 };
 EdgraClumpView *GrassClumps;
-extern void *CurTerr;
 
 struct FadeSource;
 struct FadeMtx;

@@ -436,7 +436,7 @@ void FUN_00643460(char *obj) {
   }
 }
 
-f32 EShadY;
+extern "C" f32 EShadY;
 
 // FUNCTION: LEGOBATMAN 0x006435c0
 void FUN_006435c0(char *obj) {

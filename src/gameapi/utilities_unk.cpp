@@ -3,6 +3,7 @@
 // gameobjects code): qrand is inlined into FloorTarget_Init.
 
 #include "utilities_unk_api.h"
+#include "cutscene_unk_types.h"
 
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
@@ -1790,10 +1791,6 @@ struct DcoObjTab {
   u8 pad0;
   u8 use_alpha;
   u8 pad2[6];
-};
-struct DcoCutScene {
-  u8 pad0[8];
-  i16 object_id;
 };
 // GLOBAL: LEGOBATMAN 0x00ab056c
 Unk_00ab056c_s g_unk00ab056c;

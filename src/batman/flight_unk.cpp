@@ -108,7 +108,7 @@ void Flight_Init(WORLDINFO_s *world) {
 
 #include "../nu2api/nu3d/nuhspecial.h"
 extern i32 g_unk009ca8b8;
-extern u8 g_unk00961c48;
+extern i32 g_unk00961c48;
 
 // FUNCTION: LEGOBATMAN 0x00511010
 void Flight_Reset(WORLDINFO_s *world) {
@@ -166,9 +166,9 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00961c4c
 extern i32 g_unk00961c4c;
 // GLOBAL: LEGOBATMAN 0x00961c54
-extern i16 g_unk00961c54;
+extern i32 g_unk00961c54;
 // GLOBAL: LEGOBATMAN 0x00961c58
-extern i16 g_unk00961c58;
+extern i32 g_unk00961c58;
 
 // FUNCTION: LEGOBATMAN 0x005111f0
 void Flight_Update(WORLDINFO_s *world) {

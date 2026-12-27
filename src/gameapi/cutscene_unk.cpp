@@ -2,6 +2,7 @@
 // (0x00618d00..0x0061a040), reached through the CS_ keyword table.
 
 #include "cutscene_unk_api.h"
+#include "cutscene_unk_types.h"
 
 #include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nu3d/nuspecial.h"
@@ -1798,16 +1799,11 @@ struct cut_load_locator_s {
   u8 pad54[0x58 - 0x54];
   u8 flags; // 0x58
 };
-struct DcoCutScene {
-  u8 pad0[4];
-  i16 blaster_object_0; // 0x4
-  i16 blaster_object_1; // 0x6
-};
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00963958
-static DcoCutScene CutSceneSys_Default = {{0}, -1, -1};
+static DcoCutScene CutSceneSys_Default = {NULL, -1, -1, -1};
 // GLOBAL: LEGOBATMAN 0x00963964
-DcoCutScene *CutSceneSys = (DcoCutScene *)&CutSceneSys_Default;
+DcoCutScene *CutSceneSys = &CutSceneSys_Default;
 
 i32 NuGCutLocatorIsVisble(CUT_LOAD_LOCATOR *locator, f32 frame,
                           NUANIM_TIME2 *time, f32 *scale, f32 *rate);
@@ -2212,13 +2208,6 @@ struct GCutscene {
   CutDrawLocatorInstSys *locator_instance; // 0xa8
 };
 
-struct CutDrawSystem {
-  void *cheat; // 0x00
-  u32 pad4;
-  i16 object_id;    // 0x08
-  u8 normal_layers; // 0x0a
-};
-
 struct CutDrawItem { // size 0x50
   u8 pad0[0x1a];
   i16 model_id; // 0x1a
@@ -2329,7 +2318,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
   f32 up_offset = 0.0f;
   i32 extra_id = -1;
   if (layer_mask == -1) {
-    if (((CutDrawSystem *)((i32)CutSceneSys))->normal_layers != 0) {
+    if (CutSceneSys->normal_layers != 0) {
       layer_mask = game_data->layer_mask;
     } else {
       layer_mask = game_data->layer_mask_special;
@@ -2714,9 +2703,9 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
     }
   }
 
-  if (((CutDrawSystem *)((i32)CutSceneSys))->object_id != -1 &&
-      ((CutDrawSystem *)((i32)CutSceneSys))->cheat != NULL &&
-      Cheat_IsOn((CHEAT_s *)((CutDrawSystem *)((i32)CutSceneSys))->cheat) !=
+  if (CutSceneSys->object_id != -1 &&
+      CutSceneSys->cheat != NULL &&
+      Cheat_IsOn(CutSceneSys->cheat) !=
           0) {
     dco_id = character_id;
     dco_gcdata = game_data;
@@ -2724,7 +2713,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
     dco_reflectaxis = reflection_height != 2000000.0f ? 2 : 0;
     dco_reflectcoord = reflection_height;
     DrawObjectOnCharacter(NULL, NULL,
-                          ((CutDrawSystem *)((i32)CutSceneSys))->object_id,
+                          CutSceneSys->object_id,
                           NULL, game_data->head_locator, -1, locator_matrices,
                           reflection_height != 2000000.0f, layer_mask, NULL,
                           NULL, 1.0f, 1.0f, 0, NULL);
@@ -2773,8 +2762,8 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0061cc40
-void CutScenes_InitSystem(i32 system) {
-  (*(i32 *)&CutSceneSys) = system;
+void CutScenes_InitSystem(DcoCutScene *system) {
+  CutSceneSys = system;
   Unk_006c9050(g_unk00963b88);
   GCutsceneSetCallback_ad7590((GCutsceneItemCallback)CutScene_Cb_0061bb10);
   GCutsceneSetCallback_ad759c((GCutsceneCallback)CutScene_Cb_0061a710);

@@ -12446,7 +12446,7 @@ extern "C" int NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0070fd40
-void NuSpecialClear(nuhspecial_s *special) {
+extern "C" void NuSpecialClear(nuhspecial_s *special) {
   special->scene = 0;
   special->special = 0;
   special->display_special = 0;

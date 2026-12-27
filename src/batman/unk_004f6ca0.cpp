@@ -9,6 +9,7 @@
 #include "../gameapi/cheat_types.h"
 #include "../gameapi/cutscene/cutscene_types.h"
 #include "../gameapi/cutscene/gcutscn_vars.h"
+#include "../gameapi/cutscene_unk_types.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/unk_00648950_vars.h"
@@ -1123,10 +1124,10 @@ extern i32 g_unk00961c38;
 extern i32 g_unk00961c3c;
 extern i32 g_unk00961c40;
 extern i32 g_unk00961c44;
-extern u8 g_unk00961c48;
+extern i32 g_unk00961c48;
 extern i32 g_unk00961c4c;
-extern i16 g_unk00961c54;
-extern i16 g_unk00961c58;
+extern i32 g_unk00961c54;
+extern i32 g_unk00961c58;
 extern i32 g_unk00961c50;
 struct Unk004fdce0Bolt;
 void FUN_00502c60(Unk004fdce0Bolt *bolt);
@@ -3131,7 +3132,6 @@ void NuRndrGradClear(i32 clear_flags, i32 top_colour, i32 bottom_colour,
 void FUN_004a9c60(f32 a);
 void DrawMenu(i32 paused);
 void IntroText_Draw(f32 alpha);
-void CutScenes_InitSystem(i32 system);
 
 // GLOBAL: LEGOBATMAN 0x009cced4
 i32 g_unk009cced4;
@@ -3154,7 +3154,7 @@ f32 g_unk00a9601c;
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00936f04
-i32 g_unk00936f04[3] = {0x935f30, -1, 206};
+DcoCutScene g_unk00936f04 = {&Cheat[2], -1, -1, 206};
 
 // The start-up screens: shows the legal/logo objects, each faded in, held and
 // faded out in turn, while Unk_004f7d80 loads the permanent data in the
@@ -3409,7 +3409,7 @@ void FUN_004f84b0(void) {
     }
     WORLD = world;
   }
-  CutScenes_InitSystem((i32)g_unk00936f04);
+  CutScenes_InitSystem(&g_unk00936f04);
 }
 
 // FUNCTION: LEGOBATMAN 0x004f9840

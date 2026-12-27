@@ -8,6 +8,18 @@ struct VuVec;
 union variptr_u;
 typedef union variptr_u VARIPTR;
 
+// The flag word of an editor class, an object or a stream, tested bit by bit.
+struct EdFlagBits {
+  u32 unknown_0 : 22;
+  u32 not_in_state : 1; // 0x400000, for a stream: this is a state stream
+  u32 unknown_23 : 2;
+  u32 named : 1;      // 0x2000000, the object is found by name
+  u32 clone_only : 1; // 0x4000000
+  u32 unknown_27 : 1;
+  u32 not_in_file : 1; // 0x10000000
+  u32 unknown_29 : 3;
+};
+
 struct MemoryBuffer { // size 0x10
 
   MemoryBuffer() {
@@ -65,6 +77,14 @@ struct MemoryBuffer { // size 0x10
     }
     return allocation;
   }
+
+  void Skip(u32 size) {
+    if (size < end->addr - position->addr) {
+      position->addr += size;
+      used += size;
+      remaining -= size;
+    }
+  }
 };
 
 class EdStream { // size 0x24
@@ -100,7 +120,10 @@ public:
   i32 layer;                      // 0x14
   MemoryBuffer *memory_buffer;    // 0x18
   MemoryBuffer *secondary_buffer; // 0x1c
-  i32 flags;                      // 0x20
+  union {
+    i32 flags; // 0x20
+    EdFlagBits flag_bits;
+  };
 };
 
 struct EdString { // size 0x4

@@ -25,13 +25,10 @@ struct EdRefLink {
   EdRef *previous; // 0x08
 };
 
-// Every file that includes this says in EDREF_THROWS whether its compiler can
-// see that the constructor does not throw, as it can in the constructor's own
-// unit.
 struct EdRef : EdRefLink { // size 0x28, vtable 0x90af34
   EdRef(char *type_name, char *member_name, i32 offset, i32 member_size,
         i32 member_attributes, EdControl *member_control,
-        i32 group) EDREF_THROWS;
+        i32 group);
   EdRef() {}
   // From the "EdRef" pool.
   static void *operator new(size_t size);
@@ -47,6 +44,10 @@ struct EdRef : EdRefLink { // size 0x28, vtable 0x90af34
   i32 HasAttributes(i32 mask);
   void CheckType(i32 requested_type);
   i32 GetTypeSize(i32 requested_type, i32 data_size);
+  i32 GetAttributeData(void *object, i32 attribute, i32 requested_type,
+                       void *data, i32 data_size);
+  i32 SetAttributeData(void *object, i32 attribute, i32 requested_type,
+                       void *data, i32 data_size);
 
   i32 type_id;           // 0x0c
   char *name;            // 0x10
