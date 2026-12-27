@@ -87,7 +87,6 @@ void PlaySfx(char *name, nuvec_s *position);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 
-struct NUVEC;
 struct CHEAT_s;
 
 struct Unk415c20Set {

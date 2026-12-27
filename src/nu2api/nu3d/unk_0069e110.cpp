@@ -250,11 +250,12 @@ typedef struct Unk_0069e050_s {
 // FUNCTION: LEGOBATMAN 0x0069e050
 i32 Unk_0069e050(Unk_0069e050_t *p) { return p->value; }
 
+// A vector of something else: the parser's own copy is 0x0069f2c0.
+struct Unk_0069e060Elem;
 // FUNCTION: LEGOBATMAN 0x0069e060
-template ShaderParserInclude **stdext::_Unchecked_move_backward<
-    ShaderParserInclude **, ShaderParserInclude **>(ShaderParserInclude **,
-                                                    ShaderParserInclude **,
-                                                    ShaderParserInclude **);
+template Unk_0069e060Elem **
+stdext::_Unchecked_move_backward<Unk_0069e060Elem **, Unk_0069e060Elem **>(
+    Unk_0069e060Elem **, Unk_0069e060Elem **, Unk_0069e060Elem **);
 
 // FUNCTION: LEGOBATMAN 0x0069e090
 i32 Unk_0069e090(i32 a) { return a; }
@@ -703,25 +704,18 @@ stdext::unchecked_copy<Unk_0069f260Elem **, Unk_0069f260Elem **>(
     Unk_0069f260Elem **, Unk_0069f260Elem **, Unk_0069f260Elem **);
 
 // FUNCTION: LEGOBATMAN 0x0069f2a0
-void FUN_0069f2a0(u32 *first, u32 *last, const u32 *value) {
-  while (first != last) {
-    *first = *value;
-    ++first;
-  }
-}
+template void std::fill<ShaderParserInclude **, ShaderParserInclude *>(
+    ShaderParserInclude **, ShaderParserInclude **,
+    ShaderParserInclude *const &);
 
 extern "C" int __cdecl memmove_s(void *, unsigned int, const void *,
                                  unsigned int);
 
 // FUNCTION: LEGOBATMAN 0x0069f2c0
-int *CopyBackwardInts(int *first, int *last, int *dest_end) {
-  int count = last - first;
-  int *dest = dest_end - count;
-  if (count > 0) {
-    memmove_s(dest, count * 4, first, count * 4);
-  }
-  return dest;
-}
+template ShaderParserInclude **stdext::_Unchecked_move_backward<
+    ShaderParserInclude **, ShaderParserInclude **>(ShaderParserInclude **,
+                                                    ShaderParserInclude **,
+                                                    ShaderParserInclude **);
 
 // name is a pairing hint (saga-pc-guess): verify
 // SYNTHETIC: LEGOBATMAN 0x0069fe30 std::basic_string::~basic_string
@@ -895,16 +889,6 @@ ShaderParserInclude *ShaderParserInclude::Destroy(u32 flags) {
 }
 
 #include <string.h>
-
-// std::vector<ShaderParserInclude *> helpers (MSVC8 <vector>); the vector
-// object is only `this`, unused.
-struct ShaderParserIncludeVector {
-  ShaderParserInclude **Ufill(ShaderParserInclude **first, u32 count,
-                              ShaderParserInclude *const *value);
-  ShaderParserInclude **Ucopy(ShaderParserInclude *const *first,
-                              ShaderParserInclude *const *last,
-                              ShaderParserInclude **dest);
-};
 
 struct PreNode {
   int pad0;
@@ -1653,32 +1637,11 @@ void GraphBuilder::ClearIncludes() {
 
 // SYNTHETIC: LEGOBATMAN 0x006a0470 std::basic_string::basic_string(const std::basic_string &)
 
-// FUNCTION: LEGOBATMAN 0x006a04a0
-ShaderParserInclude **
-ShaderParserIncludeVector::Ufill(ShaderParserInclude **first, u32 count,
-                                 ShaderParserInclude *const *value) {
-  u32 n = count;
-  ShaderParserInclude **ptr = first;
-  for (; n > 0; --n, ++ptr) {
-    *ptr = *value;
-  }
-  return first + count;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a04a0 std::vector::_Ufill
 
 // SYNTHETIC: LEGOBATMAN 0x006a04d0 std::basic_string::assign(const char *)
 
-// FUNCTION: LEGOBATMAN 0x006a0370
-ShaderParserInclude **
-ShaderParserIncludeVector::Ucopy(ShaderParserInclude *const *first,
-                                 ShaderParserInclude *const *last,
-                                 ShaderParserInclude **dest) {
-  i32 count = last - first;
-  ShaderParserInclude **end = dest + count;
-  if (count != 0) {
-    memmove_s(dest, count * sizeof(*first), first, count * sizeof(*first));
-  }
-  return end;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0370 std::vector::_Umove
 
 #include <stdlib.h>
 

@@ -207,7 +207,7 @@ struct WORLDINFO_s {
   struct PUZZLESYS_s *puzzle_sys; // 0x52fc
   u8 pad5300[0x53b0 - 0x5300];
   void *shop;                  // 0x53b0, shop_unk.cpp
-  u8 pad53b4[0x53c8 - 0x53b4]; // ((WORLDINFO_s *)&g_unk00ab39e8)[] stride is 0x53c8
+  u8 pad53b4[0x53c8 - 0x53b4]; // WorldInfo[] stride is 0x53c8
 };
 
 // GLOBAL: LEGOBATMAN 0x00960894

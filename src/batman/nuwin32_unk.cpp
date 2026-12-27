@@ -92,14 +92,6 @@ bool g_unk009d10c8;
 
 // PcWindowOptions.forceshadermodel (the struct is declared further down).
 
-class CNuConsole {
-public:
-  void ExitNow(char *fmt, ...);
-};
-struct CNuConsole;
-struct CNuConsole;
-struct CNuConsole;
-struct CNuConsole;
 extern CNuConsole g_nuConsole;
 
 // from saga-pc nu2api/input_runtime.cpp (PcConfigureInputGraphicsCaps)

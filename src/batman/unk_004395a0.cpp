@@ -743,7 +743,7 @@ CHEAT_s Cheat[72] = {
     {"immunetofreeze", &tCHEAT_IMMUNETOFREEZE, 0},                  // 50
     {"extrahearts", &tCHEAT_EXTRAHEARTS, 0},                        // 51
     {"alwaysscoremultiply", &tCHEAT_ALWAYSSCOREMULTIPLY, 0x200000}, // 52
-    {"(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty)", &tCHEAT_ADAPTIVEDIFFICULTY, 0x1000000},  // 53
+    {"adaptivedifficulty", &tCHEAT_ADAPTIVEDIFFICULTY, 0x1000000},  // 53
     {"sonardisable", &tCHEAT_SONAR_DISABLE, 0x2000000},             // 54
     {"sonar360", &tCHEAT_SONAR_360, 0x2000000},                     // 55
     {"sonarbats", &tCHEAT_SONAR_BATS, 0x2000000},                   // 56

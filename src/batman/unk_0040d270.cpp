@@ -986,7 +986,7 @@ struct Unk40f1e0Slot {
   u8 pad6[2];
   nuvec_s fallback;
 };
-struct Unk40f1e0Rec { // size 0x190, the ((Group40d5f0 *)&g_unk009be678) entries
+struct Unk40f1e0Rec { // size 0x190, the g_unk009be678 entries
   Unk40f1e0Slot slots[10];
   u8 padc8[0x164 - 0xc8];
   void *owner;

@@ -21,9 +21,6 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
   g_unk009d5900 = 0;
 }
 
-struct CNuConsole {
-  void FUN_0052e540();
-};
 struct NuKeyboardOwner {
   void Shutdown();
 };
