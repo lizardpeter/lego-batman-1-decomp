@@ -1487,6 +1487,8 @@ struct Unk006788a0Obj {
   u32 f1310;
 };
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x006788a0

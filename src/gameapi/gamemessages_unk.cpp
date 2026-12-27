@@ -1687,6 +1687,8 @@ typedef struct Unk5d75d0Char_s {
 } Unk5d75d0Char;
 
 typedef struct WorldInfo_s WORLDINFO;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960e2c
 extern i32 g_unk00960e2c;

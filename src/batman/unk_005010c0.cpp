@@ -222,8 +222,9 @@ struct Unk005014a0Wld {
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk005014a0Obj *g_ab3960[8];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0093655c
 extern u16 g_unk0093655c;
 // GLOBAL: LEGOBATMAN 0x00936560
@@ -272,7 +273,7 @@ void Unk_005014a0(Unk005014a0World *world) {
   c = 0;
   d = 0;
   e = 0;
-  for (pp = g_ab3960; (i32)pp < (i32)&g_ab3960[8]; pp++) {
+  for (pp = ((Unk005014a0Obj **)Player); (i32)pp < (i32)&((Unk005014a0Obj **)Player)[8]; pp++) {
     Unk005014a0Obj *p = *pp;
     if (p != 0 && (p->f1fc & 0x1000) && p->b257 == 0 && p->b24c >= 0 &&
         p->f1158 != 0 && p->f1158->b9db == 0x3b) {

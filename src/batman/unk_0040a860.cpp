@@ -773,6 +773,8 @@ struct Unk40c450Player {
   char pad1148[0x15ac - 0x1148];
   u16 f15ac;
 };
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct Unk40c450Ent {
   char pad0[0x63];

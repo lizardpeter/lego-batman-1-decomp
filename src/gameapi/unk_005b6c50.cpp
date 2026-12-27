@@ -1264,6 +1264,7 @@ void GizObstacles_StoreProgress(void *world, void *sys_ptr,
   }
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -1616,6 +1617,8 @@ i32 Unk5b98a0(void) {
   return 0;
 }
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
 

@@ -209,6 +209,7 @@ typedef void (*SHARDSUCKPOSFN)(GameObject_s *obj, nuvec_s *out);
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

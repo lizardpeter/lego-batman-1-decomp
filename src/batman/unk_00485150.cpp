@@ -257,6 +257,7 @@ extern i16 id_DRAGBOMBWATER;
 extern i16 id_DRAGBOMBLAND;
 // GLOBAL: LEGOBATMAN 0x009364b4
 extern i16 id_DRAGBOMBSPACE;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009c6234

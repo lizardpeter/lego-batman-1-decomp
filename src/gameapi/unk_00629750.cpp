@@ -1566,6 +1566,8 @@ i32 SteerTowardsTarget(SteerObj *o) {
 }
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i32 g_unk00960e94;
 

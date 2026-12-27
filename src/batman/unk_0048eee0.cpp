@@ -345,6 +345,8 @@ struct GizPanelPlayer {
 struct nuinstanim_s;
 struct nuhspecial_s;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct nugscn_s;
 // GLOBAL: LEGOBATMAN 0x00a958ac

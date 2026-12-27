@@ -635,6 +635,8 @@ done:
 #undef U8
 #undef PTR
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009604c0
 extern i32 g_unk009604c0;

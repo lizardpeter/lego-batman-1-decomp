@@ -302,6 +302,7 @@ extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 

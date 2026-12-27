@@ -834,6 +834,7 @@ struct Unk0066da00Obj {
   u8 flags1310; // 0x1310
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3988

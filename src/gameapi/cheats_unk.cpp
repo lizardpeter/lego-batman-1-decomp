@@ -217,6 +217,7 @@ void Cheat_StartPowerUp(nuvec_s *position, GameObject_s *object) {
   GameAudio_PlaySfx(0x73, 0, 0, 0);
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

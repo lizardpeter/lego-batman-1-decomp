@@ -283,6 +283,7 @@ void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960488

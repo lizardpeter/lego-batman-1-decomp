@@ -114,6 +114,8 @@ char *Whipper_OutputNames[1] = {"Done"};
 extern i32 g_960534;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);

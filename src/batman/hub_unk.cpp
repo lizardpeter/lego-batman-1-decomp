@@ -710,7 +710,7 @@ static void FUN_00493470(WORLDINFO_s *world) {
 void FUN_004935c0() {
   MenuReset();
   ResetTimer((TIMER_s *)(TIMER *)&JoinInTimer, 0.0f);
-  NuStrCpy(Door_ExitName, ((const char *)g_unk00acaff8));
+  NuStrCpy(Door_ExitName, (const char *)g_unk00acaff8);
   StartDoorPositions();
   NewGameMode();
   g_unk00a97d6c.FadeSysFade = 1.0f;
@@ -2405,6 +2405,8 @@ struct STATUSCOLLECT_s {
 };
 extern STATUSCOLLECT_s *Game_CompletionSave;
 extern i32 COMPLETIONPOINTS;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0093f5bc
 nuvec_s g_unk0093f5bc = {-28.421f, 0.0f, -52.462f};
@@ -2692,8 +2694,6 @@ i16 g_unk009cd8bc;
 extern i16 tBACK;
 // GLOBAL: LEGOBATMAN 0x009cda70
 i16 g_unk009cda70;
-// GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00aca818
 extern u8 HubMissionActive0;
 // GLOBAL: LEGOBATMAN 0x00aca819
@@ -3352,8 +3352,6 @@ void Text_MakeTime(float time, i32 show_hours, i32 show_minutes,
 void Hub_DrawImportantBrick(i32 id, f32 x, f32 y, f32 alpha, i32 count,
                             i32 total);
 
-// GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00aca818
 extern u8 HubMissionActive0;
 // GLOBAL: LEGOBATMAN 0x00aca819
@@ -6014,7 +6012,7 @@ void Hub_Update(WORLDINFO_s *world) {
     char *active_world = (char *)WorldInfo_CurrentlyActive();
     g_unk009ccd14 = 1;
     if (active_world != 0 && *(void **)(active_world + 0x53c4) != 0) {
-      memcpy(*(void **)(active_world + 0x53c4), ((char *)Game_), 0x7e18);
+      memcpy(*(void **)(active_world + 0x53c4), (char *)Game_, 0x7e18);
     }
     MakeMenuPacket();
     Hint_CancelCurrent();

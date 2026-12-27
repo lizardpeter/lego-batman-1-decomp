@@ -649,6 +649,8 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
 }
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *tmp);
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;

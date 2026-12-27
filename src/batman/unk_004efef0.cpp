@@ -409,6 +409,8 @@ struct Unk4f0a70Object {
   i16 id;
 };
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 char *Unk_FindItemByIds(i32 id);
 

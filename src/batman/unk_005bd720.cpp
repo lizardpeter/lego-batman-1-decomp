@@ -74,6 +74,7 @@ struct TIMER_s;
 TIMER_s JoinInTimer;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0096069c

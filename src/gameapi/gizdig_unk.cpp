@@ -551,6 +551,8 @@ struct Unk0063b970Player {
 };
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0063b970
@@ -646,6 +648,7 @@ f32 g_unk009657c0 = 5.0f;
 f32 g_unk009657c4 = 25.0f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;

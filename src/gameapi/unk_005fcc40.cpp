@@ -1092,6 +1092,7 @@ struct HINT_s {
   u8 pad00[0x16];
   u8 b16; // 0x16
 };
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 i32 ActivePlayerInRange(nuvec_s *position, float range_squared,

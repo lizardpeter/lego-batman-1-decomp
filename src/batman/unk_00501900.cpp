@@ -260,6 +260,7 @@ extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x009cb0b4
 extern i32 lightning_type;
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 struct GameObject_s;

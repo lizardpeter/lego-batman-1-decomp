@@ -10,6 +10,7 @@ void Arcade_PlayerKilled(i32 player, i32 flag);
 
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

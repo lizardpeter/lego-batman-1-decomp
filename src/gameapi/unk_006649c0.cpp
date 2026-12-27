@@ -159,6 +159,8 @@ i32 FUN_00664d00(char *o) {
   return 0;
 }
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 void GameCam_HitJudder(void);
 

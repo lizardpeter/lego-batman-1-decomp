@@ -651,6 +651,7 @@ struct Unk5081e0Anim {
 // GLOBAL: LEGOBATMAN 0x009ca23c
 struct GIZMOBLOWUP_s;
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00936474

@@ -201,6 +201,8 @@ struct ArcGCData {
 };
 struct ArcPlayer;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern ADDGAMEMSG AddGameMsg_Default;
 struct CHARACTERDATA_s;

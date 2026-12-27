@@ -319,6 +319,8 @@ struct MusicOptions005a0af0 {
 i32 (*g_unk00a95da0)(void);
 extern i32 g_unk009cca68;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i32 Paused;
 extern f32 FRAMETIME;

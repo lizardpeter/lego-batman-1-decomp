@@ -916,6 +916,8 @@ struct MENU_s {
 };
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 void BackupMenu(void);
 
@@ -1114,7 +1116,7 @@ i32 Text_SelectFont(TextFontView *t) {
 // FUNCTION: LEGOBATMAN 0x0059ef00
 void TextResetState_0059ef00(TextResetView *view) {
   if (view->enabled != 0) {
-    SetUnk00ad7448(((i32)QFont2D));
+    SetUnk00ad7448((i32)QFont2D);
     SetQFont2D();
     TextScaleX = g_unk0095ebcc;
     Unk0099f070 = -1;
@@ -1361,7 +1363,6 @@ struct TIMER_s;
 extern TIMER_s JoinInTimer;
 extern i32 CUTSTOPGAME;
 extern i32 g_unk00a97d34;
-extern GameObject_s *Player[8];
 f32 g_unk00a95fa4;
 f32 g_unk00a96050;
 extern i32 BonusWinner;

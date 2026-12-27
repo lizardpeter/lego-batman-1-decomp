@@ -374,6 +374,8 @@ struct Unk6723e0Player {
   u32 Bit7() const { return (flags1fc >> 7) & 1; }
 };
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x006723e0
@@ -626,7 +628,7 @@ void CustomiserInternal::GetActiveWeirdoIndex(i32 *a, i32 *b) {
       *b = 1;
       return;
     }
-  } else if (((char)HubMissionActive1)) {
+  } else if ((char)HubMissionActive1) {
     *a = 1;
     *b = 1;
     return;
@@ -1050,7 +1052,7 @@ void CustomiserInternal::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type,
   NuMtxSetTransInline(cam, (f32 *)&VuVec_Zero);
   i32 none = 0;
   if (type < 11) {
-    none = Unk_None00673420(((Tab00673420 *)data), type, pl);
+    none = Unk_None00673420((Tab00673420 *)data, type, pl);
   }
   if (none) {
     if (type == 7) {

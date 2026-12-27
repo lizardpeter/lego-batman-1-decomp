@@ -73,6 +73,8 @@ LEDGETYPE LedgeTypes[8] = {{"ledge_5", "8", -1, 56, 1, {-0.3048f}, {0.3048f}}, {
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);

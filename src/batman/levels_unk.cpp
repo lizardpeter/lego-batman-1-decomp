@@ -479,6 +479,8 @@ void StreetsChase_VanParticles(char *obj, i32 idx) {
 }
 
 struct PlayerView_0060cfb0;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern u16 g_unk00936540;
 extern i32 GAMEPAD_ACTION;
@@ -646,7 +648,7 @@ void GizBuildit_SetVisibility(GIZBUILDIT_s *buildit, i32 visible);
 void PartKill_BlackSeed(PART_s *part, i32 a2) {
   PlaySfx("Inflate_Short", (nuvec_s *)((char *)part + 0x30));
   if (((Unk504850Msg *)g_unk009ca264.f_0_2)->value == 0.0f) {
-    UNK504850_SHOW(((Unk504850Giz *)g_9c9fc0))
+    UNK504850_SHOW((Unk504850Giz *)g_9c9fc0)
   } else if (((Unk504850Msg *)g_unk009ca264.f_0_2)->value == 1.0f) {
     UNK504850_SHOW(g_unk009c9fc4)
   } else {
@@ -664,7 +666,7 @@ void PartImpact_BlackSeed(Unk504740Part *part) {
   Unk504740V3 *pp = &part->pos;
   PlaySfx("GreenManGrow", (nuvec_s *)pp);
   if (((Unk504850Msg *)g_unk009ca264.f_0_2)->value == 0.0f) {
-    UNK504850_SHOW(((Unk504850Giz *)g_9c9fc0))
+    UNK504850_SHOW((Unk504850Giz *)g_9c9fc0)
   } else if (((Unk504850Msg *)g_unk009ca264.f_0_2)->value == 1.0f) {
     UNK504850_SHOW(g_unk009c9fc4)
   } else {
@@ -2132,6 +2134,8 @@ void FUN_00510d90(WORLDINFO_s *wi) {
 void Unk_00510f40(void) {}
 
 extern u16 g_unk00936514;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
@@ -3441,7 +3445,7 @@ static void FUN_00505b70() {
             }
             if ((u16)HELI_LIST[j].obj->type15b0 == g_unk0093644c &&
                 !(HELI_LIST[j].obj->flags1414 & 0x1000)) {
-              FUN_004cc1e0(g_unk009ce7a0, ((u32)GAMEPAD_SPECIAL), 0.5f);
+              FUN_004cc1e0(g_unk009ce7a0, (u32)GAMEPAD_SPECIAL, 0.5f);
               g_unk009ce8f0++;
               g_unk009ce8ec = j;
             } else if ((u16)HELI_LIST[j].obj->type15b0 == (u16)g_unk009364a0 &&
@@ -3608,7 +3612,6 @@ static void FUN_00505b70() {
   }
 }
 
-extern GameObject_s *player;
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x009364ec
 u16 g_unk009364ec = 65535;
@@ -6335,8 +6338,6 @@ void CompleteLevel(WORLDINFO_s *world) {
 GameObject_s *g_unk00acb710; // CutDeadVehiclePlayer
 // GLOBAL: LEGOBATMAN 0x00ab089c
 extern i32 ResetBits;
-// GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x009c5a5c

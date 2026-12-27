@@ -41,6 +41,7 @@ struct SOCKPOSITION_s {
   i8 sock; // 0x01
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -170,6 +171,7 @@ struct Unk00ad2110 {
   f32 f28; // 0x28
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

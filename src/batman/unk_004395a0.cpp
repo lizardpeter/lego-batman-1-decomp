@@ -2815,6 +2815,8 @@ struct Fun4396c0Obj {
   char pad7[0x154c - 0x153c];
   f32 f154c;
 };
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern f32 g_f50;
 i32 DebrisPreCheckCollisions(void *position, f32 radius);

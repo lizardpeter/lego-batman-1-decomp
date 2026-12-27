@@ -416,7 +416,7 @@ void InitGameBeforeConfig(void) {
   (*(u32 *)&permbuffer_base) += 0x7e18;
   (*(u8 **)&g_unk009c59e0) = second;
   g_unk009c59d0 = SAVE_AT(0x7be8);
-  SaveSystemInitialiseEx(6, GetGameU16_00431d70, ((EpisodeCheckGame *)Game_),
+  SaveSystemInitialiseEx(6, GetGameU16_00431d70, (EpisodeCheckGame *)Game_,
                          0x7e18, 1, (i32)Unk_004dbe60);
   (*(u8 **)&Game_OptionsSave) = SAVE_AT(4);
   (*(u8 **)&g_unk00aca8fc) = SAVE_AT(0x14);
@@ -470,7 +470,7 @@ void InitGameBeforeConfig(void) {
   FUN_005c9620(&WorldInfo[1], -1);
   UnlockCheat(0x35);
   memset((u32 *)&ZeroRTL, 0, 0x2ec);
-  memset(((void *)GameCam), 0, 0x240);
+  memset((void *)GameCam, 0, 0x240);
   InitPartTable(g_unk0093ab10);
   GameAudio_Reset();
   if (g_unk009c5a00 != 0 || g_unk00936e34 != 0) {
@@ -1216,6 +1216,8 @@ i32 g_9c5a04;
 i32 LSW1;
 // GLOBAL: LEGOBATMAN 0x009c5a0c
 i32 g_unk009c5a0c;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 i32 Cheat_PowerUpActive(i32 index);
 GameObject_s *FindNearestBoss(nuvec_s *position, f32 range,
@@ -1883,7 +1885,7 @@ void FUN_00434120() {
   u8 prev = 0;
   i32 i;
   (*(Save4_00434120 *)&TempOptions) = *(Save4_00434120 *)((char *)((EpisodeCheckGame *)Game_) + 4);
-  memset(((EpisodeCheckGame *)Game_), 0, 0x7e18);
+  memset((EpisodeCheckGame *)Game_, 0, 0x7e18);
   *(Save4_00434120 *)((char *)((EpisodeCheckGame *)Game_) + 4) = (*(Save4_00434120 *)&TempOptions);
   AdaptiveDifficultyReset();
   ((char *)((EpisodeCheckGame *)Game_))[1] = 5;
@@ -2749,11 +2751,11 @@ void CheckResetBits() {
     WORLD00435140->objectSys->flags &= ~1;
   }
   if ((((u32)ResetBits) & 0x20) != 0) {
-    GizmoSysClearLevelProgress(((char *)WORLD), WORLD00435140->level->index);
+    GizmoSysClearLevelProgress((char *)WORLD, WORLD00435140->level->index);
   }
   GameAnimSys_ReStoreProgress(WORLD00435140->gameAnimSys,
                               WORLD00435140->level->index);
-  GizmoSysReset(WORLD00435140->gizmoSys, ((char *)WORLD),
+  GizmoSysReset(WORLD00435140->gizmoSys, (char *)WORLD,
                 WORLD00435140->level->index);
   List00430f30ClearFlag(WORLD00435140->list5300);
   g_unk00ac739c = GizmoBlowup_FindType("red_brick", WORLDINFO00435140);
@@ -3014,9 +3016,13 @@ void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed,
   }
 }
 
-extern char *g_unk00ab3960;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 struct JObj;
-extern JObj *g_ab3964;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 struct GameCharacter00436170 {
   char pad0[0xb0];
@@ -3320,16 +3326,16 @@ void Game_KillPart(char *obj, i32 mode) {
     u8 flags = obj[0x216];
     if (flags != 0xff) {
       if (flags & 1) {
-        if (g_unk00ab3960 != 0) {
-          NewBuzz((nupad_s *)**(void ***)(g_unk00ab3960 + 0x112c), 0.2f, 0);
-          NewRumble((nupad_s *)**(void ***)(g_unk00ab3960 + 0x112c), 0.8f, 0);
+        if (((char *)Player[0]) != 0) {
+          NewBuzz((nupad_s *)**(void ***)(((char *)Player[0]) + 0x112c), 0.2f, 0);
+          NewRumble((nupad_s *)**(void ***)(((char *)Player[0]) + 0x112c), 0.8f, 0);
         }
       }
       if (obj[0x216] & 2) {
-        if (((char *)g_ab3964) != 0) {
-          NewBuzz((nupad_s *)**(void ***)(((char *)g_ab3964) + 0x112c), 0.2f,
+        if (((char *)((JObj *)Player[1])) != 0) {
+          NewBuzz((nupad_s *)**(void ***)(((char *)((JObj *)Player[1])) + 0x112c), 0.2f,
                   0);
-          NewRumble((nupad_s *)**(void ***)(((char *)g_ab3964) + 0x112c), 0.8f,
+          NewRumble((nupad_s *)**(void ***)(((char *)((JObj *)Player[1])) + 0x112c), 0.8f,
                     0);
         }
       }
@@ -3369,7 +3375,7 @@ void Areas_OpenAll(i32 flag) {
   ((char *)((EpisodeCheckGame *)Game_))[3] = 1;
   if (((char *)WORLD) != 0 && *(i32 *)(((char *)WORLD) + 0x12c) != 0 &&
       (*(u32 *)(*(char **)(((char *)WORLD) + 0x12c) + 0x64) & 0x1000000) != 0) {
-    Unk_00496420(((char *)WORLD));
+    Unk_00496420((char *)WORLD);
   }
   ReCalculateCompletionPoints();
 }

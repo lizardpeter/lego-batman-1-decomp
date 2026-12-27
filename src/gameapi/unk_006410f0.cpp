@@ -252,6 +252,8 @@ struct Unk641500Player {
   u16 s15b0;
 };
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x00641500

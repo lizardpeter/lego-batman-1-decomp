@@ -374,8 +374,9 @@ i8 g_unk009ce591;
 i8 g_unk009ce592;
 // GLOBAL: LEGOBATMAN 0x009ce593
 i8 g_unk009ce593;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk004fcca0Obj *Player[8];
+extern GameObject_s *Player[8];
 
 struct TorpObj {
   char pad0[0x50];
@@ -521,7 +522,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
   }
 
   for (index = 0; index < 2; ++index) {
-    player = ((TorpObj **)&Player)[index];
+    player = ((TorpObj **)Player)[index];
     if (player == NULL || (player->flags1fc & 0x1000) == 0 ||
         player->dead != 0 || (player->flags1fc & 0x80) == 0 ||
         (player->f130c & 0x20) != 0) {
@@ -534,21 +535,21 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
         &object->packet->pickup_positions[object->packet->count - 1],
         &player->collision_position, &direction);
     if (distance_squared < g_unk00945000 * g_unk00945000) {
-      ((TorpObj **)&Player)[index]
+      ((TorpObj **)Player)[index]
           ->packet
-          ->pickup_positions[((TorpObj **)&Player)[index]->packet->count] =
+          ->pickup_positions[((TorpObj **)Player)[index]->packet->count] =
           object->packet->pickup_positions[object->packet->count - 1];
-      ((TorpObj **)&Player)[index]
-          ->packet->pickup_data[((TorpObj **)&Player)[index]->packet->count] =
+      ((TorpObj **)Player)[index]
+          ->packet->pickup_data[((TorpObj **)Player)[index]->packet->count] =
           object->packet->pickup_data[object->packet->count - 1];
-      ((TorpObj **)&Player)[index]
-          ->packet->pickup_flags[((TorpObj **)&Player)[index]->packet->count] =
+      ((TorpObj **)Player)[index]
+          ->packet->pickup_flags[((TorpObj **)Player)[index]->packet->count] =
           object->packet->pickup_flags[object->packet->count - 1];
-      ++((TorpObj **)&Player)[index]->packet->count;
-      ((TorpObj **)&Player)[index]->packet->pickup_timer = 0.0f;
-      ((TorpObj **)&Player)[index]->packet->pickup_state = 1;
+      ++((TorpObj **)Player)[index]->packet->count;
+      ((TorpObj **)Player)[index]->packet->pickup_timer = 0.0f;
+      ((TorpObj **)Player)[index]->packet->pickup_state = 1;
       --object->packet->count;
-      ((TorpObj **)&Player)[index]->packet->steal_timer = g_unk00944ffc;
+      ((TorpObj **)Player)[index]->packet->steal_timer = g_unk00944ffc;
       return;
     }
   }
@@ -602,7 +603,7 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
           continue;
         }
       } else {
-        if (p == Player[0] || p == Player[1] ||
+        if (p == ((Unk004fcca0Obj **)Player)[0] || p == ((Unk004fcca0Obj **)Player)[1] ||
             (((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0 ||
             !(p->f54->f24[0x144] & 0x20) ||
             (p->f15b0 == g_unk009364c4 && !(p->f1310 & 0x20000000))) {

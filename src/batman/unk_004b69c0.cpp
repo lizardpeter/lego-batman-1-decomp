@@ -283,6 +283,8 @@ struct Unk4b7890Player {
   char pad1148[0x1648 - 0x1148];
 };
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 struct MS_SAVE {

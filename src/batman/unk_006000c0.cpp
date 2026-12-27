@@ -82,6 +82,8 @@ struct IDMPLAYER_s {
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0095f740
 extern i32 GAMEPAD_DUP;

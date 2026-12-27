@@ -82,6 +82,8 @@ struct WMCDATA_s {
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];

@@ -156,8 +156,9 @@ i32 FUN_006338d0(PickV *o) {
 }
 
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00aca574

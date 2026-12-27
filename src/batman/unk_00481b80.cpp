@@ -308,6 +308,8 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
 extern i32 buildit_gizmotype_id;
 extern i32 dig_gizmotype_id;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
 i32 FUN_0073c990(f32 v);

@@ -370,6 +370,7 @@ u32 g_unkab0880;
 extern i32 BonusWinFlag;
 // GLOBAL: LEGOBATMAN 0x00960314
 extern i32 BonusWinner;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab0854
@@ -481,7 +482,9 @@ struct CoinObjView {
   CoinMultPacket *packet;
 };
 struct CHEAT_s;
-extern CoinPlayerView *g_unkab3960[2];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 extern f32 DoubleScoreTime;
 extern f32 g_unk00acd9c4[2];
 extern f32 STATSPOSY;
@@ -530,9 +533,9 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
     player_index = ((CoinObjView *)object)->player_index;
   } else {
     player0_active =
-        g_unkab3960[0] != 0 && (g_unkab3960[0]->flags_1fc & 0x80) != 0;
+        ((CoinPlayerView **)Player)[0] != 0 && (((CoinPlayerView **)Player)[0]->flags_1fc & 0x80) != 0;
     player1_active =
-        g_unkab3960[1] != 0 && (g_unkab3960[1]->flags_1fc & 0x80) != 0;
+        ((CoinPlayerView **)Player)[1] != 0 && (((CoinPlayerView **)Player)[1]->flags_1fc & 0x80) != 0;
     if (player0_active && player1_active) {
       player_index = qrand() / 32768;
     } else if (player0_active) {

@@ -154,6 +154,8 @@ struct Byte71View {
   char v;
 };
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 struct Unk005cab70Table {

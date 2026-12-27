@@ -376,6 +376,8 @@ struct Unk0062c240Player {
 };
 extern i32 g_unk009604c8;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0062c240
@@ -793,7 +795,9 @@ struct Unk62c8e0Rgb {
 f32 ForceGlowTime = 0.1f;
 f32 ForceGlowHoldDuration = 0.1f;
 extern i32 MiniCutCam;
-extern char *g_unk00ab3960[];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 extern ADDGAMEMSG AddGameMsg_Default;
 extern f32 AreaPickupScale;
 struct WORLDINFO_s;
@@ -885,8 +889,8 @@ void FUN_0062c8e0(char *arg) {
           m->fF4 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].r;
           m->fF5 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].g;
           m->fF6 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].b;
-          if (g_unk00ab3960[0] != 0 && (g_unk00ab3960[0][0x1fc] & 0x80) &&
-              g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
+          if (((char **)Player)[0] != 0 && (((char **)Player)[0][0x1fc] & 0x80) &&
+              ((char **)Player)[1] != 0 && (((char **)Player)[1][0x1fc] & 0x80)) {
             m->f100 |= o->f24c ? 1 : 4;
           }
         }
@@ -908,8 +912,8 @@ void FUN_0062c8e0(char *arg) {
           msg.scale = 2.5f;
           msg.flags = 0x87;
           msg.b4f = 4;
-          if (g_unk00ab3960[0] != 0 && (g_unk00ab3960[0][0x1fc] & 0x80) &&
-              g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
+          if (((char **)Player)[0] != 0 && (((char **)Player)[0][0x1fc] & 0x80) &&
+              ((char **)Player)[1] != 0 && (((char **)Player)[1][0x1fc] & 0x80)) {
             msg.b4f = (o->f24c ? 2 : 8) | 4;
           }
           msg.red = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].r;
@@ -938,8 +942,8 @@ void FUN_0062c8e0(char *arg) {
               0, 0.0f, 0xff, 0xbf, 0, 0x10c7, 0.0f);
           if (m != 0) {
             m->fn110 = (void (*)(void *))FUN_005d4220;
-            if (g_unk00ab3960[0] != 0 && (g_unk00ab3960[0][0x1fc] & 0x80) &&
-                g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
+            if (((char **)Player)[0] != 0 && (((char **)Player)[0][0x1fc] & 0x80) &&
+                ((char **)Player)[1] != 0 && (((char **)Player)[1][0x1fc] & 0x80)) {
               m->f100 |= o->f24c ? 1 : 4;
             }
             m->fF4 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].r;

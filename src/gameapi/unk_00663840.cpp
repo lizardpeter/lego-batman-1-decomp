@@ -479,6 +479,7 @@ f32 g_unk00ad2278[2];
 // GLOBAL: LEGOBATMAN 0x00ad2280
 i32 g_unk00ad2280;
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 struct GameObject_s;

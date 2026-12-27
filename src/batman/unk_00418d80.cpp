@@ -69,6 +69,7 @@ struct Unk00419830Player {
 };
 
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00936168
@@ -119,7 +120,7 @@ static void Unk418ef0(u8 *obj, Unk418efVec *out, i32 arg) {
   k = 0.0f;
   world = (u8 *)WorldInfo_CurrentlyActive();
   if ((U418_RAW(u8, obj, 0x257) != 0 || U418_RAW(i8, obj, 0x9db) == 0x2b) &&
-      !(U418_RAW(u32, U418_RAW(u8 *, ((u8 *)WORLD), 0x12c), 0x64) & 0x40000)) {
+      !(U418_RAW(u32, U418_RAW(u8 *, (u8 *)WORLD, 0x12c), 0x64) & 0x40000)) {
     if (U418_RAW(u8, obj, 0x257) != 0) {
       *out = U418_RAW(Unk418efVec, obj, 0x5c);
     } else if ((U418_RAW(u32, U418_RAW(u8 *, U418_RAW(u8 *, obj, 0x54), 0x24),
@@ -357,6 +358,8 @@ struct Unk4198e0Player {
   char pad0[0x1fc];
   u8 f1fc;
 };
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i32 LookAtBoth;
 i32 g_unk009c5830;
@@ -875,8 +878,6 @@ extern f32 MainRenderTime;
 // GLOBAL: LEGOBATMAN 0x00a97d4c
 extern f32 g_unk00a97d4c;
 struct GameObject_s;
-// GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *player;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;

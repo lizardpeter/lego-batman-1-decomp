@@ -708,7 +708,7 @@ i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
             [(*(ShopListItem **)(shop + 0xc80))[*(i32 *)(shop + 0x1344)].id]
                 .id,
         6.0f, 2.0f);
-    Hint_SetHint(((Unk5d51e0Hint *)g_unk00ac6f24), 1, 1);
+    Hint_SetHint((Unk5d51e0Hint *)g_unk00ac6f24, 1, 1);
   }
   if (charge != 0) {
     PlaySfx("Shop_BuyCheat", 0);
@@ -1197,9 +1197,13 @@ extern i32 g_unk00ab08f8;
 extern VuVec g_unk00acb6f0[2];
 // GLOBAL: LEGOBATMAN 0x00943dd0
 u32 g_unk00943dd0[3];
-extern char *Player;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 struct JObj;
-extern JObj *g_ab3964;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 static i32 g_unk009ccc94[3] = {0}, g_unk009ccc3c[3] = {0};
 static i32 g_unk009ccc34 = 0, g_unk009ccd10 = 0, g_unk009ccc0c = 0,
            g_unk009ccc24 = 0, g_unk009ccc8c = 0;
@@ -1282,11 +1286,11 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
       return 0;
     }
     g_unk00acb6c0 = (Hub_CheckPlayerFlag((WORLDINFO_s *)world) != 0) + 1;
-    p = Player ? Player + 0x5c : (char *)g_unk00943dd0;
+    p = ((char *)Player[0]) ? ((char *)Player[0]) + 0x5c : (char *)g_unk00943dd0;
     ((u32 *)&g_unk00acb6f0[0])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[0])[1] = ((u32 *)p)[1];
     ((u32 *)&g_unk00acb6f0[0])[2] = ((u32 *)p)[2];
-    p = ((char *)g_ab3964) ? ((char *)g_ab3964) + 0x5c : (char *)g_unk00943dd0;
+    p = ((char *)((JObj *)Player[1])) ? ((char *)((JObj *)Player[1])) + 0x5c : (char *)g_unk00943dd0;
     ((u32 *)&g_unk00acb6f0[1])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[1])[1] = ((u32 *)p)[1];
     ((u32 *)&g_unk00acb6f0[1])[2] = ((u32 *)p)[2];
@@ -1317,7 +1321,7 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     if (world != 0 && *(char **)(world + 0x53c4) != 0) {
       char *saved = *(char **)(world + 0x53c4);
       *(f32 *)(saved + 0x7be4) = *(f32 *)(((char *)Game_) + 0x7be4);
-      if (memcmp(saved, ((char *)Game_), 0x7e18) != 0) {
+      if (memcmp(saved, (char *)Game_, 0x7e18) != 0) {
         g_unk009c96e4 = 1;
       }
       FUN_0061d8d0(idx);

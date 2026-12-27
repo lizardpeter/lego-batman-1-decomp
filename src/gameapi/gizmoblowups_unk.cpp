@@ -926,6 +926,7 @@ typedef struct BLOWUPHITOBJ_s {
   f32 f1544; // 0x1544
 } BLOWUPHITOBJ;
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ac738c
@@ -1375,6 +1376,7 @@ GIZMOBLOWUPTYPE_s *g_unk00ac739c;
 GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
 // GLOBAL: LEGOBATMAN 0x00960e1c
 extern i32 g_unk00960e1c;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

@@ -348,8 +348,12 @@ struct AiSelectWorld {
 };
 #define AI_SELECT_WORLD ((AiSelectWorld *)WORLD)
 extern f32 FRAMETIME;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i16 id_DRAGBOMBGROUND;
 extern i16 id_DRAGBOMBAIR;
@@ -786,7 +790,6 @@ struct Ai445230Obj {
 };
 extern struct Unk449f70Obj *g_unk00ab364c;
 extern i32 HIGHGAMEOBJECT;
-extern GameObject_s *Player[8];
 extern i32 FreePlay;
 extern i32 g_unk00936e34;
 extern i32 party_cant_be_under_cover;
@@ -1796,7 +1799,6 @@ extern "C" i32 LevelCharacterGlobalID(u8 index) {
 }
 
 struct GameObject_s;
-extern GameObject_s *Player[8];
 
 struct UnkPlayerSlotView {
   u8 pad0[0x1416];
@@ -4423,10 +4425,6 @@ struct GetNamedAISys_s {
   GetNamedAICreature_s *creatures; // 0x224
 };
 
-// GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *player;
-// GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
 
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
@@ -9972,7 +9970,6 @@ f32 Condition_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x00450a50
 f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,

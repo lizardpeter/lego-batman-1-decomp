@@ -1079,6 +1079,8 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *CREDITS_LDATA;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00a97ba8
 extern i32 readpads_always;
@@ -1224,7 +1226,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     previous_item = menu->selected_item;
     previous_column = menu->selected_item_column;
     result = FUN_006bfaf0(held, pressed, alternate_held, alternate_pressed,
-                          FRAMETIME, ((u32)g_unk0095f778), ((u32)g_unk0095f77c),
+                          FRAMETIME, (u32)g_unk0095f778, (u32)g_unk0095f77c,
                           GAMEPAD_START, GAMEPAD_SELECT);
     if (MenuSFX == -1 && menu->selected_item != -1 &&
         menu->selected_item_column != -1 && previous_item != -1 &&
@@ -1411,7 +1413,7 @@ void FUN_004b3d60(MENU *menu) {
                     ((Unk004b2d90Opts *)Game_OptionsSave)->flag != 0
                 ? g_unk00941080
                 : g_unk0094107c;
-    SmartTextEx(((char *)g_txt_GEN_PCPRESSSTARTFE), 0.0f, y, 1.0f,
+    SmartTextEx((char *)g_txt_GEN_PCPRESSSTARTFE, 0.0f, y, 1.0f,
                 MenuTextScale, MenuTextScale, MenuTextScale, 0, 255, 255, 255,
                 1.7f, 1, 0, 0, (i32)((f32)MenuA * g_unk009cadec));
   }
@@ -1579,7 +1581,7 @@ void MenuDrawPauseRestart(MENU *menu) {
   if (MenuStopDraw == 0) {
     SmartTextEx(TTab[g_unk009cd874], PauseMenus_X,
                 (f32)(menu->draw_y - MENUDY * 1.5), 1.0f, MenuTextScale,
-                MenuTextScale, MenuTextScale, ((u32)PauseMenus_Align),
+                MenuTextScale, MenuTextScale, (u32)PauseMenus_Align,
                 g_unk00941058, g_unk00941059, g_unk009cae40,
                 1.7f, 1, 0, 0, MenuA);
   }
@@ -1853,7 +1855,7 @@ void FUN_004b4a70(MENU *menu) {
     if (world != 0 && *(char **)(world + 0x53c4) != 0) {
       char *saved = *(char **)(world + 0x53c4);
       *(f32 *)(saved + 0x7be4) = *(f32 *)(((char *)Game_) + 0x7be4);
-      if (memcmp(saved, ((char *)Game_), 0x7e18) != 0) {
+      if (memcmp(saved, (char *)Game_, 0x7e18) != 0) {
         ReCalculateCompletionPoints();
         goto save;
       }
@@ -2009,7 +2011,7 @@ void FUN_004b54b0(MENU *menu) {
   if (MenuStopDraw == 0) {
     SmartTextEx(TTab[g_unk009cd9a4], PauseMenus_X,
                 (f32)(menu->draw_y - MENUDY * 1.5), 1.0f, MenuTextScale,
-                MenuTextScale, MenuTextScale, ((u32)PauseMenus_Align),
+                MenuTextScale, MenuTextScale, (u32)PauseMenus_Align,
                 g_unk00941058, g_unk00941059, g_unk009cae40,
                 1.7f, 1, 0, 0, MenuA);
     if (menu->selected_item == menu->first_row) {

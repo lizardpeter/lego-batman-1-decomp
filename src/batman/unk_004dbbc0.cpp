@@ -389,6 +389,8 @@ extern GAMECAMERA_s *GameCam;
 extern i32 g_unk00ab0854;
 extern i32 g_unk00ab086c;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i32 FreePlay;
 extern i32 g_unk00ab090c;
@@ -1955,6 +1957,7 @@ extern i32 g_unk00acb83c;
 struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
@@ -2051,7 +2054,7 @@ void DrawPanel(void) {
       GamePad_InputAllowed(0, 1) != 0 &&
       (LEVEL == NULL || (LEVEL->flags & 0xe0) == 0) && FUN_006c1050() == 0) {
     removed_controller = GamePad[0].bound_pad->port;
-    NuSPrintf(first_text, ((char *)g_txt_PC_CONTROLLERREMOVED),
+    NuSPrintf(first_text, (char *)g_txt_PC_CONTROLLERREMOVED,
               removed_controller + 1, removed_controller + 1);
     SmartTextEx(first_text, 0.0f, 0.5f, 1.0f, 0.4f, 0.4f, 0.4f, 0, 63, 127, 255,
                 1.5f, 4, NULL, 0, (u8)((alpha + 0.75) * 128.0));
@@ -2060,7 +2063,7 @@ void DrawPanel(void) {
       GamePad_InputAllowed(1, 1) != 0 &&
       (LEVEL == NULL || (LEVEL->flags & 0xe0) == 0) && FUN_006c1050() == 0) {
     removed_controller = GamePad[1].bound_pad->port;
-    NuSPrintf(second_text, ((char *)g_txt_PC_CONTROLLERREMOVED),
+    NuSPrintf(second_text, (char *)g_txt_PC_CONTROLLERREMOVED,
               removed_controller + 1, removed_controller + 1);
     SmartTextEx(second_text, 0.0f, -0.5f, 1.0f, 0.4f, 0.4f, 0.4f, 0, 0, 255, 0,
                 1.5f, 4, NULL, 0, (u8)((0.75 - alpha) * 128.0));
@@ -2069,7 +2072,7 @@ void DrawPanel(void) {
     if (LEVEL == ((Unk004e0d90Level *)STATUS_LDATA) ||
         (LEVEL->flags & 0x400) != 0) {
       if (LEVEL->draw_panel != NULL) {
-        LEVEL->draw_panel(((WorldView04de700 *)WORLD));
+        LEVEL->draw_panel((WorldView04de700 *)WORLD);
       }
       if (GAMEDEMO != 0) {
         FUN_004ab2f0();
@@ -2295,7 +2298,7 @@ void DrawPanel(void) {
       }
       DebrisDraw(paused, 4);
       if (removed_controller == -1 && LEVEL->draw_panel != NULL) {
-        LEVEL->draw_panel(((WorldView04de700 *)WORLD));
+        LEVEL->draw_panel((WorldView04de700 *)WORLD);
       }
       GizmoSysPanelDraw(
           *(GIZMOSYS_s **)((char *)((WorldView04de700 *)WORLD) + 0x2b0c),

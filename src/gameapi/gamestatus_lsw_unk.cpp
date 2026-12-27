@@ -704,6 +704,8 @@ extern LEVELDATA_s *NewLData;
 struct LEVELDATA_s;
 extern LEVELDATA_s *STATUS_LDATA;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct EPISODESAVE_s;
 extern EPISODESAVE_s *EpisodeSave;
@@ -915,7 +917,7 @@ void FUN_0064d2c0(void *world) {
           }
           if (((StatusEpisodeSave64d2c0 *)EpisodeSave)[episode].complete == 0) {
             ((StatusEpisodeSave64d2c0 *)EpisodeSave)[episode].complete = 1;
-            AddToCompletionPoints(((u32)g_unk00ab08d4));
+            AddToCompletionPoints((u32)g_unk00ab08d4);
             if (EpisodeGoldBrickForSuperStory != 0 && g_unk00a95858 != 0) {
               gold = Unk_AddBrickEntry((char *)p, *g_unk00a95858);
             }
@@ -971,7 +973,7 @@ void FUN_0064d2c0(void *world) {
           STATUS_SAVE[area].best_time > p->elapsed_time) {
         if (STATUS_WORLD->area->trial_time > 0 &&
             STATUS_SAVE[area].best_time >= STATUS_WORLD->area->trial_time) {
-          AddToCompletionPoints(((u32)g_unk00ab08dc));
+          AddToCompletionPoints((u32)g_unk00ab08dc);
           if (g_unk00ab0928 != 0 && g_unk00a95848 != 0) {
             gold = Unk_AddBrickEntry((char *)p, *g_unk00a95848);
           }
@@ -982,7 +984,7 @@ void FUN_0064d2c0(void *world) {
       if (p->flags.super_bonus) {
         if (STATUS_SAVE != 0 && STATUS_SAVE[p->area_id].area_complete == 0) {
           STATUS_SAVE[p->area_id].area_complete = 1;
-          AddToCompletionPoints(((u32)g_unk00ab08d8));
+          AddToCompletionPoints((u32)g_unk00ab08d8);
           p->newly_completed = 1;
           if (EpisodeGoldBrickForSuperBonus != 0 && g_unk00a95838 != 0) {
             gold = Unk_AddBrickEntry((char *)p, *g_unk00a95838);
@@ -1025,7 +1027,7 @@ void FUN_0064d2c0(void *world) {
                 ->completed[((StatusMissionSys64d2c0 *)((u8 *)MissionSys))
                                 ->active->index] = 1;
           }
-          AddToCompletionPoints(((u32)g_unk00ab08f4));
+          AddToCompletionPoints((u32)g_unk00ab08f4);
           if (g_unk00ab092c != 0 && g_unk00a95844 != 0) {
             gold = Unk_AddBrickEntry((char *)p, *g_unk00a95844);
           }
@@ -1071,7 +1073,7 @@ void FUN_0064d2c0(void *world) {
       p->reward_score = p->original_score;
       if (p->challenge_state == 2) {
         if ((STATUS_SAVE[p->area_id].flags & 2) == 0) {
-          AddToCompletionPoints(((u32)g_unk00ab08e4));
+          AddToCompletionPoints((u32)g_unk00ab08e4);
           if (g_unk00ab0924 != 0 && g_unk00a95868 != 0) {
             gold = Unk_AddBrickEntry((char *)p, *g_unk00a95868);
           }
@@ -1170,7 +1172,7 @@ void FUN_0064d2c0(void *world) {
         STATUS_SAVE[area].area_complete == 0 && (p->area->flags & 0x26) == 0) {
       p->newly_completed = 1;
       STATUS_SAVE[area].area_complete = 1;
-      AddToCompletionPoints(((u32)g_unk00ab08e0));
+      AddToCompletionPoints((u32)g_unk00ab08e0);
       if (g_unk00ab0910 != 0 && !p->flags.bonus &&
           (p->area->flags & 0x800) == 0 && g_unk00a95838 != 0) {
         gold = Unk_AddBrickEntry((char *)p, *g_unk00a95838);
@@ -1205,7 +1207,7 @@ void FUN_0064d2c0(void *world) {
     }
     if (p->area != 0 && p->area->cheat != -1 &&
         (STATUS_SAVE[area].flags & 1) == 0 && g_unkaca420 != 0) {
-      AddToCompletionPoints(((u32)g_unk00ab08f0));
+      AddToCompletionPoints((u32)g_unk00ab08f0);
       STATUS_SAVE[area].flags |= 1;
       Unk_PushPair((char *)p, 0x12, 0);
     }
@@ -1228,7 +1230,7 @@ void FUN_0064d2c0(void *world) {
             STATUS_SAVE[area].true_hero[1] = 1;
             STATUS_SAVE[area].true_hero[0] = 1;
           }
-          AddToCompletionPoints(((u32)g_unk00ab08ec));
+          AddToCompletionPoints((u32)g_unk00ab08ec);
           if (g_unk00ab0918 != 0) {
             if ((p->area->flags & 0x8000) != 0) {
               if (g_unk00a95860 != 0) {
@@ -1266,7 +1268,7 @@ void FUN_0064d2c0(void *world) {
           ++*g_unk00ad115c;
           FUN_005fcbd0(*g_unk00ad115c);
         }
-        AddToCompletionPoints(((u32)g_unk00ab08e8));
+        AddToCompletionPoints((u32)g_unk00ab08e8);
         if (g_unk00ab0914 != 0 && g_unk00a95840 != 0) {
           gold2 = Unk_AddBrickEntry((char *)p, *g_unk00a95840);
         }
@@ -1702,7 +1704,7 @@ int FUN_0064f380(u8 *p) {
             if ((*fl & 2) == 0) {
               g_unk00ad1260[n++] = (i16)id;
               if (*fl & 4)
-                AddToCompletionPoints(((u32)g_unk00ab08d0));
+                AddToCompletionPoints((u32)g_unk00ab08d0);
             }
           }
         }
@@ -2292,7 +2294,7 @@ void InitChallenge(i32 area);
 void FUN_00650410(i32 choice) {
   RememberPlayerIDs(1, g_unk00ad18a8.f_ac, g_unk00ad18a8.f_ae);
   if (g_unk00ad18a8.f_8 != 0 &&
-      ((i32(*)(void *, void *, i32))g_unk00ad18a8.f_8)(((StatusWorld64 *)WORLD),
+      ((i32(*)(void *, void *, i32))g_unk00ad18a8.f_8)((StatusWorld64 *)WORLD,
                                                    &(*(StatusPacket64d2c0 *)&g_unk00ad18a8), choice)) {
     return;
   }

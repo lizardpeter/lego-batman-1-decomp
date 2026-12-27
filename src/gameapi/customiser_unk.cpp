@@ -264,12 +264,14 @@ struct PlayerView00610300 {
   char pad1fd[0x15b0 - 0x1fd];
   i16 id;
 };
-extern PlayerView00610300 *Player[8];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0060fe90
 i32 Customiser_BothPlayersActive(void) {
-  return Player[0] != NULL && (Player[0]->flags_1fc & 0x80) != 0 &&
-         Player[1] != NULL && (Player[1]->flags_1fc & 0x80) != 0;
+  return ((PlayerView00610300 **)Player)[0] != NULL && (((PlayerView00610300 **)Player)[0]->flags_1fc & 0x80) != 0 &&
+         ((PlayerView00610300 **)Player)[1] != NULL && (((PlayerView00610300 **)Player)[1]->flags_1fc & 0x80) != 0;
 }
 
 i32 g_unk00963504 = -1;
@@ -465,10 +467,10 @@ char *Unk_006102d0(i32 i) {
 // FUNCTION: LEGOBATMAN 0x00610300
 i32 Customiser_GetSlotState_00610300(i32 i) {
   if (g_customiserInternal.mode[i] == 2) {
-    PlayerView00610300 *p = Player[0];
+    PlayerView00610300 *p = ((PlayerView00610300 **)Player)[0];
     CustomiserData *c = g_customiserInternal.data;
     if (p == NULL || p->id != c->ids[i]) {
-      if (Player[1] == NULL || Player[1]->id != c->ids[i]) {
+      if (((PlayerView00610300 **)Player)[1] == NULL || ((PlayerView00610300 **)Player)[1]->id != c->ids[i]) {
         g_customiserInternal.mode[i] = 0;
       }
     }
@@ -1434,8 +1436,8 @@ void FUN_006118e0(World006118e0 *world) {
     ResetAnimPacket((ANIMPACKET_s *)CUST006118E0->anim[i], -1);
     CUST006118E0->f_b8c[i] = 0.0f;
     CUST006118E0->flag_b88[i] = 2;
-    if (Player[0]->id != CUST006118E0->ids[i] &&
-        Player[1]->id != CUST006118E0->ids[i]) {
+    if (((PlayerView00610300 **)Player)[0]->id != CUST006118E0->ids[i] &&
+        ((PlayerView00610300 **)Player)[1]->id != CUST006118E0->ids[i]) {
       g_customiserInternal.f2c[i] = 0;
       g_customiserInternal.mode[i] = 0;
     }
@@ -2205,9 +2207,9 @@ i32 FUN_00612dd0(void) {
     return 0;
   for (i32 i = 0; i < 2; i++) {
     if (g_customiserInternal.mode[i] == 2) {
-      if ((Player[0] == NULL ||
+      if ((((PlayerView00610300 **)Player)[0] == NULL ||
            PL00612DD0(0)->id != g_customiserInternal.data->ids[i]) &&
-          (Player[1] == NULL ||
+          (((PlayerView00610300 **)Player)[1] == NULL ||
            PL00612DD0(1)->id != g_customiserInternal.data->ids[i]))
         g_customiserInternal.mode[i] = 0;
     }
@@ -2239,25 +2241,25 @@ i32 FUN_00612dd0(void) {
     }
   }
   if (g_customiserInternal.mode[0] == 2) {
-    if ((Player[0] == NULL ||
+    if ((((PlayerView00610300 **)Player)[0] == NULL ||
          PL00612DD0(0)->id != g_customiserInternal.data->ids[0]) &&
-        (Player[1] == NULL ||
+        (((PlayerView00610300 **)Player)[1] == NULL ||
          PL00612DD0(1)->id != g_customiserInternal.data->ids[0]))
       g_customiserInternal.mode[0] = 0;
   }
   if (g_customiserInternal.mode[0] == 2)
     g_customiserInternal.fc8[0] = res[0];
   if (g_customiserInternal.mode[1] == 2) {
-    if ((Player[0] == NULL ||
+    if ((((PlayerView00610300 **)Player)[0] == NULL ||
          PL00612DD0(0)->id != g_customiserInternal.data->ids[1]) &&
-        (Player[1] == NULL ||
+        (((PlayerView00610300 **)Player)[1] == NULL ||
          PL00612DD0(1)->id != g_customiserInternal.data->ids[1]))
       g_customiserInternal.mode[1] = 0;
   }
   if (g_customiserInternal.mode[1] == 2)
     g_customiserInternal.fc8[1] = res[1];
-  if (Player[0] != NULL && (PL00612DD0(0)->f1fc & 0x80) != 0 &&
-      Player[1] != NULL && (PL00612DD0(1)->f1fc & 0x80) != 0) {
+  if (((PlayerView00610300 **)Player)[0] != NULL && (PL00612DD0(0)->f1fc & 0x80) != 0 &&
+      ((PlayerView00610300 **)Player)[1] != NULL && (PL00612DD0(1)->f1fc & 0x80) != 0) {
     if (res[0] != 0 && res[1] != 0)
       return 1;
   } else if (res[0] != 0 || res[1] != 0) {
@@ -2748,7 +2750,7 @@ struct Player00614400 {
 void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode);
 
 static __forceinline i32 Unk_PlayerActive00614400(i32 i) {
-  Player00614400 **players = (Player00614400 **)Player;
+  Player00614400 **players = (Player00614400 **)((PlayerView00610300 **)Player);
   return players[i] != NULL && players[i]->active;
 }
 

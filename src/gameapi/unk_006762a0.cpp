@@ -14,6 +14,7 @@ void Unk_InlineUser_006762a0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "gameobject_unk.h"
 #include <stddef.h>
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

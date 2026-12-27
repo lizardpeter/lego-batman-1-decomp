@@ -575,6 +575,8 @@ i32 g_unk00ad10b0; // bashing allowed
 i32 g_unk00ad10b4; // jumping allowed
 // GLOBAL: LEGOBATMAN 0x00ad10bc
 i32 g_unk00ad10bc;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 void Hint_SetComplete(i32 id);

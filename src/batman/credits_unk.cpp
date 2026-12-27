@@ -300,6 +300,8 @@ extern EXTRAMODEL_s *g_unk009363ac;
 struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability, i32 *index);
 i32 FUN_006204d0(u32 mask, u8 *list, i32 flag);
@@ -1806,15 +1808,15 @@ void FUN_004a9b20() {
     APIDumpCharacterModels(0);
     IconScenes_Dump();
     CharScenes_AreaDump();
-    if (((void *)big_icon_scene)) {
+    if ((void *)big_icon_scene) {
       NuGScnRemove((Unk007325c0Obj *)((void *)big_icon_scene));
     }
     (*(void **)&big_icon_scene) = 0;
-    if (((void *)area_scene)) {
+    if ((void *)area_scene) {
       NuGScnRemove((Unk007325c0Obj *)((void *)area_scene));
     }
     (*(void **)&area_scene) = (nugscn_s *)(0);
-    if (((void *)vehicle_scene)) {
+    if ((void *)vehicle_scene) {
       NuGScnRemove((Unk007325c0Obj *)((void *)vehicle_scene));
     }
     (*(void **)&vehicle_scene) = 0;
@@ -3885,7 +3887,7 @@ void FUN_004abda0(void) {
     } while ((i32)p < (i32)&g_unk00ab3660[8]);
   }
   ResetTimer((TIMER_s *)&g_unk00a96040, 0.0f);
-  memcpy(g_unk009c59e0, ((char *)Game_), 0x7e18);
+  memcpy(g_unk009c59e0, (char *)Game_, 0x7e18);
   NewAreaMusicChanges();
   g_unk009cb090 = 0.0f;
   ClearTakeOverObjectSys();
@@ -4415,10 +4417,10 @@ void FUN_004ac000(void) {
         music_man.PlayTrack(1);
       }
     } else if (!((((void *)TITLES_LDATA) != 0 &&
-                  (g_unk00aca8c4 == LEV(((void *)TITLES_LDATA))->index ||
+                  (g_unk00aca8c4 == LEV((void *)TITLES_LDATA)->index ||
                    (void *)((i32)NewLData) == ((void *)TITLES_LDATA))) ||
                  (((void *)CREDITS_LDATA) != 0 &&
-                  g_unk00aca8c4 == LEV(((void *)CREDITS_LDATA))->index))) {
+                  g_unk00aca8c4 == LEV((void *)CREDITS_LDATA)->index))) {
       FUN_005a0960((Unk5a08a0Obj *)((void *)TITLES_LDATA), 0,
                    (Unk5a0960Flag *)(((char *)Game_) + 4), 1);
     }
@@ -4668,7 +4670,7 @@ void FUN_004ac000(void) {
       }
     }
     if (!(((void *)CREDITS_LDATA) != 0 &&
-          g_unk00aca8c4 == LEV(((void *)CREDITS_LDATA))->index) &&
+          g_unk00aca8c4 == LEV((void *)CREDITS_LDATA)->index) &&
         draw_fade != 0) {
       if (g_unk009ca298 < g_unk009ca150) {
         if (!(g_unk009ca298 < 0.1f)) {

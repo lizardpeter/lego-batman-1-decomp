@@ -301,6 +301,7 @@ void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
   }
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -997,7 +998,7 @@ i32 FUN_0064b500(GameObject_s *object, nuvec_s *position) {
   object->v80 = *position;
   object->upper_position.y += object->height;
   object->lower_position.y -= object->height;
-  if (FUN_0064b1f0((char *)object, ((void *)WORLD), 0) != 0) {
+  if (FUN_0064b1f0((char *)object, (void *)WORLD, 0) != 0) {
     object->position.x = object->v80.x;
     object->position.z = object->v80.z;
     if ((object->p54->p24->flags13c & 0x80000) != 0 ||
@@ -1074,7 +1075,7 @@ void FUN_0064b630(char *o, i32 jump) {
     if (!(*(u8 *)(o + 0x1fc) & 0x80) &&
         !((Flags1414_64b630 *)(o + 0x1414))->attach_ropes)
       return;
-    if (FUN_0064b1f0(o, ((void *)WORLD), 1) == 0)
+    if (FUN_0064b1f0(o, (void *)WORLD, 1) == 0)
       return;
     *(f32 *)(o + 0x954) = 0.0f;
     *(u8 *)(o + 0x9da) = 0;
@@ -1104,7 +1105,7 @@ void FUN_0064b630(char *o, i32 jump) {
       TIGHTROPE *rope = *(TIGHTROPE **)(o + 0x9bc);
       *(f32 *)(o + 0x98c) = FRAMETIME + *(f32 *)(o + 0x98c);
       if (*(f32 *)(o + 0x6c) <= 0.0f) {
-        if (FUN_0064b1f0(o, ((void *)WORLD), 0) != 0) {
+        if (FUN_0064b1f0(o, (void *)WORLD, 0) != 0) {
           TightRope_PlaySfx((SfxObj_s *)o);
         } else if (*(u8 *)(o + 0x24d) != 0) {
           TightRope_Release((GameObject_s *)o);

@@ -450,6 +450,8 @@ struct ShadowObjView {
 };
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct Unk63f480Player {
   char pad0[0x1fc];
@@ -2013,6 +2015,8 @@ i16 g_unk0096197c = -1;
 i16 LEGOACT_SUPERCARRY_IDLE = -1;
 struct Slot00ad1080;
 Slot00ad1080 *Unk_00642ac0(void *p);
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
 

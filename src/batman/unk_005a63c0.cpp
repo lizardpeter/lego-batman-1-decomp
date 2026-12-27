@@ -463,11 +463,13 @@ struct Unk5a73d0World {
   i32 count;
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk5a73d0Player *Player;
+extern GameObject_s *Player[8];
 struct JObj;
-// GLOBAL: LEGOBATMAN 0x00ab3964
-extern JObj *g_ab3964;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 f32 NuFmod(f32 a, f32 b);
 
@@ -613,8 +615,8 @@ void Technos_Draw(Unk5a73d0World *world, void *, f32) {
       }
     }
     if (ent->fc0 > 0.0f) {
-      if (Unk5a73d0_Wants(Player, ent) ||
-          Unk5a73d0_Wants(((Unk5a73d0Player *)g_ab3964), ent)) {
+      if (Unk5a73d0_Wants(((Unk5a73d0Player *)Player[0]), ent) ||
+          Unk5a73d0_Wants(((Unk5a73d0Player *)((JObj *)Player[1])), ent)) {
         FloorTarget_Draw((WORLDINFO_s *)world, &ent->p5c, ent->s7e, ent->s80,
                          ent->fc0, 1.0f, -1, -1);
       }

@@ -325,7 +325,9 @@ extern "C" void *memset(void *dst, int c, unsigned int n);
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 struct Unk42de40;
-extern Unk42de40 *Player[8];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 #define PLAYER(i) (((Unk42d220Obj **)Player)[i])
 // GLOBAL: LEGOBATMAN 0x00ab3658
 extern Unk42d220Progress PlayerProgress[];
@@ -371,7 +373,7 @@ void RememberPlayerIDs(i32 a, i32 b, i32 c);
 void Players_Init() {
   i16 *list;
   i32 index;
-  memset(Player, 0, sizeof(Player));
+  memset((Unk42de40 **)Player, 0, sizeof(Player));
   if (netclient != 0) {
     return;
   }
@@ -661,7 +663,9 @@ struct Unk42de40 {
   unsigned char type;
 };
 extern f32 FRAMETIME;
-extern JObj *g_ab3964;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 struct JObj;
 
 struct Unk42ddb0Fl {
@@ -721,9 +725,9 @@ void DropInOutCode(Unk42de40 *o) {
     o->timer = o->timer + FRAMETIME;
     if (o->timer >= o->limit) {
       if (o->type == 0x24) {
-        Unk42de40 *p = Player[0];
+        Unk42de40 *p = ((Unk42de40 **)Player)[0];
         if (o == p)
-          p = ((Unk42de40 *)g_ab3964);
+          p = ((Unk42de40 *)((JObj *)Player[1]));
         o->pos = p->pos;
       }
       o->type = 0xff;
@@ -777,10 +781,10 @@ struct Unk42def0C {
 // FUNCTION: LEGOBATMAN 0x0042dfc0
 i32 GetNumLocalPlayers(void) {
   i32 count = 0;
-  if (Player[0] != 0 && (((Unk42def0A *)Player[0])->f1fc & 0x80)) {
+  if (((Unk42de40 **)Player)[0] != 0 && (((Unk42def0A *)((Unk42de40 **)Player)[0])->f1fc & 0x80)) {
     count = 1;
   }
-  if (Player[1] != 0 && (((Unk42def0A *)Player[1])->f1fc & 0x80)) {
+  if (((Unk42de40 **)Player)[1] != 0 && (((Unk42def0A *)((Unk42de40 **)Player)[1])->f1fc & 0x80)) {
     count++;
   }
   return count < 0 ? 0 : count;
@@ -788,12 +792,12 @@ i32 GetNumLocalPlayers(void) {
 
 // FUNCTION: LEGOBATMAN 0x0042def0
 void FUN_0042def0() {
-  Unk42de40 **a = Player;
+  Unk42de40 **a = ((Unk42de40 **)Player);
   for (i32 ii = 0; ii < 2; ii++) {
-    Unk42de40 **i = &Player[ii];
+    Unk42de40 **i = &((Unk42de40 **)Player)[ii];
     if (*i != 0 && !(((Unk42def0A *)*i)->f1fc & 0x1000)) {
       for (i32 jj = 2; jj < 8; jj++) {
-        Unk42de40 *o = Player[jj];
+        Unk42de40 *o = ((Unk42de40 **)Player)[jj];
         if (o != 0 && !(((Unk42def0C *)o)->f9ed & 2) &&
             !(((Unk42def0C *)o)->f140c & 0x40000000) &&
             ((Unk42def0B *)o)->f9db != 0x24 &&
@@ -823,6 +827,7 @@ i32 g_unk00936b74 = 3;
 i32 g_unk00936b78 = 1;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00966620
@@ -893,7 +898,9 @@ struct Unk42e280Obj {
   u8 f15c6;
   u8 f15c7;
 };
-extern Unk42e280Obj *g_unk00ab3960[8];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 extern Unk42e280Slot g_unk00ab3660[8];
 extern u8 HubMissionActive0[2];
 extern i32 g_unk00ab0938;
@@ -902,7 +909,7 @@ extern GAMECAMERA_s *GameCam;
 
 // FUNCTION: LEGOBATMAN 0x0042e280
 void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
-  Unk42e280Obj *o = g_unk00ab3960[player];
+  Unk42e280Obj *o = ((Unk42e280Obj **)Player)[player];
   if (o != 0) {
     if (quiet == 0) {
       NuPadSetStatus(o->f112c - GamePad, 0);

@@ -1091,8 +1091,9 @@ struct CutWorld2 {
 };
 struct APICHARSYS_s;
 struct CHARACTERDATA_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern CutPlayerObj *Player[8];
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0061a460
 static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
@@ -1143,7 +1144,7 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
       }
     }
   } else {
-    i32 p = (i32)Player;
+    i32 p = (i32)((CutPlayerObj **)Player);
     do {
       CutPlayerObj *pl = *(CutPlayerObj **)p;
       if (pl != NULL && (pl->flags & 1) &&
@@ -1151,7 +1152,7 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
         return pl;
       }
       p += 4;
-    } while (p < (i32)&Player[8]);
+    } while (p < (i32)&((CutPlayerObj **)Player)[8]);
   }
   return NULL;
 }
@@ -1987,7 +1988,7 @@ void instNuGCutSceneServiceLoad(void);
 
 // FUNCTION: LEGOBATMAN 0x0061b970
 void bgLoadStreamCutScene_0061b970(void *param) {
-  if (((i32)g_cutSceneLoadingInstance_ad7578)) {
+  if ((i32)g_cutSceneLoadingInstance_ad7578) {
     Unk_00618700((const char *)nuapi_forced_frame_time);
     instNuGCutSceneServiceLoad();
   }
@@ -2336,11 +2337,11 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
     }
     if (cut != NULL && (cut->flags & 0x80000) != 0) {
       for (i32 i = 0; i < 8; ++i) {
-        CutDrawObject *object = (CutDrawObject *)Player[i];
+        CutDrawObject *object = (CutDrawObject *)((CutPlayerObj **)Player)[i];
         if (object != NULL && object->character_id == character_id &&
             (cut->suit_character == -1 ||
              character_id == cut->suit_character)) {
-          object = (CutDrawObject *)Player[i];
+          object = (CutDrawObject *)((CutPlayerObj **)Player)[i];
           if (object->suit != NULL && (object->suit->flags & 2) == 0) {
             layer_mask = object->suit->layer_mask;
             if ((object->suit->flags & 0x10) != 0) {
@@ -3757,12 +3758,12 @@ void NuSound3Update();
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 
 static __inline i32 CutScene_SkipPressed(void) {
-  if (Player[0] != NULL && (Player[0]->flags & 0x80) != 0 &&
-      (Player[0]->pad->pressed & GAMEPAD_SKIP) != 0) {
+  if (((CutPlayerObj **)Player)[0] != NULL && (((CutPlayerObj **)Player)[0]->flags & 0x80) != 0 &&
+      (((CutPlayerObj **)Player)[0]->pad->pressed & GAMEPAD_SKIP) != 0) {
     return 1;
   }
-  if (Player[1] != NULL && (Player[1]->flags & 0x80) != 0 &&
-      (Player[1]->pad->pressed & GAMEPAD_SKIP) != 0) {
+  if (((CutPlayerObj **)Player)[1] != NULL && (((CutPlayerObj **)Player)[1]->flags & 0x80) != 0 &&
+      (((CutPlayerObj **)Player)[1]->pad->pressed & GAMEPAD_SKIP) != 0) {
     return 1;
   }
   return 0;

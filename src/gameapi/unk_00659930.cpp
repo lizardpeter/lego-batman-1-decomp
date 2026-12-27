@@ -750,6 +750,7 @@ extern i16 g_unk0096193c;
 i16 g_unk00961940 = -1;
 // GLOBAL: LEGOBATMAN 0x00961958
 i16 g_unk00961958 = -1;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960e40

@@ -333,6 +333,7 @@ struct TechnoViewTech;
 i32 Lever_BeingPulled(LEVER_s *lever);
 
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 struct GameObject_s;

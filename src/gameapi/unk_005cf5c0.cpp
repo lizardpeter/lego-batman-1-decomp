@@ -916,6 +916,7 @@ i32 FUN_005d0910(char *obj) {
   return 1;
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

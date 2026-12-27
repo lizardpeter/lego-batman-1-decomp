@@ -281,6 +281,7 @@ u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 void *AddPulseGameMsg(void *position, f32 intensity);
 // GLOBAL: LEGOBATMAN 0x0095ff24
 extern i32 obstacle_gizmotype_id;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
@@ -458,6 +459,7 @@ static void NuVec4NormInline(f32 *out, f32 *v);
 
 // GLOBAL: LEGOBATMAN 0x00960558
 extern i32 LEGOCONTEXT_TECHNO;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

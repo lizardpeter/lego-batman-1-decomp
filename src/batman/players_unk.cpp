@@ -1916,6 +1916,8 @@ struct Unk440fd0Obj {
 extern CHARCONTEXTINFO *CInfo;
 extern i32 HIGHGAMEOBJECT;
 extern GameObject_s *Obj;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 void APIObjectCollisions(i32 count, APIOBJECT_s **objects, nuvec_s *minimums,
@@ -2334,7 +2336,6 @@ f32 g_unk009657e4 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00aca208
 extern i32 g_unk00aca208;
 extern i32 HIGHGAMEOBJECT;
-extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0093ae58
 i32 g_unk0093ae58 = 1;
 extern CHARCONTEXTINFO *CInfo;
@@ -3106,8 +3107,6 @@ i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by) {
   return 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
@@ -4817,6 +4816,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   }
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

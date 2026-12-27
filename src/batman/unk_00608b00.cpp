@@ -1442,6 +1442,7 @@ NearBoxEnt *FUN_0060b890(NearBoxWorld *world, nuvec_s *position, f32 range) {
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961930
 i16 g_unk00961930 = -1;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 

@@ -435,8 +435,9 @@ f32 g_unk009651ec = 0.4f;
 f32 g_unk009651f0 = 1.5f;
 // GLOBAL: LEGOBATMAN 0x009652b0
 f32 g_unk009652b0 = 40.0f;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern char *Player;
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -514,7 +515,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
         } else if (*(u8 *)((char *)object + 0x24c) != 0xff) {
           nuvec_s d;
           NuVecDist((nuvec_s *)((char *)object + 0x80),
-                    (nuvec_s *)(Player + 0x80), &d);
+                    (nuvec_s *)(((char *)Player[0]) + 0x80), &d);
           NuVecRotateY(&d, &d, *(u16 *)((char *)object + 0x246));
           step = g_unk009651e4 * FRAMETIME;
           sys->entries[idx].g = SeekLinearF(sys->entries[idx].g, 0.0f, step);
@@ -531,7 +532,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
         } else {
           nuvec_s d;
           NuVecDist((nuvec_s *)((char *)object + 0x80),
-                    (nuvec_s *)(Player + 0x80), &d);
+                    (nuvec_s *)(((char *)Player[0]) + 0x80), &d);
           NuVecRotateY(&d, &d, *(u16 *)((char *)object + 0x246));
           if (d.z < 0.0f) {
             step = g_unk009651e4 * FRAMETIME;

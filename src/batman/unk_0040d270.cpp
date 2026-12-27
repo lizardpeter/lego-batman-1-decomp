@@ -1110,8 +1110,12 @@ struct Unk40f6a0Sys {
   u8 pad0[0x244];
   char *f244;
 };
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 struct GameObject_s;
 extern GameObject_s *player2;
@@ -1736,8 +1740,6 @@ struct Unk410fe0Ent {
 
 struct GameObject_s;
 struct GameObject_s;
-// GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *player;
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984

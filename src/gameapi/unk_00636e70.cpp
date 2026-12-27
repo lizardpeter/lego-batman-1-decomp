@@ -358,6 +358,7 @@ i32 FUN_00637430(Unk00637430Obj *o) {
 }
 
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

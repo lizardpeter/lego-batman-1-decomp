@@ -127,6 +127,7 @@ void List00430f30ClearFlag(List00430f30 *l) {
 
 // GLOBAL: LEGOBATMAN 0x00960578
 extern i32 g_unk00960578;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

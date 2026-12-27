@@ -1641,6 +1641,7 @@ i32 GizSpinner_HasBoltHit(void *world, void *a, void *b, nuvec_s *position,
                           i32 c, f32 d, nuvec_s *e, nuvec_s *f, BOLT_s *bolt,
                           u32 g, u8 *h);
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -1691,6 +1692,7 @@ struct SpinnerDebrisSys {
   SpinnerDebris *entries;
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 

@@ -22,7 +22,11 @@ struct Unk00511870Locator {
   u8 path_info[1]; // 0x20
 };
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x009cf568
 static Unk00511870Locator *g_unk009cf568;

@@ -544,6 +544,7 @@ i32 StartBigJump(GameObject_s *obj, nuvec_s *dest, i32 mode, f32 height_scale,
 extern nuvec_s plr_lastpos;
 
 void InitSurfaceInfo(GameObject_s *obj);
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -698,6 +699,7 @@ extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0093b11c
 f32 direction_scale = 100.0f;
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
@@ -5869,7 +5871,6 @@ i32 Action_DisableNarrowSocks(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x00471c00
 i32 Action_ForceDropSuperCarryItems(AISYS_s *sys, AISCRIPTPROCESS_s *process,

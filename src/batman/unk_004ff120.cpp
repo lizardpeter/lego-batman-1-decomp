@@ -308,6 +308,7 @@ signed char g_unk009ce74a;
 extern u16 g_unk00936440;
 // GLOBAL: LEGOBATMAN 0x00936454
 extern i16 g_unk00936454;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -329,7 +330,7 @@ i32 Unk_004ffa50(u16 *action) {
   f32 range = 4.0f;
 
   if (*action == 0x1b7) {
-    GameObject_s *p = PlayerOfType_004ffa50(((u16)g_unk00936454));
+    GameObject_s *p = PlayerOfType_004ffa50((u16)g_unk00936454);
     if (p != 0 && (p->b1fc & 0x80) != 0) {
       Tf450Item *item =
           FUN_004ff450((FzObj *)p, (Tf450World *)world, &range, 2.0f);

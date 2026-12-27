@@ -83,6 +83,8 @@ i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00a96094
 i32 (*g_unk00a96094)(Unk5a1770Pl *);
