@@ -4,6 +4,7 @@
 #include "../nu2api_types.h"
 #include "../../lib/bink/bink.h"
 #include "../nucore/common.h"
+#include "../nucore/nufile_device.h"
 #include "../nucore/nuthread.h"
 #include "../numath/nuinline_unk.h"
 #include <d3d9.h>
@@ -28,13 +29,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Raw view of the material the FMV draws into.
 #include "numtl.h"
 struct NuFmvBuffer;
-// NuFile device (function table; get_path at 0x22c).
-struct NuFileDevice_s {
-  u8 pad00[0x22c];
-  void (*get_path)(NuFileDevice_s *dev, char *out, char const *name, i32 size);
-};
-// GLOBAL: LEGOBATMAN 0x0099f288
-extern NuFileDevice_s *g_unk0099f288; // default file device
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif
@@ -527,10 +521,10 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
     tracks[4] = track + 4;
     BinkSetSoundTrack(maxAudioTracks, tracks);
   }
-  NuFileDevice_s *dev = (NuFileDevice_s *)NuFileGetDeviceFromPath((char *)name);
+  NUFILEDEVICE *dev = NuFileGetDeviceFromPath((char *)name);
   if (dev == NULL)
     dev = g_unk0099f288;
-  dev->get_path(dev, path, name, 260);
+  dev->format_name_fn(dev, path, (char *)name, 260);
   u32 open_flags =
       0x4000 | (PCDeviceHardwareVertexProcessingPC >= 4 ? 0x400 : 0);
   bink = BinkOpen(path, open_flags);

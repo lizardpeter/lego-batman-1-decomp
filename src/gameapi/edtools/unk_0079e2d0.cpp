@@ -7,6 +7,7 @@
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx.h"
+#include "../../nu2api/numath/numtx_identity.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
 #include "../gameapi_types.h"
 #include "edref_unk.h"
@@ -403,7 +404,6 @@ public:
 extern SceneObjectHelper theSceneObjectHelper;
 // GLOBAL: LEGOBATMAN 0x00969630
 struct numtx_s;
-extern numtx_s vumtx_identity;
 
 // FUNCTION: LEGOBATMAN 0x0079e3d0
 SceneObject::SceneObject() {

@@ -8,6 +8,7 @@
 #include "nufile_ps_unk_api.h"
 
 #include "../../nucore/common.h"
+#include "../../nucore/nufile_device.h"
 #include "../../nucore/nustring.h"
 #include "../../nucore/pc/nufile_pc_vars.h"
 #include "../nupsfile.h"
@@ -31,23 +32,12 @@ void NuFileInitEarly(void) {
 // FUNCTION: LEGOBATMAN 0x006e3070
 int NuFileExists(char *name) { return NuFileExistQuiet(name); }
 
-// saga NUFILE_DEVICE
-struct nudev_s {
-  u8 pad00[0xc];
-  i32 present;       // 0x0c
-  u8 pad10[0x24];    // 0x10
-  char name[16];     // 0x34
-  u8 pad44[8];       // 0x44
-  char root[32];     // 0x4c
-  char desc[64];     // 0x6c
-  char cur_dir[128]; // 0xac
-};
 
 char *NuStrStr(char *haystack, const char *needle);
 int NuStrNICmp(const char *a, const char *b, int n);
 
 // FUNCTION: LEGOBATMAN 0x006e3080
-i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
+i32 DEV_FormatName(NUFILEDEVICE *device, char *formatted_name, char *path,
                    i32 buf_size) {
   char buf[512];
   i32 device_name_len;
@@ -62,16 +52,16 @@ i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
       NuStrCpy(buf, path);
     } else {
       NuStrCpy(buf, device->root);
-      NuStrCat(buf, device->cur_dir);
+      NuStrCat(buf, device->app_dir);
       NuStrCat(buf, subpath);
     }
   } else {
     NuStrCpy(buf, device->root);
-    NuStrCat(buf, device->cur_dir);
+    NuStrCat(buf, device->app_dir);
     NuStrCat(buf, path);
   }
-  NuFileUpCase((NUFILEDEVICE *)device, buf + NuStrLen(device->root));
-  NuFileReldirFix((NUFILEDEVICE *)device, buf);
+  NuFileUpCase(device, buf + NuStrLen(device->root));
+  NuFileReldirFix(device, buf);
   if (NuStrLen(buf) < buf_size) {
     NuStrCpy(formatted_name, buf);
     return 1;
@@ -80,19 +70,19 @@ i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
 }
 
 // FUNCTION: LEGOBATMAN 0x006e31d0
-i32 DEVCDDVDROM_Interrogate(nudev_s *dev) {
+i32 DEVCDDVDROM_Interrogate(NUFILEDEVICE *dev) {
   dev->present = 1;
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e31e0
-i32 DEVHOST_Interrogate(nudev_s *dev) {
+i32 DEVHOST_Interrogate(NUFILEDEVICE *dev) {
   dev->present = 1;
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e31f0
-i32 DEVMEMORYCARD_Interrogate(nudev_s *dev) {
+i32 DEVMEMORYCARD_Interrogate(NUFILEDEVICE *dev) {
   dev->present = 1;
   return 1;
 }

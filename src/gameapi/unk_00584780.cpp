@@ -10,6 +10,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nuvec.h"
@@ -1543,12 +1544,10 @@ void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
 void FUN_0057dd70(i32 handle, f32 value);
 extern f32 PARTSCALEUPTIME;
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern f32 g_unk00969630[16];
 
 // FUNCTION: LEGOBATMAN 0x00585f90
 static __declspec(noinline) void FUN_00585f90(f32 *dst) {
-  NuMtxCopyInline(dst, g_unk00969630);
+  NuMtxCopyInline(dst, (f32 *)&vumtx_identity);
 }
 
 // Keeps FUN_00585f90 alive and static; no caller is known.

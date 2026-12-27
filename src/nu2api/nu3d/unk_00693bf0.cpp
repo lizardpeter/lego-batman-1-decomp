@@ -111,8 +111,7 @@ public:
   static u32 hash(const unsigned char *, i32);
   static u32 hashInverse(const unsigned char *, i32);
 };
-extern u32 g_unk0099a98c;
-extern u32 g_unk0099a990;
+extern u32 ShaderProgramHashPC[4];
 
 union Unk693c70Key { // size 0x68
   u8 b[0x68];
@@ -141,8 +140,8 @@ void FUN_00693c70(u32 *out, PC_SHADER_MATERIAL_FILTER *filter,
   if (pixel_stage) {
     memset(key.words.program_hash, 0, sizeof(key.words.program_hash));
   } else {
-    key.words.program_hash[0] = g_unk0099a98c;
-    key.words.program_hash[1] = g_unk0099a990;
+    key.words.program_hash[0] = ShaderProgramHashPC[0];
+    key.words.program_hash[1] = ShaderProgramHashPC[1];
   }
   layers = filter->LayerFlags();
   NuMemCpy(&key.b[4], &layers, 8);

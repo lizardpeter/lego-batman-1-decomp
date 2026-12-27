@@ -10,6 +10,7 @@
 #include "../numath/nuinline_unk.h"
 #include "../numath/numtx.h"
 #include "../numath/numtx_api.h"
+#include "../numath/numtx_identity.h"
 #include "../numath/numtx_inline_unk.h"
 #include "../numath/nutrig_unk.h"
 

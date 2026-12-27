@@ -11,6 +11,7 @@
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/unk_006f3b70_vars.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "displaymaterials.h"
 
 #include "../gameapi/ai/aisys_unk.h"

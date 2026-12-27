@@ -44,6 +44,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
@@ -3593,11 +3594,9 @@ struct HubGameSave {
   HubGameAreaSave area_save[1]; // 0x77d8
 };
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern f32 g_unk00969630[16];
 
 // FUNCTION: LEGOBATMAN 0x00499fe0
-static void FUN_00499fe0(f32 *dst) { NuMtxCopyInline(dst, g_unk00969630); }
+static void FUN_00499fe0(f32 *dst) { NuMtxCopyInline(dst, (f32 *)&vumtx_identity); }
 
 // Keeps FUN_00499fe0 alive and static until its caller is in this file.
 void Unk_InlineUser_00499fe0(f32 *a, f32 *b) {
@@ -3611,7 +3610,7 @@ struct Unk_00499ff0_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00499ff0
-void Unk_00499ff0_s::CopyFromGlobal() { NuMtxCopyInline(m, g_unk00969630); }
+void Unk_00499ff0_s::CopyFromGlobal() { NuMtxCopyInline(m, (f32 *)&vumtx_identity); }
 
 // FUNCTION: LEGOBATMAN 0x0049a000
 void Unk_0049a000(i32 value) { g_customiserInternal.f34 = value; }

@@ -11,6 +11,7 @@
 #include "../nucore/nuthread.h"
 #include "../nulgt_unk_vars.h"
 #include "../numath/nufloat.h"
+#include "../numath/numtx_identity.h"
 #include "nu3d_types.h"
 #include "nucamera_gen_vars.h"
 #include "nu3d_includes_vars.h"
@@ -41,6 +42,7 @@
 #include "pc/NuMovieGrab_PC_api.h"
 #include "pc/nutex_pc_api.h"
 #include "pc/nutex_pc_vars.h"
+#include "shader_uniforms.h"
 #include "unk_00528e10_api.h"
 #include "unk_006f3b70_vars.h"
 #include "unk_007040c0_api.h"
@@ -4790,12 +4792,6 @@ i32 g_unk029dcd94;
 // GLOBAL: LEGOBATMAN 0x029dcd9c
 i32 g_unk029dcd9c;
 struct NuTexMat16;
-// GLOBAL: LEGOBATMAN 0x0099c740
-extern f32 g_unk0099c740[];
-// GLOBAL: LEGOBATMAN 0x0099c79c
-extern f32 g_unk0099c79c[];
-// GLOBAL: LEGOBATMAN 0x0099b548
-extern f32 g_unk0099b548[];
 // GLOBAL: LEGOBATMAN 0x009a1e20
 char g_unk009a1e20[16] = {0, 0, -128, 63, 0, 0, -128, 63,
                           0, 0, -128, 63, 0, 0, -128, 63};
@@ -4808,7 +4804,7 @@ static __forceinline void Unk6f5e60Mtx(void) {
   PCDeviceSetVertexShaderConstantsF(0, a, 4);
   NuMtxTranspose((numtx_s *)a, (numtx_s *)((char *)&g_unk00b109d0));
   PCDeviceSetVertexShaderConstantsF(0xc, a, 4);
-  PCDeviceSetVertexShaderConstantsF(0x30, g_unk0099c79c, 1);
+  PCDeviceSetVertexShaderConstantsF(0x30, ShaderUniformRecords[68].values, 1);
 }
 
 // FUNCTION: LEGOBATMAN 0x006f5e60
@@ -4832,7 +4828,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
         PCDeviceHardwareVertexProcessingPC != 4) {
       Unk6f5e60Mtx();
     }
-    PCDeviceSetPixelShaderConstantsF(0, g_unk0099c740, 1);
+    PCDeviceSetPixelShaderConstantsF(0, ShaderUniformRecords[67].values, 1);
     if (o->f99 == 0x97) {
       if (g_unk029dcc08) {
         g_unk029dcc08->f30 = ((u32)g_unkadf68c);
@@ -4867,7 +4863,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     if (PCDeviceHardwareVertexProcessingPC != 4) {
       Unk6f5e60Mtx();
     }
-    PCDeviceSetPixelShaderConstantsF(0, g_unk0099c740, 1);
+    PCDeviceSetPixelShaderConstantsF(0, ShaderUniformRecords[67].values, 1);
     i32 id = o->f74 ? (i32)o->f74 : o->fb8;
     if (id) {
       PCDeviceSetTexture(0, Unk6f5e60Res(o->f74 ? (i32)o->f74 : o->fb8));
@@ -4877,7 +4873,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     if (PCDeviceHardwareVertexProcessingPC != 4) {
       FUN_006e7280((numtx_s *)((char *)&g_unk00b109d0),
                    (numtx_s *)((char *)&g_unk029965b0));
-      PCDeviceSetVertexShaderConstantsF(0x10, g_unk0099b548, 4);
+      PCDeviceSetVertexShaderConstantsF(0x10, ShaderUniformRecords[17].values, 4);
     }
     NuShaderManagerBindShader(0);
     FUN_006e7020((void **)g_unk029dcd74);
@@ -4908,7 +4904,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
       if (PCDeviceHardwareVertexProcessingPC != 4) {
         FUN_006e7280((numtx_s *)((char *)&g_unk00b109d0),
                      (numtx_s *)((char *)&g_unk029965b0));
-        PCDeviceSetVertexShaderConstantsF(0x10, g_unk0099b548, 4);
+        PCDeviceSetVertexShaderConstantsF(0x10, ShaderUniformRecords[17].values, 4);
       }
     } else {
       generic = true;

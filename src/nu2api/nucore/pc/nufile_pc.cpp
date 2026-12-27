@@ -7,6 +7,7 @@
 
 #include "../../nufile/nupsfile.h"
 #include "../common.h"
+#include "../nufile_device.h"
 #include "../nuthread.h"
 #include <math.h>
 #include <string.h>
@@ -143,22 +144,15 @@ i32 NuSysDirRead(i32 dir, NUSYSDIRENTRY_s *entry) {
 // --- NuFile directory API over NuSysDir
 // ---------------------------------------
 
-// The fields of nupad_gen.cpp's NUFILEDEVICE these use.
-struct NUFILEDEVICE {
-  i32 id; // 0x0, 1 = no directories (NuFileOpenDir returns 0x1000), 2 = ";1"
-  u8 pad4[0x22c - 4];
-  i32 (*format_name_fn)(NUFILEDEVICE *device, char *dst, char *path,
-                        i32 size); // 0x22c
-};
 
-struct nudev_s;
-i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
+i32 DEVHOST_Interrogate(NUFILEDEVICE *dev);
+i32 DEV_FormatName(NUFILEDEVICE *device, char *formatted_name, char *path,
                    i32 buf_size);
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x0099f4a0
-NUFILEDEVICE nudir_default_device_Default = {0, {0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 4, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 111, 115, 116, 32, 112, 99, 32, 102, 105, 108, 101, 115, 121, 115, 116, 101, 109}, (i32 (*)(NUFILEDEVICE *, char *, char *, i32))DEV_FormatName};
+NUFILEDEVICE nudir_default_device_Default = {0, 0, 14, 0, '\\', {0}, 1024, {-1, -1, -1}, {0}, "", 4, 6, "", "Host pc filesystem", "", "", "", DEV_FormatName, DEVHOST_Interrogate};
 // GLOBAL: LEGOBATMAN 0x0099f6d4
-NUFILEDEVICE *nudir_default_device = (NUFILEDEVICE *)&nudir_default_device_Default;
+NUFILEDEVICE *nudir_default_device = &nudir_default_device_Default;
 
 // What NuFileReadDir returns (saga saveload reads it as raw bytes).
 struct NUFILEDIRTIME_s {

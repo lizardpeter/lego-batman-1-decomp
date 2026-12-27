@@ -11,6 +11,7 @@
 #include "nufloat.h"
 #include "numath.h"
 #include "numath_types.h"
+#include "numtx_identity.h"
 #include "nuplane.h"
 #include "nutrig_unk.h"
 
@@ -20,6 +21,9 @@
 // GLOBAL: LEGOBATMAN 0x009696f0
 NUMTX numtx_identity = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                         0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+
+// GLOBAL: LEGOBATMAN 0x00969630
+extern "C" numtx_s vumtx_identity = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x00683f90
 f32 FUN_00683f90(f32 a, f32 b, f32 c) {
@@ -86,7 +90,6 @@ static f32 NumathIncludesFdiv(f32 a, f32 b) {
   return a / b;
 }
 
-extern struct numtx_s vumtx_identity;
 
 struct NuVec4Sse {
   __m128 v;

@@ -6,6 +6,7 @@
 
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/numem.h"
+#include "../../nu2api/numath/numtx_identity.h"
 #include "edref_unk.h"
 
 #include <string.h>

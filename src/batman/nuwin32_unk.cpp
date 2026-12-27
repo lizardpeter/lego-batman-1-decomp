@@ -90,7 +90,6 @@ i32 PCDeviceHardwareVertexProcessingPC;
 // GLOBAL: LEGOBATMAN 0x009d10c8
 bool g_unk009d10c8;
 
-// PcWindowOptions.forceshadermodel (the struct is declared further down).
 
 extern CNuConsole g_nuConsole;
 
@@ -279,13 +278,12 @@ typedef struct nudathdr_s NUDATHDR;
 
 extern NUDATHDR *StartupDatList[7];
 
-extern PC_WINDOW_OPTIONS PcWindowOptions;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/startup_dats.c
 // FUNCTION: LEGOBATMAN 0x00526260
 void StartupDats_SelectFirst(void) {
-  if (PcWindowOptions.usehires != 0 && StartupDatCount > 0 &&
+  if (g_PCSettings.use_hires && StartupDatCount > 0 &&
       StartupDatList[0] != NULL) {
     NuDatSet(StartupDatList[0]);
   }
@@ -295,7 +293,7 @@ void StartupDats_SelectFirst(void) {
 // from saga-pc legoapi/startup_dats.c
 // FUNCTION: LEGOBATMAN 0x00526290
 void StartupDats_SelectSecond(void) {
-  if (PcWindowOptions.usehires != 0 && StartupDatCount > 0 &&
+  if (g_PCSettings.use_hires && StartupDatCount > 0 &&
       StartupDatList[0] != NULL) {
     NuDatSet(StartupDatList[1]);
   }

@@ -5,6 +5,7 @@
 
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
@@ -1094,8 +1095,6 @@ BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 i32 RotDiff(u16 current, u16 target);
 i32 FUN_0073c990(f64 v);
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern numtx_s vumtx_identity;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x009364c0

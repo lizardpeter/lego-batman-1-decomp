@@ -25,6 +25,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
@@ -4832,8 +4833,6 @@ i32 FUN_00426f80(Unk426f80Obj *obj) {
   return 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern numtx_s vumtx_identity;
 
 // FUNCTION: LEGOBATMAN 0x00426fc0
 static __declspec(noinline) void Unk_00426fc0(f32 *dst) {

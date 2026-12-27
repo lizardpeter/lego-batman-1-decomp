@@ -5,6 +5,7 @@
 
 #include "../nucore/nuthread.h"
 #include "../nulgt_unk_vars.h"
+#include "../numath/numtx_identity.h"
 #include "../numath/nutrig.h"
 #include <xmmintrin.h>
 
@@ -864,8 +865,6 @@ extern const u8 KeyStructSizes[] = {3, 4, 4, 3, 4, 3, 4, 8, 4, 8, 4};
 void NuEulerToQuatUnk(NUQUAT *q, i32 ax, i32 ay, i32 az);
 void FUN_0070c110(unsigned char *data, int quarter, int stride, float *scale,
                   float *out0, float *out1);
-// GLOBAL: LEGOBATMAN 0x00969630
-extern struct numtx_s vumtx_identity;
 
 // Quaternion joint player (saga-pc ANI_SimpleAni3PlayerV4Joint_EulerQuat with
 // the original's 6th argument, the object whose int at +0x168 is the joint
@@ -3151,7 +3150,11 @@ struct QFntLoadResult {
   char pad0[0x24];
   f32 scale;
 };
-extern char g_unk009a2490[];
+// The system font, a QFNT file.
+// GLOBAL: LEGOBATMAN 0x009a2490
+u8 g_unk009a2490[0x4930] = {
+#include "fonts/system_font.h"
+};
 QFntLoadResult *FUN_0072db00(const char **path, i32 a, i32 b);
 
 QFntLoadResult *NuQFntReadPS(void *a, i32 b, i32 c, i32 d, void *e, i32 f);
@@ -3271,7 +3274,7 @@ QFntLoadResult *FUN_0072db50(char *name, u32 *cursor, u32 limit) {
 
 // FUNCTION: LEGOBATMAN 0x0072dc80
 void FUN_0072dc80(i32 a, i32 b) {
-  const char *path = g_unk009a2490;
+  const char *path = (const char *)g_unk009a2490;
   QFntLoadResult *font = FUN_0072db00(&path, a, b);
   *(QFntLoadResult **)(QFntView **)&system_qfont = font;
   if (font != NULL) {

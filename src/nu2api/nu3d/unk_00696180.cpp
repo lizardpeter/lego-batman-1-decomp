@@ -10,6 +10,7 @@
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 #include "nutex.h"
+#include "shader_uniforms.h"
 #include "shaderbuilder.h"
 
 #include "../../batman/pc/d3dCore.h"
@@ -313,17 +314,6 @@ struct Unk006f6410Obj {
   Unk006964a0Desc shader; // 0xb4
 };
 
-struct ShaderUniformRecord {
-  const char *vertex_name;   // 0x00
-  const char *fragment_name; // 0x04
-  u32 pad08[2];
-  u32 stage_mask;     // 0x10
-  i32 register_index; // 0x14
-  i32 binding_scope;  // 0x18
-  f32 values[16];     // 0x1c
-};
-// GLOBAL: LEGOBATMAN 0x0099af10
-extern ShaderUniformRecord ShaderUniformRecords[118];
 
 struct NuAngVecUnk {
   i32 x, y, z;

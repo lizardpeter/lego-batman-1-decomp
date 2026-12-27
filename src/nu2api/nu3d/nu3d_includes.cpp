@@ -10,6 +10,7 @@
 #include "../nucore/nufile.h"
 #include "../nucore/nustring.h"
 #include "../nucore/nuthread.h"
+#include "../numath/numtx_identity.h"
 #include "../numath/nuvec_api.h"
 #include "nu3d_types.h"
 #include "nuqfnt.h"
@@ -6882,11 +6883,9 @@ static __declspec(noinline) void NuMtxCopyRaw(f32 *dst, f32 *src) {
   dst[15] = src[15];
 }
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern f32 vumtx_identity[16];
 
 // FUNCTION: LEGOBATMAN 0x00728910
-void __fastcall FUN_00728910(f32 *dst) { NuMtxCopyRaw(dst, vumtx_identity); }
+void __fastcall FUN_00728910(f32 *dst) { NuMtxCopyRaw(dst, ((f32 *)&vumtx_identity)); }
 
 // FUNCTION: LEGOBATMAN 0x0072b040
 void NuDynamicLight::destroy(NuDynamicLight *light) {
@@ -14973,7 +14972,7 @@ struct Unk73b440Eval {
 };
 
 // GLOBAL: LEGOBATMAN 0x009a7888
-extern i16 g_unk009a7888[];
+i16 g_unk009a7888[32] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31};
 
 // FUNCTION: LEGOBATMAN 0x0073b440
 i32 FUN_0073b440(Unk73b440Eval *eval, NUMTX *world, NUMTX *joints) {

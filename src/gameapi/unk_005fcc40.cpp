@@ -1,10 +1,12 @@
 // gameapi/unk_005fcc40.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../nu2api/numath/numtx.h"
 #include "unk_005fcc40_api.h"
 
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -52,8 +54,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x005fcdd0
 u16 FUN_005fcdd0(f32 cosine) { return 0x4000 - NuASin(cosine); }
 
-// GLOBAL: LEGOBATMAN 0x00969650
-extern f32 g_unk00969650[8];
 
 // FUNCTION: LEGOBATMAN 0x005fcee0
 static void NuMtxSetRotationZInline(f32 *m, i32 a) {
@@ -67,14 +67,14 @@ static void NuMtxSetRotationZInline(f32 *m, i32 a) {
   m[5] = cosx;
   m[6] = 0.0f;
   m[7] = 0.0f;
-  m[8] = g_unk00969650[0];
-  m[9] = g_unk00969650[1];
-  m[10] = g_unk00969650[2];
-  m[11] = g_unk00969650[3];
-  m[12] = g_unk00969650[4];
-  m[13] = g_unk00969650[5];
-  m[14] = g_unk00969650[6];
-  m[15] = g_unk00969650[7];
+  m[8] = vumtx_identity.m20;
+  m[9] = vumtx_identity.m21;
+  m[10] = vumtx_identity.m22;
+  m[11] = vumtx_identity.m23;
+  m[12] = vumtx_identity.m30;
+  m[13] = vumtx_identity.m31;
+  m[14] = vumtx_identity.m32;
+  m[15] = vumtx_identity.m33;
 }
 
 void Unk_InlineUser_005fcee0(f32 *m, i32 a) { NuMtxSetRotationZInline(m, a); }
@@ -99,7 +99,6 @@ void Unk_InlineUser_005fcc40(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
-#include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "area_unk.h"
 #include "gameobject_unk.h"

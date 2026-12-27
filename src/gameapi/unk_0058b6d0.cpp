@@ -6,6 +6,7 @@
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "edtools/edref_unk.h"
@@ -3447,7 +3448,6 @@ extern "C" BURN_SET *edrtlBurnoutLoad(char *filename, VARIPTR *buffer,
 // FUNCTION: LEGOBATMAN 0x0058f040
 i32 Unk_0058f040(void) { return 0; }
 
-extern f32 g_unk00969630[16];
 
 struct Unk0058f050 {
   f32 m[16];
@@ -3456,10 +3456,10 @@ struct Unk0058f050 {
 };
 
 // FUNCTION: LEGOBATMAN 0x0058f050
-void Unk0058f050::CopyFromGlobal() { NuMtxCopyInline(m, g_unk00969630); }
+void Unk0058f050::CopyFromGlobal() { NuMtxCopyInline(m, (f32 *)&vumtx_identity); }
 
 // FUNCTION: LEGOBATMAN 0x0058f060
-void Unk0058f050::CopyFromGlobal2() { NuMtxCopyInline(m, g_unk00969630); }
+void Unk0058f050::CopyFromGlobal2() { NuMtxCopyInline(m, (f32 *)&vumtx_identity); }
 
 // SYNTHETIC: LEGOBATMAN 0x0058f070 RTLHelper::`scalar deleting destructor'
 

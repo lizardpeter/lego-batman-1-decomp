@@ -22,6 +22,7 @@ struct AIPATH_s;
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "credits_unk_vars.h"

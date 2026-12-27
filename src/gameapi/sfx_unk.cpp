@@ -7,6 +7,7 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numusic/numusic_types.h"
 #include "../nu2api/numusic/sfx_id.h"
