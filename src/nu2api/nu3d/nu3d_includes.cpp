@@ -7471,20 +7471,10 @@ bool OccluderSet::IsOccludedOBB(const NUVEC *minimum, const NUVEC *maximum,
   return false;
 }
 
-// Prim state shared with nuinline_unk.h (declared locally; this TU needs
-// only a few of its statics).
-struct Unk029dcd34V {
-  f32 x, y, z;
-  u32 colour;
-  f32 u, v;
-};
-
 // GLOBAL: LEGOBATMAN 0x029dcc13
-extern u8 g_unk029dcc13;
-struct PrimStream_s;
-struct PrimStream_s;
+extern u8 g_NuPrim_NeedsOverbrightening;
 // GLOBAL: LEGOBATMAN 0x029dcd38
-extern i32 g_unk029dcd38;
+extern i32 g_NuPrim_VertexCount;
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 NuPrimCSPos;
 // GLOBAL: LEGOBATMAN 0x029f3e60
@@ -7506,28 +7496,17 @@ extern struct numtl_s *g_unk029f3e6c;
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 u32 NuRandInt(void);
 
-struct PrimVtx_s {
-  f32 x, y, z, c, u, v;
-};
-
-struct PrimStream_s {
-  union {
-    PrimVtx_s *vertex_ptr;
-    u32 addr;
-  };
-};
-
 static void NuPrim3DAddXYZInline(f32 x, f32 y, f32 z) {
-  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->x = x;
-  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->y = y;
-  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->z = z;
-  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))++;
-  g_unk029dcd38++;
+  (*g_NuPrim_StreamBufferPtr)->x = x;
+  (*g_NuPrim_StreamBufferPtr)->y = y;
+  (*g_NuPrim_StreamBufferPtr)->z = z;
+  (*g_NuPrim_StreamBufferPtr)++;
+  g_NuPrim_VertexCount++;
 }
 
 struct PrimMtl;
 // GLOBAL: LEGOBATMAN 0x00b0bab8
-i32 g_unk00b0bab8[16];
+i32 NuPrimCoordSystemStack[16];
 
 // FUNCTION: LEGOBATMAN 0x00704be0
 void OccluderSet::RenderOccluders(bool depth_only) const {
@@ -7572,7 +7551,7 @@ void OccluderSet::RenderOccluders(bool depth_only) const {
     }
     NuPrimFlushCount();
     NuPrimCSPos--;
-    FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
+    FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
   } else {
     FUN_006f5cc0(12, 5, (PrimMtl *)material, 0);
     for (u32 i = 0; i != count; ++i) {
@@ -19396,11 +19375,11 @@ i32 FUN_0071d6a0(RndrStripVtx_s *, void *, void *, i32);
   {                                                                            \
     f32 py = (p)->y;                                                           \
     f32 pz = (p)->z;                                                           \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = (p)->x;                         \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = py;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = pz;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;                                   \
-    g_unk029dcd38++;                                                           \
+    (*g_NuPrim_StreamBufferPtr)->x = (p)->x;                         \
+    (*g_NuPrim_StreamBufferPtr)->y = py;                             \
+    (*g_NuPrim_StreamBufferPtr)->z = pz;                             \
+    (*g_NuPrim_StreamBufferPtr)++;                                   \
+    g_NuPrim_VertexCount++;                                                           \
   }
 
 // FUNCTION: LEGOBATMAN 0x0071a9c0
@@ -19421,13 +19400,13 @@ void OccluderDrawTriangleOutline(f32 *a, f32 *b, f32 *c, i32 colour) {
   i32 packed = colour;
   FUN_006f5cc0(15, 5, 0, 0);
   NuPrim2DAddCLR(packed);
-  OCC_POS((PrimVtx_s *)a);
+  OCC_POS((NUPRIMVTX *)a);
   NuPrim2DAddCLR(packed);
-  OCC_POS((PrimVtx_s *)b);
+  OCC_POS((NUPRIMVTX *)b);
   NuPrim2DAddCLR(packed);
-  OCC_POS((PrimVtx_s *)c);
+  OCC_POS((NUPRIMVTX *)c);
   NuPrim2DAddCLR(packed);
-  OCC_POS((PrimVtx_s *)a);
+  OCC_POS((NUPRIMVTX *)a);
   NuPrimFlushCount2();
 }
 
@@ -19456,15 +19435,15 @@ struct RndrLineVtx2d_s {
 // FUNCTION: LEGOBATMAN 0x0071ace0
 void FUN_0071ace0(i32 x0, i32 y0, i32 x1, i32 y1, u32 colour, void *material) {
   u32 packed = colour;
-  PrimVtx_s *o;
+  NUPRIMVTX *o;
   FUN_006f5b20(14, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(packed);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ((f32)(x0 * 0.0625), (f32)(y0 * 0.0625), 0.0f);
   NuPrim2DAddCLR(packed);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 1.0f;
   o->v = 1.0f;
   NuPrim2DAddXYZ((f32)(x1 * 0.0625), (f32)(y1 * 0.0625), 0.0f);
@@ -19475,19 +19454,19 @@ void FUN_0071ace0(i32 x0, i32 y0, i32 x1, i32 y1, u32 colour, void *material) {
 extern "C" i32 NuRndrLine2d(RndrLineVtx2d_s *vertices, void *material) {
   f32 u;
   f32 v;
-  PrimVtx_s *o;
+  NUPRIMVTX *o;
   FUN_006f5b20(14, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(vertices[0].colour);
   v = vertices[0].v;
   u = vertices[0].u;
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u;
   o->v = v;
   NuPrim2DAddXYZ(vertices[0].x, vertices[0].y, 0.0f);
   NuPrim2DAddCLR(vertices[1].colour);
   v = vertices[1].v;
   u = vertices[1].u;
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u;
   o->v = v;
   NuPrim2DAddXYZ(vertices[1].x, vertices[1].y, 0.0f);
@@ -19500,12 +19479,12 @@ extern "C" void NuRndrRect(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
                            f32 v0, f32 u1, f32 v1, u32 colour,
                            numtl_s *material) {
   FUN_006f5b20(16, 7, (PrimMtl *)material);
-  PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
   o->u = u0;
   o->v = v0;
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(x, y, z);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u1;
   o->v = v1;
   NuPrim2DAddCLR(colour);
@@ -19518,15 +19497,15 @@ extern "C" void NuRndrRect(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
 // FUNCTION: LEGOBATMAN 0x0071aee0
 extern "C" void NuRndrRect2d(f32 x, f32 y, f32 z, f32 width, f32 height,
                              u32 colour, void *material) {
-  PrimVtx_s *o;
+  NUPRIMVTX *o;
   FUN_006f5b20(16, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ(x, y, z);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 1.0f;
   o->v = 1.0f;
   NuPrim2DAddXYZ(x + width, y + height, z);
@@ -19540,12 +19519,12 @@ extern "C" void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour,
   f32 fy = (f32)(y * 0.0625);
   FUN_006f5b20(16, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(colour);
-  PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 1.0f;
   o->v = 1.0f;
   fy = (f32)(h * 0.0625) + fy;
@@ -19559,12 +19538,12 @@ extern "C" void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width,
                                       f32 height, f32 u0, f32 v0, f32 u1,
                                       f32 v1, u32 colour, numtl_s *material) {
   FUN_006f5b20(16, 7, (PrimMtl *)material);
-  PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
   o->u = u0;
   o->v = v0;
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(x, y, 0.0f);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u1;
   o->v = v1;
   NuPrim2DAddCLR(colour);
@@ -19587,12 +19566,12 @@ extern "C" void NuRndrRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
   f32 fx = (f32)(x * 0.0625);
   f32 fy = (f32)(y * 0.0625);
   FUN_006f5b20(16, 7, (PrimMtl *)material);
-  PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
   o->u = u0;
   o->v = v0;
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(fx, fy, 0.0f);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u1;
   o->v = v1;
   NuPrim2DAddCLR(colour);
@@ -19623,30 +19602,30 @@ void FUN_0071b270(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material) {
   f32 fy = (f32)(y * k);
   f32 fw = (f32)(w * k);
   f32 fh = (f32)(h * k);
-  PrimVtx_s *o;
+  NUPRIMVTX *o;
   FUN_006f5b20(15, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 1.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ(fx + fw, fy, 0.0f);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 1.0f;
   o->v = 1.0f;
   NuPrim2DAddXYZ(fx + fw, fy + fh, 0.0f);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 1.0f;
   NuPrim2DAddXYZ(fx, fy + fh, 0.0f);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 0.0f;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
@@ -19660,25 +19639,25 @@ extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
   f32 sy = (f64)y * 0.0625;
   f32 sw = (f64)w * 0.0625;
   f32 sh = (f64)h * 0.0625;
-  PrimVtx_s *vertex;
+  NUPRIMVTX *vertex;
   FUN_006f5b20(13, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(colours[0]);
-  vertex = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 0.0f;
   vertex->v = 0.0f;
   NuPrim2DAddXYZ(sx, sy, 0.0f);
   NuPrim2DAddCLR(colours[1]);
-  vertex = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 1.0f;
   vertex->v = 0.0f;
   NuPrim2DAddXYZ(sx + sw, sy, 0.0f);
   NuPrim2DAddCLR(colours[2]);
-  vertex = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 0.0f;
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(sx, sy + sh, 0.0f);
   NuPrim2DAddCLR(colours[3]);
-  vertex = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 1.0f;
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(sx + sw, sy + sh, 0.0f);
@@ -19695,33 +19674,33 @@ extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
   {
     f32 u = vertices[0].u;
     f32 v = vertices[0].v;
-    PrimVtx_s *output = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+    NUPRIMVTX *output = *g_NuPrim_StreamBufferPtr;
     output->u = u;
     output->v = v;
     f32 x = vertices[0].x;
     f32 y = vertices[0].y;
     f32 z = vertices[0].z;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = x;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = z;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;
-    ++g_unk029dcd38;
+    (*g_NuPrim_StreamBufferPtr)->x = x;
+    (*g_NuPrim_StreamBufferPtr)->y = y;
+    (*g_NuPrim_StreamBufferPtr)->z = z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    ++g_NuPrim_VertexCount;
   }
   NuPrim2DAddCLR(vertices[1].colour);
   {
     f32 u = vertices[1].u;
     f32 v = vertices[1].v;
-    PrimVtx_s *output = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+    NUPRIMVTX *output = *g_NuPrim_StreamBufferPtr;
     output->u = u;
     output->v = v;
     f32 x = vertices[1].x;
     f32 y = vertices[1].y;
     f32 z = vertices[1].z;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = x;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = z;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;
-    ++g_unk029dcd38;
+    (*g_NuPrim_StreamBufferPtr)->x = x;
+    (*g_NuPrim_StreamBufferPtr)->y = y;
+    (*g_NuPrim_StreamBufferPtr)->z = z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    ++g_NuPrim_VertexCount;
   }
   NuPrimFlushCount2();
   return 1;
@@ -19729,23 +19708,23 @@ extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
 
 #define GRID_VTX(vx, vy, vz)                                                   \
   {                                                                            \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = (vx);                           \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = (vy);                           \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = (vz);                           \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;                                   \
-    g_unk029dcd38++;                                                           \
+    (*g_NuPrim_StreamBufferPtr)->x = (vx);                           \
+    (*g_NuPrim_StreamBufferPtr)->y = (vy);                           \
+    (*g_NuPrim_StreamBufferPtr)->z = (vz);                           \
+    (*g_NuPrim_StreamBufferPtr)++;                                   \
+    g_NuPrim_VertexCount++;                                                           \
   }
 
 // FUNCTION: LEGOBATMAN 0x0071b5e0
 void FUN_0071b5e0(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, u32 colour) {
   FUN_006f5cc0(14, 5, NULL, (DLMtx *)&numtx_identity.m00);
   NuPrim2DAddCLR(colour);
-  PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
   o->u = 0.0f;
   o->v = 0.0f;
   GRID_VTX(x0, y0, z0);
   NuPrim2DAddCLR(colour);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = 1.0f;
   o->v = 1.0f;
   GRID_VTX(x1, y1, z1);
@@ -19757,17 +19736,17 @@ void NuRndrLine3dDbg(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1,
                      i32 colour) {
   FUN_006f5cc0(14, 5, NULL, (DLMtx *)&numtx_identity.m00);
   NuPrim2DAddCLR(colour);
-  (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = x0;
-  (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y0;
-  (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = z0;
-  *(u32 *)(*(PrimStream_s **)&g_unk029dcd34) += 0x18;
-  ++g_unk029dcd38;
+  (*g_NuPrim_StreamBufferPtr)->x = x0;
+  (*g_NuPrim_StreamBufferPtr)->y = y0;
+  (*g_NuPrim_StreamBufferPtr)->z = z0;
+  (*g_NuPrim_StreamBufferPtr)++;
+  ++g_NuPrim_VertexCount;
   NuPrim2DAddCLR(colour);
-  (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = x1;
-  (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y1;
-  (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = z1;
-  *(u32 *)(*(PrimStream_s **)&g_unk029dcd34) += 0x18;
-  ++g_unk029dcd38;
+  (*g_NuPrim_StreamBufferPtr)->x = x1;
+  (*g_NuPrim_StreamBufferPtr)->y = y1;
+  (*g_NuPrim_StreamBufferPtr)->z = z1;
+  (*g_NuPrim_StreamBufferPtr)++;
+  ++g_NuPrim_VertexCount;
   NuPrimFlushCount2();
 }
 
@@ -19778,12 +19757,12 @@ void FUN_0071b710(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
   f32 fy = (f32)(y * 0.0625);
   f32 fz = (f32)(z * 5.960465188081798e-08);
   FUN_006f5b20(16, 7, (PrimMtl *)material);
-  PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
   o->u = u0;
   o->v = v0;
   NuPrim2DAddCLR(colour);
   NuPrim2DAddXYZ(fx, fy, fz);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u1;
   o->v = v1;
   NuPrim2DAddCLR(colour);
@@ -19802,7 +19781,7 @@ void FUN_0071b800(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
     NuPrim2DAddCLR(colour);
     if (uv != NULL) {
       f32 v = uv[component + 1];
-      PrimVtx_s *vertex = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+      NUPRIMVTX *vertex = *g_NuPrim_StreamBufferPtr;
       vertex->u = uv[component];
       vertex->v = v;
     }
@@ -19821,7 +19800,7 @@ void FUN_0071b8c0(i32 *pos, f32 *uv, i32 count, u32 colour, void *material) {
     NuPrim2DAddCLR(colour);
     if (uv != NULL) {
       f32 v = uv[component + 1];
-      PrimVtx_s *vertex = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+      NUPRIMVTX *vertex = *g_NuPrim_StreamBufferPtr;
       vertex->u = uv[component];
       vertex->v = v;
     }
@@ -19843,25 +19822,25 @@ extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
   f32 fy = (f32)(y * k);
   f32 fw = (f32)(w * k);
   f32 fh = (f32)(h * k);
-  PrimVtx_s *o;
+  NUPRIMVTX *o;
   FUN_006f5b20(13, 7, (PrimMtl *)material);
   NuPrim2DAddCLR(colours[0]);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u0;
   o->v = v0;
   NuPrim2DAddXYZ(fx, fy, 0.0f);
   NuPrim2DAddCLR(colours[1]);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u1;
   o->v = v0;
   NuPrim2DAddXYZ(fx + fw, fy, 0.0f);
   NuPrim2DAddCLR(colours[2]);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u0;
   o->v = v1;
   NuPrim2DAddXYZ(fx, fy + fh, 0.0f);
   NuPrim2DAddCLR(colours[3]);
-  o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+  o = *g_NuPrim_StreamBufferPtr;
   o->u = u1;
   o->v = v1;
   NuPrim2DAddXYZ(fx + fw, fy + fh, 0.0f);
@@ -19907,11 +19886,11 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
       i32 a = (i32)angle;
       radius = NuSinApprox(a);
       NuPrim2DAddCLR(colour);
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = radius * sin_theta;
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = NuCosApprox(a);
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = radius * cos_theta;
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;
-      g_unk029dcd38++;
+      (*g_NuPrim_StreamBufferPtr)->x = radius * sin_theta;
+      (*g_NuPrim_StreamBufferPtr)->y = NuCosApprox(a);
+      (*g_NuPrim_StreamBufferPtr)->z = radius * cos_theta;
+      (*g_NuPrim_StreamBufferPtr)++;
+      g_NuPrim_VertexCount++;
       angle += step;
     }
     theta += step;
@@ -19928,11 +19907,11 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
       i32 a;
       NuPrim2DAddCLR(colour);
       a = (i32)angle;
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = NuSinApprox(a) * radius;
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y;
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = NuCosApprox(a) * radius;
-      (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;
-      g_unk029dcd38++;
+      (*g_NuPrim_StreamBufferPtr)->x = NuSinApprox(a) * radius;
+      (*g_NuPrim_StreamBufferPtr)->y = y;
+      (*g_NuPrim_StreamBufferPtr)->z = NuCosApprox(a) * radius;
+      (*g_NuPrim_StreamBufferPtr)++;
+      g_NuPrim_VertexCount++;
       angle += step;
     }
     NuPrimFlushCount2();
@@ -19945,11 +19924,11 @@ void NuRndrSphereMtx(void *matrix, u32 colour, i32 segments, void *material) {
   {                                                                            \
     f32 py = (py_);                                                            \
     f32 pz = (pz_);                                                            \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = (px);                           \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = py;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = pz;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;                                   \
-    g_unk029dcd38++;                                                           \
+    (*g_NuPrim_StreamBufferPtr)->x = (px);                           \
+    (*g_NuPrim_StreamBufferPtr)->y = py;                             \
+    (*g_NuPrim_StreamBufferPtr)->z = pz;                             \
+    (*g_NuPrim_StreamBufferPtr)++;                                   \
+    g_NuPrim_VertexCount++;                                                           \
   }
 
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -20051,12 +20030,12 @@ void FUN_0071c380(NUVEC *min, NUVEC *max, numtx_s *matrix, u32 colour) {
   i32 off = 0;
   do {
     u16 idx = *(u16 *)((u8 *)g_unk00897b18 + off);
-    if (g_unk029dcc13) {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c =
+    if (g_NuPrim_NeedsOverbrightening) {
+      (*g_NuPrim_StreamBufferPtr)->colour =
           ((colour & 0xff) << 16) + alpha + ((colour >> 16) & 0xff) +
           (colour & 0xff00);
     } else {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c =
+      (*g_NuPrim_StreamBufferPtr)->colour =
           ((colour & 0xfe) << 15) + alpha + ((colour >> 1) & 0x7f00) +
           ((colour >> 17) & 0x7f);
     }
@@ -20068,10 +20047,10 @@ void FUN_0071c380(NUVEC *min, NUVEC *max, numtx_s *matrix, u32 colour) {
   off = 0;
   do {
     u16 idx = *(u16 *)((u8 *)cubeEdgeIndices + off);
-    if (g_unk029dcc13) {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c = 0xffffffff;
+    if (g_NuPrim_NeedsOverbrightening) {
+      (*g_NuPrim_StreamBufferPtr)->colour = 0xffffffff;
     } else {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c = 0xff7f7f7f;
+      (*g_NuPrim_StreamBufferPtr)->colour = 0xff7f7f7f;
     }
     OCC_POS(&corners[(i16)idx]);
     off += 2;
@@ -20153,12 +20132,12 @@ void FUN_0071c6c0(numtx_s *matrix, f32 fov, f32 aspect, f32 near_dist,
   off = 0;
   do {
     u16 idx = *(u16 *)((u8 *)g_unk00898250 + off);
-    if (g_unk029dcc13) {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c =
+    if (g_NuPrim_NeedsOverbrightening) {
+      (*g_NuPrim_StreamBufferPtr)->colour =
           ((colour & 0xff) << 16) + alpha + ((colour >> 16) & 0xff) +
           (colour & 0xff00);
     } else {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c =
+      (*g_NuPrim_StreamBufferPtr)->colour =
           ((colour & 0xfe) << 15) + alpha + ((colour >> 1) & 0x7f00) +
           ((colour >> 17) & 0x7f);
     }
@@ -20170,10 +20149,10 @@ void FUN_0071c6c0(numtx_s *matrix, f32 fov, f32 aspect, f32 near_dist,
   off = 0;
   do {
     u16 idx = *(u16 *)((u8 *)g_unk00898220 + off);
-    if (g_unk029dcc13) {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c = 0xffffffff;
+    if (g_NuPrim_NeedsOverbrightening) {
+      (*g_NuPrim_StreamBufferPtr)->colour = 0xffffffff;
     } else {
-      *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c = 0xff7f7f7f;
+      (*g_NuPrim_StreamBufferPtr)->colour = 0xff7f7f7f;
     }
     OCC_POS(&corners[(i16)idx]);
     off += 2;
@@ -20183,11 +20162,11 @@ void FUN_0071c6c0(numtx_s *matrix, f32 fov, f32 aspect, f32 near_dist,
 
 #define AXP(X, Y, Z)                                                           \
   {                                                                            \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = (X);                            \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = (Y);                            \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = (Z);                            \
-    *(u32 *)(*(PrimStream_s **)&g_unk029dcd34) += 0x18;                                 \
-    ++g_unk029dcd38;                                                           \
+    (*g_NuPrim_StreamBufferPtr)->x = (X);                            \
+    (*g_NuPrim_StreamBufferPtr)->y = (Y);                            \
+    (*g_NuPrim_StreamBufferPtr)->z = (Z);                            \
+    (*g_NuPrim_StreamBufferPtr)++;                                 \
+    ++g_NuPrim_VertexCount;                                                           \
   }
 
 // FUNCTION: LEGOBATMAN 0x0071cb10
@@ -20333,7 +20312,7 @@ i32 FUN_0071d6a0(RndrStripVtx_s *vertices, void *material, void *matrix,
   }
   FUN_006f5cc0(13, 7, (PrimMtl *)material, (DLMtx *)matrix);
   for (i = 0; i < count; ++i) {
-    PrimVtx_s *output;
+    NUPRIMVTX *output;
     f32 u;
     f32 v;
     f32 x;
@@ -20342,17 +20321,17 @@ i32 FUN_0071d6a0(RndrStripVtx_s *vertices, void *material, void *matrix,
     NuPrim2DAddCLR(vertices[i].colour);
     u = vertices[i].u;
     v = vertices[i].v;
-    output = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+    output = *g_NuPrim_StreamBufferPtr;
     output->u = u;
     output->v = v;
     x = vertices[i].position.x;
     y = vertices[i].position.y;
     z = vertices[i].position.z;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = x;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = z;
-    (*(PrimStream_s **)&g_unk029dcd34)->addr += sizeof(PrimVtx_s);
-    ++g_unk029dcd38;
+    (*g_NuPrim_StreamBufferPtr)->x = x;
+    (*g_NuPrim_StreamBufferPtr)->y = y;
+    (*g_NuPrim_StreamBufferPtr)->z = z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    ++g_NuPrim_VertexCount;
   }
   NuPrimFlushCount2();
   return 1;
@@ -20373,7 +20352,7 @@ extern "C" i32 NuRndrTri3dClip(RndrVtx3d_s *vertices, i32 count, void *matrix,
   }
   FUN_006f5cc0(12, 7, (PrimMtl *)material, (DLMtx *)matrix);
   for (i = 0; i < count; ++i) {
-    PrimVtx_s *o;
+    NUPRIMVTX *o;
     f32 u;
     f32 v;
     f32 x;
@@ -20382,17 +20361,17 @@ extern "C" i32 NuRndrTri3dClip(RndrVtx3d_s *vertices, i32 count, void *matrix,
     NuPrim2DAddCLR(vertices[i].colour);
     u = vertices[i].u;
     v = vertices[i].v;
-    o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+    o = *g_NuPrim_StreamBufferPtr;
     o->u = u;
     o->v = v;
     x = vertices[i].x;
     y = vertices[i].y;
     z = vertices[i].z;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = x;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = y;
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = z;
-    (*(PrimStream_s **)&g_unk029dcd34)->addr += sizeof(PrimVtx_s);
-    ++g_unk029dcd38;
+    (*g_NuPrim_StreamBufferPtr)->x = x;
+    (*g_NuPrim_StreamBufferPtr)->y = y;
+    (*g_NuPrim_StreamBufferPtr)->z = z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    ++g_NuPrim_VertexCount;
   }
   NuPrimFlushCount2();
   return 1;
@@ -20555,7 +20534,7 @@ void FUN_0071ddc0(f32 *p, f32 r, u16 a, u16 b, u16 c, u16 d, int flag) {
 
 #define MARKER_UV(pu, pv)                                                      \
   {                                                                            \
-    PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;                      \
+    NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;                      \
     o->u = (pu);                                                               \
     o->v = (pv);                                                               \
   }
@@ -20564,11 +20543,11 @@ void FUN_0071ddc0(f32 *p, f32 r, u16 a, u16 b, u16 c, u16 d, int flag) {
     f32 px = e->x + (corner)[0];                                               \
     f32 py = e->y + (corner)[1];                                               \
     f32 pz = e->z + (corner)[2];                                               \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->x = px;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->y = py;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->z = pz;                             \
-    (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr++;                                   \
-    g_unk029dcd38++;                                                           \
+    (*g_NuPrim_StreamBufferPtr)->x = px;                             \
+    (*g_NuPrim_StreamBufferPtr)->y = py;                             \
+    (*g_NuPrim_StreamBufferPtr)->z = pz;                             \
+    (*g_NuPrim_StreamBufferPtr)++;                                   \
+    g_NuPrim_VertexCount++;                                                           \
   }
 
 // Draws each queued marker (see FUN_0071ddc0) as a rotated flat square, then
@@ -20691,7 +20670,7 @@ static f32 g_unk02a10c40;
   {                                                                            \
     NuPrim2DAddCLR(colour);                                                      \
     f32 v_ = (pv);                                                             \
-    PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;                      \
+    NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;                      \
     o->u = (pu);                                                               \
     o->v = v_;                                                                 \
     NuPrim2DAddXYZ(px, py, pz);                                                \
@@ -20892,11 +20871,11 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
   cnt += draw ? 6 : 0;
   if (cnt == 0) {
     for (i32 i = 0; i < 3; i++) {
-      if (g_unk029dcc13)
-        *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c = 0;
+      if (g_NuPrim_NeedsOverbrightening)
+        (*g_NuPrim_StreamBufferPtr)->colour = 0;
       else
-        *(u32 *)&(*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr->c = 0;
-      PrimVtx_s *o = (*(PrimStream_s **)&g_unk029dcd34)->vertex_ptr;
+        (*g_NuPrim_StreamBufferPtr)->colour = 0;
+      NUPRIMVTX *o = *g_NuPrim_StreamBufferPtr;
       o->u = 0.0f;
       o->v = 0.0f;
       NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);
@@ -20904,7 +20883,7 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
   }
   NuPrimFlushCount();
   NuPrimCSPos--;
-  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
 }
 
 struct Unk71f0e0 {
@@ -23574,7 +23553,7 @@ void FUN_007228d0(i32 paused) {
         NuPrim2DAddCLR(
             (alphas[1 - (k & 1)] << 24) | ((blues[1 - (k & 1)] & 0xff) << 16) |
             ((greens[1 - (k & 1)] & 0xff) << 8) | (reds[1 - (k & 1)] & 0xff));
-        Unk029dcd34 *vertex = *g_unk029dcd34;
+        NUPRIMVTX *vertex = *g_NuPrim_StreamBufferPtr;
         vertex->u = tex_u[k];
         vertex->v = tex_v[k];
         NuPrim2DAddXYZ(vertices[k].x * ((f32)PS2_VREZ_W / PS2_REZ_W),
@@ -23582,7 +23561,7 @@ void FUN_007228d0(i32 paused) {
                        vertices[k].z);
       }
       NuPrimFlushCount();
-      i32 restore = g_unk00b0bab8[--NuPrimCSPos];
+      i32 restore = NuPrimCoordSystemStack[--NuPrimCSPos];
       FUN_006ef3d0(restore);
       vertices[1].x = vertices[0].x;
       vertices[1].y = vertices[0].y;
@@ -23829,7 +23808,7 @@ void FUN_007233b0(i32 paused) {
         FUN_006f5b20(13, 7, (PrimMtl *)g_unk029ee7f0.f_0);
         for (k = 0; k < 4; ++k) {
           NuPrim2DAddCLR(e->color);
-          Unk029dcd34 *vertex = *g_unk029dcd34;
+          NUPRIMVTX *vertex = *g_NuPrim_StreamBufferPtr;
           vertex->u = tex_u[k];
           vertex->v = tex_v[k];
           NuPrim2DAddXYZ(vertices[k].x * ((f32)PS2_VREZ_W / PS2_REZ_W),
@@ -23837,7 +23816,7 @@ void FUN_007233b0(i32 paused) {
                          vertices[k].z);
         }
         NuPrimFlushCount();
-        i32 restore = g_unk00b0bab8[--NuPrimCSPos];
+        i32 restore = NuPrimCoordSystemStack[--NuPrimCSPos];
         FUN_006ef3d0(restore);
         vertices[1].x = vertices[0].x;
         vertices[1].y = vertices[0].y;
@@ -23962,32 +23941,32 @@ extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d) {
 // FUNCTION: LEGOBATMAN 0x00724040
 extern "C" void RenderPostClearScreen(void) {
   i32 restore_mode;
-  Unk029dcd34 *vertex;
+  NUPRIMVTX *vertex;
   ++NuPrimCSPos;
   FUN_006ef3d0(1);
   FUN_006f5b20(13, 7, NULL);
   NuPrim2DAddCLR(0x80000000);
-  vertex = *g_unk029dcd34;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 0.0f;
   vertex->v = 0.0f;
   NuPrim2DAddXYZ(-1.0f, -1.0f, 0.0f);
   NuPrim2DAddCLR(0x80000000);
-  vertex = *g_unk029dcd34;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 1.0f;
   vertex->v = 0.0f;
   NuPrim2DAddXYZ(1.0f, -1.0f, 0.0f);
   NuPrim2DAddCLR(0x80000000);
-  vertex = *g_unk029dcd34;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 0.0f;
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(-1.0f, 1.0f, 0.0f);
   NuPrim2DAddCLR(0x80000000);
-  vertex = *g_unk029dcd34;
+  vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = 1.0f;
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(1.0f, 1.0f, 0.0f);
   NuPrimFlushCount();
-  restore_mode = g_unk00b0bab8[NuPrimCSPos - 1];
+  restore_mode = NuPrimCoordSystemStack[NuPrimCSPos - 1];
   --NuPrimCSPos;
   FUN_006ef3d0(restore_mode);
 }
@@ -24455,7 +24434,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
     x1 += step_x;
   }
   --NuPrimCSPos;
-  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
 }
 
 // GLOBAL: LEGOBATMAN 0x029f4638
@@ -29220,7 +29199,7 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
           NuQFntAddVertexInline(colour, left, bottom, z, u0, v0);
           NuQFntAddVertexInline(colour, left, top, z, u0, v1);
         } else {
-          struct Unk029dcd34 *vertex;
+          NUPRIMVTX *vertex;
           f32 u0;
           f32 v0;
           f32 u1;
@@ -29228,14 +29207,14 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
           NuPrim2DAddCLR(colour);
           v0 = inverse_texture_height * glyph->y;
           u0 = inverse_texture_width * glyph->x;
-          vertex = *g_unk029dcd34;
+          vertex = *g_NuPrim_StreamBufferPtr;
           vertex->u = u0;
           vertex->v = v0;
           NuPrim2DAddXYZ(left, top, 0.0f);
           NuPrim2DAddCLR(colour);
           v1 = (glyph->y + font->height) * inverse_texture_height;
           u1 = (glyph->x + glyph->width) * inverse_texture_width;
-          vertex = *g_unk029dcd34;
+          vertex = *g_NuPrim_StreamBufferPtr;
           vertex->u = u1;
           vertex->v = v1;
           NuPrim2DAddXYZ(right, bottom, 0.0f);
@@ -29250,7 +29229,7 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
       NuPrimFlushCount();
     }
     NuPrimCSPos--;
-    FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
+    FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
   }
 }
 
@@ -32615,7 +32594,7 @@ void FUN_007340f0(i32 rows, i32 cols, Mtl7340f0 *material,
     x0 += step_x;
     x1 += step_x;
   }
-  i32 restore_mode = g_unk00b0bab8[--NuPrimCSPos];
+  i32 restore_mode = NuPrimCoordSystemStack[--NuPrimCSPos];
   FUN_006ef3d0(restore_mode);
   (*(RPV_PREFIX *)&RenderPostViewportPrefix) = saved_prefix;
 }
@@ -36741,7 +36720,7 @@ i32 FUN_00713a10(void);
 
 static inline void NuPrim2DColourUV(f32 u, f32 v) {
   NuPrim2DAddCLR(0xff000000);
-  Unk029dcd34 *vertex = *g_unk029dcd34;
+  NUPRIMVTX *vertex = *g_NuPrim_StreamBufferPtr;
   vertex->u = u;
   vertex->v = v;
 }
@@ -36768,7 +36747,7 @@ void FUN_00737e20(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width,
   NuPrim2DColourUV(0.0f, 0.0f);
   NuPrim2DAddXYZ(clear_right, clear_bottom, 0.0f);
   NuPrimFlushCount();
-  FUN_006ef3d0(g_unk00b0bab8[--NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[--NuPrimCSPos]);
   NuPrimCSPos++;
   FUN_006ef3d0(coordinate_mode);
   FUN_006f5b20(13, 7, (PrimMtl *)g_unk029f3f98);
@@ -36783,6 +36762,6 @@ void FUN_00737e20(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width,
   NuPrim2DColourUV(1.0f, 1.0f);
   NuPrim2DAddXYZ(mask_right, mask_bottom, 1.0f);
   NuPrimFlushCount();
-  FUN_006ef3d0(g_unk00b0bab8[--NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[--NuPrimCSPos]);
   NuRndrEndScene();
 }

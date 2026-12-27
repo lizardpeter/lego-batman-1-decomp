@@ -5489,11 +5489,11 @@ void InteractiveDisplay::TransformDisplayToScreen(VuVec &screen, f32 x, f32 y,
 void InteractiveDisplay::PrimAddXYZ(f32 x, f32 y, f32 z) const {
   VuVec out;
   TransformDisplayToLocal(out, x, y, z);
-  (*g_unk029dcd34)->x = out.x;
-  (*g_unk029dcd34)->y = out.y;
-  (*g_unk029dcd34)->z = out.z;
-  (*g_unk029dcd34)++;
-  g_unk029dcd38++;
+  (*g_NuPrim_StreamBufferPtr)->x = out.x;
+  (*g_NuPrim_StreamBufferPtr)->y = out.y;
+  (*g_NuPrim_StreamBufferPtr)->z = out.z;
+  (*g_NuPrim_StreamBufferPtr)++;
+  g_NuPrim_VertexCount++;
 }
 
 // FUNCTION: LEGOBATMAN 0x005c4610
@@ -5792,27 +5792,27 @@ void InteractiveDisplay::RenderSolidCircle(_vuv_s const &centre, f32 r,
     VuVec out0;
     NuPrim2DAddCLR(colour);
     TransformDisplayToLocal(out0, cc[0], cc[1], depth);
-    (*g_unk029dcd34)->x = out0.x;
-    (*g_unk029dcd34)->y = out0.y;
-    (*g_unk029dcd34)->z = out0.z;
-    (*g_unk029dcd34)++;
-    g_unk029dcd38++;
+    (*g_NuPrim_StreamBufferPtr)->x = out0.x;
+    (*g_NuPrim_StreamBufferPtr)->y = out0.y;
+    (*g_NuPrim_StreamBufferPtr)->z = out0.z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    g_NuPrim_VertexCount++;
     VuVec out1;
     NuPrim2DAddCLR(colour);
     TransformDisplayToLocal(out1, p[0], p[1], depth);
-    (*g_unk029dcd34)->x = out1.x;
-    (*g_unk029dcd34)->y = out1.y;
-    (*g_unk029dcd34)->z = out1.z;
-    (*g_unk029dcd34)++;
-    g_unk029dcd38++;
+    (*g_NuPrim_StreamBufferPtr)->x = out1.x;
+    (*g_NuPrim_StreamBufferPtr)->y = out1.y;
+    (*g_NuPrim_StreamBufferPtr)->z = out1.z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    g_NuPrim_VertexCount++;
     VuVec out2;
     NuPrim2DAddCLR(colour);
     TransformDisplayToLocal(out2, q[0], q[1], depth);
-    (*g_unk029dcd34)->x = out2.x;
-    (*g_unk029dcd34)->y = out2.y;
-    (*g_unk029dcd34)->z = out2.z;
-    (*g_unk029dcd34)++;
-    g_unk029dcd38++;
+    (*g_NuPrim_StreamBufferPtr)->x = out2.x;
+    (*g_NuPrim_StreamBufferPtr)->y = out2.y;
+    (*g_NuPrim_StreamBufferPtr)->z = out2.z;
+    (*g_NuPrim_StreamBufferPtr)++;
+    g_NuPrim_VertexCount++;
     a += step;
     b += step;
   } while (a < 0x10000);
@@ -5878,11 +5878,11 @@ __forceinline void AddLineVertex(InteractiveDisplay *proj, u32 colour, f32 x,
   VuVec out;
   NuPrim2DAddCLR(colour);
   proj->TransformDisplayToLocal(out, x, y, z);
-  (*g_unk029dcd34)->x = out.x;
-  (*g_unk029dcd34)->y = out.y;
-  (*g_unk029dcd34)->z = out.z;
-  (*g_unk029dcd34)++;
-  g_unk029dcd38++;
+  (*g_NuPrim_StreamBufferPtr)->x = out.x;
+  (*g_NuPrim_StreamBufferPtr)->y = out.y;
+  (*g_NuPrim_StreamBufferPtr)->z = out.z;
+  (*g_NuPrim_StreamBufferPtr)++;
+  g_NuPrim_VertexCount++;
 }
 
 // Draws a thick line strip: per segment, two triangles offset sideways by

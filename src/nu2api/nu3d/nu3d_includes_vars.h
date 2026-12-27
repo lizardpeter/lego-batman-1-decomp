@@ -228,7 +228,7 @@ extern Unk_009a7220_s g_unk009a7220;
 // of the form f_<offset> are made up.
 
 // GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 g_unk00b0bab8[16];
+extern i32 NuPrimCoordSystemStack[16];
 
 struct Unk007213d0;
 typedef struct Unk_029f4018_s { // size 0x404

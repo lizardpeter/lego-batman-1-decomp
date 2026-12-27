@@ -13,10 +13,17 @@
 #include "../nu3d/nu3d_pc_includes_api.h"
 #include "nuvec_unk_api.h"
 
+// A vertex of the 2D and 3D primitives. Name made up.
+struct NUPRIMVTX {
+  f32 x, y, z; // 0x00
+  u32 colour;  // 0x0c
+  f32 u, v;    // 0x10
+};
+
 // GLOBAL: LEGOBATMAN 0x029dcd34
-extern struct Unk029dcd34 **g_unk029dcd34;
+extern NUPRIMVTX **g_NuPrim_StreamBufferPtr;
 // GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 g_unk00b0bab8[];
+extern i32 NuPrimCoordSystemStack[];
 
 static f32 NuFabs(f32 f) {
   u32 bits = *(u32 *)&f & 0x7fffffff;
@@ -122,34 +129,28 @@ static void NuMtxSetTransInline(f32 *m, f32 *v) {
 }
 
 // 105 bytes, colour in eax: store an ABGR colour into the current 2D prim
-// vertex (*g_unk029dcd34)->colour, as ARGB when g_unk029dcc13 is set, else
+// vertex (*g_NuPrim_StreamBufferPtr)->colour, as ARGB when g_NuPrim_NeedsOverbrightening is set, else
 // with each channel halved (0x80 = full). Mac: local `_NuPrim2DAddCLR` in 9
 // TUs, same body; 9 copies here too.
-struct Unk029dcd34 {
-  f32 x, y, z; // 0x00
-  u32 colour;  // 0x0c
-  f32 u, v;    // 0x10
-};
-
 // GLOBAL: LEGOBATMAN 0x029dcc13
-extern u8 g_unk029dcc13;
+extern u8 g_NuPrim_NeedsOverbrightening;
 // GLOBAL: LEGOBATMAN 0x029dcd38
-extern i32 g_unk029dcd38; // 2D prim vertex count
+extern i32 g_NuPrim_VertexCount; // 2D prim vertex count
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 NuPrimCSPos;
 
 static void NuPrim2DAddCLR(u32 c) {
-  if (g_unk029dcc13)
-    (*g_unk029dcd34)->colour = ((c >> 16) & 0xff) + ((c & 0xff) << 16) +
+  if (g_NuPrim_NeedsOverbrightening)
+    (*g_NuPrim_StreamBufferPtr)->colour = ((c >> 16) & 0xff) + ((c & 0xff) << 16) +
                                (c & 0xff000000) + (c & 0xff00);
   else
-    (*g_unk029dcd34)->colour = ((c >> 1) & 0x7f00) + ((c & 0xfe) << 15) +
+    (*g_NuPrim_StreamBufferPtr)->colour = ((c >> 1) & 0x7f00) + ((c & 0xfe) << 15) +
                                ((c >> 17) & 0x7f) + (c & 0xff000000);
 }
 
 // 22 bytes: the current 2D prim vertex's uv. Name unproven.
 static void NuPrim2DAddUVInline(f32 u, f32 v) {
-  struct Unk029dcd34 *vtx = *g_unk029dcd34;
+  NUPRIMVTX *vtx = *g_NuPrim_StreamBufferPtr;
   vtx->u = u;
   vtx->v = v;
 }
@@ -157,11 +158,11 @@ static void NuPrim2DAddUVInline(f32 u, f32 v) {
 // 51 bytes: the current 2D prim vertex's position, then the next vertex
 // (Mac NuPrim2DAddXYZ is global; these are per-TU copies). Name unproven.
 static void NuPrim2DAddXYZInline(f32 x, f32 y, f32 z) {
-  (*g_unk029dcd34)->x = x;
-  (*g_unk029dcd34)->y = y;
-  (*g_unk029dcd34)->z = z;
-  (*g_unk029dcd34)++;
-  g_unk029dcd38++;
+  (*g_NuPrim_StreamBufferPtr)->x = x;
+  (*g_NuPrim_StreamBufferPtr)->y = y;
+  (*g_NuPrim_StreamBufferPtr)->z = z;
+  (*g_NuPrim_StreamBufferPtr)++;
+  g_NuPrim_VertexCount++;
 }
 
 // 15 bytes, cs in eax: push a coordinate system. Name unproven.
@@ -173,7 +174,7 @@ static void NuPrimPushCoordSystemInline(i32 cs) {
 // 28 bytes: pop back to the previous coordinate system. Name unproven.
 static void NuPrimPopCoordSystemInline(void) {
   NuPrimCSPos--;
-  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
 }
 
 // 18 bytes, out in esi, v in eax: normalise xyz, w = 1; name unproven.

@@ -253,7 +253,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
       m_oSingleton.displays[i]->Render();
   }
   NuPrimCSPos--;
-  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
   if (scene)
     NuRndrEndScene();
   m_oSingleton.was_paused = Paused;

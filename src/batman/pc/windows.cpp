@@ -822,7 +822,7 @@ extern "C" void PCRenderMouseCursor(f32 size) {
   FUN_006ef3d0(2);
   NuRndrRectUV2dNoScale(x, y, 0.0f, width, size, 0.0f, 0.0f, 1.0f, 1.0f, -1,
                         g_mouseCursorMtl);
-  FUN_006ef3d0(g_unk00b0bab8[--NuPrimCSPos]);
+  FUN_006ef3d0(NuPrimCoordSystemStack[--NuPrimCSPos]);
 }
 
 // from saga-pc nu2api/pc_window.cpp

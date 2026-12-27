@@ -6211,7 +6211,7 @@ struct Unk6ebe80Mat {
   u32 attribs;
 };
 
-void *g_unk029d106c;
+void *g_NuPrimVertexBuffer;
 
 struct Unk006ebd10Prim {
   i32 type;
@@ -6226,7 +6226,7 @@ void Unk_006ebd10(Unk006ebd10Prim *p) {
       (FUN_006930a0() != 0 || ((u8 *)g_unk029dcbf4)[0x99] == 0xa8 ||
        ((u8 *)g_unk029dcbf4)[0x99] == 0xab) &&
       p->count != 0) {
-    PCDeviceSetStreamSource(0, g_unk029d106c, 0, 0x18);
+    PCDeviceSetStreamSource(0, g_NuPrimVertexBuffer, 0, 0x18);
     switch (p->type) {
     case 16:
       if (p->count > 2) {
@@ -7721,7 +7721,7 @@ extern i32 g_unk029df988;
 // GLOBAL: LEGOBATMAN 0x029dcc12
 static u8 g_unk029dcc12;
 // GLOBAL: LEGOBATMAN 0x029dcc13
-u8 g_unk029dcc13;
+u8 g_NuPrim_NeedsOverbrightening;
 // GLOBAL: LEGOBATMAN 0x009a2344
 f32 g_unk009a2344 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009a2344
@@ -8446,33 +8446,32 @@ void FUN_006eea60(DEBRIS_INFO *effect) {
   }
 }
 
-void *g_unk029d1040;
-extern void *g_unk029d106c;
-struct PrimStream_s;
+NUPRIMVTX *g_NuPrimVertexBufferPtr;
+extern void *g_NuPrimVertexBuffer;
 // GLOBAL: LEGOBATMAN 0x029dcd34
-Unk029dcd34 **g_unk029dcd34;
+NUPRIMVTX **g_NuPrim_StreamBufferPtr;
 // GLOBAL: LEGOBATMAN 0x029dcd54
 i32 g_unk029dcd54;
 
 // FUNCTION: LEGOBATMAN 0x006ef190
 void Unk_006ef190(void) {
-  if (((i32)g_unk029d1040) == 0) {
+  if (g_NuPrimVertexBufferPtr == 0) {
     g_unk029dcd54 = 0;
     NudxFw_D3DBeginCriticalSection();
-    FUN_005314f0(0, 0, (i32)(i32 *)&g_unk029d1040, 0x2000,
-                 (Unk_VtObj2 *)g_unk029d106c);
+    FUN_005314f0(0, 0, (i32)&g_NuPrimVertexBufferPtr, 0x2000,
+                 (Unk_VtObj2 *)g_NuPrimVertexBuffer);
     NudxFw_D3DEndCriticalSection();
-    (*(i32 **)&(*(PrimStream_s **)&g_unk029dcd34)) = (i32 *)&g_unk029d1040;
+    g_NuPrim_StreamBufferPtr = &g_NuPrimVertexBufferPtr;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x006ef1e0
 void Unk_006ef1e0(void) {
-  if (((i32)g_unk029d1040) != 0) {
+  if (g_NuPrimVertexBufferPtr != 0) {
     NudxFw_D3DBeginCriticalSection();
-    FUN_00531520((Unk_VtObj *)g_unk029d106c);
+    FUN_00531520((Unk_VtObj *)g_NuPrimVertexBuffer);
     NudxFw_D3DEndCriticalSection();
-    (*(i32 *)&g_unk029d1040) = 0;
+    g_NuPrimVertexBufferPtr = 0;
   }
 }
 
@@ -8501,15 +8500,15 @@ struct PrimPacket { // 0x38
 };
 
 // GLOBAL: LEGOBATMAN 0x029d1040
-extern void *g_unk029d1040;
+extern NUPRIMVTX *g_NuPrimVertexBufferPtr;
 // GLOBAL: LEGOBATMAN 0x029edb64
 numtl_s *g_unk029edb64;
 // GLOBAL: LEGOBATMAN 0x029de420
 numtl_s *g_unk029de420;
 // GLOBAL: LEGOBATMAN 0x029dcc13
-extern u8 g_unk029dcc13;
+extern u8 g_NuPrim_NeedsOverbrightening;
 // GLOBAL: LEGOBATMAN 0x029dcd38
-i32 g_unk029dcd38;
+i32 g_NuPrim_VertexCount;
 // GLOBAL: LEGOBATMAN 0x029dcd3c
 static i32 *g_unk029dcd3c = 0;
 // GLOBAL: LEGOBATMAN 0x029dcd40
@@ -8545,34 +8544,34 @@ f32 NuPrimYBias;
 // functions below (one unit in the original).
 // FUNCTION: LEGOBATMAN 0x006ef210
 void NuPrimFlushCount(void) {
-  *g_unk029dcd3c = g_unk029dcd38;
-  (*(u32 *)&g_unk029dcd54) += g_unk029dcd38;
-  g_unk029dcd38 = 0;
+  *g_unk029dcd3c = g_NuPrim_VertexCount;
+  (*(u32 *)&g_unk029dcd54) += g_NuPrim_VertexCount;
+  g_NuPrim_VertexCount = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006ef240
 void NuPrimFlushCount2(void) {
-  *g_unk029dcd3c = g_unk029dcd38;
-  (*(u32 *)&g_unk029dcd54) += g_unk029dcd38;
-  g_unk029dcd38 = 0;
+  *g_unk029dcd3c = g_NuPrim_VertexCount;
+  (*(u32 *)&g_unk029dcd54) += g_NuPrim_VertexCount;
+  g_NuPrim_VertexCount = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006ef270
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z) {
-  ((NUPRIM_SBP *)(*(PrimStream_s **)&g_unk029dcd34))->vertex_ptr->x =
+  (*g_NuPrim_StreamBufferPtr)->x =
       NuPrimXScale * x + NuPrimXBias;
-  ((NUPRIM_SBP *)(*(PrimStream_s **)&g_unk029dcd34))->vertex_ptr->y =
+  (*g_NuPrim_StreamBufferPtr)->y =
       NuPrimYScale * y + NuPrimYBias;
-  ((NUPRIM_SBP *)(*(PrimStream_s **)&g_unk029dcd34))->vertex_ptr->z = z;
-  ((NUPRIM_SBP *)(*(PrimStream_s **)&g_unk029dcd34))->addr += sizeof(NULGTVERTEX);
-  g_unk029dcd38++;
+  (*g_NuPrim_StreamBufferPtr)->z = z;
+  (*g_NuPrim_StreamBufferPtr)++;
+  g_NuPrim_VertexCount++;
 
-  if (g_unk009a1a2c == 0x10 && (g_unk029dcd38 & 1) == 0) {
+  if (g_unk009a1a2c == 0x10 && (g_NuPrim_VertexCount & 1) == 0) {
     /* Expand the two sprite corners just written into two triangles. */
-    NULGTVERTEX *next = ((NUPRIM_SBP *)(*(PrimStream_s **)&g_unk029dcd34))->vertex_ptr;
-    ((NUPRIM_SBP *)(*(PrimStream_s **)&g_unk029dcd34))->void_ptr = next + 4;
-    g_unk029dcd38 += 4;
+    NUPRIMVTX *next = *g_NuPrim_StreamBufferPtr;
+    *g_NuPrim_StreamBufferPtr = next + 4;
+    g_NuPrim_VertexCount += 4;
     next[0] = next[-1];
     next[1] = next[-1];
     next[2].x = next[-2].x;
@@ -8604,7 +8603,7 @@ void NuRndrRoundDownTo24(u32 *, i32) {
 
 // FUNCTION: LEGOBATMAN 0x006ef3d0
 void FUN_006ef3d0(i32 mode) {
-  g_unk00b0bab8[NuPrimCSPos] = mode;
+  NuPrimCoordSystemStack[NuPrimCSPos] = mode;
   switch (mode) {
   case 0:
     NuPrimXScale = 0.003125f;
@@ -8627,18 +8626,18 @@ void FUN_006ef3d0(i32 mode) {
 
 // FUNCTION: LEGOBATMAN 0x006ef450
 void NuRndrReleaseVertexBuffer(void) {
-  if (g_unk029d1040 != 0) {
+  if (g_NuPrimVertexBufferPtr != 0) {
     NudxFw_D3DBeginCriticalSection();
-    FUN_00531520((Unk_VtObj *)g_unk029d106c);
+    FUN_00531520((Unk_VtObj *)g_NuPrimVertexBuffer);
     NudxFw_D3DEndCriticalSection();
-    g_unk029d1040 = 0;
+    g_NuPrimVertexBufferPtr = 0;
   }
-  PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&g_unk029d106c);
+  PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&g_NuPrimVertexBuffer);
 }
 
 // FUNCTION: LEGOBATMAN 0x006ef490
 void FUN_006ef490(void) {
-  PCDeviceCreateVertexBuffer(g_unk029dcd4c, 0x208, 0, 0, &g_unk029d106c);
+  PCDeviceCreateVertexBuffer(g_unk029dcd4c, 0x208, 0, 0, &g_NuPrimVertexBuffer);
 }
 
 u8 NuPortalVisibilityBits[632];
@@ -12893,7 +12892,7 @@ void Unk_006f50d0(Unk006f50d0Item *item) {
     FUN_006ec890();
   }
   if (item->type != 6) {
-    PCDeviceSetStreamSource(0, g_unk029d106c, 0, 0x18);
+    PCDeviceSetStreamSource(0, g_NuPrimVertexBuffer, 0, 0x18);
   }
   switch (item->type) {
   case 6: {
@@ -13242,21 +13241,21 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
   Unk006f16d0Cursor *primitive_buffer;
   Unk006f16d0Cursor *cursor;
   PrimPacket *packet;
-  if (g_unk029d1040 == 0) {
+  if (g_NuPrimVertexBufferPtr == 0) {
     (*(u32 *)&g_unk029dcd54) = 0;
     NudxFw_D3DBeginCriticalSection();
-    FUN_005314f0(0, 0, (i32)&g_unk029d1040, 0x2000,
-                 (Unk_VtObj2 *)g_unk029d106c);
+    FUN_005314f0(0, 0, (i32)&g_NuPrimVertexBufferPtr, 0x2000,
+                 (Unk_VtObj2 *)g_NuPrimVertexBuffer);
     NudxFw_D3DEndCriticalSection();
-    (*(void ***)(NUPRIM_SBP **)&(*(PrimStream_s **)&g_unk029dcd34)) = &g_unk029d1040;
+    g_NuPrim_StreamBufferPtr = &g_NuPrimVertexBufferPtr;
   }
   if (material == 0) {
     material = ((PrimMtl *)g_unk029edb64);
   }
   if (material->texture_id != 0 || material->kind == 0xa8) {
-    g_unk029dcc13 = 1;
+    g_NuPrim_NeedsOverbrightening = 1;
   } else {
-    g_unk029dcc13 = 0;
+    g_NuPrim_NeedsOverbrightening = 0;
   }
   ((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p =
       (u8 *)(((u32)((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p + 15) &
@@ -13295,9 +13294,9 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
   primitive_buffer->p = (u8 *)(packet + 1);
   packet->primitive_type = primitive_type;
   g_unk029dcd3c = &packet->vertex_count;
-  g_unk029dcd38 = 0;
+  g_NuPrim_VertexCount = 0;
   g_unk009a1a2c = primitive_type;
-  packet->vertex_buffer = g_unk029d106c;
+  packet->vertex_buffer = g_NuPrimVertexBuffer;
   packet->buffer_offset = (*(u32 *)&g_unk029dcd54);
   list->items[0] = 0x93;
   list->items[1] = 3;
@@ -13317,22 +13316,22 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
   Unk006f16d0Cursor *cursor;
   void *transform;
   PrimPacket *packet;
-  if (g_unk029d1040 == 0) {
+  if (g_NuPrimVertexBufferPtr == 0) {
     (*(u32 *)&g_unk029dcd54) = 0;
     NudxFw_D3DBeginCriticalSection();
-    FUN_005314f0(0, 0, (i32)&g_unk029d1040, 0x2000,
-                 (Unk_VtObj2 *)g_unk029d106c);
+    FUN_005314f0(0, 0, (i32)&g_NuPrimVertexBufferPtr, 0x2000,
+                 (Unk_VtObj2 *)g_NuPrimVertexBuffer);
     NudxFw_D3DEndCriticalSection();
-    (*(void ***)(NUPRIM_SBP **)&(*(PrimStream_s **)&g_unk029dcd34)) = &g_unk029d1040;
+    g_NuPrim_StreamBufferPtr = &g_NuPrimVertexBufferPtr;
   }
   PrimMtl *fallback = (PrimMtl *)g_unk029de420;
   if (material == 0) {
     material = fallback;
   }
   if (material->texture_id != 0 || material->kind == 0xa8) {
-    g_unk029dcc13 = 1;
+    g_NuPrim_NeedsOverbrightening = 1;
   } else {
-    g_unk029dcc13 = 0;
+    g_NuPrim_NeedsOverbrightening = 0;
   }
   list = material->display_list;
   if (list != 0) {
@@ -13370,7 +13369,7 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
   primitive_buffer->p = (u8 *)(packet + 1);
   packet->primitive_type = primitive_type;
   g_unk029dcd3c = &packet->vertex_count;
-  packet->vertex_buffer = g_unk029d106c;
+  packet->vertex_buffer = g_NuPrimVertexBuffer;
   packet->buffer_offset = (*(u32 *)&g_unk029dcd54);
   list->items[0] = 0x8c;
   list->items[1] = 3;
@@ -15608,11 +15607,11 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   NuShaderManagerBindShader(0);
   g_nutex_029dcbec = 0;
   g_nutex_029dcbf0 = 0;
-  if (g_unk029d1040) {
+  if (g_NuPrimVertexBufferPtr) {
     NudxFw_D3DBeginCriticalSection();
-    FUN_00531520((Unk_VtObj *)g_unk029d106c);
+    FUN_00531520((Unk_VtObj *)g_NuPrimVertexBuffer);
     NudxFw_D3DEndCriticalSection();
-    g_unk029d1040 = 0;
+    g_NuPrimVertexBufferPtr = 0;
   }
   i32 n = nuspecial_vertex_noffsets;
   if (n > 0) {

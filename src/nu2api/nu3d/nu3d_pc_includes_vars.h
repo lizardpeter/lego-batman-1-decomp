@@ -158,10 +158,8 @@ extern RenderPostViewportPrefix_vars RenderPostViewportPrefix;
 // GLOBAL: LEGOBATMAN 0x029dcd30
 extern i32 NuDebrisFrameVertexCount;
 
-struct PrimStream_s;
-struct Unk029dcd34;
 // GLOBAL: LEGOBATMAN 0x029dcd34
-extern Unk029dcd34 **g_unk029dcd34;
+extern struct NUPRIMVTX **g_NuPrim_StreamBufferPtr;
 
 // GLOBAL: LEGOBATMAN 0x029dcd48
 extern f32 NuPrimYBias;
