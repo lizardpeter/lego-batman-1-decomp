@@ -1969,8 +1969,9 @@ void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
 void CutScene_Cb_0061b9d0(void *rigid, nuhspecial_s *instance, NUMTX *matrix);
 
 struct CutUpdateInst_s;
+struct instnugcutscene_s;
 // GLOBAL: LEGOBATMAN 0x00ad7578
-extern CutUpdateInst_s *g_cutSceneLoadingInstance_ad7578;
+extern volatile struct instnugcutscene_s *CutSceneLoadingInstance;
 // GLOBAL: LEGOBATMAN 0x00acb7fc
 volatile int g_streamCutIssued_acb7fc;
 void bgLoadStreamCutScene_0061b970(void *);
@@ -1986,7 +1987,7 @@ void instNuGCutSceneServiceLoad(void);
 
 // FUNCTION: LEGOBATMAN 0x0061b970
 void bgLoadStreamCutScene_0061b970(void *param) {
-  if ((i32)g_cutSceneLoadingInstance_ad7578) {
+  if (CutSceneLoadingInstance) {
     Unk_00618700((const char *)nuapi_forced_frame_time);
     instNuGCutSceneServiceLoad();
   }
@@ -1994,7 +1995,7 @@ void bgLoadStreamCutScene_0061b970(void *param) {
 
 // FUNCTION: LEGOBATMAN 0x0061b990
 void CutScenes_BGLoadManager() {
-  if (((i32)g_cutSceneLoadingInstance_ad7578) != 0 &&
+  if (CutSceneLoadingInstance != 0 &&
       g_streamCutIssued_acb7fc == 0) {
     g_streamCutIssued_acb7fc = 1;
     bgPostRequest((void *)bgLoadStreamCutScene_0061b970,

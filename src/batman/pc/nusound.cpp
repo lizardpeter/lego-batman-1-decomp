@@ -1978,18 +1978,15 @@ void NuSoundMgrUnk00536160() {
 // FUNCTION: LEGOBATMAN 0x00536180
 void NuSound3StopSFX() { ((UnkNuSoundMgr3 *)&g_nuSoundMgr)->Unk00535ec0(); }
 
-extern void(__stdcall *g_nuSoundSleepFn)(int);
-
 // FUNCTION: LEGOBATMAN 0x00536190
 void NuSoundMgrStopAllWait(int wait) {
   ((UnkNuSoundMgr3 *)&g_nuSoundMgr)->Unk00535ec0();
   if (wait) {
     NuSoundStopStereo(g_nuSoundUnk009e6de0);
     NuSoundStopStereo(g_unk0094eabc);
-    void(__stdcall * sleepFn)(int) = g_nuSoundSleepFn;
     while (NuSoundGetStateUnk(g_nuSoundUnk009e6de0) ||
            NuSoundGetStateUnk(g_unk0094eabc)) {
-      sleepFn(10);
+      Sleep(10);
     }
   }
 }

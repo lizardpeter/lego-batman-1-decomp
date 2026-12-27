@@ -4698,7 +4698,8 @@ struct CsHandle {
 extern CsAppCommand *g_unk00ad75dc;
 void instNuGCutScenePlay(INSTNUGCUTSCENE *instance, i32 forward);
 
-extern volatile INSTNUGCUTSCENE *g_Unk00ad7578;
+// GLOBAL: LEGOBATMAN 0x00ad7578
+volatile struct instnugcutscene_s *CutSceneLoadingInstance;
 // GLOBAL: LEGOBATMAN 0x00ad75cc
 i32 g_unk00ad75cc;
 char *NuStrStr(char *haystack, const char *needle);
@@ -4740,48 +4741,48 @@ void instNuGCutSceneServiceLoad(void) {
   INSTNUGCUTSCENE *instance;
   CUT_SCENE_LOAD *stream;
 
-  if (g_Unk00ad7578 == 0 || g_unk00ad75cc != 0 || g_Unk00ad7578->scene == 0) {
+  if (CutSceneLoadingInstance == 0 || g_unk00ad75cc != 0 || CutSceneLoadingInstance->scene == 0) {
     return;
   }
-  NuStrCpy(path, g_Unk00ad7578->scene->filename);
+  NuStrCpy(path, CutSceneLoadingInstance->scene->filename);
   dot = NuStrStr(path, ".");
   NuStrCpy(extension, dot);
-  tens = (g_Unk00ad7578->stream_index + 1) / 10;
-  units = (g_Unk00ad7578->stream_index + 1) % 10;
+  tens = (CutSceneLoadingInstance->stream_index + 1) / 10;
+  units = (CutSceneLoadingInstance->stream_index + 1) % 10;
   if (tens != 0) {
     *dot++ = (char)('0' + tens);
   }
   *dot++ = (char)('0' + units);
   NuStrCpy(dot, extension);
-  instance = (INSTNUGCUTSCENE *)g_Unk00ad7578;
+  instance = (INSTNUGCUTSCENE *)CutSceneLoadingInstance;
   buffer = const_cast<VARIPTR &>(instance->pending_stream);
   instance->pending_stream.void_ptr = 0;
   if (buffer.void_ptr == 0) {
     return;
   }
-  g_Unk00ad7578->flags_8c = g_Unk00ad7578->flags_8c | 0x80;
-  buffer_end.addr = buffer.addr + g_Unk00ad7578->scene->stream_buffer_size;
+  CutSceneLoadingInstance->flags_8c = CutSceneLoadingInstance->flags_8c | 0x80;
+  buffer_end.addr = buffer.addr + CutSceneLoadingInstance->scene->stream_buffer_size;
   FUN_006c8d40(path, buffer.void_ptr);
   FUN_006c8d50(path);
   FUN_006ce9a0(path, &buffer, &buffer_end, 1);
   FUN_006c8d50(path);
-  g_Unk00ad7578->flags_88 = g_Unk00ad7578->flags_88 | 0x8000000;
-  if (g_Unk00ad7578->stream_index == 0 &&
-      (g_Unk00ad7578->scene->flags & 8) != 0) {
-    instNuGCutSceneSwapBuffers((Unk006c9a80Obj *)g_Unk00ad7578, 1);
-    stream = (CUT_SCENE_LOAD *)g_Unk00ad7578->scene->stream_buffer_1;
+  CutSceneLoadingInstance->flags_88 = CutSceneLoadingInstance->flags_88 | 0x8000000;
+  if (CutSceneLoadingInstance->stream_index == 0 &&
+      (CutSceneLoadingInstance->scene->flags & 8) != 0) {
+    instNuGCutSceneSwapBuffers((Unk006c9a80Obj *)CutSceneLoadingInstance, 1);
+    stream = (CUT_SCENE_LOAD *)CutSceneLoadingInstance->scene->stream_buffer_1;
     if (g_unk0099f174 < 2) {
-      copyAnims(g_Unk00ad7578->scene, stream);
+      copyAnims(CutSceneLoadingInstance->scene, stream);
     } else {
-      g_Unk00ad7578->flags_88 = g_Unk00ad7578->flags_88 | 0x10000000;
-      CutSceneSwapStreamAsset((SwInstance *)g_Unk00ad7578);
+      CutSceneLoadingInstance->flags_88 = CutSceneLoadingInstance->flags_88 | 0x10000000;
+      CutSceneSwapStreamAsset((SwInstance *)CutSceneLoadingInstance);
     }
-    g_Unk00ad7578->scene->flags &= ~8;
-    g_Unk00ad7578->flags_88 = g_Unk00ad7578->flags_88 & ~0x8000000;
-    g_Unk00ad7578->stream_index = 1;
+    CutSceneLoadingInstance->scene->flags &= ~8;
+    CutSceneLoadingInstance->flags_88 = CutSceneLoadingInstance->flags_88 & ~0x8000000;
+    CutSceneLoadingInstance->stream_index = 1;
   }
-  g_Unk00ad7578->flags_8c = g_Unk00ad7578->flags_8c & ~0x80;
-  g_Unk00ad7578 = 0;
+  CutSceneLoadingInstance->flags_8c = CutSceneLoadingInstance->flags_8c & ~0x80;
+  CutSceneLoadingInstance = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006cf6b0
@@ -4790,7 +4791,7 @@ static void Unk_006cf6b0(INSTNUGCUTSCENE *instance, f32 elapsed) {
     instance->current_frame = (f32)(instance->scene->duration - 1.0);
   }
   instance->current_frame -= instance->rate * elapsed;
-  if (g_Unk00ad7578 != 0) {
+  if (CutSceneLoadingInstance != 0) {
     return;
   }
   if (instance->stream_index == instance->saved_scene->last_stream - 1) {
@@ -4812,7 +4813,7 @@ static void Unk_006cf6b0(INSTNUGCUTSCENE *instance, f32 elapsed) {
     } else {
       instance->pending_stream.void_ptr = instance->stream_buffer_1;
     }
-    g_Unk00ad7578 = instance;
+    CutSceneLoadingInstance = instance;
   }
 }
 void Unk_KeepUnk_006cf6b0(INSTNUGCUTSCENE *p, f32 dt) { Unk_006cf6b0(p, dt); }
@@ -6107,7 +6108,6 @@ extern i32 g_cut_ad757c;
 extern i32 g_unk00ad7580;
 // GLOBAL: LEGOBATMAN 0x00ad75c0
 extern void (*g_unk00ad75c0)(CutUpdateInst_s *instance);
-extern CutUpdateInst_s *g_cutSceneLoadingInstance_ad7578;
 i32 g_unk0099f174 = 2;
 extern i32 g_unk0099f178;
 extern i32 g_unk0099f17c;
@@ -6238,14 +6238,14 @@ void FUN_006d14e0(CutUpdateInst_s *instance, i32 paused, i32 skip,
   }
   if (instance->scene->version >= 2) {
     if ((instance->flags_88 & CUT_INST_STREAMED) != 0 &&
-        g_cutSceneLoadingInstance_ad7578 == NULL &&
+        CutSceneLoadingInstance == NULL &&
         (instance->flags_88 & CUT_INST_NEXT_STREAM_READY) == 0 &&
         instance->stream_index != instance->saved_scene->last_stream) {
-      g_cutSceneLoadingInstance_ad7578 = instance;
+      CutSceneLoadingInstance = (instnugcutscene_s *)instance;
     } else if (instance->queued_stream_instance != NULL &&
-               g_cutSceneLoadingInstance_ad7578 == NULL &&
+               CutSceneLoadingInstance == NULL &&
                instance->stream_index == instance->saved_scene->last_stream) {
-      g_cutSceneLoadingInstance_ad7578 = instance->queued_stream_instance;
+      CutSceneLoadingInstance = (instnugcutscene_s *)instance->queued_stream_instance;
       instance->queued_stream_instance = NULL;
     }
   }

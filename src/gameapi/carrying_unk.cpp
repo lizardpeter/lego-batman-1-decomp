@@ -535,8 +535,6 @@ f32 g_unk00966730 = 2.5f; // boss lock-off range
 f32 g_unk00966744 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00966748
 f32 g_unk00966748 = 0.5f;
-// GLOBAL: LEGOBATMAN 0x009696f0
-extern Unk642e40Mtx g_unk009696f0;
 // GLOBAL: LEGOBATMAN 0x009cb0d4
 extern i32 g_unk009cb0d4; // objopponent_ignoreaiopponent
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -616,7 +614,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       NuMtxSetRotationY((numtx_s *)inner, rot);
       *(u16 *)(inner + 0xf6) = rot;
     } else {
-      *(Unk642e40Mtx *)inner = g_unk009696f0;
+      *(NUMTX *)inner = numtx_identity;
     }
     NuMtxTranslate((numtx_s *)inner, (nuvec_s *)pos);
     *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x800000;

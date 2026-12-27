@@ -28,7 +28,9 @@ typedef struct nusoundinfo_s {
   u32 pad14[(0x40 - 0x14) / 4];
 } NUSOUNDINFO;
 // GLOBAL: LEGOBATMAN 0x00a0f7e4
+extern "C" {
 NUSOUNDINFO *g_soundInfo;
+}
 typedef struct SOUNDINFO_00558c20 {
   char pad0[0x14];
   i16 group;
@@ -1097,7 +1099,9 @@ void fnAudioAudio(NUFPAR *fpar) { g_audioVersion = NuFParGetFloat(fpar); }
 // GLOBAL: LEGOBATMAN 0x00a0f9b8
 SFX_FILE_INFO *g_sfxFileInfo;
 // GLOBAL: LEGOBATMAN 0x00a0fa10
+extern "C" {
 NUVEC TerrImpactNormal;
+}
 // GLOBAL: LEGOBATMAN 0x00a28ab4
 i32 edanim_particle_mode;
 // GLOBAL: LEGOBATMAN 0x00a28ab8

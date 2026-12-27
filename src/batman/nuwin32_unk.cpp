@@ -268,7 +268,7 @@ extern "C" void NuWin32SetDFS(i32 index) {
 i32 g_nuWin32Unk009d1354; // launched from Media Center
 
 // GLOBAL: LEGOBATMAN 0x02a1a000
-extern HWND g_nuPCWindow;
+HWND g_nuPCWindow;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 extern HWND g_hwnd_0ad31c4;
 

@@ -1117,7 +1117,7 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
 }
 
 f32 g_unk0093e70c = 0.001f;
-extern nuvec_s ShadNorm;
+extern "C" nuvec_s ShadNorm;
 
 // FUNCTION: LEGOBATMAN 0x004910e0
 i32 FUN_004910e0(i16 *arg) {

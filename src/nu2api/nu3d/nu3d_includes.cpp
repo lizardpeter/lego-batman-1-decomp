@@ -17158,7 +17158,7 @@ struct TbView {
 };
 
 // GLOBAL: LEGOBATMAN 0x029f1a60
-static TbView *g_timeBarTable[16] = {0};
+static TbView *g_timeBarTable[16];
 
 // FUNCTION: LEGOBATMAN 0x00717370
 i32 TimeBarAddSet(void *timebar) {
@@ -17919,7 +17919,7 @@ typedef struct NUPORTAL_FRUSTUM { // size 0xa0
 // GLOBAL: LEGOBATMAN 0x029e3c48
 NUPLANE NuPortalCameraPlane;
 // GLOBAL: LEGOBATMAN 0x029e3c64
-extern i32 *NuPortalFrustumCount;
+static i32 *NuPortalFrustumCount;
 // GLOBAL: LEGOBATMAN 0x029e3ad8
 static NUPORTAL_FRUSTUM **NuPortalFrusta;
 
@@ -30262,7 +30262,6 @@ void NuMtxCalcDebrisFaceOn(NUMTX *m) {
   m->m33 = 1.0f;
 }
 
-extern char g_unk029f1a60[0x40];
 extern i32 g_nuTimeBarEnabled;
 // GLOBAL: LEGOBATMAN 0x029f3fdc
 static NUMTL *g_unk029f3fdc = 0;
@@ -30271,7 +30270,7 @@ extern i32 g_timeBarDefaultColours[];
 
 // FUNCTION: LEGOBATMAN 0x00730810
 extern "C" void NuTimeBarInitEx(VARIPTR *buffer, VARIPTR end) {
-  memset(g_unk029f1a60, 0, 0x40);
+  memset(g_timeBarTable, 0, sizeof(g_timeBarTable));
   CreateTimeBar(buffer, end, NULL, 10);
   CreateTimeBar(buffer, end, NULL, 0x10);
   g_unk029f3fdc = FUN_00727b60(0, 1, numtl_renderplane);

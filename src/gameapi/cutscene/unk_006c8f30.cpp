@@ -765,14 +765,16 @@ struct Unk006c9a80Obj {
 i32 Unk_006c9a50(void) { return 1; }
 
 struct CutUpdateInst_s;
-extern CutUpdateInst_s *g_cutSceneLoadingInstance_ad7578;
+struct instnugcutscene_s;
+// GLOBAL: LEGOBATMAN 0x00ad7578
+extern volatile struct instnugcutscene_s *CutSceneLoadingInstance;
 
 // FUNCTION: LEGOBATMAN 0x006c9a60
 i32 instNuGCutScenePreload(i32 inst) {
-  if (((i32)g_cutSceneLoadingInstance_ad7578) != 0) {
+  if (CutSceneLoadingInstance != 0) {
     return 0;
   }
-  (*(i32 *)&g_cutSceneLoadingInstance_ad7578) = inst;
+  CutSceneLoadingInstance = (instnugcutscene_s *)inst;
   return 1;
 }
 

@@ -467,8 +467,8 @@ struct GrabberTerrainView {
   char pad67c[0x694 - 0x67c];
   u32 flags694;
 };
+extern "C" NUVEC ShadNorm;
 extern f32 g_unk009ca98c;
-extern f32 ShadNorm[];
 extern "C" i32 ShadowInfo(void);
 extern "C" void NewTerrPlatformsOff(void);
 
@@ -486,7 +486,7 @@ static i32 Grabber_Terrain(GrabberTerrainView *g, nuvec_s *pos, i32 off) {
     if (idx <= 0x1f) {
       if ((TerSurface[idx].flags & 0x200) || (g->flags694 & 0x200)) {
         g->f660 = h;
-        FindAnglesZX((nuvec_s *)ShadNorm, &g->a678, &g->a67a);
+        FindAnglesZX((nuvec_s *)&ShadNorm, &g->a678, &g->a67a);
         if (TerSurface[idx].flags & 2) {
           g->f668 = h;
         } else {
