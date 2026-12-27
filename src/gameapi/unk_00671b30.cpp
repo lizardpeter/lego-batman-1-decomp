@@ -582,7 +582,7 @@ void CustomiserInternal::MenuGetCameraToItemAxes(Unk672870Vec *pos,
 }
 
 struct nuvec_s;
-extern char *g_unk00936e6c;
+extern char *g_unk00936e6c[5];
 
 // FUNCTION: LEGOBATMAN 0x00672980
 void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
@@ -602,7 +602,7 @@ void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
     p.x = pos->x + d.x;
     p.y = d.y + pos->y;
     p.z = pos->z + d.z;
-    AddGameMessage(g_unk00936e6c, (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255, 255,
+    AddGameMessage(g_unk00936e6c[0], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255, 255,
                    0x87, 0.0f);
     Unk672870Vec q;
     q.x = pos->x - d.x;
@@ -612,7 +612,7 @@ void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
     p.y = q.y;
     p.z = q.z;
     p.w = q.w;
-    AddGameMessage(g_unk00936e70, (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255, 255,
+    AddGameMessage(g_unk00936e6c[1], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255, 255,
                    0x87, 0.0f);
   }
 }
@@ -1087,7 +1087,7 @@ char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
 extern f32 ICONX;
 extern f32 STATSPOSY;
 extern f32 MissionPlayerIconSize;
-extern char *g_unk00936e70;
+extern char *g_unk00936e6c[5];
 extern i32 g_unk009631a8;
 extern i32 menu_flash;
 struct WORLDINFO_s;
@@ -1144,9 +1144,9 @@ void CustomiserInternal::MenuDrawNames() {
         c[0] = ((char *)Unk_0060ff90(pl, 0))[0x18 + ci];
         if (ci == f2c[pl]) {
           u32 sh = menu_flash != 0 ? 0xff - 0x40 : 0xff;
-          SmartTextEx(g_unk00936e6c, cx, sy + 0.075f, 1.0f, sc, sc, sc, align,
+          SmartTextEx(g_unk00936e6c[0], cx, sy + 0.075f, 1.0f, sc, sc, sc, align,
                       sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
-          SmartTextEx(g_unk00936e70, cx, sy - 0.075f, 1.0f, sc, sc, sc, align,
+          SmartTextEx(g_unk00936e6c[1], cx, sy - 0.075f, 1.0f, sc, sc, sc, align,
                       sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
         } else if (ci > f2c[pl] && ci >= last && c[0] == ' ') {
           c[0] = '.';

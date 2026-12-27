@@ -740,7 +740,7 @@ extern EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0093a4c4
-extern i32 g_unk0093a4c4[2];
+i32 g_unk0093a4c4[2] = {-1, -1};
 
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 void Unk_00535c90(void);

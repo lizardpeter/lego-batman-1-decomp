@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "unk_00674840_types.h"
 
 #include "../batman/pc/nusound_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -19,14 +20,16 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00674840(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-extern char *g_unk00936e80[6][2];
+// GLOBAL: LEGOBATMAN 0x009cd838
+extern i16 g_unk009cd838;
+TRAILER_s g_unk00936e80[6] = {{"demointro", &g_unk009cd838}, {"guinness", 0}, {"mainintro", 0}, {"?", 0}, {"mainoutro", 0}, {"tt", 0}};
 
 // FUNCTION: LEGOBATMAN 0x00674860
 i32 FUN_00674860(const char *name) {
   if (name == 0)
     return -1;
   for (i32 i = 0; i < 6; i++) {
-    if (g_unk00936e80[i][0] != 0 && NuStrICmp(g_unk00936e80[i][0], name) == 0)
+    if (g_unk00936e80[i].name != 0 && NuStrICmp(g_unk00936e80[i].name, name) == 0)
       return i;
   }
   return -1;
@@ -61,6 +64,7 @@ f32 g_unk00ad2a4c;
 extern i32 g_unk00a28b4c;
 
 #include "gamepads_unk.h"
+#include "unk_00674840_types.h"
 
 extern i32 Paused;
 

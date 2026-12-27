@@ -2319,7 +2319,10 @@ struct JObj;
 // GLOBAL: LEGOBATMAN 0x009cf40c
 extern JObj *g_unk009cf40c;
 // GLOBAL: LEGOBATMAN 0x00936e68
-extern i8 (*g_unk00936e68)[4];
+// GLOBAL: LEGOBATMAN 0x00936e54
+i8 g_unk00936e54[5][4] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 0}, {1, 1, 1, 1}};
+// GLOBAL: LEGOBATMAN 0x00936e68
+i8 (*g_unk00936e68)[4] = g_unk00936e54;
 struct CHEAT_s;
 struct CHEAT_s;
 u64 Cheats_CheckFlags(u64 flags);
@@ -2351,7 +2354,7 @@ extern f32 g_unk00942e38;
 extern f32 g_unk00942e3c;
 nuvec_s plr_lastpos;
 extern i32 g_unk009cca68;
-extern char *g_unk00936e70;
+extern char *g_unk00936e6c[5];
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x0093ae60
@@ -2867,7 +2870,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
                       phase_base) *
               arrow_offset +
           position.z;
-      NuStrCpy(text, g_unk00936e70);
+      NuStrCpy(text, g_unk00936e6c[1]);
       message = AddGameMsg_Default;
       message.scale = g_unk0093ae60;
       message.text = text;
@@ -2954,7 +2957,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     }
     message = AddGameMsg_Default;
     message.scale = 0.666f;
-    message.text = g_unk00936e70;
+    message.text = g_unk00936e6c[1];
     message.position = &position;
     message.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][0];
     message.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][1];
@@ -4854,6 +4857,8 @@ extern i32 g_unk00960b08;
 i32 g_unk00960674 = 4;
 // GLOBAL: LEGOBATMAN 0x00960678
 i32 g_unk00960678 = 6;
+// GLOBAL: LEGOBATMAN 0x0096067c
+i32 PlayerID[2] = {-1, -1};
 // GLOBAL: LEGOBATMAN 0x00960684
 i32 g_unk00960684[2] = {-1, -1};
 // GLOBAL: LEGOBATMAN 0x0096068c

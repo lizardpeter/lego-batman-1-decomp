@@ -9,6 +9,7 @@
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_00648950_vars.h"
+#include "../gameapi/unk_00674840_types.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -594,12 +595,6 @@ struct Unk5a08a0Obj;
 struct Unk5a0960Flag;
 void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag);
 void BackupMenu(void);
-struct Unk004b2a10Trailer {
-  char *name;
-  i32 unk4;
-};
-// GLOBAL: LEGOBATMAN 0x00936e80
-extern Unk004b2a10Trailer g_unk00936e80[];
 // GLOBAL: LEGOBATMAN 0x009cae68
 i32 g_unk009cae68;
 union variptr_u;

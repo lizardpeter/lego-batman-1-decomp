@@ -3835,8 +3835,8 @@ void HubDrawSelectMode(void) {
 extern i32 g_unk009c96c4;
 f32 g_unk009c90a8;
 f32 g_unk009c96d0;
-extern char *g_unk00936e6c;
-extern char *g_unk00936e70;
+extern char *g_unk00936e6c[5];
+extern char *g_unk00936e6c[5];
 
 // FUNCTION: LEGOBATMAN 0x0049abf0
 void HubDrawBonusMode(void) {
@@ -3922,11 +3922,11 @@ void HubDrawBonusMode(void) {
       Text3DEx(">", (f32)(x + 0.05000000074505806 + right), y, 1.0f, 0.5f, 0.5f,
                0.5f, 0, colour, colour, colour, horizontal_alpha);
       const f32 up = HubBlipL.HubBlipU[player] > 0.0f ? -0.021000002f : 0.0f;
-      Text3DEx(g_unk00936e6c, x, (f32)(y - (-0.07000000029802322) - up), 1.0f,
+      Text3DEx(g_unk00936e6c[0], x, (f32)(y - (-0.07000000029802322) - up), 1.0f,
                0.5f, 0.5f, 0.5f, 0, colour, colour, colour,
                g_unk009c9170 != 0 ? 128 : 32);
       const f32 down = HubBlipL.HubBlipD[player] > 0.0f ? -0.021000002f : 0.0f;
-      Text3DEx(g_unk00936e70, x, (f32)(y - 0.07000000029802322 + down), 1.0f,
+      Text3DEx(g_unk00936e6c[1], x, (f32)(y - 0.07000000029802322 + down), 1.0f,
                0.5f, 0.5f, 0.5f, 0, colour, colour, colour,
                g_unk009c9170 >= 4 ? 32 : 128);
     }
@@ -3954,8 +3954,6 @@ extern i32 g_unk00acb6dc;
 
 nuvec_s g_unk0093ea38 = {-27.0f, 0.1f, -22.125f};
 
-extern i32 g_unk0096067c;
-extern i32 g_unk00960680;
 extern f32 g_unk009c90bc;
 extern i32 g_unk009c9124;
 extern f32 g_unk009c90a0;
@@ -3986,8 +3984,8 @@ void FUN_0049b2e0(i32 area, i32 a, i32 b) {
     HubFreePlayModel.f_0_3 = (u16)first;
     HubFreePlayModel.f_2 = (u16)second;
   } else {
-    HubFreePlayModel.f_0_3 = (u16)g_unk0096067c;
-    HubFreePlayModel.f_2 = (u16)g_unk00960680;
+    HubFreePlayModel.f_0_3 = (u16)PlayerID[0];
+    HubFreePlayModel.f_2 = (u16)PlayerID[1];
   }
   g_unk009c90bc = 0.0f;
   g_unk009c9124 = 0;

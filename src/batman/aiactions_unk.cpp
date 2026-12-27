@@ -10552,8 +10552,8 @@ float NuFmod(float a, float b);
 
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
-// GLOBAL: LEGOBATMAN 0x00936e70
-extern char *g_unk00936e70;
+// GLOBAL: LEGOBATMAN 0x00936e6c
+extern char *g_unk00936e6c[5];
 // GLOBAL: LEGOBATMAN 0x009c5830
 extern i32 g_unk009c5830;
 
@@ -10633,7 +10633,7 @@ i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                 amplitude +
             position.z;
         char text[0x80];
-        NuStrCpy(text, g_unk00936e70);
+        NuStrCpy(text, g_unk00936e6c[1]);
         ADDGAMEMSG message = AddGameMsg_Default;
         message.scale = process->action_data_5;
         message.text = text;

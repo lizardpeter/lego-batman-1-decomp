@@ -366,7 +366,7 @@ typedef unsigned int u32;
 extern EDANIM_PARAM AnimParams[64];
 extern GIZMOPICKUPSYS_s *GizmoPickupSys;
 extern HINTSYS hintsys;
-extern char *g_unk00936e70;
+extern char *g_unk00936e6c[5];
 extern f32 DAT_00850fac;
 extern f32 MenuAlpha;
 extern f32 STATSPOSY;

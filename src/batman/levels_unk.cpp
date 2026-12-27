@@ -13,6 +13,7 @@ struct AIPATH_s;
 #include "../gameapi/terrain_unk_vars.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_00584780_vars.h"
+#include "../gameapi/unk_00674840_types.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nu3d/nuspecial.h"
@@ -4269,9 +4270,9 @@ f32 g_unk00945d44 = 0.0f;
 // GLOBAL: LEGOBATMAN 0x00945d48
 f32 g_unk00945d48 = 0.0f;
 // GLOBAL: LEGOBATMAN 0x00936e6c
-extern char *g_unk00936e6c;
-// GLOBAL: LEGOBATMAN 0x00936e70
-extern char *g_unk00936e70;
+extern char *g_unk00936e6c[5];
+// GLOBAL: LEGOBATMAN 0x00936e6c
+extern char *g_unk00936e6c[5];
 
 // FUNCTION: LEGOBATMAN 0x005155a0
 void ShopComputer::RenderCodeText(char *s, const VuVec &pos, f32 scale,
@@ -4308,9 +4309,9 @@ void ShopComputer::RenderCodeText(char *s, const VuVec &pos, f32 scale,
         f64 d = (f64)1.1f * ls;
         VuVec label = p;
         label.y = p.y - d;
-        RenderText(g_unk00936e6c, label, ls, 0, 0x80, 0x80, 0x80, col.w, 0, 0);
+        RenderText(g_unk00936e6c[0], label, ls, 0, 0x80, 0x80, 0x80, col.w, 0, 0);
         label.y = (f64)1.2f * ls + d + label.y;
-        RenderText(g_unk00936e70, label, ls, 0, 0x80, 0x80, 0x80, col.w, 0, 0);
+        RenderText(g_unk00936e6c[1], label, ls, 0, 0x80, 0x80, 0x80, col.w, 0, 0);
       }
       i++;
       p.x = p.x + scale * g_unk00945e3c;
@@ -6590,7 +6591,6 @@ LEVELDATA_s *GothamStreetsIntroLevel;
 struct LEVELDATA_s;
 extern LEVELDATA_s *PrevLevelData;
 extern i32 g_unk009686d4;
-extern char *g_unk00936e90;
 void FUN_006748a0(const char *name, char *bik, char *sub);
 i32 NuFileExists(char *name);
 
@@ -6623,8 +6623,8 @@ void FUN_0060f830() {
     v = ((i32)BatcaveLevelE);
   }
   NewLData = g_unk00aca8ac;
-  if (v != 0 && g_unk00936e90 != 0) {
-    FUN_006748a0(g_unk00936e90, buf, 0);
+  if (v != 0 && g_unk00936e80[2].name != 0) {
+    FUN_006748a0(g_unk00936e80[2].name, buf, 0);
     if (NuFileExists(buf) != 0) {
       NewLData = (LEVELDATA *)v;
       g_unk009686d4 = 2;

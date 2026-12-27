@@ -2943,7 +2943,9 @@ extern i16 g_unk009363bc;
 // GLOBAL: LEGOBATMAN 0x009363c0
 extern i16 g_unk009363c0;
 // GLOBAL: LEGOBATMAN 0x009363b0
-extern i16 g_9363b0[2];
+extern i16 g_unk009363b0;
+// GLOBAL: LEGOBATMAN 0x009363b2
+extern i16 g_unk009363b2;
 // GLOBAL: LEGOBATMAN 0x00937394
 CHARVARIANT_s g_unk00937394[14] = {{"weirdo"}, {"stormtrooper"}, {"fett"}, {"battledroid"}, {"clone"}, {"tie"}, {"luke"}, {"critter"}, {"henchman"}, {"police"}, {"civvy"}, {"joker"}, {"catwoman"}, {"wreckingball"}};
 // GLOBAL: LEGOBATMAN 0x00937dc8
@@ -3054,9 +3056,9 @@ void Unk_004f7d80(i32 show_legal) {
   FixUpCharacters(g_unk00936578);
   MiniKits_Init(THINGS_BUF, THINGS_END);
   CharacterBitsAlloc((u32 *)THINGS_BUF);
-  g_9363b0[0] = g_unk009363bc;
-  g_9363b0[1] = g_unk009363c0;
-  SetPlayerIDs(g_9363b0[0], g_9363b0[1]);
+  g_unk009363b0 = g_unk009363bc;
+  g_unk009363b2 = g_unk009363c0;
+  SetPlayerIDs(g_unk009363b0, g_unk009363b2);
   CharVariants_Init(g_unk00937394, 0xe);
   CheatSys_Init(g_unk00937dc8);
   LDataList = Levels_ConfigureList("levels\\levels.txt", THINGS_BUF, THINGS_END,

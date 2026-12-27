@@ -1339,8 +1339,8 @@ void Unk0040fa30(char *obj, ADDGAMEMSG *msg, u8 alpha, f32 scale) {
 i32 g_unk00935884 = 1;
 // GLOBAL: LEGOBATMAN 0x00935888
 f32 g_unk00935888 = 3.25f;
-// GLOBAL: LEGOBATMAN 0x00936e70
-extern char *g_unk00936e70;
+// GLOBAL: LEGOBATMAN 0x00936e6c
+extern char *g_unk00936e6c[5];
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
@@ -1479,7 +1479,7 @@ void FUN_0040fc20(GameObject_s *o_) {
           msg.text = "[  ]";
           msg.b4f = 0;
         } else {
-          msg.text = g_unk00936e70;
+          msg.text = g_unk00936e6c[1];
           msg.b4f = 4;
         }
         msg.scale = g_unk00935888;
@@ -1945,7 +1945,7 @@ void FUN_00410fe0(char *pl) {
             msg.b4f = 0;
             msg.flags = 0xc047;
           } else {
-            msg.text = g_unk00936e70;
+            msg.text = g_unk00936e6c[1];
             msg.b4f = 4;
           }
           msg.duration = 0.25f;

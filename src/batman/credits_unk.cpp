@@ -599,6 +599,7 @@ void Unk_InlineUser_004a6f40(char *a, char *b) {
 }
 
 extern i16 g_unk009363b0;
+// GLOBAL: LEGOBATMAN 0x009363b2
 extern i16 g_unk009363b2;
 extern f32 g_unk009cadec;
 extern char g_unk00ab365eProgress;
@@ -1583,10 +1584,6 @@ extern APICHARACTERMODELLIST_s Area_PlayerModelList[];
 extern i32 Area_PlayerModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
-// GLOBAL: LEGOBATMAN 0x009363b0
-extern i16 g_9363b0;
-// GLOBAL: LEGOBATMAN 0x009363b2
-extern i16 g_unk009363b2;
 
 struct apicharactermodellist_s;
 // GLOBAL: LEGOBATMAN 0x00aca5a0
@@ -1700,7 +1697,7 @@ void LoadAreaData(bgprocinfo_s *) {
       MakeFreePlayModelList(Area_PlayerModelList[0].model_id,
                             Area_PlayerModelList[1].model_id, area, level, 0);
     else
-      MakeFreePlayModelList(g_9363b0, g_unk009363b2, area, level, 0);
+      MakeFreePlayModelList(g_unk009363b0, g_unk009363b2, area, level, 0);
     list = FreePlayModelList;
     story = ((Unk4a64e0Entry *)&Area_StoryModelList);
     g_unk009ca1dc = 0;
@@ -4171,7 +4168,7 @@ void FUN_004ac000(void) {
 
   if (g_unk009629c4 == -1 || g_unk009629c4 != g_unk00aca34c) {
     Area_Configure(g_unk009629c4, g_unk00aca8c4,
-                   (AreaExtraModel *)g_unk009363ac, &g_9363b0);
+                   (AreaExtraModel *)g_unk009363ac, &g_unk009363b0);
   }
   if (AREA_HAS(0xc000)) {
     has_dialog = 1;

@@ -8,6 +8,7 @@
 #include "../gameapi/gamemenuall_types.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrain_unk_vars.h"
+#include "../gameapi/unk_00674840_types.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -271,10 +272,6 @@ struct GIZAIMESSAGE_s {
 struct MissionSys004b01d0 {
   u8 pad0[0x1d];
   i8 state; // 0x1d
-};
-struct Trailer004b01d0 {
-  char *name;
-  i32 unk4;
 };
 struct FadeInfo004b01d0 {
   u8 pad0[0xc];
@@ -1161,8 +1158,6 @@ extern i32 LANGUAGECOUNT;
 extern LANGUAGEDATA_s Game_LanguageList[];
 // GLOBAL: LEGOBATMAN 0x00ab3988
 extern i32 PLAYERCOUNT;
-// GLOBAL: LEGOBATMAN 0x00936e80
-extern Trailer004b01d0 g_unk00936e80[];
 union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958b8
 extern variptr_u characterbuffer_base;

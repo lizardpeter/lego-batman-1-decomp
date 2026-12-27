@@ -327,11 +327,7 @@ struct nuvec_s;
 nuvec_s PanelLightingColours[3] = {
     {1.0f, 0.5f, 0.5f}, {0.5f, 1.0f, 0.5f}, {0.5f, 0.5f, 1.0f}};
 // GLOBAL: LEGOBATMAN 0x0096580c
-extern NUVEC g_unk0096580c;
-// GLOBAL: LEGOBATMAN 0x00965818
-extern NUVEC g_unk00965818;
-// GLOBAL: LEGOBATMAN 0x00965824
-extern NUVEC g_unk00965824;
+NUVEC g_unk0096580c[3] = {{-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 1.0f}, {0.0f, 0.0f, -1.0f}};
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00965830
 nuvec_s PanelLightingAmbient = {1.0f, 1.0f, 1.0f};
@@ -401,8 +397,8 @@ void FUN_0063e140(f32 intensity) {
     selected_colours = PanelLightingColours;
     selected_ambient = &PanelLightingAmbient;
   }
-  ZeroLightSetupPrivate(&g_unk0096580c, &selected_colours[0], &g_unk00965818,
-                        &selected_colours[1], &g_unk00965824,
+  ZeroLightSetupPrivate(&g_unk0096580c[0], &selected_colours[0], &g_unk0096580c[1],
+                        &selected_colours[1], &g_unk0096580c[2],
                         &selected_colours[2]);
   LightingSetAmbientLight(selected_ambient);
   LightingSetSpecularLight(&g_unk00965854, NULL);

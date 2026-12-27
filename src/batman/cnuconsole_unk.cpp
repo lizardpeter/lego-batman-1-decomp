@@ -1221,11 +1221,12 @@ extern "C" void PCDeviceGetGammaRamp(D3DGAMMARAMP *ramp) {
 
 extern i32 g_unk009d697c;
 
+// GLOBAL: LEGOBATMAN 0x0094e324
+extern "C" u8 PCDeviceStateCacheEnabled = 1;
+
 // FUNCTION: LEGOBATMAN 0x00530bb0
 extern "C" void PCDeviceSetNPatchMode(f32 segments) {
   IDirect3DDevice9 *device = d3dCore.device;
-// GLOBAL: LEGOBATMAN 0x0094e324
-u8 PCDeviceStateCacheEnabled = 1;
   PCDeviceLastResult = device->SetNPatchMode(segments);
 }
 

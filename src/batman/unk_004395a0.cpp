@@ -547,7 +547,7 @@ extern i16 g_unk009363d4;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00936e6c
-extern char *g_unk00936e6c[5];
+char *g_unk00936e6c[5] = {"\302\253", "\302\243", "<", ">", "\302\244"};
 extern i16 g_unk009363bc;
 extern i16 g_unk009364e8;
 extern i16 g_unk00936404;
@@ -1002,7 +1002,7 @@ extern i32 g_unk00960b10;
 // GLOBAL: LEGOBATMAN 0x00960be4
 extern f32 g_unk00960be4;
 // GLOBAL: LEGOBATMAN 0x00960cd0
-extern void *g_unk00960cd0;
+void *g_unk00960cd0 = 0;
 // GLOBAL: LEGOBATMAN 0x00960da4
 extern i32 g_unk00960da4;
 // GLOBAL: LEGOBATMAN 0x00960e04

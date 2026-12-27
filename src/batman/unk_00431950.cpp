@@ -1810,7 +1810,7 @@ extern void (*g_unk00ac6f40)();
 extern i32 AREACOUNT;
 
 // GLOBAL: LEGOBATMAN 0x009363b0
-i16 g_9363b0 = -1;
+i16 g_unk009363b0 = -1;
 // GLOBAL: LEGOBATMAN 0x009363b2
 i16 g_unk009363b2 = -1;
 // GLOBAL: LEGOBATMAN 0x009363b4
@@ -1921,9 +1921,9 @@ void FUN_00434120() {
     SAVE_00434120->episodes[i].score = 100000;
   }
   Customiser_CopyNames_006145d0();
-  if (g_9363b0 != -1) {
-    ((char *)((EpisodeCheckGame *)Game_))[g_9363b0 + 0x7cc4] |= 2;
-    ((char *)((EpisodeCheckGame *)Game_))[g_9363b0 + 0x7cc4] |= 1;
+  if (g_unk009363b0 != -1) {
+    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0 + 0x7cc4] |= 2;
+    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0 + 0x7cc4] |= 1;
   }
   if (g_unk009363b2 != -1) {
     ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b2 + 0x7cc4] |= 2;
@@ -2548,11 +2548,9 @@ f32 g_unk009c5b30;
 // GLOBAL: LEGOBATMAN 0x009c5b34
 f32 g_unk009c5b34;
 extern i32 last_chatter_sfx;
-// GLOBAL: LEGOBATMAN 0x0093a4c8
-extern i32 g_unk0093a4c8;
 extern f32 g_unk00aca890;
 // GLOBAL: LEGOBATMAN 0x0093a4c4
-extern i32 g_unk0093a4c4;
+extern i32 g_unk0093a4c4[2];
 // GLOBAL: LEGOBATMAN 0x00aca908
 extern i32 g_unk00aca908;
 extern i32 g_unk00aca8c8;
@@ -2730,8 +2728,8 @@ void CheckResetBits() {
   g_unk009c5b30 = 1.0f;
   g_unk009c5b34 = 1.0f;
   last_chatter_sfx = -1;
-  g_unk0093a4c8 = -1;
-  g_unk0093a4c4 = -1;
+  g_unk0093a4c4[1] = -1;
+  g_unk0093a4c4[0] = -1;
   g_unk00aca890 = 0.0f;
   g_unk00aca83c =
       g_unk00aca908 != 0 && (WORLD00435140->level->flags64 & 0x1000000) != 0
