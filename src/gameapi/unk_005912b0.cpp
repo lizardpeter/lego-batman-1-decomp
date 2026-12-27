@@ -898,7 +898,7 @@ ThingManager::ThingManager() {
 }
 
 // FUNCTION: LEGOBATMAN 0x005913a0
-ThingManager::~ThingManager() {}
+inline ThingManager::~ThingManager() {}
 
 // SYNTHETIC: LEGOBATMAN 0x005913b0 ThingManager::`scalar deleting destructor'
 

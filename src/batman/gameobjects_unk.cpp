@@ -53,7 +53,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuVecSubInline(f32 *out, f32 *a, f32 *b);
 
 // FUNCTION: LEGOBATMAN 0x004a3570
-NUVEC4::NUVEC4(const nuvec_s &v) {
+inline NUVEC4::NUVEC4(const nuvec_s &v) {
   f32 vy = v.y;
   f32 vz = v.z;
   x = v.x;
@@ -63,7 +63,7 @@ NUVEC4::NUVEC4(const nuvec_s &v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004a35b0
-f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
+inline f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
 
 // FUNCTION: LEGOBATMAN 0x004a35f0
 NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {

@@ -66,7 +66,7 @@ i32 EdRef::GetTypeSize(i32 requested_type, i32 data_size) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0079d600
-void EdRef::GetMemberData(void *object, i32 requested_type, void *data,
+inline void EdRef::GetMemberData(void *object, i32 requested_type, void *data,
                           i32 data_size) {
   void *member = (u8 *)object + member_offset;
   i32 type_size = GetTypeSize(requested_type, data_size);
@@ -594,7 +594,7 @@ void EditorSettings::Serialise(EdStream &stream) {
 void NuSpecialClear(nuhspecial_s *special) throw();
 
 // FUNCTION: LEGOBATMAN 0x0079e230
-SpecialObject::SpecialObject() { NuSpecialClear(&special); }
+inline SpecialObject::SpecialObject() { NuSpecialClear(&special); }
 
 // FUNCTION: LEGOBATMAN 0x0079e270
 nuhspecial_s *SpecialObject::GetSpecial() { return &special; }

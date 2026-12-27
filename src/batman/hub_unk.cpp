@@ -172,7 +172,7 @@ struct Vec4Rot_492b00 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00492b00
-Vec4Rot_492b00 *Vec4Rot_492b00::Rot(const Vec4Rot_492b00 *o) {
+inline Vec4Rot_492b00 *Vec4Rot_492b00::Rot(const Vec4Rot_492b00 *o) {
   f32 a = o->y;
   f32 b = o->z;
   f32 c = o->w;
@@ -184,7 +184,7 @@ Vec4Rot_492b00 *Vec4Rot_492b00::Rot(const Vec4Rot_492b00 *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00492b50
-void NUVEC4::NormaliseXYZ() { NuVec4NormInline(&x, &x); }
+inline void NUVEC4::NormaliseXYZ() { NuVec4NormInline(&x, &x); }
 
 struct Byte5Setter {
   char pad0[5];

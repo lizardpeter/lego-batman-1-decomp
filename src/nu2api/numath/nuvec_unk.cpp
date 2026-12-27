@@ -253,7 +253,7 @@ void NuVecMtxScale(NUVEC *out, NUVEC *v, NUMTX *m) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00684810
-void NuVecInvMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m) {
+inline void NuVecInvMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m) {
   f32 x = v->x - m->m30;
   f32 y = v->y - m->m31;
   f32 z = v->z - m->m32;

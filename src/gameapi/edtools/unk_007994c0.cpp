@@ -513,7 +513,7 @@ void EdRegistry::NotifyDefunctObject(void *object, EdClass *object_class,
 }
 
 // FUNCTION: LEGOBATMAN 0x00799d60
-void EdRegistry::NotifyReviveObject(void *object, EdClass *object_class,
+inline void EdRegistry::NotifyReviveObject(void *object, EdClass *object_class,
                                     i32 flags) {
   for (i32 i = 0; i < notifier_count; i++) {
     notifiers[i]->NotifyReviveObject(object, object_class, flags);
@@ -630,7 +630,7 @@ i32 EdRefAttribute::SetAttributeData(void *object, i32 attribute,
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00799de0
-EditorSettings::EditorSettings() {
+inline EditorSettings::EditorSettings() {
   cursor_radius = 1.0f;
   snap_terrain = 1;
 }
@@ -1108,7 +1108,7 @@ EdStream::EdStream(MemoryBuffer *buffer) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0079b1a0
-EdStream::EdStream(MemoryBuffer *buffer, MemoryBuffer *secondary) {
+inline EdStream::EdStream(MemoryBuffer *buffer, MemoryBuffer *secondary) {
   memory_buffer = buffer;
   secondary_buffer = secondary;
   version = 6;
@@ -2594,7 +2594,7 @@ void Unk_0079c5f0_Mtx::SetIdentity() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0079c600
-EdInputStream::EdInputStream(MemoryBuffer *buffer, MemoryBuffer *secondary)
+inline EdInputStream::EdInputStream(MemoryBuffer *buffer, MemoryBuffer *secondary)
     : EdStream(buffer, secondary) {
   mode = 1;
 }
@@ -2602,12 +2602,12 @@ EdInputStream::EdInputStream(MemoryBuffer *buffer, MemoryBuffer *secondary)
 // SYNTHETIC: LEGOBATMAN 0x0079c630 EdInputStream::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x0079c650
-EdOutputStream::EdOutputStream() { mode = 2; }
+inline EdOutputStream::EdOutputStream() { mode = 2; }
 
 // SYNTHETIC: LEGOBATMAN 0x0079c680 EdOutputStream::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x0079c6a0
-EdFileInputStream::EdFileInputStream(MemoryBuffer *buffer,
+inline EdFileInputStream::EdFileInputStream(MemoryBuffer *buffer,
                                      MemoryBuffer *secondary)
     : EdInputStream(buffer, secondary) {
   file = 0;
@@ -2618,7 +2618,7 @@ EdFileInputStream::EdFileInputStream(MemoryBuffer *buffer,
 // SYNTHETIC: LEGOBATMAN 0x0079c6f0 EdFileInputStream::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x0079c710
-EdFileOutputStream::EdFileOutputStream() { file = 0; }
+inline EdFileOutputStream::EdFileOutputStream() { file = 0; }
 
 // SYNTHETIC: LEGOBATMAN 0x0079c750 EdFileOutputStream::`scalar deleting destructor'
 
@@ -2849,7 +2849,7 @@ Unk_0079ca60_s::Unk_0079ca60_s() {
 
 // saga: SplineKnotList::~SplineKnotList
 // FUNCTION: LEGOBATMAN 0x0079ca70
-SplineKnotList::~SplineKnotList() {
+inline SplineKnotList::~SplineKnotList() {
   SplineKnot *knot;
   while ((knot = first) != NULL) {
     Remove(knot);
@@ -3040,7 +3040,7 @@ Unk_0079ce20_s::Unk_0079ce20_s() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0079ce30
-ClassEditor::ClassEditor() {}
+inline ClassEditor::ClassEditor() {}
 
 // FUNCTION: LEGOBATMAN 0x0079ce50
 const char *ClassEditor::GetName() { return "Class Editor"; }

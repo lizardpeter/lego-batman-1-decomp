@@ -656,7 +656,7 @@ struct Unk_00796260_s {
 void Unk_00796260_s::Set(u8 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x00796270
-PlaceableInterface::PlaceableInterface() : scene_id(-1) {}
+inline PlaceableInterface::PlaceableInterface() : scene_id(-1) {}
 
 struct Unk_00796290_s {
   u8 unk_00[0x8];
@@ -715,7 +715,7 @@ void Unk_007963a0(void *p) { g_unk02a125cc->Free(p, 0x60); }
 Unk_InterfaceDtorB::~Unk_InterfaceDtorB() {}
 
 // FUNCTION: LEGOBATMAN 0x007963f0
-KnotHelper::KnotHelper() {}
+inline KnotHelper::KnotHelper() {}
 
 // FUNCTION: LEGOBATMAN 0x00796400
 void KnotHelper::Flush() {}
@@ -1511,7 +1511,7 @@ void LevelEditor::ProcessEvenWhenPaused(ThingProcessData *) {}
 void LevelEditor::Display(ThingRenderData *) {}
 
 // FUNCTION: LEGOBATMAN 0x00798d40
-EdString::~EdString() {
+inline EdString::~EdString() {
   if (data != NULL)
     g_unk02a125cc->Release((ChainNodeB *)data, *(u8 *)data, 0);
 }

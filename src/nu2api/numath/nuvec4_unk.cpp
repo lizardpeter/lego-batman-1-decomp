@@ -907,7 +907,7 @@ Unk00692f20Slot *ShaderSlotsRetr::FindShader(const u32 *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692f20
-Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
+inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].count <= 0) {

@@ -858,14 +858,14 @@ bool ShaderManagerHLSL::CreateShader(ShaderMtlDescFilter *filter, bool c,
 }
 
 // FUNCTION: LEGOBATMAN 0x006950d0
-ShaderManagerTemplate::ShaderManagerTemplate() {
+inline ShaderManagerTemplate::ShaderManagerTemplate() {
   unk_163788 = 0;
   unk_163784 = -1;
   elems[0].AddRef();
 }
 
 // FUNCTION: LEGOBATMAN 0x00695120
-ShaderManagerTemplate::~ShaderManagerTemplate() {}
+inline ShaderManagerTemplate::~ShaderManagerTemplate() {}
 
 // FUNCTION: LEGOBATMAN 0x00695140
 bool ShaderManagerTemplate::CreateShader(ShaderMtlDescFilter *, bool,

@@ -225,7 +225,7 @@ void GraphBuilder::SetIncludeDirectories(const char *src) {
 
 // from saga-pc nu2api/shader_parser.cpp
 // FUNCTION: LEGOBATMAN 0x0069d700
-bool GraphBuilder::ReadLine(const StringBuffer *text, i32 *position,
+inline bool GraphBuilder::ReadLine(const StringBuffer *text, i32 *position,
                             StringBuffer *line) {
   if (*position >= text->len) {
     return false;
@@ -316,7 +316,7 @@ i32 ShaderConditionPrecedence(const char *token) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0069d530
-OpNode *OpNode::AppendOperand(OpNode *operand) {
+inline OpNode *OpNode::AppendOperand(OpNode *operand) {
   if (left != NULL) {
     if (right != NULL) {
       return NULL;
@@ -449,7 +449,7 @@ void GraphBuilder::AppendNodeHook(PreNode *node) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0069db60
-bool GraphBuilder::NextIncludeDirectory(const char *paths, i32 *cursor,
+inline bool GraphBuilder::NextIncludeDirectory(const char *paths, i32 *cursor,
                                         char *directory) {
   if (*cursor >= (i32)strlen(paths)) {
     return false;

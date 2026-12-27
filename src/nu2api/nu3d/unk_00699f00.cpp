@@ -75,7 +75,7 @@ void StringBuffer::append(i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00699fb0
-void StringBuffer::SetLength(i32 n) {
+inline void StringBuffer::SetLength(i32 n) {
   if (cap < n) {
     Resize(n);
   }

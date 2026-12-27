@@ -481,7 +481,7 @@ static u32 PCGraphicsUsageToD3d(i32 format, i32 usage) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e46b0
-NuPostFilterGen::~NuPostFilterGen() {}
+inline NuPostFilterGen::~NuPostFilterGen() {}
 
 // FUNCTION: LEGOBATMAN 0x006e46c0
 void NuPostFilterGen::initTextureResources(i32 width, i32 height) {}
