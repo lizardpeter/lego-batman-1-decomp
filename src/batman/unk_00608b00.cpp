@@ -8,6 +8,7 @@
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
@@ -1596,8 +1597,6 @@ void Push_ClearProgress(void *world, void *progress_ptr) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
@@ -1627,7 +1626,7 @@ void Push_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
       progress->pos[0][i] =
           *(nuvec_s *)&NuSpecialGetInstanceMtx(&pb->special)->m30;
     else
-      progress->pos[0][i] = v000;
+      progress->pos[0][i] = g_unk00ab056c.v000_2;
     for (j = 0; j < pb->num_parts; j++) {
       nuhspecial_s *sp = &pb->parts[j];
       if (sp != NULL) {
@@ -1635,7 +1634,7 @@ void Push_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
           progress->pos[j + 1][i] =
               *(nuvec_s *)&NuSpecialGetInstanceMtx(sp)->m30;
         else
-          progress->pos[j + 1][i] = v000;
+          progress->pos[j + 1][i] = g_unk00ab056c.v000_2;
       }
     }
     progress->a0[i] = pb->complete;
@@ -2047,8 +2046,8 @@ void FUN_0060c770(Unk60c770World *opaque, void *progress) {
       }
     }
     centre = *block->position;
-    block->velocity = v000;
-    block->target_velocity = v000;
+    block->velocity = g_unk00ab056c.v000_2;
+    block->target_velocity = g_unk00ab056c.v000_2;
     block->snap_origin = centre;
     f32 left = PushblocksFabs(block->bounds.min.x) + g_unk0096307c;
     f32 right = PushblocksFabs(block->bounds.max.x) + g_unk0096307c;

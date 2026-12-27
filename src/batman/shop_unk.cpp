@@ -1,5 +1,6 @@
 // batman/shop_unk.cpp: placed by tools/new.py; file name unproven.
 
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -10,9 +11,13 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "hub_unk_vars.h"
 #include "interactivedisplaymanager.h"
 #include "shop_unk_api.h"
+#include "shop_unk_vars.h"
 #include "shopcomputer.h"
+#include "unk_004395a0_vars.h"
+#include "unk_004b18d0_vars.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
@@ -128,7 +133,6 @@ Unk004e59a0Ent *g_unk009ccd18;
 i32 g_unk009ccca0;
 extern i32 g_unk00ab08fc;
 extern i32 COMPLETIONPOINTS;
-extern i32 g_unk00ab08c8;
 
 // FUNCTION: LEGOBATMAN 0x004e59a0
 void Unk_004e59a0(Unk004e59a0Ent *e) {
@@ -141,7 +145,7 @@ void Unk_004e59a0(Unk004e59a0Ent *e) {
       }
       if (e->f8 > 0 && e->b2 != 3 && e->b2 != 4) {
         COMPLETIONPOINTS += g_unk00ab08fc;
-        g_unk00ab08c8 += g_unk00ab08fc;
+        CompletionPointInfo.f_14 += g_unk00ab08fc;
       }
       g_unk009ccca0++;
       e++;
@@ -204,8 +208,8 @@ struct ShopObj {
   char pad0[0xc7c];
   ShopDst *dst;
 };
-extern ShopSrc *g_unk009c58ec;
-extern u16 g_unk009c58f2;
+// GLOBAL: LEGOBATMAN 0x009c58ec
+Unk_009c58ec_s g_unk009c58ec;
 
 struct Unk4e5b70Spline {
   i16 count;
@@ -256,8 +260,8 @@ static __declspec(noinline) void FUN_004e5b70(char *name) {
 // FUNCTION: LEGOBATMAN 0x004e5d80
 static void FUN_004e5d80(ShopObj *o) {
   i32 i = 0;
-  for (; i < g_unk009c58f2; i++) {
-    ShopSrc *s = g_unk009c58ec;
+  for (; i < g_unk009c58ec.f_6; i++) {
+    ShopSrc *s = g_unk009c58ec.f_0;
     u32 b = s[i].b;
     u16 a = s[i].a;
     o->dst[i].a = a;
@@ -519,8 +523,6 @@ void NuMtxScaleVU0(numtx_s *matrix, nuvec_s *scale);
 #include "../nu2api/numath/nuvec.h"
 
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x004e6a00
 static void FUN_004e6a00(char *item, f32 *pos, f32 scale, f32 ypush, u16 xrot,
@@ -740,8 +742,6 @@ struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 struct CHARACTERDATA_s;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 extern i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x009ccbd4
 i32 g_unk009ccbd4;
@@ -927,11 +927,11 @@ void FUN_004e70a0(char *world) {
   memset(s->codes, 0, sizeof(s->codes));
   code_count = 0;
   s->character_count = 0;
-  for (i = 0; i < g_unk009c58f2; i++) {
+  for (i = 0; i < g_unk009c58ec.f_6; i++) {
     if (i >= 128) {
       break;
     }
-    char *e = (char *)&g_unk009c58ec[i];
+    char *e = (char *)&g_unk009c58ec.f_0[i];
     if (e != 0) {
       i32 id = *(i16 *)e;
       s->character_items[s->character_count].type = 1;
@@ -1369,7 +1369,6 @@ i16 g_unk009cd940;
 i16 g_unk009cd944;
 i16 g_unk009cd94c;
 i16 g_unk009cd724;
-extern i16 g_unk009cd948;
 i16 g_unk009cd830;
 extern i16 tUNKNOWN;
 extern char **TTab;
@@ -2687,7 +2686,7 @@ void Unk004ecde0(i32 mode, char *world) {
   char *p = world != 0 ? *(char **)(world + 0x53b0) : 0;
   if (mode != 0)
     return;
-  for (i32 i = 0; i < g_unk009c58f2 && i < 128; i++) {
+  for (i32 i = 0; i < g_unk009c58ec.f_6 && i < 128; i++) {
     if (p != 0)
       (*(ShopListItem **)(p + 0xc7c))[i].unlocked = 1;
     ((u32 *)(((char *)Game_) + 0x7b88))[i / 32] |= (u32)((u64)1 << (i % 32));
@@ -3171,7 +3170,6 @@ struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern char **TTab;
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x004ee0a0
 i32 FUN_004ee0a0(void) {
@@ -3780,10 +3778,6 @@ void FUN_004efba0(char *w) {
   SetLevelLights(*(void **)(w + 0x2af4), 1.0f);
 }
 
-// GLOBAL: LEGOBATMAN 0x009cd878
-extern "C" i16 g_unk009cd878;
-// GLOBAL: LEGOBATMAN 0x009cd8bc
-extern "C" i16 g_unk009cd8bc;
 // GLOBAL: LEGOBATMAN 0x009cd8c0
 extern i16 tBACK;
 // GLOBAL: LEGOBATMAN 0x009cd8f4
@@ -3791,8 +3785,6 @@ i16 g_unk009cd8f4;
 // GLOBAL: LEGOBATMAN 0x009cd8f8
 extern "C" i16 g_unk009cd8f8;
 i16 g_unk009cd8f8;
-// GLOBAL: LEGOBATMAN 0x009cda70
-extern "C" i16 g_unk009cda70;
 // GLOBAL: LEGOBATMAN 0x00aca818
 extern u8 HubMissionActive0;
 // GLOBAL: LEGOBATMAN 0x00aca819

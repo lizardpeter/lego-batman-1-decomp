@@ -3,6 +3,7 @@
 
 #include "unk_006334f0_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -28,6 +29,7 @@
 #include "terrain_unk_api.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 struct MISSIONDATA;
 
@@ -154,16 +156,12 @@ extern i32 VehicleArea;
 extern i32 g_unk00aca57c;
 // GLOBAL: LEGOBATMAN 0x009652cc
 f32 AreaPickupScale = 1.0f;
-// GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ab0848
 extern f32 DrawBuildUpTime;
 // GLOBAL: LEGOBATMAN 0x009652c8
 f32 g_unk009652c8 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00acd9ac
 i32 (*g_unk00acd9ac)(void);
 // GLOBAL: LEGOBATMAN 0x00acd9b0
@@ -282,7 +280,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   }
   for (i32 i = 0; i < hearts; i++) {
     if (to_panel) {
-      velocity = v000;
+      velocity = g_unk00ab056c.v000_2;
     } else {
       MakePartVector(&velocity, direction, speed);
     }
@@ -804,8 +802,6 @@ struct PICKUPLEVELLIST_s {
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
-// GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00aca8fc
 PICKUPLEVELLIST_s *g_unk00aca8fc;
 // GLOBAL: LEGOBATMAN 0x00aca594

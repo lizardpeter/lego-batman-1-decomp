@@ -4,6 +4,8 @@
 #include "unk_005e4dd0_api.h"
 
 #include "../gameapi/anim_unk.h"
+#include "../gameapi/apiobject_unk_vars.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/headtarget.h"
@@ -602,7 +604,6 @@ struct GAMECHARACTERDATA_s {
   u32 flags144;
   u8 pad148[0x240 - 0x148];
 };
-extern GAMECHARACTERDATA_s *GCDataList;
 struct CableTargetView;
 extern i32 HIGHGAMEOBJECT;
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
@@ -805,8 +806,6 @@ struct HeadObj {
 };
 
 struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 
 // FUNCTION: LEGOBATMAN 0x005e5e90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

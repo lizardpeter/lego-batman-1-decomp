@@ -1,0 +1,18 @@
+#pragma once
+
+// Variables of unk_0040d270.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
+
+#include "../nu2api/nucore/common.h"
+
+typedef struct Unk_009be678_s { // size 0x14c0
+  union {
+    char f_0[13][0x190]; // 0x0
+    struct {
+      u8 pad1_0[0xc80];
+      char f_c80[1][0x840]; // 0xc80
+    };
+  };
+} Unk_009be678_s;
+// GLOBAL: LEGOBATMAN 0x009be678
+extern Unk_009be678_s g_unk009be678;

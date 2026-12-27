@@ -17,6 +17,7 @@
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
+#include "characters_unk_vars.h"
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
@@ -58,6 +59,7 @@ i32 Grabber_IsActiveGrabber(GameObject_s *object) {
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
+#include "utilities_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00600830
@@ -999,11 +1001,7 @@ struct CHARACTER_MODEL_LAYERS;
 // GLOBAL: LEGOBATMAN 0x0095ea64
 extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1489,8 +1487,6 @@ i32 g_unk00962db8 = 200;
 extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 static __forceinline void Grabber_PlayNamedSfx(char *name, nuvec_s *position) {
   if (name != NULL) {
@@ -1650,7 +1646,7 @@ void Grabber_Update(GRVWorld *world) {
         ConstantRumble(NULL, value, 0.15f);
       }
     } else {
-      *(nuvec_s *)&grabber->tx = v000;
+      *(nuvec_s *)&grabber->tx = g_unk00ab056c.v000_2;
       *(nuvec_s *)&grabber->vx = *(nuvec_s *)&grabber->tx;
     }
   }

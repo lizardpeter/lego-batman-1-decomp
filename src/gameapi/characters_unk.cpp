@@ -1,6 +1,9 @@
 // gameapi/characters_unk.cpp: placed by tools/new.py; file name unproven.
 
 #include "characters_unk_api.h"
+#include "apiobject_unk_vars.h"
+#include "characters_unk_vars.h"
+#include "charconfig_unk_vars.h"
 #include "customiser.h"
 
 #include "../nu2api/nucore/common.h"
@@ -67,13 +70,13 @@ typedef struct GCDATA_s {
 
 struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
+GAMECHARACTERDATA_s *GCDataList;
 
 // GLOBAL: LEGOBATMAN 0x00acb820
 i32 CHARCOUNT;
 
 // GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
+CHARACTERDATA_s *CDataList;
 
 u32 *g_unk00acb840;
 
@@ -231,7 +234,6 @@ struct CharSysView {
   char *chars;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 
 // FUNCTION: LEGOBATMAN 0x0061f430
 void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
@@ -514,7 +516,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
   }
 }
 
-// from saga legoapi/characters/core/charconfig.cpp
+// from saga legoapi/characters/core/(*(CHARCONFIG_s *)&charconfig).cpp
 // FUNCTION: LEGOBATMAN 0x0061fc20
 i32 LayerFromName(GCDATA *character, char *name) {
   for (i32 i = 0; i < character->layer_count; i++) {
@@ -524,7 +526,7 @@ i32 LayerFromName(GCDATA *character, char *name) {
   return -1;
 }
 
-// from saga legoapi/characters/core/charconfig.cpp
+// from saga legoapi/characters/core/(*(CHARCONFIG_s *)&charconfig).cpp
 // FUNCTION: LEGOBATMAN 0x0061fc90
 i32 MakeLayerList_Name(CHARACTERMODEL_s *model, i16 *output, u32 mask) {
   if (model == NULL || output == NULL)

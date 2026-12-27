@@ -2,6 +2,7 @@
 // keyword parsers (keyword table 0x00936288); between pcbatman.cpp and
 // pcapi.cpp by link order, file name unproven.
 
+#include "../gameapi/charconfig_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -28,15 +29,14 @@ struct CHARCONFIG_s {
   CHARCONFIG_RUNTIME_s *runtime;
 };
 
-extern CHARCONFIG_s charconfig;
 
 // FUNCTION: LEGOBATMAN 0x0041d020
 void CC_variant(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
     if (NuStrICmp(parser->word_buf, "off") == 0)
-      charconfig.runtime->variant = -1;
+      (*(CHARCONFIG_s *)&charconfig).runtime->variant = -1;
     else
-      charconfig.runtime->variant = CharVariant_Find(parser->word_buf);
+      (*(CHARCONFIG_s *)&charconfig).runtime->variant = CharVariant_Find(parser->word_buf);
   }
 }
 
@@ -44,20 +44,20 @@ void CC_variant(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x0041d090
 void CC_security_guard(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
-    charconfig.runtime->security_guard =
+    (*(CHARCONFIG_s *)&charconfig).runtime->security_guard =
         SecurityDoor_FindTypeIX(parser->word_buf);
     if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-      charconfig.runtime->security_guard = 0xff;
+      (*(CHARCONFIG_s *)&charconfig).runtime->security_guard = 0xff;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0041d110
 void CC_security_access(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
-    charconfig.runtime->security_access =
+    (*(CHARCONFIG_s *)&charconfig).runtime->security_access =
         SecurityDoor_FindTypeIX(parser->word_buf);
     if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-      charconfig.runtime->security_access = 0xff;
+      (*(CHARCONFIG_s *)&charconfig).runtime->security_access = 0xff;
   }
 }
 

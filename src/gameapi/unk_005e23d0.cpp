@@ -36,6 +36,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
+#include "utilities_unk_vars.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -225,8 +226,6 @@ i32 g_unk00961718 = 1;
 extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 
@@ -357,7 +356,7 @@ void FUN_005e25e0(GameObject_s *object) {
                           &position, &wall_angle) == 0)
     return;
   o->context = g_unk00960490;
-  o->velocity = v000;
+  o->velocity = g_unk00ab056c.v000_2;
   o->timer = 0.0f;
   o->phase = 0;
   if (g_unk009618f4 != -1 && o->model->slots[g_unk009618f4] != 0) {

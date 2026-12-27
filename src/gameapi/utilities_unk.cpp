@@ -44,6 +44,7 @@
 #include "gamemessages_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "utilities_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005adfa0
@@ -1810,7 +1811,8 @@ struct DcoCutScene {
   u8 pad0[8];
   i16 object_id;
 };
-extern nuvec_s v000;
+// GLOBAL: LEGOBATMAN 0x00ab056c
+Unk_00ab056c_s g_unk00ab056c;
 // GLOBAL: LEGOBATMAN 0x0095fd60
 i32 dco_id = -1;
 // GLOBAL: LEGOBATMAN 0x0095fd64
@@ -1850,8 +1852,8 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   DcoModel *model;
   numtx_s local;
   numtx_s reflected;
-  nuvec_s adjustment = v000;
-  nuvec_s offset = v000;
+  nuvec_s adjustment = g_unk00ab056c.v000_2;
+  nuvec_s offset = g_unk00ab056c.v000_2;
   numtx_s *mp = out;
   if (mp == NULL) {
     mp = &local;

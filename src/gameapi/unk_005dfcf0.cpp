@@ -44,6 +44,7 @@ void Unk_InlineUser_005dfcf0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -778,8 +779,6 @@ i16 g_unk009619c4 = -1;
 extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x005e1230
 i32 Ledge_AttachTo(GameObject_s *obj, LEDGE *ledge, nuvec_s *pos, u16 angle) {
@@ -824,7 +823,7 @@ use8:
   ResetAnimPacket((ANIMPACKET_s *)obj->pad08, -1);
 done:
   obj->b9db = (char)g_unk0096048c;
-  obj->velocity = v000;
+  obj->velocity = g_unk00ab056c.v000_2;
   Ledge_SetPlayerAttach(obj, pos, (u16)(angle + 0x8000));
   obj->u246 = obj->facing_angle;
   obj->yaw58 = obj->facing_angle;

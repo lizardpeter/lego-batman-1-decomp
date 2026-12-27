@@ -26,6 +26,7 @@
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_0062bf50_api.h"
+#include "utilities_unk_vars.h"
 
 struct WORLDINFO;
 
@@ -198,9 +199,6 @@ void FUN_00664e00(char *o) {
   GizmoBlowupAddDefaultExplosionDebris((nuvec_s *)pos);
 }
 
-extern u32 g_unk00ab056c;
-extern u32 g_unk00ab0570;
-extern u32 g_unk00ab0574;
 void FUN_00643d10(char *obj, f32 *out, f32 offset);
 
 // FUNCTION: LEGOBATMAN 0x00664f90
@@ -213,9 +211,9 @@ void FUN_00664f90(char *o, f32 *m) {
   f32 t;
   u32 *src;
   f32 w;
-  vec[0] = g_unk00ab056c;
-  vec[1] = g_unk00ab0570;
-  vec[2] = g_unk00ab0574;
+  vec[0] = g_unk00ab056c.f_0_2;
+  vec[1] = g_unk00ab056c.f_4;
+  vec[2] = g_unk00ab056c.f_8;
   u32 *q = (u32 *)(*(char **)(o + 0x9bc) + 0x30);
   posb[0] = q[0];
   posb[1] = q[1];
@@ -293,7 +291,7 @@ void FUN_00665120(char *o) {
     vel[2] = -NuSinApprox(*(u16 *)(o + 0x58) + 0x4000) * g_unk00967cf8;
     vel[1] = g_unk00967cf4;
   } else {
-    MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c), (f32 *)&g_unk00ab056c,
+    MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c), (f32 *)&g_unk00ab056c.f_0_2,
                     g_unk00967cf8, g_unk00967cfc);
   }
   part.w[2] = (u32)vel;

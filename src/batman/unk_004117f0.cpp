@@ -3,6 +3,7 @@
 
 #include "unk_004117f0_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -78,8 +79,6 @@ extern i32 GAMEPAD_JUMP;
 extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00ab3790
 extern nuvec_s plr_lastpos;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 #define TAIL_411890(tpv)                                                       \
   {                                                                            \
@@ -89,7 +88,7 @@ extern nuvec_s v000;
     UAT(o, 0x80, nuvec_s) = UAT(t, 0x5c, nuvec_s);                             \
     plr_lastpos = UAT(o, 0x80, nuvec_s);                                       \
     UAT(o, 0x8c, nuvec_s) = UAT(o, 0x80, nuvec_s);                             \
-    UAT(o, 0x68, nuvec_s) = v000;                                              \
+    UAT(o, 0x68, nuvec_s) = g_unk00ab056c.v000_2;                                              \
     if (UAT(o, 0x15d0, i32) != 0) {                                            \
       if (FUN_005e22c0((Unk5e22c0 *)o, 2) == 0)                                \
         UAT(o, 0x15d0, i32) = 0;                                               \

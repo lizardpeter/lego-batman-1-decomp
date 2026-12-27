@@ -14,6 +14,7 @@
 #include "ai/aisys_unk.h"
 #include "anim_unk.h"
 #include "apiobject_load.h"
+#include "apiobject_unk_vars.h"
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <string.h>
@@ -30,6 +31,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "sfx_unk_api.h"
+#include "sfx_unk_vars.h"
 
 struct CHARACTERANIM_s {
   char *name;       // 0x00
@@ -104,7 +106,7 @@ struct APICHARACTERSYS_s {
 
 struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
+APICHARSYS_s *apicharsys;
 
 extern "C" f32 NuAnimEndFrame(void *animation_data);
 
@@ -1094,8 +1096,6 @@ void AddVariableShotDebrisEffectMtx3(i32 effect, nuvec_s *position,
                                      nuvec_s *momentum, i32 count,
                                      numtx_s *orientation, numtx_s *matrix);
 
-// GLOBAL: LEGOBATMAN 0x00ad3b60
-extern nuvec_s nuvec_zero;
 
 // FUNCTION: LEGOBATMAN 0x00598130
 i32 AddGameDebrisMtx(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,

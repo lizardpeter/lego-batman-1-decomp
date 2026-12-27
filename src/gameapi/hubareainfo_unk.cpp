@@ -19,6 +19,7 @@
 #include "screen_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_005d4570_api.h"
+#include "unk_00648950_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00618070
@@ -86,8 +87,6 @@ extern AREASAVE_s *Game_AreaSave; // per-area progress, 12 bytes each
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
 struct EDATA_s;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList; // level data list, 0x20 bytes each
 
 struct LEVELDATA_s;
 extern LEVELDATA_s *BatcaveLevelE;

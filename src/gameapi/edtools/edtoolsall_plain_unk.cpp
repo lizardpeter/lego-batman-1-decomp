@@ -5,6 +5,7 @@
 
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/nustring.h"
+#include "../../nu2api/numusic/sfx_unk_vars.h"
 #include "../gameapi_types.h"
 
 #include "../../nu2api/nu3d/nuspecial_unk_api.h"
@@ -43,6 +44,7 @@ extern "C" void SetUnk00a28d08(void *value) { unk_00a28d08 = value; }
 
 #include "../../nu2api/numath/numtx_api.h"
 #include "../../nu2api/numath/nuvec.h"
+#include "../parts_unk_vars.h"
 
 // TCS layout, from saga-pc gameapi/edptl.h
 typedef struct PC_EDGRAINDIVIDUAL { // size 0x20
@@ -979,19 +981,18 @@ struct Unk00562be0Entry {
   i32 first;
   char pad[0x54];
 };
-extern Unk00562be0Entry g_unk009eaf08[512];
 extern "C" i32 edpp_page_used[8];
 
 // FUNCTION: LEGOBATMAN 0x00562be0
 void FUN_00562be0(void) {
   i32 i;
   for (i = 0; i < 512; ++i) {
-    g_unk009eaf08[i].first = -1;
+    ((Unk00562be0Entry *)((u8 *)&g_unk009eaef8 + 0x10))[i].first = -1;
   }
   for (i = 0; i < 8; ++i) {
     edpp_page_used[i] = 0;
-    g_unk00a0fa1c[i] = 0;
-    g_unk009e8954[i] = 0;
+    ((i32 *)&g_unk00a0fa1c)[i] = 0;
+    ((i32 *)&g_unk009e8954)[i] = 0;
   }
   g_unk00a29550 = 0;
   g_unk009e89a8 = 0;

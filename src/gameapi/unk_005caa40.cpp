@@ -72,6 +72,7 @@ void Unk_InlineUser_005caa40(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -344,7 +345,6 @@ void FUN_005caf40(Unk5caf40Obj *self, void *o) {
   }
 }
 
-extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 // Build-it anim pieces: the object list of a GIZBUILDIT_s's anim set.
 struct BuildItAnimData {
@@ -512,7 +512,7 @@ void GizGetBuildItPlayerPos(GameObject_s *player, nuvec_s *position,
       ++batch_count;
       ++end;
     }
-    total = v000;
+    total = g_unk00ab056c.v000_2;
     for (; index < end; ++index) {
       data = BUILDIT_DATA(player, index);
       NuVecAdd(&total, &total, (nuvec_s *)&data->start_mtx.m30);
@@ -546,8 +546,8 @@ void GizGetBuildItPlayerPos(GameObject_s *player, nuvec_s *position,
 void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT_s *buildit) {
   BuildItAnimData *data;
   BuildItPiece *object;
-  nuvec_s maximum = v000;
-  nuvec_s minimum = v000;
+  nuvec_s maximum = g_unk00ab056c.v000_2;
+  nuvec_s minimum = g_unk00ab056c.v000_2;
   nuvec_s start_position;
   nuvec_s centre;
   nuvec_s radius_centre;
@@ -647,7 +647,7 @@ void GizBuildItPushAwayFromEnd(GameObject_s *player) {
   buildit = ((GIZBUILDITSYS *)WORLD->giz_buildit_sys)->buildits;
   for (i = 0; i < ((GIZBUILDITSYS *)WORLD->giz_buildit_sys)->count;
        ++i, ++buildit) {
-    centre = v000;
+    centre = g_unk00ab056c.v000_2;
     if ((buildit->flags76 & 8) == 0 || !buildit->visible ||
         buildit->built_object_count <= 0) {
       continue;
@@ -1077,7 +1077,6 @@ struct KPPart {
 };
 struct ADDPART_s;
 extern ADDPART_s Default_ADDPART;
-extern nuvec_s v000;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005cc940
@@ -1087,7 +1086,7 @@ void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   if (buildit == NULL) {
     return;
   }
-  velocity = v000;
+  velocity = g_unk00ab056c.v000_2;
   if (buildit->parts == NULL) {
     return;
   }

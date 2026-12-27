@@ -3,6 +3,7 @@
 // object array walked in Condition_CharacterTypeExists.
 
 #include "../nu2api/numath/nuvec.h"
+#include "utilities_unk_vars.h"
 
 struct CABLE_s;
 struct nupad_s;
@@ -374,7 +375,7 @@ struct GameObject_s {
   f32 f1274; // 0x1274
   f32 f1278; // 0x1278, > 0 grants every Player_Has* power
   u8 pad14a[0x128c - 0x127c];
-  nuvec_s reset_velocity;      // 0x128c, SnapCreaturePos: v000, then velocity
+  nuvec_s reset_velocity;      // 0x128c, SnapCreaturePos: g_unk00ab056c.v000, then velocity
   i32 dynamic_light_id;        // 0x1298
   GameObjectLight_s lights[2]; // 0x129c
   u8 pad14a2[0x12fc - 0x12f4];

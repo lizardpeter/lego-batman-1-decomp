@@ -17,6 +17,7 @@
 #include "gamemsg_unk.h"
 #include "gizmo_unk.h"
 #include "gizmoblowup_unk.h"
+#include "playeritems_unk_vars.h"
 #include "timer_unk.h"
 #include <string.h>
 
@@ -50,6 +51,7 @@
 #include "unk_006334f0_api.h"
 #include "unk_0065d8a0_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005d8680
@@ -895,9 +897,6 @@ void Blowup_ResetAtMtx(GIZMOBLOWUP_s *blowup, numtx_s *mtx) {
 extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00ad10a4
 extern i32 g_unk00ad10a4;
-// GLOBAL: LEGOBATMAN 0x00aca000
-extern void (*g_unk00aca000)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
-                             i32);
 
 typedef struct BLOWUPPLUG_s {
   u8 pad0[0x28];
@@ -917,8 +916,6 @@ void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type,
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 i32 IsSfxLooping(i32 sfx);
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 typedef struct BLOWUPHITOBJ_s {
   u8 pad0[0x80];
@@ -1115,8 +1112,8 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
 
 // FUNCTION: LEGOBATMAN 0x005da440
 void UpdateMidPos(GIZMOBLOWUP_s *blowup) {
-  nuvec_s min = v000;
-  nuvec_s max = v000;
+  nuvec_s min = g_unk00ab056c.v000_2;
+  nuvec_s max = g_unk00ab056c.v000_2;
   if (blowup->draw_flags & 0x1000)
     blowup->mid_position = blowup->position;
   if (blowup->antinode == NULL || !(blowup->draw_flags & 0x1000)) {
@@ -1194,7 +1191,7 @@ void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type,
   }
   EvalAnim(&blowup->type->animated_special, blowup->fc8, m, 0);
   nuvec_s saved = blowup->position;
-  blowup->position = v000;
+  blowup->position = g_unk00ab056c.v000_2;
   NuMtxMulVU0(m, (numtx_s *)blowup, m);
   blowup->position = saved;
   NuMtxTranslate(m, &blowup->position);
@@ -1327,11 +1324,11 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
                                             &blowup->mid_position, 60,
                                             FRAMETIME, 0, 0, NULL);
       }
-      if (g_unk00aca000 != NULL && blowup->type->b106 != -1) {
+      if ((*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32, i32))&g_unk00aca000) != NULL && blowup->type->b106 != -1) {
         UNK005EE1A0 *info =
             (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (info != NULL)
-          g_unk00aca000(0, 0, blowup, info, 1000000000.0f, 0, i);
+          (*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32, i32))&g_unk00aca000)(0, 0, blowup, info, 1000000000.0f, 0, i);
         if ((info->flags & 0x20000000000ULL) && blowup->platform_id == -1) {
           f32 r = blowup->fb4 * 0.5f;
           PushAway(&blowup->mid_position, r, NULL, NULL, NULL, NULL, NULL, 3.0f,
@@ -1608,8 +1605,8 @@ void FUN_005dcfe0(WORLDINFO_s *world) {
         }
       }
     } else {
-      centre = v000;
-      blowup->bounds_max = v000;
+      centre = g_unk00ab056c.v000_2;
+      blowup->bounds_max = g_unk00ab056c.v000_2;
       blowup->bounds_min = blowup->bounds_max;
     }
     GizmoBlowupUpdateMatrix(blowup);
@@ -2236,7 +2233,7 @@ void GizmoBlowupUpdateMatrix(GIZMOBLOWUP_s *blowup) {
     return;
   nuvec_s position = blowup->position;
   *(numtx_s *)blowup = *NuSpecialGetDrawMtx(&blowup->type->animated_special);
-  blowup->position = v000;
+  blowup->position = g_unk00ab056c.v000_2;
   NuMtxRotateY((numtx_s *)blowup, blowup->rot_y);
   NuMtxPreRotateX((numtx_s *)blowup, blowup->rot_x);
   NuMtxPreRotateY((numtx_s *)blowup, blowup->rot_z);
@@ -3407,7 +3404,7 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
           if (type->animated_special.scene != things_scene) {
             EvalAnim(&type->animated_special, 0.0f, &m, 0);
             nuvec_s saved = blowup->position;
-            blowup->position = v000;
+            blowup->position = g_unk00ab056c.v000_2;
             NuMtxMulVU0(&m, (numtx_s *)blowup, &m);
             blowup->position = saved;
             NuMtxTranslate(&m, &blowup->position);

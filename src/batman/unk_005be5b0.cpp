@@ -6,8 +6,10 @@
 
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/area_unk.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -643,8 +645,6 @@ extern u32 ClimbTypes[][7];
 extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aa055c
 extern i16 temp_zrot;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 // from saga legoapi/items/base/game_object.cpp
 // FUNCTION: LEGOBATMAN 0x005bf600
@@ -726,7 +726,7 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
       corner[0].y = suspension->height;
       corner[0].z = points[index].z;
     }
-    normal = v000;
+    normal = g_unk00ab056c.v000_2;
     for (index = 0; index < 4;) {
       i32 next_index = (index + 1) % 4;
       i32 after_index = (next_index + 1) % 4;
@@ -958,8 +958,6 @@ void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room,
 
 // GLOBAL: LEGOBATMAN 0x00ab3790
 extern nuvec_s plr_lastpos;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 void InitSurfaceInfo(GameObject_s *object);
 
@@ -978,7 +976,7 @@ void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
   object->respawn_position = object->position;
   object->last_safe_position = object->position;
   object->saved_position = object->position;
-  object->reset_velocity = v000;
+  object->reset_velocity = g_unk00ab056c.v000_2;
   object->velocity = object->reset_velocity;
   InitSurfaceInfo(object);
   if (set_on_surface != 0)
@@ -1307,8 +1305,6 @@ struct CHARACTERDATA_s {
   u8 pad10[0x48 - 0x10];
 };
 
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x0095eb6c

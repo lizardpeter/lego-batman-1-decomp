@@ -4,6 +4,7 @@
 
 #include "numusic_unk_api.h"
 
+#include "../../batman/pc/nusound_vars.h"
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/numem.h"
@@ -930,8 +931,6 @@ struct PC_SOUND_INIT_CONFIG {
   i32 option_24;
 };
 
-// GLOBAL: LEGOBATMAN 0x009e7bd8
-extern NUVEC nusound_special_positions[5];
 
 // FUNCTION: LEGOBATMAN 0x00537950
 int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
@@ -943,9 +942,9 @@ int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
     return 1;
   }
   for (i = 0; i < 5; ++i) {
-    nusound_special_positions[i].x = FLT_MAX;
-    nusound_special_positions[i].y = FLT_MAX;
-    nusound_special_positions[i].z = FLT_MAX;
+    g_unk009e7bd8.nusound_special_positions[i].x = FLT_MAX;
+    g_unk009e7bd8.nusound_special_positions[i].y = FLT_MAX;
+    g_unk009e7bd8.nusound_special_positions[i].z = FLT_MAX;
   }
   config.cursor = (i32)cursor;
   config.end = end.addr;

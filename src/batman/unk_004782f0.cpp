@@ -1,7 +1,10 @@
 // batman/unk_004782f0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/unk_00648950_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
@@ -24,6 +27,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
+#include "hub_unk_vars.h"
 #include "unk_004dbbc0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004782f0
@@ -54,7 +58,6 @@ struct Unk478810Obj {
   u8 b84;
 };
 struct EDATA_s;
-extern EDATA_s *EDataList;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 
@@ -261,8 +264,6 @@ i32 g_unk0093d784 = 3;
 f32 g_unk0093d780 = 1.5f;
 extern f32 g_unk009c61f4;
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 struct Unk47c410Kind {
@@ -297,7 +298,7 @@ void FUN_00478900(Unk478900Obj *obj) {
   i32 i = 0;
   i32 slot = -1;
   i32 hit = 0;
-  nuvec_s v = v000;
+  nuvec_s v = g_unk00ab056c.v000_2;
   f32 w;
   f32 z = 0.0f;
   if (g_unk009c61f4 < z) {
@@ -409,8 +410,6 @@ struct Unk47e300State {
   f32 duration; // 0x28
 };
 
-// GLOBAL: LEGOBATMAN 0x009cd8bc
-extern i16 g_unk009cd8bc;
 // GLOBAL: LEGOBATMAN 0x00ad1280
 extern f32 g_unk00ad1280;
 // GLOBAL: LEGOBATMAN 0x00ad1274
@@ -1357,8 +1356,6 @@ void FUN_0047b660(Unk47e300State *stage, void *packet, f32 elapsed) {
 struct IconDrawName;
 #include "../nu2api/nu3d/nuhspecial.h"
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009cd764
 extern i16 g_unk009cd764;
 // GLOBAL: LEGOBATMAN 0x0093d7ac

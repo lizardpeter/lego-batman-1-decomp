@@ -33,6 +33,7 @@
 #include "gamelib/terrain_api.h"
 #include "sfx_unk_api.h"
 #include "unk_0058b6d0_api.h"
+#include "unk_0058b6d0_vars.h"
 
 // Layouts follow saga-pc legoapi/items/objects/{game_obj,objectsall}.h with
 // the offsets the LB1 disassembly uses (LB1 PART is 0x250 B, saga-pc 0x220).
@@ -231,8 +232,6 @@ struct PcGlobalLightingState {
   NUVEC direction[3];
   NUVEC intensity[3];
 };
-// GLOBAL: LEGOBATMAN 0x029f1b40
-extern PcGlobalLightingState PCGlobalLightingState;
 
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00583800
@@ -240,19 +239,19 @@ static void
 PartRuntimeDirectionalLightsPrivate(NUVEC *direction0, NUVEC *colour0,
                                     NUVEC *direction1, NUVEC *colour1,
                                     NUVEC *direction2, NUVEC *colour2) {
-  PCGlobalLightingState.direction[0] = *direction0;
-  PCGlobalLightingState.direction[1] = *direction1;
-  PCGlobalLightingState.direction[2] = *direction2;
-  PCGlobalLightingState.intensity[0] = *colour0;
-  PCGlobalLightingState.intensity[1] = *colour1;
-  PCGlobalLightingState.intensity[2] = *colour2;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[0] = *direction0;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[1] = *direction1;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[2] = *direction2;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[0] = *colour0;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[1] = *colour1;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[2] = *colour2;
   NuRndrSetDirectionalLightsPS(direction0, colour0, direction1, colour1,
                                direction2, colour2);
 }
 
 // FUNCTION: LEGOBATMAN 0x005838c0
 static __declspec(noinline) i32 Unk_005838c0(NUVEC *colour) {
-  PCGlobalLightingState.ambient = *colour;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = *colour;
   // Returns the callee's result (`add esp, 4`, not `pop ecx`).
   return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
 }
@@ -2563,10 +2562,10 @@ void DrawParts(i32 keep_offscreen) {
       PartRuntimeDirectionalLightsPrivate(
           &part->lighting[3], &part->lighting[0], &part->lighting[4],
           &part->lighting[1], &part->lighting[5], &part->lighting[2]);
-      PCGlobalLightingState.ambient = part->lighting[6];
+      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     } else if ((part->active & PART_STATE_LIGHT_SCALE) != 0) {
-      PCGlobalLightingState.ambient = part->lighting[6];
+      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     }
     part->active &= ~PART_STATE_DRAWN;

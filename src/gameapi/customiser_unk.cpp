@@ -1,6 +1,8 @@
 // gameapi/, file unknown: Customiser (Mac Customiser::*; saga
 // legoapi/characters/core/customiser.cpp).
 
+#include "../batman/hub_unk_vars.h"
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nuvuvec_consts.h"
 #include "customiser_unk_api.h"
 
@@ -13,7 +15,10 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec4.h"
+#include "apiobject_unk_vars.h"
+#include "characters_unk_vars.h"
 #include "customiser.h"
+#include "customiser_unk_vars.h"
 #include "custompieceanim.h"
 #include "gameapi_types.h"
 #include "timer_unk.h"
@@ -90,16 +95,12 @@ extern i32 GameMenuLevel;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s JoinInTimer; // customiser timer
-// GLOBAL: LEGOBATMAN 0x00aca830
-extern u8 g_unk00aca830;
 // GLOBAL: LEGOBATMAN 0x00aca850
 f32 g_unk00aca850;
 
 // GLOBAL: LEGOBATMAN 0x009c59d0
 extern u8 *g_unk009c59d0; // the current character settings (0x78 bytes)
 
-// GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
 
 struct WORLDINFO_s;
 class Customiser {
@@ -355,7 +356,7 @@ void Unk_00610150(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00610160
 void Customiser::MenuEnd() {
-  g_unk00aca830 = 1;
+  LevLock.f_4 = 1;
   g_unk00aca850 = 0.6f;
   MenuRememberCursor((MENU_s *)&GameMenu[GameMenuLevel]);
   MenuReset();
@@ -487,7 +488,6 @@ struct CData00610c80 {
   char pad1[0x48 - 0x14];
 };
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 
 struct CustomPiece00610360 {
   char *name;
@@ -855,7 +855,6 @@ struct CustomiserCfg611070 {
 // GLOBAL: LEGOBATMAN 0x00aca988
 CustSlot611070 g_unkaca988[2][11];
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 
 // FUNCTION: LEGOBATMAN 0x00611070
 void CustomiserFlushMaterials(i32 a) {
@@ -1423,7 +1422,6 @@ struct nugscn_s;
 extern nugscn_s *things_scene;
 struct CHARACTERDATA_s;
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x006118e0
 void FUN_006118e0(World006118e0 *world) {
@@ -1717,8 +1715,6 @@ void Customiser::MenuSaveAndExit() {
 
 // GLOBAL: LEGOBATMAN 0x00ad72c8
 extern i32 MenuStopDraw;
-// GLOBAL: LEGOBATMAN 0x00aca814
-extern i16 HubFreePlayModel[2];
 // GLOBAL: LEGOBATMAN 0x00aca819
 extern u8 HubMissionActive1;
 // GLOBAL: LEGOBATMAN 0x009437e8
@@ -1731,14 +1727,10 @@ extern f32 MissionPlayerIconSize;
 extern f32 ICONX;
 // GLOBAL: LEGOBATMAN 0x009631b0
 i32 g_unk009631b0 = -1;
-// GLOBAL: LEGOBATMAN 0x009cd8bc
-extern i16 g_unk009cd8bc;
 // GLOBAL: LEGOBATMAN 0x009cd8c0
 extern i16 tBACK;
 // GLOBAL: LEGOBATMAN 0x009cdb54
 i16 g_unk009cdb54;
-// GLOBAL: LEGOBATMAN 0x009cda70
-extern i16 g_unk009cda70;
 
 #include "../nu2api/nu3d/nuhspecial.h"
 
@@ -1759,9 +1751,9 @@ void FUN_00612340() {
     } else {
       side = i;
     }
-    // HubMissionActive0/1 lie right after HubFreePlayModel[2].
-    alpha = ((u8 *)&HubFreePlayModel[2])[i] != 0 ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8f0(HubFreePlayModel[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY,
+    // HubMissionActive0/1 lie right after HubFreePlayModel.f_0[2].
+    alpha = ((u8 *)&HubFreePlayModel.f_0[2])[i] != 0 ? 1.0f : MissionDropInAlpha;
+    FUN_0061f8f0(HubFreePlayModel.f_0[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY,
                  0.0f, MissionPlayerIconSize, g_unk009631b0, alpha, alpha, 1,
                  0);
     i32 type = g_customiserInternal.MenuGetCurrentItemType(i);
@@ -2277,7 +2269,7 @@ i32 FUN_00612dd0(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00acafa0
-extern f32 g_unk00acafa0;
+f32 g_unk00acafa0;
 // GLOBAL: LEGOBATMAN 0x00acad00
 f32 g_unk00acad00[12];
 
@@ -2493,8 +2485,6 @@ void FUN_0071ddc0(f32 *p, f32 r, u16 a, u16 b, u16 c, u16 d, int flag);
 i32 GetMenuID();
 void SetLevelLights(void *set, f32 scale);
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00acaf10
 extern i32 g_unk00acaf10[];
 // GLOBAL: LEGOBATMAN 0x00acafa4

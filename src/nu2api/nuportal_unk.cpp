@@ -2,6 +2,7 @@
 
 #include "nuportal_unk_api.h"
 
+#include "nu3d/unk_006f3b70_vars.h"
 #include "nucore/common.h"
 #include <stddef.h>
 
@@ -26,6 +27,7 @@
 #include "nucore/nutime_unk_api.h"
 #include "numath/nuvec4_unk_api.h"
 #include "numath/nuvec_unk_api.h"
+#include "nuportal_unk_vars.h"
 #include "nuvp_unk_api.h"
 
 enum { NUPORTAL_FLAG_ACTIVE = 1 };
@@ -1793,7 +1795,8 @@ extern "C" void ReadInstAnimBlock(NUFILE file, NUGSCN *scene) {
   }
 }
 
-extern i32 g_unk029f4004;
+// GLOBAL: LEGOBATMAN 0x029f4004
+i32 g_unk029f4004;
 
 // FUNCTION: LEGOBATMAN 0x00719c70
 extern "C" i32 NuGScnNumSpecials(RiaScene *scene) {
@@ -1971,7 +1974,6 @@ extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object) {
 
 extern i32 vport_inval;
 
-extern NUVPCURRENT vpCurrent;
 
 extern i32 g_unk00adf6d0;
 // FUNCTION: LEGOBATMAN 0x0071a010
@@ -1989,8 +1991,6 @@ i32 FUN_0071a020(i32 v) {
   return old;
 }
 
-extern f32 g_vpCurrentMinZ;
-extern f32 g_unk029e3af4;
 
 struct Unk0071a1c0Node {
   u8 pad0[0x1a4];
@@ -2080,26 +2080,22 @@ i32 FUN_0071a1c0(Unk0071a1c0Node *node, i32 index, f32 value) {
 // FUNCTION: LEGOBATMAN 0x0071a200
 void Unk_0071a200(f32 a, f32 b) {
   vport_inval = 1;
-  g_vpCurrentMinZ = a;
-  g_unk029e3af4 = b;
+  vpCurrent.vpCurrentMinZ = a;
+  vpCurrent.f_14 = b;
 }
 
-// GLOBAL: LEGOBATMAN 0x029e3af8
-extern f32 g_unk029e3af8;
-// GLOBAL: LEGOBATMAN 0x029e3afc
-extern f32 g_unk029e3afc;
 
 // FUNCTION: LEGOBATMAN 0x0071a220
 void Unk_0071a220(f32 a, f32 b) {
   vport_inval = 1;
-  g_unk029e3af8 = a;
-  g_unk029e3afc = b;
+  vpCurrent.f_18 = a;
+  vpCurrent.f_1c = b;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0071a240
 void NuVpSetCurrentPortal(NUVPCURRENT *viewport) {
-  vpCurrent = *viewport;
+  vpCurrent.f_0 = *viewport;
   vport_inval = 1;
 }
 
@@ -2107,11 +2103,9 @@ struct VpDevViewF {
   i32 x, y, width, height;
   f32 f[12];
 };
-// GLOBAL: LEGOBATMAN 0x029e3ae0
-extern VpDevViewF vpCurrent_29e3ae0;
 
 // FUNCTION: LEGOBATMAN 0x0071a260
-void Unk_0071a260(VpDevViewF *out) { *out = vpCurrent_29e3ae0; }
+void Unk_0071a260(VpDevViewF *out) { *out = (*(VpDevViewF *)&vpCurrent); }
 
 // 0x006fcec0, an empty function: the static empty copy compiles to its call.
 static void NuErrorUnk006fcec0(...) {}
@@ -2474,7 +2468,7 @@ static void roomRecursive(NUGSCN *scene, NUPORTAL_FRUSTUM *frustum, i16 room_id,
 // GLOBAL: LEGOBATMAN 0x029f3ff0
 extern NUVEC *NuPortalOverrideCamera;
 // GLOBAL: LEGOBATMAN 0x029f1d00
-extern NUPLANE NuPortalNearPlane;
+NUPLANE NuPortalNearPlane;
 // GLOBAL: LEGOBATMAN 0x009695ec
 extern NUVEC NuPortalBoundsMinusOne;
 // GLOBAL: LEGOBATMAN 0x009695e0

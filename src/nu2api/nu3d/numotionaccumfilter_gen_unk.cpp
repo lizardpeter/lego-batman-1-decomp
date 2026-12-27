@@ -8,6 +8,7 @@
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
 #include "../numath/nutrig_gen_api.h"
+#include "numotionaccumfilter_gen_unk_vars.h"
 #include "nupostfilter_inl.h"
 #include "nutex.h"
 #include "pc/nutex_pc_api.h"
@@ -177,7 +178,7 @@ void Unk_006ea580(i32 *width, i32 *height);
 // GLOBAL: LEGOBATMAN 0x009a7680
 static f32 g_unk009a7680 = 0.5f;
 // GLOBAL: LEGOBATMAN 0x02a109e0
-extern f32 g_unk02a109e0[16];
+f32 g_unk02a109e0[16];
 
 // FUNCTION: LEGOBATMAN 0x00701810
 f32 *NuMotionAccumFilterGen::FUN_00701810() {

@@ -10,6 +10,7 @@
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -73,7 +74,6 @@ extern i32 obstacle_gizmotype_id;
 void GizObstacle_JumpToEnd(GIZOBSTACLE_s *obstacle);
 void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 
-extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 
 struct LEVELDATA_s483510 {
@@ -752,7 +752,7 @@ static void ForceResetSingle(WORLDINFO_s *world, GIZFORCE_s *force) {
       world->scn140 != NULL
           ? NuPortalWhichRoom((NUGSCN_s *)world->scn140, &force->v10)
           : -1;
-  GameAnimSet_SetOffset(force->anim_set, &v000);
+  GameAnimSet_SetOffset(force->anim_set, &g_unk00ab056c.v000_2);
   FUN_00486d20(force, 2);
   GameAnimSet_EvaluateState(force->anim_set);
 }
@@ -883,7 +883,7 @@ static void ForceGroupPop(GfForce *force) {
       force->group->height -= GizForce_GetHeight((Unk004870b0Obj *)top);
     }
     force->flags &= ~0x20;
-    GameAnimSet_SetOffset(force->anim_set, &v000);
+    GameAnimSet_SetOffset(force->anim_set, &g_unk00ab056c.v000_2);
   }
 }
 
@@ -1097,7 +1097,7 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
     return NULL;
   nuvec_s velocity;
   MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
-                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80), (f32 *)&v000,
+                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80), (f32 *)&g_unk00ab056c.v000_2,
                   speed, gravity);
   GizForceAddPart params = (*(GizForceAddPart *)&Default_ADDPART);
   params.f14 = params.f18 = 0.15f;

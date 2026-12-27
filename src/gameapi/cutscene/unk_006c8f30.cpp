@@ -73,6 +73,7 @@ void Unk_006c9030(void) {}
 
 #include "../../nu2api/numath/numtx.h"
 #include "../../nu2api/numath/numtx_api.h"
+#include "gcutscn_vars.h"
 struct ListNodeView {
   ListNodeView *next;
   ListNodeView *prev;
@@ -83,7 +84,6 @@ static ListNodeView *g_listA_ad74d0 = 0;
 static ListNodeView *g_listB_ad7534 = 0;
 struct CUT_LOCATOR_FUNCTION_ENTRY;
 CUT_LOCATOR_FUNCTION_ENTRY *CutSceneLocatorFunctions;
-extern numtx_s g_unk00ad75f0;
 
 // FUNCTION: LEGOBATMAN 0x006c9040
 void Unk_006c9040(void) { g_listA_ad74d0 = 0; }
@@ -93,7 +93,7 @@ void Unk_006c9050(i32 v) {
   g_listA_ad74d0 = 0;
   g_listB_ad7534 = 0;
   CutSceneLocatorFunctions = (CUT_LOCATOR_FUNCTION_ENTRY *)v;
-  NuMtxSetIdentity(&g_unk00ad75f0);
+  NuMtxSetIdentity(&(*(numtx_s *)&g_unk00ad75f0));
 }
 
 struct GMemPool;
@@ -188,7 +188,7 @@ void ListMoveAllToFront(void) {
 void Unk_006c91f0(void) { g_listB_ad7534 = 0; }
 
 // FUNCTION: LEGOBATMAN 0x006c9200
-void Unk_006c9200(f32 *src) { NuMtxCopyInline((f32 *)&g_unk00ad75f0, src); }
+void Unk_006c9200(f32 *src) { NuMtxCopyInline((f32 *)&(*(numtx_s *)&g_unk00ad75f0), src); }
 
 // FUNCTION: LEGOBATMAN 0x006c9210
 i32 instNuGCutSceneIsFinished(void *cutscene) {
@@ -324,7 +324,7 @@ void instNuGCutSceneEndButNotSystems(Unk006c93b0CutScene *cs) {
   cs->flags8c &= ~0x40;
   cs->flags88 = (cs->flags88 & ~2) | 0x1000;
   if (cs->aux && cs->aux->b9 >= 0)
-    g_Unk00ad7555 = 0;
+    CutSceneCameraCTRL = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006c9400

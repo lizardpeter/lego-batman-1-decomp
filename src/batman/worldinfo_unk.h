@@ -2,6 +2,7 @@
 // WORLDINFO_s: only fields with evidence.
 
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/terrain_unk_vars.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 
 #include "../gameapi/gizmoblowups_unk_api.h"
@@ -10,6 +11,7 @@
 #include "../nu2api/nu3d/nuspecial_unk_api.h"
 #include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "players_unk_api.h"
+#include "text_unk_vars.h"
 
 struct nugscn_s;
 struct GIZMOSYS_s;
@@ -205,7 +207,7 @@ struct WORLDINFO_s {
   struct PUZZLESYS_s *puzzle_sys; // 0x52fc
   u8 pad5300[0x53b0 - 0x5300];
   void *shop;                  // 0x53b0, shop_unk.cpp
-  u8 pad53b4[0x53c8 - 0x53b4]; // WorldInfo[] stride is 0x53c8
+  u8 pad53b4[0x53c8 - 0x53b4]; // ((WORLDINFO_s *)&g_unk00ab39e8)[] stride is 0x53c8
 };
 
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -214,7 +216,5 @@ extern WORLDINFO_s *WORLD;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095eb8c
 extern i32 Text_Language; // language
-// GLOBAL: LEGOBATMAN 0x00a96070
-extern i32 g_unk00a96070;
 
 AILOCATOR_s *AIPathFindLocator(AISYS_s *aisys, char *name);

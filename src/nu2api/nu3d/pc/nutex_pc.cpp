@@ -11,6 +11,7 @@
 #include "../../numath/nuvec4_state.h"
 #include "../nu3d_types.h"
 #include "../nuqfnt.h"
+#include "nutex_pc_vars.h"
 #include "pc_types.h"
 #include <d3d9.h>
 #include <stdio.h>
@@ -795,18 +796,8 @@ void PCGraphicsEffectSetTexture(nueffecttex_s *texture, PCTexEffect *effect,
 }
 
 extern i32 g_unkb10a48;
-extern char g_unk00b10a48[];
-extern i32 dat_00b10a4c;
-extern i32 dat_00b10a50;
-extern i32 dat_00b10a54;
-extern char g_unkb10a58[];
-extern i32 dat_00b10a5c;
-extern i32 dat_00b10a60;
-extern i32 dat_00b10a64;
-extern char g_unkb10a68[];
-extern i32 dat_00b10a6c;
-extern i32 dat_00b10a70;
-extern i32 dat_00b10a74;
+// GLOBAL: LEGOBATMAN 0x00b10a18
+Unk_00b10a18_s g_unk00b10a18;
 
 // FUNCTION: LEGOBATMAN 0x006e5300
 void FUN_006e5300(void) {
@@ -908,17 +899,13 @@ static __declspec(noinline) void FUN_006e54d0(i32 value) {
 // Keeps FUN_006e54d0 alive and static: its callers are not known.
 void Unk_InlineUser_006e54d0(i32 value) { FUN_006e54d0(value); }
 
-// GLOBAL: LEGOBATMAN 0x00b10a48
-extern char g_unk00b10a48[];
 
 // FUNCTION: LEGOBATMAN 0x006e54e0
-u8 *Unk_006e54e0(void) { return ((u8 *)&g_unk00b10a48); }
+u8 *Unk_006e54e0(void) { return ((u8 *)&g_unk00b10a18.f_30); }
 
-// GLOBAL: LEGOBATMAN 0x00b10a18
-extern char g_unk00b10a18[];
 
 // FUNCTION: LEGOBATMAN 0x006e54f0
-char *Unk_006e54f0(void) { return g_unk00b10a18; }
+char *Unk_006e54f0(void) { return g_unk00b10a18.f_0; }
 
 // GLOBAL: LEGOBATMAN 0x00b10aa8
 u8 g_unk00b10aa8[4];
@@ -926,55 +913,41 @@ u8 g_unk00b10aa8[4];
 // FUNCTION: LEGOBATMAN 0x006e5500
 u8 *Unk_006e5500(void) { return g_unk00b10aa8; }
 
-// GLOBAL: LEGOBATMAN 0x00b10a78
-extern u8 g_unk00b10a78[];
 
 // FUNCTION: LEGOBATMAN 0x006e5510
-u8 *Unk_006e5510(void) { return g_unk00b10a78; }
+u8 *Unk_006e5510(void) { return g_unk00b10a18.f_60; }
 
 // FUNCTION: LEGOBATMAN 0x006e5520
 static void FUN_006e5520(i32 *s) {
-  (*(i32 *)&g_unk00b10a48) = s[0];
-  dat_00b10a4c = s[1];
-  dat_00b10a50 = s[2];
-  dat_00b10a54 = s[3];
-  (*(i32 *)(i32 *)&g_unkb10a58) = s[4];
-  dat_00b10a5c = s[5];
-  dat_00b10a60 = s[6];
-  dat_00b10a64 = s[7];
-  (*(i32 *)&g_unkb10a68) = s[8];
-  dat_00b10a6c = s[9];
-  dat_00b10a70 = s[10];
-  dat_00b10a74 = s[11];
+  (*(i32 *)&g_unk00b10a18.f_30) = s[0];
+  g_unk00b10a18.f_34 = s[1];
+  g_unk00b10a18.f_38 = s[2];
+  g_unk00b10a18.f_3c = s[3];
+  (*(i32 *)(i32 *)&g_unk00b10a18.f_40) = s[4];
+  g_unk00b10a18.f_44 = s[5];
+  g_unk00b10a18.f_48 = s[6];
+  g_unk00b10a18.f_4c = s[7];
+  (*(i32 *)&g_unk00b10a18.f_50) = s[8];
+  g_unk00b10a18.f_54 = s[9];
+  g_unk00b10a18.f_58 = s[10];
+  g_unk00b10a18.f_5c = s[11];
 }
 
-extern i32 dat_00b10a18;
-extern i32 dat_00b10a1c;
-extern i32 dat_00b10a20;
-extern i32 dat_00b10a24;
-extern char g_unkb10a28[];
-extern i32 dat_00b10a2c;
-extern i32 dat_00b10a30;
-extern i32 dat_00b10a34;
-extern char g_unkb10a38[];
-extern i32 dat_00b10a3c;
-extern i32 dat_00b10a40;
-extern i32 dat_00b10a44;
 
 // FUNCTION: LEGOBATMAN 0x006e5590
 static void FUN_006e5590(i32 *s) {
-  dat_00b10a18 = s[0];
-  dat_00b10a1c = s[1];
-  dat_00b10a20 = s[2];
-  dat_00b10a24 = s[3];
-  (*(i32 *)&g_unkb10a28) = s[4];
-  dat_00b10a2c = s[5];
-  dat_00b10a30 = s[6];
-  dat_00b10a34 = s[7];
-  (*(i32 *)(i32 *)&g_unkb10a38) = s[8];
-  dat_00b10a3c = s[9];
-  dat_00b10a40 = s[10];
-  dat_00b10a44 = s[11];
+  g_unk00b10a18.f_0_2 = s[0];
+  g_unk00b10a18.f_4 = s[1];
+  g_unk00b10a18.f_8 = s[2];
+  g_unk00b10a18.f_c = s[3];
+  (*(i32 *)&g_unk00b10a18.f_10) = s[4];
+  g_unk00b10a18.f_14 = s[5];
+  g_unk00b10a18.f_18 = s[6];
+  g_unk00b10a18.f_1c = s[7];
+  (*(i32 *)(i32 *)&g_unk00b10a18.f_20) = s[8];
+  g_unk00b10a18.f_24 = s[9];
+  g_unk00b10a18.f_28 = s[10];
+  g_unk00b10a18.f_2c = s[11];
 }
 
 i32 dat_00b10aac;
@@ -1005,9 +978,6 @@ static void FUN_006e5600(i32 *s) {
   dat_00b10ad4 = s[11];
 }
 
-extern i32 dat_00b10a7c;
-extern i32 dat_00b10a80;
-extern i32 dat_00b10a84;
 i32 dat_00b10a88;
 i32 dat_00b10a8c;
 i32 dat_00b10a90;
@@ -1019,10 +989,10 @@ i32 dat_00b10aa4;
 
 // FUNCTION: LEGOBATMAN 0x006e5670
 static void FUN_006e5670(i32 *s) {
-  (*(i32 *)&g_unk00b10a78) = s[0];
-  dat_00b10a7c = s[1];
-  dat_00b10a80 = s[2];
-  dat_00b10a84 = s[3];
+  (*(i32 *)&g_unk00b10a18.f_60) = s[0];
+  g_unk00b10a18.f_64 = s[1];
+  g_unk00b10a18.f_68 = s[2];
+  g_unk00b10a18.f_6c = s[3];
   dat_00b10a88 = s[4];
   dat_00b10a8c = s[5];
   dat_00b10a90 = s[6];
@@ -1052,9 +1022,9 @@ struct numtx_s;
 numtx_s g_unk029965b0;
 struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b08080
-extern NuTexMat16 g_unkb08080;
+Unk_00b08080_s g_unk00b08080;
 // GLOBAL: LEGOBATMAN 0x0299659c
-u32 g_unk0299659c;
+PcGeometryDistanceOrigin_vars PcGeometryDistanceOrigin;
 // GLOBAL: LEGOBATMAN 0x029965ac
 u32 g_unk029965ac;
 
@@ -1065,19 +1035,19 @@ NuTexMat16 *Unk_006e56e0(void) { return &g_unk00b109d0; }
 NuTexMat16 *Unk_006e56f0(void) { return (NuTexMat16 *)&g_unk029965b0; }
 
 // FUNCTION: LEGOBATMAN 0x006e5700
-NuTexMat16 *Unk_006e5700(void) { return &g_unkb08080; }
+NuTexMat16 *Unk_006e5700(void) { return &(*(NuTexMat16 *)&g_unk00b08080); }
 
 // FUNCTION: LEGOBATMAN 0x006e5710
-u32 *Unk_006e5710(void) { return &g_unk0299659c; }
+u32 *Unk_006e5710(void) { return &PcGeometryDistanceOrigin.f_0; }
 
 extern i32 g_unk009a1a7c;
 
 // GLOBAL: LEGOBATMAN 0x00b109c0
-extern u8 g_unk00b109c0[];
+Unk_00b109c0_s g_unk00b109c0;
 
 // FUNCTION: LEGOBATMAN 0x006e5720
 static void PcDisplaySetTint(const NUVEC4 *tint) {
-  *(NUVEC4 *)g_unk00b109c0 = *tint;
+  *(NUVEC4 *)g_unk00b109c0.f_0 = *tint;
   FUN_00692d10(0x37, (NUVEC4 *)tint);
 }
 
@@ -1088,7 +1058,7 @@ void Unk_InlineUser_006e5720(NUVEC4 *tint) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e5750
-u8 *Unk_006e5750(void) { return g_unk00b109c0; }
+u8 *Unk_006e5750(void) { return g_unk00b109c0.f_0; }
 
 struct Unk006f6410Obj;
 // GLOBAL: LEGOBATMAN 0x029dcbf4
@@ -2797,14 +2767,8 @@ void Unk_InlineUser_006e7020(void **a, void **b, void **c) {
 
 NuTexMat16 g_unk029965f8;
 NuTexMat16 g_unk02996118;
-extern u32 g_unk00ad3b80;
-extern u32 g_unk00ad3b84;
-extern u32 g_unk00ad3b88;
-extern u32 g_unk00ad3b8c;
-extern u32 g_unk0299659c;
-u32 g_unk029965a0;
-u32 g_unk029965a4;
-u32 g_unk029965a8;
+// GLOBAL: LEGOBATMAN 0x00ad3b80
+Unk_00ad3b80_s g_unk00ad3b80;
 u8 g_unk02993f74;
 // GLOBAL: LEGOBATMAN 0x00b09808
 u32 PCDeviceSamplerInvalidation[16][2];
@@ -2841,20 +2805,20 @@ void Unk_006e7110(void) {
 void NuTexResetState(void) {
   g_unk00b109d0 = *(NuTexMat16 *)&numtx_identity;
   (*(NuTexMat16 *)&g_unk029965b0) = *(NuTexMat16 *)&numtx_identity;
-  g_unkb08080 = *(NuTexMat16 *)&numtx_identity;
+  (*(NuTexMat16 *)&g_unk00b08080) = *(NuTexMat16 *)&numtx_identity;
   g_unk029965f8 = *(NuTexMat16 *)&numtx_identity;
   g_unk02996118 = *(NuTexMat16 *)&numtx_identity;
-  g_unk0299659c = g_unk00ad3b80;
-  g_unk029965a0 = g_unk00ad3b84;
-  g_unk029965a4 = g_unk00ad3b88;
-  g_unk029965a8 = g_unk00ad3b8c;
+  PcGeometryDistanceOrigin.f_0 = g_unk00ad3b80.f_0;
+  PcGeometryDistanceOrigin.f_4 = g_unk00ad3b80.f_4;
+  PcGeometryDistanceOrigin.f_8 = g_unk00ad3b80.f_8;
+  PcGeometryDistanceOrigin.f_c = g_unk00ad3b80.f_c;
   for (i32 i = 0; i != 16; i++) {
     PCDeviceSamplerInvalidation[i][1] = 0;
     PCDeviceSamplerInvalidation[i][0] = (u32)g_unk012449d0;
   }
   memset(PCDeviceSamplerInvalidation, 0xff,
          sizeof(PCDeviceSamplerInvalidation));
-  memset(g_unk00b10a18, 0, 0xc0);
+  memset(g_unk00b10a18.f_0, 0, 0xc0);
   g_unk02993f74 = 0;
 }
 
@@ -2913,17 +2877,17 @@ void FUN_006e7280(NUMTX *view, NUMTX *projection) {
   *(NUMTX *)(NuTexMat16 *)&g_unk029965b0 = g_unk029de270;
   NUMTX view_inverse;
   NuMtxInvH(&view_inverse, (NUMTX *)&g_unk00b109d0);
-  NUVEC4 *origin = (NUVEC4 *)&g_unk0299659c;
+  NUVEC4 *origin = (NUVEC4 *)&PcGeometryDistanceOrigin.f_0;
   origin->x = view_inverse.m30 / view_inverse.m33;
   origin->y = view_inverse.m31 / view_inverse.m33;
   origin->z = view_inverse.m32 / view_inverse.m33;
   origin->w = g_unk009a18e4;
-  FUN_00692d10(0x59, &g_unk0299659c);
-  NuMtxMulH((NUMTX *)&g_unkb08080, (NUMTX *)&g_unk00b109d0,
+  FUN_00692d10(0x59, &PcGeometryDistanceOrigin.f_0);
+  NuMtxMulH((NUMTX *)&(*(NuTexMat16 *)&g_unk00b08080), (NUMTX *)&g_unk00b109d0,
             (NUMTX *)(NuTexMat16 *)&g_unk029965b0);
-  NuMtxInvH((NUMTX *)&g_unk029965f8, (NUMTX *)&g_unkb08080);
+  NuMtxInvH((NUMTX *)&g_unk029965f8, (NUMTX *)&(*(NuTexMat16 *)&g_unk00b08080));
   FUN_00692d10(0x12, &g_unk00b109d0);
-  FUN_00692d10(0x13, &g_unkb08080);
+  FUN_00692d10(0x13, &(*(NuTexMat16 *)&g_unk00b08080));
   f32 fovy;
   f32 aspect;
   f32 z_near;

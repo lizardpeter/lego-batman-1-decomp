@@ -7,6 +7,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -15,6 +16,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+#include "unk_0040d270_vars.h"
 #include "worldinfo_unk.h"
 
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
@@ -116,7 +118,8 @@ struct Group40d5f0 {
   char pad189[0x190 - 0x189];
 };
 
-extern Group40d5f0 DAT_009be678[8];
+// GLOBAL: LEGOBATMAN 0x009be678
+Unk_009be678_s g_unk009be678;
 
 // FUNCTION: LEGOBATMAN 0x0040d5f0
 static i32 FUN_0040d5f0(Group40d5f0 *g, i32 id) {
@@ -124,7 +127,7 @@ static i32 FUN_0040d5f0(Group40d5f0 *g, i32 id) {
   if (g != 0) {
     n = 1;
   } else {
-    g = DAT_009be678;
+    g = ((Group40d5f0 *)&g_unk009be678);
     n = 8;
   }
   for (i32 i = 0; i < n; i++, g = (Group40d5f0 *)((char *)g + 0x190)) {
@@ -564,11 +567,8 @@ struct Unk0040eee0Obj {
   char pad16c[0x18c - 0x16c];
   u8 flags;
 };
-extern nuvec_s v000;
 extern f32 FRAMETIME;
 
-extern u32 g_unk00ab0570;
-extern u32 g_unk00ab0574;
 
 struct Unk40e510Slot {
   char *ptr;
@@ -670,9 +670,9 @@ static void FUN_0040e670(char *obj) {
     }
   }
   u32 *d = (u32 *)(*(char **)(obj + 0x1148) + 0x14c);
-  d[0] = *(u32 *)&v000;
-  d[1] = g_unk00ab0570;
-  d[2] = g_unk00ab0574;
+  d[0] = *(u32 *)&g_unk00ab056c.v000_2;
+  d[1] = g_unk00ab056c.f_4;
+  d[2] = g_unk00ab056c.f_8;
 }
 
 // FUNCTION: LEGOBATMAN 0x0040e790
@@ -695,7 +695,6 @@ struct Unk0040e990Ent {
   u8 f25;
   char pad26[0x190 - 0x26];
 };
-extern Unk0040e990Ent g_unk009be7dc[8];
 
 struct ANIMPACKET_s;
 
@@ -742,54 +741,54 @@ void FUN_0040e830(char *o) {
 
 // FUNCTION: LEGOBATMAN 0x0040e990
 void Unk_0040e990(void) {
-  g_unk009be7dc[0].f25 = 0;
-  g_unk009be7dc[0].f24 = 0;
-  g_unk009be7dc[0].f0 = 0;
-  g_unk009be7dc[0].f20 = 0x1f;
-  g_unk009be7dc[0].f22 = 0x20;
-  g_unk009be7dc[0].f10 = 0;
-  g_unk009be7dc[1].f25 = 0;
-  g_unk009be7dc[1].f24 = 0;
-  g_unk009be7dc[1].f0 = 0;
-  g_unk009be7dc[1].f20 = 0x1f;
-  g_unk009be7dc[1].f22 = 0x20;
-  g_unk009be7dc[1].f10 = 0;
-  g_unk009be7dc[2].f25 = 0;
-  g_unk009be7dc[2].f24 = 0;
-  g_unk009be7dc[2].f0 = 0;
-  g_unk009be7dc[2].f20 = 0x1f;
-  g_unk009be7dc[2].f22 = 0x20;
-  g_unk009be7dc[2].f10 = 0;
-  g_unk009be7dc[3].f25 = 0;
-  g_unk009be7dc[3].f24 = 0;
-  g_unk009be7dc[3].f0 = 0;
-  g_unk009be7dc[3].f20 = 0x1f;
-  g_unk009be7dc[3].f22 = 0x20;
-  g_unk009be7dc[3].f10 = 0;
-  g_unk009be7dc[4].f25 = 0;
-  g_unk009be7dc[4].f24 = 0;
-  g_unk009be7dc[4].f0 = 0;
-  g_unk009be7dc[4].f20 = 0x1f;
-  g_unk009be7dc[4].f22 = 0x20;
-  g_unk009be7dc[4].f10 = 0;
-  g_unk009be7dc[5].f25 = 0;
-  g_unk009be7dc[5].f24 = 0;
-  g_unk009be7dc[5].f0 = 0;
-  g_unk009be7dc[5].f20 = 0x1f;
-  g_unk009be7dc[5].f22 = 0x20;
-  g_unk009be7dc[5].f10 = 0;
-  g_unk009be7dc[6].f25 = 0;
-  g_unk009be7dc[6].f24 = 0;
-  g_unk009be7dc[6].f0 = 0;
-  g_unk009be7dc[6].f20 = 0x1f;
-  g_unk009be7dc[6].f22 = 0x20;
-  g_unk009be7dc[6].f10 = 0;
-  g_unk009be7dc[7].f25 = 0;
-  g_unk009be7dc[7].f24 = 0;
-  g_unk009be7dc[7].f0 = 0;
-  g_unk009be7dc[7].f20 = 0x1f;
-  g_unk009be7dc[7].f22 = 0x20;
-  g_unk009be7dc[7].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[0].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[0].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[0].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[0].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[0].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[0].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[1].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[1].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[1].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[1].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[1].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[1].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[2].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[2].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[2].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[2].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[2].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[2].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[3].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[3].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[3].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[3].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[3].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[3].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[4].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[4].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[4].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[4].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[4].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[4].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[5].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[5].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[5].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[5].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[5].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[5].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[6].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[6].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[6].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[6].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[6].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[6].f10 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[7].f25 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[7].f24 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[7].f0 = 0;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[7].f20 = 0x1f;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[7].f22 = 0x20;
+  ((Unk0040e990Ent *)((u8 *)&g_unk009be678 + 0x164))[7].f10 = 0;
 }
 
 struct Unk40eb00Eff {
@@ -852,7 +851,7 @@ i32 FUN_0040eb80(BatarangRicochet40eb80 *batarang, nuvec_s *normal) {
   if (batarang->count > 4) {
     batarang->flags &= ~1u;
     --batarang->count;
-    *(nuvec_s *)&batarang->normal = v000;
+    *(nuvec_s *)&batarang->normal = g_unk00ab056c.v000_2;
     return 0;
   }
   batarang->flags |= 1;
@@ -894,7 +893,7 @@ void Unk_0040eee0(Unk0040eee0Obj *o) {
       o->timer += FRAMETIME;
     } else {
       o->flags &= 0xfe;
-      o->vec = v000;
+      o->vec = g_unk00ab056c.v000_2;
       o->timer = 0.0f;
     }
   }
@@ -955,7 +954,7 @@ void FUN_0040f070(void) {
                      65536.0)) *
                 (f64)0.15f +
             (f64)0.85f);
-  Unk40f070Rec *r = (Unk40f070Rec *)DAT_009be678;
+  Unk40f070Rec *r = (Unk40f070Rec *)((Group40d5f0 *)&g_unk009be678);
   for (i32 i = 0; i < 8; i++, r++) {
     if (r->active) {
       NuMtxSetRotationZ((numtx_s *)mtx, r->rot);
@@ -987,7 +986,7 @@ struct Unk40f1e0Slot {
   u8 pad6[2];
   nuvec_s fallback;
 };
-struct Unk40f1e0Rec { // size 0x190, the DAT_009be678 entries
+struct Unk40f1e0Rec { // size 0x190, the ((Group40d5f0 *)&g_unk009be678) entries
   Unk40f1e0Slot slots[10];
   u8 padc8[0x164 - 0xc8];
   void *owner;
@@ -1013,7 +1012,7 @@ static __forceinline void Unk_ResetRec_0040f1e0(Unk40f1e0Rec *r) {
 // from saga-pc legogame/batarang.cpp Batarangs_CheckLostData
 // FUNCTION: LEGOBATMAN 0x0040f1e0
 void FUN_0040f1e0(void *data) {
-  Unk40f1e0Rec *r = (Unk40f1e0Rec *)DAT_009be678;
+  Unk40f1e0Rec *r = (Unk40f1e0Rec *)((Group40d5f0 *)&g_unk009be678);
   for (i32 i = 0; i < 8; ++i, ++r) {
     if (r->owner == data) {
       Unk_ResetRec_0040f1e0(r);
@@ -1736,8 +1735,6 @@ struct Unk410fe0Ent {
   u32 pad18c;
 };
 
-// GLOBAL: LEGOBATMAN 0x009be678
-extern Unk410fe0Ent g_unk009be678[8];
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -1775,8 +1772,6 @@ extern i32 GAMEPAD_ACTION;
 i32 g_unk009c34fc;
 // GLOBAL: LEGOBATMAN 0x00ac73a8
 extern i32 g_unk00ac73a8;
-// GLOBAL: LEGOBATMAN 0x009bf2f8
-extern char g_unk009bf2f8[][0x840];
 // GLOBAL: LEGOBATMAN 0x009bfb38
 u32 g_unk009bfb38[3696];
 // GLOBAL: LEGOBATMAN 0x0093588c
@@ -1817,7 +1812,7 @@ void FUN_00410fe0(char *pl) {
   }
   step = FRAMETIME * 3.0;
   g_unk009c3500 = SeekLinearF(g_unk009c3500, target, step);
-  for (n = 0, e = g_unk009be678; n < 8; n++, e++) {
+  for (n = 0, e = ((Unk410fe0Ent *)&g_unk009be678); n < 8; n++, e++) {
     if (e->active) {
       f32 t;
       GameAudio_PlaySfx(0x7e, (nuvec_s *)((char *)e + 0xc8), 0, 0);
@@ -1931,7 +1926,7 @@ void FUN_00410fe0(char *pl) {
     i32 i;
     cnt = 0;
     for (i = 0; i < total; i++, p += 0x12c) {
-      if ((((u32 *)&g_unk009bf2f8)[i >> 5] & (1 << (i & 31))) ||
+      if ((((u32 *)&g_unk009be678.f_c80)[i >> 5] & (1 << (i & 31))) ||
           (g_unk009bfb38[i >> 5] & (1 << (i & 31)))) {
         list[cnt++] = p;
       }

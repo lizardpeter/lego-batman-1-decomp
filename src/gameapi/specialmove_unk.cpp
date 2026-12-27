@@ -12,6 +12,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "anim_unk.h"
+#include "characters_unk_vars.h"
 #include "contextopponent_unk.h"
 #include "gameapi_types.h"
 #include <string.h>
@@ -140,7 +141,6 @@ typedef struct GCDATA_s {
 } GCDATA;
 
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x0062df90
 static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,

@@ -10,6 +10,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
 #include <stddef.h>
@@ -782,8 +783,6 @@ extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x00638900
 void FUN_00638900(char *o, i32 alpha) {

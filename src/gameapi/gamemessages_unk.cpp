@@ -12,6 +12,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
+#include "terrain_unk_vars.h"
 #include "timer_unk.h"
 #include <stdio.h>
 #include <string.h>
@@ -1965,6 +1966,5 @@ i32 Unk_005d7750(GameObject_s *owner) {
   return 0;
 }
 
-extern WORLDINFO_s WorldInfo[];
 // GLOBAL: LEGOBATMAN 0x00960894
-DetDrawWorld *WORLD = (DetDrawWorld *)&WorldInfo;
+DetDrawWorld *WORLD = (DetDrawWorld *)((WORLDINFO_s *)&g_unk00ab39e8);

@@ -2,11 +2,16 @@
 
 #include "text_unk_api.h"
 
+#include "../gameapi/cheats_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/nusound/nusound_types.h"
 #include "batman_types.h"
+#include "text_unk_vars.h"
+#include "unk_005bd720_vars.h"
 #include "windowoptions_unk.h"
 #include <stdio.h>
 #include <string.h>
@@ -164,7 +169,8 @@ struct FRAME_PAD;
 nupad_s *g_unk00a97b88[2];
 extern char g_unk008511c0[];
 i32 g_unk009be48c;
-extern i32 g_unk00a96070;
+// GLOBAL: LEGOBATMAN 0x00a96070
+i32 g_unk00a96070;
 i32 g_unk009be594;
 i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
@@ -303,12 +309,6 @@ void FUN_004090c0(void) {
   }
 }
 
-extern f32 DAT_00a97cb0;
-extern f32 DAT_00a97cb4;
-extern f32 DAT_00a97cb8;
-extern f32 DAT_00a97cd8;
-extern f32 DAT_00a97cdc;
-extern i32 DAT_00a97cbc;
 void FUN_006f0220(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h,
                   f32 i);
 
@@ -317,8 +317,8 @@ void Unk_00409130(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00409140
 void FUN_00409140(void) {
-  FUN_006f0220(DAT_00a97cb0, DAT_00a97cb4, DAT_00a97cbc, 0, 0, 1, DAT_00a97cb8,
-               DAT_00a97cd8, DAT_00a97cdc);
+  FUN_006f0220(GameFog.f_10, GameFog.f_14, GameFog.f_1c, 0, 0, 1, GameFog.f_18,
+               GameFog.f_38, GameFog.f_3c);
 }
 
 // FUNCTION: LEGOBATMAN 0x004f9a60
@@ -673,8 +673,6 @@ void NuQFntPrintW(VUFNT *font, u16 *text);
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 struct EDATA_s;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x0093f57c
@@ -983,12 +981,6 @@ extern u8 MENUENTRYR;
 extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
 extern u8 MENUENTRYB;
-// GLOBAL: LEGOBATMAN 0x00ad6971
-extern u8 dme_r;
-// GLOBAL: LEGOBATMAN 0x00ad6972
-extern u8 dme_g;
-// GLOBAL: LEGOBATMAN 0x00ad6970
-extern u8 dme_b;
 // GLOBAL: LEGOBATMAN 0x00ad7358
 extern i32 dme_rgb;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
@@ -1369,7 +1361,8 @@ f32 g_unk00a9607c;
 extern i32 Paused;
 extern i32 screendump;
 TIMER PauseTimer;
-extern u8 LevelTimer[];
+// GLOBAL: LEGOBATMAN 0x00a96060
+u8 LevelTimer[12];
 struct TIMER_s;
 extern TIMER_s JoinInTimer;
 extern i32 CUTSTOPGAME;
@@ -1379,7 +1372,6 @@ f32 g_unk00a95fa4;
 f32 g_unk00a96050;
 extern i32 BonusWinner;
 TIMER SuperStoryTimer;
-extern i32 ChallengeMode;
 extern TIMER ChallengeTimer;
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
@@ -1499,16 +1491,17 @@ typedef struct main_frame_counters_s { // size 0x5
   i8 fourth_frame;                     // 0x4
 } MAINFRAMECOUNTERS;
 
-extern MAINFRAMECOUNTERS MainFrameCounters;
+// GLOBAL: LEGOBATMAN 0x00a96000
+MainFrameCounters_vars MainFrameCounters;
 
 // from saga-pc legoapi/timing.cpp
 // FUNCTION: LEGOBATMAN 0x005a15b0
 void ResetFrameCounters(void) {
-  MainFrameCounters.warmup_frame = 0;
-  MainFrameCounters.every_frame = -1;
-  MainFrameCounters.alternate_frame = -1;
-  MainFrameCounters.third_frame = -1;
-  MainFrameCounters.fourth_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame = 0;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame = -1;
 }
 
 i32 do_multiframe_update;
@@ -1517,16 +1510,16 @@ i32 do_multiframe_update;
 // FUNCTION: LEGOBATMAN 0x005a15d0
 void UpdateFrameCounters(void) {
   if (do_multiframe_update != 0) {
-    if (MainFrameCounters.warmup_frame > 0) {
-      MainFrameCounters.every_frame = 1;
-      MainFrameCounters.alternate_frame =
-          (MainFrameCounters.alternate_frame + 1) & 1;
-      if (++MainFrameCounters.third_frame == 3) {
-        MainFrameCounters.third_frame = 0;
+    if ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame > 0) {
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = 1;
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame =
+          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame + 1) & 1;
+      if (++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame == 3) {
+        (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = 0;
       }
-      MainFrameCounters.fourth_frame = (MainFrameCounters.fourth_frame + 1) & 3;
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame = ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame + 1) & 3;
     } else {
-      ++MainFrameCounters.warmup_frame;
+      ++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame;
     }
     return;
   }

@@ -2,6 +2,7 @@
 
 #include "playeritems_unk_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/common.h"
@@ -13,8 +14,11 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "anim_unk.h"
+#include "apiobject_unk_vars.h"
 #include "area_unk.h"
 #include "gameapi_types.h"
+#include "playeritems_unk_vars.h"
+#include "screen_unk_vars.h"
 #include "timer_unk.h"
 #include <stdlib.h>
 #include <string.h>
@@ -2938,7 +2942,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
                                   GIZMOBLOWUP_s *blowup, i32 held, i32 current,
                                   i32 def, f32 f);
 // GLOBAL: LEGOBATMAN 0x00aca000
-extern void (*g_unk00aca000)(i32, i32, void *, void *, f32, i32, i32);
+void (*g_unk00aca000)(i32, i32, void *, void *, f32, i32, i32);
 
 // FUNCTION: LEGOBATMAN 0x005f2ad0
 void FUN_005f2ad0(Unk5f2ad0Obj *p) {
@@ -6130,8 +6134,6 @@ void ResetCoinPacket(COINPACKET_s *packet) {
 
 #include "../batman/leveldata_unk.h"
 
-// GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
 
 // FUNCTION: LEGOBATMAN 0x00635de0
 i32 CoinsGoToMainTotal() {
@@ -6243,7 +6245,6 @@ struct CHARPLATFORMSYS_s {
   CHARPLATFORM_s platforms[1];
 };
 
-extern i32 ChallengeMode;
 i32 Arcade_GetMode(u32 *flags);
 
 struct Unk00636080Obj {
@@ -6509,8 +6510,6 @@ struct SC_PICKUP {
 struct SUPERCOUNTER;
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x00a9602c
 extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x009c5828
@@ -6656,7 +6655,7 @@ static void FUN_00636930(Unk636d00Obj *world, Unk636930Item *pickup, i32 count,
   nearest_distance = 10000.0f;
   nearest = NULL;
   detectors = 0;
-  if (play_nearby && FadeSysFade == 0.0f &&
+  if (play_nearby && g_unk00a97d6c.FadeSysFade == 0.0f &&
       NuFmod(GameTimer.time_elapsed_mod_seconds, 0.2f) < (f64)0.1f) {
     if (Cheats_CheckFlags(0x200)) {
       detectors = 1;
@@ -7287,7 +7286,6 @@ struct Unk63a200Obj {
   i16 s12fc;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
 

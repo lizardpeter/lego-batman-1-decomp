@@ -1,18 +1,26 @@
 // batman/unk_004b18d0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/cheats_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamepads_unk.h"
 #include "../gameapi/menu_unk.h"
+#include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
+#include "hub_unk_vars.h"
 #include "interactivedisplaymanager.h"
 #include "leveldata_unk.h"
+#include "unk_004b18d0_vars.h"
+#include "unk_00431950_vars.h"
+#include "unk_005bd720_vars.h"
+#include "unk_0067aeb0_vars.h"
 #include "windowoptions_unk.h"
 
 #include "../gameapi/area_unk_api.h"
@@ -272,8 +280,6 @@ extern i32 SAVESIZE_ADDITIONAL;
 extern i32 COMPLETIONPOINTS;
 // GLOBAL: LEGOBATMAN 0x00ad33f0
 extern i32 saveload_slotused[];
-// GLOBAL: LEGOBATMAN 0x00ad31d0
-extern i32 saveload_slotcode[6];
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
@@ -366,9 +372,6 @@ i16 tOFF;
 i16 tACCEPT;
 i16 tBACK;
 i16 tOPT_EXTRA;
-extern u8 TempOptions_master_volume;
-extern u8 TempOptions_music_enabled;
-extern char TempOptions[16];
 extern GAMESAVE_s *Game_;
 struct GAMESAVE_s;
 extern i32 g_pcStringsInit;
@@ -384,7 +387,6 @@ struct OPTIONSSAVE_s {
   i32 field_8;
   i32 field_c;
 };
-extern char g_9c59f0[];
 i32 GetParentMenuID(void);
 void legoSetMusicVolume(float v);
 f32 GameGetMusicVolume(OPTIONSSAVE_s *options);
@@ -393,7 +395,7 @@ static __forceinline f32 OptionsMusicVolume(OPTIONSSAVE_s *options) {
   if (options->music_enabled == 0) {
     return 0.0f;
   }
-  return GameGetMusicVolume((OPTIONSSAVE_s *)g_9c59f0);
+  return GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0_2);
 }
 
 // FUNCTION: LEGOBATMAN 0x004b2250
@@ -401,7 +403,7 @@ static __declspec(noinline) f32 Unk_004b2250(OPTIONSSAVE_s *options) {
   if (options->music_enabled == 0) {
     return 0.0f;
   }
-  return GameGetMusicVolume((OPTIONSSAVE_s *)g_9c59f0);
+  return GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0_2);
 }
 
 // Keeps Unk_004b2250 alive and static: it has no direct caller in the exe.
@@ -427,7 +429,7 @@ void Unk_InlineUser_004b2270(OPTIONSSAVE_s *a, OPTIONSSAVE_s *b, f32 *out) {
 void FUN_004b22b0(void) {
   i32 parent = GetParentMenuID();
   if (parent == 2 || parent == 1) {
-    *(OPTIONSSAVE_s *)g_9c59f0 = *(OPTIONSSAVE_s *)(((char *)Game_) + 4);
+    *(OPTIONSSAVE_s *)TempOptions.f_0_2 = *(OPTIONSSAVE_s *)(((char *)Game_) + 4);
   }
 }
 
@@ -464,7 +466,7 @@ static inline u32 Unk_004b2300_State() {
 // from saga-pc legogame/menu.cpp (MenuUpdateOptions)
 // FUNCTION: LEGOBATMAN 0x004b2300
 void FUN_004b2300(MENU *menu) {
-  OPTIONSSAVE_s *options = (OPTIONSSAVE_s *)g_9c59f0;
+  OPTIONSSAVE_s *options = (OPTIONSSAVE_s *)TempOptions.f_0_2;
 
   SetSfxVolumeFromOptions0059f430(options);
   if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)TITLES_LDATA)) {
@@ -521,7 +523,7 @@ void FUN_004b2300(MENU *menu) {
   }
 
   ((char *)Game_)[0x10] = Unk_004b2300_State() != 0;
-  g_9c59f0[0xc] = Unk_004b2300_State() != 0;
+  TempOptions.f_0_2[0xc] = Unk_004b2300_State() != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004b2710
@@ -530,14 +532,14 @@ void MenuDrawOptions(MENU *menu) {
   i32 changed;
   menu->item_scale = 1.0f;
 
-  NuSPrintf(text, "%s: %i/%i", TTab[tAUDIOVOLUME], TempOptions_master_volume,
+  NuSPrintf(text, "%s: %i/%i", TTab[tAUDIOVOLUME], TempOptions.TempOptions_master_volume,
             10);
   dme_sy = menu->item_scale;
   GameDrawMenuEntry((MENU_s *)menu, text);
 
   NuStrCpy(text, TTab[tMUSIC]);
   NuStrCat(text, ": ");
-  NuStrCat(text, TempOptions_music_enabled != 0 ? TTab[tON] : TTab[tOFF]);
+  NuStrCat(text, TempOptions.TempOptions_music_enabled != 0 ? TTab[tON] : TTab[tOFF]);
   dme_sy = menu->item_scale;
   GameDrawMenuEntry((MENU_s *)menu, text);
 
@@ -551,7 +553,7 @@ void MenuDrawOptions(MENU *menu) {
   }
   GameDrawMenuEntry((MENU_s *)menu, g_unk009d58c4);
 
-  changed = memcmp(TempOptions, ((char *)Game_) + 4, 16) != 0;
+  changed = memcmp(TempOptions.f_0, ((char *)Game_) + 4, 16) != 0;
   if (menu->selected_row != menu->draw_item && changed && menu_flash != 0) {
     text[0] = '\0';
   } else if (changed) {
@@ -628,8 +630,6 @@ extern i32 g_unk00a28b4c;
 extern i32 NOMUSIC;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
-// GLOBAL: LEGOBATMAN 0x009c59f0
-extern char g_9c59f0[];
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x009cadec
@@ -650,7 +650,7 @@ static i32 FUN_004b2a10(MENU *menu) {
   if (((char *)Game_)[0xb] == 0) {
     music_volume = 0.0f;
   } else {
-    music_volume = GameGetMusicVolume((OPTIONSSAVE_s *)g_9c59f0);
+    music_volume = GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0_2);
   }
   if (g_unk009cacc4 != 0) {
     if (g_unk009cacc4 == 1) {
@@ -811,7 +811,6 @@ extern i32 GAMEPAD_DRIGHT;
 i32 g_unk00941070 = -1;
 // GLOBAL: LEGOBATMAN 0x00960310
 i32 g_unk00960310 = 1;
-extern "C" i32 g_unk00ab0950;
 void SuperCounters_SetFromSave(char *obj, u16 *mask, i32 n);
 f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options);
 void Unk_005d5050();
@@ -878,14 +877,14 @@ void FUN_004b2f10(MENU *menu) {
     MenuSFX = GameAudio_GetSfxId(0x43);
     i32 index = 1;
     if (menu->selected_item == 0) {
-      if (g_unk00ab0950 == 0) {
+      if (GAMEDEMO == 0) {
         NewMenuBatte(0x3fe, -1, -1);
         startnewgame_initiated = 1;
       } else {
         startnewgame = 1;
       }
     } else {
-      if (g_unk00ab0950 == 0) {
+      if (GAMEDEMO == 0) {
         if (menu->selected_item == index++) {
           NewMenuBatte(0x3f4, -1, -1);
           goto done;
@@ -901,8 +900,8 @@ void FUN_004b2f10(MENU *menu) {
       if (menu->selected_item == index) {
         NewMenuBatte(4, -1, -1);
       } else if (menu->selected_item == ++index) {
-        if (g_unk00ab0950 != 0 && g_unk00960310 != 0) {
-          g_unk00ab0950 = 2;
+        if (GAMEDEMO != 0 && g_unk00960310 != 0) {
+          GAMEDEMO = 2;
         } else {
           NewMenuBatte(0x405, -1, -1);
         }
@@ -939,8 +938,6 @@ struct Unk00ad11c0 {
   i16 area_a4; // 0xa4
 };
 struct EDATA_s;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList;
 struct Unk00aca554Area {
   char pad0[0x78];
   i16 name; // 0x78
@@ -963,7 +960,6 @@ extern char *g_unk009d5854;
 extern "C" {
 i16 g_unk009cd884;
 }
-extern "C" i32 g_unk00ab0950;
 
 // FUNCTION: LEGOBATMAN 0x004b32d0
 void FUN_004b32d0(MENU *menu) {
@@ -984,16 +980,16 @@ void FUN_004b32d0(MENU *menu) {
   i32 alpha = (i32)((f32)menu_alpha * title_alpha);
   _DrawMenuEntryEx(
       menu,
-      TTab[g_unk00ab0950 != 0 && EPISODECOUNT > 0
+      TTab[GAMEDEMO != 0 && EPISODECOUNT > 0
                ? (i32)((Unk00aca554Area *)
                            ADataList)[((Unk00ad11c0 *)EDataList)->area]
                      .name
                : (i32)g_unk009cd858],
       alpha);
-  if (g_unk00ab0950 == 0) {
+  if (GAMEDEMO == 0) {
     _DrawMenuEntryEx(menu, TTab[g_unk009cd938], alpha);
   }
-  if (g_unk00ab0950 == 0 && g_unk00941070 != -1) {
+  if (GAMEDEMO == 0 && g_unk00941070 != -1) {
     _DrawMenuEntryEx(menu, TTab[g_unk009cda98], alpha);
   }
   _DrawMenuEntryEx(menu, TTab[g_unk009cd884], alpha);
@@ -1001,7 +997,7 @@ void FUN_004b32d0(MENU *menu) {
     PCInitStrings();
   }
   _DrawMenuEntryEx(menu, g_unk009d5854, alpha);
-  if (g_unk00ab0950 != 0) {
+  if (GAMEDEMO != 0) {
     FUN_004b2d90();
   }
 }
@@ -1097,8 +1093,6 @@ extern i32 editor_active;
 i32 g_unk00936284 = -1;
 // GLOBAL: LEGOBATMAN 0x00ad341c
 extern i32 saveload_status;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x009c5a10
 extern i32 NewMode;
 // GLOBAL: LEGOBATMAN 0x0095f754
@@ -1209,7 +1203,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     }
     ((char *)Game_)[0x10] = widescreen;
   }
-  if (!(FadeSysFade > 0.0f) && NewMode == 0 && ((i32)NewLData) == 0 &&
+  if (!(g_unk00a97d6c.FadeSysFade > 0.0f) && NewMode == 0 && ((i32)NewLData) == 0 &&
       editor_active == 0) {
     u32 held;
     u32 pressed;
@@ -1323,7 +1317,6 @@ void MenuPlayBonusSfx(void) {
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 extern f32 LevTime[];
-extern u8 g_unk_00aca82c;
 extern f32 DrawCoinTotalTime;
 extern char GameMenu[];
 extern const f32 g_unk_00851108;
@@ -1398,14 +1391,9 @@ i16 g_unk009cd928;
 extern "C" i16 g_unk009cd86c;
 i16 g_unk009cd86c;
 extern "C" i16 g_unk009cd884;
-extern "C" i16 g_unk009cd948;
-extern "C" i32 ChallengeMode;
-extern "C" i32 SuperStory;
-extern "C" i32 GAMEDEMO;
+// GLOBAL: LEGOBATMAN 0x009cd948
+i16 g_unk009cd948;
 extern "C" i32 MenuA;
-extern "C" u8 g_unkad6970;
-extern "C" u8 g_unkad6971;
-extern "C" u8 g_unkad6972;
 struct WorldView {
   char pad0[0x12c];
   char *p12c;
@@ -1432,7 +1420,7 @@ void FUN_004b3d60(MENU *menu) {
                 MenuTextScale, MenuTextScale, MenuTextScale, 0, 255, 255, 255,
                 1.7f, 1, 0, 0, (i32)((f32)MenuA * g_unk009cadec));
   }
-  if (g_unk00ab0950 != 0 && GameTimer.time_elapsed >= 3.0f) {
+  if (GAMEDEMO != 0 && GameTimer.time_elapsed >= 3.0f) {
     FUN_004b2d90();
   }
 }
@@ -1472,7 +1460,7 @@ void FUN_004b3e80(MENU *menu) {
     NewMenuBatte(4, -1, -1);
     return;
   }
-  if (!g_unk00ab0950) {
+  if (!GAMEDEMO) {
     next = 3;
     if (item == 2) {
       if (SuperStory || ChallengeMode || ((MISSIONDATA *)Mission_Active(0))) {
@@ -1513,9 +1501,9 @@ void FUN_004b40f0(MENU *menu) {
   if (g_unk009cae30 != 0) {
     both = 0;
   }
-  g_unkad6971 = 0;
-  g_unkad6972 = 0xff;
-  g_unkad6970 = 0x3f;
+  dme_r = 0;
+  dme_g = 0xff;
+  dme_b = 0x3f;
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd86c]);
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd884]);
   if (GAMEDEMO == 0) {
@@ -1608,8 +1596,6 @@ struct LEVELDATA_s;
 struct WORLDINFO_s;
 LEVELDATA_s *CanSaveAndExit(WORLDINFO_s *world);
 
-// GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00ad1168
@@ -1650,8 +1636,6 @@ extern LEVELDATA_s *(*g_unk009638ac)(i32);
 struct FadeSystem {
   i32 SetFade(FADETYPE const &type, u32 frames);
 };
-// GLOBAL: LEGOBATMAN 0x00a97d6c
-extern FadeSystem g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x009cae38
 i32 g_unk009cae38;
 // GLOBAL: LEGOBATMAN 0x00ad1170
@@ -1674,12 +1658,12 @@ void FUN_004b4480(MENU *menu) {
         g_unk009cae38 = 1;
         FADETYPE fade_type = {6};
         (*(i32 *)&NewLData) = (i32)save_level;
-        g_unk00a97d6c.SetFade(fade_type, 0);
+        (*(FadeSystem *)&g_unk00a97d6c).SetFade(fade_type, 0);
         MenuSFX = GameAudio_GetSfxId(0x43);
         return;
       }
     } else if (menu->selected_item == 0) {
-      if (g_unk00ab0950 == 0) {
+      if (GAMEDEMO == 0) {
         if ((*(u32 *)(*(i32 *)((char *)WORLD + 0x12c) + 0x64) & 0x1000000) ==
             0) {
           ((LoadLevelFn004b4480)FUN_0060f100)(
@@ -1725,7 +1709,7 @@ void FUN_004b46c0(MENU *menu) {
     text = TTab[idx];
     sub = TTab[g_unk009cd954];
     k = 2.0f;
-  } else if (g_unk00ab0950 != 0) {
+  } else if (GAMEDEMO != 0) {
     text = TTab[g_unk009cd92c];
     sub = TTab[g_unk009cd954];
   } else if ((*(u32 *)(WORLD_V->p12c + 0x64) & 0x1000000) == 0) {
@@ -1778,7 +1762,7 @@ void FUN_004b46c0(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x004b49e0
 void FUN_004b49e0(void) {
   (*(f32 *)&LevTime) = 0.6f;
-  g_unk_00aca82c = 1;
+  LevLock.f_0_4 = 1;
   if (FUN_004e5ae0((ShopArg *)WORLD) != 0 ||
       InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
           "ShopComputer") != 0) {
@@ -1805,8 +1789,6 @@ extern u8 HubMissionActive0;
 extern u8 HubMissionActive1;
 // GLOBAL: LEGOBATMAN 0x009437e8
 extern f32 MissionDropInAlpha;
-// GLOBAL: LEGOBATMAN 0x00aca814
-extern i16 HubFreePlayModel[2];
 // GLOBAL: LEGOBATMAN 0x00943810
 extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x00943814
@@ -1818,10 +1800,8 @@ extern i32 HubMiniKitArea;
 // GLOBAL: LEGOBATMAN 0x00aca594
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
-// GLOBAL: LEGOBATMAN 0x009cda70
-extern "C" i16 g_unk009cda70;
 // GLOBAL: LEGOBATMAN 0x009cd878
-extern "C" i16 g_unk009cd878;
+i16 g_unk009cd878;
 // GLOBAL: LEGOBATMAN 0x009cd8f8
 extern "C" i16 g_unk009cd8f8;
 // GLOBAL: LEGOBATMAN 0x00ad7300
@@ -1836,8 +1816,6 @@ f32 g_unk00941084 = -0.175f;
 f32 g_unk00941088 = -0.275f;
 // GLOBAL: LEGOBATMAN 0x0094108c
 f32 g_unk0094108c = -0.375f;
-// GLOBAL: LEGOBATMAN 0x009cd8bc
-extern "C" i16 g_unk009cd8bc;
 
 i32 FUN_004ef8e0(i32 x);
 extern "C" void Hub_ClearStats(void);
@@ -1908,7 +1886,7 @@ void FUN_004b4c50(MENU *menu) {
   if (MenuStopDraw == 0 && g_unk009cae74 == 0) {
     const f32 first_alpha = HubMissionActive0 != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
-        HubFreePlayModel[0],
+        HubFreePlayModel.f_0[0],
         ((Unk004b3560Player *)Player[0]) != 0
             ? *(IconDrawName **)((u8 *)((Unk004b3560Player *)Player[0]) +
                                  0x1144)
@@ -1917,7 +1895,7 @@ void FUN_004b4c50(MENU *menu) {
         first_alpha, 1, 0);
     const f32 second_alpha = HubMissionActive1 != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
-        HubFreePlayModel[1],
+        HubFreePlayModel.f_0[1],
         ((Unk004b3560Player *)Player[1]) != 0
             ? *(IconDrawName **)((u8 *)((Unk004b3560Player *)Player[1]) +
                                  0x1144)
@@ -1951,7 +1929,7 @@ void MenuDrawMiniKit(MENU *menu) {
   }
   alpha = HubMissionActive0 != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
-      HubFreePlayModel[0],
+      HubFreePlayModel.f_0[0],
       ((Unk004b3560Player *)Player[0]) != 0
           ? *(IconDrawName **)((char *)((Unk004b3560Player *)Player[0]) +
                                0x1144)
@@ -1959,7 +1937,7 @@ void MenuDrawMiniKit(MENU *menu) {
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, alpha, alpha, 1, 0);
   alpha = HubMissionActive1 != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
-      HubFreePlayModel[1],
+      HubFreePlayModel.f_0[1],
       ((Unk004b3560Player *)Player[1]) != 0
           ? *(IconDrawName **)((char *)((Unk004b3560Player *)Player[1]) +
                                0x1144)
@@ -2045,7 +2023,7 @@ static void FUN_004b54b0(MENU *menu) {
     DrawCoinTotalTime = 1.0f;
     const f32 first_alpha = HubMissionActive0 != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
-        HubFreePlayModel[0],
+        HubFreePlayModel.f_0[0],
         ((Unk004b3560Player *)Player[0]) != 0
             ? *(IconDrawName **)((u8 *)((Unk004b3560Player *)Player[0]) +
                                  0x1144)
@@ -2054,7 +2032,7 @@ static void FUN_004b54b0(MENU *menu) {
         first_alpha, 1, 0);
     const f32 second_alpha = HubMissionActive1 != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(
-        HubFreePlayModel[1],
+        HubFreePlayModel.f_0[1],
         ((Unk004b3560Player *)Player[1]) != 0
             ? *(IconDrawName **)((u8 *)((Unk004b3560Player *)Player[1]) +
                                  0x1144)

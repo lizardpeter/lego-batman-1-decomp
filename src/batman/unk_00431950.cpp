@@ -3,9 +3,15 @@
 
 #include "unk_00431950_api.h"
 
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
+#include "../gameapi/gamestatus_lsw_unk_vars.h"
+#include "../gameapi/lighting_unk_vars.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/terrain_unk_vars.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
@@ -45,17 +51,23 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
+#include "credits_unk_vars.h"
 #include "gameobjects_unk_api.h"
 #include "hub_unk_api.h"
+#include "hub_unk_vars.h"
+#include "levels_unk_vars.h"
 #include "move_unk_api.h"
+#include "move_unk_vars.h"
 #include "pc/nusound_api.h"
 #include "players_unk_api.h"
 #include "powerup_unk_api.h"
 #include "shop_unk_api.h"
 #include "text_unk_api.h"
+#include "text_unk_vars.h"
 #include "unk_00409200_api.h"
 #include "unk_0040d270_api.h"
 #include "unk_0041d1c0_api.h"
+#include "unk_00431950_vars.h"
 #include "unk_004395a0_api.h"
 #include "unk_0048eee0_api.h"
 #include "unk_004dbbc0_api.h"
@@ -63,6 +75,7 @@
 #include "unk_004ff120_api.h"
 #include "unk_0059d680_api.h"
 #include "unk_005bd720_api.h"
+#include "unk_005bd720_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x009cabdc
 char g_unk009cabdc[16];
@@ -110,7 +123,6 @@ struct GAMESAVE_s;
 GAMESAVE_s *Game_;
 
 struct CHEAT_s;
-extern i32 GAMEDEMO;
 struct Unk431ac0Ctr {
   i32 i;
   f32 f;
@@ -129,14 +141,14 @@ struct ADAPTIVEDIFFICULTY {
   f32 time_elapsed;
 };
 // GLOBAL: LEGOBATMAN 0x009c59d4
-extern ADAPTIVEDIFFICULTY adaptivedifficulty;
+adaptivedifficulty_vars adaptivedifficulty;
 
 // FUNCTION: LEGOBATMAN 0x00431a80
 void AdaptiveDifficultyReset(void) {
-  memset(&adaptivedifficulty, 0, sizeof(adaptivedifficulty));
-  adaptivedifficulty.level = 0;
-  adaptivedifficulty.accumulator = 0.5f;
-  adaptivedifficulty.time_elapsed = 0.0f;
+  memset(&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty), 0, sizeof((*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty)));
+  (*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty).level = 0;
+  (*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty).accumulator = 0.5f;
+  (*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty).time_elapsed = 0.0f;
 }
 
 // FUNCTION: LEGOBATMAN 0x00431ac0
@@ -288,7 +300,6 @@ extern i16 g_unk00941784;
 // GLOBAL: LEGOBATMAN 0x009417a4
 extern i16 g_unk009417a4;
 
-extern i32 g_unk00a96070;
 extern f32 FRAMETIME;
 extern f32 g_unk00a95fe4;
 union variptr_u;
@@ -341,7 +352,6 @@ extern void (*Text_GameSetLanguageFn)(i32 language);
 extern void *g_unk00a95820;
 extern i16 g_unk009cd6f8;
 struct WORLDINFO_s;
-extern WORLDINFO_s WorldInfo[];
 // GLOBAL: LEGOBATMAN 0x00ab8db0
 extern u8 g_unk00ab8db0[];
 extern char ZeroRTL[];
@@ -450,7 +460,7 @@ void InitGameBeforeConfig(void) {
   }
   g_unk00a95820 = &g_unk009cd6f8;
   SetGizActionDefsDefault();
-  FUN_005c9620(WorldInfo, -1);
+  FUN_005c9620(((WORLDINFO_s *)&g_unk00ab39e8), -1);
   FUN_005c9620((WORLDINFO_s *)g_unk00ab8db0, -1);
   UnlockCheat(0x35);
   memset((u32 *)&ZeroRTL, 0, 0x2ec);
@@ -1029,7 +1039,6 @@ void AnimSfxPlay_00432df0(AnimSfxObj *obj, void *position) {
 }
 
 struct AREADATA_s;
-extern AREADATA_s *g_unk009ca8d8;
 extern f32 g_nuSoundFadeEnd;
 extern f32 g_nuSoundFadeStart;
 
@@ -1043,7 +1052,6 @@ i32 Unk_00432e50(void) {
   return 0;
 }
 
-extern void *g_unk009ca7a4;
 extern void *g_unk009ca874;
 extern void *g_unk009ca8a0;
 struct LEVELDATA_s;
@@ -1067,7 +1075,7 @@ i32 NearbyPlayerCheck_00432eb0() {
     f32 x, y, z;
   } pos;
   if (Players_AveragePos((nuvec_s *)&pos, (SOCKPOSITION_s *)&sock)) {
-    if (w->level == g_unk009ca7a4 && pos.z < -20.0f) {
+    if (w->level == BatcaveLevels.f_0_4 && pos.z < -20.0f) {
       return 1;
     }
     if (w->level == g_unk009ca874 && FUN_0050c0f0() == 1) {
@@ -1121,8 +1129,6 @@ extern LEVELDATA_s *CREDITS_LDATA;
 extern i32 CreditsFlag;
 // GLOBAL: LEGOBATMAN 0x00ad1a70
 extern f32 CreditsAlpha;
-// GLOBAL: LEGOBATMAN 0x00ad1968
-extern u8 g_unk00ad1968;
 
 struct Unk432ff0Stage {
   char pad0[0xc];
@@ -1132,10 +1138,6 @@ struct Unk432ff0Stage {
 };
 
 struct Mission004aee90;
-// GLOBAL: LEGOBATMAN 0x00ad19e0
-extern Mission004aee90 *g_unk00ad19e0;
-// GLOBAL: LEGOBATMAN 0x00ad1964
-extern u32 g_unk00ad1964;
 // GLOBAL: LEGOBATMAN 0x009c90ac
 extern i32 g_unk009c90ac;
 // GLOBAL: LEGOBATMAN 0x009c9184
@@ -1162,10 +1164,10 @@ void FUN_00432ff0(f32 *alpha) {
     }
     if ((*(u32 *)(((Unk432480World *)((char *)WORLD))->level + 0x64) & 0x400) !=
             0 &&
-        g_unk00ad1968 != 0 && ((Unk432ff0Stage *)g_unk00ad19e0)->type == 0xc &&
-        (g_unk00ad1964 & 0x1000) == 0) {
-      if (((Unk432ff0Stage *)g_unk00ad19e0)->step_time < 0.5f) {
-        *alpha = 1.0f - ((Unk432ff0Stage *)g_unk00ad19e0)->step_time * 2.0f;
+        g_unk00ad18a8.f_c0 != 0 && ((Unk432ff0Stage *)g_unk00ad18a8.f_138)->type == 0xc &&
+        (g_unk00ad18a8.f_bc & 0x1000) == 0) {
+      if (((Unk432ff0Stage *)g_unk00ad18a8.f_138)->step_time < 0.5f) {
+        *alpha = 1.0f - ((Unk432ff0Stage *)g_unk00ad18a8.f_138)->step_time * 2.0f;
       } else {
         *alpha = 0.0f;
       }
@@ -1270,7 +1272,6 @@ struct EpisodeCheckObj {
 };
 
 struct EDATA_s;
-extern EDATA_s *EDataList;
 
 struct CharDataView {
   char pad0[4];
@@ -1293,9 +1294,7 @@ struct CharDataBlock {
 };
 
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 extern u32 g_unk00acb834;
 extern i8 g_unk009ce749;
 extern i8 g_unk009ce74a;
@@ -1318,7 +1317,6 @@ extern char *g_unk009ca8a4;
 // GLOBAL: LEGOBATMAN 0x009ca840
 extern char *g_unk009ca840;
 struct GIZMOBLOWUP_s;
-extern GIZMOBLOWUP_s *g_unk009ca23c;
 
 struct Unk433310Obj {
   char pad0[0x5c];
@@ -1338,12 +1336,12 @@ void FUN_00433310(Unk433310Obj *obj) {
       obj->f1548 = -4.128f;
     }
   } else if (((Unk432480World *)((char *)WORLD))->level == g_unk009ca840) {
-    char *target = (char *)((i32 *)&g_unk009ca23c)[0];
+    char *target = (char *)((i32 *)&g_unk009ca23c.f_0_3)[0];
     if (target != 0) {
       u32 flags = *(u32 *)(target + 0xa0);
       if ((flags & 0x4000) && !(flags & 1) &&
           NuVecDistSqr(&obj->pos, (NUVEC *)(target + 0x58), 0) < 9.0f) {
-        obj->f1548 = *(f32 *)((char *)((i32 *)&g_unk009ca23c)[0] + 0x60);
+        obj->f1548 = *(f32 *)((char *)((i32 *)&g_unk009ca23c.f_0_3)[0] + 0x60);
         obj->b15c3 = 3;
       }
     }
@@ -1351,7 +1349,6 @@ void FUN_00433310(Unk433310Obj *obj) {
 }
 
 extern f32 minikittime;
-extern i32 ChallengeMode;
 extern f32 g_unk00aca890;
 
 // FUNCTION: LEGOBATMAN 0x00433420
@@ -1387,10 +1384,6 @@ i32 Unk_004334c0(void) { return 0; }
 
 // GLOBAL: LEGOBATMAN 0x009c9124
 extern i32 g_unk009c9124;
-// GLOBAL: LEGOBATMAN 0x009c911c
-extern i32 g_unk009c911c[2];
-// GLOBAL: LEGOBATMAN 0x00aca814
-extern i16 HubFreePlayModel[2];
 // GLOBAL: LEGOBATMAN 0x00aca818
 extern u8 HubMissionActive0;
 // GLOBAL: LEGOBATMAN 0x00aca819
@@ -1407,12 +1400,12 @@ void FUN_004334d0(i16 *ids) {
     return;
   }
   count = 0;
-  if (HubMissionActive0 != 0 && g_unk009c911c[0] <= 2) {
-    ids[0] = HubFreePlayModel[0];
+  if (HubMissionActive0 != 0 && g_unk009c911c.f_0[0] <= 2) {
+    ids[0] = HubFreePlayModel.f_0[0];
     count = 1;
   }
-  if (HubMissionActive1 != 0 && g_unk009c911c[1] <= 2) {
-    ids[count] = HubFreePlayModel[1];
+  if (HubMissionActive1 != 0 && g_unk009c911c.f_0[1] <= 2) {
+    ids[count] = HubFreePlayModel.f_0[1];
   }
 }
 
@@ -1682,7 +1675,6 @@ i32 Unk_00433de0(void) { return -1; }
 i32 Unk_00433df0(void) { return 0; }
 
 extern i32 g_unk00ab0938;
-extern f32 FadeSysFade;
 extern i32 (*g_unk00ace078)(void *obj);
 void FUN_00638900(char *obj, i32 alpha);
 
@@ -1691,7 +1683,7 @@ void FUN_00433e00(char *obj) {
   if (VehicleArea != 0 && g_unk00ab0938 != 0) {
     return;
   }
-  if (FadeSysFade == 0.0f && (*(u8 *)(obj + 0x1fc) & 0x80)) {
+  if (g_unk00a97d6c.FadeSysFade == 0.0f && (*(u8 *)(obj + 0x1fc) & 0x80)) {
     if (*(f32 *)(obj + 0x120c) > 0.0f) {
       if (*(f32 *)(obj + 0x120c) >= 2.0f ||
           NuFmod(*(f32 *)(obj + 0x120c), 0.4f) >= (f64)0.2f) {
@@ -1709,16 +1701,8 @@ void FUN_00433e00(char *obj) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x009ca7a8
-extern void *g_unk009ca7a8;
 struct HubCharInfo;
-// GLOBAL: LEGOBATMAN 0x009ca7ac
-extern HubCharInfo *g_unk009ca7ac;
-// GLOBAL: LEGOBATMAN 0x009ca7b4
-extern char *g_unk009ca7b4;
 struct HubCharInfo;
-// GLOBAL: LEGOBATMAN 0x009ca7b8
-extern HubCharInfo *g_unk009ca7b8;
 
 struct Unk433f50Area {
   char pad0[0x7c];
@@ -1743,23 +1727,23 @@ void *FUN_00433f50(Unk433f50Obj *obj) {
     void *result = 0;
     if (((Unk433f50Area *)ADataList)[obj->area].flags & 0x4000) {
       if (((Unk433f50Area *)ADataList)[obj->area].flags & 0x100) {
-        result = g_unk009ca7a8;
+        result = BatcaveLevels.f_4;
       } else if (FreePlay == 0 && (obj->flags & 0x400) &&
                  ((Unk433f50Area *)ADataList)[obj->area].b8f == 4) {
-        result = g_unk009ca7a4;
+        result = BatcaveLevels.f_0_4;
       } else {
-        result = g_unk009ca7b4;
+        result = BatcaveLevels.f_10;
       }
     } else if (((Unk433f50Area *)ADataList)[obj->area].flags & 0x8000) {
       result = (((Unk433f50Area *)ADataList)[obj->area].flags & 0x100)
-                   ? ((void *)g_unk009ca7ac)
-                   : ((void *)g_unk009ca7b8);
+                   ? ((void *)BatcaveLevels.f_8)
+                   : ((void *)BatcaveLevels.f_14);
     }
     if (result != 0) {
       return result;
     }
   }
-  return g_unk009ca7a4;
+  return BatcaveLevels.f_0_4;
 }
 
 extern i32 g_unk009cae58;
@@ -1810,7 +1794,7 @@ struct Save4_00434120 {
   i32 a, b, c, d;
 };
 // GLOBAL: LEGOBATMAN 0x009c59f0
-extern Save4_00434120 g_9c59f0;
+TempOptions_vars TempOptions;
 
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
@@ -1893,9 +1877,9 @@ i32 Unk_004340d0(Unk432480Obj *obj) {
 void FUN_00434120() {
   u8 prev = 0;
   i32 i;
-  g_9c59f0 = *(Save4_00434120 *)((char *)((EpisodeCheckGame *)Game_) + 4);
+  (*(Save4_00434120 *)&TempOptions) = *(Save4_00434120 *)((char *)((EpisodeCheckGame *)Game_) + 4);
   memset(((EpisodeCheckGame *)Game_), 0, 0x7e18);
-  *(Save4_00434120 *)((char *)((EpisodeCheckGame *)Game_) + 4) = g_9c59f0;
+  *(Save4_00434120 *)((char *)((EpisodeCheckGame *)Game_) + 4) = (*(Save4_00434120 *)&TempOptions);
   AdaptiveDifficultyReset();
   ((char *)((EpisodeCheckGame *)Game_))[1] = 5;
   if (((char *)EDataList) != 0) {
@@ -2054,8 +2038,6 @@ struct PointInfo00434630 {
 };
 // GLOBAL: LEGOBATMAN 0x009c5a1c
 PointInfo00434630 g_unk009c5a1c;
-// GLOBAL: LEGOBATMAN 0x00ad0bd8
-extern Collection00434630 g_unk00ad0bd8;
 struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
@@ -2127,10 +2109,10 @@ void ReCalculateCompletionPoints() {
   if (AllMiniKitsDone((char *)GAME_00434630->areas, 0) != 0) {
     AddToCollection(-1);
   }
-  for (i = 0; i < g_unk00ad0bd8.count; i++) {
-    if (g_unk00ad0bd8.list[i].flags & 4) {
+  for (i = 0; i < (*(Collection00434630 *)&g_unk00ad0bd8).count; i++) {
+    if ((*(Collection00434630 *)&g_unk00ad0bd8).list[i].flags & 4) {
       g_unk009c5a1c.total[2] += g_unk00ab08d0;
-      if (Collection_Got(g_unk00ad0bd8.list[i].id) != 0) {
+      if (Collection_Got((*(Collection00434630 *)&g_unk00ad0bd8).list[i].id) != 0) {
         AddToCompletionPoints(g_unk00ab08d0);
         g_unk009c5a1c.got[2] += g_unk00ab08d0;
       }
@@ -2579,8 +2561,6 @@ extern i32 g_unk00aca908;
 extern i32 g_unk00aca8c8;
 extern i32 g_unk00aca458;
 extern f32 g_unk00aca83c;
-// GLOBAL: LEGOBATMAN 0x00ad08c8
-extern u8 g_unk00ad08c8[0x2ec];
 i32 g_unk009c5a58;
 extern i32 party_under_cover;
 extern i32 nbaddies_can_see_players;
@@ -2596,13 +2576,6 @@ extern GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
 i32 g_unk009c5a54;
 // GLOBAL: LEGOBATMAN 0x009ca1b0
 extern u32 g_unk009ca1b0[2];
-extern nuhspecial_s g_unk009ca300[];
-// GLOBAL: LEGOBATMAN 0x009c59f4
-extern u8 g_unk009c59f4;
-// GLOBAL: LEGOBATMAN 0x009c59f5
-extern u8 g_unk009c59f5;
-// GLOBAL: LEGOBATMAN 0x009c59f6
-extern u8 TempOptions_master_volume;
 i32 g_unk009c5a60;
 extern i32 g_unk00acb070;
 extern i32 g_unk00acafd0;
@@ -2768,7 +2741,7 @@ void CheckResetBits() {
           ? 3.0f
       : g_unk00aca8c8 != 0 && (g_unk00aca458 & 1) == 0 ? 3.0f
                                                        : 0.0f;
-  memset(g_unk00ad08c8, 0, sizeof(g_unk00ad08c8));
+  memset(LevelLightingData.f_0_2, 0, sizeof(LevelLightingData.f_0_2));
   party_under_cover = 0;
   nbaddies_can_see_players = 0;
   g_unk009c5b54 = 0;
@@ -2855,7 +2828,7 @@ void CheckResetBits() {
   }
   memset(g_unk009ca1b0, 0, sizeof(g_unk009ca1b0));
   for (i = 0; i < 88; ++i) {
-    if (NuSpecialExistsFn(&g_unk009ca300[i]) != 0) {
+    if (NuSpecialExistsFn(&g_unk009ca300.f_0_2[i]) != 0) {
       g_unk009ca1b0[(u32)i >> 5] |= (unsigned __int64)1 << (i & 31);
     }
   }
@@ -2870,9 +2843,9 @@ void CheckResetBits() {
   SetDefaultAudioOptions005a0700(
       (i32)((char *)WORLD),
       (OPTIONSSAVE_s *)((char *)((EpisodeCheckGame *)Game_) + 4));
-  g_unk009c59f4 = ((u8 *)((EpisodeCheckGame *)Game_))[8];
-  g_unk009c59f5 = ((u8 *)((EpisodeCheckGame *)Game_))[9];
-  TempOptions_master_volume = ((u8 *)((EpisodeCheckGame *)Game_))[10];
+  TempOptions.f_4 = ((u8 *)((EpisodeCheckGame *)Game_))[8];
+  TempOptions.f_5 = ((u8 *)((EpisodeCheckGame *)Game_))[9];
+  TempOptions.TempOptions_master_volume = ((u8 *)((EpisodeCheckGame *)Game_))[10];
   if (WORLD00435140->progress != 0 &&
       (WORLD00435140->progress->flags & 2) == 0 &&
       WORLD00435140->splines[1] != 0 && g_unk00acb070 == 0 &&

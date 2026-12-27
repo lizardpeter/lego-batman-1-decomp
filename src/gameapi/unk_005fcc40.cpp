@@ -33,6 +33,7 @@
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x005fcc40
 static f32 NuFabs(f32 f);
@@ -610,7 +611,6 @@ void Hint_SetComplete(i32 id);
 void SetWeaponIn(GameObject_s *object);
 
 extern f32 FRAMETIME;
-extern nuvec_s v000;
 extern nuvec_s v001;
 // FUNCTION: LEGOBATMAN 0x005fd970
 static __declspec(noinline) i32 Unk_005fd970(Unk5fd7a0Ent *e) {
@@ -689,7 +689,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
           object->context_timer = object->context_duration;
         }
       }
-      object->velocity = v000;
+      object->velocity = g_unk00ab056c.v000_2;
       switch (object->context_phase) {
       case 0:
         if (playing != NULL && *playing > 0.0f) {
@@ -826,9 +826,9 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
         object->fall_animation_timer = 0.2f;
         object->zipup = NULL;
         object->saved_pitch = 0;
-        object->target_velocity = v000;
+        object->target_velocity = g_unk00ab056c.v000_2;
         object->target_velocity.y = -1.0f;
-        object->velocity = v000;
+        object->velocity = g_unk00ab056c.v000_2;
         object->velocity.y = -1.0f;
         GameAudio_PlaySfx(0x82, &object->collision_position, 0, 0);
         return;

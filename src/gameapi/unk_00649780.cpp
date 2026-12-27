@@ -58,6 +58,7 @@ void Unk_InlineUser_00649780(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -902,7 +903,6 @@ extern i16 g_unk00961ad4;
 extern i16 g_unk00961b1c;
 extern nuvec_s v010;
 extern i32 g_unk00960dac;
-extern nuvec_s v000;
 extern i32 g_unk009604ec;
 extern i32 g_unk009604f0;
 
@@ -974,7 +974,7 @@ static i32 FUN_0064b1f0(char *o, void *world, i32 check) {
                    *(u16 *)(o + 0x9c8));
       NuVecSub((nuvec_s *)(o + 0x964), &pos, (nuvec_s *)(o + 0x964));
     } else {
-      *(nuvec_s *)(o + 0x964) = v000;
+      *(nuvec_s *)(o + 0x964) = g_unk00ab056c.v000_2;
     }
     rope->users++;
     if (g_unk00960dac != -1 && (*(u8 *)(o + 0x1fc) & 0x80))

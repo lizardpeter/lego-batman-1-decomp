@@ -15,8 +15,10 @@
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/unk_0062d7c0_api.h"
 #include "../gameapi/utilities_unk_api.h"
+#include "hub_unk_vars.h"
 #include "levels_unk_api.h"
 #include "text_unk_api.h"
+#include "unk_004b18d0_vars.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_005be5b0_api.h"
 
@@ -50,7 +52,6 @@ static f32 MissionIconTargetX[20]; // 0x009cafd0
 static f32 MissionIconX[20];       // 0x009caf80
 
 struct MENU;
-extern u8 LevLock[];
 extern f32 LevTime[];
 struct GAMEMENU_e0 {
   char pad[0xe0];
@@ -62,7 +63,7 @@ void MenuReset(void);
 
 // FUNCTION: LEGOBATMAN 0x004b6a10
 __declspec(noinline) void EndMissionsMenu() {
-  LevLock[3] = 1;
+  LevLock.f_0[3] = 1;
   LevTime[3] = 0.6f;
   MenuRememberCursor((MENU_s *)&GameMenu[GameMenuLevel]);
   MenuReset();
@@ -322,18 +323,10 @@ extern f32 MissionPlayerIconSize; // player icon size
 extern f32 ICONX; // player icon x
 // GLOBAL: LEGOBATMAN 0x009cda80
 i16 MissionMenuInstructionText;
-// GLOBAL: LEGOBATMAN 0x009cd8bc
-extern i16 g_unk009cd8bc;
-// GLOBAL: LEGOBATMAN 0x009cd878
-extern "C" i16 g_unk009cd878;
-// GLOBAL: LEGOBATMAN 0x009cda70
-extern i16 g_unk009cda70;
 // GLOBAL: LEGOBATMAN 0x009cda6c
 extern i16 g_unk009cda6c;
 // GLOBAL: LEGOBATMAN 0x009cd8c4
 extern i16 g_unk009cd8c4;
-// GLOBAL: LEGOBATMAN 0x00aca814
-extern i16 HubFreePlayModel[2];
 
 void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
                             i32 total);
@@ -409,13 +402,13 @@ void MenuDrawMissions(MENU *menu) {
   }
   size = MissionActivePlayer[0] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
-      HubFreePlayModel[0],
+      HubFreePlayModel.f_0[0],
       ((Unk4b7890Player *)Player[0]) ? ((Unk4b7890Player *)Player[0])->icon_name
                                      : 0,
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1, 0);
   size = MissionActivePlayer[1] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
-      HubFreePlayModel[1],
+      HubFreePlayModel.f_0[1],
       ((Unk4b7890Player *)Player[1]) ? ((Unk4b7890Player *)Player[1])->icon_name
                                      : 0,
       ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1, 0);

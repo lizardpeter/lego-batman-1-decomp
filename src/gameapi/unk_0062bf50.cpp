@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
+#include "screen_unk_vars.h"
 #include "timer_unk.h"
 
 #include "../batman/pcsettings.h"
@@ -792,7 +793,6 @@ struct Unk62c8e0Rgb {
 };
 
 extern char g_unk00859b84[];
-extern f32 FadeSysFade;
 f32 ForceGlowTime = 0.1f;
 f32 ForceGlowHoldDuration = 0.1f;
 extern i32 MiniCutCam;
@@ -818,7 +818,7 @@ void FUN_0062c8e0(char *arg) {
   f32 prev;
   i32 cur;
   char *pos;
-  if (o->f257 != 0 || FadeSysFade != 0.0f) {
+  if (o->f257 != 0 || g_unk00a97d6c.FadeSysFade != 0.0f) {
     o->fb6c = 0.0f;
     o->fb70 = 0.0f;
     o->fb64 = 0;

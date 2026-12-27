@@ -29,6 +29,8 @@
 #include "apiobject_unk_api.h"
 #include "characters_unk_api.h"
 #include "gamelib/terrain_api.h"
+#include "parts_unk_vars.h"
+#include "sfx_unk_vars.h"
 #include "unk_00631020_api.h"
 #include "unk_0065c4a0_api.h"
 #include "unk_00674d10_api.h"
@@ -528,8 +530,6 @@ extern u32 debris_trash_space;
 extern i32 debris_setup_called;
 // GLOBAL: LEGOBATMAN 0x00a28c98
 extern i32 DebrisArenaInitialized;
-// GLOBAL: LEGOBATMAN 0x00a28cb0
-extern i32 maxdebkeys;
 // GLOBAL: LEGOBATMAN 0x00a28cb4
 extern i32 debinf_count;
 // GLOBAL: LEGOBATMAN 0x00a0f9d0
@@ -1296,7 +1296,7 @@ void DebrisKeyFree(DEBRISKEY *key) {
 // FUNCTION: LEGOBATMAN 0x0057bf90
 void DebFreeAllCreatedEffects(void) {
   i32 i;
-  for (i = 0; i < g_unk00a28cb0; ++i) {
+  for (i = 0; i < maxdebkeys; ++i) {
     SfxMtxEntry *key = &((SfxMtxEntry *)debkeydata)[i];
     if (key->f182 != 0 && key->f2f9 != 0) {
       i32 handle = i;
@@ -1959,7 +1959,8 @@ void AddVariableShotDebrisEffectMtx3(i32 effect, NUVEC *position,
 }
 
 struct nuvec_s;
-extern nuvec_s nuvec_zero;
+// GLOBAL: LEGOBATMAN 0x00ad3b60
+nuvec_s nuvec_zero;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x0057d5a0

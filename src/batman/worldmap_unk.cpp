@@ -1,5 +1,6 @@
 // batman/worldmap_unk.cpp: WorldMap (Mac WorldMap::*); file name unproven.
 
+#include "../gameapi/characters_unk_vars.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -86,8 +87,6 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009c5870
 extern i32 g_unk009c5870;
 struct HUBEPISODEINFO_s;

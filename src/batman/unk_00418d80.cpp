@@ -1,7 +1,10 @@
 // batman/unk_00418d80.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/cutscene/gcutscn_vars.h"
+#include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -28,6 +31,8 @@
 #include "../nu2api/numath/nuvec4_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "players_unk_vars.h"
+#include "unk_005bd720_vars.h"
 #include "unk_00608b00_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00418d80
@@ -470,8 +475,6 @@ extern i32 g_unk00ab0938;
 i32 (*g_unk00ab3998)(void *obj);
 // GLOBAL: LEGOBATMAN 0x00a9602c
 extern u32 PickupFlickerFrame;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 struct GAMECAMERA_s;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
@@ -494,7 +497,7 @@ void FUN_004199a0(void) {
     if (p == 0 || (p->f1fc & 0x80) == 0) {
       continue;
     }
-    if (FadeSysFade != 0.0f || p->f257 != 0 || p->f9db == 0x2b ||
+    if (g_unk00a97d6c.FadeSysFade != 0.0f || p->f257 != 0 || p->f9db == 0x2b ||
         p->f120c > 0.0f || GetMenuID() != -1 || p->f9db == 0xf ||
         p->f1158 != 0 || (p->f1310 & 0x20) == 0 ||
         ((p->def->flags4 & 0x40) != 0 && p->f11d4 > 0.0f)) {
@@ -876,12 +879,6 @@ extern numtx_s *pNuCam;
 extern f32 MainRenderTime;
 // GLOBAL: LEGOBATMAN 0x00a97d4c
 extern f32 g_unk00a97d4c;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern NUVEC v000;
-// GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
-// GLOBAL: LEGOBATMAN 0x00ab3710
-extern NUVEC *PlayerStart;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
@@ -946,8 +943,6 @@ extern i32 g_unk00acb764;
 extern numtx_s g_unk00ad7490;
 // GLOBAL: LEGOBATMAN 0x00ad7554
 extern u8 g_unk00ad7554;
-// GLOBAL: LEGOBATMAN 0x00ad7555
-extern u8 CutSceneCameraCTRL;
 // GLOBAL: LEGOBATMAN 0x00ad755c
 extern f32 g_unk00ad755c;
 
@@ -1170,7 +1165,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
         MiniCutCam = 4;
       }
     }
-    pos = *PlayerStart;
+    pos = *PlayerStart.f_0_2;
     position_seek = WORLD41A080->level->position_seek;
     angle_seek = WORLD41A080->level->angle_seek;
     yaw = -1;
@@ -1179,7 +1174,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     blend = 0.5f;
     has_roll = 0;
     alt_roll = 0;
-    target = v000;
+    target = (*(NUVEC *)&g_unk00ab056c);
     GAMEPAD_s *pad = cam->mode == 5 ? g_unk00936168v.pad : GamePad;
     if (pad != 0 && pad->bound_pad != 0) {
       ry = pad->bound_pad->analog_left_y - 127.5f;
@@ -1205,7 +1200,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     }
     switch (cam->mode) {
     case 1: {
-      look = v000;
+      look = (*(NUVEC *)&g_unk00ab056c);
       n = 0;
       i32 count = 0;
       for (i = 0; i < 8 && n < 2; i++) {

@@ -26,6 +26,7 @@
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
+#include "unk_005b6c50_vars.h"
 #include "unk_00603a30_api.h"
 #include "unk_006334f0_api.h"
 #include "unk_0066ddd0_api.h"
@@ -454,7 +455,7 @@ extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x00960e50
 extern i32 g_unk00960e50;
 // GLOBAL: LEGOBATMAN 0x00ab06d8
-extern i32 (*g_unk00ab06d8)(GIZOBSTACLE *ob, char *o, i32 z);
+Unk_00ab06d8_s g_unk00ab06d8;
 // GLOBAL: LEGOBATMAN 0x00ab06dc
 i32 (*g_unk00ab06dc)(GIZOBSTACLE *ob, char *o, i32 z);
 extern f32 FRAMETIME;
@@ -559,8 +560,8 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if (!(obstacle->flags90 & 1)) {
         OBSTACLETRIGGER *trigger = GizObstacle_Triggers;
         for (i32 i = 0; i < GizObstacle_TriggerCount; i++, trigger++) {
-          if (g_unk00ab06d8 &&
-              g_unk00ab06d8(obstacle, 0, (i32)&trigger->type)) {
+          if ((*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8) &&
+              (*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8)(obstacle, 0, (i32)&trigger->type)) {
             continue;
           }
           dist = NuVecDistSqr(&obstacle->position2, trigger->pos, 0);
@@ -610,7 +611,7 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if ((d & 8) && !(*(u32 *)(*(char **)(o + 0x54) + 4) & 0x2000)) {
         continue;
       }
-      if (g_unk00ab06d8 && g_unk00ab06d8(obstacle, o, 0)) {
+      if ((*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8) && (*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8)(obstacle, o, 0)) {
         continue;
       }
       u8 bt = obstacle->mode;

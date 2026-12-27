@@ -3,6 +3,7 @@
 
 #include "unk_00674840_api.h"
 
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -35,7 +36,7 @@ i32 FUN_00674860(const char *name) {
 void FUN_006748a0(const char *name, char *bik, char *sub) {
   char buf[0x40];
   NuStrCpy(buf, name);
-  if (NuStrICmp(name, "demointro") == 0 && g_a96070 != 0) {
+  if (NuStrICmp(name, "demointro") == 0 && g_unk00a96070 != 0) {
     NuStrCat(buf, "_pal");
   }
   NuStrCpy(bik, "movies\\");
@@ -123,7 +124,7 @@ i32 FUN_00674a00(const char *name, void *buffer, void **end, f32 frameTime,
 
   char buf[0x40];
   NuStrCpy(buf, name);
-  if (NuStrICmp(buf, "demointro") == 0 && g_a96070 != 0) {
+  if (NuStrICmp(buf, "demointro") == 0 && g_unk00a96070 != 0) {
     NuStrCat(buf, "_pal");
   }
   NuStrCpy(bik, "movies\\");

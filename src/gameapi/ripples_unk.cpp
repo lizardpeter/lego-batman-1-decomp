@@ -22,6 +22,7 @@
 #include "../nu2api/nuvp_unk_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00967130
 extern u8 RippleEffect_ConfigKeywords[];
@@ -466,8 +467,6 @@ void RE_effect_type(NUFPAR *parser) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern NUVEC v000;
 
 // Takes the oldest node back when the pool is full.
 static __forceinline RIPPLE_NODE *RippleTakeNode(RIPPLE_SET *set) {
@@ -510,7 +509,7 @@ void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
   if (velocity != NULL) {
     node->velocity = *velocity;
   } else {
-    node->velocity = v000;
+    node->velocity = (*(NUVEC *)&g_unk00ab056c);
   }
 }
 

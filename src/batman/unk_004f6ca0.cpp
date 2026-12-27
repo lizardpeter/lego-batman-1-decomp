@@ -2,7 +2,12 @@
 // emitted between 0x4f6c80 and 0x4f7530 (before LoadPerm2).
 
 #include "../gameapi/apiobject_load.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/cutscene/cutscene_types.h"
+#include "../gameapi/cutscene/gcutscn_vars.h"
+#include "../gameapi/gamestatus_lsw_unk_vars.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -14,7 +19,12 @@
 #include "interactivedisplay.h"
 #include "interactivedisplaymanager.h"
 #include "leveldata_unk.h"
+#include "shop_unk_vars.h"
 #include "shopcomputer.h"
+#include "text_unk_vars.h"
+#include "unk_0041d1c0_vars.h"
+#include "unk_004aed90_vars.h"
+#include "unk_005bd720_vars.h"
 #include "worldmap.h"
 #include <string.h>
 
@@ -452,7 +462,6 @@ static void *g_unk009cd0c0;
 extern void FUN_004f5d40();
 
 extern i32 Text_Language;
-extern i32 g_unk00a96070;
 char *Text_GetLanguagePath(i32 language);
 
 // FUNCTION: LEGOBATMAN 0x004f5d90
@@ -861,7 +870,6 @@ struct Cam4f5ae0 {
 };
 struct numtx_s;
 extern numtx_s g_unk00ad7490;
-extern u8 CutSceneCameraCTRL;
 extern f32 g_unk00ad755c;
 struct numtl_s;
 extern numtl_s *g_unk00a97cf0;
@@ -1770,28 +1778,16 @@ extern char g_unk00936288[];
 // GLOBAL: LEGOBATMAN 0x00936570
 char g_unk00936570[8] = {-1, -1, 0, 0, -1, -1, -1, -1};
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c58a0
-extern COLLECTION_s g_unk009c58a0;
 struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58b8
 extern COLLECTION_s g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x009c58d4
 UnkCollection4f7920 g_unk009c58d4;
-// GLOBAL: LEGOBATMAN 0x009c58ec
-extern UnkCollection4f7920 g_unk009c58ec;
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c5904
-extern COLLECTION_s g_unk009c5904;
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c591c
-extern COLLECTION_s MiniKitCollection;
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c5934
-extern COLLECTION_s g_unk009c5934;
 // GLOBAL: LEGOBATMAN 0x009cd804
 i32 g_unk009cd804[2];
-// GLOBAL: LEGOBATMAN 0x00ad0bd8
-extern i32 g_unk00ad0bd8[];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
 // GLOBAL: LEGOBATMAN 0x00963fc4
@@ -1822,32 +1818,32 @@ void Unk_004f7920() {
   APILoadCharacterModels((APICHARACTERMODELLIST_s *)g_unk00936570, 1,
                          &permbuffer_ptr, permbuffer_end, 1, 0, 0, 1);
   g_unk0096595c = 0.8f;
-  Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8, 0xf,
+  Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
                   g_unk0096595c);
   FUN_006404a0("Characters", g_unk009cd804,
                (UnkCollection4f7920 *)&g_unk009c58b8, 0, 0x4002000, 0, 0, 0xc,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("Vehicles", NULL, &g_unk009c58d4, 0x2000, 0x4000000, 0, 0, 7,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
-  FUN_006404a0("Minikits", NULL, (UnkCollection4f7920 *)&MiniKitCollection,
+  FUN_006404a0("Minikits", NULL, (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c),
                0x4000000, 0, 0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, NULL);
-  FUN_006404a0("Shop", NULL, &g_unk009c58ec, 0, 0, 0, 1, 0xa, &permbuffer_ptr,
+  FUN_006404a0("Shop", NULL, &(*(UnkCollection4f7920 *)&g_unk009c58ec), 0, 0, 0, 1, 0xa, &permbuffer_ptr,
                &permbuffer_end, 0, g_unk0096595c, NULL);
-  FUN_006404a0("DrivingVehicles", NULL, (UnkCollection4f7920 *)&g_unk009c58a0,
+  FUN_006404a0("DrivingVehicles", NULL, (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0),
                0x2000, 0x4000000, 0, 0, 4, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckDrivingVehicleFn);
-  FUN_006404a0("FloatingVehicles", NULL, (UnkCollection4f7920 *)&g_unk009c5934,
+  FUN_006404a0("FloatingVehicles", NULL, (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934),
                0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFloatingVehicleFn);
-  FUN_006404a0("FlyingVehicles", NULL, (UnkCollection4f7920 *)&g_unk009c5904,
+  FUN_006404a0("FlyingVehicles", NULL, (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904),
                0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFlyingVehicleFn);
   g_unk009c58d4.flags |= 1;
-  (*(UnkCollection4f7920 *)&MiniKitCollection).flags |= 1;
-  (*(UnkCollection4f7920 *)&g_unk009c58a0).flags |= 1;
-  (*(UnkCollection4f7920 *)&g_unk009c5934).flags |= 1;
-  (*(UnkCollection4f7920 *)&g_unk009c5904).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c)).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0)).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934)).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904)).flags |= 1;
   ((void (*)(variptr_u *, variptr_u *))Areas_ConfigurePlayersAndResidents)(
       &permbuffer_ptr, &permbuffer_end);
   SpecialMoves_Configure("chars\\specialmoves.txt", &permbuffer_ptr,
@@ -2094,8 +2090,6 @@ extern void *OldLevelHackData;
 extern void *LevelHackData;
 // GLOBAL: LEGOBATMAN 0x009cb1e8
 extern i32 LevelHackDataSize;
-// GLOBAL: LEGOBATMAN 0x00a97d6c
-extern FadeSystem g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x0095f8f0
 class Fade;
 extern Fade g_unk0095f8f0;
@@ -2121,7 +2115,6 @@ struct FadeSystem;
 struct FadeSystem;
 // GLOBAL: LEGOBATMAN 0x009cabec
 struct FadeSystem;
-extern FadeSystem *g_unk009cabec;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00ad10a4
@@ -2140,10 +2133,6 @@ extern void (*g_unk00ab06e0)();
 // GLOBAL: LEGOBATMAN 0x00acb820
 extern i32 CHARCOUNT;
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
 // GLOBAL: LEGOBATMAN 0x00936578
 extern char g_unk00936578[];
 // GLOBAL: LEGOBATMAN 0x009363bc
@@ -2162,8 +2151,6 @@ extern AREADATA_s *ADataList;
 // GLOBAL: LEGOBATMAN 0x00aca560
 extern i32 AREACOUNT;
 struct EDATA_s;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList;
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
 // GLOBAL: LEGOBATMAN 0x009363b4
@@ -2230,15 +2217,15 @@ void Unk_004f7d80(i32 show_legal) {
   LevelHackData = GameBufferAlloc(THINGS_BUF, THINGS_END, 0x80);
   LevelHackDataSize = 0;
   ((void (*)(variptr_u *, variptr_u))FUN_004a77c0)(THINGS_BUF, permbuffer_end);
-  g_unk00a97d6c.Init();
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f8f0);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f8f8);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f900);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f908);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f918);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f910);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f920);
-  (*(FadeSystem **)(FadeSystem **)&g_unk009cabec) = &g_unk00a97d6c;
+  (*(FadeSystem *)&g_unk00a97d6c).Init();
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f8f0);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f8f8);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f900);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f908);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f918);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f910);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f920);
+  (*(FadeSystem **)(FadeSystem **)&g_unk009cabec) = &(*(FadeSystem *)&g_unk00a97d6c);
   if (g_unk00936e34 != 0) {
     g_unk00ad10a4 = 1;
     g_unk00962144 = 0;
@@ -2355,16 +2342,12 @@ APIOBJECTSYS_s *g_unk009cced0;
 extern i32 g_unk00940f40;
 // GLOBAL: LEGOBATMAN 0x009cac38
 extern i32 g_unk009cac38;
-// GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
 // GLOBAL: LEGOBATMAN 0x00a97ba8
 extern i32 readpads_always;
 // GLOBAL: LEGOBATMAN 0x00a95ff8
 extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00ad6974
 extern i32 menu_flash;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ad341c
@@ -2485,7 +2468,7 @@ void FUN_004f84b0(void) {
           save_icon_time >= Unk_004f4e70(2.5f) && Text_IsFontLoaded()) {
         if (g_unk009cd0d0 == 0) {
           NewMenuBatte(7, 0, -1);
-          FadeSysFade = -1.0f;
+          g_unk00a97d6c.FadeSysFade = -1.0f;
           g_unk009cd0d0 = 1;
         }
         if (g_unk009cd0d0 == 1 && GameMenuLevel == 0) {

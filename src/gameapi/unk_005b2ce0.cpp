@@ -82,6 +82,7 @@ void Unk_InlineUser_2_unk_005b2ce0(f32 *v, f32 a, i32 i) {
 #include "../nu2api/nu3d/nuspecial.h"
 #include "gameanim_unk.h"
 #include "gameobject_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1273,7 +1274,6 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, BOLT_s *bolt,
 struct BTWorld_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 
-extern nuvec_s v000;
 extern nuvec_s v001;
 extern i32 spinner_gizmotype_id;
 
@@ -1287,7 +1287,7 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   GIZMO *result = NULL;
   BoltTypeKw_s *bolt_type = BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
-  nuvec_s target_position = v000;
+  nuvec_s target_position = g_unk00ab056c.v000_2;
   nuvec_s aim = *direction;
   if (world->spinners == NULL || bolt_type == NULL) {
     return NULL;
@@ -1371,7 +1371,7 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
         continue;
       }
       best_alignment = alignment;
-      *result_velocity = v000;
+      *result_velocity = g_unk00ab056c.v000_2;
       *result_position = target_position;
       result = gizmo;
     }

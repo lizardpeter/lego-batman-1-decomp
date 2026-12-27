@@ -6,7 +6,13 @@
 #include "../../nucore/common.h"
 #include "../../nucore/numem.h"
 #include "../nu3d_types.h"
+#include "../numtl_unk_vars.h"
 #include "../nurndrstat.h"
+#include "../nurndrstat_android_unk_vars.h"
+#include "../nutexanm_gen_vars.h"
+#include "../unk_006f3b70_vars.h"
+#include "../unk_00734e80_vars.h"
+#include "nutex_pc_vars.h"
 #include "pc_types.h"
 #include <stdio.h>
 
@@ -63,8 +69,6 @@ struct MovieGrabThreads {
   i32 handles[4];
   MovieGrabChunk chunks[4];
 };
-// GLOBAL: LEGOBATMAN 0x029f1ab0
-extern MovieGrabThreads g_movieGrabThreads;
 extern i32(__stdcall *g_unk02a17948)(i32, i32, void *, void *, i32, i32);
 i32 FUN_006e8f40(i32 n, i32 *handles);
 
@@ -100,7 +104,7 @@ i32 FUN_006e8f40(i32 n, i32 *handles) {
 // FUNCTION: LEGOBATMAN 0x006e8fc0
 i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz,
                           i32(__stdcall *fn)(void *)) {
-  i32 n = g_movieGrabThreads.count;
+  i32 n = (*(MovieGrabThreads *)&g_movieGrabThreads).count;
   i32 chunk = (end - start) / n;
   if (chunk < minsz) {
     chunk = minsz;
@@ -110,29 +114,29 @@ i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz,
   }
   i32 count = 0;
   i32 pos = 0;
-  for (i32 i = 0; i < g_movieGrabThreads.count; i++) {
+  for (i32 i = 0; i < (*(MovieGrabThreads *)&g_movieGrabThreads).count; i++) {
 
-    g_movieGrabThreads.chunks[i].fc = -1;
-    g_movieGrabThreads.chunks[i].f4 = pos;
+    (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].fc = -1;
+    (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].f4 = pos;
     pos = pos += chunk;
 
     if (pos > end) {
-      g_movieGrabThreads.chunks[i].f0 = -1;
-      g_movieGrabThreads.chunks[i].f4 = 0;
-      g_movieGrabThreads.chunks[i].f8 = 0;
+      (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].f0 = -1;
+      (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].f4 = 0;
+      (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].f8 = 0;
       break;
     }
-    g_movieGrabThreads.chunks[i].f0 = i;
-    g_movieGrabThreads.chunks[i].f8 = pos;
+    (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].f0 = i;
+    (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i].f8 = pos;
     count++;
   }
-  g_movieGrabThreads.chunks[count - 1].f8 = end;
+  (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[count - 1].f8 = end;
   for (i32 i = 1; i < count; i++) {
-    g_movieGrabThreads.handles[i] =
-        g_unk02a17948(0, 0, (void *)fn, &g_movieGrabThreads.chunks[i], 0, 0);
+    (*(MovieGrabThreads *)&g_movieGrabThreads).handles[i] =
+        g_unk02a17948(0, 0, (void *)fn, &(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i], 0, 0);
   }
-  fn(&g_movieGrabThreads.chunks[0]);
-  return FUN_006e8f40(count - 1, &g_movieGrabThreads.handles[1]) != 0;
+  fn(&(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[0]);
+  return FUN_006e8f40(count - 1, &(*(MovieGrabThreads *)&g_movieGrabThreads).handles[1]) != 0;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -290,7 +294,6 @@ static void fun_005f7500(NUVEC &difference, const NUVEC &a, const NUVEC &b) {
   difference.z = a.z - b.z;
 }
 
-extern "C" NUVEC4 PcGeometryDistanceOrigin;
 
 struct Unk_VtObj;
 i32 FUN_00531520(Unk_VtObj *o);
@@ -425,7 +428,6 @@ struct Unk006e9c90Item {
 extern PC_DYNAMIC_GEOMETRY *g_unk029f1b14;
 extern Unk006e9c90Arg *g_unk029f1b18;
 extern void *g_unk029f1b1c;
-extern Unk006e9c90Item g_unk029f1ad0[];
 extern PC_GEOMETRY_OUTPUT *g_nuInstSurfGeomUnk029f3ed8;
 
 static void fun_005f74e0(NUVEC &result, const NUVEC &a, const NUVEC &b) {
@@ -570,9 +572,9 @@ u8 FUN_006e9c90(i32 a, Unk006e9c90Arg *b, i32 *c) {
   g_unk029f1b18 = b;
   (*(i32 *)&g_unk029f1b1c) = *c;
   NuMovieGrabRunThreads(0, b->f8, 0x64, FUN_006e9550);
-  for (i32 i = 0; i < g_unk029f1ab0; i++) {
-    if (g_unk029f1ad0[i].v > 0) {
-      *c += g_unk029f1ad0[i].v;
+  for (i32 i = 0; i < g_movieGrabThreads.f_0; i++) {
+    if (((Unk006e9c90Item *)((u8 *)&g_movieGrabThreads + 0x20))[i].v > 0) {
+      *c += ((Unk006e9c90Item *)((u8 *)&g_movieGrabThreads + 0x20))[i].v;
     }
   }
   return 1;
@@ -584,9 +586,9 @@ u8 FUN_006e9c90(i32 a, Unk006e9c90Arg *b, i32 *c) {
 i32 PcUpdateGeometryDistances(PC_GEOMETRY_OUTPUT *output,
                               PC_GEOMETRY_SORT_ITEM *items, i32 count) {
   PC_GEOMETRY_BASIS_VECTOR origin;
-  origin.x = PcGeometryDistanceOrigin.x;
-  origin.y = PcGeometryDistanceOrigin.y;
-  origin.z = PcGeometryDistanceOrigin.z;
+  origin.x = (*(NUVEC4 *)&PcGeometryDistanceOrigin).x;
+  origin.y = (*(NUVEC4 *)&PcGeometryDistanceOrigin).y;
+  origin.z = (*(NUVEC4 *)&PcGeometryDistanceOrigin).z;
   for (i32 i = 0; i < count; ++i) {
     PC_GEOMETRY_BASIS_VECTOR delta;
     NUVEC *position = &output[i].corners[2].position;
@@ -761,7 +763,6 @@ extern f32 PCShadowFarValue;
 
 extern f32 PCShadowNearValue;
 
-extern union PC_HG_SHADOW_STATE PCShadowState;
 extern u32 g_rndr_299658c;
 
 // FUNCTION: LEGOBATMAN 0x006ea3d0
@@ -890,7 +891,7 @@ void Unk_006ea630(void) {}
 // FUNCTION: LEGOBATMAN 0x006ea640
 void NuRndrShadowDirCol(const NUVEC *direction, u32 colour, f32 near_distance,
                         f32 far_distance) {
-  PCShadowState.direction = *direction;
+  (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).direction = *direction;
   PCShadowNearValue = near_distance;
   PCShadowFarValue = far_distance;
   g_rndr_299658c = ((colour >> 1) & 0x007f7f7fu) + (colour & 0xff000000u) * 2u;
@@ -918,7 +919,6 @@ struct PC_HG_SHADOW_PACKET { // size 0x68
 
 extern i32 PCShadowPacketSequence;
 
-extern struct PC_HG_SHADOW_PACKET PCShadowPackets[280];
 
 extern i32 PCShadowPacketCount;
 
@@ -1111,20 +1111,20 @@ void PCEnqueueHierarchyShadowGroup(NUMTX *matrix, void *ellipse,
   if (PCShadowPacketCount >= 280) {
     return;
   }
-  PCShadowPackets[PCShadowPacketCount].near_value = PCShadowNearValue;
-  PCShadowPackets[PCShadowPacketCount].far_value = PCShadowFarValue;
-  PCShadowPackets[PCShadowPacketCount].state0 = PCShadowState.state0;
-  PCShadowPackets[PCShadowPacketCount].state1 = PCShadowState.state1;
-  PCShadowPackets[PCShadowPacketCount].state2 = PCShadowState.state2;
-  PCShadowPackets[PCShadowPacketCount].state_byte = ((i8 *)&g_rndr_299658c)[3];
-  PCShadowPackets[PCShadowPacketCount].matrix = *matrix;
-  PCShadowPackets[PCShadowPacketCount].ellipse = ellipse;
-  PCShadowPackets[PCShadowPacketCount].ellipse_count = (u8)ellipse_count;
-  PCShadowPackets[PCShadowPacketCount].cylinder = cylinder;
-  PCShadowPackets[PCShadowPacketCount].cylinder_count = (u8)cylinder_count;
-  PCShadowPackets[PCShadowPacketCount].third_shape = third;
-  PCShadowPackets[PCShadowPacketCount].third_count = (u8)third_count;
-  PCShadowPackets[PCShadowPacketCount].sequence = (u8)PCShadowPacketSequence;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].near_value = PCShadowNearValue;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].far_value = PCShadowFarValue;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state0 = (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state0;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state1 = (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state1;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state2 = (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state2;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state_byte = ((i8 *)&g_rndr_299658c)[3];
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].matrix = *matrix;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].ellipse = ellipse;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].ellipse_count = (u8)ellipse_count;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].cylinder = cylinder;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].cylinder_count = (u8)cylinder_count;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].third_shape = third;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].third_count = (u8)third_count;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].sequence = (u8)PCShadowPacketSequence;
   ++PCShadowPacketCount;
   ++PCShadowPacketSequence;
 }
@@ -1175,7 +1175,7 @@ void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
           PCEnqueueHierarchyShadowGroup(&tmp, g->ellipse, g->ellipse_count,
                                         g->cylinder, g->cylinder_count,
                                         g->third, g->third_count);
-          g_unk029f2b34 = 1;
+          g_unk029f2b30.f_4 = 1;
         }
         g++;
       } while (g->joint != 0xff);
@@ -1183,11 +1183,9 @@ void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x029f44d0
-extern u8 g_unk029f44d0[];
 
 // FUNCTION: LEGOBATMAN 0x006ead80
-u8 *Unk_006ead80(void) { return g_unk029f44d0; }
+u8 *Unk_006ead80(void) { return g_unk029f44d0.f_0; }
 
 // GLOBAL: LEGOBATMAN 0x029ee87c
 extern i32 g_unk029ee87c;

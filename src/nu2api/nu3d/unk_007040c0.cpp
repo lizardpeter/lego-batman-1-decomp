@@ -9,6 +9,7 @@
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/nuthread.h"
+#include "../nulgt_unk_vars.h"
 #include "../numath/numtx.h"
 #include "../numath/numtx_api.h"
 #include "../numath/nutrig_unk.h"
@@ -25,8 +26,12 @@
 #include "numtl_unk_api.h"
 #include "nupostfilter_inl.h"
 #include "nutex.h"
+#include "nutexanm_gen_vars.h"
 #include "pc/nutex_pc_api.h"
+#include "pc/nutex_pc_vars.h"
 #include "unk_006f3b70_api.h"
+#include "unk_006f3b70_vars.h"
+#include "unk_00734e80_vars.h"
 
 extern "C" f32 NuFsqrt(f32 f);
 
@@ -318,11 +323,9 @@ struct Unk63dc90Obj {
   void SetParam(i32 parameter, f32 value);
 };
 
-// GLOBAL: LEGOBATMAN 0x029f44d0
-extern u8 g_unk029f44d0[];
 
 // FUNCTION: LEGOBATMAN 0x00705020
-u8 *Unk_00705020(void) { return g_unk029f44d0; }
+u8 *Unk_00705020(void) { return g_unk029f44d0.f_0; }
 
 // GLOBAL: LEGOBATMAN 0x029ee87c
 extern i32 g_unk029ee87c;
@@ -1495,8 +1498,6 @@ i32 g_unk009a2348 = 10;
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 PCDeviceHardwareVertexProcessingPC;
 struct NuTexMat16;
-// GLOBAL: LEGOBATMAN 0x00b08080
-extern NuTexMat16 g_unkb08080;
 struct Unk7150Shaders {
   void *vs;
   void *ps;
@@ -1597,7 +1598,7 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       NuMtxMulH((NUMTX *)&proj, (NUMTX *)&tm, (NUMTX *)&d);
     }
     Unk707da0Mtx vp;
-    NuMtxTranspose((numtx_s *)&vp, (numtx_s *)(Unk707da0Mtx *)&g_unkb08080);
+    NuMtxTranspose((numtx_s *)&vp, (numtx_s *)(Unk707da0Mtx *)&(*(NuTexMat16 *)&g_unk00b08080));
     PCDeviceSetVertexShaderConstantsF(0, vp.f, 4);
     PCDeviceSetVertexShaderConstantsF(0x10, proj.f, 4);
     d3dCore.FUN_0052bb00(1, 1, 0);
@@ -2481,14 +2482,10 @@ struct Unk029dcd34V {
 // GLOBAL: LEGOBATMAN 0x029dcc13
 extern u8 g_unk029dcc13;
 struct PrimStream_s;
-// GLOBAL: LEGOBATMAN 0x029dcd34
-extern PrimStream_s *NuPrimStreamBufferPointer;
 // GLOBAL: LEGOBATMAN 0x029dcd38
 extern i32 g_unk029dcd38;
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 g_unk029dcd40;
-// GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 NuPrimCoordSystemStack[];
 // GLOBAL: LEGOBATMAN 0x029f3e60
 extern struct numtl_s *g_unk029f3e60;
 // GLOBAL: LEGOBATMAN 0x029f3e64
@@ -2503,20 +2500,20 @@ u32 NuRandInt(void);
 
 static void NuPrim2DAddCLR(u32 c) {
   if (g_unk029dcc13)
-    (*((Unk029dcd34V **)NuPrimStreamBufferPointer))->colour =
+    (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->colour =
         ((c >> 16) & 0xff) + ((c & 0xff) << 16) + (c & 0xff000000) +
         (c & 0xff00);
   else
-    (*((Unk029dcd34V **)NuPrimStreamBufferPointer))->colour =
+    (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->colour =
         ((c >> 1) & 0x7f00) + ((c & 0xfe) << 15) + ((c >> 17) & 0x7f) +
         (c & 0xff000000);
 }
 
 static void NuPrim3DAddXYZInline(f32 x, f32 y, f32 z) {
-  (*((Unk029dcd34V **)NuPrimStreamBufferPointer))->x = x;
-  (*((Unk029dcd34V **)NuPrimStreamBufferPointer))->y = y;
-  (*((Unk029dcd34V **)NuPrimStreamBufferPointer))->z = z;
-  (*((Unk029dcd34V **)NuPrimStreamBufferPointer))++;
+  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->x = x;
+  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->y = y;
+  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))->z = z;
+  (*((Unk029dcd34V **)(*(PrimStream_s **)&g_unk029dcd34)))++;
   g_unk029dcd38++;
 }
 
@@ -2563,7 +2560,7 @@ void OccluderSet::RenderOccluders(bool depth_only) const {
     }
     NuPrimFlushCount();
     g_unk029dcd40--;
-    FUN_006ef3d0(NuPrimCoordSystemStack[g_unk029dcd40]);
+    FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
   } else {
     FUN_006f5cc0(12, 5, (PrimMtl *)material, 0);
     for (u32 i = 0; i != count; ++i) {
@@ -3122,8 +3119,6 @@ struct ShadowSlotView {
   char pad1[0x12e8 - 7];
   int value;
 };
-extern InstSurfSlots nuspecial_shadow_manager;
-extern i32 g_ShadowDirty;
 
 // FUNCTION: LEGOBATMAN 0x0072af80
 void NuOcclusionManagerRenderZPass(void) {
@@ -3135,9 +3130,9 @@ void NuOcclusionManagerRenderZPass(void) {
 // FUNCTION: LEGOBATMAN 0x0072afa0
 void NuShadowSlotAdd(ShadowSlotView *slot, int value) {
   if (slot->flag) {
-    nuspecial_shadow_manager.AddLight((InstSurfSlot *)slot);
+    (*(InstSurfSlots *)&g_unk029e6380).AddLight((InstSurfSlot *)slot);
     slot->value = value;
-    g_ShadowDirty = 1;
+    g_unk029f2b30.ShadowDirty = 1;
   }
 }
 

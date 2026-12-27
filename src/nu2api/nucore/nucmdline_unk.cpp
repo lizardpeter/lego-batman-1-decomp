@@ -3,6 +3,7 @@
 // state in one struct (ref/saga/src/nu2api/nucore/nuapi.h), so model it so.
 
 #include "../nu3d/nu3d_types.h"
+#include "../nu3d/unk_00734e80_vars.h"
 #include "nuapi_unk.h"
 #include "nustring.h"
 #include <stdarg.h>
@@ -85,8 +86,6 @@ void NuAPIInit(void) {
 void NuPortalInit(void);
 void NuTexUnk006e6ba0(void); // NuWaterReset
 extern "C" void NuKeyboardRead(void);
-// GLOBAL: LEGOBATMAN 0x029e6380
-extern InstSurfSlots nuspecial_shadow_manager;
 
 // FUNCTION: LEGOBATMAN 0x006d52f0
 void NuFrameBegin(void) {
@@ -96,7 +95,7 @@ void NuFrameBegin(void) {
   NuMouseRead();
   NuKeyboardRead();
   NuOcclusionManagerBeginFrame();
-  nuspecial_shadow_manager.Reset();
+  (*(InstSurfSlots *)&g_unk029e6380).Reset();
 }
 
 // FUNCTION: LEGOBATMAN 0x006d5420

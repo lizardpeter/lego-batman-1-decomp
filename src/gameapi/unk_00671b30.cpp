@@ -1,12 +1,15 @@
 // gameapi/unk_00671b30.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../batman/hub_unk_vars.h"
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nucore/nuvuvec_consts.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "characters_unk_vars.h"
 #include "customiser.h"
 #include "custompieceanim.h"
 #include "gameapi_types.h"
@@ -25,6 +28,7 @@
 #include "playeritems_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_0063feb0_api.h"
+#include "unk_00671b30_vars.h"
 #include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00671d10
@@ -279,7 +283,6 @@ struct Unk672310Inner {
 };
 
 struct Tab00672ed0;
-extern i32 GAMEDEMO;
 i32 FUN_00640950(i32 a, u32 mask);
 
 struct Entry672270 {
@@ -744,7 +747,6 @@ struct Cd00672ed0 {
   char pad18[0x48 - 0x18];
 };
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x00672c60
 i32 CustomiserInternal::FindSetFromName(char *name) {
@@ -1410,7 +1412,8 @@ void CustomiserInternal::SignalCyclePart(i32 i, i32 d) {
   GameAudio_PlaySfx(0x42, (nuvec_s *)&g_customiserInternal.mtx[i][12], 0, 0);
 }
 
-extern f32 HubBlipL[8];
+// GLOBAL: LEGOBATMAN 0x00ad29f4
+HubBlipL_vars HubBlipL;
 extern i32 GAMEPAD_ACTION;
 extern i32 GAMEPAD_DUP;
 extern i32 GAMEPAD_DDOWN;
@@ -1419,7 +1422,6 @@ extern i32 GAMEPAD_DRIGHT;
 extern i32 g_unk0095f778;
 extern i32 g_unk0095f77c;
 
-extern i16 HubFreePlayModel[2];
 extern u8 HubMissionActive0;
 extern u8 HubMissionActive1;
 
@@ -1433,14 +1435,14 @@ static __inline i32 Unk_Slot00674420(i32 k, i32 solo) {
 // FUNCTION: LEGOBATMAN 0x00674420
 void CustomiserInternal::MenuProcessInput() {
   u32 held = ((u32)GAMEPAD_ACTION);
-  HubBlipL[7] = 0.0f;
-  HubBlipL[6] = 0.0f;
-  HubBlipL[5] = 0.0f;
-  HubBlipL[4] = 0.0f;
-  HubBlipL[3] = 0.0f;
-  HubBlipL[2] = 0.0f;
-  HubBlipL[1] = 0.0f;
-  HubBlipL[0] = 0.0f;
+  HubBlipL.f_0[7] = 0.0f;
+  HubBlipL.f_0[6] = 0.0f;
+  HubBlipL.f_0[5] = 0.0f;
+  HubBlipL.f_0[4] = 0.0f;
+  HubBlipL.f_0[3] = 0.0f;
+  HubBlipL.f_0[2] = 0.0f;
+  HubBlipL.f_0[1] = 0.0f;
+  HubBlipL.f_0[0] = 0.0f;
   for (i32 k = 0; k < 2; k++) {
     u32 b = GamePad[k].left_held | GamePad[k].buttons_held;
     u32 a = GamePad[k].left_pressed | GamePad[k].buttons_pressed;
@@ -1448,8 +1450,8 @@ void CustomiserInternal::MenuProcessInput() {
     if (Customiser_GetSlotState_00610300(sl) == 0) {
       f74[sl] = 0.0f;
     }
-    // HubMissionActive0/1 lie right after HubFreePlayModel[2].
-    if (((u8 *)&HubFreePlayModel[2])[k] != 0) {
+    // HubMissionActive0/1 lie right after HubFreePlayModel.f_0[2].
+    if (((u8 *)&HubFreePlayModel.f_0[2])[k] != 0) {
       if ((a & GAMEPAD_DUP) != 0 || (b & GAMEPAD_DUP) != 0) {
         SignalCyclePart(sl, 1);
       } else if ((a & GAMEPAD_DDOWN) != 0 || (b & GAMEPAD_DDOWN) != 0) {

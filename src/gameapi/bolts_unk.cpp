@@ -11,6 +11,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "bolt_unk.h"
+#include "characters_unk_vars.h"
 #include "sfx_unk.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -42,6 +43,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "sfx_unk_api.h"
+#include "sfx_unk_vars.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "utilities_unk_api.h"
@@ -1112,8 +1114,6 @@ struct BTCharData_s {
 // GLOBAL: LEGOBATMAN 0x00acb820
 extern i32 CHARCOUNT;
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
@@ -2755,8 +2755,6 @@ i32 Bolt_HitGameObject(BOLT *bolt, BoltObj_s *object, NUVEC *points,
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
 
-// GLOBAL: LEGOBATMAN 0x00ad3b60
-extern nuvec_s nuvec_zero;
 // GLOBAL: LEGOBATMAN 0x00ac9cd0
 i32 BoltNoObjectMomentum;
 // GLOBAL: LEGOBATMAN 0x00ac9cd4

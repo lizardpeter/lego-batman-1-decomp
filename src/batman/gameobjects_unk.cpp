@@ -9,6 +9,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
+#include "gameobjects_unk_vars.h"
 #include "nuvec4class.h"
 #include <stddef.h>
 #include <string.h>
@@ -1334,7 +1335,7 @@ struct ACTIONINFO_s;
 // GLOBAL: LEGOBATMAN 0x00a94780
 extern ACTIONINFO_s *APIActionInfo;
 // GLOBAL: LEGOBATMAN 0x009ca868
-extern void *g_unk009ca868;
+i32 g_unk009ca868;
 // GLOBAL: LEGOBATMAN 0x00936490
 extern u16 g_unk00936490;
 extern f32 FRAMETIME;
@@ -1481,7 +1482,7 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
     Obj004a4b70 *part = candidate->i1164 == 2 && candidate->part1160 != NULL
                             ? candidate->part1160
                             : candidate;
-    if (((World004a4b70 *)WORLD)->current_level == g_unk009ca868 &&
+    if (((World004a4b70 *)WORLD)->current_level == (*(void **)&g_unk009ca868) &&
         candidate->type15b0 == g_unk00936490) {
       if (object->min_y > part->max_y + 0.5) {
         continue;
@@ -1495,7 +1496,7 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
       }
     }
     f32 range;
-    if (((World004a4b70 *)WORLD)->current_level == g_unk009ca868 &&
+    if (((World004a4b70 *)WORLD)->current_level == (*(void **)&g_unk009ca868) &&
         candidate->type15b0 == g_unk00936490) {
       range = part->radius * 2.0 + object->radius * 2.0;
     } else {

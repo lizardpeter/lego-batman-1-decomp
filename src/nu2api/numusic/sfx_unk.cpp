@@ -2,7 +2,10 @@
 
 #include "sfx_unk_api.h"
 
+#include "../../batman/pc/nusound_vars.h"
+#include "../../gameapi/parts_unk_vars.h"
 #include "../gamelib/crc_unk.h"
+#include "../gamelib/crc_unk_vars.h"
 #include "../nucore/common.h"
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
@@ -76,6 +79,7 @@ i32 GetSfxId(const char *name) {
 
 #include "../nufile/nufpar.h"
 #include "../numath/nuvec.h"
+#include "sfx_unk_vars.h"
 
 void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch);
 
@@ -218,8 +222,6 @@ extern f32 g_nuSoundFadeStart;
 f32 g_unk0094eaa8 = 15.0f;
 // GLOBAL: LEGOBATMAN 0x0095d914
 u32 g_nuSoundSeed = 0x20558057;
-// GLOBAL: LEGOBATMAN 0x009e7bd8
-extern float nusound_special_positions[3];
 // GLOBAL: LEGOBATMAN 0x00a2957c
 extern nuvec_s g_listenerLoopPosition;
 
@@ -278,8 +280,8 @@ void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch) {
   }
 
   listener = (SfxListenerView *)FUN_00533d90();
-  if (((u32)position < (u32)nusound_special_positions ||
-       (u32)position > (u32)nusound_special_positions + 0x30) &&
+  if (((u32)position < (u32)g_unk009e7bd8.nusound_special_positions_2 ||
+       (u32)position > (u32)g_unk009e7bd8.nusound_special_positions_2 + 0x30) &&
       position != NULL) {
     if ((position->x - listener->position.x) *
                 (position->x - listener->position.x) +
@@ -408,20 +410,18 @@ typedef struct reverbdef_s {
 
 // GLOBAL: LEGOBATMAN 0x00a28b48
 static f32 g_audioVersion;
-// GLOBAL: LEGOBATMAN 0x009e81c8
-extern SoundGroup g_groups[];
 // GLOBAL: LEGOBATMAN 0x009e8a08
-extern i16 g_groupBuffer[];
+i16 g_groupBuffer[1328];
 // GLOBAL: LEGOBATMAN 0x00a28b38
-extern i32 g_lenGroupBuffer;
+i32 g_lenGroupBuffer;
 // GLOBAL: LEGOBATMAN 0x00a28c60
 i32 num_reverb_defs;
 // GLOBAL: LEGOBATMAN 0x00a28c68
 i32 DebrisCutSceneMode;
-// GLOBAL: LEGOBATMAN 0x009f5f00
-extern REVERBDEF reverb_defs[];
+// GLOBAL: LEGOBATMAN 0x009eaef8
+Unk_009eaef8_s g_unk009eaef8;
 // GLOBAL: LEGOBATMAN 0x009e8948
-extern char reverb_buffer[];
+char reverb_buffer[6];
 // GLOBAL: LEGOBATMAN 0x009f7800
 char plathitid[8];
 // GLOBAL: LEGOBATMAN 0x00a28b60
@@ -532,7 +532,7 @@ i32 edanim_page_used[8]; // GLOBAL: LEGOBATMAN 0x00a28ae4
 f32 DebrisGlassU1;       // GLOBAL: LEGOBATMAN 0x00a28b28
 i32 edanim_nearest_param_id;
 // GLOBAL: LEGOBATMAN 0x00a28b44
-extern i32 g_sfxFileCount;
+i32 g_sfxFileCount;
 // GLOBAL: LEGOBATMAN 0x00a28b30
 static i32 g_numSfxNames = 0;
 // GLOBAL: LEGOBATMAN 0x00a0fa50
@@ -762,8 +762,8 @@ void fnAudioGroup(NUFPAR *fpar) {
       sfx_id = GetSfxId(fpar->word_buf);
       if (sfx_id != -1 && g_lenGroupBuffer != 1200) {
         g_groupBuffer[g_lenGroupBuffer++] = sfx_id;
-        g_groups[group_id].sample_count++;
-        g_groups[group_id].field_0x4 = 0;
+        ((SoundGroup *)&g_unk009e81c8)[group_id].sample_count++;
+        ((SoundGroup *)&g_unk009e81c8)[group_id].field_0x4 = 0;
       }
     }
   }
@@ -773,12 +773,12 @@ void fnAudioGroup(NUFPAR *fpar) {
 void fnReverb(NUFPAR *fpar) {
   NuFParGetWord(fpar);
   if (num_reverb_defs < 0x40) {
-    NuStrNCpy(reverb_defs[num_reverb_defs].name, fpar->word_buf, 0x20);
+    NuStrNCpy(((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[num_reverb_defs].name, fpar->word_buf, 0x20);
     void *effect =
         (void *)NuSoundParseReverbEffect(fpar, reverb_buffer, plathitid);
     if (effect != 0 || (effect = (void *)NuSoundCreateReverbEffect(
                             reverb_buffer, plathitid)) != 0) {
-      reverb_defs[num_reverb_defs++].effect = effect;
+      ((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[num_reverb_defs++].effect = effect;
     }
   }
 }
@@ -786,7 +786,7 @@ void fnReverb(NUFPAR *fpar) {
 // FUNCTION: LEGOBATMAN 0x0055a180
 REVERBDEF *FUN_0055a180(i32 index) {
   if (index >= 0 && index < num_reverb_defs) {
-    return &reverb_defs[index];
+    return &((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[index];
   }
   return 0;
 }
@@ -794,8 +794,8 @@ REVERBDEF *FUN_0055a180(i32 index) {
 // FUNCTION: LEGOBATMAN 0x0055a1a0
 void *FUN_0055a1a0(const char *name) {
   for (i32 i = 0; i < num_reverb_defs; i++) {
-    if (NuStrICmp(reverb_defs[i].name, name) == 0) {
-      return reverb_defs[i].effect;
+    if (NuStrICmp(((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[i].name, name) == 0) {
+      return ((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[i].effect;
     }
   }
   return 0;
@@ -874,17 +874,17 @@ typedef struct sfxent_s {
   i32 a, b, c, d, e, f, g;
 } SFXENT;
 char g_reverbBase[4096];
-extern char *g_reverbBufPtr;
 extern char g_audioCom2[];
 i32 g_sfxEntIdx;
 extern i32 g_unk00a28b4c;
-extern u16 SfxBits[];
+// GLOBAL: LEGOBATMAN 0x009e9468
+u16 SfxBits[100];
 
 // FUNCTION: LEGOBATMAN 0x0055a2a0
 void LoadAudioConfig(char *filename, i32 a, i32 b) {
   NUFPAR *fpar;
   i32 count;
-  g_reverbBufPtr = g_reverbBase;
+  (*(char **)reverb_buffer) = g_reverbBase;
   num_reverb_defs = 0;
   fpar = NuFParCreate(filename);
   if (fpar != 0) {
@@ -917,9 +917,7 @@ SFX_FILE_INFO *g_sfxFileTable;
 // GLOBAL: LEGOBATMAN 0x0095d918
 char g_sfxConfigFilename[256] = "Audio/audio.cfg";
 // GLOBAL: LEGOBATMAN 0x00a0f8f0
-extern u16 g_globalSfxBits[];
-// GLOBAL: LEGOBATMAN 0x009e9468
-extern u16 SfxBits[];
+u16 g_globalSfxBits[100];
 
 // FUNCTION: LEGOBATMAN 0x0055a3b0
 void InitSfx(VARIPTR *cursor, VARIPTR end, const char *file) {

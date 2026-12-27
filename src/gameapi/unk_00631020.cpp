@@ -13,6 +13,7 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
+#include "characters_unk_vars.h"
 #include "gamepads_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "utilities_unk_api.h"
@@ -35,7 +36,6 @@ struct GCData00631be0 {
 };
 
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 i32 GameAudio_GetSfxId(i32 id);
 
 struct Unk631040Inner {

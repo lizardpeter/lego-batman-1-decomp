@@ -3,6 +3,7 @@
 #include "powerup_unk_api.h"
 
 #include "../gameapi/area_unk.h"
+#include "../gameapi/carrying_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
 #include "../gameapi/gameobject_unk.h"
@@ -14,6 +15,8 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+#include "unk_00431950_vars.h"
+#include "unk_005bd720_vars.h"
 #include "worldinfo_unk.h"
 #include <string.h>
 
@@ -355,8 +358,6 @@ extern i32 g_unk00aca430;
 extern i32 g_unk00965318[];
 // GLOBAL: LEGOBATMAN 0x009cca78
 extern f32 CoinTotalScale;
-// GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00ab0858
 extern i32 SuperStoryScore;
 // GLOBAL: LEGOBATMAN 0x00ab0870
@@ -691,10 +692,8 @@ struct Unk48cae0Piece {
 };
 extern f32 g_unk00a95ff0;
 struct SC_MINI;
-extern SC_MINI g_unk00ad10e0[];
 extern i32 g_unk00aca428;
 extern i32 g_unk00aca424;
-extern i32 GAMEDEMO;
 f32 NuFmod(f32 a, f32 b);
 void Hint_SetHintFromId(i32 id, i32 force, i32 allow_completed);
 i32 RotDiff(u16 current, u16 target);
@@ -703,7 +702,6 @@ i32 RotDiff(u16 current, u16 target);
 extern const f64 g_unk00851bb8;
 // GLOBAL: LEGOBATMAN 0x009c8f30
 f32 g_unk009c8f30;
-extern i32 GAMEDEMO;
 
 struct CoinPartViewImpact {
   char pad0[0x30];
@@ -752,11 +750,11 @@ void FUN_0048cae0(nuvec_s *position, char *name, u16 rotation) {
   DrawMiniKitTime = 2.0f;
   if (area_id != -1 && ((u8 *)Game_)[area_id * 12 + 0x77dd] < 10) {
     if (NuStrLen(name) <= 8) {
-      NuStrCpy(((Unk48cae0Piece *)&g_unk00ad10e0)[g_unk00aca428].name, name);
+      NuStrCpy(((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name, name);
     } else {
-      ((Unk48cae0Piece *)&g_unk00ad10e0)[g_unk00aca428].name[0] = 0;
+      ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name[0] = 0;
     }
-    ((Unk48cae0Piece *)&g_unk00ad10e0)[g_unk00aca428].level =
+    ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].level =
         *(i16 *)((char *)WORLD + 0x120);
     ++g_unk00aca428;
     ++g_unk00aca424;
@@ -1198,7 +1196,6 @@ extern i32 MAXPARTS;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern i8 (*g_unk00936e68)[4];
-extern i32 g_unk009c59d4;
 struct CHEAT_s;
 
 struct HeartPlayerView {
@@ -1263,7 +1260,7 @@ i32 ReleaseHearts(void) {
   }
   chance = (missing_hitpoints << 16) / total_hitpoints;
   if (Cheat_IsOn(&Cheat[53])) {
-    adjustment = ((i8(*)[4])(*(i8 **)&g_unk00936e68))[g_unk009c59d4][1];
+    adjustment = ((i8(*)[4])(*(i8 **)&g_unk00936e68))[adaptivedifficulty.f_0_2][1];
     if (adjustment == 1) {
       chance /= 2;
     } else if (adjustment == -1) {
@@ -1345,7 +1342,6 @@ void FUN_0048de90(i32 coins, u8 *counts) {
 struct CHEAT_s;
 extern f32 DoubleScoreTime;
 extern i8 (*g_unk00936e68)[4];
-extern i32 g_unk009c59d4;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 struct Unk0048df00Obj {
   char pad0[0x54];
@@ -1385,7 +1381,7 @@ u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
     break;
   }
   if (Cheat_IsOn(&Cheat[53])) {
-    i32 m = (*(i8 **)&g_unk00936e68)[g_unk009c59d4 * 4];
+    i32 m = (*(i8 **)&g_unk00936e68)[adaptivedifficulty.f_0_2 * 4];
     if (m == 1) {
       amount += amount;
     } else if (m == -1) {
@@ -1414,7 +1410,6 @@ u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
   return amount;
 }
 
-extern i32 ChallengeMode;
 
 i32 Arcade_GetMode(u32 *flags);
 

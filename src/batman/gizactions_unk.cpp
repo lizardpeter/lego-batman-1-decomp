@@ -7,6 +7,7 @@
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -71,7 +72,6 @@ extern i32 obstacle_gizmotype_id;
 void GizObstacle_JumpToEnd(GIZOBSTACLE_s *obstacle);
 void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 
-extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 
 // from saga-pc legogame/gizactions.cpp
@@ -83,7 +83,7 @@ void GizAction_SetAIState(GIZFLOW_s *unused0, FLOWBOX_s *unused1, char **params,
   f32 range_squared = 0.0f;
   i32 type_count = 0;
   i32 matching_type = 0;
-  nuvec_s origin = v000;
+  nuvec_s origin = g_unk00ab056c.v000_2;
   GameObject_s *named_object = NULL;
   char *state_name = NULL;
   i32 types[10];

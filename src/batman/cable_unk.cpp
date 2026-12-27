@@ -6,6 +6,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "move_unk_vars.h"
 #include "worldinfo_unk.h"
 #include <math.h>
 #include <string.h>
@@ -941,8 +942,6 @@ extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c5a04
 extern i32 g_unk009c5a04;
 struct AREADATA_s;
-// GLOBAL: LEGOBATMAN 0x009ca8d8
-extern AREADATA_s *g_unk009ca8d8;
 // GLOBAL: LEGOBATMAN 0x009364c4
 extern u16 g_unk009364c4;
 struct GravityLevel;

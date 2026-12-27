@@ -7,6 +7,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
+#include "cheats_unk_vars.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "menu_unk.h"
@@ -416,11 +417,11 @@ extern i32 PauseMenus_Align;
 // GLOBAL: LEGOBATMAN 0x00aca820
 extern f32 PauseMenus_X;
 // GLOBAL: LEGOBATMAN 0x00ad6970
-extern u8 dme_b;
+u8 dme_b;
 // GLOBAL: LEGOBATMAN 0x00ad6971
-extern u8 dme_r;
+u8 dme_r;
 // GLOBAL: LEGOBATMAN 0x00ad6972
-extern u8 dme_g;
+u8 dme_g;
 // GLOBAL: LEGOBATMAN 0x00ad7304
 extern i32 MenuA;
 // GLOBAL: LEGOBATMAN 0x00ad7358

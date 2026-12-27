@@ -8,6 +8,8 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "apiobject_unk_vars.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include <string.h>
 
@@ -20,6 +22,7 @@
 #include "carrying_unk_api.h"
 #include "characters_unk_api.h"
 #include "lighting_unk_api.h"
+#include "screen_unk_vars.h"
 #include "unk_00648950_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad0bf0
@@ -69,7 +72,6 @@ struct GCDataView_s {
 };
 static CollectEntry_s *g_unk00ad0bf4;
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x0063ff70
 i32 InCollectList_Index(i32 id, CollectEntry_s *list, i32 count) {
@@ -248,9 +250,7 @@ struct CDATA48_s {
   u32 model_flags; // 0x04
   u8 pad8[0x48 - 8];
 };
-extern APICHARSYS_s *apicharsys;
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 extern i32 CHARCOUNT;
 
 struct UnkCollection4f7920 {
@@ -584,8 +584,6 @@ extern i32 g_unk009631ac; // green frame
 extern i32 g_unk009631b0; // blue frame
 // GLOBAL: LEGOBATMAN 0x00a95ff8
 f32 g_unk00a95ff8;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade; // fade
 struct OPTIONSSAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ab0578
 extern OPTIONSSAVE_s *Game_OptionsSave;
@@ -616,7 +614,7 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   f32 size = g_unk00965960 * scale;
   i32 saved = g_unk00ad0bfc;
   g_unk00ad0bfc = 0;
-  if (collection->list == 0 || FadeSysFade > 0.0f) {
+  if (collection->list == 0 || g_unk00a97d6c.FadeSysFade > 0.0f) {
     return;
   }
   const i32 count = collection->count;

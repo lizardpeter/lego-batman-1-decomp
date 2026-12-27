@@ -5,6 +5,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
@@ -12,6 +13,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+#include "gameobjects_unk_vars.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
@@ -286,7 +288,6 @@ void PartCollide_3D(PART_s *part);
 i32 PartDraw_ThermalDetonator(PART_s *part);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
-extern nuvec_s v000;
 // Reached through the 0x401cb2 jump thunk (MakeThrowVector at 0x4c36a0).
 
 // Throws a thermal detonator from the object's locator: aimed at a target
@@ -338,12 +339,12 @@ void FUN_004fa390(GameObject_s *object) {
   if (!(TAT(object, 0x1fc, u32) & 0x80) && TAT(object, 0x9db, u8) == 0x2e) {
     if (TAT(object, 0x9a8, char *) != NULL) {
       MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                      (f32 *)(TAT(object, 0x9a8, char *) + 0x80), (f32 *)&v000,
+                      (f32 *)(TAT(object, 0x9a8, char *) + 0x80), (f32 *)&g_unk00ab056c.v000_2,
                       2.0f, -5.0f);
       goto done;
     } else if (TAT(object, 0x9ac, char *) != NULL) {
       MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                      (f32 *)(TAT(object, 0x9ac, char *) + 0x58), (f32 *)&v000,
+                      (f32 *)(TAT(object, 0x9ac, char *) + 0x58), (f32 *)&g_unk00ab056c.v000_2,
                       2.0f, -5.0f);
       target = TAT(object, 0x9ac, void *);
       goto done;
@@ -457,7 +458,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
       if (target != NULL) {
         if (t < 0.0f || (t == 0.0f && mode == 1)) {
           MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                          (f32 *)(target + 0x80), (f32 *)&v000, speed, -7.5f);
+                          (f32 *)(target + 0x80), (f32 *)&g_unk00ab056c.v000_2, speed, -7.5f);
         } else if (t == 0.0f) {
           velocity.z = -(3.0 * NuSinApprox(TAT(object, 0x5a, u16) + 0x4000) +
                          TAT(object, 0x70, f32));

@@ -1,10 +1,13 @@
 #pragma once
 
+#include "../batman/game_deb_unk_vars.h"
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/numath/nuvec.h"
 #include "cheat_types.h"
+#include "parts_unk_vars.h"
 
 struct ChainNodeB;
 struct PLAYERITEMTYPE_s;
@@ -353,7 +356,6 @@ extern f32 default_path_heighttol;
 extern f32 g_unk00851124;
 extern f32 g_unk0095e22c;
 extern f32 g_unk00a95ff0;
-extern f32 g_unk00a96060;
 extern f32 g_unk00a97d4c;
 extern f32 memcard_deletemessage_delay;
 extern f32 memcard_formatmessage_delay;
@@ -378,7 +380,6 @@ extern i32 edgra_clumps_used;
 extern i32 edgra_ind_clumps_used;
 extern i32 edgra_page_on[8];
 extern i32 edgra_page_used[8];
-extern i32 g_a96070;
 extern i32 GAMEPAD_SKIP;
 extern i32 g_unk0095f834;
 extern i32 g_unk00960478;
@@ -393,12 +394,7 @@ extern i32 GameMenuLevel;
 extern i32 g_unk009c5a00;
 extern i32 g_unk009c9f50;
 extern i32 g_unk009c9f54;
-extern i32 g_unk009e8954[8];
 extern i32 g_unk009e89a8;
-extern i32 g_unk009f78a0[8];
-extern i32 g_unk00a0fa1c[8];
-extern i32 g_unk00a28cb0;
-extern i32 g_unk00a29550;
 extern i32 PLAYERCOUNT;
 extern i32 g_unk00aca428;
 extern i32 g_unk00acb110;

@@ -3,6 +3,7 @@
 
 #include "unk_00636e70_api.h"
 
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "ai/aisys/AIBugPit.h"
@@ -104,7 +105,7 @@ void FUN_00636f40(f32 *pos, f32 r) {
       v.y = f.y;
       v.z = f.z;
       v.w = 1.0f;
-      a->bugs.BugPitAddLight(v, r, g_unk00a96060);
+      a->bugs.BugPitAddLight(v, r, (*(f32 *)LevelTimer));
     }
   }
 }

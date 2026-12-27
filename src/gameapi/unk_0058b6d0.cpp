@@ -2,6 +2,7 @@
 #include "unk_0058b6d0_api.h"
 
 #include "../nu2api/nu3d/nu3d_types.h"
+#include "../nu2api/nu3d/pc/nutex_pc_vars.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -73,26 +74,11 @@ static void NuVecAddInline(f32 *out, f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x00589030
 static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 #include "../nu2api/numath/nuvec.h"
+#include "unk_0058b6d0_vars.h"
 void FUN_006eb080(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
                   nuvec_s *a4, nuvec_s *a5);
-// GLOBAL: LEGOBATMAN 0x029f1b4c
-extern nuvec_s g_credits_v;
-// GLOBAL: LEGOBATMAN 0x029f1b58
-extern nuvec_s g_unk029f1b58;
-// GLOBAL: LEGOBATMAN 0x029f1b64
-extern nuvec_s g_unk029f1b64;
-// GLOBAL: LEGOBATMAN 0x029f1b70
-extern nuvec_s g_unk029f1b70;
-// GLOBAL: LEGOBATMAN 0x029f1b7c
-extern nuvec_s g_unk029f1b7c;
-// GLOBAL: LEGOBATMAN 0x029f1b88
-extern nuvec_s g_unk029f1b88;
-// GLOBAL: LEGOBATMAN 0x029f1b94
-extern nuvec_s g_unk029f1b94;
-// GLOBAL: LEGOBATMAN 0x029f1ba0
-extern nuvec_s g_unk029f1ba0;
-// GLOBAL: LEGOBATMAN 0x029f1bac
-extern nuvec_s g_unk029f1bac;
+// GLOBAL: LEGOBATMAN 0x029f1b40
+PCGlobalLightingState_vars PCGlobalLightingState;
 // GLOBAL: LEGOBATMAN 0x029f1bb8
 nuvec_s g_unk029f1bb8;
 // GLOBAL: LEGOBATMAN 0x029f1bc4
@@ -103,21 +89,21 @@ nuvec_s g_unk029f1bd0;
 // FUNCTION: LEGOBATMAN 0x00588d90
 static void FUN_00588d90(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
                          nuvec_s *q4, nuvec_s *q5) {
-  g_credits_v = *q0;
-  g_unk029f1b58 = *q2;
-  g_unk029f1b64 = *q4;
-  g_unk029f1b70 = *q1;
-  g_unk029f1b7c = *q3;
-  g_unk029f1b88 = *q5;
+  PCGlobalLightingState.credits_v_2 = *q0;
+  PCGlobalLightingState.f_18 = *q2;
+  PCGlobalLightingState.f_24 = *q4;
+  PCGlobalLightingState.f_30 = *q1;
+  PCGlobalLightingState.f_3c = *q3;
+  PCGlobalLightingState.f_48 = *q5;
   NuRndrSetDirectionalLightsPS(q0, q1, q2, q3, q4, q5);
 }
 
 // FUNCTION: LEGOBATMAN 0x00588e50
 static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
                          nuvec_s *q4, nuvec_s *q5) {
-  g_unk029f1b94 = *q0;
-  g_unk029f1ba0 = *q2;
-  g_unk029f1bac = *q4;
+  PCGlobalLightingState.f_54 = *q0;
+  PCGlobalLightingState.f_60 = *q2;
+  PCGlobalLightingState.f_6c = *q4;
   g_unk029f1bb8 = *q1;
   g_unk029f1bc4 = *q3;
   g_unk029f1bd0 = *q5;
@@ -127,12 +113,10 @@ static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec4.h"
 
-// GLOBAL: LEGOBATMAN 0x029f1b40
-extern nuvec_s PCGlobalLightingState;
 
 // FUNCTION: LEGOBATMAN 0x00588f10
 static __declspec(noinline) i32 FUN_00588f10(nuvec_s *colour) {
-  PCGlobalLightingState = *colour;
+  PCGlobalLightingState.f_0 = *colour;
   return NuRndrSetAmbientLightPS((NUVEC *)colour);
 }
 
@@ -2136,18 +2120,15 @@ f32 rtltimer1adv = 2500.0f;
 
 static __inline void NuVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
 
-extern "C" i32 dat_029f1b40;
-extern "C" i32 dat_029f1b44;
-extern "C" i32 dat_029f1b48;
 // FUNCTION: LEGOBATMAN 0x0058c440
 void FUN_0058c440(char *obj) {
   FUN_00588d90((nuvec_s *)(obj + 0xd4), (nuvec_s *)(obj + 0xb0),
                (nuvec_s *)(obj + 0xe0), (nuvec_s *)(obj + 0xbc),
                (nuvec_s *)(obj + 0xec), (nuvec_s *)(obj + 0xc8));
   i32 *amb = (i32 *)(obj + 0xf8);
-  dat_029f1b40 = amb[0];
-  dat_029f1b44 = amb[1];
-  dat_029f1b48 = amb[2];
+  PCGlobalLightingState.f_0_2 = amb[0];
+  PCGlobalLightingState.f_4 = amb[1];
+  PCGlobalLightingState.f_8 = amb[2];
   NuRndrSetAmbientLightPS((NUVEC *)amb);
 }
 
@@ -2169,8 +2150,6 @@ void FUN_0058c4f0(char *obj) {
 extern "C" NUMTX CameraMtx;
 // GLOBAL: LEGOBATMAN 0x00969604
 extern NUVEC g_unk00969604;
-// GLOBAL: LEGOBATMAN 0x00ad3b80
-extern NUVEC4 g_unk00ad3b80;
 
 // FUNCTION: LEGOBATMAN 0x0058c560
 static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
@@ -2288,7 +2267,7 @@ static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
       }
     } else {
       lighting_data->point_colours[slot] = zero;
-      lighting_data->point_positions[slot] = g_unk00ad3b80;
+      lighting_data->point_positions[slot] = (*(NUVEC4 *)&g_unk00ad3b80);
     }
     if (rotation != NULL) {
       NuVecMtxTransform((NUVEC *)&lighting_data->point_positions[slot],
@@ -2326,8 +2305,8 @@ static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
       }
     } else {
       lighting_data->spot_colours[slot] = zero;
-      lighting_data->spot_positions[slot] = g_unk00ad3b80;
-      lighting_data->spot_directions[slot] = g_unk00ad3b80;
+      lighting_data->spot_positions[slot] = (*(NUVEC4 *)&g_unk00ad3b80);
+      lighting_data->spot_directions[slot] = (*(NUVEC4 *)&g_unk00ad3b80);
     }
     if (rotation != NULL) {
       NuVecMtxTransform((NUVEC *)&lighting_data->spot_positions[slot],

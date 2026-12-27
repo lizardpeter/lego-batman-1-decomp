@@ -9,6 +9,7 @@
 #include "nutex.h"
 #include "shader_alloc_unk.h"
 #include "shaderbuilder.h"
+#include "unk_006951b0_vars.h"
 #include "unk_0069c950_api.h"
 #include <stddef.h>
 
@@ -33,7 +34,8 @@ public:
   static u32 hashInverse(const unsigned char *, i32);
 };
 
-extern u32 CRC16TablePC[256];
+// GLOBAL: LEGOBATMAN 0x00ad3c30
+u32 CRC16TablePC[256];
 
 // SYNTHETIC: LEGOBATMAN 0x006951d0 HLSLShaderBuilder::`scalar deleting destructor'
 

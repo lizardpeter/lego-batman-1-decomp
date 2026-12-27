@@ -1,6 +1,7 @@
 // batman/, file unknown: InteractiveDisplayManager (Mac: the tail of
 // InteractiveDisplay.cpp), 0x6000c0..0x6009c0.
 
+#include "../nu2api/nulgt_unk_vars.h"
 #include "displaymaterials.h"
 #include "interactivedisplay.h"
 #include "interactivedisplaymanager.h"
@@ -36,8 +37,6 @@ void NuRndrEndScene();
 
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 g_unk029dcd40; // coordinate-system stack depth
-// GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 NuPrimCoordSystemStack[];
 
 // FUNCTION: LEGOBATMAN 0x006000c0
 InteractiveDisplayManager::InteractiveDisplayManager() {
@@ -252,7 +251,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
       m_oSingleton.displays[i]->Render();
   }
   g_unk029dcd40--;
-  FUN_006ef3d0(NuPrimCoordSystemStack[g_unk029dcd40]);
+  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
   if (scene)
     NuRndrEndScene();
   m_oSingleton.was_paused = Paused;

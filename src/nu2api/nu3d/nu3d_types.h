@@ -3,6 +3,9 @@
 #include "../nucore/common.h"
 #include "../numath/numtx.h"
 #include "../numath/nuvec.h"
+#include "nutexanm_gen_vars.h"
+#include "unk_006f3b70_vars.h"
+#include "unk_00734e80_vars.h"
 
 struct ANI3_JOINT;
 struct InstSurfSlot;
@@ -250,10 +253,4 @@ extern const char g_str0086fb18[];
 extern f32 zx;
 extern f32 zy;
 extern i32 g_unk009a7214;
-extern i32 g_unk029edb20[16];
-extern i32 g_unk029f1ab0;
-extern i32 g_unk029f2b34;
-extern i32 g_unk029f2b68;
-extern i32 g_unk029f3f40;
 extern i32 numtl_renderplane;
-extern u32 NuQFntMode;

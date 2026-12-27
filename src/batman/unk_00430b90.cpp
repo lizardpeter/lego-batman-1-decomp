@@ -3,6 +3,7 @@
 
 #include "unk_00430b90_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
@@ -45,8 +46,6 @@ struct CHEAT_s;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void Hint_SetComplete(i32 id);
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960ea0
@@ -56,7 +55,7 @@ extern i32 g_unk00960ea0;
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
   i32 delay;
 
-  obj->velocity = v000;
+  obj->velocity = g_unk00ab056c.v000_2;
   if ((obj->p54->p24->flags14c & 0x100000) != 0) {
     return 0;
   }

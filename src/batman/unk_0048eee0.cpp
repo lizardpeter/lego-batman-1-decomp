@@ -5,6 +5,7 @@
 
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -23,6 +24,7 @@
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
+#include "pc/nusound_vars.h"
 #include "players_unk_api.h"
 #include "unk_004db8b0_api.h"
 
@@ -911,7 +913,6 @@ void GizPanels_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids,
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
-extern NUVEC nusound_special_positions[5];
 
 // from saga-pc legogame/gizpanel.cpp
 // FUNCTION: LEGOBATMAN 0x004909b0
@@ -926,14 +927,14 @@ extern "C" void GizPanel_PlaySfx(char *name, NUVEC *position, i32 player_bits) {
   }
   if (player_bits != 0) {
     if ((player_bits & 1) != 0) {
-      nusound_special_positions[1] = *position;
-      PlaySfxById(sfx_id, &nusound_special_positions[1]);
-      nusound_special_positions[1] = nusound_special_positions[0];
+      g_unk009e7bd8.nusound_special_positions[1] = *position;
+      PlaySfxById(sfx_id, &g_unk009e7bd8.nusound_special_positions[1]);
+      g_unk009e7bd8.nusound_special_positions[1] = g_unk009e7bd8.nusound_special_positions[0];
     }
     if ((player_bits & 2) != 0) {
-      nusound_special_positions[2] = *position;
-      PlaySfxById(sfx_id, &nusound_special_positions[2]);
-      nusound_special_positions[2] = nusound_special_positions[0];
+      g_unk009e7bd8.nusound_special_positions[2] = *position;
+      PlaySfxById(sfx_id, &g_unk009e7bd8.nusound_special_positions[2]);
+      g_unk009e7bd8.nusound_special_positions[2] = g_unk009e7bd8.nusound_special_positions[0];
     }
   } else {
     PlaySfxById(sfx_id, position);
@@ -1030,8 +1031,6 @@ f32 g_unk00936c6c = 0.01f;
 f32 g_unk00936c70 = 0.1f;
 // GLOBAL: LEGOBATMAN 0x009c59c8
 i32 g_unk009c59c8;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x00490b20
 void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
@@ -1077,7 +1076,7 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
       }
       if (object->panel->model_variant == 0) {
         qrand();
-        static nuvec_s offset = v000;
+        static nuvec_s offset = g_unk00ab056c.v000_2;
         nuvec_s target = object->panel->position;
         nuvec_s origin = *(nuvec_s *)FUN_0042fe30((Unk42fe30 *)object);
         nuvec_s delta;

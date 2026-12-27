@@ -44,6 +44,7 @@ void Unk_InlineUser_0066c280(f32 *v, f32 a, i32 i) {
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "area_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 
 typedef struct TELEPORT_s {
@@ -317,8 +318,6 @@ void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
 // GLOBAL: LEGOBATMAN 0x00967f30
 nuvec_s g_unk00967f30 = {0.0f, 0.2515f, 0.0f};
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x0066ca00
 void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
@@ -337,7 +336,7 @@ void Teleports_Draw(WORLDINFO_s *world, void *, f32) {
           NuMtxPreRotateY(&m, (&t->saa)[k]);
           NuSpecialDrawAt(&t->special_c0, &m);
           m = t->mtx[k];
-          *(nuvec_s *)&m.m30 = v000;
+          *(nuvec_s *)&m.m30 = g_unk00ab056c.v000_2;
           NuMtxRotateY(&m, (&t->saa)[k]);
           p = (&t->v70)[k];
           p.x += g_unk00967f30.x;
@@ -659,7 +658,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
             (*(f32 *)(pb + 4) - *(f32 *)(pa + 4)) * blend + *(f32 *)(pa + 4);
         O66D(f32, 0x64) =
             (*(f32 *)(pb + 8) - *(f32 *)(pa + 8)) * blend + *(f32 *)(pa + 8);
-        *(nuvec_s *)(o + 0x68) = v000;
+        *(nuvec_s *)(o + 0x68) = g_unk00ab056c.v000_2;
       }
       break;
     }
@@ -689,7 +688,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       tgt.y = (*(f32 *)(pb + 4) - *(f32 *)(pa + 4)) * blend + *(f32 *)(pa + 4);
       tgt.z = (*(f32 *)(pb + 8) - *(f32 *)(pa + 8)) * blend + *(f32 *)(pa + 8);
       SeekVec((nuvec_s *)(o + 0x5c), (nuvec_s *)(o + 0x5c), &tgt, 10.0f);
-      *(nuvec_s *)(o + 0x68) = v000;
+      *(nuvec_s *)(o + 0x68) = g_unk00ab056c.v000_2;
       O66D(f32, 0x60) += blend * 0.0025f;
       if (done) {
         t = O66D(char *, 0x9bc);
@@ -789,7 +788,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       pb = t + end * 12 + 0x40;
       O66D(u16, 0x5a) = (u16)NuAtan2D(*(f32 *)pb - *(f32 *)pa,
                                       *(f32 *)(pb + 8) - *(f32 *)(pa + 8));
-      *(nuvec_s *)(o + 0x68) = v000;
+      *(nuvec_s *)(o + 0x68) = g_unk00ab056c.v000_2;
       O66D(u16, 0x9c8) = 0;
       O66D(u16, 0x9cc) = 0;
     }

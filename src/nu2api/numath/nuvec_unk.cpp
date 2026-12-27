@@ -15,6 +15,7 @@
 #include "nutrig_unk.h"
 
 #include "nuvec4_unk_api.h"
+#include "nuvec_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x009696f0
 NUMTX numtx_identity = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
@@ -507,7 +508,7 @@ float NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad3b90
-extern numtx_s numtx_zero;
+Unk_00ad3b90_s g_unk00ad3b90;
 
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006851d0
@@ -669,7 +670,7 @@ void NuVec4Lerp(NUVEC4 *out, NUVEC4 *a, NUVEC4 *b, f32 t) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00685650
-void NuMtxSetZero(numtx_s *m) { *m = numtx_zero; }
+void NuMtxSetZero(numtx_s *m) { *m = (*(numtx_s *)&g_unk00ad3b90); }
 
 // FUNCTION: LEGOBATMAN 0x00685670
 extern "C" void NuMtxSetIdentity(numtx_s *m) { *m = numtx_identity; }

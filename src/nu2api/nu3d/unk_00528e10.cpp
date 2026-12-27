@@ -1,6 +1,7 @@
 // nu2api/nu3d/unk_00528e10.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../../batman/nuwin32_unk_vars.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "unk_00528e10_api.h"
 
@@ -322,8 +323,6 @@ struct PC_FRAME_STATS {
   i32 indexed_primitive_calls; // 0x2c
   u32 pad30[6];                // 0x30
 };
-// GLOBAL: LEGOBATMAN 0x009d1054
-extern PC_FRAME_STATS g_unk009d1054;
 
 // name from the Mac build
 // FUNCTION: LEGOBATMAN 0x00529440
@@ -341,25 +340,25 @@ extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "FPS %3.1f", fps);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Scene Gobj drawn %d of %d",
-                   g_unk009d1054.scene_gobjs_drawn, g_unk009d1054.scene_gobjs);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs_drawn, (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Opaque Geoms drawn %d",
-                   g_unk009d1054.opaque_geoms_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).opaque_geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Trans Geoms drawn %d",
-                   g_unk009d1054.trans_geoms_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).trans_geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total 3d geoms drawn %d",
-                   g_unk009d1054.geoms_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total DIP calls %d",
-                   g_unk009d1054.indexed_primitive_calls);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).indexed_primitive_calls);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total DP calls %d",
-                   g_unk009d1054.primitive_calls);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).primitive_calls);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Blank 3d Gobjs drawn %d",
-                   g_unk009d1054.blank_gobjs_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).blank_gobjs_drawn);
   NuQFntPopPrintMode();
   NuQFntPopCoordinateSystem();
   PcFrameStatsReset();

@@ -3,6 +3,7 @@
 #include "windows_api.h"
 
 #include "../../nu2api/nucore/common.h"
+#include "../../nu2api/nulgt_unk_vars.h"
 #include "../cd3dinput.h"
 #include <objbase.h>
 #include <stdlib.h>
@@ -17,10 +18,12 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nuvp_unk_api.h"
+#include "../nuwin32_unk_vars.h"
 #include "../pcsettings.h"
 #include "../unk_004aed90_api.h"
 #include "../unk_005262c0_api.h"
 #include "d3dCore.h"
+#include "windows_vars.h"
 
 struct CURSORTEX_s {
   u8 pad0[0x74];
@@ -329,7 +332,6 @@ extern "C" f32 PcInputMouseY(void);
 f32 PcInputAspectRatio(void);
 extern f32 NuTimeBarSlotWidth;
 extern i32 NuPrimCSPos;
-extern i32 NuPrimCoordSystemStack[];
 
 // FUNCTION: LEGOBATMAN 0x00527e40
 extern "C" void PCRenderMouseCursor(f32 size) {
@@ -342,7 +344,7 @@ extern "C" void PCRenderMouseCursor(f32 size) {
   FUN_006ef3d0(2);
   NuRndrRectUV2dNoScale(x, y, 0.0f, width, size, 0.0f, 0.0f, 1.0f, 1.0f, -1,
                         g_mouseCursorMtl);
-  FUN_006ef3d0(NuPrimCoordSystemStack[--NuPrimCSPos]);
+  FUN_006ef3d0(g_unk00b0bab8[--NuPrimCSPos]);
 }
 
 // from saga-pc nu2api/pc_window.cpp
@@ -455,7 +457,7 @@ extern "C" void PcQuitToWindows(void) {
 typedef i32(__cdecl *PcWindowCallback)(HWND hwnd, u32 msg, u32 wparam,
                                        u32 lparam, i32 *handled);
 // GLOBAL: LEGOBATMAN 0x009d10e8
-extern PcWindowCallback g_pcWindowCallbacks[];
+Unk_009d10e8_s g_unk009d10e8;
 // GLOBAL: LEGOBATMAN 0x009d137c
 extern i32 g_pcWindowCallbackCount;
 // GLOBAL: LEGOBATMAN 0x00ad31bc
@@ -478,8 +480,6 @@ extern f32 g_pcMouseX;
 extern f32 g_pcMouseY;
 // GLOBAL: LEGOBATMAN 0x009d1370
 extern i32 g_unk009d1370;
-// GLOBAL: LEGOBATMAN 0x009d1170
-extern HCURSOR g_unk009d1170;
 // GLOBAL: LEGOBATMAN 0x00850fe4
 extern f32 g_unk00850fe4;
 i32 FUN_0052fee0();
@@ -492,7 +492,7 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
                               LPARAM lparam) {
   for (i32 i = 0; i < g_pcWindowCallbackCount; i++) {
     i32 handled = 0;
-    i32 r = g_pcWindowCallbacks[i](hwnd, msg, wparam, lparam, &handled);
+    i32 r = ((PcWindowCallback *)&g_unk009d10e8)[i](hwnd, msg, wparam, lparam, &handled);
     if (handled != 0) {
       return r;
     }
@@ -538,7 +538,7 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
         return 0;
       }
       if (g_unk009d1370 == 1) {
-        SetCursor(g_unk009d1170);
+        SetCursor((*(HCURSOR *)&g_pcWindowClass.f_1c));
         PCDeviceShowCursor(1);
         return 0;
       }
@@ -553,7 +553,7 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
       return 0;
     }
     if (g_unk009d1370 == 1) {
-      SetCursor(g_unk009d1170);
+      SetCursor((*(HCURSOR *)&g_pcWindowClass.f_1c));
       PCDeviceShowCursor(1);
       return 0;
     }
@@ -584,8 +584,6 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
 }
 
 i32 NuPCCreateWindowFromHWnd(HWND hwnd, i32 show);
-// GLOBAL: LEGOBATMAN 0x009d1154
-extern WNDCLASSEXA g_pcWindowClass;
 // GLOBAL: LEGOBATMAN 0x009d1184
 extern MSG g_pcWindowMessage;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
@@ -596,19 +594,19 @@ i32 g_unk0094d3a4 = (i32) "TitleNotSet";
 i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
   HICON icon = LoadIconA(instance, MAKEINTRESOURCEA(icon_resource));
   memset(&g_pcWindowMessage, 0, sizeof(g_pcWindowMessage));
-  g_pcWindowClass.cbSize = sizeof(g_pcWindowClass);
-  g_pcWindowClass.style = CS_HREDRAW | CS_VREDRAW;
-  g_pcWindowClass.lpfnWndProc = FUN_00528060;
-  g_pcWindowClass.cbClsExtra = 0;
-  g_pcWindowClass.cbWndExtra = 0;
-  g_pcWindowClass.hInstance = instance;
-  g_pcWindowClass.hIcon = icon;
-  g_pcWindowClass.hIconSm = icon;
-  g_pcWindowClass.hCursor = LoadCursorA(0, (const char *)IDC_ARROW);
-  g_pcWindowClass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-  g_pcWindowClass.lpszMenuName = 0;
-  g_pcWindowClass.lpszClassName = "TTalesWindow";
-  if (!RegisterClassExA(&g_pcWindowClass)) {
+  (*(WNDCLASSEXA *)&g_pcWindowClass).cbSize = sizeof((*(WNDCLASSEXA *)&g_pcWindowClass));
+  (*(WNDCLASSEXA *)&g_pcWindowClass).style = CS_HREDRAW | CS_VREDRAW;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).lpfnWndProc = FUN_00528060;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).cbClsExtra = 0;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).cbWndExtra = 0;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).hInstance = instance;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).hIcon = icon;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).hIconSm = icon;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).hCursor = LoadCursorA(0, (const char *)IDC_ARROW);
+  (*(WNDCLASSEXA *)&g_pcWindowClass).hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+  (*(WNDCLASSEXA *)&g_pcWindowClass).lpszMenuName = 0;
+  (*(WNDCLASSEXA *)&g_pcWindowClass).lpszClassName = "TTalesWindow";
+  if (!RegisterClassExA(&(*(WNDCLASSEXA *)&g_pcWindowClass))) {
     MessageBoxA(0, "Window Registration Failed!", "Error!", MB_ICONWARNING);
     return 0;
   }

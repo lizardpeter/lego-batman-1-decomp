@@ -3,6 +3,8 @@
 
 #include "unk_005a1700_api.h"
 
+#include "../batman/players_unk_vars.h"
+#include "../batman/unk_0041d1c0_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -101,10 +103,6 @@ struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00ab399c
-extern f32 g_unk00ab399c;
-// GLOBAL: LEGOBATMAN 0x00ab39a0
-extern f32 g_unk00ab39a0;
 // GLOBAL: LEGOBATMAN 0x00869d58
 extern f32 g_unk00869d58;
 // GLOBAL: LEGOBATMAN 0x00851084
@@ -183,7 +181,7 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
     f32 c2 = cam->f22c;
 
     if (NuFabs(cam->f228) < 182.0f && NuFabs(cam->f22c) < 182.0f &&
-        g_unk00ab399c >= 10.0f && g_unk00ab39a0 >= 10.0f) {
+        g_unk00ab399c.f_0_2 >= 10.0f && g_unk00ab399c.f_4 >= 10.0f) {
       cam->f218 = cam->f218 + FRAMETIME;
       if (ParticlesPerSecond(0.333f, FRAMETIME) > 0) {
         f32 a = (g_unk0095f630 << 16) / 360;
@@ -253,7 +251,6 @@ NUVEC PlayPlaneCorners[4] = {{-0.85f, 0.85f, 1.0f},
                              {0.85f, -0.85f, 1.0f}};
 f32 PP_dist = 5.0f;
 i32 PlayPlanesUseRenderMtx;
-extern KEEP_SCREEN_PLANE PlayPlane[6];
 
 // FUNCTION: LEGOBATMAN 0x005a1e30
 void MakePlayPlanes(PlayCam *camera) {
@@ -274,16 +271,16 @@ void MakePlayPlanes(PlayCam *camera) {
     corners[i].far_point.z = corners[i].near_point.z + PP_dist * ray.z;
   }
   // Plane order is near, left, right, top, bottom, far.
-  MakePlayPlane(&PlayPlane[1], &corners[0].near_point, &corners[0].far_point,
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[1], &corners[0].near_point, &corners[0].far_point,
                 &corners[2].far_point, &corners[2].near_point);
-  MakePlayPlane(&PlayPlane[2], &corners[1].far_point, &corners[1].near_point,
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[2], &corners[1].far_point, &corners[1].near_point,
                 &corners[3].near_point, &corners[3].far_point);
-  MakePlayPlane(&PlayPlane[3], &corners[0].near_point, &corners[1].near_point,
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[3], &corners[0].near_point, &corners[1].near_point,
                 &corners[1].far_point, &corners[0].far_point);
-  MakePlayPlane(&PlayPlane[4], &corners[2].near_point, &corners[2].far_point,
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[4], &corners[2].near_point, &corners[2].far_point,
                 &corners[3].far_point, &corners[3].near_point);
-  MakePlayPlane(&PlayPlane[0], &corners[0].near_point, &corners[2].near_point,
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[0], &corners[0].near_point, &corners[2].near_point,
                 &corners[3].near_point, &corners[1].near_point);
-  MakePlayPlane(&PlayPlane[5], &corners[0].far_point, &corners[1].far_point,
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[5], &corners[0].far_point, &corners[1].far_point,
                 &corners[3].far_point, &corners[2].far_point);
 }

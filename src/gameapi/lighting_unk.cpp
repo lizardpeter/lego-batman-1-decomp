@@ -5,12 +5,17 @@
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nu3d/nuspecial.h"
+#include "../nu2api/nu3d/nutexanm_gen_vars.h"
+#include "../nu2api/nu3d/unk_00734e80_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "cutscene/gcutscn_vars.h"
 #include "gameapi_types.h"
+#include "lighting_unk_vars.h"
+#include "sfx_unk_vars.h"
 #include "timer_unk.h"
 #include <stdio.h>
 #include <string.h>
@@ -40,6 +45,7 @@
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_0058b6d0_api.h"
+#include "unk_0058b6d0_vars.h"
 #include "unk_00642690_api.h"
 #include "utilities_unk_api.h"
 
@@ -67,10 +73,9 @@ typedef struct PC_GLOBAL_LIGHTING_STATE { // size 0x78
   i32 specular_intensity_present;         // 0x74
 } PC_GLOBAL_LIGHTING_STATE;
 
-extern PC_GLOBAL_LIGHTING_STATE PCGlobalLightingState;
 
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
-  PCGlobalLightingState.ambient = *ambient;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).ambient = *ambient;
   return NuRndrSetAmbientLightPS(ambient);
 }
 
@@ -78,12 +83,12 @@ static i32 LightingSetAmbientLight(NUVEC *ambient) {
 static void ZeroLightSetupPrivate(NUVEC *direction0, NUVEC *colour0,
                                   NUVEC *direction1, NUVEC *colour1,
                                   NUVEC *direction2, NUVEC *colour2) {
-  PCGlobalLightingState.direction[0] = *direction0;
-  PCGlobalLightingState.direction[1] = *direction1;
-  PCGlobalLightingState.direction[2] = *direction2;
-  PCGlobalLightingState.intensity[0] = *colour0;
-  PCGlobalLightingState.intensity[1] = *colour1;
-  PCGlobalLightingState.intensity[2] = *colour2;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[0] = *direction0;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[1] = *direction1;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[2] = *direction2;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).intensity[0] = *colour0;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).intensity[1] = *colour1;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).intensity[2] = *colour2;
   NuRndrSetDirectionalLightsPS(direction0, colour0, direction1, colour1,
                                direction2, colour2);
 }
@@ -99,7 +104,6 @@ void Unk_InlineUser_0063daa0(NUVEC *ambient) {
 }
 #pragma inline_depth()
 
-extern InstSurfSlots nuspecial_shadow_manager;
 struct Unk_0063dda0Obj {
   char pad0[6];
   char on;
@@ -219,9 +223,9 @@ void Unk63dc90Obj::SetParam(i32 id, f32 v) {
 // FUNCTION: LEGOBATMAN 0x0063dda0
 void Unk_0063dda0Obj::Activate(i32 value) {
   if (on) {
-    nuspecial_shadow_manager.AddLight((InstSurfSlot *)this);
+    (*(InstSurfSlots *)&g_unk029e6380).AddLight((InstSurfSlot *)this);
     v = value;
-    g_unk029f2b68 = 1;
+    g_unk029f2b30.f_38 = 1;
   }
 }
 
@@ -239,13 +243,12 @@ void SetLights(NUVEC *colour0, NUVEC *direction0, NUVEC *colour1,
 }
 
 struct nuvec_s;
-extern nuvec_s nuvec_zero;
 
 struct nuvec_s;
 nuvec_s LightingUnitDirection = {1.0f, 0.0f, 0.0f};
 
-extern char LevelLightingData[];
-extern f32 LevelLightingAmbient[3];
+// GLOBAL: LEGOBATMAN 0x00ad08c8
+LevelLightingData_vars LevelLightingData;
 extern nuvec_s g_unk029f3d50;
 f32 rtlSpecularValue(char *p);
 void Unk_0058cbc0(char *p, f32 v);
@@ -300,22 +303,22 @@ void SetLights_Specular_RTLDATA(void *a, f32 b) {
 
 // FUNCTION: LEGOBATMAN 0x0063e030
 void SetLevelLights(void *set, f32 scale) {
-  f32 old_specular = rtlSpecularValue(LevelLightingData);
+  f32 old_specular = rtlSpecularValue(LevelLightingData.f_0);
   LvlAmbient4 ambient;
-  rtlResetEx(LevelLightingData, 1);
-  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData, &g_unk029f3d50, 0,
+  rtlResetEx(LevelLightingData.f_0, 1);
+  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, &g_unk029f3d50, 0,
                    (void *)0x10, 1.0f, 2);
-  SetLights_Specular_RTLDATA(LevelLightingData, scale);
-  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData, &g_unk029f3d50, 0,
+  SetLights_Specular_RTLDATA(LevelLightingData.f_0, scale);
+  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, &g_unk029f3d50, 0,
                    (void *)0x10, 1.0f, 0);
-  if (rtlSpecularValue(LevelLightingData) == 0.0f) {
-    Unk_0058cbc0(LevelLightingData, old_specular);
+  if (rtlSpecularValue(LevelLightingData.f_0) == 0.0f) {
+    Unk_0058cbc0(LevelLightingData.f_0, old_specular);
   }
-  FUN_0063de30(LevelLightingData, scale);
-  FUN_0058c4f0(LevelLightingData);
-  ambient.x = LevelLightingAmbient[0] * scale;
-  ambient.y = LevelLightingAmbient[1] * scale;
-  ambient.z = LevelLightingAmbient[2] * scale;
+  FUN_0063de30(LevelLightingData.f_0, scale);
+  FUN_0058c4f0(LevelLightingData.f_0);
+  ambient.x = LevelLightingData.LevelLightingAmbient[0] * scale;
+  ambient.y = LevelLightingData.LevelLightingAmbient[1] * scale;
+  ambient.z = LevelLightingData.LevelLightingAmbient[2] * scale;
   ambient.w = 128.0f;
   NuRndrSetAmbientLightSpecular((const nuvec4_s *)&ambient);
 }
@@ -812,8 +815,6 @@ struct CutStopInfo_unk;
 extern CutStopInfo_unk *g_unk00acb71c;
 // GLOBAL: LEGOBATMAN 0x00965928
 u32 g_unk00965928 = 1;
-// GLOBAL: LEGOBATMAN 0x00ad7555
-extern u8 CutSceneCameraCTRL;
 // GLOBAL: LEGOBATMAN 0x00ad7556
 extern u8 g_unk00ad7556;
 // GLOBAL: LEGOBATMAN 0x00ad7558

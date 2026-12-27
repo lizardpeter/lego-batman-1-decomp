@@ -1,6 +1,7 @@
 // gameapi/unk_005c1280.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../batman/players_unk_vars.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../nu2api/nucore/nuvuvec_consts.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -17,7 +18,9 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "doors_unk_api.h"
 #include "unk_00648950_api.h"
+#include "unk_00648950_vars.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x005c1280
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -67,10 +70,6 @@ union PLAYER_POSITION_SOCK {
 struct SOCKPOSITION;
 struct Unk00648d80Obj;
 
-// GLOBAL: LEGOBATMAN 0x00ab3710
-extern PLAYERSTARTENTRY PlayerStart[8];
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00963194
 i32 PlayerStartSplineIndex = -1;
 // GLOBAL: LEGOBATMAN 0x0096389c
@@ -89,8 +88,6 @@ extern i32 RenderHubFromCutscenePlayer;
 extern i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA_s *ADataList;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList;
 // GLOBAL: LEGOBATMAN 0x00acb000
 extern char Door_ExitName[];
 // GLOBAL: LEGOBATMAN 0x00acb040
@@ -118,8 +115,8 @@ void Players_InitPositions(WORLDINFO_s *world) {
   i32 first_pair;
   i32 index;
   for (index = 0; index < 8; ++index) {
-    PlayerStart[index].pos = &v000;
-    PlayerStart[index].angle = 0;
+    PlayerStart.f_0[index].pos = &g_unk00ab056c.v000_2;
+    PlayerStart.f_0[index].angle = 0;
   }
   if (world->start_door != NULL && !bonus) {
     spline = world->start_door->spline;
@@ -137,9 +134,9 @@ void Players_InitPositions(WORLDINFO_s *world) {
     for (index = 0; index < 8; ++index) {
       nuvec_s direction;
       i32 point = pair * 2;
-      PlayerStart[index].pos = &spline->pts[point];
-      NuVecSub(&direction, &spline->pts[point + 1], PlayerStart[index].pos);
-      PlayerStart[index].angle = NuAtan2D(direction.x, direction.z);
+      PlayerStart.f_0[index].pos = &spline->pts[point];
+      NuVecSub(&direction, &spline->pts[point + 1], PlayerStart.f_0[index].pos);
+      PlayerStart.f_0[index].angle = NuAtan2D(direction.x, direction.z);
       ++pair;
       if (pair * 2 + 2 > spline->length) {
         pair = first_pair;
@@ -148,14 +145,14 @@ void Players_InitPositions(WORLDINFO_s *world) {
     if (bonus && spline->length >= 4) {
       i32 count = spline->length / 4;
       i32 start = qrand() / (65535 / count + 1) * 4;
-      PlayerStart[0].pos = &spline->pts[start];
-      PlayerStart[0].angle =
-          NuAtan2D(spline->pts[start + 1].x - PlayerStart[0].pos->x,
-                   spline->pts[start + 1].z - PlayerStart[0].pos->z);
-      PlayerStart[1].pos = &spline->pts[start + 2];
-      PlayerStart[1].angle =
-          NuAtan2D(spline->pts[start + 3].x - PlayerStart[0].pos->x,
-                   spline->pts[start + 3].z - PlayerStart[1].pos->z);
+      PlayerStart.f_0[0].pos = &spline->pts[start];
+      PlayerStart.f_0[0].angle =
+          NuAtan2D(spline->pts[start + 1].x - PlayerStart.f_0[0].pos->x,
+                   spline->pts[start + 1].z - PlayerStart.f_0[0].pos->z);
+      PlayerStart.f_0[1].pos = &spline->pts[start + 2];
+      PlayerStart.f_0[1].angle =
+          NuAtan2D(spline->pts[start + 3].x - PlayerStart.f_0[0].pos->x,
+                   spline->pts[start + 3].z - PlayerStart.f_0[1].pos->z);
     }
   }
   if ((world->area != NULL && (world->area->flags & 0x40) != 0 &&
@@ -209,14 +206,14 @@ void Players_InitPositions(WORLDINFO_s *world) {
   }
   Door_ExitCameraSplineName[0] = '\0';
   if (g_unk00acb6c0 != 0) {
-    PlayerStart[0].pos = (nuvec_s *)&g_unk00acb6f0[0];
-    PlayerStart[1].pos = (nuvec_s *)&g_unk00acb6f0[1];
+    PlayerStart.f_0[0].pos = (nuvec_s *)&g_unk00acb6f0[0];
+    PlayerStart.f_0[1].pos = (nuvec_s *)&g_unk00acb6f0[1];
   }
   for (index = 0; index < 8; ++index) {
     PLAYER_POSITION_SOCK position;
-    ComplexSockPosition((SOCKSYS_s *)world->sock_sys, PlayerStart[index].pos,
+    ComplexSockPosition((SOCKSYS_s *)world->sock_sys, PlayerStart.f_0[index].pos,
                         -1, -1, (SOCKPOSITION_s *)position.sock);
-    *(PLAYER_SOCK_START *)PlayerStart[index].pad_0x4 = position.start;
+    *(PLAYER_SOCK_START *)PlayerStart.f_0[index].pad_0x4 = position.start;
   }
   if (world->area != NULL && (world->area->flags & 0x40) != 0) {
     hub_from_superstory = -1;

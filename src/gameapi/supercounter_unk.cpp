@@ -7,6 +7,8 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "carrying_unk_vars.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include <string.h>
 
@@ -161,7 +163,6 @@ struct SC_LEVELSAVE {
   u8 minikit_count;
   u8 pad51[3];
 };
-extern SC_MINI g_unk00ad10e0[];
 struct PICKUPLEVELLIST_s;
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 struct SC_AREA {
@@ -442,8 +443,8 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
   for (index = 0; index < counter->pickup_count; ++index, ++pickup) {
     if (world->area_index != -1) {
       for (saved = 0; saved < g_unk00aca428; ++saved) {
-        if (g_unk00ad10e0[saved].level == pickup->level_index &&
-            NuStrICmp(g_unk00ad10e0[saved].name, pickup->name) == 0) {
+        if (((SC_MINI *)&g_unk00ad10e0)[saved].level == pickup->level_index &&
+            NuStrICmp(((SC_MINI *)&g_unk00ad10e0)[saved].name, pickup->name) == 0) {
           return 1;
         }
       }
@@ -678,7 +679,6 @@ struct SCMsg {
 struct GIZAIMESSAGESYS_s;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x00653250
 void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,

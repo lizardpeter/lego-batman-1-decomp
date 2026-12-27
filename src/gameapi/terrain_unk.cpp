@@ -3,11 +3,13 @@
 #include "terrain_unk_api.h"
 
 #include "../batman/interactivedisplaymanager.h"
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "area_unk_vars.h"
 #include "gameapi_types.h"
 #include "gamelib/terrain_init.h"
 #include <stdio.h>
@@ -28,7 +30,9 @@
 #include "gameobjects_unk_api.h"
 #include "menu_unk_api.h"
 #include "parts_unk_api.h"
+#include "parts_unk_vars.h"
 #include "ripples_unk_api.h"
+#include "terrain_unk_vars.h"
 #include "unk_005e23d0_api.h"
 #include "unk_0062bf50_api.h"
 
@@ -154,16 +158,16 @@ struct WorldScene_s {
 i32 NuFileExists(char *name);
 
 // GLOBAL: LEGOBATMAN 0x00ab39e8
-extern WORLDINFO WorldInfo[]; // 0xa790 bytes in all
+Unk_00ab39e8_s g_unk00ab39e8;
 
 // FUNCTION: LEGOBATMAN 0x005c8120
 void Unk_005c8120(void) {}
 
 // FUNCTION: LEGOBATMAN 0x005c8130
-void WorldInfo_InitOnce(void) { memset(WorldInfo, 0, 0xa790); }
+void WorldInfo_InitOnce(void) { memset(((WORLDINFO *)&g_unk00ab39e8), 0, 0xa790); }
 
 // GLOBAL: LEGOBATMAN 0x00960894
-WORLDINFO *WORLD = &WorldInfo[0];
+WORLDINFO *WORLD = &((WORLDINFO *)&g_unk00ab39e8)[0];
 
 // from saga legoapi/world/world.cpp
 // FUNCTION: LEGOBATMAN 0x005c8150
@@ -176,9 +180,9 @@ WORLDINFO *WorldInfo_CurrentlyLoading(void) { return LWORLD; }
 
 // FUNCTION: LEGOBATMAN 0x005c8170
 i32 WorldInfo_OtherLevel(WORLDINFO *world) {
-  WORLDINFO *other = &WorldInfo[0];
-  if (world == &WorldInfo[0])
-    other = &WorldInfo[1];
+  WORLDINFO *other = &((WORLDINFO *)&g_unk00ab39e8)[0];
+  if (world == &((WORLDINFO *)&g_unk00ab39e8)[0])
+    other = &((WORLDINFO *)&g_unk00ab39e8)[1];
   if (other->loaded != 0)
     return other->level_idx;
   return -1;
@@ -328,8 +332,6 @@ extern CutStopInfo_unk *g_unk00acb71c;
 // GLOBAL: LEGOBATMAN 0x00aca480
 extern i32 LevelLoadCount;
 struct LevelLoad_unk;
-// GLOBAL: LEGOBATMAN 0x00aca210
-extern LevelLoad_unk LevelLoad[];
 extern LEVELDATA *LDataList;
 
 // from saga-pc legoapi/worldinfo.cpp LevelStreaming_Update
@@ -360,7 +362,7 @@ i32 FUN_005c8410(WORLDINFO *world) {
       }
     }
     if (LevelLoadCount > 0) {
-      LevelLoad_unk *load = LevelLoad;
+      LevelLoad_unk *load = ((LevelLoad_unk *)&g_unk00aca210);
       i32 i;
       for (i = 0; i < LevelLoadCount; ++i, ++load) {
         if (load->level == world->level_idx &&
@@ -408,7 +410,7 @@ struct StreamState00ab39d0 {
   volatile i32 current; // 0xc
 };
 // GLOBAL: LEGOBATMAN 0x00ab39d0
-extern StreamState00ab39d0 g_unk00ab39d0;
+Unk_00ab39d0_s g_unk00ab39d0;
 extern LEVELDATA *LDataList;
 
 // FUNCTION: LEGOBATMAN 0x005c8670
@@ -416,7 +418,7 @@ void LevelStreaming_DrawDebugText(int idx, float time) {
   char buf[128];
   u32 r, g;
   if (g_unk009cac28 != 0 && bgGetProcActive() != 0) {
-    if (g_unk00ab39d0.abort != 0) {
+    if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).abort != 0) {
       NuSPrintf(buf, "Aborting ''%s''", (char *)LDataList + idx * 0x150 + 0x40);
       r = 0xff;
       g = 0;
@@ -634,14 +636,10 @@ extern i32 FreePlay;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8a0
 extern LEVELDATA_s *PrevLevelData;
-// GLOBAL: LEGOBATMAN 0x00a96060
-extern u8 LevelTimer[];
 // GLOBAL: LEGOBATMAN 0x009c5a58
 extern i32 g_unk009c5a58;
 // GLOBAL: LEGOBATMAN 0x00abe17c
 void (*g_unk00abe17c)(WORLDINFO_s *);
-// GLOBAL: LEGOBATMAN 0x00a0fa1c
-extern i32 g_unk00a0fa1c[];
 // GLOBAL: LEGOBATMAN 0x00a29590
 extern i32 edpart_page_stop[];
 // GLOBAL: LEGOBATMAN 0x009ca958
@@ -853,7 +851,7 @@ void WorldInfo_Dump(WORLDINFO *world) {
   FUN_0061e040((CutsceneOwner_s *)world);
   if (g_unk00940f40 == 0) {
     for (i32 i = 2; i < 8; ++i) {
-      if (g_unk00a0fa1c[i] != 0) {
+      if (((i32 *)&g_unk00a0fa1c)[i] != 0) {
         edppStopPage((i8)i);
         edppClearPage((i8)i);
       }
@@ -903,9 +901,9 @@ i32 FUN_005c9620(WORLDINFO *world, i32 level_index) {
   }
   WorldInfo_Dump(world);
   if (g_unk009cae34 != 0) {
-    WORLDINFO *other = world == &WorldInfo[0]
+    WORLDINFO *other = world == &((WORLDINFO *)&g_unk00ab39e8)[0]
                            ? (WORLDINFO *)((char *)&g_unk00ab8db0)
-                           : &WorldInfo[0];
+                           : &((WORLDINFO *)&g_unk00ab39e8)[0];
     if (other->loaded != 0 && other->level_idx == level_index) {
       WorldInfo_Dump(other);
     }
@@ -961,7 +959,7 @@ extern int g_unk009608a8;
 void WorldInfo_ClearAllIfScreenFaded(void) {
   if (((i32)LastLData) == ((i32)TITLES_LDATA) || g_unk009cae34 != 0 ||
       g_unk009629c4 != g_unk00aca34c || g_unk00940f40 == 0) {
-    FUN_005c9620(WorldInfo, -1);
+    FUN_005c9620(((WORLDINFO *)&g_unk00ab39e8), -1);
     FUN_005c9620((WORLDINFO *)((char *)&g_unk00ab8db0), -1);
     g_unk009608a8 = -1;
   }
@@ -978,18 +976,18 @@ void FUN_005c9860(i32) {
   if (a == -1 || (!(*(u8 *)(((char *)ADataList) + a * 0xbc + 0x7c) & 8) &&
                   FUN_005fa160(a) != 0)) {
     if (LWORLD == WORLD) {
-      LWORLD = (LWORLD == &WorldInfo[0]) ? &WorldInfo[1] : &WorldInfo[0];
+      LWORLD = (LWORLD == &((WORLDINFO *)&g_unk00ab39e8)[0]) ? &((WORLDINFO *)&g_unk00ab39e8)[1] : &((WORLDINFO *)&g_unk00ab39e8)[0];
     }
   } else {
-    LWORLD = &WorldInfo[0];
+    LWORLD = &((WORLDINFO *)&g_unk00ab39e8)[0];
   }
-  if (FUN_005c9620(LWORLD, g_unk00ab39d0.target) != 0) {
-    g_unk00ab39d0.current = g_unk00ab39d0.target;
+  if (FUN_005c9620(LWORLD, (*(StreamState00ab39d0 *)&g_unk00ab39d0).target) != 0) {
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
     WorldInfo_Load(LWORLD);
   }
-  g_unk00ab39d0.current = -1;
+  (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = -1;
   if (*(i32 *)((char *)LWORLD + 0x114) != 0) {
-    g_unk009608a8 = g_unk00ab39d0.target;
+    g_unk009608a8 = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
   }
 }
 
@@ -1030,22 +1028,22 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if (g_unk00ab39e4 == 0) {
     g_unk0096089c = FUN_005c8410((WORLDINFO *)w);
   }
-  if (g_unk00ab39d0.current == -1 && bgGetProcActive() == 0 &&
+  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current == -1 && bgGetProcActive() == 0 &&
       g_unk0096089c != -1 &&
       g_unk0096089c != WorldInfo_OtherLevel((WORLDINFO *)w) &&
       ((LDataView005c9920 *)LDataList)[g_unk0096089c].area == w->unk124) {
-    g_unk00ab39d0.timer = 0.0f;
-    g_unk00ab39d0.current = g_unk0096089c;
-    g_unk00ab39d0.target = g_unk0096089c;
-    g_unk00ab39d0.abort = 0;
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).timer = 0.0f;
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = g_unk0096089c;
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).target = g_unk0096089c;
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).abort = 0;
     bgPostRequest((void *)FUN_005c9860, NULL, NULL, NULL);
     return;
   }
-  if (g_unk00ab39d0.current != -1 && bgGetProcActive() != 0 &&
-      g_unk0096089c != -1 && g_unk0096089c != g_unk00ab39d0.current &&
+  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current != -1 && bgGetProcActive() != 0 &&
+      g_unk0096089c != -1 && g_unk0096089c != (*(StreamState00ab39d0 *)&g_unk00ab39d0).current &&
       ((LDataView005c9920 *)LDataList)[g_unk0096089c].area == w->unk124) {
     Unk_00719d90Set(1);
-    g_unk00ab39d0.abort = 1;
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).abort = 1;
   }
 }
 
@@ -1053,4 +1051,4 @@ void FUN_005c9920(WorldView005c9920 *w) {
 void Unk_005c9ab0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x00960898
-WORLDINFO *LWORLD = (WORLDINFO *)&WorldInfo;
+WORLDINFO *LWORLD = (WORLDINFO *)((WORLDINFO *)&g_unk00ab39e8);

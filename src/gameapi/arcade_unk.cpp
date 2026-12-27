@@ -2,7 +2,10 @@
 
 #include "arcade_unk_api.h"
 
+#include "../batman/credits_unk_vars.h"
 #include "../nu2api/nucore/common.h"
+#include "arcade_unk_vars.h"
+#include "characters_unk_vars.h"
 #include "gamemsg_unk.h"
 #include <stddef.h>
 
@@ -142,8 +145,6 @@ void Arcade_UpdatePanel(i32 paused) {
 
 void Arcade_AwardPoint(i32 player_index, i32 a, i32 extra);
 
-// GLOBAL: LEGOBATMAN 0x00aca440
-extern i32 Arcade_PlayerKills[2];
 
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00ad117c
@@ -189,9 +190,7 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 extern ADDGAMEMSG AddGameMsg_Default;
 struct CHARACTERDATA_s;
-extern CHARACTERDATA_s *CDataList;
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 extern WORLDINFO_s *WORLD;
 i32 g_unk00ad1168[2];
 i32 HubArcadeScore[2];
@@ -305,7 +304,7 @@ void Arcade_PlayerKilled(i32 player_index, i32 extra) {
   if ((player_index == 0 || player_index == 1) &&
       (Arcade_Mode[ArcadeItem.field_c_0xc].field8_0x8 & 1) != 0) {
     if (Players_BothActive()) {
-      ++Arcade_PlayerKills[player_index];
+      ++Arcade_PlayerKills.f_0[player_index];
       Arcade_AwardPoint(player_index, 0, extra);
     } else {
       Arcade_AwardPoint(player_index, 0, 0);
@@ -339,7 +338,8 @@ extern signed char g_unk0093f550;
 // GLOBAL: LEGOBATMAN 0x00966914
 static f32 g_unk00966914 = 1.0f;
 
-extern u32 g_unk00aca448[];
+// GLOBAL: LEGOBATMAN 0x00aca448
+Unk_00aca448_s g_unk00aca448;
 void PlaySfx(char *name, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x00648740
@@ -347,16 +347,16 @@ void Arcade_AIKilled(i32 p) {
   if ((p == 0 || p == 1) &&
       (((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].flags & 2)) {
     if (Players_BothActive()) {
-      g_unk00aca448[p] += 1;
+      g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
       if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
         ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
       }
-      if (g_unk00aca448[p] >=
+      if (g_unk00aca448.f_0_2[p] >=
           ((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].threshold) {
         Arcade_AwardPoint(p, 0, 0);
-        g_unk00aca448[0] = 0;
-        g_unk00aca448[1] = 0;
+        g_unk00aca448.f_0_2[0] = 0;
+        g_unk00aca448.f_0_2[1] = 0;
         if (((ArcPlayer *)Player[p == 0]) &&
             ((ArcPlayer *)Player[p == 0])->b88) {
           ((ArcPlayer *)Player[p == 0])->b88->f4 = 1.5f;

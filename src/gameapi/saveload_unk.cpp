@@ -6,6 +6,7 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
+#include "cheats_unk_vars.h"
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -2755,9 +2756,6 @@ extern u8 MENUFLASH0B;
 extern u8 MENUFLASH1R;
 extern u8 MENUFLASH1G;
 extern u8 MENUFLASH1B;
-extern u8 dme_b;
-extern u8 dme_r;
-extern u8 dme_g;
 extern u8 MENUENTRYR;
 extern u8 MENUENTRYG;
 extern u8 MENUENTRYB;

@@ -3,6 +3,7 @@
 
 #include "unk_004ff120_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -93,8 +94,6 @@ struct Unk4fff00Obj {
   u8 b83;
 };
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 struct FzItem {
   char pad0[0x28];
@@ -410,7 +409,7 @@ void Unk_ResetGlowState(GameObject_s *o_) {
   if (o->b83 == 0x25 || o->b83 == 0x24) {
     o->b83 = 0xff;
     o->f6c = 0.0f;
-    o->v58 = v000;
+    o->v58 = g_unk00ab056c.v000_2;
     o->f78 = 0.0f;
     o->i64 = 0;
   }

@@ -25,8 +25,10 @@
 #include "unk_005b2ce0_api.h"
 #include "unk_005b6c50_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_00659930_vars.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x00659930
 static f32 NuFabs(f32 f);
@@ -81,7 +83,8 @@ struct Unk00659cc0Data {
   char f_c4;
 };
 typedef void *(*Unk00659cc0Fn)(void *, void *);
-extern Unk00659cc0Fn g_unk00ad1d58;
+// GLOBAL: LEGOBATMAN 0x00ad1d58
+void *g_unk00ad1d58;
 extern i32 obstacle_gizmotype_id;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -258,7 +261,7 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
   if (dst == 0) {
     dst = (void **)&out;
   }
-  if (g_unk00ad1d58 == 0 || (*dst = g_unk00ad1d58(a, data)) != 0) {
+  if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) == 0 || (*dst = (*(Unk00659cc0Fn *)&g_unk00ad1d58)(a, data)) != 0) {
     if (GizmoGetOutput((GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
                        (GIZMO_s *)GizmoFindByData(
                            (GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
@@ -753,8 +756,6 @@ extern i16 g_unk0096193c;
 i16 g_unk00961940 = -1;
 // GLOBAL: LEGOBATMAN 0x00961958
 i16 g_unk00961958 = -1;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960e40
@@ -1024,7 +1025,7 @@ void PushCode(PushObj *object, i32 allow_push) {
       }
       object->landing_followup = 0;
       object->movement_facing_angle = wall_angle;
-      object->velocity = v000;
+      object->velocity = g_unk00ab056c.v000_2;
       NewBuzzFrames(object->pad->pad, 1, 0);
     }
   }
@@ -1131,8 +1132,8 @@ void PushCode(PushObj *object, i32 allow_push) {
       }
     }
     if (direction == 1.0f) {
-      if (g_unk00ad1d58 != NULL &&
-          ((i32)g_unk00ad1d58(object, object->obstacle) & 1)) {
+      if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
+          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) & 1)) {
         if (object->obstacle->anim_set->state == 2) {
           stopped = 1;
         } else {
@@ -1144,8 +1145,8 @@ void PushCode(PushObj *object, i32 allow_push) {
         moving = 1;
       }
     } else if (direction == -1.0f) {
-      if (g_unk00ad1d58 != NULL &&
-          ((i32)g_unk00ad1d58(object, object->obstacle) & 2)) {
+      if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
+          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) & 2)) {
         if (object->obstacle->anim_set->state == 0) {
           stopped = 1;
         } else {

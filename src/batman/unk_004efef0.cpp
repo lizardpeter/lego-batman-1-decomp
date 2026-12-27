@@ -3,6 +3,8 @@
 
 #include "unk_004efef0_api.h"
 
+#include "../gameapi/apiobject_unk_vars.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -501,7 +503,6 @@ struct SignalCharSys {
   i16 *model_ids;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 struct SignalAnimView {
   char pad0[0xae];
   i16 char_index;
@@ -714,8 +715,6 @@ struct Unk4f1550Anim {
 };
 struct MINIANIMPACKET_s;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009363d4
 extern i16 g_unk009363d4;
 // GLOBAL: LEGOBATMAN 0x009364e4

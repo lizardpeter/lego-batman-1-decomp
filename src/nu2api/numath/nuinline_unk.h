@@ -7,7 +7,9 @@
 // names are unproven (the Mac inlines them all). The vector helpers take raw
 // float pointers so this header does not pull in the vector types.
 
+#include "../nu3d/unk_006f3b70_vars.h"
 #include "../nucore/common.h"
+#include "../nulgt_unk_vars.h"
 #include "nufloat.h"
 
 #include "../nu3d/unk_006f3b70_api.h"
@@ -128,14 +130,10 @@ struct Unk029dcd34 {
 
 // GLOBAL: LEGOBATMAN 0x029dcc13
 extern u8 g_unk029dcc13;
-// GLOBAL: LEGOBATMAN 0x029dcd34
-extern struct Unk029dcd34 **g_unk029dcd34;
 // GLOBAL: LEGOBATMAN 0x029dcd38
 extern i32 g_unk029dcd38; // 2D prim vertex count
 // GLOBAL: LEGOBATMAN 0x029dcd40
 extern i32 g_unk029dcd40; // coordinate-system stack depth
-// GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 g_unk00b0bab8[];
 
 static void NuPrim2DAddCLR(u32 c) {
   if (g_unk029dcc13)

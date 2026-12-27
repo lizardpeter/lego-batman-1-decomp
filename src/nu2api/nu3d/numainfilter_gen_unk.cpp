@@ -4,6 +4,7 @@
 
 #include "numainfilter_gen_unk_api.h"
 
+#include "../../gameapi/unk_0058b6d0_vars.h"
 #include "../nucore/common.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/numtx.h"
@@ -25,6 +26,7 @@
 #include "nurndrstat_android_unk_api.h"
 #include "pc/NuMovieGrab_PC_api.h"
 #include "pc/nutex_pc_api.h"
+#include "pc/nutex_pc_vars.h"
 #include "unk_006f3b70_api.h"
 
 // GLOBAL: LEGOBATMAN 0x029f3e5c
@@ -307,18 +309,16 @@ static void Nu3dIncludesMtxFlipZ(NUMTX *matrix) {
 void Unk_InlineUser_006fd1e0(NUMTX *matrix) { Nu3dIncludesMtxFlipZ(matrix); }
 
 #include "../numath/nuvec.h"
-// GLOBAL: LEGOBATMAN 0x029f1b4c
-extern nuvec_s g_credits_v[6];
 
 // FUNCTION: LEGOBATMAN 0x006fd220
 static void SetGlobalsAndCall(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2,
                               nuvec_s *a3, nuvec_s *a4, nuvec_s *a5) {
-  g_credits_v[0] = *a0;
-  g_credits_v[1] = *a2;
-  g_credits_v[2] = *a4;
-  g_credits_v[3] = *a1;
-  g_credits_v[4] = *a3;
-  g_credits_v[5] = *a5;
+  PCGlobalLightingState.credits_v[0] = *a0;
+  PCGlobalLightingState.credits_v[1] = *a2;
+  PCGlobalLightingState.credits_v[2] = *a4;
+  PCGlobalLightingState.credits_v[3] = *a1;
+  PCGlobalLightingState.credits_v[4] = *a3;
+  PCGlobalLightingState.credits_v[5] = *a5;
   NuRndrSetDirectionalLightsPS(a0, a1, a2, a3, a4, a5);
 }
 
@@ -329,12 +329,10 @@ struct PcGlobalLightingState {
   NUVEC direction[3];
   NUVEC intensity[3];
 };
-// GLOBAL: LEGOBATMAN 0x029f1b40
-extern PcGlobalLightingState PCGlobalLightingState;
 
 // FUNCTION: LEGOBATMAN 0x006fd2e0
 static i32 Unk_006fd2e0(NUVEC *colour) {
-  PCGlobalLightingState.ambient = *colour;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = *colour;
   return NuRndrSetAmbientLightPS(colour);
 }
 
@@ -973,19 +971,15 @@ extern NUMTX g_unk029965b0;
 NUMTX *Unk_006fdee0(void) { return &g_unk029965b0; }
 
 struct NuTexMat16;
-// GLOBAL: LEGOBATMAN 0x00b08080
-extern NuTexMat16 g_unkb08080;
 
 // FUNCTION: LEGOBATMAN 0x006fdef0
-char *Unk_006fdef0(void) { return ((char *)&g_unkb08080); }
+char *Unk_006fdef0(void) { return ((char *)&(*(NuTexMat16 *)&g_unk00b08080)); }
 
-// GLOBAL: LEGOBATMAN 0x00b109c0
-extern NUVEC4 g_unk00b109c0;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006fdf00
 static void Unk_006fdf00(const NUVEC4 *tint) {
-  g_unk00b109c0 = *tint;
+  (*(NUVEC4 *)&g_unk00b109c0) = *tint;
   FUN_00692d10(0x37, (void *)&tint->x);
 }
 

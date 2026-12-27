@@ -1,0 +1,45 @@
+#pragma once
+
+// Variables of sfx_unk.cpp that other files use or that are one object. Names
+// of the form f_<offset> are made up.
+
+#include "../nucore/common.h"
+
+// GLOBAL: LEGOBATMAN 0x009e8948
+extern char reverb_buffer[6];
+
+// GLOBAL: LEGOBATMAN 0x009e8a08
+#ifdef __cplusplus
+extern "C"
+#endif
+    extern i16 g_groupBuffer[1328];
+
+// GLOBAL: LEGOBATMAN 0x009e9468
+#ifdef __cplusplus
+extern "C"
+#endif
+    extern u16 SfxBits[100];
+
+// GLOBAL: LEGOBATMAN 0x00a0f8f0
+#ifdef __cplusplus
+extern "C"
+#endif
+    extern u16 g_globalSfxBits[100];
+
+// GLOBAL: LEGOBATMAN 0x00a28b38
+#ifdef __cplusplus
+extern "C"
+#endif
+    extern i32 g_lenGroupBuffer;
+
+// GLOBAL: LEGOBATMAN 0x00a28b44
+#ifdef __cplusplus
+extern "C"
+#endif
+    extern i32 g_sfxFileCount;
+
+typedef struct Unk_009eaef8_s { // size 0xc908
+  u8 pad_0[0xc908];
+} Unk_009eaef8_s;
+// GLOBAL: LEGOBATMAN 0x009eaef8
+extern Unk_009eaef8_s g_unk009eaef8;

@@ -14,6 +14,7 @@
 
 #include "terrain_api.h"
 
+#include "../../nu2api/gamelib/crc_unk_vars.h"
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
@@ -27,6 +28,7 @@
 #include "../../nu2api/numath/nuvec4_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/numusic/sfx_unk_api.h"
+#include "../../nu2api/numusic/sfx_unk_vars.h"
 
 // saga's tertype, 0x64 bytes.
 typedef struct tertype {
@@ -10203,8 +10205,6 @@ typedef struct TerrSndGroup8 {
   i32 pad4;
 } TerrSndGroup8;
 extern TerrSndInfo40 *g_soundInfo;
-extern TerrSndGroup8 g_groups[];
-extern i16 g_groupBuffer[];
 
 // FUNCTION: LEGOBATMAN 0x005796f0
 void TerrainForEachSoundId(i32 *list, void (*cb)(i32)) {
@@ -10225,9 +10225,9 @@ void TerrainForEachSoundId(i32 *list, void (*cb)(i32)) {
       cb(id);
       g = g_soundInfo[id].group;
       if (g != -1) {
-        n = g_groups[g].count;
+        n = ((TerrSndGroup8 *)&g_unk009e81c8)[g].count;
         for (i = 0; i < n; i++) {
-          cb(g_groupBuffer[g_groups[g].start + i]);
+          cb(g_groupBuffer[((TerrSndGroup8 *)&g_unk009e81c8)[g].start + i]);
         }
       }
     }
@@ -10251,8 +10251,8 @@ void TerrainForSoundId(i32 id, void (*cb)(i32)) {
   if (g == -1) {
     return;
   }
-  n = g_groups[g].count;
+  n = ((TerrSndGroup8 *)&g_unk009e81c8)[g].count;
   for (i = 0; i < n; i++) {
-    cb(g_groupBuffer[g_groups[g].start + i]);
+    cb(g_groupBuffer[((TerrSndGroup8 *)&g_unk009e81c8)[g].start + i]);
   }
 }

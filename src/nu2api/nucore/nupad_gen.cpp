@@ -4,6 +4,7 @@
 
 #include "nupad_gen_api.h"
 
+#include "../nu3d/unk_00734e80_vars.h"
 #include "../nufile/nufpar.h"
 #include "../nufile/nupsfile.h"
 #include "../numath/nufloat.h"
@@ -3813,8 +3814,6 @@ class InstSurfSlots {
 public:
   void Reset();
 };
-// GLOBAL: LEGOBATMAN 0x029e6380
-extern InstSurfSlots nuspecial_shadow_manager;
 
 // GLOBAL: LEGOBATMAN 0x0099f2a8
 static f32 g_configMsgTime = 6.0f;
@@ -3924,7 +3923,7 @@ f32 NuFrameEnd(void) {
   if (nu2api_paused == 0.0f)
     nuapi.unk4c += nuapi.frametime;
   NuScreenDump();
-  nuspecial_shadow_manager.Reset();
+  (*(InstSurfSlots *)&g_unk029e6380).Reset();
   return nuapi.frametime;
 }
 

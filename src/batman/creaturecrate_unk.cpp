@@ -4,6 +4,7 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -723,8 +724,6 @@ extern i16 g_unk009363fc;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x009c5a14
 extern f32 g_unk009c5a14;
 // GLOBAL: LEGOBATMAN 0x00ab08a0
@@ -841,7 +840,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         momentum.y = object->velocity.y * 0.5;
         momentum.z = object->velocity.z * 0.5;
       } else {
-        momentum = v000;
+        momentum = g_unk00ab056c.v000_2;
       }
       for (i = 0; i < 4; ++i) {
         if (debris[i] != -1) {

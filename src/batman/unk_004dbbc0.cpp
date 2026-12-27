@@ -1,8 +1,15 @@
 // batman/unk_004dbbc0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/apiobject_unk_vars.h"
+#include "../gameapi/arcade_unk_vars.h"
+#include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/terrain_unk_vars.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/nulgt_unk_vars.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
@@ -25,8 +32,10 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "pc/d3dCore.h"
 #include "pcsettings.h"
+#include "unk_00431950_vars.h"
 #include "unk_0051e910_api.h"
 #include "unk_005bd720_api.h"
+#include "unk_005bd720_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -154,7 +163,6 @@ f32 g_unk00943854 = 0.61f;
 f32 g_unk00943858 = 0.275f;
 extern i32 menu_flash;
 extern f32 g_unk00a95ff8;
-extern f32 FadeSysFade;
 extern char **TTab;
 extern "C" i32 PcInput_PortIsUC(i32 port);
 i32 GetMenuID();
@@ -194,7 +202,7 @@ void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0,
                            i32 back0, i32 alternate0, i32 selecting0,
                            i32 active1, i32 select1, f32 alpha1, i32 other1,
                            i32 back1, i32 alternate1, i32 selecting1) {
-  if (FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
     return;
   }
   const i32 last_device = PcInput_GetCtrlStringPlayer();
@@ -372,8 +380,6 @@ extern GAMESAVE_s *Game_;
 extern f32 minikittime;
 extern i32 Paused;
 extern i32 NetPaused;
-extern i32 SuperStory;
-extern i32 ChallengeMode;
 extern i32 screendump;
 extern i32 MiniCutCam;
 extern i32 CUTSTOPGAME;
@@ -384,7 +390,6 @@ extern i32 g_unk00ab0854;
 extern i32 g_unk00ab086c;
 struct GameObject_s;
 extern GameObject_s *Player[8];
-extern i32 GAMEDEMO;
 extern i32 FreePlay;
 extern i32 g_unk00ab090c;
 extern i32 g_unk00aca420;
@@ -419,7 +424,7 @@ void FUN_004dbe70(void) {
   if ((((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
     return;
   }
-  if (FadeSysFade == 0.0f && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
+  if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
       g_unk009cae58 == 0 &&
       !(((WorldView04de700 *)WORLD)->f130 != 0 &&
         (((WorldView04de700 *)WORLD)->f130->flags & 0x40) != 0 &&
@@ -447,7 +452,7 @@ void FUN_004dbe70(void) {
     if (DrawMiniKitTime > 0.0f) {
       DrawMiniKitTime -= FRAMETIME;
     }
-    if (FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+    if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
         (Paused != 0 || NetPaused != 0 || DrawMiniKitTime > 0.0f) &&
         screendump == 0) {
       target = 1.0f;
@@ -473,7 +478,7 @@ void FUN_004dbe70(void) {
       if (DrawRedBrickTime > 0.0f) {
         DrawRedBrickTime -= FRAMETIME;
       }
-      if (FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+      if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
           (Paused != 0 ||
            (NetPaused != 0 &&
             (g_unk00aca420 != 0 ||
@@ -493,7 +498,7 @@ void FUN_004dbe70(void) {
       if (DrawBuildUpTime > 0.0f) {
         DrawBuildUpTime -= FRAMETIME;
       }
-      if (FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+      if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
           (Paused != 0 || NetPaused != 0 || DrawBuildUpTime > 0.0f ||
            g_unk00ab0854 != 0) &&
           screendump == 0) {
@@ -555,7 +560,7 @@ void FUN_004dbe70(void) {
   if (DrawCoinTotalTime > 0.0f) {
     DrawCoinTotalTime -= FRAMETIME;
   }
-  if (FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+  if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
       (Paused != 0 || NetPaused != 0 || DrawCoinTotalTime > 0.0f) &&
       screendump == 0) {
     target = 1.0f;
@@ -648,7 +653,7 @@ void Text_MakeScore(u32 score, char *text);
 static i32 FUN_004dd750(i32 source, i32 hide_target) {
   char text[64];
   char auxiliary[64];
-  if (FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
     return 0;
   }
   if ((((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
@@ -787,8 +792,6 @@ extern f32 g_unk009606b0;
 extern f32 g_unk009606b4;
 // GLOBAL: LEGOBATMAN 0x00943874
 f32 g_unk00943874 = 0.85f;
-// GLOBAL: LEGOBATMAN 0x009c59fc
-extern u8 g_unk009c59fc;
 struct OPTIONSSAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ab0578
 extern OPTIONSSAVE_s *Game_OptionsSave;
@@ -879,7 +882,7 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
   }
   f32 spacing = g_unk009606b0 * scale;
   if (GetMenuID() == 4) {
-    if (g_unk009c59fc != 0) {
+    if (TempOptions.f_c != 0) {
       spacing *= g_unk00943874;
     }
   } else if (((PanelOptions_004ddc80 *)Game_OptionsSave) != 0 &&
@@ -1127,8 +1130,6 @@ extern u16 *g_txt_GEN_PCPRESSSTARTP2;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s JoinInTimer;
-// GLOBAL: LEGOBATMAN 0x00aca448
-extern i32 g_unk00aca448[2];
 // GLOBAL: LEGOBATMAN 0x0093f4f4
 extern ArcadeMode_004de8f0 g_unk0093f4f4[];
 // GLOBAL: LEGOBATMAN 0x0093f550
@@ -1187,7 +1188,7 @@ void FUN_004de8f0(i32 paused) {
   i32 player;
   char text[256];
   char auxiliary[128];
-  if (FadeSysFade != 0.0f ||
+  if (g_unk00a97d6c.FadeSysFade != 0.0f ||
       (((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
     return;
   }
@@ -1274,7 +1275,7 @@ void FUN_004de8f0(i32 paused) {
                     (u8)HudPausePromptGreen, HudPausePromptBlue, width, 1, NULL,
                     0, flash_alpha);
       }
-      if (paused == 0 && FadeSysFade == 0.0f && (object->b1fc & 0x80) != 0) {
+      if (paused == 0 && g_unk00a97d6c.FadeSysFade == 0.0f && (object->b1fc & 0x80) != 0) {
         u32 multiplier = Cheat_MultiplyScore(1);
         if (multiplier > 1) {
           NuSPrintf(text, "x%i", multiplier);
@@ -1316,7 +1317,7 @@ void FUN_004de8f0(i32 paused) {
 
         if ((arcade_flags & 2) != 0) {
           f32 scale;
-          NuSPrintf(text, "%i/%i", g_unk00aca448[player],
+          NuSPrintf(text, "%i/%i", g_unk00aca448.f_0[player],
                     g_unk0093f4f4[g_unk0093f550].target);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
@@ -1484,7 +1485,7 @@ static i32 FUN_004dfc30(PanelObjView_004dfc30 *obj,
                         PanelObjView_004dfc30 *other) {
   f32 alpha;
   if (obj != 0 && obj->b257 == 0 && (obj->b1fc & 0x80) == 0) {
-    if (FadeSysFade == 0.0f) {
+    if (g_unk00a97d6c.FadeSysFade == 0.0f) {
       alpha = g_unk009ccae0 != 0 ? 1.0f : statstime;
       if (other != 0) {
         FUN_0061f8f0(obj->type15b0, 0, -g_unk009606c4 * 0.5, g_unk009606c0,
@@ -1558,7 +1559,7 @@ void FUN_004dfe30(i16 *targets, char *defeated, f32 *values, i32 count,
   f32 offset;
   f32 x;
   f32 y;
-  if (FadeSysFade != 0.0f || count <= 0) {
+  if (g_unk00a97d6c.FadeSysFade != 0.0f || count <= 0) {
     return;
   }
   memset(row_counts, 0, sizeof(row_counts));
@@ -1600,7 +1601,7 @@ void FUN_004e05c0(i16 *targets, u8 *dimmed, f32 *values, i32 count) {
   f32 offset;
   f32 x;
   i32 i;
-  if (FadeSysFade != 0.0f || count <= 0) {
+  if (g_unk00a97d6c.FadeSysFade != 0.0f || count <= 0) {
     return;
   }
   size = g_unk009606c4 * g_unk00943878;
@@ -1652,7 +1653,7 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset,
     }
     return;
   }
-  if (FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
     return;
   }
   icon_scale = g_unk009606c4 * g_unk00943878;
@@ -1728,7 +1729,7 @@ void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count,
   f32 x;
   f32 step;
   f32 icon_scale;
-  if (FadeSysFade == 0.0f && count > 0) {
+  if (g_unk00a97d6c.FadeSysFade == 0.0f && count > 0) {
     if (special != 0 && NuSpecialExistsFn((nuhspecial_s *)special) != 0) {
       has_special = 1;
     }
@@ -1781,7 +1782,7 @@ void FUN_004e0af0(i32 value, i32 flag, i32 reset) {
     g_unk00943890 = 2.0f;
   }
   g_unk00943890 = SeekLinearF(g_unk00943890, 1.0f, FRAMETIME + FRAMETIME);
-  if (FadeSysFade == 0.0f) {
+  if (g_unk00a97d6c.FadeSysFade == 0.0f) {
     if (g_unk00943894 < 1.0f) {
       g_unk00943894 = g_unk00943894 + (FRAMETIME + FRAMETIME);
       if (g_unk00943894 > 1.0f) {
@@ -1836,13 +1837,11 @@ struct Unk4e2520Disp {
   virtual void v9();
   virtual void v10(i32 a);
 };
-extern FadeSystem g_unk00a97d6c;
 class GameThingManager;
 extern GameThingManager *g_sfxThingManager;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern i32 g_unk029dcd40;
-extern i32 NuPrimCoordSystemStack[];
 extern f32 FRAMETIME;
 extern f32 g_unk009cadec;
 struct numtl_s;
@@ -1915,8 +1914,6 @@ struct Unk004e0d90CharData { // size 0x48
   char pad10[0x38];
 };
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a97d30
@@ -1925,10 +1922,6 @@ extern i32 screendump; // screendump
 extern i32 g_unk00ab0888; // save_paused
 // GLOBAL: LEGOBATMAN 0x009cac30
 extern i32 g_unk009cac30;
-// GLOBAL: LEGOBATMAN 0x00ab39dc
-extern volatile i32 g_unk00ab39dc; // waiting_for_level
-// GLOBAL: LEGOBATMAN 0x00ab39d4
-extern f32 g_unk00ab39d4;
 // GLOBAL: LEGOBATMAN 0x00acafd0
 extern i32 g_unk00acafd0;
 // GLOBAL: LEGOBATMAN 0x00940f40
@@ -1974,14 +1967,8 @@ extern MISSIONSYS_s *MissionSys;
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
-// GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
 struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009cae2c
 extern i32 g_unk009cae2c; // ShowPlayerCoordinate
 // GLOBAL: LEGOBATMAN 0x009cabf4
@@ -2030,7 +2017,7 @@ void DrawMenu(i32 paused);
 // from saga-pc legogame/panel.cpp
 // FUNCTION: LEGOBATMAN 0x004e0d90
 void DrawPanel(void) {
-  nuvec_s coordinate_positions[8] = {v000, v000};
+  nuvec_s coordinate_positions[8] = {g_unk00ab056c.v000_2, g_unk00ab056c.v000_2};
   char text[512];
   char bonus_score[128];
   char first_text[256];
@@ -2056,9 +2043,9 @@ void DrawPanel(void) {
   if (g_unk009cac30 != 0 && paused == 0 && (LEVEL->flags & 2) != 0) {
     return;
   }
-  const i32 loading_level = g_unk00ab39dc;
+  const i32 loading_level = g_unk00ab39d0.f_c;
   if (loading_level != -1) {
-    LevelStreaming_DrawDebugText(loading_level, g_unk00ab39d4);
+    LevelStreaming_DrawDebugText(loading_level, g_unk00ab39d0.f_4);
     if (g_unk00acafd0 != 0) {
       goto draw_menu;
     }
@@ -2148,7 +2135,7 @@ void DrawPanel(void) {
             Text3DEx(text, 0.0f, g_unk0094385c + g_unk00943860, 1.0f, scale,
                      scale, scale, 0, 255, 255, 255, 48);
           }
-          if (FadeSysFade == 0.0f && (LEVEL->flags & 2) != 0) {
+          if (g_unk00a97d6c.FadeSysFade == 0.0f && (LEVEL->flags & 2) != 0) {
             y = -((STATSPOSY - g_unk0094380c) *
                       NuSinApprox((i32)(statstime * 16384.0)) +
                   g_unk0094380c);
@@ -2371,10 +2358,10 @@ void FUN_004e2520(void) {
   NuRndrClear(0xe00, 0xff000000, 1.0f);
   DrawPauseFade();
   DrawPanel();
-  g_unk00a97d6c.Update();
+  (*(FadeSystem *)&g_unk00a97d6c).Update();
   ((Unk4e2520Disp *)g_sfxThingManager)->v10(0);
   NuRndrEndScene();
-  g_unk00a97d6c.Draw();
+  (*(FadeSystem *)&g_unk00a97d6c).Draw();
   if (((WorldView04de700 *)WORLD) != 0 &&
       (void *)((WorldView04de700 *)WORLD)->f12c == ((void *)TITLES_LDATA)) {
     i32 colour = (i32)((1.0f - g_unk009cadec) * 255.0);

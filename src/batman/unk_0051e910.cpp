@@ -23,6 +23,7 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "pc/d3dCore.h"
 #include "pcsettings.h"
+#include "unk_0051e910_vars.h"
 
 // The C++ overload <wchar.h> defines inline.
 // SYNTHETIC: LEGOBATMAN 0x0051c690 wcsstr
@@ -924,7 +925,8 @@ i32 CD3DInput::SetMouseExclusive(i32 value) {
 // GLOBAL: LEGOBATMAN 0x009cff58
 u8 nu_keyboard_device_flags;
 i8 PcMouseSampleIndex;
-extern DIMOUSESTATE2 PcMouseSamples[2];
+// GLOBAL: LEGOBATMAN 0x009cfb24
+Unk_009cfb24_s g_unk009cfb24;
 
 // FUNCTION: LEGOBATMAN 0x0051e9c0
 void CD3DInput::SetMouseEnabled(bool enabled) { mouse_enabled = enabled; }
@@ -942,8 +944,8 @@ DIMOUSESTATE2 *CD3DInput::ReadMouse() {
     return 0;
   }
   PcMouseSampleIndex ^= 1;
-  mouse->GetDeviceState(20, &PcMouseSamples[PcMouseSampleIndex]);
-  return &PcMouseSamples[PcMouseSampleIndex];
+  mouse->GetDeviceState(20, &((DIMOUSESTATE2 *)&g_unk009cfb24)[PcMouseSampleIndex]);
+  return &((DIMOUSESTATE2 *)&g_unk009cfb24)[PcMouseSampleIndex];
 }
 
 // FUNCTION: LEGOBATMAN 0x0051ea60
@@ -1493,14 +1495,14 @@ extern "C" void PcInputSuppressKeyOne(u8 key) {
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051f260
 extern "C" DIMOUSESTATE2 *PcMouseCurrentSample(void) {
-  return &PcMouseSamples[PcMouseSampleIndex];
+  return &((DIMOUSESTATE2 *)&g_unk009cfb24)[PcMouseSampleIndex];
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/PCInput.cpp
 // FUNCTION: LEGOBATMAN 0x0051f280
 extern "C" DIMOUSESTATE2 *PcMousePreviousSample(void) {
-  return &PcMouseSamples[PcMouseSampleIndex ^ 1];
+  return &((DIMOUSESTATE2 *)&g_unk009cfb24)[PcMouseSampleIndex ^ 1];
 }
 
 // from saga-pc nu2api/PCInput.cpp

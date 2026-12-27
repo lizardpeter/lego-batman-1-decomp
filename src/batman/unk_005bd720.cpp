@@ -5,6 +5,7 @@
 
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/terrain_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nufloat.h"
@@ -14,6 +15,7 @@
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
 #include "interactivedisplaymanager.h"
+#include "unk_005bd720_vars.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
@@ -212,7 +214,7 @@ void RestoreOptions() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
+i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00960304
 extern i32 SuperStoryEpisode;
 // GLOBAL: LEGOBATMAN 0x00a96030
@@ -239,7 +241,7 @@ typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
 
 // GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
+i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 
@@ -254,8 +256,6 @@ i32 InStory() {
 
 // GLOBAL: LEGOBATMAN 0x00ad31bc
 i32 g_unk00ad31bc;
-// GLOBAL: LEGOBATMAN 0x00ab39e8
-extern WORLDINFO_s WorldInfo[];
 // GLOBAL: LEGOBATMAN 0x00a958b4
 nugscn_s *g_unk00a958b4;
 // GLOBAL: LEGOBATMAN 0x00a958cc
@@ -273,10 +273,10 @@ void BackDrop_Dump();
 // FUNCTION: LEGOBATMAN 0x005bdd10
 i32 Game_Exit(i32 last_area) {
   if (g_unk00ad31bc != 0) {
-    if (WorldInfo[0].i114 != 0)
-      WorldInfo_Dump(&WorldInfo[0]);
-    if (WorldInfo[1].i114 != 0)
-      WorldInfo_Dump(&WorldInfo[1]);
+    if (((WORLDINFO_s *)&g_unk00ab39e8)[0].i114 != 0)
+      WorldInfo_Dump(&((WORLDINFO_s *)&g_unk00ab39e8)[0]);
+    if (((WORLDINFO_s *)&g_unk00ab39e8)[1].i114 != 0)
+      WorldInfo_Dump(&((WORLDINFO_s *)&g_unk00ab39e8)[1]);
     DumpAreaData(1, last_area);
     if (g_unk00a958b4 != NULL)
       NuGScnRemove((Unk007325c0Obj *)g_unk00a958b4);
@@ -295,7 +295,7 @@ i32 Game_Exit(i32 last_area) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
+i32 GAMEDEMO;
 // GLOBAL: LEGOBATMAN 0x00aca594
 extern AREASAVE_s *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00aca430

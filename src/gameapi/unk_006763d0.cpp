@@ -40,6 +40,7 @@
 #include "unk_005cf5c0_api.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 #pragma intrinsic(memcpy)
 
 extern f32 FRAMETIME;
@@ -455,8 +456,6 @@ Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);
 extern GAMECAMERA_s *GameCam;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 struct AIANTINODE;
 f32 NuVecMagXZ(nuvec_s *v0);
 
@@ -540,7 +539,7 @@ struct Unk676fc0Part {
 // the pad, then slides the picked piece / plays the solve animation.
 // FUNCTION: LEGOBATMAN 0x00676a00
 static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
-  nuvec_s delta = v000;
+  nuvec_s delta = g_unk00ab056c.v000_2;
   i32 left, right, up, down;
   if (obj != NULL && part != NULL) {
     if (part->b0) {
@@ -741,7 +740,7 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
 // FUNCTION: LEGOBATMAN 0x00676fc0
 void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
   char *obj = (char *)obj_;
-  nuvec_s vec = v000;
+  nuvec_s vec = g_unk00ab056c.v000_2;
   WORLDINFO_s *world;
   u32 a;
   u32 b;
@@ -931,12 +930,12 @@ void SetLevelLights(void *set, f32 scale);
 // FUNCTION: LEGOBATMAN 0x006774c0
 void Puzzles_Draw(void *world_ptr, void *unused, f32 dt) {
   WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  nuvec_s min = v000;
-  nuvec_s max = v000;
-  nuvec_s pos = v000;
-  nuvec_s piece_pos = v000;
-  nuvec_s dest_pos = v000;
-  nuvec_s offset = v000;
+  nuvec_s min = g_unk00ab056c.v000_2;
+  nuvec_s max = g_unk00ab056c.v000_2;
+  nuvec_s pos = g_unk00ab056c.v000_2;
+  nuvec_s piece_pos = g_unk00ab056c.v000_2;
+  nuvec_s dest_pos = g_unk00ab056c.v000_2;
+  nuvec_s offset = g_unk00ab056c.v000_2;
   nuvec_s scale = v001;
   PuzzleSys *sys = (PuzzleSys *)world->puzzle_sys;
   PuzzleItem *item = sys->items;
@@ -962,7 +961,7 @@ void Puzzles_Draw(void *world_ptr, void *unused, f32 dt) {
       NuSpecialGetBounds(sys->pieces, &min, &max);
       width = max.x - min.x;
       height = max.y - min.y;
-      pos = v000;
+      pos = g_unk00ab056c.v000_2;
       left = 0.0f - width;
       pos.y += height;
       size = width * 6.56168f;
@@ -1143,7 +1142,7 @@ void Puzzles_Draw(void *world_ptr, void *unused, f32 dt) {
         }
         SetLevelLights(world->rtl_set, 1.0f);
         if (item->active) {
-          pos = v000;
+          pos = g_unk00ab056c.v000_2;
           pos.x -= width;
           pos.y += height;
           pos.x += item->column * width;
@@ -1346,7 +1345,7 @@ void Puzzles_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 // FUNCTION: LEGOBATMAN 0x006784c0
 i32 Puzzles_Load(void *world_ptr, void *unused) {
   WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  nuvec_s offset = v000;
+  nuvec_s offset = g_unk00ab056c.v000_2;
   PUZZLE *puzzle;
   i32 version;
   i32 count;
@@ -1374,7 +1373,7 @@ i32 Puzzles_Load(void *world_ptr, void *unused) {
     if (version >= 4) {
       EdFileReadNuVec(&puzzle->v34);
     } else {
-      offset = v000;
+      offset = g_unk00ab056c.v000_2;
       offset.z = 0.35f;
       NuVecRotateY(&offset, &offset, puzzle->s5c + 0x8000);
       NuVecAdd(&puzzle->v34, &offset, &puzzle->pos);

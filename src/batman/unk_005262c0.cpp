@@ -7,6 +7,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "pc/windows_vars.h"
 #include "windowoptions_unk.h"
 #include <float.h>
 #include <stddef.h>
@@ -90,13 +91,12 @@ i32 Unk_00526380_s::IsOne() const { return value == 1; }
 
 typedef i32(__cdecl *PcWindowCallback)(void *hwnd, u32 msg, u32 wparam,
                                        u32 lparam, i32 *handled);
-extern PcWindowCallback g_pcWindowCallbacks[];
 extern i32 g_pcWindowCallbackCount;
 
 // from saga-pc nu2api/pc_window.cpp
 // FUNCTION: LEGOBATMAN 0x00526390
 extern "C" void RegisterWindowCallback(PcWindowCallback callback) {
-  g_pcWindowCallbacks[g_pcWindowCallbackCount++] = callback;
+  ((PcWindowCallback *)&g_unk009d10e8)[g_pcWindowCallbackCount++] = callback;
 }
 
 // from saga-pc nu2api/pc_window.cpp

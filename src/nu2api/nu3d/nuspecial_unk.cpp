@@ -26,6 +26,7 @@
 #include "numainfilter_gen_unk_api.h"
 #include "pc/NuMovieGrab_PC_api.h"
 #include "unk_006f3b70_api.h"
+#include "unk_00734e80_vars.h"
 
 extern int special_debug;
 
@@ -866,8 +867,6 @@ struct nulight_s {
   int shadow_active; // 0x12e0
 };
 
-// GLOBAL: LEGOBATMAN 0x029e6380
-extern InstSurfSlots nuspecial_shadow_manager;
 
 // GLOBAL: LEGOBATMAN 0x029e6514
 extern int nuspecial_nshadowlights;
@@ -888,7 +887,7 @@ void NuSpecialAddShadowLight(nulight_s *light) {
     light->shadow_active = 1;
     nuspecial_shadowlights[nuspecial_nshadowlights++] = light;
     nuspecial_shadowLightHaveClipOverrides = 0;
-    nuspecial_shadow_manager.AddLight((InstSurfSlot *)light);
+    (*(InstSurfSlots *)&g_unk029e6380).AddLight((InstSurfSlot *)light);
   }
 }
 
@@ -1047,15 +1046,11 @@ void NuSplineGetRandomPoint(nugspline_s *spline, nuvec_s *point) {
   NuVecLerp(point, start, end, (f32)((rand() & 0x7fff) * (1.0 / 32768.0)));
 }
 
-extern i32 NuQFntModeStack[16];
 
-extern i32 NuQFntModeStackIndex;
 
-// GLOBAL: LEGOBATMAN 0x029f3f38
-extern i32 g_unk029f3f38;
 
 // FUNCTION: LEGOBATMAN 0x007101c0
-void Unk_007101c0(i32 value) { g_unk029f3f38 = value; }
+void Unk_007101c0(i32 value) { (*(i32 *)&NuQFntMode) = value; }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x007101d0
@@ -1075,7 +1070,7 @@ extern "C" void NuQFntPopPrintMode(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00710230
-i32 Unk_00710230(void) { return g_unk029f3f38; }
+i32 Unk_00710230(void) { return (*(i32 *)&NuQFntMode); }
 
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 
@@ -1323,7 +1318,7 @@ extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str) {
     case '7':
     case '8':
     case '9':
-      if ((g_unk029f3f38 & 1) != 0) {
+      if (((*(i32 *)&NuQFntMode) & 1) != 0) {
         width = vufnt->glyphs[NuQFntEncodeUnicodeChar(vufnt, '0')].width;
       } else {
         width = vufnt->glyphs[c].width;
@@ -1394,7 +1389,7 @@ f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str) {
     case 0x37:
     case 0x38:
     case 0x39:
-      if ((g_unk029f3f38 & 1) != 0) {
+      if (((*(i32 *)&NuQFntMode) & 1) != 0) {
         idx = NuQFntEncodeUnicodeChar(vufnt, '0');
         w = vufnt->glyphs[idx].width;
       } else {

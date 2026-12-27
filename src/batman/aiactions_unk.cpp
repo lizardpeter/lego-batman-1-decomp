@@ -3,6 +3,7 @@
 
 #include "../gameapi/ai/ai_types.h"
 #include "../gameapi/ai/aisys_unk.h"
+#include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
 #include "../gameapi/gizmo_unk.h"
@@ -10,6 +11,7 @@
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/ledge.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -134,8 +136,6 @@ struct APICHARSYS_s {
   APICHARDATA_s *char_data; // 0x20
 };
 
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 // GLOBAL: LEGOBATMAN 0x00ab0818
 u32 LEGO_AIPATHCNX_FORGOODIES;
 // GLOBAL: LEGOBATMAN 0x00ab081c
@@ -541,7 +541,6 @@ i32 StartBigJump(GameObject_s *obj, nuvec_s *dest, i32 mode, f32 height_scale,
 
 // GLOBAL: LEGOBATMAN 0x00ab3790
 extern nuvec_s plr_lastpos;
-extern nuvec_s v000;
 
 void InitSurfaceInfo(GameObject_s *obj);
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -620,7 +619,7 @@ i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         ((APIOBJECT_s *)obj)->respawn_position = obj->position;
         ((APIOBJECT_s *)obj)->last_safe_position = obj->position;
         obj->saved_position = obj->position;
-        obj->velocity = v000;
+        obj->velocity = g_unk00ab056c.v000_2;
         InitSurfaceInfo(obj);
         if (check_terrain)
           SetObjOnSurface((GameObject_s *)obj, 0);
@@ -865,7 +864,7 @@ i32 Action_SnapToPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   ((APIOBJECT_s *)obj)->respawn_position = obj->position;
   ((APIOBJECT_s *)obj)->last_safe_position = obj->position;
   obj->saved_position = obj->position;
-  obj->velocity = v000;
+  obj->velocity = g_unk00ab056c.v000_2;
   InitSurfaceInfo(obj);
   if (check_terrain)
     SetObjOnSurface((GameObject_s *)obj, 0);
@@ -1017,7 +1016,7 @@ i32 Action_SnapToSockPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         ((APIOBJECT_s *)object)->respawn_position = object->position;
         ((APIOBJECT_s *)object)->last_safe_position = object->position;
         object->saved_position = object->position;
-        object->velocity = v000;
+        object->velocity = g_unk00ab056c.v000_2;
         InitSurfaceInfo(object);
         SetObjOnSurface((GameObject_s *)object, 0);
       }
@@ -2172,7 +2171,7 @@ i32 Action_CreateRailCreature(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       i++;
     } while (i < argc);
     if (driver != -1 && NuSpecialExistsFn(&special)) {
-      GameObject_s *obj = AddDynamicCreature(driver, &v000, 0, name, NULL, NULL,
+      GameObject_s *obj = AddDynamicCreature(driver, &g_unk00ab056c.v000_2, 0, name, NULL, NULL,
                                              0, NULL, NULL, 0, set, NULL);
       i32 idx = RailSys_CreateRailCreature(
           (RailSys00632230 *)*(void **)((u8 *)world + 0x528c), (char *)obj,
@@ -7147,7 +7146,7 @@ i32 Action_SnapToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   ((APIOBJECT_s *)obj)->respawn_position = obj->position;
   ((APIOBJECT_s *)obj)->last_safe_position = obj->position;
   obj->saved_position = obj->position;
-  obj->velocity = v000;
+  obj->velocity = g_unk00ab056c.v000_2;
   InitSurfaceInfo(obj);
   if (check_terrain)
     SetObjOnSurface((GameObject_s *)obj, 0);
@@ -7878,7 +7877,7 @@ extern i16 g_unk00961b0c;
 // FUNCTION: LEGOBATMAN 0x00471d90
 i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                 char **args, int argc, int flags, f32 time) {
-  nuvec_s pos = v000;
+  nuvec_s pos = g_unk00ab056c.v000_2;
   i32 have_pos = 0;
   GIZMOBLOWUP_s *blowup = 0;
   f32 best;
@@ -9728,7 +9727,7 @@ i32 Action_ZipDown(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       obj->respawn_position = obj->position;
       obj->last_safe_position = obj->position;
       *(nuvec_s *)((u8 *)obj + 0x1608) = obj->position;
-      obj->velocity = v000;
+      obj->velocity = g_unk00ab056c.v000_2;
       if (!(fall_chance > 0.0f) || !(NuRandFloat() < fall_chance)) {
         *(nuvec_s *)((u8 *)obj + 0x94c) = obj->position;
         *(f32 *)((u8 *)obj + 0x950) += 0.5;

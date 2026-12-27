@@ -12,6 +12,7 @@
 // needs windows.h first
 #include "../nu2api/numath/nuinline_unk.h"
 #include "batman_types.h"
+#include "nuwin32_unk_vars.h"
 #include "windowoptions_unk.h"
 #include <shellapi.h>
 
@@ -76,9 +77,10 @@ struct Unk_00525e80_s {
 void Unk_00525e80_s::Set(u8 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x00525e90
-extern char PcFrameStats[0x48];
+// GLOBAL: LEGOBATMAN 0x009d1054
+PcFrameStats_vars PcFrameStats;
 extern "C" void PcFrameStatsReset(void) {
-  memset(&PcFrameStats, 0, sizeof(PcFrameStats));
+  memset(&PcFrameStats.f_0, 0, sizeof(PcFrameStats.f_0));
 }
 
 // GLOBAL: LEGOBATMAN 0x009d10d0
@@ -565,16 +567,15 @@ extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
 extern "C" i32 PCDeviceShowCursor(i32 show);
 extern i32 g_unk0094d3a0;
 struct HICON__;
-extern HICON__ *g_unk009d1170;
+// GLOBAL: LEGOBATMAN 0x009d1154
+g_pcWindowClass_vars g_pcWindowClass;
 i32 g_unk009d1370;
 extern i32(__stdcall *g_unk02a17ba4)(i32);
 extern i32(__stdcall *g_unk02a17bb4)(void *);
 
-// GLOBAL: LEGOBATMAN 0x009d1154
-extern u8 g_pcWindowClass[];
 
 // FUNCTION: LEGOBATMAN 0x00527b90
-u8 *Unk_00527b90(void) { return g_pcWindowClass; }
+u8 *Unk_00527b90(void) { return g_pcWindowClass.f_0; }
 
 // FUNCTION: LEGOBATMAN 0x00527ba0
 void Unk_00527ba0(i32 value) { g_unk009d1370 = value; }
@@ -595,7 +596,7 @@ void Unk_00527bb0(i32 value) { g_unk009d1330 = value; }
 void NuPCShowWinCursor(i32 show) {
   g_unk009d1370 = show;
   if (show == 1) {
-    g_unk02a17bb4(((void *)g_unk009d1170));
+    g_unk02a17bb4(((void *)g_pcWindowClass.f_1c));
     if (g_unk0094d3a0 != 0) {
       PCDeviceShowCursor(1);
       return;

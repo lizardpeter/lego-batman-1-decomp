@@ -19,6 +19,7 @@
 #include "playeritems_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_00639330_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x0065c4a0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -326,7 +327,6 @@ struct Unk005c2250TerLayer;
 extern Unk005c2250TerLayer g_unk0096274c[];
 struct Unk005c2250TerLayer;
 #include "../nu2api/numath/nuvec.h"
-extern nuvec_s v000;
 extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
 
 // FUNCTION: LEGOBATMAN 0x0065cad0
@@ -338,7 +338,7 @@ i32 FUN_0065cad0(char *obj) {
       if (*(signed char *)(obj + 0x24f) < 0x11 &&
           (((u8 *)&g_unk0096274c)[*(signed char *)(obj + 0x24f) * 28] & 8) !=
               0) {
-        v = v000;
+        v = g_unk00ab056c.v000_2;
         if (g_unk00967808 != 0 && g_unk00967808(obj, &v) != 0) {
           u16 a = (u16)NuAtan2D(v.x, v.z);
           f32 d = NuFsqrt(v.x * v.x + v.z * v.z);

@@ -14,6 +14,7 @@
 
 #include "../numem_unk_api.h"
 #include "../nupad_gen_api.h"
+#include "nufile_pc_vars.h"
 
 // --- NuSysDir ---------------------------------------------------------------
 
@@ -48,7 +49,7 @@ i32 nusysdir_count;
 // GLOBAL: LEGOBATMAN 0x00b058e0
 char *nusysdir_names[16];
 // GLOBAL: LEGOBATMAN 0x00b03970
-HANDLE nusysdir_handles[16];
+Unk_00b03970_s g_unk00b03970;
 // GLOBAL: LEGOBATMAN 0x00b03c70
 WIN32_FIND_DATAA nusysdir_finddata[16];
 
@@ -71,9 +72,9 @@ i32 NuSysDirOpen(char *path) {
   nusysdir_names[i] = (char *)NuMemAllocFn(strlen(buf) + 4, __FILE__, 0x22a);
   strcpy(nusysdir_names[i], buf);
   nusysdir_count++;
-  nusysdir_handles[i] =
+  ((HANDLE *)&g_unk00b03970)[i] =
       FindFirstFileA(nusysdir_names[i], &nusysdir_finddata[i]);
-  if (nusysdir_handles[i] == INVALID_HANDLE_VALUE) {
+  if (((HANDLE *)&g_unk00b03970)[i] == INVALID_HANDLE_VALUE) {
     NuMemFreeFn(nusysdir_names[i], __FILE__, 0x232);
     nusysdir_count--;
     nusysdir_names[i - 1] = NULL; // sic (Mac too)
@@ -86,7 +87,7 @@ i32 NuSysDirOpen(char *path) {
 i32 NuSysDirClose(i32 dir) {
   NuMemFreeFn(nusysdir_names[dir], __FILE__, 0x23e);
   nusysdir_names[dir - 1] = NULL; // sic
-  FindClose(nusysdir_handles[dir]);
+  FindClose(((HANDLE *)&g_unk00b03970)[dir]);
   nusysdir_count--;
   return 0;
 }
@@ -134,7 +135,7 @@ i32 NuSysDirRead(i32 dir, NUSYSDIRENTRY_s *entry) {
   entry->accessed.zero = 0;
   if (data->dwFileAttributes == 0xffffffff)
     return 0;
-  if (FindNextFileA(nusysdir_handles[dir], data) != 1)
+  if (FindNextFileA(((HANDLE *)&g_unk00b03970)[dir], data) != 1)
     data->dwFileAttributes = 0xffffffff;
   return strlen(entry->name);
 }
@@ -300,8 +301,6 @@ i32 NuFileDelete(char *path) { return DeleteFileA(path); }
 // GLOBAL: LEGOBATMAN 0x00b058dc
 volatile i32 g_nuCritSecCount;
 // volatile like the count: other threads change LockCount between two reads.
-// GLOBAL: LEGOBATMAN 0x00b039a0
-volatile CRITICAL_SECTION g_nuCritSecs[13];
 // LockCount of a freshly initialised section.
 // GLOBAL: LEGOBATMAN 0x0099f774
 extern LONG g_nuCritSecUnlocked;
@@ -311,8 +310,8 @@ i32 NuThreadCreateCriticalSection(void) {
   if (g_nuCritSecCount <= 12) {
     g_nuCritSecCount++;
     InitializeCriticalSection(
-        (CRITICAL_SECTION *)&g_nuCritSecs[g_nuCritSecCount]);
-    g_nuCritSecUnlocked = g_nuCritSecs[g_nuCritSecCount].LockCount;
+        (CRITICAL_SECTION *)&((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[g_nuCritSecCount]);
+    g_nuCritSecUnlocked = ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[g_nuCritSecCount].LockCount;
     return g_nuCritSecCount;
   }
   return 0;
@@ -324,19 +323,19 @@ void NuThreadDestroyCriticalSection(i32 cs) {}
 // FUNCTION: LEGOBATMAN 0x006e39b0
 void NuThreadCriticalSectionBegin(i32 cs) {
   if (cs >= 1 && cs <= 12)
-    EnterCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[cs]);
+    EnterCriticalSection((CRITICAL_SECTION *)&((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e39d0
 void NuThreadCriticalSectionEnd(i32 cs) {
   if (cs >= 1 && cs <= 12)
-    LeaveCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[cs]);
+    LeaveCriticalSection((CRITICAL_SECTION *)&((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e39f0
 bool NuIsCriticalSectionLocked(i32 cs) {
   if (cs >= 1 && cs <= 12) {
-    return g_nuCritSecs[cs].LockCount != g_nuCritSecUnlocked;
+    return ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs].LockCount != g_nuCritSecUnlocked;
   }
   return true;
 }

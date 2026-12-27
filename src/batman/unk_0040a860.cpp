@@ -6,6 +6,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -743,7 +744,6 @@ struct Unk0040c920Obj {
   u32 v[3];
 };
 
-extern u32 v000[3];
 
 struct WORLDINFO_s;
 struct Unk40c450Obj {
@@ -901,9 +901,9 @@ static void FUN_0040c920(Unk0040c920Obj *obj) {
   Unk0040c390((Unk0040c390Obj *)obj, tmp);
   NuCameraTransformScreenClip((nuvec_s *)obj->screen, (nuvec_s *)tmp, 1, 0);
   obj->screen[2] = 1.0f;
-  obj->v[0] = v000[0];
-  obj->v[1] = v000[1];
-  obj->v[2] = v000[2];
+  obj->v[0] = g_unk00ab056c.v000[0];
+  obj->v[1] = g_unk00ab056c.v000[1];
+  obj->v[2] = g_unk00ab056c.v000[2];
 }
 
 struct Unk0040c990Obj {

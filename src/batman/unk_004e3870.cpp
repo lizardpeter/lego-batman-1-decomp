@@ -3,6 +3,8 @@
 
 #include "unk_004e3870_api.h"
 
+#include "../gameapi/apiobject_unk_vars.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
@@ -32,6 +34,7 @@ struct LEVEL_SFX_PULSE;
 
 #include "../gameapi/anim_unk.h"
 #include "leveldata_unk.h"
+#include "move_unk_vars.h"
 
 struct AREADATA_s {
   u8 pad00[0x7c];
@@ -215,8 +218,6 @@ extern LEVELDATA_s *STATUS_LDATA; // the status level
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8c0
 extern LEVELDATA_s *CREDITS_LDATA;
-// GLOBAL: LEGOBATMAN 0x009ca8d8
-extern AREADATA_s *g_unk009ca8d8;
 // GLOBAL: LEGOBATMAN 0x009ca7c4
 extern LEVELDATA_s *g_unk009ca7c4;
 // GLOBAL: LEGOBATMAN 0x009ca7cc
@@ -227,10 +228,6 @@ extern LEVELDATA_s *g_unk009ca838;
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009363f4
 extern i16 g_unk009363f4;
 // GLOBAL: LEGOBATMAN 0x00936408

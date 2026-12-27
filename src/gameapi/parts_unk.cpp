@@ -2,7 +2,9 @@
 
 #include "parts_unk_api.h"
 
+#include "../batman/game_deb_unk_vars.h"
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/numusic/sfx_unk_vars.h"
 #include "gamelib/terrain_init.h"
 #include <stddef.h>
 
@@ -28,6 +30,7 @@
 #include "edtools/edfile_unk_api.h"
 #include "edtools/edtoolsall_plain_unk_api.h"
 #include "gamelib/terrain_api.h"
+#include "parts_unk_vars.h"
 #include "sfx_unk_api.h"
 
 void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position,
@@ -37,6 +40,7 @@ void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position,
 #include "../nu2api/numath/numtx.h"
 
 #include "../nu2api/numusic/debris_types.h"
+#include "sfx_unk_vars.h"
 
 // TCS layout, from saga-pc legoapi/legoapi_types.h
 typedef struct edpp_particle_s { // size 0x58
@@ -82,9 +86,12 @@ debris_key_s *debkeydata;
 
 void AddDebrisEffect(i32 *, i32, f32, f32, f32);
 
-extern EDPP_PARTICLE edpp_ptls[512];
 
 #include <string.h>
+// GLOBAL: LEGOBATMAN 0x00a28cb0
+i32 maxdebkeys;
+// GLOBAL: LEGOBATMAN 0x00a0fa1c
+Unk_00a0fa1c_s g_unk00a0fa1c;
 
 // GLOBAL: LEGOBATMAN 0x00a2953c
 i32 edgra_clumps_used;
@@ -247,7 +254,7 @@ void FUN_0057dd70(i32 handle, f32 duration) {
 // FUNCTION: LEGOBATMAN 0x0057dfd0
 void DebrisShift(NUMTX *transform) {
   i32 i;
-  for (i = 0; i < g_unk00a28cb0; ++i) {
+  for (i = 0; i < maxdebkeys; ++i) {
     DsKey *key = &((DsKey *)debkeydata)[i];
     i32 slot;
     i32 found;
@@ -350,7 +357,6 @@ struct nusoundinfo_s;
 extern nusoundinfo_s *g_soundInfo;
 // GLOBAL: LEGOBATMAN 0x009e9468
 
-extern u16 SfxBits[];
 
 // Stand-in for 0x00558580 (lives in nu2api/gamelib/crc_unk.cpp): keeps the
 // caller's x87 stack live across the call.
@@ -712,7 +718,6 @@ i32 debris_detail_level = 4;
 i32 debrisseed = 0x5c0999;
 struct nusoundinfo_s;
 extern nusoundinfo_s *g_soundInfo;
-extern u16 SfxBits[];
 void DebrisProcessSpheres(DEBRISPARTICLE *particle, f32 time,
                           DEBRIS_INFO *effect, DEBRISKEY *key, i32 finite);
 
@@ -1415,7 +1420,6 @@ float edanimPlayerAnimDistance(i32 parameter_index);
 void edanimParticleDestroy(i32 parameter_index, i32 particle_index);
 void edanimSoundDestroy(i32 parameter_index, i32 sound_index);
 extern numtx_s numtx_identity;
-extern nuvec_s nuvec_zero;
 // GLOBAL: LEGOBATMAN 0x009eaeac
 extern i32 edanim_sound_mode;
 // GLOBAL: LEGOBATMAN 0x00a29588
@@ -2162,7 +2166,7 @@ static void UpdateTotalPtls(DEBRIS_INFO *effect) {
   effect->max_particles =
       (i16)(effect->max_particles * (i16)(effect->trail_count + 1));
   for (i32 i = 0; i < 512; ++i) {
-    i32 id = edpp_ptls[i].instance_id;
+    i32 id = ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id;
     if (id != -1 && id != 99999) {
       if (((DEBRIS_INFO **)((
               DebEffectView **)debtab))[debkeydata[id].effect_index] ==
@@ -2179,7 +2183,8 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 void FileLoadSingleEffectType(DEBRIS_INFO *destination, i32 version,
                               i8 category);
 extern "C" i32 edpp_page_used[8];
-extern i32 edpp_instances_used;
+// GLOBAL: LEGOBATMAN 0x00a29550
+i32 g_unk00a29550;
 i32 debinf_count;
 // GLOBAL: LEGOBATMAN 0x00a2954c
 i32 EdppUseMemcard;
@@ -2272,113 +2277,113 @@ extern "C" i32 edppLoadPage(char *path, i8 flag, struct NUGSCN_s *scene) {
       if (original_flag == 1 || original_flag == 2) {
         i32 index;
         i32 instances = EdFileReadInt();
-        if (instances + edpp_instances_used > 512) {
-          instances = 512 - edpp_instances_used;
+        if (instances + g_unk00a29550 > 512) {
+          instances = 512 - g_unk00a29550;
         }
         edpp_num_orphans = 0;
         index = 0;
         for (n = 0; n < instances; ++n) {
-          while (edpp_ptls[index].instance_id != -1) {
+          while (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != -1) {
             ++index;
           }
-          edpp_ptls[index].page = (i8)page_index;
-          edpp_ptls[index].position.x = EdFileReadFloat();
-          edpp_ptls[index].position.y = EdFileReadFloat();
-          edpp_ptls[index].position.z = EdFileReadFloat();
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[index].page = (i8)page_index;
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[index].position.x = EdFileReadFloat();
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[index].position.y = EdFileReadFloat();
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[index].position.z = EdFileReadFloat();
           if (version < 7) {
-            edpp_ptls[index].rotation_z = 0;
-            edpp_ptls[index].rotation_y = 0;
-            edpp_ptls[index].emitter_rotation_z = (i16)EdFileReadInt();
-            edpp_ptls[index].emitter_rotation_y = (i16)EdFileReadInt();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].rotation_z = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].rotation_y = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_z = (i16)EdFileReadInt();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_y = (i16)EdFileReadInt();
           } else {
-            edpp_ptls[index].rotation_z = EdFileReadShort();
-            edpp_ptls[index].rotation_y = EdFileReadShort();
-            edpp_ptls[index].emitter_rotation_z = EdFileReadShort();
-            edpp_ptls[index].emitter_rotation_y = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].rotation_z = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].rotation_y = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_z = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_y = EdFileReadShort();
           }
           if (version >= 22) {
-            edpp_ptls[index].emitter_rotation_x = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_x = EdFileReadShort();
           } else {
-            edpp_ptls[index].emitter_rotation_x = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_x = 0;
           }
           if (version >= 34) {
-            edpp_ptls[index].start_offset = EdFileReadFloat();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].start_offset = EdFileReadFloat();
           } else if (version >= 8) {
-            edpp_ptls[index].start_offset = (f32)(EdFileReadInt() / 60.0);
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].start_offset = (f32)(EdFileReadInt() / 60.0);
           } else {
-            edpp_ptls[index].start_offset = 0.0f;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].start_offset = 0.0f;
           }
-          EdFileRead(edpp_ptls[index].name, 16);
-          edpp_ptls[index].instance_id = 99999;
-          edpp_ptls[index].effect_index = LookupDebrisEffectPageOnly(
-              edpp_ptls[index].name, (char)page_index);
-          if (edpp_ptls[index].effect_index == -1) {
+          EdFileRead(((EDPP_PARTICLE *)&g_unk009eaef8)[index].name, 16);
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id = 99999;
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[index].effect_index = LookupDebrisEffectPageOnly(
+              ((EDPP_PARTICLE *)&g_unk009eaef8)[index].name, (char)page_index);
+          if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].effect_index == -1) {
             ++edpp_num_orphans;
           }
           if (version >= 9) {
-            edpp_ptls[index].switch_type = EdFileReadInt();
-            edpp_ptls[index].switch_id = EdFileReadInt();
-            edpp_ptls[index].switch_variable = EdFileReadFloat();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_type = EdFileReadInt();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_id = EdFileReadInt();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_variable = EdFileReadFloat();
           } else {
-            edpp_ptls[index].switch_type = 0;
-            edpp_ptls[index].switch_id = -1;
-            edpp_ptls[index].switch_variable = 0.0f;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_type = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_id = -1;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_variable = 0.0f;
           }
           if (version >= 12) {
-            edpp_ptls[index].reflection_rotation_z = EdFileReadShort();
-            edpp_ptls[index].reflection_rotation_y = EdFileReadShort();
-            edpp_ptls[index].reflection_offset = EdFileReadFloat();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_rotation_z = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_rotation_y = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_offset = EdFileReadFloat();
           } else {
-            edpp_ptls[index].reflection_rotation_z = 0;
-            edpp_ptls[index].reflection_rotation_y = 0;
-            edpp_ptls[index].reflection_offset = 0.0f;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_rotation_z = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_rotation_y = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_offset = 0.0f;
           }
           if (version >= 13) {
-            edpp_ptls[index].reflection_bounce = EdFileReadFloat();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_bounce = EdFileReadFloat();
           } else {
-            edpp_ptls[index].reflection_bounce = 0.9f;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_bounce = 0.9f;
           }
           if (version >= 15) {
-            edpp_ptls[index].render_group = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_group = EdFileReadShort();
           } else {
-            edpp_ptls[index].render_group = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_group = 0;
           }
           if (version >= 27) {
-            edpp_ptls[index].render_priority = EdFileReadUnsignedShort();
-            edpp_ptls[index].dynamic_priority = EdFileReadChar();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_priority = EdFileReadUnsignedShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].dynamic_priority = EdFileReadChar();
           } else {
-            edpp_ptls[index].render_priority = 20000;
-            if (edpp_ptls[index].effect_index != -1) {
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_priority = 20000;
+            if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].effect_index != -1) {
               u8 particle_type = ((DEBRIS_INFO **)((
-                  DebEffectView **)debtab))[edpp_ptls[index].effect_index]
+                  DebEffectView **)debtab))[((EDPP_PARTICLE *)&g_unk009eaef8)[index].effect_index]
                                      ->particle_type;
               if (particle_type == 2) {
-                edpp_ptls[index].render_priority = 40000;
+                ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_priority = 40000;
               } else if (particle_type == 3) {
-                edpp_ptls[index].render_priority = 30000;
+                ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_priority = 30000;
               } else if (particle_type == 0) {
-                edpp_ptls[index].render_priority = 20000;
+                ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_priority = 20000;
               } else if (particle_type == 7) {
-                edpp_ptls[index].render_priority = 10000;
+                ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_priority = 10000;
               }
             }
-            edpp_ptls[index].dynamic_priority = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].dynamic_priority = 0;
           }
           if (version >= 36) {
-            edpp_ptls[index].detail_levels = EdFileReadChar();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].detail_levels = EdFileReadChar();
           } else {
-            edpp_ptls[index].detail_levels = 7;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].detail_levels = 7;
           }
           if (version >= 38) {
-            edpp_ptls[index].facing_mode = EdFileReadChar();
-            edpp_ptls[index].facing_rotation_x = EdFileReadShort();
-            edpp_ptls[index].facing_rotation_y = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_mode = EdFileReadChar();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_rotation_x = EdFileReadShort();
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_rotation_y = EdFileReadShort();
           } else {
-            edpp_ptls[index].facing_mode = 0;
-            edpp_ptls[index].facing_rotation_x = 0;
-            edpp_ptls[index].facing_rotation_y = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_mode = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_rotation_x = 0;
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_rotation_y = 0;
           }
-          ++edpp_instances_used;
+          ++g_unk00a29550;
         }
       }
       EdFileSetReadWrongEndianess(0);
@@ -2424,84 +2429,84 @@ static __forceinline void DebReflectionInline(i32 id, i16 z, i16 y, f32 offset,
 // FUNCTION: LEGOBATMAN 0x005813b0
 void FUN_005813b0(void) {
   for (i32 i = 0; i < 512; i++) {
-    if (edpp_ptls[i].instance_id == -1) {
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id == -1) {
       continue;
     }
-    edpp_ptls[i].instance_id = -1;
-    edpp_ptls[i].effect_index =
-        LookupDebrisEffectPageIgnore(edpp_ptls[i].name, 0, 0);
-    AddDebrisEffect(&edpp_ptls[i].instance_id, edpp_ptls[i].effect_index,
-                    edpp_ptls[i].position.x, edpp_ptls[i].position.y,
-                    edpp_ptls[i].position.z);
-    if (edpp_ptls[i].instance_id != -1) {
-      debkeydata[edpp_ptls[i].instance_id].runtime_created = 0;
-      DebrisOrientation(edpp_ptls[i].instance_id, edpp_ptls[i].rotation_z,
-                        edpp_ptls[i].rotation_y);
+    ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = -1;
+    ((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index =
+        LookupDebrisEffectPageIgnore(((EDPP_PARTICLE *)&g_unk009eaef8)[i].name, 0, 0);
+    AddDebrisEffect(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index,
+                    ((EDPP_PARTICLE *)&g_unk009eaef8)[i].position.x, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].position.y,
+                    ((EDPP_PARTICLE *)&g_unk009eaef8)[i].position.z);
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != -1) {
+      debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id].runtime_created = 0;
+      DebrisOrientation(((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].rotation_z,
+                        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].rotation_y);
       DebrisEmitterOrientation(
-          edpp_ptls[i].instance_id, edpp_ptls[i].emitter_rotation_z,
-          edpp_ptls[i].emitter_rotation_y, edpp_ptls[i].emitter_rotation_x);
-      DebrisStartOffsetEx(&debkeydata[edpp_ptls[i].instance_id],
-                          edpp_ptls[i].start_offset);
-      DebSetTriggerInline(edpp_ptls[i].instance_id, edpp_ptls[i].switch_type,
-                          edpp_ptls[i].switch_id, edpp_ptls[i].switch_variable);
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].emitter_rotation_z,
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].emitter_rotation_y, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].emitter_rotation_x);
+      DebrisStartOffsetEx(&debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id],
+                          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].start_offset);
+      DebSetTriggerInline(((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].switch_type,
+                          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].switch_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].switch_variable);
       DebReflectionInline(
-          edpp_ptls[i].instance_id, edpp_ptls[i].reflection_rotation_z,
-          edpp_ptls[i].reflection_rotation_y, edpp_ptls[i].reflection_offset,
-          edpp_ptls[i].reflection_bounce);
-      DebrisSetFacing(edpp_ptls[i].instance_id, edpp_ptls[i].facing_mode,
-                      edpp_ptls[i].facing_rotation_x,
-                      edpp_ptls[i].facing_rotation_y);
-      if (edpp_ptls[i].instance_id != -1) {
-        debkeydata[edpp_ptls[i].instance_id].render_group =
-            edpp_ptls[i].render_group;
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].reflection_rotation_z,
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].reflection_rotation_y, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].reflection_offset,
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].reflection_bounce);
+      DebrisSetFacing(((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[i].facing_mode,
+                      ((EDPP_PARTICLE *)&g_unk009eaef8)[i].facing_rotation_x,
+                      ((EDPP_PARTICLE *)&g_unk009eaef8)[i].facing_rotation_y);
+      if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != -1) {
+        debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id].render_group =
+            ((EDPP_PARTICLE *)&g_unk009eaef8)[i].render_group;
       }
-      DebrisSetRoomID(edpp_ptls[i].instance_id,
-                      EdppPageScenes[edpp_ptls[i].page]);
+      DebrisSetRoomID(((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id,
+                      EdppPageScenes[((EDPP_PARTICLE *)&g_unk009eaef8)[i].page]);
     } else {
-      edpp_ptls[i].instance_id = 99999;
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = 99999;
     }
-    g_unk00a0fa1c[edpp_ptls[i].page] = 1;
+    ((i32 *)&g_unk00a0fa1c)[((EDPP_PARTICLE *)&g_unk009eaef8)[i].page] = 1;
   }
 }
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00581590
 void edppStartSingleEffect(i32 index) {
-  if (edpp_ptls[index].instance_id != -1) {
+  if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != -1) {
     return;
   }
-  AddDebrisEffect(&edpp_ptls[index].instance_id, edpp_ptls[index].effect_index,
-                  edpp_ptls[index].position.x, edpp_ptls[index].position.y,
-                  edpp_ptls[index].position.z);
-  if (edpp_ptls[index].instance_id == -1) {
+  AddDebrisEffect(&((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].effect_index,
+                  ((EDPP_PARTICLE *)&g_unk009eaef8)[index].position.x, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].position.y,
+                  ((EDPP_PARTICLE *)&g_unk009eaef8)[index].position.z);
+  if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id == -1) {
     return;
   }
-  debkeydata[edpp_ptls[index].instance_id].runtime_created = 0;
-  DebrisOrientation(edpp_ptls[index].instance_id, edpp_ptls[index].rotation_z,
-                    edpp_ptls[index].rotation_y);
+  debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id].runtime_created = 0;
+  DebrisOrientation(((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].rotation_z,
+                    ((EDPP_PARTICLE *)&g_unk009eaef8)[index].rotation_y);
   DebrisEmitterOrientation(
-      edpp_ptls[index].instance_id, edpp_ptls[index].emitter_rotation_z,
-      edpp_ptls[index].emitter_rotation_y, edpp_ptls[index].emitter_rotation_x);
-  DebrisStartOffsetEx(&debkeydata[edpp_ptls[index].instance_id],
-                      edpp_ptls[index].start_offset);
-  DebrisSetTrigger(edpp_ptls[index].instance_id, edpp_ptls[index].switch_type,
-                   edpp_ptls[index].switch_id,
-                   edpp_ptls[index].switch_variable);
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_z,
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_y, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].emitter_rotation_x);
+  DebrisStartOffsetEx(&debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id],
+                      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].start_offset);
+  DebrisSetTrigger(((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_type,
+                   ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_id,
+                   ((EDPP_PARTICLE *)&g_unk009eaef8)[index].switch_variable);
   DebrisReflectionOrientation(
-      edpp_ptls[index].instance_id, edpp_ptls[index].reflection_rotation_z,
-      edpp_ptls[index].reflection_rotation_y,
-      edpp_ptls[index].reflection_offset, edpp_ptls[index].reflection_bounce);
-  DebrisSetFacing(edpp_ptls[index].instance_id, edpp_ptls[index].facing_mode,
-                  edpp_ptls[index].facing_rotation_x,
-                  edpp_ptls[index].facing_rotation_y);
-  if (edpp_ptls[index].instance_id != -1) {
-    debkeydata[edpp_ptls[index].instance_id].render_group =
-        edpp_ptls[index].render_group;
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_rotation_z,
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_rotation_y,
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_offset, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].reflection_bounce);
+  DebrisSetFacing(((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id, ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_mode,
+                  ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_rotation_x,
+                  ((EDPP_PARTICLE *)&g_unk009eaef8)[index].facing_rotation_y);
+  if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != -1) {
+    debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id].render_group =
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[index].render_group;
   }
-  DebrisSetRoomID(edpp_ptls[index].instance_id,
-                  EdppPageScenes[edpp_ptls[index].page]);
-  debkeydata[edpp_ptls[index].instance_id].orientation_flags =
-      (u8)edpp_ptls[index].detail_levels;
+  DebrisSetRoomID(((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id,
+                  EdppPageScenes[((EDPP_PARTICLE *)&g_unk009eaef8)[index].page]);
+  debkeydata[((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id].orientation_flags =
+      (u8)((EDPP_PARTICLE *)&g_unk009eaef8)[index].detail_levels;
 }
 
 #define EDPP_SHELVED 99999
@@ -2534,40 +2539,40 @@ void FUN_00581730(i32 count) {
     }
   }
   for (i32 i = first; i < end; i++) {
-    if (edpp_ptls[i].instance_id != -1 &&
-        g_unk00a0fa1c[edpp_ptls[i].page] != 0 &&
-        edpp_ptls[i].effect_index != -1 &&
-        ((i32 *)((DebEffectView **)debtab))[edpp_ptls[i].effect_index] != 0) {
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != -1 &&
+        ((i32 *)&g_unk00a0fa1c)[((EDPP_PARTICLE *)&g_unk009eaef8)[i].page] != 0 &&
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index != -1 &&
+        ((i32 *)((DebEffectView **)debtab))[((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index] != 0) {
       Unk581730Eff *e = 0;
       f32 dist = 0.0f;
-      if (g_unk009e8954[edpp_ptls[i].page] != 0) {
+      if (((i32 *)&g_unk009e8954)[((EDPP_PARTICLE *)&g_unk009eaef8)[i].page] != 0) {
         dist = g_unk_00a28c9c != 0
-                   ? NuVecDist(&edpp_ptls[i].position, g_unk_00a28c9c, 0)
+                   ? NuVecDist(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].position, g_unk_00a28c9c, 0)
                    : 0.0f;
         e = ((Unk581730Eff **)((
-            DebEffectView **)debtab))[edpp_ptls[i].effect_index];
+            DebEffectView **)debtab))[((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index];
       }
       i32 start = 0;
       i32 stop = 0;
-      if (edpp_ptls[i].instance_id == 99999) {
+      if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id == 99999) {
         start = 1;
-        if (g_unk009e8954[edpp_ptls[i].page] != 0 &&
+        if (((i32 *)&g_unk009e8954)[((EDPP_PARTICLE *)&g_unk009eaef8)[i].page] != 0 &&
             (dist < e->f34 || (e->f38 > 0.0f && e->f38 < dist))) {
           start = 0;
         }
-      } else if (g_unk009e8954[edpp_ptls[i].page] != 0 &&
+      } else if (((i32 *)&g_unk009e8954)[((EDPP_PARTICLE *)&g_unk009eaef8)[i].page] != 0 &&
                  (dist < e->f34 || (e->f38 > 0.0f && e->f38 < dist))) {
         stop = 1;
       }
       if (start) {
-        edpp_ptls[i].instance_id = -1;
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = -1;
         edppStartSingleEffect(i);
-        if (edpp_ptls[i].instance_id == -1) {
-          edpp_ptls[i].instance_id = 99999;
+        if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id == -1) {
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = 99999;
         }
       } else if (stop) {
-        DebFree(&edpp_ptls[i].instance_id);
-        edpp_ptls[i].instance_id = 99999;
+        DebFree(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id);
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = 99999;
       }
     }
   }
@@ -2576,23 +2581,23 @@ void FUN_00581730(i32 count) {
 // FUNCTION: LEGOBATMAN 0x005818d0
 void FUN_005818d0(i32 page) {
   for (i32 i = 0; i < 512; i++) {
-    if (edpp_ptls[i].instance_id != -1 && edpp_ptls[i].page == (i8)page) {
-      edpp_ptls[i].effect_index =
-          LookupDebrisEffectPageIgnore(edpp_ptls[i].name, page, 0);
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != -1 && ((EDPP_PARTICLE *)&g_unk009eaef8)[i].page == (i8)page) {
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index =
+          LookupDebrisEffectPageIgnore(((EDPP_PARTICLE *)&g_unk009eaef8)[i].name, page, 0);
     }
   }
-  g_unk00a0fa1c[(i8)page] = 1;
+  ((i32 *)&g_unk00a0fa1c)[(i8)page] = 1;
   FUN_00581730(-1);
 }
 
 // GLOBAL: LEGOBATMAN 0x009e8954
-extern i32 g_unk009e8954[];
+Unk_009e8954_s g_unk009e8954;
 // GLOBAL: LEGOBATMAN 0x009e89a8
 extern i32 g_unk009e89a8;
 
 // FUNCTION: LEGOBATMAN 0x00581930
 void Unk_00581930(i32 page) {
-  g_unk009e8954[(i8)page] = 1;
+  ((i32 *)&g_unk009e8954)[(i8)page] = 1;
   g_unk009e89a8 = 1;
   FUN_005818d0(page);
 }
@@ -2600,24 +2605,23 @@ void Unk_00581930(i32 page) {
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00581960
 void edppPtlShelve(i32 index) {
-  if (edpp_ptls[index].instance_id != -1 &&
-      edpp_ptls[index].instance_id != EDPP_SHELVED) {
-    DebFreeInstantly(&edpp_ptls[index].instance_id);
-    edpp_ptls[index].instance_id = EDPP_SHELVED;
+  if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != -1 &&
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != EDPP_SHELVED) {
+    DebFreeInstantly(&((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id);
+    ((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id = EDPP_SHELVED;
   }
 }
 
-extern i32 edpp_instances_used;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005819a0
 void edppPtlDestroy(i32 index) {
-  if (edpp_ptls[index].instance_id != -1) {
-    if (edpp_ptls[index].instance_id != EDPP_SHELVED) {
-      DebFreeInstantly(&edpp_ptls[index].instance_id);
+  if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != -1) {
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id != EDPP_SHELVED) {
+      DebFreeInstantly(&((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id);
     }
-    --edpp_instances_used;
-    edpp_ptls[index].instance_id = -1;
+    --g_unk00a29550;
+    ((EDPP_PARTICLE *)&g_unk009eaef8)[index].instance_id = -1;
   }
 }
 
@@ -2630,37 +2634,37 @@ struct Unk5819e0Eff {
 
 // FUNCTION: LEGOBATMAN 0x005819e0
 extern "C" void edppStopPage(i8 page) {
-  g_unk00a0fa1c[page] = 0;
-  g_unk009e8954[page] = 0;
+  ((i32 *)&g_unk00a0fa1c)[page] = 0;
+  ((i32 *)&g_unk009e8954)[page] = 0;
   g_unk009e89a8 = 0;
   for (i32 i = 0; i < 8; i++) {
-    if (g_unk009e8954[i] != 0) {
+    if (((i32 *)&g_unk009e8954)[i] != 0) {
       g_unk009e89a8 = 1;
       break;
     }
   }
   for (i32 i = 0; i < 512; i++) {
-    if (edpp_ptls[i].instance_id != -1 && edpp_ptls[i].instance_id != 99999) {
-      if (edpp_ptls[i].page == page) {
-        DebFreeInstantly(&edpp_ptls[i].instance_id);
-        edpp_ptls[i].instance_id = 99999;
-      } else if (edpp_ptls[i].effect_index > 0 &&
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != -1 && ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != 99999) {
+      if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].page == page) {
+        DebFreeInstantly(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id);
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = 99999;
+      } else if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index > 0 &&
                  ((Unk5819e0Eff **)((
-                     DebEffectView **)debtab))[edpp_ptls[i].effect_index] !=
+                     DebEffectView **)debtab))[((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index] !=
                      0 &&
                  ((Unk5819e0Eff **)((
-                     DebEffectView **)debtab))[edpp_ptls[i].effect_index]
+                     DebEffectView **)debtab))[((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index]
                          ->page == page) {
-        DebFreeInstantly(&edpp_ptls[i].instance_id);
-        edpp_instances_used--;
-        edpp_ptls[i].instance_id = -1;
+        DebFreeInstantly(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id);
+        g_unk00a29550--;
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = -1;
       }
     }
   }
   for (i32 e = 1; e < debinf_count; e++) {
     if (((Unk5819e0Eff **)((DebEffectView **)debtab))[e] != 0 &&
         ((Unk5819e0Eff **)((DebEffectView **)debtab))[e]->page == page) {
-      for (i32 k = 0; k < g_unk00a28cb0; k++) {
+      for (i32 k = 0; k < maxdebkeys; k++) {
         if (debkeydata[k].effect_index == e) {
           i32 key = k;
           DebFreeInstantly(&key);
@@ -2704,15 +2708,15 @@ extern "C" void edppClearPage(i8 page) {
   i32 i;
   i32 k;
   i32 key;
-  g_unk00a0fa1c[page] = 0;
+  ((i32 *)&g_unk00a0fa1c)[page] = 0;
   edpp_page_used[page] = 0;
   for (i = 0; i < 512; i++) {
-    if (edpp_ptls[i].page == page && edpp_ptls[i].instance_id != -1) {
-      if (edpp_ptls[i].instance_id != 99999) {
-        DebFreeInstantly(&edpp_ptls[i].instance_id);
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].page == page && ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != -1) {
+      if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != 99999) {
+        DebFreeInstantly(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id);
       }
       g_unk00a29550--;
-      edpp_ptls[i].instance_id = -1;
+      ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = -1;
     }
   }
   for (i = 1; i < debinf_count; i++) {
@@ -2724,7 +2728,7 @@ extern "C" void edppClearPage(i8 page) {
         } while (((PageFreeLock *)effecttypes)[i].disabled != 0);
       }
       ((PageFreeLock *)effecttypes)[i].disabled = 1;
-      for (k = 0; k < g_unk00a28cb0; k++) {
+      for (k = 0; k < maxdebkeys; k++) {
         if (((PageFreeKey *)debkeydata)[k].effect_index == i) {
           key = k;
           DebFreeInstantly(&key);
@@ -2747,32 +2751,32 @@ extern "C" void edppClearPage(i8 page) {
 
 // FUNCTION: LEGOBATMAN 0x00581ca0
 void FUN_00581ca0(i32 a) {
-  if (edpp_ptls[g_unk009eae90].effect_index == a) {
+  if (((EDPP_PARTICLE *)&g_unk009eaef8)[g_unk009eae90].effect_index == a) {
     g_unk009eae90 = -1;
   }
   DebFreeOrphansInstantly((debris_info_s *)((DebEffectView **)debtab)[a]);
   i32 page =
       LookupDebrisEffectPageIgnore((char *)((DebEffectView **)debtab)[a], 1, a);
   for (i32 i = 0; i < 512; i++) {
-    if (edpp_ptls[i].effect_index == a) {
+    if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index == a) {
       if (page == -1) {
-        if (edpp_ptls[i].instance_id != page) {
-          if (edpp_ptls[i].instance_id != EDPP_SHELVED) {
-            DebFreeInstantly(&edpp_ptls[i].instance_id);
+        if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != page) {
+          if (((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id != EDPP_SHELVED) {
+            DebFreeInstantly(&((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id);
           }
-          edpp_instances_used--;
-          edpp_ptls[i].instance_id = -1;
+          g_unk00a29550--;
+          ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id = -1;
         }
       } else {
-        i32 id = edpp_ptls[i].instance_id;
+        i32 id = ((EDPP_PARTICLE *)&g_unk009eaef8)[i].instance_id;
         if (id != -1 && id != EDPP_SHELVED) {
           debkeydata[id].effect_index = (i16)page;
         }
-        edpp_ptls[i].effect_index = page;
+        ((EDPP_PARTICLE *)&g_unk009eaef8)[i].effect_index = page;
       }
     }
   }
-  for (i32 i = 0; i < g_unk00a28cb0; i++) {
+  for (i32 i = 0; i < maxdebkeys; i++) {
     if (debkeydata[i].effect_index == a) {
       if (page == -1) {
         i32 k = i;
@@ -2940,7 +2944,7 @@ static SyQuery *TerI;
 static SyShape TerrPolyInfo;
 // Not static: the original keeps the TerrImpactPos loads below its store.
 // GLOBAL: LEGOBATMAN 0x009e9530
-extern i16 TerrImpact;
+i16 TerrImpact;
 // GLOBAL: LEGOBATMAN 0x009f7800
 static i32 plathitid;
 // GLOBAL: LEGOBATMAN 0x009f7a54

@@ -29,6 +29,7 @@
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/nuportal_unk_api.h"
 #include "../saveload_unk_api.h"
+#include "gcutscn_vars.h"
 #include "unk_006c8f30_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -4236,7 +4237,8 @@ void Unk_InlineUser_2_gcutscn(f32 *v, f32 a, i32 i) {
   NuMtxCopyInline(v + 32, v + 16);
 }
 
-extern u8 CutSceneCameraCTRL;
+// GLOBAL: LEGOBATMAN 0x00ad7555
+u8 CutSceneCameraCTRL;
 
 #pragma warning(suppress : 4100)
 struct CutSceneView_ced80 {
@@ -4389,7 +4391,7 @@ struct instnugcutscene_s;
 // GLOBAL: LEGOBATMAN 0x00ad7534
 instnugcutscene_s *active_cutscene_instances;
 // GLOBAL: LEGOBATMAN 0x00ad75f0
-extern numtx_s g_unk00ad75f0;
+Unk_00ad75f0_s g_unk00ad75f0;
 
 // FUNCTION: LEGOBATMAN 0x006ceef0
 struct instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
@@ -4407,7 +4409,7 @@ struct instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
       instance->flags_8c_bit_14 = 1;
     }
     if (instance == NULL) {
-      NuMtxSetIdentity(&g_unk00ad75f0);
+      NuMtxSetIdentity(&(*(numtx_s *)&g_unk00ad75f0));
       return NULL;
     }
     memset(instance, 0, sizeof(INSTNUGCUTSCENE));
@@ -4452,7 +4454,7 @@ struct instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
       instance->allocation_size = buffer->addr - (u32)instance;
     }
   }
-  NuMtxSetIdentity(&g_unk00ad75f0);
+  NuMtxSetIdentity(&(*(numtx_s *)&g_unk00ad75f0));
   return instance;
 }
 
@@ -4519,7 +4521,7 @@ void Unk_006cf0c0(Unk6cf0c0 *p) {
     }
     Unk6cf0c0Hdr *h = p->f9c;
     if (h && h->f9 >= 0) {
-      g_Unk00ad7555 = 0;
+      CutSceneCameraCTRL = 0;
     }
   }
 }

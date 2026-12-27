@@ -6,6 +6,8 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "characters_unk_vars.h"
+#include "charconfig_unk_vars.h"
 #include "gameapi_types.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -39,7 +41,6 @@ struct GCDataView {
 };
 
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x006208d0
 char *GCData_FindName(char *name) {
@@ -122,7 +123,7 @@ char *DefinedLocator_GetName(i16 i) {
   return 0;
 }
 
-// from saga legoapi/characters/core/charconfig.cpp
+// from saga legoapi/characters/core/(*(CHARCONFIG_s *)&charconfig).cpp
 // FUNCTION: LEGOBATMAN 0x00620b30
 static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
                             i32 *char_id) {
@@ -151,7 +152,7 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
   return result;
 }
 
-// Keeps RedirectTextFile alive and static until its caller (in charconfig) is
+// Keeps RedirectTextFile alive and static until its caller (in (*(CHARCONFIG_s *)&charconfig)) is
 // in this file.
 void Unk_InlineUser_00620b30(char *a, char *b, char *name, i32 *ids) {
   if (RedirectTextFile(a, name, 64, ids) == 1)

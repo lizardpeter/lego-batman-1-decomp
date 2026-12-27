@@ -2,9 +2,12 @@
 
 #include "carrying_unk_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nutrig.h"
+#include "carrying_unk_vars.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
 #include "gameobject_unk.h"
@@ -183,8 +186,6 @@ struct MiniKitCharData_s {
 };
 
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00966804
 char *minikit_direction_names[6] = {"NegX", "PosX", "NegY",
                                     "PosY", "NegZ", "PosZ"};
@@ -1343,8 +1344,6 @@ struct MiniKitCollection00647430 {
   u16 count; // 0x06
 };
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00ad10cc
 i32 g_unk00ad10cc;
 union variptr_u;
@@ -1512,7 +1511,6 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                        u8 green, u8 blue);
 float NuFmod(float a, float b);
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x009631bc
 i32 g_unk009631bc = -1;
 i32 g_unk009631c0 = -1;
@@ -1717,7 +1715,8 @@ extern AREASAVE_s *Game_AreaSave;
 struct PICKUPLEVELLIST_s;
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 struct SC_MINI;
-extern SC_MINI g_unk00ad10e0[];
+// GLOBAL: LEGOBATMAN 0x00ad10e0
+Unk_00ad10e0_s g_unk00ad10e0;
 
 // FUNCTION: LEGOBATMAN 0x00647f80
 void FUN_00647f80(i32 idx) {
@@ -1726,11 +1725,11 @@ void FUN_00647f80(i32 idx) {
     for (i32 i = 0; i < g_unk00aca428; i++) {
       if (((Unk00647f80Save *)Game_AreaSave)[idx].count5 < 10)
         ((Unk00647f80Save *)Game_AreaSave)[idx].count5++;
-      i32 k = ((Unk00647f80Rec *)&g_unk00ad10e0)[i].idx;
+      i32 k = ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].idx;
       if (((Unk00647f80Entry *)g_unk00aca8fc)[k].n < 10) {
         NuStrCpy(((Unk00647f80Entry *)g_unk00aca8fc)[k].names +
                      ((Unk00647f80Entry *)g_unk00aca8fc)[k].n * 8,
-                 ((Unk00647f80Rec *)&g_unk00ad10e0)[i].name);
+                 ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].name);
         ((Unk00647f80Entry *)g_unk00aca8fc)[k].n++;
       }
     }

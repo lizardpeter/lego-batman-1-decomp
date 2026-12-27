@@ -13,6 +13,7 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
+#include "nusound_vars.h"
 
 // Sound object whose methods live past this file; only the ones called from
 // here are declared.
@@ -1385,9 +1386,7 @@ void NuSoundShutdown() {
 }
 
 // GLOBAL: LEGOBATMAN 0x009e7bd8
-extern float nusound_special_positions[3];
-// GLOBAL: LEGOBATMAN 0x009e7be4
-extern float g_nuSoundUnk009e7be4[9];
+Unk_009e7bd8_s g_unk009e7bd8;
 // GLOBAL: LEGOBATMAN 0x009e6df4
 int g_nuSoundUnk009e6df4;
 
@@ -1396,10 +1395,10 @@ void NuSoundUnk00535360(const float *pos, int chan, int vol, int p4, int p5,
                         float p6, int p7, float p8, float p9, int p10) {
   NUVEC local;
   if (((Unk534560Obj *)&g_nuSoundMgr)->FUN_005345a0(chan) &&
-      (pos < g_nuSoundUnk009e7be4 || pos > g_nuSoundUnk009e7be4 + 9 ||
-       pos[0] != nusound_special_positions[0] ||
-       pos[1] != nusound_special_positions[1] ||
-       pos[2] != nusound_special_positions[2])) {
+      (pos < g_unk009e7bd8.f_c || pos > g_unk009e7bd8.f_c + 9 ||
+       pos[0] != g_unk009e7bd8.nusound_special_positions_2[0] ||
+       pos[1] != g_unk009e7bd8.nusound_special_positions_2[1] ||
+       pos[2] != g_unk009e7bd8.nusound_special_positions_2[2])) {
     if (g_nuSoundVolumeScale != 0x4000)
       vol = g_nuSoundVolumeScale * vol >> 15;
     int v = FUN_005349f0(&local, (NUVEC *)pos, vol);
@@ -1451,10 +1450,10 @@ void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
   bool r;
   if (!Unk_00534e00Active(chan))
     return;
-  if (pos >= g_nuSoundUnk009e7be4 && pos <= g_nuSoundUnk009e7be4 + 9 &&
-      pos[0] == nusound_special_positions[0] &&
-      pos[1] == nusound_special_positions[1] &&
-      pos[2] == nusound_special_positions[2])
+  if (pos >= g_unk009e7bd8.f_c && pos <= g_unk009e7bd8.f_c + 9 &&
+      pos[0] == g_unk009e7bd8.nusound_special_positions_2[0] &&
+      pos[1] == g_unk009e7bd8.nusound_special_positions_2[1] &&
+      pos[2] == g_unk009e7bd8.nusound_special_positions_2[2])
     return;
   if (g_nuSoundVolumeScale != 0x4000)
     scaled_volume = g_nuSoundVolumeScale * vol >> 15;

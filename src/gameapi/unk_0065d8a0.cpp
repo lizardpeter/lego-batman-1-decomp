@@ -42,6 +42,7 @@ void Unk_InlineUser_0065d8a0(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec.h"
 
 #include "../nu2api/nu3d/nuspecial.h"
+#include "utilities_unk_vars.h"
 
 // TCS layout, from saga-pc nu2api/numath/nuvec.h
 typedef struct GAME_ANTI_NODE_DATA {
@@ -473,7 +474,6 @@ void GameAntinode_UnregisterAntiNode(void *opaque_system, void *opaque_node) {
 void *GameAntinode_RegisterAntiNode(void *, NUVEC *, f32, f32, f32, u16, i32,
                                     f32);
 
-extern NUVEC v000;
 
 // FUNCTION: LEGOBATMAN 0x0065e2d0
 // from saga-pc legoapi/gameantinode.cpp
@@ -490,7 +490,7 @@ void *GameAntinode_RegisterAntiNode(void *opaque_system, NUVEC *position,
   if (position != NULL) {
     node->position = *position;
   } else {
-    node->position = v000;
+    node->position = (*(NUVEC *)&g_unk00ab056c);
   }
   node->radius = radius;
   node->extent_x = extent_x;

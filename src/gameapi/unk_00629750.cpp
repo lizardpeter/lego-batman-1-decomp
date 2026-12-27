@@ -9,6 +9,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "apiobject_unk_vars.h"
 #include "gizmo_unk.h"
 #include "timer_unk.h"
 
@@ -423,8 +424,6 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
 struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 // GLOBAL: LEGOBATMAN 0x00acd774
 char *g_unk00acd774;
 // GLOBAL: LEGOBATMAN 0x00961ae4
@@ -948,7 +947,6 @@ struct nuhspecial_s;
 struct APICHARACTERMODEL;
 struct SecCharSys_0062b540;
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void SetZeroLights(void);
 void SetLevelLights(void *set, f32 scale);
@@ -1325,7 +1323,6 @@ struct SecObj_0062b540 {
   SecCharEnt_0062b540 *ent;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 extern i16 DAT_00961ae0;
 
 extern i16 DAT_00961af8;

@@ -3,6 +3,11 @@
 
 #include "players_unk_api.h"
 
+#include "../gameapi/apiobject_unk_vars.h"
+#include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
+#include "../nu2api/nu3d/unk_006f3b70_vars.h"
 #include "displaymaterials.h"
 
 #include "../gameapi/ai/aisys_unk.h"
@@ -21,6 +26,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
 #include "interactivedisplay.h"
+#include "players_unk_vars.h"
+#include "text_unk_vars.h"
+#include "unk_00431950_vars.h"
+#include "unk_005bd720_vars.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -195,7 +204,6 @@ struct Unk43d6a0Obj {
 };
 extern u32 PickupFlickerFrame;
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 
 // from saga-pc legogame/game_obj.cpp
 // FUNCTION: LEGOBATMAN 0x0043d6a0
@@ -751,7 +759,6 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
 }
 
 extern nuvec_s v010;
-extern nuvec_s v000;
 void PlaySfx(char *name, nuvec_s *position);
 
 // from saga-pc legogame/game_obj.cpp (KillParts_TIEFIGHTER)
@@ -808,7 +815,7 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
     params->flags = 0x11;
     params->kill = FUN_0043d8f0;
     params->fade_time = FRAMETIME;
-    params->velocity = &v000;
+    params->velocity = &g_unk00ab056c.v000_2;
     break;
   case 3:
     params->flags = 0x11;
@@ -1147,8 +1154,6 @@ extern CHEAT_s g_937030;
 extern f32 g_unk00936e3c;
 // GLOBAL: LEGOBATMAN 0x00936e40
 extern f32 g_unk00936e40;
-// GLOBAL: LEGOBATMAN 0x009c59d4
-extern ADAPTIVEDIFFICULTY adaptivedifficulty;
 // GLOBAL: LEGOBATMAN 0x0093af60
 u8 g_unk0093af60[3] = {6, 8, 7};
 
@@ -1641,9 +1646,9 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             if (attacker && (attacker->flags1fc & 0x80) &&
                 (target->flags1f8 & 1) &&
                 !(target->p54->model_flags & 0x80000) && (flags & 4)) {
-              FUN_00431ac0((Unk431ac0Ctr *)&adaptivedifficulty, g_unk00936e3c);
+              FUN_00431ac0((Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty), g_unk00936e3c);
             } else if ((target->flags1fc & 0x80) && (flags & 2)) {
-              FUN_00431ac0((Unk431ac0Ctr *)&adaptivedifficulty, g_unk00936e40);
+              FUN_00431ac0((Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty), g_unk00936e40);
             }
             result = 2;
           }
@@ -2323,7 +2328,6 @@ struct JObj;
 extern JObj *g_unk009cf40c;
 // GLOBAL: LEGOBATMAN 0x00936e68
 extern i8 (*g_unk00936e68)[4];
-extern i32 g_9c59d4;
 struct CHEAT_s;
 struct CHEAT_s;
 u64 Cheats_CheckFlags(u64 flags);
@@ -2354,10 +2358,7 @@ extern f32 g_unk00942e38;
 // GLOBAL: LEGOBATMAN 0x00942e3c
 extern f32 g_unk00942e3c;
 nuvec_s plr_lastpos;
-extern f32 FadeSysFade;
 extern i32 g_unk009cca68;
-// GLOBAL: LEGOBATMAN 0x00a96003
-extern i8 g_unk00a96003;
 extern char *g_unk00936e70;
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -2552,7 +2553,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
   g_unk0093af74 = 1.0f;
   (*(i32 *)&g_unk009cf40c) = 0;
   if (Cheat_IsOn(&Cheat[53])) {
-    i32 setting = g_unk00936e68[g_9c59d4][3];
+    i32 setting = g_unk00936e68[adaptivedifficulty.f_0][3];
     if (setting == 1)
       g_unk0093af74 *= 0.5;
     else if (setting == -1)
@@ -2682,7 +2683,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     f32 decay = 1.0f;
     if (object->flicker_time > 0.0f && object->b1fc_7 &&
         Cheat_IsOn(&Cheat[53])) {
-      i32 setting = g_unk00936e68[g_9c59d4][2];
+      i32 setting = g_unk00936e68[adaptivedifficulty.f_0][2];
       if (setting == 1)
         decay = 2.0f;
       else if (setting == -1)
@@ -2819,7 +2820,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     FUN_0041eb50(UGO_GAME(object));
     Doors_Check(world, UGO_GAME(object));
     UgoScale(object);
-    if (object->b1fc_7 && FadeSysFade == 0.0f && FUN_004de700((char *)object))
+    if (object->b1fc_7 && g_unk00a97d6c.FadeSysFade == 0.0f && FUN_004de700((char *)object))
       g_unk009cca68 |= 1 << object->player_index;
     UpdateCoinPacket(object->coin_packet, object->b1fc_7, object->player_index);
     if (object->b1fc_7 && object->dead == 0 && UgoCanCollect(object))
@@ -2832,10 +2833,10 @@ void UpdateGameObjects(WORLDINFO_s *world) {
   }
 
   i32 start;
-  if (g_unk00a96003 == -1)
+  if (MainFrameCounters.f_3 == -1)
     start = 0;
   else
-    start = g_unk00a96003 * HIGHGAMEOBJECT / 3;
+    start = MainFrameCounters.f_3 * HIGHGAMEOBJECT / 3;
   object = (UgoObj *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; ++i, ++object) {
     if (world->p2ad8[object->room] == 0 || !object->b1fc_0 || !object->b1fc_12)
@@ -3115,8 +3116,6 @@ typedef struct MISSIONDATA_s MISSIONDATA;
 
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
-// GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 
@@ -4112,7 +4111,7 @@ GameObject_s *Player_FindByID(i32 id) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab3710
-extern PLAYERSTARTENTRY PlayerStart[8];
+PlayerStart_vars PlayerStart;
 
 // FUNCTION: LEGOBATMAN 0x005c18b0
 nuvec_s *Player_StartPos(GameObject_s *obj) {
@@ -4123,8 +4122,8 @@ nuvec_s *Player_StartPos(GameObject_s *obj) {
     index = obj->b259;
   }
   index %= 8;
-  return PlayerStart[index].pos != 0 ? PlayerStart[index].pos
-                                     : PlayerStart[0].pos;
+  return PlayerStart.f_0[index].pos != 0 ? PlayerStart.f_0[index].pos
+                                     : PlayerStart.f_0[0].pos;
 }
 
 struct CHARACTERDATA_s {
@@ -4135,8 +4134,6 @@ struct CHARACTERDATA_s {
   u8 pad18[0x48 - 0x18];
 };
 
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 
 struct Unk00a94740Entry {
   u8 pad0[0xc];
@@ -4253,7 +4250,7 @@ void Player_ResetContexts(GameObject_s *object) {
 // GLOBAL: LEGOBATMAN 0x00ab39ac
 void (*SetPlayerControlFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00ab399c
-extern f32 g_unk00ab399c[2];
+Unk_00ab399c_s g_unk00ab399c;
 
 struct Flags1fc {
   u32 low : 7;
@@ -4267,7 +4264,7 @@ void SetPlayerControl(GameObject_s *object, i32 on) {
   if (SetPlayerControlFn != 0)
     SetPlayerControlFn(object);
   if ((object->flags1fc & 0x80) && (object->b24c == 0 || object->b24c == 1))
-    g_unk00ab399c[object->b24c] = 0.0f;
+    g_unk00ab399c.f_0[object->b24c] = 0.0f;
 }
 
 struct GAMECAMERA_s {
@@ -4518,7 +4515,6 @@ struct CollectEntry_s;
 i32 AreaFromMiniKitID(i32 minikitId);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 struct GAMECHARACTERDATA_s;
-extern struct GAMECHARACTERDATA_s *GCDataList;
 
 // GLOBAL: LEGOBATMAN 0x00ab39b0
 i32 FULLDEBUGTOGGLE;
@@ -4611,7 +4607,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   if ((world->area != NULL && (world->area->flags7c & 0x40) &&
        Customiser_GetSlotState_00610300(0) != 2 &&
        Customiser_GetSlotState_00610300(1) != 2) ||
-      FadeSysFade != 0.0f || (CInfo[object->b9db].flags & 0x100) != 0 ||
+      g_unk00a97d6c.FadeSysFade != 0.0f || (CInfo[object->b9db].flags & 0x100) != 0 ||
       FUN_00631c30((Unk631c30Obj *)object) != 0 || object->p1158 != NULL ||
       (object->p54->p24->flags148 & 0x20000000) != 0 || FreePlay == 0) {
     return;
@@ -4994,8 +4990,6 @@ typedef struct GAMECHARACTERDATA_s {
   u8 pad22c[0x240 - 0x22c];
 } GCDATA;
 
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GCDATA *GCDataList;
 
 i32 InStory(void);
 

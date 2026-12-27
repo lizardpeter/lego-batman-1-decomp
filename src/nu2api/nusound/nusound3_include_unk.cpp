@@ -9,6 +9,7 @@
 #include "../numath/nurand.h"
 #include "../numusic/numusic_unk.h"
 #include "../numusic/sfx_id.h"
+#include "nusound3_include_unk_vars.h"
 #include "nusound_types.h"
 
 #include "../../batman/levels_unk_api.h"
@@ -441,7 +442,8 @@ struct SfxNamePair005a0e40 {
 struct GAMEAUDIO;
 extern GAMEAUDIO *GameAudio;
 struct GAMEAUDIO;
-extern GAMEAUDIO GameAudio_Default;
+// GLOBAL: LEGOBATMAN 0x00a95908
+Unk_00a95908_s g_unk00a95908;
 extern SfxNamePair005a0e40 g_sfxNames005a0e40[];
 void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 
@@ -449,12 +451,12 @@ void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
   char buf[64];
   (*(GameAudioView005a0e40 **)&GameAudio) =
-      (GameAudioView005a0e40 *)&GameAudio_Default;
-  memset((GameAudioView005a0e40 *)&GameAudio_Default, 0, 0x19c);
+      (GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908);
+  memset((GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908), 0, 0x19c);
   for (i32 i = 0; i < 201; i++)
-    (*(GameAudioView005a0e40 *)&GameAudio_Default).sfx[i] = -1;
-  (*(GameAudioView005a0e40 *)&GameAudio_Default).a = a;
-  (*(GameAudioView005a0e40 *)&GameAudio_Default).b = b;
+    (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).sfx[i] = -1;
+  (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).a = a;
+  (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).b = b;
   NuFParView005a0e40 *p = (NuFParView005a0e40 *)NuFParCreate(filename);
   if (p != 0) {
     while (NuFParGetLine((nufpar_s *)p)) {

@@ -4,6 +4,7 @@
 
 #include "unk_00702160_api.h"
 
+#include "../../gameapi/unk_0058b6d0_vars.h"
 #include "../nucore/common.h"
 #include "../nucore/nustring.h"
 #include "../numath/numtx_api.h"
@@ -609,7 +610,6 @@ extern Unk703f10Obj *g_adf710;
 extern f32 g_unkadf700;
 extern f32 g_unkadf704;
 extern f32 g_unkadf708;
-extern nuvec_s PCGlobalLightingState;
 extern nuvec_s g_29f1b4c[6];
 // Stand-in for 0x006fd220 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_00703f10 its register convention.
@@ -817,7 +817,7 @@ void FUN_00703f10(char *a) {
     v[0].y = g_unkadf704;
     v[0].z = g_unkadf708;
     SetGlobalsAndCall(&v[1], &v[4], &v[2], &v[5], &v[3], &v[6]);
-    PCGlobalLightingState = v[0];
+    PCGlobalLightingState.f_0 = v[0];
     NuRndrSetAmbientLightPS(&v[0]);
   }
 }

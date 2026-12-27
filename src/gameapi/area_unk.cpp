@@ -2,6 +2,7 @@
 
 #include "area_unk_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -14,7 +15,9 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "area_unk.h"
+#include "area_unk_vars.h"
 #include "bolt_unk.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include <stdio.h>
 
@@ -1286,8 +1289,6 @@ struct AreaGCDataView {
 // GLOBAL: LEGOBATMAN 0x00aca45c
 APICHARACTERMODELLIST_s Area_PlayerModelList[9];
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x005fb300
 static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
@@ -1492,7 +1493,7 @@ APICHARACTERMODELLIST_s Area_MissionModelList[49];
 i32 Area_MissionModelCount;
 struct LevelLoad_unk;
 // GLOBAL: LEGOBATMAN 0x00aca210
-extern LevelLoad_unk LevelLoad[];
+Unk_00aca210_s g_unk00aca210;
 // GLOBAL: LEGOBATMAN 0x00aca480
 i32 LevelLoadCount;
 
@@ -1508,7 +1509,7 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
   Area_FreePlayModelList[0].model_id = -1;
   Area_MissionModelCount = 0;
   Area_MissionModelList[0].model_id = -1;
-  ((AreaLevelLoad *)&LevelLoad)[0].level = -1;
+  ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[0].level = -1;
   LevelLoadCount = 0;
 
   if (area != -1) {
@@ -1691,22 +1692,22 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       if (NuStrICmp(fp->word_buf, "story_only") == 0) {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story = 1;
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay = 0;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay = 0;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
         goto found_word;
       }
       if (NuStrICmp(fp->word_buf, "freeplay_only") == 0) {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story = 0;
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story = 0;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay = 1;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
       } else {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story = 1;
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay = 1;
       }
     found_word:
       Level_FindByName(fp->word_buf, &level_index);
@@ -1714,18 +1715,18 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       for (index = 0; index < LevelLoadCount; ++index) {
-        if (((AreaLevelLoad *)&LevelLoad)[index].level == level_index &&
-            ((AreaLevelLoad *)&LevelLoad)[index].story ==
-                ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story &&
-            ((AreaLevelLoad *)&LevelLoad)[index].freeplay ==
-                ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay) {
+        if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].level == level_index &&
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].story ==
+                ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story &&
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].freeplay ==
+                ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay) {
           break;
         }
       }
       if (index != LevelLoadCount) {
         continue;
       }
-      ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].level = (i16)level_index;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].level = (i16)level_index;
       if (NuFParGetWord(fp) == 0) {
         continue;
       }
@@ -1733,18 +1734,18 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
       if (level_index == -1 || LDataList[level_index].area_index != area) {
         continue;
       }
-      ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].first = (i16)level_index;
-      ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second = -1;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].first = (i16)level_index;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second = -1;
       if (NuFParGetWord(fp) != 0) {
         Level_FindByName(fp->word_buf, &level_index);
         if (level_index != -1 && LDataList[level_index].area_index == area) {
-          ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second =
+          ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second =
               (i16)level_index;
         }
       }
-      if (((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second == -1) {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second =
-            ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].first;
+      if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second == -1) {
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second =
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].first;
       }
       ++LevelLoadCount;
     } else if (area != -1 && NuStrICmp(fp->word_buf, "music") == 0) {
@@ -2087,7 +2088,6 @@ struct AreaMenuView5fc600 {
   i32 f68;
 };
 extern i32 g_unk009629c4;
-extern i32 ChallengeMode;
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 extern LEVELDATA *LDataList;

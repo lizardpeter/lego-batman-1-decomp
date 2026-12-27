@@ -17,6 +17,8 @@
 #include <string.h>
 
 #include "../nucore/numem_unk_api.h"
+#include "../numusic/sfx_unk_vars.h"
+#include "crc_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00557fc0
@@ -195,11 +197,10 @@ typedef struct SFX_GROUP { // size 0x8
 
 u32 nusound_seed = 0x20558057;
 
-extern i16 NuSound3GroupSampleIds[512];
 
-extern SFX_GROUP NuSound3Groups[128];
+// GLOBAL: LEGOBATMAN 0x009e81c8
+Unk_009e81c8_s g_unk009e81c8;
 
-extern u16 SfxBits[100];
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005584d0
@@ -208,7 +209,7 @@ void SetSfxBit_OnEx(i32 sfx_id) {
   if ((u32)sfx_id <= 0x63f) {
     word = sfx_id / 16;
     if (word < 100) {
-      SfxBits[word] |= (u16)(1u << (sfx_id & 0xf));
+      ((u16 *)SfxBits)[word] |= (u16)(1u << (sfx_id & 0xf));
     }
   }
 }
@@ -220,7 +221,7 @@ void SetSfxBit_OffEx(i32 sfx_id) {
   if ((u32)sfx_id <= 0x63f) {
     word = sfx_id / 16;
     if (word < 100) {
-      SfxBits[word] &= (u16)(0xffff - (1u << (sfx_id & 0xf)));
+      ((u16 *)SfxBits)[word] &= (u16)(0xffff - (1u << (sfx_id & 0xf)));
     }
   }
 }
@@ -232,7 +233,7 @@ i32 SfxBitEx(i32 sfx_id) {
   if ((u32)sfx_id <= 0x63f) {
     word = sfx_id / 16;
     if (word < 100) {
-      if (SfxBits[word] & (u16)(1 << (sfx_id & 0xf))) {
+      if (((u16 *)SfxBits)[word] & (u16)(1 << (sfx_id & 0xf))) {
         return 1;
       }
       return 0;
@@ -258,7 +259,7 @@ void SetSfxBitOnByIndex(i32 index) {
     if ((u32)sfx_id <= 0x63f) {
       word = sfx_id / 16;
       if (word < 100) {
-        SfxBits[word] |= (u16)(1u << (sfx_id & 0xf));
+        ((u16 *)SfxBits)[word] |= (u16)(1u << (sfx_id & 0xf));
       }
     }
   }
@@ -349,13 +350,12 @@ i32 SfxBitTab(const u16 *bits, i32 index) {
 // FUNCTION: LEGOBATMAN 0x00558800
 void SfxBitsSetAll(u16 *bits) { memset(bits, -1, 200); }
 
-extern u16 g_unk009e9468[100];
 
 // FUNCTION: LEGOBATMAN 0x00558820
-void SfxBitsCopyFromGlobal(u16 *bits) { NuMemCpy(bits, g_unk009e9468, 200); }
+void SfxBitsCopyFromGlobal(u16 *bits) { NuMemCpy(bits, ((u16 *)SfxBits), 200); }
 
 // FUNCTION: LEGOBATMAN 0x00558840
-void SfxBitsCopyToGlobal(u16 *bits) { NuMemCpy(g_unk009e9468, bits, 200); }
+void SfxBitsCopyToGlobal(u16 *bits) { NuMemCpy(((u16 *)SfxBits), bits, 200); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -367,11 +367,10 @@ void SfxBitMaskTable(u16 *bits, const u16 *mask) {
   }
 }
 
-extern u16 g_unk00a0f8f0[100];
 
 // FUNCTION: LEGOBATMAN 0x005588c0
 void SfxBitsCopyGlobalToGlobal(void) {
-  NuMemCpy(g_unk009e9468, g_unk00a0f8f0, 200);
+  NuMemCpy(((u16 *)SfxBits), ((u16 *)g_globalSfxBits), 200);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -380,7 +379,7 @@ void SfxBitsCopyGlobalToGlobal(void) {
 void PrepareSounds(const u16 *sounds) {
   i32 index;
   for (index = 0; index < 100; index++) {
-    SfxBits[index] |= sounds[index];
+    ((u16 *)SfxBits)[index] |= sounds[index];
   }
 }
 
@@ -390,7 +389,7 @@ void PrepareSounds(const u16 *sounds) {
 void PrepareAllSounds(void) {
   i32 index;
   for (index = 0; index < 100; index++) {
-    SfxBits[index] = 0xffff;
+    ((u16 *)SfxBits)[index] = 0xffff;
   }
 }
 
@@ -400,34 +399,33 @@ void PrepareAllSounds(void) {
 void MaskSounds(const u16 *mask) {
   i32 index;
   for (index = 0; index < 100; index++) {
-    SfxBits[index] &= mask[index];
+    ((u16 *)SfxBits)[index] &= mask[index];
   }
 }
 
 i32 g_numGroups;
-extern i32 g_lenGroupBuffer;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005589c0
 void GroupBuffer_MoveToEnd(i32 group_id) {
   i32 buffer_length = g_lenGroupBuffer;
-  i32 first_sample = NuSound3Groups[group_id].first_sample;
-  i32 sample_count = NuSound3Groups[group_id].sample_count;
+  i32 first_sample = ((SFX_GROUP *)&g_unk009e81c8)[group_id].first_sample;
+  i32 sample_count = ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count;
   i32 group_end = sample_count + first_sample;
   i32 index;
 
   if (group_end == buffer_length) {
     return;
   }
-  NuSound3Groups[group_id].first_sample = (i16)buffer_length;
-  NuMemCpy(&NuSound3GroupSampleIds[buffer_length],
-           &NuSound3GroupSampleIds[first_sample], sample_count * 2);
-  NuMemCpy(&NuSound3GroupSampleIds[first_sample],
-           &NuSound3GroupSampleIds[group_end],
+  ((SFX_GROUP *)&g_unk009e81c8)[group_id].first_sample = (i16)buffer_length;
+  NuMemCpy(&((i16 *)g_groupBuffer)[buffer_length],
+           &((i16 *)g_groupBuffer)[first_sample], sample_count * 2);
+  NuMemCpy(&((i16 *)g_groupBuffer)[first_sample],
+           &((i16 *)g_groupBuffer)[group_end],
            (g_lenGroupBuffer - first_sample) * 2);
   for (index = 0; index < g_numGroups; index++) {
-    if (NuSound3Groups[index].first_sample > first_sample) {
-      NuSound3Groups[index].first_sample -= (i16)sample_count;
+    if (((SFX_GROUP *)&g_unk009e81c8)[index].first_sample > first_sample) {
+      ((SFX_GROUP *)&g_unk009e81c8)[index].first_sample -= (i16)sample_count;
     }
   }
 }
@@ -438,21 +436,21 @@ void GroupBuffer_AddToGroup(i32 group_id, i32 sample_id) {
   if (g_lenGroupBuffer == 0x4b0) {
     return;
   }
-  NuSound3GroupSampleIds[g_lenGroupBuffer++] = (i16)sample_id;
-  NuSound3Groups[group_id].sample_count++;
-  NuSound3Groups[group_id].cursor = 0;
+  ((i16 *)g_groupBuffer)[g_lenGroupBuffer++] = (i16)sample_id;
+  ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count++;
+  ((SFX_GROUP *)&g_unk009e81c8)[group_id].cursor = 0;
 }
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00558aa0
 void GroupBuffer_RemoveFromGroup(i32 group_id, i32 sample_id) {
-  i32 first_sample = NuSound3Groups[group_id].first_sample;
-  i32 group_end = first_sample + NuSound3Groups[group_id].sample_count;
+  i32 first_sample = ((SFX_GROUP *)&g_unk009e81c8)[group_id].first_sample;
+  i32 group_end = first_sample + ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count;
   i32 found = -1;
   i32 index;
 
   for (index = first_sample; index < group_end; index++) {
-    if (NuSound3GroupSampleIds[index] == sample_id) {
+    if (((i16 *)g_groupBuffer)[index] == sample_id) {
       found = index;
       break;
     }
@@ -460,11 +458,11 @@ void GroupBuffer_RemoveFromGroup(i32 group_id, i32 sample_id) {
   if (found == -1) {
     return;
   }
-  NuMemCpy(&NuSound3GroupSampleIds[found], &NuSound3GroupSampleIds[found + 1],
+  NuMemCpy(&((i16 *)g_groupBuffer)[found], &((i16 *)g_groupBuffer)[found + 1],
            (g_lenGroupBuffer - found - 1) * 2);
   g_lenGroupBuffer--;
-  NuSound3Groups[group_id].sample_count--;
-  NuSound3Groups[group_id].cursor = 0;
+  ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count--;
+  ((SFX_GROUP *)&g_unk009e81c8)[group_id].cursor = 0;
 }
 
 typedef struct SOUNDINFO_00558c20 {
@@ -475,8 +473,6 @@ typedef struct SOUNDINFO_00558c20 {
 
 extern SOUNDINFO_00558c20 *g_soundInfoGroups;
 i32 g_soundNameIndex;
-// GLOBAL: LEGOBATMAN 0x00a28b44
-extern i32 g_sfxFileCount;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00558b20
@@ -488,18 +484,18 @@ void GroupBuffer_RemoveGroup(i32 group_id) {
   if (group_id == -1) {
     return;
   }
-  first_sample = NuSound3Groups[group_id].first_sample;
-  sample_count = NuSound3Groups[group_id].sample_count;
-  NuMemCpy(&NuSound3GroupSampleIds[first_sample],
-           &NuSound3GroupSampleIds[first_sample + sample_count],
+  first_sample = ((SFX_GROUP *)&g_unk009e81c8)[group_id].first_sample;
+  sample_count = ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count;
+  NuMemCpy(&((i16 *)g_groupBuffer)[first_sample],
+           &((i16 *)g_groupBuffer)[first_sample + sample_count],
            (g_lenGroupBuffer - sample_count - first_sample) * 2);
   g_lenGroupBuffer -= sample_count;
   for (index = 0; index < g_numGroups; index++) {
-    if (NuSound3Groups[index].first_sample > first_sample) {
-      NuSound3Groups[index].first_sample -= (i16)sample_count;
+    if (((SFX_GROUP *)&g_unk009e81c8)[index].first_sample > first_sample) {
+      ((SFX_GROUP *)&g_unk009e81c8)[index].first_sample -= (i16)sample_count;
     }
   }
-  NuMemCpy(&NuSound3Groups[group_id], &NuSound3Groups[group_id + 1],
+  NuMemCpy(&((SFX_GROUP *)&g_unk009e81c8)[group_id], &((SFX_GROUP *)&g_unk009e81c8)[group_id + 1],
            (g_numGroups - 1) * sizeof(SFX_GROUP));
   g_numGroups--;
   if (g_soundInfoGroups != 0) {
@@ -520,11 +516,11 @@ void GroupBuffer_RemoveGroup(i32 group_id) {
 i32 GroupBuffer_MakeGroup(i32 sound_index) {
   i32 n = g_numGroups;
   if (n != 0xf0 && g_soundInfoGroups != 0 && g_lenGroupBuffer != 0x4b0) {
-    NuSound3Groups[n].first_sample = (i16)g_lenGroupBuffer;
-    NuSound3Groups[n].sample_count = 1;
-    NuSound3Groups[g_numGroups].cursor = 0;
+    ((SFX_GROUP *)&g_unk009e81c8)[n].first_sample = (i16)g_lenGroupBuffer;
+    ((SFX_GROUP *)&g_unk009e81c8)[n].sample_count = 1;
+    ((SFX_GROUP *)&g_unk009e81c8)[g_numGroups].cursor = 0;
     g_soundInfoGroups[sound_index].group = (i16)n;
-    NuSound3GroupSampleIds[g_lenGroupBuffer] = (i16)sound_index;
+    ((i16 *)g_groupBuffer)[g_lenGroupBuffer] = (i16)sound_index;
     g_lenGroupBuffer++;
     return g_numGroups++;
   }
@@ -534,11 +530,11 @@ i32 GroupBuffer_MakeGroup(i32 sound_index) {
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00558ca0
 i32 GroupBuffer_InGroup(i32 group_id, i32 sample_id) {
-  i32 index = NuSound3Groups[group_id].first_sample;
-  i32 group_end = index + NuSound3Groups[group_id].sample_count;
+  i32 index = ((SFX_GROUP *)&g_unk009e81c8)[group_id].first_sample;
+  i32 group_end = index + ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count;
 
   for (; index < group_end; index++) {
-    if (NuSound3GroupSampleIds[index] == sample_id) {
+    if (((i16 *)g_groupBuffer)[index] == sample_id) {
       return 1;
     }
   }
@@ -548,7 +544,7 @@ i32 GroupBuffer_InGroup(i32 group_id, i32 sample_id) {
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00558ce0
 i32 GroupBuffer_GetSample(i32 group_id, i32 sequential) {
-  SFX_GROUP *group = &NuSound3Groups[group_id];
+  SFX_GROUP *group = &((SFX_GROUP *)&g_unk009e81c8)[group_id];
   i32 first_sample = group->first_sample;
   i32 sample_count = group->sample_count;
 
@@ -559,27 +555,27 @@ i32 GroupBuffer_GetSample(i32 group_id, i32 sequential) {
     if (group->cursor >= sample_count) {
       group->cursor = 0;
     }
-    return NuSound3GroupSampleIds[first_sample + cursor];
+    return ((i16 *)g_groupBuffer)[first_sample + cursor];
   }
 
   nusound_seed = NuRandIntSeeded(&nusound_seed);
   if (sample_count == 0) {
     sample_count = 1;
   }
-  return NuSound3GroupSampleIds[first_sample +
+  return ((i16 *)g_groupBuffer)[first_sample +
                                 ((nusound_seed >> 16) % sample_count)];
 }
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00558d60
 i32 GroupBuffer_GetNumInGroup(i32 group_id) {
-  return NuSound3Groups[group_id].sample_count;
+  return ((SFX_GROUP *)&g_unk009e81c8)[group_id].sample_count;
 }
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00558d70
 i32 GroupBuffer_GetSampleByIndex(i32 group_id, i32 sample_index) {
-  return NuSound3GroupSampleIds[NuSound3Groups[group_id].first_sample +
+  return ((i16 *)g_groupBuffer)[((SFX_GROUP *)&g_unk009e81c8)[group_id].first_sample +
                                 sample_index];
 }
 

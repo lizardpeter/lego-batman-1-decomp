@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "gameapi_types.h"
+#include "screen_unk_vars.h"
 #include "sfx_unk.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -469,8 +470,6 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *BatcaveLevelE;
 // GLOBAL: LEGOBATMAN 0x00acb6e0
 extern LEVELDATA_s *g_unk00acb6e0;
-// GLOBAL: LEGOBATMAN 0x00a97d6c
-extern FadeSystem g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x0095f750
 extern i32 GAMEPAD_SKIP; // skip buttons
 
@@ -524,7 +523,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
           NewLData = BatcaveLevelE;
         }
         fade_type.type = 3;
-        g_unk00a97d6c.SetFade(fade_type, 0);
+        (*(FadeSystem *)&g_unk00a97d6c).SetFade(fade_type, 0);
       }
       progress = 1.0f - CreditsTime;
       if (progress < 0.0f) {
@@ -534,7 +533,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
     }
     CreditsAlpha = NuSinApprox((i32)(progress * 16384.0));
   } else {
-    if (g_unk00a97d6c.fade == 0.0f) {
+    if ((*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f) {
       CreditsTime += FRAMETIME;
     }
     if (CreditsFinishedTime > 0.0f) {

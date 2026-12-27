@@ -5,7 +5,12 @@
 #include "unk_004395a0_api.h"
 
 #include "../gameapi/area_unk.h"
+#include "../gameapi/doors_unk_vars.h"
 #include "../gameapi/gizobstacle_unk.h"
+#include "../gameapi/playeritems_unk_vars.h"
+#include "../gameapi/unk_00659930_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
+#include "../nu2api/gamelib/unk_0067e270_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -54,7 +59,10 @@
 #include "unk_0040a860_api.h"
 #include "unk_0040d270_api.h"
 #include "unk_00431950_api.h"
+#include "unk_00431950_vars.h"
+#include "unk_004395a0_vars.h"
 #include "unk_0044c5d0_api.h"
+#include "unk_004b18d0_vars.h"
 #include "unk_004e26d0_api.h"
 #include "unk_004ff120_api.h"
 
@@ -517,8 +525,7 @@ struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
 // GLOBAL: LEGOBATMAN 0x00ab08b4
-extern i32
-    CompletionPointInfo[7]; // the points behind COMPLETIONPOINTS, by kind
+CompletionPointInfo_vars CompletionPointInfo;
 // GLOBAL: LEGOBATMAN 0x00a958a4
 union variptr_u;
 extern variptr_u permbuffer_ptr;
@@ -736,7 +743,7 @@ CHEAT_s Cheat[72] = {
     {"immunetofreeze", &tCHEAT_IMMUNETOFREEZE, 0},                  // 50
     {"extrahearts", &tCHEAT_EXTRAHEARTS, 0},                        // 51
     {"alwaysscoremultiply", &tCHEAT_ALWAYSSCOREMULTIPLY, 0x200000}, // 52
-    {"adaptivedifficulty", &tCHEAT_ADAPTIVEDIFFICULTY, 0x1000000},  // 53
+    {"(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty)", &tCHEAT_ADAPTIVEDIFFICULTY, 0x1000000},  // 53
     {"sonardisable", &tCHEAT_SONAR_DISABLE, 0x2000000},             // 54
     {"sonar360", &tCHEAT_SONAR_360, 0x2000000},                     // 55
     {"sonarbats", &tCHEAT_SONAR_BATS, 0x2000000},                   // 56
@@ -1514,8 +1521,6 @@ extern i16 g_unk009cd7bc;
 extern i16 g_unk009cd7ec;
 // GLOBAL: LEGOBATMAN 0x009cd870
 i16 g_unk009cd870;
-// GLOBAL: LEGOBATMAN 0x009cd878
-extern i16 g_unk009cd878;
 // GLOBAL: LEGOBATMAN 0x009cd8ac
 extern i16 tON;
 // GLOBAL: LEGOBATMAN 0x009cd8b0
@@ -1614,8 +1619,6 @@ extern i32 g_unk00a97d28;
 extern void (*g_unk00a97d48)(f32 *);
 // GLOBAL: LEGOBATMAN 0x00a97d68
 extern i32 (*g_unk00a97d68)(void);
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab0580
 extern i32 (*MatrixReflection_CanOverrideFn)(void);
 // GLOBAL: LEGOBATMAN 0x00ab06d4
@@ -1791,8 +1794,6 @@ extern void *g_unk00ac9ff8;
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00ac9ffc
 extern void (*g_unk00ac9ffc)(char *, numtx_s *, char *, f32);
-// GLOBAL: LEGOBATMAN 0x00aca000
-extern void *g_unk00aca000;
 struct Unk_004e29d0_Info;
 struct Unk_004e29d0_Obj;
 struct AiAlertObj;
@@ -1825,8 +1826,6 @@ i32 g_unk00aca908;
 struct Unk60f560Entry;
 // GLOBAL: LEGOBATMAN 0x00aca90c
 extern Unk60f560Entry *g_unk00aca90c;
-// GLOBAL: LEGOBATMAN 0x00acb084
-extern void *g_unk00acb084;
 // GLOBAL: LEGOBATMAN 0x00acb6c4
 extern i32 (*g_unk00acb6c4)(void);
 // GLOBAL: LEGOBATMAN 0x00acb6d0
@@ -1907,14 +1906,10 @@ extern i32 g_unk00ad10b4;
 extern i16 *g_unk00ad117c;
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
-// GLOBAL: LEGOBATMAN 0x00ad1d58
-extern void *g_unk00ad1d58;
 // GLOBAL: LEGOBATMAN 0x00ad1dc0
 extern i32 (*g_unk00ad1dc0)(char *obj);
 // GLOBAL: LEGOBATMAN 0x00ad1dc4
 extern i16 (*g_unk00ad1dc4)(void *);
-// GLOBAL: LEGOBATMAN 0x00ad39dc
-extern void *g_unk00ad39dc;
 // GLOBAL: LEGOBATMAN 0x00937928
 extern char g_unk00937928[];
 // GLOBAL: LEGOBATMAN 0x0093faa8
@@ -1956,7 +1951,7 @@ void InitGameAfterConfig(void) {
   Unk_004e59a0((Unk004e59a0Ent *)g_unk00937928);
   for (i = 0; i < EPISODECOUNT; i++) {
     COMPLETIONPOINTS += g_unk00ab08d4;
-    CompletionPointInfo[0] += g_unk00ab08d4;
+    CompletionPointInfo.f_0[0] += g_unk00ab08d4;
     if (EpisodeGoldBrickForSuperStory != 0) {
       GOLDBRICKPOINTS++;
     }
@@ -1971,42 +1966,42 @@ void InitGameAfterConfig(void) {
     }
     if ((area->flags & 0x100) != 0) {
       COMPLETIONPOINTS += g_unk00ab08d8;
-      CompletionPointInfo[1] += g_unk00ab08d8;
+      CompletionPointInfo.f_0[1] += g_unk00ab08d8;
       if (EpisodeGoldBrickForSuperBonus != 0) {
         GOLDBRICKPOINTS++;
       }
     } else if ((area->flags & 4) != 0) {
       COMPLETIONPOINTS += g_unk00ab08dc;
-      CompletionPointInfo[1] += g_unk00ab08dc;
+      CompletionPointInfo.f_0[1] += g_unk00ab08dc;
       if (g_unk00ab0928 != 0) {
         GOLDBRICKPOINTS++;
       }
     } else {
       COMPLETIONPOINTS += g_unk00ab08e0;
-      CompletionPointInfo[1] += g_unk00ab08e0;
+      CompletionPointInfo.f_0[1] += g_unk00ab08e0;
       if (g_unk00ab0910 != 0 && (area->flags & 0x800) == 0) {
         GOLDBRICKPOINTS++;
       }
       if ((ADataList[i].flags & 0x10) != 0) {
         COMPLETIONPOINTS += g_unk00ab08e8;
-        CompletionPointInfo[1] += g_unk00ab08e8;
+        CompletionPointInfo.f_0[1] += g_unk00ab08e8;
         if (g_unk00ab0914 != 0) {
           GOLDBRICKPOINTS++;
         }
         COMPLETIONPOINTS += g_unk00ab08ec;
-        CompletionPointInfo[1] += g_unk00ab08ec;
+        CompletionPointInfo.f_0[1] += g_unk00ab08ec;
         if (g_unk00ab0918 != 0) {
           GOLDBRICKPOINTS++;
         }
         if (g_unk00ab090c != 0) {
           COMPLETIONPOINTS += g_unk00ab08ec;
-          CompletionPointInfo[1] += g_unk00ab08ec;
+          CompletionPointInfo.f_0[1] += g_unk00ab08ec;
           if (g_unk00ab0918 != 0) {
             GOLDBRICKPOINTS++;
           }
         }
         COMPLETIONPOINTS += g_unk00ab08f0 + g_unk00ab08e4;
-        CompletionPointInfo[1] += g_unk00ab08f0 + g_unk00ab08e4;
+        CompletionPointInfo.f_0[1] += g_unk00ab08f0 + g_unk00ab08e4;
         if (g_unk00ab0924 != 0) {
           GOLDBRICKPOINTS++;
         }
@@ -2057,7 +2052,7 @@ void InitGameAfterConfig(void) {
   Collection_Configure("chars\\collection.txt", &permbuffer_ptr,
                        &permbuffer_end);
   COMPLETIONPOINTS += g_unk00ad0bf8 * g_unk00ab08d0;
-  CompletionPointInfo[2] += g_unk00ad0bf8 * g_unk00ab08d0;
+  CompletionPointInfo.f_0[2] += g_unk00ad0bf8 * g_unk00ab08d0;
   g_unk00acb6d0 = g_unk00937bbc;
   g_unk00acb6d4 = g_unk009c5a18;
   g_unk00a97d28 = 1;
@@ -2404,7 +2399,7 @@ void InitGameAfterConfig(void) {
   (*(void **)&g_unk00ac9ff4) = (void *)FUN_004e29d0;
   g_unk00ac9ff8 = (void *)PartCollide_3D;
   (*(void **)&g_unk00ac9ffc) = (void *)FUN_004e2b10;
-  g_unk00aca000 = (void *)FUN_004e3060;
+  (*(void **)&g_unk00aca000) = (void *)FUN_004e3060;
   (*(void **)&g_unk00aca00c) = (void *)Unk_ReturnZero_004e3370;
   (*(void **)&g_unk00aca010) = (void *)Unk_004e3380;
   (*(void **)&g_unk00967808) = (void *)Unk_00433880;
@@ -2536,7 +2531,7 @@ void InitGameAfterConfig(void) {
   type.u0e = -1;
   type.light = -1;
   type.u0a = -1;
-  type.v10 = v000;
+  type.v10 = g_unk00ab056c.v000_2;
   type.u28 = g_unk00936408;
   type.u2a = 3;
   NuStrCpy(type.name, "PengDetonator");
@@ -2554,7 +2549,7 @@ void InitGameAfterConfig(void) {
   type.u0e = -1;
   type.light = -1;
   type.u0a = -1;
-  type.v10 = v000;
+  type.v10 = g_unk00ab056c.v000_2;
   type.u28 = -1;
   type.u2a = 1;
   NuStrCpy(type.name, "TechDecoy");
@@ -2602,12 +2597,12 @@ void InitGameAfterConfig(void) {
   for (i = 0; i < CheatSystem->count; i++) {
     if ((CheatSystem->entries[i].cheat->flags & 0x1000000) == 0) {
       COMPLETIONPOINTS += g_unk00ab08f8;
-      CompletionPointInfo[4] += g_unk00ab08f8;
+      CompletionPointInfo.f_0[4] += g_unk00ab08f8;
     }
   }
   for (i = 0; i < g_unk00ab0908; i++) {
     COMPLETIONPOINTS += g_unk00ab0900;
-    CompletionPointInfo[6] += g_unk00ab0900;
+    CompletionPointInfo.f_0[6] += g_unk00ab0900;
     GOLDBRICKPOINTS++;
   }
   g_unk00a95818 = &tNULL;

@@ -20,6 +20,7 @@
 #include "../../../nu2api/numath/nurand.h"
 #include "../../../nu2api/numath/nutrig.h"
 #include "../../../nu2api/numath/nutrig_unk.h"
+#include "../../apiobject_unk_vars.h"
 #include "../../gameapi_types.h"
 #include "../ai_types.h"
 #include "../aisys_alloc.h"
@@ -1420,8 +1421,6 @@ struct APICHARSYS_s {
   u16 model_id_capacity; // 0x08
 };
 
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 
 struct OverrideAnimPacket_s {
   u8 pad0[0x126];

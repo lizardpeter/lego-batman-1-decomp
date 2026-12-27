@@ -15,6 +15,7 @@
 #include "../nucore/numem_unk_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "nucamera_gen_vars.h"
 #include "numainfilter_gen_unk_api.h"
 #include "unk_006f3b70_api.h"
 
@@ -94,7 +95,8 @@ typedef struct nucamerareflect_s { // size 0x84
   u32 unknown_44[16];              // 0x44
 } NUCAMERAREFLECT;
 
-extern NUCAMERAREFLECT global_reflect;
+// GLOBAL: LEGOBATMAN 0x029f3390
+global_reflect_vars global_reflect;
 
 struct Unk7162f0Block {
   u32 d[27];
@@ -160,7 +162,7 @@ extern f32 g_unk029e3c70[16];
 // GLOBAL: LEGOBATMAN 0x029e3cb0
 extern f32 g_unk029e3cb0[16];
 // GLOBAL: LEGOBATMAN 0x029e3cf0
-extern f32 g_unk029e3cf0[16];
+f32 g_unk029e3cf0[16];
 // GLOBAL: LEGOBATMAN 0x029e3d40
 extern f32 g_unk029e3d40[16];
 // GLOBAL: LEGOBATMAN 0x029e3d80
@@ -435,9 +437,9 @@ void GetUnk7162f0(Unk7162f0Block *out) { *out = g_unk029f3d20; }
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00716310
 extern "C" void NuCameraSetReflect(NUCAMERA *camera, NUCAMERAREFLECT *reflect) {
-  global_reflect = *reflect;
+  (*(NUCAMERAREFLECT *)&global_reflect) = *reflect;
   NuCameraSet(camera);
-  *reflect = global_reflect;
+  *reflect = (*(NUCAMERAREFLECT *)&global_reflect);
 }
 
 NUVEC cam_axes = {1.0f, 1.0f, 1.0f};

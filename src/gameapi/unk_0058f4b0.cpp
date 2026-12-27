@@ -4,6 +4,7 @@
 #include "../nu2api/nucore/numem.h"
 #include "gameapi_types.h"
 #include "rtlhelper.h"
+#include "sfx_unk_vars.h"
 #include "unk_0058b6d0_api.h"
 #include <stddef.h>
 
@@ -27,7 +28,6 @@ struct Unk58f350IV3 {
 };
 // GLOBAL: LEGOBATMAN 0x00ad3b60
 struct nuvec_s;
-extern nuvec_s nuvec_zero;
 struct nuvec_s;
 Unk58f350IV3 g_unk00969610 = {0, 0, 1065353216};
 i32 g_unk00a37464;

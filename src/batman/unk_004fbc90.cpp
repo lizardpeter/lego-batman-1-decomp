@@ -3,6 +3,7 @@
 
 #include "unk_004fbc90_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -650,8 +651,6 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
   return 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern NUVEC v000;
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
 
@@ -754,7 +753,7 @@ void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
     if (target_position != NULL) {
       NuVecSub(&delta, target_position, &bolt->position);
     } else {
-      delta = v000;
+      delta = (*(NUVEC *)&g_unk00ab056c);
     }
     height = (f32)(delta.y + (f64)0.1f);
     delta.y = 0.0f;
@@ -860,7 +859,7 @@ void Torpedo_Ricochet(TorpBolt *bolt, TORPEDOPACKET *packet) {
     packet->ricochet_time += FRAMETIME;
   } else if ((flags & 8) != 0) {
     packet->flags = flags & ~0x18;
-    packet->ricochet_position = v000;
+    packet->ricochet_position = (*(NUVEC *)&g_unk00ab056c);
   }
   bolt->lifetime = (f32)(bolt->time + (f64)0.0001f);
 }

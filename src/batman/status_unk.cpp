@@ -1,7 +1,10 @@
 // batman/, file unknown: status screen stages (0x00481070).
 
 #include "../gameapi/area_unk.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gamemsg_unk.h"
+#include "../gameapi/gamestatus_lsw_unk_vars.h"
+#include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/sfx_unk.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -510,8 +513,6 @@ extern OPTIONSSAVE_s *Game_OptionsSave;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern struct WORLDINFO_s *WORLD;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x0047f9b0
 void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
@@ -1073,8 +1074,6 @@ extern ADDGAMEMSG AddGameMsg_Default;
 i32 g_unk00ab0878[1];
 // GLOBAL: LEGOBATMAN 0x00ad12a4
 extern f32 g_unk00ad12a4;
-// GLOBAL: LEGOBATMAN 0x00ad1958
-extern u8 g_unk00ad1958[];
 // GLOBAL: LEGOBATMAN 0x009cd788
 extern i16 g_unk009cd788;
 
@@ -1155,12 +1154,12 @@ void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                   0.7f, second != 0 ? 8 : 2, 0, 255, 0, 0.35f, 1, 0, 0,
                   opacity);
     }
-    FUN_004de370(STATSPOSY, g_unk00ad1958[0], g_unk00ad1958[1], g_unk00ad12a4,
+    FUN_004de370(STATSPOSY, g_unk00ad18a8.f_b0[0], g_unk00ad18a8.f_b0[1], g_unk00ad12a4,
                  g_unk00ab0878);
   } else if (stage->shown != 0) {
     f32 alpha = StatusFinishedAlpha(packet);
     if (packet->stage->type != 0x19) {
-      FUN_004de370(STATSPOSY, g_unk00ad1958[0], g_unk00ad1958[1], alpha,
+      FUN_004de370(STATSPOSY, g_unk00ad18a8.f_b0[0], g_unk00ad18a8.f_b0[1], alpha,
                    g_unk00ab0878);
     }
   }
@@ -1227,8 +1226,6 @@ void FUN_004818e0(Unk4818e0State *s, Unk4818e0Player *p, f32 dt) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 
 // FUNCTION: LEGOBATMAN 0x00481a70
 void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
@@ -1244,7 +1241,7 @@ void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     stage->timer = now;
     if (stage->timer >= stage->duration) {
       FUN_00650410(packet->bc8);
-      FadeSysFade = 1.0f;
+      g_unk00a97d6c.FadeSysFade = 1.0f;
     }
     break;
   }

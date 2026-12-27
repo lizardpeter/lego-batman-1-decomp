@@ -3,6 +3,7 @@
 #include "game_deb_unk_api.h"
 
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/parts_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -68,6 +69,9 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 #include "../nu2api/nu3d/nuspecial.h"
 
 #include "../nu2api/nu3d/nugscn_unk.h"
+#include "game_deb_unk_vars.h"
+// GLOBAL: LEGOBATMAN 0x009f78a0
+i32 g_unk009f78a0[8];
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
@@ -207,7 +211,8 @@ i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
 
 i32 DebrisCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
 
-extern NUVEC debris_collide_pt;
+// GLOBAL: LEGOBATMAN 0x00a0f7c0
+NUVEC debris_collide_pt;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005601b0
