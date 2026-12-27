@@ -59,11 +59,6 @@ typedef struct LevLock_vars { // size 0x10
 // GLOBAL: LEGOBATMAN 0x00aca82c
 extern LevLock_vars LevLock;
 
-typedef struct Unk_0093f4f0_s { // size 0x4
-  u8 pad_0[0x4];
-} Unk_0093f4f0_s;
-// GLOBAL: LEGOBATMAN 0x0093f4f0
-extern Unk_0093f4f0_s g_unk0093f4f0;
 
 typedef struct Unk_0093f5e0_s { // size 0x10
   u8 pad_0[0x10];

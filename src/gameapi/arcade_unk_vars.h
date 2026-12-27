@@ -18,8 +18,19 @@ typedef struct Unk_00aca448_s { // size 0x8
 // GLOBAL: LEGOBATMAN 0x00aca448
 extern Unk_00aca448_s g_unk00aca448;
 
-typedef struct Unk_0093f4f4_s { // size 0x4
-  u8 pad_0[0x4];
-} Unk_0093f4f4_s;
-// GLOBAL: LEGOBATMAN 0x0093f4f4
-extern Unk_0093f4f4_s g_unk0093f4f4;
+struct ARCADE_MODE_s {
+  i16 *text;  // 0x0
+  u32 target; // 0x4
+  u32 flags;  // 0x8
+};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093f4f0
+extern ARCADE_MODE_s ArcadeModes[7];
+
+struct HubArcadeEntry {
+  i16 *text; // 0x0
+  i8 index;  // 0x4
+  u8 count;  // 0x5
+};
+// GLOBAL: LEGOBATMAN 0x0093f544
+extern HubArcadeEntry HubArcadeEntries[5];

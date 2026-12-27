@@ -276,21 +276,12 @@ struct Unk4a6580Gc {
   i8 b214;
   u8 pad215[0x240 - 0x215];
 };
-struct Unk4a6580Arcade {
-  u32 f0;
-  u32 f4;
-  u32 f8;
-};
 struct Unk4a6580Coll;
 struct COLLECTION_s;
 struct EXTRAMODEL_s;
 
 // GLOBAL: LEGOBATMAN 0x009c90a4
 extern i32 g_unk009c90a4;
-// GLOBAL: LEGOBATMAN 0x0093f550
-extern i8 g_unk0093f550;
-// GLOBAL: LEGOBATMAN 0x0093f4f8
-Unk_0093f4f8_s g_unk0093f4f8 = {{25, 0, 0, 0, 220, 199, 156, 0, 10, 0, 0, 0, 18, 0, 0, 0, 220, 199, 156, 0, 25, 0, 0, 0, 18, 0, 0, 0, 220, 199, 156, 0, 50, 0, 0, 0, 18, 0, 0, 0, 224, 199, 156, 0, 80, 195, 0, 0, 4, 0, 0, 0, 224, 199, 156, 0, 160, 134, 1, 0, 4, 0, 0, 0, 224, 199, 156, 0, 144, 208, 3, 0, 4}};
 // GLOBAL: LEGOBATMAN 0x009ca014
 i32 FreePlayResidentCount;
 // GLOBAL: LEGOBATMAN 0x009ca158
@@ -328,7 +319,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
   i16 ids[328];
   if (WORLD != 0 && WORLD->area != 0 &&
       (((Unk4a6580Area *)WORLD->area)->flags & 0x40) != 0 && g_unk009c90a4 != 0)
-    flags = ((Unk4a6580Arcade *)&g_unk0093f4f8)[g_unk0093f550].f0;
+    flags = ArcadeModes[HubArcadeEntries[1].index].flags;
   else
     flags = 0;
   FreePlayModelCount = 0;

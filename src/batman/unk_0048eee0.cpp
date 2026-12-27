@@ -320,13 +320,6 @@ i32 Unk_ObjectWeirdTest(SwObj *obj, SwOther *other) {
   return 0;
 }
 
-struct GizPanelModelInfo {
-  i32 special_idx; // 0x00
-  u8 pad4[0x2c - 4];
-  char *use_sfx; // 0x2c
-  char *sfx;     // 0x30
-  u8 pad34[0x3c - 0x34];
-};
 struct GizPanelPlayerData {
   u8 pad0[0x22b];
   u8 b22b; // 0x22b
@@ -351,10 +344,6 @@ struct GizPanelPlayer {
 };
 struct nuinstanim_s;
 struct nuhspecial_s;
-// GLOBAL: LEGOBATMAN 0x0093e71c
-Unk_0093e71c_s g_unk0093e71c = {{240, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 242, 0, 0, 0, 241, 0, 0, 0, 64, 0, 0, 0, 255, 255, 255, 255}};
-// GLOBAL: LEGOBATMAN 0x0093e74c
-char *g_unk0093e74c = "Joker_Buzzer_Motor_lp";
 struct GameObject_s;
 extern GameObject_s *Player[8];
 struct nugscn_s;
@@ -444,6 +433,8 @@ static inline nuvec_s *PanelGetTrackingPosition(GIZPANEL *panel,
   return position;
 }
 
+GizPanelDrawInfo GizPanelModels[1] = {{237, -1, 240, -1, -1, -1, -1, 242, 241, 64, -1, 0.0f, 0.0f, "ElecHand_Mach", "Joker_Buzzer_Motor_lp"}};
+
 // FUNCTION: LEGOBATMAN 0x0048f750
 void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
   nuvec_s position;
@@ -461,7 +452,7 @@ void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
   for (index = 0; index < system->count; ++index) {
     GIZPANEL *panel = &system->panels[index];
     if (panel->b62_0 || panel->output) {
-      i32 idx = ((GizPanelModelInfo *)&g_unk0093e71c)[panel->model_variant].special_idx;
+      i32 idx = GizPanelModels[panel->model_variant].lid;
       if (idx != -1) {
         if (world->lev_objs[idx].active != 0) {
           nuhspecial_s *sp = &world->lev_objs[idx].special;
@@ -501,7 +492,7 @@ void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
       }
     }
     if (panel->output) {
-      PlaySfx((&g_unk0093e74c)[panel->model_variant * 15], &panel->position);
+      PlaySfx(GizPanelModels[panel->model_variant].motor_sfx, &panel->position);
     }
     if (nearest_player != NULL) {
       u16 previous_x = panel->arm_pitch;
@@ -551,24 +542,6 @@ void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
   }
 }
 
-struct GizPanelDrawInfo {
-  i32 base;       // 0x00
-  i32 i4;         // 0x04
-  i32 lid;        // 0x08
-  i32 handle;     // 0x0c
-  i32 animated;   // 0x10
-  i32 i14;        // 0x14
-  i32 transition; // 0x18
-  i32 state_on;   // 0x1c
-  i32 state_off;  // 0x20
-  i32 target;     // 0x24
-  i32 arm;        // 0x28
-  f32 arm_y;      // 0x2c
-  f32 arm_z;      // 0x30
-  u8 pad34[0x3c - 0x34];
-};
-// GLOBAL: LEGOBATMAN 0x0093e714
-Unk_0093e714_s g_unk0093e714 = {{237, 0, 0, 0, 255, 255, 255, 255}};
 // GLOBAL: LEGOBATMAN 0x0093e704
 f32 g_unk0093e704 = -0.123f;
 // GLOBAL: LEGOBATMAN 0x0093e708
@@ -600,7 +573,7 @@ void GizPanels_Draw(void *world_pointer, void *unused, f32 unused_time) {
   numtx_s base_matrix;
   for (i32 i = 0; i < system->count; i++) {
     GIZPANEL *panel = &system->panels[i];
-    GizPanelDrawInfo *info = &((GizPanelDrawInfo *)&g_unk0093e714)[panel->model_variant];
+    GizPanelDrawInfo *info = &GizPanelModels[panel->model_variant];
     if (!panel->b62_2 && editor_active == 0) {
       continue;
     }
@@ -893,8 +866,6 @@ void GizPanels_StoreProgress(void *world_ptr, void *unused, void *data) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x0093e748
-char *g_unk0093e748 = "ElecHand_Mach";
 
 void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count,
                          i32 max_sfx_count);
@@ -905,10 +876,10 @@ void GizPanels_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids,
   WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
   if (world->gizpanel_sys == NULL || world->gizpanel_sys->count == 0)
     return;
-  if (g_unk0093e748 != NULL)
-    AddLevelSfxFromName(g_unk0093e748, sfx_ids, sfx_count, max_sfx);
-  if (g_unk0093e74c != NULL)
-    AddLevelSfxFromName(g_unk0093e74c, sfx_ids, sfx_count, max_sfx);
+  if (GizPanelModels[0].use_sfx != NULL)
+    AddLevelSfxFromName(GizPanelModels[0].use_sfx, sfx_ids, sfx_count, max_sfx);
+  if (GizPanelModels[0].motor_sfx != NULL)
+    AddLevelSfxFromName(GizPanelModels[0].motor_sfx, sfx_ids, sfx_count, max_sfx);
 }
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
@@ -1050,8 +1021,8 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
       }
       if (object->panel != 0) {
         NewBuzz(object->pad->nupad, 0.1f, 0);
-        if (((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx != 0) {
-          PlaySfx(((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx,
+        if (GizPanelModels[object->panel->model_variant].use_sfx != 0) {
+          PlaySfx(GizPanelModels[object->panel->model_variant].use_sfx,
                   &object->panel->position);
         }
       } else {
@@ -1069,8 +1040,8 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
       }
       if (first) {
         object->flags130c |= 0x2000;
-        if (((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx != 0) {
-          PlaySfx(((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx,
+        if (GizPanelModels[object->panel->model_variant].use_sfx != 0) {
+          PlaySfx(GizPanelModels[object->panel->model_variant].use_sfx,
                   &object->panel->position);
         }
       }

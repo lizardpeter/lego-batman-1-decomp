@@ -3,6 +3,7 @@
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/arcade_unk_api.h"
+#include "../gameapi/arcade_unk_vars.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
@@ -3196,21 +3197,6 @@ static void HubDrawSelectModeMenu(i32 selected, f32 alpha) {
   }
 }
 
-struct HubArcadeEntry {
-  i16 *text;
-  i8 index;
-  u8 count;
-};
-struct HubArcadeMode {
-  i16 *text;
-  u32 target;
-  u32 unk8;
-};
-// GLOBAL: LEGOBATMAN 0x0093f544
-extern HubArcadeEntry HubArcadeEntries[5];
-struct HubArcadeMode;
-// GLOBAL: LEGOBATMAN 0x0093f4f0
-Unk_0093f4f0_s g_unk0093f4f0 = {{216, 199, 156}};
 // GLOBAL: LEGOBATMAN 0x0093f4dc
 i32 HubArcadePointGoals[5] = {5, 10, 25, 50};
 // GLOBAL: LEGOBATMAN 0x009c972c
@@ -3266,15 +3252,15 @@ void HubDrawArcadeMenu(i32 selected, f32 alpha) {
       if (text[0] != 0) {
         NuStrCat(text, ": ");
       }
-      char *mode_name = TTab[*((HubArcadeMode *)&g_unk0093f4f0)[HubArcadeEntries[i].index].text];
+      char *mode_name = TTab[*ArcadeModes[HubArcadeEntries[i].index].text];
       if (mode_name != NULL) {
         NuStrCat(text, mode_name);
       } else {
         NuStrCat(text, "?");
       }
-      if (((HubArcadeMode *)&g_unk0093f4f0)[HubArcadeEntries[i].index].target > 0) {
+      if (ArcadeModes[HubArcadeEntries[i].index].target > 0) {
         NuStrCat(text, " (");
-        Text_MakeScore(((HubArcadeMode *)&g_unk0093f4f0)[HubArcadeEntries[i].index].target, number);
+        Text_MakeScore(ArcadeModes[HubArcadeEntries[i].index].target, number);
         NuStrCat(text, number);
         NuStrCat(text, ")");
       }

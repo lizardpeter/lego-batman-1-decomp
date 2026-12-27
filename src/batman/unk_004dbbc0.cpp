@@ -741,7 +741,6 @@ void FUN_004dda50(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y,
 }
 
 extern i32 Arcade;
-extern i8 g_unk0093f558;
 extern i32 HubArcadePointGoals[];
 extern i32 g_unk00ad1168[];
 
@@ -973,7 +972,7 @@ void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores) {
   i32 in_arcade =
       Arcade != 0 && (((WorldView04de700 *)WORLD)->f130 == 0 ||
                       (((WorldView04de700 *)WORLD)->f130->flags & 0x40) == 0);
-  i32 goal = in_arcade ? HubArcadePointGoals[g_unk0093f558] : 0;
+  i32 goal = in_arcade ? HubArcadePointGoals[HubArcadeEntries[2].index] : 0;
   char text[32];
   if (!(in_arcade != 0 && goal > 0 && g_unk00ad1168[0] == goal - 1 &&
         menu_flash != 0)) {
@@ -1045,10 +1044,6 @@ struct PlayerCoinPacket_004de8f0 {
   u32 coins;
   f32 scale;
   i16 last_coin;
-};
-struct ArcadeMode_004de8f0 {
-  i32 target;
-  i32 unk4[2];
 };
 struct GameObject_s;
 struct IconDrawName;
@@ -1131,8 +1126,6 @@ extern u16 *g_txt_GEN_PCPRESSSTARTP2;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s JoinInTimer;
-// GLOBAL: LEGOBATMAN 0x0093f550
-extern i8 g_unk0093f550;
 // GLOBAL: LEGOBATMAN 0x009437f8
 f32 HudScoreX = 0.61f;
 // GLOBAL: LEGOBATMAN 0x009437f0
@@ -1317,7 +1310,7 @@ void FUN_004de8f0(i32 paused) {
         if ((arcade_flags & 2) != 0) {
           f32 scale;
           NuSPrintf(text, "%i/%i", g_unk00aca448.f_0[player],
-                    ((ArcadeMode_004de8f0 *)&g_unk0093f4f4)[g_unk0093f550].target);
+                    ArcadeModes[HubArcadeEntries[1].index].target);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
           scale = object->coin_packet->scale * HudScoreScale;

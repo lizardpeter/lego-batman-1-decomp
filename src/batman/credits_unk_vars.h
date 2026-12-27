@@ -132,11 +132,6 @@ typedef struct BatcaveLevels_vars { // size 0x18
 // GLOBAL: LEGOBATMAN 0x009ca7a4
 extern BatcaveLevels_vars BatcaveLevels;
 
-typedef struct Unk_0093f4f8_s { // size 0x4c
-  u8 pad_0[0x4c];
-} Unk_0093f4f8_s;
-// GLOBAL: LEGOBATMAN 0x0093f4f8
-extern Unk_0093f4f8_s g_unk0093f4f8;
 
 typedef struct Unk_0093fa28_s { // size 0x28
   u8 pad_0[0x10];
