@@ -144,6 +144,7 @@ char Placeable_CurrentLedFile;
 struct EdString { // size 0x4
   char *data;     // 0x0
   EdString() : data(NULL) {}
+  ~EdString();                   // 0x798d40
   void Assign(char const *text); // 0x798d60
 };
 
@@ -2188,12 +2189,6 @@ struct EdViewItem : public CSListLink<EdViewItem> { // size 0x20
   u32 unknown_1c; // 0x1c
 };
 
-// EdString with a real destructor (0x798bb0 family); the destructor shows in
-// EdView's constructor as an unwind state.
-struct EdViewString : public EdString {
-  ~EdViewString();
-};
-
 struct EdView : public CSListLink<EdView> { // size 0x54
   static void *operator new(size_t size) {
     return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
@@ -2201,7 +2196,7 @@ struct EdView : public CSListLink<EdView> { // size 0x54
 
   EdView();
 
-  EdViewString name;               // 0x08
+  EdString name;                   // 0x08
   EdViewItem *current;             // 0x0c
   EdStack<EdViewItem *, 16> items; // 0x10
 };

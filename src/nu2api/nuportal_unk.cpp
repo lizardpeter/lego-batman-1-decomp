@@ -2361,7 +2361,8 @@ static void drawSceneSphere(NUGSCN *scene, i32 sphere_index) {
 struct PFR_ROOM;
 struct PFR_SCN;
 void PortalFlagRoomVisible(PFR_ROOM *room, PFR_SCN *scene);
-void FUN_006ef5e0(NUGSCN *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum);
+struct PortalScene;
+void FUN_006ef5e0(PortalScene *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum);
 
 // FUNCTION: LEGOBATMAN 0x00731180
 // drawPartialPortal's caller.
@@ -2417,7 +2418,7 @@ static void roomRecursive(NUGSCN *scene, NUPORTAL_FRUSTUM *frustum, i16 room_id,
     if (room_id == NuPortalCameraRoom) {
       PortalFlagRoomVisible((PFR_ROOM *)room, (PFR_SCN *)scene);
     } else {
-      FUN_006ef5e0(scene, room, frustum);
+      FUN_006ef5e0((PortalScene *)scene, room, frustum);
     }
     room->flags |= 4;
     if (depth >= scene->portal_depth) {

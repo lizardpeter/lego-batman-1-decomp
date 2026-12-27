@@ -1,15 +1,6 @@
 symbol	kind
-??0ExcBase070@@QAE@ABU0@@Z	function
-??0ExcBase070@@QAE@XZ	function
-??1EdViewString@@QAE@XZ	function
-??1ExcBase070@@UAE@XZ	function
-??1LengthErrorLike@@UAE@XZ	function
-??1NuMusic@@QAE@XZ	function
-??1StrTmpView@@QAE@XZ	function
-??1UnkNuSoundObj@@QAE@XZ	function
 ?AIProcessor_OutputName@@3PADA	data
 ?AiLevelPathName@@3HA	data
-?AnimationDiagnosticNoOp@@YAXZZ	function
 ?Arcade_Mode@@3PAUARCADE_MODE_s@@A	data
 ?Arcade_Mode@@3PAUHubArcadeMode@@A	data
 ?Arcade_PlayerKills@@3PAHA	data
@@ -72,19 +63,7 @@ symbol	kind
 ?DwaBlockTable@@3PADA	data
 ?EDataList@@3PADA	data
 ?EDataList@@3PAUEDATA_s@@A	data
-?FUN_0040268a@@YAHXZ	function
 ?FUN_0041d1e0@@YAMH@Z	function
-?FUN_0053249a@@YAHXZ	function
-?FUN_0053251a@@YAXHPAD@Z	function
-?FUN_00532526@@YAHHPAI@Z	function
-?FUN_00532538@@YAHPAI0@Z	function
-?FUN_0053253e@@YAHPAI0@Z	function
-?FUN_0053267c@@YAHPAXPAI@Z	function
-?FUN_00532682@@YAHPAXH@Z	function
-?FUN_00532688@@YAHPAXPAI@Z	function
-?FUN_005328b6@@YAXXZ	function
-?FUN_006ef5e0@@YAXPAUNUGSCN_s@@PAUNUGSCNROOM_s@@PAUNUPORTAL_FRUSTUM@@@Z	declared
-?FUN_0076a052@@YAXXZ	function
 ?FadeCamX@@3MA	data
 ?FadeSys@@3UPauseFadeView@@A	data
 ?FadeSysFade@@3MA	data
@@ -135,7 +114,6 @@ symbol	kind
 ?MiniKitCollection@@3UCOLLECTION_s@@A	data
 ?Minicam@@3UMINICAM_s@@A	data
 ?Music@@3Umusic_playback_s@@A	data
-?Next@ShaderLexicalReader@@QAE_NPAUStringBuffer@@PAHPAUShaderLexicalSlice@@@Z	function
 ?NuDebrisFrameVertexCount@@3HA	data
 ?NuDebrisFrameVertexCount@@3IA	data
 ?NuDisplayHandlerZMode@@3HA	data
@@ -209,7 +187,6 @@ symbol	kind
 ?RippleEffect_ConfigKeywords@@3PAEA	data
 ?SceneVideoResourcesPC@@3GA	data
 ?SceneVideoResourcesPC@@3USceneVideoResources@@A	data
-?SetParam@Unk63dc90Obj@@QAEXHM@Z	function
 ?SfxBits@@3PAGA	data
 ?ShadNorm@@3PAMA	data
 ?ShadNorm@@3Unuvec_s@@A	data
@@ -233,8 +210,6 @@ symbol	kind
 ?TextInputAxisGlyphs@@3PAPADA	data
 ?TextInputButtonGlyphs@@3PAPADA	data
 ?TrafficAnim_ConfigKeywords@@3PAEA	data
-?Unk0076a091_Xran@@YAXXZ	function
-?Unk_0063fea0@@YAXZZ	function
 ?Whipper_OutputNames@@3PAPADA	data
 ?Whipper_State@@3PAUWHIPPERSTATE_s@@A	data
 ?WorldInfo@@3PAUWORLDINFO_s@@A	data
@@ -249,7 +224,6 @@ symbol	kind
 ?ang@@3PAGA	data
 ?apicharsys@@3PAUAPICHARSYS_s@@A	data
 ?apicharsys@@3PAUFlockCharSys@@A	data
-?assign@StrTmpView@@QAEXPBDI@Z	function
 ?audioCom@@3PADA	data
 ?blurSM1Program@@3PAUnushaderprogram_s@@A	data
 ?blurSM1Program@NuPostFilter@@2PAUnushaderprogram_s@@A	data
@@ -1166,7 +1140,6 @@ symbol	kind
 ?global_reflect@@3Unucamerareflect_s@@A	data
 ?headerdrawfn@@3P6AXXZA	data
 ?hintsys@@3UHINTSYS@@A	data
-?insert@PtrVecPushBack@@QAE?AUPtrVecIter@@U2@ABQAH@Z	function
 ?m_noFocusCameraTime@SecurityCamera@@2MA	data
 ?maxdebkeys@@3HA	data
 ?modifier_names@@3PAPADA	data
@@ -1197,7 +1170,6 @@ symbol	kind
 ?reverb_defs@@3PAUreverbdef_s@@A	data
 ?s_ShaderBuilderDebug@@3QBDB	data
 ?saveload_slotcode@@3PAHA	data
-?sprintf@@YAHPADPBDZZ	function
 ?tCHEAT_ADAPTIVEDIFFICULTY@@3FA	data
 ?tCHEAT_ALWAYSSCOREMULTIPLY@@3FA	data
 ?tCHEAT_ARMOURPLATING@@3FA	data
@@ -1296,7 +1268,6 @@ _PCDeviceStateCacheEnabled	data
 _PcGeometryDistanceOrigin	data
 _PcKeyboardDataFormat	data
 _SfxBits	data
-_SfxBitsCopyToGlobal	function
 _SkinFlipTab	data
 _SuperStory	data
 _TerrImpact	data

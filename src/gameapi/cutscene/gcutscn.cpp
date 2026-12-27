@@ -10,6 +10,7 @@
 #include "../../nu2api/numath/nutrig_unk.h"
 #include "../../nu2api/numath/nuvec4.h"
 #include "cutscene_types.h"
+#include <stdio.h>
 #include <string.h>
 
 #include "../../batman/unk_0051e910_api.h"
@@ -3195,7 +3196,6 @@ union CutVariPtr {
   char *char_ptr;
   void *void_ptr;
 };
-int sprintf(char *, const char *, ...);
 
 // FUNCTION: LEGOBATMAN 0x006cd1b0
 static CUT_SCRIPT_NODE *CutScriptNodeAlloc(i32 type, CutVariPtr *buffer,

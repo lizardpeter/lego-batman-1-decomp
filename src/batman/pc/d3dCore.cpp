@@ -32,6 +32,7 @@
 #include "../cnuconsole_unk_api.h"
 #include "../pcsettings.h"
 #include "d3dCore.h"
+#include "../../lib/nvapi/nvapi.h"
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCore d3dCore;
@@ -1505,15 +1506,6 @@ bool CD3DCore::HaveVideoChangesPending() {
            requested_target_count == target_count);
 }
 
-i32 FUN_0053249a();
-void FUN_0053251a(i32 code, char *msg);
-i32 FUN_00532526(i32 handle, u32 *info);
-i32 FUN_0053253e(u32 *buf, u32 *out);
-i32 FUN_00532538(u32 *buf, u32 *out);
-i32 FUN_00532688(void *dev, u32 *a);
-i32 FUN_0053267c(void *dev, u32 *b);
-i32 FUN_00532682(void *dev, i32 v);
-
 struct Unk52bec0Info {
   u32 ver;
   u32 drvVersion;
@@ -1534,54 +1526,54 @@ u32 CD3DCore::FUN_0052bec0() {
   u32 x;
   u32 y;
   u32 r;
-  r = FUN_0053249a();
+  r = NvAPI_Initialize();
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
   memset(&info.drvVersion, 0, 0x88);
   info.ver = 0x1008c;
-  r = FUN_00532526(0, (u32 *)&info);
+  r = NvAPI_GetDisplayDriverVersion(NULL, &info);
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
-  r = FUN_0053253e(buf1, &y);
+  r = NvAPI_EnumLogicalGPUs(buf1, &y);
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
-  r = FUN_00532538(buf2, &x);
+  r = NvAPI_EnumPhysicalGPUs(buf2, &x);
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
   if (y < x) {
     u32 a[4] = {0};
     u32 b[3] = {0};
     a[0] = 0x10010;
-    r = FUN_00532688(device, a);
+    r = NvAPI_Unka8f2daa6(device, a);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     b[0] = 0x1000c;
-    r = FUN_0053267c(device, b);
+    r = NvAPI_Unk694bff4d(device, b);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
-    r = FUN_00532682(device, 1);
+    r = NvAPI_Unkbfdc062c(device, 1);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     a[0] = 0x10010;
-    r = FUN_00532688(device, a);
+    r = NvAPI_Unka8f2daa6(device, a);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     b[0] = 0x1000c;
-    r = FUN_0053267c(device, b);
+    r = NvAPI_Unk694bff4d(device, b);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     if (b[1] == 1) {
       return x;
@@ -1616,13 +1608,11 @@ void CD3DCore::PreInitialize() {
   aspect2 = ratio;
 }
 
-extern void FUN_005328b6();
-
 // FUNCTION: LEGOBATMAN 0x0052c160
 void CD3DCore::FUN_0052c160() {
   char *p = (char *)this;
   if (*(i32 *)(p + 0x5d4) == 0x10de)
-    FUN_005328b6();
+    NvAPI_Unk8e91d6f1();
   if (*(void **)(p + 0x61c) != 0) {
     operator delete(*(void **)(p + 0x61c));
     *(void **)(p + 0x61c) = 0;

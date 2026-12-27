@@ -12,6 +12,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "interactivedisplaymanager.h"
 #include "shop_unk_api.h"
+#include "shopcomputer.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
@@ -2760,7 +2761,6 @@ extern i32 g_unk00aca690;
 extern f32 g_unk00aca684;
 extern f32 g_unk00aca688;
 extern f32 g_unk008510a4;
-extern i32 FUN_0040268a(void);
 
 // The auto-repeat delay; its constructor gives the guarded static init.
 struct ShopRepeatDelay {
@@ -2803,7 +2803,7 @@ static void ShopStickEdges_Get(ShopStickEdges *out) {
   out->menu_b = g_unk00aca690 != 0;
   f32 x = g_unk00aca684;
   f32 y = g_unk00aca688;
-  if (timer >= delay.time && FUN_0040268a() == 0) {
+  if (timer >= delay.time && ShopComputer::IsAnyMenuChanging() == 0) {
     if (x < 0.0f) {
       out->pressed[0] = 1;
       out->held[0] = 1;

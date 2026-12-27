@@ -152,5 +152,21 @@ import annotated.matching  # noqa: E402
 _params_of = annotated.matching.params_of
 annotated.matching.params_of = lambda text: _params_of(re.sub(r"\bunsigned (char|short|int|long)\b", r"\1", text))
 
+# A SYNTHETIC name can end with a parameter list, `std::logic_error::logic_error(const std::logic_error &)`, to tell the
+# overloads of a class from the compiler's headers apart. A FUNCTION's list comes from the source line below it.
+_parse_annotations = annotated.matching.parse_annotations
+
+
+def parse_annotations(text, stubs):
+    out, sigs, lost = _parse_annotations(text, stubs)
+    for i, (addr, name) in enumerate(out):
+        if "(" in name and "::" in name.partition("(")[0]:
+            out[i] = addr, name.partition("(")[0]
+            sigs.append((addr, annotated.matching.params_of(name[name.index("("):])))
+    return out, sigs, lost
+
+
+annotated.matching.parse_annotations = parse_annotations
+
 if __name__ == "__main__":
     run()  # noqa: F405

@@ -107,6 +107,7 @@ struct CharClassBits {
 CharClassBits g_charClassTable[256];
 
 struct ShaderLexicalReader {
+  bool Next(StringBuffer *input, i32 *cursor, ShaderLexicalSlice *slice);
   i32 IsWordChar(u8 c);
   i32 IsTokenChar(u8 c);
 };
@@ -214,8 +215,8 @@ static inline bool IsDigitChar(char c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0069cee0
-bool __stdcall ShaderLexicalReaderNext(StringBuffer *input, i32 *cursor,
-                                       ShaderLexicalSlice *slice) {
+bool ShaderLexicalReader::Next(StringBuffer *input, i32 *cursor,
+                               ShaderLexicalSlice *slice) {
   const char *p = input->data + *cursor;
   while (*cursor < input->len &&
          ShaderLexicalClasses[(u8)*p] == SHADER_CHAR_BLANK) {

@@ -24,11 +24,10 @@ struct UnkNuSoundObj {
   void Release();
   void Unlock();
   void Shutdown();
-  void *dtor(unsigned flags);
   i32 SetValue(int value);
   i32 FUN_00539860(const char *channelData, float value);
   i32 FUN_005398b0(i32 flags);
-  ~UnkNuSoundObj();
+  ~UnkNuSoundObj() { Shutdown(); }
 };
 
 // GLOBAL: LEGOBATMAN 0x009e6de0
@@ -179,13 +178,7 @@ extern void(__stdcall *g_unk02a17934)(void *);
 
 void operator delete(void *);
 
-// FUNCTION: LEGOBATMAN 0x00533da0
-void *UnkNuSoundObj::dtor(unsigned flags) {
-  Shutdown();
-  if (flags & 1)
-    operator delete(this);
-  return this;
-}
+// SYNTHETIC: LEGOBATMAN 0x00533da0 UnkNuSoundObj::`scalar deleting destructor'
 
 #include <windows.h>
 

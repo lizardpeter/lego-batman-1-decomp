@@ -163,12 +163,12 @@ void Unk0063dc40Light::SetOrthoProjection(f32 left, f32 right, f32 bottom,
                      near_plane, far_plane);
 }
 
-struct PcShadowLight00705430 {
-  void SetParam(i32 id, f32 v);
+struct Unk63dc90Obj {
+  void SetParam(i32 id, f32 value);
 };
 
 // FUNCTION: LEGOBATMAN 0x0063dc90
-void PcShadowLight00705430::SetParam(i32 id, f32 v) {
+void Unk63dc90Obj::SetParam(i32 id, f32 v) {
   char *p = (char *)this;
   switch (id) {
   case 0:
@@ -976,7 +976,7 @@ struct ShadowWorld_s {
 };
 
 #define SHADOW_WORLD ((ShadowWorld_s *)((WorldView140 *)WORLD))
-#define SHADOW_LIGHT ((PcShadowLight00705430 *)PCShadowCurrentLight)
+#define SHADOW_LIGHT ((Unk63dc90Obj *)PCShadowCurrentLight)
 
 struct Unk736ba0 {
   void FUN_00736ba0(void *camera, f32 *splits, i32 count);
@@ -1376,7 +1376,7 @@ void FUN_0063fe20(void *set) {
 void Unk_0063fe90(void) {}
 
 // FUNCTION: LEGOBATMAN 0x0063fea0
-void CollectionConfigDiagnostic(...) {}
+void Unk_0063fea0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x00641800
 static f32 NuFabs(f32 f);

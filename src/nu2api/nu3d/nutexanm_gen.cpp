@@ -1526,10 +1526,10 @@ static f32 NuAnimCurveCalcVal2(NUANIM_LEGACY_CURVE *curve, NUANIM_TIME2 *time) {
   return result;
 }
 
-void AnimationDiagnosticNoOp(...);
+void Unk_006fceb0(...);
 
 // FUNCTION: LEGOBATMAN 0x00713240
-void Unk_00713240(void) { AnimationDiagnosticNoOp(); }
+void Unk_00713240(void) { Unk_006fceb0(); }
 
 // Its address taken, the stand-in keeps the stack arguments of 0x0070a550.
 f32 (*Unk_CurveEvalUser_00713250(void))(NUANIM_LEGACY_CURVE *, NUANIM_TIME2 *) {

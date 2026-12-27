@@ -355,7 +355,7 @@ extern u16 g_unk009e9468[100];
 void SfxBitsCopyFromGlobal(u16 *bits) { NuMemCpy(bits, g_unk009e9468, 200); }
 
 // FUNCTION: LEGOBATMAN 0x00558840
-void SfxBitsRestore(u16 *bits) { NuMemCpy(g_unk009e9468, bits, 200); }
+void SfxBitsCopyToGlobal(u16 *bits) { NuMemCpy(g_unk009e9468, bits, 200); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
