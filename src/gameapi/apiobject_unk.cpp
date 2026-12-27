@@ -3470,10 +3470,6 @@ extern "C" i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id,
   return 0;
 }
 
-struct EXTRAACTIONDATA_s {
-  char *name; // 0x00
-  i32 action; // 0x04
-};
 
 // GLOBAL: LEGOBATMAN 0x00a94784
 static EXTRAACTIONDATA_s *APIExtraActionData = 0;

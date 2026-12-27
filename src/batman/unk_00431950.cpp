@@ -3,6 +3,7 @@
 
 #include "unk_00431950_api.h"
 
+#include "../gameapi/apiobject_unk_types.h"
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
@@ -606,12 +607,12 @@ i32 Unk_004322d0(Unk4322d0Obj *obj) {
   return (obj->chr->data->flags144 >> 18) & 1;
 }
 
-extern char g_unk00942cb8[];
+extern EXTRAACTIONDATA_s g_unk00942cb8[];
 
 // FUNCTION: LEGOBATMAN 0x00432310
 i32 FUN_00432310(i32 a, char **name) {
   if (name != 0) {
-    *name = g_unk00942cb8;
+    *name = (char *)g_unk00942cb8;
   }
   return 0;
 }

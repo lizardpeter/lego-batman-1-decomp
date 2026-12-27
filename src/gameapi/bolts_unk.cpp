@@ -891,11 +891,24 @@ BoltFlagName_s g_unk00961d10[32] = {{"none"},
                                     {"poison", 0, 4398046511104},
                                     {"No_offscreen_cull", 0, 32}};
 
+#include "bolts_unk_types.h"
 // GLOBAL: LEGOBATMAN 0x00961c60
 BoltTypeKw_s GlobalBoltType_Default = {
     "null",   4.0f, 2.0f,  0.0f,   0.125f, 1.0f, 0.1f, -1,  {-1, -1, -1},
     {-1, -1}, {0},  -1,    1,      -1,     0,    {0},  {0}, 0,
     -1,       -1,   6.25f, 100.0f, 10922,  8192, 5461};
+
+struct Unk5e95a0;
+struct BTObject_s;
+struct BTVec_s;
+struct BOLTTYPE_s;
+void FUN_005e95a0(Unk5e95a0 *obj, nuvec_s *positions, i32 mode);
+void Bolt_GetShootOrigin_Default(BTObject_s *object, BTVec_s *position);
+u16 Bolt_GetShootDirection_Default(BTObject_s *object, nuvec_s *direction, BOLTTYPE_s *type);
+// GLOBAL: LEGOBATMAN 0x00962070
+static BTSys_s BoltSys_Default = {&GlobalBoltType_Default, NULL, 1, NULL, (void (*)(bolt_s *, NUVEC *, i32, NUVEC *, i32))FUN_005e95a0, (void (*)(BoltObj_s *, NUVEC *))Bolt_GetShootOrigin_Default, (i32 (*)(BoltObj_s *, NUVEC *, BoltTypeKw_s *))Bolt_GetShootDirection_Default, NULL, NULL};
+// GLOBAL: LEGOBATMAN 0x00962094
+BTSys_s *BoltSys = &BoltSys_Default;
 void BT_name(NUFPAR *parser);
 void BT_sceneconfig(NUFPAR *parser);
 void BT_obj(NUFPAR *parser);
@@ -1102,9 +1115,7 @@ void BT_flags(NUFPAR *parser) {
   }
 }
 
-#include "bolts_unk_types.h"
 
-#include "bolts_unk_types.h"
 
 // Raw view of the per-character runtime data (0x240 bytes).
 struct BTCharData_s {
@@ -1118,8 +1129,6 @@ struct BTCharData_s {
 extern i32 CHARCOUNT;
 struct GAMECHARACTERDATA_s;
 
-// GLOBAL: LEGOBATMAN 0x00962094
-extern BTSys_s *BoltSys;
 
 struct BTVec_s {
   i32 x, y, z;

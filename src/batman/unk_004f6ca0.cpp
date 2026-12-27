@@ -1956,7 +1956,6 @@ struct LEVELSPLINE;
 typedef struct CHARACTERDATA_s CHARACTERDATA;
 struct AREAX;
 struct EpisodeRec;
-struct EXTRAACTIONDATA_s;
 struct APICHARDATA;
 struct GIZAIMESSAGESYS;
 
@@ -2979,7 +2978,7 @@ i16 g_unk009cd84c;
 // GLOBAL: LEGOBATMAN 0x00942cb0
 extern ACTIONINFO_s *g_unk00942cb0;
 // GLOBAL: LEGOBATMAN 0x00942cb8
-extern char g_unk00942cb8[];
+EXTRAACTIONDATA_s g_unk00942cb8[38] = {{"run1", 3}, {"idle1", 1}, {"interface1", 24}, {"deactivated1", 65}, {"fall1", 5}, {"fire1", 2}, {"force1", 11}, {"walk1"}, {"tiptoe1", 4}, {"jump1", 6}, {"land1", 7}, {"shoot1", 22}, {"block", 26}, {"takehit1", 61}, {"punch", 81}, {"punch1", 81}, {"punch2", 85}, {"punch3", 86}, {"trooperaccess", 69}, {"throw1", 101}, {"hunteraccess", 70}, {"stun1", 167}, {"stunned1", 170}, {"ride", 108}, {"stun_die", 186}, {"ride_generic", 108}, {"ride_generic_offset", 112}, {"ride_armsbyside", 131}, {"ride_stickfront", 132}, {"ride_stickside", 134}, {"ride_bike", 193}, {"ride_standing", 194}, {"ride_scooter", 195}, {"ride_ws_idle", 196}, {"ride_ws_walk", 197}, {"ride_ws_attack", 297}, {"ride_ws_attack2", 298}};
 struct GIZAIMESSAGESYS_s;
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
@@ -3081,7 +3080,7 @@ void Unk_004f7d80(i32 show_legal) {
                            &g_unk009cd84c);
   APICharacterSysInit(THINGS_BUF, permbuffer_end, CHARCOUNT, 0x30, 0x1a3, 0x900,
                       (APICHARDATA *)CDataList, FUN_0063e9b0);
-  SetActionInfo(g_unk00942cb0, (EXTRAACTIONDATA_s *)g_unk00942cb8);
+  SetActionInfo(g_unk00942cb0, g_unk00942cb8);
   ((void (*)(char *, variptr_u *, variptr_u))CharPivot_Init)(
       "chars\\pivots.txt", THINGS_BUF, permbuffer_end);
   (*(GIZAIMESSAGESYS **)&gizaimessagesys) =
