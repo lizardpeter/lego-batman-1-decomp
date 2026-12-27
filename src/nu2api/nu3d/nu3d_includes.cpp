@@ -779,8 +779,9 @@ extern "C" void Nu360MtlInit(u32 *) {
   g_unk029dcd94 = NuTexCreateNative((nunativetex_s *)tex);
 }
 
+// Called, not inlined, by FUN_007349e0; why VC8 left it alone is not known.
 // FUNCTION: LEGOBATMAN 0x006fce60
-void FUN_006fce60(u32 *buffer) { Nu360MtlInit(buffer); }
+__declspec(noinline) void FUN_006fce60(u32 *buffer) { Nu360MtlInit(buffer); }
 
 // FUNCTION: LEGOBATMAN 0x006fce70
 static i32 Unk_006fce70(const u8 *a, const u8 *b) {
@@ -9841,14 +9842,18 @@ void FUN_0070b740(u32 *a, u32 param, u32) {
 
 typedef void (*Unk0072d000JointFn)(NUMTX *matrix, void *data, void *extra);
 // GLOBAL: LEGOBATMAN 0x029f3eec
-Unk_029f3eec_s g_unk029f3eec;
+Unk0072d000JointFn AnimBuffEvalCB;
+// GLOBAL: LEGOBATMAN 0x029f3ef0
+void **AnimBuffEvalData;
+// GLOBAL: LEGOBATMAN 0x029f3ef4
+i32 *AnimBuffEvalJoint;
 
 // FUNCTION: LEGOBATMAN 0x0070b840
 void NuAnimBuffEvaluateCallback(Unk0072d000JointFn callback, void **data,
                                 i32 *joints) {
-  (*(Unk0072d000JointFn *)&g_unk029f3eec) = callback;
-  g_unk029f3eec.f_4 = data;
-  g_unk029f3eec.f_8 = joints;
+  AnimBuffEvalCB = callback;
+  AnimBuffEvalData = data;
+  AnimBuffEvalJoint = joints;
 }
 
 // FUNCTION: LEGOBATMAN 0x0070b860
@@ -14887,9 +14892,9 @@ extern "C" void NuHGobjEval(NUHGOBJ_EVAL *object, i32 override_count,
       NuMtxMulVU0(output, local, &matrices[object->joints[i].parent_index]);
     }
   }
-  (*(NUANGVEC *)&g_unk029f3eec).x = 0;
-  (*(NUANGVEC *)&g_unk029f3eec).y = 0;
-  (*(NUANGVEC *)&g_unk029f3eec).z = 0;
+  AnimBuffEvalCB = NULL;
+  AnimBuffEvalData = NULL;
+  AnimBuffEvalJoint = NULL;
 }
 
 struct DwaTime {
@@ -28056,14 +28061,14 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
   identity.w = 1.0f;
   evaluated =
       buffer != NULL ? buffer : (ANI3_BUFFER *)((ANI3_BUFFER *)globalbuffer);
-  if (g_unk029f3eec.f_4 != NULL && g_unk029f3eec.f_8 != NULL) {
+  if (AnimBuffEvalData != NULL && AnimBuffEvalJoint != NULL) {
     memset(callback_data, 0, object->joint_count * sizeof(void *));
-    for (index = 0; g_unk029f3eec.f_4[index] != NULL; ++index) {
-      if (g_unk029f3eec.f_8[index] >= 0 &&
-          g_unk029f3eec.f_8[index] < object->joint_override_map_count) {
-        parent = object->joint_override_map[g_unk029f3eec.f_8[index]];
+    for (index = 0; AnimBuffEvalData[index] != NULL; ++index) {
+      if (AnimBuffEvalJoint[index] >= 0 &&
+          AnimBuffEvalJoint[index] < object->joint_override_map_count) {
+        parent = object->joint_override_map[AnimBuffEvalJoint[index]];
         if (parent != 255) {
-          callback_data[parent] = g_unk029f3eec.f_4[index];
+          callback_data[parent] = AnimBuffEvalData[index];
         }
       }
     }
@@ -28159,9 +28164,9 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
         *root_scale = *scale;
       }
     }
-    if ((*(Unk0072d000JointFn *)&g_unk029f3eec) != NULL && callback_data[index] != NULL) {
+    if (AnimBuffEvalCB != NULL && callback_data[index] != NULL) {
       NuMtxMirrorZ(matrix);
-      (*(Unk0072d000JointFn *)&g_unk029f3eec)(matrix, callback_data[index], rotation);
+      AnimBuffEvalCB(matrix, callback_data[index], rotation);
       NuMtxMirrorZ(matrix);
       NuMtxToQuat(matrix, rotation);
     }
@@ -28188,9 +28193,9 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
     matrix->m32 = vumtx_identity.m32;
     matrix->m33 = vumtx_identity.m33;
   }
-  (*(Unk0072d000JointFn *)&g_unk029f3eec) = NULL;
-  g_unk029f3eec.f_4 = NULL;
-  g_unk029f3eec.f_8 = NULL;
+  AnimBuffEvalCB = NULL;
+  AnimBuffEvalData = NULL;
+  AnimBuffEvalJoint = NULL;
   NuScratchRelease();
   NuScratchRelease();
 }
@@ -28226,14 +28231,14 @@ void FUN_0072d000(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, NUMTX *matrices,
                  root_data);
     return;
   }
-  if (g_unk029f3eec.f_4 != NULL && g_unk029f3eec.f_8 != NULL) {
+  if (AnimBuffEvalData != NULL && AnimBuffEvalJoint != NULL) {
     memset(callback_data, 0, object->joint_count * sizeof(void *));
-    for (index = 0; g_unk029f3eec.f_4[index] != NULL; ++index) {
-      if (g_unk029f3eec.f_8[index] >= 0 &&
-          g_unk029f3eec.f_8[index] < object->joint_override_map_count) {
-        parent = object->joint_override_map[g_unk029f3eec.f_8[index]];
+    for (index = 0; AnimBuffEvalData[index] != NULL; ++index) {
+      if (AnimBuffEvalJoint[index] >= 0 &&
+          AnimBuffEvalJoint[index] < object->joint_override_map_count) {
+        parent = object->joint_override_map[AnimBuffEvalJoint[index]];
         if (parent != 255) {
-          callback_data[parent] = g_unk029f3eec.f_4[index];
+          callback_data[parent] = AnimBuffEvalData[index];
         }
       }
     }
@@ -28327,8 +28332,8 @@ void FUN_0072d000(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, NUMTX *matrices,
     } else {
       NuMtxMulVU0(matrix, matrix, &matrices[parent]);
     }
-    if ((*(Unk0072d000JointFn *)&g_unk029f3eec) != NULL && callback_data[index] != NULL) {
-      (*(Unk0072d000JointFn *)&g_unk029f3eec)(matrix, callback_data[index], NULL);
+    if (AnimBuffEvalCB != NULL && callback_data[index] != NULL) {
+      AnimBuffEvalCB(matrix, callback_data[index], NULL);
     }
   }
   for (; index < object->joint_count; ++index, ++matrix) {
@@ -28349,9 +28354,9 @@ void FUN_0072d000(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, NUMTX *matrices,
     matrix->m32 = vumtx_identity.m32;
     matrix->m33 = vumtx_identity.m33;
   }
-  (*(Unk0072d000JointFn *)&g_unk029f3eec) = NULL;
-  g_unk029f3eec.f_4 = NULL;
-  g_unk029f3eec.f_8 = NULL;
+  AnimBuffEvalCB = NULL;
+  AnimBuffEvalData = NULL;
+  AnimBuffEvalJoint = NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x0072d530

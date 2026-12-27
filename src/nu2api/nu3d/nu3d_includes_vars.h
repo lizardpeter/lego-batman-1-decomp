@@ -26,14 +26,6 @@ extern Unk_009a7520_s g_unk009a7520;
 // Variables of nu3d_includes.cpp that other files use or that are one object.
 // Names of the form f_<offset> are made up.
 
-typedef struct Unk_029f3eec_s { // size 0xc
-  u8 pad_0[0x4];
-  void **f_4; // 0x4
-  i32 *f_8;   // 0x8
-} Unk_029f3eec_s;
-// GLOBAL: LEGOBATMAN 0x029f3eec
-extern Unk_029f3eec_s g_unk029f3eec;
-
 typedef struct Unk_029f2b30_s { // size 0x25c
   i32 f_0;                      // 0x0
   union {
