@@ -4699,7 +4699,7 @@ void Hub_DrawMiniKits(WORLDINFO_s *wi) {
   i32 selected = -1;
   i32 area;
   for (area = 0; area < AREACOUNT; area++) {
-    if (((AREADATA *)((char *)ADataList))[area].flags & 0x10) {
+    if ((((AREADATA *)((char *)ADataList))[area].flags >> 4) & 1) {
       if (area == g_unk009c96ec) {
         selected = count;
       }
