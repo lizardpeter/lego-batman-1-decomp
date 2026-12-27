@@ -21,3 +21,11 @@ struct BTSys_s {
   i32 (*hit_part)(struct bolt_s *, void *);       // 0x1c
   i32 (*alternate_fire)(struct BoltObj_s *, i32); // 0x20
 };
+
+// The bolt system's view used by the BoltType lookups.
+// One BoltTypeFixUp_* entry: callbacks patched into a named bolt type.
+struct BTFixUp_s {
+  char *name;                     // 0x00
+  i32 *id;                        // 0x04, receives the type id
+  void (*fn[5])(struct bolt_s *); // 0x08, copied to the type at 0x40
+};

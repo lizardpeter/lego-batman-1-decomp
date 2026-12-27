@@ -654,11 +654,6 @@ i32 CharVariant_Find(char *name) {
   return -1;
 }
 
-typedef struct EXTRAMODEL_s {
-  i16 *required; // 0x00, needs this model loaded
-  i32 type;      // 0x04, or any model of this movement type
-  i16 *list;     // 0x08
-} EXTRAMODEL;
 
 // Inlined into ExtraModels_MakeList, emitted all the same.
 // FUNCTION: LEGOBATMAN 0x0061ff90

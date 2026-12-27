@@ -184,8 +184,11 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00962a74
+ZIPUPSTATE_s ZipUp_State_Default = {65535, 65535, 65535, 65535, 65535, 65535, {0.0f, -0.1143f, -0.0859f}, 0.0f, 0.0f, 1.9236159f, 0.251503f, 0.9229f, 0.84f, {1}, -1};
 // GLOBAL: LEGOBATMAN 0x00962aac
-extern ZIPUPSTATE *ZipUp_State;
+ZIPUPSTATE *ZipUp_State = (ZIPUPSTATE *)&ZipUp_State_Default;
 
 // GLOBAL: LEGOBATMAN 0x00962ab8
 static char *ZipUp_OutputNames[2] = {"Active", "InUse"};

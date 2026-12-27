@@ -51,7 +51,8 @@ void Unk_InlineUser_005dfcf0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 typedef struct LEDGETYPE_s {
   char *name; // 0x00
-  u8 pad4[0xa - 0x4];
+  char *f_4;  // 0x04
+  i16 f_8;    // 0x08
   char code;                // 0x0a
   u8 straight;              // 0x0b
   nuvec_s v0c;              // 0x0c
@@ -68,7 +69,7 @@ typedef struct LEDGEPROGRESS_s {
 } LEDGEPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00961398
-extern LEDGETYPE LedgeTypes[8];
+LEDGETYPE LedgeTypes[8] = {{"ledge_5", "8", -1, 56, 1, {-0.3048f}, {0.3048f}}, {"ledge_1", "4", -1, 52, 1, {-0.1524f}, {0.1524f}}, {"ledge_2", "2", -1, 50, 1, {-0.0762f}, {0.0762f}}, {"ledge_3", "inner", -1, 105, 0, {-0.1524f}, {0.0f, 0.0f, -0.1524f}, 16384, 8192}, {"ledge_4", "outer", -1, 111, 0, {-0.1524f}, {0.0f, 0.0f, 0.1524f}, 49152, 24576}, {"ledge_6", "end", -1, 101, 1, {-0.03048f}, {0.03048f}}, {"ledge_7", "3", -1, 51, 1, {-0.1143f}, {0.1143f}}, {"ledge_8", "1", -1, 49, 1, {-0.0381f}, {0.0381f}}};
 // GLOBAL: LEGOBATMAN 0x0096048c
 extern i32 g_unk0096048c;
 // GLOBAL: LEGOBATMAN 0x00ab3960

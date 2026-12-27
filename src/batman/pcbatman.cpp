@@ -733,7 +733,11 @@ i32 PC_CONTROL_SCREEN::CountPlayerRows(PC_CONTROL_ROW *row) {
   return count;
 }
 
-extern PC_CONTROL_ITEM *PcControlRows[];
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009340b8
+PC_CONTROL_ITEM PcControlRows_Default_9340b8 = {0, 0, 7, {1}};
+// GLOBAL: LEGOBATMAN 0x00934180
+PC_CONTROL_ITEM *PcControlRows[2] = {(PC_CONTROL_ITEM *)&PcControlRows_Default_9340b8};
 const char *PcControlText[670];
 extern i16 g_unk009cd8c4;
 // Made-up name.

@@ -54,7 +54,6 @@ struct KNOWNJOYPADMAPPINGS {
   char name[64];
   u32 product_id;
   union {
-    u8 unknown_44[0x16];
     struct {
       u32 guid_data2;
       u32 guid_data3;
@@ -62,7 +61,9 @@ struct KNOWNJOYPADMAPPINGS {
       i16 button_count;
       i16 pov_count;
       i16 axis_count;
+      i16 unknown_5a;
     };
+    u8 unknown_44[0x16];
   };
   i16 deadzone;
   i16 alternate_deadzone;

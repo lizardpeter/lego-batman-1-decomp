@@ -38,22 +38,15 @@ struct Unk5a6520Obj {
 struct TECHNOTYPE_s;
 extern TECHNOTYPE_s **g_unk0095fb48;
 
-struct Unk5a64b0Entry {
-  i32 f0;
-  char pad4[0x94 - 4];
-  i32 name1;
-  i32 name2;
-  i16 sfx1;
-  i16 sfx2;
-};
+#include "unk_005a63c0_types.h"
 #include "unk_005a63c0_types.h"
 
 // FUNCTION: LEGOBATMAN 0x005a64b0
 void FUN_005a64b0(Unk5a64b0Block *b) {
-  if (b != 0 && b->entries != 0 && b->entries->f0 != 0) {
+  if (b != 0 && b->entries != 0 && b->entries->name != 0) {
     (*(i32 *)&g_unk0095fb48) = (i32)b;
     Unk5a64b0Entry *e = b->entries;
-    while (e != 0 && e->f0 != 0) {
+    while (e != 0 && e->name != 0) {
       e->sfx1 = e->name1 ? GetSfxId((char *)e->name1) : -1;
       e->sfx2 = e->name2 ? GetSfxId((char *)e->name2) : -1;
       e++;

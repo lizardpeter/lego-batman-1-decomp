@@ -2881,10 +2881,7 @@ extern "C" f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target,
   return 0;
 }
 
-struct ACTIONINFO_s {
-  char *name; // 0x00
-  u32 flags;  // 0x04
-};
+#include "apiobject_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00a94780
 ACTIONINFO_s *APIActionInfo;

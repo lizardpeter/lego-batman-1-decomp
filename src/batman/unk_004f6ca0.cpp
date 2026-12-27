@@ -2,6 +2,8 @@
 // emitted between 0x4f6c80 and 0x4f7530 (before LoadPerm2).
 
 #include "../gameapi/apiobject_load.h"
+#include "../gameapi/apiobject_unk_types.h"
+#include "../gameapi/bolts_unk_types.h"
 #include "../gameapi/characters_unk_types.h"
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/cheat_types.h"
@@ -399,11 +401,13 @@ void FUN_004f4ea0() {
 }
 
 struct Unk4f5000Tbl {
-  char pad0[8];
+  i32 f_0;
+  const char *f_4;
   const char *name;
-  int pad0c;
+  i32 f_c;
 };
-extern Unk4f5000Tbl g_unk00944158[4];
+// GLOBAL: LEGOBATMAN 0x00944158
+Unk4f5000Tbl g_unk00944158[4] = {{0, "batman", "batman_titles", 1050905}, {0, "batman", "batman", 1050905}, {0, "henchman", "r_goon", 99}, {0, "bat", "bat", 1}};
 
 struct Unk4f5000Ent {
   char pad0[0x40];
@@ -1902,7 +1906,6 @@ struct LEVELSPLINE;
 typedef struct CHARACTERDATA_s CHARACTERDATA;
 struct AREAX;
 struct EpisodeRec;
-struct ACTIONINFO_s;
 struct EXTRAACTIONDATA_s;
 struct APICHARDATA;
 struct GIZAIMESSAGESYS;

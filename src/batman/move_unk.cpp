@@ -1540,8 +1540,11 @@ f32 FUN_004ba060(GameObject_s *go, f32 x) {
   return x / obj->character_data->game_character->run_speed;
 }
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009417d0
+CHARCONTEXTINFO_s CInfo_List[334] = {{"Jump", -1, 549772591104}, {"LandJump", -1, 21}, {"LandJump2", -1, 21}, {"LandFlip", -1, 21}, {"LandComboJump", -1, 21}, {"Combo", -1, 4303355920}, {"WeaponIn", -1, 4115}, {"WeaponOut", -1, 4115}, {"Force", -1, 546}, {"ComboRotate", -1, 17}, {"Shoot", -1, 17}, {"Interface", -1, 2355}, {"Block", -1, 67108880}, {"LandLunge", -1, 8388625}, {"LandSlam", -1, 8388625}, {"Teleport", -1, 51539610035}, {"Swipe", -1, 8388624}, {"Tube", -1, 1032}, {"ForceThrow", -1, 18}, {"HoverUp", -1, 48}, {"Rocket", -1, 17}, {"TakeHit", -1, 268435505}, {"Zap", -1, 2199023255569}, {"Deactivated", -1, 4398317043761}, {"Hold", -1, 67108880}, {"LandSpecial", -1, 21}, {"Communicate", -1, 51}, {"ForcePush", -1, 2}, {"ForcePushed", -1, 561}, {"ForceDeflect", -1, 2}, {"Frozen", -1, 267}, {"BigJump", -1, 37749009}, {"BackFlip", -1, 145}, {"Recoil", -1, 9}, {"ForcedBack", -1, 8}, {"DropIn", -1, 262419}, {"DropOut", -1, 262419}, {"Dodge", -1, 4294967442}, {"Punch", -1, 4295032882}, {"Push", -1, 8240}, {"PushSpinner", -1, 12304}, {"LandCombatRoll", -1, 180}, {"Turn", -1, 400}, {"Doomed", -1, 2199027450128}, {"Launch", -1}, {"BuildIt", -1, 16}, {"ThrowDetonator", -1, 51}, {"Grabbed", -1, 19}, {"SpecialMoveVictim", -1, 4400193994787}, {"Roll", -1, 68719476752}, {"UnRoll", -1, 68719476755}, {"Slide", -1, 1073741872}, {"BeenDragged", -1}, {"ZipDown", -1, 48}, {"Loop", -1, 400}, {"Poo", -1, 51}, {"Grab", -1, 51}, {"Eaten", -1, 1610746163}, {"BarrelRoll", -1, 400}, {"BeenTakenOver", -1, 1610746288}, {"GetIn", -1, 1614807344}, {"Flatten", -1, 4398046511155}, {"Buck", -1, 51}, {"Eat", -1, 51}, {"Disorientate", -1, 4398046511360}, {"Activate", -1, 2097203}, {"ZappedByFloor", -1, 49}, {"Climb", -1, 4947802326065}, {"Tightrope", -1, 4672924943409}, {"WallShuffle", -1, 4947802337329}, {"Grapple", -1, 4399120254001}, {"ZipUp", -1, 1073742896}, {"PlaceDetonator", -1, 51}, {"PickUpDetonator", -1, 49}, {"PullLever", -1, 305}, {"Float", -1, 4681514352688}, {"Signal", -1, 67109939}, {"Batarang", -1, 1099645845555}, {"Hang", -1, 5222680757296}, {"Glide", -1, 4398046512176}, {"Catch", -1, 19}, {"Techno", -1, 2201170739249}, {"AttractoTarget", -1, 67108915}, {"AttractoDeposit", -1, 51}, {"Sonar", -1, 51}, {"LedgeTerrain", -1, 549756339249}, {"Transform", -1, 51}, {"WallJumpWait", -1, 9265}, {"SuperCarry", -1, 51}, {"PushObstacle", -1, 12304}, {"Stunned", -1, 4398314946609}, {"Ledge", -1, 962072675377}, {"Security", -1, 2199090364723}, {"Ballooning", -1, 1048592}, {"ThrowQuick", -1, 51}, {"DieAir", -1, 32945}, {"DieGround", -1, 32945}, {"PickingUpHat", -1, 51}, {"Whip", -1, 4294967347}, {"NetWait", -1, 35}, {"DigIt", -1, 16}, {"RoofHang", -1}, {"ThrowPlayeritem", -1, 51}, {"Phobia", -1, 16}, {"DoorTeleport", -1, 16}, {"Puzzle", -1, 2214594609}, {"MindControl", -1, 5499772731955}, {"GrappleBatarang", -1, 134218803}, {"GrappleCatch", -1, 134218803}, {"InBarrel", -1, 68719476784}, {"TightropeBatarang", -1, 275012650035}, {"TightropeCatch", -1, 275012650035}, {"wheelie", -1, 16}, {"ZappedByFloor", -1, 2199023255603}, {"RideObject", -1, 33556787}, {"AIScriptAnimation", -1, 2354}, {"SpecialMoveAttacker", -1, 4402341543968}, {"GrabThrow", -1, 51}, {"Barge", -1, 274945015825}, {"MindControl_Enter", -1, 1101726222387}, {"PushObstHelp", -1, 4147}, {"Cower", -1, 51}, {"Detonate", -1, 51}, {"ElectricZap", -1, 2199023255603}, {"?", 0, 8598701196}, {"idle", 512, 8766588}, {"run", 4, 4303733872}, {"fall", 0, 4398055261608}, {"land", 2048, 2199032022104}, {"jump2", 1024, 8796101788744}, {"force", 0, 8766520}, {"flipland", 0, 4398055277604}, {"idle2", 512, 8766480}, {"weaponout", 0, 8766456}, {"comboland", 0, 2199032021988}, {"land3", 2048, 17592194810836}, {"run2", 4, 8766400}, {"weaponidle", 0, 34368504744}, {"block2", 8, 34368504728}, {"run3", 4, 8766344}, {"lunge", 0, 8766324}, {"slam", 0, 8766312}, {"open", 0, 8766296}, {"fly", 0, 8766284}, {"force2", 0, 8766268}, {"weaponback", 0, 8749808}, {"pushed", 0, 8766240}, {"out", 0, 8766224}, {"combo1_2a", 0, 8766200}, {"combo1_3a", 0, 8766176}, {"combo1_3c", 0, 8766152}, {"combo2_1", 0, 8766128}, {"combo2_2b", 0, 8766104}, {"combo2_3b", 0, 8766080}, {"combo2_3d", 0, 17592194810476}, {"takehit", 0, 8766036}, {"tiptoe2", 1, 8598700608}, {"deactivated", 0, 8765984}, {"deactivated3", 0, 8765952}, {"interface2", 0, 8765920}, {"interface4", 0, 8765892}, {"hoverdown", 0, 8796101788080}, {"fall3", 0, 8765856}, {"fire2", 0, 8765844}, {"right", 0, 8765820}, {"punch1_1", 64, 8765800}, {"choked", 0, 8765784}, {"punch1_2", 64, 274886672704}, {"combatroll_fire", 0, 8765728}, {"fallland", 0, 35184380854536}, {"shootright", 16384, 140737497121004}, {"pulllever", 0, 8765652}, {"build", 0, 2199032021188}, {"idle6", 512, 2199032021172}, {"idle8", 512, 8765604}, {"throw", 0, 8765588}, {"drop", 0, 8765568}, {"attacked", 0, 8765548}, {"communicate", 0, 8765524}, {"helmeton2", 0, 8765504}, {"throw3", 0, 8765488}, {"extra_tiptoe", 1, 8598700048}, {"extra_run", 4, 8765428}, {"extra_idle", 0, 8765392}, {"backflip", 0, 8765364}, {"extra_jump2", 0, 8765332}, {"extra_land2", 0, 8765300}, {"extra_lungeland", 0, 8765260}, {"extra_weaponout", 0, 8765228}, {"deactivate", 0, 8598699796}, {"ride3", 0, 8765188}, {"splat", 0, 8765172}, {"climb_idle", 0, 8765136}, {"tightrope_move", 0, 8765096}, {"wallshuffle_left", 0, 8765052}, {"putdown", 0, 8765032}, {"tightrope_geton", 0, 8727420}, {"hang_idle", 0, 8764988}, {"glide", 0, 8764972}, {"tightrope_getoff", 0, 8764944}, {"throw_wait", 0, 8764920}, {"techno", 0, 8764908}, {"transfer", 0, 8729324}, {"ledge_idle", 0, 8764864}, {"ledge_right", 0, 8764836}, {"walljump_wait", 0, 8764808}, {"supercarry_pickup", 0, 8764764}, {"supercarry_walk", 0, 8764724}, {"stun", 0, 8764708}, {"stun3", 0, 1099520392464}, {"stunned2", 256, 1099520392440}, {"security", 0, 8764632}, {"superpush_push", 0, 8764592}, {"superpush_fail", 0, 8750820}, {"throw_quick", 0, 8764536}, {"combatroll_jump", 0, 8764496}, {"combatroll_land", 0, 8764468}, {"die_air", 0, 137447717916}, {"grapple_idle", 0, 8764412}, {"grapple_down", 0, 8764380}, {"idle9", 512, 2199032019916}, {"ride6", 0, 8764348}, {"ride8", 0, 8764332}, {"ride10", 0, 8598698892}, {"magnet_tiptoe", 1, 8598698860}, {"magnet_run", 4, 8764236}, {"magnet_land", 0, 8764212}, {"dropout", 0, 8764188}, {"climb_down", 0, 8764156}, {"climb_right", 0, 8764124}, {"ai_override2", 0, 8764092}, {"ai_override4", 0, 8764052}, {"supercarry_bash", 0, 8764012}, {"supercarry_land", 0, 8763968}, {"ledge_grab", 0, 8763944}, {"crawl_idle", 0, 8763912}, {"swim", 0, 8763896}, {"spade_dig", 0, 8763876}, {"attack1", 0, 8763852}, {"attack3", 0, 8763828}, {"attack5", 0, 8763804}, {"attack7", 0, 8763780}, {"attack9", 0, 8763756}, {"attack11", 0, 8763732}, {"attacked1", 0, 8763708}, {"attacked3", 0, 8763684}, {"attacked5", 0, 8763660}, {"attacked7", 0, 8763636}, {"attacked9", 0, 8763608}, {"attacked11", 0, 8763576}, {"fight1", 16, 68728240296}, {"fight3", 16, 68728240280}, {"fight5", 16, 68728240264}, {"fight7", 16, 68728240248}, {"fight9", 16, 68728240228}, {"fight11", 16, 68728240204}, {"fight13", 16, 68728240180}, {"fight15", 16, 4398055274516}, {"stun_die2", 32, 137447716860}, {"throw_bottle", 0, 8763356}, {"punch2_1", 128, 549764577220}, {"punch2_3", 128, 8763304}, {"access_yes", 0, 8763276}, {"cannot_paddle", 0, 565148985440100}, {"electriczap", 0, 8763204}, {"swim_attack", 0, 8763168}, {"wheelie", 0, 8763160}, {"puzzle", 0, 8763136}, {"supercarry_fall", 0, 8763100}, {"pickup_hat", 0, 8763076}, {"whip_stunned", 256, 8763048}, {"monkey_catchthroweat", 0, 8763008}, {"ride_wheelie", 0, 8762976}, {"ride11", 0, 8762960}, {"ride13", 0, 8762944}, {"ride15", 0, 8762928}, {"ride17", 0, 8762912}, {"ride19", 0, 8762896}, {"ride21", 0, 8762880}, {"ride23", 0, 8762864}, {"ride25", 0, 8762848}, {"attack13", 0, 8762824}, {"attack15", 0, 8762800}, {"attack17", 0, 8762776}, {"attack19", 0, 8762752}, {"attack21", 0, 8762728}, {"attack23", 0, 8762704}, {"attacked13", 0, 8762672}, {"attacked15", 0, 8762640}, {"attacked17", 0, 8762608}, {"attacked19", 0, 8762576}, {"attacked21", 0, 8762544}, {"attacked23", 0, 8762512}, {"superstrength_throw", 0, 8762472}, {"sonar2", 0, 8762448}, {"barge", 0, 8762428}, {"mc_run", 0, 8762408}, {"mc_release", 0, 8762380}, {"mc_tiptoe", 0, 8762352}, {"grapplethrow", 0, 8762320}, {"grapplewait", 0, 8762284}, {"tightropeaim", 0, 8762248}, {"tightropecatch", 0, 8762212}, {"takehit3", 0, 8762184}, {"access_openidle", 0, 8762148}, {"access_mindcontrolled", 0, 8762104}, {"access_lovedup", 0, 8762068}, {"scuba_walk", 0, 8762040}, {"scuba_jump", 0, 8762008}, {"scuba_up", 0, 8761980}, {"sonar_idle", 0, 8761948}, {"sonar_walk", 0, 8761920}, {"sonar_jump", 0, 8761888}, {"sonar_fallland", 0, 8761852}, {"bomb_idle", 0, 8761824}, {"bomb_walk", 0, 8761800}, {"bomb_jump", 0, 8761776}, {"bomb_fallland", 0, 8761744}, {"attract_idle", 0, 8761708}, {"attract_walk", 0, 8761676}, {"attract_jump", 0, 8761644}, {"attract_fallland", 0, 8761608}, {"glide_land", 0, 8761576}, {"gasmask_off", 0, 8761544}, {"attacked26", 0, 8761512}, {"attacked28", 0, 8761480}, {"attacked30", 0, 8761448}, {"attacked32", 0, 8761416}, {"attacked34", 0, 8761384}, {"attacked36", 0, 8761352}, {"attacked38", 0, 8761320}, {"attacked40", 0, 8761288}, {"whip_crack_left", 0, 8761248}, {"cower", 0, 8761232}};
 // GLOBAL: LEGOBATMAN 0x0094176c
-extern CHARCONTEXTINFO *CInfo;
+CHARCONTEXTINFO *CInfo = (CHARCONTEXTINFO *)&CInfo_List;
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009cf40c
 JObj *g_unk009cf40c;
@@ -3327,7 +3330,8 @@ extern void Arcade_Kill(i32 player_index, i32 killed_player);
 extern i32 BonusArea;
 extern i32 Arcade;
 struct ACTIONINFO_s;
-extern ACTIONINFO_s *g_unk00942cb0;
+// GLOBAL: LEGOBATMAN 0x00942cb0
+ACTIONINFO_s *g_unk00942cb0 = (ACTIONINFO_s *)((char *)&CInfo_List + 0x7c8);
 struct CHEAT_s;
 
 struct Unk4be910Config {
@@ -3549,7 +3553,6 @@ struct CInfoEntry {
   char pad0[8];
   u64 flags;
 };
-extern CHARCONTEXTINFO *CInfo;
 struct Unk4bf140Lim {
   char pad0[0x13c];
   u32 f13c;
@@ -5445,7 +5448,6 @@ extern i32 g_unk009c5a04;
 i32 g_unk00ace094;
 extern i32 g_unk00ac7380;
 struct ACTIONINFO_s;
-extern ACTIONINFO_s *g_unk00942cb0;
 struct J2340Opp {
   i32 a, b, c, d;
 };
@@ -9342,8 +9344,6 @@ struct MoveCInfo {
   char pad0[8];
   u64 flags; // 0x08
 };
-// GLOBAL: LEGOBATMAN 0x0094176c
-extern CHARCONTEXTINFO *CInfo;
 struct GAMEPAD_s;
 struct Unk4c6fa0Obj;
 // 0x40147e is the thunk of 0x4c6980 (saga EndForce), 0x4c6fa0 is ReleaseForce.
@@ -10746,8 +10746,6 @@ void PartStop_Poo(PART_s *part) {
   PlaySfx("lego_PLOP", &part->pos);
 }
 
-// GLOBAL: LEGOBATMAN 0x0094176c
-extern CHARCONTEXTINFO *CInfo;
 
 struct Unk4cd9a0Ent {
   char pad0[0x12c];
@@ -12879,8 +12877,6 @@ i32 g_unk009cb0ac;
 // GLOBAL: LEGOBATMAN 0x009cb0b0
 i32 g_unk009cb0b0;
 struct ACTIONINFO_s;
-// GLOBAL: LEGOBATMAN 0x00942cb0
-extern ACTIONINFO_s *g_unk00942cb0;
 // GLOBAL: LEGOBATMAN 0x00960314
 extern i32 BonusWinner;
 // GLOBAL: LEGOBATMAN 0x00936440
@@ -14253,8 +14249,6 @@ struct MoveVehCInfoEntry {
   u64 pad0;
   u64 flags; // 0x08
 };
-// GLOBAL: LEGOBATMAN 0x0094176c
-extern CHARCONTEXTINFO *CInfo;
 struct MoveVehBladeInfo {
   i16 glow; // 0x02 from table start
   i16 hit_effect;

@@ -81,11 +81,20 @@ typedef struct WHIPPER_s {
 } WHIPPER;
 
 typedef struct WHIPPERSTATE_s {
-  u8 pad0[4];
-  f32 f4; // 0x04
-  f32 f8; // 0x08
-  u8 pad0c[0x28 - 0xc];
+  i16 f0;
+  i16 f2;
+  f32 f4;
+  f32 f8;
+  f32 fc;
+  f32 f10;
+  f32 f14;
+  f32 f18;
+  f32 f1c;
+  f32 f20;
+  f32 f24;
   i16 sfx; // 0x28
+  i16 f2a;
+  i16 f2c;
 } WHIPPERSTATE;
 
 typedef struct WHIPPERPROGRESS_s {
@@ -94,8 +103,11 @@ typedef struct WHIPPERPROGRESS_s {
   u32 whipped[1]; // 0x08
 } WHIPPERPROGRESS;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00962e74
+WHIPPERSTATE_s Whipper_State_Default = {-1, -1, 0.0f, 0.0f, 0.0f, -0.21f, 1.0f, 0.0f, -1.0f, 0.0f, 0.25f, -1, -1, -1};
 // GLOBAL: LEGOBATMAN 0x00962ea4
-extern WHIPPERSTATE *Whipper_State;
+WHIPPERSTATE *Whipper_State = (WHIPPERSTATE *)&Whipper_State_Default;
 // GLOBAL: LEGOBATMAN 0x00962ea8
 char *Whipper_OutputNames[1] = {"Done"};
 // GLOBAL: LEGOBATMAN 0x00960534

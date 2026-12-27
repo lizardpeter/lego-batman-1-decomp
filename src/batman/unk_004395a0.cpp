@@ -1,6 +1,7 @@
 // batman/unk_004395a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/characters_unk_types.h"
 #include "../gameapi/cheat_types.h"
 #include "../gameapi/customiser.h"
 #include "unk_004395a0_api.h"
@@ -11,6 +12,7 @@
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/hubareainfo_unk_types.h"
 #include "../gameapi/playeritems_unk_vars.h"
+#include "../gameapi/unk_005a63c0_types.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
 #include "../gameapi/unk_00659930_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
@@ -534,7 +536,6 @@ extern variptr_u permbuffer_end;
 // GLOBAL: LEGOBATMAN 0x00960af4
 extern CHEATSYSTEM_s *CheatSystem;
 
-struct EXTRAMODEL_s;
 // GLOBAL: LEGOBATMAN 0x009363ac
 extern EXTRAMODEL_s *g_unk009363ac;
 // GLOBAL: LEGOBATMAN 0x009363d4
@@ -1978,12 +1979,15 @@ nufpcomjmp_s g_unk0093faa8[56] = {{"max_tightropes", LC_BL_max_tightropes}, {"ma
 extern nufpcomjmp_s g_unk009ca9a0[1];
 // GLOBAL: LEGOBATMAN 0x00937608
 extern char g_unk00937608[];
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009373d0
+Unk5a64b0Entry g_unk009373cc_List_9373d0[3] = {{"Default", {0, 0, 0, 0, 0, 0, 0, 0, -51, -52, 76, 62, -103, 0, 3, 0, -1, -1, -1, -1, 63, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, 61, 0, 0, 0, 0, -65, 14, -100, 61, 30, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, -67, 0, 0, 0, 0, -65, 14, -100, 61}}, {"MindControl", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 108, 0, -127, 0, -1, -1, -1, -1, 63, 0, 0, 0, -12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -20, 81, 56, 62, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 102, 102, 63, 0, 0, 0, 0, -1, -1}}, {0}};
 // GLOBAL: LEGOBATMAN 0x009373cc
-extern char g_unk009373cc[];
+Unk5a64b0Block g_unk009373cc[3] = {{(Unk5a64b0Entry *)&g_unk009373cc_List_9373d0}, {(Unk5a64b0Entry *)"Default"}};
 // GLOBAL: LEGOBATMAN 0x0093ea80
 HUBAREAINFO g_unk0093ea80 = {"gothamstreets", "h1_1", 0, 0, "mini_01", {0, 0, 0, 0, 0, 0, 128, 63, 1}};
 // GLOBAL: LEGOBATMAN 0x0093f2c0
-extern HUBEPISODEINFO g_unk0093f2c0;
+HUBEPISODEINFO g_unk0093f2c0 = {0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"};
 struct Unk0040c390Obj;
 void Unk_004335f0(Unk0040c390Obj *obj, u32 *out);
 // Made-up name.
@@ -2547,7 +2551,7 @@ void InitGameAfterConfig(void) {
   g_unk00ace0b0 = 1;
   (*(void **)&g_unk00aca90c) = &g_unk00937d84;
   g_unk00aca908 = 1;
-  FUN_005a64b0((Unk5a64b0Block *)g_unk009373cc);
+  FUN_005a64b0(g_unk009373cc);
   HubAreaInfo_Set((HUBAREAINFO_s *)&g_unk0093ea80);
   HubEpisodeInfo_Set((HUBEPISODEINFO_s *)&g_unk0093f2c0);
   g_unk009cb0b0 = 1;

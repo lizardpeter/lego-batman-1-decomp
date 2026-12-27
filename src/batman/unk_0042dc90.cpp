@@ -810,7 +810,8 @@ void FUN_0042def0() {
 }
 
 struct CHARCONTEXTINFO {
-  char pad0[8];
+  char *name;
+  i32 f_4;
   u64 flags; // 0x08
 };
 // GLOBAL: LEGOBATMAN 0x0094176c
