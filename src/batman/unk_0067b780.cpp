@@ -13,6 +13,7 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // FUNCTION: LEGOBATMAN 0x0067b780
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -163,9 +164,6 @@ struct FadeSpecial {
 };
 i32 NuFadeObjEnabled = 1;
 FadeGrpView *NuFadeObjCurGrp;
-extern f32 FadeCamX;
-extern f32 g_nuWindCamY;
-extern f32 g_nuWindCamZ;
 
 struct FadeDispSpecial {
   u8 pad[0xc0];
@@ -326,9 +324,9 @@ extern "C" void NuFadeObjUpdateArray(nuvec_s **positions) {
   terrain = TerrainGetCur();
   for (g = 0; g < NuFadeMaxGroupsPC; ++g, ++group) {
     if (group->active) {
-      if ((group->cx - FadeCamX) * (group->cx - FadeCamX) +
-              (group->cy - g_nuWindCamY) * (group->cy - g_nuWindCamY) +
-              (group->cz - g_nuWindCamZ) * (group->cz - g_nuWindCamZ) <
+      if ((group->cx - global_camera.mtx.m30) * (group->cx - global_camera.mtx.m30) +
+              (group->cy - global_camera.mtx.m31) * (group->cy - global_camera.mtx.m31) +
+              (group->cz - global_camera.mtx.m32) * (group->cz - global_camera.mtx.m32) <
           group->cull_distance_squared) {
         group->in_range = 1;
         if (group->flags) {
@@ -407,9 +405,9 @@ void NuFadeObjDraw(void) {
       }
       for (i = 0; i < group->count; ++i, ++matrix) {
         distance_squared =
-            (matrix->m30 - FadeCamX) * (matrix->m30 - FadeCamX) +
-            (matrix->m31 - g_nuWindCamY) * (matrix->m31 - g_nuWindCamY) +
-            (matrix->m32 - g_nuWindCamZ) * (matrix->m32 - g_nuWindCamZ);
+            (matrix->m30 - global_camera.mtx.m30) * (matrix->m30 - global_camera.mtx.m30) +
+            (matrix->m31 - global_camera.mtx.m31) * (matrix->m31 - global_camera.mtx.m31) +
+            (matrix->m32 - global_camera.mtx.m32) * (matrix->m32 - global_camera.mtx.m32);
         if (distance_squared < far_squared) {
           if (distance_squared < near_squared) {
             matrix->m23 = 0.0f;

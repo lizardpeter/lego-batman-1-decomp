@@ -19,6 +19,7 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "../../gameapi/gameliball_api.h"
+#include "../nu3d/nucamera.h"
 
 // GLOBAL: LEGOBATMAN 0x00a95dc0
 NuMusic music_man;
@@ -535,8 +536,6 @@ void GameCam_HitJudder(void) {
 struct SceNumtx {
   f32 m[4][4];
 };
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern SceNumtx CameraMtx;
 i32 Unk_ReturnOne_006ecb20(SceNumtx *m);
 
 // FUNCTION: LEGOBATMAN 0x005a23d0
@@ -552,7 +551,7 @@ void SetCameraEffectMatrix(void) {
   scale.x = 0.5f;
   scale.y = 0.5f;
   scale.z = 0.5f;
-  NuMtxInvR((numtx_s *)&effect_matrix, (numtx_s *)&CameraMtx);
+  NuMtxInvR((numtx_s *)&effect_matrix, (numtx_s *)&(*(SceNumtx *)&global_camera.mtx));
   NuMtxScale((numtx_s *)&effect_matrix, &scale);
   effect_matrix.m[3][0] = 0.5f;
   effect_matrix.m[3][1] = 0.5f;

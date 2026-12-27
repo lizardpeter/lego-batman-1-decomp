@@ -16,7 +16,7 @@ struct SetMtxSpecial;
 struct SetPosSpecial;
 struct SpecialEndView;
 struct Unk0072d640Anim;
-struct Unk0072fd90Cam;
+struct nucamera_s;
 struct ani3_playheader_s;
 struct nuhspecial_s;
 struct numtx_s;
@@ -45,7 +45,7 @@ extern "C" void NuSpecialSetDrawMtx(SetMtxSpecial *special, SetMtxM *matrix);
 extern "C" void NuSpecialSetDrawPos(SetPosSpecial *special, nuvec_s *position);
 extern "C" void NuSpecialUpdate(nuhspecial_s *special);
 extern "C" void NuQFntSetPointSize(vufnt_s *fontp, f32 width, f32 height);
-void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast);
+void FUN_0072ffc0(nucamera_s *camera, i32 fast);
 void FUN_00730730(f32 *m, nuvec_s *dir);
 extern "C" void
 NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,

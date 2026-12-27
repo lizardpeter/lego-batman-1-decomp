@@ -1252,7 +1252,6 @@ extern "C" void NuCameraLookAt(NUMTX *camera, NUVEC *target) {
 #include "../numath/numtx_inline_unk.h"
 #include "nucamera.h"
 
-extern NUCAMERA global_camera;
 
 struct Unk6f1e80Vp {
   char pad[0x80];
@@ -1266,37 +1265,26 @@ extern numtx_s vpc_vport_mtx;
 
 // FUNCTION: LEGOBATMAN 0x006f1e80
 extern "C" void NuCameraSet(nucamera_s *a) {
-  FUN_0072ffc0((Unk0072fd90Cam *)a, 0);
+  FUN_0072ffc0(a, 0);
   FUN_0071a710((nuvpcurrent_s *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   vpc_sci_mtx = vpc_vport_mtx;
 }
 
-struct Unk6f1ed0Cam {
-  NUMTX mtx;
-  f32 f40;
-  f32 pad44;
-  f32 f48;
-  f32 f4c;
-  f32 f50;
-  f32 pad54[2];
-  f32 f5c;
-  f32 pad60[3];
-};
 extern "C" void PCDeviceSetTransform(i32 state, const void *matrix);
 // GLOBAL: LEGOBATMAN 0x009a6f10
 extern NUMTX g_unk009a6f10;
 
 // FUNCTION: LEGOBATMAN 0x006f1ed0
 void FUN_006f1ed0(NUMTX *m, f32 a, f32 b, f32 c, f32 d, f32 e) {
-  Unk6f1ed0Cam cam;
+  NUCAMERA cam;
   cam.mtx = *m;
-  cam.f40 = a;
-  cam.f48 = b;
-  cam.f4c = c;
-  cam.f50 = d;
-  cam.f5c = e;
-  FUN_0072ffc0((Unk0072fd90Cam *)&cam, 0);
+  cam.fov = a;
+  cam.aspect = b;
+  cam.near_clip = c;
+  cam.far_clip = d;
+  cam.portal_nearclip = e;
+  FUN_0072ffc0(&cam, 0);
   FUN_0071a710((nuvpcurrent_s *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   vpc_sci_mtx = vpc_vport_mtx;
@@ -1345,7 +1333,7 @@ void FUN_006f2030(void) {
   if (g_unk009a2010 != g_unk029941f8) {
     g_unk009a2010--;
     if (g_unk009a2010->camera_id != ((i16)render_state.camera_id)) {
-      FUN_0072ffc0((Unk0072fd90Cam *)&g_unk009a2010->camera, 0);
+      FUN_0072ffc0(&g_unk009a2010->camera, 0);
       (*(i16 *)&render_state.camera_id) = g_unk009a2010->camera_id;
     }
   } else {
@@ -7266,11 +7254,8 @@ struct DdMaterial {
   u8 pad44[0x99 - 0x44];
   u8 kind;
 };
-struct Unk7162f0Block {
-  u32 d[27]; // starts with the camera matrix
-};
 void NuMtxCalcDebrisFaceOn(NUMTX *m);
-void GetUnk7162f0(Unk7162f0Block *out);
+void GetUnk7162f0(NUCAMERA *out);
 struct DebrisChunk;
 struct DebrisMaterial;
 struct DebrisVertex;
@@ -7329,7 +7314,7 @@ void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
     } else {
       NuRndr_DebrisMtx = *g_unk_029dcd0c;
     }
-    GetUnk7162f0((Unk7162f0Block *)&camera);
+    GetUnk7162f0(&camera);
     (*(DebrisPlane *)&g_unk00b111d8).x = camera.mtx.m20;
     (*(DebrisPlane *)&g_unk00b111d8).y = camera.mtx.m21;
     (*(DebrisPlane *)&g_unk00b111d8).z = camera.mtx.m22;

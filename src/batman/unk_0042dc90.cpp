@@ -38,7 +38,6 @@
 #include "unk_0051e910_api.h"
 #include "unk_005bd720_api.h"
 #include "unk_005be5b0_api.h"
-extern NUCAMERA global_camera;
 extern i32 VehicleArea;
 f32 DrawGameObjectsVehicleFarClip = 50.0f;
 f32 DrawGameObjectsFarClip = 20.0f;

@@ -3049,8 +3049,6 @@ struct NU_POST_BLOOM_PARAMETERS { // size 0x54
   f32 unknown_50;                 // 0x50
 };
 
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern "C" NUCAMERA CameraMtx;
 f32 NuVecDot(nuvec_s *a, nuvec_s *b);
 
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -3086,7 +3084,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
   static i32 row = 0;
   // GLOBAL: LEGOBATMAN 0x02a10c50
   static i32 col = 0;
-  camera = CameraMtx;
+  camera = global_camera;
   if (first) {
     saved_fov = camera.fov;
     half_fov = saved_fov * 0.5f;

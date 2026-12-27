@@ -115,8 +115,6 @@ void Unk_InlineUser_006fd950(NUMTX *out, NUMTX *left, NUMTX *right, i32 count) {
 // GLOBAL: LEGOBATMAN 0x029ee7b0
 extern NUMTX VisibilityPrimaryWorldMatrix;
 
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern "C" NUCAMERA CameraMtx;
 
 // GLOBAL: LEGOBATMAN 0x029f2b20
 NUPLANE VisibilityDepthPlane;
@@ -463,7 +461,7 @@ void Unk_00717b10(i32 value) { g_unk029f3fd4 = value; }
 
 // FUNCTION: LEGOBATMAN 0x00717b20
 void VisibilityTreeInitialise(void) {
-  f32 near_distance = g_unk029f3d6c;
+  f32 near_distance = global_camera.near_clip;
   f32 near_squared;
   TreeInitialised = 1;
   near_squared = near_distance * near_distance;
@@ -513,15 +511,13 @@ void VisibilityTreeInitialise(void) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x029f3d50
-extern NUVEC g_unk029f3d50;
 
 // FUNCTION: LEGOBATMAN 0x00717d10
 void NuSortByCameraDistance(i32 *index, NUVEC *position, f32 *distances) {
   NUVEC delta;
   f32 distance;
   if (distances[*index] != 0.0f) {
-    NuVecSub(&delta, position, &g_unk029f3d50);
+    NuVecSub(&delta, position, (NUVEC *)&global_camera.mtx.m30);
     distance = NuVecMagSqr(&delta);
     while (distances[*index] > distance) {
       ++*index;
@@ -536,10 +532,10 @@ void VisibilityTreePrepare(void) {
             &VisibilityPrimaryPlaneMatrix);
   NuMtxMulH(&VisibilityAlternateWorldMatrix, &(*(NUMTX *)&g_unk009a6ed0),
             &VisibilityAlternatePlaneMatrix);
-  *(NUVEC *)&VisibilityDepthPlane = *(NUVEC *)&CameraMtx.mtx.m20;
-  distance = CameraMtx.mtx.m30 * CameraMtx.mtx.m20 +
-             CameraMtx.mtx.m21 * CameraMtx.mtx.m31 +
-             CameraMtx.mtx.m22 * CameraMtx.mtx.m32;
+  *(NUVEC *)&VisibilityDepthPlane = *(NUVEC *)&global_camera.mtx.m20;
+  distance = global_camera.mtx.m30 * global_camera.mtx.m20 +
+             global_camera.mtx.m21 * global_camera.mtx.m31 +
+             global_camera.mtx.m22 * global_camera.mtx.m32;
   VisibilityDepthPlane.d = -distance;
   NU_FABS_STORE(VisibilityAbsoluteDepthPlane.a, VisibilityDepthPlane.a);
   NU_FABS_STORE(VisibilityAbsoluteDepthPlane.b, VisibilityDepthPlane.b);
@@ -598,7 +594,7 @@ i32 VisibilityTreeClipNode(NUVEC *center, NUVEC *extent, f32 far_distance,
              center->z * VisibilityDepthPlane.c;
   distance += VisibilityDepthPlane.d;
   far_side = distance - far_distance;
-  near_side = distance - CameraMtx.near_clip;
+  near_side = distance - global_camera.near_clip;
   if (far_side > radius || near_side < -radius) {
     return 0;
   }
@@ -696,7 +692,7 @@ static void VisibilityTreeWalk(i32 root_index, VISIBILITY_INSTANCE_TREE *tree) {
   work[0] = &tree->nodes[tree->root_indices[root_index]];
   far_distance = tree->root_far_distance[root_index];
   if (far_distance == 0.0f) {
-    far_distance = CameraMtx.far_clip;
+    far_distance = global_camera.far_clip;
   }
   do {
     VISIBILITY_TREE_NODE *node = *--cursor;
@@ -2011,7 +2007,7 @@ Unk0071a1c0Node *FUN_0071a030(Unk0071a1c0Node *node, char *mtx, i32 *count,
     NuVecAdd(&centre, &node->min, &node->max);
     NuVecScale(&centre, &centre, 0.5f);
     NuVecAdd(&centre, &centre, (NUVEC *)(mtx + 0x30));
-    f32 len = NuVecDist(&centre, &g_unk029f3d50, 0);
+    f32 len = NuVecDist(&centre, (NUVEC *)&global_camera.mtx.m30, 0);
     d = len - node->f1a4 * (f64)3.0f;
     f32 t = d;
     t = t < 0.0f ? 0.0f : t;
@@ -2186,7 +2182,6 @@ static void drawFullPortal(NUPORTAL *portal, NUGSCNROOM *room) {
   }
 }
 
-extern NUCAMERA global_camera;
 
 struct Unk00730b40Vert {
   f32 x, y, z, w;

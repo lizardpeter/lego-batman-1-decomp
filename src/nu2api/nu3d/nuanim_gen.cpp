@@ -37,6 +37,7 @@
 #include "unk_006f3b70_api.h"
 #include "unk_006f3b70_vars.h"
 #include "../nucore/nuapi_unk.h"
+#include "nucamera.h"
 
 typedef struct nuanimcurveset_s NUANIMCURVESET;
 
@@ -3735,7 +3736,6 @@ void NuLightSpeedBlur(i32 reuse_camera, f32 scale) {
 
 NUMTX *NuCameraGetViewMtx(void);
 
-extern NUMTX CameraMtx;
 
 struct SCREENGRAB_TILE_PARAMS {
   i8 channels[4];
@@ -4098,21 +4098,9 @@ f32 g_unk009a6ecc = 0.1f;
 NUMTX g_unk009a7090 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 
-struct Unk0072fd90Cam {
-  NUMTX mtx;
-  f32 f40;
-  f32 f44;
-  f32 f48;
-  f32 f4c;
-  f32 f50;
-  f32 f54;
-  f32 f58;
-  char pad5c[4];
-  NUVEC scale;
-};
 
 // FUNCTION: LEGOBATMAN 0x0072fd90
-void FUN_0072fd90(NUMTX *out, NUMTX *in, Unk0072fd90Cam *cam, i32 flag) {
+void FUN_0072fd90(NUMTX *out, NUMTX *in, NUCAMERA *cam, i32 flag) {
   if (flag == 0) {
     f32 far_clip;
     f32 near_clip;
@@ -4120,20 +4108,20 @@ void FUN_0072fd90(NUMTX *out, NUMTX *in, Unk0072fd90Cam *cam, i32 flag) {
     f32 cotangent;
     f32 horizontal;
     i32 angle;
-    if (cam->f58 == 0.0f) {
-      far_clip = cam->f50 - g_unk009a6ecc;
+    if (cam->far_clip_override == 0.0f) {
+      far_clip = cam->far_clip - g_unk009a6ecc;
     } else {
-      far_clip = cam->f58 - g_unk009a6ecc;
+      far_clip = cam->far_clip_override - g_unk009a6ecc;
     }
-    if (cam->f54 == 0.0f) {
-      near_clip = cam->f4c;
+    if (cam->near_clip_override == 0.0f) {
+      near_clip = cam->near_clip;
     } else {
-      near_clip = cam->f54;
+      near_clip = cam->near_clip_override;
     }
-    half_fov = cam->f40 * 0.5;
+    half_fov = cam->fov * 0.5;
     angle = (i32)((f64)half_fov * 10430.3779296875);
     cotangent = NuSinApprox(angle + 0x4000) / NuSinApprox(angle);
-    horizontal = (cam->f48 * cotangent) * vpCurrent.f_30;
+    horizontal = (cam->aspect * cotangent) * vpCurrent.f_30;
     memset(&g_unk009a7090, 0, sizeof(g_unk009a7090));
     g_unk009a7090.m00 = horizontal;
     g_unk009a7090.m11 = vpCurrent.f_34 * cotangent;
@@ -4151,24 +4139,24 @@ f32 g_unk02a11910[16];
 
 // Scissor clip matrix: rebuilds the cached projection unless `fast` is set.
 // FUNCTION: LEGOBATMAN 0x0072feb0
-void FUN_0072feb0(NUMTX *out, NUMTX *view, Unk0072fd90Cam *cam, i32 fast) {
+void FUN_0072feb0(NUMTX *out, NUMTX *view, NUCAMERA *cam, i32 fast) {
   if (fast == 0) {
     f32 far_clip;
     f32 near_clip;
-    if (cam->f58 == 0.0f) {
-      far_clip = cam->f50 - g_unk009a6ecc;
+    if (cam->far_clip_override == 0.0f) {
+      far_clip = cam->far_clip - g_unk009a6ecc;
     } else {
-      far_clip = cam->f58 - g_unk009a6ecc;
+      far_clip = cam->far_clip_override - g_unk009a6ecc;
     }
-    if (cam->f54 == 0.0f) {
-      near_clip = cam->f4c;
+    if (cam->near_clip_override == 0.0f) {
+      near_clip = cam->near_clip;
     } else {
-      near_clip = cam->f54;
+      near_clip = cam->near_clip_override;
     }
-    f32 half_fov = cam->f40 * 0.5;
+    f32 half_fov = cam->fov * 0.5;
     i32 angle = (i32)(half_fov * 10430.3779296875);
     f32 cotangent = NuSinApprox(angle + 0x4000) / NuSinApprox(angle);
-    f32 horizontal = cam->f48 * vpCurrent.f_38 * cotangent;
+    f32 horizontal = cam->aspect * vpCurrent.f_38 * cotangent;
     memset(g_unk02a11910, 0, sizeof(g_unk02a11910));
     g_unk02a11910[0] = horizontal;
     g_unk02a11910[5] = vpCurrent.f_3c * cotangent;
@@ -4242,24 +4230,24 @@ extern OcclusionManager g_OcclusionManager;
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuCameraSetEx)
 // FUNCTION: LEGOBATMAN 0x0072ffc0
-void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
-  Unk0072fd90Cam *global_camera = (Unk0072fd90Cam *)&CameraMtx;
-  *global_camera = *camera;
+void FUN_0072ffc0(NUCAMERA *camera, i32 fast) {
+  NUCAMERA *current = &global_camera;
+  *current = *camera;
   ((void (*)(i32))Unk_006edfe0)(
-      NuAtan2D(-global_camera->mtx.m20, -global_camera->mtx.m22));
+      NuAtan2D(-current->mtx.m20, -current->mtx.m22));
   if (fast == 0) {
     NuVpUpdate();
   }
   if (g_unk029f3fb0 == 0) {
-    FUN_006922f0(&(*(NUMTX *)&g_unk009a6ed0), &global_camera->mtx);
-    NuMtxScaleVU0(&(*(NUMTX *)&g_unk009a6ed0), &global_camera->scale);
+    FUN_006922f0(&(*(NUMTX *)&g_unk009a6ed0), &current->mtx);
+    NuMtxScaleVU0(&(*(NUMTX *)&g_unk009a6ed0), &current->scale);
   } else {
     NUMTX mirror;
     NUMTX camera_inverse;
     NUMTX reflection_inverse;
     NuMtxCopyRaw((f32 *)&mirror, (f32 *)&vumtx_identity);
     mirror.m11 = -1.0f;
-    NuMtxInv(&camera_inverse, &global_camera->mtx);
+    NuMtxInv(&camera_inverse, &current->mtx);
     NuMtxInv(&reflection_inverse, &(*(NUMTX *)((u8 *)&global_reflect + 0x4)));
     (*(NUMTX *)&g_unk009a6ed0) = reflection_inverse;
     if (g_unk029f3fb0 == 1) {
@@ -4269,38 +4257,38 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
     NuMtxMul(&(*(NUMTX *)&g_unk009a6ed0), &(*(NUMTX *)&g_unk009a6ed0), &camera_inverse);
   }
   if (fast == 0) {
-    if (global_camera->f44 == 0.0f) {
-      NuMtxSetPerspectiveUnk((f32 *)&g_unk009a6f10, global_camera->f40,
-                             global_camera->f48, global_camera->f4c,
-                             global_camera->f50);
+    if (current->unknown_44 == 0.0f) {
+      NuMtxSetPerspectiveUnk((f32 *)&g_unk009a6f10, current->fov,
+                             current->aspect, current->near_clip,
+                             current->far_clip);
     } else {
-      NuMtxSetOrthoUnk((f32 *)&g_unk009a6f10, global_camera->f44,
-                       global_camera->f48, global_camera->f4c,
-                       global_camera->f50);
+      NuMtxSetOrthoUnk((f32 *)&g_unk009a6f10, current->unknown_44,
+                       current->aspect, current->near_clip,
+                       current->far_clip);
     }
   }
-  FUN_0072fd90(&vpc_vport_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
+  FUN_0072fd90(&vpc_vport_mtx, &(*(NUMTX *)&g_unk009a6ed0), current, fast);
   if (g_unk029f3fbc != g_unk029f3fc0) {
     fast = 0;
     g_unk029f3fc0 = g_unk029f3fbc;
   }
   if (g_unk029f3fbc != 0) {
-    FUN_0072fd90(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
+    FUN_0072fd90(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), current, fast);
   } else {
-    FUN_0072feb0(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
+    FUN_0072feb0(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), current, fast);
   }
   (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)) = NuCameraScalingTemplate;
   NuMtxMulH(&g_unk009a6fd0, &(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6f10);
   NuMtxMulH(&g_unk009a70d0, &g_unk009a6fd0, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
   NuMtxMulH(&g_unk009a7110, &g_unk009a6f10, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
   if (fast == 0) {
-    f32 half_fov = (f32)((f64)global_camera->f40 * 0.5);
+    f32 half_fov = (f32)((f64)current->fov * 0.5);
     i32 angle = (i32)((f64)half_fov * 10430.3779296875);
     f32 side;
     f32 squared;
     f32 reciprocal;
     zy = NuSinApprox(angle) / NuSinApprox(angle + 0x4000);
-    zx = zy / global_camera->f48;
+    zx = zy / current->aspect;
     g_unk029e3c6c = g_unk009a1e48 * zx / PS2_REZ_W;
     g_unk029edc9c = zy * g_unk009a1e4c / PS2_REZ_H;
     (*(NUMTX *)&g_unk009a7150).m02 = 0.0f;
@@ -4311,7 +4299,7 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
     (*(NUMTX *)&g_unk009a7150).m13 = -(*(NUMTX *)&g_unk009a7150).m12;
     (*(NUMTX *)&g_unk009a7150).m23 = (*(NUMTX *)&g_unk009a7150).m22;
     (*(NUMTX *)&g_unk009a7150).m33 = 0.0f;
-    side = ((*(NUMTX *)&g_unk009a7150).m22 / (*(NUMTX *)&g_unk009a7150).m12) / camera->f48;
+    side = ((*(NUMTX *)&g_unk009a7150).m22 / (*(NUMTX *)&g_unk009a7150).m12) / camera->aspect;
     squared = side * side + 1.0;
     reciprocal = 1.0f / NuFsqrt(squared);
     (*(NUMTX *)&g_unk009a7150).m00 = -reciprocal;
@@ -4343,7 +4331,7 @@ void NuMtxCalcFaceY(NUMTX *m, NUVEC *v) {
   NUVEC forward;
   NUVEC camera_position;
 
-  NuMtxGetTranslation(&CameraMtx, &camera_position);
+  NuMtxGetTranslation(&global_camera.mtx, &camera_position);
   NuVecSub(&forward, &camera_position, v);
   NuVecCross(&right, &world_up, &forward);
   NuVecNorm(&right, &right);
@@ -4380,7 +4368,7 @@ void NuMtxCalcFaceOn(NUMTX *m, NUVEC *v) {
   NUVEC camera_position;
   f32 projection;
 
-  NuMtxGetTranslation(&CameraMtx, &camera_position);
+  NuMtxGetTranslation(&global_camera.mtx, &camera_position);
   NuVecSub(&forward, &camera_position, v);
   NuVecNorm(&forward, &forward);
 
@@ -4463,13 +4451,12 @@ extern "C" void NuMtxCalcCheapFaceY(NUMTX *m, NUVEC *position) {
   m->m32 = position->z;
 }
 
-extern NUVEC g_unk029f3d40;
 
 // FUNCTION: LEGOBATMAN 0x00730730
 void FUN_00730730(f32 *m, NUVEC *dir) {
   NUVEC *row0 = (NUVEC *)m;
   NUVEC *row1 = (NUVEC *)(m + 4);
-  NuVecCross(row0, dir, &g_unk029f3d40);
+  NuVecCross(row0, dir, (NUVEC *)&global_camera.mtx.m20);
   NuVecNorm(row0, row0);
   *row1 = *dir;
   NuVecCross((NUVEC *)(m + 8), row0, row1);

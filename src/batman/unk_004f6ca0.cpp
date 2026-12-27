@@ -66,6 +66,7 @@
 #include "unk_004b18d0_vars.h"
 #include "hub_unk_vars.h"
 #include "aiconditions_unk_api.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 struct SpecialSlot {
   u32 v[3];
@@ -373,7 +374,7 @@ f32 Unk_004f4e70(f32 a) {
 void FUN_004f4ea0() {
   if (((Unk4f4ea0Game *)Game_)->f10 != 0) {
     f32 r;
-    switch (((u32)g_PCSettings.widescreen)) {
+    switch ((u32)g_PCSettings.widescreen) {
     case 1:
       r = 16.0f / 9.0f;
       break;
@@ -1052,8 +1053,6 @@ void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end);
 
 // GLOBAL: LEGOBATMAN 0x0095dee4
 extern f32 debris_thinning_level;
-// GLOBAL: LEGOBATMAN 0x029f3d50
-extern NUVEC g_unk029f3d50;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
 struct UnkMtl4f6230;
@@ -1187,7 +1186,7 @@ void LoadPerm1(void) {
               0xc0);
   Unk_SetGlobal_00560ba0(0);
   debris_thinning_level = 1.0f;
-  Unk_SetGlobal_0055fe60((i32)&g_unk029f3d50);
+  Unk_SetGlobal_0055fe60((i32)(NUVEC *)&global_camera.mtx.m30);
   if (Grass_Available != 0)
     edgraSetup(&permbuffer_ptr, *(VARIPTR **)&permbuffer_end, 0x80, 0x10, 0x20);
   g_unk009cd0cc = NuMtlCreateEx(1, 10);
@@ -3095,7 +3094,7 @@ void Unk_004f7d80(i32 show_legal) {
   Game_Configure("stuff\\game.txt", THINGS_BUF, permbuffer_end, 1);
   ((void (*)(variptr_u *, variptr_u))CopyTables_005f9580)(THINGS_BUF,
                                                           permbuffer_end);
-  ((void(__fastcall *)(void *))Unk_00674c30)(((void *)g_sfxThingManager));
+  ((void(__fastcall *)(void *))Unk_00674c30)((void *)g_sfxThingManager);
   Unk_004db8e0();
 
   PC_CONTROL_CONFIG config;

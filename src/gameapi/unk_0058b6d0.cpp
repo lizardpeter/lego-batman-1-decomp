@@ -26,6 +26,7 @@
 #include "rtlhelper.h"
 #include "unk_00584780_api.h"
 #include "../nu2api/nucore/nuapi_unk.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // GLOBAL: LEGOBATMAN 0x0095e390
 RTLHelper theRTLHelper;
@@ -2154,8 +2155,6 @@ void FUN_0058c4f0(char *obj) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern "C" NUMTX CameraMtx;
 // GLOBAL: LEGOBATMAN 0x00969604
 extern NUVEC g_unk00969604;
 
@@ -2219,7 +2218,7 @@ static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
                      &lighting_data->direction[slot],
                      lighting_data->directional_lights[slot]->yaw);
         NuVecMtxRotate(&lighting_data->direction[slot],
-                       &lighting_data->direction[slot], &CameraMtx);
+                       &lighting_data->direction[slot], &global_camera.mtx);
         lighting_data->directional_strengths[slot] = 1.0f;
         break;
       }

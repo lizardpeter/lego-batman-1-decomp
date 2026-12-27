@@ -28,6 +28,7 @@
 #include "unk_00694a00_api.h"
 #include "unk_006f3b70_vars.h"
 #include "../nuwin32/pcdevicestatecache.h"
+#include "nucamera.h"
 
 
 // FUNCTION: LEGOBATMAN 0x006ebae0
@@ -1991,7 +1992,6 @@ struct nuvec4_s {
 typedef nuvec4_s NUVEC4;
 typedef numtx_s NUMTX;
 numtx_s g_rndr_mtx_29dcac8;
-extern "C" NUMTX CameraMtx;
 extern NUMTX numtx_identity;
 void NuVecInvMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
 void NuVecLerp(NUVEC *out, NUVEC *left, NUVEC *right, f32 t);
@@ -2022,14 +2022,14 @@ extern "C" i32 NuRndrSetSpecularLightPS(const NUVEC *direction,
   if (intensity != NULL) {
     rndrstream_specular_intensity = *intensity;
   }
-  NuVecInvMtxRotate(&view_direction, &rndrstream_specular_dir, &CameraMtx);
+  NuVecInvMtxRotate(&view_direction, &rndrstream_specular_dir, &global_camera.mtx);
   NuVecLerp(&half_direction, &view_direction, &camvec, 0.5f);
-  NuVecMtxRotate(&half_direction, &half_direction, &CameraMtx);
+  NuVecMtxRotate(&half_direction, &half_direction, &global_camera.mtx);
   NuVecNorm(&half_direction, &half_direction);
   NuVecNorm(&light_direction, &rndrstream_specular_dir);
-  eye_direction.x = -CameraMtx.m20;
-  eye_direction.y = -CameraMtx.m21;
-  eye_direction.z = -CameraMtx.m22;
+  eye_direction.x = -global_camera.mtx.m20;
+  eye_direction.y = -global_camera.mtx.m21;
+  eye_direction.z = -global_camera.mtx.m22;
   facing = NuVecDot(&eye_direction, &light_direction);
   axis = half_direction;
   matrix = numtx_identity;

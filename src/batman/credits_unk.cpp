@@ -4067,8 +4067,6 @@ f32 g_unk0093fa54 = 0.075f;
 f32 g_unk0093fa9c = 20.0f;
 // GLOBAL: LEGOBATMAN 0x00a95d8c
 extern char *(*g_unk00a95d8c)(void);
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern NUCAMERA CameraMtx;
 // GLOBAL: LEGOBATMAN 0x00a97ba8
 extern i32 readpads_always;
 // GLOBAL: LEGOBATMAN 0x00944140
@@ -4438,7 +4436,7 @@ void FUN_004ac000(void) {
     NuProcessSystemEvents();
     NuIsRenderingPossible();
     NuFrameBegin();
-    NuCameraSet(&CameraMtx);
+    NuCameraSet(&global_camera);
     readpads_always = 1;
     ReadPads();
     draw_prompt = 0;

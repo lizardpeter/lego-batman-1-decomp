@@ -45,6 +45,7 @@
 #include "unk_0058b6d0_vars.h"
 #include "unk_00642690_api.h"
 #include "utilities_unk_api.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0063d930
@@ -246,7 +247,6 @@ nuvec_s LightingUnitDirection = {1.0f, 0.0f, 0.0f};
 
 // GLOBAL: LEGOBATMAN 0x00ad08c8
 LevelLightingData_vars LevelLightingData;
-extern nuvec_s g_unk029f3d50;
 f32 rtlSpecularValue(char *p);
 void Unk_0058cbc0(char *p, f32 v);
 void FUN_0058c4f0(char *obj);
@@ -303,10 +303,10 @@ void SetLevelLights(void *set, f32 scale) {
   f32 old_specular = rtlSpecularValue(LevelLightingData.f_0);
   LvlAmbient4 ambient;
   rtlResetEx(LevelLightingData.f_0, 1);
-  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, &g_unk029f3d50, 0,
+  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, (NUVEC *)&global_camera.mtx.m30, 0,
                    (void *)0x10, 1.0f, 2);
   SetLights_Specular_RTLDATA(LevelLightingData.f_0, scale);
-  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, &g_unk029f3d50, 0,
+  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, (NUVEC *)&global_camera.mtx.m30, 0,
                    (void *)0x10, 1.0f, 0);
   if (rtlSpecularValue(LevelLightingData.f_0) == 0.0f) {
     Unk_0058cbc0(LevelLightingData.f_0, old_specular);
@@ -822,8 +822,6 @@ f32 g_unk00ad0bd4;
 extern f32 dof_fstop;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
-// GLOBAL: LEGOBATMAN 0x029f3d60
-extern f32 g_unk029f3d60;
 // GLOBAL: LEGOBATMAN 0x00965924
 f32 g_unk00965924 = 0.004f;
 // GLOBAL: LEGOBATMAN 0x00965920
@@ -863,7 +861,7 @@ void FUN_0063f0f0(void) {
       g_unk00ad0bd4 = (target - g_unk00ad0bd4) * 0.00390625 + g_unk00ad0bd4;
       if (g_unk00ad0bd4 > 0.0f && g_unk00ad0bd4 < g_unk0086e14c) {
         blk.f3 = NuVecDist((nuvec_s *)((char *)GameCam + 0x11c), &pos, 0);
-        blk.f2 = NuCameraFOVToFocalLen(g_unk029f3d60);
+        blk.f2 = NuCameraFOVToFocalLen(global_camera.fov);
         blk.f1 = NuCameraCalcAperture(blk.f2, g_unk00ad0bd4);
         blk.f2 = g_unk00965924 * blk.f2;
         blk.active = 1;
@@ -2441,7 +2439,7 @@ void FUN_00439fd0(void *view) {
       ((SplashWorldView00439fd0 *)WORLD)->burnset != NULL) {
     edrtlCalculateBurnoutEx((BURN_SET *)(((SplashWorldView00439fd0 *)WORLD)->burnset),
                             (BURN_PARAMETERS *)&parameters,
-                            &g_unk029f3d50, FRAMETIME);
+                            (NUVEC *)&global_camera.mtx.m30, FRAMETIME);
   }
   if (parameters.intensity > 0.0f) {
     Unk_SetPostBlock(view, (Unk714980Block *)&parameters);

@@ -15,6 +15,7 @@
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "nusound_vars.h"
 #include "../../nu2api/nucore/nuapi_unk.h"
+#include "../../nu2api/nu3d/nucamera.h"
 
 // Sound object whose methods live past this file; only the ones called from
 // here are declared.
@@ -45,7 +46,6 @@ i32 PCStereoChannel1B = 3;
 int g_nuSoundUnk009e7b48;
 
 void *g_unk009e6e20;
-extern char CameraMtx[];
 
 #include <math.h>
 #include <stdio.h>
@@ -156,7 +156,7 @@ i32 Unk_00533d70_s::Get() { return value; }
 void Unk_00533d80(void *mtx) { g_unk009e6e20 = mtx; }
 
 // FUNCTION: LEGOBATMAN 0x00533d90
-void *FUN_00533d90(void) { return g_unk009e6e20 ? g_unk009e6e20 : CameraMtx; }
+void *FUN_00533d90(void) { return g_unk009e6e20 ? g_unk009e6e20 : ((char *)&global_camera.mtx); }
 
 struct Unk533e40If {
   virtual long __stdcall QueryInterface(const void *iid, void **out);
@@ -907,7 +907,7 @@ f32 g_nuSoundFadeEnd = 15.0f;
 static int FUN_005349f0(NUVEC *out, NUVEC *v, int n) {
   NUMTX *m = (NUMTX *)g_unk009e6e20;
   if (!m) {
-    m = (NUMTX *)CameraMtx;
+    m = &global_camera.mtx;
     g_unk009e6e20 = (void *)m;
   }
   g_nuSoundFadeEnd = g_nuSoundFadeEnd <= g_nuSoundFadeStart ? g_nuSoundFadeStart

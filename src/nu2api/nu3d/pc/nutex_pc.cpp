@@ -35,6 +35,7 @@
 #include "../unk_0069c950_api.h"
 #include "../../nuwin32/pcdevicestatecache.h"
 #include "../../nucore/nuapi_unk.h"
+#include "../nucamera.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006e42b0
@@ -2556,8 +2557,6 @@ f32 g_unk009a18bc = 0.26666668f;
 f32 g_unk009a18c0 = 0.7f;
 // GLOBAL: LEGOBATMAN 0x029be638
 NUVEC4 g_unk029be638[32];
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern "C" NUMTX CameraMtx;
 
 // FUNCTION: LEGOBATMAN 0x006e6bc0
 void FUN_006e6bc0(f32 time, i32 unused, WaterMaterial *material) {
@@ -2580,7 +2579,7 @@ void FUN_006e6bc0(f32 time, i32 unused, WaterMaterial *material) {
   }
   g_nutex_029dcbe4 = g_unk00ad31b8;
   g_nutex_029dcbe0 = material;
-  NuMtxInvR(&matrix, &CameraMtx);
+  NuMtxInvR(&matrix, &global_camera.mtx);
   NuMtxScale(&matrix, &scale);
   matrix.m03 = matrix.m13 = matrix.m23 = 0.0f;
   seed = 0x11;

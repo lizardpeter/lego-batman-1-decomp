@@ -3843,7 +3843,6 @@ NUVEC debris_box_corners[8] = {{-0.2f, -0.2f, -0.05f}, {0.2f, -0.2f, -0.05f},
                                {-0.5f, -0.5f, 0.8f},   {0.5f, -0.5f, 0.8f},
                                {-0.5f, 0.5f, 0.8f},    {0.5f, 0.5f, 0.8f}};
 
-extern NUCAMERA global_camera;
 
 NUMTX debris_box_camera_cache;
 
@@ -6030,8 +6029,6 @@ Unk_029e6960_s g_unk029e6960;
 extern i32 PCShadowPacketCount;
 // GLOBAL: LEGOBATMAN 0x029f2b14
 extern i32 g_unk029f2b14;
-// GLOBAL: LEGOBATMAN 0x029f3d50
-extern NUVEC g_unk029f3d50;
 
 struct Unk7258f0Cyl;
 struct Unk7272d0Face;
@@ -6062,17 +6059,17 @@ void FUN_00727880(i32, i32) {
       near_value = ((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].near_value;
       far_value = ((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].far_value;
       distance = (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].matrix.m30 -
-                  g_unk029f3d50.x) *
+                  global_camera.mtx.m30) *
                      (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].matrix.m30 -
-                      g_unk029f3d50.x) +
+                      global_camera.mtx.m30) +
                  (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].matrix.m31 -
-                  g_unk029f3d50.y) *
+                  global_camera.mtx.m31) *
                      (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].matrix.m31 -
-                      g_unk029f3d50.y) +
+                      global_camera.mtx.m31) +
                  (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].matrix.m32 -
-                  g_unk029f3d50.z) *
+                  global_camera.mtx.m32) *
                      (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].matrix.m32 -
-                      g_unk029f3d50.z);
+                      global_camera.mtx.m32);
       if (distance >= far_value * far_value) {
         visible = 0;
         continue;
@@ -9746,9 +9743,6 @@ struct ClipVisibility7338b0 {
 
 union variptr_u;
 extern variptr_u *NuDisplayListStreamCursor;
-extern NUVEC g_unk029f3d50;
-extern f32 g_nuWindCamY;
-extern f32 g_nuWindCamZ;
 f32 DisplaySceneDistanceFadePC(f32 distance, f32 start, f32 end);
 struct Unk0072bd40Obj;
 void FUN_0072bd40(Unk0072bd40Obj *obj);
@@ -9809,7 +9803,7 @@ static void FUN_007338b0(ClipScene7338b0 *scene,
     }
     if (visible == 1 && (flags & 1) != 0) {
       __declspec(align(16)) NUVEC4 delta;
-      VecSub7338b0(delta, *(NUVEC4 *)&g_unk029f3d50,
+      VecSub7338b0(delta, *(NUVEC4 *)&(*(NUVEC *)&global_camera.mtx.m30),
                    scene->clip_bounds[instance_index * 2]);
       f32 distance = LenSq7338b0(delta);
       if (scene->fade_levels[clip_index] != 0.0f) {
@@ -9908,9 +9902,9 @@ static void FUN_00733bf0(ClipScene7338b0 *scene) {
     if (*range != 0.0f) {
       if ((scene->visibility_flags[group_index] & 0x20) != 0) {
         __declspec(align(16)) NUVEC4 delta;
-        delta.x = g_unk029f3d50.x - scene->clip_bounds[group_index * 2].x;
-        delta.y = g_nuWindCamY - scene->clip_bounds[group_index * 2].y;
-        delta.z = g_nuWindCamZ - scene->clip_bounds[group_index * 2].z;
+        delta.x = global_camera.mtx.m30 - scene->clip_bounds[group_index * 2].x;
+        delta.y = global_camera.mtx.m31 - scene->clip_bounds[group_index * 2].y;
+        delta.z = global_camera.mtx.m32 - scene->clip_bounds[group_index * 2].z;
         f32 distance =
             (delta.x * delta.x + delta.y * delta.y) + delta.z * delta.z;
         while (*range > distance) {
@@ -10021,8 +10015,6 @@ struct BloomParams7340f0 {
 struct RPV_PREFIX {
   u32 words[16];
 };
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern NUCAMERA global_camera;
 // GLOBAL: LEGOBATMAN 0x029e6410
 u8 g_unk029e6410[256];
 
@@ -10537,11 +10529,6 @@ struct Frustum00736e20 {
 union variptr_u;
 extern variptr_u *NuDisplayListStreamCursor;
 extern i32 g_unk029ee87c;
-extern f32 g_unk029f3d60;
-extern f32 g_unk029f3d68;
-extern f32 g_unk029f3d6c;
-extern f32 g_unk029f3d70;
-extern "C" NUMTX CameraMtx;
 f32 g_unk009a7878[3] = {0.0f, 1.0f};
 void FUN_006889b0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar);
 
@@ -10707,18 +10694,18 @@ void Frustum00736e20::FUN_00737020() {
     FUN_006889b0(&m120, f38, f40, f3c, f34);
     m1c0 = m120;
     NuMtxMulH(&m200, &m180, &m1c0);
-    FUN_006889b0(&m0a0, g_unk029f3d60 * 180.0 / 3.1415927410125732,
-                 1.0f / g_unk029f3d68, g_unk029f3d6c, g_unk029f3d70);
-    NuMtxInv(&m060, &CameraMtx);
+    FUN_006889b0(&m0a0, global_camera.fov * 180.0 / 3.1415927410125732,
+                 1.0f / global_camera.aspect, global_camera.near_clip, global_camera.far_clip);
+    NuMtxInv(&m060, &global_camera.mtx);
     if (on != 0) {
       FUN_00736e20();
     }
     return;
   }
   if (mode == 1) {
-    FUN_006889b0(&m0a0, g_unk029f3d60 * 180.0 / 3.1415927410125732,
-                 1.0f / g_unk029f3d68, g_unk029f3d6c, g_unk029f3d70);
-    NuMtxInv(&m060, &CameraMtx);
+    FUN_006889b0(&m0a0, global_camera.fov * 180.0 / 3.1415927410125732,
+                 1.0f / global_camera.aspect, global_camera.near_clip, global_camera.far_clip);
+    NuMtxInv(&m060, &global_camera.mtx);
     if (on != 0) {
       *((u32 **)NuDisplayListStreamCursor) =
           (u32 *)(((u32) * ((u32 **)NuDisplayListStreamCursor) + 15) & ~15);
@@ -10746,9 +10733,9 @@ void Frustum00736e20::FUN_00737020() {
   if (nuapi.unkd4 == 0) {
     return;
   }
-  FUN_006889b0(&m0a0, g_unk029f3d60 * 180.0 / 3.1415927410125732,
-               1.0f / g_unk029f3d68, g_unk029f3d6c, g_unk029f3d70);
-  NuMtxInv(&m060, &CameraMtx);
+  FUN_006889b0(&m0a0, global_camera.fov * 180.0 / 3.1415927410125732,
+               1.0f / global_camera.aspect, global_camera.near_clip, global_camera.far_clip);
+  NuMtxInv(&m060, &global_camera.mtx);
   if (on != 0) {
     *((u32 **)NuDisplayListStreamCursor) =
         (u32 *)(((u32) * ((u32 **)NuDisplayListStreamCursor) + 15) & ~15);
@@ -13661,7 +13648,6 @@ extern i32 g_nuRndrUnk029f3f20;
 // GLOBAL: LEGOBATMAN 0x029edc84
 extern struct nulight_s *nuspecial_shadowlights[4];
 extern i32 nuspecial_shadowLightClipOverrides[4];
-extern NUVEC g_unk029f3d50;
 
 struct DLVari;
 struct DLMtx;
@@ -13865,7 +13851,7 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
   NuVecAdd(&center, &special->bounds_min, &special->bounds_max);
   NuVecScale(&center, &center, 0.5f);
   NuVecMtxTransform(&center, &center, matrix);
-  f32 distance = NuVecDistSqr(&center, &g_unk029f3d50, NULL);
+  f32 distance = NuVecDistSqr(&center, (NUVEC *)&global_camera.mtx.m30, NULL);
   if (distance < 0.0f) {
     distance = 0.0f;
   }
@@ -14794,8 +14780,6 @@ struct Unk73b470Scene {
   Unk73b470Display *display_list; // 0x110
 };
 
-// GLOBAL: LEGOBATMAN 0x029f3d50
-extern NUVEC g_unk029f3d50;
 
 struct Unk73b470Shadows {
   u8 pad0[0x180];
@@ -14896,9 +14880,9 @@ void Unk73b470Shadows::FUN_0073b470(Unk73b470Scene *scene) {
       continue;
     }
     NUVEC4 *bounds = display->clip_bounds + instance * 2;
-    __declspec(align(16)) NUVEC delta = {g_unk029f3d50.x - bounds->x,
-                                         g_unk029f3d50.y - bounds->y,
-                                         g_unk029f3d50.z - bounds->z};
+    __declspec(align(16)) NUVEC delta = {global_camera.mtx.m30 - bounds->x,
+                                         global_camera.mtx.m31 - bounds->y,
+                                         global_camera.mtx.m32 - bounds->z};
     f32 fade_level = display->fade_levels[clip];
     if (fade_level != 0.0f) {
       f32 distance =

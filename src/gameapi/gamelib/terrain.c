@@ -16,6 +16,7 @@
 
 #include "../gameliball_vars.h"
 #include "../../nu2api/nucore/common.h"
+#include "../../nu2api/nu3d/nucamera.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
 #include "../../nu2api/numath/nutrig_unk.h"
@@ -156,13 +157,6 @@ typedef struct TERRAIN_GROUP {
   i16 field_0x32;
   f32 radius; // 0x34
 } TERRAIN_GROUP;
-
-typedef struct numtx_s {
-  f32 m00, m01, m02, m03;
-  f32 m10, m11, m12, m13;
-  f32 m20, m21, m22, m23;
-  f32 m30, m31, m32, m33;
-} NUMTX;
 
 typedef struct TERRAIN_PLATFORM {
   NUMTX previous_matrix;
@@ -1477,8 +1471,6 @@ void TerrSetPlatScanDist(f32 dist) { TerrPlatScanDist = dist; }
 
 // GLOBAL: LEGOBATMAN 0x009e8950
 i32 cntrots;
-// GLOBAL: LEGOBATMAN 0x029f3d20
-NUMTX CameraMtx;
 
 static f32 NuFabsX(f32 f) {
   f32 rv;
@@ -1520,66 +1512,66 @@ void TerrainPlatformNewUpdate(void) {
   if (CurTerr == NULL) {
     return;
   }
-  min_x = -TerrPlatScanDist * CameraMtx.m00 * 0.25 -
-          CameraMtx.m20 * TerrPlatScanDist * 0.25;
-  max_x = -TerrPlatScanDist * CameraMtx.m00 * 0.25 -
-          CameraMtx.m20 * TerrPlatScanDist * 0.25;
-  min_z = -TerrPlatScanDist * CameraMtx.m02 * 0.25 -
-          CameraMtx.m22 * TerrPlatScanDist * 0.25;
-  max_z = -TerrPlatScanDist * CameraMtx.m02 * 0.25 -
-          CameraMtx.m22 * TerrPlatScanDist * 0.25;
-  x = CameraMtx.m20 * TerrPlatScanDist -
-      CameraMtx.m00 * TerrPlatScanDist * (f64)0.35f;
+  min_x = -TerrPlatScanDist * global_camera.mtx.m00 * 0.25 -
+          global_camera.mtx.m20 * TerrPlatScanDist * 0.25;
+  max_x = -TerrPlatScanDist * global_camera.mtx.m00 * 0.25 -
+          global_camera.mtx.m20 * TerrPlatScanDist * 0.25;
+  min_z = -TerrPlatScanDist * global_camera.mtx.m02 * 0.25 -
+          global_camera.mtx.m22 * TerrPlatScanDist * 0.25;
+  max_z = -TerrPlatScanDist * global_camera.mtx.m02 * 0.25 -
+          global_camera.mtx.m22 * TerrPlatScanDist * 0.25;
+  x = global_camera.mtx.m20 * TerrPlatScanDist -
+      global_camera.mtx.m00 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_x) {
     min_x = x;
   }
   if (max_x < x) {
     max_x = x;
   }
-  x = CameraMtx.m22 * TerrPlatScanDist -
-      CameraMtx.m02 * TerrPlatScanDist * (f64)0.35f;
+  x = global_camera.mtx.m22 * TerrPlatScanDist -
+      global_camera.mtx.m02 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_z) {
     min_z = x;
   }
   if (max_z < x) {
     max_z = x;
   }
-  x = CameraMtx.m20 * TerrPlatScanDist +
-      CameraMtx.m00 * TerrPlatScanDist * (f64)0.35f;
+  x = global_camera.mtx.m20 * TerrPlatScanDist +
+      global_camera.mtx.m00 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_x) {
     min_x = x;
   }
   if (max_x < x) {
     max_x = x;
   }
-  x = CameraMtx.m22 * TerrPlatScanDist +
-      CameraMtx.m02 * TerrPlatScanDist * (f64)0.35f;
+  x = global_camera.mtx.m22 * TerrPlatScanDist +
+      global_camera.mtx.m02 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_z) {
     min_z = x;
   }
   if (max_z < x) {
     max_z = x;
   }
-  x = CameraMtx.m00 * TerrPlatScanDist * 0.25 -
-      CameraMtx.m20 * TerrPlatScanDist * 0.25;
+  x = global_camera.mtx.m00 * TerrPlatScanDist * 0.25 -
+      global_camera.mtx.m20 * TerrPlatScanDist * 0.25;
   if (x < min_x) {
     min_x = x;
   }
   if (max_x < x) {
     max_x = x;
   }
-  x = CameraMtx.m02 * TerrPlatScanDist * 0.25 -
-      CameraMtx.m22 * TerrPlatScanDist * 0.25;
+  x = global_camera.mtx.m02 * TerrPlatScanDist * 0.25 -
+      global_camera.mtx.m22 * TerrPlatScanDist * 0.25;
   if (x < min_z) {
     min_z = x;
   }
   if (max_z < x) {
     max_z = x;
   }
-  min_x += CameraMtx.m30 - 1.0f;
-  max_x += CameraMtx.m30 + 1.0f;
-  min_z += CameraMtx.m32 - 1.0f;
-  max_z += CameraMtx.m32 + 1.0f;
+  min_x += global_camera.mtx.m30 - 1.0f;
+  max_x += global_camera.mtx.m30 + 1.0f;
+  min_z += global_camera.mtx.m32 - 1.0f;
+  max_z += global_camera.mtx.m32 + 1.0f;
   CurTerr->platform_query_min_x = min_x;
   CurTerr->platform_query_max_x = max_x;
   CurTerr->platform_query_min_z = min_z;
@@ -9699,9 +9691,9 @@ void TerrShowCamTerr(void) {
   query->collision_radius = 0.1f;
   query->inverse_collision_radius = 10.0f;
   query->collision_radius_sq = 0.1f * 0.1f;
-  query->start_position.x = query->position.x = CameraMtx.m30 - 2.0;
-  query->start_position.y = query->position.y = CameraMtx.m31 - 2.0;
-  query->start_position.z = query->position.z = CameraMtx.m32 - 2.0;
+  query->start_position.x = query->position.x = global_camera.mtx.m30 - 2.0;
+  query->start_position.y = query->position.y = global_camera.mtx.m31 - 2.0;
+  query->start_position.z = query->position.z = global_camera.mtx.m32 - 2.0;
   query->start_movement.x = query->movement.x = 4.0f;
   query->start_movement.y = query->movement.y = 4.0f;
   query->start_movement.z = query->movement.z = 4.0f;

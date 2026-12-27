@@ -20,6 +20,7 @@
 #include "edclassinterface.h"
 #include "edref_unk.h"
 #include "leveleditor.h"
+#include "../../nu2api/nu3d/nucamera.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h/
 // numtx_inline_unk.h).
@@ -1061,8 +1062,6 @@ void ClassEditor::PostSaveInitialisation() {
 
 // GLOBAL: LEGOBATMAN 0x009a9224
 f32 g_unk009a9224 = 50.0f;
-// GLOBAL: LEGOBATMAN 0x029f3d50
-extern NUVEC g_unk029f3d50;
 
 // FUNCTION: LEGOBATMAN 0x00796a30
 void Unk_00796a30(f32 value) { g_unk009a9224 = value; }
@@ -1078,7 +1077,7 @@ i32 Unk796a50(NUVEC *p) {
   i32 result = 1;
 
   if (g_unk009a9224 > 0.0f) {
-    a = g_unk029f3d50;
+    a = (*(NUVEC *)&global_camera.mtx.m30);
     d.x = a.x - p->x;
     d.y = a.y - p->y;
     d.z = a.z - p->z;
