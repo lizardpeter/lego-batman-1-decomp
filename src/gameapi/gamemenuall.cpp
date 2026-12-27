@@ -3283,10 +3283,10 @@ void DrawMessageBox(i32 unused, f32 x, f32 y, f32 width, f32 height) {
   if (!NuRndrBeginScene(1)) {
     return;
   }
-  box_width = width * 10240.0 / 2;
-  box_height = height * 3584.0 / 2;
-  screen_x = -(box_width / 2) - (i32)((x + 1.0f) / 2 * -10240.0);
-  screen_y = -(box_height / 2) - (i32)((y + 1.0f) / 2 * -3584.0);
+  box_width = width * 10240.0f * 0.5;
+  box_height = height * 3584.0f * 0.5;
+  screen_x = (i32)(10240.0f * ((x + 1.0f) * 0.5)) - box_width / 2;
+  screen_y = (i32)(3584.0f * ((y + 1.0f) * 0.5)) - box_height / 2;
   NuRndrRect2di(screen_x, screen_y, box_width, box_height, 0x80808080,
                 MessageMtl);
   DRAW_MESSAGE_EDGE(screen_x - 30, screen_y, 60, box_height, 0.0f, 0.0f, 0.0f,

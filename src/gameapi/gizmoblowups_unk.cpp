@@ -25,6 +25,7 @@
 #include "../batman/game_deb_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/powerup_unk_api.h"
+#include "../batman/unk_004f28c0_vars.h"
 #include "../batman/unk_004395a0_api.h"
 #include "../batman/unk_004ff120_api.h"
 #include "../batman/unk_005be5b0_api.h"
@@ -1360,8 +1361,6 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x0085d378
-static const f32 BlowupDetectRange = 1.7f;
 // GLOBAL: LEGOBATMAN 0x00ac7394
 i32 g_unk00ac7394;
 // GLOBAL: LEGOBATMAN 0x00ac7398
@@ -1432,20 +1431,20 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
     g_unk00ac7398 = (u8 *)Hint_FindHint(g_unk00960e1c);
   if (g_unk00ac7398 != NULL && g_unk00ac7398[0x16] == 0) {
     if (player != NULL) {
-      mn[0].x = player->v80.x - BlowupDetectRange;
-      mn[0].y = player->v80.y - BlowupDetectRange;
-      mn[0].z = player->v80.z - BlowupDetectRange;
-      mx[0].x = player->v80.x + BlowupDetectRange;
-      mx[0].y = player->v80.y + BlowupDetectRange;
-      mx[0].z = player->v80.z + BlowupDetectRange;
+      mn[0].x = player->v80.x - SONAR_BLOWUPRANGE;
+      mn[0].y = player->v80.y - SONAR_BLOWUPRANGE;
+      mn[0].z = player->v80.z - SONAR_BLOWUPRANGE;
+      mx[0].x = player->v80.x + SONAR_BLOWUPRANGE;
+      mx[0].y = player->v80.y + SONAR_BLOWUPRANGE;
+      mx[0].z = player->v80.z + SONAR_BLOWUPRANGE;
     }
     if (player2 != NULL) {
-      mn[1].x = player2->v80.x - BlowupDetectRange;
-      mn[1].y = player2->v80.y - BlowupDetectRange;
-      mn[1].z = player2->v80.z - BlowupDetectRange;
-      mx[1].x = player2->v80.x + BlowupDetectRange;
-      mx[1].y = player2->v80.y + BlowupDetectRange;
-      mx[1].z = player2->v80.z + BlowupDetectRange;
+      mn[1].x = player2->v80.x - SONAR_BLOWUPRANGE;
+      mn[1].y = player2->v80.y - SONAR_BLOWUPRANGE;
+      mn[1].z = player2->v80.z - SONAR_BLOWUPRANGE;
+      mx[1].x = player2->v80.x + SONAR_BLOWUPRANGE;
+      mx[1].y = player2->v80.y + SONAR_BLOWUPRANGE;
+      mx[1].z = player2->v80.z + SONAR_BLOWUPRANGE;
     }
   }
   if ((player != NULL && player->cable157c != NULL &&
@@ -1469,7 +1468,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
             blowup->mid_position.y > mn[0].y &&
             blowup->mid_position.y < mx[0].y &&
             NuVecDistSqr(&blowup->mid_position, &player->v80, NULL) <
-                BlowupDetectRange * BlowupDetectRange) {
+                SONAR_BLOWUPRANGE * SONAR_BLOWUPRANGE) {
           g_unk00ac7394++;
         } else if (player2 != NULL && blowup->mid_position.x > mn[1].x &&
                    blowup->mid_position.x < mx[1].x &&
@@ -1478,7 +1477,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
                    blowup->mid_position.y > mn[1].y &&
                    blowup->mid_position.y < mx[1].y &&
                    NuVecDistSqr(&blowup->mid_position, &player2->v80, NULL) <
-                       BlowupDetectRange * BlowupDetectRange) {
+                       SONAR_BLOWUPRANGE * SONAR_BLOWUPRANGE) {
           g_unk00ac7394++;
         }
       }

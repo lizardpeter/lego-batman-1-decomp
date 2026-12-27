@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "unk_004f28c0_api.h"
+#include "unk_004f28c0_vars.h"
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
@@ -23,6 +24,10 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "players_unk_api.h"
 #include "../nu2api/numath/nuvec.h"
+
+// How close a blowup has to be for the sonar to find it.
+// GLOBAL: LEGOBATMAN 0x0085d378
+const f32 SONAR_BLOWUPRANGE = 1.7f;
 
 // FUNCTION: LEGOBATMAN 0x004f28c0
 static f32 NuFabs(f32 f);
@@ -556,12 +561,12 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
     }
     g = PTR(world, 0x5230);
     if (g != 0) {
-      lo.x = F32(obj, 0x80) - 1.7f;
-      lo.y = F32(obj, 0x84) - 1.7f;
-      lo.z = F32(obj, 0x88) - 1.7f;
-      hi.x = F32(obj, 0x80) + 1.7f;
-      hi.y = F32(obj, 0x84) + 1.7f;
-      hi.z = F32(obj, 0x88) + 1.7f;
+      lo.x = F32(obj, 0x80) - SONAR_BLOWUPRANGE;
+      lo.y = F32(obj, 0x84) - SONAR_BLOWUPRANGE;
+      lo.z = F32(obj, 0x88) - SONAR_BLOWUPRANGE;
+      hi.x = F32(obj, 0x80) + SONAR_BLOWUPRANGE;
+      hi.y = F32(obj, 0x84) + SONAR_BLOWUPRANGE;
+      hi.z = F32(obj, 0x88) + SONAR_BLOWUPRANGE;
       n = 0;
       for (i = 0; i < *(i32 *)(world + 0x5228); i++, g += 0x12c) {
         u32 fl = *(u32 *)(g + 0xa0);
@@ -573,7 +578,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
           continue;
         if (g_unk009cceb0 != 0 && Cheat_IsOn(&Cheat[55]) == 0) {
           if (NuVecDistSqr((nuvec_s *)(g + 0x40), (nuvec_s *)(obj + 0x80),
-                           &tmp) > 2.89f)
+                           &tmp) > SONAR_BLOWUPRANGE * SONAR_BLOWUPRANGE)
             continue;
           NuVecNorm(&tmp, &tmp);
           dot = NuVecDot(&tmp, &dir);

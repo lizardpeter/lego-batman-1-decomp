@@ -796,8 +796,7 @@ void PartImpact_Coin(PART_s *part) {
       if (speed > 1.5f) {
         speed = 1.5f;
       }
-      speed = NuSinApprox(
-          0x4000 - (i32)((1.5 - speed) / 1.5 * -16384.0));
+      speed = NuCosApprox((i32)(16384.0 * ((1.5 - speed) / 1.5)));
       if (GAMEDEMO != 0) {
         PlaySfxAndSetVolume("PickupCoin", &p->position, speed);
         g_unk009c8f30 = 0.1f;
