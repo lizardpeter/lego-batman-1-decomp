@@ -39,7 +39,7 @@ typedef struct Unk_00960694_s { // size 0x8
 extern Unk_00960694_s g_unk00960694;
 
 // GLOBAL: LEGOBATMAN 0x009607d0
-extern f32 g_unk009607d0[3];
+extern f32 g_unk009607d0[4];
 
 // GLOBAL: LEGOBATMAN 0x00960820
 extern f32 g_unk00960820[4];

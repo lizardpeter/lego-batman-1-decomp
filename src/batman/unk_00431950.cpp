@@ -295,12 +295,6 @@ struct Unk432380Obj {
   char pad0[0x24c];
   u8 b24c;
 };
-// GLOBAL: LEGOBATMAN 0x00941774
-extern i16 g_unk00941774[][8];
-// GLOBAL: LEGOBATMAN 0x00941784
-extern i16 g_unk00941784;
-// GLOBAL: LEGOBATMAN 0x009417a4
-extern i16 g_unk009417a4;
 
 extern f32 FRAMETIME;
 extern f32 g_unk00a95fe4;
@@ -364,8 +358,6 @@ char *g_unk0093ab10[7] = {"PART_BLACK_3", "DRAG_PART_1", "RED_BRICK", "PART_ICE"
 i32 g_unk009c5a00;
 extern i32 g_unk00936e34;
 extern i32 g_unk00961b30;
-extern u8 g_unk00941058[];
-extern u8 g_unk009cae40[];
 
 extern "C" void SaveSystemInitialiseEx(i32 slots, i32 (*make_save_hash)(void),
                                        void *save, i32 save_size, i32 arg5,
@@ -389,6 +381,18 @@ void MenuSetColours(u8 normal_r, u8 normal_g, u8 normal_b, u8 entry_r,
                     u8 a11, u8 a12, u8 a13, u8 a14, u8 a15, u8 a16, u8 a17);
 
 #define SAVE_AT(off) ((u8 *)((EpisodeCheckGame *)Game_) + (off))
+
+extern u8 g_unk00941058;
+extern u8 g_unk00941059;
+extern u8 g_unk0094105a;
+extern u8 g_unk0094105b;
+extern u8 g_unk0094105c;
+extern u8 g_unk0094105d;
+extern u8 g_unk0094105e;
+extern u8 g_unk0094105f;
+extern u8 g_unk009cae40;
+extern u8 g_unk009cae41;
+extern u8 g_unk009cae42;
 
 // FUNCTION: LEGOBATMAN 0x00431d80
 void InitGameBeforeConfig(void) {
@@ -475,17 +479,17 @@ void InitGameBeforeConfig(void) {
   }
   MenuSetColours(0, 0xff, 0, 0xff, 0xbf, 0, 0, 0x7f, 0xff, 0xff, 0, 0x1f, 0xff,
                  0xff, 0xff, 0xaf, 0xaf, 0xaf);
-  g_unk00941058[0] = 0;
-  g_unk00941058[1] = 0xff;
-  g_unk00941058[2] = 0xff;
-  g_unk009cae40[0] = 0;
-  g_unk00941058[3] = 0;
-  g_unk00941058[4] = 0x80;
-  g_unk00941058[5] = 0xff;
-  g_unk009cae40[1] = 0;
-  g_unk00941058[6] = 0;
-  g_unk00941058[7] = 0x50;
-  g_unk009cae40[2] = 0;
+  g_unk00941058 = 0;
+  g_unk00941059 = 0xff;
+  g_unk0094105a = 0xff;
+  g_unk009cae40 = 0;
+  g_unk0094105b = 0;
+  g_unk0094105c = 0x80;
+  g_unk0094105d = 0xff;
+  g_unk009cae41 = 0;
+  g_unk0094105e = 0;
+  g_unk0094105f = 0x50;
+  g_unk009cae42 = 0;
 }
 
 // GLOBAL: LEGOBATMAN 0x009cb090
@@ -636,12 +640,12 @@ i32 FUN_00432330(Unk432290Obj *obj) {
 i32 Unk_GetDefaultSfx(Unk432380Obj *obj, i32 sfx) {
   if (obj->b24c != 0xff) {
     if (Cheat_IsOn(&Cheat[27]))
-      return (*(i16 *)&g_unk00941774);
+      return BladeTypes[0].hit_effect;
     if (obj->b24c != 0xff && FUN_00426f80((Unk426f80Obj *)obj))
-      return g_unk009417a4;
+      return BladeTypes[3].hit_effect;
   }
   if (sfx == -1)
-    return g_unk00941784;
+    return BladeTypes[1].hit_effect;
   return sfx;
 }
 
@@ -3256,7 +3260,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           ((api->flags1fc & 0x80) != 0 || (part->flags & 0x800000) == 0)) {
         if (ObjBlocking((FlagView *)object)) {
           effect = object->blade != -1
-                       ? ((i16 *)&g_unk00941774)[object->blade * 8]
+                       ? BladeTypes[object->blade].hit_effect
                        : -1;
           DeflectPart(part, (Deflector00435ea0 *)object, ForceThrowSpeed,
                       ForceThrowGravity, 0, effect);

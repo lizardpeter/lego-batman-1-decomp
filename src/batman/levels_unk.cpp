@@ -1609,7 +1609,7 @@ static f32 g_unk00945728 = 3.5f, g_unk0094572c = 7.0f, g_unk00945730 = 0.98f;
 f32 g_unk00945734 = -102.19f;
 f32 g_unk00945738 = 7.0f;
 f32 g_unk0094573c = 26.65f;
-i32 g_unk0094574c = 1065353216;
+Unk0050b6a0V3 g_unk0094574c = {1.0f, 1.0f, 1.0f};
 extern i32 g_unk00945750;
 extern i32 g_unk00945754;
 i32 FUN_0050be00(f32 sin);
@@ -1656,7 +1656,7 @@ void FUN_005103a0(void) {
   v[2] = t[2];
   v[3] = 1.0f;
   Unk0050b6a0Aim((Unk0050b6a0Obj **)&g_unk009cefb8,
-                 *(Unk0050b6a0V3 *)&g_unk0094574c, g_unk00945730);
+                 g_unk0094574c, g_unk00945730);
   g_unk009cefb8->f30 = g_unk00945728;
   g_unk009cefb8->f34 = g_unk0094572c;
 }
@@ -2543,7 +2543,7 @@ void Unk0050b7f0(WORLDINFO_s *world);
 struct SPLINEPOS_s;
 // GLOBAL: LEGOBATMAN 0x009cec0c
 Unk_009cec0c_s g_unk009cec0c;
-extern nuvec_s g_unk009455fc;
+nuvec_s g_unk009455fc = {15.26f, 6.0f, 0.0f};
 f32 g_unk009455ec = 0.35f;
 f32 g_unk009cec44;
 f32 g_unk009cec48;
@@ -2628,8 +2628,6 @@ f32 g_unk009455f0 = 3.5f;
 f32 g_unk009455f4 = 7.0f;
 // GLOBAL: LEGOBATMAN 0x009455f8
 static f32 g_unk009455f8 = 0.9925f;
-extern f32 g_unk00945600;
-extern f32 g_unk00945604;
 nuvec_s g_unk00945614 = {5.0f, 5.0f, 5.0f};
 char *g_unk009cec70;
 char *g_unk009cec74;
@@ -2677,8 +2675,8 @@ void EvilArctic_C_Init(WORLDINFO_s *world) {
   ((Unk0050b6a0Obj *)g_unk009cec64)->b6 = 0;
   ((Unk0050b6a0Obj *)g_unk009cec64)->mode = 2;
   View50b7f0Vec e;
-  e.y = g_unk00945600;
-  e.z = g_unk00945604;
+  e.y = g_unk009455fc.y;
+  e.z = g_unk009455fc.z;
   Unk0050b6a0Set(((Unk0050b6a0Obj *)g_unk009cec64)->v10, g_unk009455fc.x, e.y,
                  e.z, 1.0f);
   Unk0050b6a0Aim((Unk0050b6a0Obj **)&g_unk009cec64,

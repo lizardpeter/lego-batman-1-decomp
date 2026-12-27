@@ -810,10 +810,9 @@ f32 PANEL3DMULX;
 f32 PANEL3DMULY;
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x009606c8
-HeartSlot_004ddc80 g_unk009606c8 = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1};
-// GLOBAL: LEGOBATMAN 0x009606e0
-HeartSlot_004ddc80 g_unk009606e0 = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1};
-extern u32 g_unk009606f8;
+HeartSlot_004ddc80 g_unk009606c8[2] = {{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1}, {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1}};
+// GLOBAL: LEGOBATMAN 0x009606f8
+extern HEARTPOS_s g_unk009606f8;
 
 // from saga-pc legogame/panel.cpp DrawHitPoints
 // FUNCTION: LEGOBATMAN 0x004ddc80
@@ -946,7 +945,7 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
         slot->alpha = final_alpha;
       }
     }
-    if (slot == 0 || slot == &g_unk009606c8 || slot == &g_unk009606e0 ||
+    if (slot == 0 || slot == &g_unk009606c8[0] || slot == &g_unk009606c8[1] ||
         slot == (HeartSlot_004ddc80 *)&g_unk009606f8) {
       if (scale_factor != 1.0f) {
         scaled.x = object_scale.x * scale_factor;
@@ -1284,7 +1283,7 @@ void FUN_004de8f0(i32 paused) {
           y = status_y + PANEL_HEARTY;
         }
         DrawHitPoints(object, x, y, HEARTSIZE, 1.0f, alignment, alpha, 1,
-                      (HEARTPOS_s *)&(&g_unk009606c8)[player]);
+                      (HEARTPOS_s *)&g_unk009606c8[player]);
       } else if (paused == 0 && CUTSTOPGAME == 0) {
         y = NuFmod((*(f32 *)&JoinInTimer), 1.5f) >= 0.5f ? MissionDropInAlpha
                                                          : 0.0f;
@@ -1470,7 +1469,8 @@ extern f32 BOSSHEARTY;
 extern f32 BOSSHEARTSIZE;
 extern f32 g_unk009606c0;
 extern f32 g_unk009606c4;
-extern u32 g_unk009606f8;
+// GLOBAL: LEGOBATMAN 0x009606f8
+extern HEARTPOS_s g_unk009606f8;
 
 // FUNCTION: LEGOBATMAN 0x004dfc30
 static i32 FUN_004dfc30(PanelObjView_004dfc30 *obj,
@@ -1489,7 +1489,7 @@ static i32 FUN_004dfc30(PanelObjView_004dfc30 *obj,
                      0x86, alpha, alpha, 1, 0);
       }
       DrawHitPoints(obj, 0.0f, BOSSHEARTY, BOSSHEARTSIZE, 1.0f, 0, alpha, 1,
-                    (HEARTPOS_s *)&g_unk009606f8);
+                    &g_unk009606f8);
       return 1;
     }
     g_unk009ccadc = 0;

@@ -5125,9 +5125,9 @@ void LoseHP_EndDelay(GAMEMESSAGE_s *message) {
 
 // Mac: struct HEARTPOS (0x18 bytes: the heart LoseHitPoints sends flying).
 typedef struct HEARTPOS_s {
-  u32 pad00[3];
+  NUVEC position; // 0x00
   f32 scale; // 0x0c
-  u32 pad10;
+  f32 alpha; // 0x10
   i32 index; // 0x14, into WORLD->lev_objs
 } HEARTPOS;
 
@@ -5158,7 +5158,7 @@ f32 g_unk009606c0 = 0.6125f;
 // GLOBAL: LEGOBATMAN 0x009606c4
 f32 g_unk009606c4 = 0.16f;
 // GLOBAL: LEGOBATMAN 0x009606f8
-u32 g_unk009606f8 = 0;
+HEARTPOS_s g_unk009606f8 = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, -1};
 // GLOBAL: LEGOBATMAN 0x00960710
 f32 LOSEHEARTMSGTIME = 0.4f;
 // GLOBAL: LEGOBATMAN 0x00960714
@@ -6451,7 +6451,7 @@ void InteractiveDisplay::RenderLine(_vuv_s const &from, _vuv_s const &to, f32 f,
 void InteractiveDisplay::Render() { RenderWhiteNoise(1.0f); }
 
 // GLOBAL: LEGOBATMAN 0x009607d0
-f32 g_unk009607d0[3] = {1.0f};
+f32 g_unk009607d0[4] = {1.0f, 0.0f, 0.0f, 1.0f};
 
 struct IDU4 {
   u32 a, b, c, d;

@@ -1573,11 +1573,11 @@ i16 g_unk009cd8a8;
 // GLOBAL: LEGOBATMAN 0x00ad72c8
 extern i32 MenuStopDraw;
 // GLOBAL: LEGOBATMAN 0x00941058
-u8 g_unk00941058[1] = {255};
+u8 g_unk00941058 = 255;
 // GLOBAL: LEGOBATMAN 0x00941059
 u8 g_unk00941059 = 191;
 // GLOBAL: LEGOBATMAN 0x009cae40
-u8 g_unk009cae40[1];
+u8 g_unk009cae40;
 
 // FUNCTION: LEGOBATMAN 0x004b4370
 void MenuDrawPauseRestart(MENU *menu) {
@@ -1585,7 +1585,7 @@ void MenuDrawPauseRestart(MENU *menu) {
     SmartTextEx(TTab[g_unk009cd874], PauseMenus_X,
                 (f32)(menu->draw_y - MENUDY * 1.5), 1.0f, MenuTextScale,
                 MenuTextScale, MenuTextScale, ((u32)PauseMenus_Align),
-                (*(u8 *)&g_unk00941058), g_unk00941059, (*(u8 *)&g_unk009cae40),
+                g_unk00941058, g_unk00941059, g_unk009cae40,
                 1.7f, 1, 0, 0, MenuA);
   }
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd898]);
@@ -1738,8 +1738,8 @@ void FUN_004b46c0(MENU *menu) {
   if (MenuStopDraw == 0) {
     SmartTextEx(text, PauseMenus_X, ((Unk004b1a20Obj *)menu)->y - MENUDY * k,
                 1.0f, MenuTextScale, MenuTextScale, MenuTextScale,
-                ((u32)PauseMenus_Align), (*(u8 *)&g_unk00941058), g_unk00941059,
-                (*(u8 *)&g_unk009cae40), 1.7f, 1, 0, 0, MenuA);
+                ((u32)PauseMenus_Align), g_unk00941058, g_unk00941059,
+                g_unk009cae40, 1.7f, 1, 0, 0, MenuA);
     if (sub != 0 && menu->selected_item == menu->first_row) {
       FUN_004b1a20(sub, (Unk004b1a20Obj *)menu, k, big);
     }
@@ -2015,7 +2015,7 @@ void FUN_004b54b0(MENU *menu) {
     SmartTextEx(TTab[g_unk009cd9a4], PauseMenus_X,
                 (f32)(menu->draw_y - MENUDY * 1.5), 1.0f, MenuTextScale,
                 MenuTextScale, MenuTextScale, ((u32)PauseMenus_Align),
-                (*(u8 *)&g_unk00941058), g_unk00941059, (*(u8 *)&g_unk009cae40),
+                g_unk00941058, g_unk00941059, g_unk009cae40,
                 1.7f, 1, 0, 0, MenuA);
     if (menu->selected_item == menu->first_row) {
       FUN_004b1a20(TTab[g_unk009cd9a8], (Unk004b1a20Obj *)menu, 1.5f, 0);

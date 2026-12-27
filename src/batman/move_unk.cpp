@@ -3768,9 +3768,8 @@ i32 g_unk009cb0e4;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;
-// GLOBAL: LEGOBATMAN 0x00941774
-extern i16 g_unk00941774[][8];
-i16 g_unk00941774[1][8] = {{0, 25, 29, 8191, 0, 0, 92, 192}};
+
+BLADETYPE_s BladeTypes[5] = {{90, 194, 0, 25, 29, {255, 31, 0}}, {92, 192, 1, 26, 30, {30, 191, 15}}, {94, 196, 2, 27, 31, {0, 191, 255}}, {96, 198, 3, 28, 32, {200, 0, 255}}, {-1, -1, -1, -1, -1, {255, 127, 0}}};
 
 // FUNCTION: LEGOBATMAN 0x004bf320
 static void FUN_004bf320(JObj *object) {
@@ -3908,8 +3907,7 @@ static void FUN_004bf320(JObj *object) {
       PlaySfx("R2Zap", &object->collision_position);
       AddGameDebris(
           (APIDEBRISSYS_s *)((Unk4c3920World *)WORLD)->p138,
-          g_unk00941774[((Unk4bd420Bits *)&target->context_flags)->bit9 ? 0 : 2]
-                       [0],
+          BladeTypes[((Unk4bd420Bits *)&target->context_flags)->bit9 ? 0 : 2].hit_effect,
           &target->collision_position);
       GameCam_HitJudder();
     }
@@ -6154,7 +6152,6 @@ struct Unk4c4d10 {
   u8 f131e;
 };
 
-extern "C" i16 g_unk00941774[][8];
 
 // FUNCTION: LEGOBATMAN 0x004b87f0
 f32 FUN_004b87f0(char *p) {
@@ -6185,7 +6182,7 @@ f32 FUN_004b87f0(char *p) {
 static inline i32 DebrisType004c3920(char *p) {
   i8 s = p[0x1334];
   if (s != -1)
-    return g_unk00941774[s][0];
+    return BladeTypes[s].hit_effect;
   return -1;
 }
 
@@ -6338,13 +6335,6 @@ struct StreakClass {
   u8 pad1f8[0x240 - 0x1f8];
 };
 
-struct BladeInfo {
-  u8 pad0[4];
-  i16 hit_effect; // 0x4
-  u8 pad6[4];
-  u8 colour[3]; // 0xa
-  u8 pad0d[3];
-};
 
 struct SoundOwnerInfo {
   u8 pad0[0xf4];
@@ -6359,8 +6349,6 @@ struct BoltObj_s;
 struct APIDEBRISSYS_s;
 struct Deflector00435ea0;
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00941770
-Unk_00941770_s g_unk00941770 = {"Z"};
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
 // GLOBAL: LEGOBATMAN 0x009cb0d8
@@ -6435,7 +6423,7 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
   source = &object->locator_matrices[joint_b].translation;
   points[1] = *source;
   if (g_unk009cb0d8 != 0 && (object->sabre_flags & 2) != 0) {
-    BladeInfo *info;
+    BLADETYPE_s *info;
     u32 packed;
     if (object->player_index != -1 && Cheat_IsOn(&Cheat[27])) {
       object->blade_states[blade] = 0;
@@ -6446,7 +6434,7 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
       object->blade_states[blade] =
           ((StreakClass *)GCDataList)[object->id].blade_colour[blade];
     }
-    info = &((BladeInfo *)&g_unk00941770)[object->blade_states[blade]];
+    info = &BladeTypes[object->blade_states[blade]];
     packed = 0xff000000u | info->colour[0] | (info->colour[1] << 8) |
              (info->colour[2] << 16);
     if (object->model_draw_result != 0) {
@@ -6475,10 +6463,10 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
     return;
   }
   if (object->player_index != -1 && Cheat_IsOn(&Cheat[27])) {
-    effect = ((BladeInfo *)&g_unk00941770)[0].hit_effect;
+    effect = BladeTypes[0].hit_effect;
   } else if (object->player_index != -1 &&
              FUN_00426f80((Unk426f80Obj *)object)) {
-    effect = ((BladeInfo *)&g_unk00941770)[3].hit_effect;
+    effect = BladeTypes[3].hit_effect;
   }
   data = object->character_data->game_character;
   if (data->variant == 6 && object->character_context == 5 &&
@@ -6535,10 +6523,10 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
     nearest_point = 0;
     nearest_distance = 1000000.0f;
     if (object->player_index != -1 && Cheat_IsOn(&Cheat[27])) {
-      effect = ((BladeInfo *)&g_unk00941770)[0].hit_effect;
+      effect = BladeTypes[0].hit_effect;
     } else if (object->player_index != -1 &&
                FUN_00426f80((Unk426f80Obj *)object)) {
-      effect = ((BladeInfo *)&g_unk00941770)[3].hit_effect;
+      effect = BladeTypes[3].hit_effect;
     }
     target = (StreakObj *)((JObj *)Obj);
     for (i = 0; i < HIGHGAMEOBJECT; ++i, ++target) {
@@ -6733,11 +6721,6 @@ i32 rtlDynamicSetPos(i32 id, nuvec_s *position);
 i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer);
 i32 rtlDynamicSetColours(i32 id, nuvec_s *colour, nuvec_s *secondary);
 
-struct BladeColour {
-  u8 pad0[6];
-  u8 colour[3];
-  u8 pad9[7];
-};
 
 struct StreakConfig {
   u8 pad0[0x1f8];
@@ -6819,9 +6802,9 @@ static void FUN_004c4d40(GameObject_s *go) {
         blade = *(i8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x1f4);
       }
       if (blade != -1) {
-        colour.x = ((BladeColour *)g_unk00941774)[blade].colour[0] * brightness;
-        colour.y = ((BladeColour *)g_unk00941774)[blade].colour[1] * brightness;
-        colour.z = ((BladeColour *)g_unk00941774)[blade].colour[2] * brightness;
+        colour.x = BladeTypes[blade].colour[0] * brightness;
+        colour.y = BladeTypes[blade].colour[1] * brightness;
+        colour.z = BladeTypes[blade].colour[2] * brightness;
       }
       rtlDynamicSetColours(*(i32 *)(o + 0x1298), &colour, 0);
       rtlDynamicSetColours(*(i32 *)(o + 0x1298), &colour, 0);
@@ -9237,7 +9220,7 @@ static void CommunicateCode(MoveObj *object, i32 pressed, i32 mode) {
                                (GameObject_s *)object)) {
             PlaySfx("R2Zap", &target->collision_position);
             AddGameDebris((APIDEBRISSYS_s *)WORLD->p138,
-                          (*(i16 *)&g_unk00941774),
+                          BladeTypes[0].hit_effect,
                           &target->collision_position);
             GameCam_HitJudder();
             target->action_movement_state = 2;
@@ -12903,10 +12886,6 @@ extern LEVELDATA_s *levelconfig_ldata;
 f32 g_unk00941748 = 1.2f;
 // GLOBAL: LEGOBATMAN 0x0094175c
 f32 g_unk0094175c = 1.2f;
-// GLOBAL: LEGOBATMAN 0x00941784
-i16 g_unk00941784 = 1;
-// GLOBAL: LEGOBATMAN 0x009417a4
-i16 g_unk009417a4 = 3;
 // GLOBAL: LEGOBATMAN 0x0094344c
 f32 g_unk0094344c = 0.5f;
 // GLOBAL: LEGOBATMAN 0x00943450
@@ -14258,16 +14237,6 @@ struct MoveVehCInfoEntry {
   u64 pad0;
   u64 flags; // 0x08
 };
-struct MoveVehBladeInfo {
-  i16 glow; // 0x02 from table start
-  i16 hit_effect;
-  i16 effect_6;
-  i16 effect_8;
-  u8 colour[3];
-  u8 padb[5];
-};
-// GLOBAL: LEGOBATMAN 0x00941772
-Unk_00941772_s g_unk00941772 = {{194}};
 // GLOBAL: LEGOBATMAN 0x00960578
 extern i32 g_unk00960578;
 // GLOBAL: LEGOBATMAN 0x00960be4
@@ -14362,7 +14331,7 @@ void MovePlayer_NETWORK(GameObject_s *o) {
   if (SuperWeirdo(o) && !(*(u8 *)(OF(char *, 0x54) + 4) & 8)) {
     glow_model = 0xc2;
   } else {
-    glow_model = OF(i8, 0x1334) == -1 ? 0xc2 : ((MoveVehBladeInfo *)&g_unk00941772)[OF(i8, 0x1334)].glow;
+    glow_model = OF(i8, 0x1334) == -1 ? 0xc2 : BladeTypes[OF(i8, 0x1334)].glow;
     if (glow_model == -1) {
       glow_model = 0xc2;
     }
@@ -14870,9 +14839,9 @@ void FUN_004d6360(void) {
             points[1] = LOCATOR_POS(joints[1]);
             colour = GAMECHAR->streak_colours[streak];
             if (colour != -1) {
-              r = ((MoveVehBladeInfo *)&g_unk00941772)[colour].colour[0];
-              g = ((MoveVehBladeInfo *)&g_unk00941772)[colour].colour[1];
-              b = ((MoveVehBladeInfo *)&g_unk00941772)[colour].colour[2];
+              r = BladeTypes[colour].colour[0];
+              g = BladeTypes[colour].colour[1];
+              b = BladeTypes[colour].colour[2];
             } else {
               r = g = b = 0xff;
             }
@@ -14887,11 +14856,11 @@ void FUN_004d6360(void) {
         if ((PlayerItems_GetField64(object) & 0x100000000) != 0) {
           FUN_004c4d10(
               (Unk4c4d10 *)object,
-              OF(i8, 0x1334) != -1 ? ((MoveVehBladeInfo *)&g_unk00941772)[OF(i8, 0x1334)].hit_effect : -1);
+              OF(i8, 0x1334) != -1 ? BladeTypes[OF(i8, 0x1334)].hit_effect : -1);
         }
       } else if ((OF(Unk004d6360CharData *, 0x54)->model_flags & 8) != 0) {
         FUN_004c4d10((Unk4c4d10 *)object,
-                     OF(i8, 0x1334) != -1 ? ((MoveVehBladeInfo *)&g_unk00941772)[OF(i8, 0x1334)].hit_effect
+                     OF(i8, 0x1334) != -1 ? BladeTypes[OF(i8, 0x1334)].hit_effect
                                           : -1);
       }
     }
@@ -14920,9 +14889,9 @@ void FUN_004d6360(void) {
         points[1].y -= OF(f32, 0x1e0) * 0.1f;
         colour = GAMECHAR->streak_colours[0];
         if (colour != -1) {
-          r = ((MoveVehBladeInfo *)&g_unk00941772)[colour].colour[0];
-          g = ((MoveVehBladeInfo *)&g_unk00941772)[colour].colour[1];
-          b = ((MoveVehBladeInfo *)&g_unk00941772)[colour].colour[2];
+          r = BladeTypes[colour].colour[0];
+          g = BladeTypes[colour].colour[1];
+          b = BladeTypes[colour].colour[2];
         } else {
           r = g = b = 0xff;
         }
@@ -15033,9 +15002,9 @@ void FUN_004d6360(void) {
               (OF(u8, 0x9d4) == 2 || OF(u8, 0x9d4) == 6)) {
             i32 index;
             if (OF(u8, 0x9d4) == 6) {
-              index = ((MoveVehBladeInfo *)&g_unk00941772)[OF(i8, 0x1330 + blade)].hit_effect;
+              index = BladeTypes[OF(i8, 0x1330 + blade)].hit_effect;
             } else {
-              index = ((MoveVehBladeInfo *)&g_unk00941772)[OF(i8, 0x1330 + blade)].effect_6;
+              index = BladeTypes[OF(i8, 0x1330 + blade)].effect_6;
             }
             effect = DEBRIS_EFFECT(index);
             if (effect != -1) {
@@ -15066,7 +15035,7 @@ void FUN_004d6360(void) {
                           (points[other].z - points[side].z) * fraction;
                 effect = OF(i8, 0x1334) == -1
                              ? -1
-                             : ((MoveVehBladeInfo *)&g_unk00941772)[OF(i8, 0x1334)].effect_8;
+                             : BladeTypes[OF(i8, 0x1334)].effect_8;
                 if (effect != -1) {
                   effect = DEBRIS_EFFECT(effect);
                   if (effect != -1) {
@@ -15683,10 +15652,10 @@ void Move_JEDI(GameObject_s *object) {
   }
   ApplyGravity(object, NULL, 0.0f, 8.0f, NULL);
   hit_effect =
-      *(i8 *)(o + 0x1334) != -1 ? ((MoveVehBladeInfo *)&g_unk00941772)[*(i8 *)(o + 0x1334)].hit_effect : -1;
+      *(i8 *)(o + 0x1334) != -1 ? BladeTypes[*(i8 *)(o + 0x1334)].hit_effect : -1;
   glow_model =
       SuperWeirdo(object) && (*(u8 *)(*(char **)(o + 0x54) + 4) & 8) == 0 ? 0xc2
-      : *(i8 *)(o + 0x1334) != -1 ? ((MoveVehBladeInfo *)&g_unk00941772)[*(i8 *)(o + 0x1334)].glow
+      : *(i8 *)(o + 0x1334) != -1 ? BladeTypes[*(i8 *)(o + 0x1334)].glow
                                   : -1;
   FUN_005a8400((TechnoHoldWorld *)((DragWorld *)WORLD),
                (TechnoHoldPlayer *)object);
