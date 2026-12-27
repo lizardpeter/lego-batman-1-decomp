@@ -8,6 +8,7 @@
 #include "../gameapi/doors_unk_vars.h"
 #include "../gameapi/gizmoblowups_unk_types.h"
 #include "../gameapi/gizobstacle_unk.h"
+#include "../gameapi/hubareainfo_unk_types.h"
 #include "../gameapi/playeritems_unk_vars.h"
 #include "../gameapi/unk_005cf5c0_vars.h"
 #include "../gameapi/unk_00659930_vars.h"
@@ -494,8 +495,6 @@ struct CHEATSYSTEM_s {
   CHEATENTRY *entries;
   i32 count;
 };
-struct HUBAREAINFO;
-struct HUBEPISODEINFO;
 struct SHARDSYS_s;
 struct TRANSFORM_TYPE_s;
 struct TORPEDO_TYPE_s;
@@ -771,8 +770,17 @@ i16 g_unk009375cc = 61;
 u16 g_unk00937604 = 46;
 // GLOBAL: LEGOBATMAN 0x009376c2
 i16 g_unk009376c2 = -1;
+extern i16 id_BAT;
+extern i16 g_unk00936418;
+extern i16 g_unk009363b4;
+extern i16 g_unk009363b8;
+extern i16 g_unk00936410;
+extern i16 g_unk00936420;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363c8
+short g_unk00937bbc_Default_9363c8 = -1;
 // GLOBAL: LEGOBATMAN 0x00937bbc
-extern i16 *g_unk00937bbc[];
+i16 *g_unk00937bbc[8] = {(short *)&id_BAT, (short *)&g_unk00936418, (short *)&g_unk009363b4, (short *)&g_unk009363b8, (short *)&g_unk00937bbc_Default_9363c8, (short *)&g_unk00936410, (short *)&g_unk00936420};
 // GLOBAL: LEGOBATMAN 0x00937d84
 i16 g_unk00937d84 = -26716;
 // GLOBAL: LEGOBATMAN 0x0093f57c
@@ -1919,7 +1927,7 @@ extern char g_unk00937608[];
 // GLOBAL: LEGOBATMAN 0x009373cc
 extern char g_unk009373cc[];
 // GLOBAL: LEGOBATMAN 0x0093ea80
-extern HUBAREAINFO g_unk0093ea80;
+HUBAREAINFO g_unk0093ea80 = {"gothamstreets", "h1_1", 0, 0, "mini_01", {0, 0, 0, 0, 0, 0, 128, 63, 1}};
 // GLOBAL: LEGOBATMAN 0x0093f2c0
 extern HUBEPISODEINFO g_unk0093f2c0;
 // GLOBAL: LEGOBATMAN 0x009375c0
