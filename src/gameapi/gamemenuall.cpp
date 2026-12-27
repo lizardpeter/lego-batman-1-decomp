@@ -88,15 +88,7 @@ NUMTL *MenuFadeMtl;
 // GLOBAL: LEGOBATMAN 0x00ad7334
 i32 g_unk00ad7334;
 
-// GLOBAL: LEGOBATMAN 0x009d0f40
-i32 g_menuShadowsLocked;
 
-// GLOBAL: LEGOBATMAN 0x009d0f08
-i32 g_menuMultisampleMode;
-// GLOBAL: LEGOBATMAN 0x009d0f0c
-u8 g_menuMultisampleAvailable;
-// GLOBAL: LEGOBATMAN 0x009d0f10
-i32 g_menuMultisampleLevels[5];
 
 struct MenuFlagsView {
   char pad0[0x471];
@@ -290,9 +282,9 @@ void Unk_006bf150(void) {}
 i32 MenuCanChangeMultisample(void) {
   i32 i;
   for (i = 0; i != 5; i++) {
-    if (i != 0 && g_menuMultisampleAvailable != 0 &&
-        g_menuMultisampleLevels[i] != -1) {
-      if (g_menuMultisampleMode == 6) {
+    if (i != 0 && d3dCore.multisample_tested != 0 &&
+        d3dCore.quality[i] != -1) {
+      if (d3dCore.multisample_index_638 == 6) {
         break;
       }
       return 1;
@@ -303,7 +295,7 @@ i32 MenuCanChangeMultisample(void) {
 
 // FUNCTION: LEGOBATMAN 0x006bf1a0
 i32 MenuCanChangeShadows(void) {
-  return g_menuShadowsLocked == 0 || g_PCSettings.shadow_method == 1;
+  return d3dCore.next_multisample == 0 || g_PCSettings.shadow_method == 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006bf1c0

@@ -710,8 +710,6 @@ void FUN_006e4dd0(nueffecttex_s *t) {
   SafeRelease_006e4dd0(&t->surface);
 }
 
-extern i32 g_menuMultisampleMode;
-extern i32 g_menuMultisampleLevels[5];
 
 static inline void SamplerReset_006e5060(void **tuple) {
   *(i32 *)(tuple + 1) = 0;
@@ -4926,10 +4924,6 @@ extern u32 g_rndr_299658c;
 // FUNCTION: LEGOBATMAN 0x006ea3d0
 void Unk_006ea3d0(void) {}
 
-// GLOBAL: LEGOBATMAN 0x009d0a10
-static i32 g_unk_009d0a10;
-// GLOBAL: LEGOBATMAN 0x009d0a14
-static i32 g_unk_009d0a14;
 
 // FUNCTION: LEGOBATMAN 0x006ea3e0
 void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
@@ -5018,8 +5012,8 @@ void Unk_006ea580(i32 *width, i32 *height) {
         return;
       }
     } else {
-      *width = g_unk_009d0a10;
-      *height = g_unk_009d0a14;
+      *width = d3dCore.pp.BackBufferWidth;
+      *height = d3dCore.pp.BackBufferHeight;
       return;
     }
   }

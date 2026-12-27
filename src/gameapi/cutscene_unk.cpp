@@ -1418,7 +1418,7 @@ CUTINFO *CutScene_Find(CUTSYS *system, char *name) {
 
 struct CutStopInfo_unk;
 extern CutStopInfo_unk *g_unk00acb71c;
-void *g_unk00acb73c[9];
+void *g_unk00acb73c[8];
 i32 g_unk00acb7b4;
 
 extern i32 texanimbits;
@@ -3640,7 +3640,7 @@ struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 i32 CutInstEndCount;
 i32 g_unk00acb72c;
-void *g_unk00acb76c[7];
+void *g_unk00acb76c[4];
 
 extern i32 g_unk009c5a58;
 i32 g_unk00acb7b0;

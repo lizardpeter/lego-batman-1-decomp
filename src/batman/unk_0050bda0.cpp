@@ -802,7 +802,7 @@ void ChemicalWorks_A_Reset(WORLDINFO_s *world_) {
                                                pickup_gizmotype_id, "m_pup1");
   (*(void **)&g_unk009ca180.f_4) = GizmoFindByName(
       (GIZMOSYS_s *)world->gizmo_sys, minicut_gizmotype_id, "Mini_StationOpe");
-  (*(GIZOBSTACLE_s **)&g_fa0) = (GIZOBSTACLE_s *)(GizObstacle_FindByName(
+  g_fa0.f_0[0] = (GIZOBSTACLE_s *)(GizObstacle_FindByName(
       (GIZOBSTACLESYS_s *)world->obstacle_sys, "obst_GoopStatio"));
   g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
                                                        "Char_Hove");
@@ -1072,7 +1072,7 @@ void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
       world->gizmoSys2b0c, obstacle_gizmotype_id, "Obst_Sliders");
   if (gizmo != 0) {
     Unk0050df70Obstacle *obstacle = gizmo->object;
-    (*(GIZOBSTACLE_s **)&g_fa0) = (GIZOBSTACLE_s *)obstacle;
+    g_fa0.f_0[0] = (GIZOBSTACLE_s *)obstacle;
     if (obstacle->p34->flags & 1) {
       obstacle->p34->flags &= ~1;
     }
@@ -1189,7 +1189,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
       hatter->f11d4 = SeekLinearF(hatter->f11d4, 0.0f, FRAMETIME * 5.0);
     }
   }
-  if ((*(GIZOBSTACLE_s **)&g_fa0) != 0 && ((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0 && MiniCutCam == 0) {
+  if (g_fa0.f_0[0] != 0 && ((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0 && MiniCutCam == 0) {
     char near_player = 0;
     if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) != 2.0f) {
       if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) != 4.0f) {
@@ -1200,11 +1200,11 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
       }
     }
     {
-      Unk0050e0d0Set *&set = ((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set;
-      if (((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set->playing &&
+      Unk0050e0d0Set *&set = ((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set;
+      if (((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set->playing &&
           GameAnimSet_GetCurrentFrame((GAMEANIMSET_s *)((GAMEANIMSET *)((
-              Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set)))) !=
-              ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set))
+              Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set)))) !=
+              ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))
                   ->frame) {
         goto sliders_done;
       }
@@ -1219,9 +1219,9 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
         LevTime[0] -= FRAMETIME;
       } else if (LevTime[0] < 0.0f) {
         f32 lo =
-            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set))->f14;
+            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))->f14;
         f32 hi =
-            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->set))->f10;
+            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))->f10;
         f32 frame;
         if (near_player) {
           numtx_s mtx;
@@ -1248,7 +1248,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
           frame = Unk0050e0d0Rand(lo, hi);
           g_unk009ceff0 = Unk0050e0d0Rand(5.0f, -0.0f);
         }
-        Unk0050e0d0Obstacle *obstacle = (Unk0050e0d0Obstacle *)(*(GIZOBSTACLE_s **)&g_fa0);
+        Unk0050e0d0Obstacle *obstacle = (Unk0050e0d0Obstacle *)g_fa0.f_0[0];
         GameAnimSet_PlayToFrame((GAMEANIMSET_s *)obstacle->set, frame,
                                 obstacle->f60, obstacle->f64);
         g_unk009ceff5 = 1;

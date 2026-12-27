@@ -2154,7 +2154,7 @@ struct Unk489c60Pool {
 };
 
 // GLOBAL: LEGOBATMAN 0x009c71c0
-Unk489c60Target g_unk009c71c0[470];
+Unk489c60Target g_unk009c71c0[461];
 
 extern "C" i32 TerrainPlatId(void);
 

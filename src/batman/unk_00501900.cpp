@@ -140,9 +140,9 @@ struct WORLDINFO_s {
 
 // FUNCTION: LEGOBATMAN 0x00501b80
 void Cathedral_C_Reset(WORLDINFO_s *world) {
-  (*(GIZOBSTACLE_s **)&g_fa0) = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys,
+  g_fa0.f_0[0] = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys,
                                                   "BELL_L_RING");
-  (*(GIZOBSTACLE_s **)((u8 *)&g_fa0 + 0x4)) = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys,
+  g_fa0.f_0[1] = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys,
                                                   "BELL_R_RING");
 }
 
@@ -150,9 +150,9 @@ void Cathedral_C_Reset(WORLDINFO_s *world) {
 void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
   Top00501bd0 *t;
   if (obj->key == dat_009363e4) {
-    t = ((Top00501bd0 *)(*(GIZOBSTACLE_s **)&g_fa0));
+    t = ((Top00501bd0 *)g_fa0.f_0[0]);
   } else if (obj->key == g_unk00936498) {
-    t = ((Top00501bd0 *)(*(GIZOBSTACLE_s **)((u8 *)&g_fa0 + 0x4)));
+    t = ((Top00501bd0 *)g_fa0.f_0[1]);
   } else {
     return;
   }

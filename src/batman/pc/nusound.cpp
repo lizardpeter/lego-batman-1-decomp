@@ -173,7 +173,7 @@ struct Unk533e40Obj {
   Unk533e40Slot *slots;
   void FreeSlot(int i);
 };
-char g_unk009e6db4[28];
+char g_unk009e6db4[24];
 
 
 // SYNTHETIC: LEGOBATMAN 0x00533da0 UnkNuSoundObj::`scalar deleting destructor'
@@ -961,7 +961,7 @@ struct Unk534600Obj {
   int field_d10;
   void FUN_00534600();
 };
-char g_unk009e6d98[28];
+char g_unk009e6d98[24];
 extern i32 g_unk009e6de4;
 
 // FUNCTION: LEGOBATMAN 0x00534600

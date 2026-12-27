@@ -638,7 +638,7 @@ typedef struct GRAPPLE_s {
   struct GIZMO_s *gizmo;           // 0x198
 } GRAPPLE;
 
-u8 g_unk00a984b8[8];
+i32 g_unk00a984b8;
 struct Unk5a9ab0Tech {
   u8 pad0[0x1dc];
   f32 f1dc;
@@ -764,7 +764,7 @@ void *FUN_005a9ab0(Unk5a9b80Obj *obj, void *pos, Unk5a9ab0Tech *t,
   found = 0;
   if (t) {
     d = t->f1dc;
-    if (!t->b24d && *(i32 *)g_unk00a984b8 == 0) {
+    if (!t->b24d && g_unk00a984b8 == 0) {
       d = d + d;
     }
     d = d + 0.25;
@@ -1318,9 +1318,9 @@ u32 g_unk0095fc2c = 0xffffffff;
 f32 g_unk0095fd00 = 0.20000002f;
 // GLOBAL: LEGOBATMAN 0x009631c0
 extern i32 g_unk009631c0;
-struct USEFULMTL_s;
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-USEFULMTL_s *SolidMtl3D;
+extern numtl_s *SolidMtl3D;
 // GLOBAL: LEGOBATMAN 0x00961974
 i16 g_unk00961974 = -1;
 i32 FUN_0073c990(f32 v);

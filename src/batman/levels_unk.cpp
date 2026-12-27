@@ -384,10 +384,6 @@ void FUN_00503870(void) {
 
 // GLOBAL: LEGOBATMAN 0x009ca128
 g_fa0_vars g_fa0;
-// GLOBAL: LEGOBATMAN 0x009ca130
-static GIZOBSTACLE *g_fa2;
-// GLOBAL: LEGOBATMAN 0x009ca134
-static GIZOBSTACLE *g_fa3;
 
 // FUNCTION: LEGOBATMAN 0x00503940
 void Unk_00503940(WORLDINFO_s *world) {
@@ -401,16 +397,16 @@ void Unk_00503960(void) { FUN_00503870(); }
 // FUNCTION: LEGOBATMAN 0x00503970
 void StreetsChase_C_Reset(WORLDINFO_s *world) {
   g_unk009ce990 = 2;
-  (*(GIZOBSTACLE **)&g_fa0) = GizObstacle_FindByName(world->giz_obstacle_sys, "HARLQUIN_PAD");
-  (*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4)) = GizObstacle_FindByName(world->giz_obstacle_sys, "JOKER_PAD");
+  g_fa0.f_0[0] = GizObstacle_FindByName(world->giz_obstacle_sys, "HARLQUIN_PAD");
+  g_fa0.f_0[1] = GizObstacle_FindByName(world->giz_obstacle_sys, "JOKER_PAD");
   g_unk009ca264.f_0_2 = CheckGizAIMessage(gizaimessagesys, "isitHarley", 0);
   g_unk009ca264.f_4 =
       (Unk00503f10View *)CheckGizAIMessage(gizaimessagesys, "isitJoker", 0);
-  if ((*(GIZOBSTACLE **)&g_fa0) != 0) {
-    (*(GIZOBSTACLE **)&g_fa0)->flags |= 0x4000;
+  if (g_fa0.f_0[0] != 0) {
+    g_fa0.f_0[0]->flags |= 0x4000;
   }
-  if ((*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4)) != 0) {
-    (*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4))->flags |= 0x4000;
+  if (g_fa0.f_0[1] != 0) {
+    g_fa0.f_0[1]->flags |= 0x4000;
   }
   StreetsChase_Reset(world);
 }
@@ -576,22 +572,22 @@ void PlaySfx(char *name, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x00503f40
 void Factory_A_Update(WORLDINFO_s *world) {
-  if ((*(GIZOBSTACLE **)&g_fa0) == 0) {
-    (*(GIZOBSTACLE **)&g_fa0) = GizObstacle_FindByName(world->giz_obstacle_sys, "obstavle8");
+  if (g_fa0.f_0[0] == 0) {
+    g_fa0.f_0[0] = GizObstacle_FindByName(world->giz_obstacle_sys, "obstavle8");
   }
-  if ((*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4)) == 0) {
-    (*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4)) = GizObstacle_FindByName(world->giz_obstacle_sys, "G_Icecream");
+  if (g_fa0.f_0[1] == 0) {
+    g_fa0.f_0[1] = GizObstacle_FindByName(world->giz_obstacle_sys, "G_Icecream");
   }
-  if (g_fa2 == 0) {
-    g_fa2 = GizObstacle_FindByName(world->giz_obstacle_sys, "DomeB");
+  if (g_fa0.f_0[2] == 0) {
+    g_fa0.f_0[2] = GizObstacle_FindByName(world->giz_obstacle_sys, "DomeB");
   }
-  if (g_fa3 == 0) {
-    g_fa3 = GizObstacle_FindByName(world->giz_obstacle_sys, "obstGFloor");
+  if (g_fa0.f_0[3] == 0) {
+    g_fa0.f_0[3] = GizObstacle_FindByName(world->giz_obstacle_sys, "obstGFloor");
   }
-  if ((FACT_ACT((*(GIZOBSTACLE **)&g_fa0)) && ((*(GIZOBSTACLE **)&g_fa0)->parts->flags_low & 1)) ||
-      (FACT_ACT((*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4))) && ((*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4))->parts->flags_low & 1)) ||
-      (FACT_ACT(g_fa2) && (g_fa2->parts->flags_low & 1)) ||
-      (FACT_ACT(g_fa3) && (g_fa3->parts->flags_low & 1))) {
+  if ((FACT_ACT(g_fa0.f_0[0]) && (g_fa0.f_0[0]->parts->flags_low & 1)) ||
+      (FACT_ACT(g_fa0.f_0[1]) && (g_fa0.f_0[1]->parts->flags_low & 1)) ||
+      (FACT_ACT(g_fa0.f_0[2]) && (g_fa0.f_0[2]->parts->flags_low & 1)) ||
+      (FACT_ACT(g_fa0.f_0[3]) && (g_fa0.f_0[3]->parts->flags_low & 1))) {
     NUVEC pos;
     pos.x = -3.28f;
     pos.y = -3.5f;
@@ -3548,8 +3544,8 @@ void Unk_00506ae0(void) { FUN_00505b70(); }
 
 // FUNCTION: LEGOBATMAN 0x00506af0
 void FUN_00506af0(void) {
-  UNK_PADCHECK((*(GIZOBSTACLE **)&g_fa0), g_unk009ca264.f_0_2, g_unk009364f0);
-  UNK_PADCHECK((*(GIZOBSTACLE **)((u8 *)&g_fa0 + 0x4)), g_unk009ca264.f_4, g_unk009364ec);
+  UNK_PADCHECK(g_fa0.f_0[0], g_unk009ca264.f_0_2, g_unk009364f0);
+  UNK_PADCHECK(g_fa0.f_0[1], g_unk009ca264.f_4, g_unk009364ec);
   FUN_00505b70();
 }
 

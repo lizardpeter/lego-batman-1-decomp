@@ -2174,11 +2174,11 @@ static volatile __int64 unpack_file_pos;
 static int decode_buffer_left;
 // Buffer sizes unknown (saga's 0x40000 would overlap neighbouring globals).
 // GLOBAL: LEGOBATMAN 0x00ae4558
-static char decode_buffer[0x10000];
+static char decode_buffer[0x8000];
 // GLOBAL: LEGOBATMAN 0x00ae434c
 static int decode_buffer_pos;
 // GLOBAL: LEGOBATMAN 0x00ad7648
-static char read_buffer[0xc000];
+static char read_buffer[0x8000];
 // GLOBAL: LEGOBATMAN 0x00af886c
 static volatile int read_buffer_size;
 // GLOBAL: LEGOBATMAN 0x00afa23c

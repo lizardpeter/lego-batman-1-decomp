@@ -781,15 +781,15 @@ struct GIZOBSTACLE_s;
 
 // FUNCTION: LEGOBATMAN 0x005087f0
 void NastySewersA_Reset(WORLDINFO_s *world) {
-  (*(Unk508840Cfg **)&(*(GIZOBSTACLE_s **)&g_fa0)) =
+  (*(Unk508840Cfg **)&g_fa0.f_0[0]) =
       (Unk508840Cfg *)GizObstacle_FindByName(world->giz_obstacle_sys, "WD1");
   (*(Unk508840Entry **)g_unk009ca160) = (Unk508840Entry *)AISysFindArea(world->aiSys2bf8, "Jammin");
 }
 
 // FUNCTION: LEGOBATMAN 0x00508840
 i32 NastySewersA_DiscoOn() {
-  if (((Unk508840Cfg *)(*(GIZOBSTACLE_s **)&g_fa0)) != 0 && (*(Unk508840Entry **)g_unk009ca160) != 0 &&
-      (((Unk508840Cfg *)(*(GIZOBSTACLE_s **)&g_fa0))->fc8 & 1)) {
+  if (((Unk508840Cfg *)g_fa0.f_0[0]) != 0 && (*(Unk508840Entry **)g_unk009ca160) != 0 &&
+      (((Unk508840Cfg *)g_fa0.f_0[0])->fc8 & 1)) {
     Unk508840Entry *e = (*(Unk508840Entry **)g_unk009ca160);
     for (Unk508840Player **pp = (Unk508840Player **)Player;
          (i32)pp < (i32)(((Unk508840Player **)Player) + 8); pp++) {

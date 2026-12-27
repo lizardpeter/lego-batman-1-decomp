@@ -26234,14 +26234,12 @@ extern NuPostFilterGen *g_unk029f3e14;
 extern NuPostFilterGen *g_unk029f3e18;
 extern NuPostFilterGen *g_unk029f3e20;
 NuPostFilterGen *g_unk029f3e24;
-// GLOBAL: LEGOBATMAN 0x029f464c
-u32 g_unk029f464c;
-extern u32 g_unk029f464c;
-// GLOBAL: LEGOBATMAN 0x029f4654
-static u32 g_unk029f4654;
-// GLOBAL: LEGOBATMAN 0x029f4654
-extern u32 g_unk029f4654;
 void FUN_006e8480();
+
+// GLOBAL: LEGOBATMAN 0x029edfa0
+static u8 g_unk029edfa0[0x800];
+// GLOBAL: LEGOBATMAN 0x029f4648
+static VirtualStackAllocator g_unk029f4648(g_unk029edfa0, 0x800);
 
 static __forceinline void ShutdownPostFilter(NuPostFilterGen *filter) {
   filter->destroyTextureResources();
@@ -26266,7 +26264,7 @@ void FUN_00729510() {
   DESTROY_POST_FILTER(g_unk029f3e08);
   DESTROY_POST_FILTER(g_unk029f3e24);
   FUN_006e8480();
-  g_unk029f464c = g_unk029f4654;
+  g_unk029f4648.cursor = g_unk029f4648.base;
 }
 
 extern i32 motionBlurAccumActiveThisFrame;
@@ -31375,10 +31373,6 @@ Unk00731b70Scene *FUN_007326c0(u32 *data, u32 *buf, variptr_u end) {
 
 // Entries first.
 
-// GLOBAL: LEGOBATMAN 0x029edfa0
-static u8 g_unk029edfa0[0x800];
-// GLOBAL: LEGOBATMAN 0x029f4648
-static VirtualStackAllocator g_unk029f4648(g_unk029edfa0, 0x800);
 // GLOBAL: LEGOBATMAN 0x029f82f0
 static NuDataPortManager g_unk029f82f0; // the data port manager
 void NuVpSetPosition2(f32 x, f32 y);
@@ -36400,7 +36394,7 @@ extern u32 g_unk029df984;
 // GLOBAL: LEGOBATMAN 0x029f2d98
 extern u32 g_unk029f2d98;
 void FUN_006f6f50(u32 a, u32 b);
-#define PFPTR g_unk029f464c
+#define PFPTR (*(u32 *)&g_unk029f4648.cursor)
 #define PFALIGN (PFPTR = (PFPTR + 15) & ~15u)
 
 // FUNCTION: LEGOBATMAN 0x007386e0

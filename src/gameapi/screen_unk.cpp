@@ -887,8 +887,6 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
                (r[1] & 0xff);
 }
 
-// GLOBAL: LEGOBATMAN 0x009d0f00
-extern f32 pc_aspect_3;
 // GLOBAL: LEGOBATMAN 0x00ad755c
 extern f32 g_unk00ad755c;
 f32 NuCameraFocalLenToFOV(f32 focal_length);
@@ -1329,9 +1327,9 @@ struct numtx_s;
 extern numtx_s *pNuCam;
 
 struct FadeMtlOpaque;
-struct USEFULMTL_s;
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a4
-USEFULMTL_s *SolidMtl;
+extern numtl_s *SolidMtl;
 
 // GLOBAL: LEGOBATMAN 0x00a97d34
 extern i32 g_unk00a97d34; // pause_rndr_on

@@ -744,9 +744,9 @@ i32 g_unk009c57e4;
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00aca5b0
 extern numtl_s *g_unk00aca5b0;
-struct USEFULMTL_s;
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-extern USEFULMTL_s *SolidMtl3D;
+extern numtl_s *SolidMtl3D;
 void FUN_005ffa50(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t,
                   f32 g, f32 spacing, f32 scale);
 

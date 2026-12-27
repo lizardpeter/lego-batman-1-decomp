@@ -347,7 +347,6 @@ extern GAMESAVE_s *Game_;
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
-extern f32 pc_aspect_3;
 struct GAMESAVE_s;
 struct numtx_s;
 
@@ -1258,12 +1257,14 @@ void LoadPerm1(void) {
 
 extern nugscn_s *g_unk00a958b4;
 char *g_unk00940f38 = "mem_card";
-char *g_unk0093837c = "save_icon";
+
+// GLOBAL: LEGOBATMAN 0x00938378
+extern LEVELOBJECT g_unk00938378[11];
 
 // FUNCTION: LEGOBATMAN 0x004f67d0
 void LoadPermLoadSaveIconScene(void) {
   if (g_9c5a04 != 0) {
-    g_unk0093837c = g_unk00940f38;
+    g_unk00938378[0].name = g_unk00940f38;
     g_unk00a958b4 =
         NuGScnRead(&permbuffer_ptr, permbuffer_end, "stuff\\pc_bits.gsc");
   } else {
@@ -2763,8 +2764,6 @@ extern i32 g_unk00936e34;
 extern i32 g_unk00ad10a4;
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
-// GLOBAL: LEGOBATMAN 0x00938378
-extern LEVELOBJECT g_unk00938378[];
 // GLOBAL: LEGOBATMAN 0x009381d8
 LEVELSPLINE g_unk009381d8[26] = {{0, "start", 2, 0, -1, -1}, {0, "start_cam", 2, 0, -1, -1}, {0, "point_cam", 2, 2, -1, -1}, {0, "finish_line", 2, 2, -1, -1}, {0, "cam_start", 2, 2, -1, -1}, {0, "split", 2, 2, -1, -1}, {0, "map_cam", 2, 0, -1, -1}, {0, "map_look", 2, 0, -1, -1}, {0, "e1_entrance", 2, 2, -1, -1}, {0, "e2_entrance", 2, 2, -1, -1}, {0, "e3_entrance", 2, 2, -1, -1}, {0, "e4_entrance", 2, 2, -1, -1}, {0, "e5_entrance", 2, 2, -1, -1}, {0, "e6_entrance", 2, 2, -1, -1}, {0, "jabba_entrance1", 2, 2, -1, -1}, {0, "custom_cam", 2, 2, -1, -1}, {0, "Turn_Around_1", 2, 1024, -1, -1}, {0, "Turn_Around_2", 2, 1024, -1, -1}, {0, "custard", 4, 4, -1, -1}, {0, "bonus_zone_1", 3, 0, -1, -1}, {0, "bonus_zone_2", 3, 0, -1, -1}, {0, "bonus_zone_3", 3, 0, -1, -1}, {0, "bonus_zone_4", 3, 0, -1, -1}, {0, "bonus_zone_5", 3, 0, -1, -1}, {0, "mission_cam", 2, 2, -1, -1}};
 // Made-up name.
@@ -3253,7 +3252,7 @@ void FUN_004f84b0(void) {
         if (save_icon_time == 0.0f &&
             !NuSpecialExistsFn((nuhspecial_s *)&save_icon)) {
           if (!NuSpecialFind(g_unk00a958b4, (nuhspecial_s *)&save_icon,
-                             g_unk0093837c, 1)) {
+                             g_unk00938378[0].name, 1)) {
             save_icon_time = Unk_004f4e70(2.5f);
           }
         } else {

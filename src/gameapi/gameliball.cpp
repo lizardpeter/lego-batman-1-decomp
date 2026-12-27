@@ -988,7 +988,7 @@ typedef struct reverbdef_s {
 // GLOBAL: LEGOBATMAN 0x00a28b48
 static f32 g_audioVersion;
 // GLOBAL: LEGOBATMAN 0x009e8a08
-i16 g_groupBuffer[1328];
+i16 g_groupBuffer[0x4b0];
 // GLOBAL: LEGOBATMAN 0x00a28b38
 i32 g_lenGroupBuffer;
 // GLOBAL: LEGOBATMAN 0x00a28c60
@@ -999,6 +999,8 @@ i32 DebrisCutSceneMode;
 Unk_009eaef8_s g_unk009eaef8;
 // GLOBAL: LEGOBATMAN 0x009e8948
 char *g_reverbBufPtr;
+// GLOBAL: LEGOBATMAN 0x009f5f00
+REVERBDEF g_reverbDefs[0x40];
 // GLOBAL: LEGOBATMAN 0x009f6800
 char g_reverbBase[4096];
 // GLOBAL: LEGOBATMAN 0x00a28b60
@@ -1331,14 +1333,14 @@ void fnAudioGroup(NUFPAR *fpar) {
 void fnReverb(NUFPAR *fpar) {
   NuFParGetWord(fpar);
   if (num_reverb_defs < 0x40) {
-    NuStrNCpy(((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[num_reverb_defs].name, fpar->word_buf, 0x20);
+    NuStrNCpy(g_reverbDefs[num_reverb_defs].name, fpar->word_buf, 0x20);
     void *effect =
         (void *)NuSoundParseReverbEffect(fpar, &g_reverbBufPtr,
                                  g_reverbBase + sizeof(g_reverbBase));
     if (effect != 0 || (effect = (void *)NuSoundCreateReverbEffect(
                             &g_reverbBufPtr,
                                  g_reverbBase + sizeof(g_reverbBase))) != 0) {
-      ((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[num_reverb_defs++].effect = effect;
+      g_reverbDefs[num_reverb_defs++].effect = effect;
     }
   }
 }
@@ -1346,7 +1348,7 @@ void fnReverb(NUFPAR *fpar) {
 // FUNCTION: LEGOBATMAN 0x0055a180
 REVERBDEF *FUN_0055a180(i32 index) {
   if (index >= 0 && index < num_reverb_defs) {
-    return &((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[index];
+    return &g_reverbDefs[index];
   }
   return 0;
 }
@@ -1354,8 +1356,8 @@ REVERBDEF *FUN_0055a180(i32 index) {
 // FUNCTION: LEGOBATMAN 0x0055a1a0
 void *FUN_0055a1a0(const char *name) {
   for (i32 i = 0; i < num_reverb_defs; i++) {
-    if (NuStrICmp(((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[i].name, name) == 0) {
-      return ((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[i].effect;
+    if (NuStrICmp(g_reverbDefs[i].name, name) == 0) {
+      return g_reverbDefs[i].effect;
     }
   }
   return 0;

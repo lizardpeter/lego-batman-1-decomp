@@ -13,8 +13,9 @@ typedef struct Unk_009cec0c_s { // size 0x10
 // GLOBAL: LEGOBATMAN 0x009cec0c
 extern Unk_009cec0c_s g_unk009cec0c;
 
-typedef struct g_fa0_vars { // size 0x20
-  i32 f_0[8];               // 0x0
+struct GIZOBSTACLE_s;
+typedef struct g_fa0_vars {   // size 0x20
+  struct GIZOBSTACLE_s *f_0[8]; // 0x0
 } g_fa0_vars;
 // GLOBAL: LEGOBATMAN 0x009ca128
 extern g_fa0_vars g_fa0;

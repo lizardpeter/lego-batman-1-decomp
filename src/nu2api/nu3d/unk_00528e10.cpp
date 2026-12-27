@@ -35,8 +35,6 @@ typedef struct vufnt_s VUFNT;
 
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 
-// GLOBAL: LEGOBATMAN 0x009d0f00
-f32 pc_aspect_3;
 
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
@@ -200,7 +198,7 @@ f32 PcInputAspectRatio(void) {
     r = 1.6f;
     break;
   case 3:
-    r = pc_aspect_3;
+    r = d3dCore.aspect2;
     break;
   default:
     r = 1.3333334f;

@@ -1177,7 +1177,7 @@ typedef int (*Unk4ecaa0Fn)(int);
 static Unk4ecaa0Fn g_unk009ccc38 = 0;
 Unk4ecaa0Fn g_unk009ccd00[3];
 static int g_unk009ccc90 = 0;
-void (*g_unk009ccc18[4])();
+void (*g_unk009ccc18[3])();
 static int g_unk009ccca4 = 0;
 static void (*g_unk009ccc88)() = 0;
 i32 g_unk009ccd14;
@@ -2749,14 +2749,6 @@ struct ShopStickEdges {
   u8 menu_b;
 };
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00aca68c
-i32 g_unk00aca68c;
-// GLOBAL: LEGOBATMAN 0x00aca690
-i32 g_unk00aca690;
-// GLOBAL: LEGOBATMAN 0x00aca684
-f32 g_unk00aca684;
-// GLOBAL: LEGOBATMAN 0x00aca688
-f32 g_unk00aca688;
 extern f32 g_unk008510a4;
 
 // The auto-repeat delay; its constructor gives the guarded static init.
@@ -2796,10 +2788,10 @@ static void ShopStickEdges_Get(ShopStickEdges *out) {
   static f32 timer;
   static ShopRepeatDelay delay;
   timer = FRAMETIME + timer;
-  out->menu_a = g_unk00aca68c != 0;
-  out->menu_b = g_unk00aca690 != 0;
-  f32 x = g_unk00aca684;
-  f32 y = g_unk00aca688;
+  out->menu_a = InteractiveDisplayManager::m_oSingleton.confirm != 0;
+  out->menu_b = InteractiveDisplayManager::m_oSingleton.cancel != 0;
+  f32 x = InteractiveDisplayManager::m_oSingleton.input_x;
+  f32 y = InteractiveDisplayManager::m_oSingleton.input_y;
   if (timer >= delay.time && ShopComputer::IsAnyMenuChanging() == 0) {
     if (x < 0.0f) {
       out->pressed[0] = 1;

@@ -315,7 +315,7 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
     return 0;
   }
   if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)g_unk009ca854) &&
-      (i32)obstacle == ((i32 *)&(*(GIZOBSTACLE_s **)&g_fa0))[0] && ((i32)g_unk009cf40c) == 0)
+      (i32)obstacle == ((i32 *)&g_fa0.f_0[0])[0] && ((i32)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;

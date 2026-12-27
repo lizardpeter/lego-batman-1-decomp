@@ -132,8 +132,11 @@ public:
   i32 angles[2][3];                  // 0x170
   f32 f188[2];                       //
   CustomiserTestDrive test_drive[2]; // 0x190
-  char pad250[0x260 - 0x250];
-  i32 f260;
+  struct numtl_s *solid_mtl;         // 0x250
+  u32 material_buffer_start;         // 0x254
+  u32 material_buffer;               // 0x258
+  u32 material_buffer_end;           // 0x25c
+  i32 reload_state;                  // 0x260
 };
 
 // GLOBAL: LEGOBATMAN 0x00acad30

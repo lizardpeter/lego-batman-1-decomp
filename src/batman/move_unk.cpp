@@ -1683,8 +1683,8 @@ void FUN_004ba1a0(GameObject_s *obj) {
   in_pull = 0;
 
   if (g_unk009cf40c == NULL && object->id == (i16)((u16)g_unk00936544) &&
-      VEHICLE_WORLD->current_level == g_unk009ca854 && (*(GIZOBSTACLE_s **)&g_fa0) != NULL) {
-    nuvec_s position = ((struct VehiclePadObstacle *)(*(GIZOBSTACLE_s **)&g_fa0))->position;
+      VEHICLE_WORLD->current_level == g_unk009ca854 && g_fa0.f_0[0] != NULL) {
+    nuvec_s position = ((struct VehiclePadObstacle *)g_fa0.f_0[0])->position;
     NuVecAdd(&position, &position, &g_unk00943428);
     if (NuVecXZDistSqr(&position, &object->collision_position, &carwash_delta) <
         0.36f) {

@@ -27,7 +27,7 @@ extern char *g_reverbBufPtr;
 #ifdef __cplusplus
 extern "C"
 #endif
-    extern i16 g_groupBuffer[1328];
+    extern i16 g_groupBuffer[0x4b0];
 
 // GLOBAL: LEGOBATMAN 0x009e9468
 #ifdef __cplusplus
@@ -53,8 +53,8 @@ extern "C"
 #endif
     extern i32 g_sfxFileCount;
 
-typedef struct Unk_009eaef8_s { // size 0xc908
-  u8 pad_0[0xc908];
+typedef struct Unk_009eaef8_s { // size 0xb000
+  u8 pad_0[0xb000];
 } Unk_009eaef8_s;
 // GLOBAL: LEGOBATMAN 0x009eaef8
 extern Unk_009eaef8_s g_unk009eaef8;

@@ -989,7 +989,7 @@ extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
 void FUN_006506c0(STATUS_STAGE_s *entry, u32 *src);
 extern STATUS_STAGE_s dat_0093d7b0[];
-char dat_009c621c[20];
+char dat_009c621c[16];
 
 struct Unk4818e0Player {
   char pad0[0xb2];

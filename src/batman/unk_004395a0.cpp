@@ -75,6 +75,7 @@
 #include "unk_004ff120_api.h"
 #include "unk_0060f560_types.h"
 #include "credits_unk_vars.h"
+#include "../gameapi/gamemsg_unk.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -779,8 +780,6 @@ CHEAT_s Cheat[72] = {
 ZIPUPSTATE g_unk009375cc = {61, 63, 65, 0xffff, 0xffff, 0xffff, {0.0f, -0.1143f, -0.0859f}, 0.8896f, 0.0f, 1.9884f, 0.0f, 1.439f, 0.84f, {1}, -1};
 // GLOBAL: LEGOBATMAN 0x00937604
 u16 g_unk00937604 = 46;
-// GLOBAL: LEGOBATMAN 0x009376c2
-i16 g_unk009376c2 = -1;
 extern i16 id_BAT;
 extern i16 g_unk00936418;
 extern i16 g_unk009363b4;
@@ -1002,8 +1001,8 @@ extern i32 g_unk00960b0c;
 extern i32 g_unk00960b10;
 // GLOBAL: LEGOBATMAN 0x00960be4
 extern f32 g_unk00960be4;
-// GLOBAL: LEGOBATMAN 0x00960cd0
-void *g_unk00960cd0 = 0;
+// GLOBAL: LEGOBATMAN 0x00960c98
+extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00960da4
 extern i32 g_unk00960da4;
 // GLOBAL: LEGOBATMAN 0x00960e04
@@ -1276,8 +1275,6 @@ extern i16 g_unk00961b1c;
 extern i32 g_unk00962178;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
-// GLOBAL: LEGOBATMAN 0x00962520
-i16 g_unk00962520 = -1;
 struct ZIPUPSTATE_s;
 // GLOBAL: LEGOBATMAN 0x00962aac
 extern ZIPUPSTATE_s *ZipUp_State;
@@ -2012,7 +2009,7 @@ SUITTYPE g_unk00937608[10] = {{"batman", "batgirl", "batman", 0, (i16 *)&g_unk00
 // GLOBAL: LEGOBATMAN 0x009373d0
 Unk5a64b0Entry g_unk009373cc_List_9373d0[3] = {{"Default", {0, 0, 0, 0, 0, 0, 0, 0, -51, -52, 76, 62, -103, 0, 3, 0, -1, -1, -1, -1, 63, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, 61, 0, 0, 0, 0, -65, 14, -100, 61, 30, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, -67, 0, 0, 0, 0, -65, 14, -100, 61}}, {"MindControl", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 108, 0, -127, 0, -1, -1, -1, -1, 63, 0, 0, 0, -12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -20, 81, 56, 62, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 102, 102, 63, 0, 0, 0, 0, -1, -1}}, {0}};
 // GLOBAL: LEGOBATMAN 0x009373cc
-Unk5a64b0Block g_unk009373cc[3] = {{(Unk5a64b0Entry *)&g_unk009373cc_List_9373d0}, {(Unk5a64b0Entry *)"Default"}};
+Unk5a64b0Block g_unk009373cc[1] = {{g_unk009373cc_List_9373d0}};
 // GLOBAL: LEGOBATMAN 0x0093ea80
 HUBAREAINFO g_unk0093ea80[33] = {{"gothamstreets", "h1_1", 0, 0, "mini_01", {0}, 1.0f, 1}, {"factory", "h1_2", 0, 0, "mini_02", {0}, 1.0f, 1}, {"streetschase", "h1_3", 0, 0, "mini_03", {0}, 1.0f, 1}, {"botanicgardens", "h1_4", 0, 0, "mini_04", {0}, 1.0f, 1}, {"fortblox", "h1_5", 0, 0, "mini_05", {0}, 1.0f, 1}, {"rooftops", "h2_1", 0, 0, "mini_06", {0}, 1.0f, 1}, {"theharbour", "h2_2", 0, 0, "mini_07", {0}, 1.0f, 1}, {"sewers", "h2_3", 0, 0, "mini_08", {0}, 1.0f, 1}, {"zoo", "h2_4", 0, 0, "mini_09", {0}, 1.0f, 1}, {"arctic", "h2_5", 0, 0, "mini_10", {0}, 1.0f, 1}, {"chemicalworks", "h3_1", 0, 0, "mini_11", {0}, 1.0f, 1}, {"fairground", "h3_2", 0, 0, "mini_12", {0}, 1.0f, 1}, {"rooftopflight", "h3_3", 0, 0, "mini_13", {0}, 1.0f, 1}, {"slums", "h3_4", 0, 0, "mini_14", {0}, 1.0f, 1}, {"cathedral", "h3_5", 0, 0, "mini_15", {0}, 1.0f, 1}, {"evilstreets", "v1_1", 0, 0, "mini_16", {0}, 1.0f, 1}, {"evilicecream", "v1_2", 0, 0, "mini_17", {0}, 1.0f, 1}, {"botanicvillain", "v1_3", 0, 0, "mini_18", {0}, 1.0f, 1}, {"waynevillain", "v1_4", 0, 0, "mini_19", {0}, 1.0f, 1}, {"fortbloxvillain", "v1_5", 0, 0, "mini_20", {0}, 1.0f, 1}, {"evil_docks", "v2_1", 0, 0, "mini_21", {0}, 1.0f, 1}, {"roofbottoms", "v2_2", 0, 0, "mini_22", {0}, 1.0f, 1}, {"evilharbour", "v2_3", 0, 0, "mini_23", {0}, 1.0f, 1}, {"nastysewers", "v2_4", 0, 0, "mini_24", {0}, 1.0f, 1}, {"evilarctic", "v2_5", 0, 0, "mini_25", {0}, 1.0f, 1}, {"fairgroundbad", "v3_1", 0, 0, "mini_26", {0}, 1.0f, 1}, {"flight", "v3_2", 0, 0, "mini_27", {0}, 1.0f, 1}, {"gallery", "v3_3", 0, 0, "mini_28", {0}, 1.0f, 1}, {"evilslums", "v3_4", 0, 0, "mini_29", {0}, 1.0f, 1}, {"evilcathedral", "v3_5", 0, 0, "mini_30", {0}, 1.0f, 1}, {"WayneManor", "herobonus", 0, 0, "super_01", {0}, 1.0f, 1}, {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", {0}, 1.0f, 1}};
 // GLOBAL: LEGOBATMAN 0x0093f2c0
@@ -2151,7 +2148,7 @@ void InitGameAfterConfig(void) {
   Unk_SetPair_0060d0f0(g_unk0093faa8, (i32)g_unk009ca9a0);
   FUN_005fc400((u32 *)&permbuffer_ptr, permbuffer_end);
   Unk_InitItemTable(g_unk00937608, 10);
-  g_unk009376c2 = g_unk009363d4;
+  g_unk00937608[2].f_1a = g_unk009363d4;
   g_unk00966470 = 2;
   Collection_Configure("chars\\collection.txt", &permbuffer_ptr,
                        &permbuffer_end);
@@ -2179,10 +2176,10 @@ void InitGameAfterConfig(void) {
   g_unk00962178 = 0;
   g_unk00965608 = 0.5f;
   (*(void **)&g_unk00ad0bc0) = (void *)FUN_004b8610;
-  g_unk00960cd0 = (void *)FUN_00432860;
+  AddGameMsg_Default.delay_fn = (void (*)(GAMEMESSAGE_s *))FUN_00432860;
   (*(void **)&g_unk00abe178) = (void *)CreditsGetUnk004ab9e0;
   (*(void **)&g_unk00abe17c) = (void *)FUN_004aba20;
-  g_unk00962520 = 0xe;
+  TerSurface[12].unk18 = 0xe;
   g_unk00abe2cc = 1;
   (*(void **)&g_unk00a9473c) = (void *)SeekValF;
   (*(void **)&g_unk00ad1dc0) = (void *)Unk_004340d0;
