@@ -19,7 +19,7 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "nu3d_includes_api.h"
-#include "pc/nutex_pc_api.h"
+#include "nu3d_pc_includes_api.h"
 #include "unk_0069c950_api.h"
 #include "../nucore/nuapi_unk.h"
 #include "../../batman/cnuconsole_unk_api.h"

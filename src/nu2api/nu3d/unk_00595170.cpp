@@ -8,7 +8,7 @@
 
 #include "../nucore/nuheap_unk_api.h"
 #include "nu3d_includes_api.h"
-#include "unk_006f3b70_api.h"
+#include "nu3d_pc_includes_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00595080

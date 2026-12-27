@@ -10,7 +10,7 @@
 #include "../nucore/common.h"
 #include "nufloat.h"
 
-#include "../nu3d/unk_006f3b70_api.h"
+#include "../nu3d/nu3d_pc_includes_api.h"
 #include "nuvec_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x029dcd34

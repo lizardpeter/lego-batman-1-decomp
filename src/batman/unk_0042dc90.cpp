@@ -19,7 +19,7 @@
 #include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/unk_005f8a40_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"

@@ -11,7 +11,7 @@
 #include <new>
 
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/nu3d/pc/nutex_pc_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

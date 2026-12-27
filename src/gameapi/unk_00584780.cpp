@@ -24,7 +24,7 @@
 
 #include "../batman/game_deb_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"

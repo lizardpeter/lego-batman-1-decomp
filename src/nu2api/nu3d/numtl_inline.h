@@ -3,7 +3,7 @@
 #include "../nucore/nuthread.h"
 #include "numtl.h"
 #include "nu3d_includes_api.h"
-#include "unk_006f3b70_api.h"
+#include "nu3d_pc_includes_api.h"
 #include <string.h>
 
 // The original compiled these files together in nu3d_includes.cpp. Each

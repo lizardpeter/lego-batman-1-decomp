@@ -10,7 +10,7 @@
 #include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
-#include "../nu2api/nu3d/unk_006f3b70_vars.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_vars.h"
 #include "../nu2api/numath/numtx_identity.h"
 #include "displaymaterials.h"
 
@@ -70,7 +70,7 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"

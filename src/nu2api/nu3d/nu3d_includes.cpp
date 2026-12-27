@@ -25,11 +25,9 @@
 #include "numtl.h"
 #include "nurndrstat.h"
 #include "nutex.h"
-#include "pc/NuMovieGrab_PC_api.h"
-#include "pc/nutex_pc_api.h"
-#include "pc/nutex_pc_vars.h"
+#include "nu3d_pc_includes_api.h"
+#include "nu3d_pc_includes_vars.h"
 #include "unk_00528e10_api.h"
-#include "unk_006f3b70_api.h"
 #include "../numath/nuvec.h"
 // nu2api/nu3d: NuMainFilterGen (RTTI vtable 0x8982bc; saga
 // nupostfilter_generic.cpp). File name by analogy with the
@@ -43,12 +41,10 @@
 #include "../numath/numtx_inline_unk.h"
 #include <math.h>
 #include "nupostfilter.h"
-#include "nurndrstat_android_unk_api.h"
 #include "../nuwin32/pcdevicestatecache.h"
 #include "../numath/nuvec4.h"
 // nu2api/nu3d_includes.cpp: placed by tools/new.py; file name unproven.
 
-#include "unk_006f3b70_vars.h"
 #include <stddef.h>
 #include "../nu2api_types.h"
 #include "../nucore/numem.h"
@@ -93,15 +89,12 @@
 #include "nugscn_unk.h"
 #include <float.h>
 #include "../../gameapi/ai/aisys_unk.h"
-#include "nurndrstat_android_unk_vars.h"
 #include "nuwind.h"
 #include "../numath/numaths_unk_api.h"
 #include "nuhspecial.h"
 #include "pc/effectsurface.h"
 #include "../../batman/job_occlusion_api.h"
 #include "../nucore/virtualstackallocator.h"
-#include "unk_006fa8f0_vars.h"
-#include "unk_006fcad0_api.h"
 
 struct Unk00693010Shader;
 void NuShaderManagerReleaseShader(Unk00693010Shader *shader);
@@ -383,7 +376,7 @@ static void FUN_006e5b20(i32 mode) {
   }
 }
 
-// Stand-in for 0x006e5bb0 (lives in pc/nutex_pc.cpp): gives FUN_006efba0 its
+// Stand-in for 0x006e5bb0 (lives in pc/nu3d_pc_includes.cpp): gives FUN_006efba0 its
 // register convention.
 static void FUN_006e5bb0(i32 mode, u32 arg) {
   if (PCDeviceStateCacheEnabled != 0 && g_unk009d6978.state_key == mode && mode != 10) {
@@ -1386,7 +1379,7 @@ NuDataPortEntry::NuDataPortEntry() { refs = 0; }
 NuDataPortEntry::~NuDataPortEntry() {}
 
 // The entry's other methods. They are here because declaring them in
-// nu3d_types.h changes the code of unk_006fa8f0.cpp.
+// nu3d_types.h changes the code of nu3d_pc_includes.cpp.
 struct NuDataPortEntryMethods : NuDataPortEntry {
   i32 IsKey(i32 v);
   void Push(i32 v, i32 k);
@@ -25578,7 +25571,7 @@ void NuTexInitEx(VARIPTR *buffer, i32 count) {
   NuTexInitExPS(buffer);
 }
 
-// Empty in the retail build (lives in pc/nutex_pc.cpp).
+// Empty in the retail build (lives in pc/nu3d_pc_includes.cpp).
 
 // FUNCTION: LEGOBATMAN 0x007281e0
 void FUN_007281e0(void *out, void *arg, f32 a, f32 b, f32 c, f32 d, f32 e) {
@@ -31276,7 +31269,7 @@ void FUN_00712d80(i32 key);
 void NuPtrBlockRelocate(void *block, unsigned int base);
 
 // The original passes buf and size too; the callee reads only two arguments.
-// Stand-in for 0x006f10b0 (empty, lives in unk_006f3b70.cpp).
+// Stand-in for 0x006f10b0 (empty, lives in nu3d_pc_includes.cpp).
 static void Unk_006f10b0(...) {}
 
 static inline NUNATIVETEX *QfntTexGetDimensions(i32 tid) {

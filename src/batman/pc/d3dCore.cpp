@@ -23,11 +23,9 @@
 #include "../windowoptions_unk.h"
 #include <d3d9.h>
 
-#include "../../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../../nu2api/nu3d/pc/effectsurface.h"
-#include "../../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../../nu2api/nu3d/unk_00528e10_api.h"
-#include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../cnuconsole_unk_api.h"

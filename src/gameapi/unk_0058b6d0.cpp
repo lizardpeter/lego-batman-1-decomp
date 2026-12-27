@@ -2,7 +2,7 @@
 #include "unk_0058b6d0_api.h"
 
 #include "../nu2api/nu3d/nu3d_types.h"
-#include "../nu2api/nu3d/pc/nutex_pc_vars.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_vars.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -15,8 +15,7 @@
 #include <stdio.h>
 
 #include "../nu2api/gamelib/listman_gen_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"

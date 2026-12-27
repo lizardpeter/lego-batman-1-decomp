@@ -1331,7 +1331,7 @@ void Unk_InlineUser_status_unk(f32 *v, f32 a, i32 i) {
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "hub_unk_vars.h"

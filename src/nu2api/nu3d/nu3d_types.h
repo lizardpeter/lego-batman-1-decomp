@@ -4,7 +4,7 @@
 #include "../numath/numtx.h"
 #include "../numath/nuvec.h"
 #include "nu3d_includes_vars.h"
-#include "unk_006f3b70_vars.h"
+#include "nu3d_pc_includes_vars.h"
 
 struct ANI3_JOINT;
 struct InstSurfSlot;

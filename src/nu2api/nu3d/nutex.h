@@ -52,7 +52,7 @@ struct Unk00731760Scene {
 };
 
 extern i32 g_unk029ee878;
-// nutex_pc.cpp owns the 16 stages. Specifying the outer bound here
+// nu3d_pc_includes.cpp owns the 16 stages. Specifying the outer bound here
 // changes the x87 load order in NuMainFilterGen::render under VC8.
 extern u32 PCDeviceSamplerInvalidation[][2];
 
