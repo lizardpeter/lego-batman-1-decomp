@@ -1,3 +1,4 @@
+#include "../gameapi/gameapi_types.h"
 
 struct AIPATH_s;
 // batman/, per-level files unknown: small level Init/Reset functions.
@@ -5164,7 +5165,6 @@ void ShopComputer::RenderCostText(u32 arg) const {
 }
 
 struct HINT;
-extern HINT *g_unk00ac6f24;
 extern char **TTab;
 
 // FUNCTION: LEGOBATMAN 0x00517d40
@@ -5177,7 +5177,7 @@ void ShopComputer::RenderItemsGeneric() {
 
 // FUNCTION: LEGOBATMAN 0x00517d90
 void ShopComputer::RenderItemsHints() {
-  if (((i16 *)g_unk00ac6f24) != 0 && *((i16 *)g_unk00ac6f24) >= 0) {
+  if (((i16 *)hintsys.active_hint) != 0 && *((i16 *)hintsys.active_hint) >= 0) {
     VuVec v;
     v.x = 0.5f;
     v.y = 0.75f;
@@ -5186,10 +5186,10 @@ void ShopComputer::RenderItemsHints() {
     depth = (f32)(depth + (f64)0.05f);
     i32 alpha;
     *(u8 *)&alpha = menu ? (u8)(i32)(menu->f8 * 128.0) : 0;
-    i32 r = RenderText(TTab[*((i16 *)g_unk00ac6f24)], v, 0.036000002f, 0, 0x80,
+    i32 r = RenderText(TTab[*((i16 *)hintsys.active_hint)], v, 0.036000002f, 0, 0x80,
                        0x80, 0x80, alpha, 0x38, 1);
     v.y = v.y - (f32)r * 0.018000001087784767;
-    RenderText(TTab[*((i16 *)g_unk00ac6f24)], v, 0.036000002f, 0, 0x80, 0x80,
+    RenderText(TTab[*((i16 *)hintsys.active_hint)], v, 0.036000002f, 0, 0x80, 0x80,
                0x80, alpha, 0x38, 0);
   } else {
     const char *a = (const char *)GetUnk009ccca8Ptr();
@@ -6384,7 +6384,8 @@ struct Unk60f100Mission {
   char pad0[0x12];
   i8 v;
 };
-extern void (*g_unk00ac6f40)();
+// GLOBAL: LEGOBATMAN 0x00ac6f40
+void (*g_unk00ac6f40)();
 extern i32 g_unk00ab39e4;
 extern WORLDINFO_s *WORLD;
 extern i32 g_unk009cae34;

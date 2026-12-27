@@ -1777,10 +1777,10 @@ i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab05a4
-extern NUMTL *SolidMtl;
+NUMTL *SolidMtl;
 
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-extern NUMTL *SolidMtl3D;
+NUMTL *SolidMtl3D;
 
 struct DcoModel {
   u8 pad0[0x14];

@@ -1017,7 +1017,7 @@ extern i32 g_unk009cae58;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x009c600c
-extern f32 drop_back_in_timer;
+f32 drop_back_in_timer;
 // GLOBAL: LEGOBATMAN 0x00936c58
 u8 g_unk00936c58[2] = {5, 5};
 // GLOBAL: LEGOBATMAN 0x00936c5c

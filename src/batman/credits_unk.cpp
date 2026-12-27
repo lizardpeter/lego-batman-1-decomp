@@ -729,7 +729,8 @@ i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear) {
   return 0;
 }
 
-extern u32 LevelProgressData;
+// GLOBAL: LEGOBATMAN 0x009ca958
+u32 LevelProgressData;
 
 void Particles_SetDebrisAlwaysOn(char *name, i32 on);
 

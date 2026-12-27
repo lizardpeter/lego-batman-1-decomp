@@ -235,11 +235,15 @@ f32 g_alertConstA = 10.0f;
 f32 g_alertConstB = 2.0f;
 nuvec_s g_unk009c5fc8;
 extern AiAlertObj *g_alertObjA;
-extern f32 g_unk009c5ffc;
-extern nuvec_s g_alertPosB;
+// GLOBAL: LEGOBATMAN 0x009c5ffc
+f32 g_unk009c5ffc;
+// GLOBAL: LEGOBATMAN 0x009c5fd4
+nuvec_s g_alertPosB;
 struct AiAlertObj;
-extern AiAlertObj *g_unk009c6000;
-extern f32 g_unk009c6004;
+// GLOBAL: LEGOBATMAN 0x009c6000
+AiAlertObj *g_unk009c6000;
+// GLOBAL: LEGOBATMAN 0x009c6004
+f32 g_unk009c6004;
 
 struct Unk443cf0Obj {
   struct Inner {
@@ -276,7 +280,8 @@ struct Unk443cf0World {
     u64 mask;
   } *f29d0;
 };
-extern i32 party_under_cover;
+// GLOBAL: LEGOBATMAN 0x009c5fe4
+i32 party_under_cover;
 extern f32 g_unk00850fb4;
 
 // The name the helpers below are recorded with; elsewhere it is WORLD.
@@ -308,7 +313,8 @@ i32 FUN_00443cf0(Unk443cf0Obj *a, Unk443cf0Obj *b, f32 dist, u64 mask, f32 dx,
   return 0;
 }
 
-extern AiAlertObj *g_unk009c5ff8;
+// GLOBAL: LEGOBATMAN 0x009c5ff8
+AiAlertObj *g_unk009c5ff8;
 
 // FUNCTION: LEGOBATMAN 0x00443e60
 void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, int flag) {
@@ -367,10 +373,12 @@ extern i16 g_unk00936494;
 // GLOBAL: LEGOBATMAN 0x0093b0a4
 f32 g_unk0093b0a4 = 0.5f; // OpponentSelectionHysteresis
 // GLOBAL: LEGOBATMAN 0x009c5ff0
-extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
+i32 (*g_unk009c5ff0)(AiAlertObj *object);
 i32 nbaddies_can_see_players;
+// GLOBAL: LEGOBATMAN 0x009c5b58
+u8 aicreature_sets_alive[16];
 // GLOBAL: LEGOBATMAN 0x009c5b54
-extern i32 g_unk009c5b54;
+i32 g_unk009c5b54;
 // GLOBAL: LEGOBATMAN 0x009c5b4c
 i32 g_unk009c5b4c;
 
@@ -792,7 +800,8 @@ extern struct Unk449f70Obj *g_unk00ab364c;
 extern i32 HIGHGAMEOBJECT;
 extern i32 FreePlay;
 extern i32 g_unk00936e34;
-extern i32 party_cant_be_under_cover;
+// GLOBAL: LEGOBATMAN 0x009c5fe8
+i32 party_cant_be_under_cover;
 
 static __forceinline u32 AiBaddieFlags(Ai445230Data *data) {
   if (data != NULL) {
@@ -4162,7 +4171,8 @@ struct Unk448a10Ent {
 struct Unk448a10Row {
   Unk448a10Ent ents[17];
 };
-extern Unk448a10Row g_unk009c5b68[9];
+// GLOBAL: LEGOBATMAN 0x009c5b68
+Unk448a10Row g_unk009c5b68[9];
 // GLOBAL: LEGOBATMAN 0x0093af7c
 static i32 AtOnce_attackersPerRow = 32;
 f32 g_unk0093af80 = 0.75f;
@@ -4808,7 +4818,6 @@ extern i32 complexsockposition_forcesock;
 // GLOBAL: LEGOBATMAN 0x009c5a58
 extern i32 g_unk009c5a58;
 // GLOBAL: LEGOBATMAN 0x009c5b57
-extern u8 g_unk009c5b57[17];
 
 extern "C++" GameObject_s *FUN_0042d1c0(u32 idx, void *arg);
 extern "C++" void FUN_005f52c0(GameObject_s *obj, i32 current);
@@ -5075,7 +5084,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
     object->last_safe_position = object->ai_update_position = object->position;
     if ((u32)(creature_set - 1) <= 15) {
       object->creature_set = (u8)creature_set;
-      ++g_unk009c5b57[creature_set];
+      ++aicreature_sets_alive[creature_set - 1];
     }
     object->dynamic_light_id = rtlDynamicAlloc();
     if (object->dynamic_light_id != -1) {
@@ -5538,9 +5547,9 @@ extern i32 GAMEPAD_SPECIAL; // special button
 // GLOBAL: LEGOBATMAN 0x0095f73c
 extern i32 GAMEPAD_TOGGLERIGHT; // toggle-right pad bit
 // GLOBAL: LEGOBATMAN 0x009c5fa8
-extern f32 party_follow_offsets[8];
+f32 party_follow_offsets[8];
 // GLOBAL: LEGOBATMAN 0x009c5fec
-extern i32 ai_fighting;
+i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x009c5ff4
 i32 WALKSTEALTH;
 // GLOBAL: LEGOBATMAN 0x009c6008
@@ -6934,8 +6943,6 @@ void *Condition_IsSetAliveInit(AISYS_s *sys, char *arg, AISCRIPT_s *script) {
   return NULL;
 }
 
-// GLOBAL: LEGOBATMAN 0x009c5b58
-extern u8 aicreature_sets_alive[16];
 
 // FUNCTION: LEGOBATMAN 0x0044f570
 f32 Condition_IsSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,

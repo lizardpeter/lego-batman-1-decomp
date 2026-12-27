@@ -2091,7 +2091,8 @@ extern i16 g_unk009cd8c4;
 extern "C" i16 g_unk009cd8d0;
 extern i16 g_unk009cd8d8;
 extern i16 g_unk009cd8dc;
-extern i16 g_unk009cd8ec;
+// GLOBAL: LEGOBATMAN 0x009cd8ec
+i16 g_unk009cd8ec;
 extern i16 g_unk009cd8f4;
 extern "C" i16 g_unk009cd8f8;
 extern i16 g_unk009cd904;

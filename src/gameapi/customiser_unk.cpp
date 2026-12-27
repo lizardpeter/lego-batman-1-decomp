@@ -115,10 +115,14 @@ public:
   static void Draw3D();
 };
 
-extern u32 g_unk00acaf84;
-extern u32 g_unk00acaf88;
-extern u32 g_unk00acaf8c;
-extern u32 g_unk00acaf90;
+// GLOBAL: LEGOBATMAN 0x00acaf84
+u32 g_unk00acaf84;
+// GLOBAL: LEGOBATMAN 0x00acaf88
+u32 g_unk00acaf88;
+// GLOBAL: LEGOBATMAN 0x00acaf8c
+u32 g_unk00acaf8c;
+// GLOBAL: LEGOBATMAN 0x00acaf90
+u32 g_unk00acaf90;
 
 i32 g_unk00acacf4;
 
@@ -1079,7 +1083,7 @@ i32 g_unk00acacf0;
 // GLOBAL: LEGOBATMAN 0x00963594
 extern i32 g_unk00963594;
 // GLOBAL: LEGOBATMAN 0x00acaf80
-extern NUMTL *g_unk00acaf80;
+NUMTL *g_unk00acaf80;
 extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
 i32 NuFilePakGetItem(void *hdr_ptr, char *item_name);
 i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,

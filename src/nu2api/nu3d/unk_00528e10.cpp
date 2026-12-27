@@ -37,12 +37,14 @@ typedef struct vufnt_s VUFNT;
 
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 
-extern f32 pc_aspect_3;
+// GLOBAL: LEGOBATMAN 0x009d0f00
+f32 pc_aspect_3;
 
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 
-extern i32 g_unk009d58f4;
+// GLOBAL: LEGOBATMAN 0x009d58f4
+i32 g_unk009d58f4;
 extern CNuConsole g_nuConsole;
 void FUN_006ef490(void);
 
@@ -480,7 +482,8 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
   PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)ramp);
 }
 
-extern int g_unk009d5900;
+// GLOBAL: LEGOBATMAN 0x009d5900
+int g_unk009d5900;
 
 struct GammaRampView {
   unsigned short red[256];
@@ -628,7 +631,8 @@ void FUN_00529c00(void) { d3dCore.FUN_0052e160(); }
 // FUNCTION: LEGOBATMAN 0x00529c10
 i32 PcGetValue009d5900(void) { return g_unk009d5900; }
 
-extern void *g_unk009d58fc;
+// GLOBAL: LEGOBATMAN 0x009d58fc
+void *g_unk009d58fc;
 
 // FUNCTION: LEGOBATMAN 0x00529c20
 i32 PcGetValue009d58fc(void) { return ((i32)g_unk009d58fc); }

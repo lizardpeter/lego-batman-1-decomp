@@ -119,9 +119,9 @@ PCStringEntry g_pcStrings_lang7[41] = {{0, "Esci"}, {1, "Torna a Windows"}, {2, 
 // GLOBAL: LEGOBATMAN 0x0094dd60
 PCStringEntry g_pcStrings_lang10[43] = {{0, "Forlad"}, {1, "Forlad til Windows"}, {2, "Slut og g\303\245 til Demo-menuen"}, {3, "Vend tilbage til spillet"}, {4, "Lav"}, {5, "Mellem"}, {6, "H\303\270j"}, {7, "Genoptag"}, {8, "Accepter"}, {9, "Afsl\303\245"}, {10, "Tilbage"}, {11, "Ja"}, {12, "Nej"}, {13, "OK"}, {14, "Annuller"}, {15, "Til"}, {16, "Fra"}, {17, "Nulstil"}, {18, "Grafikindstillinger"}, {19, "Sk\303\246rmopl\303\270sning"}, {20, "Billedfrekvens"}, {21, "Sk\303\246rmopdatering"}, {22, "St\303\270rrelsesforhold"}, {23, "Forbedret grafik"}, {24, "Fra sk\303\246rmopl\303\270sning"}, {25, "Brug nuv\303\246rende grafikindstillinger"}, {26, "Teksturkvalitet"}, {27, "Vend tilbage"}, {28, "Du skal genstarte spillet for at \303\246ndringerne tr\303\246der i kraft."}, {29, "Effektindstilling"}, {30, "Anti-aliasing, fuld sk\303\246rm"}, {31, "Ekstern"}, {32, "Skygger"}, {33, "Bloom"}, {34, "Synsdybde"}, {35, "Sl\303\270ring"}, {36, "Dynamisk lys-kvalitet"}, {37, "Kant-AA"}, {38, "Ambient Occlusion"}, {39, "Show Game Controls"}, {40}, {0}, {1065353216}};
 // GLOBAL: LEGOBATMAN 0x009d5850
-extern const char *g_pcStringTable[40];
+const char *g_pcStringTable[40];
 // GLOBAL: LEGOBATMAN 0x009d58f0
-extern i32 g_pcStringsInit;
+i32 g_pcStringsInit;
 
 // FUNCTION: LEGOBATMAN 0x00528cd0
 extern "C" void PCInitStrings(void) {

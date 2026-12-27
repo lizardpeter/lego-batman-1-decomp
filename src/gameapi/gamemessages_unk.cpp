@@ -54,17 +54,25 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 
-struct Unk5d31f0Slot {
-  u8 active;
-  char pad1[0x117];
-};
-extern Unk5d31f0Slot g_unk00abe3f4[128];
+// 0x118 bytes per message; only the fields FindGameMsgs reads are declared.
+typedef struct GAMEMESSAGE_s {
+  u8 pad000[0x94];
+  u8 f94;
+  u8 pad95[0xfc - 0x95];
+  u8 active; // 0xfc
+  u8 padfd[0x101 - 0xfd];
+  i8 player; // 0x101
+  i8 type;   // 0x102
+  u8 pad103[0x118 - 0x103];
+} GAMEMESSAGE_s;
+// GLOBAL: LEGOBATMAN 0x00abe2f8
+GAMEMESSAGE_s GameMsgs[128];
 
 // FUNCTION: LEGOBATMAN 0x005d31f0
 void ResetGameMessages(void) {
-  Unk5d31f0Slot *p;
-  for (p = g_unk00abe3f4; (i32)p < (i32)(g_unk00abe3f4 + 128); p++) {
-    p->active = 0;
+  i32 i;
+  for (i = 0; i < 128; i++) {
+    GameMsgs[i].active = 0;
   }
 }
 
@@ -105,7 +113,6 @@ typedef struct AGMSlot {
 } AGMSlot;
 
 struct GAMEMESSAGE_s;
-extern GAMEMESSAGE_s GameMsgs[];
 i32 GameMessageIndex;
 
 // FUNCTION: LEGOBATMAN 0x005d3210
@@ -411,22 +418,11 @@ typedef struct DETONATORSYS_s {
 } DETONATORSYS_s;
 
 // GLOBAL: LEGOBATMAN 0x00ac6f48
-extern DETONATORSYS_s *Detonator;
+DETONATORSYS_s *Detonator;
 
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 
-// 0x118 bytes per message; only the fields FindGameMsgs reads are declared.
-typedef struct GAMEMESSAGE_s {
-  u8 pad000[0x94];
-  u8 f94;
-  u8 pad95[0xfc - 0x95];
-  u8 active; // 0xfc
-  u8 padfd[0x101 - 0xfd];
-  i8 player; // 0x101
-  i8 type;   // 0x102
-  u8 pad103[0x118 - 0x103];
-} GAMEMESSAGE_s;
 
 // GLOBAL: LEGOBATMAN 0x00abe2f8
 extern GAMEMESSAGE_s GameMsgs[128];
@@ -488,7 +484,7 @@ void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 
 // GLOBAL: LEGOBATMAN 0x00ac6efc
-extern nuhspecial_s *(*g_unk00ac6efc)(void *message);
+nuhspecial_s *(*g_unk00ac6efc)(void *message);
 
 // FUNCTION: LEGOBATMAN 0x005d3ab0
 void DrawGameMessages(void) {

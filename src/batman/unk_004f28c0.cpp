@@ -43,7 +43,8 @@ void Unk_InlineUser_004f28c0(f32 *v, f32 a, i32 i) {
 }
 
 struct CHEAT_s;
-extern i32 g_unk009cceb4;
+// GLOBAL: LEGOBATMAN 0x009cceb4
+i32 g_unk009cceb4;
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
@@ -446,7 +447,7 @@ i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x009cceb0
-extern i32 g_unk009cceb0;
+i32 g_unk009cceb0;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00944020

@@ -87,14 +87,15 @@ NUMTL *MenuFadeMtl;
 // GLOBAL: LEGOBATMAN 0x00ad7334
 i32 g_unk00ad7334;
 
-extern i32 g_menuShadowsLocked;
+// GLOBAL: LEGOBATMAN 0x009d0f40
+i32 g_menuShadowsLocked;
 
 // GLOBAL: LEGOBATMAN 0x009d0f08
-extern i32 g_menuMultisampleMode;
+i32 g_menuMultisampleMode;
 // GLOBAL: LEGOBATMAN 0x009d0f0c
 u8 g_menuMultisampleAvailable;
 // GLOBAL: LEGOBATMAN 0x009d0f10
-extern i32 g_menuMultisampleLevels[5];
+i32 g_menuMultisampleLevels[5];
 
 struct MenuFlagsView {
   char pad0[0x471];

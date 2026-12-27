@@ -40,12 +40,9 @@
 #include "hub_unk_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_005bd720_api.h"
+#include "../gameapi/gameapi_types.h"
 
-struct NUANGVEC {
-  i32 x;
-  i32 y;
-  i32 z;
-};
+#include "../nu2api/nu3d/nu3d_types.h"
 void NuMtxSetRotateXYZVU0(numtx_s *matrix, NUANGVEC *angles);
 
 // FUNCTION: LEGOBATMAN 0x004e5600
@@ -656,11 +653,7 @@ struct Unk5d51e0Hint;
 void FUN_005d50f0(i32 id, f32 duration, f32 repeat);
 // GLOBAL: LEGOBATMAN 0x00943cd8
 static f32 g_unk00943cd8 = 0.35f;
-extern f32 g_unk00ac6f34;
-extern f32 g_unk00ac6f38;
 struct HINT;
-// GLOBAL: LEGOBATMAN 0x00ac6f24
-extern HINT *g_unk00ac6f24;
 
 // FUNCTION: LEGOBATMAN 0x004e8190
 i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
@@ -701,14 +694,14 @@ i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
   items[index].unlocked = 1;
   *(f32 *)(shop + 0x13f0) = g_unk00943cd8;
   if (*type == 0) {
-    g_unk00ac6f34 = 0.0f;
-    g_unk00ac6f38 = 0.0f;
+    hintsys.display_elapsed = 0.0f;
+    hintsys.alpha = 0.0f;
     FUN_005d50f0(
         g_unk009ccd18
             [(*(ShopListItem **)(shop + 0xc80))[*(i32 *)(shop + 0x1344)].id]
                 .id,
         6.0f, 2.0f);
-    Hint_SetHint((Unk5d51e0Hint *)g_unk00ac6f24, 1, 1);
+    Hint_SetHint((Unk5d51e0Hint *)hintsys.active_hint, 1, 1);
   }
   if (charge != 0) {
     PlaySfx("Shop_BuyCheat", 0);
@@ -2755,10 +2748,14 @@ struct ShopStickEdges {
   u8 menu_b;
 };
 extern f32 FRAMETIME;
-extern i32 g_unk00aca68c;
-extern i32 g_unk00aca690;
-extern f32 g_unk00aca684;
-extern f32 g_unk00aca688;
+// GLOBAL: LEGOBATMAN 0x00aca68c
+i32 g_unk00aca68c;
+// GLOBAL: LEGOBATMAN 0x00aca690
+i32 g_unk00aca690;
+// GLOBAL: LEGOBATMAN 0x00aca684
+f32 g_unk00aca684;
+// GLOBAL: LEGOBATMAN 0x00aca688
+f32 g_unk00aca688;
 extern f32 g_unk008510a4;
 
 // The auto-repeat delay; its constructor gives the guarded static init.
@@ -2856,11 +2853,7 @@ struct ShopStickIn {
 extern i32 g_unk009ccce8;
 void FUN_005d50f0(i32 id, f32 duration, f32 repeat);
 // GLOBAL: LEGOBATMAN 0x00ac6f04
-i16 g_unk00ac6f04;
-// GLOBAL: LEGOBATMAN 0x00ac6f34
-extern f32 g_unk00ac6f34;
-// GLOBAL: LEGOBATMAN 0x00ac6f38
-extern f32 g_unk00ac6f38;
+extern HINT g_unk00ac6f04;
 // GLOBAL: LEGOBATMAN 0x00960a28
 extern i32 g_unk00960a28;
 // GLOBAL: LEGOBATMAN 0x00960a2c
@@ -2904,11 +2897,11 @@ i32 FUN_004ed2d0(void) {
     if (*(f32 *)(s + 0xfbc) <= 0.0f &&
         (items[*(i32 *)(grid + 0xc) * 0x74 + 0x63] == 1 ||
          *(u32 *)(items + *(i32 *)(grid + 0xc) * 0x74 + 0x64) == 0)) {
-      if (g_unk00ac6f04 !=
+      if (g_unk00ac6f04.id !=
           g_unk009ccd18[*(u16 *)(items + *(i32 *)(grid + 0xc) * 0x74 + 0x60)]
               .id) {
-        g_unk00ac6f34 = 0.0f;
-        g_unk00ac6f38 = 0.0f;
+        hintsys.display_elapsed = 0.0f;
+        hintsys.alpha = 0.0f;
         FUN_005d50f0(
             g_unk009ccd18[(*(ShopListItem **)(s + 0xc80))[*(i32 *)(s + 0x1344)]
                               .id]

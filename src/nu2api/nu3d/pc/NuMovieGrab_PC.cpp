@@ -766,8 +766,10 @@ extern u32 g_rndr_299658c;
 // FUNCTION: LEGOBATMAN 0x006ea3d0
 void Unk_006ea3d0(void) {}
 
-extern i32 g_unk_009d0a10;
-extern i32 g_unk_009d0a14;
+// GLOBAL: LEGOBATMAN 0x009d0a10
+i32 g_unk_009d0a10;
+// GLOBAL: LEGOBATMAN 0x009d0a14
+i32 g_unk_009d0a14;
 
 extern i32 g_unkadf68c;
 

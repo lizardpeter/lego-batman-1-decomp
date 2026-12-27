@@ -259,22 +259,16 @@ typedef struct HINT { // size 0x1c
   f32 cooldown;     // 0x18
 } HINT;
 
-typedef struct HINTSYS { // size 0x20
-
-  union { // size 0x4
-    u8 unknown_0[4];
-    void (*draw_fn)(HINT *, i32);
-  }; // 0x00
-
-  HINT *hints;         // 0x04
-  HINT *active_hint;   // 0x08
-  u8 unknownc;         // 0x0c
-  u8 state;            // 0x0d
-  u8 unknowne[2];      // 0x0e
-  u32 *save_bits;      // 0x10
-  i32 save_word_count; // 0x14
-  f32 display_elapsed; // 0x18
-  f32 alpha;           // 0x1c
+typedef struct HINTSYS { // size 0x1c
+  HINT *hints;         // 0x00
+  HINT *active_hint;   // 0x04
+  u8 unknownc;         // 0x08
+  u8 state;            // 0x09
+  u8 unknowne[2];      // 0x0a
+  u32 *save_bits;      // 0x0c
+  i32 save_word_count; // 0x10
+  f32 display_elapsed; // 0x14
+  f32 alpha;           // 0x18
 } HINTSYS;
 
 struct PLAYERITEM_s {
@@ -360,6 +354,7 @@ typedef unsigned int u32;
 
 extern EDANIM_PARAM AnimParams[64];
 extern GIZMOPICKUPSYS_s *GizmoPickupSys;
+// GLOBAL: LEGOBATMAN 0x00ac6f20
 extern HINTSYS hintsys;
 extern char *g_unk00936e6c[5];
 extern f32 DAT_00850fac;
