@@ -465,11 +465,6 @@ static void FUN_0048c8e0(void *message) {
   GameCam_Judder((GAMECAMERA_s *)((char *)GameCam), -0.2f, 0, 0);
 }
 
-struct CoinPickupType {
-  i16 first_model_id;
-  u16 score;
-  char pad4[56];
-};
 struct CoinPlayerView {
   char pad0[0x1fc];
   u8 flags_1fc;
@@ -497,8 +492,7 @@ extern f32 g_unk009652c8;
 extern f32 g_unk0096530c;
 extern f32 DrawCoinTotalTime;
 extern f32 DrawBuildUpTime;
-struct StatusMiniKitRow64;
-extern StatusMiniKitRow64 g_unk0093e358[];
+extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 extern i32 g_unk009cca68;
 extern i32 g_unk009c5a04;
 extern i32 g_unk009c5a00;
@@ -571,7 +565,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
     target_scale = PANEL_COINSCALE_END;
   }
   target.z = 1.0f;
-  model_id = ((CoinPickupType *)&g_unk0093e358)[type_index].first_model_id +
+  model_id = g_unk0093e348[type_index].model_id +
              model_variant;
   if (model_id == -1 || world->lev_objs[model_id].active == 0) {
     return;
@@ -581,7 +575,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   message.icon = (i16)model_id;
   message.special = &world->lev_objs[message.icon].special;
   message.player = (i8)player_index;
-  message.score = ((CoinPickupType *)&g_unk0093e358)[type_index].score;
+  message.score = g_unk0093e348[type_index].score;
   if (object != 0 && ((CoinObjView *)object)->packet != 0) {
     i32 req = 0;
     if (((u32)g_unk009cca68) & (1 << player_index)) {
@@ -1309,19 +1303,7 @@ extern "C" i32 IsACoinType(i32 type) {
   return 0;
 }
 
-struct Unk0093e348 {
-  char pad0[0xd];
-  u8 random_model_count;
-  char pade;
-  u8 disabled;
-  i16 first_model_id;
-  u16 score;
-  f32 radius;
-  char pad18[0x34 - 0x18];
-  f32 height;
-  char pad38[0x3c - 0x38];
-};
-extern Unk0093e348 g_unk0093e348[];
+extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 
 // FUNCTION: LEGOBATMAN 0x0048de90
 void FUN_0048de90(i32 coins, u8 *counts) {
@@ -1579,10 +1561,10 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
                   f32 scale, i32) {
   Unk48d2c0Add params;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  Unk0093e348 *type = &g_unk0093e348[type_id];
-  i32 model = type->first_model_id;
-  if (type->random_model_count > 0) {
-    model += qrand() / (0xffff / type->random_model_count + 1);
+  GIZMOPICKUPTYPE_s *type = &g_unk0093e348[type_id];
+  i32 model = type->model_id;
+  if (type->variants > 0) {
+    model += qrand() / (0xffff / type->variants + 1);
   }
   if (world->lev_objs[model].active == 0) {
     return;
@@ -1591,8 +1573,8 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
   params.matrix = position;
   params.velocity = velocity;
   params.f28 = model;
-  params.f14 = type->radius * scale;
-  params.f18 = type->height * scale;
+  params.f14 = type->f14 * scale;
+  params.f18 = type->f34 * scale;
   params.gravity = AreaPickupGravity;
   params.special = &world->lev_objs[model].special;
   params.flags = 0x56;
@@ -1647,7 +1629,7 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   u8 counts[10];
   nuvec_s target;
   f32 target_scale;
-  Unk0093e348 *pickup;
+  GIZMOPICKUPTYPE_s *pickup;
   ADDGAMEMSG message;
   if (coins == 0) {
     return;
@@ -1704,11 +1686,11 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   for (i = 0; i < 4; ++i) {
     type = CoinTab[i];
     pickup = &g_unk0093e348[type];
-    base_model = pickup->first_model_id;
+    base_model = pickup->model_id;
     for (j = 0; j < counts[type]; ++j) {
       model = base_model;
-      if (pickup->random_model_count > 0) {
-        model += qrand() / (0xffff / pickup->random_model_count + 1);
+      if (pickup->variants > 0) {
+        model += qrand() / (0xffff / pickup->variants + 1);
       }
       if (world->lev_objs[model].active == 0 || player == -1) {
         continue;

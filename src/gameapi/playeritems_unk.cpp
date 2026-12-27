@@ -1779,15 +1779,6 @@ extern i32 LEGOCONTEXT_WEAPONIN;
 // GLOBAL: LEGOBATMAN 0x009604d4
 extern i32 LEGOCONTEXT_WEAPONOUT;
 
-struct GIZMOPICKUPSYS_s {
-  GIZMOPICKUPTYPE_s *types; // 0x00
-  u8 pad4[0xb - 4];
-  signed char gizmo_type_id;  // 0x0b
-  signed char alternate_type; // 0x0c
-  u8 padd;
-  signed char other_type; // 0x0e
-};
-
 struct WORLDINFO_s;
 struct Unk_WorldInfo5220Entry;
 typedef void (*Pk635620Fn)(WORLDINFO_s *, Unk_WorldInfo5220Entry *, i32,
@@ -5921,11 +5912,11 @@ GizmoPickups_CollideList(Pk6352d0Obj *obj, Unk_WorldInfo5220Entry *pickups,
     if ((type->flags & 0x10) || !(p->state & 1) || (p->state & 8) ||
         !(p->state & 2) || (!(p->state & 0x10) && !(p->b15 & 4)))
       continue;
-    if ((p->state & 0x40) && GizmoPickupSys->alternate_type != -1)
-      type = &GizmoPickupSys->types[GizmoPickupSys->alternate_type];
-    else if ((p->state & 0x100) && GizmoPickupSys->other_type != -1)
-      type = &GizmoPickupSys->types[GizmoPickupSys->other_type];
-    if (type->pad_0xf[0] != 0)
+    if ((p->state & 0x40) && GizmoPickupSys->type_c != -1)
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_c];
+    else if ((p->state & 0x100) && GizmoPickupSys->type_e != -1)
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_e];
+    if (type->disabled != 0)
       continue;
     if (p->b15 & 4)
       return p;
@@ -5992,14 +5983,14 @@ Unk_WorldInfo5220Entry *GizmoPickups_Collide(WORLDINFO_s *world,
     if (temporary != 0)
       pickup->state &= 0xfffe;
     i32 type_index =
-        (pickup->state & 0x40) && GizmoPickupSys->alternate_type != -1
-            ? GizmoPickupSys->alternate_type
-        : (pickup->state & 0x100) && GizmoPickupSys->other_type != -1
-            ? GizmoPickupSys->other_type
+        (pickup->state & 0x40) && GizmoPickupSys->type_c != -1
+            ? GizmoPickupSys->type_c
+        : (pickup->state & 0x100) && GizmoPickupSys->type_e != -1
+            ? GizmoPickupSys->type_e
             : pickup->type_index;
     // The collection sound name is at +0x08 of the type.
-    if (*(char **)GizmoPickupSys->types[type_index].pad_0x8 != 0)
-      PlaySfx(*(char **)GizmoPickupSys->types[type_index].pad_0x8,
+    if (GizmoPickupSys->types[type_index].collect_sfx != 0)
+      PlaySfx(GizmoPickupSys->types[type_index].collect_sfx,
               &pickup->position);
     Pk635620Fn fn =
         *(Pk635620Fn *)((u8 *)&GizmoPickupSys->types[type_index] + 0x28);
@@ -6537,8 +6528,8 @@ void SpecialMiniKits_Draw(MiniKitWorld *world) {
   scale.x = AreaPickupScale;
   scale.y = AreaPickupScale;
   scale.z = AreaPickupScale;
-  if (world->minikits == NULL || GizmoPickupSys->gizmo_type_id == -1 ||
-      ((u8 *)&GizmoPickupSys->types[GizmoPickupSys->gizmo_type_id])[0xf] != 0) {
+  if (world->minikits == NULL || GizmoPickupSys->type_b == -1 ||
+      ((u8 *)&GizmoPickupSys->types[GizmoPickupSys->type_b])[0xf] != 0) {
     return;
   }
   u16 spin =
@@ -6590,8 +6581,8 @@ void SpecialMiniKits_Draw(MiniKitWorld *world) {
     }
     u8 *pickup = *(u8 **)item->pickup;
     GIZMOPICKUPTYPE_s *type;
-    if ((pickup[0x18] & 0x40) != 0 && GizmoPickupSys->alternate_type != -1) {
-      type = &GizmoPickupSys->types[GizmoPickupSys->alternate_type];
+    if ((pickup[0x18] & 0x40) != 0 && GizmoPickupSys->type_c != -1) {
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_c];
     } else {
       type = &GizmoPickupSys->types[pickup[0x25]];
     }
@@ -6673,10 +6664,10 @@ static void FUN_00636930(Unk636d00Obj *world, Unk636930Item *pickup, i32 count,
     }
     pickup->rotation += FRAMETIME * 16384.0;
     pickup->flags |= 0x20;
-    if ((pickup->flags & 0x40) && GizmoPickupSys->alternate_type != -1) {
-      type = &GizmoPickupSys->types[GizmoPickupSys->alternate_type];
-    } else if ((pickup->flags & 0x100) && GizmoPickupSys->other_type != -1) {
-      type = &GizmoPickupSys->types[GizmoPickupSys->other_type];
+    if ((pickup->flags & 0x40) && GizmoPickupSys->type_c != -1) {
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_c];
+    } else if ((pickup->flags & 0x100) && GizmoPickupSys->type_e != -1) {
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_e];
     } else {
       type = &GizmoPickupSys->types[pickup->type_index];
     }

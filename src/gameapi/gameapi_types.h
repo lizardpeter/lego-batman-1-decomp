@@ -200,22 +200,38 @@ struct GAMEMENU_s {
 };
 
 struct GIZMOPICKUPTYPE_s {
-  u8 pad_0x0[0x4];
-  char *sfx;
-  u8 pad_0x8[0x4];
-  char code;
-  u8 variants;
-  u8 flags;
-  u8 pad_0xf[0x3];
-  u16 score;
+  char *name;        // 0x00
+  char *sfx;         // 0x04
+  char *collect_sfx; // 0x08
+  char code;         // 0x0c
+  u8 variants;       // 0x0d
+  u8 flags;          // 0x0e
+  u8 disabled;       // 0x0f
+  i16 model_id;      // 0x10, the first of the variants
+  u16 score;         // 0x12
   f32 f14;
   f32 f18;
   f32 f1c;
-  u8 pad_0x20[0xc];
-  i16 debris;
-  u8 pad_0x2e[0x6];
+  f32 f20;
+  void (*update)(void *pickup, char *context); // 0x24
+  void (*collect)(void *pickup, char *context, i32 type, char *player,
+                  i32 player_index); // 0x28
+  i16 debris;                        // 0x2c
+  i16 overlay_model_id;              // 0x2e
+  i16 overlay_model_id2;             // 0x30
+  u8 pad_0x32[0x2];
   f32 f34;
   f32 f38;
+};
+struct GIZMOPICKUPSYS_s {
+  GIZMOPICKUPTYPE_s *types; // 0x00
+  u8 *coin_types;           // 0x04
+  u16 count;                // 0x08
+  i8 type_a;                // 0x0a
+  i8 type_b;                // 0x0b
+  i8 type_c;                // 0x0c
+  i8 type_d;                // 0x0d
+  i8 type_e;                // 0x0e
 };
 
 typedef struct HINT { // size 0x1c

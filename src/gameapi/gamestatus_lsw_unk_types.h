@@ -4,14 +4,21 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct Unk0064cdd0Entry {
-  char pad0[0xc];
-  i32 id;
-  char pad1[0x2c - 0x10];
-};
+struct STATUSPACKET_s;
+struct Unk4785a0Special;
 
-struct StatusMiniKitRow64 {
-  i16 icon;
-  u16 score;
-  char pad4[0x3c - 4];
+// One page of the results after a level.
+struct STATUS_STAGE_s {
+  void (*draw)(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+  void (*update)(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt); // 0x04
+  void (*init)(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);           // 0x08
+  i32 type;                  // 0x0c, -1 ends the table
+  i32 f_10;                  // 0x10
+  char *name;                // 0x14
+  Unk4785a0Special *special; // 0x18
+  u8 shown;                  // 0x1c
+  u8 pad1d[0x20 - 0x1d];
+  i32 state;    // 0x20
+  f32 timer;    // 0x24
+  f32 duration; // 0x28
 };

@@ -8514,10 +8514,6 @@ struct GAMESAVE_s;
 struct SUPERCOUNTER;
 struct SUPERCOUNTERSAVE;
 
-struct GIZMOPICKUPSYS_s {
-  GIZMOPICKUPTYPE_s *types; // 0x00
-};
-
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00ab096c

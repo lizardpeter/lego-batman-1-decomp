@@ -3,6 +3,7 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gamemsg_unk.h"
+#include "../gameapi/gamestatus_lsw_unk_types.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/sfx_unk.h"
@@ -62,17 +63,6 @@ static f32 NuFdiv(f32 a, f32 b);
 static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x004782d0
 static f32 NuCosApprox(i32 angle);
-
-struct STATUS_STAGE_s {
-  u8 pad0[0xc];
-  i32 type; // 0x0c
-  u8 pad10[0x1c - 0x10];
-  u8 shown; // 0x1c
-  u8 pad1d[0x20 - 0x1d];
-  i32 state;    // 0x20
-  f32 timer;    // 0x24
-  f32 duration; // 0x28
-};
 
 struct STATUSPACKET_s {
   u8 pad0[0x20];
@@ -996,9 +986,8 @@ struct GIZAIMESSAGE_s {
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
-struct Unk0064cdd0Entry;
-void FUN_006506c0(Unk0064cdd0Entry *entry, u32 *src);
-extern char dat_0093d7b0[];
+void FUN_006506c0(STATUS_STAGE_s *entry, u32 *src);
+extern STATUS_STAGE_s dat_0093d7b0[];
 char dat_009c621c[20];
 
 struct Unk4818e0Player {
@@ -1009,12 +998,6 @@ struct Unk4818e0Player {
   u32 flags;
   char pad_c0[8];
   char c8;
-};
-struct Unk4818e0State {
-  char pad0[0x20];
-  i32 state;
-  f32 t;
-  f32 limit;
 };
 i32 MenuAutosaveBusyCheck(void);
 
@@ -1181,18 +1164,18 @@ void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004818e0
-void FUN_004818e0(Unk4818e0State *s, Unk4818e0Player *p, f32 dt) {
+void FUN_004818e0(STATUS_STAGE_s *s, Unk4818e0Player *p, f32 dt) {
   f32 x;
   switch (s->state) {
   case 0:
     s->state = 1;
-    s->t = 0.0f;
-    s->limit = 0.5f;
+    s->timer = 0.0f;
+    s->duration = 0.5f;
     return;
   case 1:
-    x = dt + s->t;
-    s->t = x;
-    if (s->limit < x) {
+    x = dt + s->timer;
+    s->timer = x;
+    if (s->duration < x) {
       if (MenuAutosaveBusyCheck() == 0) {
         s->state = 2;
         Text_FillInExtendedSaveInfo();
@@ -1207,14 +1190,14 @@ void FUN_004818e0(Unk4818e0State *s, Unk4818e0Player *p, f32 dt) {
   case 3:
     if (MenuAutosaveBusyCheck() == 0) {
       s->state = 4;
-      s->t = 0.0f;
-      s->limit = 1.0f;
+      s->timer = 0.0f;
+      s->duration = 1.0f;
     }
     return;
   case 4:
-    x = dt + s->t;
-    s->t = x;
-    if (s->limit <= x) {
+    x = dt + s->timer;
+    s->timer = x;
+    if (s->duration <= x) {
       u32 f = p->flags;
       if (!(f & 0x400) && p->c8 == 0 && !(f & 0x40) && p->b3 == 0 &&
           p->b2 == 0) {
@@ -1271,7 +1254,7 @@ void FUN_00481af0(void) {
   buf[6] = (u32)FUN_0064f380;
   buf[7] = (u32)FUN_0064f480;
   buf[4] = (u32)FUN_00478900;
-  FUN_006506c0((Unk0064cdd0Entry *)dat_0093d7b0, buf);
+  FUN_006506c0(dat_0093d7b0, buf);
 }
 
 // FUNCTION: LEGOBATMAN 0x00482ed0

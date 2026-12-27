@@ -2326,13 +2326,6 @@ struct Player00434f60 {
   char padb8c[0x1410 - 0xb8c];
   u32 flags1410;
 };
-struct CoinType00434f60 {
-  char pad0[0xd];
-  u8 randomCount;
-  char pade[0x10 - 0xe];
-  i16 firstModel;
-  char pad12[0x3c - 0x12];
-};
 struct Object00434f60 {
   char pad0[0x1fc];
   u32 flags1fc;
@@ -2344,9 +2337,8 @@ struct Object00434f60 {
 extern GameObject_s *Obj;
 struct GameObject_s;
 extern i32 HIGHGAMEOBJECT;
-struct Unk0093e348;
 // GLOBAL: LEGOBATMAN 0x0093e348
-extern Unk0093e348 g_unk0093e348[];
+extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 i32 NewMode;
 extern i32 g_unk00aca424;
 extern i32 g_unk00aca42c;
@@ -2390,12 +2382,12 @@ void FUN_00434f60() {
   NewMode = 0;
   for (i = 0; i < 2; ++i) {
     if (players[i] != 0 && players[i]->coinPacket != 0) {
-      CoinType00434f60 *type =
-          &((CoinType00434f60 *)&g_unk0093e348)[GetRandomCoinType()];
-      players[i]->coinPacket->lastCoin = type->firstModel;
-      if (type->randomCount > 0) {
+      GIZMOPICKUPTYPE_s *type =
+          &g_unk0093e348[GetRandomCoinType()];
+      players[i]->coinPacket->lastCoin = type->model_id;
+      if (type->variants > 0) {
         players[i]->coinPacket->lastCoin +=
-            (i16)(qrand() / (0xffff / type->randomCount + 1));
+            (i16)(qrand() / (0xffff / type->variants + 1));
       }
     }
   }
