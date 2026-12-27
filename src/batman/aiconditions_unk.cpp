@@ -4504,7 +4504,7 @@ typedef struct AIPROCESSORGIZMO_s {
 } AIPROCESSORGIZMO;
 
 // GLOBAL: LEGOBATMAN 0x0093b0a8
-char AIProcessor_OutputName[92] = {80, 114, 111, 99, 101, 115, 115, 105, 110, 103, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 116, 17, -123};
+char AIProcessor_OutputName[88] = "Processing";
 
 // FUNCTION: LEGOBATMAN 0x00448bc0
 void oneAtOnce_MaintainArray(void) {

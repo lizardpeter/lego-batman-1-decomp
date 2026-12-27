@@ -1665,7 +1665,7 @@ void FUN_006c3f10(Fnt006c3f10 *dst, Fnt006c3f10 *src) {
 
 extern "C" char *PcInput_GetInputName(int pad, int ctrl, int a3, int a4);
 // GLOBAL: LEGOBATMAN 0x0099f120
-char g_getbutton_buf[84] = {63, 63, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 116, 17, -123};
+char g_getbutton_buf[80] = "???";
 
 extern "C" void *memset(void *, int, unsigned);
 

@@ -12,4 +12,4 @@ extern char *TextInputButtonGlyphs[12];
 extern char *TextInputAxisGlyphs[4];
 
 // GLOBAL: LEGOBATMAN 0x0099f120
-extern char g_getbutton_buf[84];
+extern char g_getbutton_buf[80];

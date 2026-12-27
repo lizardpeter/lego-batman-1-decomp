@@ -14,7 +14,7 @@ typedef struct CHEATENTRY_s {
   char code[7];      // 0x08
   i8 b0f;            // 0x0f
   char *pickup_name; // 0x10
-  i32 f_14;
+  i16 *f_14;
   u8 enabled; // 0x18
   i8 b19;     // 0x19
   u8 pad1a[2];

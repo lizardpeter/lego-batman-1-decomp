@@ -73,6 +73,8 @@
 #include "unk_004b18d0_vars.h"
 #include "unk_004e26d0_api.h"
 #include "unk_004ff120_api.h"
+#include "unk_0060f560_types.h"
+#include "credits_unk_vars.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -536,16 +538,25 @@ extern variptr_u permbuffer_end;
 // GLOBAL: LEGOBATMAN 0x00960af4
 extern CHEATSYSTEM_s *CheatSystem;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363a0
+static EXTRAMODEL_s ExtraModels_None = {NULL, -1, NULL};
 // GLOBAL: LEGOBATMAN 0x009363ac
-extern EXTRAMODEL_s *g_unk009363ac;
+EXTRAMODEL_s *g_unk009363ac = &ExtraModels_None;
 // GLOBAL: LEGOBATMAN 0x009363d4
 extern i16 g_unk009363d4;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00936e6c
 extern char *g_unk00936e6c[5];
+extern i16 g_unk009363bc;
+extern i16 g_unk009364e8;
+extern i16 g_unk00936404;
+extern short g_unk00936578_Default_9363ec;
+extern i16 g_unk00936438;
+extern i16 g_unk0093643c;
 // GLOBAL: LEGOBATMAN 0x00936eb0
-i16 g_unk00936eb0 = 21436;
+EXTRAMODEL_s g_unk00936eb0[7] = {{(i16 *)&g_unk009363bc, -1, (i16 *)&g_unk009363d4}, {(i16 *)&g_unk009364e8, -1, (i16 *)&g_unk009363d4}, {0, 12, (i16 *)&g_unk00936404}, {(i16 *)&g_unk00936578_Default_9363ec, -1, (i16 *)&g_unk00936404}, {(i16 *)&g_unk00936438, -1, (i16 *)&g_unk0093643c}, {(i16 *)&g_unk00936438, -1, (i16 *)&g_unk00936408}, {0, -1}};
 // Text ids. The names are the Mac symbols'; the PC has them in the same order.
 // GLOBAL: LEGOBATMAN 0x009cd9d8
 i16 tCHEAT_EXTRATOGGLE;
@@ -782,7 +793,7 @@ short g_unk00937bbc_Default_9363c8 = -1;
 // GLOBAL: LEGOBATMAN 0x00937bbc
 i16 *g_unk00937bbc[8] = {(short *)&id_BAT, (short *)&g_unk00936418, (short *)&g_unk009363b4, (short *)&g_unk009363b8, (short *)&g_unk00937bbc_Default_9363c8, (short *)&g_unk00936410, (short *)&g_unk00936420};
 // GLOBAL: LEGOBATMAN 0x00937d84
-i16 g_unk00937d84 = -26716;
+Unk60f560Entry g_unk00937d84[4] = {{(i32 *)&BatcaveLevels, 4, 562}, {(i32 *)&BatcaveLevels, 8, 365}, {(i32 *)&BatcaveLevels, 16, 365}, {(i32 *)&BatcaveLevels, 32, 365}};
 // GLOBAL: LEGOBATMAN 0x0093f57c
 extern i32 Arcade_TextCrawlID;
 // GLOBAL: LEGOBATMAN 0x0093f580
@@ -1829,7 +1840,6 @@ extern i32 LEVELCOUNT;
 i32 g_unk00aca904;
 // GLOBAL: LEGOBATMAN 0x00aca908
 i32 g_unk00aca908;
-struct Unk60f560Entry;
 // GLOBAL: LEGOBATMAN 0x00aca90c
 extern Unk60f560Entry *g_unk00aca90c;
 // GLOBAL: LEGOBATMAN 0x00acb6c4
@@ -2549,7 +2559,7 @@ void InitGameAfterConfig(void) {
   g_unk00ace098 = 1;
   g_unk00ace0ac = 1;
   g_unk00ace0b0 = 1;
-  (*(void **)&g_unk00aca90c) = &g_unk00937d84;
+  g_unk00aca90c = g_unk00937d84;
   g_unk00aca908 = 1;
   FUN_005a64b0(g_unk009373cc);
   HubAreaInfo_Set((HUBAREAINFO_s *)&g_unk0093ea80);
@@ -2665,7 +2675,7 @@ void InitGameAfterConfig(void) {
   (*(void **)&g_unk009638ac) = (void *)FUN_00433f50;
   (*(void **)&g_unk00a95d88) = (void *)Unk_00433870;
   (*(void **)&g_unk00a95d8c) = (void *)Unk_00433860;
-  (*(void **)&g_unk009363ac) = &g_unk00936eb0;
+  g_unk009363ac = g_unk00936eb0;
   g_unk009c34f8 = 1;
   g_unk00ac73a8 = 1;
   g_unk00ad39dc = (void *)FUN_004159b0;

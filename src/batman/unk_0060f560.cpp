@@ -11,11 +11,7 @@ static f32 NuSinApprox(i32 angle);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 i32 GetMenuID();
-struct Unk60f560Entry {
-  i32 *key;
-  u32 mask;
-  u16 idx;
-};
+#include "unk_0060f560_types.h"
 struct Unk60f560Obj {
   char pad0[0x12c];
   char *f12c;
