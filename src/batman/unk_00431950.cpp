@@ -1803,7 +1803,7 @@ extern void (*g_unk00ac6f40)();
 extern i32 AREACOUNT;
 
 // GLOBAL: LEGOBATMAN 0x009363b0
-i16 g_unk009363b0[2] = {-1, -1}; // the characters of the two players
+extern i16 g_unk009363b0[];
 // GLOBAL: LEGOBATMAN 0x009363b4
 extern i16 g_unk009363b4;
 // GLOBAL: LEGOBATMAN 0x009363b8

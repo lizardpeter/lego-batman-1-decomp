@@ -542,6 +542,9 @@ extern CHEATSYSTEM_s *CheatSystem;
 static EXTRAMODEL_s ExtraModels_None = {NULL, -1, NULL};
 // GLOBAL: LEGOBATMAN 0x009363ac
 EXTRAMODEL_s *g_unk009363ac = &ExtraModels_None;
+// The characters of the two players.
+// GLOBAL: LEGOBATMAN 0x009363b0
+i16 g_unk009363b0[2] = {-1, -1};
 // GLOBAL: LEGOBATMAN 0x009363d4
 extern i16 g_unk009363d4;
 // GLOBAL: LEGOBATMAN 0x00936e34
