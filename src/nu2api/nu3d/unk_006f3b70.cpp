@@ -47,6 +47,7 @@
 #include "unk_006f3b70_vars.h"
 #include "unk_007040c0_api.h"
 #include <d3dx9math.h>
+#include "../nuwin32/pcdevicestatecache.h"
 
 // Stand-in for 0x006e40d0 (lives in nucore/pc/nufile_pc.cpp): the empty error
 // report; its callers know it clobbers nothing.
@@ -4647,8 +4648,6 @@ extern "C" void PCDeviceSetVertexDeclaration(i32);
 void FUN_006964a0(char *, Unk006f6410Obj *);
 // GLOBAL: LEGOBATMAN 0x029dcbf4
 extern Unk006f6410Obj *g_unk029dcbf4;
-// GLOBAL: LEGOBATMAN 0x009d6b64
-extern i32 g_unk009d6b64;
 
 struct Unk006efb80Obj {
   char pad0[0x3c];
@@ -4785,7 +4784,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
   bool tail_tex = true;
   if (o->f1f0 & 0x100000) {
     NuShaderManagerBindShader(0);
-    PCDeviceSetVertexDeclaration(((i32)g_unk029dcd88));
+    PCDeviceSetVertexDeclaration((i32)g_unk029dcd88);
     void *sh = g_unk029dcd5c;
     if (o->f99 != 0x97) {
       sh = g_unk029dcd58;
@@ -4823,7 +4822,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     PCDeviceSetPixelShader(0);
     g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
-    PCDeviceSetVertexDeclaration(((i32)g_unk029dcd8c));
+    PCDeviceSetVertexDeclaration((i32)g_unk029dcd8c);
     void *sh = d3dCore.render_textures[1] && (o->f268 & 0xf) ? g_unk029dcd60
                                                              : g_unk029dcd64;
     FUN_006e7020((void **)sh);
@@ -4849,7 +4848,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
     FUN_006e7020((void **)g_unk029dcd78);
-    PCDeviceSetVertexDeclaration(((i32)g_unk029dcd90));
+    PCDeviceSetVertexDeclaration((i32)g_unk029dcd90);
     f32 c[4];
     c[0] = o->f80;
     c[1] = o->f84;
@@ -4945,10 +4944,10 @@ void FUN_006f6410(Unk006f6410Obj *o) {
     o->f40 = (o->f40 & 0xffff7fff) | 0x4000;
   }
   FUN_006efba0((Unk006efba0Mtl *)o);
-  if (PCDeviceStateCacheEnabled == 0 || g_unk009d6b64 != 0) {
+  if (PCDeviceStateCacheEnabled == 0 || g_unk009d6978.state_key != 0) {
     PCDeviceSetRenderState(0xce, 0);
     PCDeviceSetRenderState(0x1b, 0);
-    g_unk009d6b64 = 0;
+    g_unk009d6978.state_key = 0;
   }
   u32 a = (o->f270 & 0x400000) ? 0xff : 0;
   PCDeviceSetRenderState(0x34, 1);
@@ -5562,7 +5561,7 @@ void FUN_006f6f50(u32 a, u32 b) {
   }
   Unk_006ffb10(a, b);
   t = Alloc6f6f50();
-  FUN_006e4eb0(t, ((u32)g_unk009a18e8), ((u32)g_unk009a18ec), 0, 1, 0, 2);
+  FUN_006e4eb0(t, (u32)g_unk009a18e8, (u32)g_unk009a18ec, 0, 1, 0, 2);
   g_unk029dcc08 = t;
   t = Alloc6f6f50();
   FUN_006e4eb0(t, a, b, 1, 1, 0, 2);
@@ -6080,13 +6079,13 @@ void NuSSAOFilter::render() {
     PCDeviceSetRenderState(0x3a, 0x40);
     PCDeviceSetRenderState(0x3b, -1);
   }
-  if (!PCDeviceStateCacheEnabled || g_unk009d6b64 != 1) {
+  if (!PCDeviceStateCacheEnabled || g_unk009d6978.state_key != 1) {
     PCDeviceSetRenderState(0xce, 0);
     PCDeviceSetRenderState(0x1b, 1);
     PCDeviceSetRenderState(0xab, 1);
     PCDeviceSetRenderState(0x13, 5);
     PCDeviceSetRenderState(0x14, 6);
-    g_unk009d6b64 = 1;
+    g_unk009d6978.state_key = 1;
   }
   d3dCore.FUN_0052b200();
   PCDeviceSetRenderState(0x34, 0);

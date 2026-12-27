@@ -27,6 +27,7 @@
 #include "unk_00528e10_api.h"
 #include "unk_00694a00_api.h"
 #include "unk_006f3b70_vars.h"
+#include "../nuwin32/pcdevicestatecache.h"
 
 
 // FUNCTION: LEGOBATMAN 0x006ebae0
@@ -222,13 +223,11 @@ static void SetDepthMode(i32 mode) {
 }
 // GLOBAL: LEGOBATMAN 0x009a195c
 f32 g_unk009a195c = -1.0f;
-// GLOBAL: LEGOBATMAN 0x009d6b64
-extern i32 g_unk009d6b64;
 
 // Stand-in for 0x006e5bb0 (lives in nutex_pc.cpp): gives FUN_006ebe80 its
 // register convention.
 static void FUN_006e5bb0(i32 mode, u32 arg) {
-  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6b64 == mode && mode != 10) {
+  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6978.state_key == mode && mode != 10) {
     return;
   }
   PCDeviceSetRenderState(0xce, 0);
@@ -262,7 +261,7 @@ static void FUN_006e5bb0(i32 mode, u32 arg) {
     PCDeviceSetRenderState(0x19, 7);
     break;
   }
-  g_unk009d6b64 = mode;
+  g_unk009d6978.state_key = mode;
 }
 
 struct Unk6ebe80Mat {
@@ -344,10 +343,10 @@ void FUN_006ebe80(f32 a, RndrQ4 q) {
       FUN_00692d10(0x37, &q);
       g_unk009a195c = *alpha;
     }
-    if (PCDeviceStateCacheEnabled == 0 || g_unk009d6b64 != 0) {
+    if (PCDeviceStateCacheEnabled == 0 || g_unk009d6978.state_key != 0) {
       PCDeviceSetRenderState(0xce, 0);
       PCDeviceSetRenderState(0x1b, 0);
-      g_unk009d6b64 = 0;
+      g_unk009d6978.state_key = 0;
     }
     PCDeviceSetRenderState(0xf, 1);
     PCDeviceSetRenderState(0x18, 0x80);
@@ -363,13 +362,13 @@ void FUN_006ebe80(f32 a, RndrQ4 q) {
     u32 attribs = m->attribs;
     u32 mode = attribs & 0xf;
     if ((mode == 0 || mode == 10) &&
-        (PCDeviceStateCacheEnabled == 0 || g_unk009d6b64 != 1)) {
+        (PCDeviceStateCacheEnabled == 0 || g_unk009d6978.state_key != 1)) {
       PCDeviceSetRenderState(0xce, 0);
       PCDeviceSetRenderState(0x1b, 1);
       PCDeviceSetRenderState(0xab, 1);
       PCDeviceSetRenderState(0x13, 5);
       PCDeviceSetRenderState(0x14, 6);
-      g_unk009d6b64 = 1;
+      g_unk009d6978.state_key = 1;
     }
     PCDeviceSetRenderState(0xf, 1);
     PCDeviceSetRenderState(0x18, 0);
@@ -385,13 +384,13 @@ void FUN_006ebe80(f32 a, RndrQ4 q) {
       PCDeviceSetRenderState(0x17, 4);
       u32 mode = m->attribs & 0xf;
       if ((mode == 0 || mode == 10) &&
-          (PCDeviceStateCacheEnabled == 0 || g_unk009d6b64 != 1)) {
+          (PCDeviceStateCacheEnabled == 0 || g_unk009d6978.state_key != 1)) {
         PCDeviceSetRenderState(0xce, 0);
         PCDeviceSetRenderState(0x1b, 1);
         PCDeviceSetRenderState(0xab, 1);
         PCDeviceSetRenderState(0x13, 5);
         PCDeviceSetRenderState(0x14, 6);
-        g_unk009d6b64 = 1;
+        g_unk009d6978.state_key = 1;
       }
     }
   }

@@ -35,6 +35,7 @@
 #include "unk_006f3b70_api.h"
 #include "unk_006f3b70_vars.h"
 #include "unk_007040c0_vars.h"
+#include "../nuwin32/pcdevicestatecache.h"
 
 extern "C" f32 NuFsqrt(f32 f);
 
@@ -116,7 +117,7 @@ NuPostFilterGen *g_unk029f3e1c;
 
 // FUNCTION: LEGOBATMAN 0x007040d0
 void SetUnk029f3e1c_v(i32 v) {
-  if (((Obj_007040d0 *)g_unk029f3e1c)) {
+  if ((Obj_007040d0 *)g_unk029f3e1c) {
     ((Obj_007040d0 *)g_unk029f3e1c)->v = v;
   }
 }
@@ -1308,8 +1309,6 @@ void FUN_006e84c0(char flag);
 void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
                   char flag);
 
-// GLOBAL: LEGOBATMAN 0x009d6b64
-extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x029f3e50
 extern nushaderprogram_s *g_unk029f3e50;
 // GLOBAL: LEGOBATMAN 0x029f3e90
@@ -1402,13 +1401,13 @@ void FUN_00706d40(Unk706d40Light *light, nueffecttex_s *tex6,
   PCDeviceSetRenderState(0x35, 1);
   PCDeviceSetRenderState(0x3a, 0xff);
   PCDeviceSetRenderState(0x3b, 0xff);
-  if (!((char)PCDeviceStateCacheEnabled) || g_unk009d6b64 != 2) {
+  if (!((char)PCDeviceStateCacheEnabled) || g_unk009d6978.state_key != 2) {
     PCDeviceSetRenderState(0xce, 0);
     PCDeviceSetRenderState(0x1b, 1);
     PCDeviceSetRenderState(0xab, 1);
     PCDeviceSetRenderState(0x13, 5);
     PCDeviceSetRenderState(0x14, 2);
-    g_unk009d6b64 = 2;
+    g_unk009d6978.state_key = 2;
   }
   if (light->type == 1) {
     Nu3dSetShaders(g_unk029f3e90);

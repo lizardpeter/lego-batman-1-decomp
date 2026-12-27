@@ -376,8 +376,8 @@ i16 tOPT_EXTRA;
 extern GAMESAVE_s *Game_;
 struct GAMESAVE_s;
 extern i32 g_pcStringsInit;
-extern char *g_unk009d5898;
-extern char *g_unk009d58c4;
+extern const char *g_pcStringTable[40];
+extern const char *g_pcStringTable[40];
 
 struct OPTIONSSAVE_s {
   i32 field_0;
@@ -548,11 +548,11 @@ void MenuDrawOptions(MENU *menu) {
   if (g_pcStringsInit == 0) {
     PCInitStrings();
   }
-  GameDrawMenuEntry((MENU_s *)menu, g_unk009d5898);
+  GameDrawMenuEntry((MENU_s *)menu, ((char *)g_pcStringTable[18]));
   if (g_pcStringsInit == 0) {
     PCInitStrings();
   }
-  GameDrawMenuEntry((MENU_s *)menu, g_unk009d58c4);
+  GameDrawMenuEntry((MENU_s *)menu, ((char *)g_pcStringTable[29]));
 
   changed = memcmp(TempOptions.f_0, ((char *)Game_) + 4, 16) != 0;
   if (menu->selected_row != menu->draw_item && changed && menu_flash != 0) {
@@ -950,8 +950,7 @@ i16 g_unk009cd938;
 extern "C" {
 i16 g_unk009cda98;
 }
-// GLOBAL: LEGOBATMAN 0x009d5854
-extern char *g_unk009d5854;
+extern const char *g_pcStringTable[40];
 extern "C" {
 i16 g_unk009cd884;
 }
@@ -991,7 +990,7 @@ void FUN_004b32d0(MENU *menu) {
   if (g_pcStringsInit == 0) {
     PCInitStrings();
   }
-  _DrawMenuEntryEx(menu, g_unk009d5854, alpha);
+  _DrawMenuEntryEx(menu, ((char *)g_pcStringTable[1]), alpha);
   if (GAMEDEMO != 0) {
     FUN_004b2d90();
   }

@@ -18,6 +18,7 @@
 #include "pc/nutex_pc_api.h"
 #include "unk_006f3b70_api.h"
 #include "unk_007040c0_api.h"
+#include "../nuwin32/pcdevicestatecache.h"
 
 // GLOBAL: LEGOBATMAN 0x029f3e2c
 nushaderprogram_s *g_unk029f3e2c; // copy program
@@ -110,8 +111,6 @@ void FUN_006e84a0();
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 
-// GLOBAL: LEGOBATMAN 0x009d6b64
-extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x00851088
 extern f64 g_unk00851088;
 // GLOBAL: LEGOBATMAN 0x029f3e88
@@ -346,13 +345,13 @@ void NuDeferredFilterGen::FUN_00708a40(nueffecttex_s *a, nueffecttex_s *b,
   PCDeviceSetRenderState(0x1b, 0);
   PCDeviceSetRenderState(7, 0);
   PCDeviceSetRenderState(0x34, 0);
-  if (((char)PCDeviceStateCacheEnabled) == 0 || g_unk009d6b64 != 1) {
+  if (((char)PCDeviceStateCacheEnabled) == 0 || g_unk009d6978.state_key != 1) {
     PCDeviceSetRenderState(0xce, 0);
     PCDeviceSetRenderState(0x1b, 1);
     PCDeviceSetRenderState(0xab, 1);
     PCDeviceSetRenderState(0x13, 5);
     PCDeviceSetRenderState(0x14, 6);
-    g_unk009d6b64 = 1;
+    g_unk009d6978.state_key = 1;
   }
   f32 v = 0.0f;
   if (f3c > 0.0f) {

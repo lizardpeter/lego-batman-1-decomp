@@ -30,6 +30,7 @@
 #include "pc/nutex_pc_api.h"
 #include "pc/nutex_pc_vars.h"
 #include "unk_006f3b70_api.h"
+#include "../nuwin32/pcdevicestatecache.h"
 
 // GLOBAL: LEGOBATMAN 0x029f3e5c
 nueffecttex_s *g_unk029f3e5c;
@@ -1161,12 +1162,10 @@ static void Unk_006fe2d0(i32 mode) {
 // Keeps Unk_006fe2d0 alive until its real caller is matched.
 void Unk_InlineUser_006fe2d0(i32 mode) { Unk_006fe2d0(mode); }
 
-// GLOBAL: LEGOBATMAN 0x009d6b64
-extern i32 g_unk009d6b64;
 
 // FUNCTION: LEGOBATMAN 0x006fe360
 static void Unk_006fe360(i32 mode, u32 value) {
-  if (PCDeviceStateCacheEnabled && g_unk009d6b64 == mode && mode != 0xa) {
+  if (PCDeviceStateCacheEnabled && g_unk009d6978.state_key == mode && mode != 0xa) {
     return;
   }
   PCDeviceSetRenderState(0xce, 0);
@@ -1200,7 +1199,7 @@ static void Unk_006fe360(i32 mode, u32 value) {
     PCDeviceSetRenderState(0x19, 7);
     break;
   }
-  g_unk009d6b64 = mode;
+  g_unk009d6978.state_key = mode;
 }
 
 // Keeps Unk_006fe360 alive and static until its real caller is matched.

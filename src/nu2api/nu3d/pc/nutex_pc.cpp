@@ -33,6 +33,7 @@
 #include "../nutex.h"
 #include "../unk_00528e10_api.h"
 #include "../unk_0069c950_api.h"
+#include "../../nuwin32/pcdevicestatecache.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006e42b0
@@ -1251,12 +1252,10 @@ static void SetDepthMode(i32 mode) {
 // nurndrstat_android_unk.cpp) are in this file.
 void Unk_InlineUser_006e5b20(u32 attribs) { SetDepthMode((attribs >> 14) & 3); }
 
-// GLOBAL: LEGOBATMAN 0x009d6b64
-extern i32 g_unk009d6b64;
 
 // FUNCTION: LEGOBATMAN 0x006e5bb0
 static void FUN_006e5bb0(i32 mode, u32 arg) {
-  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6b64 == mode && mode != 10) {
+  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6978.state_key == mode && mode != 10) {
     return;
   }
   PCDeviceSetRenderState(0xce, 0);
@@ -1290,7 +1289,7 @@ static void FUN_006e5bb0(i32 mode, u32 arg) {
     PCDeviceSetRenderState(0x19, 7);
     break;
   }
-  g_unk009d6b64 = mode;
+  g_unk009d6978.state_key = mode;
 }
 
 // Keeps the register-convention helper above alive until its callers are

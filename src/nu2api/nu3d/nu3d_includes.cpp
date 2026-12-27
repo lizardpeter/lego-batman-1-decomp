@@ -28,6 +28,7 @@
 #include "pc/NuMovieGrab_PC_api.h"
 #include "unk_006f3b70_api.h"
 #include "nu3d_includes_vars.h"
+#include "../nuwin32/pcdevicestatecache.h"
 
 extern int special_debug;
 
@@ -5222,11 +5223,10 @@ static void FUN_006e5b20(i32 mode) {
     break;
   }
 }
-extern i32 g_unk009d6b64;
 // Stand-in for 0x006e5bb0 (lives in pc/nutex_pc.cpp): gives FUN_006efba0 its
 // register convention.
 static void FUN_006e5bb0(i32 mode, u32 arg) {
-  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6b64 == mode && mode != 10) {
+  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6978.state_key == mode && mode != 10) {
     return;
   }
   PCDeviceSetRenderState(0xce, 0);
@@ -5260,7 +5260,7 @@ static void FUN_006e5bb0(i32 mode, u32 arg) {
     PCDeviceSetRenderState(0x19, 7);
     break;
   }
-  g_unk009d6b64 = mode;
+  g_unk009d6978.state_key = mode;
 }
 extern u32 g_unk009a21c4[4];
 extern i32 g_unk029dcd9c;
