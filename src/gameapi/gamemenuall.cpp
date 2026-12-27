@@ -2026,7 +2026,6 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 

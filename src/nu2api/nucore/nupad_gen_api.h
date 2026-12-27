@@ -62,3 +62,8 @@ void Unk006d24b0(...);
 extern "C" void NuFileGetAppDirectory(char *dest);
 extern "C" void NuFileSetAppDirectory(char *path);
 extern "C" i32 NuFParGetWord(nufpar_s *parser);
+
+extern "C" f32 NuFParGetFloat(nufpar_s *parser);
+extern "C" i32 NuFParGetInt(nufpar_s *parser);
+extern "C" i32 NuFParInterpretWord(nufpar_s *parser);
+extern "C" nufpar_s *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);

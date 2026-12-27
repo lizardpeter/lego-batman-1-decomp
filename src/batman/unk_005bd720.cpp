@@ -33,7 +33,6 @@
 #include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "levels_unk_api.h"
 #include "pc/nusound_api.h"

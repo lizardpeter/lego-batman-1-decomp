@@ -2797,7 +2797,7 @@ static void NuFreeFPar(NUFPAR *parser) { parser->file_buf = NULL; }
 extern "C" void NuFParClose(NUFPAR *parser) { NuFreeFPar(parser); }
 
 // Static: NuFParGetWordW keeps line_pos in a register across the store. So
-// nufile/nufpar_unk.cpp (extern old_line_pos) belongs in this TU.
+// nufile/nupad_gen.cpp (extern old_line_pos) belongs in this TU.
 // GLOBAL: LEGOBATMAN 0x00ae4344
 static int old_line_pos;
 
@@ -8403,3 +8403,259 @@ int Unk006de9e0(int file, void *buf, int size, int offset) {
 
 // GLOBAL: LEGOBATMAN 0x0099f290
 char *rdp_multichar_tokens = (char *)&rdp_default_multichar_tokens;
+
+// nu2api/nufile/nupad_gen.cpp: placed by tools/new.py; file name unproven.
+
+
+#include "nufile.h"
+#include "nustring.h"
+#include "../nufile/nufpar.h"
+
+
+typedef u16 NUWCHAR16;
+
+// NuFParGetWord (0x006da8d0) is in nucore/nupad_gen.cpp.
+
+// FUNCTION: LEGOBATMAN 0x006daa40
+extern "C" f32 NuFParGetFloat(NUFPAR *parser) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+
+  if (buf[0] != '\0') {
+    return NuAToF(buf);
+  } else {
+    return 0.0f;
+  }
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006daae0
+void NuFParGetOptionalFloat(NUFPAR *parser, f32 *value) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+  if (value != 0 && buf[0] != '\0') {
+    *value = NuAToF(buf);
+    if (*value == 0.0f)
+      parser->line_pos = old_line_pos;
+  }
+}
+
+// FUNCTION: LEGOBATMAN 0x006daba0
+void NuFParGetOptionalFloat2(NUFPAR *parser, f32 *value) {
+  NuFParGetWord(parser);
+  if (value != 0 && parser->word_buf[0] >= '0' && parser->word_buf[0] <= '9')
+    *value = NuAToF(parser->word_buf);
+  else
+    parser->line_pos = old_line_pos;
+}
+
+// FUNCTION: LEGOBATMAN 0x006dabf0
+void NuFParGetOptionalInt(NUFPAR *parser, i32 *value) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+  if (value != 0 && buf[0] != '\0') {
+    *value = NuAToI(buf);
+    if (*value == 0)
+      parser->line_pos = old_line_pos;
+  }
+}
+
+typedef i32 NUFILE;
+
+
+i32 NuHexStringToI(char *string);
+
+// FUNCTION: LEGOBATMAN 0x006dd060
+extern "C" i32 NuFParGetInt(NUFPAR *parser) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+
+  if (buf[0] != '\0') {
+    if (buf[0] == '$') {
+      return NuHexStringToI(buf + 1);
+    } else if (buf[0] == '0' && (buf[1] == 'x' || buf[1] == 'X')) {
+      return NuHexStringToI(buf + 2);
+    } else {
+      return NuAToI(buf);
+    }
+  } else {
+    return 0;
+  }
+}
+
+typedef void nufpcomfn(NUFPAR *parser);
+
+// NuStrCpy (nucore/nupad_gen.cpp), which the original inlines here.
+static __forceinline i32 NuStrCpyInline(char *dst, const char *src) {
+  char *dst_start = dst;
+
+  if (src != 0) {
+    while (*src != '\0') {
+      *dst = *src;
+      dst++;
+      src++;
+    }
+  }
+
+  *dst = '\0';
+  return dst - dst_start;
+}
+
+// GLOBAL: LEGOBATMAN 0x00b038c0
+extern nufpcomfn *fnInterpreterError;
+
+// FUNCTION: LEGOBATMAN 0x006dd2d0
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser) {
+  char buffer[64];
+  i32 index;
+  NUFPCOMJMP *commands;
+
+  if (parser->is_utf16 != 0) {
+    NuUnicodeToAscii(buffer, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    NuStrCpyInline(buffer, parser->word_buf);
+  }
+  if (buffer[0] == '\0') {
+    return 0;
+  }
+  if (buffer[0] == ';') {
+    return 0;
+  }
+
+  if (parser->command_pos >= 0) {
+    commands = (NUFPCOMJMP *)parser->jump_ctx[parser->command_pos];
+    for (index = 0; commands[index].fn_name != 0; index++) {
+      if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+        commands[index].fn(parser);
+        return 1;
+      }
+    }
+    if (parser->jump_ctx2[parser->command_pos] != 0) {
+      commands = (NUFPCOMJMP *)parser->jump_ctx2[parser->command_pos];
+      for (index = 0; commands[index].fn_name != 0; index++) {
+        if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+          commands[index].fn(parser);
+          return 1;
+        }
+      }
+    }
+  }
+
+  if (fnInterpreterError != 0) {
+    fnInterpreterError(parser);
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x006dd430
+i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx) {
+  char buffer[64];
+  i32 index;
+  NUFPCOMJUMP *commands;
+
+  if (parser->is_utf16 != 0) {
+    NuUnicodeToAscii(buffer, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    NuStrCpyInline(buffer, parser->word_buf);
+  }
+  if (buffer[0] == '\0') {
+    return 0;
+  }
+  if (buffer[0] == ';') {
+    return 0;
+  }
+
+  if (parser->command_pos >= 0) {
+    commands = parser->jump_ctx[parser->command_pos];
+    for (index = 0; commands[index].fn_name != 0; index++) {
+      if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+        commands[index].fn(parser, ctx);
+        return 1;
+      }
+    }
+    if (parser->jump_ctx2[parser->command_pos] != 0) {
+      commands = parser->jump_ctx2[parser->command_pos];
+      for (index = 0; commands[index].fn_name != 0; index++) {
+        if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+          commands[index].fn(parser, ctx);
+          return 1;
+        }
+      }
+    }
+  }
+
+  if (fnInterpreterError != 0) {
+    fnInterpreterError(parser);
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x006dfc60
+extern "C" NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize) {
+  if (bufferSize != 0 && buffer != 0) {
+    NUFILE file_handle = NuMemFileOpen(buffer, bufferSize, 0);
+    if (file_handle != 0) {
+      NUFPAR *parser = NuFParOpen(file_handle);
+      if (parser != 0) {
+        NuStrCpy(parser->file_name, name);
+        return parser;
+      }
+
+      NuFileClose(file_handle);
+    }
+  }
+
+  return 0;
+}

@@ -7,7 +7,6 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "unk_0060ce80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0060d0d0

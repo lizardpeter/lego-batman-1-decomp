@@ -108,7 +108,7 @@ extern NUFPAR *fpars;
 // GLOBAL: LEGOBATMAN 0x00b038bc
 extern char *fparbuffers;
 
-// annotated in nufpar_unk.cpp (0x00b038c0)
+// annotated in nupad_gen.cpp (0x00b038c0)
 nufpcomfn *fnInterpreterError;
 
 // FUNCTION: LEGOBATMAN 0x006d3fe0

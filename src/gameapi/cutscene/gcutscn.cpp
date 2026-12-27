@@ -23,7 +23,6 @@
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
-#include "../../nu2api/nufile/nufpar_unk_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/nuportal_unk_api.h"
 #include "../gamemenuall_api.h"

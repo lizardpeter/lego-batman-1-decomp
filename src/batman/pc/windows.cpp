@@ -497,7 +497,6 @@ extern "C" i32 PcPlatformPolicy(u8 report_error) {
 #include "../../nu2api/nu3d/nu3d_includes_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
-#include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nuvp_unk_api.h"
 #include "../nuwin32_unk_vars.h"
 #include "../pcsettings.h"

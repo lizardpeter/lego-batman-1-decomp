@@ -13,7 +13,6 @@
 #include "gameliball.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gamestatus_lsw_unk_api.h"
 #include "screen_unk_api.h"

@@ -16,7 +16,6 @@
 #include "../batman/pc/d3dCore.h"
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
 #include "carrying_unk_api.h"
