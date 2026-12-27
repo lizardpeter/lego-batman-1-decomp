@@ -5345,7 +5345,7 @@ void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ead80
-u8 *Unk_006ead80(void) { return g_unk029f44d0.f_0; }
+u8 *Unk_006ead80(void) { return g_unk029f4018.f_4b8.f_0; }
 
 // GLOBAL: LEGOBATMAN 0x029ee87c
 int g_unk029ee87c;
@@ -8931,7 +8931,6 @@ void NuMtlSetShaderDesc(NUMTL *mtl, NUMTLSHADER *src) {
   mtl->diffuse_b = (f32)(b / k);
 }
 
-extern Unk_029f4018_s g_unk029f4018;
 
 // FUNCTION: LEGOBATMAN 0x006efac0
 void NuMtlAnimateShaderMtlTextures(f32 frame_time) {
@@ -10267,15 +10266,9 @@ void FUN_006eb8c0(void);
 void FUN_00732a40(int a, int b);
 void FUN_00733f50(void);
 void FUN_007216d0(void);
-// GLOBAL: LEGOBATMAN 0x029f44c0
-extern int g_unk029f44c0;
 struct nudisplaysortnode_s;
-// GLOBAL: LEGOBATMAN 0x029f452c
-extern nudisplaysortnode_s *g_unk029f452c;
 // GLOBAL: LEGOBATMAN 0x029f45f8
 extern u8 *g_unk029f45f8;
-// GLOBAL: LEGOBATMAN 0x029f4514
-static char g_unk029f4514[20];
 // GLOBAL: LEGOBATMAN 0x029f45f4
 extern int g_unk029f45f4;
 
@@ -10287,13 +10280,13 @@ struct Unk006f16d0Cursor {
 void FUN_006f1440(int a, int b) {
   FUN_006eb8c0();
   g_unk029f4018.PCDisplaySceneList = 0;
-  g_unk029f44c0 = 0;
-  (*(i32 *)&g_unk029f452c) = 0;
+  g_unk029f4018.default_sort_flags = 0;
+  (*(i32 *)&g_unk029f4018.sort_list) = 0;
   (*(i32 *)&g_unk029f45f8) = 0;
-  (*(void **)&g_unk029f44d0.f_10) = g_unk029f4514;
+  (*(void **)&g_unk029f4018.f_4b8.f_10) = g_unk029f4018.f_4fc;
   FUN_00732a40(a, b);
-  g_unk029f441c.f_74 |= 0x10;
-  g_unk029f441c.f_7c = 0;
+  g_unk029f4018.f_404.f_74 |= 0x10;
+  g_unk029f4018.f_404.f_7c = 0;
   (*(Unk006f16d0Cursor **)&NuDisplayListStreamCursor) =
       (Unk006f16d0Cursor *)g_unk00b05ffc;
   g_unk029ee87c = g_unk029dcac4;
@@ -13266,7 +13259,7 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
                               [list->material_id / 8] |=
         (u8)(1 << (list->material_id % 8));
   } else {
-    list = &(*(PartList_s *)&g_unk029f44d0);
+    list = &(*(PartList_s *)&g_unk029f4018.f_4b8);
     FUN_0071ff40((DLCtx71ff40 *)list, (DLMtl71ff40 *)material);
   }
   render_state.global_id++;

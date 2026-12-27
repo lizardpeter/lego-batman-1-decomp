@@ -5,6 +5,7 @@
 #include "nu3d_includes_api.h"
 #include "nu3d_pc_includes_api.h"
 #include <string.h>
+#include "nu3d_includes_vars.h"
 
 // The original compiled these files together in nu3d_includes.cpp. Each
 // needs to see the allocator to get its register convention (count in ecx,
@@ -12,10 +13,6 @@
 // including this header declares the pool and its size first, together
 // with the local diagnostic hook NuErrorUnk006fceb0.
 extern i32 g_unk029f45f4;
-// GLOBAL: LEGOBATMAN 0x029f44ac
-extern i32 g_unk029f44ac;
-// GLOBAL: LEGOBATMAN 0x029f44b0
-extern NUMTL **g_unk029f44b0;
 
 static inline void NuMtlUpdateInline(NUMTL *mtl) {
   NuMtlUpdatePS(mtl);
@@ -52,10 +49,10 @@ static __declspec(noinline) NUMTL *FUN_00727b60(i32 is_3d, i32 count,
     mtl->flag_04 = 1;
     if (is_3d != 0) {
       NuThreadCriticalSectionBegin(g_unk029f45f4);
-      if (g_unk029f44ac == 0x80) {
+      if (g_unk029f4018.new_material_count == 0x80) {
         NuErrorUnk006fceb0("");
       } else {
-        g_unk029f44b0[g_unk029f44ac++] = mtl;
+        g_unk029f4018.new_materials[g_unk029f4018.new_material_count++] = mtl;
         NuThreadCriticalSectionEnd(g_unk029f45f4);
       }
     } else {
