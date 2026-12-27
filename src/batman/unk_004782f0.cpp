@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/cheat_types.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
 #include "../gameapi/unk_00648950_vars.h"
@@ -1497,14 +1498,6 @@ struct Unk47c860World {
   Unk47c860Panel *panels; // 0x2b04
 };
 struct nuhspecial_s;
-struct Unk47be50Text {
-  u32 pad0;
-  i16 *id; // 0x04
-};
-struct CHEATENTRY_s {
-  Unk47be50Text *text; // 0x00
-  u8 pad04[0x18];
-};
 struct CHEATSYSTEM_s {
   CHEATENTRY_s *cheats;
 };
@@ -1623,7 +1616,7 @@ void FUN_0047be50(Unk47e300State *stage, Unk47be50Packet *packet, i32 current) {
     break;
   }
   FUN_0064c5d0(
-      ((void **)TTab)[*CheatSystem->cheats[packet->area->cheat].text->id],
+      ((void **)TTab)[*CheatSystem->cheats[packet->area->cheat].cheat->text],
       cheat_angle, 0.0f, cheat_scale * g_unk00966b50, cheat_scale,
       ((u32)(cheat_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad1a08 << 16) |
           ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58,

@@ -26,6 +26,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "menu_unk_api.h"
+#include "menu_unk_types.h"
 #include "menu_unk_vars.h"
 #include "saveload_unk_vars.h"
 
@@ -2122,22 +2123,86 @@ static i32 lastslot = 0;
 
 #include "../nu2api/numath/nutrig_unk.h"
 
-struct MenuInfoView {
-  u32 pad0[2];
-  void (*draw_fn)(MENU *menu);
-  u32 pad0c[2];
-  i16 memory_x;
-  i16 memory_y;
-  u8 pad18;
-  i8 confirm_prompt;
-  i8 cancel_prompt;
-  u8 pad1b;
-};
-
 extern char MenuHeader[];
-struct MENUFNINFO_s;
+void MenuEnterSave(MENU *menu);
+void MenuDrawSave(MENU *menu);
+void Unk_006c0660(MENU *menu);
+void Unk_006c05c0(void);
+void Unk_006c0640(void);
+extern "C" void MenuUpdateDoNotRemoveCard(MENU *menu);
+void Unk_006c03f0(void);
+void Unk_006c73c0(void);
+void MenuUpdateNotEnoughSpace(MENU *menu);
+void Unk_006c0400(void);
+void MenuDrawNoMemoryCard(MENU *menu);
+void MenuUpdateNoMemoryCard(MENU *menu);
+void MenuDrawNotEnoughSpace(MENU *menu);
+void Unk_006c07f0(void);
+void MenuDrawWarningCancel(MENU *menu);
+void Unk_006c0800(MENU *menu);
+void Unk_006c0650(void);
+void Unk_006c0830(MENU *menu);
+extern "C" void MenuDrawFormatting(MENU *menu);
+void MenuUpdateFormatting(MENU *menu);
+void MenuEnterSaveConfirm(MENU *menu);
+void MenuDrawSaveConfirm(MENU *menu);
+void MenuUpdateSaveConfirm(MENU *menu);
+void MenuDrawSaving(MENU *menu);
+void MenuUpdateSaving(MENU *menu);
+void Unk_006c0440(void);
+void MenuDrawWarningOk(MENU *menu);
+void FUN_006c0b70(MENU *menu);
+void MenuEnterAutoSaveCancel(MENU *menu);
+void MenuDrawAutoSaveCancel(MENU *menu);
+void FUN_006c0bc0(MENU *menu);
+void FUN_006c0480(MENU *menu);
+void MenuDrawLoad(MENU *menu);
+void FUN_006c0c20(MENU *menu);
+void Unk_006c05d0(void);
+void MenuDrawLoadConfirm(MENU *menu);
+void MenuUpdateLoadConfirm(MENU *menu);
+void MenuDrawLoading(MENU *menu);
+void MenuUpdateLoading(MENU *menu);
+void MenuDrawDeleting(MENU *menu);
+void MenuUpdateDeleting(MENU *menu);
+void Unk_006c0550(void);
+void MenuDrawSaveCancel(MENU *menu);
+void Unk_006c0df0(MENU *menu);
+void MenuDrawLoadCancel(MENU *menu);
+void Unk_006c0e40(MENU *menu);
+void MenuDrawFormatCancel(MENU *menu);
+void FUN_006c0e90(MENU *menu);
+void Unk_006c0560(void);
+void Unk_006c80b0(void);
+void FUN_006c0f40(MENU *menu);
+void Unk_006c05e0(void);
+void MenuDrawFileCorrupt(MENU *menu);
+void FUN_006c0850(MENU *menu);
+void Unk_006c0570(void);
+void Unk_006c05a0(void);
+void MenuDrawDeleteConfirm(MENU *menu);
+void MenuUpdateDeleteConfirm(MENU *menu);
+void Unk_006bf140(void);
+extern "C" void MenuPCVideoSettingsDraw(MENU *menu);
+void Unk_006bf150(void);
+void Unk_006bf1c0(void);
+extern "C" void MenuPCEffectsSettingsDraw(MENU *menu);
+void Unk_006bf1d0(void);
+void MenuEnterVideoConfirm(MENU *menu);
+extern "C" void MenuPCConfirmSettingsDraw(MENU *menu);
+void Unk_006bf210(void);
+void Unk_006bf220(i16 *menu);
+void FUN_006c8c60(MENU *menu);
+void Unk_006bf230(void);
+void Unk_006bf240(i16 *menu);
+void MenuDrawQuit(MENU *menu);
+void Unk_006bf250(void);
+void Unk_006bf260(void);
+void Unk_006bf270(void);
+void Unk_006bf280(void);
+void Unk_006bf290(void);
 // GLOBAL: LEGOBATMAN 0x0099e4e0
-extern MENUFNINFO_s MenuInfo[0x64];
+MENUFNINFO_s MenuInfo[0x64] = {{1000, MenuEnterSave, MenuDrawSave, Unk_006c0660, (MENUFN)Unk_006c05c0, -1, -1, 0, 1}, {1001, 0, (MENUFN)Unk_006c0640, MenuUpdateDoNotRemoveCard, 0, -1, -1}, {1002, (MENUFN)Unk_006c03f0, (MENUFN)Unk_006c73c0, MenuUpdateNotEnoughSpace, 0, -1, -1, 0, 1}, {1004, (MENUFN)Unk_006c0400, MenuDrawNoMemoryCard, MenuUpdateNoMemoryCard, 0, -1, -1, 0, 1}, {1003, 0, MenuDrawNotEnoughSpace, (MENUFN)Unk_006c07f0, 0, -1, -1, 0, 1}, {1005, 0, MenuDrawWarningCancel, Unk_006c0800, 0, -1, -1, 0, 1}, {1006, 0, (MENUFN)Unk_006c0650, Unk_006c0830, 0, -1, -1, 0, 1}, {1007, 0, MenuDrawFormatting, MenuUpdateFormatting, 0, -1, -1}, {1008, MenuEnterSaveConfirm, MenuDrawSaveConfirm, MenuUpdateSaveConfirm, 0, -1, -1, 0, 1, 1}, {1009, 0, MenuDrawSaving, MenuUpdateSaving, 0, -1, -1}, {1010, (MENUFN)Unk_006c0440, MenuDrawWarningOk, FUN_006c0b70, 0, -1, -1, 0, 1}, {1011, MenuEnterAutoSaveCancel, MenuDrawAutoSaveCancel, FUN_006c0bc0, 0, -1, -1, 0, 1}, {1012, FUN_006c0480, MenuDrawLoad, FUN_006c0c20, (MENUFN)Unk_006c05d0, -1, -1, 0, 1}, {1013, 0, MenuDrawLoadConfirm, MenuUpdateLoadConfirm, 0, -1, -1, 0, 1, 1}, {1014, 0, MenuDrawLoading, MenuUpdateLoading, 0, -1, -1}, {1015, 0, MenuDrawDeleting, MenuUpdateDeleting, 0, -1, -1}, {1016, (MENUFN)Unk_006c0550, MenuDrawSaveCancel, Unk_006c0df0, 0, -1, -1, 0, 1, 1}, {1017, 0, MenuDrawLoadCancel, Unk_006c0e40, 0, -1, -1, 0, 1, 1}, {1018, 0, MenuDrawFormatCancel, FUN_006c0e90, 0, -1, -1, 0, 1, 1}, {1019, (MENUFN)Unk_006c0560, (MENUFN)Unk_006c80b0, FUN_006c0f40, (MENUFN)Unk_006c05e0, -1, -1, 0, 1}, {1020, 0, MenuDrawFileCorrupt, FUN_006c0850, 0, -1, -1, 0, 1}, {1021, (MENUFN)Unk_006c0570, 0, 0, 0, -1, -1}, {1022, (MENUFN)Unk_006c05a0, 0, 0, 0, -1, -1}, {1023, 0, MenuDrawDeleteConfirm, MenuUpdateDeleteConfirm, 0, -1, -1, 0, 1, 1}, {1024, 0, 0, 0, 0, -1, -1}, {1025, (MENUFN)Unk_006bf140, MenuPCVideoSettingsDraw, Unk_006c42c0, (MENUFN)Unk_006bf150, -1, -1, 0, 1, 1}, {1026, (MENUFN)Unk_006bf1c0, MenuPCEffectsSettingsDraw, Unk_006c44b0, (MENUFN)Unk_006bf1d0, -1, -1, 0, 1, 1}, {1027, MenuEnterVideoConfirm, MenuPCConfirmSettingsDraw, Unk_006c4710, (MENUFN)Unk_006bf210, -1, -1}, {1028, (MENUFN)Unk_006bf220, FUN_006c8c60, MenuUpdateHiresNotice, (MENUFN)Unk_006bf230, -1, -1}, {1029, (MENUFN)Unk_006bf240, MenuDrawQuit, MenuUpdateQuit, (MENUFN)Unk_006bf250, -1, -1}, {1030, (MENUFN)Unk_006bf260, (MENUFN)Unk_006bf270, (MENUFN)Unk_006bf280, (MENUFN)Unk_006bf290, -1, -1}};
 // GLOBAL: LEGOBATMAN 0x00ad69d0
 extern MENU GameMenu[];
 // GLOBAL: LEGOBATMAN 0x0099e384
@@ -2181,16 +2246,16 @@ void DrawMenu(i32 paused) {
   if (predrawfn != 0) {
     predrawfn(menu);
   }
-  if (((MenuInfoView *)&MenuInfo)[menu->menu].draw_fn != 0) {
-    ((MenuInfoView *)&MenuInfo)[menu->menu].draw_fn(menu);
+  if (MenuInfo[menu->menu].draw != 0) {
+    MenuInfo[menu->menu].draw(menu);
   }
   if (headerdrawfn != 0) {
     headerdrawfn();
   }
   if (MenuAlpha >= g_menuPromptAlphaMin && g_enableButtonPrompts != 0) {
     DrawMenuButtonPrompts(
-        ((MenuInfoView *)&MenuInfo)[menu->menu].confirm_prompt,
-        ((MenuInfoView *)&MenuInfo)[menu->menu].cancel_prompt, 1, MENUNORMALR,
+        MenuInfo[menu->menu].confirm_prompt,
+        MenuInfo[menu->menu].cancel_prompt, 1, MENUNORMALR,
         MENUNORMALG, MENUNORMALB,
         (i32)(NuSinApprox((i32)((MenuAlpha - g_menuPromptAlphaMin) /
                                 (1.0f - g_menuPromptAlphaMin) * 16384.0)) *

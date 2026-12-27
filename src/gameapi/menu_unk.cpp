@@ -582,7 +582,6 @@ void MenuRegisterSoundFX(int a, int b, int c, int d) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006bf5c0
-// does not compile yet: C2039: 'memory_x' : is not a member of 'MENUFNINFO_s'
 
 // from saga-pc gameapi/gamemenuall.cpp
 extern "C" void MenuRememberCursor(MENU *menu) {
@@ -607,7 +606,6 @@ i32 MenuStopDraw;
 f32 MenuAlpha;
 // GLOBAL: LEGOBATMAN 0x00ad7338
 i32 CurrentMenuId;
-typedef void (*MENUEXITFN)(MENU *);
 
 // FUNCTION: LEGOBATMAN 0x006bf620
 extern "C" MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused) {
@@ -618,7 +616,7 @@ extern "C" MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused) {
   NudxInput_SetMenuInput(1);
   CurrentMenuId = menu_id;
   for (index = 0; index < MenusUsed; index++) {
-    if ((i32)MenuInfo[index].data[0] == menu_id) {
+    if (MenuInfo[index].id == menu_id) {
       selected = index;
       break;
     }
@@ -648,9 +646,9 @@ extern "C" MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused) {
     menu->previous_menu = (i8)previous_index;
     menu->menu = (i16)selected;
     MenuStopDraw = 1;
-    if ((i32)MenuInfo[menu->menu].data[0] != -1 &&
-        ((MENUEXITFN)MenuInfo[menu->menu].data[2]) != 0) {
-      ((MENUEXITFN)MenuInfo[menu->menu].data[2])(menu);
+    if (MenuInfo[menu->menu].id != -1 &&
+        MenuInfo[menu->menu].draw != 0) {
+      MenuInfo[menu->menu].draw(menu);
     }
     menu->last_row = (i16)((i16)menu->draw_item - 1);
     MenuStopDraw = 0;
@@ -660,8 +658,8 @@ extern "C" MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused) {
       menu->selected_row = 0;
     }
     menu->selected_column = 0;
-    if (((MENUEXITFN)MenuInfo[menu->menu].data[1]) != 0) {
-      ((MENUEXITFN)MenuInfo[menu->menu].data[1])(menu);
+    if (MenuInfo[menu->menu].enter != 0) {
+      MenuInfo[menu->menu].enter(menu);
     }
     if (MenuInfo[menu->menu].memory_x != -1) {
       menu->selected_column = MenuInfo[menu->menu].memory_x;
@@ -703,8 +701,8 @@ void BackupMenu(void) {
     MENU *menu = (MENU *)&GameMenu[level];
     MENU *view = menu;
     MENU *parent;
-    if (((MENUEXITFN)MenuInfo[menu->menu].data[4]) != NULL) {
-      ((MENUEXITFN)MenuInfo[menu->menu].data[4])(menu);
+    if (MenuInfo[menu->menu].exit != NULL) {
+      MenuInfo[menu->menu].exit(menu);
       level = GameMenuLevel;
     }
     MenuRememberCursor(menu);
@@ -721,8 +719,8 @@ void BackupMenu(void) {
     parent->state_b0 = 0;
     parent->state_c0 = 0;
     if (parent->menu != -1 &&
-        ((MENUEXITFN)MenuInfo[parent->menu].data[1]) != NULL) {
-      ((MENUEXITFN)MenuInfo[parent->menu].data[1])(parent);
+        MenuInfo[parent->menu].enter != NULL) {
+      MenuInfo[parent->menu].enter(parent);
       level = GameMenuLevel;
     }
     if (MenuSFX == -1) {
@@ -744,8 +742,8 @@ void BackupMenuNoFn(void) {
     MENU *menu = (MENU *)&GameMenu[level];
     MENU *view = menu;
     MENU *parent;
-    if (((MENUEXITFN)MenuInfo[menu->menu].data[4]) != NULL) {
-      ((MENUEXITFN)MenuInfo[menu->menu].data[4])(menu);
+    if (MenuInfo[menu->menu].exit != NULL) {
+      MenuInfo[menu->menu].exit(menu);
       level = GameMenuLevel;
     }
     MenuRememberCursor(menu);
@@ -814,7 +812,6 @@ i32 MenuSuppressLeftHeld;
 // GLOBAL: LEGOBATMAN 0x00ad7348
 i32 MenuSuppressRightHeld;
 
-typedef void (*MENUUPDATEFN)(MENU *menu);
 
 struct nuvec_s;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
@@ -1004,7 +1001,7 @@ i32 FUN_006bfaf0(u32 primary_held, u32 primary_pressed, u32 alternate_held,
     } else if (menu->selected_row > last_row) {
       menu->selected_row = last_row;
       row_clamped = 1;
-    } else if (*(u8 *)&MenuInfo[menu->menu].data2 != 0) {
+    } else if (MenuInfo[menu->menu].wrap != 0) {
       if (down_pressed != 0) {
         if (++menu->selected_row > last_row) {
           menu->selected_row = first_row;
@@ -1069,8 +1066,8 @@ i32 FUN_006bfaf0(u32 primary_held, u32 primary_pressed, u32 alternate_held,
   menu->menu_time += elapsed;
   menu->time_04 += elapsed;
 
-  if ((MENUUPDATEFN)MenuInfo[menu->menu].data[3] != 0) {
-    ((MENUUPDATEFN)MenuInfo[menu->menu].data[3])(menu);
+  if (MenuInfo[menu->menu].update != 0) {
+    MenuInfo[menu->menu].update(menu);
   }
   if (MenuSFX != -1 && menu->input_disabled == 0) {
     PlaySfxById(MenuSFX, 0);
@@ -1414,7 +1411,7 @@ void Unk_006c0830(MENU *menu) {
 void FUN_006c0850(MENU *menu) {
   if (menu->confirm_pressed != 0) {
     MenuSFX = g_unk0099e394;
-    i32 id = (i32)MenuInfo[GameMenu[GameMenuLevel - 1].menu].data[0];
+    i32 id = MenuInfo[GameMenu[GameMenuLevel - 1].menu].id;
     if (id == 0x3e8) {
       BackupMenuNoFn();
       NewMenuBatte(0x3f8, 1, -1);
@@ -1697,12 +1694,11 @@ void FUN_006c0e90(MENU *menu) {
   if (menu->confirm_pressed != 0) {
     if (menu->selected_row == 0) {
       MenuSFX = g_unk0099e394;
-      if ((i32)MenuInfo[((MENU *)&GameMenu[GameMenuLevel - 1])->menu].data[0] ==
+      if (MenuInfo[((MENU *)&GameMenu[GameMenuLevel - 1])->menu].id ==
           0x3e8) {
         BackupMenuNoFn();
         NewMenuBatte(0x3f8, 1, -1);
-      } else if ((i32)MenuInfo[((MENU *)&GameMenu[GameMenuLevel - 1])->menu]
-                     .data[0] == 0x3f4) {
+      } else if (MenuInfo[((MENU *)&GameMenu[GameMenuLevel - 1])->menu].id == 0x3f4) {
         BackupMenuNoFn();
         NewMenuBatte(0x3f9, 1, -1);
       } else {
@@ -1914,7 +1910,7 @@ i32 Unk_006c1100(void) { return MenuValidated != 0 ? g_unk00ad72f4 : 0; }
 // name is a pairing hint (saga-pc-guess): verify
 // FUNCTION: LEGOBATMAN 0x006c1110
 i32 Menu_CurrentId(void) {
-  return MenuInfo[((MenuIdxA *)&g_unk00ad69e4)[GameMenuLevel].menu].data[0];
+  return MenuInfo[((MenuIdxA *)&g_unk00ad69e4)[GameMenuLevel].menu].id;
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7478

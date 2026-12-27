@@ -4,6 +4,7 @@
 #include "../gameapi/apiobject_load.h"
 #include "../gameapi/characters_unk_types.h"
 #include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/cheat_types.h"
 #include "../gameapi/cutscene/cutscene_types.h"
 #include "../gameapi/cutscene/gcutscn_vars.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
@@ -1899,7 +1900,6 @@ struct TEXTENTRY;
 struct LEVELOBJECT;
 struct LEVELSPLINE;
 typedef struct CHARACTERDATA_s CHARACTERDATA;
-struct CHEATENTRY_s;
 struct AREAX;
 struct EpisodeRec;
 struct ACTIONINFO_s;
@@ -2897,7 +2897,7 @@ extern i16 g_9363b0[2];
 // GLOBAL: LEGOBATMAN 0x00937394
 CHARVARIANT_s g_unk00937394[14] = {{"weirdo"}, {"stormtrooper"}, {"fett"}, {"battledroid"}, {"clone"}, {"tie"}, {"luke"}, {"critter"}, {"henchman"}, {"police"}, {"civvy"}, {"joker"}, {"catwoman"}, {"wreckingball"}};
 // GLOBAL: LEGOBATMAN 0x00937dc8
-extern char g_unk00937dc8[];
+CHEATENTRY_s g_unk00937dc8[37] = {{(CHEAT_s *)((char *)&Cheat + 0x350), 0, "------", -1}, {(CHEAT_s *)((char *)&Cheat + 0x60), 10000, "YK4TPH", -1, "shopextra01"}, {(CHEAT_s *)((char *)&Cheat + 0x70), 20000, "RAFTU8", -1, "shopextra02"}, {(CHEAT_s *)((char *)&Cheat + 0x90), 30000, "KLKL4G", -1, "shopextra03"}, {(CHEAT_s *)((char *)&Cheat + 0x20), 40000, "GEC3MD", -1, "shopextra04"}, {(CHEAT_s *)&Cheat, 50000, "EWAW7W", -1, "shopextra05"}, {(CHEAT_s *)((char *)&Cheat + 0x210), 1000000, "N4NR3E", -1, "brickextra01"}, {(CHEAT_s *)((char *)&Cheat + 0x240), 2000000, "CX9MAT", -1, "brickextra02"}, {(CHEAT_s *)((char *)&Cheat + 0x270), 3000000, "MLVNF2", -1, "brickextra03"}, {(CHEAT_s *)((char *)&Cheat + 0x2a0), 4000000, "WCCDB9", -1, "brickextra04"}, {(CHEAT_s *)((char *)&Cheat + 0x2d0), 0x4c4b40, "18HW07", -1, "brickextra05"}, {(CHEAT_s *)((char *)&Cheat + 0x100), 100000, "LK2DY4", -1, "brickextra07"}, {(CHEAT_s *)((char *)&Cheat + 0x120), 200000, "DY13BD", -1, "brickextra08"}, {(CHEAT_s *)((char *)&Cheat + 0x260), 300000, "ZXGH9J", -1, "brickextra09"}, {(CHEAT_s *)((char *)&Cheat + 0xd0), 400000, "MMN786", -1, "brickextra10"}, {(CHEAT_s *)((char *)&Cheat + 0x340), 500000, "9LRGNB", -1, "brickextra10"}, {(CHEAT_s *)((char *)&Cheat + 0x230), 100000, "GHJ2DY", -1, "brickextra06"}, {(CHEAT_s *)((char *)&Cheat + 0x320), 200000, "JXUDY6", -1, "brickextra11"}, {(CHEAT_s *)((char *)&Cheat + 0x250), 300000, "HJH7HJ", -1, "brickextra13"}, {(CHEAT_s *)((char *)&Cheat + 0x330), 400000, "ML3KHP", -1, "brickextra14"}, {(CHEAT_s *)((char *)&Cheat + 0x200), 500000, "WYD5CP", -1, "brickextra15"}, {(CHEAT_s *)((char *)&Cheat + 0x430), 10000, "RM4PR8", -1, "suitupgrade01", 0x9cc950}, {(CHEAT_s *)((char *)&Cheat + 0x410), 20000, "JRBDCB", -1, "suitupgrade02", 0x9cc950}, {(CHEAT_s *)((char *)&Cheat + 0x3f0), 30000, "XWP645", -1, "suitupgrade03", 0x9cc950}, {(CHEAT_s *)((char *)&Cheat + 0x440), 40000, "D8NYWH", -1, "suitupgrade04", 0x9cc9b0}, {(CHEAT_s *)((char *)&Cheat + 0x3a0), 50000, "BBD7BY", -1, "suitupgrade05", 0x9cc9b4}, {(CHEAT_s *)((char *)&Cheat + 0x390), 10000, "TNTN6B", -1, "suitupgrade06", 0x9cc9b8}, {(CHEAT_s *)((char *)&Cheat + 0x460), 20000, "N8JZEK", -1, "suitupgrade07", 0x9cc9b8}, {(CHEAT_s *)((char *)&Cheat + 0x360), 30000, "THTL4X", -1, "suitupgrade08", 0x9cc9bc}, {(CHEAT_s *)((char *)&Cheat + 0x370), 40000, "TL3EKT", -1, "suitupgrade09", 0x9cc9bc}, {(CHEAT_s *)((char *)&Cheat + 0x380), 50000, "XFP4E2", -1, "suitupgrade10", 0x9cc9bc}, {(CHEAT_s *)((char *)&Cheat + 0x450), 10000, "XPN4NG", -1, "suitupgrade11", 0x9cc9c4}, {(CHEAT_s *)((char *)&Cheat + 0x3d0), 20000, "TQ09K3", -1, "suitupgrade12", 0x9cc9c8}, {(CHEAT_s *)((char *)&Cheat + 0x3b0), 30000, "ZOLM6N", -1, "suitupgrade13", 0x9cc9cc}, {(CHEAT_s *)((char *)&Cheat + 0x3c0), 40000, "EVG26J", -1, "suitupgrade14", 0x9cc9d0}, {(CHEAT_s *)((char *)&Cheat + 0x420), 50000, "KHJ544", -1, "suitupgrade15", 0x9cc9d0}};
 struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA_s *ADataList;
@@ -3008,7 +3008,7 @@ void Unk_004f7d80(i32 show_legal) {
   g_9363b0[1] = g_unk009363c0;
   SetPlayerIDs(g_9363b0[0], g_9363b0[1]);
   CharVariants_Init(g_unk00937394, 0xe);
-  CheatSys_Init((CHEATENTRY_s *)g_unk00937dc8);
+  CheatSys_Init(g_unk00937dc8);
   LDataList = Levels_ConfigureList("levels\\levels.txt", THINGS_BUF, THINGS_END,
                                    0x16d, &LEVELCOUNT, FUN_004ab800);
   FixUpLevels();

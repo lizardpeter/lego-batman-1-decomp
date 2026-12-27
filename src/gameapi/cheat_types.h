@@ -7,3 +7,15 @@ typedef struct CHEAT_s {
   i16 *text;              // 0x04, the id of its name on screen
   unsigned __int64 flags; // 0x08
 } CHEAT_s;
+
+typedef struct CHEATENTRY_s {
+  CHEAT_s *cheat;    // 0x00
+  i32 cost;          // 0x04
+  char code[7];      // 0x08
+  i8 b0f;            // 0x0f
+  char *pickup_name; // 0x10
+  i32 f_14;
+  u8 enabled; // 0x18
+  i8 b19;     // 0x19
+  u8 pad1a[2];
+} CHEATENTRY_s;

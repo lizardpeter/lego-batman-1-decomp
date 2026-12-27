@@ -1,6 +1,7 @@
 // batman/unk_004395a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/cheat_types.h"
 #include "../gameapi/customiser.h"
 #include "unk_004395a0_api.h"
 
@@ -487,12 +488,8 @@ typedef struct DETONATORTYPE_s {
   char name[0x10]; // 0x2c
   void *callback;  // 0x3c
 } DETONATORTYPE;
-struct CHEATENTRY {
-  CHEAT_s *cheat;
-  u8 pad04[0x1c - 4];
-};
 struct CHEATSYSTEM_s {
-  CHEATENTRY *entries;
+  CHEATENTRY_s *entries;
   i32 count;
 };
 struct SHARDSYS_s;

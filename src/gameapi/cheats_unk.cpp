@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "cheats_unk_vars.h"
+#include "cheat_types.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "menu_unk.h"
@@ -24,16 +25,6 @@
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005ce710
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
-
-typedef struct CHEATENTRY_s {
-  CHEAT_s *cheat; // 0x00
-  u8 pad4[0xf - 4];
-  i8 b0f; // 0x0f
-  u8 pad10[0x18 - 0x10];
-  u8 enabled; // 0x18
-  i8 b19;     // 0x19
-  u8 pad1a[2];
-} CHEATENTRY_s;
 
 typedef struct CHEATSYSTEM_s {
   CHEATENTRY_s *cheats; // 0x00

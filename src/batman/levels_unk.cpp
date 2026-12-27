@@ -8,6 +8,7 @@ struct AIPATH_s;
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gizmoblowup_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
+#include "../gameapi/menu_unk_types.h"
 #include "../gameapi/terrain_unk_vars.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_00584780_vars.h"
@@ -5247,16 +5248,10 @@ struct Unk00ad69e4 {
   u32 pad4[(0xe0 - 4) / 4];
 };
 
-struct Unk0099e4e0 {
-  i32 id;
-  u32 pad4[(0x1c - 4) / 4];
-};
-
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ad69e4
 extern Unk00ad69e4 g_unk00ad69e4[];
-struct MENUFNINFO_s;
 // GLOBAL: LEGOBATMAN 0x0099e4e0
 extern MENUFNINFO_s MenuInfo[0x64];
 
@@ -5266,7 +5261,7 @@ i32 GetMenuID() {
   if (menu == -1) {
     return -1;
   }
-  return ((Unk0099e4e0 *)&MenuInfo)[menu].id;
+  return MenuInfo[menu].id;
 }
 
 // FUNCTION: LEGOBATMAN 0x0060cf10
@@ -5280,7 +5275,7 @@ i32 GetParentMenuID() {
   if (menu == -1) {
     return -1;
   }
-  return ((Unk0099e4e0 *)&MenuInfo)[g_unk00ad69e4[i].menu].id;
+  return MenuInfo[g_unk00ad69e4[i].menu].id;
 }
 
 struct PlayerView_0060cfb0 {
@@ -5316,7 +5311,7 @@ i32 MenuHasParentWithId(i32 id) {
     Unk00ad69e4 *p = &g_unk00ad69e4[i];
     do {
       i16 menu = p->menu;
-      if (menu >= 0 && ((Unk0099e4e0 *)&MenuInfo)[menu].id == id) {
+      if (menu >= 0 && MenuInfo[menu].id == id) {
         return 1;
       }
       i--;

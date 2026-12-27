@@ -5,6 +5,7 @@
 
 #include "../gameapi/cutscene_unk_vars.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
+#include "../gameapi/menu_unk_types.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrain_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -227,10 +228,6 @@ struct Menu004aee90 {
   u16 pad2;
   u32 pad4[(0xe0 - 4) / 4];
 };
-struct MenuInfo004aee90 {
-  i32 id;
-  u32 pad4[(0x1c - 4) / 4];
-};
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/numath/numtx.h"
 struct NuCam004aee90 {
@@ -312,7 +309,6 @@ struct NuMusic {
 };
 
 struct GIZAIMESSAGESYS_s;
-struct MENUFNINFO_s;
 struct LANGUAGEDATA_s;
 struct AREADATA_s;
 struct Unk663300Pool;
@@ -387,7 +383,6 @@ extern i32 GameMenuLevel;
 struct Unk00ad69e4;
 // GLOBAL: LEGOBATMAN 0x00ad69e4
 extern Unk00ad69e4 g_unk00ad69e4[];
-struct MENUFNINFO_s;
 // GLOBAL: LEGOBATMAN 0x0099e4e0
 extern MENUFNINFO_s MenuInfo[0x64];
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -688,10 +683,10 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     if (CUTSTOPGAME == 0 && MiniCutCam == 0 && g_unk00acb788 == 0) {
       if (((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu != -1) {
         if (MenuAutosaveBusyCheck() == 0 &&
-            ((MenuInfo004aee90 *)&MenuInfo)
+            MenuInfo
                     [((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu]
                         .id != 1 &&
-            ((MenuInfo004aee90 *)&MenuInfo)
+            MenuInfo
                     [((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu]
                         .id != 4) {
           NewMenuBatte(0x3f3, 0, -1);
