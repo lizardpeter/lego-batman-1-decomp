@@ -5150,10 +5150,6 @@ extern i32 ResetBits;
 i32 GetMaxHitPoints(GameObject_s *object);
 void SetHitPoints(GameObject_s *object, i32 hp);
 
-// NuSinApprox itself. Called by that name, VC8 sees that it leaves edx alone
-// and keeps the angle there; the original loads it again.
-f32 FUN_0041d1e0(i32 angle);
-
 // FUNCTION: LEGOBATMAN 0x00427660
 void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
                  i32 snap_to_surface) {
@@ -5268,8 +5264,8 @@ void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
     }
     if (OF(f32, object, 0x1254) > 0.0f) {
       OF(f32, object, 0x68) =
-          FUN_0041d1e0(OF(u16, object, 0x58)) * OF(f32, object, 0x1254);
-      OF(f32, object, 0x70) = FUN_0041d1e0(OF(u16, object, 0x58) + 0x4000) *
+          NuSinApprox(OF(u16, object, 0x58)) * OF(f32, object, 0x1254);
+      OF(f32, object, 0x70) = NuSinApprox(OF(u16, object, 0x58) + 0x4000) *
                               OF(f32, object, 0x1254);
     }
   } else {
