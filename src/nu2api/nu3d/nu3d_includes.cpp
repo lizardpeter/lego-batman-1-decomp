@@ -5211,12 +5211,14 @@ struct __declspec(align(16)) VuVec {
     OccluderVecSub(difference.xyz, xyz, o.xyz);
     return difference;
   }
+  VuVec &operator=(const VuVec &v) {
+    x = v.x;
+    y = v.y;
+    z = v.z;
+    return *this;
+  }
   VuVec operator+(const VuVec &o) const {
-    VuVec result;
-    result.x = x + o.x;
-    result.y = y + o.y;
-    result.z = z + o.z;
-    return result;
+    return VuVec(x + o.x, y + o.y, z + o.z);
   }
   VuVec operator*(f32 s) const { return VuVec(x * s, y * s, z * s); }
   VuVec operator-() const {
@@ -8447,7 +8449,7 @@ extern "C" i32 NuMovieGrabFrame(void) {
       NuMovieGrabGetFrame(&g_unk029f1940);
       NuFileGetAppDirectory(app_dir);
       sprintf(path, "%s_%05d.tga", g_unk009a2360,
-              g_unk029e3ad0 + g_unk029f3ea4);
+              g_unk029f3ea4 + g_unk029e3ad0);
       file = NuFileOpen(path, 1);
       if (file == 0)
         return 0;
