@@ -11,7 +11,6 @@
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numath_includes_api.h"
-#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "characters_unk_vars.h"
 #include "gamepads_unk_api.h"
@@ -19,13 +18,12 @@
 #include "playeritems_unk_api.h"
 #include "techno_unk_api.h"
 #include "terrain_unk_api.h"
+#include "gameliball_api.h"
 #include "terrsurface.h"
 #include "unk_00584780_api.h"
-#include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
 #include "unk_005cf5c0_vars.h"
 #include "unk_00603a30_api.h"
-#include "unk_006334f0_api.h"
 #include "utilities_unk_api.h"
 #include "gameapi_types.h"
 
@@ -49,6 +47,7 @@ i32 Grabber_IsActiveGrabber(GameObject_s *object) {
 }
 
 #include "../batman/leveldata_unk.h"
+#include "unk_006334f0_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/nustring.h"
@@ -373,6 +372,7 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 // following declarations are already visible.
 #include "ai/aisys/AIBugPit_api.h"
 #include "gamelib/terrain_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0066e490_api.h"
 
 struct GRVVicModel {
