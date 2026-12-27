@@ -4,6 +4,7 @@
 
 #include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/arcade_unk_vars.h"
+#include "../gameapi/area_unk.h"
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/cutscene_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
@@ -80,6 +81,7 @@
 #include "unk_004fbc90_api.h"
 #include "unk_0051e910_api.h"
 #include "unk_005be5b0_api.h"
+#include "move_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ab086c
 i32 g_unk00ab086c;
@@ -2246,9 +2248,267 @@ void Credits_Update_Game(void) {
       SeekLinearF((*(f32 *)&LevTime), g_unk_00aca844, FRAMETIME * 2.0f);
 }
 
-struct LEVELFIXUP;
 void Levels_FixUp(LEVELFIXUP *fixup);
-extern LEVELFIXUP LevelFixupTable[];
+extern i32 g_unk009ca7bc;
+extern i32 g_unk009ca7c0;
+void Factory_A_Update(WORLDINFO_s *world);
+extern i32 g_unk009ca7dc;
+void Unk_00503940(WORLDINFO_s *world);
+void Unk_00506ae0(void);
+void Unk_00503960(void);
+void StreetsChase_C_Reset(WORLDINFO_s *world);
+void FUN_00506af0(void);
+void Unk_00503a30(void);
+void StreetsChase_D_Reset(WORLDINFO_s *world);
+void FUN_00506c50(void);
+void Unk_00503ac0(void);
+extern LEVELDATA_s *g_unk009ca7c4;
+void BotanicGardens_B_Reset(WORLDINFO_s *wi);
+void FUN_00504160(WORLDINFO_s *wi);
+void FUN_005042e0(WORLDINFO_s *wi);
+extern LEVELDATA_s *g_unk009ca7cc;
+void FUN_00504300(void);
+void BotanicGardens_D_Update(WORLDINFO_s *world);
+void FortBloxHero_B_Init(WORLDINFO_s *wi);
+void FortBloxHero_B_Reset(WORLDINFO_s *wi);
+void FortBloxHero_B_Update(WORLDINFO_s *world);
+void Unk_00502e70(void);
+void FortBloxHero_C_Reset(WORLDINFO_s *world);
+void FortBloxHero_C_Update(WORLDINFO_s *world);
+extern void *g_unk009ca7f0;
+void RoofTops_B_Reset(WORLDINFO_s *world);
+void RoofTops_B_Update(WORLDINFO_s *);
+extern void *g_unk009ca7f4;
+extern char *g_unk009ca7f8;
+void Unk_005073b0(void);
+void TheHarbourC_Reset(WORLDINFO_s *world);
+void FUN_0050bcc0(void);
+void FUN_00507330(void);
+struct Unk5073f0Sfx;
+extern Unk5073f0Sfx *g_unk009ca804;
+extern Unk5073f0Sfx *g_unk009ca808;
+extern i32 g_unk009ca814;
+struct GravityLevel;
+extern GravityLevel *g_unk009ca810;
+void Zoo_D_Init(WORLDINFO_s *wi);
+void Zoo_D_Reset(WORLDINFO_s *world);
+void FUN_00508e60(WORLDINFO_s *world);
+extern GravityLevel *g_unk009ca80c;
+void Spinner2_Init(WORLDINFO_s *wi);
+void FUN_0050a8c0(void);
+void FUN_0050a920(void);
+extern void *g_unk009ca854;
+void ChemicalWorks_A_Reset(WORLDINFO_s *world_);
+void ChemicalWorks_A_Update(WORLDINFO_s *world_);
+void FUN_0050dca0(i32 unused);
+void Unk_0050dcc0(void);
+void ChemicalWorks_C_Reset(WORLDINFO_s *world);
+void ChemicalWorks_C_Update(WORLDINFO_s *world);
+void Fairground_C_Reset(WORLDINFO_s *wi);
+void Fairground_C_AlwaysUpdate(WORLDINFO_s *world);
+extern LEVELDATA_s *g_unk009ca84c;
+extern GravityLevel *g_unk009ca85c;
+void Unk_0050e990(void);
+void RooftopFlight_A_Reset(WORLDINFO_s *world_);
+void RooftopFlight_A_Update(WORLDINFO_s *world);
+extern GravityLevel *g_unk009ca860;
+void Unk_0050f170(void);
+void RooftopFlight_B_Reset(WORLDINFO_s *world_);
+void RooftopFlight_B_Update(WORLDINFO_s *world);
+extern GravityLevel *g_unk009ca864;
+void Unk_0050f970(void);
+void RooftopFlight_C_Reset(WORLDINFO_s *world_);
+void RooftopFlight_C_Update(WORLDINFO_s *world);
+extern void *g_unk009ca874;
+void SlumsB_Init(WORLDINFO_s *world_);
+void SlumsB_Reset(WORLDINFO_s *world_);
+void FUN_0050cc30(WORLDINFO_s *world_);
+void FUN_0050d330(void);
+extern GravityLevel *g_unk009ca878;
+void SlumsD_Update(WORLDINFO_s *world_);
+void Cathedral_A_Reset(WORLDINFO_s *world);
+void Cathedral_A_Draw(WORLDINFO_s *world);
+void Unk_00501b70(void);
+struct Unk4208f0Level;
+extern Unk4208f0Level *g_unk009ca870;
+void Cathedral_C_Reset(WORLDINFO_s *world);
+extern i32 g_unk009ca894;
+void BotanicVillain_B_Reset(WORLDINFO_s *wi);
+void BotanicVillain_B_Update(WORLDINFO_s *world);
+void FUN_005056d0(void);
+void WayneVillainD_Reset(WORLDINFO_s *wi);
+void FUN_00503d50(void);
+extern void *g_unk009ca8a0;
+void WayneVillainE_Update(WORLDINFO_s *world);
+extern char *g_unk009ca88c;
+void FortBloxVillain_A_Reset(WORLDINFO_s *world);
+void FUN_00505100(void);
+extern void *g_unk009ca890;
+void EvilDocks_C_Reset(WORLDINFO_s *world);
+void EvilDocks_C_AlwaysUpdate(WORLDINFO_s *world);
+extern Unk5073f0Sfx *g_unk009ca830;
+extern Unk5073f0Sfx *g_unk009ca834;
+void FUN_00509160(void);
+void RoofBottoms_A_Reset(WORLDINFO_s *world);
+void RoofBottoms_A_Update(WORLDINFO_s *world);
+void Unk_DestroyLight_00509140(void *);
+extern char *g_unk009ca828;
+void DeathStarBattleDReset(WORLDINFO_s *);
+void RoofBottoms_B_Reset(WORLDINFO_s *world);
+void FUN_0050a6a0(void);
+void EvilHarbourA_Reset(WORLDINFO_s *world);
+void EvilHarbourA_Update(WORLDINFO_s *world);
+void EvilHarbourA_End(WORLDINFO_s *world);
+extern char *g_unk009ca81c;
+void EvilHarbourB_Reset(WORLDINFO_s *world);
+void EvilHarbourB_Update(WORLDINFO_s *world);
+void EvilHarbourB_End(void *);
+void EvilHarbourC_Reset(WORLDINFO_s *world);
+struct Unk5081e0World;
+void EvilHarbourC_Update(Unk5081e0World *world);
+void EvilHarbourC_End(void *);
+extern LEVELDATA_s *g_unk009ca838;
+void NastySewersA_Reset(WORLDINFO_s *world);
+extern char *g_unk009ca840;
+void NastySewersC_Init(WORLDINFO_s *wi);
+extern char *g_unk009ca880;
+void EvilArctic_A_Init(WORLDINFO_s *world);
+void FUN_0050ab50(void);
+void FUN_0050a9a0(void);
+void EvilArctic_C_Init(WORLDINFO_s *world);
+void EvilArctic_C_Update(WORLDINFO_s *world);
+void FUN_0050aef0(void);
+extern char *g_unk009ca8a4;
+void fairgroundBad_a_Init(WORLDINFO_s *world);
+void FUN_00511870(WORLDINFO_s *world);
+void Unk_00511a10(void);
+extern void *g_unk009ca8a8;
+void Unk_00510300(void);
+void EvilSlums_A_Reset(WORLDINFO_s *);
+void FUN_00510220();
+void FUN_00510310(void);
+void FUN_005103a0(void);
+void Unk_005104d0(void);
+void Unk_005104e0(void);
+void Unk_005104f0(void);
+void Unk_00510500(void);
+void Unk_00510530(void);
+void EvilSlums_D_Reset(WORLDINFO_s *world);
+void FUN_00510d90(WORLDINFO_s *wi);
+void Unk_00510f40(void);
+void FUN_00510930(void);
+extern i32 g_unk009ca8b8;
+void Flight_A_Init(WORLDINFO_s *world);
+void Flight_A_Reset(WORLDINFO_s *world);
+void Flight_A_Update(WORLDINFO_s *world);
+void Flight_B_Init(WORLDINFO_s *world);
+void Flight_B_Reset(WORLDINFO_s *world);
+void Flight_B_Update(WORLDINFO_s *world);
+extern void *g_unk009ca8c0;
+void Flight_C_Init(WORLDINFO_s *world);
+void Flight_C_Reset(WORLDINFO_s *world);
+void Flight_C_Update(WORLDINFO_s *world);
+extern LEVELDATA_s *g_unk009ca8c4;
+struct World00501100;
+void FUN_00501100(World00501100 *world);
+void FUN_00501270(void);
+void FUN_00501370(void);
+extern void *g_unk009ca8cc;
+void ArkhamAsylum_B_Reset(WORLDINFO_s *world);
+struct Unk005014a0World;
+void Unk_005014a0(Unk005014a0World *world);
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7d8
+LEVELDATA_s * LevelFixupTable_Default_9ca7d8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7e0
+LEVELDATA_s * LevelFixupTable_Default_9ca7e0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7e4
+LEVELDATA_s * LevelFixupTable_Default_9ca7e4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7e8
+LEVELDATA_s * LevelFixupTable_Default_9ca7e8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7c8
+LEVELDATA_s * LevelFixupTable_Default_9ca7c8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7d0
+LEVELDATA_s * LevelFixupTable_Default_9ca7d0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7d4
+LEVELDATA_s * LevelFixupTable_Default_9ca7d4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7ec
+LEVELDATA_s * LevelFixupTable_Default_9ca7ec;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca7fc
+LEVELDATA_s * LevelFixupTable_Default_9ca7fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca800
+LEVELDATA_s * LevelFixupTable_Default_9ca800;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca850
+LEVELDATA_s * LevelFixupTable_Default_9ca850;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca858
+LEVELDATA_s * LevelFixupTable_Default_9ca858;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca844
+LEVELDATA_s * LevelFixupTable_Default_9ca844;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca848
+LEVELDATA_s * LevelFixupTable_Default_9ca848;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca86c
+LEVELDATA_s * LevelFixupTable_Default_9ca86c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca87c
+LEVELDATA_s * LevelFixupTable_Default_9ca87c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca898
+LEVELDATA_s * LevelFixupTable_Default_9ca898;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca89c
+LEVELDATA_s * LevelFixupTable_Default_9ca89c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca82c
+LEVELDATA_s * LevelFixupTable_Default_9ca82c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca824
+LEVELDATA_s * LevelFixupTable_Default_9ca824;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca818
+LEVELDATA_s * LevelFixupTable_Default_9ca818;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca820
+LEVELDATA_s * LevelFixupTable_Default_9ca820;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca83c
+LEVELDATA_s * LevelFixupTable_Default_9ca83c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca884
+LEVELDATA_s * LevelFixupTable_Default_9ca884;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca888
+LEVELDATA_s * LevelFixupTable_Default_9ca888;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8ac
+LEVELDATA_s * LevelFixupTable_Default_9ca8ac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8b0
+LEVELDATA_s * LevelFixupTable_Default_9ca8b0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8b4
+LEVELDATA_s * LevelFixupTable_Default_9ca8b4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8bc
+LEVELDATA_s * LevelFixupTable_Default_9ca8bc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8c8
+LEVELDATA_s * LevelFixupTable_Default_9ca8c8;
+// GLOBAL: LEGOBATMAN 0x0093fc70
+LEVELFIXUP LevelFixupTable[70] = {{"gothamstreets_a", (LEVELDATA **)&g_unk009ca7bc}, {"gothamstreets_b", (LEVELDATA **)&g_unk009ca7c0}, {"Factory_A", (LEVELDATA **)&LevelFixupTable_Default_9ca7d8, {0, 0, 0, 0, (void (*)())Factory_A_Update}}, {"Factory_C", (LEVELDATA **)&g_unk009ca7dc}, {"StreetsChase_A", (LEVELDATA **)&LevelFixupTable_Default_9ca7e0, {0, 0, (void (*)())Unk_00503940, 0, Unk_00506ae0, 0, 0, Unk_00503960}}, {"StreetsChase_C", (LEVELDATA **)&LevelFixupTable_Default_9ca7e4, {0, 0, (void (*)())StreetsChase_C_Reset, 0, FUN_00506af0, 0, 0, Unk_00503a30}}, {"StreetsChase_D", (LEVELDATA **)&LevelFixupTable_Default_9ca7e8, {0, 0, (void (*)())StreetsChase_D_Reset, 0, FUN_00506c50, 0, 0, Unk_00503ac0}}, {"botanicgardens_b", (LEVELDATA **)&g_unk009ca7c4, {0, 0, (void (*)())BotanicGardens_B_Reset, 0, (void (*)())FUN_00504160}}, {"botanicgardens_c", (LEVELDATA **)&LevelFixupTable_Default_9ca7c8, {0, 0, (void (*)())FUN_005042e0}}, {"botanicgardens_d", (LEVELDATA **)&g_unk009ca7cc, {0, 0, FUN_00504300, 0, (void (*)())BotanicGardens_D_Update}}, {"fortblox_b", (LEVELDATA **)&LevelFixupTable_Default_9ca7d0, {0, (void (*)())FortBloxHero_B_Init, (void (*)())FortBloxHero_B_Reset, 0, (void (*)())FortBloxHero_B_Update}}, {"fortblox_c", (LEVELDATA **)&LevelFixupTable_Default_9ca7d4, {0, Unk_00502e70, (void (*)())FortBloxHero_C_Reset, 0, (void (*)())FortBloxHero_C_Update}}, {"rooftops_a", (LEVELDATA **)&LevelFixupTable_Default_9ca7ec}, {"rooftops_b", (LEVELDATA **)&g_unk009ca7f0, {0, 0, (void (*)())RoofTops_B_Reset, 0, (void (*)())RoofTops_B_Update}}, {"rooftops_c", (LEVELDATA **)&g_unk009ca7f4}, {"TheHarbour_a", (LEVELDATA **)&g_unk009ca7f8, {0, 0, 0, 0, Unk_005073b0}}, {"TheHarbour_b", (LEVELDATA **)&LevelFixupTable_Default_9ca7fc, {0, 0, 0, 0, Unk_005073b0}}, {"TheHarbour_c", (LEVELDATA **)&LevelFixupTable_Default_9ca800, {0, 0, (void (*)())TheHarbourC_Reset, 0, FUN_0050bcc0, FUN_00507330}}, {"TheHarbour_Outro", (LEVELDATA **)&g_unk009ca804}, {"TheHarbour_status", (LEVELDATA **)&g_unk009ca808}, {"sewers_d", (LEVELDATA **)&g_unk009ca814}, {"Zoo_d", (LEVELDATA **)&g_unk009ca810, {0, (void (*)())Zoo_D_Init, (void (*)())Zoo_D_Reset, 0, (void (*)())FUN_00508e60}}, {"Arctic_d", (LEVELDATA **)&g_unk009ca80c, {0, 0, (void (*)())Spinner2_Init, 0, FUN_0050a8c0, FUN_0050a920}}, {"ChemicalWorks_a", (LEVELDATA **)&g_unk009ca854, {0, 0, (void (*)())ChemicalWorks_A_Reset, 0, (void (*)())ChemicalWorks_A_Update}}, {"ChemicalWorks_b", (LEVELDATA **)&LevelFixupTable_Default_9ca850, {0, 0, (void (*)())FUN_0050dca0, 0, Unk_0050dcc0}}, {"ChemicalWorks_c", (LEVELDATA **)&LevelFixupTable_Default_9ca858, {0, 0, (void (*)())ChemicalWorks_C_Reset, 0, (void (*)())ChemicalWorks_C_Update}}, {"fairground_a", (LEVELDATA **)&LevelFixupTable_Default_9ca844}, {"fairground_c", (LEVELDATA **)&LevelFixupTable_Default_9ca848, {0, 0, (void (*)())Fairground_C_Reset, 0, 0, (void (*)())Fairground_C_AlwaysUpdate}}, {"fairground_outro", (LEVELDATA **)&g_unk009ca84c}, {"RooftopFlight_A", (LEVELDATA **)&g_unk009ca85c, {0, Unk_0050e990, (void (*)())RooftopFlight_A_Reset, 0, (void (*)())RooftopFlight_A_Update}}, {"RooftopFlight_B", (LEVELDATA **)&g_unk009ca860, {0, Unk_0050f170, (void (*)())RooftopFlight_B_Reset, 0, (void (*)())RooftopFlight_B_Update}}, {"RooftopFlight_C", (LEVELDATA **)&g_unk009ca864, {0, Unk_0050f970, (void (*)())RooftopFlight_C_Reset, 0, (void (*)())RooftopFlight_C_Update}}, {"Slums_b", (LEVELDATA **)&g_unk009ca874, {0, (void (*)())SlumsB_Init, (void (*)())SlumsB_Reset, 0, (void (*)())FUN_0050cc30, 0, FUN_0050d330}}, {"Slums_d", (LEVELDATA **)&g_unk009ca878, {0, 0, 0, 0, (void (*)())SlumsD_Update}}, {"cathedral_a", (LEVELDATA **)&g_unk009ca868, {0, 0, (void (*)())Cathedral_A_Reset, 0, 0, 0, (void (*)())Cathedral_A_Draw}}, {"cathedral_b", (LEVELDATA **)&LevelFixupTable_Default_9ca86c, {0, 0, Unk_00501b70}}, {"cathedral_c", (LEVELDATA **)&g_unk009ca870, {0, 0, (void (*)())Cathedral_C_Reset}}, {"evilicecream_a", (LEVELDATA **)&LevelFixupTable_Default_9ca87c}, {"botanicvillain_b", (LEVELDATA **)&g_unk009ca894, {0, 0, (void (*)())BotanicVillain_B_Reset, 0, (void (*)())BotanicVillain_B_Update}}, {"botanicvillain_e", (LEVELDATA **)&LevelFixupTable_Default_9ca898, {0, 0, FUN_005056d0}}, {"waynevillain_d", (LEVELDATA **)&LevelFixupTable_Default_9ca89c, {0, 0, (void (*)())WayneVillainD_Reset, 0, FUN_00503d50}}, {"waynevillain_e", (LEVELDATA **)&g_unk009ca8a0, {0, 0, 0, 0, (void (*)())WayneVillainE_Update}}, {"fortbloxvillain_a", (LEVELDATA **)&g_unk009ca88c, {0, 0, (void (*)())FortBloxVillain_A_Reset, 0, FUN_00505100}}, {"fortbloxvillain_d", (LEVELDATA **)&g_unk009ca890}, {"evil_docks_c", (LEVELDATA **)&LevelFixupTable_Default_9ca82c, {0, 0, (void (*)())EvilDocks_C_Reset, 0, 0, (void (*)())EvilDocks_C_AlwaysUpdate}}, {"Evil_Docks_Outro", (LEVELDATA **)&g_unk009ca830}, {"Evil_docks_status", (LEVELDATA **)&g_unk009ca834}, {"RoofBottoms_A", (LEVELDATA **)&LevelFixupTable_Default_9ca824, {0, FUN_00509160, (void (*)())RoofBottoms_A_Reset, 0, (void (*)())RoofBottoms_A_Update, 0, 0, 0, (void (*)())Unk_DestroyLight_00509140}}, {"RoofBottoms_B", (LEVELDATA **)&g_unk009ca828, {0, (void (*)())DeathStarBattleDReset, (void (*)())RoofBottoms_B_Reset, 0, FUN_0050a6a0}}, {"EvilHarbour_a", (LEVELDATA **)&LevelFixupTable_Default_9ca818, {0, 0, (void (*)())EvilHarbourA_Reset, 0, (void (*)())EvilHarbourA_Update, 0, 0, 0, 0, (void (*)())EvilHarbourA_End}}, {"EvilHarbour_b", (LEVELDATA **)&g_unk009ca81c, {0, 0, (void (*)())EvilHarbourB_Reset, 0, (void (*)())EvilHarbourB_Update, 0, 0, 0, 0, (void (*)())EvilHarbourB_End}}, {"EvilHarbour_c", (LEVELDATA **)&LevelFixupTable_Default_9ca820, {0, 0, (void (*)())EvilHarbourC_Reset, 0, (void (*)())EvilHarbourC_Update, 0, 0, 0, 0, (void (*)())EvilHarbourC_End}}, {"nastysewers_a", (LEVELDATA **)&g_unk009ca838, {0, 0, (void (*)())NastySewersA_Reset}}, {"nastysewers_b", (LEVELDATA **)&LevelFixupTable_Default_9ca83c}, {"nastysewers_c", (LEVELDATA **)&g_unk009ca840, {0, (void (*)())NastySewersC_Init}}, {"evilarctic_a", (LEVELDATA **)&g_unk009ca880, {0, (void (*)())EvilArctic_A_Init, 0, 0, FUN_0050ab50, 0, 0, 0, FUN_0050a9a0}}, {"evilarctic_b", (LEVELDATA **)&LevelFixupTable_Default_9ca884}, {"evilarctic_c", (LEVELDATA **)&LevelFixupTable_Default_9ca888, {0, (void (*)())EvilArctic_C_Init, 0, 0, (void (*)())EvilArctic_C_Update, 0, 0, 0, FUN_0050aef0}}, {"fairgroundbad_a", (LEVELDATA **)&g_unk009ca8a4, {0, (void (*)())fairgroundBad_a_Init, 0, 0, (void (*)())FUN_00511870, 0, Unk_00511a10}}, {"fairgroundbad_c", (LEVELDATA **)&g_unk009ca8a8}, {"EvilSlums_A", (LEVELDATA **)&LevelFixupTable_Default_9ca8ac, {0, Unk_00510300, (void (*)())EvilSlums_A_Reset, 0, FUN_00510220, 0, 0, FUN_00510310}}, {"EvilSlums_C", (LEVELDATA **)&LevelFixupTable_Default_9ca8b0, {0, FUN_005103a0, Unk_005104d0, 0, Unk_005104e0, 0, Unk_005104f0, 0, 0, Unk_00510500}}, {"EvilSlums_D", (LEVELDATA **)&LevelFixupTable_Default_9ca8b4, {0, Unk_00510530, (void (*)())EvilSlums_D_Reset, 0, (void (*)())FUN_00510d90, 0, Unk_00510f40, FUN_00510930}}, {"Flight_A", (LEVELDATA **)&g_unk009ca8b8, {0, (void (*)())Flight_A_Init, (void (*)())Flight_A_Reset, 0, (void (*)())Flight_A_Update}}, {"Flight_B", (LEVELDATA **)&LevelFixupTable_Default_9ca8bc, {0, (void (*)())Flight_B_Init, (void (*)())Flight_B_Reset, 0, (void (*)())Flight_B_Update}}, {"Flight_C", (LEVELDATA **)&g_unk009ca8c0, {0, (void (*)())Flight_C_Init, (void (*)())Flight_C_Reset, 0, (void (*)())Flight_C_Update}}, {"EvilCathedral_C", (LEVELDATA **)&g_unk009ca8c4}, {"TTBatIdent", (LEVELDATA **)&LevelFixupTable_Default_9ca8c8, {0, (void (*)())FUN_00501100, 0, 0, 0, FUN_00501270, 0, 0, FUN_00501370}}, {"ArkhamAsylum_B", (LEVELDATA **)&g_unk009ca8cc, {0, 0, (void (*)())ArkhamAsylum_B_Reset, 0, (void (*)())Unk_005014a0}}};
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 struct LEVELDATA_s;
@@ -3345,11 +3605,93 @@ void FUN_004ab800(LEVELDATA_s *level) {
   level->lateral_slide_speed = 1.0f;
 }
 
-struct AREAFIXUP;
 void Areas_FixUp(AREAFIXUP *fixup);
-extern AREAFIXUP g_unk00940990;
+extern AREADATA *g_unk00aca568;
+extern Unk4a6580Area *g_unk00aca564;
+struct Unk009cac90Area;
+extern Unk009cac90Area *g_unk009ca8e4;
+extern char *AREA_9ca8e8;
+struct CableWorldInner;
+extern CableWorldInner *g_unk009ca900;
+extern i32 g_unk009ca904;
+extern Unk009cac90Area *g_unk009ca910;
+extern char *AREA_9ca928;
+extern Unk009cac90Area *g_unk009ca934;
+extern void *g_unk009ca938;
+extern char *g_unkaca56c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8d0
+AREADATA_s * g_unk00940990_Default_9ca8d0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8d4
+AREADATA_s * g_unk00940990_Default_9ca8d4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8dc
+AREADATA_s * g_unk00940990_Default_9ca8dc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8e0
+AREADATA_s * g_unk00940990_Default_9ca8e0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8ec
+AREADATA_s * g_unk00940990_Default_9ca8ec;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8f0
+AREADATA_s * g_unk00940990_Default_9ca8f0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8f4
+AREADATA_s * g_unk00940990_Default_9ca8f4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8f8
+AREADATA_s * g_unk00940990_Default_9ca8f8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca8fc
+AREADATA_s * g_unk00940990_Default_9ca8fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca908
+AREADATA_s * g_unk00940990_Default_9ca908;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca90c
+AREADATA_s * g_unk00940990_Default_9ca90c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca914
+AREADATA_s * g_unk00940990_Default_9ca914;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca918
+AREADATA_s * g_unk00940990_Default_9ca918;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca91c
+AREADATA_s * g_unk00940990_Default_9ca91c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca920
+AREADATA_s * g_unk00940990_Default_9ca920;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca924
+AREADATA_s * g_unk00940990_Default_9ca924;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca92c
+AREADATA_s * g_unk00940990_Default_9ca92c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca930
+AREADATA_s * g_unk00940990_Default_9ca930;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca93c
+AREADATA_s * g_unk00940990_Default_9ca93c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca940
+AREADATA_s * g_unk00940990_Default_9ca940;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca944
+AREADATA_s * g_unk00940990_Default_9ca944;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca948
+AREADATA_s * g_unk00940990_Default_9ca948;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009ca94c
+AREADATA_s * g_unk00940990_Default_9ca94c;
+// GLOBAL: LEGOBATMAN 0x00940990
+AREAFIXUP g_unk00940990[36] = {{"main_intro", (AREADATA **)&g_unk00aca568}, {"batcave", (AREADATA **)&g_unk00aca564}, {"gothamstreets", (AREADATA **)&g_unk00940990_Default_9ca8d0}, {"factory", (AREADATA **)&g_unk00940990_Default_9ca8d4}, {"streetschase", (AREADATA **)&g_unk009ca8d8}, {"botanicgardens", (AREADATA **)&g_unk00940990_Default_9ca8dc}, {"fortblox", (AREADATA **)&g_unk00940990_Default_9ca8e0}, {"rooftops", (AREADATA **)&g_unk009ca8e4}, {"theharbour", (AREADATA **)&AREA_9ca8e8}, {"sewers", (AREADATA **)&g_unk00940990_Default_9ca8ec}, {"zoo", (AREADATA **)&g_unk00940990_Default_9ca8f0}, {"arctic", (AREADATA **)&g_unk00940990_Default_9ca8f4}, {"chemicalworks", (AREADATA **)&g_unk00940990_Default_9ca8f8}, {"fairground", (AREADATA **)&g_unk00940990_Default_9ca8fc}, {"rooftopflight", (AREADATA **)&g_unk009ca900}, {"slums", (AREADATA **)&g_unk009ca904}, {"cathedral", (AREADATA **)&g_unk00940990_Default_9ca908}, {"evilstreets", (AREADATA **)&g_unk00940990_Default_9ca90c}, {"evilicecream", (AREADATA **)&g_unk009ca910}, {"botanicvillain", (AREADATA **)&g_unk00940990_Default_9ca914}, {"waynevillain", (AREADATA **)&g_unk00940990_Default_9ca918}, {"fortbloxvillain", (AREADATA **)&g_unk00940990_Default_9ca91c}, {"evil_docks", (AREADATA **)&g_unk00940990_Default_9ca920}, {"roofbottoms", (AREADATA **)&g_unk00940990_Default_9ca924}, {"evilharbour", (AREADATA **)&AREA_9ca928}, {"nastysewers", (AREADATA **)&g_unk00940990_Default_9ca92c}, {"evilarctic", (AREADATA **)&g_unk00940990_Default_9ca930}, {"fairgroundbad", (AREADATA **)&g_unk009ca934}, {"flight", (AREADATA **)&g_unk009ca938}, {"gallery", (AREADATA **)&g_unk00940990_Default_9ca93c}, {"evilslums", (AREADATA **)&g_unk00940990_Default_9ca940}, {"evilcathedral", (AREADATA **)&g_unk00940990_Default_9ca944}, {"gameoutro", (AREADATA **)&g_unkaca56c}, {"WayneManor", (AREADATA **)&g_unk00940990_Default_9ca948}, {"ArkhamAsylum", (AREADATA **)&g_unk00940990_Default_9ca94c}};
 // FUNCTION: LEGOBATMAN 0x004ab9d0
-void FUN_004ab9d0() { Areas_FixUp(&g_unk00940990); }
+void FUN_004ab9d0() { Areas_FixUp(g_unk00940990); }
 
 // FUNCTION: LEGOBATMAN 0x004ab9e0
 void CreditsGetUnk004ab9e0(char *obj, i32 *out) {

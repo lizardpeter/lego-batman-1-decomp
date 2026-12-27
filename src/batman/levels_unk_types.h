@@ -13,3 +13,10 @@ struct LEVELSPLINE {
   i16 level;
   i16 area;
 };
+
+typedef struct LEVELOBJECT {
+  u8 kind;
+  u8 pad_01;
+  u16 reflection;
+  char *name;
+} LEVELOBJECT;

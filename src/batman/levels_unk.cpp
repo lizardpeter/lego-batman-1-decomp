@@ -2,6 +2,7 @@
 struct AIPATH_s;
 // batman/, per-level files unknown: small level Init/Reset functions.
 
+#include "levels_unk_types.h"
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/area_unk.h"
@@ -5369,15 +5370,9 @@ void LC_BL_max_ter_platforms(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0096324c
 nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[5] = {{"mipmapmode", (void (*)(NUFPAR *))LC_BL_mipmapmode}, {"fix_strobing_anims", (void (*)(NUFPAR *))LC_BL_fix_strobing_anims}, {"max_ter_groups", (void (*)(NUFPAR *))LC_BL_max_ter_groups}, {"max_ter_platforms", (void (*)(NUFPAR *))LC_BL_max_ter_platforms}};
 
-typedef void (*LEVELFIXUPFN)(void);
 
 // Batman's table carries ten callbacks (saga has seven), copied to
 // LEVELDATA +0x68..+0x8c.
-typedef struct LEVELFIXUP {
-  char *name;
-  LEVELDATA **level;
-  LEVELFIXUPFN fns[10]; // 0x08
-} LEVELFIXUP;
 
 // from saga legoapi/world/level.cpp
 // FUNCTION: LEGOBATMAN 0x0060d7a0
@@ -5536,12 +5531,6 @@ void LevelConfig_AfterLoad(LEVELDATA *level, char *buffer,
   level->flags |= 1;
 }
 
-typedef struct LEVELOBJECT {
-  u8 kind;
-  u8 pad_01;
-  u16 reflection;
-  char *name;
-} LEVELOBJECT;
 
 // GLOBAL: LEGOBATMAN 0x00aca8e0
 extern i32 LEVELOBJECTCOUNT;
@@ -5562,7 +5551,6 @@ i32 EXTRALEVELOBJECTCOUNT;
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 
-#include "levels_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca8d4
 LEVELSPLINE *LevSplList;

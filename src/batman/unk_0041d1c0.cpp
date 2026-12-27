@@ -30,6 +30,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "unk_0041d1c0_vars.h"
+#include "levels_unk_types.h"
 #include "players_unk_vars.h"
 #include "unk_004aed90_vars.h"
 #include "worldinfo_unk.h"
@@ -4327,11 +4328,6 @@ struct Unk426270Model {
   char pad0[3];
   u8 loaded;
 };
-struct Unk426270Sc {
-  u8 type;
-  char pad1[3];
-  char *name;
-};
 // GLOBAL: LEGOBATMAN 0x00963c54
 extern i32 g_unk00963c54;
 // GLOBAL: LEGOBATMAN 0x00963fc4
@@ -4353,7 +4349,7 @@ extern EXTRAMODEL_s *g_unk009363ac;
 // GLOBAL: LEGOBATMAN 0x00aca8e0
 extern i32 LEVELOBJECTCOUNT;
 // GLOBAL: LEGOBATMAN 0x00938378
-extern Unk426270Sc g_unk00938378[];
+LEVELOBJECT g_unk00938378[11] = {{4, 0, 0, "save_icon"}, {1, 0, 0, "parallax"}, {1, 0, 0, "legal"}, {1, 0, 0, "status_01"}, {1, 0, 0, "status_02"}, {1, 0, 0, "status_03"}, {1, 0, 0, "status_04"}, {1, 0, 0, "status_05"}, {1, 0, 0, "status_06"}, {0, 0, 0, "machinegun"}};
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 
@@ -4411,7 +4407,7 @@ void FUN_00426270(void) {
     void *scene = ((NUGSCN *)IconScene_FindById(first));
     if (scene != 0) {
       for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
-        if (g_unk00938378[i].type == 3 &&
+        if (g_unk00938378[i].kind == 3 &&
             (*(Unk426270Spec **)(((char *)WORLD) + 0x2b04))[i].found == 0 &&
             NuSpecialFind((nugscn_s *)scene,
                           (nuhspecial_s *)&(
@@ -4809,7 +4805,7 @@ u8 g_unk00936b5c[4] = {8, 10, 12};
 u8 g_unk00936b60[4] = {18, 19, 20};
 u8 g_unk00936b64[4] = {3, 5, 7};
 u8 g_unk00936b68[4] = {2, 4, 6};
-extern u8 g_unk00936b6c[];
+u8 g_unk00936b6c[4] = {15, 16, 17};
 
 // FUNCTION: LEGOBATMAN 0x00426d10
 static void FUN_00426d10(char *obj) {

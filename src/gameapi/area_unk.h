@@ -29,3 +29,8 @@ typedef struct AREADATA_s {
   i32 true_hero_targets[2]; // 0x98, indexed by FreePlay (TrueHeroBarActive)
   u8 pada0[0xbc - 0xa0];    // 0xa0
 } AREADATA;
+
+typedef struct AREAFIXUP {
+  char *name;
+  AREADATA **area;
+} AREAFIXUP;

@@ -1206,10 +1206,6 @@ AREADATA *Area_FindByName(char *name, i32 *indexDest) {
   return 0;
 }
 
-typedef struct AREAFIXUP {
-  char *name;
-  AREADATA **area;
-} AREAFIXUP;
 
 // FUNCTION: LEGOBATMAN 0x005fb0e0
 void Areas_FixUp(AREAFIXUP *fixup) {

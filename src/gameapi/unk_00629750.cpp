@@ -107,7 +107,7 @@ void SecurityDoorType_SetTable(SECURITYDOORTYPE *types) {
     i32 i = 0;
     if (types->name != 0) {
       do {
-        if (types[i].pad4[0x44 - 4] & 2) {
+        if (types[i].flags & 2) {
           g_unk00964b04 = i;
           return;
         }
@@ -1366,7 +1366,7 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
 // FUNCTION: LEGOBATMAN 0x0062b680
 static i32 FUN_0062b680(SecPlayer_0062b680 *pl, SecDoorView_0062b680 *door) {
   signed char t = door->type;
-  if (SecurityDoorTypes[t].pad4[0] != 0) {
+  if (SecurityDoorTypes[t].f_4 != 0) {
     SecChar_0062b680 *c = pl->l54->ch;
     if ((c->flags & 0x2000000) == 0 && c->c235 != t) {
       SecLink_0062b680 *l = pl->l1574;
