@@ -28051,11 +28051,7 @@ void FUN_0072c870(NUMTX *base, ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
   quaternions = (NUQUAT *)NuScratchAlloc128((count + 2) * sizeof(NUQUAT));
   scales = (NUVEC *)NuScratchAlloc32((count + 2) * sizeof(NUVEC));
   if (quaternions == NULL || scales == NULL) {
-    if (((u32)scales & 3) != 0) {
-      NuErrorUnk006fceb0("");
-    } else {
-      NuErrorUnk006fceb0("");
-    }
+    NuErrorUnk006fceb0("");
   }
   identity.x = identity.y = identity.z = 0.0f;
   quaternions = (NUQUAT *)(((u32)quaternions + 15) & ~15);
