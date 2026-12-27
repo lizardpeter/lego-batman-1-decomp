@@ -3354,7 +3354,7 @@ static f32 g_unk00b1bf6c;
 // GLOBAL: LEGOBATMAN 0x02993f78
 static u32 g_stream_used_2993f78;
 // GLOBAL: LEGOBATMAN 0x02995e00
-NUMTX clip_test_mtx;
+__declspec(align(16)) NUMTX clip_test_mtx;
 // GLOBAL: LEGOBATMAN 0x02995e4c
 f32 g_unk02995e4c;
 // GLOBAL: LEGOBATMAN 0x029960d0
@@ -10665,12 +10665,118 @@ struct Unk006f1c80Obj {
 void Unk_006f1b50(void *) {}
 
 struct Unk006efb80Obj;
+void FUN_006f1bd0(void *arg);
+void FUN_006f1c10(void *arg);
+struct Unk006f1cf0Obj;
+void Unk_006f1cf0(Unk006f1cf0Obj *obj);
+struct Unk006f50d0Item;
+void Unk_006f50d0(Unk006f50d0Item *item);
 void FUN_006f5e60(Unk006efb80Obj *o);
 // GLOBAL: LEGOBATMAN 0x009a1e78
-void (*PCDisplayItemHandlerPrefix[2])(void *) = {(void (*)(void *))FUN_006f5e60};
+void (*PCDisplayItemHandlerPrefix[50])(void *) = {
+    (void (*)(void *))FUN_006f5e60,
+    0,
+    (void (*)(void *))Unk_006f50d0,
+    (void (*)(void *))Unk_006ec180,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void *))Unk_006f50d0,
+    (void (*)(void *))NuRndrSetFaceOnState,
+    0,
+    0,
+    (void (*)(void *))NuDisplayListDrawFaceOn,
+    (void (*)(void *))NuDisplayListFaceOnTransform,
+    0,
+    0,
+    (void (*)(void *))Unk_006ebd10,
+    (void (*)(void *))FUN_006ec540,
+    0,
+    0,
+    0,
+    (void (*)(void *))Unk_006f50d0,
+    (void (*)(void *))NuDisplayListSkinPalette,
+    (void (*)(void *))Unk_006f1cf0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void *))NuRndrSetVec006ec7f0,
+    (void (*)(void *))Unk_006ec850,
+    (void (*)(void *))NuDisplayListDrawDebris,
+    0,
+    (void (*)(void *))FUN_006f1bd0,
+    (void (*)(void *))FUN_006f1c10,
+    (void (*)(void *))FUN_006effa0,
+    0,
+    (void (*)(void *))Unk_006ecb10,
+    (void (*)(void *))RndrSetTextures006eca10,
+    (void (*)(void *))RndrSetTextures006eca90,
+    (void (*)(void *))Unk_006ec880,
+    (void (*)(void *))NuRndrSetSize};
 void FUN_006f6410(Unk006f6410Obj *o);
 // GLOBAL: LEGOBATMAN 0x009a1f40
-void (*PCDisplayShadowItemHandlers[2])(void *) = {(void (*)(void *))FUN_006f6410};
+void (*PCDisplayShadowItemHandlers[50])(void *) = {
+    (void (*)(void *))FUN_006f6410,
+    0,
+    (void (*)(void *))Unk_006f50d0,
+    (void (*)(void *))NuDisplayListShadowTransform,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void *))Unk_006f50d0,
+    (void (*)(void *))NuDisplayListShadowTransformTranspose,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void *))Unk_006f50d0,
+    (void (*)(void *))NuDisplayListSkinPalette,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void *))FUN_006f1bd0,
+    (void (*)(void *))FUN_006f1c10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void *))NuRndrSetSize};
 
 struct Unk006f1b70Obj {
   char pad0[0x7c];
@@ -10973,21 +11079,21 @@ static i32 PCClipExtentsEnabled = 1;
 // GLOBAL: LEGOBATMAN 0x009d6c68
 extern u32 CpuHasSse;
 // GLOBAL: LEGOBATMAN 0x009a2020
-static u32 ClipOutcodeMask32[4] = {32, 32, 32, 32};
+static __declspec(align(16)) u32 ClipOutcodeMask32[4] = {32, 32, 32, 32};
 // GLOBAL: LEGOBATMAN 0x009a2030
-static u32 ClipOutcodeMask16[4] = {16, 16, 16, 16};
+static __declspec(align(16)) u32 ClipOutcodeMask16[4] = {16, 16, 16, 16};
 // GLOBAL: LEGOBATMAN 0x009a2040
-static u32 ClipOutcodeMask1[4] = {1, 1, 1, 1};
+static __declspec(align(16)) u32 ClipOutcodeMask1[4] = {1, 1, 1, 1};
 // GLOBAL: LEGOBATMAN 0x009a2050
-static u32 ClipOutcodeMask2[4] = {2, 2, 2, 2};
+static __declspec(align(16)) u32 ClipOutcodeMask2[4] = {2, 2, 2, 2};
 // GLOBAL: LEGOBATMAN 0x009a2060
-static u32 ClipOutcodeMask8[4] = {8, 8, 8, 8};
+static __declspec(align(16)) u32 ClipOutcodeMask8[4] = {8, 8, 8, 8};
 // GLOBAL: LEGOBATMAN 0x009a2070
-static u32 ClipOutcodeMask4[4] = {4, 4, 4, 4};
+static __declspec(align(16)) u32 ClipOutcodeMask4[4] = {4, 4, 4, 4};
 // GLOBAL: LEGOBATMAN 0x009a2080
-f32 ClipOutcodeMinusOne[4] = {-1.0f, -1.0f, -1.0f, -1.0f};
+__declspec(align(16)) f32 ClipOutcodeMinusOne[4] = {-1.0f, -1.0f, -1.0f, -1.0f};
 // GLOBAL: LEGOBATMAN 0x009a20a0
-f32 ClipFarLimits[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+__declspec(align(16)) f32 ClipFarLimits[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x029e640c
 f32 zx;
 // GLOBAL: LEGOBATMAN 0x029f3414
@@ -10995,11 +11101,11 @@ extern f32 zy;
 // GLOBAL: LEGOBATMAN 0x02995e00
 extern NUMTX clip_test_mtx;
 // GLOBAL: LEGOBATMAN 0x029dcf80
-static NUVEC4BLOCK ClipCornerBlocks[2];
+static __declspec(align(16)) NUVEC4BLOCK ClipCornerBlocks[2];
 // GLOBAL: LEGOBATMAN 0x029dd000
-static NUVEC4BLOCK ClipTransformedBlocks[2];
+static __declspec(align(16)) NUVEC4BLOCK ClipTransformedBlocks[2];
 // GLOBAL: LEGOBATMAN 0x00b06000
-static u32 clip_outcode_workspace_prefix[8];
+static __declspec(align(16)) u32 clip_outcode_workspace_prefix[8];
 
 // FUNCTION: LEGOBATMAN 0x006f20c0
 void NuVecMtxTransformBlock(NUVEC *out, NUVEC *vectors, NUMTX *matrix,

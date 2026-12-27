@@ -130,7 +130,7 @@ struct GAMEANIMSYS_s;
 struct GAMEANIMSET_s;
 
 // GLOBAL: LEGOBATMAN 0x00ad1fec
-char GizTurret_OutputNameBuf[0xa4];
+char GizTurret_OutputNameBuf[0x20];
 
 typedef struct TURRETANIMOBJ_s {
   struct TURRETANIMOBJ_s *next; // 0x00
