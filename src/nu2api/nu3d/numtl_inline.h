@@ -38,7 +38,7 @@ static __declspec(noinline) NUMTL *FUN_00727b60(i32 is_3d, i32 count,
       }
     }
     if (mtl == NULL) {
-      NuErrorUnk006fceb0();
+      NuErrorUnk006fceb0("");
     }
     memset(mtl, 0, sizeof(*mtl));
     mtl->diffuse_r = 1.0f;
@@ -53,7 +53,7 @@ static __declspec(noinline) NUMTL *FUN_00727b60(i32 is_3d, i32 count,
     if (is_3d != 0) {
       NuThreadCriticalSectionBegin(g_unk029f45f4);
       if (g_unk029f44ac == 0x80) {
-        NuErrorUnk006fceb0();
+        NuErrorUnk006fceb0("");
       } else {
         g_unk029f44b0[g_unk029f44ac++] = mtl;
         NuThreadCriticalSectionEnd(g_unk029f45f4);

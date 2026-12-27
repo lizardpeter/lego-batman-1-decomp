@@ -124,36 +124,21 @@ extern "C" void *NuShaderManagerRetrieveShaderVariant(const void *desc,
 char *Unk_006930b0(u32 index);
 i32 FUN_007a46d0(i32 a, i32 b);
 
-// Debug reports, compiled to a lone ret. Their callers show that they are
-// variadic, and that VC8 saw a body: it leaves out a call of an empty function.
-// What the body was is not known. Names made up.
+// Debug reports, empty in this build. VC8 drops the format string of a call of
+// such a static function, but keeps the call and its other arguments, once a
+// pointer was among those in an earlier call. The texts are not known. Names made
+// up.
 // FUNCTION: LEGOBATMAN 0x006e40c0
-static void NuErrorUnk006e40c0(...) {
-  i32 unused;
-  i32 *out = &unused;
-  *out = 0;
-}
+static void NuErrorUnk006e40c0(const char *format, ...) {}
 
 // FUNCTION: LEGOBATMAN 0x006e40d0
-static void NuErrorUnk006e40d0(...) {
-  i32 unused;
-  i32 *out = &unused;
-  *out = 0;
-}
+static void NuErrorUnk006e40d0(const char *format, ...) {}
 
 // FUNCTION: LEGOBATMAN 0x006e40e0
-static void NuErrorUnk006e40e0(...) {
-  i32 unused;
-  i32 *out = &unused;
-  *out = 0;
-}
+static void NuErrorUnk006e40e0(const char *format, ...) {}
 
 // FUNCTION: LEGOBATMAN 0x006e40f0
-static void NuErrorUnk006e40f0(...) {
-  i32 unused;
-  i32 *out = &unused;
-  *out = 0;
-}
+static void NuErrorUnk006e40f0(const char *format, ...) {}
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006e42b0
@@ -1601,8 +1586,14 @@ void Unk_006e6030(void) {}
 // FUNCTION: LEGOBATMAN 0x006e6040
 void Unk_006e6040(void) {}
 
+// Something in the unit before the hooks' first visible calls made VC8 keep all
+// their calls: a call that has a pointer among its arguments and that VC8 could
+// leave out itself. Where it was isn't known.
 // FUNCTION: LEGOBATMAN 0x006e6050
-void Unk_006e6050(void) {}
+void Unk_006e6050(void) {
+  NuErrorUnk006e40d0("", "");
+  NuErrorUnk006e40e0("", "");
+}
 
 union variptr_u;
 
@@ -1613,7 +1604,7 @@ extern "C" i32 NuTexRead(char *path, variptr_u *cursor, variptr_u end) {
     return 0;
   }
   if (NuStrFixExt(buf, path, "dds", 0x400) == 0) {
-    NuErrorUnk006e40e0();
+    NuErrorUnk006e40e0("");
     return 0;
   }
   int file = NuFileOpen(buf, 0);
@@ -2600,7 +2591,7 @@ void FUN_006e6920(Unk6e6920Info *info, Unk6e6920Tex *tex, u32 size,
       format = 0x35545844;
       break;
     default:
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
       break;
     }
     if (skip >= levels) {
@@ -2826,7 +2817,7 @@ void _NuWaterPrepareVertexData(i32 unused, WaterGeom *geom,
 }
 
 // FUNCTION: LEGOBATMAN 0x006e6f90
-void Unk_006e6f90(void) { NuErrorUnk006e40e0(); }
+void Unk_006e6f90(void) { NuErrorUnk006e40e0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006e6fa0
 void NuTexUnk006e6fa0(float f) { NuShaderObjectBaseSetWaterSpeed(f); }
@@ -2835,10 +2826,10 @@ void NuTexUnk006e6fa0(float f) { NuShaderObjectBaseSetWaterSpeed(f); }
 void Unk_006e6fb0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e6fc0
-void FUN_006e6fc0(void) { NuErrorUnk006e40e0(); }
+void FUN_006e6fc0(void) { NuErrorUnk006e40e0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006e6fd0
-void Unk_006e6fd0(void) { NuErrorUnk006e40e0(); }
+void Unk_006e6fd0(void) { NuErrorUnk006e40e0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006e6fe0
 static __declspec(noinline) void Unk_006e6fe0(u32 reg, i32 floats,
@@ -3158,7 +3149,7 @@ extern i32 NuQFntScanX;
 void Unk_006e7580(i32 mode, u32 arg) { FUN_006e5bb0(mode, arg); }
 
 // FUNCTION: LEGOBATMAN 0x006e75a0
-void Unk_006e75a0(void) { NuErrorUnk006e40d0(); }
+void Unk_006e75a0(void) { NuErrorUnk006e40d0(""); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
@@ -3863,10 +3854,10 @@ void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
 }
 
 // FUNCTION: LEGOBATMAN 0x006e8520
-void Unk_006e8520(void) { NuErrorUnk006e40d0(); }
+void Unk_006e8520(void) { NuErrorUnk006e40d0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006e8530
-void Unk_006e8530(void) { NuErrorUnk006e40d0(); }
+void Unk_006e8530(void) { NuErrorUnk006e40d0(""); }
 
 struct Unk006e8540Obj {
   char pad0[0x54];
@@ -4243,7 +4234,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 i32 FUN_006e8f40(i32 n, HANDLE *handles) {
   if (n > 1) {
     if (WaitForMultipleObjectsEx(n, handles, 1, 0xffffffff, 1)) {
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
       return 0;
     }
     for (i32 i = 0; i < n; i++) {
@@ -4251,7 +4242,7 @@ i32 FUN_006e8f40(i32 n, HANDLE *handles) {
       if (GetExitCodeThread(handles[i], (unsigned long *)&code) ==
               0x103 ||
           !CloseHandle(handles[i])) {
-        NuErrorUnk006e40d0();
+        NuErrorUnk006e40d0("");
         return 0;
       }
     }
@@ -4988,10 +4979,10 @@ void FUN_006ea4b0(nueffecttex_s *obj) {
     d3dCore.FUN_0052d320(obj);
     return;
   case 4:
-    NuErrorUnk006e40d0(obj);
+    NuErrorUnk006e40d0("", obj);
     return;
   default:
-    NuErrorUnk006e40d0(obj);
+    NuErrorUnk006e40d0("", obj);
   }
 }
 
@@ -5028,7 +5019,7 @@ void Unk_006ea580(i32 *width, i32 *height) {
       return;
     }
   }
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   *height = 0;
   *width = 0;
 }
@@ -5260,13 +5251,13 @@ void MovieReleaseTextureAndFinish() {
 void FUN_006eab80(i32 v) { g_unk029dcc50 = v; }
 
 // FUNCTION: LEGOBATMAN 0x006eab90
-void Unk_006eab90(void) { NuErrorUnk006e40d0(); }
+void Unk_006eab90(void) { NuErrorUnk006e40d0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006eaba0
-void Unk_006eaba0(void) { NuErrorUnk006e40d0(); }
+void Unk_006eaba0(void) { NuErrorUnk006e40d0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006eabb0
-void Unk_006eabb0(void) { NuErrorUnk006e40d0(); }
+void Unk_006eabb0(void) { NuErrorUnk006e40d0(""); }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
@@ -5389,7 +5380,7 @@ i32 Unk_006eadd0(void) { return g_unk029ee87c; }
 // FUNCTION: LEGOBATMAN 0x006eade0
 void NuDisplayListCheckStreamOverflow(void) {
   if ((u32) * ((u32 **)NuDisplayListStreamCursor) > (u32)g_unk029ee87c) {
-    NuErrorUnk006e40e0();
+    NuErrorUnk006e40e0("");
   }
 }
 
@@ -6156,7 +6147,7 @@ extern "C" void NuRndrSwapStreamBuffers(void) {
     g_stream_max_used_29d1060 = g_stream_used_2993f78;
   }
   if (g_stream_used_2993f78 > (u32)g_stream_29dcc54) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     DebugBreak();
   }
   g_stream_29dcc58 = (g_stream_29dcc58 + 1) % 2;
@@ -6445,7 +6436,7 @@ void NuDisplayListSkinPalette(void *arg) {
   ShaderParamTableView *shader = (ShaderParamTableView *)FUN_006930a0();
   if (shader != NULL) {
     if (count > 8) {
-      NuErrorUnk006e40e0();
+      NuErrorUnk006e40e0("");
     }
     ShaderParamSetValuesByIndex(shader, 0x18, 0, count, elements);
   }
@@ -6910,7 +6901,7 @@ i32 PCFogSetEnabled(i32 enable) {
 
 // FUNCTION: LEGOBATMAN 0x006ecd80
 i32 Unk_006ecd80(void) {
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   return 0;
 }
 
@@ -6931,7 +6922,7 @@ void *NuRndrAllocDWABlock(i32 count) {
   i32 size = count * 4 + 0x204;
   g_dwa_limit -= size;
   if (g_dwa_limit < 0) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     return NULL;
   }
   void *p = g_dwa_block_pool + g_dwa_limit * 0x208;
@@ -6943,7 +6934,7 @@ void *NuRndrAllocDWABlock(i32 count) {
 void **NuRndrCreateBlendShapeDWAPointers(i32 count) {
   g_dwa_count -= count;
   if (g_dwa_limit < 0) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     return NULL;
   }
   return &g_dwa_pool[g_dwa_count];
@@ -7123,7 +7114,7 @@ static void *g_unk029d1064;
 // FUNCTION: LEGOBATMAN 0x006ed150
 i32 fun_005fe8b0(void *owner, i32 value) {
   if (g_unk029dccf4 != NULL) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
   }
   g_unk029dccf4 = owner;
   g_unk02996598 = g_unk00b09a90;
@@ -7139,7 +7130,7 @@ i32 fun_005fe8b0(void *owner, i32 value) {
 // FUNCTION: LEGOBATMAN 0x006ed1b0
 i32 fun_005fe910(void *owner, i32 value, void *items, void *packets) {
   if (g_unk029dccf4 != NULL) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
   }
   g_unk029dccf4 = owner;
   g_unk029dccf8 = value;
@@ -7148,7 +7139,7 @@ i32 fun_005fe910(void *owner, i32 value, void *items, void *packets) {
   g_unk00b09888 = items;
   g_unk00b05ff0 = NULL;
   g_unk00b05ff8 = NULL;
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   g_unk029dcba8 = packets;
   g_unk029d1064 = packets;
   return 1;
@@ -7156,7 +7147,7 @@ i32 fun_005fe910(void *owner, i32 value, void *items, void *packets) {
 
 // FUNCTION: LEGOBATMAN 0x006ed210
 extern "C" void *NuRndrGobj(void *, numtx_s *) {
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   return NULL;
 }
 
@@ -7167,7 +7158,7 @@ void Unk_006ed220(void) {}
 void Unk_006ed230(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ed240
-void Unk_006ed240(void) { NuErrorUnk006e40e0(); }
+void Unk_006ed240(void) { NuErrorUnk006e40e0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006ed250
 i32 Unk_006ed250(void) { return 1; }
@@ -7268,21 +7259,21 @@ NUMTX NuCameraScalingTemplate;
 
 // FUNCTION: LEGOBATMAN 0x006ed460
 i32 Unk_006ed460(void) {
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006ed470
-void Unk_006ed470(void) { NuErrorUnk006e40d0(); }
+void Unk_006ed470(void) { NuErrorUnk006e40d0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006ed480
 void Unk_006ed480(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ed490
-void Unk_006ed490(void) { NuErrorUnk006e40d0(); }
+void Unk_006ed490(void) { NuErrorUnk006e40d0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006ed4a0
-void Unk_006ed4a0(void) { NuErrorUnk006e40d0(); }
+void Unk_006ed4a0(void) { NuErrorUnk006e40d0(""); }
 
 struct Unk73ab20Hier;
 
@@ -7294,10 +7285,10 @@ i32 Unk_006ed4b0(Unk73ab20Hier *hier, NUMTX *world, i32 render_count,
 }
 
 // FUNCTION: LEGOBATMAN 0x006ed4e0
-void FUN_006ed4e0(void *) { NuErrorUnk006e40e0(); }
+void FUN_006ed4e0(void *) { NuErrorUnk006e40e0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006ed4f0
-void Unk_006ed4f0(void) { NuErrorUnk006e40d0(); }
+void Unk_006ed4f0(void) { NuErrorUnk006e40d0(""); }
 
 // FUNCTION: LEGOBATMAN 0x006ed500
 void Unk_006ed500(void) {}
@@ -8014,7 +8005,7 @@ i32 FUN_006ee460(void) {
   if (flag != 0) {
     idx = NuDebrisUseSystemMemory + 1;
     if (idx >= 8) {
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
       return 0;
     }
     idx &= 7;
@@ -8295,7 +8286,7 @@ extern i32 freeDmaDebType;
 void FUN_006eea60(DEBRIS_INFO *effect) {
   if (effect->native_data == NULL) {
     if (freeDmaDebType >= EDPP_MAX_DMADEBTYPES) {
-      NuErrorUnk006e40e0();
+      NuErrorUnk006e40e0("");
       return;
     }
     effect->native_data = DmaDebTypes[freeDmaDebType++];
@@ -9471,7 +9462,7 @@ static inline nueffecttex_s *NuEffectTexAlloc() {
       return &g_unk00b10ad8[i];
     }
   }
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   return 0;
 }
 
@@ -9582,7 +9573,7 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
   // instead of at its end.
   if (false) {
   fail:
-    NuErrorUnk006e40c0(a4);
+    NuErrorUnk006e40c0("", a4);
     return -1;
   }
   if (g_unk029dcdd8 == 0) {
@@ -9626,7 +9617,7 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
     (*(SceneVideoResources *)&g_unk00b109a8).textures = (void **)g_unk029dcddc;
     g_unk029dcddc += (*(SceneVideoResources *)&g_unk00b109a8).texture_count * 4;
     if (g_unk029dcddc >= g_unk029dcde0) {
-      NuErrorUnk006e40c0(a4);
+      NuErrorUnk006e40c0("", a4);
       return -1;
     }
     memset((*(SceneVideoResources *)&g_unk00b109a8).textures, 0,
@@ -9645,13 +9636,13 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
           i += 5;
         }
       } else if (hdr.width == 0) {
-        NuErrorUnk006e40e0();
+        NuErrorUnk006e40e0("");
         (*(SceneVideoResources *)&g_unk00b109a8).textures[i] = 0;
       } else {
         data = g_unk029dcddc;
         g_unk029dcddc += hdr.size;
         if (g_unk029dcddc >= g_unk029dcde0) {
-          NuErrorUnk006e40c0(a4);
+          NuErrorUnk006e40c0("", a4);
           return -1;
         }
         bytes_read += NuFileRead(file, data, hdr.size);
@@ -9680,7 +9671,7 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
                                             &(*(SceneVideoResources *)&g_unk00b109a8).textures[i]);
           NudxFw_D3DEndCriticalSection();
           if ((*(SceneVideoResources *)&g_unk00b109a8).textures[i] == 0) {
-            NuErrorUnk006e40c0(a4);
+            NuErrorUnk006e40c0("", a4);
             return -1;
           }
         }
@@ -9695,20 +9686,20 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
     (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers = (void **)g_unk029dcddc;
     g_unk029dcddc += (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count * 4;
     if (g_unk029dcddc >= g_unk029dcde0) {
-      NuErrorUnk006e40c0(a4);
+      NuErrorUnk006e40c0("", a4);
       return -1;
     }
     for (i = 0; i != (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count; i++) {
       u32 size = 0;
       bytes_read += NuFileRead(file, &size, 4);
       if (size == 0) {
-        NuErrorUnk006e40e0();
+        NuErrorUnk006e40e0("");
         (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i] = 0;
       } else {
         data = g_unk029dcddc;
         g_unk029dcddc += size;
         if (g_unk029dcddc >= g_unk029dcde0) {
-          NuErrorUnk006e40c0(a4);
+          NuErrorUnk006e40c0("", a4);
           return -1;
         }
         bytes_read += NuFileRead(file, data, size);
@@ -9735,14 +9726,14 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
     (*(SceneVideoResources *)&g_unk00b109a8).index_buffers = (void **)g_unk029dcddc;
     g_unk029dcddc += (*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count * 4;
     if (g_unk029dcddc >= g_unk029dcde0) {
-      NuErrorUnk006e40c0(a4);
+      NuErrorUnk006e40c0("", a4);
       return -1;
     }
     for (i = 0; i != (*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count; i++) {
       u32 size = 0;
       bytes_read += NuFileRead(file, &size, 4);
       if (size == 0) {
-        NuErrorUnk006e40e0();
+        NuErrorUnk006e40e0("");
         (*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i] = 0;
       } else {
         data = g_unk029dcddc;
@@ -10730,7 +10721,7 @@ struct Unk720f40Special;
 
 // FUNCTION: LEGOBATMAN 0x006f1bc0
 void FUN_006f1bc0(Unk720f40Special *special, NUMTX *m) {
-  NuErrorUnk006e40d0(special, m);
+  NuErrorUnk006e40d0("", special, m);
 }
 
 struct Unk006f1bd0Packet {
@@ -10770,7 +10761,7 @@ void PostShadowSelectHandlers(i32 mode) {
     CurrentItemTable = PCDisplayShadowItemHandlers;
     break;
   default:
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     break;
   }
 }
@@ -10957,7 +10948,7 @@ void FUN_006f1ff0(void) {
     g_unk009a2010->camera_id = ((i16)render_state.camera_id);
     g_unk009a2010++;
   } else {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
   }
 }
 
@@ -10970,7 +10961,7 @@ void FUN_006f2030(void) {
       (*(i16 *)&render_state.camera_id) = g_unk009a2010->camera_id;
     }
   } else {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
   }
 }
 
@@ -11200,7 +11191,7 @@ extern "C" i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world,
     return 1;
   }
   if (clip_screen != 0) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     for (;;) {
     }
   }
@@ -11959,7 +11950,7 @@ extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
   case 1:
     break;
   default:
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     return 0;
   }
   FUN_006e4eb0(tex, width, height, levels, format, 0, usage);
@@ -12017,7 +12008,7 @@ static __forceinline i32 Unk_ScreenUsage6f38d0(void) {
       usage = 4;
       break;
     default:
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
       usage = 0;
       break;
     }
@@ -12504,7 +12495,7 @@ i32 __stdcall FUN_006f3fe0(void *a) {
 // FUNCTION: LEGOBATMAN 0x006f4920
 bool FUN_006f4920(Unk006f4920Arg *arg, void *b, void *c, bool d) {
   if (arg->count > g_unk029f3ec8 || g_unk029f3ecc == 0) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     return false;
   }
   (*(void **)&g_unk029f1b04) = arg;
@@ -12541,7 +12532,7 @@ void FUN_006f49e0(i32 mode) {
     d3dCore.FUN_0052d040();
     break;
   default:
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     break;
   }
   g_unk029dcc24 = mode;
@@ -13350,7 +13341,7 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
                               [list->material_id / 8] |=
         (u8)(1 << (list->material_id % 8));
   } else {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     list = fallback->display_list;
   }
   FUN_006f4d60(list, &render_state);
@@ -13934,7 +13925,7 @@ static nueffecttex_s *Alloc6f6f50() {
       return &g_unk00b10ad8[i];
     }
   }
-  NuErrorUnk006e40d0();
+  NuErrorUnk006e40d0("");
   return 0;
 }
 
@@ -15713,7 +15704,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
       height = d3dCore.pp.BackBufferHeight;
       break;
     default:
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
       width = height = 0;
       break;
     }
@@ -15800,10 +15791,10 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
             d3dCore.FUN_0052d320(target);
             break;
           case 4:
-            NuErrorUnk006e40d0();
+            NuErrorUnk006e40d0("");
             break;
           default:
-            NuErrorUnk006e40d0();
+            NuErrorUnk006e40d0("");
             break;
           }
         }
@@ -16478,7 +16469,7 @@ void NuMainFilter::initResources() {
       programs[3] = Unk006fc310(2, g_unk00875a00, g_unk00875f60);
       programs[4] = Unk006fc310(2, g_unk00875a00, g_unk00876120);
     } else {
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
     }
     programs[15] = Unk006fc310(2, g_unk008736f0, g_unk00878b98);
     if (g_PCSettings.use_hires) {
@@ -16545,7 +16536,7 @@ void NuDeferredFilter::initResources() {
   }
   if (g_PCSettings.allow_vendor_extensions &&
       (d3dCore.depth_texture != 0 || !d3dCore.f750 || d3dCore.f751)) {
-    NuErrorUnk006e40d0();
+    NuErrorUnk006e40d0("");
     return;
   }
   g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk008794d8);
@@ -16598,7 +16589,7 @@ void NuSSAOFilter::initResources() {
       else
         program = Unk006fc310(2, g_unk0088fe58, g_unk00891028);
     } else if (g_PCSettings.allow_vendor_extensions && d3dCore.f751) {
-      NuErrorUnk006e40d0();
+      NuErrorUnk006e40d0("");
     } else {
       program = Unk006fc310(2, g_unk0088fe58, g_unk00891f08);
     }
