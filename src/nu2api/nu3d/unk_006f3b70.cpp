@@ -1186,7 +1186,8 @@ struct Unk6f49e0Vp {
   f32 MinZ;
   f32 MaxZ;
 };
-Unk6f49e0Vp g_nutex_viewport;
+// GLOBAL: LEGOBATMAN 0x00b0ba90
+extern Unk6f49e0Vp g_nutex_viewport;
 
 static __inline void SetVp6f1cf0(i32 x, i32 y, i32 w, i32 h) {
   g_nutex_viewport.X = x;
@@ -1786,14 +1787,10 @@ NUVEC NuRndrDebRangeInv;
 // GLOBAL: LEGOBATMAN 0x029f189c
 i32 g_unk029f189c;
 u32 NuPostEffectInitialisedFlags;
-// GLOBAL: LEGOBATMAN 0x029f1960
-u32 g_unk029f1960;
 // GLOBAL: LEGOBATMAN 0x029f1964
 int nuspecial_shadowLightHaveClipOverrides;
 // GLOBAL: LEGOBATMAN 0x029f1968
 NUVEC g_NumtlUnk_29f1968[8];
-// GLOBAL: LEGOBATMAN 0x029f1968
-NUVEC g_unk029f1968[8];
 // GLOBAL: LEGOBATMAN 0x029f19d4
 i32 g_unk029f19d4;
 // GLOBAL: LEGOBATMAN 0x029f19d8
@@ -4271,13 +4268,12 @@ struct Unk_VtObj;
 i32 FUN_00531520(Unk_VtObj *o);
 extern void *g_unk029d1040;
 
-i32 g_unk029dcd40;
 
 
 
 // FUNCTION: LEGOBATMAN 0x006ef3d0
 void FUN_006ef3d0(i32 mode) {
-  g_unk00b0bab8[g_unk029dcd40] = mode;
+  g_unk00b0bab8[NuPrimCSPos] = mode;
   switch (mode) {
   case 0:
     NuPrimXScale = 0.003125f;

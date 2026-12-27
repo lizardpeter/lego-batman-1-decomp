@@ -36,7 +36,7 @@ extern i32 Paused;
 void NuRndrEndScene();
 
 // GLOBAL: LEGOBATMAN 0x029dcd40
-extern i32 g_unk029dcd40; // coordinate-system stack depth
+extern i32 NuPrimCSPos;
 
 // FUNCTION: LEGOBATMAN 0x006000c0
 InteractiveDisplayManager::InteractiveDisplayManager() {
@@ -241,7 +241,7 @@ IDISPLAY *InteractiveDisplayManager::IsDisplayOfClassPresent(char const *name) {
 void InteractiveDisplayManager::Render(i32 scene) {
   if (scene)
     NuRndrBeginScene(1);
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(1);
   for (i32 i = 0; i < m_oSingleton.count; i++) {
     if (m_oSingleton.displays[i] != 0 &&
@@ -250,8 +250,8 @@ void InteractiveDisplayManager::Render(i32 scene) {
         m_oSingleton.displays[i]->IsVisible())
       m_oSingleton.displays[i]->Render();
   }
-  g_unk029dcd40--;
-  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  NuPrimCSPos--;
+  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
   if (scene)
     NuRndrEndScene();
   m_oSingleton.was_paused = Paused;

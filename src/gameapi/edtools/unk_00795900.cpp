@@ -866,7 +866,7 @@ i32 g_unk02a12598[8]; // saga BaseEditor::blockStart
 // GLOBAL: LEGOBATMAN 0x02a125b8
 i32 g_unk02a125b8; // saga BaseEditor::blockDepth
 // GLOBAL: LEGOBATMAN 0x02a125bf
-char g_unk02a125bf;
+extern char Placeable_CurrentLedFile;
 
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x00796620

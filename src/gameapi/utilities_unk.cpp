@@ -378,8 +378,6 @@ void AnglesBetweenPoints(nuvec_s *from, nuvec_s *to, u16 *vertical,
 // GLOBAL: LEGOBATMAN 0x0095fd14
 nuvec_s v100 = {1.0f, 0.0f, 0.0f};
 NUVEC v010 = {0.0f, 1.0f, 0.0f};
-// GLOBAL: LEGOBATMAN 0x0095fd20
-nuvec_s g_unk0095fd20 = {0.0f, 1.0f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x0095fd38
 nuvec_s g_unk0095fd38 = {1.0f, 1.0f, 1.0f};
 
@@ -1781,10 +1779,10 @@ i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab05a4
-NUMTL *SolidMtl;
+extern NUMTL *SolidMtl;
 
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-NUMTL *SolidMtl3D;
+extern NUMTL *SolidMtl3D;
 
 struct DcoModel {
   u8 pad0[0x14];

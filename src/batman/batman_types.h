@@ -39,7 +39,8 @@ extern i32 g_unk0094d3a4;
 extern i32 g_unk0094d3a8;
 extern i32 g_unk0094d3ac;
 extern i32 g_unk00960578;
-extern i32 g_unk009c5a04;
+// GLOBAL: LEGOBATMAN 0x009c5a04
+extern i32 g_9c5a04;
 extern i32 saveload_autosave;
 extern int g_unk009d5900;
 extern void *g_unk009d58fc;

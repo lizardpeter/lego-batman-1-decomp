@@ -854,7 +854,7 @@ extern i32 g_unk009604b4;
 // GLOBAL: LEGOBATMAN 0x009604b8
 extern i32 g_unk009604b8;
 // GLOBAL: LEGOBATMAN 0x009604bc
-extern i32 g_unk009604bc;
+extern i32 g_9604bc;
 // GLOBAL: LEGOBATMAN 0x009604c0
 extern i32 g_unk009604c0;
 // GLOBAL: LEGOBATMAN 0x009604c4
@@ -914,7 +914,7 @@ extern i32 LEGOCONTEXT_SPECIALMOVE2;
 // GLOBAL: LEGOBATMAN 0x00960530
 extern i32 g_unk00960530;
 // GLOBAL: LEGOBATMAN 0x00960534
-extern i32 g_unk00960534;
+extern i32 g_960534;
 // GLOBAL: LEGOBATMAN 0x00960538
 i32 g_unk00960538 = -1;
 // GLOBAL: LEGOBATMAN 0x0096053c
@@ -952,7 +952,7 @@ extern i32 g_unk0096057c;
 // GLOBAL: LEGOBATMAN 0x00960580
 extern i32 g_unk00960580;
 // GLOBAL: LEGOBATMAN 0x00960584
-i32 g_unk00960584 = -1;
+extern i32 g_unk00960584b;
 // GLOBAL: LEGOBATMAN 0x00960588
 extern i32 g_unk00960588;
 // GLOBAL: LEGOBATMAN 0x0096058c
@@ -974,7 +974,7 @@ extern i32 g_unk009605a8;
 // GLOBAL: LEGOBATMAN 0x009605ac
 extern i32 g_unk009605ac;
 // GLOBAL: LEGOBATMAN 0x009605b0
-extern i32 g_unk009605b0;
+extern i32 g_9605b0;
 // GLOBAL: LEGOBATMAN 0x009605b4
 extern i32 g_unk009605b4;
 // GLOBAL: LEGOBATMAN 0x009605b8
@@ -1479,7 +1479,7 @@ struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00967808
 extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
 // GLOBAL: LEGOBATMAN 0x009c34f8
-extern i32 g_unk009c34f8;
+extern i32 g_9c34f8;
 // GLOBAL: LEGOBATMAN 0x009c582c
 extern i32 g_unk009c582c;
 // GLOBAL: LEGOBATMAN 0x009c5a18
@@ -2328,7 +2328,7 @@ void InitGameAfterConfig(void) {
   g_unk009604b0 = 0x27;
   g_unk009604b4 = 0x28;
   g_unk009604b8 = 0x78;
-  g_unk009604bc = 0x59;
+  g_9604bc = 0x59;
   g_unk009604c0 = 0x3b;
   g_unk009604c4 = 0x3c;
   g_unk009604c8 = 0x2d;
@@ -2358,7 +2358,7 @@ void InitGameAfterConfig(void) {
   LEGOCONTEXT_SPECIALMOVE = 0x74;
   LEGOCONTEXT_SPECIALMOVE2 = 0x30;
   g_unk00960530 = 0x3e;
-  g_unk00960534 = 0x62;
+  g_960534 = 0x62;
   g_unk0096053c = 0x63;
   g_unk00960540 = 0x4a;
   g_unk00960544 = 0xf;
@@ -2376,7 +2376,7 @@ void InitGameAfterConfig(void) {
   g_unk00960578 = 0x1e;
   g_unk0096057c = 0x31;
   g_unk00960580 = 0x32;
-  g_unk00960584 = 0x6d;
+  g_unk00960584b = 0x6d;
   g_unk00960588 = 0x70;
   g_unk0096058c = 0x17;
   g_unk00960590 = 0x3d;
@@ -2387,7 +2387,7 @@ void InitGameAfterConfig(void) {
   g_unk009605a4 = 0x75;
   g_unk009605a8 = 0x36;
   g_unk009605ac = 0x2a;
-  g_unk009605b0 = 0x76;
+  g_9605b0 = 0x76;
   g_unk009605b4 = 0x52;
   g_unk009605b8 = 0x77;
   g_unk009605bc = 0x6a;
@@ -2687,7 +2687,7 @@ void InitGameAfterConfig(void) {
   (*(void **)&g_unk00a95d88) = (void *)Unk_00433870;
   (*(void **)&g_unk00a95d8c) = (void *)Unk_00433860;
   g_unk009363ac = g_unk00936eb0;
-  g_unk009c34f8 = 1;
+  g_9c34f8 = 1;
   g_unk00ac73a8 = 1;
   g_unk00ad39dc = (void *)FUN_004159b0;
   for (i = 0; i < CheatSystem->count; i++) {

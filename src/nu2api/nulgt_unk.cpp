@@ -2601,7 +2601,7 @@ void FUN_007228d0(i32 paused) {
       vertices[2].y = vertices[5].y + offset.y + wobble_y;
       vertices[0].z = vertices[5].z;
       vertices[2].z = vertices[5].z;
-      ++g_unk029dcd40;
+      ++NuPrimCSPos;
       FUN_006ef3d0(0);
       FUN_006f5b20(13, 7, (PrimMtl *)g_unk029ee7f0.f_0);
       for (k = 0; k < 4; ++k) {
@@ -2616,7 +2616,7 @@ void FUN_007228d0(i32 paused) {
                        vertices[k].z);
       }
       NuPrimFlushCount();
-      i32 restore = g_unk00b0bab8[--g_unk029dcd40];
+      i32 restore = g_unk00b0bab8[--NuPrimCSPos];
       FUN_006ef3d0(restore);
       vertices[1].x = vertices[0].x;
       vertices[1].y = vertices[0].y;
@@ -2858,7 +2858,7 @@ void FUN_007233b0(i32 paused) {
         vertices[2].y = vertices[5].y + offset.y + wobble_y;
         vertices[0].z = vertices[5].z;
         vertices[2].z = vertices[5].z;
-        ++g_unk029dcd40;
+        ++NuPrimCSPos;
         FUN_006ef3d0(0);
         FUN_006f5b20(13, 7, (PrimMtl *)g_unk029ee7f0.f_0);
         for (k = 0; k < 4; ++k) {
@@ -2871,7 +2871,7 @@ void FUN_007233b0(i32 paused) {
                          vertices[k].z);
         }
         NuPrimFlushCount();
-        i32 restore = g_unk00b0bab8[--g_unk029dcd40];
+        i32 restore = g_unk00b0bab8[--NuPrimCSPos];
         FUN_006ef3d0(restore);
         vertices[1].x = vertices[0].x;
         vertices[1].y = vertices[0].y;
@@ -2998,7 +2998,7 @@ extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d) {
 extern "C" void RenderPostClearScreen(void) {
   i32 restore_mode;
   Unk029dcd34 *vertex;
-  ++g_unk029dcd40;
+  ++NuPrimCSPos;
   FUN_006ef3d0(1);
   FUN_006f5b20(13, 7, NULL);
   NuPrim2DAddCLRLocal(0x80000000);
@@ -3022,8 +3022,8 @@ extern "C" void RenderPostClearScreen(void) {
   vertex->v = 1.0f;
   NuPrim2DAddXYZ(1.0f, 1.0f, 0.0f);
   NuPrimFlushCount();
-  restore_mode = g_unk00b0bab8[g_unk029dcd40 - 1];
-  --g_unk029dcd40;
+  restore_mode = g_unk00b0bab8[NuPrimCSPos - 1];
+  --NuPrimCSPos;
   FUN_006ef3d0(restore_mode);
 }
 
@@ -3109,7 +3109,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
   camera.mtx.m31 = 0.0f;
   camera.mtx.m32 = 0.0f;
   camera.mtx.m33 = 1.0f;
-  ++g_unk029dcd40;
+  ++NuPrimCSPos;
   FUN_006ef3d0(1);
   for (row = 0; row < rows - 1; ++row) {
     FUN_006f5b20(14, 5, NULL);
@@ -3495,8 +3495,8 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
     x0 += step_x;
     x1 += step_x;
   }
-  --g_unk029dcd40;
-  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  --NuPrimCSPos;
+  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
 }
 
 extern char *g_unk029f4638;
@@ -3522,7 +3522,7 @@ extern i32 g_unk029f4634;
 // GLOBAL: LEGOBATMAN 0x029f463c
 extern u32 g_unk029f463c;
 // GLOBAL: LEGOBATMAN 0x029f1968
-extern NUVEC g_unk029f1968[8];
+extern NUVEC g_NumtlUnk_29f1968[8];
 // GLOBAL: LEGOBATMAN 0x029f2b14
 i32 g_unk029f2b14;
 
@@ -3587,16 +3587,16 @@ void FUN_00726b80(NUVEC *axes, NUMTX *matrix, NUVEC *offset, f32 near_value,
     NUVEC4 *second = &v[1];
     g_unk029f2b14 += 2;
     axis[3].x =
-        (g_unk029f1968[i].x * axis[0].x + g_unk029f1968[i].y * axis[0].y +
-         g_unk029f1968[i].z * axis[0].z) *
+        (g_NumtlUnk_29f1968[i].x * axis[0].x + g_NumtlUnk_29f1968[i].y * axis[0].y +
+         g_NumtlUnk_29f1968[i].z * axis[0].z) *
         axis[4].x;
     axis[3].y =
-        (g_unk029f1968[i].x * axis[1].x + g_unk029f1968[i].y * axis[1].y +
-         g_unk029f1968[i].z * axis[1].z) *
+        (g_NumtlUnk_29f1968[i].x * axis[1].x + g_NumtlUnk_29f1968[i].y * axis[1].y +
+         g_NumtlUnk_29f1968[i].z * axis[1].z) *
         axis[4].y;
     axis[3].z =
-        (g_unk029f1968[i].x * axis[2].x + g_unk029f1968[i].y * axis[2].y +
-         g_unk029f1968[i].z * axis[2].z) *
+        (g_NumtlUnk_29f1968[i].x * axis[2].x + g_NumtlUnk_29f1968[i].y * axis[2].y +
+         g_NumtlUnk_29f1968[i].z * axis[2].z) *
         axis[4].z;
     v[0].x =
         axis[0].x * axis[3].x + axis[1].x * axis[3].y + axis[2].x * axis[3].z;
@@ -3604,17 +3604,17 @@ void FUN_00726b80(NUVEC *axes, NUMTX *matrix, NUVEC *offset, f32 near_value,
         axis[0].y * axis[3].x + axis[1].y * axis[3].y + axis[2].y * axis[3].z;
     v[0].z =
         axis[0].z * axis[3].x + axis[1].z * axis[3].y + axis[2].z * axis[3].z;
-    axis[3].x = (g_unk029f1968[(i + 1) & 7].x * axis[0].x +
-                 g_unk029f1968[(i + 1) & 7].y * axis[0].y +
-                 g_unk029f1968[(i + 1) & 7].z * axis[0].z) *
+    axis[3].x = (g_NumtlUnk_29f1968[(i + 1) & 7].x * axis[0].x +
+                 g_NumtlUnk_29f1968[(i + 1) & 7].y * axis[0].y +
+                 g_NumtlUnk_29f1968[(i + 1) & 7].z * axis[0].z) *
                 axis[4].x;
-    axis[3].y = (g_unk029f1968[(i + 1) & 7].x * axis[1].x +
-                 g_unk029f1968[(i + 1) & 7].y * axis[1].y +
-                 g_unk029f1968[(i + 1) & 7].z * axis[1].z) *
+    axis[3].y = (g_NumtlUnk_29f1968[(i + 1) & 7].x * axis[1].x +
+                 g_NumtlUnk_29f1968[(i + 1) & 7].y * axis[1].y +
+                 g_NumtlUnk_29f1968[(i + 1) & 7].z * axis[1].z) *
                 axis[4].y;
-    axis[3].z = (g_unk029f1968[(i + 1) & 7].x * axis[2].x +
-                 g_unk029f1968[(i + 1) & 7].y * axis[2].y +
-                 g_unk029f1968[(i + 1) & 7].z * axis[2].z) *
+    axis[3].z = (g_NumtlUnk_29f1968[(i + 1) & 7].x * axis[2].x +
+                 g_NumtlUnk_29f1968[(i + 1) & 7].y * axis[2].y +
+                 g_NumtlUnk_29f1968[(i + 1) & 7].z * axis[2].z) *
                 axis[4].z;
     second->x =
         axis[0].x * axis[3].x + axis[1].x * axis[3].y + axis[2].x * axis[3].z;

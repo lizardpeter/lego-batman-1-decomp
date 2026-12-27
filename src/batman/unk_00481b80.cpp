@@ -304,7 +304,8 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
   }
 }
 
-i32 g_unk00960a3c = -1;
+// GLOBAL: LEGOBATMAN 0x00960a3c
+extern i32 buildit_gizmotype_id;
 extern i32 dig_gizmotype_id;
 struct GameObject_s;
 extern GameObject_s *Player[8];
@@ -332,7 +333,7 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
     } else if ((value = NuStrIStr(params[i], "buildit=")) != 0) {
       value += NuStrLen("buildit=");
       void **gizmo =
-          (void **)GizmoFindByName((GIZMOSYS_s *)*flow, g_unk00960a3c, value);
+          (void **)GizmoFindByName((GIZMOSYS_s *)*flow, buildit_gizmotype_id, value);
       if (gizmo != 0 && *gizmo != 0)
         buildit = (char *)*gizmo;
     } else if ((value = NuStrIStr(params[i], "mechanic=")) != 0) {

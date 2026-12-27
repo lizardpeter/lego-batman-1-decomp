@@ -1113,7 +1113,7 @@ extern i32 g_unk00960514;
 // GLOBAL: LEGOBATMAN 0x00960518
 extern i32 g_unk00960518;
 // GLOBAL: LEGOBATMAN 0x00960534
-extern i32 g_unk00960534;
+extern i32 g_960534;
 // GLOBAL: LEGOBATMAN 0x00960558
 extern i32 LEGOCONTEXT_TECHNO;
 // GLOBAL: LEGOBATMAN 0x00960bc4
@@ -1778,8 +1778,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
               (((object->flags_1fc >> 7) & 1) != 0 && g_unk009604ac != -1 &&
                object->character_context == g_unk009604ac &&
                object->b9de == -1) ||
-              (((object->flags_1fc >> 7) & 1) != 0 && g_unk00960534 != -1 &&
-               object->character_context == g_unk00960534 &&
+              (((object->flags_1fc >> 7) & 1) != 0 && g_960534 != -1 &&
+               object->character_context == g_960534 &&
                Unk_00607140((Unk00607140Obj *)object, 0)) ||
               ((object->flags_1fc & 0x80) != 0 && g_unk009604a8 != -1 &&
                object->character_context == g_unk009604a8 &&

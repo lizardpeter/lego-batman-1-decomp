@@ -256,7 +256,7 @@ extern i16 id_DRAGBOMBWATER;
 // GLOBAL: LEGOBATMAN 0x009364b0
 extern i16 id_DRAGBOMBLAND;
 // GLOBAL: LEGOBATMAN 0x009364b4
-extern i16 id_DRAGBOMBBONUS2;
+extern i16 id_DRAGBOMBSPACE;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009c6234
@@ -283,8 +283,8 @@ static __forceinline i32 Unk_DragBombModel() {
     return id_DRAGBOMBWATER;
   if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBLAND] != -1)
     return id_DRAGBOMBLAND;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBBONUS2] != -1)
-    return id_DRAGBOMBBONUS2;
+  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBSPACE] != -1)
+    return id_DRAGBOMBSPACE;
   return id_DRAGBOMBGROUND;
 }
 
@@ -325,7 +325,7 @@ static void FUN_00485540(GIZBOMBGENSYS *system, GIZBOMBGENPROGRESS *progress) {
       NuVecRotateY(&position, &position, Player[index]->u246);
       NuVecAdd(&position, &position, &Player[index]->v80);
       i32 model = Unk_DragBombModel();
-      if (model == id_DRAGBOMBBONUS2) {
+      if (model == id_DRAGBOMBSPACE) {
         bomb = AddDynamicCreature(model, &position, 0, "dragbombbonus", NULL,
                                   NULL, 0, NULL, NULL, 0, 0, NULL);
       } else {
@@ -409,7 +409,7 @@ void GizBombGens_Update(void *world_ptr, void *system_ptr, f32 dt) {
                                     &position, 2, 1, 1);
           if (netclient == 0) {
             i32 model = Unk_DragBombModel();
-            if (model == id_DRAGBOMBBONUS2) {
+            if (model == id_DRAGBOMBSPACE) {
               generator->bomb =
                   AddDynamicCreature(model, &position, 0, "dragbombbonus", NULL,
                                      NULL, 1, NULL, NULL, 0, 0, NULL);

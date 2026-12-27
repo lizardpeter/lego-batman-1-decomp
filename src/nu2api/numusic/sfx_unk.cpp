@@ -220,7 +220,7 @@ void NuSoundUnk00535320(int p1, int p2, int p3, int p4, float p5, int p6,
 // GLOBAL: LEGOBATMAN 0x0094eaac
 extern f32 g_nuSoundFadeStart;
 // GLOBAL: LEGOBATMAN 0x0094eaa8
-f32 g_unk0094eaa8 = 15.0f;
+extern f32 g_nuSoundFadeEnd;
 // GLOBAL: LEGOBATMAN 0x0095d914
 u32 g_nuSoundSeed = 0x20558057;
 // GLOBAL: LEGOBATMAN 0x00a2957c
@@ -275,9 +275,9 @@ void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch) {
   if (SFX_INFO(sfx_id).falloff_near != 0.0f ||
       SFX_INFO(sfx_id).falloff_far != 0.0f) {
     saved_fade_start = g_nuSoundFadeStart;
-    saved_fade_end = g_unk0094eaa8;
+    saved_fade_end = g_nuSoundFadeEnd;
     g_nuSoundFadeStart = saved_fade_start * SFX_INFO(sfx_id).falloff_near * 0.5;
-    g_unk0094eaa8 = SFX_INFO(sfx_id).falloff_far * saved_fade_end / 15.0;
+    g_nuSoundFadeEnd = SFX_INFO(sfx_id).falloff_far * saved_fade_end / 15.0;
   }
 
   listener = (SfxListenerView *)FUN_00533d90();
@@ -290,11 +290,11 @@ void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch) {
                 (position->y - listener->position.y) +
             (position->z - listener->position.z) *
                 (position->z - listener->position.z) >
-        g_unk0094eaa8 * g_unk0094eaa8) {
+        g_nuSoundFadeEnd * g_nuSoundFadeEnd) {
       if (SFX_INFO(sfx_id).falloff_near != 0.0f ||
           SFX_INFO(sfx_id).falloff_far != 0.0f) {
         g_nuSoundFadeStart = saved_fade_start;
-        g_unk0094eaa8 = saved_fade_end;
+        g_nuSoundFadeEnd = saved_fade_end;
       }
       return;
     }
@@ -384,7 +384,7 @@ void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch) {
   if (SFX_INFO(sfx_id).falloff_near != 0.0f ||
       SFX_INFO(sfx_id).falloff_far != 0.0f) {
     g_nuSoundFadeStart = saved_fade_start;
-    g_unk0094eaa8 = saved_fade_end;
+    g_nuSoundFadeEnd = saved_fade_end;
   }
 }
 
@@ -479,8 +479,6 @@ SfxEntryView *g_soundInfoDefaults;
 // GLOBAL: LEGOBATMAN 0x009f7a38
 NUVEC edanim_cam_pos;
 i32 edanim_next_param;
-// GLOBAL: LEGOBATMAN 0x00a0f878
-i32 g_unk00a0f878; // GLOBAL: LEGOBATMAN 0x00a0f8cc
 i32 g_unk00a0f8cc[8];
 // GLOBAL: LEGOBATMAN 0x00a28b34
 static i32 g_soundNameIndex = 0;
@@ -1073,8 +1071,6 @@ void Unk_0055a790(f32 value) { Music.f_14 = value; }
 f32 MusicVolume = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00a28b4c
 i32 g_unk00a28b4c;
-// GLOBAL: LEGOBATMAN 0x00a28b50
-i32 g_unk00a28b50;
 void NuSound3SetStreamVolume(int which, int vol);
 
 // from saga-pc gameapi/gameliball.cpp

@@ -136,7 +136,7 @@ extern u8 g_unk029dcc13;
 // GLOBAL: LEGOBATMAN 0x029dcd38
 extern i32 g_unk029dcd38; // 2D prim vertex count
 // GLOBAL: LEGOBATMAN 0x029dcd40
-extern i32 g_unk029dcd40; // coordinate-system stack depth
+extern i32 NuPrimCSPos;
 
 static void NuPrim2DAddCLR(u32 c) {
   if (g_unk029dcc13)
@@ -166,14 +166,14 @@ static void NuPrim2DAddXYZInline(f32 x, f32 y, f32 z) {
 
 // 15 bytes, cs in eax: push a coordinate system. Name unproven.
 static void NuPrimPushCoordSystemInline(i32 cs) {
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(cs);
 }
 
 // 28 bytes: pop back to the previous coordinate system. Name unproven.
 static void NuPrimPopCoordSystemInline(void) {
-  g_unk029dcd40--;
-  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  NuPrimCSPos--;
+  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
 }
 
 // 18 bytes, out in esi, v in eax: normalise xyz, w = 1; name unproven.

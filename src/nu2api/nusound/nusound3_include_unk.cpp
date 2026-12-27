@@ -715,7 +715,8 @@ struct CamResetWorld {
 };
 extern i32 MiniCutCam;
 struct Unk41a080Spline;
-Unk41a080Spline *ObstacleCamSpl;
+// GLOBAL: LEGOBATMAN 0x00acb114
+extern Unk41a080Spline *ObstacleCamSpl;
 extern void FUN_00616390(void);
 
 // FUNCTION: LEGOBATMAN 0x005a26f0

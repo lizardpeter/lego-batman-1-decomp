@@ -376,18 +376,13 @@ u16 g_unk009364d4 = 65535;
 // GLOBAL: LEGOBATMAN 0x009364d8
 u16 g_unk009364d8 = 65535;
 u16 g_9364dc = 65535;
-// GLOBAL: LEGOBATMAN 0x009364dc
-u16 g_unk009364dc = 65535;
 u16 g_9364e0 = 65535;
-// GLOBAL: LEGOBATMAN 0x009364e0
-u16 g_unk009364e0 = 65535;
 // GLOBAL: LEGOBATMAN 0x009364f8
 u16 g_unk009364f8 = 65535;
 // GLOBAL: LEGOBATMAN 0x009364b0
 i16 id_DRAGBOMBLAND = -1;
 // GLOBAL: LEGOBATMAN 0x009364b4
 i16 id_DRAGBOMBSPACE = -1;
-i16 id_DRAGBOMBBONUS2 = -1;
 
 // Batman's version of saga legoapi/characters/core/(*(CHARCONFIG_s *)&charconfig).cpp; the
 // function names come from the Mac build (same calls, same order).

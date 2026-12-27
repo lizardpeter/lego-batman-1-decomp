@@ -91,10 +91,6 @@ static VARIPTR g_stream_29d1074 = {0};
 i32 g_stream_29dcc54;
 // GLOBAL: LEGOBATMAN 0x029dcc58
 i32 g_stream_29dcc58;
-// GLOBAL: LEGOBATMAN 0x029dcc60
-i32 g_unk029dcc60;
-// GLOBAL: LEGOBATMAN 0x029dcc64
-i32 g_unk029dcc64;
 // GLOBAL: LEGOBATMAN 0x00b05ffc
 extern char g_unk00b05ffc[];
 // GLOBAL: LEGOBATMAN 0x02993f78

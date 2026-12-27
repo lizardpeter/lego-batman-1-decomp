@@ -3593,7 +3593,7 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
       space_width = font->space_width * *font->x_scale;
     }
 
-    g_unk029dcd40++;
+    NuPrimCSPos++;
     FUN_006ef3d0(0);
     is_3d = flags & 4;
     if (is_3d) {
@@ -3679,8 +3679,8 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
     } else {
       NuPrimFlushCount();
     }
-    g_unk029dcd40--;
-    FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+    NuPrimCSPos--;
+    FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
   }
 }
 

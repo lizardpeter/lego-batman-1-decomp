@@ -2716,8 +2716,6 @@ void Unk_006cc6a0(i32 value) { (*(i32 *)&g_unk00ad75b0) = value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad75b8
 i32 g_unk00ad75b8;
-// GLOBAL: LEGOBATMAN 0x00ad75c4
-i32 g_unk00ad75c4;
 
 // FUNCTION: LEGOBATMAN 0x006cc6b0
 void Unk_006cc6b0(i32 value) { g_unk00ad75b8 = value; }
@@ -2976,8 +2974,6 @@ INSTNUGCUTSCENE *(*g_Defrag_ad7530)(void *);
 // GLOBAL: LEGOBATMAN 0x00ad7538
 CUT_CLEANUP_ENTRY *g_Defrag_ad7538;
 i32 g_cutAnyFlagged_ad7540;
-// GLOBAL: LEGOBATMAN 0x00ad7540
-i32 g_unk00ad7540;
 // GLOBAL: LEGOBATMAN 0x00ad75d8
 i32 g_Defrag_ad75d8;
 struct CutCleanupInst_s;

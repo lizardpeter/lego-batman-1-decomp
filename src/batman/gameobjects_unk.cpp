@@ -950,7 +950,8 @@ extern WORLDINFO_s *WORLD;
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 g_unk009c9f68;
-extern u16 g_unk009364dc;
+// GLOBAL: LEGOBATMAN 0x009364dc
+extern u16 g_9364dc;
 extern f32 g_unk0096549c;
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0093f990
@@ -1016,7 +1017,7 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
     rider->context = -1;
     if (special == 0) {
       FUN_004a4040(0, (Obj_004a4040 *)rider);
-      if (object->id == g_unk009364dc) {
+      if (object->id == g_9364dc) {
         f32 saved = g_unk0096549c;
         g_unk0096549c = 0.5f;
         FUN_00638420((char *)rider, (char *)object);

@@ -2487,7 +2487,7 @@ struct PrimStream_s;
 // GLOBAL: LEGOBATMAN 0x029dcd38
 extern i32 g_unk029dcd38;
 // GLOBAL: LEGOBATMAN 0x029dcd40
-extern i32 g_unk029dcd40;
+extern i32 NuPrimCSPos;
 // GLOBAL: LEGOBATMAN 0x029f3e60
 extern struct numtl_s *g_unk029f3e60;
 // GLOBAL: LEGOBATMAN 0x029f3e64
@@ -2529,7 +2529,7 @@ void OccluderSet::RenderOccluders(bool depth_only) const {
   }
   u32 colour;
   if (queries_prepared) {
-    g_unk029dcd40++;
+    NuPrimCSPos++;
     FUN_006ef3d0(1);
     FUN_006f5b20(12, 5, (PrimMtl *)material);
     for (u32 i = 0; i != count; ++i) {
@@ -2561,8 +2561,8 @@ void OccluderSet::RenderOccluders(bool depth_only) const {
                      record.transformed[0].z);
     }
     NuPrimFlushCount();
-    g_unk029dcd40--;
-    FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+    NuPrimCSPos--;
+    FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
   } else {
     FUN_006f5cc0(12, 5, (PrimMtl *)material, 0);
     for (u32 i = 0; i != count; ++i) {

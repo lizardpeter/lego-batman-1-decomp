@@ -392,7 +392,8 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 extern i32 FreePlay;
 extern i32 g_unk00ab090c;
-extern i32 g_unk00aca420;
+// GLOBAL: LEGOBATMAN 0x00aca420
+extern i32 g_unkaca420;
 extern i16 g_unk009cd6ec;
 extern i16 g_unk009cd6f0;
 extern u16 g_unk009c8f2c[2];
@@ -481,7 +482,7 @@ void FUN_004dbe70(void) {
       if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
           (Paused != 0 ||
            (NetPaused != 0 &&
-            (g_unk00aca420 != 0 ||
+            (g_unkaca420 != 0 ||
              (((WorldView04de700 *)WORLD)->area_index != -1 &&
               ((Unk4dbe70Save *)((char *)Game_))
                       ->area_save[((WorldView04de700 *)WORLD)->area_index]
@@ -1395,7 +1396,7 @@ void FUN_004de8f0(i32 paused) {
       if (SuperStory == 0 && ChallengeMode == 0 &&
           (MISSIONDATA *)Mission_Active(NULL) == NULL && Arcade == 0 &&
           (((WorldView04de700 *)WORLD)->f130->flags & 0x10) != 0 &&
-          (g_unk00aca420 == 2 ||
+          (g_unkaca420 == 2 ||
            ((Unk4dbe70Save *)((char *)Game_))
                    ->area_save[((WorldView04de700 *)WORLD)->area_index]
                    .red_brick_collected != 0) &&
@@ -1839,7 +1840,8 @@ class GameThingManager;
 extern GameThingManager *g_sfxThingManager;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
-extern i32 g_unk029dcd40;
+// GLOBAL: LEGOBATMAN 0x029dcd40
+extern i32 NuPrimCSPos;
 extern f32 FRAMETIME;
 extern f32 g_unk009cadec;
 struct numtl_s;

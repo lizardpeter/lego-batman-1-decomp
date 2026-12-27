@@ -77,7 +77,7 @@ IUnknown *g_nutex_029dcbe8;
 // GLOBAL: LEGOBATMAN 0x029dcbec
 void *g_nutex_029dcbec;
 // GLOBAL: LEGOBATMAN 0x029dcbf0
-void *g_nutex_029dcbf0;
+extern void *g_nutex_029dcbf0;
 // GLOBAL: LEGOBATMAN 0x00b0ba90
 D3DVIEWPORT9 g_nutex_viewport;
 // GLOBAL: LEGOBATMAN 0x00b0bab0

@@ -167,7 +167,7 @@ void Unk_005c8120(void) {}
 void WorldInfo_InitOnce(void) { memset(((WORLDINFO *)&g_unk00ab39e8), 0, 0xa790); }
 
 // GLOBAL: LEGOBATMAN 0x00960894
-WORLDINFO *WORLD = &((WORLDINFO *)&g_unk00ab39e8)[0];
+extern WORLDINFO *WORLD;
 
 // from saga legoapi/world/world.cpp
 // FUNCTION: LEGOBATMAN 0x005c8150

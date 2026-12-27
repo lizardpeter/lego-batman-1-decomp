@@ -83,7 +83,8 @@ static ListNodeView *g_listA_ad74d0 = 0;
 // GLOBAL: LEGOBATMAN 0x00ad7534
 static ListNodeView *g_listB_ad7534 = 0;
 struct CUT_LOCATOR_FUNCTION_ENTRY;
-CUT_LOCATOR_FUNCTION_ENTRY *CutSceneLocatorFunctions;
+// GLOBAL: LEGOBATMAN 0x00ad75c4
+extern CUT_LOCATOR_FUNCTION_ENTRY *CutSceneLocatorFunctions;
 
 // FUNCTION: LEGOBATMAN 0x006c9040
 void Unk_006c9040(void) { g_listA_ad74d0 = 0; }

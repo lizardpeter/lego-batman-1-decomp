@@ -940,7 +940,7 @@ extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c5a04
-extern i32 g_unk009c5a04;
+extern i32 g_9c5a04;
 struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x009364c4
 extern u16 g_unk009364c4;
@@ -973,7 +973,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
     if (((CableContextInfo *)CInfo)[context].flags & 0x8000) {
       continue;
     }
-    if (g_unk009c5a04 != 0) {
+    if (g_9c5a04 != 0) {
       if (context == 0x3b || context == 0x17 || context == 0x41 ||
           context == 0x3d) {
         continue;

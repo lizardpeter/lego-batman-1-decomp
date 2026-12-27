@@ -149,7 +149,7 @@ Unk504850Giz *g_unk009c9fc8;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x0093e144
-i32 g_93e144 = -1;
+extern i32 force_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x009cedb8
 extern i32 g_9cedb8;
 
@@ -241,7 +241,7 @@ void SlumsB_Init(WORLDINFO_s *world_) {
     if (netclient == 0) {
       sprintf(buf, "disco_off%d", i + 1);
       g_9cf3ec[i] =
-          GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys, g_93e144, buf);
+          GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys, force_gizmotype_id, buf);
     }
   }
   g_9cedb8 = 0;

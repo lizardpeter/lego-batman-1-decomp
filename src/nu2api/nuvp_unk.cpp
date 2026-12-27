@@ -281,14 +281,15 @@ void RenderPostViewportReset(void) {
   NuVpSetRegions(0.0f, 0.0f, width, height, 0.0f, 0.0f, width, height);
 }
 
-extern i32 g_unk029dcd40;
+// GLOBAL: LEGOBATMAN 0x029dcd40
+extern i32 NuPrimCSPos;
 extern i32 g_unk029f19d4;
 extern u32 g_unk029f1880;
 
 // FUNCTION: LEGOBATMAN 0x0071a970
 void FUN_0071a970(u32 *p, i32 b) {
   NuRndrRoundDownTo24(p, b);
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(0);
   g_unk029f19d4 = 0;
   g_unk029f1880 = (*p + 15) & ~15;
@@ -1768,7 +1769,7 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
   if (maxd <= 0.0f) {
     maxd = 1000000.0f;
   }
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(1);
   width = width / (f32)(PS2_VREZ_W >> 1);
   CurveV4 *out = 0;
@@ -1863,8 +1864,8 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
     }
   }
   NuPrimFlushCount();
-  g_unk029dcd40--;
-  FUN_006ef3d0(g_unk00b0bab8[g_unk029dcd40]);
+  NuPrimCSPos--;
+  FUN_006ef3d0(g_unk00b0bab8[NuPrimCSPos]);
 }
 
 struct NUWIND {

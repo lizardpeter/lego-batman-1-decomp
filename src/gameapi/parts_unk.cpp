@@ -1430,8 +1430,6 @@ extern i32 edanim_sound_mode;
 i32 g_unk00a29588;
 // GLOBAL: LEGOBATMAN 0x0095ded4
 i32 EDPP_SCALE_TYPES = 20;
-// GLOBAL: LEGOBATMAN 0x0095dee8
-i32 g_unk0095dee8 = 4; // GLOBAL: LEGOBATMAN 0x0095df3c
 i32 g_unk0095df3c = 6; // GLOBAL: LEGOBATMAN 0x0095df40
 i32 debris_update_delay = 3;
 

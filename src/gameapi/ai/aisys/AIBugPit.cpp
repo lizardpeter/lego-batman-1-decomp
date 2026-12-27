@@ -56,8 +56,6 @@
 // GLOBAL: LEGOBATMAN 0x00ad68ec
 u8 (*g_unk00ad68ec)(char *name);
 
-// GLOBAL: LEGOBATMAN 0x00ad4524
-i32 g_unk00ad4524;
 
 // GLOBAL: LEGOBATMAN 0x00ad4514
 i32 condition_has_no_goto;
@@ -1052,7 +1050,7 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path,
         AIDebugUnk006a10a0(filename);
       }
       if (file == 0 && ai_onlyusepackfile != 0) {
-        if (g_unk00ad4524 == 1) {
+        if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10b0(filename);
         } else {
           AIDebugUnk006a10a0(filename);

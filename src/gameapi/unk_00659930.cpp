@@ -139,7 +139,8 @@ struct Unk659a20Climb {
   u32 flags;
   char pad4[0x1c - 4];
 };
-extern i32 g_unk009604bc;
+// GLOBAL: LEGOBATMAN 0x009604bc
+extern i32 g_9604bc;
 extern i32 g_unk009604b8;
 i16 g_unk00961928 = -1;
 i16 g_unk0096192c = -1;
@@ -155,7 +156,7 @@ i32 FUN_00659a20(Unk659c10Obj *o, i32 *out_angle, i32 *out_type, i32 *out_diff,
   i32 difference;
   u16 input_angle;
   u16 angle;
-  if ((g_unk009604bc != -1 && obj->b9db == g_unk009604bc) ||
+  if ((g_9604bc != -1 && obj->b9db == g_9604bc) ||
       (g_unk009604b8 != -1 && obj->b9db == g_unk009604b8) ||
       (g_unk0096049c != -1 && obj->b9db == g_unk0096049c && obj->b9df == 9)) {
     pushing_obstacle = 1;
@@ -358,7 +359,6 @@ struct Unk659fb0Obj {
 };
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
-extern i32 g_unk009604bc;
 
 static __inline void EndForce_00659fb0(Unk659fb0Obj *obj) {
   obj->f1250 = 0.0f;
@@ -369,7 +369,7 @@ static __inline void EndForce_00659fb0(Unk659fb0Obj *obj) {
 void ReleasePush(Unk659fb0Obj *obj) {
   i32 id = obj->b9db;
   if (((Unk659fb0Info *)CInfo)[id].flags & 0x2000) {
-    if (g_unk009604bc != -1 && id == g_unk009604bc) {
+    if (g_9604bc != -1 && id == g_9604bc) {
       GameCam_Blend(0, 0.5f, 0.0f, 1);
     } else if (g_unk009604b4 != -1 && id == g_unk009604b4) {
       if (obj->f9bc && (obj->f9bc->faa & 0x80)) {
@@ -457,8 +457,6 @@ struct Unk65a100World {
 
 // GLOBAL: LEGOBATMAN 0x009604b8
 extern i32 g_unk009604b8;
-// GLOBAL: LEGOBATMAN 0x009604bc
-extern i32 g_unk009604bc;
 struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
@@ -489,7 +487,7 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
     return 0;
   }
   Unk65a100Entry *e = &((Unk65a100Entry *)&g_unk00ad1d60)[obj->b24c];
-  if (g_unk009604bc != -1 && obj->b9db == g_unk009604bc) {
+  if (g_9604bc != -1 && obj->b9db == g_9604bc) {
     e->timer = 0.0f;
   } else if (obj->b9db == g_unk009604b8) {
     obj->f98c = obj->f98c + FRAMETIME;
@@ -819,7 +817,7 @@ void PushCode(PushObj *object, i32 allow_push) {
       object->character_context != g_unk009604a4) {
     pushing = 0;
     if (object->pad->input_magnitude > 0.0f ||
-        (g_unk009604bc != -1 && object->character_context == g_unk009604bc) ||
+        (g_9604bc != -1 && object->character_context == g_9604bc) ||
         (g_unk009604b8 != -1 && object->character_context == g_unk009604b8)) {
       object->platform_push_timer -= FRAMETIME;
       if (object->platform_push_timer < 0.0f) {
@@ -958,7 +956,7 @@ void PushCode(PushObj *object, i32 allow_push) {
               }
             }
           }
-        } else if (g_unk009604bc != -1) {
+        } else if (g_9604bc != -1) {
           PushObstacle *obstacle = (PushObstacle *)GizObstacle_FindNearest(
               (GIZOBSTACLESYS_s *)((Unk65a100World *)((
                                        Unk00659cc0World *)WORLD))
@@ -970,7 +968,7 @@ void PushCode(PushObj *object, i32 allow_push) {
                !object->player_active ||
                (g_unk009604b8 != -1 &&
                 object->character_context == g_unk009604b8))) {
-            object->character_context = (i8)g_unk009604bc;
+            object->character_context = (i8)g_9604bc;
             object->obstacle_timer = 0.75f;
             object->obstacle = obstacle;
             object->context_variant = (i8)surface;
@@ -1030,7 +1028,7 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
   }
 
-  if (g_unk009604bc != -1 && object->character_context == g_unk009604bc) {
+  if (g_9604bc != -1 && object->character_context == g_9604bc) {
     f32 direction = 0.0f;
     f32 old_timer = object->context_timer;
     i32 forward = 0;
@@ -1115,7 +1113,7 @@ void PushCode(PushObj *object, i32 allow_push) {
       if (object->context_timer > AnimDuration(object->type15b0,
                                                object->context_animation, 0.0f,
                                                0.0f, 1)) {
-        if (g_unk009604bc != -1 && object->character_context == g_unk009604bc) {
+        if (g_9604bc != -1 && object->character_context == g_9604bc) {
           Hint_SetComplete(g_unk00960da0);
         }
         GameCam_Blend(NULL, 0.5f, 0.0f, 1);

@@ -567,14 +567,15 @@ struct Unk432290Obj {
 };
 
 extern i32 g_unk009c5a00;
-i32 g_unk009c5a04;
+// GLOBAL: LEGOBATMAN 0x009c5a04
+extern i32 g_9c5a04;
 
 // FUNCTION: LEGOBATMAN 0x00432290
 u32 FUN_00432290(Unk432290Obj *obj) {
   if (g_unk009c5a00 != 0) {
     return 1;
   }
-  if (g_unk009c5a04 != 0) {
+  if (g_9c5a04 != 0) {
     return 1;
   }
   return (obj->chr->data->flags & 0x800000) != 0;

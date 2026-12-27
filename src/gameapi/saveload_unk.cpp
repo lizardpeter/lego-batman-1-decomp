@@ -2022,7 +2022,6 @@ void MenuText3DShadow(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 extern f32 MENUDY;
 extern char *g_txt_GEN_SELECT;
 extern u16 *g_txt_GEN_BACK;
-f32 g_unk0099e3cc = -0.10664f;
 extern f32 g_unk0099f02c;
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
 extern "C" i32 PcInput_PortIsUC(i32 port);
@@ -2787,7 +2786,6 @@ extern "C" VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
 
 // GLOBAL: LEGOBATMAN 0x0099e3b4
 extern f32 MenuTopY;
-f32 g_unk0099e3b4 = 0.8f;
 
 // FUNCTION: LEGOBATMAN 0x006c6360
 void Unk_006c6360(char *text, i32 red, i32 green, i32 blue) {

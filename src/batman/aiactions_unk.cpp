@@ -1504,7 +1504,7 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
             (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
             2, goal_range);
         packet->goal_speed_mode = 1;
-      } else if (g_unk009c5a04 == 0 && g_unk009c5a00 == 0 &&
+      } else if (g_9c5a04 == 0 && g_unk009c5a00 == 0 &&
                  distance_squared + distance_squared / 10.0 <
                      (goal_range + aitol) * (goal_range + aitol) &&
                  (processor->action_data_1 & 2) != 0) {
@@ -1515,7 +1515,7 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
             (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
             2, retreat_parameter);
         packet->goal_speed_mode = 0;
-      } else if (g_unk009c5a04 == 0 &&
+      } else if (g_9c5a04 == 0 &&
                  distance_squared >
                      (goal_range + aitol) * (goal_range + aitol)) {
         AIMoveInstruction(
@@ -1524,7 +1524,7 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
             (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
             1, goal_range);
         packet->goal_speed_mode = 0;
-      } else if (g_unk009c5a04 != 0 &&
+      } else if (g_9c5a04 != 0 &&
                  distance_squared >
                      (goal_range + aitol) * (goal_range + aitol) &&
                  (processor->action_data_1 & 2) == 0) {

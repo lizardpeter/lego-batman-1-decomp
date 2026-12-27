@@ -357,7 +357,7 @@ extern i16 id_DRAGBOMBWATER;
 // GLOBAL: LEGOBATMAN 0x009364b0
 extern i16 id_DRAGBOMBLAND;
 // GLOBAL: LEGOBATMAN 0x009364b4
-extern i16 id_DRAGBOMBBONUS2;
+extern i16 id_DRAGBOMBSPACE;
 // GLOBAL: LEGOBATMAN 0x00936494
 extern i16 g_unk00936494;
 // GLOBAL: LEGOBATMAN 0x0093b0a4
@@ -551,7 +551,7 @@ void FUN_00443f20(AiSelectSys *system, i32 count, AiAlertObj **objects,
                      goody->owner->id == id_DRAGBOMBAIR ||
                      goody->owner->id == id_DRAGBOMBWATER ||
                      goody->owner->id == id_DRAGBOMBLAND ||
-                     goody->owner->id == id_DRAGBOMBBONUS2) {
+                     goody->owner->id == id_DRAGBOMBSPACE) {
             baddy_object->excluded_opponents |= (u64)1 << goody->object_id;
           } else if (baddy_object->id == g_unk00936494) {
             goody->owner->excluded_opponents |= (u64)1 << goody->object_id;
@@ -3511,8 +3511,10 @@ void *g_unk00ad6948;
 void *g_unk00ad694c;
 extern f32 default_path_heighttol;
 extern u8 AiLoadActivationDifficulty;
-u8 g_unk00ad52cc;
-u8 g_unk00ad52cd;
+// GLOBAL: LEGOBATMAN 0x00ad52cc
+extern i8 AiLoadMinimumRespawnCount;
+// GLOBAL: LEGOBATMAN 0x00ad52cd
+extern u8 AiLoadMaximumRespawnCount;
 extern f32 AiLoadMinimumRespawnTime;
 extern f32 AiLoadMaximumRespawnTime;
 void RegisterAIScriptActions(AIACTIONENTRY_s *);
@@ -3574,9 +3576,9 @@ void FUN_00447d00() {
   }
   default_path_heighttol = 0.2f;
   AiLoadActivationDifficulty = 1;
-  g_unk00ad52cc = 0;
+  AiLoadMinimumRespawnCount = 0;
   AiLoadMinimumRespawnTime = 0.0f;
-  g_unk00ad52cd = 0;
+  AiLoadMaximumRespawnCount = 0;
   AiLoadMaximumRespawnTime = 0.0f;
   SetScriptErrorLevel(1);
   (*(i32 *)&g_unkac74ec) = 0;
@@ -4801,7 +4803,6 @@ extern "C++" i32 Arcade_GetMode(u32 *flags);
 // GLOBAL: LEGOBATMAN 0x009cac1c
 extern i32 g_unk009cac1c;
 extern i16 id_DRAGBOMBLAND;
-extern i16 id_DRAGBOMBBONUS2;
 // GLOBAL: LEGOBATMAN 0x009693f0
 extern i32 complexsockposition_forcesock;
 // GLOBAL: LEGOBATMAN 0x009c5a58
@@ -4863,7 +4864,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
   if (g_unk009cac1c != 0 &&
       (model != id_DRAGBOMBGROUND || model != id_DRAGBOMBAIR ||
        model != id_DRAGBOMBWATER || model != id_DRAGBOMBLAND ||
-       model != id_DRAGBOMBBONUS2)) {
+       model != id_DRAGBOMBSPACE)) {
     return NULL;
   }
   if (Arcade_GetMode(NULL) == 0 || (u32)model > 0x147 ||

@@ -642,8 +642,6 @@ extern i32 CUTSTOPGAME;
 GameFog_unk GameFogOld;
 // GLOBAL: LEGOBATMAN 0x00a97c60
 static GameFog_unk GameFogNew;
-// GLOBAL: LEGOBATMAN 0x00a97ce0
-i32 g_unk00a97ce0[2];
 // GLOBAL: LEGOBATMAN 0x00a97c40
 f32 dof_fstop;
 // GLOBAL: LEGOBATMAN 0x0095f840
@@ -1349,8 +1347,6 @@ extern i32 g_unk00a97d58; // pause_rt
 i32 g_unk00a97d5c; // LevelCompletionFallbackFlagPC
 // GLOBAL: LEGOBATMAN 0x00a97d54
 i32 g_unk00a97d54; // old_pause_state
-// GLOBAL: LEGOBATMAN 0x00a97d30
-i32 g_unk00a97d30; // screendump
 // GLOBAL: LEGOBATMAN 0x00a97d68
 i32 (*g_unk00a97d68)(void); // PauseRenderOffFn
 // GLOBAL: LEGOBATMAN 0x0095f84c
@@ -1441,7 +1437,7 @@ extern "C" void HandleStillRender(void) {
   } else {
     g_unk00a97d34 = 1;
   }
-  if (g_unk00a97d30 != 0) {
+  if (screendump != 0) {
     g_unk00a97d34 = 0;
   }
   g_unk00a97d5c = 0;

@@ -79,8 +79,6 @@ struct NuTexAnm {
 
 // GLOBAL: LEGOBATMAN 0x029f1888
 NuTexAnmProg *g_texAnmProg;
-// GLOBAL: LEGOBATMAN 0x009a6ddc
-i32 g_unk009a6ddc = -1;
 // GLOBAL: LEGOBATMAN 0x029f2d98
 u32 g_unk029f2d98;
 i32 NuLgtArcLaserFrame;
@@ -101,11 +99,7 @@ variptr_u *NuDisplayListStreamCursor;
 // GLOBAL: LEGOBATMAN 0x029f3d90
 i32 g_unk029f3d90;
 i32 NuPostEffectsRan;
-// GLOBAL: LEGOBATMAN 0x029f3dfc
-i32 g_unk029f3dfc;
 u8 NuPostLastFrameEffect;
-// GLOBAL: LEGOBATMAN 0x029f3e00
-u8 g_unk029f3e00;
 // GLOBAL: LEGOBATMAN 0x029f3e01
 u8 ForcePlayEndFrame;
 // GLOBAL: LEGOBATMAN 0x029f3e02
@@ -183,14 +177,10 @@ int NumQuatPushes;
 i32 special_debug;
 // GLOBAL: LEGOBATMAN 0x029f3f10
 unsigned int nuspecial_draw_state;
-// GLOBAL: LEGOBATMAN 0x029f3f24
-f32 g_unk029f3f24;
 f32 qfnt_offscale_y;
 // GLOBAL: LEGOBATMAN 0x029f3f28
 f32 g_unk029f3f28;
 f32 nuqfnt_space_width;
-// GLOBAL: LEGOBATMAN 0x029f3f2c
-f32 g_unk029f3f2c;
 // GLOBAL: LEGOBATMAN 0x029f3f30
 vufnt_s *system_qfont;
 i32 nuqfnt_cs_mode;

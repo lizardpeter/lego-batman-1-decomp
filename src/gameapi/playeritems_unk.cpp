@@ -7963,7 +7963,8 @@ i32 FUN_0063acd0(Unk63acd0Obj *obj, i32 idx, Unk5e7600Ent *ents, i32 n,
   return CollectMatching(obj->p50, ents, n, 0x10, out, max);
 }
 
-extern i32 g_unk009605b0;
+// GLOBAL: LEGOBATMAN 0x009605b0
+extern i32 g_9605b0;
 
 // FUNCTION: LEGOBATMAN 0x0063ad70
 void FUN_0063ad70(char *obj, char *target, i32 idx) {
@@ -7972,7 +7973,7 @@ void FUN_0063ad70(char *obj, char *target, i32 idx) {
   i32 has = (*(i32 **)(*(char **)(obj + 0x50) + 0xc))[idx] != 0;
   if (target) {
     if (*(f32 *)(obj + 0x1270) > zero) {
-      i32 g = g_unk009605b0;
+      i32 g = g_9605b0;
       if (g != -1) {
         *(f32 *)(obj + 0x1270) = zero;
         *(u8 *)(obj + 0x9db) = (u8)g;

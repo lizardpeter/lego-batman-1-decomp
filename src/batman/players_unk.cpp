@@ -1026,8 +1026,6 @@ i32 g_unk00960524 = -1;
 // GLOBAL: LEGOBATMAN 0x00960530
 i32 g_unk00960530 = -1;
 i32 g_960534 = -1;
-// GLOBAL: LEGOBATMAN 0x00960534
-i32 g_unk00960534 = -1;
 // GLOBAL: LEGOBATMAN 0x0096053c
 i32 g_unk0096053c = -1;
 // GLOBAL: LEGOBATMAN 0x00960540
@@ -1077,8 +1075,6 @@ i32 g_unk009605a8 = -1;
 // GLOBAL: LEGOBATMAN 0x009605ac
 i32 g_unk009605ac = -1;
 i32 g_9605b0 = -1;
-// GLOBAL: LEGOBATMAN 0x009605b0
-i32 g_unk009605b0 = -1;
 // GLOBAL: LEGOBATMAN 0x009605b4
 i32 g_unk009605b4 = -1;
 // GLOBAL: LEGOBATMAN 0x009605c0
@@ -1096,8 +1092,6 @@ i32 g_unk009604b4 = -1;
 // GLOBAL: LEGOBATMAN 0x009604b8
 i32 g_unk009604b8 = -1;
 i32 g_9604bc = -1;
-// GLOBAL: LEGOBATMAN 0x009604bc
-i32 g_unk009604bc = -1;
 // GLOBAL: LEGOBATMAN 0x00960480
 i32 g_unk00960480 = -1;
 // GLOBAL: LEGOBATMAN 0x00960484
@@ -1123,7 +1117,7 @@ extern u16 g_unk009364d4;
 // GLOBAL: LEGOBATMAN 0x00936494
 extern i16 g_unk00936494;
 // GLOBAL: LEGOBATMAN 0x009c5a04
-extern i32 g_unk009c5a04;
+extern i32 g_9c5a04;
 // GLOBAL: LEGOBATMAN 0x009c5a00
 extern i32 g_unk009c5a00;
 // GLOBAL: LEGOBATMAN 0x00960314
@@ -1390,7 +1384,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
     } else if ((flags & 4) && !(target->flags1fc & 0x80) &&
                (!(target->flags140c & 0x80000000) || (flags & 0x8000)) &&
                (!attacker || !(attacker->p54->p24->flags13c & 0x800000)) &&
-               !g_unk009c5a04 && g_unk0093ae6c != 0 && !(flags & 0x10000) &&
+               !g_9c5a04 && g_unk0093ae6c != 0 && !(flags & 0x10000) &&
                attacker && (!(target->flags1fc & 2) || (flags & 0x8000)) &&
                target->b9db != 0x5a) {
       if (flags & 0x8000) {

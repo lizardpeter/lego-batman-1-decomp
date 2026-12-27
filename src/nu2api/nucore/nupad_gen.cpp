@@ -3644,8 +3644,6 @@ static __forceinline __int64 NuDatFileSeekStart(int file, __int64 offset) {
   return info->i10;
 }
 
-// GLOBAL: LEGOBATMAN 0x00b03898
-int g_nuDatUnk0b03898;
 
 // FUNCTION: LEGOBATMAN 0x006deec0
 NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
@@ -3667,11 +3665,11 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
       while (NuFileStatus(file) != 0) {
       }
     }
-    if (g_nuDatUnk0b03898 != 0)
-      NuFileSeek(file, g_nuDatUnk0b03898, 0);
+    if (datsys_offset != 0)
+      NuFileSeek(file, datsys_offset, 0);
     while (NuFileRead(file, read_buf, 8) < 0) {
       Unk_006d24d0();
-      while (NuFileSeekStart(file, g_nuDatUnk0b03898) < 0)
+      while (NuFileSeekStart(file, datsys_offset) < 0)
         Unk_006d24d0();
     }
     if (mode == 3) {
@@ -3681,7 +3679,7 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
     offset = read_buf[0];
     if (offset < 0)
       offset *= -0x100;
-    offset += g_nuDatUnk0b03898;
+    offset += datsys_offset;
     while (NuFileSeekStart(file, offset) < 0)
       Unk_006d24d0();
     if (mode == 3) {

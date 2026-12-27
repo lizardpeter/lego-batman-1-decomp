@@ -1017,7 +1017,6 @@ u8 g_unk00936c58[2] = {5, 5};
 i16 g_unk00936c5c[2] = {-1, -1};
 // GLOBAL: LEGOBATMAN 0x00936b7c
 i8 DropInPendingPlayer = -1;
-i8 g_unk00936b7c = -1;
 // GLOBAL: LEGOBATMAN 0x00936b7d
 i8 DropInConfigurationPlayer = -1;
 // GLOBAL: LEGOBATMAN 0x009c5828

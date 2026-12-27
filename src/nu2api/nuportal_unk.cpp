@@ -881,7 +881,7 @@ typedef struct NUPORTAL_FRUSTUM { // size 0xa0
 NUPLANE NuPortalCameraPlane;
 
 // GLOBAL: LEGOBATMAN 0x029e3c64
-static i32 *NuPortalFrustumCount;
+extern i32 *NuPortalFrustumCount;
 // GLOBAL: LEGOBATMAN 0x029e3ad8
 static NUPORTAL_FRUSTUM **NuPortalFrusta;
 static void Hook_006fceb0(...) {}

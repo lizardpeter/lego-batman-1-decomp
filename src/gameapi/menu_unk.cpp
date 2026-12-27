@@ -53,8 +53,6 @@ f32 MENUDY = -0.10664f;
 i32 MenuLanguages = 1;
 // GLOBAL: LEGOBATMAN 0x00ad7352
 static u8 g_unk00ad7352 = 0;
-// GLOBAL: LEGOBATMAN 0x00ad7355
-u8 g_unk00ad7355;
 extern u8 MENUNORMALB;
 extern u8 MENUENTRYR;
 extern u8 MENUWARNG;
@@ -69,10 +67,6 @@ char MenuHeader[64];
 static u8 MENUHEADERR = 0x7f;
 // GLOBAL: LEGOBATMAN 0x0099e3d5
 static u8 MENUHEADERG = 0xff;
-// GLOBAL: LEGOBATMAN 0x0099e3d7
-u8 g_unk0099e3d7 = 255;
-// GLOBAL: LEGOBATMAN 0x0099e3d9
-u8 g_unk0099e3d9 = 127;
 // GLOBAL: LEGOBATMAN 0x0099e3dc
 f32 dme_sx = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0099e3e0
@@ -799,8 +793,6 @@ i32 menu_pulsate_angle;
 f32 menu_pulsate;
 // GLOBAL: LEGOBATMAN 0x00ad734c
 f32 sfx_wait;
-// GLOBAL: LEGOBATMAN 0x00ad7351
-u8 g_unk00ad7351;
 // GLOBAL: LEGOBATMAN 0x0099e3a4
 extern f32 g_menuPromptAlphaMin;
 // GLOBAL: LEGOBATMAN 0x00ad733c

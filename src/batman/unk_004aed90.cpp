@@ -537,7 +537,7 @@ i32 g_unk00ab0888;
 // GLOBAL: LEGOBATMAN 0x00a97d30
 extern i32 screendump;
 // GLOBAL: LEGOBATMAN 0x009cabf4
-i32 g_unk009cabf4;
+extern i32 editor_active;
 // GLOBAL: LEGOBATMAN 0x009cabc0
 BlurParams004afd60 g_unk009cabc0;
 // GLOBAL: LEGOBATMAN 0x00abe184
@@ -644,8 +644,8 @@ void (*Unk_AddrUser_004aede0(void))(void) { return Unk_004aede0; }
 static void DrawSortedDebris(i32 paused) {
   UpdateDebrisRenderStackPriority();
   SortDebrisRenderStack();
-  DebrisDraw(paused ^ g_unk009cabf4, 1);
-  DebrisDraw(paused ^ g_unk009cabf4, 0);
+  DebrisDraw(paused ^ editor_active, 1);
+  DebrisDraw(paused ^ editor_active, 0);
 }
 
 // Keeps DrawSortedDebris alive and static; its caller is not known.
@@ -680,7 +680,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
   if (memcard_autosaveenabled != 0 && memcard_autosavedisabled != 0 &&
       (world == 0 || world->area == 0 || !world->area->ending) &&
       NewMode == 0 && ((LevelData004afd60 *)NewLData) == 0 &&
-      (*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f && g_unk009cabf4 == 0 &&
+      (*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f && editor_active == 0 &&
       (g_unk00a97bb4 == 0 || g_unk00a97bb4(world) == 0)) {
     if (CUTSTOPGAME == 0 && MiniCutCam == 0 && g_unk00acb788 == 0) {
       if (((Menu004aee90 *)&g_unk00ad69e4)[GameMenuLevel].menu != -1) {
@@ -909,7 +909,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
   }
   FUN_005c9920((WorldView005c9920 *)world);
   FUN_005a5280();
-  if (Paused != 0 && g_unk009cabf4 == 0) {
+  if (Paused != 0 && editor_active == 0) {
     NuTexUnk006e6fa0(0.0f);
   } else {
     NuTexUnk006e6fa0(FRAMETIME / (1.0f / 60.0f));
@@ -1004,7 +1004,7 @@ static __declspec(noinline) void NuMainRenderWorld(World004afd60 *world) {
   Grabber_Draw((WORLDINFO_s *)world);
   FUN_005aabd0((char *)world);
   SetLevelLights(world->rtl_set, 1.0f);
-  if (g_unk009cabf4 == 0 && (Paused == 0 || g_unk00ab0944 != 0) &&
+  if (editor_active == 0 && (Paused == 0 || g_unk00ab0944 != 0) &&
       CUTSTOPGAME == 0) {
     FUN_0062d160();
     FUN_004d6360();
@@ -1077,8 +1077,8 @@ static __declspec(noinline) void NuMainRenderWorld(World004afd60 *world) {
   NuRndrBeginScene(1);
   UpdateDebrisRenderStackPriority();
   SortDebrisRenderStack();
-  DebrisDraw(g_unk009cabf4 ^ paused, 1);
-  DebrisDraw(g_unk009cabf4 ^ paused, 0);
+  DebrisDraw(editor_active ^ paused, 1);
+  DebrisDraw(editor_active ^ paused, 0);
   FUN_00737e10(0);
   FUN_0057f3e0();
   if (screendump == 0) {
@@ -1230,7 +1230,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x009c5a04
-extern i32 g_unk009c5a04;
+extern i32 g_9c5a04;
 struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
@@ -1581,7 +1581,7 @@ i32 Batte_main(i32 argc, char **argv) {
       g_unk00ad2110->output_values[1] = 0;
       g_unk00ad2110->output_count = 2;
     }
-    if (g_unk009c5a04 != 0) {
+    if (g_9c5a04 != 0) {
       message = CheckGizAIMessage(gizaimessagesys, "MissionMode", 0);
       if (message != 0) {
         if (((MissionSys004b01d0 *)MissionSys) != 0 &&

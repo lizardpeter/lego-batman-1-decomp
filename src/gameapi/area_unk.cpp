@@ -1467,7 +1467,6 @@ i32 g_unk00aca418;
 // GLOBAL: LEGOBATMAN 0x00aca41c
 i32 g_unk00aca41c;
 i32 g_unkaca420; // GLOBAL: LEGOBATMAN 0x00aca420
-i32 g_unk00aca420;
 // GLOBAL: LEGOBATMAN 0x00aca424
 i32 g_unk00aca424;
 // GLOBAL: LEGOBATMAN 0x00aca42c
@@ -2164,9 +2163,9 @@ extern i32 menu_flash;
 // GLOBAL: LEGOBATMAN 0x00ad7314
 extern f32 menu_pulsate;
 // GLOBAL: LEGOBATMAN 0x00ad7351
-extern u8 g_unk00ad7351;
+extern u8 MENUENTRYR;
 // GLOBAL: LEGOBATMAN 0x00ad7355
-extern u8 g_unk00ad7355;
+extern u8 MENUFLASH0R;
 // GLOBAL: LEGOBATMAN 0x00ad7356
 extern u8 MENUFLASH1G;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
@@ -2178,11 +2177,11 @@ extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
 extern u8 MENUENTRYB;
 // GLOBAL: LEGOBATMAN 0x0099e3d7
-extern u8 g_unk0099e3d7;
+extern u8 MENUFLASH0G;
 // GLOBAL: LEGOBATMAN 0x0099e3d8
 extern u8 MENUFLASH0B;
 // GLOBAL: LEGOBATMAN 0x0099e3d9
-extern u8 g_unk0099e3d9;
+extern u8 MENUFLASH1R;
 // GLOBAL: LEGOBATMAN 0x0099e3da
 extern u8 MENUFLASH1B;
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
@@ -2245,24 +2244,24 @@ static void DrawGoToArea(MENU_s *menu, i32 filtered) {
       if (menu->selected_column - (i32)menu->first_column == col &&
           menu->selected_row - (i32)menu->first_row == row) {
         if (menu_flash != 0) {
-          red = g_unk00ad7355;
-          green = g_unk0099e3d7;
+          red = MENUFLASH0R;
+          green = MENUFLASH0G;
           blue = MENUFLASH0B;
         } else {
-          red = g_unk0099e3d9;
+          red = MENUFLASH1R;
           green = MENUFLASH1G;
           blue = MENUFLASH1B;
         }
         if (menu_pulsate > 0.0f) {
-          red = (i32)(g_unk00ad7355 * (f64)menu_pulsate +
-                      g_unk0099e3d9 * (1.0 - menu_pulsate));
-          green = (i32)(g_unk0099e3d7 * (f64)menu_pulsate +
+          red = (i32)(MENUFLASH0R * (f64)menu_pulsate +
+                      MENUFLASH1R * (1.0 - menu_pulsate));
+          green = (i32)(MENUFLASH0G * (f64)menu_pulsate +
                         MENUFLASH1G * (1.0 - menu_pulsate));
           blue = (i32)(MENUFLASH0B * (f64)menu_pulsate +
                        MENUFLASH1B * (1.0 - menu_pulsate));
         }
       } else {
-        red = g_unk00ad7351;
+        red = MENUENTRYR;
         green = MENUENTRYG;
         blue = MENUENTRYB;
       }

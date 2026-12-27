@@ -847,9 +847,9 @@ struct PC_TEXTURE_ANIM_LIST;
 // GLOBAL: LEGOBATMAN 0x029f3f4c
 extern PC_TEXTURE_ANIM_LIST *ntal_first;
 // GLOBAL: LEGOBATMAN 0x029f3f50
-static Unk00731b70Node *g_nta_free = 0;
+extern Unk00731b70Node *g_nta_free;
 // GLOBAL: LEGOBATMAN 0x009a6ddc
-extern i32 g_unk009a6ddc;
+extern i32 nutexanm_critical_section;
 // GLOBAL: LEGOBATMAN 0x00adf6d8
 extern i32 g_unk00adf6d8;
 // GLOBAL: LEGOBATMAN 0x029f3f48
@@ -862,7 +862,7 @@ static __forceinline void QfntTexAnimAddList(Unk00731b70Anim *anims) {
   if (anims == 0) {
     return;
   }
-  NuThreadCriticalSectionBegin(g_unk009a6ddc);
+  NuThreadCriticalSectionBegin(nutexanm_critical_section);
   if (g_nta_free != 0) {
     node = g_nta_free;
     if (g_nta_free->link == 0) {
@@ -877,7 +877,7 @@ static __forceinline void QfntTexAnimAddList(Unk00731b70Anim *anims) {
     }
     (*(Unk00731b70Node **)&ntal_first) = node;
   }
-  NuThreadCriticalSectionEnd(g_unk009a6ddc);
+  NuThreadCriticalSectionEnd(nutexanm_critical_section);
 }
 
 // FUNCTION: LEGOBATMAN 0x00731b70
@@ -2665,7 +2665,7 @@ void FUN_007340f0(i32 rows, i32 cols, Mtl7340f0 *material,
   camera.mtx.m32 = 0.0f;
   camera.mtx.m33 = 1.0f;
 
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(1);
   for (row = 0; row < rows - 1; ++row) {
     const i32 strip_row = row > 0;
@@ -2777,7 +2777,7 @@ void FUN_007340f0(i32 rows, i32 cols, Mtl7340f0 *material,
     x0 += step_x;
     x1 += step_x;
   }
-  i32 restore_mode = g_unk00b0bab8[--g_unk029dcd40];
+  i32 restore_mode = g_unk00b0bab8[--NuPrimCSPos];
   FUN_006ef3d0(restore_mode);
   (*(RPV_PREFIX *)&RenderPostViewportPrefix) = saved_prefix;
 }
@@ -3971,7 +3971,7 @@ void FUN_00737e20(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width,
   g_unk029f3f98->tex_id = (i16)texture;
   NuMtlUpdateInline(g_unk029f3f98);
   FUN_00713a10();
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(coordinate_mode);
   FUN_006f5b20(13, 7, (PrimMtl *)g_unk029f3f94);
   NuPrim2DColourUV(0.0f, 0.0f);
@@ -3985,8 +3985,8 @@ void FUN_00737e20(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width,
   NuPrim2DColourUV(0.0f, 0.0f);
   NuPrim2DAddXYZ(clear_right, clear_bottom, 0.0f);
   NuPrimFlushCount();
-  FUN_006ef3d0(g_unk00b0bab8[--g_unk029dcd40]);
-  g_unk029dcd40++;
+  FUN_006ef3d0(g_unk00b0bab8[--NuPrimCSPos]);
+  NuPrimCSPos++;
   FUN_006ef3d0(coordinate_mode);
   FUN_006f5b20(13, 7, (PrimMtl *)g_unk029f3f98);
   NuPrim2DColourUV(0.0f, 0.0f);
@@ -4000,7 +4000,7 @@ void FUN_00737e20(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width,
   NuPrim2DColourUV(1.0f, 1.0f);
   NuPrim2DAddXYZ(mask_right, mask_bottom, 1.0f);
   NuPrimFlushCount();
-  FUN_006ef3d0(g_unk00b0bab8[--g_unk029dcd40]);
+  FUN_006ef3d0(g_unk00b0bab8[--NuPrimCSPos]);
   NuRndrEndScene();
 }
 
@@ -4560,7 +4560,7 @@ extern f32 qfnt_rezscale_w;
 // GLOBAL: LEGOBATMAN 0x009a6dc4
 extern f32 qfnt_rezscale_h;
 // GLOBAL: LEGOBATMAN 0x029f3f24
-extern f32 g_unk029f3f24;
+extern f32 qfnt_offscale_x;
 // GLOBAL: LEGOBATMAN 0x029f3f28
 extern f32 g_unk029f3f28;
 // GLOBAL: LEGOBATMAN 0x029f3f34
@@ -4589,7 +4589,7 @@ static __forceinline void PushCoordinateSystemSixteenths00738b90() {
   }
   g_unk029f3f34 = 1;
   qfnt_rezscale_h = qfnt_rezscale_w = 0.0625f;
-  g_unk029f3f28 = g_unk029f3f24 = 0.0f;
+  g_unk029f3f28 = qfnt_offscale_x = 0.0f;
   qfnt_height_scale = qfnt_len_scale = 16.0f;
 }
 
@@ -5917,7 +5917,7 @@ static inline void SetColour739a50(void *stream, VUFNT *font, u32 colour) {
 
 static inline void Move739a50(void *stream, VUFNT *font, f32 x, f32 y, f32 z) {
   if (g_unk029f3f34 != 4) {
-    x = x * qfnt_rezscale_w + g_unk029f3f24;
+    x = x * qfnt_rezscale_w + qfnt_offscale_x;
     y = y * qfnt_rezscale_h + g_unk029f3f28 - font->baseline * *font->y_scale;
   }
   font->platform_data->x = x;

@@ -752,7 +752,8 @@ extern i16 *g_unk00a95840;
 extern i16 *g_unk00a95860;
 // GLOBAL: LEGOBATMAN 0x00a9585c
 extern i16 *g_unk00a9585c;
-extern i32 g_unk00aca420;
+// GLOBAL: LEGOBATMAN 0x00aca420
+extern i32 g_unkaca420;
 i32 hub_from_superstory = -1;
 i32 hub_startoutsidebonusdoor_area = -1;
 i32 g_unk00ad12b4;
@@ -1203,7 +1204,7 @@ void FUN_0064d2c0(void *world) {
       Unk_PushPair((char *)p, completed_episode + 29, 0);
     }
     if (p->area != 0 && p->area->cheat != -1 &&
-        (STATUS_SAVE[area].flags & 1) == 0 && g_unk00aca420 != 0) {
+        (STATUS_SAVE[area].flags & 1) == 0 && g_unkaca420 != 0) {
       AddToCompletionPoints(((u32)g_unk00ab08f0));
       STATUS_SAVE[area].flags |= 1;
       Unk_PushPair((char *)p, 0x12, 0);

@@ -1318,7 +1318,6 @@ struct Unk009e6db0Record {
 int g_unk0094eab8 = 1;
 // GLOBAL: LEGOBATMAN 0x0094eac0
 extern i32 PCStereoChannel1B;
-int g_unk0094eac0 = 3;
 // GLOBAL: LEGOBATMAN 0x009e6db0
 static Unk009e6db0Record *g_nuSoundUnk009e6db0;
 
