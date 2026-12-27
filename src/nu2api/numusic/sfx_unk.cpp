@@ -422,9 +422,9 @@ i32 DebrisCutSceneMode;
 // GLOBAL: LEGOBATMAN 0x009eaef8
 Unk_009eaef8_s g_unk009eaef8;
 // GLOBAL: LEGOBATMAN 0x009e8948
-char reverb_buffer[6];
-// GLOBAL: LEGOBATMAN 0x009f7800
-char plathitid[8];
+char *g_reverbBufPtr;
+// GLOBAL: LEGOBATMAN 0x009f6800
+char g_reverbBase[4096];
 // GLOBAL: LEGOBATMAN 0x00a28b60
 char g_audioBasePath[256];
 void Unk_0055a1f0(NUFPAR *fpar);
@@ -775,9 +775,11 @@ void fnReverb(NUFPAR *fpar) {
   if (num_reverb_defs < 0x40) {
     NuStrNCpy(((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[num_reverb_defs].name, fpar->word_buf, 0x20);
     void *effect =
-        (void *)NuSoundParseReverbEffect(fpar, reverb_buffer, plathitid);
+        (void *)NuSoundParseReverbEffect(fpar, &g_reverbBufPtr,
+                                 g_reverbBase + sizeof(g_reverbBase));
     if (effect != 0 || (effect = (void *)NuSoundCreateReverbEffect(
-                            reverb_buffer, plathitid)) != 0) {
+                            &g_reverbBufPtr,
+                                 g_reverbBase + sizeof(g_reverbBase))) != 0) {
       ((REVERBDEF *)((u8 *)&g_unk009eaef8 + 0xb008))[num_reverb_defs++].effect = effect;
     }
   }
@@ -873,7 +875,6 @@ extern i32 g_unk00a28b4c;
 typedef struct sfxent_s {
   i32 a, b, c, d, e, f, g;
 } SFXENT;
-char g_reverbBase[4096];
 // GLOBAL: LEGOBATMAN 0x0095da30
 nufpcomjmp_s g_audioCom2[7] = {{"IfPlatform", (void (*)(NUFPAR *))fnIfPlatform}, {"BasePath", (void (*)(NUFPAR *))fnBasePath}, {"Audio", (void (*)(NUFPAR *))fnAudioAudio}, {"Sample", (void (*)(NUFPAR *))fnAudioSample}, {"Group", (void (*)(NUFPAR *))fnAudioGroup}, {"Reverb", (void (*)(NUFPAR *))fnReverb}};
 i32 g_sfxEntIdx;
@@ -885,7 +886,7 @@ u16 SfxBits[100];
 void LoadAudioConfig(char *filename, i32 a, i32 b) {
   NUFPAR *fpar;
   i32 count;
-  (*(char **)reverb_buffer) = g_reverbBase;
+  g_reverbBufPtr = g_reverbBase;
   num_reverb_defs = 0;
   fpar = NuFParCreate(filename);
   if (fpar != 0) {

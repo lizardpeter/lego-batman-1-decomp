@@ -6,7 +6,7 @@
 #include "../nucore/common.h"
 
 // GLOBAL: LEGOBATMAN 0x009e8948
-extern char reverb_buffer[6];
+extern char *g_reverbBufPtr;
 
 // GLOBAL: LEGOBATMAN 0x009e8a08
 #ifdef __cplusplus

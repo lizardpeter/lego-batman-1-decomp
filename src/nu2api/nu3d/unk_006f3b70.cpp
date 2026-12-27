@@ -1774,8 +1774,6 @@ int nuspecial_shadowLightClipOverrides[4];
 i32 NuRndrStopUpdate;
 // GLOBAL: LEGOBATMAN 0x029ee864
 NUMTL *g_unk029ee864;
-// GLOBAL: LEGOBATMAN 0x029ee868
-NUCAMERA *NuPortalCamera;
 // GLOBAL: LEGOBATMAN 0x029ee870
 i32 *g_unk029ee870;
 // GLOBAL: LEGOBATMAN 0x029f1880
@@ -3861,7 +3859,6 @@ NUPORTAL_FRUSTUM **NuPortalFrusta; // GLOBAL: LEGOBATMAN 0x029e3c24
 i16 NuPortalRoomsVisited[16];      // GLOBAL: LEGOBATMAN 0x029e3c58
 u32 *g_unk029e3c58;                // GLOBAL: LEGOBATMAN 0x029e3c5c
 NUMTL *g_unk029e3c5c;              // GLOBAL: LEGOBATMAN 0x029e3c64
-i32 *NuPortalFrustumCount;
 // GLOBAL: LEGOBATMAN 0x029f3f74
 extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
