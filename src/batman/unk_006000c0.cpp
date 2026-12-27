@@ -1,7 +1,7 @@
 // batman/, file unknown: InteractiveDisplayManager (Mac: the tail of
 // InteractiveDisplay.cpp), 0x6000c0..0x6009c0.
 
-#include "../nu2api/nulgt_unk_vars.h"
+#include "../nu2api/nu3d/nu3d_includes_vars.h"
 #include "displaymaterials.h"
 #include "interactivedisplay.h"
 #include "interactivedisplaymanager.h"

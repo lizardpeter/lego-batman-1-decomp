@@ -13,7 +13,6 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"

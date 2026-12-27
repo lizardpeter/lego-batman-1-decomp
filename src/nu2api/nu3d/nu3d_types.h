@@ -3,8 +3,6 @@
 #include "../nucore/common.h"
 #include "../numath/numtx.h"
 #include "../numath/nuvec.h"
-#include "../nuportal_unk_vars.h"
-#include "nucamera_gen_vars.h"
 #include "nu3d_includes_vars.h"
 #include "unk_006f3b70_vars.h"
 

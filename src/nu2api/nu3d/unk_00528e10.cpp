@@ -17,9 +17,8 @@
 #include "../../batman/pcsettings.h"
 #include "../../batman/unk_004091a0_api.h"
 #include "../numath/nutrig_gen_api.h"
-#include "nuanim_gen_api.h"
-#include "nurndrstat_android_unk_api.h"
 #include "nu3d_includes_api.h"
+#include "nurndrstat_android_unk_api.h"
 #include "pc/effectsurface.h"
 #include "pc/nutex_pc_api.h"
 

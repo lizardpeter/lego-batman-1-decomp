@@ -47,7 +47,6 @@
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "gizforce_unk_api.h"

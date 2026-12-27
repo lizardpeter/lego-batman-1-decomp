@@ -19,11 +19,10 @@
 #include "../gameapi/gameliball_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "unk_004395a0_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00936040

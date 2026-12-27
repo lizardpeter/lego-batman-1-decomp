@@ -37,7 +37,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "move_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005be5b0

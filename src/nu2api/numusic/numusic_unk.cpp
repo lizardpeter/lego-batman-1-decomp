@@ -21,7 +21,6 @@
 #include <string.h>
 
 #include "../../batman/pc/nusound_api.h"
-#include "../nu3d/nuanim_gen_api.h"
 #include "../nu3d/nu3d_includes_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"

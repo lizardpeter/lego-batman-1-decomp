@@ -1,5 +1,5 @@
 #pragma once
-// Debug line drawing (nuvp_unk.cpp). C linkage: terrain.c calls it.
+// Debug line drawing (nu3d_includes.cpp). C linkage: terrain.c calls it.
 
 #include "../nucore/common.h"
 

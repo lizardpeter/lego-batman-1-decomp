@@ -23,7 +23,6 @@
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "screen_unk_vars.h"
 #include "terrain_unk_vars.h"
 #include "utilities_unk_api.h"

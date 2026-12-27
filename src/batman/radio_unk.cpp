@@ -13,7 +13,6 @@
 #include <string.h>
 
 #include "../gameapi/gizmoblowups_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "players_unk_api.h"

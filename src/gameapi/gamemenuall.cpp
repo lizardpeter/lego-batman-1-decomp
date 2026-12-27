@@ -2023,12 +2023,10 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
 #include "../batman/pc/d3dCore.h"
 #include "../batman/pcsettings.h"
 #include "../batman/unk_0051e910_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad7404
 i32 memcard_cardchanged;

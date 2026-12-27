@@ -22,7 +22,6 @@
 #include "../batman/creaturecrate_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_004395a0_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"

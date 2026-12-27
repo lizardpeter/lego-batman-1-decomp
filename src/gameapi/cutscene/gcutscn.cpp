@@ -14,17 +14,13 @@
 #include <string.h>
 
 #include "../../batman/unk_0051e910_api.h"
-#include "../../nu2api/nu3d/nuanim_gen_api.h"
-#include "../../nu2api/nu3d/nucamera_gen_api.h"
-#include "../../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
-#include "../../nu2api/nu3d/numtl.h"
 #include "../../nu2api/nu3d/nu3d_includes_api.h"
+#include "../../nu2api/nu3d/numtl.h"
 #include "../../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
-#include "../../nu2api/nuportal_unk_api.h"
 #include "../gamemenuall_api.h"
 #include "gcutscn_vars.h"
 #include "unk_006c8f30_api.h"

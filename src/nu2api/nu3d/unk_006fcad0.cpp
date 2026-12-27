@@ -12,7 +12,7 @@
 #include "../../batman/pc/d3dCore.h"
 #include "../../batman/pcsettings.h"
 #include "../nucore/pc/nufile_pc_api.h"
-#include "numainfilter_gen_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "nupostfilter.h"
 
 nushaderprogram_s *Unk006fc180(i32 count, va_list shaders); // creates a program

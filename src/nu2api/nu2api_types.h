@@ -1,6 +1,6 @@
 #pragma once
 
-#include "nu3d/nucamera_gen_vars.h"
+#include "nu3d/nu3d_includes_vars.h"
 #include "nucore/common.h"
 
 struct numtl_s;

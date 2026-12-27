@@ -572,7 +572,6 @@ i32 GroupBuffer_GetSampleByIndex(i32 group_id, i32 sample_index) {
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include <windows.h>
 
 // GLOBAL: LEGOBATMAN 0x00a28c78
@@ -4271,7 +4270,6 @@ extern "C" i32 LookupDebrisEffectPageIgnore(char *name, i8 page, i32 ignore) {
 
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
@@ -6997,14 +6995,11 @@ void Unk_InlineUser_sfx_unk(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/game_deb_unk_api.h"
 #include "../batman/unk_0067b780_api.h"
 #include "../nu2api/gamelib/unk_0067d2d0_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "edtools/edtoolsall_plain_unk_api.h"
 #include "gamelib/terrain_api.h"

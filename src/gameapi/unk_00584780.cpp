@@ -29,7 +29,6 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "gameliball_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"

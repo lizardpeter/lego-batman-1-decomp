@@ -38,7 +38,6 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/nu3d/unk_007040c0_api.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nucore/nustring.h"

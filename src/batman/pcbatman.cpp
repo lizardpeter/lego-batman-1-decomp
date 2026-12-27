@@ -9,7 +9,6 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/gamemenuall_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"

@@ -20,7 +20,6 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../gameapi/gameliball_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x009e818c
 i32 numtoruscolldata;

@@ -9,7 +9,7 @@
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
-#include "../nu2api/nulgt_unk_vars.h"
+#include "../nu2api/nu3d/nu3d_includes_vars.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"

@@ -12,7 +12,7 @@
 #include "../../gameapi/gameliball_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../numath/nutrig_gen_api.h"
-#include "../nuportal_unk_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "unk_0067d2d0_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x0067d2d0

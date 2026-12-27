@@ -12,7 +12,6 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/nulgt_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "creaturecrate_unk_api.h"
 #include "credits_unk_vars.h"

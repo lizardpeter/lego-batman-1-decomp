@@ -3,18 +3,123 @@
 
 #include "../nucore/common.h"
 
+struct Unk_006ff540Arg;
+struct Blk28;
+struct FilterParamsSrc;
+struct Unk6ff680Params;
+struct nushaderprogram_s;
+struct nueffecttex_s;
+
+void Unk_006ffb10(u32, u32);
+void Unk_006ffb40(void);
+void FUN_007000d0(nueffecttex_s *info, i32 lod, nueffecttex_s *tex0, i32 nib,
+                  nushaderprogram_s *shaders, nueffecttex_s *tex1);
+void Unk_006fcea0(...);
+void Unk_006fceb0(...);
+i32 Unk_006fcec0(...);
+void Unk_006fced0(...);
+void FUN_006ff1a0(i32 flag);
+void FUN_006ff600(i32 a, f32 b, f32 c, i32 d);
+void FUN_006ff680(Unk6ff680Params *p);
+void FUN_006ff7c0(i32 final_pass);
+void FilterParamsSet(FilterParamsSrc *s);
+i32 NuPostEffectIsInitialised(u32 mask);
+void NuPostEffectReset(void);
+void NuPostFiltersResetAll(void);
+void Unk_006ff500(Blk28 *src);
+void Unk_006ff540(Unk_006ff540Arg *a);
+void Unk_006ff660(i32 v);
+
+struct nuvec_s;
+
+extern "C" i32 NuIrradianceApply(void *obj, nuvec_s *pv, nuvec_s *pout,
+                                 nuvec_s *paxes);
+
+struct Cam00705500;
+struct Unk706d40Light;
+struct Unk7150Ctl;
+struct nucamera_s;
+struct nuvec4_s;
+
+void FUN_00706c90(char *p, nushaderprogram_s *);
+void FUN_00706d40(Unk706d40Light *light, nueffecttex_s *tex6,
+                  nueffecttex_s *tex2, nueffecttex_s *tex0);
+void FUN_00707150(Unk7150Ctl *p, i32 level);
+extern "C" void NuOcclusionManagerBeginFrame(void);
+Cam00705500 *NuDynamicLightAlloc(void);
+void PostShadowComputeFrustumCube(const nucamera_s *camera, nuvec4_s *corners,
+                                  nuvec4_s *plane);
+i32 PostShadowComputePlanes(const nuvec4_s *direction, const nuvec4_s *corners,
+                            nuvec4_s *planes);
+void PostShadowComputeCapsule(const nuvec4_s *direction,
+                              const nuvec4_s *corners, nuvec4_s *center,
+                              nuvec4_s *endpoint, f32 *radius);
+
+extern "C" i32 NuMovieGrabFrame(void);
+
+struct AnimHdrView;
+union DWA_CURVE_CELL;
+struct NUANIM_TIME2;
+
+extern "C" void NuPause(i32 paused);
+extern "C" f32 NuAnimCurve2CalcValEx(DWA_CURVE_CELL *curve, NUANIM_TIME2 *time,
+                                     u32 format);
+void NuAnimData2CalcTime(AnimHdrView *animation, f32 frame, NUANIM_TIME2 *time);
+
+struct nuinstanim_s;
+struct nugscn_s;
+struct ANI3_BUFFER;
+struct ANI3_JOINT;
+struct GScnEndFrameView;
+struct InstAnimEndFrameView;
+struct NUHGOBJ_EVAL;
+struct NUHGOBJ_JOINT_OVERRIDE;
+struct SetMtxM;
+struct SetMtxSpecial;
+struct SetPosSpecial;
+struct SpecialEndView;
+struct Unk0072d640Anim;
+struct ani3_playheader_s;
+struct nuhspecial_s;
+struct numtx_s;
+struct vufnt_s;
+
+void FUN_0070b740(u32 *a, u32 param, u32);
+extern "C" f32 NuAnimEndFrameOld(void *animation_data);
+f32 NuGScnInstanceAnimEndFrame(nugscn_s *scene,
+                               nuinstanim_s *animation_instance);
+i32 FUN_0070c860(ani3_playheader_s *anim, f32 frame, ANI3_BUFFER *buffer,
+                 i32 joint_count, i32 first_joint, void *object);
+i32 FUN_0070d900(ani3_playheader_s *anim, f32 frame, ANI3_BUFFER *buffer,
+                 f32 blend, i32 joint_count, i32 first_joint, f32 *root,
+                 void *object);
+extern "C" f32 NuSpecialGetAnimEndFrame(SpecialEndView *special);
+void FUN_0072d000(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, numtx_s *matrices,
+                  void (*root_fn)(numtx_s *, void *, nuvec_s *, nuvec_s *,
+                                  nuvec_s *, f32),
+                  nuvec_s *root_translation, void *root_data);
+void FUN_0072d530(ANI3_BUFFER *buffer, ani3_playheader_s *anim, f32 frame,
+                  i32 blend_anim, f32 blend, i32 first_joint, void *object,
+                  ANI3_JOINT *out);
+void FUN_0072d640(Unk0072d640Anim *anim, i32 node, f32 frame, numtx_s *matrix);
+extern "C" void NuSpecialSetDrawMtx(SetMtxSpecial *special, SetMtxM *matrix);
+extern "C" void NuSpecialSetDrawPos(SetPosSpecial *special, nuvec_s *position);
+extern "C" void NuSpecialUpdate(nuhspecial_s *special);
+extern "C" void NuQFntSetPointSize(vufnt_s *fontp, f32 width, f32 height);
+void FUN_0072ffc0(nucamera_s *camera, i32 fast);
+void FUN_00730730(f32 *m, nuvec_s *dir);
+extern "C" void
+NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
+                              i32 override_count,
+                              NUHGOBJ_JOINT_OVERRIDE *overrides);
+extern "C" void NuTimeBarInitEx(variptr_u *buffer, variptr_u end);
+
 struct QFntUtf8Unk;
 struct QFntViewUnk;
 struct TEXTURE_ANIM_PROGRAM;
-struct nugscn_s;
 struct nugspline_s;
-struct nuhspecial_s;
-struct nuinstanim_s;
 struct numtl_s;
-struct numtx_s;
-struct nuvec_s;
 struct vucharidx_s;
-struct vufnt_s;
 
 i32 NuSpecialFindSubstr(nugscn_s *scene, nuhspecial_s *dest, char *pattern,
                         i32 capacity, i32 flags);
@@ -63,8 +168,6 @@ extern "C" i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 struct Blk8;
 struct DwaAnim;
-struct NUHGOBJ_EVAL;
-struct NUHGOBJ_JOINT_OVERRIDE;
 struct Unk714980Block;
 struct Unk714a70Block;
 
@@ -179,3 +282,102 @@ void NuQFntPrintEx(vufnt_s *font, i32 x, i32 y, i32 alignment,
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u end, char *path);
 extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf, variptr_u end);
 extern "C" void NuGScnRndr(struct NUGSCN_s *scene);
+
+struct Cam716b20;
+
+extern "C" nucamera_s *NuCameraCreate(void);
+nucamera_s *NuCameraGetAxes(void);
+numtx_s *NuCameraGetMtx(void);
+numtx_s *NuCameraGetViewportMtx(void);
+numtx_s *NuCameraGetScissorMtx(void);
+extern "C" u8 *NuCameraGetClippingMtx(void);
+extern "C" void NuCameraTransformScreenClip(nuvec_s *screen, nuvec_s *world,
+                                            i32 count, numtx_s *matrix);
+i32 FUN_00716930(nuvec_s *pts, i32 count, numtx_s *m);
+f32 DistSqrToUnk716a80(nuvec_s *a);
+void GetUnk716ae0(nuvec_s *out);
+void SetCameraUnk716b20(Cam716b20 *cam);
+extern "C" i32 NuCameraClipTestExtentsAxisAligned(nuvec_s *center,
+                                                  nuvec_s *extent,
+                                                  f32 far_clip);
+extern "C" f32 NuCameraFOVToFocalLen(f32 fov);
+
+struct PortalRefOut;
+struct RiaScene;
+struct Unk7183e0Result;
+struct Unk719950Table;
+struct nuplane_s;
+struct state_anim_s;
+
+extern "C" void NuTimeBarSlotReset(i32 set, i32 slot);
+void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
+i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
+extern "C" void NuTimeBarSlotSetEx(i32 bar, i32 slot, i32 a, i32 value);
+extern "C" void NuTimeBarSetRender(i32);
+extern "C" void NuVisiInstTree(Unk7183e0Result *result, void *scene);
+extern "C" void NuPortalSetActive(NUGSCN_s *scene, i32 portal_id, i32 active);
+extern "C" void NuPortalMaxDepth(NUGSCN_s *scene, i32 depth);
+extern "C" i16 NuPortalWhichRoom(NUGSCN_s *scene, nuvec_s *position);
+extern "C" i32 clipTestBox(nuvec_s *minimum, nuvec_s *maximum,
+                           nuplane_s *planes, i32 plane_count);
+extern "C" i32 StateAnimEvaluate2(state_anim_s *state, u8 *index, u8 *value,
+                                  f32 frame);
+extern "C" i32 StateAnimEvaluate(Unk719950Table *tbl, u8 *idx, u8 *out, f32 t);
+extern "C" state_anim_s *StateAnimFixPtrs(state_anim_s *state, i32 delta);
+extern "C" i32 NuGScnNumSpecials(RiaScene *scene);
+extern "C" void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx);
+extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object);
+i32 FUN_00719db0(NUHGOBJ_EVAL *object, numtx_s *mtx, numtx_s *mtxs);
+extern "C" i32 NuPortalVisibility(struct NUGSCN_s *scene);
+
+struct CurveV4;
+struct NURND_VERTEX3D;
+struct RndrVtx3d_s;
+struct nuvpcurrent_s;
+
+void FUN_0071a710(nuvpcurrent_s *out);
+extern "C" char *NuVpGetCurrentViewport(void);
+extern "C" void NuRndrRect(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0,
+                           f32 v0, f32 u1, f32 v1, u32 colour,
+                           numtl_s *material);
+extern "C" void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour,
+                              numtl_s *material);
+extern "C" void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 width,
+                                      f32 height, f32 u0, f32 v0, f32 u1,
+                                      f32 v1, u32 colour, numtl_s *material);
+extern "C" void NuRndrRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
+                                f32 u1, f32 v1, u32 colour, numtl_s *material);
+extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
+                                  numtl_s *material);
+extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
+                            void *matrix);
+extern "C" i32 NuRndrTriStrip3dClip(NURND_VERTEX3D *vertices, i32 count,
+                                    numtx_s *matrix, void *material);
+extern "C" void NuRndrSphere(nuvec_s *centre, f32 radius, i32 colour,
+                             f32 vertical_scale);
+extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h,
+                            void *material, u32 colour, f32 maxd);
+extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
+                                    f32 u1, f32 v1, u32 *colours,
+                                    numtl_s *material);
+
+struct Unk720f40Special;
+struct nudisplay_scene_view_s;
+struct nudisplaylistitem_s;
+struct nuwind_s;
+
+extern "C" void NuWindAnimate(nuwind_s *wind, f32 frame_time);
+void FUN_00720810(nudisplay_scene_view_s *sc, u32 *p);
+void FUN_00720900(nudisplay_scene_view_s *sc);
+extern "C" void NuDisplayListUpdateSpecial(Unk720f40Special *special);
+extern "C" void NuDisplayListAnimateMtls(f32 frame_time);
+extern "C" void NuDisplayListExecute(nudisplaylistitem_s *item,
+                                     void (**handlers)(void *));
+extern "C" void NuLgtLaser(i32 type, f32 width, f32 segment_length,
+                           f32 width_wobble, nuvec_s *start, nuvec_s *delta,
+                           i32 colour, f32 end_width, f32 length);
+void FUN_00725880(u32 *cursor, i32);
+void FUN_007216d0(void);
+bool IsUnk720790Positive(i32 index);
+void Unk_007207b0(void);
+void Unk_007207c0(void);

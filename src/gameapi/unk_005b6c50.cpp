@@ -20,7 +20,6 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "gameliball_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include "bolts_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamelib/terrain_api.h"

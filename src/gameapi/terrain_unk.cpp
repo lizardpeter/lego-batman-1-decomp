@@ -230,7 +230,6 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
   }
 }
 
-#include "../nu2api/nuportal_unk_api.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 struct Line005c8350 {

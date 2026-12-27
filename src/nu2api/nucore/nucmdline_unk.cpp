@@ -13,7 +13,6 @@
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "../nu3d/nu3d_includes_api.h"
-#include "../nu3d/unk_007040c0_api.h"
 #include "nupad_gen_api.h"
 
 struct nucmdline_s {

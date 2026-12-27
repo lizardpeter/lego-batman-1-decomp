@@ -12,7 +12,6 @@
 
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "hub_unk_api.h"
 #include "unk_00512060_vars.h"

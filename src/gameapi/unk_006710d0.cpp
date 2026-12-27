@@ -10,7 +10,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "gamepads_unk_api.h"
 #include "screen_unk_api.h"
 #include "screen_unk_vars.h"
@@ -22,7 +22,6 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00670cf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "fade_unk.h"
 
 // Mac: FadeSystem; starts with the FADEINFO_s handed to every fade.

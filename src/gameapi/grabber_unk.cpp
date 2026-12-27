@@ -5,7 +5,6 @@
 #include "../nu2api/nucore/common.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
