@@ -2144,8 +2144,6 @@ TEXTURE_ANIM_PROGRAM *g_texAnmProg;
 // GLOBAL: LEGOBATMAN 0x029f2d98
 u32 g_unk029f2d98;
 i32 NuLgtArcLaserFrame;
-// GLOBAL: LEGOBATMAN 0x029f2d9c
-u32 g_unk029f2d9c;
 // GLOBAL: LEGOBATMAN 0x029f2da0
 NUMTX VisibilityPrimaryAbsoluteMatrix;
 // GLOBAL: LEGOBATMAN 0x029f2e4c
@@ -2227,8 +2225,6 @@ i32 g_unk029f3ed4;
 // GLOBAL: LEGOBATMAN 0x029f3edc
 void *g_nuInstSurfGeomUnk029f3edc;
 i32 NuAnimDataBitCountInitialized;
-// GLOBAL: LEGOBATMAN 0x029f3ee0
-i32 g_unk029f3ee0;
 // GLOBAL: LEGOBATMAN 0x029f3ee4
 f32 nu2api_paused;
 // GLOBAL: LEGOBATMAN 0x029f3ee8
@@ -2240,14 +2236,10 @@ i32 special_debug;
 // GLOBAL: LEGOBATMAN 0x029f3f10
 unsigned int nuspecial_draw_state;
 f32 qfnt_offscale_y;
-// GLOBAL: LEGOBATMAN 0x029f3f28
-f32 g_unk029f3f28;
 f32 nuqfnt_space_width;
 // GLOBAL: LEGOBATMAN 0x029f3f30
 vufnt_s *system_qfont;
 i32 nuqfnt_cs_mode;
-// GLOBAL: LEGOBATMAN 0x029f3f34
-i32 g_unk029f3f34;
 // GLOBAL: LEGOBATMAN 0x029f3f3c
 i32 NuQFntCSModeStackIndex;
 // GLOBAL: LEGOBATMAN 0x029de428
@@ -6039,7 +6031,7 @@ struct PC_HG_SHADOW_PACKET;
 // GLOBAL: LEGOBATMAN 0x029e6960
 Unk_029e6960_s g_unk029e6960;
 // GLOBAL: LEGOBATMAN 0x029f4630
-extern i32 g_unk029f4630;
+extern i32 PCShadowPacketCount;
 // GLOBAL: LEGOBATMAN 0x029f2b14
 extern i32 g_unk029f2b14;
 // GLOBAL: LEGOBATMAN 0x029f3d50
@@ -6066,7 +6058,7 @@ void FUN_00727880(i32, i32) {
   g_unk029f2b14 = 0;
   i32 sequence = -1;
   i32 mode = 1;
-  for (i32 i = 0; i < g_unk029f4630; i++) {
+  for (i32 i = 0; i < PCShadowPacketCount; i++) {
     if (((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].sequence != sequence) {
       sequence = ((Unk29e6960Packet *)((PC_HG_SHADOW_PACKET *)&g_unk029e6960))[i].sequence;
       low = 10000000.0f;
@@ -7210,7 +7202,6 @@ void NuMtlInitOverride(int count, VARIPTR *buffer, VARIPTR *end) {
   g_unk029f4644 = NuLstCreateBuff(count, 0xc, buffer, *end, 0x10);
 }
 
-extern i32 g_unk029f3ee0;
 
 struct AnimFixHdr0072c390 {
   u32 magic;
@@ -7250,7 +7241,7 @@ struct Fix0072c220A {
 
 // FUNCTION: LEGOBATMAN 0x0072c220
 Fix0072c220A *FUN_0072c220(Fix0072c220A *a, u32 base) {
-  if (g_unk029f3ee0 == 0) {
+  if (NuAnimDataBitCountInitialized == 0) {
     buildBitCountTable();
   }
   if (a != NULL) {
@@ -7302,7 +7293,7 @@ AnimFixHdr0072c390 *FUN_0072c390(AnimFixHdr0072c390 *data, u32 delta,
   i32 curve_count;
   i32 curve_index;
 
-  if (g_unk029f3ee0 == 0) {
+  if (NuAnimDataBitCountInitialized == 0) {
     buildBitCountTable();
   }
   data = data != NULL ? (AnimFixHdr0072c390 *)((u32)data + delta) : NULL;
@@ -7408,7 +7399,7 @@ void *_NuAnimDataRead(int file) {
   AnimData0072c4a0 *animation;
   i32 chunk_index;
 
-  if (g_unk029f3ee0 == 0) {
+  if (NuAnimDataBitCountInitialized == 0) {
     buildBitCountTable();
   }
 
@@ -12112,10 +12103,6 @@ extern f32 qfnt_rezscale_w;
 extern f32 qfnt_rezscale_h;
 // GLOBAL: LEGOBATMAN 0x029f3f24
 extern f32 qfnt_offscale_x;
-// GLOBAL: LEGOBATMAN 0x029f3f28
-extern f32 g_unk029f3f28;
-// GLOBAL: LEGOBATMAN 0x029f3f34
-extern i32 g_unk029f3f34;
 // GLOBAL: LEGOBATMAN 0x009a2334
 i32 g_unk009a2334 = 1;
 
@@ -12136,11 +12123,11 @@ struct VuFntHead00738b90 {
 // NuQFNT_CS_SIXTEENTHS case of NuQFntSetCoordinateSystem folded in.
 static __forceinline void PushCoordinateSystemSixteenths00738b90() {
   if (NuQFntCSModeStackIndex < 16) {
-    NuQFntCSModeStack[NuQFntCSModeStackIndex++] = g_unk029f3f34;
+    NuQFntCSModeStack[NuQFntCSModeStackIndex++] = nuqfnt_cs_mode;
   }
-  g_unk029f3f34 = 1;
+  nuqfnt_cs_mode = 1;
   qfnt_rezscale_h = qfnt_rezscale_w = 0.0625f;
-  g_unk029f3f28 = qfnt_offscale_x = 0.0f;
+  qfnt_offscale_y = qfnt_offscale_x = 0.0f;
   qfnt_height_scale = qfnt_len_scale = 16.0f;
 }
 
@@ -13467,9 +13454,9 @@ static inline void SetColour739a50(void *stream, VUFNT *font, u32 colour) {
 }
 
 static inline void Move739a50(void *stream, VUFNT *font, f32 x, f32 y, f32 z) {
-  if (g_unk029f3f34 != 4) {
+  if (nuqfnt_cs_mode != 4) {
     x = x * qfnt_rezscale_w + qfnt_offscale_x;
-    y = y * qfnt_rezscale_h + g_unk029f3f28 - font->baseline * *font->y_scale;
+    y = y * qfnt_rezscale_h + qfnt_offscale_y - font->baseline * *font->y_scale;
   }
   font->platform_data->x = x;
   font->platform_data->y = y;
@@ -14687,8 +14674,6 @@ i32 g_unk029f4614;
 // GLOBAL: LEGOBATMAN 0x029f4624
 i32 PCShadowPacketSequence;
 i32 PCShadowPacketCount;
-// GLOBAL: LEGOBATMAN 0x029f4630
-i32 g_unk029f4630;
 // GLOBAL: LEGOBATMAN 0x029f4634
 i32 g_unk029f4634;
 // GLOBAL: LEGOBATMAN 0x029f4638

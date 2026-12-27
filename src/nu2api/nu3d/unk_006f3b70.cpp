@@ -1760,8 +1760,6 @@ NUVEC NuRndrDebBase;
 // GLOBAL: LEGOBATMAN 0x029edc84
 nulight_s *nuspecial_shadowlights[4];
 i32 NuLgtLaserCnt;
-// GLOBAL: LEGOBATMAN 0x029edc98
-i32 g_unk029edc98;
 // GLOBAL: LEGOBATMAN 0x029edc9c
 f32 g_unk029edc9c;
 // GLOBAL: LEGOBATMAN 0x029ee7a0
@@ -1788,8 +1786,6 @@ i32 g_unk029f19d4;
 // GLOBAL: LEGOBATMAN 0x029f19d8
 NUMTX g_unk029f19d8;
 i32 NuLgtArcLaserCnt;
-// GLOBAL: LEGOBATMAN 0x029f1a1c
-i32 g_unk029f1a1c;
 // GLOBAL: LEGOBATMAN 0x029f1a20
 NUMTX VisibilityAlternateAbsoluteMatrix;
 // GLOBAL: LEGOBATMAN 0x029f1aa0

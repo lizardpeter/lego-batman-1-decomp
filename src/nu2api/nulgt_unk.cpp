@@ -2304,7 +2304,6 @@ struct Unk00723da0Entry {
 };
 // GLOBAL: LEGOBATMAN 0x029e6520
 Unk00723da0Entry g_unk029e6520[16];
-extern u32 g_unk029f2d9c;
 
 // GLOBAL: LEGOBATMAN 0x029e3ad4
 extern i32 g_unk029e3ad4;
@@ -2668,7 +2667,7 @@ void FUN_007233b0(i32 paused) {
   f32 wobble_y;
   saved_seed = NuLgtSeed;
   if (paused == 0) {
-    ++g_unk029f2d9c;
+    ++NuLgtArcLaserFrame;
   } else {
     NuLgtArcLaserCnt = g_unk029e6408;
   }
@@ -2931,7 +2930,7 @@ void NuLgtArcLaserEx(u8 t, NUVEC *a, NUVEC *b, NUVEC *c, f32 f4, f32 f5, f32 f6,
   g_unk029e6520[NuLgtArcLaserCnt].f7 = f7;
   g_unk029e6520[NuLgtArcLaserCnt].color = (red << 16) | green | blue | alpha;
   g_unk029e6520[NuLgtArcLaserCnt].k9 = k9;
-  if ((g_unk029f2d9c & 1) == 0 || g_unk029e6520[NuLgtArcLaserCnt].rnd == 0) {
+  if ((NuLgtArcLaserFrame & 1) == 0 || g_unk029e6520[NuLgtArcLaserCnt].rnd == 0) {
     g_unk029e6520[NuLgtArcLaserCnt].rnd =
         (NuLgtSeed = (NuLgtSeed * 0x24cd + 1) & 0xffff);
   }
