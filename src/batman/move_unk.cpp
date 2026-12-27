@@ -609,7 +609,7 @@ struct ThisRet {
 void *ThisRet::Self() { return this; }
 
 // FUNCTION: LEGOBATMAN 0x004b8380
-NUVEC4 operator*(f32 s, const NUVEC4 &v) {
+inline NUVEC4 operator*(f32 s, const NUVEC4 &v) {
   NUVEC4 out;
   out.x = v.x * s;
   out.y = v.y * s;
@@ -4500,38 +4500,15 @@ void Unk_InlineUser_jumping_unk(f32 *v, f32 a, i32 i) {
 
 // Keeps the header-static copies above alive until their real callers are
 // matched.
-void Unk_InlineUser_2_jumping_unk(f32 *v, f32 a, i32 i) {
-  NuMtxRotateYInline(v + 16, i);
-}
-
-// Keeps the header-static copies above alive until their real callers are
-// matched.
 void Unk_InlineUser_3_jumping_unk(f32 *v, f32 a, i32 i) {
   v[48] = NuVecMagInline(v);
 }
-
-// Keeps the NuASin copy above alive.
-i32 Unk_InlineUser_NuASin_004b7b60(f32 a) { return NuASin(a); }
 
 // Keeps the vector add/sub copies above alive.
 void Unk_InlineUser_AddSub_004b7e50(f32 *v) { NuVecSubInline(v, v + 4, v + 8); }
 
 // Keeps the vector dot/magnitude copies above alive.
 void Unk_InlineUser_Dot_004b7ed0(f32 *v) { v[12] = NuVecDotInline(v, v + 4); }
-
-// Keeps the vector wrapper copies above alive.
-void Unk_InlineUser_VecWrap_004b7eb0(f32 *v) { NuVec4NormInline(v, v + 4); }
-
-// Keeps the header-static copies above alive.
-void Unk_InlineUser_Hs_004b8000(f32 *v, i32 i) {
-  NuMtxRotateXInline(v + 16, i);
-  NuMtxRotateZInline(v + 16, i);
-}
-
-// Keeps the header-static copies above alive.
-void Unk_InlineUser_Hs_004b7f40(f32 *v, i32 i) {
-  NuMtxSetRotationXInline(v + 64, i);
-}
 
 struct JumpAnimData {
   char pad0[0xc0];

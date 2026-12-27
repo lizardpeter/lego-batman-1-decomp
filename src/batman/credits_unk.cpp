@@ -76,6 +76,7 @@
 #include "unk_005be5b0_api.h"
 #include "move_unk_vars.h"
 #include "players_unk_vars.h"
+#include "levels_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ab086c
 i32 g_unk00ab086c;
@@ -594,9 +595,7 @@ void Unk_InlineUser_004a6f40(char *a, char *b) {
   Credits_TitlePath_004a6f40(b);
 }
 
-extern i16 g_unk009363b0;
-// GLOBAL: LEGOBATMAN 0x009363b2
-extern i16 g_unk009363b2;
+extern i16 g_unk009363b0[2];
 extern f32 g_unk009cadec;
 extern i32 g_unk009cacc4;
 extern i32 g_unk009cae54;
@@ -620,7 +619,7 @@ void Titles_Init(WORLDINFO_s *world) {
   if (GAMEDEMO != 0)
     GAMEDEMO = 1;
   else
-    SetPlayerIDs(g_unk009363b0, g_unk009363b2);
+    SetPlayerIDs(g_unk009363b0[0], g_unk009363b0[1]);
   Door_Reset();
   g_unk009cadec = 1.0f;
   if (GAMEDEMO == 0) {
@@ -1252,11 +1251,12 @@ extern WORLDINFO_s *WORLD;
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
-// GLOBAL: LEGOBATMAN 0x009389ec
-char *g_unk009389ec = "moustache";
 // GLOBAL: LEGOBATMAN 0x00a97cf0
 struct numtl_s;
 extern numtl_s *g_unk00a97cf0;
+
+// GLOBAL: LEGOBATMAN 0x00938378
+extern LEVELOBJECT g_unk00938378[750];
 
 // FUNCTION: LEGOBATMAN 0x004a84c0
 void LoadAreaData_DrawAreaVillain(Unk4a8340Entry *area, i32 fading,
@@ -1395,7 +1395,7 @@ void LoadAreaData_DrawAreaVillain(Unk4a8340Entry *area, i32 fading,
       *(Unk4a84c0Api *)&obj = api;
       if (Cheat_IsOn(&Cheat[2]) != 0) {
         i32 locator = ((Unk4a6580Gc *)GCDataList)[g_unk0093fa60].b214;
-        NuSpecialFind(things_scene, &special, g_unk009389ec, 0);
+        NuSpecialFind(things_scene, &special, g_unk00938378[206].name, 0);
         DrawObjectOnCharacter(WORLD, &obj, -1, &special, locator, -1, locators,
                               0, -1, 0, 0, 1.0f, 1.0f, 0, 0);
       }
@@ -1666,7 +1666,7 @@ void LoadAreaData(bgprocinfo_s *) {
       MakeFreePlayModelList(Area_PlayerModelList[0].model_id,
                             Area_PlayerModelList[1].model_id, area, level, 0);
     else
-      MakeFreePlayModelList(g_unk009363b0, g_unk009363b2, area, level, 0);
+      MakeFreePlayModelList(g_unk009363b0[0], g_unk009363b0[1], area, level, 0);
     list = FreePlayModelList;
     story = ((Unk4a64e0Entry *)&Area_StoryModelList);
     g_unk009ca1dc = 0;
@@ -4121,7 +4121,7 @@ void FUN_004ac000(void) {
 
   if (g_unk009629c4 == -1 || g_unk009629c4 != g_unk00aca34c) {
     Area_Configure(g_unk009629c4, g_unk00aca8c4,
-                   (AreaExtraModel *)g_unk009363ac, &g_unk009363b0);
+                   (AreaExtraModel *)g_unk009363ac, g_unk009363b0);
   }
   if (AREA_HAS(0xc000)) {
     has_dialog = 1;

@@ -1803,9 +1803,7 @@ extern void (*g_unk00ac6f40)();
 extern i32 AREACOUNT;
 
 // GLOBAL: LEGOBATMAN 0x009363b0
-i16 g_unk009363b0 = -1;
-// GLOBAL: LEGOBATMAN 0x009363b2
-i16 g_unk009363b2 = -1;
+i16 g_unk009363b0[2] = {-1, -1}; // the characters of the two players
 // GLOBAL: LEGOBATMAN 0x009363b4
 extern i16 g_unk009363b4;
 // GLOBAL: LEGOBATMAN 0x009363b8
@@ -1914,13 +1912,13 @@ void FUN_00434120() {
     SAVE_00434120->episodes[i].score = 100000;
   }
   Customiser_CopyNames_006145d0();
-  if (g_unk009363b0 != -1) {
-    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0 + 0x7cc4] |= 2;
-    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0 + 0x7cc4] |= 1;
+  if (g_unk009363b0[0] != -1) {
+    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0[0] + 0x7cc4] |= 2;
+    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0[0] + 0x7cc4] |= 1;
   }
-  if (g_unk009363b2 != -1) {
-    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b2 + 0x7cc4] |= 2;
-    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b2 + 0x7cc4] |= 1;
+  if (g_unk009363b0[1] != -1) {
+    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0[1] + 0x7cc4] |= 2;
+    ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b0[1] + 0x7cc4] |= 1;
   }
   if (g_unk009363b4 != -1) {
     ((char *)((EpisodeCheckGame *)Game_))[g_unk009363b4 + 0x7cc4] |= 2;

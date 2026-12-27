@@ -4470,7 +4470,7 @@ void NuPadMapPortToPS2Port(int pad, int port) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099f2e0
-short PlayerLastPort[4] = {-1, -1, -1, -1};
+short PlayerLastPort[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
 
 // FUNCTION: LEGOBATMAN 0x006d5d00
 extern "C" void NuPadMapPlayerToPort(int player, int port) {

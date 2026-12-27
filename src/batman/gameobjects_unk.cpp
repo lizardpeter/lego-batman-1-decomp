@@ -66,7 +66,7 @@ inline NUVEC4::NUVEC4(const nuvec_s &v) {
 inline f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
 
 // FUNCTION: LEGOBATMAN 0x004a35f0
-NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {
+inline NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {
   NUVEC4 out;
   out.x = x - o.x;
   out.y = y - o.y;
@@ -392,7 +392,7 @@ i16 id_HEAVYREPEATINGCANNON, id_BIGGUN, id_TROOPERCANNON, id_STAP2, id_CLONEWALK
 
 // Keeps the header-static copies above alive until their real callers are
 // matched.
-void Unk_InlineUser_gameobjects_unk(f32 *v, f32 a, i32 i) {
+void Unk_InlineUser_004a34e0(f32 *v, f32 a, i32 i) {
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);
