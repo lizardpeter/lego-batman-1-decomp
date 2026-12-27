@@ -7,6 +7,7 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gizflow_unk_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/sfx_unk.h"
@@ -112,9 +113,9 @@ struct GIZFORCEV {
 #include "worldinfo_unk.h"
 #include <stddef.h>
 
-struct GIZACTIONDEFN_s;
+
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
-extern GIZACTIONDEFN_s g_gizActionDefs;
+extern GIZACTIONDEFN_s g_gizActionDefs[];
 
 struct Unk00487280Player;
 extern GameObject_s *Player[8];

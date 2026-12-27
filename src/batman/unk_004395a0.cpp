@@ -1927,8 +1927,13 @@ extern char g_unk009373cc[];
 HUBAREAINFO g_unk0093ea80 = {"gothamstreets", "h1_1", 0, 0, "mini_01", {0, 0, 0, 0, 0, 0, 128, 63, 1}};
 // GLOBAL: LEGOBATMAN 0x0093f2c0
 extern HUBEPISODEINFO g_unk0093f2c0;
+struct Unk0040c390Obj;
+void Unk_004335f0(Unk0040c390Obj *obj, u32 *out);
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009375b0
+i16 g_unk009375c0_List[8] = {48, 49, 50, 51, 52, 53, 54, -1};
 // GLOBAL: LEGOBATMAN 0x009375c0
-extern SHARDSYS_s g_unk009375c0;
+SHARDSYS_s g_unk009375c0 = {(i16 *)&g_unk009375c0_List, Unk_004335f0};
 extern i8 g_unk009ce749;
 extern i8 g_unk009ce74a;
 // GLOBAL: LEGOBATMAN 0x009450e4

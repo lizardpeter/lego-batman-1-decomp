@@ -278,9 +278,10 @@ typedef struct PLAYERSTARTENTRY_s {
   u16 pade;
 } PLAYERSTARTENTRY;
 
+struct Unk0040c390Obj;
 typedef struct SHARDSYS_s {
   i16 *list; // 0x00, -1 terminated
-  u8 pad4[4];
+  void (*colour)(struct Unk0040c390Obj *shard, u32 *out); // 0x04
   i32 count; // 0x08
 } SHARDSYS;
 

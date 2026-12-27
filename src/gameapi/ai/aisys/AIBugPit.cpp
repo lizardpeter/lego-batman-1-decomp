@@ -48,6 +48,10 @@
 #include "../../../nu2api/numath/nuvec_unk_api.h"
 #include "../../apiobject_unk_api.h"
 #include "../../gamelib/terrain_api.h"
+#include "../../../batman/unk_0040d270_api.h"
+#include "../../../batman/sockpar_unk_api.h"
+#include "../../../batman/unk_00430b90_api.h"
+#include "../../../batman/unk_004fbc90_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad68ec
 u8 (*g_unk00ad68ec)(char *name);
@@ -306,8 +310,152 @@ AIACTIONENTRY ai_builtin_actions[61] = {{"Idle", Action_Idle}, {"SetState", Acti
 
 // GLOBAL: LEGOBATMAN 0x00ad4500
 AICONDITIONENTRY *ai_script_conditions;
+f32 Condition_AlwaysTrue(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+void *Condition_AlwaysTrueInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_LocatorRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LocatorRangeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_LocatorRangeXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_LocatorRangeY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Timer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Random(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GotLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GotLocatorSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_CurrentLocatorIs(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CurrentLocatorIsInit(AISYS_s *sys, char *arg,
+                                     AISCRIPT_s *script);
+f32 Condition_InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_InTriggerAreaInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_PlayerRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Player2Range(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+struct Unk6a3880Sys;
+struct Unk6a3880Obj;
+f32 AIUnk_DistToObjPos(Unk6a3880Sys *sys, void *unused, Unk6a3880Obj *obj);
+f32 AIUnk_DistXZToObjPos(Unk6a3880Sys *sys, void *unused, Unk6a3880Obj *obj);
+struct AIUnk6a3a20Sys;
+struct AIUnk6a3a20Obj;
+f32 AIUnk_IsIndexCurrent(AIUnk6a3a20Sys *sys, void *unused, AIUnk6a3a20Obj *obj,
+                         void *unused2, i32 value);
+void *Condition_InLevelNodeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+struct AIUnk6a3ad0Sys;
+f32 AIUnk_IsIndexCurrentPlayer(AIUnk6a3ad0Sys *sys, void *unused, void *unused1,
+                               void *unused2, i32 value);
+void *Condition_PlayerInLevelNodeInit(AISYS_s *sys, char *arg,
+                                      AISCRIPT_s *script);
+f32 AIUnk_IsIndexCurrentEither(AIUnk6a3ad0Sys *sys, void *unused, void *unused1,
+                               void *unused2, i32 value);
+f32 Condition_NodeRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LevelNodeRangeInit(AISYS_s *sys, char *arg,
+                                   AISCRIPT_s *script);
+f32 Condition_GotTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Player1InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+void *Condition_PlayerInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                        AISCRIPT_s *script);
+f32 Condition_Player2InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+struct AiMaskCtx;
+struct AiSlotSrc;
+struct AiSlot;
+f32 Condition_EitherPlayerInTriggerArea(AiMaskCtx *ctx, AiSlotSrc *src, int a2,
+                                        int a3, AiSlot *slot);
+f32 Condition_BaddyInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str,
+                                 void *argument);
+void *Condition_BaddyInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                       AISCRIPT_s *script);
+f32 Condition_GoodyInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str,
+                                 void *argument);
+void *Condition_GoodyInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                       AISCRIPT_s *script);
+f32 Condition_OpponentInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str,
+                                    void *argument);
+void *Condition_OpponentInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                          AISCRIPT_s *script);
+f32 Condition_GotOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 FUN_006a3e20(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char *str, void *argument);
+f32 Condition_OpponentOnSamePath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str,
+                                 void *argument);
+f32 Condition_OpponentRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_NearestOpponentRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+f32 Condition_YawToOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentBelow(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OriginRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OriginRangeXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PlayerToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OpponentToLocatorInit(AISYS_s *sys, char *arg,
+                                      AISCRIPT_s *script);
+f32 Condition_OpponentToLocatorXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str,
+                                  void *argument);
+f32 Condition_OpponentToLocatorY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str,
+                                 void *argument);
+struct AIUnk6a4260Sys;
+struct AIUnk6a4260Packet;
+struct AIUnk6a4260Obj;
+f32 AIUnk_DistToTarget(AIUnk6a4260Sys *sys, AIUnk6a4260Packet *packet,
+                       i32 enabled, void *unused, AIUnk6a4260Obj *target);
+void *Condition_PlayerToLocatorInit(AISYS_s *sys, char *arg,
+                                    AISCRIPT_s *script);
+struct Unk6a42c0Sys;
+struct Unk6a42c0Packet;
+struct Unk6a42c0Target;
+f32 AIUnk_DistToTargets(Unk6a42c0Sys *sys, Unk6a42c0Packet *packet, i32 enabled,
+                        void *unused, Unk6a42c0Target *target);
+f32 Condition_OnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PlayerOnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentOnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_TimeOffPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PathBlocked(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_InterruptID(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_IAm(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char *str, void *argument);
+void *Condition_IAmInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_StuckTime(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Param(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *argument);
 // GLOBAL: LEGOBATMAN 0x0099dd28
-extern AICONDITIONENTRY ai_builtin_conditions[];
+AICONDITIONENTRY ai_builtin_conditions[52] = {{"PreviousResult"}, {"AlwaysTrue", Condition_AlwaysTrue, Condition_AlwaysTrueInit}, {"LocatorRange", Condition_LocatorRange, Condition_LocatorRangeInit}, {"LocatorRangeXZ", Condition_LocatorRangeXZ, Condition_LocatorRangeInit}, {"LocatorRangeY", Condition_LocatorRangeY, Condition_LocatorRangeInit}, {"Timer", Condition_Timer}, {"Random", Condition_Random}, {"GotLocator", Condition_GotLocator}, {"GotLocatorSet", Condition_GotLocatorSet}, {"CurrentLocatorIs", Condition_CurrentLocatorIs, Condition_CurrentLocatorIsInit}, {"InTriggerArea", Condition_InTriggerArea, Condition_InTriggerAreaInit}, {"PlayerRange", Condition_PlayerRange}, {"Player2Range", Condition_Player2Range}, {"NearestPlayerRange", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_DistToObjPos}, {"NearestPlayerXZRange", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_DistXZToObjPos}, {"InLevelNode", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_IsIndexCurrent, Condition_InLevelNodeInit}, {"PlayerInLevelNode", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_IsIndexCurrentPlayer, Condition_PlayerInLevelNodeInit}, {"EitherPlayerInLevelNode", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_IsIndexCurrentEither, Condition_PlayerInLevelNodeInit}, {"NodeRange", Condition_NodeRange, Condition_LevelNodeRangeInit}, {"GotTriggerArea", Condition_GotTriggerArea}, {"PlayerInTriggerArea", Condition_Player1InTriggerArea, Condition_PlayerInTriggerAreaInit}, {"Player2InTriggerArea", Condition_Player2InTriggerArea, Condition_PlayerInTriggerAreaInit}, {"EitherPlayerInTriggerArea", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))Condition_EitherPlayerInTriggerArea, Condition_PlayerInTriggerAreaInit}, {"BaddyInTriggerArea", Condition_BaddyInTriggerArea, Condition_BaddyInTriggerAreaInit}, {"GoodyInTriggerArea", Condition_GoodyInTriggerArea, Condition_GoodyInTriggerAreaInit}, {"OpponentInTriggerArea", Condition_OpponentInTriggerArea, Condition_OpponentInTriggerAreaInit}, {"GotOpponent", Condition_GotOpponent}, {"OpponentIsAThreat", FUN_006a3e20}, {"OpponentOnSamePath", Condition_OpponentOnSamePath}, {"OpponentRange", Condition_OpponentRange}, {"NearestOpponentRange", Condition_NearestOpponentRange}, {"YawToOpponent", Condition_YawToOpponent}, {"OpponentBelow", Condition_OpponentBelow}, {"OriginRange", Condition_OriginRange}, {"OriginRangeXZ", Condition_OriginRangeXZ}, {"OpponentToOrigin", Condition_OpponentToOrigin}, {"PlayerToOrigin", Condition_PlayerToOrigin}, {"OpponentToLocator", Condition_OpponentToLocator, Condition_OpponentToLocatorInit}, {"OpponentToLocatorXZ", Condition_OpponentToLocatorXZ, Condition_OpponentToLocatorInit}, {"OpponentToLocatorY", Condition_OpponentToLocatorY, Condition_OpponentToLocatorInit}, {"PlayerToLocator", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_DistToTarget, Condition_PlayerToLocatorInit}, {"NearestPlayerToLocator", (f32 (*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *, void *))AIUnk_DistToTargets, Condition_PlayerToLocatorInit}, {"OnPath", Condition_OnPath}, {"PlayerOnPath", Condition_PlayerOnPath}, {"OpponentOnPath", Condition_OpponentOnPath}, {"TimeOffPath", Condition_TimeOffPath}, {"PathBlocked", Condition_PathBlocked}, {"InterruptID", Condition_InterruptID}, {"IAm", Condition_IAm, Condition_IAmInit}, {"StuckTime", Condition_StuckTime}, {"Param", Condition_Param}};
 struct __declspec(align(16)) AiVecXZ {
   f32 x, y, z;
 };

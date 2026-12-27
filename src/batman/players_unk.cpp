@@ -5,6 +5,7 @@
 
 #include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/gizflow_unk_types.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
@@ -3687,10 +3688,6 @@ struct PortalRefOut {
   RiaScene *scene;
   char *a;
   char *b;
-};
-struct GIZACTIONDEFN_s {
-  char *name; // 0x00
-  u8 pad4[8];
 };
 // GLOBAL: LEGOBATMAN 0x00ad1bcc
 extern "C" GIZACTIONDEFN_s *gizactiondefs;

@@ -8,6 +8,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "gizflow_unk_types.h"
 #include "gizmo_unk.h"
 #include <stddef.h>
 
@@ -1105,12 +1106,6 @@ void xMonitorInputs(NUFPAR *parser) { load_flowbox->state_flags |= 0x200; }
 
 struct FLOWBOXACTION_s;
 
-struct GIZACTIONDEFN_s {
-  char *name; // 0x0
-  u8 pad4[4];
-  void (*load)(GIZFLOW_s *gizflow, FLOWBOX_s *flowbox, char **parameters,
-               i32 parameter_count); // 0x8
-};
 
 struct FLOWBOXACTION_s {
   FLOWBOXACTION_s *next;       // 0x0

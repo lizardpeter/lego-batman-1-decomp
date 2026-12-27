@@ -562,7 +562,7 @@ void pftaScriptname(NuParse *p) {
 // Not yet named (nufpar / numemblk ranges); saga names in comments.
 
 // GLOBAL: LEGOBATMAN 0x009a6de0
-extern unsigned char g_texAnmComTab[];
+nufpcomjmp_s g_texAnmComTab[22] = {{"scriptmask", (void (*)(NUFPAR *))pftaScriptMask}, {"tex", (void (*)(NUFPAR *))pftaTex}, {"texr", (void (*)(NUFPAR *))pftaTexR}, {"texadj", (void (*)(NUFPAR *))pftaTexAdj}, {"texadjr", (void (*)(NUFPAR *))pftaTexAdjR}, {"wait", (void (*)(NUFPAR *))pftaWait}, {"rate", (void (*)(NUFPAR *))pftaRate}, {"on", (void (*)(NUFPAR *))pftaOn}, {"off", (void (*)(NUFPAR *))pftaOff}, {"label", (void (*)(NUFPAR *))pftaLabel}, {"goto", (void (*)(NUFPAR *))pftaGoto}, {"btex", (void (*)(NUFPAR *))pftaBtex}, {"gosub", (void (*)(NUFPAR *))pftaGosub}, {"ret", (void (*)(NUFPAR *))pftaRet}, {"repeat", (void (*)(NUFPAR *))pftaRepeat}, {"repend", (void (*)(NUFPAR *))pftaRepend}, {"untiltex", (void (*)(NUFPAR *))pftaUntiltex}, {"end", (void (*)(NUFPAR *))pftaEnd}, {"scriptname", (void (*)(NUFPAR *))pftaScriptname}, {"xdef", (void (*)(NUFPAR *))pftaXDef}, {"xref", (void (*)(NUFPAR *))pftaXRef}};
 // GLOBAL: LEGOBATMAN 0x029f3f48
 NuTexAnmProg *GHGTextureProgramsPC;
 
@@ -589,7 +589,7 @@ NuTexAnmProg *NuTexAnimProgParseFile(int file, VARIPTR *buffer, VARIPTR end,
   result = NULL;
   p = (NuParse *)NuFParOpen(file);
   if (p != NULL) {
-    NuFParPushCom((nufpar_s *)p, (nufpcomjmp_s *)g_texAnmComTab);
+    NuFParPushCom((nufpar_s *)p, g_texAnmComTab);
     if ((u32)(prog + 1) >= end.addr) {
       NuErrorUnk006fceb0();
     }
