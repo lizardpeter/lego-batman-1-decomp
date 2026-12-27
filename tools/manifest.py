@@ -176,7 +176,7 @@ LAYOUT_EXEMPT = {
         "10 matched functions in 2 runs of the exe with 90 functions of 2 other files between them",
     "src/nu2api/nufile/nufpar_unk.cpp":
         "6 matched functions in 3 runs of the exe with 83 functions of 5 other files between them",
-    "src/nu2api/numath/nuvec_unk.cpp":
+    "src/nu2api/numath/numath_includes.cpp":
         "205 matched functions in 2 runs of the exe with 1 functions of 1 other file between them",
     "src/nu2api/nuportal_unk.cpp":
         "36 matched functions in 3 runs of the exe with 328 functions of 12 other files between them"
