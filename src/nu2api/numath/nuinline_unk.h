@@ -14,11 +14,11 @@
 #include "nuvec_unk_api.h"
 
 // A vertex of the 2D and 3D primitives. Name made up.
-struct NUPRIMVTX {
+typedef struct NUPRIMVTX {
   f32 x, y, z; // 0x00
   u32 colour;  // 0x0c
   f32 u, v;    // 0x10
-};
+} NUPRIMVTX;
 
 // GLOBAL: LEGOBATMAN 0x029dcd34
 extern NUPRIMVTX **g_NuPrim_StreamBufferPtr;
@@ -26,8 +26,9 @@ extern NUPRIMVTX **g_NuPrim_StreamBufferPtr;
 extern i32 NuPrimCoordSystemStack[];
 
 static f32 NuFabs(f32 f) {
-  u32 bits = *(u32 *)&f & 0x7fffffff;
-  return *(f32 *)&bits;
+  f32 r;
+  *(u32 *)&r = *(u32 *)&f & 0x7fffffff;
+  return r;
 }
 
 static f32 NuFdiv(f32 a, f32 b) {
