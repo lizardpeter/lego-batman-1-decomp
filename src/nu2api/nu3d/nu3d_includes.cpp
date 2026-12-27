@@ -1146,8 +1146,10 @@ static void NuVecMinInline(f32 *out, f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x006fd7a0
 static void NuVecMaxInline(f32 *out, f32 *a, f32 *b);
 
+// noinline: the original calls it from FUN_0072d000, where VC8 would inline it.
+// Why is not known.
 // FUNCTION: LEGOBATMAN 0x006fd7b0
-static void NuMtxCopyRaw(f32 *dst, f32 *src) {
+static __declspec(noinline) void NuMtxCopyRaw(f32 *dst, f32 *src) {
   dst[0] = src[0];
   dst[1] = src[1];
   dst[2] = src[2];
