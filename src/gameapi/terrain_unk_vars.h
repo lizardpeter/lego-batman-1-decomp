@@ -5,11 +5,6 @@
 
 #include "../nu2api/nucore/common.h"
 
-typedef struct Unk_00ab39e8_s { // size 0x108
-  u8 pad_0[0x108];
-} Unk_00ab39e8_s;
-// GLOBAL: LEGOBATMAN 0x00ab39e8
-extern Unk_00ab39e8_s g_unk00ab39e8;
 
 typedef struct Unk_00ab39d0_s { // size 0x10
   i32 f_0;                      // 0x0

@@ -157,13 +157,13 @@ struct WorldScene_s {
 i32 NuFileExists(char *name);
 
 // GLOBAL: LEGOBATMAN 0x00ab39e8
-Unk_00ab39e8_s g_unk00ab39e8;
+WORLDINFO WorldInfo[2];
 
 // FUNCTION: LEGOBATMAN 0x005c8120
 void Unk_005c8120(void) {}
 
 // FUNCTION: LEGOBATMAN 0x005c8130
-void WorldInfo_InitOnce(void) { memset(((WORLDINFO *)&g_unk00ab39e8), 0, 0xa790); }
+void WorldInfo_InitOnce(void) { memset(WorldInfo, 0, sizeof(WorldInfo)); }
 
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO *WORLD;
@@ -179,9 +179,9 @@ WORLDINFO *WorldInfo_CurrentlyLoading(void) { return LWORLD; }
 
 // FUNCTION: LEGOBATMAN 0x005c8170
 i32 WorldInfo_OtherLevel(WORLDINFO *world) {
-  WORLDINFO *other = &((WORLDINFO *)&g_unk00ab39e8)[0];
-  if (world == &((WORLDINFO *)&g_unk00ab39e8)[0])
-    other = &((WORLDINFO *)&g_unk00ab39e8)[1];
+  WORLDINFO *other = &WorldInfo[0];
+  if (world == &WorldInfo[0])
+    other = &WorldInfo[1];
   if (other->loaded != 0)
     return other->level_idx;
   return -1;
@@ -651,7 +651,6 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern int g_unk009cae34;
 extern int g_unk00940f40;
-u8 g_unk00ab8db0[256];
 
 void WorldInfo_Init(WORLDINFO *);
 
@@ -901,9 +900,9 @@ i32 FUN_005c9620(WORLDINFO *world, i32 level_index) {
   }
   WorldInfo_Dump(world);
   if (g_unk009cae34 != 0) {
-    WORLDINFO *other = world == &((WORLDINFO *)&g_unk00ab39e8)[0]
-                           ? (WORLDINFO *)((char *)&g_unk00ab8db0)
-                           : &((WORLDINFO *)&g_unk00ab39e8)[0];
+    WORLDINFO *other = world == &WorldInfo[0]
+                           ? &WorldInfo[1]
+                           : &WorldInfo[0];
     if (other->loaded != 0 && other->level_idx == level_index) {
       WorldInfo_Dump(other);
     }
@@ -960,8 +959,8 @@ volatile i32 g_unk009608a8 = -1;
 void WorldInfo_ClearAllIfScreenFaded(void) {
   if (((i32)LastLData) == ((i32)TITLES_LDATA) || g_unk009cae34 != 0 ||
       g_unk009629c4 != g_unk00aca34c || g_unk00940f40 == 0) {
-    FUN_005c9620(((WORLDINFO *)&g_unk00ab39e8), -1);
-    FUN_005c9620((WORLDINFO *)((char *)&g_unk00ab8db0), -1);
+    FUN_005c9620(WorldInfo, -1);
+    FUN_005c9620(&WorldInfo[1], -1);
     (*(int *)&g_unk009608a8) = -1;
   }
 }
@@ -977,10 +976,10 @@ void FUN_005c9860(i32) {
   if (a == -1 || (!(*(u8 *)(((char *)ADataList) + a * 0xbc + 0x7c) & 8) &&
                   FUN_005fa160(a) != 0)) {
     if (LWORLD == WORLD) {
-      LWORLD = (LWORLD == &((WORLDINFO *)&g_unk00ab39e8)[0]) ? &((WORLDINFO *)&g_unk00ab39e8)[1] : &((WORLDINFO *)&g_unk00ab39e8)[0];
+      LWORLD = (LWORLD == &WorldInfo[0]) ? &WorldInfo[1] : &WorldInfo[0];
     }
   } else {
-    LWORLD = &((WORLDINFO *)&g_unk00ab39e8)[0];
+    LWORLD = &WorldInfo[0];
   }
   if (FUN_005c9620(LWORLD, (*(StreamState00ab39d0 *)&g_unk00ab39d0).target) != 0) {
     (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
@@ -1051,5 +1050,7 @@ void FUN_005c9920(WorldView005c9920 *w) {
 // FUNCTION: LEGOBATMAN 0x005c9ab0
 void Unk_005c9ab0(void) {}
 
+// GLOBAL: LEGOBATMAN 0x00960894
+WORLDINFO *WORLD = WorldInfo;
 // GLOBAL: LEGOBATMAN 0x00960898
-WORLDINFO *LWORLD = (WORLDINFO *)((WORLDINFO *)&g_unk00ab39e8);
+WORLDINFO *LWORLD = WorldInfo;

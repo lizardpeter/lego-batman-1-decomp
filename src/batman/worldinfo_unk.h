@@ -75,7 +75,8 @@ struct LEVEL_OBJECT_RUNTIME_s {
 
 struct WORLDINFO_s {
   u8 pad0[0x80];
-  char config_file[0x84]; // 0x80
+  char config_file[0x80]; // 0x80
+  variptr_u buf100;       // 0x100
   variptr_u buf104;       // 0x104
   variptr_u bufEnd108;    // 0x108
   i32 config_count;       // 0x10c
@@ -209,6 +210,9 @@ struct WORLDINFO_s {
   u8 pad53b4[0x53c8 - 0x53b4]; // WorldInfo[] stride is 0x53c8
 };
 
+// The current level and the one that is loading.
+// GLOBAL: LEGOBATMAN 0x00ab39e8
+extern WORLDINFO_s WorldInfo[2];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095f624

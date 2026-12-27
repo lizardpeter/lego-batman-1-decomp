@@ -273,10 +273,10 @@ void BackDrop_Dump();
 // FUNCTION: LEGOBATMAN 0x005bdd10
 i32 Game_Exit(i32 last_area) {
   if (g_unk00ad31bc != 0) {
-    if (((WORLDINFO_s *)&g_unk00ab39e8)[0].i114 != 0)
-      WorldInfo_Dump(&((WORLDINFO_s *)&g_unk00ab39e8)[0]);
-    if (((WORLDINFO_s *)&g_unk00ab39e8)[1].i114 != 0)
-      WorldInfo_Dump(&((WORLDINFO_s *)&g_unk00ab39e8)[1]);
+    if (WorldInfo[0].i114 != 0)
+      WorldInfo_Dump(&WorldInfo[0]);
+    if (WorldInfo[1].i114 != 0)
+      WorldInfo_Dump(&WorldInfo[1]);
     DumpAreaData(1, last_area);
     if (g_unk00a958b4 != NULL)
       NuGScnRemove((Unk007325c0Obj *)g_unk00a958b4);

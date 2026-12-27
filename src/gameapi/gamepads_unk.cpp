@@ -46,25 +46,47 @@
 i32 GAMEPAD_SKIP = 2128;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
+struct LEVELSFXENTRY_s {
+  nuvec_s position; // 0x00
+  i16 id;           // 0x0c
+  u8 references;    // 0x0e
+  u8 pad0f;
+};
+#include "../batman/leveldata_unk.h"
+
+typedef struct WORLDINFO_s {
+  u8 pad0[0x100];
+  variptr_u buf100;    // 0x100
+  variptr_u buf104;    // 0x104
+  variptr_u bufEnd108; // 0x108
+  u8 pad10c[0x12c - 0x10c];
+  LEVELDATA_s *current_level; // 0x12c
+  u8 pad130[0x29cc - 0x130];
+  struct SOCKSYS_s *sock_sys; // 0x29cc
+  u8 pad29d0[0x4824 - 0x29d0];
+  LEVELSFXENTRY_s level_sfx[64]; // 0x4824
+  i32 level_sfx_count;           // 0x4c24
+  u8 pad4c28[0x51ec - 0x4c28];
+  struct TECHNO_s *technos; // 0x51ec
+  i32 ntechnos;             // 0x51f0
+  u8 pad51f4[0x53c8 - 0x51f4];
+} WORLDINFO;
+// GLOBAL: LEGOBATMAN 0x00ab39e8
+extern WORLDINFO_s WorldInfo[2];
+
 // FUNCTION: LEGOBATMAN 0x0059ef50
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 VARIPTR superbuffer_end;
 
-union variptr_u;
 extern variptr_u permbuffer_end;
 
 extern VARIPTR permbuffer_base;
 
-union variptr_u;
 variptr_u permbuffer_ptr;
 
-union variptr_u;
-union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958b8
 variptr_u characterbuffer_base;
-union variptr_u;
-union variptr_u;
 // GLOBAL: LEGOBATMAN 0x00a958c0
 variptr_u characterbuffer_end;
 extern i32 CHARACTERBUFFERSIZE;
@@ -84,31 +106,15 @@ void StartPerm(void) {
   permbuffer_end.addr = superbuffer_end.addr;
 }
 
-union variptr_u;
 extern variptr_u permbuffer_ptr;
 i32 permbuffer_size;
-union variptr_u;
 variptr_u characterbuffer_ptr;
-union variptr_u;
 extern variptr_u characterbuffer_base;
-union variptr_u;
 extern variptr_u characterbuffer_end;
 VARIPTR superbuffer_ptr;
 VARIPTR superbuffer_base;
-u32 g_wi0_start;
-u32 g_wi0_giz;
-union variptr_u;
-// GLOBAL: LEGOBATMAN 0x00ab3af0
-variptr_u g_wi0_end;
-union variptr_u;
-// GLOBAL: LEGOBATMAN 0x00ab8eb0
-variptr_u g_wi1_start;
-u32 g_wi1_giz;
-// GLOBAL: LEGOBATMAN 0x00ab8eb8
-variptr_u g_wi1_end;
 VARIPTR editbuffer_end;
 i32 EDITBUFFERENDSIZE;
-union variptr_u;
 
 // FUNCTION: LEGOBATMAN 0x0059efb0
 void EndPerm(void) {
@@ -127,25 +133,16 @@ void EndPerm(void) {
   superbuffer_base.addr = world_start;
 
   world_mid = world_start + ((superbuffer_end.addr - world_start) >> 1);
-  g_wi0_giz = world_start;
-  g_wi0_start = world_start;
-  (*(u32 *)&g_wi0_end) = world_mid;
-  g_wi1_giz = world_mid;
-  (*(u32 *)&g_wi1_start) = world_mid;
-  (*(u32 *)&g_wi1_end) = superbuffer_end.addr;
+  WorldInfo[0].buf104.addr = world_start;
+  WorldInfo[0].buf100.addr = world_start;
+  WorldInfo[0].bufEnd108.addr = world_mid;
+  WorldInfo[1].buf104.addr = world_mid;
+  WorldInfo[1].buf100.addr = world_mid;
+  WorldInfo[1].bufEnd108.addr = superbuffer_end.addr;
   editbuffer_end.addr = superbuffer_end.addr - (u32)EDITBUFFERENDSIZE;
 }
 
-union variptr_u;
-union variptr_u;
-extern variptr_u g_wi0_end;
-union variptr_u;
-union variptr_u;
-extern variptr_u g_wi1_start;
 
-union variptr_u;
-union variptr_u;
-extern variptr_u g_wi1_end;
 
 // FUNCTION: LEGOBATMAN 0x0059f030
 void SetupWorldBuffers(i32 size, i32 mode) {
@@ -154,14 +151,14 @@ void SetupWorldBuffers(i32 size, i32 mode) {
   }
   u32 end = size + (*(u32 *)&characterbuffer_base);
   (*(u32 *)&characterbuffer_end) = end;
-  g_wi0_start = end;
-  g_wi0_giz = end;
+  WorldInfo[0].buf100.addr = end;
+  WorldInfo[0].buf104.addr = end;
   if (mode == 1) {
-    g_wi1_giz = (*(u32 *)&g_wi1_start) = (*(u32 *)&g_wi0_end) =
-        (*(u32 *)&g_wi1_end);
+    WorldInfo[1].buf104.addr = WorldInfo[1].buf100.addr = WorldInfo[0].bufEnd108.addr =
+        WorldInfo[1].bufEnd108.addr;
   } else {
-    g_wi1_giz = (*(u32 *)&g_wi1_start) = (*(u32 *)&g_wi0_end) =
-        (((*(u32 *)&g_wi1_end) - end) >> 1) + end;
+    WorldInfo[1].buf104.addr = WorldInfo[1].buf100.addr = WorldInfo[0].bufEnd108.addr =
+        ((WorldInfo[1].bufEnd108.addr - end) >> 1) + end;
   }
 }
 
@@ -175,7 +172,6 @@ struct Unk5a0300Obj {
 };
 struct GAMEAUDIO;
 struct WORLDINFO_s;
-typedef struct WORLDINFO_s WORLDINFO;
 extern WORLDINFO_s *WORLD;
 extern GAMEAUDIO *GameAudio;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
@@ -210,13 +206,13 @@ i32 FUN_0059f0a0(i32 force) {
     size = 0x100000;
   }
   u32 end = size + base;
-  u32 mid = (((*(u32 *)&g_wi1_end) - end) >> 1) + end;
+  u32 mid = ((WorldInfo[1].bufEnd108.addr - end) >> 1) + end;
   (*(u32 *)&characterbuffer_end) = end;
-  g_wi0_start = end;
-  g_wi0_giz = end;
-  (*(u32 *)&g_wi0_end) = mid;
-  (*(u32 *)&g_wi1_start) = mid;
-  g_wi1_giz = mid;
+  WorldInfo[0].buf100.addr = end;
+  WorldInfo[0].buf104.addr = end;
+  WorldInfo[0].bufEnd108.addr = mid;
+  WorldInfo[1].buf100.addr = mid;
+  WorldInfo[1].buf104.addr = mid;
   memset((void *)base, 0, end - base);
   ((UnkCharSysView *)apicharsys)->f10 = ((UnkCharSysView *)apicharsys)->f0c;
   ((UnkCharSysView *)apicharsys)->f30 = ((UnkCharSysView *)apicharsys)->f28;
@@ -472,27 +468,7 @@ f32 GameGetMusicVolume(OPTIONSSAVE_s *options) {
   return volume * ((f32)options->b6 / 10.0f);
 }
 
-struct LEVELSFXENTRY_s {
-  nuvec_s position; // 0x00
-  i16 id;           // 0x0c
-  u8 references;    // 0x0e
-  u8 pad0f;
-};
 
-#include "../batman/leveldata_unk.h"
-
-typedef struct WORLDINFO_s {
-  u8 pad0[0x12c];
-  LEVELDATA_s *current_level; // 0x12c
-  u8 pad130[0x29cc - 0x130];
-  struct SOCKSYS_s *sock_sys; // 0x29cc
-  u8 pad29d0[0x4824 - 0x29d0];
-  LEVELSFXENTRY_s level_sfx[64]; // 0x4824
-  i32 level_sfx_count;           // 0x4c24
-  u8 pad4c28[0x51ec - 0x4c28];
-  struct TECHNO_s *technos; // 0x51ec
-  i32 ntechnos;             // 0x51f0
-} WORLDINFO;
 
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;

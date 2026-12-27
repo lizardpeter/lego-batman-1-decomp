@@ -2,6 +2,7 @@
 // GameObject_s: only fields with evidence; size 0x1648 from the stride of the
 // object array walked in Condition_CharacterTypeExists.
 
+#include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nuvec.h"
 #include "utilities_unk_vars.h"
 
@@ -639,9 +640,14 @@ struct GameObject_s {
 
 // PART_s: +0x30 position, +0x80 vector passed to NuVecMag, +0xd4 owner.
 struct PART_s {
-  u8 pad0[0x30];
-  nuvec_s pos; // 0x30
-  u8 pad1[0x80 - 0x3c];
+  union {
+    NUMTX transform; // 0x0
+    struct {
+      u8 pad0[0x30];
+      nuvec_s pos; // 0x30
+    };
+  };
+  u8 pad1[0x80 - 0x40];
   nuvec_s v80; // 0x80
   u8 pad2[0xa4 - 0x8c];
   nuvec_s impact_position; // 0xa4
@@ -649,19 +655,32 @@ struct PART_s {
   u8 pad2b[0xd4 - 0xbc];
   GameObject_s *objd4; // 0xd4
   u8 padd8[0xe0 - 0xd8];
-  f32 radius; // 0xe0
-  u8 pade4[0x100 - 0xe4];
+  f32 radius;    // 0xe0
+  f32 radius_e4; // 0xe4
+  u8 pade8[0xfc - 0xe8];
+  f32 scale_time; // 0xfc
   f32 f100; // 0x100, ThermalDetonator: beep while in (0, 1)
   u8 pad104[0x10c - 0x104];
   u32 flags10c; // 0x10c, KillPart: 0x20000 = owns debris
-  u8 pad110[0x148 - 0x110];
-  u32 flags148;         // 0x148
+  i32 pickup_data;  // 0x110
+  i32 pickup_flags; // 0x114
+  u8 pad118[0x13e - 0x118];
+  u16 rotation_y; // 0x13e
+  u8 pad140[0x142 - 0x140];
+  i16 type; // 0x142
+  u8 pad144[0x148 - 0x144];
+  union {
+    u32 flags148; // 0x148
+    u8 state;     // 0x148
+  };
   void *source_special; // 0x14c
   struct {
     void *scene; // 0x150
     u32 pad[2];
   } special; // 0x150
-  u8 pad15c[0x1c4 - 0x15c];
+  u8 pad15c[0x1b8 - 0x15c];
+  void (*deflect_callback)(struct PART_s *part); // 0x1b8
+  u8 pad1bc[0x1c4 - 0x1bc];
   void (*kill_callback)(struct PART_s *part, i32 reason); // 0x1c4
   u8 pad1c8[0x1d0 - 0x1c8];
   void (*stop_callback)(struct PART_s *part); // 0x1d0
@@ -672,11 +691,15 @@ struct PART_s {
   i32 kill_effect; // 0x1fc
   u8 pad200[0x20c - 0x200];
   f32 kill_effect_scale; // 0x20c
-  u8 pad210[0x216 - 0x210];
+  u8 pad210[0x214 - 0x210];
+  u16 damage;           // 0x214
   i8 force_player_mask; // 0x216
-  u8 pad217[0x219 - 0x217];
+  i8 hostility;         // 0x217
+  u8 pad218;            // 0x218
   u8 surface219; // 0x219, terrain surface hit (0x1c = kill)
-  u8 pad21a[0x22c - 0x21a];
+  u8 state21a;   // 0x21a
+  u8 pad21b[0x228 - 0x21b];
+  i32 force_flags; // 0x228
   f32 reflection_height; // 0x22c
   u8 pad230[0x250 - 0x230];
 };

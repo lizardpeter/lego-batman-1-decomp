@@ -1569,12 +1569,6 @@ extern i32 g_unk009629c4;
 extern i32 g_unk00aca8c4;
 // GLOBAL: LEGOBATMAN 0x00aca34c
 extern i32 g_unk00aca34c;
-// GLOBAL: LEGOBATMAN 0x00ab3af0
-extern variptr_u g_wi0_end;
-// GLOBAL: LEGOBATMAN 0x00ab8eb0
-extern variptr_u g_wi1_start;
-// GLOBAL: LEGOBATMAN 0x00ab8eb8
-extern variptr_u g_wi1_end;
 struct nugscn_s;
 // GLOBAL: LEGOBATMAN 0x00963c98
 char g_unk00963c98[48] = "stuff\\icons\\icons_all.gsc";
@@ -1729,8 +1723,8 @@ void LoadAreaData(bgprocinfo_s *) {
     APIResetCharacterRemap();
     g_unk009ca224 = 2;
     GameLoadCharacterModels((APICHARACTERMODELLIST_s *)list, 0,
-                            &characterbuffer_ptr, &g_wi0_end, 1, area,
-                            g_wi1_start.void_ptr, g_wi1_end.void_ptr);
+                            &characterbuffer_ptr, &WorldInfo[0].bufEnd108, 1, area,
+                            WorldInfo[1].buf100.void_ptr, WorldInfo[1].bufEnd108.void_ptr);
     g_unk009ca224 = 3;
     g_unk00acb83c = characterbuffer_ptr.addr - characterbuffer_base.addr;
     if (reload == 0) {
@@ -1752,9 +1746,9 @@ void LoadAreaData(bgprocinfo_s *) {
       }
     }
     CharScenes_AreaLoad((u8 *)list, &characterbuffer_ptr,
-                        reload ? g_wi1_start : characterbuffer_end);
+                        reload ? WorldInfo[1].buf100 : characterbuffer_end);
     if (area != -1) {
-      VARIPTR end = reload ? g_wi1_start : characterbuffer_end;
+      VARIPTR end = reload ? WorldInfo[1].buf100 : characterbuffer_end;
       FUN_006125f0((i32)list, &characterbuffer_ptr, end.addr,
                    (((Unk4a6580Area *)ADataList)[area].flags & 0x40) ? 2 : 0);
     }
@@ -1768,7 +1762,7 @@ void LoadAreaData(bgprocinfo_s *) {
         size = used;
       if ((((Unk4a6580Area *)ADataList)[area].flags & 0x40) != 0 &&
           FUN_005fa160(area) == 0)
-        size = (i32)(g_wi1_end.addr - CHARACTERBUFFERSIZE -
+        size = (i32)(WorldInfo[1].bufEnd108.addr - CHARACTERBUFFERSIZE -
                      characterbuffer_base.addr) /
                    2 +
                CHARACTERBUFFERSIZE;
