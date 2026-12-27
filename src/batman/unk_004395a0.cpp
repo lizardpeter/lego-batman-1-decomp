@@ -15,6 +15,7 @@
 #include "../gameapi/unk_00659930_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/gamelib/unk_0067e270_vars.h"
+#include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -497,7 +498,8 @@ struct TRANSFORM_TYPE_s;
 struct TORPEDO_TYPE_s;
 
 i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out);
-void Unk_SetPair_0060d0f0(i32 a, i32 b);
+struct nufpcomjmp_s;
+void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, i32 b);
 void Unk_InitItemTable(char *items, i32 count);
 void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end);
 void SurfaceMaskOn(u32 *surface_mask);
@@ -1915,10 +1917,65 @@ extern i32 (*g_unk00ad1dc0)(char *obj);
 extern i16 (*g_unk00ad1dc4)(void *);
 // GLOBAL: LEGOBATMAN 0x00937928
 Unk004e59a0Ent g_unk00937928[13] = {{860, 0, {-1}}, {861, 0, {-1}}, {862, 0, {-1}}, {863, 0, {-1}, 1000}, {864, 0, {-1}, 2000}, {865, 0, {-1}, 3000}, {866, 0, {-1}, 4000}, {867, 0, {-1}, 5000}, {868, 0, {-1}, 6000}, {869, 0, {-1}, 7000}, {870, 0, {-1}, 8000}, {871, 0, {-1}, 9000}, {872, 0, {-1}, 10000}};
+void LC_BL_max_tightropes(NUFPAR *parser);
+void LC_BL_max_signals(NUFPAR *parser);
+void LC_BL_max_levers(NUFPAR *parser);
+void LC_BL_max_technos(NUFPAR *parser);
+void LC_BL_max_zipups(NUFPAR *parser);
+void LC_BL_max_grapples(NUFPAR *parser);
+void LC_BL_max_obstacles(NUFPAR *parser);
+void LC_BL_max_obstacle_objects(NUFPAR *parser);
+void LC_BL_maxdig(NUFPAR *parser);
+void LC_BL_maxdig_objects(NUFPAR *parser);
+void LC_BL_max_turrets(NUFPAR *parser);
+void LC_BL_max_buildits(NUFPAR *parser);
+void LC_BL_max_buildit_objects(NUFPAR *parser);
+void LC_BL_max_spinneranim_objs(NUFPAR *parser);
+void LC_BL_max_shards(NUFPAR *parser);
+void LC_BL_max_spinners(NUFPAR *parser);
+void LC_BL_max_minicuts(NUFPAR *parser);
+void LC_BL_max_minicutParts(NUFPAR *parser);
+void LC_BL_max_gizmoblowuptypes(NUFPAR *parser);
+void LC_BL_max_gizmoblowups(NUFPAR *parser);
+void LC_BL_max_climb_objects(NUFPAR *parser);
+void LC_BL_max_attractos(NUFPAR *parser);
+void LC_BL_max_timers(NUFPAR *parser);
+void LC_BL_max_ledges(NUFPAR *parser);
+void LC_BL_max_securitydoors(NUFPAR *parser);
+void LC_BL_max_tubes(NUFPAR *parser);
+void LC_BL_max_pickups(NUFPAR *parser);
+void LC_BL_max_gameantinodes(NUFPAR *parser);
+void LC_BL_max_gizpanels(NUFPAR *parser);
+void LC_BL_max_force(NUFPAR *parser);
+void LC_BL_max_force_objects(NUFPAR *parser);
+void LC_BL_max_pushblocks(NUFPAR *parser);
+void LC_BL_max_pushblock_endpos(NUFPAR *parser);
+void LC_BL_max_gizspecials(NUFPAR *parser);
+void LC_BL_max_doors(NUFPAR *parser);
+void LC_BL_max_teleports(NUFPAR *parser);
+void LC_BL_max_puzzles(NUFPAR *parser);
+void LC_BL_max_gizrandoms(NUFPAR *parser);
+void LC_BL_max_torpmachines(NUFPAR *parser);
+void LC_BL_max_plugs(NUFPAR *parser);
+void LC_BL_max_bombgen_objects(NUFPAR *parser);
+void LC_BL_max_bombgens(NUFPAR *parser);
+void LC_BL_max_railcreatures(NUFPAR *parser);
+void LC_BL_max_whippers(NUFPAR *parser);
+void LC_BL_max_flocks(NUFPAR *parser);
+void LC_BL_max_flock_creatures(NUFPAR *parser);
+void LC_BL_max_flock_antinodes(NUFPAR *parser);
+void LC_BL_max_dynamic_flocks(NUFPAR *parser);
+void LC_BL_max_dynamic_flock_creatures(NUFPAR *parser);
+void LC_BL_max_dynamic_flock_antinodes(NUFPAR *parser);
+void LC_BL_flock_extras(NUFPAR *parser);
+void LC_BL_wind_speed(NUFPAR *parser);
+void LC_BL_wind_size(NUFPAR *parser);
+void LC_BL_slide_speed(NUFPAR *parser);
+void LC_BL_lateral_slide_speed(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0093faa8
-extern char g_unk0093faa8[];
+nufpcomjmp_s g_unk0093faa8[56] = {{"max_tightropes", LC_BL_max_tightropes}, {"max_signals", LC_BL_max_signals}, {"max_levers", LC_BL_max_levers}, {"max_technos", LC_BL_max_technos}, {"max_zipups", LC_BL_max_zipups}, {"max_grapples", LC_BL_max_grapples}, {"max_obstacles", LC_BL_max_obstacles}, {"max_obstacle_objects", LC_BL_max_obstacle_objects}, {"maxdig", LC_BL_maxdig}, {"maxdig_objects", LC_BL_maxdig_objects}, {"max_turrets", LC_BL_max_turrets}, {"max_buildits", LC_BL_max_buildits}, {"max_buildit_objects", LC_BL_max_buildit_objects}, {"max_spinneranim_objs", LC_BL_max_spinneranim_objs}, {"max_shards", LC_BL_max_shards}, {"max_spinners", LC_BL_max_spinners}, {"max_minicuts", LC_BL_max_minicuts}, {"max_minicut_stages", LC_BL_max_minicutParts}, {"maxgizmoblowuptypes", LC_BL_max_gizmoblowuptypes}, {"maxgizmoblowups", LC_BL_max_gizmoblowups}, {"max_climb_objects", LC_BL_max_climb_objects}, {"max_attractos", LC_BL_max_attractos}, {"max_timers", LC_BL_max_timers}, {"max_ledges", LC_BL_max_ledges}, {"max_securitydoors", LC_BL_max_securitydoors}, {"max_tubes", LC_BL_max_tubes}, {"max_pickups", LC_BL_max_pickups}, {"max_gameantinodes", LC_BL_max_gameantinodes}, {"max_gizpanels", LC_BL_max_gizpanels}, {"max_force", LC_BL_max_force}, {"max_force_objects", LC_BL_max_force_objects}, {"max_pushblocks", LC_BL_max_pushblocks}, {"max_pushblock_endpos", LC_BL_max_pushblock_endpos}, {"max_gizspecials", LC_BL_max_gizspecials}, {"max_doors", LC_BL_max_doors}, {"max_teleports", LC_BL_max_teleports}, {"max_puzzles", LC_BL_max_puzzles}, {"max_gizrandoms", LC_BL_max_gizrandoms}, {"max_torpmachines", LC_BL_max_torpmachines}, {"max_plugs", LC_BL_max_plugs}, {"max_bombgen_objects", LC_BL_max_bombgen_objects}, {"max_bombgens", LC_BL_max_bombgens}, {"max_railcreatures", LC_BL_max_railcreatures}, {"max_whippers", LC_BL_max_whippers}, {"max_flocks", LC_BL_max_flocks}, {"max_flock_creatures", LC_BL_max_flock_creatures}, {"max_flock_antinodes", LC_BL_max_flock_antinodes}, {"max_dynamic_flocks", LC_BL_max_dynamic_flocks}, {"max_dynamic_flock_creatures", LC_BL_max_dynamic_flock_creatures}, {"max_dynamic_flock_antinodes", LC_BL_max_dynamic_flock_antinodes}, {"flock_extras", LC_BL_flock_extras}, {"windspeed", LC_BL_wind_speed}, {"windsize", LC_BL_wind_size}, {"slide_speed", LC_BL_slide_speed}, {"lateral_slide_speed", LC_BL_lateral_slide_speed}};
 // GLOBAL: LEGOBATMAN 0x009ca9a0
-extern char g_unk009ca9a0[];
+extern nufpcomjmp_s g_unk009ca9a0[1];
 // GLOBAL: LEGOBATMAN 0x00937608
 extern char g_unk00937608[];
 // GLOBAL: LEGOBATMAN 0x009373cc
@@ -2058,7 +2115,7 @@ void InitGameAfterConfig(void) {
   // Batman's settings for the shared game code: callbacks, and the ids of its
   // actions, contexts, objects and texts. VC8 moves the stores of a constant it
   // keeps in a register, so the order here is only nearly the original's.
-  Unk_SetPair_0060d0f0((i32)g_unk0093faa8, (i32)g_unk009ca9a0);
+  Unk_SetPair_0060d0f0(g_unk0093faa8, (i32)g_unk009ca9a0);
   FUN_005fc400((u32 *)&permbuffer_ptr, permbuffer_end);
   Unk_InitItemTable(g_unk00937608, 10);
   g_unk009376c2 = g_unk009363d4;

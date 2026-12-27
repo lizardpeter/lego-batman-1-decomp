@@ -199,8 +199,14 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00960954
+static i16 ShardSys_DefaultList[2] = {0, -1};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00960958
+static SHARDSYS ShardSys_Default = {ShardSys_DefaultList, 0, 1};
 // GLOBAL: LEGOBATMAN 0x00960964
-extern SHARDSYS *ShardSys;
+SHARDSYS *ShardSys = &ShardSys_Default;
 
 // FUNCTION: LEGOBATMAN 0x0040acb0
 static void ResetAttractoUnk0040acb0(ATTRACTO *attracto) {

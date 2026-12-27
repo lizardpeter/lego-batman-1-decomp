@@ -24,7 +24,6 @@ public:
   void RenderTint();
   void UpdateCharacters(f32 dt);
 
-  // GLOBAL: LEGOBATMAN 0x00945bf4
   static f32 m_noFocusCameraTime;
 
   // Local names, inferred from InitializePerm and the focus calls in

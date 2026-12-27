@@ -4441,7 +4441,7 @@ extern char ConfigBuffer[];
 // GLOBAL: LEGOBATMAN 0x00aca8cc
 extern nufpcomjmp_s *g_unk_00aca8cc;
 // GLOBAL: LEGOBATMAN 0x009ca9a0
-char g_unk009ca9a0[8];
+nufpcomjmp_s g_unk009ca9a0[1];
 // GLOBAL: LEGOBATMAN 0x0093a4d0
 extern char *g_unk0093a4d0[];
 // GLOBAL: LEGOBATMAN 0x00acb820
@@ -4690,7 +4690,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
   LevelSplines_InitForLevel(world);
   if (world->config_count > 0) {
     LevelConfig_AfterLoad(world->current_level, ConfigBuffer,
-                          (nufpcomjmp_s *)g_unk009ca9a0);
+                          g_unk009ca9a0);
     EquivalentObjects_Configure(world, ConfigBuffer);
     Doors_Configure(world, ConfigBuffer);
     Faders_Configure(world, ConfigBuffer);

@@ -3938,6 +3938,9 @@ struct Unk_00512f10_s {
   void Set(f32 v);
 };
 
+// GLOBAL: LEGOBATMAN 0x00945bf4
+f32 SecurityCamera::m_noFocusCameraTime = 1000.0f;
+
 // FUNCTION: LEGOBATMAN 0x00512f10
 void Unk_00512f10_s::Set(f32 v) { value = v; }
 
