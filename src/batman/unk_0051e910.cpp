@@ -206,7 +206,6 @@ extern "C" void *memset(void *p, int v, u32 n);
 
 extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, int a,
                                     const char *mode);
-extern char g_unk00851479[];
 
 // FUNCTION: LEGOBATMAN 0x0051cb80
 void InputRemapClass::UpdateLocalMapping(KNOWNJOYPADMAPPINGS *) {}
@@ -220,7 +219,7 @@ void InputRemapClass::LoadKnownMappings(void *dest, const char *path) {
     NuStrCpy(name, path);
     NuStrCat(name, "Mappings.dat");
     memset(dest, 0, 0x2700);
-    FILE *f = (FILE *)PcOpenPlatformFile(name, g_unk00851479, 0, "rb");
+    FILE *f = (FILE *)PcOpenPlatformFile(name, "", 0, "rb");
     if (f != NULL) {
       int size;
       fseek(f, 0, 2);
@@ -2304,7 +2303,6 @@ i8 g_unk0094ba50[16] = {24, 23, 25, 22, 26, 27, 33, 32, 30, 31};
 i8 g_unk0094ba40[16] = {14, 15, 16, 17, 0,  0,  18, 19,
                         20, 21, 0,  0,  28, 28, 29, 29};
 extern char **g_unk0094aa98;
-extern const char g_str00851479[];
 extern "C" int sprintf(char *, const char *, ...);
 
 // FUNCTION: LEGOBATMAN 0x005219d0
@@ -2386,7 +2384,7 @@ i32 InputRemapClass::MakeCtrlStringEx(i32 device, i32 button, char *destination,
       expected = 3;
     }
     if (simple != 0 && value < 8) {
-      char text[5] = {g_str00851479[0]};
+      char text[5] = "";
       value *= 2;
       if (command->active == expected) {
         ++value;

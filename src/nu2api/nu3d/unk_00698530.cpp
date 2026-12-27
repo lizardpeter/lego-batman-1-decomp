@@ -32,7 +32,6 @@ struct NuPadUnk006d7400 {
   ~NuPadUnk006d7400();
 };
 extern "C" void ShaderLexicalClassesInit(void) throw(...);
-extern const char g_str0086fb90[];
 extern const char g_str0086fb08[12] = "_centroid";
 extern const char g_str0086fb88[8] = ": c%d";
 
@@ -58,7 +57,7 @@ PreInterpretor::PreInterpretor(VirtualStackAllocator &memory, int lang)
     emit_semantics = 1;
     emit_registers = 1;
     emit_centroid = 1;
-    register_format = g_str0086fb90;
+    register_format = ": register(c%d)";
     profile_name = g_str0086fb08;
     break;
   case 1:
@@ -66,7 +65,7 @@ PreInterpretor::PreInterpretor(VirtualStackAllocator &memory, int lang)
     emit_registers = 0;
     emit_centroid = 0;
     register_format = g_str0086fb88;
-    profile_name = g_str00851479;
+    profile_name = "";
     break;
   }
 }
@@ -233,9 +232,7 @@ struct PreNode {
     } text;
   };
 };
-extern const char g_str0086fbc8[];
 extern const char *g_unk0099ac20[];
-extern const char g_str0085cd2c[];
 
 static __forceinline char *PoolCopy698b10(PreInterpretor *t, const char *s) {
   size_t n = strlen(s);
@@ -295,7 +292,7 @@ void PreInterpretor::printUniforms(StringBuffer *out) {
     bool unavailable =
         output_stage == 0 ? (flags & 0x2000) == 0 : (flags & 0x1000) == 0;
     const char *marker = getDefineMarker(*v);
-    out->append(g_str0086fb18);
+    out->append("#define ");
     out->append(marker);
     out->append(g_str0086fb14);
     AddSymbol698b10(this, marker, 0, false);
@@ -344,13 +341,13 @@ void PreInterpretor::printUniforms(StringBuffer *out) {
     out->append(shared);
     out->append("uniform ");
     out->append(type_name);
-    out->append(g_str00859b14);
+    out->append(" ");
     out->append(v->name);
     out->append(array_suffix);
     out->append(separator);
     out->append(semantic);
     out->append(register_suffix);
-    out->append(g_str0086fbc8);
+    out->append(";\r\n");
   }
 }
 
@@ -374,12 +371,12 @@ void PreInterpretor::printAttributes(StringBuffer *out) {
       const char *type_name = g_unk0099ac20[v->index];
       out->append("\t");
       out->append(type_name);
-      out->append(g_str00859b14);
+      out->append(" ");
       out->append(v->name);
       out->append(array_suffix);
       out->append(": ");
       out->append(v->getSemanticString());
-      out->append(g_str0086fbc8);
+      out->append(";\r\n");
     }
   }
   out->append("};\r\n");
@@ -436,7 +433,7 @@ void PreInterpretor::printVaryings(StringBuffer *out) {
         out->append(v->name);
         out->append(": COLOR");
         out->append(colors++);
-        out->append(g_str0086fbc8);
+        out->append(";\r\n");
         addSymbol(v->name, v->name, false);
         ++allocated;
         break;
@@ -545,7 +542,7 @@ void PreInterpretor::printVaryings(StringBuffer *out) {
       out->append(": TEXCOORD");
       out->append(i);
       out->append(profile_name);
-      out->append(g_str0086fbc8);
+      out->append(";\r\n");
     }
   }
   out->append("};\r\n");
@@ -557,14 +554,14 @@ void PreInterpretor::printVsLocal(StringBuffer *out) {
     PreInterpretor::Variable *v = variables[i];
     if (v->type == 0x2002 && v->uses > 0) {
       const char *marker = getDefineMarker(*v);
-      out->append(g_str0086fb18);
+      out->append("#define ");
       out->append(marker);
       out->append(g_str0086fb14);
       addSymbol(marker, 0, false);
       out->append(g_unk0099ac20[v->index]);
-      out->append(g_str00859b14);
+      out->append(" ");
       out->append(v->name);
-      out->append(g_str0086fbc8);
+      out->append(";\r\n");
     }
   }
 }
@@ -583,19 +580,19 @@ void PreInterpretor::printFsLocal(StringBuffer *out) {
         buf[0] = 0;
       }
       const char *marker = getDefineMarker(*v);
-      out->append(g_str0086fb18);
+      out->append("#define ");
       out->append(marker);
       out->append(g_str0086fb14);
       addSymbol(marker, 0, false);
       out->append(g_unk0099ac20[v->index]);
-      out->append(g_str00859b14);
+      out->append(" ");
       out->append(v->name);
       out->append(buf);
       if (v->semantic != 1) {
-        out->append(g_str0085cd2c);
+        out->append(":");
         out->append(v->getSemanticString());
       }
-      out->append(g_str0086fbc8);
+      out->append(";\r\n");
     }
   }
 }

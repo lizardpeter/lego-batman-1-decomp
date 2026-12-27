@@ -112,8 +112,6 @@ extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
 
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
-// GLOBAL: LEGOBATMAN 0x00851018
-extern f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x00851088
 extern f64 g_unk00851088;
 // GLOBAL: LEGOBATMAN 0x029f3e88

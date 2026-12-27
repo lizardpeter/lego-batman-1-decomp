@@ -110,7 +110,6 @@ struct FreeNode00590df0 {
   FreeNode00590df0 *next;
   u32 size;
 };
-extern char g_unk00868040[];
 
 // FUNCTION: LEGOBATMAN 0x00590ca0
 i32 GMemPool::Overflow(char *ptr, i32 n) {
@@ -215,8 +214,8 @@ char *GMemPool::FUN_00590df0(i32 n) {
     tail = 0;
   }
   if (cur != 0) {
-    NuMemCpy((char *)cur + Bit(), g_unk00868040, Bit());
-    NuMemCpy((char *)cur - Bit2() + size, g_unk00868040, Bit());
+    NuMemCpy((char *)cur + Bit(), "BAADFOODBAADFOOD", Bit());
+    NuMemCpy((char *)cur - Bit2() + size, "BAADFOODBAADFOOD", Bit());
     return (char *)cur + Bit() + Bit2();
   }
   return 0;
@@ -1334,14 +1333,13 @@ ParseNode *ParseNode::AddNode(ParseNodeSource *a) {
   return n;
 }
 
-extern const char g_Unk00851479[];
 
 // FUNCTION: LEGOBATMAN 0x00592870
 ParseNode::ParseNode(ParseNodeSource *p) {
   head = 0;
   tail = 0;
   count = 0;
-  Unk005925a0Str tmp(g_Unk00851479);
+  Unk005925a0Str tmp("");
   ((Unk00591bc0Obj *)&name)->Copy((Unk00591bc0Obj *)&tmp);
   source = p;
   if (p && !g_Unk00a93ff0) {

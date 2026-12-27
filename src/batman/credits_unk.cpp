@@ -1844,7 +1844,7 @@ void FUN_004a9b20() {
 // FUNCTION: LEGOBATMAN 0x004a9c60
 void FUN_004a9c60(f32 a) {
   u8 alpha = (u8)(i32)(a * 64.0);
-  SmartTextEx(g_unk00851578, 0.0f, g_unk00963450, 1.0f, g_unk0093faa4,
+  SmartTextEx("\xc2\xa7", 0.0f, g_unk00963450, 1.0f, g_unk0093faa4,
               g_unk0093faa4, g_unk0093faa4, 0, 0xff, 0xdf, 0, g_unk0096345c, 1,
               0, 0, alpha);
 }

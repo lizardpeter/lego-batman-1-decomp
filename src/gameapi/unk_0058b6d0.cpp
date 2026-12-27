@@ -2428,7 +2428,6 @@ struct RtlSrchView {
   f32 f2d8;
   u32 pad5[(0x2ec - 0x2dc) / 4];
 };
-extern char DAT_0086841c[];
 static void FUN_0058cc00(RTL_SET *set, RTL_DATA *data, NUVEC *position,
                          NUMTX *view, NUMTX *projection, i32 identity,
                          i32 spots, i32 mode);
@@ -2794,7 +2793,7 @@ static void FUN_0058dad0(RtlSrchView *data) {
 extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
                                  void *e, f32 f, i32 g) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32)DAT_0086841c);
+  NuTimeBarSlotBegin(0, 6, (i32)"RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -2821,7 +2820,7 @@ extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
 void FUN_0058dde0(void *a, RtlSrchView *p, NUMTX *d, NUMTX *e, void *mtx,
                   void *identity, f32 scale, i32 h) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32)DAT_0086841c);
+  NuTimeBarSlotBegin(0, 6, (i32)"RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);

@@ -4513,7 +4513,6 @@ struct GAMECAMERA_s;
 extern i32 g_unk009ccce8;
 extern i32 g_unk009ccbd4;
 extern i16 g_unk009cd700;
-extern char g_unk0085f768[];
 extern char **TTab;
 i32 FUN_004e8b50();
 extern const f32 g_unk0085caec;
@@ -4612,7 +4611,7 @@ void ShopComputer::Update(f32 dt) {
     NuStrCpy(str, TTab[g_unk009cd700]);
     i32 n = (i32)(f4b4 + f4b4) % 4;
     for (i32 i = 0; i < n; i++)
-      NuStrCat(str, g_unk0085f768);
+      NuStrCat(str, ".");
   }
   if (FUN_004e5960() && InteractiveDisplayManager::m_oSingleton.confirm != 0) {
     f4cc = 0.0f;

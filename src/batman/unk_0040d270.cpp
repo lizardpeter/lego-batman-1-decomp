@@ -1057,7 +1057,6 @@ void SelectModeValues(i32 mode, i16 *a, i16 *b) {
   }
 }
 
-extern char g_unk00851574[];
 
 // FUNCTION: LEGOBATMAN 0x0040f3a0
 void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name) {
@@ -1066,14 +1065,14 @@ void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name) {
     *b = 0;
     *c = 0x1f;
     if (name) {
-      NuStrCpy(name, g_unk00851574);
+      NuStrCpy(name, "\xc2\xb1");
     }
   } else {
     *a = 0xff;
     *b = 0xdf;
     *c = 0;
     if (name) {
-      NuStrCpy(name, g_unk00851578);
+      NuStrCpy(name, "\xc2\xa7");
     }
   }
 }

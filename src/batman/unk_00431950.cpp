@@ -1564,8 +1564,6 @@ struct Unk433b50Obj {
 
 extern ADDGAMEMSG AddGameMsg_Default;
 extern f32 g_unk00a96078;
-// GLOBAL: LEGOBATMAN 0x0085231c
-extern char g_unk0085231c[];
 
 // FUNCTION: LEGOBATMAN 0x00433970
 void FUN_00433970(Unk433b50Obj *obj, NUVEC *position) {
@@ -1596,7 +1594,7 @@ void FUN_00433970(Unk433b50Obj *obj, NUVEC *position) {
     msg.alpha =
         (u8)((g_unk00a96078 * (f64)0.2f + (f64)0.8f) * 128.0f * obj->f1bc);
     msg.b4f = 4;
-    msg.text = g_unk0085231c;
+    msg.text = "?";
     msg.c8 = 0.0f;
     msg.flags = 0x1087;
     msg.scale = 2.0f;

@@ -1324,8 +1324,6 @@ extern i16 DAT_00961ae0;
 
 extern i16 DAT_00961af8;
 extern i16 g_unk00961b00;
-extern char DAT_00853230[];
-extern char DAT_00853264[];
 
 // FUNCTION: LEGOBATMAN 0x0062b540
 static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
@@ -1335,14 +1333,14 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
   }
   *out1 = -1;
   *out2 = -1;
-  if (door->type == SecurityDoor_FindTypeIX(DAT_00853230)) {
+  if (door->type == SecurityDoor_FindTypeIX("LoveHearts")) {
     if (g_unk00961b00 != -1 && door->c1b8 >= 0 &&
         ((SecCharSys_0062b540 *)apicharsys)
                 ->ents[((SecCharSys_0062b540 *)apicharsys)->map[door->c1b8]]
                 .tab[g_unk00961b00] != 0) {
       *out1 = g_unk00961b00;
     }
-  } else if (door->type == SecurityDoor_FindTypeIX(DAT_00853264)) {
+  } else if (door->type == SecurityDoor_FindTypeIX("NoDoor")) {
     if (DAT_00961af8 != -1 && door->c1b8 >= 0 &&
         ((SecCharSys_0062b540 *)apicharsys)
                 ->ents[((SecCharSys_0062b540 *)apicharsys)->map[door->c1b8]]

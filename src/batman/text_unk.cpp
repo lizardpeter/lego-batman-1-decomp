@@ -167,7 +167,6 @@ char g_unk009be490[260];
 struct FRAME_PAD;
 // GLOBAL: LEGOBATMAN 0x00a97b88
 nupad_s *g_unk00a97b88[2];
-extern char g_unk008511c0[];
 i32 g_unk009be48c;
 // GLOBAL: LEGOBATMAN 0x00a96070
 i32 g_unk00a96070;
@@ -216,8 +215,8 @@ extern "C" void InitOnce(i32 argc, char **argv) {
                  0x200, g_unk00a96070 ? 0x100 : 0xe0, 0x1a, 0x602, 0x15, 1, 5,
                  &g_unk009be594, g_unk00a28b4c ? 0x1c : 0xa, 0, 0x640, 0, 0,
                  0xb, 5, 0x1fff, 0xe, (i32 *)Game_NuPad, 0xf,
-                 ((i32 *)Game_NuPad) + 1, 0x2e, g_unk008511c0, 0x2d,
-                 g_unk008511c0, 0x2f,
+                 ((i32 *)Game_NuPad) + 1, 0x2e, "LEGO\xae Batman\x99", 0x2d,
+                 "LEGO\xae Batman\x99", 0x2f,
                  "Warner Bros Interactive Entertainment\\LEGOBatman", 0x30,
                  "Warner Bros. Interactive Entertainment", 0x31, "LEGO Batman",
                  0x35, g_unk009be48c, 0x33, 0, 0x48, 1, 0x49, 1, 0x4b, 1, 0x4d,

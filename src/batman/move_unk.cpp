@@ -6048,7 +6048,6 @@ selected_animation:
 
 extern "C" {}
 extern f32 FRAMETIME;
-extern double g_unk00851018;
 
 // FUNCTION: LEGOBATMAN 0x004c36a0
 void MakeThrowVector(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav) {
@@ -10654,8 +10653,6 @@ static void BeastStartFallCode(MoveObj *object) {
 }
 
 float NuRandFloat(void);
-// GLOBAL: LEGOBATMAN 0x00851018
-extern f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x00942e94
 f32 g_unk00942e94 = 4.0f;
 // GLOBAL: LEGOBATMAN 0x00936400
@@ -10722,7 +10719,7 @@ static void FUN_004ccc30(char *o) {
         b) {
       *(i16 *)(o + 0x9d0) = 0x1a1;
       *(char *)(o + 0x9db) = 0x79;
-      f32 r = (f32)(((f64)NuRandFloat() * g_unk00851018 + 1.0) * g_unk00942e94);
+      f32 r = (f32)(((f64)NuRandFloat() * 0.5 + 1.0) * g_unk00942e94);
       *(f32 *)(o + 0x998) = r;
       *(f32 *)(o + 0x98c) = r;
     }

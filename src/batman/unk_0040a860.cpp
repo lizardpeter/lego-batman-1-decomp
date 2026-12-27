@@ -942,7 +942,6 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 u64 Cheats_CheckFlags(u64 flags);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name);
-char g_unk008514a4[];
 
 struct Unk0040ca00Pad {
   nupad_s *pad; // 0x00
@@ -1117,7 +1116,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       if (!(Cheats_CheckFlags(0x80000000) != 0 && g_unk009be5dc != 0)) {
         Unk0040f3a0(obj->id, &red, &green, &blue, 0);
         char *msg =
-            (char *)AddGameMessage(g_unk008514a4, &obj->aim, 1.0f, 0, 0.0f, red,
+            (char *)AddGameMessage("[  ]", &obj->aim, 1.0f, 0, 0.0f, red,
                                    green, blue, 0x1080, 0.0f);
         if (msg != NULL && obj->f98c < 0.25f) {
           *(u8 *)(msg + 0xf7) = obj->f98c * 4.0 * *(u8 *)(msg + 0xf7);

@@ -9909,7 +9909,6 @@ struct XCondScript {
   char macros[1];
 };
 i32 g_unk00ad99dcb4 = 1;
-extern char g_emptystr[];
 
 struct Unk6b2800Rec {
   i32 f0;
@@ -10103,20 +10102,20 @@ void xConditions(struct nufpar_s *parser) {
           if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           } else {
             AIDebugUnk006a10a0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           }
         }
       } else if (NuStrChr(parser->word_buf, '{') == 0) {
         if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10c0(((XCondScript *)load_aiscript)->f8,
-                             g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                             g_unk00ad44fc ? g_unk00ad44fc->name : "?");
         } else {
           AIDebugUnk006a10a0(((XCondScript *)load_aiscript)->f8,
-                             g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                             g_unk00ad44fc ? g_unk00ad44fc->name : "?");
         }
       }
     }
@@ -10162,11 +10161,11 @@ void xActions(struct nufpar_s *parser) {
           if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           } else {
             AIDebugUnk006a10a0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           }
         }
       } else {
@@ -10206,11 +10205,11 @@ void xActions(struct nufpar_s *parser) {
           if (g_scriptErrorLevel == 1) {
             AIDebugUnk006a10b0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           } else {
             AIDebugUnk006a10a0(
                 parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           }
         }
       }

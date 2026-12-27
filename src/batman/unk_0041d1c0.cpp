@@ -662,7 +662,6 @@ struct World0041e4f0 {
   char pad0[0x2bf8];
   void *ai;
 };
-extern "C" char DAT_00852228[];
 
 // FUNCTION: LEGOBATMAN 0x0041e4f0
 void FUN_0041e4f0(char *obj) {
@@ -677,7 +676,7 @@ void FUN_0041e4f0(char *obj) {
     } else {
       AIScriptProcessorInit((AISYS_s *)((World0041e4f0 *)WORLD)->ai,
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
-                            (char *)DAT_00852228, 0, (AISCRIPT_s *)p, 0);
+                            (char *)"InActive", 0, (AISCRIPT_s *)p, 0);
     }
     *(int *)(obj + 0x2f4) = 0;
   }

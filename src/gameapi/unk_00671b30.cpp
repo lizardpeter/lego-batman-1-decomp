@@ -179,14 +179,12 @@ Mtx00671fe0 *Mtx00671fe0::FUN_00671fe0(f32 *src) {
   return this;
 }
 
-// GLOBAL: LEGOBATMAN 0x0086ed24
-extern char g_unk0086ed24[];
 
 // FUNCTION: LEGOBATMAN 0x00671ff0
 static i32 Customise_FindLetter(char character) {
   i32 letter;
   for (letter = 0; letter < 38; ++letter) {
-    if (g_unk0086ed24[letter] == character) {
+    if ("- ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[letter] == character) {
       break;
     }
   }
@@ -1348,7 +1346,6 @@ sfx:
   GameAudio_PlaySfx(0x6c, (nuvec_s *)&g_customiserInternal.mtx[i][12], 0, 0);
 }
 
-extern char g_unk0086ed24[];
 // FUNCTION: LEGOBATMAN 0x00674230
 void CustomiserInternal::SignalCyclePart(i32 i, i32 d) {
   if (d == 0) {
@@ -1394,7 +1391,7 @@ void CustomiserInternal::SignalCyclePart(i32 i, i32 d) {
     char ch = *p;
     i32 j;
     for (j = 0; j < 0x26; j++) {
-      if (g_unk0086ed24[j] == ch) {
+      if ("- ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[j] == ch) {
         break;
       }
     }
@@ -1409,7 +1406,7 @@ void CustomiserInternal::SignalCyclePart(i32 i, i32 d) {
       k += 0x26;
     }
     k %= 0x26;
-    *p = g_unk0086ed24[k];
+    *p = "- ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[k];
   }
   GameAudio_PlaySfx(0x42, (nuvec_s *)&g_customiserInternal.mtx[i][12], 0, 0);
 }

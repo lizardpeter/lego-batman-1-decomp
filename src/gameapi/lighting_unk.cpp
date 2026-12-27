@@ -419,11 +419,9 @@ void FUN_0063e260(void *c, void *b, void *a) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00851479
-extern const char g_str00851479[];
 
 // FUNCTION: LEGOBATMAN 0x0063e2a0
-const char *FUN_0063e2a0(void) { return g_str00851479; }
+const char *FUN_0063e2a0(void) { return ""; }
 
 // FUNCTION: LEGOBATMAN 0x0063e2b0
 char *rtlGetEnvSceneName(void) { return WORLD->config_file; }

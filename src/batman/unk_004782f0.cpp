@@ -445,8 +445,6 @@ i16 g_unk009cd904;
 static u16 g_unk009c61fc;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
-// GLOBAL: LEGOBATMAN 0x0085231c
-extern char g_unk0085231c[];
 
 void FUN_00650790(f32 a, f32 b, f32 c, f32 d, f32 e, i32 index,
                   Unk47e300Player *player, f32 f, i32 g);
@@ -1310,7 +1308,7 @@ void FUN_0047ae20(Unk47e300State *ctx, Unk47e300Player *player, f32 x) {
     u32 colour = ((u32)(u8)(i32)(a * 255.0) << 24) |
                  ((u32)(u8)g_unk00ad1a08 << 16) |
                  ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58;
-    FUN_0064c5d0(g_unk0085231c, idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour,
+    FUN_0064c5d0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour,
                  idx);
     return;
   }

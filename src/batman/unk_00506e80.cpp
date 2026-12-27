@@ -61,7 +61,6 @@ i32 Unk_InlineUser_00507070(f32 a, f32 b) { return NuACos(a) + NuACos(b); }
 
 struct nuvec_s;
 extern f32 AreaPickupScale;
-extern char g_unk00859b84[];
 
 struct Obj00507460A {
   char pad0[0x130];
@@ -211,7 +210,7 @@ static void SearchLight_Reticule(Obj00507460B *self, Obj00507460A *o) {
     s = AreaPickupScale;
   }
   char *m =
-      (char *)AddGameMessage(g_unk00859b84, (nuvec_s *)(self->p20 + 0x5c),
+      (char *)AddGameMessage("X", (nuvec_s *)(self->p20 + 0x5c),
                              s * 2.5, 0, 0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
   if (m != 0) {
     m[0x102] = 4;
@@ -699,7 +698,7 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
           scale = AreaPickupScale;
         }
         message =
-            AddGameMessage(g_unk00859b84, (nuvec_s *)((u8 *)blowup + 0x40),
+            AddGameMessage("X", (nuvec_s *)((u8 *)blowup + 0x40),
                            scale * 2.5, 0, 0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
       }
       if (message != 0) {

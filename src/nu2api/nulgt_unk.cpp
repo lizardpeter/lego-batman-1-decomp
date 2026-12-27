@@ -166,8 +166,6 @@ typedef struct nudisplay_scene_view_s {
   void *local_state; // 0x80
 } NUDISPLAY_LIST_VIEW;
 
-// GLOBAL: LEGOBATMAN 0x00851018
-extern f64 g_unk00851018;
 // GLOBAL: LEGOBATMAN 0x00851088
 f64 g_unk00851088 = 1.0;
 // GLOBAL: LEGOBATMAN 0x0085ad50
@@ -199,19 +197,19 @@ static __forceinline void Unk71f3f0Lookup(f32 *table, f32 *out, f32 u, f32 v) {
   f32 *p = table - (((iy << 8) + ix) << 2);
   cell = *p++;
   c0.x = NuFloorF(cell);
-  c0.z = ((cell - c0.x) - g_unk00851018) * 2.0f;
+  c0.z = ((cell - c0.x) - 0.5) * 2.0f;
   c0.x = c0.x * g_unk0085ad50 - g_unk00851088;
   cell = *p++;
   c1.x = NuFloorF(cell);
-  c1.z = ((cell - c1.x) - g_unk00851018) * 2.0f;
+  c1.z = ((cell - c1.x) - 0.5) * 2.0f;
   c1.x = c1.x * g_unk0085ad50 - g_unk00851088;
   cell = *p++;
   c2.x = NuFloorF(cell);
-  c2.z = ((cell - c2.x) - g_unk00851018) * 2.0f;
+  c2.z = ((cell - c2.x) - 0.5) * 2.0f;
   c2.x = c2.x * g_unk0085ad50 - g_unk00851088;
   cell = *p++;
   c3.x = NuFloorF(cell);
-  c3.z = ((cell - c3.x) - g_unk00851018) * 2.0f;
+  c3.z = ((cell - c3.x) - 0.5) * 2.0f;
   c3.x = c3.x * g_unk0085ad50 - g_unk00851088;
   t = u * g_unk00898298;
   f32 fu = t - NuFloorF(t);
@@ -229,7 +227,7 @@ static __forceinline void Unk71f3f0Lookup(f32 *table, f32 *out, f32 u, f32 v) {
 // FUNCTION: LEGOBATMAN 0x0071f3f0
 void FUN_0071f3f0(Unk71f3f0View *obj, f32 *out, f32 a, f32 b) {
   if (obj != 0 && obj->idx >= 0 && obj->slots[obj->idx] >= 0) {
-    f64 h = obj->scale * g_unk00851018;
+    f64 h = obj->scale * 0.5;
     f32 u = (a + h) / obj->scale + obj->off;
     f32 v = (h + b) / obj->scale + obj->off;
     if (u >= 1.0f) {
@@ -249,7 +247,7 @@ void FUN_0071f3f0(Unk71f3f0View *obj, f32 *out, f32 a, f32 b) {
 // FUNCTION: LEGOBATMAN 0x0071f6b0
 void FUN_0071f6b0(Unk71f3f0View *obj, f32 *out, f32 a, f32 b) {
   if (obj != 0 && obj->idx >= 0 && obj->slots[obj->idx] >= 0) {
-    f64 h = obj->scale * g_unk00851018;
+    f64 h = obj->scale * 0.5;
     f32 u = (a + h) / obj->scale + obj->off;
     f32 v = (h + b) / obj->scale + obj->off;
     if (u >= 1.0f) {

@@ -485,7 +485,6 @@ bool FUN_00703350(Unk703350View *a, f32 *v, f32 *out) {
   return false;
 }
 
-extern const double g_unk00851018;
 extern const double g_unk00897da0;
 
 // FUNCTION: LEGOBATMAN 0x00703430
