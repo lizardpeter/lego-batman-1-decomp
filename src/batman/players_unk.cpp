@@ -72,8 +72,7 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "creaturecrate_unk_api.h"
@@ -3009,7 +3008,7 @@ static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x005c1270
 static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x005c3660
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x005c38a0
 static void NuVec4Copy(f32 *dst, f32 *src);
 // FUNCTION: LEGOBATMAN 0x005c3920
@@ -6606,7 +6605,7 @@ void Unk_InlineUser_players_unk(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   NuVec4Copy(v + 4, v);
   NuVecScaleInline(v + 8, v, a);
 }

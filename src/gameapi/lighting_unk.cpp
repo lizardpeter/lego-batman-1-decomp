@@ -10,7 +10,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
-#include "../nu2api/numath/nutrig_gen_vars.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "cutscene/gcutscn_vars.h"
 #include "gameapi_types.h"
@@ -24,9 +24,8 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/numath/nuvec4_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
 #include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
@@ -1370,7 +1369,7 @@ void Unk_0063fea0(...) {}
 // FUNCTION: LEGOBATMAN 0x00641800
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00641820
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x00641850
 static i16 NuASin(f32 sin);
 
@@ -1954,7 +1953,7 @@ void Unk_InlineUser_lighting_unk(f32 *v, f32 a, i32 i) {
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
 }
 
 // Keeps the NuASin copy above alive.

@@ -1335,7 +1335,7 @@ void Unk_InlineUser_status_unk(f32 *v, f32 a, i32 i) {
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "hub_unk_vars.h"
 #include "unk_004dbbc0_api.h"
 

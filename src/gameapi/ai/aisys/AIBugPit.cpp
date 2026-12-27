@@ -19,7 +19,7 @@
 #include "../../../nu2api/numath/nuplane.h"
 #include "../../../nu2api/numath/nurand.h"
 #include "../../../nu2api/numath/nutrig.h"
-#include "../../../nu2api/numath/nutrig_gen_vars.h"
+#include "../../../nu2api/numath/numath_includes_vars.h"
 #include "../../../nu2api/numath/nutrig_unk.h"
 #include "../../apiobject_unk_vars.h"
 #include "../../gameapi_types.h"
@@ -39,9 +39,7 @@
 #include "../../../nu2api/nucore/numem_unk_api.h"
 #include "../../../nu2api/nucore/nupad_gen_api.h"
 #include "../../../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../../../nu2api/numath/numaths_unk_api.h"
-#include "../../../nu2api/numath/nutrig_gen_api.h"
-#include "../../../nu2api/numath/nuvec_unk_api.h"
+#include "../../../nu2api/numath/numath_includes_api.h"
 #include "../../apiobject_unk_api.h"
 #include "../../gamelib/terrain_api.h"
 #include "../../../batman/unk_0040d270_api.h"
@@ -89,7 +87,7 @@ static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x006a1130
 static i32 NuAngSubInline(i32 a, i32 b);
 // FUNCTION: LEGOBATMAN 0x006a1150
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x006a1180
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x006a12c0
@@ -5342,7 +5340,7 @@ void AISysRegisterPathCnxType(char *name, char *short_name, u32 connection_flag,
 void Unk_InlineUser_aistate_unk(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
   v[3] = NuFdiv(a, v[4]);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);

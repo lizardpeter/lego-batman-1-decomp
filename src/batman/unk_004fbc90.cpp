@@ -22,7 +22,7 @@
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -40,7 +40,7 @@ static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004fbcb0
 static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x004fbd00
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x004fbd40
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x004fbed0
@@ -82,7 +82,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_004fbc90(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
   v[3] = NuFdiv(a, v[4]);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);

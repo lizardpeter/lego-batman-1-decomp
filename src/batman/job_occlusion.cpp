@@ -4,7 +4,7 @@
 #include "job_occlusion_api.h"
 
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nustreamprocess/nustreamprocess.h"
 #pragma optimize("", off)
 #pragma inline_depth(0)

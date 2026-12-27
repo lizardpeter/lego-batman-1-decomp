@@ -10,7 +10,7 @@
 
 #include "../../nu2api/nu3d/nu3d_includes_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
-#include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../../nu2api/numath/numath_includes_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00a28a90
 void *edgra_page_scene[8];

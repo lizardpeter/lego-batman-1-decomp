@@ -25,7 +25,7 @@
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "players_unk_api.h"
 #include "unk_004db8b0_api.h"
 

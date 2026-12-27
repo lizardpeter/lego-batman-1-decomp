@@ -8,7 +8,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005a1700

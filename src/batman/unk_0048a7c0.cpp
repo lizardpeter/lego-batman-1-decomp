@@ -19,7 +19,7 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "levels_unk_vars.h"
 #include "move_unk_api.h"
 #include "unk_004ff120_api.h"

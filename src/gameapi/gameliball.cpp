@@ -52,7 +52,7 @@ static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00557d40
 static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x00557d80
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x00557db0
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x00557ef0
@@ -180,7 +180,7 @@ void Unk_InlineUser_crc_unk(f32 *v, f32 a, i32 i) {
   v[1] = NuCosApprox(i);
   v[2] = NuFabs(a);
   v[3] = NuFdiv(a, v[4]);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   NuVec4Set(v, a, a, a, a);
 }
 
@@ -572,7 +572,7 @@ i32 GroupBuffer_GetSampleByIndex(i32 group_id, i32 sample_index) {
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include <windows.h>
 
 // GLOBAL: LEGOBATMAN 0x00a28c78
@@ -4274,7 +4274,6 @@ extern "C" i32 LookupDebrisEffectPageIgnore(char *name, i8 page, i32 ignore) {
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "characters_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -6997,7 +6996,6 @@ void Unk_InlineUser_sfx_unk(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/unk_0067b780_api.h"
 #include "../nu2api/gamelib/unk_0067d2d0_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "edtools/edtoolsall_plain_unk_api.h"
 #include "gamelib/terrain_api.h"

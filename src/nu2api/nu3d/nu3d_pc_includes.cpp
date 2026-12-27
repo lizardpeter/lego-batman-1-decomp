@@ -18,9 +18,8 @@
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/pc/nufile_pc_api.h"
 #include "nu3d_includes_api.h"
-#include "../numath/nutrig_gen_api.h"
+#include "../numath/numath_includes_api.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
 #include "../nustreamprocess/nustreamprocess.h"
 #include "../nuwin32/d3dCalls_unk_api.h"
 #include "numtl.h"
@@ -64,7 +63,7 @@
 // nupostfilter_generic.cpp). File boundary unproven.
 
 #include <stdlib.h>
-#include "../numath/nutrig_gen_vars.h"
+#include "../numath/numath_includes_vars.h"
 // nu2api/nu3d/nu3d_includes.cpp is named by the allocations in
 // NuMovieGrabBegin. The Mac symbols place NuFileWriteBlockHeader,
 // NuFileEndBlock and WriteAVIIndexEntry immediately before the public
@@ -91,7 +90,6 @@
 #include <float.h>
 #include "../../gameapi/ai/aisys_unk.h"
 #include "nuwind.h"
-#include "../numath/numaths_unk_api.h"
 #include "nuhspecial.h"
 #include "pc/effectsurface.h"
 #include "../../batman/job_occlusion_api.h"

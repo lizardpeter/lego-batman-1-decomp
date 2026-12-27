@@ -9,7 +9,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "grabber_unk_api.h"
 #include "utilities_unk_api.h"
 

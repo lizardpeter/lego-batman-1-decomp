@@ -17,7 +17,7 @@
 #include "../../gameapi/utilities_unk_api.h"
 #include "../nu3d/nu3d_pc_includes_api.h"
 #include "../nucore/nupad_gen_api.h"
-#include "../numath/nuvec_unk_api.h"
+#include "../numath/numath_includes_api.h"
 #include "../../gameapi/gameliball_api.h"
 #include "../nu3d/nucamera.h"
 

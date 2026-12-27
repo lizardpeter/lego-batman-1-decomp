@@ -24,7 +24,7 @@
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "levels_unk_api.h"
 #include "pc/d3dCore.h"
 #include "pcsettings.h"

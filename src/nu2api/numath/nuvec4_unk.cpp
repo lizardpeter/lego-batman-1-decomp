@@ -16,7 +16,7 @@
 
 #include "../nu3d/unk_00693bf0_api.h"
 #include "numtx_api.h"
-#include "nuvec_unk_api.h"
+#include "numath_includes_api.h"
 #include "../../batman/cnuconsole_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

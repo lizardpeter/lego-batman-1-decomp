@@ -19,7 +19,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "edtools/edfile_unk_api.h"

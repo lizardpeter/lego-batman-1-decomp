@@ -21,7 +21,7 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "unk_004395a0_api.h"
 

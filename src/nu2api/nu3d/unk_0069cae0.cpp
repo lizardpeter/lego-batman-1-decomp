@@ -10,7 +10,7 @@
 #include "shader_alloc_unk.h"
 #include <string.h>
 
-#include "../numath/nuvec_unk_api.h"
+#include "../numath/numath_includes_api.h"
 #include "shader_lexical.h"
 #include "unk_00694a00_api.h"
 

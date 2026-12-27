@@ -11,7 +11,7 @@
 #include "nufloat.h"
 
 #include "../nu3d/nu3d_pc_includes_api.h"
-#include "nuvec_unk_api.h"
+#include "numath_includes_api.h"
 
 // A vertex of the 2D and 3D primitives. Name made up.
 typedef struct NUPRIMVTX {
@@ -48,7 +48,7 @@ static i32 NuAngSubInline(i32 a, i32 b) {
 }
 
 // -1, 0 or 1 (the global NuFsign has no 0 case).
-static f32 NuFsign(f32 f) {
+static f32 NuFsignInline(f32 f) {
   if (f > 0.0f)
     return 1.0f;
   if (f < 0.0f)
@@ -214,8 +214,8 @@ static i16 NuASin(f32 sin) {
   f32 abs = NuFabs(sin);
   f32 sqrt = NuFsqrt(1.0f - sin * sin);
   f32 a = sqrt < abs ? sqrt : abs;
-  f32 b = NuFsign(abs - 0.70710677f);
-  f32 c = NuFsign(sin);
+  f32 b = NuFsignInline(abs - 0.70710677f);
+  f32 c = NuFsignInline(sin);
   f32 d = b * c + c;
   return (i16)((d * 0.785398f + (-1.0f * (b * c * a)) +
                 (-0.166667f * (b * c * a) * POW2(b * c * a)) +

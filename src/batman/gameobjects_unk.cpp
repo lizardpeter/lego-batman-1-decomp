@@ -27,7 +27,7 @@
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/unk_00659930_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "flight_unk_api.h"
 #include "gizforce_unk_api.h"

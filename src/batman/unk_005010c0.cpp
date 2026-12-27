@@ -8,7 +8,7 @@
 
 #include "../gameapi/gameliball_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 
 // FUNCTION: LEGOBATMAN 0x005010c0

@@ -5,7 +5,7 @@
 
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
-#include "../nu2api/numath/nutrig_gen_vars.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "batman_types.h"
@@ -18,7 +18,7 @@
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "creaturecrate_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "players_unk_api.h"

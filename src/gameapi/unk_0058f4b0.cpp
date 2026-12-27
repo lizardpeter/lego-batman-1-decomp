@@ -8,7 +8,7 @@
 #include "unk_0058b6d0_api.h"
 #include <stddef.h>
 
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 
 struct RTL_LIGHT;
 struct RTL_SET;

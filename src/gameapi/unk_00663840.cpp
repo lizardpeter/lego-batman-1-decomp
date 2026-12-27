@@ -5,7 +5,7 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
-#include "../nu2api/numath/nutrig_gen_vars.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gamemsg_unk.h"
 #include "timer_unk.h"
@@ -14,7 +14,7 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "ai/aisys/AIBugPit_api.h"
 #include "apiobject_unk_api.h"
 #include "gamemessages_unk_api.h"

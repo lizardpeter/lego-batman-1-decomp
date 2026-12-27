@@ -8,7 +8,7 @@
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
-#include "../nu2api/numath/nutrig_gen_vars.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/apiobject_unk_api.h"
@@ -21,14 +21,13 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_00603a30_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004ff120
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004ff140
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x004ff180
 static i16 NuASin(f32 sin);
 
@@ -47,7 +46,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_004ff120(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);

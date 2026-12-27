@@ -46,10 +46,9 @@
 #include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_vars.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
 #include "../gameapi/gameliball_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
@@ -97,7 +96,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x00492160
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00492180
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x004921c0
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x00492350
@@ -2064,7 +2063,7 @@ void InitializeDummyChars(WORLDINFO_s *wi) {
 void Unk_InlineUser_hub_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);

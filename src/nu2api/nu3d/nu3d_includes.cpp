@@ -17,9 +17,8 @@
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/pc/nufile_pc_api.h"
 #include "nu3d_includes_api.h"
-#include "../numath/nutrig_gen_api.h"
+#include "../numath/numath_includes_api.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
 #include "../nustreamprocess/nustreamprocess.h"
 #include "../nuwin32/d3dCalls_unk_api.h"
 #include "numtl.h"
@@ -63,7 +62,7 @@
 // nupostfilter_generic.cpp). File boundary unproven.
 
 #include <stdlib.h>
-#include "../numath/nutrig_gen_vars.h"
+#include "../numath/numath_includes_vars.h"
 // nu2api/nu3d/nu3d_includes.cpp is named by the allocations in
 // NuMovieGrabBegin. The Mac symbols place NuFileWriteBlockHeader,
 // NuFileEndBlock and WriteAVIIndexEntry immediately before the public
@@ -90,7 +89,6 @@
 #include <float.h>
 #include "../../gameapi/ai/aisys_unk.h"
 #include "nuwind.h"
-#include "../numath/numaths_unk_api.h"
 #include "nuhspecial.h"
 #include "pc/effectsurface.h"
 #include "../../batman/job_occlusion_api.h"
@@ -949,7 +947,7 @@ static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x006fcf50
 static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x006fcf90
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x006fcfc0
 static i16 NuASin(f32 sin);
 
@@ -2079,7 +2077,7 @@ void NuMainFilterGen::preprocessDofMotionBlur(nueffecttex_s *depth) {
 void Unk_InlineUser_numainfilter_gen_unk(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
   v[3] = NuFdiv(a, v[4]);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);

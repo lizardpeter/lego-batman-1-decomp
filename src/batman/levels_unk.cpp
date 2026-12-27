@@ -68,9 +68,7 @@ struct AIPATH_s;
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "creaturecrate_unk_api.h"
@@ -3580,7 +3578,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x00500e80
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00500ea0
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x005010a0
 static void NuVec4Copy(f32 *dst, f32 *src);
 // FUNCTION: LEGOBATMAN 0x005025a0
@@ -6107,7 +6105,7 @@ void LC_AL_sfx_ambient(NUFPAR *parser) {
 void Unk_InlineUser_levels_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   NuVec4Copy(v + 4, v);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);

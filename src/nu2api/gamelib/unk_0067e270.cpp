@@ -6,7 +6,7 @@
 #include "../nucore/nustring.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig.h"
-#include "../numath/nutrig_gen_vars.h"
+#include "../numath/numath_includes_vars.h"
 #include "../numath/nutrig_unk.h"
 #include <math.h>
 #include <string.h>
@@ -14,10 +14,8 @@
 #include "../../gameapi/gamelib/terrain_api.h"
 #include "../nu3d/nu3d_includes_api.h"
 #include "../nucore/nupad_gen_api.h"
-#include "../numath/numaths_unk_api.h"
-#include "../numath/nutrig_gen_api.h"
+#include "../numath/numath_includes_api.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067e270
 static f32 NuFabs(f32 f);

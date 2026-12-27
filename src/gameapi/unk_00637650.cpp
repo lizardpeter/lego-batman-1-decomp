@@ -20,7 +20,7 @@
 #include "../batman/gameobjects_unk_api.h"
 #include "../batman/unk_0041d1c0_api.h"
 #include "../batman/unk_005be5b0_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"

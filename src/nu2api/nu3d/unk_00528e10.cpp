@@ -16,7 +16,7 @@
 #include "../../batman/pc/d3dCore.h"
 #include "../../batman/pcsettings.h"
 #include "../../batman/unk_004091a0_api.h"
-#include "../numath/nutrig_gen_api.h"
+#include "../numath/numath_includes_api.h"
 #include "nu3d_includes_api.h"
 #include "nu3d_pc_includes_api.h"
 #include "pc/effectsurface.h"

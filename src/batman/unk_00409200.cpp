@@ -11,7 +11,7 @@
 
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "gizforce_unk_api.h"
 #include "unk_005a63c0_api.h"

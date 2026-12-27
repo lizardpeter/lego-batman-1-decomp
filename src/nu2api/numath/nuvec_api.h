@@ -4,8 +4,7 @@
 
 #include "nuvec.h"
 
-#include "numaths_unk_api.h"
-#include "nuvec_unk_api.h"
+#include "numath_includes_api.h"
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 f32 NuLineSegToPointDistSqrEx(nuvec_s *start, nuvec_s *end, nuvec_s *point,

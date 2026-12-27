@@ -27,7 +27,7 @@ static void NuVecZeroInline(f32 *v);
 // FUNCTION: LEGOBATMAN 0x00506e80
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x00506ea0
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x00506ee0
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x005070b0
@@ -39,7 +39,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00506e80(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   NuVec4Copy(v + 4, v);
   NuVec4Set(v, a, a, a, a);
 }

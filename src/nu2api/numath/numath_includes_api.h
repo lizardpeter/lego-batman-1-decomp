@@ -1,5 +1,5 @@
 #pragma once
-// What other files use of nu2api/numath/nuvec_unk.cpp.
+// What other files use of nu2api/numath/numath_includes.cpp.
 
 #include "../nucore/common.h"
 
@@ -82,4 +82,14 @@ void nugraph_catmullrom(i32 segment_count, struct nuvec_s *control_points,
                         struct nuvec_s *out, i32 n);
 void nugraph_linear(i32 segment_count, struct nuvec_s *control_points,
                     struct nuvec_s *out, i32 n);
+#endif
+
+#ifdef __cplusplus
+u16 NuAngAtanQuadrant(f32 dx, f32 dy);
+u16 fxyda(f32 dx, f32 dy);
+extern "C" i32 NuAngSub(i32 a, i32 b);
+f32 NuPowCached(f32 base, f32 exponent);
+extern "C" i32 NuAtan2D(f32 dx, f32 dy);
+extern "C" f32 NuVecXZDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
+extern "C" f32 NuPow(f32 x, f32 y);
 #endif

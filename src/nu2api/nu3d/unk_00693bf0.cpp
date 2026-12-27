@@ -7,7 +7,7 @@
 #include "../numath/nutrig_unk.h"
 
 #include "../nucore/numem_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
+#include "../numath/numath_includes_api.h"
 #include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00693bf0

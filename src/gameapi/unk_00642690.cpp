@@ -15,7 +15,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
@@ -33,7 +33,7 @@ i32 g_unk00966720 = 1;
 // FUNCTION: LEGOBATMAN 0x00642690
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x006426b0
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x006426e0
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x00642820
@@ -47,7 +47,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00642690(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);

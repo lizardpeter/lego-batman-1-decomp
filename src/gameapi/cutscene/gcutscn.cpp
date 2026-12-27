@@ -19,7 +19,7 @@
 #include "../../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
-#include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../../nu2api/numath/numath_includes_api.h"
 #include "../gamemenuall_api.h"
 #include "gcutscn_vars.h"
 #include "unk_006c8f30_api.h"
@@ -4804,11 +4804,7 @@ static void Unk_006cf6b0(INSTNUGCUTSCENE *instance, f32 elapsed) {
 }
 void Unk_KeepUnk_006cf6b0(INSTNUGCUTSCENE *p, f32 dt) { Unk_006cf6b0(p, dt); }
 
-// The extern "C" NuFsign (0x00688fe0): this TU already has the header's static
-// copy at global scope.
-namespace CutGlobal {
 extern "C" f32 NuFsign(f32 value);
-}
 int NuAnimNumNodes(void *animation);
 struct Unk0072d640Anim;
 // GLOBAL: LEGOBATMAN 0x00ad7490
@@ -4979,7 +4975,7 @@ void FUN_006cf820(INSTNUGCUTSCENE *instance, f32 frame) {
   }
   CUT_LOAD_CAMERA_TARGET *target = &state->targets[camera_state->event_index];
   f32 duration = NuFabs(target->duration);
-  i32 reverse = CutGlobal::NuFsign(target->duration) < 0.0f;
+  i32 reverse = NuFsign(target->duration) < 0.0f;
   if (reverse && frame >= target->start_frame + duration) {
     camera_state->flags &= ~2;
     return;

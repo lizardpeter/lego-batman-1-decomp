@@ -16,7 +16,7 @@
 #include "../nu2api/gamelib/unk_0067e270_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "characters_unk_vars.h"
 #include "unk_0063feb0_api.h"
 

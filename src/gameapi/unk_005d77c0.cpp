@@ -9,7 +9,7 @@
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005d77c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

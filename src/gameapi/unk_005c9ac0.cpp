@@ -14,7 +14,7 @@
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"

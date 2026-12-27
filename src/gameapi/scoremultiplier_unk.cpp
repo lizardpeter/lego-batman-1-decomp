@@ -10,7 +10,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "gamemsg_unk.h"
 
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gamemessages_unk_api.h"
 
 struct SCOREMULTIPLIER_s {

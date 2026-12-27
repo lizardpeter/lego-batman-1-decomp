@@ -20,9 +20,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "gameapi_types.h"
 #include "splinepos.h"
-#define NuFsign NuFsignStaticCopy
 #include "../nu2api/numath/nuinline_unk.h"
-#undef NuFsign
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
@@ -33,9 +31,7 @@
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamemessages_unk_api.h"
 #include "terrain_unk_api.h"

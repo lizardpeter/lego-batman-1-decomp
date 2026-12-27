@@ -11,7 +11,7 @@
 
 #include "../batman/unk_00418d80_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "ai/aisys/AIBugPit_api.h"
 #include "edtools/edfile_unk_api.h"
 
