@@ -489,7 +489,7 @@ i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
 
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00a984c0
-numtl_s *GrappleMtls[4];
+static numtl_s *GrappleMtls[4];
 
 struct Unk5a9830Inner {
   char pad0[0xa0];
@@ -1105,7 +1105,7 @@ static void Grapple_Reset(GRAPPLE *grapple, nuvec_s *offset) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fc14
-nuvec_s GrapplePointOffset = {0.0f, -0.023f, 0.169f};
+static nuvec_s GrapplePointOffset = {0.0f, -0.023f, 0.169f};
 // GLOBAL: LEGOBATMAN 0x00a97e48
 extern GRAPPLE DynamicGrapple[4];
 

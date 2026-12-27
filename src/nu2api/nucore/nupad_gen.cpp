@@ -601,7 +601,7 @@ typedef struct nustringbank_s {
 } NUSTRINGBANK;
 
 // GLOBAL: LEGOBATMAN 0x00b03900
-NUSTRINGBANK StringBank[3];
+static NUSTRINGBANK StringBank[3];
 // GLOBAL: LEGOBATMAN 0x0099f30c
 NUWCHAR *NuBlankString = (NUWCHAR *)" ";
 
@@ -2163,7 +2163,7 @@ __int64 NuDatFileSeek(int file, __int64 offset, int whence) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7640
-int file_criticalsection;
+static int file_criticalsection;
 // GLOBAL: LEGOBATMAN 0x00b00854
 static volatile NuFileUnk0ae3f80 *unpack_file_info;
 // GLOBAL: LEGOBATMAN 0x00af90b4
@@ -4221,7 +4221,7 @@ typedef struct _nugenericpad_s {
 // GLOBAL: LEGOBATMAN 0x00b038c9
 extern char UseCorrectDeadZoning;
 // GLOBAL: LEGOBATMAN 0x0099f2ac
-float ramp_rate = 0.1f;
+static float ramp_rate = 0.1f;
 
 // FUNCTION: LEGOBATMAN 0x006d55b0
 static void DeadZoneValueXYProper(int *x_value, int *y_value, int deadzone) {

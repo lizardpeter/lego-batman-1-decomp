@@ -107,7 +107,7 @@ typedef struct LEVERPROGRESS_s {
 } LEVERPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00960050
-char *Lever_OutputName = "Down";
+static char *Lever_OutputName = "Down";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);

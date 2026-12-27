@@ -728,9 +728,9 @@ struct AISCRIPTCONST_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad43c0
-AISCRIPTCONST_s aiscript_const[8];
+static AISCRIPTCONST_s aiscript_const[8];
 // GLOBAL: LEGOBATMAN 0x00ad4520
-i32 aiscript_const_curr;
+static i32 aiscript_const_curr;
 
 i32 NuFParGetInt(NUFPAR *parser);
 
@@ -739,9 +739,9 @@ static VARIPTR *load_buff = 0;
 // GLOBAL: LEGOBATMAN 0x00ad44f4
 static VARIPTR *load_endbuff = 0;
 // GLOBAL: LEGOBATMAN 0x00ad44f8
-AISCRIPT *load_aiscript;
+static AISCRIPT *load_aiscript;
 // GLOBAL: LEGOBATMAN 0x00ad450c
-NULISTHDR *load_conditionshdr;
+static NULISTHDR *load_conditionshdr;
 
 typedef i32 nurdpgetvarfn(char *expr, f32 *float_out, i32 *int_out);
 f32 NuRDPFVar(char *input, nurdpgetvarfn *get_var_fn);
@@ -1654,9 +1654,9 @@ f32 AIParamToFloat(AISCRIPTPROCESS *processor, char *param) {
 typedef i32 nurdpgetvarfn(char *expr, f32 *float_out, i32 *int_out);
 
 // GLOBAL: LEGOBATMAN 0x00ad4540
-AISCRIPTPROCESS *AiEvalExpressionProcessor;
+static AISCRIPTPROCESS *AiEvalExpressionProcessor;
 // GLOBAL: LEGOBATMAN 0x00ad453c
-AIPACKET_s *AiEvalExpressionPacket;
+static AIPACKET_s *AiEvalExpressionPacket;
 
 i32 AiEvalExpressionNameLoopup(char *expr, f32 *float_out, i32 *int_out);
 f32 NuRDPFVar(char *input, nurdpgetvarfn *get_var_fn);
@@ -10225,9 +10225,9 @@ void AIScriptOpenPakFileParse(AISCRIPT_s **script, void *pak, char *name,
                               char *path, VARIPTR *buf, VARIPTR *buf_end);
 
 // GLOBAL: LEGOBATMAN 0x00ad4518
-char *load_path;
+static char *load_path;
 // GLOBAL: LEGOBATMAN 0x00ad451c
-void *load_pakfile;
+static void *load_pakfile;
 
 struct XMacro {
   NULISTLNK list_node;
@@ -10690,8 +10690,6 @@ void xRefScript(struct nufpar_s *parser) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad4520
-extern i32 aiscript_const_curr;
 
 // FUNCTION: LEGOBATMAN 0x006b3020
 void AIScriptOpenPakFileParse(AISCRIPT_s **script_ref, void *pak,

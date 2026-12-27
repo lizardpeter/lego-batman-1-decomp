@@ -1643,9 +1643,9 @@ static void *FUN_00598f60(char *name, i32 *block, i32 flag, i32 tag,
 i32 (*RedirectAnimFn)(char *dir, void *list, CHARACTERANIM_s *animation,
                       char *path);
 // GLOBAL: LEGOBATMAN 0x00a94758
-void *RedirectAnimList;
+static void *RedirectAnimList;
 // GLOBAL: LEGOBATMAN 0x0095ea68
-char RedirectAnimDir[72] = "chars\\commonanims\\";
+static char RedirectAnimDir[72] = "chars\\commonanims\\";
 
 // FUNCTION: LEGOBATMAN 0x00599030
 void APIObjectRegisterAnimRedirect(i32 (*callback)(char *dir, void *list,

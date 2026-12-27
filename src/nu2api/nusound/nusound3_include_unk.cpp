@@ -29,9 +29,9 @@ typedef struct nusound_filename_info_s nusound_filename_info_s;
 // GLOBAL: LEGOBATMAN 0x0095d910
 char *audio_ps2_music_ext = ".vag";
 // GLOBAL: LEGOBATMAN 0x00a958f0
-i16 *ActionPairTab;
+static i16 *ActionPairTab;
 // GLOBAL: LEGOBATMAN 0x00a95d84
-i16 *AmbientPairTab;
+static i16 *AmbientPairTab;
 // GLOBAL: LEGOBATMAN 0x00a95d88
 char *(*g_unk00a95d88)(void);
 // GLOBAL: LEGOBATMAN 0x00a95d8c

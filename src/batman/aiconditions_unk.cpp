@@ -5549,17 +5549,17 @@ f32 party_follow_offsets[8];
 // GLOBAL: LEGOBATMAN 0x009c5fec
 i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x009c5ff4
-i32 WALKSTEALTH;
+static i32 WALKSTEALTH;
 // GLOBAL: LEGOBATMAN 0x009c6008
-f32 timetogetlos;
+static f32 timetogetlos;
 // GLOBAL: LEGOBATMAN 0x009c600c
 extern f32 drop_back_in_timer;
 // GLOBAL: LEGOBATMAN 0x009c6010
-i32 active_neutral_count;
+static i32 active_neutral_count;
 // GLOBAL: LEGOBATMAN 0x009c6014
-i32 test_new_interaction;
+static i32 test_new_interaction;
 // GLOBAL: LEGOBATMAN 0x009c6018
-i32 debug_ignore_players;
+static i32 debug_ignore_players;
 // GLOBAL: LEGOBATMAN 0x00ad68e4
 i32 active_goody_count;
 // GLOBAL: LEGOBATMAN 0x00ad68e8

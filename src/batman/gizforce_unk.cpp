@@ -247,11 +247,11 @@ struct GIZFORCESYS_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x0093e148
-i32 GizForceSFX_load_version = 99999;
+static i32 GizForceSFX_load_version = 99999;
 // GLOBAL: LEGOBATMAN 0x009c6f3c
-WORLDINFO_s *GizForceSFX_worldinfo;
+static WORLDINFO_s *GizForceSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x009c6f38
-GIZFORCE_s *GizForceSFX_force;
+static GIZFORCE_s *GizForceSFX_force;
 void GizForceSFX_forcename(NUFPAR *parser);
 void GizForceSFX_processsfx(NUFPAR *parser);
 void GizForceSFX_completesfx(NUFPAR *parser);

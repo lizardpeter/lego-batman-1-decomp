@@ -880,7 +880,7 @@ void xGizRandomTime(NUFPAR *parser);
 void xRand_NumOutputs(NUFPAR *parser);
 void xRand_OutputChance(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00966f28
-nufpcomjmp_s cfgtab_Gizmo[15] = {{"Type", (void (*)(NUFPAR *))xGizmoType}, {"Name", (void (*)(NUFPAR *))xGizmoName}, {"StartInvisible", (void (*)(NUFPAR *))xStartInvis}, {"FinishedInvisible", (void (*)(NUFPAR *))xEndInvis}, {"FinishedDeactive", (void (*)(NUFPAR *))xEndDeact}, {"Reverse", (void (*)(NUFPAR *))xReverse}, {"RevInvis", (void (*)(NUFPAR *))xReverseInvis}, {"NotStoryMode", (void (*)(NUFPAR *))xNotStoryMode}, {"NotFreeplay", (void (*)(NUFPAR *))xNotFreeplay}, {"OutputOnly", (void (*)(NUFPAR *))xOutputOnly}, {"Timer", (void (*)(NUFPAR *))xGizTimer}, {"RandomTime", (void (*)(NUFPAR *))xGizRandomTime}, {"NumRandomOutputs", (void (*)(NUFPAR *))xRand_NumOutputs}, {"RandomOutputChance", (void (*)(NUFPAR *))xRand_OutputChance}};
+static nufpcomjmp_s cfgtab_Gizmo[15] = {{"Type", (void (*)(NUFPAR *))xGizmoType}, {"Name", (void (*)(NUFPAR *))xGizmoName}, {"StartInvisible", (void (*)(NUFPAR *))xStartInvis}, {"FinishedInvisible", (void (*)(NUFPAR *))xEndInvis}, {"FinishedDeactive", (void (*)(NUFPAR *))xEndDeact}, {"Reverse", (void (*)(NUFPAR *))xReverse}, {"RevInvis", (void (*)(NUFPAR *))xReverseInvis}, {"NotStoryMode", (void (*)(NUFPAR *))xNotStoryMode}, {"NotFreeplay", (void (*)(NUFPAR *))xNotFreeplay}, {"OutputOnly", (void (*)(NUFPAR *))xOutputOnly}, {"Timer", (void (*)(NUFPAR *))xGizTimer}, {"RandomTime", (void (*)(NUFPAR *))xGizRandomTime}, {"NumRandomOutputs", (void (*)(NUFPAR *))xRand_NumOutputs}, {"RandomOutputChance", (void (*)(NUFPAR *))xRand_OutputChance}};
 
 // from saga-pc legoapi/gizflow.cpp
 // FUNCTION: LEGOBATMAN 0x00654470
@@ -1043,7 +1043,7 @@ void GizFlowConfigSumBox(NUFPAR *parser) {
 void xConditionType(NUFPAR *parser);
 void xMonitorInputs(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00966fa0
-nufpcomjmp_s cfgtab_Condition[3] = {{"Type", (void (*)(NUFPAR *))xConditionType}, {"MonitorInputs", (void (*)(NUFPAR *))xMonitorInputs}};
+static nufpcomjmp_s cfgtab_Condition[3] = {{"Type", (void (*)(NUFPAR *))xConditionType}, {"MonitorInputs", (void (*)(NUFPAR *))xMonitorInputs}};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/gizflow.cpp

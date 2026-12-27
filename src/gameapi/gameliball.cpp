@@ -65,7 +65,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 extern "C" {
 
 // GLOBAL: LEGOBATMAN 0x00a28b5c
-i32 g_crc_initialised;
+static i32 g_crc_initialised;
 // GLOBAL: LEGOBATMAN 0x00a0f9c0
 u32 *g_crc_table;
 
@@ -990,7 +990,7 @@ i16 g_groupBuffer[1328];
 // GLOBAL: LEGOBATMAN 0x00a28b38
 i32 g_lenGroupBuffer;
 // GLOBAL: LEGOBATMAN 0x00a28c60
-i32 num_reverb_defs;
+static i32 num_reverb_defs;
 // GLOBAL: LEGOBATMAN 0x00a28c68
 i32 DebrisCutSceneMode;
 // GLOBAL: LEGOBATMAN 0x009eaef8
@@ -1003,7 +1003,7 @@ char g_reverbBase[4096];
 char g_audioBasePath[256];
 void Unk_0055a1f0(NUFPAR *fpar);
 // GLOBAL: LEGOBATMAN 0x0095da20
-nufpcomjmp_s audioCom[2] = {{"EndIfPlatform", (void (*)(NUFPAR *))Unk_0055a1f0}};
+static nufpcomjmp_s audioCom[2] = {{"EndIfPlatform", (void (*)(NUFPAR *))Unk_0055a1f0}};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp

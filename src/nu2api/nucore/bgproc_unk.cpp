@@ -31,7 +31,7 @@ static DWORD WINAPI bgThreadMain(LPVOID param);
 // GLOBAL: LEGOBATMAN 0x00b05930
 int bgProcInitialised;
 // GLOBAL: LEGOBATMAN 0x00b058a0
-CRITICAL_SECTION g_bgCritSec;
+static CRITICAL_SECTION g_bgCritSec;
 // GLOBAL: LEGOBATMAN 0x00b058b8
 i32 DisableDebugMsg;
 // GLOBAL: LEGOBATMAN 0x00b03bd8

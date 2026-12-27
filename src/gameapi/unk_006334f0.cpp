@@ -105,7 +105,7 @@ typedef struct GIZMOPICKUPPROGRESS_s {
 } GIZMOPICKUPPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00965300
-char *GizmoPickup_OutputName = "Collected";
+static char *GizmoPickup_OutputName = "Collected";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 

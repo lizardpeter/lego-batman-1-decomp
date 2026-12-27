@@ -346,7 +346,7 @@ void GizTorpedoes_SetReset(void *world, void *system_ptr, void *progress_ptr) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009c8fe4
-i32 giztorpmachine_gizmotype_id;
+static i32 giztorpmachine_gizmotype_id;
 
 void GizTorp_Draw(void *world, void *unused, f32 dt);
 i32 GizTorp_Load(void *world, void *unused);

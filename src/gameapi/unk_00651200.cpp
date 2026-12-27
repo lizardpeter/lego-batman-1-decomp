@@ -160,7 +160,7 @@ CreditsEntry *g_unk00ad1a58; // CreditList
 // GLOBAL: LEGOBATMAN 0x00ad1a5c
 i32 g_unk00ad1a5c; // CreditCount
 // GLOBAL: LEGOBATMAN 0x00ad1a64
-f32 CreditsSize;
+static f32 CreditsSize;
 
 static f32 CreditsFabs(f32 f) {
   f32 rv;

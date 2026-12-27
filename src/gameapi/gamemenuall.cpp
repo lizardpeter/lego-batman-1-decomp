@@ -2650,9 +2650,9 @@ extern VUFNT *SmartTextFont;
 void *g_unk00ad744c;
 f32 g_unk0099f02c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0099eff0
-f32 QFONTSCALEY = 1.0f;
+static f32 QFONTSCALEY = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0099efec
-f32 QFONTSCALEX = 1.0f;
+static f32 QFONTSCALEX = 1.0f;
 struct vufnt_s;
 extern vufnt_s *QFont2D;
 struct Fnt006c2370 {
@@ -2771,7 +2771,7 @@ f32 text3d_height;
 // GLOBAL: LEGOBATMAN 0x00ad7468
 i32 TextPrintMode;
 // GLOBAL: LEGOBATMAN 0x00ad7464
-i32 followon_line;
+static i32 followon_line;
 // GLOBAL: LEGOBATMAN 0x0099f024
 i32 Unk0099f024 = 1;
 // GLOBAL: LEGOBATMAN 0x0099f020
@@ -3391,8 +3391,7 @@ void SetQFont2D() {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099f028
-f32 STCOORDSCALE = 1.0f;
-extern f32 QFONTSCALEX;
+static f32 STCOORDSCALE = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x006c3950
 void SetUnk0099efec(f32 a, f32 b) {
@@ -4195,7 +4194,7 @@ extern i32 MenuValidated;
 // GLOBAL: LEGOBATMAN 0x00ad7318
 extern void (*predrawfn)(MENU *menu);
 // GLOBAL: LEGOBATMAN 0x0099e3a0
-i32 g_enableButtonPrompts = 1;
+static i32 g_enableButtonPrompts = 1;
 // GLOBAL: LEGOBATMAN 0x0099e3a4
 f32 g_menuPromptAlphaMin = 0.3f;
 

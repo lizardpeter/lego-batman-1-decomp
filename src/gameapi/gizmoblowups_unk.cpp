@@ -283,7 +283,7 @@ i32 Blowup_GetOutput(GIZMO *gizmo, i32 output_index, i32 unused) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00961210
-char *Blowup_OutputName[4] = {"Blownup", "Punched", "Plugging", "BeenPickedUp"};
+static char *Blowup_OutputName[4] = {"Blownup", "Punched", "Plugging", "BeenPickedUp"};
 
 // FUNCTION: LEGOBATMAN 0x005d8c40
 char *Blowup_GetOutputName(GIZMO *gizmo, i32 output_index) {

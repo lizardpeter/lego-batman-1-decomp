@@ -83,7 +83,7 @@ typedef struct RADIO_ENTRY {  // size 0x14
   f32 time;                   // 0x10
 } RADIO_ENTRY;
 // GLOBAL: LEGOBATMAN 0x009ccb08
-RADIO_ENTRY radios[8];
+static RADIO_ENTRY radios[8];
 
 // from saga-pc legogame/radio.cpp
 // FUNCTION: LEGOBATMAN 0x004e3480

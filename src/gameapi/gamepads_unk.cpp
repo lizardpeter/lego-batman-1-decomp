@@ -1012,7 +1012,7 @@ void Unk_InlineUser_005a0530(RepeatSfx *entry) { RepeatSfxClear(entry); }
 // GLOBAL: LEGOBATMAN 0x00a95aa4
 extern i32 repsfxcount;
 // GLOBAL: LEGOBATMAN 0x00a95ab8
-RepeatSfx repsfxtab[32];
+static RepeatSfx repsfxtab[32];
 
 // FUNCTION: LEGOBATMAN 0x005a0550
 void ResetRepeatSfx(void) {

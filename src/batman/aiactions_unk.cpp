@@ -694,7 +694,7 @@ struct Unk_WorldApiObjSys {
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0093b11c
-f32 direction_scale = 100.0f;
+static f32 direction_scale = 100.0f;
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -1119,7 +1119,7 @@ extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x009c5fec
 extern i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x0093b118
-f32 aitol = 0.5f;
+static f32 aitol = 0.5f;
 extern i32 MiniCutCam;
 i32 g_unk009c61c4;
 extern f32 FRAMETIME;
@@ -1285,9 +1285,9 @@ i32 Action_AttackOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 // GLOBAL: LEGOBATMAN 0x0093b114
-f32 engagefiretime = 1.5f;
+static f32 engagefiretime = 1.5f;
 // GLOBAL: LEGOBATMAN 0x0093b110
-f32 idealgoalrange = 1.5f;
+static f32 idealgoalrange = 1.5f;
 // GLOBAL: LEGOBATMAN 0x009c5a08
 extern i32 LSW1;
 extern i32 GAMEPAD_SPECIAL;
@@ -2547,11 +2547,11 @@ struct Unk0045ef10Part {
 };
 
 // GLOBAL: LEGOBATMAN 0x0093b120
-f32 guided_speed = 30.0f;
+static f32 guided_speed = 30.0f;
 // GLOBAL: LEGOBATMAN 0x0093b124
-f32 guided_life = 8.0f;
+static f32 guided_life = 8.0f;
 // GLOBAL: LEGOBATMAN 0x0093b128
-f32 guided_start_time = 0.5f;
+static f32 guided_start_time = 0.5f;
 // GLOBAL: LEGOBATMAN 0x0093b12c
 i32 guided_rotate_speed = 240000;
 
@@ -2663,7 +2663,7 @@ void FUN_0045f340(Unk0045ef10Part *part) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0093b130
-f32 test_missile_scale = 8.0f;
+static f32 test_missile_scale = 8.0f;
 
 void PartCollide_3D(PART_s *part);
 void FUN_0045f340(Unk0045ef10Part *part);

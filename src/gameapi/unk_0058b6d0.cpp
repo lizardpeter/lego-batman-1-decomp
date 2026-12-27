@@ -168,9 +168,9 @@ struct nulsthdr_s;
 struct nulnkhdr_s;
 
 // GLOBAL: LEGOBATMAN 0x00a37468
-struct nulsthdr_s *rtl_dynamic_pool;
+static struct nulsthdr_s *rtl_dynamic_pool;
 // GLOBAL: LEGOBATMAN 0x00a3746c
-int rtl_dynamic_max;
+static int rtl_dynamic_max;
 // GLOBAL: LEGOBATMAN 0x00a37470
 static int rtl_dynamic_cnt = 0;
 

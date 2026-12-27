@@ -523,7 +523,7 @@ void GizBombGens_StoreProgress(void *world, void *system_ptr,
 }
 
 // GLOBAL: LEGOBATMAN 0x0093e064
-i32 bombgen_gizmotype_id = -1;
+static i32 bombgen_gizmotype_id = -1;
 
 // FUNCTION: LEGOBATMAN 0x00485e90
 ADDGIZMOTYPE *GizBombGen_RegisterGizmo(i32 type_id) {

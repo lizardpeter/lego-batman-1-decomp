@@ -29,11 +29,11 @@ void RE_life(NUFPAR *parser);
 void RE_start_radius(NUFPAR *parser);
 void RE_end_radius(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00967130
-nufpcomjmp_s RippleEffect_ConfigKeywords[8] = {{"texture_name", (void (*)(NUFPAR *))RE_texture_name}, {"effect_type", (void (*)(NUFPAR *))RE_effect_type}, {"start_colour", (void (*)(NUFPAR *))RE_start_colour}, {"end_colour", (void (*)(NUFPAR *))RE_end_colour}, {"life", (void (*)(NUFPAR *))RE_life}, {"start_radius", (void (*)(NUFPAR *))RE_start_radius}, {"end_radius", (void (*)(NUFPAR *))RE_end_radius}};
+static nufpcomjmp_s RippleEffect_ConfigKeywords[8] = {{"texture_name", (void (*)(NUFPAR *))RE_texture_name}, {"effect_type", (void (*)(NUFPAR *))RE_effect_type}, {"start_colour", (void (*)(NUFPAR *))RE_start_colour}, {"end_colour", (void (*)(NUFPAR *))RE_end_colour}, {"life", (void (*)(NUFPAR *))RE_life}, {"start_radius", (void (*)(NUFPAR *))RE_start_radius}, {"end_radius", (void (*)(NUFPAR *))RE_end_radius}};
 // GLOBAL: LEGOBATMAN 0x00ad1bec
-WORLDINFO_s *RE_worldinfo;
+static WORLDINFO_s *RE_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00ad1bf0
-RIPPLEEFFECT_s *RE_rippleeffect;
+static RIPPLEEFFECT_s *RE_rippleeffect;
 
 // FUNCTION: LEGOBATMAN 0x00655b50
 void RE_texture_name(NUFPAR *parser) {
@@ -595,7 +595,7 @@ void Unk_00657110(void);
 struct ParserView;
 void ParseHiddenSpecial(ParserView *parser);
 // GLOBAL: LEGOBATMAN 0x00967218
-nufpcomjmp_s Lightning_ConfigKeywords[4] = {{"set_automate", (void (*)(NUFPAR *))Unk_00657110}, {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial}, {"add_cutscene_strike", (void (*)(NUFPAR *))LMC_AddCutSceneStrike}};
+static nufpcomjmp_s Lightning_ConfigKeywords[4] = {{"set_automate", (void (*)(NUFPAR *))Unk_00657110}, {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial}, {"add_cutscene_strike", (void (*)(NUFPAR *))LMC_AddCutSceneStrike}};
 
 struct LightningMtlView {
   char pad0[0x3dc];

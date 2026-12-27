@@ -1438,7 +1438,7 @@ void FreeGameObjectLights() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad0c18
-nuhspecial_s snake_hspecials[3];
+static nuhspecial_s snake_hspecials[3];
 struct SnakeSegment_s {
   NUVEC position;
   f32 ground_height; // 0x0c

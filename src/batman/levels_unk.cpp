@@ -4196,9 +4196,9 @@ void SecurityCamera::Render() {
 }
 
 // GLOBAL: LEGOBATMAN 0x009cf618
-ShopComputer *pCurrentLoadDataShopComputer; // the shop computer being parsed
+static ShopComputer *pCurrentLoadDataShopComputer; // the shop computer being parsed
 // GLOBAL: LEGOBATMAN 0x00945d00
-nufpcomjmp_s ShopComputer_ConfigKeywords[7] = {{"levelpath", (void (*)(NUFPAR *))ShopComputer::parse_levelpath}, {"specialobjectname", (void (*)(NUFPAR *))ShopComputer::parse_specialobjectname}, {"bgimagefilename", (void (*)(NUFPAR *))ShopComputer::parse_bgimagefilename}, {"overlayimagefilename", (void (*)(NUFPAR *))ShopComputer::parse_overlayimagefilename}, {"reversedirection", (void (*)(NUFPAR *))ShopComputer::parse_reversedirection}, {"villainmode", (void (*)(NUFPAR *))ShopComputer::parse_villainmode}};
+static nufpcomjmp_s ShopComputer_ConfigKeywords[7] = {{"levelpath", (void (*)(NUFPAR *))ShopComputer::parse_levelpath}, {"specialobjectname", (void (*)(NUFPAR *))ShopComputer::parse_specialobjectname}, {"bgimagefilename", (void (*)(NUFPAR *))ShopComputer::parse_bgimagefilename}, {"overlayimagefilename", (void (*)(NUFPAR *))ShopComputer::parse_overlayimagefilename}, {"reversedirection", (void (*)(NUFPAR *))ShopComputer::parse_reversedirection}, {"villainmode", (void (*)(NUFPAR *))ShopComputer::parse_villainmode}};
 
 // FUNCTION: LEGOBATMAN 0x00514330
 void Unk_00514330(...) {}
@@ -5388,7 +5388,7 @@ void LC_BL_fix_strobing_anims(NUFPAR *parser);
 void LC_BL_max_ter_groups(NUFPAR *parser);
 void LC_BL_max_ter_platforms(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0096324c
-nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[5] = {{"mipmapmode", (void (*)(NUFPAR *))LC_BL_mipmapmode}, {"fix_strobing_anims", (void (*)(NUFPAR *))LC_BL_fix_strobing_anims}, {"max_ter_groups", (void (*)(NUFPAR *))LC_BL_max_ter_groups}, {"max_ter_platforms", (void (*)(NUFPAR *))LC_BL_max_ter_platforms}};
+static nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[5] = {{"mipmapmode", (void (*)(NUFPAR *))LC_BL_mipmapmode}, {"fix_strobing_anims", (void (*)(NUFPAR *))LC_BL_fix_strobing_anims}, {"max_ter_groups", (void (*)(NUFPAR *))LC_BL_max_ter_groups}, {"max_ter_platforms", (void (*)(NUFPAR *))LC_BL_max_ter_platforms}};
 
 
 // Batman's table carries ten callbacks (saga has seven), copied to
@@ -5526,7 +5526,7 @@ void LC_AL_music_other(NUFPAR *parser);
 void LC_AL_sfx_ambient(NUFPAR *parser);
 void LC_AL_char_clip_dist(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00963278
-nufpcomjmp_s LevelConfig_AfterLoad_GenericKeywords[59] = {{"backr", (void (*)(NUFPAR *))LC_AL_backr}, {"backg", (void (*)(NUFPAR *))LC_AL_backg}, {"backb", (void (*)(NUFPAR *))LC_AL_backb}, {"backr_top", (void (*)(NUFPAR *))LC_AL_backr_top}, {"backg_top", (void (*)(NUFPAR *))LC_AL_backg_top}, {"backb_top", (void (*)(NUFPAR *))LC_AL_backb_top}, {"backr_bottom", (void (*)(NUFPAR *))LC_AL_backr_bottom}, {"backg_bottom", (void (*)(NUFPAR *))LC_AL_backg_bottom}, {"backb_bottom", (void (*)(NUFPAR *))LC_AL_backb_bottom}, {"farclip_hack", (void (*)(NUFPAR *))LC_AL_farclip_hack}, {"farclip", (void (*)(NUFPAR *))LC_AL_farclip}, {"nearclip", (void (*)(NUFPAR *))LC_AL_nearclip}, {"farclip_pc", (void (*)(NUFPAR *))LC_AL_farclip}, {"nearclip_pc", (void (*)(NUFPAR *))LC_AL_nearclip}, {"hover_height", (void (*)(NUFPAR *))LC_AL_hover_height}, {"blobshadow_alpha", (void (*)(NUFPAR *))LC_AL_blobshadow_alpha}, {"blobshadow_fadenear", (void (*)(NUFPAR *))LC_AL_blobshadow_fadenear}, {"blobshadow_fadefar", (void (*)(NUFPAR *))LC_AL_blobshadow_fadefar}, {"reflect_range", (void (*)(NUFPAR *))LC_AL_reflect_range}, {"reflect_y", (void (*)(NUFPAR *))LC_AL_reflect_y}, {"metal", (void (*)(NUFPAR *))LC_AL_metal}, {"in_space", (void (*)(NUFPAR *))LC_AL_in_space}, {"override_nopickupgravity", (void (*)(NUFPAR *))LC_AL_override_nopickupgravity}, {"hidden_icons", (void (*)(NUFPAR *))LC_AL_hidden_icons}, {"underwater_hidden_icons", (void (*)(NUFPAR *))LC_AL_underwater_hidden_icons}, {"pickups_to_panel", (void (*)(NUFPAR *))LC_AL_pickups_to_panel}, {"forget_takeovers", (void (*)(NUFPAR *))LC_AL_forget_takeovers}, {"narrow_socks", (void (*)(NUFPAR *))LC_AL_narrow_socks}, {"camera_rain", (void (*)(NUFPAR *))LC_AL_camera_rain}, {"terrain_rain", (void (*)(NUFPAR *))LC_AL_terrain_rain}, {"double_score", (void (*)(NUFPAR *))LC_AL_double_score}, {"flat_terrain", (void (*)(NUFPAR *))LC_AL_flat_terrain}, {"cam_tilt", (void (*)(NUFPAR *))LC_AL_cam_tilt}, {"raycaststep", (void (*)(NUFPAR *))LC_AL_raycaststep}, {"plat_scan_dist", (void (*)(NUFPAR *))LC_AL_plat_scan_dist}, {"waterripple_startcol_r", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_r}, {"waterripple_startcol_g", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_g}, {"waterripple_startcol_b", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_b}, {"waterripple_startcol_a", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_a}, {"waterripple_endcol_r", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_r}, {"waterripple_endcol_g", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_g}, {"waterripple_endcol_b", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_b}, {"waterripple_endcol_a", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_a}, {"waterripple_life", (void (*)(NUFPAR *))LC_AL_waterripple_life}, {"cam_pullback_dist", (void (*)(NUFPAR *))LC_AL_cam_pullback_dist}, {"cam_lateral_dist", (void (*)(NUFPAR *))LC_AL_cam_lateral_dist}, {"cam_look_rot_mul", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul}, {"cam_look_rot_mul_x", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul_x}, {"cam_look_rot_mul_y", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul_y}, {"campos_seek", (void (*)(NUFPAR *))LC_AL_campos_seek}, {"camang_seek", (void (*)(NUFPAR *))LC_AL_camang_seek}, {"shadowtype", (void (*)(NUFPAR *))LC_AL_shadowtype}, {"shadow_type", (void (*)(NUFPAR *))LC_AL_shadowtype}, {"music", (void (*)(NUFPAR *))LC_AL_music}, {"music_other", (void (*)(NUFPAR *))LC_AL_music_other}, {"sfx_ambient", (void (*)(NUFPAR *))LC_AL_sfx_ambient}, {"conveyor", (void (*)(NUFPAR *))LC_AL_conveyor}, {"char_clip_dist", (void (*)(NUFPAR *))LC_AL_char_clip_dist}};
+static nufpcomjmp_s LevelConfig_AfterLoad_GenericKeywords[59] = {{"backr", (void (*)(NUFPAR *))LC_AL_backr}, {"backg", (void (*)(NUFPAR *))LC_AL_backg}, {"backb", (void (*)(NUFPAR *))LC_AL_backb}, {"backr_top", (void (*)(NUFPAR *))LC_AL_backr_top}, {"backg_top", (void (*)(NUFPAR *))LC_AL_backg_top}, {"backb_top", (void (*)(NUFPAR *))LC_AL_backb_top}, {"backr_bottom", (void (*)(NUFPAR *))LC_AL_backr_bottom}, {"backg_bottom", (void (*)(NUFPAR *))LC_AL_backg_bottom}, {"backb_bottom", (void (*)(NUFPAR *))LC_AL_backb_bottom}, {"farclip_hack", (void (*)(NUFPAR *))LC_AL_farclip_hack}, {"farclip", (void (*)(NUFPAR *))LC_AL_farclip}, {"nearclip", (void (*)(NUFPAR *))LC_AL_nearclip}, {"farclip_pc", (void (*)(NUFPAR *))LC_AL_farclip}, {"nearclip_pc", (void (*)(NUFPAR *))LC_AL_nearclip}, {"hover_height", (void (*)(NUFPAR *))LC_AL_hover_height}, {"blobshadow_alpha", (void (*)(NUFPAR *))LC_AL_blobshadow_alpha}, {"blobshadow_fadenear", (void (*)(NUFPAR *))LC_AL_blobshadow_fadenear}, {"blobshadow_fadefar", (void (*)(NUFPAR *))LC_AL_blobshadow_fadefar}, {"reflect_range", (void (*)(NUFPAR *))LC_AL_reflect_range}, {"reflect_y", (void (*)(NUFPAR *))LC_AL_reflect_y}, {"metal", (void (*)(NUFPAR *))LC_AL_metal}, {"in_space", (void (*)(NUFPAR *))LC_AL_in_space}, {"override_nopickupgravity", (void (*)(NUFPAR *))LC_AL_override_nopickupgravity}, {"hidden_icons", (void (*)(NUFPAR *))LC_AL_hidden_icons}, {"underwater_hidden_icons", (void (*)(NUFPAR *))LC_AL_underwater_hidden_icons}, {"pickups_to_panel", (void (*)(NUFPAR *))LC_AL_pickups_to_panel}, {"forget_takeovers", (void (*)(NUFPAR *))LC_AL_forget_takeovers}, {"narrow_socks", (void (*)(NUFPAR *))LC_AL_narrow_socks}, {"camera_rain", (void (*)(NUFPAR *))LC_AL_camera_rain}, {"terrain_rain", (void (*)(NUFPAR *))LC_AL_terrain_rain}, {"double_score", (void (*)(NUFPAR *))LC_AL_double_score}, {"flat_terrain", (void (*)(NUFPAR *))LC_AL_flat_terrain}, {"cam_tilt", (void (*)(NUFPAR *))LC_AL_cam_tilt}, {"raycaststep", (void (*)(NUFPAR *))LC_AL_raycaststep}, {"plat_scan_dist", (void (*)(NUFPAR *))LC_AL_plat_scan_dist}, {"waterripple_startcol_r", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_r}, {"waterripple_startcol_g", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_g}, {"waterripple_startcol_b", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_b}, {"waterripple_startcol_a", (void (*)(NUFPAR *))LC_AL_waterripple_startcol_a}, {"waterripple_endcol_r", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_r}, {"waterripple_endcol_g", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_g}, {"waterripple_endcol_b", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_b}, {"waterripple_endcol_a", (void (*)(NUFPAR *))LC_AL_waterripple_endcol_a}, {"waterripple_life", (void (*)(NUFPAR *))LC_AL_waterripple_life}, {"cam_pullback_dist", (void (*)(NUFPAR *))LC_AL_cam_pullback_dist}, {"cam_lateral_dist", (void (*)(NUFPAR *))LC_AL_cam_lateral_dist}, {"cam_look_rot_mul", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul}, {"cam_look_rot_mul_x", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul_x}, {"cam_look_rot_mul_y", (void (*)(NUFPAR *))LC_AL_cam_look_rot_mul_y}, {"campos_seek", (void (*)(NUFPAR *))LC_AL_campos_seek}, {"camang_seek", (void (*)(NUFPAR *))LC_AL_camang_seek}, {"shadowtype", (void (*)(NUFPAR *))LC_AL_shadowtype}, {"shadow_type", (void (*)(NUFPAR *))LC_AL_shadowtype}, {"music", (void (*)(NUFPAR *))LC_AL_music}, {"music_other", (void (*)(NUFPAR *))LC_AL_music_other}, {"sfx_ambient", (void (*)(NUFPAR *))LC_AL_sfx_ambient}, {"conveyor", (void (*)(NUFPAR *))LC_AL_conveyor}, {"char_clip_dist", (void (*)(NUFPAR *))LC_AL_char_clip_dist}};
 
 // FUNCTION: LEGOBATMAN 0x0060e5b0
 void LevelConfig_AfterLoad(LEVELDATA *level, char *buffer,
@@ -5557,11 +5557,11 @@ extern i32 LEVELOBJECTCOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca8e4
 static i32 LEVELOBJECTMAX;
 // GLOBAL: LEGOBATMAN 0x00aca8ec
-char *ExtraLevelObject_NameTable;
+static char *ExtraLevelObject_NameTable;
 // GLOBAL: LEGOBATMAN 0x00aca8f4
-i32 ExtraLevelObject_NameTableIndex;
+static i32 ExtraLevelObject_NameTableIndex;
 // GLOBAL: LEGOBATMAN 0x00aca8f0
-i32 ExtraLevelObject_NameTableSize;
+static i32 ExtraLevelObject_NameTableSize;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
 extern LEVELOBJECT *ObjTabList;
 // GLOBAL: LEGOBATMAN 0x00aca8e8
@@ -5577,9 +5577,9 @@ LEVELSPLINE *LevSplList;
 // GLOBAL: LEGOBATMAN 0x00aca8d8
 i32 LEVELSPLINECOUNT;
 // GLOBAL: LEGOBATMAN 0x00963188
-i32 levspl_i_start = -1;
+static i32 levspl_i_start = -1;
 // GLOBAL: LEGOBATMAN 0x0096318c
-i32 levspl_i_startcam = -1;
+static i32 levspl_i_startcam = -1;
 
 // FUNCTION: LEGOBATMAN 0x0060e640
 void LevelSplines_InitForGame(LEVELSPLINE *splines) {

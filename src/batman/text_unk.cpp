@@ -339,7 +339,7 @@ static i32 Text_MaxStrings_Overall = 0;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00a95814
-u32 *Text_StringBits;
+static u32 *Text_StringBits;
 // GLOBAL: LEGOBATMAN 0x00a95818
 void *g_unk00a95818;
 // GLOBAL: LEGOBATMAN 0x00a9581c
@@ -402,7 +402,7 @@ typedef struct vufnt_s VUFNT;
 // GLOBAL: LEGOBATMAN 0x00ad745c
 extern i32 create_qfont3dz;
 // GLOBAL: LEGOBATMAN 0x00a957f0
-VUFNT *app_fnt;
+static VUFNT *app_fnt;
 
 VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
                     i32 render_plane);

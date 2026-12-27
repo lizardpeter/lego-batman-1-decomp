@@ -74,7 +74,7 @@ static TRAFFICANIM_s *parse_trafficanim;
 // GLOBAL: LEGOBATMAN 0x00ad1c10
 static TRAFFICANIM_s reference_trafficanim;
 // GLOBAL: LEGOBATMAN 0x00ad1d50
-TRAFFICWORLD_s *parse_worldinfo;
+static TRAFFICWORLD_s *parse_worldinfo;
 
 // FUNCTION: LEGOBATMAN 0x00658e60
 void TrafficAnim_yoffset(NUFPAR *parser) {
@@ -97,7 +97,7 @@ struct TRAFFICSCENE_s {
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x009674d8
-nufpcomjmp_s TrafficAnim_ConfigKeywords[2] = {{"yoffset", (void (*)(NUFPAR *))TrafficAnim_yoffset}};
+static nufpcomjmp_s TrafficAnim_ConfigKeywords[2] = {{"yoffset", (void (*)(NUFPAR *))TrafficAnim_yoffset}};
 void Traffic_animobj(NUFPAR *parser);
 void Traffic_frame_interval(NUFPAR *parser);
 void Traffic_rand_interval(NUFPAR *parser);

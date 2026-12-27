@@ -5716,9 +5716,9 @@ i32 FUN_0059b990(void *model, void *character_data, void *animation,
                  void *callback, void *debris);
 
 // GLOBAL: LEGOBATMAN 0x009c5978
-i32 addcreature_override_id_check;
+static i32 addcreature_override_id_check;
 // GLOBAL: LEGOBATMAN 0x009368f8
-f32 default_mover_extra = 0.05f;
+static f32 default_mover_extra = 0.05f;
 void FUN_005f1380(char *o);
 
 // FUNCTION: LEGOBATMAN 0x00428c70

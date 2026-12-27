@@ -154,7 +154,7 @@ CrossFade g_unk0095f918;
 BlackCrossFade g_unk0095f920;
 
 // GLOBAL: LEGOBATMAN 0x00a97d2c
-u8 ScreenGrabNeeded;
+static u8 ScreenGrabNeeded;
 
 // GLOBAL: LEGOBATMAN 0x00a97c54
 f32 MainRenderTime;
@@ -471,16 +471,16 @@ void BackDrop_Dump(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a97c44
-i32 GameFogSnap;
+static i32 GameFogSnap;
 
 // GLOBAL: LEGOBATMAN 0x00a97bf8
-f32 GameFogDuration;
+static f32 GameFogDuration;
 
 // GLOBAL: LEGOBATMAN 0x00a97bf4
-void *GameFogSet;
+static void *GameFogSet;
 
 // GLOBAL: LEGOBATMAN 0x00a97bf0
-f32 GameFogTime;
+static f32 GameFogTime;
 
 struct Unk005a46b0Obj {
   char pad0[0x53b8];
@@ -633,7 +633,7 @@ extern CutStopInfo_unk *g_unk00acb71c; // CutStopInfo
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00a97c00
-GameFog_unk GameFogOld;
+static GameFog_unk GameFogOld;
 // GLOBAL: LEGOBATMAN 0x00a97c60
 static GameFog_unk GameFogNew;
 // GLOBAL: LEGOBATMAN 0x00a97c40

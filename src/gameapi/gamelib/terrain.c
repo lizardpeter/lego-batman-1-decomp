@@ -511,9 +511,9 @@ static TERRAIN_TRACK_SLOT *CurTrackInfo;
 // GLOBAL: LEGOBATMAN 0x009e953c
 static TERRAIN_AXIS_FREEDOM_SHAPE *TerrShape;
 // GLOBAL: LEGOBATMAN 0x009f7a58
-NUMTX tertempmat;
+static NUMTX tertempmat;
 // GLOBAL: LEGOBATMAN 0x009e956c
-NUVEC4 tertempvec4;
+static NUVEC4 tertempvec4;
 // GLOBAL: LEGOBATMAN 0x0095df9c
 static char *errstr[] = {"ERR_UNKNOWN",   "ERR_NOTERR", "ERR_MAXTERLIST",
                          "ERR_MAXTERR",   "ERR_INOUT",  "ERR_PLATSKINMAX",
