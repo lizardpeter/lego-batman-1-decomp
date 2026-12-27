@@ -111,12 +111,12 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 struct GIZMOPICKUPTYPE_s;
 extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
-// Made-up name.
 // GLOBAL: LEGOBATMAN 0x0093e5a0
-static u8 GizmoPickupSys_CoinTypes[4] = {0, 1, 2, 3};
+extern u8 CoinTab[4];
+// Made-up name.
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x0093e5a4
-static GIZMOPICKUPSYS_s GizmoPickupSys_Default = {g_unk0093e348, GizmoPickupSys_CoinTypes, 10, 4, 4, 2, 6, 3};
+static GIZMOPICKUPSYS_s GizmoPickupSys_Default = {g_unk0093e348, CoinTab, 10, 4, 4, 2, 6, 3};
 // GLOBAL: LEGOBATMAN 0x009652e4
 GIZMOPICKUPSYS_s *GizmoPickupSys = &GizmoPickupSys_Default;
 

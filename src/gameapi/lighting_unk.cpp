@@ -1853,7 +1853,6 @@ struct UnkWorldPage2 {
   char pad1[7];
   i32 startPage;
 };
-i32 g_unk009665ec = -1;
 void FUN_005818d0(i32 v);
 void SetUnk00a28cd0(i32 v);
 extern "C" void edanimStartPage(i32 page);

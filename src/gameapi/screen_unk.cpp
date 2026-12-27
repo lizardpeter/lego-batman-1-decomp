@@ -438,7 +438,6 @@ void BackDrop_Update(f32 dt) {
 }
 
 void (*g_unk00a97d48)(f32 *);
-i32 g_unk00a97cf8;
 
 // FUNCTION: LEGOBATMAN 0x005a44e0
 void BackDrop_Draw(f32 alpha, i32 flag) {
@@ -1198,7 +1197,7 @@ i32 g_unk00a97d64;
 // GLOBAL: LEGOBATMAN 0x00a97dac
 i32 g_unk00a97dac;
 // GLOBAL: LEGOBATMAN 0x00a97d60
-f32 g_unk00a97d60;
+extern "C" f32 pause_fade;
 // GLOBAL: LEGOBATMAN 0x009a1e40
 extern i32 PS2_VREZ_W;
 // GLOBAL: LEGOBATMAN 0x009a1e44
@@ -1244,7 +1243,7 @@ void FUN_005a57d0(void) {
     NuRndrBeginScene(1);
     SetUnk029f2d88(g_unk00a97d58);
     NuRndrEndScene();
-    g_unk00a97d60 = 0.0f;
+    pause_fade = 0.0f;
   }
 }
 

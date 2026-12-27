@@ -2991,16 +2991,12 @@ inline f32 CD3DCore::GetActiveAspect() {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x009c9734
-u16 g_unk009c9734[4];
-// GLOBAL: LEGOBATMAN 0x009c973c
-f32 g_unk009c973c[4];
 
 // FUNCTION: LEGOBATMAN 0x00494dd0
 void fun_00476b70() {
   for (i32 i = 0; i < 4; i++) {
-    g_unk009c9734[i] = qrand();
-    g_unk009c973c[i] = 0.0f;
+    HubIconWibbleAngle[i] = qrand();
+    HubIconWibbleTime[i] = 0.0f;
   }
 }
 
@@ -3965,7 +3961,6 @@ f32 g_unk009c96f0;
 i32 g_unk009c96ec;
 
 f32 g_unk009c912c;
-f32 g_unk009c90b0;
 extern u8 g_unk00aca818[];
 // GLOBAL: LEGOBATMAN 0x00aca82c
 LevLock_vars LevLock;
@@ -4024,8 +4019,8 @@ void FUN_0049b2e0(i32 area, i32 a, i32 b) {
   g_unk009cacdc[1] = 0.0f;
   g_unk009cac94[1] = 0.0f;
   for (i32 i = 0; i < 4; i++) {
-    g_unk009c9734[i] = qrand();
-    g_unk009c973c[i] = 0.0f;
+    HubIconWibbleAngle[i] = qrand();
+    HubIconWibbleTime[i] = 0.0f;
   }
   g_unk009c96b0 = area;
 }

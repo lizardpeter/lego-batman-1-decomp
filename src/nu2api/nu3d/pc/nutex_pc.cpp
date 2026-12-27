@@ -413,8 +413,6 @@ u8 g_unk0299656c[32];
 // GLOBAL: LEGOBATMAN 0x0299658c
 u32 g_rndr_299658c;
 u32 NuRndrFxColour;
-// GLOBAL: LEGOBATMAN 0x02996590
-u32 g_unk02996590;
 // GLOBAL: LEGOBATMAN 0x02996598
 void *g_unk02996598;
 // GLOBAL: LEGOBATMAN 0x029dcbb8
@@ -3190,8 +3188,6 @@ i32 NuQFntFindGlyphEnd32(NUTEXBMP *bitmap, i32 count, i32 *x, i32 *y) {
     }
 #endif
 
-// GLOBAL: LEGOBATMAN 0x00b1ba78
-i32 g_unk00b1ba78;
 // GLOBAL: LEGOBATMAN 0x00b1ba7c
 void *g_unkb1ba7c;
 // GLOBAL: LEGOBATMAN 0x00b1bf68
@@ -3208,8 +3204,6 @@ f32 g_unk02995e4c;
 NUMTX RndrStateTransform;
 // GLOBAL: LEGOBATMAN 0x02996110
 i32 g_unk02996110;
-// GLOBAL: LEGOBATMAN 0x029d1070
-extern i32 g_unk029d1070;
 
 // FUNCTION: LEGOBATMAN 0x006e7880
 void Unk_006e7880(void) {

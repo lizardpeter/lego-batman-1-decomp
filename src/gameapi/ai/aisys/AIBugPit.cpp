@@ -1076,7 +1076,7 @@ nufpcomjmp_s g_unk0099dcb8[5] = {{"CONDITIONS", xConditions}, {"ACTIONS", xActio
 // GLOBAL: LEGOBATMAN 0x00ad4508
 NULISTHDR *g_unk00ad4508;
 // GLOBAL: LEGOBATMAN 0x00ad4510
-NULISTHDR *g_unk00ad4510;
+extern NULISTHDR *load_actionshdr;
 
 // keyword "STATE" in table 0x0099dce0
 // FUNCTION: LEGOBATMAN 0x006a22e0
@@ -1111,14 +1111,14 @@ void xState(NUFPAR *parser) {
   while (NuFParGetLine(parser) != 0) {
     NuFParGetWord(parser);
     load_conditionshdr = &g_unk00ad44fc->conditions;
-    g_unk00ad4510 = &g_unk00ad44fc->actions;
+    load_actionshdr = &g_unk00ad44fc->actions;
     NuFParInterpretWord(parser);
   }
   NuFParPopCom(parser);
   g_unk00ad4508 = NULL;
   g_unk00ad44fc = NULL;
   load_conditionshdr = NULL;
-  g_unk00ad4510 = NULL;
+  load_actionshdr = NULL;
 }
 
 // keyword "PARAM" in table 0x0099dce0

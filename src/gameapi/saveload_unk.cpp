@@ -1318,8 +1318,6 @@ void FUN_006c37b0(void *font) { (*(void **)&QFont2D) = font; }
 struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x00ad7444
 vufnt_s *QFont3DZ;
-// GLOBAL: LEGOBATMAN 0x00ad7448
-vufnt_s *g_unk00ad7448;
 // GLOBAL: LEGOBATMAN 0x00ad7460
 f32 TextCrawlTime;
 

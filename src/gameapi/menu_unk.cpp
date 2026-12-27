@@ -428,7 +428,6 @@ u8 MENUENTRYG = 127;
 
 u8 MENUENTRYB = 255;
 
-static u8 MENUHEADERB = 0xff;
 
 u8 MENUWARNR = 255;
 
@@ -465,7 +464,7 @@ void MenuSetColours(u8 normal_r, u8 normal_g, u8 normal_b, u8 entry_r,
   g_unk00ad7352 = header_r;
   MENUHEADERR = header_g;
   MENUHEADERG = header_b;
-  MENUHEADERB = warn_r;
+  MENUWARNR = warn_r;
   MENUWARNG = warn_g;
   MENUWARNB = warn_b;
   MENUFLASH0R = flash0_r;
@@ -1268,8 +1267,6 @@ void Unk_006c0560(void) {
   memcard_cardchanged = 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad72f8
-i32 g_unk00ad72f8;
 
 // FUNCTION: LEGOBATMAN 0x006c0570
 void Unk_006c0570(void) {

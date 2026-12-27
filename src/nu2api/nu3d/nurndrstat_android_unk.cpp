@@ -1288,8 +1288,6 @@ char g_nuScreenDumpPending;
 // GLOBAL: LEGOBATMAN 0x029d1064
 void *g_unk029d1064;
 i32 NuQFntScanX;
-// GLOBAL: LEGOBATMAN 0x029d1070
-i32 g_unk029d1070;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006ed150

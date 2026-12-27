@@ -1163,8 +1163,9 @@ struct LpTerrain {
   char pad6c[0xa48c - 0x6c];
   i32 max_platforms; // 0xa48c
 };
-extern struct TERRAIN_SET *CurrentTerrain;
-#define CurrentTerrain_x ((LpTerrain *)CurrentTerrain)
+// GLOBAL: LEGOBATMAN 0x009f78f4
+extern void *CurTerr;
+#define CurrentTerrain_x ((LpTerrain *)CurTerr)
 i32 NuGScnFindSpecialByName(char *name, struct NUGSCN_s *scene);
 extern i32 edanim_next_param;
 i32 edbits_anim_page;
@@ -2200,8 +2201,6 @@ i32 g_unk00a29560;
 i32 EdppTypesError;
 // GLOBAL: LEGOBATMAN 0x00a28cbc
 DEBRIS_INFO *effecttypes;
-// GLOBAL: LEGOBATMAN 0x00a28cd0
-i32 g_unk00a28cd0;
 
 // FUNCTION: LEGOBATMAN 0x00580e30
 extern "C" i32 edppLoadPage(char *path, i8 flag, struct NUGSCN_s *scene) {
@@ -3040,7 +3039,6 @@ void AddFiniteShotDebrisEffectUserData(i32 *handle, i32 effect, NUVEC *position,
   }
 }
 
-extern struct TERRAIN_SET *CurrentTerrain;
 
 i32 g_unk0095debc = 1;
 
@@ -3122,7 +3120,7 @@ void FUN_005836a0(i32 a) {
 void NewTerrain(NUVEC *position, NUVEC *movement, u8 *hit_flags,
                 i32 object_index, f32 radius, f32 collision_radius,
                 i32 scan_flags) {
-  if (CurrentTerrain != NULL) {
+  if (CurTerr != NULL) {
     NewTerrainScaleYMask(position, movement, hit_flags, object_index, radius,
                          collision_radius, 1.0f, 0, scan_flags, 0);
   }

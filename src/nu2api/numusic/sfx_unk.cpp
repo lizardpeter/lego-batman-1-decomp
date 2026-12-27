@@ -134,7 +134,6 @@ i32 edanim_particle_type;
 i32 edanim_sound_mode;
 // GLOBAL: LEGOBATMAN 0x009eaeb0
 i32 edanim_sound_type;
-struct TERRAIN_SET *CurrentTerrain;
 // GLOBAL: LEGOBATMAN 0x009f78f4
 void *CurTerr;
 // GLOBAL: LEGOBATMAN 0x009f797c
