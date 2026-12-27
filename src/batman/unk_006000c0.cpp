@@ -71,7 +71,7 @@ void InteractiveDisplayManager::DumpLevel(WORLDINFO_s *world) {
 }
 
 #include "../gameapi/gamepads_unk.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 
 // Raw view for UpdateInputs.
 

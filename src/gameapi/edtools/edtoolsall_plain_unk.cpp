@@ -8,7 +8,7 @@
 #include "../../nu2api/numusic/sfx_unk_vars.h"
 #include "../gameapi_types.h"
 
-#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nu3d/nu3d_includes_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "../../nu2api/nuportal_unk_api.h"

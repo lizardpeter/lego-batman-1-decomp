@@ -16,8 +16,7 @@
 
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"

@@ -29,14 +29,12 @@
 #include "nuinstsurfgeom_gen_api.h"
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
-#include "numtl_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "nurndrstat_android_unk_api.h"
-#include "nuspecial_unk_api.h"
 #include "nutex.h"
-#include "nutexanm_gen_vars.h"
+#include "nu3d_includes_vars.h"
 #include "unk_006f3b70_api.h"
 #include "unk_006f3b70_vars.h"
-#include "unk_00734e80_vars.h"
 
 typedef struct nuanimcurveset_s NUANIMCURVESET;
 
@@ -3496,7 +3494,7 @@ static __declspec(noinline) void NuPrim2DAddCLR(u32 c);
 struct PrimMtl;
 // GLOBAL: LEGOBATMAN 0x029f3f2c
 extern f32 nuqfnt_space_width;
-// Stand-in for 0x007103f0 (lives in nuspecial_unk.cpp): gives the copy below
+// Stand-in for 0x007103f0 (lives in nu3d_includes.cpp): gives the copy below
 // its x87 usage.
 static __declspec(noinline) u16 UnicodeToIndexFast(QfVucharidx *map, i32 count,
                                                    u16 unicode) {
@@ -3531,7 +3529,7 @@ static __declspec(noinline) u16 UnicodeToIndexFast(QfVucharidx *map, i32 count,
   return map[middle].index;
 }
 
-// Stand-in for 0x00710490 (lives in nuspecial_unk.cpp): lets
+// Stand-in for 0x00710490 (lives in nu3d_includes.cpp): lets
 // NuQFntPrintCharW keep its x87 registers live across the call. The namespace
 // keeps the stack convention without a second NuQFntEncodeUnicodeChar symbol.
 namespace {
@@ -3733,39 +3731,6 @@ void NuLightSpeedBlur(i32 reuse_camera, f32 scale) {
 NUMTX *NuCameraGetViewMtx(void);
 
 extern NUMTX CameraMtx;
-
-// GLOBAL: LEGOBATMAN 0x029f3f94
-static NUMTL *g_unk029f3f94 = 0;
-// GLOBAL: LEGOBATMAN 0x029f3f98
-static NUMTL *g_unk029f3f98 = 0;
-void RenderPostViewportReset(void);
-
-// FUNCTION: LEGOBATMAN 0x0072f140
-void NuRndrInitGeneric(void) {
-  i32 saved_plane = (i32)numtl_renderplane;
-  numtl_renderplane = 22;
-  if (g_unk029f3f94 == NULL) {
-    NUMTL *material;
-    g_unk029f3f94 = FUN_00727b60(0, 1, numtl_renderplane);
-    material = g_unk029f3f94;
-    material->attribs.word =
-        (material->attribs.word & 0xff9fbff2u) | 0x00108002;
-    NuMtlUpdateInline(g_unk029f3f94);
-  }
-  if (g_unk029f3f98 == NULL) {
-    NUMTL *material;
-    g_unk029f3f98 = FUN_00727b60(0, 1, numtl_renderplane);
-    material = g_unk029f3f98;
-    material->attribs.word2 &= ~3u;
-    material->attribs.word =
-        (material->attribs.word & 0x806fbff2u) | 0x00608002;
-  }
-  if (saved_plane >= 24 || saved_plane < 0) {
-    Unk_006fceb0();
-  }
-  numtl_renderplane = saved_plane;
-  RenderPostViewportReset();
-}
 
 struct SCREENGRAB_TILE_PARAMS {
   i8 channels[4];

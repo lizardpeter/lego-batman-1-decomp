@@ -7,7 +7,7 @@
 #include <string.h>
 
 #include "../gameapi/sfx_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_007040c0_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 

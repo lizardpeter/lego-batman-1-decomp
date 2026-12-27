@@ -15,8 +15,7 @@
 
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/unk_006763d0_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"

@@ -13,7 +13,7 @@
 #include <string.h>
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "area_unk_api.h"
 #include "gamemenuall_api.h"
 #include "screen_unk_api.h"

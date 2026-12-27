@@ -26,7 +26,7 @@
 #include "../batman/unk_00431950_api.h"
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nu3d/nucamera_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -1317,7 +1317,6 @@ extern f32 ICONX;
 i32 g_unk00967724 = -1;
 i32 g_unk00967728 = -1;
 #include "../nu2api/nu3d/nuhspecial.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0064e720
 void FUN_0064e720(Obj64e720 *o, f32 a, f32 b) {

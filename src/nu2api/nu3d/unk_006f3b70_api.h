@@ -30,6 +30,7 @@ extern "C" {
 #endif
 struct nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
                                           i32 format, i32 usage);
+void FUN_006f04f0(struct NUGSCN_s *scene);
 void NuMtlCreatePS(struct numtl_s *mtl, i32 is_3d);
 void NuDisplayListAddMaterialState(void *state, u32 value);
 void NuCameraSet(struct nucamera_s *a);

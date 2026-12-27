@@ -8,8 +8,7 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "players_unk_api.h"
 #include "text_unk_vars.h"
 

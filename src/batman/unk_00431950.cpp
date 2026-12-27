@@ -47,7 +47,7 @@
 #include "../gameapi/unk_006410f0_api.h"
 #include "../gameapi/unk_00659930_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"

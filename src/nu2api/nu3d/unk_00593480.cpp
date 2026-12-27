@@ -11,7 +11,7 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../nucore/nutime_unk_api.h"
 #include "numtl.h"
-#include "numtl_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "unk_006fa8f0_api.h"
 #include <windows.h>
 
@@ -128,7 +128,6 @@ void NuFmvCriticalSection(i32 index, i32 lock) {
 
 // ---- NuFmvPlayV (0x593600) ----
 #include "../nucore/nuapi_unk.h"
-#include "nutexanm_gen_api.h"
 #include <stdarg.h>
 
 typedef i32 (*Unk5936Input)(void);

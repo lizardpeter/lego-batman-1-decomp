@@ -25,7 +25,7 @@
 #include "../gameapi/unk_00605640_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/gamelib/unk_0067e270_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec4_unk_api.h"

@@ -5,9 +5,8 @@
 #include "../numath/nuvec.h"
 #include "../nuportal_unk_vars.h"
 #include "nucamera_gen_vars.h"
-#include "nutexanm_gen_vars.h"
+#include "nu3d_includes_vars.h"
 #include "unk_006f3b70_vars.h"
-#include "unk_00734e80_vars.h"
 
 struct ANI3_JOINT;
 struct InstSurfSlot;

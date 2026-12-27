@@ -1,0 +1,131 @@
+#pragma once
+
+// Variables of nu3d_includes.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
+
+#include "../nucore/common.h"
+
+typedef struct Unk_029f3eec_s { // size 0xc
+  u8 pad_0[0x4];
+  void **f_4; // 0x4
+  i32 *f_8;   // 0x8
+} Unk_029f3eec_s;
+// GLOBAL: LEGOBATMAN 0x029f3eec
+extern Unk_029f3eec_s g_unk029f3eec;
+
+typedef struct Unk_029f2b30_s { // size 0x25c
+  i32 f_0;                      // 0x0
+  union {
+    i32 NuRndrFxClearFlags; // 0x4
+    i32 f_4;                // 0x4
+  };
+  i32 f_8;  // 0x8
+  i32 f_c;  // 0xc
+  f32 f_10; // 0x10
+  f32 f_14; // 0x14
+  f32 f_18; // 0x18
+  f32 f_1c; // 0x1c
+  f32 f_20; // 0x20
+  i32 f_24; // 0x24
+  i32 f_28; // 0x28
+  u8 pad_2c[0xc];
+  union {
+    i32 ShadowDirty; // 0x38
+    i32 f_38;        // 0x38
+  };
+  int f_3c; // 0x3c
+  f32 f_40; // 0x40
+  u8 pad_44[0x8];
+  i32 f_4c; // 0x4c
+  i32 f_50; // 0x50
+  i32 f_54; // 0x54
+  u8 pad_58[0x6c];
+  i32 f_c4; // 0xc4
+  u8 pad_c8[0x18];
+  i32 f_e0; // 0xe0
+  i32 f_e4; // 0xe4
+  u8 pad_e8[0x8c];
+  i32 f_174; // 0x174
+  i32 f_178; // 0x178
+  u8 pad_17c[0xbc];
+  i32 f_238; // 0x238
+  u8 pad_23c[0x18];
+  i32 f_254; // 0x254
+  i32 f_258; // 0x258
+} Unk_029f2b30_s;
+// GLOBAL: LEGOBATMAN 0x029f2b30
+extern Unk_029f2b30_s g_unk029f2b30;
+
+// Variables of nu3d_includes.cpp that other files use or that are one object. Names
+// of the form f_<offset> are made up.
+
+typedef struct Unk_029e6960_s { // size 0x71c0
+  u8 pad_0[0x71c0];
+} Unk_029e6960_s;
+// GLOBAL: LEGOBATMAN 0x029e6960
+extern Unk_029e6960_s g_unk029e6960;
+
+typedef struct Unk_00b109a8_s { // size 0x18
+  u16 SceneVideoResourcesPC;    // 0x0
+  u8 pad_2[0x2];
+  void **f_4; // 0x4
+  u16 f_8;    // 0x8
+  u8 pad_a[0x2];
+  void **f_c; // 0xc
+  u8 pad_10[0x4];
+  i32 *f_14; // 0x14
+} Unk_00b109a8_s;
+// GLOBAL: LEGOBATMAN 0x00b109a8
+extern Unk_00b109a8_s g_unk00b109a8;
+
+// GLOBAL: LEGOBATMAN 0x009a1e70
+extern i32 g_unk009a1e70;
+
+// Variables of nu3d_includes.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
+
+// GLOBAL: LEGOBATMAN 0x029edb20
+extern i32 NuQFntModeStack[16];
+
+// GLOBAL: LEGOBATMAN 0x029f3f38
+extern u32 NuQFntMode;
+
+// GLOBAL: LEGOBATMAN 0x029f3f40
+extern i32 NuQFntModeStackIndex;
+
+struct DynLight738df0;
+typedef struct Unk_029e6380_s { // size 0x88
+  union {
+    DynLight738df0 *nuspecial_shadow_manager; // 0x0
+    void *nuspecial_shadow_manager_2;         // 0x0
+  };
+  union {
+    void *f_4[33]; // 0x4
+    struct {
+      u8 pad1_4[0x80];
+      i32 f_84; // 0x84
+    };
+  };
+} Unk_029e6380_s;
+// GLOBAL: LEGOBATMAN 0x029e6380
+extern Unk_029e6380_s g_unk029e6380;
+
+struct DynItem732a40;
+struct Unk6eaf10;
+typedef struct Unk_029f44d0_s { // size 0x44
+  union {
+    u8 f_0[68]; // 0x0
+    struct {
+      u8 pad1_0[0x8];
+      Unk6eaf10 *f_8; // 0x8
+      u8 pad1_c[0x4];
+      DynItem732a40 *f_10; // 0x10
+      DynItem732a40 *f_14; // 0x14
+    };
+  };
+} Unk_029f44d0_s;
+// GLOBAL: LEGOBATMAN 0x029f44d0
+extern Unk_029f44d0_s g_unk029f44d0;
+
+// GLOBAL: LEGOBATMAN 0x009696a0
+extern u32 g_unk009696a0[4];

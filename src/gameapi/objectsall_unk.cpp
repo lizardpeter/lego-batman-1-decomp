@@ -7,7 +7,7 @@
 
 #include "../nu2api/nu3d/nuhspecial.h"
 
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "characters_unk_api.h"
 
 struct LevelObjectDef0060ea60 {

@@ -413,7 +413,7 @@ NuDeferredFilter::~NuDeferredFilter() {}
 inline NuCopyFilter::NuCopyFilter() {}
 
 // Keeps the header-inline destructor below alive: the filter is built in
-// unk_00734e80.cpp, but the exe has the destructor here.
+// nu3d_includes.cpp, but the exe has the destructor here.
 NuPostFilterGen *Unk_InlineUser_007294f0() { return new NuCopyFilter; }
 
 // SYNTHETIC: LEGOBATMAN 0x007294f0 NuCopyFilter::`scalar deleting destructor'

@@ -3,7 +3,7 @@
 // state in one struct (ref/saga/src/nu2api/nucore/nuapi.h), so model it so.
 
 #include "../nu3d/nu3d_types.h"
-#include "../nu3d/unk_00734e80_vars.h"
+#include "../nu3d/nu3d_includes_vars.h"
 #include "nuapi_unk.h"
 #include "nustring.h"
 #include <stdarg.h>
@@ -12,7 +12,7 @@
 
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
-#include "../nu3d/nuspecial_unk_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "../nu3d/unk_007040c0_api.h"
 #include "nupad_gen_api.h"
 
@@ -103,7 +103,6 @@ void NuFrameSetMinDelay(int delay) { nuapi_min_delay = delay; }
 
 // --- PrintStartupString: one line of the startup log on screen ------------
 struct vufnt_s;
-#include "../nu3d/unk_00734e80_api.h"
 struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x029f3f30
 extern vufnt_s *system_qfont;

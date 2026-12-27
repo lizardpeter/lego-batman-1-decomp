@@ -19,7 +19,7 @@
 #include "../../lib/libvorbis/lib/lsp_api.h"
 #include "../gamelib/crc_unk_api.h"
 #include "../nu3d/numtl.h"
-#include "../nu3d/numtl_unk_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../nu3d/pc/nutex_pc_api.h"
 #include "../nucore/numem_unk_api.h"

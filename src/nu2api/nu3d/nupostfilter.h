@@ -75,7 +75,7 @@ struct NuBloomParameters { // only the fields used
 };
 
 struct NU_POST_DOF_PARAMETERS {
-  u32 unk0;
+  i32 enabled;       // 0x00
   f32 strength;      // 0x04
   f32 near_distance; // 0x08
   f32 far_distance;  // 0x0c

@@ -28,9 +28,8 @@
 #include "../../numath/nuvec4_unk_api.h"
 #include "../../numath/nuvec_unk_api.h"
 #include "../../nuwin32/d3dCalls_unk_api.h"
-#include "../numtl_unk_api.h"
+#include "../nu3d_includes_api.h"
 #include "../nupostfilter.h"
-#include "../nuspecial_unk_api.h"
 #include "../nutex.h"
 #include "../unk_00528e10_api.h"
 #include "../unk_0069c950_api.h"
@@ -1248,7 +1247,7 @@ static void SetDepthMode(i32 mode) {
   }
 }
 
-// Keeps SetDepthMode alive and static until its callers (numtl_unk.cpp,
+// Keeps SetDepthMode alive and static until its callers (nu3d_includes.cpp,
 // nurndrstat_android_unk.cpp) are in this file.
 void Unk_InlineUser_006e5b20(u32 attribs) { SetDepthMode((attribs >> 14) & 3); }
 

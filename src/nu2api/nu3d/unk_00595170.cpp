@@ -8,8 +8,7 @@
 
 #include "../nucore/nuheap_unk_api.h"
 #include "nucamera_gen_api.h"
-#include "nuspecial_unk_api.h"
-#include "nutexanm_gen_api.h"
+#include "nu3d_includes_api.h"
 #include "unk_006f3b70_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

@@ -703,7 +703,7 @@ NuDisplayListRecalculateMaterialStartsPC(struct nudisplay_list_s *scene) {
   }
 }
 
-// An empty function (0x006fceb0 is a lone `ret`), see nutexanm_gen.cpp.
+// An empty function (0x006fceb0 is a lone `ret`), see nu3d_includes.cpp.
 static void NuErrorUnk006fceb0(...) {}
 
 // Keeps the calls to the empty hook alive.

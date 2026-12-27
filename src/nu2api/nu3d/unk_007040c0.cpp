@@ -26,16 +26,15 @@
 #include "nucamera_gen_vars.h"
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
-#include "numtl_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "nupostfilter_inl.h"
 #include "nutex.h"
-#include "nutexanm_gen_vars.h"
+#include "nu3d_includes_vars.h"
 #include "pc/nutex_pc_api.h"
 #include "pc/nutex_pc_vars.h"
 #include "unk_006f3b70_api.h"
 #include "unk_006f3b70_vars.h"
 #include "unk_007040c0_vars.h"
-#include "unk_00734e80_vars.h"
 
 extern "C" f32 NuFsqrt(f32 f);
 

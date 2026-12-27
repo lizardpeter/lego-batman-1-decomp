@@ -22,7 +22,7 @@
 
 #include "../../batman/pc/nusound_api.h"
 #include "../nu3d/nuanim_gen_api.h"
-#include "../nu3d/nuspecial_unk_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 
@@ -824,7 +824,6 @@ void NuMusic::SetClassVolume(u32 class_mask, f32 volume) {
 }
 
 typedef struct vufnt_s VUFNT;
-#include "../nu3d/unk_00734e80_api.h"
 
 extern "C" {
 // GLOBAL: LEGOBATMAN 0x0094eb94

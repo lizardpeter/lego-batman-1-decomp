@@ -29,10 +29,8 @@
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
@@ -564,7 +562,6 @@ void CS_nextcutscene_inplayablelevel(NUFPAR *parser) {
 }
 
 #include "../batman/leveldata_unk.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
 
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca8b4

@@ -14,7 +14,7 @@
 
 #include "../batman/unk_004395a0_api.h"
 #include "../batman/unk_005be5b0_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"

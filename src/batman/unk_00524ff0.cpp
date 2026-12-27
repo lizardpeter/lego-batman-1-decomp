@@ -104,7 +104,7 @@ void FUN_006f4c90(int a, int b);
 void NuTexResetState(void);
 void FUN_0072dc80(i32 a, i32 b);
 void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numusic/numusic_unk_api.h"
 #include "../nu2api/nustreamprocess/nustreamprocess.h"
 void NuSound3Update();

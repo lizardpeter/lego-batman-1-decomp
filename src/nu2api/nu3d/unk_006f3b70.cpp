@@ -13,7 +13,7 @@
 #include "../numath/nufloat.h"
 #include "nu3d_types.h"
 #include "nucamera_gen_vars.h"
-#include "numtl_unk_vars.h"
+#include "nu3d_includes_vars.h"
 #include "nurndrstat.h"
 #include "nurndrstat_android_unk_vars.h"
 #include "nutex.h"
@@ -36,16 +36,14 @@
 #include "nucamera_gen_api.h"
 #include "numainfilter_gen_unk_api.h"
 #include "numtl.h"
-#include "numtl_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "nurndrstat_android_unk_api.h"
-#include "nutexanm_gen_api.h"
 #include "pc/NuMovieGrab_PC_api.h"
 #include "pc/nutex_pc_api.h"
 #include "pc/nutex_pc_vars.h"
 #include "unk_00528e10_api.h"
 #include "unk_006f3b70_vars.h"
 #include "unk_007040c0_api.h"
-#include "unk_00734e80_api.h"
 #include <d3dx9math.h>
 
 // Stand-in for 0x006e40d0 (lives in nucore/pc/nufile_pc.cpp): the empty error
@@ -69,7 +67,6 @@ static inline nueffecttex_s *NuEffectTexAlloc() {
 #include "nugscn_unk.h"
 #include "nupostfilter_inl.h"
 #include "pc/effectsurface.h"
-#include "unk_00734e80_vars.h"
 #include "../../batman/move_unk_api.h"
 // GLOBAL: LEGOBATMAN 0x029f1ab0
 g_movieGrabThreads_vars g_movieGrabThreads;
@@ -93,6 +90,9 @@ struct Unk006f0bb0Obj {
   u32 count;
   Unk006f0bb0Item **items;
 };
+
+// FUNCTION: LEGOBATMAN 0x006f04f0
+void FUN_006f04f0(NUGSCN_s *scene) { NuGScnRndr(scene); }
 
 // FUNCTION: LEGOBATMAN 0x006f0bb0
 i32 NuInitItemLinks(Unk006f0bb0Obj *obj, u32 *, u32, char *) {
@@ -1745,8 +1745,6 @@ f32 g_unk029e3d40[16];
 f32 g_unk029e3d80[16];
 // GLOBAL: LEGOBATMAN 0x029e6408
 i32 g_unk029e6408;
-// GLOBAL: LEGOBATMAN 0x029e6510
-i32 g_unk029e6510;
 // GLOBAL: LEGOBATMAN 0x029e6514
 int nuspecial_nshadowlights;
 // GLOBAL: LEGOBATMAN 0x029edb70
@@ -1772,18 +1770,12 @@ NUMTX VisibilityPrimaryWorldMatrix;
 int nuspecial_shadowLightClipOverrides[4];
 // GLOBAL: LEGOBATMAN 0x029ee860
 i32 NuRndrStopUpdate;
-// GLOBAL: LEGOBATMAN 0x029ee864
-NUMTL *g_unk029ee864;
 // GLOBAL: LEGOBATMAN 0x029ee870
 i32 *g_unk029ee870;
 // GLOBAL: LEGOBATMAN 0x029f1880
 u32 g_unk029f1880;
-// GLOBAL: LEGOBATMAN 0x029f1884
-NUNATIVETEX **g_unk029f1884;
 // GLOBAL: LEGOBATMAN 0x029f188c
 NUVEC NuRndrDebRangeInv;
-// GLOBAL: LEGOBATMAN 0x029f189c
-i32 g_unk029f189c;
 u32 NuPostEffectInitialisedFlags;
 // GLOBAL: LEGOBATMAN 0x029f1964
 int nuspecial_shadowLightHaveClipOverrides;
@@ -3855,7 +3847,6 @@ u32 g_unk029df984;                 // GLOBAL: LEGOBATMAN 0x029df988
 i32 g_unk029df988;                 // GLOBAL: LEGOBATMAN 0x029e3a90
 i32 NuQFntCSModeStack[16];         // GLOBAL: LEGOBATMAN 0x029e3ad4
 i32 g_unk029e3ad4;                 // GLOBAL: LEGOBATMAN 0x029e3ad8
-NUPORTAL_FRUSTUM **NuPortalFrusta; // GLOBAL: LEGOBATMAN 0x029e3c24
 i16 NuPortalRoomsVisited[16];      // GLOBAL: LEGOBATMAN 0x029e3c58
 u32 *g_unk029e3c58;                // GLOBAL: LEGOBATMAN 0x029e3c5c
 NUMTL *g_unk029e3c5c;              // GLOBAL: LEGOBATMAN 0x029e3c64

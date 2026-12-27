@@ -4,7 +4,7 @@
 
 #include "nupad_gen_api.h"
 
-#include "../nu3d/unk_00734e80_vars.h"
+#include "../nu3d/nu3d_includes_vars.h"
 #include "../nufile/nufpar.h"
 #include "../nufile/nupsfile.h"
 #include "../numath/nufloat.h"
@@ -24,7 +24,7 @@
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "../nu3d/numoviegrab_gen_api.h"
-#include "../nu3d/nutexanm_gen_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
 #include "../nufile/pc/nufile_ps_unk_api.h"
 #include "../nulgt_unk_api.h"

@@ -29,7 +29,7 @@
 #include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 #include "nuwin32_unk_api.h"
 #include "pc/nusound_api.h"
@@ -230,7 +230,6 @@ struct Menu004aee90 {
   u16 pad2;
   u32 pad4[(0xe0 - 4) / 4];
 };
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/numath/numtx.h"
 struct NuCam004aee90 {
   numtx_s mtx;

@@ -26,7 +26,7 @@
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -1868,7 +1868,6 @@ struct Unk004e0d90Player {
   u8 flags_1fc;
 };
 #include "../gameapi/gamepads_unk.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
 struct Unk004e0d90Level {
   char pad0[0x64];
   u32 flags; // 0x64

@@ -10,7 +10,7 @@
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
 #include "../gameapi/unk_005dfcf0_api.h"
 #include "../gameapi/unk_005e20c0_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"

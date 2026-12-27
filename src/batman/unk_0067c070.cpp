@@ -5,7 +5,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0067c070
 static f32 NuSinApprox(i32 angle);

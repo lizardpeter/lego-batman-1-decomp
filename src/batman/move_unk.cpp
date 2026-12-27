@@ -82,7 +82,7 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_007040c0_api.h"
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/numaths_unk_api.h"

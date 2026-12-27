@@ -19,10 +19,9 @@
 #include "../numath/nutrig_gen_api.h"
 #include "nuanim_gen_api.h"
 #include "nurndrstat_android_unk_api.h"
-#include "nuspecial_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "pc/effectsurface.h"
 #include "pc/nutex_pc_api.h"
-#include "unk_00734e80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00528e10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

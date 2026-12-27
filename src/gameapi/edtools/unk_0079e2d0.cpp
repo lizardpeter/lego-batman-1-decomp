@@ -17,7 +17,7 @@
 #include "../../nu2api/nu3d/nuhspecial.h"
 
 #include "../../batman/job_occlusion_api.h"
-#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nu3d/nu3d_includes_api.h"
 #include "../../nu2api/nu3d/unk_00528e10_api.h"
 #include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
