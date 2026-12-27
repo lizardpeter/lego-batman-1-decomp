@@ -7,7 +7,7 @@
 #include "../gameapi/gizflow_unk_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
@@ -31,7 +31,7 @@
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/hubareainfo_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/supercounter_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
@@ -48,7 +48,6 @@
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "gameobjects_unk_api.h"
@@ -470,8 +469,7 @@ void GizAction_TurnOnFlowBox(List00482180 *list, void *b, char **args,
 void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count);
 void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
                                   i32 count);
-i32 GizAction_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2,
-                              char **params, i32 count);
+void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params, i32 count);
 void GizAction_SetAIMessage(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
                             int count);
 void GizActions_ChangeObstTriggerType(void **flow, void *box, char **params,

@@ -34,7 +34,7 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/ripples_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005caa40_api.h"

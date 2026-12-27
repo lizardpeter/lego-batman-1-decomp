@@ -19,7 +19,7 @@
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"

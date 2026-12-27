@@ -3,7 +3,7 @@
 #include "game_deb_unk_api.h"
 
 #include "../gameapi/gameapi_types.h"
-#include "../gameapi/parts_unk_vars.h"
+#include "../gameapi/gameliball_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -19,7 +19,7 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x009e818c

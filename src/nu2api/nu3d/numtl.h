@@ -5,7 +5,7 @@
 struct nudisplaylist_s;
 
 // Bit names from saga-pc nu2api/nu3d/numtl.h and the local views in
-// game_deb_unk.cpp and sfx_unk.cpp. Names for unknown fields are guesses.
+// game_deb_unk.cpp and gameliball.cpp. Names for unknown fields are guesses.
 typedef struct numtlattrib_s {
   union {
     struct {

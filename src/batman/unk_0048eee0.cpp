@@ -22,7 +22,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "pc/nusound_vars.h"
 #include "players_unk_api.h"
 #include "unk_0048eee0_vars.h"

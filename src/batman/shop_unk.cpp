@@ -514,7 +514,7 @@ static void Unk004e68c0() {
 
 void NuMtxScaleVU0(numtx_s *matrix, nuvec_s *scale);
 
-#include "../nu2api/gamelib/crc_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../nu2api/numath/nuvec.h"
 
 struct CHARACTERDATA_s;

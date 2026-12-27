@@ -3,7 +3,7 @@
 #include "creaturecrate_unk_api.h"
 
 #include "../gameapi/gameapi_types.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -24,7 +24,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/specialmove_unk_api.h"
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"

@@ -13,7 +13,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "terrain_unk_api.h"

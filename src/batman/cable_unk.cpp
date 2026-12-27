@@ -2,7 +2,7 @@
 
 #include "cable_unk_api.h"
 
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../gameapi/terrsurface.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -16,13 +16,12 @@
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gamepads_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "unk_004395a0_api.h"

@@ -7,7 +7,7 @@
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/numath/nuvec.h"
 #include "cheat_types.h"
-#include "parts_unk_vars.h"
+#include "gameliball_vars.h"
 #include "unk_005cf5c0_vars.h"
 
 struct ChainNodeB;

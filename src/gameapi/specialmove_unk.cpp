@@ -25,7 +25,7 @@
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "characters_unk_api.h"
 #include "gamelib/terrain_api.h"

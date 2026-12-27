@@ -19,7 +19,7 @@
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "unk_00584780_api.h"
 #include "unk_00584780_vars.h"
 #include "unk_005cf5c0_api.h"

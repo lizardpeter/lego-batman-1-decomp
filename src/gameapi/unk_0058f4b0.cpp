@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/numem.h"
 #include "gameapi_types.h"
 #include "rtlhelper.h"
-#include "sfx_unk_vars.h"
+#include "gameliball_vars.h"
 #include "unk_0058b6d0_api.h"
 #include <stddef.h>
 

@@ -68,7 +68,7 @@
 #include "../nu2api/nulgt_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "cable_unk_api.h"
@@ -8908,7 +8908,7 @@ struct TechnoTgtView_s {
 i32 NuStrNCpy(char *dst, const char *src, i32 n);
 
 // FUNCTION: LEGOBATMAN 0x00473810
-i32 GizAction_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2,
+i32 Action_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2,
                               char **params, i32 count) {
   void *old_controlled;
   i32 old_complete;

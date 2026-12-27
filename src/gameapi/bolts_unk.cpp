@@ -12,7 +12,7 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "bolt_unk.h"
 #include "characters_unk_vars.h"
-#include "sfx_unk.h"
+#include "gameliball.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -36,13 +36,12 @@
 #include "../nu2api/numath/numaths_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
-#include "sfx_unk_api.h"
-#include "sfx_unk_vars.h"
+#include "gameliball_vars.h"
 #include "terrain_unk_api.h"
 #include "terrsurface.h"
 #include "unk_00584780_api.h"

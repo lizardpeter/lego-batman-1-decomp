@@ -15,7 +15,7 @@
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
@@ -23,7 +23,6 @@
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004ff120

@@ -13,7 +13,7 @@
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "unk_004395a0_api.h"

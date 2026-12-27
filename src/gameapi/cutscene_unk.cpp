@@ -36,7 +36,7 @@
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "apiobject_unk_api.h"

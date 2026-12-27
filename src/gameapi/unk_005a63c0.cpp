@@ -7,7 +7,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005a63c0
 static f32 NuFabs(f32 f);

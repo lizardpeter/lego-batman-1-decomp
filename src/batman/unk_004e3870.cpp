@@ -16,7 +16,7 @@
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_006573a0_api.h"
 #include "../gameapi/unk_00674d10_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "move_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004e3870

@@ -12,7 +12,7 @@
 
 #include "../nu2api/nu3d/nuanim_gen_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "../nu2api/nuportal_unk_api.h"
 #include "gamepads_unk_api.h"
 

@@ -8962,33 +8962,6 @@ extern "C" void NuDisplayListCreate(NUDISPLAY_LIST_VIEW *scene, u32 *buffer,
                                     i32 unused5, i32 unused6, i32 sort_count,
                                     i32 unused8, i32 unused9);
 
-// 16-byte display-list item.
-struct DynItem732a40 {
-  u8 type;
-  u8 id;
-  u8 *next; // 0x04
-  u32 pad8[2];
-};
-// Display-list special material, saga NUDISPLAYLISTSPECIAL.
-struct DynList732a40 {
-  void *scene;     // 0x00
-  i32 material_id; // 0x04
-  u32 pad8;
-  DynItem732a40 *mtl_item; // 0x0c
-  u32 pad10[2];
-  DynItem732a40 *dynamic_geometry; // 0x18
-};
-
-struct Unk6eaf10;
-
-// GLOBAL: LEGOBATMAN 0x009a7264
-// same variable as the static in nulgt_unk.cpp; probably one file in the
-// original
-static i32 g_unk009a7264 = 8;
-// GLOBAL: LEGOBATMAN 0x009a7268
-static i32 g_unk009a7268 = 6;
-// GLOBAL: LEGOBATMAN 0x009a7830
-char *g_unk009a7830 = "Dynamic Material Display Scene";
 // GLOBAL: LEGOBATMAN 0x029f44b4
 u32 g_unk029f44b4;
 struct Unk71fe90Obj;
@@ -9006,66 +8979,6 @@ u32 g_unk029f44c8;
 u8 *g_unk029f44cc;
 // GLOBAL: LEGOBATMAN 0x029f44d0
 Unk_029f44d0_s g_unk029f44d0;
-// from saga-pc nu2api/nu3d_includes.cpp (NuDisplayListCreateDynMtlList)
-// FUNCTION: LEGOBATMAN 0x00732a40
-void FUN_00732a40(int buffer_ptr, int end) {
-  u32 *buffer = (u32 *)buffer_ptr;
-  i32 i;
-  NuDisplayListCreate((NUDISPLAY_LIST_VIEW *)g_unk029f441c.f_0, buffer, end,
-                      g_unk009a7264 * 128, 128, 0, 0, 128, 0, 0);
-  i32 geometry = g_unk009a7268;
-  i32 block = g_unk009a7264;
-  g_unk029f441c.f_60 = 0;
-  *(char **)g_unk029f441c.f_0 = g_unk009a7830;
-  for (i = 0; i < 128; i += 4) {
-    g_unk029f441c.f_54[i]->mtl_item = g_unk029f441c.f_8 + i * block;
-    g_unk029f441c.f_54[i]->dynamic_geometry = g_unk029f441c.f_8 + i * block + geometry;
-    g_unk029f441c.f_54[i]->scene = g_unk029f441c.f_0;
-    g_unk029f441c.f_54[i]->material_id = i;
-    g_unk029f441c.f_54[i + 1]->mtl_item = g_unk029f441c.f_8 + (i + 1) * block;
-    g_unk029f441c.f_54[i + 1]->dynamic_geometry =
-        g_unk029f441c.f_8 + (i + 1) * block + geometry;
-    g_unk029f441c.f_54[i + 1]->scene = g_unk029f441c.f_0;
-    g_unk029f441c.f_54[i + 1]->material_id = i + 1;
-    g_unk029f441c.f_54[i + 2]->mtl_item = g_unk029f441c.f_8 + (i + 2) * block;
-    g_unk029f441c.f_54[i + 2]->dynamic_geometry =
-        g_unk029f441c.f_8 + (i + 2) * block + geometry;
-    g_unk029f441c.f_54[i + 2]->scene = g_unk029f441c.f_0;
-    g_unk029f441c.f_54[i + 2]->material_id = i + 2;
-    g_unk029f441c.f_54[i + 3]->mtl_item = g_unk029f441c.f_8 + (i + 3) * block;
-    g_unk029f441c.f_54[i + 3]->dynamic_geometry =
-        g_unk029f441c.f_8 + (i + 3) * block + geometry;
-    g_unk029f441c.f_54[i + 3]->scene = g_unk029f441c.f_0;
-    g_unk029f441c.f_54[i + 3]->material_id = i + 3;
-  }
-  *buffer = (*buffer + 15) & ~15u;
-  g_unk029f44ac = 0;
-  g_unk029f44b0 = (NUMTL **)*buffer;
-  *buffer += 0x200;
-  g_unk029f44b4 = 0;
-  (*(u32 *)&g_unk029f44b8) = *buffer;
-  *buffer += 0x200;
-  g_unk029f44bc = (u8 *)*buffer;
-  *buffer += 0x80;
-  g_unk029f44cc = (u8 *)*buffer;
-  *buffer += 0x80;
-  memset(g_unk029f44bc, 0, 0x80);
-  memset(g_unk029f44cc, 0, 0x80);
-  g_unk029f44c4 = (*buffer + 15) & ~15u;
-  *buffer = ((*buffer + 15) & ~15u) + 0x4000;
-  g_unk029f44c8 = *buffer;
-  DynItem732a40 *first = g_unk029f44d0.f_10;
-  first->type = 0x8d;
-  first->next = 0;
-  first->id = 1;
-  g_unk029f44d0.f_14 = g_unk029f44d0.f_10;
-  g_unk029f44d0.f_8 = (Unk6eaf10 *)((*buffer + 3) & ~3u);
-  *buffer = ((*buffer + 3) & ~3u) + 0x24;
-  NuDisplayListResetStateCache(g_unk029f44d0.f_8);
-  (*(u32 *)&g_unk029f441c.f_74) |= 0x10;
-  g_unk029f44d0.f_14 = g_unk029f44d0.f_10;
-}
-
 struct Mtl732d50 {
   u8 pad0[0x10];
   u8 type; // 0x10

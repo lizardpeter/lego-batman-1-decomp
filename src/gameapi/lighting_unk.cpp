@@ -15,7 +15,7 @@
 #include "cutscene/gcutscn_vars.h"
 #include "gameapi_types.h"
 #include "lighting_unk_vars.h"
-#include "sfx_unk_vars.h"
+#include "gameliball_vars.h"
 #include "timer_unk.h"
 #include <stdio.h>
 #include <string.h>
@@ -31,15 +31,13 @@
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec4_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
-#include "parts_unk_api.h"
 #include "playeritems_unk_api.h"
-#include "sfx_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
 #include "unk_00584780_vars.h"
@@ -2401,3 +2399,58 @@ char *Unk_InlineUser_00644ab0(GameObject_s *obj, char *w, char *p) {
   char *b = FUN_00644ab0(obj, w, p);
   return a ? a : b;
 }
+
+struct BurnParams00439fd0 {
+  i32 enabled;
+  i32 w1, w2, w3, w4;
+  f32 intensity;
+  i32 w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
+};
+struct CutStop00439fd0 {
+  char pad0[0x50];
+  u32 flags;
+};
+struct ShadowEd00439fd0 {
+  char pad0[0x28];
+  f32 c0, c1, c2;
+};
+struct SplashWorldView00439fd0 {
+  char pad0[0x2aec];
+  void *burnset; // 0x2aec
+  char pad2af0[0x5284 - 0x2af0];
+  ShadowEd00439fd0 *shadow_editor; // 0x5284
+};
+struct CutStopInfo_unk;
+extern CutStopInfo_unk *g_unk00acb71c;
+extern f32 FRAMETIME;
+extern "C" void NuRndrSetShadowCoefficient(i32 index, f32 value);
+void UpdateShadowFlag(void);
+
+// FUNCTION: LEGOBATMAN 0x00439fd0
+void FUN_00439fd0(void *view) {
+  BurnParams00439fd0 parameters;
+  nuvec_s average;
+  parameters.enabled = 0;
+  memset(&parameters.w1, 0, 0x50);
+  if ((((CutStop00439fd0 *)g_unk00acb71c) == NULL ||
+       (((CutStop00439fd0 *)g_unk00acb71c)->flags & 0x80) == 0) &&
+      ((SplashWorldView00439fd0 *)WORLD)->burnset != NULL) {
+    edrtlCalculateBurnoutEx((BURN_SET *)(((SplashWorldView00439fd0 *)WORLD)->burnset),
+                            (BURN_PARAMETERS *)&parameters,
+                            &g_unk029f3d50, FRAMETIME);
+  }
+  if (parameters.intensity > 0.0f) {
+    Unk_SetPostBlock(view, (Unk714980Block *)&parameters);
+  }
+  if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
+      ((u8 *)PCShadowCurrentLight)[4] != 0) {
+    NuRndrSetShadowCoefficient(0,
+                               ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c0);
+    NuRndrSetShadowCoefficient(1,
+                               ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c1);
+    NuRndrSetShadowCoefficient(2,
+                               ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c2);
+    UpdateShadowFlag();
+  }
+}
+

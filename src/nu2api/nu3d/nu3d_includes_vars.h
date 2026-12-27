@@ -129,3 +129,31 @@ extern Unk_029f44d0_s g_unk029f44d0;
 
 // GLOBAL: LEGOBATMAN 0x009696a0
 extern u32 g_unk009696a0[4];
+
+// 16-byte display-list item.
+struct DynItem732a40 {
+  u8 type;
+  u8 id;
+  u8 *next; // 0x04
+  u32 pad8[2];
+};
+// Display-list special material, saga NUDISPLAYLISTSPECIAL.
+struct DynList732a40 {
+  void *scene;     // 0x00
+  i32 material_id; // 0x04
+  u32 pad8;
+  DynItem732a40 *mtl_item; // 0x0c
+  u32 pad10[2];
+  DynItem732a40 *dynamic_geometry; // 0x18
+};
+
+// GLOBAL: LEGOBATMAN 0x029f44b4
+extern u32 g_unk029f44b4;
+// GLOBAL: LEGOBATMAN 0x029f44bc
+extern u8 *g_unk029f44bc;
+// GLOBAL: LEGOBATMAN 0x029f44c4
+extern u32 g_unk029f44c4;
+// GLOBAL: LEGOBATMAN 0x029f44c8
+extern u32 g_unk029f44c8;
+// GLOBAL: LEGOBATMAN 0x029f44cc
+extern u8 *g_unk029f44cc;

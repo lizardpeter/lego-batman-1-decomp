@@ -11,7 +11,7 @@
 
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "aiconditions_unk_api.h"
 

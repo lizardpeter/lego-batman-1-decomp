@@ -12,7 +12,7 @@
 #include "apiobject_unk_vars.h"
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
-#include "sfx_unk.h"
+#include "gameliball.h"
 
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
@@ -21,7 +21,7 @@
 #include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamepads_unk_api.h"

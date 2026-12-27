@@ -5,7 +5,7 @@
 
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/nustring.h"
-#include "../../nu2api/numusic/sfx_unk_vars.h"
+#include "../gameliball_vars.h"
 #include "../gameapi_types.h"
 
 #include "../../nu2api/nu3d/nu3d_includes_api.h"
@@ -44,7 +44,6 @@ extern "C" void SetUnk00a28d08(void *value) { unk_00a28d08 = value; }
 
 #include "../../nu2api/numath/numtx_api.h"
 #include "../../nu2api/numath/nuvec.h"
-#include "../parts_unk_vars.h"
 
 // TCS layout, from saga-pc gameapi/edptl.h
 typedef struct PC_EDGRAINDIVIDUAL { // size 0x20

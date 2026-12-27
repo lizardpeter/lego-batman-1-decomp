@@ -42,7 +42,7 @@
 #include "../nu2api/numath/numaths_unk_api.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
 #include "bolts_unk_api.h"

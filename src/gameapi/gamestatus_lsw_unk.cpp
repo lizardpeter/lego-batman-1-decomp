@@ -16,7 +16,7 @@
 #include "gamemsg_unk.h"
 #include "gamestatus_lsw_unk_vars.h"
 #include "screen_unk_vars.h"
-#include "sfx_unk.h"
+#include "gameliball.h"
 #include <stddef.h>
 #include <stdio.h>
 

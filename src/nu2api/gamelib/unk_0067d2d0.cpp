@@ -9,7 +9,7 @@
 #include "../numath/nutrig_unk.h"
 #include "../numusic/debris_types.h"
 
-#include "../../gameapi/sfx_unk_api.h"
+#include "../../gameapi/gameliball_api.h"
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../numath/nutrig_gen_api.h"
 #include "../nuportal_unk_api.h"

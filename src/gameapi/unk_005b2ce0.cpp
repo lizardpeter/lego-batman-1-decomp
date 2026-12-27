@@ -24,7 +24,7 @@
 #include "edtools/edfile_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00603a30_api.h"
 #include "unk_0065d8a0_api.h"

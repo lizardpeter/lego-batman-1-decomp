@@ -6,7 +6,7 @@
 #include "../gameapi/gamestatus_lsw_unk_types.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
 #include "../gameapi/screen_unk_vars.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"

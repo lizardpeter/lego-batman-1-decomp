@@ -30,7 +30,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "lighting_unk_api.h"
 #include "playeritems_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_00629750_api.h"

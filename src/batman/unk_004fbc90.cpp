@@ -17,7 +17,7 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/utilities_unk_api.h"

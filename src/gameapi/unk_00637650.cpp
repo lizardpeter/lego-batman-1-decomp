@@ -24,7 +24,7 @@
 #include "apiobject_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0063feb0_api.h"

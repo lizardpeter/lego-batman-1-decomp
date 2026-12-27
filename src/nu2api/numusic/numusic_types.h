@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../gameapi/parts_unk_vars.h"
+#include "../../gameapi/gameliball_vars.h"
 #include "../nucore/common.h"
 #include "../numath/nuvec.h"
 

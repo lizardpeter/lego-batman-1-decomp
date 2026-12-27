@@ -4,7 +4,7 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../gameapi/terrsurface.h"
 #include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"

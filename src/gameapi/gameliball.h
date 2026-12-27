@@ -1,8 +1,8 @@
 #pragma once
-// CRC-32 over a table built once; defined in crc_unk.cpp, after
+// CRC-32 over a table built once; defined in gameliball.cpp, after
 // ref/saga/src/gamelib/crc/crc.h.
 
-#include "../nucore/common.h"
+#include "../nu2api/nucore/common.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,3 +27,13 @@ u32 CRC_ProcessStringNIgnoreCase(const char *str, u32 size);
 #ifdef __cplusplus
 }
 #endif
+
+// Audio prototypes; the C ones follow ref/saga/src/legoapi/audio/sfx.h.
+
+#include "../nu2api/numath/nuvec.h"
+#include "../nu2api/numusic/sfx_id.h"
+
+#include "gamepads_unk_api.h"
+
+void PlaySfx(char *name, nuvec_s *pos);
+void PlaySfxAndSetVolume(char *name, nuvec_s *pos, f32 volume);

@@ -18,7 +18,7 @@
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec_unk_api.h"
-#include "../numusic/sfx_unk_api.h"
+#include "../../gameapi/gameliball_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00a95dc0
 NuMusic music_man;

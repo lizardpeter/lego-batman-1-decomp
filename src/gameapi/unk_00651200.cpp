@@ -10,7 +10,7 @@
 #include "../nu2api/numusic/numusic_unk.h"
 #include "gameapi_types.h"
 #include "screen_unk_vars.h"
-#include "sfx_unk.h"
+#include "gameliball.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_unk_api.h"
