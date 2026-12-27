@@ -9,6 +9,7 @@
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/sfx_unk.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -906,7 +907,6 @@ struct Unk48d2c0Add {
   u32 padd4;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 f32 g_unk0093e53c = 0.1f;
 f32 g_unk0093e55c;
 extern f32 AreaPickupGravity;
@@ -919,7 +919,7 @@ int Unk_004fdf00(numtx_s *mtx);
 void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(Unk48d2c0Add *)&Default_ADDPART);
+  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
   p.f14 = g_unk0093e53c * 4.0;
   p.f18 = 4.0 * g_unk0093e55c;
   p.matrix = a;
@@ -975,7 +975,7 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
   if (a == 0) {
     return;
   }
-  p = (*(Unk48d2c0Add *)&Default_ADDPART);
+  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
   p.f14 = g_unk0093e488 * d;
   p.f18 = d * g_unk0093e4a8;
   p.gravity = AreaPickupGravity;
@@ -1093,7 +1093,7 @@ f32 g_unk0093e598;
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(Unk48d2c0Add *)&Default_ADDPART);
+  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
   p.f14 = g_unk0093e578 * c;
   p.f18 = g_unk0093e598 * c;
   p.gravity = AreaPickupGravity;
@@ -1587,7 +1587,7 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
   if (world->lev_objs[model].active == 0) {
     return;
   }
-  params = (*(Unk48d2c0Add *)&Default_ADDPART);
+  params = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
   params.matrix = position;
   params.velocity = velocity;
   params.f28 = model;

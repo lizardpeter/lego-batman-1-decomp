@@ -10,6 +10,7 @@
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nutrig.h"
@@ -1057,8 +1058,6 @@ i32 GizForce_GameObjUsingForce(Unk487630View *o, GIZFORCE_s *p) {
 struct PART_s;
 
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1099,7 +1098,7 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
   MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
                   (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80), (f32 *)&g_unk00ab056c.v000_2,
                   speed, gravity);
-  GizForceAddPart params = (*(GizForceAddPart *)&Default_ADDPART);
+  GizForceAddPart params = (*(GizForceAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   params.f14 = params.f18 = 0.15f;
   params.gravity = gravity;
   params.time_step = FRAMETIME;

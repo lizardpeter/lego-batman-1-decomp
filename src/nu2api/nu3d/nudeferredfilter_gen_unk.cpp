@@ -2,6 +2,7 @@
 // NuDeferredFilterGen.h, nupostfilter_generic.cpp). PC layout; file name by
 // analogy with the nuprocesscolourfilter_gen.cpp anchor; unproven.
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../nucore/common.h"
 #include "../nucore/nuapi_unk.h"
 
@@ -109,8 +110,6 @@ void FUN_006e84a0();
 extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
                                                  u32 count);
 
-// GLOBAL: LEGOBATMAN 0x0094e324
-extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x00851018

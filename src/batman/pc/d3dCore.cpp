@@ -17,6 +17,7 @@
 #include "../../nu2api/nu3d/nutex.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
+#include "../../nu2api/numath/nutrig_gen_vars.h"
 #include "../../nu2api/numath/nutrig_unk.h"
 #include "../batman_types.h"
 #include "../windowoptions_unk.h"
@@ -33,6 +34,7 @@
 #include "../pcsettings.h"
 #include "d3dCore.h"
 #include "../../lib/nvapi/nvapi.h"
+#include "d3dCore_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCore d3dCore;
@@ -602,7 +604,7 @@ CD3DCore::CD3DCore() {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094e040
-extern u32 PCGraphicsMultisampleTypes[5];
+u32 PCGraphicsMultisampleTypes[5] = {0, 2, 4, 8, 16};
 
 typedef struct GRAPHICS_DISPLAY_MODE { // size 0x10
   u32 width;                           // 0x0
@@ -1721,7 +1723,7 @@ struct Unk52c230Vec4 {
   f32 w;
 };
 // GLOBAL: LEGOBATMAN 0x0094e200
-extern Unk52c230Vec4 g_unk0094e200[8];
+Unk_0094e200_s g_unk0094e200 = {{0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 128, 63, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00866a80
 extern u16 g_unk00866a80[36];
 
@@ -1995,7 +1997,7 @@ void CD3DCore::FUN_0052c230() {
     FUN_005314f0(0, *(u32 *)(p + 0x6d4) * 12, (i32)&ptr, 0,
                  *(Unk_VtObj2 **)(p + 0x6a8));
     {
-      Unk52c230Vec4 *src = g_unk0094e200;
+      Unk52c230Vec4 *src = ((Unk52c230Vec4 *)&g_unk0094e200);
       Unk52c230Vec3 *vtx = (Unk52c230Vec3 *)ptr;
       for (i = 0; i < 8; i++) {
         vtx[i] = src[i].v;

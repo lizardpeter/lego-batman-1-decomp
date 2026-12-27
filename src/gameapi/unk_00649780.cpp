@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
@@ -28,6 +29,7 @@
 #include "sfx_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -429,8 +431,6 @@ nuvec_s g_unk00969604 = {0.0f, 1.0f, 0.0f};
 extern numtx_s numtx_identity;
 // GLOBAL: LEGOBATMAN 0x00961a88
 extern i16 g_unk00961a88;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 void MtxCalcCheapFaceY(f32 *m, f32 *pos);
 
 // FUNCTION: LEGOBATMAN 0x0064a130

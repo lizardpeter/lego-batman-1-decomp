@@ -10,6 +10,7 @@
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "cutscene/gcutscn_vars.h"
 #include "gameapi_types.h"

@@ -7,6 +7,7 @@
 #include "../numath/nufloat.h"
 #include "../numath/numtx.h"
 #include "../numath/numtx_api.h"
+#include "../numath/nutrig_gen_vars.h"
 #include "../numath/nuvec.h"
 #include "nu3d_types.h"
 

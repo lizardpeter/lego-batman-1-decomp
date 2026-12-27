@@ -17,6 +17,7 @@
 #include "gamemsg_unk.h"
 #include "gizmo_unk.h"
 #include "gizmoblowup_unk.h"
+#include "gizmoblowups_unk_vars.h"
 #include "playeritems_unk_vars.h"
 #include "timer_unk.h"
 #include <string.h>
@@ -47,6 +48,7 @@
 #include "techno_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005d4570_api.h"
 #include "unk_006334f0_api.h"
 #include "unk_0065d8a0_api.h"
@@ -771,8 +773,6 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00961108
 i32 g_unk00961108 = 60;
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00961220
 extern void (*g_unk00961220)(GIZMOBLOWUP_s *blowup, nuvec_s *position);
 
@@ -858,7 +858,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
           velocity.y += 0.75 * speed->y;
           velocity.z += 0.75 * speed->z;
         }
-        part = (*(AddPartParams *)&Default_ADDPART);
+        part = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
         part.time_step = FRAMETIME;
         part.matrix = &matrix;
         part.velocity = &velocity;
@@ -1393,7 +1393,7 @@ f32 g_unk00961224 = 10.0f;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00960c94
-extern f32 g_unk00960c94;
+f32 g_unk00960c94 = 3.0f;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 

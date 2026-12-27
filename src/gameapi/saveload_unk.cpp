@@ -26,6 +26,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "menu_unk_api.h"
+#include "menu_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad7404
 i32 memcard_cardchanged;
@@ -176,8 +177,6 @@ extern u8 MENUWARNB;
 extern u8 MENUWARNG;
 // GLOBAL: LEGOBATMAN 0x0099e3d6
 extern u8 MENUWARNR;
-// GLOBAL: LEGOBATMAN 0x0099e3a8
-extern void (*drawslotinfofn)(f32, f32, i32, i32);
 
 typedef i32 (*SAVE_HASH_FN)(void);
 // GLOBAL: LEGOBATMAN 0x00ad7418
@@ -2147,8 +2146,6 @@ extern i32 GameMenuLevel;
 extern i32 MenuValidated;
 // GLOBAL: LEGOBATMAN 0x00ad7318
 extern void (*predrawfn)(MENU *menu);
-// GLOBAL: LEGOBATMAN 0x0099e3b0
-extern void (*headerdrawfn)(void);
 // GLOBAL: LEGOBATMAN 0x0099e3a0
 i32 g_enableButtonPrompts = 1;
 // GLOBAL: LEGOBATMAN 0x0099e3a4
@@ -3351,8 +3348,6 @@ void DrawMenuEntryCancel(MENU *menu) {
   _DrawMenuEntryEx(menu, apitxt_CANCEL, (u8)MenuA);
 }
 
-// GLOBAL: LEGOBATMAN 0x0099e3ac
-extern void (*drawslotsfn)(MENU *, f32);
 extern i32 Menu_DisableCancel;
 
 // FUNCTION: LEGOBATMAN 0x006c78c0

@@ -2,6 +2,7 @@
 
 #include "d3dCalls_unk_api.h"
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/nufile.h"
@@ -141,7 +142,6 @@ extern "C" void PCDeviceReleaseResource(IDirect3DResource9 *resource) {
   PCDeviceLastResult = resource->Release();
 }
 
-extern u8 PCDeviceStateCacheEnabled;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nuwin32/d3dCalls.cpp

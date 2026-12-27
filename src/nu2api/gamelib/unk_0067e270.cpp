@@ -6,6 +6,7 @@
 #include "../nucore/nustring.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig.h"
+#include "../numath/nutrig_gen_vars.h"
 #include "../numath/nutrig_unk.h"
 #include <math.h>
 #include <string.h>

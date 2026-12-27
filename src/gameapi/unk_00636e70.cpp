@@ -64,6 +64,7 @@ struct Unk636f40V3 {
   u32 x, y, z;
 };
 #include "../nu2api/numath/nuvec.h"
+#include "unk_005cf5c0_vars.h"
 struct Unk636f40Aux {
   char pad0[0x30];
   bugThing bugs;
@@ -202,7 +203,7 @@ void Unk006371b0::Update() {
       result = g_unk00961a64;
     }
   } else {
-    result = g_unk009618d0;
+    result = LEGOACT_FALL;
   }
 }
 

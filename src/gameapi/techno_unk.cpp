@@ -8,6 +8,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"

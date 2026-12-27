@@ -94,7 +94,7 @@ typedef struct nurand_s NURAND;
 
 struct NURAND_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
-extern NURAND_s GAMERAND;
+Unk_0095fd58_s g_unk0095fd58 = {{127, 210, 58, 31}};
 
 extern "C" void srand(unsigned int seed);
 void NuRandSeed(unsigned int seed);
@@ -106,7 +106,7 @@ void NuRandSetSeed(NURAND *rand, int seed);
 void ResetSeeds(void) {
   srand(0);
   qseed = 0x3039;
-  (*(i32 *)&GAMERAND) = 0x1f3ad27f;
+  (*(i32 *)&(*(NURAND_s *)&g_unk0095fd58)) = 0x1f3ad27f;
   NuRandSeed(0);
   DebrisSetSeed(0);
   NuRandSetSeed(NULL, 0);

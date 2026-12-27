@@ -6,6 +6,7 @@
 #include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/unk_006f3b70_vars.h"
 #include "displaymaterials.h"
@@ -513,8 +514,6 @@ struct KnObj {
 };
 
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
 extern char ZeroRTL[];
 struct MINIKIT;
@@ -586,7 +585,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 3.0f);
           momentum.y += 5.0;
-          params = (*(KnPartParams *)&Default_ADDPART);
+          params = (*(KnPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -631,7 +630,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       SetKillPartMom(&momentum);
       NuVecScale(&momentum, &momentum, 4.0f);
       momentum.y += 6.0;
-      params = (*(KnPartParams *)&Default_ADDPART);
+      params = (*(KnPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       momentum.x += obj->vx * 0.75;
       momentum.y += obj->vy * 0.75;
       momentum.z += obj->vz * 0.75;
@@ -719,7 +718,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           momentum.z += NuSinApprox(*angle + 0x4000) * 2.0f;
         }
         NuMtxMul(&matrix, &joints[joint], &obj->world);
-        params = (*(KnPartParams *)&Default_ADDPART);
+        params = (*(KnPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
         params.f18 = params.f14 = 0.1f;
         params.gravity = -5.0f;
         params.matrix = &matrix;
@@ -2369,7 +2368,8 @@ extern GameObject_s *g_unk009c9f5c;
 extern f32 g_unk009c9f60;
 extern i32 g_unk009c9f64;
 struct Unk62c8e0Rgb;
-extern Unk62c8e0Rgb g_unk00960694[];
+// GLOBAL: LEGOBATMAN 0x00960694
+Unk_00960694_s g_unk00960694 = {{0, 127, 255, 0, 255}};
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 extern f32 FRAMETIME;
@@ -2963,9 +2963,9 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     message.scale = 0.666f;
     message.text = g_unk00936e70;
     message.position = &position;
-    message.red = ((u8(*)[3]) & g_unk00960694)[i][0];
-    message.green = ((u8(*)[3]) & g_unk00960694)[i][1];
-    message.blue = ((u8(*)[3]) & g_unk00960694)[i][2];
+    message.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][0];
+    message.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][1];
+    message.blue = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][2];
     u16 phase = (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) *
                            2.0 * 65536.0);
     message.alpha = (u8)(i32)(NuSinApprox(phase) * 48.0 + 80.0);
@@ -5455,7 +5455,7 @@ void InteractiveDisplay::TransformDisplayToWorld(VuVec &world,
 }
 
 // GLOBAL: LEGOBATMAN 0x00960820
-extern f32 g_unk00960820[4];
+f32 g_unk00960820[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 
 // FUNCTION: LEGOBATMAN 0x005c4310
 void InteractiveDisplay::TransformDisplayToLocal(VuVec &point, f32 x, f32 y,
@@ -6462,7 +6462,7 @@ void InteractiveDisplay::RenderLine(_vuv_s const &from, _vuv_s const &to, f32 f,
 void InteractiveDisplay::Render() { RenderWhiteNoise(1.0f); }
 
 // GLOBAL: LEGOBATMAN 0x009607d0
-extern f32 g_unk009607d0[3];
+f32 g_unk009607d0[3] = {1.0f};
 
 struct IDU4 {
   u32 a, b, c, d;

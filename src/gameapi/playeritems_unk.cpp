@@ -12,6 +12,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "anim_unk.h"
 #include "apiobject_unk_vars.h"
@@ -55,12 +56,14 @@
 #include "techno_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0062bf50_api.h"
 #include "unk_006334f0_api.h"
 #include "unk_00639330_api.h"
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00965310
 f32 g_unk00965310 = 0.05f;
@@ -2843,14 +2846,13 @@ void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color) {
 
 f32 g_unk0096217c[1];
 struct NURAND_s;
-extern NURAND_s GAMERAND;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x005f2a00
 void FUN_005f2a00(f32 step) {
   for (i32 i = 0; i < 4; i++) {
     if (g_unk0096217c[i * 2] == g_unk0096217c[i * 2 + 1]) {
-      g_unk0096217c[i * 2] = NuFloatRand((nurand_s *)((char *)&GAMERAND));
+      g_unk0096217c[i * 2] = NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58)));
     }
     g_unk0096217c[i * 2 + 1] =
         SeekLinearF(g_unk0096217c[i * 2 + 1], g_unk0096217c[i * 2], step);
@@ -3179,12 +3181,11 @@ struct Unk5f2d70Part {
   f32 f248;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 
 // FUNCTION: LEGOBATMAN 0x005f2d70
 Unk5f3520Res *FUN_005f2d70(i32 a, void *b, nuvec_s *c, void *d, void *e, i32 f,
                            i32 g, void *h, f32 i) {
-  Unk5f2d70Add p = (*(Unk5f2d70Add *)&Default_ADDPART);
+  Unk5f2d70Add p = (*(Unk5f2d70Add *)&(*(ADDPART_s *)&g_unk0095e070));
   Unk5f2d70Type *type = (Unk5f2d70Type *)d;
   Unk5f2d70Tgt *tgt = (Unk5f2d70Tgt *)g;
   Unk5f2d70Part *part = 0;

@@ -3,6 +3,7 @@
 
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gamestatus_lsw_unk_vars.h"
 #include "../gameapi/unk_00648950_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
@@ -434,8 +435,6 @@ static f32 g_unk0093d7a4 = 0.7f;
 static f32 g_unk0093d7a8 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009c620c
 static f32 g_unk009c620c;
-// GLOBAL: LEGOBATMAN 0x00966b48
-extern f32 g_unk00966b48;
 // GLOBAL: LEGOBATMAN 0x00966b50
 extern f32 g_unk00966b50;
 // GLOBAL: LEGOBATMAN 0x009cca78
@@ -464,8 +463,6 @@ extern f32 g_unk00ad1278;
 static f32 g_unk0093d790 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x00ad15ac
 extern i32 g_unk00ad15ac;
-// GLOBAL: LEGOBATMAN 0x00966b4c
-extern f32 g_unk00966b4c;
 
 struct Unk0047c3c0Obj;
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);

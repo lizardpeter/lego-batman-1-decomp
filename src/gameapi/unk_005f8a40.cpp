@@ -7,6 +7,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -20,6 +21,7 @@
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "terrain_unk_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -714,8 +716,6 @@ extern i32 g_unk00960488;
 extern i32 g_unk009604a0;
 // GLOBAL: LEGOBATMAN 0x00961ad4
 extern i16 g_unk00961ad4;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 struct Unk4b63e0View;
 void FUN_004b63e0(Unk4b63e0View *p);
 struct GameObject_s;

@@ -11,6 +11,7 @@
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/ledge.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/nustring.h"
@@ -2662,8 +2663,6 @@ void FUN_0045f340(Unk0045ef10Part *part) {
   PartRandomizeSeedsUnk((char *)part);
 }
 
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x0093b130
 f32 test_missile_scale = 8.0f;
 
@@ -2709,7 +2708,7 @@ i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       direction.y = direction.x = 0.0f;
       direction.z = 1.0f;
       NuVecMtxRotate(&direction, &direction, &matrix);
-      part = Default_ADDPART;
+      part = (*(ADDPART_s *)&g_unk0095e070);
       part.matrix = &matrix;
       part.velocity = &direction;
       NuSpecialGetRadius(&WORLD->lev_objs[0xcf].special, &centre, &part.f14);
@@ -11490,7 +11489,7 @@ i32 Action_AddPart(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                       (f32 *)&player->velocity, ForceThrowSpeed,
                       ForceThrowGravity);
       NuMtxSetTranslation(&mtx, &pos);
-      ADDPART_s part = Default_ADDPART;
+      ADDPART_s part = (*(ADDPART_s *)&g_unk0095e070);
       part.f14 = 0.1f;
       part.f18 = 0.1f;
       part.gravity = ForceThrowGravity;

@@ -40,6 +40,7 @@
 #include "gizturret_unk_api.h"
 #include "lighting_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
 
@@ -1021,8 +1022,6 @@ struct CHARACTER_MODEL_LAYERS;
 // GLOBAL: LEGOBATMAN 0x0095ea64
 extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
 extern char ZeroRTL[];
 extern "C" {}
@@ -1086,7 +1085,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 6.0;
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1103,7 +1102,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1119,7 +1118,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1148,7 +1147,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           }
           NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
                    (numtx_s *)&obj->world);
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           params.matrix = &matrix;
           params.velocity = &momentum;
           params.f14 = 0.1f;

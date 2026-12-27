@@ -18,6 +18,7 @@
 #include "gamepads_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "unk_00639330_api.h"
 #include "utilities_unk_vars.h"
 
@@ -204,7 +205,7 @@ void FUN_0065c720(Obj65c720 *p) {
       if (g_unk00ad1dc4)
         p->f9d0 = g_unk00ad1dc4(p);
       if ((u16)p->f9d0 == 0xffff || p->p50->tbl[p->f9d0] == 0) {
-        p->f9d0 = g_unk009618d0;
+        p->f9d0 = LEGOACT_FALL;
         if (p->f9d0 == -1 || p->p50->tbl[p->f9d0] == 0)
           p->f9d0 = ClimbDefault;
       }

@@ -5,6 +5,7 @@
 
 #include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -1014,8 +1015,6 @@ struct Unk50de30Part {
 };
 
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
 
 void PartCollide_3D(PART_s *part);
@@ -1025,7 +1024,7 @@ static void FUN_0050de30(void *obj) {
   if (obj != 0 && WORLD->lev_objs[0xd3].active != 0) {
     nuvec_s vel = g_unk00ab056c.v000_2;
     nuvec_s centre;
-    Unk50de30Part part = (*(Unk50de30Part *)&Default_ADDPART);
+    Unk50de30Part part = (*(Unk50de30Part *)&(*(ADDPART_s *)&g_unk0095e070));
     part.obj = obj;
     part.velocity = &vel;
     NuSpecialGetRadius(&g_unk009ca300.f_18, &centre, &part.start_radius);

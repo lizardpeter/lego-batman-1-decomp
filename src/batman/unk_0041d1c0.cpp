@@ -6575,8 +6575,6 @@ extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095f72c
 extern i32 GAMEPAD_ACTION;
 struct vufnt_s;
-// GLOBAL: LEGOBATMAN 0x0095fd58
-extern NURAND_s GAMERAND;
 
 static __forceinline i32 RemoteNumberText_Find(char *obj) {
   for (i32 i = 0; i < 3; i++) {
@@ -7109,7 +7107,7 @@ drawn:
       }
       if (OF(f32, obj, 0x988) < 2.0f) {
         offset.x = (1.0f - OF(f32, obj, 0x988) * 0.5f) *
-                   (0.025f - NuFloatRand((nurand_s *)&GAMERAND) * 0.05f);
+                   (0.025f - NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 0.05f);
         offset.y = 0.0f;
         offset.z = 0.0f;
         NuVecRotateY(&offset, &offset, OF(u16, obj, 0x246));

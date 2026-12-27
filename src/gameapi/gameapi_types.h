@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "cheat_types.h"
 #include "parts_unk_vars.h"
+#include "unk_005cf5c0_vars.h"
 
 struct ChainNodeB;
 struct PLAYERITEMTYPE_s;
@@ -360,7 +361,6 @@ extern f32 g_unk00a97d4c;
 extern f32 memcard_deletemessage_delay;
 extern f32 memcard_formatmessage_delay;
 extern i16 g_unk00960a2c[];
-extern i16 g_unk009618d0;
 extern i32 *IndGrassClumpsUsed;
 extern i32 BonusArea;
 extern i32 BonusWinFlag;

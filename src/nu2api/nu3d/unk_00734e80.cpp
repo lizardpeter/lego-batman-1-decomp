@@ -8,6 +8,7 @@
 #include "../nucore/common.h"
 #include "../nucore/numem.h"
 #include "../nulgt_unk_vars.h"
+#include "../numath/nutrig_gen_vars.h"
 #include "../nuportal_unk_vars.h"
 #include "nu3d_types.h"
 #include "nuqfnt.h"
@@ -3358,7 +3359,8 @@ struct ShadowMtx00737410 {
   f32 m[16];
 };
 extern i32 g_unk009a1a7c;
-extern u32 g_unk009696a0[4];
+// GLOBAL: LEGOBATMAN 0x009696a0
+u32 g_unk009696a0[4] = {0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000};
 
 void PostShadowSelectHandlers(i32 mode);
 

@@ -3,8 +3,10 @@
 
 #include "unk_00659930_api.h"
 
+#include "../batman/players_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "gameapi_types.h"
@@ -471,8 +473,6 @@ extern char *txt_UNKNOWN;
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 struct Unk62c8e0Rgb;
-// GLOBAL: LEGOBATMAN 0x00960694
-extern Unk62c8e0Rgb g_unk00960694[];
 // GLOBAL: LEGOBATMAN 0x00ab06d4
 extern u32 g_unk00ab06d4;
 
@@ -575,9 +575,9 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
         if (both) {
           msg.b4f = ((obj->b24c ? 2 : 8) | 4);
         }
-        msg.red = ((u8(*)[3]) & g_unk00960694)[obj->b24c][0];
-        msg.green = ((u8(*)[3]) & g_unk00960694)[obj->b24c][1];
-        msg.blue = ((u8(*)[3]) & g_unk00960694)[obj->b24c][2];
+        msg.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][0];
+        msg.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][1];
+        msg.blue = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][2];
         u8 s =
             (u8)(i32)(NuSinApprox(
                           (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,

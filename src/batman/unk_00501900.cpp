@@ -69,6 +69,7 @@ struct GIZMO_s;
 struct WORLDINFO_s;
 struct numtx_s;
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "unk_00501900_vars.h"
 extern i32 blowup_gizmotype_id;
 void FUN_00409140(void);
 
@@ -214,7 +215,7 @@ struct Unk00501c60Player {
   nuvec_s v19c;
 };
 // GLOBAL: LEGOBATMAN 0x00945394
-extern nuvec_s g_unk00945394[4];
+nuvec_s g_unk00945394[4] = {{-1.3f, 1.6f, 6.4f}, {-1.3f, 1.6f, 10.0f}, {3.4f, 1.6f, 6.4f}, {-6.0f, 1.6f, 6.4f}};
 // GLOBAL: LEGOBATMAN 0x009ce790
 static nuvec_s g_unk009ce790;
 // GLOBAL: LEGOBATMAN 0x009ce78c

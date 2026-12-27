@@ -32,6 +32,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_00603a30_api.h"
 #include "unk_0062bf50_api.h"
@@ -1076,7 +1077,6 @@ struct KPPart {
   f32 time_remaining;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005cc940
@@ -1094,7 +1094,7 @@ void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   while (object != NULL) {
     KPPart *part;
     numtx_s matrix;
-    KPAddPart params = (*(KPAddPart *)&Default_ADDPART);
+    KPAddPart params = (*(KPAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
     KPAnimData *data = object->data;
     matrix = data->end_mtx;
     params.matrix = &matrix;

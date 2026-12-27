@@ -21,6 +21,7 @@
 #include "gamepads_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "terrain_unk_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "unk_005d77c0_api.h"
 #include "unk_005f8a40_api.h"
 #include "unk_00605640_api.h"
@@ -49,7 +50,7 @@ extern i16 g_unk009618b8;
 // GLOBAL: LEGOBATMAN 0x0096049c
 extern i32 g_unk0096049c;
 // GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
+i16 LEGOACT_FALL = -1;
 
 extern i32 g_unk00ac7454;
 extern f32 g_unk00965608;
@@ -1061,8 +1062,6 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
 // GLOBAL: LEGOBATMAN 0x009618c8
 extern i16 g_unk009618c8;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 extern i16 (*g_unk00960bd8)(char *);
 // GLOBAL: LEGOBATMAN 0x00abe2e0
 void (*g_unk00abe2e0)(char *);

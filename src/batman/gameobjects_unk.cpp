@@ -953,7 +953,8 @@ extern i32 g_unk009c9f68;
 extern u16 g_unk009364dc;
 extern f32 g_unk0096549c;
 extern f32 FRAMETIME;
-extern const nuvec_s g_unk0093f990;
+// GLOBAL: LEGOBATMAN 0x0093f990
+const nuvec_s g_unk0093f990;
 
 static i32 AreaFlag40_004a40f0(void) {
   if (WORLD && ((World004a40f0 *)WORLD)->area &&

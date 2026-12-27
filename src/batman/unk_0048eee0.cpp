@@ -26,6 +26,7 @@
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "pc/nusound_vars.h"
 #include "players_unk_api.h"
+#include "unk_0048eee0_vars.h"
 #include "unk_004db8b0_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0048eee0
@@ -352,7 +353,7 @@ struct GizPanelPlayer {
 struct nuinstanim_s;
 struct nuhspecial_s;
 // GLOBAL: LEGOBATMAN 0x0093e71c
-extern GizPanelModelInfo g_unk0093e71c[];
+Unk_0093e71c_s g_unk0093e71c = {{240, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 242, 0, 0, 0, 241, 0, 0, 0, 64, 0, 0, 0, 255, 255, 255, 255}};
 // GLOBAL: LEGOBATMAN 0x0093e74c
 char *g_unk0093e74c = "Joker_Buzzer_Motor_lp";
 struct GameObject_s;
@@ -461,7 +462,7 @@ void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
   for (index = 0; index < system->count; ++index) {
     GIZPANEL *panel = &system->panels[index];
     if (panel->b62_0 || panel->output) {
-      i32 idx = g_unk0093e71c[panel->model_variant].special_idx;
+      i32 idx = ((GizPanelModelInfo *)&g_unk0093e71c)[panel->model_variant].special_idx;
       if (idx != -1) {
         if (world->lev_objs[idx].active != 0) {
           nuhspecial_s *sp = &world->lev_objs[idx].special;
@@ -568,7 +569,7 @@ struct GizPanelDrawInfo {
   u8 pad34[0x3c - 0x34];
 };
 // GLOBAL: LEGOBATMAN 0x0093e714
-extern GizPanelDrawInfo g_unk0093e714[];
+Unk_0093e714_s g_unk0093e714 = {{237, 0, 0, 0, 255, 255, 255, 255}};
 // GLOBAL: LEGOBATMAN 0x0093e704
 f32 g_unk0093e704 = -0.123f;
 // GLOBAL: LEGOBATMAN 0x0093e708
@@ -600,7 +601,7 @@ void GizPanels_Draw(void *world_pointer, void *unused, f32 unused_time) {
   numtx_s base_matrix;
   for (i32 i = 0; i < system->count; i++) {
     GIZPANEL *panel = &system->panels[i];
-    GizPanelDrawInfo *info = &g_unk0093e714[panel->model_variant];
+    GizPanelDrawInfo *info = &((GizPanelDrawInfo *)&g_unk0093e714)[panel->model_variant];
     if (!panel->b62_2 && editor_active == 0) {
       continue;
     }
@@ -1050,8 +1051,8 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
       }
       if (object->panel != 0) {
         NewBuzz(object->pad->nupad, 0.1f, 0);
-        if (g_unk0093e71c[object->panel->model_variant].use_sfx != 0) {
-          PlaySfx(g_unk0093e71c[object->panel->model_variant].use_sfx,
+        if (((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx != 0) {
+          PlaySfx(((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx,
                   &object->panel->position);
         }
       } else {
@@ -1069,8 +1070,8 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
       }
       if (first) {
         object->flags130c |= 0x2000;
-        if (g_unk0093e71c[object->panel->model_variant].use_sfx != 0) {
-          PlaySfx(g_unk0093e71c[object->panel->model_variant].use_sfx,
+        if (((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx != 0) {
+          PlaySfx(((GizPanelModelInfo *)&g_unk0093e71c)[object->panel->model_variant].use_sfx,
                   &object->panel->position);
         }
       }

@@ -8,6 +8,7 @@
 #include "../gameapi/doors_unk_vars.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/playeritems_unk_vars.h"
+#include "../gameapi/unk_005cf5c0_vars.h"
 #include "../gameapi/unk_00659930_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/gamelib/unk_0067e270_vars.h"
@@ -245,7 +246,6 @@ struct Unk009cac90Area;
 extern Unk009cac90Area *g_unk009ca8e4;
 extern i16 g_unk00936408;
 struct NURAND_s;
-extern NURAND_s GAMERAND;
 struct nuvec_s;
 extern nuvec_s v010;
 
@@ -265,7 +265,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice = qrand() * (1.0f / 65535.0f) * 100.0f;
   if (choice < 50.0f) {
-    coins = ((i32)(NuFloatRand((nurand_s *)&GAMERAND) * 1000.0f) / 100) * 100;
+    coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 1000.0f) / 100) * 100;
     if (coins < 100) {
       coins = 100;
     }
@@ -278,9 +278,9 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice -= 50.0f;
   if (choice < 50.0f) {
-    count = 1 - (i32)(NuFloatRand((nurand_s *)&GAMERAND) * -3.0f);
+    count = 1 - (i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * -3.0f);
     for (i = 0; i < count; ++i) {
-      u16 angle = (u16)(NuFloatRand((nurand_s *)&GAMERAND) * 65536.0f);
+      u16 angle = (u16)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 65536.0f);
       BLOWUPOBJ_s *object = (BLOWUPOBJ_s *)AddDynamicCreature(
           model, &blowup->mid_position, angle, script, NULL, NULL, 1, NULL,
           NULL, 0, -1, NULL);
@@ -290,7 +290,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
         object->origin_scale = 0.0f * object->character_data->model_scale;
       } else {
         coins =
-            ((i32)(NuFloatRand((nurand_s *)&GAMERAND) * 1000.0f) / 100) * 100;
+            ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 1000.0f) / 100) * 100;
         if (coins < 100) {
           coins = 100;
         }
@@ -307,7 +307,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   if (choice < 0.0f) {
     return;
   }
-  coins = ((i32)(NuFloatRand((nurand_s *)&GAMERAND) * 1000.0f) / 100) * 100;
+  coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 1000.0f) / 100) * 100;
   if (coins < 100) {
     coins = 100;
   }
@@ -1013,8 +1013,6 @@ extern i16 g_unk009618c4;
 i16 g_unk009618c8 = -1;
 // GLOBAL: LEGOBATMAN 0x009618cc
 i16 g_unk009618cc = -1;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x009618d4
 extern i16 g_unk009618d4;
 // GLOBAL: LEGOBATMAN 0x009618d8
@@ -1347,8 +1345,6 @@ extern i32 g_unk0096322c;
 // GLOBAL: LEGOBATMAN 0x00963234
 extern i32 g_unk00963234;
 struct LEVELDATA_s;
-// GLOBAL: LEGOBATMAN 0x009638ac
-extern LEVELDATA_s *(*g_unk009638ac)(i32);
 // GLOBAL: LEGOBATMAN 0x00963c98
 extern char g_unk00963c98[];
 // GLOBAL: LEGOBATMAN 0x00965064

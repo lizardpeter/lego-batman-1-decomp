@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "interactivedisplaymanager.h"
+#include "unk_00679840_vars.h"
 #include "worldmap.h"
 #include <string.h>
 
@@ -521,7 +522,7 @@ void WorldMapBase::ZoomFull(f32 duration) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00968c10
-extern VuVec g_unk00968c10;
+Unk_00968c10_s g_unk00968c10 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00968c60
 extern f32 g_unk00968c60[4];
 
@@ -557,7 +558,7 @@ void WorldMapBase::UpdatePointer(f32 dt) {
       v940 *= s;
     }
     pointer_pos += v940 * dt;
-    VuVec limit = g_unk00968c10;
+    VuVec limit = (*(VuVec *)&g_unk00968c10);
     NuVecMax((struct nuvec_s *)&pointer_pos, (struct nuvec_s *)&pointer_pos,
              (struct nuvec_s *)&limit);
     limit = *(VuVec *)g_unk00968c60;

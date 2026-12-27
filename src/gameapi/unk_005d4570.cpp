@@ -19,6 +19,7 @@
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "terrain_unk_api.h"
+#include "unk_005d4570_vars.h"
 #include "unk_0062bf50_api.h"
 #include "unk_0063feb0_api.h"
 #include "utilities_unk_api.h"
@@ -169,7 +170,7 @@ extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00ad697c
 extern f32 SmartTextLongestWidth;
 // GLOBAL: LEGOBATMAN 0x00960ed8
-extern u8 g_unk00960ed8[][3]; // HintRGB
+u8 g_unk00960ed8[62][3] = {{255}, {0, 255}, {0, 127, 255}, {127, 0, 255}, {255, 255}, {0}, {0}, {0}, {0, 0, 128}, "?", {0}, {0}, {0, 0, 128}, "?", {0}, {0, 128, 63}, {0}, {0}, {128, 63}, {0}, {0}, {0}, {128, 63}, {0, 128, 63}, {0}, {0}, {128, 63}, {0}, {0, 0, 128}, "?", {0}, {0, 128, 191}, {0}, {0}, {128, 63}, {0}, {0}, {0}, {0}, {0, 128, 63}, {0, 0, 128}, "?", {0}, {0}, {0}, {0}, {0}, {0, 128, 63}, {0}, {0}, {0}, {0}, {0}, {0}, {128, 63}, {0}, {0}, {0}, {0}, {0}, {0, 0, 128}, {63, 116, 17}};
 // GLOBAL: LEGOBATMAN 0x009631e0
 i32 g_unk009631e0 = -1;
 // GLOBAL: LEGOBATMAN 0x009631e4

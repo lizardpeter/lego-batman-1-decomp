@@ -9,6 +9,7 @@
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/unk_005cf5c0_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/nustring.h"
@@ -635,8 +636,6 @@ extern i32 g_unk009604f0;
 extern i32 g_unk009604f4;
 // GLOBAL: LEGOBATMAN 0x009604f8
 extern i32 g_unk009604f8;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x00961a88
 i16 g_unk00961a88 = -1;
 // GLOBAL: LEGOBATMAN 0x009623cc

@@ -18,6 +18,7 @@
 #include "apiobject_unk_vars.h"
 #include "area_unk.h"
 #include "characters_unk_vars.h"
+#include "cutscene_unk_vars.h"
 #include "gameapi_types.h"
 
 #include <stddef.h>
@@ -3736,7 +3737,9 @@ extern i32 NOMUSIC;
 void (*g_unk00acb7c8)(CUTINFO *);
 void (*g_unk00acb7cc)(void);
 void (*g_unk00acb7d0)(CUTINFO *);
-extern i32 (*g_unk009441a0)(void);
+int Ret6_004f6840();
+// GLOBAL: LEGOBATMAN 0x009441a0
+i32 (*g_unk009441a0)(void) = (i32 (*)())Ret6_004f6840;
 i32 g_unk00963984 = 1;
 LEVELDATA_s *BatcaveLevelA;
 extern LEVELDATA_s *STATUS_LDATA;

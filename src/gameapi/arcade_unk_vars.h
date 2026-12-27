@@ -17,3 +17,9 @@ typedef struct Unk_00aca448_s { // size 0x8
 } Unk_00aca448_s;
 // GLOBAL: LEGOBATMAN 0x00aca448
 extern Unk_00aca448_s g_unk00aca448;
+
+typedef struct Unk_0093f4f4_s { // size 0x4
+  u8 pad_0[0x4];
+} Unk_0093f4f4_s;
+// GLOBAL: LEGOBATMAN 0x0093f4f4
+extern Unk_0093f4f4_s g_unk0093f4f4;

@@ -10,6 +10,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "hub_unk_vars.h"
 #include "interactivedisplaymanager.h"
@@ -1200,7 +1201,8 @@ extern i32 g_unk009c96e4;
 extern i32 g_unk00ab08d0;
 extern i32 g_unk00ab08f8;
 extern VuVec g_unk00acb6f0[2];
-extern u32 g_unk00943dd0[3];
+// GLOBAL: LEGOBATMAN 0x00943dd0
+u32 g_unk00943dd0[3];
 extern char *Player;
 struct JObj;
 extern JObj *g_ab3964;

@@ -13,6 +13,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec4.h"
 #include "apiobject_unk_vars.h"
@@ -49,6 +50,7 @@
 #include "saveload_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
 #include "utilities_unk_api.h"
 
@@ -1861,7 +1863,6 @@ struct Cv00612960 {
   u16 f84;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
 char ZeroRTL[752];
 u64 Cheats_CheckFlags(u64 flags);
@@ -2067,7 +2068,7 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
             mom[1] = mom[1] + off;
             if (a != -1)
               mom[1] += 1.0;
-            p = (*(AddPart00612960 *)&Default_ADDPART);
+            p = (*(AddPart00612960 *)&(*(ADDPART_s *)&g_unk0095e070));
             p.matrix = (char *)o + cat * 0x40 + 0xb98;
             p.vel = mom;
             p.f14 = 0.1f;

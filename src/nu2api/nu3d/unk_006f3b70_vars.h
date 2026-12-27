@@ -54,3 +54,12 @@ typedef struct vpCurrent_vars { // size 0x40
 } vpCurrent_vars;
 // GLOBAL: LEGOBATMAN 0x029e3ae0
 extern vpCurrent_vars vpCurrent;
+
+// GLOBAL: LEGOBATMAN 0x009a1a74
+extern f32 NuPrimYScale;
+
+// GLOBAL: LEGOBATMAN 0x009a2080
+extern f32 ClipOutcodeMinusOne[4];
+
+// GLOBAL: LEGOBATMAN 0x009a20a0
+extern f32 ClipFarLimits[4];

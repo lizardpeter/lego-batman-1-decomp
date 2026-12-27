@@ -32,6 +32,7 @@
 #include "../nu2api/nuportal_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "sfx_unk_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
 #include "unk_0058b6d0_vars.h"
 
@@ -993,7 +994,8 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   u32 unknown_01f8[5];                           // 0x1f8
 } NUGSCN;
 
-extern char PartNullInstanceName[14];
+// GLOBAL: LEGOBATMAN 0x0095e168
+char PartNullInstanceName[14] = "NULL instance";
 
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00584f60
@@ -1780,7 +1782,8 @@ void FUN_005867a0(void) {
 }
 
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
+// GLOBAL: LEGOBATMAN 0x0095e070
+Unk_0095e070_s g_unk0095e070 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 205, 204, 204, 61, 205, 204, 204, 61, 0, 0, 160, 192, 0, 0, 64, 63, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 112, 66, 0, 0, 112, 66, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 255, 255, 255, 255, 255, 255, 255, 255, 0, 36, 244, 73, 0, 0, 0, 0, 255, 255, 255, 255, 0, 36, 244, 73, 137, 136, 136, 60, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
@@ -1929,7 +1932,7 @@ void UpdatePartEmits(f32 time) {
       if (emitter->state != 0 &&
           (type->maximum_distance == 0.0f ||
            emitter->camera_distance < type->maximum_distance)) {
-        params = (*(AddPartParams *)&Default_ADDPART);
+        params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
         params.model_scale = type->particle_scale;
         position.x =
             NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.x -
@@ -2103,7 +2106,7 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
       if (++count >= 100) {
         break;
       }
-      AddPartParams params = (*(AddPartParams *)&Default_ADDPART);
+      AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       NUVEC part_position;
       NUVEC velocity;
       nuhspecial_s special;

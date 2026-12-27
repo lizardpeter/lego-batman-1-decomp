@@ -3,11 +3,13 @@
 
 #include "unk_0062bf50_api.h"
 
+#include "../batman/players_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
+#include "gizmoblowups_unk_vars.h"
 #include "screen_unk_vars.h"
 #include "timer_unk.h"
 
@@ -798,8 +800,6 @@ f32 ForceGlowHoldDuration = 0.1f;
 extern i32 MiniCutCam;
 extern char *g_unk00ab3960[];
 extern ADDGAMEMSG AddGameMsg_Default;
-extern Unk62c8e0Rgb g_unk00960694[];
-extern f32 g_unk00960c94;
 extern f32 AreaPickupScale;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -887,9 +887,9 @@ void FUN_0062c8e0(char *arg) {
       if (m != 0) {
         m->fn110 = (void (*)(void *))FUN_005f25e0;
         if (o->f24c == 0 || o->f24c == 1) {
-          m->fF4 = g_unk00960694[o->f24c].r;
-          m->fF5 = g_unk00960694[o->f24c].g;
-          m->fF6 = g_unk00960694[o->f24c].b;
+          m->fF4 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].r;
+          m->fF5 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].g;
+          m->fF6 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].b;
           if (g_unk00ab3960[0] != 0 && (g_unk00ab3960[0][0x1fc] & 0x80) &&
               g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
             m->f100 |= o->f24c ? 1 : 4;
@@ -917,9 +917,9 @@ void FUN_0062c8e0(char *arg) {
               g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
             msg.b4f = (o->f24c ? 2 : 8) | 4;
           }
-          msg.red = g_unk00960694[o->f24c].r;
-          msg.green = g_unk00960694[o->f24c].g;
-          msg.blue = g_unk00960694[o->f24c].b;
+          msg.red = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].r;
+          msg.green = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].g;
+          msg.blue = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].b;
           msg.alpha =
               (u8)((f32)(u8)(NuSinApprox((
                                  u16)(NuFmod(GameTimer.time_elapsed_mod_seconds,
@@ -947,9 +947,9 @@ void FUN_0062c8e0(char *arg) {
                 g_unk00ab3960[1] != 0 && (g_unk00ab3960[1][0x1fc] & 0x80)) {
               m->f100 |= o->f24c ? 1 : 4;
             }
-            m->fF4 = g_unk00960694[o->f24c].r;
-            m->fF5 = g_unk00960694[o->f24c].g;
-            m->fF6 = g_unk00960694[o->f24c].b;
+            m->fF4 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].r;
+            m->fF5 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].g;
+            m->fF6 = ((Unk62c8e0Rgb *)&g_unk00960694)[o->f24c].b;
             m->fF7 = (u8)(o->fb6c / ForceGlowTime * 128.0);
           }
         }

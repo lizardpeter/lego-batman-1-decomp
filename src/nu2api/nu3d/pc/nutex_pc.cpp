@@ -2,6 +2,7 @@
 
 #include "nutex_pc_api.h"
 
+#include "../../../batman/cnuconsole_unk_vars.h"
 #include "../../nucore/nufile.h"
 #include "../../nucore/nustring.h"
 #include "../../numath/nuinline_unk.h"
@@ -1252,8 +1253,6 @@ static void SetDepthMode(i32 mode) {
 // nurndrstat_android_unk.cpp) are in this file.
 void Unk_InlineUser_006e5b20(u32 attribs) { SetDepthMode((attribs >> 14) & 3); }
 
-// GLOBAL: LEGOBATMAN 0x0094e324
-extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 

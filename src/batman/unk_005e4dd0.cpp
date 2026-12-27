@@ -9,6 +9,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/headtarget.h"
+#include "../gameapi/unk_005cf5c0_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -1309,8 +1310,6 @@ void HeadMovement(HeadObj *object) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x00961be0
 static f32 CloakMovementRecoverRate = 2.0f;
 // GLOBAL: LEGOBATMAN 0x00961be4

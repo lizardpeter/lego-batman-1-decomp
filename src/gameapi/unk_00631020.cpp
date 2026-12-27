@@ -5,6 +5,7 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include <stddef.h>
 
@@ -16,6 +17,7 @@
 #include "characters_unk_vars.h"
 #include "gamepads_unk_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00631020
@@ -420,7 +422,6 @@ extern i32 g_unk00960488;
 extern i32 g_unk00960590;
 extern i32 g_unk009604f8;
 extern i16 g_unk00961ad0;
-extern i16 LEGOACT_FALL;
 
 // FUNCTION: LEGOBATMAN 0x00631670
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b) {

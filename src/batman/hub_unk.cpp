@@ -47,6 +47,7 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "../nu2api/numusic/sfx_unk_api.h"
@@ -3213,7 +3214,7 @@ struct HubArcadeMode {
 extern HubArcadeEntry HubArcadeEntries[5];
 struct HubArcadeMode;
 // GLOBAL: LEGOBATMAN 0x0093f4f0
-extern HubArcadeMode Arcade_Mode[];
+Unk_0093f4f0_s g_unk0093f4f0 = {{216, 199, 156}};
 // GLOBAL: LEGOBATMAN 0x0093f4dc
 i32 HubArcadePointGoals[5] = {5, 10, 25, 50};
 // GLOBAL: LEGOBATMAN 0x009c972c
@@ -3269,15 +3270,15 @@ void HubDrawArcadeMenu(i32 selected, f32 alpha) {
       if (text[0] != 0) {
         NuStrCat(text, ": ");
       }
-      char *mode_name = TTab[*Arcade_Mode[HubArcadeEntries[i].index].text];
+      char *mode_name = TTab[*((HubArcadeMode *)&g_unk0093f4f0)[HubArcadeEntries[i].index].text];
       if (mode_name != NULL) {
         NuStrCat(text, mode_name);
       } else {
         NuStrCat(text, "?");
       }
-      if (Arcade_Mode[HubArcadeEntries[i].index].target > 0) {
+      if (((HubArcadeMode *)&g_unk0093f4f0)[HubArcadeEntries[i].index].target > 0) {
         NuStrCat(text, " (");
-        Text_MakeScore(Arcade_Mode[HubArcadeEntries[i].index].target, number);
+        Text_MakeScore(((HubArcadeMode *)&g_unk0093f4f0)[HubArcadeEntries[i].index].target, number);
         NuStrCat(text, number);
         NuStrCat(text, ")");
       }
@@ -5135,11 +5136,11 @@ static void FUN_00492720(nuvec_s *m, i32 a) {
 // GLOBAL: LEGOBATMAN 0x00936940
 extern i32 g_unk00936940;
 // GLOBAL: LEGOBATMAN 0x0093f5e0
-extern NUVEC4 g_unk0093f5e0;
+Unk_0093f5e0_s g_unk0093f5e0 = {{0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x0093f600
-extern NUVEC4 g_unk0093f600;
+Unk_0093f600_s g_unk0093f600 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x0093f630
-extern NUVEC4 g_unk0093f630;
+Unk_0093f630_s g_unk0093f630 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 struct Unk49e860Slot {
   GameObject_s *obj;
@@ -5254,8 +5255,8 @@ void FUN_0049e860(i32 mode) {
     f32 m[16];
     memcpy(m, dm, 64);
     NUVEC4 *tail = (NUVEC4 *)&m[12];
-    *tail = g_unk0093f630;
-    NUVEC4 src = i == 2 ? g_unk0093f600 : g_unk0093f5e0;
+    *tail = (*(NUVEC4 *)&g_unk0093f630);
+    NUVEC4 src = i == 2 ? (*(NUVEC4 *)&g_unk0093f600) : (*(NUVEC4 *)&g_unk0093f5e0);
     NUVEC4 out;
     NuVecMtxTransform((nuvec_s *)&out, (nuvec_s *)&src, (numtx_s *)m);
     NuVec4Copy(&src.x, &out.x);

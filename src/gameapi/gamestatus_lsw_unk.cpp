@@ -2,6 +2,7 @@
 
 #include "gamestatus_lsw_unk_api.h"
 
+#include "../batman/unk_004b18d0_vars.h"
 #include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
@@ -10,6 +11,7 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
+#include "cutscene_unk_vars.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
 #include "gamestatus_lsw_unk_vars.h"
@@ -38,6 +40,7 @@
 #include "saveload_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005a2950_api.h"
 #include "unk_0062bf50_api.h"
 #include "unk_0062d7c0_api.h"
@@ -488,8 +491,10 @@ __declspec(noinline) void Unk_PushPair(char *obj, i32 a, i32 b) {
   *(u8 *)(obj + 0xc5) += 1;
 }
 
-extern const f32 g_unk00966b48;
-extern const f32 g_unk00966b4c;
+// GLOBAL: LEGOBATMAN 0x00966b48
+f32 g_unk00966b48 = 0.1f;
+// GLOBAL: LEGOBATMAN 0x00966b4c
+f32 g_unk00966b4c = 0.25f;
 int g_unk00ad1274;
 f32 g_unk00ad1278, g_unk00ad1280;
 
@@ -1372,9 +1377,9 @@ int FUN_0064e810(int unused, f32 *p) {
     g_unk00ad1280 = 1.0f;
     return 1;
   }
-  if (p[9] > p[10] - g_unk00966b48 - g_unk00966b4c &&
-      p[9] <= p[10] - g_unk00966b48) {
-    g_unk00ad1280 = (p[10] - p[9] - g_unk00966b48) / g_unk00966b4c;
+  if (p[9] > p[10] - (*(const f32 *)&g_unk00966b48) - (*(const f32 *)&g_unk00966b4c) &&
+      p[9] <= p[10] - (*(const f32 *)&g_unk00966b48)) {
+    g_unk00ad1280 = (p[10] - p[9] - (*(const f32 *)&g_unk00966b48)) / (*(const f32 *)&g_unk00966b4c);
   }
   return 0;
 }
@@ -1590,8 +1595,6 @@ extern nuvec_s PanelLightingAmbient;
 // GLOBAL: LEGOBATMAN 0x00943808
 extern f32 STATSPOSY;
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x0093e358
@@ -1640,7 +1643,7 @@ void FUN_0064ef10(i32 count, i32 id) {
       velocity.x = velocity.z = 0.0f;
       velocity.y = (f32)qrand() * (1.0f / 65535.0f) * 0.25f + 0.25f;
       NuVecRotateZ(&velocity, &velocity, qrand());
-      StatusPart64 part = (*(StatusPart64 *)&Default_ADDPART);
+      StatusPart64 part = (*(StatusPart64 *)&(*(ADDPART_s *)&g_unk0095e070));
       part.matrix = &g_unk00ad15b0[i];
       part.velocity = &velocity;
       part.lighting = &g_unk00ad12c0;
@@ -2275,10 +2278,6 @@ extern MISSIONSYS_s *MissionSys;
 // GLOBAL: LEGOBATMAN 0x009638a0
 i32 g_unk009638a0 = -1;
 struct LEVELDATA_s;
-// GLOBAL: LEGOBATMAN 0x009638ac
-extern LEVELDATA_s *(*g_unk009638ac)(i32);
-// GLOBAL: LEGOBATMAN 0x009441a0
-extern i32 (*g_unk009441a0)(void);
 // GLOBAL: LEGOBATMAN 0x009ca990
 extern i32 g_unk009ca990;
 // GLOBAL: LEGOBATMAN 0x00a97d3c

@@ -13,6 +13,7 @@
 #include "../nu3d/nurndrstat_android_unk_api.h"
 #include "../numath/nutrig_gen_api.h"
 #include "../nuportal_unk_api.h"
+#include "unk_0067d2d0_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x0067d2d0
 static f32 NuFabs(f32 f);
@@ -206,7 +207,8 @@ done:
   NuTimeBarSlotEnd(0, 3);
 }
 
-extern f32 NuRainUVs[8];
+// GLOBAL: LEGOBATMAN 0x00969258
+f32 NuRainUVs[8] = {0.7265625f, 0.171875f, 0.75f, 0.20703125f, 0.75f, 0.171875f, 0.7734375f, 0.0087890625f};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nurain.c

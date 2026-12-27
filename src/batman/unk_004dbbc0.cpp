@@ -1130,8 +1130,6 @@ extern u16 *g_txt_GEN_PCPRESSSTARTP2;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s JoinInTimer;
-// GLOBAL: LEGOBATMAN 0x0093f4f4
-extern ArcadeMode_004de8f0 g_unk0093f4f4[];
 // GLOBAL: LEGOBATMAN 0x0093f550
 extern i8 g_unk0093f550;
 // GLOBAL: LEGOBATMAN 0x009437f8
@@ -1318,7 +1316,7 @@ void FUN_004de8f0(i32 paused) {
         if ((arcade_flags & 2) != 0) {
           f32 scale;
           NuSPrintf(text, "%i/%i", g_unk00aca448.f_0[player],
-                    g_unk0093f4f4[g_unk0093f550].target);
+                    ((ArcadeMode_004de8f0 *)&g_unk0093f4f4)[g_unk0093f550].target);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
           scale = object->coin_packet->scale * HudScoreScale;

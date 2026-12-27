@@ -4,6 +4,7 @@
 
 #include "numainfilter_gen_unk_api.h"
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../../gameapi/unk_0058b6d0_vars.h"
 #include "../nucore/common.h"
 #include "../numath/nuinline_unk.h"
@@ -1158,8 +1159,6 @@ static void Unk_006fe2d0(i32 mode) {
 // Keeps Unk_006fe2d0 alive until its real caller is matched.
 void Unk_InlineUser_006fe2d0(i32 mode) { Unk_006fe2d0(mode); }
 
-// GLOBAL: LEGOBATMAN 0x0094e324
-extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 

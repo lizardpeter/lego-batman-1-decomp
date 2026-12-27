@@ -19,6 +19,7 @@
 #include "../nu2api/nu3d/nutex.h"
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "cnuconsole_unk_vars.h"
 #include "nuwin32_unk_vars.h"
 #include "pc/d3dCore.h"
 #include "pc/d3dCore_api.h"
@@ -993,7 +994,6 @@ extern "C" void PCDeviceSetMaterial(const D3DMATERIAL9 *material) {
 // does not compile yet: C2065: 'PCDeviceStateCacheEnabled' : undeclared
 // identifier
 extern "C" void PCDeviceSetRenderState(i32 state, u32 value) {
-  extern u8 PCDeviceStateCacheEnabled;
   extern i32 g_unk009d6b64;
   extern i32 g_unk009d6b68[];
   i16 cache_index;
@@ -1055,7 +1055,6 @@ submit:
 // does not compile yet: C2065: 'PCDeviceSamplerInvalidation' : undeclared
 // identifier
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value) {
-  extern u8 PCDeviceStateCacheEnabled;
   extern i32 g_unk009d69a4[8][14];
   PCDeviceSamplerInvalidation[stage][0] = -1;
   PCDeviceSamplerInvalidation[stage][1] = -1;
@@ -1079,7 +1078,6 @@ extern "C" void PCDeviceSetScissorRect(const RECT *rect) {
 // does not compile yet: C2061: syntax error : identifier 'PC_BUFFER_RESOURCE'
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride) {
-  extern u8 PCDeviceStateCacheEnabled;
   extern void *g_unk009d6980;
   extern u32 g_unk009d6984;
   extern u32 g_unk009d6988;
@@ -1100,7 +1098,6 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
 
 // FUNCTION: LEGOBATMAN 0x00530f90
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
-  extern u8 PCDeviceStateCacheEnabled;
   extern void *g_unk009d6990[];
   if (PCDeviceStateCacheEnabled != 0 && stage < 5) {
     if (g_unk009d6990[stage] == texture) {
@@ -1223,11 +1220,12 @@ extern "C" void PCDeviceGetGammaRamp(D3DGAMMARAMP *ramp) {
 }
 
 extern i32 g_unk009d697c;
-extern u8 PCDeviceStateCacheEnabled;
 
 // FUNCTION: LEGOBATMAN 0x00530bb0
 extern "C" void PCDeviceSetNPatchMode(f32 segments) {
   IDirect3DDevice9 *device = d3dCore.device;
+// GLOBAL: LEGOBATMAN 0x0094e324
+u8 PCDeviceStateCacheEnabled = 1;
   PCDeviceLastResult = device->SetNPatchMode(segments);
 }
 

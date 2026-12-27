@@ -5,12 +5,14 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
 #include "gameobjects_unk_vars.h"
@@ -280,7 +282,6 @@ struct TdAddPart {
   u16 padd6;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
@@ -298,7 +299,7 @@ void FUN_004fa390(GameObject_s *object) {
   nuvec_s origin;
   nuvec_s centre;
   nuvec_s velocity;
-  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
+  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   void *target = NULL;
   i32 locator;
@@ -413,7 +414,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
   f32 speed;
   f32 cur;
   f32 hi;
-  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
+  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   i32 blocked;
@@ -532,7 +533,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   nuvec_s movement;
   nuvec_s origin;
   nuvec_s centre;
-  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
+  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   PART_s *part;

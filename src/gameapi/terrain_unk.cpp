@@ -953,7 +953,8 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *LastLData;
 extern int g_unk009629c4;
 extern int g_unk00aca34c;
-extern int g_unk009608a8;
+// GLOBAL: LEGOBATMAN 0x009608a8
+volatile i32 g_unk009608a8 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005c9800
 void WorldInfo_ClearAllIfScreenFaded(void) {
@@ -961,7 +962,7 @@ void WorldInfo_ClearAllIfScreenFaded(void) {
       g_unk009629c4 != g_unk00aca34c || g_unk00940f40 == 0) {
     FUN_005c9620(((WORLDINFO *)&g_unk00ab39e8), -1);
     FUN_005c9620((WORLDINFO *)((char *)&g_unk00ab8db0), -1);
-    g_unk009608a8 = -1;
+    (*(int *)&g_unk009608a8) = -1;
   }
 }
 
@@ -987,7 +988,7 @@ void FUN_005c9860(i32) {
   }
   (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = -1;
   if (*(i32 *)((char *)LWORLD + 0x114) != 0) {
-    g_unk009608a8 = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
+    (*(int *)&g_unk009608a8) = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
   }
 }
 

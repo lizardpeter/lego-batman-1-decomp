@@ -3,6 +3,7 @@
 
 #include "unk_004aed90_api.h"
 
+#include "../gameapi/cutscene_unk_vars.h"
 #include "../gameapi/gamestatus_lsw_unk_vars.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrain_unk_vars.h"
@@ -441,8 +442,6 @@ extern AREADATA_s *ADataList;
 extern i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x009441a4
 extern i32 (*g_unk009441a4)(void);
-// GLOBAL: LEGOBATMAN 0x009441a0
-extern i32 (*g_unk009441a0)(void);
 
 void UpdateFrameCounters(void);
 void PortalDoors_Update(WORLDINFO_s *world);
@@ -1174,8 +1173,6 @@ struct SUPERCOUNTER;
 extern SUPERCOUNTER *g_unk00ab096c;
 // GLOBAL: LEGOBATMAN 0x009686d4
 extern i32 g_unk009686d4;
-// GLOBAL: LEGOBATMAN 0x009608a8
-extern volatile i32 g_unk009608a8;
 // GLOBAL: LEGOBATMAN 0x009c61c4
 extern i32 g_unk009c61c4;
 // GLOBAL: LEGOBATMAN 0x009c5fe8

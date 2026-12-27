@@ -5,6 +5,7 @@
 #include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/arcade_unk_vars.h"
 #include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/cutscene_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrain_unk_vars.h"
@@ -289,7 +290,7 @@ extern i32 g_unk009c90a4;
 // GLOBAL: LEGOBATMAN 0x0093f550
 extern i8 g_unk0093f550;
 // GLOBAL: LEGOBATMAN 0x0093f4f8
-extern Unk4a6580Arcade g_unk0093f4f8[];
+Unk_0093f4f8_s g_unk0093f4f8 = {{25, 0, 0, 0, 220, 199, 156, 0, 10, 0, 0, 0, 18, 0, 0, 0, 220, 199, 156, 0, 25, 0, 0, 0, 18, 0, 0, 0, 220, 199, 156, 0, 50, 0, 0, 0, 18, 0, 0, 0, 224, 199, 156, 0, 80, 195, 0, 0, 4, 0, 0, 0, 224, 199, 156, 0, 160, 134, 1, 0, 4, 0, 0, 0, 224, 199, 156, 0, 144, 208, 3, 0, 4}};
 // GLOBAL: LEGOBATMAN 0x009ca014
 i32 FreePlayResidentCount;
 // GLOBAL: LEGOBATMAN 0x009ca158
@@ -327,7 +328,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
   i16 ids[328];
   if (WORLD != 0 && WORLD->area != 0 &&
       (((Unk4a6580Area *)WORLD->area)->flags & 0x40) != 0 && g_unk009c90a4 != 0)
-    flags = g_unk0093f4f8[g_unk0093f550].f0;
+    flags = ((Unk4a6580Arcade *)&g_unk0093f4f8)[g_unk0093f550].f0;
   else
     flags = 0;
   FreePlayModelCount = 0;
@@ -3638,8 +3639,6 @@ extern i32 g_unk009cae34;
 // GLOBAL: LEGOBATMAN 0x009cb34c
 i32 g_unk009cb34c;
 
-// GLOBAL: LEGOBATMAN 0x009608a8
-extern volatile i32 g_unk009608a8;
 // GLOBAL: LEGOBATMAN 0x009cac38
 extern i32 g_unk009cac38;
 // GLOBAL: LEGOBATMAN 0x00940f40
@@ -3780,8 +3779,6 @@ extern f32 g_unk0095f83c;
 class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
 extern GameThingManager *g_sfxThingManager;
-// GLOBAL: LEGOBATMAN 0x009441a0
-extern i32 (*g_unk009441a0)(void);
 
 void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s);
 i32 WorldInfo_OtherLevel(WORLDINFO_s *world);

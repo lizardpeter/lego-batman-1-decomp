@@ -26,7 +26,9 @@
 #include "techno_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "unk_00603a30_api.h"
 #include "unk_006334f0_api.h"
 #include "utilities_unk_api.h"
@@ -419,7 +421,6 @@ struct GRVVictim {
 
 struct GameObject_s;
 void Hint_SetComplete(i32 id);
-extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x0096054c
 extern i32 g_unk0096054c;
 // GLOBAL: LEGOBATMAN 0x00961a4c
@@ -1338,7 +1339,6 @@ struct GRDAddPart {
   u8 padd7;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
 struct AddPartParams;
 void PartStop_Grabber(Unk6014c0Part *part);
@@ -1372,7 +1372,7 @@ void Grabber_Drop(GRD *grabber, nuvec_s *previous) {
     grabber->victim->b9db = 0xff;
     grabber->victim = NULL;
   } else if (grabber->blowup != NULL) {
-    params = (*(GRDAddPart *)&Default_ADDPART);
+    params = (*(GRDAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
     matrix = *(GRDMtx *)((char *)grabber + 0x540);
     pos = (grabber->carried != NULL && (grabber->flags & 1) &&
            grabber->carried->f14 != 0)

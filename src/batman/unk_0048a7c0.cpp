@@ -5,6 +5,7 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/gizmoblowups_unk_vars.h"
 #include "../gameapi/unk_005b6c50_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -279,7 +280,6 @@ extern void (*g_unk00ab06e4)(void *world, void *obstacle);
 void FUN_005d4480(struct FancyView_005d4480 *v, struct nuvec_s *pos, f32 scale);
 extern WORLDINFO_s *WORLD;
 extern f32 AreaPickupScale;
-extern const f32 g_unk00960c94;
 extern i8 g_unk009ce749;
 
 // GLOBAL: LEGOBATMAN 0x0093648c
@@ -340,7 +340,7 @@ void Unk0048af80(void *unused, char *obj) {
                     ? *(f32 *)(*(char **)(((char *)WORLD) + 0x130) + 0xb8)
                     : AreaPickupScale;
     char *m = (char *)AddGameMessage(g_unk00936e70, (nuvec_s *)pos,
-                                     scale * g_unk00960c94, 0, 0.0f, 0, 0x7f,
+                                     scale * (*(const f32 *)&g_unk00960c94), 0, 0.0f, 0, 0x7f,
                                      0xff, 0x10c7, 0.0f);
     if (m != 0) {
       *(void **)(m + 0x110) = (void *)FUN_005d4480;

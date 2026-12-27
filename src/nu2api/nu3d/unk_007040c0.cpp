@@ -6,12 +6,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/nuthread.h"
 #include "../nulgt_unk_vars.h"
 #include "../numath/numtx.h"
 #include "../numath/numtx_api.h"
+#include "../numath/nutrig_gen_vars.h"
 #include "../numath/nutrig_unk.h"
 #include "nu3d_types.h"
 #include "nucamera.h"
@@ -1305,8 +1307,6 @@ void FUN_006e84c0(char flag);
 void FUN_006e84e0(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth,
                   char flag);
 
-// GLOBAL: LEGOBATMAN 0x0094e324
-extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 // GLOBAL: LEGOBATMAN 0x029f3e50

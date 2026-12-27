@@ -4,6 +4,7 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/sfx_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
@@ -147,7 +148,6 @@ struct CC_Obj_s {
   u8 b3ce;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 extern i32 g_unk00936e34;
 extern f32 g_unk008514cc;
 extern f32 FRAMETIME;
@@ -169,7 +169,7 @@ void CreateCrateDebrisPart(CC_Obj_s *obj, f32 y_offset, f32 arg3) {
   }
   NuMtxSetTranslation(&matrix, &obj->v80);
   matrix.m31 += y_offset;
-  parameters = (*(CC_AddPart_s *)&Default_ADDPART);
+  parameters = (*(CC_AddPart_s *)&(*(ADDPART_s *)&g_unk0095e070));
   parameters.matrix = &matrix;
   parameters.velocity = &velocity;
   parameters.f14 = 0.1f;

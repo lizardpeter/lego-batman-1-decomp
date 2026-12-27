@@ -11,6 +11,7 @@
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrain_unk_vars.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -2995,7 +2996,6 @@ struct Deflector00435ea0 {
   void **pad;
 };
 
-extern ADDPART_s Default_ADDPART;
 
 void PartCollide_3D(PART_s *part);
 struct Unk63a200Obj;
@@ -3029,7 +3029,7 @@ void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed,
                    (i32)(qrand() * (1.0f / 65535.0f) * 10922.0f +
                          (object->facingAngle - 0x1555)));
     }
-    params = Default_ADDPART;
+    params = (*(ADDPART_s *)&g_unk0095e070);
     params.matrix = &matrix;
     params.velocity = &velocity;
     params.startRadius = radius;

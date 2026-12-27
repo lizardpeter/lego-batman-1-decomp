@@ -1632,7 +1632,9 @@ extern i16 g_unk009cd780;
 // GLOBAL: LEGOBATMAN 0x009cd8c4
 i16 g_unk009cd8c4;
 
-extern LEVELDATA_s *(*g_unk009638ac)(i32);
+i32 GetUnk00aca8b4();
+// GLOBAL: LEGOBATMAN 0x009638ac
+LEVELDATA_s * (*g_unk009638ac)(i32) = (LEVELDATA_s *(*)(i32))GetUnk00aca8b4;
 struct FadeSystem {
   i32 SetFade(FADETYPE const &type, u32 frames);
 };

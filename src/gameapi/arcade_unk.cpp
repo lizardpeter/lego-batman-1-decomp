@@ -3,6 +3,7 @@
 #include "arcade_unk_api.h"
 
 #include "../batman/credits_unk_vars.h"
+#include "../batman/hub_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "arcade_unk_vars.h"
 #include "characters_unk_vars.h"
@@ -64,7 +65,6 @@ struct ARCADEITEM_s {
   u16 pad_16;
 };
 
-ARCADE_MODE_s Arcade_Mode[];
 
 // GLOBAL: LEGOBATMAN 0x009cd918
 extern i16 tLEVEL;
@@ -118,7 +118,7 @@ i32 Arcade_GetMode(u32 *flags) {
     return -1;
   }
   if (flags != NULL) {
-    *flags = Arcade_Mode[ArcadeItem.field_c_0xc].field8_0x8;
+    *flags = ((ARCADE_MODE_s *)&g_unk0093f4f0)[ArcadeItem.field_c_0xc].field8_0x8;
   }
   return ArcadeItem.field_c_0xc;
 }
@@ -302,7 +302,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
 // FUNCTION: LEGOBATMAN 0x006486e0
 void Arcade_PlayerKilled(i32 player_index, i32 extra) {
   if ((player_index == 0 || player_index == 1) &&
-      (Arcade_Mode[ArcadeItem.field_c_0xc].field8_0x8 & 1) != 0) {
+      (((ARCADE_MODE_s *)&g_unk0093f4f0)[ArcadeItem.field_c_0xc].field8_0x8 & 1) != 0) {
     if (Players_BothActive()) {
       ++Arcade_PlayerKills.f_0[player_index];
       Arcade_AwardPoint(player_index, 0, extra);
@@ -333,7 +333,8 @@ struct ArcThreshold {
   u32 pad;
 };
 struct ArcadeMode_004de8f0;
-extern ArcadeMode_004de8f0 g_unk0093f4f4[];
+// GLOBAL: LEGOBATMAN 0x0093f4f4
+Unk_0093f4f4_s g_unk0093f4f4;
 extern signed char g_unk0093f550;
 // GLOBAL: LEGOBATMAN 0x00966914
 static f32 g_unk00966914 = 1.0f;
@@ -345,7 +346,7 @@ void PlaySfx(char *name, nuvec_s *position);
 // FUNCTION: LEGOBATMAN 0x00648740
 void Arcade_AIKilled(i32 p) {
   if ((p == 0 || p == 1) &&
-      (((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].flags & 2)) {
+      (((ArcThreshold *)((ArcadeMode_004de8f0 *)&g_unk0093f4f4))[g_unk0093f550].flags & 2)) {
     if (Players_BothActive()) {
       g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
@@ -353,7 +354,7 @@ void Arcade_AIKilled(i32 p) {
         ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
       }
       if (g_unk00aca448.f_0_2[p] >=
-          ((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].threshold) {
+          ((ArcThreshold *)((ArcadeMode_004de8f0 *)&g_unk0093f4f4))[g_unk0093f550].threshold) {
         Arcade_AwardPoint(p, 0, 0);
         g_unk00aca448.f_0_2[0] = 0;
         g_unk00aca448.f_0_2[1] = 0;
@@ -378,7 +379,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
   ArcPlayerB88 *packet;
   i32 other;
   if ((player_index != 0 && player_index != 1) ||
-      (((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].flags & 4) == 0) {
+      (((ArcThreshold *)((ArcadeMode_004de8f0 *)&g_unk0093f4f4))[g_unk0093f550].flags & 4) == 0) {
     return;
   }
   if (Players_BothActive()) {
@@ -388,7 +389,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     }
     packet = object->b88;
     if (packet->count <
-        ((ArcThreshold *)&g_unk0093f4f4)[g_unk0093f550].threshold) {
+        ((ArcThreshold *)((ArcadeMode_004de8f0 *)&g_unk0093f4f4))[g_unk0093f550].threshold) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);

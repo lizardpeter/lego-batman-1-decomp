@@ -11,6 +11,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "cutscene/gcutscn_vars.h"
 #include "gameapi_types.h"
@@ -44,6 +45,7 @@
 #include "sfx_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
 #include "unk_0058b6d0_vars.h"
 #include "unk_00642690_api.h"
@@ -1683,8 +1685,6 @@ struct SnakeAddPart_s {
 };
 
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00966534
 f32 g_unk00966534 = 1.0f;
 
@@ -1717,7 +1717,7 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
     if (NuSpecialExistsFn(special)) {
       SetKillPartMom(&momentum);
       momentum.y += g_unk00966534;
-      params = (*(SnakeAddPart_s *)&Default_ADDPART);
+      params = (*(SnakeAddPart_s *)&(*(ADDPART_s *)&g_unk0095e070));
       params.matrix = &matrix;
       params.velocity = &momentum;
       params.start_radius = 0.1f;
@@ -1770,7 +1770,7 @@ void SnakeBeenHit(SnakeObject_s *object) {
     if (NuSpecialExistsFn(special)) {
       SetKillPartMom(&momentum);
       momentum.y += g_unk00966534;
-      params = (*(SnakeAddPart_s *)&Default_ADDPART);
+      params = (*(SnakeAddPart_s *)&(*(ADDPART_s *)&g_unk0095e070));
       params.matrix = &matrix;
       params.velocity = &momentum;
       params.start_radius = 0.1f;

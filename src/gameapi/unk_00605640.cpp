@@ -29,6 +29,7 @@
 #include "terrain_unk_api.h"
 #include "unk_005b6c50_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_00605640_vars.h"
 #include "unk_0062bf50_api.h"
 #include "unk_00642690_api.h"
 #include "utilities_unk_api.h"
@@ -609,8 +610,12 @@ extern i16 *g_unk00962eb0;
 extern i16 *g_unk00962eb4;
 extern i16 *g_unk00962eb8;
 extern i16 *g_unk00962ebc;
-extern i16 *g_unk00962ec0;
-extern i16 *g_unk00962ec4;
+extern i16 g_unk009619fc;
+// GLOBAL: LEGOBATMAN 0x00962ec0
+i16 *g_unk00962ec0 = (i16 *)&g_unk009619fc;
+extern i16 g_unk00961a04;
+// GLOBAL: LEGOBATMAN 0x00962ec4
+i16 *g_unk00962ec4 = (i16 *)&g_unk00961a04;
 struct PickSub00606430 {
   char pad0[0xc];
   i32 *tbl;

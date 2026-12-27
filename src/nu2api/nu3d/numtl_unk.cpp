@@ -2,6 +2,7 @@
 
 #include "numtl_unk_api.h"
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../nucore/common.h"
 #include "../nucore/nuthread.h"
 #include "../nulgt_unk_vars.h"
@@ -409,7 +410,6 @@ static void FUN_006e5b20(i32 mode) {
     break;
   }
 }
-extern u8 PCDeviceStateCacheEnabled;
 extern i32 g_unk009d6b64;
 // Stand-in for 0x006e5bb0 (lives in pc/nutex_pc.cpp): gives FUN_006efba0 its
 // register convention.

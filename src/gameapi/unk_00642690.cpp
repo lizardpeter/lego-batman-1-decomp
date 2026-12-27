@@ -21,6 +21,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "sfx_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
@@ -706,8 +707,6 @@ struct PART_s;
 struct ADDPART_s {
   u32 w[0x36];
 };
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00960e10
 extern i32 g_unk00960e10;
 // GLOBAL: LEGOBATMAN 0x00966704
@@ -829,7 +828,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
       fa[13] = h + (f64)0.1f;
     }
   }
-  ADDPART_s part = Default_ADDPART;
+  ADDPART_s part = (*(ADDPART_s *)&g_unk0095e070);
   part.w[0] = (u32)&A;
   if (mode == 0) {
     *(u32 *)(*(char **)(obj + 0x9bc) + 0xa0) |= 0x40000000;

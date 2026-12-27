@@ -8,6 +8,7 @@
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nusound/nusound_api.h"
 #include "anim_unk.h"
@@ -25,6 +26,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_vars.h"
 
@@ -249,8 +251,6 @@ struct Unk00665120Part {
   u32 w[0x36];
 };
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00967cf4
 f32 g_unk00967cf4 = 5.5f;
 // GLOBAL: LEGOBATMAN 0x00967cf8
@@ -280,7 +280,7 @@ void FUN_00665120(char *o) {
   }
   GameCam_HitJudder();
   FUN_00664f90(o, m);
-  part = (*(Unk00665120Part *)&Default_ADDPART);
+  part = (*(Unk00665120Part *)&(*(ADDPART_s *)&g_unk0095e070));
   part.w[0] = (u32)m;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11e) = (i8)g_unk00967d08;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);

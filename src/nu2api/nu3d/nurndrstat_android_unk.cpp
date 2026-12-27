@@ -3,6 +3,7 @@
 
 #include "nurndrstat_android_unk_api.h"
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../nucore/common.h"
 #include "../numath/nufloat.h"
 #include "../numath/nutrig_unk.h"
@@ -224,8 +225,6 @@ static void SetDepthMode(i32 mode) {
     break;
   }
 }
-// GLOBAL: LEGOBATMAN 0x0094e324
-extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009a195c
 f32 g_unk009a195c = -1.0f;
 // GLOBAL: LEGOBATMAN 0x009d6b64

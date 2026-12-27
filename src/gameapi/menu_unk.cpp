@@ -42,6 +42,7 @@ typedef struct MENUFNINFO_s {
 } MENUFNINFO;
 
 #include "../nu2api/nu3d/numtl.h"
+#include "menu_unk_vars.h"
 #include "menu_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x0099e4e0
@@ -85,8 +86,9 @@ f32 dme_sy = 1.0f;
 static i32 header_r = 0;
 // GLOBAL: LEGOBATMAN 0x00ad6984
 static i32 header_g = 0;
+void APIMenuDrawGameState(f32 x, f32 y, i32 highlight, i32 slot);
 // GLOBAL: LEGOBATMAN 0x0099e3a8
-extern void (*drawslotinfofn)(f32, f32, i32, i32);
+void (*drawslotinfofn)(f32, f32, i32, i32) = (void (*)(f32, f32, i32, i32))APIMenuDrawGameState;
 // GLOBAL: LEGOBATMAN 0x00ad7308
 i32 MenuFadeEnabled;
 // GLOBAL: LEGOBATMAN 0x00ad731c
@@ -409,8 +411,9 @@ i32 GameMenuLevel = -1;
 // from saga-pc gameapi/gamemenuall.cpp
 struct MENU_s;
 
+void APIMenuDrawMemCardSlots(MENU *menu, f32 y);
 // GLOBAL: LEGOBATMAN 0x0099e3ac
-extern void (*drawslotsfn)(struct MENU_s *, f32);
+void (*drawslotsfn)(struct MENU_s *, f32) = (void (*)(MENU_s *, f32))APIMenuDrawMemCardSlots;
 
 // FUNCTION: LEGOBATMAN 0x006bf410
 void MenuInitialise(MENUFNINFO *menu_info, i32 menu_id_count,
@@ -505,8 +508,9 @@ struct MENU_s;
 
 // GLOBAL: LEGOBATMAN 0x00ad7318
 void (*predrawfn)(MENU_s *menu);
+void DrawMenuHeader(void);
 // GLOBAL: LEGOBATMAN 0x0099e3b0
-extern void (*headerdrawfn)(void);
+void (*headerdrawfn)(void) = (void (*)())DrawMenuHeader;
 
 // FUNCTION: LEGOBATMAN 0x006bf530
 void MenuSetPreDrawFn(void (*fn)(MENU_s *menu)) { predrawfn = fn; }

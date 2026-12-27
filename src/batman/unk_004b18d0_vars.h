@@ -16,3 +16,7 @@ extern "C"
 extern "C"
 #endif
     extern i16 g_unk009cd948;
+
+struct LEVELDATA_s;
+// GLOBAL: LEGOBATMAN 0x009638ac
+extern LEVELDATA_s *(*g_unk009638ac)(i32);

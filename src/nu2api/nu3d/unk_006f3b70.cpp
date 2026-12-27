@@ -5,6 +5,7 @@
 
 #include "unk_006f3b70_api.h"
 
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../../gameapi/unk_0058b6d0_vars.h"
 #include "../nucore/common.h"
 #include "../nucore/nuthread.h"
@@ -1398,9 +1399,9 @@ i32 FrameShaderMaterialFirstCall = 1;
 // GLOBAL: LEGOBATMAN 0x009a21c4
 u32 g_unk009a21c4[4] = {0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000};
 // GLOBAL: LEGOBATMAN 0x009a2080
-extern f32 ClipOutcodeMinusOne[4];
+f32 ClipOutcodeMinusOne[4] = {-1.0f, -1.0f, -1.0f, -1.0f};
 // GLOBAL: LEGOBATMAN 0x009a20a0
-extern f32 ClipFarLimits[4];
+f32 ClipFarLimits[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 // GLOBAL: LEGOBATMAN 0x029e640c
 f32 zx;
 // GLOBAL: LEGOBATMAN 0x029f3414
@@ -4197,7 +4198,8 @@ union NUPRIM_SBP {
 };
 struct PrimStream_s;
 f32 NuPrimXScale = 1.0f;
-extern f32 NuPrimYScale;
+// GLOBAL: LEGOBATMAN 0x009a1a74
+f32 NuPrimYScale = 1.0f;
 f32 NuPrimXBias;
 // GLOBAL: LEGOBATMAN 0x029dcd48
 f32 NuPrimYBias;
@@ -4275,7 +4277,6 @@ extern void *g_unk029d1040;
 
 i32 g_unk029dcd40;
 
-extern f32 g_unk009a1a74;
 
 
 // FUNCTION: LEGOBATMAN 0x006ef3d0
@@ -4284,17 +4285,17 @@ void FUN_006ef3d0(i32 mode) {
   switch (mode) {
   case 0:
     NuPrimXScale = 0.003125f;
-    g_unk009a1a74 = -0.008928571827709675f;
+    NuPrimYScale = -0.008928571827709675f;
     NuPrimXBias = -1.0f;
     NuPrimYBias = 1.0f;
     break;
   case 1:
-    g_unk009a1a74 = NuPrimXScale = 1.0f;
+    NuPrimYScale = NuPrimXScale = 1.0f;
     NuPrimYBias = NuPrimXBias = 0.0f;
     break;
   case 2:
     NuPrimXScale = 2.0f;
-    g_unk009a1a74 = -2.0f;
+    NuPrimYScale = -2.0f;
     NuPrimXBias = -1.0f;
     NuPrimYBias = 1.0f;
     break;
@@ -4691,8 +4692,6 @@ extern "C" void PCDeviceSetVertexDeclaration(i32);
 void FUN_006964a0(char *, Unk006f6410Obj *);
 // GLOBAL: LEGOBATMAN 0x029dcbf4
 extern Unk006f6410Obj *g_unk029dcbf4;
-// GLOBAL: LEGOBATMAN 0x0094e324
-extern u8 PCDeviceStateCacheEnabled;
 // GLOBAL: LEGOBATMAN 0x009d6b64
 extern i32 g_unk009d6b64;
 

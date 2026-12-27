@@ -184,7 +184,6 @@ symbol	kind
 ?g_menuMultisampleMode@@3HA	data
 ?g_menuShadowsLocked@@3HA	data
 ?g_nameFlags00672220@@3PAUNameFlag00672220@@A	data
-?g_nuConsole@@3VCNuConsole@@A	data
 ?g_nuCritSecUnlocked@@3JA	data
 ?g_nuPCWindow@@3PAUHWND__@@A	data
 ?g_nuPSFileHandles@@3PAPAXA	data
@@ -477,7 +476,6 @@ symbol	kind
 ?g_unk009cceb0@@3HA	data
 ?g_unk009cceb4@@3HA	data
 ?g_unk009cd8ec@@3FA	data
-?g_unk009d0380@@3UUnk_009d0380_s@@A	data
 ?g_unk009d5854@@3PADA	data
 ?g_unk009d5898@@3PADA	data
 ?g_unk009d58c4@@3PADA	data

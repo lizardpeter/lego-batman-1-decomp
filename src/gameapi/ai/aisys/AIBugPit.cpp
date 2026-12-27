@@ -19,6 +19,7 @@
 #include "../../../nu2api/numath/nuplane.h"
 #include "../../../nu2api/numath/nurand.h"
 #include "../../../nu2api/numath/nutrig.h"
+#include "../../../nu2api/numath/nutrig_gen_vars.h"
 #include "../../../nu2api/numath/nutrig_unk.h"
 #include "../../apiobject_unk_vars.h"
 #include "../../gameapi_types.h"

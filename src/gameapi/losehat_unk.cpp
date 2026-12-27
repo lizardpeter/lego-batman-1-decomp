@@ -2,11 +2,13 @@
 
 #include "losehat_unk_api.h"
 
+#include "../batman/players_unk_vars.h"
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nurand.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
 #include "gameapi_types.h"
@@ -20,6 +22,7 @@
 #include "area_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005cf5c0_api.h"
 #include "utilities_unk_api.h"
 
@@ -134,7 +137,6 @@ struct HatAddPart {
   u8 padd5c;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 struct PART_s;
 struct AddPartParams;
 void FUN_0065bb40(void *);
@@ -191,8 +193,6 @@ extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x0095eb6c
 extern char *txt_UNKNOWN;
 struct Unk62c8e0Rgb;
-// GLOBAL: LEGOBATMAN 0x00960694
-extern Unk62c8e0Rgb g_unk00960694[];
 
 struct KpObj;
 void LoseHat(GameObject_s *object);
@@ -255,9 +255,9 @@ void FUN_0065bb40(void *vp) {
       if (Player[0] != 0 && (Player[0]->flags1fc & 0x80) && Player[1] != 0 &&
           (Player[1]->flags1fc & 0x80))
         msg.b4f = (other->b24c ? 2 : 8) | 4;
-      msg.red = ((u8(*)[3]) & g_unk00960694)[other->b24c][0];
-      msg.green = ((u8(*)[3]) & g_unk00960694)[other->b24c][1];
-      msg.blue = ((u8(*)[3]) & g_unk00960694)[other->b24c][2];
+      msg.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][0];
+      msg.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][1];
+      msg.blue = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][2];
       msg.alpha =
           (u8)(i32)(NuSinApprox(
                         (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
@@ -317,7 +317,7 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
     NuVecRotateX(&dir, &dir, qrand());
     vel = &dir;
   }
-  HatAddPart params = (*(HatAddPart *)&Default_ADDPART);
+  HatAddPart params = (*(HatAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   params.f14 = 0.1f;
   params.f18 = 0.1f;
   params.gravity = -5.0f;

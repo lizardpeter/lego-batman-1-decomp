@@ -8,6 +8,7 @@
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/nutrig_gen_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/apiobject_unk_api.h"
@@ -434,7 +435,6 @@ struct numtx_s;
 extern numtx_s *pNuCam;
 extern GAMECAMERA_s *GameCam;
 struct NURAND_s;
-extern NURAND_s GAMERAND;
 struct numtx_s;
 struct GAMECAMERA_s;
 struct NURAND_s;
@@ -480,11 +480,11 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
         world->inner->effects->snow[10] == -1) {
       nuvec_s q;
       q.x =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->x;
+          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->x;
       q.y =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->y;
+          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->y;
       q.z =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->z;
+          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->z;
       AddGameMessage("!!snow!!!", &q, 1.0f, 0, 0.0f, 200, 200, 200, 0x87, 0.0f);
     }
   } else if (type == g_unk009ce74a) {
@@ -510,11 +510,11 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
         world->inner->effects->leaf[10] == -1) {
       nuvec_s q;
       q.x =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->x;
+          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->x;
       q.y =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->y;
+          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->y;
       q.z =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->z;
+          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->z;
       AddGameMessage("!!leaf!!!", &q, 1.0f, 0, 0.0f, 0, 200, 0, 0x87, 0.0f);
     }
   }
