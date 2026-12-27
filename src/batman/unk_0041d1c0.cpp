@@ -755,7 +755,8 @@ void FUN_0041e4f0(char *obj) {
 }
 // write it here
 
-f32 g_unk02a14db0;
+// GLOBAL: LEGOBATMAN 0x02a14db0
+extern f32 animduration_blendouttime;
 struct AnimTabs {
   char pad0[8];
   u8 **a;
@@ -779,7 +780,7 @@ void ResetCharacterIdle(char *obj, i32 mode, i32 anim) {
     *(f32 *)(obj + 0x288) = AnimDuration(*(i16 *)(obj + 0x15b0),
                                          *(i16 *)(obj + 0x28c), 0.0f, 0.0f, 0) *
                                 lo -
-                            g_unk02a14db0;
+                            animduration_blendouttime;
   } else {
     *(f32 *)(obj + 0x288) = qrand() * (f64)(1.0f / 65535.0f) * 7.0 + 8.0;
   }
@@ -847,7 +848,7 @@ static __declspec(noinline) void FUN_0041e790(char *obj, i32 arg) {
     *(f32 *)(obj + 0x288) = AnimDuration(*(i16 *)(obj + 0x15b0),
                                          *(i16 *)(obj + 0x28c), 0.0f, 0.0f, 0) *
                                 repetitions -
-                            g_unk02a14db0;
+                            animduration_blendouttime;
   } else {
     ResetCharacterIdle(obj, 0, arg);
   }
@@ -2145,7 +2146,7 @@ u32 Unk_GetByte16_005d4830(const u8 *p);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void FUN_005f9110(nuvec_s *normal, nuvec_s *movement, nuvec_s *result,
                   i32 mode);
-void NewTerrainScaleYMask(nuvec_s *position, nuvec_s *movement, u8 *hit_flags,
+extern "C" void NewTerrainScaleYMask(nuvec_s *position, nuvec_s *movement, u8 *hit_flags,
                           i32 object_index, f32 radius, f32 collision_radius,
                           f32 object_scale, i32 embedded_retry, i32 scan_flags,
                           i32 terrain_mask);
