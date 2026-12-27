@@ -271,7 +271,6 @@ typedef struct CUT_CHARACTER_ANIMATION { // size 0x64
 typedef struct cut_scene_load_s CUT_SCENE_LOAD;
 typedef struct cut_load_character_s CUT_LOAD_CHARACTER;
 typedef struct cut_load_character_instance_s CUT_LOAD_CHARACTER_INSTANCE;
-typedef struct cut_locator_function_entry_s CUT_LOCATOR_FUNCTION_ENTRY;
 #ifdef __cplusplus
 #endif
 
@@ -588,19 +587,6 @@ typedef struct cut_load_trigger_instance_s {
   CUT_LOAD_TRIGGER_STATE *states;
 } CUT_LOAD_TRIGGER_INSTANCE;
 
-/* A locator function by name (CutFindLocatorFunction): reset when its scene
- * restarts, update every frame. */
-struct cut_locator_function_entry_s { // size 0x14
-  char *name;                         // 0x00
-  u32 unknown_04;                     // 0x04
-  void (*reset)(struct instnugcutscene_s *, CUT_LOAD_LOCATOR_SYSTEM *,
-                CUT_LOAD_LOCATOR_INSTANCE *,
-                CUT_LOAD_LOCATOR *); // 0x08
-  u32 unknown_0c;                    // 0x0c
-  void (*update)(struct instnugcutscene_s *, CUT_LOAD_LOCATOR_SYSTEM *,
-                 CUT_LOAD_LOCATOR_INSTANCE *, CUT_LOAD_LOCATOR *, f32, NUMTX *,
-                 i32); // 0x10
-};
 
 /* cut_script_node_s.type: the cut scene script command each node holds
  * (NuScriptLoadCommands keywords). */
@@ -6788,10 +6774,10 @@ void Unk_006c9040(void) { g_listA_ad74d0 = 0; }
 
 
 // FUNCTION: LEGOBATMAN 0x006c9050
-void Unk_006c9050(i32 v) {
+void Unk_006c9050(CUT_LOCATOR_FUNCTION_ENTRY *functions) {
   g_listA_ad74d0 = 0;
   active_cutscene_instances = 0;
-  CutSceneLocatorFunctions = (CUT_LOCATOR_FUNCTION_ENTRY *)v;
+  CutSceneLocatorFunctions = functions;
   NuMtxSetIdentity(&(*(numtx_s *)&g_unk00ad75f0));
 }
 

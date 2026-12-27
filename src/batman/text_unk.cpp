@@ -181,7 +181,7 @@ i32 g_unk009be594;
 i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
 i32 g_unk009be59c;
-i32 g_unk0093555c = (i32) "GAME.DAT";
+char *g_unk0093555c[7] = {"GAME.DAT", "HERO1.DAT", "HERO2.DAT", "HERO3.DAT", "VILLAIN1.DAT", "VILLAIN2.DAT", "VILLAIN3.DAT"};
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 char *g_unk00940ef4 = "null.ico";
@@ -217,7 +217,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   InitPadDescriptors((const u16 *)first, NULL, (const u16 *)third, NULL, order);
 
   NuInitHardware(&permbuffer_base, &superbuffer_end, 4, g_unk009be59c, 0x18,
-                 &g_unk0093555c, 7, 6, g_unk0093546c, 7, g_unk009be5a0, 0x19,
+                 g_unk0093555c, 7, 6, g_unk0093546c, 7, g_unk009be5a0, 0x19,
                  "game.dat", 8, &__ImageBase, 0x12, g_unk00a96070 ? 8 : 0, 0x21,
                  0x200, g_unk00a96070 ? 0x100 : 0xe0, 0x1a, 0x602, 0x15, 1, 5,
                  &g_unk009be594, g_unk00a28b4c ? 0x1c : 0xa, 0, 0x640, 0, 0,

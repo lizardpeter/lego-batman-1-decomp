@@ -96,6 +96,8 @@
 #include "../../batman/job_occlusion_api.h"
 #include "../nucore/virtualstackallocator.h"
 
+// GLOBAL: LEGOBATMAN 0x029e3c70
+f32 g_unk029e3c70[84];
 // GLOBAL: LEGOBATMAN 0x029f4018
 Unk_029f4018_s g_unk029f4018;
 
@@ -13746,7 +13748,7 @@ static char g_texAnmNames[0x40][0x15];
 // GLOBAL: LEGOBATMAN 0x029f3414
 f32 zy;
 // GLOBAL: LEGOBATMAN 0x029f3d90
-static i32 g_unk029f3d90;
+static nucamera_s g_unk029f3d90;
 // GLOBAL: LEGOBATMAN 0x029f3e02
 unsigned char ForceEulerToQuat;
 // GLOBAL: LEGOBATMAN 0x029f3e03
@@ -16302,16 +16304,6 @@ extern i32 g_unk009a1e4c;
 // GLOBAL: LEGOBATMAN 0x009a6f10
 NUMTX g_unk009a6f10 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-// GLOBAL: LEGOBATMAN 0x029e3c70
-extern f32 g_unk029e3c70[16];
-// GLOBAL: LEGOBATMAN 0x029e3cb0
-extern f32 g_unk029e3cb0[16];
-// GLOBAL: LEGOBATMAN 0x029e3cf0
-f32 g_unk029e3cf0[16];
-// GLOBAL: LEGOBATMAN 0x029e3d40
-extern f32 g_unk029e3d40[16];
-// GLOBAL: LEGOBATMAN 0x029e3d80
-extern f32 g_unk029e3d80[16];
 
 // Gribb/Hartmann extraction of the four side planes (right, left, top,
 // bottom) from a clip matrix, four floats per plane, one column at a time.
@@ -16914,7 +16906,6 @@ struct Cam716b20 {
 
 struct nucamera_s;
 nucamera_s NuPortalRestoreCamera;
-extern i32 g_unk029f3d90;
 struct Cam716b20;
 Cam716b20 *NuPortalCameraSelect;
 
@@ -16933,7 +16924,7 @@ void SetCameraUnk716b20(Cam716b20 *cam) {
 // FUNCTION: LEGOBATMAN 0x00716b80
 void Unk_00716b80(void) {
   if ((i32)NuPortalCameraSelect == 1) {
-    NuCameraSet((nucamera_s *)(Cam716b20 *)&g_unk029f3d90);
+    NuCameraSet(&g_unk029f3d90);
   }
 }
 
@@ -16957,32 +16948,32 @@ extern "C" i32 NuCameraClipTestExtentsAxisAligned(nuvec_s *center,
   } distance;
   struct BoundProjection radius;
 
-  f32 saved_far = g_unk029e3cf0[12];
+  f32 saved_far = g_unk029e3c70[44];
   if (far_clip != 0.0f) {
-    g_unk029e3cf0[12] -= global_camera.far_clip;
-    g_unk029e3cf0[12] += far_clip;
+    g_unk029e3c70[44] -= global_camera.far_clip;
+    g_unk029e3c70[44] += far_clip;
   }
   NuVecMtxTransform(&distance.sides, center, (numtx_s *)g_unk029e3c70);
   distance.fourth = (center->x * g_unk029e3c70[3]) +
                     (center->y * g_unk029e3c70[7]) +
                     (center->z * g_unk029e3c70[11]) + g_unk029e3c70[15];
-  distance.far_plane = (center->x * g_unk029e3cf0[0]) +
-                       (center->y * g_unk029e3cf0[4]) +
-                       (center->z * g_unk029e3cf0[8]) + g_unk029e3cf0[12];
-  distance.near_plane = (center->x * g_unk029e3cf0[1]) +
-                        (center->y * g_unk029e3cf0[5]) +
-                        (center->z * g_unk029e3cf0[9]) + g_unk029e3cf0[13];
-  NuVecMtxTransform(&radius.sides, extent, (numtx_s *)g_unk029e3d40);
-  radius.fourth = (extent->x * g_unk029e3d40[3]) +
-                  (extent->y * g_unk029e3d40[7]) +
-                  (extent->z * g_unk029e3d40[11]);
-  radius.far_plane = (extent->x * g_unk029e3cf0[2]) +
-                     (extent->y * g_unk029e3cf0[6]) +
-                     (extent->z * g_unk029e3cf0[10]);
-  radius.near_plane = (extent->x * g_unk029e3cf0[3]) +
-                      (extent->y * g_unk029e3cf0[7]) +
-                      (extent->z * g_unk029e3cf0[11]);
-  g_unk029e3cf0[12] = saved_far;
+  distance.far_plane = (center->x * g_unk029e3c70[32]) +
+                       (center->y * g_unk029e3c70[36]) +
+                       (center->z * g_unk029e3c70[40]) + g_unk029e3c70[44];
+  distance.near_plane = (center->x * g_unk029e3c70[33]) +
+                        (center->y * g_unk029e3c70[37]) +
+                        (center->z * g_unk029e3c70[41]) + g_unk029e3c70[45];
+  NuVecMtxTransform(&radius.sides, extent, (numtx_s *)(g_unk029e3c70 + 52));
+  radius.fourth = (extent->x * g_unk029e3c70[55]) +
+                  (extent->y * g_unk029e3c70[59]) +
+                  (extent->z * g_unk029e3c70[63]);
+  radius.far_plane = (extent->x * g_unk029e3c70[34]) +
+                     (extent->y * g_unk029e3c70[38]) +
+                     (extent->z * g_unk029e3c70[42]);
+  radius.near_plane = (extent->x * g_unk029e3c70[35]) +
+                      (extent->y * g_unk029e3c70[39]) +
+                      (extent->z * g_unk029e3c70[43]);
+  g_unk029e3c70[44] = saved_far;
 
   if (distance.sides.x < -radius.sides.x ||
       distance.sides.y < -radius.sides.y ||
@@ -16993,14 +16984,14 @@ extern "C" i32 NuCameraClipTestExtentsAxisAligned(nuvec_s *center,
   }
   if (distance.sides.x < radius.sides.x || distance.sides.y < radius.sides.y ||
       distance.sides.z < radius.sides.z || distance.fourth < radius.fourth) {
-    NuVecMtxTransform(&distance.sides, center, (numtx_s *)g_unk029e3cb0);
-    distance.fourth = center->x * g_unk029e3cb0[3] +
-                      center->y * g_unk029e3cb0[7] +
-                      center->z * g_unk029e3cb0[11] + g_unk029e3cb0[15];
-    NuVecMtxTransform(&radius.sides, extent, (numtx_s *)g_unk029e3d80);
-    radius.fourth = extent->x * g_unk029e3d80[3] +
-                    extent->y * g_unk029e3d80[7] +
-                    extent->z * g_unk029e3d80[11] + g_unk029e3d80[15];
+    NuVecMtxTransform(&distance.sides, center, (numtx_s *)(g_unk029e3c70 + 16));
+    distance.fourth = center->x * g_unk029e3c70[19] +
+                      center->y * g_unk029e3c70[23] +
+                      center->z * g_unk029e3c70[27] + g_unk029e3c70[31];
+    NuVecMtxTransform(&radius.sides, extent, (numtx_s *)(g_unk029e3c70 + 68));
+    radius.fourth = extent->x * g_unk029e3c70[71] +
+                    extent->y * g_unk029e3c70[75] +
+                    extent->z * g_unk029e3c70[79] + g_unk029e3c70[83];
     if (distance.sides.x < radius.sides.x ||
         distance.sides.y < radius.sides.y ||
         distance.sides.z < radius.sides.z || distance.fourth < radius.fourth) {
@@ -30296,7 +30287,7 @@ void NuPortalDrawDebugBox(NUVEC *center, NUVEC *extent, i32 colour) {
   minimum.y = center->y - extent->y;
   minimum.z = center->z - extent->z;
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet((nucamera_s *)&g_unk029f3d90);
+    NuCameraSet(&g_unk029f3d90);
   }
   NuRndrBoundingBox(&minimum, &maximum, &numtx_identity, colour);
   if (((i32)NuPortalCameraSelect) == 1) {
@@ -30316,7 +30307,7 @@ static void drawFullPortal(NUPORTAL *portal, NUGSCNROOM *room) {
     return;
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet((nucamera_s *)&g_unk029f3d90);
+    NuCameraSet(&g_unk029f3d90);
   }
   for (i = 0; i < portal->vertex_count; ++i) {
     NUVEC *a = &portal->vertices[i];
@@ -30426,7 +30417,7 @@ void drawInitialFrustum(void) {
     NuVecAdd(&corners[i], &corners[i], &NuPortalWorldCamera);
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet((nucamera_s *)&g_unk029f3d90);
+    NuCameraSet(&g_unk029f3d90);
   }
   for (i = 0; i < 4; ++i) {
     NUVEC *a = &corners[i];
@@ -30472,7 +30463,7 @@ static void drawPartialPortal(NUPORTAL *portal, NUGSCNROOM *room,
     NuPlnLine3(&portal->plane, &NuPortalWorldCamera, &rays[i], &corners[i]);
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet((nucamera_s *)&g_unk029f3d90);
+    NuCameraSet(&g_unk029f3d90);
   }
   drawPortalRectangle(minimum, maximum, 0xff00);
   for (i = 0; i < 4; ++i) {
@@ -36097,7 +36088,7 @@ void NuRndrEndScene(void) {
   if ((*(Unk00737dc0Scene *)&g_unk029f2b30).dyn_light_count != 0 && scene_id != -1) {
     (*(Unk00737dc0Scene *)&g_unk029f2b30).scene_id = -1;
   }
-  ((Unk00737dc0Scene *)&g_unk029e3dc0)[g_unk029df988] = (*(Unk00737dc0Scene *)&g_unk029f2b30);
+  ((Unk00737dc0Scene *)g_unk029e3dc0)[g_unk029df988] = (*(Unk00737dc0Scene *)&g_unk029f2b30);
   g_unk029df988 += 1;
 }
 
@@ -36157,7 +36148,7 @@ void *FUN_007380a0(void *scene_in, void *context) {
     result->flags |= 1;
   }
   if (((i32)NuPortalCameraSelect) == 1) {
-    NuCameraSet((nucamera_s *)&g_unk029f3d90);
+    NuCameraSet(&g_unk029f3d90);
   }
   return result;
 }

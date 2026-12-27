@@ -473,6 +473,7 @@ struct COLLECTION_s {
   u16 count_y;            // 0x06
   u8 pad8[0x10 - 0x8];
   f32 unknown_10; // 0x10
+  f32 unknown_14; // 0x14
 };
 struct CollectEntry_s;
 struct Unk00640b80Collection;

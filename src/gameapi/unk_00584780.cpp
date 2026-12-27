@@ -1764,7 +1764,7 @@ extern "C" void SetSfxBitOnByIndex(i32 index);
 f32 CameraEmitterDistance(NUVEC *pos);
 extern NUMTX numtx_identity;
 // GLOBAL: LEGOBATMAN 0x009f7808
-extern u8 debris_object_switches[4]; // debris_object_switches
+extern u8 debris_object_switches[0x80]; // debris_object_switches
 
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00586870

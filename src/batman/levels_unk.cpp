@@ -4170,8 +4170,8 @@ i32 ShopComputer::RenderInfoText(const char *a, const char *s, i32 f) const {
 
 // FUNCTION: LEGOBATMAN 0x00515540
 void ShopComputer ::RenderItemsCutscenes() {
-  const char *a = (const char *)GetUnk009ccca8Ptr();
-  char *s = (char *)GetUnk009ccc48Ptr();
+  const char *a = GetUnk009ccca8Ptr();
+  char *s = GetUnk009ccc48Ptr();
   if (s && NuStrLen(s)) {
     RenderInfoText(a, s, 0);
     return;
@@ -5085,7 +5085,7 @@ extern char **TTab;
 
 // FUNCTION: LEGOBATMAN 0x00517d40
 void ShopComputer::RenderItemsGeneric() {
-  const char *a = (const char *)GetUnk009ccca8Ptr();
+  const char *a = GetUnk009ccca8Ptr();
   const char *b = (const char *)GetUnk009ccc48Ptr();
   if (GetUnk009ccd48() < 0 || RenderInfoText(a, b, 1) != 0)
     RenderCostText(GetUnk009ccd48());
@@ -5108,7 +5108,7 @@ void ShopComputer::RenderItemsHints() {
     RenderText(TTab[*((i16 *)hintsys.active_hint)], v, 0.036000002f, 0, 0x80, 0x80,
                0x80, alpha, 0x38, 0);
   } else {
-    const char *a = (const char *)GetUnk009ccca8Ptr();
+    const char *a = GetUnk009ccca8Ptr();
     const char *b = (const char *)GetUnk009ccc48Ptr();
     i32 c = GetUnk009ccd48();
     if (c < 0 || RenderInfoText(a, b, 1) != 0)

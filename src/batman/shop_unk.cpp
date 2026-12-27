@@ -1394,12 +1394,12 @@ char *FUN_004e8a50(i32 n) {
 void Unk_004e8b10(void) {}
 
 // FUNCTION: LEGOBATMAN 0x004e8b20
-i32 g_unk009ccca8;
-i32 *GetUnk009ccca8Ptr() { return &g_unk009ccca8; }
+char g_unk009ccca8[0x40];
+char *GetUnk009ccca8Ptr() { return g_unk009ccca8; }
 
 // FUNCTION: LEGOBATMAN 0x004e8b30
-i32 g_unk009ccc48;
-i32 *GetUnk009ccc48Ptr() { return &g_unk009ccc48; }
+char g_unk009ccc48[0x40];
+char *GetUnk009ccc48Ptr() { return g_unk009ccc48; }
 
 // FUNCTION: LEGOBATMAN 0x004e8b40
 i32 g_unk00943d74 = 1094795585;
@@ -1764,14 +1764,14 @@ static void DrawSubItemMenu2D(void) {
       }
     }
   }
-  *(u8 *)&g_unk009ccc48 = 0;
-  *(u8 *)&g_unk009ccca8 = 0;
+  g_unk009ccc48[0] = 0;
+  g_unk009ccca8[0] = 0;
   if (g_unk009ccbe4 > 0.0f) {
     if (show_name) {
       if (sub && has_sub) {
-        NuStrCpy((char *)&g_unk009ccc48, sub);
+        NuStrCpy(g_unk009ccc48, sub);
       }
-      NuStrCpy((char *)&g_unk009ccca8, name);
+      NuStrCpy(g_unk009ccca8, name);
     }
     if (buyable && item) {
       g_unk009ccd48 = item->price;
@@ -2590,8 +2590,8 @@ static int FUN_004ecaa0(int x, char *p) {
 void Unk004ecb50() {
   if (g_unk009ccd14 != 0) {
     void (*fn)() = g_unk009ccc88;
-    *(u8 *)&g_unk009ccc48 = 0;
-    *(u8 *)&g_unk009ccca8 = 0;
+    g_unk009ccc48[0] = 0;
+    g_unk009ccca8[0] = 0;
     if (fn != 0) {
       fn();
     }

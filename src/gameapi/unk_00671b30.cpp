@@ -1449,8 +1449,7 @@ void CustomiserInternal::MenuProcessInput() {
     if (Customiser_GetSlotState_00610300(sl) == 0) {
       f74[sl] = 0.0f;
     }
-    // HubMissionActive[0]/1 lie right after HubFreePlayModel.f_0[2].
-    if (((u8 *)&HubFreePlayModel.f_0[2])[k] != 0) {
+    if (HubMissionActive[k] != 0) {
       if ((a & GAMEPAD_DUP) != 0 || (b & GAMEPAD_DUP) != 0) {
         SignalCyclePart(sl, 1);
       } else if ((a & GAMEPAD_DDOWN) != 0 || (b & GAMEPAD_DDOWN) != 0) {

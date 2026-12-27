@@ -7309,7 +7309,7 @@ struct PtEff {
   char pad44[0x3e0 - 0x44];
   i32 sound_data[12];
 };
-u8 debris_object_switches[4];
+u8 debris_object_switches[0x80];
 struct nuvec_s;
 struct nuvec_s;
 nuvec_s *g_unk_00a28c9c;

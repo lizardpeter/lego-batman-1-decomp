@@ -1961,7 +1961,7 @@ typedef void (*GCutsceneCallback)(void *);
 typedef void (*GCutsceneItemCallback)(int index, GCutscene *cs, float t,
                                       void *user);
 
-i32 g_unk00963b88 = (i32) "blaster";
+CUT_LOCATOR_FUNCTION_ENTRY g_unk00963b88[2] = {{"blaster", 0, 0, 0, (void (*)(instnugcutscene_s *, cut_load_locator_system_s *, cut_load_locator_instance_s *, cut_load_locator_s *, f32, numtx_s *, i32))LocatorFunction_Blaster}};
 void CutScene_Cb_0061bb10(int index, GCutscene *cs, float t, i32 paused);
 void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
                             CutEvalCharacterInstance *instance,
@@ -2775,7 +2775,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
 // FUNCTION: LEGOBATMAN 0x0061cc40
 void CutScenes_InitSystem(i32 system) {
   (*(i32 *)&CutSceneSys) = system;
-  Unk_006c9050((i32)&g_unk00963b88);
+  Unk_006c9050(g_unk00963b88);
   GCutsceneSetCallback_ad7590((GCutsceneItemCallback)CutScene_Cb_0061bb10);
   GCutsceneSetCallback_ad759c((GCutsceneCallback)CutScene_Cb_0061a710);
   GCutsceneSetCallback_ad75a8(

@@ -128,11 +128,6 @@ typedef struct Unk_029dcc34_s { // size 0xc
 // GLOBAL: LEGOBATMAN 0x029dcc34
 extern Unk_029dcc34_s g_unk029dcc34;
 
-typedef struct Unk_029e3dfc_s { // size 0x2584
-  u8 pad_0[0x2584];
-} Unk_029e3dfc_s;
-// GLOBAL: LEGOBATMAN 0x029e3dfc
-extern Unk_029e3dfc_s g_unk029e3dfc;
 
 typedef struct Unk_00b0bb00_s { // size 0x520
   u8 pad_0[0x520];
@@ -214,8 +209,3 @@ extern f32 ClipFarLimits[4];
 // Variables of nu3d_pc_includes.cpp that other files use or that are one object.
 // Names of the form f_<offset> are made up.
 
-typedef struct Unk_029e3dc0_s { // size 0x3c
-  u8 pad_0[0x3c];
-} Unk_029e3dc0_s;
-// GLOBAL: LEGOBATMAN 0x029e3dc0
-extern Unk_029e3dc0_s g_unk029e3dc0;

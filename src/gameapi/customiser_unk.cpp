@@ -1751,8 +1751,7 @@ void FUN_00612340() {
     } else {
       side = i;
     }
-    // HubMissionActive[0]/1 lie right after HubFreePlayModel.f_0[2].
-    alpha = ((u8 *)&HubFreePlayModel.f_0[2])[i] != 0 ? 1.0f : MissionDropInAlpha;
+    alpha = HubMissionActive[i] != 0 ? 1.0f : MissionDropInAlpha;
     FUN_0061f8f0(HubFreePlayModel.f_0[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY,
                  0.0f, MissionPlayerIconSize, g_unk009631b0, alpha, alpha, 1,
                  0);

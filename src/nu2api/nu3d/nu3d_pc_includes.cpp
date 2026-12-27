@@ -114,6 +114,9 @@
 #include "../../batman/unk_0051e910_api.h"
 #include <vector>
 
+// GLOBAL: LEGOBATMAN 0x029e3dc0
+Unk_029f2b30_s g_unk029e3dc0[16];
+
 struct Unk00693010Shader;
 void NuShaderManagerReleaseShader(Unk00693010Shader *shader);
 extern "C" void *NuShaderManagerRetrieveShader(const void *desc,
@@ -7711,8 +7714,6 @@ struct Unk6ede20Slot {
   u32 rest[144];
 };
 
-// GLOBAL: LEGOBATMAN 0x029e3dfc
-Unk_029e3dfc_s g_unk029e3dfc;
 // GLOBAL: LEGOBATMAN 0x029dcb28
 static u32 g_unk029dcb28[32];
 // GLOBAL: LEGOBATMAN 0x029df988
@@ -7745,7 +7746,7 @@ void Unk_006ede20(void) {
   extra = ((u32)g_unk029ee87c);
   idx = -1;
   for (i = 0; i != g_unk029df988; i++) {
-    if (((Unk6ede20Slot *)&g_unk029e3dfc)[i].active) {
+    if (((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[i].active) {
       idx = i;
       break;
     }
@@ -7767,23 +7768,23 @@ void Unk_006ede20(void) {
           g_PCSettings.shadow_method == 2) {
         i32 count = 0;
         FUN_0073a5e0((Unk73a5e0Light *)g_unk029e6380.nuspecial_shadow_manager_2, (char **)mem,
-                     extra, (void **)&((Unk6ede20Slot *)&g_unk029e3dfc)[idx].flag10, &count);
+                     extra, (void **)&((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10, &count);
         if (count == 0) {
-          ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].flag10 = 0;
+          ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 = 0;
         }
       } else {
-        ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].flag10 = 0;
+        ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 = 0;
       }
-      ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].items = g_unk029dcb28;
-      ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].count = n;
-      ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].active =
-          (n > 0 || ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].flag10 != 0) ? 1 : 0;
+      ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].items = g_unk029dcb28;
+      ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].count = n;
+      ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].active =
+          (n > 0 || ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 != 0) ? 1 : 0;
     } else {
-      ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].active = 0;
+      ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].active = 0;
     }
   }
   if (g_PCSettings.dynamic_light_quality == 1 && idx != -1 &&
-      (g_unk029dcc12 = 1, ((Unk6ede20Slot *)&g_unk029e3dfc)[idx].count > 0)) {
+      (g_unk029dcc12 = 1, ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].count > 0)) {
     return;
   }
   g_unk029dcc12 = 0;
@@ -11319,14 +11320,6 @@ extern i32 g_unk029f3fb4;
 extern i32 g_unk029f3fb0;
 // GLOBAL: LEGOBATMAN 0x029e3c6c
 f32 g_unk029e3c6c;
-// GLOBAL: LEGOBATMAN 0x029e3c70
-f32 g_unk029e3c70[16];
-// GLOBAL: LEGOBATMAN 0x029e3cb0
-f32 g_unk029e3cb0[16];
-// GLOBAL: LEGOBATMAN 0x029e3d40
-f32 g_unk029e3d40[16];
-// GLOBAL: LEGOBATMAN 0x029e3d80
-f32 g_unk029e3d80[16];
 // GLOBAL: LEGOBATMAN 0x029e6408
 i32 g_unk029e6408;
 // GLOBAL: LEGOBATMAN 0x029e6514
@@ -15497,8 +15490,6 @@ struct Unk00737dc0Scene {
   i32 texture;                        // 0x258
 };
 
-// GLOBAL: LEGOBATMAN 0x029e3dc0
-Unk_029e3dc0_s g_unk029e3dc0;
 // GLOBAL: LEGOBATMAN 0x029de408
 extern f32 g_unk029de408;
 // GLOBAL: LEGOBATMAN 0x029dcc12
@@ -15547,7 +15538,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
 
   i32 i;
   for (i = 0; i < g_unk029df988; i++) {
-    Unk00737dc0Scene *s = &((Unk00737dc0Scene *)&g_unk029e3dc0)[i];
+    Unk00737dc0Scene *s = &((Unk00737dc0Scene *)g_unk029e3dc0)[i];
     if (!(NuPostEffectIsInitialised(4) && g_PCSettings.bloom_enabled &&
           g_PCSettings.bloom_supported))
       s->filter58[0] = 0;
@@ -15614,7 +15605,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   PCDeviceResetSamplerDefaults();
 
   for (i = 0; i < g_unk029df988; i++) {
-    Unk00737dc0Scene *s = &((Unk00737dc0Scene *)&g_unk029e3dc0)[i];
+    Unk00737dc0Scene *s = &((Unk00737dc0Scene *)g_unk029e3dc0)[i];
     i32 done = 0;
     if (s->filter3c[0]) {
       FUN_006ff1a0(0x20);

@@ -727,17 +727,17 @@ LEVELPROGRESS *LevelProgressData;
 void Particles_SetDebrisAlwaysOn(char *name, i32 on);
 
 #include <string.h>
-extern u8 debris_object_switches[4];
+extern u8 debris_object_switches[0x80];
 
 // FUNCTION: LEGOBATMAN 0x004a75c0
 void Credits_FillFlags(char *p) {
   if (p != NULL) {
     for (int i = 0; i < 0x80; i++) {
-      ((char *)&debris_object_switches)[i] =
+      ((char *)debris_object_switches)[i] =
           (((u32 *)(p + 0x2e7c))[(u32)i >> 5] & (1u << (i & 0x1f))) == 0;
     }
   } else {
-    memset(((char *)&debris_object_switches), 1, 0x80);
+    memset(((char *)debris_object_switches), 1, 0x80);
   }
 }
 

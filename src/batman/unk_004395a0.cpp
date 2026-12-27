@@ -1,6 +1,7 @@
 // batman/unk_004395a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/unk_005fcc40_vars.h"
 #include "../gameapi/characters_unk_types.h"
 #include "../gameapi/cheat_types.h"
 #include "../gameapi/customiser.h"
@@ -775,7 +776,7 @@ CHEAT_s Cheat[72] = {
     {0},
 };
 // GLOBAL: LEGOBATMAN 0x009375cc
-i16 g_unk009375cc = 61;
+ZIPUPSTATE g_unk009375cc = {61, 63, 65, 0xffff, 0xffff, 0xffff, {0.0f, -0.1143f, -0.0859f}, 0.8896f, 0.0f, 1.9884f, 0.0f, 1.439f, 0.84f, {1}, -1};
 // GLOBAL: LEGOBATMAN 0x00937604
 u16 g_unk00937604 = 46;
 // GLOBAL: LEGOBATMAN 0x009376c2
@@ -1925,8 +1926,17 @@ extern i32 EPISODECOUNT;
 extern i32 (*g_unk00ad1dc0)(char *obj);
 // GLOBAL: LEGOBATMAN 0x00ad1dc4
 extern i16 (*g_unk00ad1dc4)(void *);
+// GLOBAL: LEGOBATMAN 0x009ca8f8
+extern AREADATA_s *g_unk00940990_Default_9ca8f8;
+// GLOBAL: LEGOBATMAN 0x009ca8fc
+extern AREADATA_s *g_unk00940990_Default_9ca8fc;
+// GLOBAL: LEGOBATMAN 0x009ca908
+extern AREADATA_s *g_unk00940990_Default_9ca908;
+// GLOBAL: LEGOBATMAN 0x009ca900
+struct CableWorldInner;
+extern CableWorldInner *g_unk009ca900;
 // GLOBAL: LEGOBATMAN 0x00937928
-Unk004e59a0Ent g_unk00937928[13] = {{860, 0, {-1}}, {861, 0, {-1}}, {862, 0, {-1}}, {863, 0, {-1}, 1000}, {864, 0, {-1}, 2000}, {865, 0, {-1}, 3000}, {866, 0, {-1}, 4000}, {867, 0, {-1}, 5000}, {868, 0, {-1}, 6000}, {869, 0, {-1}, 7000}, {870, 0, {-1}, 8000}, {871, 0, {-1}, 9000}, {872, 0, {-1}, 10000}};
+Unk004e59a0Ent g_unk00937928[55] = {{860, 0, -1}, {861, 0, -1}, {862, 0, -1}, {863, 0, -1, 0, 1000}, {864, 0, -1, 0, 2000}, {865, 0, -1, 0, 3000}, {866, 0, -1, 0, 4000}, {867, 0, -1, 0, 5000}, {868, 0, -1, 0, 6000}, {869, 0, -1, 0, 7000}, {870, 0, -1, 0, 8000}, {871, 0, -1, 0, 9000}, {872, 0, -1, 0, 10000}, {873, 1, -1, (void *)&g_unk009ca904, 11000}, {874, 1, -1, (void *)&g_unk00940990_Default_9ca908, 12000}, {875, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 13000}, {876, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 14000}, {877, 1, -1, (void *)&g_unk009ca900, 15000}, {878, 1, -1, (void *)&g_unk009ca904, 16000}, {879, 1, -1, (void *)&g_unk00940990_Default_9ca908, 17000}, {880, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 18000}, {881, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 19000}, {882, 1, -1, (void *)&g_unk009ca900, 20000}, {883, 1, -1, (void *)&g_unk009ca904, 21000}, {884, 1, -1, (void *)&g_unk00940990_Default_9ca908, 22000}, {885, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 23000}, {886, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 24000}, {887, 1, -1, (void *)&g_unk009ca900, 25000}, {888, 1, -1, (void *)&g_unk009ca904, 26000}, {889, 1, -1, (void *)&g_unk00940990_Default_9ca908, 27000}, {890, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 28000}, {891, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 29000}, {892, 1, -1, (void *)&g_unk009ca900, 30000}, {893, 1, -1, (void *)&g_unk009ca904, 31000}, {894, 1, -1, (void *)&g_unk00940990_Default_9ca908, 32000}, {895, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 33000}, {896, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 34000}, {897, 1, -1, (void *)&g_unk009ca900, 35000}, {898, 1, -1, (void *)&g_unk009ca904, 36000}, {899, 1, -1, (void *)&g_unk00940990_Default_9ca908, 37000}, {900, 1, -1, (void *)&g_unk00940990_Default_9ca908, 38000}, {901, 1, -1, (void *)&g_unk00940990_Default_9ca908, 39000}, {902, 1, -1, (void *)&g_unk00940990_Default_9ca908, 40000}, {903, 3, -1, 0, 41000}, {904, 3, -1, 0, 42000}, {905, 3, -1, 0, 43000}, {906, 3, -1, 0, 44000}, {907, 3, -1, 0, 45000}, {908, 3, -1, 0, 46000}, {909, 3, -1, 0, 47000}, {910, 3, -1, 0, 48000}, {911, 3, -1, 0, 49000}, {912, 3, -1, 0, 50000}, {913, 4, -1, 0, 0xee6b2800}, {-1}};
 void LC_BL_max_tightropes(NUFPAR *parser);
 void LC_BL_max_signals(NUFPAR *parser);
 void LC_BL_max_levers(NUFPAR *parser);
@@ -2004,9 +2014,9 @@ Unk5a64b0Entry g_unk009373cc_List_9373d0[3] = {{"Default", {0, 0, 0, 0, 0, 0, 0,
 // GLOBAL: LEGOBATMAN 0x009373cc
 Unk5a64b0Block g_unk009373cc[3] = {{(Unk5a64b0Entry *)&g_unk009373cc_List_9373d0}, {(Unk5a64b0Entry *)"Default"}};
 // GLOBAL: LEGOBATMAN 0x0093ea80
-HUBAREAINFO g_unk0093ea80 = {"gothamstreets", "h1_1", 0, 0, "mini_01", {0, 0, 0, 0, 0, 0, 128, 63, 1}};
+HUBAREAINFO g_unk0093ea80[33] = {{"gothamstreets", "h1_1", 0, 0, "mini_01", {0}, 1.0f, 1}, {"factory", "h1_2", 0, 0, "mini_02", {0}, 1.0f, 1}, {"streetschase", "h1_3", 0, 0, "mini_03", {0}, 1.0f, 1}, {"botanicgardens", "h1_4", 0, 0, "mini_04", {0}, 1.0f, 1}, {"fortblox", "h1_5", 0, 0, "mini_05", {0}, 1.0f, 1}, {"rooftops", "h2_1", 0, 0, "mini_06", {0}, 1.0f, 1}, {"theharbour", "h2_2", 0, 0, "mini_07", {0}, 1.0f, 1}, {"sewers", "h2_3", 0, 0, "mini_08", {0}, 1.0f, 1}, {"zoo", "h2_4", 0, 0, "mini_09", {0}, 1.0f, 1}, {"arctic", "h2_5", 0, 0, "mini_10", {0}, 1.0f, 1}, {"chemicalworks", "h3_1", 0, 0, "mini_11", {0}, 1.0f, 1}, {"fairground", "h3_2", 0, 0, "mini_12", {0}, 1.0f, 1}, {"rooftopflight", "h3_3", 0, 0, "mini_13", {0}, 1.0f, 1}, {"slums", "h3_4", 0, 0, "mini_14", {0}, 1.0f, 1}, {"cathedral", "h3_5", 0, 0, "mini_15", {0}, 1.0f, 1}, {"evilstreets", "v1_1", 0, 0, "mini_16", {0}, 1.0f, 1}, {"evilicecream", "v1_2", 0, 0, "mini_17", {0}, 1.0f, 1}, {"botanicvillain", "v1_3", 0, 0, "mini_18", {0}, 1.0f, 1}, {"waynevillain", "v1_4", 0, 0, "mini_19", {0}, 1.0f, 1}, {"fortbloxvillain", "v1_5", 0, 0, "mini_20", {0}, 1.0f, 1}, {"evil_docks", "v2_1", 0, 0, "mini_21", {0}, 1.0f, 1}, {"roofbottoms", "v2_2", 0, 0, "mini_22", {0}, 1.0f, 1}, {"evilharbour", "v2_3", 0, 0, "mini_23", {0}, 1.0f, 1}, {"nastysewers", "v2_4", 0, 0, "mini_24", {0}, 1.0f, 1}, {"evilarctic", "v2_5", 0, 0, "mini_25", {0}, 1.0f, 1}, {"fairgroundbad", "v3_1", 0, 0, "mini_26", {0}, 1.0f, 1}, {"flight", "v3_2", 0, 0, "mini_27", {0}, 1.0f, 1}, {"gallery", "v3_3", 0, 0, "mini_28", {0}, 1.0f, 1}, {"evilslums", "v3_4", 0, 0, "mini_29", {0}, 1.0f, 1}, {"evilcathedral", "v3_5", 0, 0, "mini_30", {0}, 1.0f, 1}, {"WayneManor", "herobonus", 0, 0, "super_01", {0}, 1.0f, 1}, {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", {0}, 1.0f, 1}};
 // GLOBAL: LEGOBATMAN 0x0093f2c0
-HUBEPISODEINFO g_unk0093f2c0 = {0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"};
+HUBEPISODEINFO g_unk0093f2c0[9] = {{0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"}, {1, 1, "DE_2", "lock_2_on", "herolevselect2_on", "level_cam2"}, {2, 1, "DE_3", "lock_3_on", "herolevselect3_on", "level_cam3"}, {3, 1, "DE_4", "lock_4_on", "villevselect1_on", "level_cam4"}, {4, 1, "DE_5", "lock_5_on", "villevselect2_on", "level_cam5"}, {5, 1, "DE_6", "lock_6_on", "villevselect3_on", "level_cam6"}, {102, 1, "DE_7", "lock_7_on", 0, 0, {1}}, {100, 2, "stats", 0, 0, 0, {1}}, {-1}};
 struct Unk0040c390Obj;
 void Unk_004335f0(Unk0040c390Obj *obj, u32 *out);
 // Made-up name.
@@ -2555,7 +2565,7 @@ void InitGameAfterConfig(void) {
   (*(void **)&g_unk00abe2dc) = (void *)Unk_004335d0;
   (*(void **)&g_unk00abe2e0) = (void *)Unk_004335e0;
   g_unk00ad117c = &g_unk009cd7ec;
-  (*(void **)&ZipUp_State) = &g_unk009375cc;
+  ZipUp_State = &g_unk009375cc;
   (*(void **)&g_unk00ad1dc4) = (void *)Unk_00433850;
   (*(void **)&g_unk00a95da8) = (void *)FUN_00433c40;
   LoadGameAudioSfx("audio\\sfx.txt", (i32)Unk_00433de0, (i32)Unk_00433df0);
@@ -2571,8 +2581,8 @@ void InitGameAfterConfig(void) {
   g_unk00aca90c = g_unk00937d84;
   g_unk00aca908 = 1;
   FUN_005a64b0(g_unk009373cc);
-  HubAreaInfo_Set((HUBAREAINFO_s *)&g_unk0093ea80);
-  HubEpisodeInfo_Set((HUBEPISODEINFO_s *)&g_unk0093f2c0);
+  HubAreaInfo_Set(g_unk0093ea80);
+  HubEpisodeInfo_Set(g_unk0093f2c0);
   g_unk009cb0b0 = 1;
   g_unk009cb0ac = 1;
   g_unk00ad10ac = 1;

@@ -46,22 +46,6 @@ float SeekLinearF(float current, float target, float step);
 TIMER GameTimer;
 
 
-struct ARCADEITEM_s {
-  i16 *level_text;
-  i8 level;
-  u8 level_count;
-  u16 pad_06;
-  i16 *mode_text;
-  char field_c_0xc;
-  u8 mode_count;
-  u16 pad_0e;
-  i16 *play_text;
-  i8 play;
-  u8 play_count;
-  u16 pad_16;
-};
-
-
 // GLOBAL: LEGOBATMAN 0x009cd918
 i16 tLEVEL;
 // GLOBAL: LEGOBATMAN 0x009cd80c
@@ -69,7 +53,6 @@ extern i16 tMODE;
 // GLOBAL: LEGOBATMAN 0x009cd824
 extern i16 tPLAY;
 
-ARCADEITEM_s ArcadeItem = {&tLEVEL, 0, 1, 0, &tMODE, 0, 7, 0, &tPLAY, 0, 5};
 
 // FUNCTION: LEGOBATMAN 0x00648140
 i32 Arcade_BothPlayersActive(void) { return Players_BothActive() != 0; }
@@ -131,9 +114,9 @@ i32 Arcade_GetMode(u32 *flags) {
     return -1;
   }
   if (flags != NULL) {
-    *flags = ArcadeModes[ArcadeItem.field_c_0xc].flags;
+    *flags = ArcadeModes[HubArcadeEntries[1].index].flags;
   }
-  return ArcadeItem.field_c_0xc;
+  return HubArcadeEntries[1].index;
 }
 
 // name is a Mac pairing hint (order): verify
@@ -318,7 +301,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
 // FUNCTION: LEGOBATMAN 0x006486e0
 void Arcade_PlayerKilled(i32 player_index, i32 extra) {
   if ((player_index == 0 || player_index == 1) &&
-      (ArcadeModes[ArcadeItem.field_c_0xc].flags & 1) != 0) {
+      (ArcadeModes[HubArcadeEntries[1].index].flags & 1) != 0) {
     if (Players_BothActive()) {
       ++Arcade_PlayerKills.f_0[player_index];
       Arcade_AwardPoint(player_index, 0, extra);

@@ -15,8 +15,10 @@ typedef struct HUBAREAINFO_s {
   char *special; // 0x08
   char *gizmo2;  // 0x0c
   char *camera;  // 0x10
-  u8 pad14[0x1d - 0x14];
-  u8 b1d; // 0x1d
+  u8 pad14[4];
+  f32 f_18; // 0x18
+  u8 f_1c;  // 0x1c
+  u8 b1d;   // 0x1d
   u8 pad1e[0x20 - 0x1e];
   HIAREADATA_s *areadata;     // 0x20
   GIZMO_s *gizmo_ptr;         // 0x24

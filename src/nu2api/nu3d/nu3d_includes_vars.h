@@ -162,8 +162,6 @@ struct DynList732a40 {
 // Variables of nu3d_includes.cpp that other files use or that are one object.
 // Names of the form f_<offset> are made up.
 
-// GLOBAL: LEGOBATMAN 0x029e3cf0
-extern f32 g_unk029e3cf0[16];
 
 typedef struct global_reflect_vars { // size 0x84
   u8 pad_0[0x84];
@@ -277,3 +275,13 @@ typedef struct Unk_029f4018_s {   // size 0x518
 } Unk_029f4018_s;
 // GLOBAL: LEGOBATMAN 0x029f4018
 extern Unk_029f4018_s g_unk029f4018;
+
+// The camera's clip planes, as six tables: the two sets of side planes at 0 and
+// 16, the near and far ones at 32, and the first two's absolute values at 52 and
+// 68.
+// GLOBAL: LEGOBATMAN 0x029e3c70
+extern f32 g_unk029e3c70[84];
+
+// The frame's scenes, each a copy of g_unk029f2b30 when it ended.
+// GLOBAL: LEGOBATMAN 0x029e3dc0
+extern Unk_029f2b30_s g_unk029e3dc0[16];
