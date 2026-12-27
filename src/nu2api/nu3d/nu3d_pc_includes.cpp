@@ -13104,9 +13104,18 @@ nushaderprogram_s *g_unk029dcd7c_shaders;
 // GLOBAL: LEGOBATMAN 0x029dcd80
 nushaderprogram_s *g_unk029dcd80;
 
+// Makes the next call of FUN_006e7020 set both shaders. The original reads the
+// pair back right after this, which a plain store does not give; volatile is a
+// guess at why.
+static inline void ForgetShaders6f5590(void) {
+  volatile nushaderprogram_s *current = &g_curShaders;
+  current->vertex = 0;
+  current->pixel = 0;
+}
+
 // FUNCTION: LEGOBATMAN 0x006f5590
 void FUN_006f5590(void) {
-  f32 white[4];
+  f32 colours[2][4];
   i32 i;
   for (i = 0; i != 8; i++) {
     PCDeviceSetTexture(i, 0);
@@ -13126,8 +13135,7 @@ void FUN_006f5590(void) {
     PCDeviceSetRenderState(0x37, 3);
     PCDeviceSetRenderState(0x39, 0);
     d3dCore.FUN_0052bb00(0, 0, 0);
-    g_curShaders.vertex = 0;
-    g_curShaders.pixel = 0;
+    ForgetShaders6f5590();
     FUN_006e7020(g_unk029dcd7c_shaders);
     BindStageChecked6f7080(0, d3dCore.depth_texture);
     d3dCore.FUN_0052b200();
@@ -13158,14 +13166,13 @@ void FUN_006f5590(void) {
     PCDeviceSetRenderState(0x38, 6);
     PCDeviceSetRenderState(0x37, 1);
     PCDeviceSetRenderState(0x39, 0);
-    g_curShaders.vertex = 0;
-    g_curShaders.pixel = 0;
+    ForgetShaders6f5590();
     FUN_006e7020(g_unk029dcd80);
-    white[0] = 1.0f;
-    white[1] = 1.0f;
-    white[2] = 1.0f;
-    white[3] = 1.0f;
-    PCDeviceSetPixelShaderConstantsF(0x85, white, 1);
+    colours[0][0] = 1.0f;
+    colours[0][1] = 1.0f;
+    colours[0][2] = 1.0f;
+    colours[0][3] = 1.0f;
+    PCDeviceSetPixelShaderConstantsF(0x85, colours[0], 1);
     if ((char)g_PCSettings.shadows_enabled) {
       PCDeviceSetRenderState(0xa8, 1);
       PCDeviceSetRenderState(0x3a, 0x80);
@@ -13184,22 +13191,20 @@ void FUN_006f5590(void) {
       PCDeviceSetRenderState(0xab, 1);
       PCDeviceSetRenderState(0xa8, 4);
       {
-        f32 c[4];
-        c[0] = 1.0f;
-        c[1] = 1.0f;
-        c[2] = 0.6666667f;
-        c[3] = 1.0f;
-        PCDeviceSetPixelShaderConstantsF(0x85, c, 1);
+        colours[1][0] = 1.0f;
+        colours[1][1] = 1.0f;
+        colours[1][2] = 0.6666667f;
+        colours[1][3] = 1.0f;
+        PCDeviceSetPixelShaderConstantsF(0x85, colours[1], 1);
       }
       PCDeviceSetRenderState(0x3a, 0x20);
       d3dCore.FUN_0052b200();
       {
-        f32 c[4];
-        c[0] = 1.0f;
-        c[1] = 1.0f;
-        c[2] = 0.33333334f;
-        c[3] = 1.0f;
-        PCDeviceSetPixelShaderConstantsF(0x85, c, 1);
+        colours[1][0] = 1.0f;
+        colours[1][1] = 1.0f;
+        colours[1][2] = 0.33333334f;
+        colours[1][3] = 1.0f;
+        PCDeviceSetPixelShaderConstantsF(0x85, colours[1], 1);
       }
       PCDeviceSetRenderState(0x3a, 0x10);
       d3dCore.FUN_0052b200();
@@ -13213,12 +13218,11 @@ void FUN_006f5590(void) {
       PCDeviceSetRenderState(0xd1, 1);
       PCDeviceSetRenderState(0xa8, 8);
       for (i = 0; i != 4; i++) {
-        f32 c[4];
-        c[0] = 1.0f;
-        c[1] = 1.0f;
-        c[2] = 1.0f;
-        c[3] = (f32)(1 << i) / 15.0;
-        PCDeviceSetPixelShaderConstantsF(0x85, c, 1);
+        colours[1][0] = 1.0f;
+        colours[1][1] = 1.0f;
+        colours[1][2] = 1.0f;
+        colours[1][3] = (f32)(1 << i) / 15.0;
+        PCDeviceSetPixelShaderConstantsF(0x85, colours[1], 1);
         PCDeviceSetRenderState(0x3a, 1 << i);
         d3dCore.FUN_0052b200();
       }
