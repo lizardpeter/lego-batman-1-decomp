@@ -472,7 +472,7 @@ extern LEVELDATA_s *g_unk00acb6e0;
 // GLOBAL: LEGOBATMAN 0x00a97d6c
 extern FadeSystem g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x0095f750
-extern i32 g_unk0095f750; // skip buttons
+extern i32 GAMEPAD_SKIP; // skip buttons
 
 f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
 void legoSetMusicVolume(float v);
@@ -550,7 +550,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
           CreditsAlpha = 0.0f;
         }
       }
-    } else if ((menu->buttons_pressed & g_unk0095f750) != 0 ||
+    } else if ((menu->buttons_pressed & GAMEPAD_SKIP) != 0 ||
                CreditsTime >= Credits_Duration) {
       CreditsFinishedTime = 0.001f;
     }

@@ -76,13 +76,13 @@ extern char *txt_UNKNOWN;
 // GLOBAL: LEGOBATMAN 0x0099e3e8
 char *g_unk0099e3e8 = "English";
 // GLOBAL: LEGOBATMAN 0x0099e3ec
-extern char *g_unk0099e3ec;
+char *g_unk0099e3ec = "Fran\303\247ais";
 // GLOBAL: LEGOBATMAN 0x0099e3f0
 char *g_unk0099e3f0 = "Deutsch";
 // GLOBAL: LEGOBATMAN 0x0099e3f4
 char *g_unk0099e3f4 = "Italiano";
 // GLOBAL: LEGOBATMAN 0x0099e3f8
-extern char *g_unk0099e3f8;
+char *g_unk0099e3f8 = "Espa\303\261ol";
 // GLOBAL: LEGOBATMAN 0x0099e3fc
 char *g_unk0099e3fc = "Dansk";
 

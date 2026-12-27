@@ -447,7 +447,7 @@ void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x009cceb0
 extern i32 g_unk009cceb0;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00944020
 f32 g_unk00944020 = 1.21f;
 // GLOBAL: LEGOBATMAN 0x00960e1c
@@ -500,7 +500,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
     t = FRAMETIME;
     F32(obj, 0x98c) = t + F32(obj, 0x98c);
     if (F32(obj, 0x998) < 0.2f &&
-        (*(u32 *)(PTR(obj, 0x112c) + 4) & ((u32)g_unk0095f730)))
+        (*(u32 *)(PTR(obj, 0x112c) + 4) & ((u32)GAMEPAD_SPECIAL)))
       F32(obj, 0x998) = 0.2f;
     F32(obj, 0x998) -= FRAMETIME;
     if (F32(obj, 0x998) <= 0.0f) {
@@ -599,7 +599,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
       }
     }
   } else if (U8(obj, 0x24d) != 0 && ObjLandReady((GameObject_s *)obj) != 0 &&
-             (*(u32 *)(PTR(obj, 0x112c) + 8) & ((u32)g_unk0095f730))) {
+             (*(u32 *)(PTR(obj, 0x112c) + 8) & ((u32)GAMEPAD_SPECIAL))) {
     U8(obj, 0x9db) = 0x54;
     if (Cheat_IsOn(&Cheat[55]) && g_unk00961b14 != -1 &&
         *(i32 *)(PTR(PTR(obj, 0x50), 0xc) + g_unk00961b14 * 4) != 0) {

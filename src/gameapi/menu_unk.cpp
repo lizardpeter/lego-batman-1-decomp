@@ -12,6 +12,7 @@
 #include <string.h>
 
 #include "../batman/pc/d3dCore.h"
+#include "../batman/pcsettings.h"
 #include "../batman/unk_0051e910_api.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
@@ -95,7 +96,6 @@ NUMTL *MenuFadeMtl;
 // GLOBAL: LEGOBATMAN 0x00ad7334
 i32 g_unk00ad7334;
 
-extern i32 g_shadowMethod;
 extern i32 g_menuShadowsLocked;
 
 // GLOBAL: LEGOBATMAN 0x009d0f08
@@ -125,22 +125,6 @@ struct MenuFlagsView2 {
 // FUNCTION: LEGOBATMAN 0x006bedd0
 int MenuFlagsView2::Check() { return b && a; }
 
-extern i32 pc_aspect_mode;
-extern i32 g_unk0094c074;
-extern i32 g_unk0094c0a8;
-extern u8 g_shadowsEnabled;
-extern u8 g_unk0094c097;
-extern u8 g_unk0094c096;
-extern u8 g_unk0094c09a;
-extern u8 g_unk0094c099;
-extern u8 g_unk0094c0b2;
-extern u8 g_unk0094c0b1;
-extern u8 g_unk0094c0bc;
-extern u8 g_unk0094c0b6;
-extern u8 g_unk0094c0b5;
-extern u8 g_unk0094c0b8;
-extern u8 g_unk0094c0b7;
-
 struct Unk6befa0 {
   i32 f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24;
   void Fill();
@@ -151,7 +135,6 @@ struct Unk6befa0 {
 struct Unk005329c0View {
   i32 FUN_005329c0();
 };
-extern char g_PCSettings[];
 
 struct Unk_006bedf0_s {
   u8 unk_00[0x47d];
@@ -235,73 +218,71 @@ i32 Unk_006bee90_s::Get() { return value; }
 bool Unk6befa0::Differs() {
   i32 both97;
   i32 both9a;
-  if (f0 != pc_aspect_mode)
+  if (f0 != g_PCSettings.widescreen)
     return true;
-  if ((f4 == 1) != g_shadowsEnabled)
+  if ((f4 == 1) != g_PCSettings.shadows_enabled)
     return true;
-  if (f8 != g_unk0094c0a8)
+  if (f8 != g_PCSettings.dynamic_light_quality)
     return true;
-  if ((fc == 1) != (u8)(both97 = g_unk0094c097 && g_unk0094c096))
+  if ((fc == 1) !=
+      (u8)(both97 = g_PCSettings.bloom_enabled && g_PCSettings.bloom_supported))
     return true;
-  if ((f10 == 1) != (u8)(both9a = g_unk0094c09a && g_unk0094c099))
+  if ((f10 == 1) !=
+      (u8)(both9a = g_PCSettings.dof_enabled && g_PCSettings.dof_supported))
     return true;
-  if ((f14 == 1) != (u8)((MenuFlagsView *)g_PCSettings)->Check())
+  if ((f14 == 1) != (u8)((MenuFlagsView *)&g_PCSettings)->Check())
     return true;
-  if ((f18 == 1) != g_unk0094c0bc)
+  if ((f18 == 1) != g_PCSettings.use_hires_pending)
     return true;
-  if (f1c != g_unk0094c074)
+  if (f1c != g_PCSettings.texture_quality)
     return true;
-  if ((f20 == 1) != (u8)((Unk005329c0View *)g_PCSettings)->FUN_005329c0())
+  if ((f20 == 1) != (u8)((Unk005329c0View *)&g_PCSettings)->FUN_005329c0())
     return true;
-  if ((f24 == 1) != (u8)((MenuFlagsView2 *)g_PCSettings)->Check())
+  if ((f24 == 1) != (u8)((MenuFlagsView2 *)&g_PCSettings)->Check())
     return true;
   return false;
 }
 
 // FUNCTION: LEGOBATMAN 0x006befa0
 void Unk6befa0::Fill() {
-  f0 = pc_aspect_mode;
-  f4 = g_shadowsEnabled != 0;
-  f8 = g_unk0094c0a8;
-  i32 v = g_unk0094c097 && g_unk0094c096;
+  f0 = g_PCSettings.widescreen;
+  f4 = g_PCSettings.shadows_enabled != 0;
+  f8 = g_PCSettings.dynamic_light_quality;
+  i32 v = g_PCSettings.bloom_enabled && g_PCSettings.bloom_supported;
   fc = (u8)v != 0;
-  v = g_unk0094c09a && g_unk0094c099;
+  v = g_PCSettings.dof_enabled && g_PCSettings.dof_supported;
   f10 = (u8)v != 0;
-  v = g_unk0094c0b2 && g_unk0094c0b1;
+  v = g_PCSettings.speed_blur_enabled && g_PCSettings.speed_blur_supported;
   f14 = (u8)v != 0;
-  f18 = g_unk0094c0bc != 0;
-  f1c = g_unk0094c074;
-  v = g_unk0094c0b6 && g_unk0094c0b5;
+  f18 = g_PCSettings.use_hires_pending != 0;
+  f1c = g_PCSettings.texture_quality;
+  v = g_PCSettings.edge_aa_enabled && g_PCSettings.edge_aa_supported;
   f20 = (u8)v;
-  v = g_unk0094c0b8 && g_unk0094c0b7;
+  v = g_PCSettings.ssao_enabled && g_PCSettings.ssao_supported;
   f24 = (u8)v;
 }
 
-struct PCSettingsView2 {
-  void SetV(i32 v);
-  void FUN_00524330();
-};
 extern i32 g_unk00adf658;
 
 // FUNCTION: LEGOBATMAN 0x006bf090
 void Unk6befa0::Apply() {
   Unk6befa0 *s = this;
-  ((PCSettingsView2 *)g_PCSettings)->SetV(s->f0);
-  ((PCSettingsView2 *)g_PCSettings)->FUN_00524330();
-  i32 t = pc_aspect_mode;
+  g_PCSettings.SetWidescreen(s->f0);
+  g_PCSettings.Save();
+  i32 t = g_PCSettings.widescreen;
   if (t == 3)
-    t = g_d3dCoreGrab.nominal_aspect2;
+    t = d3dCore.nominal_aspect2;
   g_unk00adf658 = t;
-  g_shadowsEnabled = s->f4 == 1;
-  g_unk0094c0a8 = s->f8;
-  g_unk0094c097 = s->fc == 1;
-  g_unk0094c09a = s->f10 == 1;
-  g_unk0094c0b2 = s->f14 == 1;
-  g_unk0094c0bc = s->f18 == 1;
-  g_unk0094c074 = s->f1c;
-  g_unk0094c0b6 = s->f20 == 1;
-  g_unk0094c0b8 = s->f24 == 1;
-  ((PCSettingsView2 *)g_PCSettings)->FUN_00524330();
+  g_PCSettings.shadows_enabled = s->f4 == 1;
+  g_PCSettings.dynamic_light_quality = s->f8;
+  g_PCSettings.bloom_enabled = s->fc == 1;
+  g_PCSettings.dof_enabled = s->f10 == 1;
+  g_PCSettings.speed_blur_enabled = s->f14 == 1;
+  g_PCSettings.use_hires_pending = s->f18 == 1;
+  g_PCSettings.texture_quality = s->f1c;
+  g_PCSettings.edge_aa_enabled = s->f20 == 1;
+  g_PCSettings.ssao_enabled = s->f24 == 1;
+  g_PCSettings.Save();
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7294
@@ -330,7 +311,7 @@ i32 MenuCanChangeMultisample(void) {
 
 // FUNCTION: LEGOBATMAN 0x006bf1a0
 i32 MenuCanChangeShadows(void) {
-  return g_menuShadowsLocked == 0 || g_shadowMethod == 1;
+  return g_menuShadowsLocked == 0 || g_PCSettings.shadow_method == 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006bf1c0

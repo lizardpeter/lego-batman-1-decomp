@@ -1,0 +1,140 @@
+#pragma once
+
+// The character customiser of the Batcave (Mac: Customiser, CustomiserInternal;
+// their methods' names are the Mac symbols'). The fields' names are made up,
+// and those not understood are named after their offsets.
+
+#include "../nu2api/nucore/common.h"
+#include "../nu2api/nucore/nuvuvectype.h"
+
+struct nuvec_s;
+struct Unk672870Vec;
+
+enum MenuItemType {
+  MENUITEM_HAT,
+  MENUITEM_HAIR,
+  MENUITEM_HEAD,
+  MENUITEM_WEAPON,
+  MENUITEM_SPECIAL,
+  MENUITEM_ARMS,
+  MENUITEM_HANDS,
+  MENUITEM_CAPE,
+  MENUITEM_BODY,
+  MENUITEM_UNDERPANTS,
+  MENUITEM_LEGS,
+  MENUITEM_RANDOM,
+  MENUITEM_NAME,
+  MENUITEM_SWAP,
+  MENUITEM_TEST,
+  MENUITEM_EXIT,
+  MENUITEM_NONE
+};
+
+// What Configure reads; only what the methods of CustomiserInternal use.
+struct CustomiserData {
+  char pad0[0x2c];
+  void *pieces[11]; // 0x2c, by set
+  i32 counts[11];   // 0x58
+  i16 ids[2];       // 0x84, the two characters
+};
+
+struct CustomPieceAnim;
+
+struct CustomiserTestDrive { // size 0x60
+  i32 model;                 // 0x00, what the player was before
+  char pad4[0x10 - 4];
+  f32 position[4]; // 0x10
+  i32 angle;       // 0x20
+  i32 left_spot;   // 0x24
+  f32 time;        // 0x28
+  f32 leave_time;  // 0x2c, how long the way back has taken
+  f32 pos[4];      // 0x30
+  f32 from[4];     // 0x40
+  i32 yaw;         // 0x50
+  i32 from_yaw;    // 0x54
+  char pad58[0x60 - 0x58];
+};
+
+class CustomiserInternal { // size 0x264
+public:
+  CustomiserInternal();
+  void ResetCustomPieceAnim(CustomPieceAnim *anim);
+  void UpdateCustomPieceAnim(CustomPieceAnim *anim, u16 minimum, u16 maximum);
+  void PieceConfig(struct Out00672220 *piece, struct Obj00672220 *parser);
+  i32 IsPieceCharacterAvailable(struct Entry672270 *piece);
+  u32 GetPartsExtraLayerBits(u16 *idx, i32 sel, i32 unused, i32 mode);
+  i32 MenuVisibleItemType(i32 n) const;
+  i32 MenuVisibleItemCount() const;
+  i32 GetCharacterPlayerId(i32 character);
+  i32 IsInTestDriveLeaveTransition(i32 character) const;
+  void MenuSetCurrentItemType(i32 character, i32 type);
+  i32 MenuGetCurrentItemType(i32 character);
+  void MenuUpdateTurntable(i32 character);
+  char *MenuGetItemName(MenuItemType type);
+  void MenuGetCameraToItemAxes(Unk672870Vec *pos, Unk672870Vec *fwd,
+                               Unk672870Vec *right, Unk672870Vec *up);
+  void MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value, i32 type);
+  void GetActiveWeirdoIndex(i32 *index, i32 *count);
+  i32 GetNextMode(i32 character);
+  i32 IsPieceLoaded(i32 set, i32 piece);
+  i32 IsPieceUnlocked(struct Unk672c00View *piece);
+  i32 FindSetFromName(char *name);
+  i32 IsPieceAvailable(i32 set, i32 piece);
+  i32 NextPiece(i32 start, i32 set, i32 step);
+  i32 GetCharacterIcon(i32 character);
+  void UpdateTestDriveLeaveTransition(f32 dt, i32 character);
+  void TestDriveModeLeave(i32 character, i32 transition);
+  void MenuInitialise();
+  void MenuDrawItem(nuvec_s *pos, f32 scale, i32 type, i32 character);
+  void MenuDrawNames();
+  void MenuDrawTurntable(i32 character);
+  void RandomizeCharacter(i32 character);
+  void SignalSelectMenu(i32 character);
+  void SignalCycleMenu(i32 character, i32 step);
+  void SignalCyclePart(i32 character, i32 step);
+  void MenuProcessInput();
+  void TestDriveModeEnter(i32 character);
+
+  CustomiserData *GetData() { return data; }
+  i32 GetOption(i32 i) const {
+    if (f6c[i] == 0.0f) {
+      return f4c[i];
+    }
+    return MENUITEM_NONE;
+  }
+
+  u8 *saved;            // 0x000, the settings as last saved
+  CustomiserData *data; // 0x004
+  i32 mode[2];          // 0x008
+  f32 f10;
+  f32 f14;
+  f32 f18[2];
+  f32 f20;
+  f32 f24;
+  f32 f28;
+  i32 f2c[2];
+  i32 f34;
+  f32 f38[2];
+  i32 f40[2];
+  i32 menu_active; // 0x048
+  i32 f4c[2];      // the item each character's menu is on
+  f32 menu_target[2];
+  f32 f5c[2];
+  f32 menu_position[2];
+  f32 f6c[2];
+  f32 f74[2];
+  i32 swapped;                       // 0x07c
+  i32 visible[16];                   // 0x080, by MenuItemType
+  i32 fc0[2];                        //
+  i32 fc8[2];                        //
+  f32 mtx[2][16];                    // 0x0d0
+  _vuv_s f150[2];                    //
+  i32 angles[2][3];                  // 0x170
+  f32 f188[2];                       //
+  CustomiserTestDrive test_drive[2]; // 0x190
+  char pad250[0x260 - 0x250];
+  i32 f260;
+};
+
+// GLOBAL: LEGOBATMAN 0x00acad30
+extern CustomiserInternal g_customiserInternal; // Customiser::m_oInternal

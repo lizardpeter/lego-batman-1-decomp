@@ -143,9 +143,9 @@ extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f77c
 extern i32 g_unk0095f77c;
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
+extern i32 GAMEPAD_DLEFT;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
+extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00ab0884
@@ -217,11 +217,11 @@ void MenuUpdateMissions(MENU *menu) {
         GameAudio_PlaySfx(0x44, 0, 0, 0);
       }
     } else if (MissionSelected(0) == 0 && MissionSelected(1) == 0) {
-      if ((pad->left_pressed & g_unk0095f748) != 0 ||
-          (pad->buttons_pressed & g_unk0095f748) != 0) {
+      if ((pad->left_pressed & GAMEPAD_DLEFT) != 0 ||
+          (pad->buttons_pressed & GAMEPAD_DLEFT) != 0) {
         left = 1;
-      } else if ((pad->left_pressed & g_unk0095f74c) != 0 ||
-                 (pad->buttons_pressed & g_unk0095f74c) != 0) {
+      } else if ((pad->left_pressed & GAMEPAD_DRIGHT) != 0 ||
+                 (pad->buttons_pressed & GAMEPAD_DRIGHT) != 0) {
         right = 1;
       }
     }

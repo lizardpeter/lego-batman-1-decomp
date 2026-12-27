@@ -18,6 +18,7 @@
 
 #include "../../../batman/cnuconsole_unk_api.h"
 #include "../../../batman/pc/d3dCore.h"
+#include "../../../batman/pcsettings.h"
 #include "../../nucore/numem_unk_api.h"
 #include "../../nucore/nupad_gen_api.h"
 #include "../../nucore/pc/nufile_pc_api.h"
@@ -347,11 +348,11 @@ static i32 PCGraphicsFormatToD3d(i32 format) {
   case 10:
     return 114;
   case 13:
-    return g_d3dCoreGrab.f744_744;
+    return d3dCore.f744_744;
   case 14:
-    return g_d3dCoreGrab.f748;
+    return d3dCore.f748;
   case 15:
-    return g_d3dCoreGrab.f74c;
+    return d3dCore.f74c;
   default:
     return -1;
   }
@@ -359,10 +360,10 @@ static i32 PCGraphicsFormatToD3d(i32 format) {
 
 // FUNCTION: LEGOBATMAN 0x006e4630
 static __declspec(noinline) i32 Unk_006e4630(i32 format) {
-  if (format == g_d3dCoreGrab.f744_744) {
+  if (format == d3dCore.f744_744) {
     return 13;
   }
-  if (format == g_d3dCoreGrab.f74c) {
+  if (format == d3dCore.f74c) {
     return 15;
   }
   switch (format) {
@@ -442,20 +443,20 @@ nueffecttex_s *g_unk029dcc2c;
 i32 Unk_006e4740(void) { return g_unk029dcc24; }
 
 // FUNCTION: LEGOBATMAN 0x006e4750
-nueffecttex_s *Unk_006e4750(void) { return g_d3dCoreGrab.render_textures[0]; }
+nueffecttex_s *Unk_006e4750(void) { return d3dCore.render_textures[0]; }
 
 // FUNCTION: LEGOBATMAN 0x006e4760
-nueffecttex_s *Unk_006e4760(void) { return g_d3dCoreGrab.render_textures[1]; }
+nueffecttex_s *Unk_006e4760(void) { return d3dCore.render_textures[1]; }
 
 // FUNCTION: LEGOBATMAN 0x006e4770
-nueffecttex_s *Unk_006e4770(void) { return g_d3dCoreGrab.render_textures[2]; }
+nueffecttex_s *Unk_006e4770(void) { return d3dCore.render_textures[2]; }
 
 // FUNCTION: LEGOBATMAN 0x006e4780
 nueffecttex_s *Unk_006e4780(void) {
-  if (g_d3dCoreGrab.depth_texture) {
-    return g_d3dCoreGrab.depth_texture;
+  if (d3dCore.depth_texture) {
+    return d3dCore.depth_texture;
   }
-  return g_d3dCoreGrab.render_textures[3];
+  return d3dCore.render_textures[3];
 }
 
 // FUNCTION: LEGOBATMAN 0x006e4790
@@ -657,11 +658,10 @@ void FUN_006e4eb0(nueffecttex_s *t, i32 w, i32 h, i32 levels, i32 usage,
   if (PCGraphicsFormatToD3d(format) == D3DFMT_D24S8) {
     t->pool = 0;
     t->mip_count = 1;
-    PCDeviceCreateDepthSurface(t->width, t->height,
-                               PCGraphicsFormatToD3d(format),
-                               g_d3dCoreGrab.GetMultisampleType(),
-                               g_d3dCoreGrab.GetMultisampleQuality(), TRUE,
-                               (void **)&t->surface, NULL);
+    PCDeviceCreateDepthSurface(
+        t->width, t->height, PCGraphicsFormatToD3d(format),
+        d3dCore.GetMultisampleType(), d3dCore.GetMultisampleQuality(), TRUE,
+        (void **)&t->surface, NULL);
     g_unk029dcbb8 += (i32)((u32)t->width * t->height * 4u);
     return;
   }
@@ -699,9 +699,9 @@ void FUN_006e5060(nueffecttex_s *out, i32 tex_id) {
   out->f10 = 1;
   i32 fmt = desc.Format;
   i32 r;
-  if (fmt == g_d3dCoreGrab.f744_744) {
+  if (fmt == d3dCore.f744_744) {
     r = 13;
-  } else if (fmt == g_d3dCoreGrab.f74c) {
+  } else if (fmt == d3dCore.f74c) {
     r = 15;
   } else {
     switch (fmt) {
@@ -2493,7 +2493,6 @@ struct Unk6e6920Tex {
 };
 u8 PcGetFlag009d58f8(void);
 int bgProcIsBgThread(void);
-extern i32 g_unk0094c074;
 
 // FUNCTION: LEGOBATMAN 0x006e6920
 void FUN_006e6920(Unk6e6920Info *info, Unk6e6920Tex *tex, u32 size,
@@ -2503,7 +2502,7 @@ void FUN_006e6920(Unk6e6920Info *info, Unk6e6920Tex *tex, u32 size,
   u32 skip = 0;
   i32 type = info->fmt;
   if ((type == 1 || type == 2 || type == 6) && info->w > 16 && info->h > 16) {
-    if (g_unk0094c074 == 0) {
+    if (g_PCSettings.texture_quality == 0) {
       skip = 1;
     }
     const char *data = tex->data;

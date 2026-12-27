@@ -44,6 +44,7 @@
 #include "../nu2api/numusic/sfx_unk_api.h"
 #include "../nu2api/nuvp_unk_api.h"
 #include "pc/d3dCore.h"
+#include "pcsettings.h"
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_00431950_api.h"
@@ -329,7 +330,6 @@ struct Unk4f4ea0Cam {
 };
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
-extern i32 pc_aspect_mode;
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
@@ -358,7 +358,7 @@ f32 Unk_004f4e70(f32 a) {
 void FUN_004f4ea0() {
   if (((Unk4f4ea0Game *)Game_)->f10 != 0) {
     f32 r;
-    switch (((u32)pc_aspect_mode)) {
+    switch (((u32)g_PCSettings.widescreen)) {
     case 1:
       r = 16.0f / 9.0f;
       break;
@@ -366,7 +366,7 @@ void FUN_004f4ea0() {
       r = 1.6f;
       break;
     case 3:
-      r = g_d3dCoreGrab.aspect2;
+      r = d3dCore.aspect2;
       break;
     case 0:
       r = 4.0f / 3.0f;
@@ -835,8 +835,8 @@ void Unk_004f5740(f32 a, f32 b) {
       g_unk009cd0b8 = 7;
     } else if (g_unk009ccf60 >= g_unk00944198) {
       g_unk009cd0b4 = g_unk009cd0b4 + FRAMETIME;
-      if ((GamePad[0].buttons_pressed & g_unk0095f750) != 0 ||
-          (GamePad[1].buttons_pressed & g_unk0095f750) != 0) {
+      if ((GamePad[0].buttons_pressed & GAMEPAD_SKIP) != 0 ||
+          (GamePad[1].buttons_pressed & GAMEPAD_SKIP) != 0) {
         FUN_006d1200((CutEndInst_s *)g_unk009ccf0c);
         g_unk009cd0b8 = 7;
         music_man.StopAll(0);
@@ -930,7 +930,7 @@ union variptr_u;
 extern variptr_u superbuffer_end;
 extern void *g_unk009cd0c8;
 i32 g_unk009cd0c4;
-f32 g_unk009cd0d8;
+f32 g_unk009cd0d8 = g_unk0094413c + g_unk00944140;
 
 // FUNCTION: LEGOBATMAN 0x004f5e40
 void Unk_004f5e40(void) {
@@ -1917,12 +1917,12 @@ void FUN_004a77c0(u32 *p);
 void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end,
                               i32 max, i32 name_table_size);
 void LevelSplines_InitForGame(LEVELSPLINE *splines);
-void SfxThingManager_Create(void);
+void GameThingManager_Create(void);
 void RegisterLswGizmoTypes(variptr_u *buffer, variptr_u *buffer_end);
 void GameAnimSys_AllocateLevelProgressData(variptr_u *buf, variptr_u *buf_end,
                                            i32 capacity, i32 level_count);
 void FUN_00481af0(void);
-void Status_LoadVec(void);
+void RegisterSplineTypes_Batman(void);
 void FUN_00477ec0(void);
 void SetProceduralAnimationFn(void *function);
 CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
@@ -2192,9 +2192,9 @@ extern char g_unk00942cb8[];
 struct GIZAIMESSAGESYS_s;
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
-class SfxThingManager;
+class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+extern GameThingManager *g_sfxThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad7448
 extern vufnt_s *g_unk00ad7448;
 struct vufnt_s;
@@ -2249,11 +2249,11 @@ void Unk_004f7d80(i32 show_legal) {
   LevelSplines_InitForGame((LEVELSPLINE *)g_unk009381d8);
   LoadPermLoadSaveIconScene();
   g_unk00944054->FUN_004f6ad0((int *)THINGS_BUF, (int)THINGS_END, 0x200);
-  SfxThingManager_Create();
+  GameThingManager_Create();
   RegisterLswGizmoTypes(THINGS_BUF, THINGS_END);
   GameAnimSys_AllocateLevelProgressData(THINGS_BUF, THINGS_END, 0x280, 0xc);
   ((void (*)(variptr_u *, variptr_u *))FUN_00481af0)(THINGS_BUF, THINGS_END);
-  Status_LoadVec();
+  RegisterSplineTypes_Batman();
   g_unk00ab06e0 = (void (*)())GizObstacle_SetDefaultSFXFn_BATMAN;
   FUN_00477ec0();
   SetProceduralAnimationFn((void (*)())NuAnimBuffProceduralAnimation);

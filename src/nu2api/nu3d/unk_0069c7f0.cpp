@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "../../batman/pc/d3dCore.h"
+#include "../../batman/pcsettings.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 
@@ -343,9 +344,6 @@ struct Unk_0069a310 : ShaderMtlFilterView {
   }
 };
 
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
-
 // FUNCTION: LEGOBATMAN 0x0069ae40
 bool ShaderMtlFilterView::LacksVariantAndLayerFlag12() const {
   i32 flagged = variant10 != 0 || variant16 != 0 ||
@@ -465,9 +463,9 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
   if (!filter->IsVariantOrLayerFlag12() && !filter->HasPrelightFx()) {
     interp.addSymbol("INCORPORATE_VERTEX_COLOURS", NULL, false);
   }
-  bool nvidia_profile = profile == 4 && g_d3dCoreGrab.vendor_id == 0x10de;
+  bool nvidia_profile = profile == 4 && d3dCore.vendor_id == 0x10de;
   interp.addSymbol("BACKBUFFER_INVERTED", NULL, false);
-  if (g_d3dCoreGrab.vendor_id == 0x1002) {
+  if (d3dCore.vendor_id == 0x1002) {
     interp.addSymbol("ATI", NULL, false);
   }
   interp.addSymbol("ADJUSTED_LIGHTING_SUPPORTED", NULL, false);
@@ -701,7 +699,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LIGHTMAP_UVSET", uv_names[desc->lightmap_uv - 1], true);
     }
     bool smooth = false;
-    if (((Unk_0069a310 *)filter)->FUN_0069a310() && !g_unk0094c0bb) {
+    if (((Unk_0069a310 *)filter)->FUN_0069a310() && !g_PCSettings.use_hires) {
       smooth = true;
     }
     if (filter->HasSmoothLightmap() || smooth) {
@@ -850,7 +848,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
   }
   if (filter->HasFractal()) {
     interp.addSymbol("FRACTAL", NULL, false);
-    if (g_d3dCoreGrab.vendor_id != 0x1002 && filter->HasFractalBump()) {
+    if (d3dCore.vendor_id != 0x1002 && filter->HasFractalBump()) {
       interp.addSymbol("FRACTAL_BUMP", NULL, false);
     }
   }

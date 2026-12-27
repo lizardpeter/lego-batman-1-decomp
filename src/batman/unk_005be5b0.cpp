@@ -22,6 +22,7 @@
 #include <string.h>
 
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
+#include "../gameapi/customiser.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
@@ -1317,8 +1318,6 @@ extern i16 *g_unk00a9581c;
 
 // The two weirdo character ids (saga's id_WEIRDO1/id_WEIRDO2).
 struct CharPlayerView;
-// GLOBAL: LEGOBATMAN 0x00acad34
-extern CharPlayerView *g_unk00acad34;
 
 // saga's Game.customizer[i] fields
 struct CustomiserSaveView {
@@ -1349,12 +1348,13 @@ char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
   } else if (model == -1) {
     return txt_UNKNOWN;
   }
-  if (buffer != NULL && ((Unk00acad34 *)g_unk00acad34) != NULL) {
+  if (buffer != NULL && ((Unk00acad34 *)g_customiserInternal.data) != NULL) {
     i32 index = -1;
-    if (model == ((Unk00acad34 *)g_unk00acad34)->id_weirdo1) {
+    if (model == ((Unk00acad34 *)g_customiserInternal.data)->id_weirdo1) {
       if (((CustomiserSaveView *)Unk_0060ff90(0, 0))->use_saved_name)
         index = 0;
-    } else if (model == ((Unk00acad34 *)g_unk00acad34)->id_weirdo2) {
+    } else if (model ==
+               ((Unk00acad34 *)g_customiserInternal.data)->id_weirdo2) {
       if (((CustomiserSaveView *)Unk_0060ff90(1, 0))->use_saved_name)
         index = 1;
     }

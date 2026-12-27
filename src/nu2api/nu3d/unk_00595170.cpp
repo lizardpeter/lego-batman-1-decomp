@@ -23,43 +23,44 @@ static void NuPrim2DAddUVInline(f32 u, f32 v);
 extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
 extern "C" void NuHeapFree(void *heap, void *ptr);
 
-class NuFmvBuffer {
+// As in unk_005941e0.cpp.
+class NuFmvStream {
 public:
-  virtual ~NuFmvBuffer();
+  virtual bool Open(char const *name, i32 language, struct NuFmvBuffer *buffer,
+                    struct numtl_s *mtl, u32 flags) = 0;
+  virtual bool ReOpen(char const *name);
+  virtual void Close() = 0;
+  virtual void Start() = 0;
+  virtual void Stop() = 0;
+  virtual void SetVolume(f32 volume) = 0;
+  virtual i32 GetNextFrame() = 0;
+  virtual i32 DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha);
+};
+
+struct NuFmvMemory;
+struct NuFmvBuffer {
+  virtual bool Init(NuFmvMemory *memory, char *end, i32 unused);
   virtual void Unlock();
   virtual void *Alloc(i32 size, i32 align);
   virtual void Free(void *ptr);
 
-  u8 pad04[0x10 - 4];
-  void *heap; // 0x10
-  i32 count;  // 0x14
+  u8 open;     // 0x04
+  char *start; // 0x08
+  u32 size;    // 0x0c
+  void *heap;  // 0x10
+  i32 count;   // 0x14
 };
 
-class NuFmvStream {
-public:
-  virtual void Vfn0() = 0;
-  virtual bool ReOpen(char const *name);
-};
-
-struct Unk595130Varip {
+struct NuFmvMemory {
   char *ptr;
 };
 
-struct Unk595130 {
-  char pad0[8];
-  char *start;
-  u32 size;
-  void *heap;
-  i32 f14;
-  bool Init(Unk595130Varip *buf, char *end, i32 unused);
-};
-
 // FUNCTION: LEGOBATMAN 0x00595130
-bool Unk595130::Init(Unk595130Varip *buf, char *end, i32 unused) {
-  f14 = 0;
+bool NuFmvBuffer::Init(NuFmvMemory *buf, char *end, i32 unused) {
+  count = 0;
   start = buf->ptr;
   u32 sz = end - buf->ptr;
-  Unk595130Varip v;
+  NuFmvMemory v;
   v.ptr = start;
   size = sz;
   char *e = v.ptr + sz;
@@ -86,17 +87,6 @@ void NuFmvBuffer::Free(void *ptr) {
 // FUNCTION: LEGOBATMAN 0x005951d0
 bool NuFmvStream::ReOpen(char const *name) { return false; }
 
-struct Unk005951e0Obj {
-  virtual void Vfn0() = 0;
-  virtual void Vfn1() = 0;
-  virtual void Vfn2() = 0;
-  virtual void Vfn3() = 0;
-  virtual void Vfn4() = 0;
-  virtual void Vfn5() = 0;
-  virtual i32 GetState() = 0;
-  i32 DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha);
-};
-
 void NuCameraDestroy(NUCAMERA *camera);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuSpecialConstAlpha(i32 enabled, f32 alpha);
@@ -108,15 +98,14 @@ NUCAMERA g_unk00a946b8;
 u8 g_unk00a94724;
 
 // FUNCTION: LEGOBATMAN 0x005951e0
-i32 Unk005951e0Obj::DrawWipe(void *material, f32 x_scale, f32 y_scale,
-                             f32 alpha) {
+i32 NuFmvStream::DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha) {
   if (!g_unk00a94724) {
     NUCAMERA *cam = NuCameraCreate();
     g_unk00a946b8 = *cam;
     NuCameraDestroy(cam);
     g_unk00a94724 = 1;
   }
-  i32 state = GetState();
+  i32 state = GetNextFrame();
   if (state == 1) {
     NuRndrBeginScene(1);
     NuRndrClear(0xb00, 0, 1.0f);

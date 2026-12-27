@@ -2278,9 +2278,9 @@ struct Unk47e030Save {
 };
 
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+extern i32 GAMEPAD_DUP;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+extern i32 GAMEPAD_DDOWN;
 // GLOBAL: LEGOBATMAN 0x0095f778
 extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x00ad1884
@@ -2309,14 +2309,14 @@ void FUN_0047e030(Unk47e300State *ctx, Unk47e030Packet *packet, f32 elapsed) {
                                .complete != 0)) ||
                      (packet->flags & 0x100) || packet->challenge != 0 ||
                      packet->mission != 0) {
-            if (g_unk00ad1884 > 0 && ((pad->left_pressed & g_unk0095f740) ||
-                                      (pad->buttons_pressed & g_unk0095f740))) {
+            if (g_unk00ad1884 > 0 && ((pad->left_pressed & GAMEPAD_DUP) ||
+                                      (pad->buttons_pressed & GAMEPAD_DUP))) {
               GameAudio_PlaySfx(0x42, NULL, 0, 0);
               g_unk00ad1884--;
               moved_up = 1;
             } else if (g_unk00ad1884 < 1 &&
-                       ((pad->left_pressed & g_unk0095f744) ||
-                        (pad->buttons_pressed & g_unk0095f744))) {
+                       ((pad->left_pressed & GAMEPAD_DDOWN) ||
+                        (pad->buttons_pressed & GAMEPAD_DDOWN))) {
               GameAudio_PlaySfx(0x42, NULL, 0, 0);
               g_unk00ad1884++;
               moved_down = 1;

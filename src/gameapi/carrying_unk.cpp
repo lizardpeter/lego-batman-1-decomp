@@ -506,11 +506,11 @@ struct CHARACTERMODEL_s;
 struct JObj;
 
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728; // jump button
+extern i32 GAMEPAD_JUMP; // jump button
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c; // action button
+extern i32 GAMEPAD_ACTION; // action button
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730; // special button
+extern i32 GAMEPAD_SPECIAL; // special button
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
@@ -881,12 +881,12 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
           }
         }
         if (g_unk00ad10a8 != 0) {
-          if (object->p112c->buttons8 & ((u32)g_unk0095f72c)) {
+          if (object->p112c->buttons8 & ((u32)GAMEPAD_ACTION)) {
             throw_object = 1;
-          } else if (object->p112c->buttons8 & ((u32)g_unk0095f730)) {
+          } else if (object->p112c->buttons8 & ((u32)GAMEPAD_SPECIAL)) {
             put_down = 1;
           }
-        } else if (object->p112c->buttons8 & ((u32)g_unk0095f730)) {
+        } else if (object->p112c->buttons8 & ((u32)GAMEPAD_SPECIAL)) {
           if (g_unk00ad10b0 != 0 || g_unk00ad10ac != 0) {
             if (object->p112c->f28 > 0.0f) {
               throw_object = 1;
@@ -991,7 +991,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
       }
       if (g_unk00ad10b4 != 0 && LEGOACT_SUPERCARRY_JUMP != -1 &&
           (OF(object->p54->p24, u32, 0x144) & 0x2000) == 0 &&
-          (object->p112c->buttons8 & ((u32)g_unk0095f728)) != 0 &&
+          (object->p112c->buttons8 & ((u32)GAMEPAD_JUMP)) != 0 &&
           object->b24d != 0) {
         object->b9d9 = 6;
         object->s9d0 = HAS_ANIM(object, LEGOACT_SUPERCARRY_JUMP)
@@ -1194,7 +1194,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
     if (blowup == 0) {
       return;
     }
-    if ((OF(object->p112c, u32, 4) & ((u32)g_unk0095f730)) != 0) {
+    if ((OF(object->p112c, u32, 4) & ((u32)GAMEPAD_SPECIAL)) != 0) {
       SuperCarry_Start(object, (GIZMOBLOWUP_s *)blowup, 0);
       if ((object->b1fc & 0x80) != 0 && (OF(blowup, u8, 0xa8) & 1) != 0) {
         Hint_SetComplete(g_unk00960e0c);

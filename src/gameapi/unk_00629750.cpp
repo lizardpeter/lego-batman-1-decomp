@@ -1488,7 +1488,7 @@ i32 FUN_0062b910(Unk62acf0World *world, Unk62b910Obj *obj) {
 // GLOBAL: LEGOBATMAN 0x00960500
 extern i32 g_unk00960500;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1557,7 +1557,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
         rad = *(f32 *)(o + 0x1dc) + 0.25;
         rad *= rad;
         if (dist < rad) {
-          if (*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)g_unk0095f730)) {
+          if (*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)GAMEPAD_SPECIAL)) {
             FUN_0062b6e0(o, res);
           }
         }

@@ -16,6 +16,7 @@
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
+#include "../../batman/pcsettings.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nulgt_unk_api.h"
 #include "../numath/numaths_unk_api.h"
@@ -2706,8 +2707,6 @@ extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
 nueffecttex_s *g_nuInstSurfGeomUnk029f1b38;
 // GLOBAL: LEGOBATMAN 0x029f1b3c
 nueffecttex_s *g_nuInstSurfGeomUnk029f1b3c;
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
 
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 
@@ -2747,8 +2746,8 @@ nueffecttex_s *FUN_006f3890(i32 tex_id) {
 
 static __forceinline nueffecttex_s *MakeFx6f38d0(u32 div, i32 levels,
                                                  i32 usage) {
-  u32 h = g_d3dCoreGrab.pp.BackBufferHeight / div;
-  u32 w = g_d3dCoreGrab.pp.BackBufferWidth / div;
+  u32 h = d3dCore.pp.BackBufferHeight / div;
+  u32 w = d3dCore.pp.BackBufferWidth / div;
   nueffecttex_s *tex = NuEffectTexAlloc();
   FUN_006e4eb0(tex, w, h, levels, 1, 0, usage);
   tex->flags = (tex->flags & 0xffffdbff) | 0x1b00;
@@ -2757,10 +2756,10 @@ static __forceinline nueffecttex_s *MakeFx6f38d0(u32 div, i32 levels,
 
 static __forceinline i32 Unk_ScreenUsage6f38d0(void) {
   i32 usage;
-  i32 m = g_d3dCoreGrab.pp.BackBufferFormat;
-  if (m == g_d3dCoreGrab.f744_744) {
+  i32 m = d3dCore.pp.BackBufferFormat;
+  if (m == d3dCore.f744_744) {
     usage = 0xd;
-  } else if (m == g_d3dCoreGrab.f74c) {
+  } else if (m == d3dCore.f74c) {
     usage = 0xf;
   } else {
     switch (m) {
@@ -2787,8 +2786,8 @@ nueffecttex_s *Unk006f38d0(u32 div, i32 levels) {
 
 // FUNCTION: LEGOBATMAN 0x006f3990
 nueffecttex_s *Unk006f3990(u32 div, i32 levels, i32 usage) {
-  u32 h = g_d3dCoreGrab.pp.BackBufferHeight / div;
-  u32 w = g_d3dCoreGrab.pp.BackBufferWidth / div;
+  u32 h = d3dCore.pp.BackBufferHeight / div;
+  u32 w = d3dCore.pp.BackBufferWidth / div;
   nueffecttex_s *tex = NuEffectTexAlloc();
   FUN_006e4eb0(tex, w, h, levels, 1, 0, usage);
   tex->flags = (tex->flags & 0xffffdbff) | 0x1b00;
@@ -2807,9 +2806,8 @@ nueffecttex_s *Unk006f3a10(i32 w, i32 h, i32 levels) {
 // FUNCTION: LEGOBATMAN 0x006f3ad0
 void PCGraphicsResizeEffectTextureToScreen(nueffecttex_s *texture, u32 divisor,
                                            i32 levels) {
-  PCGraphicsResizeEffectTexture(
-      texture, g_d3dCoreGrab.pp.BackBufferWidth / divisor,
-      g_d3dCoreGrab.pp.BackBufferHeight / divisor, levels);
+  PCGraphicsResizeEffectTexture(texture, d3dCore.pp.BackBufferWidth / divisor,
+                                d3dCore.pp.BackBufferHeight / divisor, levels);
 }
 
 // FUNCTION: LEGOBATMAN 0x006f3b00
@@ -2848,14 +2846,14 @@ Unk_006f3b60::~Unk_006f3b60() {}
 
 // FUNCTION: LEGOBATMAN 0x006f3b70
 void NuMainFilter::initTextureResources(i32 width, i32 height) {
-  if (g_unk0094c0bb)
+  if (g_PCSettings.use_hires)
     NuMainFilterGen::initTextureResources(width, height);
   attachment.AttachTex2D(g_unk029dcc08, 0, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x006f3bb0
 void NuMainFilter::destroyTextureResources() {
-  if (g_unk0094c0bb)
+  if (g_PCSettings.use_hires)
     NuMainFilterGen::destroyTextureResources();
   attachment.Reset();
 }
@@ -3079,10 +3077,9 @@ static __forceinline void BindStageChecked6f7080(u32 stage,
 
 // FUNCTION: LEGOBATMAN 0x006f3d80
 void NuEdgeAAFilter::render() {
-  nueffecttex_s *tex = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *tex = d3dCore.render_textures[0];
   f32 c[8];
-  g_d3dCoreGrab.FUN_0052b150((char *)&attachment,
-                             (enum _D3DTEXTUREFILTERTYPE)2);
+  d3dCore.FUN_0052b150((char *)&attachment, (enum _D3DTEXTUREFILTERTYPE)2);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
   PCDeviceSetRenderState(0x1b, 0);
@@ -3105,7 +3102,7 @@ void NuEdgeAAFilter::render() {
   PCDeviceSetPixelShaderConstantsF(0, c, 2);
   SetStageFilter6f87d0(g_unk029dcc08, 2, 2);
   BindStageChecked6f7080(0, tex);
-  g_d3dCoreGrab.FUN_0052b200();
+  d3dCore.FUN_0052b200();
   PCDeviceSetTexture(0, 0);
 }
 
@@ -3333,13 +3330,13 @@ bool FUN_006f4920(Unk006f4920Arg *arg, void *b, void *c, bool d) {
 void FUN_006f49e0(i32 mode) {
   switch (mode) {
   case 1:
-    g_d3dCoreGrab.FUN_0052ddc0(0);
+    d3dCore.FUN_0052ddc0(0);
     break;
   case 2:
-    g_d3dCoreGrab.FUN_0052ddc0(1);
+    d3dCore.FUN_0052ddc0(1);
     break;
   case 3:
-    g_d3dCoreGrab.FUN_0052d040();
+    d3dCore.FUN_0052d040();
     break;
   default:
     Unk_006e40d0();
@@ -3401,7 +3398,7 @@ static __inline void SetVp6f4a80(i32 x, i32 y, i32 w, i32 h) {
 // Also inlined into NuPostFilter::blurSM1.
 static __forceinline void SetTargets6f4a80(nueffecttex_s *color,
                                            nueffecttex_s *depth, u32 level) {
-  CD3DCore *core = &g_d3dCoreGrab;
+  CD3DCore *core = &d3dCore;
   if (color) {
     color->f30 = ((u32)g_unkadf68c);
     g_unk029dddd0.AttachTex2D(color, level, 0);
@@ -3775,7 +3772,8 @@ void Unk_006f50d0(Unk006f50d0Item *item) {
       PCDeviceSetStreamSource(2, 0, 0, 0);
       PCDeviceSetIndices(item->indices);
     }
-    if (!g_unk0094c0bb && ((mtl->f44 & 3) == 1 || (mtl->f44 & 3) == 3) &&
+    if (!g_PCSettings.use_hires &&
+        ((mtl->f44 & 3) == 1 || (mtl->f44 & 3) == 3) &&
         (((mtl->attribs >> 14) & 3) == 0 || ((mtl->attribs >> 14) & 3) == 1) &&
         (mtl->attribs & 0x700000) != 0x100000) {
       PCDeviceDrawIndexedPrimitive(5, base, 0, item->count, item->start_index,
@@ -3939,14 +3937,6 @@ nushaderprogram_s *g_unk029dcd80;
 void *g_unk029dcbec;
 // GLOBAL: LEGOBATMAN 0x029dcbf0
 extern void *g_nutex_029dcbf0;
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c097
-extern u8 g_unk0094c097;
-// GLOBAL: LEGOBATMAN 0x0094c096
-extern u8 g_unk0094c096;
-// GLOBAL: LEGOBATMAN 0x0094c0a8
-extern i32 g_unk0094c0a8;
 
 static __forceinline void Unk6f5590SetShaders(nushaderprogram_s *s) {
   g_nutex_029dcbec = 0;
@@ -3981,24 +3971,24 @@ void FUN_006f5590(void) {
   PCDeviceSetRenderState(0x1b, 0);
   PCDeviceSetRenderState(0xce, 0);
   PCDeviceSetRenderState(7, 0);
-  nueffecttex_s *tex = g_d3dCoreGrab.depth_texture;
-  if (tex && g_d3dCoreGrab.f751 == 0) {
+  nueffecttex_s *tex = d3dCore.depth_texture;
+  if (tex && d3dCore.f751 == 0) {
     FUN_006f4a80(g_unk029dcc0c, 0, 0);
     PCDeviceSetRenderState(0x34, 0);
     PCDeviceSetRenderState(0x34, 1);
     PCDeviceSetRenderState(0x38, 8);
     PCDeviceSetRenderState(0x37, 3);
     PCDeviceSetRenderState(0x39, 0);
-    g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+    d3dCore.FUN_0052bb00(0, 0, 0);
     g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
     FUN_006e7020((void **)g_unk029dcd7c_shaders);
-    BindStageChecked6f7080(0, g_d3dCoreGrab.depth_texture);
-    g_d3dCoreGrab.FUN_0052b200();
+    BindStageChecked6f7080(0, d3dCore.depth_texture);
+    d3dCore.FUN_0052b200();
     PCDeviceSetRenderState(0x34, 0);
   } else {
     if (!tex) {
-      tex = g_d3dCoreGrab.render_textures[3];
+      tex = d3dCore.render_textures[3];
     }
     FUN_006f4a80(g_unk029dcc0c, tex, 0);
     u32 flags = 0;
@@ -4015,7 +4005,7 @@ void FUN_006f5590(void) {
           }
         }
       } else {
-        g_d3dCoreGrab.FUN_0052b0e0(m == 2);
+        d3dCore.FUN_0052b0e0(m == 2);
       }
     }
     PCDeviceSetRenderState(0x34, 1);
@@ -4033,17 +4023,18 @@ void FUN_006f5590(void) {
     white[2] = 1.0f;
     white[3] = 1.0f;
     PCDeviceSetPixelShaderConstantsF(0x85, white, 1);
-    if (((char)g_shadowsEnabled)) {
+    if (((char)g_PCSettings.shadows_enabled)) {
       PCDeviceSetRenderState(0xa8, 1);
       PCDeviceSetRenderState(0x3a, 0x80);
-      g_d3dCoreGrab.FUN_0052b200();
-      if (((char)g_shadowsEnabled)) {
+      d3dCore.FUN_0052b200();
+      if (((char)g_PCSettings.shadows_enabled)) {
         PCDeviceSetRenderState(0xa8, 2);
         PCDeviceSetRenderState(0x3a, 0x40);
-        g_d3dCoreGrab.FUN_0052b200();
+        d3dCore.FUN_0052b200();
       }
     }
-    if (((char)g_unk0094c097) && ((char)g_unk0094c096)) {
+    if (((char)g_PCSettings.bloom_enabled) &&
+        ((char)g_PCSettings.bloom_supported)) {
       PCDeviceSetRenderState(0x1b, 1);
       PCDeviceSetRenderState(0x13, 2);
       PCDeviceSetRenderState(0x14, 2);
@@ -4058,7 +4049,7 @@ void FUN_006f5590(void) {
         PCDeviceSetPixelShaderConstantsF(0x85, c, 1);
       }
       PCDeviceSetRenderState(0x3a, 0x20);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052b200();
       {
         f32 c[4];
         c[0] = 1.0f;
@@ -4068,10 +4059,10 @@ void FUN_006f5590(void) {
         PCDeviceSetPixelShaderConstantsF(0x85, c, 1);
       }
       PCDeviceSetRenderState(0x3a, 0x10);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052b200();
       PCDeviceSetRenderState(0x1b, 0);
     }
-    if (g_unk0094c0a8 == 2) {
+    if (g_PCSettings.dynamic_light_quality == 2) {
       PCDeviceSetRenderState(0x1b, 1);
       PCDeviceSetRenderState(0xce, 1);
       PCDeviceSetRenderState(0xcf, 2);
@@ -4086,13 +4077,13 @@ void FUN_006f5590(void) {
         c[3] = (f32)(1 << i) / 15.0;
         PCDeviceSetPixelShaderConstantsF(0x85, c, 1);
         PCDeviceSetRenderState(0x3a, 1 << i);
-        g_d3dCoreGrab.FUN_0052b200();
+        d3dCore.FUN_0052b200();
       }
       PCDeviceSetRenderState(0x1b, 0);
     }
     PCDeviceSetRenderState(0x3a, -1);
     PCDeviceSetRenderState(0x34, 0);
-    g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+    d3dCore.FUN_0052bb00(0, 0, 0);
   }
   FUN_006f49e0(mode);
 }
@@ -4911,7 +4902,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
       sh = g_unk029dcd58;
     }
     FUN_006e7020((void **)sh);
-    if (g_unk0094c0bb == 0 || PCDeviceHardwareVertexProcessingPC != 4) {
+    if (g_PCSettings.use_hires == 0 ||
+        PCDeviceHardwareVertexProcessingPC != 4) {
       Unk6f5e60Mtx();
     }
     PCDeviceSetPixelShaderConstantsF(0, g_unk0099c740, 1);
@@ -4943,9 +4935,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
     PCDeviceSetVertexDeclaration(((i32)g_unk029dcd8c));
-    void *sh = g_d3dCoreGrab.render_textures[1] && (o->f268 & 0xf)
-                   ? g_unk029dcd60
-                   : g_unk029dcd64;
+    void *sh = d3dCore.render_textures[1] && (o->f268 & 0xf) ? g_unk029dcd60
+                                                             : g_unk029dcd64;
     FUN_006e7020((void **)sh);
     if (PCDeviceHardwareVertexProcessingPC != 4) {
       Unk6f5e60Mtx();
@@ -5558,7 +5549,7 @@ void FUN_006f6d20(void) {
             }
           }
         } else {
-          g_d3dCoreGrab.FUN_0052b0e0(m == 2);
+          d3dCore.FUN_0052b0e0(m == 2);
         }
       }
     }
@@ -5616,7 +5607,7 @@ void FUN_006f6e20(void) {
   if (g_unk009a228c) {
     Unk6f6e20Surf raw;
     ((PC_EFFECT_SURFACE *)&raw)->PC_EFFECT_SURFACE::PC_EFFECT_SURFACE();
-    CD3DCore *core = &g_d3dCoreGrab;
+    CD3DCore *core = &d3dCore;
     core->FUN_0052d130(0, 1);
     core->FUN_0052d130(0, 2);
     core->FUN_0052d130(0, 3);
@@ -5661,8 +5652,8 @@ void FUN_006f6f50(u32 a, u32 b) {
   (*(u32 *)&g_unk009a18ec) = b;
   if (b >= 0x200)
     (*(u32 *)&g_unk009a18ec) = 0x200;
-  if ((g_d3dCoreGrab.caps_10.TextureCaps & 2) ||
-      (g_d3dCoreGrab.caps_10.TextureCaps & 0x100)) {
+  if ((d3dCore.caps_10.TextureCaps & 2) ||
+      (d3dCore.caps_10.TextureCaps & 0x100)) {
     u32 p = 1;
     u32 q = 1;
     for (;;) {
@@ -5808,20 +5799,20 @@ void NuPostFilter::blurSM1(nueffecttex_s *src, i32 src_level,
       BindStage6f7080(1, in);
       BindStage6f7080(2, in);
       BindStage6f7080(3, in);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052b200();
       BindPrograms6f7080((void **)g_unk029dcbfc);
       BindStage6f7080(0, in);
       if (output_height < work_height) {
         f32 edge[4] = {1.0f, 0.0f, 0.0f, 1.0f};
         PCDeviceSetVertexShaderConstantsF(0, edge, 1);
         SetVp6f4a80(0, output_height, output_width, guard);
-        g_d3dCoreGrab.FUN_0052b200();
+        d3dCore.FUN_0052b200();
       }
       if (output_width < work_width) {
         f32 edge[4] = {0.0f, 1.0f, 1.0f, 0.0f};
         SetVp6f4a80(output_width, 0, guard, output_height);
         PCDeviceSetVertexShaderConstantsF(0, edge, 1);
-        g_d3dCoreGrab.FUN_0052b200();
+        d3dCore.FUN_0052b200();
       }
       SetTargets6f4a80(output, 0, output_lod);
       BindPrograms6f7080((void **)program);
@@ -5838,7 +5829,7 @@ void NuPostFilter::blurSM1(nueffecttex_s *src, i32 src_level,
       BindStageChecked6f7080(1, g_unk029f3e5c);
       BindStageChecked6f7080(2, g_unk029f3e5c);
       BindStageChecked6f7080(3, g_unk029f3e5c);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052b200();
       input = output;
       input_lod = output_lod;
     }
@@ -5847,7 +5838,7 @@ void NuPostFilter::blurSM1(nueffecttex_s *src, i32 src_level,
 
 // FUNCTION: LEGOBATMAN 0x006f7a40
 NuMainFilter::NuMainFilter() {
-  if (!g_unk0094c0bb)
+  if (!g_PCSettings.use_hires)
     blur_gain = 0.25f;
 }
 
@@ -5931,9 +5922,8 @@ static void NormVec6f7b30(Unk6f7b30Vec &output, Unk6f7b30Vec &input) {
 void NuMainFilter::RenderBloom() {
   Unk6f7b30View *self = (Unk6f7b30View *)this;
   i32 mode = g_unk029dcc24;
-  nueffecttex_s *src = g_d3dCoreGrab.render_textures[0];
-  g_d3dCoreGrab.FUN_0052b150((char *)&attachment,
-                             (enum _D3DTEXTUREFILTERTYPE)2);
+  nueffecttex_s *src = d3dCore.render_textures[0];
+  d3dCore.FUN_0052b150((char *)&attachment, (enum _D3DTEXTUREFILTERTYPE)2);
   NuPostFilter::blurSM1(g_unk029dcc08, 0, g_unk029dcc08, 0, 2, 1, false, 1.0f,
                         blurSM1Program);
   FUN_006f49e0(mode);
@@ -6021,12 +6011,12 @@ void NuMainFilter::RenderBloom() {
     PCDeviceSetRenderState(0x14, 2);
     PCDeviceSetRenderState(0xab, 1);
     PCDeviceSetRenderState(0xf, 0);
-    g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
+    d3dCore.FUN_0052bb00(0, 1, 0);
   }
-  g_d3dCoreGrab.DrawGrid();
+  d3dCore.DrawGrid();
   PCDeviceSetTexture(0, 0);
   PCDeviceSetTexture(3, 0);
-  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+  d3dCore.FUN_0052bb00(0, 0, 0);
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
     FUN_006e7280((numtx_s *)((char *)&g_unk00b109d0), &g_unk029965b0);
   }
@@ -6038,8 +6028,6 @@ i32 g_unk00897bf0 = 1024;
 i32 g_unk00897bf4 = 1024;
 // GLOBAL: LEGOBATMAN 0x00897c00
 extern i32 g_unk00897c00;
-// GLOBAL: LEGOBATMAN 0x0094c09c
-extern i32 g_shadowMethod;
 
 struct EffectTexFlagsView {
   u32 pad[8];
@@ -6048,9 +6036,9 @@ struct EffectTexFlagsView {
 
 // FUNCTION: LEGOBATMAN 0x006f7fc0
 void NuDeferredFilter::initTextureResources(i32 width, i32 height) {
-  if (g_shadowMethod != 2)
+  if (g_PCSettings.shadow_method != 2)
     return;
-  if (g_d3dCoreGrab.f750) {
+  if (d3dCore.f750) {
     for (i32 i = 0; i < g_unk00897c00; i++) {
       nueffecttex_s *t = NuEffectTexAlloc();
       FUN_006e4eb0(t, g_unk00897bf0, g_unk00897bf4, 1, 1, 0, 0xe);
@@ -6140,8 +6128,8 @@ void NuSSAOFilter::render() {
   FUN_006f49e0(mode);
   if (mode == 3) {
     FUN_006e7020((void **)g_unk029f3e2c);
-    BindStageChecked6f7080(0, g_d3dCoreGrab.render_textures[0]);
-    g_d3dCoreGrab.FUN_0052b200();
+    BindStageChecked6f7080(0, d3dCore.render_textures[0]);
+    d3dCore.FUN_0052b200();
   }
   FUN_006e7020((void **)program);
   f32 c[4];
@@ -6180,11 +6168,11 @@ void NuSSAOFilter::render() {
   PCDeviceSetPixelShaderConstantsF(0x72, c, 1);
   PCDeviceSetPixelShaderConstantsF(0x73, &samples[0].x,
                                    (sample_count * 4 + 3) / 4);
-  nueffecttex_s *tex = g_d3dCoreGrab.render_textures[1];
+  nueffecttex_s *tex = d3dCore.render_textures[1];
   Unk6f8c00Bind(1, tex);
-  tex = g_d3dCoreGrab.depth_texture;
+  tex = d3dCore.depth_texture;
   if (!tex)
-    tex = g_d3dCoreGrab.render_textures[3];
+    tex = d3dCore.render_textures[3];
   Unk6f8c00Bind(2, tex);
   PCDeviceSetSamplerState(3, 1, 3);
   PCDeviceSetSamplerState(3, 2, 3);
@@ -6211,7 +6199,7 @@ void NuSSAOFilter::render() {
     PCDeviceSetRenderState(0x14, 6);
     g_unk009d6b64 = 1;
   }
-  g_d3dCoreGrab.FUN_0052b200();
+  d3dCore.FUN_0052b200();
   PCDeviceSetRenderState(0x34, 0);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
@@ -6252,7 +6240,7 @@ static void Unk6f8280SetShaders(nushaderprogram_s *s) {
 }
 
 static __forceinline void Unk6f8280Target(nueffecttex_s *tex) {
-  CD3DCore *core = &g_d3dCoreGrab;
+  CD3DCore *core = &d3dCore;
   nueffecttex_s *color = tex;
   nueffecttex_s *zero = 0;
   if (color) {
@@ -6288,9 +6276,9 @@ static __forceinline void Unk6f8280Target(nueffecttex_s *tex) {
 void NuMotionAccumFilter::render() {
   f32 w[256];
   i32 mode = g_unk029dcc24;
-  nueffecttex_s *src = g_d3dCoreGrab.render_textures[0];
-  if (g_d3dCoreGrab.multisample_index_638) {
-    g_d3dCoreGrab.FUN_0052d320(src);
+  nueffecttex_s *src = d3dCore.render_textures[0];
+  if (d3dCore.multisample_index_638) {
+    d3dCore.FUN_0052d320(src);
   }
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
@@ -6347,13 +6335,13 @@ void NuMotionAccumFilter::render() {
   PCDeviceSetTexture(0, src->resource);
   Unk6f8280Bind(1, texture);
   Unk6f8280Target(accumulation_texture);
-  g_d3dCoreGrab.FUN_0052b200();
+  d3dCore.FUN_0052b200();
   Unk6f8280SetShaders(g_unk029f3e2c);
   PCDeviceSetRenderState(0x1b, 0);
   PCDeviceSetRenderState(0xf, 0);
   Unk6f8280Bind(0, accumulation_texture);
   FUN_006f49e0(mode);
-  g_d3dCoreGrab.FUN_0052b200();
+  d3dCore.FUN_0052b200();
   nueffecttex_s *t = texture;
   texture = accumulation_texture;
   accumulation_texture = t;
@@ -6851,9 +6839,9 @@ void NuSpeedBlurFilter::render() {
   scale.x = 0.0f;
   scale.y = cam->scale * g_unk009a22d4;
   i32 mode = g_unk029dcc24;
-  nueffecttex_s *src = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *src = d3dCore.render_textures[0];
   __declspec(align(16)) NUVEC4 blur = computeBlurVec();
-  g_d3dCoreGrab.FUN_0052d240(g_unk029dcc08);
+  d3dCore.FUN_0052d240(g_unk029dcc08);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
   PCDeviceSetRenderState(0x1b, 0);
@@ -6862,7 +6850,7 @@ void NuSpeedBlurFilter::render() {
   if (mode == 3 && src) {
     FUN_006e7020((void **)g_unk029f3e2c);
     PCGraphicsBindStageTexture(0, src);
-    g_d3dCoreGrab.FUN_0052b200();
+    d3dCore.FUN_0052b200();
   }
   FUN_006e7020((void **)program);
   PCDeviceSetVertexShaderConstantsF(constant, &scale.x, 2);
@@ -6880,7 +6868,7 @@ void NuSpeedBlurFilter::render() {
   PCDeviceSetRenderState(0x14, 6);
   PCDeviceSetRenderState(0xab, 1);
   FUN_006f49e0(mode);
-  g_d3dCoreGrab.DrawGrid();
+  d3dCore.DrawGrid();
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
   PCDeviceSetRenderState(0x1b, 0);
@@ -6899,7 +6887,7 @@ void NuProcessColourFilter::render() {
   FUN_006e7020((void **)program);
   PCDeviceSetPixelShaderConstantsF(constant, constants, 1);
   PCDeviceSetPixelShaderConstantsF(constant + 1, constants + 4, 1);
-  g_d3dCoreGrab.FUN_0052d240(g_unk029dcc0c);
+  d3dCore.FUN_0052d240(g_unk029dcc0c);
   SetStageFilter6f87d0(g_unk029dcc0c, 1, 1);
   SetStageAddress6f87d0(g_unk029dcc0c, 3, 3);
   PCGraphicsBindStageTexture(0, g_unk029dcc0c);
@@ -6909,7 +6897,7 @@ void NuProcessColourFilter::render() {
   PCDeviceSetRenderState(0x14, 1);
   PCDeviceSetRenderState(0xab, 1);
   FUN_006f49e0(mode);
-  g_d3dCoreGrab.FUN_0052b200();
+  d3dCore.FUN_0052b200();
   PCDeviceSetTexture(0, 0);
   PCDeviceSetRenderState(0x16, 1);
   PCDeviceSetRenderState(0xf, 0);
@@ -7183,8 +7171,6 @@ void FUN_006f9060(Unk6f9060Obj *obj) {
 extern f32 g_unk009a2344;
 // GLOBAL: LEGOBATMAN 0x0085caec
 extern f32 g_unk0085caec;
-// GLOBAL: LEGOBATMAN 0x0094c06c
-extern i32 g_unk0094c06c;
 // GLOBAL: LEGOBATMAN 0x009a22d8
 char g_unk009a22d8 = 1;
 // GLOBAL: LEGOBATMAN 0x029dcbf8
@@ -7219,7 +7205,7 @@ static __forceinline f32 Unk6f9820Abs(f32 f) {
 }
 
 static __forceinline void BindBackBuffer6f9820(void) {
-  g_d3dCoreGrab.FUN_0052d040();
+  d3dCore.FUN_0052d040();
   g_unk029dcc24 = 3;
   i32 w = 0;
   i32 h = 0;
@@ -7236,7 +7222,7 @@ static __forceinline void BindBackBuffer6f9820(void) {
 // FUNCTION: LEGOBATMAN 0x006f9820
 static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
   f32 v = g_unk009a2344;
-  i32 mode = g_unk0094c0a8;
+  i32 mode = g_PCSettings.dynamic_light_quality;
   if (mode == 2) {
     return;
   }
@@ -7253,10 +7239,10 @@ static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
       return;
     }
   }
-  CD3DCore *core = &g_d3dCoreGrab;
+  CD3DCore *core = &d3dCore;
   if (mode == 1 && obj->count > 0) {
-    if (g_unk0094c06c) {
-      g_d3dCoreGrab.FUN_0052d240(g_unk029dcc0c);
+    if (g_PCSettings.fsaa) {
+      d3dCore.FUN_0052d240(g_unk029dcc0c);
     }
     BindBackBuffer6f9820();
     u32 b = (u32)(v * 255.0 * 0.5);
@@ -7277,23 +7263,23 @@ static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
           }
         }
       } else {
-        g_d3dCoreGrab.FUN_0052b0e0(m == 2);
+        d3dCore.FUN_0052b0e0(m == 2);
       }
     }
   }
-  g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
+  d3dCore.FUN_0052bb00(0, 1, 0);
   for (i32 i = 0; i < obj->count; i++) {
     FUN_00707150((Unk7150Ctl *)obj->items[i], i);
   }
-  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
-  if (g_unk0094c0a8 == 1 && obj->count > 0) {
+  d3dCore.FUN_0052bb00(0, 0, 0);
+  if (g_PCSettings.dynamic_light_quality == 1 && obj->count > 0) {
     PCDeviceSetRenderState(0x16, 1);
     PCDeviceSetRenderState(0xf, 0);
     PCDeviceSetRenderState(0x1b, 0);
     PCDeviceSetRenderState(7, 0);
     PCDeviceSetRenderState(0x34, 0);
     PCDeviceSetRenderState(0x34, 0);
-    g_d3dCoreGrab.FUN_0052d320(g_unk029dcc08);
+    d3dCore.FUN_0052d320(g_unk029dcc08);
     if (g_unk009a22d8) {
       NuPostFilter::blurSM1(g_unk029dcc08, 0, g_unk029dcc08, 0, 5, 1, false,
                             1.0f, blurSM1Program);
@@ -7304,7 +7290,7 @@ static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
     PCDeviceSetRenderState(7, 0);
     PCDeviceSetRenderState(0x34, 0);
     PCDeviceSetRenderState(0x34, 0);
-    if (!skip_post && !g_unk0094c06c) {
+    if (!skip_post && !g_PCSettings.fsaa) {
       FUN_006f49e0(1);
       PCDeviceSetRenderState(0x1b, 1);
       PCDeviceSetRenderState(0x13, 9);
@@ -7312,19 +7298,19 @@ static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
       PCDeviceSetRenderState(0xab, 1);
       FUN_006e7020((void **)g_unk029f3e2c);
       PCGraphicsBindStageTexture(0, g_unk029dcc08);
-      g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052bb00(0, 1, 0);
+      d3dCore.FUN_0052b200();
     } else {
       BindBackBuffer6f9820();
       PCDeviceSetRenderState(0x1b, 0);
       FUN_006e7020((void **)g_unk029dcd84);
-      if (g_unk0094c06c) {
+      if (g_PCSettings.fsaa) {
         PCGraphicsBindStageTexture(0, g_unk029dcc0c);
       } else {
-        PCGraphicsBindStageTexture(0, g_d3dCoreGrab.render_textures[0]);
+        PCGraphicsBindStageTexture(0, d3dCore.render_textures[0]);
       }
       PCGraphicsBindStageTexture(1, g_unk029dcc08);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052b200();
     }
   } else {
     union {
@@ -7365,11 +7351,11 @@ static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
       c[3] = 1.0f;
       FUN_006e7020((void **)g_unk029f3e54);
       PCDeviceSetPixelShaderConstantsF(0, c, 1);
-      g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
-      g_d3dCoreGrab.FUN_0052b200();
+      d3dCore.FUN_0052bb00(0, 1, 0);
+      d3dCore.FUN_0052b200();
     }
   }
-  g_d3dCoreGrab.FUN_0052bb00(0, 0, 0);
+  d3dCore.FUN_0052bb00(0, 0, 0);
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
     FUN_006e7280((numtx_s *)((char *)&g_unk00b109d0),
                  (numtx_s *)((char *)&g_unk029965b0));

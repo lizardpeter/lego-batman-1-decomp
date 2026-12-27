@@ -14,6 +14,7 @@
 #include <windows.h>
 
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "pcsettings.h"
 
 // FUNCTION: LEGOBATMAN 0x005262c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -43,12 +44,12 @@ i32 PC_WINDOW_OPTIONS::GetWindowX() { return window_x; }
 i32 PC_WINDOW_OPTIONS::GetWindowY() { return window_y; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
+// from saga-pc nu2api/nuwin32/d3dCore.cpp
 // FUNCTION: LEGOBATMAN 0x00526330
 i32 PC_WINDOW_OPTIONS::GetRefresh() { return refresh_rate; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
+// from saga-pc nu2api/nuwin32/d3dCore.cpp
 // FUNCTION: LEGOBATMAN 0x00526340
 i32 PC_WINDOW_OPTIONS::GetMultisample() { return multisample; }
 
@@ -141,7 +142,7 @@ void NuRegionSet(int value);
 // saga-pc PcNativeSelectLanguage; the caller (nutime_pc.cpp) declares the
 // argument as i32, it is really the registry configuration name.
 // FUNCTION: LEGOBATMAN 0x005264c0
-i32 NuPCDetermineLanguage(i32 configuration_name) {
+i32 NuPCDetermineLanguage(const char *configuration_name) {
   char path[256];
   DWORD language;
   DWORD bytes = 4;
@@ -353,8 +354,6 @@ extern i32 g_unk009d1334;
 extern i32 g_unk009d1338;
 // GLOBAL: LEGOBATMAN 0x009d133c
 extern i32 g_unk009d133c;
-// GLOBAL: LEGOBATMAN 0x0094c0c4
-extern i32 g_unk0094c0c4;
 
 // FUNCTION: LEGOBATMAN 0x00526b40
 void NuPCProcessCommandLineArguments(char *cmd) {
@@ -400,7 +399,7 @@ void NuPCProcessCommandLineArguments(char *cmd) {
       if (errno == ERANGE || t > 0x5a || t < 0) {
         t = 0x5a;
       }
-      g_unk0094c0c4 = t;
+      g_PCSettings.f484 = t;
     } else if (NuStrICmp(g_unk009d11a0[g_unk0094d3f4], "-AllowCrashDump") !=
                0) {
       if (NuStrICmp(g_unk009d11a0[g_unk0094d3f4], "-Windowed") == 0) {

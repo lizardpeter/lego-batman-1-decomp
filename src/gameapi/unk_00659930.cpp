@@ -456,7 +456,7 @@ extern i32 g_unk009604b8;
 extern i32 g_unk009604bc;
 struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x009618ac
 extern i16 g_unk009618ac;
 // GLOBAL: LEGOBATMAN 0x00a9602c
@@ -503,7 +503,7 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
       e->timer = e->timer - FRAMETIME;
     }
     if (obj->b24d != 0 && e->timer > 0.0f &&
-        (input->f8 & ((u32)g_unk0095f730))) {
+        (input->f8 & ((u32)GAMEPAD_SPECIAL))) {
       obj->b9db = (i8)g_unk009604b8;
       obj->f9d0 = ((u16)g_unk009618ac);
       obj->f98c = 0.0f;
@@ -732,9 +732,9 @@ struct Unk609660Src;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x009604b0
 extern i32 g_unk009604b0;
 // GLOBAL: LEGOBATMAN 0x009604dc
@@ -764,7 +764,7 @@ extern i32 g_unk00960da0;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00ad1fd8
-extern i32 g_unk00ad1fd8;
+extern i32 LEGO_SPLINETYPE_PUSHOBSTACLE;
 
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 void Unk005cf920(char *obj);
@@ -853,12 +853,12 @@ void PushCode(PushObj *object, i32 allow_push) {
 
   if (((Unk659fb0Info *)CInfo)[object->character_context].flags & 0x2000) {
     if (g_unk009604dc != -1 && object->character_context == g_unk009604dc) {
-      if (object->pad->buttons_pressed & ((u32)g_unk0095f728)) {
+      if (object->pad->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
         object->landing_followup = 1;
         if (object->context_timer > (f64)0.1f) {
           object->context_timer = 0.1f;
         }
-      } else if ((object->pad->buttons_pressed & ((u32)g_unk0095f72c)) &&
+      } else if ((object->pad->buttons_pressed & ((u32)GAMEPAD_ACTION)) &&
                  g_unk009619b4 != -1 &&
                  object->model->anims[g_unk009619b4] != NULL) {
         object->landing_followup = 3;
@@ -1039,7 +1039,7 @@ void PushCode(PushObj *object, i32 allow_push) {
     i32 can_push;
     f32 path_distance;
     object->context_timer += FRAMETIME;
-    if ((object->pad->buttons_pressed & ((u32)g_unk0095f728)) &&
+    if ((object->pad->buttons_pressed & ((u32)GAMEPAD_JUMP)) &&
         (object->player_active)) {
       FUN_005cf760((char *)object, 0, -1);
       object->platform_push_timer = 0.0f;
@@ -1051,7 +1051,7 @@ void PushCode(PushObj *object, i32 allow_push) {
                      (void **)&can_push)) {
       if (FUN_0065f4b0((char *)((Unk00659cc0World *)WORLD),
                        &object->collision_position, &path_distance, NULL,
-                       g_unk00ad1fd8, &path) != NULL &&
+                       LEGO_SPLINETYPE_PUSHOBSTACLE, &path) != NULL &&
           path_distance < (f64)0.2f) {
         object->p1578 = path;
       } else {
@@ -1074,7 +1074,7 @@ void PushCode(PushObj *object, i32 allow_push) {
           backward = 1;
           object->context_animation = g_unk0096193c;
         }
-      } else if (object->pad->buttons_held & ((u32)g_unk0095f730)) {
+      } else if (object->pad->buttons_held & ((u32)GAMEPAD_SPECIAL)) {
         u16 input_angle;
         direction = 1.0f;
         input_angle = GamePad_InputAngle((GameObject_s *)object,
@@ -1176,7 +1176,7 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
   } else if (g_unk009604b4 != -1 &&
              object->character_context == g_unk009604b4) {
-    if ((object->pad->buttons_pressed & ((u32)g_unk0095f728)) &&
+    if ((object->pad->buttons_pressed & ((u32)GAMEPAD_JUMP)) &&
         (object->player_active)) {
       if (object->spinner != NULL && (object->spinner->baa & 0x80)) {
         GameCam_Blend(NULL, 1.0f, 0.0f, 1);

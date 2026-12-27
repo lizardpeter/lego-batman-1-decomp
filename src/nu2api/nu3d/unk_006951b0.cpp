@@ -96,17 +96,21 @@ extern char g_unk0096a100[];
 extern i32 PCDeviceHardwareVertexProcessingPC;
 extern bool g_unk009d10c8;
 
-class Unk00695120Table {
+class ShaderManagerTemplate {
 public:
   NuShaderObject slots[1000];
   i32 current;
   i32 f163788;
-  Unk00695120Table() {
+  ShaderManagerTemplate() {
     f163788 = 0;
     current = -1;
     slots[0].AddRef();
   }
-  virtual ~Unk00695120Table() {}
+  virtual ~ShaderManagerTemplate() {}
+  virtual bool CreateShader(struct ShaderMtlDescFilter *filter, bool c,
+                            NuShaderObject *shader, u32 key);
+  virtual void AdaptDescriptor(struct AdaptDesc *desc,
+                               struct AdaptMaterial *material);
 };
 
 // from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
@@ -116,12 +120,16 @@ struct PC_SHADER_LAYER_WORD {
   u32 selectors;
 };
 
-struct ShaderManagerHLSL : Unk00695120Table {
+struct ShaderManagerHLSL : ShaderManagerTemplate {
   HLSLShaderBuilder *compiler;
   StringBuffer a;
   StringBuffer b;
   ShaderManagerHLSL(VirtualStackAllocator &allocator);
   ~ShaderManagerHLSL();
+  virtual bool CreateShader(struct ShaderMtlDescFilter *filter, bool c,
+                            NuShaderObject *shader, u32 key);
+  virtual void AdaptDescriptor(struct AdaptDesc *desc,
+                               struct AdaptMaterial *material);
   void BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                               const char *vertex_text, i32 vertex_length,
                               const char *pixel_text, i32 pixel_length);
@@ -424,6 +432,10 @@ CRC16::CRC16() {
     CRC16TablePC[i] = value;
   }
 }
+
+// Fills the table; nothing else refers to it.
+// GLOBAL: LEGOBATMAN 0x00ad4030
+static CRC16 g_unk00ad4030;
 
 // from saga-pc nu2api/CRC16.cpp
 // FUNCTION: LEGOBATMAN 0x00695b90
@@ -851,10 +863,10 @@ void FUN_00696130(void *shader) {
 
 // FUNCTION: LEGOBATMAN 0x00696140
 u32 Unk_00696140(void) {
-  return (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
+  return (d3dCore.caps_10.TextureFilterCaps & 0x400) != 0 ? 3 : 2;
 }
 
 // FUNCTION: LEGOBATMAN 0x00696160
 u32 Unk_00696160(void) {
-  return (g_d3dCoreGrab.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
+  return (d3dCore.caps_10.TextureFilterCaps & 0x4000000) != 0 ? 3 : 2;
 }

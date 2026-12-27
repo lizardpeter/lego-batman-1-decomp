@@ -20,6 +20,7 @@
 #include <stddef.h>
 
 #include "../batman/levels_unk_api.h"
+#include "../batman/pcsettings.h"
 #include "../batman/unk_00431950_api.h"
 #include "../batman/unk_005bd720_api.h"
 #include "../nu2api/nu3d/nuanim_gen_api.h"
@@ -766,6 +767,25 @@ f32 CUTSUBTITLEDEFAULT_SCALEX = 1.0f;
 f32 CUTSUBTITLEDEFAULT_SCALEY = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00963978
 f32 CUTSUBTITLEDEFAULT_FITWIDTH = 1.7f;
+
+#include "minicam_subtitle.h"
+
+MINICAM_ADDSUBTITLE_s g_unk00963860 = {-1,
+                                       CUTSUBTITLEDEFAULT_R,
+                                       CUTSUBTITLEDEFAULT_G,
+                                       CUTSUBTITLEDEFAULT_B,
+                                       CUTSUBTITLEDEFAULT_A,
+                                       CUTSUBTITLEDEFAULT_ALIGN,
+                                       0,
+                                       0.0f,
+                                       0.0f,
+                                       CUTSUBTITLEDEFAULT_X,
+                                       CUTSUBTITLEDEFAULT_Y,
+                                       CUTSUBTITLEDEFAULT_SCALEX,
+                                       CUTSUBTITLEDEFAULT_SCALEY,
+                                       CUTSUBTITLEDEFAULT_FITWIDTH,
+                                       0.0f};
+
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
@@ -2225,7 +2245,6 @@ f32 g_unk00ad0c04;
 f32 g_unk00ad0c08;
 struct GAMECHARACTERDATA_s;
 extern GAMECHARACTERDATA_s *GCDataList;
-extern i32 g_shadowMethod;
 extern "C" NUVEC ShadNorm;
 extern WORLDINFO_s *WORLD;
 extern i32 dco_id;
@@ -2580,7 +2599,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
   i32 platform = -1;
   i32 shadow_sampled = 0;
   NUMTX shadow_matrix;
-  if (g_shadowMethod != 2 && (character->flags & 0x10) != 0 &&
+  if (g_PCSettings.shadow_method != 2 && (character->flags & 0x10) != 0 &&
       g_unk00acb724 > 0 && (character_data->model_flags & 0x10000) == 0) {
     i32 shadow_alpha;
     if (game_data->blob_shadow_alpha < 0xff) {
@@ -3711,7 +3730,7 @@ void FUN_0061e4a0() {
   }
 }
 
-extern i32 g_unk0095f750;
+extern i32 GAMEPAD_SKIP;
 i32 g_unk00acb760;
 i32 g_unk00acb764;
 i32 g_unk00acb78c;
@@ -3749,11 +3768,11 @@ DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 
 static __inline i32 CutScene_SkipPressed(void) {
   if (Player[0] != NULL && (Player[0]->flags & 0x80) != 0 &&
-      (Player[0]->pad->pressed & g_unk0095f750) != 0) {
+      (Player[0]->pad->pressed & GAMEPAD_SKIP) != 0) {
     return 1;
   }
   if (Player[1] != NULL && (Player[1]->flags & 0x80) != 0 &&
-      (Player[1]->pad->pressed & g_unk0095f750) != 0) {
+      (Player[1]->pad->pressed & GAMEPAD_SKIP) != 0) {
     return 1;
   }
   return 0;

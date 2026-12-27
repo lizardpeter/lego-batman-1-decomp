@@ -17,6 +17,7 @@
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/nuvp_unk_api.h"
+#include "../pcsettings.h"
 #include "../unk_004aed90_api.h"
 #include "../unk_005262c0_api.h"
 #include "d3dCore.h"
@@ -348,11 +349,6 @@ extern "C" void PCRenderMouseCursor(f32 size) {
 // FUNCTION: LEGOBATMAN 0x00527ef0
 extern "C" const char *GetPCStartupMessage(void) { return NULL; }
 
-struct PcSettings {
-  void FUN_00524330();
-};
-// GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcSettings g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 extern HWND g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009d1380
@@ -382,7 +378,7 @@ void RelaunchMediaCenterIfNecessary();
 
 // FUNCTION: LEGOBATMAN 0x00527f00
 extern "C" __declspec(noinline) void FUN_00527f00(void) {
-  g_PCSettings.FUN_00524330();
+  g_PCSettings.Save();
   DestroyWindow(g_hwnd_0ad31c4);
   NudxFw_ReleaseThumbnailScreenshotData();
   NuRndrShutdown_00528ea0();
@@ -476,10 +472,6 @@ extern i32 g_pcClientY;
 u32 g_unk0094d3c0 = 800;
 // GLOBAL: LEGOBATMAN 0x0094d3c4
 u32 g_unk0094d3c4 = 600;
-// GLOBAL: LEGOBATMAN 0x0094c054
-extern i32 g_unk0094c054;
-// GLOBAL: LEGOBATMAN 0x0094c058
-extern i32 g_unk0094c058;
 // GLOBAL: LEGOBATMAN 0x009d1358
 extern f32 g_pcMouseX;
 // GLOBAL: LEGOBATMAN 0x009d135c
@@ -521,8 +513,8 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
     u32 h = (u32)lparam >> 16;
     g_unk0094d3c0 = w;
     g_unk0094d3c4 = h;
-    g_unk0094c054 = w;
-    g_unk0094c058 = h;
+    g_PCSettings.window_width = w;
+    g_PCSettings.window_height = h;
   }
     return 0;
   case WM_DESTROY:
@@ -596,10 +588,6 @@ i32 NuPCCreateWindowFromHWnd(HWND hwnd, i32 show);
 extern WNDCLASSEXA g_pcWindowClass;
 // GLOBAL: LEGOBATMAN 0x009d1184
 extern MSG g_pcWindowMessage;
-// GLOBAL: LEGOBATMAN 0x0094c05c
-extern i32 g_unk0094c05c;
-// GLOBAL: LEGOBATMAN 0x0094c060
-extern i32 g_unk0094c060;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
 i32 g_unk0094d3a4 = (i32) "TitleNotSet";
 
@@ -624,18 +612,18 @@ i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
     MessageBoxA(0, "Window Registration Failed!", "Error!", MB_ICONWARNING);
     return 0;
   }
-  u32 style = g_d3dCoreGrab.pp.Windowed == 1 ? WS_OVERLAPPEDWINDOW
-                                             : WS_POPUP | WS_VISIBLE;
+  u32 style =
+      d3dCore.pp.Windowed == 1 ? WS_OVERLAPPEDWINDOW : WS_POPUP | WS_VISIBLE;
   RECT rect;
-  rect.left = g_unk0094c05c;
-  rect.top = g_unk0094c060;
-  i32 width = g_unk0094c054;
-  i32 height = g_unk0094c058;
+  rect.left = g_PCSettings.window_left;
+  rect.top = g_PCSettings.window_top;
+  i32 width = g_PCSettings.window_width;
+  i32 height = g_PCSettings.window_height;
   if (rect.left < 0) {
-    rect.left = (u32)(g_d3dCoreGrab.desktop_mode.Width - width) >> 1;
+    rect.left = (u32)(d3dCore.desktop_mode.Width - width) >> 1;
   }
   if (rect.top < 0) {
-    rect.top = (u32)(g_d3dCoreGrab.desktop_mode.Height - height) >> 1;
+    rect.top = (u32)(d3dCore.desktop_mode.Height - height) >> 1;
   }
   rect.right = rect.left + width;
   rect.bottom = rect.top + height;

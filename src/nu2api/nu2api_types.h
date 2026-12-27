@@ -8,7 +8,10 @@ struct nushadermtldesc_s;
 struct CNuConsole {
   u8 active;        // 0x0
   u8 debug_enabled; // 0x1
-  u8 pad2[0x10 - 0x2];
+  u8 pad2[0x4 - 0x2];
+  i32 cursor_x;    // 0x4
+  i32 cursor_y;    // 0x8
+  i32 line_count;  // 0xc
   i32 i10;         // 0x10
   i32 i14;         // 0x14
   i32 i18;         // 0x18
@@ -24,6 +27,8 @@ struct CNuConsole {
   void *output;      // 0x500
   u8 output_enabled; // 0x504
   u8 pad505[0x508 - 0x505];
+  CNuConsole();
+  ~CNuConsole();
   void SendError(char *fmt, ...);
   void SendDebugText(char *fmt, ...);
   void ExitNow(char *fmt, ...);
@@ -33,7 +38,6 @@ struct CNuConsole {
   void FUN_0052e8e0();
   void Initialize();
   void FUN_0052e540();
-  void FUN_0052fcf0();
 };
 
 typedef struct PC_VIEWPORT { // size 0x18

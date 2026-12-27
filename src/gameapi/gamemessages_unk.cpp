@@ -1204,7 +1204,7 @@ extern f32 default_path_heighttol;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x00ad1fd4
-extern i32 g_unk00ad1fd4;
+extern i32 LEGO_SPLINETYPE_DETONATORGUIDE;
 struct Unk5dec50Hit {
   u8 pad0[0xa4];
   u8 fa4;
@@ -1248,7 +1248,7 @@ void FUN_005d6000(void *world) {
                 if (d->spline == 0) {
                   if (!(d->flags & 0x10)) {
                     hit = FUN_0065f4b0((char *)world, &d->character->p80, &dist,
-                                       &v, g_unk00ad1fd4, 0);
+                                       &v, LEGO_SPLINETYPE_DETONATORGUIDE, 0);
                     if (hit != 0 && dist < g_unk00961048) {
                       NuVecSub(&v, &v, &d->character->p80);
                       if (NuVecDot(&d->character->v68, &v) > 0.0f)
@@ -1474,7 +1474,7 @@ struct Unk5d6ac0Obj {
   Unk5d5f70P *p;
 };
 // GLOBAL: LEGOBATMAN 0x00ad1fd4
-extern i32 g_unk00ad1fd4;
+extern i32 LEGO_SPLINETYPE_DETONATORGUIDE;
 // GLOBAL: LEGOBATMAN 0x00961044
 f32 g_unk00961044 = 1.0f;
 
@@ -1485,8 +1485,8 @@ void Unk_005d6ac0(void *world, Unk5d6ac0Obj *obj) {
   NUVEC d;
   f32 dist;
   NuVecRotateY(&dir, &v001, obj->angle);
-  if (FUN_0065f4b0((char *)world, &obj->p->pos, &dist, &pt, g_unk00ad1fd4, 0) !=
-          0 &&
+  if (FUN_0065f4b0((char *)world, &obj->p->pos, &dist, &pt,
+                   LEGO_SPLINETYPE_DETONATORGUIDE, 0) != 0 &&
       dist < g_unk00961044) {
     f64 dot;
     NuVecSub(&d, &pt, (NUVEC *)obj);
@@ -1563,11 +1563,11 @@ void *GameAntinode_RegisterAntiNode(void *opaque_system, NUVEC *position,
 // GLOBAL: LEGOBATMAN 0x00960568
 extern i32 g_unk00960568;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x00ac6f4c
-f32 g_unk00ac6f4c;
+f32 g_unk00ac6f4c = g_unk00960f94 + 0.7f;
 // GLOBAL: LEGOBATMAN 0x00960dbc
 extern i32 g_unk00960dbc;
 // GLOBAL: LEGOBATMAN 0x00960e68
@@ -1764,7 +1764,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
         (ObjLandReady((GameObject_s *)o) != 0 ||
          (CInfo[o->ctx].flags & 0x2000) != 0)) {
       oldest = Detonator_FindOldest((GameObject_s *)o, 0.0f);
-      if (oldest != 0 && (o->pad->held & ((u32)g_unk0095f730)) != 0) {
+      if (oldest != 0 && (o->pad->held & ((u32)GAMEPAD_SPECIAL)) != 0) {
         if (o->hold > 0.0f || (o->flags130c & 0x20000) == 0) {
           f32 *p = &o->hold;
           f64 h = *p;
@@ -1778,7 +1778,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
           }
         }
       } else if (FUN_005d6c10((Unk005d6c10Obj *)o) && oldest != 0 &&
-                 (o->pad->held & ((u32)g_unk0095f730)) == 0 &&
+                 (o->pad->held & ((u32)GAMEPAD_SPECIAL)) == 0 &&
                  (o->flags130c & 0x20000) != 0 && o->hold > 0.0f &&
                  o->hold < g_unk00960f94 &&
                  (det = (Unk5d6000Det *)Detonator_FindNearest(
@@ -1793,7 +1793,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
           o->timer = AnimDuration(o->id, o->anim_id, 0.0f, 0.0f, 1);
         else
           o->timer = 1.0f;
-      } else if ((o->pad->pressed & ((u32)g_unk0095f730)) != 0 ||
+      } else if ((o->pad->pressed & ((u32)GAMEPAD_SPECIAL)) != 0 ||
                  (oldest != 0 && o->hold > 0.0f && o->hold < g_unk00960f94)) {
         if (Detonator_FindFreeSlot((GameObject_s *)o) != 0 &&
             o->floor != 2000000.0 && o->lower.y - o->floor < (f64)0.155f) {
@@ -1825,7 +1825,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
             o->timer = 1.0f;
         }
       }
-      if ((o->pad->held & ((u32)g_unk0095f730)) == 0) {
+      if ((o->pad->held & ((u32)GAMEPAD_SPECIAL)) == 0) {
         o->hold = 0.0f;
         o->flags130c &= ~0x20000;
       }

@@ -1,6 +1,7 @@
 // batman/unk_004395a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/customiser.h"
 #include "unk_004395a0_api.h"
 
 #include "../gameapi/area_unk.h"
@@ -378,11 +379,9 @@ void SpeedBlur_Update(void) {
 void Unk004374c0(World004afd60 *) {}
 
 struct CharPlayerView;
-// GLOBAL: LEGOBATMAN 0x00acad34
-extern CharPlayerView *g_unk00acad34;
 
 // FUNCTION: LEGOBATMAN 0x004374d0
-i32 Unk_004374d0(void) { return ((i32)g_unk00acad34); }
+i32 Unk_004374d0(void) { return ((i32)g_customiserInternal.data); }
 
 struct GAMESAVE_s;
 
@@ -435,7 +434,7 @@ void FUN_00611730();
 
 // FUNCTION: LEGOBATMAN 0x004375c0
 static void FUN_004375c0() {
-  if (((i32)g_unk00acad34) != 0) {
+  if (((i32)g_customiserInternal.data) != 0) {
     FUN_00611730();
   }
 }
@@ -778,7 +777,7 @@ extern i32 g_unk0095f628;
 // GLOBAL: LEGOBATMAN 0x0095f62c
 extern i32 g_unk0095f62c;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095fc20
 extern i32 g_unk0095fc20;
 // GLOBAL: LEGOBATMAN 0x0095fe54
@@ -2499,7 +2498,7 @@ void InitGameAfterConfig(void) {
   g_unk00abe2f0 = 0.1f;
   g_unk00966a78 = &g_unk00937604;
   g_unk00960be4 = 0.5f;
-  g_unk00acd814 = ((u32)g_unk0095f728);
+  g_unk00acd814 = ((u32)GAMEPAD_JUMP);
   POWERUP_TEXTID = g_unk009cdaa8;
   g_unk00ac73b4 = 1;
   HudScoreScale = (f32)(HudScoreScale * 1.1999999284744263);

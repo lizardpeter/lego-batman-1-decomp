@@ -13,6 +13,7 @@
 #include "gameapi_types.h"
 
 #include "../batman/pc/d3dCore.h"
+#include "../batman/pcsettings.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nu3d/numtl_unk_api.h"
 #include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
@@ -893,8 +894,6 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
                (r[1] & 0xff);
 }
 
-// GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 pc_aspect_mode;
 // GLOBAL: LEGOBATMAN 0x009d0f00
 extern f32 pc_aspect_3;
 // GLOBAL: LEGOBATMAN 0x00ad7555
@@ -911,7 +910,7 @@ void FUN_005a5020(i32 widescreen) {
   if (widescreen != 0) {
     f32 ratio = 1.3333334f;
     f32 aspect;
-    switch (((u32)pc_aspect_mode)) {
+    switch (((u32)g_PCSettings.widescreen)) {
     case 1:
       ratio = 1.7777778f;
       break;
@@ -919,7 +918,7 @@ void FUN_005a5020(i32 widescreen) {
       ratio = 1.6f;
       break;
     case 3:
-      ratio = g_d3dCoreGrab.aspect2;
+      ratio = d3dCore.aspect2;
       break;
     case 0:
       ratio = 1.3333334f;
@@ -939,7 +938,7 @@ void FUN_005a5020(i32 widescreen) {
           (f32)(NuCameraFocalLenToFOV(g_unk00ad755c) * (aspect / 0.75));
     }
     ratio = 1.3333334f;
-    switch (((u32)pc_aspect_mode)) {
+    switch (((u32)g_PCSettings.widescreen)) {
     case 1:
       ratio = 1.7777778f;
       break;
@@ -947,7 +946,7 @@ void FUN_005a5020(i32 widescreen) {
       ratio = 1.6f;
       break;
     case 3:
-      ratio = g_d3dCoreGrab.aspect2;
+      ratio = d3dCore.aspect2;
       break;
     case 0:
       ratio = 1.3333334f;
@@ -1200,8 +1199,6 @@ extern "C" void DrawPauseScreenWipe(void) {
 i32 g_unk00a97d64;
 // GLOBAL: LEGOBATMAN 0x00a97dac
 i32 g_unk00a97dac;
-// GLOBAL: LEGOBATMAN 0x0094c07c
-extern i32 g_unk0094c07c;
 // GLOBAL: LEGOBATMAN 0x00a97d60
 f32 g_unk00a97d60;
 // GLOBAL: LEGOBATMAN 0x009a1e40
@@ -1240,7 +1237,7 @@ void FUN_005a57d0(void) {
   if (ScreenGrabNeeded != 0) {
     i32 n = g_unk00a97dac;
     if (n == 0)
-      n = g_unk0094c07c;
+      n = g_PCSettings.f43c;
     else
       n = n - 1;
     g_unk00a97dac = n;

@@ -1361,7 +1361,7 @@ struct NETMESSAGE_DATA {
   }
 };
 
-struct NETMESSAGE_POOL {
+struct MessageDataPool {
   NETMESSAGE_DATA items[4];
 
   // FUNCTION: LEGOBATMAN 0x005ead80
@@ -1374,7 +1374,7 @@ struct NETMESSAGE_POOL {
   }
 };
 // GLOBAL: LEGOBATMAN 0x009cb360
-extern NETMESSAGE_POOL g_unk009cb360;
+extern MessageDataPool g_unk009cb360;
 
 struct NETMESSAGE {
   NETMESSAGE_DATA *data; // 0x0

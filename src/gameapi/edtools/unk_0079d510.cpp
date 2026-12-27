@@ -1,6 +1,7 @@
 // gameapi/edtools, file unknown: EdRef (saga edtoolsall.cpp), between
 // edstring.cpp and edspecial.cpp.
 
+#define EDREF_THROWS
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/numem.h"
 #include "../../nu2api/nucore/nustring.h"
@@ -10,6 +11,10 @@
 #include "../../batman/job_occlusion_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
+#include "baseeditor.h"
+#include "edclassinterface.h"
+#include "leveleditor.h"
+#include "specialobject.h"
 #include "unk_00795900_api.h"
 #include "unk_007994c0_api.h"
 
@@ -119,7 +124,6 @@ struct EdTypeAlias {
 };
 
 struct EdClass;
-struct EdClassInterface;
 
 struct EdObjectNotifier {
   virtual void NotifyCreateObject(void *object, EdClass *object_class,
@@ -242,42 +246,6 @@ void EdRegistry::RegisterBaseTypes() {
 
 // GLOBAL: LEGOBATMAN 0x009a92f0
 extern EdRegistry theRegistry;
-// theLevelEditor's "destroying objects" flag.
-// GLOBAL: LEGOBATMAN 0x02a126cd
-extern u8 g_unk02a126cd;
-
-// LB1 view of the editor object-class interface (saga EdClassInterface).
-struct EdClassInterface {
-  virtual ~EdClassInterface();
-  virtual void ClearLevel(i32);
-  virtual void Flush();
-  virtual i32 GetNumObjects();
-  virtual void *GetNextObject(void *object);
-  virtual void *CreateObject(void *data, i32 index, i32 flags);
-  virtual void DestroyObject(void *object, i32 flags);
-  virtual void DefunctObject(void *object);
-  virtual void ReviveObject(void *object);
-  virtual void SetObjectGuid(void *object, i32 guid);
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
-  virtual void v22();
-  virtual void v23();
-  virtual void v24();
-  virtual void v25();
-  virtual void SerialiseObject(EdStream &stream, void *object);
-
-  EdClass *object_class; // 0x4
-};
 
 struct EdCreatedObject {
   u8 pad0[8];
@@ -311,12 +279,6 @@ struct EdDefunctList {
   }
 
   void ReviveAll(i32 flags);
-};
-
-// LB1's EdStream has one more member than edtools_types.h: the flags are at
-// 0x20.
-struct EdStreamState : EdStream {
-  i32 state_flags; // 0x20
 };
 
 struct EdMember {
@@ -372,8 +334,7 @@ static inline EdClass *GetClass(i32 id) {
 
 static inline i32 EdStreamIncludesMember(EdStream &stream, EdRef *member) {
   i32 result = 1;
-  if (static_cast<EdStreamState &>(stream).state_flags &
-      EDREF_ATTR_NOT_IN_STATE) {
+  if (static_cast<EdStream &>(stream).flags & EDREF_ATTR_NOT_IN_STATE) {
     if (member->attributes & EDREF_ATTR_NOT_IN_STATE)
       result = 0;
   } else {
@@ -407,14 +368,14 @@ void *EdRegistry::CreateObject(EdClassInterface *object_interface, void *source,
 // FUNCTION: LEGOBATMAN 0x0079dac0
 void EdRegistry::DestroyObject(EdClassInterface *object_interface, void *object,
                                i32 index, i32 flags) {
-  g_unk02a126cd = 1;
+  theLevelEditor.destroying_objects = 1;
   if (object != NULL) {
     if (!(flags & 2)) {
       NotifyDestroyObject(object, object_interface->object_class, index, flags);
     }
     object_interface->DestroyObject(object, flags);
   }
-  g_unk02a126cd = 0;
+  theLevelEditor.destroying_objects = 0;
 }
 
 struct Unk0079db10_s {
@@ -626,17 +587,6 @@ i32 EdClass::FindMember(EdMember *result, void *object, i32 attributes,
   return 0;
 }
 
-// TCS layout, from saga-pc editor/edlevelall.h
-class EditorSettings { // size 0xc
-public:
-  EditorSettings();
-  virtual ~EditorSettings();
-  void AddMenuItems(struct eduimenu_s *menu);
-  void Serialise(EdStream &stream);
-  f32 cursor_radius; // 0x4
-  i32 snap_terrain;  // 0x8
-};
-
 // from saga-pc editor/edlevelall.cpp
 // FUNCTION: LEGOBATMAN 0x0079e200
 void EditorSettings::Serialise(EdStream &stream) {
@@ -648,48 +598,18 @@ void EditorSettings::Serialise(EdStream &stream) {
 
 void NuSpecialClear(nuhspecial_s *special) throw();
 
-class SpecialObject : public Placeable { // size 0x24
-public:
-  nuhspecial_s special; // 0x18
-  SpecialObject();
-  virtual const char *GetName() const;
-  virtual f32 GetRadius() const;
-  virtual void GetInitialTransform(struct VuMtx *out) const;
-  virtual void SetInitialTransform(const struct VuMtx *matrix);
-  virtual void GetCurrentTransform(struct VuMtx *out) const;
-  virtual void SetCurrentTransform(const struct VuMtx *matrix);
-  virtual void GetInitialPosition(struct VuVec *out) const;
-  virtual void SetInitialPosition(const struct VuVec *position);
-  virtual void GetCurrentPosition(struct VuVec *out) const;
-  virtual void SetCurrentPosition(const struct VuVec *position);
-  virtual void Render(const struct VuMtx *matrix) const;
-};
-
 // FUNCTION: LEGOBATMAN 0x0079e230
 SpecialObject::SpecialObject() { NuSpecialClear(&special); }
 
-struct Unk_0079e270 {
-  u8 pad0[0x18];
-  i32 unk18;
-  i32 *Unk_0079e270_Get();
-};
-
 // FUNCTION: LEGOBATMAN 0x0079e270
-i32 *Unk_0079e270::Unk_0079e270_Get() { return &unk18; }
+nuhspecial_s *SpecialObject::GetSpecial() { return &special; }
 
 // SYNTHETIC: LEGOBATMAN 0x0079e280 SpecialObject::~SpecialObject
 
-struct EdRefConstruct : EdRef {
-  EdRefConstruct(char *type_name, char *member_name, i32 offset,
-                 i32 member_size, i32 member_attributes,
-                 EdControl *member_control, i32 group);
-};
-
-struct EdRefSpecialObject : EdRefConstruct {
+struct EdRefSpecialObject : EdRef {
   EdRefSpecialObject(char *type_name, char *member_name, i32 offset,
                      i32 member_size, i32 member_attributes,
                      EdControl *member_control);
-  virtual void *GetMemberObject(void *object);
   virtual void GetMemberData(void *object, i32 type, void *data, i32 size);
   virtual void SetMemberData(void *object, i32 type, void *data, i32 size,
                              i16 *changed);
@@ -700,5 +620,5 @@ EdRefSpecialObject::EdRefSpecialObject(char *type_name, char *member_name,
                                        i32 offset, i32 member_size,
                                        i32 member_attributes,
                                        EdControl *member_control)
-    : EdRefConstruct(type_name, member_name, offset, member_size,
-                     member_attributes, member_control, 0) {}
+    : EdRef(type_name, member_name, offset, member_size, member_attributes,
+            member_control, 0) {}

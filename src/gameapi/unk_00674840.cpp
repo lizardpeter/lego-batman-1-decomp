@@ -80,9 +80,9 @@ struct GameThings004afd60 {
   virtual void f7();
   virtual void ProcessThings(void *p);
 };
-class SfxThingManager;
+class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-SfxThingManager *g_sfxThingManager;
+GameThingManager *g_sfxThingManager;
 
 // FUNCTION: LEGOBATMAN 0x00674960
 i32 FUN_00674960(void) {

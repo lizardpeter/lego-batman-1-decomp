@@ -142,16 +142,22 @@ struct NuDataPortEntry {
   void *value; // 0x00
   i32 hash;    // 0x04, of the name
   i32 refs;    // 0x08
+  NuDataPortEntry();
+  ~NuDataPortEntry();
 };
 
 struct NuDataPortManager {
   NuDataPortEntry ports[256]; // 0x0
+  NuDataPortManager();
+  ~NuDataPortManager();
   i32 registerPort(const char *name, void *value);
   i32 FUN_00702340(const char *name);
 };
 
 struct NuDynamicLight {
   unsigned int data[0x12f0 / 4];
+  NuDynamicLight();
+  ~NuDynamicLight();
   static void destroy(NuDynamicLight *light);
 };
 

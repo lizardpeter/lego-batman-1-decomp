@@ -126,13 +126,20 @@ struct NuFmvRefCountedObject {
   u8 open; // 0x04
 };
 
+struct NuFmvMemory;
+
 // vtable 0x8686f4; the other members are in unk_00595170.cpp.
 struct NuFmvBuffer : public NuFmvRefCountedObject {
   NuFmvBuffer();
-  virtual ~NuFmvBuffer();
+  virtual bool Init(NuFmvMemory *memory, char *end, i32 unused);
   virtual void Unlock();
   virtual void *Alloc(i32 size, i32 align);
   virtual void Free(void *ptr);
+
+  char *start; // 0x08
+  u32 size;    // 0x0c
+  void *heap;  // 0x10
+  i32 count;   // 0x14
 };
 
 class NuFmvStream : public NuFmvRefCountedObject {
@@ -142,6 +149,11 @@ public:
                     numtl_s *mtl, u32 flags) = 0;
   virtual bool ReOpen(char const *name);
   virtual void Close() = 0;
+  virtual void Start() = 0;
+  virtual void Stop() = 0;
+  virtual void SetVolume(f32 volume) = 0;
+  virtual i32 GetNextFrame() = 0;
+  virtual i32 DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha);
 };
 
 class NuFmvStreamPCBink : public NuFmvStream {
@@ -154,11 +166,11 @@ public:
   virtual void Start();
   virtual void Stop();
   virtual void SetVolume(f32 volume);
+  virtual i32 GetNextFrame();
 
   void ReleaseTextures(bool all);
   bool TrackExists(u32 track);
   void ReleaseVideoResources();
-  i32 GetNextFrame();
   void BlitSM1Texture();
   bool CreateTextures(bool all);
   void MapBinkTexturesToTIDs();
@@ -197,14 +209,8 @@ NuFmvStreamPCBink g_unk00a94030[2]; // the PC FMV streams
 // GLOBAL: LEGOBATMAN 0x0095e6c0
 i32 NuFmvStreamPCBink::ms_OpenCriticalSection = -1;
 
-struct FmvSlot18 {
-  u32 u0;
-  u8 used;
-  u8 pad[0x18 - 5];
-};
-
 // GLOBAL: LEGOBATMAN 0x00a94670
-FmvSlot18 g_unk00a94670[2];
+NuFmvBuffer g_unk00a94670[2];
 
 // FUNCTION: LEGOBATMAN 0x005940d0
 void Unk_005940d0(void) {
@@ -241,7 +247,8 @@ u8 Unk_00594110_s::Get() { return value; }
 NuFmvBuffer::NuFmvBuffer() {}
 
 // FUNCTION: LEGOBATMAN 0x00594130
-bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream, FmvSlot18 **slot) {
+bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream,
+                     NuFmvBuffer **slot) {
   if (stream) {
     *stream = 0;
     i32 i = 0;
@@ -259,7 +266,7 @@ bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream, FmvSlot18 **slot) {
   if (slot) {
     *slot = 0;
     i32 i = 0;
-    u8 *p = &g_unk00a94670[0].used;
+    u8 *p = &g_unk00a94670[0].open;
     do {
       if (*p != 1) {
         *p = 1;
@@ -268,7 +275,7 @@ bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream, FmvSlot18 **slot) {
       }
       p += 0x18;
       i++;
-    } while (p != &g_unk00a94670[2].used);
+    } while (p != &g_unk00a94670[2].open);
   }
   return true;
 }
@@ -306,7 +313,7 @@ bool NuFmvStreamPCBink::TrackExists(u32 track) {
 void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
   if (PCDeviceHardwareVertexProcessingPC >= 4)
-    FUN_00595520((i32)g_d3dCoreGrab.device, (char *)&textures, all);
+    FUN_00595520((i32)d3dCore.device, (char *)&textures, all);
   else
     PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
   NudxFw_D3DEndCriticalSection();
@@ -471,7 +478,7 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
     BinkDoFrame(bink);
   }
   if (PCDeviceHardwareVertexProcessingPC >= 4)
-    FUN_00595a20(g_d3dCoreGrab.device, (char *)&textures, bink);
+    FUN_00595a20(d3dCore.device, (char *)&textures, bink);
   else
     BlitSM1Texture();
   if (BinkWait(bink))
@@ -503,8 +510,7 @@ bool NuFmvStreamPCBink::CreateTextures(bool all) {
       memset(&textures, 0, sizeof(textures));
     }
     BinkGetFrameBuffersInfo(bink, &textures.total_frames);
-    if (!FUN_00595670((Unk595670Dev *)g_d3dCoreGrab.device, (char *)&textures,
-                      all))
+    if (!FUN_00595670((Unk595670Dev *)d3dCore.device, (char *)&textures, all))
       BinkClose(bink);
     else
       BinkRegisterFrameBuffers(bink, &textures.total_frames);

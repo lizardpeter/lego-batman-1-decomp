@@ -1,7 +1,10 @@
 // gameapi/unk_0058f4b0.cpp: placed by tools/new.py; file name unproven.
 
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/nucore/numem.h"
 #include "gameapi_types.h"
+#include "rtlhelper.h"
+#include "unk_0058b6d0_api.h"
 #include <stddef.h>
 
 #include "../nu2api/numath/nuvec_unk_api.h"
@@ -11,17 +14,6 @@ struct RTL_SET;
 struct Unk58f350Light;
 void FUN_0058ba30(RTL_SET *set, VARIPTR *buffer, void *buffer_end);
 void rtlFree(RTL_LIGHT *light);
-
-struct Unk0058f4b0Set {
-  char pad4[0xc - 4];
-  RTL_LIGHT *slots[32]; // 0x0c
-  virtual void Unk0();
-  virtual void Unk4();
-  virtual i32 GetNumObjects();
-  Unk58f350Light *Create(i32 a, i32 b, i32 c);
-  void Release(char *light, int unused);
-  RTL_SET *GetIndexedSet(u32 index);
-};
 
 struct RTL_SET;
 extern RTL_SET *curr_set;
@@ -42,6 +34,7 @@ i32 g_unk00a37464;
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "rtlhelper.h"
 
 // GLOBAL: LEGOBATMAN 0x0095e22c
 f32 g_unk0095e22c = 1.0f;
@@ -89,17 +82,17 @@ static inline Unk58f350Light *rtlAlloc(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f350
-Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
+void *RTLHelper::CreateObject(void *data, i32 guid, i32 flags) {
   i32 slot = Placeable_CurrentLedFile;
-  if (slots[slot] == 0) {
-    slots[slot] = (RTL_LIGHT *)g_unk02a125cc->FUN_00589260(
-        0x6fac, 1,
-        (i32) "c:\\tt\\legobatman1_clean\\batman_"
-              "resub2\\gameapi\\rtl\\rtleditor.cpp",
-        0x16d);
-    *(i32 *)((char *)slots[slot] + 0x4f84) = 0;
+  if (sets[slot] == 0) {
+    sets[slot] =
+        g_unk02a125cc->FUN_00589260(0x6fac, 1,
+                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
+                                    0x16d);
+    *(i32 *)((char *)sets[slot] + 0x4f84) = 0;
   }
-  (*(RTL_LIGHT **)&curr_set) = slots[slot];
+  curr_set = (RTL_SET *)sets[slot];
   Unk58f350Light *light = rtlAlloc();
   if (light != NULL) {
     g_unk00a37464 = 0;
@@ -137,29 +130,120 @@ Unk58f350Light *Unk0058f4b0Set::Create(i32 a, i32 b, i32 c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f4b0
-void Unk0058f4b0Set::Release(char *light, int unused) {
+void RTLHelper::DestroyObject(void *object, i32 flags) {
+  char *light = (char *)object;
   char c = light[0x80];
-  (*(RTL_LIGHT **)&curr_set) = slots[c];
+  curr_set = (RTL_SET *)sets[c];
   if (((RTL_LIGHT *)curr_set)) {
     rtlFree((RTL_LIGHT *)light);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f4e0
-RTL_SET *Unk0058f4b0Set::GetIndexedSet(u32 i) {
-  if (i <= 31 && slots[i] != 0) {
-    (*(RTL_LIGHT **)&curr_set) = slots[i];
+RTL_SET *RTLHelper::GetIndexedSet(u32 i) {
+  if (i <= 31 && sets[i] != 0) {
+    curr_set = (RTL_SET *)sets[i];
     if (GetNumObjects() > 0) {
-      // The lookup grid is taken from the slot array itself, not slots[i].
-      u8 *set = (u8 *)slots;
+      // The lookup grid is taken from the slot array itself, not sets[i].
+      u8 *set = (u8 *)sets;
       u8 *index = set + 0x4f84;
       if (*(i32 *)index == 0) {
         VARIPTR buffer;
         buffer.void_ptr = index;
         FUN_0058ba30((RTL_SET *)set, &buffer, index + 0x2028);
       }
-      return (RTL_SET *)slots[i];
+      return (RTL_SET *)sets[i];
     }
   }
   return 0;
+}
+
+struct RTL_SET;
+extern RTL_SET *curr_set;
+
+extern GMemPool *g_unk02a125cc;
+struct nuvec_s;
+
+struct RtlFog0058f540 {
+  f32 start;
+  f32 end;
+  u32 colour;
+  i32 low_quality_density;
+  i32 low_quality_colour;
+  i32 type;
+  u8 depth_of_field_fstop;
+  char pad19[0x1c - 0x19];
+  f32 radius;
+  i32 position[3];
+  f32 density;
+  f32 start_psp;
+  f32 end_psp;
+  u8 led_file;
+  char pad39[0x3c - 0x39];
+  f32 density_wii;
+  f32 f40;
+  f32 f44;
+  char pad48[0x4c - 0x48];
+};
+
+struct RtlSet0058f540 {
+  char pad0[0x4604];
+  RtlFog0058f540 fog[32];
+};
+
+static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
+  i32 slot = Placeable_CurrentLedFile;
+  if (theRTLHelper.sets[slot] == 0) {
+    theRTLHelper.sets[slot] =
+        g_unk02a125cc->FUN_00589260(0x6fac, 1,
+                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
+                                    0x16d);
+    *(i32 *)(theRTLHelper.sets[slot] + 0x4f84) = 0;
+  }
+  (*(char **)&curr_set) = theRTLHelper.sets[slot];
+  if (((char *)curr_set) != 0) {
+    for (i32 i = 0; i < 32; ++i) {
+      if (((RtlSet0058f540 *)((char *)curr_set))->fog[i].type == 0) {
+        return &((RtlSet0058f540 *)((char *)curr_set))->fog[i];
+      }
+    }
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x0058f540
+void *FogHelper::CreateObject(void *data, i32 guid, i32 flags) {
+  RtlFog0058f540 *fog = fogAlloc0058f540();
+  if (fog != 0) {
+    fog->type = 1;
+    fog->position[0] = ((i32 *)&nuvec_zero)[0];
+    fog->position[1] = ((i32 *)&nuvec_zero)[1];
+    fog->position[2] = ((i32 *)&nuvec_zero)[2];
+    fog->radius = g_unk0095e22c;
+    fog->start = 10.0f;
+    fog->end = 100.0f;
+    fog->start_psp = 10.0f;
+    fog->end_psp = 100.0f;
+    fog->colour = 0x80808080;
+    fog->low_quality_density = 0;
+    fog->low_quality_colour = 0;
+    fog->density = 0.0f;
+    fog->density_wii = 0.0f;
+    fog->f40 = 0.0f;
+    fog->f44 = 1.0f;
+    fog->depth_of_field_fstop = 1;
+    fog->led_file = Placeable_CurrentLedFile;
+  }
+  return (char *)fog;
+}
+
+// FUNCTION: LEGOBATMAN 0x0058f640
+void FogHelper::DestroyObject(void *object, i32 flags) {
+  char *light = (char *)object;
+  char *p = theRTLHelper.sets[light[0x38]];
+  (*(char **)&curr_set) = p;
+  if (p) {
+    FUN_0058b970((Unk0058b970Elem *)light);
+  }
 }

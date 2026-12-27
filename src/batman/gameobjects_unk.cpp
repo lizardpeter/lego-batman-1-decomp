@@ -1325,9 +1325,9 @@ extern i32 g_unk00960dd4;
 // GLOBAL: LEGOBATMAN 0x00965498
 extern i32 g_unk00965498;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+extern i32 GAMEPAD_TAG;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 struct ACTIONINFO_s;
@@ -1409,9 +1409,9 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
     Obj004a4b70 *target = object->takeover;
     if (FUN_00631c30((Unk631c30Obj *)target) != 0 ||
         !((g_unk00965498 != 0 &&
-           (target->pad->buttons & ((u32)g_unk0095f728))) ||
+           (target->pad->buttons & ((u32)GAMEPAD_JUMP))) ||
           (g_unk00965498 == 0 &&
-           (target->pad->buttons & ((u32)Unk0095f734))))) {
+           (target->pad->buttons & ((u32)GAMEPAD_TAG))))) {
       FUN_004a4040(0, (Obj_004a4040 *)object);
       object->takeover_timer = g_unk00965494;
       return;
@@ -1778,7 +1778,7 @@ extern i32 g_unk00acb78c;
 // GLOBAL: LEGOBATMAN 0x0096069c
 extern f32 TOGGLEHOLDTIME;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+extern i32 GAMEPAD_TAG;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x009c9f58
 extern GameObject_s *g_unk009c9f58;
@@ -1887,10 +1887,10 @@ void Tag_Check(GameObject_s *object) {
         (CInfo[object->b9db].flags & 0x800) == 0 && (flags & 0x100) == 0 &&
         object->f9e8 <= 0.0f) {
       if (VehicleArea != 0 && g_unk00ab0938 != 0) {
-        if ((object->p112c->buttons8 & ((u32)Unk0095f734)) != 0) {
+        if ((object->p112c->buttons8 & ((u32)GAMEPAD_TAG)) != 0) {
           object->f120c = 2.0f;
         }
-      } else if ((object->p112c->buttons8 & ((u32)Unk0095f734)) != 0) {
+      } else if ((object->p112c->buttons8 & ((u32)GAMEPAD_TAG)) != 0) {
         if (g_unk00acb78c != 0) {
           object->f120c = 2.0f;
           object->f1234 = TOGGLEHOLDTIME;

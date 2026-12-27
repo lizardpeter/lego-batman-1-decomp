@@ -927,9 +927,9 @@ ADDGIZMOTYPE *Technos_RegisterGizmo(i32 type_id) {
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095f734
-i32 Unk0095f734 = 16;
+i32 GAMEPAD_TAG = 16;
 // GLOBAL: LEGOBATMAN 0x00960550
 extern i32 g_unk00960550;
 // GLOBAL: LEGOBATMAN 0x00960dfc
@@ -1145,7 +1145,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
           return;
         }
         GameAudio_PlaySfx(0xb3, &player->pos, 0, 0);
-        if (!(player->pad->pressed & ((u32)Unk0095f734))) {
+        if (!(player->pad->pressed & ((u32)GAMEPAD_TAG))) {
           techno = player->techno;
           if (GizTechno_CanUseTechno((TechnoViewWorld *)player,
                                      (TechnoViewTech *)techno) &&
@@ -1198,7 +1198,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
       dist = NuVecDistSqr((nuvec_s *)(char *)&player->reach_pos,
                           (nuvec_s *)(char *)&techno->stand_pos, 0);
       if (techno->built && dist < radius * radius &&
-          ((player->pad->pressed & ((u32)g_unk0095f730)) ||
+          ((player->pad->pressed & ((u32)GAMEPAD_SPECIAL)) ||
            player->b1420 == 2)) {
         if (Unk5a7b30((Unk5a7b30Obj *)techno)) {
           player->context = (i8)LEGOCONTEXT_TECHNO;
@@ -1237,7 +1237,7 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
         } else {
           GameAudio_PlaySfx(0x45, &techno->pos, 0, 0);
         }
-      } else if ((player->pad->pressed & ((u32)g_unk0095f730)) &&
+      } else if ((player->pad->pressed & ((u32)GAMEPAD_SPECIAL)) &&
                  !techno->built && techno->near_player &&
                  (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)player) &
                   0x200)) {

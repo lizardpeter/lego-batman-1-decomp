@@ -16,8 +16,11 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "pc/d3dCore.h"
 #include "pc/nusound_api.h"
+#include "pcsettings.h"
 #include "unk_0051e910_api.h"
 
+// GLOBAL: LEGOBATMAN 0x009d08d0
+CD3DCore d3dCore;
 // GLOBAL: LEGOBATMAN 0x009d0888
 CD3DInput nu_keyboard_owner;
 
@@ -28,23 +31,10 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00524ff0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct PcSettings {
-  void FUN_00524d80(void *a, bool b, u8 c);
-  void FUN_00524df0();
-  void FUN_00524330();
-};
-
-// GLOBAL: LEGOBATMAN 0x0094bc40
-extern PcSettings g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
 extern i32 g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x009d1024
 i32 g_unk009d1024[10];
-// GLOBAL: LEGOBATMAN 0x0094c0c4
-i32 g_unk0094c0c4 = 90;
-// GLOBAL: LEGOBATMAN 0x0094c0c8
-u8 g_unk0094c0c8 = 0; // GLOBAL: LEGOBATMAN 0x0094c0cc
-i32 g_unk0094c0cc = 0;
 // GLOBAL: LEGOBATMAN 0x0094c274
 char *g_unk0094c274 = "";
 // GLOBAL: LEGOBATMAN 0x0094c270
@@ -63,34 +53,16 @@ extern u32 g_unk009d1378;
 extern u32 g_unk009a1a78;
 // GLOBAL: LEGOBATMAN 0x0099f270
 extern int g_unk0099f270;
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c097
-extern u8 g_unk0094c097;
-// GLOBAL: LEGOBATMAN 0x0094c09a
-extern u8 g_unk0094c09a;
-// GLOBAL: LEGOBATMAN 0x0094c0b2
-extern u8 g_unk0094c0b2;
 // GLOBAL: LEGOBATMAN 0x009d1338
 extern i32 g_unk009d1338;
 // GLOBAL: LEGOBATMAN 0x009d133c
 extern i32 g_unk009d133c;
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 PCDeviceHardwareVertexProcessingPC;
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
-// GLOBAL: LEGOBATMAN 0x0094c0bc
-extern u8 g_unk0094c0bc;
-// GLOBAL: LEGOBATMAN 0x0094c0bd
-extern u8 g_unk0094c0bd;
-// GLOBAL: LEGOBATMAN 0x0094c079
-extern u8 g_unk0094c079;
 // GLOBAL: LEGOBATMAN 0x00ad31c8
 extern i32 g_unk00ad31c8;
 // GLOBAL: LEGOBATMAN 0x00ad31c0
 extern HINSTANCE g_unk00ad31c0;
-// GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 pc_aspect_mode;
 // GLOBAL: LEGOBATMAN 0x00adf658
 extern i32 g_unk00adf658;
 // GLOBAL: LEGOBATMAN 0x02a17bb4
@@ -99,7 +71,7 @@ extern i32(__stdcall *g_unk02a17bb4)(void *);
 void NuAPIInit(void);
 void NuFileInitEarly(void);
 extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d);
-i32 NuPCDetermineLanguage(i32 configuration_name);
+i32 NuPCDetermineLanguage(const char *configuration_name);
 extern "C" i32 FUN_00525eb0(void);
 void FUN_00527b50(void *src);
 void SetSaveFolderParam(i32 v);
@@ -136,6 +108,7 @@ void FUN_0072dc80(i32 a, i32 b);
 void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
 #include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "../nu2api/numusic/numusic_unk_api.h"
+#include "../nu2api/nustreamprocess/nustreamprocess.h"
 void NuSound3Update();
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuMtlInitOverride(int count, VARIPTR *buffer, VARIPTR *end);
@@ -145,14 +118,13 @@ void FUN_005934c0(void);
 void PCCreateMouseCursorMaterial();
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene(void);
-void StreamProcessInit(u32 a);
 void bgProcInit(void);
 
 static __forceinline void PcDisableHires(void) {
-  g_unk0094c0bb = 0;
-  g_unk0094c0bc = 0;
-  g_unk0094c0bd = 0;
-  g_PCSettings.FUN_00524330();
+  g_PCSettings.use_hires = 0;
+  g_PCSettings.use_hires_pending = 0;
+  g_PCSettings.f47d = 0;
+  g_PCSettings.Save();
 }
 
 struct Unk_00525010_s {
@@ -588,17 +560,16 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   if (publisher != 0 && game_title != 0) {
     PcRegisterSaveFolder(publisher, game_title, title, parameter33);
   }
-  g_d3dCoreGrab.PreInitialize();
-  ((PcSettings *)&g_PCSettings)
-      ->FUN_00524d80((void *)registry_key, windowed == 1, flag);
-  g_PCSettings.FUN_00524df0();
+  d3dCore.PreInitialize();
+  g_PCSettings.Initialise((char *)registry_key, windowed == 1, flag);
+  g_PCSettings.Load();
   if (flags == 0) {
-    g_shadowsEnabled = 0;
-    g_unk0094c097 = 0;
-    g_unk0094c09a = 0;
-    g_unk0094c0b2 = 0;
+    g_PCSettings.shadows_enabled = 0;
+    g_PCSettings.bloom_enabled = 0;
+    g_PCSettings.dof_enabled = 0;
+    g_PCSettings.speed_blur_enabled = 0;
   }
-  NuPCDetermineLanguage((i32)registry_key);
+  NuPCDetermineLanguage((const char *)registry_key);
   FUN_00525eb0();
   if (metadata != NULL) {
     FUN_00527b50(metadata);
@@ -614,13 +585,13 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   } else if (g_unk009d133c != 0) {
     show = 0;
   }
-  g_d3dCoreGrab.requested_windowed = show == 1;
+  d3dCore.requested_windowed = show == 1;
   if (PCDeviceHardwareVertexProcessingPC < 4) {
     PcDisableHires();
   }
-  if (g_unk0094c079 == 0) {
-    if (g_d3dCoreGrab.GetVendorId() == 0x10de) {
-      switch (g_d3dCoreGrab.GetDeviceId()) {
+  if (g_PCSettings.ignore_vendor_presets == 0) {
+    if (d3dCore.GetVendorId() == 0x10de) {
+      switch (d3dCore.GetDeviceId()) {
       case 0xf3:
       case 0x14f:
       case 0x161:
@@ -632,8 +603,8 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
         PcDisableHires();
         break;
       }
-    } else if (g_d3dCoreGrab.GetVendorId() == 0x1002) {
-      switch (g_d3dCoreGrab.GetDeviceId()) {
+    } else if (d3dCore.GetVendorId() == 0x1002) {
+      switch (d3dCore.GetDeviceId()) {
       case 0x7142:
       case 0x7146:
       case 0x714d:
@@ -659,8 +630,8 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
       }
     }
   }
-  if (g_unk0094c0bb != 0) {
-    g_d3dCoreGrab.next_multisample = 0;
+  if (g_PCSettings.use_hires != 0) {
+    d3dCore.next_multisample = 0;
   }
   NuFileInitEx(hostfs, reboot, eject);
   if (window == NULL) {
@@ -679,9 +650,9 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   ((void (*)(VARIPTR *, u32))FUN_006f3720)(buffer, end->addr);
   Unk_0068f4b0();
   NuKeyboardPlatformStartup();
-  u32 mode = ((u32)pc_aspect_mode);
+  u32 mode = ((u32)g_PCSettings.widescreen);
   if (mode == 3) {
-    mode = g_d3dCoreGrab.nominal_aspect2;
+    mode = d3dCore.nominal_aspect2;
   }
   g_unk00adf658 = mode;
   NuVideoSetBrightness(1.0f);
@@ -724,7 +695,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   ((void (*)(VARIPTR *, u32))Unk_00710ff0)(buffer, end->addr);
   NuInitDebrisRenderer((unsigned int *)buffer, end->addr);
   Unk_006ea3d0();
-  FUN_007386e0(g_d3dCoreGrab.f65c, (u32 *)buffer, end->addr);
+  FUN_007386e0(d3dCore.f65c, (u32 *)buffer, end->addr);
   FUN_006f4c90((int)buffer, end->addr);
   NuTexResetState();
   FUN_0072dc80((i32)buffer, end->addr);
@@ -761,7 +732,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuRndrClear(0xb00, 0, 1.0f);
   NuRndrEndScene();
   NuRndrSwapScreen(0);
-  StreamProcessInit(3);
+  NuStreamProcessManagerInit(3);
   bgProcInit();
   return 1;
 }

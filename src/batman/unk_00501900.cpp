@@ -259,7 +259,7 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x009cb0b4
 extern i32 lightning_type;
 struct GameObject_s;
@@ -470,7 +470,7 @@ i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,
   *(nuvec_s *)(cb + 0x1608) = c->pos5c;
   if (flagC != 0) {
     Unk00501c60Link *lk = *(Unk00501c60Link **)(cb + 0x112c);
-    lk->flags8 |= ((u32)g_unk0095f72c);
+    lk->flags8 |= ((u32)GAMEPAD_ACTION);
     *(nuvec_s *)(cb + 0x1108) = s->pos78;
     *(u32 *)(cb + 0x130c) |= 0x1000;
   }

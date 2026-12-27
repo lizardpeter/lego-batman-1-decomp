@@ -553,9 +553,9 @@ i32 g_unk009cabf4;
 BlurParams004afd60 g_unk009cabc0;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
-class SfxThingManager;
+class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
-extern SfxThingManager *g_sfxThingManager;
+extern GameThingManager *g_sfxThingManager;
 // GLOBAL: LEGOBATMAN 0x00acd7f4
 extern struct numtl_s *CharShadowMtl;
 // GLOBAL: LEGOBATMAN 0x00aca8a8
@@ -1104,7 +1104,7 @@ extern MENUFNINFO_s g_unk00941090[];
 // GLOBAL: LEGOBATMAN 0x0095eb94
 extern i32 LANGUAGECOUNT;
 // GLOBAL: LEGOBATMAN 0x00944cd0
-extern LANGUAGEDATA_s g_unk00944cd0[];
+extern LANGUAGEDATA_s Game_LanguageList[];
 // GLOBAL: LEGOBATMAN 0x00ab0950
 extern i32 GAMEDEMO;
 // GLOBAL: LEGOBATMAN 0x00ab3988
@@ -1428,7 +1428,7 @@ i32 Batte_main(i32 argc, char **argv) {
   GamePads_Init();
   bgProcInit();
   FinishLoop(2);
-  Text_InitLanguageList(g_unk00944cd0);
+  Text_InitLanguageList(Game_LanguageList);
   ((void (*)(i32, i32))Text_SetLanguage)(-1, 0);
   StartPerm();
   FUN_004f84b0();

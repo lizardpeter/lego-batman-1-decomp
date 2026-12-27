@@ -94,7 +94,7 @@ static inline void MotionAccumSetSampling(T *const &texture) {
 // FUNCTION: LEGOBATMAN 0x007013b0
 void NuMotionAccumFilterGen::render() {
   i32 saved = g_unk029dcc24;
-  nueffecttex_s *color = g_d3dCoreGrab.render_textures[0];
+  nueffecttex_s *color = d3dCore.render_textures[0];
   f32 weights[256];
   f32 sum = 0.0f;
   i32 i;

@@ -17,6 +17,7 @@
 
 #include "../../batman/cnuconsole_unk_api.h"
 #include "../../batman/pc/d3dCore.h"
+#include "../../batman/pcsettings.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
 #include "numainfilter_gen_unk_api.h"
@@ -154,6 +155,41 @@ struct OccluderSet {
   void Clear();
 };
 
+// TCS layout, from saga-pc legoapi/legoapi_types.h
+struct OcclusionManager { // size 0x170
+  OcclusionManager();
+  ~OcclusionManager();
+  void Init(u32, VARIPTR *, VARIPTR);
+  bool initialized;              // 0x000
+  bool enabled;                  // 0x001
+  u8 unknown_02[14];             // 0x002
+  OccluderSet sets[2];           // 0x010
+  OccluderSet *building_set;     // 0x150
+  OccluderSet *current_set;      // 0x154
+  f32 occluder_dot_threshold;    // 0x158
+  f32 occluder_screen_threshold; // 0x15c
+  u32 occluded_count;            // 0x160
+  u32 query_count;               // 0x164
+  u8 unknown_168[8];             // 0x168
+  bool IsOccludedOBB(const NUVEC *, const NUVEC *, const NUMTX *);
+  bool IsOccludedSphere(const NUVEC *, f32);
+  void EndFrame();
+  void BeginFrame();
+  void OnCameraSet();
+  void RenderZPass() const;
+  void RenderStats() const;
+  void AddOccluder(const NUVEC *, const NUVEC *, const NUVEC *, const NUVEC *);
+  void AddOccluder(const NUVEC *, f32);
+  void AddOccluder(const NUVEC *, const NUVEC *, const NUMTX *);
+  bool IsInitialized();
+  bool IsActive();
+  void SetOccluderDotThreshold(f32 threshold);
+  void SetOccluderScreenThreshold(f32 threshold);
+  OccluderSet *GetCurrentSet();
+  void SetEnabled(bool value);
+  void FUN_0072a220();
+};
+
 struct Unk_007041d0_s {
   u8 unk_00[0xc];
   i32 value; // 0xc
@@ -249,17 +285,15 @@ void OccluderSet::AddOccluder(const NUVEC *a, const NUVEC *b, const NUVEC *c,
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x009a7488
-extern f32 g_unk009a7488;
-
 // FUNCTION: LEGOBATMAN 0x00704ff0
-void Unk_00704ff0(f32 value) { g_unk009a7488 = value; }
-
-// GLOBAL: LEGOBATMAN 0x009a748c
-extern f32 g_unk009a748c;
+void Unk_00704ff0(f32 value) {
+  g_OcclusionManager.occluder_dot_threshold = value;
+}
 
 // FUNCTION: LEGOBATMAN 0x00705000
-void Unk_00705000(f32 value) { g_unk009a748c = value; }
+void Unk_00705000(f32 value) {
+  g_OcclusionManager.occluder_screen_threshold = value;
+}
 
 // FUNCTION: LEGOBATMAN 0x00705010
 extern "C" void NuOcclusionManagerEndFrame() {}
@@ -1458,8 +1492,6 @@ extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
 
 // GLOBAL: LEGOBATMAN 0x009a2348
 i32 g_unk009a2348 = 10;
-// GLOBAL: LEGOBATMAN 0x0094c0a8
-extern i32 g_unk0094c0a8;
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 PCDeviceHardwareVertexProcessingPC;
 struct NuTexMat16;
@@ -1505,7 +1537,7 @@ static void Unk7150BindShaders(Unk7150Shaders *s) {
 void FUN_00707150(Unk7150Ctl *p, i32 level) {
   i32 count = (i32)((p->f44 - p->f40) / 0.10000000149011612);
   i32 n = count < g_unk009a2348 ? count : g_unk009a2348;
-  if (g_unk0094c0a8 == 0 || p->mode == 2)
+  if (g_PCSettings.dynamic_light_quality == 0 || p->mode == 2)
     n = 1;
   for (i32 i = 0; i < n; i++) {
     f32 fi = (f32)i;
@@ -1568,7 +1600,7 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     NuMtxTranspose((numtx_s *)&vp, (numtx_s *)(Unk707da0Mtx *)&g_unkb08080);
     PCDeviceSetVertexShaderConstantsF(0, vp.f, 4);
     PCDeviceSetVertexShaderConstantsF(0x10, proj.f, 4);
-    g_d3dCoreGrab.FUN_0052bb00(1, 1, 0);
+    d3dCore.FUN_0052bb00(1, 1, 0);
     PCDeviceSetRenderState(0x16, 1);
     PCDeviceSetRenderState(0xf, 0);
     PCDeviceSetRenderState(0x1b, 0);
@@ -1576,7 +1608,7 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     PCDeviceSetRenderState(0xe, 0);
     PCDeviceSetRenderState(0x17, 4);
     Unk7150BindShaders((Unk7150Shaders *)g_unk029f3e50);
-    if (g_d3dCoreGrab.caps_10.StencilCaps & 0x100) {
+    if (d3dCore.caps_10.StencilCaps & 0x100) {
       PCDeviceSetRenderState(0x34, 1);
       PCDeviceSetRenderState(0xb9, 1);
       PCDeviceSetRenderState(0x38, 6);
@@ -1594,9 +1626,9 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       PCDeviceSetRenderState(0x3a, 0x7f);
       PCDeviceSetRenderState(0x3b, 0x80);
       if (p->mode == 1)
-        g_d3dCoreGrab.FUN_0052b370(0);
+        d3dCore.FUN_0052b370(0);
       else
-        g_d3dCoreGrab.FUN_0052b3f0(0);
+        d3dCore.FUN_0052b3f0(0);
     } else {
       PCDeviceSetRenderState(0x16, 2);
       PCDeviceSetRenderState(0x34, 1);
@@ -1612,9 +1644,9 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       PCDeviceSetRenderState(0x3a, 0x7f);
       PCDeviceSetRenderState(0x3b, 0x80);
       if (p->mode == 1)
-        g_d3dCoreGrab.FUN_0052b370(0);
+        d3dCore.FUN_0052b370(0);
       else
-        g_d3dCoreGrab.FUN_0052b3f0(0);
+        d3dCore.FUN_0052b3f0(0);
       PCDeviceSetRenderState(0x16, 3);
       PCDeviceSetRenderState(0x34, 1);
       PCDeviceSetRenderState(0xb9, 0);
@@ -1629,11 +1661,11 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
       PCDeviceSetRenderState(0x3a, 0x7f);
       PCDeviceSetRenderState(0x3b, 0x80);
       if (p->mode == 1)
-        g_d3dCoreGrab.FUN_0052b370(0);
+        d3dCore.FUN_0052b370(0);
       else
-        g_d3dCoreGrab.FUN_0052b3f0(0);
+        d3dCore.FUN_0052b3f0(0);
     }
-    g_d3dCoreGrab.FUN_0052bb00(0, 1, 0);
+    d3dCore.FUN_0052bb00(0, 1, 0);
     PCDeviceSetRenderState(0x16, 2);
     PCDeviceSetRenderState(0xb9, 0);
     PCDeviceSetRenderState(7, 0);
@@ -1648,7 +1680,7 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
     PCDeviceSetRenderState(0x3a, 0x80);
     PCDeviceSetRenderState(0x3b, 0xff);
     PCDeviceSetRenderState(0x1b, 1);
-    if (g_unk0094c0a8 == 0) {
+    if (g_PCSettings.dynamic_light_quality == 0) {
       PCDeviceSetRenderState(0x13, 9);
       PCDeviceSetRenderState(0x14, 3);
       PCDeviceSetRenderState(0xab, 1);
@@ -1667,9 +1699,9 @@ void FUN_00707150(Unk7150Ctl *p, i32 level) {
         PCDeviceHardwareVertexProcessingPC >= 4 ? 0x85 : 0, ps, 1);
     Unk7150BindShaders((Unk7150Shaders *)g_unk029f3e50);
     if (p->mode == 1)
-      g_d3dCoreGrab.FUN_0052b370(0);
+      d3dCore.FUN_0052b370(0);
     else
-      g_d3dCoreGrab.FUN_0052b3f0(0);
+      d3dCore.FUN_0052b3f0(0);
   }
   PCDeviceSetRenderState(0xab, 1);
   PCDeviceSetRenderState(0x34, 0);
@@ -2139,41 +2171,6 @@ Unk_00704140_buf *FUN_00704140(Unk_00704140_src *src, VARIPTR *buf) {
   }
   return p;
 }
-
-// TCS layout, from saga-pc legoapi/legoapi_types.h
-struct OcclusionManager { // size 0x170
-  OcclusionManager();
-  ~OcclusionManager();
-  void Init(u32, VARIPTR *, VARIPTR);
-  bool initialized;              // 0x000
-  bool enabled;                  // 0x001
-  u8 unknown_02[14];             // 0x002
-  OccluderSet sets[2];           // 0x010
-  OccluderSet *building_set;     // 0x150
-  OccluderSet *current_set;      // 0x154
-  f32 occluder_dot_threshold;    // 0x158
-  f32 occluder_screen_threshold; // 0x15c
-  u32 occluded_count;            // 0x160
-  u32 query_count;               // 0x164
-  u8 unknown_168[8];             // 0x168
-  bool IsOccludedOBB(const NUVEC *, const NUVEC *, const NUMTX *);
-  bool IsOccludedSphere(const NUVEC *, f32);
-  void EndFrame();
-  void BeginFrame();
-  void OnCameraSet();
-  void RenderZPass() const;
-  void RenderStats() const;
-  void AddOccluder(const NUVEC *, const NUVEC *, const NUVEC *, const NUVEC *);
-  void AddOccluder(const NUVEC *, f32);
-  void AddOccluder(const NUVEC *, const NUVEC *, const NUMTX *);
-  bool IsInitialized();
-  bool IsActive();
-  void SetOccluderDotThreshold(f32 threshold);
-  void SetOccluderScreenThreshold(f32 threshold);
-  OccluderSet *GetCurrentSet();
-  void SetEnabled(bool value);
-  void FUN_0072a220();
-};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -3104,6 +3101,8 @@ OcclusionManager::OcclusionManager() : initialized(false), enabled(true) {
   occluder_screen_threshold = -1.0f;
 }
 
+OcclusionManager g_OcclusionManager;
+
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0072af40
@@ -3111,13 +3110,9 @@ void NuOcclusionManagerAddOccluderSphere(const NUVEC *center, f32 radius) {
   g_OcclusionManager.AddOccluder(center, radius);
 }
 
-// Lives in nuanim_gen.cpp under another type.
-struct Unk0072ffc0Occlusion;
-extern Unk0072ffc0Occlusion g_unk009a7330;
-
 // FUNCTION: LEGOBATMAN 0x0072af60
 void FUN_0072af60(const NUVEC *min, const NUVEC *max, const NUMTX *mtx) {
-  ((OcclusionManager *)&g_unk009a7330)->AddOccluder(min, max, mtx);
+  g_OcclusionManager.AddOccluder(min, max, mtx);
 }
 
 struct InstSurfSlot;

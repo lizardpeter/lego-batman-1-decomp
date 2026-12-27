@@ -331,7 +331,7 @@ extern i16 g_unk00936470;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x009ca8c0
@@ -438,7 +438,7 @@ void UpdateCables(void) {
           ((!target || (target->context == 0x17 && (cable->flags1f9 & 1))) &&
            !cable->target2) ||
           (cable->can_detach && cable->source->pad &&
-           (cable->source->pad->pressed & ((u32)g_unk0095f730))) ||
+           (cable->source->pad->pressed & ((u32)GAMEPAD_SPECIAL))) ||
           (WORLD->current_level == g_unk009ca8c0 &&
            cable->source->id == g_unk009364fc)) {
         release = 1;

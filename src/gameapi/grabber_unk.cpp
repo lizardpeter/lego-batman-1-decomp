@@ -1486,9 +1486,9 @@ i32 g_unk00962db4 = 200;
 // GLOBAL: LEGOBATMAN 0x00962db8
 i32 g_unk00962db8 = 200;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 
@@ -1802,7 +1802,7 @@ void Grabber_Update(GRVWorld *world) {
           break;
         }
         if ((pad->buttons_pressed &
-             (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) == 0) {
+             (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) == 0) {
           break;
         }
       } else {
@@ -1845,12 +1845,12 @@ void Grabber_Update(GRVWorld *world) {
     held = 0;
     if (pad != NULL) {
       if ((pad->buttons_pressed &
-           (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) != 0) {
+           (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) != 0) {
         grabber->bits.held = 1;
         activate = 1;
       }
-      if ((pad->buttons_held & (((u32)g_unk0095f72c) | ((u32)g_unk0095f730))) !=
-          0) {
+      if ((pad->buttons_held &
+           (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) != 0) {
         held = 1;
       }
     } else {

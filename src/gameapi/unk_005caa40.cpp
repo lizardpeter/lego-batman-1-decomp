@@ -1499,7 +1499,7 @@ void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00960da4
 extern i32 g_unk00960da4; // the build-it hint
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730; // special button
+extern i32 GAMEPAD_SPECIAL; // special button
 // GLOBAL: LEGOBATMAN 0x00960a24
 f32 GIZBUILDITWOBBLEJUMPHEIGHT = 0.05f;
 // GLOBAL: LEGOBATMAN 0x00abe204
@@ -1735,7 +1735,8 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
               NewBuzzFrames(builder->p112c->pad0, buzz_frames, 0);
             }
             if (buildit->build_state == 0 &&
-                ((*(u32 *)((u8 *)builder->p112c + 4) & ((u32)g_unk0095f730)) ||
+                ((*(u32 *)((u8 *)builder->p112c + 4) &
+                  ((u32)GAMEPAD_SPECIAL)) ||
                  (*(u32 *)((u8 *)builder + 0x1f8) & 0x40000))) {
               builder->flags130c =
                   ((~builder->flags130c ^ builder->flags130c) & 0x8000) ^
@@ -1943,7 +1944,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
     }
     buildit = (GIZBUILDIT_s *)player->techno;
     if (buildit->build_state == 0 &&
-        (BI_OFS(u32, player->p112c, 4) & ((u32)g_unk0095f730)) &&
+        (BI_OFS(u32, player->p112c, 4) & ((u32)GAMEPAD_SPECIAL)) &&
         (f64)player->f98c < (f64)0.2f) {
       if (buildit->flags76 & 0x80) {
         if (player->p1144 == NULL || !(BI_OFS(u8, player->p1144, 0x14) & 1)) {
@@ -2009,9 +2010,9 @@ void BuildIt_MoveCode(GameObject_s *player) {
   }
   FUN_005caf40((Unk5caf40Obj *)buildit, player);
   BI_OFS(u16, buildit, 0x7e) |= 4;
-  if ((BI_OFS(u32, player->p112c, 8) & ((u32)g_unk0095f730)) ||
+  if ((BI_OFS(u32, player->p112c, 8) & ((u32)GAMEPAD_SPECIAL)) ||
       (NetCharMatches((NetCharView *)player, g_unk009604c8) != 0 &&
-       (BI_OFS(u32, player->p112c, 4) & ((u32)g_unk0095f730)))) {
+       (BI_OFS(u32, player->p112c, 4) & ((u32)GAMEPAD_SPECIAL)))) {
     if (GizBuildIt_CanStartBuildingFn != NULL &&
         GizBuildIt_CanStartBuildingFn(buildit, player) == 0) {
       return;

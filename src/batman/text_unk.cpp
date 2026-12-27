@@ -24,6 +24,7 @@
 #include "../nu2api/numath/nuvec_unk_api.h"
 #include "levels_unk_api.h"
 #include "pc/d3dCore.h"
+#include "pcsettings.h"
 #include "unk_004dbbc0_api.h"
 
 char **TTab;
@@ -38,12 +39,12 @@ struct Unk_00408730_s {
 i32 Unk_00408730_s::Get() { return value; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
+// from saga-pc nu2api/nuwin32/d3dCore.cpp
 // FUNCTION: LEGOBATMAN 0x00408740
 i32 PC_WINDOW_OPTIONS::GetBloomMethod() { return bloommethod; }
 
 // name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/nuwin32/g_d3dCoreGrab.cpp
+// from saga-pc nu2api/nuwin32/d3dCore.cpp
 // FUNCTION: LEGOBATMAN 0x00408750
 i32 PC_WINDOW_OPTIONS::GetDesiredBloomMethod() { return desiredbloommethod; }
 
@@ -67,12 +68,9 @@ struct Unk_00408770_s {
 // FUNCTION: LEGOBATMAN 0x00408770
 u8 Unk_00408770_s::Get() { return value; }
 
-// GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 pc_aspect_mode;
-
 // FUNCTION: LEGOBATMAN 0x00408780
 u32 CD3DCore::GetAspectMode() {
-  u32 mode = ((u32)pc_aspect_mode);
+  u32 mode = ((u32)g_PCSettings.widescreen);
   if (mode == 3)
     mode = aspect_mode2;
   return mode;
@@ -154,20 +152,6 @@ struct Unk408900Game {
   u8 pad0[4];
   OPTIONSSAVE_s options_save; // 0x04
 };
-// View of the PCSettingsManager fields InitOnce reads.
-struct Unk408900Settings {
-  u8 pad0[0x430];
-  i32 widescreen; // 0x430
-  u8 pad434[0x440 - 0x434];
-  i32 sfxvolume;     // 0x440
-  i32 music_volume;  // 0x444
-  i32 master_volume; // 0x448
-  u8 music_enabled;  // 0x44c
-
-  i32 GetSfxVolume() { return sfxvolume; }
-  i32 GetMusicVolume() { return music_volume; }
-  i32 GetMasterVolume() { return master_volume; }
-};
 f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options);
 f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
 void saveloadInit(VARIPTR *buffer, VARIPTR end, i32 size, const char *product,
@@ -186,8 +170,6 @@ i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
 i32 g_unk009be59c;
 i32 g_unk0093555c = (i32) "GAME.DAT";
-// GLOBAL: LEGOBATMAN 0x0094bc40
-extern Unk408900Settings g_PCSettings;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 char *g_unk00940ef4 = "null.ico";
@@ -240,7 +222,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   i32 m = g_PCSettings.widescreen;
   if (m == 3) {
-    m = g_d3dCoreGrab.nominal_aspect2;
+    m = d3dCore.nominal_aspect2;
   }
   ((Unk408900Game *)Game_)->options_save.widescreen = (m != 0);
   NuTimeBarInit();
@@ -251,11 +233,11 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   g_unk00a95fb8 = NuTimeBarCreateSet(NULL);
   g_unk00a95fbc = NuTimeBarCreateSet(NULL);
   ((Unk408900Game *)Game_)->options_save.sound_volume =
-      (u8)g_PCSettings.GetSfxVolume();
+      (u8)g_PCSettings.sfx_volume;
   ((Unk408900Game *)Game_)->options_save.music_volume =
-      (u8)g_PCSettings.GetMusicVolume();
+      (u8)g_PCSettings.music_volume;
   ((Unk408900Game *)Game_)->options_save.master_volume =
-      (u8)g_PCSettings.GetMasterVolume();
+      (u8)g_PCSettings.master_volume;
   ((Unk408900Game *)Game_)->options_save.music_enabled =
       (g_PCSettings.music_enabled != 0);
   SetSfxVolumeFromOptions0059f430(&((Unk408900Game *)Game_)->options_save);
@@ -300,20 +282,20 @@ i32 Text_ExpandButtonString(char *input, char *output) {
 // FUNCTION: LEGOBATMAN 0x004090b0
 void TextNoOp(void) {}
 
-i32 g_unk0095f728 = 64;
-extern i32 g_unk0095f72c;
-extern i32 g_unk0095f730;
-extern i32 Unk0095f734;
+i32 GAMEPAD_JUMP = 64;
+extern i32 GAMEPAD_ACTION;
+extern i32 GAMEPAD_SPECIAL;
+extern i32 GAMEPAD_TAG;
 i32 g_unk0095f778 = 64;
 i32 g_unk0095f77c = 16;
 
 // FUNCTION: LEGOBATMAN 0x004090c0
 void FUN_004090c0(void) {
-  g_unk0095f728 = 0x40;
-  g_unk0095f72c = 0x80;
-  g_unk0095f730 = 0x20;
-  Unk0095f734 = 0x10;
-  g_unk0095f750 = 0x840;
+  GAMEPAD_JUMP = 0x40;
+  GAMEPAD_ACTION = 0x80;
+  GAMEPAD_SPECIAL = 0x20;
+  GAMEPAD_TAG = 0x10;
+  GAMEPAD_SKIP = 0x840;
   g_unk0095f77c = 0x120;
   g_unk0095f778 = 0x20;
   if (Text_Language != 0) {

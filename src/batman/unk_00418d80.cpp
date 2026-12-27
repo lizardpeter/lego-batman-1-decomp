@@ -823,21 +823,21 @@ i32 movegamecamera_forcesock = -1;
 // GLOBAL: LEGOBATMAN 0x00936164
 f32 g_unk00936164 = 0.005f;
 // GLOBAL: LEGOBATMAN 0x0095f724
-extern u32 g_unk0095f724;
+extern i32 GAMEPAD_START;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+extern i32 GAMEPAD_TAG;
 // GLOBAL: LEGOBATMAN 0x0095f738
-extern u32 GAMEPAD_TOGGLELEFT;
+extern i32 GAMEPAD_TOGGLELEFT;
 // GLOBAL: LEGOBATMAN 0x0095f73c
-extern u32 g_unk0095f73c;
+extern i32 GAMEPAD_TOGGLERIGHT;
 // GLOBAL: LEGOBATMAN 0x0095f754
-extern u32 g_unk0095f754;
+extern i32 GAMEPAD_SELECT;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x00960314
@@ -1091,10 +1091,10 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
             if (p != 0 && (p->f1fc & 0x80) != 0) {
               if (p->b254 == 0 || p->pad->input_magnitude > 0.0f ||
                   (p->pad->buttons_held &
-                   (g_unk0095f724 | ((u32)g_unk0095f728) |
-                    ((u32)g_unk0095f72c) | ((u32)g_unk0095f730) |
-                    ((u32)Unk0095f734) | GAMEPAD_TOGGLELEFT | g_unk0095f73c)) !=
-                      0) {
+                   (GAMEPAD_START | ((u32)GAMEPAD_JUMP) |
+                    ((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL) |
+                    ((u32)GAMEPAD_TAG) | GAMEPAD_TOGGLELEFT |
+                    GAMEPAD_TOGGLERIGHT)) != 0) {
                 g_unk00acb68c = 0;
               }
             }
@@ -1415,7 +1415,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
           g_unk00936168v.pitch = -0x4000;
         }
         g_unk00936168v.yaw += (i32)(lx * -16384.0f * FRAMETIME);
-        if ((g_unk00936168v.pad->bound_pad->digital_buttons & g_unk0095f754) ==
+        if ((g_unk00936168v.pad->bound_pad->digital_buttons & GAMEPAD_SELECT) ==
             0) {
           g_unk00936168v.distance -= g_unk00936168v.pad->bound_pad->analog_r1 *
                                      (0.1f / g_unk00936168v.f1c);

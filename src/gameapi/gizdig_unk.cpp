@@ -1285,7 +1285,7 @@ struct Unk63ca10Obj {
 // GLOBAL: LEGOBATMAN 0x00965710
 nuvec_s g_unk00965710 = {0.1f, 0.0f, 0.2f};
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1332,8 +1332,8 @@ static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {
 void FUN_0063ca10(GameObject_s *o_) {
   Unk63ca10Obj *o = (Unk63ca10Obj *)o_;
   i32 anim_hit = 0;
-  u32 held = o->pad->held & ((u32)g_unk0095f730);
-  u32 pressed = o->pad->pressed & ((u32)g_unk0095f730);
+  u32 held = o->pad->held & ((u32)GAMEPAD_SPECIAL);
+  u32 pressed = o->pad->pressed & ((u32)GAMEPAD_SPECIAL);
   u32 b;
   if (g_unk009604cc == -1 || (o->info->flags & 0x2010)) {
     return;
@@ -1437,7 +1437,7 @@ void FUN_0063ca10(GameObject_s *o_) {
               g_unk00aced18 = 0.0f;
             }
           }
-          if ((o->pad->pressed & ((u32)g_unk0095f730)) &&
+          if ((o->pad->pressed & ((u32)GAMEPAD_SPECIAL)) &&
               o->f98c < g_unk0096570c) {
             o->b9d9 |= 2;
           }

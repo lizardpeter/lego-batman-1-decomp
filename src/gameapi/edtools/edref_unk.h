@@ -4,20 +4,50 @@
 #pragma once
 
 #include "../../nu2api/nucore/common.h"
+#include <stddef.h>
 
+class EdStream;
 struct EdControl;
 
-struct EdRef {
+struct EdRef;
+
+// The list link (saga-pc CSListLink), whose constructor tests its own address.
+struct EdRefLink {
+  EdRefLink() {
+    EdRef **links = &next;
+    if (links != NULL) {
+      links[0] = NULL;
+      links[1] = NULL;
+    }
+  }
+
+  EdRef *next;     // 0x04
+  EdRef *previous; // 0x08
+};
+
+// Every file that includes this says in EDREF_THROWS whether its compiler can
+// see that the constructor does not throw, as it can in the constructor's own
+// unit.
+struct EdRef : EdRefLink { // size 0x28, vtable 0x90af34
+  EdRef(char *type_name, char *member_name, i32 offset, i32 member_size,
+        i32 member_attributes, EdControl *member_control,
+        i32 group) EDREF_THROWS;
+  EdRef() {}
+  // From the "EdRef" pool.
+  static void *operator new(size_t size);
+  static void *operator new(size_t, void *memory) throw() { return memory; }
+  static void operator delete(void *memory);
+
   virtual void *GetMemberObject(void *object);
   virtual void GetMemberData(void *object, i32 type, void *data, i32 size);
   virtual void SetMemberData(void *object, i32 type, void *data, i32 size,
                              i16 *changed);
 
+  void Serialise(EdStream &stream, i32 *class_mapping);
+  i32 HasAttributes(i32 mask);
   void CheckType(i32 requested_type);
   i32 GetTypeSize(i32 requested_type, i32 data_size);
 
-  EdRef *next;           // 0x04
-  EdRef *previous;       // 0x08
   i32 type_id;           // 0x0c
   char *name;            // 0x10
   i32 member_offset;     // 0x14

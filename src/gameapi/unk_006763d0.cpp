@@ -463,11 +463,11 @@ f32 NuVecMagXZ(nuvec_s *v0);
 // GLOBAL: LEGOBATMAN 0x00960564
 extern i32 g_unk00960564;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f734
-extern i32 Unk0095f734;
+extern i32 GAMEPAD_TAG;
 // GLOBAL: LEGOBATMAN 0x00968a70
 static f32 g_unk00968a70 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00968a74
@@ -484,13 +484,13 @@ extern i16 g_unk00961ac8;
 static u8 g_unk00ad2a70;
 
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+extern i32 GAMEPAD_DUP;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+extern i32 GAMEPAD_DDOWN;
 // GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
+extern i32 GAMEPAD_DLEFT;
 // GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
+extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x00968a78
 static f32 g_unk00968a78 = 0.9f;
 
@@ -553,16 +553,16 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
     // not share its load with the later reads. A null pad would crash here.
     char *&pad = PAD_AT(obj);
     __assume(pad != 0);
-    left = ((SF_AT(pad, 0x10, u32) & g_unk0095f748) ||
-            (SF_AT(PAD_AT(obj), 8, u32) & g_unk0095f748))
+    left = ((SF_AT(pad, 0x10, u32) & GAMEPAD_DLEFT) ||
+            (SF_AT(PAD_AT(obj), 8, u32) & GAMEPAD_DLEFT))
                ? 1
                : 0;
-    right = PAD_DIR(obj, g_unk0095f74c);
+    right = PAD_DIR(obj, GAMEPAD_DRIGHT);
     if (left && right) {
       left = right = 0;
     }
-    up = PAD_DIR(obj, g_unk0095f740);
-    down = PAD_DIR(obj, g_unk0095f744);
+    up = PAD_DIR(obj, GAMEPAD_DUP);
+    down = PAD_DIR(obj, GAMEPAD_DDOWN);
     if (up && down) {
       up = down = 0;
     }
@@ -750,8 +750,8 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
   if (obj == NULL || world == NULL || g_unk00960564 == -1) {
     return;
   }
-  b = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)g_unk0095f72c);
-  a = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)g_unk0095f728);
+  b = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)GAMEPAD_ACTION);
+  a = SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)GAMEPAD_JUMP);
   had = (SF_AT(obj, 0x1418, u32) >> 0x14) & 1;
   SF_AT(obj, 0x1418, u32) &= 0xffefffff;
   if (SF_AT(obj, 0x9db, i8) == g_unk00960564) {
@@ -773,7 +773,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
       part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
       if (part != NULL && (!part->b2 || part->b0) &&
-          (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)Unk0095f734)) ==
+          (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)GAMEPAD_TAG)) ==
               0) {
         if (hold == 0 && b == 0 && a == 0) {
           FUN_00676a00(obj, part);

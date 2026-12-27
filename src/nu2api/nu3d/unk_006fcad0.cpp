@@ -10,6 +10,7 @@
 #include <stdarg.h>
 
 #include "../../batman/pc/d3dCore.h"
+#include "../../batman/pcsettings.h"
 #include "../nucore/pc/nufile_pc_api.h"
 #include "numainfilter_gen_unk_api.h"
 #include "nupostfilter.h"
@@ -63,12 +64,6 @@ u8 g_unk008930b0[] = {
 #include "shaders/008930b0.h"
 };
 
-// GLOBAL: LEGOBATMAN 0x0094c0b7
-extern u8 g_unk0094c0b7; // SSAO available
-// GLOBAL: LEGOBATMAN 0x0094c0ba
-extern u8 g_unk0094c0ba;
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
 // GLOBAL: LEGOBATMAN 0x0088fe58
 u8 g_unk0088fe58[] = {
 #include "shaders/0088fe58.h"
@@ -410,9 +405,9 @@ extern nushaderprogram_s *g_unk029f3e94;
 // FUNCTION: LEGOBATMAN 0x006fc470
 void NuMainFilter::initResources() {
   NuMainFilterGen::initResources();
-  if (g_unk0094c0bb) {
-    if (g_d3dCoreGrab.depth_texture != 0) {
-      if (!g_d3dCoreGrab.f751) {
+  if (g_PCSettings.use_hires) {
+    if (d3dCore.depth_texture != 0) {
+      if (!d3dCore.f751) {
         programs[5] = Unk006fc310(2, g_unk00877448, g_unk00878668);
         programs[7] = Unk006fc310(2, g_unk00877540, g_unk00878890);
         programs[9] = Unk006fc310(2, g_unk00877810, g_unk00878890);
@@ -429,7 +424,7 @@ void NuMainFilter::initResources() {
         programs[3] = Unk006fc310(2, g_unk00875a00, g_unk008767a0);
         programs[4] = Unk006fc310(2, g_unk00875a00, g_unk00876920);
       }
-    } else if (!g_unk0094c0ba || !g_d3dCoreGrab.f751) {
+    } else if (!g_PCSettings.allow_vendor_extensions || !d3dCore.f751) {
       programs[5] = Unk006fc310(2, g_unk00877448, g_unk00877c08);
       programs[7] = Unk006fc310(2, g_unk00877540, g_unk00877e30);
       programs[9] = Unk006fc310(2, g_unk00877810, g_unk00877e30);
@@ -441,7 +436,7 @@ void NuMainFilter::initResources() {
       Unk_006e40d0();
     }
     programs[15] = Unk006fc310(2, g_unk008736f0, g_unk00878b98);
-    if (g_unk0094c0bb) {
+    if (g_PCSettings.use_hires) {
       programs[6] = Unk006fc310(2, g_unk00874418, g_unk008746b8);
       programs[8] = Unk006fc310(2, g_unk008749b0, g_unk008746b8);
       pc_programs[0] = Unk006fc310(2, g_unk00874418, g_unk00874890);
@@ -469,9 +464,9 @@ void NuMainFilter::initResources() {
 void NuDeferredFilter::initResources() {
   NuDeferredFilterGen::initResources();
   g_unk029f3e88 = g_unk029dcc14 = Unk006fc310(2, g_unk008731b8, g_unk00878fc0);
-  if (g_d3dCoreGrab.depth_texture != 0) {
-    if (!g_d3dCoreGrab.f750) {
-      if (!g_d3dCoreGrab.f751) {
+  if (d3dCore.depth_texture != 0) {
+    if (!d3dCore.f750) {
+      if (!d3dCore.f751) {
         g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk0087e640);
         g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00884e48);
         g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk0088a558);
@@ -492,7 +487,7 @@ void NuDeferredFilter::initResources() {
       }
       return;
     }
-  } else if (!g_d3dCoreGrab.f750 && !g_d3dCoreGrab.f751) {
+  } else if (!d3dCore.f750 && !d3dCore.f751) {
     g_unk029f3e70 = Unk006fc310(2, g_unk00878e58, g_unk008810c8);
     g_unk029f3e74 = Unk006fc310(2, g_unk00879248, g_unk00885890);
     g_unk029f3e78 = Unk006fc310(2, g_unk00879248, g_unk0088b120);
@@ -503,8 +498,8 @@ void NuDeferredFilter::initResources() {
     g_unk029f3e94 = Unk006fc310(2, g_unk00879248, g_unk00882e18);
     return;
   }
-  if (g_unk0094c0ba && (g_d3dCoreGrab.depth_texture != 0 ||
-                        !g_d3dCoreGrab.f750 || g_d3dCoreGrab.f751)) {
+  if (g_PCSettings.allow_vendor_extensions &&
+      (d3dCore.depth_texture != 0 || !d3dCore.f750 || d3dCore.f751)) {
     Unk_006e40d0();
     return;
   }
@@ -551,13 +546,13 @@ void NuProcessColourFilter::initResources() {
 // FUNCTION: LEGOBATMAN 0x006fcbc0
 void NuSSAOFilter::initResources() {
   NuSSAOFilterGen::initResources();
-  if (g_unk0094c0bb) {
-    if (g_d3dCoreGrab.depth_texture) {
-      if (!g_d3dCoreGrab.f751)
+  if (g_PCSettings.use_hires) {
+    if (d3dCore.depth_texture) {
+      if (!d3dCore.f751)
         program = Unk006fc310(2, g_unk0088fe58, g_unk0088ff68);
       else
         program = Unk006fc310(2, g_unk0088fe58, g_unk00891028);
-    } else if (g_unk0094c0ba && g_d3dCoreGrab.f751) {
+    } else if (g_PCSettings.allow_vendor_extensions && d3dCore.f751) {
       Unk_006e40d0();
     } else {
       program = Unk006fc310(2, g_unk0088fe58, g_unk00891f08);
@@ -565,7 +560,7 @@ void NuSSAOFilter::initResources() {
     program2 = Unk006fc310(2, g_unk008731b8, g_unk00892fc8);
   }
   if (program == 0)
-    g_unk0094c0b7 = 0;
+    g_PCSettings.ssao_supported = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006fcc50

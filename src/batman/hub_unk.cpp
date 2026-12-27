@@ -7,11 +7,13 @@
 #include "../gameapi/area_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
+#include "../gameapi/customiser.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/doors_unk_api.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobjects_unk_api.h"
+#include "../gameapi/gamepadbuttons.h"
 #include "../gameapi/gamepads_unk.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
@@ -20,6 +22,7 @@
 #include "../gameapi/menu_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/saveload_unk_api.h"
+#include "../gameapi/sfx_unk.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005caa40_api.h"
 #include "../gameapi/unk_005d4570_api.h"
@@ -48,6 +51,7 @@
 #include "interactivedisplaymanager.h"
 #include "move_unk_api.h"
 #include "pc/d3dCore.h"
+#include "pcsettings.h"
 #include "players_unk_api.h"
 #include "shop_unk_api.h"
 #include "shopcomputer.h"
@@ -120,11 +124,17 @@ GameObject_s *g_unk009c9154;
 // GLOBAL: LEGOBATMAN 0x009c9158
 nuhspecial_s g_unk009c9158;
 
-struct Unk00492ab0 {
-  Unk00492ab0();
-};
-// FUNCTION: LEGOBATMAN 0x00492ab0
-Unk00492ab0::Unk00492ab0() {}
+// VuVec's inline members, which the files built without optimization call.
+// SYNTHETIC: LEGOBATMAN 0x00492ab0 VuVec::VuVec
+// SYNTHETIC: LEGOBATMAN 0x00492b70 VuVec::operator=
+// SYNTHETIC: LEGOBATMAN 0x00492ba0 VuVec::operator+=
+#pragma inline_depth(0)
+void Unk_InlineUser_VuVec_hub(VuVec *out) {
+  VuVec v;
+  v = *out;
+  *out += v;
+}
+#pragma inline_depth()
 
 struct Vec4FromVec3 {
   f32 x, y, z, w;
@@ -167,33 +177,6 @@ struct Byte5Setter {
   char v;
   void Set(char c);
 };
-
-struct Vec4Copy_492b70 {
-  float x, y, z, w;
-  Vec4Copy_492b70 *Assign(const Vec4Copy_492b70 *o);
-};
-
-// FUNCTION: LEGOBATMAN 0x00492b70
-Vec4Copy_492b70 *Vec4Copy_492b70::Assign(const Vec4Copy_492b70 *o) {
-  x = o->x;
-  y = o->y;
-  z = o->z;
-  w = o->w;
-  return this;
-}
-
-struct Vec3Add_492ba0 {
-  float x, y, z;
-  Vec3Add_492ba0 *Add(const Vec3Add_492ba0 *o);
-};
-
-// FUNCTION: LEGOBATMAN 0x00492ba0
-Vec3Add_492ba0 *Vec3Add_492ba0::Add(const Vec3Add_492ba0 *o) {
-  x = o->x + x;
-  y = o->y + y;
-  z = o->z + z;
-  return this;
-}
 
 struct nuvec_s;
 struct numtx_s;
@@ -549,12 +532,6 @@ struct HubAreaEntry {
   i32 *key;
   char pad38[8];
 };
-struct HubAreaHdr {
-  i32 active;
-  char pad4[0x30];
-  i32 *key;
-  char pad38[8];
-};
 
 extern char *CDataList;
 extern char *GCDataList;
@@ -815,7 +792,6 @@ extern i16 g_unk009cd788;
 extern char **TTab;
 
 // from saga-pc legogame/hub.cpp
-void PlaySfx(char *name, struct nuvec_s *position);
 extern LEVELDATA_s *NewLData;
 
 // FUNCTION: LEGOBATMAN 0x00494350
@@ -1051,12 +1027,6 @@ i32 g_unk009c9174[2];
 extern i32 g_unk009c911c[2];
 extern i16 HubFreePlayModel[2];
 extern u8 g_unk00aca818[];
-extern u32 g_unk0095f740;
-extern u32 g_unk0095f744;
-extern u32 g_unk0095f748;
-extern u32 g_unk0095f74c;
-extern i32 g_unk0095f778;
-extern i32 g_unk0095f77c;
 // GLOBAL: LEGOBATMAN 0x009cacb0
 extern f32 g_unk009cacb0[2];
 // GLOBAL: LEGOBATMAN 0x009caca8
@@ -1151,14 +1121,14 @@ void Unk_00494f30(void) {
               GamePad[player].left_held | GamePad[player].buttons_held;
           const u32 pressed =
               GamePad[player].left_pressed | GamePad[player].buttons_pressed;
-          i32 up = g_unk0095f740 & pressed;
-          i32 up_held = g_unk0095f740 & held;
-          i32 down = g_unk0095f744 & pressed;
-          i32 down_held = g_unk0095f744 & held;
-          i32 left = g_unk0095f748 & pressed;
-          i32 left_held = g_unk0095f748 & held;
-          i32 right = g_unk0095f74c & pressed;
-          i32 right_held = g_unk0095f74c & held;
+          i32 up = GAMEPAD_DUP & pressed;
+          i32 up_held = GAMEPAD_DUP & held;
+          i32 down = GAMEPAD_DDOWN & pressed;
+          i32 down_held = GAMEPAD_DDOWN & held;
+          i32 left = GAMEPAD_DLEFT & pressed;
+          i32 left_held = GAMEPAD_DLEFT & held;
+          i32 right = GAMEPAD_DRIGHT & pressed;
+          i32 right_held = GAMEPAD_DRIGHT & held;
           if (up && down) {
             up = down = 0;
           }
@@ -2052,7 +2022,6 @@ void Unk_00497e90(WORLDINFO_s *wi) {
   }
 }
 
-extern i32 g_unk0095f77c;
 f32 g_unk009c96fc;
 i32 g_unk009c9700;
 i32 g_unk009c9708;
@@ -3026,13 +2995,10 @@ extern "C" i32 Hub_PanelBusy(void) {
          HubEpisode != -1;
 }
 
-// GLOBAL: LEGOBATMAN 0x0094c070
-extern i32 pc_aspect_mode;
-
 // 0: 4:3, 1: 16:9, 2: 16:10, 3: custom.
 // FUNCTION: LEGOBATMAN 0x00492c30
 inline f32 CD3DCore::GetActiveAspect() {
-  switch (((u32)pc_aspect_mode)) {
+  switch (((u32)g_PCSettings.widescreen)) {
   case 0:
     return 4.0f / 3.0f;
   case 1:
@@ -3101,11 +3067,6 @@ i32 Hub_GetUnk009c96cc() { return g_unk009c96cc; }
 i32 Unk_00499e60(i32 area) {
   return (((HubAreaSaveView *)Game_AreaSave)[area].flags7 >> 2) & 1;
 }
-
-struct HubAreaInfoView {
-  char pad0[0x20];
-  char *obj;
-};
 
 // FUNCTION: LEGOBATMAN 0x00499e80
 i32 Hub_GetAreaValue(i32 area) {
@@ -3436,8 +3397,6 @@ extern GameObject_s *Player[8];
 extern u8 HubMissionActive0;
 // GLOBAL: LEGOBATMAN 0x00aca819
 extern u8 HubMissionActive1;
-// GLOBAL: LEGOBATMAN 0x00943808
-extern f32 STATSPOSY;
 // GLOBAL: LEGOBATMAN 0x009c90a4
 extern i32 g_unk009c90a4;
 // GLOBAL: LEGOBATMAN 0x009cd7e4
@@ -3674,9 +3633,6 @@ struct HubGameSave {
   HubGameAreaSave area_save[1]; // 0x77d8
 };
 
-// GLOBAL: LEGOBATMAN 0x00acad64
-extern i32 g_unk00acad64;
-
 // GLOBAL: LEGOBATMAN 0x00969630
 extern f32 g_unk00969630[16];
 
@@ -3698,7 +3654,7 @@ struct Unk_00499ff0_s {
 void Unk_00499ff0_s::CopyFromGlobal() { NuMtxCopyInline(m, g_unk00969630); }
 
 // FUNCTION: LEGOBATMAN 0x0049a000
-void Unk_0049a000(i32 value) { g_unk00acad64 = value; }
+void Unk_0049a000(i32 value) { g_customiserInternal.f34 = value; }
 
 // FUNCTION: LEGOBATMAN 0x0049a010
 i32 FUN_0049a010(void) {
@@ -4028,10 +3984,6 @@ void HubDrawBonusMode(void) {
                         prompt_alpha, -1, tBACK, -1, -1);
 }
 
-extern u32 GAMEPAD_TOGGLELEFT;
-extern u32 g_unk0095f73c;
-extern i32 g_unk0095f778;
-extern i32 g_unk0095f77c;
 extern i32 g_unk009c9700;
 i32 g_unk009c9704;
 extern i32 g_unk009c9708;
@@ -4049,7 +4001,6 @@ f32 g_unk00aca848;
 extern i32 g_unk00acb6dc;
 
 nuvec_s g_unk0093ea38 = {-27.0f, 0.1f, -22.125f};
-void PlaySfx(char *name, struct nuvec_s *position);
 
 extern i32 g_unk0096067c;
 extern i32 g_unk00960680;
@@ -4446,7 +4397,7 @@ void HubDrawFreePlaySelect(void) {
   eased = size / g_unk00965960;
   f32 dx = g_unk00965954 * eased;
   if (((u8 *)Game_OptionsSave) != NULL && ((u8 *)Game_OptionsSave)[0xc] != 0) {
-    dx = (f32)(dx * ((f64)(4.0f / 3.0f) / g_d3dCoreGrab.GetActiveAspect()));
+    dx = (f32)(dx * ((f64)(4.0f / 3.0f) / d3dCore.GetActiveAspect()));
   }
   const f32 dy = (f32)(g_unk00965958 * eased * .5 * .875);
   x = (f32) - ((count - 1) * dx * .5 * .5);
@@ -4553,8 +4504,6 @@ Unk009c96b4 *g_unk009c96b4;
 extern f32 g_unk00acb6b4[2];
 // GLOBAL: LEGOBATMAN 0x00acb6a0
 u16 g_unk00acb6a0[2];
-extern i32 g_unk0095f728;
-extern i32 g_unk0095f72c;
 extern u8 HubMissionActive0;
 extern u8 HubMissionActive1;
 extern f32 g_unk00a96024;
@@ -4666,10 +4615,10 @@ void Hub_UpdateMiniKits(WORLDINFO_s *wi) {
       if (viewer && visible >= pieces->piece_count) {
         if ((HubMissionActive0 != 0 &&
              (GamePad[0].buttons_held &
-              (((u32)g_unk0095f728) | ((u32)g_unk0095f72c))) != 0) ||
+              (((u32)GAMEPAD_JUMP) | ((u32)GAMEPAD_ACTION))) != 0) ||
             (HubMissionActive1 != 0 &&
              (GamePad[1].buttons_held &
-              (((u32)g_unk0095f728) | ((u32)g_unk0095f72c))) != 0)) {
+              (((u32)GAMEPAD_JUMP) | ((u32)GAMEPAD_ACTION))) != 0)) {
           kit->target_count = 1;
         }
       }
@@ -5093,9 +5042,9 @@ void Hub_UpdateKit(void) {
         continue;
       }
       if ((GamePad[i].buttons_held & GAMEPAD_TOGGLELEFT) != 0 &&
-          (GamePad[i].buttons_held & g_unk0095f73c) == 0) {
+          (GamePad[i].buttons_held & GAMEPAD_TOGGLERIGHT) == 0) {
         left++;
-      } else if ((GamePad[i].buttons_held & g_unk0095f73c) != 0 &&
+      } else if ((GamePad[i].buttons_held & GAMEPAD_TOGGLERIGHT) != 0 &&
                  (GamePad[i].buttons_held & GAMEPAD_TOGGLELEFT) == 0) {
         right++;
       }
@@ -5185,18 +5134,6 @@ extern f32 HubBlipR[2];
 extern f32 HubBlipU[2];
 // GLOBAL: LEGOBATMAN 0x00ad2a0c
 extern f32 HubBlipD[2];
-// GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
-// GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
-// GLOBAL: LEGOBATMAN 0x0095f748
-extern u32 g_unk0095f748;
-// GLOBAL: LEGOBATMAN 0x0095f74c
-extern u32 g_unk0095f74c;
-// GLOBAL: LEGOBATMAN 0x0095f778
-extern i32 g_unk0095f778;
-// GLOBAL: LEGOBATMAN 0x0095f77c
-extern i32 g_unk0095f77c;
 // GLOBAL: LEGOBATMAN 0x009c96c4
 extern i32 g_unk009c96c4;
 // GLOBAL: LEGOBATMAN 0x009c96ac
@@ -5397,7 +5334,6 @@ void FUN_0049e860(i32 mode) {
 i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
 void FUN_004efba0(char *w);
 i32 NuQFntSetCoordinateSystem(i32 mode);
-struct QFntUtf8Unk;
 void NuQFntSetMtx(struct vufnt_s *font, numtx_s *mtx);
 void NuQFntMove(struct vufnt_s *font, f32 x, f32 y, f32 z);
 void NuQFntPrintU(struct vufnt_s *font, char *text);
@@ -5886,8 +5822,6 @@ f32 g_unk00aca84c;
 extern f32 g_unk00aca850;
 // GLOBAL: LEGOBATMAN 0x00aca890
 extern f32 g_unk00aca890;
-// GLOBAL: LEGOBATMAN 0x00acad64
-extern i32 g_unk00acad64;
 
 // GLOBAL: LEGOBATMAN 0x00acb6d8
 extern i32 g_unk00acb6d8;
@@ -6200,7 +6134,7 @@ void Hub_Update(WORLDINFO_s *world) {
     MakeMenuPacket();
     NewMenuBatte(0xc, -1, -1);
     Hint_CancelCurrent();
-    g_unk00acad64 = 0;
+    g_customiserInternal.f34 = 0;
   }
   FUN_006130b0((CustomiserOwnerView *)world);
 
@@ -6550,11 +6484,11 @@ void Unk_004a1e10(void) {
             enter = 1;
           } else if ((((u32)g_unk0095f77c) & GamePad[i].buttons_pressed) != 0) {
             back = 1;
-          } else if ((g_unk0095f740 & GamePad[i].left_pressed) != 0 ||
-                     (g_unk0095f740 & GamePad[i].buttons_pressed) != 0) {
+          } else if ((GAMEPAD_DUP & GamePad[i].left_pressed) != 0 ||
+                     (GAMEPAD_DUP & GamePad[i].buttons_pressed) != 0) {
             left = 1;
-          } else if ((g_unk0095f744 & GamePad[i].left_pressed) != 0 ||
-                     (g_unk0095f744 & GamePad[i].buttons_pressed) != 0) {
+          } else if ((GAMEPAD_DDOWN & GamePad[i].left_pressed) != 0 ||
+                     (GAMEPAD_DDOWN & GamePad[i].buttons_pressed) != 0) {
             right = 1;
           }
         }
@@ -6655,11 +6589,11 @@ void HubUpdateSelectMode(void) {
           confirm = 1;
         } else if (InteractiveDisplayManager::m_oSingleton.cancel != 0) {
           cancel = 1;
-        } else if ((g_unk0095f740 & GamePad[player].left_pressed) != 0 ||
-                   (g_unk0095f740 & GamePad[player].buttons_pressed) != 0) {
+        } else if ((GAMEPAD_DUP & GamePad[player].left_pressed) != 0 ||
+                   (GAMEPAD_DUP & GamePad[player].buttons_pressed) != 0) {
           up = 1;
-        } else if ((g_unk0095f744 & GamePad[player].left_pressed) != 0 ||
-                   (g_unk0095f744 & GamePad[player].buttons_pressed) != 0) {
+        } else if ((GAMEPAD_DDOWN & GamePad[player].left_pressed) != 0 ||
+                   (GAMEPAD_DDOWN & GamePad[player].buttons_pressed) != 0) {
           down = 1;
         }
       }
@@ -6837,17 +6771,17 @@ void HubUpdateBonusMode(void) {
         } else if ((GamePad[player].buttons_pressed & ((u32)g_unk0095f77c)) !=
                    0) {
           cancel = 1;
-        } else if ((GamePad[player].left_pressed & g_unk0095f740) != 0 ||
-                   (GamePad[player].buttons_pressed & g_unk0095f740) != 0) {
+        } else if ((GamePad[player].left_pressed & GAMEPAD_DUP) != 0 ||
+                   (GamePad[player].buttons_pressed & GAMEPAD_DUP) != 0) {
           player_up[player] = up = 1;
-        } else if ((GamePad[player].left_pressed & g_unk0095f744) != 0 ||
-                   (GamePad[player].buttons_pressed & g_unk0095f744) != 0) {
+        } else if ((GamePad[player].left_pressed & GAMEPAD_DDOWN) != 0 ||
+                   (GamePad[player].buttons_pressed & GAMEPAD_DDOWN) != 0) {
           player_down[player] = down = 1;
-        } else if ((GamePad[player].left_pressed & g_unk0095f748) != 0 ||
-                   (GamePad[player].buttons_pressed & g_unk0095f748) != 0) {
+        } else if ((GamePad[player].left_pressed & GAMEPAD_DLEFT) != 0 ||
+                   (GamePad[player].buttons_pressed & GAMEPAD_DLEFT) != 0) {
           player_left[player] = left = 1;
-        } else if ((GamePad[player].left_pressed & g_unk0095f74c) != 0 ||
-                   (GamePad[player].buttons_pressed & g_unk0095f74c) != 0) {
+        } else if ((GamePad[player].left_pressed & GAMEPAD_DRIGHT) != 0 ||
+                   (GamePad[player].buttons_pressed & GAMEPAD_DRIGHT) != 0) {
           player_right[player] = right = 1;
         }
       }

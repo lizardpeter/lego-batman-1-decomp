@@ -12,11 +12,7 @@ struct vufnt_s;
 
 extern vufnt_s *InteractiveDisplayQFont3DZ;
 
-// Four-float vector storage passed to the curve and circle primitives
-// (Mac: _vuv_s). VuVec adds operators and 16-byte alignment.
-struct _vuv_s {
-  f32 x, y, z, w;
-};
+#include "../nu2api/nucore/nuvuvectype.h"
 
 // Slot order from the PC vtable at 0x0085d75c; names of the inline ones from
 // the Mac emission order (ActivateLevel, GetDoesLevelLoadRender,

@@ -1361,11 +1361,11 @@ struct BlowupTarget_s;
 
 void TakeHitRumble(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c;
+extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x00960578
@@ -1407,9 +1407,9 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
   u32 m1, m2, m3;
   WorldInfo_CurrentlyActive();
   CONTEXTOPPONENT ctx = {0};
-  m1 = mask & ((u32)g_unk0095f72c);
-  m3 = mask & ((u32)g_unk0095f730);
-  m2 = mask & ((u32)g_unk0095f728);
+  m1 = mask & ((u32)GAMEPAD_ACTION);
+  m3 = mask & ((u32)GAMEPAD_SPECIAL);
+  m2 = mask & ((u32)GAMEPAD_JUMP);
   if (obj == 0)
     return;
   if (LEGOCONTEXT_SPECIALMOVE != -1 &&

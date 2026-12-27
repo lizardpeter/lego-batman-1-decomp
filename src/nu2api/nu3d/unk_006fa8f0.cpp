@@ -4,6 +4,7 @@
 
 #include "unk_006fa8f0_api.h"
 
+#include "../../batman/pcsettings.h"
 #include "../nucore/common.h"
 #include "../numath/nuvec4_state.h"
 #include "nucamera.h"
@@ -37,9 +38,6 @@ extern i32 PCDeviceHardwareVertexProcessingPC; // pixel shader model
 // GLOBAL: LEGOBATMAN 0x029f3e48
 extern nushaderprogram_s *g_unk029f3e48; // blur program
 
-// GLOBAL: LEGOBATMAN 0x0094c0bb
-extern u8 g_unk0094c0bb;
-
 // FUNCTION: LEGOBATMAN 0x006fa830
 void NuPostFilter::blur7x7(nueffecttex_s *src, i32 src_level,
                            nueffecttex_s *dst, i32 dst_level, i32 a, i32 b,
@@ -52,7 +50,7 @@ void NuPostFilter::blur7x7(nueffecttex_s *src, i32 src_level,
 
 // FUNCTION: LEGOBATMAN 0x006fa8d0
 void NuMainFilter::render() {
-  if (g_unk0094c0bb)
+  if (g_PCSettings.use_hires)
     NuMainFilterGen::render();
   else if (bloom_enabled)
     RenderBloom();
@@ -121,38 +119,6 @@ extern u32 g_unk00adf68c;
 extern i32 g_dwa_limit;
 // GLOBAL: LEGOBATMAN 0x009a1974
 extern i32 g_dwa_count;
-// GLOBAL: LEGOBATMAN 0x0094c096
-extern u8 g_unk0094c096;
-// GLOBAL: LEGOBATMAN 0x0094c097
-extern u8 g_unk0094c097;
-// GLOBAL: LEGOBATMAN 0x0094c099
-extern u8 g_unk0094c099;
-// GLOBAL: LEGOBATMAN 0x0094c09a
-extern u8 g_unk0094c09a;
-// GLOBAL: LEGOBATMAN 0x0094c0a4
-extern u8 g_shadowsEnabled;
-// GLOBAL: LEGOBATMAN 0x0094c0a8
-extern i32 g_unk0094c0a8;
-// GLOBAL: LEGOBATMAN 0x0094c0ac
-extern i32 g_unk0094c0ac;
-// GLOBAL: LEGOBATMAN 0x0094c0b1
-extern u8 g_unk0094c0b1;
-// GLOBAL: LEGOBATMAN 0x0094c0b2
-extern u8 g_unk0094c0b2;
-// GLOBAL: LEGOBATMAN 0x0094c0b3
-extern u8 g_unk0094c0b3;
-// GLOBAL: LEGOBATMAN 0x0094c0b4
-extern u8 g_unk0094c0b4;
-// GLOBAL: LEGOBATMAN 0x0094c0b5
-extern u8 g_unk0094c0b5;
-// GLOBAL: LEGOBATMAN 0x0094c0b6
-extern u8 g_unk0094c0b6;
-// GLOBAL: LEGOBATMAN 0x0094c0b7
-extern u8 g_unk0094c0b7;
-// GLOBAL: LEGOBATMAN 0x0094c0b8
-extern u8 g_unk0094c0b8;
-// GLOBAL: LEGOBATMAN 0x0094c0b9
-extern u8 g_unk0094c0b9;
 // GLOBAL: LEGOBATMAN 0x029dcc12
 extern u8 g_unk029dcc12;
 // GLOBAL: LEGOBATMAN 0x029d1040
@@ -214,7 +180,7 @@ void Unk_HookUser_006e40d0(void *p) { Unk_006e40d0(p); }
 // its register convention.
 static void FUN_006f9820(Unk00737dc0Scene *obj, char skip_post) {
   f32 v = g_unk009a2344;
-  i32 mode = g_unk0094c0a8;
+  i32 mode = g_PCSettings.dynamic_light_quality;
   if (mode == 2) {
     return;
   }
@@ -226,19 +192,19 @@ static void FUN_006f9820(Unk00737dc0Scene *obj, char skip_post) {
     }
   }
   if (mode == 1 && obj->filter3c[6] > 0) {
-    g_d3dCoreGrab.FUN_0052d040();
+    d3dCore.FUN_0052d040();
     g_unk029dcc24 = 3;
     g_nutex_viewport.MinZ = 0.0f;
     g_nutex_viewport.MaxZ = 1.0f;
     g_nutex_viewport.X = 0;
     g_nutex_viewport.Y = 0;
-    g_nutex_viewport.Width = g_d3dCoreGrab.pp.BackBufferWidth;
-    g_nutex_viewport.Height = g_d3dCoreGrab.pp.BackBufferHeight;
+    g_nutex_viewport.Width = d3dCore.pp.BackBufferWidth;
+    g_nutex_viewport.Height = d3dCore.pp.BackBufferHeight;
     NuVpSubmit(&g_nutex_viewport);
     if (!skip_post) {
       PCDeviceSetTexture(0, 0);
       PCDeviceSetTexture(1, 0);
-      g_d3dCoreGrab.FUN_0052b0e0(1);
+      d3dCore.FUN_0052b0e0(1);
     }
   } else {
     u32 flags = 0;
@@ -246,7 +212,7 @@ static void FUN_006f9820(Unk00737dc0Scene *obj, char skip_post) {
       flags = 4;
     }
     PCDeviceClear(0, 0, flags, 0, 0.0f, 0);
-    g_d3dCoreGrab.FUN_0052b0e0(0);
+    d3dCore.FUN_0052b0e0(0);
   }
 }
 
@@ -259,8 +225,8 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   i32 first = -1;
   i32 last = -1;
   i32 last3c = -1;
-  bool capture =
-      NuPostEffectIsInitialised(0x100) && g_unk0094c0b6 && g_unk0094c0b5;
+  bool capture = NuPostEffectIsInitialised(0x100) &&
+                 g_PCSettings.edge_aa_enabled && g_PCSettings.edge_aa_supported;
   f32 time = g_unk00adf688;
   g_unk029de408 += time;
   g_dwa_limit = 0xef00;
@@ -277,20 +243,28 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   i32 i;
   for (i = 0; i < g_unk029df988; i++) {
     Unk00737dc0Scene *s = &g_unk029e3dc0[i];
-    if (!(NuPostEffectIsInitialised(4) && g_unk0094c097 && g_unk0094c096))
+    if (!(NuPostEffectIsInitialised(4) && g_PCSettings.bloom_enabled &&
+          g_PCSettings.bloom_supported))
       s->filter58[0] = 0;
-    if (!(NuPostEffectIsInitialised(8) && g_unk0094c09a && g_unk0094c099))
+    if (!(NuPostEffectIsInitialised(8) && g_PCSettings.dof_enabled &&
+          g_PCSettings.dof_supported))
       s->filterac[0] = 0;
     if (!(NuPostEffectIsInitialised(0x20) &&
-          (g_shadowsEnabled || g_unk0094c0ac == 2)))
+          (g_PCSettings.shadows_enabled ||
+           g_PCSettings.desired_dynamic_light_quality == 2)))
       s->filter3c[0] = 0;
-    if (!(NuPostEffectIsInitialised(0x80) && g_unk0094c0b2 && g_unk0094c0b1))
+    if (!(NuPostEffectIsInitialised(0x80) && g_PCSettings.speed_blur_enabled &&
+          g_PCSettings.speed_blur_supported))
       s->filter18c[0] = 0;
-    if (!(NuPostEffectIsInitialised(0x200) && g_unk0094c0b4 && g_unk0094c0b3))
+    if (!(NuPostEffectIsInitialised(0x200) &&
+          g_PCSettings.process_colour_enabled &&
+          g_PCSettings.process_colour_supported))
       s->filter238 = 0;
-    if (!(NuPostEffectIsInitialised(0x400) && g_unk0094c0b8 && g_unk0094c0b7))
+    if (!(NuPostEffectIsInitialised(0x400) && g_PCSettings.ssao_enabled &&
+          g_PCSettings.ssao_supported))
       s->filter254 = 0;
-    if (!(NuPostEffectIsInitialised(0x40) && g_unk0094c0b9))
+    if (!(NuPostEffectIsInitialised(0x40) &&
+          g_PCSettings.vendor_extensions_supported))
       s->filter178 = 0;
     if (s->filter58[0] || s->filterac[0] || s->filter3c[0] || s->filter18c[0] ||
         s->filter238 || s->filter254 || s->filter178) {
@@ -378,20 +352,20 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     }
     u32 vw, vh;
     if (last != -1 && i == 0) {
-      g_d3dCoreGrab.FUN_0052ddc0(0);
+      d3dCore.FUN_0052ddc0(0);
       g_unk029dcc24 = 1;
-      vw = g_d3dCoreGrab.pp.BackBufferWidth;
-      vh = g_d3dCoreGrab.pp.BackBufferHeight;
+      vw = d3dCore.pp.BackBufferWidth;
+      vh = d3dCore.pp.BackBufferHeight;
     } else if (last != -1 && i <= last) {
-      g_d3dCoreGrab.FUN_0052ddc0(1);
+      d3dCore.FUN_0052ddc0(1);
       g_unk029dcc24 = 2;
-      vw = g_d3dCoreGrab.pp.BackBufferWidth;
-      vh = g_d3dCoreGrab.pp.BackBufferHeight;
+      vw = d3dCore.pp.BackBufferWidth;
+      vh = d3dCore.pp.BackBufferHeight;
     } else {
-      g_d3dCoreGrab.FUN_0052d040();
+      d3dCore.FUN_0052d040();
       g_unk029dcc24 = 3;
-      vw = g_d3dCoreGrab.pp.BackBufferWidth;
-      vh = g_d3dCoreGrab.pp.BackBufferHeight;
+      vw = d3dCore.pp.BackBufferWidth;
+      vh = d3dCore.pp.BackBufferHeight;
     }
 
     g_nutex_viewport.MinZ = 0.0f;
@@ -411,8 +385,8 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     case 1:
     case 2:
     case 3:
-      width = g_d3dCoreGrab.pp.BackBufferWidth;
-      height = g_d3dCoreGrab.pp.BackBufferHeight;
+      width = d3dCore.pp.BackBufferWidth;
+      height = d3dCore.pp.BackBufferHeight;
       break;
     default:
       Unk_006e40d0();
@@ -439,9 +413,9 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
       if (g_unk029dcc24 == 1) {
         u32 colour = Argb006fa950(s->colour[3], s->colour[0], s->colour[1],
                                   s->colour[2]);
-        if (!g_unk0094c0bb)
+        if (!g_PCSettings.use_hires)
           colour = (colour & 0xffffff) | 0x7f000000;
-        g_d3dCoreGrab.FUN_0052df40(colour);
+        d3dCore.FUN_0052df40(colour);
       } else {
         PCDeviceClear(0, 0, flags,
                       Argb006fa950(s->colour[3], s->colour[0], s->colour[1],
@@ -451,11 +425,12 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     }
     if (s->bucket != -1) {
       DrawBucketFlush_007330f0(s->bucket, 0);
-      if (g_unk029dcc24 == 1 && g_unk0094c0bb &&
-          (last3c != -1 || (g_unk0094c097 && g_unk0094c096)))
+      if (g_unk029dcc24 == 1 && g_PCSettings.use_hires &&
+          (last3c != -1 ||
+           (g_PCSettings.bloom_enabled && g_PCSettings.bloom_supported)))
         FUN_006f5590();
     }
-    if (g_unk0094c0a8 < 2 && i == 0)
+    if (g_PCSettings.dynamic_light_quality < 2 && i == 0)
       FUN_006f9820(s, last == 0 && done == 0);
     if (s->clear_depth) {
       u32 flags = 0;
@@ -469,7 +444,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
         break;
       case 1:
       case 2:
-        g_d3dCoreGrab.FUN_0052b0e0(g_unk029dcc24 == 2);
+        d3dCore.FUN_0052b0e0(g_unk029dcc24 == 2);
         break;
       }
       FUN_006ea9b0();
@@ -494,11 +469,11 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
           case 1:
           case 2:
             target->f30 = g_unk00adf68c;
-            g_d3dCoreGrab.FUN_0052d240(target);
+            d3dCore.FUN_0052d240(target);
             break;
           case 3:
             target->f30 = g_unk00adf68c;
-            g_d3dCoreGrab.FUN_0052d320(target);
+            d3dCore.FUN_0052d320(target);
             break;
           case 4:
             Unk_006e40d0();
@@ -516,7 +491,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
     g_unk029dcd08();
   FUN_00530350();
   PcInputEndFrame();
-  g_d3dCoreGrab.FUN_0052e170(0, 0, 0, 0);
+  d3dCore.FUN_0052e170(0, 0, 0, 0);
   NudxFw_D3DEndCriticalSection();
   NudxInput_Clearflags();
   NuTimeBarSlotEnd(-1, 4);

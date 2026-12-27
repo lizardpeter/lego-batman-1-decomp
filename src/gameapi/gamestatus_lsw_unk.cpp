@@ -2632,13 +2632,13 @@ extern i32 g_unk00ad12b8;
 // GLOBAL: LEGOBATMAN 0x0096030c
 extern i32 g_unk0096030c;
 // GLOBAL: LEGOBATMAN 0x0095f740
-extern u32 g_unk0095f740;
+extern i32 GAMEPAD_DUP;
 // GLOBAL: LEGOBATMAN 0x0095f744
-extern u32 g_unk0095f744;
+extern i32 GAMEPAD_DDOWN;
 // GLOBAL: LEGOBATMAN 0x0095f778
 extern i32 g_unk0095f778;
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728;
+extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x00ad1a10
 extern i32 g_unk00ad1a10;
 // GLOBAL: LEGOBATMAN 0x00ad1968
@@ -2715,11 +2715,11 @@ void UpdateStatusScreen(void) {
           }
           if ((GamePad[player].buttons_pressed & ((u32)g_unk0095f778)) != 0) {
             select = 1;
-          } else if ((GamePad[player].left_pressed & g_unk0095f740) != 0 ||
-                     (GamePad[player].buttons_pressed & g_unk0095f740) != 0) {
+          } else if ((GamePad[player].left_pressed & GAMEPAD_DUP) != 0 ||
+                     (GamePad[player].buttons_pressed & GAMEPAD_DUP) != 0) {
             up = 1;
-          } else if ((GamePad[player].left_pressed & g_unk0095f744) != 0 ||
-                     (GamePad[player].buttons_pressed & g_unk0095f744) != 0) {
+          } else if ((GamePad[player].left_pressed & GAMEPAD_DDOWN) != 0 ||
+                     (GamePad[player].buttons_pressed & GAMEPAD_DDOWN) != 0) {
             down = 1;
           }
         }
@@ -2772,7 +2772,7 @@ void UpdateStatusScreen(void) {
         &((StatusArea650df0 *)((u8 *)EDataList))->id != NULL &&
         g_unk00ad19d0 == ((StatusArea650df0 *)((u8 *)EDataList))->id)) {
     u32 button =
-        Text_Language == 0 ? ((u32)g_unk0095f778) : ((u32)g_unk0095f728);
+        Text_Language == 0 ? ((u32)g_unk0095f778) : ((u32)GAMEPAD_JUMP);
     if ((g_unk00ad1958[0] != 0 && (GamePad[0].buttons_pressed & button) != 0) ||
         (g_unk00ad1958[1] != 0 && (GamePad[1].buttons_pressed & button) != 0) ||
         (g_unk00ad1964 & 2) != 0) {

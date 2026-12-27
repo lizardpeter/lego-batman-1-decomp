@@ -42,20 +42,21 @@ i32 edSpline_GetSplinePtr(WORLDINFO_s *p_, i32 i) {
   return *(i32 *)(*(char **)(p + 0x481c) + i * 24);
 }
 
-struct IndexEntryView {
-  char *name;
-  i32 *idx;
-};
 i32 g_unk00967968 = -2;
-i32 g_unk0096796c = -1;
-static IndexEntryView *g_unk00ad1fc8;
+i32 LEGO_SPLINETYPE_INVALID = -1;
+i32 LEGO_SPLINETYPE_PUSHOBSTACLE = LEGO_SPLINETYPE_INVALID;
+i32 LEGO_SPLINETYPE_CLIMBGUIDE = LEGO_SPLINETYPE_INVALID;
+i32 LEGO_SPLINETYPE_FLOCK = LEGO_SPLINETYPE_INVALID;
+i32 LEGO_SPLINETYPE_DETONATORGUIDE = LEGO_SPLINETYPE_INVALID;
+i32 LEGO_SPLINETYPE_BUGWRAPPER = LEGO_SPLINETYPE_INVALID;
+static SPLINETYPE_s *g_unk00ad1fc8;
 i32 g_unk00ad1fcc;
 
 // FUNCTION: LEGOBATMAN 0x0065e6e0
-void edSpline_RegisterSplineTypes(IndexEntryView *entries) {
+void edSpline_RegisterSplineTypes(SPLINETYPE_s *entries) {
   i32 n = 0;
   g_unk00967968 = -2;
-  g_unk0096796c = -1;
+  LEGO_SPLINETYPE_INVALID = -1;
   g_unk00ad1fcc = 0;
   g_unk00ad1fc8 = entries;
   while (entries[n].idx != 0) {
@@ -614,7 +615,7 @@ void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,
   nuvec_s winnerPt;
   nuvec_s pt;
   f32 d;
-  if (obj == 0 || pos == 0 || mode == g_unk0096796c) {
+  if (obj == 0 || pos == 0 || mode == LEGO_SPLINETYPE_INVALID) {
     return 0;
   }
   f32 bestDist = 1000000000.0f;

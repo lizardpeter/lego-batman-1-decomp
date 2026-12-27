@@ -181,7 +181,7 @@ extern "C" void *CurTerr;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730;
+extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00961a60
 i16 g_unk00961a60 = -1;
 // GLOBAL: LEGOBATMAN 0x009618a4
@@ -218,7 +218,7 @@ void FUN_0065bb40(void *vp) {
           nuvec_s forward;
           NuVecRotateY(&forward, &v001, (u16)obj->facing_angle);
           if (delta.x * forward.x + delta.z * forward.z > 0.0 &&
-              (obj->p112c->buttons8 & ((u32)g_unk0095f730)))
+              (obj->p112c->buttons8 & ((u32)GAMEPAD_SPECIAL)))
             found = 1;
           if (found) {
             obj->b9db = (char)g_unk009605a0;

@@ -4095,15 +4095,15 @@ f32 DEFENDTIME = 4.0f;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x0095f724
-extern u32 g_unk0095f724; // start button
+extern i32 GAMEPAD_START; // start button
 // GLOBAL: LEGOBATMAN 0x0095f728
-extern i32 g_unk0095f728; // jump button
+extern i32 GAMEPAD_JUMP; // jump button
 // GLOBAL: LEGOBATMAN 0x0095f72c
-extern i32 g_unk0095f72c; // action button
+extern i32 GAMEPAD_ACTION; // action button
 // GLOBAL: LEGOBATMAN 0x0095f730
-extern i32 g_unk0095f730; // special button
+extern i32 GAMEPAD_SPECIAL; // special button
 // GLOBAL: LEGOBATMAN 0x0095f73c
-extern u32 g_unk0095f73c; // toggle-right pad bit
+extern i32 GAMEPAD_TOGGLERIGHT; // toggle-right pad bit
 // GLOBAL: LEGOBATMAN 0x009c5fa8
 extern f32 party_follow_offsets[8];
 // GLOBAL: LEGOBATMAN 0x009c5fec
@@ -4274,8 +4274,8 @@ void FUN_00449ff0(void) {
       object->ai_visibility_extension = 0.0f;
     }
     if (MiniCutCam != 0 && (object->flags_1fc & 0x100) != 0) {
-      object->pad->buttons_held &= g_unk0095f724;
-      object->pad->buttons_pressed &= g_unk0095f724;
+      object->pad->buttons_held &= GAMEPAD_START;
+      object->pad->buttons_pressed &= GAMEPAD_START;
     }
     if (object->alert_target != NULL) {
       frame_time = object->alert_timer - FRAMETIME;
@@ -4519,7 +4519,7 @@ void FUN_00449ff0(void) {
       }
       if (object->character_context == 0x4b &&
           Unk_0065c4c0((char *)object) != 0) {
-        object->pad->buttons_held |= ((u32)g_unk0095f730);
+        object->pad->buttons_held |= ((u32)GAMEPAD_SPECIAL);
       }
       connection = object->ai_packet.connection;
       traversal =
@@ -4544,7 +4544,7 @@ void FUN_00449ff0(void) {
             (connection->original_traversal_flags[0] &
              LEGO_AIPATHCNX_BLOCKAGE) != 0) {
           if ((object->character_data->model_flags & 0x88) != 0) {
-            object->pad->buttons_pressed |= ((u32)g_unk0095f72c);
+            object->pad->buttons_pressed |= ((u32)GAMEPAD_ACTION);
             object->respawn_timer = 0.0f;
             GameObjectSetCanUse((GameObject_s *)object, NULL, 5, 0, 1.0f);
           } else if (FreePlay != 0) {
@@ -4565,7 +4565,7 @@ void FUN_00449ff0(void) {
         } else if ((object->ai_packet.capabilities &
                     (LEGO_AIPATHCNX_JUMP | g_unk00ab0814)) != 0 &&
                    object->jump_variant_state == 0) {
-          object->pad->buttons_pressed |= ((u32)g_unk0095f728);
+          object->pad->buttons_pressed |= ((u32)GAMEPAD_JUMP);
           object->respawn_timer = 0.0f;
         } else {
           object->ai_packet.flags |= 0x400000;
@@ -4675,7 +4675,7 @@ void FUN_00449ff0(void) {
       defend = 0;
       if (FreePlay != 0 && (object->flags_1f8 & 0x400) == 0 &&
           object->timer_127c > 0.0f && Unk_0065c4c0((char *)object) != 0) {
-        object->pad->buttons_pressed |= g_unk0095f73c;
+        object->pad->buttons_pressed |= GAMEPAD_TOGGLERIGHT;
       }
       object->flags_1fc &= ~0x200;
       if (g_unk00962144 == 0) {
@@ -4716,7 +4716,7 @@ void FUN_00449ff0(void) {
                     : object->ai_packet.opponent_metric < 1.0f ? 0x2000
                                                                : 0xaaa;
             if (dot > NuSinApprox(angle + 0x4000)) {
-              object->pad->buttons_pressed |= ((u32)g_unk0095f72c);
+              object->pad->buttons_pressed |= ((u32)GAMEPAD_ACTION);
               object->script_fire_target = object->ai_packet.opponent->owner;
             }
           }
@@ -4726,7 +4726,7 @@ void FUN_00449ff0(void) {
                 0) {
           defend = 1;
           if ((object->flags_130c & 0x80000) != 0) {
-            object->pad->buttons_pressed |= ((u32)g_unk0095f72c);
+            object->pad->buttons_pressed |= ((u32)GAMEPAD_ACTION);
             object->flags_1410 &= ~2;
           }
         }
@@ -4735,15 +4735,16 @@ void FUN_00449ff0(void) {
           if ((object->flags_130c & 0x80000) == 0 &&
               object->character_context != 7 &&
               object->weapon_draw_state == 0) {
-            object->pad->buttons_pressed |= ((u32)g_unk0095f72c);
+            object->pad->buttons_pressed |= ((u32)GAMEPAD_ACTION);
           }
-        } else if ((object->pad->buttons_pressed & ((u32)g_unk0095f72c)) == 0 &&
+        } else if ((object->pad->buttons_pressed & ((u32)GAMEPAD_ACTION)) ==
+                       0 &&
                    object->id != g_unk00936454 &&
                    object->id != ((i16)g_unk00936440) &&
                    (object->flags_130c & 0x80000) != 0 &&
                    object->character_context != 6 &&
                    object->weapon_draw_state == 0) {
-          object->pad->buttons_pressed |= ((u32)g_unk0095f730);
+          object->pad->buttons_pressed |= ((u32)GAMEPAD_SPECIAL);
         }
       }
     }
@@ -4754,7 +4755,7 @@ void FUN_00449ff0(void) {
         if (object->pad->input_magnitude <= threshold) {
           object->ai_hop_timer += FRAMETIME;
           if (object->ai_hop_timer > 0.1f) {
-            object->pad->buttons_pressed |= ((u32)g_unk0095f728);
+            object->pad->buttons_pressed |= ((u32)GAMEPAD_JUMP);
             object->ai_hop_timer = 0.0f;
           }
         } else {
@@ -4763,7 +4764,7 @@ void FUN_00449ff0(void) {
       } else if (object->pad->input_magnitude > threshold) {
         object->ai_hop_timer += FRAMETIME;
         if (object->ai_hop_timer > 1.0f) {
-          object->pad->buttons_pressed |= ((u32)g_unk0095f728);
+          object->pad->buttons_pressed |= ((u32)GAMEPAD_JUMP);
           object->ai_hop_timer = 0.0f;
         }
       } else {

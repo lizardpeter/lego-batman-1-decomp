@@ -17,6 +17,7 @@
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/carrying_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
+#include "../gameapi/customiser.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
@@ -117,11 +118,9 @@ struct Unk431ac0Ctr {
 };
 
 struct Unk672460View;
-// GLOBAL: LEGOBATMAN 0x00acad30
-extern Unk672460View g_obj00acad30;
 
 // FUNCTION: LEGOBATMAN 0x00431a70
-u8 *Unk_00431a70(void) { return ((u8 *)&g_obj00acad30); }
+u8 *Unk_00431a70(void) { return ((u8 *)&g_customiserInternal); }
 
 extern "C" void *memset(void *dst, int c, unsigned int n);
 struct ADAPTIVEDIFFICULTY {
