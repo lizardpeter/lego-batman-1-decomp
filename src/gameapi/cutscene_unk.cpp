@@ -43,7 +43,6 @@
 #include "cheats_unk_api.h"
 #include "cutscene/gcutscn_api.h"
 #include "cutscene/unk_006c8f30_api.h"
-#include "cutscene/unk_006d06f0_api.h"
 #include "doors_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "hubareainfo_unk_api.h"

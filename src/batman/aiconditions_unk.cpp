@@ -5051,61 +5051,6 @@ GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name) {
   return 0;
 }
 
-// FUNCTION: LEGOBATMAN 0x0044c960
-static i32 PartyMemberInWay(GameObject_s *object, GameObject_s *opponent) {
-  nuvec_s difference;
-  nuvec_s direction;
-  f32 target_distance;
-  f32 length;
-  f32 inverse;
-  f32 radius;
-  f32 radius_squared;
-  i32 index;
-  GameObject_s *member;
-  if ((object->flags1f8 & 5) != 0) {
-    return 0;
-  }
-  target_distance = NuVecDistSqr(&opponent->v80, &object->v80, &difference);
-  length = NuFsqrt(target_distance);
-  inverse = NuFdiv(1.0f, length);
-  NuVecScale(&direction, &difference, inverse);
-  for (index = 0; index < 8; index++) {
-    member = Player[index];
-    if (member == NULL || (member->flags1fc & 1) == 0 ||
-        (member->flags1fc & 0x1000) == 0 || member == object ||
-        member == opponent) {
-      continue;
-    }
-    if (NuVecDistSqr(&object->v80, &member->v80, &difference) <
-        target_distance) {
-      member = Player[index];
-      radius = (f32)(member->radius + 0.125);
-      radius_squared = radius * radius;
-      if (LineIntersectSphere(&object->v80, &direction, &member->v80,
-                              radius_squared, NULL) != 0) {
-        return 1;
-      }
-    }
-  }
-  return 0;
-}
-// Keeps PartyMemberInWay alive and static until its callers (0x00459330,
-// 0x00459fb0) are in this file.
-i32 Unk_InlineUser_0044c960(GameObject_s *a, GameObject_s *b, GameObject_s *c) {
-  return PartyMemberInWay(a, b) + PartyMemberInWay(a, c);
-}
-
-struct Unk44cf80A {
-  char pad0[0x10];
-  char f10;
-  char pad11[3];
-  u8 *f14;
-};
-struct Unk44cf80B {
-  char pad0[0x234];
-  char *f234;
-};
-
 i32 NuCameraClipTestSphere(nuvec_s *pos, f32 radius, numtx_s *mtx);
 
 struct AILOCATOR {
@@ -5177,92 +5122,6 @@ AILOCATOR *LocalGetRandomLocator(AILOCATOR **locators, i32 count,
     locators[selected] = NULL;
   }
   return result;
-}
-
-// FUNCTION: LEGOBATMAN 0x0044cd40
-static AILOCATOR *LocalGetNearestLocator(AILOCATOR **locators, i32 count,
-                                         f32 clip_radius, nuvec_s *position,
-                                         f32 max_distance, i32 outside_camera,
-                                         f32 max_delta_y, f32 min_delta_y) {
-  f32 nearest_distance;
-  i32 candidates[64];
-  i32 candidate_count;
-  i32 i;
-  i32 nearest;
-  AILOCATOR *result;
-  nuvec_s delta;
-  f32 distance;
-  nearest = -1;
-  candidate_count = 0;
-  result = NULL;
-  if (max_distance == 1000000000.0f) {
-    nearest_distance = 1000000000.0f;
-  } else {
-    nearest_distance = max_distance * max_distance;
-  }
-  if (count > 64) {
-    count = 64;
-  }
-  for (i = 0; i < count; ++i) {
-    if (locators[i] != NULL) {
-      if (outside_camera != 0) {
-        if (NuCameraClipTestSphere(&locators[i]->position, 0.0f,
-                                   &numtx_identity) == 0) {
-          candidates[candidate_count++] = i;
-        }
-      } else if (clip_radius > 0.0f) {
-        if (NuCameraClipTestSphere(&locators[i]->position, clip_radius,
-                                   &numtx_identity) != 0) {
-          candidates[candidate_count++] = i;
-        }
-      } else {
-        candidates[candidate_count++] = i;
-      }
-    }
-  }
-  if (candidate_count != 0) {
-    for (i = 0; i < candidate_count; ++i) {
-      distance =
-          NuVecDistSqr(position, &locators[candidates[i]]->position, &delta);
-      if ((min_delta_y == 1000000000.0f || !(delta.y < min_delta_y)) &&
-          (max_delta_y == 1000000000.0f || !(delta.y > max_delta_y)) &&
-          distance < nearest_distance) {
-        nearest_distance = distance;
-        nearest = i;
-      }
-    }
-    if (nearest != -1) {
-      result = locators[candidates[nearest]];
-      locators[candidates[nearest]] = NULL;
-    }
-  }
-  return result;
-}
-// Keeps LocalGetNearestLocator alive and static until its caller (0x00475e40)
-// is in this file.
-AILOCATOR *Unk_InlineUser_0044cd40(AILOCATOR **l, i32 n, f32 r, nuvec_s *p,
-                                   f32 d, i32 o, f32 hi, f32 lo) {
-  AILOCATOR *a = LocalGetNearestLocator(l, n, r, p, d, o, hi, lo);
-  if (a == NULL) {
-    a = LocalGetNearestLocator(l, n, r, p, d, o, hi, lo);
-  }
-  return a;
-}
-
-// FUNCTION: LEGOBATMAN 0x0044cf80
-static __declspec(noinline) char *__fastcall Unk44cf80(Unk44cf80A *a,
-                                                       Unk44cf80B *b) {
-  char *result = 0;
-  if (a && a->f10) {
-    u32 i = *a->f14;
-    result = b->f234 + i * 0x44;
-  }
-  return result;
-}
-
-// Keeps Unk44cf80 alive and static until its caller (0x476cfe) is in this file.
-char *Unk_InlineUser_0044cf80(Unk44cf80A *a, Unk44cf80B *b) {
-  return Unk44cf80(a, b);
 }
 
 // FUNCTION: LEGOBATMAN 0x0044da30
@@ -8965,8 +8824,6 @@ f32 Condition_GotGun(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-i32 AIPathCnxTypeFromName(char *name);
-
 // FUNCTION: LEGOBATMAN 0x004530b0
 i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **params, i32 param_count,
@@ -9150,14 +9007,6 @@ i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   return 1;
-}
-
-// FUNCTION: LEGOBATMAN 0x00475e20
-void *Condition_GotCnxCapabilityInit(AISYS_s *sys, char *name,
-                                     AISCRIPT_s *script) {
-  if (name != NULL)
-    return (void *)AIPathCnxTypeFromName(name);
-  return NULL;
 }
 
 // Keeps the header-static copies above alive until their real callers are

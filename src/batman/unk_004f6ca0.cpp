@@ -21,7 +21,6 @@
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cutscene/gcutscn_api.h"
-#include "../gameapi/cutscene/unk_006d06f0_api.h"
 #include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/menu_unk_api.h"

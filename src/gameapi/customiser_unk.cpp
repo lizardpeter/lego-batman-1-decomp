@@ -1337,7 +1337,7 @@ Unk006117b0Piece *FUN_006117b0(char *name, i32 *category, i32 *index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00611850
-static void FUN_00611850(i32 a, i32 b) {
+void FUN_00611850(i32 a, i32 b) {
   for (i32 i = 0; i < 2; i++) {
     if (a == -1 || i == a) {
       if (g_customiserInternal.data != NULL) {

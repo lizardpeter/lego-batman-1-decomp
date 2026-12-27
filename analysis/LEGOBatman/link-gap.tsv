@@ -7,7 +7,6 @@ symbol	kind
 ??1NuMusic@@QAE@XZ	function
 ??1StrTmpView@@QAE@XZ	function
 ??1UnkNuSoundObj@@QAE@XZ	function
-?AIPathCnxTypeFromName@@YAHPAD@Z	function
 ?AIProcessor_OutputName@@3PADA	data
 ?AiLevelPathName@@3HA	data
 ?AnimationDiagnosticNoOp@@YAXZZ	function
@@ -47,13 +46,9 @@ symbol	kind
 ?ConfigChar_Keywords@@3PADA	data
 ?CpuHasSse@@3IA	data
 ?CurveGroupMasks@@3PAEA	data
-?CutCharacterFixPtrs@@YAXPAUCutSceneFixView@@HHH@Z	function
-?CutLocatorFixPtrs@@YAXPAUCutSceneFixView@@HHH@Z	function
-?CutRigidFixPtrs@@YAXPAUCutSceneFixView@@HHH@Z	function
 ?CutSceneCameraCTRL@@3EA	data
 ?CutSceneSys@@3PAUDcoCutScene@@A	data
 ?CutScene_ConfigKeywords@@3PADA	data
-?CutTriggerFixPtrs@@YAXPAUCutSceneFixView@@H@Z	function
 ?DAT_00853230@@3PADA	data
 ?DAT_00853264@@3PADA	data
 ?DAT_0086841c@@3PADA	data
@@ -79,7 +74,6 @@ symbol	kind
 ?EDataList@@3PAUEDATA_s@@A	data
 ?FUN_0040268a@@YAHXZ	function
 ?FUN_0041d1e0@@YAMH@Z	function
-?FUN_004c0900@@YAXMHH@Z	function
 ?FUN_0053249a@@YAHXZ	function
 ?FUN_0053251a@@YAXHPAD@Z	function
 ?FUN_00532526@@YAHHPAI@Z	function
@@ -89,7 +83,7 @@ symbol	kind
 ?FUN_00532682@@YAHPAXH@Z	function
 ?FUN_00532688@@YAHPAXPAI@Z	function
 ?FUN_005328b6@@YAXXZ	function
-?FUN_00611850@@YAXHH@Z	function
+?FUN_006ef5e0@@YAXPAUNUGSCN_s@@PAUNUGSCNROOM_s@@PAUNUPORTAL_FRUSTUM@@@Z	declared
 ?FUN_0076a052@@YAXXZ	function
 ?FadeCamX@@3MA	data
 ?FadeSys@@3UPauseFadeView@@A	data
@@ -99,8 +93,6 @@ symbol	kind
 ?GAMERAND@@3UNURAND_s@@A	data
 ?GCDataList@@3PADA	data
 ?GCDataList@@3PAUGAMECHARACTERDATA_s@@A	data
-?GCutsceneFireItemCallback2@@YAXPAUGCutscene@@MPAX@Z	function
-?GCutsceneFireItemCallback@@YAXPAXMH@Z	function
 ?GameAudio_Default@@3UGAMEAUDIO@@A	data
 ?GameCam@@3PAUGAMECAMERA_s@@A	data
 ?GameMenu@@3PADA	data
@@ -179,7 +171,6 @@ symbol	kind
 ?PCShadowPackets@@3PAUPC_HG_SHADOW_PACKET@@A	data
 ?PCShadowState@@3TPC_HG_SHADOW_STATE@@A	data
 ?PartNullInstanceName@@3PADA	data
-?PartyMemberInWay@@YAHPAUGameObject_s@@0@Z	function
 ?PcControlRows@@3PAPAUPC_CONTROL_ITEM@@A	data
 ?PcControlScreen@@3UPC_CONTROL_SCREEN@@A	data
 ?PcControlTextIds@@3PAPAFA	data
@@ -255,7 +246,6 @@ symbol	kind
 ?ai_builtin_conditions@@3PAUAICONDITIONENTRY_s@@A	data
 ?ai_fighting@@3HA	data
 ?aicreature_sets_alive@@3PAEA	data
-?allocateFrustrum@@YAPAUNUPORTAL_FRUSTUM@@H@Z	function
 ?ang@@3PAGA	data
 ?apicharsys@@3PAUAPICHARSYS_s@@A	data
 ?apicharsys@@3PAUFlockCharSys@@A	data
@@ -263,7 +253,6 @@ symbol	kind
 ?audioCom@@3PADA	data
 ?blurSM1Program@@3PAUnushaderprogram_s@@A	data
 ?blurSM1Program@NuPostFilter@@2PAUnushaderprogram_s@@A	data
-?buildFrustrum@@YAPAUNUPORTAL_FRUSTUM@@PAUnuvec_s@@0F@Z	function
 ?cfgtab_Condition@@3PAEA	data
 ?cfgtab_Gizmo@@3PAEA	data
 ?cfgtab_collapse@@3PAEA	data
@@ -271,7 +260,6 @@ symbol	kind
 ?cfgtab_git@@3PAEA	data
 ?cfgtab_gitcount@@3PAEA	data
 ?charconfig@@3UCHARCONFIG_s@@A	data
-?computePortalExtents@@YAXPAUNUPORTAL_s@@PAUnuvec_s@@1@Z	function
 ?cubeEdgeIndices@@3PAGA	data
 ?cubeEdgeIndices@@3PAY01GA	data
 ?currentScene@@3Unurndrlibscene_s@@A	data
@@ -1285,7 +1273,6 @@ symbol	kind
 ?theRegistry@@3UEdRegistry@@A	data
 ?top_jmp_tab@@3PAEA	data
 ?track_jmp_tab@@3PAEA	data
-?transposeClipPlanes@@YAXPAUNUPORTAL_FRUSTUM@@@Z	function
 ?v000@@3PAIA	data
 ?v000@@3Unuvec_s@@A	data
 ?vmtx@@3Unumtx_s@@A	data

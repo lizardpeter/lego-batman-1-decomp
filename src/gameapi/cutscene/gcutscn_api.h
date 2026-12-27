@@ -45,3 +45,9 @@ void FUN_006d0ba0(instnugcutscene_s *owner, cut_load_locator_system_s *system,
                   cut_load_locator_instance_s *instance,
                   cut_load_locator_s *locator, f32 frame, numtx_s *parent,
                   i32 paused);
+
+struct CutDtorInst_s;
+struct CutEndInst_s;
+
+void FUN_006d1200(CutEndInst_s *inst);
+extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst);

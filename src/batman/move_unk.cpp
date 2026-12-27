@@ -6945,8 +6945,6 @@ struct nuvec_s;
 i32 GameAudio_GetSfxId(i32 sfx);
 void FUN_005a0300(i32 sfx_id, char *obj, nuvec_s *position, i32 unused);
 
-void FUN_004c0900(f32 a, i32 b, i32 c);
-
 struct Unk4c5300Fx {
   i32 kind;
   u8 b4;
@@ -7089,7 +7087,7 @@ i32 FUN_004c56e0(char *obj) {
   if (*(i32 *)(q + 0xb8) == 0 && *(i32 *)(q + 0xd4) == 0) {
     return 0;
   }
-  FUN_004c0900(1.0f, 1, 0);
+  FUN_004c0900((JObj *)obj, 1.0f, 1, 0);
   JF(f32, 0x11e8) = 0.0f;
   JF(u8, 0x9db) = 5;
   JF(u8, 0x9d8) = 0;
