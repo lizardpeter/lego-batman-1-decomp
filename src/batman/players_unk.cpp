@@ -2320,11 +2320,11 @@ f32 g_unk0093af74 = 1.0f;
 struct JObj;
 // GLOBAL: LEGOBATMAN 0x009cf40c
 extern JObj *g_unk009cf40c;
-// GLOBAL: LEGOBATMAN 0x00936e68
+typedef i8 DifficultyRow[4];
 // GLOBAL: LEGOBATMAN 0x00936e54
-i8 g_unk00936e54[5][4] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 0}, {1, 1, 1, 1}};
+DifficultyRow g_unk00936e54[5] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 0}, {1, 1, 1, 1}};
 // GLOBAL: LEGOBATMAN 0x00936e68
-i8 (*g_unk00936e68)[4] = g_unk00936e54;
+DifficultyRow *g_unk00936e68 = g_unk00936e54;
 struct CHEAT_s;
 struct CHEAT_s;
 u64 Cheats_CheckFlags(u64 flags);

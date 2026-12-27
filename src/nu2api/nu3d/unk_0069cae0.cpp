@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "../numath/nuvec_unk_api.h"
+#include "shader_lexical.h"
 #include "unk_00694a00_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0069cae0
@@ -104,7 +105,6 @@ struct CharClassBits {
   u8 b1 : 1;
   u8 rest : 6;
 };
-CharClassBits g_charClassTable[256];
 
 struct ShaderLexicalReader {
   bool Next(StringBuffer *input, i32 *cursor, ShaderLexicalSlice *slice);
@@ -112,14 +112,16 @@ struct ShaderLexicalReader {
   i32 IsTokenChar(u8 c);
 };
 
+char ShaderLexicalClasses[256];
+
 // FUNCTION: LEGOBATMAN 0x0069cd50
 i32 ShaderLexicalReader::IsWordChar(u8 c) {
-  return ((u8 *)g_charClassTable)[c] & 1;
+  return ShaderLexicalClasses[c] & 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x0069cd70
 i32 ShaderLexicalReader::IsTokenChar(u8 c) {
-  return (((u8 *)g_charClassTable)[c] & 3) != 0;
+  return (ShaderLexicalClasses[c] & 3) != 0;
 }
 
 struct Unk_0069cd90_s {
@@ -208,7 +210,6 @@ i32 ShaderLexicalSlice::AsInteger(i32 skipped_prefix) {
 
 #define SHADER_CHAR_IDENTIFIER 0x1 /* letters and '_' */
 
-static char ShaderLexicalClasses[256] = {0};
 
 static inline bool IsDigitChar(char c) {
   return (ShaderLexicalClasses[(u8)c] & SHADER_CHAR_DIGIT) != 0;

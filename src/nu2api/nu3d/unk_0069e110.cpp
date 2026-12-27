@@ -14,6 +14,7 @@
 #include <xmemory>
 
 #include "../nucore/nupad_gen_api.h"
+#include "shader_lexical.h"
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
@@ -977,7 +978,6 @@ struct CharClassBits {
   u8 b1 : 1;
   u8 rest : 6;
 };
-extern CharClassBits g_charClassTable[];
 
 struct OpNode { // size 0xc
   OpNode *left;
@@ -1000,7 +1000,7 @@ struct OpNode { // size 0xc
 };
 
 inline i32 ShaderLexicalReader::IsSpecialToken(const char *token) {
-  return (g_charClassTable[(u8)token[0]].rest & 1) != 0 ||
+  return (((CharClassBits *)ShaderLexicalClasses)[(u8)token[0]].rest & 1) != 0 ||
          strcmp(token, "defined") == 0;
 }
 

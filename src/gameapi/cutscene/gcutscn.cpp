@@ -84,6 +84,7 @@ GCutsceneCallback g_cutsceneCallback_ad75a0;
 GCutsceneCallback g_cutsceneCallback_ad75a4;
 // GLOBAL: LEGOBATMAN 0x00ad75a8
 GCutsceneCallback g_cutsceneCallback_ad75a8;
+// GLOBAL: LEGOBATMAN 0x00ad75ac
 void (*NuCutSceneCharacterDestroyData)(void *character, void *state);
 // GLOBAL: LEGOBATMAN 0x00ad75b4
 struct CutRigid_s;
@@ -920,6 +921,7 @@ struct LkInstance {
   char pad0[0x58];
   LkScene *scene;
 };
+// GLOBAL: LEGOBATMAN 0x00ad7588
 LkHier *(*NuCutSceneGetHGObj)(LkInstance *, i32);
 int FindUnk006ca380Item(Unk006ca380 *o, int type);
 int FindUnk006ca3c0Entry(Unk006ca3c0 *o, int id);
@@ -1398,7 +1400,9 @@ void CutSceneLocatorSysReset(INSTNUGCUTSCENE *instance) {
 }
 
 i32 CutSceneLookupAllDebrisPages;
+// GLOBAL: LEGOBATMAN 0x00ad7520
 i32 (*LookupLocatorVfxFn)(char *);
+// GLOBAL: LEGOBATMAN 0x00ad75b8
 u16 (*NuCutSceneRequestSFX)(char *);
 i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
@@ -1442,6 +1446,7 @@ void CutSceneLocatorFixUp(CUT_SCENE_LOAD *scene, i32 page) {
   }
 }
 
+// GLOBAL: LEGOBATMAN 0x00ad750c
 void (*ReleaseLocatorVfxFn)(i32);
 void DebFreeInstantly(i32 *p);
 // FUNCTION: LEGOBATMAN 0x006ca890
@@ -1689,7 +1694,9 @@ static void CutSceneLocatorDebrisUpdate(CUT_LOAD_LOCATOR *locator,
   instance->frame = 0.0f;
 }
 
+// GLOBAL: LEGOBATMAN 0x00ad74fc
 void (*UpdateLocatorVfxFn)(i32, NUMTX *);
+// GLOBAL: LEGOBATMAN 0x00ad7504
 i32 (*TriggerLocatorVfxFn)(i32, NUMTX *);
 extern void (*ReleaseLocatorVfxFn)(i32);
 
@@ -2267,6 +2274,7 @@ struct InstCutView {
   char pad3[0xa4 - 0xa0];
   CutCharInstSys *character_instance;
 };
+// GLOBAL: LEGOBATMAN 0x00ad7594
 void (*NuCutSceneCharacterRelease)(void *, void *);
 
 struct EndCharSource {
@@ -2650,17 +2658,13 @@ extern "C" void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame,
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad7588
-i32 g_unk00ad7588;
 
 // FUNCTION: LEGOBATMAN 0x006cc600
-void Unk_006cc600(i32 value) { g_unk00ad7588 = value; }
+void Unk_006cc600(i32 value) { NuCutSceneGetHGObj = (LkHier *(*)(LkInstance *, i32))value; }
 
-// GLOBAL: LEGOBATMAN 0x00ad758c
-i32 g_unk00ad758c;
 
 // FUNCTION: LEGOBATMAN 0x006cc610
-void Unk_006cc610(i32 value) { g_unk00ad758c = value; }
+void Unk_006cc610(i32 value) { g_cutsceneCallback_ad758c = (GCutsceneItemCallback)value; }
 
 // FUNCTION: LEGOBATMAN 0x006cc620
 void GCutsceneSetCallback_ad7590(GCutsceneItemCallback fn) {
@@ -2672,11 +2676,9 @@ void GCutsceneSetCallback_ad7598(GCutsceneCallback fn) {
   g_cutsceneCallback_ad7598 = fn;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad7594
-i32 g_unk00ad7594;
 
 // FUNCTION: LEGOBATMAN 0x006cc640
-void Unk_006cc640(i32 value) { g_unk00ad7594 = value; }
+void Unk_006cc640(i32 value) { NuCutSceneCharacterRelease = (void (*)(void *, void *))value; }
 
 // FUNCTION: LEGOBATMAN 0x006cc650
 void GCutsceneSetCallback_ad759c(GCutsceneCallback fn) {
@@ -2698,11 +2700,9 @@ void GCutsceneSetCallback_ad75a8(GCutsceneCallback fn) {
   g_cutsceneCallback_ad75a8 = fn;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad75ac
-i32 g_unk00ad75ac;
 
 // FUNCTION: LEGOBATMAN 0x006cc690
-void Unk_006cc690(i32 value) { g_unk00ad75ac = value; }
+void Unk_006cc690(i32 value) { NuCutSceneCharacterDestroyData = (void (*)(void *, void *))value; }
 
 struct CutRigid_s;
 struct numtx_s;
@@ -2712,11 +2712,9 @@ void (*g_unk00ad75b0)(CutRigid_s *rigid, numtx_s *matrix);
 // FUNCTION: LEGOBATMAN 0x006cc6a0
 void Unk_006cc6a0(i32 value) { (*(i32 *)&g_unk00ad75b0) = value; }
 
-// GLOBAL: LEGOBATMAN 0x00ad75b8
-i32 g_unk00ad75b8;
 
 // FUNCTION: LEGOBATMAN 0x006cc6b0
-void Unk_006cc6b0(i32 value) { g_unk00ad75b8 = value; }
+void Unk_006cc6b0(i32 value) { NuCutSceneRequestSFX = (u16 (*)(char *))value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad75bc
 void (*NuCutSceneSFXUpdate)(CUT_LOAD_LOCATOR_SYSTEM *system,
@@ -4380,10 +4378,10 @@ static void FUN_006cedc0(char *name, VARIPTR *buffer, INSTNUGCUTSCENE *instance,
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad74d0
-INSTNUGCUTSCENE *g_listA_ad74d0;
+static INSTNUGCUTSCENE *g_listA_ad74d0;
 struct instnugcutscene_s;
 // GLOBAL: LEGOBATMAN 0x00ad7534
-instnugcutscene_s *active_cutscene_instances;
+static instnugcutscene_s *active_cutscene_instances;
 // GLOBAL: LEGOBATMAN 0x00ad75f0
 Unk_00ad75f0_s g_unk00ad75f0;
 
@@ -6790,3 +6788,130 @@ void NuGCutSceneSysRender(i32 paused) {
 const char *FUN_006d24a0(const char *text, i32 character) {
   return strrchr(text, character);
 }
+
+// FUNCTION: LEGOBATMAN 0x006c9040
+void Unk_006c9040(void) { g_listA_ad74d0 = 0; }
+
+
+// FUNCTION: LEGOBATMAN 0x006c9050
+void Unk_006c9050(i32 v) {
+  g_listA_ad74d0 = 0;
+  active_cutscene_instances = 0;
+  CutSceneLocatorFunctions = (CUT_LOCATOR_FUNCTION_ENTRY *)v;
+  NuMtxSetIdentity(&(*(numtx_s *)&g_unk00ad75f0));
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006c9090
+void Unk_006c9090(i32 a, i32 b, i32 c, i32 d) {
+  LookupLocatorVfxFn = (i32 (*)(char *))a;
+  TriggerLocatorVfxFn = (i32 (*)(i32, NUMTX *))b;
+  ReleaseLocatorVfxFn = (void (*)(i32))c;
+  UpdateLocatorVfxFn = (void (*)(i32, NUMTX *))d;
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006c91b0
+void ListMoveAllToFront(void) {
+  while (g_listA_ad74d0 != NULL) {
+    INSTNUGCUTSCENE *set = g_listA_ad74d0;
+    g_listA_ad74d0 = set->next;
+    set->next = active_cutscene_instances;
+    if (active_cutscene_instances != NULL) {
+      active_cutscene_instances->previous = set;
+    }
+    set->previous = NULL;
+    active_cutscene_instances = set;
+  }
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006c91f0
+void Unk_006c91f0(void) { active_cutscene_instances = 0; }
+
+
+struct FlagNodeView {
+  FlagNodeView *next;
+  char pad0[0x84];
+  u32 flags;
+};
+struct ActInst {
+  ActInst *next;
+  int pad4;
+  char name[1];
+};
+struct CsUserView {
+  u32 pad0;
+  i32 f4;
+  i32 f8;
+};
+struct Unk006c9570Table {
+  u8 pad0[4];
+  u16 count; // 0x4
+};
+struct Unk006c9570Scene {
+  u8 pad0[0x14];
+  Unk006c9570Table *table; // 0x14
+};
+struct Unk006c9570Entry {
+  u8 pad0[0x10];
+};
+struct Unk006c9570Node {
+  Unk006c9570Node *next;
+  u8 pad4[0x58 - 0x4];
+  Unk006c9570Scene *scene; // 0x58
+  u8 pad5c[0xa0 - 0x5c];
+  Unk006c9570Entry **entries; // 0xa0
+};
+
+void Unk_006c8d40(...);
+// FUNCTION: LEGOBATMAN 0x006c90d0
+i32 AnyNodeFlagged(void) {
+  for (FlagNodeView *n =
+           ((FlagNodeView *)((ActInst *)active_cutscene_instances));
+       n != 0; n = n->next) {
+    u32 f = n->flags;
+    if ((f & 2) && !(f & 4) && !(f & 0x1000) && (f & 0x400)) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006c9500
+ActInst *instNuGCutSceneFindActive(char *name) {
+  ActInst *instance;
+  for (instance = ((ActInst *)active_cutscene_instances); instance != NULL;
+       instance = instance->next) {
+    if (NuStrICmp(name, instance->name) == 0) {
+      return instance;
+    }
+  }
+  Unk_006c8d40(name);
+  return NULL;
+}
+
+
+// FUNCTION: LEGOBATMAN 0x006c9540
+i32 Unk_006c9540(CsUserView *a, CsUserView *b) {
+  return a != NULL && b != NULL && a->f8 == b->f8 && a->f4 == b->f4;
+}
+
+// FUNCTION: LEGOBATMAN 0x006c9570
+Unk006c9570Node *FUN_006c9570(CsUserView *key) {
+  for (Unk006c9570Node *node =
+           ((Unk006c9570Node *)((ActInst *)active_cutscene_instances));
+       node != NULL; node = node->next) {
+    if (node->scene != NULL && node->scene->table != NULL) {
+      for (i32 i = 0; i < node->scene->table->count; i++) {
+        CsUserView *entry = (CsUserView *)&(*node->entries)[i];
+        if (Unk_006c9540(entry, key)) {
+          return node;
+        }
+      }
+    }
+  }
+  return NULL;
+}
+

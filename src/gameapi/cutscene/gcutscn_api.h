@@ -51,3 +51,7 @@ struct CutEndInst_s;
 
 void FUN_006d1200(CutEndInst_s *inst);
 extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst);
+struct ActInst;
+void ListMoveAllToFront(void);
+ActInst *instNuGCutSceneFindActive(char *name);
+void Unk_006c9050(i32 v);

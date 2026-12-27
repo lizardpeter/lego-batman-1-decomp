@@ -7,6 +7,7 @@
 #include "nu3d_types.h"
 #include "opnode.h"
 #include "shader_alloc_unk.h"
+#include "shader_lexical.h"
 #include <new>
 #include <stddef.h>
 #include <string.h>
@@ -102,7 +103,6 @@ struct ShaderLexicalTokenPredicate {
   i32 IsSpecialToken(const char *);
 };
 
-static u8 ShaderLexicalClasses[256] = {0};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shader_lexical.cpp

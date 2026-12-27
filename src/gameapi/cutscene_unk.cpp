@@ -1964,7 +1964,6 @@ typedef void (*GCutsceneItemCallback)(int index, GCutscene *cs, float t,
                                       void *user);
 
 i32 g_unk00963b88 = (i32) "blaster";
-void Unk_006c9050(i32 v);
 void CutScene_Cb_0061bb10(int index, GCutscene *cs, float t, i32 paused);
 void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load,
                             CutEvalCharacterInstance *instance,

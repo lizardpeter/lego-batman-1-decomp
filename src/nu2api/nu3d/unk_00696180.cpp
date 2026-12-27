@@ -10,6 +10,7 @@
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 #include "nutex.h"
+#include "shader_lexical.h"
 #include "shader_uniforms.h"
 #include "shaderbuilder.h"
 
@@ -1112,10 +1113,9 @@ struct CharClassBits {
   u8 b1 : 1;
   u8 rest : 6;
 };
-extern CharClassBits g_charClassTable[];
 
 static inline bool IsDigitChar(char c) {
-  return (((char *)g_charClassTable)[(u8)c] & 2) != 0;
+  return (ShaderLexicalClasses[(u8)c] & 2) != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00697ae0
