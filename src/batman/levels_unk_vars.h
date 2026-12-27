@@ -5,6 +5,7 @@
 
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/numath/nuvec.h"
 
 typedef struct Unk_009cec0c_s { // size 0x10
   u8 pad_0[0x10];
@@ -34,10 +35,13 @@ extern Unk_009ca180_s g_unk009ca180;
 
 struct GIZMOBLOWUP_s;
 struct Unk5081e0Blowup;
-typedef struct Unk_009ca23c_s { // size 0x20
+// The original has eight pointers here, but the loop in levels_unk.cpp reads nine:
+// the last is g_unk009ca25c, a float (records/bugs.tsv). With the ninth here, what
+// it reads doesn't depend on the linker.
+typedef struct Unk_009ca23c_s { // size 0x24
   union {
     i32 f_0[8];              // 0x0
-    GIZMOBLOWUP_s *f_0_2[8]; // 0x0
+    GIZMOBLOWUP_s *f_0_2[9]; // 0x0
     struct {
       GIZMOBLOWUP_s *f_0_3; // 0x0
       u8 pad1_4[0x8];
@@ -130,3 +134,58 @@ extern Unk_009cec88_s g_unk009cec88;
 // neighbouring bytes of an array of known size at once.
 // GLOBAL: LEGOBATMAN 0x00aca818
 extern u8 HubMissionActive[];
+
+struct AIAREA_s;
+struct GIZOBSTACLE_s;
+struct GIZTURRET_s;
+struct TORPEDOPACKET_s;
+// A turret that searches with its light. Names of the type and of f_24 are
+// made up.
+struct SEARCHLIGHT { // size 0x28
+  GIZTURRET_s *turret;     // 0x00
+  GIZOBSTACLE_s *f_4;      // 0x04
+  GIZAIMESSAGE_s *message; // 0x08
+  nuhspecial_s f_c;        // 0x0c
+  AIAREA_s *area;          // 0x18
+  TORPEDOPACKET_s *packet; // 0x1c
+  u8 *target;              // 0x20
+  u8 *f_24;                // 0x24
+};
+
+// GLOBAL: LEGOBATMAN 0x009ceb88
+extern SEARCHLIGHT g_unk009ceb88;
+
+// GLOBAL: LEGOBATMAN 0x009cebb0
+extern SEARCHLIGHT g_unk009cebb0;
+
+// GLOBAL: LEGOBATMAN 0x009cebd8
+extern SEARCHLIGHT g_unk009cebd8;
+
+// Zeroed as a whole by a level of the engine's earlier game (saga's trenchrun);
+// here the rooftops use it: the copter, the safe it lifts, and its bomb.
+struct TRENCHRUN_s {       // size 0x20
+  GameObject_s *objects[3]; // 0x00
+  GameObject_s *copter;     // 0x0c
+  GIZMOBLOWUP_s *safe;      // 0x10
+  nuhspecial_s bomb;        // 0x14
+};
+// GLOBAL: LEGOBATMAN 0x009ceacc
+extern TRENCHRUN_s trenchrun;
+
+// The zoo level's state. Names made up.
+struct Unk00508e60State {   // size 0x4c
+  nuvec_s position;         // 0x00
+  GameObject_s *object;     // 0x0c
+  AILOCATORSET_s *locators; // 0x10
+  GIZMOBLOWUP_s *blowup;    // 0x14
+  nuhspecial_s f_18;        // 0x18
+  nuhspecial_s f_24;        // 0x24
+  GIZAIMESSAGE_s *f_30;     // 0x30
+  GIZAIMESSAGE_s *f_34;     // 0x34
+  f32 timer;                // 0x38
+  u16 used_count;           // 0x3c
+  u8 candidates[10];        // 0x3e
+  u8 used[4];               // 0x48
+};
+// GLOBAL: LEGOBATMAN 0x009cea80
+extern Unk00508e60State g_unk009cea80;
