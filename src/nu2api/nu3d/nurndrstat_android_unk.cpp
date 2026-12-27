@@ -751,11 +751,10 @@ struct RndrTexState006ec890 {
   f32 c;
   f32 d;
 };
+// GLOBAL: LEGOBATMAN 0x02996110
 RndrTexState006ec890 *g_rndr_tex_state_cur;
 RndrTexState006ec890 *g_rndr_tex_state_last;
 
-// GLOBAL: LEGOBATMAN 0x02996110
-extern i32 g_unk02996110;
 
 struct Unk6e5cf0 {
   i32 enabled;
@@ -802,7 +801,7 @@ void Unk_006ec850(const Unk006ec850State *src) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ec880
-void Unk_006ec880(i32 value) { g_unk02996110 = value; }
+void Unk_006ec880(i32 value) { g_rndr_tex_state_cur = (RndrTexState006ec890 *)value; }
 
 // FUNCTION: LEGOBATMAN 0x006ec890
 void FUN_006ec890(void) {
@@ -1450,7 +1449,8 @@ struct VPST_MAT {
   f32 m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32,
       m33;
 };
-VPST_MAT NuCameraScalingTemplate;
+// GLOBAL: LEGOBATMAN 0x029f19d8
+NUMTX NuCameraScalingTemplate;
 
 // FUNCTION: LEGOBATMAN 0x006ed460
 i32 Unk_006ed460(void) {

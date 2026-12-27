@@ -237,8 +237,6 @@ struct Unk6f0f50Arg;
 extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
                                            u32 vertex_format, i32 pool,
                                            void **resource);
-// GLOBAL: LEGOBATMAN 0x029dcde8
-Unk6f0f50Arg *g_unk029dcde8[100];
 
 // FUNCTION: LEGOBATMAN 0x006f0da0
 void FUN_006f0da0(Unk006f0da0Scene *scene) {
@@ -271,8 +269,8 @@ void FUN_006f0da0(Unk006f0da0Scene *scene) {
   if (dynamic != 0) {
     i32 r = 0;
     do {
-      if (g_unk029dcde8[r] == 0) {
-        g_unk029dcde8[r] = (Unk6f0f50Arg *)scene;
+      if (PCRegisteredNativeScenes[r] == 0) {
+        PCRegisteredNativeScenes[r] = (NUGSCN_s *)scene;
         break;
       }
       ++r;
@@ -328,8 +326,6 @@ struct Unk6f0f50Arg {
 };
 extern "C" void PCDeviceReleaseTexture(void *texture);
 char *Unk_006930b0(u32 index);
-// GLOBAL: LEGOBATMAN 0x029dcde8
-extern Unk6f0f50Arg *g_unk029dcde8[100];
 
 // FUNCTION: LEGOBATMAN 0x006f0f50
 void FUN_006f0f50(Unk6f0f50Arg *arg) {
@@ -363,8 +359,8 @@ void FUN_006f0f50(Unk6f0f50Arg *arg) {
   }
   if (any) {
     for (i32 k = 0; k != 100; k++) {
-      if (g_unk029dcde8[k] == arg) {
-        g_unk029dcde8[k] = 0;
+      if (PCRegisteredNativeScenes[k] == (NUGSCN_s *)arg) {
+        PCRegisteredNativeScenes[k] = 0;
         break;
       }
     }
@@ -1783,8 +1779,6 @@ int nuspecial_shadowLightHaveClipOverrides;
 NUVEC g_NumtlUnk_29f1968[8];
 // GLOBAL: LEGOBATMAN 0x029f19d4
 i32 g_unk029f19d4;
-// GLOBAL: LEGOBATMAN 0x029f19d8
-NUMTX g_unk029f19d8;
 i32 NuLgtArcLaserCnt;
 // GLOBAL: LEGOBATMAN 0x029f1a20
 NUMTX VisibilityAlternateAbsoluteMatrix;
@@ -3894,31 +3888,11 @@ void FUN_006f49e0(i32 mode);
 nushaderprogram_s *g_unk029dcd7c_shaders;
 // GLOBAL: LEGOBATMAN 0x029dcd80
 nushaderprogram_s *g_unk029dcd80;
-// The same variable under a second name, see FUN_006f5590.
 // GLOBAL: LEGOBATMAN 0x029dcbec
-void *g_unk029dcbec;
+extern void *g_nutex_029dcbec;
 // GLOBAL: LEGOBATMAN 0x029dcbf0
 extern void *g_nutex_029dcbf0;
 
-static __forceinline void Unk6f5590SetShaders(nushaderprogram_s *s) {
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
-  if (s) {
-    if (g_nutex_029dcbec != s->vertex) {
-      PCDeviceSetVertexShader(s->vertex);
-      g_nutex_029dcbec = s->vertex;
-    }
-    if (g_nutex_029dcbf0 != s->pixel) {
-      PCDeviceSetPixelShader(s->pixel);
-      g_nutex_029dcbf0 = s->pixel;
-    }
-  } else {
-    PCDeviceSetVertexShader(0);
-    PCDeviceSetPixelShader(0);
-    g_nutex_029dcbec = 0;
-    g_nutex_029dcbf0 = 0;
-  }
-}
 
 // FUNCTION: LEGOBATMAN 0x006f5590
 void FUN_006f5590(void) {
@@ -3974,10 +3948,7 @@ void FUN_006f5590(void) {
     PCDeviceSetRenderState(0x38, 6);
     PCDeviceSetRenderState(0x37, 1);
     PCDeviceSetRenderState(0x39, 0);
-    // Exact, but this spelling is a guess: the bind below reads the variable
-    // back right after this store, as if it were another one. With one name the
-    // compiler uses the 0 instead.
-    g_unk029dcbec = 0;
+    g_nutex_029dcbec = 0;
     g_nutex_029dcbf0 = 0;
     FUN_006e7020((void **)g_unk029dcd80);
     white[0] = 1.0f;
@@ -4754,8 +4725,9 @@ static void FUN_006e5cf0(Unk6f5e60Cache *t, i32 zero) {
     FUN_00692d10(0x44, &m[8]);
   }
 }
+struct RndrMatView;
 // GLOBAL: LEGOBATMAN 0x00b1ba7c
-extern void *g_unkb1ba7c;
+extern RndrMatView *g_rndr_mat_b1ba7c;
 struct RndrTexState006ec890;
 // GLOBAL: LEGOBATMAN 0x00b10a10
 extern RndrTexState006ec890 *g_rndr_tex_state_last;
@@ -4806,7 +4778,7 @@ static __forceinline void Unk6f5e60Mtx(void) {
 // FUNCTION: LEGOBATMAN 0x006f5e60
 void FUN_006f5e60(Unk006efb80Obj *o) {
   char *p = Unk_006930b0(o->f1f4);
-  g_unkb1ba7c = o;
+  g_rndr_mat_b1ba7c = (RndrMatView *)o;
   g_unk029dcbf4 = (Unk006f6410Obj *)o;
   (*(i32 *)&g_rndr_tex_state_last) = -1;
   g_unk009a1960 = -1;

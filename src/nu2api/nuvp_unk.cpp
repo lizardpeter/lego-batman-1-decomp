@@ -207,12 +207,12 @@ void FUN_0071a710(NUVPCURRENT *out) {
 #include "nu3d/numainfilter_gen_unk_api.h"
 #include "numath/numtx.h"
 // GLOBAL: LEGOBATMAN 0x029f19d8
-extern NUMTX g_unk029f19d8;
+extern NUMTX NuCameraScalingTemplate;
 
 // FUNCTION: LEGOBATMAN 0x0071a730
 void FUN_0071a730(NUMTX *out) {
   if (out)
-    *out = g_unk029f19d8;
+    *out = NuCameraScalingTemplate;
 }
 
 // FUNCTION: LEGOBATMAN 0x0071a750

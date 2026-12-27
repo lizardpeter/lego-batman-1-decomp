@@ -3187,8 +3187,6 @@ i32 NuQFntFindGlyphEnd32(NUTEXBMP *bitmap, i32 count, i32 *x, i32 *y) {
     }
 #endif
 
-// GLOBAL: LEGOBATMAN 0x00b1ba7c
-void *g_unkb1ba7c;
 // GLOBAL: LEGOBATMAN 0x00b1bf68
 VARIPTR g_stream_b1bf68;
 // GLOBAL: LEGOBATMAN 0x00b1bf6c
@@ -3201,8 +3199,6 @@ NUMTX clip_test_mtx;
 f32 g_unk02995e4c;
 // GLOBAL: LEGOBATMAN 0x029960d0
 NUMTX RndrStateTransform;
-// GLOBAL: LEGOBATMAN 0x02996110
-i32 g_unk02996110;
 
 // FUNCTION: LEGOBATMAN 0x006e7880
 void Unk_006e7880(void) {

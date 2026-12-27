@@ -844,7 +844,9 @@ bool CD3DCore::SupportsMultisample(i32 type) {
   return multisample_tested && quality[type] != -1;
 }
 
-extern i32 g_unk02996110;
+struct RndrTexState006ec890;
+// GLOBAL: LEGOBATMAN 0x02996110
+extern RndrTexState006ec890 *g_rndr_tex_state_cur;
 struct RndrTexState006ec890;
 extern RndrTexState006ec890 *g_rndr_tex_state_last;
 extern i32 g_unk009a1960;
@@ -956,7 +958,7 @@ void CD3DCore::FUN_0052ada0() {
 
 // FUNCTION: LEGOBATMAN 0x0052af60
 void CD3DCore::FUN_0052af60() {
-  g_unk02996110 = 0;
+  g_rndr_tex_state_cur = 0;
   (*(i32 *)&g_rndr_tex_state_last) = -1;
   g_unk009a1960 = -1;
   device->BeginScene();

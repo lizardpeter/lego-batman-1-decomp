@@ -144,14 +144,16 @@ void NuAnimCurveSetDestroy(NUANIMCURVESET *set, int destroy_curves) {
   NuMemFreeFn(set, __FILE__, 0x593);
 }
 
+struct Unk0072e970Buf;
+struct Unk0072e970Obj;
 // GLOBAL: LEGOBATMAN 0x029f3efc
-void *JointProcAnimFn;
+extern void (*JointProcAnimFn)(Unk0072e970Buf *, Unk0072e970Obj *, void *, void *);
 
 // FUNCTION: LEGOBATMAN 0x0070b400
 i32 Unk_0070b400(void) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x0070b410
-void SetProceduralAnimationFn(void *function) { JointProcAnimFn = function; }
+void SetProceduralAnimationFn(void *function) { JointProcAnimFn = (void (*)(Unk0072e970Buf *, Unk0072e970Obj *, void *, void *))function; }
 
 typedef struct nuanimbuff_s {
   int joint_count;  // 0x00
@@ -4211,7 +4213,7 @@ NUMTX g_unk009a70d0 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
 // GLOBAL: LEGOBATMAN 0x009a7110
 extern NUMTX g_unk009a7110;
 // GLOBAL: LEGOBATMAN 0x029f19d8
-extern NUMTX g_unk029f19d8;
+extern NUMTX NuCameraScalingTemplate;
 // GLOBAL: LEGOBATMAN 0x029f3fb0
 extern i32 g_unk029f3fb0;
 // GLOBAL: LEGOBATMAN 0x029f3fbc
@@ -4287,7 +4289,7 @@ void FUN_0072ffc0(Unk0072fd90Cam *camera, i32 fast) {
   } else {
     FUN_0072feb0(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), global_camera, fast);
   }
-  (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)) = g_unk029f19d8;
+  (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)) = NuCameraScalingTemplate;
   NuMtxMulH(&g_unk009a6fd0, &(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6f10);
   NuMtxMulH(&g_unk009a70d0, &g_unk009a6fd0, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
   NuMtxMulH(&g_unk009a7110, &g_unk009a6f10, &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
