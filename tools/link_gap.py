@@ -39,6 +39,18 @@ def tool(name):
     return found or sys.exit(f"link_gap: {name} not found")
 
 
+def libraries(out):
+    """Every library of the link, under a lower-case name in the folder `out`. Bink's import library is made there."""
+    for folder in ("msvc8/lib", "msvc8/PlatformSDK/Lib", "dxsdk/Lib/x86"):  # the SDKs' names differ in case
+        for lib in sorted((TOOLCHAIN / folder).iterdir()):
+            if lib.suffix.lower() == ".lib":
+                for name in {lib.name.lower(), lib.stem.upper() + ".lib"}:
+                    (out / name).exists() or (out / name).symlink_to(lib.resolve())
+    subprocess.run([tool("llvm-lib"), "/nologo", f"/def:{ROOT}/tools/binkw32.def", "/machine:x86",
+                    f"/out:{out}/binkw32.lib"], check=True)
+    return [out / f"{lib}.lib" for lib in [*LIBS, "binkw32"]]
+
+
 def main():
     # only objects whose source exists: build/ keeps those of deleted files
     objects = []
@@ -50,17 +62,14 @@ def main():
             sys.exit(f"link_gap: {obj.name} is missing: run tools/manifest.py verify -s first")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        for folder in ("msvc8/lib", "msvc8/PlatformSDK/Lib", "dxsdk/Lib/x86"):  # the SDKs' names differ in case
-            for lib in sorted((TOOLCHAIN / folder).iterdir()):
-                if lib.suffix.lower() == ".lib":
-                    for name in {lib.name.lower(), lib.stem.upper() + ".lib"}:
-                        (tmp / name).exists() or (tmp / name).symlink_to(lib.resolve())
+        libs = libraries(tmp)
         rsp = tmp / "objects.rsp"
         rsp.write_text("\n".join(f'"{o}"' for o in objects))
         log = subprocess.run(
-            [tool("lld-link"), "/nologo", f"/out:{tmp}/try.exe", "/subsystem:windows", "/machine:x86", "/force",
+            [tool("lld-link"), "/nologo", f"/out:{tmp}/try.exe", "/subsystem:windows", "/entry:WinMainCRTStartup",
+             "/machine:x86", "/force",
              "/safeseh:no", "/errorlimit:0", "/demangle:no", "/opt:noref", f"/libpath:{tmp}",
-             *(f"{lib}.lib" for lib in LIBS), f"@{rsp}"], capture_output=True, text=True).stderr
+             *map(str, libs), f"@{rsp}"], capture_output=True, text=True).stderr
         broken = [l for l in log.splitlines() if "error:" in l and "undefined symbol" not in l]
         if broken:
             sys.exit("link_gap: the link did not run:\n" + "\n".join(broken[:10]))

@@ -967,7 +967,7 @@ struct ShadowWorld_s {
 #define SHADOW_WORLD ((ShadowWorld_s *)((WorldView140 *)WORLD))
 #define SHADOW_LIGHT ((Unk63dc90Obj *)PCShadowCurrentLight)
 
-struct Unk736ba0 {
+struct Frustum00736e20 {
   void FUN_00736ba0(void *camera, f32 *splits, i32 count);
 };
 
@@ -1131,7 +1131,7 @@ void SetShadowLight(void) {
   SHADOW_LIGHT->SetParam(20, SHADOW_WORLD->shadow_editor->distance20);
   ((Light63dba0 *)PCShadowCurrentLight)
       ->SetLookAt((NUVEC *)&eye, (NUVEC *)&center, (NUVEC *)&g_unk0096592c);
-  ((Unk736ba0 *)PCShadowCurrentLight)->FUN_00736ba0(camera, splits, 2);
+  ((Frustum00736e20 *)PCShadowCurrentLight)->FUN_00736ba0(camera, splits, 2);
 }
 
 #undef SHADOW_WORLD
