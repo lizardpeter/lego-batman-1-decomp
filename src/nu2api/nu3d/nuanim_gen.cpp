@@ -36,6 +36,7 @@
 #include "nu3d_includes_vars.h"
 #include "unk_006f3b70_api.h"
 #include "unk_006f3b70_vars.h"
+#include "../nucore/nuapi_unk.h"
 
 typedef struct nuanimcurveset_s NUANIMCURVESET;
 
@@ -3711,7 +3712,6 @@ NUMTX g_unk02a11868;
 // GLOBAL: LEGOBATMAN 0x02a118a8
 NUMTX g_unk02a118a8;
 extern NUMTX g_unk009a6f10;
-extern f32 g_unk00adf688;
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x0072f0b0
@@ -3726,7 +3726,7 @@ void NuLightSpeedBlur(i32 reuse_camera, f32 scale) {
     NuMtxMulH(&g_unk02a118a8, &parameters->current, &g_unk009a6f10);
     NuMtxMulH(&g_unk02a11868, &(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6f10);
   }
-  frame_time = g_unk00adf688;
+  frame_time = nuapi.frametime;
   parameters->previous = g_unk02a11868;
   parameters->current = g_unk02a118a8;
   parameters->frame_time = frame_time;

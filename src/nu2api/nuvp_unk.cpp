@@ -19,6 +19,7 @@
 #include "nucore/nupad_gen_api.h"
 #include "numath/nuvec_unk_api.h"
 #include "nuvp_unk_vars.h"
+#include "nucore/nuapi_unk.h"
 
 typedef struct PC_SPECIAL_PROJECTION_ADJUST { // size 0x10
   f32 x_scale;                                // 0x0
@@ -1886,8 +1887,6 @@ struct NUWIND {
 };
 
 struct nuwind_s;
-// GLOBAL: LEGOBATMAN 0x00adf6cc
-extern nuwind_s *g_unk00adf6cc;
 
 struct Unk71f0e0 {
   i32 a[8];
@@ -1932,10 +1931,10 @@ void FUN_0071f0e0(Unk71f0e0 *p) {
 // FUNCTION: LEGOBATMAN 0x0071f170
 extern "C" void NuWindSetCurrent(NUWIND *wind, u32 index) {
   if (wind == NULL || index >= 8) {
-    (*(NUWIND **)&g_unk00adf6cc) = NULL;
+    nuapi.wind = NULL;
   } else if (wind->texture_ids[index] >= 0) {
     wind->current = index;
-    (*(NUWIND **)&g_unk00adf6cc) = wind;
+    nuapi.wind = wind;
   }
 }
 

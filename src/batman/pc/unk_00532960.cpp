@@ -11,6 +11,7 @@
 #include "../../nu2api/nucore/nutime_unk_api.h"
 #include "../pcsettings.h"
 #include "d3dCore.h"
+#include "../../nu2api/nucore/nuapi_unk.h"
 
 i32 g_unk0094e494 = -4;
 
@@ -314,8 +315,6 @@ extern "C" const Unk532ee0Option *oaGetNextOption();
 extern "C" void oaInitMessage(Unk532ee0Message *message);
 extern "C" i32 oaSendSignal(i32 signal, Unk532ee0Message *message);
 extern "C" void PcQuitToWindows(void);
-// GLOBAL: LEGOBATMAN 0x00adf658
-extern i32 g_unk00adf658;
 
 // FUNCTION: LEGOBATMAN 0x00532ee0
 namespace OpenAutomate {
@@ -345,7 +344,7 @@ void SetOptions() {
       if (t == 3) {
         t = d3dCore.nominal_aspect2;
       }
-      g_unk00adf658 = t;
+      nuapi.video_aspect = t;
     } else if (NuStrICmp(opt->name, "HiresTextures") == 0) {
       g_PCSettings.texture_quality = opt->value.i == 1;
     } else if (NuStrICmp(opt->name, "EnhancedGraphics") == 0) {

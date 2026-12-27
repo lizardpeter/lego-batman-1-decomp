@@ -12,6 +12,7 @@
 #include "nupostfilter_inl.h"
 #include "pc/effectsurface.h"
 #include "pc/nutex_pc_api.h"
+#include "../nucore/nuapi_unk.h"
 
 i32 g_unk009a18e8 = 512;
 i32 g_unk009a18ec = 512;
@@ -37,7 +38,7 @@ void FUN_006e83b0(u32 width, u32 height) {
     (*(u32 *)&g_unk009a18ec) = h;
   }
   PCGraphicsResizeEffectTexture(g_unk029f3e5c, w, h, -1);
-  PCGraphicsResizeEffectTexture(g_unk029dcc08, ((u32)g_unk009a18e8),
+  PCGraphicsResizeEffectTexture(g_unk029dcc08, (u32)g_unk009a18e8,
                                 ((u32)g_unk009a18ec), -1);
   PCGraphicsResizeEffectTexture(g_unk029dcc0c, width, height, -1);
 }
@@ -117,7 +118,6 @@ void PC_EFFECT_SURFACE::Reset() {
   height = width = 0;
 }
 
-extern i32 g_unkadf68c;
 
 // FUNCTION: LEGOBATMAN 0x006e85e0
 void PC_EFFECT_SURFACE::AttachTex2D(nueffecttex_s *tex, u32 lvl, char owns) {
@@ -144,7 +144,7 @@ void PC_EFFECT_SURFACE::AttachTex2D(nueffecttex_s *tex, u32 lvl, char owns) {
       height = (u16)description.Height;
     }
     if (texture != 0)
-      texture->f30 = g_unkadf68c;
+      texture->f30 = nuapi.frame_count;
   }
 }
 

@@ -26,6 +26,7 @@
 #include "nurndrstat_android_unk_api.h"
 #include "unk_00528e10_api.h"
 #include "unk_006f3b70_api.h"
+#include "../nucore/nuapi_unk.h"
 
 struct nushaderprogram_s;
 
@@ -113,10 +114,6 @@ Unk_029e3dc0_s g_unk029e3dc0;
 extern i32 g_unk029df988;
 // GLOBAL: LEGOBATMAN 0x029de408
 extern f32 g_unk029de408;
-// GLOBAL: LEGOBATMAN 0x00adf688
-extern f32 g_unk00adf688;
-// GLOBAL: LEGOBATMAN 0x00adf68c
-extern u32 g_unk00adf68c;
 // GLOBAL: LEGOBATMAN 0x009a1970
 extern i32 g_dwa_limit;
 // GLOBAL: LEGOBATMAN 0x009a1974
@@ -229,7 +226,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   i32 last3c = -1;
   bool capture = NuPostEffectIsInitialised(0x100) &&
                  g_PCSettings.edge_aa_enabled && g_PCSettings.edge_aa_supported;
-  f32 time = g_unk00adf688;
+  f32 time = nuapi.frametime;
   g_unk029de408 += time;
   g_dwa_limit = 0xef00;
   g_dwa_count = 0x800;
@@ -442,7 +439,7 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
       switch (g_unk029dcc24) {
       case 4:
         if (g_unk029dcc28)
-          g_unk029dcc28->f34 = g_unk00adf68c;
+          g_unk029dcc28->f34 = (*(u32 *)&nuapi.frame_count);
         break;
       case 1:
       case 2:
@@ -470,11 +467,11 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
           switch (g_unk029dcc24) {
           case 1:
           case 2:
-            target->f30 = g_unk00adf68c;
+            target->f30 = (*(u32 *)&nuapi.frame_count);
             d3dCore.FUN_0052d240(target);
             break;
           case 3:
-            target->f30 = g_unk00adf68c;
+            target->f30 = (*(u32 *)&nuapi.frame_count);
             d3dCore.FUN_0052d320(target);
             break;
           case 4:

@@ -24,6 +24,7 @@
 #include "pc/d3dCore.h"
 #include "pcsettings.h"
 #include "unk_0051e910_vars.h"
+#include "../nu2api/nucore/nuapi_unk.h"
 
 // The C++ overload <wchar.h> defines inline.
 // SYNTHETIC: LEGOBATMAN 0x0051c690 wcsstr
@@ -4605,7 +4606,6 @@ extern "C" void PcInputLoadPlayerConfigs(i32 player) {
   }
 }
 
-extern i32 g_unk00adf658;
 
 struct Unk_00524100_s {
   u8 unk_00[0x47b];
@@ -4645,7 +4645,7 @@ void PCSettingsManager::SetWidescreen(i32 v) {
   i32 t = g_PCSettings.widescreen;
   if (t == 3)
     t = d3dCore.nominal_aspect2;
-  g_unk00adf658 = t;
+  nuapi.video_aspect = t;
 }
 
 // FUNCTION: LEGOBATMAN 0x00524700

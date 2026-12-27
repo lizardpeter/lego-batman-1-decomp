@@ -29,6 +29,7 @@
 #include "effectsurface.h"
 #include "nutex_pc_api.h"
 #include <windows.h>
+#include "../../nucore/nuapi_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x006e8f20
 i32 NuInstSurfGeom::DestroyPS() {
@@ -771,7 +772,6 @@ i32 g_unk_009d0a10;
 // GLOBAL: LEGOBATMAN 0x009d0a14
 i32 g_unk_009d0a14;
 
-extern i32 g_unkadf68c;
 
 extern "C" void PCDeviceClear(u32 count, const struct RECT *rectangles,
                               u32 flags, u32 colour, f32 depth, u32 stencil);
@@ -800,7 +800,7 @@ void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
   if (mode > 0) {
     if (mode > 2) {
       if (mode == 4 && g_unk029dcc28 != 0) {
-        g_unk029dcc28->f34 = g_unkadf68c;
+        g_unk029dcc28->f34 = nuapi.frame_count;
         return;
       }
     } else {
@@ -817,12 +817,12 @@ void FUN_006ea4b0(nueffecttex_s *obj) {
   case 1:
   case 2:
     if (obj != 0)
-      obj->f30 = g_unkadf68c;
+      obj->f30 = nuapi.frame_count;
     d3dCore.FUN_0052d240(obj);
     return;
   case 3:
     if (obj != 0)
-      obj->f30 = g_unkadf68c;
+      obj->f30 = nuapi.frame_count;
     d3dCore.FUN_0052d320(obj);
     return;
   case 4:
@@ -843,7 +843,7 @@ void FUN_006ea520(i32 v) {
     g_unk_009a2194 = v;
   }
   if (g_unk029dcc08 != 0) {
-    g_unk029dcc08->f30 = g_unkadf68c;
+    g_unk029dcc08->f30 = nuapi.frame_count;
   }
   FUN_006ea4b0(g_unk029dcc08);
 }
@@ -1013,7 +1013,7 @@ void MovieGrab_SetupQuadState() {
   PCDeviceSetRenderState(0x13, 8);
   PCDeviceSetRenderState(0x14, 7);
   PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
-  PCDeviceSetStreamSource(0, ((void *)g_unk029dcc30_vb), 0, 0x1c);
+  PCDeviceSetStreamSource(0, (void *)g_unk029dcc30_vb, 0, 0x1c);
   PCDeviceDrawPrimitive(6, 0, 2);
 }
 

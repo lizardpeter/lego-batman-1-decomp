@@ -14,6 +14,7 @@
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../../nu2api/numath/nuvec_unk_api.h"
 #include "nusound_vars.h"
+#include "../../nu2api/nucore/nuapi_unk.h"
 
 // Sound object whose methods live past this file; only the ones called from
 // here are declared.
@@ -311,7 +312,7 @@ void Unk533eb0Mgr::FUN_00533eb0(int a, unsigned char b, unsigned char c) {
   int hr = 0;
   hr = DirectSoundCreate(0, &ds, 0);
   if (hr >= 0) {
-    ds->SetCooperativeLevel(((void *)g_hwnd_0ad31c4), 2);
+    ds->SetCooperativeLevel((void *)g_hwnd_0ad31c4, 2);
     capsSize = 0x60;
     ds->GetCaps(&capsSize);
     ds->GetSpeakerConfig(&speaker);
@@ -1882,7 +1883,6 @@ void UnkNuSoundMgr3::Unk00535ec0() {
 extern int g_unk009e6e00;
 static int g_unk009e6e04;
 static int g_unk009e6e08;
-extern float g_unk00adf688;
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // FUNCTION: LEGOBATMAN 0x00535f30
@@ -1909,7 +1909,7 @@ void UnkNuSoundMgr::FUN_00535f30() {
         if (e[i].f19 != 0) {
           long volume = 0;
           e[i].a->GetVolume(&volume);
-          volume += (i32)(g_unk00adf688 * -3500.0);
+          volume += (i32)(nuapi.frametime * -3500.0);
           if (volume < -7000) {
             ((Unk5348d0Obj *)this)->FUN_005348d0(i);
           } else {

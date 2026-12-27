@@ -38,6 +38,7 @@
 #include "pc/nusound_api.h"
 #include "text_unk_api.h"
 #include "unk_0051e910_api.h"
+#include "../nu2api/nucore/nuapi_unk.h"
 
 // Header statics: this TU's copies (Game_Configure inlines NuFabs).
 // FUNCTION: LEGOBATMAN 0x005bd700
@@ -556,8 +557,6 @@ i32 g_unk00ab09b4;
 extern f32 g_unk0096549c;
 // GLOBAL: LEGOBATMAN 0x0095ed7c
 i32 g_unk0095ed7c[6] = {-1, -1, -1, -1, -1, -1};
-// GLOBAL: LEGOBATMAN 0x00adf738
-extern f32 g_unk00adf738;
 
 // FUNCTION: LEGOBATMAN 0x005be3a0
 void Game_Configure(char *file, variptr_u *buf, variptr_u buf_end,
@@ -603,7 +602,7 @@ void Game_Configure(char *file, variptr_u *buf, variptr_u buf_end,
               music_man.GetTrackHandle(0x20, parser->word_buf);
         }
       } else if (NuStrICmp(parser->word_buf, "specular_spread_scale") == 0) {
-        g_unk00adf738 = NuFabs(NuFParGetFloat(parser));
+        nuapi.unkf0 = NuFabs(NuFParGetFloat(parser));
       }
     }
     NuFParDestroy((NuPadUnk006dd5b0 *)parser);

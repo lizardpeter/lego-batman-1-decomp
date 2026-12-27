@@ -23,6 +23,7 @@
 #include "numath/numaths_unk_api.h"
 #include "numath/nuvec4_unk_api.h"
 #include "numath/nuvec_unk_api.h"
+#include "nucore/nuapi_unk.h"
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 i32 g_unk00b0bab8[16];
 
@@ -1355,7 +1356,6 @@ f32 DisplaySceneDistanceFadePC(f32 distance, f32 start, f32 end) {
   return alpha;
 }
 
-extern volatile i32 g_unk00adf6fc;
 struct Unk007213d0;
 extern i32 g_unk029f4530;
 void FUN_006eb8a0(void);
@@ -1525,7 +1525,7 @@ void FUN_007216d0(void) {
   (*(NUDISPLAY_LIST_VIEW *)&g_unk029f441c).render_flags = ((*(NUDISPLAY_LIST_VIEW *)&g_unk029f441c).render_flags & ~0x8000u) |
                                (~(*(NUDISPLAY_LIST_VIEW *)&g_unk029f441c).render_flags & 0x8000u);
   ResetSceneBeforeFramePC(&(*(NUDISPLAY_LIST_VIEW *)&g_unk029f441c), 0);
-  if (g_unk00adf6fc == 0) {
+  if (nuapi.unkb4 == 0) {
     i = 0;
     if (g_unk029f4018.PCDisplaySceneList > 0) {
       NUDISPLAY_LIST_VIEW **scenes =
@@ -3509,7 +3509,7 @@ void FUN_00725880(u32 *cursor, i32) {
   *cursor = ((*cursor + 3) & ~3) + 0x7d0;
   (*(void **)&g_unk029ee870) = (void *)((*cursor + 3) & ~3);
   *cursor = ((*cursor + 3) & ~3) + 0x7d0;
-  memset(((void *)g_unk029ee870), 0, 0x7d0);
+  memset((void *)g_unk029ee870, 0, 0x7d0);
 }
 
 struct Unk726b80Vtx {

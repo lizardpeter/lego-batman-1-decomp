@@ -1974,19 +1974,17 @@ extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object) {
 extern i32 vport_inval;
 
 
-extern i32 g_unk00adf6d0;
 // FUNCTION: LEGOBATMAN 0x0071a010
 i32 FUN_0071a010(i32 v) {
-  i32 old = g_unk00adf6d0;
-  g_unk00adf6d0 = v;
+  i32 old = nuapi.unk88[0];
+  nuapi.unk88[0] = v;
   return old;
 }
 
-extern i32 g_unk00adf6d8;
 // FUNCTION: LEGOBATMAN 0x0071a020
 i32 FUN_0071a020(i32 v) {
-  i32 old = g_unk00adf6d8;
-  g_unk00adf6d8 = v;
+  i32 old = nuapi.unk88[2];
+  nuapi.unk88[2] = v;
   return old;
 }
 

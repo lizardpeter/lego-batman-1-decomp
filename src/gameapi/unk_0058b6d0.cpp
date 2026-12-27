@@ -25,6 +25,7 @@
 #include "edtools/edfile_unk_api.h"
 #include "rtlhelper.h"
 #include "unk_00584780_api.h"
+#include "../nu2api/nucore/nuapi_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x0095e390
 RTLHelper theRTLHelper;
@@ -2858,12 +2859,6 @@ struct Unk58df00View {
   nuvec_s axes[3]; // 0xd4
   nuvec_s tail;    // 0xf8
 };
-// GLOBAL: LEGOBATMAN 0x00adf700
-extern f32 g_unkadf700;
-// GLOBAL: LEGOBATMAN 0x00adf704
-extern f32 g_unkadf704;
-// GLOBAL: LEGOBATMAN 0x00adf708
-extern f32 g_unkadf708;
 
 // FUNCTION: LEGOBATMAN 0x0058df00
 i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
@@ -2922,9 +2917,9 @@ i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
       p->axes[2].x = axes[2].x;
       p->axes[2].y = axes[2].y;
       p->axes[2].z = axes[2].z;
-      p->tail.x = g_unkadf700;
-      p->tail.y = g_unkadf704;
-      p->tail.z = g_unkadf708;
+      p->tail.x = nuapi.unkb8[0];
+      p->tail.y = nuapi.unkb8[1];
+      p->tail.z = nuapi.unkb8[2];
     }
   }
   return hit;

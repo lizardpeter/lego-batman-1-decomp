@@ -36,6 +36,7 @@
 #include "unk_006f3b70_vars.h"
 #include "unk_007040c0_vars.h"
 #include "../nuwin32/pcdevicestatecache.h"
+#include "../nucore/nuapi_unk.h"
 
 extern "C" f32 NuFsqrt(f32 f);
 
@@ -2994,7 +2995,6 @@ struct Unk_00729d50_wind {
   f32 weight;  // 0x74
 };
 struct nuwind_s;
-extern nuwind_s *g_unk00adf6cc;
 
 struct Unk71f3f0View;
 void FUN_0071f3f0(Unk71f3f0View *obj, f32 *out, f32 a, f32 b);
@@ -3009,12 +3009,12 @@ static __forceinline i32 Unk_00729d50_Ang(f32 turns) {
 
 // FUNCTION: LEGOBATMAN 0x00729d50
 void FUN_00729d50(Unk_00704140_buf *buf, NUMTX *out, f32 dt) {
-  Unk_00729d50_wind *wind = (Unk_00729d50_wind *)g_unk00adf6cc;
+  Unk_00729d50_wind *wind = (Unk_00729d50_wind *)((nuwind_s *)nuapi.wind);
   f32 speed = !wind ? 0.0f : wind->speed;
   f32 time = (speed * dt);
   nuvec_s windDir;
   NUMTX *root = buf->src->p170;
-  FUN_0071f3f0((Unk71f3f0View *)g_unk00adf6cc, &windDir.x, root->m30,
+  FUN_0071f3f0((Unk71f3f0View *)((nuwind_s *)nuapi.wind), &windDir.x, root->m30,
                root->m32);
   for (u8 i = 0; i < buf->src->count; i++) {
     Unk_00704140_src *src = buf->src;
@@ -3040,7 +3040,7 @@ void FUN_00729d50(Unk_00704140_buf *buf, NUMTX *out, f32 dt) {
 
       if (buf->src->p1f0->stiffness[i] > 0.0f) {
         nuvec_s gust;
-        FUN_0071f6b0((Unk71f3f0View *)g_unk00adf6cc, &gust.x, mtx->m30,
+        FUN_0071f6b0((Unk71f3f0View *)((nuwind_s *)nuapi.wind), &gust.x, mtx->m30,
                      mtx->m32);
         strength = NuVecMag(&gust);
         NuVecInvMtxRotate(&gust, &gust, bind);
@@ -3054,8 +3054,8 @@ void FUN_00729d50(Unk_00704140_buf *buf, NUMTX *out, f32 dt) {
       nuvec_s push;
       NuVecCross(&push, &arm, &local);
 
-      if (g_unk00adf6cc) {
-        Unk_00729d50_wind *w = (Unk_00729d50_wind *)g_unk00adf6cc;
+      if ((nuwind_s *)nuapi.wind) {
+        Unk_00729d50_wind *w = (Unk_00729d50_wind *)((nuwind_s *)nuapi.wind);
         damping = w->damping;
         drag = w->drag;
         stiffness = buf->src->p1f0->stiffness[i];
@@ -3157,8 +3157,6 @@ Cam00705500 *NuDynamicLightAlloc(void) {
   return 0;
 }
 
-// GLOBAL: LEGOBATMAN 0x00adf718
-extern i32 g_unk00adf718;
 // GLOBAL: LEGOBATMAN 0x009a782c
 f32 g_unk009a782c = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009a7828
@@ -3336,7 +3334,7 @@ void FUN_0072b170(Out00737320 *out_, Src00737320 *light_, Item00737320 *set_) {
     minimum = ShadowVecMin(point, minimum).xyz;
     maximum = ShadowVecMax(point, maximum).xyz;
   }
-  if (g_unk00adf718) {
+  if (nuapi.unkd0) {
     NUVEC &lo = set->box_min;
     NUVEC &hi = set->box_max;
     NUVEC box[8];
@@ -3415,7 +3413,7 @@ void FUN_0072b170(Out00737320 *out_, Src00737320 *light_, Item00737320 *set_) {
   NUMTX frustum;
   NuMtxSetFrustumBlend(&frustum, xmin, xmax, ymin, ymax, distance,
                        far_distance);
-  if (g_unk00adf718) {
+  if (nuapi.unkd0) {
     NUVEC centre;
     centre.x = (maximum.x + minimum.x) * 0.5;
     centre.y = centre_y;

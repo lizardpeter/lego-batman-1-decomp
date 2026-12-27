@@ -151,8 +151,6 @@ void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
 
 // GLOBAL: LEGOBATMAN 0x00a94000
 extern void *g_unk00a94000_mtl;
-// GLOBAL: LEGOBATMAN 0x00adf6fc
-extern i32 g_unk00adf6fc;
 
 static __forceinline void Unk_FmvLockAll(void) {
   if (g_unk0095e610[0] == -1) {
@@ -337,7 +335,7 @@ i32 NuFmvPlayV(i32 option, ...) {
     slot->used = 0;
     return 0;
   }
-  g_unk00adf6fc = 1;
+  (*(i32 *)&nuapi.unkb4) = 1;
   fade = 1.0f;
   stopped = 0;
   skip = 0;
@@ -387,7 +385,7 @@ i32 NuFmvPlayV(i32 option, ...) {
   } while (st != 3);
   if (sub_mem != 0)
     slot->Free(sub_mem);
-  g_unk00adf6fc = 0;
+  (*(i32 *)&nuapi.unkb4) = 0;
   stream->Close();
   stream->open = 0;
   slot->Close();

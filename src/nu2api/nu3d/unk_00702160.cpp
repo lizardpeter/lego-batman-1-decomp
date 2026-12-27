@@ -13,6 +13,7 @@
 #include "../numath/nuvec_unk_api.h"
 #include "nupostfilter_inl.h"
 #include "pc/NuMovieGrab_PC_api.h"
+#include "../nucore/nuapi_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00702160
 NuEdgeAAFilterGen::NuEdgeAAFilterGen() {}
@@ -605,10 +606,6 @@ struct Unk703f10Obj {
   char pad[0x20c];
   void *f20c;
 };
-extern Unk703f10Obj *g_adf710;
-extern f32 g_unkadf700;
-extern f32 g_unkadf704;
-extern f32 g_unkadf708;
 extern nuvec_s g_29f1b4c[6];
 // Stand-in for 0x006fd220 (lives in numainfilter_gen_unk.cpp): gives
 // FUN_00703f10 its register convention.
@@ -733,7 +730,6 @@ extern const f32 g_unk00897dac;
 extern const f32 g_unk00897db0;
 extern const f32 g_unk00897db4;
 extern const f32 g_unk00867c98;
-extern const f32 g_unk00adf70c;
 void FUN_00702e00(char *a, f32 *v, f32 *out);
 
 // FUNCTION: LEGOBATMAN 0x00703d20
@@ -791,7 +787,7 @@ extern "C" i32 NuIrradianceApply(void *obj, nuvec_s *pv, nuvec_s *pout,
     }
   }
   if (count != 0) {
-    f32 k = g_unk00adf70c + g_unk00adf70c;
+    f32 k = nuapi.unkb8[3] + nuapi.unkb8[3];
     out[0] = k * out[0];
     out[1] = k * out[1];
     out[2] = k * out[2];
@@ -809,12 +805,12 @@ extern "C" i32 NuIrradianceApply(void *obj, nuvec_s *pv, nuvec_s *pout,
 
 // FUNCTION: LEGOBATMAN 0x00703f10
 void FUN_00703f10(char *a) {
-  if (g_adf710 != 0 && g_adf710->f20c != 0) {
+  if (((Unk703f10Obj *)nuapi.current_gscene) != 0 && ((Unk703f10Obj *)nuapi.current_gscene)->f20c != 0) {
     nuvec_s v[7];
-    NuIrradianceApply(g_adf710->f20c, (nuvec_s *)(a + 0x30), &v[4], &v[1]);
-    v[0].x = g_unkadf700;
-    v[0].y = g_unkadf704;
-    v[0].z = g_unkadf708;
+    NuIrradianceApply(((Unk703f10Obj *)nuapi.current_gscene)->f20c, (nuvec_s *)(a + 0x30), &v[4], &v[1]);
+    v[0].x = nuapi.unkb8[0];
+    v[0].y = nuapi.unkb8[1];
+    v[0].z = nuapi.unkb8[2];
     SetGlobalsAndCall(&v[1], &v[4], &v[2], &v[5], &v[3], &v[6]);
     PCGlobalLightingState.f_0 = v[0];
     NuRndrSetAmbientLightPS(&v[0]);
@@ -827,7 +823,7 @@ void FUN_00703fc0(char *a, nuvec_s *out) {
   out->y = 0.0f;
   out->z = 0.0f;
   void *obj;
-  if (g_adf710 != 0 && (obj = g_adf710->f20c) != 0) {
+  if (((Unk703f10Obj *)nuapi.current_gscene) != 0 && (obj = ((Unk703f10Obj *)nuapi.current_gscene)->f20c) != 0) {
     nuvec_s p[3];
     nuvec_s axes[3];
     if (NuIrradianceApply(obj, (nuvec_s *)(a + 0x30), p, axes)) {
@@ -844,8 +840,8 @@ void FUN_00703fc0(char *a, nuvec_s *out) {
       z += p[2].z;
       out->z = z * (f64)0.33333f;
     }
-    out->x += g_unkadf700;
-    out->y += g_unkadf704;
-    out->z += g_unkadf708;
+    out->x += nuapi.unkb8[0];
+    out->y += nuapi.unkb8[1];
+    out->z += nuapi.unkb8[2];
   }
 }

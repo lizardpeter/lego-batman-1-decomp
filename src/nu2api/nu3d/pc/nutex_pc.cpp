@@ -34,6 +34,7 @@
 #include "../unk_00528e10_api.h"
 #include "../unk_0069c950_api.h"
 #include "../../nuwin32/pcdevicestatecache.h"
+#include "../../nucore/nuapi_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006e42b0
@@ -725,7 +726,6 @@ u32 *PCGraphicsEffectTextureSampler(nueffecttex_s *texture) {
 
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 
-extern i32 g_unkadf68c;
 
 // FUNCTION: LEGOBATMAN 0x006e5170
 i32 Unk_006e5170(nueffecttex_s *p) { return p->f30; }
@@ -759,14 +759,14 @@ void PCGraphicsResizeEffectTexture(nueffecttex_s *texture, i32 width,
 // FUNCTION: LEGOBATMAN 0x006e5270
 void SetUnk6e5270Value(nueffecttex_s *p) {
   if (p != NULL) {
-    p->f30 = g_unkadf68c;
+    p->f30 = nuapi.frame_count;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x006e5290
 void SetUnk6e5290Value(nueffecttex_s *p) {
   if (p != NULL) {
-    p->f34 = g_unkadf68c;
+    p->f34 = nuapi.frame_count;
   }
 }
 

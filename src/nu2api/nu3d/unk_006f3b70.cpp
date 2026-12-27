@@ -48,6 +48,7 @@
 #include "unk_007040c0_api.h"
 #include <d3dx9math.h>
 #include "../nuwin32/pcdevicestatecache.h"
+#include "../nucore/nuapi_unk.h"
 
 // Stand-in for 0x006e40d0 (lives in nucore/pc/nufile_pc.cpp): the empty error
 // report; its callers know it clobbers nothing.
@@ -3333,8 +3334,6 @@ struct Unk006f4a80Vp {
   i32 x, y, w, h;
   f32 minz, maxz;
 };
-// GLOBAL: LEGOBATMAN 0x00adf68c
-extern i32 g_unkadf68c;
 
 static __inline void SetVp6f4a80(i32 x, i32 y, i32 w, i32 h) {
   g_nutex_viewport.MinZ = 0.0f;
@@ -3351,7 +3350,7 @@ static __forceinline void SetTargets6f4a80(nueffecttex_s *color,
                                            nueffecttex_s *depth, u32 level) {
   CD3DCore *core = &d3dCore;
   if (color) {
-    color->f30 = ((u32)g_unkadf68c);
+    color->f30 = ((u32)nuapi.frame_count);
     g_unk029dddd0.AttachTex2D(color, level, 0);
     core->FUN_0052d130(&g_unk029dddd0, 0);
   } else {
@@ -3495,8 +3494,6 @@ struct Unk006f4d60Blk {
 };
 void *FUN_006eb4c0(RndrGlobal *g);
 void *DisplayListBuildVertexGroupPacket(void *unused);
-// GLOBAL: LEGOBATMAN 0x00adf68c
-extern i32 g_unkadf68c;
 struct Blk8;
 // GLOBAL: LEGOBATMAN 0x029f1920
 Unk_029f1920_s g_unk029f1920;
@@ -3537,7 +3534,7 @@ void FUN_006f4d60(PartList_s *list_in, void *global_in) {
       cursor = ((Unk006f16d0Cursor *)NuDisplayListStreamCursor);
       global->cache1f0 = cursor->p;
       *(i32 *)cursor->p = ((i16)global->id18 + 5) * (global->global_id + 13) +
-                          ((u32)g_unkadf68c);
+                          ((u32)nuapi.frame_count);
       cursor->p += 4;
       *(DLMtx *)cursor->p = global->camera_matrix;
       cursor->p += 0x40;
@@ -3937,7 +3934,7 @@ void FUN_006f5590(void) {
       if (m > 2) {
         if (m == 4) {
           if (g_unk029dcc28 != 0) {
-            g_unk029dcc28->f34 = ((u32)g_unkadf68c);
+            g_unk029dcc28->f34 = ((u32)nuapi.frame_count);
           }
         }
       } else {
@@ -3956,11 +3953,11 @@ void FUN_006f5590(void) {
     white[2] = 1.0f;
     white[3] = 1.0f;
     PCDeviceSetPixelShaderConstantsF(0x85, white, 1);
-    if (((char)g_PCSettings.shadows_enabled)) {
+    if ((char)g_PCSettings.shadows_enabled) {
       PCDeviceSetRenderState(0xa8, 1);
       PCDeviceSetRenderState(0x3a, 0x80);
       d3dCore.FUN_0052b200();
-      if (((char)g_PCSettings.shadows_enabled)) {
+      if ((char)g_PCSettings.shadows_enabled) {
         PCDeviceSetRenderState(0xa8, 2);
         PCDeviceSetRenderState(0x3a, 0x40);
         d3dCore.FUN_0052b200();
@@ -4797,7 +4794,7 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     PCDeviceSetPixelShaderConstantsF(0, ShaderUniformRecords[67].values, 1);
     if (o->f99 == 0x97) {
       if (g_unk029dcc08) {
-        g_unk029dcc08->f30 = ((u32)g_unkadf68c);
+        g_unk029dcc08->f30 = ((u32)nuapi.frame_count);
       }
       FUN_006ea4b0(g_unk029dcc08);
       if (g_unk029dcc08) {
@@ -5433,7 +5430,7 @@ void FUN_006f6d20(void) {
         if (m > 2) {
           if (m == 4) {
             if (g_unk029dcc28 != 0) {
-              g_unk029dcc28->f34 = ((u32)g_unkadf68c);
+              g_unk029dcc28->f34 = ((u32)nuapi.frame_count);
             }
           }
         } else {
@@ -6132,7 +6129,7 @@ static __forceinline void Unk6f8280Target(nueffecttex_s *tex) {
   nueffecttex_s *color = tex;
   nueffecttex_s *zero = 0;
   if (color) {
-    color->f30 = ((u32)g_unkadf68c);
+    color->f30 = ((u32)nuapi.frame_count);
     g_unk029dddd0.AttachTex2D(color, 0, (char)(u32)zero);
     core->FUN_0052d130(&g_unk029dddd0, (i32)zero);
   } else {
@@ -7146,7 +7143,7 @@ static void FUN_006f9820(Unk6f9820Obj *obj, char skip_post) {
       if (m > 2) {
         if (m == 4) {
           if (g_unk029dcc28 != 0) {
-            g_unk029dcc28->f34 = ((u32)g_unkadf68c);
+            g_unk029dcc28->f34 = ((u32)nuapi.frame_count);
           }
         }
       } else {

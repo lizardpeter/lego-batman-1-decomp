@@ -35,6 +35,7 @@
 #include "d3dCore.h"
 #include "../../lib/nvapi/nvapi.h"
 #include "d3dCore_vars.h"
+#include "../../nu2api/nucore/nuapi_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCore d3dCore;
@@ -442,7 +443,6 @@ struct Unk_0052a270_s {
 // FUNCTION: LEGOBATMAN 0x0052a270
 void Unk_0052a270_s::Set(u8 v) { value = v; }
 
-extern i32 g_unk00adf658;
 
 // FUNCTION: LEGOBATMAN 0x0052a280
 void CD3DCore::ApplyAspectMode(i32 mode) {
@@ -452,7 +452,7 @@ void CD3DCore::ApplyAspectMode(i32 mode) {
   if (v == 3) {
     v = nominal_aspect2;
   }
-  g_unk00adf658 = v;
+  nuapi.video_aspect = v;
 }
 
 struct Unk_0052a2c0_s {
@@ -2425,7 +2425,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
   if (g_PCSettings.widescreen != 3) {
     aspect_mode = g_PCSettings.widescreen;
   }
-  g_unk00adf658 = aspect_mode;
+  nuapi.video_aspect = aspect_mode;
   if (s->pp.Windowed != 0) {
     s->current_mode =
         FindNearestMode(s->pp.BackBufferWidth, s->pp.BackBufferHeight,
@@ -2635,7 +2635,7 @@ void CD3DCore::FUN_0052e230() {
   if (v == 3) {
     v = nominal_aspect2;
   }
-  g_unk00adf658 = v;
+  nuapi.video_aspect = v;
   BuildDeviceFromResolution(1);
 }
 
