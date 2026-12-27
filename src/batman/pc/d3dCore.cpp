@@ -971,14 +971,6 @@ void CD3DCore::FUN_0052af60() {
 // FUNCTION: LEGOBATMAN 0x0052afb0
 i32 CD3DCore::FUN_0052afb0() { return device->EndScene(); }
 
-extern "C" void PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl);
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
-extern "C" void PCDeviceSetIndices(void *indices);
-extern "C" void PCDeviceDrawIndexedPrimitive(i32 type, i32 base_vertex,
-                                             u32 minimum_vertex,
-                                             u32 vertex_count, u32 start_index,
-                                             u32 primitive_count);
 
 // FUNCTION: LEGOBATMAN 0x0052afc0
 void CD3DCore::SetDepthSurfaceFrom(PC_EFFECT_SURFACE *holder) {
@@ -1057,8 +1049,6 @@ void CD3DCore::FUN_0052b1c0() {
   target_surfaces[2] = surface;
 }
 
-extern "C" void PCDeviceDrawPrimitive(D3DPRIMITIVETYPE type, u32 start,
-                                      u32 count);
 void Unk_006ea580(i32 *width, i32 *height);
 
 // FUNCTION: LEGOBATMAN 0x0052b200
@@ -1088,12 +1078,11 @@ void CD3DCore::FUN_0052b200() {
 void CD3DCore::DrawGrid() {
   PCDeviceSetVertexDeclaration(position_uv_declaration);
   PCDeviceSetStreamSource(0, grid_vertex_buffer, 0, 0x18);
-  PCDeviceSetIndices(grid_index_buffer);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)grid_index_buffer);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, grid_vertex_count, 0,
                                grid_triangle_count);
 }
 
-extern "C" void PCDeviceSetFVFPc(DWORD fvf);
 
 // FUNCTION: LEGOBATMAN 0x0052b2f0
 void CD3DCore::FUN_0052b2f0(char flag) {
@@ -1102,7 +1091,7 @@ void CD3DCore::FUN_0052b2f0(char flag) {
     PCDeviceSetRenderState(8, 2);
   }
   PCDeviceSetStreamSource(0, vb6a8, 0, 0xc);
-  PCDeviceSetIndices(ib6ac);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6ac);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, f6d4, 0, f6d8);
   if (flag) {
     PCDeviceSetRenderState(8, 3);
@@ -1116,7 +1105,7 @@ void CD3DCore::FUN_0052b370(char flag) {
     PCDeviceSetRenderState(8, 2);
   }
   PCDeviceSetStreamSource(0, vb6b0, 0, 0xc);
-  PCDeviceSetIndices(ib6b4);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6b4);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, f6dc, 0, f6e0);
   if (flag) {
     PCDeviceSetRenderState(8, 3);
@@ -1130,7 +1119,7 @@ void CD3DCore::FUN_0052b3f0(char flag) {
     PCDeviceSetRenderState(8, 2);
   }
   PCDeviceSetStreamSource(0, vb6a0, 0, 0xc);
-  PCDeviceSetIndices(ib6a4);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6a4);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, f6cc, 0, f6d0);
   if (flag) {
     PCDeviceSetRenderState(8, 3);
@@ -1205,7 +1194,7 @@ void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
   }
   PCDeviceSetFVFPc(0x4002);
   PCDeviceSetStreamSource(0, *(void **)((u8 *)this + 0x6b8), 0, 0x10);
-  PCDeviceSetIndices(ib6ac);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6ac);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, 8, 0, 0xc);
 }
 
@@ -1710,12 +1699,6 @@ struct Unk_VtObj2;
 i32 FUN_00531520(Unk_VtObj *o);
 void FUN_00531530(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531560(Unk_VtObj *o);
-extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
-                                           u32 vertex_format, i32 pool,
-                                           void **resource);
-extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
-                                          i32 pool, void **resource,
-                                          HANDLE *shared_handle);
 
 struct Unk52c230Vec3 {
   f32 x, y, z;
@@ -2151,7 +2134,6 @@ void CD3DCore::FUN_0052d240(struct nueffecttex_s *texture) {
 
 extern HWND g_hwnd_0ad31c4;
 void FUN_00533400();
-extern "C" i32 PCDeviceTestCooperativeLevel();
 
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0;
@@ -2161,11 +2143,6 @@ void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
 void FUN_00529c90(int mode);
 u32 FUN_00532460(void);
 void NuVideoSetBrightnessPS(void);
-extern "C" void PCDeviceEvictManagedResources();
-extern "C" void PCDeviceClear(u32 count, const RECT *rectangles, u32 flags,
-                              u32 colour, f32 depth, u32 stencil);
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
-extern "C" void PCDeviceSetSoftwareVertexProcessing(BOOL software);
 
 // CD3DCore as BuildDeviceFromResolution uses it.
 
@@ -2639,9 +2616,6 @@ void CD3DCore::FUN_0052e230() {
   BuildDeviceFromResolution(1);
 }
 
-extern "C" void
-PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
-                                IDirect3DVertexDeclaration9 **decl);
 // GLOBAL: LEGOBATMAN 0x0094dff0
 D3DVERTEXELEMENT9 g_unk0094dff0[6] = {{0, 0, 3},       {0, 16, 1, 0, 5},
                                       {255, 0, 17},    {0, 0, 1, 0, 9},

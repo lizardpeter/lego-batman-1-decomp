@@ -19,6 +19,7 @@
 #include "pcsettings.h"
 #include "unk_0051e910_api.h"
 #include "../nu2api/nucore/nuapi_unk.h"
+#include "cnuconsole_unk_api.h"
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
 CD3DCore d3dCore;
@@ -78,7 +79,6 @@ void Unk_0068f4b0(void);
 i32 NuKeyboardPlatformStartup(void);
 void NuVideoSetBrightness(float value);
 i32 FUN_0052fee0();
-extern "C" i32 PCDeviceShowCursor(i32 show);
 void NuRndrDwaInit(void);
 void FUN_006f6660(void);
 void NuDebrisViewportInit_006f5500(void);

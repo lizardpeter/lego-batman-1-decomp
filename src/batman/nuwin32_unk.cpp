@@ -224,7 +224,6 @@ extern "C" i32 FUN_00525eb0(void) {
   }
   return 1;
 }
-extern "C" i32 PCDeviceShowCursor(i32 show);
 struct HINSTANCE__;
 extern HINSTANCE__ *g_unk00ad31c0;
 struct HWND__;
@@ -553,7 +552,6 @@ extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
   g_unk009d1350 = 1;
 }
 
-extern "C" i32 PCDeviceShowCursor(i32 show);
 extern i32 g_unk0094d3a0;
 struct HICON__;
 // GLOBAL: LEGOBATMAN 0x009d1154
@@ -637,7 +635,6 @@ u32 g_pcScreenSaverEnabled;
 extern u32 g_unk0094d3c0;
 // GLOBAL: LEGOBATMAN 0x0094d3c4
 extern u32 g_unk0094d3c4;
-extern "C" i32 PCDeviceSetCursorPosition(i32 x, i32 y);
 
 // Moves the system and device cursors to a position given as screen fractions.
 // FUNCTION: LEGOBATMAN 0x00527c80

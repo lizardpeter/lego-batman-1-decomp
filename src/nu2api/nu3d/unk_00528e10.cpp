@@ -99,12 +99,9 @@ struct Unk00528eb0Vt {
   virtual void v3();
   virtual void v4();
 };
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 struct NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f3e18;
 i32 FUN_0052fee0();
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
 void FUN_006ea5f0(void);
 void PCFMVReleaseVideoResources();
 void FUN_006e5300(void);
@@ -386,19 +383,15 @@ struct UnkD3DMatrix {
     m[15] = p;
   }
 };
-extern "C" void PCDeviceSetTransform(i32 state, const void *matrix);
 
 // FUNCTION: LEGOBATMAN 0x00529680
 extern "C" void PCDeviceSetWorldIdentity(void) {
   static UnkD3DMatrix identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                                0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-  PCDeviceSetTransform(0x100, &identity);
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)0x100, (const _D3DMATRIX *)&identity);
 }
 
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-extern "C" void PCDeviceSetTextureStageState(u32 stage, u32 type, u32 value);
 
 // FUNCTION: LEGOBATMAN 0x00529710
 void PCDeviceSetDefaultRenderStates(void) {
@@ -420,8 +413,8 @@ void PCDeviceSetDefaultRenderStates(void) {
   PCDeviceSetTexture(0, 0);
   PCDeviceSetTexture(1, 0);
   PCDeviceSetRenderState(0x16, 1);
-  PCDeviceSetTextureStageState(1, 1, 1);
-  PCDeviceSetTextureStageState(1, 4, 1);
+  PCDeviceSetTextureStageState(1, (_D3DTEXTURESTAGESTATETYPE)1, 1);
+  PCDeviceSetTextureStageState(1, (_D3DTEXTURESTAGESTATETYPE)4, 1);
 }
 
 // FUNCTION: LEGOBATMAN 0x005297e0

@@ -19,6 +19,7 @@
 
 #include "../../nu2api/nucore/nupad_gen_api.h"
 #include "../pcsettings.h"
+#include "../cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005262c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -954,7 +955,6 @@ extern i32 g_unk009d1370;
 // GLOBAL: LEGOBATMAN 0x00850fe4
 extern f32 g_unk00850fe4;
 i32 FUN_0052fee0();
-extern "C" i32 PCDeviceShowCursor(i32 show);
 extern "C" void PcKeyUp(i32 scan_code);
 extern "C" void PcKeyDown(i32 scan_code);
 

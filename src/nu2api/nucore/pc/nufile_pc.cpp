@@ -488,15 +488,3 @@ void NetStatCounters::Clear() {
   values[2] = 0;
   values[3] = 0;
 }
-
-// FUNCTION: LEGOBATMAN 0x006e40c0
-void Unk_006e40c0(void *) {}
-
-// FUNCTION: LEGOBATMAN 0x006e40d0
-void Unk_006e40d0(...) {}
-
-// FUNCTION: LEGOBATMAN 0x006e40e0
-void Unk_006e40e0(void) {}
-
-// FUNCTION: LEGOBATMAN 0x006e40f0
-void Unk_006e40f0(void) {}

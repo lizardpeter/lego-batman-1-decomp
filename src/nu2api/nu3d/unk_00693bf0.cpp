@@ -8,6 +8,7 @@
 
 #include "../nucore/numem_unk_api.h"
 #include "../numath/nuvec_unk_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00693bf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -265,10 +266,6 @@ void FUN_00694070(u32 *key, nushadermtldesc_s const *desc,
 // FUNCTION: LEGOBATMAN 0x006940b0
 i32 PC_SHADER_PARAMETER_LOCAL::IsBound() { return register_index >= 0; }
 
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
 
 // FUNCTION: LEGOBATMAN 0x006940c0
 void PC_SHADER_PARAMETER_LOCAL::SetValues(i32 first_element, i32 count,

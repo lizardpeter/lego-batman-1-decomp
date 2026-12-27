@@ -57,9 +57,6 @@ struct PC_DL_FACEON_DRAW_PACKET {
   void *vertex_buffer;
   u32 first_vertex;
 };
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
-extern "C" void PCDeviceDrawPrimitive(u32 type, u32 start, u32 count);
 
 
 static inline f32 FogFarOr(f32 zero, f32 v) { return v <= zero ? 30000.0f : v; }
@@ -290,33 +287,33 @@ void Unk_006ebd10(Unk006ebd10Prim *p) {
     switch (p->type) {
     case 16:
       if (p->count > 2) {
-        PCDeviceDrawPrimitive(4, p->start, p->count / 3);
+        PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, p->start, p->count / 3);
       }
       break;
     case 15:
       if (p->count > 1) {
-        PCDeviceDrawPrimitive(3, p->start, p->count - 1);
+        PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)3, p->start, p->count - 1);
       }
       break;
     case 13:
       if (p->count > 2) {
-        PCDeviceDrawPrimitive(5, p->start, p->count - 2);
+        PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)5, p->start, p->count - 2);
       }
       break;
     case 14:
       if (p->count > 1) {
-        PCDeviceDrawPrimitive(2, p->start, p->count >> 1);
+        PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)2, p->start, p->count >> 1);
       }
       break;
     case 12:
       if (p->count > 2) {
-        PCDeviceDrawPrimitive(4, p->start, p->count / 3);
+        PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, p->start, p->count / 3);
       }
       break;
     case 18: {
       f32 size = 32.0f;
       PCDeviceSetRenderState(0x9a, *(u32 *)&size);
-      PCDeviceDrawPrimitive(1, p->start, p->count);
+      PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)1, p->start, p->count);
       size = 1.0f;
       PCDeviceSetRenderState(0x9a, *(u32 *)&size);
       break;
@@ -511,7 +508,7 @@ void NuDisplayListDrawFaceOn(void *arg) {
     return;
   }
   PCDeviceSetStreamSource(0, packet->vertex_buffer, 0, 32);
-  PCDeviceDrawPrimitive(4, packet->first_vertex, packet->primitive_count * 2u);
+  PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, packet->first_vertex, packet->primitive_count * 2u);
 }
 
 struct RndrVec5View {
@@ -534,8 +531,6 @@ struct RndrFaceMat {
   u32 attribs;
 };
 extern i32 g_unk009a1a7c;
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
 
 // FUNCTION: LEGOBATMAN 0x006ec3c0
 void NuDisplayListFaceOnTransform(void *arg) {
@@ -739,8 +734,6 @@ void NuRndrSetVec006ec7f0(RndrVec5View *p) {
   FUN_00692d10(0x37, v);
 }
 
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 struct RndrTexState006ec890 {
   i32 mode;
   i32 tex;
@@ -1048,13 +1041,15 @@ void PCFogRestoreColour(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ecd20
-void PCFogSetRange(u32 start, u32 end) {
-  PCDeviceSetRenderState(0x24, start);
-  PCDeviceSetRenderState(0x25, end);
+void PCFogSetRange(f32 start, f32 end) {
+  PCDeviceSetRenderState(0x24, *(u32 *)&start);
+  PCDeviceSetRenderState(0x25, *(u32 *)&end);
 }
 
 // FUNCTION: LEGOBATMAN 0x006ecd40
-void Unk_006ecd40(u32 value) { PCDeviceSetRenderState(0x26, value); }
+void PCFogSetDensity(f32 density) {
+  PCDeviceSetRenderState(0x26, *(u32 *)&density);
+}
 
 // GLOBAL: LEGOBATMAN 0x029dccb4
 i32 PCFogEnabled;
@@ -1370,9 +1365,6 @@ struct RndrVtx2d {
   f32 uv[2];        // 0x14
 };
 
-extern "C" void PCDeviceSetVertexDeclaration(void *decl);
-extern "C" void PCDeviceDrawPrimitiveUPPc(i32 type, u32 count,
-                                          const void *vertices, u32 stride);
 
 // GLOBAL: LEGOBATMAN 0x029dcca0
 i32 g_unk029dcca0;
@@ -2085,13 +2077,9 @@ extern "C" i32 NuRndrSetSpecularLightPS(const NUVEC *direction,
   return 1;
 }
 
-extern "C" void PCDeviceReleaseTexture(void **texture);
 struct Unk_VtObj2;
 Unk_VtObj2 *NuDebrisVertexBuffers[260];
 
-extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
-                                           u32 vertex_format, i32 pool,
-                                           void **resource);
 i32 NuDebrisVertexBufferSize;
 struct DebrisVertex;
 // GLOBAL: LEGOBATMAN 0x029dcd24
@@ -2105,7 +2093,7 @@ void NuRndrReleaseTextures(void) {
   for (void **p = ((void **)&NuDebrisVertexBuffers);
        p != ((void **)&NuDebrisVertexBuffers) + 4; p++) {
     NudxFw_D3DBeginCriticalSection();
-    PCDeviceReleaseTexture(p);
+    PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)p);
     NudxFw_D3DEndCriticalSection();
   }
 }
@@ -2144,7 +2132,7 @@ void NuDisplayListDrawDebris(void *arg) {
     PCDeviceSetStreamSource(
         0, (void *)((void **)&NuDebrisVertexBuffers)[packet->buffer_index], 0,
         24);
-    PCDeviceDrawPrimitive(4, packet->first_vertex, packet->vertex_count / 3u);
+    PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, packet->first_vertex, packet->vertex_count / 3u);
   }
 }
 

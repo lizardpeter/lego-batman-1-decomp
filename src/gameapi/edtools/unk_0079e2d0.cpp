@@ -28,6 +28,7 @@
 #include "edclassinterface.h"
 #include "leveleditor.h"
 #include "unk_0079e2d0_vars.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // saga: SpecialObject; only the special is evidenced.
 struct EDSPECIALOBJECT_s {
@@ -3887,9 +3888,6 @@ i32 g_unk02a141a8;
 // GLOBAL: LEGOBATMAN 0x02a141b0
 Unk007a4660Entry g_unk02a141b0[256];
 
-extern "C" void
-PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
-                                IDirect3DVertexDeclaration9 **decl);
 
 static __forceinline void Unk007a46d0ElementSet(D3DVERTEXELEMENT9 *element,
                                                 i32 stream, i32 offset,

@@ -162,11 +162,6 @@ struct MovieVB {
   MovieVBVtbl *vtbl;
 };
 
-extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage, u32 pool,
-                                           u32 fvf, void *out);
-extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
-                                          i32 pool, void **resource,
-                                          struct HANDLE *shared_handle);
 
 struct Unk_VtObj;
 i32 FUN_00531520(Unk_VtObj *o);
@@ -772,8 +767,6 @@ i32 g_unk_009d0a10;
 i32 g_unk_009d0a14;
 
 
-extern "C" void PCDeviceClear(u32 count, const struct RECT *rectangles,
-                              u32 flags, u32 colour, f32 depth, u32 stencil);
 
 // FUNCTION: LEGOBATMAN 0x006ea3e0
 void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
@@ -922,26 +915,15 @@ extern i32 PCShadowPacketSequence;
 extern i32 PCShadowPacketCount;
 
 extern i32 g_unk029dcc50;
-extern "C" void PCDeviceReleaseTexture(void **texture);
 struct UnkIBuf;
 extern UnkIBuf *g_unk029dcc44;
 
-extern "C" void PCDeviceDrawPrimitiveUPPc(i32 type, u32 count, void *data,
-                                          u32 stride);
 extern i32 g_unk029f4634;
 extern char *g_unk029f4638;
 extern u32 g_unk029f463c;
 extern u32 *g_unk029e3c58;
 extern i32 *g_unk029ee870;
 
-extern "C" void PCDeviceSetVertexShader(struct IDirect3DVertexShader9 *shader);
-extern "C" void PCDeviceSetPixelShader(struct IDirect3DPixelShader9 *shader);
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-extern "C" void PCDeviceSetTextureStageState(u32 stage, u32 type, u32 value);
-extern "C" void PCDeviceSetVertexDeclaration(void *decl);
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
-extern "C" void PCDeviceDrawPrimitive(i32 type, u32 start, u32 count);
 struct MovieVB;
 MovieVB *g_unk029dcc30_vb;
 
@@ -954,7 +936,7 @@ void MovieGrab_CreateQuadVB() {
     g_unk029dcc30_vb->vtbl->Release(g_unk029dcc30_vb);
     g_unk029dcc30_vb = 0;
   }
-  PCDeviceCreateVertexBuffer(0x70, 0, 0, 1, &g_unk029dcc30_vb);
+  PCDeviceCreateVertexBuffer(0x70, 0, 0, 1, (void **)&g_unk029dcc30_vb);
   if (g_unk029dcc30_vb->vtbl->Lock(g_unk029dcc30_vb, 0, 0, (void **)&v, 0) >=
       0) {
     v[0].x = 0.0f;
@@ -989,12 +971,12 @@ void MovieGrab_SetupQuadState() {
   PCDeviceSetRenderState(0x89, 0);
   PCDeviceSetRenderState(0x1d, 0);
   PCDeviceSetTexture(0, 0);
-  PCDeviceSetTextureStageState(0, 1, 2);
-  PCDeviceSetTextureStageState(0, 2, 0);
-  PCDeviceSetTextureStageState(0, 4, 2);
-  PCDeviceSetTextureStageState(0, 5, 0);
-  PCDeviceSetTextureStageState(1, 1, 1);
-  PCDeviceSetTextureStageState(1, 4, 1);
+  PCDeviceSetTextureStageState(0, (_D3DTEXTURESTAGESTATETYPE)1, 2);
+  PCDeviceSetTextureStageState(0, (_D3DTEXTURESTAGESTATETYPE)2, 0);
+  PCDeviceSetTextureStageState(0, (_D3DTEXTURESTAGESTATETYPE)4, 2);
+  PCDeviceSetTextureStageState(0, (_D3DTEXTURESTAGESTATETYPE)5, 0);
+  PCDeviceSetTextureStageState(1, (_D3DTEXTURESTAGESTATETYPE)1, 1);
+  PCDeviceSetTextureStageState(1, (_D3DTEXTURESTAGESTATETYPE)4, 1);
   PCDeviceSetRenderState(0x34, 1);
   PCDeviceSetRenderState(0xb9, 0);
   PCDeviceSetRenderState(0x38, 6);
@@ -1013,7 +995,7 @@ void MovieGrab_SetupQuadState() {
   PCDeviceSetRenderState(0x14, 7);
   PCDeviceSetVertexDeclaration(d3dCore.screen_uv_declaration);
   PCDeviceSetStreamSource(0, (void *)g_unk029dcc30_vb, 0, 0x1c);
-  PCDeviceDrawPrimitive(6, 0, 2);
+  PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)6, 0, 2);
 }
 
 // FUNCTION: LEGOBATMAN 0x006ea930
@@ -1042,7 +1024,7 @@ void FUN_006ea9b0() {
   PCDeviceSetPixelShader(0);
   PCDeviceSetTexture(0, 0);
   PCDeviceSetWorldIdentity();
-  PCDeviceSetVertexDeclaration(g_unk029dcc40);
+  PCDeviceSetVertexDeclaration((IDirect3DVertexDeclaration9 *)g_unk029dcc40);
   PCDeviceSetRenderState(0xe, 0);
   PCDeviceSetRenderState(7, 1);
   PCDeviceSetRenderState(0x17, 4);
@@ -1080,11 +1062,11 @@ void FUN_006ea9b0() {
 }
 
 // FUNCTION: LEGOBATMAN 0x006eab50
-void FUN_006eab50() { PCDeviceReleaseTexture((void **)&g_unk029dcc44); }
+void FUN_006eab50() { PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&g_unk029dcc44); }
 
 // FUNCTION: LEGOBATMAN 0x006eab60
 void MovieReleaseTextureAndFinish() {
-  PCDeviceReleaseTexture((void **)&g_unk029dcc44);
+  PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&g_unk029dcc44);
   MovieGrab_CreateQuadVB();
 }
 

@@ -65,10 +65,6 @@ static void NuVecCrossInline(f32 *out, f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x006e4280
 static f32 NuVecMagSqrInline(f32 *v);
 
-// d3dCalls.cpp / d3dApiCalls.cpp wrappers (batman/), not yet named.
-extern "C" void PCDeviceReleaseTexture(IDirect3DBaseTexture9 **tex);
-extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *p);
-extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *p);
 
 // GLOBAL: LEGOBATMAN 0x029dcbd4
 int g_nutex_029dcbd4;
@@ -254,7 +250,6 @@ struct Unk_006e44e0_s {
 // FUNCTION: LEGOBATMAN 0x006e44e0
 u8 Unk_006e44e0_s::Get() { return value; }
 
-extern "C" void PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl);
 
 // FUNCTION: LEGOBATMAN 0x006e44f0
 void CD3DCore::FUN_006e44f0() {
@@ -613,10 +608,6 @@ void FUN_006e4dd0(nueffecttex_s *t) {
 
 extern i32 g_menuMultisampleMode;
 extern i32 g_menuMultisampleLevels[5];
-extern "C" void PCDeviceCreateDepthSurface(u32 width, u32 height, i32 format,
-                                           i32 multisample, u32 quality,
-                                           BOOL discard, void **surface,
-                                           HANDLE *shared_handle);
 
 static inline void SamplerReset_006e5060(void **tuple) {
   *(i32 *)(tuple + 1) = 0;
@@ -725,7 +716,6 @@ u32 *PCGraphicsEffectTextureSampler(nueffecttex_s *texture) {
   return &texture->flags;
 }
 
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 
 
 // FUNCTION: LEGOBATMAN 0x006e5170
@@ -2643,11 +2633,6 @@ struct WaterVertex { // 0x24
 struct Unk_VtObj2;
 struct Unk_VtObj;
 i32 FUN_00531520(Unk_VtObj *o);
-extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
-                                           u32 vertex_format, i32 pool,
-                                           void **resource);
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
 
 // FUNCTION: LEGOBATMAN 0x006e6da0
 void _NuWaterPrepareVertexData(i32 unused, WaterGeom *geom,
@@ -2705,10 +2690,6 @@ void FUN_006e6fc0(void) { Unk_006e40e0(); }
 // FUNCTION: LEGOBATMAN 0x006e6fd0
 void Unk_006e6fd0(void) { Unk_006e40e0(); }
 
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
 
 // FUNCTION: LEGOBATMAN 0x006e6fe0
 static __declspec(noinline) void Unk_006e6fe0(u32 reg, i32 floats,
@@ -2922,7 +2903,6 @@ void Unk_InlineUser_VecWrap_006e4250(f32 *v) {
   NuVecMtxTransformInline(v, v + 4, v + 8);
 }
 
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 
 // FUNCTION: LEGOBATMAN 0x006e7480
 i32 Unk_006e7480(i32 a) { return a; }

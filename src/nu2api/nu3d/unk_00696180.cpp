@@ -22,6 +22,7 @@
 #include "pc/nutex_pc_api.h"
 #include "unk_0069c950_api.h"
 #include "../nucore/nuapi_unk.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00696180
 static f32 NuSinApprox(i32 angle);
@@ -95,10 +96,6 @@ struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
 
 void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
 
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
 
 // FUNCTION: LEGOBATMAN 0x00696260
 // from saga-pc nu2api/nushaderobject.cpp
@@ -156,7 +153,6 @@ struct NuShaderObject {                         // size 0x4d8
   u32 stage_flags;                              // 0x4d4
 };
 
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 
 // FUNCTION: LEGOBATMAN 0x00696340
 static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
@@ -336,7 +332,6 @@ struct ShaderParamTableView;
 struct Unk0069cb00Material;
 void FUN_0069cb00(ShaderParamTableView *shader, Unk0069cb00Material *material);
 void FUN_006ea520(i32 v);
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 f32 NuVec4Unk00969f00(void);
 i32 ClampPositiveF32(f32 x);
 

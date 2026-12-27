@@ -155,12 +155,6 @@ void FUN_00530350();
 i32 FUN_00531520(Unk_VtObj *o);
 extern "C" void PcInputEndFrame(void);
 extern "C" void PCDeviceResetSamplerDefaults(void);
-extern "C" void PCDeviceClear(u32 count, const RECT *rectangles, u32 flags,
-                              u32 colour, f32 depth, u32 stencil);
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-extern "C" void PCDeviceSetTransform(i32 state, const void *matrix);
 void FUN_00692d50(i32 a, i32 b, i32 c, i32 d);
 struct ShaderPair;
 void FUN_006ea9b0();
@@ -283,8 +277,8 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   PCDeviceSetStreamSource(1, 0, 0, 0);
   PCDeviceSetStreamSource(2, 0, 0, 0);
   PCDeviceSetStreamSource(3, 0, 0, 0);
-  PCDeviceSetTransform(2, NuCameraGetViewportMtx());
-  PCDeviceSetTransform(3, NuCameraGetScissorMtx());
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)2, (const _D3DMATRIX *)NuCameraGetViewportMtx());
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)3, (const _D3DMATRIX *)NuCameraGetScissorMtx());
   NuShaderManagerBindShader(0);
   g_nutex_029dcbec = 0;
   g_nutex_029dcbf0 = 0;
@@ -556,75 +550,17 @@ struct Vec006fb500 {
   Iter006fb4a0 End();
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb4a0
-Iter006fb4a0 Vec006fb4a0::Begin() {
-  return Iter006fb4a0(first, first, last, this);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb4d0
-Iter006fb4a0 Vec006fb4a0::End() {
-  return Iter006fb4a0(last, first, last, this);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb500
-Iter006fb4a0 Vec006fb500::Begin() {
-  return Iter006fb4a0(first, first, last, this);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb530
-Iter006fb4a0 Vec006fb500::End() {
-  return Iter006fb4a0(last, first, last, this);
-}
 
-static inline Unk006fbCat Unk006fbPtrCat() {
-  Unk006fbCat cat;
-  return cat;
-}
 
-// These two lie among the functions of unk_006f3b70.cpp, but there VC8 would
-// know that CopyPairs and CopyPairs2 ignore the last three arguments.
-static inline Unk006fbCat Unk006fa5d0PtrCat(u32 *const &) {
-  Unk006fbCat cat;
-  return cat;
-}
 
-static inline u32 *Unk006fa5d0UninitMove(u32 *first, u32 *last, u32 *dest,
-                                         void *al, Unk006fbCat cat) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs(first, last, dest, al, cat, t);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fa5d0
-u32 *FUN_006fa5d0(u32 *first, u32 *last, u32 *dest, void *al) {
-  return Unk006fa5d0UninitMove(first, last, dest, al, Unk006fa5d0PtrCat(last));
-}
 
-static inline u32 *Unk006fa600UninitMove(u32 *first, u32 *last, u32 *dest,
-                                         void *al, Unk006fbCat cat) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs2(first, last, dest, al, cat, t);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fa600
-u32 *FUN_006fa600(u32 *first, u32 *last, u32 *dest, void *al) {
-  return Unk006fa600UninitMove(first, last, dest, al, Unk006fa5d0PtrCat(last));
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb560
-void FUN_006fb560(u32 *dest, u32 count, u32 *src, void *al) {
-  Unk006fbTag t;
-  t.c = 0;
-  FillPairs(dest, count, src, al, Unk006fbPtrCat(), t);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb590
-void FUN_006fb590(u32 *dest, u32 count, u32 *src, void *al) {
-  Unk006fbTag t;
-  t.c = 0;
-  FillPairs2(dest, count, src, al, Unk006fbPtrCat(), t);
-}
 
 struct VecTidy006fb7d0 {
   u32 pad0;
@@ -643,78 +579,22 @@ struct Elem8_006fb5d0 {
   u32 b;
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb5c0
-void Unk_006fb5c0(void) {}
 
-// FUNCTION: LEGOBATMAN 0x006fb5d0
-Elem8_006fb5d0 *CopyBackward8(Elem8_006fb5d0 *first, Elem8_006fb5d0 *last,
-                              Elem8_006fb5d0 *dest_end) {
-  return stdext::unchecked_copy_backward(first, last, dest_end);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb610
-void Unk_006fb610(void) {}
 
-// FUNCTION: LEGOBATMAN 0x006fb620
-Elem8_006fb5d0 *MoveBackward8(Elem8_006fb5d0 *first, Elem8_006fb5d0 *last,
-                              Elem8_006fb5d0 *dest_end) {
-  return stdext::_Unchecked_move_backward(first, last, dest_end);
-}
 
-// VC8 <memory>: _Unchecked_uninitialized_move passes _Move_cat(dest) and a tag
-// to _Uninit_move, which drops both for unchecked_uninitialized_copy.
-static inline Unk006fbCat Unk006fbMoveCat(u32 *const &) {
-  Unk006fbCat cat;
-  return cat;
-}
-static inline u32 *Unk006fbCopyCat(u32 *first, u32 *last, u32 *dest, void *al,
-                                   Unk006fbCat cat) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs(first, last, dest, al, cat, t);
-}
-static inline u32 *Unk006fbCopyCat2(u32 *first, u32 *last, u32 *dest, void *al,
-                                    Unk006fbCat cat) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs2(first, last, dest, al, cat, t);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb660
-u32 *FUN_006fb660(u32 *first, u32 *last, u32 *dest, void *al, Unk006fbCat,
-                  Unk006fbTag) {
-  return Unk006fbCopyCat(first, last, dest, al, Unk006fbMoveCat(dest));
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb680
-u32 *FUN_006fb680(u32 *first, u32 *last, u32 *dest, void *al, Unk006fbCat,
-                  Unk006fbTag) {
-  return Unk006fbCopyCat2(first, last, dest, al, Unk006fbMoveCat(dest));
-}
 
 struct Unk006fb6a0Obj {
   __declspec(noinline) u32 *Run(u32 *a, u32 b, u32 *c);
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb6a0
-u32 *Unk006fb6a0Obj::Run(u32 *a, u32 b, u32 *c) {
-  Unk006fbTag t;
-  t.c = 0;
-  FillPairs(a, b, c, this, Unk006fbPtrCat(), t);
-  return a + b * 2;
-}
 
 struct Unk006fb6e0Obj {
   __declspec(noinline) u32 *Run(u32 *a, u32 b, u32 *c);
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb6e0
-u32 *Unk006fb6e0Obj::Run(u32 *a, u32 b, u32 *c) {
-  Unk006fbTag t;
-  t.c = 0;
-  FillPairs2(a, b, c, this, Unk006fbPtrCat(), t);
-  return a + b * 2;
-}
 
 struct VecDtor006fb7a0 {
   u32 pad0;
@@ -724,115 +604,27 @@ struct VecDtor006fb7a0 {
   ~VecDtor006fb7a0();
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb720
-void __stdcall Unk_006fb720(i32 a, i32 b) {}
 
-// FUNCTION: LEGOBATMAN 0x006fb730
-void __stdcall Unk_006fb730(i32 a, i32 b) {}
 
-static inline u32 *Unk006fbUninitCopy(u32 *first, u32 *last, u32 *dest,
-                                      void *al) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs(first, last, dest, al, Unk006fbPtrCat(), t);
-}
-static inline u32 *Unk006fbUninitMove(u32 *first, u32 *last, u32 *dest,
-                                      void *al, Unk006fbCat) {
-  return Unk006fbUninitCopy(first, last, dest, al);
-}
-static inline u32 *Unk006fbUninitCopy2(u32 *first, u32 *last, u32 *dest,
-                                       void *al) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs2(first, last, dest, al, Unk006fbPtrCat(), t);
-}
-static inline u32 *Unk006fbUninitMove2(u32 *first, u32 *last, u32 *dest,
-                                       void *al, Unk006fbCat) {
-  return Unk006fbUninitCopy2(first, last, dest, al);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb740
-u32 *FUN_006fb740(u32 *first, u32 *last, u32 *dest, void *al) {
-  return Unk006fbUninitMove(first, last, dest, al, Unk006fbMoveCat(dest));
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb770
-u32 *FUN_006fb770(u32 *first, u32 *last, u32 *dest, void *al) {
-  return Unk006fbUninitMove2(first, last, dest, al, Unk006fbMoveCat(dest));
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb7a0
-VecDtor006fb7a0::~VecDtor006fb7a0() {
-  if (first) {
-    operator delete(first);
-  }
-  first = 0;
-  last = 0;
-  end = 0;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb7d0
-void VecTidy006fb7d0::Tidy() {
-  if (first) {
-    operator delete(first);
-  }
-  first = 0;
-  last = 0;
-  end = 0;
-}
 
 struct Unk006fb800Obj {
   __declspec(noinline) u32 *Run(u32 *a, u32 *b, u32 *c);
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb800
-u32 *Unk006fb800Obj::Run(u32 *a, u32 *b, u32 *c) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs(a, b, c, this, Unk006fbPtrCat(), t);
-}
 
 struct Unk006fb830Obj {
   __declspec(noinline) u32 *Run(u32 *a, u32 *b, u32 *c);
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb830
-u32 *Unk006fb830Obj::Run(u32 *a, u32 *b, u32 *c) {
-  Unk006fbTag t;
-  t.c = 0;
-  return CopyPairs2(a, b, c, this, Unk006fbPtrCat(), t);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb860
-void VecTidy006fb7d0::Tidy2() {
-  if (first) {
-    operator delete(first);
-  }
-  first = 0;
-  last = 0;
-  end = 0;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb890
-void VecTidy006fb7d0::Tidy3() {
-  if (first) {
-    operator delete(first);
-  }
-  first = 0;
-  last = 0;
-  end = 0;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fb8c0
-void FUN_006fb8c0(void) { throw std::length_error("vector<T> too long"); }
 
-// FUNCTION: LEGOBATMAN 0x006fb940
-void FUN_006fb940(void) { throw std::length_error("vector<T> too long"); }
 
-struct POST_VERTEX_SHADER_CACHE_ENTRY {
-  u32 f0;
-  u32 f4;
-};
 struct Unk006f33b0Entry {
   u32 f0;
   u32 f4;
@@ -855,35 +647,7 @@ struct Vec006fba10 {
   bool Buy(u32 n);
 };
 
-// FUNCTION: LEGOBATMAN 0x006fb9c0
-bool Vec006fb9c0::Buy(u32 n) {
-  first = 0;
-  last = 0;
-  end = 0;
-  if (n == 0)
-    return false;
-  if (n > 0x1fffffff)
-    FUN_006fb8c0();
-  first = std::_Allocate(n, (POST_VERTEX_SHADER_CACHE_ENTRY *)0);
-  last = first;
-  end = first + n;
-  return true;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fba10
-bool Vec006fba10::Buy(u32 n) {
-  first = 0;
-  last = 0;
-  end = 0;
-  if (n == 0)
-    return false;
-  if (n > 0x1fffffff)
-    FUN_006fb940();
-  first = std::_Allocate(n, (Unk006f33b0Entry *)0);
-  last = first;
-  end = first + n;
-  return true;
-}
 
 extern "C" void _invalid_parameter_noinfo(void);
 
@@ -892,65 +656,10 @@ struct Pair006fc060 {
   u32 b;
 };
 
-struct Vec006fc060;
-// std::vector<Pair006fc060>::iterator with _SECURE_SCL's checks.
-struct Iter006fc060 {
-  Vec006fc060 *cont;
-  Pair006fc060 *ptr;
-  Iter006fc060() {}
-  Iter006fc060(Pair006fc060 *p, Vec006fc060 *c);
-  int operator-(const Iter006fc060 &r) const {
-    if (cont == 0 || cont != r.cont) {
-      _invalid_parameter_noinfo();
-    }
-    return ptr - r.ptr;
-  }
-  Iter006fc060 &operator+=(int off);
-  Iter006fc060 operator+(int off) const;
-};
 
-struct Vec006fc060 {
-  int pad0;
-  Pair006fc060 *first;
-  Pair006fc060 *last;
-  Pair006fc060 *end;
-  u32 Size() { return first == 0 ? 0 : (u32)(last - first); }
-  u32 Cap() { return first == 0 ? 0 : (u32)(end - first); }
-  Iter006fc060 Begin() { return Iter006fc060(first, this); }
-  Pair006fc060 *Umove006fba60(Pair006fc060 *f, Pair006fc060 *l,
-                              Pair006fc060 *dest);
-  Pair006fc060 *Umove006fbcc0(Pair006fc060 *f, Pair006fc060 *l,
-                              Pair006fc060 *dest);
-  void FUN_006fbcc0(Iter006fc060 where, u32 n, u32 *val);
-  Iter006fc060 FUN_006fbfd0(Iter006fc060 where, u32 *val);
-  void FUN_006fba60(Iter006fc060 where, u32 n, u32 *val);
-  Iter006fc060 FUN_006fbf40(Iter006fc060 where, u32 *val);
-  void FUN_006fc060(u32 *val);
-  void FUN_006fc0f0(u32 *val);
-};
 
-inline Iter006fc060::Iter006fc060(Pair006fc060 *p, Vec006fc060 *c) : ptr(p) {
-  if (!(c == 0 || (c->first <= p && p <= c->last))) {
-    _invalid_parameter_noinfo();
-  }
-  cont = c;
-}
 
-inline Iter006fc060 Iter006fc060::operator+(int off) const {
-  Iter006fc060 r = *this;
-  return r += off;
-}
 
-inline Iter006fc060 &Iter006fc060::operator+=(int off) {
-  if (cont == 0) {
-    _invalid_parameter_noinfo();
-  }
-  if (ptr + off > cont->last || ptr + off < cont->first) {
-    _invalid_parameter_noinfo();
-  }
-  ptr += off;
-  return *this;
-}
 
 namespace std {
 template <class T> T *_Allocate(unsigned int n, T *);
@@ -961,131 +670,9 @@ struct Pair8 {
 };
 void FUN_006fa470(Pair8 *first, Pair8 *last, const Pair8 *value);
 
-// The two are std::vector<8-byte T>::_Insert_n of VC8's <vector>, with _Umove
-// written again here: it is inlined on the growing path only.
-__forceinline Pair006fc060 *Vec006fc060::Umove006fba60(Pair006fc060 *f,
-                                                       Pair006fc060 *l,
-                                                       Pair006fc060 *dest) {
-  Unk006fbTag t;
-  t.c = 0;
-  return (Pair006fc060 *)CopyPairs((u32 *)f, (u32 *)l, (u32 *)dest, this,
-                                   Unk006fbPtrCat(), t);
-}
 
-__forceinline Pair006fc060 *Vec006fc060::Umove006fbcc0(Pair006fc060 *f,
-                                                       Pair006fc060 *l,
-                                                       Pair006fc060 *dest) {
-  Unk006fbTag t;
-  t.c = 0;
-  return (Pair006fc060 *)CopyPairs2((u32 *)f, (u32 *)l, (u32 *)dest, this,
-                                    Unk006fbPtrCat(), t);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fba60
-void Vec006fc060::FUN_006fba60(Iter006fc060 where, u32 n, u32 *val) {
-  Pair006fc060 tmp = *(Pair006fc060 *)val;
-  u32 cap = Cap();
-  if (n == 0) {
-  } else if (0x1fffffffu - Size() < n) {
-    FUN_006fb8c0();
-  } else if (cap < Size() + n) {
-    cap = 0x1fffffff - cap / 2 < cap ? 0 : cap + cap / 2;
-    if (cap < Size() + n) {
-      cap = Size() + n;
-    }
-    Pair006fc060 *nv = (Pair006fc060 *)std::_Allocate(
-        cap, (POST_VERTEX_SHADER_CACHE_ENTRY *)0);
-    Pair006fc060 *p = nv;
-    try {
-      p = Umove006fba60(first, where.ptr, nv);
-      p = (Pair006fc060 *)((Unk006fb6a0Obj *)this)
-              ->Run((u32 *)p, n, (u32 *)&tmp);
-      Umove006fba60(where.ptr, last, p);
-    } catch (...) {
-      operator delete(nv);
-      throw;
-    }
-    n += Size();
-    if (first) {
-      operator delete(first);
-    }
-    end = nv + cap;
-    last = nv + n;
-    first = nv;
-  } else if ((u32)(last - where.ptr) < n) {
-    ((Unk006fb800Obj *)this)
-        ->Run((u32 *)where.ptr, (u32 *)last, (u32 *)(where.ptr + n));
-    try {
-      ((Unk006fb6a0Obj *)this)
-          ->Run((u32 *)last, n - (u32)(last - where.ptr), (u32 *)&tmp);
-      last += n;
-      FUN_006fa470((Pair8 *)where.ptr, (Pair8 *)(last - n), (Pair8 *)&tmp);
-    } catch (...) {
-      throw;
-    }
-  } else {
-    Pair006fc060 *oldend = last;
-    last = (Pair006fc060 *)((Unk006fb800Obj *)this)
-               ->Run((u32 *)(oldend - n), (u32 *)oldend, (u32 *)last);
-    CopyBackward8((Elem8_006fb5d0 *)where.ptr, (Elem8_006fb5d0 *)(oldend - n),
-                  (Elem8_006fb5d0 *)oldend);
-    FUN_006fa470((Pair8 *)where.ptr, (Pair8 *)(where.ptr + n), (Pair8 *)&tmp);
-  }
-}
 
-// FUNCTION: LEGOBATMAN 0x006fbcc0
-void Vec006fc060::FUN_006fbcc0(Iter006fc060 where, u32 n, u32 *val) {
-  Pair006fc060 tmp = *(Pair006fc060 *)val;
-  u32 cap = Cap();
-  if (n == 0) {
-  } else if (0x1fffffffu - Size() < n) {
-    FUN_006fb940();
-  } else if (cap < Size() + n) {
-    cap = 0x1fffffff - cap / 2 < cap ? 0 : cap + cap / 2;
-    if (cap < Size() + n) {
-      cap = Size() + n;
-    }
-    Pair006fc060 *nv =
-        (Pair006fc060 *)std::_Allocate(cap, (Unk006f33b0Entry *)0);
-    Pair006fc060 *p = nv;
-    try {
-      p = Umove006fbcc0(first, where.ptr, nv);
-      p = (Pair006fc060 *)((Unk006fb6e0Obj *)this)
-              ->Run((u32 *)p, n, (u32 *)&tmp);
-      Umove006fbcc0(where.ptr, last, p);
-    } catch (...) {
-      operator delete(nv);
-      throw;
-    }
-    n += Size();
-    if (first) {
-      operator delete(first);
-    }
-    end = nv + cap;
-    last = nv + n;
-    first = nv;
-  } else if ((u32)(last - where.ptr) < n) {
-    ((Unk006fb830Obj *)this)
-        ->Run((u32 *)where.ptr, (u32 *)last, (u32 *)(where.ptr + n));
-    try {
-      ((Unk006fb6e0Obj *)this)
-          ->Run((u32 *)last, n - (u32)(last - where.ptr), (u32 *)&tmp);
-      last += n;
-      FUN_006fa4a0((Pair8B *)where.ptr, (Pair8B *)(last - n),
-                   (const Pair8B *)&tmp);
-    } catch (...) {
-      throw;
-    }
-  } else {
-    Pair006fc060 *oldend = last;
-    last = (Pair006fc060 *)((Unk006fb830Obj *)this)
-               ->Run((u32 *)(oldend - n), (u32 *)oldend, (u32 *)last);
-    MoveBackward8((Elem8_006fb5d0 *)where.ptr, (Elem8_006fb5d0 *)(oldend - n),
-                  (Elem8_006fb5d0 *)oldend);
-    FUN_006fa4a0((Pair8B *)where.ptr, (Pair8B *)(where.ptr + n),
-                 (const Pair8B *)&tmp);
-  }
-}
 
 struct Unk_006fbf20_s {
   u8 unk_00[0x4];
@@ -1095,12 +682,6 @@ struct Unk_006fbf20_s {
   Unk_006fbf20_s();
 };
 
-// FUNCTION: LEGOBATMAN 0x006fbf20
-Unk_006fbf20_s::Unk_006fbf20_s() {
-  field_04 = 0;
-  field_08 = 0;
-  field_0c = 0;
-}
 
 struct Unk_006fbf30_s {
   u8 unk_00[0x4];
@@ -1110,66 +691,10 @@ struct Unk_006fbf30_s {
   Unk_006fbf30_s();
 };
 
-// FUNCTION: LEGOBATMAN 0x006fbf30
-Unk_006fbf30_s::Unk_006fbf30_s() {
-  field_04 = 0;
-  field_08 = 0;
-  field_0c = 0;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fbf40
-Iter006fc060 Vec006fc060::FUN_006fbf40(Iter006fc060 where, u32 *val) {
-  u32 off = Size() == 0 ? 0 : where - Begin();
-  FUN_006fba60(where, 1, val);
-  return Begin() + off;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fbfd0
-Iter006fc060 Vec006fc060::FUN_006fbfd0(Iter006fc060 where, u32 *val) {
-  u32 off = Size() == 0 ? 0 : where - Begin();
-  FUN_006fbcc0(where, 1, val);
-  return Begin() + off;
-}
 
-// FUNCTION: LEGOBATMAN 0x006fc060
-void Vec006fc060::FUN_006fc060(u32 *val) {
-  if (Size() < Cap()) {
-    Pair006fc060 *w = last;
-    Unk006fbTag t;
-    t.c = 0;
-    FillPairs((u32 *)w, 1, val, this, Unk006fbPtrCat(), t);
-    last = w + 1;
-    return;
-  }
-  Pair006fc060 *w = last;
-  if (first > w) {
-    _invalid_parameter_noinfo();
-  }
-  Iter006fc060 wi;
-  wi.cont = this;
-  wi.ptr = w;
-  FUN_006fbf40(wi, val);
-}
 
-// FUNCTION: LEGOBATMAN 0x006fc0f0
-void Vec006fc060::FUN_006fc0f0(u32 *val) {
-  if (Size() < Cap()) {
-    Pair006fc060 *w = last;
-    Unk006fbTag t;
-    t.c = 0;
-    FillPairs2((u32 *)w, 1, val, this, Unk006fbPtrCat(), t);
-    last = w + 1;
-    return;
-  }
-  Pair006fc060 *w = last;
-  if (first > w) {
-    _invalid_parameter_noinfo();
-  }
-  Iter006fc060 wi;
-  wi.cont = this;
-  wi.ptr = w;
-  FUN_006fbfd0(wi, val);
-}
 
 struct POST_SHADER_PROGRAM {
   u32 vertex_shader;
@@ -1182,8 +707,19 @@ struct POST_SHADER_PROGRAM_POOL {
 
 // GLOBAL: LEGOBATMAN 0x029dd988
 POST_SHADER_PROGRAM_POOL PostShaderProgramPool;
-// A shader cache entry: {compiled shader, its token stream}.
-struct ShaderEntry006fc180 {
+// The shaders that the filters use, with the token stream that each was compiled
+// from. Mac: POST_VERTEX_SHADER_CACHE_ENTRY; the other's name follows it.
+struct POST_VERTEX_SHADER_CACHE_ENTRY {
+  void *shader;
+  const u32 *tokens;
+  void *Get() const {
+    if (shader) {
+      return shader;
+    }
+    return 0;
+  }
+};
+struct POST_PIXEL_SHADER_CACHE_ENTRY {
   void *shader;
   const u32 *tokens;
   void *Get() const {
@@ -1195,40 +731,278 @@ struct ShaderEntry006fc180 {
 };
 
 // GLOBAL: LEGOBATMAN 0x029dddb0
-std::vector<ShaderEntry006fc180> PostVertexShaderCache;
+std::vector<POST_VERTEX_SHADER_CACHE_ENTRY> PostVertexShaderCache;
 // GLOBAL: LEGOBATMAN 0x029dddc0
-std::vector<ShaderEntry006fc180> PostPixelShaderCache;
+std::vector<POST_PIXEL_SHADER_CACHE_ENTRY> PostPixelShaderCache;
 
-extern "C" void PCDeviceCreateVertexShader(const u32 *function, void **shader);
-extern "C" void PCDeviceCreatePixelShader(const u32 *function, void **shader);
+
+// SYNTHETIC: LEGOBATMAN 0x006f2fc0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::capacity
+
+// SYNTHETIC: LEGOBATMAN 0x006f2fe0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::size
+
+// SYNTHETIC: LEGOBATMAN 0x006f3000 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::allocator(void)
+
+// SYNTHETIC: LEGOBATMAN 0x006f3010 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::capacity
+
+// SYNTHETIC: LEGOBATMAN 0x006f3030 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::size
+
+// SYNTHETIC: LEGOBATMAN 0x006f3050 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::allocator(void)
+
+// SYNTHETIC: LEGOBATMAN 0x006f3060 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator*
+
+// SYNTHETIC: LEGOBATMAN 0x006f3090 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator==
+
+// SYNTHETIC: LEGOBATMAN 0x006f30c0 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator*
+
+// SYNTHETIC: LEGOBATMAN 0x006f30f0 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator==
+
+// SYNTHETIC: LEGOBATMAN 0x006f3120 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::allocator(std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY> const &)
+
+// SYNTHETIC: LEGOBATMAN 0x006f3130 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::deallocate
+
+// SYNTHETIC: LEGOBATMAN 0x006f3140 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::allocator(std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY> const &)
+
+// SYNTHETIC: LEGOBATMAN 0x006f3150 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::deallocate
+
+// SYNTHETIC: LEGOBATMAN 0x006f3160 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator++
+
+// SYNTHETIC: LEGOBATMAN 0x006f3190 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator++
+
+// SYNTHETIC: LEGOBATMAN 0x006f31c0 std::_Ranit<POST_VERTEX_SHADER_CACHE_ENTRY, int, POST_VERTEX_SHADER_CACHE_ENTRY const *, POST_VERTEX_SHADER_CACHE_ENTRY const &>::_Ranit
+
+// SYNTHETIC: LEGOBATMAN 0x006f31d0 std::_Ranit<POST_PIXEL_SHADER_CACHE_ENTRY, int, POST_PIXEL_SHADER_CACHE_ENTRY const *, POST_PIXEL_SHADER_CACHE_ENTRY const &>::_Ranit
+
+// SYNTHETIC: LEGOBATMAN 0x006f31e0 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::max_size
+
+// SYNTHETIC: LEGOBATMAN 0x006f31f0 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::max_size
+
+// SYNTHETIC: LEGOBATMAN 0x006f3200 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator-
+
+// SYNTHETIC: LEGOBATMAN 0x006f3230 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator-
+
+// SYNTHETIC: LEGOBATMAN 0x006f3260 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator+=
+
+// SYNTHETIC: LEGOBATMAN 0x006f32a0 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator+=
+
+// SYNTHETIC: LEGOBATMAN 0x006f3350 std::_Allocate<POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f33b0 std::_Allocate<POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f3440 std::_Ptr_cat<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f3450 std::_Ptr_cat<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f3460 std::_Fill<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f3490 std::_Iter_random<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f34a0 std::_Move_cat<POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f34b0 std::_Fill<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f34e0 std::_Iter_random<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f34f0 std::_Move_cat<POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f3570 std::_Checked_base<POST_VERTEX_SHADER_CACHE_ENTRY *>(POST_VERTEX_SHADER_CACHE_ENTRY *&, std::_Unchanged_checked_iterator_base_type_tag)
+
+// SYNTHETIC: LEGOBATMAN 0x006f3580 std::_Checked_base<POST_PIXEL_SHADER_CACHE_ENTRY *>(POST_PIXEL_SHADER_CACHE_ENTRY *&, std::_Unchanged_checked_iterator_base_type_tag)
+
+// SYNTHETIC: LEGOBATMAN 0x006f3590 std::_Construct<POST_VERTEX_SHADER_CACHE_ENTRY, POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f35b0 std::_Destroy<POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f35c0 std::_Construct<POST_PIXEL_SHADER_CACHE_ENTRY, POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f35e0 std::_Destroy<POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006f35f0 std::_Copy_backward_opt<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *, std::forward_iterator_tag>
+
+// SYNTHETIC: LEGOBATMAN 0x006f3620 std::_Copy_backward_opt<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *, std::forward_iterator_tag>
+
+// SYNTHETIC: LEGOBATMAN 0x006f6730 std::_Vector_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator*
+
+// SYNTHETIC: LEGOBATMAN 0x006f6760 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator!=
+
+// SYNTHETIC: LEGOBATMAN 0x006f6790 std::_Vector_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator*
+
+// SYNTHETIC: LEGOBATMAN 0x006f67c0 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator!=
+
+// SYNTHETIC: LEGOBATMAN 0x006f67f0 std::_Vector_val<POST_VERTEX_SHADER_CACHE_ENTRY>::_Vector_val
+
+// SYNTHETIC: LEGOBATMAN 0x006f6800 std::_Vector_val<POST_PIXEL_SHADER_CACHE_ENTRY>::_Vector_val
+
+// SYNTHETIC: LEGOBATMAN 0x006f6810 std::_Vector_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator++
+
+// SYNTHETIC: LEGOBATMAN 0x006f6840 std::_Vector_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator++
+
+// SYNTHETIC: LEGOBATMAN 0x006f6870 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::max_size
+
+// SYNTHETIC: LEGOBATMAN 0x006f6880 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::allocate
+
+// SYNTHETIC: LEGOBATMAN 0x006f68a0 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::max_size
+
+// SYNTHETIC: LEGOBATMAN 0x006f68b0 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::allocate
+
+// SYNTHETIC: LEGOBATMAN 0x006f68d0 std::_Vector_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator-
+
+// SYNTHETIC: LEGOBATMAN 0x006f6900 std::_Vector_const_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::_Vector_const_iterator
+
+// SYNTHETIC: LEGOBATMAN 0x006f6940 std::_Vector_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator-
+
+// SYNTHETIC: LEGOBATMAN 0x006f6970 std::_Vector_const_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::_Vector_const_iterator
+
+// SYNTHETIC: LEGOBATMAN 0x006f69b0 std::_Vector_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator+=
+
+// SYNTHETIC: LEGOBATMAN 0x006f69f0 std::_Vector_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator+=
+
+// SYNTHETIC: LEGOBATMAN 0x006f6bb0 std::_Checked_base<POST_VERTEX_SHADER_CACHE_ENTRY *>(POST_VERTEX_SHADER_CACHE_ENTRY *&)
+
+// SYNTHETIC: LEGOBATMAN 0x006f6bc0 std::_Checked_base<POST_PIXEL_SHADER_CACHE_ENTRY *>(POST_PIXEL_SHADER_CACHE_ENTRY *&)
+
+// SYNTHETIC: LEGOBATMAN 0x006f6bd0 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::construct
+
+// SYNTHETIC: LEGOBATMAN 0x006f6bf0 std::allocator<POST_VERTEX_SHADER_CACHE_ENTRY>::destroy
+
+// SYNTHETIC: LEGOBATMAN 0x006f6c00 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::construct
+
+// SYNTHETIC: LEGOBATMAN 0x006f6c20 std::allocator<POST_PIXEL_SHADER_CACHE_ENTRY>::destroy
+
+// SYNTHETIC: LEGOBATMAN 0x006f6c30 std::_Copy_backward_opt<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f6c70 std::_Copy_backward_opt<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f6cb0 std::_Uninit_copy<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006f6ce0 std::_Uninit_copy<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa350 std::_Vector_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::_Vector_iterator
+
+// SYNTHETIC: LEGOBATMAN 0x006fa390 std::_Vector_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::_Vector_iterator
+
+// SYNTHETIC: LEGOBATMAN 0x006fa3d0 std::_Vector_iterator<POST_VERTEX_SHADER_CACHE_ENTRY>::operator+
+
+// SYNTHETIC: LEGOBATMAN 0x006fa410 std::_Vector_iterator<POST_PIXEL_SHADER_CACHE_ENTRY>::operator+
+
+// SYNTHETIC: LEGOBATMAN 0x006fa470 std::fill<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa4a0 std::fill<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa4d0 std::_Uninit_fill_n<POST_VERTEX_SHADER_CACHE_ENTRY *, unsigned int, POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa500 std::_Uninit_fill_n<POST_PIXEL_SHADER_CACHE_ENTRY *, unsigned int, POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa530 std::_Destroy_range<POST_VERTEX_SHADER_CACHE_ENTRY>(POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY * &, std::_Nonscalar_ptr_iterator_tag)
+
+// SYNTHETIC: LEGOBATMAN 0x006fa540 std::_Move_backward_opt<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *, std::random_access_iterator_tag, std::_Undefined_move_tag>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa580 std::_Destroy_range<POST_PIXEL_SHADER_CACHE_ENTRY>(POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY * &, std::_Nonscalar_ptr_iterator_tag)
+
+// SYNTHETIC: LEGOBATMAN 0x006fa590 std::_Move_backward_opt<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *, std::random_access_iterator_tag, std::_Undefined_move_tag>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa5d0 stdext::unchecked_uninitialized_copy<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fa600 stdext::unchecked_uninitialized_copy<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb4a0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::begin
+
+// SYNTHETIC: LEGOBATMAN 0x006fb4d0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::end
+
+// SYNTHETIC: LEGOBATMAN 0x006fb500 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::begin
+
+// SYNTHETIC: LEGOBATMAN 0x006fb530 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::end
+
+// SYNTHETIC: LEGOBATMAN 0x006fb560 stdext::unchecked_uninitialized_fill_n<POST_VERTEX_SHADER_CACHE_ENTRY *, unsigned int, POST_VERTEX_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb590 stdext::unchecked_uninitialized_fill_n<POST_PIXEL_SHADER_CACHE_ENTRY *, unsigned int, POST_PIXEL_SHADER_CACHE_ENTRY>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb5c0 std::_Destroy_range<POST_VERTEX_SHADER_CACHE_ENTRY>(POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY * &)
+
+// SYNTHETIC: LEGOBATMAN 0x006fb5d0 stdext::_Unchecked_move_backward<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb610 std::_Destroy_range<POST_PIXEL_SHADER_CACHE_ENTRY>(POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY * &)
+
+// SYNTHETIC: LEGOBATMAN 0x006fb620 stdext::_Unchecked_move_backward<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb660 std::_Uninit_move<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *, std::_Undefined_move_tag>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb680 std::_Uninit_move<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *, std::_Undefined_move_tag>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb6a0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Ufill
+
+// SYNTHETIC: LEGOBATMAN 0x006fb6e0 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Ufill
+
+// SYNTHETIC: LEGOBATMAN 0x006fb720 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Destroy
+
+// SYNTHETIC: LEGOBATMAN 0x006fb730 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Destroy
+
+// SYNTHETIC: LEGOBATMAN 0x006fb740 stdext::_Unchecked_uninitialized_move<POST_VERTEX_SHADER_CACHE_ENTRY *, POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb770 stdext::_Unchecked_uninitialized_move<POST_PIXEL_SHADER_CACHE_ENTRY *, POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb7a0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Tidy
+
+// SYNTHETIC: LEGOBATMAN 0x006fb7d0 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Tidy
+
+// SYNTHETIC: LEGOBATMAN 0x006fb800 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Umove<POST_VERTEX_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb830 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Umove<POST_PIXEL_SHADER_CACHE_ENTRY *>
+
+// SYNTHETIC: LEGOBATMAN 0x006fb860 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::~vector
+
+// SYNTHETIC: LEGOBATMAN 0x006fb890 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::~vector
+
+// SYNTHETIC: LEGOBATMAN 0x006fb8c0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Xlen
+
+// SYNTHETIC: LEGOBATMAN 0x006fb940 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Xlen
+
+// SYNTHETIC: LEGOBATMAN 0x006fb9c0 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Buy
+
+// SYNTHETIC: LEGOBATMAN 0x006fba10 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Buy
+
+// SYNTHETIC: LEGOBATMAN 0x006fba60 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::_Insert_n
+
+// SYNTHETIC: LEGOBATMAN 0x006fbcc0 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::_Insert_n
+
+// SYNTHETIC: LEGOBATMAN 0x006fbf20 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::vector
+
+// SYNTHETIC: LEGOBATMAN 0x006fbf30 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::vector
+
+// SYNTHETIC: LEGOBATMAN 0x006fbf40 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::insert
+
+// SYNTHETIC: LEGOBATMAN 0x006fbfd0 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::insert
+
+// SYNTHETIC: LEGOBATMAN 0x006fc060 std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::push_back
+
+// SYNTHETIC: LEGOBATMAN 0x006fc0f0 std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::push_back
 
 // FUNCTION: LEGOBATMAN 0x006fc180
 nushaderprogram_s *Unk006fc180(i32 count, va_list shaders) {
-  ShaderEntry006fc180 vertex = {0, va_arg(shaders, const u32 *)};
-  ShaderEntry006fc180 pixel = {0, va_arg(shaders, const u32 *)};
-  for (std::vector<ShaderEntry006fc180>::iterator i =
+  POST_VERTEX_SHADER_CACHE_ENTRY vertex = {0, va_arg(shaders, const u32 *)};
+  POST_PIXEL_SHADER_CACHE_ENTRY pixel = {0, va_arg(shaders, const u32 *)};
+  for (std::vector<POST_VERTEX_SHADER_CACHE_ENTRY>::iterator i =
            PostVertexShaderCache.begin();
        i != PostVertexShaderCache.end(); ++i) {
-    if (i->tokens == vertex.tokens) {
+    if ((*i).tokens == vertex.tokens) {
       vertex = *i;
       break;
     }
   }
   if (vertex.shader == 0) {
-    PCDeviceCreateVertexShader(vertex.tokens, &vertex.shader);
-    ((Vec006fc060 *)&PostVertexShaderCache)->FUN_006fc060((u32 *)&vertex);
+    PCDeviceCreateVertexShader((const unsigned long *)vertex.tokens, (IDirect3DVertexShader9 **)&vertex.shader);
+    PostVertexShaderCache.push_back(vertex);
   }
-  for (std::vector<ShaderEntry006fc180>::iterator j =
+  for (std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::iterator j =
            PostPixelShaderCache.begin();
        j != PostPixelShaderCache.end(); ++j) {
-    if (j->tokens == pixel.tokens) {
+    if ((*j).tokens == pixel.tokens) {
       pixel = *j;
       break;
     }
   }
   if (pixel.shader == 0) {
-    PCDeviceCreatePixelShader(pixel.tokens, &pixel.shader);
-    ((Vec006fc060 *)&PostPixelShaderCache)->FUN_006fc0f0((u32 *)&pixel);
+    PCDeviceCreatePixelShader((const unsigned long *)pixel.tokens, (IDirect3DPixelShader9 **)&pixel.shader);
+    PostPixelShaderCache.push_back(pixel);
   }
   void *vertex_shader = vertex.Get();
   if (vertex_shader == 0 || pixel.Get() == 0) {

@@ -98,18 +98,6 @@ void NuSetInnerClamped(struct Unk006f1c80Obj *obj, i32, f32 v);
 // The STL's uninitialised copy and fill over eight-byte pairs. They get the
 // allocator and the two tags too, as _Uninit_move passes them, and read none.
 // The empty iterator-category tag of the STL's _Ptr_cat: passed uninitialised.
-struct Unk006fbCat {};
-struct Unk006fbTag {
-  char c;
-};
-u32 *CopyPairs(u32 *first, u32 *last, u32 *dest, void *al, Unk006fbCat cat,
-               Unk006fbTag t);
-u32 *CopyPairs2(u32 *first, u32 *last, u32 *dest, void *al, Unk006fbCat cat,
-                Unk006fbTag t);
-void FillPairs(u32 *dest, u32 count, u32 *src, void *al, Unk006fbCat cat,
-               Unk006fbTag t);
-void FillPairs2(u32 *dest, u32 count, u32 *src, void *al, Unk006fbCat cat,
-                Unk006fbTag t);
 void FUN_006f4d60(PartList_s *list, void *state);
 void FUN_006f9060(Unk6f9060Obj *obj);
 #endif

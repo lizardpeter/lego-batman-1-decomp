@@ -19,6 +19,7 @@
 #include "../numath/nuvec_unk_api.h"
 #include "nu3d_includes_api.h"
 #include "unk_00694a00_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006951b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -236,10 +237,6 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                            compiler->interpretor.version);
 }
 
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
 
 // FUNCTION: LEGOBATMAN 0x006954e0
 void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
@@ -591,7 +588,6 @@ struct ID3DXConstantTable {
                                                   const char *name);
 };
 
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 
 struct Unk_00695c80_s {
   u8 unk_00[0x8];

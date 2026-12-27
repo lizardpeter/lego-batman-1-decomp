@@ -11,6 +11,7 @@
 
 #include "unk_00528e10_api.h"
 #include "unk_00693bf0_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00694350
@@ -115,10 +116,6 @@ extern "C" long __stdcall D3DXCompileShader(
     const char *function_name, const char *profile, u32 flags,
     D3dxBuffer **shader, D3dxBuffer **errors, ID3DXConstantTable **constants);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" void PCDeviceCreateVertexShader(const unsigned long *function,
-                                           IDirect3DVertexShader9 **shader);
-extern "C" void PCDeviceCreatePixelShader(const unsigned long *function,
-                                          IDirect3DPixelShader9 **shader);
 void NuShaderObjectInit(NUSHADEROBJECT *shader, const u32 *key, i32 index,
                         const char *vertex_source, i32 vertex_length,
                         const char *pixel_source, i32 pixel_length,

@@ -40,7 +40,6 @@ __declspec(dllimport) void *__stdcall BinkOpenDirectSound(u32 param);
 __declspec(dllimport) void __stdcall BinkSetSoundTrack(u32 total, u32 *tracks);
 }
 
-extern "C" void PCDeviceReleaseTexture(IDirect3DBaseTexture9 **tex);
 
 extern "C" void NuIsRenderingPossible();
 
