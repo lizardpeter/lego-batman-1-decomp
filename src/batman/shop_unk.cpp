@@ -1402,8 +1402,8 @@ char g_unk009ccc48[0x40];
 char *GetUnk009ccc48Ptr() { return g_unk009ccc48; }
 
 // FUNCTION: LEGOBATMAN 0x004e8b40
-i32 g_unk00943d74 = 1094795585;
-i32 *GetUnk00943d74Ptr() { return &g_unk00943d74; }
+char g_unk00943d74[6] = {'A', 'A', 'A', 'A', 'A', 'A'};
+char *GetUnk00943d74Ptr() { return g_unk00943d74; }
 
 extern void (*g_unk009ccc88)();
 static i32 g_unk009ccd2c = 0;
@@ -2672,7 +2672,7 @@ void Unk004ecdb0() {
   g_unk009ccd30 = 0;
   g_unk009ccd34 = 0;
   g_unk009ccd38 = 0;
-  memset(&g_unk00943d74, 'A', 6);
+  memset(g_unk00943d74, 'A', sizeof(g_unk00943d74));
 }
 
 // FUNCTION: LEGOBATMAN 0x004ecde0
@@ -3221,7 +3221,7 @@ i32 FUN_004ee0a0(void) {
         g_unk009ccc08 = 0x23;
       }
       g_unk009ccd24 = 0;
-      ((char *)&g_unk00943d74)[g_unk009ccd2c] = g_unk00943d3c[g_unk009ccc08];
+      g_unk00943d74[g_unk009ccd2c] = g_unk00943d3c[g_unk009ccc08];
       GameAudio_PlaySfx(0x42, 0, 0, 0);
     } else if (up) {
       g_unk009ccc08++;
@@ -3230,7 +3230,7 @@ i32 FUN_004ee0a0(void) {
         g_unk009ccc08 = 0;
       }
       g_unk009ccd24 = 0;
-      ((char *)&g_unk00943d74)[g_unk009ccd2c] = g_unk00943d3c[g_unk009ccc08];
+      g_unk00943d74[g_unk009ccd2c] = g_unk00943d3c[g_unk009ccc08];
       GameAudio_PlaySfx(0x42, 0, 0, 0);
     } else if (left) {
       g_unk009ccd20 = g_unk009ccd2c;
@@ -3238,7 +3238,7 @@ i32 FUN_004ee0a0(void) {
       if (g_unk009ccd2c < 0) {
         g_unk009ccd2c = 0;
       }
-      char c = ((char *)&g_unk00943d74)[g_unk009ccd2c];
+      char c = g_unk00943d74[g_unk009ccd2c];
       g_unk009ccd24 = 0;
       if (c == 0) {
         g_unk009ccc08 = 0;
@@ -3262,7 +3262,7 @@ i32 FUN_004ee0a0(void) {
       if (g_unk009ccd2c >= 6) {
         g_unk009ccd2c = 5;
       }
-      char c = ((char *)&g_unk00943d74)[g_unk009ccd2c];
+      char c = g_unk00943d74[g_unk009ccd2c];
       g_unk009ccd24 = 0;
       if (c == 0) {
         g_unk009ccc08 = 0;
@@ -3293,8 +3293,8 @@ i32 FUN_004ee0a0(void) {
     } else if (confirm) {
       u32 crc;
       i32 accepted;
-      ((char *)&g_unk00943d74)[g_unk009ccd2c] = g_unk00943d3c[g_unk009ccc08];
-      memcpy(code, &g_unk00943d74, 6);
+      g_unk00943d74[g_unk009ccd2c] = g_unk00943d3c[g_unk009ccc08];
+      memcpy(code, g_unk00943d74, 6);
       code[6] = 0;
       crc = CRC_ProcessStringIgnoreCase(code);
       for (i = 0; i < 0xc7; i++) {
@@ -3433,12 +3433,12 @@ void FUN_004eebe0(void) {
     for (i = 0; i < 6; i++) {
       f32 f;
       nuvec_s pos;
-      if (((char *)&g_unk00943d74)[i] <= 'Z' &&
-          ((char *)&g_unk00943d74)[i] >= 'A') {
-        idx[i] = ((char *)&g_unk00943d74)[i] - 'A';
-      } else if (((char *)&g_unk00943d74)[i] <= '9' &&
-                 ((char *)&g_unk00943d74)[i] >= '0') {
-        idx[i] = ((char *)&g_unk00943d74)[i] - 0x16;
+      if (g_unk00943d74[i] <= 'Z' &&
+          g_unk00943d74[i] >= 'A') {
+        idx[i] = g_unk00943d74[i] - 'A';
+      } else if (g_unk00943d74[i] <= '9' &&
+                 g_unk00943d74[i] >= '0') {
+        idx[i] = g_unk00943d74[i] - 0x16;
       } else {
         idx[i] = 0;
       }

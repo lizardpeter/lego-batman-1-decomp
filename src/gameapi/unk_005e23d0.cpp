@@ -29,6 +29,7 @@
 #include "unk_005cf5c0_api.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "splinepos.h"
 
 // FUNCTION: LEGOBATMAN 0x005e23d0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -490,16 +491,6 @@ struct Unk5e2e90World {
   char pad13c[0x481c - 0x13c];
   Unk5e2e90Ent *ents; // 0x481c
   i32 count;          // 0x4820
-};
-struct SPLINEPOS_s {
-  struct nugspline_s *spline; // 0x00
-  i16 segment;                // 0x04
-  u8 looping;                 // 0x06
-  u8 finished;                // 0x07
-  f32 distance;               // 0x08
-  f32 segment_length;         // 0x0c
-  nuvec_s position;           // 0x10
-  f32 along;                  // 0x1c
 };
 
 f32 NuVecMag(nuvec_s *v);

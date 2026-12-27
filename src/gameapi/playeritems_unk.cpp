@@ -2833,30 +2833,34 @@ void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color) {
   }
 }
 
-f32 g_unk0096217c[1];
+// A value that moves towards a random target. Made-up names.
+struct FLICKER_s {
+  f32 target;
+  f32 current;
+};
+// GLOBAL: LEGOBATMAN 0x0096217c
+FLICKER_s g_unk0096217c[4] = {{0.0f, 0.0f}, {0.25f, 0.25f}, {0.5f, 0.5f}, {0.75f, 0.75f}};
 struct NURAND_s;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x005f2a00
 void FUN_005f2a00(f32 step) {
   for (i32 i = 0; i < 4; i++) {
-    if (g_unk0096217c[i * 2] == g_unk0096217c[i * 2 + 1]) {
-      g_unk0096217c[i * 2] = NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58)));
+    if (g_unk0096217c[i].target == g_unk0096217c[i].current) {
+      g_unk0096217c[i].target = NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58)));
     }
-    g_unk0096217c[i * 2 + 1] =
-        SeekLinearF(g_unk0096217c[i * 2 + 1], g_unk0096217c[i * 2], step);
+    g_unk0096217c[i].current =
+        SeekLinearF(g_unk0096217c[i].current, g_unk0096217c[i].target, step);
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00962180
-float DAT_00962180[24][2] = {{0.0f, 0.25f}, {0.25f, 0.5f}, {0.5f, 0.75f}, {0.75f}, {1.0f}, {0.0f, 1.0f}, {0.0f, 1.0f}, {0.0f, 1.0f}, {0.0f}, {1.0f, 1.0f}, {0.0f, 1.0f}, {0.0f, 1.0f}, {0.0f, -1.0f}, {0.0f, 1.0f}, {0.0f}, {0.0f, 1.0f}, {1.0f}, {0.0f}, {0.0f, 1.0f}, {0.0f}, {0.0f}, {1.0f}, {0.0f}, {0.0f, 1.0f}};
 
 // FUNCTION: LEGOBATMAN 0x005f2a60
 u32 FUN_005f2a60(int idx) {
   int i = idx % 4;
-  i32 g = (i32)(DAT_00962180[i][0] * -140.0);
-  i32 b = (i32)(DAT_00962180[i][0] * -15.0);
-  i32 a = (i32)(DAT_00962180[i][0] * 70.0);
+  i32 g = (i32)(g_unk0096217c[i].current * -140.0);
+  i32 b = (i32)(g_unk0096217c[i].current * -15.0);
+  i32 a = (i32)(g_unk0096217c[i].current * 70.0);
   i32 r = ((0x73 - g) << 8) & 0xff00;
   r |= (-16 - b) & 0xff;
   return ((a | -256) << 16) | r;

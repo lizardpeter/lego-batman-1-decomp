@@ -25,18 +25,15 @@ struct CHARCONFIG_RUNTIME_s {
   u8 security_access; // 0x235
 };
 
-struct CHARCONFIG_s {
-  CHARCONFIG_RUNTIME_s *runtime;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x0041d020
 void CC_variant(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
     if (NuStrICmp(parser->word_buf, "off") == 0)
-      (*(CHARCONFIG_s *)&charconfig).runtime->variant = -1;
+      charconfig.runtime->variant = -1;
     else
-      (*(CHARCONFIG_s *)&charconfig).runtime->variant = CharVariant_Find(parser->word_buf);
+      charconfig.runtime->variant = CharVariant_Find(parser->word_buf);
   }
 }
 
@@ -44,20 +41,20 @@ void CC_variant(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x0041d090
 void CC_security_guard(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
-    (*(CHARCONFIG_s *)&charconfig).runtime->security_guard =
+    charconfig.runtime->security_guard =
         SecurityDoor_FindTypeIX(parser->word_buf);
     if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-      (*(CHARCONFIG_s *)&charconfig).runtime->security_guard = 0xff;
+      charconfig.runtime->security_guard = 0xff;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0041d110
 void CC_security_access(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
-    (*(CHARCONFIG_s *)&charconfig).runtime->security_access =
+    charconfig.runtime->security_access =
         SecurityDoor_FindTypeIX(parser->word_buf);
     if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-      (*(CHARCONFIG_s *)&charconfig).runtime->security_access = 0xff;
+      charconfig.runtime->security_access = 0xff;
   }
 }
 

@@ -18,6 +18,7 @@
 #include "../nu2api/numath/numath_types.h"
 #include "../nu2api/numath/nutrig.h"
 #include "gameapi_types.h"
+#include "splinepos.h"
 #define NuFsign NuFsignStaticCopy
 #include "../nu2api/numath/nuinline_unk.h"
 #undef NuFsign
@@ -1022,16 +1023,6 @@ i32 LineIntersectCircle(NUVEC *origin, NUVEC *direction, NUVEC *center,
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
-struct SPLINEPOS_s {
-  nugspline_s *spline; // 0x00
-  i16 segment;         // 0x04
-  u8 looping;          // 0x06
-  u8 finished;         // 0x07
-  f32 distance;        // 0x08
-  f32 segment_length;  // 0x0c
-  nuvec_s position;    // 0x10
-  f32 along;           // 0x1c
-};
 
 // from saga-pc legoapi/utilities.cpp
 // FUNCTION: LEGOBATMAN 0x005b0170

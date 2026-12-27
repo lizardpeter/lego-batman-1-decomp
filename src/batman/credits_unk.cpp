@@ -143,12 +143,10 @@ extern i32 EPISODECOUNT;
 // GLOBAL: LEGOBATMAN 0x00aca558
 extern Unk_LastAData *LastAData;
 
-// GLOBAL: LEGOBATMAN 0x009ca3f0
-nuhspecial_s Credits_Specials[1];
 // GLOBAL: LEGOBATMAN 0x009ca954
 i32 Credits_SpecialCount;
 // GLOBAL: LEGOBATMAN 0x00aca840
-f32 LevTime[4];
+f32 LevTime[16];
 
 struct Unk4a64e0Entry {
   i16 id;
@@ -481,9 +479,9 @@ void Credits_Init_Game(WORLDINFO_s *world) {
         else
           NuSPrintf(name, "villain_%i", i + 1);
         if (NuSpecialFind(world->scn148,
-                          &Credits_Specials[Credits_SpecialCount], name,
+                          &LevHSpecial[20 + Credits_SpecialCount], name,
                           1) != 0)
-          NuSpecialSetVisibility(&Credits_Specials[Credits_SpecialCount], 0);
+          NuSpecialSetVisibility(&LevHSpecial[20 + Credits_SpecialCount], 0);
         Credits_SpecialCount++;
       }
     }
@@ -549,7 +547,9 @@ int NuSpecialGetFirst(nugscn_s *scene, nuhspecial_s *special, int flags);
 void NuSpecialGetNext(nuhspecial_s *special);
 
 // GLOBAL: LEGOBATMAN 0x009ca300
-Unk_009ca300_s g_unk009ca300;
+nuhspecial_s LevHSpecial[88];
+// GLOBAL: LEGOBATMAN 0x009c9fc0
+struct GIZBUILDIT_s *LevBuildIt[4];
 struct GIZMOBLOWUP_s;
 GIZMOBLOWUP_s *g_unk009ca25c;
 f32 g_unk009ca260;
@@ -613,8 +613,8 @@ void Titles_Init(WORLDINFO_s *world) {
   Titles_GetName(names[0], names[1]);
   NuStrCpy(names[0], "titles1");
   for (i = 0; i < 2; i++) {
-    if (NuSpecialFind(world->scn140, &g_unk009ca300.f_0_2[i], names[i], 1) == 0)
-      NuSpecialFind(world->scn148, &g_unk009ca300.f_0_2[i], names[i], 1);
+    if (NuSpecialFind(world->scn140, &LevHSpecial[i], names[i], 1) == 0)
+      NuSpecialFind(world->scn148, &LevHSpecial[i], names[i], 1);
   }
   g_unk009ca260 = (*(f32 *)&g_unk009ca25c) = 1.0f;
   if (GAMEDEMO != 0)
@@ -634,7 +634,7 @@ void Titles_Init(WORLDINFO_s *world) {
 
 // FUNCTION: LEGOBATMAN 0x004a7190
 void Titles_Update(WORLDINFO_s *world) {
-  if (NuSpecialExistsFn(&g_unk009ca300.f_0_2[0]) != 0) {
+  if (NuSpecialExistsFn(&LevHSpecial[0]) != 0) {
     i32 menu = GetMenuID();
     f32 target = (menu == -1 || menu == 0 || menu == 1) ? 1.0f : 0.0f;
     (*(f32 *)&g_unk009ca25c) =
@@ -673,7 +673,7 @@ void Titles_Draw(void *world) {
   ((nucamera_s *)((nucamera_s *)pNuCam))->fov = 0.75f;
   NuCameraSet(((nucamera_s *)((nucamera_s *)pNuCam)));
   for (i32 i = 0; i < 2; i++) {
-    if (NuSpecialExistsFn(&g_unk009ca300.f_0_2[i]) != 0) {
+    if (NuSpecialExistsFn(&LevHSpecial[i]) != 0) {
       NUVEC pos;
       pos.x = 0.0f;
       pos.y = 0.5f;
@@ -697,7 +697,7 @@ void Titles_Draw(void *world) {
         a = 1.0f;
       }
       DrawPanel3DObject(pos.x, pos.y, pos.z, 0.6f, 0.6f, 0.6f, 0, 0, 0,
-                        &g_unk009ca300.f_0_2[i], 0, a * alpha);
+                        &LevHSpecial[i], 0, a * alpha);
     }
   }
   ((nucamera_s *)((nucamera_s *)pNuCam))->mtx = saved;
@@ -930,24 +930,6 @@ i32 g_unk009ca284[4];
 i32 g_unk009ca29c[8];
 // GLOBAL: LEGOBATMAN 0x009ca2bc
 i32 g_unk009ca2bc[8];
-// GLOBAL: LEGOBATMAN 0x009ca348
-nuhspecial_s g_unk009ca348;
-// GLOBAL: LEGOBATMAN 0x009ca354
-nuhspecial_s g_unk009ca354;
-// GLOBAL: LEGOBATMAN 0x009ca360
-nuhspecial_s g_unk009ca360;
-// GLOBAL: LEGOBATMAN 0x009ca36c
-nuhspecial_s g_unk009ca36c;
-// GLOBAL: LEGOBATMAN 0x009ca378
-nuhspecial_s g_unk009ca378;
-// GLOBAL: LEGOBATMAN 0x009ca384
-nuhspecial_s g_unk009ca384;
-// GLOBAL: LEGOBATMAN 0x009ca390
-nuhspecial_s g_unk009ca390;
-// GLOBAL: LEGOBATMAN 0x009ca39c
-nuhspecial_s g_unk009ca39c;
-// GLOBAL: LEGOBATMAN 0x009ca3b4
-nuhspecial_s g_unk009ca3b4;
 // GLOBAL: LEGOBATMAN 0x009ca7a4
 BatcaveLevels_vars BatcaveLevels;
 // GLOBAL: LEGOBATMAN 0x009ca2dc
@@ -966,9 +948,9 @@ extern AIANTINODE dynamic_antinodes[64];
 void ClearLevData(void) {
   memset(g_unk00aca880, 0, sizeof(g_unk00aca880));
   memset(LevLock.f_0_2, 0, sizeof(LevLock.f_0_2));
-  memset((f32 *)&LevTime, 0, 0x40);
+  memset(LevTime, 0, sizeof(LevTime));
   memset(g_unk009ca22c, 0, sizeof(g_unk009ca22c));
-  memset(g_unk009ca300.f_0_2, 0, 0x420);
+  memset(LevHSpecial, 0, sizeof(LevHSpecial));
   memset(dynamic_antinodes, 0, sizeof(dynamic_antinodes));
   memset(g_unk009c9ff0.f_0, 0, sizeof(g_unk009c9ff0.f_0));
   memset(g_unk009ca160, 0, sizeof(g_unk009ca160));
@@ -2564,7 +2546,7 @@ void Credits_Draw_Game(WORLDINFO_s *world) {
           fade = 0.0f;
         }
         fade *= alpha;
-        if (fade > 0.0f && NuSpecialExistsFn(&Credits_Specials[i]) != 0) {
+        if (fade > 0.0f && NuSpecialExistsFn(&LevHSpecial[20 + i]) != 0) {
           f32 progress = (f32)(((f64)time - start) / ((f64)end - start));
           NUMTX matrix = g_unk009ca720;
           NUVEC scale;
@@ -2572,7 +2554,7 @@ void Credits_Draw_Game(WORLDINFO_s *world) {
           NuMtxPreScale(&matrix, &scale);
           NuMtxPreRotateZ(&matrix, (i32)(progress * 1092.0 - 546.0));
           matrix.m31 = progress * 0.15f - 0.075f;
-          NuSpecialDrawAtAlpha(&Credits_Specials[i], &matrix, fade);
+          NuSpecialDrawAtAlpha(&LevHSpecial[20 + i], &matrix, fade);
         }
       }
     }
@@ -2582,10 +2564,10 @@ void Credits_Draw_Game(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x004ab260
 void Level_StatusUpdate2(WORLDINFO_s *world) {
   char name[64];
-  memset(&g_unk009ca300.f_0_2[0], 0, sizeof(g_unk009ca300.f_0_2[0]));
+  memset(&LevHSpecial[0], 0, sizeof(LevHSpecial[0]));
   if (world->scn148 != 0) {
     DemoLevelPath(name);
-    NuSpecialFind(world->scn148, g_unk009ca300.f_0_2, name, 1);
+    NuSpecialFind(world->scn148, LevHSpecial, name, 1);
   }
   if (GAMEDEMO != 0) {
     LevTime[0] = 0.0f;
@@ -2605,8 +2587,8 @@ void FUN_004ab2f0(void) {
   if (LevTime[0] > 9.3f && GAMEDEMO == 1 && ((i32)NewLData) == 0) {
     LevTime[0] = 9.3f;
   }
-  if (NuSpecialExistsFn(g_unk009ca300.f_0_2) != 0 && LevTime[0] < 9.9f) {
-    numtx_s mtx = *NuSpecialGetDrawMtx(g_unk009ca300.f_0_2);
+  if (NuSpecialExistsFn(LevHSpecial) != 0 && LevTime[0] < 9.9f) {
+    numtx_s mtx = *NuSpecialGetDrawMtx(LevHSpecial);
     f32 alpha;
     if (LevTime[0] <= 9.3f) {
       alpha = 1.0f;
@@ -2615,7 +2597,7 @@ void FUN_004ab2f0(void) {
           0x4000 -
           (i32)(((LevTime[0] - (f64)9.3f) / (f64)0.6f) * -16384.0));
     }
-    NuSpecialDrawAtAlpha(g_unk009ca300.f_0_2, &mtx, alpha);
+    NuSpecialDrawAtAlpha(LevHSpecial, &mtx, alpha);
   }
 }
 

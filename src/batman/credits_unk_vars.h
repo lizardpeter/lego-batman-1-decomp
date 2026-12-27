@@ -85,31 +85,13 @@ typedef struct Unk_009ca0e0_s { // size 0x48
 // GLOBAL: LEGOBATMAN 0x009ca0e0
 extern Unk_009ca0e0_s g_unk009ca0e0;
 
-typedef struct Unk_009ca300_s { // size 0x48
-  union {
-    char f_0[72];          // 0x0
-    nuhspecial_s f_0_2[6]; // 0x0
-    nuhspecial_s f_0_3[6]; // 0x0
-    struct {
-      nuhspecial_s f_0_4; // 0x0
-      nuhspecial_s f_c;   // 0xc
-      nuhspecial_s f_18;  // 0x18
-      char f_24[36];      // 0x24
-    };
-    struct {
-      u8 pad2_0[0x24];
-      nuhspecial_s f_24_2[3]; // 0x24
-    };
-    struct {
-      u8 pad3_0[0x24];
-      nuhspecial_s f_24_3; // 0x24
-      nuhspecial_s f_30;   // 0x30
-      nuhspecial_s f_3c;   // 0x3c
-    };
-  };
-} Unk_009ca300_s;
+// The current level's special objects, state and so on: which is which depends on
+// the level. All are cleared by ClearLevData. Names from the Mac symbols.
 // GLOBAL: LEGOBATMAN 0x009ca300
-extern Unk_009ca300_s g_unk009ca300;
+extern nuhspecial_s LevHSpecial[88];
+struct GIZBUILDIT_s;
+// GLOBAL: LEGOBATMAN 0x009c9fc0
+extern struct GIZBUILDIT_s *LevBuildIt[4];
 
 struct HubCharInfo;
 struct LEVELDATA_s;
@@ -143,4 +125,4 @@ extern Unk_0093fa28_s g_unk0093fa28;
 
 // Four fades of the menus, each from 0 to 1. The first name is the Mac symbol.
 // GLOBAL: LEGOBATMAN 0x00aca840
-extern f32 LevTime[4];
+extern f32 LevTime[16];

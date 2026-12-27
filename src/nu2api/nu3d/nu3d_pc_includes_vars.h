@@ -47,7 +47,7 @@ extern "C"
 #endif
     extern PcGeometryDistanceOrigin_vars PcGeometryDistanceOrigin;
 
-typedef struct Unk_00b10a18_s { // size 0x70
+typedef struct Unk_00b10a18_s { // size 0xc0
   union {
     char f_0[112]; // 0x0
     struct {
@@ -99,6 +99,8 @@ typedef struct Unk_00b10a18_s { // size 0x70
       i32 f_6c; // 0x6c
     };
   };
+  i32 f_70[8];  // 0x70
+  i32 f_90[12]; // 0x90
 } Unk_00b10a18_s;
 // GLOBAL: LEGOBATMAN 0x00b10a18
 extern Unk_00b10a18_s g_unk00b10a18;

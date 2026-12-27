@@ -725,8 +725,6 @@ i32 edanim_nearest_particle;
 i32 numspherecolldata;
 // GLOBAL: LEGOBATMAN 0x009f7984
 i32 edgra_page_vectors_valid[8];
-// GLOBAL: LEGOBATMAN 0x009f79d4
-NUMTL *g_unk009f79d4;
 // GLOBAL: LEGOBATMAN 0x009f7a10
 i32 edanim_page_on[8];
 
@@ -4862,7 +4860,7 @@ extern i32 numtoruscolldata;
 // GLOBAL: LEGOBATMAN 0x00a29558
 extern i32 edpp_types_used;
 // GLOBAL: LEGOBATMAN 0x009f79c0
-NUMTL *DebMat[5];
+NUMTL *DebMat[20];
 // GLOBAL: LEGOBATMAN 0x009eaeec
 extern i32 freeDmaDebType;
 // GLOBAL: LEGOBATMAN 0x00a28c6c

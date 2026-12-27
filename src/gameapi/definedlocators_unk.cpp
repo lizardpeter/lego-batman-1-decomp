@@ -122,7 +122,7 @@ char *DefinedLocator_GetName(i16 i) {
   return 0;
 }
 
-// from saga legoapi/characters/core/(*(CHARCONFIG_s *)&charconfig).cpp
+// from saga legoapi/characters/core/charconfig.cpp
 // FUNCTION: LEGOBATMAN 0x00620b30
 static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
                             i32 *char_id) {
@@ -151,7 +151,7 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
   return result;
 }
 
-// Keeps RedirectTextFile alive and static until its caller (in (*(CHARCONFIG_s *)&charconfig)) is
+// Keeps RedirectTextFile alive and static until its caller (in charconfig) is
 // in this file.
 void Unk_InlineUser_00620b30(char *a, char *b, char *name, i32 *ids) {
   if (RedirectTextFile(a, name, 64, ids) == 1)

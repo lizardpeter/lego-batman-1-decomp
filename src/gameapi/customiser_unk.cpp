@@ -51,6 +51,7 @@
 #include "utilities_unk_api.h"
 #include "gamemenuall_vars.h"
 #include "../batman/levels_unk_vars.h"
+#include "../batman/credits_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
@@ -93,8 +94,6 @@ extern i32 GameMenuLevel;
 struct TIMER_s;
 // GLOBAL: LEGOBATMAN 0x00a9600c
 extern TIMER_s JoinInTimer; // customiser timer
-// GLOBAL: LEGOBATMAN 0x00aca850
-f32 g_unk00aca850;
 
 // GLOBAL: LEGOBATMAN 0x009c59d0
 extern u8 *g_unk009c59d0; // the current character settings (0x78 bytes)
@@ -353,7 +352,7 @@ void Unk_00610150(void) {}
 // FUNCTION: LEGOBATMAN 0x00610160
 void Customiser::MenuEnd() {
   LevLock.f_4 = 1;
-  g_unk00aca850 = 0.6f;
+  LevTime[4] = 0.6f;
   MenuRememberCursor((MENU_s *)&GameMenu[GameMenuLevel]);
   MenuReset();
   ResetTimer(&JoinInTimer, 0.0f);

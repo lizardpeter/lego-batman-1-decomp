@@ -1016,11 +1016,9 @@ u8 *Unk_006e54e0(void) { return ((u8 *)&g_unk00b10a18.f_30); }
 // FUNCTION: LEGOBATMAN 0x006e54f0
 char *Unk_006e54f0(void) { return g_unk00b10a18.f_0; }
 
-// GLOBAL: LEGOBATMAN 0x00b10aa8
-static u8 g_unk00b10aa8[4];
 
 // FUNCTION: LEGOBATMAN 0x006e5500
-u8 *Unk_006e5500(void) { return g_unk00b10aa8; }
+u8 *Unk_006e5500(void) { return (u8 *)g_unk00b10a18.f_90; }
 
 // FUNCTION: LEGOBATMAN 0x006e5510
 u8 *Unk_006e5510(void) { return g_unk00b10a18.f_60; }
@@ -1057,42 +1055,23 @@ static void FUN_006e5590(i32 *s) {
   g_unk00b10a18.f_2c = s[11];
 }
 
-i32 dat_00b10aac;
-i32 dat_00b10ab0;
-i32 dat_00b10ab4;
-i32 dat_00b10ab8;
-i32 dat_00b10abc;
-i32 dat_00b10ac0;
-i32 dat_00b10ac4;
-i32 dat_00b10ac8;
-i32 dat_00b10acc;
-i32 dat_00b10ad0;
-i32 dat_00b10ad4;
 
 // FUNCTION: LEGOBATMAN 0x006e5600
 static void FUN_006e5600(i32 *s) {
-  (*(i32 *)&g_unk00b10aa8) = s[0];
-  dat_00b10aac = s[1];
-  dat_00b10ab0 = s[2];
-  dat_00b10ab4 = s[3];
-  dat_00b10ab8 = s[4];
-  dat_00b10abc = s[5];
-  dat_00b10ac0 = s[6];
-  dat_00b10ac4 = s[7];
-  dat_00b10ac8 = s[8];
-  dat_00b10acc = s[9];
-  dat_00b10ad0 = s[10];
-  dat_00b10ad4 = s[11];
+  g_unk00b10a18.f_90[0] = s[0];
+  g_unk00b10a18.f_90[1] = s[1];
+  g_unk00b10a18.f_90[2] = s[2];
+  g_unk00b10a18.f_90[3] = s[3];
+  g_unk00b10a18.f_90[4] = s[4];
+  g_unk00b10a18.f_90[5] = s[5];
+  g_unk00b10a18.f_90[6] = s[6];
+  g_unk00b10a18.f_90[7] = s[7];
+  g_unk00b10a18.f_90[8] = s[8];
+  g_unk00b10a18.f_90[9] = s[9];
+  g_unk00b10a18.f_90[10] = s[10];
+  g_unk00b10a18.f_90[11] = s[11];
 }
 
-i32 dat_00b10a88;
-i32 dat_00b10a8c;
-i32 dat_00b10a90;
-i32 dat_00b10a94;
-i32 dat_00b10a98;
-i32 dat_00b10a9c;
-i32 dat_00b10aa0;
-i32 dat_00b10aa4;
 
 // FUNCTION: LEGOBATMAN 0x006e5670
 static void FUN_006e5670(i32 *s) {
@@ -1100,14 +1079,14 @@ static void FUN_006e5670(i32 *s) {
   g_unk00b10a18.f_64 = s[1];
   g_unk00b10a18.f_68 = s[2];
   g_unk00b10a18.f_6c = s[3];
-  dat_00b10a88 = s[4];
-  dat_00b10a8c = s[5];
-  dat_00b10a90 = s[6];
-  dat_00b10a94 = s[7];
-  dat_00b10a98 = s[8];
-  dat_00b10a9c = s[9];
-  dat_00b10aa0 = s[10];
-  dat_00b10aa4 = s[11];
+  g_unk00b10a18.f_70[0] = s[4];
+  g_unk00b10a18.f_70[1] = s[5];
+  g_unk00b10a18.f_70[2] = s[6];
+  g_unk00b10a18.f_70[3] = s[7];
+  g_unk00b10a18.f_70[4] = s[8];
+  g_unk00b10a18.f_70[5] = s[9];
+  g_unk00b10a18.f_70[6] = s[10];
+  g_unk00b10a18.f_70[7] = s[11];
 }
 
 // Keeps FUN_006e5520..FUN_006e5670 alive and static until their caller
@@ -2939,7 +2918,7 @@ void NuTexResetState(void) {
   }
   memset(PCDeviceSamplerInvalidation, 0xff,
          sizeof(PCDeviceSamplerInvalidation));
-  memset(g_unk00b10a18.f_0, 0, 0xc0);
+  memset(&g_unk00b10a18, 0, sizeof(g_unk00b10a18));
   g_unk02993f74 = 0;
 }
 
@@ -6520,9 +6499,6 @@ void NuDisplayListFaceOnTransform(void *arg) {
 }
 
 void NuVec4Add(nuvec4_s *out, nuvec4_s *a, nuvec4_s *b);
-extern i32 dat_00b10a48[12];
-extern i32 dat_00b10aa8[12];
-extern i32 dat_00b10a78[12];
 i32 NuTexAnm_GetUnk009a6ea4();
 i32 NuTexAnm_GetUnk009a6ea4(void);
 

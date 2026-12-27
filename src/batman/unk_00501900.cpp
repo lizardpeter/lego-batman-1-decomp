@@ -73,9 +73,9 @@ void FUN_00409140(void);
 
 // FUNCTION: LEGOBATMAN 0x00501930
 void Cathedral_A_Reset(WORLDINFO_s *world) {
-  NuSpecialFind((nugscn_s *)*(void **)((char *)world + 0x140), g_unk009ca300.f_0_2,
+  NuSpecialFind((nugscn_s *)*(void **)((char *)world + 0x140), LevHSpecial,
                 "parallax", 0);
-  NuSpecialSetVisibility(g_unk009ca300.f_0_2, 0);
+  NuSpecialSetVisibility(LevHSpecial, 0);
   ((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[0] =
       (Unk00501a40Gizmo *)GizmoFindByName(
           (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
@@ -121,11 +121,11 @@ void Unk00501a40(Unk00501a40Obj *obj, i32) {
 
 // FUNCTION: LEGOBATMAN 0x00501b10
 void Cathedral_A_Draw(WORLDINFO_s *world) {
-  numtx_s *mtx = NuSpecialGetDrawMtx(g_unk009ca300.f_0_2);
+  numtx_s *mtx = NuSpecialGetDrawMtx(LevHSpecial);
   f32 saved = GameFog.f_18;
   GameFog.f_18 = 0.0f;
   FUN_00409140();
-  NuSpecialDrawAt(g_unk009ca300.f_0_2, mtx);
+  NuSpecialDrawAt(LevHSpecial, mtx);
   GameFog.f_18 = saved;
   FUN_00409140();
 }

@@ -86,6 +86,7 @@
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
 #include "../gameapi/carrying_unk_vars.h"
+#include "../gameapi/splinepos.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad6918
 extern i32 (*AIActionParseSpeedFn)(char *str, u8 *out);
@@ -10146,16 +10147,6 @@ i32 Action_SelectRandomSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-struct SPLINEPOS_s {
-  struct nugspline_s *spline; // 0x00
-  i16 segment;                // 0x04
-  i8 looping;                 // 0x06
-  u8 finished;                // 0x07
-  f32 distance;               // 0x08
-  f32 segment_length;         // 0x0c
-  nuvec_s position;           // 0x10
-  f32 along;                  // 0x1c
-};
 
 // GameObject_s fields that Action_CreateSplineCreatures sets.
 struct SplineCreature_s {

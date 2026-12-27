@@ -1101,8 +1101,6 @@ struct Unk432f70BuildIt {
 };
 
 struct HubSpecialView;
-// GLOBAL: LEGOBATMAN 0x009c9fc0
-extern HubSpecialView *g_9c9fc0; // HubBuildIt
 
 i32 Hub_HasAreaKey(i32 key);
 
@@ -1110,7 +1108,7 @@ i32 Hub_HasAreaKey(i32 key);
 i32 FUN_00432f70(Unk432f70BuildIt *input) {
   if (((Unk432480World *)((char *)WORLD))->area != 0 &&
       (((u8 *)((Unk432480World *)((char *)WORLD))->area)[0x7c] & 0x40) != 0) {
-    if (input == ((void *)g_9c9fc0)) {
+    if (input == (Unk432f70BuildIt *)LevBuildIt[0]) {
       if (((EpisodeCheckGame *)Game_)->gold_bricks <
           2 * input->anim_object_count) {
         return 0;
@@ -2815,7 +2813,7 @@ void CheckResetBits() {
   }
   memset(g_unk009ca1b0, 0, sizeof(g_unk009ca1b0));
   for (i = 0; i < 88; ++i) {
-    if (NuSpecialExistsFn(&g_unk009ca300.f_0_2[i]) != 0) {
+    if (NuSpecialExistsFn(&LevHSpecial[i]) != 0) {
       g_unk009ca1b0[(u32)i >> 5] |= (unsigned __int64)1 << (i & 31);
     }
   }

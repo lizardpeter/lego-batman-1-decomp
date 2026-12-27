@@ -506,23 +506,23 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
     g_unk009ceaf0.f_6c = (TORPEDOPACKET_s *)GetTorpedoPacket();
   }
   g_unk009c9fd0.f_0_3 = GetNamedGameObject(world->aiSys2bf8, "boss");
-  NuSpecialFind(world->scn140, &g_unk009ca300.f_0_2[0], "beam1", 0);
-  NuSpecialFind(world->scn140, &g_unk009ca300.f_0_2[1], "beam2", 0);
-  NuSpecialFind(world->scn140, &g_unk009ca300.f_0_2[2], "beam3", 0);
-  NuSpecialFind(world->scn140, &g_unk009ca300.f_24_2[0], "searchlight1", 0);
-  NuSpecialFind(world->scn140, &g_unk009ca300.f_24_2[1], "searchlight2", 0);
-  NuSpecialFind(world->scn140, &g_unk009ca300.f_24_2[2], "searchlight3", 0);
-  if (NuSpecialExistsFn(&g_unk009ca300.f_24_2[0])) {
+  NuSpecialFind(world->scn140, &LevHSpecial[0], "beam1", 0);
+  NuSpecialFind(world->scn140, &LevHSpecial[1], "beam2", 0);
+  NuSpecialFind(world->scn140, &LevHSpecial[2], "beam3", 0);
+  NuSpecialFind(world->scn140, &LevHSpecial[3], "searchlight1", 0);
+  NuSpecialFind(world->scn140, &LevHSpecial[4], "searchlight2", 0);
+  NuSpecialFind(world->scn140, &LevHSpecial[5], "searchlight3", 0);
+  if (NuSpecialExistsFn(&LevHSpecial[3])) {
     g_unk507d70_anims[0] =
-        (Unk507d70Anim *)NuSpecialGetInstAnim(&g_unk009ca300.f_24_2[0]);
+        (Unk507d70Anim *)NuSpecialGetInstAnim(&LevHSpecial[3]);
   }
-  if (NuSpecialExistsFn(&g_unk009ca300.f_24_2[1])) {
+  if (NuSpecialExistsFn(&LevHSpecial[4])) {
     g_unk507d70_anims[1] =
-        (Unk507d70Anim *)NuSpecialGetInstAnim(&g_unk009ca300.f_24_2[1]);
+        (Unk507d70Anim *)NuSpecialGetInstAnim(&LevHSpecial[4]);
   }
-  if (NuSpecialExistsFn(&g_unk009ca300.f_24_2[2])) {
+  if (NuSpecialExistsFn(&LevHSpecial[5])) {
     g_unk507d70_anims[2] =
-        (Unk507d70Anim *)NuSpecialGetInstAnim(&g_unk009ca300.f_24_2[2]);
+        (Unk507d70Anim *)NuSpecialGetInstAnim(&LevHSpecial[5]);
   }
   if (g_unk009c9fd0.f_0_3 != 0) {
     g_unk507d70_boss_state = *(i8 *)((u8 *)g_unk009c9fd0.f_0_3 + 0x15c7);
@@ -535,7 +535,7 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
   g_unk009ca23c.f_0_2[3] = GizmoBlowUp_FindByName(world, "boss_blowup1");
   Unk507d70Anim **anim = g_unk507d70_anims;
   Unk507d70Turret *turret = ((Unk507d70Turret *)&g_unk009ceaf0);
-  for (nuhspecial_s *beam = g_unk009ca300.f_0_2; (i32)beam < (i32)(g_unk009ca300.f_0_2 + 3);
+  for (nuhspecial_s *beam = LevHSpecial; (i32)beam < (i32)(LevHSpecial + 3);
        beam++, turret++, anim++) {
     if (turret->turret != 0 && NuSpecialExistsFn(&turret->detect) &&
         NuSpecialExistsFn(beam) && *anim != 0) {
@@ -631,8 +631,8 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
       if (!(((Unk5081e0Anim **)&g_unk507d70_anims)[index]->flags & 1)) {
         ((Unk5081e0Anim **)&g_unk507d70_anims)[index]->flags |= 1;
       }
-      nuhspecial_s *beam = &g_unk009ca300.f_0_3[index];
-      nuhspecial_s *searchlight = &g_unk009ca300.f_0_3[index + 3];
+      nuhspecial_s *beam = &LevHSpecial[index];
+      nuhspecial_s *searchlight = &LevHSpecial[index + 3];
       if (!NuSpecialGetVisibilityFn(beam)) {
         NuSpecialSetVisibility(beam, 1);
       }

@@ -1055,8 +1055,6 @@ extern i32 Grass_Available;
 struct UnkMtl4f6230;
 // GLOBAL: LEGOBATMAN 0x009cd0cc
 numtl_s *g_unk009cd0cc;
-// GLOBAL: LEGOBATMAN 0x009f79d4
-extern NUMTL *g_unk009f79d4;
 // GLOBAL: LEGOBATMAN 0x009665e4
 extern i32 g_unk009665e4;
 // GLOBAL: LEGOBATMAN 0x009665e8
@@ -1171,6 +1169,9 @@ void Unk_InlineUser_004f61f0() { Unk_004f61f0(); }
 // FUNCTION: LEGOBATMAN 0x004f6220
 void Unk_004f6220(void) {}
 
+// GLOBAL: LEGOBATMAN 0x009f79c0
+extern NUMTL *DebMat[20];
+
 // FUNCTION: LEGOBATMAN 0x004f6230
 void LoadPerm1(void) {
   char path[0x100];
@@ -1201,7 +1202,7 @@ void LoadPerm1(void) {
       (g_unk009cd0cc->attribs.word & ~0x200u) | 0x100u;
   g_unk009cd0cc->attribs.word =
       (g_unk009cd0cc->attribs.word & ~0x800u) | 0x400u;
-  g_unk009cd0cc->tex_id = g_unk009f79d4->tex_id;
+  g_unk009cd0cc->tex_id = DebMat[5]->tex_id;
   g_unk009cd0cc->attribs.word2 = (g_unk009cd0cc->attribs.word2 & ~2u) | 1u;
   NuMtlUpdate(g_unk009cd0cc);
   NuLgtSetArcMat((i32)g_unk009cd0cc, 0.0f, 0.50390625f, 0.25f, 0.5625f);

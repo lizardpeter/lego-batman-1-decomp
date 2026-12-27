@@ -6,12 +6,32 @@
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuvec.h"
+#include "../gameapi/splinepos.h"
 
-typedef struct Unk_009cec0c_s { // size 0x10
-  u8 pad_0[0x10];
-} Unk_009cec0c_s;
-// GLOBAL: LEGOBATMAN 0x009cec0c
-extern Unk_009cec0c_s g_unk009cec0c;
+struct View50b7f0Cam;
+struct Unk0050b6a0Obj;
+// The state of EvilArctic_C (levels_unk.cpp). Made-up names.
+typedef struct EVILARCTICC_s { // size 0x78
+  void *path;                  // 0x00
+  f32 f_4;                     // 0x04
+  f32 path_count;              // 0x08
+  SPLINEPOS_s position;        // 0x0c
+  nuhspecial_s helispot;       // 0x2c
+  nuhspecial_s helibeam;       // 0x38
+  f32 f_44;                    // 0x44
+  f32 f_48;                    // 0x48
+  View50b7f0Cam *spawn_goons;  // 0x4c
+  f32 speed;                   // 0x50
+  nuhspecial_s dabomb;         // 0x54
+  void **icebreak1;            // 0x60
+  Unk0050b6a0Obj *light;       // 0x64
+  Unk0050b6a0Obj *spinner3_light; // 0x68
+  Unk0050b6a0Obj *spinner2_light; // 0x6c
+  char *spinner3;              // 0x70
+  char *spinner2;              // 0x74
+} EVILARCTICC_s;
+// GLOBAL: LEGOBATMAN 0x009cec00
+extern EVILARCTICC_s EvilArcticC;
 
 struct GIZOBSTACLE_s;
 typedef struct g_fa0_vars {   // size 0x20
