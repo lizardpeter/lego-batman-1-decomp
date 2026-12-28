@@ -424,8 +424,8 @@ void FUN_004dbe70(void) {
   if ((((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
     return;
   }
-  if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 &&
-      MiniCutCam == 0 && g_unk009cae58 == 0 &&
+  if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
+      g_unk009cae58 == 0 &&
       !(((WorldView04de700 *)WORLD)->f130 != 0 &&
         (((WorldView04de700 *)WORLD)->f130->flags & 0x40) != 0 &&
         ((char *)GameCam)[0x214] == 4)) {

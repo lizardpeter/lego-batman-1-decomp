@@ -3,6 +3,7 @@
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/arcade_unk_api.h"
+#include "../nu2api/nucore/numem.h"
 #include "../gameapi/arcade_unk_vars.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/area_unk_api.h"
@@ -12,9 +13,9 @@
 #include "../gameapi/customiser.h"
 #include "../gameapi/customiser_unk_api.h"
 #include "../gameapi/cutscene_unk_api.h"
-#include "../gameapi/doors_unk_api.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameliball.h"
+#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/gameliball_api.h"
 #include "../gameapi/gamemenuall.h"
 #include "../gameapi/gamemenuall_api.h"
@@ -32,15 +33,14 @@
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_005caa40_api.h"
 #include "../gameapi/unk_005d4570_api.h"
-#include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/unk_00648950_api.h"
+#include "move_unk_api.h"
 #include "../gameapi/unk_00648950_vars.h"
 #include "../gameapi/unk_00671b30_vars.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
-#include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -50,25 +50,26 @@
 #include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
-#include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "credits_unk_api.h"
 #include "credits_unk_vars.h"
 #include "hub_unk_vars.h"
 #include "interactivedisplaymanager.h"
+#include "../nu2api/numath/nutrig_unk.h"
 #include "levels_unk_vars.h"
-#include "move_unk_api.h"
 #include "pc/d3dCore.h"
 #include "pcsettings.h"
 #include "players_unk_api.h"
 #include "players_unk_vars.h"
+#include "../gameapi/doors_unk_api.h"
 #include "shop_unk_api.h"
 #include "shopcomputer.h"
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "unk_0041d1c0_vars.h"
 #include "unk_004aed90_vars.h"
+#include <stdio.h>
 #include "unk_004b18d0_vars.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004e3870_api.h"
@@ -1655,7 +1656,6 @@ extern f32 PANEL_REDBRICKSCALE;
 #ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 #else
-#include <stdio.h>
 #endif
 
 // FUNCTION: LEGOBATMAN 0x004968d0
@@ -3153,6 +3153,7 @@ extern i32 g_unk009c90a4;
 extern i16 g_unk009cd7e4;
 // GLOBAL: LEGOBATMAN 0x009cd7f0
 extern i16 g_unk009cd7f0;
+extern GIZAIMESSAGESYS_s *gizaimessagesys;
 // GLOBAL: LEGOBATMAN 0x00ad117c
 extern i16 *g_unk00ad117c;
 void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores);
@@ -3558,8 +3559,7 @@ i32 GetParentMenuID(void);
 // FUNCTION: LEGOBATMAN 0x0049a810
 void HubDrawSelectMode(void) {
   const i32 state = g_unk009c90ac;
-  if ((state == 2 || state == 1 || state == 3) &&
-      g_unk00a97d6c.fade > 0.0f) {
+  if ((state == 2 || state == 1 || state == 3) && g_unk00a97d6c.fade > 0.0f) {
     return;
   }
   if (state == 4 && (*(f32 **)&g_unk009cabec)[1] > 0.0f) {
@@ -4891,7 +4891,6 @@ struct GIZAIMESSAGE_s;
 struct nugspline_s;
 GIZAIMESSAGE_s *g_unk009c9114;
 struct HubSpecialView;
-extern GIZAIMESSAGESYS_s *gizaimessagesys;
 f32 g_unk0093ea10 = 1.0f;
 f32 g_unk0093f5a0[6] = {-0.4f, 0.0f, 0.4f, 99.99f, 99.99f, 99.99f};
 extern i32 obstacle_gizmotype_id;

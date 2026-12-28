@@ -1160,8 +1160,8 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     }
     ((char *)Game_)[0x10] = widescreen;
   }
-  if (!(g_unk00a97d6c.fade > 0.0f) && NewMode == 0 &&
-      ((iptr)NewLData) == 0 && editor_active == 0) {
+  if (!(g_unk00a97d6c.fade > 0.0f) && NewMode == 0 && ((iptr)NewLData) == 0 &&
+      editor_active == 0) {
     u32 held;
     u32 pressed;
     u32 alternate_held;

@@ -3726,8 +3726,8 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, i32 active) {
                    ((u8 *)Game_)[player->chr->index * 12 + 0x77dd],
                    (Unk_00ad18a8_s *)player, 0.0f);
       FUN_00650790(0.65f, -0.65f, 1.1f, y, y,
-                   ((u8 *)Game_)[g_unk00ad12b4 + 0x7bdc], (Unk_00ad18a8_s *)player, 0.0f,
-                   g_unk00ad12b4);
+                   ((u8 *)Game_)[g_unk00ad12b4 + 0x7bdc],
+                   (Unk_00ad18a8_s *)player, 0.0f, g_unk00ad12b4);
       CoinTotal_Draw(*player->total,
                      (STATSPOSY - g_unk0094380c) + g_unk0094380c, 1.0f, 1, x,
                      g_unk00966b58, g_unk00966b5c, g_unk00ad1a08);
@@ -3745,8 +3745,8 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, i32 active) {
                    ((u8 *)Game_)[player->chr->index * 12 + 0x77dd],
                    (Unk_00ad18a8_s *)player, 0.0f);
       FUN_00650790(0.65f, -0.65f, 1.1f, y, y,
-                   ((u8 *)Game_)[g_unk00ad12b4 + 0x7bdc], (Unk_00ad18a8_s *)player, 0.0f,
-                   g_unk00ad12b4);
+                   ((u8 *)Game_)[g_unk00ad12b4 + 0x7bdc],
+                   (Unk_00ad18a8_s *)player, 0.0f, g_unk00ad12b4);
       CoinTotal_Draw(*player->total,
                      (STATSPOSY - g_unk0094380c) + g_unk0094380c, 1.0f, 1, x,
                      g_unk00966b58, g_unk00966b5c, g_unk00ad1a08);

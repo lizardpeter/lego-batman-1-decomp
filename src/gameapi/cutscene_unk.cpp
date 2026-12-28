@@ -1806,8 +1806,8 @@ extern LEVELDATA_s *NewLData;
 i32 FUN_0061b620(char *a, char *b) {
   char *p = ((WORLDINFO_s *)a)->p12c_12c;
   if (p != ((char *)TITLES_LDATA) && !(*(u32 *)(p + 0x64) & 0x1000400) &&
-      g_unk00a97d6c.fade == 0.0f && NewMode == 0 && NewLData == 0 &&
-      b != 0 && !(((CUTINFO_s *)b)->flags & 0x40000)) {
+      g_unk00a97d6c.fade == 0.0f && NewMode == 0 && NewLData == 0 && b != 0 &&
+      !(((CUTINFO_s *)b)->flags & 0x40000)) {
     if (((void *)g_unk00acb71c) == b && g_unk00acb788 != 0 &&
         g_unk00acb75c != 0) {
       return 0;

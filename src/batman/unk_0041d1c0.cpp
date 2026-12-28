@@ -1664,8 +1664,7 @@ void MovePlayer(GameObject_s *obj) {
     object->catch_up = 0;
     menu_id = GetMenuID();
     if (object->player_active && !object->flag1fc_100) {
-      if (g_unk00a97d6c.fade > 0.0f || g_unk009cae58 != 0 ||
-          MiniCutCam == 2 ||
+      if (g_unk00a97d6c.fade > 0.0f || g_unk009cae58 != 0 || MiniCutCam == 2 ||
           (menu_id != -1 && menu_id != 14 && menu_id != 15 && menu_id != 16)) {
         input.x = input.z = 0.0f;
         pad->input_mode = 1;

@@ -1839,8 +1839,7 @@ void DrawStatusScreen(void) {
   g_unk00ad12a4 = -1.0f;
   memset(g_unk00ad15b0, 0, sizeof(StatusMiniKitCache64) * 10);
   if (GAMEDEMO != 0) {
-    if (GAMEDEMO != 1 || g_unk0096030c == 0 ||
-        g_unk00a97d6c.fade != 0.0f) {
+    if (GAMEDEMO != 1 || g_unk0096030c == 0 || g_unk00a97d6c.fade != 0.0f) {
       return;
     }
     char *labels[2];

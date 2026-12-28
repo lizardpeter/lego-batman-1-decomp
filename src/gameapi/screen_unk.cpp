@@ -1092,8 +1092,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_left[1] = 0x80808080;
         colours_left[2] = 0x808080;
         colours_left[3] = 0x80808080;
-        x = (i32)((1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade) *
-                  10260.0f);
+        x = (i32)((1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade) * 10260.0f);
         u0 = 1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade;
         width -= x;
         NuRndrGradRectUV2di(x - 0x402, y, 0x402, height, u0 - 0.1f, 0.0f, u0,
@@ -1103,8 +1102,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_right[1] = 0x808080;
         colours_right[2] = 0x80808080;
         colours_right[3] = 0x808080;
-        width =
-            (i32)((*(FadeSystem *)&g_unk00a97d6c).fade * 10260.0f);
+        width = (i32)((*(FadeSystem *)&g_unk00a97d6c).fade * 10260.0f);
         u1 = (*(FadeSystem *)&g_unk00a97d6c).fade;
         NuRndrGradRectUV2di(width - 0x20, -0xc, 0x402, 0xe08, u1, 0.0f,
                             u1 + 0.1f, 1.0f, (u32 *)colours_right,
@@ -1116,8 +1114,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_top[1] = 0x808080;
         colours_top[2] = 0x80808080;
         colours_top[3] = 0x80808080;
-        y = (i32)((1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade) *
-                  3592.0f);
+        y = (i32)((1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade) * 3592.0f);
         v0 = 1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade;
         height -= y;
         NuRndrGradRectUV2di(-0x20, y - 0x167, 0x2814, 0x167, 0.0f, v0 - 0.1f,
@@ -1127,8 +1124,7 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_bottom[1] = 0x80808080;
         colours_bottom[2] = 0x808080;
         colours_bottom[3] = 0x808080;
-        height =
-            (i32)((*(FadeSystem *)&g_unk00a97d6c).fade * 3592.0f);
+        height = (i32)((*(FadeSystem *)&g_unk00a97d6c).fade * 3592.0f);
         v1 = (*(FadeSystem *)&g_unk00a97d6c).fade;
         NuRndrGradRectUV2di(-0x20, height - 0xc, 0x2814, 0x167, 0.0f, v1, 1.0f,
                             v1 + 0.1f, (u32 *)colours_bottom, pause_rndr_mtl);

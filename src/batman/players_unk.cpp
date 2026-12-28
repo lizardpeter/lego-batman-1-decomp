@@ -4158,8 +4158,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   if ((world->area != NULL && (world->area->f7c & 0x40) &&
        Customiser_GetSlotState_00610300(0) != 2 &&
        Customiser_GetSlotState_00610300(1) != 2) ||
-      g_unk00a97d6c.fade != 0.0f ||
-      (CInfo[object->b9db].flags & 0x100) != 0 ||
+      g_unk00a97d6c.fade != 0.0f || (CInfo[object->b9db].flags & 0x100) != 0 ||
       FUN_00631c30((Unk631c30Obj *)object) != 0 || object->p1158 != NULL ||
       (object->p54->p24->flags148 & 0x20000000) != 0 || FreePlay == 0) {
     return;
