@@ -11,6 +11,7 @@ struct CutStopInfo_unk {
       u32 b0 : 17; // 0x50:0
       u32 giz_flow : 1; // 0x50:17
       u32 b18 : 14; // 0x50:18
+      f32 f54; // 0x54
     };
     struct {
       u8 pad_0_[0x50 - 0x0];

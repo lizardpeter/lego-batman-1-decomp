@@ -86,7 +86,15 @@ struct GAMECAMERA_s {
   };
   i8 previous_mode; // 0x215
   i8 previous_camera_mode; // 0x216
-  u8 pad_217[0x238 - 0x217];
+  u8 pad_217[0x218 - 0x217];
+  f32 f218; // 0x218
+  f32 f21c; // 0x21c
+  f32 f220; // 0x220
+  f32 f224; // 0x224
+  f32 f228; // 0x228
+  f32 f22c; // 0x22c
+  f32 f230; // 0x230
+  f32 f234; // 0x234
   f32 adjusted_pitch_offset; // 0x238
   f32 adjusted_yaw_offset; // 0x23c
 };

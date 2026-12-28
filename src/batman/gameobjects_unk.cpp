@@ -1759,7 +1759,7 @@ struct GameObject_s;
 struct COLLECTID;
 struct GameObject_s;
 struct GameObject_s;
-struct CamResetView;
+struct GAMECAMERA_s;
 struct TIMER_s;
 int FUN_00664920(void *unused, GameObject_s *o);
 i32 Customiser_GetSlotState_00610300(i32 i);

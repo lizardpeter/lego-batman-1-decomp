@@ -34,6 +34,7 @@
 #include "terrain_unk_api.h"
 #include "unk_00639330_api.h"
 #include "utilities_unk_api.h"
+#include "../batman/gamecharacterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062ddd0
@@ -131,13 +132,6 @@ void Unk_InlineUser_specialmove_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-typedef struct GCDATA_s {
-  u8 pad0[0x13c];
-  u32 flags13c;
-  u8 pad140[0x22b - 0x140];
-  i8 weapon22b;
-  u8 pad22c[0x240 - 0x22c];
-} GCDATA;
 
 struct GAMECHARACTERDATA_s;
 
@@ -179,7 +173,7 @@ static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
       bits[i] = (u32)-1;
   }
   if (girls) {
-    GCDATA *g = ((GCDATA_s *)GCDataList);
+    GAMECHARACTERDATA_s *g = ((GAMECHARACTERDATA_s *)GCDataList);
     for (i = 0; i < CHARCOUNT; i++, g++) {
       if (g->flags13c & 0x20000) {
         if (except)
@@ -190,7 +184,7 @@ static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
     }
   }
   if (boys) {
-    GCDATA *g = ((GCDATA_s *)GCDataList);
+    GAMECHARACTERDATA_s *g = ((GAMECHARACTERDATA_s *)GCDataList);
     for (i = 0; i < CHARCOUNT; i++, g++) {
       if (!(g->flags13c & 0x20000)) {
         if (except)
@@ -207,7 +201,7 @@ static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
       bits[character / 32] |= (1 << (character % 32));
   }
   if (variant != -1) {
-    GCDATA *g = ((GCDATA_s *)GCDataList);
+    GAMECHARACTERDATA_s *g = ((GAMECHARACTERDATA_s *)GCDataList);
     for (i = 0; i < CHARCOUNT; i++, g++) {
       if (g->weapon22b == variant) {
         if (except)

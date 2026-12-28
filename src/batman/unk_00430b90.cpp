@@ -140,10 +140,6 @@ struct Sys004316f0 {
   void *items;
 };
 
-struct Owner004316f0 {
-  char pad0[0x5300];
-  Sys004316f0 *sys;
-};
 
 struct Slot00430f60 {
   u8 pad0[0x40];
@@ -319,14 +315,14 @@ void FUN_00431190(List00430f60 *l) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004316f0
-Sys004316f0 *Unk004316f0(Owner004316f0 *o, variptr_u *buf, variptr_u *buf_end,
+Sys004316f0 *Unk004316f0(WORLDINFO_s *o, variptr_u *buf, variptr_u *buf_end,
                          u32 count) {
   if (o && buf && buf_end && count > 0) {
-    o->sys = (Sys004316f0 *)GameBufferAlloc(buf, buf_end, 8);
-    o->sys->items = GameBufferAlloc(buf, buf_end, count * 0x48);
-    o->sys->count = count;
+    o->sys_5300 = (Sys004316f0 *)GameBufferAlloc(buf, buf_end, 8);
+    o->sys_5300->items = GameBufferAlloc(buf, buf_end, count * 0x48);
+    o->sys_5300->count = count;
   }
-  return o->sys;
+  return o->sys_5300;
 }
 
 // FUNCTION: LEGOBATMAN 0x00431770

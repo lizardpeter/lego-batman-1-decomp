@@ -1291,7 +1291,7 @@ struct EdClassIfaceView {
   virtual void V0() = 0;
   virtual void V1() = 0;
   virtual void V2() = 0;
-  virtual void V3() = 0;
+  virtual void nuvec_s() = 0;
   virtual void V4() = 0;
   virtual void V5() = 0;
   virtual void V6() = 0;

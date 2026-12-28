@@ -479,9 +479,10 @@ struct CHARACTERMODEL_s;
 typedef struct {
   i32 pad;
 } GIZOBSTACLE;
-typedef struct {
-  i32 pad;
-} GAMEANIMSET;
+struct Tf590Set {
+  char pad0[0x18];
+  i32 f18;
+};
 struct Unk0062bf50;
 struct Unk0062bff0Target;
 struct Unk0062bf60Obj;
@@ -492,10 +493,6 @@ Unk0062c070Target *FUN_0062c070(GameObject_s *o);
 void Hint_SetComplete(i32 id);
 extern "C" void *memset(void *dst, int c, unsigned int n);
 
-struct Tf590Set {
-  char pad0[0x18];
-  i32 f18;
-};
 struct Tf590Anim {
   char pad0[4];
   u8 flags;
@@ -555,7 +552,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
       obj->glow.glow_object = 0;
       if (obj->b9d9 == 5) {
         if (GameAnimSet_GetCompletionRatio(
-                (GAMEANIMSET_s *)((GAMEANIMSET *)((FzItem *)obj->grapple)
+                (GAMEANIMSET_s *)((Tf590Set *)((FzItem *)obj->grapple)
                                       ->set)) < 0.5f) {
           GizObstacle_PlayBackwards((GIZOBSTACLE_s *)obj->grapple);
         } else {

@@ -783,6 +783,9 @@ extern i32 NOMUSIC;
 extern f32 FRAMETIME;
 f32 g_unk009cd0b4;
 #include "../gameapi/gamepads_unk.h"
+#include "../gameapi/collection_s.h"
+#include "worldinfo_unk.h"
+#include "../gameapi/cutstopinfo_unk.h"
 volatile i32 g_unk00944098 = 1;
 extern void rtlFrameUpdate(f32 frame_time);
 extern void FUN_006d1e40(i32 a, i32 b, f32 c);
@@ -1484,10 +1487,6 @@ struct LFO_AREADATA {
   u8 pad[0x7c];
   u8 flags; // 0x7c, 0x40 = lights flicker
 };
-struct LFO_WORLD {
-  u8 pad[0x130];
-  LFO_AREADATA *area; // 0x130
-};
 
 extern WORLDINFO_s *WORLD; // 0x00960894
 
@@ -1657,10 +1656,6 @@ f32 WorldMap::GetTextScaleMultiplier() const {
   return NuStrIStr((char *)level_name, "batcave_f") ? 2.75f : 4.5f;
 }
 
-struct Unk00acb71c {
-  u8 pad00[0x54];
-  f32 f54; // 0x54
-};
 
 struct CutStopInfo_unk;
 // GLOBAL: LEGOBATMAN 0x00acb71c
@@ -1668,16 +1663,16 @@ extern CutStopInfo_unk *g_unk00acb71c;
 
 // FUNCTION: LEGOBATMAN 0x004f7170
 i32 Unk004f7170() {
-  if (((Unk00acb71c *)g_unk00acb71c) &&
-      ((Unk00acb71c *)g_unk00acb71c)->f54 > 0.0f)
+  if (((CutStopInfo_unk *)g_unk00acb71c) &&
+      ((CutStopInfo_unk *)g_unk00acb71c)->f54 > 0.0f)
     return 1;
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f71a0
 i32 WorldMap::IsVisible() const {
-  if (((Unk00acb71c *)g_unk00acb71c) &&
-      ((Unk00acb71c *)g_unk00acb71c)->f54 > 0.0f)
+  if (((CutStopInfo_unk *)g_unk00acb71c) &&
+      ((CutStopInfo_unk *)g_unk00acb71c)->f54 > 0.0f)
     return 0;
   if (InteractiveDisplay::IsVisible() &&
       (IsInteractiveMode() || mode == 2 || IsCameraTransitioning()))
@@ -1747,24 +1742,24 @@ const char *LightFlickerOverlay::GetClassNameA() const {
 
 // FUNCTION: LEGOBATMAN 0x004f74d0
 i32 LightFlickerOverlay::Unk004f74d0() const {
-  if (WORLD != 0 && ((LFO_WORLD *)WORLD)->area != 0 &&
-      (((LFO_WORLD *)WORLD)->area->flags & 0x40))
+  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
+      (((WORLDINFO_s *)WORLD)->area_130_____->flags & 0x40))
     return 1;
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f7500
 i32 LightFlickerOverlay::ShouldUpdate() const {
-  if (WORLD != 0 && ((LFO_WORLD *)WORLD)->area != 0 &&
-      (((LFO_WORLD *)WORLD)->area->flags & 0x40))
+  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
+      (((WORLDINFO_s *)WORLD)->area_130_____->flags & 0x40))
     return 1;
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f7530
 i32 LightFlickerOverlay::IsVisible() const {
-  if (WORLD != 0 && ((LFO_WORLD *)WORLD)->area != 0 &&
-      (((LFO_WORLD *)WORLD)->area->flags & 0x40))
+  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
+      (((WORLDINFO_s *)WORLD)->area_130_____->flags & 0x40))
     return 1;
   return 0;
 }
@@ -1857,19 +1852,7 @@ struct nufpcomjmp_s;
 struct SPECIALMOVEFIXUP_s;
 struct Unk640420View;
 
-struct UnkCollection4f7920 {
-  u8 pad00[0x16];
-  u8 flags;
-  u8 pad17;
-};
 
-struct UnkLevelMusic4f7920 {
-  u8 pad00[0x130];
-  i32 track1_alt, track1;
-  i32 track2_alt, track2;
-  i32 track20_alt, track20;
-  u8 pad148[0x150 - 0x148];
-};
 
 void ExtraCharacterFixUpAfterConfig(void);
 void CharFlagsUpdate_00433600();
@@ -1878,7 +1861,7 @@ void Unk_LoadActionIndex(char *filename, char **arena);
 void CharConfig_ConfigureAll(i32 count, nufpcomjmp_s *commands);
 void SetPlayerIDs(i32 id0, i32 id1);
 void Collection_Init(void *a, void *b, Unk640420View *c, u16 count, f32 f);
-void FUN_006404a0(char *name, void *list, UnkCollection4f7920 *collection,
+void FUN_006404a0(char *name, void *list, COLLECTION_s *collection,
                   i32 flags0, i32 flags1, i32 a, i32 b, i32 count,
                   variptr_u *buffer, variptr_u *buffer_end, i32 c, f32 scale,
                   i32 (*check)(i32));
@@ -1906,7 +1889,7 @@ struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58b8
 extern COLLECTION_s g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x009c58d4
-UnkCollection4f7920 g_unk009c58d4;
+COLLECTION_s g_unk009c58d4;
 struct COLLECTION_s;
 struct COLLECTION_s;
 struct COLLECTION_s;
@@ -1927,7 +1910,7 @@ extern LEVELDATA_s *LDataList;
 // GLOBAL: LEGOBATMAN 0x00aca8a4
 extern i32 LEVELCOUNT;
 
-#define LEVELMUSIC(i) (((UnkLevelMusic4f7920 *)LDataList)[i])
+#define LEVELMUSIC(i) (((LEVELDATA_s *)LDataList)[i])
 
 // FUNCTION: LEGOBATMAN 0x004f7920
 void Unk_004f7920() {
@@ -1945,34 +1928,34 @@ void Unk_004f7920() {
   Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
                   g_unk0096595c);
   FUN_006404a0("Characters", g_unk009cd804,
-               (UnkCollection4f7920 *)&g_unk009c58b8, 0, 0x4002000, 0, 0, 0xc,
+               (COLLECTION_s *)&g_unk009c58b8, 0, 0x4002000, 0, 0, 0xc,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("Vehicles", NULL, &g_unk009c58d4, 0x2000, 0x4000000, 0, 0, 7,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("Minikits", NULL,
-               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c),
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c591c),
                0x4000000, 0, 0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, NULL);
-  FUN_006404a0("Shop", NULL, &(*(UnkCollection4f7920 *)&g_unk009c58ec), 0, 0, 0,
+  FUN_006404a0("Shop", NULL, &(*(COLLECTION_s *)&g_unk009c58ec), 0, 0, 0,
                1, 0xa, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c,
                NULL);
   FUN_006404a0("DrivingVehicles", NULL,
-               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0),
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c58a0),
                0x2000, 0x4000000, 0, 0, 4, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckDrivingVehicleFn);
   FUN_006404a0("FloatingVehicles", NULL,
-               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934),
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5934),
                0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFloatingVehicleFn);
   FUN_006404a0("FlyingVehicles", NULL,
-               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904),
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5904),
                0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFlyingVehicleFn);
   g_unk009c58d4.flags |= 1;
-  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c)).flags |= 1;
-  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0)).flags |= 1;
-  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934)).flags |= 1;
-  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904)).flags |= 1;
+  (*(COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c591c)).flags |= 1;
+  (*(COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c58a0)).flags |= 1;
+  (*(COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5934)).flags |= 1;
+  (*(COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5904)).flags |= 1;
   ((void (*)(variptr_u *, variptr_u *))Areas_ConfigurePlayersAndResidents)(
       &permbuffer_ptr, &permbuffer_end);
   SpecialMoves_Configure("chars\\specialmoves.txt", &permbuffer_ptr,
@@ -1981,11 +1964,11 @@ void Unk_004f7920() {
   for (i32 i = 0; i < LEVELCOUNT; i++) {
     if (LDataList[i].flags & 0x400) {
       LEVELMUSIC(i).track1 = music_man.GetTrackHandle(1, "Level_Complete");
-      LEVELMUSIC(i).track1_alt = LEVELMUSIC(i).track1;
+      LEVELMUSIC(i).s0 = LEVELMUSIC(i).track1;
       LEVELMUSIC(i).track2 = music_man.GetTrackHandle(2, "Level_Complete");
-      LEVELMUSIC(i).track2_alt = LEVELMUSIC(i).track2;
+      LEVELMUSIC(i).s1 = LEVELMUSIC(i).track2;
       LEVELMUSIC(i).track20 = music_man.GetTrackHandle(0x20, "Level_Complete");
-      LEVELMUSIC(i).track20_alt = LEVELMUSIC(i).track20;
+      LEVELMUSIC(i).s2 = LEVELMUSIC(i).track20;
     }
   }
   initHose();
@@ -2020,7 +2003,7 @@ typedef struct CHARACTERDATA_s CHARACTERDATA;
 struct AREADATA_s;
 struct EpisodeRec;
 struct CHARACTERDATA_s;
-struct GIZAIMESSAGESYS;
+struct GIZAIMESSAGESYS_s;
 
 void Text_LoadFont(char *path, variptr_u *buf, variptr_u *buf_end);
 void Text_InitStringTable(i32 count, variptr_u *buf, variptr_u *buf_end);
@@ -3648,8 +3631,8 @@ void Unk_004f7d80(i32 show_legal) {
   SetActionInfo(g_unk00942cb0, g_unk00942cb8);
   ((void (*)(char *, variptr_u *, variptr_u))CharPivot_Init)(
       "chars\\pivots.txt", THINGS_BUF, permbuffer_end);
-  (*(GIZAIMESSAGESYS **)&gizaimessagesys) =
-      (GIZAIMESSAGESYS *)CreateGizAIMessageSys(THINGS_BUF, THINGS_END, 0x40);
+  (*(GIZAIMESSAGESYS_s **)&gizaimessagesys) =
+      (GIZAIMESSAGESYS_s *)CreateGizAIMessageSys(THINGS_BUF, THINGS_END, 0x40);
   *(u32 *)THINGS_BUF = (*(u32 *)THINGS_BUF + 0xf) & ~0xfu;
   LoadVersionName("stuff\\version.txt");
   if (g_9c5a04 != 0)

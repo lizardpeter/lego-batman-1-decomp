@@ -1962,7 +1962,7 @@ cont:
   if (*(u8 *)(obj + 0x24f) == 6 &&
       (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) & 0x4000000))
     goto fail;
-  FUN_0043eab0((Unk43eab0Obj *)obj, 1, 0.0f);
+  FUN_0043eab0((GameObject_s *)obj, 1, 0.0f);
   if ((*(u8 *)(obj + 0x1fc) & 0x80) && BonusWinner == -1) {
     u32 t = FUN_0048df00((GameObject_s *)obj, 1);
     AddPickups(t, 0, 0, 0, (nuvec_s *)(obj + 0x80), 0, 2.0f, -1, 1.0f,
@@ -2834,7 +2834,7 @@ void TerrainPlayer(GameObject_s *obj) {
           !(object->f1534 > 0.0f) && (object->flags_ef0 & 0x4000000) == 0 &&
           object->ground_flags != 0 && object->previous_ground_flags == 0 &&
           entry_vertical_velocity < -1.0f) {
-        FUN_0043eab0((Unk43eab0Obj *)object, 0, 0.0f);
+        FUN_0043eab0((GameObject_s *)object, 0, 0.0f);
         KillGameObject(obj, 2, 0);
       }
 
@@ -2863,7 +2863,7 @@ void TerrainPlayer(GameObject_s *obj) {
               (object->action_movement_state == 3 &&
                object->contact_count != 0)) {
             if (object->model_draw_result != 0) {
-              FUN_0043eab0((Unk43eab0Obj *)object, 0, 0.0f);
+              FUN_0043eab0((GameObject_s *)object, 0, 0.0f);
             }
             KillPlayer((GameObject_s *)object, 3, 1, NULL);
           }
@@ -2926,7 +2926,7 @@ void TerrainPlayer(GameObject_s *obj) {
                                NULL, 1, 0);
                   }
                 }
-                FUN_0043eab0((Unk43eab0Obj *)object, 1, 2.0f);
+                FUN_0043eab0((GameObject_s *)object, 1, 2.0f);
                 KillPlayer((GameObject_s *)object, 3, 1, NULL);
               }
             } else {
@@ -3122,7 +3122,7 @@ void TerrainPlayer(GameObject_s *obj) {
           }
         } else {
           if (object->model_draw_result != 0) {
-            FUN_0043eab0((Unk43eab0Obj *)object, 0, 0.0f);
+            FUN_0043eab0((GameObject_s *)object, 0, 0.0f);
           }
           KillPlayer((GameObject_s *)object, 3, 1, NULL);
         }

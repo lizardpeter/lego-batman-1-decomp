@@ -17,10 +17,15 @@ struct nuvec_s;
 
 struct APICHARACTERMODELLIST_s {
   i16 model_id; // 0x0
-  u8 load; // 0x2
   union {
-    u8 pad03; // 0x3
-    u8 attr; // 0x3
+    struct {
+      u8 load; // 0x2
+      union {
+        u8 pad03; // 0x3
+        u8 attr; // 0x3
+      };
+    };
+    i16 f_2; // 0x2
   };
 };
 
@@ -43,7 +48,7 @@ typedef struct AREASAVE_s {
   union {
     struct {
       u8 done[2]; // 0x0
-      u8 pad2; // 0x2
+      u8 pad_2[0x3 - 0x2];
       u8 area_complete; // 0x3
       u8 pad_0x4[0x2]; // 0x4
       u8 minikit_complete; // 0x6
@@ -60,6 +65,8 @@ typedef struct AREASAVE_s {
       char done_3; // 0x3
       u8 pad_4[0x5 - 0x4];
       u8 minikit_count; // 0x5
+      u8 pad_6[0x7 - 0x6];
+      u8 flags7; // 0x7
     };
   };
 } AREASAVE_s;

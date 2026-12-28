@@ -1090,33 +1090,41 @@ struct Unk598240Effect {
   f32 maximum;           // 0x28
 };
 
-struct Unk598240Object {
-  u8 pad000[0x50];
+struct APICHARACTERMODEL;
+struct Unk59b990Obj {
+  u8 pad_0[0x50 - 0x0];
   APICHARACTERMODEL *character_model; // 0x50
-  u8 pad054[0x5c - 0x54];
+  u8 pad_54[0x5c - 0x54];
   NUVEC position; // 0x5c
   NUVEC velocity; // 0x68
-  u8 pad074[0x80 - 0x74];
+  u8 pad_74[0x80 - 0x74];
   NUVEC collision_position; // 0x80
-  NUVEC start_position;     // 0x8c
-  u8 pad098[0x17c - 0x98];
+  NUVEC start_position; // 0x8c
+  u8 pad_98[0x17c - 0x98];
   f32 bottom; // 0x17c
-  u8 pad180[0x21c - 0x180];
+  u8 pad_180[0x1f8 - 0x180];
+  u32 flags_1f8; // 0x1f8
+  u32 flags_1fc; // 0x1fc
+  u8 pad_200[0x21c - 0x200];
   f32 floor_height; // 0x21c
   f32 water_height; // 0x220
-  u8 pad224[0x228 - 0x224];
-  f32 velocity_magnitude;            // 0x228
+  u8 pad_224[0x228 - 0x224];
+  f32 velocity_magnitude; // 0x228
   f32 horizontal_velocity_magnitude; // 0x22c
-  u8 pad230[0x246 - 0x230];
+  u8 pad_230[0x246 - 0x230];
   u16 y_rotation; // 0x246
-  u8 pad248[0x24c - 0x248];
-  u8 player_slot;       // 0x24c
-  u8 ground_flags;      // 0x24d
-  u8 pad24e[4];         // 0x24e
-  u8 is_underwater;     // 0x252
-  u8 water_intersects;  // 0x253
+  u8 pad_248[0x24c - 0x248];
+  u8 player_slot; // 0x24c
+  u8 ground_flags; // 0x24d
+  u8 pad_24e[0x252 - 0x24e];
+  u8 is_underwater; // 0x252
+  u8 water_intersects; // 0x253
   u8 model_draw_result; // 0x254
-  u8 effect_flags;      // 0x255
+  u8 effect_flags; // 0x255
+  u8 pad_256[0x25a - 0x256];
+  u16 surface_effect_count; // 0x25a
+  u16 surface_effect_id; // 0x25c
+  u8 pad_25e[0x260 - 0x25e];
 };
 
 void Unk_00528a10(void);
@@ -1125,7 +1133,7 @@ void Unk_00528a10(void);
 // FUNCTION: LEGOBATMAN 0x00598240
 void FUN_00598240(APICHARACTERMODEL *layers, void *character_data,
                   ANIMPACKET_s *packet, NUMTX *locator_matrices,
-                  Unk598240Object *obj, Unk598240Effect *effect, i32 paused,
+                  Unk59b990Obj *obj, Unk598240Effect *effect, i32 paused,
                   f32 frametime, void (*footprint)(void *, void *, i32, i32),
                   APIDEBRISSYS_s *debris_sys) {
   i32 animation_id;
@@ -2788,6 +2796,7 @@ extern "C" f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target,
 
 #include "apiobject_unk_types.h"
 #include "../nu2api/nu3d/nuhgobj_unk.h"
+#include "../nu2api/nufile/nufpar.h"
 
 // GLOBAL: LEGOBATMAN 0x00a94780
 ACTIONINFO_s *APIActionInfo;
@@ -3069,14 +3078,6 @@ extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
 
 
-struct Unk59b990Obj {
-  u8 pad000[0x1f8];
-  u32 flags_1f8; // 0x1f8
-  u32 flags_1fc; // 0x1fc
-  u8 pad200[0x25a - 0x200];
-  u16 surface_effect_count; // 0x25a
-  u16 surface_effect_id;    // 0x25c
-};
 
 #define DWA(i) ((DwaAnim *)model->model_data_c[i])
 #define ANI(i) ((ANI3_HEADER *)model->model_data_b[i])
@@ -3272,7 +3273,7 @@ i32 FUN_0059b990(void *model_ptr, void *character_data, void *animation_ptr,
       if (locator_matrices != NULL && paused == 0 && character_data != NULL &&
           ((CHARACTERDATA *)character_data)->effects != NULL) {
         FUN_00598240((APICHARACTERMODEL *)model, character_data, animation,
-                     locator_matrices, (Unk598240Object *)object,
+                     locator_matrices, (Unk59b990Obj *)object,
                      (Unk598240Effect *)((CHARACTERDATA *)((APICHARACTERSYS_s *)
                                                                apicharsys)
                                              ->char_data)[model->model_id]
@@ -3440,17 +3441,13 @@ void Unk_InlineUser_apiobject_unk(f32 *v, f32 a, i32 i) {
   v[1] = NuCosApprox(i);
 }
 
-struct NUFPAR {
-  char pad0[0x910];
-  char *word_buffer_ptr;
-};
 
 // FUNCTION: LEGOBATMAN 0x0059c5a0
 CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
                                       VARIPTR *buffer_end, i32 maximum,
                                       i32 *count_out, i32 game_stride,
                                       void **game_data_out) {
-  NUFPAR *parser;
+  nufpar_s *parser;
   CHARACTERDATA *first;
   CHARACTERDATA *current;
   i16 directory_offsets[500];
@@ -3461,7 +3458,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
   i32 inside;
   i32 index;
   i32 length;
-  parser = (NUFPAR *)NuFParCreate(file);
+  parser = (nufpar_s *)NuFParCreate(file);
   if (parser == NULL) {
     Unk_00595e80(file);
   }
@@ -3478,36 +3475,36 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
   inside = 0;
   while (NuFParGetLine((nufpar_s *)parser) != 0) {
     NuFParGetWord((nufpar_s *)parser);
-    if (*parser->word_buffer_ptr == 0) {
+    if (*parser->word_buf == 0) {
       continue;
     }
     if (inside != 0) {
-      if (NuStrICmp(parser->word_buffer_ptr, "char_end") == 0) {
+      if (NuStrICmp(parser->word_buf, "char_end") == 0) {
         inside = 0;
         if (directory_offsets[count] != -1 && filename_offsets[count] != -1) {
           ++count;
           ++current;
         }
-      } else if (NuStrICmp(parser->word_buffer_ptr, "dir") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "dir") == 0) {
         if (NuFParGetWord((nufpar_s *)parser) != 0) {
-          length = NuStrLen(parser->word_buffer_ptr);
+          length = NuStrLen(parser->word_buf);
           if (offset + length + 1 < 10000) {
-            NuStrLwr(strings + offset, parser->word_buffer_ptr);
+            NuStrLwr(strings + offset, parser->word_buf);
             directory_offsets[count] = (i16)offset;
             offset += length + 1;
           }
         }
-      } else if (NuStrICmp(parser->word_buffer_ptr, "file") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "file") == 0) {
         if (NuFParGetWord((nufpar_s *)parser) != 0) {
-          length = NuStrLen(parser->word_buffer_ptr);
+          length = NuStrLen(parser->word_buf);
           if (offset + length + 1 < 10000) {
-            NuStrLwr(strings + offset, parser->word_buffer_ptr);
+            NuStrLwr(strings + offset, parser->word_buf);
             filename_offsets[count] = (i16)offset;
             offset += length + 1;
           }
         }
       }
-    } else if (NuStrICmp(parser->word_buffer_ptr, "char_start") == 0 &&
+    } else if (NuStrICmp(parser->word_buf, "char_start") == 0 &&
                count < maximum) {
       inside = 1;
       directory_offsets[count] = filename_offsets[count] = -1;

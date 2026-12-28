@@ -47,6 +47,7 @@ typedef struct Unk_00ad18a8_s { // size 0x160
   union {
     u32 f_10; // 0x10
     int f10; // 0x10
+    void (*draw_background_callback)(Unk_00ad18a8_s *packet); // 0x10
   };
   union {
     u32 f_14; // 0x14
@@ -63,7 +64,10 @@ typedef struct Unk_00ad18a8_s { // size 0x160
     void (*final_callback)(Unk_00ad18a8_s *p); // 0x1c
     int f1c; // 0x1c
   };
-  AREADATA_s *f_20; // 0x20
+  union {
+    AREADATA_s *f_20; // 0x20
+    void *area; // 0x20
+  };
   EpLevelEntry *episode; // 0x24
   u32 *score; // 0x28
   struct MISSIONDATA_s *mission; // 0x2c
@@ -126,7 +130,9 @@ typedef struct Unk_00ad18a8_s { // size 0x160
       u16 f_128; // 0x128
       i16 f_12a; // 0x12a
       u8 f_12c; // 0x12c
-      u8 pad_12d[0x138 - 0x12d];
+      u8 pad_12d[0x130 - 0x12d];
+      STATUS_STAGE_s *previous2; // 0x130
+      STATUS_STAGE_s *previous; // 0x134
       Mission004aee90 *f_138; // 0x138
       STATUS_STAGE_s *next_stage; // 0x13c
     };
@@ -151,6 +157,8 @@ typedef struct Unk_00ad18a8_s { // size 0x160
       i16 area_id; // 0x128
       u8 pad_12a[0x12c - 0x12a];
       i8 episode_id; // 0x12c
+      u8 pad_12d_[0x138 - 0x12d];
+      STATUS_STAGE_s *stage; // 0x138
     };
   };
 } Unk_00ad18a8_s;

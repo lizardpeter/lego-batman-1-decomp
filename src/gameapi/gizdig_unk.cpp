@@ -800,20 +800,14 @@ struct Unk0063c2e0Anim {
   char pad0[0x24];
   Unk0063c2e0Node *head;
 };
-struct Unk0063c2e0A {
-  char pad0[0x34];
-  Unk0063c2e0Anim *anim;
-  char pad38[0x9c - 0x38];
-  u32 flags;
-};
 struct Unk0063c2e0B {
   char pad0[0x15b8];
   u16 id;
 };
 
 // FUNCTION: LEGOBATMAN 0x0063c2e0
-i32 Unk0063c2e0(Unk0063c2e0A *a, Unk0063c2e0B *b) {
-  if (a->flags & 0x200) {
+i32 Unk0063c2e0(DigUserView_s *a, Unk0063c2e0B *b) {
+  if (a->flags9c & 0x200) {
     u16 id = b->id;
     if ((i16)id != -1) {
       for (Unk0063c2e0Node *n = a->anim->head; n != 0; n = n->next) {
@@ -1452,7 +1446,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
     if (GizDig_ObjAnimComplete((DigUserView_s *)dig)) {
       continue;
     }
-    if (Unk0063c2e0((Unk0063c2e0A *)dig, (Unk0063c2e0B *)object)) {
+    if (Unk0063c2e0((DigUserView_s *)dig, (Unk0063c2e0B *)object)) {
       continue;
     }
     distance = NuVecDistSqr(&dig->v28, &object->position, &delta);

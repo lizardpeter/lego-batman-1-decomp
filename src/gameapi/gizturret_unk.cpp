@@ -2052,16 +2052,16 @@ typedef struct gizaimessage_s { // size 0x38
   u16 flags;                    // 0x36
 } GIZAIMESSAGE;
 
-typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS;
+typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS_s;
 
 // from saga-pc legoapi/gizmessage.cpp
 // FUNCTION: LEGOBATMAN 0x00663770
-GIZAIMESSAGESYS *CreateGizAIMessageSys(VARIPTR *buffer, VARIPTR *buffer_end,
+GIZAIMESSAGESYS_s *CreateGizAIMessageSys(VARIPTR *buffer, VARIPTR *buffer_end,
                                        i32 count) {
-  GIZAIMESSAGESYS *sys = (GIZAIMESSAGESYS *)AISysBufferAlloc(
-      buffer, buffer_end, sizeof(GIZAIMESSAGESYS));
+  GIZAIMESSAGESYS_s *sys = (GIZAIMESSAGESYS_s *)AISysBufferAlloc(
+      buffer, buffer_end, sizeof(GIZAIMESSAGESYS_s));
   if (sys != NULL) {
-    memset(sys, 0, sizeof(GIZAIMESSAGESYS));
+    memset(sys, 0, sizeof(GIZAIMESSAGESYS_s));
     sys->messages = (GIZAIMESSAGE_s *)AISysBufferAlloc(
         buffer, buffer_end, (u32)count * sizeof(GIZAIMESSAGE));
     if (sys->messages != NULL) {

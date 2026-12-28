@@ -332,12 +332,6 @@ Unk663db0Entry *RideObject_FindAvailable(GameObject_s *obj, int flag) {
   return 0;
 }
 
-struct Unk664920Obj {
-  char pad0[0x80];
-  nuvec_s pos;
-  char pad8c[0x1fc - 0x8c];
-  unsigned int flags;
-};
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 
@@ -667,10 +661,10 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
 
 // FUNCTION: LEGOBATMAN 0x00664920
 int FUN_00664920(void *unused, GameObject_s *o) {
-  Unk664920Obj *obj = (Unk664920Obj *)o;
+  GameObject_s *obj = (GameObject_s *)o;
   f32 d;
   Unk663db0Entry *e = (Unk663db0Entry *)RideObject_FindAvailable(o, 1);
-  if ((obj->flags & 0x80) && e && MiniCutCam == 0) {
+  if ((obj->flags1fc & 0x80) && e && MiniCutCam == 0) {
     numtx_s *m =
         (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
     nuvec_s v;
@@ -678,7 +672,7 @@ int FUN_00664920(void *unused, GameObject_s *o) {
     v.x = m->m30 + e->off.x;
     v.y = m->m31 + e->off.y;
     v.z = m->m32 + e->off.z;
-    d = NuVecDistSqr(&v, &obj->pos, &dd);
+    d = NuVecDistSqr(&v, &obj->v80, &dd);
     if (d < e->radius) {
       return 1;
     }

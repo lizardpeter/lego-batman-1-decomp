@@ -23,28 +23,25 @@ void Unk_InlineUser_005a1700(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/worldinfo_unk.h"
 #include "gamepads_unk.h"
 #include "../batman/leveldata_unk.h"
+#include "../batman/gamecamera_s.h"
 
 typedef struct KEEP_SCREEN_PLANE { // size 0x18
   NUVEC point;                     // 0x00
   NUVEC normal;                    // 0x0c
 } KEEP_SCREEN_PLANE;
 
-struct CamResetView {
-  u8 pad0[0x218];
-  f32 f218, f21c, f220, f224, f228, f22c, f230, f234, f238, f23c;
-};
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 
 struct GAMECAMERA_s;
 // FUNCTION: LEGOBATMAN 0x005a1720
 void CamResetFloats_005a1720(GAMECAMERA_s *cam_) {
-  CamResetView *cam = (CamResetView *)cam_;
+  GAMECAMERA_s *cam = (GAMECAMERA_s *)cam_;
   if (cam == 0) {
-    cam = ((CamResetView *)GameCam);
+    cam = ((GAMECAMERA_s *)GameCam);
   }
-  cam->f238 = 0.0f;
-  cam->f23c = 0.0f;
+  cam->adjusted_pitch_offset = 0.0f;
+  cam->adjusted_yaw_offset = 0.0f;
   cam->f230 = 0.0f;
   cam->f234 = 0.0f;
   cam->f228 = 0.0f;
@@ -91,9 +88,9 @@ extern f32 g_unk00851084;
 
 // FUNCTION: LEGOBATMAN 0x005a1770
 void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
-  CamResetView *cam = (CamResetView *)cam_;
+  GAMECAMERA_s *cam = (GAMECAMERA_s *)cam_;
   if (cam == 0) {
-    cam = ((CamResetView *)GameCam);
+    cam = ((GAMECAMERA_s *)GameCam);
   }
   cam->f228 = 0.0f;
   cam->f22c = 0.0f;
@@ -191,8 +188,8 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
                             ((g_unk0095f630 << 16) / 360) * FRAMETIME * 2.0f);
     cam->f234 = SeekLinearF(cam->f234, c2,
                             ((g_unk0095f634 << 16) / 360) * FRAMETIME * 2.0f);
-    cam->f238 = SeekValF(cam->f238, cam->f230, s3);
-    cam->f23c = SeekValF(cam->f23c, cam->f234, s3);
+    cam->adjusted_pitch_offset = SeekValF(cam->adjusted_pitch_offset, cam->f230, s3);
+    cam->adjusted_yaw_offset = SeekValF(cam->adjusted_yaw_offset, cam->f234, s3);
   }
 }
 

@@ -87,7 +87,7 @@ struct AddPartParams {             // size 0xd8
       void *f3c; // 0x3c
       void *f40; // 0x40
       void *fn44; // 0x44
-      u8 pad_48[0x4c - 0x48];
+      void (*f48)(void *); // 0x48
       u32 f4c; // 0x4c
       void *fn50; // 0x50
       u32 f54; // 0x54
@@ -110,9 +110,9 @@ struct AddPartParams {             // size 0xd8
       u32 f34; // 0x34
       u8 pad_38_[0x3c - 0x38];
       void (*f3c_3c)(void *); // 0x3c
-      u8 pad_40[0x44 - 0x40];
+      void (*f40_40)(void *); // 0x40
       void (*kill_fn_44)(PART_s *); // 0x44
-      u8 pad_48_[0x50 - 0x48];
+      u8 pad_48[0x50 - 0x48];
       u32 f_50; // 0x50
       u8 pad_54[0x58 - 0x54];
       void (*draw_fn_58)(PART_s *); // 0x58
@@ -120,13 +120,19 @@ struct AddPartParams {             // size 0xd8
       u32 pa8[12]; // 0xa8
     };
     struct {
-      u8 pad_0[0x30 - 0x0];
+      u8 pad_0[0x24 - 0x0];
+      char *special_24__; // 0x24
+      u8 pad_28_[0x30 - 0x28];
       u32 p30[3]; // 0x30
       u8 pad_3c[0x40 - 0x3c];
       u32 p40[4]; // 0x40
       void (*f50)(void *); // 0x50
       u8 pad_54_[0x58 - 0x54];
       void (*f58)(void *); // 0x58
+    };
+    struct {
+      u8 pad_0_[0x44 - 0x0];
+      void (*kill)(void *); // 0x44
     };
   };
 };

@@ -39,6 +39,7 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "move_unk_api.h"
 #include "../gameapi/bolttypekw_s.h"
+#include "../gameapi/apiobjectsys_s.h"
 
 // FUNCTION: LEGOBATMAN 0x005be5b0
 static f32 NuFabs(f32 f);
@@ -1082,10 +1083,6 @@ struct WORLDINFO_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 i32 Arcade_GetMode(u32 *flags);
 
-struct Unk_WorldApiObjSys {
-  u8 pad0[8];
-  unsigned __int64 line_of_sight[64]; // 0x8, bit per object index
-};
 
 // Mac order (GameObjectSetCanUse, GameObj_GetName, TargetGameObject,
 // GameObjectGetRealPos) and Mac signature (12 parameters); saga body with
@@ -1168,7 +1165,7 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
       continue;
     if (any_side == 0 && (object->b1fc & 0x80) &&
         !(target->flags1414 & 0x2000000) &&
-        !(((Unk_WorldApiObjSys *)WORLD->api_object_sys)
+        !(((APIOBJECTSYS_s *)WORLD->api_object_sys)
               ->line_of_sight[object->b259] &
           ((unsigned __int64)1 << target->b259)))
       continue;

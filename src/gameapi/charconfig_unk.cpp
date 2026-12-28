@@ -197,13 +197,32 @@ CHARCONFIG_s charconfig;
 
 int NuAToI(const char *s);
 
-struct FlagTarget {
-  int pad0;
-  u32 flags;
+struct CCEntry00621e10 {
+  char *name; // 0x0
+  union {
+    i32 f4; // 0x4
+    u32 flags; // 0x4
+  };
+  i16 f8; // 0x8
+  u8 fa; // 0xa
+  u8 fb; // 0xb
+  u8 fc; // 0xc
+  u8 fd; // 0xd
+  u8 fe; // 0xe
+  u8 ff; // 0xf
+  f32 f10; // 0x10
+  f32 f14; // 0x14
+  f32 f18; // 0x18
+  f32 f1c; // 0x1c
+  f32 f20; // 0x20
+  u8 f24; // 0x24
+  u8 f25; // 0x25
+  u8 f26; // 0x26
+  u8 f27; // 0x27
 };
 
 // FUNCTION: LEGOBATMAN 0x00621380
-static void ParseFlagOnOff(FlagTarget *t, u32 mask, NUFPAR *parser) {
+static void ParseFlagOnOff(CCEntry00621e10 *t, u32 mask, NUFPAR *parser) {
   t->flags |= mask;
   if (NuFParGetWord(parser)) {
     if (NuStrICmp(parser->word_buf, "off") == 0) {
@@ -449,26 +468,6 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
   }
 }
 
-struct CCEntry00621e10 {
-  char *name;
-  i32 f4;
-  i16 f8;
-  u8 fa;
-  u8 fb;
-  u8 fc;
-  u8 fd;
-  u8 fe;
-  u8 ff;
-  f32 f10;
-  f32 f14;
-  f32 f18;
-  f32 f1c;
-  f32 f20;
-  u8 f24;
-  u8 f25;
-  u8 f26;
-  u8 f27;
-};
 struct CCList00621e10 {
   char pad0[0x10];
   CCEntry00621e10 *entries;
@@ -654,10 +653,10 @@ void FUN_00621fd0(NUFPAR *parser) {
       e.ff = n;
       continue;
     } else if (NuStrICmp(W, "translate") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x20, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x20, parser);
       continue;
     } else if (NuStrICmp(W, "can_play_backwards") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x80, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x80, parser);
       continue;
     } else if (NuStrICmp(W, "footsteps") == 0) {
       e.f4 |= 0x100;
@@ -739,29 +738,29 @@ void FUN_00621fd0(NUFPAR *parser) {
       }
       continue;
     } else if (NuStrICmp(W, "is_punch") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x400000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x400000, parser);
       continue;
     } else if (NuStrICmp(W, "is_kick") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x800000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x800000, parser);
       continue;
     } else if (NuStrICmp(W, "is_whip") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x1000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x1000000, parser);
       continue;
     } else if (NuStrICmp(W, "extra_character_off") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x2000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x2000000, parser);
       continue;
     } else if (NuStrICmp(W, "high") == 0 || NuStrICmp(W, "high_hit") == 0 ||
                NuStrICmp(W, "hit_high") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x4000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x4000000, parser);
       continue;
     } else if (NuStrICmp(W, "medium") == 0 || NuStrICmp(W, "medium_hit") == 0 ||
                NuStrICmp(W, "hit_medium") == 0 ||
                NuStrICmp(W, "med_hit") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x8000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x8000000, parser);
       continue;
     } else if (NuStrICmp(W, "low") == 0 || NuStrICmp(W, "low_hit") == 0 ||
                NuStrICmp(W, "hit_low") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x10000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x10000000, parser);
       continue;
     } else if (NuStrICmp(W, "start_stance") == 0 ||
                NuStrICmp(W, "stance_start") == 0) {
@@ -2776,22 +2775,11 @@ struct CCEffect00628a70 {
   i32 f4[10];
 };
 
-struct CCData00628a70 {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x10 - 8];
-  CCAnim00628a70 *animations; // 0x10
-  u16 animation_count;        // 0x14
-  u8 pad16[0x24 - 0x16];
-  CHARCONFIG_RUNTIME_s *runtime; // 0x24
-  CCEffect00628a70 *effects;     // 0x28
-  u8 pad2c[0x48 - 0x2c];
-};
 
 
 // The parser state at 0x00acb860.
 struct CCState00628a70 {
-  CCData00628a70 *character;     // 0x00
+  CHARACTERDATA_s *character;     // 0x00
   CHARCONFIG_RUNTIME_s *runtime; // 0x04
   CCLAYER *layer_scratch;        // 0x08
   u8 named_layers;               // 0x0c
@@ -2820,7 +2808,7 @@ struct CCState00628a70 {
 
 struct CHARACTERDATA_s;
 struct CHARACTERDATA_s;
-#define CCDATA ((CCData00628a70 *)((CHARACTERDATA_s *)CDataList))
+#define CCDATA ((CHARACTERDATA_s *)((CHARACTERDATA_s *)CDataList))
 
 // GLOBAL: LEGOBATMAN 0x00a98558
 char MiniBuffer[32768];
@@ -3238,7 +3226,7 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
                         i32 redirect, NUFPCOMJMP *game_keywords) {
   i32 copy_id = source_id;
   i32 redirected = 0;
-  CCData00628a70 *character = &CCDATA[character_id];
+  CHARACTERDATA_s *character = &CCDATA[character_id];
   char redirected_name[64];
   char path[128];
   CCEffect00628a70 effects[33];
@@ -3310,21 +3298,21 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
   } else {
     CCS.named_layers = CCS.runtime->layer_count > 0;
   }
-  if (CCS.character->animations == NULL && CCS.arena != NULL &&
+  if (CCS.character->animations_10 == NULL && CCS.arena != NULL &&
       CCS.arena_end != NULL) {
-    if (copy_id != -1 && CCDATA[copy_id].animations != NULL) {
+    if (copy_id != -1 && CCDATA[copy_id].animations_10 != NULL) {
       CCS.source_id = (i16)copy_id;
-      CCS.character->animations = CCDATA[copy_id].animations;
-      CCS.character->animation_count = CCDATA[copy_id].animation_count;
-      CCS.character->effects = CCDATA[copy_id].effects;
+      CCS.character->animations_10 = CCDATA[copy_id].animations_10;
+      CCS.character->animation_count_14 = CCDATA[copy_id].animation_count_14;
+      CCS.character->effects_28 = CCDATA[copy_id].effects_28;
       CCS.flags &= ~0x40;
     } else {
       CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->animations = (CCAnim00628a70 *)CCS.arena->addr;
+      CCS.character->animations_10 = (CCAnim00628a70 *)CCS.arena->addr;
       CCS.flags |= 0x40;
     }
   }
-  CCS.animations = CCS.character->animations;
+  CCS.animations = CCS.character->animations_10;
   for (i = 0; i < 4; ++i) {
     CCS.runtime->awkward_locator[i] = -1;
   }
@@ -3357,11 +3345,11 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
                                 (float *)((char *)CCS.runtime + 0xd0),
                                 (float *)((char *)CCS.runtime + 0xd4));
   if ((CCS.flags & 0x40) != 0) {
-    CCS.character->animation_count = CCS.animation_count;
-    CCS.character->animations[CCS.animation_count].name = NULL;
-    CCS.character->animations[CCS.animation_count].action_id = -1;
+    CCS.character->animation_count_14 = CCS.animation_count;
+    CCS.character->animations_10[CCS.animation_count].name = NULL;
+    CCS.character->animations_10[CCS.animation_count].action_id = -1;
     CCS.animation_count++;
-    CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
+    CCS.arena->addr = (u32)(character->animations_10 + CCS.animation_count);
     for (i = 0; i < CCS.animation_count - 1; ++i) {
       if (((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names == NULL) {
         ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names = (char *)CCS.arena->addr;
@@ -3369,11 +3357,11 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
       }
       char *name = GCData_FindName(CCS.animation_names[i]);
       if (name != NULL) {
-        CCS.character->animations[i].name = name;
+        CCS.character->animations_10[i].name = name;
       } else {
         NuStrCpy((char *)CCS.arena->addr, CCS.animation_names[i]);
-        CCS.character->animations[i].name = (char *)CCS.arena->addr;
-        i32 size = NuStrLen(CCS.character->animations[i].name) + 1;
+        CCS.character->animations_10[i].name = (char *)CCS.arena->addr;
+        i32 size = NuStrLen(CCS.character->animations_10[i].name) + 1;
         CCS.arena->addr += size;
         ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->name_count++;
       }
@@ -3381,8 +3369,8 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
     if (CCS.effect_count > 0) {
       effects[CCS.effect_count++].character_id = -1;
       CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->effects = (CCEffect00628a70 *)CCS.arena->addr;
-      NuMemCpy(CCS.character->effects, effects,
+      CCS.character->effects_28 = (CCEffect00628a70 *)CCS.arena->addr;
+      NuMemCpy(CCS.character->effects_28, effects,
                CCS.effect_count * sizeof(CCEffect00628a70));
       CCS.arena->addr += CCS.effect_count * sizeof(CCEffect00628a70);
     }

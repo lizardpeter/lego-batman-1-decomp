@@ -38,7 +38,10 @@ typedef struct LEVELDATA_s {
   i16 music_other_index; // 0xa6
   u8 mipmapmode; // 0xa8
   u8 blobshadow_alpha; // 0xa9
-  char dfs_mode; // 0xaa
+  union {
+    char dfs_mode; // 0xaa
+    i8 episode; // 0xaa
+  };
   union {
     i8 area_index; // 0xab
     char area; // 0xab
@@ -60,7 +63,10 @@ typedef struct LEVELDATA_s {
   f32 cam_look_rot_mul_y; // 0xcc
   f32 reflect_y; // 0xd0
   i32 shadowtype; // 0xd4
-  i8 area_level_index; // 0xd8
+  union {
+    i8 area_level_index; // 0xd8
+    u8 area_level_index_d8; // 0xd8
+  };
   u8 blob_shadow_fade_near; // 0xd9
   u8 blob_shadow_fade_far; // 0xda
   u8 campos_seek; // 0xdb
@@ -127,10 +133,12 @@ typedef struct LEVELDATA_s {
     i32 music_tracks[3][2]; // 0x130
     i32 s0; // 0x130
     struct {
-      u8 pad_130[0x138 - 0x130];
+      u8 pad_130[0x134 - 0x130];
+      i32 track1; // 0x134
       i32 s1; // 0x138
-      u8 pad_13c[0x140 - 0x13c];
+      i32 track2; // 0x13c
       i32 s2; // 0x140
+      i32 track20; // 0x144
     };
   };
   f32 slide_speed; // 0x148

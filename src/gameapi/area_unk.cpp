@@ -96,6 +96,7 @@ extern NUGSCN *vehicle_scene;
 #include "bolttypekw_s.h"
 #include "kpobj.h"
 #include "kpmodel.h"
+#include "characters_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA *LDataList;
@@ -1206,11 +1207,6 @@ LEVELDATA *Area_FindNextPlayLevel(i32 levelIdx) {
   return level;
 }
 
-struct AreaExtraModel {
-  i16 *model_list; // 0x0
-  i32 type;        // 0x4
-  i16 *extra_id;   // 0x8
-};
 
 
 // GLOBAL: LEGOBATMAN 0x00aca45c
@@ -1219,7 +1215,7 @@ struct GAMECHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x005fb300
 static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
-                           i32 id, i32 type, AreaExtraModel *extra, u8 flag) {
+                           i32 id, i32 type, EXTRAMODEL_s *extra, u8 flag) {
   i32 index;
   i32 sel;
   i16 *m;
@@ -1239,8 +1235,8 @@ static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
   }
   if (extra != 0 && list != Area_PlayerModelList && type != 0) {
     sel = -1;
-    for (; (m = extra->model_list) != 0 || extra->type != -1; extra++) {
-      if ((e = extra->extra_id) != 0 && (v = *e) != -1) {
+    for (; (m = extra->required) != 0 || extra->type != -1; extra++) {
+      if ((e = extra->list) != 0 && (v = *e) != -1) {
         if (m != 0) {
           if (*m != -1 && id == *m) {
             sel = v;
@@ -1390,7 +1386,7 @@ Unk_00aca210_s g_unk00aca210;
 i32 LevelLoadCount;
 
 // FUNCTION: LEGOBATMAN 0x005fb430
-void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
+void Area_Configure(i32 area, i32 param, EXTRAMODEL_s *models, i16 *s) {
   i32 index;
   i32 level_index;
   Area_PlayerModelCount = 0;

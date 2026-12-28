@@ -21,6 +21,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 typedef struct nufpar_s NUFPAR;
 
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "../batman/worldinfo_unk.h"
 
 struct BDPIECE_s {
   nuhspecial_s special;        // 0x00
@@ -66,18 +67,9 @@ struct BDSYS_s {
 
 union variptr_u;
 
-struct BDWORLD_s {
-  u8 pad0[0x104];
-  u8 buf104[4];
-  u8 bufEnd108[4];
-  u8 pad10c[0x140 - 0x10c];
-  nugscn_s *current_gscn; // 0x140
-  u8 pad144[0x52f4 - 0x144];
-  BDSYS_s *backdrop_sys; // 0x52f4
-};
 
 // GLOBAL: LEGOBATMAN 0x00ad1c04
-BDWORLD_s *g_unk00ad1c04;
+WORLDINFO_s *g_unk00ad1c04;
 
 // FUNCTION: LEGOBATMAN 0x00657e60
 // only the g_unk00ad1c00 store is scheduled earlier than the original
@@ -85,7 +77,7 @@ void Backdrop_piece(NUFPAR *parser) {
   if (NuFParGetWord(parser) && g_unk00ad1bfc != 0) {
     BDPIECE_s *piece = &g_unk00ad1bfc->pieces[g_unk00ad1bfc->piece_count++];
     g_unk00ad1c00 = piece;
-    if (NuSpecialFind(g_unk00ad1c04->current_gscn, &piece->special,
+    if (NuSpecialFind(g_unk00ad1c04->scn140, &piece->special,
                       parser->word_buf, 1) == 0)
       g_unk00ad1c00 = 0;
   }
@@ -232,9 +224,9 @@ nufpcomjmp_s g_unk00967410[4] = {
     {"preceeded_by", (void (*)(NUFPAR *))Backdrop_preceeded_by}};
 
 // FUNCTION: LEGOBATMAN 0x00658260
-void BackdropSys_Configure(BDWORLD_s *world, char *config) {
+void BackdropSys_Configure(WORLDINFO_s *world, char *config) {
   world->backdrop_sys = 0;
-  if (world->current_gscn == 0) {
+  if (world->scn140 == 0) {
     return;
   }
   NUFPAR *parser = NuFParCreateMem("backdrop", config, 0xffff);
@@ -242,7 +234,7 @@ void BackdropSys_Configure(BDWORLD_s *world, char *config) {
     return;
   }
   world->backdrop_sys = (BDSYS_s *)GameBufferAlloc(
-      (variptr_u *)world->buf104, (variptr_u *)world->bufEnd108, 0x3170);
+      (variptr_u *)world->buf104_104, (variptr_u *)world->bufEnd108_108, 0x3170);
   if (world->backdrop_sys == 0) {
     return;
   }

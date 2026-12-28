@@ -55,15 +55,64 @@ void NuRegionSetPS(void);
 
 // 16 pads, 0x84 bytes each (memset(g_nuPads, 0, 0x840) at 0x006d5e60).
 struct NuPad {
-  unsigned char connected;
-  unsigned char pad0[3];
-  int i4;
-  unsigned char pad1[0x10 - 8];
-  int i10;
-  int i14;
-  unsigned char pad2[0x1c - 0x18];
-  int i1c;
-  unsigned char pad3[0x84 - 0x20];
+  unsigned char connected; // 0x0
+  unsigned char pad0[3]; // 0x1
+  int i4; // 0x4
+  unsigned char analog_left_x; // 0x8
+  unsigned char analog_left_y; // 0x9
+  unsigned char analog_right_x; // 0xa
+  unsigned char analog_right_y; // 0xb
+  unsigned char analog_l1; // 0xc
+  unsigned char analog_l2; // 0xd
+  unsigned char analog_r1; // 0xe
+  unsigned char analog_r2; // 0xf
+  union {
+    int i10; // 0x10
+    unsigned int digital_buttons; // 0x10
+  };
+  union {
+    int i14; // 0x14
+    unsigned int digital_buttons_pressed; // 0x14
+  };
+  unsigned int digital_buttons_released; // 0x18
+  union {
+    int i1c; // 0x1c
+    unsigned int digital_buttons_prev; // 0x1c
+  };
+  int analog_button_flags; // 0x20
+  int digital_left_x; // 0x24
+  int digital_left_y; // 0x28
+  int digital_right_x; // 0x2c
+  int digital_right_y; // 0x30
+  int deadzone; // 0x34
+  float left_x_normal; // 0x38
+  float left_y_normal; // 0x3c
+  float left_x_unknown; // 0x40
+  float left_y_unknown; // 0x44
+  float left_x_unknown2; // 0x48
+  float left_y_unknown2; // 0x4c
+  float right_x_unknown2; // 0x50
+  float right_y_unknown2; // 0x54
+  float right_x_normal; // 0x58
+  float right_y_normal; // 0x5c
+  float right_x_unknown; // 0x60
+  float right_y_unknown; // 0x64
+  float left_up_ramp; // 0x68
+  float left_down_ramp; // 0x6c
+  float left_left_ramp; // 0x70
+  float left_right_ramp; // 0x74
+  unsigned char analog_left_pad_left; // 0x78
+  unsigned char analog_left_pad_right; // 0x79
+  unsigned char analog_left_pad_up; // 0x7a
+  unsigned char analog_left_pad_down; // 0x7b
+  unsigned char f_7c; // 0x7c
+  unsigned char f_7d; // 0x7d
+  unsigned char f_7e; // 0x7e
+  unsigned char f_7f; // 0x7f
+  unsigned char f_80; // 0x80
+  unsigned char f_81; // 0x81
+  unsigned char f_82; // 0x82
+  unsigned char f_83; // 0x83
 };
 
 // GLOBAL: LEGOBATMAN 0x00af8870
@@ -4147,56 +4196,6 @@ extern "C" void NuPadClose(nupad_s *pad) {
 // FUNCTION: LEGOBATMAN 0x006d5870
 int NuPadGetFirstActivePad(void) { return g_nuPadUnk099f2d8; }
 
-typedef struct _nugenericpad_s {
-  unsigned char is_valid;
-  int mapped_to_pad;
-  unsigned char analog_left_x;
-  unsigned char analog_left_y;
-  unsigned char analog_right_x;
-  unsigned char analog_right_y;
-  unsigned char analog_l1;
-  unsigned char analog_l2;
-  unsigned char analog_r1;
-  unsigned char analog_r2;
-  unsigned int digital_buttons;
-  unsigned int digital_buttons_pressed;
-  unsigned int digital_buttons_released;
-  unsigned int digital_buttons_prev;
-  int analog_button_flags;
-  int digital_left_x;
-  int digital_left_y;
-  int digital_right_x;
-  int digital_right_y;
-  int deadzone;
-  float left_x_normal;
-  float left_y_normal;
-  float left_x_unknown;
-  float left_y_unknown;
-  float left_x_unknown2;
-  float left_y_unknown2;
-  float right_x_unknown2;
-  float right_y_unknown2;
-  float right_x_normal;
-  float right_y_normal;
-  float right_x_unknown;
-  float right_y_unknown;
-  float left_up_ramp;
-  float left_down_ramp;
-  float left_left_ramp;
-  float left_right_ramp;
-  unsigned char analog_left_pad_left;
-  unsigned char analog_left_pad_right;
-  unsigned char analog_left_pad_up;
-  unsigned char analog_left_pad_down;
-  unsigned char unknown_7c;
-  unsigned char unknown_7d;
-  unsigned char unknown_7e;
-  unsigned char unknown_7f;
-  unsigned char unknown_80;
-  unsigned char unknown_81;
-  unsigned char unknown_82;
-  unsigned char unknown_83;
-} NUGENERICPAD;
 
 #define ANALOG_CENTER 0x80
 #define NUPAD_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -4270,7 +4269,7 @@ static void DeadZoneValueXY(int *x_value, int *y_value, int deadzone) {
 
 // from saga-pc nu2api/nucore_includes.c
 // FUNCTION: LEGOBATMAN 0x006d5880
-void NuPadProcessReadData(NUGENERICPAD *pad) {
+void NuPadProcessReadData(NuPad *pad) {
   float ramp_rate_normal;
 
   pad->digital_buttons_pressed =
@@ -4332,10 +4331,10 @@ void NuPadProcessReadData(NUGENERICPAD *pad) {
         NUPAD_MIN(0.0f, pad->right_y_normal + pad->right_y_unknown2);
 
   if ((pad->analog_button_flags & 1) != 0) {
-    pad->analog_left_pad_left = pad->unknown_7c;
-    pad->analog_left_pad_right = pad->unknown_7d;
-    pad->analog_left_pad_up = pad->unknown_7e;
-    pad->analog_left_pad_down = pad->unknown_7f;
+    pad->analog_left_pad_left = pad->f_7c;
+    pad->analog_left_pad_right = pad->f_7d;
+    pad->analog_left_pad_up = pad->f_7e;
+    pad->analog_left_pad_down = pad->f_7f;
   } else {
     ramp_rate_normal = ramp_rate / 30.0f;
 
@@ -4366,11 +4365,11 @@ void NuPadProcessReadData(NUGENERICPAD *pad) {
   }
 
   if ((pad->analog_button_flags & 2) != 0) {
-    pad->unknown_82 = pad->unknown_80;
-    pad->unknown_83 = pad->unknown_81;
+    pad->f_82 = pad->f_80;
+    pad->f_83 = pad->f_81;
   } else {
-    pad->unknown_82 = 0x7f;
-    pad->unknown_83 = 0x7f;
+    pad->f_82 = 0x7f;
+    pad->f_83 = 0x7f;
   }
 }
 
@@ -4379,57 +4378,57 @@ extern "C" int NuPadRead(nupad_s *pad) {
   int port;
 
   if (g_nuPadUnk0aecb64[pad->port].value != -1 ||
-      (g_nuPadUnk0b038f4 && ((NUGENERICPAD *)g_nuPads)[pad->port].is_valid)) {
+      (g_nuPadUnk0b038f4 && ((NuPad *)g_nuPads)[pad->port].connected)) {
     if (g_nuPadUnk0b038f4 != 0)
       port = pad->port;
     else
       port = g_nuPadUnk0aecb64[pad->port].value;
 
-    pad->analog_left_x = ((NUGENERICPAD *)g_nuPads)[port].analog_left_x;
-    pad->analog_left_y = ((NUGENERICPAD *)g_nuPads)[port].analog_left_y;
-    pad->analog_right_x = ((NUGENERICPAD *)g_nuPads)[port].analog_right_x;
-    pad->analog_right_y = ((NUGENERICPAD *)g_nuPads)[port].analog_right_y;
-    pad->analog_l1 = ((NUGENERICPAD *)g_nuPads)[port].analog_l1;
-    pad->analog_l2 = ((NUGENERICPAD *)g_nuPads)[port].analog_l2;
-    pad->analog_r1 = ((NUGENERICPAD *)g_nuPads)[port].analog_r1;
-    pad->analog_r2 = ((NUGENERICPAD *)g_nuPads)[port].analog_r2;
-    pad->digital_buttons = ((NUGENERICPAD *)g_nuPads)[port].digital_buttons;
+    pad->analog_left_x = ((NuPad *)g_nuPads)[port].analog_left_x;
+    pad->analog_left_y = ((NuPad *)g_nuPads)[port].analog_left_y;
+    pad->analog_right_x = ((NuPad *)g_nuPads)[port].analog_right_x;
+    pad->analog_right_y = ((NuPad *)g_nuPads)[port].analog_right_y;
+    pad->analog_l1 = ((NuPad *)g_nuPads)[port].analog_l1;
+    pad->analog_l2 = ((NuPad *)g_nuPads)[port].analog_l2;
+    pad->analog_r1 = ((NuPad *)g_nuPads)[port].analog_r1;
+    pad->analog_r2 = ((NuPad *)g_nuPads)[port].analog_r2;
+    pad->digital_buttons = ((NuPad *)g_nuPads)[port].digital_buttons;
     pad->digital_buttons_pressed =
-        ((NUGENERICPAD *)g_nuPads)[port].digital_buttons_pressed;
+        ((NuPad *)g_nuPads)[port].digital_buttons_pressed;
     pad->digital_buttons_released =
-        ((NUGENERICPAD *)g_nuPads)[port].digital_buttons_released;
+        ((NuPad *)g_nuPads)[port].digital_buttons_released;
     pad->digital_buttons_prev =
-        ((NUGENERICPAD *)g_nuPads)[port].digital_buttons_prev;
+        ((NuPad *)g_nuPads)[port].digital_buttons_prev;
     pad->has_analog_buttons =
-        ((NUGENERICPAD *)g_nuPads)[port].analog_button_flags;
-    pad->deadzone = ((NUGENERICPAD *)g_nuPads)[port].deadzone;
-    pad->digital_left_x = ((NUGENERICPAD *)g_nuPads)[port].digital_left_x;
-    pad->digital_left_y = ((NUGENERICPAD *)g_nuPads)[port].digital_left_y;
-    pad->digital_right_x = ((NUGENERICPAD *)g_nuPads)[port].digital_right_x;
-    pad->digital_right_y = ((NUGENERICPAD *)g_nuPads)[port].digital_right_y;
-    pad->left_x_normal = ((NUGENERICPAD *)g_nuPads)[port].left_x_normal;
-    pad->left_y_normal = ((NUGENERICPAD *)g_nuPads)[port].left_y_normal;
-    pad->left_x_unknown = ((NUGENERICPAD *)g_nuPads)[port].left_x_unknown;
-    pad->left_y_unknown = ((NUGENERICPAD *)g_nuPads)[port].left_y_unknown;
-    pad->left_x_unknown2 = ((NUGENERICPAD *)g_nuPads)[port].left_x_unknown2;
-    pad->left_y_unknown2 = ((NUGENERICPAD *)g_nuPads)[port].left_y_unknown2;
-    pad->right_x_unknown2 = ((NUGENERICPAD *)g_nuPads)[port].right_x_unknown2;
-    pad->right_y_unknown2 = ((NUGENERICPAD *)g_nuPads)[port].right_y_unknown2;
-    pad->right_x_normal = ((NUGENERICPAD *)g_nuPads)[port].right_x_normal;
-    pad->right_y_normal = ((NUGENERICPAD *)g_nuPads)[port].right_y_normal;
-    pad->right_x_unknown = ((NUGENERICPAD *)g_nuPads)[port].right_x_unknown;
-    pad->right_y_unknown = ((NUGENERICPAD *)g_nuPads)[port].right_y_unknown;
+        ((NuPad *)g_nuPads)[port].analog_button_flags;
+    pad->deadzone = ((NuPad *)g_nuPads)[port].deadzone;
+    pad->digital_left_x = ((NuPad *)g_nuPads)[port].digital_left_x;
+    pad->digital_left_y = ((NuPad *)g_nuPads)[port].digital_left_y;
+    pad->digital_right_x = ((NuPad *)g_nuPads)[port].digital_right_x;
+    pad->digital_right_y = ((NuPad *)g_nuPads)[port].digital_right_y;
+    pad->left_x_normal = ((NuPad *)g_nuPads)[port].left_x_normal;
+    pad->left_y_normal = ((NuPad *)g_nuPads)[port].left_y_normal;
+    pad->left_x_unknown = ((NuPad *)g_nuPads)[port].left_x_unknown;
+    pad->left_y_unknown = ((NuPad *)g_nuPads)[port].left_y_unknown;
+    pad->left_x_unknown2 = ((NuPad *)g_nuPads)[port].left_x_unknown2;
+    pad->left_y_unknown2 = ((NuPad *)g_nuPads)[port].left_y_unknown2;
+    pad->right_x_unknown2 = ((NuPad *)g_nuPads)[port].right_x_unknown2;
+    pad->right_y_unknown2 = ((NuPad *)g_nuPads)[port].right_y_unknown2;
+    pad->right_x_normal = ((NuPad *)g_nuPads)[port].right_x_normal;
+    pad->right_y_normal = ((NuPad *)g_nuPads)[port].right_y_normal;
+    pad->right_x_unknown = ((NuPad *)g_nuPads)[port].right_x_unknown;
+    pad->right_y_unknown = ((NuPad *)g_nuPads)[port].right_y_unknown;
     pad->analog_left_pad_left =
-        ((NUGENERICPAD *)g_nuPads)[port].analog_left_pad_left;
+        ((NuPad *)g_nuPads)[port].analog_left_pad_left;
     pad->analog_left_pad_right =
-        ((NUGENERICPAD *)g_nuPads)[port].analog_left_pad_right;
+        ((NuPad *)g_nuPads)[port].analog_left_pad_right;
     pad->analog_left_pad_up =
-        ((NUGENERICPAD *)g_nuPads)[port].analog_left_pad_up;
+        ((NuPad *)g_nuPads)[port].analog_left_pad_up;
     pad->analog_left_pad_down =
-        ((NUGENERICPAD *)g_nuPads)[port].analog_left_pad_down;
-    pad->extra_axis_x = ((NUGENERICPAD *)g_nuPads)[port].unknown_82;
-    pad->extra_axis_y = ((NUGENERICPAD *)g_nuPads)[port].unknown_83;
-    pad->is_valid = ((NUGENERICPAD *)g_nuPads)[port].is_valid;
+        ((NuPad *)g_nuPads)[port].analog_left_pad_down;
+    pad->extra_axis_x = ((NuPad *)g_nuPads)[port].f_82;
+    pad->extra_axis_y = ((NuPad *)g_nuPads)[port].f_83;
+    pad->is_valid = ((NuPad *)g_nuPads)[port].connected;
     return pad->is_valid;
   }
 
@@ -4507,15 +4506,15 @@ void NuPadSetDirectMappingState(int state) { g_nuPadUnk0b038f4 = state; }
 void NuPadRecordStart(void) { nuapi.pad_record.is_recording = 1; }
 
 // FUNCTION: LEGOBATMAN 0x006d6230
-void NuPadRecordPlay(NUGENERICPAD *pad) {
+void NuPadRecordPlay(NuPad *pad) {
   VARIPTR *record_ptr;
 
-  if (pad->is_valid && nuapi.pad_record.mode == 2 &&
+  if (pad->connected && nuapi.pad_record.mode == 2 &&
       (pad->digital_buttons & nuapi.pad_record.end_play_buttons) != 0) {
     nuapi.pad_record.mode = 0;
   }
 
-  if (pad->is_valid && nuapi.pad_record.mode == 1 &&
+  if (pad->connected && nuapi.pad_record.mode == 1 &&
       (pad->digital_buttons & nuapi.pad_record.end_record_buttons) != 0) {
     nuapi.pad_record.should_end = 1;
   }
@@ -4524,8 +4523,8 @@ void NuPadRecordPlay(NUGENERICPAD *pad) {
 
   switch (nuapi.pad_record.mode) {
   case 1:
-    *record_ptr->u32_ptr++ = pad->is_valid;
-    if (pad->is_valid) {
+    *record_ptr->u32_ptr++ = pad->connected;
+    if (pad->connected) {
       *record_ptr->u8_ptr++ = pad->analog_left_x;
       *record_ptr->u8_ptr++ = pad->analog_left_y;
       *record_ptr->u8_ptr++ = pad->analog_right_x;
@@ -4538,8 +4537,8 @@ void NuPadRecordPlay(NUGENERICPAD *pad) {
     }
     break;
   case 2:
-    pad->is_valid = *record_ptr->u32_ptr++;
-    if (pad->is_valid) {
+    pad->connected = *record_ptr->u32_ptr++;
+    if (pad->connected) {
       pad->analog_left_x = *record_ptr->u8_ptr++;
       pad->analog_left_y = *record_ptr->u8_ptr++;
       pad->analog_right_x = *record_ptr->u8_ptr++;
@@ -4557,11 +4556,11 @@ void NuPadRecordPlay(NUGENERICPAD *pad) {
 }
 
 void Unk006ddca0(char *filepath);
-void NuPadProcessReadData(NUGENERICPAD *pad);
+void NuPadProcessReadData(NuPad *pad);
 // GLOBAL: LEGOBATMAN 0x00b03940
 int g_nuPadUnk0b03940;
 
-#define SCANNED ((NUGENERICPAD *)g_nuPads)
+#define SCANNED ((NuPad *)g_nuPads)
 
 // FUNCTION: LEGOBATMAN 0x006de440
 extern "C" void NuPadUpdatePads(void) {
@@ -4580,14 +4579,14 @@ extern "C" void NuPadUpdatePads(void) {
   g_nuPadUnk0b03940 = GetUnk009d08d0();
 
   for (i = 0; i < max_interface_devices; i++) {
-    SCANNED[i].is_valid = NuPadReadOutputs(
+    SCANNED[i].connected = NuPadReadOutputs(
         i, &SCANNED[i].analog_left_x, &SCANNED[i].analog_left_y,
         &SCANNED[i].analog_right_x, &SCANNED[i].analog_right_y,
         &SCANNED[i].analog_l1, &SCANNED[i].analog_l2, &SCANNED[i].analog_r1,
         &SCANNED[i].analog_r2, &SCANNED[i].digital_buttons,
-        &SCANNED[i].unknown_7c, &SCANNED[i].analog_button_flags);
+        &SCANNED[i].f_7c, &SCANNED[i].analog_button_flags);
     NuPadRecordPlay(SCANNED + i);
-    if (SCANNED[i].is_valid)
+    if (SCANNED[i].connected)
       SCANNED[i].deadzone = NuPadGetDeadzoneByPortPS(i);
     NuPadProcessReadData(SCANNED + i);
   }
@@ -4613,16 +4612,16 @@ extern "C" void NuPadUpdatePads(void) {
     }
     if (has_active_pad)
       continue;
-    SCANNED[i].mapped_to_pad = -1;
+    SCANNED[i].i4 = -1;
   }
 
   if (!g_nuPadUnk0b038f8) {
     g_nuPadUnk0aecb64[0].value = -1;
     for (j = 0; j < max_interface_devices; j++) {
-      if (SCANNED[j].is_valid) {
+      if (SCANNED[j].connected) {
         if (g_nuPadUnk0aecb64[0].value == -1) {
           g_nuPadUnk0aecb64[0].value = j;
-          SCANNED[j].mapped_to_pad = 0;
+          SCANNED[j].i4 = 0;
         }
         if (SCANNED[j].digital_buttons != 0 ||
             SCANNED[j].analog_left_x != ANALOG_CENTER ||
@@ -4630,7 +4629,7 @@ extern "C" void NuPadUpdatePads(void) {
             SCANNED[j].analog_right_x != ANALOG_CENTER ||
             SCANNED[j].analog_right_y != ANALOG_CENTER) {
           g_nuPadUnk0aecb64[0].value = j;
-          SCANNED[j].mapped_to_pad = 0;
+          SCANNED[j].i4 = 0;
           if ((SCANNED[j].digital_buttons_pressed & 0x840) != 0)
             return;
         }
@@ -4639,14 +4638,14 @@ extern "C" void NuPadUpdatePads(void) {
   } else {
     for (i = 0; i < max_game_pads; i++) {
       if (g_nuPadUnk0aecb64[i].valid == 1 &&
-          !SCANNED[g_nuPadUnk0aecb64[i].value].is_valid) {
+          !SCANNED[g_nuPadUnk0aecb64[i].value].connected) {
         for (j = 0; j < max_interface_devices; j++) {
-          if (SCANNED[j].is_valid &&
+          if (SCANNED[j].connected &&
               (SCANNED[j].digital_buttons_pressed & 0x800) != 0 &&
-              (SCANNED[j].mapped_to_pad == -1 ||
-               !g_nuPadUnk0aecb64[SCANNED[j].mapped_to_pad].valid)) {
+              (SCANNED[j].i4 == -1 ||
+               !g_nuPadUnk0aecb64[SCANNED[j].i4].valid)) {
             g_nuPadUnk0aecb64[i].value = j;
-            SCANNED[j].mapped_to_pad = i;
+            SCANNED[j].i4 = i;
             SCANNED[j].digital_buttons_pressed = 0;
             goto next;
           }
@@ -4658,28 +4657,28 @@ extern "C" void NuPadUpdatePads(void) {
         if (g_nuPadUnk0aecb64[0].valid + g_nuPadUnk0aecb64[1].valid == 0) {
           if (i == 0) {
             for (j = 0; j < max_interface_devices; j++) {
-              if (SCANNED[j].mapped_to_pad != -1 &&
-                  g_nuPadUnk0aecb64[SCANNED[j].mapped_to_pad].valid == 1)
+              if (SCANNED[j].i4 != -1 &&
+                  g_nuPadUnk0aecb64[SCANNED[j].i4].valid == 1)
                 continue;
-              SCANNED[j].mapped_to_pad = -1;
+              SCANNED[j].i4 = -1;
             }
           }
         } else {
           for (j = 0; j < max_interface_devices; j++) {
-            if (SCANNED[j].mapped_to_pad != -1 &&
-                g_nuPadUnk0aecb64[SCANNED[j].mapped_to_pad].valid == 1)
+            if (SCANNED[j].i4 != -1 &&
+                g_nuPadUnk0aecb64[SCANNED[j].i4].valid == 1)
               continue;
-            SCANNED[j].mapped_to_pad = -1;
+            SCANNED[j].i4 = -1;
           }
         }
 
         prev = -1;
         for (j = 0; j < max_interface_devices; j++) {
-          if (SCANNED[j].mapped_to_pad == -1 && SCANNED[j].is_valid) {
+          if (SCANNED[j].i4 == -1 && SCANNED[j].connected) {
             g_nuPadUnk0aecb64[i].value = j;
-            SCANNED[j].mapped_to_pad = i;
+            SCANNED[j].i4 = i;
             if (prev >= 0)
-              SCANNED[prev].mapped_to_pad = -1;
+              SCANNED[prev].i4 = -1;
             prev = j;
             if (SCANNED[j].digital_buttons != 0 ||
                 SCANNED[j].analog_left_x != ANALOG_CENTER ||

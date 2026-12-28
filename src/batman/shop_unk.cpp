@@ -120,6 +120,7 @@ struct ShopSub {
 };
 
 #include "shop_unk_types.h"
+#include "../gameapi/cheatsystem_s.h"
 
 Unk004e59a0Ent *g_unk009ccd18;
 i32 g_unk009ccca0;
@@ -292,18 +293,17 @@ struct ShopCheat {
   i8 brick;
   char pad1a[2];
 };
-struct ShopCheatSystem {
-  ShopCheat *cheats;
-  i32 count;
-};
 struct ShopListItem {
-  char pad0[0x40];
-  char name[0x20];
-  u16 id;
-  u8 type;
-  u8 unlocked;
-  u32 price;
-  char special[0xc];
+  char pad0[0x40]; // 0x0
+  char name[0x20]; // 0x40
+  u16 id; // 0x60
+  u8 type; // 0x62
+  u8 unlocked; // 0x63
+  union {
+    u32 price; // 0x64
+    i32 price_64; // 0x64
+  };
+  char special[0xc]; // 0x68
 };
 
 struct CHEATSYSTEM_s;
@@ -315,11 +315,11 @@ void __fastcall Shop_Init(char *s) {
   char name[32];
   i32 i;
   *(i32 *)(s + 0x628) = 0;
-  for (i = 0; i < ((ShopCheatSystem *)CheatSystem)->count; i++) {
-    u64 flags = ((ShopCheatSystem *)CheatSystem)->cheats[i].data->flags;
+  for (i = 0; i < ((CHEATSYSTEM_s *)CheatSystem)->cheats_count; i++) {
+    u64 flags = ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].data->flags;
     if ((flags & 0x1000000) == 0 && (flags & 0x2000000) == 0) {
       NuStrCpy((*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].name,
-               ((ShopCheatSystem *)CheatSystem)->cheats[i].name);
+               ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].name);
       NuSpecialFind(
           WORLD->scn140,
           (nuhspecial_s *)(*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)]
@@ -332,15 +332,15 @@ void __fastcall Shop_Init(char *s) {
           *(u32 *)(((char *)Game_) + 0x7b98 + (*(i32 *)(s + 0x628) / 32) * 4)) {
         (*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].unlocked = 1;
         UnlockCheat(i);
-        if ((((ShopCheatSystem *)CheatSystem)->cheats[i].data->flags &
+        if ((((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].data->flags &
              0x4000000) != 0) {
           Cheat_SetOn(
-              (CHEAT_s *)((ShopCheatSystem *)CheatSystem)->cheats[i].data, 1,
+              (CHEAT_s *)((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].data, 1,
               1);
         }
       }
       (*(ShopListItem **)(s + 0xc74))[*(i32 *)(s + 0x628)].price =
-          ((ShopCheatSystem *)CheatSystem)->cheats[i].price;
+          ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].price;
       *(u16 *)(*(char **)(s + 0xc78) + *(i32 *)(s + 0x628) * 2) =
           (u16)(10922.0 + qrand() * (f64)(1.0f / 65535.0f) * 10922.0);
       *(i32 *)(s + 0x628) = *(i32 *)(s + 0x628) + 1;
@@ -376,11 +376,11 @@ static void FUN_004e62b0(char *s) {
   char name[32];
   i32 i;
   *(i32 *)(s + 0x9ac) = 0;
-  for (i = 0; i < ((ShopCheatSystem *)CheatSystem)->count; i++) {
-    if ((((ShopCheatSystem *)CheatSystem)->cheats[i].data->flags & 0x2000000) !=
+  for (i = 0; i < ((CHEATSYSTEM_s *)CheatSystem)->cheats_count; i++) {
+    if ((((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].data->flags & 0x2000000) !=
         0) {
       NuStrCpy((*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].name,
-               ((ShopCheatSystem *)CheatSystem)->cheats[i].name);
+               ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].name);
       NuSpecialFind(
           WORLD->scn140,
           (nuhspecial_s *)(*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)]
@@ -393,15 +393,15 @@ static void FUN_004e62b0(char *s) {
           *(u32 *)(((char *)Game_) + 0x7ba8 + (*(i32 *)(s + 0x9ac) / 32) * 4)) {
         (*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].unlocked = 1;
         UnlockCheat(i);
-        if ((((ShopCheatSystem *)CheatSystem)->cheats[i].data->flags &
+        if ((((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].data->flags &
              0x2000000) != 0) {
           Cheat_SetOn(
-              (CHEAT_s *)((ShopCheatSystem *)CheatSystem)->cheats[i].data, 1,
+              (CHEAT_s *)((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].data, 1,
               1);
         }
       }
       (*(ShopListItem **)(s + 0xc8c))[*(i32 *)(s + 0x9ac)].price =
-          ((ShopCheatSystem *)CheatSystem)->cheats[i].price;
+          ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[i].price;
       *(i32 *)(s + 0x9ac) = *(i32 *)(s + 0x9ac) + 1;
     }
   }
@@ -661,12 +661,12 @@ i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
     bits = (u32 *)(((char *)Game_) + 0x7b88);
   } else if (*type == 2) {
     bits = (u32 *)(((char *)Game_) + 0x7b98);
-    if ((((ShopCheatSystem *)CheatSystem)
-             ->cheats[(*(ShopListItem **)(shop + 0xc74))[index].id]
+    if ((((CHEATSYSTEM_s *)CheatSystem)
+             ->cheats_0[(*(ShopListItem **)(shop + 0xc74))[index].id]
              .data->flags &
          0x4000000) != 0) {
-      Cheat_SetOn((CHEAT_s *)((ShopCheatSystem *)CheatSystem)
-                      ->cheats[(*(ShopListItem **)(shop + 0xc74))[index].id]
+      Cheat_SetOn((CHEAT_s *)((CHEATSYSTEM_s *)CheatSystem)
+                      ->cheats_0[(*(ShopListItem **)(shop + 0xc74))[index].id]
                       .data,
                   1, 1);
     }
@@ -675,8 +675,8 @@ i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
     return 1;
   } else if (t == 5) {
     bits = (u32 *)(((char *)Game_) + 0x7ba8);
-    Cheat_SetOn((CHEAT_s *)((ShopCheatSystem *)CheatSystem)
-                    ->cheats[(*(ShopListItem **)(shop + 0xc8c))[index].id]
+    Cheat_SetOn((CHEAT_s *)((CHEATSYSTEM_s *)CheatSystem)
+                    ->cheats_0[(*(ShopListItem **)(shop + 0xc8c))[index].id]
                     .data,
                 1, 1);
   }
@@ -953,7 +953,7 @@ void FUN_004e70a0(char *world) {
   for (i = 0; i < s->cheat_count; i++) {
     if (code_count < 199) {
       s->codes[code_count] = CRC_ProcessStringIgnoreCase(
-          *((char **)((ShopCheatSystem *)CheatSystem)) + s->cheats[i].id * 28 +
+          *((char **)((CHEATSYSTEM_s *)CheatSystem)) + s->cheats[i].id * 28 +
           8);
       code_count++;
     }
@@ -984,7 +984,7 @@ void FUN_004e70a0(char *world) {
   for (i = 0; i < s->suit_count; i++) {
     if (code_count < 199) {
       s->codes[code_count] = CRC_ProcessStringIgnoreCase(
-          *((char **)((ShopCheatSystem *)CheatSystem)) + s->suits[i].id * 28 +
+          *((char **)((CHEATSYSTEM_s *)CheatSystem)) + s->suits[i].id * 28 +
           8);
       code_count++;
     }
@@ -1244,7 +1244,7 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     if (it->unlocked == 1 || CheatUnlocked(id) != 0) {
       return 0;
     }
-    char area = *(*(char **)((ShopCheatSystem *)CheatSystem) + 0xf + id * 0x1c);
+    char area = *(*(char **)((CHEATSYSTEM_s *)CheatSystem) + 0xf + id * 0x1c);
     if (area != -1 && (((char *)Game_)[area * 0xc + 0x77df] & 1) == 0) {
       GameAudio_PlaySfx(0x45, 0, 0, 0);
       g_unk009ccc28 = 1.5f;
@@ -1317,7 +1317,7 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     if (it->unlocked == 1 || CheatUnlocked(id) != 0) {
       return 0;
     }
-    char area = *(*(char **)((ShopCheatSystem *)CheatSystem) + 0xf + id * 0x1c);
+    char area = *(*(char **)((CHEATSYSTEM_s *)CheatSystem) + 0xf + id * 0x1c);
     if (area != -1 && (((char *)Game_)[area * 0xc + 0x77df] & 1) == 0) {
       GameAudio_PlaySfx(0x45, 0, 0, 0);
       g_unk009ccc28 = 1.5f;
@@ -1504,23 +1504,15 @@ static i32 g_unk009ccd30 = 0, g_unk009ccd34 = 0, g_unk009ccd38 = 0;
 f32 g_unk009ccbe4;
 extern char g_str00859e14[];
 
-struct Unk004e8d90Item {
-  char pad0[0x60];
-  u16 id;
-  u8 type;
-  u8 unlocked;
-  i32 price;
-  char pad68[0xc];
-};
 struct Unk004e8d90Shop {
   char pad0[0xc74];
-  Unk004e8d90Item *i74;
+  ShopListItem *i74;
   i32 pad78;
-  Unk004e8d90Item *i7c;
-  Unk004e8d90Item *i80;
+  ShopListItem *i7c;
+  ShopListItem *i80;
   i32 pad84;
-  Unk004e8d90Item *i88;
-  Unk004e8d90Item *i8c;
+  ShopListItem *i88;
+  ShopListItem *i8c;
   char pad90[0x131c - 0xc90];
   i32 f131c;
   char pad1320[0x1344 - 0x1320];
@@ -1545,7 +1537,7 @@ i32 FUN_004e8d90(i32 kind, i32 idx) {
     if (p->i80[idx].unlocked == 1) {
       r = 0;
     } else {
-      r = p->i80[idx].price;
+      r = p->i80[idx].price_64;
     }
     if (!FUN_004e83f0((ShopListItem *)&p->i80[idx])) {
       r = -1;
@@ -1553,7 +1545,7 @@ i32 FUN_004e8d90(i32 kind, i32 idx) {
     break;
   case 1:
     if (p->i7c[idx].unlocked != 1 && !Collection_Got(p->i7c[idx].id)) {
-      r = p->i7c[idx].price;
+      r = p->i7c[idx].price_64;
     } else {
       r = 0;
     }
@@ -1565,12 +1557,12 @@ i32 FUN_004e8d90(i32 kind, i32 idx) {
     if (p->i74[idx].unlocked == 1) {
       r = 0;
     } else {
-      r = p->i74[idx].price;
+      r = p->i74[idx].price_64;
     }
     {
       u32 id = p->i74[idx].id;
       char c =
-          *(char *)(*(char **)((ShopCheatSystem *)CheatSystem) + id * 28 + 0xf);
+          *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) + id * 28 + 0xf);
       if (c != (char)-1 && !(*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
         r = -1;
       }
@@ -1583,12 +1575,12 @@ i32 FUN_004e8d90(i32 kind, i32 idx) {
     if (p->i8c[idx].unlocked == 1) {
       r = 0;
     } else {
-      r = p->i8c[idx].price;
+      r = p->i8c[idx].price_64;
     }
     {
       u32 id = p->i8c[idx].id;
       char c =
-          *(char *)(*(char **)((ShopCheatSystem *)CheatSystem) + id * 28 + 0xf);
+          *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) + id * 28 + 0xf);
       if (c != (char)-1 && !(*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
         r = -1;
       }
@@ -1636,7 +1628,7 @@ static void DrawSubItemMenu2D(void) {
   if (p == 0) {
     return;
   }
-  Unk004e8d90Item *item = 0;
+  ShopListItem *item = 0;
   char *name = 0;
   char *sub = 0;
   if (g_unk009ccce8 == 1) {
@@ -1667,7 +1659,7 @@ static void DrawSubItemMenu2D(void) {
     if (item->unlocked == 1) {
       show_name = 0;
       buyable = 0;
-    } else if ((u32)item->price > 0) {
+    } else if ((u32)item->price_64 > 0) {
       if (FUN_004e83f0((ShopListItem *)item)) {
         buyable = 1;
       } else {
@@ -1682,19 +1674,19 @@ static void DrawSubItemMenu2D(void) {
     g_unk009ccbd4 = idx;
     i32 id = item->id;
     NuStrCpy(subtitle,
-             TTab[((ShopCheatSystem *)CheatSystem)->cheats[id].data->text
-                      ? *((ShopCheatSystem *)CheatSystem)->cheats[id].data->text
+             TTab[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data->text
+                      ? *((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data->text
                       : tUNKNOWN]);
     name = subtitle;
     if (item->unlocked == 1) {
       show_name = 1;
       buyable = 0;
     } else {
-      i8 c = ((ShopCheatSystem *)CheatSystem)->cheats[id].area;
+      i8 c = ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area;
       if (c != -1 && !(*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
         NuSPrintf(title, "%s %i", TTab[g_unk009cd770],
                   Cheat_GetRealRedBrickIndex(
-                      ((ShopCheatSystem *)CheatSystem)->cheats[id].brick, 0) +
+                      ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].brick, 0) +
                       1);
         show_name = 1;
         g_unk009ccd48 = -1;
@@ -1724,13 +1716,13 @@ static void DrawSubItemMenu2D(void) {
     i32 id = item->id;
     g_unk009ccbd4 = idx;
     NuStrCpy(title,
-             TTab[((ShopCheatSystem *)CheatSystem)->cheats[id].desc
-                      ? *((ShopCheatSystem *)CheatSystem)->cheats[id].desc
+             TTab[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].desc
+                      ? *((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].desc
                       : tUNKNOWN]);
     sub = title;
     NuStrCpy(subtitle,
-             TTab[((ShopCheatSystem *)CheatSystem)->cheats[id].data->text
-                      ? *((ShopCheatSystem *)CheatSystem)->cheats[id].data->text
+             TTab[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data->text
+                      ? *((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data->text
                       : tUNKNOWN]);
     name = subtitle;
     if (item->unlocked == 1) {
@@ -1738,11 +1730,11 @@ static void DrawSubItemMenu2D(void) {
       has_sub = 1;
       buyable = 0;
     } else {
-      i8 c = ((ShopCheatSystem *)CheatSystem)->cheats[id].area;
+      i8 c = ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area;
       if (c != -1 && !(*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
         NuSPrintf(title, "%s %i", TTab[g_unk009cd770],
                   Cheat_GetRealRedBrickIndex(
-                      ((ShopCheatSystem *)CheatSystem)->cheats[id].brick, 1) +
+                      ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].brick, 1) +
                       1);
         show_name = 1;
         g_unk009ccd48 = -1;
@@ -1763,7 +1755,7 @@ static void DrawSubItemMenu2D(void) {
       NuStrCpy(g_unk009ccca8, name);
     }
     if (buyable && item) {
-      g_unk009ccd48 = item->price;
+      g_unk009ccd48 = item->price_64;
     }
   }
 }
@@ -2189,7 +2181,7 @@ void FUN_004eb900(void) {
   f32 normal_push = 0.0f;
   f32 scale;
   f32 ypush;
-  Unk004e8d90Item *items = 0;
+  ShopListItem *items = 0;
   i32 *ids = 0;
   nuvec_s *positions = 0;
   u16 rotation = 0;
@@ -2210,21 +2202,21 @@ void FUN_004eb900(void) {
                       0.5);
   switch (g_unk009ccce8) {
   case 0:
-    items = *(Unk004e8d90Item **)(s + 0xc80);
+    items = *(ShopListItem **)(s + 0xc80);
     item_scale = g_unk00943ce0;
     ids = (i32 *)(s + 0x1338);
     positions = (nuvec_s *)(s + 0x1124);
     normal_push = *(f32 *)(s + 0x106c);
     break;
   case 4:
-    items = *(Unk004e8d90Item **)(s + 0xc88);
+    items = *(ShopListItem **)(s + 0xc88);
     item_scale = g_unk00943cf0;
     ids = (i32 *)(s + 0x13a8);
     positions = (nuvec_s *)(s + 0x1274);
     normal_push = *(f32 *)(s + 0x106c);
     break;
   case 5:
-    items = *(Unk004e8d90Item **)(s + 0xc8c);
+    items = *(ShopListItem **)(s + 0xc8c);
     item_scale = g_unk00943cf4;
     ids = (i32 *)(s + 0x13c4);
     positions = (nuvec_s *)(s + 0x12c8);
@@ -2232,7 +2224,7 @@ void FUN_004eb900(void) {
     break;
   }
   for (slot = 0; slot < 7; slot++) {
-    Unk004e8d90Item *item;
+    ShopListItem *item;
     if ((g_unk009ccbd8 == 1 && slot == 6) || (g_unk009ccbd8 == 2 && slot == 0))
       continue;
     rotation = 0;
@@ -2355,7 +2347,7 @@ void FUN_004eb900(void) {
         i8 area;
         i32 owned;
         owned = CheatUnlocked(id) != 0 ||
-                (area = *(i8 *)(*((char **)((ShopCheatSystem *)CheatSystem)) +
+                (area = *(i8 *)(*((char **)((CHEATSYSTEM_s *)CheatSystem)) +
                                 id * 28 + 0xf)) == -1 ||
                 (((char *)Game_)[area * 12 + 0x77df] & 1) != 0;
         if (owned) {
@@ -2415,7 +2407,7 @@ void FUN_004ec4d0(void) {
     }
     ang = (u16)(i32)(NuFmod(GameTimer.time_elapsed, 5.0f) / 5.0 * 65536.0);
     for (k = 0; k < n; k++, ang += 0xaaa) {
-      Unk004e8d90Item *e = &((Unk004e8d90Shop *)p)->i74[k];
+      ShopListItem *e = &((Unk004e8d90Shop *)p)->i74[k];
       void *sp[2];
       struct M {
         f32 a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, q;
@@ -2425,12 +2417,12 @@ void FUN_004ec4d0(void) {
       sp[0] = 0;
       sp[1] = 0;
       if (e->unlocked == 1) {
-        sp[0] = e->pad68;
+        sp[0] = e->special;
         sp[1] = p + 0x618;
         a = (u16)ang;
       } else {
         if (!CheatUnlocked(id)) {
-          char c = *(char *)(*(char **)((ShopCheatSystem *)CheatSystem) +
+          char c = *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) +
                              id * 28 + 0xf);
           if (c != -1 && !(*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
             continue;
@@ -2465,7 +2457,7 @@ struct Unk004ec710Shop {
   u16 pad63a;
   i32 num;
   char pad640[0xc7c - 0x640];
-  Unk004e8d90Item *items;
+  ShopListItem *items;
   char padc80[0x1328 - 0xc80];
   f32 time;
   f32 dur;
@@ -2588,13 +2580,13 @@ void Unk004ecb50() {
 }
 
 // FUN_004e8160, inlined.
-static __forceinline i32 Unk004e8160Inline(Unk004e8d90Item *items, i32 index) {
-  return *(u32 *)(((char *)Game_) + 0x7bd0) >= (u32)items[index].price;
+static __forceinline i32 Unk004e8160Inline(ShopListItem *items, i32 index) {
+  return *(u32 *)(((char *)Game_) + 0x7bd0) >= (u32)items[index].price_64;
 }
 
 // FUNCTION: LEGOBATMAN 0x004ecb80
 i32 __fastcall FUN_004ecb80(char *s) {
-  Unk004e8d90Item *e;
+  ShopListItem *e;
   u32 id;
   i32 index;
   switch (g_unk009ccce8) {
@@ -2602,7 +2594,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     e = &((Unk004e8d90Shop *)s)->i7c[g_unk009ccd34];
     id = e->id;
     if (e->unlocked != 1 &&
-        *(u32 *)(((char *)Game_) + 0x7bd0) >= (u32)e->price &&
+        *(u32 *)(((char *)Game_) + 0x7bd0) >= (u32)e->price_64 &&
         !Collection_Got(id) && ((i32)CollectIDUnlocked(id))) {
       return 1;
     }
@@ -2619,7 +2611,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     index = *(i32 *)(s + 0x137c);
     e = &((Unk004e8d90Shop *)s)->i74[index];
     if (Unk004e8160Inline(((Unk004e8d90Shop *)s)->i74, index)) {
-      char c = *(char *)(*(char **)((ShopCheatSystem *)CheatSystem) +
+      char c = *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) +
                          e->id * 28 + 0xf);
       if (c == -1 || (*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
         if (CheatUnlocked(e->id) || e->unlocked == 1) {
@@ -2641,7 +2633,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     index = *(i32 *)(s + 0x13d0);
     e = &((Unk004e8d90Shop *)s)->i8c[index];
     if (Unk004e8160Inline(((Unk004e8d90Shop *)s)->i8c, index)) {
-      char c = *(char *)(*(char **)((ShopCheatSystem *)CheatSystem) +
+      char c = *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) +
                          e->id * 28 + 0xf);
       if (c == -1 || (*(u8 *)(((char *)Game_) + c * 12 + 0x77df) & 1)) {
         if (CheatUnlocked(e->id) || e->unlocked == 1) {
@@ -2721,7 +2713,7 @@ static __forceinline i32 Unk004ed1e0Help(i32 index) {
   }
   i32 r;
   if (p->i7c[index].unlocked != 1 && !Collection_Got(p->i7c[index].id)) {
-    r = p->i7c[index].price;
+    r = p->i7c[index].price_64;
   } else {
     r = 0;
   }
@@ -2731,11 +2723,27 @@ static __forceinline i32 Unk004ed1e0Help(i32 index) {
   return r;
 }
 
-struct ShopStickEdges {
-  u8 pressed[4];
-  u8 held[4];
-  u8 menu_a;
-  u8 menu_b;
+struct ShopStickIn {
+  union {
+    struct {
+      u8 p0; // 0x0
+      u8 p1; // 0x1
+      u8 p2; // 0x2
+      u8 p3; // 0x3
+    };
+    u8 pressed[4]; // 0x0
+  };
+  union {
+    struct {
+      u8 h0; // 0x4
+      u8 h1; // 0x5
+      u8 h2; // 0x6
+      u8 h3; // 0x7
+    };
+    u8 held[4]; // 0x4
+  };
+  u8 a; // 0x8
+  u8 b; // 0x9
 };
 extern f32 FRAMETIME;
 extern f32 g_unk008510a4;
@@ -2772,13 +2780,13 @@ f32 Unk_004ed000(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004ed010
-static void ShopStickEdges_Get(ShopStickEdges *out) {
+static void ShopStickEdges_Get(ShopStickIn *out) {
   memset(out, 0, 10);
   static f32 timer;
   static ShopRepeatDelay delay;
   timer = FRAMETIME + timer;
-  out->menu_a = InteractiveDisplayManager::m_oSingleton.confirm != 0;
-  out->menu_b = InteractiveDisplayManager::m_oSingleton.cancel != 0;
+  out->a = InteractiveDisplayManager::m_oSingleton.confirm != 0;
+  out->b = InteractiveDisplayManager::m_oSingleton.cancel != 0;
   f32 x = InteractiveDisplayManager::m_oSingleton.input_x;
   f32 y = InteractiveDisplayManager::m_oSingleton.input_y;
   if (timer >= delay.time && ShopComputer::IsAnyMenuChanging() == 0) {
@@ -2829,9 +2837,6 @@ struct HINT;
 struct Unk4e94e0Row {
   u32 w[21];
 };
-struct ShopStickIn {
-  u8 p0, p1, p2, p3, h0, h1, h2, h3, a, b;
-};
 extern i32 g_unk009ccce8;
 void FUN_005d50f0(i32 id, f32 duration, f32 repeat);
 // GLOBAL: LEGOBATMAN 0x00ac6f04
@@ -2863,7 +2868,7 @@ i32 FUN_004ed2d0(void) {
   if (s == 0) {
     return 1;
   }
-  ShopStickEdges_Get((ShopStickEdges *)&in);
+  ShopStickEdges_Get((ShopStickIn *)&in);
   if (*(f32 *)(s + 0xfbc) > 0.0f) {
     *(f32 *)(s + 0xfbc) = *(f32 *)(s + 0xfbc) - FRAMETIME;
     g_unk009ccbe4 = 0.0f;
@@ -3157,7 +3162,7 @@ i32 FUN_004ee0a0(void) {
   if (s == 0) {
     return 1;
   }
-  ShopStickEdges_Get((ShopStickEdges *)&in);
+  ShopStickEdges_Get((ShopStickIn *)&in);
   if (*(f32 *)(s + 0x1328) >= 0.0f) {
     *(f32 *)(s + 0x1328) -= FRAMETIME;
   }
@@ -3321,14 +3326,14 @@ i32 FUN_004ee0a0(void) {
             *(*(char **)(s + 0xc74) + (i - *(i32 *)(s + 0x13f8)) * 0x74 +
               0x63) = 1;
             AddToCompletionPoints(g_unk00ab08f8);
-            if (((ShopCheatSystem *)CheatSystem)->cheats[id].area != -1 &&
+            if (((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area != -1 &&
                 (((char *)
-                      Game_)[((ShopCheatSystem *)CheatSystem)->cheats[id].area *
+                      Game_)[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area *
                                  12 +
                              0x77df] &
                  1) == 0) {
               ((char *)
-                   Game_)[((ShopCheatSystem *)CheatSystem)->cheats[id].area *
+                   Game_)[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area *
                               12 +
                           0x77df] |= 1;
               AddToCompletionPoints(g_unk00ab08f0);
@@ -3342,7 +3347,7 @@ i32 FUN_004ee0a0(void) {
           } else {
             PlaySfx("Shop_NotEnufMuny", 0);
           }
-          i16 *tp = ((ShopCheatSystem *)CheatSystem)->cheats[id].data->text;
+          i16 *tp = ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data->text;
           if (tp) {
             *(char **)(s + 0x1320) = TTab[*tp];
           } else {
@@ -3356,14 +3361,14 @@ i32 FUN_004ee0a0(void) {
             *(*(char **)(s + 0xc8c) + (i - *(i32 *)(s + 0x13fc)) * 0x74 +
               0x63) = 1;
             AddToCompletionPoints(g_unk00ab08f8);
-            if (((ShopCheatSystem *)CheatSystem)->cheats[id].area != -1 &&
+            if (((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area != -1 &&
                 (((char *)
-                      Game_)[((ShopCheatSystem *)CheatSystem)->cheats[id].area *
+                      Game_)[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area *
                                  12 +
                              0x77df] &
                  1) == 0) {
               ((char *)
-                   Game_)[((ShopCheatSystem *)CheatSystem)->cheats[id].area *
+                   Game_)[((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].area *
                               12 +
                           0x77df] |= 1;
               AddToCompletionPoints(g_unk00ab08f0);
@@ -3372,13 +3377,13 @@ i32 FUN_004ee0a0(void) {
                      0x7ba8))[(i - *(i32 *)(s + 0x13fc)) / 32] |=
                 (u32)((u64)1 << ((i - *(i32 *)(s + 0x13fc)) % 32));
             Cheat_SetOn(
-                (CHEAT_s *)((ShopCheatSystem *)CheatSystem)->cheats[id].data, 1,
+                (CHEAT_s *)((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data, 1,
                 1);
             Shop_BuyCheatFx();
           } else {
             PlaySfx("Shop_NotEnufMuny", 0);
           }
-          i16 *tp = ((ShopCheatSystem *)CheatSystem)->cheats[id].data->text;
+          i16 *tp = ((CHEATSYSTEM_s *)CheatSystem)->cheats_0[id].data->text;
           if (tp) {
             *(char **)(s + 0x1320) = TTab[*tp];
           } else {
@@ -3474,7 +3479,7 @@ i32 FUN_004eef50(i32 x) {
     return 0;
   }
   ShopStickIn in;
-  ShopStickEdges_Get((ShopStickEdges *)&in);
+  ShopStickEdges_Get((ShopStickIn *)&in);
   if (*(f32 *)(s + 0x1328) >= 0.0f) {
     *(f32 *)(s + 0x1328) -= FRAMETIME;
     g_unk009ccbe4 = 0.0f;

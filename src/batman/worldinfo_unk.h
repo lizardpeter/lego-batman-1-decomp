@@ -193,6 +193,22 @@ struct LEVELDATA_s;
 struct LEVELDATA_s;
 struct SockSlotView;
 struct AREADATA_s;
+struct APIDEBRISSYS_s;
+struct level_sfx_pulse_prefix_s;
+struct vufnt_s;
+struct Unk479990Flags;
+struct AreaView004374e0;
+struct partdebrissys_s;
+struct LFO_AREADATA;
+struct BDSYS_s;
+struct FUN_00632110_sys;
+struct HubMkLevel;
+struct MINIKIT;
+struct Sys004316f0;
+struct AreaData0060ea60;
+struct LevelObject0060ea60;
+struct Unk43d9d0P8;
+struct Unk005c2250Area;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -203,8 +219,16 @@ struct WORLDINFO_s {
   };
   char config_file[0x80]; // 0x80
   variptr_u buf100; // 0x100
-  variptr_u buf104; // 0x104
-  variptr_u bufEnd108; // 0x108
+  union {
+    variptr_u buf104; // 0x104
+    u8 buf104_104[4]; // 0x104
+    char buf104_104_[4]; // 0x104
+  };
+  union {
+    variptr_u bufEnd108; // 0x108
+    u8 bufEnd108_108[4]; // 0x108
+    char buf108[4]; // 0x108
+  };
   i32 config_count; // 0x10c
   u8 pad_110[0x114 - 0x110];
   i32 i114; // 0x114, nonzero: Game_Exit dumps this world
@@ -246,6 +270,7 @@ struct WORLDINFO_s {
   } *p12c_12c_; // 0x12c
     LEVELDATA_s *vt; // 0x12c
     LEVELDATA_s *vt_12c; // 0x12c
+    HubMkLevel *current_level_12c___; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
@@ -261,6 +286,11 @@ struct WORLDINFO_s {
     void *area_130___; // 0x130
     AREADATA_s *f130; // 0x130
     AREADATA_s *cam_130; // 0x130
+    Unk479990Flags *p130_130_; // 0x130
+    AreaView004374e0 *area_130____; // 0x130
+    LFO_AREADATA *area_130_____; // 0x130
+    AreaData0060ea60 *area_130______; // 0x130
+    Unk005c2250Area *area_130_______; // 0x130
   };
   union {
     CutLevelProgress *inner_134; // 0x134
@@ -280,9 +310,12 @@ struct WORLDINFO_s {
     Unk4b5f50Mid *p138_138___; // 0x138
     Unk4b5f50Mid *p138_138____; // 0x138
     i32 i138; // 0x138
+    APIDEBRISSYS_s *game_debris_sys_138; // 0x138
+    Unk43d9d0P8 *p138_138_____; // 0x138
   };
   union {
     void *part_debris; // 0x13c
+    PARTDEBRISSYS *part_debris_sys; // 0x13c
   };
   union {
     nugscn_s *scn140; // 0x140
@@ -297,7 +330,7 @@ struct WORLDINFO_s {
   struct GAMEANIMSYS_s *game_anim_sys; // 0x2968
   u8 pad_296c[0x2974 - 0x296c];
   i32 i2974; // 0x2974
-  u8 pad_2978[0x297c - 0x2978];
+  nugscn_s *icons_gscn; // 0x2978
   void *scene; // 0x297c
   union {
     StatusPiece64 *pieces; // 0x2980
@@ -310,7 +343,10 @@ struct WORLDINFO_s {
     Unk00648040Ent ents_2994[2]; // 0x2994
   };
   u8 pad_29c4[0x29c8 - 0x29c4];
-  i32 **p29c8; // 0x29c8
+  union {
+    i32 **p29c8; // 0x29c8
+    MINIKIT **minikits; // 0x29c8, one per area
+  };
   union {
     struct SOCKSYS_s *sock_sys; // 0x29cc
     DynSockSys *sock_sys_29cc; // 0x29cc
@@ -362,6 +398,7 @@ struct WORLDINFO_s {
     LEVEL_OBJECT_RUNTIME_s *specials_2b04_; // 0x2b04
     struct LEVEL_OBJECT_RUNTIME_s *specials_2b04__; // 0x2b04
     Parallax004afd60 *parallax; // 0x2b04
+    LevelObject0060ea60 *lev_objs_2b04; // 0x2b04
   };
   union {
     u8 pad6[0x2b0c - 0x2b08]; // 0x2b08
@@ -385,7 +422,8 @@ struct WORLDINFO_s {
     struct CHARPLATFORMSYS_s *char_platform_sys; // 0x2bec
     void *f2bec; // 0x2bec
   };
-  u8 pad_2bf0[0x2bf8 - 0x2bf0];
+  f32 *area_entries; // 0x2bf0, 0x80 bytes per area
+  u8 pad_2bf4[0x2bf8 - 0x2bf4];
   union {
     AISYS_s *aiSys2bf8; // 0x2bf8
     AISYS_s *ai; // 0x2bf8
@@ -441,9 +479,15 @@ struct WORLDINFO_s {
   nuvec_s *positions; // 0x47d8
   i32 position_count; // 0x47dc
   i32 count; // 0x47e0
-  SpecialSfxEntry *entries; // 0x47e4
+  union {
+    SpecialSfxEntry *entries; // 0x47e4
+    char *buf47e4; // 0x47e4
+  };
   i32 event_count; // 0x47e8
-  SpecialSfxEvent *events; // 0x47ec
+  union {
+    SpecialSfxEvent *events; // 0x47ec
+    char *buf47ec; // 0x47ec
+  };
   u8 pad_47f0[0x47f4 - 0x47f0];
   struct SPINNER_s *spinners; // 0x47f4
   i32 spinner_count; // 0x47f8
@@ -477,7 +521,10 @@ struct WORLDINFO_s {
   u8 pad_51b0[0x51bc - 0x51b0];
   struct PORTALDOOR_s *portal_doors; // 0x51bc
   i32 portal_door_count; // 0x51c0
-  void *pulses_sys; // 0x51c4
+  union {
+    void *pulses_sys; // 0x51c4
+    level_sfx_pulse_prefix_s *pulses_sys_51c4; // 0x51c4
+  };
   u8 pad_51c8[0x51cc - 0x51c8];
   struct TIGHTROPE_s *tightropes; // 0x51cc
   i32 tightrope_count; // 0x51d0
@@ -561,6 +608,7 @@ struct WORLDINFO_s {
   union {
     PunchRails *rails; // 0x528c
     void *f528c; // 0x528c
+    FUN_00632110_sys *sys_528c; // 0x528c
   };
   Unk636f40Aux *aux; // 0x5290
   union {
@@ -580,13 +628,19 @@ struct WORLDINFO_s {
     i32 f52ec; // 0x52ec
   };
   struct TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
-  u8 *f52f4; // 0x52f4
+  union {
+    u8 *f52f4; // 0x52f4
+    BDSYS_s *backdrop_sys; // 0x52f4
+  };
   struct PLUGSYS_s *plug_sys; // 0x52f8
   union {
     struct PUZZLESYS_s *puzzle_sys; // 0x52fc
     PUZZLESYS_s *puzzle; // 0x52fc
   };
-  struct List00430f60 *f5300; // 0x5300
+  union {
+    struct List00430f60 *f5300; // 0x5300
+    Sys004316f0 *sys_5300; // 0x5300
+  };
   i32 enabled; // 0x5304
   u8 pad_5308[0x5380 - 0x5308];
   f32 amb[3]; // 0x5380
@@ -600,7 +654,10 @@ struct WORLDINFO_s {
   void *f53a0; // 0x53a0
   Unk5e3410Ent *tbl_53a4; // 0x53a4
   i32 tblcount; // 0x53a8
-  i32 enabled_53ac; // 0x53ac
+  union {
+    i32 enabled_53ac; // 0x53ac
+    VUFNT *font; // 0x53ac
+  };
   void *shop; // 0x53b0, shop_unk.cpp
   union {
     Obj00656ce0 *hidden; // 0x53b4

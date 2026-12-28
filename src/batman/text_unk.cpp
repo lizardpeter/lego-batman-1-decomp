@@ -1073,15 +1073,11 @@ extern i32 g_unk0099f074;
 extern i32 g_unk0099f078;
 void SetUnk00ad7448(i32 v);
 
-struct TextFontView {
-  char pad0[0x53ac];
-  VUFNT *font;
-};
 f32 g_unk0095ebd4 = 1.0f;
 f32 g_unk0095ebd8 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x0059ee70
-i32 Text_SelectFont(TextFontView *t) {
+i32 Text_SelectFont(WORLDINFO_s *t) {
   if (t->font) {
     NuQFntSet(t->font);
     SetUnk00ad7448((i32)t->font);

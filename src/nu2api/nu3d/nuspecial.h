@@ -14,7 +14,10 @@ struct NUGSPLINE;
 struct nuinstanim_s {
   numtx_s mtx; // 0x0, matrix-first record
   float tfactor; // 0x40, saved to 0x54 by SaveSceneObjectAnimTFactors
-  unsigned char pad0[0x4c - 0x44]; // 0x44
+  union {
+    unsigned char pad0[0x4c - 0x44]; // 0x44
+    f32 tfirst; // 0x44
+  };
   float ltime; // 0x4c
   union {
     unsigned char flags50; // 0x50, bit 0: playing
@@ -22,6 +25,11 @@ struct nuinstanim_s {
       u8 playing : 1; // 0x50:0
     };
     u32 f50; // 0x50
+    struct {
+      u32 playing_50_0 : 1; // 0x50:0
+      u32 bits1 : 2; // 0x50:1
+      u32 repeating : 1; // 0x50:3
+    };
   };
   float saved_tfactor; // 0x54
   float prev_eval_time; // 0x58, (EvalAnim2)
@@ -122,6 +130,8 @@ struct NUDISPLAYSPECIAL {
   void *app_data; // 0xcc
 };
 
+struct Unk4aa1b0Bounds;
+struct Unk4aa1b0DisplayList;
 struct nugscn_s {
   unsigned char pad0[0x18]; // 0x0
   nugobject_s **objects; // 0x18, indexed by nuinstance_s::object_index
@@ -141,11 +151,16 @@ struct nugscn_s {
     struct {
       u8 pad_58[0x74 - 0x58];
       i32 num_rooms; // 0x74
+      u8 pad_78[0xf4 - 0x78];
+      i32 portal_instance_count; // 0xf4
+      u8 pad_f8[0xfc - 0xf8];
+      Unk4aa1b0Bounds *portal_boxes; // 0xfc
     };
   };
   union {
     struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
     u8 *extra; // 0x110, flags dword at +0x74
+    Unk4aa1b0DisplayList *display_list_110; // 0x110
   };
 };
 

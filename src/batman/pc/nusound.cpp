@@ -224,7 +224,7 @@ struct NuDSoundBuffer {
   virtual int __stdcall QueryInterface(const void *iid, void **out);
   virtual int __stdcall V1();
   virtual int __stdcall Release();
-  virtual int __stdcall V3();
+  virtual int __stdcall nuvec_s();
   virtual int __stdcall V4();
   virtual int __stdcall V5();
   virtual int __stdcall GetVolume(long *volume);
@@ -248,7 +248,7 @@ struct NuDSound3DListener {
   virtual int __stdcall V0();
   virtual int __stdcall V1();
   virtual int __stdcall V2();
-  virtual int __stdcall V3();
+  virtual int __stdcall nuvec_s();
   virtual int __stdcall V4();
   virtual int __stdcall V5();
   virtual int __stdcall V6();
@@ -624,7 +624,7 @@ struct Unk534560Play {
   virtual int __stdcall V0();
   virtual int __stdcall V1();
   virtual int __stdcall V2();
-  virtual int __stdcall V3();
+  virtual int __stdcall nuvec_s();
   virtual int __stdcall V4();
   virtual int __stdcall V5();
   virtual int __stdcall V6();

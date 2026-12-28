@@ -91,36 +91,58 @@ nusound_filename_info_s *ConfigureMusic(char *file, VARIPTR *bufferStart,
 #include "../numath/nuvec_api.h"
 
 struct GAMECAMERA_s {
-  u8 pad0[0x11c];
-  NUVEC pos;                // 0x11c
-  NUVEC desired_position;   // 0x128
+  union {
+    u8 pad0[0x11c]; // 0x0
+    struct {
+      u8 pad_0[0x1 - 0x0];
+      i8 b1; // 0x1
+      i16 w2; // 0x2
+    };
+  };
+  NUVEC pos; // 0x11c
+  NUVEC desired_position; // 0x128
   NUVEC blend_start_target; // 0x134
-  NUVEC target;             // 0x140
-  NUVEC blend_end_target;   // 0x14c
-  u8 pad158[0x164 - 0x158];
+  NUVEC target; // 0x140
+  NUVEC blend_end_target; // 0x14c
+  u8 pad_158[0x164 - 0x158];
   NUVEC blend_start_position; // 0x164
-  u8 pad170[0x17c - 0x170];
+  u8 pad_170[0x17c - 0x170];
   NUVEC blend_end_position; // 0x17c
-  u8 pad188[0x1bc - 0x188];
-  f32 blend_time;      // 0x1bc
-  f32 blend_duration;  // 0x1c0
-  f32 blend_curve;     // 0x1c4
-  f32 judder_time;     // 0x1c8
+  u8 pad_188[0x1b8 - 0x188];
+  i32 f1b8; // 0x1b8
+  f32 blend_time; // 0x1bc
+  f32 blend_duration; // 0x1c0
+  f32 blend_curve; // 0x1c4
+  f32 judder_time; // 0x1c8
   f32 judder_duration; // 0x1cc
-  u8 pad1d0[0x204 - 0x1d0];
-  u16 blend_start_pitch;   // 0x204
-  u16 desired_pitch;       // 0x206
-  u16 blend_start_yaw;     // 0x208
-  u16 desired_yaw;         // 0x20a
-  u16 blend_start_roll;    // 0x20c
-  u16 desired_roll;        // 0x20e
-  u8 judder_reverse;       // 0x210
-  u8 judder_axis;          // 0x211
-  u8 reset_blend;          // 0x212
-  u8 blend_mode;           // 0x213
-  i8 mode;                 // 0x214
-  u8 previous_mode;        // 0x215
+  f32 f1d0; // 0x1d0
+  f32 f1d4; // 0x1d4
+  f32 f1d8; // 0x1d8
+  f32 f1dc; // 0x1dc
+  f32 f1e0; // 0x1e0
+  f32 f1e4; // 0x1e4
+  f32 f1e8; // 0x1e8
+  f32 f1ec; // 0x1ec
+  f32 f1f0; // 0x1f0
+  f32 f1f4; // 0x1f4
+  u8 pad_1f8[0x204 - 0x1f8];
+  u16 blend_start_pitch; // 0x204
+  u16 desired_pitch; // 0x206
+  u16 blend_start_yaw; // 0x208
+  u16 desired_yaw; // 0x20a
+  u16 blend_start_roll; // 0x20c
+  u16 desired_roll; // 0x20e
+  u8 judder_reverse; // 0x210
+  u8 judder_axis; // 0x211
+  u8 reset_blend; // 0x212
+  u8 blend_mode; // 0x213
+  i8 mode; // 0x214
+  union {
+    u8 previous_mode; // 0x215
+    i8 b215; // 0x215
+  };
   u8 previous_camera_mode; // 0x216
+  u8 pad_217[0x218 - 0x217];
 };
 
 #include "../../batman/leveldata_unk.h"
@@ -871,21 +893,6 @@ i32 FUN_005a2640(u8 *obj, SndBank *system, i32 level_index) {
   return 0;
 }
 
-struct CamResetView {
-  u8 pad0[1];
-  i8 b1;
-  i16 w2;
-  u8 pad4[0x1b8 - 4];
-  i32 f1b8;
-  f32 f1bc, f1c0;
-  u8 pad1c4[4];
-  f32 f1c8;
-  u8 pad1cc[4];
-  f32 f1d0, f1d4, f1d8, f1dc, f1e0, f1e4, f1e8, f1ec, f1f0, f1f4;
-  u8 pad1f8[0x214 - 0x1f8];
-  i8 b214;
-  i8 b215;
-};
 extern i32 MiniCutCam;
 struct Unk41a080Spline;
 // GLOBAL: LEGOBATMAN 0x00acb114
@@ -894,21 +901,21 @@ extern void FUN_00616390(void);
 
 // FUNCTION: LEGOBATMAN 0x005a26f0
 void GameCam_Reset(GAMECAMERA_s *cam_) {
-  CamResetView *cam = (CamResetView *)cam_;
+  GAMECAMERA_s *cam = (GAMECAMERA_s *)cam_;
   if (cam == 0) {
-    cam = (CamResetView *)GameCam;
+    cam = (GAMECAMERA_s *)GameCam;
   }
-  cam->f1c8 = 0.0f;
+  cam->judder_time = 0.0f;
   cam->b215 = -1;
   cam->f1d0 = 0.0f;
-  cam->b214 = -1;
+  cam->mode = -1;
   cam->f1d4 = 0.0f;
   cam->w2 = -1;
   cam->f1d8 = 0.0f;
   cam->b1 = -1;
   cam->f1dc = 1.0f;
-  cam->f1c0 = 0.0f;
-  cam->f1bc = 0.0f;
+  cam->blend_duration = 0.0f;
+  cam->blend_time = 0.0f;
   ObstacleCamSpl = 0;
   MiniCutCam = 0;
   cam->f1e0 = (f32)((WORLDINFO_s *)WORLD)->level->campos_seek;

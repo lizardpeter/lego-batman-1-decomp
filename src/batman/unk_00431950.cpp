@@ -2275,11 +2275,11 @@ void FUN_00434f60() {
   ConfigureComplexShadow(0);
 }
 
-struct RS_SCN;
+struct nugscn_s;
 struct RS_PROG;
 struct WORLDINFO_s;
 struct WORLDINFO_s;
-struct CamResetView;
+struct GAMECAMERA_s;
 struct Unk63fd30Owner;
 struct List00656910 {
   void Reset();
@@ -2336,7 +2336,7 @@ struct World00435140 {
   Area00435140 *area;
   Progress00435140 *progress;
   char pad138[0x140 - 0x138];
-  RS_SCN *scene;
+  nugscn_s *scene;
   char pad144[0x2968 - 0x144];
   GAMEANIMSYS_s *gameAnimSys;
   char pad296c[0x29d0 - 0x296c];
@@ -2452,7 +2452,7 @@ extern i32 WeaponInOut_NoAIJediSfx;
 extern i32 g_unk009c90a4;
 
 void FUN_004a77e0(i32 index, char *src);
-void ResetScene(RS_SCN *scene, RS_PROG *progress);
+void ResetScene(nugscn_s *scene, RS_PROG *progress);
 void GizmoBlowupVisibilityOverrides(WORLDINFO_s *world);
 void SetTexAnimSignals(void);
 void CutScenes_Reset(WORLDINFO_s *world);

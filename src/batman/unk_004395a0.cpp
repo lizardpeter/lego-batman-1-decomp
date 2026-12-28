@@ -80,6 +80,7 @@
 #include "episodesave_s.h"
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/gamepads_unk.h"
+#include "leveldata_unk.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -225,19 +226,6 @@ void Episodes_CompleteAllSuperStories(void) {
 i32 g_unk009c5a64;
 
 struct WORLDINFO_s;
-struct BLOWUPOBJ_s {
-  char pad0[0x54];
-  struct {
-    char pad0[0x3c];
-    f32 model_scale;
-  } *character_data;
-  char pad58[0xa8 - 0x58];
-  f32 origin_scale;
-  char padac[0x152c - 0xac];
-  f32 collision_scale;
-  char pad1530[0x1560 - 0x1530];
-  f32 collision_scale_override;
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 struct AIPATHINFO;
@@ -287,13 +275,13 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
       u16 angle =
           (u16)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                 65536.0f);
-      BLOWUPOBJ_s *object = (BLOWUPOBJ_s *)AddDynamicCreature(
+      GameObject_s *object = (GameObject_s *)AddDynamicCreature(
           model, &blowup->mid_position, angle, script, NULL, NULL, 1, NULL,
           NULL, 0, -1, NULL);
       if (object != NULL) {
         object->collision_scale_override = 0.0f;
-        object->collision_scale = 0.0f;
-        object->origin_scale = 0.0f * object->character_data->model_scale;
+        object->f152c = 0.0f;
+        object->scale = 0.0f * object->character_data_54______->model_scale;
       } else {
         coins = ((i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                        1000.0f) /
@@ -410,12 +398,6 @@ struct AreaView004374e0 {
   u32 flags; // 0x7c
 };
 
-struct WorldView004374e0 {
-  u8 pad0[0x130];
-  AreaView004374e0 *area; // 0x130
-  u8 pad134[0x13c - 0x134];
-  PARTDEBRISSYS *part_debris_sys; // 0x13c
-};
 
 struct BuildItView004374e0 {
   u8 pad0[0x34];
@@ -436,14 +418,14 @@ void FUN_00434da0();
 // Hub build-it finish callback (saga-pc GizBuildIt_FinishFn_Game).
 // FUNCTION: LEGOBATMAN 0x004374e0
 void FUN_004374e0(void *buildit) {
-  if (((WorldView004374e0 *)WORLD)->area != NULL &&
-      (((WorldView004374e0 *)WORLD)->area->flags & 0x40) != 0 &&
+  if (((WORLDINFO_s *)WORLD)->area_130____ != NULL &&
+      (((WORLDINFO_s *)WORLD)->area_130____->flags & 0x40) != 0 &&
       buildit == LevBuildIt[0] && (*((u8 *)Game_ + 0x7bd8) & 0x80) == 0) {
     AddFancyMessageRGB(TTab[g_unk009cdaa0], 0.0f, 0.0f, 0.6f, 1.25f, 1, 255, 0,
                        0);
     FUN_00434da0();
     ReCalculateCompletionPoints();
-    AddPartDebris(((WorldView004374e0 *)WORLD)->part_debris_sys, 2,
+    AddPartDebris(((WORLDINFO_s *)WORLD)->part_debris_sys, 2,
                   &((BuildItView004374e0 *)LevBuildIt[0])->position);
   }
 }
@@ -457,22 +439,6 @@ static void FUN_004375c0() {
   }
 }
 
-// only the fields this file uses
-struct LEVELDATA {
-  u8 pad00[0x60];
-  i16 title_text_id; // 0x60
-  u8 pad62[2];
-  u32 flags; // 0x64
-  u8 pad68[0xaa - 0x68];
-  i8 episode;    // 0xaa
-  i8 area_index; // 0xab
-  u8 padac[0xd8 - 0xac];
-  u8 area_level_index; // 0xd8
-  u8 padd9[0xdd - 0xd9];
-  u8 reflection_range; // 0xdd
-  u8 raycast_step;     // 0xde
-  u8 paddf[0x150 - 0xdf];
-};
 struct DETONATOR_s;
 // as in gameapi/gamemessages_unk.cpp, with the -1 fields signed
 typedef struct DETONATORTYPE_s {
@@ -2422,13 +2388,13 @@ void InitGameAfterConfig(void) {
     }
   }
 
-  LEVELDATA *level = ((LEVELDATA *)LDataList);
+  LEVELDATA_s *level = ((LEVELDATA_s *)LDataList);
   for (i = 0; i < LEVELCOUNT; i++, level++) {
-    if (level->title_text_id == -1) {
-      level->title_text_id = tUNKNOWN;
+    if (level->name_id == -1) {
+      level->name_id = tUNKNOWN;
     }
     level->area_index = -1;
-    level->area_level_index = 0xff;
+    level->area_level_index_d8 = 0xff;
     for (area_index = 0; level->area_index == -1 && area_index < AREACOUNT;
          area_index++) {
       for (i32 child = 0;
@@ -2436,15 +2402,15 @@ void InitGameAfterConfig(void) {
            child++) {
         if (ADataList[area_index].levels[child] == i) {
           level->area_index = (i8)area_index;
-          level->area_level_index = (u8)child;
+          level->area_level_index_d8 = (u8)child;
         }
       }
     }
     if (level->area_index != -1) {
       level->episode = ADataList[level->area_index].episode_index;
       if ((ADataList[level->area_index].flags & 1) != 0) {
-        level->reflection_range = 50;
-        level->raycast_step = 20;
+        level->reflect_range = 50;
+        level->raycaststep = 20;
       }
     }
     if (level->area_index != -1 && level->episode != -1 &&
@@ -3286,42 +3252,6 @@ void BuildRippleMtx(numtx_s *matrix, nuvec_s *normal, nuvec_s *position, u16,
   NuMtxTranslate(matrix, position);
 }
 
-struct Obj0043a110 {
-  char pad0[0x54];
-  struct {
-    char pad0[0x24];
-    struct {
-      char pad0[0xb0];
-      f32 run_speed;
-    } *game_character;
-  } *character_data;
-  char pad58[0x68 - 0x58];
-  nuvec_s velocity;
-  char pad74[0x80 - 0x74];
-  nuvec_s collision_position;
-  char pad8c[0x1dc - 0x8c];
-  f32 bounds_radius;
-  char pad1e0[0x220 - 0x1e0];
-  f32 water_height;
-  char pad224[0x246 - 0x224];
-  u16 angle;
-  char pad248[0x253 - 0x248];
-  u8 water_intersects;
-  u8 model_draw_result;
-  char pad255[0x257 - 0x255];
-  u8 dead;
-  char pad258[0x8a8 - 0x258];
-  nuvec_s contact_position;
-  nuvec_s contact_normal;
-  u8 contact_material;
-  char pad8c1[0x112c - 0x8c1];
-  struct {
-    char pad0[0x28];
-    f32 input_magnitude;
-  } *pad;
-  char pad1130[0x15c0 - 0x1130];
-  u8 contact_count;
-};
 // GLOBAL: LEGOBATMAN 0x00aca588
 extern i32 g_unk00aca588;
 extern "C" f32 NuFsqrt(f32 f);
@@ -3330,7 +3260,7 @@ void VecRotateAxis(nuvec_s *vector, u16 angle, nuvec_s *axis);
 
 // FUNCTION: LEGOBATMAN 0x0043a110
 void AddSurfaceRipples(GameObject_s *obj) {
-  Obj0043a110 *object = (Obj0043a110 *)obj;
+  GameObject_s *object = (GameObject_s *)obj;
   NUVEC position;
   NUVEC normal;
   NUVEC seed;
@@ -3340,15 +3270,15 @@ void AddSurfaceRipples(GameObject_s *obj) {
     return;
   }
   if (object->contact_count == 1 && object->contact_material == 12) {
-    f32 rate = object->pad->input_magnitude /
-               object->character_data->game_character->run_speed * 100.0;
+    f32 rate = object->f_112c_______________->input_magnitude /
+               object->character_data_54_______->game_character->run_speed * 100.0;
     if (rate < 0.5f) {
       rate = 0.5f;
     }
     i32 count = ParticlesPerSecond(rate, FRAMETIME);
     if (count > 0) {
-      position = object->contact_position;
-      normal = object->contact_normal;
+      position = object->v8a8;
+      normal = object->v8b4;
       BuildRippleMtx(&matrix, &normal, &position, 0, 0);
       seed = normal;
       seed.x = FRAMETIME * seed.x;
@@ -3398,12 +3328,12 @@ void AddSurfaceRipples(GameObject_s *obj) {
       PlaySfx("SabFField", &position);
     }
   } else {
-    if (object->water_intersects == 0 || object->model_draw_result == 0) {
+    if (object->water_intersects == 0 || object->b254 == 0) {
       return;
     }
     f32 speed = NuFsqrt(object->velocity.x * object->velocity.x +
                         object->velocity.z * object->velocity.z) /
-                object->character_data->game_character->run_speed;
+                object->character_data_54_______->game_character->run_speed;
     if (speed > 1.0f) {
       speed = 1.0f;
     }
@@ -3420,30 +3350,30 @@ void AddSurfaceRipples(GameObject_s *obj) {
     position.z = 0.0f;
     BuildRippleMtx(&matrix, &v010, &position, 0, 0);
     for (i32 i = 0; i < count; ++i) {
-      f32 radius = object->bounds_radius;
+      f32 radius = object->radius;
       f32 size;
       f32 growth;
       matrix.m30 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius +
-                   object->collision_position.x;
-      matrix.m31 = object->water_height + (f64)0.001f;
+                   object->v80.x;
+      matrix.m31 = object->f220 + (f64)0.001f;
       matrix.m32 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius +
-                   object->collision_position.z;
-      f32 offset = object->bounds_radius * 0.75 * speed;
-      matrix.m30 += NuSinApprox(object->angle) * offset;
-      matrix.m32 += NuCosApprox(object->angle) * offset;
+                   object->v80.z;
+      f32 offset = object->radius * 0.75 * speed;
+      matrix.m30 += NuSinApprox(object->u246) * offset;
+      matrix.m32 += NuCosApprox(object->u246) * offset;
       if (g_unk00aca588 != 0) {
         size = (1.0 - qrand() * (f64)(1.0f / 65535.0f) * 0.5) *
-               object->bounds_radius;
+               object->radius;
         growth = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.5) *
-                 object->bounds_radius;
+                 object->radius;
       } else {
         size = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 0.0) *
-               object->bounds_radius;
+               object->radius;
         if (size < (f64)0.2f) {
           size = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + (f64)0.15f;
         }
         growth = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.25) *
-                 object->bounds_radius;
+                 object->radius;
         if (growth < 0.3f) {
           growth = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + 0.25;
         }

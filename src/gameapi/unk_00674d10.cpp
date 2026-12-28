@@ -30,29 +30,20 @@ struct IdEntry16 {
   char pad8[8];
 };
 
-struct IdListInit {
-  char pad0[0x104];
-  unsigned int pos;
-  char pad108[0x47e0 - 0x108];
-  int f47e0;
-  char *buf47e4;
-  int f47e8;
-  char *buf47ec;
-};
 
 // FUNCTION: LEGOBATMAN 0x00674d30
-int Unk_InitIdList(IdListInit *o) {
+int Unk_InitIdList(WORLDINFO_s *o) {
   if (o == 0)
     return 0;
-  o->pos = (o->pos + 3) & ~3;
-  o->buf47e4 = (char *)o->pos;
-  o->pos += 0x780;
-  o->f47e0 = 0;
+  o->buf104.addr = (o->buf104.addr + 3) & ~3;
+  o->buf47e4 = (char *)o->buf104.addr;
+  o->buf104.addr += 0x780;
+  o->count = 0;
   memset(o->buf47e4, 0, 0x780);
-  o->pos = (o->pos + 0xf) & ~0xf;
-  o->buf47ec = (char *)o->pos;
-  o->pos = (o->pos + 0x603) & ~3;
-  o->f47e8 = 0;
+  o->buf104.addr = (o->buf104.addr + 0xf) & ~0xf;
+  o->buf47ec = (char *)o->buf104.addr;
+  o->buf104.addr = (o->buf104.addr + 0x603) & ~3;
+  o->event_count = 0;
   memset(o->buf47ec, 0, 0x600);
   return 1;
 }

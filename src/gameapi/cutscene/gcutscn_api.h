@@ -3,7 +3,7 @@
 
 #include "../../nu2api/nucore/common.h"
 
-struct EndCharInstance;
+struct CutEndInst_s;
 struct GCutscene;
 struct InstCutView;
 struct instnugcutscene_s;
@@ -11,15 +11,15 @@ struct cut_load_character_s;
 struct cut_load_locator_instance_s;
 struct cut_load_locator_s;
 struct cut_load_locator_system_s;
-struct cut_load_rigid_s;
+struct CutRigid_s;
 struct cut_scene_load_s;
 struct instnugcutscene_s;
 struct nugscn_s;
 struct numtx_s;
 
 void CutSceneLocatorFixUp(cut_scene_load_s *scene, i32 page);
-void NuGCutRigidCalcMtx(cut_load_rigid_s *rigid, f32 frame, numtx_s *matrix);
-void CutSceneEndCharactersPC(EndCharInstance *owner, f32 frame);
+void NuGCutRigidCalcMtx(CutRigid_s *rigid, f32 frame, numtx_s *matrix);
+void CutSceneEndCharactersPC(CutEndInst_s *owner, f32 frame);
 extern "C" void NuGCutCharAnimProcess(cut_load_character_s *character,
                                       f32 frame, numtx_s *matrix, i32 *visible,
                                       u32 *animation_index, f32 *animation_rate,
@@ -46,14 +46,14 @@ void FUN_006d0ba0(instnugcutscene_s *owner, cut_load_locator_system_s *system,
                   cut_load_locator_s *locator, f32 frame, numtx_s *parent,
                   i32 paused);
 
-struct CutDtorInst_s;
+struct CutEndInst_s;
 struct CutEndInst_s;
 
 void FUN_006d1200(CutEndInst_s *inst);
-extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst);
-struct CsInstance;
+extern "C" void instNuGCutSceneDestroy(CutEndInst_s *inst);
+struct instnugcutscene_s;
 void ListMoveAllToFront(void);
-CsInstance *instNuGCutSceneFindActive(char *name);
+instnugcutscene_s *instNuGCutSceneFindActive(char *name);
 /* A locator function by name (CutFindLocatorFunction): reset when its scene
  * restarts, update every frame. */
 typedef struct cut_locator_function_entry_s { // size 0x14

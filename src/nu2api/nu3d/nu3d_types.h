@@ -208,10 +208,35 @@ struct NuDataPortManager {
 };
 
 struct NuDynamicLight {
-  unsigned int data[0x12f0 / 4];
+  union {
+    unsigned int data[0x12f0 / 4]; // 0x0
+    i32 i0; // 0x0
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      u8 f4; // 0x4
+      u8 b5; // 0x5
+      u8 b6; // 0x6
+      u8 pad_7[0x10 - 0x7];
+      f32 a[4]; // 0x10
+      f32 b[4]; // 0x20
+      f32 f30; // 0x30
+      f32 f34; // 0x34
+      f32 f38; // 0x38
+      u8 pad_3c[0x40 - 0x3c];
+      f32 f40; // 0x40
+      u8 pad_44[0x48 - 0x44];
+      i32 v48[3]; // 0x48
+    };
+    struct {
+      u8 pad_0_[0x48 - 0x0];
+      nuvec_s c48; // 0x48
+    };
+  };
+
   NuDynamicLight();
   ~NuDynamicLight();
   static void destroy(NuDynamicLight *light);
+  void SetPos(const f32 *v);
 };
 
 struct NuInstSurfGeom {

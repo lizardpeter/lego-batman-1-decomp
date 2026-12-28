@@ -44,6 +44,10 @@ struct PushCharacter;
 struct PushCharacter;
 struct PushCharacter;
 struct Unk_GameObject54_24;
+struct CCAnim00628a70;
+struct CCEffect00628a70;
+struct CHARCONFIG_RUNTIME_s;
+struct Unk4a84c0Cd2;
 typedef struct CHARACTERDATA_s {
   union {
     i32 name_id; // 0x0
@@ -53,13 +57,24 @@ typedef struct CHARACTERDATA_s {
     u32 model_flags; // 0x4
     u8 flags4; // 0x4
   };
-  char *dir; // 0x8
-  char *name; // 0xc
+  union {
+    char *dir; // 0x8
+    u32 f8; // 0x8
+  };
+  union {
+    char *name; // 0xc
+    u32 fc; // 0xc
+  };
   union {
     CHARACTERANIM_s *animations; // 0x10
     CHARACTERANIM_s *items; // 0x10
+    CCAnim00628a70 *animations_10; // 0x10
+    i32 f10; // 0x10
   };
-  i16 animation_count; // 0x14
+  union {
+    i16 animation_count; // 0x14
+    u16 animation_count_14; // 0x14
+  };
   i16 icon_model; // 0x16
   void *move_fn; // 0x18
   void *animate_fn; // 0x1c
@@ -122,8 +137,13 @@ typedef struct CHARACTERDATA_s {
     PushCharacter *character; // 0x24
     PushCharacter *p24_24___; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
+    CHARCONFIG_RUNTIME_s *runtime; // 0x24
+    Unk4a84c0Cd2 *p24_24____; // 0x24
   };
-  void *effects; // 0x28
+  union {
+    void *effects; // 0x28
+    CCEffect00628a70 *effects_28; // 0x28
+  };
   f32 scaled_radius; // 0x2c
   f32 collision_radius; // 0x30
   f32 bottom; // 0x34

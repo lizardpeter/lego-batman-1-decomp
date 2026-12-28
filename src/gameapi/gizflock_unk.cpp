@@ -185,13 +185,16 @@ f32 Unk_InlineUser_00665b70(f32 *a, f32 *b, f32 *d) {
 
 typedef struct nufpar_s NUFPAR;
 
-typedef struct GIZFLOCKEXTRA_s {
-  u32 pad0;
-  f32 anim_speed; // 0x04
-} GIZFLOCKEXTRA;
+typedef struct GIZFLOCKEXTRASCENE_s {
+  union {
+    nugscn_s *scene; // 0x0
+    u32 f_0; // 0x0
+  };
+  f32 anim_speed; // 0x4
+} GIZFLOCKEXTRASCENE;
 
 // GLOBAL: LEGOBATMAN 0x00ad258c
-GIZFLOCKEXTRA *g_unk00ad258c;
+GIZFLOCKEXTRASCENE_s *g_unk00ad258c;
 
 u8 g_unk00ad2590;
 
@@ -483,10 +486,6 @@ typedef struct sGizFlock {
   u8 pad1d2[0x1d4 - 0x1d2];
 } GIZFLOCK;
 
-typedef struct GIZFLOCKEXTRASCENE_s {
-  nugscn_s *scene; // 0x00
-  f32 anim_speed;  // 0x04
-} GIZFLOCKEXTRASCENE;
 
 struct sGizFlockSys {
   GIZFLOCK *flocks; // 0x00
@@ -551,7 +550,7 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
   while (NuFParGetLine(parser)) {
     if (NuFParGetWord(parser) == 0)
       continue;
-    g_unk00ad258c = (GIZFLOCKEXTRA *)&sys->extras[sys->extra_count];
+    g_unk00ad258c = (GIZFLOCKEXTRASCENE_s *)&sys->extras[sys->extra_count];
     if (inside) {
       if (NuStrICmp(parser->word_buf, "flock_extra_end") == 0) {
 
@@ -575,9 +574,9 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
       }
     } else if (NuStrICmp(parser->word_buf, "flock_extra_start") == 0) {
       inside = 1;
-      GIZFLOCKEXTRA *e = g_unk00ad258c;
+      GIZFLOCKEXTRASCENE_s *e = g_unk00ad258c;
       e->anim_speed = 0.0f;
-      e->pad0 = 0;
+      e->f_0 = 0;
     }
   }
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);

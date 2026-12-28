@@ -394,13 +394,6 @@ struct Unk5e2e90Ent {
   i16 id;    // 0x14
   i16 p16;
 };
-struct Unk5e2e90World {
-  char pad0[0x138];
-  Unk4b5f50Mid *p138; // 0x138
-  char pad13c[0x481c - 0x13c];
-  Unk5e2e90Ent *ents; // 0x481c
-  i32 count;          // 0x4820
-};
 
 f32 NuVecMag(nuvec_s *v);
 i32 g_unk0096664c = -1;
@@ -410,20 +403,20 @@ extern i32 LEGO_SPLINETYPE_CLIMBGUIDE;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005e2e90
-void FUN_005e2e90(Unk5e2e90World *w) {
+void FUN_005e2e90(WORLDINFO_s *w) {
   f32 rate = FRAMETIME / (f64)(1.0f / 60.0f);
   i32 i;
-  for (i = 0; i < w->count; i++) {
-    if (w->ents[i].id == LEGO_SPLINETYPE_CLIMBGUIDE &&
-        NuSpecialExistsFn((nuhspecial_s *)w->ents[i].sp) != 0 &&
-        NuSpecialGetVisibilityFn((nuhspecial_s *)w->ents[i].sp) != 0 &&
+  for (i = 0; i < w->count_4820; i++) {
+    if (w->ents_481c[i].id == LEGO_SPLINETYPE_CLIMBGUIDE &&
+        NuSpecialExistsFn((nuhspecial_s *)w->ents_481c[i].sp) != 0 &&
+        NuSpecialGetVisibilityFn((nuhspecial_s *)w->ents_481c[i].sp) != 0 &&
         !(NuRandFloat() > rate * (f64)0.1f)) {
-      f32 len = SplineLength((nugspline_s *)w->ents[i].spline, 0);
+      f32 len = SplineLength((nugspline_s *)w->ents_481c[i].spline, 0);
       SPLINEPOS_s pos;
       nuvec_s dir, best;
       f32 bestd;
       i32 a;
-      nugspline_s *spline = (nugspline_s *)w->ents[i].spline;
+      nugspline_s *spline = (nugspline_s *)w->ents_481c[i].spline;
       f32 d;
       pos.spline = spline;
       d = NuRandFloat() * len;
@@ -449,7 +442,7 @@ void FUN_005e2e90(Unk5e2e90World *w) {
         a += 0x2d0000;
       } while (a < 0x1680000);
       if (bestd != 10.0f) {
-        AddVariableShotDebrisEffectTimed1(w->p138->effects_8[g_unk0096664c * 5],
+        AddVariableShotDebrisEffectTimed1(w->p138_138->effects_8[g_unk0096664c * 5],
                                           (nuvec_s *)&best, 0x35, FRAMETIME, 0,
                                           0, 0);
       }
@@ -563,14 +556,14 @@ void FUN_005e3410(WORLDINFO_s *w) {
   nuvec_s tmp;
   if (CUTSTOPGAME != 0)
     return;
-  FUN_005e2e90((Unk5e2e90World *)w);
+  FUN_005e2e90((WORLDINFO_s *)w);
   if (w->tblcount == 0)
     return;
   for (i32 i = 0; i < w->tblcount; i++) {
     if (NuRandFloat() < w->tbl_53a4[i].n * (1.0f / 128.0f) * 0.8f * rate) {
       i32 k = (i32)(NuRandFloat() * w->tbl_53a4[i].n);
       AddVariableShotDebrisEffectTimed1(
-          ((Unk5e2e90World *)w)->p138->effects_8[g_unk0096664c * 5],
+          ((WORLDINFO_s *)w)->p138_138->effects_8[g_unk0096664c * 5],
           (nuvec_s *)&w->tbl_53a4[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
     }
   }

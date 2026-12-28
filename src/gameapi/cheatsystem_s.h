@@ -6,10 +6,12 @@
 
 struct CHEATENTRY_s;
 
+struct ShopCheat;
 typedef struct CHEATSYSTEM_s {
   union {
     CHEATENTRY_s *cheats; // 0x0
     char **entries; // 0x0
+    ShopCheat *cheats_0; // 0x0
   };
   i32 cheats_count; // 0x4
   i32 i08; // 0x8

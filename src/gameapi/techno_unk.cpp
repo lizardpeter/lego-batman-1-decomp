@@ -619,37 +619,11 @@ typedef struct GRAPPLE_s {
 } GRAPPLE;
 
 i32 g_unk00a984b8;
-struct Unk5a9860Tech {
-  u8 pad_0[0x6c - 0x0];
-  f32 f6c; // 0x6c
-  u8 pad_70[0x84 - 0x70];
-  f32 f84; // 0x84
-  u8 pad_88[0x190 - 0x88];
-  nuvec_s p190; // 0x190
-  u8 pad_19c[0x1dc - 0x19c];
-  f32 f1dc; // 0x1dc
-  u8 pad_1e0[0x1fc - 0x1e0];
-  u32 flags1fc; // 0x1fc
-  u8 pad_200[0x24d - 0x200];
-  u8 b24d; // 0x24d
-  u8 pad_24e[0x98c - 0x24e];
-  f32 f98c; // 0x98c
-  u8 pad_990[0x9db - 0x990];
-  i8 b9db; // 0x9db
-  u8 pad_9dc[0x1310 - 0x9dc];
-  union {
-    u32 flags1310; // 0x1310
-    struct {
-      u32 : 23;
-      u32 bit23 : 1; // 0x1310:23
-    };
-  };
-};
 GRAPPLE DynamicGrapple[4];
 
 // FUNCTION: LEGOBATMAN 0x005a9860
 __declspec(noinline) static void FUN_005a9860(GRAPPLE_s *e, i32 count,
-                                              nuvec_s *pos, Unk5a9860Tech *t,
+                                              nuvec_s *pos, GameObject_s *t,
                                               void **out, f32 *dist, i32 one) {
   nuvec_s v;
   for (i32 i = 0; i < count; ++i, ++e) {
@@ -669,26 +643,26 @@ __declspec(noinline) static void FUN_005a9860(GRAPPLE_s *e, i32 count,
               continue;
           }
           if (t->flags1fc & 0x80) {
-            if (t->b24d != 0 && !(t->flags1310 & 0x800000))
+            if (t->ground_flags != 0 && !(t->flags1310 & 0x800000))
               continue;
-            if (!(t->f6c <= 0.0f) && !(t->flags1310 & 0x800000))
+            if (!(t->velocity.y <= 0.0f) && !(t->flags1310 & 0x800000))
               continue;
-            if (t->b9db != -1) {
-              if (g_unk0096049c == -1 || t->b9db != g_unk0096049c)
+            if (t->context_id != -1) {
+              if (g_unk0096049c == -1 || t->context_id != g_unk0096049c)
                 continue;
               if (!(t->f98c >= 0.10000000149011612))
                 continue;
             }
           }
         }
-        if (!((!t->bit23 && t->p190.y < e->shadow_probe_position.y) ||
-              (t->bit23 && t->p190.y < e->hook_position.y)))
+        if (!((!t->bit23 && t->upper_position.y < e->shadow_probe_position.y) ||
+              (t->bit23 && t->upper_position.y < e->hook_position.y)))
           continue;
         if (!((e->disabled &&
-               t->p190.y > e->hook_position.y - (e->rope_length + 0.10000000149011612)) ||
-              (!e->disabled && t->f84 > e->ground_position.y)))
+               t->upper_position.y > e->hook_position.y - (e->rope_length + 0.10000000149011612)) ||
+              (!e->disabled && t->v80.y > e->ground_position.y)))
           continue;
-        NuVecSub(&v, &t->p190, &e->hook_position);
+        NuVecSub(&v, &t->upper_position, &e->hook_position);
         NuVecRotateY(&v, &v, -*(i32 *)((u8 *)GameCam + 0x1fc));
         f32 side = NuFabs(v.z);
         if (!(side < 0.5f))
@@ -710,7 +684,7 @@ __declspec(noinline) static void FUN_005a9860(GRAPPLE_s *e, i32 count,
 }
 
 // FUNCTION: LEGOBATMAN 0x005a9ab0
-void *FUN_005a9ab0(WORLDINFO_s *obj, void *pos, Unk5a9860Tech *t,
+void *FUN_005a9ab0(WORLDINFO_s *obj, void *pos, GameObject_s *t,
                    f32 *out_dist, i32 one) {
   void *found;
   f32 d;
@@ -719,8 +693,8 @@ void *FUN_005a9ab0(WORLDINFO_s *obj, void *pos, Unk5a9860Tech *t,
   }
   found = 0;
   if (t) {
-    d = t->f1dc;
-    if (!t->b24d && g_unk00a984b8 == 0) {
+    d = t->radius;
+    if (!t->ground_flags && g_unk00a984b8 == 0) {
       d = d + d;
     }
     d = d + 0.25;
@@ -729,10 +703,10 @@ void *FUN_005a9ab0(WORLDINFO_s *obj, void *pos, Unk5a9860Tech *t,
     d = 1e9f;
   }
   FUN_005a9860((GRAPPLE_s *)obj->ents_51f4, obj->grapple_count, (nuvec_s *)pos,
-               (Unk5a9860Tech *)t, &found, &d, one);
+               (GameObject_s *)t, &found, &d, one);
   if (t) {
     FUN_005a9860((GRAPPLE_s *)&DynamicGrapple[0], 4, (nuvec_s *)pos,
-                 (Unk5a9860Tech *)t, &found, &d, one);
+                 (GameObject_s *)t, &found, &d, one);
   }
   if (out_dist) {
     *out_dist = d;
@@ -1104,23 +1078,9 @@ i32 g_unk009631ec = -1;
 extern i32 editor_active;
 extern "C" f32 EShadY;
 extern "C" i32 EShadowInfo(void);
-struct Unk5aa370Vtx {
-  nuvec_s pos; // 0x0
-  union {
-    struct {
-      f32 nx; // 0xc
-      f32 ny; // 0x10
-      f32 nz; // 0x14
-    };
-    nuvec_s nrm; // 0xc
-  };
-  u32 color; // 0x18
-  f32 u; // 0x1c
-  f32 v; // 0x20
-};
 struct numtl_s;
 struct WORLDINFO_s;
-void DrawRopeCurvedDC(Unk5aa370Vtx *start, Unk5aa370Vtx *verts, i32 count,
+void DrawRopeCurvedDC(GRAPPLEROPEPOINT_s *start, GRAPPLEROPEPOINT_s *verts, i32 count,
                       i32 unused, numtl_s *material, f32 a, f32 b, u8 shade);
 
 // Draws every dynamic grapple (register convention: world in edi, count in
@@ -1143,7 +1103,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
         }
         if (g->active) {
           if (g->disabled && FindGameObjectByOwner((i32)g, 0, 0) == 0) {
-            Unk5aa370Vtx start[2];
+            GRAPPLEROPEPOINT_s start[2];
             start[0].pos = g->hook_position;
             f32 a = 12.5f;
             if (g->b6 == 3) {
@@ -1155,7 +1115,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
             } else {
               b = g->rope_length;
             }
-            DrawRopeCurvedDC(start, (Unk5aa370Vtx *)g->rope_points, 6, 0,
+            DrawRopeCurvedDC(start, (GRAPPLEROPEPOINT_s *)g->rope_points, 6, 0,
                              GrappleMtls[g->b6], a, b, g->b8);
             nuvec_s pos = g->rope_points[5].pos;
             pos.y = GameShadow(0, &pos, 0.0f, -1);
@@ -1318,8 +1278,8 @@ struct __declspec(align(16)) VuVec {
 void FUN_005aa370(void *a, i32 b) {
   char *obj = (char *)a;
   char *tgt = (char *)b;
-  Unk5aa370Vtx vtx[11];
-  Unk5aa370Vtx start;
+  GRAPPLEROPEPOINT_s vtx[11];
+  GRAPPLEROPEPOINT_s start;
   nuvec_s ends[2][2];
   nuvec_s shadow;
   __declspec(align(16)) numtx_s m;
@@ -1380,7 +1340,7 @@ void FUN_005aa370(void *a, i32 b) {
     start.pos = UNK5AA370_GRAPPLE(obj)->hook_position;
     if (UNK5AA370_GRAPPLE(obj)->b6 == 3)
       r = 21.875f;
-    DrawRopeCurvedDC((Unk5aa370Vtx *)&start, (Unk5aa370Vtx *)vtx, k, 0,
+    DrawRopeCurvedDC((GRAPPLEROPEPOINT_s *)&start, (GRAPPLEROPEPOINT_s *)vtx, k, 0,
                      GrappleMtls[UNK5AA370_GRAPPLE(obj)->b6], r,
                      UNK5AA370_GRAPPLE(obj)->rope_length,
                      UNK5AA370_GRAPPLE(obj)->b8);
@@ -1914,34 +1874,21 @@ struct Unk5aba20Inner {
   u8 pad44[0x50 - 0x44];
   f32 f50;
 };
-struct Unk5aba20 {
-  u8 pad0[0x17c];
-  f32 f17c;
-  u8 pad180[0x188 - 0x180];
-  f32 f188;
-  u8 pad18c[0x194 - 0x18c];
-  f32 f194;
-  u8 pad198[0x1a0 - 0x198];
-  f32 f1a0;
-  u8 pad1a4[0x9bc - 0x1a4];
-  Unk5aba20Inner *p9bc;
-  f32 Calc();
-};
 
 // FUNCTION: LEGOBATMAN 0x005aba20
-f32 Unk5aba20::Calc() {
-  f32 t = f188 - f17c + p9bc->f28 + 0.10000000149011612;
+f32 GameObject_s::Calc() {
+  f32 t = collision_max.y - collision_min.y + p9bc_9bc___->f28 + 0.10000000149011612;
   f32 r;
-  if (p9bc->f28 != 2000000.0) {
-    r = p9bc->f40 - t;
+  if (p9bc_9bc___->f28 != 2000000.0) {
+    r = p9bc_9bc___->f40 - t;
     if (r < 0.0f) {
       r = 0.0f;
     }
   } else {
     r = 6.0 - t;
   }
-  if (p9bc->flags1e & 4) {
-    f32 v = p9bc->f50 - (0.10000000149011612 + (f194 - f1a0) * 0.5);
+  if (p9bc_9bc___->flags1e & 4) {
+    f32 v = p9bc_9bc___->f50 - (0.10000000149011612 + (upper_position.y - lower_position.y) * 0.5);
     if (v < r) {
       r = v;
     }
@@ -1962,12 +1909,6 @@ void Unk_InlineUser_Grapple_005abae0(GrappleMoveTarget *obj, u16 angle,
   out[0] = Grapple_QuantizeAngle(obj, angle);
 }
 
-struct GrappleSelView {
-  char pad0[0x9bc];
-  struct GrappleSelA *a;
-  char pad1[0x112c - 0x9c0];
-  struct GrappleSelB *b;
-};
 struct GrappleSelA {
   char pad0[0x1e];
   u8 flags;
@@ -1983,37 +1924,23 @@ struct Unk5abb10Inner {
   u8 pad0[0x28];
   f32 f28;
 };
-struct Unk5abb10 {
-  u8 pad0[0x5a];
-  u16 s5a;
-  u8 pad5c[0x68 - 0x5c];
-  f32 f68;
-  u8 pad6c[0x70 - 0x6c];
-  f32 f70;
-  u8 pad74[0x9bc - 0x74];
-  GrappleMoveTarget *p9bc;
-  u8 pad9c0[0x9ca - 0x9c0];
-  u16 s9ca;
-  u8 pad9cc[0x112c - 0x9cc];
-  Unk5abb10Inner *p112c;
-};
 i32 g_unk0095fc20 = 1;
 
 // FUNCTION: LEGOBATMAN 0x005abb10
-static void Unk_005abb10(Unk5abb10 *obj) {
-  if (obj->p112c->f28 > 0.0f || (obj->f68 == 0.0f && obj->f70 == 0.0f)) {
-    obj->s9ca = obj->s5a;
+static void Unk_005abb10(GameObject_s *obj) {
+  if (obj->p112c_112c_->f28 > 0.0f || (obj->velocity.x == 0.0f && obj->velocity.z == 0.0f)) {
+    obj->start_angle = obj->move_angle;
   } else {
-    obj->s9ca = NuAtan2D(obj->f68, obj->f70);
+    obj->start_angle = NuAtan2D(obj->velocity.x, obj->velocity.z);
   }
   if (g_unk0095fc20 == 1) {
-    obj->s9ca = Grapple_QuantizeAngle(obj->p9bc, obj->s9ca);
+    obj->start_angle = Grapple_QuantizeAngle(obj->target_9bc_, obj->start_angle);
   }
 }
 
 // Keeps Unk_005abb10 alive and static until its callers (0x005ac180 ...) are
 // in this file.
-void Unk_InlineUser_005abb10(Unk5abb10 *a, Unk5abb10 *b) {
+void Unk_InlineUser_005abb10(GameObject_s *a, GameObject_s *b) {
   Unk_005abb10(a);
   Unk_005abb10(b);
 }
@@ -2081,24 +2008,16 @@ static void Unk5abbd0(GameObject_s *o) {
 // 0x5ac420) are matched.
 void Unk_InlineUser_005abbd0(GameObject_s *o) { Unk5abbd0(o); }
 
-struct Unk5abdf0Obj {
-  char pad0[0x50];
-  void *model;
-  char pad54[0x1fc - 0x54];
-  u32 flags;
-  char pad200[0x9d0 - 0x200];
-  u16 anim;
-};
 extern i16 g_unk00961960;
 i16 g_unk00961964 = -1;
 extern u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x005abdf0
-static void Unk5abdf0(Unk5abdf0Obj *o, f32 *out1, f32 *out2) {
+static void Unk5abdf0(GameObject_s *o, f32 *out1, f32 *out2) {
   f32 s;
   if (out1 != 0) {
-    if (g_unk00961960 != -1 && o->anim == (u16)g_unk00961960) {
-      s = AnimSpeedZ((CHARACTERMODEL_s *)o->model, (i16)o->anim);
+    if (g_unk00961960 != -1 && o->h9d0 == (u16)g_unk00961960) {
+      s = AnimSpeedZ((CHARACTERMODEL_s *)o->model_50, (i16)o->h9d0);
       if (s <= 0.0f) {
         s = 1.0f;
       } else if (s < 0.5f) {
@@ -2107,14 +2026,14 @@ static void Unk5abdf0(Unk5abdf0Obj *o, f32 *out1, f32 *out2) {
     } else {
       s = 1.0f;
     }
-    if ((o->flags & 0x80) && Cheats_CheckFlags((u64)2 << 32) != 0) {
+    if ((o->flags1fc & 0x80) && Cheats_CheckFlags((u64)2 << 32) != 0) {
       s = s + s;
     }
     *out1 = s;
   }
   if (out2 != 0) {
-    if (g_unk00961964 != -1 && o->anim == (u16)g_unk00961964) {
-      s = AnimSpeedZ((CHARACTERMODEL_s *)o->model, (i16)o->anim);
+    if (g_unk00961964 != -1 && o->h9d0 == (u16)g_unk00961964) {
+      s = AnimSpeedZ((CHARACTERMODEL_s *)o->model_50, (i16)o->h9d0);
       if (s <= 0.0f) {
         s = 0.75f;
       } else if (s < 0.5f) {
@@ -2123,7 +2042,7 @@ static void Unk5abdf0(Unk5abdf0Obj *o, f32 *out1, f32 *out2) {
     } else {
       s = 0.75f;
     }
-    if ((o->flags & 0x80) && Cheats_CheckFlags((u64)2 << 32) != 0) {
+    if ((o->flags1fc & 0x80) && Cheats_CheckFlags((u64)2 << 32) != 0) {
       s = s + s;
     }
     *out2 = s;
@@ -2132,15 +2051,15 @@ static void Unk5abdf0(Unk5abdf0Obj *o, f32 *out1, f32 *out2) {
 
 // Keeps Unk5abdf0 alive and static until its callers (0x5ac180, 0x5ac380,
 // 0x5ac420, 0x5aca00) are in this file.
-void Unk_InlineUser_005abdf0(Unk5abdf0Obj *o, f32 *a, f32 *b) {
+void Unk_InlineUser_005abdf0(GameObject_s *o, f32 *a, f32 *b) {
   Unk5abdf0(o, a, b);
   Unk5abdf0(o, b, a);
 }
 
 // FUNCTION: LEGOBATMAN 0x005abf20
-static u16 Grapple_SelectAngle(GrappleSelView *obj, u16 angle) {
-  u32 base = obj->b->base;
-  GrappleSelA *a = obj->a;
+static u16 Grapple_SelectAngle(GameObject_s *obj, u16 angle) {
+  u32 base = obj->b_112c->base;
+  GrappleSelA *a = obj->a_9bc;
   if (a->flags & 8) {
     if (RotDiff(angle, a->target) < 0) {
       base += 0xc000;
@@ -2151,7 +2070,7 @@ static u16 Grapple_SelectAngle(GrappleSelView *obj, u16 angle) {
   return (u16)base;
 }
 
-u16 Unk_InlineUser_Grapple_005abf20(GrappleSelView *obj, u16 angle) {
+u16 Unk_InlineUser_Grapple_005abf20(GameObject_s *obj, u16 angle) {
   return Grapple_SelectAngle(obj, angle);
 }
 
@@ -2174,56 +2093,18 @@ extern i32 g_unk009604e0;
 extern i32 g_unk009604e4;
 extern i32 g_unk009604e8;
 
-struct TechnoView_005ac110 {
-  char pad0[0x9bc];
-  struct {
-    char pad[0x20];
-    u16 target;
-  } *p9bc;
-  char pad1[0x9cc - 0x9c0];
-  u16 f9cc;
-  char pad2[0x9e4 - 0x9ce];
-  u32 flags;
-};
 
-struct TechnoView_005abf70 {
-  char pad0[0x5a];
-  u16 f5a;
-  char pad1[0x9bc - 0x5c];
-  struct {
-    char pad[0x1e];
-    union {
-      u8 flags1e;
-      struct {
-        u16 : 2;
-        u16 b16 : 1;
-      };
-    };
-    u16 target;
-    char pad2[0x4c - 0x22];
-    f32 f4c;
-  } *p9bc;
-  char pad2[0x9e4 - 0x9c0];
-  u32 flags;
-  char pad3[0x112c - 0x9e8];
-  struct {
-    char pad[0x28];
-    f32 f28;
-  } *p112c;
-  char pad4[0x15be - 0x1130];
-  u8 f15be;
-};
 i32 g_95fc34 = 1;
 
 // FUNCTION: LEGOBATMAN 0x005abf70
-static void FUN_005abf70(TechnoView_005abf70 *t, u16 target, u16 angle, i32 *o1,
+static void FUN_005abf70(GameObject_s *t, u16 target, u16 angle, i32 *o1,
                          i32 *o2, i32 *o3, i32 *o4) {
   i32 r1 = 0;
   i32 a = 0;
   i32 b = 0;
   i32 r2 = 0;
   i32 d = RotDiff(0, target);
-  u8 f = t->f15be;
+  u8 f = t->f_15be;
   if (f & 1) {
     r1 = 1;
   } else if (f & 2) {
@@ -2235,35 +2116,35 @@ static void FUN_005abf70(TechnoView_005abf70 *t, u16 target, u16 angle, i32 *o1,
     } else if (ad >= 0x6000) {
       r2 = 1;
     } else {
-      if (!(t->p9bc->b16 && t->p9bc->f4c == 0.0f) &&
-          !(!t->p9bc->b16 && g_95fc34 != 0)) {
+      if (!(t->p9bc_9bc_____->b16 && t->p9bc_9bc_____->f4c == 0.0f) &&
+          !(!t->p9bc_9bc_____->b16 && g_95fc34 != 0)) {
         if (d > 0) {
           b = 1;
-          if (t->p112c->f28 > 0.0f) {
-            t->f5a = t->p9bc->target - 0x4000;
-            t->flags &= 0xffdfffff;
-            if (RotDiff(angle, t->f5a) < 0) {
-              t->f5a += 0x8000;
-              t->flags |= 0x200000;
+          if (t->p112c_112c__->f28 > 0.0f) {
+            t->move_angle = t->p9bc_9bc_____->target - 0x4000;
+            t->flags9e4 &= 0xffdfffff;
+            if (RotDiff(angle, t->move_angle) < 0) {
+              t->move_angle += 0x8000;
+              t->flags9e4 |= 0x200000;
             }
-            t->flags |= 0x40;
+            t->flags9e4 |= 0x40;
           }
         } else {
           a = 1;
-          if (t->p112c->f28 > 0.0f) {
-            t->f5a = t->p9bc->target + 0x4000;
-            t->flags |= 0x200000;
-            if (RotDiff(angle, t->f5a) > 0) {
-              t->f5a += 0x8000;
-              t->flags &= 0xffdfffff;
+          if (t->p112c_112c__->f28 > 0.0f) {
+            t->move_angle = t->p9bc_9bc_____->target + 0x4000;
+            t->flags9e4 |= 0x200000;
+            if (RotDiff(angle, t->move_angle) > 0) {
+              t->move_angle += 0x8000;
+              t->flags9e4 &= 0xffdfffff;
             }
-            t->flags |= 0x40;
+            t->flags9e4 |= 0x40;
           }
         }
       }
     }
   }
-  if (t->p9bc->flags1e & 8) {
+  if (t->p9bc_9bc_____->flags1e & 8) {
     r2 = 0;
     r1 = 0;
   }
@@ -2274,18 +2155,18 @@ static void FUN_005abf70(TechnoView_005abf70 *t, u16 target, u16 angle, i32 *o1,
 }
 
 // FUNCTION: LEGOBATMAN 0x005ac110
-static void FUN_005ac110(TechnoView_005ac110 *t, u16 angle, i32 flag) {
+static void FUN_005ac110(GameObject_s *t, u16 angle, i32 flag) {
   if (flag) {
-    t->flags |= 0x800000;
-    t->f9cc = 0xa000;
+    t->flags9e4 |= 0x800000;
+    t->h9cc = 0xa000;
   } else {
-    t->flags &= 0xff7fffff;
-    t->f9cc = 0xe000;
+    t->flags9e4 &= 0xff7fffff;
+    t->h9cc = 0xe000;
   }
-  if (abs(RotDiff(angle, t->p9bc->target)) >= 0x4000) {
-    t->flags |= 0x10000000;
+  if (abs(RotDiff(angle, t->p9bc_9bc____->target)) >= 0x4000) {
+    t->flags9e4 |= 0x10000000;
   } else {
-    t->flags &= 0xefffffff;
+    t->flags9e4 &= 0xefffffff;
   }
 }
 
@@ -2489,7 +2370,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       }
       stick = obj->f_112c______________->input_magnitude;
       if (obj->f_112c______________->input_magnitude > 0.0f) {
-        angle = Grapple_SelectAngle((GrappleSelView *)obj, camera_angle);
+        angle = Grapple_SelectAngle((GameObject_s *)obj, camera_angle);
       } else {
         FindTwoGameObjects((char **)both, (i32)obj->target_9bc_, 0, 0);
         GameObject_s *other = 0;
@@ -2502,14 +2383,14 @@ void Grapple_MoveObject(GameObject_s *obj) {
         if (other != 0) {
           stick = other->f_112c______________->input_magnitude;
           if (stick > 0.0f) {
-            angle = Grapple_SelectAngle((GrappleSelView *)other, camera_angle);
+            angle = Grapple_SelectAngle((GameObject_s *)other, camera_angle);
           }
         }
       }
       if ((stick > 0.0f || obj->f_15be != 0) &&
           obj->context_id == g_unk009604e0 &&
           (g_unk00961974 == -1 || obj->s9d0 != g_unk00961974)) {
-        FUN_005abf70((TechnoView_005abf70 *)obj, angle, camera_angle, &up,
+        FUN_005abf70((GameObject_s *)obj, angle, camera_angle, &up,
                      &down, &left, &right);
         if (up) {
           if ((g_unk0095fc28 == 0 || !obj->target_9bc_->swings) &&
@@ -2552,7 +2433,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
              both[0]->collision_max.y - both[0]->collision_min.y + both[0]->f988 >
                  both[1]->f988)) {
           if (obj->target_9bc_->paired) {
-            limit = ((Unk5aba20 *)obj)->Calc();
+            limit = ((GameObject_s *)obj)->Calc();
             if (obj == both[0]) {
               limit = limit - (0.05000000074505806 +
                                (both[1]->collision_max.y - both[1]->collision_min.y) +
@@ -2575,7 +2456,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
             lower = 1;
           }
         } else if (obj->target_9bc_->paired) {
-          limit = ((Unk5aba20 *)obj)->Calc() - (obj->collision_max.y - obj->collision_min.y);
+          limit = ((GameObject_s *)obj)->Calc() - (obj->collision_max.y - obj->collision_min.y);
           if (obj->f988 < limit - 0.05000000074505806) {
             lower = 1;
           } else if (obj->f988 > limit + 0.05000000074505806) {
@@ -2603,8 +2484,8 @@ void Grapple_MoveObject(GameObject_s *obj) {
                 obj->model->model_data_b[g_unk00961964] != 0) {
               obj->s9d0 = g_unk00961964;
             }
-            Unk5abdf0((Unk5abdf0Obj *)obj, 0, &speed);
-            limit = ((Unk5aba20 *)obj)->Calc();
+            Unk5abdf0((GameObject_s *)obj, 0, &speed);
+            limit = ((GameObject_s *)obj)->Calc();
             if (obj->f988 < limit) {
               if (obj->b1fc & 0x80) {
                 GameAudio_PlaySfx(0x98, &obj->v80, 0, 0);
@@ -2643,14 +2524,14 @@ void Grapple_MoveObject(GameObject_s *obj) {
             if (obj->f98c <= 0.0f) {
               obj->move_angle = obj->target_9bc_->angle + 0x8000;
               obj->s9d0 = g_unk00961960;
-              Unk5abdf0((Unk5abdf0Obj *)obj, &speed, 0);
+              Unk5abdf0((GameObject_s *)obj, &speed, 0);
             }
           } else {
             if (g_unk00961960 != -1 &&
                 obj->model->model_data_b[g_unk00961960] != 0) {
               obj->s9d0 = g_unk00961960;
             }
-            Unk5abdf0((Unk5abdf0Obj *)obj, &speed, 0);
+            Unk5abdf0((GameObject_s *)obj, &speed, 0);
             if (!obj->target_9bc_->swings && g_95fc34 != 0) {
               obj->move_angle = obj->target_9bc_->angle + 0x8000;
             }
@@ -2743,12 +2624,12 @@ void Grapple_MoveObject(GameObject_s *obj) {
       }
       if (stick > 0.0f && obj->b9da == 0 &&
           (g_unk0095fc20 == 0 || (g_unk0095fc20 == 1 && (left || right)))) {
-        Unk_005abb10((Unk5abb10 *)obj);
+        Unk_005abb10((GameObject_s *)obj);
         GameAudio_PlaySfx(0x5f, &obj->v80, 0, 0);
         obj->flags9e4 &= ~0x40;
         obj->b9da = 10;
         obj->h9cc = 0x2000;
-        FUN_005ac110((TechnoView_005ac110 *)obj, camera_angle, left);
+        FUN_005ac110((GameObject_s *)obj, camera_angle, left);
       } else if ((obj->swing_forward &&
                   ((old_phase < 0x8000 && obj->h9cc >= 0x8000) ||
                    obj->h9cc < old_phase)) ||
@@ -2854,7 +2735,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
        g_unk00961978 != -1 && obj->s9d0 == g_unk00961978 &&
        obj->target_9bc_ == 0)) {
     GrappleMoveTarget *found = (GrappleMoveTarget *)FUN_005a9ab0(
-        (WORLDINFO_s *)WORLD, &obj->v80, (Unk5a9860Tech *)obj, 0, 0);
+        (WORLDINFO_s *)WORLD, &obj->v80, (GameObject_s *)obj, 0, 0);
     if (found != 0) {
       if (!(obj->b1fc & 0x80) && obj->ai_target != 0 &&
           obj->ai_target != found) {
@@ -2898,11 +2779,11 @@ void Grapple_MoveObject(GameObject_s *obj) {
           }
         }
         GameCam_Blend(0, 0.5f, 0.0f, 1);
-        Unk_005abb10((Unk5abb10 *)obj);
+        Unk_005abb10((GameObject_s *)obj);
         camera_angle =
             NuAtan2D(obj->target_9bc_->position.x - GRAPPLE_CAMERA->position.x,
                      obj->target_9bc_->position.z - GRAPPLE_CAMERA->position.z);
-        limit = ((Unk5aba20 *)obj)->Calc();
+        limit = ((GameObject_s *)obj)->Calc();
         obj->f988 += FRAMETIME * 0.75;
         if (obj->f988 > limit) {
           obj->f988 = limit;
@@ -2913,8 +2794,8 @@ void Grapple_MoveObject(GameObject_s *obj) {
         if (obj->f_112c______________->input_magnitude > 0.0f && (obj->b1fc & 0x80)) {
           right = 0;
           left = 0;
-          angle = Grapple_SelectAngle((GrappleSelView *)obj, camera_angle);
-          FUN_005abf70((TechnoView_005abf70 *)obj, angle, camera_angle, &up,
+          angle = Grapple_SelectAngle((GameObject_s *)obj, camera_angle);
+          FUN_005abf70((GameObject_s *)obj, angle, camera_angle, &up,
                        &down, &left, &right);
           if (!left && !right) {
             obj->b9da = 0;
@@ -2927,7 +2808,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
             if (obj->b9da > 0x3c) {
               obj->b9da = 0x3c;
             }
-            FUN_005ac110((TechnoView_005ac110 *)obj, camera_angle, left);
+            FUN_005ac110((GameObject_s *)obj, camera_angle, left);
           }
         }
         GameAudio_PlaySfx(0x5c, &obj->upper_position, 0, 0);

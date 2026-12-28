@@ -487,35 +487,25 @@ static void *GameFogSet;
 static f32 GameFogTime;
 
 
-struct Unk005a4620Obj {
-  char pad0[0x104];
-  char *pos;
-  char *end;
-  char pad10c[0x140 - 0x10c];
-  void *f140;
-  char pad144[0x53b8 - 0x144];
-  i32 count;
-  char *specials;
-};
 // GLOBAL: LEGOBATMAN 0x00a97da4
 static i32 g_unk00a97da4 = 0;
 // GLOBAL: LEGOBATMAN 0x00a97da8
 static i32 g_unk00a97da8 = 0;
 
 // FUNCTION: LEGOBATMAN 0x005a4620
-void Unk_LoadSpecials(Unk005a4620Obj *obj, i32 arg) {
+void Unk_LoadSpecials(WORLDINFO_s *obj, i32 arg) {
   i32 buf[0xc0];
-  if (obj->specials == 0) {
-    i32 n = NuSpecialFindSubstr((nugscn_s *)obj->f140, (nuhspecial_s *)buf,
+  if (obj->specials_53bc == 0) {
+    i32 n = NuSpecialFindSubstr((nugscn_s *)obj->scn140_140, (nuhspecial_s *)buf,
                                 (char *)arg, 0x40, 0);
     g_unk00a97da8 = n;
     i32 size = n * 12;
     g_unk00a97da4 = size;
-    if ((u32)(n + obj->pos) < (u32)obj->end) {
-      obj->specials = obj->pos;
-      obj->pos += size;
-      NuMemCpy(obj->specials, buf, size);
-      obj->count = g_unk00a97da8;
+    if ((u32)(n + obj->buf104.char_ptr) < (u32)obj->bufEnd108.char_ptr) {
+      obj->specials_53bc = obj->buf104.char_ptr;
+      obj->buf104.char_ptr += size;
+      NuMemCpy(obj->specials_53bc, buf, size);
+      obj->count_53b8 = g_unk00a97da8;
     }
   }
 }

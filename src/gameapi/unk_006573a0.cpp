@@ -51,18 +51,6 @@ struct GIZMO_s;
 struct WORLDINFO_s;
 
 
-struct PulseWorld {
-  char pad0[0x104];
-  u32 giz_buffer_addr; // 0x104
-  char pad108[0x138 - 0x108];
-  APIDEBRISSYS_s *game_debris_sys; // 0x138
-  char pad13c[0x140 - 0x13c];
-  nugscn_s *current_gscn; // 0x140
-  char pad144[0x2b0c - 0x144];
-  GIZMOSYS_s *gizmo_sys; // 0x2b0c
-  char pad2b10[0x51c4 - 0x2b10];
-  level_sfx_pulse_prefix_s *pulses_sys; // 0x51c4
-};
 
 struct APIDEBRISSYS_s;
 struct NuPadUnk006dd5b0;
@@ -70,13 +58,13 @@ struct NuPadUnk006dd5b0;
 // from saga-pc legoapi/pulses.cpp
 // FUNCTION: LEGOBATMAN 0x006573e0
 void Pulses_Configure(WORLDINFO_s *info, char *config) {
-  PulseWorld *world = (PulseWorld *)info;
+  WORLDINFO_s *world = (WORLDINFO_s *)info;
   NUFPAR *parser;
   level_sfx_pulse_prefix_s pulse_sys;
   PULSE *pulse;
   i32 done;
-  world->pulses_sys = NULL;
-  if (world->current_gscn == NULL) {
+  world->pulses_sys_51c4 = NULL;
+  if (world->scn140 == NULL) {
     return;
   }
 
@@ -85,10 +73,10 @@ void Pulses_Configure(WORLDINFO_s *info, char *config) {
     return;
   }
 
-  world->giz_buffer_addr = (world->giz_buffer_addr + 3U) & ~3U;
+  world->buf104.addr = (world->buf104.addr + 3U) & ~3U;
   memset(&pulse_sys, 0, sizeof(pulse_sys));
 
-  pulse_sys.pulses = (PULSE *)world->giz_buffer_addr;
+  pulse_sys.pulses = (PULSE *)world->buf104.addr;
   pulse_sys.sfx_turn_on = -1;
   pulse_sys.sfx_turn_off = -1;
   pulse_sys.sfx_on_loop = -1;
@@ -139,10 +127,10 @@ void Pulses_Configure(WORLDINFO_s *info, char *config) {
         } else if (NuStrICmp(parser->word_buf, "debris_hitplayer") == 0 &&
                    NuFParGetWord(parser) != 0) {
           pulse_sys.debris_hit_player = (i16)FindGameDebris(
-              (APIDEBRISSYS_s *)world->game_debris_sys, parser->word_buf);
+              (APIDEBRISSYS_s *)world->game_debris_sys_138, parser->word_buf);
         } else if (NuStrICmp(parser->word_buf, "pulse") == 0 &&
                    NuFParGetWord(parser) != 0 &&
-                   NuSpecialFind(world->current_gscn, &pulse->special,
+                   NuSpecialFind(world->scn140, &pulse->special,
                                  parser->word_buf, 1) != 0) {
           while (NuFParGetWord(parser) != 0) {
             if (NuStrICmp(parser->word_buf, "gizmo") == 0) {
@@ -185,11 +173,11 @@ void Pulses_Configure(WORLDINFO_s *info, char *config) {
     return;
   }
 
-  world->giz_buffer_addr = (u32)pulse;
-  world->pulses_sys = (level_sfx_pulse_prefix_s *)world->giz_buffer_addr;
-  *world->pulses_sys = pulse_sys;
-  world->giz_buffer_addr =
-      (world->giz_buffer_addr + sizeof(level_sfx_pulse_prefix_s) + 3U) & ~3U;
+  world->buf104.addr = (u32)pulse;
+  world->pulses_sys_51c4 = (level_sfx_pulse_prefix_s *)world->buf104.addr;
+  *world->pulses_sys_51c4 = pulse_sys;
+  world->buf104.addr =
+      (world->buf104.addr + sizeof(level_sfx_pulse_prefix_s) + 3U) & ~3U;
 }
 
 // FUNCTION: LEGOBATMAN 0x00657910
@@ -237,14 +225,14 @@ static f32 PulsesFabs(f32 f) {
 // from saga-pc legoapi/pulses.cpp
 // FUNCTION: LEGOBATMAN 0x00657990
 void Pulses_Update(level_sfx_pulse_prefix_s *system) {
-  PulseWorld *world;
+  WORLDINFO_s *world;
   nuvec_s hit_direction;
   i32 i;
   i32 handle;
   if (system == NULL) {
     return;
   }
-  world = (PulseWorld *)WorldInfo_CurrentlyActive();
+  world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (system->pulse_count == 0) {
     return;
   }
@@ -258,7 +246,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
     f32 collide_radius;
     i32 player_index;
     if (system->pulses[i].gizmo != NULL) {
-      i32 visible = GizmoGetVisibility(world->gizmo_sys,
+      i32 visible = GizmoGetVisibility(world->gizmoSys2b0c,
                                        (GIZMO_s *)system->pulses[i].gizmo);
       if (visible == 0) {
         system->pulses[i].disabled = 1;
@@ -345,7 +333,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
       handle = -1;
       AddFiniteShotDebrisEffect(
           &handle,
-          world->game_debris_sys->entries_8[system->debris_hit_player].effect,
+          world->game_debris_sys_138->entries_8[system->debris_hit_player].effect,
           &player->v80, 1);
     }
   }

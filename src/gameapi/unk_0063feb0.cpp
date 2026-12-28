@@ -549,13 +549,6 @@ i32 g_unk00ad0bfc;
 // GLOBAL: LEGOBATMAN 0x00ad0c00
 void (*g_unk00ad0c00)(i16 *ids);
 
-struct Unk00640b80Collection {
-  COLLECTID *list;
-  u16 columns; // 0x04
-  u16 count;   // 0x06
-  u8 pad8[0x14 - 0x8];
-  u16 layout_count; // 0x14
-};
 
 struct APICHARACTERMODELLIST_s;
 struct IconDrawName;
@@ -563,7 +556,7 @@ float NuFmod(float a, float b);
 
 // from saga-pc legoapi/collection.cpp Collection_Draw
 // FUNCTION: LEGOBATMAN 0x00640b80
-void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
+void Collection_Draw(COLLECTION_s *collection, f32 x, f32 y, f32 scale,
                      APICHARACTERMODELLIST_s *models, f32 alpha,
                      i32 hide_selected) {
   f32 dx = g_unk00965954 * scale;
@@ -574,8 +567,8 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   if (collection->list == 0 || g_unk00a97d6c.FadeSysFade > 0.0f) {
     return;
   }
-  const i32 count = collection->count;
-  const i32 columns = collection->columns;
+  const i32 count = collection->count_y;
+  const i32 columns = collection->count_x;
   if (columns <= 0 || count <= 0) {
     return;
   }

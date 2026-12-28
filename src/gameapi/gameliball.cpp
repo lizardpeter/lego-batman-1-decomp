@@ -4406,6 +4406,7 @@ extern i32 debrisseed;
 #include "../nu2api/numusic/debris_types.h"
 #include "thing.h"
 #include "debcollentry.h"
+#include "gameobject_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x005798d0
 // from saga-pc gameapi/gameliball.cpp
@@ -6542,11 +6543,6 @@ struct Unk675ab0B {
   char pad0[0x24];
   char *p24;
 };
-struct Unk675ab0Obj {
-  char pad0[0x50];
-  int *p50;
-  Unk675ab0B *p54;
-};
 
 i32 RotDiff(u16 current, u16 target);
 extern f32 FRAMETIME;
@@ -6568,7 +6564,7 @@ static void Unk_006756d0(char *obj, NUVEC *in, NUVEC *out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00675ab0
-int FUN_00675ab0(Unk675ab0Obj *obj, void **out, int *flags, f32 *vals,
+int FUN_00675ab0(GameObject_s *obj, void **out, int *flags, f32 *vals,
                  int count) {
   int n = 0;
   int j = 0;
@@ -6576,16 +6572,16 @@ int FUN_00675ab0(Unk675ab0Obj *obj, void **out, int *flags, f32 *vals,
   do {
     if (n >= count)
       break;
-    char *d = obj->p54->p24;
+    char *d = obj->p54_54___________->p24;
     int idx = d[j + 0x30];
     if (idx == -1)
       break;
-    if (obj->p50[idx + 5] != 0) {
+    if (obj->slots_50[idx + 5] != 0) {
       out[n] = (char *)obj + idx * 64 + 0xbc8;
       if (flags)
-        flags[n] = (unsigned char)obj->p54->p24[j + 0x34];
+        flags[n] = (unsigned char)obj->p54_54___________->p24[j + 0x34];
       if (vals)
-        vals[n] = *(f32 *)(obj->p54->p24 + off);
+        vals[n] = *(f32 *)(obj->p54_54___________->p24 + off);
       n++;
     }
     j++;
@@ -6693,7 +6689,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
   }
   if (*(i32 *)(obj + 0x1164) != 0 && *(void **)(obj + 0x1160) != 0)
     list2[count2++] = *(void **)(obj + 0x1160);
-  n += FUN_00675ab0((Unk675ab0Obj *)obj, ptrs + n, flags + n, vals + n, 8 - n);
+  n += FUN_00675ab0((GameObject_s *)obj, ptrs + n, flags + n, vals + n, 8 - n);
   for (i32 i = 0; i < n; i++) {
     char *p = (char *)ptrs[i];
     if ((f32)kind[i] <= 0.0f)

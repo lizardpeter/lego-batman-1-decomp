@@ -376,9 +376,9 @@ void Credits_Init(void) {
   }
 }
 
-struct TextFontView;
 struct WORLDINFO_s;
-i32 Text_SelectFont(TextFontView *t);
+struct WORLDINFO_s;
+i32 Text_SelectFont(WORLDINFO_s *t);
 void TextResetState_0059ef00(WORLDINFO_s *view);
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             f32 y_scale, f32 z_scale, u32 alignment, u8 red,
@@ -402,7 +402,7 @@ static void FUN_00651cd0(CreditsEntry *credit, f32 time) {
         i32 alpha = (i32)(credit->b13 * CreditsAlpha);
         i32 red, green, blue;
         if (credit->flags & 1) {
-          Text_SelectFont((TextFontView *)WORLD);
+          Text_SelectFont((WORLDINFO_s *)WORLD);
           red = green = blue = 255;
         } else {
           red = credit->b10;
@@ -430,7 +430,7 @@ static void FUN_00651cd0(CreditsEntry *credit, f32 time) {
       x = (f32)(x - (1.0 - CreditsAlpha) * (f64)0.1f);
     }
     i32 alpha = (i32)(CreditsAlpha * 128.0);
-    Text_SelectFont((TextFontView *)WORLD);
+    Text_SelectFont((WORLDINFO_s *)WORLD);
     alpha = (i32)(alpha * 0.25);
     SmartTextEx(percentage, x, 0.0f, 1.0f, 1.75f, 1.75f, 1.75f, 0, 255, 191, 0,
                 1.7f, 1, NULL, 0, alpha);
@@ -448,11 +448,6 @@ void Unk_InlineUser_00651cd0(CreditsEntry *credit, f32 time) {
 struct MENU_s {
   u8 pad0[0x44];
   u32 buttons_pressed; // 0x44
-};
-struct FadeSystem {
-  i32 SetFade(FADETYPE const &type, u32 frames);
-  i32 f0;
-  f32 fade; // 0x04
 };
 struct LEVELDATA_s;
 struct OPTIONSSAVE_s;
@@ -522,7 +517,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
           NewLData = BatcaveLevelE;
         }
         fade_type.type = 3;
-        (*(FadeSystem *)&g_unk00a97d6c).SetFade(fade_type, 0);
+        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(fade_type, 0);
       }
       progress = 1.0f - CreditsTime;
       if (progress < 0.0f) {
@@ -532,7 +527,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
     }
     CreditsAlpha = NuSinApprox((i32)(progress * 16384.0));
   } else {
-    if ((*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f) {
+    if ((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade == 0.0f) {
       CreditsTime += FRAMETIME;
     }
     if (CreditsFinishedTime > 0.0f) {

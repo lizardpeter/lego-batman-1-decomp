@@ -152,8 +152,11 @@ typedef struct SOCK_s {
 } SOCK;
 
 typedef struct SOCKSYS_s {
-  SOCK *socks; // 0x00
-  i32 count;   // 0x04
+  union {
+    SOCK *socks; // 0x0
+    void *data; // 0x0
+  };
+  i32 count; // 0x4
 } SOCKSYS;
 
 typedef struct nugscn_s NUGSCN;
@@ -579,14 +582,10 @@ void SockSysFindInScene(SOCKSYS *sock_sys, NUGSCN *gscn) {
   }
 }
 
-struct SockSysBlock {
-  void *data;
-  i32 f4;
-};
 
 // FUNCTION: LEGOBATMAN 0x0067eb60
-SockSysBlock *SockSysInit(u8 **cursor, u8 *end, void *scene) {
-  SockSysBlock *blk = (SockSysBlock *)(((u32)*cursor + 3) & ~3);
+SOCKSYS_s *SockSysInit(u8 **cursor, u8 *end, void *scene) {
+  SOCKSYS_s *blk = (SOCKSYS_s *)(((u32)*cursor + 3) & ~3);
   *cursor = (u8 *)blk;
   if ((u8 *)blk + 0x3088 >= end) {
     return NULL;
@@ -594,7 +593,7 @@ SockSysBlock *SockSysInit(u8 **cursor, u8 *end, void *scene) {
   *cursor = (u8 *)blk + 8;
   blk->data = *cursor;
   *cursor += 0x3080;
-  blk->f4 = 0;
+  blk->count = 0;
   memset(blk->data, 0, 0x3080);
   SockSysFindInScene((SOCKSYS *)blk, (NUGSCN *)scene);
   return blk;

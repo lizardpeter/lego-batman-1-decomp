@@ -684,23 +684,14 @@ void Unk00692c00Obj::Unk00692c00() {
 struct ShaderSlotEntry;
 void FUN_00694660(ShaderSlotEntry *o);
 
-struct Unk00692f20Slot {
-  int marker; // 0x0, < 0 = unused
-  int count;  // 0x4
-  u32 key;    // 0x8
-  char padc[0x5a4 - 0xc];
-  void *vertex_shader; // 0x5a4
-  void *pixel_shader;  // 0x5a8
-  int pad5ac;
-};
 
 struct ShaderSlotsRetr {
   union {
     ShaderSlotEntry entries[1000]; // 0x4
-    Unk00692f20Slot slots[1000];   // 0x4
+    ShaderSlotEntry slots[1000];   // 0x4
   };
   int cur;                // 0x163784
-  Unk00692f20Slot *bound; // 0x163788
+  ShaderSlotEntry *bound; // 0x163788
   virtual void v0();
   virtual bool v1(ShaderMtlDescFilter *filter, char c, ShaderSlotEntry *slot,
                   u32 key);
@@ -709,10 +700,10 @@ struct ShaderSlotsRetr {
   ShaderSlotEntry *Retrieve(nushadermtldesc_s const *desc, numtl_s const *mtl,
                             i32 a, i32 b, char c);
   void DestroyShaders();
-  void BindShader(Unk00692f20Slot *slot);
-  Unk00692f20Slot *FindShader(const u32 *key);
+  void BindShader(ShaderSlotEntry *slot);
+  ShaderSlotEntry *FindShader(const u32 *key);
   void DestroyShader(u32 index);
-  Unk00692f20Slot *GetShader(u32 index);
+  ShaderSlotEntry *GetShader(u32 index);
 };
 
 // from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
@@ -825,9 +816,9 @@ void __stdcall ReleaseShader(Unk00693010Shader *shader) { --shader->ref_count; }
 
 // FUNCTION: LEGOBATMAN 0x00692de0
 void ShaderSlotsRetr::DestroyShaders() {
-  Unk00692f20Slot *slot = slots;
+  ShaderSlotEntry *slot = slots;
   for (i32 i = 0; i < 1000; ++i, ++slot) {
-    if (slot->marker >= 0) {
+    if (slot->unk0 >= 0) {
       FUN_00694660((ShaderSlotEntry *)slot);
     }
   }
@@ -836,8 +827,8 @@ void ShaderSlotsRetr::DestroyShaders() {
 // FUNCTION: LEGOBATMAN 0x00692e10
 void ShaderSlotsRetr::DestroyShader(u32 index) {
   if (index <= 999) {
-    Unk00692f20Slot *slot = &slots[index];
-    if (slot->marker >= 0) {
+    ShaderSlotEntry *slot = &slots[index];
+    if (slot->unk0 >= 0) {
       FUN_00694660((ShaderSlotEntry *)slot);
     }
   }
@@ -862,7 +853,7 @@ struct Unk_00692e50_s {
 i32 Unk_00692e50_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00692e60
-Unk00692f20Slot *ShaderSlotsRetr::GetShader(u32 index) {
+ShaderSlotEntry *ShaderSlotsRetr::GetShader(u32 index) {
   if (index <= 1000) {
     return &slots[index];
   }
@@ -870,7 +861,7 @@ Unk00692f20Slot *ShaderSlotsRetr::GetShader(u32 index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692e80
-void ShaderSlotsRetr::BindShader(Unk00692f20Slot *slot) {
+void ShaderSlotsRetr::BindShader(ShaderSlotEntry *slot) {
   if (bound == slot) {
     return;
   }
@@ -891,7 +882,7 @@ void Unk_00692ec0(f32 value) { g_unk00969f00 = value; }
 f32 Unk_00692ed0(void) { return g_unk00969f00; }
 
 // FUNCTION: LEGOBATMAN 0x00692ee0
-Unk00692f20Slot *ShaderSlotsRetr::FindShader(const u32 *key) {
+ShaderSlotEntry *ShaderSlotsRetr::FindShader(const u32 *key) {
   for (i32 i = 0; i < 1000; ++i) {
     if (*key == slots[i].key) {
       return &slots[i];
@@ -904,7 +895,7 @@ Unk00692f20Slot *ShaderSlotsRetr::FindShader(const u32 *key) {
 inline ShaderSlotEntry *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
-    if (slots[i].count <= 0) {
+    if (slots[i].refcount <= 0) {
       cur = i;
       FUN_00694660((ShaderSlotEntry *)&slots[i]);
       *out_index = i;
@@ -912,7 +903,7 @@ inline ShaderSlotEntry *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
     }
   }
   for (i = 0; i < cur; ++i) {
-    if (slots[i].count <= 0) {
+    if (slots[i].refcount <= 0) {
       cur = i;
       FUN_00694660((ShaderSlotEntry *)&slots[i]);
       *out_index = i;

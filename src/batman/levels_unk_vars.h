@@ -8,8 +8,8 @@
 #include "../nu2api/numath/nuvec.h"
 #include "../gameapi/splinepos.h"
 
-struct View50b7f0Cam;
-struct Unk0050b6a0Obj;
+struct GIZAIMESSAGE_s;
+struct NuDynamicLight;
 // The state of EvilArctic_C (levels_unk.cpp). Made-up names.
 typedef struct EVILARCTICC_s {    // size 0x78
   void *path;                     // 0x00
@@ -20,13 +20,13 @@ typedef struct EVILARCTICC_s {    // size 0x78
   nuhspecial_s helibeam;          // 0x38
   f32 f_44;                       // 0x44
   f32 f_48;                       // 0x48
-  View50b7f0Cam *spawn_goons;     // 0x4c
+  GIZAIMESSAGE_s *spawn_goons;     // 0x4c
   f32 speed;                      // 0x50
   nuhspecial_s dabomb;            // 0x54
   void **icebreak1;               // 0x60
-  Unk0050b6a0Obj *light;          // 0x64
-  Unk0050b6a0Obj *spinner3_light; // 0x68
-  Unk0050b6a0Obj *spinner2_light; // 0x6c
+  NuDynamicLight *light;          // 0x64
+  NuDynamicLight *spinner3_light; // 0x68
+  NuDynamicLight *spinner2_light; // 0x6c
   char *spinner3;                 // 0x70
   char *spinner2;                 // 0x74
 } EVILARCTICC_s;
@@ -74,10 +74,23 @@ typedef struct Unk_009ca23c_s { // size 0x24
 extern Unk_009ca23c_s g_unk009ca23c;
 
 struct Unk510930Obj;
+struct AILOCATOR_s;
+struct GameObject_s;
+struct GIZAIMESSAGE_s;
 typedef struct Unk_009ced8c_s { // size 0x28
-  u8 pad_0[0x8];
-  Unk510930Obj *f_8; // 0x8
-  u8 pad_c[0x1c];
+  AILOCATOR_s *p0; // 0x0
+  u32 f_4; // 0x4
+  union {
+    Unk510930Obj *f_8; // 0x8
+    GIZMOBLOWUP_s *p8; // 0x8
+  };
+  GIZMOBLOWUP_s *pc; // 0xc
+  GIZAIMESSAGE_s *p10; // 0x10
+  GIZAIMESSAGE_s *p14; // 0x14
+  GIZAIMESSAGE_s *p18; // 0x18
+  GameObject_s *p1c; // 0x1c
+  void *p20; // 0x20
+  GIZMO_s *p24; // 0x24
 } Unk_009ced8c_s;
 // GLOBAL: LEGOBATMAN 0x009ced8c
 extern Unk_009ced8c_s g_unk009ced8c;
@@ -109,13 +122,13 @@ typedef struct Unk_009ce9a0_s { // size 0x40
 extern Unk_009ce9a0_s g_unk009ce9a0;
 
 struct GIZAIMESSAGE_s;
-struct Unk504850Msg;
+struct GIZAIMESSAGE_s;
 typedef struct Unk_009ca264_s { // size 0x20
   union {
     i32 f_0[8]; // 0x0
     struct {
       GIZAIMESSAGE_s *f_0_2; // 0x0
-      Unk504850Msg *f_4;  // 0x4
+      GIZAIMESSAGE_s *f_4;  // 0x4
       GIZAIMESSAGE_s *f_8;   // 0x8
       GIZAIMESSAGE_s *f_c;   // 0xc
       GIZAIMESSAGE_s *f_10;  // 0x10

@@ -165,18 +165,6 @@ CABLE_s *CreateCable2(GameObject_s *source, GameObject_s *target, i32 sfx,
   return 0;
 }
 
-struct CableObjView {
-  u8 pad0[0x50];
-  u8 *p50;
-  u8 *p54;
-  u8 pad1[0x80 - 0x58];
-  nuvec_s pos;
-  u8 pad2[0xbc8 - 0x8c];
-  struct {
-    nuvec_s v;
-    u8 pad[0x40 - 0xc];
-  } slots[1];
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00416380
@@ -195,7 +183,7 @@ void FUN_00416380(CABLE_s *c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004163e0
-static void GetCableObjPos(CableObjView *o, nuvec_s *out) {
+static void GetCableObjPos(TubeObj *o, nuvec_s *out) {
   if (o) {
     if (o->p54) {
       i32 idx = *(char *)(*(u8 **)(o->p54 + 0x24) + 0x223);
@@ -358,7 +346,7 @@ void UpdateCables(void) {
       cable->total_length -= g_unk00936014 * FRAMETIME;
       for (i = 0; i < cable->point_count - 1; i++) {
         if (i == 0 && cable->source_0) {
-          GetCableObjPos((CableObjView *)cable->source_0, &cable->points[0]);
+          GetCableObjPos((TubeObj *)cable->source_0, &cable->points[0]);
         }
         if (cable->total_length < cable->segment_lengths[i] + along) {
           f32 remaining = cable->total_length - along;
@@ -395,7 +383,7 @@ void UpdateCables(void) {
       } else {
         cable->can_detach = 1;
         count = 1;
-        GetCableObjPos((CableObjView *)cable->source_0, &path[0]);
+        GetCableObjPos((TubeObj *)cable->source_0, &path[0]);
         if ((!target || !(target->flags1fc & 0x1000) || target->dead) &&
             !cable->target2_c) {
           release = 1;
@@ -413,7 +401,7 @@ void UpdateCables(void) {
               }
             }
           } else if (cable->target_4) {
-            GetCableObjPos((CableObjView *)cable->target_4, &path[1]);
+            GetCableObjPos((TubeObj *)cable->target_4, &path[1]);
             count = 2;
           } else if (cable->target2_c) {
             path[1] = cable->target2_c->obstacle_pos;

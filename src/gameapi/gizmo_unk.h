@@ -18,6 +18,9 @@ struct GRVObstacle;
 struct Obstacle00409a20;
 struct Spinner00409a20;
 struct Techno00409a20;
+struct HubSpecialView;
+struct HubAreaBox;
+struct HubAreaAnchor;
 typedef struct GIZMO_s {
   union {
     void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
@@ -27,6 +30,9 @@ typedef struct GIZMO_s {
     Obstacle00409a20 *obstacle_0; // 0x0
     Spinner00409a20 *spinner; // 0x0
     Techno00409a20 *techno; // 0x0
+    HubSpecialView *view; // 0x0
+    HubAreaBox *box; // 0x0
+    HubAreaAnchor *anchor; // 0x0
   };
   i16 user_index; // 0x4
   u8 type_id; // 0x6

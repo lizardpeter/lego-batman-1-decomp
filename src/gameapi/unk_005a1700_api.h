@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct GAMECAMERA_s;
-struct CamResetView;
+struct GAMECAMERA_s;
 struct PlayCam;
 
 void CamResetFloats_005a1720(GAMECAMERA_s *cam);

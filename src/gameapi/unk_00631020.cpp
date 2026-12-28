@@ -362,7 +362,7 @@ i32 FUN_00631670(GameObject_s *a, GameObject_s *b) {
       if (b->mid_54_->inner_24__->flags14c & 0x10) {
         NewBuzzFrames(*a->f_112c__, 1, 0);
         if (b->b254 != 0) {
-          FUN_0043eab0((Unk43eab0Obj *)b, 1, 0.0f);
+          FUN_0043eab0((GameObject_s *)b, 1, 0.0f);
         }
         KillPlayer((GameObject_s *)b, 2, 1, 0);
       } else {

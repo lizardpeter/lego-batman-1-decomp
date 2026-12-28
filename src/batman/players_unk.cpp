@@ -90,6 +90,7 @@
 #include "unk_005b9e30_api.h"
 #include "unk_005be5b0_api.h"
 #include "leveldata_unk.h"
+#include "apicharsys_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00960578
 i32 g_unk00960578 = -1;
@@ -126,18 +127,6 @@ void FUN_0043d5b0(Unk43d5b0 *p) {
   }
 }
 
-struct Unk43d630Obj {
-  char pad0[0x1fc];
-  u8 pad1fc : 7;
-  u8 player_controlled : 1; // 0x1fc bit 7
-  char pad1fd[0x11d8 - 0x1fd];
-  f32 weapon_scale; // 0x11d8
-  char pad11dc[0x130c - 0x11dc];
-  u32 pad130c : 19;
-  u32 weapon_animation : 1; // 0x130c bit 19
-  char pad1310[0x13e4 - 0x1310];
-  f32 timer; // 0x13e4
-};
 struct GameObject_s;
 GameObject_s *Player_FindByID(i32 id);
 // GLOBAL: LEGOBATMAN 0x0093af94
@@ -146,15 +135,15 @@ extern f32 DEFENDTIME;
 // from saga-pc legogame/game_obj.cpp
 // FUNCTION: LEGOBATMAN 0x0043d630
 void FindPlayerAndSetWeapon(i32 id, i32 weapon) {
-  Unk43d630Obj *object = (Unk43d630Obj *)Player_FindByID(id);
+  GameObject_s *object = (GameObject_s *)Player_FindByID(id);
   if (object == NULL) {
     return;
   }
-  object->weapon_animation = weapon;
+  object->weapon_out = weapon;
   if (weapon != 0) {
     object->weapon_scale = 1.0f;
     if (!object->player_controlled) {
-      object->timer = DEFENDTIME;
+      object->timer_13e4 = DEFENDTIME;
     }
   } else {
     object->weapon_scale = 0.0f;
@@ -177,10 +166,6 @@ struct Unk43d6a0Data {
   char pad0[0x24];
   Unk43d6a0GameChar *gc;
   char pad28[0x48 - 0x28];
-};
-struct Unk43d6a0CharSys {
-  char pad0[0x20];
-  Unk43d6a0Data *char_data;
 };
 struct Unk43d6a0Obj {
   char pad0[0x50];
@@ -225,8 +210,8 @@ void FUN_0043d6a0(Unk43d6a0Obj *object) {
   if (((u32)GameTimer.update_count) > 0) {
     data = object->data->gc;
     if ((data->flags144 & 0x8000) == 0) {
-      if (object->dead != 0 && (mask = ((Unk43d6a0CharSys *)apicharsys)
-                                           ->char_data[*object->model]
+      if (object->dead != 0 && (mask = ((APICHARSYS_s *)apicharsys)
+                                           ->char_data_20__[*object->model]
                                            .gc->layer_mask_dead) != 0) {
         object->lod = 4;
         object->layers = mask;
@@ -298,15 +283,7 @@ struct Unk43eb20Hold {
   char pad0[0x24];
   Unk43eb20Stat *stat;
 };
-struct Unk43eb20Tgt2 {
-  char pad0[0x54];
-  Unk43eb20Hold *hold;
-};
 
-struct Unk43eab0Obj {
-  char pad0[0x1160];
-  void *f1160;
-};
 
 struct Unk43d9d0Fx {
   char pad0[0x960];
@@ -315,10 +292,6 @@ struct Unk43d9d0Fx {
 struct Unk43d9d0P8 {
   char pad0[8];
   Unk43d9d0Fx *p8;
-};
-struct Unk43d9d0World {
-  char pad0[0x138];
-  Unk43d9d0P8 *p138;
 };
 struct Unk43d9d0Obj {
   f32 mtx[12];
@@ -341,7 +314,7 @@ static void FUN_0043d9d0(Unk43d9d0Obj *o, f32 f) {
   o->px = t[0];
   o->py = t[1];
   o->pz = t[2];
-  AddVariableShotDebrisEffectTimed1(((Unk43d9d0World *)WORLD)->p138->p8->f960,
+  AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->p138_138_____->p8->f960,
                                     (nuvec_s *)t, 10, FRAMETIME, 0, 0, 0);
 }
 
@@ -360,7 +333,7 @@ void FUN_0043da90(Unk43d9d0Obj *o, f32 f) {
   v[0] = o->dx * g_unk0093af4c;
   v[1] = o->dy * g_unk0093af4c;
   v[2] = o->dz * g_unk0093af4c;
-  AddVariableShotDebrisEffectTimed3(((Unk43d9d0World *)WORLD)->p138->p8->f960,
+  AddVariableShotDebrisEffectTimed3(((WORLDINFO_s *)WORLD)->p138_138_____->p8->f960,
                                     (nuvec_s *)&o->px, (nuvec_s *)v, 10,
                                     FRAMETIME, 0, 0);
 }
@@ -377,39 +350,11 @@ static void FUN_0043db90(Unk43d9d0Obj *o, f32 f) {
 #include "../nu2api/numath/numtx.h"
 #include "gamecharacterdata_s.h"
 #include "../nu2api/gamelib/sockposition_s.h"
-struct KnPartParams {
-  numtx_s *matrix;        // 0x00
-  u32 pad04;              // 0x04
-  nuvec_s *velocity;      // 0x08
-  u32 pad0c[2];           // 0x0c
-  f32 f14;                // 0x14
-  f32 f18;                // 0x18
-  f32 gravity;            // 0x1c
-  f32 bounce;             // 0x20
-  void *special;          // 0x24
-  u32 pad28;              // 0x28
-  u32 flags;              // 0x2c
-  u32 pad30;              // 0x30
-  void *move;             // 0x34
-  u32 pad38;              // 0x38
-  void (*impact)(void *); // 0x3c
-  u32 pad40;              // 0x40
-  void (*kill)(void *);   // 0x44
-  u32 pad48[2];           // 0x48
-  void (*stop)(void *);   // 0x50
-  u32 pad54;              // 0x54
-  void (*draw)(void *);   // 0x58
-  u32 pad5c[(0x9c - 0x5c) / 4];
-  f32 time_step;  // 0x9c
-  u32 pada0;      // 0xa0
-  void *lighting; // 0xa4
-  u32 pada8[(0xb4 - 0xa8) / 4];
-  f32 fade_time; // 0xb4
-  u32 padb8[(0xd4 - 0xb8) / 4];
-  u8 bd4; // 0xd4
-  u8 padd5;
-  u16 padd6;
-};
+#include "../gameapi/addpart_unk.h"
+#include "knmodel.h"
+#include "knobj.h"
+#include "ugoobj.h"
+#include "../gameapi/gizflow.h"
 struct KnGameChar {
   void *make_layer_list; // 0x00
   u32 pad04[(0x14 - 4) / 4];
@@ -448,10 +393,6 @@ struct KnHierarchy {
   u32 pad16c[(0x194 - 0x16c) / 4];
   KnRenderPart *render_parts; // 0x194
 };
-struct KnModel {
-  u32 pad0;
-  KnHierarchy *hier; // 0x04
-};
 struct KnMiniPiece {
   u32 special[3]; // 0x00
   numtx_s matrix; // 0x0c
@@ -461,41 +402,6 @@ struct KnMiniKit {
   u32 pad0;
   KnMiniPiece *pieces; // 0x04
   u8 count;            // 0x08
-};
-struct KnObj {
-  u32 pad0[2];
-  u32 packet[(0x50 - 8) / 4]; // 0x08
-  KnModel *model;             // 0x50
-  KnCharData *cd;             // 0x54
-  u32 pad58[(0x68 - 0x58) / 4];
-  f32 vx, vy, vz; // 0x68
-  u32 pad74[(0x80 - 0x74) / 4];
-  nuvec_s pos80; // 0x80
-  u32 pad8c[(0xb8 - 0x8c) / 4];
-  numtx_s world; // 0xb8
-  u32 pad0f8[(0x22c - 0xf8) / 4];
-  f32 speed; // 0x22c
-  u32 pad230[(0x530 - 0x230) / 4];
-  u32 light_data[1]; // 0x530
-  u32 pad534[(0x9d8 - 0x534) / 4];
-  u16 pad9d8;
-  u8 pad9da;
-  i8 b9db; // 0x9db
-  u32 pad9dc[(0x128c - 0x9dc) / 4];
-  f32 rvx, rvy, rvz; // 0x128c
-  u32 pad1298[(0x140c - 0x1298) / 4];
-  u32 f140c; // 0x140c
-  u32 pad1410[(0x1418 - 0x1410) / 4];
-  u32 f1418; // 0x1418
-  u32 pad141c[(0x1574 - 0x141c) / 4];
-  u32 f1574; // 0x1574
-  u32 pad1578[(0x1584 - 0x1578) / 4];
-  u32 layers1584; // 0x1584
-  u32 pad1588[(0x1590 - 0x1588) / 4];
-  u8 b1590; // 0x1590
-  u8 pad1591[3];
-  u32 pad1594[(0x15b0 - 0x1594) / 4];
-  i16 s15b0; // 0x15b0
 };
 
 struct ADDPART_s;
@@ -516,7 +422,7 @@ extern "C" {}
 struct nuhspecial_s;
 static f32 NuSinApprox(i32 angle);
 u64 Cheats_CheckFlags(u64 flags);
-void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
+void KillParts_VEHICLE(AddPartParams *params, i32 part, i32 mode, KnObj *obj,
                        i32 variant, u16 xrot, u16 yrot, nuvec_s *velocity);
 
 // FUNCTION: LEGOBATMAN 0x0043de90
@@ -524,7 +430,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
                f32 vertical_scale, i32 use_reset_velocity, u16 *angle,
                f32 amp) {
   KnObj *obj = (KnObj *)go;
-  KnPartParams params;
+  AddPartParams params;
   numtx_s matrix;
   numtx_s joints[64];
   nuvec_s momentum;
@@ -570,15 +476,15 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 3.0f);
           momentum.y += 5.0;
-          params = (*(KnPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
           params.matrix = &matrix;
           params.velocity = &momentum;
-          params.f18 = params.f14 = 0.2f;
+          params.end_radius = params.start_radius = 0.2f;
           params.gravity = -10.0f;
-          params.special = &kit->pieces[k];
+          params.special_24 = &kit->pieces[k];
           if (Cheats_CheckFlags(1)) {
             params.lighting = (u32 *)&ZeroRTL;
           } else {
@@ -586,10 +492,10 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           }
           params.time_step = FRAMETIME;
           params.flags = mode == 0 ? 0x480 : 0x90;
-          params.bd4 = 1;
-          params.stop = (void (*)(void *))PartStop_Flickerer;
-          params.draw = (void (*)(void *))PartDraw_Flickerer;
-          params.impact = (void (*)(void *))PartImpact_Brick;
+          params.flicker_flags = 1;
+          params.f50 = (void (*)(void *))PartStop_Flickerer;
+          params.f58 = (void (*)(void *))PartDraw_Flickerer;
+          params.f3c_3c = (void (*)(void *))PartImpact_Brick;
           part = AddPart((AddPartParams *)&params);
           if (part != 0) {
             *(f32 *)((char *)part + 0x100) =
@@ -615,16 +521,16 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       SetKillPartMom(&momentum);
       NuVecScale(&momentum, &momentum, 4.0f);
       momentum.y += 6.0;
-      params = (*(KnPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       momentum.x += obj->vx * 0.75;
       momentum.y += obj->vy * 0.75;
       momentum.z += obj->vz * 0.75;
       params.matrix = &matrix;
       params.velocity = &momentum;
-      params.f14 = 0.8f;
-      params.f18 = 0.4f;
+      params.start_radius = 0.8f;
+      params.end_radius = 0.4f;
       params.gravity = -10.0f;
-      params.special = special;
+      params.special_24 = special;
       if (Cheats_CheckFlags(1)) {
         params.lighting = (u32 *)&ZeroRTL;
       } else {
@@ -632,10 +538,10 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       }
       params.time_step = FRAMETIME;
       params.flags = mode == 0 ? 0x480 : 0x90;
-      params.bd4 = 1;
-      params.stop = (void (*)(void *))PartStop_Flickerer;
-      params.draw = (void (*)(void *))PartDraw_Flickerer;
-      params.impact = (void (*)(void *))PartImpact_Brick;
+      params.flicker_flags = 1;
+      params.f50 = (void (*)(void *))PartStop_Flickerer;
+      params.f58 = (void (*)(void *))PartDraw_Flickerer;
+      params.f3c_3c = (void (*)(void *))PartImpact_Brick;
       part = AddPart((AddPartParams *)&params);
       if (part != 0) {
         *(f32 *)((char *)part + 0x100) =
@@ -703,8 +609,8 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           momentum.z += NuSinApprox(*angle + 0x4000) * 2.0f;
         }
         NuMtxMul(&matrix, &joints[joint], &obj->world);
-        params = (*(KnPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
-        params.f18 = params.f14 = 0.1f;
+        params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+        params.end_radius = params.start_radius = 0.1f;
         params.gravity = -5.0f;
         params.matrix = &matrix;
         params.velocity = &momentum;
@@ -747,7 +653,7 @@ void PlaySfx(char *name, nuvec_s *position);
 
 // from saga-pc legogame/game_obj.cpp (KillParts_TIEFIGHTER)
 // FUNCTION: LEGOBATMAN 0x0043dc00
-void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
+void KillParts_VEHICLE(AddPartParams *params, i32 part, i32 mode, KnObj *obj,
                        i32 variant, u16 xrot, u16 yrot, nuvec_s *velocity) {
   if (mode != 0) {
     params->flags = 0x10;
@@ -756,9 +662,9 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
   }
   if ((f64)obj->speed / obj->cd->gc->run_speed <= 0.25 && VehicleArea == 0) {
     params->flags = 0x90;
-    params->stop = (void (*)(void *))PartStop_Flickerer;
-    params->draw = (void (*)(void *))PartDraw_Flickerer;
-    params->impact = (void (*)(void *))PartImpact_Brick;
+    params->f50 = (void (*)(void *))PartStop_Flickerer;
+    params->f58 = (void (*)(void *))PartDraw_Flickerer;
+    params->f3c_3c = (void (*)(void *))PartImpact_Brick;
     params->gravity = -8.0f;
     params->velocity = velocity;
     AddPart((AddPartParams *)params);
@@ -769,8 +675,8 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
     params->bounce = 0.5f;
     params->flags = 0x191;
     params->kill = FUN_0043d8c0;
-    params->draw = (void (*)(void *))PartDraw_Flickerer;
-    params->impact = FUN_0043d9a0;
+    params->f58 = (void (*)(void *))PartDraw_Flickerer;
+    params->f3c_3c = FUN_0043d9a0;
     params->velocity = velocity;
     break;
   case 0: {
@@ -782,15 +688,15 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
     if (part == 5) {
       NuVecRotateX(&spin, &spin, -yrot);
       NuVecRotateY(&spin, &spin, -xrot);
-      params->move = (void *)FUN_0043db90;
+      params->fn34 = (void *)FUN_0043db90;
     } else {
       NuVecRotateX(&spin, &spin, yrot);
       NuVecRotateY(&spin, &spin, xrot);
-      params->move = (void *)FUN_0043da90;
+      params->fn34 = (void *)FUN_0043da90;
     }
     params->fade_time = 2.0f;
     params->kill = FUN_0043d8c0;
-    params->impact = FUN_0043d9a0;
+    params->f3c_3c = FUN_0043d9a0;
     params->velocity = &spin;
     PlaySfx("Tie_Spins", &obj->pos80);
     break;
@@ -812,14 +718,14 @@ void KillParts_VEHICLE(KnPartParams *params, i32 part, i32 mode, KnObj *obj,
 }
 
 // FUNCTION: LEGOBATMAN 0x0043eab0
-void FUN_0043eab0(Unk43eab0Obj *o, int a, f32 f) {
+void FUN_0043eab0(GameObject_s *o, int a, f32 f) {
   KillParts((GameObject_s *)o, -1, -1, a, f, 0, 0, 0.0f);
   if (o->f1160)
     KillParts((GameObject_s *)o->f1160, -1, -1, a, f, 0, 0, 0.0f);
 }
 
 // FUNCTION: LEGOBATMAN 0x0043eb20
-i32 FUN_0043eb20(u32 flags, GameObject_s *o, Unk43eb20Tgt2 *t) {
+i32 FUN_0043eb20(u32 flags, GameObject_s *o, GameObject_s *t) {
   if (t && (flags & 0x40) && o->b24c_24c == 0xff && (o->flags140c & 0x80000000) == 0) {
     char c = o->b9db;
     if (c != 0x74 && c != 0x30) {
@@ -1506,7 +1412,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             target->current_hp = 1;
           } else if (g_unk009cb0b0 &&
                      FUN_0043eb20(flags, (GameObject_s *)target,
-                                  (Unk43eb20Tgt2 *)attacker)) {
+                                  (GameObject_s *)attacker)) {
             f32 speed;
             LoseHat(target);
             target->b9db = 0x5f;
@@ -1833,69 +1739,6 @@ struct Unk440fd0CharacterData {
   Unk440fd0Data *game_character; // 0x24
 };
 
-// GameObject_s with the fields CollideGameObjects needs.
-struct Unk440fd0Obj {
-  u8 pad0[0x50];
-  Unk_GameObject50 *p50;                  // 0x50
-  Unk440fd0CharacterData *character_data; // 0x54
-  u8 pad58[0x80 - 0x58];
-  nuvec_s collision_position; // 0x80
-  u8 pad8c[0x178 - 0x8c];
-  nuvec_s collision_min; // 0x178
-  nuvec_s collision_max; // 0x184
-  u8 pad190[0x1f8 - 0x190];
-  u32 flags1f8;             // 0x1f8
-  u32 flags1fc;             // 0x1fc
-  f32 movement_direction_x; // 0x200
-  u8 pad204[4];
-  f32 movement_direction_z; // 0x208
-  u8 pad20c[0x24a - 0x20c];
-  u16 supporting_platform_id; // 0x24a
-  i8 player_index;            // 0x24c
-  i8 ground_flags;            // 0x24d
-  u8 pad24e[0x254 - 0x24e];
-  u8 model_draw_result; // 0x254
-  u8 pad255[2];
-  u8 dead; // 0x257
-  u8 pad258;
-  u8 object_id; // 0x259
-  u8 pad25a[0x268 - 0x25a];
-  unsigned __int64 collision_exclusion_bits; // 0x268
-  u8 pad270[0x9a8 - 0x270];
-  Unk440fd0Obj *force_target; // 0x9a8
-  u8 pad9ac[0x9bc - 0x9ac];
-  Unk440fd0Target *context_target; // 0x9bc
-  u8 pad9c0[0x9d9 - 0x9c0];
-  u8 context_phase; // 0x9d9
-  u8 pad9da;
-  i8 context; // 0x9db
-  u8 pad9dc[2];
-  i8 special_move; // 0x9de
-  u8 pad9df[0xb54 - 0x9df];
-  i16 sb54; // 0xb54
-  u8 padb56;
-  u8 bb57; // 0xb57
-  u8 padb58[0x1160 - 0xb58];
-  Unk440fd0Obj *coupled_trailer; // 0x1160
-  i32 i1164;                     // 0x1164
-  u8 pad1168[0x11b8 - 0x1168];
-  Unk440fd0Obj *airborne_collision_target; // 0x11b8
-  u8 pad11bc[0x1250 - 0x11bc];
-  f32 platform_push_timer; // 0x1250
-  u8 pad1254[0x130c - 0x1254];
-  u32 flags130c; // 0x130c
-  u8 pad1310[0x1414 - 0x1310];
-  u32 flags1414; // 0x1414
-  u32 pad1418 : 24;
-  u32 no_object_collision : 1; // 0x1418 bit 24
-  u8 pad141c[0x15b8 - 0x141c];
-  u16 terrain_platform_id; // 0x15b8
-  u8 pad15ba[2];
-  i16 platform_id; // 0x15bc
-  u8 pad15be[0x15c1 - 0x15be];
-  u8 b15c1; // 0x15c1
-  u8 pad15c2[0x1648 - 0x15c2];
-};
 
 extern CHARCONTEXTINFO *CInfo;
 extern i32 HIGHGAMEOBJECT;
@@ -1925,8 +1768,8 @@ void CollideGameObjects(WORLDINFO_s *world) {
   u32 player_collision_mask = 0;
   u32 flattened_mask = 0;
   u32 target_mask = 0;
-  Unk440fd0Obj *object;
-  Unk440fd0Obj *selected_player;
+  GameObject_s *object;
+  GameObject_s *selected_player;
   APIOBJECT_s *collision_objects[64];
   APIOBJECT_s **object_cursor;
   nuvec_s collision_minimums[64];
@@ -1942,17 +1785,17 @@ void CollideGameObjects(WORLDINFO_s *world) {
   if (world->i124 != -1 && (world->area->flags & 0x80)) {
     return;
   }
-  for (index = 0, object = (Unk440fd0Obj *)Obj; index < HIGHGAMEOBJECT;
+  for (index = 0, object = (GameObject_s *)Obj; index < HIGHGAMEOBJECT;
        ++index, ++object) {
     flags = object->flags1fc;
     if (!(flags & 1)) {
       continue;
     }
-    bit = (unsigned __int64)1 << object->object_id;
+    bit = (unsigned __int64)1 << object->b259;
     if (object->player_index != -1) {
       player_slot_mask |= bit;
     }
-    data = object->character_data->game_character;
+    data = object->character_data_54________->game_character;
     if (data->hover_height > 0.0f) {
       hover_mask |= bit;
     } else {
@@ -1963,10 +1806,10 @@ void CollideGameObjects(WORLDINFO_s *world) {
         !(data->flags13c & 0x40)) {
       player_collision_mask |= bit;
     }
-    if (object->context == 0x3d && !is_player) {
+    if (object->context_id == 0x3d && !is_player) {
       flattened_mask |= bit;
     }
-    if (object->context == 0x46 && object->context_target != 0 &&
+    if (object->context_id == 0x46 && object->context_target != 0 &&
         (object->context_target->b1e & 4)) {
       target_mask |= bit;
     }
@@ -1974,20 +1817,20 @@ void CollideGameObjects(WORLDINFO_s *world) {
   object_cursor = collision_objects;
   minimum_cursor = collision_minimums;
   maximum_cursor = collision_maximums;
-  for (index = 0, object = (Unk440fd0Obj *)Obj; index < HIGHGAMEOBJECT;
+  for (index = 0, object = (GameObject_s *)Obj; index < HIGHGAMEOBJECT;
        ++index, ++object) {
     object->flags1f8 &= ~0x100000;
     if ((object->flags1fc & 1) && (object->flags1fc & 0x1000) &&
-        object->dead == 0 && object->model_draw_result != 0 &&
+        object->dead == 0 && object->b254 != 0 &&
         object->b15c1 >= 2) {
-      context = object->context;
+      context = object->context_id;
       if (!(CInfo[context].flags & 0x8000) && context != 0x3b &&
           context != 0x3c && context != 0xf && context != 0x68 &&
           context != 0x39 &&
           !(context == LEGOCONTEXT_SPECIALMOVE2 &&
-            object->special_move != -1) &&
-          !(context == 0x1f && object->context_phase == 1)) {
-        data = object->character_data->game_character;
+            object->b9de != -1) &&
+          !(context == 0x1f && object->b9d9 == 1)) {
+        data = object->character_data_54________->game_character;
         if (!(data->flags13c & 0x8000) && !object->no_object_collision &&
             !(data->flags14c & 0x8000000) && !(object->flags130c & 0x20) &&
             !(context == 0x47 && (object->context_target->be8 & 1)) &&
@@ -1997,47 +1840,47 @@ void CollideGameObjects(WORLDINFO_s *world) {
           *object_cursor++ = (APIOBJECT_s *)object;
           ++collision_count;
           object->collision_exclusion_bits = 0;
-          data = object->character_data->game_character;
+          data = object->character_data_54________->game_character;
           if (data->flags13c & 0x1000) {
             object->collision_exclusion_bits = flattened_mask;
           }
           if (object->platform_id != -1) {
             i8 locator =
-                object->character_data->game_character->platform_locator;
+                object->character_data_54________->game_character->platform_locator;
             if (locator == -1 || object->p50->locator_present[locator] == 0) {
               object->collision_exclusion_bits |= player_collision_mask;
               for (player = 0; player < 8; ++player) {
-                selected_player = (Unk440fd0Obj *)Player[player];
+                selected_player = (GameObject_s *)Player[player];
                 if (selected_player == 0 || !(selected_player->flags1fc & 1) ||
                     !(selected_player->flags1fc & 0x1000) ||
                     object == selected_player || (object->flags1fc & 2) ||
-                    !(selected_player->platform_push_timer > 0.0f) ||
-                    selected_player->supporting_platform_id !=
+                    !(selected_player->f1250 > 0.0f) ||
+                    selected_player->id !=
                         (u16)object->platform_id ||
-                    (selected_player->terrain_platform_id ==
+                    (selected_player->id_15b8 ==
                          (u16)object->platform_id &&
-                     (selected_player->ground_flags != 0 ||
+                     (selected_player->b24d != 0 ||
                       GameObjectNearFloor((GameObject_s *)selected_player, 3.0f,
                                           0) != 0))) {
                   continue;
                 }
-                direction.x = object->collision_position.x -
-                              selected_player->collision_position.x;
+                direction.x = object->v80.x -
+                              selected_player->v80.x;
                 direction.y = 0.0f;
-                direction.z = object->collision_position.z -
-                              selected_player->collision_position.z;
+                direction.z = object->v80.z -
+                              selected_player->v80.z;
                 NuVecNorm((nuvec_s *)&direction.x, (nuvec_s *)&direction.x);
                 object->movement_direction_x = direction.x;
                 object->movement_direction_z = direction.z;
               }
             }
           }
-          if (object->context == 0 && object->airborne_collision_target != 0) {
+          if (object->context_id == 0 && object->collision_target_11b8 != 0) {
             object->collision_exclusion_bits |=
                 (unsigned __int64)1
-                << object->airborne_collision_target->object_id;
+                << object->collision_target_11b8->b259;
           }
-          if (object->context == 0x46 && object->context_target != 0) {
+          if (object->context_id == 0x46 && object->context_target != 0) {
             if (object->context_target->b1e & 4) {
               object->collision_exclusion_bits |= target_mask;
             } else if (object->context_target->b1c != 0 &&
@@ -2050,14 +1893,14 @@ void CollideGameObjects(WORLDINFO_s *world) {
           if (object->sb54 != -1 && object->bb57 != 0) {
             object->collision_exclusion_bits = (unsigned __int64)-1;
           }
-          if (object->context == LEGOCONTEXT_SPECIALMOVE &&
-              object->special_move != -1 && object->force_target != 0) {
+          if (object->context_id == LEGOCONTEXT_SPECIALMOVE &&
+              object->b9de != -1 && object->force_target != 0) {
             object->collision_exclusion_bits |=
-                (unsigned __int64)1 << object->force_target->object_id;
+                (unsigned __int64)1 << object->force_target->b259;
           }
           if (VehicleArea != 0) {
             if (object->player_index != -1) {
-              if (object->character_data->game_character->hover_height !=
+              if (object->character_data_54________->game_character->hover_height !=
                   0.0f) {
                 object->collision_exclusion_bits |= hover_mask;
               } else {
@@ -2065,7 +1908,7 @@ void CollideGameObjects(WORLDINFO_s *world) {
                     ~player_slot_mask & hover_mask;
               }
             } else {
-              if (object->character_data->game_character->hover_height !=
+              if (object->character_data_54________->game_character->hover_height !=
                   0.0f) {
                 object->collision_exclusion_bits |=
                     (hover_mask & player_slot_mask) | no_hover_mask;
@@ -2075,8 +1918,8 @@ void CollideGameObjects(WORLDINFO_s *world) {
               }
             }
           }
-          if (object->context == 0x26 &&
-              !(object->character_data->game_character->flags13c & 0x1000)) {
+          if (object->context_id == 0x26 &&
+              !(object->character_data_54________->game_character->flags13c & 0x1000)) {
             object->flags1f8 |= 0x100000;
           }
         }
@@ -2126,169 +1969,6 @@ struct UgoGroup {
   u8 pad0[0x50 - 0x0];
   u8 flags; // 0x50
   u8 pad1[0x54 - 0x51];
-};
-struct UgoLocator {
-  u8 pad0[0x30 - 0x0];
-  nuvec_s pos; // 0x30
-  u8 pad1[0x40 - 0x3c];
-};
-struct UgoObj {
-  u8 pad0[0x50 - 0x0];
-  char *p50;       // 0x50
-  UgoCharData *cd; // 0x54
-  u8 pad1[0x5c - 0x58];
-  nuvec_s position; // 0x5c
-  nuvec_s velocity; // 0x68
-  u8 pad2[0x80 - 0x74];
-  nuvec_s v80; // 0x80
-  nuvec_s v8c; // 0x8c
-  u8 pad3[0xa8 - 0x98];
-  f32 scale; // 0xa8
-  u8 pad4[0x190 - 0xac];
-  nuvec_s upper_position; // 0x190
-  u8 pad5[0x1dc - 0x19c];
-  f32 radius; // 0x1dc
-  f32 height; // 0x1e0
-  u8 pad6[0x1f8 - 0x1e4];
-  u32 : 10;
-  u32 b1f8_10 : 1; // 0x1f8
-  u32 : 7;
-  u32 b1f8_18 : 1;
-  u32 : 0;
-  u32 b1fc_0 : 1; // 0x1fc
-  u32 : 1;
-  u32 b1fc_2 : 1;
-  u32 : 4;
-  u32 b1fc_7 : 1;
-  u32 : 4;
-  u32 b1fc_12 : 1;
-  u32 : 1;
-  u32 jumping : 1;
-  u32 : 0;
-  u8 pad7[0x24a - 0x200];
-  i16 platform;    // 0x24a
-  i8 player_index; // 0x24c
-  i8 b24d;         // 0x24d
-  u8 pad8[0x254 - 0x24e];
-  u8 drawn; // 0x254
-  u8 pad9[0x257 - 0x255];
-  u8 dead; // 0x257
-  u8 pad10[0x259 - 0x258];
-  u8 index; // 0x259
-  u8 pad11[0x3d4 - 0x25a];
-  UgoGroup *group; // 0x3d4
-  u8 pad12[0x870 - 0x3d8];
-  SOCKPOSITION_s sock; // 0x870
-  u8 pad13[0x9d9 - 0x8a8];
-  u8 b9d9; // 0x9d9
-  u8 pad14[0x9db - 0x9da];
-  i8 context; // 0x9db
-  u8 pad15[0x9e8 - 0x9dc];
-  f32 f9e8; // 0x9e8
-  u8 pad16[0x9ed - 0x9ec];
-  u8 b9ed; // 0x9ed
-  u8 pad17[0x9f4 - 0x9ee];
-  u8 sock_angles[4]; // 0x9f4
-  u8 pad18[0xb88 - 0x9f8];
-  struct COINPACKET_s *coin_packet; // 0xb88
-  u8 pad19[0xb98 - 0xb8c];
-  UgoLocator locator[21]; // 0xb98
-  u8 pad20[0x10f0 - 0x10d8];
-  nuvec_s screen_position; // 0x10f0
-  u8 pad21[0x112c - 0x10fc];
-  char *pad112c;          // 0x112c
-  SOCKPOSITION_s *previous_sock; // 0x1130
-  u8 pad22[0x1158 - 0x1134];
-  void *p1158; // 0x1158
-  u8 pad23[0x11d0 - 0x115c];
-  f32 f11d0; // 0x11d0
-  u8 pad24[0x11f4 - 0x11d4];
-  f32 f11f4; // 0x11f4
-  f32 f11f8; // 0x11f8
-  f32 f11fc; // 0x11fc
-  f32 f1200; // 0x1200
-  u8 pad25[0x120c - 0x1204];
-  f32 f120c; // 0x120c
-  u8 pad26[0x1260 - 0x1210];
-  f32 arrow_blend; // 0x1260
-  u8 pad27[0x1278 - 0x1264];
-  f32 f1278; // 0x1278
-  u8 pad28[0x1284 - 0x127c];
-  f32 f1284;              // 0x1284
-  f32 f1288;              // 0x1288
-  nuvec_s reset_velocity; // 0x128c
-  u8 pad29[0x130a - 0x1298];
-  u16 looping_sfx; // 0x130a
-  union {
-    u32 flags130c;
-    struct {
-      u32 : 5;
-      u32 b130c_5 : 1;
-    };
-  }; // 0x130c
-  u32 : 1;
-  u32 b1310_1 : 1; // 0x1310
-  u32 : 0;
-  u8 pad30[0x133c - 0x1314];
-  f32 f133c; // 0x133c
-  u8 pad31[0x137c - 0x1340];
-  void *movement_spline; // 0x137c
-  u8 pad32[0x13c4 - 0x1380];
-  void *p13c4; // 0x13c4
-  u8 pad33[0x13e4 - 0x13c8];
-  f32 f13e4; // 0x13e4
-  u8 pad34[0x140c - 0x13e8];
-  u32 b140c_0 : 5; // 0x140c
-  u32 : 13;
-  u32 b140c_18 : 1;
-  u32 : 7;
-  u32 b140c_26 : 1;
-  u32 b140c_27 : 1;
-  u32 : 3;
-  u32 b140c_31 : 1;
-  u8 pad35[0x1414 - 0x1410];
-  union {
-    u32 flags1414;
-    struct {
-      u32 : 5;
-      u32 b1414_5 : 1;
-      u32 b1414_6 : 1;
-      u32 b1414_7 : 1;
-      u32 b1414_8 : 1;
-      u32 : 2;
-      u32 b1414_11 : 1;
-      u32 : 18;
-      u32 b1414_30 : 1;
-    };
-  }; // 0x1414
-  u32 : 16;
-  u32 b1418_16 : 1; // 0x1418
-  u8 pad36[0x152c - 0x141c];
-  f32 collision_scale; // 0x152c
-  u8 pad37[0x1534 - 0x1530];
-  f32 f1534; // 0x1534
-  u8 pad38[0x153c - 0x1538];
-  f32 death_timer; // 0x153c
-  f32 death_delay; // 0x1540
-  u8 pad39[0x154c - 0x1544];
-  f32 flicker_time; // 0x154c
-  u8 pad40[0x1560 - 0x1550];
-  f32 scale_override; // 0x1560
-  u8 pad41[0x15b0 - 0x1564];
-  i16 type15b0; // 0x15b0
-  u8 pad42[0x15b6 - 0x15b2];
-  i16 room; // 0x15b6
-  u8 pad43[0x15c1 - 0x15b8];
-  u8 b15c1; // 0x15c1
-  u8 pad44[0x15f4 - 0x15c2];
-  void (*move_fn)(UgoObj *object); // 0x15f4
-  u8 pad45[0x1604 - 0x15f8];
-  f32 ai_elapsed;         // 0x1604
-  nuvec_s saved_position; // 0x1608
-  f32 ai_vvel;            // 0x1614
-  u8 pad46[0x1628 - 0x1618];
-  u8 *trigger_set; // 0x1628
-  u8 pad47[0x1648 - 0x162c];
 };
 // GLOBAL: LEGOBATMAN 0x009ce749
 extern i8 g_unk009ce749;
@@ -3988,14 +3668,10 @@ void LoadGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, char *config_file) {
   gizmo_sys->flags &= ~4;
 }
 
-struct GIZFLOW_s {
-  u8 pad0[0xd];
-  u8 pointers_need_reset; // 0x0d
-};
 
 // from saga legoapi/gizmo/base/gizmo_sys.cpp
 // FUNCTION: LEGOBATMAN 0x005bd480
-void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW_s *giz_flow,
+void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW *giz_flow,
                        WORLDINFO_s *world) {
   if (gizmotypes != NULL && gizmo_sys != NULL) {
     GIZMOTYPE *type = gizmotypes->types;
@@ -4116,12 +3792,6 @@ struct Unk00a94740Entry {
   u8 pad10[0x6c - 0x10];
 };
 
-struct Unk00a94740 {
-  i32 count; // 0x00, AvailableToPlayer loop bound
-  u8 pad4[0x18 - 4];
-  Unk00a94740Entry *entries; // 0x18
-  i16 *character_entry;      // 0x1c, -1 = none
-};
 
 // GLOBAL: LEGOBATMAN 0x00961a44
 i16 g_unk00961a44 = -1;
@@ -4134,9 +3804,9 @@ i32 CanPullLevers(i32 character_id) {
   if (flags & 0x00040088)
     return 1;
   if (g_unk00961a44 != 0) {
-    i16 entry = ((Unk00a94740 *)apicharsys)->character_entry[character_id];
+    i16 entry = ((APICHARSYS_s *)apicharsys)->playermodelids[character_id];
     if (entry != -1 &&
-        ((Unk00a94740 *)apicharsys)->entries[entry].abilities[g_unk00961a44] !=
+        ((APICHARSYS_s *)apicharsys)->entries_18[entry].abilities[g_unk00961a44] !=
             0)
       return 1;
   }
@@ -4422,10 +4092,6 @@ struct Unk005c2250Area {
   u8 pad0[0x7c];
   u8 flags7c; // 0x7c
 };
-struct Unk005c2250World {
-  u8 pad0[0x130];
-  Unk005c2250Area *area; // 0x130
-};
 struct Unk005c2250Model {
   i16 id;     // 0x00
   u8 flags02; // 0x02
@@ -4446,19 +4112,6 @@ struct Unk005c2250CharData {
   f32 bottom; // 0x34
   f32 top;    // 0x38
   u8 pad3c[0x48 - 0x3c];
-};
-struct Unk005c2250GameChar {
-  u8 pad0[0xbc];
-  f32 hover_height; // 0xbc
-  u8 padc0[0x13c - 0xc0];
-  u32 flags13c; // 0x13c
-  u8 pad140[0x148 - 0x140];
-  u32 flags148; // 0x148
-  u8 pad14c[0x240 - 0x14c];
-};
-struct Unk005c2250CharData54 {
-  u8 pad0[0x18];
-  void (*move_fn)(GameObject_s *); // 0x18
 };
 struct Unk005c2250AreaSave {
   u8 pad0[6];
@@ -4549,7 +4202,7 @@ extern AREASAVE_s *Game_AreaSave;
 // FUNCTION: LEGOBATMAN 0x005c2250
 void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   f32 hold_time = object->f1234;
-  Unk005c2250World *world = (Unk005c2250World *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   i32 old_id;
   i32 left;
   i32 right;
@@ -4567,7 +4220,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   i32 i;
 
   FULLDEBUGTOGGLE = 0;
-  if ((world->area != NULL && (world->area->flags7c & 0x40) &&
+  if ((world->area_130_______ != NULL && (world->area_130_______->flags7c & 0x40) &&
        Customiser_GetSlotState_00610300(0) != 2 &&
        Customiser_GetSlotState_00610300(1) != 2) ||
       g_unk00a97d6c.FadeSysFade != 0.0f ||
@@ -4646,27 +4299,27 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     return;
   }
   for (index = 0;
-       index < ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->count;
+       index < ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count;
        ++index) {
     if (object->type15b0 ==
-        ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->models[index].id) {
+        ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->models[index].id) {
       break;
     }
   }
-  if (index == ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->count) {
+  if (index == ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count) {
     return;
   }
   attempts = 0;
   do {
     if (left != 0) {
       if (--index == -1) {
-        index = ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->count - 1;
+        index = ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count - 1;
       }
     } else if (++index ==
-               ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->count) {
+               ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count) {
       index = 0;
     }
-    id = ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->models[index].id;
+    id = ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->models[index].id;
     ++attempts;
     if (NuStrICmp("Clown_Goon", ((Unk005c2250CharData *)CDataList)[id].file) ==
         0) {
@@ -4680,26 +4333,26 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
       }
     }
     collected = InCollectList_Index(id, NULL, 0);
-    if (!(((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))
+    if (!(((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))
               ->models[index]
               .flags02 &
           1)) {
       continue;
     }
     if (collected == -1 &&
-        !(((Unk005c2250GameChar *)GCDataList)[id].flags13c & 0x80000000) &&
-        !(((Unk005c2250GameChar *)GCDataList)[id].flags148 & 0x10) &&
+        !(((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c & 0x80000000) &&
+        !(((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 & 0x10) &&
         !(VehicleArea != 0 && BonusArea != 0 && Cheats_CheckFlags(0x100) != 0 &&
-          (((Unk005c2250GameChar *)GCDataList)[id].flags148 & 0x20))) {
+          (((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 & 0x20))) {
       continue;
     }
     if (VehicleArea != 0) {
       if (!(((Unk005c2250CharData *)CDataList)[id].model_flags & 0x2000) &&
           !(BonusArea != 0 &&
             (((Unk005c2250CharData *)CDataList)[id].model_flags & 0x4000000)) &&
-          !(((Unk005c2250GameChar *)GCDataList)[id].flags13c & 0x80000000) &&
+          !(((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c & 0x80000000) &&
           !(BonusArea != 0 && Cheats_CheckFlags(0x100) != 0 &&
-            (((Unk005c2250GameChar *)GCDataList)[id].flags148 & 0x20))) {
+            (((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 & 0x20))) {
         continue;
       }
       if (BonusArea != 0) {
@@ -4710,26 +4363,26 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
                       .minikit_complete == 0) {
             continue;
           }
-        } else if (!(((Unk005c2250GameChar *)GCDataList)[id].flags13c &
+        } else if (!(((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c &
                      0x80000000) &&
                    !(BonusArea != 0 && Cheats_CheckFlags(0x100) != 0 &&
-                     (((Unk005c2250GameChar *)GCDataList)[id].flags148 &
+                     (((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 &
                       0x20))) {
           continue;
         }
         if (object->b24f >= 0 && object->b24f < 17 &&
             (TerLayer[object->b24f].flags & 1) &&
-            ((Unk005c2250GameChar *)GCDataList)[id].hover_height <= 0.0f) {
+            ((GAMECHARACTERDATA_s *)GCDataList)[id].hover_height <= 0.0f) {
           continue;
         }
       }
     } else if ((((Unk005c2250CharData *)CDataList)[id].model_flags & 0x2000) ||
-               (((Unk005c2250GameChar *)GCDataList)[id].flags13c & 0x40)) {
+               (((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c & 0x40)) {
       continue;
     }
     if (BonusArea == 0 || VehicleArea == 0) {
       if (!in_freeplay &&
-          (((Unk005c2250GameChar *)GCDataList)[id].flags13c & 0x80000000)) {
+          (((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c & 0x80000000)) {
         if (!(object->flags1fc & 0x80)) {
           continue;
         }
@@ -4738,17 +4391,17 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
         }
       } else {
         if (!(object->flags1fc & 0x80) && collected == -1 &&
-            !(((Unk005c2250GameChar *)GCDataList)[id].flags148 & 0x10)) {
+            !(((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 & 0x10)) {
           continue;
         }
-        if (!(((Unk005c2250GameChar *)GCDataList)[id].flags148 & 0x10) &&
+        if (!(((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 & 0x10) &&
             (collected == -1 || Collection_Got(id) == 0)) {
           continue;
         }
       }
     }
     if (object->f21c != 2000000.0f && object->f224 != 2000000.0f &&
-        ((Unk005c2250CharData54 *)object->p54)->move_fn != Move_DEFAULT &&
+        ((Unk_GameObject54 *)object->p54)->move_fn != Move_DEFAULT &&
         ((Unk005c2250CharData *)CDataList)[id].top -
                 ((Unk005c2250CharData *)CDataList)[id].bottom >=
             (f32)((f64)object->f224 - object->f21c)) {
@@ -4757,9 +4410,9 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     }
     allowed = 1;
   } while (attempts <=
-               ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->count &&
+               ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count &&
            allowed == 0 && id != object->type15b0);
-  if (attempts >= ((Unk005c2250CharSys *)((Unk00a94740 *)apicharsys))->count ||
+  if (attempts >= ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count ||
       allowed == 0) {
     return;
   }
@@ -4996,8 +4649,8 @@ i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,
       return 1;
   }
   if (!InStory()) {
-    for (i = 0; i < ((Unk00a94740 *)apicharsys)->count; i++) {
-      if (((Unk00a94740 *)apicharsys)->character_entry[i] == -1)
+    for (i = 0; i < ((APICHARSYS_s *)apicharsys)->count_0; i++) {
+      if (((APICHARSYS_s *)apicharsys)->playermodelids[i] == -1)
         continue;
       if ((GCDataList[i].flags13c & 0x80000000) && !Cheats_CheckFlags(0x100))
         continue;

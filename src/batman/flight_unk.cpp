@@ -23,7 +23,7 @@ struct GIZAIMESSAGE_s {
   u8 pad0[0x28];
   f32 value; // 0x28
 };
-typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS;
+typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS_s;
 
 
 typedef struct FLIGHTEFFECTS_s {
@@ -248,7 +248,7 @@ void Flight_C_Init(WORLDINFO_s *world) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad210c
-extern GIZAIMESSAGESYS *gizaimessagesys;
+extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
 // FUNCTION: LEGOBATMAN 0x00511650
 void Flight_C_Reset(WORLDINFO_s *world) {

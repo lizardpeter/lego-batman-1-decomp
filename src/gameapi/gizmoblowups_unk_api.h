@@ -10,7 +10,7 @@ struct GIZMOBLOWUP_s;
 struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
-struct Obj005dfba0;
+struct GameObject_s;
 struct Unk5dec50Obj;
 struct Unk5dec50World;
 struct WORLDINFO_s;

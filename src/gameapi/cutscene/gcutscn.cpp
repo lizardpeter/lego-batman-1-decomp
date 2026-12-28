@@ -154,6 +154,7 @@ struct Unk006ca380Item {
 
 #include "../../nu2api/nu3d/nu3d_types.h"
 #include "../../nu2api/nu3d/nuspecial.h"
+#include "ani3_header.h"
 
 typedef union DWA_CURVE_CELL { // size 0x4
   f32 constant;
@@ -180,33 +181,6 @@ typedef struct NUANIMDATA2_SKELETAL { // size 0x18
   NUANIMDATA2 prefix;                 // 0x00
   i8 *node_flags;                     // 0x14
 } NUANIMDATA2_SKELETAL;
-typedef struct ANI3_HEADER { // size 0x3c
-  i32 magic; // 0x0
-  u16 node_count; // 0x4
-  u16 key_count; // 0x6
-  u16 key_stride; // 0x8
-  u16 frame_count; // 0xa
-  u16 curve_count; // 0xc
-  u16 first_frame; // 0xe
-  u8 end_frame; // 0x10
-  u8 constant_index; // 0x11
-  u8 fixed_up; // 0x12
-  u8 format_flags; // 0x13
-  u16 next_block; // 0x14
-  u16 declared_end_frame; // 0x16
-  u8 pad_18[0x1c - 0x18];
-  f32 minimum; // 0x1c
-  f32 scale; // 0x20
-  ANI3_SCALEMIN *scale_min; // 0x24
-  i16 *constants; // 0x28
-  union {
-    u16 *curve_types; // 0x2c
-    i16 *curve_types_2c; // 0x2c
-  };
-  u8 *keys; // 0x30
-  u8 *node_flags; // 0x34
-  void *extra_data; // 0x38
-} ANI3_HEADER;
 
 struct nugscn_s;
 typedef struct nugscn_s NUGSCN;
@@ -243,7 +217,7 @@ typedef struct CUT_LOCATOR_ANIMATION { // size 0x54
 } CUT_LOCATOR_ANIMATION;
 
 
-typedef struct cut_scene_load_s CUT_SCENE_LOAD;
+typedef struct cut_scene_load_s CsTimeScene;
 typedef struct cut_load_character_s CUT_LOAD_CHARACTER;
 typedef struct cut_load_character_instance_s CUT_LOAD_CHARACTER_INSTANCE;
 #ifdef __cplusplus
@@ -281,8 +255,15 @@ typedef struct CUT_RIGID_ANIMATION { // size 0x50
   0x20 /* its debris effect is one instance that follows the locator           \
           (AddDebrisEffect) */
 
+struct CutLocAni3View;
 typedef struct cut_load_locator_s {       // size 0x64
-  NUMTX matrix; // 0x0
+  union {
+    NUMTX matrix; // 0x0
+    struct {
+      u8 pad_0[0x30 - 0x0];
+      nuvec_s translation; // 0x30
+    };
+  };
   NUVEC pivot; // 0x40
   f32 scale; // 0x4c
   union {
@@ -291,6 +272,7 @@ typedef struct cut_load_locator_s {       // size 0x64
     char pad0[0xc];
     u16 curve_count;
   } *animation_50; // 0x50
+    CutLocAni3View *animation_50_; // 0x50
   };
   u8 pad_54[0x58 - 0x54];
   u8 flags; // 0x58
@@ -329,40 +311,52 @@ typedef struct cut_load_locator_system_s { // size 0xc
 } CUT_LOAD_LOCATOR_SYSTEM;
 
 struct CutLocAni3View;
-typedef struct cut_load_rigid_s {         // size 0x5c
+struct NUANIMDATA2_SKELETAL;
+struct cut_load_locator_s;
+struct state_anim_s;
+struct CutRigid_s {
   union {
+    char pad0[0x50]; // 0x0
     NUMTX matrix; // 0x0
     struct {
       u8 pad_0[0x30 - 0x0];
       nuvec_s translation; // 0x30
+      u8 pad_3c[0x40 - 0x3c];
+      char *name; // 0x40
+      struct nugscn_s *scene; // 0x44
+      void *special; // 0x48
+      struct NUANIMDATA2_SKELETAL *animation; // 0x4c
+    };
+    struct {
+      u8 pad_0_[0x4c - 0x0];
+      CutLocAni3View *animation_4c; // 0x4c
     };
   };
-  char *name; // 0x40
-  struct nugscn_s *scene; // 0x44
-  void *special; // 0x48
   union {
-    struct NUANIMDATA2_SKELETAL *animation; // 0x4c
-    CutLocAni3View *animation_4c; // 0x4c
+    void *state_animation; // 0x50
+    STATE_ANIM *state_animation_50; // 0x50
   };
-  STATE_ANIM *state_animation; // 0x50
-  union { // size 0x4
+  union {
+    u32 pad54; // 0x54
+    union { // size 0x4
     i32 index;
     CUT_LOAD_LOCATOR *pointer;
   } locator; // 0x54
+  };
   u8 flags; // 0x58
   u8 uses_locator; // 0x59
   u8 locator_index; // 0x5a
   u8 pad_5b[0x5c - 0x5b];
-} CUT_LOAD_RIGID;
+};
 
-/* CUT_LOAD_RIGID.flags */
+/* CutRigid_s.flags */
 #define CUTRIGID_VISIBLE                                                       \
   0x1 /* the state animation's visibility when it is instanced and found */
 #define CUTRIGID_INSTANCED 0x2 /* NuGCutRigidForceInstanced */
 #define CUTRIGID_FOUND 0x4     /* the fix-up found its special in the scene */
 
 typedef struct cut_load_rigid_system_s {
-  CUT_LOAD_RIGID *rigids;
+  CutRigid_s *rigids;
   u16 count;
   u16 unused;
 } CUT_LOAD_RIGID_SYSTEM;
@@ -460,6 +454,9 @@ typedef struct cut_load_trigger_system_s {
 #define CUTSCENE_STREAM_PENDING                                                \
   0x8 /* a stream part not yet swapped in: its pointers are fixed up then */
 
+struct TfSys;
+struct CutLocSys;
+struct CutTrigSystem_s;
 struct cut_scene_load_s {                                      // size 0x5c
   i32 version; // 0x0
   i32 string_delta; // 0x4
@@ -480,6 +477,7 @@ struct cut_scene_load_s {                                      // size 0x5c
   union {
     CUT_LOAD_LOCATOR_SYSTEM *locator_system; // 0x1c
     void *locator_system_1c; // 0x1c
+    CutLocSys *locator_system_1c_; // 0x1c
   };
   union {
     CUT_LOAD_BOUNDS *bounds; // 0x20
@@ -489,6 +487,8 @@ struct cut_scene_load_s {                                      // size 0x5c
     CUT_LOAD_TRIGGER_SYSTEM *trigger_system; // 0x24
     void *trigger_system_24; // 0x24
     i32 *count; // 0x24
+    TfSys *trigger_system_24_; // 0x24
+    CutTrigSystem_s *trigger_system_24__; // 0x24
   };
   i32 relocation_delta; // 0x28
   char *filename; // 0x2c
@@ -499,7 +499,10 @@ struct cut_scene_load_s {                                      // size 0x5c
   u8 last_stream; // 0x40
   u8 pad_41[0x42 - 0x41];
   u16 total_stream_frames; // 0x42
-  struct nugscn_s *scene; // 0x44
+  union {
+    struct nugscn_s *scene; // 0x44
+    void *scene_44; // 0x44
+  };
   void *extra_scene; // 0x48
   u32 stream_buffer_offset; // 0x4c
   struct cut_load_character_animation_s *character_animations; // 0x50
@@ -522,16 +525,32 @@ typedef struct cut_load_camera_state_s { // size 0x4
 } CUT_LOAD_CAMERA_STATE;
 
 typedef struct cut_load_camera_instance_s { // size 0x10
-  CUT_LOAD_CAMERA_TARGET *targets;          // 0x0
-  CUT_LOAD_CAMERA_STATE *states;            // 0x4
-  u8 state_index;                           // 0x8
-  i8 camera_index;                          // 0x9
-  u8 next_target_index;                     // 0xa
-  u8 target_capacity;                       // 0xb
-  u8 target_count;                          // 0xc
-  u8 focus_state_index;                     // 0xd
-  i8 focus_index;                           // 0xe
-  u8 unknown_0f;                            // 0xf
+  union {
+    CUT_LOAD_CAMERA_TARGET *targets; // 0x0
+    u32 w0; // 0x0
+  };
+  union {
+    CUT_LOAD_CAMERA_STATE *states; // 0x4
+    u32 data; // 0x4
+  };
+  union {
+    struct {
+      u8 state_index; // 0x8
+      i8 camera_index; // 0x9
+      u8 next_target_index; // 0xa
+      u8 target_capacity; // 0xb
+    };
+    u32 w8; // 0x8
+  };
+  union {
+    struct {
+      u8 target_count; // 0xc
+      u8 focus_state_index; // 0xd
+      i8 focus_index; // 0xe
+      u8 unknown_0f; // 0xf
+    };
+    u32 wc; // 0xc
+  };
 } CUT_LOAD_CAMERA_INSTANCE;
 
 typedef struct cut_load_rigid_instance_s { // size 0x10
@@ -756,33 +775,54 @@ struct cut_script_s {     // size 0xc
   CUT_SCRIPT_NODE *nodes; // 0x8
 };
 
+struct Unk006ce780Defs;
+struct Unk006ce780State;
 struct cut_trigger_set_s {   // size 0x3c
-  CUT_TRIGGER_SET *next;     // 0x00
-  CUT_TRIGGER_SET *prev;     // 0x04
-  CUT_TRIGGER_FILE *file;    // 0x08
-  CUT_TRIGGER_STATE *states; // 0x0c
-  NUGSCN *scene;             // 0x10
-  CUT_SCRIPT *scripts;       // 0x14
-  i8 params[32];             // 0x18
-  u32 flags;                 // 0x38
+  CUT_TRIGGER_SET *next; // 0x0
+  CUT_TRIGGER_SET *prev; // 0x4
+  union {
+    CUT_TRIGGER_FILE *file; // 0x8
+    Unk006ce780Defs *defs; // 0x8
+  };
+  union {
+    CUT_TRIGGER_STATE *states; // 0xc
+    Unk006ce780State *states_c; // 0xc
+  };
+  NUGSCN *scene; // 0x10
+  CUT_SCRIPT *scripts; // 0x14
+  i8 params[32]; // 0x18
+  u32 flags; // 0x38
 };
 
 struct CutTrigInst_s;
-struct CutUpdateScene_s;
+struct cut_scene_load_s;
 struct Unk6cf0c0Hdr;
+struct CutDrawScene_s;
+struct SwClipScene;
+struct CutLocStateList_s;
+struct CutRigidObjects_s;
+struct CutRigidScene_s;
+struct LkScene;
+struct CutRenderScene_s;
 typedef struct instnugcutscene_s {    // size 0xf8
   struct instnugcutscene_s *next; // 0x0
   struct instnugcutscene_s *previous; // 0x4
   char name[16]; // 0x8
   NUMTX matrix; // 0x18
   union {
-    CUT_SCENE_LOAD *scene; // 0x58
-    CutUpdateScene_s *scene_58; // 0x58
+    CsTimeScene *scene; // 0x58
+    cut_scene_load_s *scene_58; // 0x58
     i32 f58; // 0x58
+    void *scene_58_; // 0x58
+    CutDrawScene_s *scene_58__; // 0x58
+    SwClipScene *scene_58___; // 0x58
+    CutRigidScene_s *scene_58____; // 0x58
+    LkScene *scene_58_____; // 0x58
+    CutRenderScene_s *scene_58______; // 0x58
   };
   union {
-    CUT_SCENE_LOAD *saved_scene; // 0x5c
-    CutUpdateScene_s *saved_scene_5c; // 0x5c
+    CsTimeScene *saved_scene; // 0x5c
+    cut_scene_load_s *saved_scene_5c; // 0x5c
     i32 f5c; // 0x5c
   };
   union {
@@ -827,6 +867,9 @@ typedef struct instnugcutscene_s {    // size 0xf8
       u32 skipping : 1; // 0x88:30
       u32 flags_88_bit_31 : 1; // 0x88:31
     };
+    struct {
+      u32 flags_88_low : 13; // 0x88:0
+    };
   };
   union {
     u32 flags_8c; // 0x8c
@@ -861,6 +904,7 @@ typedef struct instnugcutscene_s {    // size 0xf8
     CUT_LOAD_RIGID_INSTANCE_SYSTEM *rigid_instance; // 0xa0
     void *rigid_instance_a0; // 0xa0
     i32 fa0; // 0xa0
+    CutRigidObjects_s *rigid_instance_a0_; // 0xa0
   };
   union {
     CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *character_instance; // 0xa4
@@ -871,11 +915,13 @@ typedef struct instnugcutscene_s {    // size 0xf8
     struct cut_load_locator_instance_system_s *locator_instance; // 0xa8
     void *locator_instance_a8; // 0xa8
     i32 fa8; // 0xa8
+    CutLocStateList_s *locator_instance_a8_; // 0xa8
   };
   union {
     CUT_LOAD_TRIGGER_INSTANCE *trigger_instance; // 0xac
     CutTrigInst_s *trigger_instance_ac; // 0xac
     i32 fac; // 0xac
+    void *trigger_instance_ac_; // 0xac
   };
   union {
     struct instnugcutscene_s *chained_instance; // 0xb0
@@ -908,12 +954,14 @@ typedef struct instnugcutscene_s {    // size 0xf8
   };
   u32 allocation_size; // 0xf0
   struct instnugcutscene_s *queued_stream_instance; // 0xf4
+
+  void Hold();
 } INSTNUGCUTSCENE;
 
 /* A cut scene the defragmenter tracks (instNuGCutSceneAddCleanUpItem). */
 typedef struct cut_cleanup_entry_s { // size 0x10
   void *handle;                      // 0x0
-  CUT_SCENE_LOAD *scene;             // 0x4
+  CsTimeScene *scene;             // 0x4
   f32 accumulated_duration;          // 0x8
   u8 flags;                          // 0xc
   u8 unknown_0d[3];                  // 0xd
@@ -1000,12 +1048,8 @@ struct LkState {
     CUT_LOOKAT_LOCATOR_INFO *locator; // 0x14
   };
 };
-struct LkInstance {
-  char pad0[0x58];
-  LkScene *scene;
-};
 // GLOBAL: LEGOBATMAN 0x00ad7588
-LkHier *(*NuCutSceneGetHGObj)(LkInstance *, i32);
+LkHier *(*NuCutSceneGetHGObj)(instnugcutscene_s *, i32);
 int FindUnk006ca380Item(LkHier *o, int type);
 int FindUnk006ca3c0Entry(LkHier *o, int id);
 
@@ -1025,22 +1069,16 @@ struct CutLocSys {
   u8 count;
   u8 type_count;
 };
-struct CutLocScene {
-  char pad0[0xc];
-  char *strings;
-  char pad10[0xc];
-  CutLocSys *locator_system;
-};
 
 // FUNCTION: LEGOBATMAN 0x006c9d70
-static void CutLocatorFixPtrs(CutLocScene *scene, i32 string_delta,
+static void CutLocatorFixPtrs(cut_scene_load_s *scene, i32 string_delta,
                               i32 relocation_delta, i32 mode) {
   CutLocSys *system;
   i32 i;
-  u32 old = (u32)scene->locator_system;
+  u32 old = (u32)scene->locator_system_1c_;
   if (old != 0) {
     system = (CutLocSys *)(old + string_delta);
-    scene->locator_system = system;
+    scene->locator_system_1c_ = system;
     system->locators =
         system->locators ? (CutLocEntry *)((u32)system->locators + string_delta)
                          : 0;
@@ -1075,24 +1113,18 @@ struct CutLocAni3View {
   char pad0[0x34];
   u8 *node_flags;
 };
-struct CutLocAni3Ref {
-  u8 pad_0[0x30 - 0x0];
-  nuvec_s translation; // 0x30
-  u8 pad_3c[0x50 - 0x3c];
-  CutLocAni3View *animation; // 0x50
-};
 struct CutAngVec3 {
   i32 x, y, z;
 };
 f32 *NuAnimCurveExtractAllNodeCurves_3(void *anim, i32 node, f32 frame,
                                        char *curve_mask);
 // FUNCTION: LEGOBATMAN 0x006c9e40
-f32 *PCCutLocatorAni3(CutLocAni3Ref *locator, numtx_s *matrix, f32 frame) {
+f32 *PCCutLocatorAni3(cut_load_locator_s *locator, numtx_s *matrix, f32 frame) {
   f32 *values =
-      NuAnimCurveExtractAllNodeCurves_3(locator->animation, 0, frame, 0);
+      NuAnimCurveExtractAllNodeCurves_3(locator->animation_50_, 0, frame, 0);
   nuvec_s translation;
   nuvec_s rotation;
-  if (locator->animation->node_flags[0] & 1) {
+  if (locator->animation_50_->node_flags[0] & 1) {
     CutAngVec3 angle;
     rotation.x = values[3];
     rotation.y = values[4];
@@ -1114,7 +1146,7 @@ f32 *PCCutLocatorAni3(CutLocAni3Ref *locator, numtx_s *matrix, f32 frame) {
   matrix->m21 = -matrix->m21;
   matrix->m23 = -matrix->m23;
   matrix->m32 = -matrix->m32;
-  NuMtxTranslate(matrix, &((CutLocAni3Ref *)locator)->translation);
+  NuMtxTranslate(matrix, &((cut_load_locator_s *)locator)->translation);
   return values;
 }
 
@@ -1128,7 +1160,7 @@ f32 *NuGCutLocatorCalcMtx(CUT_LOAD_LOCATOR *locator, f32 frame, NUMTX *matrix,
   NUVEC rotation;
   if (locator->animation != NULL) {
     if ((locator->animation->prefix.header.magic & 0xffffff00) == 0x414e4900) {
-      return PCCutLocatorAni3((CutLocAni3Ref *)locator, matrix, frame);
+      return PCCutLocatorAni3((cut_load_locator_s *)locator, matrix, frame);
     }
     curves = locator->animation->prefix.curves;
     types = locator->animation->prefix.curve_types;
@@ -1318,7 +1350,7 @@ static i32 CutFindLocatorFunction(char *name) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ca3f0
-void instGetLookAtLocatorInfo(LkInstance *instance, LkState *state) {
+void instGetLookAtLocatorInfo(instnugcutscene_s *instance, LkState *state) {
   LkLocator *locator = *(LkLocator **)((char *)state + 0x14);
   LkScene *scene;
   LkAnim *animations;
@@ -1331,7 +1363,7 @@ void instGetLookAtLocatorInfo(LkInstance *instance, LkState *state) {
   }
   character_id = locator->character_id;
   *(LkLocator **)((char *)state + 0x14) = 0;
-  scene = instance->scene;
+  scene = instance->scene_58_____;
   animations = scene->character_animations;
   for (i = 0; i < scene->character_system->count; ++i) {
     if ((u8)animations[i].character_id == character_id) {
@@ -1364,6 +1396,7 @@ void instGetLookAtLocatorInfo(LkInstance *instance, LkState *state) {
 }
 
 #include "../gameapi_types.h"
+#include "cutendinst_s.h"
 // GLOBAL: LEGOBATMAN 0x00ad7584
 GMemPool *g_Unk00ad7584;
 #define CUT_SOURCE_FILE                                                        \
@@ -1482,7 +1515,7 @@ i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 char *NuStrRChr(char *s, char c);
 // FUNCTION: LEGOBATMAN 0x006ca770
-void CutSceneLocatorFixUp(CUT_SCENE_LOAD *scene, i32 page) {
+void CutSceneLocatorFixUp(CsTimeScene *scene, i32 page) {
   CUT_LOAD_LOCATOR_SYSTEM *system = scene->locator_system;
   u32 i;
   for (i = 0; i < system->type_count; ++i) {
@@ -1816,7 +1849,7 @@ static void CutSceneLocatorVfxUpdate(CUT_LOAD_LOCATOR_SYSTEM *system,
 }
 
 // FUNCTION: LEGOBATMAN 0x006cafd0
-static void CutRigidFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta,
+static void CutRigidFixPtrs(CsTimeScene *scene, i32 string_delta,
                             i32 relocation_delta, i32 mode) {
   CUT_LOAD_RIGID_SYSTEM *system;
   i32 i;
@@ -1824,11 +1857,11 @@ static void CutRigidFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta,
     system = (CUT_LOAD_RIGID_SYSTEM *)((u32)scene->rigid_system + string_delta);
     scene->rigid_system = system;
     system->rigids =
-        system->rigids ? (CUT_LOAD_RIGID *)((u32)system->rigids + string_delta)
+        system->rigids ? (CutRigid_s *)((u32)system->rigids + string_delta)
                        : NULL;
     if (system->rigids != NULL) {
       for (i = 0; i < system->count; ++i) {
-        CUT_LOAD_RIGID *rigid = &system->rigids[i];
+        CutRigid_s *rigid = &system->rigids[i];
         if (rigid->name != NULL) {
           rigid->name = mode == 0 ? scene->strings + (u32)rigid->name - 1
                                   : (char *)((u32)rigid->name + string_delta);
@@ -1839,8 +1872,8 @@ static void CutRigidFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta,
                 (AnimFixHdr0072c390 *)rigid->animation, relocation_delta, mode,
                 0);
           }
-          rigid->state_animation =
-              StateAnimFixPtrs(rigid->state_animation, relocation_delta);
+          rigid->state_animation_50 =
+              StateAnimFixPtrs(rigid->state_animation_50, relocation_delta);
         }
       }
     }
@@ -1905,13 +1938,13 @@ static void CutSceneRigidFixUp(RfScene *scene, void *gscene) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006cb150
-static void CutSceneRigidFixUpExtra(void *gscene, CUT_SCENE_LOAD *scene) {
+static void CutSceneRigidFixUpExtra(void *gscene, CsTimeScene *scene) {
   CUT_LOAD_RIGID_SYSTEM *system = scene->rigid_system;
   nuhspecial_s handle;
   i32 i;
   if (gscene != 0) {
     for (i = 0; i < system->count; ++i) {
-      CUT_LOAD_RIGID *rigid = &system->rigids[i];
+      CutRigid_s *rigid = &system->rigids[i];
       if ((rigid->flags & CUTRIGID_FOUND) == 0) {
         if (NuSpecialFind((nugscn_s *)gscene, &handle, rigid->name, 1) != 0) {
           rigid->flags |= CUTRIGID_FOUND;
@@ -1969,11 +2002,11 @@ int Unk_KeepFUN_006cb1e0(CutObjView *obj, int dir) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006cb230
-void NuGCutRigidForceInstanced(CUT_SCENE_LOAD *scene) {
+void NuGCutRigidForceInstanced(CsTimeScene *scene) {
   CUT_LOAD_RIGID_SYSTEM *system = scene->rigid_system;
   if (system != NULL) {
     for (i32 i = 0; i < system->count; i++) {
-      CUT_LOAD_RIGID *rigid = &system->rigids[i];
+      CutRigid_s *rigid = &system->rigids[i];
       rigid->flags |= CUTRIGID_INSTANCED;
     }
   }
@@ -1990,7 +2023,7 @@ static void FUN_006c8d20(...) {}
 void Unk_HookUser_006c8d20(void *p) { FUN_006c8d20(p); }
 
 // FUNCTION: LEGOBATMAN 0x006cb260
-static CUT_LOAD_RIGID_INSTANCE_SYSTEM *FUN_006cb260(CUT_SCENE_LOAD *scene,
+static CUT_LOAD_RIGID_INSTANCE_SYSTEM *FUN_006cb260(CsTimeScene *scene,
                                                     VARIPTR *buffer,
                                                     nugscn_s *gscene,
                                                     i32 forced) {
@@ -2014,7 +2047,7 @@ static CUT_LOAD_RIGID_INSTANCE_SYSTEM *FUN_006cb260(CUT_SCENE_LOAD *scene,
           system->count * 16, 1, (i32)CUT_SOURCE_FILE, 0x12e4);
     }
     for (i = 0; i < system->count; ++i) {
-      CUT_LOAD_RIGID *rigid = &system->rigids[i];
+      CutRigid_s *rigid = &system->rigids[i];
       CUT_LOAD_RIGID_INSTANCE *target = &instance->rigids[i];
       if (forced) {
         FUN_006c8d20();
@@ -2059,7 +2092,7 @@ static CUT_LOAD_RIGID_INSTANCE_SYSTEM *FUN_006cb260(CUT_SCENE_LOAD *scene,
 void Unk_006cb430(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006cb440
-void PCCutRigidAni3(cut_load_rigid_s *rigid, f32 frame, numtx_s *matrix) {
+void PCCutRigidAni3(CutRigid_s *rigid, f32 frame, numtx_s *matrix) {
   f32 *values =
       NuAnimCurveExtractAllNodeCurves_3(rigid->animation_4c, 0, frame, 0);
   u32 flags = rigid->animation_4c->node_flags[0];
@@ -2098,7 +2131,7 @@ void PCCutRigidAni3(cut_load_rigid_s *rigid, f32 frame, numtx_s *matrix) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006cb570
-void NuGCutRigidCalcMtx(CUT_LOAD_RIGID *rigid, f32 frame, NUMTX *matrix) {
+void NuGCutRigidCalcMtx(CutRigid_s *rigid, f32 frame, NUMTX *matrix) {
   NUANIM_TIME2 time;
   DWA_CURVE_CELL *curves;
   i8 *types;
@@ -2107,7 +2140,7 @@ void NuGCutRigidCalcMtx(CUT_LOAD_RIGID *rigid, f32 frame, NUMTX *matrix) {
   NUVEC scale;
   if (rigid->animation != NULL) {
     if ((rigid->animation->prefix.header.magic & 0xffffff00) == 0x414e4900) {
-      PCCutRigidAni3((cut_load_rigid_s *)rigid, frame, matrix);
+      PCCutRigidAni3((CutRigid_s *)rigid, frame, matrix);
       return;
     }
     types = rigid->animation->prefix.curve_types;
@@ -2170,7 +2203,7 @@ CutSceneRigidSysReset(CUT_LOAD_RIGID_INSTANCE_SYSTEM *states,
                       CUT_LOAD_RIGID_SYSTEM *system) {
   u32 i;
   for (i = 0; i < system->count; ++i) {
-    CUT_LOAD_RIGID *rigid = &system->rigids[i];
+    CutRigid_s *rigid = &system->rigids[i];
     CUT_LOAD_RIGID_INSTANCE *state = &states->rigids[i];
     state->state_index = 0;
     if ((rigid->flags & CUTRIGID_FOUND) != 0) {
@@ -2217,7 +2250,7 @@ static void CutSceneRigidSysStart(CUT_LOAD_RIGID_INSTANCE_SYSTEM *states,
                                   CUT_LOAD_RIGID_SYSTEM *system) {
   u32 i;
   for (i = 0; i < system->count; ++i) {
-    CUT_LOAD_RIGID *rigid = &system->rigids[i];
+    CutRigid_s *rigid = &system->rigids[i];
     CUT_LOAD_RIGID_INSTANCE *state = &states->rigids[i];
     state->state_index = 0;
     if ((rigid->flags & CUTRIGID_FOUND) != 0 &&
@@ -2231,7 +2264,7 @@ static void CutSceneRigidSysStart(CUT_LOAD_RIGID_INSTANCE_SYSTEM *states,
 i32 instNuGCutGetNextRigidInfo(INSTNUGCUTSCENE *instance, f32 frame, i32 index,
                                NUMTX *matrix, nuhspecial_s *special) {
   CUT_LOAD_RIGID_SYSTEM *system = instance->scene->rigid_system;
-  CUT_LOAD_RIGID *rigid;
+  CutRigid_s *rigid;
   CUT_LOAD_RIGID_INSTANCE *object;
   if (system == NULL) {
     return 0;
@@ -2252,7 +2285,7 @@ i32 instNuGCutGetNextRigidInfo(INSTNUGCUTSCENE *instance, f32 frame, i32 index,
 }
 
 // FUNCTION: LEGOBATMAN 0x006cb9c0
-static void CutCharacterFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta,
+static void CutCharacterFixPtrs(CsTimeScene *scene, i32 string_delta,
                                 i32 relocation_delta, i32 mode) {
   CUT_LOAD_CHARACTER_SYSTEM *system;
   i32 i;
@@ -2360,12 +2393,6 @@ struct EndCharScene {
 struct EndCharInstSys {
   EndCharState *characters;
 };
-struct EndCharInstance {
-  char pad0[0x58];
-  EndCharScene *scene;
-  char pad1[0xa4 - 0x5c];
-  EndCharInstSys *character_instance;
-};
 typedef void (*EndCharEvalFn)(void *, void *, void *, void *, f32);
 extern int nu_current_thread_id;
 
@@ -2387,7 +2414,7 @@ void __fastcall Unk_006cbb30(void *cs) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006cbb40
-static CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *FUN_006cbb40(CUT_SCENE_LOAD *scene,
+static CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *FUN_006cbb40(CsTimeScene *scene,
                                                         VARIPTR *buffer) {
   CUT_LOAD_CHARACTER_SYSTEM *system = scene->character_system;
   CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *instance = NULL;
@@ -2440,9 +2467,9 @@ static void GCutsceneFireItemCallback2(GCutscene *cs, float t, void *user) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006cbd70
-void CutSceneEndCharactersPC(EndCharInstance *owner, f32 frame) {
-  EndCharInstance *instance = owner;
-  EndCharScene *scene = instance->scene;
+void CutSceneEndCharactersPC(CutEndInst_s *owner, f32 frame) {
+  CutEndInst_s *instance = owner;
+  EndCharScene *scene = instance->scene_58;
   EndCharSys *system = scene->character_system;
   EndCharInstSys *characters = instance->character_instance;
   i32 i;
@@ -2719,7 +2746,7 @@ extern "C" void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame,
 
 // FUNCTION: LEGOBATMAN 0x006cc600
 void Unk_006cc600(i32 value) {
-  NuCutSceneGetHGObj = (LkHier * (*)(LkInstance *, i32)) value;
+  NuCutSceneGetHGObj = (LkHier * (*)(instnugcutscene_s *, i32)) value;
 }
 
 // FUNCTION: LEGOBATMAN 0x006cc610
@@ -2804,7 +2831,7 @@ void GCutsceneSetCallback_ad75b4(GCutsceneCallback fn) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006cc6f0
-static void CutTriggerFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta) {
+static void CutTriggerFixPtrs(CsTimeScene *scene, i32 string_delta) {
   CUT_LOAD_TRIGGER_SYSTEM *system = scene->trigger_system;
   i32 i;
   if (system != NULL) {
@@ -2825,7 +2852,7 @@ static void CutTriggerFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta) {
     }
   }
 }
-void Unk_KeepCutTriggerFixPtrs(CUT_SCENE_LOAD *scene, i32 string_delta) {
+void Unk_KeepCutTriggerFixPtrs(CsTimeScene *scene, i32 string_delta) {
   CutTriggerFixPtrs(scene, string_delta);
 }
 
@@ -2853,7 +2880,7 @@ struct TfOwner {
   TfEntry *entries;
 };
 // FUNCTION: LEGOBATMAN 0x006cc760
-static void CutSceneTriggerFixUp(CUT_SCENE_LOAD *scene,
+static void CutSceneTriggerFixUp(CsTimeScene *scene,
                                  CUT_LOAD_TRIGGER_OWNER *owner) {
   CUT_LOAD_TRIGGER_SYSTEM *system = scene->trigger_system;
   i32 i;
@@ -3026,10 +3053,10 @@ CUT_CLEANUP_ENTRY *g_Defrag_ad7538;
 i32 g_cutAnyFlagged_ad7540;
 // GLOBAL: LEGOBATMAN 0x00ad75d8
 i32 g_Defrag_ad75d8;
-struct CutCleanupInst_s;
-struct CutCleanupScene_s;
+struct instnugcutscene_s;
+struct cut_scene_load_s;
 // GLOBAL: LEGOBATMAN 0x00ad74f8
-CutCleanupInst_s *(*g_Defrag_ad74f8)(i32 handle, CutCleanupScene_s *scene,
+instnugcutscene_s *(*g_Defrag_ad74f8)(i32 handle, cut_scene_load_s *scene,
                                      u32 *cursor);
 // GLOBAL: LEGOBATMAN 0x00ad753c
 void (*g_Defrag_ad753c)(i32 handle);
@@ -3038,7 +3065,7 @@ void (*g_Defrag_ad753c)(i32 handle);
 void instNuGCutSceneResetCleanUp(
     void *list_storage, void *cut_base, void *cut_end, void *inst_base,
     void *inst_end, INSTNUGCUTSCENE *(*get_inst)(void *),
-    INSTNUGCUTSCENE *(*create_inst)(void *, CUT_SCENE_LOAD *, VARIPTR *),
+    INSTNUGCUTSCENE *(*create_inst)(void *, CsTimeScene *, VARIPTR *),
     void (*inst_destroyed)(void *)) {
   g_Defrag_ad7538 = (CUT_CLEANUP_ENTRY *)(((u32)list_storage + 3) & ~3);
   g_Defrag_ad7500 = g_Defrag_ad7538;
@@ -3047,7 +3074,7 @@ void instNuGCutSceneResetCleanUp(
   g_Defrag_ad752c = inst_base;
   g_Defrag_ad7524 = inst_end;
   g_Defrag_ad7530 = get_inst;
-  (*(INSTNUGCUTSCENE * (**)(void *, CUT_SCENE_LOAD *, VARIPTR *)) &
+  (*(INSTNUGCUTSCENE * (**)(void *, CsTimeScene *, VARIPTR *)) &
    g_Defrag_ad74f8) = create_inst;
   (*(void (**)(void *)) & g_Defrag_ad753c) = inst_destroyed;
   g_Defrag_ad75d8 = 0;
@@ -3081,7 +3108,7 @@ void DisplayCutSceneMemory(void) {
   CUT_CLEANUP_ENTRY *entry;
   CUT_CLEANUP_ENTRY *end;
   INSTNUGCUTSCENE *instance;
-  CUT_SCENE_LOAD *scene;
+  CsTimeScene *scene;
   f32 scale;
   f32 start_x;
   f32 end_x;
@@ -3225,11 +3252,6 @@ struct Unk006ce780State {
   unsigned char b0, b1, b2, b3;
 };
 
-struct Unk006ce780 {
-  unsigned char pad[8];
-  Unk006ce780Defs *defs;
-  Unk006ce780State *states;
-};
 
 static f32 CutTriggerFabs(f32 f) {
   u32 b = *(u32 *)&f & 0x7fffffff;
@@ -3237,7 +3259,6 @@ static f32 CutTriggerFabs(f32 f) {
 }
 
 #include "../../nu2api/nufile/nufpar.h"
-#include "cutendinst_s.h"
 
 union CutVariPtr {
   u32 addr;
@@ -3896,35 +3917,35 @@ i32 CutTriggerSetTest(CUT_TRIGGER_SET *set, char *name, NUVEC *pos, f32 radius,
 void Unk_006ce700(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ce780
-void CutTriggerEnable(Unk006ce780 *cs, const char *name) {
+void CutTriggerEnable(cut_trigger_set_s *cs, const char *name) {
   Unk006ce780Defs *d = cs->defs;
   int i;
   for (i = 0; i < d->count; i++) {
     if (NuStrICmp(d->triggers[i].name, name) == 0) {
-      cs->states[i].b2 = 0xff;
+      cs->states_c[i].b2 = 0xff;
       return;
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x006ce7d0
-int CutTriggerIsPulled(Unk006ce780 *cs, const char *name) {
+int CutTriggerIsPulled(cut_trigger_set_s *cs, const char *name) {
   Unk006ce780Defs *d = cs->defs;
   int i;
   for (i = 0; i < d->count; i++) {
     if (NuStrICmp(d->triggers[i].name, name) == 0)
-      return cs->states[i].b3 & 1;
+      return cs->states_c[i].b3 & 1;
   }
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x006ce830
-void CutTriggerPull(Unk006ce780 *cs, const char *name) {
+void CutTriggerPull(cut_trigger_set_s *cs, const char *name) {
   Unk006ce780Defs *d = cs->defs;
   int i;
   for (i = 0; i < d->count; i++) {
     if (NuStrICmp(d->triggers[i].name, name) == 0) {
-      cs->states[i].b3 |= 1;
+      cs->states_c[i].b3 |= 1;
       return;
     }
   }
@@ -3979,19 +4000,19 @@ static void NuGCutSceneFixPtrs(cut_scene_load_s *scene, i32 relocation_delta,
     CutCameraFixPtrs(scene, scene->string_delta, relocation_delta, mode);
   }
   if (scene->locator_system_1c != 0) {
-    CutLocatorFixPtrs((CutLocScene *)scene, scene->string_delta,
+    CutLocatorFixPtrs((cut_scene_load_s *)scene, scene->string_delta,
                       relocation_delta, mode);
   }
   if (scene->rigid_system_14 != 0) {
-    CutRigidFixPtrs((CUT_SCENE_LOAD *)scene, scene->string_delta,
+    CutRigidFixPtrs((CsTimeScene *)scene, scene->string_delta,
                     relocation_delta, mode);
   }
   if (scene->character_system_18 != 0) {
-    CutCharacterFixPtrs((CUT_SCENE_LOAD *)scene, scene->string_delta,
+    CutCharacterFixPtrs((CsTimeScene *)scene, scene->string_delta,
                         relocation_delta, mode);
   }
   if (scene->trigger_system_24 != 0) {
-    CutTriggerFixPtrs((CUT_SCENE_LOAD *)scene, scene->string_delta);
+    CutTriggerFixPtrs((CsTimeScene *)scene, scene->string_delta);
   }
   scene->bounds_20 =
       scene->bounds_20 ? (char *)((u32)scene->bounds_20 + scene->string_delta) : 0;
@@ -4001,7 +4022,7 @@ extern "C" int NuFileLoadBuffer(char *filepath, void *buf, int buf_size);
 void NuStrSubstituteString(char *dst, char *src, char *search,
                            char *replacement);
 // FUNCTION: LEGOBATMAN 0x006c9130
-void CutSceneRemapFocus(CUT_SCENE_LOAD *scene, VARIPTR *buffer) {
+void CutSceneRemapFocus(CsTimeScene *scene, VARIPTR *buffer) {
   CUT_LOAD_LOCATOR *locator;
   i32 i;
   if ((scene->version & 0xff) < 5 || scene->camera_system == NULL ||
@@ -4030,7 +4051,7 @@ void *FUN_006ce9a0(char *path, VARIPTR *buffer, VARIPTR *end,
   char filename[1024];
   i32 capacity = end->addr - buffer->addr;
   i32 size;
-  CUT_SCENE_LOAD *scene;
+  CsTimeScene *scene;
   u32 addr;
 
   NuFileExtConvert(filename, path, 1024);
@@ -4044,7 +4065,7 @@ void *FUN_006ce9a0(char *path, VARIPTR *buffer, VARIPTR *end,
   if (size == 0) {
     return NULL;
   }
-  scene = (CUT_SCENE_LOAD *)buffer->void_ptr;
+  scene = (CsTimeScene *)buffer->void_ptr;
   if (scene->version >= 10) {
     if ((scene->version & 0xff) <= 7) {
       *(f32 *)((u8 *)scene + 0x5c) = 0.0f;
@@ -4143,7 +4164,7 @@ void *FUN_006ce9a0(char *path, VARIPTR *buffer, VARIPTR *end,
 }
 
 // FUNCTION: LEGOBATMAN 0x006cec50
-void *NuGCutSceneLoadAddr(char *path, CUT_SCENE_LOAD *scene, i32 loaded_size,
+void *NuGCutSceneLoadAddr(char *path, CsTimeScene *scene, i32 loaded_size,
                           VARIPTR *buffer, VARIPTR *end,
                           i32 no_stream_buffers) {
   if (scene->version >= 10) {
@@ -4282,41 +4303,29 @@ struct CutSceneView_ced80 {
 };
 void CutSceneRigidFixUpExtra(void *scene, void *gscene);
 
-struct CutFixView {
-  i32 version;
-  char pad4[0x10];
-  void *rigid_system;
-  void *character_system;
-  void *locator_system;
-  char pad20[4];
-  TfSys *trigger_system;
-  char pad28[0x1c];
-  void *scene;
-  void *extra_scene;
-};
 // (CutSceneRigidFixUp defined above)
 
 // FUNCTION: LEGOBATMAN 0x006ced10
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page) {
-  CutFixView *scene = (CutFixView *)asset;
+  cut_scene_load_s *scene = (cut_scene_load_s *)asset;
   if (scene != 0) {
     if (scene->version >= 2) {
-      scene->scene = gscene;
+      scene->scene_44 = gscene;
       scene->extra_scene = extra_scene;
     }
-    if (scene->rigid_system != 0) {
+    if (scene->rigid_system_14 != 0) {
       CutSceneRigidFixUp((RfScene *)scene, gscene);
     }
-    if (scene->character_system != 0) {
+    if (scene->character_system_18 != 0) {
       if (g_cutsceneCallback_ad759c != 0) {
         g_cutsceneCallback_ad759c(scene);
       }
     }
-    if (scene->locator_system != 0) {
+    if (scene->locator_system_1c != 0) {
       CutSceneLocatorFixUp((cut_scene_load_s *)scene, page);
     }
-    if (scene->trigger_system != 0 && extra_scene != NULL) {
-      CutSceneTriggerFixUp((CUT_SCENE_LOAD *)scene,
+    if (scene->trigger_system_24_ != 0 && extra_scene != NULL) {
+      CutSceneTriggerFixUp((CsTimeScene *)scene,
                            (CUT_LOAD_TRIGGER_OWNER *)extra_scene);
     }
   }
@@ -4324,7 +4333,7 @@ void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page) {
 
 // FUNCTION: LEGOBATMAN 0x006ced80
 extern "C" void NuGCutSceneFixUpExtra(void *asset, NUGSCN *gscene) {
-  CUT_SCENE_LOAD *scene = (CUT_SCENE_LOAD *)asset;
+  CsTimeScene *scene = (CsTimeScene *)asset;
   if (scene != NULL && scene->rigid_system != NULL) {
     CutSceneRigidFixUpExtra(gscene, scene);
   }
@@ -4338,20 +4347,14 @@ i32 Unk_006ceda0(CutObjView *obj, i32 dir) {
   return 0;
 }
 
-struct Unk006c9ca0Out {
-  u32 w0;
-  u32 data;
-  u32 w8;
-  u32 wc;
-};
 
 // Stand-in for 0x006c9ca0 (lives in unk_006c8f30.cpp): gives FUN_006cedc0 its
 // register convention.
-static Unk006c9ca0Out *Unk_006c9ca0(i32 *count, u32 *arena) {
-  Unk006c9ca0Out *out = 0;
+static cut_load_camera_instance_s *Unk_006c9ca0(i32 *count, u32 *arena) {
+  cut_load_camera_instance_s *out = 0;
   if (count != 0 && *count != 0) {
     if (arena != 0) {
-      out = (Unk006c9ca0Out *)((*arena + 0xf) & 0xfffffff0);
+      out = (cut_load_camera_instance_s *)((*arena + 0xf) & 0xfffffff0);
       *arena = (u32)(out + 1);
       out->w0 = 0;
       out->data = 0;
@@ -4362,7 +4365,7 @@ static Unk006c9ca0Out *Unk_006c9ca0(i32 *count, u32 *arena) {
       *arena += *count * 4;
       memset((void *)out->data, 0, *count * 4);
     } else {
-      out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
+      out = (cut_load_camera_instance_s *)g_Unk00ad7584->FUN_00589260(
           0x10, 1, (i32)CUT_SOURCE_FILE, 0xbb4);
       out->data = (u32)g_Unk00ad7584->FUN_00589260(*count * 4, 1,
                                                    (i32)CUT_SOURCE_FILE, 0xbb5);
@@ -4373,7 +4376,7 @@ static Unk006c9ca0Out *Unk_006c9ca0(i32 *count, u32 *arena) {
 
 // FUNCTION: LEGOBATMAN 0x006cedc0
 static void FUN_006cedc0(char *name, VARIPTR *buffer, INSTNUGCUTSCENE *instance,
-                         CUT_SCENE_LOAD *scene, nugscn_s *gscene,
+                         CsTimeScene *scene, nugscn_s *gscene,
                          CUT_LOAD_TRIGGER_OWNER *extra, VARIPTR *limit) {
   if (scene != NULL) {
     instance->scene = scene;
@@ -4431,7 +4434,7 @@ Unk_00ad75f0_s g_unk00ad75f0;
 // FUNCTION: LEGOBATMAN 0x006ceef0
 struct instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
                                        VARIPTR *buffer, i32 c, i32 d) {
-  CUT_SCENE_LOAD *scene = (CUT_SCENE_LOAD *)asset;
+  CsTimeScene *scene = (CsTimeScene *)asset;
   INSTNUGCUTSCENE *instance = NULL;
   if (scene != NULL) {
     if (buffer != NULL) {
@@ -4624,7 +4627,7 @@ void instNuGCutScenePlay(INSTNUGCUTSCENE *instance, i32 forward) {
 // Stand-in for 0x006c9c40 (lives in unk_006c8f30.cpp): gives the
 // instNuGCutScene matrix setters its register convention.
 static void NuGCutSceneUpdateMtx(INSTNUGCUTSCENE *instance, NUMTX *matrix) {
-  CUT_SCENE_LOAD *scene = instance->scene;
+  CsTimeScene *scene = instance->scene;
   if (scene->bounds != NULL) {
     instance->center.x =
         (f32)((scene->bounds->max.x + scene->bounds->min.x) * 0.5);
@@ -4679,23 +4682,6 @@ struct CsAppCommand {
   char *name;
   void (*fn)(char *);
 };
-struct CsInstance {
-  CsInstance *next; // 0x0
-  u8 pad_4[0x8 - 0x4];
-  char name[1]; // 0x8
-  u8 pad_9[0x58 - 0x9];
-  void *scene; // 0x58
-  u8 pad_5c[0x88 - 0x5c];
-  union {
-    u32 flags_88; // 0x88
-    struct {
-      u32 flags_88_low : 13; // 0x88:0
-      i32 repeat_count : 5; // 0x88:13
-    };
-  };
-  u8 pad_8c[0xb0 - 0x8c];
-  CsInstance *chained_instance; // 0xb0
-};
 extern CsAppCommand *g_unk00ad75dc;
 void instNuGCutScenePlay(INSTNUGCUTSCENE *instance, i32 forward);
 
@@ -4740,7 +4726,7 @@ void instNuGCutSceneServiceLoad(void) {
   VARIPTR buffer;
   VARIPTR buffer_end;
   INSTNUGCUTSCENE *instance;
-  CUT_SCENE_LOAD *stream;
+  CsTimeScene *stream;
 
   if (CutSceneLoadingInstance == 0 || g_unk00ad75cc != 0 ||
       CutSceneLoadingInstance->scene == 0) {
@@ -4774,7 +4760,7 @@ void instNuGCutSceneServiceLoad(void) {
   if (CutSceneLoadingInstance->stream_index == 0 &&
       (CutSceneLoadingInstance->scene->flags & 8) != 0) {
     instNuGCutSceneSwapBuffers((Unk006c9a80Obj *)CutSceneLoadingInstance, 1);
-    stream = (CUT_SCENE_LOAD *)CutSceneLoadingInstance->scene->stream_buffer_1;
+    stream = (CsTimeScene *)CutSceneLoadingInstance->scene->stream_buffer_1;
     if (g_unk0099f174 < 2) {
       copyAnims(CutSceneLoadingInstance->scene, stream);
     } else {
@@ -5083,7 +5069,7 @@ static void CutSceneLocatorLookAtUpdate(CUT_LOAD_LOCATOR_INSTANCE *instance,
     return;
   }
   state = (LkState *)instance->effect.index;
-  instGetLookAtLocatorInfo((LkInstance *)owner, (LkState *)state);
+  instGetLookAtLocatorInfo((instnugcutscene_s *)owner, (LkState *)state);
   if (state->character == 0 || state->hierarchy_0 == NULL) {
     return;
   }
@@ -5203,11 +5189,11 @@ static void CutSceneLocatorLookAtUpdate(CUT_LOAD_LOCATOR_INSTANCE *instance,
 }
 
 // FUNCTION: LEGOBATMAN 0x006d02e0
-CUT_SCENE_LOAD *RelocateCutScene(CUT_SCENE_LOAD *source, VARIPTR *buffer) {
-  CUT_SCENE_LOAD *scene;
+CsTimeScene *RelocateCutScene(CsTimeScene *source, VARIPTR *buffer) {
+  CsTimeScene *scene;
   i32 delta;
   buffer->addr = (buffer->addr + 3) & ~3;
-  scene = (CUT_SCENE_LOAD *)buffer->void_ptr;
+  scene = (CsTimeScene *)buffer->void_ptr;
   delta = (i32)scene - (i32)source;
   if (delta != 0) {
     source->string_delta = delta;
@@ -5221,8 +5207,8 @@ CUT_SCENE_LOAD *RelocateCutScene(CUT_SCENE_LOAD *source, VARIPTR *buffer) {
 
 // FUNCTION: LEGOBATMAN 0x006d0330
 void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *set) {
-  CsInstance *instance;
-  CsInstance *chain;
+  instnugcutscene_s *instance;
+  instnugcutscene_s *chain;
   nuhspecial_s special;
   CsAppCommand *command;
   i32 count;
@@ -5231,7 +5217,7 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
     done = 0;
     switch (node->type) {
     case 0:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
       if (instance != NULL) {
         instNuGCutSceneStart((INSTNUGCUTSCENE *)instance);
         done = 1;
@@ -5239,7 +5225,7 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       FUN_006c8d40(node->a_8.name);
       break;
     case 1:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
       if (instance != NULL) {
         instNuGCutScenePlay((INSTNUGCUTSCENE *)instance, node->b_c.value);
         done = 1;
@@ -5251,10 +5237,10 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       }
       break;
     case 2:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
-      chain = (CsInstance *)instNuGCutSceneFindActive(node->b_c.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
+      chain = (instnugcutscene_s *)instNuGCutSceneFindActive(node->b_c.name);
       if (instance != NULL && chain != NULL) {
-        if (instance->scene == NULL) {
+        if (instance->scene_58_ == NULL) {
           FUN_006c8d20();
         }
         instance->chained_instance = chain;
@@ -5263,7 +5249,7 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       FUN_006c8d40(node->a_8.name, node->b_c.name);
       break;
     case 3:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
       if (instance != NULL) {
         count = node->b_c.value;
         if (count > 31) {
@@ -5276,7 +5262,7 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       FUN_006c8d40(node->a_8.name, node->b_c.value);
       break;
     case 4:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
       if (instance != NULL) {
         Unk_006cf0c0((instnugcutscene_s *)instance);
         done = 1;
@@ -5332,7 +5318,7 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       FUN_006c8d40((char *)(node->a_8.param), node->b_c.value);
       break;
     case 10:
-      if (CutTriggerIsPulled((Unk006ce780 *)set, node->a_8.name) != 0) {
+      if (CutTriggerIsPulled((cut_trigger_set_s *)set, node->a_8.name) != 0) {
         FUN_006c8d40(node->a_8.name);
         CutScriptExecute(node->b_c.block, scene, set);
       } else {
@@ -5341,11 +5327,11 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       }
       break;
     case 11:
-      CutTriggerEnable((Unk006ce780 *)set, node->a_8.name);
+      CutTriggerEnable((cut_trigger_set_s *)set, node->a_8.name);
       FUN_006c8d40(node->a_8.name);
       continue;
     case 12:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
       if (instance != NULL) {
         instance->flags_88 |= 4;
         done = 1;
@@ -5353,7 +5339,7 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
       FUN_006c8d40(node->a_8.name);
       break;
     case 13:
-      instance = (CsInstance *)instNuGCutSceneFindActive(node->a_8.name);
+      instance = (instnugcutscene_s *)instNuGCutSceneFindActive(node->a_8.name);
       if (instance != NULL) {
         instance->flags_88 &= ~4;
         done = 1;
@@ -5593,15 +5579,6 @@ struct CutLocLocator_s {
 };
 
 struct CutRigidAnim_s;
-struct CutRigid_s {
-  char pad0[0x50];
-  void *state_animation; // 0x50
-  u32 pad54;
-  u8 flags;         // 0x58
-  u8 uses_locator;  // 0x59
-  u8 locator_index; // 0x5a
-  u8 pad5b;
-};
 struct CutRigidSys_s {
   CutRigid_s *rigids; // 0x0
   u16 count;          // 0x4
@@ -5624,27 +5601,13 @@ struct CutRigidScene_s {
 struct CutLocStateList_s {
   cut_load_locator_instance_s *locators;
 };
-struct CutRigidInst_s {
-  char pad0[0x18];
-  numtx_s matrix;         // 0x18
-  CutRigidScene_s *scene; // 0x58
-  char pad5c[0x88 - 0x5c];
-  u32 flags_88;
-  u32 flags_8c;
-  char pad90[0xa0 - 0x90];
-  CutRigidObjects_s *rigid_instance; // 0xa0
-  u32 pada4;
-  CutLocStateList_s *locator_instance; // 0xa8
-  char padac[0xe8 - 0xac];
-  f32 alpha; // 0xe8
-};
 
 // FUNCTION: LEGOBATMAN 0x006d0ce0
 void FUN_006d0ce0(void *inst_p, f32 frame, i32 paused) {
-  CutRigidInst_s *inst = (CutRigidInst_s *)inst_p;
-  CutRigidScene_s *scene = inst->scene;
+  instnugcutscene_s *inst = (instnugcutscene_s *)inst_p;
+  CutRigidScene_s *scene = inst->scene_58____;
   CutRigidSys_s *system = scene->rigid_system;
-  CutRigidObjects_s *objects = inst->rigid_instance;
+  CutRigidObjects_s *objects = inst->rigid_instance_a0_;
   u8 visible = 0;
   i32 i;
   for (i = 0; i < system->count; ++i) {
@@ -5669,7 +5632,7 @@ void FUN_006d0ce0(void *inst_p, f32 frame, i32 paused) {
     if (NuSpecialGetVisibilityFn(&object->special) == 0) {
       continue;
     }
-    NuGCutRigidCalcMtx((cut_load_rigid_s *)rigid, frame, &matrix);
+    NuGCutRigidCalcMtx((CutRigid_s *)rigid, frame, &matrix);
     if (inst->flags_88 & 0x80) {
       NuMtxMul(&matrix, &matrix, &inst->matrix);
     }
@@ -5677,7 +5640,7 @@ void FUN_006d0ce0(void *inst_p, f32 frame, i32 paused) {
     if (NuSpecialGetVisibilityFn(&object->special) != 0 &&
         rigid->locator_index != 0xff) {
       CutLocSys_s *locators = scene->locator_system;
-      CutLocStateList_s *states = inst->locator_instance;
+      CutLocStateList_s *states = inst->locator_instance_a8_;
       for (i32 j = 0; j < rigid->uses_locator; ++j) {
         i32 index = rigid->locator_index + j;
         FUN_006d0ba0(
@@ -5703,10 +5666,10 @@ void Unk_InlineUser_006d0e90(void *inst, f32 frame) {
 
 // FUNCTION: LEGOBATMAN 0x006d0eb0
 void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
-  CutRigidInst_s *inst = (CutRigidInst_s *)inst_p;
-  CutRigidScene_s *scene = inst->scene;
+  instnugcutscene_s *inst = (instnugcutscene_s *)inst_p;
+  CutRigidScene_s *scene = inst->scene_58____;
   CutRigidSys_s *system = scene->rigid_system;
-  CutRigidObjects_s *objects = inst->rigid_instance;
+  CutRigidObjects_s *objects = inst->rigid_instance_a0_;
   u8 visible;
   i32 i;
   for (i = 0; i < system->count; ++i) {
@@ -5724,7 +5687,7 @@ void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
     if (object->visible == 0) {
       continue;
     }
-    NuGCutRigidCalcMtx((cut_load_rigid_s *)rigid, frame, &matrix);
+    NuGCutRigidCalcMtx((CutRigid_s *)rigid, frame, &matrix);
     if (inst->flags_88 & 0x80) {
       NuMtxMul(&matrix, &matrix, &inst->matrix);
     }
@@ -5741,7 +5704,7 @@ void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
     }
     if (rigid->locator_index != 0xff) {
       CutLocSys_s *locators = scene->locator_system;
-      CutLocStateList_s *states = inst->locator_instance;
+      CutLocStateList_s *states = inst->locator_instance_a8_;
       for (i32 j = 0; j < rigid->uses_locator; ++j) {
         i32 index = rigid->locator_index + j;
         FUN_006d0ba0(
@@ -5780,56 +5743,41 @@ struct CutDrawScene_s {
   char pad0[8];
   f32 duration;
 };
-struct CutDrawInst_s {
-  char pad0[0x58];
-  CutDrawScene_s *scene; // 0x58
-  char pad5c[0x88 - 0x5c];
-  u32 flags_88;
-  u32 flags_8c;
-  f32 current_frame; // 0x90
-  f32 render_frame;  // 0x94
-  char pad98[4];
-  void *camera_instance;    // 0x9c
-  void *rigid_instance;     // 0xa0
-  void *character_instance; // 0xa4
-  void *locator_instance;   // 0xa8
-  void *trigger_instance;   // 0xac
-};
 
 // FUNCTION: LEGOBATMAN 0x006d1080
-void FUN_006d1080(CutDrawInst_s *instance) {
+void FUN_006d1080(instnugcutscene_s *instance) {
   instance->render_frame = instance->current_frame;
-  CutDrawScene_s *scene = instance->scene;
+  CutDrawScene_s *scene = instance->scene_58__;
   if (instance->flags_88 & 0x40000) {
-    if (g_unk0099f178 != 0 && instance->camera_instance != NULL) {
+    if (g_unk0099f178 != 0 && instance->camera_instance_9c != NULL) {
       FUN_006cf820((instnugcutscene_s *)instance,
                    scene->duration - instance->current_frame);
     }
-    if (g_unk0099f180 != 0 && instance->character_instance != NULL) {
+    if (g_unk0099f180 != 0 && instance->character_instance_a4 != NULL) {
       GCutsceneFireItemCallback2((GCutscene *)instance,
                                  scene->duration - instance->render_frame,
                                  (void *)1);
     }
-    if (instance->trigger_instance != NULL) {
+    if (instance->trigger_instance_ac_ != NULL) {
       CutSceneTriggerSysUpdate((INSTNUGCUTSCENE *)instance,
                                scene->duration - instance->render_frame);
     }
-    if (g_unk0099f17c != 0 && instance->rigid_instance != NULL) {
+    if (g_unk0099f17c != 0 && instance->rigid_instance_a0 != NULL) {
       FUN_006d0ce0(instance, scene->duration - instance->render_frame, 1);
     }
   } else {
-    if (g_unk0099f178 != 0 && instance->camera_instance != NULL) {
+    if (g_unk0099f178 != 0 && instance->camera_instance_9c != NULL) {
       FUN_006cf820((instnugcutscene_s *)instance, instance->current_frame);
     }
-    if (g_unk0099f180 != 0 && instance->character_instance != NULL) {
+    if (g_unk0099f180 != 0 && instance->character_instance_a4 != NULL) {
       GCutsceneFireItemCallback2((GCutscene *)instance, instance->render_frame,
                                  (void *)1);
     }
-    if (instance->trigger_instance != NULL) {
+    if (instance->trigger_instance_ac_ != NULL) {
       CutSceneTriggerSysUpdate((INSTNUGCUTSCENE *)instance,
                                instance->render_frame);
     }
-    if (g_unk0099f17c != 0 && instance->rigid_instance != NULL) {
+    if (g_unk0099f17c != 0 && instance->rigid_instance_a0 != NULL) {
       FUN_006d0ce0(instance, instance->render_frame, 1);
     }
   }
@@ -5848,7 +5796,7 @@ void FUN_006d1200(CutEndInst_s *inst) {
       FUN_006d0ce0(inst, (f32)(inst->scene->f8 - inst->f90), 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC((EndCharInstance *)inst,
+      CutSceneEndCharactersPC((CutEndInst_s *)inst,
                               inst->scene->f8 - inst->f90);
     }
   } else {
@@ -5856,7 +5804,7 @@ void FUN_006d1200(CutEndInst_s *inst) {
       FUN_006d0ce0(inst, inst->f90, 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC((EndCharInstance *)inst, inst->f90);
+      CutSceneEndCharactersPC((CutEndInst_s *)inst, inst->f90);
     }
   }
   void *ia8 = inst->ia8;
@@ -5885,7 +5833,7 @@ void FUN_006d1300(CutEndInst_s *inst) {
       FUN_006d0ce0(inst, (f32)(scene->f8 - 1.0), 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC((EndCharInstance *)inst,
+      CutSceneEndCharactersPC((CutEndInst_s *)inst,
                               inst->scene->f8 - inst->f90);
     }
   } else {
@@ -5893,7 +5841,7 @@ void FUN_006d1300(CutEndInst_s *inst) {
       FUN_006d0ce0(inst, 1.0f, 0);
     }
     if (inst->ia4 != 0) {
-      CutSceneEndCharactersPC((EndCharInstance *)inst, inst->f90);
+      CutSceneEndCharactersPC((CutEndInst_s *)inst, inst->f90);
     }
   }
   if (inst->ia8 != NULL) {
@@ -5970,19 +5918,6 @@ struct CutTrigInst_s {
   CutTrigState_s *states; // 0x0
   CutTrigOwner_s *owner;  // 0x4
 };
-struct CutUpdateScene_s {
-  i32 version; // 0x00
-  u8 pad4[4];
-  f32 duration; // 0x08
-  u8 padc[0x24 - 0xc];
-  CutTrigSystem_s *trigger_system; // 0x24
-  u8 pad28[4];
-  char *filename; // 0x2c
-  u8 pad30[0x38 - 0x30];
-  u32 flags; // 0x38, 1 = streamed, 4 = has sfx, 8 = stream pending
-  u8 pad3c[4];
-  u8 last_stream; // 0x40
-};
 enum CutInstFlag_e {
   CUT_INST_ADVANCING = 0x1,
   CUT_INST_PLAYING = 0x2,
@@ -6026,58 +5961,42 @@ extern i32 g_unk0099f17c;
 extern i32 g_unk0099f180;
 
 struct SwInstance;
-typedef struct cut_scene_load_s CUT_SCENE_LOAD;
+typedef struct cut_scene_load_s CsTimeScene;
 struct GCutscene;
 struct instnugcutscene_s;
 struct TfAnim;
-struct HoldInst {
-  void Hold();
-};
 
-struct SwBounds {
-  f32 min[3];
-};
 struct SwClipScene {
   u8 pad0[0x20];
-  SwBounds *bounds;
-};
-struct SwClipInstance {
-  u8 pad0[0x18];
-  f32 matrix[16];
-  SwClipScene *scene;
-  u8 pad5c[4];
-  f32 center[3];
-  u8 pad6c[0x84 - 0x6c];
-  f32 radius_squared;
-  u32 flags;
+  nuvec_s *bounds;
 };
 
 // Stand-in for 0x006c9620 (lives in unk_006c8f30.cpp): gives FUN_006d14e0 its
 // register convention (instance in esi).
-static void instNuGCutSceneClipTest(SwClipInstance *instance) {
-  SwClipScene *scene = instance->scene;
-  instance->flags |= 0x400;
+static void instNuGCutSceneClipTest(instnugcutscene_s *instance) {
+  SwClipScene *scene = instance->scene_58___;
+  instance->flags_88 |= 0x400;
   if (scene->bounds == NULL) {
     return;
   }
-  if ((instance->flags & 0x200) != 0) {
-    f32 distance = DistSqrToUnk716a80((nuvec_s *)instance->center);
+  if ((instance->flags_88 & 0x200) != 0) {
+    f32 distance = DistSqrToUnk716a80((nuvec_s *)instance->center_60);
     if (distance > instance->radius_squared) {
-      instance->flags &= ~0x400;
+      instance->flags_88 &= ~0x400;
       return;
     }
   }
-  if ((instance->flags & 0x100) != 0) {
-    if ((instance->flags & 0x80) != 0) {
+  if ((instance->flags_88 & 0x100) != 0) {
+    if ((instance->flags_88 & 0x80) != 0) {
       if (NuCameraClipTestExtents((nuvec_s *)scene->bounds,
                                   (nuvec_s *)scene->bounds->min,
-                                  (numtx_s *)instance->matrix, 0.0f, 0) == 0) {
-        instance->flags &= ~0x400;
+                                  (numtx_s *)instance->matrix.m_0, 0.0f, 0) == 0) {
+        instance->flags_88 &= ~0x400;
       }
     } else if (NuCameraClipTestExtents(
                    (nuvec_s *)scene->bounds, (nuvec_s *)scene->bounds->min,
                    (numtx_s *)&numtx_identity, 0.0f, 0) == 0) {
-      instance->flags &= ~0x400;
+      instance->flags_88 &= ~0x400;
     }
   }
 }
@@ -6112,7 +6031,7 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
   f64 end_frame;
   instance->flags_8c &= ~CUT_PLAY_CAMERA_CHANGED;
   instance->synchro = g_cutCounter_ad754c;
-  CutUpdateScene_s *scene = instance->scene_58;
+  cut_scene_load_s *scene = instance->scene_58;
   if ((instance->flags_88 & CUT_INST_SUSPENDED) != 0 ||
       (scene->flags & 8) != 0) {
     return;
@@ -6162,7 +6081,7 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
       instance->queued_stream_instance = NULL;
     }
   }
-  instNuGCutSceneClipTest((SwClipInstance *)instance);
+  instNuGCutSceneClipTest((instnugcutscene_s *)instance);
   if ((instance->flags_88 & CUT_INST_VISIBLE) == 0) {
     return;
   }
@@ -6215,7 +6134,7 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
                   (instnugcutscene_s *)instance->chained_instance);
               instance->chained_instance->current_frame += overflow;
               instNuGCutSceneClipTest(
-                  (SwClipInstance *)instance->chained_instance);
+                  (instnugcutscene_s *)instance->chained_instance);
               FUN_006d14e0(instance->chained_instance, 0, skip, elapsed);
               instance->chained_instance = NULL;
               return;
@@ -6232,7 +6151,7 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
       } else {
         end_frame = scene->duration - 1.0;
         if (end_frame <= instance->current_frame) {
-          CutUpdateScene_s *current = instance->scene_58;
+          cut_scene_load_s *current = instance->scene_58;
           if (current->version >= 2 && (current->flags & 1) != 0) {
             if (instance->stream_index >= instance->saved_scene_5c->last_stream) {
               if ((instance->flags_8c & CUT_PLAY_HOLD_LAST_FRAME) != 0) {
@@ -6243,7 +6162,7 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
                 instance->accumulated_duration = 0.0f;
               }
             } else if ((instance->flags_88 & CUT_INST_NEXT_STREAM_READY) == 0) {
-              ((HoldInst *)instance)->Hold();
+              ((instnugcutscene_s *)instance)->Hold();
             } else {
               overflow = instance->current_frame - (current->duration - 1.0);
               if (overflow > current->duration) {
@@ -6252,13 +6171,13 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
               ++instance->stream_index;
               instance->accumulated_duration += current->duration;
               if (CutSceneSwapStreamBuffers(instance, 0) == 0) {
-                ((HoldInst *)instance)->Hold();
+                ((instnugcutscene_s *)instance)->Hold();
                 --instance->stream_index;
               } else {
                 if (g_unk0099f174 < 2) {
                   copyAnims(
-                      (CUT_SCENE_LOAD *)instance->scene_58,
-                      (CUT_SCENE_LOAD *)instance
+                      (CsTimeScene *)instance->scene_58,
+                      (CsTimeScene *)instance
                           ->stream_buffers[instance->active_stream_buffer & 1]);
                 } else {
                   CutSceneSwapStreamAsset((SwInstance *)instance);
@@ -6303,7 +6222,7 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
                   (instnugcutscene_s *)instance->chained_instance);
               instance->chained_instance->current_frame += overflow;
               instNuGCutSceneClipTest(
-                  (SwClipInstance *)instance->chained_instance);
+                  (instnugcutscene_s *)instance->chained_instance);
               FUN_006d14e0(instance->chained_instance, 0, skip, elapsed);
               instance->chained_instance = NULL;
               return;
@@ -6413,10 +6332,6 @@ void FUN_006d1e40(i32 a, i32 b, f32 f) {
   g_cutAnyFlagged_ad7540 = AnyNodeFlagged();
 }
 
-struct CutDtorNode_s {
-  CutDtorNode_s *next; // 0x0
-  CutDtorNode_s *prev; // 0x4
-};
 struct CutDtorSub_s {
   char pad0[0x10];
   i32 *p10;
@@ -6427,27 +6342,6 @@ struct CutDtorSub_s {
   i32 *p24;
 };
 struct CutDestroyScene_s;
-struct CutDtorInst_s {
-  CutDtorNode_s link; // 0x0
-  u8 pad_8[0x58 - 0x8];
-  union {
-    CutDtorSub_s *sub58; // 0x58
-    CutDestroyScene_s *scene; // 0x58
-  };
-  CutDtorSub_s *sub5c; // 0x5c
-  u8 pad_60[0x88 - 0x60];
-  u32 flags88; // 0x88
-  u32 flags8c; // 0x8c
-  u8 pad_90[0x9c - 0x90];
-  i32 *p9c; // 0x9c
-  i32 **pa0; // 0xa0
-  union {
-    i32 **pa4; // 0xa4
-    char **character_instance; // 0xa4
-  };
-  i32 **pa8; // 0xa8
-  i32 *pac; // 0xac
-};
 struct CutDtorNodeB_s;
 extern GMemPool *g_Unk00ad7584;
 struct CutDestroyChar_s {
@@ -6465,9 +6359,9 @@ struct CutDestroyScene_s {
 extern void (*NuCutSceneCharacterDestroyData)(void *character, void *state);
 
 // FUNCTION: LEGOBATMAN 0x006cbc60
-static void CutSceneDestroyCharactersPC(CutDtorInst_s *instance) {
-  CutDestroySys_s *system = instance->scene->character_system;
-  char **characters = instance->character_instance;
+static void CutSceneDestroyCharactersPC(CutEndInst_s *instance) {
+  CutDestroySys_s *system = instance->scene_58_->character_system;
+  char **characters = instance->character_instance_a4;
   i32 i;
   if (system != 0 && system->count != 0) {
     for (i = 0; i < system->count; ++i) {
@@ -6482,13 +6376,13 @@ static void CutSceneDestroyCharactersPC(CutDtorInst_s *instance) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d1ee0
-extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst) {
+extern "C" void instNuGCutSceneDestroy(CutEndInst_s *inst) {
   inst->sub58 = inst->sub5c;
-  if (inst->flags88 & 2) {
+  if (inst->flags_88 & 2) {
     FUN_006d1200((CutEndInst_s *)inst);
   }
   if (inst->pa4 != 0) {
-    CutSceneDestroyCharactersPC((CutDtorInst_s *)inst);
+    CutSceneDestroyCharactersPC((CutEndInst_s *)inst);
   }
   if (inst->link.next != 0) {
     inst->link.next->prev = inst->link.prev;
@@ -6498,11 +6392,11 @@ extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst) {
   } else {
     active_cutscene_instances = (INSTNUGCUTSCENE *)inst->link.next;
   }
-  if (inst->flags8c & 0x4000) {
-    if (inst->p9c != 0) {
-      g_Unk00ad7584->Release((ChainNodeB *)inst->p9c[1], *inst->sub58->p10 * 4,
+  if (inst->flags_8c & 0x4000) {
+    if (inst->p9c_9c != 0) {
+      g_Unk00ad7584->Release((ChainNodeB *)inst->p9c_9c[1], *inst->sub58->p10 * 4,
                              0);
-      g_Unk00ad7584->Release((ChainNodeB *)inst->p9c, 0x10, 0);
+      g_Unk00ad7584->Release((ChainNodeB *)inst->p9c_9c, 0x10, 0);
     }
     if (inst->pa0 != 0) {
       g_Unk00ad7584->Release((ChainNodeB *)*inst->pa0, inst->sub58->p14[2] << 4,
@@ -6532,19 +6426,6 @@ struct CutRenderScene_s {
   char pad0[8];
   f32 f8;
 };
-struct CutRenderInst_s {
-  char pad0[0x58];
-  CutRenderScene_s *scene;
-  char pad5c[0x88 - 0x5c];
-  u32 flags_88;
-  u32 flags_8c;
-  f32 f90;
-  f32 f94;
-  char pad98[8];
-  i32 ia0;
-  i32 ia4;
-  i32 ia8;
-};
 extern i32 g_unk0099f17c;
 extern i32 g_unk0099f180;
 i32 g_unk0099f184 = 1;
@@ -6553,46 +6434,46 @@ void FUN_006d0eb0(void *inst, f32 frame, i32 paused);
 // Static so NuGCutSceneSysRender (its only caller) gets the register
 // convention (inst in esi, paused in edi).
 // FUNCTION: LEGOBATMAN 0x006d20a0
-static void FUN_006d20a0(CutRenderInst_s *inst, i32 paused) {
+static void FUN_006d20a0(instnugcutscene_s *inst, i32 paused) {
   u32 f = inst->flags_88;
   if ((f & 0x800) == 0 && (f & 2) != 0 && (f & 0x400) != 0 &&
       (inst->flags_8c & 0x2000) == 0) {
     if ((f & 0x40000) != 0) {
-      if (g_unk0099f17c != 0 && inst->ia0 != 0) {
-        FUN_006d0eb0(inst, inst->scene->f8 - inst->f94, paused);
+      if (g_unk0099f17c != 0 && inst->fa0 != 0) {
+        FUN_006d0eb0(inst, inst->scene_58______->f8 - inst->render_frame, paused);
       }
-      if (g_unk0099f180 != 0 && inst->ia4 != 0) {
+      if (g_unk0099f180 != 0 && inst->fa4 != 0) {
         GCutsceneFireItemCallback((GCutscene *)inst,
-                                  inst->scene->f8 - inst->f94, (void *)paused);
+                                  inst->scene_58______->f8 - inst->render_frame, (void *)paused);
       }
-      if ((inst->flags_8c & 0x40) != 0 && inst->f90 == inst->scene->f8 - 1.0)
+      if ((inst->flags_8c & 0x40) != 0 && inst->current_frame == inst->scene_58______->f8 - 1.0)
         return;
       if ((inst->flags_88 & 0x40000000) == 0 && g_unk0099f184 != 0 &&
-          inst->ia8 != 0) {
+          inst->fa8 != 0) {
         CutSceneLocatorSysUpdate((INSTNUGCUTSCENE_V *)inst,
-                                 inst->scene->f8 - inst->f94, paused);
+                                 inst->scene_58______->f8 - inst->render_frame, paused);
       }
     } else {
-      if (g_unk0099f17c != 0 && inst->ia0 != 0) {
-        FUN_006d0eb0(inst, inst->f94, paused);
+      if (g_unk0099f17c != 0 && inst->fa0 != 0) {
+        FUN_006d0eb0(inst, inst->render_frame, paused);
       }
-      if (g_unk0099f180 != 0 && inst->ia4 != 0) {
-        GCutsceneFireItemCallback((GCutscene *)inst, inst->f94, (void *)paused);
+      if (g_unk0099f180 != 0 && inst->fa4 != 0) {
+        GCutsceneFireItemCallback((GCutscene *)inst, inst->render_frame, (void *)paused);
       }
-      if ((inst->flags_8c & 0x40) != 0 && inst->f90 == inst->scene->f8 - 1.0)
+      if ((inst->flags_8c & 0x40) != 0 && inst->current_frame == inst->scene_58______->f8 - 1.0)
         return;
       if ((inst->flags_88 & 0x40000000) == 0 && g_unk0099f184 != 0 &&
-          inst->ia8 != 0) {
-        CutSceneLocatorSysUpdate((INSTNUGCUTSCENE_V *)inst, inst->f94, paused);
+          inst->fa8 != 0) {
+        CutSceneLocatorSysUpdate((INSTNUGCUTSCENE_V *)inst, inst->render_frame, paused);
       }
     }
   }
 }
 
-static __forceinline CUT_SCENE_LOAD *CutSceneRelocate(CUT_SCENE_LOAD *source,
+static __forceinline CsTimeScene *CutSceneRelocate(CsTimeScene *source,
                                                       u32 *cursor) {
   *cursor = (*cursor + 3) & ~3;
-  CUT_SCENE_LOAD *relocated = (CUT_SCENE_LOAD *)*cursor;
+  CsTimeScene *relocated = (CsTimeScene *)*cursor;
   i32 delta = (i32)relocated - (i32)source;
   if (delta != 0) {
     source->string_delta = delta;
@@ -6631,7 +6512,7 @@ u32 FUN_006d2270(void) {
       }
       continue;
     }
-    CUT_SCENE_LOAD *scene = entry->scene;
+    CsTimeScene *scene = entry->scene;
     if (scene->version != 0x44454144) {
       if (scene->character_system != 0 && g_cutsceneCallback_ad75a0 != NULL) {
         g_cutsceneCallback_ad75a0(scene);
@@ -6641,7 +6522,7 @@ u32 FUN_006d2270(void) {
   }
 
   for (entry = g_Defrag_ad7500; entry < end; ++entry) {
-    instNuGCutSceneDestroy((CutDtorInst_s *)g_Defrag_ad7530(entry->handle));
+    instNuGCutSceneDestroy((CutEndInst_s *)g_Defrag_ad7530(entry->handle));
   }
 
   cursor = (u32)g_Defrag_ad7528;
@@ -6656,8 +6537,8 @@ u32 FUN_006d2270(void) {
     if (lowest == 0xffffffff) {
       break;
     }
-    CUT_SCENE_LOAD *source = (CUT_SCENE_LOAD *)lowest;
-    CUT_SCENE_LOAD *relocated = CutSceneRelocate(source, &cursor);
+    CsTimeScene *source = (CsTimeScene *)lowest;
+    CsTimeScene *relocated = CutSceneRelocate(source, &cursor);
     for (entry = first; entry < end; ++entry) {
       if ((entry->flags & 1) != 0 && entry->scene == source) {
         entry->scene = relocated;
@@ -6671,7 +6552,7 @@ u32 FUN_006d2270(void) {
   for (entry = g_Defrag_ad7500; entry < end; ++entry) {
     if (entry->flags != 0) {
       INSTNUGCUTSCENE *instance = (INSTNUGCUTSCENE *)g_Defrag_ad74f8(
-          (i32)entry->handle, (CutCleanupScene_s *)entry->scene, &cursor);
+          (i32)entry->handle, (cut_scene_load_s *)entry->scene, &cursor);
       instance->accumulated_duration = entry->accumulated_duration;
     } else {
       g_Defrag_ad753c((i32)entry->handle);
@@ -6688,7 +6569,7 @@ u32 FUN_006d2270(void) {
 void NuGCutSceneSysRender(i32 paused) {
   INSTNUGCUTSCENE *owner;
   for (owner = active_cutscene_instances; owner != NULL; owner = owner->next) {
-    FUN_006d20a0((CutRenderInst_s *)owner, paused);
+    FUN_006d20a0((instnugcutscene_s *)owner, paused);
   }
 }
 
@@ -6758,8 +6639,8 @@ struct Unk006c9570Node {
 void Unk_006c8d40(...);
 // FUNCTION: LEGOBATMAN 0x006c90d0
 i32 AnyNodeFlagged(void) {
-  for (CsInstance *n =
-           ((CsInstance *)((CsInstance *)active_cutscene_instances));
+  for (instnugcutscene_s *n =
+           ((instnugcutscene_s *)((instnugcutscene_s *)active_cutscene_instances));
        n != 0; n = n->next) {
     u32 f = n->flags_88;
     if ((f & 2) && !(f & 4) && !(f & 0x1000) && (f & 0x400)) {
@@ -6770,9 +6651,9 @@ i32 AnyNodeFlagged(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006c9500
-CsInstance *instNuGCutSceneFindActive(char *name) {
-  CsInstance *instance;
-  for (instance = ((CsInstance *)active_cutscene_instances); instance != NULL;
+instnugcutscene_s *instNuGCutSceneFindActive(char *name) {
+  instnugcutscene_s *instance;
+  for (instance = ((instnugcutscene_s *)active_cutscene_instances); instance != NULL;
        instance = instance->next) {
     if (NuStrICmp(name, instance->name) == 0) {
       return instance;
@@ -6790,7 +6671,7 @@ i32 Unk_006c9540(Unk006c9570Entry *a, Unk006c9570Entry *b) {
 // FUNCTION: LEGOBATMAN 0x006c9570
 Unk006c9570Node *FUN_006c9570(Unk006c9570Entry *key) {
   for (Unk006c9570Node *node =
-           ((Unk006c9570Node *)((CsInstance *)active_cutscene_instances));
+           ((Unk006c9570Node *)((instnugcutscene_s *)active_cutscene_instances));
        node != NULL; node = node->next) {
     if (node->scene != NULL && node->scene->table != NULL) {
       for (i32 i = 0; i < node->scene->table->count; i++) {

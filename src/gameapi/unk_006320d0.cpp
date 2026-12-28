@@ -83,33 +83,24 @@ struct FUN_00632110_sys {
   short pad6;
 };
 
-struct FUN_00632110_ctx {
-  char pad0[0x104];
-  char buf104[4];
-  char buf108[4];
-  char pad10c[0x20];
-  char *info;
-  char pad130[0x515c];
-  FUN_00632110_sys *sys;
-};
 
 // FUNCTION: LEGOBATMAN 0x00632110
-void FUN_00632110(FUN_00632110_ctx *w) {
-  w->sys = 0;
-  if ((u8)w->info[0x11b] > 0) {
-    w->sys = (FUN_00632110_sys *)GameBufferAlloc((variptr_u *)w->buf104,
+void FUN_00632110(WORLDINFO_s *w) {
+  w->sys_528c = 0;
+  if ((u8)w->p12c_12c[0x11b] > 0) {
+    w->sys_528c = (FUN_00632110_sys *)GameBufferAlloc((variptr_u *)w->buf104_104_,
                                                  (variptr_u *)w->buf108, 8);
-    w->sys->pad6 = 0;
-    w->sys->count = (u8)w->info[0x11b];
-    w->sys->forces = (char *)GameBufferAlloc(
-        (variptr_u *)w->buf104, (variptr_u *)w->buf108, w->sys->count * 0xa84);
-    for (i32 i = 0; i < w->sys->count; i++) {
-      *(i32 *)(w->sys->forces + i * 0xa84 + 0xa64) = -1;
-      *(i32 *)(w->sys->forces + i * 0xa84 + 0xa68) = -1;
-      *(i32 *)(w->sys->forces + i * 0xa84 + 0xa6c) = -1;
-      *(i32 *)(w->sys->forces + i * 0xa84 + 0xa64) = -1;
-      *(i32 *)(w->sys->forces + i * 0xa84 + 0xa68) = -1;
-      *(i32 *)(w->sys->forces + i * 0xa84 + 0xa6c) = -1;
+    w->sys_528c->pad6 = 0;
+    w->sys_528c->count = (u8)w->p12c_12c[0x11b];
+    w->sys_528c->forces = (char *)GameBufferAlloc(
+        (variptr_u *)w->buf104_104_, (variptr_u *)w->buf108, w->sys_528c->count * 0xa84);
+    for (i32 i = 0; i < w->sys_528c->count; i++) {
+      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa64) = -1;
+      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa68) = -1;
+      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa6c) = -1;
+      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa64) = -1;
+      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa68) = -1;
+      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa6c) = -1;
     }
   }
 }

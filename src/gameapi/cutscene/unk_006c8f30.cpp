@@ -128,16 +128,32 @@ i32 instNuGCutSceneIsFinished(void *cutscene) {
   return bit;
 }
 
+struct CutCam;
+struct CutCharSys;
+struct CutLocSys;
+struct CutRigidSys;
+struct CutTrigSys;
 struct CsTimeScene {
-  i32 version;
-  u8 pad4[4];
-  f32 duration;
-  u8 padc[0x38 - 0xc];
-  u8 flags;
-  u8 pad39[7];
-  u8 last_stream;
-  u8 pad41;
-  u16 total_stream_frames;
+  i32 version; // 0x0
+  u8 pad4[4]; // 0x4
+  f32 duration; // 0x8
+  union {
+    u8 padc[0x38 - 0xc]; // 0xc
+    struct {
+      u8 pad_c[0x10 - 0xc];
+      CutCam *camera_system; // 0x10
+      CutRigidSys *rigid_system; // 0x14
+      CutCharSys *character_system; // 0x18
+      CutLocSys *locator_system; // 0x1c
+      u8 pad_20[0x24 - 0x20];
+      CutTrigSys *trigger_system; // 0x24
+    };
+  };
+  u8 flags; // 0x38
+  u8 pad_39[0x40 - 0x39];
+  u8 last_stream; // 0x40
+  u8 pad_41[0x42 - 0x41];
+  u16 total_stream_frames; // 0x42
 };
 struct CsTimeInst {
   u8 pad0[0x58];
@@ -398,18 +414,6 @@ struct CutCam {
   void *focus_animation;
   void *focus_state_animation;
 };
-typedef struct cut_scene_load_s {
-  i32 version;
-  u8 pad4[4];
-  f32 duration;
-  u8 padc[4];
-  CutCam *camera_system;
-  CutRigidSys *rigid_system;
-  CutCharSys *character_system;
-  CutLocSys *locator_system;
-  u8 pad20[4];
-  CutTrigSys *trigger_system;
-} CUT_SCENE_LOAD;
 #define NULL 0
 #define CUT_LOAD_CAMERA_SYSTEM CutCam
 #define CUT_LOAD_LOCATOR_SYSTEM CutLocSys
@@ -417,7 +421,7 @@ typedef struct cut_scene_load_s {
 #define CUT_LOAD_CHARACTER_SYSTEM CutCharSys
 #define CUT_LOAD_TRIGGER_SYSTEM CutTrigSys
 #define CUT_LOAD_LOCATOR CutLoc
-#define CUT_LOAD_RIGID CutRigid
+#define CutRigid_s CutRigid
 #define CUT_LOAD_CHARACTER CutChar
 
 struct SwLoc {
@@ -639,7 +643,7 @@ void CutSceneSwapStreamAsset(SwInstance *instance) {
 
 // FUNCTION: LEGOBATMAN 0x006c98e0
 // from saga-pc nu2api/cutscene_include.cpp
-void copyAnims(CUT_SCENE_LOAD *target, CUT_SCENE_LOAD *source) {
+void copyAnims(CsTimeScene *target, CsTimeScene *source) {
   i32 i;
   CUT_LOAD_CAMERA_SYSTEM *source_camera = source->camera_system;
   CUT_LOAD_CAMERA_SYSTEM *target_camera = target->camera_system;
@@ -677,8 +681,8 @@ void copyAnims(CUT_SCENE_LOAD *target, CUT_SCENE_LOAD *source) {
     target_rigids = target->rigid_system;
     if (source_rigids->rigids != NULL) {
       for (i = 0; i < source_rigids->count; ++i) {
-        CUT_LOAD_RIGID *from = &source_rigids->rigids[i];
-        CUT_LOAD_RIGID *to = &target_rigids->rigids[i];
+        CutRigid_s *from = &source_rigids->rigids[i];
+        CutRigid_s *to = &target_rigids->rigids[i];
         if (from->animation != NULL) {
           to->animation = from->animation;
         }
@@ -802,7 +806,7 @@ void HoldInst::Hold() {
 // FUNCTION: LEGOBATMAN 0x006c9b40
 i32 instNuGCutSceneCharGetStartMtx(CsTimeInst *owner, char *name,
                                    numtx_s *out) {
-  CutCharSys *system = ((CUT_SCENE_LOAD *)owner->scene)->character_system;
+  CutCharSys *system = ((CsTimeScene *)owner->scene)->character_system;
   i32 i;
   for (i = 0; i < system->count; ++i) {
     CutChar *character = &system->characters[i];
