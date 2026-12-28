@@ -4700,9 +4700,11 @@ void FUN_00426510(void) {
       } while (*(i32 *)(g_unk00acb6d4 + k) != 0);
     }
   }
-  i32 mode = 1;
+  i32 mode;
+  mode = 1;
   do {
-    i32 ch = 0;
+    i32 ch;
+    ch = 0;
     if (CHARCOUNT > 0) {
       do {
         if (mode != 0) {

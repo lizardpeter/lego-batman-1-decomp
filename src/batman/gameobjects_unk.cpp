@@ -952,7 +952,11 @@ extern u16 g_9364dc;
 extern f32 g_unk0096549c;
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0093f990
+#ifdef _MSC_VER
 const nuvec_s g_unk0093f990;
+#else // C++ wants a value for a constant
+const nuvec_s g_unk0093f990 = {0.0f, 0.0f, 0.0f};
+#endif
 
 static i32 AreaFlag40_004a40f0(void) {
   if (WORLD && ((World004a40f0 *)WORLD)->area &&

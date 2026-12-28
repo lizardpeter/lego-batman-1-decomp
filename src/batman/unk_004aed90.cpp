@@ -1227,7 +1227,7 @@ i32 g_unk00ab0954;
 // GLOBAL: LEGOBATMAN 0x00acb068
 extern i32 Door_UseCutCam;
 
-extern "C" void *memset(void *dst, int value, unsigned int size);
+extern "C" void *memset(void *dst, int value, size_t size);
 #pragma intrinsic(memset)
 
 void NuCommandLine(int *__restrict argc, char ***__restrict argv);

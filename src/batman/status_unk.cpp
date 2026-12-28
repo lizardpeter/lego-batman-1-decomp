@@ -1101,7 +1101,11 @@ void Unk_004812f0(void) {}
 struct GAMEMESSAGE_s;
 
 void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores);
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -2092,7 +2096,11 @@ f32 g_unk0093d78c = 0.7f;
 // GLOBAL: LEGOBATMAN 0x0093d79c
 f32 g_unk0093d79c = 1.0f;
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 static __inline f32 StatusFadeRatio(STATUS_STAGE_s *stage, f32 length) {
   f32 ratio = 0.0f;
@@ -2331,9 +2339,9 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
                -g_unk00966b50 * mode_scale, mode_scale,
                PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
   if (stage->state == 6) {
-    FUN_0064c5d0("100%%", 0, 0.0f, -0.2f, scale_in,
+    FUN_0064c5d0((char *)"100%%", 0, 0.0f, -0.2f, scale_in,
                  PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
-    FUN_0064c5d0("100%%", 0, 0.0f, -0.2f, scale_out,
+    FUN_0064c5d0((char *)"100%%", 0, 0.0f, -0.2f, scale_out,
                  PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
   } else if (stage->state == 7) {
     sprintf(text, "%i%%", (i32) ((Unk47d2a0Packet *)raw)->f_64);
@@ -2705,7 +2713,7 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, f32 x) {
     u32 colour = ((u32)(u8)(i32)(a * 255.0) << 24) |
                  ((u32)(u8)g_unk00ad1a08 << 16) |
                  ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58;
-    FUN_0064c5d0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
+    FUN_0064c5d0((char *)"?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
     return;
   }
   if (ctx->state < 5 || ctx->timer < ctx->duration) {

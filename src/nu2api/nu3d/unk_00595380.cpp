@@ -377,7 +377,8 @@ i32 FUN_00595670(Unk595670Dev *dev, char *obj, u8 flag) {
         goto fail;
     }
   }
-  Unk595670Rel **t = o->tex;
+  Unk595670Rel **t;
+  t = o->tex;
   t[0] = 0;
   t[2] = 0;
   t[1] = 0;

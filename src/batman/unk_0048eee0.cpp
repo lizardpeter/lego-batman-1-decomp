@@ -728,7 +728,7 @@ i32 GizPanel_GetOutput(GIZMO *gizmo, i32 a, i32 b) {
 
 // FUNCTION: LEGOBATMAN 0x004907e0
 char *GizPanel_GetOutputName(GIZMO *gizmo, i32 output_index) {
-  return output_index == 0 ? "Finished" : NULL;
+  return (char *)(output_index == 0 ? "Finished" : NULL);
 }
 
 // FUNCTION: LEGOBATMAN 0x00490800

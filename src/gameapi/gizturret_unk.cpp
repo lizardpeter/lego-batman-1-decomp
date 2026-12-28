@@ -59,7 +59,11 @@ typedef struct GIZTURRETPROGRESS_s {
 } GIZTURRETPROGRESS;
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 struct GAMEANIMOBJPOOL_s;
 struct GAMEANIMSYS_s;
 struct GAMEANIMSET_s;
@@ -1307,7 +1311,11 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static char gizaimessage_prefix[5] = "msg_";
 
 i32 NuStrNICmp(const char *a, const char *b, i32 n);
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 struct TurretEntryView {
   char pad0[0x10c];

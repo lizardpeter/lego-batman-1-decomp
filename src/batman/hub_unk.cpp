@@ -1615,7 +1615,11 @@ i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
 // FUNCTION: LEGOBATMAN 0x00496430
 i32 Unk_00496430(void) { return GetMenuID(); }
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 // FUNCTION: LEGOBATMAN 0x00496440
 static void Hub_DrawMiniKitCount(i32 count, f32 x, f32 y, i32 total,
@@ -1662,7 +1666,11 @@ static void Hub_DrawMiniKitCount(i32 count, f32 x, f32 y, i32 total,
 // GLOBAL: LEGOBATMAN 0x00943818
 extern f32 PANEL_REDBRICKSCALE;
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 // FUNCTION: LEGOBATMAN 0x004968d0
 void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,

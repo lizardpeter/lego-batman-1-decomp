@@ -2191,7 +2191,8 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
   res.found = 0;
   if (e == 0)
     goto done;
-  i32 n = OF(w, i32, 0x5228);
+  i32 n;
+  n = OF(w, i32, 0x5228);
   if (i < n) {
     do {
       if (p2 != 0) {

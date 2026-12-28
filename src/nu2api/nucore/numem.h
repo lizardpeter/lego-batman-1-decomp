@@ -6,5 +6,5 @@
 
 #include "numem_unk_api.h"
 
-extern "C" void *memset(void *, int, unsigned int);
-extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" void *memset(void *, int, size_t);
+extern "C" void *memcpy(void *, const void *, size_t);

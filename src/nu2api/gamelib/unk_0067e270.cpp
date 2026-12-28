@@ -415,7 +415,11 @@ f32 RatioBetweenPlanes(NUVEC *point, NUVEC *point_a, NUVEC *normal_a,
 
 typedef i32 NUANG;
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 // GLOBAL: LEGOBATMAN 0x009693c0
 static const char *tSockCAM = "sock_cam_";
 // GLOBAL: LEGOBATMAN 0x009693c4

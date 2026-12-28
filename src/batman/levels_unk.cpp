@@ -3718,7 +3718,7 @@ void SecurityCamera::InitializePerm(SecurityCameraType type, variptr_u *buffer,
 void SecurityCamera::ActivateLevel(WORLDINFO_s *world) {
   if (NuStrICmp((char *)world, level_name) == 0) {
     lever = GizmoFindByName(WORLD->gizmoSys2b0c, lever_gizmotype_id,
-                            kind == 1 ? "hologram_lever" : "projectorLever");
+                            (char *)(kind == 1 ? "hologram_lever" : "projectorLever"));
     lever = (lever != NULL && ((u8 *)lever)[6] == lever_gizmotype_id) ? lever
                                                                       : NULL;
   }

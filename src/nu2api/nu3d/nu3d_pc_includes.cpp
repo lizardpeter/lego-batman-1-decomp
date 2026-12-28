@@ -100,7 +100,11 @@
 #include <float.h>
 #include <stdarg.h>
 #include <windows.h>
+#ifdef _MSC_VER
 #include <xmemory>
+#else
+#include <memory>
+#endif
 #include <xmmintrin.h>
 // nu2api/nu3d, file unknown (between nugscn_dlist.cpp and numtl_dlist.cpp,
 // after NuPostFilter::copy/blur7x7): NuDeferredFilter (RTTI vtable 0x89835c),
@@ -560,8 +564,8 @@ i32 Unk_006e47d0(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x006e47e0
 i32 Unk_006e47e0(void) { return 0; }
 
-extern "C" void *memset(void *p, int v, u32 n);
-extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *memset(void *p, int v, size_t n);
+extern "C" void *memset(void *, int, size_t);
 
 // FUNCTION: LEGOBATMAN 0x006e47f0
 extern "C" void NuEffectTexDestroy(nueffecttex_s *t) {

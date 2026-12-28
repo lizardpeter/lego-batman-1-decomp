@@ -120,7 +120,7 @@ extern "C" f32 EdFileReadFloat(void);
 extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" char EdFileReadChar(void);
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 
 // GLOBAL: LEGOBATMAN 0x00967964
 char *g_unk00967964 = "EDSPLINE v. ";

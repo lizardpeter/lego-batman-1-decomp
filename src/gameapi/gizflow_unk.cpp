@@ -1239,7 +1239,7 @@ struct GIZVIEW {
   u8 pad0[6];
   u8 type_id;
 };
-void GizmoSetVisibility(struct GIZMOSYS_s *gizmo_sys, struct GIZMO *gizmo,
+void GizmoSetVisibility(struct GIZMOSYS_s *gizmo_sys, GIZMO *gizmo,
                         i32 visible, i32 b);
 
 // FUNCTION: LEGOBATMAN 0x00654e20

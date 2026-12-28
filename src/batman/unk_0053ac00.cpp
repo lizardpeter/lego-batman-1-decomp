@@ -184,7 +184,7 @@ i32 OggReader::SetOffset(f32 offset) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0053ae00
-u32 ovcb_read(void *ptr, u32 size, u32 nmemb, void *datasource) {
+size_t ovcb_read(void *ptr, size_t size, size_t nmemb, void *datasource) {
   OggReader *reader = (OggReader *)datasource;
   u8 *data;
   if (reader->mem != 0 && (data = reader->mem->data) != 0) {
@@ -242,7 +242,7 @@ OggReader::~OggReader() {
   Close();
 }
 
-u32 ovcb_read(void *ptr, u32 size, u32 nmemb, void *datasource);
+size_t ovcb_read(void *ptr, size_t size, size_t nmemb, void *datasource);
 i32 ovcb_seek(void *datasource, __int64 offset, i32 whence);
 i32 ovcb_close(void *datasource);
 long ovcb_tell(void *datasource);

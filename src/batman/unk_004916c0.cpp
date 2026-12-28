@@ -280,7 +280,7 @@ i32 GizTorp_GetOutput(GIZMO *gizmo, i32 a, i32 b) { return 0; }
 // from saga giztorpedo.cpp
 // FUNCTION: LEGOBATMAN 0x00491e40
 char *GizTorp_GetOutputName(GIZMO *gizmo, i32 output_index) {
-  return output_index == 0 ? "Ready" : NULL;
+  return (char *)(output_index == 0 ? "Ready" : NULL);
 }
 
 // FUNCTION: LEGOBATMAN 0x00491e60

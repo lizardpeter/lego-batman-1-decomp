@@ -506,7 +506,7 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
     b31c = 1;
   }
   if (sound) {
-    BinkSetSoundSystem(BinkOpenDirectSound, (u32)NuSoundGetUnk009e7b48());
+    BinkSetSoundSystem((void *)BinkOpenDirectSound, (u32)NuSoundGetUnk009e7b48());
     u32 track = language * 10;
     first_track = track;
     tracks[0] = track;

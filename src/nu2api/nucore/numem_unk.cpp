@@ -129,7 +129,7 @@ static i32 alloccnt;
 i32 highallocaddr;
 
 extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
-extern "C" void *malloc(unsigned int size);
+extern "C" void *malloc(size_t size);
 
 // FUNCTION: LEGOBATMAN 0x006e1d50
 extern "C" void *NuMemAllocFn(int size, const char *file, int line) {
@@ -240,7 +240,7 @@ extern "C" void *NuMemAlloc(int size) {
   return ptr;
 }
 
-extern "C" void *realloc(void *ptr, unsigned int size);
+extern "C" void *realloc(void *ptr, size_t size);
 
 // FUNCTION: LEGOBATMAN 0x006e1f30
 extern "C" void *NuMemReAllocFn(void *addr, int size, const char *file,

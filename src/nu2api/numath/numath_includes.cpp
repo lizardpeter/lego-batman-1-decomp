@@ -2,6 +2,7 @@
 // quaternions, graphs and trigonometry.
 
 #include "numath_includes_api.h"
+#include "m128.h"
 #include <math.h>
 #include "../nu2api_types.h"
 #include "./nuinline_unk.h"
@@ -130,7 +131,7 @@ static f32 NuVec4SseDot(NuVec4Sse *o, NuVec4Sse *self) {
   __m128 m = _mm_mul_ps(o->v, self->v);
   __m128 s = _mm_add_ps(_mm_shuffle_ps(m, m, 0x4e), m);
   s = _mm_add_ss(_mm_shuffle_ps(s, s, 0xb1), s);
-  return s.m128_f32[0];
+  return M128_F32(s, 0);
 }
 
 // Keeps NuVec4SseDot alive and static until its caller is in this file.

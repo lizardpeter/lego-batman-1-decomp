@@ -196,7 +196,7 @@ void PlaySfxById(i32 sfx_id, nuvec_s *position);
 extern u16 g_unk009364b8;
 extern i32 g_unk009604ac;
 
-extern "C" void *memset(void *p, int v, u32 n);
+extern "C" void *memset(void *p, int v, size_t n);
 extern i32 g_unk009629c4;
 extern i32 g_unk00aca34c;
 struct APICHARSYS_s;

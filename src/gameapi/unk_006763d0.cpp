@@ -664,7 +664,8 @@ static void FUN_00676a00(char *obj, PUZZLE_s *part) {
               goto moved;
             }
           } else if (down) {
-            i32 oy = part->f8d;
+            i32 oy;
+            oy = part->f8d;
             part->f8d = PUZZLE_INC(part->f8d);
             if (oy != part->f8d) {
             moved:

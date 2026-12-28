@@ -12,7 +12,7 @@ struct AITRIGGERTARGET_s {
   nuvec_s position; // 0x10
   u8 pad1c[4];
   AIPATHINFO path; // 0x20
-  u8 padpath[0x44 - 0x20 - sizeof(AIPATHINFO)];
+  u8 padpath[0x44 - 0x3c];
 };
 
 struct Connection00409a20;

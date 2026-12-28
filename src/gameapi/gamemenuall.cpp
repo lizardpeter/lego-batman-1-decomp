@@ -3623,7 +3623,7 @@ extern "C" char *PcInput_GetInputName(int pad, int ctrl, int a3, int a4);
 // GLOBAL: LEGOBATMAN 0x0099f120
 char g_getbutton_buf[80] = "???";
 
-extern "C" void *memset(void *, int, unsigned);
+extern "C" void *memset(void *, int, size_t);
 
 // FUNCTION: LEGOBATMAN 0x006c3fe0
 void Unk_006c3fe0(void) {}

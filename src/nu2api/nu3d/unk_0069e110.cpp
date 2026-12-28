@@ -9,13 +9,19 @@
 #include "shaderparsernodes.h"
 #include "nu3d_types.h"
 #include "shader_alloc_unk.h"
+#ifdef _MSC_VER
+#include <xmemory>
+#else
 #include <memory>
+#endif
 #include <string>
 #include <vector>
-#include <xmemory>
+#include <memory>
 
 #include "../nucore/nupad_gen_api.h"
 #include "shader_lexical.h"
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
@@ -273,6 +279,8 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_0069e110(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
+#endif
+
 i32 ShaderConditionPrecedence(const char *token);
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -282,6 +290,8 @@ extern "C" bool ShaderConditionHigherPrecedence(const char *left,
                                                 const char *right) {
   return ShaderConditionPrecedence(left) > ShaderConditionPrecedence(right);
 }
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 void operator delete(void *p);
 
@@ -552,8 +562,8 @@ template char *std::_Traits_helper::copy_s<std::char_traits<char>>(
 template char *std::_Traits_helper::move_s<std::char_traits<char>>(
     char *, size_t, const char *, size_t, std::_Secure_char_traits_tag);
 
-extern "C" int __cdecl memmove_s(void *, unsigned int, const void *,
-                                 unsigned int);
+extern "C" int __cdecl memmove_s(void *, size_t, const void *,
+                                 size_t);
 // SYNTHETIC: LEGOBATMAN 0x0069f030 std::basic_string::erase
 
 // FUNCTION: LEGOBATMAN 0x0069f0c0
@@ -583,8 +593,8 @@ template void std::fill<ShaderParserInclude **, ShaderParserInclude *>(
     ShaderParserInclude **, ShaderParserInclude **,
     ShaderParserInclude *const &);
 
-extern "C" int __cdecl memmove_s(void *, unsigned int, const void *,
-                                 unsigned int);
+extern "C" int __cdecl memmove_s(void *, size_t, const void *,
+                                 size_t);
 
 // FUNCTION: LEGOBATMAN 0x0069f2c0
 template ShaderParserInclude **stdext::_Unchecked_move_backward<
@@ -1305,7 +1315,7 @@ void ShaderVecClear::clear() {
   erase(a, z);
 }
 
-extern "C" int memcpy_s(void *, u32, const void *, u32);
+extern "C" int memcpy_s(void *, size_t, const void *, size_t);
 
 // SYNTHETIC: LEGOBATMAN 0x006a0190 std::basic_string::assign(const std::basic_string &, unsigned int, unsigned int)
 
@@ -1579,3 +1589,4 @@ void Unk_006a10b0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x006a10c0
 void Unk_006a10c0(void) {}
+#endif

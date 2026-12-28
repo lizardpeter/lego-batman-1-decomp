@@ -292,7 +292,7 @@ void BackdropSys_Configure(WORLDINFO_s *world, char *config) {
 
 struct nulistlnk_s;
 struct nulisthdr_s;
-extern "C" void *memset(void *dest, int c, unsigned int n);
+extern "C" void *memset(void *dest, int c, size_t n);
 #pragma intrinsic(memset)
 
 // FUNCTION: LEGOBATMAN 0x00658490

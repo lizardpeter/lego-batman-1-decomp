@@ -823,7 +823,7 @@ typedef struct BUILDITANIMSET_s {
   BUILDITANIMOBJ *objects; // 0x24
 } BUILDITANIMSET;
 
-extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *memset(void *, int, size_t);
 
 // FUNCTION: LEGOBATMAN 0x005cc3e0
 void GizBuildit_Reset(GIZBUILDIT_s *buildit, WORLDINFO_s *world) {

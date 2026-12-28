@@ -143,7 +143,7 @@ struct Unk672460View;
 // FUNCTION: LEGOBATMAN 0x00431a70
 u8 *Unk_00431a70(void) { return ((u8 *)&g_customiserInternal); }
 
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 // GLOBAL: LEGOBATMAN 0x009c59d4
 adaptivedifficulty_vars adaptivedifficulty;
 
@@ -361,7 +361,7 @@ extern i32 g_unk00961b30;
 extern "C" void SaveSystemInitialiseEx(i32 slots, i32 (*make_save_hash)(void),
                                        void *save, i32 save_size, i32 arg5,
                                        i32 arg6);
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 void ResetSeeds(void);
 void SetAnimBlendMode(i32 mode);
 void SetAPIObjPlaySfxByIdFn(void (*play_sfx)(i32, nuvec_s *));
@@ -665,7 +665,11 @@ void GameObject_Release_00432420(GameObject_s *obj, i32 flag) {
 struct AISYS_s;
 struct AISCRIPT_s;
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
@@ -1746,7 +1750,7 @@ extern i32 g_unk00ab09b4;
 void Cheats_TurnOff(i32 cheat);
 void Unk_005d4ee0();
 void FUN_004090c0();
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 
 extern char *g_unk009ca880;
 

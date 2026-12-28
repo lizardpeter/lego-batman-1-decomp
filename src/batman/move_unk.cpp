@@ -2568,7 +2568,8 @@ void FUN_004bd420(GameObject_s *go, i32 jump_pressed, i32 unused, void *pad,
       jump_pressed = 1;
       goto check;
     } else if (((GameObject_s *)o)->loc[25].m03 <= 0.0f) {
-      i32 difference = RotDiff(((GameObject_s *)o)->u246,
+      i32 difference;
+      difference = RotDiff(((GameObject_s *)o)->u246,
                                GamePad_InputAngle(go, (GAMEPAD_s *)pad));
       if (((GameObject_s *)o)->i137c == 0 && ((GAMEPAD_s *)pad)->input_magnitude > 0.0f) {
         roll_request = 0;
@@ -4060,7 +4061,8 @@ static void FUN_004bfa00(GameObject_s *go) {
       return;
     }
   }
-  i32 joint = *(i8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x1ec);
+  i32 joint;
+  joint = *(i8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x1ec);
   if (((GameObject_s *)o)->b258 != 0 && joint != -1 &&
       *(void **)(((GameObject_s *)o)->f50 + 0x14 + joint * 4) != NULL &&
       NuVecDistSqr((nuvec_s *)(o + 0xbc8 + joint * 0x40),
@@ -14731,7 +14733,8 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed,
     goto immediate_shot;
   }
   if ((((u32 *)g_unk00942cb0)[OF(i16, 0x9d0) * 2 + 1] & 0xe000) == 0) {
-    char *config = SHOOT_CONFIG;
+    char *config;
+    config = SHOOT_CONFIG;
     if ((*(u32 *)(config + 0x148) & 0x8000) == 0 &&
         ((*(u8 *)(config + 0x22b) == 3 && OF(i16, 0x3e) == 3) ||
          (OF(i16, 0x3e) == 0x17 && SHOOT_HAS_ANIM(0x17)) ||

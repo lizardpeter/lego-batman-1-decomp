@@ -83,8 +83,12 @@ Unk_009cf3bc_s g_unk009cf3bc;
 struct GIZAIMESSAGE_s;
 struct AIAREA_s;
 struct WORLDINFO_s;
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
-extern "C" void *memset(void *dst, int c, unsigned int n);
+#else
+#include <stdio.h>
+#endif
+extern "C" void *memset(void *dst, int c, size_t n);
 struct GIZAIMESSAGE_s;
 struct GIZAIMESSAGESYS_s;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;

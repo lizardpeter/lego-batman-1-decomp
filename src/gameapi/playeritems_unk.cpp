@@ -2105,7 +2105,8 @@ i32 FUN_005f1850(u8 *obj, i32 mask) {
     goto fail;
   NuVecRotateY(&dir, &v001, ((GameObject_s *)obj)->move_angle);
   best = 16.0f;
-  u32 plug = ((GameObject_s *)obj)->s52;
+  u32 plug;
+  plug = ((GameObject_s *)obj)->s52;
   if ((u16)plug != 0) {
     p = (u8 *)Plug_FindNearest(
         (Unk66e8b0List *)*(void **)&WORLD->plug_sys,
@@ -2195,7 +2196,8 @@ i32 FUN_005f1850(u8 *obj, i32 mask) {
     }
   }
   type = -1;
-  i32 direct = 0;
+  i32 direct;
+  direct = 0;
   if (hit.kind == 3) {
     target = ((GameObject_s *)hit.found)->pos_10;
     type = 3;

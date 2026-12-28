@@ -5080,7 +5080,8 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     world->scn148 = (nugscn_s *)NuGScnRead((variptr_u *)&world->buf104,
                                            world->bufEnd108, path);
   }
-  u32 ter_start = world->buf104.addr;
+  u32 ter_start;
+  ter_start = world->buf104.addr;
   LoadTerrainFile(world);
   WF(0x2970, u32) = world->buf104.addr - ter_start;
   if (g_unk00ab39d0.f_0 != 0)

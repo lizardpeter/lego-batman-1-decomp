@@ -1,6 +1,7 @@
 // nu2api/nu3d/nu3d_includes.cpp: placed by tools/new.py; file name unproven.
 
 #include "../../batman/cnuconsole_unk_vars.h"
+#include "../numath/m128.h"
 #include "../nucore/common.h"
 #include "../nucore/nuthread.h"
 #include "nu3d_includes_vars.h"
@@ -587,8 +588,8 @@ static void NuPtlDmaSlotsExhausted006e40e0(...) {
   *out = 0;
 }
 
-extern "C" void *memset(void *, int, unsigned int);
-extern "C" void *memset(void *p, int v, u32 n);
+extern "C" void *memset(void *, int, size_t);
+extern "C" void *memset(void *p, int v, size_t n);
 
 // GLOBAL: LEGOBATMAN 0x029f3e5c
 nueffecttex_s *g_unk029f3e5c;
@@ -1041,7 +1042,7 @@ static f32 Vec4Dot(const f32 *a, const f32 *o) {
   __m128 b = _mm_mul_ps(_mm_load_ps(o), _mm_load_ps(a));
   __m128 t = _mm_add_ps(_mm_shuffle_ps(b, b, 0x4e), b);
   t = _mm_add_ss(_mm_shuffle_ps(t, t, 0xb1), t);
-  return t.m128_f32[0];
+  return M128_F32(t, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x006fd560
@@ -8274,7 +8275,11 @@ static i32 g_unk029f1a18;
 static u32 *g_unk029ee7a4;
 // GLOBAL: LEGOBATMAN 0x029edc94
 static u32 *g_unk029edc94;
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 
 // The name of a frame saved as a picture. Its name is made up.
 static inline void NuMovieGrabFrameName(char *path, i32 frame) {
@@ -10461,7 +10466,7 @@ i32 FUN_0070c240(ANI3_PLAYHEADER *anim, f32 frame, ANI3_BUFFER *buffer,
               _mm_add_ps(_mm_shuffle_ps(products, products, 0x4e), products);
           products =
               _mm_add_ss(_mm_shuffle_ps(products, products, 0xb1), products);
-          if (products.m128_f32[0] < 0.0f) {
+          if (M128_F32(products, 0) < 0.0f) {
             second_v = _mm_sub_ps(_mm_setzero_ps(), second_v);
             _mm_store_ps(&second_quat.x, second_v);
           }
@@ -10928,7 +10933,7 @@ i32 FUN_0070d1e0(ANI3_PLAYHEADER *anim, f32 frame, ANI3_BUFFER *buffer,
               _mm_add_ps(_mm_shuffle_ps(products, products, 0x4e), products);
           products =
               _mm_add_ss(_mm_shuffle_ps(products, products, 0xb1), products);
-          if (products.m128_f32[0] < 0.0f) {
+          if (M128_F32(products, 0) < 0.0f) {
             *(__m128 *)&identity =
                 _mm_sub_ps(_mm_setzero_ps(), *(__m128 *)&identity);
           }
@@ -10996,7 +11001,7 @@ i32 FUN_0070d1e0(ANI3_PLAYHEADER *anim, f32 frame, ANI3_BUFFER *buffer,
             _mm_add_ps(_mm_shuffle_ps(products, products, 0x4e), products);
         products =
             _mm_add_ss(_mm_shuffle_ps(products, products, 0xb1), products);
-        if (products.m128_f32[0] < 0.0f) {
+        if (M128_F32(products, 0) < 0.0f) {
           second_v = _mm_sub_ps(_mm_setzero_ps(), second_v);
           _mm_store_ps(&second_quat.x, second_v);
         }
@@ -36302,7 +36307,11 @@ void *FUN_007386b0(void *unused, Pool00734d00 *pool) { return pool->Alloc(); }
 
 // SYNTHETIC: LEGOBATMAN 0x007386c0 NuMotionFilterGen::`scalar deleting destructor'
 
+#ifdef _MSC_VER
 inline void *operator new(size_t, void *p) { return p; }
+#else
+#include <new>
+#endif
 
 // GLOBAL: LEGOBATMAN 0x029f3e24
 extern NuPostFilterGen *g_unk029f3e24;

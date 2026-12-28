@@ -6746,7 +6746,11 @@ i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
 i32 NuFileExtractPath(char *dest, char *path);
 i32 NuFileExtractFile(char *dest, char *path);
 extern "C" i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 // GLOBAL: LEGOBATMAN 0x009a92e0
 
 struct ClassObjectList;

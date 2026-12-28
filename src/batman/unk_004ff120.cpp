@@ -488,7 +488,7 @@ struct GameObject_s;
 struct nupad_s;
 Unk0062c070Target *FUN_0062c070(GameObject_s *o);
 void Hint_SetComplete(i32 id);
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 
 struct Tf590Anim {
   char pad0[4];

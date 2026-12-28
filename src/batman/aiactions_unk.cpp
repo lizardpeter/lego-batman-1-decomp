@@ -445,7 +445,11 @@ i32 Action_SetScriptState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 struct AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
 
 // The game's own copy; the AI library's is in gameapi/ai/aisys/AIBugPit.cpp.
@@ -3154,7 +3158,11 @@ i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   return 1;
 }
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 // FUNCTION: LEGOBATMAN 0x00457460
 i32 Action_SetDoomedEscapeLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,

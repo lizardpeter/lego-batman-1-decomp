@@ -5130,8 +5130,12 @@ void InputRemapClass::UpdateGlobalMapping(KNOWNJOYPADMAPPINGS *config) {
 
 extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_product);
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
-extern "C" void *memset(void *p, int v, u32 n);
+#else
+#include <stdio.h>
+#endif
+extern "C" void *memset(void *p, int v, size_t n);
 
 extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, int a,
                                     const char *mode);
@@ -7304,7 +7308,11 @@ i32 InputRemapClass::KeyboardPortFor(i32 port, i32 index) {
   return port;
 }
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix,
                                     i32 use_user_folder, const char *mode);
 
@@ -7760,7 +7768,11 @@ i8 g_unk0094ba50[16] = {24, 23, 25, 22, 26, 27, 33, 32, 30, 31};
 i8 g_unk0094ba40[16] = {14, 15, 16, 17, 0,  0,  18, 19,
                         20, 21, 0,  0,  28, 28, 29, 29};
 extern char **g_unk0094aa98;
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 
 // FUNCTION: LEGOBATMAN 0x005219d0
 i32 InputRemapClass::MakeCtrlStringEx(i32 device, i32 button, char *destination,
@@ -8515,7 +8527,11 @@ extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_game);
 extern i32 g_unk0094d3a8;
 extern i32 g_unk0094d3ac;
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 
 u8 g_unk009cff50;
 

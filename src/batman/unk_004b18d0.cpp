@@ -367,7 +367,7 @@ static void DrawSaveSlotsImpl(MENU *menu, f32 y) {
 // FUNCTION: LEGOBATMAN 0x004b2230
 void DrawSaveSlots(MENU *menu, f32 y) { DrawSaveSlotsImpl(menu, y); }
 
-extern "C" int memcmp(const void *a, const void *b, unsigned int n);
+extern "C" int memcmp(const void *a, const void *b, size_t n);
 extern char **TTab;
 extern i32 menu_flash;
 extern f32 dme_sy;
@@ -435,7 +435,7 @@ f32 SetSfxVolumeFromOptions0059f430(OPTIONSSAVE_s *options);
 f32 SetMusicVolumeFromOptions0059f3c0(OPTIONSSAVE_s *options);
 i32 GameAudio_GetSfxId(i32 sfx);
 void BackupMenu(void);
-extern "C" int memcmp(const void *a, const void *b, unsigned int n);
+extern "C" int memcmp(const void *a, const void *b, size_t n);
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern i32 pause_i_pad;
@@ -1354,7 +1354,6 @@ i16 g_unk009cd86c;
 extern "C" i16 g_unk009cd884;
 // GLOBAL: LEGOBATMAN 0x009cd948
 i16 g_unk009cd948;
-extern "C" i32 MenuA;
 #define WORLD_V ((WORLDINFO_s *)WORLD)
 
 // GLOBAL: LEGOBATMAN 0x0094107c

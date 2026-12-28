@@ -1292,7 +1292,7 @@ void LoadPerm1(void) {
   *(u32 *)&permbuffer_ptr = (*(u32 *)&permbuffer_ptr + 3) & ~3u;
   FUN_005ff920("rope", &permbuffer_ptr, (void **)&permbuffer_end);
   InitRipples(&g_unk009c5b24, &permbuffer_ptr, &permbuffer_end, 0x40);
-  FUN_00649e40("stuff\\streak.pnt", (u32 *)&permbuffer_ptr,
+  FUN_00649e40((char *)"stuff\\streak.pnt", (u32 *)&permbuffer_ptr,
                (i32 *)&permbuffer_end);
   InitGrappleMtls(&permbuffer_ptr, &permbuffer_end);
   CharShadows_InitMaterial(&permbuffer_ptr, permbuffer_end);
@@ -1926,7 +1926,7 @@ void Unk_004f7920() {
   APILoadCharacterModels((APICHARACTERMODELLIST_s *)g_unk00936570, 1,
                          &permbuffer_ptr, permbuffer_end, 1, 0, 0, 1);
   g_unk0096595c = 0.8f;
-  Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
+  Collection_Init((char *)"All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
                   g_unk0096595c);
   FUN_006404a0("Characters", g_unk009cd804,
                (COLLECTION_s *)&g_unk009c58b8, 0, 0x4002000, 0, 0, 0xc,
@@ -3595,7 +3595,7 @@ void Unk_004f7d80(i32 show_legal) {
   RegisterSplineTypes_Batman();
   g_unk00ab06e0 = (void (*)())GizObstacle_SetDefaultSFXFn_BATMAN;
   FUN_00477ec0();
-  SetProceduralAnimationFn((void (*)())NuAnimBuffProceduralAnimation);
+  SetProceduralAnimationFn((void *)NuAnimBuffProceduralAnimation);
   CDataList =
       ConfigureCharacterList("chars\\chars.txt", THINGS_BUF, THINGS_END, 0x148,
                              &CHARCOUNT, 0x240, (void **)&GCDataList);
@@ -3628,7 +3628,7 @@ void Unk_004f7d80(i32 show_legal) {
                            &g_unk009cd840, &g_unk009cd844, &g_unk009cd848,
                            &g_unk009cd84c);
   APICharacterSysInit(THINGS_BUF, permbuffer_end, CHARCOUNT, 0x30, 0x1a3, 0x900,
-                      (CHARACTERDATA_s *)CDataList, FUN_0063e9b0);
+                      (CHARACTERDATA_s *)CDataList, (void *)FUN_0063e9b0);
   SetActionInfo(g_unk00942cb0, g_unk00942cb8);
   ((void (*)(char *, variptr_u *, variptr_u))CharPivot_Init)(
       "chars\\pivots.txt", THINGS_BUF, permbuffer_end);

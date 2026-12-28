@@ -9421,7 +9421,7 @@ struct BugPitGrid48Full : BugPitGrid48Init {
   BugPitGrid48Full(f32 cell, const AIVec *a, const AIVec *b, char clampFlag);
   ~BugPitGrid48Full();
   u8 pad38[0x40 - 0x38];
-  static void *operator new(unsigned int size) {
+  static void *operator new(size_t size) {
     return (void *)((GMemPool *)g_memPool)
         ->FUN_00589260(size, 1, (i32) "BugPitSplatterGrid", 0);
   }
@@ -9441,7 +9441,7 @@ struct BugPitGrid32Full : BugPitGrid32Init {
   BugPitGrid32Full(f32 cell, const AIVec *a, const AIVec *b, char clampFlag);
   ~BugPitGrid32Full();
   u8 pad38[0x40 - 0x38];
-  static void *operator new(unsigned int size) {
+  static void *operator new(size_t size) {
     return (void *)((GMemPool *)g_memPool)
         ->FUN_00589260(size, 1, (i32) "BugPitDensityGrid", 0);
   }

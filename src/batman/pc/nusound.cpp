@@ -336,11 +336,11 @@ struct UnkNuSoundMgr {
       Unk534ac0Ent ents_c_Unk534ac0Ent_1[1]; // 0xc
     };
     struct {
-      u8 pad0_ents[0xc - 0x0];
+      u8 pad0_ents_[0xc - 0x0];
       Unk5346b0Ent ents_c[64]; // 0xc
     };
     struct {
-      u8 pad0_ents[0xc - 0x0];
+      u8 pad0_ents__[0xc - 0x0];
       Unk535f30Ent e[0x40]; // 0xc
     };
   };

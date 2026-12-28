@@ -173,7 +173,7 @@ struct UnkNuSoundObj {
       char locka0_a0[0x1dc - 0xa0]; // 0xa0
     };
     struct {
-      u8 pad70_lock70[0xa0 - 0x70];
+      u8 pad70_lock70_[0xa0 - 0x70];
       char locka0[0x3f4 - 0xa0]; // 0xa0
     };
   };

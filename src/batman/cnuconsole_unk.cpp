@@ -479,7 +479,6 @@ extern "C" void PCDeviceCreateDepthSurface(u32 width, u32 height, i32 format,
 extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
                                           i32 pool, void **resource,
                                           HANDLE *shared_handle) {
-  extern i32 PCDeviceHardwareVertexProcessingPC;
   if (PCDeviceHardwareVertexProcessingPC == 0) {
     usage |= 0x10;
   }
@@ -514,7 +513,6 @@ extern "C" void PCDeviceCreateTexture(u32 width, u32 height, u32 levels,
 extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
                                            u32 vertex_format, i32 pool,
                                            void **resource) {
-  extern i32 PCDeviceHardwareVertexProcessingPC;
   if (PCDeviceHardwareVertexProcessingPC == 0) {
     usage |= 0x10;
   }

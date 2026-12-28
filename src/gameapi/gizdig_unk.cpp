@@ -52,7 +52,7 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x0063af30
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-extern "C" void *memset(void *dst, int value, unsigned int size);
+extern "C" void *memset(void *dst, int value, size_t size);
 
 struct Unk0063af50Obj {
   u8 pad0[0xb90];

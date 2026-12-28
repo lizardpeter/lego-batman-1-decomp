@@ -4620,7 +4620,11 @@ struct GetNamedAICreature_s {
 };
 
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 
 static __forceinline GameObject_s *
 FindNamedCreatureObject(AISYS_s *system, char *name) {

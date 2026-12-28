@@ -14,10 +14,15 @@ struct _D3DGAMMARAMP;
 struct _D3DMATRIX;
 struct _D3DVERTEXELEMENT9;
 struct tagRECT;
+#ifdef _MSC_VER
 enum _D3DPRIMITIVETYPE;
 enum _D3DTEXTUREFILTERTYPE;
 enum _D3DTEXTURESTAGESTATETYPE;
 enum _D3DTRANSFORMSTATETYPE;
+#else // C++ has no forward declaration of these
+#include <windows.h>
+#include <d3d9types.h>
+#endif
 
 extern "C" void PCDeviceClear(u32 count, const tagRECT *rectangles, u32 flags,
                               u32 colour, f32 depth, u32 stencil);

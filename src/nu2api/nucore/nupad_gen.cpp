@@ -8337,7 +8337,7 @@ extern "C" i32 NuQTCreate(i32 entry_capacity, i32 data_capacity,
                           f32 field_04, f32 field_0c, f32 field_08,
                           f32 field_10, u8 **cursor, u8 **end) {
   *cursor = reinterpret_cast<u8 *>(
-      (reinterpret_cast<unsigned int>(*cursor) + 15) & ~unsigned int(15));
+      (reinterpret_cast<unsigned int>(*cursor) + 15) & ~(unsigned int)15);
   i32 required_size = sizeof(nuqthdr_s) + sizeof(nuqtentry_s) * entry_capacity +
                       16 + data_capacity;
   if (reinterpret_cast<unsigned int>(*cursor) + required_size <=
@@ -8359,7 +8359,7 @@ extern "C" i32 NuQTCreate(i32 entry_capacity, i32 data_capacity,
     header->entries = reinterpret_cast<nuqtentry_s *>(*cursor);
     *cursor += sizeof(nuqtentry_s) * entry_capacity;
     *cursor = reinterpret_cast<u8 *>(
-        (reinterpret_cast<unsigned int>(*cursor) + 15) & ~unsigned int(15));
+        (reinterpret_cast<unsigned int>(*cursor) + 15) & ~(unsigned int)15);
     header->data = *cursor;
     *cursor += data_capacity;
   }

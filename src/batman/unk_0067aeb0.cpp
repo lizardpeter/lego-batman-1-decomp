@@ -330,7 +330,11 @@ void saveloadASCallEachFrame(void) {
 // FUNCTION: LEGOBATMAN 0x0067b6c0
 void Unk_0067b6c0(void) {}
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 extern "C" int remove(const char *path);
 // GLOBAL: LEGOBATMAN 0x0094d3ac
 extern i32 g_unk0094d3ac;

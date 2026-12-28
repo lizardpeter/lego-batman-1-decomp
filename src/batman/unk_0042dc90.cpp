@@ -169,7 +169,7 @@ struct Unk42d220Story {
   u16 model_id;
   u16 pad;
 };
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
 struct Unk42def0B;
