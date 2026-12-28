@@ -1058,6 +1058,8 @@ i16 DefinedLocators_FindIX(char *name);
 
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmoblowups_unk_types.h"
+#include "characterdata_s.h"
+#include "../batman/apicharsys_s.h"
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963fec
@@ -2816,9 +2818,9 @@ struct CCState00628a70 {
 
 #define CCS (*(CCState00628a70 *)&charconfig.character)
 
-struct CharData00629270;
 struct CHARACTERDATA_s;
-#define CCDATA ((CCData00628a70 *)((CharData00629270 *)CDataList))
+struct CHARACTERDATA_s;
+#define CCDATA ((CCData00628a70 *)((CHARACTERDATA_s *)CDataList))
 
 // GLOBAL: LEGOBATMAN 0x00a98558
 char MiniBuffer[32768];
@@ -3740,16 +3742,6 @@ void CC_hover_time(NUFPAR *parser) {
   charconfig.runtime->hover_time = NuFabs(NuFParGetFloat(parser));
 }
 
-struct CharData00629270 {
-  char pad0[8];
-  char *dir;
-  char *name;
-  char pad10[0x48 - 0x10];
-};
-struct CharSys00629270 {
-  char pad0[0x1c];
-  i16 *playermodelids;
-};
 struct CHARACTERDATA_s;
 struct APICHARSYS_s;
 extern variptr_u superbuffer_end;
@@ -3787,14 +3779,14 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
   } else {
     pak = NULL;
   }
-  CharData00629270 *character = ((CharData00629270 *)CDataList);
+  CHARACTERDATA_s *character = ((CHARACTERDATA_s *)CDataList);
   for (i32 id = 0; id < CHARCOUNT; ++id, ++character) {
     i32 item;
     i32 result;
     i32 end;
     char saved;
     if (permanent == 0 &&
-        ((CharSys00629270 *)apicharsys)->playermodelids[id] == -1) {
+        ((APICHARSYS_s *)apicharsys)->playermodelids[id] == -1) {
       continue;
     }
     NuStrCpy(path, "chars\\");

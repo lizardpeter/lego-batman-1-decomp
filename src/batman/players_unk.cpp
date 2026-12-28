@@ -89,6 +89,7 @@
 #include "unk_005a63c0_api.h"
 #include "unk_005b9e30_api.h"
 #include "unk_005be5b0_api.h"
+#include "leveldata_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00960578
 i32 g_unk00960578 = -1;
@@ -181,11 +182,6 @@ struct Unk43d6a0CharSys {
   char pad0[0x20];
   Unk43d6a0Data *char_data;
 };
-struct Unk43d6a0Level {
-  char pad0[0xd9];
-  u8 blob_shadow_fade_near;
-  u8 blob_shadow_fade_far;
-};
 struct Unk43d6a0Obj {
   char pad0[0x50];
   i16 *model;
@@ -211,15 +207,15 @@ void FUN_0043d6a0(Unk43d6a0Obj *object) {
 
   if (((u32)GameTimer.update_count) != 0 &&
       object->distance <
-          ((Unk43d6a0Level *)WORLD->current_level)->blob_shadow_fade_far) {
+          ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_far) {
     if (object->distance >
-        ((Unk43d6a0Level *)WORLD->current_level)->blob_shadow_fade_near) {
+        ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_near) {
       object->shadow_opacity =
           1.0f -
           (object->distance -
-           ((Unk43d6a0Level *)WORLD->current_level)->blob_shadow_fade_near) /
-              (((Unk43d6a0Level *)WORLD->current_level)->blob_shadow_fade_far -
-               ((Unk43d6a0Level *)WORLD->current_level)->blob_shadow_fade_near);
+           ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_near) /
+              (((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_far -
+               ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_near);
     } else {
       object->shadow_opacity = 1.0f;
     }
@@ -306,16 +302,6 @@ struct Unk43eb20Tgt2 {
   char pad0[0x54];
   Unk43eb20Hold *hold;
 };
-struct Unk43eb20Obj {
-  char pad0[0x24c];
-  u8 b24c;
-  char pad1[0x9db - 0x24d];
-  char b9db;
-  char pad2[0x140c - 0x9dc];
-  u32 f140c;
-  char pad3[0x1418 - 0x1410];
-  u32 f1418;
-};
 
 struct Unk43eab0Obj {
   char pad0[0x1160];
@@ -390,6 +376,7 @@ static void FUN_0043db90(Unk43d9d0Obj *o, f32 f) {
 // KillParts view of the object tree (offsets from the disassembly).
 #include "../nu2api/numath/numtx.h"
 #include "gamecharacterdata_s.h"
+#include "../nu2api/gamelib/sockposition_s.h"
 struct KnPartParams {
   numtx_s *matrix;        // 0x00
   u32 pad04;              // 0x04
@@ -832,12 +819,12 @@ void FUN_0043eab0(Unk43eab0Obj *o, int a, f32 f) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0043eb20
-i32 FUN_0043eb20(u32 flags, Unk43eb20Obj *o, Unk43eb20Tgt2 *t) {
-  if (t && (flags & 0x40) && o->b24c == 0xff && (o->f140c & 0x80000000) == 0) {
+i32 FUN_0043eb20(u32 flags, GameObject_s *o, Unk43eb20Tgt2 *t) {
+  if (t && (flags & 0x40) && o->b24c_24c == 0xff && (o->flags140c & 0x80000000) == 0) {
     char c = o->b9db;
     if (c != 0x74 && c != 0x30) {
       if (g_unk00960578 == -1 ||
-          (c != g_unk00960578 && (o->f1418 & 0x4000) == 0)) {
+          (c != g_unk00960578 && (o->flags1418 & 0x4000) == 0)) {
         f32 r = (f32)(qrand() * 1.52587890625e-05 * 100.0);
         if (!(r > t->hold->stat->thresh)) {
           return 1;
@@ -959,10 +946,6 @@ struct Unk5f1330Mid {
   Unk0043ee70ItemType *type; // 0x08
 };
 
-struct Unk0043ee70Level {
-  u8 pad0[0x64];
-  u32 flags; // 0x64
-};
 
 i32 RotDiff(u16 current, u16 target);
 i32 NewBlockAction(Unk63a200Obj *obj);
@@ -1342,7 +1325,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
     damage = 0;
   } else if (!(flags & 1)) {
     if ((flags & 2) && !(target->flags1fc & 0x80) &&
-        !(((Unk0043ee70Level *)WORLD->current_level)->flags & 0x1000000) &&
+        !(((LEVELDATA_s *)WORLD->current_level)->flags & 0x1000000) &&
         !Unk_005d7750(target) && target->type15b0 != id_DRAGBOMBGROUND) {
       if (!(target->flags140c & 0x80000000) && !(flags & 0x10000) &&
           g_unk0093ae6c != 0 && attacker && attacker->b24c != -1 &&
@@ -1364,12 +1347,12 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
       }
     } else if ((flags & 4) && (target->flags1f8 & 0x400) &&
                !(target->flags1f8 & 0x10005) &&
-               !(((Unk0043ee70Level *)WORLD->current_level)->flags &
+               !(((LEVELDATA_s *)WORLD->current_level)->flags &
                  0x1000000) &&
                target->f135c == 0.0f) {
       damage = 0;
     } else if ((flags & 8) && !(flags & 4) && (target->flags1fc & 0x80) &&
-               !(((Unk0043ee70Level *)WORLD->current_level)->flags &
+               !(((LEVELDATA_s *)WORLD->current_level)->flags &
                  0x1000000)) {
       damage = 0;
     } else if (MiniCutCam && (target->flags1fc & 0x80)) {
@@ -1522,7 +1505,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             FUN_004c1120(target);
             target->current_hp = 1;
           } else if (g_unk009cb0b0 &&
-                     FUN_0043eb20(flags, (Unk43eb20Obj *)target,
+                     FUN_0043eb20(flags, (GameObject_s *)target,
                                   (Unk43eb20Tgt2 *)attacker)) {
             f32 speed;
             LoseHat(target);
@@ -2144,12 +2127,6 @@ struct UgoGroup {
   u8 flags; // 0x50
   u8 pad1[0x54 - 0x51];
 };
-struct UgoSock {
-  u8 pad0[0x1 - 0x0];
-  i8 index;    // 0x1
-  i16 segment; // 0x2
-  u8 pad1[0x38 - 0x4];
-};
 struct UgoLocator {
   u8 pad0[0x30 - 0x0];
   nuvec_s pos; // 0x30
@@ -2201,7 +2178,7 @@ struct UgoObj {
   u8 pad11[0x3d4 - 0x25a];
   UgoGroup *group; // 0x3d4
   u8 pad12[0x870 - 0x3d8];
-  UgoSock sock; // 0x870
+  SOCKPOSITION_s sock; // 0x870
   u8 pad13[0x9d9 - 0x8a8];
   u8 b9d9; // 0x9d9
   u8 pad14[0x9db - 0x9da];
@@ -2220,7 +2197,7 @@ struct UgoObj {
   nuvec_s screen_position; // 0x10f0
   u8 pad21[0x112c - 0x10fc];
   char *pad112c;          // 0x112c
-  UgoSock *previous_sock; // 0x1130
+  SOCKPOSITION_s *previous_sock; // 0x1130
   u8 pad22[0x1158 - 0x1134];
   void *p1158; // 0x1158
   u8 pad23[0x11d0 - 0x115c];
@@ -2743,12 +2720,12 @@ void UpdateGameObjects(WORLDINFO_s *world) {
       object->p13c4 = 0;
       if (world->sock_sys != 0 && object->b140c_18) {
         ComplexSockPosition((SOCKSYS_s *)world->sock_sys, &object->position,
-                            object->sock.index, object->sock.segment,
+                            object->sock.sock_index, object->sock.segment,
                             (SOCKPOSITION_s *)&object->sock);
         ComplexSockAngles((SOCKROT_s *)object->sock_angles);
       } else {
         object->sock.segment = -1;
-        object->sock.index = -1;
+        object->sock.sock_index = -1;
       }
       if (UgoMustDie(object))
         object->b1414_5 = 1;
@@ -2791,21 +2768,21 @@ void UpdateGameObjects(WORLDINFO_s *world) {
       *object->previous_sock = object->sock;
     if (world->sock_sys != 0 && (object->b1fc_7 || VehicleArea != 0)) {
       ComplexSockPosition((SOCKSYS_s *)world->sock_sys, &object->position,
-                          object->sock.index, object->sock.segment,
+                          object->sock.sock_index, object->sock.segment,
                           (SOCKPOSITION_s *)&object->sock);
       ComplexSockAngles((SOCKROT_s *)object->sock_angles);
     } else {
       object->sock.segment = -1;
-      object->sock.index = -1;
+      object->sock.sock_index = -1;
       if (object->previous_sock != 0) {
         object->previous_sock->segment = -1;
-        object->previous_sock->index = -1;
+        object->previous_sock->sock_index = -1;
       }
     }
     if (object == (UgoObj *)Player[0]) {
-      if (object->sock.index != -1)
+      if (object->sock.sock_index != -1)
         g_unk00942e38 = *(f32 *)(*(u8 **)world->sock_sys +
-                                 object->sock.index * 0x184 + 0x70);
+                                 object->sock.sock_index * 0x184 + 0x70);
       g_unk00942e3c = g_unk00942e38;
       if (g_unk009cb0cc != -1000.0f)
         g_unk00942e38 = g_unk009cb0cc;
@@ -2815,9 +2792,9 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     UpdateLastSafePosition(UGO_GAME(object));
     if (UgoMustDie(object))
       UgoDie(object);
-    if (object->sock.index != -1) {
+    if (object->sock.sock_index != -1) {
       plr_lastpos = object->v8c;
-      if (object->previous_sock != 0 && object->previous_sock->index == -1)
+      if (object->previous_sock != 0 && object->previous_sock->sock_index == -1)
         *object->previous_sock = object->sock;
     } else {
       plr_lastpos = object->position;
@@ -4449,11 +4426,6 @@ struct Unk005c2250World {
   u8 pad0[0x130];
   Unk005c2250Area *area; // 0x130
 };
-struct Unk005c2250Pad {
-  u32 pad0;
-  u32 buttons_held;    // 0x04
-  u32 buttons_pressed; // 0x08
-};
 struct Unk005c2250Model {
   i16 id;     // 0x00
   u8 flags02; // 0x02
@@ -4564,9 +4536,9 @@ i32 GAMEPAD_LIFT = 8;
 i32 LEGOHINT_FREEPLAYTOGGLE = -1;
 // GLOBAL: LEGOBATMAN 0x009ca950
 extern i32 FreePlayModelCount;
-struct Unk4a64e0Entry;
+struct APICHARACTERMODELLIST_s;
 // GLOBAL: LEGOBATMAN 0x009ca018
-extern Unk4a64e0Entry FreePlayModelList[];
+extern APICHARACTERMODELLIST_s FreePlayModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00aca594
@@ -4634,15 +4606,15 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
       left_mask &= ~GAMEPAD_LIFT;
       right_mask &= ~GAMEPAD_LIFT;
     }
-    left = ((Unk005c2250Pad *)object->p112c)->buttons_pressed & left_mask;
-    right = ((Unk005c2250Pad *)object->p112c)->buttons_pressed & right_mask;
+    left = ((Unk_GameObject112c *)object->p112c)->buttons8 & left_mask;
+    right = ((Unk_GameObject112c *)object->p112c)->buttons8 & right_mask;
     if (left != 0 && right != 0) {
       right = 0;
       left = 0;
     }
     if (left == 0 && right == 0 && (object->flags1fc & 0x80)) {
-      left = ((Unk005c2250Pad *)object->p112c)->buttons_held & left_mask;
-      right = ((Unk005c2250Pad *)object->p112c)->buttons_held & right_mask;
+      left = ((Unk_GameObject112c *)object->p112c)->buttons_held & left_mask;
+      right = ((Unk_GameObject112c *)object->p112c)->buttons_held & right_mask;
       if (left != 0 && right != 0) {
         right = 0;
         left = 0;
@@ -5320,16 +5292,12 @@ struct __declspec(align(16)) IDVEC2_s {
   f32 x, y, z, w;
 };
 
-struct IDWorldScene_s {
-  u8 pad0[0x140];
-  nugscn_s *scene; // 0x140
-};
 
 // FUNCTION: LEGOBATMAN 0x005c3ed0
 i32 InteractiveDisplay::InGameSpecialExists_LevelLoadOnly(WORLDINFO_s *world) {
   nuhspecial_s *sp = &screen;
-  if (!NuSpecialExistsFn(sp) || ((IDWorldScene_s *)world)->scene != sp->scene) {
-    if (!NuSpecialFind(((IDWorldScene_s *)world)->scene, sp, transition_name,
+  if (!NuSpecialExistsFn(sp) || ((WORLDINFO_s *)world)->scn140 != sp->scene) {
+    if (!NuSpecialFind(((WORLDINFO_s *)world)->scn140, sp, transition_name,
                        1))
       return 0;
   }

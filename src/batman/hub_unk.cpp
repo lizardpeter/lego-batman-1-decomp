@@ -836,8 +836,8 @@ struct APICHARACTERMODELLIST { // size 0x4
 u8 net_recievedFreePlayList;                    // 0x009cb358
 i8 net_FreePlayModelCount;                      // 0x009cb359
 APICHARACTERMODELLIST NetFreePlayModelList[49]; // 0x009cb120
-struct Unk4a64e0Entry;
-extern Unk4a64e0Entry FreePlayModelList[]; // 0x009ca018
+struct APICHARACTERMODELLIST_s;
+extern APICHARACTERMODELLIST_s FreePlayModelList[]; // 0x009ca018
 APICHARACTERMODELLIST fplist[329];         // 0x009c9188
 // GLOBAL: LEGOBATMAN 0x009c9180
 static i32 fpcount;
@@ -2894,7 +2894,7 @@ struct HubObjView {
   HubCharInfo *info;
 };
 
-struct Unk4a8340Level;
+struct LEVELDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x00499c60
 i32 Hub_CheckPlayerArea(HubObjView *o) {
@@ -4395,12 +4395,12 @@ struct MINIKIT {
   u8 pad9[3];
   nuhspecial_s shadow; // 0xc
 };
-struct Unk009c96b4 {
+struct HubUpdateView9114 {
   u8 pad0[0x28];
   f32 f28;
 };
 // GLOBAL: LEGOBATMAN 0x009c96b4
-Unk009c96b4 *g_unk009c96b4;
+HubUpdateView9114 *g_unk009c96b4;
 // GLOBAL: LEGOBATMAN 0x00acb6b4
 extern f32 g_unk00acb6b4[2];
 // GLOBAL: LEGOBATMAN 0x00acb6a0
@@ -5100,7 +5100,7 @@ void FUN_006118e0(struct WORLDINFO_s *world);
 // FUNCTION: LEGOBATMAN 0x0049e630
 void Hub_Init(WORLDINFO_s *wi) {
   *(u8 *)(((char *)Game_) + 0x7be1) = 1;
-  g_unk009c96b4 = (Unk009c96b4 *)CheckGizAIMessage(
+  g_unk009c96b4 = (HubUpdateView9114 *)CheckGizAIMessage(
       gizaimessagesys, "msgIsHubSuperkitComplete", 0);
   if (g_unk009c96b4 != 0) {
     g_unk009c96b4->f28 = 0.0f;
@@ -5108,7 +5108,7 @@ void Hub_Init(WORLDINFO_s *wi) {
   g_unk009c9114 = (HubUpdateView9114 *)CheckGizAIMessage(
       gizaimessagesys, "msgActiveSelectAreaEpisode", 0);
   if (g_unk009c9114 != 0) {
-    ((Unk009c96b4 *)g_unk009c9114)->f28 = -1.0f;
+    ((HubUpdateView9114 *)g_unk009c9114)->f28 = -1.0f;
   }
   g_unk0093ea10 = 1.0f;
   HubAreaPanelX = g_unk0093f5a0;
@@ -5609,10 +5609,6 @@ struct HubLight {
   f32 f34;
   u8 pad38[0x48 - 0x38];
   nuvec_s colour; // 0x48
-};
-struct HubUpdateView9114 {
-  u8 pad0[0x28];
-  f32 f28;
 };
 struct HubCustomiserSlot {
   i32 words[15];

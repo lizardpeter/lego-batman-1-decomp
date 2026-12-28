@@ -47,11 +47,6 @@ struct CHARACTERANIM_s {
 
 
 
-struct APICHARDATA {
-  u32 pad00;
-  u32 model_flags; // 0x04
-  u8 pad08[0x48 - 0x08];
-};
 
 struct APICHARACTERSYS_s {
   i32 character_count; // 0x0
@@ -62,7 +57,7 @@ struct APICHARACTERSYS_s {
   i32 animation_capacity; // 0x14
   APICHARACTERMODEL *models; // 0x18
   i16 *playermodelids; // 0x1c
-  APICHARDATA *char_data; // 0x20
+  CHARACTERDATA_s *char_data; // 0x20
   union {
     void *animations; // 0x24
     char *names; // 0x24
@@ -3583,7 +3578,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
 // FUNCTION: LEGOBATMAN 0x0059c910
 void APICharacterSysInit(VARIPTR *cursor, VARIPTR end, i32 character_count,
                          i32 model_capacity, i32 model_id_capacity,
-                         i32 animation_capacity, APICHARDATA *characters,
+                         i32 animation_capacity, CHARACTERDATA_s *characters,
                          void *lights) {
   i32 i;
   APICHARACTERMODEL *model;

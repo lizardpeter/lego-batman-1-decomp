@@ -11,7 +11,7 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct Unk4a64e0Entry;
+struct APICHARACTERMODELLIST_s;
 struct SCElem51c;
 typedef struct AREADATA_s {
   char dir[0x40]; // 0x0
@@ -110,7 +110,7 @@ typedef struct AREADATA_s {
   };
   u32 f_a8; // 0xa8
   union {
-    Unk4a64e0Entry *hub_ids; // 0xac
+    APICHARACTERMODELLIST_s *hub_ids; // 0xac
     u32 f_ac; // 0xac
   };
   void *player_item_types; // 0xb0

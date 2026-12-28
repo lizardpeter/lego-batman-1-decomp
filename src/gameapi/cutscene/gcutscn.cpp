@@ -3237,6 +3237,7 @@ static f32 CutTriggerFabs(f32 f) {
 }
 
 #include "../../nu2api/nufile/nufpar.h"
+#include "cutendinst_s.h"
 
 union CutVariPtr {
   u32 addr;
@@ -5598,10 +5599,6 @@ struct CutLocLocator_s {
   u8 type_index; // 0x59
   char pad5a[0xa];
 };
-struct CutLocState_s {
-  f32 frame; // 0x0
-  i32 index; // 0x4
-};
 
 struct CutRigidAnim_s;
 struct CutRigid_s {
@@ -5633,7 +5630,7 @@ struct CutRigidScene_s {
   CutLocSys_s *locator_system; // 0x1c
 };
 struct CutLocStateList_s {
-  CutLocState_s *locators;
+  cut_load_locator_instance_s *locators;
 };
 struct CutRigidInst_s {
   char pad0[0x18];
@@ -5773,20 +5770,6 @@ struct CutEndScene_s {
   i32 i14;
   char pad18[4];
   void *i1c;
-};
-struct CutEndInst_s {
-  char pad0[0x58];
-  CutEndScene_s *scene;
-  char pad5c[0x88 - 0x5c];
-  u32 flags_88;
-  u32 flags_8c;
-  f32 f90;
-  f32 f94;
-  char pad98[4];
-  u8 *p9c;
-  char pada0[4];
-  i32 ia4;
-  void *ia8;
 };
 void FUN_006d0ce0(void *inst, f32 t, i32 a);
 
@@ -6758,11 +6741,6 @@ void ListMoveAllToFront(void) {
 // FUNCTION: LEGOBATMAN 0x006c91f0
 void Unk_006c91f0(void) { active_cutscene_instances = 0; }
 
-struct FlagNodeView {
-  FlagNodeView *next;
-  char pad0[0x84];
-  u32 flags;
-};
 struct Unk006c9570Table {
   u8 pad0[4];
   u16 count; // 0x4
@@ -6788,10 +6766,10 @@ struct Unk006c9570Node {
 void Unk_006c8d40(...);
 // FUNCTION: LEGOBATMAN 0x006c90d0
 i32 AnyNodeFlagged(void) {
-  for (FlagNodeView *n =
-           ((FlagNodeView *)((CsInstance *)active_cutscene_instances));
+  for (CsInstance *n =
+           ((CsInstance *)((CsInstance *)active_cutscene_instances));
        n != 0; n = n->next) {
-    u32 f = n->flags;
+    u32 f = n->flags_88;
     if ((f & 2) && !(f & 4) && !(f & 0x1000) && (f & 0x400)) {
       return 1;
     }

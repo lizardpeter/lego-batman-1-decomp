@@ -74,6 +74,7 @@ void Unk_006c9030(void) {}
 #include "../../nu2api/numath/numtx.h"
 #include "../../nu2api/numath/numtx_api.h"
 #include "gcutscn_vars.h"
+#include "swinstance.h"
 
 struct GMemPool;
 struct GMemPool;
@@ -480,16 +481,6 @@ struct SwScene {
   u32 stream_buffer_0;
   u32 stream_buffer_1;
   u32 flags;
-};
-struct SwInstance {
-  u8 pad0[0x58];
-  SwScene *scene;
-  SwScene *saved_scene;
-  u8 pad60[0x88 - 0x60];
-  i32 pad_bits : 28;
-  i32 active_stream_buffer : 1;
-  u8 pad8c[0xbc - 0x8c];
-  SwScene *stream_buffers[2];
 };
 
 struct instnugcutscene_s;

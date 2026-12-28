@@ -504,6 +504,7 @@ void GizActions_PlayRadio(GIZFLOW_s *flow, FLOWBOX_s *box, char **args,
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
 #include "../gameapi/itemtable.h"
+#include "grabbersys_s.h"
 #include <stddef.h>
 
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
@@ -729,11 +730,6 @@ void GizActions_StopCutscene(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
   }
 }
 
-struct GRABBERSYS_s {
-  u8 pad0[0x692];
-  u8 active;  // 0x692
-  u8 visible; // 0x693
-};
 
 // FUNCTION: LEGOBATMAN 0x00484920
 void GizActions_ActivateGrabber(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,

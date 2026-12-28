@@ -158,6 +158,7 @@ typedef struct nugscn_s NUGSCN;
 #include "../batman/worldinfo_unk.h"
 #include "../batman/apicharsys_s.h"
 #include "../nu2api/nu3d/nuspecial.h"
+#include "iconlistent_s.h"
 
 typedef struct CHARSCENE_s {
   NUGSCN *scene;      // 0x00
@@ -331,11 +332,6 @@ NUGSCN *IconScene_FindById(i32 id) {
 
 char *LevelObject_FindNameFromIndex(i32 index);
 
-typedef struct ICONLISTENT_s {
-  i16 id;
-  u8 enabled; // 0x02
-  u8 pad3;
-} ICONLISTENT;
 
 
 // FUNCTION: LEGOBATMAN 0x0061f6b0

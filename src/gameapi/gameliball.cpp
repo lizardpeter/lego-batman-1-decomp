@@ -8170,6 +8170,7 @@ void FUN_0057fa50(i32 page) {
 }
 
 #include "../nu2api/nu3d/nuspecial.h"
+#include "edtools/pc_edgraindividual.h"
 
 struct PortalRefOut;
 struct RiaScene;
@@ -8483,13 +8484,6 @@ struct EdgraClumpView { // size 0x50
   void *matrices;       // 0x48
   NUVEC *vector_buffer; // 0x4c
 };
-struct EdgraIndividualView { // size 0x20
-  NUVEC position;            // 0x00
-  f32 scale;                 // 0x0c
-  i16 rotation_z;            // 0x10
-  i16 rotation_y;            // 0x12
-  u8 unknown_14[0xc];        // 0x14
-};
 EdgraClumpView *GrassClumps;
 
 struct FadeSource;
@@ -8650,9 +8644,9 @@ extern "C" char EdFileReadChar(void);
 extern "C" i16 EdFileReadShort(void);
 i32 edbitsFindSpecialByName(char *name, struct nugscn_s *scene);
 
-static inline EdgraIndividualView *GetIndGrassClumpInline(i32 clump,
+static inline PC_EDGRAINDIVIDUAL *GetIndGrassClumpInline(i32 clump,
                                                           i32 element) {
-  return &((EdgraIndividualView *)
+  return &((PC_EDGRAINDIVIDUAL *)
                IndGrassClumps)[clump * EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP +
                                element];
 }

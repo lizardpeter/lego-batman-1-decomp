@@ -27,6 +27,7 @@
 #include "../batman/batman_types.h"
 #include "../batman/gamecharacterdata_s.h"
 #include "characterdata_s.h"
+#include "collection_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad0bf0
 i32 g_unk00ad0bf0;
@@ -51,16 +52,6 @@ void Unk_InlineUser_0063feb0(f32 *v, f32 a) { NuVec4Set(v, a, a, a, a); }
 
 // TCS layout, from saga-pc legoapi/menus/screens/store.h
 
-// TCS layout, from saga-pc legoapi/items/base/collection.h
-struct COLLECTION_s {     // size 0x18
-  struct COLLECTID *list; // 0x00
-  u16 count_x;            // 0x04
-  u16 count_y;            // 0x06
-  void *unknown_8;        // 0x08
-  void *field_c;          // 0x0c
-  f32 unknown_10;         // 0x10
-  f32 unknown_14;         // 0x14
-};
 
 static COLLECTID *g_unk00ad0bf4;
 struct GAMECHARACTERDATA_s;

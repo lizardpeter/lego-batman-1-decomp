@@ -53,6 +53,7 @@
 #include "unk_00648950_vars.h"
 #include "utilities_unk_api.h"
 #include "../nu2api/nucore/nuapi_unk.h"
+#include "cutsceneplayerobj_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00851124
 f32 g_unk00851124 = 0.3f;
@@ -71,11 +72,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef struct nufpar_s NUFPAR;
 
-struct CUTSCENEPLAYEROBJ_s {
-  nuhspecial_s special; // 0x00
-  u8 flags;             // 0x0c: 1 show, 2 hide, 4 anim end
-  u8 padd[3];
-};
 
 struct instnugcutscene_s {
   u8 pad0[0x18];
@@ -773,6 +769,7 @@ f32 CUTSUBTITLEDEFAULT_FITWIDTH = 1.7f;
 #include "minicam_subtitle.h"
 #include "../nu2api/nu3d/nuhgobj_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "characterdata_s.h"
 
 MINICAM_ADDSUBTITLE_s g_unk00963860 = {-1,
                                        CUTSUBTITLEDEFAULT_R,
@@ -1117,12 +1114,6 @@ struct CutCharList {
   CutCharEntry *chars; // 0x18
   i16 *map;            // 0x1c
 };
-struct CutCharData {
-  u8 pad0[0x8];
-  char *dir;  // 0x08
-  char *name; // 0x0c
-  u32 pad10[14];
-};
 struct CutPlayerName {
   u8 pad0[0xc];
   char *name; // 0x0c
@@ -1171,7 +1162,7 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
   if (flag != 0) {
     for (i = 0; i < ((CutCharList *)apicharsys)->count; i++) {
       if (NuStrICmp(name,
-                    ((CutCharData *)
+                    ((CHARACTERDATA_s *)
                          CDataList)[((CutCharList *)apicharsys)->chars[i].id]
                         .name) == 0) {
         if (out != NULL) {
@@ -1183,7 +1174,7 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
     if (world != NULL) {
       for (i = 0; i < world->char_count; i++) {
         if (NuStrICmp(name,
-                      ((CutCharData *)CDataList)[world->chars[i].id].name) ==
+                      ((CHARACTERDATA_s *)CDataList)[world->chars[i].id].name) ==
             0) {
           if (out != NULL) {
             *out = world->chars[i].id;
@@ -1195,7 +1186,7 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
         for (i = 0; i < world->level_chars->count; i++) {
           if (NuStrICmp(
                   name,
-                  ((CutCharData *)CDataList)[world->level_chars->list[i].id]
+                  ((CHARACTERDATA_s *)CDataList)[world->level_chars->list[i].id]
                       .name) == 0) {
             i32 idx = ((CutCharList *)apicharsys)
                           ->map[world->level_chars->list[i].alt];
@@ -3465,9 +3456,9 @@ void CutScenes_LoadLevelCharacters(WORLDINFO_s *w, char *buffer, i32 *abort) {
                               NuStrICmp(fp->word_buf, "always_load") == 0))) {
         u32 start;
         NuStrCpy(path, "chars\\");
-        NuStrCat(path, ((CutCharData *)CDataList)[id].dir);
+        NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].dir);
         NuStrCat(path, "\\");
-        NuStrCat(path, ((CutCharData *)CDataList)[id].name);
+        NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].name);
         NuStrCat(path, ".ghg");
         start = world->buf104.addr;
         world->buf104.addr = (start + 3) & ~3U;

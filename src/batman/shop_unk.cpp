@@ -706,9 +706,6 @@ i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
   return 1;
 }
 
-struct Unk4e70a0V3 {
-  u32 x, y, z;
-};
 
 i32 CutScenePlayer_GetId_0061d740(void);
 void *CutScenePlayer_Active_0061d730(void);
@@ -790,11 +787,11 @@ struct ShopRecord {
   u8 type;
   u8 unlocked;
   i32 price;
-  Unk4e70a0V3 special;
+  nuvec_s special;
 };
 struct ShopData {
   char pad0[0x104];
-  Unk4e70a0V3 letters[(0x628 - 0x104) / 0xc]; // 0x104
+  nuvec_s letters[(0x628 - 0x104) / 0xc]; // 0x104
   char pad620[0x628 - 0x620];
   i32 cheat_count;             // 0x628
   Unk4e5b70Spline *characters; // 0x62c
@@ -821,7 +818,7 @@ struct ShopData {
   char padc90[0xca0 - 0xc90];
   u32 codes[199]; // 0xca0
   char padfbc[0x1008 - 0xfbc];
-  Unk4e70a0V3 sub_pos[7]; // 0x1008
+  nuvec_s sub_pos[7]; // 0x1008
   f32 f105c, f1060, f1064, f1068, f106c, f1070, f1074, f1078;
   f32 f107c, f1080, f1084, f1088, f108c, f1090;
   f32 f1094[6];                 // 0x1094
@@ -830,12 +827,12 @@ struct ShopData {
   f32 f10dc[6];                 // 0x10dc
   f32 f10f4[6];                 // 0x10f4
   f32 f110c[6];                 // 0x110c
-  Unk4e70a0V3 hint_pos[7];      // 0x1124
-  Unk4e70a0V3 character_pos[7]; // 0x1178
-  Unk4e70a0V3 cheat_pos[7];     // 0x11cc
-  Unk4e70a0V3 letter_pos[7];    // 0x1220
-  Unk4e70a0V3 cutscene_pos[7];  // 0x1274
-  Unk4e70a0V3 suit_pos[7];      // 0x12c8
+  nuvec_s hint_pos[7];      // 0x1124
+  nuvec_s character_pos[7]; // 0x1178
+  nuvec_s cheat_pos[7];     // 0x11cc
+  nuvec_s letter_pos[7];    // 0x1220
+  nuvec_s cutscene_pos[7];  // 0x1274
+  nuvec_s suit_pos[7];      // 0x12c8
   void *cutscene_player;        // 0x131c
   char pad1320[0x1338 - 0x1320];
   i32 hint_ring[7];      // 0x1338
@@ -1021,7 +1018,7 @@ void FUN_004e70a0(char *world) {
     for (i = 0; i < 7; i++) {
       s->character_ring[i] = (i + s->character_count - 3) % s->character_count;
       if (s->characters != 0) {
-        s->character_pos[i] = ((Unk4e70a0V3 *)s->characters->pts)[i];
+        s->character_pos[i] = ((nuvec_s *)s->characters->pts)[i];
       } else {
         s->character_pos[i] = s->sub_pos[i];
       }

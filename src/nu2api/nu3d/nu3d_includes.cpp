@@ -25358,6 +25358,7 @@ static NUMTL *FUN_00727b60(i32 is_3d, i32 count, u32 plane);
 // Keeps the calls to the empty hook alive.
 
 #include "numtl_inline.h"
+#include "setmtxm.h"
 
 // FUNCTION: LEGOBATMAN 0x00727b40
 extern "C" void NuMtlUpdate(NUMTL *mtl) { NuMtlUpdateInline(mtl); }
@@ -28621,9 +28622,6 @@ void NuSpecialBurstDrawAt(nuhspecial_s *special, u32 count, NUMTX *matrices,
   NuDisplayListBurstRndrSpecial(special, count, matrices, clip);
 }
 
-struct SetMtxM {
-  f32 m[16];
-};
 
 struct SetMtxList {
   char p[0x76];

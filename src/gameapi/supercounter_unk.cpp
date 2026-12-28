@@ -24,6 +24,7 @@
 #include "area_unk.h"
 #include "pickuplevellist_s.h"
 #include "sc_mini.h"
+#include "supercounter.h"
 
 struct LEVELDATA;
 struct AREADATA_s;
@@ -47,26 +48,7 @@ struct AREADATA_s;
 // FUNCTION: LEGOBATMAN 0x00652240
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-typedef struct SUPERCOUNTER_PICKUP {
-  u8 pad0[0x14];
-  char name[8];   // 0x14
-  char gizmo[16]; // 0x1c
-  i16 level;      // 0x2c
-  i16 character;  // 0x2e
-  u8 at_object;   // 0x30
-  i8 area;        // 0x31
-  u8 pad32[2];
-} SUPERCOUNTER_PICKUP;
 
-typedef struct SUPERCOUNTER {
-  SUPERCOUNTER_PICKUP pickups[25];
-  u16 count;     // 0x514
-  u16 collected; // 0x516
-  u8 field_518;  // 0x518
-  u8 field_519;  // 0x519
-  u8 field_51a;  // 0x51a
-  u8 pad51b;
-} SUPERCOUNTER;
 
 // FUNCTION: LEGOBATMAN 0x00652260
 void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {

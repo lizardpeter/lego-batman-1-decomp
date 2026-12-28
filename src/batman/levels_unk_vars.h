@@ -109,13 +109,13 @@ typedef struct Unk_009ce9a0_s { // size 0x40
 extern Unk_009ce9a0_s g_unk009ce9a0;
 
 struct GIZAIMESSAGE_s;
-struct Unk00503f10View;
+struct Unk504850Msg;
 typedef struct Unk_009ca264_s { // size 0x20
   union {
     i32 f_0[8]; // 0x0
     struct {
       GIZAIMESSAGE_s *f_0_2; // 0x0
-      Unk00503f10View *f_4;  // 0x4
+      Unk504850Msg *f_4;  // 0x4
       GIZAIMESSAGE_s *f_8;   // 0x8
       GIZAIMESSAGE_s *f_c;   // 0xc
       GIZAIMESSAGE_s *f_10;  // 0x10

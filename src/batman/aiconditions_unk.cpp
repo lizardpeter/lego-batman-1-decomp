@@ -8377,6 +8377,7 @@ void *Condition_NumForceObjectsInit(AISYS_s *system, char *name,
 }
 
 #include "leveldata_unk.h"
+#include "../gameapi/characterdata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
@@ -8982,11 +8983,6 @@ f32 Condition_CharacterExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-struct CDATA48_s {
-  u8 pad0[0xc];
-  char *file; // 0x0c
-  u8 pad10[0x48 - 0x10];
-};
 
 struct CHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb820
@@ -8997,7 +8993,7 @@ void *Condition_CharacterTypeExistsInit(AISYS_s *system, char *name,
                                         AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
     for (i32 index = 0; index < CHARCOUNT; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         return (void *)index;
     }
   }
@@ -9668,7 +9664,7 @@ f32 Condition_EitherPlayerOnForcePlatform(AISYS_s *sys,
 void *Condition_IAmAInit(AISYS_s *system, char *name, AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
     for (i32 index = 0; index < CHARCOUNT; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         return (void *)index;
     }
   }
@@ -9690,7 +9686,7 @@ void *Condition_OpponentIsAInit(AISYS_s *system, char *name,
                                 AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
     for (i32 index = 0; index < CHARCOUNT; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         return (void *)index;
     }
   }
@@ -9831,7 +9827,7 @@ f32 Condition_EmptyTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 character = -1;
   if (name != NULL && sys != NULL) {
     for (i32 index = 0; index < CHARCOUNT && character == -1; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         character = index;
     }
     for (i32 i = 0; i < HIGHGAMEOBJECT; ++i) {
@@ -10549,7 +10545,7 @@ i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (type_name == NULL && target == NULL)
       return 1;
     for (i32 index = 0; index < CHARCOUNT && type == -1; index++) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, type_name) == 0)
+      if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, type_name) == 0)
         type = index;
     }
     for (i32 index = 0; index < HIGHGAMEOBJECT; index++) {
@@ -10656,7 +10652,7 @@ i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         item = (ThrowItemNode *)PlayerItems_CurrentItem((Unk5f1330Obj *)object);
       if (target == NULL && !no_target) {
         for (i32 i = 0; i < CHARCOUNT; i++) {
-          if (NuStrICmp(((CDATA48_s *)CDataList)[i].file, type_name) == 0) {
+          if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[i].name, type_name) == 0) {
             type = i;
             break;
           }

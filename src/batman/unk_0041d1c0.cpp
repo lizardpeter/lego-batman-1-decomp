@@ -97,6 +97,7 @@
 #include "unk_005a63c0_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
+#include "gcdata_s.h"
 
 struct NUGSCN;
 struct MISSIONDATA;
@@ -163,89 +164,6 @@ static __declspec(noinline) void MtxSetRotationXY_0041d2c0(NUMTX *m, i32 x,
 // Mac order: Collection_CheckDrivingVehicleFn, ..Floating.., ..Flying..,
 // VehicleArea_GetCollection, FixUpCharacters (after InitDefaultGame).
 
-typedef struct GCDATA_s {
-  i32 (*make_layer_list)(struct CHARACTERMODEL_s *model, i16 *layers, u32 mask);
-  char pad_4[28];
-  f32 f_20;
-  f32 f_24;
-  f32 f_28;
-  f32 f_2c;
-  i32 f_30;
-  char pad_34[24];
-  f32 f_4c;
-  f32 f_50;
-  f32 f_54;
-  f32 f_58;
-  char pad_5c[16];
-  u32 f_6c;
-  char pad_70[8];
-  f32 f_78;
-  f32 f_7c;
-  f32 f_80;
-  f32 f_84;
-  char pad_88[16];
-  u32 f_98;
-  char pad_9c[4];
-  f32 f_a0;
-  char pad_a4[4];
-  f32 f_a8;
-  f32 f_ac;
-  f32 f_b0;
-  f32 f_b4;
-  f32 f_b8;
-  char pad_bc[4];
-  f32 f_c0;
-  f32 f_c4;
-  f32 f_c8;
-  f32 f_cc;
-  f32 f_d0;
-  f32 f_d4;
-  f32 f_d8;
-  char pad_dc[4];
-  f32 f_e0;
-  f32 f_e4;
-  f32 f_e8;
-  f32 f_ec;
-  f32 f_f0;
-  char pad_f4[4];
-  f32 f_f8;
-  f32 f_fc;
-  f32 f_100;
-  f32 f_104;
-  f32 f_108;
-  f32 f_10c;
-  f32 f_110;
-  f32 f_114;
-  f32 f_118;
-  char pad_11c[4];
-  f32 f_120;
-  f32 f_124;
-  f32 f_128;
-  char pad_12c[12];
-  f32 f_138;
-  char pad_13c[16];
-  u32 flags_lo : 13; // 0x14c
-  u32 floating : 1;
-  u32 flying : 1;
-  u32 flags_hi : 17;
-  char pad_150[4];
-  i32 f_154;
-  i32 f_158;
-  i32 f_15c;
-  i32 f_160;
-  i32 f_164;
-  char pad_168[4];
-  f32 f_16c;
-  f32 f_170;
-  char pad_174[12];
-  f32 f_180;
-  f32 f_184;
-  char pad_188[8];
-  i16 f_190[(0x22a - 0x190) / 2];
-  i8 f_22a;
-  i8 weapon; // 0x22b
-  i8 f_22c[0x240 - 0x22c];
-} GCDATA;
 
 struct GAMECHARACTERDATA_s;
 
@@ -318,6 +236,7 @@ typedef struct CHARACTERDATA_s {
 #include "../nu2api/nucore/nupad.h"
 #include "../gameapi/splinepos.h"
 #include "../gameapi/apiobject_unk_types.h"
+#include "apicharsys_s.h"
 
 extern i32 CHARCOUNT;
 i32 MakeLayerList_Index(CHARACTERMODEL_s *model, i16 *layers, u32 mask);
@@ -690,9 +609,9 @@ static __declspec(noinline) void InitCreatureModelFlags(GameObject_s *obj) {
 
 // GLOBAL: LEGOBATMAN 0x009c5974
 i32 g_unk009c5974;
-struct Unk4a64e0Entry;
+struct APICHARACTERMODELLIST_s;
 // GLOBAL: LEGOBATMAN 0x009ca018
-extern Unk4a64e0Entry FreePlayModelList[];
+extern APICHARACTERMODELLIST_s FreePlayModelList[];
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -4342,11 +4261,6 @@ void ConfigureComplexShadow(GameObject_s *object) {
   NuRndrShadowDirCol(&direction, 0x17000000u, distance, distance);
 }
 
-struct Unk426270Ent {
-  i16 id;
-  u8 flag;
-  u8 pad3;
-};
 struct Unk426270Model {
   char pad0[3];
   u8 loaded;
@@ -4632,41 +4546,41 @@ struct Unk426270Spec {
 
 // FUNCTION: LEGOBATMAN 0x00426270
 void FUN_00426270(void) {
-  Unk426270Ent ents[5];
+  APICHARACTERMODELLIST_s ents[5];
   i32 model;
   i16 list[4];
 
-  ents[1].id = -1;
-  ents[0].id = (i16)g_unk00963c54;
-  i32 first = ents[0].id;
+  ents[1].model_id = -1;
+  ents[0].model_id = (i16)g_unk00963c54;
+  i32 first = ents[0].model_id;
   g_unk00a94750 = g_unk00963fc4 == 0;
 
-  ents[2].id = -1;
-  ents[3].id = -1;
-  ents[4].id = -1;
-  ents[0].flag = 1;
-  ents[0].pad3 = 0;
-  *(u16 *)&ents[1].flag = 0;
-  *(u16 *)&ents[2].flag = 0;
-  *(u16 *)&ents[3].flag = 0;
-  *(u16 *)&ents[4].flag = 0;
+  ents[2].model_id = -1;
+  ents[3].model_id = -1;
+  ents[4].model_id = -1;
+  ents[0].load = 1;
+  ents[0].attr = 0;
+  *(u16 *)&ents[1].load = 0;
+  *(u16 *)&ents[2].load = 0;
+  *(u16 *)&ents[3].load = 0;
+  *(u16 *)&ents[4].load = 0;
   i32 n = 1;
   g_unk00a9474c = 1;
   APILoadCharacterModels((APICHARACTERMODELLIST_s *)ents, 0,
                          (VARIPTR *)(u32 *)&characterbuffer_ptr,
                          *(VARIPTR *)(i32 *)&characterbuffer_end, g_unk0093693c,
                          0, 0, 0);
-  model = (i32)APICharacterLoaded(ents[0].id);
+  model = (i32)APICharacterLoaded(ents[0].model_id);
   if (model != 0) {
     ExtraModels_MakeList((APICHARACTERMODELLIST_s *)ents, 1,
                          (EXTRAMODEL_s *)((void *)g_unk009363ac), list, 4);
     for (i32 i = 0; (u16)list[i] != 0xffff; i++) {
-      ents[n].id = list[i];
-      ents[n].flag = 1;
+      ents[n].model_id = list[i];
+      ents[n].load = 1;
       n++;
     }
     g_unk00a94750 = g_unk00963fc4 == 0;
-    ents[n].id = -1;
+    ents[n].model_id = -1;
     g_unk00a9474c = 1;
     APILoadCharacterModels((APICHARACTERMODELLIST_s *)&ents[1], 0,
                            (VARIPTR *)(u32 *)&characterbuffer_ptr,
@@ -4691,7 +4605,7 @@ void FUN_00426270(void) {
     ((Unk426270Model *)model)->loaded = 1;
     g_unk00936940 = g_unk00963c54;
   } else {
-    Unk_0061f120(ents[0].id);
+    Unk_0061f120(ents[0].model_id);
     g_unk00936940 = g_unk00963c54;
   }
   g_unk00963c54 = -1;
@@ -4873,12 +4787,6 @@ struct Unk426f80Obj {
   f32 f1278;
 };
 
-struct CharSysView2 {
-  char pad0[0x10];
-  i32 count;
-  char pad14[4];
-  char *chars;
-};
 struct GCDataView2 {
   char pad0[4];
   char *layers;
@@ -5098,10 +5006,10 @@ static void FUN_00426d10(char *obj) {
 // FUNCTION: LEGOBATMAN 0x00426ec0
 void FUN_00426ec0(void) {
   i32 i = 0;
-  if (((CharSysView2 *)apicharsys)->count > 0) {
+  if (((APICHARSYS_s *)apicharsys)->count > 0) {
     char *c = 0;
     do {
-      char *ch = ((CharSysView2 *)apicharsys)->chars + (i32)c;
+      char *ch = ((APICHARSYS_s *)apicharsys)->models + (i32)c;
       GCDataView2 *d = &((GCDataView2 *)GCDataList)[*(i16 *)ch];
       i32 j;
       for (j = 0; j < d->layer_count; j++) {
@@ -5110,7 +5018,7 @@ void FUN_00426ec0(void) {
       }
       i++;
       c += 0x6c;
-    } while (i < ((CharSysView2 *)apicharsys)->count);
+    } while (i < ((APICHARSYS_s *)apicharsys)->count);
   }
 }
 
@@ -5601,7 +5509,7 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   i32 saved_frame;
   i32 saved_sprite;
   if (id == old_id || id < 0 || id >= CHARCOUNT ||
-      OF(i16, OF(char *, (CharSysView2 *)apicharsys, 0x1c), id * 2) == -1) {
+      OF(i16, OF(char *, (APICHARSYS_s *)apicharsys, 0x1c), id * 2) == -1) {
     return 0;
   }
   Shards_HandleLostObj(WORLD, (GameObject_s *)object);
@@ -5615,10 +5523,10 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   DestroySnakeBody((LightingWorld_s *)object);
   OF(i16, object, 0x15b0) = (i16)id;
   OF(char *, object, 0x50) =
-      OF(char *, (CharSysView2 *)apicharsys, 0x18) +
-      OF(i16, OF(char *, (CharSysView2 *)apicharsys, 0x1c), id * 2) * 0x6c;
+      OF(char *, (APICHARSYS_s *)apicharsys, 0x18) +
+      OF(i16, OF(char *, (APICHARSYS_s *)apicharsys, 0x1c), id * 2) * 0x6c;
   OF(char *, object, 0x54) =
-      OF(char *, (CharSysView2 *)apicharsys, 0x20) + id * 0x48;
+      OF(char *, (APICHARSYS_s *)apicharsys, 0x20) + id * 0x48;
   velocity = OF(nuvec_s, object, 0x68);
   health = OF(i8, object, 0x15c7);
   hitpoints = OF(u8, object, 0x15c6);
@@ -5701,25 +5609,25 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   }
   OF(f32, object, 0x230) = OF(f32,
                               OF(char *,
-                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                 OF(char *, (APICHARSYS_s *)apicharsys, 0x20) +
                                      OF(i16, object, 0x15b0) * 0x48,
                                  0x24),
                               0xf8);
   OF(f32, object, 0x234) = OF(f32,
                               OF(char *,
-                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                 OF(char *, (APICHARSYS_s *)apicharsys, 0x20) +
                                      OF(i16, object, 0x15b0) * 0x48,
                                  0x24),
                               0xfc);
   OF(f32, object, 0x238) = OF(f32,
                               OF(char *,
-                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                 OF(char *, (APICHARSYS_s *)apicharsys, 0x20) +
                                      OF(i16, object, 0x15b0) * 0x48,
                                  0x24),
                               0x100);
   OF(f32, object, 0x23c) = OF(f32,
                               OF(char *,
-                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                 OF(char *, (APICHARSYS_s *)apicharsys, 0x20) +
                                      OF(i16, object, 0x15b0) * 0x48,
                                  0x24),
                               0x104);
@@ -5977,11 +5885,11 @@ i32 InitCreature(GameObject_s *object_, i32 id, i32 parameter) {
   if (id >= 0x148) {
     return 0;
   }
-  if (OF(i16, OF(char *, (CharSysView2 *)apicharsys, 0x1c), id * 2) == -1) {
+  if (OF(i16, OF(char *, (APICHARSYS_s *)apicharsys, 0x1c), id * 2) == -1) {
     return 0;
   }
   OF(char *, object, 0x54) =
-      OF(char *, (CharSysView2 *)apicharsys, 0x20) + id * 0x48;
+      OF(char *, (APICHARSYS_s *)apicharsys, 0x20) + id * 0x48;
   OF(u32, object, 0x1584) =
       OF(u32, OF(char *, OF(char *, object, 0x54), 0x24), 0x158);
   OF(u32, object, 0x1f8) = 0;
@@ -6010,8 +5918,8 @@ i32 InitCreature(GameObject_s *object_, i32 id, i32 parameter) {
   OF(u8, object, 0x1322) = 4;
   OF(i16, object, 0x15b0) = (i16)id;
   OF(char *, object, 0x50) =
-      OF(char *, (CharSysView2 *)apicharsys, 0x18) +
-      OF(i16, OF(char *, (CharSysView2 *)apicharsys, 0x1c), id * 2) * 0x6c;
+      OF(char *, (APICHARSYS_s *)apicharsys, 0x18) +
+      OF(i16, OF(char *, (APICHARSYS_s *)apicharsys, 0x1c), id * 2) * 0x6c;
   OF(char *, object, 0x1144) = Unk_FindItemByIds((i16)id);
   OF(u8, object, 0x3c8) = 0xff;
   FUN_0041e0c0(object);
@@ -6648,11 +6556,11 @@ static void FUN_0042a990(i32 locator, numtx_s *override_matrix,
       (locator == -1 || *(i32 *)(obj->f50 + locator * 4 + 0x14) == 0)) {
     return;
   }
-  model_index = ((Unk42a990CharSys *)((CharSysView2 *)apicharsys))->f1c[ci];
+  model_index = ((Unk42a990CharSys *)((APICHARSYS_s *)apicharsys))->f1c[ci];
   if (model_index == -1) {
     return;
   }
-  model = ((Unk42a990CharSys *)((CharSysView2 *)apicharsys))->f18 +
+  model = ((Unk42a990CharSys *)((APICHARSYS_s *)apicharsys))->f18 +
           model_index * 0x6c;
   if (override_matrix != 0) {
     matrix = *override_matrix;

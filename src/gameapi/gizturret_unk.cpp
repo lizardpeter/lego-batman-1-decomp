@@ -1358,6 +1358,7 @@ GIZTURRET_s *GizTurret_FindByName(GIZTURRETSYS_s *system, char *name) {
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizaimessage_s.h"
+#include "gizaimessagesys_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0065f9d0
@@ -1368,12 +1369,6 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 
-struct GIZAIMESSAGESYS_s {
-  i32 count;                // 0x00
-  GIZAIMESSAGE_s *messages; // 0x04
-  NULISTHDR free_list;      // 0x08
-  NULISTHDR active_list;    // 0x10
-};
 
 // GLOBAL: LEGOBATMAN 0x00967b98
 static char gizaimessage_prefix[5] = "msg_";

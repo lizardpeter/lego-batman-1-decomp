@@ -84,6 +84,7 @@ struct AIPATH_s;
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
 #include "unk_0060ce80_api.h"
+#include "../gameapi/bolt_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x009cea80
 Unk00508e60State g_unk009cea80;
@@ -109,7 +110,7 @@ struct GIZAIMESSAGE_s {
 };
 // GLOBAL: LEGOBATMAN 0x009ca264
 Unk_009ca264_s g_unk009ca264;
-struct Unk00503f10View {
+struct Unk504850Msg {
   char pad0[0x28];
   f32 value;
 };
@@ -179,10 +180,6 @@ struct Unk4b5ed0Vec;
 void FUN_006921e0(numtx_s *m, i32 *a);
 extern f32 FRAMETIME;
 
-struct Unk004fdce0Bolt {
-  u8 pad0[0x100];
-  i16 platform; // 0x100
-};
 struct Unk502e80Slot {
   nuvec_s pos;
   u8 pad[0x40 - 12];
@@ -196,7 +193,7 @@ struct Unk502e80Mid {
   Unk502e80Data *data;
 };
 
-Unk004fdce0Bolt *g_unk009ce7b0;
+bolt_s *g_unk009ce7b0;
 nuvec_s *g_unk009ce7ec;
 // GLOBAL: LEGOBATMAN 0x009ce7f0
 nuvec_s g_unk009ce7f0;
@@ -222,11 +219,11 @@ static __declspec(noinline) void FUN_00502690(numtx_s *m, i32 x, i32 y) {
 // FUNCTION: LEGOBATMAN 0x00502e80
 void FortBloxHero_C_Update(WORLDINFO_s *world) {
   if (g_unk009ca264.f_0_2 != 0 && g_unk009ca264.f_0_2->value == 1.0f) {
-    g_unk009ce7b0 = (Unk004fdce0Bolt *)Bolt_Find(-1, 0, g_unk009c9fd0.f_0_5);
-    if (g_unk009ce7b0 != 0 && g_unk009ce7b0->platform != 0 &&
+    g_unk009ce7b0 = (bolt_s *)Bolt_Find(-1, 0, g_unk009c9fd0.f_0_5);
+    if (g_unk009ce7b0 != 0 && g_unk009ce7b0->hit_platform != 0 &&
         (g_unk009ce7d0 != 0 || g_unk009ce7d8 != 0) &&
-        (g_unk009ce7b0->platform == g_unk009ce7d0 ||
-         g_unk009ce7b0->platform == g_unk009ce7d8)) {
+        (g_unk009ce7b0->hit_platform == g_unk009ce7d0 ||
+         g_unk009ce7b0->hit_platform == g_unk009ce7d8)) {
       g_unk009ca264.f_0_2->value = 2.0f;
       g_unk009ce7ec = NuSpecialGetDrawPos(&g_unk009ce7b8);
       NuSpecialGetRadius(&g_unk009ce7b8, &g_unk009ce808, &g_unk009ce854);
@@ -239,9 +236,9 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
     }
   }
   if (g_unk009ca264.f_4 != 0 && g_unk009ca264.f_4->value == 1.0f) {
-    g_unk009ce7b0 = (Unk004fdce0Bolt *)Bolt_Find(-1, 0, g_unk009c9fd0.f_0_5);
-    if (g_unk009ce7b0 != 0 && g_unk009ce7b0->platform != 0 &&
-        g_unk009ce7d4 != 0 && g_unk009ce7b0->platform == g_unk009ce7d4) {
+    g_unk009ce7b0 = (bolt_s *)Bolt_Find(-1, 0, g_unk009c9fd0.f_0_5);
+    if (g_unk009ce7b0 != 0 && g_unk009ce7b0->hit_platform != 0 &&
+        g_unk009ce7d4 != 0 && g_unk009ce7b0->hit_platform == g_unk009ce7d4) {
       g_unk009ca264.f_4->value = 2.0f;
       g_unk009ce7ec = NuSpecialGetDrawPos(&g_unk009ce7c4);
       NuSpecialGetRadius(&g_unk009ce7b8, &g_unk009ce808, &g_unk009ce854);
@@ -307,7 +304,7 @@ void FortBloxHero_C_Reset(WORLDINFO_s *world) {
   g_unk009ce7d4 = FindPlatInst(NuSpecialGetInstanceix(&g_unk009ce7c4));
   g_unk009ca264.f_0_2 =
       CheckGizAIMessage(gizaimessagesys, "FiringAtMirror1", 0);
-  g_unk009ca264.f_4 = (Unk00503f10View *)CheckGizAIMessage(
+  g_unk009ca264.f_4 = (Unk504850Msg *)CheckGizAIMessage(
       gizaimessagesys, "FiringAtMirror2", 0);
   g_unk009ca264.f_8 = CheckGizAIMessage(gizaimessagesys, "BossPhase", 0);
   g_unk009ca264.f_c =
@@ -407,7 +404,7 @@ void StreetsChase_C_Reset(WORLDINFO_s *world) {
   g_fa0.f_0[1] = GizObstacle_FindByName(world->giz_obstacle_sys, "JOKER_PAD");
   g_unk009ca264.f_0_2 = CheckGizAIMessage(gizaimessagesys, "isitHarley", 0);
   g_unk009ca264.f_4 =
-      (Unk00503f10View *)CheckGizAIMessage(gizaimessagesys, "isitJoker", 0);
+      (Unk504850Msg *)CheckGizAIMessage(gizaimessagesys, "isitJoker", 0);
   if (g_fa0.f_0[0] != 0) {
     g_fa0.f_0[0]->flags |= 0x4000;
   }
@@ -549,7 +546,7 @@ void WayneVillainE_Update(WORLDINFO_s *world) {
 
 // FUNCTION: LEGOBATMAN 0x00503f10
 i32 WayneVillainE_DiscoOn(void) {
-  Unk00503f10View *m = (Unk00503f10View *)g_unk009ca264.f_0_2;
+  Unk504850Msg *m = (Unk504850Msg *)g_unk009ca264.f_0_2;
   if (m != NULL && m->value == 1.0f) {
     return 1;
   }
@@ -633,12 +630,8 @@ struct Unk504850Giz {
   char pad0[0x10];
   Unk504850Spec *spec;
 };
-struct Unk504850Msg {
-  char pad0[0x28];
-  f32 value;
-};
 struct GIZBUILDIT_s;
-struct Unk00503f10View;
+struct Unk504850Msg;
 struct HubSpecialView;
 void GizBuildit_SetVisibility(GIZBUILDIT_s *buildit, i32 visible);
 #define UNK504850_SHOW(G)                                                      \
@@ -1888,7 +1881,7 @@ void EvilSlums_D_Reset(WORLDINFO_s *world) {
                       (void *)(*(Unk510a90S *)&g_unk009cede8).pad4);
   g_unk009ca264.f_0_2 = CheckGizAIMessage(gizaimessagesys, "Visible", 0);
   g_unk009ca264.f_4 =
-      (Unk00503f10View *)CheckGizAIMessage(gizaimessagesys, "BeginConvoy", 0);
+      (Unk504850Msg *)CheckGizAIMessage(gizaimessagesys, "BeginConvoy", 0);
   g_unk009ca264.f_8 = CheckGizAIMessage(gizaimessagesys, "StopPlayingHint", 0);
   g_unk009cedb4 = g_unk00936510;
   g_unk009cef78 = IconScene_FindById(g_unk009cedb4);
@@ -2726,11 +2719,11 @@ void FortBloxHero_B_Reset(WORLDINFO_s *wi) {
   NuSpecialFind(wi->scn140, &g_unk009ce8c4, "Coils_Lane4", 0);
 }
 
-struct Unk004fdce0Bolt;
+struct bolt_s;
 // GLOBAL: LEGOBATMAN 0x009ce7b0
-extern Unk004fdce0Bolt *g_unk009ce7b0;
+extern bolt_s *g_unk009ce7b0;
 // GLOBAL: LEGOBATMAN 0x009ce7b4
-Unk004fdce0Bolt *g_unk009ce7b4;
+bolt_s *g_unk009ce7b4;
 // GLOBAL: LEGOBATMAN 0x009ce7ec
 extern nuvec_s *g_unk009ce7ec;
 // GLOBAL: LEGOBATMAN 0x009ce814
@@ -2739,11 +2732,11 @@ extern f32 g_unk009ce814[];
 extern i32 g_unk00961c50;
 
 // FUNCTION: LEGOBATMAN 0x00502c60
-void FUN_00502c60(Unk004fdce0Bolt *bolt) {
+void FUN_00502c60(bolt_s *bolt) {
   if (g_unk009ce7b0 != NULL && g_unk009ce7b0 == bolt && g_unk009ce7ec != NULL &&
       g_unk009ca264.f_0_2 != NULL &&
       ((Unk504850Msg *)g_unk009ca264.f_0_2)->value == 2.0f) {
-    g_unk009ce7b4 = (Unk004fdce0Bolt *)Bolt_Add(
+    g_unk009ce7b4 = (bolt_s *)Bolt_Add(
         0, g_unk009ce7ec, (numtx_s *)g_unk009ce814, g_unk00961c50, 0x10);
     ((Unk504850Msg *)g_unk009ca264.f_0_2)->value = 3.0f;
   }
@@ -2760,7 +2753,7 @@ void FUN_00502c60(Unk004fdce0Bolt *bolt) {
   if (g_unk009ce7b0 != NULL && g_unk009ce7b0 == bolt && g_unk009ce7ec != NULL &&
       g_unk009ca264.f_4 != NULL &&
       ((Unk504850Msg *)g_unk009ca264.f_4)->value == 2.0f) {
-    g_unk009ce7b4 = (Unk004fdce0Bolt *)Bolt_Add(
+    g_unk009ce7b4 = (bolt_s *)Bolt_Add(
         0, g_unk009ce7ec, (numtx_s *)g_unk009ce814, g_unk00961c50, 0x10);
     ((Unk504850Msg *)g_unk009ca264.f_4)->value = 3.0f;
   }
@@ -2820,7 +2813,7 @@ void FUN_005042e0(WORLDINFO_s *wi) {
 void FUN_00504300(void) {
   g_unk009ca264.f_0_2 = CheckGizAIMessage(gizaimessagesys, "Phase", 0);
   g_unk009ca264.f_4 =
-      (Unk00503f10View *)CheckGizAIMessage(gizaimessagesys, "Stage", 0);
+      (Unk504850Msg *)CheckGizAIMessage(gizaimessagesys, "Stage", 0);
   for (i32 i = 0; i < 12; i++) {
     LevBuildIt[i] = NULL;
   }
@@ -3496,6 +3489,8 @@ void FUN_00506c50(void) {
 #include "../nu2api/numath/nutrig_unk.h"
 #include "leveldata_unk.h"
 #include "unk_0041d1c0_api.h"
+#include "apicharsys_s.h"
+#include "../gameapi/missiondata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00500e50
@@ -3721,11 +3716,6 @@ void Unk00512e50::SetName(const char *s) { NuStrCpy(name, s); }
 // FUNCTION: LEGOBATMAN 0x00512e70
 void Unk00512e70::SetName(const char *s) { NuStrCpy(name, s); }
 
-struct Unk00513130Chars {
-  char pad0[0x18];
-  char *items;
-  i16 *map;
-};
 struct APICHARSYS_s;
 struct CHARACTERDATA_s;
 extern f32 FRAMETIME;
@@ -3784,9 +3774,9 @@ void SecurityCamera::UpdateCharacters(f32 x) {
     if (ids != 0) {
       i32 id = ids[i];
       if (id >= 0) {
-        i16 s = ((Unk00513130Chars *)apicharsys)->map[id];
+        i16 s = ((APICHARSYS_s *)apicharsys)->playermodelids[id];
         if (s >= 0) {
-          char *item = ((Unk00513130Chars *)apicharsys)->items + s * 0x6c;
+          char *item = ((APICHARSYS_s *)apicharsys)->models + s * 0x6c;
           a[i] = item;
           b[i] = ((char *)CDataList) + id * 0x48;
           if (a[i] != 0 && b[i] != 0) {
@@ -5468,7 +5458,7 @@ void LevelSplines_InitForGame(LEVELSPLINE *splines) {
 // GLOBAL: LEGOBATMAN 0x00acb6bc
 extern i32 RenderHubFromCutscenePlayer;
 
-struct Unk60f100Mission;
+struct MISSIONDATA_s;
 
 // from saga legoapi/levels.cpp
 // FUNCTION: LEGOBATMAN 0x0060e6d0
@@ -5513,7 +5503,7 @@ void LevelSplines_InitForLevel(WORLDINFO_s *world) {
     }
     if (levspl_i_start != -1) {
       name[0] = '\0';
-      if ((Unk60f100Mission *)Mission_Active(NULL) != NULL) {
+      if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
         NuStrCpy(name, "bounty_start");
       } else if (world->i124 != -1 && (ADataList[world->i124].flags & 0x40) &&
                  RenderHubFromCutscenePlayer != 0) {
@@ -6241,10 +6231,6 @@ GameObject_s *FUN_005dfbd0(i32 id);
 i32 g_unk00aca880[4];
 extern f32 FRAMETIME;
 
-struct Unk60f100Mission {
-  char pad0[0x12];
-  i8 v;
-};
 // GLOBAL: LEGOBATMAN 0x00ac6f40
 void (*g_unk00ac6f40)();
 extern i32 g_unk00ab39e4;
@@ -6280,10 +6266,10 @@ void FUN_0060f100(LEVELDATA *cur, i32 b, i32 c, i32) {
     if (SuperStory != 0) {
       hub_from_superstory = SuperStoryEpisode;
     } else {
-      Unk60f100Mission *m = (Unk60f100Mission *)Mission_Active(NULL);
+      MISSIONDATA_s *m = (MISSIONDATA_s *)Mission_Active(NULL);
       if (m != NULL && NewLData != NULL &&
           (*(u32 *)((u8 *)NewLData + 0x64) & 0x1000000)) {
-        g_unk009638a0 = m->v;
+        g_unk009638a0 = m->index;
       }
     }
   }

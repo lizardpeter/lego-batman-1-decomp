@@ -95,7 +95,7 @@ extern struct GIZBUILDIT_s *LevBuildIt[4];
 
 struct HubCharInfo;
 struct LEVELDATA_s;
-struct Unk4a8340Level;
+struct LEVELDATA_s;
 typedef struct BatcaveLevels_vars { // size 0x18
   union {
     LEVELDATA_s *f_0[6]; // 0x0
@@ -103,11 +103,11 @@ typedef struct BatcaveLevels_vars { // size 0x18
       HubCharInfo *f_0_2;  // 0x0
       void *f_4;           // 0x4
       HubCharInfo *f_8;    // 0x8
-      Unk4a8340Level *f_c; // 0xc
+      LEVELDATA_s *f_c; // 0xc
       char *f_10;          // 0x10
       HubCharInfo *f_14;   // 0x14
     };
-    Unk4a8340Level *f_0_3; // 0x0
+    LEVELDATA_s *f_0_3; // 0x0
     void *f_0_4;           // 0x0
   };
 } BatcaveLevels_vars;

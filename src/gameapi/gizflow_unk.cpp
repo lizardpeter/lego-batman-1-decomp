@@ -119,6 +119,7 @@ typedef struct GIZACTIONDEF { // size 0x8
 } GIZACTIONDEF;
 
 #include "timer_unk.h"
+#include "gizflow.h"
 
 // TCS layout, from saga-pc legoapi/gizmo/base/gizflow.h
 typedef struct FLOWBOXACTION {     // size 0x10
@@ -172,14 +173,6 @@ struct FLOWBOX {        // size 0x20
   char *name;         // 0x1c
 };
 
-// TCS layout, from saga-pc legoapi/gizmo/base/gizactions.h
-typedef struct GIZFLOW {     // size 0x10
-  void *gizmo_sys;           // 0x0
-  i32 flowbox_count;         // 0x4
-  struct FLOWBOX *flowboxes; // 0x8
-  u8 frame;                  // 0xc
-  u8 pointers_need_reset;    // 0xd
-} GIZFLOW;
 
 struct FLOWBOXGIZMO {
   void *gizmo;

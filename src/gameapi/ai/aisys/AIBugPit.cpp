@@ -356,6 +356,7 @@ AIACTIONENTRY ai_builtin_actions[61] = {
     {"EndIf", Action_EndIf}};
 
 #include "AIBugPit_types.h"
+#include "chainnodeb.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4500
 AICONDITIONENTRY *ai_script_conditions;
@@ -9086,12 +9087,6 @@ struct BugPitFrame {
   BugPitPoly4 pos;
 };
 
-// Local view of one block of the pool object at 0x00ad4388.
-struct ChainNodeB {
-  ChainNodeB *next;
-  u8 pad4[0x2c];
-  i32 size;
-};
 
 // FUNCTION: LEGOBATMAN 0x006b0630
 void Unk_006b0630(ChainNodeB **node) {

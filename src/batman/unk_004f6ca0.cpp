@@ -222,6 +222,7 @@ void FindSpecialSlots(void) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/nu3d/nuhgobj_unk.h"
+#include "gamesave_s.h"
 extern void FUN_0063e140(f32 v);
 // GLOBAL: LEGOBATMAN 0x00944140
 f32 g_unk00944140 = 1.0f;
@@ -327,10 +328,6 @@ void *g_unk009cd0c8;
 char g_unk00944058[32] = "esrb_ten";
 char g_unk00944078[32] = "esrb_ten";
 
-struct Unk4f4ea0Game {
-  char pad0[0x10];
-  u8 f10;
-};
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 struct nucamera_s;
@@ -358,7 +355,7 @@ f32 Unk_004f4e70(f32 a) {
 
 // FUNCTION: LEGOBATMAN 0x004f4ea0
 void FUN_004f4ea0() {
-  if (((Unk4f4ea0Game *)Game_)->f10 != 0) {
+  if (((GAMESAVE_s *)Game_)->b10 != 0) {
     f32 r;
     switch ((u32)g_PCSettings.widescreen) {
     case 1:
@@ -881,7 +878,7 @@ void Unk_004f5ae0(void) {
     if (g_unk00ad755c > 0.0f) {
       ((nucamera_s *)((nucamera_s *)((nucamera_s *)pNuCam)))->fov =
           NuCameraFocalLenToFOV(g_unk00ad755c);
-      if (((Unk4f4ea0Game *)Game_)->f10 != 0) {
+      if (((GAMESAVE_s *)Game_)->b10 != 0) {
         ((nucamera_s *)((nucamera_s *)((nucamera_s *)pNuCam)))->fov =
             ((nucamera_s *)((nucamera_s *)((nucamera_s *)pNuCam)))->fov * 0.75;
       }
@@ -1108,8 +1105,8 @@ extern i32 g_unk00961c4c;
 extern i32 g_unk00961c54;
 extern i32 g_unk00961c58;
 extern i32 g_unk00961c50;
-struct Unk004fdce0Bolt;
-void FUN_00502c60(Unk004fdce0Bolt *bolt);
+struct bolt_s;
+void FUN_00502c60(bolt_s *bolt);
 struct GameObject_s;
 struct MoveBolt;
 u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt);
@@ -2022,7 +2019,7 @@ struct LEVELSPLINE;
 typedef struct CHARACTERDATA_s CHARACTERDATA;
 struct AREADATA_s;
 struct EpisodeRec;
-struct APICHARDATA;
+struct CHARACTERDATA_s;
 struct GIZAIMESSAGESYS;
 
 void Text_LoadFont(char *path, variptr_u *buf, variptr_u *buf_end);
@@ -2074,7 +2071,7 @@ void CutScenePlayer_Configure(char *file, VARIPTR *buffer, VARIPTR *end,
                               i16 *a9, i16 *a10);
 void APICharacterSysInit(VARIPTR *cursor, VARIPTR end, i32 character_count,
                          i32 model_capacity, i32 model_id_capacity,
-                         i32 animation_capacity, APICHARDATA *characters,
+                         i32 animation_capacity, CHARACTERDATA_s *characters,
                          void *lights);
 void SetActionInfo(ACTIONINFO_s *action_info,
                    EXTRAACTIONDATA_s *extra_action_data);
@@ -3647,7 +3644,7 @@ void Unk_004f7d80(i32 show_legal) {
                            &g_unk009cd840, &g_unk009cd844, &g_unk009cd848,
                            &g_unk009cd84c);
   APICharacterSysInit(THINGS_BUF, permbuffer_end, CHARCOUNT, 0x30, 0x1a3, 0x900,
-                      (APICHARDATA *)CDataList, FUN_0063e9b0);
+                      (CHARACTERDATA_s *)CDataList, FUN_0063e9b0);
   SetActionInfo(g_unk00942cb0, g_unk00942cb8);
   ((void (*)(char *, variptr_u *, variptr_u))CharPivot_Init)(
       "chars\\pivots.txt", THINGS_BUF, permbuffer_end);
@@ -3768,7 +3765,7 @@ void FUN_004f84b0(void) {
     ((nucamera_s *)((nucamera_s *)((nucamera_s *)pNuCam)))->near_clip = 0.15f;
     ((nucamera_s *)((nucamera_s *)((nucamera_s *)pNuCam)))->far_clip = 10000.0f;
     NuCameraSet((nucamera_s *)((nucamera_s *)((nucamera_s *)pNuCam)));
-    InitPanel(((Unk4f4ea0Game *)Game_)->f10);
+    InitPanel(((GAMESAVE_s *)Game_)->b10);
     NuQFntSetCoordinateSystem(3);
     memset(&save_icon, 0, sizeof(save_icon));
     scale.x = scale.y = scale.z = 0.125f;
