@@ -5,6 +5,7 @@
 #include "../nu2api/nucore/common.h"
 
 #include "../batman/players_unk_api.h"
+#include "gizmo_unk.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
@@ -401,7 +402,6 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 #include "unk_00584780_vars.h"
 #include "unk_0066e490_api.h"
 #include "gizmoblowup_unk.h"
-#include "gizmo_unk.h"
 #include "anim_unk.h"
 #include "gameanim_unk.h"
 #include "ai/aisys_unk.h"
