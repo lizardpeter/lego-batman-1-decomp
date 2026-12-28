@@ -277,15 +277,6 @@ static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
   }
 }
 
-// 0x13c-byte entries of the list at world+0x47cc
-struct Unk004fcca0Anim {
-  char pad0[0x1c];
-  char *f1c; // 0x1c, special at +4
-  char pad20[0x108 - 0x20];
-  u32 f108; // 0x108
-  char pad10c[0x13a - 0x10c];
-  u16 f13a; // 0x13a
-};
 struct TORPEDOPACKET;
 struct CHARACTERDATA_s;
 struct nupad_s;
@@ -529,15 +520,15 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
     }
   }
   if (WORLD->area != 0 && world->anims != 0) {
-    Unk004fcca0Anim *q = world->anims->items;
+    GIZTURRET_s *q = world->anims->items;
     for (i = 0; i < world->anims->count; i++, q++) {
-      if ((q->f13a & 4) && (q->f13a & 2) && !(q->f13a & 0x30) && q->f1c != 0) {
+      if ((q->flags & 4) && (q->flags & 2) && !(q->flags & 0x30) && q->anim1c != 0) {
         if (self != 0 && self->s15b0 == g_unk009364fc) {
           if (!MiniCutCam)
             continue;
-        } else if (!(q->f108 & 0x80000))
+        } else if (!(q->flags108 & 0x80000))
           continue;
-        nuvec_s *p = NuSpecialGetDrawPos((nuhspecial_s *)(q->f1c + 4));
+        nuvec_s *p = NuSpecialGetDrawPos((nuhspecial_s *)(q->anim1c + 4));
         if (p != 0) {
           nuvec_s tmp;
           d = NuVecDistSqr(p, pos, &tmp);

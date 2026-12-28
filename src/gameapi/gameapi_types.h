@@ -343,9 +343,9 @@ struct Unk005f2190Info;
 struct Unk5f4e00Seek;
 struct PLAYERITEMTYPE_s;
 struct Unk5f4e00Seek;
-struct Unk5f10f0Inner;
-struct Unk5f1480Flags;
-struct Unk005f1f50Inner;
+struct PLAYERITEMTYPE_s;
+struct PLAYERITEMTYPE_s;
+struct PLAYERITEMTYPE_s;
 struct PLAYERITEM_s {
   union {
     NULISTLNK link; // 0x0
@@ -359,9 +359,9 @@ struct PLAYERITEM_s {
     PLAYERITEMTYPE_s *type; // 0x8
     PLAYERITEMTYPE_s *type_8_; // 0x8
     int f8; // 0x8
-    struct Unk5f1480Flags *p8; // 0x8
-    Unk5f10f0Inner *inner; // 0x8
-    Unk005f1f50Inner *inner_8; // 0x8
+    struct PLAYERITEMTYPE_s *p8; // 0x8
+    PLAYERITEMTYPE_s *inner; // 0x8
+    PLAYERITEMTYPE_s *inner_8; // 0x8
   };
   union {
     nuvec_s pos; // 0xc

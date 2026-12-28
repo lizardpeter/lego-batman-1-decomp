@@ -6,11 +6,11 @@
 
 struct GIZTURRET_s;
 
-struct Unk004fcca0Anim;
+struct GIZTURRET_s;
 typedef struct GIZTURRETSYS_s {
   union {
     GIZTURRET_s *turrets; // 0x0
-    Unk004fcca0Anim *items; // 0x0
+    GIZTURRET_s *items; // 0x0
   };
   void *pool; // 0x4
   u16 count; // 0x8

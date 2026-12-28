@@ -144,9 +144,10 @@ struct SC_WORLD2 {
 };
 
 struct SCElem51c {
-  char pad0[0x516];
-  u16 f516;
-  char pad518[0x51c - 0x518];
+  char pad0[0x516]; // 0x0
+  u16 f516; // 0x516
+  u8 pad_518[0x51b - 0x518];
+  u8 flags; // 0x51b
 };
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
@@ -418,11 +419,6 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
   return 0;
 }
 
-struct Item00652b90 {
-  char pad0[0x51b];
-  u8 flags;
-  char pad1[0x51c - 0x51c];
-};
 
 
 

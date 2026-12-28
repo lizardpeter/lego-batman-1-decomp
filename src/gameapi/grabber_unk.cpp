@@ -414,6 +414,7 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 #include "grvhierarchy.h"
 #include "gizmoblowuptype_s.h"
 #include "pushcharacter.h"
+#include "charconfig_runtime_s.h"
 
 
 struct GameObject_s;
@@ -714,11 +715,6 @@ GameObject_s *Grabber_FindControllerObj(void) {
   return 0;
 }
 
-struct Unk601ac0GameChar {
-  char pad0[0x13c];
-  u32 b0_14 : 15;
-  u32 ghost : 1;
-};
 
 // FUNCTION: LEGOBATMAN 0x00601ac0
 i32 IsGrabbable(GameObject_s *object) {

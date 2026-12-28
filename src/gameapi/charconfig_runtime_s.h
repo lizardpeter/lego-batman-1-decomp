@@ -78,12 +78,20 @@ typedef struct CHARCONFIG_RUNTIME_s {
   f32 banking; // 0x130
   f32 banking2; // 0x134
   f32 thrust_draw_scale; // 0x138
-  u32 gcdata_flags; // 0x13c
+  union {
+    u32 gcdata_flags; // 0x13c
+    u8 f13c; // 0x13c
+    struct {
+      u32 b0_14 : 15; // 0x13c:0
+      u32 ghost : 1; // 0x13c:15
+    };
+  };
   u8 pad_140[0x144 - 0x140];
   u32 flags144; // 0x144
   union {
     u32 flags148; // 0x148
     u8 f148; // 0x148
+    i32 f148_148; // 0x148
   };
   u32 flags; // 0x14c
   u32 flags150; // 0x150
@@ -111,7 +119,10 @@ typedef struct CHARCONFIG_RUNTIME_s {
   i16 sfx_chatter; // 0x1ae
   i16 sfx_sabre; // 0x1b0
   i16 sfx_punch; // 0x1b2
-  i16 sfx_punch_hit; // 0x1b4
+  union {
+    i16 sfx_punch_hit; // 0x1b4
+    u16 sfx; // 0x1b4
+  };
   i16 sfx_beepbeep; // 0x1b6
   i16 sfx_phobia; // 0x1b8
   i16 sfx_land_normal; // 0x1ba
@@ -123,19 +134,33 @@ typedef struct CHARCONFIG_RUNTIME_s {
   i16 bolt_type_2; // 0x1c6
   u8 pad_1c8[0x1ca - 0x1c8];
   i16 weapon_model; // 0x1ca
-  i16 default_items[5]; // 0x1cc
+  union {
+    i16 default_items[5]; // 0x1cc
+    short ix; // 0x1cc
+  };
   i16 rider_action; // 0x1d6
-  i16 coin_value; // 0x1d8
+  union {
+    i16 coin_value; // 0x1d8
+    u16 f1d8; // 0x1d8
+  };
   u8 blobshadow_alpha; // 0x1da
   i8 grapple_gun_locator; // 0x1db
-  i8 defined_locators[0x10]; // 0x1dc
-  i8 weapon_locator[4]; // 0x1ec
-  i8 weapon_shoot_locator[4]; // 0x1f0
-  i8 streak_col[4]; // 0x1f4
-  i8 streak_joints[4][2]; // 0x1f8
-  u8 streak_time[4]; // 0x200
-  i8 hose_locators[4]; // 0x204
-  i8 hand_locators[2]; // 0x208
+  union {
+    struct {
+      i8 defined_locators[0x10]; // 0x1dc
+      i8 weapon_locator[4]; // 0x1ec
+      i8 weapon_shoot_locator[4]; // 0x1f0
+      i8 streak_col[4]; // 0x1f4
+      i8 streak_joints[4][2]; // 0x1f8
+      u8 streak_time[4]; // 0x200
+      i8 hose_locators[4]; // 0x204
+    };
+    i8 f1dc[0x2c]; // 0x1dc
+  };
+  union {
+    i8 hand_locators[2]; // 0x208
+    i8 f208; // 0x208
+  };
   i8 grapple_locator[2]; // 0x20a
   i8 pivot_locator_1; // 0x20c
   i8 pivot_locator_2; // 0x20d
@@ -166,7 +191,10 @@ typedef struct CHARCONFIG_RUNTIME_s {
   i8 hair_layer; // 0x228
   i8 hat_layer; // 0x229
   i8 cape_layer; // 0x22a
-  u8 pad_22b[0x22c - 0x22b];
+  union {
+    i8 hover_fall_mode; // 0x22b
+    u8 b22b; // 0x22b
+  };
   i8 backpack_layers[4]; // 0x22c
   u8 wheel_pivot; // 0x230
   u8 pad_231[0x232 - 0x231];

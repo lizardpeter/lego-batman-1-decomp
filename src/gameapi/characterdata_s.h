@@ -49,25 +49,25 @@ struct CCEffect00628a70;
 struct CHARCONFIG_RUNTIME_s;
 struct CHARCONFIG_RUNTIME_s;
 struct CHARCONFIG_RUNTIME_s;
-struct GameAICharacter;
-struct Unk449f70Inner;
-struct CharRangeView;
-struct JGameChar;
-struct Unk4d1100GameChar;
-struct GravityType;
-struct JumpAnimData;
-struct Inner4b9d10;
-struct Unk4bee60Data;
-struct Unk601ac0GameChar;
-struct Unk63a750CharData;
-struct Unk5f2ad0Ctl;
-struct Unk5f5350Sub;
-struct Unk5f52c0Inner;
-struct Unk5f3720Sub24;
-struct Unk5f4270Sub24;
-struct Unk5f4e00Cfg2;
-struct Unk5f4550Sub24;
-struct Unk5f4730Info;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
 typedef struct CHARACTERDATA_s {
   union {
     i32 name_id; // 0x0
@@ -121,25 +121,25 @@ typedef struct CHARACTERDATA_s {
   } *f24_24__; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
-    GameAICharacter *game_character_24; // 0x24
-    Unk449f70Inner *inner; // 0x24
-    CharRangeView *range; // 0x24
-    JGameChar *game_character_24_; // 0x24
-    Unk4d1100GameChar *game_character_24__; // 0x24
-    GravityType *type; // 0x24
-    JumpAnimData *data; // 0x24
-    Inner4b9d10 *f24_24_; // 0x24
-    Unk4bee60Data *game_character_24___; // 0x24
-    Unk601ac0GameChar *game_character_24____; // 0x24
-    Unk63a750CharData *data_24; // 0x24
-    Unk5f2ad0Ctl *f24_24___; // 0x24
-    Unk5f5350Sub *f24_24____; // 0x24
-    Unk5f52c0Inner *inner_24; // 0x24
-    Unk5f3720Sub24 *f24_24_____; // 0x24
-    Unk5f4270Sub24 *f24_24______; // 0x24
-    struct Unk5f4e00Cfg2 *p24; // 0x24
-    Unk5f4550Sub24 *f24_24_______; // 0x24
-    Unk5f4730Info *p24_24_; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24; // 0x24
+    CHARCONFIG_RUNTIME_s *inner; // 0x24
+    CHARCONFIG_RUNTIME_s *range; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24_; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24__; // 0x24
+    CHARCONFIG_RUNTIME_s *type; // 0x24
+    CHARCONFIG_RUNTIME_s *data; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24_; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24___; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24____; // 0x24
+    CHARCONFIG_RUNTIME_s *data_24; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24___; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24____; // 0x24
+    CHARCONFIG_RUNTIME_s *inner_24; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24_____; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24______; // 0x24
+    struct CHARCONFIG_RUNTIME_s *p24; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24_______; // 0x24
+    CHARCONFIG_RUNTIME_s *p24_24_; // 0x24
   };
   union {
     void *effects; // 0x28

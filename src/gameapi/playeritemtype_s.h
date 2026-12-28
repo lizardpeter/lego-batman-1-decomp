@@ -54,7 +54,9 @@ struct PLAYERITEMTYPE_s {
       u8 index; // 0xfe
     };
     struct {
-      u8 pad_0_[0x5c - 0x0];
+      u8 pad_0_[0x30 - 0x0];
+      __int64 f30; // 0x30
+      u8 pad_38[0x5c - 0x38];
       Unk5f4e00Seek f5c; // 0x5c
       u8 pad_7c[0xca - 0x7c];
       i16 animation; // 0xca
