@@ -183,6 +183,7 @@ void Unk_InlineUser_gizdig_unk(f32 *v, f32 a, i32 i) {
 #include "anim_unk.h"
 #include "characterdata_s.h"
 #include "gamepads_unk.h"
+#include "turretresetobjdata.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -787,10 +788,6 @@ void GizDigs_Draw(void *world_ptr, void *data, f32 time) {
   ResetShadowMapRendering();
 }
 
-struct Unk0063c2e0Data {
-  char pad0[2];
-  u16 id;
-};
 struct Unk0063c2e0B {
   char pad0[0x15b8];
   u16 id;
@@ -1498,7 +1495,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
           if (NewRayCastScaleYMask(&object->position, &direction, 0.0f, 1.0f, 0,
                                    0) != 0) {
             if (TerrainPlatId() != -1 &&
-                (i16)((Unk0063c2e0Data *)oldest->anim->object_data)->id ==
+                (i16)((TurretResetObjData *)oldest->anim->object_data)->id ==
                     TerrainPlatId()) {
               object->los->clear_bits[oldest->index >> 5] |=
                   1u << (oldest->index & 31);
@@ -1515,7 +1512,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
             if ((oldest->dig->flags9c & 0x200) && TerrainPlatId() != -1) {
               for (animation = oldest->dig->anim_set->objects;
                    animation != NULL; animation = animation->next) {
-                if ((i16)((Unk0063c2e0Data *)animation->object_data)->id ==
+                if ((i16)((TurretResetObjData *)animation->object_data)->id ==
                     TerrainPlatId()) {
                   object->los->clear_bits[oldest->index >> 5] |=
                       1u << (oldest->index & 31);

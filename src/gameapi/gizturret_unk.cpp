@@ -42,6 +42,7 @@
 #include "bolttypekw_s.h"
 #include "characterdata_s.h"
 #include "gamepads_unk.h"
+#include "turretresetobjdata.h"
 
 struct GameObject_s;
 
@@ -360,11 +361,6 @@ struct TurretResetWorld {
   nugscn_s *scn140; // 0x140
   u8 pad144[0x2964 - 0x144];
   i32 f2964; // 0x2964
-};
-struct TurretResetObjData {
-  u8 pad0[1];
-  u8 kind;  // 0x01
-  i16 plat; // 0x02
 };
 
 // FUNCTION: LEGOBATMAN 0x00660250

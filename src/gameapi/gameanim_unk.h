@@ -10,7 +10,7 @@ struct GAMEANIMSET_s;
 
 struct OBSTACLEANIM_s;
 struct TurretResetObjData;
-struct Unk0063c2e0Data;
+struct TurretResetObjData;
 typedef struct GAMEANIMOBJ_s {
   struct GAMEANIMOBJ_s *next; // 0x0
   nuhspecial_s special; // 0x4
@@ -39,7 +39,7 @@ typedef struct GAMEANIMOBJ_s {
     char pad[2];
     u16 id;
   } *info; // 0x24
-    Unk0063c2e0Data *data_24; // 0x24
+    TurretResetObjData *data_24; // 0x24
   };
 } GAMEANIMOBJ;
 
