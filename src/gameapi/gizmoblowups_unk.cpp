@@ -2200,6 +2200,7 @@ extern nugscn_s *things_scene;
 #include "gameapi_types.h"
 #include "characterdata_s.h"
 #include "pushcharacter.h"
+#include "charconfig_runtime_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 TRANSFORM_TYPE_s *TransformTypes;
@@ -3438,10 +3439,6 @@ void Unk_InlineUser_gizmoblowups_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct Obj005dfba0C {
-  u8 pad0[0x148];
-  u8 f148;
-};
 
 
 

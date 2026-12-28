@@ -791,11 +791,6 @@ struct Unk0063c2e0Data {
   char pad0[2];
   u16 id;
 };
-struct Unk0063c2e0Node {
-  Unk0063c2e0Node *next;
-  char pad4[0x20];
-  Unk0063c2e0Data *data;
-};
 struct Unk0063c2e0B {
   char pad0[0x15b8];
   u16 id;
@@ -806,8 +801,8 @@ i32 Unk0063c2e0(DigUserView_s *a, Unk0063c2e0B *b) {
   if (a->flags9c & 0x200) {
     u16 id = b->id;
     if ((i16)id != -1) {
-      for (Unk0063c2e0Node *n = a->anim->head; n != 0; n = n->next) {
-        if (n->data->id == id) {
+      for (GAMEANIMOBJ_s *n = a->anim->head; n != 0; n = n->next) {
+        if (n->data_24->id == id) {
           return 1;
         }
       }

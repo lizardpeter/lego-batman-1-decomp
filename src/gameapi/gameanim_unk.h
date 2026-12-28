@@ -10,6 +10,7 @@ struct GAMEANIMSET_s;
 
 struct OBSTACLEANIM_s;
 struct TurretResetObjData;
+struct Unk0063c2e0Data;
 typedef struct GAMEANIMOBJ_s {
   struct GAMEANIMOBJ_s *next; // 0x0
   nuhspecial_s special; // 0x4
@@ -38,6 +39,7 @@ typedef struct GAMEANIMOBJ_s {
     char pad[2];
     u16 id;
   } *info; // 0x24
+    Unk0063c2e0Data *data_24; // 0x24
   };
 } GAMEANIMOBJ;
 
@@ -60,7 +62,7 @@ typedef struct GAMEANIMSYS_s {
 
 struct GAMEANIMOBJ_s;
 struct GAMEANIMOBJ_s;
-struct Unk0063c2e0Node;
+struct GAMEANIMOBJ_s;
 typedef struct GAMEANIMSET_s {
   NULISTLNK links; // 0x0
   u8 object_count; // 0x8
@@ -85,6 +87,6 @@ typedef struct GAMEANIMSET_s {
   GAMEANIMSYS *system; // 0x20
   union {
     GAMEANIMOBJ *objects; // 0x24
-    Unk0063c2e0Node *head; // 0x24
+    GAMEANIMOBJ_s *head; // 0x24
   };
 } GAMEANIMSET;

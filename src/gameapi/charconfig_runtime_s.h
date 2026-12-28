@@ -79,7 +79,10 @@ typedef struct CHARCONFIG_RUNTIME_s {
   u32 gcdata_flags; // 0x13c
   u8 pad_140[0x144 - 0x140];
   u32 flags144; // 0x144
-  u32 flags148; // 0x148
+  union {
+    u32 flags148; // 0x148
+    u8 f148; // 0x148
+  };
   u32 flags; // 0x14c
   u32 flags150; // 0x150
   u32 layer_mask_special; // 0x154

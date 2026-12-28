@@ -48,7 +48,7 @@ struct CHARACTERANIM_s;
 struct CCEffect00628a70;
 struct CHARCONFIG_RUNTIME_s;
 struct CHARCONFIG_RUNTIME_s;
-struct Obj005dfba0C;
+struct CHARCONFIG_RUNTIME_s;
 typedef struct CHARACTERDATA_s {
   union {
     i32 name_id; // 0x0
@@ -104,7 +104,7 @@ typedef struct CHARACTERDATA_s {
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
     CHARCONFIG_RUNTIME_s *p24_24____; // 0x24
-    Obj005dfba0C *f24_24_; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24_; // 0x24
   };
   union {
     void *effects; // 0x28
