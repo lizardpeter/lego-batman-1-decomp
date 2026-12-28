@@ -990,7 +990,7 @@ void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
   GIZMO_s *gizmo = (GIZMO_s *)GizmoFindByName(
       world->gizmoSys2b0c, obstacle_gizmotype_id, "Obst_Sliders");
   if (gizmo != 0) {
-    GIZOBSTACLE_s *obstacle = gizmo->object_0;
+    GIZOBSTACLE_s *obstacle = ((GIZOBSTACLE_s *)gizmo->object);
     g_fa0.f_0[0] = (GIZOBSTACLE_s *)obstacle;
     if (obstacle->p34_34->flags & 1) {
       obstacle->p34_34->flags &= ~1;

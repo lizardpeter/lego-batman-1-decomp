@@ -22220,10 +22220,10 @@ void xxxNuDisplayListUpdateSpecial(nuhspecial_s *special) {
   nudisplay_list_s *scene = special->scene->display_list;
   NUDISPLAYSPECIAL *display = special->display_special;
   NUMTX *src;
-  if (special->inst) {
-    src = special->inst->mtx->m;
+  if (((Unk720f40Inst *)special->special)) {
+    src = ((Unk720f40Inst *)special->special)->mtx->m;
     if (src == 0)
-      src = (NUMTX *)special->inst->mtx;
+      src = (NUMTX *)((Unk720f40Inst *)special->special)->mtx;
   } else if (display) {
     src = display->override;
     if (src == (NUMTX *)-1 || src == 0)
@@ -22312,10 +22312,10 @@ extern "C" void NuDisplayListUpdateSpecial(nuhspecial_s *special) {
   NUDISPLAYSPECIAL *display = special->display_special;
   nudisplay_list_s *display_scene = special->scene->display_list;
   NUMTX *src;
-  if (special->inst) {
-    src = special->inst->mtx->m;
+  if (((Unk720f40Inst *)special->special)) {
+    src = ((Unk720f40Inst *)special->special)->mtx->m;
     if (src == 0)
-      src = (NUMTX *)special->inst->mtx;
+      src = (NUMTX *)((Unk720f40Inst *)special->special)->mtx;
   } else if (display) {
     src = display->override;
     if (src == (NUMTX *)-1 || src == 0)

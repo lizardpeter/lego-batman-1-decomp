@@ -461,22 +461,22 @@ void FUN_00409a20(char *sys) {
           }
         } else if (set->triggers[index]->type_id == obstacle_gizmotype_id) {
           if (((GameObject_s *)player) ==
-              set->triggers[index]->obstacle_0->triggering_object) {
+              ((Obstacle00409a20 *)set->triggers[index]->object)->triggering_object) {
             set->occupied |= 1 << index;
           } else if (((GameObject_s *)player2) != 0 &&
                      ((GameObject_s *)player2) ==
-                         set->triggers[index]->obstacle_0->triggering_object) {
+                         ((Obstacle00409a20 *)set->triggers[index]->object)->triggering_object) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
-            if (set->triggers[index]->obstacle_0->anim_set != 0 &&
-                (set->triggers[index]->obstacle_0->anim_set->state == 0 ||
-                 set->triggers[index]->obstacle_0->anim_set->state == 3 ||
-                 set->triggers[index]->obstacle_0->anim_set->state == 4 ||
-                 (set->triggers[index]->obstacle_0->progress_flags & 0x2000))) {
+            if (((Obstacle00409a20 *)set->triggers[index]->object)->anim_set != 0 &&
+                (((Obstacle00409a20 *)set->triggers[index]->object)->anim_set->state == 0 ||
+                 ((Obstacle00409a20 *)set->triggers[index]->object)->anim_set->state == 3 ||
+                 ((Obstacle00409a20 *)set->triggers[index]->object)->anim_set->state == 4 ||
+                 (((Obstacle00409a20 *)set->triggers[index]->object)->progress_flags & 0x2000))) {
               set->occupied &= ~(1 << index);
             }
-          } else if ((set->triggers[index]->obstacle_0->progress_flags & 2) == 0 ||
-                     (set->triggers[index]->obstacle_0->progress_flags & 1) == 0) {
+          } else if ((((Obstacle00409a20 *)set->triggers[index]->object)->progress_flags & 2) == 0 ||
+                     (((Obstacle00409a20 *)set->triggers[index]->object)->progress_flags & 1) == 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;
@@ -484,7 +484,7 @@ void FUN_00409a20(char *sys) {
             }
           }
         } else if (set->triggers[index]->type_id == spinner_gizmotype_id) {
-          Spinner00409a20 *spinner = set->triggers[index]->spinner;
+          Spinner00409a20 *spinner = ((Spinner00409a20 *)set->triggers[index]->object);
           if (spinner->b1 || spinner->b2 || spinner->progress == 1.0f ||
               (spinner->state_flags & 0x20) != 0) {
             set->occupied &= ~(1 << index);
@@ -549,7 +549,7 @@ void FUN_00409a20(char *sys) {
             }
           }
         } else if (set->triggers[index]->type_id == techno_gizmotype_id) {
-          Techno00409a20 *techno = set->triggers[index]->techno;
+          Techno00409a20 *techno = ((Techno00409a20 *)set->triggers[index]->object);
           object = assigned != -1 ? &((GameObject_s *)Obj)[assigned] : 0;
           if (LEGOCONTEXT_TECHNO != -1 &&
               ((GameObject_s *)player)->context_id ==
@@ -658,7 +658,7 @@ void FUN_00409a20(char *sys) {
                 } else if (set->triggers[index]->type_id == techno_gizmotype_id) {
                   if (!GizTechno_CanUseTechno(
                           (GameObject_s *)object,
-                          (TechnoViewTech *)set->triggers[index]->techno)) {
+                          (TechnoViewTech *)((Techno00409a20 *)set->triggers[index]->object))) {
                     continue;
                   }
                 }

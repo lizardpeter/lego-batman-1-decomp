@@ -1928,11 +1928,11 @@ static void CutSceneRigidFixUp(cut_scene_load_s *scene, void *gscene) {
       if (NuSpecialFind((nugscn_s *)gscene, (nuhspecial_s *)&handle,
                         rigid->name, 1) != 0) {
         rigid->flags |= 4;
-        rigid->scene = handle.scene_0;
-        if (handle.special_8 != 0) {
-          rigid->special = handle.special_8;
+        rigid->scene = ((void *)handle.scene);
+        if (((void *)handle.display_special) != 0) {
+          rigid->special = ((void *)handle.display_special);
         } else {
-          rigid->special = handle.b;
+          rigid->special = ((void *)handle.special);
         }
       } else {
         Unk_006c8d40(rigid->name);

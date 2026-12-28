@@ -137,8 +137,8 @@ NuWNewGrp *NuWindCreateMtx(nuhspecial_s *source, numtx_s *matrices, i16 count,
     return 0;
   }
   group->matrices = matrices;
-  group->scene = source->scene_0;
-  group->special = source->special_8;
+  group->scene = source->scene;
+  group->special = source->display_special;
   group->matrix_count = count;
   group->value20 = value20;
   group->value24 = value24;
@@ -441,7 +441,7 @@ void NuWindDraw(void) {
   f32 saved_m33;
   f32 distance_squared;
   nuhspecial_s special;
-  special.b = 0;
+  special.special = 0;
   group = (NuWGrp *)g_nuWindBuf;
   for (index = 0; index < g_nuWindCount; ++index, ++group) {
     if (group->in_use != 0 && group->visible != 0) {
@@ -466,8 +466,8 @@ void NuWindDraw(void) {
           } else {
             matrix->m23 = 1.0e-11f;
           }
-          special.scene_0 = group->scene;
-          special.special_8 = group->special;
+          special.scene = (nugscn_s *)group->scene;
+          special.display_special = (NUDISPLAYSPECIAL *)group->special;
           if (NuSpecialDrawAt((nuhspecial_s *)&special, (numtx_s *)matrix) !=
               0) {
             group->drawn = 1;

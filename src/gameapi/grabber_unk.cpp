@@ -541,7 +541,7 @@ void PartStop_Grabber(Unk6014c0Part *part) {
       GIZMO_s *gizmo = (GIZMO_s *)GizmoFindByName(
           (GIZMOSYS_s *)world->gizmo_sys, blowup_gizmotype_id, name);
       if (gizmo != 0) {
-        GIZMOBLOWUP_s *nb = gizmo->blowup;
+        GIZMOBLOWUP_s *nb = ((GIZMOBLOWUP_s *)gizmo->object);
         GizmoActivate((GIZMOSYS_s *)world->gizmo_sys, (GIZMO_s *)gizmo, 1, 0);
         GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 0, -1, -1, 0, 1);
         GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)blowup, 0);
@@ -1026,7 +1026,7 @@ static void Grabber_SetVictimPos(GRV *g) {
 #define GRV_PAD(slot, name)                                                    \
   gizmo = GizmoFindByName(world->gizmo_sys, obstacle_gizmotype_id, name);      \
   if (gizmo != NULL) {                                                         \
-    grabber->slot = ((GIZMO_s *)gizmo)->obstacle;                             \
+    grabber->slot = (GRVObstacle *)((GIZMO_s *)gizmo)->object;                             \
     if (grabber->slot != NULL && grabber->slot->anim_set == NULL) {            \
       grabber->slot = NULL;                                                    \
     }                                                                          \

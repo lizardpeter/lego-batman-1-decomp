@@ -388,9 +388,9 @@ i32 Techno_GetOutput(GIZMO_s *gizmo, i32 output, i32 unused) {
                 gizmotypes->types[((GIZMO *)techno->controlled_object)->type_id]
                     .name,
                 "GIZOBSTACLE") == 0) {
-          return ((GIZMO *)
+          return ((GIZOBSTACLE_s *)((GIZMO *)
                                                   techno->controlled_object)
-                                         ->object_0->parts->state == 2;
+                                         ->object)->parts->state == 2;
         }
         break;
       }

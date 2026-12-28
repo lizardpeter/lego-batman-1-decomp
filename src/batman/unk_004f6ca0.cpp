@@ -186,12 +186,12 @@ WorldMapInfo::WorldMapInfo() {
 
 // FUNCTION: LEGOBATMAN 0x004f4650
 void ClearSpecialSlots(void) {
-  g_unk009ccee0[0].v[0] = 0;
-  g_unk009ccee0[0].v[1] = 0;
-  g_unk009ccee0[0].v[2] = 0;
-  g_unk009ccee0[1].v[0] = 0;
-  g_unk009ccee0[1].v[1] = 0;
-  g_unk009ccee0[1].v[2] = 0;
+  ((u32 *)&g_unk009ccee0[0].scene)[0] = 0;
+  ((u32 *)&g_unk009ccee0[0].scene)[1] = 0;
+  ((u32 *)&g_unk009ccee0[0].scene)[2] = 0;
+  ((u32 *)&g_unk009ccee0[1].scene)[0] = 0;
+  ((u32 *)&g_unk009ccee0[1].scene)[1] = 0;
+  ((u32 *)&g_unk009ccee0[1].scene)[2] = 0;
 }
 
 char g_unk0094409c[64] = {115, 116, 117, 102, 102, 92,  98, 105, 112, 108,

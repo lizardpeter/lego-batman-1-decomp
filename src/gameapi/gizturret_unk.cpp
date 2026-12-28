@@ -384,9 +384,9 @@ static void GizTurret_ResetState(GIZTURRET_s *t, TurretResetWorld *world) {
     }
     data->plat = -1;
     if (world->f2964 != 0 &&
-        NuSpecialExistsFn((nuhspecial_s *)object->special.b_0)) {
+        NuSpecialExistsFn((nuhspecial_s *)((i32 *)&object->special.scene))) {
       data->plat = (i16)FindPlatInst(
-          NuSpecialGetInstanceix((nuhspecial_s *)object->special.b_0));
+          NuSpecialGetInstanceix((nuhspecial_s *)((i32 *)&object->special.scene)));
       if (data->plat != -1) {
         t->flags |= 0x200;
       }
@@ -406,11 +406,11 @@ static void GizTurret_ResetState(GIZTURRET_s *t, TurretResetWorld *world) {
   }
   GameAnimSet_EvaluateState((GAMEANIMSET_s *)t->set);
   if (t->obj1c != NULL &&
-      NuSpecialExistsFn((nuhspecial_s *)t->obj1c->special.b_0) &&
+      NuSpecialExistsFn((nuhspecial_s *)((i32 *)&t->obj1c->special.scene)) &&
       t->obj20 != NULL &&
-      NuSpecialExistsFn((nuhspecial_s *)t->obj20->special.b_0)) {
-    primary = NuSpecialGetMtx((nuhspecial_s *)t->obj1c->special.b_0);
-    secondary = NuSpecialGetMtx((nuhspecial_s *)t->obj20->special.b_0);
+      NuSpecialExistsFn((nuhspecial_s *)((i32 *)&t->obj20->special.scene))) {
+    primary = NuSpecialGetMtx((nuhspecial_s *)((i32 *)&t->obj1c->special.scene));
+    secondary = NuSpecialGetMtx((nuhspecial_s *)((i32 *)&t->obj20->special.scene));
     NuMtxInv((numtx_s *)t->mtx, secondary);
     NuMtxMul((numtx_s *)t->mtx, primary, (numtx_s *)t->mtx);
   }
@@ -441,7 +441,7 @@ void GizTurrets_Reset(TurretResetWorld *world, GIZTURRETSYS_s *system,
       for (GAMEANIMOBJ_s *object = set->objects; object != NULL;
            object = object->next) {
         if (object->data->kind == 3) {
-          NuSpecialSetVisibility(object->special.b_0, turret->b5);
+          NuSpecialSetVisibility(((i32 *)&object->special.scene), turret->b5);
         }
       }
     }

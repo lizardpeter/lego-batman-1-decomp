@@ -362,7 +362,7 @@ void NuFadeObjDraw(void) {
   f32 far_squared;
   f32 distance_squared;
   nuhspecial_s special;
-  special.b = NULL;
+  special.special = NULL;
   if (NuFadeObjEnabled == 0) {
     return;
   }
@@ -390,8 +390,8 @@ void NuFadeObjDraw(void) {
           } else {
             matrix->m23 = 1.0e-11f;
           }
-          special.scene_0 = group->scene;
-          special.special_8 = group->special;
+          special.scene = (nugscn_s *)group->scene;
+          special.display_special = (NUDISPLAYSPECIAL *)group->special;
           if (NuSpecialDrawAt((nuhspecial_s *)&special, matrix)) {
             group->drawn = 1;
           }
