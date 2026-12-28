@@ -1,0 +1,5 @@
+va	function	file	what differs
+00427660	ResetPlayer	src/batman/unk_0041d1c0.cpp	edx is kept over a call of NuSinApprox; the original loads the angle again
+00494f30	Unk_00494f30	src/batman/hub_unk.cpp	two stack slots and the order they are loaded in
+006f9060	FUN_006f9060	src/nu2api/nu3d/nu3d_pc_includes.cpp	the order of five float loads at the end of a loop
+006fb1e0	FUN_006fb1e0	src/nu2api/nu3d/nu3d_pc_includes.cpp	the order of two float loads

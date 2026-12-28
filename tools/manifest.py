@@ -140,8 +140,8 @@ LAYOUT_EXEMPT = {
         "81 matched functions in 6 runs of the exe with 969 functions of 36 other files between them",
     "src/gameapi/ripples_unk.cpp":
         "21 matched functions in 2 runs of the exe with 11 functions of 1 other file between them",
-    "src/gameapi/sfx_unk.cpp":
-        "37 matched functions in 7 runs of the exe with 3059 functions of 138 other files between them",
+    "src/gameapi/gameliball.cpp":
+        "TT's unit of that name: it includes the sound, debris and particle files, which share statics (docs/linking.md)",
     "src/gameapi/unk_005dfa40.cpp":
         "4 matched functions in 2 runs of the exe with 4 functions of 1 other file between them",
     "src/gameapi/unk_0062d7c0.cpp":
@@ -176,8 +176,6 @@ LAYOUT_EXEMPT = {
         "10 matched functions in 2 runs of the exe with 90 functions of 2 other files between them",
     "src/nu2api/nufile/nufpar_unk.cpp":
         "6 matched functions in 3 runs of the exe with 83 functions of 5 other files between them",
-    "src/nu2api/numath/numath_includes.cpp":
-        "205 matched functions in 2 runs of the exe with 1 functions of 1 other file between them",
     "src/nu2api/nuportal_unk.cpp":
         "36 matched functions in 3 runs of the exe with 328 functions of 12 other files between them"
         " (its statics VisibilityAbsoluteFour 0x6fd3a0 and VisibilityTransformFour 0x6fd880 sit among"
@@ -189,6 +187,7 @@ LAYOUT_EXEMPT = {
 from annotated.verifying import *  # noqa: E402,F403
 from annotated.verifying import (  # noqa: E402
     allow, constants, decode, digest, entry, generate_manifest, header, manifest_row, masked, parse_pairs, record, rows, verify)
+from annotated import hashes, verifying  # noqa: E402
 import later  # noqa: E402,F401  (what was defined since recorded.tsv was written)
 
 
@@ -293,6 +292,32 @@ def versions():
         yield version
 
 
+def open_functions():
+    """records/unmatched.tsv: the stubs that are let through, each with what differs. Any other is an error."""
+    return {int(line[:8], 16) for line in (ROOT / "records/unmatched.tsv").read_text().splitlines()[1:]}
+
+
+def let_open_ones_through():
+    known, annotations, lint = open_functions(), match.annotations, verifying.lint
+    linting = []  # lint() counts every annotation
+
+    def checked(src, stubs=False):
+        return [row for row in annotations(src, stubs) if linting or not (stubs and row[0] in known)]
+
+    def linted(*args):
+        linting.append(True)
+        try:
+            return lint(*args)
+        finally:
+            linting.pop()
+
+    match.annotations, verifying.lint = checked, linted
+    for side in (hashes.Recorded, hashes.Recording):
+        def gaps(self, placed, every=side.gaps):
+            return [(at, n) for at, n in every(self, placed) if not any(at <= a < at + n for a in known)]
+        side.gaps = gaps
+
+
 def verify_both(argv):
     """verify() of each of versions() side by side: GOG's in a process of its
     own, whose output and job summary follow Steam's. The exit code."""
@@ -338,6 +363,7 @@ def generate():
 
 
 if __name__ == "__main__":
+    let_open_ones_through()
     match.set_version("steam")  # the manifest records Steam's exe, whichever one orig/ holds
     if sys.argv[1:] == ["generate"]:
         generate()

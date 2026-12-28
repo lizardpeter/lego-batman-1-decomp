@@ -77,7 +77,10 @@ def main():
                                   *map(str, objects)], capture_output=True, text=True, check=True).stdout.split("\n")
     known = {base(s) for s in defined if s and not s.endswith(":")}
     rows = []
-    for symbol in sorted(set(re.findall(r"undefined symbol: (\S+)", log))):
+    # what only a library misses isn't src/'s: lld takes the CRT's console start too, which wants a _main
+    wanted = [symbol for symbol, users in re.findall(r"undefined symbol: (\S+)((?:\n>>>.*)*)", log)
+              if ".cpp.obj" in users or ".c.obj" in users or ".lib(" not in users]
+    for symbol in sorted(set(wanted)):
         if symbol.startswith("__imp_"):
             kind = "import"
         # the first @@ ends the name; a later one can precede a digit in a function's parameter types

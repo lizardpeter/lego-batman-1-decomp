@@ -1,10 +1,1 @@
 symbol	kind
-?FUN_0041d1e0@@YAMH@Z	function
-?FUN_00720810@@YAXPAUnudisplay_scene_view_s@@PAI@Z	declared
-?FUN_00720900@@YAXPAUnudisplay_scene_view_s@@@Z	declared
-?FUN_0072b080@Unk72b080@@QAEXPAITvariptr_u@@@Z	function
-?PostShadowComputeCapsule@@YAXPBUnuvec4_s@@0PAU1@1PAM@Z	declared
-?PostShadowComputeFrustumCube@@YAXPBUnucamera_s@@PAUnuvec4_s@@1@Z	declared
-?PostShadowComputePlanes@@YAHPBUnuvec4_s@@0PAU1@@Z	declared
-?ShaderUniformRecords@@3PAUShaderUniformRecord@@A	data
-_main	data

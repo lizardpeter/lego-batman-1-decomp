@@ -45,3 +45,16 @@ variable by variable, by the map.
 
 `NewLData` set to an entry of `LDataList` makes the running game go to that level, in both builds. With `g_unk00ab39d0.f_c`
 not -1 (a level is being loaded in the background), `g_unk00ab39e0` has to be 1 too.
+
+## What has been tested, and what is left
+
+Tested with the exe built from `src/` against GOG's data: the start, the menus, a new game, cutscenes, fights and
+breakable objects in the first level, all rooms of the Batcave, and loading the levels one after the other.
+
+Left:
+
+- finish a level the normal way, with its results screen
+- save, quit and load
+- two players, network play, the shop, the customiser, the arcade
+- sound (the machine used for the tests has none)
+- the four functions in `records/unmatched.tsv`: they do the same as the original with other instructions

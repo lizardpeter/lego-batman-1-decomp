@@ -17,7 +17,30 @@
    `src/` never becomes 64-bit: the faithful build stays what the original is, 32-bit x86 and Direct3D 9. What
    `src/` can do for this step without a changed byte is names and types: a structure in place of fields read by raw
    offset, and a pointer type in place of `i32` and `u32`. Data files that are loaded as structs with pointers in them
-   need a loader of their own in `enhanced/`.
+   need a loader of their own in `enhanced/`. It is C++26 with the current Clang (link-time optimisation in release builds).
 4. **The enhanced Rust version,** in `enhanced-rust/`: ported system by system from the working `enhanced/`, which it
-   is compared with. The real work goes here: the native renderer (no translation layer), high frame rates, new
-   features. `enhanced/` is only ever the C++ one.
+   is compared with. The real work goes here: native Vulkan and Direct3D 12 renderers (each written against its own API,
+   no translation layer, one source for the shaders; Vulkan first), high frame rates, new features. The current stable
+   Rust, pinned in the repo. `enhanced/` is only ever the C++ one.
+
+## What the Rust version is to have
+
+The same as `lizardpeter/black-ops-2-decomp`'s enhanced build, whose documents say how each is done there
+(`docs/vulkan-renderer.md`, `d3d12-renderer.md`, `low-latency.md`, `late-latch.md`, `hdr.md`, `enhanced-build.md`).
+
+- **Rendering:** Vulkan and Direct3D 12, native. HDR output. Exclusive full screen (`VK_EXT_full_screen_exclusive`; the
+  flip model with tearing on Direct3D 12), at the highest refresh rate the monitor lists unless another is chosen. V-sync
+  off by default, tearing allowed.
+- **Frame rate:** unlocked, any refresh rate. The game's logic runs apart from drawing, with the drawn state
+  interpolated: the original's movement, physics and animation are written for its own frame times.
+- **Latency:** at most one frame waiting (a waitable swap chain), input read as late as possible, the camera latched late.
+  A low latency mode in the settings: NVIDIA Reflex, AMD Anti-Lag 2, Intel XeLL (Direct3D 12 only: it has no Vulkan
+  interface) or a built-in one for every GPU; automatic by default.
+- **Input:** raw mouse and keyboard input on a thread of its own, every event used, for high DPI and high polling rates.
+- **Audio:** WASAPI, shared with `IAudioClient3`'s smallest period, exclusive as an option.
+- **Online co-op:** two players on two computers, each with a full screen and a camera of their own, in the whole game.
+  The original has co-op on one computer only, with both players in one picture. It still has the hooks of a network
+  game (`netclient`, `NetPaused`, `MovePlayer_NETWORK`, `HubCopyNetworkFreePlayList`) but no code that sends or receives
+  anything; `ref/saga-pc` has more of TT's network layer. It needs the game's logic apart from drawing, as the unlocked
+  frame rate does. To settle: which side decides what (the host, with the other player's own movement predicted), and
+  what the camera's level scripts and the pull back into one picture become when each player has a camera.
