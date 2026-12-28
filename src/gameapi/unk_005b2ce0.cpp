@@ -1124,7 +1124,7 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, BOLT_s *bolt,
   for (i32 i = 0; i < count; i++, spinner++) {
     if (spinner != NULL && spinner->add_gizmo && !spinner->baa_2) {
       if (spinner->paused || spinner->baa_5 ||
-          (spinner->baa_9 && !(bolt->type->flags58 & 0x200000000ULL))) {
+          (spinner->baa_9 && !(bolt->type->flags & 0x200000000ULL))) {
         if ((u16)spinner->platform_id == bolt->platform_id)
           return 1;
       }
