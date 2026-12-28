@@ -2119,17 +2119,17 @@ void FUN_004b5a70(MENU *menu) {
   menu->draw_y = g_unk00941054 - menu->centre_offset;
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area_24]
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[1].area]
                .s78],
       alpha);
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area_66]
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[3].ids[1]]
                .s78],
       alpha);
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area_a4]
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[5].area]
                .s78],
       alpha);
 }
