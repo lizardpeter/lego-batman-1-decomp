@@ -17,7 +17,7 @@ typedef struct GIZMO_s {
   void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
   i16 user_index; // 0x4
   u8 type_id; // 0x6
-  u8 pad_7[0x8 - 0x7];
+  u8 pad7;
 } GIZMO;
 
 typedef i32 (*GIZMOGETMAXGIZMOSFN)(void *world);
