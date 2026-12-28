@@ -1516,7 +1516,7 @@ addr	size	status	named	counted	name	file
 00492c80	9	matches	yes	yes	Unk_00492c80_s::Set	src/batman/hub_unk.cpp
 00492c90	10	matches	yes	yes	Unk_00492c90_s::Set	src/batman/hub_unk.cpp
 00492ca0	10	matches	yes	yes	Byte5Setter::Set	src/batman/hub_unk.cpp
-00492cb0	62	matches	yes	yes	HubLight::SetPos	src/batman/hub_unk.cpp
+00492cb0	62	matches	yes	yes	NuDynamicLight::SetPos	src/batman/hub_unk.cpp
 00492d00	62	matches	yes	yes	Unk00492d00::SetPos	src/batman/hub_unk.cpp
 00492d50	17	matches	yes	yes	Unk_00492d50_s::Set	src/batman/hub_unk.cpp
 00492d70	10	matches	yes	yes	Unk_00492d70_s::Set	src/batman/hub_unk.cpp
@@ -11300,7 +11300,7 @@ addr	size	status	named	counted	name	file
 006c9a60	27	matches	yes	yes	instNuGCutScenePreload	src/gameapi/cutscene/unk_006c8f30.cpp
 006c9a80	133	matches	yes	yes	instNuGCutSceneSwapBuffers	src/gameapi/cutscene/unk_006c8f30.cpp
 006c9b10	10	matches	no	yes	Unk_006c9b10	src/gameapi/cutscene/unk_006c8f30.cpp
-006c9b20	29	matches	yes	yes	HoldInst::Hold	src/gameapi/cutscene/unk_006c8f30.cpp
+006c9b20	29	matches	yes	yes	instnugcutscene_s::Hold	src/gameapi/cutscene/unk_006c8f30.cpp
 006c9b40	100	matches	yes	yes	instNuGCutSceneCharGetStartMtx	src/gameapi/cutscene/unk_006c8f30.cpp
 006c9bb0	132	matches	yes	yes	CutCameraFixPtrs	src/gameapi/cutscene/gcutscn.cpp
 006c9c40	87	matches	yes	yes	NuGCutSceneUpdateMtx	src/gameapi/cutscene/unk_006c8f30.cpp

@@ -344,7 +344,7 @@ void NuShaderObjectInit(char *shader) {
   }
 }
 
-class NuShaderObject;
+struct NuShaderObject;
 
 // FUNCTION: LEGOBATMAN 0x00694290
 void FUN_00694290(void *shader) {

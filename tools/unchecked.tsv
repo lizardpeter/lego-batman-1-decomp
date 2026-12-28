@@ -448,7 +448,7 @@ fn	6f5bd796a91f36454dec998590687d6d	src/batman/hub_unk.cpp	public: __thiscall Un
 fn	a56da723799f36b34ddae6bf583f3388	src/batman/hub_unk.cpp	struct COLLECTION_s * __cdecl Unk_InlineUser_00493630(int *)
 fn	357f4945ab053bdc0d2a82eaed6daa3d	src/batman/hub_unk.cpp	struct FADETYPE __cdecl MakeFadeType(int)
 fn	98ef67b187c484db1dc5138e8b0b6fe5	src/batman/hub_unk.cpp	void __cdecl Hub_SetSpecialsVisible_User(struct HubSpecialView *, int)
-fn	ffdf9b5144511971e9dbed80953f912b	src/batman/hub_unk.cpp	void __cdecl Unk_00494f30(void)
+fn	14b879e66bf50ac189144decacb9ca28	src/batman/hub_unk.cpp	void __cdecl Unk_00494f30(void)
 fn	cd96dd3a5d06aa374ef1648996ef2564	src/batman/hub_unk.cpp	void __cdecl Unk_HubDrawViewerPanel(int, float)
 fn	f471686cc1061e03d53000d74a767cc5	src/batman/hub_unk.cpp	void __cdecl Unk_InlineUser_00499fe0(float *, float *)
 fn	d879a8f8a0d4aba8468de8acb0c2fbb5	src/batman/hub_unk.cpp	void __cdecl Unk_InlineUser_2_hub_unk(float *, float, int)
@@ -918,8 +918,8 @@ fn	fe74f06bb25bc2af3d354a6a8b6d0d96	src/gameapi/ai/aisys/AIBugPit.cpp	public: __
 fn	cf7043cdc5aef48beeff814ac9049bea	src/gameapi/ai/aisys/AIBugPit.cpp	public: __thiscall BugPitGrid48Init::BugPitGrid48Init(float, char)
 fn	5b3fd0d309789fdacaef168d4c360ab4	src/gameapi/ai/aisys/AIBugPit.cpp	public: __thiscall BugPitGridBuffer::BugPitGridBuffer(void)
 fn	3678babbfb2c73634448254529f9a088	src/gameapi/ai/aisys/AIBugPit.cpp	public: __thiscall BugPitGridBuffer::~BugPitGridBuffer(void)
-fn	d276b4279ba1b846b005e56e90ba8e3d	src/gameapi/ai/aisys/AIBugPit.cpp	public: __thiscall Unk006bca10Member::Unk006bca10Member(void)
 fn	4f21a6b17abe96fa020aaf509aff641d	src/gameapi/ai/aisys/AIBugPit.cpp	public: __thiscall Unk006bca10Pair::Unk006bca10Pair(void)
+fn	54789d2ce1ae8c06a3bb9c3fd8a6a306	src/gameapi/ai/aisys/AIBugPit.cpp	public: __thiscall Unk4f6a50::Unk4f6a50(void)
 fn	ed4118a86d11d230ea4ce8cca80730ac	src/gameapi/ai/aisys/AIBugPit.cpp	public: static void * __cdecl BugPitGrid32Full::operator new(unsigned int)
 fn	0d642827af24c38ff2679230b0c39d4b	src/gameapi/ai/aisys/AIBugPit.cpp	public: static void * __cdecl BugPitGrid48Full::operator new(unsigned int)
 fn	db53eecf2e54f6d199b7e49b21c74cfe	src/gameapi/ai/aisys/AIBugPit.cpp	public: static void __cdecl BugPitGrid32Full::operator delete(void *)
@@ -1050,7 +1050,7 @@ fn	effc0af79c66c2e6fc07613d9fa0c338	src/gameapi/cutscene/unk_006c8f30.cpp	void _
 fn	04b44e3519c932105f40e0999afccb94	src/gameapi/cutscene_unk.cpp	int __cdecl CutScene_SkipPressed(void)
 fn	1f36f5c6b3389f8c2dafad0284909507	src/gameapi/cutscene_unk.cpp	int __cdecl instNuGCutSceneIsPlaying(struct instnugcutscene_s *)
 fn	6fef790b692b87575fac33f51045e5e4	src/gameapi/cutscene_unk.cpp	void __cdecl CutScene_AddEnded(struct CUTINFO_s *)
-fn	b7a847eb8ddc90140ebdb77505601c1e	src/gameapi/cutscene_unk.cpp	void __cdecl Unk61d8d0Fade(int)
+fn	a63cb802dee42deb8599100f7794e9f5	src/gameapi/cutscene_unk.cpp	void __cdecl Unk61d8d0Fade(int)
 fn	45054c435751319fdef7986661ad3d9a	src/gameapi/cutscene_unk.cpp	void __cdecl Unk_InlineUser_cutscene_unk(float *, float, int)
 fn	ede7441d553850e125adcc00d4b0bb37	src/gameapi/cutscene_unk.cpp	void __cdecl `dynamic initializer for 'g_unk00963860''(void)
 fn	1e844a413320651129b6e2ecdafe0ccd	src/gameapi/definedlocators_unk.cpp	void __cdecl Unk_InlineUser_00620b30(char *, char *, char *, int *)
@@ -2579,14 +2579,6 @@ ref	gog:4a6270:?NuSinApprox@@YAMH@Z	src/batman/credits_unk.cpp	float __cdecl NuS
 ref	steam:4a6270:?NuSinApprox@@YAMH@Z	src/batman/credits_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:95edbc:?TitleSeqTracks@@3PAHA	src/batman/credits_unk.cpp	int *TitleSeqTracks
 ref	steam:95edbc:?TitleSeqTracks@@3PAHA	src/batman/credits_unk.cpp	int *TitleSeqTracks
-ref	gog:6710a0:?SetFade@Unk_00a97d6c_s@@QAEHABUFADETYPE@@I@Z	src/batman/credits_unk.cpp	public: int __thiscall Unk_00a97d6c_s::SetFade(struct FADETYPE const &, unsigned int)
-ref	steam:6710a0:?SetFade@Unk_00a97d6c_s@@QAEHABUFADETYPE@@I@Z	src/batman/credits_unk.cpp	public: int __thiscall Unk_00a97d6c_s::SetFade(struct FADETYPE const &, unsigned int)
-ref	gog:671000:?Draw@Unk_00a97d6c_s@@QAEXXZ	src/batman/credits_unk.cpp	public: void __thiscall Unk_00a97d6c_s::Draw(void)
-ref	steam:671000:?Draw@Unk_00a97d6c_s@@QAEXXZ	src/batman/credits_unk.cpp	public: void __thiscall Unk_00a97d6c_s::Draw(void)
-ref	gog:671030:?SetStage@Unk_00a97d6c_s@@QAEXD@Z	src/batman/credits_unk.cpp	public: void __thiscall Unk_00a97d6c_s::SetStage(char)
-ref	steam:671030:?SetStage@Unk_00a97d6c_s@@QAEXD@Z	src/batman/credits_unk.cpp	public: void __thiscall Unk_00a97d6c_s::SetStage(char)
-ref	gog:670f20:?Update@Unk_00a97d6c_s@@QAEXXZ	src/batman/credits_unk.cpp	public: void __thiscall Unk_00a97d6c_s::Update(void)
-ref	steam:670f20:?Update@Unk_00a97d6c_s@@QAEXXZ	src/batman/credits_unk.cpp	public: void __thiscall Unk_00a97d6c_s::Update(void)
 ref	gog:aca8b8:?BatcaveLevelA@@3PAULEVELDATA_s@@A	src/batman/credits_unk.cpp	struct LEVELDATA_s *BatcaveLevelA
 ref	steam:aca8b8:?BatcaveLevelA@@3PAULEVELDATA_s@@A	src/batman/credits_unk.cpp	struct LEVELDATA_s *BatcaveLevelA
 ref	gog:aca950:?Chapter1IntroALevel@@3PAULEVELDATA_s@@A	src/batman/credits_unk.cpp	struct LEVELDATA_s *Chapter1IntroALevel
@@ -2665,8 +2657,6 @@ ref	gog:514360:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSi
 ref	steam:5025a0:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:512620:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:514360:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSinApprox(int)
-ref	gog:492cb0:?SetPos@NuDynamicLight@@QAEXPBM@Z	src/batman/levels_unk.cpp	public: void __thiscall NuDynamicLight::SetPos(float const *)
-ref	steam:492cb0:?SetPos@NuDynamicLight@@QAEXPBM@Z	src/batman/levels_unk.cpp	public: void __thiscall NuDynamicLight::SetPos(float const *)
 ref	gog:506ee0:?NuASin@@YAFM@Z	src/batman/levels_unk.cpp	short __cdecl NuASin(float)
 ref	gog:50be00:?NuASin@@YAFM@Z	src/batman/levels_unk.cpp	short __cdecl NuASin(float)
 ref	steam:506ee0:?NuASin@@YAFM@Z	src/batman/levels_unk.cpp	short __cdecl NuASin(float)
@@ -3223,8 +3213,6 @@ ref	gog:6c8dc0:?NuSinApprox@@YAMH@Z	src/gameapi/cutscene/gcutscn.cpp	float __cde
 ref	steam:6c8dc0:?NuSinApprox@@YAMH@Z	src/gameapi/cutscene/gcutscn.cpp	float __cdecl NuSinApprox(int)
 ref	gog:ad7548:?CutSceneLookupAllDebrisPages@@3HA	src/gameapi/cutscene/gcutscn.cpp	int CutSceneLookupAllDebrisPages
 ref	steam:ad7548:?CutSceneLookupAllDebrisPages@@3HA	src/gameapi/cutscene/gcutscn.cpp	int CutSceneLookupAllDebrisPages
-ref	gog:6c9b20:?Hold@instnugcutscene_s@@QAEXXZ	src/gameapi/cutscene/gcutscn.cpp	public: void __thiscall instnugcutscene_s::Hold(void)
-ref	steam:6c9b20:?Hold@instnugcutscene_s@@QAEXXZ	src/gameapi/cutscene/gcutscn.cpp	public: void __thiscall instnugcutscene_s::Hold(void)
 ref	gog:6c8f30:?NuMtxCopyInline@@YAXPAM0@Z	src/gameapi/cutscene/gcutscn.cpp	void __cdecl NuMtxCopyInline(float *, float *)
 ref	steam:6c8f30:?NuMtxCopyInline@@YAXPAM0@Z	src/gameapi/cutscene/gcutscn.cpp	void __cdecl NuMtxCopyInline(float *, float *)
 ref	gog:6c8f90:?NuPrim2DAddCLR@@YAXI@Z	src/gameapi/cutscene/gcutscn.cpp	void __cdecl NuPrim2DAddCLR(unsigned int)
@@ -3559,8 +3547,6 @@ ref	gog:639330:?NuSinApprox@@YAMH@Z	src/gameapi/playeritems_unk.cpp	float __cdec
 ref	steam:5eda10:?NuSinApprox@@YAMH@Z	src/gameapi/playeritems_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:6334f0:?NuSinApprox@@YAMH@Z	src/gameapi/playeritems_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:639330:?NuSinApprox@@YAMH@Z	src/gameapi/playeritems_unk.cpp	float __cdecl NuSinApprox(int)
-ref	gog:492cb0:?SetPos@Unk00492cb0@@QAEXPBM@Z	src/gameapi/playeritems_unk.cpp	public: void __thiscall Unk00492cb0::SetPos(float const *)
-ref	steam:492cb0:?SetPos@Unk00492cb0@@QAEXPBM@Z	src/gameapi/playeritems_unk.cpp	public: void __thiscall Unk00492cb0::SetPos(float const *)
 ref	gog:6566a0:?NuSinApprox@@YAMH@Z	src/gameapi/ripples_unk.cpp	float __cdecl NuSinApprox(int)
 ref	steam:6566a0:?NuSinApprox@@YAMH@Z	src/gameapi/ripples_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:95f844:_ScreenPauseFadeSpeed	src/gameapi/screen_unk.cpp	_ScreenPauseFadeSpeed
@@ -4205,8 +4191,6 @@ ref	gog:86f83c:??_7ShaderBuilderGen@@6B@	src/nu2api/nu3d/unk_00694a00.cpp	const 
 ref	steam:86f83c:??_7ShaderBuilderGen@@6B@	src/nu2api/nu3d/unk_00694a00.cpp	const ShaderBuilderGen::`vftable'
 ref	gog:86f87c:??_7ShaderManagerTemplate@@6B@	src/nu2api/nu3d/unk_00694a00.cpp	const ShaderManagerTemplate::`vftable'
 ref	steam:86f87c:??_7ShaderManagerTemplate@@6B@	src/nu2api/nu3d/unk_00694a00.cpp	const ShaderManagerTemplate::`vftable'
-ref	gog:696100:?NuShaderObjectInit@@YAXPAUnushaderobject_s@@PBIHPBDH2HH@Z	src/nu2api/nu3d/unk_00694a00.cpp	void __cdecl NuShaderObjectInit(struct nushaderobject_s *, unsigned int const *, int, char const *, int, char const *, int, int)
-ref	steam:696100:?NuShaderObjectInit@@YAXPAUnushaderobject_s@@PBIHPBDH2HH@Z	src/nu2api/nu3d/unk_00694a00.cpp	void __cdecl NuShaderObjectInit(struct nushaderobject_s *, unsigned int const *, int, char const *, int, char const *, int, int)
 ref	gog:849f57:__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_006951b0.cpp	__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z
 ref	steam:849f57:__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_006951b0.cpp	__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z
 ref	gog:849f96:__ehhandler$??1ShaderManagerHLSL@@UAE@XZ	src/nu2api/nu3d/unk_006951b0.cpp	__ehhandler$??1ShaderManagerHLSL@@UAE@XZ
@@ -4229,8 +4213,6 @@ ref	gog:84a09b:__ehhandler$?loadShaderGraphFromString@ShaderBuilderGen@@QAEPAUPr
 ref	steam:84a09b:__ehhandler$?loadShaderGraphFromString@ShaderBuilderGen@@QAEPAUPreNode@@PBDHAAUStringBuffer@@HAAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_00699f00.cpp	__ehhandler$?loadShaderGraphFromString@ShaderBuilderGen@@QAEPAUPreNode@@PBDHAAUStringBuffer@@HAAUVirtualStackAllocator@@@Z
 ref	gog:84a0db:__ehhandler$?loadShaderGraph@ShaderBuilderGen@@QAEPAUPreNode@@PADAAUStringBuffer@@HAAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_0069c7f0.cpp	__ehhandler$?loadShaderGraph@ShaderBuilderGen@@QAEPAUPreNode@@PADAAUStringBuffer@@HAAUVirtualStackAllocator@@@Z
 ref	steam:84a0db:__ehhandler$?loadShaderGraph@ShaderBuilderGen@@QAEPAUPreNode@@PADAAUStringBuffer@@HAAUVirtualStackAllocator@@@Z	src/nu2api/nu3d/unk_0069c7f0.cpp	__ehhandler$?loadShaderGraph@ShaderBuilderGen@@QAEPAUPreNode@@PADAAUStringBuffer@@HAAUVirtualStackAllocator@@@Z
-ref	gog:693520:?Check@ShaderMtlFilterView@@QAE_NH@Z	src/nu2api/nu3d/unk_0069c7f0.cpp	public: bool __thiscall ShaderMtlFilterView::Check(int)
-ref	steam:693520:?Check@ShaderMtlFilterView@@QAE_NH@Z	src/nu2api/nu3d/unk_0069c7f0.cpp	public: bool __thiscall ShaderMtlFilterView::Check(int)
 ref	gog:69ca30:?NuSinApprox@@YAMH@Z	src/nu2api/nu3d/unk_0069c890.cpp	float __cdecl NuSinApprox(int)
 ref	steam:69ca30:?NuSinApprox@@YAMH@Z	src/nu2api/nu3d/unk_0069c890.cpp	float __cdecl NuSinApprox(int)
 ref	gog:ad4244:?$S1@?3??FUN_0069cb00@@YAXPAUShaderParamTableView@@PAUUnk0069cb00Material@@@Z@4IA	src/nu2api/nu3d/unk_0069cae0.cpp	unsigned int `void __cdecl FUN_0069cb00(struct ShaderParamTableView *, struct Unk0069cb00Material *)'::`4'::$S1
