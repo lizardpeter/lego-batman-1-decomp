@@ -1,4 +1,6 @@
 #pragma once
+
+#include "../nucore/common.h"
 // An operator or operand of a preprocessor expression.
 
 #include "../nucore/common.h"

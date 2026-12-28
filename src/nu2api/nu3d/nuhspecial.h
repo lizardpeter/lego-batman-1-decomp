@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include "../nucore/common.h"
+
 struct nugscn_s;
 struct nuspecial_s;
 struct NUDISPLAYSPECIAL;
