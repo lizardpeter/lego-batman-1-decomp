@@ -49,7 +49,9 @@ not -1 (a level is being loaded in the background), `g_unk00ab39e0` has to be 1 
 ## What has been tested, and what is left
 
 Tested with the exe built from `src/` against GOG's data: the start, the menus, a new game, cutscenes, fights and
-breakable objects in the first level, all rooms of the Batcave, and loading the levels one after the other.
+breakable objects in the first level, all rooms of the Batcave, and going into every level that is played (set by
+`NewLData`, so not the way a player gets there). Two crashes turned up, both from getting there that way: B0001, which
+the original has too, and B0002.
 
 Left:
 
