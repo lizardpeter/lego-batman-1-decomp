@@ -9,12 +9,12 @@ struct GameObject_s;
 
 struct GameObject_s;
 struct BOLT_s {
-  BoltTypeKw_s *type; // 0x0
+  BoltTypeKw_s *type;  // 0x0
   GameObject_s *owner; // 0x4
-  u8 pad8[0x88 - 8]; // 0x8
-  nuvec_s position; // 0x88
+  u8 pad8[0x88 - 8];   // 0x8
+  nuvec_s position;    // 0x88
   u8 pad_94[0xa0 - 0x94];
-  nuvec_s velocity; // 0xa0
+  nuvec_s velocity;  // 0xa0
   nuvec_s direction; // 0xac
   u8 pad_b8[0x100 - 0xb8];
   u16 platform_id; // 0x100

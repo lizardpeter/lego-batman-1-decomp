@@ -107,7 +107,7 @@ struct MEMBLK_HEAD {
   MEMBLK_HEAD *prev; // 0x04
   i32 line;          // 0x08
   i32 cnt;           // 0x0c
-  iptr size;          // 0x10
+  iptr size;         // 0x10
   char mark[12];     // 0x14
 };
 

@@ -88,7 +88,6 @@ void Unk_InlineUser_2_unk_005b2ce0(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 #include <string.h>
 
-
 struct SpinnerAntiNode {
   u8 pad0[0x37];
   u8 flags37; // 0x37
@@ -107,7 +106,6 @@ char *NuIToA(i32 value, char *buffer, i32 radix);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 nuhspecial_s g_unk00ab05ac;
 nuhspecial_s thingsSceneBase;
-
 
 // FUNCTION: LEGOBATMAN 0x005b2ff0
 static void FUN_005b2ff0(SPINNER_s *o) {
@@ -141,7 +139,6 @@ static void FUN_005b2ff0(SPINNER_s *o) {
   o->f94 = o->f94 * 0.4f;
   o->f98 = 0.0f;
 }
-
 
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" f32 EdFileReadFloat(void);
@@ -764,7 +761,6 @@ i32 FUN_005b46a0(SPINNER *spinner, i32 context) {
   return result;
 }
 
-
 i32 GameAnimSet_GetVisibility(GAMEANIMSET_s *set);
 
 // FUNCTION: LEGOBATMAN 0x005b4870
@@ -775,7 +771,8 @@ i32 FUN_005b4870(SPINNER_s *p, i32 dir) {
   if ((p->flags84 & 0x8000) != 0 && dir != 0x1f) {
     return 2;
   }
-  if (p->s7c_7c != p->s7e_7e || p->f90 > 0.0f || p->set == 0 || p->b89 != 0xff) {
+  if (p->s7c_7c != p->s7e_7e || p->f90 > 0.0f || p->set == 0 ||
+      p->b89 != 0xff) {
     return 0;
   }
   if (GameAnimSet_GetVisibility(p->set) != 2) {
@@ -846,8 +843,8 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
     return 0;
   f32 h = ((SPINNER_s *)obj)->f98 + ((SPINNER_s *)obj)->position.min[1];
   i32 step = 0x10000 / ((SPINNER_s *)obj)->type;
-  u16 a = ((SPINNER_s *)obj)->s8c + ((SPINNER_s *)obj)->s82 + ((SPINNER_s *)obj)->s7c +
-          0x8000;
+  u16 a = ((SPINNER_s *)obj)->s8c + ((SPINNER_s *)obj)->s82 +
+          ((SPINNER_s *)obj)->s7c + 0x8000;
   i32 ang = a;
   i32 ang2;
   if (mode != 0 && mode != 6)
@@ -862,11 +859,12 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
       out2[i * 3 + 2] = NuSinApprox((u16)ang2 + 0x4000);
     }
     if (out != NULL) {
-      out[i * 3] =
-          NuSinApprox((u16)ang) * ((SPINNER_s *)obj)->f94 + ((SPINNER_s *)obj)->position.min[0];
+      out[i * 3] = NuSinApprox((u16)ang) * ((SPINNER_s *)obj)->f94 +
+                   ((SPINNER_s *)obj)->position.min[0];
       out[i * 3 + 1] = h;
-      out[i * 3 + 2] = NuSinApprox((u16)ang + 0x4000) * ((SPINNER_s *)obj)->f94 +
-                       ((SPINNER_s *)obj)->position.min[2];
+      out[i * 3 + 2] =
+          NuSinApprox((u16)ang + 0x4000) * ((SPINNER_s *)obj)->f94 +
+          ((SPINNER_s *)obj)->position.min[2];
     }
     ang2 += step;
   }
@@ -1098,8 +1096,6 @@ i32 GizSpinner_UsingSpecial(GIZMO **out, void *world_ptr, i32 max, char *name) {
   }
   return count;
 }
-
-
 
 // FUNCTION: LEGOBATMAN 0x005b5230
 static void FUN_005b5230(SPINNER *spinner, BOLT_s *bolt, u8 *hit_flags) {

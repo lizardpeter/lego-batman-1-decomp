@@ -33,7 +33,6 @@ char **DefinedLocatorNames;
 // GLOBAL: LEGOBATMAN 0x00acd76c
 i32 DefinedLocatorCount;
 
-
 struct GAMECHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x006208d0
@@ -41,7 +40,8 @@ char *GCData_FindName(char *name) {
   for (i32 i = 0; i < CHARCOUNT; i++) {
     char *s = ((GAMECHARACTERDATA_s *)GCDataList)[i].names;
     if (s) {
-      for (i32 j = 0; j < ((GAMECHARACTERDATA_s *)GCDataList)[i].name_count; j++) {
+      for (i32 j = 0; j < ((GAMECHARACTERDATA_s *)GCDataList)[i].name_count;
+           j++) {
         if (NuStrCmp(s, name) == 0)
           return s;
         s += NuStrLen(s) + 1;

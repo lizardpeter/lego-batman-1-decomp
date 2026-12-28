@@ -5,17 +5,17 @@
 
 struct PushCharacter {
   char pad0[0xac]; // 0x0
-  f32 walk_speed; // 0xac
-  f32 run_speed; // 0xb0
+  f32 walk_speed;  // 0xac
+  f32 run_speed;   // 0xb0
   u8 pad_b4[0xb8 - 0xb4];
-  f32 fb8; // 0xb8
+  f32 fb8;          // 0xb8
   f32 hover_height; // 0xbc
   u8 pad_c0[0xe4 - 0xc0];
-  f32 head_yaw_limit; // 0xe4
+  f32 head_yaw_limit;   // 0xe4
   f32 head_pitch_limit; // 0xe8
-  f32 head_turn_rate; // 0xec
-  f32 lean_max; // 0xf0
-  f32 lean_min; // 0xf4
+  f32 head_turn_rate;   // 0xec
+  f32 lean_max;         // 0xf0
+  f32 lean_min;         // 0xf4
   u8 pad_f8[0x120 - 0xf8];
   f32 shadow_radius; // 0x120
   u8 pad_124[0x13c - 0x124];
@@ -45,7 +45,7 @@ struct PushCharacter {
   };
   i32 f154; // 0x154
   union {
-    i32 f158; // 0x158
+    i32 f158;       // 0x158
     u32 draw_flags; // 0x158
   };
   i32 f15c; // 0x15c
@@ -53,7 +53,7 @@ struct PushCharacter {
   i32 f164; // 0x164
   u8 pad_168[0x174 - 0x168];
   union {
-    u32 mask; // 0x174
+    u32 mask;            // 0x174
     i32 shadow_locators; // 0x174
   };
   u8 pad_178[0x1b8 - 0x178];
@@ -72,14 +72,14 @@ struct PushCharacter {
   u8 pad_1f1[0x208 - 0x1f1];
   signed char idxA; // 0x208
   signed char idxB; // 0x209
-  i8 idx20a; // 0x20a
+  i8 idx20a;        // 0x20a
   u8 pad_20b[0x212 - 0x20b];
   i8 rocket_locator; // 0x212
   u8 pad_213[0x214 - 0x213];
   i8 slot214; // 0x214
   u8 pad_215[0x21d - 0x215];
-  i8 head_joint; // 0x21d
-  i8 cloak_joint; // 0x21e
+  i8 head_joint;    // 0x21d
+  i8 cloak_joint;   // 0x21e
   i8 cloak_joint_2; // 0x21f
   u8 pad_220[0x229 - 0x220];
   i8 hide_layer; // 0x229

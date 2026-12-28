@@ -22,15 +22,15 @@ typedef struct PcFrameStats_vars { // size 0x48
   union {
     char f_0[0x48]; // 0x0
     struct {
-      i32 scene_gobjs; // 0x0
+      i32 scene_gobjs;       // 0x0
       i32 scene_gobjs_drawn; // 0x4
       i32 blank_gobjs_drawn; // 0x8
-      i32 geoms_drawn; // 0xc
+      i32 geoms_drawn;       // 0xc
       u8 pad_10[0x20 - 0x10];
       i32 opaque_geoms_drawn; // 0x20
-      i32 trans_geoms_drawn; // 0x24
-      i32 f_28; // 0x28
-      i32 f_2c; // 0x2c
+      i32 trans_geoms_drawn;  // 0x24
+      i32 f_28;               // 0x28
+      i32 f_2c;               // 0x2c
     };
     struct {
       u8 pad_0[0x30 - 0x0];

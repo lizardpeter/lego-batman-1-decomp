@@ -39,10 +39,10 @@ void *SetLevelHack(i32 size) {
 
 extern i32 g_unk0096053c;
 
-
 // FUNCTION: LEGOBATMAN 0x004db940
 i32 NetCharMatches(GizPanelMoveObject *p, i32 v) {
-  if (g_unk0096053c != -1 && p && p->v9db == g_unk0096053c && p->context_animation == v) {
+  if (g_unk0096053c != -1 && p && p->v9db == g_unk0096053c &&
+      p->context_animation == v) {
     return 1;
   }
   return 0;

@@ -192,24 +192,24 @@ struct EXPLOSION {
     unsigned __int64 hit_mask; // 0x0, collide_mask bits already hit
   };
   union {
-    GameObject_s *object; // 0x8
+    GameObject_s *object;  // 0x8
     Unk5f6eb0Inner *inner; // 0x8
   };
   nuvec_s position; // 0xc
-  f32 field_0x18; // 0x18
-  f32 field_0x1c; // 0x1c
-  f32 field_0x20; // 0x20
+  f32 field_0x18;   // 0x18
+  f32 field_0x1c;   // 0x1c
+  f32 field_0x20;   // 0x20
   union {
     i32 field_0x24; // 0x24
-    u32 flags; // 0x24
+    u32 flags;      // 0x24
   };
   i32 field_0x28; // 0x28
   u16 field_0x2c; // 0x2c
   u16 field_0x2e; // 0x2e
   u16 field_0x30; // 0x30
-  u8 field_0x32; // 0x32
-  u8 field_0x33; // 0x33
-  u8 field_0x34; // 0x34
+  u8 field_0x32;  // 0x32
+  u8 field_0x33;  // 0x33
+  u8 field_0x34;  // 0x34
   u8 pad_35[0x38 - 0x35];
 };
 
@@ -254,22 +254,22 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
 
 struct AreaWorldInner5fc4d0;
 struct WORLDINFO_s {
-  u8 pad0[0x80]; // 0x0
+  u8 pad0[0x80];          // 0x0
   char config_file[0x84]; // 0x80
-  variptr_u giz_buffer; // 0x104
-  variptr_u giz_end; // 0x108
+  variptr_u giz_buffer;   // 0x104
+  variptr_u giz_end;      // 0x108
   u8 pad_10c[0x120 - 0x10c];
   i32 f120; // 0x120
   u8 pad_124[0x12c - 0x124];
   union {
-    LEVELDATA *current_level; // 0x12c
+    LEVELDATA *current_level;   // 0x12c
     AreaWorldInner5fc4d0 *p12c; // 0x12c
   };
   u8 pad_130[0x13c - 0x130];
   void *part_debris_sys; // 0x13c
-  void *current_gscn; // 0x140
+  void *current_gscn;    // 0x140
   u8 pad_144[0x2adc - 0x144];
-  i32 page_pp; // 0x2adc
+  i32 page_pp;   // 0x2adc
   i32 page_part; // 0x2ae0
 };
 
@@ -358,7 +358,7 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
 struct GameObject_s;
 PART_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum,
-                          nuvec_s *maximum, f32 radius, i32 reason);
+                      nuvec_s *maximum, f32 radius, i32 reason);
 
 // FUNCTION: LEGOBATMAN 0x005f6f10
 void UpdateExplosion_Generic(EXPLOSION *explosion) {
@@ -582,7 +582,6 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x005f7710
 void UpdateExplosions(void) {
   i32 i;
@@ -630,7 +629,6 @@ void LoadPartFile(WORLDINFO_s *world) {
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
 void edpartStartPage(char page);
-
 
 // FUNCTION: LEGOBATMAN 0x005f7b30
 void FUN_005f7b30(WORLDINFO_s *a) {
@@ -829,7 +827,6 @@ void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale) {
 
 extern nuvec_s v001;
 
-
 struct TargeterView {
   u8 pad0[0x1150];
   Part8380 *collision_target; // 0x1150
@@ -991,9 +988,8 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
     layers &= ~(1u << excluded);
   }
   (*(void **)&MakeLayerList) = obj->cd->gc->make_layer_list;
-  EvalModelAnim((PoiLayersAt59a2c0 *)obj->model,
-                (ANIMPACKET_s *)obj->packet, (numtx_s *)&obj->world,
-                (numtx_s *)joints, 0, 0, 0, layers);
+  EvalModelAnim((PoiLayersAt59a2c0 *)obj->model, (ANIMPACKET_s *)obj->packet,
+                (numtx_s *)&obj->world, (numtx_s *)joints, 0, 0, 0, layers);
   count = ((i32(*)(KpModel *, i16 *, u32))obj->cd->gc->make_layer_list)(
       obj->model, render_indices, layers);
   for (k = 0; k < count; k++) {
@@ -1207,8 +1203,6 @@ LEVELDATA *Area_FindNextPlayLevel(i32 levelIdx) {
   return level;
 }
 
-
-
 // GLOBAL: LEGOBATMAN 0x00aca45c
 APICHARACTERMODELLIST_s Area_PlayerModelList[9];
 struct GAMECHARACTERDATA_s;
@@ -1259,7 +1253,6 @@ static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
   }
 }
 
-
 // Stand-in for 0x005facd0 (lives in unk_005fa140.cpp): gives Area_Configure
 // its register convention.
 static void Area_ShuffleModelList(APICHARACTERMODELLIST_s *list, i32 count) {
@@ -1296,9 +1289,7 @@ typedef struct SUPERCOUNTER {
 void SuperCounterConfig_Reset(SUPERCOUNTER *counter);
 i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser);
 
-
 #define AreaList ((AREADATA_s *)ADataList)
-
 
 struct AreaAlternative {
   i16 character;
@@ -1891,8 +1882,6 @@ i32 Area_FindIdInList(i32 id) {
   return -1;
 }
 
-
-
 struct AREASAVE_s;
 AREASAVE_s *Game_AreaSave;
 
@@ -2000,8 +1989,8 @@ static void FUN_005fc600(AreaMenuView5fc600 *v, i32 flag) {
       Mission_Clear((MISSIONSYS_s *)((void *)MissionSys));
     }
     ChallengeMode = 0;
-    FUN_0060f100(&LDataList[((AREADATA_s *)ADataList)[id].s60[v->f38]],
-                 -1, -1, 1);
+    FUN_0060f100(&LDataList[((AREADATA_s *)ADataList)[id].s60[v->f38]], -1, -1,
+                 1);
   } else if (v->f68 != 0) {
     BackupMenu();
   }

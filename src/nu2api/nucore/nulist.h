@@ -11,13 +11,13 @@ typedef struct nulistlnk_s {
 typedef struct nulisthdr_s {
   union {
     NULISTLNK *head; // 0x0
-    i32 a; // 0x0
-    void *h; // 0x0
+    i32 a;           // 0x0
+    void *h;         // 0x0
   };
   union {
     NULISTLNK *tail; // 0x4
-    i32 b; // 0x4
-    void *t; // 0x4
+    i32 b;           // 0x4
+    void *t;         // 0x4
   };
 } NULISTHDR;
 

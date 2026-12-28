@@ -98,10 +98,8 @@ void Unk_InlineUser_unk_005f8a40(f32 *v, f32 a, i32 i) { v[2] = NuFabs(a); }
 // FUNCTION: LEGOBATMAN 0x005f8b10
 void SurfaceMaskOn(u32 *surface_mask) { *surface_mask = 0x20; }
 
-
 // FUNCTION: LEGOBATMAN 0x005f8b20
 void FUN_005f8b20(int *p) { *p = 0; }
-
 
 extern u32 LAYER_HOVERIGNORE;
 extern u32 g_unkaca1e8;
@@ -124,7 +122,6 @@ void FUN_005f8b30() {
 }
 
 struct GameObject_s;
-
 
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
@@ -159,8 +156,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
       surface_index = 0;
     }
     object->reflection_enabled = 2;
-    if ((object->p54->p24->flags13c &
-         0x8000) == 0 &&
+    if ((object->p54->p24->flags13c & 0x8000) == 0 &&
         (TerSurface[surface_index].flags & 2) != 0) {
       object->f1548 = floor_height;
     } else {
@@ -229,7 +225,6 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x005f8e80
 i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
   GameObject_s *o = (GameObject_s *)o_;
@@ -244,7 +239,8 @@ i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
         o->v98.y = v;
         o->v80.y = v;
       }
-      if (mode == 0 || !(o->bottom1524 * o->scale + o->position.y > o->f21c + d)) {
+      if (mode == 0 ||
+          !(o->bottom1524 * o->scale + o->position.y > o->f21c + d)) {
         r = 1;
         f32 v = o->f21c - o->bottom1524 * o->scale + d;
         o->position.y = v;
@@ -293,8 +289,6 @@ static u8 *g_unk00aca200 = 0;
 // GLOBAL: LEGOBATMAN 0x00aca204
 static u8 *g_unk00aca204 = 0;
 
-
-
 // Flag 8 marks a water-like ground layer (saga-pc twin: IntersectWater).
 static inline bool Unk_GroundLayerIsLiquid(char layer) {
   if (layer < 0) {
@@ -329,7 +323,6 @@ i32 FUN_005f9060(GameObject_s *o) {
     return 1;
   return 0;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x005f9090
 void FUN_005f9090(GameObject_s *o, i32 flag) {
@@ -645,14 +638,17 @@ i32 FUN_005f9990(char *obj, i32 flag) {
   }
   if ((VehicleArea != 0 && g_unk00aca588 == 0) ||
       (((GameObject_s *)obj)->flags1414 & 0x2000) != 0 ||
-      (g_unk00960488 != -1 && ((GameObject_s *)obj)->context_id == g_unk00960488) ||
-      (g_unk009604a0 != -1 && ((GameObject_s *)obj)->context_id == g_unk009604a0)) {
+      (g_unk00960488 != -1 &&
+       ((GameObject_s *)obj)->context_id == g_unk00960488) ||
+      (g_unk009604a0 != -1 &&
+       ((GameObject_s *)obj)->context_id == g_unk009604a0)) {
     return 0;
   }
-  f32 lim =
-      (((GameObject_s *)obj)->collision_max.min[1] - ((GameObject_s *)obj)->collision_min.min[1]) * 0.3330000042915344;
-  f32 base =
-      ((GameObject_s *)obj)->bottom1524 * ((GameObject_s *)obj)->scale + ((GameObject_s *)obj)->position.min[1];
+  f32 lim = (((GameObject_s *)obj)->collision_max.min[1] -
+             ((GameObject_s *)obj)->collision_min.min[1]) *
+            0.3330000042915344;
+  f32 base = ((GameObject_s *)obj)->bottom1524 * ((GameObject_s *)obj)->scale +
+             ((GameObject_s *)obj)->position.min[1];
   f32 sum = base + lim;
   i32 ret = 0;
   if ((flag == 0 || (((GameObject_s *)obj)->ground_flags & 2)) &&
@@ -661,7 +657,8 @@ i32 FUN_005f9990(char *obj, i32 flag) {
     vy = ((GameObject_s *)obj)->surface_normal.y_4;
     vz = ((GameObject_s *)obj)->surface_normal.z_8;
     ret = 1;
-  } else if (*(i8 *)&((GameObject_s *)obj)->contact_count != 0 && sum > ((GameObject_s *)obj)->v8a8.min[1] &&
+  } else if (*(i8 *)&((GameObject_s *)obj)->contact_count != 0 &&
+             sum > ((GameObject_s *)obj)->v8a8.min[1] &&
              ClimbTypeAllowed(((GameObject_s *)obj)->b8c0_8c0, obj) &&
              (!((((GameObject_s *)obj)->ground_flags & 2) ||
                 (((GameObject_s *)obj)->f21c != 2000000.0 &&
@@ -694,7 +691,8 @@ i32 FUN_005f9990(char *obj, i32 flag) {
 // Per-frame climb/ledge grab update for a player object.
 // FUNCTION: LEGOBATMAN 0x005f9b90
 void FUN_005f9b90(char *obj) {
-  if (g_unk009604f8 == -1 || ((GameObject_s *)obj)->context_id != g_unk009604f8) {
+  if (g_unk009604f8 == -1 ||
+      ((GameObject_s *)obj)->context_id != g_unk009604f8) {
     FUN_005f9990(obj, 1);
     return;
   }
@@ -708,7 +706,8 @@ void FUN_005f9b90(char *obj) {
     ((GameObject_s *)obj)->v94c[1] = vy;
     ((GameObject_s *)obj)->v94c[2] = vz;
   } else if (((GameObject_s *)obj)->contact_count != 0 &&
-             ((GameObject_s *)obj)->pos_80[1] > ((GameObject_s *)obj)->v8a8.min[1] &&
+             ((GameObject_s *)obj)->pos_80[1] >
+                 ((GameObject_s *)obj)->v8a8.min[1] &&
              ClimbTypeAllowed(((GameObject_s *)obj)->b8c0_8c0, obj)) {
     u32 vx = ((GameObject_s *)obj)->v8b4.x_0;
     u32 vy = ((GameObject_s *)obj)->v8b4.y_4;
@@ -732,13 +731,13 @@ void FUN_005f9b90(char *obj) {
 struct GameObject_s;
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 
-
 // FUNCTION: LEGOBATMAN 0x005f9ce0
 i32 FUN_005f9ce0(GameObject_s *o, u16 a2, f32 a3, f32 a4, f32 a5) {
   u16 ang = o->move_angle;
   f32 dist;
   nuvec_s v;
-  if (NuFabs(o->ledge_attach.x) > 0.001f || NuFabs(o->ledge_attach.z) > 0.001f) {
+  if (NuFabs(o->ledge_attach.x) > 0.001f ||
+      NuFabs(o->ledge_attach.z) > 0.001f) {
     if (o->ground_flags != 0) {
       dist = 0.0f;
     } else {
@@ -765,7 +764,8 @@ i32 FUN_005f9ce0(GameObject_s *o, u16 a2, f32 a3, f32 a4, f32 a5) {
 
 // FUNCTION: LEGOBATMAN 0x005f9e70
 void FUN_005f9e70(char *obj, f32 *vec) {
-  if (((GameObject_s *)obj)->ground_flags != 0 && ((GameObject_s *)obj)->f251 != 0xff &&
+  if (((GameObject_s *)obj)->ground_flags != 0 &&
+      ((GameObject_s *)obj)->f251 != 0xff &&
       (((GameObject_s *)obj)->flags1414 & 0x2000) == 0) {
     f32 s;
     if (VehicleArea == 0 && Cheats_CheckFlags(0x20000000ULL) != 0 &&
@@ -797,8 +797,7 @@ i32 Unk_005f9f10(void) { return g_unk00aca208 != 0; }
 void InitSurfaceInfo(GameObject_s *game_object) {
   GameObject_s *object = (GameObject_s *)game_object;
 
-  object->f21c =
-      GameShadow(game_object, &object->position, g_unk009ca98c, -1);
+  object->f21c = GameShadow(game_object, &object->position, g_unk009ca98c, -1);
   if (object->f21c != 2000000.0) {
     GetSurfaceInfo(game_object, 1, object->f21c);
     FindAnglesZX(&object->surface_normal, 0, 0);
@@ -823,10 +822,8 @@ void InitSurfaceInfo(GameObject_s *game_object) {
   object->b250 = -1;
   GetSurfaceInfo(game_object, 1, object->f21c);
 
-  if ((object->p54->p24->flags13c & 0x8000) ==
-          0 &&
-      object->f1548 == 2000000.0 &&
-      object->s15b8 != -1) {
+  if ((object->p54->p24->flags13c & 0x8000) == 0 &&
+      object->f1548 == 2000000.0 && object->s15b8 != -1) {
     f32 reflection = FindReflectionNoPlatforms(&object->position);
     if (reflection != 2000000.0) {
       object->f1548 = reflection;

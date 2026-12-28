@@ -4,7 +4,7 @@
 
 struct MoveCharData {
   union {
-    i32 anims[1]; // 0x0, indexed by animation
+    i32 anims[1];    // 0x0, indexed by animation
     char pad0[0x14]; // 0x0
     struct {
       u8 pad_0[0xc - 0x0];

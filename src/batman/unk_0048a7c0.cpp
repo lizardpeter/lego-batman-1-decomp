@@ -120,8 +120,6 @@ struct GameObject_s;
 struct BOLT_s;
 struct nupad_s;
 
-
-
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
@@ -190,14 +188,16 @@ i32 GizmoSys_SetBestBoltTarget(GIZMOSYS_s *system, WORLDINFO_s *world,
       ((GameObject_s *)object)->attack_target_position = best_position;
       ((GameObject_s *)object)->attack_target_velocity_1114 = best_velocity;
       ((GameObject_s *)object)->flags130c |= 0x800;
-      ((GameObject_s *)object)->collision_target = VehicleArea != 0 ? NULL : best;
+      ((GameObject_s *)object)->collision_target =
+          VehicleArea != 0 ? NULL : best;
       return 1;
     }
     if (previous != NULL) {
       ((GameObject_s *)object)->attack_target_position = previous_position;
       ((GameObject_s *)object)->attack_target_velocity_1114 = previous_velocity;
       ((GameObject_s *)object)->flags130c |= 0x800;
-      ((GameObject_s *)object)->collision_target = VehicleArea != 0 ? NULL : previous;
+      ((GameObject_s *)object)->collision_target =
+          VehicleArea != 0 ? NULL : previous;
       return 1;
     }
   }
@@ -226,8 +226,8 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, bolt_s *bolt,
     for (i = 0; i < gizmotypes->count; ++i, ++set, ++type) {
       if (type->fns.bolt_hit_fn != NULL &&
           ((UnkGizmoBoltHitFn)type->fns.bolt_hit_fn)(
-              world, set->data, bolt->owner_4, hit_points, mode, radius, minimum,
-              maximum, bolt, 1, hit_flags) != 0) {
+              world, set->data, bolt->owner_4, hit_points, mode, radius,
+              minimum, maximum, bolt, 1, hit_flags) != 0) {
         ((BTSys_s *)BoltSys)->debris_10(bolt, points, -1, NULL, 0);
         if (bolt->owner_4 != NULL) {
           NewRumble(*bolt->owner_4_->f_112c__, 0.6f, 0);
@@ -306,7 +306,8 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
     return 0;
   }
   if (WORLD->f12c_12c == ((iptr)g_unk009ca854) &&
-      (iptr)obstacle == ((iptr *)&g_fa0.f_0[0])[0] && ((iptr)g_unk009cf40c) == 0)
+      (iptr)obstacle == ((iptr *)&g_fa0.f_0[0])[0] &&
+      ((iptr)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;
@@ -327,9 +328,8 @@ void Unk0048af80(void *unused, char *obj) {
     pos[0] = *(u32 *)(obj + 0x28);
     pos[1] = *(u32 *)(obj + 0x2c);
     pos[2] = *(u32 *)(obj + 0x30);
-    f64 scale = WORLD->area_130 != 0
-                    ? *(f32 *)(WORLD->area_130 + 0xb8)
-                    : AreaPickupScale;
+    f64 scale = WORLD->area_130 != 0 ? *(f32 *)(WORLD->area_130 + 0xb8)
+                                     : AreaPickupScale;
     char *m = (char *)AddGameMessage(g_unk00936e6c[1], (nuvec_s *)pos,
                                      scale * (*(const f32 *)&g_unk00960c94), 0,
                                      0.0f, 0, 0x7f, 0xff, 0x10c7, 0.0f);
@@ -368,9 +368,11 @@ i32 GizmoSysWriteWastage(GIZMOSYS_s *sys, char *path) {
     EdFileSetMedia(1);
     if (EdFileOpen(path, 1) != 0) {
       NuStrCpy(text, "Current actual usage:\n\n");
-      NuSPrintf(line, "maxgizmoblowups %d\n", ((WORLDINFO_s *)world)->gizmo_blowup_count);
+      NuSPrintf(line, "maxgizmoblowups %d\n",
+                ((WORLDINFO_s *)world)->gizmo_blowup_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "maxgizmoblowuptypes %d\n", ((WORLDINFO_s *)world)->gizmo_blowup_type_count);
+      NuSPrintf(line, "maxgizmoblowuptypes %d\n",
+                ((WORLDINFO_s *)world)->gizmo_blowup_type_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_pickups %d\n",
                 *(char **)&((WORLDINFO_s *)world)->p5220
@@ -388,28 +390,35 @@ i32 GizmoSysWriteWastage(GIZMOSYS_s *sys, char *path) {
       NuStrCat(text, line);
       NuSPrintf(line, "max_zipups %d\n", ((WORLDINFO_s *)world)->zipup_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_grapples %d\n", ((WORLDINFO_s *)world)->grapple_count);
+      NuSPrintf(line, "max_grapples %d\n",
+                ((WORLDINFO_s *)world)->grapple_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_ledges %d\n", ((WORLDINFO_s *)world)->ledge_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_securitydoors %d\n",
-                *(char **)&((WORLDINFO_s *)world)->securitydoor_sys
-                    ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->securitydoor_sys + 4)
-                    : 0);
+      NuSPrintf(
+          line, "max_securitydoors %d\n",
+          *(char **)&((WORLDINFO_s *)world)->securitydoor_sys
+              ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->securitydoor_sys +
+                         4)
+              : 0);
       NuStrCat(text, line);
       NuSPrintf(line, "max_tubes %d\n", ((WORLDINFO_s *)world)->tube_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_teleports %d\n", ((WORLDINFO_s *)world)->teleport_count);
+      NuSPrintf(line, "max_teleports %d\n",
+                ((WORLDINFO_s *)world)->teleport_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_plugs %d\n",
                 *(char **)&((WORLDINFO_s *)world)->plug_sys
                     ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->plug_sys + 4)
                     : 0);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_whippers %d\n", ((WORLDINFO_s *)world)->whipper_count);
+      NuSPrintf(line, "max_whippers %d\n",
+                ((WORLDINFO_s *)world)->whipper_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_gizpanels %d\n",
-                *(char **)&((WORLDINFO_s *)world)->gizpanel_sys ? **(i32 **)&((WORLDINFO_s *)world)->gizpanel_sys : 0);
+                *(char **)&((WORLDINFO_s *)world)->gizpanel_sys
+                    ? **(i32 **)&((WORLDINFO_s *)world)->gizpanel_sys
+                    : 0);
       NuStrCat(text, line);
       char *flocks = *(char **)&((WORLDINFO_s *)world)->gizflock_sys;
       if (flocks != 0) {

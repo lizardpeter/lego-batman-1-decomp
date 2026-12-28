@@ -8,8 +8,8 @@
 struct AiAlertPacket;
 
 struct AiAlertObj {
-  AiAlertObj *owner; // 0x0, the object itself
-  AiAlertPacket *ai; // 0x4
+  AiAlertObj *owner;   // 0x0, the object itself
+  AiAlertPacket *ai;   // 0x4
   char pad8[0x54 - 8]; // 0x8
   struct {
     char pad0[4];
@@ -23,9 +23,9 @@ struct AiAlertObj {
     } *p;
   } *p54; // 0x54
   u8 pad_58[0x5a - 0x58];
-  u16 facing; // 0x5a
-  nuvec_s position; // 0x5c
-  char pad68[0x80 - 0x68]; // 0x68
+  u16 facing;                 // 0x5a
+  nuvec_s position;           // 0x5c
+  char pad68[0x80 - 0x68];    // 0x68
   nuvec_s collision_position; // 0x80
   u8 pad_8c[0x194 - 0x8c];
   f32 upper_y; // 0x194
@@ -45,25 +45,25 @@ struct AiAlertObj {
     };
   };
   u8 pad_200[0x230 - 0x200];
-  f32 view_distance; // 0x230
-  f32 hear_distance; // 0x234
-  f32 max_view_height; // 0x238
-  f32 min_view_height; // 0x23c
+  f32 view_distance;           // 0x230
+  f32 hear_distance;           // 0x234
+  f32 max_view_height;         // 0x238
+  f32 min_view_height;         // 0x23c
   f32 ai_visibility_extension; // 0x240
-  char pad244[0x259 - 0x244]; // 0x244
-  u8 object_id; // 0x259
+  char pad244[0x259 - 0x244];  // 0x244
+  u8 object_id;                // 0x259
   u8 pad_25a[0x270 - 0x25a];
   u64 awareness; // 0x270
   u8 pad_278[0x9db - 0x278];
   union {
     u8 character_context; // 0x9db
-    char context; // 0x9db
+    char context;         // 0x9db
   };
   u8 pad_9dc[0x13c8 - 0x9dc];
-  u64 seen_opponents; // 0x13c8
-  u64 excluded_opponents; // 0x13d0
+  u64 seen_opponents;       // 0x13c8
+  u64 excluded_opponents;   // 0x13d0
   AiAlertObj *alert_target; // 0x13d8
-  f32 alert_timer; // 0x13dc
+  f32 alert_timer;          // 0x13dc
   u8 pad_13e0[0x140c - 0x13e0];
   u32 : 15;
   u32 made_noise : 1; // 0x140c:15, bit 15

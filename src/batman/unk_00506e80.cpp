@@ -264,8 +264,7 @@ extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
 // FUNCTION: LEGOBATMAN 0x00507640
 void EvilHarbourA_Reset(WORLDINFO_s *world) {
-  g_unk009cebd8.turret = GizTurret_FindByName(
-      world->anims, "turret2");
+  g_unk009cebd8.turret = GizTurret_FindByName(world->anims, "turret2");
   g_unk009cebd8.f_4 =
       GizObstacle_FindByName(WORLD->giz_obstacle_sys, "PENG_SILO_1");
   g_unk009cebd8.message = CheckGizAIMessage(gizaimessagesys, "Onspotlight", 0);
@@ -303,8 +302,7 @@ void EvilHarbourA_Update(WORLDINFO_s *world) {
   } else if (g_unk009cebd8.message->value == 2.0f) {
     g_unk009cebd8.target = *(u8 **)&world->aiSys2bf8->player_2;
   }
-  if (g_unk009cebd8.message->value != 0.0f &&
-      !g_unk009cebd8.turret->f13a_5) {
+  if (g_unk009cebd8.message->value != 0.0f && !g_unk009cebd8.turret->f13a_5) {
     SearchLight_UpdateTarget((Obj00507520 *)&g_unk009cebd8.turret,
                              (WORLDINFO_s *)world);
   } else if (g_unk009cebd8.target != 0 && g_unk009cebd8.target[0x257] == 0 &&
@@ -330,8 +328,7 @@ void EvilHarbourA_End(WORLDINFO_s *world) {
 
 // FUNCTION: LEGOBATMAN 0x005078b0
 void EvilHarbourB_Reset(WORLDINFO_s *world) {
-  g_unk009ceb88.turret = GizTurret_FindByName(
-      world->anims, "BEAM_TURR1");
+  g_unk009ceb88.turret = GizTurret_FindByName(world->anims, "BEAM_TURR1");
   g_unk009ceb88.f_4 =
       GizObstacle_FindByName(WORLD->giz_obstacle_sys, "PUSHSWITCH_3");
   g_unk009ceb88.message = CheckGizAIMessage(gizaimessagesys, "Onspotlight1", 0);
@@ -340,8 +337,7 @@ void EvilHarbourB_Reset(WORLDINFO_s *world) {
   if (g_unk009ceb88.packet == 0) {
     g_unk009ceb88.packet = ((TORPEDOPACKET_s *)GetTorpedoPacket());
   }
-  g_unk009cebb0.turret = GizTurret_FindByName(
-      world->anims, "BEAM_TERR2");
+  g_unk009cebb0.turret = GizTurret_FindByName(world->anims, "BEAM_TERR2");
   g_unk009cebb0.f_4 =
       GizObstacle_FindByName(WORLD->giz_obstacle_sys, "PUSHSWITCH_4");
   g_unk009cebb0.message = CheckGizAIMessage(gizaimessagesys, "Onspotlight2", 0);
@@ -424,7 +420,6 @@ void EvilHarbourB_End(void *) {
   FreeTorpedoPacket((TORPEDOPACKET **)&g_unk009cebb0.packet);
 }
 
-
 // A searchlight turret of the harbour boss fight, 0x28 bytes.
 struct Unk507d70Turret {
   GIZTURRET_s *turret;       // 0x00
@@ -450,24 +445,21 @@ extern GIZAIMESSAGE_s *g_unk507d70_attack_message;
 
 // FUNCTION: LEGOBATMAN 0x00507d70
 void EvilHarbourC_Reset(WORLDINFO_s *world) {
-  g_unk009ceaf0.f_0 = GizTurret_FindByName(
-      world->anims, "turret1");
+  g_unk009ceaf0.f_0 = GizTurret_FindByName(world->anims, "turret1");
   g_unk009ceaf0.f_8 = CheckGizAIMessage(gizaimessagesys, "Onspotlight1", 0);
   g_unk009ceaf0.f_18 = AISysFindArea(world->aiSys2bf8, "Spot1");
   NuSpecialFind(world->scn140, &g_unk009ceaf0.f_c, "detect1", 1);
   if (g_unk009ceaf0.f_1c == 0) {
     g_unk009ceaf0.f_1c = (TORPEDOPACKET_s *)GetTorpedoPacket();
   }
-  g_unk009ceaf0.f_28 = GizTurret_FindByName(
-      world->anims, "turret4");
+  g_unk009ceaf0.f_28 = GizTurret_FindByName(world->anims, "turret4");
   g_unk009ceaf0.f_30 = CheckGizAIMessage(gizaimessagesys, "Onspotlight2", 0);
   g_unk009ceaf0.f_40 = AISysFindArea(world->aiSys2bf8, "Spot2");
   NuSpecialFind(world->scn140, &g_unk009ceaf0.f_34, "detect2", 1);
   if (g_unk009ceaf0.f_44 == 0) {
     g_unk009ceaf0.f_44 = (TORPEDOPACKET_s *)GetTorpedoPacket();
   }
-  g_unk009ceaf0.f_50 = GizTurret_FindByName(
-      world->anims, "turret3");
+  g_unk009ceaf0.f_50 = GizTurret_FindByName(world->anims, "turret3");
   g_unk009ceaf0.f_58 = CheckGizAIMessage(gizaimessagesys, "Onspotlight3", 0);
   g_unk009ceaf0.f_68 = AISysFindArea(world->aiSys2bf8, "Spot3");
   NuSpecialFind(world->scn140, &g_unk009ceaf0.f_5c, "detect3", 1);
@@ -532,15 +524,15 @@ struct Unk5081e0Area {
   f32 unknown_14;
   f32 z; // 0x18
 };
-struct Unk5081e0Entry {      // 0x28 bytes at 0x9ceaf0
-  GIZTURRET_s *turret;       // 0x00
-  u32 unknown_04;            // 0x04
+struct Unk5081e0Entry {    // 0x28 bytes at 0x9ceaf0
+  GIZTURRET_s *turret;     // 0x00
+  u32 unknown_04;          // 0x04
   GIZAIMESSAGE_s *message; // 0x08
-  nuhspecial_s detect;       // 0x0c
-  Unk5081e0Area *area;       // 0x18
-  TORPEDOPACKET_s *packet;      // 0x1c
-  char *target;              // 0x20
-  void *spotlight_light;     // 0x24
+  nuhspecial_s detect;     // 0x0c
+  Unk5081e0Area *area;     // 0x18
+  TORPEDOPACKET_s *packet; // 0x1c
+  char *target;            // 0x20
+  void *spotlight_light;   // 0x24
 };
 struct Unk5081e0Anim {
   char pad0[0x50];
@@ -632,10 +624,11 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
            *(i16 *)((char *)entry->spotlight_light + 0x100) != 0)) {
         TORPEDOPACKET_s *packet = entry->packet;
         packet->field_08 += FRAMETIME;
-        GIZAIMESSAGE_s *attack =
-            ((GIZAIMESSAGE_s *)g_unk507d70_attack_message);
-        if ((attack->value == 1.0f && (iptr)entry->target == world->aiSys2bf8->f1698) ||
-            (attack->value == 2.0f && (iptr)entry->target == world->aiSys2bf8->f169c)) {
+        GIZAIMESSAGE_s *attack = ((GIZAIMESSAGE_s *)g_unk507d70_attack_message);
+        if ((attack->value == 1.0f &&
+             (iptr)entry->target == world->aiSys2bf8->f1698) ||
+            (attack->value == 2.0f &&
+             (iptr)entry->target == world->aiSys2bf8->f169c)) {
           *(void **)&entry->packet->field_84 = g_unk009ca23c.f_c;
           entry->packet->field_04 = 1;
         } else {

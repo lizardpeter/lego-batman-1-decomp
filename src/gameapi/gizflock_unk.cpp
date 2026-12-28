@@ -188,7 +188,7 @@ typedef struct nufpar_s NUFPAR;
 typedef struct GIZFLOCKEXTRASCENE_s {
   union {
     nugscn_s *scene; // 0x0
-    u32 f_0; // 0x0
+    u32 f_0;         // 0x0
   };
   f32 anim_speed; // 0x4
 } GIZFLOCKEXTRASCENE;
@@ -486,7 +486,6 @@ typedef struct sGizFlock {
   u8 pad1d2[0x1d4 - 0x1d2];
 } GIZFLOCK;
 
-
 struct sGizFlockSys {
   GIZFLOCK *flocks; // 0x00
   u16 count;        // 0x04
@@ -593,7 +592,8 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
 i32 Unk006661b0(char *world, nuhspecial_s *special, char *name) {
   char *sys;
   i32 i;
-  if (world == NULL || (sys = *(char **)&((WORLDINFO_s *)world)->gizflock_sys) == NULL) {
+  if (world == NULL ||
+      (sys = *(char **)&((WORLDINFO_s *)world)->gizflock_sys) == NULL) {
     return 0;
   }
   for (i = 0; i < (i32) * (u8 *)(sys + 0x5c); i++) {
@@ -1784,7 +1784,8 @@ void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
     GizFlock_UpdateBoids(*(GIZFLOCK **)p, ((sGizFlockSys *)p)->count, sys);
   }
   if (((sGizFlockSys *)p)->dyn_count != 0) {
-    GizFlock_UpdateBoids(((sGizFlockSys *)p)->dyn_flocks, ((sGizFlockSys *)p)->dyn_count, sys);
+    GizFlock_UpdateBoids(((sGizFlockSys *)p)->dyn_flocks,
+                         ((sGizFlockSys *)p)->dyn_count, sys);
   }
   ((sGizFlockSys *)p)->w2c = 0;
 }
@@ -1806,8 +1807,8 @@ extern "C" f32 NuAnimEndFrame(void *animation_data);
 struct FlockCharSys {
   u32 pad0[6];
   CHARACTERMODEL_s *models; // 0x18
-  i16 *model_ids;         // 0x1c
-  u8 *char_data;          // 0x20
+  i16 *model_ids;           // 0x1c
+  u8 *char_data;            // 0x20
 };
 
 struct GameObject_s;
@@ -2935,11 +2936,10 @@ static void FUN_0066ad60(FlockDrawView *f) {
     per = (i32)f->count / 5;
     pk = &f->packets[0];
     b = 0;
-    UpdateMiniAnimPacket(
-        (PoiLayersAt59a2c0 *)&(*(FlockCharSys **)&apicharsys)
-            ->models[(*(FlockCharSys **)&apicharsys)
-                         ->model_ids[(i16)f->char_id]],
-        pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
+    UpdateMiniAnimPacket((PoiLayersAt59a2c0 *)&(*(FlockCharSys **)&apicharsys)
+                             ->models[(*(FlockCharSys **)&apicharsys)
+                                          ->model_ids[(i16)f->char_id]],
+                         pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
     AnimPacket_MiniToFull(pk, &full);
     for (i = 0; i < f->count; i++) {
       if ((f->creatures[i].flags & 1) && !(f->creatures[i].flags & 2)) {

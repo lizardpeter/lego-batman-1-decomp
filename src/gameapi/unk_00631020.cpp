@@ -28,7 +28,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00631020(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-
 struct GAMECHARACTERDATA_s;
 i32 GameAudio_GetSfxId(i32 id);
 
@@ -338,7 +337,6 @@ i32 FUN_00631610(Unk00631610Obj *obj) {
   return 0;
 }
 
-
 extern i32 g_unk009604ac;
 extern i32 g_unk00960488;
 extern i32 g_unk00960590;
@@ -351,15 +349,17 @@ i32 FUN_00631670(GameObject_s *a, GameObject_s *b) {
   CHARACTERDATA_s *mid;
   u32 fl = a->flags1fc;
   if ((fl & 0x80) && (b->flags1fc & 0x80) == 0 &&
-      (g_unk009604ac == -1 || a->context_id != g_unk009604ac || a->force_target != b) &&
+      (g_unk009604ac == -1 || a->context_id != g_unk009604ac ||
+       a->force_target != b) &&
       (b->flags140c & 0x80000000) == 0 &&
       (g_unk00960488 == -1 || b->context_id != g_unk00960488) &&
       (g_unk00960590 == -1 || b->context_id != g_unk00960590) &&
       (g_unk009604f8 == -1 || b->context_id != g_unk009604f8)) {
     CHARACTERDATA_s *mid = b->character_data;
     rec = mid->cfg;
-    if ((rec->flags13c & 0x40) == 0 && (rec->hover_height == 0.0f || b->b131c != 1) &&
-        (fl & 4) == 0 && b->ground_flags != 0) {
+    if ((rec->flags13c & 0x40) == 0 &&
+        (rec->hover_height == 0.0f || b->b131c != 1) && (fl & 4) == 0 &&
+        b->ground_flags != 0) {
       if (b->character_data->cfg->flags14c & 0x10) {
         NewBuzzFrames(*a->f_112c__, 1, 0);
         if (b->b254 != 0) {
@@ -436,7 +436,8 @@ void FUN_00631960(GameObject_s *object_) {
   GameObject_s *candidate = (GameObject_s *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
     if ((candidate->flags1fc & 1) == 0 || (candidate->flags1fc & 0x1000) == 0 ||
-        candidate->dead != 0 || (candidate->character_data->cfg->flags13c & 0x1000) == 0 ||
+        candidate->dead != 0 ||
+        (candidate->character_data->cfg->flags13c & 0x1000) == 0 ||
         (CInfo[candidate->context_id].flags & 0x8000) != 0) {
       continue;
     }
@@ -466,13 +467,14 @@ void FUN_00631960(GameObject_s *object_) {
           direction.y = 0.0f;
           NuVecNorm(&direction, &direction);
           NuVecScale(&direction, &direction, 12.0f);
-          NuVecAdd((nuvec_s *)&object->velocity.x, (nuvec_s *)&object->velocity.x,
-                   &direction);
+          NuVecAdd((nuvec_s *)&object->velocity.x,
+                   (nuvec_s *)&object->velocity.x, &direction);
         }
       }
     }
   } else {
-    NewRumble(*object->f_112c__, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
+    NewRumble(*object->f_112c__, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f),
+              0);
   }
 }
 

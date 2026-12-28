@@ -49,18 +49,18 @@ static Unk5d7ee0Child *g_unk00ac6f5c;
 static Unk5d7ee0Node *g_unk00ac6f68;
 
 struct Unk5d7ee0Node {
-  Unk5d7ee0Node *next; // 0x0
-  Unk5d7ee0Node *prev; // 0x4
+  Unk5d7ee0Node *next;   // 0x0
+  Unk5d7ee0Node *prev;   // 0x4
   Unk5d7ee0Child *child; // 0x8
-  short idx; // 0xc
-  u8 flags; // 0xe
+  short idx;             // 0xc
+  u8 flags;              // 0xe
   u8 pad_f[0x10 - 0xf];
   int f10; // 0x10
   union {
     Unk5d7ee0Node **f14; // 0x14
-    int f14_14; // 0x14
+    int f14_14;          // 0x14
   };
-  u32 colour; // 0x18
+  u32 colour;  // 0x18
   void *owner; // 0x1c
 };
 
@@ -437,7 +437,8 @@ struct Unk5d7ee0Node;
 // FUNCTION: LEGOBATMAN 0x005d8480
 void FUN_005d8480(uptr *cursor, void *tex, char *path) {
   g_unk00ac6f50 = (Unk5d7ee0Child *)((*cursor + 3) & 0xfffffffc);
-  g_unk00ac6f68 = (Unk5d7ee0Node *)(((uptr)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
+  g_unk00ac6f68 =
+      (Unk5d7ee0Node *)(((uptr)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
   *cursor = ((uptr)g_unk00ac6f68) + 0x400;
   g_unk00ac6f6c = NuMtlCreate3D(1);
   g_unk00ac6f6c->attribs.word &= 0xfffffcff;

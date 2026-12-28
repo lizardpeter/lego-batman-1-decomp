@@ -135,7 +135,6 @@ void FUN_00501270(void) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00501370
 void FUN_00501370(void) {
   if (g_unk009ce750.light != 0) {

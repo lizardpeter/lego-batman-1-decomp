@@ -55,64 +55,64 @@ void NuRegionSetPS(void);
 
 // 16 pads, 0x84 bytes each (memset(g_nuPads, 0, 0x840) at 0x006d5e60).
 struct NuPad {
-  unsigned char connected; // 0x0
-  unsigned char pad0[3]; // 0x1
-  int i4; // 0x4
-  unsigned char analog_left_x; // 0x8
-  unsigned char analog_left_y; // 0x9
+  unsigned char connected;      // 0x0
+  unsigned char pad0[3];        // 0x1
+  int i4;                       // 0x4
+  unsigned char analog_left_x;  // 0x8
+  unsigned char analog_left_y;  // 0x9
   unsigned char analog_right_x; // 0xa
   unsigned char analog_right_y; // 0xb
-  unsigned char analog_l1; // 0xc
-  unsigned char analog_l2; // 0xd
-  unsigned char analog_r1; // 0xe
-  unsigned char analog_r2; // 0xf
+  unsigned char analog_l1;      // 0xc
+  unsigned char analog_l2;      // 0xd
+  unsigned char analog_r1;      // 0xe
+  unsigned char analog_r2;      // 0xf
   union {
-    int i10; // 0x10
+    int i10;                      // 0x10
     unsigned int digital_buttons; // 0x10
   };
   union {
-    int i14; // 0x14
+    int i14;                              // 0x14
     unsigned int digital_buttons_pressed; // 0x14
   };
   unsigned int digital_buttons_released; // 0x18
   union {
-    int i1c; // 0x1c
+    int i1c;                           // 0x1c
     unsigned int digital_buttons_prev; // 0x1c
   };
-  int analog_button_flags; // 0x20
-  int digital_left_x; // 0x24
-  int digital_left_y; // 0x28
-  int digital_right_x; // 0x2c
-  int digital_right_y; // 0x30
-  int deadzone; // 0x34
-  float left_x_normal; // 0x38
-  float left_y_normal; // 0x3c
-  float left_x_unknown; // 0x40
-  float left_y_unknown; // 0x44
-  float left_x_unknown2; // 0x48
-  float left_y_unknown2; // 0x4c
-  float right_x_unknown2; // 0x50
-  float right_y_unknown2; // 0x54
-  float right_x_normal; // 0x58
-  float right_y_normal; // 0x5c
-  float right_x_unknown; // 0x60
-  float right_y_unknown; // 0x64
-  float left_up_ramp; // 0x68
-  float left_down_ramp; // 0x6c
-  float left_left_ramp; // 0x70
-  float left_right_ramp; // 0x74
-  unsigned char analog_left_pad_left; // 0x78
+  int analog_button_flags;             // 0x20
+  int digital_left_x;                  // 0x24
+  int digital_left_y;                  // 0x28
+  int digital_right_x;                 // 0x2c
+  int digital_right_y;                 // 0x30
+  int deadzone;                        // 0x34
+  float left_x_normal;                 // 0x38
+  float left_y_normal;                 // 0x3c
+  float left_x_unknown;                // 0x40
+  float left_y_unknown;                // 0x44
+  float left_x_unknown2;               // 0x48
+  float left_y_unknown2;               // 0x4c
+  float right_x_unknown2;              // 0x50
+  float right_y_unknown2;              // 0x54
+  float right_x_normal;                // 0x58
+  float right_y_normal;                // 0x5c
+  float right_x_unknown;               // 0x60
+  float right_y_unknown;               // 0x64
+  float left_up_ramp;                  // 0x68
+  float left_down_ramp;                // 0x6c
+  float left_left_ramp;                // 0x70
+  float left_right_ramp;               // 0x74
+  unsigned char analog_left_pad_left;  // 0x78
   unsigned char analog_left_pad_right; // 0x79
-  unsigned char analog_left_pad_up; // 0x7a
-  unsigned char analog_left_pad_down; // 0x7b
-  unsigned char f_7c; // 0x7c
-  unsigned char f_7d; // 0x7d
-  unsigned char f_7e; // 0x7e
-  unsigned char f_7f; // 0x7f
-  unsigned char f_80; // 0x80
-  unsigned char f_81; // 0x81
-  unsigned char f_82; // 0x82
-  unsigned char f_83; // 0x83
+  unsigned char analog_left_pad_up;    // 0x7a
+  unsigned char analog_left_pad_down;  // 0x7b
+  unsigned char f_7c;                  // 0x7c
+  unsigned char f_7d;                  // 0x7d
+  unsigned char f_7e;                  // 0x7e
+  unsigned char f_7f;                  // 0x7f
+  unsigned char f_80;                  // 0x80
+  unsigned char f_81;                  // 0x81
+  unsigned char f_82;                  // 0x82
+  unsigned char f_83;                  // 0x83
 };
 
 // GLOBAL: LEGOBATMAN 0x00af8870
@@ -3948,8 +3948,7 @@ void NuPadRecordLoad(char *filepath, VARIPTR *buffer, VARIPTR end) {
       nuapi.pad_record.record.u8_ptr =
           (unsigned char *)NuMemAllocFn(size + 4, __FILE__, 0x433);
       nuapi.pad_record.record.u8_ptr =
-          (unsigned char *)(((uptr)nuapi.pad_record.record.u8_ptr + 3) &
-                            ~3);
+          (unsigned char *)(((uptr)nuapi.pad_record.record.u8_ptr + 3) & ~3);
       if (nuapi.pad_record.record.u8_ptr == 0) {
         Unk006d24b0();
         return;
@@ -3975,8 +3974,7 @@ void NuPadRecordInit(int mode, char *filepath, VARIPTR *buffer, VARIPTR end,
     nuapi.pad_record.record.u8_ptr =
         (unsigned char *)NuMemAllocFn(size + 4, __FILE__, 0x462);
     nuapi.pad_record.record.u8_ptr =
-        (unsigned char *)(((uptr)nuapi.pad_record.record.u8_ptr + 3) &
-                          ~3);
+        (unsigned char *)(((uptr)nuapi.pad_record.record.u8_ptr + 3) & ~3);
     nuapi.pad_record.buf_start = nuapi.pad_record.record.u8_ptr;
     nuapi.pad_record.buf_end = nuapi.pad_record.record.u8_ptr + size;
     nuapi.pad_record.filepath = filepath;
@@ -4196,7 +4194,6 @@ extern "C" void NuPadClose(nupad_s *pad) {
 // FUNCTION: LEGOBATMAN 0x006d5870
 int NuPadGetFirstActivePad(void) { return g_nuPadUnk099f2d8; }
 
-
 #define ANALOG_CENTER 0x80
 #define NUPAD_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define NUPAD_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -4397,10 +4394,8 @@ extern "C" int NuPadRead(nupad_s *pad) {
         ((NuPad *)g_nuPads)[port].digital_buttons_pressed;
     pad->digital_buttons_released =
         ((NuPad *)g_nuPads)[port].digital_buttons_released;
-    pad->digital_buttons_prev =
-        ((NuPad *)g_nuPads)[port].digital_buttons_prev;
-    pad->has_analog_buttons =
-        ((NuPad *)g_nuPads)[port].analog_button_flags;
+    pad->digital_buttons_prev = ((NuPad *)g_nuPads)[port].digital_buttons_prev;
+    pad->has_analog_buttons = ((NuPad *)g_nuPads)[port].analog_button_flags;
     pad->deadzone = ((NuPad *)g_nuPads)[port].deadzone;
     pad->digital_left_x = ((NuPad *)g_nuPads)[port].digital_left_x;
     pad->digital_left_y = ((NuPad *)g_nuPads)[port].digital_left_y;
@@ -4418,14 +4413,11 @@ extern "C" int NuPadRead(nupad_s *pad) {
     pad->right_y_normal = ((NuPad *)g_nuPads)[port].right_y_normal;
     pad->right_x_unknown = ((NuPad *)g_nuPads)[port].right_x_unknown;
     pad->right_y_unknown = ((NuPad *)g_nuPads)[port].right_y_unknown;
-    pad->analog_left_pad_left =
-        ((NuPad *)g_nuPads)[port].analog_left_pad_left;
+    pad->analog_left_pad_left = ((NuPad *)g_nuPads)[port].analog_left_pad_left;
     pad->analog_left_pad_right =
         ((NuPad *)g_nuPads)[port].analog_left_pad_right;
-    pad->analog_left_pad_up =
-        ((NuPad *)g_nuPads)[port].analog_left_pad_up;
-    pad->analog_left_pad_down =
-        ((NuPad *)g_nuPads)[port].analog_left_pad_down;
+    pad->analog_left_pad_up = ((NuPad *)g_nuPads)[port].analog_left_pad_up;
+    pad->analog_left_pad_down = ((NuPad *)g_nuPads)[port].analog_left_pad_down;
     pad->extra_axis_x = ((NuPad *)g_nuPads)[port].f_82;
     pad->extra_axis_y = ((NuPad *)g_nuPads)[port].f_83;
     pad->is_valid = ((NuPad *)g_nuPads)[port].connected;
@@ -4583,8 +4575,8 @@ extern "C" void NuPadUpdatePads(void) {
         i, &SCANNED[i].analog_left_x, &SCANNED[i].analog_left_y,
         &SCANNED[i].analog_right_x, &SCANNED[i].analog_right_y,
         &SCANNED[i].analog_l1, &SCANNED[i].analog_l2, &SCANNED[i].analog_r1,
-        &SCANNED[i].analog_r2, &SCANNED[i].digital_buttons,
-        &SCANNED[i].f_7c, &SCANNED[i].analog_button_flags);
+        &SCANNED[i].analog_r2, &SCANNED[i].digital_buttons, &SCANNED[i].f_7c,
+        &SCANNED[i].analog_button_flags);
     NuPadRecordPlay(SCANNED + i);
     if (SCANNED[i].connected)
       SCANNED[i].deadzone = NuPadGetDeadzoneByPortPS(i);
@@ -8002,8 +7994,8 @@ int NuStringTableLoadCSV(char *filepath, VARIPTR *buf, VARIPTR buf_end,
 
   word_buf = (char *)((uptr)mem_buf + bytes_read);
   line_buf = word_buf + parse_buf_size;
-  tmp_buf = (char *)((uptr)mem_buf + bytes_read + parse_buf_size +
-                     parse_buf_size);
+  tmp_buf =
+      (char *)((uptr)mem_buf + bytes_read + parse_buf_size + parse_buf_size);
 
   mem_file = NuMemFileOpen(mem_buf, bytes_read, 0);
   if (mem_file != 0) {
@@ -8336,8 +8328,8 @@ extern "C" i32 NuQTCreate(i32 entry_capacity, i32 data_capacity,
                           i32 element_size, i32 field_34, i32 field_30,
                           f32 field_04, f32 field_0c, f32 field_08,
                           f32 field_10, u8 **cursor, u8 **end) {
-  *cursor = reinterpret_cast<u8 *>(
-      (reinterpret_cast<uptr>(*cursor) + 15) & ~(unsigned int)15);
+  *cursor = reinterpret_cast<u8 *>((reinterpret_cast<uptr>(*cursor) + 15) &
+                                   ~(unsigned int)15);
   i32 required_size = sizeof(nuqthdr_s) + sizeof(nuqtentry_s) * entry_capacity +
                       16 + data_capacity;
   if (reinterpret_cast<uptr>(*cursor) + required_size <=
@@ -8358,8 +8350,8 @@ extern "C" i32 NuQTCreate(i32 entry_capacity, i32 data_capacity,
     header->field_30 = field_30;
     header->entries = reinterpret_cast<nuqtentry_s *>(*cursor);
     *cursor += sizeof(nuqtentry_s) * entry_capacity;
-    *cursor = reinterpret_cast<u8 *>(
-        (reinterpret_cast<uptr>(*cursor) + 15) & ~(unsigned int)15);
+    *cursor = reinterpret_cast<u8 *>((reinterpret_cast<uptr>(*cursor) + 15) &
+                                     ~(unsigned int)15);
     header->data = *cursor;
     *cursor += data_capacity;
   }

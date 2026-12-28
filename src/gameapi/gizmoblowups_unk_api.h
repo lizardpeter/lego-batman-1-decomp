@@ -31,8 +31,8 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
                                     i32 exclude, i32 no_sa8,
                                     BlowupTarget_s *only);
 iptr GizmoBlowUp_Hit(BoltObj_s *owner, nuvec_s *points, i32 count, f32 radius,
-                    nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
-                    i32 as_bolt, u8 *hit_flags);
+                     nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
+                     i32 as_bolt, u8 *hit_flags);
 GIZMOBLOWUP_s *GizmoBlowUp_FindFromPlatID(WORLDINFO_s *world, i32 platform_id);
 GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name);
 GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,

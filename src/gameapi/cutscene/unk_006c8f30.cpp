@@ -134,17 +134,17 @@ struct CutLocSys;
 struct CutRigidSys;
 struct CutTrigSys;
 struct CsTimeScene {
-  i32 version; // 0x0
-  u8 pad4[4]; // 0x4
+  i32 version;  // 0x0
+  u8 pad4[4];   // 0x4
   f32 duration; // 0x8
   union {
     u8 padc[0x38 - 0xc]; // 0xc
     struct {
       u8 pad_c[0x10 - 0xc];
-      CutCam *camera_system; // 0x10
-      CutRigidSys *rigid_system; // 0x14
+      CutCam *camera_system;        // 0x10
+      CutRigidSys *rigid_system;    // 0x14
       CutCharSys *character_system; // 0x18
-      CutLocSys *locator_system; // 0x1c
+      CutLocSys *locator_system;    // 0x1c
       u8 pad_20[0x24 - 0x20];
       CutTrigSys *trigger_system; // 0x24
     };
@@ -870,13 +870,13 @@ static Unk006c9ca0Out *Unk_006c9ca0(uptr *arena, i32 *count) {
       out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
           0x10, 1,
           (iptr) "c:\\tt\\legobatman1_clean\\batman_"
-                "resub2\\gameapi\\cutscene\\gcutscn."
-                "cpp",
+                 "resub2\\gameapi\\cutscene\\gcutscn."
+                 "cpp",
           0xbb4);
       out->data = (uptr)g_Unk00ad7584->FUN_00589260(
           *count * 4, 1,
           (iptr) "c:\\tt\\legobatman1_clean\\batman_"
-                "resub2\\gameapi\\cutscene\\gcutscn.cpp",
+                 "resub2\\gameapi\\cutscene\\gcutscn.cpp",
           0xbb5);
     }
   }

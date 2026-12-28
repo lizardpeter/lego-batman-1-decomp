@@ -562,8 +562,7 @@ template char *std::_Traits_helper::copy_s<std::char_traits<char>>(
 template char *std::_Traits_helper::move_s<std::char_traits<char>>(
     char *, size_t, const char *, size_t, std::_Secure_char_traits_tag);
 
-extern "C" int __cdecl memmove_s(void *, size_t, const void *,
-                                 size_t);
+extern "C" int __cdecl memmove_s(void *, size_t, const void *, size_t);
 // SYNTHETIC: LEGOBATMAN 0x0069f030 std::basic_string::erase
 
 // FUNCTION: LEGOBATMAN 0x0069f0c0
@@ -593,8 +592,7 @@ template void std::fill<ShaderParserInclude **, ShaderParserInclude *>(
     ShaderParserInclude **, ShaderParserInclude **,
     ShaderParserInclude *const &);
 
-extern "C" int __cdecl memmove_s(void *, size_t, const void *,
-                                 size_t);
+extern "C" int __cdecl memmove_s(void *, size_t, const void *, size_t);
 
 // FUNCTION: LEGOBATMAN 0x0069f2c0
 template ShaderParserInclude **stdext::_Unchecked_move_backward<

@@ -63,7 +63,6 @@ static void NuVec4NormInline(f32 *out, f32 *v);
 #include "area_unk.h"
 #include "../batman/unk4b5f50mid.h"
 
-
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
   (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).f_0 = *ambient;
   return NuRndrSetAmbientLightPS(ambient);
@@ -79,9 +78,12 @@ static void ZeroLightSetupPrivate(NUVEC *direction0, NUVEC *colour0,
       *direction1;
   (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[2] =
       *direction2;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[0] = *colour0;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[1] = *colour1;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[2] = *colour2;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[0] =
+      *colour0;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[1] =
+      *colour1;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[2] =
+      *colour2;
   NuRndrSetDirectionalLightsPS(direction0, colour0, direction1, colour1,
                                direction2, colour2);
 }
@@ -908,9 +910,6 @@ struct ShadowEditor_s {
   f32 height_offset; // 0x34
 };
 
-
-
-
 #define SHADOW_WORLD ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
 #define SHADOW_LIGHT ((Unk63dc90Obj *)PCShadowCurrentLight)
 
@@ -1011,7 +1010,8 @@ void SetShadowLight(void) {
     eye.z -= g_unk00965948 * direction.z;
   } else if (FUN_0063f480(&direction, &secondary_strength) != 0 &&
              secondary_strength >= 0.0f) {
-    NuVecAdd(&direction, &direction, &SHADOW_WORLD->shadow_editor_5284_->direction);
+    NuVecAdd(&direction, &direction,
+             &SHADOW_WORLD->shadow_editor_5284_->direction);
     NuVecNorm(&direction, &direction);
     eye = center;
     eye.x -= g_unk00965948 * direction.x;
@@ -1037,8 +1037,7 @@ void SetShadowLight(void) {
     camera_position = ((GAMECAMERA_s *)game_cam)->fe8;
     camera = ((void *)((nucamera_s *)pNuCam));
   } else {
-    NuVecSub((nuvec_s *)&view_direction, &GameCam->target,
-             &GameCam->position);
+    NuVecSub((nuvec_s *)&view_direction, &GameCam->target, &GameCam->position);
     camera_position = GameCam->position;
     camera = ((void *)((nucamera_s *)pNuCam));
   }
@@ -1071,10 +1070,11 @@ void SetShadowLight(void) {
   SHADOW_LIGHT->SetParam(17, SHADOW_WORLD->shadow_editor_5284_->softness);
   SHADOW_LIGHT->SetParam(15, SHADOW_WORLD->shadow_editor_5284_->bias);
   SHADOW_LIGHT->SetParam(8, g_unk00965938);
-  SHADOW_LIGHT->SetParam(19, SHADOW_WORLD->shadow_editor_5284_->distance24 <
-                                     SHADOW_WORLD->shadow_editor_5284_->distance20
-                                 ? SHADOW_WORLD->shadow_editor_5284_->distance24
-                                 : SHADOW_WORLD->shadow_editor_5284_->distance20);
+  SHADOW_LIGHT->SetParam(19,
+                         SHADOW_WORLD->shadow_editor_5284_->distance24 <
+                                 SHADOW_WORLD->shadow_editor_5284_->distance20
+                             ? SHADOW_WORLD->shadow_editor_5284_->distance24
+                             : SHADOW_WORLD->shadow_editor_5284_->distance20);
   SHADOW_LIGHT->SetParam(20, SHADOW_WORLD->shadow_editor_5284_->distance20);
   ((Light63dba0 *)PCShadowCurrentLight)
       ->SetLookAt((NUVEC *)&eye, (NUVEC *)&center, (NUVEC *)&g_unk0096592c);
@@ -1265,7 +1265,8 @@ void FUN_0063fd30(Unk63fd30Owner *owner) {
       char *light = 0;
       if (owner->data[i + 0x64] != 0) {
         i32 id = owner->data[i + 0x64];
-        char *entries = ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->entries_2af4;
+        char *entries =
+            ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->entries_2af4;
         i32 idx = rtlFindByUserId(
             ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->entries_2af4, id);
         if (idx != -1) {
@@ -1587,7 +1588,6 @@ void FUN_00641da0(SnakeObject_s *object) {
 }
 
 struct PART_s;
-
 
 struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00966534
@@ -1937,8 +1937,7 @@ void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate) {
 have_angle:
   if (g_unk00966720) {
     u16 r = FUN_00642c00((char *)obj, (char *)OF(blowup, void *, 0xb0) + 0x30,
-                         angle, &obj->rows[0].min[0],
-                         &obj->rows[1].min[0],
+                         angle, &obj->rows[0].min[0], &obj->rows[1].min[0],
                          (i16 *)&obj->start_angle, &f);
     if (idx == -1) {
       OF(obj, u16, 0x5a) = r - OF(obj, u16, 0x9ca);
@@ -2026,9 +2025,8 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
       f32 dist;
       nuvec_s d;
       if (OF(obj, u8, 0x1fc) & 0x80) {
-        dist = NuFabs(NuVecDist(&s->carriers[k]->v80,
-                                &s->carriers[k == 0]->v80,
-                                &d));
+        dist = NuFabs(
+            NuVecDist(&s->carriers[k]->v80, &s->carriers[k == 0]->v80, &d));
         NuAtan2D(-d.x, -d.z);
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
         if (speed > 0.0f) {
@@ -2052,8 +2050,7 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
         }
       } else {
         GameObject_s *other = (GameObject_s *)s->carriers[k == 0];
-        dist = NuFabs(NuVecDist(&obj->v80,
-                                &other->v80, &d));
+        dist = NuFabs(NuVecDist(&obj->v80, &other->v80, &d));
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
         if (dist > s->f_4 + 0.12f) {
           return SuperCarry_Walk(obj, NuAtan2D(-d.x, -d.z), half);
@@ -2133,8 +2130,7 @@ i32 FUN_006451c0(GameObject_s *obj, u16 target) {
         return 1;
       u32 k = (obj != s->carriers[0]);
       nuvec_s d;
-      NuVecDist(&s->carriers[k]->v80,
-                &s->carriers[k == 0]->v80, &d);
+      NuVecDist(&s->carriers[k]->v80, &s->carriers[k == 0]->v80, &d);
       i32 a = NuAtan2D(-d.x, -d.z);
       OF(obj, u16, 0x58) = (u16)a;
       if (OF(OF(obj, void *, 0x112c), f32, 0x28) > 0.0f)
@@ -2217,8 +2213,7 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
              PlayerItems_DontPickUpItemType(obj, (PLAYERITEMTYPE_s *)it) ==
                  0) &&
             !(OF(e, f32, 0x68) > OF(obj, f32, 0x194))) {
-          f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58),
-                               &obj->v80, &dv);
+          f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58), &obj->v80, &dv);
           if (d < res.best) {
             f32 r = OF(obj, f32, 0x1dc) + OF(e, f32, 0xb4) + 0.25;
             if (d < r * r) {
@@ -2247,8 +2242,7 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
     if (OF(o, i8, 0x9db) == LEGOCONTEXT_SUPERCARRY) {
       e = OF(o, char *, 0x9bc);
       if ((OF(e, u8, 0xa8) & 2) != 0) {
-        f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58),
-                             &obj->v80, &dv);
+        f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58), &obj->v80, &dv);
         if (d < res.best) {
           f32 r = OF(obj, f32, 0x1dc) + OF(e, f32, 0xb4) + 0.25;
           if (d < r * r && rot.z * dv.z + rot.x * dv.x > 0.0) {
@@ -2289,22 +2283,21 @@ void FUN_00439fd0(void *view) {
   if ((((CutStopInfo_unk *)g_unk00acb71c) == NULL ||
        (((CutStopInfo_unk *)g_unk00acb71c)->flags & 0x80) == 0) &&
       ((WORLDINFO_s *)WORLD)->burnset != NULL) {
-    edrtlCalculateBurnoutEx(
-        (BURN_SET *)(((WORLDINFO_s *)WORLD)->burnset),
-        (BURN_PARAMETERS *)&parameters, (NUVEC *)&global_camera.mtx.m30,
-        FRAMETIME);
+    edrtlCalculateBurnoutEx((BURN_SET *)(((WORLDINFO_s *)WORLD)->burnset),
+                            (BURN_PARAMETERS *)&parameters,
+                            (NUVEC *)&global_camera.mtx.m30, FRAMETIME);
   }
   if (parameters.intensity > 0.0f) {
     Unk_SetPostBlock(view, (Unk714980Block *)&parameters);
   }
   if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
       ((u8 *)PCShadowCurrentLight)[4] != 0) {
-    NuRndrSetShadowCoefficient(
-        0, ((WORLDINFO_s *)WORLD)->shadow_editor_5284->c0);
-    NuRndrSetShadowCoefficient(
-        1, ((WORLDINFO_s *)WORLD)->shadow_editor_5284->c1);
-    NuRndrSetShadowCoefficient(
-        2, ((WORLDINFO_s *)WORLD)->shadow_editor_5284->c2);
+    NuRndrSetShadowCoefficient(0,
+                               ((WORLDINFO_s *)WORLD)->shadow_editor_5284->c0);
+    NuRndrSetShadowCoefficient(1,
+                               ((WORLDINFO_s *)WORLD)->shadow_editor_5284->c1);
+    NuRndrSetShadowCoefficient(2,
+                               ((WORLDINFO_s *)WORLD)->shadow_editor_5284->c2);
     UpdateShadowFlag();
   }
 }

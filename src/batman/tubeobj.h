@@ -27,18 +27,18 @@ struct TubeObj {
   };
   union {
     TubeCharModel *model; // 0x54
-    u8 *p54; // 0x54
+    u8 *p54;              // 0x54
   };
   u8 pad_58[0x68 - 0x58];
   nuvec_s velocity; // 0x68
   u8 pad_74[0x80 - 0x74];
   nuvec_s pos; // 0x80
   u8 pad_8c[0x1dc - 0x8c];
-  f32 radius; // 0x1dc
+  f32 radius;      // 0x1dc
   f32 half_height; // 0x1e0
   u8 pad_1e4[0x1fc - 0x1e4];
   u32 flags1fc; // 0x1fc
-  f32 move_x; // 0x200
+  f32 move_x;   // 0x200
   u8 pad_204[0x208 - 0x204];
   f32 move_z; // 0x208
   u8 pad_20c[0x21c - 0x20c];
@@ -66,9 +66,9 @@ struct TubeObj {
     struct {
       u8 pad_b98[0xbc8 - 0xb98];
       struct {
-    nuvec_s v;
-    u8 pad[0x40 - 0xc];
-  } slots[1]; // 0xbc8
+        nuvec_s v;
+        u8 pad[0x40 - 0xc];
+      } slots[1]; // 0xbc8
     };
   };
   u8 pad_f98[0x112c - 0xf98];
@@ -87,7 +87,7 @@ struct TubeObj {
   CABLE_s *cable; // 0x157c
   u8 pad_1580[0x15b0 - 0x1580];
   union {
-    i16 id; // 0x15b0
+    i16 id;      // 0x15b0
     u16 id_15b0; // 0x15b0
   };
   u8 pad_15b2[0x15c0 - 0x15b2];

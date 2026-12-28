@@ -80,7 +80,6 @@ void ResetGameMessages(void) {
   }
 }
 
-
 typedef struct AGMSlot {
   char *text;
   char text_buffer[0x78];
@@ -376,19 +375,19 @@ typedef struct DETONATOR_s {
   nuvec_s pos; // 0x0
   union {
     u32 padc[(0x24 - 0xc) / 4]; // 0xc
-    NUVEC pos2; // 0xc
+    NUVEC pos2;                 // 0xc
     struct {
       u8 pad_c[0x18 - 0xc];
       NUVEC screen; // 0x18
     };
   };
   union {
-    GameObject_s *owner; // 0x24
+    GameObject_s *owner;    // 0x24
     GameObject_s *owner_24; // 0x24
   };
   union {
     u8 pad28; // 0x28
-    u8 type; // 0x28
+    u8 type;  // 0x28
   };
   union {
     u8 flags; // 0x29
@@ -400,28 +399,28 @@ typedef struct DETONATOR_s {
       u8 b4 : 1; // 0x29:4
     };
   };
-  u16 ax; // 0x2a
-  u16 ay; // 0x2c
-  u16 az; // 0x2e
+  u16 ax;    // 0x2a
+  u16 ay;    // 0x2c
+  u16 az;    // 0x2e
   f32 timer; // 0x30
   union {
-    GameObject_s *character; // 0x34
+    GameObject_s *character;    // 0x34
     GameObject_s *character_34; // 0x34
-    Unk5d5f70P *p; // 0x34
+    Unk5d5f70P *p;              // 0x34
   };
   union {
-    void *node; // 0x38
+    void *node;             // 0x38
     Unk5d6000Node *node_38; // 0x38
   };
   nugspline_s *spline; // 0x3c
-  i16 seg; // 0x40
+  i16 seg;             // 0x40
   u8 pad_42[0x43 - 0x42];
-  u8 f43; // 0x43
+  u8 f43;  // 0x43
   f32 f44; // 0x44
   u8 pad_48[0x4c - 0x48];
   NUVEC target; // 0x4c
-  f32 f58; // 0x58
-  u8 f5c; // 0x5c
+  f32 f58;      // 0x58
+  u8 f5c;       // 0x5c
   u8 pad_5d[0x60 - 0x5d];
 } DETONATOR_s;
 
@@ -880,7 +879,6 @@ void Detonators_Reset() {
 // GLOBAL: LEGOBATMAN 0x00960b00
 extern i32 g_unk00960b00; // the detonator cheat
 
-
 // FUNCTION: LEGOBATMAN 0x005d59d0
 // close: orig loads obj into ebx before the Detonator test; ours after it.
 static DETONATOR_s *Detonator_FindFreeSlot(GameObject_s *obj) {
@@ -938,8 +936,7 @@ DETONATOR_s *Detonator_FindOldest(GameObject_s *owner, f32 range) {
     for (i32 i = 0; i < Detonator->count; i++, d++) {
       if ((d->flags & 1) && d->owner == owner && d->timer > oldest_time) {
         if (!(range > 0.0f) || (d->flags & 2) ||
-            !(NuVecDistSqr(&d->pos2,
-                           &owner->v80, 0) > range)) {
+            !(NuVecDistSqr(&d->pos2, &owner->v80, 0) > range)) {
           oldest_time = d->timer;
           oldest = d;
         }
@@ -970,7 +967,7 @@ struct DETWORLD_s {
       i32 f_12c; // 0x12c
     };
   };
-  void *debris; // 0x138
+  void *debris;      // 0x138
   void *part_debris; // 0x13c
   u8 pad_140[0x5280 - 0x140];
   void *antinode_sys; // 0x5280
@@ -1002,8 +999,8 @@ void Detonator_Explode(DETWORLD_s *world, DETONATOR_s *det, i32 clear_char) {
       AddGameDebris((APIDEBRISSYS_s *)world->debris, (&Detonator->param_c8)[i],
                     pos);
     }
-    AddPartDebris((partdebrissys_s *)world->part_debris,
-                  Detonator->param_ce, pos);
+    AddPartDebris((partdebrissys_s *)world->part_debris, Detonator->param_ce,
+                  pos);
     NewRumbleAllPlayers(1.0f, 0.1f, 0, 0);
     sfx = Detonator->bombs[det->pad28].u26;
     if (sfx >= 0)
@@ -1040,7 +1037,6 @@ void Detonator_Explode(DETWORLD_s *world, DETONATOR_s *det, i32 clear_char) {
   }
 }
 
-
 struct Unk5d6000Node {
   NUVEC pos; // 0x00
   f32 f0c;   // 0x0c
@@ -1052,8 +1048,6 @@ struct Unk5d6000Node {
   u8 c35;
   u8 c36;
 };
-
-
 
 struct SPLINEPOS_s;
 f32 FUN_0065f200(void *surf, nuvec_s *pos, nuvec_s *out, i32 *a, i32 *b, f32 *c,
@@ -1197,8 +1191,9 @@ void FUN_005d6000(void *world) {
                 f32 dist;
                 if (d->spline == 0) {
                   if (!(d->flags & 0x10)) {
-                    hit = FUN_0065f4b0((char *)world, &d->character_34->v80, &dist,
-                                       &v, LEGO_SPLINETYPE_DETONATORGUIDE, 0);
+                    hit = FUN_0065f4b0((char *)world, &d->character_34->v80,
+                                       &dist, &v,
+                                       LEGO_SPLINETYPE_DETONATORGUIDE, 0);
                     if (hit != 0 && dist < g_unk00961048) {
                       NuVecSub(&v, &v, &d->character_34->v80);
                       if (NuVecDot(&d->character_34->velocity, &v) > 0.0f)
@@ -1215,7 +1210,8 @@ void FUN_005d6000(void *world) {
                     d->character_34->v80 = d->target;
                     d->character_34->position = d->character_34->v80;
                     d->character_34->position.y =
-                        d->character_34->position.y - d->character_34->collision_height;
+                        d->character_34->position.y -
+                        d->character_34->collision_height;
                     cur = d->seg;
                     if (d->flags & 8) {
                       if (cur > 1) {
@@ -1236,11 +1232,12 @@ void FUN_005d6000(void *world) {
                     }
                   }
                   if (d->flags & 4) {
-                    SeekVec(&d->character_34->v80, &d->character_34->v80, &d->target,
-                            3.0f);
+                    SeekVec(&d->character_34->v80, &d->character_34->v80,
+                            &d->target, 3.0f);
                     d->character_34->position = d->character_34->v80;
                     d->character_34->position.y =
-                        d->character_34->position.y - d->character_34->collision_height;
+                        d->character_34->position.y -
+                        d->character_34->collision_height;
                     NuVecSub(&v, &d->target, &d->character_34->v80);
                     d->ay = (u16)NuAtan2D(v.x, v.z);
                     if (NuVecMagSqr(&v) < 0.2f * 0.2f)
@@ -1270,11 +1267,13 @@ void FUN_005d6000(void *world) {
                   }
                   moved = 1;
                   NewRayCastGetImpactNormal(&n);
-                  FullReflect(&n, &d->character_34->velocity, &d->character_34->velocity);
+                  FullReflect(&n, &d->character_34->velocity,
+                              &d->character_34->velocity);
                   if (d->character_34->velocity.y > 2.0f)
                     d->character_34->velocity.y = 2.0f;
                 }
-                d->ay = (u16)NuAtan2D(d->character_34->velocity.x, d->character_34->velocity.z);
+                d->ay = (u16)NuAtan2D(d->character_34->velocity.x,
+                                      d->character_34->velocity.z);
                 d->character_34->yaw58 = d->ay;
                 d->character_34->a15aa = d->character_34->yaw58;
               }
@@ -1332,14 +1331,16 @@ void FUN_005d6000(void *world) {
             d->node_38->pos = d->pos2;
             d->node_38->f10 = d->pos2.y - default_path_heighttol;
             d->node_38->f14 = d->pos2.y + default_path_heighttol;
-            GameAntinode_FindGridPosition(
-                world, (nuvec_s *)d->node_38, d->node_38->f0c, d->node_38->f0c,
-                &d->node_38->c33, &d->node_38->c34, &d->node_38->c35, &d->node_38->c36);
+            GameAntinode_FindGridPosition(world, (nuvec_s *)d->node_38,
+                                          d->node_38->f0c, d->node_38->f0c,
+                                          &d->node_38->c33, &d->node_38->c34,
+                                          &d->node_38->c35, &d->node_38->c36);
             if (Detonator->bombs[d->type].u08 & 2) {
               d->node_38->pos = d->pos2;
-              GameAntinode_FindGridPosition(
-                  world, (nuvec_s *)d->node_38, d->node_38->f0c, d->node_38->f0c,
-                  &d->node_38->c33, &d->node_38->c34, &d->node_38->c35, &d->node_38->c36);
+              GameAntinode_FindGridPosition(world, (nuvec_s *)d->node_38,
+                                            d->node_38->f0c, d->node_38->f0c,
+                                            &d->node_38->c33, &d->node_38->c34,
+                                            &d->node_38->c35, &d->node_38->c36);
             }
           }
         }
@@ -1435,7 +1436,8 @@ void Unk_005d6ac0(void *world, DETONATOR_s *obj) {
   {
     f32 *b = (f32 *)FUN_005dda90((f32 *)obj, (f32 *)&dir, 8.0f, 0xe38, 0, 2, 0);
     if (b != 0)
-      obj->ay = (u16)NuAtan2D(b[0x58 / 4] - obj->pos.x, b[0x60 / 4] - obj->pos.z);
+      obj->ay =
+          (u16)NuAtan2D(b[0x58 / 4] - obj->pos.x, b[0x60 / 4] - obj->pos.z);
   }
 }
 
@@ -1451,7 +1453,6 @@ extern i32 g_unk0096056c;
 // GLOBAL: LEGOBATMAN 0x00961a90
 u16 g_unk00961a90 = 65535;
 
-
 // FUNCTION: LEGOBATMAN 0x005d6c10
 static i32 FUN_005d6c10(GameObject_s *obj) {
   if (g_unk00961a90 != 0xffff && obj->model->tab[(i16)g_unk00961a90])
@@ -1466,11 +1467,14 @@ static void Unk_005d6c40(DETONATOR_s *t, char *obj) {
   FastWeaponIn((GameObject_s *)obj, 0);
   ((GameObject_s *)obj)->h9d0 = g_unk00961a90;
   ((GameObject_s *)obj)->det = t;
-  i32 ang = NuAtan2D(t->pos.x - ((GameObject_s *)obj)->pos[0], t->pos.z - ((GameObject_s *)obj)->position.min[2]);
+  i32 ang = NuAtan2D(t->pos.x - ((GameObject_s *)obj)->pos[0],
+                     t->pos.z - ((GameObject_s *)obj)->position.min[2]);
   DETONATOR_s *p = ((GameObject_s *)obj)->det;
   ((GameObject_s *)obj)->move_angle = ang;
-  ((GameObject_s *)obj)->rows[1].min[0] = p->pos.x - NuSinApprox((u16)ang) * (f64)0.1684f;
-  ((GameObject_s *)obj)->rows[1].min[2] = p->pos.z - NuSinApprox((u16)ang + 0x4000) * (f64)0.1684f;
+  ((GameObject_s *)obj)->rows[1].min[0] =
+      p->pos.x - NuSinApprox((u16)ang) * (f64)0.1684f;
+  ((GameObject_s *)obj)->rows[1].min[2] =
+      p->pos.z - NuSinApprox((u16)ang + 0x4000) * (f64)0.1684f;
   ((GameObject_s *)obj)->start_angle = (u16)RotDiff(ang, p->ay);
 }
 
@@ -1495,7 +1499,6 @@ extern i32 g_unk00960e68;
 // GLOBAL: LEGOBATMAN 0x00961a8c
 u16 g_unk00961a8c = 65535;
 
-
 typedef struct Unk5d75d0Obj_s {
   i16 id; // 0x00
   u8 pad2[0x16 - 2];
@@ -1517,7 +1520,6 @@ typedef struct Unk5d75d0World_s {
   u8 pad522c[4];        // 0x522c
   Unk5d75d0Elem *items; // 0x5230
 } Unk5d75d0World;
-
 
 typedef struct WorldInfo_s WORLDINFO;
 struct GameObject_s;
@@ -1634,7 +1636,8 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
       } else if ((o->aux->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) != 0 ||
                  (oldest != 0 && o->f126c > 0.0f && o->f126c < g_unk00960f94)) {
         if (Detonator_FindFreeSlot((GameObject_s *)o) != 0 &&
-            o->f21c != 2000000.0 && o->lower_position.y - o->f21c < (f64)0.155f) {
+            o->f21c != 2000000.0 &&
+            o->lower_position.y - o->f21c < (f64)0.155f) {
           o->v958.x = o->lower_position.x;
           o->v958.y = o->f21c;
           o->v958.z = o->lower_position.z;
@@ -1769,8 +1772,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
           ~(i32) * ((u8 *)det->character_34 + 0x259);
     det->flags &= 0xeb;
     det->spline = 0;
-    if (world->f_12c == ((iptr)g_unk009ca80c) &&
-        det->character_34 != 0 &&
+    if (world->f_12c == ((iptr)g_unk009ca80c) && det->character_34 != 0 &&
         (det->character_34->flags1fc & 0x80) != 0)
       det->flags |= 0x10;
     {

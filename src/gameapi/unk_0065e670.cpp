@@ -74,9 +74,9 @@ struct VtxSet0065e720 {
 struct SpecialObj0065e720 {
   VtxSet0065e720 *src; // 0x0
   VtxSet0065e720 *dst; // 0x4
-  char special[12]; // 0x8
-  i16 index; // 0x14
-  u8 f_16; // 0x16
+  char special[12];    // 0x8
+  i16 index;           // 0x14
+  u8 f_16;             // 0x16
   u8 pad_17[0x18 - 0x17];
 };
 
@@ -107,7 +107,7 @@ struct WORLDINFO_s {
   u8 pad_144[0x481c - 0x144];
   union {
     SpecialObj0065e720 *splines; // 0x481c
-    Unk0065ecb0Slot *slots; // 0x481c
+    Unk0065ecb0Slot *slots;      // 0x481c
   };
   i32 spline_count; // 0x4820
 };
@@ -266,7 +266,6 @@ struct Unk0065ecb0Slot {
   char pad4[0x14];
 };
 
-
 // FUNCTION: LEGOBATMAN 0x0065ecb0
 void *edSpline_SplineFind(WORLDINFO_s *owner_, char *name) {
   WORLDINFO_s *owner = (WORLDINFO_s *)owner_;
@@ -290,8 +289,10 @@ void FUN_0065ed40(char *obj) {
   char *e = *(char **)&((WORLDINFO_s *)obj)->slots;
   if (e != 0) {
     for (int i = 0; i < ((WORLDINFO_s *)obj)->spline_count; i++) {
-      if (NuSpecialExistsFn((nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0])) {
-        char *anim = (char *)NuSpecialGetInstAnim((nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0]);
+      if (NuSpecialExistsFn(
+              (nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0])) {
+        char *anim = (char *)NuSpecialGetInstAnim(
+            (nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0]);
         if ((((SpecialObj0065e720 *)e)->f_16 & 1) ||
             (anim != 0 && (*(u8 *)(anim + 0x50) & 1))) {
           edSpline_UpdateFromOffset((SpecialObj0065e720 *)e);
@@ -630,7 +631,8 @@ void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,
           bestDist = d;
           winnerPt = pt;
           winner = path;
-          winnerEntry = (char *)&(*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k];
+          winnerEntry =
+              (char *)&(*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k];
         }
       }
     }

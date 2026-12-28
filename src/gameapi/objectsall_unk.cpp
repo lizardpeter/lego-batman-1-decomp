@@ -13,10 +13,6 @@
 #include "../batman/worldinfo_unk.h"
 #include "area_unk.h"
 
-
-
-
-
 struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
 LEVELOBJECT *ObjTabList;
@@ -68,8 +64,7 @@ void LevelObjects_InitForLevel(WORLDINFO_s *world) {
           scene = IconScene_FindById(id);
           if (scene != 0 &&
               NuSpecialFind(scene, &world->lev_objs[i].special,
-                            ((LEVELOBJECT *)ObjTabList)[i].name,
-                            1) != 0) {
+                            ((LEVELOBJECT *)ObjTabList)[i].name, 1) != 0) {
             found = 1;
           }
         }
@@ -97,8 +92,7 @@ void LevelObjects_InitForLevel(WORLDINFO_s *world) {
 
       if (scene != 0) {
         if (NuSpecialFind(scene, &world->lev_objs[i].special,
-                          ((LEVELOBJECT *)ObjTabList)[i].name,
-                          1) == 0 &&
+                          ((LEVELOBJECT *)ObjTabList)[i].name, 1) == 0 &&
             overridden) {
           NuSpecialFind(things_scene, &world->lev_objs[i].special,
                         ((LEVELOBJECT *)ObjTabList)[i].name, 1);

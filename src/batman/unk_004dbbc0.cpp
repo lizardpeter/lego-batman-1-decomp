@@ -528,11 +528,13 @@ void FUN_004dbe70(void) {
               g_unk00ab086c = 0;
               if (((GameObject_s *)Player[0]) != 0 &&
                   ((GameObject_s *)Player[0])->coin_packet != 0) {
-                g_unk00ab086c = ((GameObject_s *)Player[0])->coin_packet->coins_0;
+                g_unk00ab086c =
+                    ((GameObject_s *)Player[0])->coin_packet->coins_0;
               }
               if (((GameObject_s *)Player[1]) != 0 &&
                   ((GameObject_s *)Player[1])->coin_packet != 0) {
-                g_unk00ab086c += ((GameObject_s *)Player[1])->coin_packet->coins_0;
+                g_unk00ab086c +=
+                    ((GameObject_s *)Player[1])->coin_packet->coins_0;
               }
               if ((u32)g_unk00ab086c >= maximum) {
                 BuildUpScale = 2.5f;
@@ -771,14 +773,14 @@ f32 PANEL3DMULX;
 f32 PANEL3DMULY;
 // GLOBAL: LEGOBATMAN 0x009606c8
 HEARTPOS_s g_unk009606c8[2] = {{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1},
-                                       {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1}};
+                               {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1}};
 // GLOBAL: LEGOBATMAN 0x009606f8
 extern HEARTPOS_s g_unk009606f8;
 
 // from saga-pc legogame/panel.cpp DrawHitPoints
 // FUNCTION: LEGOBATMAN 0x004ddc80
-i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale,
-                  f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
+i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale, f32 scale_factor,
+                  i32 alignment, f32 alpha, i32 pulse_enabled,
                   HEARTPOS_s *slot_pointer) {
   HEARTPOS_s *slot = (HEARTPOS_s *)slot_pointer;
   i32 two_rows;
@@ -812,8 +814,7 @@ i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale,
   if (obj->hitpoints > 0) {
     hitpoints = obj->hitpoints;
     current = obj->current_hp;
-    if (g_unk00ab3990 != 0 && (obj->b1fc & 0x80) != 0 &&
-        obj->takeover == 0) {
+    if (g_unk00ab3990 != 0 && (obj->b1fc & 0x80) != 0 && obj->takeover == 0) {
       i32 odd = (hitpoints & 1) != 0 && hitpoints == current ? 0 : current & 1;
       current = current / 2 + odd;
       hitpoints = (hitpoints & 1) != 0 ? hitpoints / 2 + 1 : hitpoints / 2;
@@ -833,8 +834,7 @@ i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale,
   }
   i32 transitioning;
   if ((obj->b24c_24c == 0 || obj->b24c_24c == 1) && hitpoints > 1 &&
-      obj->b257 != 0 && obj->f1544 > 0.0f &&
-      obj->f1544 < 1.0f) {
+      obj->b257 != 0 && obj->f1544 > 0.0f && obj->f1544 < 1.0f) {
     transitioning = 1;
     current = (i32)((1.0f - obj->f1544) * (f32)obj->hitpoints);
   } else {
@@ -1194,20 +1194,20 @@ void FUN_004de8f0(i32 paused) {
       if (id == g_unk00936488) {
         id = ((i16)g_unk0093648c);
       }
-      visible = object->f120c <= 0.0f ||
-                (object->f120c < 2.0f &&
-                 NuFmod(object->f120c, 0.4f) < (f64)0.2f);
-      FUN_0061f8f0(id, object->icon_name, x, status_y, 0.0f, MissionPlayerIconSize,
-                   frame_model, alpha, alpha, visible, NULL);
+      visible =
+          object->f120c <= 0.0f ||
+          (object->f120c < 2.0f && NuFmod(object->f120c, 0.4f) < (f64)0.2f);
+      FUN_0061f8f0(id, object->icon_name, x, status_y, 0.0f,
+                   MissionPlayerIconSize, frame_model, alpha, alpha, visible,
+                   NULL);
       if (player == 0) {
         x = -(ICONX + HudNameOffsetX);
       } else {
         x = ICONX + HudNameOffsetX;
       }
       if ((object->b1fc & 0x80) != 0 &&
-          (paused != 0 ||
-           (object->f120c > 0.0f && object->f120c < 2.0f &&
-            NuFmod(object->f120c, 0.4f) < (f64)0.2f))) {
+          (paused != 0 || (object->f120c > 0.0f && object->f120c < 2.0f &&
+                           NuFmod(object->f120c, 0.4f) < (f64)0.2f))) {
         y = status_y + HudNameOffsetY;
         i32 name_alpha = (i32)(base_alpha * 128.0);
         width = ((char *)Game_)[0x10] != 0 ? HudNameWideWidth : HudNameWidth;
@@ -1435,8 +1435,7 @@ extern f32 g_unk009606c4;
 extern HEARTPOS_s g_unk009606f8;
 
 // FUNCTION: LEGOBATMAN 0x004dfc30
-static i32 FUN_004dfc30(GameObject_s *obj,
-                        GameObject_s *other) {
+static i32 FUN_004dfc30(GameObject_s *obj, GameObject_s *other) {
   f32 alpha;
   if (obj != 0 && obj->b257 == 0 && (obj->b1fc & 0x80) == 0) {
     if (g_unk00a97d6c.FadeSysFade == 0.0f) {
@@ -1928,8 +1927,7 @@ void Hint_Draw(i32 viewport);
 void DrawMenu(i32 paused);
 
 #define PLAYER(object) ((GameObject_s *)(object))
-#define LEVEL                                                                  \
-  (*(LEVELDATA_s **)((char *)((WorldView04de700 *)WORLD) + 0x12c))
+#define LEVEL (*(LEVELDATA_s **)((char *)((WorldView04de700 *)WORLD) + 0x12c))
 #define ACTIVE_MISSION                                                         \
   (((Unk004e0d90MissionSys *)MissionSys)                                       \
        ->missions[((Unk004e0d90MissionSys *)MissionSys)                        \
@@ -1997,8 +1995,7 @@ void DrawPanel(void) {
                 1.5f, 4, NULL, 0, (u8)((0.75 - alpha) * 128.0));
   }
   if (removed_controller == -1) {
-    if (LEVEL == ((LEVELDATA_s *)STATUS_LDATA) ||
-        (LEVEL->flags & 0x400) != 0) {
+    if (LEVEL == ((LEVELDATA_s *)STATUS_LDATA) || (LEVEL->flags & 0x400) != 0) {
       if (LEVEL->draw_panel != NULL) {
         LEVEL->draw_panel((WorldView04de700 *)WORLD);
       }
@@ -2074,8 +2071,8 @@ void DrawPanel(void) {
         }
       } else if (ChallengeMode != 0) {
         remaining =
-            (f32)((AREADATA_s *)
-                      ADataList)[((WorldView04de700 *)WORLD)->area_index]
+            (f32)((
+                AREADATA_s *)ADataList)[((WorldView04de700 *)WORLD)->area_index]
                 .challenge_trial_time -
             (*(f32 *)&ChallengeTimer);
         if (remaining < 0.0f) {
@@ -2108,12 +2105,10 @@ void DrawPanel(void) {
                         0.2f +
                     0.8f;
             f32 distance =
-                NuVecDistSqr(&PLAYER(player)->v80,
-                             &PLAYER(target)->v80, NULL);
+                NuVecDistSqr(&PLAYER(player)->v80, &PLAYER(target)->v80, NULL);
             if (player2 != NULL) {
-              f32 second =
-                  NuVecDistSqr(&PLAYER(player2)->v80,
-                               &PLAYER(target)->v80, NULL);
+              f32 second = NuVecDistSqr(&PLAYER(player2)->v80,
+                                        &PLAYER(target)->v80, NULL);
               if (second < distance) {
                 distance = second;
               }
@@ -2167,10 +2162,10 @@ void DrawPanel(void) {
     y -= 0.1f;
     if (g_unk00acb83c > Unk_004dbdc0()) {
       CHARACTERDATA_s *character =
-          &((CHARACTERDATA_s *)CDataList)
-              [((APICHARSYS_s *)apicharsys)
-                   ->chars[((APICHARSYS_s *)apicharsys)->count - 1]
-                   .model_id];
+          &((CHARACTERDATA_s *)
+                CDataList)[((APICHARSYS_s *)apicharsys)
+                               ->chars[((APICHARSYS_s *)apicharsys)->count - 1]
+                               .model_id];
       NuSPrintf(text, "Last Character Loaded: ''%s\\%s''", character->dir,
                 character->name);
     } else {
@@ -2181,10 +2176,8 @@ void DrawPanel(void) {
     y -= 0.1f;
     model_size = 0;
     anim_size = 0;
-    for (index = 0; index < ((APICHARSYS_s *)apicharsys)->count;
-         ++index) {
-      model_size +=
-          ((APICHARSYS_s *)apicharsys)->chars[index].model_size;
+    for (index = 0; index < ((APICHARSYS_s *)apicharsys)->count; ++index) {
+      model_size += ((APICHARSYS_s *)apicharsys)->chars[index].model_size;
       anim_size += ((APICHARSYS_s *)apicharsys)->chars[index].anim_size;
     }
     NuSPrintf(text, "Model Data Size: %.2fMB", (f32)model_size / 1048576.0);

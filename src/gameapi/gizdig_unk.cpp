@@ -66,17 +66,16 @@ void Unk_0063af50(Unk0063af50Obj *obj) {
   }
 }
 
-
 struct GIZDIGSYS_s {
   DigUserView_s *digs; // 0x00
-  void *p4;       // 0x04
-  void *p8;       // 0x08
-  u16 max;        // 0x0c
-  u16 count;      // 0x0e
-  u16 u10;        // 0x10
-  u16 u12;        // 0x12
-  void *pool;     // 0x14
-  void *p18;      // 0x18
+  void *p4;            // 0x04
+  void *p8;            // 0x08
+  u16 max;             // 0x0c
+  u16 count;           // 0x0e
+  u16 u10;             // 0x10
+  u16 u12;             // 0x12
+  void *pool;          // 0x14
+  void *p18;           // 0x18
 };
 
 void NuFParPopCom(NUFPAR *parser);
@@ -99,7 +98,8 @@ static NUFPCOMJMP GizDigSFX_ConfigKeywords[5] = {
     {"returnsfx", (void (*)(NUFPAR *))GizDigSFX_returnsfx}};
 
 // FUNCTION: LEGOBATMAN 0x0063af70
-static DigUserView_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world, char *name) {
+static DigUserView_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world,
+                                                  char *name) {
   GIZDIGSYS_s *system = world->giz_dig_sys;
   if (system != 0) {
     DigUserView_s *dig = system->digs;
@@ -358,8 +358,8 @@ void *GizDigs_ReserveBufferSpace(void *world_ptr) {
   GIZDIGSYS_s *sys = (GIZDIGSYS_s *)GameBufferAlloc(
       &world->buf104, &world->bufEnd108, sizeof(GIZDIGSYS_s));
   sys->max = world->current_level->maxdig;
-  sys->digs = (DigUserView_s *)GameBufferAlloc(&world->buf104, &world->bufEnd108,
-                                          sys->max * sizeof(DigUserView_s));
+  sys->digs = (DigUserView_s *)GameBufferAlloc(
+      &world->buf104, &world->bufEnd108, sys->max * sizeof(DigUserView_s));
   sys->p8 = GameBufferAlloc(&world->buf104, &world->bufEnd108, sys->max * 4);
   sys->p4 = GameBufferAlloc(&world->buf104, &world->bufEnd108, sys->max * 4);
   sys->pool =
@@ -490,8 +490,8 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0063b970
-static DigUserView_s *
-GizDig_FindNearest(GameObject_s *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
+static DigUserView_s *GizDig_FindNearest(GameObject_s *obj, WORLDINFO_s *ctx,
+                                         i32 mode, i32 id) {
   if (ctx->giz_dig_sys == NULL || obj == NULL) {
     return NULL;
   }
@@ -826,8 +826,6 @@ i32 GizDig_AnimComplete(DigUserView_s *dig) {
   return 1;
 }
 
-
-
 // FUNCTION: LEGOBATMAN 0x0063c3a0
 i32 GizDig_ObjAnimComplete(DigUserView_s *obj) {
   if (obj->flags58 & 2)
@@ -1094,7 +1092,6 @@ f32 GizDig_GetSpeed(GameObject_s *obj) {
   return g_unk00aced18 + 1.0;
 }
 
-
 // GLOBAL: LEGOBATMAN 0x00965710
 nuvec_s g_unk00965710 = {0.1f, 0.0f, 0.2f};
 // GLOBAL: LEGOBATMAN 0x0095f730
@@ -1130,12 +1127,11 @@ static void FUN_0063c990(GameObject_s *o, i32 debris, i32 part) {
   NuVecRotateY(&v, &g_unk00965710, o->u246);
   NuVecAdd(&v, &v, &o->lower_position);
   if (debris != -1) {
-    AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, debris,
-                  &v);
+    AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, debris, &v);
   }
   if (part != -1) {
-    AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris,
-                  part, &v);
+    AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, part,
+                  &v);
   }
 }
 
@@ -1216,7 +1212,8 @@ void FUN_0063ca10(GameObject_s *o_) {
           o->b9d9 |= 1;
           f32 t = o->f98c - FRAMETIME;
           o->f98c = t;
-          if ((anim_hit && (o->anim_packet.event_mask & 2)) || (!anim_hit && t < 0.0f)) {
+          if ((anim_hit && (o->anim_packet.event_mask & 2)) ||
+              (!anim_hit && t < 0.0f)) {
             p->w76 += 1;
           }
           if (o->f98c < 0.0f) {
@@ -1284,8 +1281,8 @@ void FUN_0063ca10(GameObject_s *o_) {
       return;
     }
     if (IsUnk0062bf50Clear((Unk0062bf50 *)o, 0x1e)) {
-      void *r = GizDig_FindNearest((GameObject_s *)o, (WORLDINFO_s *)WORLD,
-                                   1, sel);
+      void *r =
+          GizDig_FindNearest((GameObject_s *)o, (WORLDINFO_s *)WORLD, 1, sel);
       if (r != NULL) {
         FUN_0062c880((char *)o, (iptr)r, 0x1e);
       }
@@ -1365,12 +1362,12 @@ struct Unk0063d1f0Pool {
   GAMEANIMOBJ_s *objects; // 0x08
 };
 struct Unk0063d1f0Sys {
-  void *p0;              // 0x00
-  DigUserView_s **visible;    // 0x04
-  u8 pad8[0x10 - 8];     // 0x08
-  u16 visible_count;     // 0x10
-  u8 pad12[0x14 - 0x12]; // 0x12
-  Unk0063d1f0Pool *pool; // 0x14
+  void *p0;                // 0x00
+  DigUserView_s **visible; // 0x04
+  u8 pad8[0x10 - 8];       // 0x08
+  u16 visible_count;       // 0x10
+  u8 pad12[0x14 - 0x12];   // 0x12
+  Unk0063d1f0Pool *pool;   // 0x14
 };
 struct Unk0063d1f0Los {
   u32 clear_bits[0x30 / 4]; // 0x00
@@ -1384,11 +1381,11 @@ struct Unk0063d1f0Object {
   u8 pad8c[0xb90 - 0x8c];
   Unk0063d1f0Los *los; // 0xb90
   u8 padb94[0x161c - 0xb94];
-  DigUserView_s *target;             // 0x161c
+  DigUserView_s *target;        // 0x161c
   GAMEANIMOBJ_s *target_object; // 0x1620
 };
 struct Unk0063d1f0Target {
-  DigUserView_s *dig;       // 0x00
+  DigUserView_s *dig;  // 0x00
   GAMEANIMOBJ_s *anim; // 0x04
   f32 distance;        // 0x08
   i32 index;           // 0x0c

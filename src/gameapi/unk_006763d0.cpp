@@ -64,30 +64,30 @@ void Unk_InlineUser_006763d0(f32 *v, f32 a, i32 i) {
 
 typedef struct PUZZLE_s {
   char name[0x10]; // 0x0
-  nuvec_s pos; // 0x10
+  nuvec_s pos;     // 0x10
   u8 pad_1c[0x34 - 0x1c];
   nuvec_s v34; // 0x34
   nuvec_s v40; // 0x40
-  f32 f4c; // 0x4c
-  f32 f50; // 0x50
+  f32 f4c;     // 0x4c
+  f32 f50;     // 0x50
   union {
     struct {
-      u16 active : 1; // 0x54:0
+      u16 active : 1;  // 0x54:0
       u16 visible : 1; // 0x54:1, bit 1
-      u16 solved : 1; // 0x54:2, bit 2
-      u16 b3 : 3; // 0x54:3, bits 3-5
-      u16 b6 : 4; // 0x54:6, bits 6-9
+      u16 solved : 1;  // 0x54:2, bit 2
+      u16 b3 : 3;      // 0x54:3, bits 3-5
+      u16 b6 : 4;      // 0x54:6, bits 6-9
     };
     u16 f54; // 0x54
     struct {
       u16 : 3;
       u16 b3_54_3 : 1; // 0x54:3
-      u16 b4 : 1; // 0x54:4
-      u16 b5 : 1; // 0x54:5
+      u16 b4 : 1;      // 0x54:4
+      u16 b5 : 1;      // 0x54:5
       u16 : 4;
       u16 count : 4; // 0x54:10
-      u16 b14 : 1; // 0x54:14
-      u16 b15 : 1; // 0x54:15
+      u16 b14 : 1;   // 0x54:14
+      u16 b15 : 1;   // 0x54:15
     };
   };
   u16 s56; // 0x56
@@ -97,41 +97,41 @@ typedef struct PUZZLE_s {
   u16 s5e; // 0x5e
   u16 s60; // 0x60
   union {
-    u8 b62[9]; // 0x62
+    u8 b62[9];           // 0x62
     signed char grid[9]; // 0x62
   };
   union {
     struct {
       u8 pad_6b[0x86 - 0x6b];
-      u8 b86[4]; // 0x86
+      u8 b86[4];       // 0x86
       signed char f8a; // 0x8a
-      u8 b8b; // 0x8b
-      u8 b8c; // 0x8c
-      u8 b8d; // 0x8d
+      u8 b8b;          // 0x8b
+      u8 b8c;          // 0x8c
+      u8 b8d;          // 0x8d
       signed char f8e; // 0x8e
     };
     u8 src[4][9]; // 0x6b
     struct {
       u8 pad_6b_[0x86 - 0x6b];
-      i8 cells[4]; // 0x86
-      u8 b8a; // 0x8a
+      i8 cells[4];     // 0x86
+      u8 b8a;          // 0x8a
       signed char f8b; // 0x8b
       signed char f8c; // 0x8c
       signed char f8d; // 0x8d
-      u8 b8e; // 0x8e
+      u8 b8e;          // 0x8e
     };
   };
   union {
     signed char f8f; // 0x8f
-    u8 b8f; // 0x8f
+    u8 b8f;          // 0x8f
   };
   union {
-    u8 b90; // 0x90
+    u8 b90;          // 0x90
     signed char f90; // 0x90
   };
   union {
     signed char f91; // 0x91
-    u8 b91; // 0x91
+    u8 b91;          // 0x91
   };
   u8 pad_92[0x94 - 0x92];
 
@@ -141,10 +141,10 @@ typedef struct PUZZLE_s {
 struct PuzzleItemView0094;
 typedef struct PUZZLESYS_s {
   union {
-    PUZZLE *puzzles; // 0x0
+    PUZZLE *puzzles;           // 0x0
     PuzzleItemView0094 *items; // 0x0
   };
-  i32 count; // 0x4
+  i32 count;              // 0x4
   nuhspecial_s pieces[9]; // 0x8
 } PUZZLESYS;
 
@@ -176,7 +176,6 @@ void Puzzle_PreLoad(void *world_ptr, void *unused) {
 
 static f32 g_unk00968a6c = 0.2f;
 
-
 // FUNCTION: LEGOBATMAN 0x006764d0
 void Unk_006764d0(void *unused, PUZZLE_s *o) {
   if (o != NULL) {
@@ -195,8 +194,6 @@ void Unk_006764f0(void *unused, PUZZLE_s *o) {
   o->f50 = g_unk00968a6c;
   o->f54 |= 4;
 }
-
-
 
 // FUNCTION: LEGOBATMAN 0x00676520
 static void Unk_FindGridEight(PUZZLE_s *o) {
@@ -244,8 +241,8 @@ float NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 float NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
 // FUNCTION: LEGOBATMAN 0x00676580
-PuzzleItemView0094 *FUN_00676580(WORLDINFO_s *info, nuvec_s *pos,
-                                 f32 *dist_out, nuvec_s *pos_out) {
+PuzzleItemView0094 *FUN_00676580(WORLDINFO_s *info, nuvec_s *pos, f32 *dist_out,
+                                 nuvec_s *pos_out) {
   f32 best = 1e9f;
   PuzzleItemView0094 *found = 0;
   if (info->puzzle_sys == 0 || info->puzzle_sys->items == 0) {
@@ -271,8 +268,7 @@ PuzzleItemView0094 *FUN_00676580(WORLDINFO_s *info, nuvec_s *pos,
 
 // FUNCTION: LEGOBATMAN 0x00676650
 static PuzzleItemView0094 *FUN_00676650(char *obj) {
-  WORLDINFO_s *info =
-      (WORLDINFO_s *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *info = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (info == 0 || info->puzzle_sys == 0 || info->puzzle_sys->items == 0) {
     return 0;
   }
@@ -318,7 +314,6 @@ i32 PUZZLE_s::Check() {
   }
   return 1;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x00968a7c
 static i32 g_unk00968a7c = 1;
@@ -398,7 +393,6 @@ struct Unk678170Obj {
   char pad1444[4];
   f32 f1448;
 };
-
 
 // FUNCTION: LEGOBATMAN 0x006768e0
 static void Unk_CopySlot(PUZZLE_s *o, u32 slot) {
@@ -497,7 +491,6 @@ extern i32 GAMEPAD_DLEFT;
 extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x00968a78
 static f32 g_unk00968a78 = 0.9f;
-
 
 #define PAD_AT(o) SF_AT(o, 0x112c, char *)
 // A direction counts when it is held or was just pressed.
@@ -740,7 +733,8 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       slot = SF_AT(obj, 0x9d0, i16);
       if (SF_AT(SF_AT(SF_AT(obj, 0x50, char *), 0xc, char *), slot * 4, i32) !=
               0 &&
-          AnimPlaying(&((GameObject_s *)obj)->anim_packet, slot, 1, 0) == NULL) {
+          AnimPlaying(&((GameObject_s *)obj)->anim_packet, slot, 1, 0) ==
+              NULL) {
         return;
       }
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
@@ -1235,7 +1229,6 @@ extern f32 g_unk009ca98c;
 
 extern "C" void NewTerrPlatformsOff(void);
 
-
 // FUNCTION: LEGOBATMAN 0x00678280
 void Puzzle_InitShadow(PUZZLE *puzzle) {
   PUZZLE_s *v = (PUZZLE_s *)puzzle;
@@ -1252,8 +1245,7 @@ void Puzzle_InitShadow(PUZZLE *puzzle) {
   switch ((puzzle->f54 >> 6) & 0xf) {
   case 1:
     v->f50 = g_unk00968a78;
-    puzzle->f54 =
-        (puzzle->f54 & 0xd3ff) | 0x1000;
+    puzzle->f54 = (puzzle->f54 & 0xd3ff) | 0x1000;
     v->b8c = 1;
     v->b8d = 1;
     v->b8b = 0xff;

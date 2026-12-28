@@ -435,8 +435,7 @@ void GameObjectOrigin(GameObject_s *object) {
       object->v80.x = 0.0f;
       object->v80.y = -object->bottom1524;
       object->v80.z = 0.0f;
-      NuVecMtxRotate(&object->v80, &object->v80,
-                     (numtx_s *)&object->base[56]);
+      NuVecMtxRotate(&object->v80, &object->v80, (numtx_s *)&object->base[56]);
       NuVecAdd(&object->v80, &object->v80, &object->position);
     }
     object->v80.x += object->previous_velocity.x * ObjectFrameTime();
@@ -532,7 +531,7 @@ struct CHARACTERDATA_s {
   i32 name_id; // 0x0
   union {
     u8 pad4[0xc - 4]; // 0x4
-    u32 model_flags; // 0x4
+    u32 model_flags;  // 0x4
   };
   char *file; // 0xc
   union {
@@ -548,8 +547,6 @@ struct RotationTechno {
   u8 pad0[0x5e];
   u8 b5e; // 0x5e
 };
-
-
 
 struct Unk631040Obj;
 void FUN_005adf10(char *obj, f32 *out);
@@ -788,8 +785,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
           GameObjectNearFloor((GameObject_s *)object, 3.0f, NULL))
         alignment = 2;
     } else if ((object->character_data->model_flags & 0x100) != 0 &&
-               (g_unk00960574 == 0 ||
-                object->context_id != g_unk00960574) &&
+               (g_unk00960574 == 0 || object->context_id != g_unk00960574) &&
                object->character_data->game_character->hover_height == 0.0f &&
                (object->character_data->game_character->flags13c & 0x100) !=
                    0 &&
@@ -810,8 +806,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
     object->shadow_roll_15a0 = z;
     if (alignment != 0) {
       if (magnet) {
-        if ((g_unk00961a88 != -1 &&
-             object->s9d0 == g_unk00961a88) ||
+        if ((g_unk00961a88 != -1 && object->s9d0 == g_unk00961a88) ||
             (LEGOACT_FALL != -1 && object->s9d0 == LEGOACT_FALL)) {
           object->pitch_angle = 0;
           object->roll_angle = 0;
@@ -844,8 +839,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
       object->shadow_roll_15a0 = SeekRot(object->shadow_roll_15a0, z, 8.0f);
     if (object->b15c2 == 2) {
       if (magnet) {
-        if ((g_unk00961a88 != -1 &&
-             object->s9d0 == g_unk00961a88) ||
+        if ((g_unk00961a88 != -1 && object->s9d0 == g_unk00961a88) ||
             (LEGOACT_FALL != -1 && object->s9d0 == LEGOACT_FALL)) {
           object->pitch_angle = target_x = 0;
           object->roll_angle = target_z = 0;
@@ -1026,8 +1020,7 @@ void UpdateLastSafePosition(GameObject_s *object) {
       object->fall_recovery_timer = 0.0f;
       if ((((AIPATHINFO *)&object->name[344])->flags & 1) &&
           (((u32 *)((AIPATHINFO *)&object->name[344])->connection)[1] |
-           ((u32 *)((AIPATHINFO *)&object->name[344])->connection)[0]) ==
-              0) {
+           ((u32 *)((AIPATHINFO *)&object->name[344])->connection)[0]) == 0) {
         ClearLastSafeTakeoverSource(object);
         object->respawn_position = object->position;
         object->flags1fc |= 0x2000;
@@ -1082,7 +1075,6 @@ extern nuvec_s v001;
 struct WORLDINFO_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 i32 Arcade_GetMode(uptr *flags);
-
 
 // Mac order (GameObjectSetCanUse, GameObj_GetName, TargetGameObject,
 // GameObjectGetRealPos) and Mac signature (12 parameters); saga body with
@@ -1220,7 +1212,6 @@ void SetFlicker(GameObject_s *object, float duration) {
   object->flicker_time = duration;
   object->flags1310 &= ~0x380000;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;

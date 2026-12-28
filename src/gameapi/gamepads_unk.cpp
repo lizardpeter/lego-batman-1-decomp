@@ -63,14 +63,14 @@ struct nugscn_s;
 struct PlrA;
 struct PlrB;
 typedef struct WORLDINFO_s {
-  u8 pad0[0x100]; // 0x0
-  variptr_u buf100; // 0x100
-  variptr_u buf104; // 0x104
+  u8 pad0[0x100];      // 0x0
+  variptr_u buf100;    // 0x100
+  variptr_u buf104;    // 0x104
   variptr_u bufEnd108; // 0x108
   u8 pad_10c[0x12c - 0x10c];
   union {
     LEVELDATA_s *current_level; // 0x12c
-    PlrB *b; // 0x12c
+    PlrB *b;                    // 0x12c
   };
   PlrA *a; // 0x130
   u8 pad_134[0x140 - 0x134];
@@ -83,10 +83,10 @@ typedef struct WORLDINFO_s {
   AISYS_s *ai_sys; // 0x2bf8
   u8 pad_2bfc[0x4824 - 0x2bfc];
   LEVELSFXENTRY_s level_sfx[64]; // 0x4824
-  i32 level_sfx_count; // 0x4c24
+  i32 level_sfx_count;           // 0x4c24
   u8 pad_4c28[0x51ec - 0x4c28];
   struct TECHNO_s *technos; // 0x51ec
-  i32 ntechnos; // 0x51f0
+  i32 ntechnos;             // 0x51f0
   u8 pad_51f4[0x53c8 - 0x51f4];
 } WORLDINFO;
 // GLOBAL: LEGOBATMAN 0x00ab39e8
@@ -245,16 +245,16 @@ void FUN_005a0200(char *obj) {
       (AnimFlags((CHARACTERMODEL_s *)(*(void **)(obj + 0x50)),
                  *(i16 *)(obj + 0x9d0)) &
        0x1000000)) {
-    GameAudio_PlaySfxById(GameAudio->sfx_ids[111],
-                          (nuvec_s *)(obj + 0x80), mask, 0);
+    GameAudio_PlaySfxById(GameAudio->sfx_ids[111], (nuvec_s *)(obj + 0x80),
+                          mask, 0);
     return;
   }
   u16 id = *(u16 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x1b2);
   if (id != 0xffff) {
     GameAudio_PlaySfxById((i16)id, (nuvec_s *)(obj + 0x80), mask, 0);
   } else {
-    GameAudio_PlaySfxById(GameAudio->sfx_ids[108],
-                          (nuvec_s *)(obj + 0x80), mask, 0);
+    GameAudio_PlaySfxById(GameAudio->sfx_ids[108], (nuvec_s *)(obj + 0x80),
+                          mask, 0);
   }
 }
 
@@ -302,9 +302,9 @@ typedef struct GameObject_s {
   union {
     GruntCharacterData_s *character; // 0x54
     struct {
-    u8 p[4];
-    u32 model_flags;
-  } *character_data; // 0x54
+      u8 p[4];
+      u32 model_flags;
+    } *character_data; // 0x54
   };
   u8 pad_58[0x80 - 0x58];
   nuvec_s pos80; // 0x80
@@ -313,9 +313,9 @@ typedef struct GameObject_s {
   u8 pad_1a8[0x1fc - 0x1a8];
   u8 flags_low; // 0x1fc
   u8 pad_1fd[0x252 - 0x1fd];
-  u8 is_underwater; // 0x252
+  u8 is_underwater;    // 0x252
   u8 intersects_water; // 0x253
-  u8 b254; // 0x254
+  u8 b254;             // 0x254
   u8 pad_255[0x257 - 0x255];
   u8 b257; // 0x257
   u8 pad_258[0x871 - 0x258];
@@ -340,7 +340,6 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-
 
 extern Unk_00a95908_s *GameAudio;
 
@@ -659,7 +658,6 @@ void EngineNoiseCode(Unk59f6d0Obj *obj, i32 flag, i32 amount) {
     }
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0059f8d0
 void PlayJumpSfx(GameObject_s *object_, i32 type) {
@@ -1235,9 +1233,7 @@ void PlayFootStepSfx(GameObject_s *object_) {
                (result = override_footstep(object_, on_platform)) != -1) {
       sound = result;
     } else if (object->b252 == 0 && object->b253 == 0) {
-      alternate =
-          WorldInfo_CurrentlyActive()->current_level->flags &
-          0x1000;
+      alternate = WorldInfo_CurrentlyActive()->current_level->flags & 0x1000;
       if (object->p1144 != 0 && (object->p1144->flags14 & 0x40) != 0) {
         if (alternate) {
           sound = GameAudio->sfx_ids[25];
@@ -1967,8 +1963,8 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     return techno->controlled;
   switch (techno->target_mode) {
   case 1:
-    techno->controlled = GetNamedGameObject(((WORLDINFO_s *)WORLD)->ai_sys,
-                                            techno->target_name);
+    techno->controlled =
+        GetNamedGameObject(((WORLDINFO_s *)WORLD)->ai_sys, techno->target_name);
     if (techno->controlled == 0) {
       techno->target_mode = 0;
       Unk_005a63b0(techno->target_name);
@@ -1987,8 +1983,8 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     }
     return techno->controlled;
   case 3:
-    techno->controlled = GizmoFindByName(((WORLDINFO_s *)WORLD)->gizmo_sys,
-                                         -1, techno->target_name);
+    techno->controlled = GizmoFindByName(((WORLDINFO_s *)WORLD)->gizmo_sys, -1,
+                                         techno->target_name);
     if (techno->controlled == 0) {
       techno->target_mode = 0;
       Unk_005a63b0(techno->target_name);
@@ -1996,8 +1992,8 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     }
     return techno->controlled;
   case 0:
-    target = GetNamedGameObject(((WORLDINFO_s *)WORLD)->ai_sys,
-                                techno->target_name);
+    target =
+        GetNamedGameObject(((WORLDINFO_s *)WORLD)->ai_sys, techno->target_name);
     if (target == 0) {
       target = GizmoFindByName(((WORLDINFO_s *)WORLD)->gizmo_sys, -1,
                                techno->target_name);
@@ -2066,8 +2062,8 @@ void FUN_005a6750(char *t, char *o) {
       switch (((TechnoTarget_s *)t)->f_82) {
       case 0: {
         u32 b = ((u32)GAMEPAD_SPECIAL);
-        u32 m =
-            ((GameObject_s *)o)->pad_gamepad->buttons_held & (((u32)GAMEPAD_ACTION) | b);
+        u32 m = ((GameObject_s *)o)->pad_gamepad->buttons_held &
+                (((u32)GAMEPAD_ACTION) | b);
         if (m == b) {
           ((TechnoTarget_s *)t)->f_74 = 1.0f;
         } else if (m == ((u32)GAMEPAD_ACTION)) {
@@ -2082,7 +2078,9 @@ void FUN_005a6750(char *t, char *o) {
         break;
       }
       case 1:
-        ((TechnoTarget_s *)t)->f_74 = (*(char **)&((GameObject_s *)o)->pad_gamepad)[0x5a] & 8 ? 1.0f : 0.0f;
+        ((TechnoTarget_s *)t)->f_74 =
+            (*(char **)&((GameObject_s *)o)->pad_gamepad)[0x5a] & 8 ? 1.0f
+                                                                    : 0.0f;
         break;
       case 2:
         if ((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0) {
@@ -2110,10 +2108,12 @@ void FUN_005a6750(char *t, char *o) {
         }
         break;
       case 3:
-        ((TechnoTarget_s *)t)->f_74 = ((GameObject_s *)o)->pad_gamepad->input_direction_x;
+        ((TechnoTarget_s *)t)->f_74 =
+            ((GameObject_s *)o)->pad_gamepad->input_direction_x;
         break;
       case 4:
-        ((TechnoTarget_s *)t)->f_74 = ((GameObject_s *)o)->pad_gamepad->input_direction_z;
+        ((TechnoTarget_s *)t)->f_74 =
+            ((GameObject_s *)o)->pad_gamepad->input_direction_z;
         break;
       }
     }
@@ -2124,8 +2124,8 @@ void FUN_005a6750(char *t, char *o) {
   if (*(char **)&((TechnoTarget_s *)t)->controlled == 0) {
     Technos_FindTgt((TechnoTarget_s *)t);
   }
-  if (t[0x83] == 3 &&
-      (*(u8 *)(*(char **)&((TechnoTarget_s *)t)->controlled + 6)) == obstacle_gizmotype_id) {
+  if (t[0x83] == 3 && (*(u8 *)(*(char **)&((TechnoTarget_s *)t)->controlled +
+                               6)) == obstacle_gizmotype_id) {
     char *g = **(char ***)&((TechnoTarget_s *)t)->controlled;
     if (t[0x82] == 2 && o != 0 && (o[0x24c] == 0 || o[0x24c] == 1)) {
       f32 step;
@@ -2137,12 +2137,13 @@ void FUN_005a6750(char *t, char *o) {
       } else {
         step = FRAMETIME + FRAMETIME;
       }
-      g_unk00a97dbc[o[0x24c]] =
-          SeekLinearF(g_unk00a97dbc[o[0x24c]], ((TechnoTarget_s *)t)->f_74, step);
+      g_unk00a97dbc[o[0x24c]] = SeekLinearF(g_unk00a97dbc[o[0x24c]],
+                                            ((TechnoTarget_s *)t)->f_74, step);
       GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g,
                                       g_unk00a97dbc[o[0x24c]]);
     } else {
-      GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g, ((TechnoTarget_s *)t)->f_74);
+      GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g,
+                                      ((TechnoTarget_s *)t)->f_74);
     }
     if (g[0xc4] != 4 && o != 0 && ((GIZOBSTACLE_s *)g)->parts->state == 2) {
       o[0x9db] = -1;
@@ -2166,4 +2167,5 @@ void Unk_InlineUser_gamepads_unk(f32 *v, f32 a, i32 i) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095ed94
-Unk_00a95908_s *GameAudio = (Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908);
+Unk_00a95908_s *GameAudio =
+    (Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908);

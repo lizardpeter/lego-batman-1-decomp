@@ -65,17 +65,15 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 #include "../gameapi/gameanim_unk.h"
 #include <stddef.h>
 
-
-
 struct GAMEANIMSET_s;
 struct FzItem {
   u8 pad_0[0x28 - 0x0];
   nuvec_s pos; // 0x28
   union {
     struct {
-    char pad0[0x18];
-    i32 f18;
-  } *f34; // 0x34
+      char pad0[0x18];
+      i32 f18;
+    } *f34;             // 0x34
     GAMEANIMSET_s *set; // 0x34
   };
   u8 pad_38[0x6c - 0x38];
@@ -105,8 +103,8 @@ i16 g_unk009451c8 = 4096;
 struct Unk4b5f50Mid;
 
 // FUNCTION: LEGOBATMAN 0x004ff450
-static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *range,
-                               f32 radius) {
+static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world,
+                                   f32 *range, f32 radius) {
   GIZMOBLOWUP_s *found;
   GIZMOBLOWUP_s *item;
   nuvec_s dir;
@@ -132,7 +130,8 @@ static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *r
     for (i = 0; i < world->gizmo_blowup_count; i++) {
       if ((item->flags & 1) == 0 && (item->flags & 0x800000) != 0 &&
           (item->flags & 0x8000) != 0 && (item->ba4 & 0x10) != 0 &&
-          (item->transform_type == 0 || item->transform_type == obj->f54_54______->ch->f237) &&
+          (item->transform_type == 0 ||
+           item->transform_type == obj->f54_54______->ch->f237) &&
           !(item->mid_position.x < lo.x) && !(item->mid_position.x > hi.x) &&
           !(item->mid_position.z < lo.z) && !(item->mid_position.z > hi.z) &&
           !(item->mid_position.y < lo.y) && !(item->mid_position.y > hi.y)) {
@@ -151,8 +150,9 @@ static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *r
 }
 
 // FUNCTION: LEGOBATMAN 0x004ff6d0
-static FzItem *Transform_FindFreezeObstacleTarget(GameObject_s *obj, WORLDINFO_s *world,
-                                                  f32 *out, f32 radius) {
+static FzItem *Transform_FindFreezeObstacleTarget(GameObject_s *obj,
+                                                  WORLDINFO_s *world, f32 *out,
+                                                  f32 radius) {
   FzItem *found;
   FzItem *item;
   nuvec_s d;
@@ -180,11 +180,11 @@ static FzItem *Transform_FindFreezeObstacleTarget(GameObject_s *obj, WORLDINFO_s
   if (world->list_47b4->count > 0) {
     do {
       if ((item->flags & 1) != 0 && (item->flags & 2) != 0 &&
-          (item->f94 & 2) != 0 && obj->f54_54______->ch->f237 == g_unk009ce749 &&
-          item->f34->f18 != 2 && !(item->pos.x < lo.x) &&
-          !(item->pos.x > hi.x) && !(item->pos.z < lo.z) &&
-          !(item->pos.z > hi.z) && !(item->pos.y < lo.y) &&
-          !(item->pos.y > hi.y)) {
+          (item->f94 & 2) != 0 &&
+          obj->f54_54______->ch->f237 == g_unk009ce749 && item->f34->f18 != 2 &&
+          !(item->pos.x < lo.x) && !(item->pos.x > hi.x) &&
+          !(item->pos.z < lo.z) && !(item->pos.z > hi.z) &&
+          !(item->pos.y < lo.y) && !(item->pos.y > hi.y)) {
         dist = NuVecDistSqr(&item->pos, &obj->v80, &d);
         d.y = 0.0f;
         NuVecNorm(&d, &d);
@@ -348,7 +348,6 @@ void Unk_ResetGlowState(GameObject_s *o_) {
   }
 }
 
-
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
@@ -389,24 +388,26 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
                                           FRAMETIME, 0, 0, 0);
       } else {
         AddVariableShotDebrisEffectTimed3(
-            world->debris->eff->snow[10], &p, 0,
-            (i32)(g_unk00ab3708 * 120.0), FRAMETIME,
-            (numtx_s *)(((char *)GameCam) + 0xb8), 0);
+            world->debris->eff->snow[10], &p, 0, (i32)(g_unk00ab3708 * 120.0),
+            FRAMETIME, (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
     if (world->debris->eff->snow[0] == -1 &&
         world->debris->eff->snow[5] == -1 &&
         world->debris->eff->snow[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
+      q.x = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->x;
-      q.y = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
+      q.y = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->y;
-      q.z = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
+      q.z = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->z;
@@ -425,24 +426,26 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
                                           0, 0, 0);
       } else {
         AddVariableShotDebrisEffectTimed3(
-            world->debris->eff->leaf[10], &p, 0,
-            (i32)(g_unk00ab370c * 120.0), FRAMETIME,
-            (numtx_s *)(((char *)GameCam) + 0xb8), 0);
+            world->debris->eff->leaf[10], &p, 0, (i32)(g_unk00ab370c * 120.0),
+            FRAMETIME, (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
     if (world->debris->eff->leaf[0] == -1 &&
         world->debris->eff->leaf[5] == -1 &&
         world->debris->eff->leaf[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
+      q.x = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->x;
-      q.y = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
+      q.y = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->y;
-      q.z = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
+      q.z = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->z;
@@ -524,7 +527,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     }
     i32 done = 0;
     if (pt != 0 && (obj->flags9e4 & 0x40) == 0) {
-      f32 frame = AnimListFrame((CHARACTERMODEL_s *)obj->model_50_, obj->s9d0, 0);
+      f32 frame =
+          AnimListFrame((CHARACTERMODEL_s *)obj->model_50_, obj->s9d0, 0);
       if (frame >= 1.0f) {
         if (*pt >= frame) {
           done = 1;
@@ -591,8 +595,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     }
   retarget:
     range = radius * radius;
-    item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj, (WORLDINFO_s *)world, &range,
-                                     radius);
+    item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj,
+                                         (WORLDINFO_s *)world, &range, radius);
     obstacle = (FzItem *)Transform_FindFreezeObstacleTarget(
         (GameObject_s *)obj, world, &range, radius);
     if (obstacle != 0) {
@@ -645,8 +649,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
   near_item = 0;
   near_obstacle = 0;
   range = radius * radius;
-  item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj, (WORLDINFO_s *)world, &range,
-                                   radius);
+  item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj,
+                                       (WORLDINFO_s *)world, &range, radius);
   obstacle = (FzItem *)Transform_FindFreezeObstacleTarget(
       (GameObject_s *)obj, world, &range, radius);
   if (obstacle == 0) {
@@ -660,8 +664,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     if (near_item != item) {
       return;
     }
-    Transform_DrawTarget((near_item->f122 >> 1) & 3, 1, &near_item->mid_position, 1.0f,
-                         1.0f);
+    Transform_DrawTarget((near_item->f122 >> 1) & 3, 1,
+                         &near_item->mid_position, 1.0f, 1.0f);
     if (flag == 0) {
       return;
     }
@@ -680,8 +684,9 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     if (obj->f998 <= 0.0f) {
       obj->f998 = 2.0f;
     }
-    obj->move_angle = NuAtan2D(((GIZMOBLOWUP_s *)obj->grapple)->mid_position.x - obj->v80.x,
-                        ((GIZMOBLOWUP_s *)obj->grapple)->mid_position.z - obj->v80.z);
+    obj->move_angle =
+        NuAtan2D(((GIZMOBLOWUP_s *)obj->grapple)->mid_position.x - obj->v80.x,
+                 ((GIZMOBLOWUP_s *)obj->grapple)->mid_position.z - obj->v80.z);
     if ((u16)obj->type15b0 == ((u16)g_unk00936454)) {
       Hint_SetComplete(g_unk00960e9c);
       return;
@@ -699,7 +704,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
   if (near_obstacle != obstacle) {
     return;
   }
-  Transform_DrawTarget(obj->f54_54_->ch->f237, 1, &near_obstacle->pos, 1.0f, 1.0f);
+  Transform_DrawTarget(obj->f54_54_->ch->f237, 1, &near_obstacle->pos, 1.0f,
+                       1.0f);
   if (flag == 0) {
     return;
   }

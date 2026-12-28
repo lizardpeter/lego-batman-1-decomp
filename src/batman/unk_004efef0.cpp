@@ -65,39 +65,39 @@ void Unk_InlineUser_004efef0(f32 *v, f32 a, i32 i) {
 
 typedef struct SIGNAL_s {
   u8 pad0[0x30]; // 0x0
-  nuvec_s v30; // 0x30
+  nuvec_s v30;   // 0x30
   u8 pad_3c[0x40 - 0x3c];
-  char name[0x10]; // 0x40
-  nuvec_s position; // 0x50
-  u32 special5c[3]; // 0x5c, nuhspecial_s
-  i16 s68; // 0x68
-  u16 ang6a; // 0x6a
-  u16 ang6c; // 0x6c
-  u16 s6e; // 0x6e
-  u16 s70; // 0x70
-  u16 s72; // 0x72
-  char b74; // 0x74
-  char b75; // 0x75
-  u8 b76; // 0x76
-  u8 visible : 1; // 0x77:0
-  u8 active : 1; // 0x77:1, bit 1
-  u8 b77_2 : 1; // 0x77:2, bit 2
-  u8 has_platform : 1; // 0x77:3, bit 3
-  u8 cnt : 2; // 0x77:4, bits 4-5
-  u8 b77_6 : 1; // 0x77:6, bit 6
-  f32 f78; // 0x78
-  f32 f7c; // 0x7c
-  nuvec_s v80; // 0x80
-  char *item8c; // 0x8c
-  nuvec_s v90; // 0x90
-  nuvec_s v9c; // 0x9c
-  i16 platform_id; // 0xa8
-  u16 saa; // 0xaa
-  u16 sac; // 0xac
-  i16 sae; // 0xae
+  char name[0x10];                                   // 0x40
+  nuvec_s position;                                  // 0x50
+  u32 special5c[3];                                  // 0x5c, nuhspecial_s
+  i16 s68;                                           // 0x68
+  u16 ang6a;                                         // 0x6a
+  u16 ang6c;                                         // 0x6c
+  u16 s6e;                                           // 0x6e
+  u16 s70;                                           // 0x70
+  u16 s72;                                           // 0x72
+  char b74;                                          // 0x74
+  char b75;                                          // 0x75
+  u8 b76;                                            // 0x76
+  u8 visible : 1;                                    // 0x77:0
+  u8 active : 1;                                     // 0x77:1, bit 1
+  u8 b77_2 : 1;                                      // 0x77:2, bit 2
+  u8 has_platform : 1;                               // 0x77:3, bit 3
+  u8 cnt : 2;                                        // 0x77:4, bits 4-5
+  u8 b77_6 : 1;                                      // 0x77:6, bit 6
+  f32 f78;                                           // 0x78
+  f32 f7c;                                           // 0x7c
+  nuvec_s v80;                                       // 0x80
+  char *item8c;                                      // 0x8c
+  nuvec_s v90;                                       // 0x90
+  nuvec_s v9c;                                       // 0x9c
+  i16 platform_id;                                   // 0xa8
+  u16 saa;                                           // 0xaa
+  u16 sac;                                           // 0xac
+  i16 sae;                                           // 0xae
   struct GIZMOBLOWUP_s *blowups[(0x3d0 - 0xb0) / 4]; // 0xb0
-  f32 f3d0; // 0x3d0
-  f32 f3d4; // 0x3d4
+  f32 f3d0;                                          // 0x3d0
+  f32 f3d4;                                          // 0x3d4
 } SIGNAL;
 
 typedef struct SIGNALPROGRESS_s {
@@ -181,7 +181,6 @@ i32 Signals_Load(void *world_ptr, void *unused) {
   }
   return 0;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x004f0440
 void Signals_InitTerrain(WORLDINFO_s *w) {
@@ -389,7 +388,6 @@ struct Unk4f0a70Item {
 
 #define UNK_4F0A70_PLAYER(j) ((GameObject_s *)Player[j])
 
-
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -409,9 +407,10 @@ i32 Unk_004f0a70(i16 *type) {
             (UNK_4F0A70_PLAYER(j)->flags1fc & 0x1000) != 0 &&
             UNK_4F0A70_PLAYER(j)->dead == 0 &&
             (UNK_4F0A70_PLAYER(j)->flags1fc & 0x80) != 0 &&
-            NuVecDistSqr(&item->position, &UNK_4F0A70_PLAYER(j)->v80,
-                         NULL) < 2.25f &&
-            item->b1 && item->b0 && item->id == UNK_4F0A70_PLAYER(j)->type15b0) {
+            NuVecDistSqr(&item->position, &UNK_4F0A70_PLAYER(j)->v80, NULL) <
+                2.25f &&
+            item->b1 && item->b0 &&
+            item->id == UNK_4F0A70_PLAYER(j)->type15b0) {
           return 1;
         }
       }
@@ -423,8 +422,8 @@ i32 Unk_004f0a70(i16 *type) {
             (UNK_4F0A70_PLAYER(j)->flags1fc & 0x80) != 0 &&
             UNK_4F0A70_PLAYER(j)->item !=
                 Unk_FindItemByIds(UNK_4F0A70_PLAYER(j)->type15b0) &&
-            NuVecDistSqr(&item->position, &UNK_4F0A70_PLAYER(j)->v80,
-                         NULL) < 2.25f &&
+            NuVecDistSqr(&item->position, &UNK_4F0A70_PLAYER(j)->v80, NULL) <
+                2.25f &&
             item->b1 && item->b0) {
           u16 id = UNK_4F0A70_PLAYER(j)->type15b0;
           if ((u16)item->id == id && item->item == Unk_FindItemByIds((i16)id)) {
@@ -557,19 +556,17 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
             i16 m = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk009363bc];
             if (m != -1) {
               UpdateMiniAnimPacket(
-                  (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
-                      ->chars[m],
-                  (MINIANIMPACKET_s *)&s->blowups[191], FRAMETIME * 30.0,
-                  1.0f, FRAMETIME);
+                  (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)->chars[m],
+                  (MINIANIMPACKET_s *)&s->blowups[191], FRAMETIME * 30.0, 1.0f,
+                  FRAMETIME);
             }
           } else if (s->b74 == 'r') {
             i16 m = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk009363c0];
             if (m != -1) {
               UpdateMiniAnimPacket(
-                  (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
-                      ->chars[m],
-                  (MINIANIMPACKET_s *)&s->blowups[191], FRAMETIME * 30.0,
-                  1.0f, FRAMETIME);
+                  (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)->chars[m],
+                  (MINIANIMPACKET_s *)&s->blowups[191], FRAMETIME * 30.0, 1.0f,
+                  FRAMETIME);
             }
           }
         }
@@ -857,9 +854,7 @@ static void Signals_Draw(void *world, void *unused, f32 dt) {
           f32 size = s->f78;
           f32 alpha = 1.0f;
           nuvec_s diff;
-          NuVecSub(&diff,
-                   &((GAMECAMERA_s *)GameCam)->position,
-                   &s->position);
+          NuVecSub(&diff, &((GAMECAMERA_s *)GameCam)->position, &s->position);
           f32 dot = NuVecDot(&diff, &s->v80);
           f32 mag = NuVecMag(&diff);
           f32 d = mag * mag - dot * dot;

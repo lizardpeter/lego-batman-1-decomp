@@ -484,7 +484,6 @@ void FUN_005d50f0(i32 id, f32 duration, f32 repeat) {
   hintsys.active_hint = &g_unk00ac6f04;
 }
 
-
 struct Sel005d5150 {
   char pad0[2];
   char kind;
@@ -533,8 +532,7 @@ int FUN_005d5150(Sel005d5150 *s) {
 
 // FUNCTION: LEGOBATMAN 0x005d51e0
 void Hint_SetHint(HINT *h, i32 force, i32 arg3) {
-  if (hintsys.active_hint != NULL &&
-      (HINT *)hintsys.active_hint == h) {
+  if (hintsys.active_hint != NULL && (HINT *)hintsys.active_hint == h) {
     return;
   }
   if (h != NULL) {
@@ -584,7 +582,6 @@ void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed) {
     Hint_SetHint((HINT *)hint, force, allow_completed);
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x005d52f0
 void Hint_SetComplete(i32 id) {

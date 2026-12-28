@@ -51,7 +51,6 @@ void Unk_InlineUser_0042f290(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-
 // FUNCTION: LEGOBATMAN 0x0042f3a0
 char *FUN_0042f3a0(GameObject_s *o) {
   if (o->enabled != 0) {
@@ -67,7 +66,6 @@ char *FUN_0042f3a0(GameObject_s *o) {
   }
   return o->base;
 }
-
 
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -144,8 +142,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
       if ((obj->flags9e4 & 0x40) != 0) {
         NewBuzz(obj->aux->bound_pad, 0.1f, 0);
         if (target != 0) {
-          NuAtan2D(obj->v80.x - target->v80.x,
-                   obj->v80.z - target->v80.z);
+          NuAtan2D(obj->v80.x - target->v80.x, obj->v80.z - target->v80.z);
           i32 deactivated;
           if ((obj->flags1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[40]) != 0 &&
               (target->character_data->model_flags & 0x10) != 0) {
@@ -205,14 +202,14 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
           } else {
             end.x = end.y = 0.0f;
             end.z = 0.36f * 0.8f;
-            offset.x = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
-                                             *(Unk_0095fd58_s *)&g_unk0095fd58)) *
+            offset.x = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(*(
+                                             Unk_0095fd58_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
-            offset.y = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
-                                             *(Unk_0095fd58_s *)&g_unk0095fd58)) *
+            offset.y = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(*(
+                                             Unk_0095fd58_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
-            offset.z = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
-                                             *(Unk_0095fd58_s *)&g_unk0095fd58)) *
+            offset.z = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(*(
+                                             Unk_0095fd58_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
             NuVecRotateY(&end, &end, obj->u246);
             NuVecAdd(&end, &end, &origin);
@@ -290,8 +287,10 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
             cand->character_context == 0x17) {
           continue;
         }
-        if ((obj->character_data->model_flags & 0x40) == 0 || cand->character_data->cfg->f22b != 1) {
-          if (Cheat_IsOn(&Cheat[40]) == 0 || cand->model->model_data_b[0x41] == 0) {
+        if ((obj->character_data->model_flags & 0x40) == 0 ||
+            cand->character_data->cfg->f22b != 1) {
+          if (Cheat_IsOn(&Cheat[40]) == 0 ||
+              cand->model->model_data_b[0x41] == 0) {
             continue;
           }
         }
@@ -493,8 +492,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       obj->rows[3] = *(nuvec_s *)&mtx[12];
       obj->flags9e4 |= 0x40;
     } else {
-      if (target != 0 &&
-          *(u8 *)(*(iptr *)&WORLD->lev_objs + 0xf3e) != 0) {
+      if (target != 0 && *(u8 *)(*(iptr *)&WORLD->lev_objs + 0xf3e) != 0) {
         temp = obj->f988 - FRAMETIME;
         obj->f988 = temp;
         if (temp < 0.0f) {
@@ -583,7 +581,8 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     i32 index;
     for (index = 0; index < HIGHGAMEOBJECT; index++, cand++) {
       if ((cand->flags1fc & 0x1000) == 0 || cand->b257 != 0 ||
-          (cand->flags140c & 0x80000000) != 0 || (cand->character_data->model_flags & 0x2000) != 0 ||
+          (cand->flags140c & 0x80000000) != 0 ||
+          (cand->character_data->model_flags & 0x2000) != 0 ||
           cand->type15b0 == g_unk00936408) {
         continue;
       }
@@ -641,8 +640,8 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     target->b9da = (u8)level;
     Hint_SetComplete(0x1c0);
   }
-  if ((obj->flags130c & 0x80000) != 0 && obj->weapon_scale_state == 0 && obj->b9db != 6 &&
-      obj->b9db != 7) {
+  if ((obj->flags130c & 0x80000) != 0 && obj->weapon_scale_state == 0 &&
+      obj->b9db != 6 && obj->b9db != 7) {
     if (obj->ground_flags != 0 && obj->aux->input_magnitude == 0.0f &&
         obj->model->model_data_b[obj->weapon_anim] != 0) {
       if (obj->b9db == -1 ||

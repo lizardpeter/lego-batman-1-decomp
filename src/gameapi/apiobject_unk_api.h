@@ -30,19 +30,17 @@ extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
 extern "C" void StoreLocatorCoordinates(PoiLayersAt59a2c0 *layers,
                                         numtx_s *world, numtx_s *joints,
                                         nuvec_s *vecs, numtx_s *mtxs);
-extern "C" void EvalModelAnim(PoiLayersAt59a2c0 *model,
-                              ANIMPACKET_s *packet, numtx_s *world_matrix,
-                              numtx_s *joint_matrices, void ***dwa_output,
-                              nuvec_s *locator_positions,
+extern "C" void EvalModelAnim(PoiLayersAt59a2c0 *model, ANIMPACKET_s *packet,
+                              numtx_s *world_matrix, numtx_s *joint_matrices,
+                              void ***dwa_output, nuvec_s *locator_positions,
                               numtx_s *locator_matrices, u32 layer_mask);
 extern "C" void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
 extern "C" void ResetMiniAnimPacket(MINIANIMPACKET_s *packet, i32 animation);
 extern "C" void SetAnimTimeRandom(CHARACTERMODEL_s *model,
                                   ANIMPACKET_s *packet);
-extern "C" void UpdateAnimPacket(PoiLayersAt59a2c0 *model,
-                                 ANIMPACKET_s *packet, f32 frame_step,
-                                 f32 movement_speed, f32 blend_step,
-                                 f32 backwards_multiplier);
+extern "C" void UpdateAnimPacket(PoiLayersAt59a2c0 *model, ANIMPACKET_s *packet,
+                                 f32 frame_step, f32 movement_speed,
+                                 f32 blend_step, f32 backwards_multiplier);
 extern "C" void AnimPacket_MiniToFull(MINIANIMPACKET_s *mini_packet,
                                       ANIMPACKET_s *packet);
 extern "C" void UpdateMiniAnimPacket(PoiLayersAt59a2c0 *model,

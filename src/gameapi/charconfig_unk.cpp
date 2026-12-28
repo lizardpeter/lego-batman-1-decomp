@@ -21,9 +21,6 @@
 #include "apiobject_unk_types.h"
 #include "charconfig_runtime_s.h"
 
-
-
-
 // GLOBAL: LEGOBATMAN 0x00acb860
 CHARCONFIG_s charconfig;
 
@@ -32,25 +29,25 @@ iptr NuAToI(const char *s);
 struct CCEntry00621e10 {
   char *name; // 0x0
   union {
-    i32 f4; // 0x4
+    i32 f4;    // 0x4
     u32 flags; // 0x4
   };
-  i16 f8; // 0x8
-  u8 fa; // 0xa
-  u8 fb; // 0xb
-  u8 fc; // 0xc
-  u8 fd; // 0xd
-  u8 fe; // 0xe
-  u8 ff; // 0xf
+  i16 f8;  // 0x8
+  u8 fa;   // 0xa
+  u8 fb;   // 0xb
+  u8 fc;   // 0xc
+  u8 fd;   // 0xd
+  u8 fe;   // 0xe
+  u8 ff;   // 0xf
   f32 f10; // 0x10
   f32 f14; // 0x14
   f32 f18; // 0x18
   f32 f1c; // 0x1c
   f32 f20; // 0x20
-  u8 f24; // 0x24
-  u8 f25; // 0x25
-  u8 f26; // 0x26
-  u8 f27; // 0x27
+  u8 f24;  // 0x24
+  u8 f25;  // 0x25
+  u8 f26;  // 0x26
+  u8 f27;  // 0x27
 };
 
 // FUNCTION: LEGOBATMAN 0x00621380
@@ -301,26 +298,26 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
 }
 
 struct CCCharacter_s {
-  iptr name_id; // 0x0
+  iptr name_id;    // 0x0
   u32 model_flags; // 0x4
   union {
     struct {
       u8 pad8[0x16 - 8]; // 0x8
-      i16 icon; // 0x16
+      i16 icon;          // 0x16
     };
     struct {
       u8 pad_8[0xc - 0x8];
-      char *f_c; // 0xc
+      char *f_c;                // 0xc
       CCEntry00621e10 *entries; // 0x10
-      u16 count; // 0x14
+      u16 count;                // 0x14
     };
   };
   u8 pad18[0x2c - 0x18]; // 0x18
-  f32 mass; // 0x2c
-  f32 radius; // 0x30
-  f32 miny; // 0x34
-  f32 maxy; // 0x38
-  f32 scale; // 0x3c
+  f32 mass;              // 0x2c
+  f32 radius;            // 0x30
+  f32 miny;              // 0x34
+  f32 maxy;              // 0x38
+  f32 scale;             // 0x3c
 };
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
@@ -1602,7 +1599,6 @@ void CC_hit_points(NUFPAR *parser) {
   charconfig.runtime->hit_points = NuFParGetInt(parser);
 }
 
-
 // saga's charconfig.character; charconfig.runtime follows it.
 
 // GLOBAL: LEGOBATMAN 0x00acb85c
@@ -2102,7 +2098,6 @@ void CC_high_jump(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x400000); }
 // FUNCTION: LEGOBATMAN 0x006271f0
 void CC_super_strength(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x800000); }
 
-
 struct TRANSFORM_TYPE_s;
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 extern TRANSFORM_TYPE_s *TransformTypes;
@@ -2115,8 +2110,7 @@ void CC_transformatron(NUFPAR *parser) {
   charconfig.runtime->transformatron_type = 0;
   if (((TRANSFORM_TYPE_s *)TransformTypes) != 0 &&
       parser->word_buf[0] != '\0') {
-    for (i32 i = 0; ((TRANSFORM_TYPE_s *)TransformTypes)[i].name != 0;
-         i++) {
+    for (i32 i = 0; ((TRANSFORM_TYPE_s *)TransformTypes)[i].name != 0; i++) {
       if (NuStrICmp(parser->word_buf,
                     ((TRANSFORM_TYPE_s *)TransformTypes)[i].name) == 0) {
         charconfig.runtime->transformatron_type = i + 1;
@@ -2599,7 +2593,6 @@ void CharConfig_ClearGCDataFlagsOnAll(u32 flags) {
     ((CHARCONFIG_RUNTIME_s *)GCDataList)[i].gcdata_flags &= ~flags;
 }
 
-
 // No byte arrays here: /GS would move the array of these up beside the cookie.
 struct CCEffect00628a70 {
   i16 character_id; // 0x00
@@ -2607,11 +2600,9 @@ struct CCEffect00628a70 {
   i32 f4[10];
 };
 
-
-
 // The parser state at 0x00acb860.
 struct CCState00628a70 {
-  CHARACTERDATA_s *character;     // 0x00
+  CHARACTERDATA_s *character;    // 0x00
   CHARCONFIG_RUNTIME_s *runtime; // 0x04
   CCLAYER *layer_scratch;        // 0x08
   u8 named_layers;               // 0x0c
@@ -3169,12 +3160,10 @@ static i32 FUN_00628a70(i32 character_id, iptr source_id, char *directory,
     }
   }
   CharConfig_CalculateJumpStats(CCS.runtime->jump_speed,
-                                CCS.runtime->air_gravity,
-                                &CCS.runtime->f_c4,
+                                CCS.runtime->air_gravity, &CCS.runtime->f_c4,
                                 &CCS.runtime->f_c8);
   CharConfig_CalculateJumpStats(CCS.runtime->jump_2_speed,
-                                CCS.runtime->air_gravity,
-                                &CCS.runtime->f_d0,
+                                CCS.runtime->air_gravity, &CCS.runtime->f_d0,
                                 &CCS.runtime->f_d4);
   if ((CCS.flags & 0x40) != 0) {
     CCS.character->animation_count_14 = CCS.animation_count;
@@ -3217,12 +3206,14 @@ static i32 FUN_00628a70(i32 character_id, iptr source_id, char *directory,
       CCS.arena->addr += CCS.runtime->layer_count * sizeof(CCLAYER);
       NuMemCpy(CCS.runtime->layers, CCS.layer_scratch,
                CCS.runtime->layer_count * sizeof(CCLAYER));
-      ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup = (i8 *)CCS.arena->addr;
+      ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup =
+          (i8 *)CCS.arena->addr;
       CCS.arena->addr += 32;
       for (bit = 0; bit < 32; ++bit) {
         for (layer = 0; layer < CCS.runtime->layer_count; ++layer) {
           if (CCS.runtime->layers[layer].mask_bit == bit) {
-            ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup[bit] = (i8)layer;
+            ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup[bit] =
+                (i8)layer;
           }
         }
       }

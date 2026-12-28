@@ -15,11 +15,11 @@ struct Unk62adf0Anim {
 struct nuvec_s;
 typedef struct SECURITYDOORTYPE_s {
   char *name; // 0x0
-  u8 f_4; // 0x4
-  u8 f_5; // 0x5
+  u8 f_4;     // 0x4
+  u8 f_5;     // 0x5
   union {
     i16 ids[11]; // 0x6
-    i16 anim0; // 0x6
+    i16 anim0;   // 0x6
     struct {
       u8 pad_6[0xa - 0x6];
       i16 anim1; // 0xa
@@ -44,7 +44,7 @@ typedef struct SECURITYDOORTYPE_s {
     struct {
       union {
         f32 f_28[4]; // 0x28
-        f32 b[3]; // 0x28
+        f32 b[3];    // 0x28
       };
       f32 f_38; // 0x38
       f32 f_3c; // 0x3c
@@ -54,11 +54,11 @@ typedef struct SECURITYDOORTYPE_s {
       nuvec_s hold; // 0x34
     };
   };
-  i32 f_40; // 0x40
+  i32 f_40;  // 0x40
   u32 flags; // 0x44
   union {
     struct {
-      char *open_sfx; // 0x48
+      char *open_sfx;  // 0x48
       char *close_sfx; // 0x4c
     };
     char *sfx_name[2]; // 0x48
@@ -75,33 +75,33 @@ typedef struct SECURITYDOORTYPE_s {
     };
   };
   union {
-    i32 f_54[3]; // 0x54
+    i32 f_54[3];    // 0x54
     nuvec_s offset; // 0x54
   };
   i32 f_60; // 0x60
   union {
     u32 (*f_64)(void *door, struct Unk433910Obj *object, u32 flags); // 0x64
-    u32 (*callback)(void *door, void *character_data, u32 flags); // 0x64
+    u32 (*callback)(void *door, void *character_data, u32 flags);    // 0x64
   };
   union {
     void (*f_68)(struct Unk433b50Obj *door, NUVEC *position); // 0x68
-    void (*callback_68)(void *door, nuvec_s *pos, i32 arg); // 0x68
+    void (*callback_68)(void *door, nuvec_s *pos, i32 arg);   // 0x68
   };
   union {
     i32 f_6c[8]; // 0x6c
     struct {
       u8 pad_6c[0x70 - 0x6c];
-      f32 f70; // 0x70
-      f32 f74; // 0x74
-      f32 f78; // 0x78
-      f32 f7c; // 0x7c
+      f32 f70;    // 0x70
+      f32 f74;    // 0x74
+      f32 f78;    // 0x78
+      f32 f7c;    // 0x7c
       i16 sfx[2]; // 0x80
-      f32 f84; // 0x84
-      f32 f88; // 0x88
+      f32 f84;    // 0x84
+      f32 f88;    // 0x88
     };
     struct {
       u8 pad_6c_[0x80 - 0x6c];
-      u16 sfx_open; // 0x80
+      u16 sfx_open;  // 0x80
       u16 sfx_close; // 0x82
     };
   };

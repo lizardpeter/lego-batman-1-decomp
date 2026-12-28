@@ -149,9 +149,6 @@ void CNuConsole::SendWarning(char *fmt, ...) {
     NuFileWriteString((iptr)output, g_error_msg);
 }
 
-
-
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nudebug_pc.cpp
 // FUNCTION: LEGOBATMAN 0x0052e820
@@ -168,8 +165,8 @@ extern "C" void PCNativeDebugPrintAt(CNuConsole *state, i32 x, i32 y,
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nudebug_pc.cpp
 // FUNCTION: LEGOBATMAN 0x0052e840
-extern "C" void PCNativeDebugFormat(CNuConsole *state,
-                                    const char *format, ...) {
+extern "C" void PCNativeDebugFormat(CNuConsole *state, const char *format,
+                                    ...) {
   va_list arguments;
   if (format != NULL) {
     va_start(arguments, format);
@@ -236,10 +233,8 @@ static void DebugPoint(PC_NATIVE_DEBUG_VERTEX *vertex, f32 x, f32 y) {
 void CNuConsole::FUN_0052e8e0() {
   CNuConsole *self = (CNuConsole *)this;
   PC_NATIVE_DEBUG_VERTEX *vertex = self->vertices;
-  DEBUG_RECT(&vertex[0], self->fbc + 1, self->fb8 + 1, self->fc0,
-             self->fc4);
-  DEBUG_RECT(&vertex[6], self->fbc, self->fb8, self->fc0 - 1,
-             self->fc4 - 1);
+  DEBUG_RECT(&vertex[0], self->fbc + 1, self->fb8 + 1, self->fc0, self->fc4);
+  DEBUG_RECT(&vertex[6], self->fbc, self->fb8, self->fc0 - 1, self->fc4 - 1);
   DEBUG_RECT(&vertex[12], self->fbc + 1, self->fb8 + 1, self->fc0 - 1,
              self->fc4 - 1);
   for (i32 i = 0; i < 6; i++) {
@@ -268,8 +263,8 @@ void CNuConsole::FUN_0052e8e0() {
   }
   DEBUG_RECT(&vertex[36], (self->fbc + 5) + 1, (self->fc4 - 35) + 1,
              self->fc0 - 5, self->fc4 - 5);
-  DEBUG_RECT(&vertex[42], self->fbc + 5, self->fc4 - 35,
-             (self->fc0 - 5) - 1, (self->fc4 - 5) - 1);
+  DEBUG_RECT(&vertex[42], self->fbc + 5, self->fc4 - 35, (self->fc0 - 5) - 1,
+             (self->fc4 - 5) - 1);
   DEBUG_RECT(&vertex[48], (self->fbc + 5) + 1, (self->fc4 - 35) + 1,
              (self->fc0 - 5) - 1, (self->fc4 - 5) - 1);
   for (i32 i = 36; i < 42; i++) {

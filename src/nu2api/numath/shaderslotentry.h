@@ -4,9 +4,9 @@
 
 struct ComLike;
 struct ShaderSlotEntry {
-  i32 unk0; // 0x0
+  i32 unk0;     // 0x0
   i32 refcount; // 0x4
-  u32 key; // 0x8
+  u32 key;      // 0x8
   union {
     char pad[0x5b0 - 12]; // 0xc
     struct {
@@ -17,7 +17,7 @@ struct ShaderSlotEntry {
     struct {
       u8 pad_c_[0x5a4 - 0xc];
       void *vertex_shader; // 0x5a4
-      void *pixel_shader; // 0x5a8
+      void *pixel_shader;  // 0x5a8
     };
   };
 };

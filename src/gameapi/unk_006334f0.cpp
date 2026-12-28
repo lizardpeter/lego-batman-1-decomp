@@ -262,9 +262,8 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     g_unk00acd9b4(counts, direction, position, speed, lifetime, scale);
   }
   i32 both_players;
-  if (hearts > 0 && VehicleArea && Player[0] &&
-      (Player[0]->flags1fc & 0x80) && Player[1] &&
-      (Player[1]->flags1fc & 0x80)) {
+  if (hearts > 0 && VehicleArea && Player[0] && (Player[0]->flags1fc & 0x80) &&
+      Player[1] && (Player[1]->flags1fc & 0x80)) {
     hearts = 2;
     both_players = 1;
   } else {
@@ -478,7 +477,8 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
       factor = 1.0f - distance_squared / shadow_distance_squared;
       FUN_007328a0(
           (nuvec_s *)&shadow_position, type->f14,
-          (i32)(factor * ((LEVELDATA_s *)world->current_level)->blobshadow_alpha),
+          (i32)(factor *
+                ((LEVELDATA_s *)world->current_level)->blobshadow_alpha),
           pickup->rot_x, 0, pickup->rot_z);
     }
   }
@@ -488,12 +488,14 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
 void GizmoPickups_Draw(char *obj, void *, f32) {
   if (obj != 0) {
     if (CUTSTOPGAME == 0 ||
-        (*(unsigned char *)&((WORLDINFO_s *)obj)->current_level->flags & 0xe0) == 0) {
+        (*(unsigned char *)&((WORLDINFO_s *)obj)->current_level->flags &
+         0xe0) == 0) {
       EnableShadowMapRendering(0);
       iptr *p = *(int **)&((WORLDINFO_s *)obj)->p5220;
       FUN_00633ef0((Unk_WorldInfo5220Entry *)p[0], (WORLDINFO_s *)obj, p[2]);
-      FUN_00633ef0((Unk_WorldInfo5220Entry *)(*(int **)&((WORLDINFO_s *)obj)->p5220)[1],
-                   (WORLDINFO_s *)obj, 0x40);
+      FUN_00633ef0(
+          (Unk_WorldInfo5220Entry *)(*(int **)&((WORLDINFO_s *)obj)->p5220)[1],
+          (WORLDINFO_s *)obj, 0x40);
       ResetShadowMapRendering();
     }
   }
@@ -756,7 +758,6 @@ void GizmoPickup_SetVisibility(GIZMO *gizmo, i32 visible) {
   if (gizmo != NULL)
     ((Unk_WorldInfo5220Entry *)gizmo->object)->visible = visible != 0;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;

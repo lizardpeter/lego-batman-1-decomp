@@ -119,12 +119,9 @@ i32 FUN_00415c60(char *object, i32 kind) {
 
 // FUNCTION: LEGOBATMAN 0x00415d00
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
-  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x26,
-                position);
-  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x27,
-                position);
-  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x28,
-                position);
+  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x26, position);
+  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x27, position);
+  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x28, position);
   AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, 0,
                 position);
   NewRumbleAllPlayers(0.5f, 0.0f, 2, 0);

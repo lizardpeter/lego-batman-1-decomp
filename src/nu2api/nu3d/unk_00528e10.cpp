@@ -303,7 +303,6 @@ void PCDebugPrintAligned(u32 colour, f32 x, f32 y, i32 align,
 
 extern "C" void PcFrameStatsReset(void);
 
-
 // name from the Mac build
 // FUNCTION: LEGOBATMAN 0x00529440
 extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {

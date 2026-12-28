@@ -11,7 +11,7 @@ struct Unk5d87d0Vec {
 struct Unk5f4e00Seek {
   union {
     char pad0[0x1c]; // 0x0
-    i16 id; // 0x0
+    i16 id;          // 0x0
   };
   f32 f1c; // 0x1c
 };
@@ -23,34 +23,34 @@ struct PLAYERITEMTYPE_s {
       u32 f4; // 0x4
       u8 pad_8[0x30 - 0x8];
       u64 flags; // 0x30
-      f32 f38; // 0x38
+      f32 f38;   // 0x38
       u8 pad_3c[0x40 - 0x3c];
       f32 f40; // 0x40
       u8 pad_44[0x5e - 0x44];
       u16 mask; // 0x5e
       u8 pad_60[0x9c - 0x60];
-      f32 holstered_scale; // 0x9c
+      f32 holstered_scale;    // 0x9c
       u8 pad_a0[0xc8 - 0xa0]; // 0xa0
-      i16 fc8; // 0xc8
-      u16 throw_anim; // 0xca
-      u16 swing_anim; // 0xcc
+      i16 fc8;                // 0xc8
+      u16 throw_anim;         // 0xca
+      u16 swing_anim;         // 0xcc
       u8 pad_ce[0xd0 - 0xce];
-      u16 fd0; // 0xd0
+      u16 fd0;  // 0xd0
       i16 f_d2; // 0xd2
       u8 pad_d4[0xe6 - 0xd4];
       i16 sfx; // 0xe6
       u8 pad_e8[0xea - 0xe8];
-      i16 sfx_shoot; // 0xea
+      i16 sfx_shoot;  // 0xea
       i16 blowup_sfx; // 0xec
       u8 pad_ee[0xf0 - 0xee];
-      i16 f_f0; // 0xf0
-      i16 f_f2; // 0xf2
+      i16 f_f0;    // 0xf0
+      i16 f_f2;    // 0xf2
       u16 hit_sfx; // 0xf4
-      u16 f6; // 0xf6
-      i16 wf8; // 0xf8
-      u8 ffa; // 0xfa
+      u16 f6;      // 0xf6
+      i16 wf8;     // 0xf8
+      u8 ffa;      // 0xfa
       u8 pad_fb[0xfd - 0xfb];
-      u8 bfd; // 0xfd
+      u8 bfd;   // 0xfd
       u8 index; // 0xfe
     };
     struct {

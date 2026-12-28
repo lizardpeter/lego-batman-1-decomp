@@ -17,13 +17,13 @@ typedef struct SUPERCOUNTER_PICKUP {
 
 typedef struct SUPERCOUNTER {
   SUPERCOUNTER_PICKUP pickups[25]; // 0x0
-  u16 count; // 0x514
-  u16 collected; // 0x516
-  u8 field_518; // 0x518
-  u8 field_519; // 0x519
-  u8 field_51a; // 0x51a
+  u16 count;                       // 0x514
+  u16 collected;                   // 0x516
+  u8 field_518;                    // 0x518
+  u8 field_519;                    // 0x519
+  u8 field_51a;                    // 0x51a
   union {
-    u8 pad51b; // 0x51b
+    u8 pad51b;          // 0x51b
     u8 processed_flags; // 0x51b
   };
 } SUPERCOUNTER;

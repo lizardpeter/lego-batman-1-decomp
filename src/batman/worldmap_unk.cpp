@@ -62,9 +62,6 @@ struct WMBEACON_s {
   i32 cycles;                 // 0x10
 };
 
-
-
-
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
 struct GameObject_s;
@@ -559,9 +556,11 @@ void WorldMap::UpdateOverallMode() {
 // FUNCTION: LEGOBATMAN 0x00518aa0
 void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
-    if (((GameObject_s *)Player[i]) && ((GameObject_s *)Player[i])->character_data &&
-        PlayerID[i] >= 0 && ((CHARACTERDATA_s *)CDataList) &&
-        NuStrIStr(((GameObject_s *)Player[i])->character_data->name, "dummychar"))
+    if (((GameObject_s *)Player[i]) &&
+        ((GameObject_s *)Player[i])->character_data && PlayerID[i] >= 0 &&
+        ((CHARACTERDATA_s *)CDataList) &&
+        NuStrIStr(((GameObject_s *)Player[i])->character_data->name,
+                  "dummychar"))
       ((GameObject_s *)Player[i])->character_data->icon_model =
           ((CHARACTERDATA_s *)CDataList)[PlayerID[i]].icon_model;
   }
@@ -945,9 +944,8 @@ void WorldMap::Update(f32 dt) {
   if (((char *)WORLD) != 0) {
     char *obj = obj9bc;
     if (obj == 0) {
-      obj = (char *)GetNamedGameObject(
-          (AISYS_s *)WORLD->aiSys2bf8,
-          g_unk00945f64[episode_id]);
+      obj = (char *)GetNamedGameObject((AISYS_s *)WORLD->aiSys2bf8,
+                                       g_unk00945f64[episode_id]);
     }
     obj9bc = obj;
     if (obj != 0 && ((GameObject_s *)obj)->character_data_54_ != 0 &&

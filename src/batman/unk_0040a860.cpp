@@ -589,7 +589,6 @@ ADDGIZMOTYPE *Attractos_RegisterGizmo(i32 type_id) {
   return &addtype;
 }
 
-
 // GLOBAL: LEGOBATMAN 0x0009be5dc
 i32 g_unk009be5dc;
 u64 Cheats_CheckFlags(u64 flags);
@@ -620,9 +619,10 @@ static SHARD_s *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
       f32 dx;
       f32 dy;
       f32 distance;
-      if (all || ((dx = NuFabs(shard->screen_position.x -
-                               obj->rows[0].min[0])) < range &&
-                  (dy = NuFabs(shard->screen_position.y - obj->f950)) < range)) {
+      if (all ||
+          ((dx = NuFabs(shard->screen_position.x - obj->rows[0].min[0])) <
+               range &&
+           (dy = NuFabs(shard->screen_position.y - obj->f950)) < range)) {
         distance = NuVecDistSqr(&shard->position, &obj->v80, &delta);
         if (distance < best) {
           best = distance;
@@ -694,12 +694,12 @@ struct Unk0040c390Obj {
   Unk0040c390Inner *inner; // 0x54
   u8 pad_58[0x80 - 0x58];
   union {
-    u32 pos[3]; // 0x80
+    u32 pos[3];     // 0x80
     nuvec_s pos_80; // 0x80
   };
   u8 pad_8c[0x94c - 0x8c];
   f32 screen[3]; // 0x94c
-  u32 v[3]; // 0x958
+  u32 v[3];      // 0x958
   u8 pad_964[0x988 - 0x964];
   f32 f988; // 0x988
   f32 f98c; // 0x98c
@@ -742,7 +742,6 @@ i32 Unk_0040c410(Unk0040c410Obj *obj) {
   return 0;
 }
 
-
 struct WORLDINFO_s;
 struct Unk40c450Obj {
   u16 id;
@@ -769,8 +768,8 @@ i32 FUN_0040c450(Unk40c450Obj *o) {
       if (e->b0 && e->b1 && !e->b2) {
         for (i = 0; i < 8; i++) {
           GameObject_s *p = (GameObject_s *)Player[i];
-          if (p != 0 && (p->b1fc & 0x80) && p->f15ac != 0 && p->icon_name != 0 &&
-              (p->icon_name->f14 & 0x80)) {
+          if (p != 0 && (p->b1fc & 0x80) && p->f15ac != 0 &&
+              p->icon_name != 0 && (p->icon_name->f14 & 0x80)) {
             if (NuVecDistSqr(&p->v80, &e->pos, 0) < 0.4f * 0.4f) {
               return 1;
             }
@@ -887,7 +886,6 @@ static void FUN_0040c920(Unk0040c390Obj *obj) {
   obj->v[2] = g_unk00ab056c.v000[2];
 }
 
-
 // FUNCTION: LEGOBATMAN 0x0040c990
 static void FUN_0040c990(Unk0040c390Obj *obj) {
   f32 z = 0.0f;
@@ -995,7 +993,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
     GameAudio_PlaySfx(0xb1, &obj->pos, 0, 0);
     if (obj->model->animations[obj->animation] == NULL ||
         ((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
-                          0))) {
+                           0))) {
       if (obj->pad->held & ((u32)GAMEPAD_SPECIAL)) {
         obj->f98c += FRAMETIME;
         obj->f998 -= FRAMETIME;
@@ -1042,8 +1040,8 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       obj->b9d9 = 1;
     } else {
       if (obj->model->animations[obj->animation] == NULL ||
-          ((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
-                            0))) {
+          ((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation,
+                             1, 0))) {
         obj->f98c += FRAMETIME;
         x = obj->pad->stick_x * 1.25;
         y = obj->pad->stick_y * 1.25;

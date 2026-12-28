@@ -5,7 +5,7 @@
 #include "batman_types.h"
 
 struct TORPEDOPACKET_s {
-  u8 count; // 0x0
+  u8 count;  // 0x0
   u8 flags1; // 0x1
   u8 pad_2[0x3 - 0x2];
   u8 field_03; // 0x3
@@ -18,13 +18,13 @@ struct TORPEDOPACKET_s {
         u8 padc[0x3c - 0xc]; // 0xc
         struct {
           u8 pad_c[0x14 - 0xc];
-          i32 data[5]; // 0x14
+          i32 data[5];  // 0x14
           i32 flags[5]; // 0x28
         };
       };
       union {
         nuvec_s pickup_positions[6]; // 0x3c
-        nuvec_s positions[5]; // 0x3c
+        nuvec_s positions[5];        // 0x3c
       };
     };
     struct {
@@ -34,6 +34,6 @@ struct TORPEDOPACKET_s {
   };
   union {
     i32 field_84; // 0x84
-    char *p84; // 0x84
+    char *p84;    // 0x84
   };
 };

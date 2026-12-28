@@ -14,8 +14,8 @@ void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0,
                            i32 back1, i32 alternate1, i32 selecting1);
 void FUN_004dda50(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y,
                   f32 alpha, u16 angle);
-i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale,
-                  f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
+i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale, f32 scale_factor,
+                  i32 alignment, f32 alpha, i32 pulse_enabled,
                   HEARTPOS_s *slot_pointer);
 void DrawBossHitPoints(iptr a, iptr b);
 void FUN_004e07b0(i16 *ids, nuvec_s *flags, f32 *alphas, i32 count,

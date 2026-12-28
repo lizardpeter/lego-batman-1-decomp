@@ -16,14 +16,14 @@ struct numtl_s;
 typedef i32 NUANG;
 
 typedef struct ANI3_BUFFER { // size 0x10
-  i32 joint_count; // 0x0
-  i16 max_joints; // 0x4
-  u8 use_quaternions; // 0x6
+  i32 joint_count;           // 0x0
+  i16 max_joints;            // 0x4
+  u8 use_quaternions;        // 0x6
   u8 pad_7[0x8 - 0x7];
   union {
-    ANI3_JOINT *joints; // 0x8
+    ANI3_JOINT *joints;    // 0x8
     f32 *animation_values; // 0x8
-    void *joints_8; // 0x8
+    void *joints_8;        // 0x8
   };
   u8 *joint_flags; // 0xc
 } ANI3_BUFFER;
@@ -34,77 +34,77 @@ typedef struct ANI3_SCALEMIN { // size 0x8
 } ANI3_SCALEMIN;
 
 typedef struct BURN_PARAMETERS { // size 0x54
-  i32 enabled; // 0x0
+  i32 enabled;                   // 0x0
   union {
     f32 start_angle; // 0x4
-    i32 w1; // 0x4
+    i32 w1;          // 0x4
   };
   union {
     f32 min_intensity; // 0x8
-    i32 w2; // 0x8
+    i32 w2;            // 0x8
   };
   union {
     f32 end_angle; // 0xc
-    i32 w3; // 0xc
+    i32 w3;        // 0xc
   };
   union {
     f32 max_intensity; // 0x10
-    i32 w4; // 0x10
+    i32 w4;            // 0x10
   };
-  f32 intensity; // 0x14
+  f32 intensity;      // 0x14
   i32 intensity_mode; // 0x18
   union {
     f32 dispersion; // 0x1c
-    i32 w7; // 0x1c
+    i32 w7;         // 0x1c
   };
   union {
     f32 fragment_glow; // 0x20
-    i32 w8; // 0x20
+    i32 w8;            // 0x20
   };
   union {
     f32 threshold; // 0x24
-    i32 w9; // 0x24
+    i32 w9;        // 0x24
   };
   i32 source_available; // 0x28
   union {
     f32 source_direction_x; // 0x2c
-    i32 w11; // 0x2c
+    i32 w11;                // 0x2c
   };
   union {
     f32 source_direction_y; // 0x30
-    i32 w12; // 0x30
+    i32 w12;                // 0x30
   };
   union {
     f32 source_direction_z; // 0x34
-    i32 w13; // 0x34
+    i32 w13;                // 0x34
   };
   union {
     f32 source_inner_radius; // 0x38
-    i32 w14; // 0x38
+    i32 w14;                 // 0x38
   };
   union {
     f32 source_inner_intensity; // 0x3c
-    i32 w15; // 0x3c
+    i32 w15;                    // 0x3c
   };
   union {
     f32 source_outer_radius; // 0x40
-    i32 w16; // 0x40
+    i32 w16;                 // 0x40
   };
   union {
     f32 source_outer_intensity; // 0x44
-    i32 w17; // 0x44
+    i32 w17;                    // 0x44
   };
   union {
     f32 source_falloff_power; // 0x48
-    i32 w18; // 0x48
+    i32 w18;                  // 0x48
   };
   union {
     f32 source_fade_start; // 0x4c
-    i32 w19; // 0x4c
+    i32 w19;               // 0x4c
   };
   union {
     f32 source_fade_end; // 0x50
-    i32 w20; // 0x50
+    i32 w20;             // 0x50
   };
 } BURN_PARAMETERS;
 
@@ -147,20 +147,20 @@ typedef struct NUANIM_LEGACY_SET { // size 0x10
 typedef struct NUANIM_TIME2 { // size 0x18
   union {
     f32 time; // 0x0
-    i32 a; // 0x0
+    i32 a;    // 0x0
   };
   union {
     f32 time_offset; // 0x4
-    i32 b; // 0x4
+    i32 b;           // 0x4
   };
   i32 chunk; // 0x8
   union {
     u32 time_mask; // 0xc
-    i32 d; // 0xc
+    i32 d;         // 0xc
   };
   union {
     u32 time_byte; // 0x10
-    i32 e; // 0x10
+    i32 e;         // 0x10
   };
   i32 chunk_frame; // 0x14
 } NUANIM_TIME2;
@@ -221,7 +221,7 @@ struct NuDataPortManager {
 struct NuDynamicLight {
   union {
     unsigned int data[0x12f0 / 4]; // 0x0
-    i32 i0; // 0x0
+    i32 i0;                        // 0x0
     struct {
       u8 pad_0[0x4 - 0x0];
       u8 f4; // 0x4
@@ -230,9 +230,9 @@ struct NuDynamicLight {
       u8 pad_7[0x10 - 0x7];
       f32 a[4]; // 0x10
       f32 b[4]; // 0x20
-      f32 f30; // 0x30
-      f32 f34; // 0x34
-      f32 f38; // 0x38
+      f32 f30;  // 0x30
+      f32 f34;  // 0x34
+      f32 f38;  // 0x38
       u8 pad_3c[0x40 - 0x3c];
       f32 f40; // 0x40
       u8 pad_44[0x48 - 0x44];
@@ -263,12 +263,12 @@ struct NuInstSurfGeom {
 };
 
 struct TexAnmNode712620;
-typedef struct PC_TEXTURE_ANIM_LIST {    // size 0xc
+typedef struct PC_TEXTURE_ANIM_LIST { // size 0xc
   union {
-    void *first; // 0x0
+    void *first;            // 0x0
     TexAnmNode712620 *head; // 0x0
   };
-  struct PC_TEXTURE_ANIM_LIST *next; // 0x4
+  struct PC_TEXTURE_ANIM_LIST *next;     // 0x4
   struct PC_TEXTURE_ANIM_LIST *previous; // 0x8
 } PC_TEXTURE_ANIM_LIST;
 
@@ -291,7 +291,7 @@ struct ShaderLexicalSlice { // size 0x8
 struct StringBuffer {
   char *data;     // 0x0
   i32 len;        // 0x4
-  iptr cap;        // 0x8
+  iptr cap;       // 0x8
   u8 owns_memory; // 0xc
   void append(const char *s);
   void append(const char *, i32);

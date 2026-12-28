@@ -28,11 +28,11 @@ void Unk_InlineUser_0066fa90(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stddef.h>
 
 typedef struct GIZRANDOM_s {
-  char name[0x10];       // 0x00
+  char name[0x10];        // 0x00
   iptr output_count;      // 0x10
   iptr output_weights[8]; // 0x14
-  i32 selected_output;   // 0x34
-  u8 active : 1;         // 0x38
+  i32 selected_output;    // 0x34
+  u8 active : 1;          // 0x38
 } GIZRANDOM;
 
 typedef struct GIZRANDOMSYS_s {

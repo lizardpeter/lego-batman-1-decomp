@@ -11,8 +11,8 @@ struct nuspecial_s;
 struct NUDISPLAYSPECIAL;
 
 struct nuhspecial_s {
-  nugscn_s *scene; // 0x0
-  nuspecial_s *special; // 0x4
+  nugscn_s *scene;                   // 0x0
+  nuspecial_s *special;              // 0x4
   NUDISPLAYSPECIAL *display_special; // 0x8
 };
 typedef struct nuhspecial_s NUHSPECIAL;

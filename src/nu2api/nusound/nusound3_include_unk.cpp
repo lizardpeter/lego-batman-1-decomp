@@ -95,51 +95,51 @@ struct GAMECAMERA_s {
     u8 pad0[0x11c]; // 0x0
     struct {
       u8 pad_0[0x1 - 0x0];
-      i8 b1; // 0x1
+      i8 b1;  // 0x1
       i16 w2; // 0x2
     };
   };
-  NUVEC pos; // 0x11c
-  NUVEC desired_position; // 0x128
+  NUVEC pos;                // 0x11c
+  NUVEC desired_position;   // 0x128
   NUVEC blend_start_target; // 0x134
-  NUVEC target; // 0x140
-  NUVEC blend_end_target; // 0x14c
+  NUVEC target;             // 0x140
+  NUVEC blend_end_target;   // 0x14c
   u8 pad_158[0x164 - 0x158];
   NUVEC blend_start_position; // 0x164
   u8 pad_170[0x17c - 0x170];
   NUVEC blend_end_position; // 0x17c
   u8 pad_188[0x1b8 - 0x188];
-  i32 f1b8; // 0x1b8
-  f32 blend_time; // 0x1bc
-  f32 blend_duration; // 0x1c0
-  f32 blend_curve; // 0x1c4
-  f32 judder_time; // 0x1c8
+  i32 f1b8;            // 0x1b8
+  f32 blend_time;      // 0x1bc
+  f32 blend_duration;  // 0x1c0
+  f32 blend_curve;     // 0x1c4
+  f32 judder_time;     // 0x1c8
   f32 judder_duration; // 0x1cc
-  f32 f1d0; // 0x1d0
-  f32 f1d4; // 0x1d4
-  f32 f1d8; // 0x1d8
-  f32 f1dc; // 0x1dc
-  f32 f1e0; // 0x1e0
-  f32 f1e4; // 0x1e4
-  f32 f1e8; // 0x1e8
-  f32 f1ec; // 0x1ec
-  f32 f1f0; // 0x1f0
-  f32 f1f4; // 0x1f4
+  f32 f1d0;            // 0x1d0
+  f32 f1d4;            // 0x1d4
+  f32 f1d8;            // 0x1d8
+  f32 f1dc;            // 0x1dc
+  f32 f1e0;            // 0x1e0
+  f32 f1e4;            // 0x1e4
+  f32 f1e8;            // 0x1e8
+  f32 f1ec;            // 0x1ec
+  f32 f1f0;            // 0x1f0
+  f32 f1f4;            // 0x1f4
   u8 pad_1f8[0x204 - 0x1f8];
   u16 blend_start_pitch; // 0x204
-  u16 desired_pitch; // 0x206
-  u16 blend_start_yaw; // 0x208
-  u16 desired_yaw; // 0x20a
-  u16 blend_start_roll; // 0x20c
-  u16 desired_roll; // 0x20e
-  u8 judder_reverse; // 0x210
-  u8 judder_axis; // 0x211
-  u8 reset_blend; // 0x212
-  u8 blend_mode; // 0x213
-  i8 mode; // 0x214
+  u16 desired_pitch;     // 0x206
+  u16 blend_start_yaw;   // 0x208
+  u16 desired_yaw;       // 0x20a
+  u16 blend_start_roll;  // 0x20c
+  u16 desired_roll;      // 0x20e
+  u8 judder_reverse;     // 0x210
+  u8 judder_axis;        // 0x211
+  u8 reset_blend;        // 0x212
+  u8 blend_mode;         // 0x213
+  i8 mode;               // 0x214
   union {
     u8 previous_mode; // 0x215
-    i8 b215; // 0x215
+    i8 b215;          // 0x215
   };
   u8 previous_camera_mode; // 0x216
   u8 pad_217[0x218 - 0x217];
@@ -354,18 +354,14 @@ void ProcessMusicChanges(LEVELDATA_s *level, MusicOptions005a0af0 *options) {
   } else if (((GameObject_s *)Player[0]) != 0 &&
              (((GameObject_s *)Player[0])->opponent_374 != 0 ||
               (((GameObject_s *)Player[0])->nearest_opponent != 0 &&
-               ((GameObject_s *)Player[0])->nearest_opponent->dead ==
-                   0 &&
-               ((GameObject_s *)Player[0])->nearest_opponent_metric <
-                   3.0f))) {
+               ((GameObject_s *)Player[0])->nearest_opponent->dead == 0 &&
+               ((GameObject_s *)Player[0])->nearest_opponent_metric < 3.0f))) {
     g_unk00a95ab4 = 1;
   } else if (((GameObject_s *)Player[1]) != 0 &&
              (((GameObject_s *)Player[1])->opponent_374 != 0 ||
               (((GameObject_s *)Player[1])->nearest_opponent != 0 &&
-               ((GameObject_s *)Player[1])->nearest_opponent->dead ==
-                   0 &&
-               ((GameObject_s *)Player[1])->nearest_opponent_metric <
-                   3.0f))) {
+               ((GameObject_s *)Player[1])->nearest_opponent->dead == 0 &&
+               ((GameObject_s *)Player[1])->nearest_opponent_metric < 3.0f))) {
     g_unk00a95ab4 = 1;
   } else {
     g_unk00a95ab4 = 0;
@@ -860,7 +856,6 @@ static i32 NarrowSockPositionAllowed(SndBank *system, SndInst *position,
 
 i32 g_unk00a9637c;
 struct GameObject_s;
-
 
 // FUNCTION: LEGOBATMAN 0x005a2640
 i32 FUN_005a2640(u8 *obj, SndBank *system, i32 level_index) {

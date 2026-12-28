@@ -33,7 +33,6 @@
 #include "tubecharmodel.h"
 #include "tube_s.h"
 
-
 typedef struct TUBEPROGRESS_s {
   u32 visible[1]; // 0x00
   u32 active[1];  // 0x04
@@ -269,7 +268,6 @@ nuvec_s *Tube_GetPos(GIZMO *gizmo) {
 i32 Tubes_Load(void *world, void *unused);
 void Tubes_Update(void *world, void *unused, f32 dt);
 
-
 struct Unk005e54c0A {
   char pad0[0x30];
   f32 f30;
@@ -343,14 +341,14 @@ struct Unk5e5850Obj {
   u8 b1fc; // 0x1fc
   u8 pad_1fd[0x9bc - 0x1fd];
   TUBE *link; // 0x9bc
-  i32 i9c0; // 0x9c0
-  i32 i9c4; // 0x9c4
+  i32 i9c0;   // 0x9c0
+  i32 i9c4;   // 0x9c4
   u8 pad_9c8[0x9db - 0x9c8];
   signed char slot; // 0x9db
   u8 pad_9dc[0x131c - 0x9dc];
-  u8 b131c; // 0x131c
+  u8 b131c;                      // 0x131c
   char pad131d[0x1418 - 0x131d]; // 0x131d
-  u32 flags1418; // 0x1418
+  u32 flags1418;                 // 0x1418
 };
 
 struct __declspec(align(16)) VUVEC4 {
@@ -455,7 +453,6 @@ i32 BitsObj005e57f0Test(TUBE_s *o, i32 idx) {
 }
 
 struct GameObject_s;
-
 
 // GLOBAL: LEGOBATMAN 0x0094176c
 struct CHARCONTEXTINFO_s;
@@ -605,8 +602,7 @@ void Tubes_Update(void *world_ptr, void *unused, f32 dt) {
         object->move_x = NuSinApprox(angle);
         object->move_z = NuSinApprox(angle + 0x4000);
         object->context_target = &tube->position;
-        if (BitsObj005e57f0Test((TUBE_s *)tube, object->object_id) !=
-                0 ||
+        if (BitsObj005e57f0Test((TUBE_s *)tube, object->object_id) != 0 ||
             object->contact_count == 0 || !(distance < 0.1224999949336052)) {
           continue;
         }
@@ -807,8 +803,6 @@ void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5,
     o->prio = 0;
   }
 }
-
-
 
 // FUNCTION: LEGOBATMAN 0x005e6220
 void SetObjAsHeadTarget(GameObject_s *object, GameObject_s *target,
@@ -1015,7 +1009,8 @@ static void HeadMovementAlternate(GameObject_s *object) {
     object->ovr[object->count].rot_max[1] =
         (i32)(object->character_data->cfg->head_pitch_limit * 10430.3779296875);
     object->ovr[object->count].rot_min[1] =
-        (i32)(object->character_data->cfg->head_pitch_limit * -10430.3779296875);
+        (i32)(object->character_data->cfg->head_pitch_limit *
+              -10430.3779296875);
     object->ovr[object->count].rz =
         second * blend + object->ovr[object->count].rz * (1.0f - blend);
     object->ovr[object->count].rot_max[2] =
@@ -1126,7 +1121,8 @@ static void HeadMovementOrdinary(GameObject_s *object) {
     object->ovr[object->count].rot_max[1] =
         (i32)(object->character_data->cfg->head_pitch_limit * 10430.3779296875);
     object->ovr[object->count].rot_min[1] =
-        (i32)(object->character_data->cfg->head_pitch_limit * -10430.3779296875);
+        (i32)(object->character_data->cfg->head_pitch_limit *
+              -10430.3779296875);
     object->ovr[object->count].rz =
         second * blend + object->ovr[object->count].rz * (1.0f - blend);
     object->ovr[object->count].rot_max[2] =
@@ -1162,7 +1158,8 @@ static void HeadMovementOrdinary(GameObject_s *object) {
 
 // FUNCTION: LEGOBATMAN 0x005e71b0
 void HeadMovement(GameObject_s *object) {
-  if ((((CHARCONTEXTINFO_s *)CInfo)[object->context_id].flags & 0x200000) != 0) {
+  if ((((CHARCONTEXTINFO_s *)CInfo)[object->context_id].flags & 0x200000) !=
+      0) {
     return;
   }
   if ((object->character_data->cfg->flags_148 & 0x400) != 0) {
@@ -1194,12 +1191,15 @@ void CloakMovement(GameObject_s *object) {
   if (object->count >= 3 || object->character_data->cfg->cloak_joint == -1) {
     return;
   }
-  phase =
-      NuFsqrt((object->ovr[object->count].rz - object->character_data->cfg->lean_min) /
-              (object->character_data->cfg->lean_max - object->character_data->cfg->lean_min));
+  phase = NuFsqrt(
+      (object->ovr[object->count].rz - object->character_data->cfg->lean_min) /
+      (object->character_data->cfg->lean_max -
+       object->character_data->cfg->lean_min));
   if (LEGOACT_FALL != -1 &&
-      ((object->blending && object->anim_packet.blend_animation_b == LEGOACT_FALL) ||
-       (!object->blending && object->anim_packet.animation_index == LEGOACT_FALL))) {
+      ((object->blending &&
+        object->anim_packet.blend_animation_b == LEGOACT_FALL) ||
+       (!object->blending &&
+        object->anim_packet.animation_index == LEGOACT_FALL))) {
     phase += FRAMETIME * CloakMovementFallRate;
     if (phase > 1.0f) {
       phase = 1.0f;
@@ -1217,7 +1217,8 @@ void CloakMovement(GameObject_s *object) {
   object->ovr[object->count].rz = phase;
   if (object->ovr[object->count].rz != 0.0f) {
     object->ovr[object->count].flags = 0x21;
-    if (object->character_data->cfg->lean_min > object->character_data->cfg->lean_max) {
+    if (object->character_data->cfg->lean_min >
+        object->character_data->cfg->lean_max) {
       object->ovr[object->count].rot_max[2] =
           (i32)((f64)object->character_data->cfg->lean_min * 10430.3779296875);
       object->ovr[object->count].rot_min[2] =
@@ -1244,8 +1245,10 @@ void HairMovement(GameObject_s *object) {
   phase = NuFsqrt((object->ovr[object->count].rz - HairMovementRestAngle) /
                   (HairMovementFallAngle - HairMovementRestAngle));
   if (LEGOACT_FALL != -1 &&
-      ((object->blending && object->anim_packet.blend_animation_b == LEGOACT_FALL) ||
-       (!object->blending && object->anim_packet.animation_index == LEGOACT_FALL))) {
+      ((object->blending &&
+        object->anim_packet.blend_animation_b == LEGOACT_FALL) ||
+       (!object->blending &&
+        object->anim_packet.animation_index == LEGOACT_FALL))) {
     phase += FRAMETIME * HairMovementFallRate;
     if (phase > 1.0f) {
       phase = 1.0f;
@@ -1314,7 +1317,6 @@ struct Unk005e7ab0Entry {
 };
 Unk005e7ab0Entry *g_unk00ac7580;
 int g_unk00ac7584;
-
 
 struct Unk5e76b0Ent {
   i16 f0;
@@ -1422,7 +1424,6 @@ i32 Unk_AnimState(GameObject_s *c, f32 *out) {
   }
   return 1;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x005e7980
 void Unk_LoadActionIndex(char *filename, char **arena) {

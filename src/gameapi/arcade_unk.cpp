@@ -312,7 +312,6 @@ void Unk_InlineUser_arcade_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-
 // GLOBAL: LEGOBATMAN 0x00aca448
 Unk_00aca448_s g_unk00aca448;
 void PlaySfx(char *name, nuvec_s *position);
@@ -324,7 +323,8 @@ void Arcade_AIKilled(i32 p) {
     if (Players_BothActive()) {
       g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
-      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->coin_packet) {
+      if (((GameObject_s *)Player[p]) &&
+          ((GameObject_s *)Player[p])->coin_packet) {
         ((GameObject_s *)Player[p])->coin_packet->scale = 1.5f;
       }
       if (g_unk00aca448.f_0_2[p] >=
@@ -339,7 +339,8 @@ void Arcade_AIKilled(i32 p) {
       }
     } else {
       GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->coin_packet) {
+      if (((GameObject_s *)Player[p]) &&
+          ((GameObject_s *)Player[p])->coin_packet) {
         ((GameObject_s *)Player[p])->coin_packet->scale = 1.5f;
       }
       // GLOBAL: LEGOBATMAN 0x00966914

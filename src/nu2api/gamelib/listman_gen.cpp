@@ -15,7 +15,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // List node header is 16 bytes; user data follows it.
 struct nulst_s;
 
-
 // GLOBAL: LEGOBATMAN 0x009d5824
 extern int nu_current_thread_id;
 

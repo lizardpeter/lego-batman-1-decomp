@@ -22,7 +22,7 @@ struct APICHARACTERMODELLIST_s {
       u8 load; // 0x2
       union {
         u8 pad03; // 0x3
-        u8 attr; // 0x3
+        u8 attr;  // 0x3
       };
     };
     i16 f_2; // 0x2
@@ -40,11 +40,11 @@ struct Unk4cd9a0Ent;
 struct APIDEBRISENTRY_s;
 struct APIDEBRISSYS_s {
   i32 named_count; // 0x0
-  i32 capacity; // 0x4
+  i32 capacity;    // 0x4
   union {
     APIDEBRISENTRY_s *entries; // 0x8
-    Unk43d9d0Fx *p8; // 0x8
-    Unk4cd9a0Ent *ent; // 0x8
+    Unk43d9d0Fx *p8;           // 0x8
+    Unk4cd9a0Ent *ent;         // 0x8
   };
 };
 
@@ -53,20 +53,20 @@ typedef struct AREASAVE_s {
     struct {
       u8 done[2]; // 0x0
       u8 pad_2[0x3 - 0x2];
-      u8 area_complete; // 0x3
-      u8 pad_0x4[0x2]; // 0x4
-      u8 minikit_complete; // 0x6
+      u8 area_complete;          // 0x3
+      u8 pad_0x4[0x2];           // 0x4
+      u8 minikit_complete;       // 0x6
       u8 red_brick_complete : 1; // 0x7:0
       u8 challenge_complete : 1; // 0x7:1
-      f32 time_trial_time; // 0x8
+      f32 time_trial_time;       // 0x8
     };
-    char b[12]; // 0x0
+    char b[12];        // 0x0
     u8 story_complete; // 0x0
     struct {
       u8 pad_0[0x1 - 0x0];
       u8 freeplay_complete; // 0x1
-      u8 complete; // 0x2
-      char done_3; // 0x3
+      u8 complete;          // 0x2
+      char done_3;          // 0x3
       u8 pad_4[0x5 - 0x4];
       u8 minikit_count; // 0x5
       u8 pad_6[0x7 - 0x6];
@@ -77,36 +77,36 @@ typedef struct AREASAVE_s {
 
 typedef struct COINPACKET_s {
   union {
-    u32 coins; // 0x0
+    u32 coins;   // 0x0
     i32 coins_0; // 0x0
   };
   f32 scale; // 0x4
   union {
-    u16 lastcoin; // 0x8
+    u16 lastcoin;  // 0x8
     i16 last_coin; // 0x8
   };
-  u8 active; // 0xa
-  u8 field_0xb; // 0xb
+  u8 active;              // 0xa
+  u8 field_0xb;           // 0xb
   f32 double_score_timer; // 0xc
 } COINPACKET;
 
-struct COLLECTID {              // size 0x1c
-  i16 id; // 0x0
-  u8 type; // 0x2
-  u8 area_index; // 0x3
+struct COLLECTID { // size 0x1c
+  i16 id;          // 0x0
+  u8 type;         // 0x2
+  u8 area_index;   // 0x3
   union {
-    u32 price; // 0x4
+    u32 price;    // 0x4
     iptr price_4; // 0x4
   };
-  u8 can_buy; // 0x8
+  u8 can_buy;                   // 0x8
   u8 counts_towards_completion; // 0x9
-  u16 gold_bricks; // 0xa
+  u16 gold_bricks;              // 0xa
   union {
     char cheat_code[16]; // 0xc
     struct {
       u8 grid_reserved[8]; // 0xc
-      f32 grid_x; // 0x14
-      f32 grid_y; // 0x18
+      f32 grid_x;          // 0x14
+      f32 grid_y;          // 0x18
     };
   };
 };
@@ -142,9 +142,9 @@ struct GMemPool {
   union {
     struct {
       ChainNode *bucket_258[0x8b]; // 0x258
-      ChainNodeW *head_484;   // 0x484
-      ChainNodeW *cur;        // 0x488
-      ChainNodeW *sub;        // 0x48c
+      ChainNodeW *head_484;        // 0x484
+      ChainNodeW *cur;             // 0x488
+      ChainNodeW *sub;             // 0x48c
     };
     ChainNodeB *bucket[0x8b];     // 0x258
     void *lists[0x8b];            // 0x258
@@ -247,29 +247,31 @@ struct GameObject_s;
 struct Unk636930Item;
 struct WORLDINFO_s;
 struct GIZMOPICKUPTYPE_s {
-  char *name; // 0x0
-  char *sfx; // 0x4
+  char *name;        // 0x0
+  char *sfx;         // 0x4
   char *collect_sfx; // 0x8
-  char code; // 0xc
-  u8 variants; // 0xd
-  u8 flags; // 0xe
-  u8 disabled; // 0xf
-  i16 model_id; // 0x10, the first of the variants
-  u16 score; // 0x12
-  f32 f14; // 0x14
-  f32 f18; // 0x18
-  f32 f1c; // 0x1c
-  f32 f20; // 0x20
+  char code;         // 0xc
+  u8 variants;       // 0xd
+  u8 flags;          // 0xe
+  u8 disabled;       // 0xf
+  i16 model_id;      // 0x10, the first of the variants
+  u16 score;         // 0x12
+  f32 f14;           // 0x14
+  f32 f18;           // 0x18
+  f32 f1c;           // 0x1c
+  f32 f20;           // 0x20
   union {
-    void (*update)(void *pickup, char *context); // 0x24
+    void (*update)(void *pickup, char *context);       // 0x24
     void (*update_fn)(WORLDINFO_s *, Unk636930Item *); // 0x24
   };
   union {
-    void (*collect)(void *pickup, char *context, i32 type, char *player, i32 player_index); // 0x28
-    void (*collect_28)(GRVWorld *world, GRVPickup *pickup, i32 a, GameObject_s *object, i32 b); // 0x28
+    void (*collect)(void *pickup, char *context, i32 type, char *player,
+                    i32 player_index); // 0x28
+    void (*collect_28)(GRVWorld *world, GRVPickup *pickup, i32 a,
+                       GameObject_s *object, i32 b); // 0x28
   };
-  i16 debris; // 0x2c
-  i16 overlay_model_id; // 0x2e
+  i16 debris;            // 0x2c
+  i16 overlay_model_id;  // 0x2e
   i16 overlay_model_id2; // 0x30
   u8 pad_32[0x34 - 0x32];
   f32 f34; // 0x34
@@ -279,23 +281,23 @@ struct GIZMOPICKUPTYPE_s;
 struct GIZMOPICKUPTYPE_s;
 struct GIZMOPICKUPSYS_s {
   GIZMOPICKUPTYPE_s *types; // 0x0
-  u8 *coin_types; // 0x4
-  u16 count; // 0x8
-  i8 type_a; // 0xa
-  i8 type_b; // 0xb
-  i8 type_c; // 0xc
-  i8 type_d; // 0xd
-  i8 type_e; // 0xe
+  u8 *coin_types;           // 0x4
+  u16 count;                // 0x8
+  i8 type_a;                // 0xa
+  i8 type_b;                // 0xb
+  i8 type_c;                // 0xc
+  i8 type_d;                // 0xd
+  i8 type_e;                // 0xe
   u8 pad_f[0x10 - 0xf];
 };
 
 typedef struct HINT { // size 0x1c
   union {
     struct {
-      i16 id; // 0x0
-      u8 flags; // 0x2
-      i8 colour_index; // 0x3
-      u32 price; // 0x4
+      i16 id;               // 0x0
+      u8 flags;             // 0x2
+      i8 colour_index;      // 0x3
+      u32 price;            // 0x4
       f32 display_duration; // 0x8
     };
   };
@@ -305,7 +307,7 @@ typedef struct HINT { // size 0x1c
   };
   union {
     struct {
-      u8 completed; // 0x14
+      u8 completed;     // 0x14
       u8 unknown_15[3]; // 0x15
     };
     u16 count; // 0x14
@@ -352,7 +354,7 @@ struct PLAYERITEMTYPE_s;
 struct PLAYERITEM_s {
   union {
     NULISTLNK link; // 0x0
-    u32 w0; // 0x0
+    u32 w0;         // 0x0
     struct {
       u8 pad_0[0x4 - 0x0];
       u32 w1; // 0x4
@@ -360,16 +362,16 @@ struct PLAYERITEM_s {
   };
   union {
     PLAYERITEMTYPE_s *type; // 0x8
-    int f8; // 0x8
+    int f8;                 // 0x8
   };
   union {
     nuvec_s pos; // 0xc
-    u32 fc; // 0xc
+    u32 fc;      // 0xc
     struct {
       u8 pad_c[0x10 - 0xc];
       u32 f10; // 0x10
     };
-    PIItemId id; // 0xc
+    PIItemId id;      // 0xc
     Unk5f3720Id id_c; // 0xc
     struct {
       u8 pad_c_[0x14 - 0xc];
@@ -382,14 +384,14 @@ struct PLAYERITEM_s {
   };
   union {
     f32 f18; // 0x18
-    u32 w6; // 0x18
+    u32 w6;  // 0x18
   };
-  f32 f1c; // 0x1c
-  f32 f20; // 0x20
-  u8 b24; // 0x24
+  f32 f1c;    // 0x1c
+  f32 f20;    // 0x20
+  u8 b24;     // 0x24
   u8 flags25; // 0x25
-  u8 b26; // 0x26
-  u8 flags; // 0x27
+  u8 b26;     // 0x26
+  u8 flags;   // 0x27
 };
 
 typedef struct PLAYERSTARTENTRY_s {
@@ -437,7 +439,7 @@ typedef struct edanim_param_s { // size 0x2d4
   i32 sound_flags[8];           // 0x220
   f32 sound_values[8];          // 0x240
   NUVEC sound_positions[8];     // 0x260
-  iptr platform_id;              // 0x2c0
+  iptr platform_id;             // 0x2c0
   f32 bounce_impulse;           // 0x2c4
   f32 bounce_spring;            // 0x2c8
   f32 bounce_damping;           // 0x2cc
@@ -542,17 +544,17 @@ extern void *edgra_page_scene[8];
 // What the game keeps of a level of the current area. Names of the form
 // f_<offset> are made up.
 typedef struct LEVELPROGRESS_s { // size 0x2e90
-  u8 scene_progress[0x2800]; // 0x0
+  u8 scene_progress[0x2800];     // 0x0
   union {
-    u32 flags; // 0x2800, 1 completed
+    u32 flags;    // 0x2800, 1 completed
     u8 flags2800; // 0x2800, bit 0 = completed
   };
   u8 pad_2804[0x2810 - 0x2804];
-  f32 x; // 0x2810
+  f32 x;      // 0x2810
   f32 f_2814; // 0x2814
-  f32 z; // 0x2818
-  u8 b281c; // 0x281c
-  u8 b281d; // 0x281d
+  f32 z;      // 0x2818
+  u8 b281c;   // 0x281c
+  u8 b281d;   // 0x281d
   u8 pad_281e[0x2824 - 0x281e];
   u32 f_2824; // 0x2824
   u8 pad_2828[0x2e7c - 0x2828];
@@ -564,7 +566,7 @@ typedef struct CHARCONTEXTINFO_s {
   union {
     struct {
       char *name; // 0x0
-      i32 f_4; // 0x4
+      i32 f_4;    // 0x4
     };
     u64 f_0; // 0x0
   };

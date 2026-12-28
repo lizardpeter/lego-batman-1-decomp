@@ -20,7 +20,7 @@ typedef struct EVILARCTICC_s {    // size 0x78
   nuhspecial_s helibeam;          // 0x38
   f32 f_44;                       // 0x44
   f32 f_48;                       // 0x48
-  GIZAIMESSAGE_s *spawn_goons;     // 0x4c
+  GIZAIMESSAGE_s *spawn_goons;    // 0x4c
   f32 speed;                      // 0x50
   nuhspecial_s dabomb;            // 0x54
   void **icebreak1;               // 0x60
@@ -46,7 +46,7 @@ typedef struct Unk_009ca180_s { // size 0x30
   union {
     i32 f_0[12]; // 0x0
     struct {
-      GIZMO_s *f_0_2;          // 0x0
+      GIZMO_s *f_0_2;     // 0x0
       GIZOBSTACLE_s *f_4; // 0x4
     };
   };
@@ -78,16 +78,16 @@ struct AILOCATOR_s;
 struct GameObject_s;
 struct GIZAIMESSAGE_s;
 typedef struct Unk_009ced8c_s { // size 0x28
-  AILOCATOR_s *p0; // 0x0
-  uptr f_4; // 0x4
-  GIZMOBLOWUP_s *f_8; // 0x8
-  GIZMOBLOWUP_s *pc; // 0xc
-  GIZAIMESSAGE_s *p10; // 0x10
-  GIZAIMESSAGE_s *p14; // 0x14
-  GIZAIMESSAGE_s *p18; // 0x18
-  GameObject_s *p1c; // 0x1c
-  void *p20; // 0x20
-  GIZMO_s *p24; // 0x24
+  AILOCATOR_s *p0;              // 0x0
+  uptr f_4;                     // 0x4
+  GIZMOBLOWUP_s *f_8;           // 0x8
+  GIZMOBLOWUP_s *pc;            // 0xc
+  GIZAIMESSAGE_s *p10;          // 0x10
+  GIZAIMESSAGE_s *p14;          // 0x14
+  GIZAIMESSAGE_s *p18;          // 0x18
+  GameObject_s *p1c;            // 0x1c
+  void *p20;                    // 0x20
+  GIZMO_s *p24;                 // 0x24
 } Unk_009ced8c_s;
 // GLOBAL: LEGOBATMAN 0x009ced8c
 extern Unk_009ced8c_s g_unk009ced8c;
@@ -125,7 +125,7 @@ typedef struct Unk_009ca264_s { // size 0x20
     i32 f_0[8]; // 0x0
     struct {
       GIZAIMESSAGE_s *f_0_2; // 0x0
-      GIZAIMESSAGE_s *f_4;  // 0x4
+      GIZAIMESSAGE_s *f_4;   // 0x4
       GIZAIMESSAGE_s *f_8;   // 0x8
       GIZAIMESSAGE_s *f_c;   // 0xc
       GIZAIMESSAGE_s *f_10;  // 0x10
@@ -139,25 +139,25 @@ struct AILOCATORSET_s;
 struct GameObject_s;
 struct NuDynamicLight;
 typedef struct Unk_009cec88_s { // size 0x70
-  nuvec_s pos; // 0x0
-  f32 f_c; // 0xc
-  i32 f_10; // 0x10
-  GameObject_s *f_14; // 0x14
-  nuhspecial_s f_18; // 0x18
-  nuhspecial_s f_24; // 0x24
-  AILOCATORSET_s *f_30; // 0x30
-  AILOCATORSET_s *f_34; // 0x34
-  GIZAIMESSAGE_s *f_38; // 0x38
-  GIZAIMESSAGE_s *f_3c; // 0x3c
-  GIZAIMESSAGE_s *f_40; // 0x40
-  nuvec_s target; // 0x44
-  f32 f50; // 0x50
-  f32 f_54; // 0x54
-  f32 f_58; // 0x58
-  u16 h60; // 0x5c
-  u16 h62; // 0x5e
-  GIZMOBLOWUP_s *f_60[3]; // 0x60
-  NuDynamicLight *f_6c; // 0x6c
+  nuvec_s pos;                  // 0x0
+  f32 f_c;                      // 0xc
+  i32 f_10;                     // 0x10
+  GameObject_s *f_14;           // 0x14
+  nuhspecial_s f_18;            // 0x18
+  nuhspecial_s f_24;            // 0x24
+  AILOCATORSET_s *f_30;         // 0x30
+  AILOCATORSET_s *f_34;         // 0x34
+  GIZAIMESSAGE_s *f_38;         // 0x38
+  GIZAIMESSAGE_s *f_3c;         // 0x3c
+  GIZAIMESSAGE_s *f_40;         // 0x40
+  nuvec_s target;               // 0x44
+  f32 f50;                      // 0x50
+  f32 f_54;                     // 0x54
+  f32 f_58;                     // 0x58
+  u16 h60;                      // 0x5c
+  u16 h62;                      // 0x5e
+  GIZMOBLOWUP_s *f_60[3];       // 0x60
+  NuDynamicLight *f_6c;         // 0x6c
 } Unk_009cec88_s;
 // GLOBAL: LEGOBATMAN 0x009cec88
 extern Unk_009cec88_s g_unk009cec88;

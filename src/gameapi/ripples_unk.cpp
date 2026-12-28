@@ -410,7 +410,6 @@ void DrawRippleSet(RIPPLE_SET *set) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00656470
 extern "C" void DrawRipple(RIPPLE_NODE *node) {
   NURND_VERTEX3D vertices[4];

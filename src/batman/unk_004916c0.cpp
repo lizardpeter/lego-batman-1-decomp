@@ -48,10 +48,10 @@ struct Entry004919b0;
 typedef struct GIZTORPMACHINESYS_s {
   union {
     GIZTORPMACHINE *machines; // 0x0
-    Entry004919b0 *data; // 0x0
+    Entry004919b0 *data;      // 0x0
   };
   i32 count; // 0x4
-  f32 f8; // 0x8
+  f32 f8;    // 0x8
 } GIZTORPMACHINESYS;
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0

@@ -22,7 +22,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_006410f0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-
 struct Item {
   char pad0[0x14];
   u32 flags;
@@ -289,7 +288,8 @@ extern i16 g_unk00936438;
 i32 FUN_00641560(i16 *id) {
   i32 count;
   char *world = (char *)WorldInfo_CurrentlyActive();
-  Unk641560Gizmo *gizmos = *(Unk641560Gizmo **)&((WORLDINFO_s *)world)->gizmo_blowups;
+  Unk641560Gizmo *gizmos =
+      *(Unk641560Gizmo **)&((WORLDINFO_s *)world)->gizmo_blowups;
   if (*id == g_unk00960e6c) {
     return FindPlayerWithMask(0x20);
   }
@@ -351,7 +351,8 @@ i32 FUN_00641560(i16 *id) {
   if (g_unk00ad0c0c == 1) {
     for (i32 j = 0; j < 8; j++) {
       GameObject_s *p = (GameObject_s *)Player[j];
-      if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 && (p->flags1fc & 0x80)) {
+      if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 &&
+          (p->flags1fc & 0x80)) {
         FUN_00641450((GameObject_s *)p);
       }
     }

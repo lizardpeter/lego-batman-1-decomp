@@ -41,7 +41,7 @@ void ReleaseEat(GameObject_s *o);
 void GrabVictim(GameObject_s *o, iptr v);
 void EatVictim(GameObject_s *o);
 GameObject_s *ObjOpponent(GameObject_s *object, f32 range, f32 extra_radius,
-                  i32 allow_untargeted, i32 mode, i32 player_filter);
+                          i32 allow_untargeted, i32 mode, i32 player_filter);
 GameObject_s *FUN_004c0630(GameObject_s *object, f32 range, i32 arc);
 void SetBallooningHeight(GameObject_s *p, f32 v);
 void LetGoOfBalloon(GameObject_s *o);

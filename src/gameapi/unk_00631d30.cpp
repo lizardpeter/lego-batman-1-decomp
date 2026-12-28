@@ -71,7 +71,6 @@ f32 ShoveMaximumPenetration = 0.1f;
 // GLOBAL: LEGOBATMAN 0x0096512c
 f32 ShoveCollisionExpansion = 0.1f;
 
-
 // from saga-pc legoapi/shovesys.cpp
 // FUNCTION: LEGOBATMAN 0x00631e10
 void ShoveSystemCheckGameObject(GameObject_s *game_object) {
@@ -103,8 +102,7 @@ void ShoveSystemCheckGameObject(GameObject_s *game_object) {
     }
     delta = object->v80.x - shove->position.x;
     absolute_x = NuFabs(delta);
-    reach =
-        (f64)object->radius + shove->radius + ShoveCollisionExpansion;
+    reach = (f64)object->radius + shove->radius + ShoveCollisionExpansion;
     if (!(reach > absolute_x)) {
       continue;
     }
@@ -120,8 +118,7 @@ void ShoveSystemCheckGameObject(GameObject_s *game_object) {
     NuSpecialGetBounds(shove->special, &minimum, &maximum);
     if (!BoundingBoxToLine(&minimum, &maximum, matrix, &object->collision_min,
                            &object->collision_max,
-                           object->radius + ShoveCollisionExpansion,
-                           &point)) {
+                           object->radius + ShoveCollisionExpansion, &point)) {
       continue;
     }
     if (point.x == 0.0f && point.y == 0.0f && point.z == 0.0f) {

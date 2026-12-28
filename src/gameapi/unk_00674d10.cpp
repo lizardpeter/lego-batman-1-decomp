@@ -30,7 +30,6 @@ struct IdEntry16 {
   char pad8[8];
 };
 
-
 // FUNCTION: LEGOBATMAN 0x00674d30
 int Unk_InitIdList(WORLDINFO_s *o) {
   if (o == 0)
@@ -236,9 +235,9 @@ void UpdateSpecialSfx(WORLDINFO_s *world) {
       continue;
     if (NuSpecialGetVisibilityFn(&entry->special) == 0)
       continue;
-    end_frame = NuAnimEndFrameOld(
-        ((nugscn_s *)entry->special.scene)
-            ->instance_animation_data[animation->anim_ix]);
+    end_frame =
+        NuAnimEndFrameOld(((nugscn_s *)entry->special.scene)
+                              ->instance_animation_data[animation->anim_ix]);
     frame = animation->ltime;
     if (!animation->playing && entry->animation_playing == 0) {
       for (j = 0; j < entry->event_count; ++j) {

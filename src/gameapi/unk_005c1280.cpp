@@ -160,8 +160,7 @@ void Players_InitPositions(WORLDINFO_s *world) {
       g_unk00acb6c0 != 0) {
     void *door = NULL;
     if (hub_from_superstory != -1) {
-      i32 area =
-          FUN_00648d80((EDATA_s *)&EDataList[hub_from_superstory], 5, 5);
+      i32 area = FUN_00648d80((EDATA_s *)&EDataList[hub_from_superstory], 5, 5);
       door = FindDoorEntry_00615490(world, area, -1, NULL);
     } else if (g_unk009638a0 != -1) {
       door = Door_FindByName(world, "mission_door");

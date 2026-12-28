@@ -11,10 +11,10 @@ struct GIZOBSTACLE_s;
 struct GIZOBSTACLE_s;
 typedef struct GIZOBSTACLESYS_s {
   GIZOBSTACLE *obstacles; // 0x0
-  GIZMO **p4; // 0x4, active gizmos
-  u16 count; // 0x8
-  u16 max; // 0xa
-  u16 active_count; // 0xc
+  GIZMO **p4;             // 0x4, active gizmos
+  u16 count;              // 0x8
+  u16 max;                // 0xa
+  u16 active_count;       // 0xc
   u8 pad_e[0x10 - 0xe];
   void *pool; // 0x10
 } GIZOBSTACLESYS;

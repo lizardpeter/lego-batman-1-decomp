@@ -1313,7 +1313,6 @@ struct UnkNuSoundRequest {
   float unk20;
 };
 
-
 // GLOBAL: LEGOBATMAN 0x0094eab8
 int g_unk0094eab8 = 1;
 // GLOBAL: LEGOBATMAN 0x0094eac0
@@ -1337,7 +1336,8 @@ void NuSoundUnk00535780(UnkNuSoundRequest *req) {
     unsigned int flags = 0;
     if (req->unk1c == 0)
       flags = 2;
-    if (g_nuSoundUnk009e6db0 && g_nuSoundUnk009e6db0[req->chan].static_sample == 0)
+    if (g_nuSoundUnk009e6db0 &&
+        g_nuSoundUnk009e6db0[req->chan].static_sample == 0)
       flags |= 1;
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])->FUN_005398d0();
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])
@@ -1751,7 +1751,8 @@ DWORD WINAPI FUN_00534e00(LPVOID p) {
                   PCSoundFailure(i);
               }
             }
-          } else if (((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].index >= 0x1000) {
+          } else if (((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].index >=
+                     0x1000) {
             PCSoundFailure(((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].name);
             ((Unk533e40Obj *)&g_nuSoundMgr)->FreeSlot(i);
           }

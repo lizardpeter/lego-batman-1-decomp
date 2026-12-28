@@ -890,7 +890,7 @@ struct Unk5e1490Data {
 struct Unk5e1490Obj {
   char pad0[8];
   f32 anim_packet[(0x50 - 0x8) / 4]; // 0x08
-  CHARACTERMODEL_s *model;             // 0x50
+  CHARACTERMODEL_s *model;           // 0x50
   Unk5e1490Data *data;               // 0x54
   char pad58[0x5a - 0x58];
   u16 angle;        // 0x5a
@@ -1031,7 +1031,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         if (held) {
           if (obj->grabbing) {
             if (((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->anim,
-                                  1, 0))) {
+                                   1, 0))) {
               obj->grab_time -= FRAMETIME;
               if (obj->grab_time <= 0.0f) {
                 obj->grabbing = 0;

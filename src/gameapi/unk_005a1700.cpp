@@ -122,16 +122,22 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
             else
               yv = 0.0f;
           } else {
-            xv = (f32)(((GameObject_s *)Player[i])->aux->bound_pad->analog_left_x - 127.5);
+            xv = (f32)(((GameObject_s *)Player[i])
+                           ->aux->bound_pad->analog_left_x -
+                       127.5);
             xv = xv * (1.0f / 127.5f);
-            yv = (f32)(((GameObject_s *)Player[i])->aux->bound_pad->analog_left_y - 127.5);
+            yv = (f32)(((GameObject_s *)Player[i])
+                           ->aux->bound_pad->analog_left_y -
+                       127.5);
             yv = yv * (1.0f / 127.5f);
           }
           LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->current_level;
           cam->f228 =
-              (f32)((g_unk0095f630 << 16) / 360) * yv * wx->cam_look_rot_mul_x + cam->f228;
+              (f32)((g_unk0095f630 << 16) / 360) * yv * wx->cam_look_rot_mul_x +
+              cam->f228;
           cam->f22c =
-              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y + cam->f22c;
+              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y +
+              cam->f22c;
           n = n + 1.0;
         } else if (mode == 1) {
           nupad_s *raw = ((GameObject_s *)Player[i])->aux->bound_pad;
@@ -141,9 +147,11 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
           yv = yv * (1.0f / 127.5f);
           LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->current_level;
           cam->f228 =
-              yv * (f32)((g_unk0095f630 << 16) / 360) * wx->cam_look_rot_mul_x + cam->f228;
+              yv * (f32)((g_unk0095f630 << 16) / 360) * wx->cam_look_rot_mul_x +
+              cam->f228;
           cam->f22c =
-              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y + cam->f22c;
+              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y +
+              cam->f22c;
           n = n + 1.0;
         }
       }
@@ -188,8 +196,10 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
                             ((g_unk0095f630 << 16) / 360) * FRAMETIME * 2.0f);
     cam->f234 = SeekLinearF(cam->f234, c2,
                             ((g_unk0095f634 << 16) / 360) * FRAMETIME * 2.0f);
-    cam->adjusted_pitch_offset = SeekValF(cam->adjusted_pitch_offset, cam->f230, s3);
-    cam->adjusted_yaw_offset = SeekValF(cam->adjusted_yaw_offset, cam->f234, s3);
+    cam->adjusted_pitch_offset =
+        SeekValF(cam->adjusted_pitch_offset, cam->f230, s3);
+    cam->adjusted_yaw_offset =
+        SeekValF(cam->adjusted_yaw_offset, cam->f234, s3);
   }
 }
 

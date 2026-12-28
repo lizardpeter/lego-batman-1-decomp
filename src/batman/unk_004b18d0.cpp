@@ -132,7 +132,6 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                             u8 green, u8 blue, f32 max_width, i32 max_lines,
                             void *message_box, i32 suppress_draw, i32 alpha);
 
-
 struct Unk_004b19e0_s {
   u8 unk_00[0x448];
   i32 value; // 0x448
@@ -193,11 +192,11 @@ void FUN_004b1a20(char *text, MENU_s *obj, f32 y_offset, iptr big) {
     base = (i32)(t * (g_unk0094105f - g_unk0094105c) + g_unk0094105c);
     alpha = (i32)(base * (MenuA * 0.0078125));
     k = (big != 0) ? 2.0f : 1.0f;
-    SmartTextEx(text, PauseMenus_X,
-                MENUDY * (big != 0 ? 2.0f : 1.0f) + obj->draw_y + MENUDY * y_offset,
-                1.0f, MenuTextScale, MenuTextScale, MenuTextScale,
-                ((u32)PauseMenus_Align), red, green, blue, 1.7f, 1, 0, 0,
-                alpha);
+    SmartTextEx(
+        text, PauseMenus_X,
+        MENUDY * (big != 0 ? 2.0f : 1.0f) + obj->draw_y + MENUDY * y_offset,
+        1.0f, MenuTextScale, MenuTextScale, MenuTextScale,
+        ((u32)PauseMenus_Align), red, green, blue, 1.7f, 1, 0, 0, alpha);
   }
 }
 
@@ -426,8 +425,7 @@ void Unk_InlineUser_004b2270(OPTIONSSAVE_s *a, OPTIONSSAVE_s *b, f32 *out) {
 void FUN_004b22b0(void) {
   i32 parent = GetParentMenuID();
   if (parent == 2 || parent == 1) {
-    *(OPTIONSSAVE_s *)TempOptions.f_0 =
-        *(OPTIONSSAVE_s *)(((char *)Game_) + 4);
+    *(OPTIONSSAVE_s *)TempOptions.f_0 = *(OPTIONSSAVE_s *)(((char *)Game_) + 4);
   }
 }
 
@@ -672,8 +670,7 @@ static i32 FUN_004b2a10(MENU *menu) {
         FinishLoop(2);
         g_unk009cae68 = 0;
         ResetTimer(&GameTimer, 0.0f);
-        CUTINFO_s *cut =
-            CutScene_Find(WORLD->cutscene_sys_2af0, "titles");
+        CUTINFO_s *cut = CutScene_Find(WORLD->cutscene_sys_2af0, "titles");
         if (cut != 0 && cut->object != 0 && (cut->object->flags & 2) != 0) {
           cut->object->speed = 1.0f;
           cut->speed = cut->object->speed;
@@ -950,8 +947,7 @@ void FUN_004b32d0(MENU *menu) {
   _DrawMenuEntryEx(
       menu,
       TTab[GAMEDEMO != 0 && EPISODECOUNT > 0
-               ? (i32)((AREADATA_s *)
-                           ADataList)[((EDATA_s *)EDataList)->area]
+               ? (i32)((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area]
                      .s78
                : (i32)g_unk009cd858],
       alpha);
@@ -1092,8 +1088,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     FUN_004b1c60();
   }
   menu_active = GetMenuID() != -1;
-  if (((char *)WORLD) != 0 &&
-      (WORLD->current_level->flags & 0x400) != 0) {
+  if (((char *)WORLD) != 0 && (WORLD->current_level->flags & 0x400) != 0) {
     menu_active = 1;
   }
   if (Unk_00499190() == 0 && menu_active != 0) {
@@ -1114,8 +1109,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     pad = &GamePad[pause_i_pad];
   } else if (((char *)WORLD) == 0) {
     both_pads = 1;
-  } else if (menu_id != -1 &&
-             WORLD->f12c_12c == ((iptr)TITLES_LDATA)) {
+  } else if (menu_id != -1 && WORLD->f12c_12c == ((iptr)TITLES_LDATA)) {
     both_pads = 0;
   } else if ((menu_id == 0x14 && PlayerProgress[0].active != 0 &&
               PlayerProgress[1].active != 0) ||
@@ -1599,8 +1593,8 @@ void FUN_004b4480(MENU *menu) {
     LEVELDATA_s *save_level = CanSaveAndExit((WORLDINFO_s *)WORLD);
     if (save_level) {
       if (menu->selected_item == 0) {
-        ((LoadLevelFn004b4480)FUN_0060f100)(
-            g_unk009638ac(WORLD->f12c_12c), -1, -1, 1);
+        ((LoadLevelFn004b4480)FUN_0060f100)(g_unk009638ac(WORLD->f12c_12c), -1,
+                                            -1, 1);
         MenuSFX = GameAudio_GetSfxId(0x43);
         return;
       }
@@ -1614,10 +1608,9 @@ void FUN_004b4480(MENU *menu) {
       }
     } else if (menu->selected_item == 0) {
       if (GAMEDEMO == 0) {
-        if ((*(u32 *)(WORLD->f12c_12c + 0x64) & 0x1000000) ==
-            0) {
-          ((LoadLevelFn004b4480)FUN_0060f100)(
-              g_unk009638ac(WORLD->f12c_12c), -1, -1, 1);
+        if ((*(u32 *)(WORLD->f12c_12c + 0x64) & 0x1000000) == 0) {
+          ((LoadLevelFn004b4480)FUN_0060f100)(g_unk009638ac(WORLD->f12c_12c),
+                                              -1, -1, 1);
           if (Arcade != 0 && pause_i_pad != -1) {
             i32 other = pause_i_pad == 0;
             if (HubArcadePointGoals[((char)HubArcadeEntries[2].index)] > 0 &&
@@ -1686,8 +1679,8 @@ void FUN_004b46c0(MENU *menu) {
     sub = TTab[g_unk009cd7c0];
   }
   if (MenuStopDraw == 0) {
-    SmartTextEx(text, PauseMenus_X, ((MENU_s *)menu)->draw_y - MENUDY * k,
-                1.0f, MenuTextScale, MenuTextScale, MenuTextScale,
+    SmartTextEx(text, PauseMenus_X, ((MENU_s *)menu)->draw_y - MENUDY * k, 1.0f,
+                MenuTextScale, MenuTextScale, MenuTextScale,
                 ((u32)PauseMenus_Align), g_unk00941058, g_unk00941059,
                 g_unk009cae40, 1.7f, 1, 0, 0, MenuA);
     if (sub != 0 && menu->selected_item == menu->first_row) {
@@ -1832,22 +1825,20 @@ void FUN_004b4c50(MENU *menu) {
   if (MenuStopDraw == 0 && g_unk009cae74 == 0) {
     const f32 first_alpha =
         HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8f0(
-        HubFreePlayModel.f_0[0],
-        ((GameObject_s *)Player[0]) != 0
-            ? ((GameObject_s *)Player[0])->icon_name
-            : 0,
-        -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, first_alpha,
-        first_alpha, 1, 0);
+    FUN_0061f8f0(HubFreePlayModel.f_0[0],
+                 ((GameObject_s *)Player[0]) != 0
+                     ? ((GameObject_s *)Player[0])->icon_name
+                     : 0,
+                 -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85,
+                 first_alpha, first_alpha, 1, 0);
     const f32 second_alpha =
         HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8f0(
-        HubFreePlayModel.f_0[1],
-        ((GameObject_s *)Player[1]) != 0
-            ? ((GameObject_s *)Player[1])->icon_name
-            : 0,
-        ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, second_alpha,
-        second_alpha, 1, 0);
+    FUN_0061f8f0(HubFreePlayModel.f_0[1],
+                 ((GameObject_s *)Player[1]) != 0
+                     ? ((GameObject_s *)Player[1])->icon_name
+                     : 0,
+                 ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84,
+                 second_alpha, second_alpha, 1, 0);
     FUN_004efca0();
   }
 }
@@ -1876,16 +1867,14 @@ void MenuDrawMiniKit(MENU *menu) {
   alpha = HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[0],
-      ((GameObject_s *)Player[0]) != 0
-          ? ((GameObject_s *)Player[0])->icon_name
-          : 0,
+      ((GameObject_s *)Player[0]) != 0 ? ((GameObject_s *)Player[0])->icon_name
+                                       : 0,
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, alpha, alpha, 1, 0);
   alpha = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[1],
-      ((GameObject_s *)Player[1]) != 0
-          ? ((GameObject_s *)Player[1])->icon_name
-          : 0,
+      ((GameObject_s *)Player[1]) != 0 ? ((GameObject_s *)Player[1])->icon_name
+                                       : 0,
       ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, alpha, alpha, 1, 0);
   if (g_unk00acb6dc != 0) {
     prompt_scale = FUN_00499d70() != 0 ? 1.0f : 0.25f;
@@ -1969,22 +1958,20 @@ void FUN_004b54b0(MENU *menu) {
     DrawCoinTotalTime = 1.0f;
     const f32 first_alpha =
         HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8f0(
-        HubFreePlayModel.f_0[0],
-        ((GameObject_s *)Player[0]) != 0
-            ? ((GameObject_s *)Player[0])->icon_name
-            : 0,
-        -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, first_alpha,
-        first_alpha, 1, 0);
+    FUN_0061f8f0(HubFreePlayModel.f_0[0],
+                 ((GameObject_s *)Player[0]) != 0
+                     ? ((GameObject_s *)Player[0])->icon_name
+                     : 0,
+                 -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85,
+                 first_alpha, first_alpha, 1, 0);
     const f32 second_alpha =
         HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8f0(
-        HubFreePlayModel.f_0[1],
-        ((GameObject_s *)Player[1]) != 0
-            ? ((GameObject_s *)Player[1])->icon_name
-            : 0,
-        ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, second_alpha,
-        second_alpha, 1, 0);
+    FUN_0061f8f0(HubFreePlayModel.f_0[1],
+                 ((GameObject_s *)Player[1]) != 0
+                     ? ((GameObject_s *)Player[1])->icon_name
+                     : 0,
+                 ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84,
+                 second_alpha, second_alpha, 1, 0);
     DrawPlayerIconPrompts(HubFreePlayModel.active[0], g_unk009cd8bc, 1.0f, -1,
                           tBACK, -1, g_unk009cda70, HubFreePlayModel.active[1],
                           g_unk009cd8bc, 1.0f, -1, tBACK, -1, g_unk009cda70);
@@ -2111,19 +2098,14 @@ void FUN_004b5a70(MENU *menu) {
   i32 alpha = (i32)((f32)MenuA * g_unk009cadec);
   menu->draw_y = g_unk00941054 - menu->centre_offset;
   _DrawMenuEntryEx(
-      menu,
-      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[1].area]
-               .s78],
+      menu, TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[1].area].s78],
       alpha);
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[3].ids[1]]
-               .s78],
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[3].ids[1]].s78],
       alpha);
   _DrawMenuEntryEx(
-      menu,
-      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[5].area]
-               .s78],
+      menu, TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)[5].area].s78],
       alpha);
 }
 
@@ -2151,8 +2133,9 @@ void FUN_004b5b60(MENU *menu) {
       CollectAllCharacters(0);
       FreePlay = 1;
       NextArea_FreePlay = 1;
-      FUN_0060f100(Area_FindNextPlayLevel((&LDataList[g_unk009cac90->level])->index),
-                   -1, -1, 1);
+      FUN_0060f100(
+          Area_FindNextPlayLevel((&LDataList[g_unk009cac90->level])->index), -1,
+          -1, 1);
     }
   }
 }

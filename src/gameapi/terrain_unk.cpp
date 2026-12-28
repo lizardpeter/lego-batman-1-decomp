@@ -87,58 +87,58 @@ struct Wall005c8350;
 struct AreaView005c9920;
 struct LevelView005c9920;
 typedef struct WORLDINFO_s {
-  char name[0x80]; // 0x0
+  char name[0x80];        // 0x0
   char config_file[0x80]; // 0x80
-  uptr buffer_start; // 0x100
-  uptr giz_buffer; // 0x104
-  void *giz_buffer_end; // 0x108
+  uptr buffer_start;      // 0x100
+  uptr giz_buffer;        // 0x104
+  void *giz_buffer_end;   // 0x108
   u8 pad_10c[0x110 - 0x10c];
-  i32 unk110; // 0x110
-  i32 loaded; // 0x114
-  i32 initialized; // 0x118
-  i32 reset_flags; // 0x11c
-  i32 level_idx; // 0x120
-  i32 area_index; // 0x124
+  i32 unk110;        // 0x110
+  i32 loaded;        // 0x114
+  i32 initialized;   // 0x118
+  i32 reset_flags;   // 0x11c
+  i32 level_idx;     // 0x120
+  i32 area_index;    // 0x124
   i32 episode_index; // 0x128
   union {
     LEVELDATA *current_level; // 0x12c
     LevelView005c9920 *level; // 0x12c
   };
   union {
-    AREADATA *area; // 0x130
+    AREADATA *area;             // 0x130
     AreaView005c9920 *area_130; // 0x130
   };
   LEVELPROGRESS *level_progress; // 0x134
   u8 pad_138[0x140 - 0x138];
   struct NUGSCN_s *current_gscn; // 0x140
-  void *unk144; // 0x144
-  void *unk148; // 0x148
+  void *unk144;                  // 0x144
+  void *unk148;                  // 0x148
   u8 pad_14c[0x164 - 0x14c];
   unsigned char scene_progress[0x2800]; // 0x164
-  void *terrain; // 0x2964
+  void *terrain;                        // 0x2964
   u8 pad_2968[0x2978 - 0x2968];
   void *icons_scene; // 0x2978
   u8 pad_297c[0x29d0 - 0x297c];
   APIOBJECTSYS_s *object_sys; // 0x29d0
-  u8 room_visibility_flag; // 0x29d4
-  u8 rooms_visible[0x100]; // 0x29d5
+  u8 room_visibility_flag;    // 0x29d4
+  u8 rooms_visible[0x100];    // 0x29d5
   u8 pad_2ad5[0x2ad8 - 0x2ad5];
   u8 *rooms_visible_ptr; // 0x2ad8
-  iptr page_pp; // 0x2adc
-  i32 page_part; // 0x2ae0
-  i32 page_anim; // 0x2ae4
-  i32 page_grass; // 0x2ae8
+  iptr page_pp;          // 0x2adc
+  i32 page_part;         // 0x2ae0
+  i32 page_anim;         // 0x2ae4
+  i32 page_grass;        // 0x2ae8
   u8 pad_2aec[0x2af0 - 0x2aec];
   struct cutsys_s *cutscene_sys; // 0x2af0
-  u32 rtl_set; // 0x2af4
+  u32 rtl_set;                   // 0x2af4
   u8 pad_2af8[0x2b08 - 0x2af8];
   Wall005c8350 **walls; // 0x2b08
   u8 pad_2b0c[0x47a8 - 0x2b0c];
   struct DOOR_s *doors; // 0x47a8
-  i32 door_count; // 0x47ac
+  i32 door_count;       // 0x47ac
   u8 pad_47b0[0x51bc - 0x47b0];
   PORTALDOOR *portal_doors; // 0x51bc
-  i32 portal_door_count; // 0x51c0
+  i32 portal_door_count;    // 0x51c0
   u8 pad_51c4[0x5304 - 0x51c4];
   i32 belt_active; // 0x5304
   u32 ripple_mtls; // 0x5308
@@ -153,7 +153,6 @@ typedef struct WORLDINFO_s {
   LightningMtlView *lightning; // 0x53b4
   u8 pad_53b8[0x53c8 - 0x53b8];
 } WORLDINFO;
-
 
 i32 NuFileExists(char *name);
 
@@ -297,8 +296,6 @@ struct DOOR_s {
   nuvec_s pos; // 0xd4
   unsigned char pade0[0x128 - 0xe0];
 };
-
-
 
 i32 Door_DestinationLevel(DOOR_s *door);
 i32 InStory(void);
@@ -940,8 +937,7 @@ void FUN_005c9860(i32) {
   } else {
     LWORLD = &WorldInfo[0];
   }
-  if (FUN_005c9620(LWORLD, (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8) !=
-      0) {
+  if (FUN_005c9620(LWORLD, (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8) != 0) {
     (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c =
         (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8;
     WorldInfo_Load(LWORLD);
@@ -989,8 +985,8 @@ void FUN_005c9920(WORLDINFO_s *w) {
   if (g_unk00ab39e4 == 0) {
     g_unk0096089c = FUN_005c8410((WORLDINFO *)w);
   }
-  if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c == -1 &&
-      bgGetProcActive() == 0 && g_unk0096089c != -1 &&
+  if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c == -1 && bgGetProcActive() == 0 &&
+      g_unk0096089c != -1 &&
       g_unk0096089c != WorldInfo_OtherLevel((WORLDINFO *)w) &&
       ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->area_index) {
     (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_4 = 0.0f;
@@ -1000,8 +996,8 @@ void FUN_005c9920(WORLDINFO_s *w) {
     bgPostRequest((void *)FUN_005c9860, NULL, NULL, NULL);
     return;
   }
-  if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c != -1 &&
-      bgGetProcActive() != 0 && g_unk0096089c != -1 &&
+  if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c != -1 && bgGetProcActive() != 0 &&
+      g_unk0096089c != -1 &&
       g_unk0096089c != (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c &&
       ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->area_index) {
     Unk_00719d90Set(1);

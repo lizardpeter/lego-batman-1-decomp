@@ -84,7 +84,6 @@ void CreatureCrate_Stop(PART_s *part) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x0043aa90
 void FUN_0043aa90(PART_s *part, f32 elapsed) {
   part->f21c -= elapsed;
@@ -319,8 +318,8 @@ void FUN_0043acd0(void) {
                       if (creature->count > 1 &&
                           creature->start_stagger > 0.0f &&
                           object->group_member_index != 0) {
-                        object->spawn_delay =
-                            (f32)object->group_member_index * creature->start_stagger;
+                        object->spawn_delay = (f32)object->group_member_index *
+                                              creature->start_stagger;
                         object->b3ce = 1;
                       } else {
                         ResetAICreature((GameObject_s *)object,
@@ -349,8 +348,8 @@ void FUN_0043acd0(void) {
             if (creature->activation_type == 1) {
               if (player == 0 ||
                   (player->area_mask &
-                   ((unsigned __int64)1
-                    << (i32)(creature->activate_area - system->areas_244))) == 0 ||
+                   ((unsigned __int64)1 << (i32)(creature->activate_area -
+                                                 system->areas_244))) == 0 ||
                   ((u8 *)Game_)[1] < creature->activation_difficulty)
                 alive = 0;
             }
@@ -433,8 +432,8 @@ void FUN_0043acd0(void) {
             GameObject_s *vehicle = object->last_takeover;
             if (vehicle != 0 &&
                 (vehicle->p1158 == 0 || vehicle->p1158 == object) &&
-                (vehicle->flags1fc & 0x1000) != 0 && vehicle->context_id != 0x2b &&
-                vehicle->dead == 0) {
+                (vehicle->flags1fc & 0x1000) != 0 &&
+                vehicle->context_id != 0x2b && vehicle->dead == 0) {
               Obj_GetSlotPos_004a3fc0((Obj_004a3fc0 *)vehicle,
                                       (nuvec_s *)&object->position);
               TakeOverGameObject((GameObject_s *)object,
@@ -501,8 +500,8 @@ void FUN_0043acd0(void) {
         }
       }
     } else if (g_unk009cb340 != 0 && (object->flags1fc & 0x1000) == 0 &&
-               object->b3c8 == 0xff && object->b3ce != 1 &&
-               object->b3ce != 3 && (object->flags1f8 & 0x4000) != 0) {
+               object->b3c8 == 0xff && object->b3ce != 1 && object->b3ce != 3 &&
+               (object->flags1f8 & 0x4000) != 0) {
       ProcessAIScript(MGO_SYS, object);
     }
   }
@@ -683,8 +682,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         }
       }
       if (part_debris != -1) {
-        AddPartDebris(WORLD->part_debris_sys, part_debris,
-                      &object->v80);
+        AddPartDebris(WORLD->part_debris_sys, part_debris, &object->v80);
       }
       BlowUpSnakeBody((SnakeObject_s *)obj);
     } else {
@@ -732,7 +730,8 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         while (object->packet_114c->count > 0) {
           AddVariableShotDebrisEffect(
               *(i32 *)(*(u8 **)&WORLD->effects->entries + 0x2a8),
-              &object->packet_114c->positions[object->packet_114c->count], 30, 0, 0);
+              &object->packet_114c->positions[object->packet_114c->count], 30,
+              0, 0);
           --object->packet_114c->count;
         }
       }
@@ -961,7 +960,8 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
       FreeTorpedoPacket(&object->packet_114c);
       object->packet_114c = NULL;
     }
-    if (VehicleArea != 0 && (object->player_index == 0 || object->player_index == 1)) {
+    if (VehicleArea != 0 &&
+        (object->player_index == 0 || object->player_index == 1)) {
       DebFreeInstantly(&g_unk0093a4c4[object->player_index]);
     }
     return 1;
@@ -970,7 +970,6 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
 }
 
 #undef object
-
 
 struct ANIMPACKET_s;
 
@@ -996,28 +995,35 @@ void PlayerTakeHit(GameObject_s *obj, GameObject_s *att) {
     void *b;
     void *c;
     void *d;
-    if (((GameObject_s *)att) != 0 && ((GameObject_s *)att)->context_id == 0x26 &&
+    if (((GameObject_s *)att) != 0 &&
+        ((GameObject_s *)att)->context_id == 0x26 &&
         ((GameObject_s *)att)->force_target == object) {
-      mask = ((GameObject_s *)att)->model->animation_configs[((GameObject_s *)att)->s9d0]->f4 &
+      mask = ((GameObject_s *)att)
+                 ->model->animation_configs[((GameObject_s *)att)->s9d0]
+                 ->f4 &
              0x1c000000;
     } else {
       mask = 0;
     }
     p = object->model;
     a = p->model_data_b[0x3d];
-    if (a != 0 && (mask == 0 || (p->animation_configs[0x3d]->f4 & mask & 0x1c000000))) {
+    if (a != 0 &&
+        (mask == 0 || (p->animation_configs[0x3d]->f4 & mask & 0x1c000000))) {
       list[n++] = 0x3d;
     }
     b = p->model_data_b[0x3e];
-    if (b != 0 && (mask == 0 || (p->animation_configs[0x3e]->f4 & mask & 0x1c000000))) {
+    if (b != 0 &&
+        (mask == 0 || (p->animation_configs[0x3e]->f4 & mask & 0x1c000000))) {
       list[n++] = 0x3e;
     }
     c = p->model_data_b[0x165];
-    if (c != 0 && (mask == 0 || (p->animation_configs[0x165]->f4 & mask & 0x1c000000))) {
+    if (c != 0 &&
+        (mask == 0 || (p->animation_configs[0x165]->f4 & mask & 0x1c000000))) {
       list[n++] = 0x165;
     }
     d = p->model_data_b[0xb8];
-    if (d != 0 && (mask == 0 || (p->animation_configs[0xb8]->f4 & mask & 0x1c000000))) {
+    if (d != 0 &&
+        (mask == 0 || (p->animation_configs[0xb8]->f4 & mask & 0x1c000000))) {
       list[n++] = 0xb8;
     }
     if (n <= 0) {
@@ -1045,8 +1051,9 @@ void PlayerTakeHit(GameObject_s *obj, GameObject_s *att) {
     SetFlicker(obj, 0.4f);
     return;
   }
-  if (animation != -1 && (g_unk00960578 == -1 || (state != g_unk00960578 &&
-                                                  !(object->flags1418 & 0x4000)))) {
+  if (animation != -1 &&
+      (g_unk00960578 == -1 ||
+       (state != g_unk00960578 && !(object->flags1418 & 0x4000)))) {
     i32 saved = object->b131c;
     f32 duration;
     if (object->context_id == 0x1b && object->force_target != 0 &&
@@ -1116,7 +1123,8 @@ i32 StunGameObject(GameObject_s *obj, GameObject_s *att, float duration,
         list[n++] = 0x123;
       }
     } else if (attacker != NULL && (attacker->b1fc & 0x80) &&
-               !(flags & 0x200) && NuRandFloat() < object->p54_54___->p24->f128) {
+               !(flags & 0x200) &&
+               NuRandFloat() < object->p54_54___->p24->f128) {
       if (object->model->model_data_b[0xba] != 0) {
         list[n++] = 0xba;
       }
@@ -1129,21 +1137,24 @@ i32 StunGameObject(GameObject_s *obj, GameObject_s *att, float duration,
     }
     if (animation == -1) {
       if (n == 0) {
-        if (object->model->model_data_b[0xa7] != 0 && object->model->model_data_b[0xaa] != 0) {
+        if (object->model->model_data_b[0xa7] != 0 &&
+            object->model->model_data_b[0xaa] != 0) {
           list[n++] = 0xa7;
         } else if (object->model->model_data_b[0xa7] != 0) {
           list[n++] = 0xa7;
         } else if (object->model->model_data_b[0xaa] != 0) {
           list[n++] = 0xaa;
         }
-        if (object->model->model_data_b[0xa8] != 0 && object->model->model_data_b[0xab] != 0) {
+        if (object->model->model_data_b[0xa8] != 0 &&
+            object->model->model_data_b[0xab] != 0) {
           list[n++] = 0xa8;
         } else if (object->model->model_data_b[0xa8] != 0) {
           list[n++] = 0xa8;
         } else if (object->model->model_data_b[0xab] != 0) {
           list[n++] = 0xab;
         }
-        if (object->model->model_data_b[0xa9] != 0 && object->model->model_data_b[0xac] != 0) {
+        if (object->model->model_data_b[0xa9] != 0 &&
+            object->model->model_data_b[0xac] != 0) {
           list[n++] = 0xa9;
         } else if (object->model->model_data_b[0xa9] != 0) {
           list[n++] = 0xa9;

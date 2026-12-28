@@ -65,85 +65,83 @@ typedef struct SOCKSEGMENT_s { // size 0x80
   f32 distance_from_start;     // 0x7c
 } SOCKSEGMENT;
 
-
-
 typedef struct SOCK_s {
-  NUGSPLINE *cam; // 0x0
-  NUGSPLINE *a; // 0x4
-  NUGSPLINE *b; // 0x8
-  NUGSPLINE *c; // 0xc
-  NUGSPLINE *d; // 0x10
-  NUGSPLINE *mid; // 0x14
-  NUGSPLINE *left; // 0x18
-  NUGSPLINE *right; // 0x1c
-  NUGSPLINE *look; // 0x20
+  NUGSPLINE *cam;     // 0x0
+  NUGSPLINE *a;       // 0x4
+  NUGSPLINE *b;       // 0x8
+  NUGSPLINE *c;       // 0xc
+  NUGSPLINE *d;       // 0x10
+  NUGSPLINE *mid;     // 0x14
+  NUGSPLINE *left;    // 0x18
+  NUGSPLINE *right;   // 0x1c
+  NUGSPLINE *look;    // 0x20
   NUGSPLINE *lateral; // 0x24
   NUGSPLINE *trackin; // 0x28
-  NUGSPLINE *limit; // 0x2c
-  u16 length; // 0x30
-  u8 valid; // 0x32
+  NUGSPLINE *limit;   // 0x2c
+  u16 length;         // 0x30
+  u8 valid;           // 0x32
   union {
-    u8 looped; // 0x33
+    u8 looped;  // 0x33
     u8 looping; // 0x33
   };
-  SOCKSEGMENT *segments; // 0x34
+  SOCKSEGMENT *segments;  // 0x34
   SOCKROT *cam_rotations; // 0x38
   SOCKROT *mid_rotations; // 0x3c
-  NUVEC min; // 0x40
-  NUVEC max; // 0x4c
-  NUVEC center; // 0x58
-  f32 extent; // 0x64
-  u16 flags; // 0x68, (0x100 = turned off)
+  NUVEC min;              // 0x40
+  NUVEC max;              // 0x4c
+  NUVEC center;           // 0x58
+  f32 extent;             // 0x64
+  u16 flags;              // 0x68, (0x100 = turned off)
   u8 pad_6a[0x6d - 0x6a];
-  u8 look_ahead_segments; // 0x6d
-  u16 input_yaw; // 0x6e
-  u8 pad70[0x74 - 0x70]; // 0x70
-  f32 mid_force_inner_radius; // 0x74, saga-pc socksys.h
-  f32 mid_force_outer_radius; // 0x78, saga-pc socksys.h
-  f32 look_scale; // 0x7c
-  f32 look_width; // 0x80
-  f32 look_height; // 0x84
-  f32 look_ratio_xz; // 0x88
-  f32 look_ratio_y; // 0x8c
-  f32 camera_position_seek; // 0x90
-  f32 camera_angle_seek; // 0x94
-  f32 loop_length; // 0x98
-  f32 camera_local_x_ratio; // 0x9c
-  f32 camera_vertical_ratio; // 0xa0
-  f32 camera_lateral_ratio; // 0xa4
-  NUVEC camera_arena_offset; // 0xa8, saga-pc socksys.h
-  f32 camera_rail_offset; // 0xb4, saga-pc socksys.h
-  NUVEC camera_arena_blend; // 0xb8, saga-pc socksys.h
-  f32 camera_distance_to_target; // 0xc4
-  f32 camera_pullback_ratio; // 0xc8
-  f32 single_player_pullback; // 0xcc
-  f32 two_player_pullback; // 0xd0
+  u8 look_ahead_segments;         // 0x6d
+  u16 input_yaw;                  // 0x6e
+  u8 pad70[0x74 - 0x70];          // 0x70
+  f32 mid_force_inner_radius;     // 0x74, saga-pc socksys.h
+  f32 mid_force_outer_radius;     // 0x78, saga-pc socksys.h
+  f32 look_scale;                 // 0x7c
+  f32 look_width;                 // 0x80
+  f32 look_height;                // 0x84
+  f32 look_ratio_xz;              // 0x88
+  f32 look_ratio_y;               // 0x8c
+  f32 camera_position_seek;       // 0x90
+  f32 camera_angle_seek;          // 0x94
+  f32 loop_length;                // 0x98
+  f32 camera_local_x_ratio;       // 0x9c
+  f32 camera_vertical_ratio;      // 0xa0
+  f32 camera_lateral_ratio;       // 0xa4
+  NUVEC camera_arena_offset;      // 0xa8, saga-pc socksys.h
+  f32 camera_rail_offset;         // 0xb4, saga-pc socksys.h
+  NUVEC camera_arena_blend;       // 0xb8, saga-pc socksys.h
+  f32 camera_distance_to_target;  // 0xc4
+  f32 camera_pullback_ratio;      // 0xc8
+  f32 single_player_pullback;     // 0xcc
+  f32 two_player_pullback;        // 0xd0
   f32 camera_height_above_ground; // 0xd4
-  f32 camera_shake; // 0xd8
-  u32 overlap_exclusion_mask[1]; // 0xdc
-  char name[0x10]; // 0xe0
-  f32 overlap_blend_ratio; // 0xf0
-  struct nuhspecial_s *objects; // 0xf4
-  u16 object_count; // 0xf8
+  f32 camera_shake;               // 0xd8
+  u32 overlap_exclusion_mask[1];  // 0xdc
+  char name[0x10];                // 0xe0
+  f32 overlap_blend_ratio;        // 0xf0
+  struct nuhspecial_s *objects;   // 0xf4
+  u16 object_count;               // 0xf8
   u8 pad_fa[0xfc - 0xfa];
   struct {
     u8 value;
     i8 edge;
-  } blend_entries[4]; // 0xfc
-  i32 blend_count; // 0x104
-  f32 f108; // 0x108
-  f32 f10c; // 0x10c
-  f32 f110; // 0x110
-  f32 f114; // 0x114
-  f32 f118; // 0x118
-  f32 f11c; // 0x11c
+  } blend_entries[4];           // 0xfc
+  i32 blend_count;              // 0x104
+  f32 f108;                     // 0x108
+  f32 f10c;                     // 0x10c
+  f32 f110;                     // 0x110
+  f32 f114;                     // 0x114
+  f32 f118;                     // 0x118
+  f32 f11c;                     // 0x11c
   f32 camera_tilt_angle_change; // 0x120, saga-pc socksys.h
-  f32 camera_tilt_angle_rate; // 0x124, saga-pc socksys.h
-  f32 f128; // 0x128
-  i32 f12c; // 0x12c
-  f32 f130; // 0x130
-  i32 f134; // 0x134
-  i32 f138; // 0x138
+  f32 camera_tilt_angle_rate;   // 0x124, saga-pc socksys.h
+  f32 f128;                     // 0x128
+  i32 f12c;                     // 0x12c
+  f32 f130;                     // 0x130
+  i32 f134;                     // 0x134
+  i32 f138;                     // 0x138
   struct {
     iptr id;
     char name[0x20];
@@ -154,7 +152,7 @@ typedef struct SOCK_s {
 typedef struct SOCKSYS_s {
   union {
     SOCK *socks; // 0x0
-    void *data; // 0x0
+    void *data;  // 0x0
   };
   i32 count; // 0x4
 } SOCKSYS;
@@ -585,7 +583,6 @@ void SockSysFindInScene(SOCKSYS *sock_sys, NUGSCN *gscn) {
     }
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0067eb60
 SOCKSYS_s *SockSysInit(u8 **cursor, u8 *end, void *scene) {
@@ -1636,7 +1633,6 @@ void Unk_00680ab0(NUFPAR *parser, void *) {
   sockpar_sock->f11c = NuFParGetFloat(parser);
 }
 
-
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x00680ad0
 void SockCamATSTTILT(NUFPAR *parser, void *) {
@@ -1669,10 +1665,9 @@ i32 SockParCamCutPlayerReset(NUFPAR *parser, void *) {
   ((SOCK_s *)sockpar_sock)->e[((SOCK_s *)sockpar_sock)->f138].id =
       NuFParGetInt(parser);
   NuFParGetWord(parser);
-  return NuStrCpy(((SOCK_s *)sockpar_sock)
-                      ->e[((SOCK_s *)sockpar_sock)->f138++]
-                      .name,
-                  parser->word_buf);
+  return NuStrCpy(
+      ((SOCK_s *)sockpar_sock)->e[((SOCK_s *)sockpar_sock)->f138++].name,
+      parser->word_buf);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad39dc

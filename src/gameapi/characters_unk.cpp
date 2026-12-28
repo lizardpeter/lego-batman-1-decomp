@@ -332,8 +332,6 @@ NUGSCN *IconScene_FindById(i32 id) {
 
 char *LevelObject_FindNameFromIndex(i32 index);
 
-
-
 // FUNCTION: LEGOBATMAN 0x0061f6b0
 void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
                      VARIPTR *buf_end) {
@@ -476,7 +474,8 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
       if (id != -1) {
         scene = IconScene_FindById(id);
         if (scene != 0) {
-          NuSpecialFind(scene, &local, ((LEVELOBJECT *)ObjTabList)[idx].name, 1);
+          NuSpecialFind(scene, &local, ((LEVELOBJECT *)ObjTabList)[idx].name,
+                        1);
           goto check;
         }
       }
@@ -705,7 +704,6 @@ struct HOSECHARDATA_s {
   u8 hose_locator; // 0x204, 0xff = none
 };
 
-
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00acb814
 numtl_s *g_hoseMtl;
@@ -791,7 +789,6 @@ void DrawHose(GameObject_s *object) {
 void Unk_InlineUser_characters_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
-
 
 // FUNCTION: LEGOBATMAN 0x00620410
 void CharacterBitsAlloc(uptr *cursor) {

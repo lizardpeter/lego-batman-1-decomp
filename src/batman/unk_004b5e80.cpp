@@ -124,8 +124,6 @@ void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b,
   }
 }
 
-
-
 struct Unk4b62e0Mid {
   char pad0[0x564];
   i32 f564;
@@ -193,14 +191,15 @@ i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32, i32) {
   }
   c = ((GameObject_s *)pa)->base[376] & 5;
   ((GameObject_s *)pa)->f_15ae = c;
-  ((GameObject_s *)pa)->flags1f8 = (~(i32)c & ((GameObject_s *)pa)->flags1f8) | 4;
+  ((GameObject_s *)pa)->flags1f8 =
+      (~(i32)c & ((GameObject_s *)pa)->flags1f8) | 4;
   c = ((GameObject_s *)pb)->base[376] & 5;
   ((GameObject_s *)pb)->f_15ae = c;
-  ((GameObject_s *)pb)->flags1f8 = (~(i32)c & ((GameObject_s *)pb)->flags1f8) | 4;
+  ((GameObject_s *)pb)->flags1f8 =
+      (~(i32)c & ((GameObject_s *)pb)->flags1f8) | 4;
   ((GameObject_s *)pb)->c15c7 = 3;
   return 1;
 }
-
 
 struct Unk5e6150Obj;
 void Hint_SetComplete(i32 id);

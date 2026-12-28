@@ -246,7 +246,6 @@ struct AntObject { // size 0x1648
   char pad1534[0x1648 - 0x1534];
 };
 
-
 struct AIANTINODE;
 struct Unk00419830Vec;
 void *GetUnk00936168();
@@ -326,7 +325,7 @@ void GameAntinode_Update(void *opaque_system) {
     }
     if (found) {
       active = (AIANTINODE *)AIAntinodeCreateSingleFrame(&node->position,
-                                                            node->radius);
+                                                         node->radius);
       if (active) {
         active->base_radius = node->extent_x;
         active->base_height = node->extent_z;

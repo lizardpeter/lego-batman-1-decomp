@@ -54,19 +54,19 @@ typedef struct TELEPORT_s {
   nuvec_s v64; // 0x64
   nuvec_s v70; // 0x70
   nuvec_s v7c; // 0x7c
-  f32 f88; // 0x88
-  f32 f8c; // 0x8c
-  f32 f90; // 0x90
-  f32 f94; // 0x94
-  f32 f98; // 0x98
-  f32 f9c; // 0x9c
+  f32 f88;     // 0x88
+  f32 f8c;     // 0x8c
+  f32 f90;     // 0x90
+  f32 f94;     // 0x94
+  f32 f98;     // 0x98
+  f32 f9c;     // 0x9c
   u8 pad_a0[0xaa - 0xa0];
-  u16 saa; // 0xaa
-  u16 sac; // 0xac
-  u16 sae; // 0xae
+  u16 saa;        // 0xaa
+  u16 sac;        // 0xac
+  u16 sae;        // 0xae
   u8 visible : 1; // 0xb0:0
   u8 enabled : 1; // 0xb0:1, bit 1
-  u8 active : 1; // 0xb0:2, bit 2, occupied
+  u8 active : 1;  // 0xb0:2, bit 2, occupied
   u8 pad_b1[0xb4 - 0xb1];
   nuhspecial_s special_b4; // 0xb4
   nuhspecial_s special_c0; // 0xc0
@@ -80,11 +80,11 @@ typedef struct TELEPORT_s {
     };
   };
   numtx_s mtx[2]; // 0xec
-  u16 s16c; // 0x16c
-  u16 s16e; // 0x16e
-  u16 s170; // 0x170
-  u16 s172; // 0x172
-  f32 f174; // 0x174
+  u16 s16c;       // 0x16c
+  u16 s16e;       // 0x16e
+  u16 s170;       // 0x170
+  u16 s172;       // 0x172
+  f32 f174;       // 0x174
 } TELEPORT;
 
 typedef struct TELEPORTPROGRESS_s {
@@ -368,7 +368,6 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ad2614
 i32 g_unk00ad2614;
 
-
 // FUNCTION: LEGOBATMAN 0x0066cc20
 TELEPORT *FUN_0066cc20(GameObject_s *object, f32 range, TELEPORT *only) {
   TELEPORT *t = WORLD->teleports;
@@ -420,7 +419,6 @@ TELEPORT *FUN_0066cc20(GameObject_s *object, f32 range, TELEPORT *only) {
   return best;
 }
 
-
 struct Obj0066ce30Inner {
   char pad0[0xae];
   u8 fae;
@@ -467,14 +465,17 @@ struct CHARACTERMODEL_s;
 
 // FUNCTION: LEGOBATMAN 0x0066cec0
 static void FUN_0066cec0(char *o, i32 to, i32 from) {
-  if ((*(i32 ***)&((GameObject_s *)o)->model)[3][((GameObject_s *)o)->s9d0] != 0) {
+  if ((*(i32 ***)&((GameObject_s *)o)->model)[3][((GameObject_s *)o)->s9d0] !=
+      0) {
     f32 speed =
         AnimSpeedZ(((GameObject_s *)o)->model, ((GameObject_s *)o)->s9d0);
     if (speed != 0.0f) {
       ((GameObject_s *)o)->f998 =
-          NuVecXZDist((nuvec_s *)(*(char **)&((GameObject_s *)o)->det + to * 12 + 0x40),
-                      (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + from * 12 + 0x40),
-                      0) /
+          NuVecXZDist(
+              (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + to * 12 + 0x40),
+              (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + from * 12 +
+                          0x40),
+              0) /
           NuFabs(speed);
       return;
     }
@@ -669,7 +670,8 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           O66D(f32, 0x98c) = 0.0f;
           O66D(i8, 0x9db) = (i8)0xff;
           done = 1;
-          AlertSurroundingCreatures((AiAlertObj *)o, &((GameObject_s *)o)->v80, 0);
+          AlertSurroundingCreatures((AiAlertObj *)o, &((GameObject_s *)o)->v80,
+                                    0);
         }
       }
       blend = 1.0f - O66D(f32, 0x98c) / O66D(f32, 0x998);
@@ -678,9 +680,12 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       pa = t + start * 12 + 0x40;
       pb = t + end * 12 + 0x40;
       tgt.x = (*(f32 *)(pb) - *(f32 *)(pa)) * blend + *(f32 *)(pa);
-      tgt.y = (*(f32 *)(pb + 4) - ((nuvec_s *)pa)->min[1]) * blend + ((nuvec_s *)pa)->min[1];
-      tgt.z = (*(f32 *)(pb + 8) - ((nuvec_s *)pa)->min[2]) * blend + ((nuvec_s *)pa)->min[2];
-      SeekVec(&((GameObject_s *)o)->position, &((GameObject_s *)o)->position, &tgt, 10.0f);
+      tgt.y = (*(f32 *)(pb + 4) - ((nuvec_s *)pa)->min[1]) * blend +
+              ((nuvec_s *)pa)->min[1];
+      tgt.z = (*(f32 *)(pb + 8) - ((nuvec_s *)pa)->min[2]) * blend +
+              ((nuvec_s *)pa)->min[2];
+      SeekVec(&((GameObject_s *)o)->position, &((GameObject_s *)o)->position,
+              &tgt, 10.0f);
       ((GameObject_s *)o)->velocity = g_unk00ab056c.v000_2;
       O66D(f32, 0x60) += blend * 0.0025f;
       if (done) {
@@ -812,8 +817,6 @@ void ClearInnerFlag4(ClearFlagObj *o) {
     }
   }
 }
-
-
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960

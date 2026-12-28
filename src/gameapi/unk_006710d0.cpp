@@ -43,8 +43,6 @@ struct FadeSystem : FADEINFO_s {
 
 struct nuvec_s;
 
-
-
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
@@ -66,7 +64,6 @@ void DrawStillScreen(i32 a);
 extern "C" void DrawPauseScreenWipe(void);
 
 struct numtl_s;
-
 
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene();
@@ -119,7 +116,8 @@ void FadeSystem_PlayWipeSfx() {
   LEVELDATA_s *area = ((WORLDINFO_s *)WORLD)->current_level;
   if (((WORLDINFO_s *)WORLD)->current_level == 0)
     return;
-  if ((((WORLDINFO_s *)WORLD)->current_level->flags & 0x1000000) && g_unk00acb070 != 0)
+  if ((((WORLDINFO_s *)WORLD)->current_level->flags & 0x1000000) &&
+      g_unk00acb070 != 0)
     return;
   if (CUTSTOPGAME != 0)
     return;

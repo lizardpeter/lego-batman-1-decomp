@@ -99,11 +99,11 @@ struct Unk0040e190Slots {
 struct Unk40e510Inner {
   char pad0[0x50]; // 0x0
   union {
-    char **f50; // 0x50
+    char **f50;              // 0x50
     Unk0040e190Slots *slots; // 0x50
   };
   union {
-    char pad54[0x2c]; // 0x54
+    char pad54[0x2c];    // 0x54
     Unk0040e190Ref *ref; // 0x54
   };
   nuvec_s pos80; // 0x80
@@ -112,8 +112,6 @@ struct Unk40e510Inner {
   u8 pad_9dc[0xbc8 - 0x9dc];
   nuvec_s vecs[1]; // 0xbc8
 };
-
-
 
 // GLOBAL: LEGOBATMAN 0x009be678
 Unk_009be678_s g_unk009be678;
@@ -138,8 +136,6 @@ static i32 FUN_0040d5f0(Unk_009be678_s *g, iptr id) {
 }
 
 struct CHEAT_s;
-
-
 
 // FUNCTION: LEGOBATMAN 0x0040d670
 static i32 FUN_0040d670(Unk_009be678_s *b, void *selected, i32 type) {
@@ -182,7 +178,6 @@ typedef struct DETONATOR_s {
   u8 pad34[0x60 - 0x34];
 } DETONATOR_s;
 DETONATOR_s *DetonatorSys_GetList(int *count);
-
 
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
@@ -242,7 +237,8 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
   WORLDINFO_s *world = (WORLDINFO_s *)w;
   GameObject_s *object = (GameObject_s *)obj;
   nuvec_s delta;
-  Unk_009be678_s *batarang = *(Unk_009be678_s **)&((GameObject_s *)obj)->sock_pos;
+  Unk_009be678_s *batarang =
+      *(Unk_009be678_s **)&((GameObject_s *)obj)->sock_pos;
   i32 selected_type = -1;
   i32 platform = -1;
   nuvec_s forward;
@@ -338,7 +334,8 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         if (FUN_0040d5f0((Unk_009be678_s *)batarang, (iptr)detonator))
           continue;
         if (Unk_Fabs_0040d7a0(detonator->screen_x -
-                              *(f32 *)&batarang->slots_0[11].type) < (f64)0.1f &&
+                              *(f32 *)&batarang->slots_0[11].type) <
+                (f64)0.1f &&
             Unk_Fabs_0040d7a0(detonator->screen_y -
                               *(f32 *)((char *)batarang + 0xe4)) < (f64)0.1f) {
           distance = NuVecDistSqr((nuvec_s *)&detonator->v0c,
@@ -466,43 +463,57 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
 void FUN_0040e1e0(char *object, i32 mode) {
   (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->owner = object;
   (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->inFlight = 1;
-  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->currentTarget = 0;
-  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->flightTime = 0.0f;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->currentTarget =
+      0;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->flightTime =
+      0.0f;
   f32 scale = Cheat_IsOn(&Cheat[65]) ? 2.0f : 1.0f;
-  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.velocity.x =
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+      ->state.velocity.x =
       (f32)(NuSinApprox(((GameObject_s *)object)->move_angle) * 4.0 * scale);
-  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.velocity.y =
-      (f32)(((GameObject_s *)object)->vel[1] * 0.5);
-  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.velocity.z =
-      (f32)(NuSinApprox(((GameObject_s *)object)->move_angle + 0x4000) * 4.0 * scale);
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+      ->state.velocity.y = (f32)(((GameObject_s *)object)->vel[1] * 0.5);
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+      ->state.velocity.z =
+      (f32)(NuSinApprox(((GameObject_s *)object)->move_angle + 0x4000) * 4.0 *
+            scale);
   HitRumble((GameObject_s *)object);
   Hint_SetComplete(0x19b);
-  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.position =
-      ((GameObject_s *)object)->v80;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+      ->state.position = ((GameObject_s *)object)->v80;
   if (((GameObject_s *)object)->flags1310_1310 & 0x20) {
     i32 i = Unk_SelectIndex_0040e190((Unk40e510Inner *)object);
     if (i != -1 &&
         ((Unk0040e190Slots *)((GameObject_s *)object)->f50)->slots[i] != 0) {
-      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.position =
-          *(nuvec_s *)(object + 0xbc8 + i * 0x40);
+      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+          ->state.position = *(nuvec_s *)(object + 0xbc8 + i * 0x40);
     }
   }
-  if ((*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count == 0 && mode == 2) {
+  if ((*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count ==
+          0 &&
+      mode == 2) {
     FUN_0040d7a0(WORLD, object, 1);
-    if ((*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count == 0) {
+    if ((*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count ==
+        0) {
       (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
-          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count]
-          .fallback.x = (f32)(NuSinApprox(((GameObject_s *)object)->move_angle) * 2.0 +
-                              ((GameObject_s *)object)->pos_80[0]);
+          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+                      ->count]
+          .fallback.x =
+          (f32)(NuSinApprox(((GameObject_s *)object)->move_angle) * 2.0 +
+                ((GameObject_s *)object)->pos_80[0]);
       (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
-          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count]
+          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+                      ->count]
           .fallback.y = ((GameObject_s *)object)->pos_80[1];
       (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
-          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count]
+          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+                      ->count]
           .fallback.z =
-          (f32)(NuSinApprox(((GameObject_s *)object)->move_angle + 0x4000) * 2.0 +
+          (f32)(NuSinApprox(((GameObject_s *)object)->move_angle + 0x4000) *
+                    2.0 +
                 ((GameObject_s *)object)->pos_80[2]);
-      BatarangView40e1e0 *b = *(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos;
+      BatarangView40e1e0 *b =
+          *(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos;
       b->slots[b->count].object = &b->slots[b->count].fallback;
       b = *(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos;
       b->slots[b->count].type = 3;
@@ -666,8 +677,8 @@ void FUN_0040e830(char *o) {
       *(i32 *)(*(char **)&((GameObject_s *)o)->model->tab + 0x588) != 0) {
     ((GameObject_s *)o)->s9d0 = 0x162;
   }
-  ((GameObject_s *)o)->f998 =
-      AnimDuration(((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, 0.0f, 0.0f, 1);
+  ((GameObject_s *)o)->f998 = AnimDuration(
+      ((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, 0.0f, 0.0f, 1);
   if (((GameObject_s *)o)->f998 <= 0.0f) {
     ((GameObject_s *)o)->f998 = 0.5f;
   }
@@ -1021,7 +1032,6 @@ void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x0040f450
 void FUN_0040f450(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
@@ -1141,8 +1151,8 @@ i32 Batarang_UpdateHint(void *hint) {
 
 struct Unk40f840Obj {
   char pad0[0x50]; // 0x0
-  char *f50; // 0x50
-  char *f54; // 0x54
+  char *f50;       // 0x50
+  char *f54;       // 0x54
   u8 pad_58[0x98c - 0x58];
   f32 f98c; // 0x98c
   u8 pad_990[0x9d0 - 0x990];
@@ -1241,10 +1251,13 @@ void Unk0040fa30(char *obj, ADDGAMEMSG *msg, u8 alpha, f32 scale) {
   if (i > 0) {
     i32 j = i * 2;
     do {
-      if (NuVecDistSqr((nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + i * 12 + 0xec),
-                       (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + i * 12 + 0xe0),
+      if (NuVecDistSqr((nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos +
+                                   i * 12 + 0xec),
+                       (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos +
+                                   i * 12 + 0xe0),
                        0) != 0.0f) {
-        msg->position = (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + i * 12 + 0xec);
+        msg->position = (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos +
+                                    i * 12 + 0xec);
         msg->alpha = (u8)(NuPowCached(0.75f, (f32)j) *
                           ((g_unk00a96078 * (f64)0.2f + (f64)0.8f) * 128.0));
         AddGameMsg((ADDGAMEMSG_s *)msg);
@@ -1253,7 +1266,8 @@ void Unk0040fa30(char *obj, ADDGAMEMSG *msg, u8 alpha, f32 scale) {
       i--;
     } while (i > 0);
   }
-  msg->position = (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + 0xe0);
+  msg->position =
+      (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + 0xe0);
   msg->alpha = alpha;
   AddGameMsg((ADDGAMEMSG_s *)msg);
 }
@@ -1292,7 +1306,8 @@ void FUN_0040fc20(GameObject_s *o_) {
     OB(u32, 0x130c) |= 0x1000000;
     if (OB(f32, 0x1270) >= 0.25f) {
       Unk_0040f840((Unk40f840Obj *)o);
-    } else if (AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 0, 0)) {
+    } else if (AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 0,
+                           0)) {
       if (*(f32 *)(OB(char *, 0x112c) + 0x28) > 0.0f && OB(u8, 0x9db) == 0x50) {
         OB(u8, 0x9db) = 0xff;
       } else {
@@ -1339,7 +1354,8 @@ void FUN_0040fc20(GameObject_s *o_) {
                  OB(f32, 0x98c) < 0.3f;
       if (hold) {
         if ((*(i32 **)(OB(char *, 0x50) + 0xc))[OB(i16, 0x9d0)] == 0 ||
-            AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 1, 0)) {
+            AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 1,
+                        0)) {
           OB(f32, 0x98c) = OB(f32, 0x98c) + FRAMETIME;
           f32 fx = *(f32 *)(OB(char *, 0x112c) + 0x2c) * 1.25;
           f32 fy = *(f32 *)(OB(char *, 0x112c) + 0x30) * 1.25;
@@ -1442,8 +1458,8 @@ void FUN_0040fc20(GameObject_s *o_) {
                  OB(f32, 0x98c) >= 0.3f && st == 0x4d) {
         OB(u8, 0x9db) = 0xff;
       } else if ((*(i32 **)(OB(char *, 0x50) + 0xc))[OB(i16, 0x9d0)] == 0 ||
-                 (anim = AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 1,
-                                     0)) != 0) {
+                 (anim = AnimPlaying(&((GameObject_s *)o)->anim_packet,
+                                     OB(i16, 0x9d0), 1, 0)) != 0) {
         OB(f32, 0x98c) = OB(f32, 0x98c) + FRAMETIME;
         if (OB(f32, 0x98c) >= OB(f32, 0x998)) {
           if (OB(u8, 0x9db) == 0x4d) {

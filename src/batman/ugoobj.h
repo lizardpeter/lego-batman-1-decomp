@@ -82,7 +82,7 @@ struct UgoObj {
   u8 pad20[0x10f0 - 0x10d8];
   nuvec_s screen_position; // 0x10f0
   u8 pad21[0x112c - 0x10fc];
-  char *pad112c;          // 0x112c
+  char *pad112c;                 // 0x112c
   SOCKPOSITION_s *previous_sock; // 0x1130
   u8 pad22[0x1158 - 0x1134];
   void *p1158; // 0x1158

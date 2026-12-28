@@ -8,7 +8,7 @@
 
 typedef struct Unk_00ab056c_s { // size 0xc
   union {
-    u32 v000[3]; // 0x0
+    u32 v000[3];    // 0x0
     nuvec_s v000_2; // 0x0
     struct {
       u32 f_0; // 0x0

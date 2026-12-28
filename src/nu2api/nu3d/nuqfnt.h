@@ -32,25 +32,25 @@ typedef struct nuqfnt_render_data_s { // size 0x58
 struct vufntchar_s;
 struct vucharidx_s;
 struct vufntchar_s;
-struct vufnt_s {                              // size 0x4c
+struct vufnt_s { // size 0x4c
   u8 pad_0[0x6 - 0x0];
-  u16 flags; // 0x6
-  i32 size; // 0x8
-  i32 glyph_count; // 0xc
-  i32 unicode_count; // 0x10
-  f32 height; // 0x14
-  f32 baseline; // 0x18
-  f32 space_width; // 0x1c
-  i32 mode; // 0x20
-  f32 ic_gap; // 0x24
-  void *legacy_font; // 0x28
-  f32 *x_scale; // 0x2c
-  f32 *y_scale; // 0x30
-  VUFNTCHAR *glyphs; // 0x34
-  VUCHARIDX *unicode_map; // 0x38
-  void *hdr; // 0x3c
-  struct numtl_s *material; // 0x40
-  u32 *color_abgr; // 0x44
+  u16 flags;                                  // 0x6
+  i32 size;                                   // 0x8
+  i32 glyph_count;                            // 0xc
+  i32 unicode_count;                          // 0x10
+  f32 height;                                 // 0x14
+  f32 baseline;                               // 0x18
+  f32 space_width;                            // 0x1c
+  i32 mode;                                   // 0x20
+  f32 ic_gap;                                 // 0x24
+  void *legacy_font;                          // 0x28
+  f32 *x_scale;                               // 0x2c
+  f32 *y_scale;                               // 0x30
+  VUFNTCHAR *glyphs;                          // 0x34
+  VUCHARIDX *unicode_map;                     // 0x38
+  void *hdr;                                  // 0x3c
+  struct numtl_s *material;                   // 0x40
+  u32 *color_abgr;                            // 0x44
   struct nuqfnt_render_data_s *platform_data; // 0x48
 };
 typedef struct vufnt_s VUFNT;

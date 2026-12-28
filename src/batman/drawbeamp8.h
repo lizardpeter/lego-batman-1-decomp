@@ -20,7 +20,7 @@ struct DrawBeamP8 {
     i32 snow[15]; // 0x5b4
   };
   i32 leaf[15]; // 0x5f0
-  i32 effect; // 0x62c
+  i32 effect;   // 0x62c
   u8 pad_630[0x870 - 0x630];
   i32 e870; // 0x870
   u8 pad_874[0x8fc - 0x874];

@@ -47,16 +47,16 @@ struct TubeObj;
 struct CABLE_s {
   union {
     GameObject_s *source; // 0x0
-    TubeObj *source_0; // 0x0
+    TubeObj *source_0;    // 0x0
   };
   union {
     GameObject_s *target; // 0x4
-    TubeObj *target_4; // 0x4
+    TubeObj *target_4;    // 0x4
   };
   u8 pad0[0x0c - 0x08]; // 0x8
   union {
     GameObject_s *target2; // 0xc
-    TubeObj *target2_c; // 0xc, an obstacle
+    TubeObj *target2_c;    // 0xc, an obstacle
   };
   u8 pad_10[0x14 - 0x10];
   nuvec_s points[1]; // 0x14
@@ -69,23 +69,23 @@ struct CABLE_s {
     nuvec_s velocities_d4[16]; // 0xd4
   };
   f32 segment_lengths[15]; // 0x194
-  f32 max_length; // 0x1d0, 1e9 once latched
-  f32 total_length; // 0x1d4
+  f32 max_length;          // 0x1d0, 1e9 once latched
+  f32 total_length;        // 0x1d4
   u8 pad_1d8[0x1e0 - 0x1d8];
-  f32 pull_time; // 0x1e0
-  f32 latched_time; // 0x1e4
+  f32 pull_time;       // 0x1e0
+  f32 latched_time;    // 0x1e4
   u8 wrap_indices[15]; // 0x1e8
-  u8 point_count; // 0x1f7
-  u8 wrap_count; // 0x1f8
-  u8 flags1f9; // 0x1f9
+  u8 point_count;      // 0x1f7
+  u8 wrap_count;       // 0x1f8
+  u8 flags1f9;         // 0x1f9
   union {
     u8 flags1fa; // 0x1fa
     struct {
-      u8 active : 1; // 0x1fa:0
+      u8 active : 1;     // 0x1fa:0
       u8 can_detach : 1; // 0x1fa:1
-      u8 released : 1; // 0x1fa:2
+      u8 released : 1;   // 0x1fa:2
       u8 reeling_in : 1; // 0x1fa:3
-      u8 unused1fa : 4; // 0x1fa:4
+      u8 unused1fa : 4;  // 0x1fa:4
     };
   };
   u8 pad4[1]; // 0x1fb
@@ -164,8 +164,6 @@ CABLE_s *CreateCable2(GameObject_s *source, GameObject_s *target, i32 sfx,
   }
   return 0;
 }
-
-
 
 // FUNCTION: LEGOBATMAN 0x00416380
 void FUN_00416380(CABLE_s *c) {
@@ -429,8 +427,7 @@ void UpdateCables(void) {
               snapped = 1;
             } else {
               for (i = 0; i < HIGHGAMEOBJECT; i++) {
-                TubeObj *object =
-                    (TubeObj *)&((TubeObj *)Obj)[i];
+                TubeObj *object = (TubeObj *)&((TubeObj *)Obj)[i];
                 f32 line_distance;
                 f32 squared;
                 if (!(object->flags1fc & 1) || !(object->flags1fc & 0x1000) ||
@@ -438,8 +435,9 @@ void UpdateCables(void) {
                     (object->flags1fc & 0x80)) {
                   continue;
                 }
-                if (object->cable && (object->cable->target_4 == cable->target_4 ||
-                                      object->cable->target_4 == cable->source_0)) {
+                if (object->cable &&
+                    (object->cable->target_4 == cable->target_4 ||
+                     object->cable->target_4 == cable->source_0)) {
                   continue;
                 }
                 if (object == cable->source_0 ||
@@ -498,8 +496,8 @@ void UpdateCables(void) {
                     offset.y = 0.0f;
                   }
                   if (cable->target_4) {
-                    NuVecAdd(&cable->target_4->velocity, &cable->target_4->velocity,
-                             &offset);
+                    NuVecAdd(&cable->target_4->velocity,
+                             &cable->target_4->velocity, &offset);
                   }
                   if (cable->total_length > g_unk00936044) {
                     cable->pull_time += FRAMETIME;
@@ -519,8 +517,8 @@ void UpdateCables(void) {
                   }
                 }
                 if (cable->max_length == 1000000000.0) {
-                  NuVecSub(&cable->source_0->velocity, &cable->source_0->velocity,
-                           &source_impulse);
+                  NuVecSub(&cable->source_0->velocity,
+                           &cable->source_0->velocity, &source_impulse);
                 }
               }
             }
@@ -891,9 +889,8 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
   maximum.x = position->x + radius;
   maximum.z = position->z + radius;
   for (i = 0; i < HIGHGAMEOBJECT; ++i, ++candidate) {
-    if (candidate == (TubeObj *)source ||
-        !(candidate->flags1fc & 0x1000) || candidate->dead ||
-        candidate == (TubeObj *)Player[0] ||
+    if (candidate == (TubeObj *)source || !(candidate->flags1fc & 0x1000) ||
+        candidate->dead || candidate == (TubeObj *)Player[0] ||
         candidate == (TubeObj *)Player[1]) {
       continue;
     }
@@ -956,8 +953,7 @@ extern WORLDINFO_s *WORLD;
 void CableInitScale(void) {
   memset(g_unk009c44c0, 0, 0xfe0);
   WORLDINFO_s *w = (WORLDINFO_s *)WORLD;
-  if (w && w->level2 != 0 &&
-      (((WORLDINFO_s *)WORLD)->area->flags & 4)) {
+  if (w && w->level2 != 0 && (((WORLDINFO_s *)WORLD)->area->flags & 4)) {
     g_unk009c54ac = 0.15f;
   } else if (w->area == g_unk009ca900) {
     g_unk009c54ac = 0.7f;
@@ -980,9 +976,11 @@ GIZOBSTACLE_s *Unk_00418870(char *obj, iptr unused, f32 radius) {
   GIZOBSTACLE_s *result = 0;
   f32 best = 100000000.0f;
   nuvec_s tmp;
-  for (i32 i = 0; i < ((WORLDINFO_s *)WORLD)->giz_obstacle_sys->count; i++, s++) {
+  for (i32 i = 0; i < ((WORLDINFO_s *)WORLD)->giz_obstacle_sys->count;
+       i++, s++) {
     if (s && (s->f94 & 0x10) && s->f34->f18 != 2 && (s->fc8 & 1)) {
-      f32 d = NuVecDistSqr(&s->position, &((GameObject_s *)obj)->position, &tmp);
+      f32 d =
+          NuVecDistSqr(&s->position, &((GameObject_s *)obj)->position, &tmp);
       if (d < r2 && d < best) {
         best = d;
         result = s;
@@ -1010,7 +1008,8 @@ extern iptr VehicleArea;
 static __forceinline i32 CableUnkUsing(GameObject_s *go) {
   char *object = (char *)go;
   return object != 0 && (((GameObject_s *)object)->b1fc & 0x80) != 0 &&
-         ((GameObject_s *)object)->dead == 0 && (((GameObject_s *)object)->flags1310_1310 & 0x40) != 0;
+         ((GameObject_s *)object)->dead == 0 &&
+         (((GameObject_s *)object)->flags1310_1310 & 0x40) != 0;
 }
 
 static __forceinline i32 CableUnkIsType(GameObject_s *go, u16 type) {

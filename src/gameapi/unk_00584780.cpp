@@ -125,8 +125,8 @@ struct PartX { // size 0x250
   PART_ACTION stop_fn;          // 0x1d0
   PART_ACTION destroy_fn;       // 0x1d4
   PART_DRAW draw_fn;            // 0x1d8
-  iptr inline_debris_handle;     // 0x1dc
-  iptr *debris_handle;           // 0x1e0
+  iptr inline_debris_handle;    // 0x1dc
+  iptr *debris_handle;          // 0x1e0
   i32 *lighting_handle;         // 0x1e4
   i32 trail_effect_a;           // 0x1e8
   i32 trail_effect_b;           // 0x1ec
@@ -225,19 +225,24 @@ struct PART_EMIT {             // size 0x6c
   i32 trailing_state_words[8]; // 0x4c
 };
 
-
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00583800
 static void
 PartRuntimeDirectionalLightsPrivate(NUVEC *direction0, NUVEC *colour0,
                                     NUVEC *direction1, NUVEC *colour1,
                                     NUVEC *direction2, NUVEC *colour2) {
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[0] = *direction0;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[1] = *direction1;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[2] = *direction2;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[0] = *colour0;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[1] = *colour1;
-  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[2] = *colour2;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[0] =
+      *direction0;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[1] =
+      *direction1;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[2] =
+      *direction2;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[0] =
+      *colour0;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[1] =
+      *colour1;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[2] =
+      *colour2;
   NuRndrSetDirectionalLightsPS(direction0, colour0, direction1, colour1,
                                direction2, colour2);
 }
@@ -518,13 +523,16 @@ void PartRandomizeSeedsUnk(char *p) {
 // FUNCTION: LEGOBATMAN 0x00584270
 void FUN_00584270(char *p) {
   ((PartX *)p)->spin_rates[0] =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * ((PartX *)p)->rotation_parameters[3]) +
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) *
+            ((PartX *)p)->rotation_parameters[3]) +
       ((PartX *)p)->rotation_parameters[0];
   ((PartX *)p)->spin_rates[1] =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * ((PartX *)p)->rotation_parameters[4]) +
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) *
+            ((PartX *)p)->rotation_parameters[4]) +
       ((PartX *)p)->rotation_parameters[1];
   ((PartX *)p)->spin_rates[2] =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * ((PartX *)p)->rotation_parameters[5]) +
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) *
+            ((PartX *)p)->rotation_parameters[5]) +
       ((PartX *)p)->rotation_parameters[2];
 }
 
@@ -1750,7 +1758,18 @@ void FUN_005867a0(void) {
 
 struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x0095e070
-Unk_0095e070_s g_unk0095e070 = {{NULL}, NULL, {NULL}, NULL, {NULL}, 0.1f, 0.1f, -5.0f, 0.75f, {NULL}, -1, 0, NULL, {NULL}, {NULL}, NULL, {NULL}, {NULL}, NULL, NULL, NULL, NULL, NULL, 0xffffffff, 0, 0xffffffff, 0xffffffff, 0x42700000, 0x42700000, 0xffffffff, 0xffffffff, 0xffffffff, 0x3f800000, 0xffffffff, 0xffffffff, 0x49f42400, 0, 0xffffffff, 0x49f42400, 0.016666668f, 0xffffffff, 0, 0x3f800000, 0x3f800000, 0x3f800000, 0, 0, 0, 0, 0, 0, 0, {1.0f}, 0};
+Unk_0095e070_s g_unk0095e070 = {
+    {NULL},     NULL,       {NULL},     NULL,       {NULL},
+    0.1f,       0.1f,       -5.0f,      0.75f,      {NULL},
+    -1,         0,          NULL,       {NULL},     {NULL},
+    NULL,       {NULL},     {NULL},     NULL,       NULL,
+    NULL,       NULL,       NULL,       0xffffffff, 0,
+    0xffffffff, 0xffffffff, 0x42700000, 0x42700000, 0xffffffff,
+    0xffffffff, 0xffffffff, 0x3f800000, 0xffffffff, 0xffffffff,
+    0x49f42400, 0,          0xffffffff, 0x49f42400, 0.016666668f,
+    0xffffffff, 0,          0x3f800000, 0x3f800000, 0x3f800000,
+    0,          0,          0,          0,          0,
+    0,          0,          {1.0f},     0};
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);

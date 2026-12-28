@@ -154,7 +154,8 @@ void ShaderMtlDescFilter::FUN_00693340(nushadermtldesc_s const *desc_,
     f->b11 = 0;
     u8 b12;
     if ((Sh18(desc) & 1) == 0 && b10 == 0 &&
-        ((m = mtl->attribs.word >> 0xe & 3) == 0 || m == 2) && (a & 0x10) != 0) {
+        ((m = mtl->attribs.word >> 0xe & 3) == 0 || m == 2) &&
+        (a & 0x10) != 0) {
       b12 = 1;
     } else {
       b12 = 0;
@@ -162,7 +163,8 @@ void ShaderMtlDescFilter::FUN_00693340(nushadermtldesc_s const *desc_,
     f->b12 = b12;
     u8 b13;
     if ((Sh18(desc) & 1) == 0 && b10 == 0 &&
-        ((m = mtl->attribs.word >> 0xe & 3) == 0 || m == 2) && (a & 0x20) != 0) {
+        ((m = mtl->attribs.word >> 0xe & 3) == 0 || m == 2) &&
+        (a & 0x20) != 0) {
       b13 = 1;
     } else {
       b13 = 0;

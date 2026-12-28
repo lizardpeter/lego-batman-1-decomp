@@ -31,8 +31,6 @@ void Unk_InlineUser_0066e490(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stddef.h>
 #include <string.h>
 
-
-
 typedef struct PLUGPROGRESS_s {
   u32 visible_mask; // 0x00
   u32 active_mask;  // 0x04
@@ -202,7 +200,6 @@ i32 Plug_ActivateRev(GIZMO *gizmo, i32 value, i32 query) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
-
 
 struct Unk66e8b0Ent {
   char pad0[0x10];
@@ -375,8 +372,7 @@ void Plugs_Update(Unk66e9c0World *world, void *, f32) {
                   (plug->s22 & ((Unk66e9c0Techno *)p->techno)->mask) != 0 &&
                   (p->b9d9 == 2 || p->b9d9 == 3 || p->b9d9 == 6 ||
                    p->b9d9 == 7)) {
-                if (p->glow.glow_object == plug &&
-                    *((u8 *)p + 0xb82) == 0xf) {
+                if (p->glow.glow_object == plug && *((u8 *)p + 0xb82) == 0xf) {
                   target = 0.0f;
                 } else {
                   target = 1.0f;

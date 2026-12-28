@@ -17,7 +17,7 @@ struct IsAliveAIUnk_s {
       f32 radius; // 0x120, Action_BigJump jump_near_player
       u8 pad_124[0x13a - 0x124];
       u16 route_mask; // 0x13a, bit per special route index
-      u8 route; // 0x13c, 0xff = none
+      u8 route;       // 0x13c, 0xff = none
     };
     struct {
       u8 pad_0_[0xe4 - 0x0];

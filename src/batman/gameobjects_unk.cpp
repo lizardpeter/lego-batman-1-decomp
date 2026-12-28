@@ -423,10 +423,10 @@ struct Tab_004a3fc0 {
 };
 
 struct Obj_004a3fc0 {
-  char pad0[0x50]; // 0x0
+  char pad0[0x50];   // 0x0
   Tab_004a3fc0 *tab; // 0x50
   Mid_004a3fc0 *mid; // 0x54
-  i16 s58; // 0x58
+  i16 s58;           // 0x58
   u8 pad_5a[0x5c - 0x5a];
   f32 f5c; // 0x5c
   u8 pad_60[0x64 - 0x60];
@@ -1478,8 +1478,8 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
         !Grabber_IsActiveGrabber((GameObject_s *)candidate)) {
       continue;
     }
-    if (crane != 0 &&
-        !CraneDirtyHackCheck((GameObject_s *)object, (GameObject_s *)candidate)) {
+    if (crane != 0 && !CraneDirtyHackCheck((GameObject_s *)object,
+                                           (GameObject_s *)candidate)) {
       continue;
     }
     Obj004a4b70 *part = candidate->i1164 == 2 && candidate->part1160 != NULL

@@ -24,7 +24,6 @@ void Unk_006d24d0(...) {}
 
 typedef void nufpcomfn(struct nufpar_s *parser);
 
-
 // FUNCTION: LEGOBATMAN 0x006d25b0
 void Unk_006d25b0(void) {}
 

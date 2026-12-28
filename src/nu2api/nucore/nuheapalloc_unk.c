@@ -5,7 +5,8 @@
 #include "common.h"
 #include <stddef.h>
 
-void *NuHeapAllocAlignedNamed(void *heap, uptr size, uptr alignment, char *name);
+void *NuHeapAllocAlignedNamed(void *heap, uptr size, uptr alignment,
+                              char *name);
 
 // FUNCTION: LEGOBATMAN 0x006d8e70
 void *NuHeapAlloc(void *heap, u32 size) {

@@ -27,7 +27,6 @@ static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005ce710
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00abe2a0
 CHEATSYSTEM_s CheatSystem_Default;

@@ -83,7 +83,8 @@ void *FUN_00664ab0(void *world, char *player) {
   char *entry = ((WORLDINFO_s *)world)->ents_5230;
   void *result = 0;
   if (entry != 0) {
-    for (i = 0; i < ((WORLDINFO_s *)world)->gizmo_blowup_count; i++, entry += 0x12c) {
+    for (i = 0; i < ((WORLDINFO_s *)world)->gizmo_blowup_count;
+         i++, entry += 0x12c) {
       u32 flags = *(u32 *)(entry + 0xa0);
       if (flags & 1)
         continue;
@@ -124,7 +125,8 @@ void Unk_00664c20(char *o, iptr a, i32 *p) {
   ((GameObject_s *)o)->b9d9 = 1;
   ((GameObject_s *)o)->b9df = 0;
   ((GameObject_s *)o)->s9d0 = g_unk00961b0c;
-  dur = AnimDuration(((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, zero, zero, 1);
+  dur = AnimDuration(((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0,
+                     zero, zero, 1);
   ((GameObject_s *)o)->f98c = dur;
   if (p) {
     ((GameObject_s *)o)->f988 = 1.0f;
@@ -187,13 +189,14 @@ void FUN_00664e00(char *o) {
     GameObject_s **p = Player;
     do {
       char *t = (char *)*p;
-      if (t && (((GameObject_s *)t)->b1fc & 0x80) && ((GameObject_s *)t)->dead == 0) {
+      if (t && (((GameObject_s *)t)->b1fc & 0x80) &&
+          ((GameObject_s *)t)->dead == 0) {
         dist = NuFabs(
             NuVecDist(&((GameObject_s *)t)->v80, (nuvec_s *)pos, (nuvec_s *)d));
-        if (dist <
-            (*p)->radius + *(f32 *)(o + 0xe0) + (f64)0.1f) {
+        if (dist < (*p)->radius + *(f32 *)(o + 0xe0) + (f64)0.1f) {
           ObjHitObj((GameObject_s *)pl, *p, 2, 0, 0, 1);
-          NewRumble((nupad_s *)*((GameObject_s *)pl)->f_112c__________, 0.5f, 0);
+          NewRumble((nupad_s *)*((GameObject_s *)pl)->f_112c__________, 0.5f,
+                    0);
           NewBuzz((nupad_s *)*((GameObject_s *)pl)->f_112c__________, 0.1f, 0);
         }
       }
@@ -282,8 +285,10 @@ void FUN_00665120(char *o) {
   part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   part.w[0] = (uptr)m;
   *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x11e) = (i8)g_unk00967d08;
-  *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);
-  *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x120) = (i8)(NuRandFloat() * g_unk00967d04);
+  *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x11f) =
+      (i8)(NuRandFloat() * g_unk00967d00);
+  *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x120) =
+      (i8)(NuRandFloat() * g_unk00967d04);
   *(u32 *)(*(char **)&((GameObject_s *)o)->det + 0xa0) |= 0x40000000;
   if (((GameObject_s *)o)->f988 == 0.0f) {
     vel[0] = -NuSinApprox(((GameObject_s *)o)->yaw58) * g_unk00967cf8;
@@ -301,7 +306,8 @@ void FUN_00665120(char *o) {
   if (((GameObject_s *)o)->f988 != 0.0f) {
     part.w[11] = 0x8019;
   }
-  if (g_unk00ad10a4 != 0 || (*(u8 *)(*(char **)&((GameObject_s *)o)->det + 0xa8) & 4)) {
+  if (g_unk00ad10a4 != 0 ||
+      (*(u8 *)(*(char **)&((GameObject_s *)o)->det + 0xa8) & 4)) {
     part.w[11] |= 0x100;
   }
   *(f32 *)&part.w[39] = FRAMETIME;
@@ -314,7 +320,9 @@ void FUN_00665120(char *o) {
   if (p != 0) {
     ((PART_s *)p)->f228 = ObjHitObj_Flags((GameObject_s *)o);
     ((PART_s *)p)->f228 = *(uptr *)&((GameObject_s *)o)->det;
-    *(i16 *)&((PART_s *)p)->rotation_y = *(i16 *)&((GameObject_s *)o)->start_angle + ((GameObject_s *)o)->facing_angle;
+    *(i16 *)&((PART_s *)p)->rotation_y =
+        *(i16 *)&((GameObject_s *)o)->start_angle +
+        ((GameObject_s *)o)->facing_angle;
   }
   PlayGruntSfx((GameObject_s *)o);
   PlayJumpSfx((GameObject_s *)o, 0);
@@ -341,7 +349,8 @@ void FUN_00665380(GameObject_s *o_) {
     if (st == -1) {
       void *p = FUN_00664ab0(((WORLDINFO_s *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {
-        if (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 4) & ((u32)GAMEPAD_SPECIAL)) {
+        if (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 4) &
+            ((u32)GAMEPAD_SPECIAL)) {
           Unk_00664c20(o, (iptr)p, 0);
         } else {
           FUN_0062c880(o, (iptr)p, 0x26);
@@ -353,14 +362,16 @@ void FUN_00665380(GameObject_s *o_) {
         i32 ang;
         Hint_SetComplete(g_unk00960eb4);
         GameCam_NewShake(0, 0.75f, 0.5f, 2.0f);
-        NuVecSub((nuvec_s *)v, (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + 0x58),
+        NuVecSub((nuvec_s *)v,
+                 (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + 0x58),
                  &((GameObject_s *)o)->v80);
         ang = NuAtan2D(v[0], v[2]);
         ((GameObject_s *)o)->move_angle = ang;
         c[1] = c[0] = 0.0f;
         c[2] = (f64)-0.1f - ((GameObject_s *)o)->collision_radius;
         NuVecRotateY((nuvec_s *)c, (nuvec_s *)c, (u16)ang);
-        NuVecAdd((nuvec_s *)c, (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + 0x40),
+        NuVecAdd((nuvec_s *)c,
+                 (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + 0x40),
                  (nuvec_s *)c);
         NuVecSub((nuvec_s *)v, (nuvec_s *)c, &((GameObject_s *)o)->v80);
         v[1] = 0.0f;
@@ -368,8 +379,8 @@ void FUN_00665380(GameObject_s *o_) {
         *(Unk665380V3 *)&((GameObject_s *)o)->vel[0] = *(Unk665380V3 *)v;
       }
       if (((GameObject_s *)o)->b9d9 == 1) {
-        f32 *p =
-            AnimPlaying(&((GameObject_s *)o)->anim_packet, ((GameObject_s *)o)->s9d0, 1, 0);
+        f32 *p = AnimPlaying(&((GameObject_s *)o)->anim_packet,
+                             ((GameObject_s *)o)->s9d0, 1, 0);
         f32 frame;
         if (p != 0 || *(i32 *)(*(char **)&((GameObject_s *)o)->model->tab +
                                ((GameObject_s *)o)->s9d0 * 4) == 0) {

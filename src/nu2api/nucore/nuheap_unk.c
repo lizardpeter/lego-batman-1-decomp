@@ -90,7 +90,8 @@ static void NuHeapBlock_RemoveFromFreeList(NUHEAPBLOCK *block) {
 // FUNCTION: LEGOBATMAN 0x006d2680
 static void NuHeapBlock_SplitFreeBlock(NUHEAPBLOCK *block, uptr *size,
                                        NUHEAPBLOCK **allocated,
-                                       NUHEAPBLOCK **remainder, uptr alignment) {
+                                       NUHEAPBLOCK **remainder,
+                                       uptr alignment) {
   u32 remaining_size;
   u8 *base = (u8 *)block;
   u32 total_size =
@@ -193,7 +194,8 @@ void *NuHeapCreate(VARIPTR *buffer, void *buffer_end, u32 size) {
 void NuHeapDestroy(NUHEAP *heap) { NuThreadDestroyCriticalSection(heap->cs); }
 
 // FUNCTION: LEGOBATMAN 0x006d2810
-void *NuHeapAllocAlignedNamed(void *heap, uptr size, uptr alignment, char *name) {
+void *NuHeapAllocAlignedNamed(void *heap, uptr size, uptr alignment,
+                              char *name) {
   NUHEAPBLOCK *block;
   NUHEAP *control = (NUHEAP *)heap;
   NUHEAPBLOCK *free_head;

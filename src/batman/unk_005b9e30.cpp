@@ -58,7 +58,6 @@ void Unk_InlineUser_005b9e30(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 #include <string.h>
 
-
 typedef struct LEVERPROGRESS_s {
   u32 down[1];    // 0x00
   u32 active[1];  // 0x04
@@ -752,7 +751,6 @@ ADDGIZMOTYPE *Levers_RegisterGizmo(i32 type_id) {
   lever_gizmotype_id = type_id;
   return &addtype;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x00961a44
 extern i16 g_unk00961a44; // lever pull anim

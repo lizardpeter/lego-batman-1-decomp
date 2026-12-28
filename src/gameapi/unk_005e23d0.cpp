@@ -79,7 +79,6 @@ struct ClimbInfo_s {
   f32 f28; // 0x28
 };
 
-
 // GLOBAL: LEGOBATMAN 0x009618a4
 i16 ClimbDefault = -1;
 // GLOBAL: LEGOBATMAN 0x009618a8
@@ -133,11 +132,6 @@ static i32 LedgeTerrain_Attach(GameObject_s *object, u16 facing,
 }
 
 struct ANIMPACKET_s;
-
-
-
-
-
 
 // GLOBAL: LEGOBATMAN 0x00960490
 extern i32 g_unk00960490;
@@ -231,8 +225,7 @@ void FUN_005e25e0(GameObject_s *object) {
       if (push > threshold) {
         if (g_unk00961904 != -1 && o->model->model_data_b[g_unk00961904] != 0) {
           o->s9d0 = g_unk00961904;
-          speed =
-              NuFabs(AnimSpeedZ((CHARACTERMODEL_s *)o->model, o->s9d0));
+          speed = NuFabs(AnimSpeedZ((CHARACTERMODEL_s *)o->model, o->s9d0));
         } else {
           if (g_unk00961718 != 0)
             return;
@@ -241,8 +234,7 @@ void FUN_005e25e0(GameObject_s *object) {
       } else if (push < -threshold) {
         if (g_unk00961900 != -1 && o->model->model_data_b[g_unk00961900] != 0) {
           o->s9d0 = g_unk00961900;
-          speed =
-              -NuFabs(AnimSpeedZ((CHARACTERMODEL_s *)o->model, o->s9d0));
+          speed = -NuFabs(AnimSpeedZ((CHARACTERMODEL_s *)o->model, o->s9d0));
         } else {
           if (g_unk00961718 != 0)
             return;
@@ -369,16 +361,16 @@ void SeekRotToFacing(RotSeekView *o) {
 extern f32 FRAMETIME;
 i32 g_unk00966648 = -1;
 
-
 // FUNCTION: LEGOBATMAN 0x005e2de0
 void FUN_005e2de0(WORLDINFO_s *a, GameObject_s *b, f32 rate) {
   f32 t = FRAMETIME / (f64)(1.0f / 60.0f);
   if (NuRandFloat() < t * rate) {
     for (i32 i = 0; i < 20; i++) {
-      if ((b->character_data->cfg->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
-        AddVariableShotDebrisEffectTimed1(a->debris->effects_8[g_unk00966648 * 5],
-                                          (nuvec_s *)b->pos_bc8[i], 0x5f, FRAMETIME,
-                                          0, 0, 0);
+      if ((b->character_data->cfg->mask & (1 << i)) &&
+          b->slots_50[i + 5] != 0) {
+        AddVariableShotDebrisEffectTimed1(
+            a->debris->effects_8[g_unk00966648 * 5], (nuvec_s *)b->pos_bc8[i],
+            0x5f, FRAMETIME, 0, 0, 0);
       }
     }
   }
@@ -442,9 +434,9 @@ void FUN_005e2e90(WORLDINFO_s *w) {
         a += 0x2d0000;
       } while (a < 0x1680000);
       if (bestd != 10.0f) {
-        AddVariableShotDebrisEffectTimed1(w->debris->effects_8[g_unk0096664c * 5],
-                                          (nuvec_s *)&best, 0x35, FRAMETIME, 0,
-                                          0, 0);
+        AddVariableShotDebrisEffectTimed1(
+            w->debris->effects_8[g_unk0096664c * 5], (nuvec_s *)&best, 0x35,
+            FRAMETIME, 0, 0, 0);
       }
     }
   }
@@ -481,7 +473,8 @@ void FUN_005e30f0(WORLDINFO_s *w, uptr *mem, void **) {
         if (sp != 0 && *sp >= 1) {
           n = 0;
           memset(buf, 0, 0x600);
-          InitSplinePosition(&pos, (nugspline_s *)w->ents_481c[i].spline, 0.0f, 0);
+          InitSplinePosition(&pos, (nugspline_s *)w->ents_481c[i].spline, 0.0f,
+                             0);
           if (pos.finished == 0) {
             out = buf;
             do {
@@ -519,8 +512,9 @@ void FUN_005e30f0(WORLDINFO_s *w, uptr *mem, void **) {
               i32 size = n * 0xc;
               *(u32 *)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x4c) = *mem;
               *mem += size;
-              NuMemCpy(*(void **)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x4c),
-                       buf, size);
+              NuMemCpy(
+                  *(void **)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x4c),
+                  buf, size);
               *(i32 *)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x50) = n;
               w->tblcount++;
             }
@@ -568,14 +562,12 @@ void FUN_005e3410(WORLDINFO_s *w) {
     }
   }
   for (i32 j = 0; j < 8; j++) {
-    if (((char *)Player[j]) != 0 &&
-        (Player[j]->b1fc & 0x80) != 0 &&
-        Player[j]->context_id != g_unk00960494 &&
-        ClimbCheckFn != 0 && ClimbCheckFn((char *)Player[j]) != 0) {
+    if (((char *)Player[j]) != 0 && (Player[j]->b1fc & 0x80) != 0 &&
+        Player[j]->context_id != g_unk00960494 && ClimbCheckFn != 0 &&
+        ClimbCheckFn((char *)Player[j]) != 0) {
       f32 best = 1000000000.0f;
       for (i32 i = 0; i < w->tblcount; i++) {
-        f32 d = NuVecDist(w->tbl_53a4[i].pts,
-                          &Player[j]->v80, &tmp);
+        f32 d = NuVecDist(w->tbl_53a4[i].pts, &Player[j]->v80, &tmp);
         if (d < best)
           best = d;
         if (w->tbl_53a4[i].n != 1) {
@@ -626,7 +618,8 @@ static i32 Climb_RayCheck_005e37b0(char *obj, i32 type) {
   nuvec_s a;
   nuvec_s b;
   a.x = ((GameObject_s *)obj)->pos[0];
-  a.y = ((GameObject_s *)obj)->position.min[1] + ((GameObject_s *)obj)->top1528 * ((GameObject_s *)obj)->scale;
+  a.y = ((GameObject_s *)obj)->position.min[1] +
+        ((GameObject_s *)obj)->top1528 * ((GameObject_s *)obj)->scale;
   a.z = ((GameObject_s *)obj)->position.min[2];
   b.y = b.x = 0.0f;
   b.z = (f32)((f64)0.05f + ((GameObject_s *)obj)->radius);
@@ -713,25 +706,29 @@ void FUN_005e3850(GameObject_s *o) {
       }
       FUN_005cf760((char *)o, 0, -1);
       if (ok == 0) {
-        FUN_005cf890((char *)o, o->collision_max.y - o->collision_min.y + (f64)0.2f, 1);
+        FUN_005cf890((char *)o,
+                     o->collision_max.y - o->collision_min.y + (f64)0.2f, 1);
         o->flags9e4 |= 0x40000;
       }
       o->flags1310 |= 0x8000;
       o->velocity.x = -NuSinApprox(o->move_angle) * o->p54_54__->flags->fb0;
-      o->velocity.z = -NuSinApprox(o->move_angle + 0x4000) * o->p54_54__->flags->fb0;
+      o->velocity.z =
+          -NuSinApprox(o->move_angle + 0x4000) * o->p54_54__->flags->fb0;
       return;
     }
   read_input:
     ang = GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->aux);
     if ((o->ground_flags & 2) && o->surface == o->context_variant) {
       o->context_id = -1;
-    } else if ((o->ground_flags & 2) && o->surface != o->context_variant && o->aux->input_magnitude > 0.0f &&
+    } else if ((o->ground_flags & 2) && o->surface != o->context_variant &&
+               o->aux->input_magnitude > 0.0f &&
                PushingTowardsAngle(ang, o->move_angle) < 0.0f) {
       o->context_id = -1;
     } else {
       if (o->contact_count && o->b8c0_8c0 == o->context_variant) {
         o->f998 = 0.25f;
-        o->move_angle = NuAtan2D(o->v8a8.x - o->position.x, o->v8a8.z - o->position.z);
+        o->move_angle =
+            NuAtan2D(o->v8a8.x - o->position.x, o->v8a8.z - o->position.z);
         o->ledge_attach = o->v8b4;
         o->v958 = o->v8a8;
         FindAnglesXY(&o->ledge_attach, &o->a9c8, 0);
@@ -746,8 +743,8 @@ void FUN_005e3850(GameObject_s *o) {
       return;
     }
     if (o->context_variant == 5) {
-      FUN_005e2de0((WORLDINFO_s *)WorldInfo_CurrentlyActive(), (GameObject_s *)o,
-                   g_unk00961720);
+      FUN_005e2de0((WORLDINFO_s *)WorldInfo_CurrentlyActive(),
+                   (GameObject_s *)o, g_unk00961720);
       ClimbObj_SelectAnim((ClimbObj_s *)o);
       Unk_AdjustVec_005e3770((char *)o, &o->ledge_body_offset);
       o->flags1310 |= 0x10000;
@@ -782,9 +779,9 @@ void FUN_005e3850(GameObject_s *o) {
           o->s9d0 = g_unk00961910;
         }
       } else {
-        i32 d =
-            abs(RotDiff(o->move_angle, GamePad_InputAngle((GameObject_s *)o,
-                                                     (GAMEPAD_s *)o->aux)));
+        i32 d = abs(
+            RotDiff(o->move_angle, GamePad_InputAngle((GameObject_s *)o,
+                                                      (GAMEPAD_s *)o->aux)));
         if (d <= 0x4000) {
           o->s9d0 = g_unk00961914;
         } else {
@@ -817,11 +814,13 @@ void FUN_005e3850(GameObject_s *o) {
     if (o->context_id != -1) {
       if (g_unk009604a4 == -1 || cur != g_unk009604a4) {
         if (g_unk00960574 != -1 && cur == g_unk00960574 &&
-            o->f220 != 2000000.0 && o->collision_max.y - (f64)0.05f >= o->f220) {
+            o->f220 != 2000000.0 &&
+            o->collision_max.y - (f64)0.05f >= o->f220) {
           goto try_enter;
         }
         if (g_unk0096049c != -1 && cur == g_unk0096049c) {
-          if (o->f98c >= 1.0f || (o->f98c >= (f64)0.1f && o->velocity.y <= 0.0f)) {
+          if (o->f98c >= 1.0f ||
+              (o->f98c >= (f64)0.1f && o->velocity.y <= 0.0f)) {
             goto try_enter;
           }
         }

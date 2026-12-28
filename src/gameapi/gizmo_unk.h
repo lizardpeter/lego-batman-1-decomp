@@ -14,9 +14,9 @@ struct nuvec_s;
 
 struct GIZOBSTACLE_s;
 typedef struct GIZMO_s {
-  void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
+  void *object;   // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
   i16 user_index; // 0x4
-  u8 type_id; // 0x6
+  u8 type_id;     // 0x6
   u8 pad7;
 } GIZMO;
 

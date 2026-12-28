@@ -927,7 +927,6 @@ extern "C" f32 numusicGetDuckVolume() {
 
 // TCS layout, from saga-pc legoapi/render/core/gameliball.h
 
-
 // FUNCTION: LEGOBATMAN 0x00537950
 int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
                  ...) {

@@ -303,9 +303,9 @@ i32 FUN_004f3110(u32 index) {
           *(u8 *)&(&OBJ(i))->raw[596] != 0 &&
           *(u8 *)&(&OBJ(i))->raw[588] == 0xff &&
           (*(u8 *)&(&OBJ(i))->raw[504] & 1) != 0) {
-        f32 d =
-            NuVecDistSqr((nuvec_s *)&(&OBJ(i))->raw[128],
-                         &((GameObject_s *)g_unk009cce50[index].target)->v80, 0);
+        f32 d = NuVecDistSqr(
+            (nuvec_s *)&(&OBJ(i))->raw[128],
+            &((GameObject_s *)g_unk009cce50[index].target)->v80, 0);
         if (d < g_unk009cce50[index].best_dist) {
           nuvec_s dir;
           NuVecSub(&dir, (nuvec_s *)&(&OBJ(i))->raw[128],
@@ -332,7 +332,8 @@ i32 FUN_004f3110(u32 index) {
   }
 finish:
   if (g_unk009cce50[index].best_dist == 1e9) {
-    g_unk009cce50[index].hit = ((GameObject_s *)g_unk009cce50[index].target)->position;
+    g_unk009cce50[index].hit =
+        ((GameObject_s *)g_unk009cce50[index].target)->position;
   }
   FUN_004f3070(index);
   return 1;
@@ -374,12 +375,14 @@ static void FUN_004f3370(u32 index) {
     if (HIGHGAMEOBJECT > 0) {
       do {
         char *o = (char *)&OBJ(i);
-        if ((*(u32 *)&((Unk004f3110Obj *)o)->raw[508] & 0x1000) != 0 && *(u8 *)&((Unk004f3110Obj *)o)->raw[599] == 0 &&
-            *(u8 *)&((Unk004f3110Obj *)o)->raw[596] != 0 && *(u8 *)&((Unk004f3110Obj *)o)->raw[588] == 0xff &&
+        if ((*(u32 *)&((Unk004f3110Obj *)o)->raw[508] & 0x1000) != 0 &&
+            *(u8 *)&((Unk004f3110Obj *)o)->raw[599] == 0 &&
+            *(u8 *)&((Unk004f3110Obj *)o)->raw[596] != 0 &&
+            *(u8 *)&((Unk004f3110Obj *)o)->raw[588] == 0xff &&
             (*(u8 *)&((Unk004f3110Obj *)o)->raw[504] & 1) != 0 &&
             (*(u32 *)&((Unk004f3110Obj *)o)->raw[5132] & 0x80000000) == 0) {
-          f32 d =
-              NuVecDistSqr((nuvec_s *)(S.obj + 0x28), (nuvec_s *)&((Unk004f3110Obj *)o)->raw[128], 0);
+          f32 d = NuVecDistSqr((nuvec_s *)(S.obj + 0x28),
+                               (nuvec_s *)&((Unk004f3110Obj *)o)->raw[128], 0);
           if (d < best) {
             if (d < g_unk00944024 && S.f28 > 0.0f) {
               goto none;
@@ -402,8 +405,10 @@ static void FUN_004f3370(u32 index) {
         if (ObjHitObj((GameObject_s *)S.target, (GameObject_s *)found, 0,
                       0x40000, 0, 1) != 0) {
           char *tg = S.target;
-          i32 a = NuAtan2D(((GameObject_s *)tg)->pos[0] - *(f32 *)&((Unk004f3110Obj *)found)->raw[92],
-                           ((GameObject_s *)tg)->position.min[2] - *(f32 *)&((Unk004f3110Obj *)found)->raw[100]);
+          i32 a = NuAtan2D(((GameObject_s *)tg)->pos[0] -
+                               *(f32 *)&((Unk004f3110Obj *)found)->raw[92],
+                           ((GameObject_s *)tg)->position.min[2] -
+                               *(f32 *)&((Unk004f3110Obj *)found)->raw[100]);
           *(u16 *)&((Unk004f3110Obj *)found)->raw[582] = a;
           *(u16 *)&((Unk004f3110Obj *)found)->raw[88] = a;
           *(u16 *)&((Unk004f3110Obj *)found)->raw[90] = a;
@@ -523,9 +528,11 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
       n = 0;
       o = (char *)Obj;
       for (i = 0; i < HIGHGAMEOBJECT; i++, o += 0x1648) {
-        if (!(((GameObject_s *)o)->flags1fc & 1) || !(((GameObject_s *)o)->flags1fc & 0x1000))
+        if (!(((GameObject_s *)o)->flags1fc & 1) ||
+            !(((GameObject_s *)o)->flags1fc & 0x1000))
           continue;
-        if (U8(o, 0x257) != 0 || (((GameObject_s *)o)->flags140c & 0x80000000) ||
+        if (U8(o, 0x257) != 0 ||
+            (((GameObject_s *)o)->flags140c & 0x80000000) ||
             U8(o, 0x24c) != 0xff || ((GameObject_s *)o)->f1158 != 0 ||
             U8(o, 0x24d) == 0)
           continue;
@@ -536,8 +543,8 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
             F32(o, 0x88) > hi.z || F32(o, 0x84) < lo.y || F32(o, 0x84) > hi.y)
           continue;
         if (g_unk009cceb0 != 0 && Cheat_IsOn(&Cheat[55]) == 0) {
-          if (NuVecDistSqr(&((GameObject_s *)o)->v80, &((GameObject_s *)obj)->v80,
-                           &tmp) > g_unk00944020)
+          if (NuVecDistSqr(&((GameObject_s *)o)->v80,
+                           &((GameObject_s *)obj)->v80, &tmp) > g_unk00944020)
             continue;
           NuVecNorm(&tmp, &tmp);
           dot = NuVecDot(&tmp, &dir);
@@ -568,7 +575,8 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
       hi.y = F32(obj, 0x84) + SONAR_BLOWUPRANGE;
       hi.z = F32(obj, 0x88) + SONAR_BLOWUPRANGE;
       n = 0;
-      for (i = 0; i < ((WORLDINFO_s *)world)->gizmo_blowup_count; i++, g += 0x12c) {
+      for (i = 0; i < ((WORLDINFO_s *)world)->gizmo_blowup_count;
+           i++, g += 0x12c) {
         u32 fl = *(u32 *)(g + 0xa0);
         if ((fl & 1) || !(fl & 0x800000) || !(fl & 0x4000) ||
             !(U8(g, 0xa4) & 0x40))
@@ -650,9 +658,9 @@ i32 FUN_004f41e0(void) {
     char *obj = (char *)Player[i];
     if (obj != NULL && (((GameObject_s *)obj)->b1fc & 0x80) &&
         ((GameObject_s *)obj)->f1158 == 0 &&
-        (g_unk009604c0 == -1 || ((GameObject_s *)obj)->context_id != g_unk009604c0)) {
-      if (((GameObject_s *)obj)->p54->p24->flags148 &
-          0x800000) {
+        (g_unk009604c0 == -1 ||
+         ((GameObject_s *)obj)->context_id != g_unk009604c0)) {
+      if (((GameObject_s *)obj)->p54->p24->flags148 & 0x800000) {
         return 1;
       }
       char *part = ((GameObject_s *)obj)->item;
@@ -673,7 +681,8 @@ i32 FUN_004f4280(char *obj) {
           GamePad_InputAngle((GameObject_s *)obj, (GAMEPAD_s *)pad);
   }
   ((GameObject_s *)obj)->yaw58 =
-      TurnRot(((GameObject_s *)obj)->yaw58, ((GameObject_s *)obj)->move_angle, 0x8000, 0);
+      TurnRot(((GameObject_s *)obj)->yaw58, ((GameObject_s *)obj)->move_angle,
+              0x8000, 0);
   ((GameObject_s *)obj)->u246 =
       SeekRot(((GameObject_s *)obj)->u246, ((GameObject_s *)obj)->yaw58, 10.0f);
   ((GameObject_s *)obj)->move_angle = ((GameObject_s *)obj)->yaw58;

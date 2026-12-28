@@ -174,7 +174,8 @@ void *NuScratchAlloc128(i32 size) {
 
 // FUNCTION: LEGOBATMAN 0x00528940
 extern "C" void NuScratchRelease(void) {
-  ps2_scratch_free = *(u8 **)((uptr)ps2_scratch_free - sizeof(ps2_scratch_free));
+  ps2_scratch_free =
+      *(u8 **)((uptr)ps2_scratch_free - sizeof(ps2_scratch_free));
 }
 
 // Keeps the header-static copies above alive until their real callers are

@@ -282,15 +282,16 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
     ((PLUG_s *)hit)->i28 =
         (i32)(inner - *(char **)(((char *)WORLD) + 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
-    GizmoBlowUp_AddEffects(&((PLUG_s *)hit)->position, (GIZMOBLOWUP_s *)inner, 0,
-                           3, 0);
+    GizmoBlowUp_AddEffects(&((PLUG_s *)hit)->position, (GIZMOBLOWUP_s *)inner,
+                           0, 3, 0);
     GameAudio_PlaySfx(0x51, &((PLUG_s *)hit)->position, 0, 0);
     if (*(u8 *)(hit + 0x26) & 8) {
       GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 1);
     } else {
       GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 0);
     }
-    ((GIZMOBLOWUP_s *)inner)->flags = (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x10010000;
+    ((GIZMOBLOWUP_s *)inner)->flags =
+        (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x10010000;
     return 1;
   }
   if (flag == 0) {
@@ -301,7 +302,8 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       *(numtx_s *)inner = (*(numtx_s *)&numtx_identity);
     }
     NuMtxTranslate((numtx_s *)inner, (nuvec_s *)pos);
-    ((GIZMOBLOWUP_s *)inner)->flags = (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x800000;
+    ((GIZMOBLOWUP_s *)inner)->flags =
+        (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x800000;
     GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 1);
     ((GIZMOBLOWUP_s *)inner)->flags |= 0x10000;
   }
@@ -326,19 +328,20 @@ void FUN_006430b0(char *obj) {
     if (inner != 0) {
       GizmoBlowupBlowup((GIZMOBLOWUP_s *)inner, 0, -1, 0, 0, 0);
     }
-  } else if (((PART_s *)obj)->scale_time >= 3.0f && ((PART_s *)obj)->impact_normal.min[1] > 0.5f) {
+  } else if (((PART_s *)obj)->scale_time >= 3.0f &&
+             ((PART_s *)obj)->impact_normal.min[1] > 0.5f) {
     KillPart((PART_s *)obj, 0);
   } else if (inner != 0 && (*(u8 *)&((GIZMOBLOWUP_s *)inner)->sa8 & 1)) {
     i32 info = -1;
     NewTerrPlatformsOff();
-    if (GameShadow(0, &((PART_s *)obj)->pos, g_unk009ca98c, -1) !=
-        2000000.0) {
+    if (GameShadow(0, &((PART_s *)obj)->pos, g_unk009ca98c, -1) != 2000000.0) {
       info = ShadowInfo();
       EShadowInfo();
     }
     if (((((PART_s *)obj)->flags148 & 0x10) ||
          ((u32)info <= 0x1f && (TerSurface[info].flags & 0x40450)) ||
-         (*(i8 *)&((PART_s *)obj)->surface219 >= 0 && *(i8 *)&((PART_s *)obj)->surface219 < 0x20 &&
+         (*(i8 *)&((PART_s *)obj)->surface219 >= 0 &&
+          *(i8 *)&((PART_s *)obj)->surface219 < 0x20 &&
           (TerSurface[*(i8 *)&((PART_s *)obj)->surface219].flags & 0x40450))) &&
         ((PART_s *)obj)->reflection_height < 5.0f) {
       nuvec_s v;
@@ -357,8 +360,8 @@ void FUN_006430b0(char *obj) {
     f32 m[16];
     nuvec_s mn;
     nuvec_s mx;
-    NuSpecialGetBounds((nuhspecial_s *)(((GIZMOBLOWUP_s *)inner)->pb0 + 0x30), &mn,
-                       &mx);
+    NuSpecialGetBounds((nuhspecial_s *)(((GIZMOBLOWUP_s *)inner)->pb0 + 0x30),
+                       &mn, &mx);
     NuMemCpy(m, obj, 0x40);
     f32 y = ((PART_s *)obj)->radius + mn.y;
     m[13] -= y;
@@ -446,7 +449,8 @@ void FUN_006435c0(char *obj) {
     if (shady != 2000000.0) {
       i32 layer = EShadowInfo();
       u32 flags;
-      if ((u32)layer <= 0x10 && !((flags = ((PART_s *)obj)->flags148) & 0x8000) &&
+      if ((u32)layer <= 0x10 &&
+          !((flags = ((PART_s *)obj)->flags148) & 0x8000) &&
           ((PART_s *)obj)->pos.min[1] < shady) {
         u32 ct = *(volatile u32 *)&TerLayer[layer].flags;
         if ((ct & 9) != 0 || layer == 9) {
@@ -579,9 +583,12 @@ void FUN_00643aa0(char *obj, void *m, nuvec_s *out) {
   nuvec_s mn;
   nuvec_s mx;
   nuvec_s d;
-  NuVecRotateY(out, &((GameObject_s *)obj)->rows[0], ((GameObject_s *)obj)->u246);
+  NuVecRotateY(out, &((GameObject_s *)obj)->rows[0],
+               ((GameObject_s *)obj)->u246);
   NuSpecialGetBounds(
-      (nuhspecial_s *)((char *)*(char **)(*(char **)&((GameObject_s *)obj)->det + 0xb0) +
+      (nuhspecial_s *)((char *)*(
+                           char **)(*(char **)&((GameObject_s *)obj)->det +
+                                    0xb0) +
                        0x30),
       &mn, &mx);
   NuVecSub(&d, &mx, &mn);
@@ -671,7 +678,8 @@ void FUN_00643e20(char *obj, f32 *out, f32 *add) {
                    ((GameObject_s *)obj)->u246);
       NuVecAdd((nuvec_s *)add, (nuvec_s *)out, (nuvec_s *)v);
     }
-    NuVecRotateY((nuvec_s *)v, &((GameObject_s *)obj)->rows[0], ((GameObject_s *)obj)->u246);
+    NuVecRotateY((nuvec_s *)v, &((GameObject_s *)obj)->rows[0],
+                 ((GameObject_s *)obj)->u246);
     NuVecAdd((nuvec_s *)out, (nuvec_s *)out, (nuvec_s *)v);
   }
 }
@@ -728,8 +736,8 @@ void FUN_00643ec0(char *obj, i32 mode) {
     FUN_00643aa0(obj, &A, &v);
     FUN_00643d10(obj, (f32 *)&w, 0.0f);
     NuVecAdd(&w, &w, &v);
-    NuMtxSetRotationY((numtx_s *)&R,
-                      ((GameObject_s *)obj)->start_angle + ((GameObject_s *)obj)->u246);
+    NuMtxSetRotationY((numtx_s *)&R, ((GameObject_s *)obj)->start_angle +
+                                         ((GameObject_s *)obj)->u246);
     A = R;
     fa[12] = w.x;
     fa[13] = w.y;
@@ -781,7 +789,8 @@ void FUN_00643ec0(char *obj, i32 mode) {
     }
     if (g_unk0096671c != 0) {
       if (g_unk00966720 != 0) {
-        NuVecRotateY(&offset, &((GameObject_s *)obj)->rows[0], ((GameObject_s *)obj)->u246);
+        NuVecRotateY(&offset, &((GameObject_s *)obj)->rows[0],
+                     ((GameObject_s *)obj)->u246);
         NuMtxTranslate((numtx_s *)&A, &offset);
       }
     } else {
@@ -840,7 +849,8 @@ void FUN_00643ec0(char *obj, i32 mode) {
   if (ps != 0) {
     ps->force_flags = ObjHitObj_Flags((GameObject_s *)obj);
     ps->f228 = *(uptr *)&((GameObject_s *)obj)->det;
-    ps->rotation_y = ((GameObject_s *)obj)->start_angle + ((GameObject_s *)obj)->move_angle;
+    ps->rotation_y =
+        ((GameObject_s *)obj)->start_angle + ((GameObject_s *)obj)->move_angle;
   }
   GameAudio_PlaySfx(0x91, &((GameObject_s *)obj)->v80, 0, 0);
 }
@@ -849,8 +859,8 @@ void FUN_00643ec0(char *obj, i32 mode) {
 i32 FUN_00644560(char *obj, i32 flag) {
   if (CanSuperCarryFn != 0 && CanSuperCarryFn(obj) != 0 &&
       (*(u8 *)(obj + 0x1fc + 0) & 0x80)) {
-    if (flag == 0 ||
-        (((GameObject_s *)obj)->ground_flags != 0 && ObjLandReady((GameObject_s *)obj) != 0)) {
+    if (flag == 0 || (((GameObject_s *)obj)->ground_flags != 0 &&
+                      ObjLandReady((GameObject_s *)obj) != 0)) {
       return 1;
     }
   }

@@ -286,11 +286,13 @@ Unk_00ad18a8_s g_unk00ad18a8;
 
 // FUNCTION: LEGOBATMAN 0x0064ce30
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 buzz, i32 priority) {
-  RUMBLE_PACKET_RESOURCE *r = ((RUMBLE_PACKET_RESOURCE *)&(&g_unk00ad18a8)->rumble0[0]);
+  RUMBLE_PACKET_RESOURCE *r =
+      ((RUMBLE_PACKET_RESOURCE *)&(&g_unk00ad18a8)->rumble0[0]);
   for (i32 i = 0; i < 2; i++, r++) {
     if (g_unk00ad18a8.f_b0[i] != 0 && (pad == -1 || pad == i)) {
       if (duration > 0.0f) {
-        if (r->amount <= 0.0f || r->amount / r->decay_duration * r->intensity < duration) {
+        if (r->amount <= 0.0f ||
+            r->amount / r->decay_duration * r->intensity < duration) {
           r->amount = r->decay_duration = r->intensity = duration;
         }
       }
@@ -364,7 +366,8 @@ void NextStatusStage(Unk_00ad18a8_s *packet) {
       packet->next_stage = Unk_0064cdd0(10);
     } else {
       packet->current++;
-      packet->next_stage = Unk_0064cdd0(packet->stage_types[packet->current + 1]);
+      packet->next_stage =
+          Unk_0064cdd0(packet->stage_types[packet->current + 1]);
     }
   }
   StatusStage_Reset64(packet->stage);
@@ -406,7 +409,8 @@ void Unk_UpdateAllRumble() {
     if (((char *)Game_OptionsSave)[player] != 0 &&
         g_unk00ad18a8.f_b0[player] != 0) {
       if (packet->amount > 0.0f) {
-        motor1 = (i32)((packet->intensity * packet->amount) * 255.0f / packet->decay_duration);
+        motor1 = (i32)((packet->intensity * packet->amount) * 255.0f /
+                       packet->decay_duration);
       } else {
         motor1 = 0;
       }
@@ -442,7 +446,6 @@ f32 g_unk00966b48 = 0.1f;
 f32 g_unk00966b4c = 0.25f;
 int g_unk00ad1274;
 f32 g_unk00ad1278, g_unk00ad1280;
-
 
 // FUNCTION: LEGOBATMAN 0x0064d220
 void Unk_ResetObj(Unk_00ad18a8_s *o) {
@@ -590,8 +593,7 @@ u8 *g_unk00ad115c;
 i16 *g_unk00ad1a0c;
 i32 g_unk00ad1270;
 
-#define STATUS_AREA(i)                                                         \
-  (((AREADATA_s *)((AREADATA_s *)ADataList))[i])
+#define STATUS_AREA(i) (((AREADATA_s *)((AREADATA_s *)ADataList))[i])
 #define STATUS_EPISODE(i) (((EpLevelEntry *)((u8 *)EDataList))[i])
 #define STATUS_SAVE ((StatusAreaSave64d2c0 *)((u8 *)Game_AreaSave))
 #define STATUS_WORLD ((WORLDINFO_s *)WORLD)
@@ -715,8 +717,7 @@ void FUN_0064d2c0(void *world) {
           (!STATUS_WORLD->i114 &&
            STATUS_WORLD->f12c_12c == ((iptr)STATUS_LDATA))) {
         gold = 0;
-        p->previous_best_score =
-            ((EPISODESAVE_s *)EpisodeSave)[episode].score;
+        p->previous_best_score = ((EPISODESAVE_s *)EpisodeSave)[episode].score;
         p->previous_best_time =
             ((EPISODESAVE_s *)EpisodeSave)[episode].superstory_time_limit;
         p->superstory_time = SuperStoryTimer.time_elapsed;
@@ -733,12 +734,12 @@ void FUN_0064d2c0(void *world) {
           if (p->superstory_score >
               ((EPISODESAVE_s *)EpisodeSave)[episode].score) {
             p->new_best_score = p->superstory_score;
-            ((EPISODESAVE_s *)EpisodeSave)[episode].score =
-                p->superstory_score;
+            ((EPISODESAVE_s *)EpisodeSave)[episode].score = p->superstory_score;
           } else {
             p->new_best_score = 0;
           }
-          if (((EPISODESAVE_s *)EpisodeSave)[episode].superstory_complete == 0) {
+          if (((EPISODESAVE_s *)EpisodeSave)[episode].superstory_complete ==
+              0) {
             ((EPISODESAVE_s *)EpisodeSave)[episode].superstory_complete = 1;
             AddToCompletionPoints((u32)g_unk00ab08d4);
             if (EpisodeGoldBrickForSuperStory != 0 && g_unk00a95858 != 0) {
@@ -779,8 +780,7 @@ void FUN_0064d2c0(void *world) {
         if (p->episode->level_count > p->episode->count ||
             p->chapter < p->episode->count - 1) {
           p->f_12a = p->episode->levels[p->chapter + 1];
-          if (p->f_12a != -1 &&
-              (STATUS_AREA(p->f_12a).flags & 2) != 0) {
+          if (p->f_12a != -1 && (STATUS_AREA(p->f_12a).flags & 2) != 0) {
             hub_from_superstory = episode;
           }
         }
@@ -795,7 +795,8 @@ void FUN_0064d2c0(void *world) {
       if ((STATUS_SAVE != 0 && STATUS_SAVE[area].best_time <= 0.0f) ||
           STATUS_SAVE[area].best_time > p->elapsed_time) {
         if (STATUS_WORLD->area->challenge_trial_time > 0 &&
-            STATUS_SAVE[area].best_time >= STATUS_WORLD->area->challenge_trial_time) {
+            STATUS_SAVE[area].best_time >=
+                STATUS_WORLD->area->challenge_trial_time) {
           AddToCompletionPoints((u32)g_unk00ab08dc);
           if (g_unk00ab0928 != 0 && g_unk00a95848 != 0) {
             gold = Unk_AddBrickEntry((char *)p, *g_unk00a95848);
@@ -856,9 +857,9 @@ void FUN_0064d2c0(void *world) {
           }
         }
         {
-          u64 reward = (i32)(((MISSIONDATA_s *)p->mission)->time -
-                             p->elapsed_time) *
-                       150;
+          u64 reward =
+              (i32)(((MISSIONDATA_s *)p->mission)->time - p->elapsed_time) *
+              150;
           if (reward < 150) {
             reward = 150;
           }
@@ -903,8 +904,9 @@ void FUN_0064d2c0(void *world) {
           STATUS_SAVE[p->area_id].flags |= 2;
         }
         {
-          u64 reward =
-              (i32)(STATUS_AREA(p->area_id).challenge_trial_time - p->elapsed_time) * 500;
+          u64 reward = (i32)(STATUS_AREA(p->area_id).challenge_trial_time -
+                             p->elapsed_time) *
+                       500;
           if (reward < 500) {
             reward = 500;
           }
@@ -946,7 +948,8 @@ void FUN_0064d2c0(void *world) {
         g_unk00ad12b4 = 1;
         p->fc2 = g_unk00ad1164[1];
       }
-      p->true_hero_target = (f32)p->f_20->true_hero_targets_98[p->flags.free_play];
+      p->true_hero_target =
+          (f32)p->f_20->true_hero_targets_98[p->flags.free_play];
       if (g_unk00ab0854 != 0) {
         p->collected_score = p->true_hero_target;
       }
@@ -1158,8 +1161,8 @@ void FUN_0064e720(Unk_00ad18a8_s *o, f32 a, f32 b) {
     } else {
       k = 0.25f;
     }
-    FUN_0061f8f0(o->player_models[i], 0, x, a, 0.0f, MissionPlayerIconSize, c, k * b,
-                 k * b, 1, 0);
+    FUN_0061f8f0(o->player_models[i], 0, x, a, 0.0f, MissionPlayerIconSize, c,
+                 k * b, k * b, 1, 0);
   }
 }
 
@@ -1256,8 +1259,7 @@ void FUN_0064e8a0(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
     break;
   }
   for (i32 index = 0; index < packet->minikit_max; index++) {
-    if (index >= ((WORLDINFO_s *)WORLD)->piece_count ||
-        index >= max_pieces) {
+    if (index >= ((WORLDINFO_s *)WORLD)->piece_count || index >= max_pieces) {
       break;
     }
     numtx_s matrix = ((WORLDINFO_s *)WORLD)->pieces[index].matrix;
@@ -1284,8 +1286,7 @@ void FUN_0064e8a0(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
         break;
       case 5:
         matrix.m[3][2] -=
-            (((WORLDINFO_s *)WORLD)->pieces[index].direction_index *
-                 0.025f +
+            (((WORLDINFO_s *)WORLD)->pieces[index].direction_index * 0.025f +
              0.25) *
             reveal;
         break;
@@ -1317,8 +1318,7 @@ void FUN_0064e8a0(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
     matrix.m[3][2] += z;
     if (index < 10) {
       g_unk00ad15b0[index].matrix = matrix;
-      g_unk00ad15b0[index].piece =
-          &((WORLDINFO_s *)WORLD)->pieces[index];
+      g_unk00ad15b0[index].piece = &((WORLDINFO_s *)WORLD)->pieces[index];
       g_unk00ad15b0[index].active = 1;
     }
     if (((WORLDINFO_s *)WORLD)->lev_objs[g_unk00967730].active != 0) {
@@ -1378,8 +1378,8 @@ void FUN_0064eea0(void *message);
 // FUNCTION: LEGOBATMAN 0x0064eea0
 void FUN_0064eea0(void *message) {
   NewStatusRumbleBuzz(-1, 0.0f, 0.0f, 1);
-  AddGameDebris((APIDEBRISSYS_s *)WORLD->p138,
-                g_unk00966618, (NUVEC *)((char *)message + 0x7c));
+  AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, g_unk00966618,
+                (NUVEC *)((char *)message + 0x7c));
 }
 
 // FUNCTION: LEGOBATMAN 0x0064ef10
@@ -1403,7 +1403,8 @@ void FUN_0064ef10(i32 count, i32 id) {
       velocity.x = velocity.z = 0.0f;
       velocity.y = (f32)qrand() * (1.0f / 65535.0f) * 0.25f + 0.25f;
       NuVecRotateZ(&velocity, &velocity, qrand());
-      AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+      AddPartParams part =
+          (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       part.matrix_0_ = &g_unk00ad15b0[i];
       part.velocity = &velocity;
       part.lighting = &g_unk00ad12c0;
@@ -1416,8 +1417,7 @@ void FUN_0064ef10(i32 count, i32 id) {
     if (id != -1) {
       icon = qrand() / 0x4000 + g_unk0093e348[id].model_id;
     }
-    if (icon == -1 ||
-        ((WORLDINFO_s *)WORLD)->lev_objs[icon].active == 0) {
+    if (icon == -1 || ((WORLDINFO_s *)WORLD)->lev_objs[icon].active == 0) {
       continue;
     }
     for (i32 coin = 0; coin < 5; ++coin) {
@@ -1432,8 +1432,8 @@ void FUN_0064ef10(i32 count, i32 id) {
       message.target_position = &target;
       message.target_scale = g_unk0096530c;
       message.icon = icon;
-      message.special = (nuhspecial_s *)&((WORLDINFO_s *)WORLD)
-                            ->lev_objs[message.icon];
+      message.special =
+          (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->lev_objs[message.icon];
       message.flags = 0x112d;
       message.duration = g_unk009652c8;
       message.b4e = 1;
@@ -1477,8 +1477,8 @@ int FUN_0064f380(u8 *p) {
       if (k == n) {
         if (Game_CharacterSave == 0 || (Game_CharacterSave[id] & 1) == 0 ||
             EpisodeObjMatchesFirst((EpisodeCheckObj *)p) != 0) {
-          i32 idx = InCollectList_Index(
-              id, (COLLECTID *)g_unk00ad0bd8.list, g_unk00ad0bd8.f_6);
+          i32 idx = InCollectList_Index(id, (COLLECTID *)g_unk00ad0bd8.list,
+                                        g_unk00ad0bd8.f_6);
           if (idx != -1) {
             u8 *fl = (u8 *)g_unk00ad0bd8.list + idx * 28 + 8;
             if ((*fl & 2) == 0) {
@@ -1613,7 +1613,8 @@ void FUN_0064f500(Unk_00ad18a8_s *packet, i32 selected, f32 alpha) {
     labels[1] = prompt;
   } else if ((flags & 0x40) != 0) {
     labels[0] = prompt;
-  } else if (packet->area_id != -1 && areas[packet->area_id].episode_index == 0xff) {
+  } else if (packet->area_id != -1 &&
+             areas[packet->area_id].episode_index == 0xff) {
     labels[0] = prompt;
   } else {
     u32 chapter = (flags >> 3) & 1;
@@ -1623,8 +1624,7 @@ void FUN_0064f500(Unk_00ad18a8_s *packet, i32 selected, f32 alpha) {
       labels[0] = prompt;
       locked = 1;
     } else {
-      if (packet->f_12a != -1 &&
-          (areas[packet->f_12a].f7c & 2) == 0) {
+      if (packet->f_12a != -1 && (areas[packet->f_12a].f7c & 2) == 0) {
         labels[0] = label_c;
       } else {
         labels[0] = label_b;
@@ -1642,14 +1642,13 @@ void FUN_0064f500(Unk_00ad18a8_s *packet, i32 selected, f32 alpha) {
     count = 1;
     if (locked != 0 && g_unk00a9582c != 0 && g_unk00a9584c != 0) {
       i16 label = areas[packet->f_12a].area_index == 5 ? *g_unk00a9582c
-                                                           : *g_unk00a9584c;
+                                                       : *g_unk00a9584c;
       SmartTextEx(TTab[label], 0.0f, 0.325f, 1.0f, 0.5f, 0.5f, 0.5f, 0, 255, 63,
                   0, 1.7f, 1, 0, 0, (i32)((f64)alpha * 128.0));
     }
   } else {
     y = 0.0f;
-    if (g_unk00960e58 != -1 && packet->f_c9 != 0 &&
-        EPISODECOUNT > 0 &&
+    if (g_unk00960e58 != -1 && packet->f_c9 != 0 && EPISODECOUNT > 0 &&
         packet->area_id == *(i16 *)(((u8 *)EDataList) + 4)) {
       Hint_SetHintFromId(g_unk00960e58, 0, 1);
       Hint_Draw(-1);
@@ -1746,7 +1745,8 @@ void FUN_0064fa60(Unk_00ad18a8_s *packet, f32 position, i32 alpha) {
                 1.7f, 1, 0, 0, (u8)alpha);
   }
   {
-    f32 value = packet->new_best_time != 0.0f ? packet->new_best_time : packet->elapsed_time;
+    f32 value = packet->new_best_time != 0.0f ? packet->new_best_time
+                                              : packet->elapsed_time;
     Text_MakeTime(value, 1, 1, 1, time);
   }
   {
@@ -1922,11 +1922,10 @@ void DrawStatusScreen(void) {
                               16384.0f));
       }
       f32 scale = g_unk00966b68 * alpha;
-      DrawPanel3DObjectNoAlpha(g_unk00966b60, g_unk00966b64, 1.0f, scale, scale,
-                               scale, tilt, rotation, 0,
-                               (nuhspecial_s *)&((WORLDINFO_s *)WORLD)
-                                   ->lev_objs[g_unk0096772c],
-                               2);
+      DrawPanel3DObjectNoAlpha(
+          g_unk00966b60, g_unk00966b64, 1.0f, scale, scale, scale, tilt,
+          rotation, 0,
+          (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->lev_objs[g_unk0096772c], 2);
       Text3DEx((char *)"+1", g_unk00966b60, g_unk00966b64 - 0.15f, 1.0f, 0.5f,
                0.5f, 0.5f, 0, 255, 0, 255, (u8)(alpha * 128.0f));
     }
@@ -2049,13 +2048,11 @@ void FUN_00650410(i32 choice) {
   RememberPlayerIDs(1, g_unk00ad18a8.f_ac, g_unk00ad18a8.f_ae);
   if (g_unk00ad18a8.f_8 != 0 &&
       ((i32(*)(void *, void *, i32))g_unk00ad18a8.f_8)(
-          (WORLDINFO_s *)WORLD, &(*(Unk_00ad18a8_s *)&g_unk00ad18a8),
-          choice)) {
+          (WORLDINFO_s *)WORLD, &(*(Unk_00ad18a8_s *)&g_unk00ad18a8), choice)) {
     return;
   }
-  (*(LEVELDATA_s **)&NewLData) =
-      (*(LEVELDATA_s * (**)(i32)) &
-       g_unk009638ac)(((WORLDINFO_s *)WORLD)->f12c_12c);
+  (*(LEVELDATA_s **)&NewLData) = (*(LEVELDATA_s * (**)(i32)) & g_unk009638ac)(
+      ((WORLDINFO_s *)WORLD)->f12c_12c);
   i16 next = g_unk00ad18a8.f_12a;
   if (choice == 0 && ((g_unk00ad18a8.f_bc & 0x100) != 0 ||
                       g_unk00ad18a8.f_b2 != 0 || g_unk00ad18a8.f_b3 != 0)) {
@@ -2099,9 +2096,8 @@ void FUN_00650410(i32 choice) {
     (*(LEVELDATA_s **)&NewLData) = ((LEVELDATA_s *)CREDITS_LDATA);
   }
   if ((g_unk00ad18a8.f_bc & 0x800) != 0) {
-    (*(LEVELDATA_s **)&NewLData) =
-        (*(LEVELDATA_s * (**)(i32)) &
-         g_unk009638ac)(((WORLDINFO_s *)WORLD)->f12c_12c);
+    (*(LEVELDATA_s **)&NewLData) = (*(LEVELDATA_s * (**)(i32)) & g_unk009638ac)(
+        ((WORLDINFO_s *)WORLD)->f12c_12c);
   }
   if (((LEVELDATA_s *)NewLData)->area_index != -1 &&
       (((AREADATA_s *)ADataList)[((LEVELDATA_s *)NewLData)->area_index].f7c &
@@ -2166,8 +2162,7 @@ void FUN_00650720(Unk00650720Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x00650790
 void FUN_00650790(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
-                  i32 max_pieces, Unk_00ad18a8_s *player, f32 phase,
-                  i32 area) {
+                  i32 max_pieces, Unk_00ad18a8_s *player, f32 phase, i32 area) {
   Unk_00ad18a8_s *packet = (Unk_00ad18a8_s *)player;
   if (((WORLDINFO_s *)WORLD)->minikit[area].scene == 0 ||
       ((WORLDINFO_s *)WORLD)->minikit[area].pieces == 0) {
@@ -2178,10 +2173,8 @@ void FUN_00650790(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
   done.x = done.y = done.z = scale;
   NUVEC growing;
   growing.x = growing.y = growing.z = collected_scale;
-  switch (((WORLDINFO_s *)WORLD)
-              ->minikit[area]
-              .pieces[g_unk00ad15ac]
-              .direction) {
+  switch (
+      ((WORLDINFO_s *)WORLD)->minikit[area].pieces[g_unk00ad15ac].direction) {
   case 0:
     offset.x += NuSinApprox((i32)(phase * 32768.0)) * g_unk00966b74;
     break;
@@ -2202,21 +2195,16 @@ void FUN_00650790(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
     break;
   }
   for (i32 index = 0; index < packet->fc4; index++) {
-    if (index >=
-            ((WORLDINFO_s *)WORLD)->minikit[area].piece_count ||
+    if (index >= ((WORLDINFO_s *)WORLD)->minikit[area].piece_count ||
         index >= max_pieces) {
       break;
     }
-    numtx_s matrix =
-        ((WORLDINFO_s *)WORLD)->minikit[area].pieces[index].matrix;
+    numtx_s matrix = ((WORLDINFO_s *)WORLD)->minikit[area].pieces[index].matrix;
     if (index >= packet->fc2) {
       NuMtxScale((numtx_s *)&matrix, (nuvec_s *)&growing);
       f32 reveal = index == packet->fc2 ? g_unk00ad1280 : 1.0f;
       reveal = NuCosApprox((i32)(reveal * 16384.0 + 49152.0));
-      switch (((WORLDINFO_s *)WORLD)
-                  ->minikit[area]
-                  .pieces[index]
-                  .direction) {
+      switch (((WORLDINFO_s *)WORLD)->minikit[area].pieces[index].direction) {
       case 0:
         matrix.m[3][0] -= (((WORLDINFO_s *)WORLD)
                                    ->minikit[area]

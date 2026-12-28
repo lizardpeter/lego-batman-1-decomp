@@ -1488,7 +1488,6 @@ union variptr_u;
 
 i32 GetMenuID();
 
-
 extern WORLDINFO_s *WORLD; // 0x00960894
 
 // FUNCTION: LEGOBATMAN 0x004f6b80
@@ -1656,7 +1655,6 @@ f32 WorldMap::GetPointerRadiusWithScale() const {
 f32 WorldMap::GetTextScaleMultiplier() const {
   return NuStrIStr((char *)level_name, "batcave_f") ? 2.75f : 4.5f;
 }
-
 
 struct CutStopInfo_unk;
 // GLOBAL: LEGOBATMAN 0x00acb71c
@@ -1853,8 +1851,6 @@ struct nufpcomjmp_s;
 struct SPECIALMOVEFIXUP_s;
 struct Unk640420View;
 
-
-
 void ExtraCharacterFixUpAfterConfig(void);
 void CharFlagsUpdate_00433600();
 void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2);
@@ -1862,10 +1858,9 @@ void Unk_LoadActionIndex(char *filename, char **arena);
 void CharConfig_ConfigureAll(i32 count, nufpcomjmp_s *commands);
 void SetPlayerIDs(i32 id0, i32 id1);
 void Collection_Init(void *a, void *b, Unk640420View *c, u16 count, f32 f);
-void FUN_006404a0(char *name, void *list, COLLECTION_s *collection,
-                  i32 flags0, i32 flags1, i32 a, i32 b, i32 count,
-                  variptr_u *buffer, variptr_u *buffer_end, i32 c, f32 scale,
-                  i32 (*check)(i32));
+void FUN_006404a0(char *name, void *list, COLLECTION_s *collection, i32 flags0,
+                  i32 flags1, i32 a, i32 b, i32 count, variptr_u *buffer,
+                  variptr_u *buffer_end, i32 c, f32 scale, i32 (*check)(i32));
 i32 Collection_CheckDrivingVehicleFn(i32 id);
 i32 Collection_CheckFloatingVehicleFn(i32 id);
 i32 Collection_CheckFlyingVehicleFn(i32 id);
@@ -1928,29 +1923,28 @@ void Unk_004f7920() {
   g_unk0096595c = 0.8f;
   Collection_Init((char *)"All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
                   g_unk0096595c);
-  FUN_006404a0("Characters", g_unk009cd804,
-               (COLLECTION_s *)&g_unk009c58b8, 0, 0x4002000, 0, 0, 0xc,
-               &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
+  FUN_006404a0("Characters", g_unk009cd804, (COLLECTION_s *)&g_unk009c58b8, 0,
+               0x4002000, 0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0,
+               g_unk0096595c, NULL);
   FUN_006404a0("Vehicles", NULL, &g_unk009c58d4, 0x2000, 0x4000000, 0, 0, 7,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("Minikits", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c591c),
-               0x4000000, 0, 0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0,
-               g_unk0096595c, NULL);
-  FUN_006404a0("Shop", NULL, &(*(COLLECTION_s *)&g_unk009c58ec), 0, 0, 0,
-               1, 0xa, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c,
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c591c), 0x4000000, 0,
+               0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c,
                NULL);
+  FUN_006404a0("Shop", NULL, &(*(COLLECTION_s *)&g_unk009c58ec), 0, 0, 0, 1,
+               0xa, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("DrivingVehicles", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c58a0),
-               0x2000, 0x4000000, 0, 0, 4, &permbuffer_ptr, &permbuffer_end, 0,
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c58a0), 0x2000,
+               0x4000000, 0, 0, 4, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckDrivingVehicleFn);
   FUN_006404a0("FloatingVehicles", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5934),
-               0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5934), 0x2000,
+               0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFloatingVehicleFn);
   FUN_006404a0("FlyingVehicles", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5904),
-               0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
+               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5904), 0x2000,
+               0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFlyingVehicleFn);
   g_unk009c58d4.flags |= 1;
   (*(COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c591c)).flags |= 1;
@@ -2041,8 +2035,9 @@ LEVELDATA_s *Levels_ConfigureList(char *path, VARIPTR *buffer,
                                   VARIPTR *buffer_end, i32 max_count,
                                   i32 *count_out, void (*fixup)(LEVELDATA_s *));
 void FixUpLevels(void);
-AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
-                           i32 max_count, i32 *count_out);
+AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer,
+                                variptr_u *buffer_end, i32 max_count,
+                                i32 *count_out);
 void FUN_004ab9d0();
 EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
                                    VARIPTR *buffer_end, i32 max_count,
@@ -3612,8 +3607,8 @@ void Unk_004f7d80(i32 show_legal) {
   LDataList = Levels_ConfigureList("levels\\levels.txt", THINGS_BUF, THINGS_END,
                                    0x16d, &LEVELCOUNT, FUN_004ab800);
   FixUpLevels();
-  (*(AREADATA_s **)&ADataList) = Areas_ConfigureList("levels\\areas.txt", THINGS_BUF,
-                                                THINGS_END, 0x48, &AREACOUNT);
+  (*(AREADATA_s **)&ADataList) = Areas_ConfigureList(
+      "levels\\areas.txt", THINGS_BUF, THINGS_END, 0x48, &AREACOUNT);
   FUN_004ab9d0();
   (*(EpisodeRec **)&EDataList) = Episodes_ConfigureList(
       "levels\\episodes.txt", THINGS_BUF, THINGS_END, 6, &EPISODECOUNT);

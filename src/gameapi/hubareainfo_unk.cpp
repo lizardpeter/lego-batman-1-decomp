@@ -33,8 +33,6 @@ struct nugspline_s {
   nuvec_s *pts; // 0x08
 };
 
-
-
 #include "hubareainfo_unk_types.h"
 #include "area_unk.h"
 
@@ -255,7 +253,7 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
     return;
   }
   menu = (((AREADATA_s *)ADataList)[area].flags & 4) ? g_unk009630b4
-                                                    : g_unk009630b8;
+                                                     : g_unk009630b8;
   if (menu == -1)
     return;
   MakeMenuPacket();

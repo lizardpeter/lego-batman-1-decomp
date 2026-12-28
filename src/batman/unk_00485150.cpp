@@ -241,7 +241,6 @@ struct CABLE_s {
   f32 max_length; // 0x1d0
 };
 
-
 struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x009364a4
 extern i16 id_DRAGBOMBGROUND;

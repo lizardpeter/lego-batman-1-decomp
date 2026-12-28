@@ -39,7 +39,6 @@ void Unk_InlineUser_005c9ac0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stddef.h>
 #include <string.h>
 
-
 typedef struct SHARDPROGRESS_s {
   u32 collected[4]; // 0x00
   u32 active[4];    // 0x10
@@ -166,7 +165,6 @@ void Shards_UpdateBeforeCharacters(void *world_ptr, void *unused, f32 dt) {
   for (i32 i = 0; i < world->shard_count; i++)
     world->shards[i].touched = 0;
 }
-
 
 typedef struct SHARDEFFECT_s {
   i32 effect; // 0x00, -1 none

@@ -32,21 +32,21 @@ struct Locator00409a20 { // size 0x44
 // 0x254-byte trigger sets at WORLDINFO_s::ai_trigger_set_sys.
 struct AITRIGGERSET_s {
   union {
-    u8 pad0[4]; // 0x0
+    u8 pad0[4];               // 0x0
     FlowBox00409a20 *flowbox; // 0x0
   };
   GIZMO_s *triggers[8]; // 0x4
   union {
     AITRIGGERTARGET_s targets[8]; // 0x24
-    Locator00409a20 locators[8]; // 0x24
+    Locator00409a20 locators[8];  // 0x24
   };
   union {
     u8 pad244[0x24c - 0x244]; // 0x244
-    i8 trigger_indices[8]; // 0x244
+    i8 trigger_indices[8];    // 0x244
   };
   u8 trigger_count; // 0x24c
   u8 pad_24d[0x24e - 0x24d];
   u16 occupied; // 0x24e
-  u16 flags; // 0x250
+  u16 flags;    // 0x250
   u8 pad_252[0x254 - 0x252];
 };

@@ -750,12 +750,10 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     } else {
       if (episode_index != -1) {
         if (((EDATA_s *)EDataList)[episode_index].name_id != -1) {
-          lines[0] =
-              TTab[((EDATA_s *)EDataList)[episode_index].name_id];
+          lines[0] = TTab[((EDATA_s *)EDataList)[episode_index].name_id];
         }
         if (((EDATA_s *)EDataList)[episode_index].text_id != -1) {
-          lines[1] =
-              TTab[((EDATA_s *)EDataList)[episode_index].text_id];
+          lines[1] = TTab[((EDATA_s *)EDataList)[episode_index].text_id];
         }
       } else {
         if (area != NULL && area->s78 != -1) {
@@ -877,8 +875,6 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
   NuQFntPopPrintMode();
 }
 
-
-
 struct MENU_s {
   u8 pad0[0x0a];
   i16 selected_row; // 0x0a
@@ -913,10 +909,10 @@ void MenuUpdateViewTextStrings(MENU_s *menu) {
     BackupMenu();
     return;
   }
-  if ((Player[0] == NULL || (((GameObject_s *)Player[0])->aux->buttons_held &
-                             g_unk0095f778) == 0) &&
-      (Player[1] == NULL || (((GameObject_s *)Player[1])->aux->buttons_held &
-                             g_unk0095f778) == 0)) {
+  if ((Player[0] == NULL ||
+       (((GameObject_s *)Player[0])->aux->buttons_held & g_unk0095f778) == 0) &&
+      (Player[1] == NULL ||
+       (((GameObject_s *)Player[1])->aux->buttons_held & g_unk0095f778) == 0)) {
     return;
   }
   if (menu->up_held != 0) {
@@ -1443,7 +1439,6 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   qrand();
 }
 
-
 // GLOBAL: LEGOBATMAN 0x00a96000
 MainFrameCounters_vars MainFrameCounters;
 
@@ -1466,12 +1461,15 @@ void UpdateFrameCounters(void) {
     if ((*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame > 0) {
       (*(MainFrameCounters_vars *)&MainFrameCounters).every_frame = 1;
       (*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame =
-          ((*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame + 1) & 1;
+          ((*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame +
+           1) &
+          1;
       if (++(*(MainFrameCounters_vars *)&MainFrameCounters).f_3 == 3) {
         (*(MainFrameCounters_vars *)&MainFrameCounters).f_3 = 0;
       }
       (*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame =
-          ((*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame + 1) & 3;
+          ((*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame + 1) &
+          3;
     } else {
       ++(*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame;
     }

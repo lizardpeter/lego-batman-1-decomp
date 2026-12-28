@@ -46,7 +46,6 @@ extern "C" void SetUnk00a28d08(void *value) { unk_00a28d08 = value; }
 #include "../../nu2api/nu3d/nuhspecial.h"
 #include "pc_edgraindividual.h"
 
-
 extern i32 EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP;
 
 extern PC_EDGRAINDIVIDUAL *IndGrassClumps;

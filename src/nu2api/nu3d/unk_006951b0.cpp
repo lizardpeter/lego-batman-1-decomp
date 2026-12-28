@@ -48,7 +48,7 @@ struct NuShaderObject;
 // The vector iterators construct and destroy these with 0x694b70/0x694b80.
 struct NuShaderObject {
   union {
-    i32 state; // 0x0
+    i32 state;          // 0x0
     i16 register_index; // 0x0
     struct {
       u8 pad_0[0x2 - 0x0];
@@ -56,28 +56,28 @@ struct NuShaderObject {
     };
   };
   union {
-    i32 refs; // 0x4
-    u32 metadata; // 0x4
+    i32 refs;          // 0x4
+    u32 metadata;      // 0x4
     u8 register_count; // 0x4
     struct {
       u8 pad_4[0x5 - 0x4];
       u8 array_count; // 0x5
-      u8 semantic; // 0x6
-      u8 type_stage; // 0x7
+      u8 semantic;    // 0x6
+      u8 type_stage;  // 0x7
     };
   };
   union {
-    u32 key; // 0x8
+    u32 key;              // 0x8
     NuShaderObject *next; // 0x8
   };
   union {
     char pad[0x5a4]; // 0xc
-    i32 field3; // 0xc
+    i32 field3;      // 0xc
     struct {
       u8 pad_c[0x10 - 0xc];
       NuShaderObject *active_parameters; // 0x10
-      i32 version; // 0x14
-      u32 compiled_state; // 0x18
+      i32 version;                       // 0x14
+      u32 compiled_state;                // 0x18
     };
   };
 
@@ -516,7 +516,6 @@ u32 CRC16::hashInverse(const unsigned char *data, i32 length) {
   return crc;
 }
 
-
 struct Unk_00695c30_s {
   u8 unk_00[0x14];
   i32 value; // 0x14
@@ -570,8 +569,8 @@ void NuShaderObjectBaseCreate(NUSHADEROBJECTBASE *shader);
 void NuShaderObjectBaseInit(NUSHADEROBJECTBASE *shader, const u32 *key,
                             i32 index);
 
-extern "C" NuShaderObject *
-PCShaderAllocateParameter(NuShaderObject *base, i32 index);
+extern "C" NuShaderObject *PCShaderAllocateParameter(NuShaderObject *base,
+                                                     i32 index);
 
 struct D3DX_CONSTANT_DESCRIPTION {
   const char *name;
@@ -786,8 +785,7 @@ void PCShaderProbeHLSLConstants(NUSHADEROBJECT *shader,
         uniform->register_index >= 0) {
       continue;
     }
-    parameter =
-        PCShaderAllocateParameter((NuShaderObject *)shader, i);
+    parameter = PCShaderAllocateParameter((NuShaderObject *)shader, i);
     parameter->metadata =
         (parameter->metadata & 0x0fffffff) | ((u32)stage << 28);
     description_count = 1;

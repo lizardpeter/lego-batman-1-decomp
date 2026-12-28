@@ -136,7 +136,8 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
         episode->flags |= 2;
       } else if (NuStrICmp(parser->word_buf, "intro_area") == 0) {
         if (NuFParGetWord((nufpar_s *)parser) != 0) {
-          episode->intro_area = (AREADATA_s *)Area_FindByName(parser->word_buf, 0);
+          episode->intro_area =
+              (AREADATA_s *)Area_FindByName(parser->word_buf, 0);
         }
       }
     } else if (NuStrICmp(parser->word_buf, "episode_start") == 0 &&
@@ -206,7 +207,6 @@ i32 FUN_00648d80(EDATA_s *o, u32 mask, u32 value) {
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
-
 // FUNCTION: LEGOBATMAN 0x00648de0
 int Episode_CountOpenAreas(EpLevelEntry *list, int *num_done) {
   int n = 0;
@@ -266,7 +266,6 @@ i32 FUN_00648f00(i32 level) {
   }
   return -1;
 }
-
 
 struct EPISODESAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c8
@@ -338,8 +337,8 @@ i32 Episode_CountOpenAreas(iptr episode_index, i32 area_index) {
   if (EpisodeGoldBrickForSuperStory != 0) {
     EpGoldBrickTotal = 1;
     if (((EPISODESAVE_s *)EpisodeSave) != 0 &&
-        ((EPISODESAVE_s *)EpisodeSave)[episode_index]
-                .superstory_complete != 0) {
+        ((EPISODESAVE_s *)EpisodeSave)[episode_index].superstory_complete !=
+            0) {
       EpGoldBrickCount = 1;
     }
   }
@@ -497,7 +496,8 @@ extern i16 *g_unk00a9581c;
 // FUNCTION: LEGOBATMAN 0x00649250
 void Unk_00649250(MENU_s *menu) {
   if (menu->confirm != 0) {
-    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) !=
+        0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
@@ -552,7 +552,8 @@ void MenuUpdateGotoEpisodeArea(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) !=
+        0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
@@ -599,15 +600,15 @@ void Unk_006495f0(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) !=
+        0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
     ChallengeMode = 0;
-    FUN_0060f100(
-        (LEVELDATA *)&((LEVELDATA_s *)LDataList)
-            [((AREADATA_s *)ADataList)[g_unk00ad11d0].levels[row]],
-        -1, -1, 1);
+    FUN_0060f100((LEVELDATA *)&((LEVELDATA_s *)LDataList)
+                     [((AREADATA_s *)ADataList)[g_unk00ad11d0].levels[row]],
+                 -1, -1, 1);
   } else if (menu->cancel != 0) {
     BackupMenu();
   }
@@ -618,11 +619,10 @@ void Unk_006496c0(MENU_s *menu) {
   char text[0x80];
   for (i32 i = 0; i < ((AREADATA_s *)ADataList)[g_unk00ad11d0].level_count;
        i++) {
-    NuStrCpy(
-        text,
-        ((LEVELDATA_s *)
-             LDataList)[((AREADATA_s *)ADataList)[g_unk00ad11d0].levels[i]]
-            .name);
+    NuStrCpy(text,
+             ((LEVELDATA_s *)
+                  LDataList)[((AREADATA_s *)ADataList)[g_unk00ad11d0].levels[i]]
+                 .name);
     GameDrawMenuEntry(menu, text);
   }
 }

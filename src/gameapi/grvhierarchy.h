@@ -10,7 +10,7 @@ struct GRVHierarchy {
       i32 render_count; // 0x190
     };
   };
-  i32 shadow_groups; // 0x19c
+  i32 shadow_groups;         // 0x19c
   u8 suppress_shadow_points; // 0x1a0
   u8 pad_1a1[0x1a4 - 0x1a1];
 };

@@ -52,7 +52,6 @@ void Unk_InlineUser_0063feb0(f32 *v, f32 a) { NuVec4Set(v, a, a, a, a); }
 
 // TCS layout, from saga-pc legoapi/menus/screens/store.h
 
-
 static COLLECTID *g_unk00ad0bf4;
 struct GAMECHARACTERDATA_s;
 
@@ -71,7 +70,6 @@ i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count) {
     return -1;
   return ((GAMECHARACTERDATA_s *)GCDataList)[id].s1c8;
 }
-
 
 extern "C" int abs(int);
 i32 g_unk00ad0bf8;
@@ -182,13 +180,13 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
 
 struct Unk640420View {
   COLLECTID *list; // 0x00
-  u16 count_x;          // 0x04
-  u16 count_y;          // 0x06
-  void *p8;             // 0x08
-  void *pc;             // 0x0c
-  f32 f10;              // 0x10
-  u16 w14;              // 0x14
-  u8 b16;               // 0x16
+  u16 count_x;     // 0x04
+  u16 count_y;     // 0x06
+  void *p8;        // 0x08
+  void *pc;        // 0x0c
+  f32 f10;         // 0x10
+  u16 w14;         // 0x14
+  u8 b16;          // 0x16
 };
 
 // FUNCTION: LEGOBATMAN 0x00640420
@@ -255,8 +253,8 @@ void FUN_006404a0(char *name, void *title, UnkCollection4f7920 *collection,
           (((COLLECTID *)g_unk00ad0bf4)[i].can_buy & 2) == 0) {
         continue;
       }
-      if (game_mask != 0 &&
-          (((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c & game_mask) != game_mask) {
+      if (game_mask != 0 && (((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c &
+                             game_mask) != game_mask) {
         continue;
       }
       if (check != 0 && check(id) == 0) {
@@ -278,8 +276,8 @@ void FUN_006404a0(char *name, void *title, UnkCollection4f7920 *collection,
           (apicharsys->char_data[i].model_flags & excluded_mask) != 0) {
         continue;
       }
-      if (game_mask != 0 &&
-          (((GAMECHARACTERDATA_s *)GCDataList)[i].flags13c & game_mask) != game_mask) {
+      if (game_mask != 0 && (((GAMECHARACTERDATA_s *)GCDataList)[i].flags13c &
+                             game_mask) != game_mask) {
         continue;
       }
       if (model_mask != 0 && (((CHARACTERDATA_s *)CDataList)[i].model_flags &
@@ -348,7 +346,8 @@ static __forceinline i32 Collection_IsUnlocked(COLLECTID *list, i32 idx,
   }
   case 12: {
     i32 a = (signed char)e->area_index;
-    if (((iptr)g_unk00ab096c) == 0 || g_unk00ab09b0 == 0 || a >= g_unk00ab09b4) {
+    if (((iptr)g_unk00ab096c) == 0 || g_unk00ab09b0 == 0 ||
+        a >= g_unk00ab09b4) {
       return 1;
     }
     return g_unk00ab09b0[a].b4 & 1;
@@ -382,7 +381,8 @@ static __forceinline i32 Collection_IsUnlocked(COLLECTID *list, i32 idx,
     if (((STATUSCOLLECT_s *)Game_CompletionSave) == 0) {
       return 0;
     }
-    if ((u16)((STATUSCOLLECT_s *)Game_CompletionSave)->gold_bricks < e->gold_bricks) {
+    if ((u16)((STATUSCOLLECT_s *)Game_CompletionSave)->gold_bricks <
+        e->gold_bricks) {
       return 0;
     }
     return 1;
@@ -442,11 +442,11 @@ i32 FUN_00640950(i32 a, u32 mask) {
   }
   for (i32 i = 0; i < g_unk00ad0bf0; i++) {
     i32 id = *(i16 *)((char *)g_unk00ad0bf4 + i * 0x1c);
-    if (a == -1 ||
-        *((i8 *)((GAMECHARACTERDATA_s *)GCDataList) + id * 0x240 + 0x22b) == a) {
+    if (a == -1 || *((i8 *)((GAMECHARACTERDATA_s *)GCDataList) + id * 0x240 +
+                     0x22b) == a) {
       if (mask == 0 ||
-          (*(u32 *)((char *)((CHARACTERDATA_s *)CDataList) + id * 0x48 + 4) & mask) ==
-              mask) {
+          (*(u32 *)((char *)((CHARACTERDATA_s *)CDataList) + id * 0x48 + 4) &
+           mask) == mask) {
         if (Collection_Got(id) != 0) {
           return 1;
         }
@@ -499,8 +499,8 @@ i32 FUN_00640aa0(Unk640aa0List *list, u32 mask, u32 value, i16 *out, i32 *first,
   }
   for (i32 i = 0; i < list->count; i++) {
     i32 id = *(i16 *)(list->entries + i * 0x1c);
-    if ((*(u32 *)((char *)((CHARACTERDATA_s *)CDataList) + id * 0x48 + 4) & mask) ==
-            value &&
+    if ((*(u32 *)((char *)((CHARACTERDATA_s *)CDataList) + id * 0x48 + 4) &
+         mask) == value &&
         Collection_Got(id) != 0) {
       if (out != NULL) {
         out[n] = (i16)id;
@@ -548,7 +548,6 @@ extern OPTIONSSAVE_s *Game_OptionsSave;
 i32 g_unk00ad0bfc;
 // GLOBAL: LEGOBATMAN 0x00ad0c00
 void (*g_unk00ad0c00)(i16 *ids);
-
 
 struct APICHARACTERMODELLIST_s;
 struct IconDrawName;

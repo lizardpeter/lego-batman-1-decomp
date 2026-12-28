@@ -112,7 +112,6 @@ i32 Unk_InlineUser_NuASin_004fbd40(f32 a) { return NuASin(a); }
 
 #include <stddef.h>
 
-
 static TORPEDOPACKET TorpedoPackets[16] = {0};
 
 #include <string.h>
@@ -304,7 +303,6 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
-
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00944ffc
@@ -345,8 +343,8 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
     cos_y = NuCosApprox(object->packet_114c->pickup_flags[index]);
     if (object->s15b0 == g_unk009364fc &&
         WORLD->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
-      i32 locator =
-          *(i8 *)(object->character_data->game_24 + object->bolt_fire_phase + 0x1ee);
+      i32 locator = *(i8 *)(object->character_data->game_24 +
+                            object->bolt_fire_phase + 0x1ee);
       if (locator >= 0 && *(i32 *)(object->f50 + locator * 4 + 0x14) != 0) {
         position = *(NUVEC *)((char *)object + locator * 0x40 + 0xbc8);
       }
@@ -361,20 +359,22 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
       } else {
         distance = (f32)(index * object->radius * 1.25 + object->radius * 3.0);
         position.y =
-            (f32)(NuSinApprox(object->packet_114c->pickup_flags[index]) * distance +
+            (f32)(NuSinApprox(object->packet_114c->pickup_flags[index]) *
+                      distance +
                   object->v80.y - (f64)0.075f);
       }
-      position.x =
-          NuSinApprox(object->packet_114c->pickup_data[index]) * cos_y * distance +
-          object->v80.x;
-      position.z =
-          NuCosApprox(object->packet_114c->pickup_data[index]) * cos_y * distance +
-          object->v80.z;
+      position.x = NuSinApprox(object->packet_114c->pickup_data[index]) *
+                       cos_y * distance +
+                   object->v80.x;
+      position.z = NuCosApprox(object->packet_114c->pickup_data[index]) *
+                       cos_y * distance +
+                   object->v80.z;
     }
 
     if (object->packet_114c->pickup_timer < (f64)0.4f &&
         index + 1 == object->packet_114c->count) {
-      NuVecSub(&direction, &position, &object->packet_114c->pickup_positions[index]);
+      NuVecSub(&direction, &position,
+               &object->packet_114c->pickup_positions[index]);
       phase = (i32)(-32768.0 * (object->packet_114c->pickup_timer / (f64)0.4f));
       scale = (f32)(1.0 - (NuSinApprox(0x4000 - phase) + 1.0) * 0.5);
       NuVecScale(&direction, &direction, scale);
@@ -402,8 +402,8 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
       GetRotationAngles(&direction, &target_y, &target_z);
       AddVariableShotDebrisEffectTimed1(
           *(i32 *)(*(char **)&WORLD->effects->entries + 0x53c),
-          &object->packet_114c->pickup_positions[index - 1], 90, FRAMETIME, target_y,
-          target_z, NULL);
+          &object->packet_114c->pickup_positions[index - 1], 90, FRAMETIME,
+          target_y, target_z, NULL);
     } else {
       AddVariableShotDebrisEffectTimed1(
           *(i32 *)(*(char **)&WORLD->effects->entries + 0x53c),
@@ -413,8 +413,8 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
     }
   }
 
-  if ((object->packet_114c->flags & 0x20) == 0 || object->packet_114c->count == 0 ||
-      object->player_index != -1) {
+  if ((object->packet_114c->flags & 0x20) == 0 ||
+      object->packet_114c->count == 0 || object->player_index != -1) {
     return;
   }
 
@@ -425,28 +425,31 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
         (player->flags_130c & 0x20) != 0) {
       continue;
     }
-    if (player->packet_114c->count >= 5 || player->packet_114c->steal_timer != 0.0f) {
+    if (player->packet_114c->count >= 5 ||
+        player->packet_114c->steal_timer != 0.0f) {
       continue;
     }
     distance_squared = NuVecXZDistSqr(
         &object->packet_114c->pickup_positions[object->packet_114c->count - 1],
         &player->v80, &direction);
     if (distance_squared < g_unk00945000 * g_unk00945000) {
-      ((GameObject_s **)Player)[index]
-          ->packet_114c
-          ->pickup_positions[((GameObject_s **)Player)[index]->packet_114c->count] =
+      ((GameObject_s **)Player)[index]->packet_114c->pickup_positions
+          [((GameObject_s **)Player)[index]->packet_114c->count] =
           object->packet_114c->pickup_positions[object->packet_114c->count - 1];
       ((GameObject_s **)Player)[index]
-          ->packet_114c->pickup_data[((GameObject_s **)Player)[index]->packet_114c->count] =
+          ->packet_114c
+          ->pickup_data[((GameObject_s **)Player)[index]->packet_114c->count] =
           object->packet_114c->pickup_data[object->packet_114c->count - 1];
       ((GameObject_s **)Player)[index]
-          ->packet_114c->pickup_flags[((GameObject_s **)Player)[index]->packet_114c->count] =
+          ->packet_114c
+          ->pickup_flags[((GameObject_s **)Player)[index]->packet_114c->count] =
           object->packet_114c->pickup_flags[object->packet_114c->count - 1];
       ++((GameObject_s **)Player)[index]->packet_114c->count;
       ((GameObject_s **)Player)[index]->packet_114c->pickup_timer = 0.0f;
       ((GameObject_s **)Player)[index]->packet_114c->pickup_state = 1;
       --object->packet_114c->count;
-      ((GameObject_s **)Player)[index]->packet_114c->steal_timer = g_unk00944ffc;
+      ((GameObject_s **)Player)[index]->packet_114c->steal_timer =
+          g_unk00944ffc;
       return;
     }
   }
@@ -454,8 +457,8 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
 #undef object
 
 // FUNCTION: LEGOBATMAN 0x004fcca0
-void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
-                   u8 *out_type, u64 mask, GameObject_s *self) {
+void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius, u8 *out_type,
+                   u64 mask, GameObject_s *self) {
   void *result;
   u8 type;
   f32 best;
@@ -522,7 +525,8 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
   if (WORLD->area != 0 && world->anims != 0) {
     GIZTURRET_s *q = world->anims->turrets;
     for (i = 0; i < world->anims->count; i++, q++) {
-      if ((q->flags & 4) && (q->flags & 2) && !(q->flags & 0x30) && q->anim1c != 0) {
+      if ((q->flags & 4) && (q->flags & 2) && !(q->flags & 0x30) &&
+          q->anim1c != 0) {
         if (self != 0 && self->s15b0 == g_unk009364fc) {
           if (!MiniCutCam)
             continue;
@@ -551,7 +555,6 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
 }
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
-
 
 float SeekLinearF(float current, float target, float step);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
@@ -590,9 +593,9 @@ void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET *packet) {
     target_type = packet->target_type;
     target = packet->target;
   } else {
-    target = Unk_004fcca0(
-        (WORLDINFO_s *)WORLD, &bolt->position, range * range, &target_type,
-        *(u64 *)&bolt->target_arg, (GameObject_s *)bolt->owner_4_);
+    target = Unk_004fcca0((WORLDINFO_s *)WORLD, &bolt->position, range * range,
+                          &target_type, *(u64 *)&bolt->target_arg,
+                          (GameObject_s *)bolt->owner_4_);
   }
   if (target != NULL) {
     switch (target_type) {
@@ -668,7 +671,8 @@ void *GetTurretTorpedoPacket();
 void Torpedo_InitRicochet(bolt_s *bolt, NUVEC *position) {
   TORPEDOPACKET *packet;
   if (bolt != NULL &&
-      ((bolt->owner_4_ != NULL && (packet = bolt->owner_4_->packet_114c) != NULL) ||
+      ((bolt->owner_4_ != NULL &&
+        (packet = bolt->owner_4_->packet_114c) != NULL) ||
        (packet = (TORPEDOPACKET *)GetTurretTorpedoPacket()) != NULL) &&
       packet->target == NULL) {
     if (packet->ricochet_count > 0) {
@@ -832,7 +836,8 @@ extern GAMECAMERA_s *GameCam;
 // FUNCTION: LEGOBATMAN 0x004fdc00
 void FUN_004fdc00(bolt_s *bolt) {
   TORPEDOPACKET *packet;
-  if (bolt->owner_4_ == NULL || (packet = bolt->owner_4_->packet_114c) == NULL) {
+  if (bolt->owner_4_ == NULL ||
+      (packet = bolt->owner_4_->packet_114c) == NULL) {
     packet = (TORPEDOPACKET *)GetTurretTorpedoPacket();
   }
   TorpedoHitTarget(bolt, packet);
@@ -882,33 +887,32 @@ void FUN_004fdce0(Unk004fdce0Obj *obj) {
   u16 angle;
   nuvec_s dir;
   pos = *(nuvec_s *)(obj->f114c + (*(u8 *)obj->f114c + 4) * 0xc);
-  angle =
-      ((BTSys_s *)BoltSys)->shoot_direction_18((char *)obj, &dir, 0);
+  angle = ((BTSys_s *)BoltSys)->shoot_direction_18((char *)obj, &dir, 0);
   NuMtxSetRotationYInline(m, angle);
   bolt = 0;
   if (obj->f1600 >= 0) {
-    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       obj->f1600, 0);
+    bolt =
+        (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m, obj->f1600, 0);
   } else if (WORLD != 0 && WORLD->area != 0 &&
              (*((u8 *)WORLD->area + 0x7c) & 4) != 0) {
     bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c0c, 0);
+                              g_unk00961c0c, 0);
   } else if (obj->f15b0 == g_unk009364c0) {
     bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c38, 0);
+                              g_unk00961c38, 0);
   } else if (obj->f15b0 == g_unk00936474) {
     bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c3c, 0);
+                              g_unk00961c3c, 0);
   } else if (obj->f15b0 == g_unk0093648c) {
     bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c40, 0);
+                              g_unk00961c40, 0);
   } else if (obj->f15b0 == g_unk009364c4 || obj->f15b0 == g_unk00936548) {
     bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c44, 0);
+                              g_unk00961c44, 0);
   }
   if (bolt == 0) {
     bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c10, 0);
+                              g_unk00961c10, 0);
   }
   if (bolt != 0) {
     bolt->flags |= 0x400000000ULL;
@@ -993,18 +997,18 @@ extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00960ce8
 f32 g_unk00960ce8 = 4.0f;
 
-
-
 extern iptr VehicleArea;
 
 #define UNK_PLAYER(i) ((GameObject_s *)Player[i])
 static __forceinline i32 Unk_AnyPlayerTargeting(u16 model) {
   if (UNK_PLAYER(0) != NULL && UNK_PLAYER(0)->packet_114c != NULL &&
-      UNK_PLAYER(0)->packet_114c->target != NULL && UNK_PLAYER(0)->s15b0 == model) {
+      UNK_PLAYER(0)->packet_114c->target != NULL &&
+      UNK_PLAYER(0)->s15b0 == model) {
     return 1;
   }
   if (UNK_PLAYER(1) != NULL && UNK_PLAYER(1)->packet_114c != NULL &&
-      UNK_PLAYER(1)->packet_114c->target != NULL && UNK_PLAYER(1)->s15b0 == model) {
+      UNK_PLAYER(1)->packet_114c->target != NULL &&
+      UNK_PLAYER(1)->s15b0 == model) {
     return 1;
   }
   return 0;
@@ -1075,11 +1079,14 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     obj->packet_114c->flags &= ~2;
   }
   if (fire != 0 &&
-      (obj->context_id == -1 || (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x20) != 0) &&
+      (obj->context_id == -1 ||
+       (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x20) != 0) &&
       obj->f1208 <= 0.0f && obj->dead == 0 &&
-      (obj->packet_114c->flags & 2) == 0 && obj->packet_114c->pickup_timer >= (f64)0.4f &&
+      (obj->packet_114c->flags & 2) == 0 &&
+      obj->packet_114c->pickup_timer >= (f64)0.4f &&
       (obj->player_index == -1 || (obj->flags1fc & 0x80) != 0) &&
-      obj->packet_114c->count > 0 && obj->packet_114c->pickup_timer >= (f64)0.4f) {
+      obj->packet_114c->count > 0 &&
+      obj->packet_114c->pickup_timer >= (f64)0.4f) {
     if (obj->s15b0 == g_unk009364fc &&
         WORLD->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
       obj->bolt_fire_phase ^= 1;
@@ -1107,11 +1114,13 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
         ((AREADATA_s *)WORLD->area)->flag7c_2) {
       AddVariableShotDebrisEffect(
           *(i32 *)(*(char **)&WORLD->effects->entries + 0x2bc),
-          &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0, 0);
+          &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0,
+          0);
     } else {
       AddVariableShotDebrisEffect(
           *(i32 *)(*(char **)&WORLD->effects->entries + 0x2a8),
-          &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0, 0);
+          &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0,
+          0);
     }
     --obj->packet_114c->count;
   }
@@ -1122,21 +1131,24 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     }
   } else if (obj->s15b0 == g_unk00936474 && (obj->flags1fc & 0x80) != 0 &&
              obj->f1208 <= 0.0f && obj->dead == 0 &&
-             (obj->packet_114c->flags & 2) == 0 && obj->packet_114c->count < maximum) {
+             (obj->packet_114c->flags & 2) == 0 &&
+             obj->packet_114c->count < maximum) {
     obj->packet_114c->pickup_positions[obj->packet_114c->count] = obj->position;
     ++obj->packet_114c->count;
     obj->packet_114c->pickup_timer = 0.0f;
   } else if (Cheat_IsOn(&Cheat[44]) != 0 && (obj->flags1fc & 0x80) != 0 &&
              obj->f1208 <= 0.0f && obj->dead == 0 &&
-             (obj->packet_114c->flags & 2) == 0 && obj->packet_114c->count < maximum &&
+             (obj->packet_114c->flags & 2) == 0 &&
+             obj->packet_114c->count < maximum &&
              (obj->character_data->f24[0x144] & 4) != 0) {
     obj->packet_114c->pickup_positions[obj->packet_114c->count] = obj->position;
     ++obj->packet_114c->count;
     obj->packet_114c->pickup_timer = 0.0f;
     obj->packet_114c->pickup_state = 0;
-  } else if (obj->packet_114c->count < maximum && (obj->character_data->f24[0x144] & 4) != 0) {
-    Entry004919b0 *machine = GizTorpMachine_FindNearest(
-        (WORLDINFO_s *)WORLD, &obj->v80, &distance);
+  } else if (obj->packet_114c->count < maximum &&
+             (obj->character_data->f24[0x144] & 4) != 0) {
+    Entry004919b0 *machine =
+        GizTorpMachine_FindNearest((WORLDINFO_s *)WORLD, &obj->v80, &distance);
     if (machine != NULL && (machine->flags & 1) != 0 &&
         (machine->type == 0 ||
          (machine->type == 1 && (obj->character_data->flags4 & 4) == 0) ||
@@ -1150,7 +1162,8 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
                   (f32)(qrand() * (f64)(1.0f / 65535.0f) * (f64)0.4f), 0);
         if (obj->packet_114c->count < maximum) {
           NewBuzz(*obj->f_112c__, 0.1f, 0);
-          obj->packet_114c->pickup_positions[obj->packet_114c->count] = machine->pos;
+          obj->packet_114c->pickup_positions[obj->packet_114c->count] =
+              machine->pos;
           ++obj->packet_114c->count;
           machine->f1c = 0.0f;
           obj->packet_114c->pickup_timer = 0.0f;
@@ -1195,8 +1208,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     target_type = obj->packet_114c->target_type;
   } else {
     target = Unk_004fcca0((WORLDINFO_s *)WORLD, &obj->position, range,
-                          &target_type, type->flags,
-                          (GameObject_s *)obj);
+                          &target_type, type->flags, (GameObject_s *)obj);
   }
   if (target != NULL) {
     if (target == obj->packet_114c->target) {
@@ -1205,7 +1217,8 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
       if (obj->glow.glow_alpha > 0.25f) {
         obj->glow.glow_alpha = 0.25f;
       }
-    } else if (!(obj->glow.glow_alpha > 0.0f) || obj->packet_114c->target == NULL) {
+    } else if (!(obj->glow.glow_alpha > 0.0f) ||
+               obj->packet_114c->target == NULL) {
       obj->packet_114c->target = target;
       obj->packet_114c->target_type = target_type;
       obj->glow.glow_alpha = 0.0f;
@@ -1237,7 +1250,8 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
       break;
     case 2:
       position = NuSpecialGetDrawPos(
-          (nuhspecial_s *)(*(char **)((char *)obj->packet_114c->target + 0x1c) + 4));
+          (nuhspecial_s *)(*(char **)((char *)obj->packet_114c->target + 0x1c) +
+                           4));
       break;
     case 3:
       position = (nuvec_s *)((char *)obj->packet_114c->target + 0x28);
@@ -1247,8 +1261,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
       break;
     }
     if (position != NULL) {
-      f64 scale = WORLD->area != 0 ? WORLD->area->icon_scale
-                                   : AreaPickupScale;
+      f64 scale = WORLD->area != 0 ? WORLD->area->icon_scale : AreaPickupScale;
       void *message = AddGameMessage("X", position, scale * g_unk00960ce8, 0,
                                      0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
       if (message != NULL) {

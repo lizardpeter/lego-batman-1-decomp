@@ -29,31 +29,31 @@ typedef struct PC_NATIVE_DEBUG_VERTEX { // size 0x14
   u32 colour;                           // 0x10
 } PC_NATIVE_DEBUG_VERTEX;
 struct CNuConsole {
-  u8 active; // 0x0
+  u8 active;        // 0x0
   u8 debug_enabled; // 0x1
   u8 pad_2[0x4 - 0x2];
-  i32 cursor_x; // 0x4
-  i32 cursor_y; // 0x8
+  i32 cursor_x;   // 0x4
+  i32 cursor_y;   // 0x8
   i32 line_count; // 0xc
   union {
     struct {
-      i32 i10; // 0x10
-      i32 i14; // 0x14
-      i32 i18; // 0x18
-      i32 font_size; // 0x1c
+      i32 i10;         // 0x10
+      i32 i14;         // 0x14
+      i32 i18;         // 0x18
+      i32 font_size;   // 0x1c
       char font[0x80]; // 0x20
-      u32 colours[5]; // 0xa0
+      u32 colours[5];  // 0xa0
     };
     PC_NATIVE_DEBUG_HEADER header; // 0x10
   };
   union {
-    i32 *pb4; // 0xb4
+    i32 *pb4;                               // 0xb4
     PC_NATIVE_DEBUG_HEADER *current_header; // 0xb4
   };
-  f32 fb8; // 0xb8
-  f32 fbc; // 0xbc
-  f32 fc0; // 0xc0
-  f32 fc4; // 0xc4
+  f32 fb8;                             // 0xb8
+  f32 fbc;                             // 0xbc
+  f32 fc0;                             // 0xc0
+  f32 fc4;                             // 0xc4
   PC_NATIVE_DEBUG_VERTEX vertices[54]; // 0xc8
   union {
     void *output; // 0x500
@@ -98,7 +98,7 @@ struct ShaderMtlDescFilter {
   };
   union {
     numtl_s *mtl; // 0x4
-    i32 p1;            // 0x4
+    i32 p1;       // 0x4
   };
   i32 f8; // 0x8
   i32 a;  // 0xc

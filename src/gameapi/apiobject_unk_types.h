@@ -7,8 +7,8 @@
 struct ACTIONINFO_s {
   union {
     char *name; // 0x0
-    i32 f0; // 0x0
-    u32 id; // 0x0
+    i32 f0;     // 0x0
+    u32 id;     // 0x0
   };
   u32 flags; // 0x4
 };

@@ -5,7 +5,7 @@
 struct DebCollEntry {
   iptr key_index; // 0x0
   union {
-    i32 flags; // 0x4
+    i32 flags;   // 0x4
     u32 flags_4; // 0x4
   };
 };

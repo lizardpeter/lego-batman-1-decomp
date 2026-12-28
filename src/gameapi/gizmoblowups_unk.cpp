@@ -127,13 +127,11 @@ u32 RemapAllTypeFlagsToBlowupFlags(u32 flags) {
   return result;
 }
 
-
-
 // FUNCTION: LEGOBATMAN 0x005d87d0
 void InitPredefinedBlowupTypes(WORLDINFO_s *world) {
   if (world != 0 && world->gizmo_blowup_types != 0) {
     GIZMOBLOWUPTYPE_s *types = (GIZMOBLOWUPTYPE_s *)world->gizmo_blowup_types +
-                           world->current_level->max_gizmoblowuptypes;
+                               world->current_level->max_gizmoblowuptypes;
     GIZMOBLOWUPTYPE_s *t;
     PLAYERITEMTYPE_s *item;
     i32 n;
@@ -366,9 +364,6 @@ void Blowup_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
   }
 }
 
-
-
-
 // FUNCTION: LEGOBATMAN 0x005d8ed0
 void Blowup_Reset(GIZMOBLOWUP_s *blowup) {
   blowup->scale = 1.0f;
@@ -524,8 +519,8 @@ GIZMOBLOWUPTYPE_s *GizmoBlowupTypeAdd(WORLDINFO_s *world, nuhspecial_s *special,
   type->animation_start_frame = 1.0f;
   anim = (nuinstanim_s *)NuSpecialGetInstAnim(&type->animated_special);
   if (anim != NULL)
-    type->animation_end_frame = NuAnimEndFrameOld((
-        type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
+    type->animation_end_frame = NuAnimEndFrameOld(
+        (type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
   else
     type->animation_end_frame = 1.0f;
   type->animation_base_frame = 1.0f;
@@ -843,7 +838,6 @@ void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type,
                              f32 end_frame);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 i32 IsSfxLooping(i32 sfx);
-
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -1181,8 +1175,9 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
         updated = 1;
       }
       if (anim != NULL) {
-        f32 end_frame = NuAnimEndFrameOld(
-            (blowup->type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
+        f32 end_frame =
+            NuAnimEndFrameOld((blowup->type->animated_special.scene
+                                   ->instance_animation_data)[anim->anim_ix]);
         f32 base_frame = blowup->type->animation_base_frame;
         if (blowup->b19) {
           if (!(blowup->type->b100 & 1) &&
@@ -1348,8 +1343,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
   GIZMOBLOWUPTYPE_s *type = world->gizmo_blowup_types;
   for (i32 i = 0; i < world->gizmo_blowup_type_count; i++, type++) {
     if (NuSpecialExistsFn(&type->animated_special) &&
-        (nuinstanim_s *)NuSpecialGetInstAnim(&type->animated_special) !=
-            NULL &&
+        (nuinstanim_s *)NuSpecialGetInstAnim(&type->animated_special) != NULL &&
         (type->b100 & 1))
       type->b100 &= ~1;
   }
@@ -1517,8 +1511,8 @@ void FUN_005dcfe0(WORLDINFO_s *world) {
       blowup->bounds_max.x = centre.x + blowup->fb4;
       blowup->bounds_max.y = centre.y + blowup->fb4;
       blowup->bounds_max.z = centre.z + blowup->fb4;
-      nuinstanim_s *playing = (nuinstanim_s *)NuSpecialGetInstAnim(
-          &blowup->type->animated_special);
+      nuinstanim_s *playing =
+          (nuinstanim_s *)NuSpecialGetInstAnim(&blowup->type->animated_special);
       if (playing && playing->playing_50_0) {
         blowup->flags |= 0x100000;
         if (playing->repeating) {
@@ -1535,7 +1529,6 @@ void FUN_005dcfe0(WORLDINFO_s *world) {
   GizBlowup_DeleteTerrain();
   GizBlowup_InitTerrain();
 }
-
 
 struct BlowupTarget_s;
 
@@ -1610,7 +1603,8 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
     if ((mode == 4 || mode == 3) && !(blowup->draw_flags & 0x80))
       continue;
     if (mode == 5) {
-      if (obj->collision_max.y < blowup->bounds_min.y || obj->collision_min.y > blowup->bounds_max.y)
+      if (obj->collision_max.y < blowup->bounds_min.y ||
+          obj->collision_min.y > blowup->bounds_max.y)
         continue;
       distance = NuVecXZDistSqr(&obj->v80, &blowup->mid_position, &delta);
     } else {
@@ -1675,7 +1669,6 @@ typedef struct BlowupBolt_s {
   u64 flags; // 0xf0
 } BlowupBolt;
 
-
 i32 SphereSphereOverlap(nuvec_s *a, f32 radius_a, nuvec_s *b, f32 radius_b);
 void Hint_SetComplete(i32 id);
 void GameCam_HitJudder(void);
@@ -1689,8 +1682,8 @@ extern i32 g_unk00960e2c;
 // from saga-pc legoapi/gizmoblowups.cpp (GizmoBlowUp_Hit)
 // FUNCTION: LEGOBATMAN 0x005dd5a0
 iptr GizmoBlowUp_Hit(BoltObj_s *owner, nuvec_s *points, i32 count, f32 radius,
-                    nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
-                    i32 as_bolt, u8 *hit_flags) {
+                     nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
+                     i32 as_bolt, u8 *hit_flags) {
   GIZMOBLOWUP_s *blowup = WORLD->gizmo_blowups;
   BlowupBolt *bolt = (BlowupBolt *)bolt_ptr;
   GIZMOBLOWUP_s *nearest;
@@ -1829,7 +1822,6 @@ GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name) {
   return 0;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x005dda90
 GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
                             u32 require, u32 exclude) {
@@ -1897,7 +1889,6 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 struct GameObject_s;
 struct WORLDINFO_s;
-
 
 BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 
@@ -1990,8 +1981,7 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
       angle = bolt->target_deg_far;
     if (!(dot > NuCosApprox(angle)) || !(distance < nearest_distance))
       continue;
-    if (object != NULL &&
-        blowup == *(GIZMOBLOWUP_s **)&object->target1150) {
+    if (object != NULL && blowup == *(GIZMOBLOWUP_s **)&object->target1150) {
       fallback = blowup;
     } else {
       nearest_distance = distance;
@@ -2367,7 +2357,8 @@ i32 gizmoblowup_Load(void *world_ptr, void *unused) {
               (nuinstanim_s *)NuSpecialGetInstAnim(&type.animated_special);
           if (anim != NULL)
             type.animation_end_frame = NuAnimEndFrameOld(
-                (type.animated_special.scene->instance_animation_data)[anim->anim_ix]);
+                (type.animated_special.scene
+                     ->instance_animation_data)[anim->anim_ix]);
           else
             type.animation_end_frame = 1.0f;
         }
@@ -3206,7 +3197,8 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
   SetLevelLights(world->rtl_set, 1.0f);
   for (i32 i = 0; i < world->gizmo_blowup_count;) {
     GIZMOBLOWUPTYPE_s *type = blowup->type;
-    PLAYERITEMTYPE_s *info = (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(type->b106);
+    PLAYERITEMTYPE_s *info =
+        (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(type->b106);
     GIZMOBLOWUP_s *decal = blowup;
     GIZMOBLOWUP_s *shadow = blowup;
     GIZMOBLOWUP_s *burst = blowup;
@@ -3263,8 +3255,9 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
           (nuinstanim_s *)NuSpecialGetInstAnim(&type->animated_special);
       if (anim != NULL) {
         if (blowup->b19) {
-          f64 end_frame = NuAnimEndFrameOld(
-              (blowup->type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
+          f64 end_frame =
+              NuAnimEndFrameOld((blowup->type->animated_special.scene
+                                     ->instance_animation_data)[anim->anim_ix]);
           EvaluateBlowupAnimToMtx(blowup, type,
                                   blowup->type->animation_base_frame, &m, anim,
                                   end_frame);
@@ -3307,8 +3300,8 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
           NuCameraTransformScreenClip(&blowup->screen_pos, &blowup->position, 1,
                                       NULL);
       }
-      if ((*(void (**)(i32, numtx_s *, PLAYERITEMTYPE_s *, f32)) & g_unk00ac9ffc) !=
-              NULL &&
+      if ((*(void (**)(i32, numtx_s *, PLAYERITEMTYPE_s *, f32)) &
+           g_unk00ac9ffc) != NULL &&
           blowup->b15 && blowup->type->b106 != -1) {
         PLAYERITEMTYPE_s *item =
             (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(blowup->type->b106);
@@ -3429,9 +3422,6 @@ void Unk_InlineUser_gizmoblowups_unk(f32 *v, f32 a, i32 i) {
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);
 }
-
-
-
 
 // FUNCTION: LEGOBATMAN 0x005dfba0
 i32 NoLayerKill(GameObject_s *o_) {

@@ -66,18 +66,15 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
                 "parallax", 0);
   NuSpecialSetVisibility(LevHSpecial, 0);
   ((GIZMO_s **)&g_unk009ca180.f_0_2)[0] =
-      (GIZMO_s *)GizmoFindByName(
-          (GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
-          blowup_gizmotype_id, "Police_van31");
+      (GIZMO_s *)GizmoFindByName((GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
+                                 blowup_gizmotype_id, "Police_van31");
   ((GIZMO_s **)&g_unk009ca180.f_0_2)[1] =
-      (GIZMO_s *)GizmoFindByName(
-          (GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
-          blowup_gizmotype_id, "Police_van32");
+      (GIZMO_s *)GizmoFindByName((GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
+                                 blowup_gizmotype_id, "Police_van32");
   for (i32 i = 0; i < 2; i++) {
     if (((GIZMO_s **)&g_unk009ca180.f_0_2)[i] != 0) {
       GizmoActivate((GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
-                    (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i],
-                    0, 1);
+                    (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i], 0, 1);
     }
   }
   g_unk009c9fd0.f_0_2[0] = GetNamedGameObject(
@@ -95,12 +92,10 @@ void Unk00501a40(Unk00501a40Obj *obj, i32) {
     if (((GIZMO_s **)&g_unk009ca180.f_0_2)[i] != 0 &&
         ((GIZMO_s **)&g_unk009ca180.f_0_2)[i]->object == v) {
       GizmoActivate((GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
-                    (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i],
-                    1, 1);
+                    (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i], 1, 1);
       GizmoBlowupBlowup(
-          (GIZMOBLOWUP_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i]
-              ->object,
-          1, -1, 1, 0, 1);
+          (GIZMOBLOWUP_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i]->object, 1, -1,
+          1, 0, 1);
       if (g_unk009c9fd0.f_0_2[i] != 0) {
         KillParts((GameObject_s *)g_unk009c9fd0.f_0_2[i], -1, -1, 1, 0.0f, 0, 0,
                   0.0f);
@@ -124,7 +119,6 @@ void Cathedral_A_Draw(WORLDINFO_s *world) {
 
 // FUNCTION: LEGOBATMAN 0x00501b70
 void Unk_00501b70(void) {}
-
 
 // FUNCTION: LEGOBATMAN 0x00501b80
 void Cathedral_C_Reset(WORLDINFO_s *world) {

@@ -85,11 +85,11 @@ static inline Unk58f350Light *rtlAlloc(void) {
 void *RTLHelper::CreateObject(void *data, i32 guid, i32 flags) {
   i32 slot = Placeable_CurrentLedFile;
   if (sets[slot] == 0) {
-    sets[slot] =
-        g_unk02a125cc->FUN_00589260(0x6fac, 1,
-                                    (iptr) "c:\\tt\\legobatman1_clean\\batman_"
-                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
-                                    0x16d);
+    sets[slot] = g_unk02a125cc->FUN_00589260(
+        0x6fac, 1,
+        (iptr) "c:\\tt\\legobatman1_clean\\batman_"
+               "resub2\\gameapi\\rtl\\rtleditor.cpp",
+        0x16d);
     *(i32 *)((char *)sets[slot] + 0x4f84) = 0;
   }
   curr_set = (Unk0058b970Owner *)sets[slot];
@@ -194,11 +194,11 @@ struct RtlSet0058f540 {
 static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
   i32 slot = Placeable_CurrentLedFile;
   if (theRTLHelper.sets[slot] == 0) {
-    theRTLHelper.sets[slot] =
-        g_unk02a125cc->FUN_00589260(0x6fac, 1,
-                                    (iptr) "c:\\tt\\legobatman1_clean\\batman_"
-                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
-                                    0x16d);
+    theRTLHelper.sets[slot] = g_unk02a125cc->FUN_00589260(
+        0x6fac, 1,
+        (iptr) "c:\\tt\\legobatman1_clean\\batman_"
+               "resub2\\gameapi\\rtl\\rtleditor.cpp",
+        0x16d);
     *(i32 *)(theRTLHelper.sets[slot] + 0x4f84) = 0;
   }
   (*(char **)&curr_set) = theRTLHelper.sets[slot];

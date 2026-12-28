@@ -227,8 +227,8 @@ void MenuUpdateMissions(MENU *menu) {
     GameAudio_PlaySfx(0x43, 0, 0, 0);
     NextArea_FreePlay = 0;
     FreePlay = 0;
-    (*(LEVELDATA_s **)&NewLData) =
-        &((LEVELDATA_s *)LDataList)[((MS_SYS *)MissionSys)->active_mission->level];
+    (*(LEVELDATA_s **)&NewLData) = &((
+        LEVELDATA_s *)LDataList)[((MS_SYS *)MissionSys)->active_mission->level];
   } else if (cancel != 0) {
     GameAudio_PlaySfx(0x44, 0, 0, 0);
     EndMissionsMenu();
@@ -386,14 +386,12 @@ void MenuDrawMissions(MENU *menu) {
   size = HubFreePlayModel.active[0] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[0],
-      ((GameObject_s *)Player[0]) ? ((GameObject_s *)Player[0])->icon_name
-                                     : 0,
+      ((GameObject_s *)Player[0]) ? ((GameObject_s *)Player[0])->icon_name : 0,
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1, 0);
   size = HubFreePlayModel.active[1] ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[1],
-      ((GameObject_s *)Player[1]) ? ((GameObject_s *)Player[1])->icon_name
-                                     : 0,
+      ((GameObject_s *)Player[1]) ? ((GameObject_s *)Player[1])->icon_name : 0,
       ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1, 0);
   if (HubFreePlayModel.active[0] != 0 && HubFreePlayModel.active[1] != 0) {
     const i16 select = g_unk009cd8bc;
@@ -533,8 +531,9 @@ void FUN_004b7950(Unk4b7950Arg *system) {
     mask = 0;
     for (index = 0; index < HIGHGAMEOBJECT; ++index) {
       candidate = &((GameObject_s *)Obj)[index];
-      if ((candidate->flags1fc & 1) != 0 && (candidate->flags1fc & 0x1000) != 0 &&
-          candidate->dead == 0 && candidate->player_index == -1) {
+      if ((candidate->flags1fc & 1) != 0 &&
+          (candidate->flags1fc & 0x1000) != 0 && candidate->dead == 0 &&
+          candidate->player_index == -1) {
         mask |= candidate->collide_mask;
       }
     }

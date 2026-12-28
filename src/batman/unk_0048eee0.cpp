@@ -50,7 +50,6 @@ void Unk_InlineUser_0048eee0(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 #include <string.h>
 
-
 typedef struct GIZPANELSYS_s {
   i32 count;        // 0x00
   GIZPANEL *panels; // 0x04
@@ -261,7 +260,6 @@ extern "C" void Hat_GetAbsTargetPos(HATMACHINE *machine, NUVEC *position) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x0048f520
 i32 Unk_ObjectWeirdTest(GameObject_s *obj, GIZPANEL_s *other) {
   if (other != 0 && obj != 0) {
@@ -292,7 +290,6 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 void PlaySfx(char *name, nuvec_s *position);
 
-
 // FUNCTION: LEGOBATMAN 0x0048f580
 GIZPANEL_s *FUN_0048f580(WORLDINFO_s *world, const char *name) {
   if (world == NULL || world->gizpanel_sys == NULL) {
@@ -309,7 +306,7 @@ GIZPANEL_s *FUN_0048f580(WORLDINFO_s *world, const char *name) {
 
 // FUNCTION: LEGOBATMAN 0x0048f5f0
 GIZPANEL_s *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, void *obj,
-                           f32 *out_dist, i32 check) {
+                         f32 *out_dist, i32 check) {
   f32 best = 1e9f;
   GIZPANEL_s *result = NULL;
   if (world != NULL && world->gizpanel_sys != NULL) {
@@ -319,7 +316,8 @@ GIZPANEL_s *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, void *obj,
       if (obj != NULL) {
         if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) &&
             p->f68 != 2000000.0 &&
-            (!check || Unk_ObjectWeirdTest((GameObject_s *)obj, (GIZPANEL_s *)p) != 0)) {
+            (!check ||
+             Unk_ObjectWeirdTest((GameObject_s *)obj, (GIZPANEL_s *)p) != 0)) {
           nuvec_s target;
           ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)(
               (HATMACHINE *)p, &target, 0);
@@ -836,7 +834,6 @@ struct Obj00490af0Inner {
   u8 f62;
 };
 
-
 // FUNCTION: LEGOBATMAN 0x00490af0
 void Obj00490af0ClearFlag(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
@@ -1004,7 +1001,8 @@ i32 FUN_004910e0(i16 *arg) {
       GIZPANEL_s *panel =
           FUN_0048f5f0((WORLDINFO_s *)WORLD, &p->position, p, &dist, 0);
       if (panel && (panel->flags & 8) && !(panel->flags & 3)) {
-        f32 range = (((GameObject_s *)Player[i])->radius + 1.0) * panel->target_scale;
+        f32 range =
+            (((GameObject_s *)Player[i])->radius + 1.0) * panel->target_scale;
         f32 temp3;
         temp3 = range * range;
         if (dist < temp3 && panel->model_variant == 0) {
@@ -1039,7 +1037,8 @@ void GizPanel_Reset(GIZPANEL_s *o_) {
   ((GIZPANEL_s *)o)->target_offset.min[1] = h;
   if (h != 2000000.0) {
     ((GIZPANEL_s *)o)->target_offset.min[1] = h + g_unk0093e70c;
-    FindAnglesZX(&ShadNorm, &((GIZPANEL_s *)o)->target_pitch, &((GIZPANEL_s *)o)->target_roll);
+    FindAnglesZX(&ShadNorm, &((GIZPANEL_s *)o)->target_pitch,
+                 &((GIZPANEL_s *)o)->target_roll);
   }
   ((GIZPANEL_s *)o)->flags = (((GIZPANEL_s *)o)->flags & 0xfc) | 0xc;
   ((GIZPANEL_s *)o)->arm_x_rotation = 0;

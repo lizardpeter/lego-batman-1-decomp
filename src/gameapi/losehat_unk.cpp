@@ -61,7 +61,6 @@ void FUN_0065bb40(void *);
 struct PART_s;
 void PartCollide_3D(PART_s *part);
 
-
 struct PART_s;
 // GLOBAL: LEGOBATMAN 0x00a361b0
 extern PART_s *Part;
@@ -227,7 +226,8 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
     NuVecRotateX(&dir, &dir, qrand());
     vel = &dir;
   }
-  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+  AddPartParams params =
+      (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   params.start_radius = 0.1f;
   params.end_radius = 0.1f;
   params.gravity = -5.0f;

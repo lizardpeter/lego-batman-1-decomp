@@ -37,13 +37,11 @@ void Unk_InlineUser_radio_unk(f32 *v, f32 a, i32 i) {
 typedef struct GIZMOSYS_s GIZMOSYS;
 typedef struct nugscn_s NUGSCN;
 
-
 typedef struct RADIO_s {
   GIZMOBLOWUP_s *blowup; // 0x00
-  NUHSPECIAL special;  // 0x04
-  f32 time;            // 0x10
+  NUHSPECIAL special;    // 0x04
+  f32 time;              // 0x10
 } RADIO;
-
 
 struct RADIO_ENTRY;
 // GLOBAL: LEGOBATMAN 0x009ccb00
@@ -152,8 +150,8 @@ void PlayRadio(char *special_name, char *blowup_name, i32 play) {
         return;
       radio->blowup = (GIZMOBLOWUP_s *)gizmo->object;
     } else if (special_name == NULL ||
-               NuSpecialFind(((WORLDINFO_s *)WORLD)->scn140,
-                             &radio->special, special_name, 1) == 0) {
+               NuSpecialFind(((WORLDINFO_s *)WORLD)->scn140, &radio->special,
+                             special_name, 1) == 0) {
       return;
     }
     radio->time = g_unk00943b04;

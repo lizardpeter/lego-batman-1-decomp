@@ -6,7 +6,7 @@
 struct PTH_Tab_s {
   char pad0[4]; // 0x0
   union {
-    u32 f4; // 0x4
+    u32 f4;   // 0x4
     u8 flags; // 0x4, 2 = cycles
   };
   u8 pad_8[0x24 - 0x8];

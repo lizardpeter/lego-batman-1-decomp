@@ -76,7 +76,6 @@ void InteractiveDisplayManager::DumpLevel(WORLDINFO_s *world) {
 
 // Raw view for UpdateInputs.
 
-
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
 struct GameObject_s;

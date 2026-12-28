@@ -288,7 +288,6 @@ void CustomiserInternal::PieceConfig(Out00672220 *out, Obj00672220 *obj) {
   }
 }
 
-
 struct CustomiserData;
 i32 FUN_00640950(i32 a, u32 mask);
 
@@ -662,7 +661,6 @@ struct Unk672c00View {
   i32 mode28;
 };
 
-
 struct Unk672b80Entry {
   char pad0[4];
   char b4;
@@ -747,7 +745,8 @@ i32 CustomiserInternal::IsPieceAvailable(i32 a, i32 b) {
   // The two checks below are members (the call sites load ecx) that ignore
   // this.
   CustomPiece00610360 *e =
-      (CustomPiece00610360 *)((char *)((CustomiserData *)GetData())->t[a] + b * 0x2c);
+      (CustomPiece00610360 *)((char *)((CustomiserData *)GetData())->t[a] +
+                              b * 0x2c);
   if (g_unk009c5a00 != 0) {
     if (a == 7) {
       return 0;
@@ -763,8 +762,8 @@ i32 CustomiserInternal::IsPieceAvailable(i32 a, i32 b) {
   } else {
     ok = 0;
   }
-  i32 c = IsPieceUnlocked(
-      (Unk672c00View *)((char *)((CustomiserData *)GetData())->t[a] + b * 0x2c));
+  i32 c = IsPieceUnlocked((
+      Unk672c00View *)((char *)((CustomiserData *)GetData())->t[a] + b * 0x2c));
   i32 av = IsPieceCharacterAvailable(
       (Entry672270 *)((char *)((CustomiserData *)GetData())->t[a] + b * 0x2c));
   if (ok && c && av) {
@@ -931,7 +930,8 @@ void CustomiserInternal::TestDriveModeLeave(i32 a, i32 b) {
                      ((GameObject_s *)Player[idx])->type15b0, 0);
   ((GameObject_s *)Player[idx])->position = *(nuvec_s *)test_drive[a].position;
   ((GameObject_s *)Player[idx])->yaw58 = (u16)test_drive[a].angle;
-  ((GameObject_s *)Player[idx])->move_angle = ((GameObject_s *)Player[idx])->yaw58;
+  ((GameObject_s *)Player[idx])->move_angle =
+      ((GameObject_s *)Player[idx])->yaw58;
   *(i32 *)((char *)this + 0xc8 + a * 4) = 0;
   Unk_0060ff20(a, 0);
 }
@@ -980,8 +980,6 @@ extern WORLDINFO_s *WORLD;
 #include "gameobject_unk.h"
 typedef struct numtx_s numtx_s;
 
-
-
 static __inline i32 Unk_None00673420(CustomiserData *t, i32 type, i32 pl) {
   return t->tab[type][((u16 *)Unk_0060ff90(pl, 0))[type]].none;
 }
@@ -1009,8 +1007,7 @@ void CustomiserInternal::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type,
   } else {
     NuSPrintf(name, g_unk00968568[type]);
   }
-  if (NuSpecialFind(*(nugscn_s **)&WORLD->pack, &h, name, 1) !=
-      0) {
+  if (NuSpecialFind(*(nugscn_s **)&WORLD->pack, &h, name, 1) != 0) {
     MtxCopy_00671d10(m1, ((f32 *)&vumtx_identity));
     m1[0] = scale;
     m1[5] = scale;
@@ -1124,9 +1121,8 @@ void CustomiserInternal::MenuDrawNames() {
     DrawPanel3DObject(
         px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
         MissionPlayerIconSize, 0, 0, 0,
-        (nuhspecial_s *)(g_unk009631a8 * 0x10 +
-                         *(iptr *)&WORLD->lev_objs),
-        0, alpha);
+        (nuhspecial_s *)(g_unk009631a8 * 0x10 + *(iptr *)&WORLD->lev_objs), 0,
+        alpha);
     i32 sel = GetCharacterIcon(pl);
     if (sel != -1) {
       if (sel != g_unk009631b8) {
@@ -1135,9 +1131,7 @@ void CustomiserInternal::MenuDrawNames() {
       DrawPanel3DObject(
           px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
           MissionPlayerIconSize, 0, 0, 0,
-          (nuhspecial_s *)(sel * 0x10 +
-                           *(iptr *)&WORLD->lev_objs),
-          0, alpha);
+          (nuhspecial_s *)(sel * 0x10 + *(iptr *)&WORLD->lev_objs), 0, alpha);
     }
     pl++;
   }
@@ -1422,7 +1416,6 @@ void CustomiserInternal::MenuProcessInput() {
   }
 }
 
-
 struct Slot00674610 {
   char pad0[0x190];
   i32 f190;
@@ -1471,7 +1464,8 @@ void CustomiserInternal::TestDriveModeEnter(i32 a) {
   *(nuvec_s *)((GameObject_s *)Player[idx])->pos = *(nuvec_s *)t;
   ((GameObject_s *)Player[idx])->move_angle =
       (u16)(g_customiserInternal.angles[a][1] + 0x8000);
-  ((GameObject_s *)Player[idx])->yaw58 = ((GameObject_s *)Player[idx])->move_angle;
+  ((GameObject_s *)Player[idx])->yaw58 =
+      ((GameObject_s *)Player[idx])->move_angle;
   *(nuvec_s *)((GameObject_s *)Player[idx])->vel = *(nuvec_s *)&VuVec_Zero;
   fc0[idx] = 1;
   u16 anim = *(u16 *)(((char *)data) + 0xc2 + a * 0x48);

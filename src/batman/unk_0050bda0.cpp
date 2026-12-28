@@ -142,8 +142,7 @@ void SlumsB_Init(WORLDINFO_s *world_) {
             (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "DiscoComplete", 0);
   }
   if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2) != 0 &&
-      ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value !=
-          1.0f) {
+      ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value != 1.0f) {
     memset(&g_9ceff8 + 0, 0, 0x3e8);
   }
   g_unk009cf3bc.f_10 = 0;
@@ -186,8 +185,8 @@ void SlumsB_Init(WORLDINFO_s *world_) {
     }
     g_unk009cf3bc.f_10++;
   } while (g_unk009cf3bc.f_10 < 16);
-  g_9ceff8 = (void *)((AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8,
-                                                       "DISCO"));
+  g_9ceff8 =
+      (void *)((AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8, "DISCO"));
   NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&g_9cee10,
                 "walllights1", 1);
   NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&g_9cee1c,
@@ -217,8 +216,8 @@ void SlumsB_Init(WORLDINFO_s *world_) {
   i32 i;
   for (i = 0; i < 3; i++) {
     sprintf(buf, "disco_on_spin%d", i + 3);
-    NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&g_9cef1c[i], buf,
-                  1);
+    NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&g_9cef1c[i],
+                  buf, 1);
     if (netclient == 0) {
       sprintf(buf, "disco_off%d", i + 1);
       g_9cf3ec[i] = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
@@ -276,8 +275,7 @@ void SlumsB_Reset(WORLDINFO_s *world_) {
             (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "DiscoComplete", 0);
   }
   if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2) != 0 &&
-      ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value ==
-          1.0f) {
+      ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value == 1.0f) {
     return;
   }
   memset(g_unk009cf3bc.f_0, 0, 16);
@@ -436,14 +434,13 @@ struct Unk0050cc30AiSys {
   Unk0050cc30Obj *p169c; // 0x169c
 };
 
-
 // Both callers in the original test ai->p1698's mask, whichever slot they
 // checked first.
 static __forceinline i32 Unk0050cc30AreaSeen(WORLDINFO_s *world_, void *area) {
   return area != 0 &&
-         ((1i64 << ((Unk0050cc30Area *)area -
-                    ((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)
-                        ->areas)) &
+         ((1i64
+           << ((Unk0050cc30Area *)area -
+               ((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)->areas)) &
           ((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)
               ->p1698->area_mask) != 0;
 }
@@ -569,11 +566,9 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
     if (IsByte71Two((Byte71View *)LevBuildIt[0]) &&
         IsByte71Two((Byte71View *)LevBuildIt[1]) &&
         IsByte71Two((Byte71View *)LevBuildIt[2])) {
-      if ((((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)->p1698 !=
-               0 &&
+      if ((((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)->p1698 != 0 &&
            Unk0050cc30AreaSeen(world_, g_9ceff8)) ||
-          (((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)->p169c !=
-               0 &&
+          (((Unk0050cc30AiSys *)((WORLDINFO_s *)world_)->ai_2bf8)->p169c != 0 &&
            Unk0050cc30AreaSeen(world_, g_9ceff8))) {
         (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 = 0.0f;
         g_unk009cf404 = 0;
@@ -670,33 +665,26 @@ void SlumsD_Update(WORLDINFO_s *world_) {
   }
   if (((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0] == 0) {
     ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0] =
-        (AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8,
-                                         "AREA_HOVERHACK");
+        (AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8, "AREA_HOVERHACK");
   }
   if (((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1] == 0) {
     ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1] =
-        (AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8,
-                                         "AREA_HOVERHACKR");
+        (AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8, "AREA_HOVERHACKR");
   }
   if (((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[2] == 0) {
     ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[2] =
-        (AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8,
-                                         "AREA_HOVERHACKL");
+        (AIAREA_s *)AISysFindArea((AISYS_s *)world->ai_2bf8, "AREA_HOVERHACKL");
   }
   GIZAIMESSAGE_s *msg =
       (GIZAIMESSAGE_s *)((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2);
   if (msg != 0 && msg->value == 2.0f) {
     GameObject_s *boss = (GameObject_s *)g_unk009c9fd0.f_0_3;
-    if (boss != 0 &&
-        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
-        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0]->system !=
-            0 &&
+    if (boss != 0 && ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
+        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0]->system != 0 &&
         ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1] != 0 &&
-        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1]->system !=
-            0 &&
+        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1]->system != 0 &&
         ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[2] != 0 &&
-        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[2]->system !=
-            0) {
+        ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[2]->system != 0) {
       __int64 mask = boss->mask;
       g_unk009cf408 = 0;
       if (mask & (1 << (i32)((AIAREA_s *)((AIAREA_s **)&(
@@ -796,30 +784,25 @@ void ChemicalWorks_A_Update(WORLDINFO_s *world_) {
     hover = (GameObject_s *)GetNamedGameObject((AISYS_s *)world->ai_2bf8,
                                                "char_hove");
   }
-  if (hover != 0 &&
-      ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
-      ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1] != 0 &&
-      snap != 0 &&
+  if (hover != 0 && ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
+      ((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[1] != 0 && snap != 0 &&
       (hover->area_mask &
        (1 << (i32)((AIAREA_s *)((AIAREA_s **)&(
                        *(AIAREA_s **)g_unk009ca160))[0] -
-                   (AIAREA_s *)((AIAREA_s **)&(
-                       *(AIAREA_s **)g_unk009ca160))[0]
+                   (AIAREA_s *)((AIAREA_s **)&(*(AIAREA_s **)g_unk009ca160))[0]
                        ->system->f244)))) {
-    if ((Player[0] != 0 &&
-         (Player[0]->area_mask &
-          (1 << (i32)((AIAREA_s *)((AIAREA_s **)&(
-                          *(AIAREA_s **)g_unk009ca160))[1] -
-                      (AIAREA_s *)((AIAREA_s **)&(
-                          *(AIAREA_s **)g_unk009ca160))[1]
-                          ->system->f244)))) ||
-        (Player[1] != 0 &&
-         (Player[1]->area_mask &
-          (1 << (i32)((AIAREA_s *)((AIAREA_s **)&(
-                          *(AIAREA_s **)g_unk009ca160))[1] -
-                      (AIAREA_s *)((AIAREA_s **)&(
-                          *(AIAREA_s **)g_unk009ca160))[1]
-                          ->system->f244))))) {
+    if ((Player[0] != 0 && (Player[0]->area_mask &
+                            (1 << (i32)((AIAREA_s *)((AIAREA_s **)&(
+                                            *(AIAREA_s **)g_unk009ca160))[1] -
+                                        (AIAREA_s *)((AIAREA_s **)&(
+                                            *(AIAREA_s **)g_unk009ca160))[1]
+                                            ->system->f244)))) ||
+        (Player[1] != 0 && (Player[1]->area_mask &
+                            (1 << (i32)((AIAREA_s *)((AIAREA_s **)&(
+                                            *(AIAREA_s **)g_unk009ca160))[1] -
+                                        (AIAREA_s *)((AIAREA_s **)&(
+                                            *(AIAREA_s **)g_unk009ca160))[1]
+                                            ->system->f244))))) {
       hover->position = snap->position;
       hover->terrain_origin = hover->position;
       hover->u246 = snap->angle;
@@ -941,7 +924,6 @@ void FUN_0050dcd0(Unk0050dcd0Obj *obj) {
 struct numtx_s;
 struct PART_s;
 
-
 struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 
@@ -952,7 +934,8 @@ static void FUN_0050de30(void *obj) {
   if (obj != 0 && WORLD->lev_objs[0xd3].active != 0) {
     nuvec_s vel = g_unk00ab056c.v000_2;
     nuvec_s centre;
-    AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+    AddPartParams part =
+        (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     part.matrix_4 = obj;
     part.velocity = &vel;
     NuSpecialGetRadius(&LevHSpecial[2], &centre, &part.start_radius);
@@ -1060,8 +1043,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
         (GameObject_s *)GetNamedGameObject(world->aiSys2bf8, "madhatter_1");
   }
   if (hatter != 0 && ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2) != 0) {
-    if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value ==
-        3.0f) {
+    if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value == 3.0f) {
       hatter->f11d4 = SeekLinearF(hatter->f11d4, 1.0f, FRAMETIME * 5.0);
       i32 found = -1;
       for (i32 i = 0; found == -1; i++) {
@@ -1095,10 +1077,8 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
   if (g_fa0.f_0[0] != 0 && ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2) != 0 &&
       MiniCutCam == 0) {
     char near_player = 0;
-    if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value !=
-        2.0f) {
-      if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value !=
-          4.0f) {
+    if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value != 2.0f) {
+      if (((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value != 4.0f) {
         goto sliders_done;
       }
       if (Player[0] != 0 || Player[1] != 0) {
@@ -1109,8 +1089,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
       GAMEANIMSET_s *&set = ((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts;
       if (((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts->playing &&
           GameAnimSet_GetCurrentFrame((GAMEANIMSET_s *)((GAMEANIMSET_s *)((
-              GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])
-                                     ->parts)))) !=
+              GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts)))) !=
               ((GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts))
                   ->fc) {
         goto sliders_done;
@@ -1125,12 +1104,10 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
         g_unk009ceff5 = 0;
         LevTime[0] -= FRAMETIME;
       } else if (LevTime[0] < 0.0f) {
-        f32 lo =
-            ((GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts))
-                ->max_frame;
-        f32 hi =
-            ((GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts))
-                ->min_frame;
+        f32 lo = ((GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts))
+                     ->max_frame;
+        f32 hi = ((GAMEANIMSET_s *&)(((GIZOBSTACLE_s *)g_fa0.f_0[0])->parts))
+                     ->min_frame;
         f32 frame;
         if (near_player) {
           numtx_s mtx;
@@ -1266,7 +1243,6 @@ void RooftopFlight_A_Reset(WORLDINFO_s *world_) {
   g_unk009cef9c = (GIZAIMESSAGE_s *)CheckGizAIMessage(
       (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "BombPhase1_5", 0);
 }
-
 
 static __forceinline void Unk_0050ec00Drop(GIZAIMESSAGE_s *msg, AILOCATOR_s *a,
                                            AILOCATOR_s *b, AILOCATOR_s *c) {

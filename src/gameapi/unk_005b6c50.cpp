@@ -60,7 +60,6 @@ void Unk_InlineUser_005b6c50(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 #include <string.h>
 
-
 typedef struct GIZOBSTACLEPROGRESS_s {
   u32 active[4];  // 0x00
   u32 visible[4]; // 0x10
@@ -311,7 +310,6 @@ nuvec_s *GizmoObstacle_GetPos(GIZMO *gizmo) {
   return NULL;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x005b7350
 static void GizObstacle_Unk005b7350(GIZOBSTACLE *obstacle, i32 mode) {
   obstacle->v28 = obstacle->position;
@@ -486,7 +484,8 @@ static i32 FUN_005b7900(GIZOBSTACLE *obstacle, char *object) {
   }
   return 1;
 check:
-  if (((GameObject_s *)object)->ground_flags == 0 && !(((GameObject_s *)object)->flags1414 & 0x80000000))
+  if (((GameObject_s *)object)->ground_flags == 0 &&
+      !(((GameObject_s *)object)->flags1414 & 0x80000000))
     return 0;
   i16 id = ((GameObject_s *)object)->supporting_platform_id;
   if (id >= 0 && obstacle->parts != NULL && (obstacle->flags & 0x8000)) {
@@ -565,10 +564,12 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if (!(b & 1) || !(b & 0x1000) || ((GameObject_s *)o)->dead != 0) {
         continue;
       }
-      if (g_unk00960488 != -1 && ((GameObject_s *)o)->context_id == g_unk00960488) {
+      if (g_unk00960488 != -1 &&
+          ((GameObject_s *)o)->context_id == g_unk00960488) {
         continue;
       }
-      if (!(*(u8 *)&((GameObject_s *)o)->flags1580 & 1) || (((GameObject_s *)o)->flags_130c & 0x20)) {
+      if (!(*(u8 *)&((GameObject_s *)o)->flags1580 & 1) ||
+          (((GameObject_s *)o)->flags_130c & 0x20)) {
         continue;
       }
       u8 cl = ((GameObject_s *)o)->b24c_24c;
@@ -586,13 +587,16 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if ((d & 0x20) && !(b & 0x80)) {
         continue;
       }
-      if (*(u64 *)(((char *)CInfo) + (((GameObject_s *)o)->context_id << 4) + 8) & 0x8000) {
+      if (*(u64 *)(((char *)CInfo) + (((GameObject_s *)o)->context_id << 4) +
+                   8) &
+          0x8000) {
         continue;
       }
       if ((d & 0x400) && ((GameObject_s *)o)->f1158 == 0) {
         continue;
       }
-      if ((d & 0x4000) && !(*(u8 *)&((GameObject_s *)o)->p54->model_flags & 4)) {
+      if ((d & 0x4000) &&
+          !(*(u8 *)&((GameObject_s *)o)->p54->model_flags & 4)) {
         continue;
       }
       if ((d & 8) && !(((GameObject_s *)o)->p54->model_flags & 0x2000)) {
@@ -605,9 +609,9 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       }
       u8 bt = obstacle->mode;
       if ((bt == 2 || bt == 6) && ((GameObject_s *)o)->ground_flags == 0 &&
-          !(((GameObject_s *)o)->flags1414 & 0x80000000) && ((GameObject_s *)o)->b131c != 1) {
-        char *node =
-            obstacle->parts ? *(char **)&obstacle->parts->objects : 0;
+          !(((GameObject_s *)o)->flags1414 & 0x80000000) &&
+          ((GameObject_s *)o)->b131c != 1) {
+        char *node = obstacle->parts ? *(char **)&obstacle->parts->objects : 0;
         while (node) {
           i16 idv = ((i16 *)*(char **)(node + 0x24))[1];
           if (idv != -1 && ((GameObject_s *)o)->supporting_platform_id == idv) {
@@ -671,7 +675,8 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
           if (((GameObject_s *)o)->b24c_24c != 0xff) {
             mask &= ~(1 << ((GameObject_s *)o)->b24c_24c);
           }
-        } else if ((obstacle->flags90 & 0x2000) && ((GameObject_s *)o)->b24c_24c != 0xff) {
+        } else if ((obstacle->flags90 & 0x2000) &&
+                   ((GameObject_s *)o)->b24c_24c != 0xff) {
           mask &= ~(1 << ((GameObject_s *)o)->b24c_24c);
         }
       }
@@ -1278,8 +1283,7 @@ i32 GizObstacles_Hit(void *world, GIZOBSTACLE *obstacle, nuvec_s *position,
     if (obstacle->sbc != -1) {
       if (obstacle->flags90 & 0x200) {
         if (obstacle->parts != NULL) {
-          for (GAMEANIMOBJ_s *obj =
-                   (GAMEANIMOBJ_s *)obstacle->parts->objects;
+          for (GAMEANIMOBJ_s *obj = (GAMEANIMOBJ_s *)obstacle->parts->objects;
                obj != NULL; obj = obj->next) {
             nuvec_s *pos = NuSpecialGetDrawPos(&obj->special);
             if (pos != NULL)
@@ -1323,7 +1327,6 @@ typedef struct OBSTACLEGIZMOSET_s {
   u16 count; // 0x0c
 } OBSTACLEGIZMOSET;
 
-
 struct WORLDINFO_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 
@@ -1359,7 +1362,6 @@ struct bolt_s;
 void GameCam_HitJudder(void);
 i32 SphereSphereOverlap(nuvec_s *a, f32 radius_a, nuvec_s *b, f32 radius_b);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
-
 
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
@@ -1516,7 +1518,8 @@ i32 GizObstacles_BoltHit(void *world, void *set_ptr, GameObject_s *attacker,
         BoltType_FindByID(bolt->type_id, (WORLDINFO_s *)WORLD);
         Cheats_CheckFlags(2);
       }
-      BoltTypeKw_s *type = BoltType_FindByID(bolt->type_id, (WORLDINFO_s *)world);
+      BoltTypeKw_s *type =
+          BoltType_FindByID(bolt->type_id, (WORLDINFO_s *)world);
       if (GizObstacles_Hit(world, nearest, &bolt->position,
                            bolt->owner != NULL ? bolt->owner->b24c : -1,
                            type->damage)) {
@@ -1575,18 +1578,16 @@ i32 Unk5b98a0(void) {
     return 0;
   }
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, p += 0x1648) {
-    if (p != NULL && (((GameObject_s *)p)->b1fc & 1) && ((GameObject_s *)p)->dead == 0 &&
+    if (p != NULL && (((GameObject_s *)p)->b1fc & 1) &&
+        ((GameObject_s *)p)->dead == 0 &&
         ((GameObject_s *)p)->b24c_24c != 0xff &&
-        (((GameObject_s *)p)->p54->p24->flags13c &
-         0x800000)) {
-      GIZOBSTACLE *o =
-          GizObstacle_FindNearest(WORLD->giz_obstacle_sys,
-                                  &((GameObject_s *)p)->v80, NULL, &d, 7);
+        (((GameObject_s *)p)->p54->p24->flags13c & 0x800000)) {
+      GIZOBSTACLE *o = GizObstacle_FindNearest(
+          WORLD->giz_obstacle_sys, &((GameObject_s *)p)->v80, NULL, &d, 7);
       if (d < limit) {
         limit = d;
       }
-      if ((o != NULL && (o->fc8 & 1) && limit < 4.0f) ||
-          g_unk00ab0648 != 0) {
+      if ((o != NULL && (o->fc8 & 1) && limit < 4.0f) || g_unk00ab0648 != 0) {
         g_unk00ab0648 = 0;
         return 1;
       }

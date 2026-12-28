@@ -236,8 +236,8 @@ extern "C" void *NuQFntLoadPtr(char *name, char *texture_path, i32 flags,
                                i32 plane, variptr_u *buffer, variptr_u *end);
 extern "C" void NuQFntMove2d(QFntFile_s *font, f32 x, f32 y, f32 z);
 extern "C" void NuHGobjEvalAnim2Root(
-    NUHGOBJ_EVAL *object, ANI3_HEADER *animation, f32 time,
-    iptr override_count, NUHGOBJ_JOINT_OVERRIDE *overrides, numtx_s *matrices,
+    NUHGOBJ_EVAL *object, ANI3_HEADER *animation, f32 time, iptr override_count,
+    NUHGOBJ_JOINT_OVERRIDE *overrides, numtx_s *matrices,
     void (*root_fn)(numtx_s *, void *, nuvec_s *, void *, nuvec_s *, f32),
     void *root_data);
 i32 FUN_00731760(Unk00731760Scene *scene, i32 id);
@@ -273,7 +273,8 @@ void *FUN_00737880(iptr a, iptr b, iptr c);
 void NuQFntPrintEx(vufnt_s *font, i32 x, i32 y, i32 alignment,
                    const char *format, ...);
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u end, char *path);
-extern "C" Unk00731b70Scene *NuGHGRead(char *path, variptr_u *buf, variptr_u end);
+extern "C" Unk00731b70Scene *NuGHGRead(char *path, variptr_u *buf,
+                                       variptr_u end);
 extern "C" void NuGScnRndr(struct NUGSCN_s *scene);
 
 struct Cam716b20;

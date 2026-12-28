@@ -129,19 +129,19 @@ struct ShaderMtlFilterMtl {
 
 struct ShaderMtlFilterView {
   ShaderMtlFilterDesc *descriptor; // 0x0
-  ShaderMtlFilterMtl *material; // 0x4
-  i32 profile; // 0x8
-  u8 flags; // 0xc
+  ShaderMtlFilterMtl *material;    // 0x4
+  i32 profile;                     // 0x8
+  u8 flags;                        // 0xc
   u8 pad_d[0x10 - 0xd];
-  u8 variant10; // 0x10
-  u8 unk11; // 0x11
-  u8 normal_path; // 0x12
-  u8 motion_path; // 0x13
-  u8 depth_path; // 0x14
+  u8 variant10;     // 0x10
+  u8 unk11;         // 0x11
+  u8 normal_path;   // 0x12
+  u8 motion_path;   // 0x13
+  u8 depth_path;    // 0x14
   u8 deferred_path; // 0x15
-  u8 variant16; // 0x16
-  u8 blended_path; // 0x17
-  i8 target_count; // 0x18
+  u8 variant16;     // 0x16
+  u8 blended_path;  // 0x17
+  i8 target_count;  // 0x18
   u8 pad_19[0x1c - 0x19];
   i32 parameter; // 0x1c
 
@@ -293,7 +293,6 @@ public:
   bool HasLayer(i32 layer);
   i32 HasEnoughLayers(i32 layer);
 };
-
 
 struct Unk_0069a060 : ShaderMtlFilterView {
   u8 FUN_0069a060() {

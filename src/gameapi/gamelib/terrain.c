@@ -9,8 +9,8 @@
 // code share it (as on the Mac, where PlatSkin*, Ter*, debris*, sfx* and
 // edpp* statics are one object's). Those parts still live in gameliball.cpp,
 // gameliball.cpp, game_deb_unk.cpp and edtoolsall_plain_unk.cpp; the header
-// static copies are annotated in gameliball.cpp. Exe order inside the terrain part
-// does not follow saga's file order; the Mac's local order mostly does.
+// static copies are annotated in gameliball.cpp. Exe order inside the terrain
+// part does not follow saga's file order; the Mac's local order mostly does.
 
 #include "terrain_api.h"
 

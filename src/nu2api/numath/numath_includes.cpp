@@ -2365,7 +2365,6 @@ float NuFmod(float a, float b) { return a - b * (int)(a / b); }
 // GLOBAL: LEGOBATMAN 0x00ad3b6c
 unsigned int fseed;
 
-
 // FUNCTION: LEGOBATMAN 0x00689130
 i32 FUN_00689130(f32 f) {
   union {
@@ -2482,8 +2481,7 @@ extern "C" void NuMtxToQuat(NUMTX *m, NUQUAT *out) {
     }
     j = next[i];
     k = next[j];
-    s = NuFsqrt((indexed->m[i][i] -
-                 (indexed->m[j][j] + indexed->m[k][k])) +
+    s = NuFsqrt((indexed->m[i][i] - (indexed->m[j][j] + indexed->m[k][k])) +
                 1.0f);
     q[i] = s * 0.5f;
     if (s != 0.0f) {
@@ -3314,7 +3312,6 @@ i32 NuWindRand(void) {
   qseed = qseed * 0x24cd + 1 & 0xffff;
   return qseed;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x00969730
 static NURAND global_rand = {1};

@@ -138,10 +138,10 @@ struct UnkNuSoundObj {
     Unk539930Sub *sub_54; // 0x54
     Unk539b10Obj *obj54;  // 0x54
   };
-  i32 f58; // 0x58
+  i32 f58;  // 0x58
   iptr h5c; // 0x5c
   union {
-    iptr h60;     // 0x60
+    iptr h60;    // 0x60
     void *event; // 0x60
   };
   void *p64; // 0x64
@@ -154,7 +154,7 @@ struct UnkNuSoundObj {
       char cs_a0[1];     // 0xa0
       u8 pada1_lock70[0xb8 - 0xa1];
       i32 items_b8[0x20]; // 0xb8
-      iptr extra[0x20];    // 0x138
+      iptr extra[0x20];   // 0x138
       i32 count;          // 0x1b8
       i32 head;           // 0x1bc
       i32 tail;           // 0x1c0
@@ -331,48 +331,48 @@ struct SqFormat {
 
 // The streamed-music queue: one thread (Run) per object, size 0x400.
 struct SoundQueue {
-  i32 active; // 0x0
-  u32 decoder_state; // 0x4
-  volatile i32 stream_state; // 0x8
-  i32 stream_flags; // 0xc
+  i32 active;                    // 0x0
+  u32 decoder_state;             // 0x4
+  volatile i32 stream_state;     // 0x8
+  i32 stream_flags;              // 0xc
   volatile i32 requested_volume; // 0x10
-  volatile i32 applied_volume; // 0x14
-  i32 format_mode; // 0x18
-  SqFormat wave_format; // 0x1c
+  volatile i32 applied_volume;   // 0x14
+  i32 format_mode;               // 0x18
+  SqFormat wave_format;          // 0x1c
   u8 pad_2e[0x30 - 0x2e];
-  SqBufferDesc descriptor; // 0x30
+  SqBufferDesc descriptor;    // 0x30
   SqSoundBuffer *volume_sink; // 0x54
-  i32 buffer_seconds; // 0x58
+  i32 buffer_seconds;         // 0x58
   union {
     iptr wait_events[2]; // 0x5c, [0] timer callback, [1] wake event
-    void *f5c; // 0x5c
+    void *f5c;           // 0x5c
   };
-  UINT timer_id; // 0x64
-  iptr thread; // 0x68
-  u32 thread_id; // 0x6c
-  u32 lock[6]; // 0x70
-  u32 operation_lock[6]; // 0x88
-  u32 volume_lock[6]; // 0xa0
-  i32 command[0x20]; // 0xb8
-  i32 argument[0x20]; // 0x138
-  i32 count; // 0x1b8
-  i32 read_index; // 0x1bc
-  i32 write_index; // 0x1c0
-  i32 unk1c4; // 0x1c4
+  UINT timer_id;              // 0x64
+  iptr thread;                // 0x68
+  u32 thread_id;              // 0x6c
+  u32 lock[6];                // 0x70
+  u32 operation_lock[6];      // 0x88
+  u32 volume_lock[6];         // 0xa0
+  i32 command[0x20];          // 0xb8
+  i32 argument[0x20];         // 0x138
+  i32 count;                  // 0x1b8
+  i32 read_index;             // 0x1bc
+  i32 write_index;            // 0x1c0
+  i32 unk1c4;                 // 0x1c4
   volatile i32 decoded_bytes; // 0x1c8
-  i32 buffer_write_position; // 0x1cc
-  i32 loop_flags; // 0x1d0
-  i32 unk1d4; // 0x1d4
-  i32 pending_bytes; // 0x1d8
-  WavReader *decoder; // 0x1dc
-  char stream_path[0x105]; // 0x1e0
-  char current_path[0x105]; // 0x2e5
+  i32 buffer_write_position;  // 0x1cc
+  i32 loop_flags;             // 0x1d0
+  i32 unk1d4;                 // 0x1d4
+  i32 pending_bytes;          // 0x1d8
+  WavReader *decoder;         // 0x1dc
+  char stream_path[0x105];    // 0x1e0
+  char current_path[0x105];   // 0x2e5
   u8 pad_3ea[0x3ec - 0x3ea];
-  f32 start_offset; // 0x3ec
+  f32 start_offset;   // 0x3ec
   f32 current_offset; // 0x3f0
   i32 stream_running; // 0x3f4
-  i32 serial; // 0x3f8
-  SqSound *factory; // 0x3fc
+  i32 serial;         // 0x3f8
+  SqSound *factory;   // 0x3fc
 
   SoundQueue(SqSound *factory_value, i32 mode);
   u32 FUN_00539c00();
@@ -646,7 +646,6 @@ void UnkNuSoundObj::Unlock() {
     flag3f4 = 1;
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x00539a60
 void UnkNuSoundObj::Release() {
@@ -1045,9 +1044,9 @@ SoundQueue::SoundQueue(SqSound *factory_value, i32 mode) {
       wait_events[0] = (iptr)CreateEventA(NULL, FALSE, FALSE, NULL);
       wait_events[1] = (iptr)CreateEventA(NULL, TRUE, FALSE, NULL);
       if (wait_events[0] != -1 && wait_events[1] != -1) {
-        thread =
-            (iptr)CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)SoundQueueThread,
-                              this, CREATE_SUSPENDED, (LPDWORD)&thread_id);
+        thread = (iptr)CreateThread(
+            NULL, 0, (LPTHREAD_START_ROUTINE)SoundQueueThread, this,
+            CREATE_SUSPENDED, (LPDWORD)&thread_id);
         if (thread != 0) {
           ResumeThread((HANDLE)thread);
           Unk_00539210();

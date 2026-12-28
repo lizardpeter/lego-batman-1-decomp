@@ -19,8 +19,7 @@ i32 NuHGobjRndr(struct NUHGOBJ_EVAL *object, struct numtx_s *matrix, i32 count,
                 i16 *layers);
 struct NUHGOBJ_POI *NuHGobjGetPOI(struct NUHGOBJ_EVAL *object, u8 index);
 i32 NuRndrSetAmbientLightSpecular(const struct nuvec4_s *colour);
-struct DLVari *NuDisplayListLinkItems(struct Unk006f16d0Item *item,
-                                                 i32 count);
+struct DLVari *NuDisplayListLinkItems(struct Unk006f16d0Item *item, i32 count);
 #ifdef __cplusplus
 }
 #endif
@@ -70,7 +69,7 @@ void NuTexUnk006e6310(void *, void *, f32, f32, f32, f32, f32);
 void Unk_006e6320(void);
 int NuTexGetUnresolvedTextureTIDPS();
 uptr NuTexUnk006e6880(uptr *offset, i32 unused, i32 tex_id, i32 w, i32 h,
-                     i32 mode);
+                      i32 mode);
 i32 NuTexFormatBpp(i32 format);
 void FUN_006e7280(numtx_s *view, numtx_s *projection);
 void Unk_006e5f60(i32, u8);

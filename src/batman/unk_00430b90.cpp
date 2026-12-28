@@ -139,11 +139,10 @@ struct Slot00430f60;
 struct Sys004316f0 {
   i32 count; // 0x0
   union {
-    void *items; // 0x4
+    void *items;           // 0x4
     Slot00430f60 *items_4; // 0x4
   };
 };
-
 
 struct Slot00430f60 {
   u8 pad0[0x40];
@@ -201,8 +200,8 @@ void FUN_00430ff0(Sys004316f0 *l, f32 dt) {
           m = *(numtx_s *)p;
           NuMtxPreRotateZ(&m, 0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, 3,
-                        (nuvec_s *)&m.m30);
+          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris,
+                        3, (nuvec_s *)&m.m30);
           v.x = 1.0f;
           v.y = 0.175f;
           v.z = 0.0f;
@@ -210,8 +209,8 @@ void FUN_00430ff0(Sys004316f0 *l, f32 dt) {
           m = *(numtx_s *)p;
           NuMtxPreRotateZ(&m, -0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, 3,
-                        (nuvec_s *)&m.m30);
+          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris,
+                        3, (nuvec_s *)&m.m30);
         }
       }
     }
@@ -280,8 +279,7 @@ void FUN_00431190(Sys004316f0 *l) {
         NuMtxPreRotateZ(&m, ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
-                                 ->specials +
+            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->specials +
                              0x450),
             &m);
         if (fin) {
@@ -297,8 +295,7 @@ void FUN_00431190(Sys004316f0 *l) {
         NuMtxPreRotateZ(&m, -ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
-                                 ->specials +
+            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->specials +
                              0x460),
             &m);
         if (fin) {
@@ -349,7 +346,8 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
     return;
   if (g_unk00960578 == -1)
     return;
-  if (obj[0x9db] != g_unk00960578 && (((GameObject_s *)obj)->flags1418 & 0x4000) == 0)
+  if (obj[0x9db] != g_unk00960578 &&
+      (((GameObject_s *)obj)->flags1418 & 0x4000) == 0)
     return;
   char *pad = *(char **)&((GameObject_s *)obj)->aux;
   if (pad[0x5a] & 8) {
@@ -360,19 +358,16 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
   }
   f32 *pos = &((GameObject_s *)obj)->pos_80[0];
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries +
-               0x640),
+      *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries + 0x640),
       (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
   if (((GameObject_s *)obj)->f988 < 0.0f) {
     if (obj[0x9db] == 0x1e)
       obj[0x9db] = (char)0xff;
     ((GameObject_s *)obj)->flags1418 &= 0xffffbfff;
-    List00430f60Add(
-        (Sys004316f0 *)*(iptr *)&((WORLDINFO_s *)WORLD)->f5300,
-        (Src00430f60 *)&((GameObject_s *)obj)->base[56]);
+    List00430f60Add((Sys004316f0 *)*(iptr *)&((WORLDINFO_s *)WORLD)->f5300,
+                    (Src00430f60 *)&((GameObject_s *)obj)->base[56]);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries +
-                 0x62c),
+        *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries + 0x62c),
         (nuvec_s *)pos, 0x43, FRAMETIME, 0, 0, 0);
   }
 }

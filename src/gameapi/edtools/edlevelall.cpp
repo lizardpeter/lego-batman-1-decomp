@@ -468,21 +468,21 @@ struct EdRegistry;
 
 struct EdClassIfaceView;
 struct EdClass { // size 0x28
-  char *name; // 0x0
+  char *name;    // 0x0
   union {
-    i32 flags; // 0x4
+    i32 flags;            // 0x4
     EdFlagBits flag_bits; // 0x4
   };
   union {
     EdRefList members; // 0x8
     struct {
-      u32 unknown_08; // 0x8
+      u32 unknown_08;          // 0x8
       CSList<EdRef> members_c; // 0xc
     };
   };
   u8 pad_18[0x24 - 0x18];
   union {
-    EdClassInterface *object_interface; // 0x24
+    EdClassInterface *object_interface;    // 0x24
     EdClassIfaceView *object_interface_24; // 0x24
   };
 
@@ -694,10 +694,11 @@ struct EdStringPool : GMemPool {
   // A string block with its capacity (rounded up to 32) in the first byte.
   __forceinline void AllocString(char *&out, i32 size) {
     i32 last = PoolMax(size - 1, 0);
-    out = FUN_00589260(size, 1,
-                       (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
-                             "\\edlevel\\edstring.cpp",
-                       0x28);
+    out =
+        FUN_00589260(size, 1,
+                     (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
+                            "\\edlevel\\edstring.cpp",
+                     0x28);
     *out = (char)((last / 32 + 1) * 32);
   }
 };
@@ -1320,7 +1321,6 @@ struct EdClassIfaceView {
   virtual void V24() = 0;
   virtual void V25() = 0;
 };
-
 
 struct EdClass;
 
@@ -3332,7 +3332,7 @@ public:
 
   u32 unknown_18;
   uptr slots_1c[32]; // 0x1c
-  u32 slots_9c[32]; // 0x9c
+  u32 slots_9c[32];  // 0x9c
   u32 unknown_11c[1];
   i32 iteration_object_index; // 0x120
   i32 iteration_scene_index;  // 0x124
@@ -6548,7 +6548,7 @@ void SceneObjectHelper::LoadLevel(u32 slot) {
   slots_1c[slot] = (uptr)g_unk02a125cc->FUN_00589260(
       count * 4, 1,
       (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\edlevel\\"
-            "edspecial.cpp",
+             "edspecial.cpp",
       0x173);
   for (i32 index = 0; index < (i32)slots_9c[slot]; index++) {
     SceneObject *object = new SceneObject(0);
@@ -6728,15 +6728,15 @@ inline void SplineKnot::operator delete(void *memory) {
 
 struct nuvec_s;
 struct SceneSplineEntry { // size 0xc, read as a SceneSplineEntry
-  i16 point_count; // 0x0
-  i16 unknown_02; // 0x2
+  i16 point_count;        // 0x0
+  i16 unknown_02;         // 0x2
   union {
     iptr name; // 0x4
-    u32 f_4; // 0x4
+    u32 f_4;   // 0x4
   };
   union {
     i32 unknown_08; // 0x8
-    NUVEC *points; // 0x8
+    NUVEC *points;  // 0x8
   };
 };
 
@@ -7217,7 +7217,6 @@ void EdRefKnot::SetMemberData(void *object, i32 requested_type, void *data,
     return;
   }
 }
-
 
 struct SceneSplineSource {
   u32 unknown_00[12];

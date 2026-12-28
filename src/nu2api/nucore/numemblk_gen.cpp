@@ -13,7 +13,7 @@ typedef struct numemblklink_s {
 
 typedef struct numemblk_s {
   NUMEMBLKLINK *free_list; // 0x00
-  uptr stride;              // 0x04
+  uptr stride;             // 0x04
   i32 capacity;            // 0x08
   u16 flags;               // 0x0c, 1 = external storage
   i16 free_count;          // 0x0e

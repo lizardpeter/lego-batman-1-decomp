@@ -44,53 +44,53 @@ struct GameObject_s;
 
 struct Unk5a73d0Type;
 typedef struct TECHNO_s {
-  u8 pad0[0x40]; // 0x0
-  char name[0x10]; // 0x40
+  u8 pad0[0x40];    // 0x0
+  char name[0x10];  // 0x40
   nuvec_s position; // 0x50
-  nuvec_s v5c; // 0x5c
-  f32 f68; // 0x68
-  f32 f6c; // 0x6c
-  void *p70; // 0x70
-  f32 f74; // 0x74
+  nuvec_s v5c;      // 0x5c
+  f32 f68;          // 0x68
+  f32 f6c;          // 0x6c
+  void *p70;        // 0x70
+  f32 f74;          // 0x74
   union {
     struct TECHNOTYPE_s *type; // 0x78
-    Unk5a73d0Type *type_78; // 0x78
+    Unk5a73d0Type *type_78;    // 0x78
   };
   i16 s7c; // 0x7c
   union {
-    u16 s7e; // 0x7e
+    u16 s7e;    // 0x7e
     i16 s7e_7e; // 0x7e
   };
   union {
-    u16 s80; // 0x80
+    u16 s80;    // 0x80
     i16 s80_80; // 0x80
   };
-  u8 b82; // 0x82
-  u8 b83; // 0x83
+  u8 b82;  // 0x82
+  u8 b83;  // 0x83
   i32 i84; // 0x84
   union {
-    u16 s88; // 0x88
+    u16 s88;    // 0x88
     i16 s88_88; // 0x88
   };
   u8 pad_8a[0x8b - 0x8a];
   union {
     struct {
-      u8 active : 1; // 0x8b:0
+      u8 active : 1;  // 0x8b:0
       u8 visible : 1; // 0x8b:1, bit 1
-      u8 b2 : 1; // 0x8b:2
-      u8 b3 : 1; // 0x8b:3
-      u8 done : 1; // 0x8b:4, bit 4
-      u8 b5 : 1; // 0x8b:5
+      u8 b2 : 1;      // 0x8b:2
+      u8 b3 : 1;      // 0x8b:3
+      u8 done : 1;    // 0x8b:4, bit 4
+      u8 b5 : 1;      // 0x8b:5
     };
     u8 flags8b; // 0x8b
   };
-  char name8c[0x10]; // 0x8c
-  char name9c[0x1c]; // 0x9c
+  char name8c[0x10];        // 0x8c
+  char name9c[0x1c];        // 0x9c
   struct GameObject_s *pb8; // 0xb8
-  f32 fbc; // 0xbc
-  f32 fc0; // 0xc0
-  f32 fc4; // 0xc4
-  i16 inst; // 0xc8, pickup platform instance, -1 when hidden
+  f32 fbc;                  // 0xbc
+  f32 fc0;                  // 0xc0
+  f32 fc4;                  // 0xc4
+  i16 inst;                 // 0xc8, pickup platform instance, -1 when hidden
   u8 pad_ca[0xcc - 0xca];
 } TECHNO;
 
@@ -370,7 +370,7 @@ struct APIDEBRISSYS_s;
 
 // FUNCTION: LEGOBATMAN 0x005a7140
 TechnoTarget_s *FindNearestTechno(WORLDINFO_s *world, f32 *pos,
-                                GameObject_s *tw, f32 *out) {
+                                  GameObject_s *tw, f32 *out) {
   TechnoTarget_s *res = 0;
   TechnoTarget_s *e = world->ents;
   f32 d;
@@ -428,7 +428,6 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 
 f32 NuFmod(f32 a, f32 b);
-
 
 // FUNCTION: LEGOBATMAN 0x005a7210
 void Technos_EarlyUpdate(Unk5a7010World *world, void *, f32) {
@@ -560,8 +559,8 @@ void Technos_Draw(WORLDINFO_s *world, void *, f32) {
     if (ent->fc0 > 0.0f) {
       if (Unk5a73d0_Wants(((GameObject_s *)Player[0]), ent) ||
           Unk5a73d0_Wants(((GameObject_s *)((GameObject_s *)Player[1])), ent)) {
-        FloorTarget_Draw((WORLDINFO_s *)world, &ent->v5c, ent->s7e_7e, ent->s80_80,
-                         ent->fc0, 1.0f, -1, -1);
+        FloorTarget_Draw((WORLDINFO_s *)world, &ent->v5c, ent->s7e_7e,
+                         ent->s80_80, ent->fc0, 1.0f, -1, -1);
       }
     }
   }
@@ -907,7 +906,8 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
       dist = NuVecDistSqr((nuvec_s *)(char *)&player->lower_position,
                           (nuvec_s *)(char *)&player->techno_9bc->stand_pos, 0);
       radius = (f32)(player->radius + 0.25);
-      if ((player->techno_9bc != NULL && (player->techno_9bc->type->flags & 0x80)) ||
+      if ((player->techno_9bc != NULL &&
+           (player->techno_9bc->type->flags & 0x80)) ||
           !(dist > radius * radius)) {
         if (player->techno_9bc->type->flags & 0x80) {
           nuvec_s v;
@@ -921,13 +921,14 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
           case 0:
             if (player->f98c < player->f998) {
               f32 ratio = player->f98c / player->f998;
-              player->position.x =
-                  (v.x - player->ledge_attach.x) * ratio + player->ledge_attach.x;
-              player->position.z =
-                  (v.z - player->ledge_attach.z) * ratio + player->ledge_attach.z;
-              player->position.y = (f32)(NuSinApprox((i32)(ratio * 32768.0)) * 0.5 +
-                                     (f32)((v.y - player->ledge_attach.y) * ratio +
-                                           player->ledge_attach.y));
+              player->position.x = (v.x - player->ledge_attach.x) * ratio +
+                                   player->ledge_attach.x;
+              player->position.z = (v.z - player->ledge_attach.z) * ratio +
+                                   player->ledge_attach.z;
+              player->position.y =
+                  (f32)(NuSinApprox((i32)(ratio * 32768.0)) * 0.5 +
+                        (f32)((v.y - player->ledge_attach.y) * ratio +
+                              player->ledge_attach.y));
               break;
             }
             player->position = v;
@@ -947,13 +948,13 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
                         (nuvec_s *)FUN_005a7dd0((char *)player->techno_9bc),
                         &delta) > player->techno_9bc->range) {
             techno = player->techno_9bc;
-            nuvec_s *pos = FUN_00447740(
-                *(char **)&WorldInfo_CurrentlyActive()->aiSys2bf8,
-                techno->partner->name);
+            nuvec_s *pos =
+                FUN_00447740(*(char **)&WorldInfo_CurrentlyActive()->aiSys2bf8,
+                             techno->partner->name);
             techno->partner->flags140c |= 0x1000000;
-            AddVariableShotDebrisEffect(world->effects->entries[g_unk00966624].effect,
-                                        (nuvec_s *)&techno->partner->v80.x, 1,
-                                        0, 0);
+            AddVariableShotDebrisEffect(
+                world->effects->entries[g_unk00966624].effect,
+                (nuvec_s *)&techno->partner->v80.x, 1, 0, 0);
             Detonate((nuvec_s *)&techno->partner->v80.x, 7, 1.0f);
             KillGameObject((GameObject_s *)techno->partner, 4, 0);
             techno->partner->last_safe_position = *pos;
@@ -992,9 +993,9 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
   radius = (f32)(player->radius + 0.25);
   near_radius = (f32)(radius * 2.5);
   if (IsUnk0062bf50Clear((Unk0062bf50 *)player, 0x20)) {
-    techno = (TechnoTarget_s *)FindNearestTechno(
-        (WORLDINFO_s *)world, &player->lower_position.x,
-        (GameObject_s *)player, &dist);
+    techno = (TechnoTarget_s *)FindNearestTechno((WORLDINFO_s *)world,
+                                                 &player->lower_position.x,
+                                                 (GameObject_s *)player, &dist);
     if (techno != NULL && dist < near_radius * near_radius) {
       techno->near_player = 1;
       player->near_techno = 1;

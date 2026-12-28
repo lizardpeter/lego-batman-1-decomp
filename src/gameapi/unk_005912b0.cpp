@@ -501,7 +501,7 @@ struct Unk00591c70Obj {
   i32 len; // 0x0
   i32 cap; // 0x4
   union {
-    char *data; // 0x8
+    char *data;       // 0x8
     const char *name; // 0x8
   };
   char tail[0x100]; // 0xc
@@ -1308,7 +1308,6 @@ ParseNode::ParseNode(const char *s) throw() {
 ParseNode::~ParseNode() { ((UnkList00591d20 *)&head)->Clear(); }
 
 // SYNTHETIC: LEGOBATMAN 0x00592840 ParseNode::`scalar deleting destructor'
-
 
 // FUNCTION: LEGOBATMAN 0x00592930
 ParseNode *ParseNode::AddNode(ParseNodeSource *a) {

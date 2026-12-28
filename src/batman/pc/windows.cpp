@@ -503,7 +503,6 @@ extern "C" i32 PcPlatformPolicy(u8 report_error) {
 #include "d3dCore.h"
 #include "../../nu2api/nu3d/nutex.h"
 
-
 // GLOBAL: LEGOBATMAN 0x0094d3c8
 i32 g_mouseCursorTid = -1; // -1 until created
 // GLOBAL: LEGOBATMAN 0x0094c320

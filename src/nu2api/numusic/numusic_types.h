@@ -26,11 +26,11 @@ typedef struct debris_process_sphere_s { // size 0x1c
 typedef struct sfx_file_info_s { // size 0x1c
   union {
     const char *filename; // 0x0
-    char *name; // 0x0
+    char *name;           // 0x0
   };
-  i32 pitch; // 0x4
+  i32 pitch;         // 0x4
   i32 static_sample; // 0x8
-  i32 index; // 0xc
+  i32 index;         // 0xc
   u8 pad_10[0x1c - 0x10];
 } SFX_FILE_INFO;
 

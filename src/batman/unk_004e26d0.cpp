@@ -180,9 +180,8 @@ void FUN_004e29d0(Unk_004e29d0_Obj *obj) {
     }
     if (info != NULL) {
       if (obj->platform_id != -1) {
-        GIZMOBLOWUP_s *blowup =
-            (GIZMOBLOWUP_s *)GizmoBlowUp_FindFromPlatID(
-                (WORLDINFO_s *)WORLD, obj->platform_id);
+        GIZMOBLOWUP_s *blowup = (GIZMOBLOWUP_s *)GizmoBlowUp_FindFromPlatID(
+            (WORLDINFO_s *)WORLD, obj->platform_id);
         if (blowup != NULL) {
           i32 blowable = (g_unk009c5a00 != 0 && (blowup->draw_flags & 0x42)) ||
                          (g_unk009c5a00 == 0 && (blowup->draw_flags & 2));
@@ -329,8 +328,9 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
                      FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
         return;
       }
-      Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0, (f32 *)(actor + 0x80),
-                   scale, FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
+      Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0,
+                   (f32 *)(actor + 0x80), scale,
+                   FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
       return;
     }
     *(u8 *)(state + 0x27) = sf & 0xfb;
@@ -342,8 +342,8 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
       *(u8 *)(state + 0x27) = *(u8 *)(state + 0x27) & 0xfb;
       return;
     }
-    Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0, (f32 *)(src + 0x30), scale,
-                 FUN_005f2a60((i32)index % 4));
+    Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0,
+                 (f32 *)(src + 0x30), scale, FUN_005f2a60((i32)index % 4));
   }
 }
 

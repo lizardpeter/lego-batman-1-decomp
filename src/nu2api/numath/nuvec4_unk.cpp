@@ -515,7 +515,8 @@ void *operator new(size_t size, VirtualStackAllocator &allocator,
                    i32 align) throw() {
   if (align <= 0)
     align = (i32)size < 0x10 ? (i32)size : 0x10;
-  allocator.cursor = (u8 *)((iptr)(allocator.cursor + align - 1) & ~(align - 1));
+  allocator.cursor =
+      (u8 *)((iptr)(allocator.cursor + align - 1) & ~(align - 1));
   void *result = allocator.cursor;
   allocator.cursor += (i32)size;
   return result;
@@ -683,7 +684,6 @@ void Unk00692c00Obj::Unk00692c00() {
 
 struct ShaderSlotEntry;
 void FUN_00694660(ShaderSlotEntry *o);
-
 
 struct ShaderSlotsRetr {
   union {
@@ -957,14 +957,10 @@ void FUN_00693020(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00693080
-void FUN_00693080(i32 value) {
-  *(i32 *)&PCShaderSlots->data[1456008] = value;
-}
+void FUN_00693080(i32 value) { *(i32 *)&PCShaderSlots->data[1456008] = value; }
 
 // FUNCTION: LEGOBATMAN 0x006930a0
-char *FUN_006930a0(void) {
-  return *(char **)&PCShaderSlots->data[1456008];
-}
+char *FUN_006930a0(void) { return *(char **)&PCShaderSlots->data[1456008]; }
 
 struct Unk695430Mgr {
   void FUN_006954e0(u32 a, f32 *b);

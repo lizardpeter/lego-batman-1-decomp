@@ -246,7 +246,8 @@ void *ZipUps_ReserveBufferSpace(void *world_ptr) {
   if (world->current_level->max_zipups > 0) {
     world->buf104.addr = (world->buf104.addr + 3) & ~3;
     world->zipups = (Unk5fd7a0Ent *)world->buf104.void_ptr;
-    world->buf104.addr += world->current_level->max_zipups * sizeof(Unk5fd7a0Ent);
+    world->buf104.addr +=
+        world->current_level->max_zipups * sizeof(Unk5fd7a0Ent);
   }
   return world->zipups;
 }
@@ -417,7 +418,6 @@ Unk5fd7a0Ent *FUN_005fd7a0(WORLDINFO_s *world, void *pos, f32 radius,
   return result;
 }
 
-
 i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode,
                  f32 height, f32 duration_scale, i32 animation, i32 use_dest);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
@@ -511,11 +511,11 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
         if (playing != NULL && *playing > 0.0f) {
           f32 frame;
 
-          frame = AnimListFrame((CHARACTERMODEL_s *)object->p50,
-                                object->s9d0, 0);
+          frame =
+              AnimListFrame((CHARACTERMODEL_s *)object->p50, object->s9d0, 0);
           if (frame > 1.0f &&
-              frame < AnimEndFrame((CHARACTERMODEL_s *)object->p50,
-                                   object->s9d0)) {
+              frame <
+                  AnimEndFrame((CHARACTERMODEL_s *)object->p50, object->s9d0)) {
             fraction = (*playing - 1.0f) / (frame - 1.0f);
             if (fraction > 1.0f) {
               fraction = 1.0f;
@@ -533,13 +533,13 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
           object->b9d9 = 1;
           object->s9d0 = g_unk00961a20;
           object->f98c = 0.0f;
-          object->f998 = AnimDuration(
-              object->type15b0, object->s9d0, 0.0f, 0.0f, 0);
+          object->f998 =
+              AnimDuration(object->type15b0, object->s9d0, 0.0f, 0.0f, 0);
           if (object->f998 <= 0.0f) {
             object->f998 = 1.0f;
           }
-          GameAudio_PlaySfx(0x70, &object->v80,
-                            GameAudio_GetPlrSfxBits(object), 0);
+          GameAudio_PlaySfx(0x70, &object->v80, GameAudio_GetPlrSfxBits(object),
+                            0);
           NewBuzzFrames(object->p112c->pad0, 2, 0);
         }
         break;
@@ -552,8 +552,8 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
           object->b9d9 = 2;
           object->s9d0 = g_unk00961a24;
           object->f98c = 0.0f;
-          object->f998 = AnimDuration(
-              object->type15b0, object->s9d0, 0.0f, 0.0f, 0);
+          object->f998 =
+              AnimDuration(object->type15b0, object->s9d0, 0.0f, 0.0f, 0);
           if (object->f998 <= 0.0f) {
             object->f998 = 1.0f;
           }
@@ -562,7 +562,8 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
         break;
       case 2:
         fraction = object->f98c / object->f998;
-        NuVecSub(&delta, &object->ledge_attach_offset, &object->ledge_body_offset);
+        NuVecSub(&delta, &object->ledge_attach_offset,
+                 &object->ledge_body_offset);
         NuVecScale(&delta, &delta, fraction);
         NuVecAdd(&object->position, &object->ledge_body_offset, &delta);
         if (object->f98c >= object->f998) {
@@ -572,8 +573,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
             ground = GameShadow(NULL, &object->position, 0.0f, -1);
             if (ground != 2000000.0 && object->position.y - ground > 0.5) {
               object->ground_flags = 0;
-              NuVecSub(&object->velocity, &object->position,
-                       &object->v8c);
+              NuVecSub(&object->velocity, &object->position, &object->v8c);
               NuVecScale(&object->velocity, &object->velocity,
                          1.0f / FRAMETIME);
               object->f11c4 = 0.0f;
@@ -598,8 +598,8 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     }
     zipup = object->zipup;
     hook = &zipup->hook_origin;
-    destination = object->b9d9 == 0 ? &zipup->upper_position
-                                             : &zipup->lower_position;
+    destination =
+        object->b9d9 == 0 ? &zipup->upper_position : &zipup->lower_position;
     if (!zipup->config0) {
       if (NuVecDistSqr(&object->position, hook, NULL) < 0.1f * 0.1f ||
           object->f98c >= 5.0f) {
@@ -715,15 +715,16 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     }
     if (!SuperWeirdo(object_)) {
       if ((object->character_data_54____->model_flags & 8) == 0 ||
-          (object->character_data_54____->game_character->flags144 & 0x8000000) != 0 ||
+          (object->character_data_54____->game_character->flags144 &
+           0x8000000) != 0 ||
           !Cheats_CheckFlags(0x800000)) {
         return;
       }
     }
   }
   zipup = (Unk5fd7a0Ent *)FUN_005fd7a0(
-      (WORLDINFO_s *)WORLD, &object->lower_position,
-      object->collision_radius, NULL, &endpoint, (u8 *)object);
+      (WORLDINFO_s *)WORLD, &object->lower_position, object->collision_radius,
+      NULL, &endpoint, (u8 *)object);
   if (NetCharMatches((GizPanelMoveObject *)object, g_unk0096055c)) {
     object->f98c -= FRAMETIME;
     if (object->f98c <= 0.0f) {
@@ -757,12 +758,12 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     zipup->occupant = object_;
     object->on_zipup = 1;
     object->zipup->in_use = 1;
-    if ((object->character_data_54____->game_character->flags148 & 0x200) != 0 &&
+    if ((object->character_data_54____->game_character->flags148 & 0x200) !=
+            0 &&
         !object->whip_disabled) {
       object->b9df = 1;
       SetWeaponIn(object_);
-      GameAudio_PlaySfx(0x6f, &object->v80,
-                        GameAudio_GetPlrSfxBits(object), 0);
+      GameAudio_PlaySfx(0x6f, &object->v80, GameAudio_GetPlrSfxBits(object), 0);
       object->b9d9 = 0;
       object->s9d0 = g_unk00961a1c;
       object->f98c = 0.0f;
@@ -787,14 +788,18 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
       NuVecScale(&delta, &direction, ZipUp_State->f20 - ZipUp_State->f18);
       NuVecAdd(&object->ledge_body_offset, &object->v958, &delta);
       if (zipup->config5 && !ZipUp_State->flat_hook) {
-        object->ledge_body_offset.y = zipup->hook_origin.y - ZipUp_State->hook_y;
+        object->ledge_body_offset.y =
+            zipup->hook_origin.y - ZipUp_State->hook_y;
       }
       object->ledge_body_offset.y += ZipUp_State->f24;
-      object->ledge_attach_offset = (&object->zipup->lower_position)[endpoint != 0 ? 0 : 2];
-      object->ledge_attach_offset.y = endpoint == 0 ? zipup->upper_ground_height
-                                        : zipup->lower_ground_height;
-      object->move_angle = NuAtan2D(object->ledge_attach_offset.x - object->v958.x,
-                                      object->ledge_attach_offset.z - object->v958.z);
+      object->ledge_attach_offset =
+          (&object->zipup->lower_position)[endpoint != 0 ? 0 : 2];
+      object->ledge_attach_offset.y = endpoint == 0
+                                          ? zipup->upper_ground_height
+                                          : zipup->lower_ground_height;
+      object->move_angle =
+          NuAtan2D(object->ledge_attach_offset.x - object->v958.x,
+                   object->ledge_attach_offset.z - object->v958.z);
       object->ground_flags = 0;
     } else {
       nuvec_s *start;
@@ -857,7 +862,8 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
                &object->zipup->rider_target_position);
     }
   } else {
-    SetHeadTarget((GameObject_s *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
+    SetHeadTarget((GameObject_s *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f,
+                  2.0f);
   }
 }
 
@@ -869,8 +875,8 @@ static void FUN_005fead0(GameObject_s *obj, nuvec_s *out) {
   if ((joint = in->idx20a) != -1 && obj->model->poi_14[joint] != 0 &&
       obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
-  } else if ((joint = in->aim_locator) != -1 && obj->model->poi_14[joint] != 0 &&
-             obj->b258 != 0) {
+  } else if ((joint = in->aim_locator) != -1 &&
+             obj->model->poi_14[joint] != 0 && obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
   } else if ((joint = in->idxC) != -1 && obj->model->poi_14[joint] != 0 &&
              obj->b258 != 0) {
@@ -955,7 +961,6 @@ void ZipUp_Release(GameObject_s *obj) {
 }
 
 void ZipUps_Draw(void *world, void *unused, f32 dt);
-
 
 // FUNCTION: LEGOBATMAN 0x005fedc0
 static void ZipUp_DrawFloorTarget(Unk5fd7a0Ent *z, i32 idx, WORLDINFO_s *world,

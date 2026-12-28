@@ -82,13 +82,13 @@ struct Unk_029f44d0_s;
 struct nudisplaylist_s;
 typedef struct numtl_s { // size 0x2c4
   union {
-    u32 head; // 0x0
+    u32 head;  // 0x0
     u16 flags; // 0x0
     struct {
-      i16 in_use : 1; // 0x0:0
-      i16 flag_02 : 1; // 0x0:1
-      i16 flag_04 : 1; // 0x0:2
-      i16 flag_08 : 1; // 0x0:3
+      i16 in_use : 1;     // 0x0:0
+      i16 flag_02 : 1;    // 0x0:1
+      i16 flag_04 : 1;    // 0x0:2
+      i16 flag_08 : 1;    // 0x0:3
       i16 sort_layer : 8; // 0x0:4, major display sort key
     };
     u8 prefix[4]; // 0x0
@@ -99,8 +99,8 @@ typedef struct numtl_s { // size 0x2c4
   u8 pad_34[0x3c - 0x34];
   union {
     struct nudisplaylist_s *display_list; // 0x3c
-    Unk_029f44d0_s *display_list_3c; // 0x3c
-    i32 flag; // 0x3c
+    Unk_029f44d0_s *display_list_3c;      // 0x3c
+    i32 flag;                             // 0x3c
   };
   NUMTLATTRIB attribs; // 0x40
   u8 pad_48[0x54 - 0x48];
@@ -113,11 +113,11 @@ typedef struct numtl_s { // size 0x2c4
     };
   };
   f32 transform_scale; // 0x60
-  f32 unk64; // 0x64
+  f32 unk64;           // 0x64
   u8 pad_68[0x70 - 0x68];
   f32 opacity; // 0x70
   union {
-    i16 tex_id; // 0x74
+    i16 tex_id;     // 0x74
     u16 texture_id; // 0x74
   };
   i16 sort_priority; // 0x76
@@ -128,7 +128,7 @@ typedef struct numtl_s { // size 0x2c4
   f32 delta_u; // 0x80
   f32 delta_v; // 0x84
   u8 pad_88[0x99 - 0x88];
-  u8 kind; // 0x99
+  u8 kind;         // 0x99
   u8 material_tag; // 0x9a
   u8 pad_9b[0xb4 - 0x9b];
   union {
@@ -144,7 +144,7 @@ typedef struct numtl_s { // size 0x2c4
       u8 f26e; // 0x26e
     };
   };
-  i32 unk2bc; // 0x2bc
+  i32 unk2bc;  // 0x2bc
   u16 version; // 0x2c0, bumped by NuMtlUpdate
   u8 pad_2c2[0x2c4 - 0x2c2];
 } NUMTL;

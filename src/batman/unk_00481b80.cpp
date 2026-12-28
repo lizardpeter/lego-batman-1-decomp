@@ -340,21 +340,21 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
         GizBuildIt_KillParts((GIZBUILDIT_s *)buildit);
     }
   } else if (name != 0) {
-    if (((char *)Player[0]) != 0 &&
-        (Player[0]->flags1fc & 0x1000) &&
-        Player[0]->dead == 0 &&
-        Player[0]->b3c8 != 0xff) {
-      char *c = (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 + 0x224)) +
-                Player[0]->b3c8 * 0xa8;
+    if (((char *)Player[0]) != 0 && (Player[0]->flags1fc & 0x1000) &&
+        Player[0]->dead == 0 && Player[0]->b3c8 != 0xff) {
+      char *c =
+          (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 +
+                              0x224)) +
+          Player[0]->b3c8 * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[0], 0);
     }
-    if (((char *)Player[1]) != 0 &&
-        (Player[1]->flags1fc & 0x1000) &&
-        Player[1]->dead == 0 &&
-        Player[1]->b3c8 != 0xff) {
-      char *c = (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 + 0x224)) +
-                Player[0]->b3c8 * 0xa8;
+    if (((char *)Player[1]) != 0 && (Player[1]->flags1fc & 0x1000) &&
+        Player[1]->dead == 0 && Player[1]->b3c8 != 0xff) {
+      char *c =
+          (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 +
+                              0x224)) +
+          Player[0]->b3c8 * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[1], 0);
     }
@@ -468,8 +468,7 @@ void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
   void **gizmo = (void **)GizmoFindByName(
       (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->gizmo_sys,
       GizmoGetTypeIDByName(
-          (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
-              ->gizmo_sys,
+          (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->gizmo_sys,
           "Techno"),
       techno_name);
   Techno00482aa0 *techno = (Techno00482aa0 *)(gizmo != 0 ? *gizmo : 0);

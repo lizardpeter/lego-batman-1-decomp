@@ -330,7 +330,7 @@ DebCollEntry *toruscolldata;
 // FUNCTION: LEGOBATMAN 0x00560530
 // from saga-pc gameapi/gameliball.cpp
 iptr DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
-                                        f32 y_scale, u8 flags) {
+                                         f32 y_scale, u8 flags) {
   i32 i;
   for (i = 0; i < numtoruscolldata; ++i) {
     if ((((DebCollEntry *)toruscolldata)[i].flags_4 & flags) != 0 &&
@@ -436,7 +436,7 @@ DebCollEntry *spherecolldata;
 
 // FUNCTION: LEGOBATMAN 0x00560870
 iptr DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
-                                   u8 flags) {
+                                    u8 flags) {
   i32 i;
   for (i = 0; i < numspherecolldata; ++i) {
     if ((((DebCollEntry *)spherecolldata)[i].flags_4 & flags) != 0 &&
@@ -900,7 +900,7 @@ void EdResetPages(void) {
   do {
     s->id = -1;
     s++;
-  } while ((iptr)s < (iptr)&((EdSlotAt561450 *)&AnimParams)[64]);
+  } while ((iptr)s < (iptr) & ((EdSlotAt561450 *)&AnimParams)[64]);
   edanim_next_param = 0;
   edanim_params_used = 0;
   edanim_page_used[0] = 0;

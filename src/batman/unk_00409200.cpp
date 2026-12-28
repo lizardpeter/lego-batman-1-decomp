@@ -23,7 +23,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00409200(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-
 struct AITriggerSetView00409230 { // size 0x254
   i32 owner;                      // 0x00
   u8 pad4[0x244 - 4];
@@ -112,7 +111,7 @@ struct Locator004092e0 { // size 0x44
 };
 struct TriggerSet004092e0 {
   uptr f0;
-  GIZMO_s *gizmos[8];    // 0x4
+  GIZMO_s *gizmos[8];          // 0x4
   Locator004092e0 locators[8]; // 0x24
   u8 pad244[8];
   u8 trigger_count; // 0x24c
@@ -161,8 +160,7 @@ struct Grapple004092e0 {
 
 // from saga-pc legogame/aitrigger.cpp (AITriggerSetAddTrigger)
 // FUNCTION: LEGOBATMAN 0x004092e0
-i32 FUN_004092e0(AISYS_s *system, TriggerSet004092e0 *set,
-                 GIZMO_s *gizmo) {
+i32 FUN_004092e0(AISYS_s *system, TriggerSet004092e0 *set, GIZMO_s *gizmo) {
   AILOCATOR_s *locator = 0;
   if (system == 0 || set == 0 || (set->flags & 1) == 0 ||
       set->trigger_count >= 8 || gizmo == 0)
@@ -351,7 +349,7 @@ extern i32 LEGOCONTEXT_TECHNO;
 
 struct Obstacle00409a20 {
   u8 pad0[0x34];
-  AnimSet004098e0 *anim_set;         // 0x34
+  AnimSet004098e0 *anim_set;       // 0x34
   GameObject_s *triggering_object; // 0x38
   u8 pad3c[0xc8 - 0x3c];
   u32 progress_flags; // 0xc8
@@ -461,22 +459,34 @@ void FUN_00409a20(char *sys) {
           }
         } else if (set->triggers[index]->type_id == obstacle_gizmotype_id) {
           if (((GameObject_s *)player) ==
-              ((Obstacle00409a20 *)set->triggers[index]->object)->triggering_object) {
+              ((Obstacle00409a20 *)set->triggers[index]->object)
+                  ->triggering_object) {
             set->occupied |= 1 << index;
           } else if (((GameObject_s *)player2) != 0 &&
                      ((GameObject_s *)player2) ==
-                         ((Obstacle00409a20 *)set->triggers[index]->object)->triggering_object) {
+                         ((Obstacle00409a20 *)set->triggers[index]->object)
+                             ->triggering_object) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
-            if (((Obstacle00409a20 *)set->triggers[index]->object)->anim_set != 0 &&
-                (((Obstacle00409a20 *)set->triggers[index]->object)->anim_set->state == 0 ||
-                 ((Obstacle00409a20 *)set->triggers[index]->object)->anim_set->state == 3 ||
-                 ((Obstacle00409a20 *)set->triggers[index]->object)->anim_set->state == 4 ||
-                 (((Obstacle00409a20 *)set->triggers[index]->object)->progress_flags & 0x2000))) {
+            if (((Obstacle00409a20 *)set->triggers[index]->object)->anim_set !=
+                    0 &&
+                (((Obstacle00409a20 *)set->triggers[index]->object)
+                         ->anim_set->state == 0 ||
+                 ((Obstacle00409a20 *)set->triggers[index]->object)
+                         ->anim_set->state == 3 ||
+                 ((Obstacle00409a20 *)set->triggers[index]->object)
+                         ->anim_set->state == 4 ||
+                 (((Obstacle00409a20 *)set->triggers[index]->object)
+                      ->progress_flags &
+                  0x2000))) {
               set->occupied &= ~(1 << index);
             }
-          } else if ((((Obstacle00409a20 *)set->triggers[index]->object)->progress_flags & 2) == 0 ||
-                     (((Obstacle00409a20 *)set->triggers[index]->object)->progress_flags & 1) == 0) {
+          } else if ((((Obstacle00409a20 *)set->triggers[index]->object)
+                          ->progress_flags &
+                      2) == 0 ||
+                     (((Obstacle00409a20 *)set->triggers[index]->object)
+                          ->progress_flags &
+                      1) == 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;
@@ -484,7 +494,8 @@ void FUN_00409a20(char *sys) {
             }
           }
         } else if (set->triggers[index]->type_id == spinner_gizmotype_id) {
-          Spinner00409a20 *spinner = ((Spinner00409a20 *)set->triggers[index]->object);
+          Spinner00409a20 *spinner =
+              ((Spinner00409a20 *)set->triggers[index]->object);
           if (spinner->b1 || spinner->b2 || spinner->progress == 1.0f ||
               (spinner->state_flags & 0x20) != 0) {
             set->occupied &= ~(1 << index);
@@ -524,24 +535,20 @@ void FUN_00409a20(char *sys) {
           if (((GameObject_s *)player)->context_id != -1 &&
               (((GameObject_s *)player)->context_id == g_unk009604e0 ||
                ((GameObject_s *)player)->context_id == g_unk009604e4 ||
-               ((GameObject_s *)player)->context_id ==
-                   g_unk009604e8) &&
+               ((GameObject_s *)player)->context_id == g_unk009604e8) &&
               ((GameObject_s *)player)->grapple == grapple) {
             set->occupied |= 1 << index;
           } else if (((GameObject_s *)player2) != 0 &&
                      ((GameObject_s *)player2)->context_id != -1 &&
-                     (((GameObject_s *)player2)->context_id ==
-                          g_unk009604e0 ||
-                      ((GameObject_s *)player2)->context_id ==
-                          g_unk009604e4 ||
-                      ((GameObject_s *)player2)->context_id ==
-                          g_unk009604e8) &&
+                     (((GameObject_s *)player2)->context_id == g_unk009604e0 ||
+                      ((GameObject_s *)player2)->context_id == g_unk009604e4 ||
+                      ((GameObject_s *)player2)->context_id == g_unk009604e8) &&
                      ((GameObject_s *)player2)->grapple == grapple) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
-          } else if (FindGameObjectByOwner((iptr)(char *)grapple, (char *)object,
-                                           0) != 0) {
+          } else if (FindGameObjectByOwner((iptr)(char *)grapple,
+                                           (char *)object, 0) != 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;
@@ -549,11 +556,11 @@ void FUN_00409a20(char *sys) {
             }
           }
         } else if (set->triggers[index]->type_id == techno_gizmotype_id) {
-          Techno00409a20 *techno = ((Techno00409a20 *)set->triggers[index]->object);
+          Techno00409a20 *techno =
+              ((Techno00409a20 *)set->triggers[index]->object);
           object = assigned != -1 ? &((GameObject_s *)Obj)[assigned] : 0;
           if (LEGOCONTEXT_TECHNO != -1 &&
-              ((GameObject_s *)player)->context_id ==
-                  LEGOCONTEXT_TECHNO &&
+              ((GameObject_s *)player)->context_id == LEGOCONTEXT_TECHNO &&
               ((GameObject_s *)player)->grapple == techno) {
             set->occupied |= 1 << index;
           } else if (((GameObject_s *)player2) != 0 &&
@@ -645,8 +652,8 @@ void FUN_00409a20(char *sys) {
             }
             if (FreePlay == 0) {
               if (set->triggers[index]->type_id == lever_gizmotype_id &&
-                  (((GameObject_s *)Obj)[object_index].flags1410 &
-                   0x8000000) == 0) {
+                  (((GameObject_s *)Obj)[object_index].flags1410 & 0x8000000) ==
+                      0) {
                 continue;
               }
               if (set->triggers[index]->type_id != force_gizmotype_id &&
@@ -655,10 +662,13 @@ void FUN_00409a20(char *sys) {
                   if ((object->capabilities & LEGO_AIPATHCNX_UNK8) == 0) {
                     continue;
                   }
-                } else if (set->triggers[index]->type_id == techno_gizmotype_id) {
+                } else if (set->triggers[index]->type_id ==
+                           techno_gizmotype_id) {
                   if (!GizTechno_CanUseTechno(
                           (GameObject_s *)object,
-                          (TechnoViewTech *)((Techno00409a20 *)set->triggers[index]->object))) {
+                          (TechnoViewTech *)((Techno00409a20 *)set
+                                                 ->triggers[index]
+                                                 ->object))) {
                     continue;
                   }
                 }

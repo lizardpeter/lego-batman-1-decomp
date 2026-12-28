@@ -138,8 +138,8 @@ void GizAction_SetAIState(GIZFLOW_s *unused0, FLOWBOX_s *unused1, char **params,
         }
       }
       if (matching_type != 0 && range_squared > distance_squared) {
-        ((AISCRIPTPROCESS_s *)object->process290)->next_state =
-            AIStateFind(state_name, ((AISCRIPTPROCESS_s *)object->creature_4)->script);
+        ((AISCRIPTPROCESS_s *)object->process290)->next_state = AIStateFind(
+            state_name, ((AISCRIPTPROCESS_s *)object->creature_4)->script);
       }
     } else if (range_squared > distance_squared) {
       ((AISCRIPTPROCESS_s *)object->process290)->next_state = AIStateFind(
@@ -195,8 +195,7 @@ void GizActions_GoToNewLevel(GIZFLOW_s *unused0, FLOWBOX_s *unused1,
     }
   }
   if (FreePlay == 0 && cutscene != 0 &&
-      NewCutScene(0, (cutsys_s *)WORLD->cutscene_sys, cutscene,
-                  0) != 0)
+      NewCutScene(0, (cutsys_s *)WORLD->cutscene_sys, cutscene, 0) != 0)
     return;
   if (netclient == 0) {
     if (FreePlay != 0 && freeplay_level != 0) {
@@ -634,12 +633,8 @@ void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
   char *obj = FindPickupByName((WORLDINFO_s *)WORLD, name);
   if (obj != 0) {
     char *pp[2];
-    pp[0] = ((GameObject_s *)Player[0])
-                ? ((GameObject_s *)Player[0])->item
-                : 0;
-    pp[1] = ((GameObject_s *)Player[1])
-                ? ((GameObject_s *)Player[1])->item
-                : 0;
+    pp[0] = ((GameObject_s *)Player[0]) ? ((GameObject_s *)Player[0])->item : 0;
+    pp[1] = ((GameObject_s *)Player[1]) ? ((GameObject_s *)Player[1])->item : 0;
     *(char **)(obj + 0x8c) = Unk_NextItem(*(char **)(obj + 0x8c));
     i32 n = ((ItemTable *)g_itemTable)->count;
     for (i32 k = 1; k < n; k++) {
@@ -671,7 +666,8 @@ void GizActions_ActivateEpisodeLevelSelect(GIZFLOW_s *flow, FLOWBOX_s *box,
       episode = NuAToI(value);
     }
   }
-  Unk_004988f0((HUBEPISODEINFO_s *)HubEpisodeInfo_FindFromEpisodeIndex(episode));
+  Unk_004988f0(
+      (HUBEPISODEINFO_s *)HubEpisodeInfo_FindFromEpisodeIndex(episode));
 }
 
 enum HubSwitchMode {};
@@ -729,7 +725,6 @@ void GizActions_StopCutscene(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
     }
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x00484920
 void GizActions_ActivateGrabber(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
@@ -825,7 +820,8 @@ void GizActions_SetRailSpecial(void *flow, void *box, char **params,
                             player_id, 0);
       }
     }
-    Rail_SetJump((List006326a0 *)((WORLDINFO_s *)world)->f528c, player_id, jump);
+    Rail_SetJump((List006326a0 *)((WORLDINFO_s *)world)->f528c, player_id,
+                 jump);
   }
 }
 
@@ -922,7 +918,6 @@ struct GameAnimObjectData {
   i16 platform_id; // 0x02
   u32 glow_flags;  // 0x04
 };
-
 
 struct GfForce;
 struct GfGroup {
@@ -1342,7 +1337,6 @@ struct Unk489c60Los {
   u32 clear_bits[12]; // 0x00
   u32 queried_at[1];  // 0x30
 };
-
 
 struct Unk489c60Object {
   u8 pad0[0x54];

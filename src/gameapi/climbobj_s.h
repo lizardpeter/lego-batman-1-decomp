@@ -20,7 +20,7 @@ struct ClimbObj_s {
       u8 b250; // 0x250
       u8 pad_251[0x8b4 - 0x251];
       nuvec_s normal; // 0x8b4
-      u8 b8c0; // 0x8c0
+      u8 b8c0;        // 0x8c0
       u8 pad_8c1[0x94c - 0x8c1];
       nuvec_s v94c; // 0x94c
       u8 pad_958[0x964 - 0x958];

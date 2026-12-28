@@ -49,9 +49,6 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 
-
-
-
 // GLOBAL: LEGOBATMAN 0x00acb6c0
 i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x00aca574
@@ -151,7 +148,6 @@ i32 Players_AveragePos(nuvec_s *position, SOCKPOSITION_s *socket_position) {
   }
   return 0;
 }
-
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980

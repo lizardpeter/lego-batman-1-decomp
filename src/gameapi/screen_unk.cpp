@@ -486,7 +486,6 @@ static void *GameFogSet;
 // GLOBAL: LEGOBATMAN 0x00a97bf0
 static f32 GameFogTime;
 
-
 // GLOBAL: LEGOBATMAN 0x00a97da4
 static i32 g_unk00a97da4 = 0;
 // GLOBAL: LEGOBATMAN 0x00a97da8
@@ -496,8 +495,8 @@ static i32 g_unk00a97da8 = 0;
 void Unk_LoadSpecials(WORLDINFO_s *obj, iptr arg) {
   i32 buf[0xc0];
   if (obj->specials_53bc == 0) {
-    i32 n = NuSpecialFindSubstr((nugscn_s *)obj->scn140_140, (nuhspecial_s *)buf,
-                                (char *)arg, 0x40, 0);
+    i32 n = NuSpecialFindSubstr((nugscn_s *)obj->scn140_140,
+                                (nuhspecial_s *)buf, (char *)arg, 0x40, 0);
     g_unk00a97da8 = n;
     i32 size = n * 12;
     g_unk00a97da4 = size;
@@ -535,8 +534,9 @@ void FUN_005a4700(char *obj) {
       do {
         void *m = NuSpecialGetDrawMtx(
             (nuhspecial_s *)(((WORLDINFO_s *)obj)->specials_53bc + off));
-        NuSpecialDrawAt((nuhspecial_s *)(((WORLDINFO_s *)obj)->specials_53bc + off),
-                        (numtx_s *)m);
+        NuSpecialDrawAt(
+            (nuhspecial_s *)(((WORLDINFO_s *)obj)->specials_53bc + off),
+            (numtx_s *)m);
         i++;
         off += 12;
       } while (i < ((WORLDINFO_s *)obj)->count_53b8);
@@ -637,8 +637,8 @@ void GameFog_Update(FogWorld_unk *world) {
   f32 blend;
   if (world->rtl_set != NULL &&
       !(CUTSTOPGAME != 0 && ((CutStopInfo_unk *)g_unk00acb71c) != NULL &&
-        (((CutStopInfo_unk *)((CutStopInfo_unk *)g_unk00acb71c))->flags_50 & 4) !=
-            0)) {
+        (((CutStopInfo_unk *)((CutStopInfo_unk *)g_unk00acb71c))->flags_50 &
+         4) != 0)) {
     fog = (FogSet_unk *)rtlFindNearestLight(
         world->rtl_set, (NUVEC *)((char *)((nucamera_s *)pNuCam) + 0x30));
   } else {
@@ -734,8 +734,7 @@ void GameFog_Update(FogWorld_unk *world) {
       (*(GameFog_vars *)&GameFog).f_14 =
           GameFogOld.f_14 + (GameFogNew.f_14 - GameFogOld.f_14) * blend;
       (*(GameFog_vars *)&GameFog).f_18 =
-          GameFogOld.f_18 +
-          (GameFogNew.f_18 - GameFogOld.f_18) * blend;
+          GameFogOld.f_18 + (GameFogNew.f_18 - GameFogOld.f_18) * blend;
       (*(GameFog_vars *)&GameFog).low_quality_density =
           GameFogOld.low_quality_density +
           (GameFogNew.low_quality_density - GameFogOld.low_quality_density) *
@@ -1093,7 +1092,8 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_left[1] = 0x80808080;
         colours_left[2] = 0x808080;
         colours_left[3] = 0x80808080;
-        x = (i32)((1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade) * 10260.0f);
+        x = (i32)((1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade) *
+                  10260.0f);
         u0 = 1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
         width -= x;
         NuRndrGradRectUV2di(x - 0x402, y, 0x402, height, u0 - 0.1f, 0.0f, u0,
@@ -1103,7 +1103,8 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_right[1] = 0x808080;
         colours_right[2] = 0x80808080;
         colours_right[3] = 0x808080;
-        width = (i32)((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade * 10260.0f);
+        width =
+            (i32)((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade * 10260.0f);
         u1 = (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
         NuRndrGradRectUV2di(width - 0x20, -0xc, 0x402, 0xe08, u1, 0.0f,
                             u1 + 0.1f, 1.0f, (u32 *)colours_right,
@@ -1115,7 +1116,8 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_top[1] = 0x808080;
         colours_top[2] = 0x80808080;
         colours_top[3] = 0x80808080;
-        y = (i32)((1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade) * 3592.0f);
+        y = (i32)((1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade) *
+                  3592.0f);
         v0 = 1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
         height -= y;
         NuRndrGradRectUV2di(-0x20, y - 0x167, 0x2814, 0x167, 0.0f, v0 - 0.1f,
@@ -1125,7 +1127,8 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_bottom[1] = 0x80808080;
         colours_bottom[2] = 0x808080;
         colours_bottom[3] = 0x808080;
-        height = (i32)((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade * 3592.0f);
+        height =
+            (i32)((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade * 3592.0f);
         v1 = (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
         NuRndrGradRectUV2di(-0x20, height - 0xc, 0x2814, 0x167, 0.0f, v1, 1.0f,
                             v1 + 0.1f, (u32 *)colours_bottom, pause_rndr_mtl);
@@ -1353,9 +1356,7 @@ extern "C" void HandleStillRender(void) {
     g_unk00a97d34 = 1;
   } else if (NewLData != NULL && NewLData == STATUS_LDATA &&
              ((WORLDINFO_s *)WORLD)->i124 != -1 &&
-             (((WORLDINFO_s *)WORLD)
-                  ->area[((WORLDINFO_s *)WORLD)->i124]
-                  .f7c &
+             (((WORLDINFO_s *)WORLD)->area[((WORLDINFO_s *)WORLD)->i124].f7c &
               2) != 0) {
     g_unk00a97d34 = 1;
   } else if (NewLData != NULL && ((NewLData == STATUS_LDATA && GAMEDEMO != 0) ||
@@ -1363,9 +1364,7 @@ extern "C" void HandleStillRender(void) {
     g_unk00a97d34 = 1;
   } else if (NewLData != NULL && (NewLData->flags & 0x1000000) != 0 &&
              ((WORLDINFO_s *)WORLD)->i124 != -1 &&
-             (((WORLDINFO_s *)WORLD)
-                  ->area[((WORLDINFO_s *)WORLD)->i124]
-                  .f7c &
+             (((WORLDINFO_s *)WORLD)->area[((WORLDINFO_s *)WORLD)->i124].f7c &
               2) != 0) {
     g_unk00a97d34 = 1;
   } else if (MainRenderTime > 0.0f && MainRenderTime < 1.0f) {

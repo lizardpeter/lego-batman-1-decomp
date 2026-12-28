@@ -25,7 +25,6 @@ struct GIZAIMESSAGE_s {
 };
 typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS_s;
 
-
 typedef struct FLIGHTEFFECTS_s {
   u8 pad0[0xa78];
   i32 smoke; // 0xa78
@@ -42,13 +41,13 @@ typedef struct FLIGHTP138_s {
 #include "../gameapi/gizturret_s.h"
 #include "../gameapi/gizmoblowup_unk.h"
 struct FLIGHTTURRETENT {
-  GIZTURRET_s *turret; // 0x00
+  GIZTURRET_s *turret;   // 0x00
   GIZMOBLOWUP_s *blowup; // 0x04
-  u16 count;            // 0x08
-  u16 index;            // 0x0a
-  nuvec_s *vecs;        // 0x0c
-  u16 state;            // 0x10
-  f32 timer;            // 0x14
+  u16 count;             // 0x08
+  u16 index;             // 0x0a
+  nuvec_s *vecs;         // 0x0c
+  u16 state;             // 0x10
+  f32 timer;             // 0x14
 };
 
 typedef struct FLIGHTDATA_s {
@@ -57,7 +56,7 @@ typedef struct FLIGHTDATA_s {
   i32 vcount;                  // 0x4c
   nuvec_s vecs[10];            // 0x50
   GIZAIMESSAGE *mad_turret[2]; // 0xc8
-  GameObject_s *boss_chopper;     // 0xd0
+  GameObject_s *boss_chopper;  // 0xd0
 } FLIGHTDATA;
 
 typedef struct WORLDINFO_s {

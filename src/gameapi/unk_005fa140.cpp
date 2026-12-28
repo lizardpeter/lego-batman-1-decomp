@@ -22,7 +22,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_005fa140(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-
 i16 g_unk009629c8 = 300;
 i16 g_unk009629cc = 600;
 
@@ -53,8 +52,9 @@ i32 FUN_005fa160(i32 area) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005fa1c0
-AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
-                           i32 max_count, i32 *count_out) {
+AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer,
+                                variptr_u *buffer_end, i32 max_count,
+                                i32 *count_out) {
   NUFPAR *parser;
   iptr index;
   i32 area_count;

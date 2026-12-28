@@ -87,7 +87,6 @@ struct ComLike {
   } *vt;
 };
 
-
 struct D3dxUnknown {
   virtual long __stdcall QueryInterface(const void *iid, void **object);
   virtual u32 __stdcall AddRef();

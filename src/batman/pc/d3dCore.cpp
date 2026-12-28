@@ -1027,7 +1027,8 @@ void CD3DCore::FUN_0052b150(char *target, D3DTEXTUREFILTERTYPE filter) {
   IDirect3DSurface9 *src = target_surfaces[0];
   if (multisample_index_638 != 0 || src == 0)
     src = this->src;
-  device->StretchRect(src, 0, ((PC_EFFECT_SURFACE *)target)->surface, 0, filter);
+  device->StretchRect(src, 0, ((PC_EFFECT_SURFACE *)target)->surface, 0,
+                      filter);
 }
 
 // FUNCTION: LEGOBATMAN 0x0052b190
@@ -1146,8 +1147,7 @@ void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
     w = half * width;
     r = farDepth / depth;
     lock = 0;
-    FUN_005314f0(0, 0, (iptr)&lock, 0x2000,
-                 *(Unk_VtObj2 **)&this->buffers[11]);
+    FUN_005314f0(0, 0, (iptr)&lock, 0x2000, *(Unk_VtObj2 **)&this->buffers[11]);
     v = lock;
     ((VuVec *)v)[0].Set(-w, -half, depth, 1.0f);
     ((VuVec *)v)[1].Set(-w, half, depth, 1.0f);
@@ -1489,7 +1489,8 @@ int CD3DCore::SaveBackBufferAsBMPInMemory(int width, int height,
 bool CD3DCore::HaveVideoChangesPending() {
   u8 *p = (u8 *)this;
   return !(p[0x664] == (((CD3DCore *)p)->f160 == 1) &&
-           ((CD3DCore *)p)->next_mode == ((CD3DCore *)p)->current_mode && p[0x66c] == p[0x634] &&
+           ((CD3DCore *)p)->next_mode == ((CD3DCore *)p)->current_mode &&
+           p[0x66c] == p[0x634] &&
            ((CD3DCore *)p)->next_multisample == multisample_index_638 &&
            requested_target_count == target_count);
 }
@@ -1837,7 +1838,8 @@ void CD3DCore::FUN_0052c230() {
   PCDeviceCreateVertexBuffer(0x48, 8, 0, 0, &((CD3DCore *)p)->vb690);
   {
     void *ptr = 0;
-    FUN_005314f0(0, 0x48, (iptr)&ptr, 0, *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[1]);
+    FUN_005314f0(0, 0x48, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[1]);
     NuMemCpy(ptr, v, 0x48);
     FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[1]);
   }
@@ -1848,7 +1850,8 @@ void CD3DCore::FUN_0052c230() {
     f32 half_y = half_x;
     PCDeviceCreateVertexBuffer(0x360, 8, 0, 0, &((CD3DCore *)p)->vb694);
     u8 *ptr = 0;
-    FUN_005314f0(0, 0, (iptr)&ptr, 0, *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[2]);
+    FUN_005314f0(0, 0, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[2]);
     for (u32 offset = 0; offset != 0x360; offset += 0x48) {
       f32 sx = -0.5f / half_x;
       f32 sy = 1.0f / half_y;
@@ -1922,11 +1925,14 @@ void CD3DCore::FUN_0052c230() {
           u32 y1 = y0 + 1;
           u16 x0 = (u16)x;
           *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0;
-          *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0 + 1;
+          *idx++ =
+              (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0 + 1;
           *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0;
           *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0;
-          *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0 + 1;
-          *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0 + 1;
+          *idx++ =
+              (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0 + 1;
+          *idx++ =
+              (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0 + 1;
         }
       }
     }
@@ -2007,7 +2013,8 @@ void CD3DCore::FUN_0052c230() {
     PCDeviceCreateVertexBuffer(0x6300, 8, 0, 0, &((CD3DCore *)p)->vb6b0);
     PCDeviceCreateIndexBuffer(0x3174, 8, 0x65, 0, (void **)r6b4, 0);
     f32 *ptr = 0;
-    FUN_005314f0(0, 0, (iptr)&ptr, 0, *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[9]);
+    FUN_005314f0(0, 0, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[9]);
     const f64 radius = 1.0;
     {
       Unk52c230Vec3 *vtx = (Unk52c230Vec3 *)ptr;
@@ -2062,7 +2069,8 @@ void CD3DCore::FUN_0052d040() {
     } else {
       count = 1;
     }
-    IDirect3DSurface9 **slot = (IDirect3DSurface9 **)&((CD3DCore *)p)->target_cache[0] + i;
+    IDirect3DSurface9 **slot =
+        (IDirect3DSurface9 **)&((CD3DCore *)p)->target_cache[0] + i;
     if (i <= (i32)count - 1 && *slot) {
       *slot = 0;
       device->SetRenderTarget(i, 0);

@@ -74,7 +74,7 @@ typedef struct MISSIONDATA_s MISSIONDATA_s;
 struct UnkMissionEntry;
 typedef struct MISSIONSYS_s {
   UnkMissionEntry *missions; // 0x0
-  MISSIONDATA_s *mission; // 0x4
+  MISSIONDATA_s *mission;    // 0x4
   union {
     unsigned char timer[0x1d - 8]; // 0x8, TIMER_s
     struct {
@@ -82,10 +82,10 @@ typedef struct MISSIONSYS_s {
       u8 count; // 0x1c
     };
   };
-  unsigned char active; // 0x1d
-  unsigned char flags; // 0x1e, (bit 0 = pickups, saga-pc missions.h)
+  unsigned char active;      // 0x1d
+  unsigned char flags;       // 0x1e, (bit 0 = pickups, saga-pc missions.h)
   unsigned char party_count; // 0x1f
-  short party[1]; // 0x20, characters required
+  short party[1];            // 0x20, characters required
   u8 pad_22[0x24 - 0x22];
 } MISSIONSYS;
 
@@ -268,7 +268,6 @@ struct Unk0062c540Obj {
   u8 index;
 };
 
-
 // FUNCTION: LEGOBATMAN 0x0062c1d0
 WHIPPER_s *FUN_0062c1d0(GameObject_s *o) {
   WHIPPER_s *t = o->target_b64__;
@@ -359,8 +358,9 @@ Unk0062c240Target *FUN_0062c240(Unk0062c240Obj *o) {
         i32 n = PLAYERCOUNT;
         for (i32 i = 0; i < n; i++) {
           GameObject_s *p = (GameObject_s *)Player[i];
-          if (p != 0 && (p->flags1fc & 1) && (p->flags1fc & 0x1000) && p->dead == 0 &&
-              !(p->f1544 > 0.0f) && p->context_id == b && p->p9bc_9bc_ == r) {
+          if (p != 0 && (p->flags1fc & 1) && (p->flags1fc & 0x1000) &&
+              p->dead == 0 && !(p->f1544 > 0.0f) && p->context_id == b &&
+              p->p9bc_9bc_ == r) {
             r = 0;
             break;
           }
@@ -396,8 +396,6 @@ Unk0062c340Target *Unk0062c340_Func(Unk0062c340 *p) {
   }
   return 0;
 }
-
-
 
 // FUNCTION: LEGOBATMAN 0x0062c3c0
 DigUserView_s *FUN_0062c3c0(GameObject_s *o) {
@@ -436,7 +434,6 @@ Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o) {
   }
   return 0;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0062c160
 WHIPPER_s *FUN_0062c160(GameObject_s *o) {
@@ -618,7 +615,9 @@ static int FUN_0062c690(iptr target, int idx, char *obj) {
   nuvec_s a;
   nuvec_s d;
   a.x = ((GameObject_s *)obj)->pos_80[0];
-  a.y = (((GameObject_s *)obj)->upper_position.min[1] + ((GameObject_s *)obj)->pos_80[1]) * 0.5;
+  a.y = (((GameObject_s *)obj)->upper_position.min[1] +
+         ((GameObject_s *)obj)->pos_80[1]) *
+        0.5;
   a.z = ((GameObject_s *)obj)->pos_80[2];
   NuVecSub(&d, p, &a);
   if (scale < 1.0f)
@@ -699,8 +698,6 @@ struct Unk62c8e0Msg {
   char pad101[0x110 - 0x101];
   void (*fn110)(void *);
 };
-
-
 
 struct Unk62c8e0Rgb {
   u8 r;
@@ -913,8 +910,6 @@ void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
 #include "characterdata_s.h"
 #include "pushcharacter.h"
 
-
-
 // from saga-pc legoapi/charshadows.cpp
 // FUNCTION: LEGOBATMAN 0x0062d140
 void CharShadows_Reset(CHARACTER_SHADOW_PACKET *packet) {
@@ -924,7 +919,6 @@ void CharShadows_Reset(CHARACTER_SHADOW_PACKET *packet) {
   packet->shadows[3].position.y = 2000000.0f;
   packet->shadows[4].position.y = 2000000.0f;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
@@ -952,15 +946,12 @@ void FUN_0062d160(void) {
         (object->character_data->model_flags & 0x10000) != 0 ||
         object->b15c1 == 0 ||
         object->character_data->cfg->shadow_locators == 0 ||
-        object->b254 == 0 ||
-        (CInfo[object->context_id].flags & 0x20000) != 0 ||
+        object->b254 == 0 || (CInfo[object->context_id].flags & 0x20000) != 0 ||
         object->shadow_opacity <= 0.0f)
       continue;
-    object->shadow_joint_mask =
-        object->character_data->cfg->shadow_locators;
+    object->shadow_joint_mask = object->character_data->cfg->shadow_locators;
     if (object->character_data->cfg->shadow_radius < 99.0f)
-      object->shadow_radius =
-          object->character_data->cfg->shadow_radius;
+      object->shadow_radius = object->character_data->cfg->shadow_radius;
     else
       object->shadow_radius = object->character_data->collision_radius;
     CHARACTER_SHADOW_PACKET *packet = &object->shadows;
@@ -1051,11 +1042,11 @@ void FUN_0062d440(void) {
     radius *= object->scale;
     radius *= FUN_0042e480((Unk42e480 *)object);
     if (object->context_id != -1 &&
-        (object->context_id == g_unk009604ec || object->context_id == g_unk009604f0 ||
+        (object->context_id == g_unk009604ec ||
+         object->context_id == g_unk009604f0 ||
          object->context_id == g_unk009604f4) &&
         (object->character_data->cfg->flags13c & 0x80000) == 0 &&
-        object->f21c != 2000000.0 &&
-        object->surface_normal.y > 0.0f) {
+        object->f21c != 2000000.0 && object->surface_normal.y > 0.0f) {
       position.x = object->v80.x;
       position.y = object->f21c + 0.005f;
       position.z = object->v80.z;

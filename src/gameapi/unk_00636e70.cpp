@@ -36,8 +36,6 @@ void Unk_InlineUser_00636e70(f32 *v, f32 a, i32 i) {
 i16 g_unk00961a64 = -1;
 i16 g_unk00961a68 = -1;
 
-
-
 struct Unk00637020Entry {
   u32 x, y, z;
   f32 r, r2;
@@ -113,9 +111,6 @@ void FUN_00637020(f32 *pos, f32 r, i32 extra) {
   }
 }
 
-
-
-
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(GameObject_s *o) {
   if (!(o->flags1418 & 0x100)) {
@@ -153,8 +148,7 @@ i32 Unk_006370f0(f32 *pos, GameObject_s *o) {
       f32 d = dx * dx + dz * dz;
       if (d < e->r2) {
         if (o != 0 && Unk_00637080(o)) {
-          if (o->surface >= 0 &&
-              o->surface < 0x20 &&
+          if (o->surface >= 0 && o->surface < 0x20 &&
               (TerSurface[o->surface].flags & 0x80000)) {
             Hint_SetComplete(g_unk00960e34);
           }
@@ -181,8 +175,6 @@ void GameObject_s::Update() {
 struct GameObject_s;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
-
-
 
 // GLOBAL: LEGOBATMAN 0x00960554
 extern i32 g_unk00960554;
@@ -231,8 +223,7 @@ void FUN_00637200(GameObject_s *o) {
       Unk_005f40d0((u8 *)o, 0x80, 0, 0, 1);
       // Written in both arms: c2 counts both stores before merging them.
       o->context_id = -1;
-    } else if (near != 0 && Unk_006370f0(&o->pos[0],
-                                         (GameObject_s *)o) == 0) {
+    } else if (near != 0 && Unk_006370f0(&o->pos[0], (GameObject_s *)o) == 0) {
       ((GameObject_s *)o)->Update();
       return;
     } else {

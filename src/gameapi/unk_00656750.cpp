@@ -28,18 +28,16 @@ void *Unk_00656770(i32 size, variptr_u *buf, variptr_u *buf_end) {
   return GameBufferAlloc(buf, buf_end, size);
 }
 
-
-
 struct WORLDINFO_s;
 struct Obj00656ce0 {
-  u8 b0; // 0x0
-  u8 flags; // 0x1
-  char n; // 0x2
-  char count; // 0x3
+  u8 b0;             // 0x0
+  u8 flags;          // 0x1
+  char n;            // 0x2
+  char count;        // 0x3
   nuhspecial_s *cur; // 0x4
   union {
-    char pad8[0xc8 - 8]; // 0x8
-    char slots[1][12]; // 0x8
+    char pad8[0xc8 - 8];       // 0x8
+    char slots[1][12];         // 0x8
     nuhspecial_s specials[16]; // 0x8
   };
   struct {
@@ -48,15 +46,15 @@ struct Obj00656ce0 {
     i32 value;
     nuhspecial_s sp;
     char pad14[4];
-  } e[16]; // 0xc8
+  } e[16];                               // 0xc8
   char pad248[0x3c8 - 0xc8 - 0x18 * 16]; // 0x248
-  f32 f3c8; // 0x3c8
-  f32 f3cc; // 0x3cc
-  f32 f3d0; // 0x3d0
-  f32 f3d4; // 0x3d4
-  f32 f3d8; // 0x3d8
-  void *f3dc; // 0x3dc
-  void *f3e0; // 0x3e0
+  f32 f3c8;                              // 0x3c8
+  f32 f3cc;                              // 0x3cc
+  f32 f3d0;                              // 0x3d0
+  f32 f3d4;                              // 0x3d4
+  f32 f3d8;                              // 0x3d8
+  void *f3dc;                            // 0x3dc
+  void *f3e0;                            // 0x3e0
 
   i32 Unk_00656c00();
   void Trigger();
@@ -197,7 +195,6 @@ void Obj00656ce0::AddHidden(WORLDINFO_s *world, char *name) {
 
 struct nufpar_s;
 
-
 struct Obj00656ba0 {
   char pad0[1];
   u8 f0 : 1;
@@ -238,8 +235,6 @@ int LightningManager::Add(void *id, nuhspecial_s *sp) {
 }
 
 extern i32 g_unk00967214;
-
-
 
 // FUNCTION: LEGOBATMAN 0x00656a70
 char *Obj00656ce0::Pick() {
@@ -305,7 +300,6 @@ void Obj00656ba0::Set(i32 unused, i32 randomise, i32 flag) {
   f5 = flag;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00656c00
 i32 Obj00656ce0::Unk_00656c00() {
   if (!b0 && f3c8 <= 0.0f && f3d0 <= 0.0f)
@@ -359,8 +353,7 @@ u8 g_unk009672e8 = 35;
 
 // FUNCTION: LEGOBATMAN 0x00656ce0
 void Obj00656ce0::Trigger() {
-  World00656ce0List *list =
-      ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->list;
+  World00656ce0List *list = ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->list;
   if (list != 0) {
     i32 n = list->count;
     i32 i = 0;

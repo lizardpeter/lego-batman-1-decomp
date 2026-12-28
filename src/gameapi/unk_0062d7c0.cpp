@@ -34,13 +34,13 @@ typedef struct MISSIONSAVE_s MISSIONSAVE;
 struct MISSIONSYS_s {
   MISSIONDATA_s *missions;       // mission table
   MISSIONDATA_s *active_mission; // 0x04 (pointer to the active mission entry)
-  TIMER timer;                 // 0x08
-  MISSIONSAVE *mission_save;   // 0x18
-  u8 count;                    // 0x1c
-  u8 state;                    // 0x1d (mission state)
-  u8 flags;                    // 0x1e
-  u8 character_count;          // 0x1f
-  i16 character_ids[8];        // 0x20
+  TIMER timer;                   // 0x08
+  MISSIONSAVE *mission_save;     // 0x18
+  u8 count;                      // 0x1c
+  u8 state;                      // 0x1d (mission state)
+  u8 flags;                      // 0x1e
+  u8 character_count;            // 0x1f
+  i16 character_ids[8];          // 0x20
 };
 typedef struct MISSIONSYS_s MISSIONSYS;
 

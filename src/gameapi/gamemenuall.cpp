@@ -3608,7 +3608,8 @@ void FUN_006c3f10(vufnt_s *dst, vufnt_s *src) {
     for (i32 i = 0; i < src->glyph_count; i++) {
       for (i32 j = 0; j < dst->glyph_count; j++) {
         if (dst->unicode_map[j].unicode == src->unicode_map[i].unicode) {
-          if (src->unicode_map[i].unicode >= 0x531 && src->unicode_map[i].unicode <= 0x540) {
+          if (src->unicode_map[i].unicode >= 0x531 &&
+              src->unicode_map[i].unicode <= 0x540) {
             f32 v = src->glyphs[src->unicode_map[i].index].width * ratio;
             dst->glyphs[dst->unicode_map[j].index].width = v;
           }
@@ -4830,8 +4831,7 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
               view->draw_z, (f32)((f64)scale * dme_sx), scale, scale, dme_align,
               0, 0, 0, alpha >> 2);
   }
-  if (view->draw_item >= view->first_row &&
-      view->draw_item <= view->last_row) {
+  if (view->draw_item >= view->first_row && view->draw_item <= view->last_row) {
     if (view->draw_item == menu->selected_row) {
       if (menu_flash != 0) {
         red.byte = MENUFLASH0R;

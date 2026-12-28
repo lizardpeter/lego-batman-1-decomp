@@ -50,8 +50,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 #include "utilities_unk_vars.h"
 #include "door_s.h"
 
-
-
 typedef struct WORLDINFO_s {
   u8 pad0[0x104];
   VARIPTR buf104; // 0x104
@@ -449,7 +447,6 @@ void *Unk_InlineUser_006152c0(DOOR_s *a, DOOR_s *b) {
   return Door_UnplayedCutScene(b);
 }
 
-
 // GLOBAL: LEGOBATMAN 0x009ca958
 extern LEVELPROGRESS *LevelProgressData;
 
@@ -544,7 +541,6 @@ struct GameObject_s {
   f32 bottom; // 0x1524
   f32 top;    // 0x1528
 };
-
 
 struct AREADATA_s {
   u8 pad0[0x7c];
@@ -1011,8 +1007,7 @@ void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
       (*(MINICAM_s *)&(&MiniCam)->f_0[904]).subtitle_count < 8) {
     MINICAM_SUBTITLE_s *sub =
         &(*(MINICAM_s *)&(&MiniCam)->f_0[904])
-             .subtitles[(*(MINICAM_s *)&(&MiniCam)->f_0[904])
-                            .subtitle_count];
+             .subtitles[(*(MINICAM_s *)&(&MiniCam)->f_0[904]).subtitle_count];
     sub->id = add->id;
     sub->b2 = add->r;
     sub->b3 = add->g;
@@ -1547,9 +1542,8 @@ void FUN_00616870(void) {
         } else {
           fade = sub->end - sub->f10[5];
           if ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time > fade) {
-            alpha =
-                1.0f - ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time - fade) /
-                           (sub->end - fade);
+            alpha = 1.0f - ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time - fade) /
+                               (sub->end - fade);
           }
         }
       }
@@ -2000,8 +1994,7 @@ void Minicam_Update(void) {
           NuVecDist(&((GAMECAMERA_s *)GameCam)->fe8,
                     (*(MINICAM *)&MiniCam).focus, &delta);
       (*(MINICAM *)&MiniCam).start_distance = (*(MINICAM *)&MiniCam).distance;
-      (*(MINICAM *)&MiniCam).pitch =
-          ((GAMECAMERA_s *)GameCam)->f1f8 + 0x8000;
+      (*(MINICAM *)&MiniCam).pitch = ((GAMECAMERA_s *)GameCam)->f1f8 + 0x8000;
       (*(MINICAM *)&MiniCam).start_pitch = (*(MINICAM *)&MiniCam).pitch;
       (*(MINICAM *)&MiniCam).yaw = ((GAMECAMERA_s *)GameCam)->f1fc;
       (*(MINICAM *)&MiniCam).start_yaw = (*(MINICAM *)&MiniCam).yaw;
@@ -2095,7 +2088,8 @@ void GameCameraMakeMiniCut3(i32 flags, f32 distance, i32 pitch, i32 yaw,
                             f32 blend_time, f32 hold_time, f32 max_time,
                             i32 borders, iptr spline, i8 mode, i8 easing) {
   f32 remaining;
-  ((GAMECAMERA_s *)GameCam)->blend_time = ((GAMECAMERA_s *)GameCam)->blend_duration;
+  ((GAMECAMERA_s *)GameCam)->blend_time =
+      ((GAMECAMERA_s *)GameCam)->blend_duration;
   (*(MINICAM *)&MiniCam).borders = borders;
   if (flags & 0x200) {
     if ((flags & 0x80) && focus != NULL) {

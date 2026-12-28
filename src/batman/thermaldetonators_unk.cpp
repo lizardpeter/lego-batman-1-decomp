@@ -261,7 +261,8 @@ void FUN_004fa390(GameObject_s *object) {
   nuvec_s origin;
   nuvec_s centre;
   nuvec_s velocity;
-  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+  AddPartParams params =
+      (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   numtx_s matrix;
   void *target = NULL;
   i32 locator;
@@ -376,7 +377,8 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
   f32 speed;
   f32 cur;
   f32 hi;
-  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+  AddPartParams params =
+      (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   i32 blocked;
@@ -496,7 +498,8 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   nuvec_s movement;
   nuvec_s origin;
   nuvec_s centre;
-  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+  AddPartParams params =
+      (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   PART_s *part;
@@ -571,8 +574,7 @@ static __forceinline void ThermalDetonator_StartThrow(GameObject_s *object) {
       0) {
     TAT(object, 0x9d0, i16) = 0x65;
   }
-  if (AnimPlaying(&object->anim_packet, TAT(object, 0x9d0, i16),
-                  1, 1) != 0) {
+  if (AnimPlaying(&object->anim_packet, TAT(object, 0x9d0, i16), 1, 1) != 0) {
     ResetAnimPacket(&object->anim_packet, -1);
   }
   TAT(object, 0x9e4, u32) &= ~0x40;
@@ -592,8 +594,8 @@ i32 FUN_004fb2d0(GameObject_s *object) {
     f32 *frame = 0;
     if (TAT(TAT(object, 0x50, char *), 0xc, void **)[TAT(object, 0x9d0, i16)] ==
             0 ||
-        (frame = AnimPlaying(&object->anim_packet,
-                             TAT(object, 0x9d0, i16), 1, 0)) != 0) {
+        (frame = AnimPlaying(&object->anim_packet, TAT(object, 0x9d0, i16), 1,
+                             0)) != 0) {
       TAT(object, 0x98c, f32) -= FRAMETIME;
       if (TAT(object, 0x98c, f32) <= 0.0f) {
         TAT(object, 0x9db, i8) = -1;
@@ -647,8 +649,8 @@ i32 FUN_004fb660(GameObject_s *object, i32 alt) {
     f32 *frame = 0;
     if (TAT(TAT(object, 0x50, char *), 0xc, void **)[TAT(object, 0x9d0, i16)] ==
             0 ||
-        (frame = AnimPlaying(&object->anim_packet,
-                             TAT(object, 0x9d0, i16), 1, 0)) != 0) {
+        (frame = AnimPlaying(&object->anim_packet, TAT(object, 0x9d0, i16), 1,
+                             0)) != 0) {
       TAT(object, 0x98c, f32) -= FRAMETIME;
       if (TAT(object, 0x98c, f32) <= 0.0f) {
         TAT(object, 0x9db, i8) = -1;
@@ -732,8 +734,7 @@ GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
     if (DAT_00965618 == 0 && !(TAT(object, 0x1414, u32) & 0x4000) &&
         (TAT(other, 0x1414, u32) & 0x4000))
       continue;
-    f32 dist = NuVecDistSqr(&other->position,
-                            &object->position, &delta);
+    f32 dist = NuVecDistSqr(&other->position, &object->position, &delta);
     if (!(dist < range_sq))
       continue;
     if (TAT(object, 0x112c, TdPad *)->f28 > 0.0f) {

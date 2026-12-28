@@ -9,9 +9,9 @@ struct GIZTURRET_s;
 struct GIZTURRET_s;
 typedef struct GIZTURRETSYS_s {
   GIZTURRET_s *turrets; // 0x0
-  void *pool; // 0x4
-  u16 count; // 0x8
-  u16 max; // 0xa
-  i8 opponent_cursor; // 0xc
+  void *pool;           // 0x4
+  u16 count;            // 0x8
+  u16 max;              // 0xa
+  i8 opponent_cursor;   // 0xc
   u8 pad_d[0x10 - 0xd];
 } GIZTURRETSYS_s;

@@ -39,8 +39,6 @@ void Unk_InlineUser_006573a0(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 #include <string.h>
 
-
-
 // TCS layout, from saga-pc legoapi/items/fx/pulses.h
 typedef struct level_sfx_pulse_prefix_s level_sfx_pulse_prefix_s;
 
@@ -49,8 +47,6 @@ void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx);
 struct GIZMOSYS_s;
 struct GIZMO_s;
 struct WORLDINFO_s;
-
-
 
 struct APIDEBRISSYS_s;
 struct NuPadUnk006dd5b0;
@@ -199,7 +195,6 @@ void Pulses_Reset(level_sfx_pulse_prefix_s *system) {
   }
 }
 
-
 i32 GizmoGetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo);
 struct GameObject_s;
 void KillRumble(GameObject_s *object);
@@ -294,10 +289,10 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
       GameObject_s *player = (GameObject_s *)Player[player_index];
       nuvec_s offset;
       f32 distance;
-      if (player == NULL || (player->flags1fc & 0x80) == 0 || player->dead != 0 ||
+      if (player == NULL || (player->flags1fc & 0x80) == 0 ||
+          player->dead != 0 ||
           (g_unk00960488 != -1 && player->context_id == g_unk00960488) ||
-          !(player->flicker_time <= 0.0f) ||
-          player->f1534 > 0.0f ||
+          !(player->flicker_time <= 0.0f) || player->f1534 > 0.0f ||
           (player->flags1410 & 0x4000000) != 0) {
         continue;
       }
@@ -320,8 +315,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
           continue;
         }
       }
-      GameAudio_PlaySfxById(system->sfx_hit_player, &player->v80,
-                            0, 0);
+      GameAudio_PlaySfxById(system->sfx_hit_player, &player->v80, 0, 0);
       if (ObjHitObj(NULL, (GameObject_s *)player, 1, 0, 0, 1) == 2) {
         KillRumble((GameObject_s *)player);
         continue;
@@ -332,8 +326,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
       player->velocity.z = 0.0f;
       handle = -1;
       AddFiniteShotDebrisEffect(
-          &handle,
-          world->effects->entries[system->debris_hit_player].effect,
+          &handle, world->effects->entries[system->debris_hit_player].effect,
           &player->v80, 1);
     }
   }
