@@ -47,15 +47,19 @@ struct nuinstance_s {
   unsigned char pad1[0x50 - 0x4c];
 };
 
+struct CsSpecialInst;
 // Legacy scene special, 0x50 bytes (saga NuSpecialLegacyLayout).
 struct nuspecial_s {
-  unsigned char pad0[0x30];
+  unsigned char pad0[0x30]; // 0x0
   nuvec_s pos; // 0x30
-  unsigned char pad1[0x40 - 0x3c];
-  nuinstance_s *instance; // 0x40
-  char *name;             // 0x44
-  unsigned int flags;     // 0x48, 0x200 = collision
-  void *app_data;         // 0x4c
+  u8 pad_3c[0x40 - 0x3c];
+  union {
+    nuinstance_s *instance; // 0x40
+    CsSpecialInst *instance_40; // 0x40
+  };
+  char *name; // 0x44
+  unsigned int flags; // 0x48, 0x200 = collision
+  void *app_data; // 0x4c
 };
 
 // Per-object bounds (saga NuSpecialLegacyObjectBoundsLayout).
@@ -85,7 +89,7 @@ struct nuclipobject_s {
   int f8;
 };
 
-struct BugPitVec3;
+struct nuvec_s;
 // 0xc bytes per entry in nugscn_s::splines. length is signed (movsx), pts is
 // read as NUVEC[] (PointAlongSpline, SplineLength).
 struct nugspline_s {
@@ -94,7 +98,7 @@ struct nugspline_s {
   char *name; // 0x4
   union {
     nuvec_s *pts; // 0x8
-    BugPitVec3 *points; // 0x8
+    nuvec_s *points; // 0x8
   };
 };
 
@@ -128,11 +132,17 @@ struct nugscn_s {
   u8 pad_2c[0x30 - 0x2c];
   int numsplines; // 0x30
   nugspline_s *splines; // 0x34
-  unsigned char pad3[0x4c - 0x38]; // 0x38
+  u8 pad_38[0x4c - 0x38];
   nuinstanim_s *instance_animations; // 0x4c, 0x60 bytes each (EvalAnim2)
   numtx_s *instance_animation_matrices; // 0x50, parallel to 0x4c
   void **instance_animation_data; // 0x54
-  unsigned char pad4[0x110 - 0x58]; // 0x58
+  union {
+    unsigned char pad4[0x110 - 0x58]; // 0x58
+    struct {
+      u8 pad_58[0x74 - 0x58];
+      i32 num_rooms; // 0x74
+    };
+  };
   union {
     struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
     u8 *extra; // 0x110, flags dword at +0x74

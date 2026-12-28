@@ -62,6 +62,7 @@ void Unk_InlineUser_0040a860(f32 *v, f32 a, i32 i) {
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 #include "../gameapi/shard_s.h"
+#include "icondrawname.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -745,10 +746,6 @@ i32 Unk_0040c410(Unk0040c410Obj *obj) {
 struct WORLDINFO_s;
 struct Unk40c450Obj {
   u16 id;
-};
-struct Unk40c450Sub {
-  char pad0[0x14];
-  u8 f14;
 };
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960

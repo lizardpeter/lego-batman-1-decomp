@@ -24,6 +24,7 @@
 #include "../gameapi/ai/aisys_unk.h"
 #include "torpedopacket_s.h"
 #include "../gameapi/gizaimessage_s.h"
+#include "../gameapi/characterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005070a0
@@ -73,10 +74,6 @@ struct Unk507100Cfg {
   char pad0[0x13c];
   u32 f13c;
 };
-struct Unk507100Inner {
-  char pad0[0x24];
-  Unk507100Cfg *c;
-};
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 extern GameObject_s *Obj;
@@ -86,7 +83,7 @@ void FUN_00507100(void) {
   GameObject_s *o = ((GameObject_s *)Obj);
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if (o && (o->b1fc & 1) && o->dead == 0 && o->f251 == 10 &&
-        !(o->a->c->f13c & 0x4000000) &&
+        !(o->a->c_24->f13c & 0x4000000) &&
         Player_HasInvincibility((GameObject_s *)o) == 0) {
       ObjHitObj(0, (GameObject_s *)o, 4, 1, 0, 1);
     }
@@ -537,11 +534,6 @@ struct Unk5081e0Area {
   f32 unknown_14;
   f32 z; // 0x18
 };
-struct Unk5081e0Ai {
-  char pad0[0x1698];
-  i32 f1698;
-  i32 f169c;
-};
 struct Unk5081e0Entry {      // 0x28 bytes at 0x9ceaf0
   GIZTURRET_s *turret;       // 0x00
   u32 unknown_04;            // 0x04
@@ -719,10 +711,6 @@ void *GetTurretTorpedoPacket() {
   return 0;
 }
 
-struct Unk508840Table {
-  char pad0[0x244];
-  char *base244;
-};
 struct Unk508840Player {
   char pad0[0x1fc];
   u32 f1fc;
@@ -749,7 +737,7 @@ i32 NastySewersA_DiscoOn() {
          (i32)pp < (i32)(((Unk508840Player **)Player) + 8); pp++) {
       Unk508840Player *p = *pp;
       if (p != 0 && (p->f1fc & 0x1000)) {
-        if ((1ULL << (((char *)e - e->f38->base244) >> 6)) & p->f278) {
+        if ((1ULL << (((char *)e - e->f38->f244) >> 6)) & p->f278) {
           return 1;
         }
       }

@@ -74,6 +74,7 @@
 #include "gamesave_s.h"
 #include "aialertobj.h"
 #include "../gameapi/bolttypekw_s.h"
+#include "../gameapi/characterdata_s.h"
 
 struct MISSIONDATA_s;
 
@@ -124,10 +125,6 @@ struct AiMaskGroup {
   u16 count;
   char pad14[0x80 - 0x14];
   AiMaskEntry *entries;
-};
-struct AiMaskList {
-  u8 count;
-  AiMaskGroup **groups;
 };
 u32 LEGO_AIPATHCNX_BLOCKAGE;
 
@@ -658,10 +655,6 @@ void FUN_00443f20(AISYS_s *system, i32 count, AiAlertObj **objects,
   }
 }
 
-struct Ai445230Data {
-  u32 f0;
-  u32 f4;
-};
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;
@@ -671,25 +664,25 @@ extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c5fe8
 i32 party_cant_be_under_cover;
 
-static __forceinline u32 AiBaddieFlags(Ai445230Data *data) {
+static __forceinline u32 AiBaddieFlags(CHARACTERDATA_s *data) {
   if (data != NULL) {
-    return data->f4 & 0x204;
+    return data->model_flags & 0x204;
   }
   return 0;
 }
 
 static __forceinline u32 AiObjBaddieFlags(GameObject_s *obj) {
   if (obj != NULL) {
-    return obj->data_54->f4 & 0x204;
+    return obj->data_54->model_flags & 0x204;
   }
   return 0;
 }
 
-static __forceinline u32 AiPartyFlags(Ai445230Data *const &data) {
+static __forceinline u32 AiPartyFlags(CHARACTERDATA_s *const &data) {
   if (WORLD->area != NULL && !(*(u32 *)((u8 *)WORLD->area + 0x7c) & 0x4000)) {
-    return ~(data->f4 >> 2) & 1;
+    return ~(data->model_flags >> 2) & 1;
   }
-  return data->f4 & 0x204;
+  return data->model_flags & 0x204;
 }
 
 // Makes the two sides forget each other and works out whether the party is
@@ -774,7 +767,7 @@ void FUN_00445230(i32 check_hostility) {
           (player->flags1410 & 0x10000000) != 0) {
         continue;
       }
-      Ai445230Data *disguise = player->disguise;
+      CHARACTERDATA_s *disguise = player->disguise;
       if (disguise != NULL && AiPartyFlags(disguise) != 0) {
         continue;
       }
@@ -783,7 +776,7 @@ void FUN_00445230(i32 check_hostility) {
           AiPartyFlags(player->data_54) != 0 && player->takeover == NULL) {
         continue;
       }
-      if ((player->data_54->f4 & 0x80000) == 0) {
+      if ((player->data_54->model_flags & 0x80000) == 0) {
         party_under_cover = 0;
       }
     }
@@ -803,7 +796,7 @@ void FUN_00445230(i32 check_hostility) {
          AiObjBaddieFlags(player) != 0 && player->takeover == NULL)) {
       party_under_cover = 1;
     }
-    if ((player->data_54->f4 & 0x80000) == 0) {
+    if ((player->data_54->model_flags & 0x80000) == 0) {
       all_under_cover = 0;
     }
   }
@@ -1283,11 +1276,11 @@ void Unk_InlineUser_00446470(Ai446470Obj *o) { FUN_00446470(o); }
 
 // FUNCTION: LEGOBATMAN 0x00446710
 void AiApplyMask(AISYS_s *owner) {
-  AiMaskList *list = owner->list;
+  AIPATHSYS_s *list = owner->list;
   if (list == 0) {
     return;
   }
-  for (i32 i = 0; i < list->count; i++) {
+  for (i32 i = 0; i < list->path_count; i++) {
     AiMaskGroup *g = list->groups[i];
     for (i32 j = 0; j < g->count; j++) {
       AiMaskEntry *e = &g->entries[j];
@@ -1358,11 +1351,6 @@ static void GameAIUpdateArea(Unk4467c0Area *area) {
   }
 }
 
-struct Ai446990PathSys {
-  u8 count;
-  u8 pad1[3];
-  AIPATH_s **paths; // 0x4
-};
 void AIScriptProcess(AISYS_s *system, void *a, void *b, void *processor,
                      f32 frametime);
 // GLOBAL: LEGOBATMAN 0x009cb33c
@@ -1383,13 +1371,13 @@ void GameAISysStartFrame(AISYS_s *system) {
     return;
   }
   if (system->path_sys_21c_ != NULL) {
-    for (path_index = 0; path_index < system->path_sys_21c_->count; ++path_index) {
+    for (path_index = 0; path_index < system->path_sys_21c_->path_count; ++path_index) {
       memset(system->path_sys_21c_->paths[path_index]->updated_node_bits_18, 0, 0x20);
       NuMemCpy(system->path_sys_21c_->paths[path_index]->previous_inside_bits,
                system->path_sys_21c_->paths[path_index]->inside_bits, 0x20);
       memset(system->path_sys_21c_->paths[path_index]->inside_bits, 0, 0x20);
     }
-    for (path_index = 0; path_index < system->path_sys_21c_->count; ++path_index) {
+    for (path_index = 0; path_index < system->path_sys_21c_->path_count; ++path_index) {
       for (connection_index = 0;
            connection_index <
            system->path_sys_21c_->paths[path_index]->connection_count;
@@ -3991,11 +3979,6 @@ void AIPathCnxControlSysReset(Unk447f30View *system) {
   }
 }
 
-struct Ai447fb0PathSys {
-  u8 count;
-  u8 pad1[3];
-  void **paths; // 0x4
-};
 struct Ai447fb0System {
   u8 pad0[8];
   NULISTHDR available; // 0x8
@@ -4122,8 +4105,8 @@ Ai447fb0Controller *FUN_00447fb0(Ai447fb0System *system, AISYS_s *ai,
         NuListRemove((nulisthdr_s *)&system->available,
                      (nulistlnk_s *)controller);
         NuListAppend((nulisthdr_s *)&system->active, (nulistlnk_s *)controller);
-        for (index = 0; index < ai->path_sys_21c->count; ++index) {
-          if (ai->path_sys_21c->paths[index] == path) {
+        for (index = 0; index < ai->path_sys_21c->path_count; ++index) {
+          if (ai->path_sys_21c->paths_4[index] == path) {
             controller->path_index = index;
             break;
           }
@@ -4487,10 +4470,6 @@ struct Unk448a10Obj {
   u8 slot;
   char pad15c9[0x1648 - 0x15c9];
 };
-struct Unk448a10Inner {
-  char pad0[0x24c];
-  i8 group;
-};
 struct Unk448a10Ent {
   Unk448a10Obj *obj;
   f32 distance;
@@ -4510,7 +4489,7 @@ f32 oneAtOnce_GetHoldRange(GameObject_s *owner_) {
   GameObject_s *owner = (GameObject_s *)owner_;
   i32 n = 0;
   i32 row = 0;
-  i32 group = owner->inner_374->group;
+  i32 group = owner->inner_374->player_index;
   if ((u32)group <= 8) {
     i32 j = 0;
     Unk448a10Obj *o = g_unk009c5b68[group].ents[0].obj;
@@ -4957,10 +4936,6 @@ struct DynSock {
 struct DynSockSys {
   DynSock *socks;
 };
-struct DynW130 {
-  u8 pad0[0x7c];
-  u32 flags7c; // 0x7c
-};
 struct DynP54Game {
   u8 pad0[0x226];
   u8 hitpoints;        // 0x226
@@ -5165,7 +5140,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
   if (object != NULL) {
     object->flags_1f8 |= 0x400;
     if (((WORLDINFO_s *)WORLD)->p130_130 != NULL &&
-        (((WORLDINFO_s *)WORLD)->p130_130->flags7c & 0x8000) != 0) {
+        (((WORLDINFO_s *)WORLD)->p130_130->flags & 0x8000) != 0) {
       if ((((DynCharSys *)((CharSysNameView *)apicharsys))
                ->char_data[model]
                .model_flags &
@@ -5729,7 +5704,7 @@ struct GameAIObj {
   u8 pad142c[0x1544 - 0x142c];
   f32 invulnerable_timer; // 0x1544
   u8 pad1548[0x1574 - 0x1548];
-  Ai445230Data *disguise; // 0x1574
+  CHARACTERDATA_s *disguise; // 0x1574
   u8 pad1578[0x1592 - 0x1578];
   u8 route_start_index; // 0x1592
   u8 pad1593[0x15b0 - 0x1593];
@@ -5893,12 +5868,12 @@ extern i16 g_unk00936454;
 extern u16 g_unk00936440;
 
 // AiPartyFlags with the test for the disguise area in front.
-static __forceinline u32 GameAIBaddieFlags(Ai445230Data *const &data) {
+static __forceinline u32 GameAIBaddieFlags(CHARACTERDATA_s *const &data) {
   if (g_unk00936e34 != 0 && WORLD->area != NULL &&
       !(*(u32 *)((u8 *)WORLD->area + 0x7c) & 0x4000)) {
-    return ~(data->f4 >> 2) & 1;
+    return ~(data->model_flags >> 2) & 1;
   }
-  return data->f4 & 0x204;
+  return data->model_flags & 0x204;
 }
 
 // Per frame AI update: works out whether the party is under cover, sorts every
@@ -6020,11 +5995,11 @@ void FUN_00449ff0(void) {
         (object->flags_1410 & 0x10000000) == 0 &&
         party_cant_be_under_cover == 0) {
       disguised = 0;
-      Ai445230Data *disguise = object->disguise;
+      CHARACTERDATA_s *disguise = object->disguise;
       if ((disguise != NULL && GameAIBaddieFlags(disguise) != 0) ||
           ((FreePlay != 0 ||
             (GAME_AI_WORLD->current_level->flags_64 & 0x1000000) != 0) &&
-           GameAIBaddieFlags(*(Ai445230Data **)&object->character_data) != 0 &&
+           GameAIBaddieFlags(*(CHARACTERDATA_s **)&object->character_data) != 0 &&
            object->takeover_source == NULL)) {
         if (g_unk009c5ff8 == NULL ||
             ((GameAIObj *)g_unk009c5ff8)->player_index == -1 ||
@@ -8356,7 +8331,7 @@ void *Condition_NumForceObjectsInit(AISYS_s *system, char *name,
 }
 
 #include "leveldata_unk.h"
-#include "../gameapi/characterdata_s.h"
+#include "isaliveaiunk_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
@@ -9131,10 +9106,6 @@ struct AIGroupUnk_s {
   GameObject_s *members[1]; // 0x0c
 };
 
-struct IsAliveAIUnk_s {
-  u8 pad0[0x144];
-  AIGroupUnk_s *group; // 0x144
-};
 
 
 // FUNCTION: LEGOBATMAN 0x0044e750

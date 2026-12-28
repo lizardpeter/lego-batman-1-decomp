@@ -237,6 +237,7 @@ typedef struct CHARACTERDATA_s {
 #include "../gameapi/splinepos.h"
 #include "../gameapi/apiobject_unk_types.h"
 #include "apicharsys_s.h"
+#include "../gameapi/cutlevelprogress.h"
 
 extern i32 CHARCOUNT;
 i32 MakeLayerList_Index(CHARACTERMODEL_s *model, i16 *layers, u32 mask);
@@ -5114,10 +5115,6 @@ struct AIStateView {
 };
 
 
-struct AILevelProgressView {
-  char pad0[0x2808];
-  u64 disabled_ai_objects;
-};
 
 struct AISystemView {
   char pad0[0x224];

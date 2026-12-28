@@ -58,6 +58,9 @@ void Unk_InlineUser_00418d80(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec.h"
 #include "worldinfo_unk.h"
 #include "gamecamera_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "leveldata_unk.h"
+#include "icondrawname.h"
 
 
 struct GameObject_s;
@@ -358,14 +361,6 @@ static void FUN_004198e0(i32 arg, nuvec_s *out) {
   }
 }
 
-struct Unk4199a0Def {
-  u8 pad0[4];
-  u8 flags4; // 0x04
-};
-struct Unk4199a0Surf {
-  u8 pad0[0x14];
-  u8 flags14; // 0x14
-};
 struct Unk4199a0Ent {
   u8 pad0[8];
   u8 count; // 0x08
@@ -381,10 +376,6 @@ struct Unk4199a0Link {
   u8 pad_38[0xac - 0x38];
   i16 plat; // 0xac
   u8 pad_ae[0xb0 - 0xae];
-};
-struct Unk4199a0Level {
-  u8 pad0[0x64];
-  u32 flags64; // 0x64
 };
 
 struct WORLDINFO_s;
@@ -488,8 +479,8 @@ void FUN_004199a0(void) {
         }
       }
       if (Obj_CheckSurfaceHeight((GameObject_s *)p) != 0 && p->surf != 0 &&
-          (p->surf->flags14 & 0x10) != 0 &&
-          (((WORLDINFO_s *)WORLD)->level_12c->flags64 & 0x10000000) != 0) {
+          (p->surf->f14 & 0x10) != 0 &&
+          (((WORLDINFO_s *)WORLD)->level_12c->flags & 0x10000000) != 0) {
         p->fl.grounded = 1;
       }
       if ((i32)p->fl.grounded == prev) {
@@ -546,7 +537,6 @@ void InteractiveDisplayManager::UpdateCamera(nuvec_s &pos, nuvec_s &target) {
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
 #include "unk_004395a0_api.h"
-#include "leveldata_unk.h"
 #include "socksys_s.h"
 
 
@@ -575,10 +565,6 @@ struct Unk41a080Splines {
 #include "../gameapi/gameobject_unk.h"
 #include "../nu2api/nu3d/nucamera.h"
 #include "gamesave_s.h"
-struct Unk41a080Def {
-  u8 pad0[4];
-  u32 flags4; // 0x04
-};
 struct Unk41a080Techno {
   u8 pad0[0x6c];
   f32 f6c; // 0x6c
@@ -1006,7 +992,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
           if (((u32)GameTimer.update_count) != 0 && (obj->flags1fc & 0x1000) == 0) {
             continue;
           }
-          flagged[i] = obj->def->flags4 & 0x2000;
+          flagged[i] = obj->def->model_flags & 0x2000;
           if (flagged[i] != 0) {
             count++;
           }
@@ -1029,7 +1015,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
             }
           }
           player_positions[n] = *src;
-          if ((obj->def->flags4 & 0x2000) != 0) {
+          if ((obj->def->model_flags & 0x2000) != 0) {
             lean[n] = RotDiff(0, obj->f132e != 0 ? obj->f132e : obj->f1304_1304);
             tilt[n] = RotDiff(0, obj->f1308_1308);
           } else {

@@ -12,6 +12,7 @@
 #include "unk_006410f0_types.h"
 #include "gameobject_unk.h"
 #include "itemtable.h"
+#include "../batman/icondrawname.h"
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -196,10 +197,6 @@ char *Unk_FindItemByIdReverse(i32 id, i32 useMask) {
   return 0;
 }
 
-struct Unk641450Inner {
-  char pad0[0x4c];
-  u8 b4c;
-};
 void Hint_SetComplete(i32 id);
 extern i32 g_unk00960db0;
 extern i32 g_unk00960db4;
@@ -226,10 +223,6 @@ void FUN_00641450(GameObject_s *o) {
   }
 }
 
-struct Unk641500Inner {
-  char pad0[0x14];
-  u32 mask;
-};
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960

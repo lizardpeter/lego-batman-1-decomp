@@ -1342,16 +1342,9 @@ void PushBlocks_Update(void *world_ptr, void *unused, f32 dt) {
   }
 }
 
-struct NearBoxEnt {
-  char pad0[0x58];
-  f32 *p58;
-  char pad5c[0x88];
-  u32 flagse4;
-  char pade8[0xc];
-};
 
 // FUNCTION: LEGOBATMAN 0x0060b890
-NearBoxEnt *FUN_0060b890(WORLDINFO_s *world, nuvec_s *position, f32 range) {
+PUSHBLOCK_s *FUN_0060b890(WORLDINFO_s *world, nuvec_s *position, f32 range) {
   if (world == NULL || position == NULL) {
     return NULL;
   }
@@ -1363,15 +1356,15 @@ NearBoxEnt *FUN_0060b890(WORLDINFO_s *world, nuvec_s *position, f32 range) {
   maximum.x = position->x + range;
   maximum.y = position->y + range;
   maximum.z = position->z + range;
-  NearBoxEnt *nearest = NULL;
+  PUSHBLOCK_s *nearest = NULL;
   f32 nearest_distance = 1e9f;
-  NearBoxEnt *block = world->ents_47d0;
+  PUSHBLOCK_s *block = world->ents_47d0;
   for (i32 index = 0; index < world->pushblock_count; ++index, ++block) {
-    if ((block->flagse4 & 0x40000) == 0 || (block->flagse4 & 0x1000000) == 0 ||
-        (block->flagse4 & 0x100) != 0) {
+    if ((block->flags & 0x40000) == 0 || (block->flags & 0x1000000) == 0 ||
+        (block->flags & 0x100) != 0) {
       continue;
     }
-    nuvec_s *candidate = (nuvec_s *)block->p58;
+    nuvec_s *candidate = (nuvec_s *)block->p58_58;
     if (candidate->x < minimum.x || candidate->x > maximum.x ||
         candidate->z < minimum.z || candidate->z > maximum.z ||
         candidate->y < minimum.y || candidate->y > maximum.y) {
@@ -1869,14 +1862,6 @@ void FUN_0060c6f0(void *a, PUSHBLOCK_s *o, void *c) {
   }
 }
 
-struct Unk60c770Scene {
-  char pad0[0x54];
-  void **animations; // 0x54
-};
-struct Unk60c770Level {
-  char pad0[0x112];
-  u8 max_endpos; // 0x112
-};
 // GLOBAL: LEGOBATMAN 0x00aca780
 extern i32 g_unk00aca780;
 // GLOBAL: LEGOBATMAN 0x00aca784
@@ -1906,7 +1891,7 @@ void FUN_0060c770(WORLDINFO_s *opaque, void *progress) {
   variptr_u *buffer = &world->buf104;
   world->positions = (nuvec_s *)buffer->void_ptr;
   world->buf104.addr =
-      (buffer->addr + world->level_12c_->max_endpos * sizeof(nuvec_s) + 3) & ~3u;
+      (buffer->addr + world->level_12c_->max_pushblock_endpos * sizeof(nuvec_s) + 3) & ~3u;
   PUSHBLOCK *block = world->pushblocks;
   PushBlocks_ResetUnk00608d30(opaque, progress);
   i32 part;
@@ -1917,16 +1902,16 @@ void FUN_0060c770(WORLDINFO_s *opaque, void *progress) {
     if (animation != NULL) {
       i32 end_frame = (i32)NuAnimEndFrameOld(
           ((nuhspecial_s *)&block->special)
-              ->scene_0_->animations[animation->anim_ix]);
+              ->scene_0_->instance_animation_data[animation->anim_ix]);
       block->anim_count = end_frame;
       block->num_outputs = static_cast<u8>(block->anim_count);
       i32 required = world->position_count + block->anim_count;
-      if (required > world->level_12c_->max_endpos) {
+      if (required > world->level_12c_->max_pushblock_endpos) {
         if (g_unk00aca780 != 0) {
           g_unk00aca784 += block->anim_count;
         } else {
           g_unk00aca780 = 1;
-          g_unk00aca784 += required - world->level_12c_->max_endpos;
+          g_unk00aca784 += required - world->level_12c_->max_pushblock_endpos;
         }
       }
       if (block->anim_count > 0 && g_unk00aca780 == 0) {

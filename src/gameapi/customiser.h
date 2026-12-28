@@ -35,16 +35,16 @@ struct Rec00672ed0;
 struct Ent00672d90;
 struct Item00673420;
 struct Cat006111a0;
-struct Piece006111a0;
-struct Piece00612090;
-struct Unk610260Item;
-struct CustCategory611070;
-struct Piece00610df0;
-struct Unk006117b0Piece;
-struct Piece006130b0;
-struct Cat006137e0;
-struct Unk611640Slot;
-struct Unk00611730Piece;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct Special006118e0;
+struct Cat006111a0;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct Cat006111a0;
+struct Cat006111a0;
+struct CustomPiece00610360;
 struct Special006118e0;
 struct CustomPiece00610360;
 struct CustomSet00963510;
@@ -52,9 +52,9 @@ struct CustomSet00963510;
 struct CustomiserData {
   union {
     Cat006111a0 *cats[11]; // 0x0
-    CustCategory611070 *categories[11]; // 0x0
-    Cat006137e0 *cats_0[11]; // 0x0
-    Unk611640Slot *slots[11]; // 0x0
+    Cat006111a0 *categories[11]; // 0x0
+    Cat006111a0 *cats_0[11]; // 0x0
+    Cat006111a0 *slots[11]; // 0x0
     CustomSet00963510 *categories_0[11]; // 0x0
   };
   union {
@@ -64,16 +64,16 @@ struct CustomiserData {
       Ent00672d90 *t[1]; // 0x2c
       Rec00672ed0 *t30; // 0x30
       Rec00672ed0 *t34; // 0x34
-      Unk610260Item *items; // 0x38
+      Special006118e0 *items; // 0x38
     };
     Item00673420 *tab[11]; // 0x2c
-    Piece006111a0 *sets[11]; // 0x2c
-    Piece00612090 *sets_2c[11]; // 0x2c
+    CustomPiece00610360 *sets[11]; // 0x2c
+    CustomPiece00610360 *sets_2c[11]; // 0x2c
     char *tbl[11]; // 0x2c
-    Piece00610df0 *sets_2c_[11]; // 0x2c
-    Unk006117b0Piece *sets_2c__[11]; // 0x2c
-    Piece006130b0 *piece_sets[11]; // 0x2c
-    Unk00611730Piece *sets_2c___[11]; // 0x2c
+    CustomPiece00610360 *sets_2c_[11]; // 0x2c
+    CustomPiece00610360 *sets_2c__[11]; // 0x2c
+    CustomPiece00610360 *piece_sets[11]; // 0x2c
+    CustomPiece00610360 *sets_2c___[11]; // 0x2c
     struct {
       u8 pad_2c[0x38 - 0x2c];
       Special006118e0 *specials; // 0x38

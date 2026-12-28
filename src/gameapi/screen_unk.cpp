@@ -231,6 +231,7 @@ void FadeLoop_DrawObj(float alpha) {
 #include "../batman/worldinfo_unk.h"
 #include "../batman/gamecamera_s.h"
 #include "fogworld_unk.h"
+#include "area_unk.h"
 
 NUGSCN_s *backdrop_scene;
 
@@ -799,11 +800,6 @@ struct LEVEL_DISPLAY_unk {
   u8 bg_blue_top;
   u8 bg_blue_bottom;
 };
-struct WorldArea_unk {
-  u8 pad0[0x7c];
-  u8 flags; // 0x7c
-  u8 pad7d[0xbc - 0x7d];
-};
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
@@ -1369,7 +1365,7 @@ extern "C" void HandleStillRender(void) {
              ((WORLDINFO_s *)WORLD)->i124 != -1 &&
              (((WORLDINFO_s *)WORLD)
                   ->area_130_[((WORLDINFO_s *)WORLD)->i124]
-                  .flags &
+                  .f7c &
               2) != 0) {
     g_unk00a97d34 = 1;
   } else if (NewLData != NULL && ((NewLData == STATUS_LDATA && GAMEDEMO != 0) ||
@@ -1379,7 +1375,7 @@ extern "C" void HandleStillRender(void) {
              ((WORLDINFO_s *)WORLD)->i124 != -1 &&
              (((WORLDINFO_s *)WORLD)
                   ->area_130_[((WORLDINFO_s *)WORLD)->i124]
-                  .flags &
+                  .f7c &
               2) != 0) {
     g_unk00a97d34 = 1;
   } else if (MainRenderTime > 0.0f && MainRenderTime < 1.0f) {

@@ -25,6 +25,7 @@
 #include "text_unk_api.h"
 #include "unk_0041d1c0_api.h"
 #include "../gameapi/timer_unk.h"
+#include "icondrawname.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00478110
@@ -117,13 +118,6 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 
 struct Unk47ea60Name {
   i16 text;
-};
-struct IconDrawName {
-  char pad0[0x10];
-  Unk47ea60Name *name; // 0x10
-  char pad14[0x18 - 0x14];
-  u8 type; // 0x18
-  char pad19[0x50 - 0x19];
 };
 struct Unk47ea60Table {
   IconDrawName *items;
@@ -2888,11 +2882,6 @@ void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
   }
 }
 
-struct Unk47c860Panel {
-  u8 pad0[0xe];
-  u8 on; // 0xe
-  u8 pad0f;
-};
 struct nuhspecial_s;
 struct CHEATSYSTEM_s {
   CHEATENTRY_s *cheats;
@@ -3281,7 +3270,7 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
       coin_x = PANEL_COINX;
       text_x = HudScoreX;
     }
-    if (((WORLDINFO_s *)WORLD)->panels[object_index].on != 0) {
+    if (((WORLDINFO_s *)WORLD)->panels[object_index].active != 0) {
       DrawPanel3DObject(
           coin_x, y_offset - (f64)0.04f, 1.0f, PANEL_COINSCALE_END,
           PANEL_COINSCALE_END, PANEL_COINSCALE_END, 0, 0, 0,
@@ -3317,14 +3306,14 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
     coin_scale = total_scale * 1.5;
     coin_size =
         g_unk0096530c * coin_scale * NuSinApprox((i32)(title_alpha * 16384.0));
-    if (((WORLDINFO_s *)WORLD)->panels[(*(i32 *)&g_unk00965318)].on != 0) {
+    if (((WORLDINFO_s *)WORLD)->panels[(*(i32 *)&g_unk00965318)].active != 0) {
       DrawPanel3DObject(-(text3d_width * 0.5) - coin_scale * g_unk00965310,
                         0.0f, 1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
                         (nuhspecial_s *)&((WORLDINFO_s *)WORLD)
                             ->panels[(*(i32 *)&g_unk00965318)],
                         0, 1.0f);
     }
-    if (((WORLDINFO_s *)WORLD)->panels[g_unk0096531c].on != 0) {
+    if (((WORLDINFO_s *)WORLD)->panels[g_unk0096531c].active != 0) {
       DrawPanel3DObject(
           coin_scale * g_unk00965310 + text3d_width * 0.5, 0.0f, 1.0f,
           coin_size, coin_size, coin_size, 0, 0, 0,

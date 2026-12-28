@@ -51,10 +51,6 @@ struct GIZMO_s;
 struct WORLDINFO_s;
 
 
-struct PulseDebrisEntry {
-  i32 effect;
-  char pad4[0x14 - 4];
-};
 struct PulseWorld {
   char pad0[0x104];
   u32 giz_buffer_addr; // 0x104

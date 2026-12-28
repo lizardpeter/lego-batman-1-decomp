@@ -600,6 +600,7 @@ static char *FUN_0062c5e0(char *obj) {
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../batman/worldinfo_unk.h"
+#include "area_unk.h"
 extern "C" i32 TerrainPlatId(void);
 
 // FUNCTION: LEGOBATMAN 0x0062c690
@@ -733,10 +734,6 @@ struct Unk62c8e0Msg {
   void (*fn110)(void *);
 };
 
-struct Unk62c8e0Cam {
-  char pad0[0xb8];
-  f32 fb8;
-};
 
 
 struct Unk62c8e0Rgb {
@@ -891,7 +888,7 @@ void FUN_0062c8e0(char *arg) {
           Unk62c8e0Msg *m = (Unk62c8e0Msg *)AddGameMessage(
               "X", (nuvec_s *)pos,
               (((WORLDINFO_s *)WORLD)->cam != 0
-                   ? ((WORLDINFO_s *)WORLD)->cam->fb8
+                   ? ((WORLDINFO_s *)WORLD)->cam->icon_scale
                    : AreaPickupScale) *
                   g_unk00960c94,
               0, 0.0f, 0xff, 0xbf, 0, 0x10c7, 0.0f);
@@ -947,6 +944,7 @@ void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
 }
 
 #include "../nu2api/numath/nuvec.h"
+#include "characterdata_s.h"
 
 
 
@@ -969,18 +967,6 @@ struct Unk0062d160Data {
   i32 shadow_locators; // 0x174
   u8 pad178[0x1da - 0x178];
   u8 blob_shadow_alpha; // 0x1da
-};
-struct Unk0062d160Char {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x24 - 8];
-  Unk0062d160Data *game_character; // 0x24
-  u8 pad28[0x30 - 0x28];
-  f32 collision_radius; // 0x30
-};
-struct Unk0062d160Model {
-  u8 pad0[0x14];
-  void *points_of_interest[20]; // 0x14
 };
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
@@ -1008,16 +994,16 @@ void FUN_0062d160(void) {
         object->dead != 0 ||
         (object->character_data_54__->model_flags & 0x10000) != 0 ||
         object->b15c1 == 0 ||
-        object->character_data_54__->game_character->shadow_locators == 0 ||
+        object->character_data_54__->game_character_24_->shadow_locators == 0 ||
         object->b254 == 0 ||
         (CInfo[object->context_id].flags & 0x20000) != 0 ||
         object->shadow_opacity <= 0.0f)
       continue;
     object->shadow_joint_mask =
-        object->character_data_54__->game_character->shadow_locators;
-    if (object->character_data_54__->game_character->shadow_radius < 99.0f)
+        object->character_data_54__->game_character_24_->shadow_locators;
+    if (object->character_data_54__->game_character_24_->shadow_radius < 99.0f)
       object->shadow_radius =
-          object->character_data_54__->game_character->shadow_radius;
+          object->character_data_54__->game_character_24_->shadow_radius;
     else
       object->shadow_radius = object->character_data_54__->collision_radius;
     CHARACTER_SHADOW_PACKET *packet = &object->shadows;
@@ -1095,8 +1081,8 @@ void FUN_0062d440(void) {
         (CInfo[object->context_id].flags & 0x20000) != 0)
       continue;
     i32 level_alpha;
-    if (object->character_data_54__->game_character->blob_shadow_alpha < 255)
-      level_alpha = object->character_data_54__->game_character->blob_shadow_alpha;
+    if (object->character_data_54__->game_character_24_->blob_shadow_alpha < 255)
+      level_alpha = object->character_data_54__->game_character_24_->blob_shadow_alpha;
     else
       level_alpha = *(u8 *)(*(char **)((char *)WORLD + 0x12c) + 0xa9);
     if (level_alpha <= 0)
@@ -1110,7 +1096,7 @@ void FUN_0062d440(void) {
     if (object->context_id != -1 &&
         (object->context_id == g_unk009604ec || object->context_id == g_unk009604f0 ||
          object->context_id == g_unk009604f4) &&
-        (object->character_data_54__->game_character->flags & 0x80000) == 0 &&
+        (object->character_data_54__->game_character_24_->flags & 0x80000) == 0 &&
         object->f21c != 2000000.0 &&
         object->surface_normal.y > 0.0f) {
       position.x = object->v80.x;

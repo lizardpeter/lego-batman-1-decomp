@@ -59,6 +59,8 @@ static void NuVec4NormInline(f32 *out, f32 *v);
 #include "../batman/gamecamera_s.h"
 #include "addpart_unk.h"
 #include "lgoworld140.h"
+#include "../batman/leveldata_unk.h"
+#include "area_unk.h"
 
 
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
@@ -429,10 +431,6 @@ struct ShadowLightView {
   char pad0[4];
   char flag;
 };
-struct ShadowModeView {
-  char pad0[0xd4];
-  int mode;
-};
 
 struct GameObject_s;
 struct GameObject_s;
@@ -475,9 +473,9 @@ struct PcShadowLightView {
 extern "C" PcShadowLightView *FUN_00735140(void);
 extern "C" void NuDynamicLightSetParameterf(void *light, i32 idx, f32 v);
 
-struct ShadowArea_s;
+struct AREADATA_s;
 struct ShadowEditor_s;
-struct ShadowLevel_s;
+struct LEVELDATA_s;
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
 // FUNCTION: LEGOBATMAN 0x0063e5d0
@@ -909,17 +907,7 @@ struct ShadowEditor_s {
   f32 height_offset; // 0x34
 };
 
-struct ShadowLevel_s {
-  char pad0[0x64];
-  u32 flags; // 0x64
-  char pad68[0xd4 - 0x68];
-  i32 mode; // 0xd4
-};
 
-struct ShadowArea_s {
-  char pad0[0x7c];
-  u32 flags; // 0x7c
-};
 
 
 #define SHADOW_WORLD ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
@@ -999,7 +987,7 @@ void SetShadowLight(void) {
     ((ShadowLightView *)PCShadowCurrentLight)->flag = 0;
     return;
   }
-  switch (SHADOW_WORLD->current_level_12c__->mode) {
+  switch (SHADOW_WORLD->current_level_12c__->shadowtype) {
   case 0:
     ((ShadowLightView *)PCShadowCurrentLight)->flag = 1;
     break;
@@ -1097,7 +1085,7 @@ void SetShadowLight(void) {
 
 // FUNCTION: LEGOBATMAN 0x0063f540
 void ShadowLightSetFlag(WORLDINFO_s *obj) {
-  switch (obj->info->mode) {
+  switch (obj->info->shadowtype) {
   case 0: {
     ShadowLightView *l = (ShadowLightView *)PCShadowCurrentLight;
     if (l != NULL) {

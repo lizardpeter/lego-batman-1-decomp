@@ -8,7 +8,7 @@ struct GameObject_s;
 
 struct nuvec_s;
 struct GAMEANIMSET_s;
-struct TurretResetObj;
+struct GAMEANIMOBJ_s;
 typedef struct GIZTURRET_s {
   u32 pad0[2]; // 0x0
   char name[0x10]; // 0x8
@@ -18,11 +18,11 @@ typedef struct GIZTURRET_s {
   };
   union {
     char *anim1c; // 0x1c, primary anim object (special at +4)
-    TurretResetObj *obj1c; // 0x1c
+    GAMEANIMOBJ_s *obj1c; // 0x1c
   };
   union {
     char *anim20; // 0x20, secondary anim object
-    TurretResetObj *obj20; // 0x20
+    GAMEANIMOBJ_s *obj20; // 0x20
   };
   nuvec_s position; // 0x24
   nuvec_s v30; // 0x30

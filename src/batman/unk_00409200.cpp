@@ -89,6 +89,7 @@ extern i32 techno_gizmotype_id;
 #include "../nu2api/numath/nuvec_api.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizmo_unk.h"
+#include "aitriggerset_s.h"
 struct GameObject_s;
 struct GIZMO_s;
 struct AISYS_s;
@@ -396,34 +397,13 @@ struct Connection00409a20 {
   u8 pad0[0x14];
   u16 route_mask; // 0x14
 };
-struct Locator00409a20 { // size 0x44
-  u8 pad0[0x10];
-  nuvec_s position; // 0x10
-  i32 angle;        // 0x1c
-  struct {
-    Path00409a20 *path;             // 0x20
-    Connection00409a20 *connection; // 0x24
-  } path_info;
-  u8 pad28[0x44 - 0x28];
-};
 struct FlowBox00409a20 {
   u8 pad0[0xa];
   u8 b0 : 1; // 0xa
   u8 finished : 1;
 };
-struct TriggerSet00409a20 { // size 0x254
-  FlowBox00409a20 *flowbox;
-  Gizmo00409a20 *gizmos[8];    // 0x4
-  Locator00409a20 locators[8]; // 0x24
-  i8 trigger_indices[8];       // 0x244
-  u8 trigger_count;            // 0x24c
-  u8 pad24d;
-  u16 occupied;   // 0x24e
-  u16 flags_word; // 0x250
-  u8 pad252[2];
-};
 struct TriggerSetSys00409a20 { // size 0x4b04
-  TriggerSet00409a20 sets[32];
+  AITRIGGERSET_s sets[32];
   i8 assigned_set[64];     // 0x4a80
   i8 assigned_trigger[64]; // 0x4ac0
   u8 pad4b00[4];
@@ -437,7 +417,7 @@ struct TriggerSetSys00409a20 { // size 0x4b04
 void FUN_00409a20(char *sys) {
   TriggerSetSys00409a20 *system = (TriggerSetSys00409a20 *)sys;
   u64 character_mask = 0;
-  TriggerSet00409a20 *set;
+  AITRIGGERSET_s *set;
   i32 set_index;
   i32 complete;
   i32 has_assignments;
@@ -451,7 +431,7 @@ void FUN_00409a20(char *sys) {
   }
   set = system->sets;
   for (set_index = 0; set_index < 32; ++set_index, ++set) {
-    if ((set->flags_word & 1) == 0) {
+    if ((set->flags & 1) == 0) {
       continue;
     }
     complete = has_assignments = 0;
@@ -613,7 +593,7 @@ void FUN_00409a20(char *sys) {
       }
     }
     player_count = (((GameObject_s *)player2) != 0) + 1;
-    if ((set->occupied != 0 || (set->flags_word & 2) != 0) && complete == 0) {
+    if ((set->occupied != 0 || (set->flags & 2) != 0) && complete == 0) {
       if (has_assignments != 0 && set->occupied == 0) {
         for (index = 0; index < set->trigger_count; ++index) {
           if (set->trigger_indices[index] != -1 &&
@@ -720,7 +700,7 @@ void FUN_00409a20(char *sys) {
         }
       }
     }
-    set->flags_word &= ~2;
+    set->flags &= ~2;
   }
 }
 

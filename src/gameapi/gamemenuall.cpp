@@ -3525,14 +3525,6 @@ extern "C" void MatrixTextStringEncode(void *font, unsigned char *source,
   *destination = 0;
 }
 
-struct FntEnt006c3f10 {
-  u16 id;
-  u16 idx;
-};
-struct FntGlyph006c3f10 {
-  char pad0[8];
-  f32 f8;
-};
 extern void *g_unk00ad744c;
 extern f32 g_unk0099f02c;
 
@@ -3615,10 +3607,10 @@ void FUN_006c3f10(vufnt_s *dst, vufnt_s *src) {
     f32 ratio = dst->height / src->height * g_unk0099f02c;
     for (i32 i = 0; i < src->glyph_count; i++) {
       for (i32 j = 0; j < dst->glyph_count; j++) {
-        if (dst->list38[j].id == src->list38[i].id) {
-          if (src->list38[i].id >= 0x531 && src->list38[i].id <= 0x540) {
-            f32 v = src->tab34[src->list38[i].idx].f8 * ratio;
-            dst->tab34[dst->list38[j].idx].f8 = v;
+        if (dst->list38[j].unicode == src->list38[i].unicode) {
+          if (src->list38[i].unicode >= 0x531 && src->list38[i].unicode <= 0x540) {
+            f32 v = src->tab34[src->list38[i].index].width * ratio;
+            dst->tab34[dst->list38[j].index].width = v;
           }
           break;
         }

@@ -32,18 +32,8 @@
 #include "characterdata_s.h"
 #include "apiobjectsys_s.h"
 #include "apicharactermodel.h"
+#include "characteranim_s.h"
 
-struct CHARACTERANIM_s {
-  char *name;       // 0x00
-  u32 flags;        // 0x04
-  i16 animation_id; // 0x08
-  u8 pad0a;
-  u8 stop_frame; // 0x0b
-  u32 pad0c[(0x1c - 0x0c) / 4];
-  f32 speed_x;        // 0x1c
-  f32 action_speed;   // 0x20
-  u8 event_frames[4]; // 0x24
-};
 
 
 
@@ -899,6 +889,7 @@ i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time) {
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "grvhierarchy.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00595ea0
@@ -2114,10 +2105,6 @@ extern "C" f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
   return duration;
 }
 
-struct NUHGOBJ {
-  u8 pad000[0x190];
-  i32 render_count; // 0x190
-};
 
 // FUNCTION: LEGOBATMAN 0x0059a270
 i32 MakeLayerList_Index(CHARACTERMODEL_s *model, i16 *layers, u32 mask) {

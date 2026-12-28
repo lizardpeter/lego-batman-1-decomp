@@ -52,6 +52,7 @@
 #include "utilities_unk_vars.h"
 #include "playeritemtype_s.h"
 #include "bolttypekw_s.h"
+#include "gizmoblowuptype_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005d8680
@@ -375,39 +376,6 @@ void Blowup_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
   }
 }
 
-struct GIZMOBLOWUPTYPE_s {
-  nuhspecial_s emit_specials[4]; // 0x00
-  nuhspecial_s animated_special; // 0x30
-  nuhspecial_s decal_special;    // 0x3c
-  nuhspecial_s shadow_special;   // 0x48
-  nuhspecial_s burst_special;    // 0x54
-  u8 pad60[0x78 - 0x60];
-  f32 f78;                   // 0x78
-  u32 animation_flags;       // 0x7c
-  i32 effect_flags;          // 0x80
-  f32 f84;                   // 0x84
-  f32 animation_start_frame; // 0x88
-  f32 animation_end_frame;   // 0x8c
-  f32 animation_base_frame;  // 0x90
-  f32 f94;                   // 0x94
-  f32 f98;                   // 0x98
-  f32 f9c;                   // 0x9c
-  u8 pada0[0xa4 - 0xa0];
-  i16 particle_types[9];          // 0xa4
-  u16 count;                      // 0xb6
-  u8 anti_node_data[0xdc - 0xb8]; // 0xb8
-  char name[0x20];                // 0xdc
-  u8 bfc;                         // 0xfc
-  u8 bfd;                         // 0xfd
-  u8 bfe;                         // 0xfe
-  i8 bff;                         // 0xff
-  u8 b100;                        // 0x100
-  u8 pad101[0x102 - 0x101];
-  i16 sfx0; // 0x102
-  i16 sfx1; // 0x104
-  i8 b106;  // 0x106
-  u8 pad107[0x10c - 0x107];
-};
 
 typedef struct NUINSTANIM_UNK_s {
   u8 pad0[0x40];
@@ -2257,6 +2225,7 @@ extern nugscn_s *things_scene;
 
 #include "gizmoblowups_unk_types.h"
 #include "gameapi_types.h"
+#include "characterdata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 TRANSFORM_TYPE_s *TransformTypes;
@@ -3537,10 +3506,6 @@ struct Sub24_005dfb50 {
   char pad0[0x144];
   u32 f144;
 };
-struct Sub54_005dfb50 {
-  char pad0[0x24];
-  Sub24_005dfb50 *p24;
-};
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
@@ -3548,7 +3513,7 @@ extern CHARCONTEXTINFO_s *CInfo;
 i32 CannotKill(GameObject_s *obj) {
   if (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x2000000)
     return 1;
-  if ((obj->p54_54________->p24->f144 & 0x800000) && obj->b24c_24c == 0xff)
+  if ((obj->p54_54________->p24_24_->f144 & 0x800000) && obj->b24c_24c == 0xff)
     return 1;
   return 0;
 }

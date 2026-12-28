@@ -56,18 +56,10 @@ void Unk_InlineUser_005b6c50(f32 *v, f32 a, i32 i) {
 #include "gameobject_unk.h"
 #include "bolts_unk_types.h"
 #include "bolttypekw_s.h"
+#include "gizobstaclesys_s.h"
 #include <stddef.h>
 #include <string.h>
 
-typedef struct GIZOBSTACLESYS_s {
-  GIZOBSTACLE *obstacles; // 0x00
-  GIZMO **p4;             // 0x04, active gizmos
-  u16 count;              // 0x08
-  u16 max;                // 0x0a
-  u16 active_count;       // 0x0c
-  u8 pade[0x10 - 0xe];
-  void *pool; // 0x10
-} GIZOBSTACLESYS;
 
 typedef struct GIZOBSTACLEPROGRESS_s {
   u32 active[4];  // 0x00

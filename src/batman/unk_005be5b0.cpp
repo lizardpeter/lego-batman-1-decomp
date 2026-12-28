@@ -109,7 +109,7 @@ GameObject_s *AddGameObject() {
     GameObjectsUnk005be6d0();
     object->objptr = object;
     object->ai_owner = object;
-    object->p4 = (Unk_GameObject4 *)object->process290;
+    object->p4 = (IsAliveAIUnk_s *)object->process290;
     object->area_mask = 0;
     return object;
   }
@@ -527,11 +527,20 @@ struct RotationGameCharacter {
   u32 flags14c; // 0x14c
 };
 
-struct RotationCharacterData {
-  i32 name_id;
-  u32 model_flags; // 0x04
-  u8 pad8[0x24 - 8];
-  RotationGameCharacter *game_character; // 0x24
+struct CHARACTERDATA_s {
+  i32 name_id; // 0x0
+  union {
+    u8 pad4[0xc - 4]; // 0x4
+    u32 model_flags; // 0x4
+  };
+  char *file; // 0xc
+  union {
+    u8 pad10[0x48 - 0x10]; // 0x10
+    struct {
+      u8 pad_10[0x24 - 0x10];
+      RotationGameCharacter *game_character; // 0x24
+    };
+  };
 };
 
 struct RotationTechno {
@@ -1215,12 +1224,6 @@ void SetFlicker(GameObject_s *object, float duration) {
   object->flags1310 &= ~0x380000;
 }
 
-struct CHARACTERDATA_s {
-  i32 name_id; // 0x00
-  u8 pad4[0xc - 4];
-  char *file; // 0x0c
-  u8 pad10[0x48 - 0x10];
-};
 
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;

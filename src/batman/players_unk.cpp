@@ -508,9 +508,9 @@ extern MINIKIT **Char_MiniKit;
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009ca938
 extern void *g_unk009ca938;
-struct CableWorldInner;
+struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca900
-extern CableWorldInner *g_unk009ca900;
+extern AREADATA_s *g_unk009ca900;
 
 extern "C" {}
 struct nuhspecial_s;
@@ -906,11 +906,11 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
 }
 
 struct APIOBJECT_s;
-struct MvObj;
+struct GameObject_s;
 struct GameObject_s;
 struct DETONATOR_s;
 struct EXPLOSION;
-i32 Move_CanGrabPair(MvObj *a, MvObj *b);
+i32 Move_CanGrabPair(GameObject_s *a, GameObject_s *b);
 i32 FUN_00597080(APIOBJECT_s *first, APIOBJECT_s *second);
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 i32 FUN_00631670(GameObject_s *a, GameObject_s *b);
@@ -1722,7 +1722,7 @@ i32 Collide2Objects(APIOBJECT_s *first_api, APIOBJECT_s *second_api) {
   f32 second_vertical_velocity = second->velocity.y;
   GameObject_s *a = first->objptr;
   GameObject_s *b = second->objptr;
-  i32 result = Move_CanGrabPair((MvObj *)a, (MvObj *)b);
+  i32 result = Move_CanGrabPair((GameObject_s *)a, (GameObject_s *)b);
   if (result != 0) {
     result = (b->collide_mask & a->collide_with) ||
                      (b->collide_with & a->collide_mask)

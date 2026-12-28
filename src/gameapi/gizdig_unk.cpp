@@ -181,6 +181,8 @@ void Unk_InlineUser_gizdig_unk(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "anim_unk.h"
+#include "characterdata_s.h"
+#include "gamepads_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -480,11 +482,6 @@ struct Unk0063b970Elem {
   nuvec_s pos;
   f32 f1c;
 };
-struct Unk0063b970Sys {
-  DigUserView_s *elems;
-  char pad4[0xe - 4];
-  u16 count;
-};
 
 struct GameObject_s;
 struct GameObject_s;
@@ -502,7 +499,7 @@ GizDig_FindNearest(GameObject_s *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
   f32 upper_y = obj->upper_position.y;
   f32 nearest_distance = 1000000.0f;
   DigUserView_s *nearest = NULL;
-  DigUserView_s *e = ctx->sys_47c0->elems;
+  DigUserView_s *e = ctx->sys_47c0->digs;
   for (i32 i = 0; i < ctx->sys_47c0->count; i++, e++) {
     if (id != -1 && id != e->mode && id != 2)
       continue;
@@ -847,10 +844,6 @@ i32 GizDig_AnimComplete(DigUserView_s *dig) {
   return 1;
 }
 
-struct DigAnimView_s {
-  u8 pad0[0x18];
-  i32 state; // 0x18
-};
 
 
 // FUNCTION: LEGOBATMAN 0x0063c3a0
@@ -1070,13 +1063,9 @@ i32 Player_HasFastDig(GameObject_s *object);
 i32 Player_HasFastMech(GameObject_s *object);
 f32 g_unk00aced18;
 
-struct Unk63c870Tbl {
-  char pad0[0xc];
-  i32 *flags;
-};
 struct Unk63c870Ptr {
   char pad0[0x50];
-  Unk63c870Tbl *tbl;
+  CHARACTERMODEL_s *tbl;
 };
 i16 g_unk00961a6c = -1;
 i16 g_unk00961a70 = -1;
@@ -1088,7 +1077,7 @@ static void FUN_0063c870(GameObject_s *o) {
   i32 list[4];
   i32 n = 0;
   i32 g0 = g_unk00961a6c;
-  i32 *flags = o->tbl_50->flags;
+  i32 *flags = o->tbl_50->tab;
   if (flags[g0] != 0) {
     list[n++] = g0;
   }
@@ -1123,15 +1112,6 @@ f32 GizDig_GetSpeed(GameObject_s *obj) {
   return g_unk00aced18 + 1.0;
 }
 
-struct Unk63ca10Pad {
-  nupad_s *pad; // 0x00
-  u32 held;     // 0x04
-  u32 pressed;  // 0x08
-};
-struct Unk63ca10Info {
-  char pad0[4];
-  u32 flags; // 0x04
-};
 
 // GLOBAL: LEGOBATMAN 0x00965710
 nuvec_s g_unk00965710 = {0.1f, 0.0f, 0.2f};
@@ -1181,10 +1161,10 @@ static void FUN_0063c990(GameObject_s *o, i32 debris, i32 part) {
 void FUN_0063ca10(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
   i32 anim_hit = 0;
-  u32 held = o->f_112c________->held & ((u32)GAMEPAD_SPECIAL);
-  u32 pressed = o->f_112c________->pressed & ((u32)GAMEPAD_SPECIAL);
+  u32 held = o->f_112c________->buttons_held & ((u32)GAMEPAD_SPECIAL);
+  u32 pressed = o->f_112c________->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
   u32 b;
-  if (g_unk009604cc == -1 || (o->info_54->flags & 0x2010)) {
+  if (g_unk009604cc == -1 || (o->info_54->model_flags & 0x2010)) {
     return;
   }
   b = (o->flags1418 >> 0x13) & 1;
@@ -1195,7 +1175,7 @@ void FUN_0063ca10(GameObject_s *o_) {
     if (o->target_9bc->mode == 1) {
       GameAudio_PlaySfx(0xa0, &o->v80, 0, 0);
       if (ParticlesPerSecond(5.0f, FRAMETIME) > 0) {
-        NewBuzzFrames(o->f_112c________->pad, 1, 0);
+        NewBuzzFrames(o->f_112c________->bound_pad, 1, 0);
       }
     } else if (o->target_9bc->mode == 0) {
       if (o->model->tab[o->s9d0] != 0 &&
@@ -1204,13 +1184,13 @@ void FUN_0063ca10(GameObject_s *o_) {
         anim_hit = 1;
         if (o->anim_packet.event_mask & 1) {
           GameAudio_PlaySfx(0x9b, &o->lower_position, 0, 0);
-          NewBuzzFrames(o->f_112c________->pad, 2, 0);
+          NewBuzzFrames(o->f_112c________->bound_pad, 2, 0);
           FUN_0063c990(o, g_unk00966638, -1);
         }
         if (o->anim_packet.event_mask & 2) {
           GameAudio_PlaySfx(0x9c, &o->lower_position, 0, 0);
           PlayGruntSfx((GameObject_s *)o);
-          NewBuzzFrames(o->f_112c________->pad, 1, 0);
+          NewBuzzFrames(o->f_112c________->bound_pad, 1, 0);
           FUN_0063c990(o, -1, g_unk009622f4);
         }
       }
@@ -1235,7 +1215,7 @@ void FUN_0063ca10(GameObject_s *o_) {
           GameCam_HitJudder();
           GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
           GameAudio_PlaySfx(0x4d, &o->target_9bc->pos, 0, 0);
-          NewBuzzFrames(o->f_112c________->pad, 2, 0);
+          NewBuzzFrames(o->f_112c________->bound_pad, 2, 0);
           o->context_id = -1;
           o->target_9bc->f70 = 1;
           if (o->b1fc & 0x80) {
@@ -1286,7 +1266,7 @@ void FUN_0063ca10(GameObject_s *o_) {
               g_unk00aced18 = 0.0f;
             }
           }
-          if ((o->f_112c________->pressed & ((u32)GAMEPAD_SPECIAL)) &&
+          if ((o->f_112c________->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) &&
               o->f98c < g_unk0096570c) {
             o->b9d9 |= 2;
           }

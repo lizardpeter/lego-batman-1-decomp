@@ -7,10 +7,10 @@
 
 struct GameObject_s;
 
-struct Mid00501bd0;
-struct TechnoObstacleState_005a7e40;
+struct GAMEANIMSET_s;
+struct GAMEANIMSET_s;
 struct VehiclePadAnim;
-struct PushAnimSet;
+struct GAMEANIMSET_s;
 struct GAMEANIMSET_s;
 struct Unk0050df70Flags;
 typedef struct GIZOBSTACLE_s {
@@ -23,13 +23,13 @@ typedef struct GIZOBSTACLE_s {
   nuvec_s v28; // 0x28
   union {
     GAMEANIMSET *parts; // 0x34
-    Mid00501bd0 *mid; // 0x34
+    GAMEANIMSET_s *mid; // 0x34
     struct {
     char pad0[0x18];
     i32 f18;
   } *p34; // 0x34
-    TechnoObstacleState_005a7e40 *state; // 0x34
-    PushAnimSet *anim_set_34; // 0x34
+    GAMEANIMSET_s *state; // 0x34
+    GAMEANIMSET_s *anim_set_34; // 0x34
     GAMEANIMSET_s *set; // 0x34
     struct Unk0050df70Flags {
     u8 pad0[0xa];

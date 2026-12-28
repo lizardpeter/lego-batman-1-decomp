@@ -607,6 +607,7 @@ void IntroText_Draw(f32 alpha) {
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/missiondata_s.h"
 #include "worldinfo_unk.h"
+#include "../gameapi/gamepads_unk.h"
 
 // TCS layout, from saga-pc legoapi/menus/core/text.h
 typedef struct textcrawl_s { // size 0x10
@@ -880,10 +881,6 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
   NuQFntPopPrintMode();
 }
 
-struct TextViewPad {
-  u32 pad0;
-  u32 buttons_held; // 0x04
-};
 
 
 struct MENU_s {

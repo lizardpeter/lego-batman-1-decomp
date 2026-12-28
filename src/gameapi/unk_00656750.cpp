@@ -30,12 +30,42 @@ void *Unk_00656770(i32 size, variptr_u *buf, variptr_u *buf_end) {
 
 
 
-struct SpecialList00656990 {
-  char pad0[2];
-  char count;
-  char pad1[5];
-  nuhspecial_s specials[16];
+struct WORLDINFO_s;
+struct Obj00656ce0 {
+  u8 b0; // 0x0
+  u8 flags; // 0x1
+  char n; // 0x2
+  char count; // 0x3
+  nuhspecial_s *cur; // 0x4
+  union {
+    char pad8[0xc8 - 8]; // 0x8
+    char slots[1][12]; // 0x8
+    nuhspecial_s specials[16]; // 0x8
+  };
+  struct {
+    u8 on;
+    char pad1[3];
+    i32 value;
+    nuhspecial_s sp;
+    char pad14[4];
+  } e[16]; // 0xc8
+  char pad248[0x3c8 - 0xc8 - 0x18 * 16]; // 0x248
+  f32 f3c8; // 0x3c8
+  f32 f3cc; // 0x3cc
+  f32 f3d0; // 0x3d0
+  f32 f3d4; // 0x3d4
+  f32 f3d8; // 0x3d8
+  void *f3dc; // 0x3dc
+  void *f3e0; // 0x3e0
 
+  i32 Unk_00656c00();
+  void Trigger();
+  void Unk_00656db0();
+  void Unk_00656f60();
+  void Init(i32 flag, i32 bit);
+  void Update();
+  void SetFlag10(i32 on);
+  char *Pick();
   void AddHidden(WORLDINFO_s *world, char *name);
 };
 
@@ -156,12 +186,12 @@ void List00656910::Reset() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656990
-void SpecialList00656990::AddHidden(WORLDINFO_s *world, char *name) {
-  if (count < 16) {
-    NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&specials[count],
+void Obj00656ce0::AddHidden(WORLDINFO_s *world, char *name) {
+  if (n < 16) {
+    NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&specials[n],
                   name, 0);
-    NuSpecialSetVisibility(&specials[count], 0);
-    count++;
+    NuSpecialSetVisibility(&specials[n], 0);
+    n++;
   }
 }
 
@@ -209,41 +239,6 @@ int LightningManager::Add(void *id, nuhspecial_s *sp) {
 
 extern i32 g_unk00967214;
 
-struct Obj00656ce0 {
-  u8 b0; // 0x0
-  u8 flags; // 0x1
-  char n; // 0x2
-  char count; // 0x3
-  nuhspecial_s *cur; // 0x4
-  union {
-    char pad8[0xc8 - 8]; // 0x8
-    char slots[1][12]; // 0x8
-  };
-  struct {
-    u8 on;
-    char pad1[3];
-    i32 value;
-    nuhspecial_s sp;
-    char pad14[4];
-  } e[16]; // 0xc8
-  char pad248[0x3c8 - 0xc8 - 0x18 * 16]; // 0x248
-  f32 f3c8; // 0x3c8
-  f32 f3cc; // 0x3cc
-  f32 f3d0; // 0x3d0
-  f32 f3d4; // 0x3d4
-  f32 f3d8; // 0x3d8
-  void *f3dc; // 0x3dc
-  void *f3e0; // 0x3e0
-
-  i32 Unk_00656c00();
-  void Trigger();
-  void Unk_00656db0();
-  void Unk_00656f60();
-  void Init(i32 flag, i32 bit);
-  void Update();
-  void SetFlag10(i32 on);
-  char *Pick();
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00656a70

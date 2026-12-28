@@ -166,6 +166,8 @@ static i32 FUN_0040d670(Unk_009be678_s *b, void *selected, i32 type) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../gameapi/ai/aisys_unk.h"
+#include "../gameapi/area_unk.h"
+#include "../gameapi/gizmoblowup_unk.h"
 extern "C" i32 TerrainPlatId(void);
 
 typedef struct DETONATOR_s {
@@ -181,25 +183,6 @@ typedef struct DETONATOR_s {
 } DETONATOR_s;
 DETONATOR_s *DetonatorSys_GetList(int *count);
 
-struct Blowup40d7a0 {
-  u8 pad0[0x4c];
-  f32 screen_x; // 0x4c
-  f32 screen_y; // 0x50
-  u8 pad54[4];
-  nuvec_s mid; // 0x58
-  u8 pad64[0xa0 - 0x64];
-  u32 status; // 0xa0
-  u8 ba4;     // 0xa4
-  u8 pada5[0x10e - 0xa5];
-  i16 platform; // 0x10e
-  u8 pad110[0x123 - 0x110];
-  u8 b123; // 0x123
-  u8 pad124[0x12c - 0x124];
-};
-struct Level40d7a0 {
-  u8 pad0[0x7c];
-  u8 b7c;
-};
 
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
@@ -233,7 +216,7 @@ static __forceinline f32 Unk_Fabs_0040d7a0(f32 f) {
 }
 static __forceinline i32 Unk_WorldFlag_0040d7a0(void) {
   if (WORLD && ((WORLDINFO_s *)WORLD)->p130 &&
-      (((WORLDINFO_s *)WORLD)->p130->b7c & 0x40))
+      (((WORLDINFO_s *)WORLD)->p130->f7c & 0x40))
     return 1;
   return 0;
 }
@@ -371,9 +354,9 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
       }
     }
   }
-  Blowup40d7a0 *blowup = 0;
-  Blowup40d7a0 *nearest_blowup = 0;
-  Blowup40d7a0 *candidate_blowup = world->blowups;
+  GIZMOBLOWUP_s *blowup = 0;
+  GIZMOBLOWUP_s *nearest_blowup = 0;
+  GIZMOBLOWUP_s *candidate_blowup = world->blowups;
   nearest_distance = 16.0f;
   for (i = 0; i < world->gizmo_blowup_count; ++i, ++candidate_blowup) {
     // the original tests the object-loop pointer here, not `object`
@@ -381,16 +364,16 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
       if (!((*(u32 **)((char *)candidate + 0xb94))[i >> 5] & (1 << (i & 0x1f))))
         continue;
     } else {
-      if ((candidate_blowup->status & 1) ||
-          !(candidate_blowup->status & 0x800000) ||
-          !(candidate_blowup->status & 0x4000) ||
-          !(candidate_blowup->status & 0x8000) || !(candidate_blowup->ba4 & 1))
+      if ((candidate_blowup->flags & 1) ||
+          !(candidate_blowup->flags & 0x800000) ||
+          !(candidate_blowup->flags & 0x4000) ||
+          !(candidate_blowup->flags & 0x8000) || !(candidate_blowup->ba4 & 1))
         continue;
     }
     if (FUN_0040d5f0((Unk_009be678_s *)batarang, (i32)candidate_blowup))
       continue;
     if (automatic != 0) {
-      distance = NuVecDistSqr((nuvec_s *)&candidate_blowup->mid,
+      distance = NuVecDistSqr((nuvec_s *)&candidate_blowup->mid_position,
                               (nuvec_s *)&object->v80, (nuvec_s *)&delta);
       if (!(delta.x * forward.x + delta.z * forward.z > 0.0))
         continue;
@@ -399,11 +382,11 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         nearest_blowup = candidate_blowup;
       }
     } else {
-      if (Unk_Fabs_0040d7a0(candidate_blowup->screen_x -
+      if (Unk_Fabs_0040d7a0(candidate_blowup->screen_pos.x -
                             *(f32 *)((char *)batarang + 0xe0)) < (f64)0.1f &&
-          Unk_Fabs_0040d7a0(candidate_blowup->screen_y -
+          Unk_Fabs_0040d7a0(candidate_blowup->screen_pos.y -
                             *(f32 *)((char *)batarang + 0xe4)) < (f64)0.1f &&
-          NuVecDistSqr((nuvec_s *)&candidate_blowup->mid,
+          NuVecDistSqr((nuvec_s *)&candidate_blowup->mid_position,
                        (nuvec_s *)&object->v80,
                        (nuvec_s *)&delta) < selected_distance) {
         blowup = candidate_blowup;
@@ -415,13 +398,13 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
     blowup = nearest_blowup;
   }
   if (blowup != 0) {
-    selected_position = blowup->mid;
+    selected_position = blowup->mid_position;
     selected = blowup;
     selected_type = 2;
-    platform = blowup->platform;
+    platform = blowup->platform_id;
   }
   if (selected != 0) {
-    if (!(selected_type == 2 && (((Blowup40d7a0 *)selected)->b123 & 1))) {
+    if (!(selected_type == 2 && (((GIZMOBLOWUP_s *)selected)->b123 & 1))) {
       origin.x = object->v80.x;
       origin.y = (f32)((object->upper_position.y + object->v80.y) * 0.5);
       origin.z = object->v80.z;

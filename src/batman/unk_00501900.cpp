@@ -35,10 +35,6 @@ struct Node00501bd0 {
     u16 id;
   } *info;
 };
-struct Mid00501bd0 {
-  char pad[0x24];
-  Node00501bd0 *head;
-};
 struct Obj00501bd0 {
   char pad[0x15b0];
   u16 key;
@@ -159,7 +155,7 @@ void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
   if (t == 0) {
     return;
   }
-  Mid00501bd0 *m = t->mid;
+  GAMEANIMSET_s *m = t->mid;
   if (m == 0) {
     return;
   }

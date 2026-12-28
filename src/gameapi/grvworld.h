@@ -5,12 +5,12 @@
 struct GIZMOSYS_s;
 struct GRV;
 struct GRVDebris;
-struct GRVObj;
+struct LEVELDATA_s;
 struct LEVELPROGRESS_s;
 
 struct GRVWorld {
   char pad0[0x12c];
-  GRVObj *obj;
+  LEVELDATA_s *obj;
   char pad130[4];
   LEVELPROGRESS_s *level_progress;
   GRVDebris *debris; // 0x138

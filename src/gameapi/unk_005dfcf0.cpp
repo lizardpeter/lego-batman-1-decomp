@@ -45,6 +45,7 @@ void Unk_InlineUser_005dfcf0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "anim_unk.h"
 #include "gamepads_unk.h"
 #include "../batman/gamecamera_s.h"
+#include "ai/aisys_unk.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1242,10 +1243,6 @@ struct Unk5e1f10Mid {
   u8 pad0[8];
   Unk5e1f10Tbl *tbl;
 };
-struct Unk5e1f10Ai {
-  u8 pad0[0x21c];
-  Unk5e1f10Mid *mid;
-};
 struct Unk5e1f10Link {
   u8 pad0[0x10];
   u8 a10;
@@ -1276,7 +1273,7 @@ void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
   Unk5e1f10Node *nodes, *n1, *n0;
   Unk5e2220Entry *e;
   if (link != 0) {
-    nodes = world->ai->mid->tbl->nodes;
+    nodes = world->ai->mid_21c->tbl->nodes;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
     pos.x = (n1->f4 + n0->f4) * 0.5;

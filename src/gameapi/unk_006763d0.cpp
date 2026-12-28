@@ -138,10 +138,14 @@ typedef struct PUZZLE_s {
   i32 Check();
 } PUZZLE;
 
+struct PuzzleItemView0094;
 typedef struct PUZZLESYS_s {
-  PUZZLE *puzzles;        // 0x00
-  i32 count;              // 0x04
-  nuhspecial_s pieces[9]; // 0x08
+  union {
+    PUZZLE *puzzles; // 0x0
+    PuzzleItemView0094 *items; // 0x0
+  };
+  i32 count; // 0x4
+  nuhspecial_s pieces[9]; // 0x8
 } PUZZLESYS;
 
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -223,10 +227,6 @@ struct PuzzleItemView0094 {
   char pad40[0x54 - 0x40];
   u16 flags54;
   char pad56[0x94 - 0x56];
-};
-struct PuzzleSysView0094 {
-  PuzzleItemView0094 *items;
-  i32 count;
 };
 struct PuzzleObjView {
   char pad0[0x19c];

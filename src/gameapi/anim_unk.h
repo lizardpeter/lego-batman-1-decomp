@@ -76,36 +76,50 @@ struct ANIMPACKET_s {
 };
 struct SignalCharModelInner;
 struct PTH_Tab_s;
-struct Unk0050d6b0Anim;
-struct GRVHierarchy;
-struct Unk4d1100AnimConfig;
 struct MoveCharData;
+struct GRVHierarchy;
+struct PTH_Tab_s;
+struct MoveCharData;
+struct Unk0042f410Ext;
+struct Unk0050db90Inner;
+struct HeadAnimCfg;
+struct Hier006125f0;
 // A loaded character model; APICHARSYS_s::models holds these.
 struct CHARACTERMODEL_s {
   i16 model_id; // 0x0
   u8 flags; // 0x2
   u8 loaded; // 0x3
   union {
-    struct NUHGOBJ *hierarchy; // 0x4
+    struct GRVHierarchy *hierarchy; // 0x4
     GRVHierarchy *hierarchy_4; // 0x4
+    Hier006125f0 *hierarchy_4_; // 0x4
   };
   union {
     void **model_data_a; // 0x8
     PTH_Tab_s **p8; // 0x8
-    Unk4d1100AnimConfig **animation_configs; // 0x8
+    PTH_Tab_s **animation_configs; // 0x8
+    u32 **anims; // 0x8
+    Unk0050db90Inner *p08; // 0x8
+    HeadAnimCfg **configs; // 0x8
   };
   union {
     void **model_data_b; // 0xc
     i32 *tab; // 0xc
     SignalCharModelInner *inner; // 0xc
-    Unk0050d6b0Anim *p0c; // 0xc
+    MoveCharData *p0c; // 0xc
     MoveCharData *data; // 0xc
+    Unk0042f410Ext *ext; // 0xc
+    Unk0050db90Inner *p0c_c; // 0xc
   };
   union {
     u8 pad10[0x6c - 0x10]; // 0x10
     struct {
       u8 pad_10[0x14 - 0x10];
       void *poi; // 0x14
+      i32 i18; // 0x18
+      u8 pad_1c[0x64 - 0x1c];
+      u32 model_size; // 0x64
+      u32 anim_size; // 0x68
     };
     struct {
       u8 pad_10_[0x14 - 0x10];

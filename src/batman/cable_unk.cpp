@@ -26,6 +26,8 @@
 #include "unk_004395a0_api.h"
 #include "../gameapi/gameapi_types.h"
 #include "tubeobj.h"
+#include "../gameapi/area_unk.h"
+#include "../gameapi/gizobstaclesys_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00936040
 f32 g_unk00936040 = 10.0f;
@@ -100,12 +102,8 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009c44c0
 CABLE_s g_unk009c44c0[8];
 
-struct CableWorldInner {
-  char pad[0x7c];
-  u32 flags;
-};
 struct WORLDINFO_s;
-extern CableWorldInner *g_unk009ca900;
+extern AREADATA_s *g_unk009ca900;
 f32 g_unk009c54ac;
 f32 g_unk00936028 = 4.0f;
 f32 g_unk0093602c = 5.0f;
@@ -257,7 +255,7 @@ struct CablePad {
 };
 struct CABLE_s;
 struct CHEAT_s;
-struct GIZOBSTACLE;
+struct GIZOBSTACLE_s;
 
 // GLOBAL: LEGOBATMAN 0x00936004
 i32 g_unk00936004[4] = {0, 1, 2, 3};
@@ -980,11 +978,6 @@ struct Unk418870Slot {
   char pad98[0xc8 - 0x98];
   u8 fc8;
   char padc9[0xcc - 0xc9];
-};
-struct Unk418870Table {
-  Unk418870Slot *slots;
-  char pad4[4];
-  u16 count;
 };
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;

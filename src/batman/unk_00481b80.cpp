@@ -142,11 +142,6 @@ struct List00482180 {
   char *entries;
 };
 
-struct List00481fa0 {
-  Unk_WorldInfo5220Entry *first;
-  int b;
-  int count;
-};
 struct WORLDINFO_s;
 struct Unk_WorldInfo5220Entry;
 Unk_WorldInfo5220Entry *GizmoPickup_FindByName(WORLDINFO_s *world, char *name);
@@ -181,7 +176,7 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
   if (id < 0) {
     return;
   }
-  pickup = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->first;
+  pickup = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->list;
   for (i = 0; pickup != NULL &&
               i < ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->count;
        ++i, ++pickup) {

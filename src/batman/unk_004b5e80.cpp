@@ -43,18 +43,15 @@ i32 GetUnk4b5eb0Flag(Unk4b5eb0View *p) {
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/characterdata_s.h"
 struct Unk4b5ed0Data {
   char pad0[0x214];
   i8 slot214;
 };
-struct Unk4b5ed0Mid {
-  char pad0[0x24];
-  Unk4b5ed0Data *data;
-};
 
 // FUNCTION: LEGOBATMAN 0x004b5ed0
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out) {
-  i8 s = obj->mid_54_____->data->slot214;
+  i8 s = obj->mid_54_____->data_24__->slot214;
   if (s != -1) {
     *out = obj->slots_bc8[s].pos;
   } else {
@@ -219,10 +216,6 @@ struct Unk4b6540Data {
   char pad14c[0x1f0 - 0x14c];
   i8 slot1f0;
 };
-struct Unk4b6540Mid {
-  char pad0[0x24];
-  Unk4b6540Data *data;
-};
 
 struct Unk5e6150Obj;
 void Hint_SetComplete(i32 id);
@@ -283,7 +276,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
       }
       GameAudio_PlaySfx(0xba, &obj->v80, 0, 0);
       if (obj->dynamic_light_id != -1) {
-        i8 slot = obj->mid_54->data->slot1f0;
+        i8 slot = obj->mid_54->data_24_->slot1f0;
         if (slot != -1) {
           Unk4b6540Slot *s = &obj->slots[slot];
           ((i32 *)&own)[0] = ((i32 *)&obj->slots[slot])[0];
@@ -302,7 +295,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
     obj->b9db = 0xff;
     return;
   }
-  if ((obj->mid_54->data->flags148 & 0x4000000) == 0)
+  if ((obj->mid_54->data_24_->flags148 & 0x4000000) == 0)
     return;
   if ((obj->flags1fc & 0x80) == 0)
     return;

@@ -770,6 +770,7 @@ f32 CUTSUBTITLEDEFAULT_FITWIDTH = 1.7f;
 #include "../nu2api/nu3d/nuhgobj_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "characterdata_s.h"
+#include "cutlevelprogress.h"
 
 MINICAM_ADDSUBTITLE_s g_unk00963860 = {-1,
                                        CUTSUBTITLEDEFAULT_R,
@@ -899,6 +900,7 @@ struct cutsys_s {      // size 0xc
   union {
     CUTINFO **records; // 0x0
     CutRbInfo **records_0; // 0x0
+    i32 *items; // 0x0
   };
   i32 count; // 0x4
   u32 *character_bits; // 0x8
@@ -907,12 +909,6 @@ struct cutsys_s {      // size 0xc
 // TCS layout, from saga-pc legoapi/legoapi_types.h
 typedef struct cutsys_s CUTSYS;
 
-struct CutLevelProgress {
-  u8 pad0[0x2800];
-  u8 flags; // 0x2800
-  u8 pad2801[0x2824 - 0x2801];
-  u32 progress_state; // 0x2824
-};
 
 
 struct CutLoadEnt {
@@ -1673,18 +1669,10 @@ extern f32 g_unk00aca890;
 void SetUnk00a28cd0(i32 v);
 void PcSetFlag009d58f8(u8 v);
 
-struct Unk0061b460List {
-  i32 *items;
-  i32 count;
-};
-struct Unk0061b460Inner {
-  char pad0[0x2824];
-  u32 mask;
-};
 
 // FUNCTION: LEGOBATMAN 0x0061b460
 i32 FUN_0061b460(i32 *key) {
-  Unk0061b460List *list =
+  cutsys_s *list =
       ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->list_2af0;
   if (list && key) {
     i32 found = -1;
@@ -1700,7 +1688,7 @@ i32 FUN_0061b460(i32 *key) {
       }
     }
     if (found != -1) {
-      return (((WORLDINFO_s *)WorldInfo_CurrentlyActive())->inner_134->mask &
+      return (((WORLDINFO_s *)WorldInfo_CurrentlyActive())->inner_134->progress_state &
               (1 << found)) != 0;
     }
   }
@@ -2036,10 +2024,6 @@ struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 i32 (*g_unk00acb800)();
 extern f32 g_unk009ca98c;
-struct CutLevelObject {
-  nuhspecial_s special;
-  u32 pad;
-};
 extern "C" i32 ShadowInfo(void);
 i32 LevelObject_FindIndexFromName_RefOnly(char *name);
 i32 LevelObject_GetReflection(i32 index);
@@ -2254,8 +2238,8 @@ extern WORLDINFO_s *WORLD;
 extern i32 dco_id;
 extern f32 dco_reflectcoord;
 extern void *dco_gcdata;
-struct DcoModel;
-extern DcoModel *dco_cmodel;
+struct CHARACTERMODEL_s;
+extern CHARACTERMODEL_s *dco_cmodel;
 extern i32 dco_reflectaxis;
 
 i32 FUN_005e7ab0(i32 key);

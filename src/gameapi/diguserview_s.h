@@ -3,7 +3,7 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuvec.h"
 
-struct DigAnimView_s;
+struct GAMEANIMSET_s;
 
 struct GAMEANIMSET_s;
 struct DigUserView_s {
@@ -17,7 +17,7 @@ struct DigUserView_s {
     };
   };
   union {
-    DigAnimView_s *anim_set; // 0x34
+    GAMEANIMSET_s *anim_set; // 0x34
     GAMEANIMSET_s *anim_set_34; // 0x34
   };
   void *p38; // 0x38

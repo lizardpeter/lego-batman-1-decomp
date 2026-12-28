@@ -6,7 +6,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct COLLECTID;
-struct CollectId00434630;
+struct COLLECTID;
 typedef struct Unk_00ad0bd8_s { // size 0x18
   union {
     i32 f_0[6]; // 0x0
@@ -15,7 +15,7 @@ typedef struct Unk_00ad0bd8_s { // size 0x18
       u8 pad_4[0x6 - 0x4];
       u16 f_6; // 0x6
     };
-    CollectId00434630 *list; // 0x0
+    COLLECTID *list; // 0x0
   };
 } Unk_00ad0bd8_s;
 // GLOBAL: LEGOBATMAN 0x00ad0bd8

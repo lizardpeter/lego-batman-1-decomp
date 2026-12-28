@@ -127,14 +127,6 @@ void Unk_006338b0(GIZMOPICKUPSYS_s *value) { GizmoPickupSys = value; }
 // FUNCTION: LEGOBATMAN 0x006338c0
 GIZMOPICKUPSYS_s *GetGizmoPickupSys() { return GizmoPickupSys; }
 
-struct PickV2 {
-  char pad0[0x7c];
-  u32 flags;
-};
-struct PickV1 {
-  char pad0[0x64];
-  u32 flags;
-};
 i32 g_unk00acd810;
 // FUNCTION: LEGOBATMAN 0x006338d0
 i32 FUN_006338d0(WORLDINFO_s *o) {

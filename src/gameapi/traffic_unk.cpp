@@ -398,10 +398,6 @@ void FUN_006595f0(TRAFFICANIMSYS_s *system) {
   }
 }
 
-struct TrafficGScene {
-  u8 pad0[0x74];
-  i32 num_rooms; // 0x74
-};
 struct TrafficDrawAnim {
   nuhspecial_s special; // 0x00
   u8 padc[0x20 - 0xc];

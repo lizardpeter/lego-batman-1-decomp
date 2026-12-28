@@ -44,6 +44,7 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "gameobject_unk.h"
 #include "climbobj_s.h"
 #include "../batman/worldinfo_unk.h"
+#include "characterdata_s.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -89,7 +90,7 @@ f32 g_unk0096171c = 0.02f;
 
 struct CHARACTERMODEL_s;
 struct GAMEPAD_s;
-struct Unk5e25e0Data;
+struct CHARACTERDATA_s;
 
 i32 RotDiff(u16 current, u16 target);
 // GLOBAL: LEGOBATMAN 0x009f7a44
@@ -137,10 +138,6 @@ struct Unk5e25e0Gravity {
   f32 gravity; // 0xb8
 };
 
-struct Unk5e25e0Data {
-  u8 pad0[0x24];
-  Unk5e25e0Gravity *game; // 0x24
-};
 
 
 
@@ -193,7 +190,7 @@ void FUN_005e25e0(GameObject_s *object) {
       f32 start_height = o->jump_start_height;
       f32 height = ledge_height + (f64)0.1f - start_height;
       if (height > 0.0f)
-        o->velocity.y = NuFsqrt(o->data_54__->game->gravity * -2.0 * height);
+        o->velocity.y = NuFsqrt(o->data_54__->game_24____->gravity * -2.0 * height);
       return;
     }
     if (o->ground_flags & 2) {
@@ -378,10 +375,6 @@ struct Unk5e2de0Inner {
   char pad0[0x174];
   u32 mask;
 };
-struct Unk5e2de0Mid {
-  char pad0[0x24];
-  Unk5e2de0Inner *inner;
-};
 struct Unk5e2de0P138 {
   char pad0[8];
   i32 *effects;
@@ -392,7 +385,7 @@ void FUN_005e2de0(WORLDINFO_s *a, GameObject_s *b, f32 rate) {
   f32 t = FRAMETIME / (f64)(1.0f / 60.0f);
   if (NuRandFloat() < t * rate) {
     for (i32 i = 0; i < 20; i++) {
-      if ((b->mid_54___->inner->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
+      if ((b->mid_54___->inner_24->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
         AddVariableShotDebrisEffectTimed1(a->p138_138___->effects[g_unk00966648 * 5],
                                           (nuvec_s *)b->pos_bc8[i], 0x5f, FRAMETIME,
                                           0, 0, 0);
@@ -662,10 +655,6 @@ static i32 Climb_RayCheck_005e37b0(char *obj, i32 type) {
   return 0;
 }
 
-struct Unk5e3850Model {
-  char pad0[0xc];
-  void **slots; // 0x0c
-};
 struct Unk5e3850Flags {
   char pad0[0xb0];
   f32 fb0; // 0xb0
@@ -819,7 +808,7 @@ void FUN_005e3850(GameObject_s *o) {
           o->s9d0 = g_unk00961918;
         }
       }
-      if (o->model_50____->slots[o->s9d0] == 0) {
+      if (o->model_50____->model_data_b[o->s9d0] == 0) {
         o->s9d0 = g_unk00961910;
       }
       return;
@@ -837,7 +826,7 @@ void FUN_005e3850(GameObject_s *o) {
       if (g_unk00961910 == -1) {
         return;
       }
-      if (o->model_50____->slots[(i16)g_unk00961910] == 0) {
+      if (o->model_50____->model_data_b[(i16)g_unk00961910] == 0) {
         return;
       }
     }

@@ -24,6 +24,7 @@
 #include "utilities_unk_api.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../batman/worldinfo_unk.h"
+#include "../batman/leveldata_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // GLOBAL: LEGOBATMAN 0x009623b8
@@ -101,11 +102,6 @@ void SurfaceMaskOn(u32 *surface_mask) { *surface_mask = 0x20; }
 // FUNCTION: LEGOBATMAN 0x005f8b20
 void FUN_005f8b20(int *p) { *p = 0; }
 
-struct WorldOffsetInner {
-  char pad0[0xe0];
-  f32 off_x;
-  f32 off_z;
-};
 
 extern u32 LAYER_HOVERIGNORE;
 extern u32 g_unkaca1e8;
@@ -265,8 +261,8 @@ i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
 i32 WorldApplyOffset(f32 *pos) {
   WORLDINFO_s *w = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (w != 0 && w->enabled != 0) {
-    pos[0] = w->inner->off_x + pos[0];
-    pos[2] = w->inner->off_z + pos[2];
+    pos[0] = w->inner->conveyor_x_speed + pos[0];
+    pos[2] = w->inner->conveyor_z_speed + pos[2];
   }
   return 0;
 }

@@ -879,11 +879,6 @@ unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void SetZeroLights(void);
 void SetLevelLights(void *set, f32 scale);
 
-struct Unk62adf0Special {
-  char pad0[0xe];
-  u8 active; // 0x0e
-  u8 padf;
-};
 struct Unk62adf0Door {
   numtx_s mtx[5];
   char pad140[0x16c - 0x140];
@@ -913,7 +908,7 @@ struct Unk62adf0CharInfo {
   char pad215[0x229 - 0x215];
   i8 hide_layer; // 0x229
 };
-struct SecCharEnt_0062b540;
+struct CHARACTERMODEL_s;
 
 #define UNK62ADF0_SYS ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
 
@@ -1176,16 +1171,7 @@ struct SecChar_0062b680 {
   char pad1[0x235 - 0x140];
   signed char c235;
 };
-struct SecLink_0062b680 {
-  char pad0[0x24];
-  SecChar_0062b680 *ch;
-};
 
-struct SecCharEnt_0062b540 {
-  char pad0[0xc];
-  i32 *tab;
-  char pad1[0x6c - 0x10];
-};
 struct SecDoorView_0062b540 {
   char pad0[0x1b8];
   i16 c1b8;
@@ -1193,7 +1179,7 @@ struct SecDoorView_0062b540 {
 };
 struct SecObj_0062b540 {
   char pad0[0x50];
-  SecCharEnt_0062b540 *ent;
+  CHARACTERMODEL_s *ent;
 };
 struct APICHARSYS_s;
 extern i16 DAT_00961ae0;
@@ -1245,7 +1231,7 @@ static i32 FUN_0062b680(GameObject_s *pl, Unk62acf0Entry *door) {
   if (SecurityDoorTypes[t].f_4 != 0) {
     SecChar_0062b680 *c = pl->l54->ch;
     if ((c->flags & 0x2000000) == 0 && c->c235 != t) {
-      SecLink_0062b680 *l = pl->l1574;
+      CHARACTERDATA_s *l = pl->l1574;
       if (l == 0 || l->ch->c235 != t) {
         return 0;
       }

@@ -44,10 +44,14 @@ typedef struct GIZTORPMACHINE_s {
   u8 pad2e[2];
 } GIZTORPMACHINE;
 
+struct Entry004919b0;
 typedef struct GIZTORPMACHINESYS_s {
-  GIZTORPMACHINE *machines; // 0x00
-  i32 count;                // 0x04
-  f32 f8;                   // 0x08
+  union {
+    GIZTORPMACHINE *machines; // 0x0
+    Entry004919b0 *data; // 0x0
+  };
+  i32 count; // 0x4
+  f32 f8; // 0x8
 } GIZTORPMACHINESYS;
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -147,10 +151,6 @@ struct Entry004919b0 {
   char pad1c[0x2d - 0x1c];
   u8 flags;
   char pad2e[2];
-};
-struct List004919b0 {
-  Entry004919b0 *data;
-  i32 count;
 };
 
 // FUNCTION: LEGOBATMAN 0x004919b0

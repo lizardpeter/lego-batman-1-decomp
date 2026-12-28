@@ -40,6 +40,8 @@
 #include "bolt_unk.h"
 #include "gizturret_s.h"
 #include "bolttypekw_s.h"
+#include "characterdata_s.h"
+#include "gamepads_unk.h"
 
 struct GameObject_s;
 
@@ -364,16 +366,10 @@ struct TurretResetObjData {
   u8 kind;  // 0x01
   i16 plat; // 0x02
 };
-struct TurretResetObj {
-  TurretResetObj *next; // 0x00
-  int special[3];       // 0x04
-  u8 pad10[0x24 - 0x10];
-  TurretResetObjData *data; // 0x24
-};
 
 // FUNCTION: LEGOBATMAN 0x00660250
 static void GizTurret_ResetState(GIZTURRET_s *t, TurretResetWorld *world) {
-  TurretResetObj *object;
+  GAMEANIMOBJ_s *object;
   TurretResetObjData *data;
   numtx_s *primary;
   numtx_s *secondary;
@@ -394,9 +390,9 @@ static void GizTurret_ResetState(GIZTURRET_s *t, TurretResetWorld *world) {
     }
     data->plat = -1;
     if (world->f2964 != 0 &&
-        NuSpecialExistsFn((nuhspecial_s *)object->special)) {
+        NuSpecialExistsFn((nuhspecial_s *)object->special.b_0)) {
       data->plat = (i16)FindPlatInst(
-          NuSpecialGetInstanceix((nuhspecial_s *)object->special));
+          NuSpecialGetInstanceix((nuhspecial_s *)object->special.b_0));
       if (data->plat != -1) {
         t->flags |= 0x200;
       }
@@ -416,11 +412,11 @@ static void GizTurret_ResetState(GIZTURRET_s *t, TurretResetWorld *world) {
   }
   GameAnimSet_EvaluateState((GAMEANIMSET_s *)t->set);
   if (t->obj1c != NULL &&
-      NuSpecialExistsFn((nuhspecial_s *)t->obj1c->special) &&
+      NuSpecialExistsFn((nuhspecial_s *)t->obj1c->special.b_0) &&
       t->obj20 != NULL &&
-      NuSpecialExistsFn((nuhspecial_s *)t->obj20->special)) {
-    primary = NuSpecialGetMtx((nuhspecial_s *)t->obj1c->special);
-    secondary = NuSpecialGetMtx((nuhspecial_s *)t->obj20->special);
+      NuSpecialExistsFn((nuhspecial_s *)t->obj20->special.b_0)) {
+    primary = NuSpecialGetMtx((nuhspecial_s *)t->obj1c->special.b_0);
+    secondary = NuSpecialGetMtx((nuhspecial_s *)t->obj20->special.b_0);
     NuMtxInv((numtx_s *)t->mtx, secondary);
     NuMtxMul((numtx_s *)t->mtx, primary, (numtx_s *)t->mtx);
   }
@@ -448,10 +444,10 @@ void GizTurrets_Reset(TurretResetWorld *world, GIZTURRETSYS_s *system,
     }
     GAMEANIMSET_s *set = (GAMEANIMSET_s *)turret->parts;
     if (set != NULL) {
-      for (TurretResetObj *object = set->objects_24; object != NULL;
+      for (GAMEANIMOBJ_s *object = set->objects_24; object != NULL;
            object = object->next) {
         if (object->data->kind == 3) {
-          NuSpecialSetVisibility(object->special, turret->b5);
+          NuSpecialSetVisibility(object->special.b_0, turret->b5);
         }
       }
     }
@@ -545,19 +541,7 @@ void GizTurret_CalculateInterceptVector(nuvec_s *origin, numtx_s *matrix,
   }
 }
 
-struct TurretPad {
-  u8 pad0[4];
-  u32 buttons_held;    // 0x04
-  u32 buttons_pressed; // 0x08
-  u8 padc[0x2c - 0xc];
-  f32 input_direction_z; // 0x2c
-  f32 input_direction_x; // 0x30
-};
 
-struct TurretCandidateData {
-  u32 pad0;
-  u32 model_flags; // 0x04
-};
 
 
 struct WORLDINFO_s;
@@ -665,7 +649,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
             if (turret->controller != NULL) {
               GameObject_s *controller = turret->controller;
               if (controller->takeover != NULL && controller->b1fc_1fc.player) {
-                TurretPad *pad = controller->f_112c___________;
+                GAMEPAD_s *pad = controller->f_112c___________;
                 f32 pitch_rate = -pad->input_direction_x * turret->f100;
                 if (pitch_rate < 0.0f) {
                   desired_pitch = turret->i58;
@@ -1428,9 +1412,6 @@ struct Unk661d60Set {
   char pad0[0x24];
   Unk661d60Obj *objects;
 };
-struct Unk661d60Pad {
-  void *bound_pad;
-};
 void Hint_SetComplete(i32 id);
 extern nuvec_s v010;
 extern i32 g_unk00960d98;
@@ -1504,7 +1485,7 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
     }
   } else if (player != -1 &&
              (((GameObject_s *)Player[player])->flags1fc & 0x80) != 0) {
-    NewBuzz((nupad_s *)((GameObject_s *)Player[player])->f_112c____________->bound_pad,
+    NewBuzz((nupad_s *)((GameObject_s *)Player[player])->f_112c____________->bound_pad_0,
             0.1f, 0);
   }
   return 1;

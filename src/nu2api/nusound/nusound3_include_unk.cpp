@@ -886,11 +886,6 @@ struct CamResetView {
   i8 b214;
   i8 b215;
 };
-struct CamResetLevel {
-  u8 pad0[0xdb];
-  u8 b0db;
-  u8 b0dc;
-};
 extern i32 MiniCutCam;
 struct Unk41a080Spline;
 // GLOBAL: LEGOBATMAN 0x00acb114
@@ -916,8 +911,8 @@ void GameCam_Reset(GAMECAMERA_s *cam_) {
   cam->f1bc = 0.0f;
   ObstacleCamSpl = 0;
   MiniCutCam = 0;
-  cam->f1e0 = (f32)((WORLDINFO_s *)WORLD)->level->b0db;
-  cam->f1e4 = (f32)((WORLDINFO_s *)WORLD)->level->b0dc;
+  cam->f1e0 = (f32)((WORLDINFO_s *)WORLD)->level->campos_seek;
+  cam->f1e4 = (f32)((WORLDINFO_s *)WORLD)->level->camang_seek;
   cam->f1b8 = 0;
   cam->f1ec = 0.0f;
   cam->f1e8 = 0.0f;

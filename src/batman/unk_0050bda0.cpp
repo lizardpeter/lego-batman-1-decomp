@@ -37,6 +37,7 @@
 #include "worldinfo_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "apicharsys_s.h"
+#include "movechardata.h"
 
 // FUNCTION: LEGOBATMAN 0x0050bda0
 static f32 NuFabs(f32 f);
@@ -641,11 +642,7 @@ void FUN_0050d330(void) {
 }
 
 struct WORLDINFO_s;
-struct Unk0050d450Owner {
-  char pad0[0x244];
-  char *f244;
-};
-struct Unk0050db90Mid;
+struct CHARACTERMODEL_s;
 struct GameObject_s;
 struct GIZAIMESSAGE_s;
 struct GIZAIMESSAGE_s;
@@ -726,10 +723,6 @@ void SlumsD_Update(WORLDINFO_s *world_) {
 // FUNCTION: LEGOBATMAN 0x0050d6a0
 i32 GetUnk009cf408(void) { return g_unk009cf408; }
 
-struct Unk0050d6b0Anim {
-  char pad0[0xc];
-  void *p0c;
-};
 struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00936544
 extern i16 g_unk00936544;
@@ -843,11 +836,6 @@ struct Unk0050db90Inner {
   char pad0[0xc];
   char *p0c;
 };
-struct Unk0050db90Mid {
-  char pad0[8];
-  Unk0050db90Inner *p08;
-  Unk0050db90Inner *p0c;
-};
 struct Unk0050db90Out {
   char pad0[0x10];
   f32 f10;
@@ -868,8 +856,8 @@ void FUN_0050db90(GameObject_s *obj, Unk0050db90Out *out) {
   f32 t = 0.0f;
   if (g_unk009c9fd0.f_0_4 == 0 || obj == g_unk009c9fd0.f_0_4) {
     f32 x = FRAMETIME * 30.0;
-    Unk0050db90Mid *p = obj->p50_50_;
-    if (*(i32 *)((char *)p->p0c + 0xc) != 0) {
+    CHARACTERMODEL_s *p = obj->p50_50_;
+    if (*(i32 *)((char *)p->p0c_c + 0xc) != 0) {
       x *= (f32) * (char *)(*(char **)((char *)p->p08 + 0xc) + 0xe) / 30.0;
     }
     g_unk009cf564 += x;

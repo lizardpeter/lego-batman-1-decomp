@@ -62,13 +62,6 @@ struct WMBEACON_s {
   i32 cycles;                 // 0x10
 };
 
-// Raw views for UpdatePlayerCharacterIcons.
-struct WMCHARMODEL_s {
-  u8 pad00[0xc];
-  char *file; // 0x0c
-  u8 pad10[0x16 - 0x10];
-  i16 icon; // 0x16
-};
 
 
 
@@ -568,8 +561,8 @@ void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
     if (((GameObject_s *)Player[i]) && ((GameObject_s *)Player[i])->p54_54_ &&
         PlayerID[i] >= 0 && ((CHARACTERDATA_s *)CDataList) &&
-        NuStrIStr(((GameObject_s *)Player[i])->p54_54_->file, "dummychar"))
-      ((GameObject_s *)Player[i])->p54_54_->icon =
+        NuStrIStr(((GameObject_s *)Player[i])->p54_54_->name, "dummychar"))
+      ((GameObject_s *)Player[i])->p54_54_->icon_model =
           ((CHARACTERDATA_s *)CDataList)[PlayerID[i]].icon_model;
   }
 }

@@ -59,6 +59,7 @@
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
 #include "gizmoblowup_unk.h"
+#include "characterdata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00965310
 f32 g_unk00965310 = 0.05f;
@@ -1219,10 +1220,14 @@ void FUN_005f0420(void) {
 }
 
 struct Unk5f04d0Inner {
-  u8 pad0[0x30];
-  i32 f30;
-  u8 pad34[0xe8 - 0x34];
-  u16 fe8;
+  u8 pad0[0x30]; // 0x0
+  union {
+    i32 f30; // 0x30
+    u64 flags; // 0x30
+  };
+  u8 pad_38[0xe8 - 0x38];
+  u16 fe8; // 0xe8
+  u8 pad_ea[0xec - 0xea];
 };
 
 i32 (*g_unk00ac9ff4)(PART_s *, i32);
@@ -1538,7 +1543,7 @@ struct Unk5f0ec0Type {
   u8 pad_44[0xe6 - 0x44];
   i16 sfx; // 0xe6
 };
-struct Unk5f3520Sub;
+struct CHARACTERDATA_s;
 struct nuhspecial_s;
 struct GAMECAMERA_s;
 struct numtx_s;
@@ -1555,10 +1560,6 @@ void SetLevelLights(void *set, f32 scale);
 f32 NuFmod(f32 a, f32 b);
 i32 FUN_0073c990(f32 v);
 
-struct Unk5f0c80Type {
-  char pad0[0x30];
-  u64 flags;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f0c80
 i32 FUN_005f0c80(PART_s *p) {
@@ -1694,9 +1695,19 @@ struct Unk5f10f0Inner {
   char pad0[0x30];
   __int64 f30;
 };
-struct Unk5f10f0Mid {
-  char pad0[8];
-  Unk5f10f0Inner *inner;
+struct PlayerItemCountView {
+  char pad0[8]; // 0x0
+  union {
+    int f8; // 0x8
+    struct Unk5f1480Flags *p8; // 0x8
+    Unk5f10f0Inner *inner; // 0x8
+  };
+  u8 pad_c[0x18 - 0xc];
+  f32 f18; // 0x18
+  u8 pad_1c[0x24 - 0x1c];
+  u8 count; // 0x24
+  u8 flags; // 0x25
+  u8 pad_26[0x28 - 0x26];
 };
 
 // FUNCTION: LEGOBATMAN 0x005f10f0
@@ -1880,12 +1891,7 @@ i16 FUN_005f1350(Unk5f1350Obj *obj) {
   return -1;
 }
 
-struct Unk5f1480Inner {
-  char pad0[8];
-  struct Unk5f1480Flags *p8;
-  char pad0c[0x24 - 0xc];
-  u8 b24;
-};
+struct Unk5f1480Flags;
 struct Unk5f1480Flags {
   char pad0[0x30];
   u64 f30;
@@ -1951,7 +1957,7 @@ i32 FUN_005f1480(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
   if (o != 0 && o->inner_b20 != 0 && o->inner_b20->p8 != 0 &&
       (o->inner_b20->p8->f30 & 1) != 0) {
-    return o->inner_b20->b24 > 0;
+    return o->inner_b20->count > 0;
   }
   return 0;
 }
@@ -1978,14 +1984,6 @@ struct Sub2400 {
   char pad0[0x208];
   i8 f208;
 };
-struct Sub54 {
-  char pad0[0x24];
-  Sub2400 *f24;
-};
-struct Sub50 {
-  char pad0[0x14];
-  i32 f14[1];
-};
 struct Dst005f1580 {
   char pad0[0x30];
   nuvec_s f30;
@@ -2008,9 +2006,9 @@ i32 FUN_005f1580(GameObject_s *src, Dst005f1580 *dst) {
   if (src == 0 || dst == 0) {
     return 0;
   }
-  i32 idx = src->f54_54________->f24->f208;
+  i32 idx = src->f54_54________->f24_24_->f208;
   nuvec_s *p;
-  if (idx != -1 && src->f50_50_->f14[idx] != 0) {
+  if (idx != -1 && src->f50_50_->poi_14[idx] != 0) {
     p = (nuvec_s *)(src->fbc8 + idx * 0x40);
   } else {
     p = &src->v80;
@@ -2698,6 +2696,8 @@ struct Unk5f2880Set {
 };
 #include "../nu2api/numath/numtx.h"
 #include "../batman/gamecamera_s.h"
+#include "../batman/leveldata_unk.h"
+#include "gizmoblowuptype_s.h"
 
 // FUNCTION: LEGOBATMAN 0x005f2880
 void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color) {
@@ -3284,13 +3284,6 @@ struct Unk5f3520Target {
   Unk5f3520Inner *fb0;
 };
 
-struct Unk5f3520Sub {
-  char pad0[0x24];
-  struct {
-    char pad0[0x208];
-    i8 f208;
-  } *f24;
-};
 
 
 
@@ -3302,7 +3295,7 @@ Unk5f3520Res *FUN_005f3520(GameObject_s *src, Unk5f3520Target *dst) {
   if (src && dst && dst->fb0 && dst->fb0->f106 != 0xff) {
     type = (Unk5f0ec0Type *)PlayerItemType_FindFromIx((i8)dst->fb0->f106);
     if (type && FUN_005edb90(&id, (WORLDINFO_s *)WORLD, (char *)dst)) {
-      i32 ix = src->f54_54_______->f24->f208;
+      i32 ix = src->f54_54_______->f24_24->f208;
       nuvec_s *from;
       if (ix != -1 && src->f50_50->f14[ix] != 0)
         from = (nuvec_s *)((char *)src + ix * 64 + 0xbc8);
@@ -3475,15 +3468,6 @@ int PlayerItems_DropCurrentItem(GameObject_s *obj, int a, nuvec_s *v) {
   return 0;
 }
 
-struct PlayerItemCountView {
-  char pad0[8];
-  int f8;
-  char pad0c[0x18 - 0xc];
-  f32 f18;
-  char pad1c[0x24 - 0x1c];
-  u8 count;
-  u8 flags;
-};
 extern i32 g_unk00960550;
 
 // FUNCTION: LEGOBATMAN 0x005f3b10
@@ -4011,10 +3995,6 @@ struct Unk5f4730Anim {
   char padd4[0xde - 0xd4];
   i16 sde;
 };
-struct Unk5f4730Inner {
-  char pad0[0x106];
-  i8 b106;
-};
 struct Unk5f4730Ctl {
   char pad0[8];
   u32 f8;
@@ -4527,17 +4507,13 @@ void FUN_005f52c0(GameObject_s *obj, i32 current) {
   }
 }
 
-struct Unk5f5350Inner {
-  char pad0[0x106];
-  i8 f106;
-};
 struct Unk5f5350TgtA {
   char pad0[0x58];
   nuvec_s pos;
   char pad64[0xa8 - 0x64];
   u8 fa8;
   char pada9[0xb0 - 0xa9];
-  Unk5f5350Inner *fb0;
+  GIZMOBLOWUPTYPE_s *fb0;
 };
 struct Unk5f5350TgtB {
   char pad0[0x30];
@@ -4620,7 +4596,7 @@ i32 FUN_005f5350(GameObject_s *obj, Unk5f5350TgtA *a, Unk5f5350TgtB *b) {
   f32 dur;
   i32 ok = 0;
   if (a != 0) {
-    i8 ix = a->fb0->f106;
+    i8 ix = a->fb0->b106;
     t = (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(ix);
     if (t != 0) {
       pos = &a->pos;
@@ -4977,7 +4953,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           if (blowup != NULL) {
             if (Unk5f1f20((GIZMOBLOWUP_s *)blowup)) {
               PIItemType *type =
-                  (PIItemType *)PlayerItemType_FindFromIx(blowup->kind->f106);
+                  (PIItemType *)PlayerItemType_FindFromIx(blowup->kind->b106);
               if (type != NULL) {
                 item = (PIItem *)PlayerItems_AddItem(
                     obj, (PLAYERITEMTYPE_s *)type, (GIZMOBLOWUP_s *)blowup, 1,
@@ -5424,7 +5400,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           if (PIOBJ(obj)->queued_type == 9 &&
               (blowup = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bf60Obj *)obj)) !=
                   NULL) {
-            if (blowup->kind->f106 == -1) {
+            if (blowup->kind->b106 == -1) {
               item = (PIItem *)Unk_005f40d0((u8 *)obj, need, 0x100, 1, 1);
             } else if (blowup->ba4 & 0x42) {
               item =
@@ -5617,13 +5593,6 @@ struct Pk635180Area {
   char pad0[0x5220];
   Pk635180Set *set;
 };
-struct Pk635180Type {
-  char pad0[0xf];
-  u8 off;
-  char pad10[0x24];
-  f32 radius;
-  char pad38[4];
-};
 
 extern f32 AreaPickupScale;
 
@@ -5635,9 +5604,9 @@ Pk635180Ent *GizmoPickup_InBox(Pk635180Area *area, i32 player, f32 *centre,
   if (e == 0) {
     return 0;
   }
-  Pk635180Type *t = &((GIZMOPICKUPSYS_s *)GizmoPickupSys)->types_0[player];
-  if (t->off == 0) {
-    f32 r = t->radius * AreaPickupScale;
+  GIZMOPICKUPTYPE_s *t = &((GIZMOPICKUPSYS_s *)GizmoPickupSys)->types_0[player];
+  if (t->disabled == 0) {
+    f32 r = t->f34 * AreaPickupScale;
     nuvec_s min;
     nuvec_s max;
     min.x = centre[0] - r;
@@ -5658,10 +5627,6 @@ Pk635180Ent *GizmoPickup_InBox(Pk635180Area *area, i32 player, f32 *centre,
   return 0;
 }
 
-struct Pk6352d0Char {
-  u32 pad0;
-  u32 flags; // 0x04
-};
 
 // GLOBAL: LEGOBATMAN 0x009652e0
 extern f32 g_unk009652e0;
@@ -5682,7 +5647,7 @@ GizmoPickups_CollideList(GameObject_s *obj, Unk_WorldInfo5220Entry *pickups,
                          i32 count) {
   if (pickups == 0)
     return 0;
-  i32 collide_2d = (obj->cd->flags & 0x2000) != 0 && VehicleArea != 0;
+  i32 collide_2d = (obj->cd->model_flags & 0x2000) != 0 && VehicleArea != 0;
   f32 collide_scale = 1.0f;
   if (g_unk00acd9c0 != 0)
     collide_2d = g_unk00acd9c0(obj, &collide_scale);
@@ -5803,10 +5768,6 @@ struct MiniKitMsg {
   u8 parameter_fb;
   u8 parameter_fc;
 };
-struct MkdLevel {
-  char pad[0xdd];
-  u8 reflection_range;
-};
 extern char *g_unk00a957fc;
 extern char *g_unk00a95800;
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
@@ -5860,7 +5821,7 @@ void GameMsg_Draw_MiniKitDetector(MiniKitMsg *message, nuvec_s *position,
   distance =
       NuVecDist(&message->position, &((GAMECAMERA_s *)GameCam)->position, NULL);
   distance = distance / (f32)((WORLDINFO_s *)WorldInfo_CurrentlyActive())
-                            ->current_level_12c->reflection_range;
+                            ->current_level_12c->reflect_range;
   if (distance > 1.0f) {
     distance = 1.0f;
   }
@@ -5903,7 +5864,6 @@ void ResetCoinPacket(COINPACKET_s *packet) {
   }
 }
 
-#include "../batman/leveldata_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00635de0
 i32 CoinsGoToMainTotal() {
@@ -6238,9 +6198,6 @@ void FUN_00636520(PlatWorld *world) {
   }
 }
 
-struct Unk636d00Sys {
-  int a, b, c;
-};
 struct Unk636930Item {
   char name[8];
   nuvec_s position; // 0x08
@@ -6521,7 +6478,7 @@ static void FUN_00636930(WORLDINFO_s *world, Unk636930Item *pickup, i32 count,
 // FUNCTION: LEGOBATMAN 0x00636d00
 void GizmoPickups_Update(WORLDINFO_s *o, void *, f32) {
   if (o != 0) {
-    FUN_00636930(o, (Unk636930Item *)o->sys_5220->a, o->sys_5220->c, 1);
+    FUN_00636930(o, (Unk636930Item *)o->sys_5220->a, o->sys_5220->count, 1);
     FUN_00636930(o, (Unk636930Item *)o->sys_5220->b, 0x40, 0);
   }
 }
@@ -7016,10 +6973,6 @@ struct Unk63a200Ent {
   i32 a;
   u32 flags;
 };
-struct Unk63a200Fl {
-  char pad0[0xc];
-  i32 *flags;
-};
 struct APICHARSYS_s;
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
@@ -7218,7 +7171,7 @@ i32 NewBlockAction(GameObject_s *obj) {
   i32 i;
   for (i = 0; n < 3 && i < ((APICHARSYS_s *)apicharsys)->model_id_capacity; i++) {
     if ((((Unk63a200Ent *)g_unk00942cb0)[i].flags & 8) &&
-        obj->p50_50___->flags[i] != 0) {
+        obj->p50_50___->tab[i] != 0) {
       list[n] = i;
       n++;
     }

@@ -30,30 +30,9 @@
 #include "../nu2api/numath/numath_includes_api.h"
 #include "players_unk_api.h"
 #include "tubeobj.h"
+#include "tubecharmodel.h"
+#include "tube_s.h"
 
-typedef struct TUBE_s {
-  char name[0x10]; // 0x0
-  u32 special[3]; // 0x10, nuhspecial_s
-  nuvec_s position; // 0x1c
-  f32 f28; // 0x28
-  f32 height; // 0x2c
-  f32 radius; // 0x30
-  f32 f34; // 0x34
-  f32 top; // 0x38
-  f32 radius_sq; // 0x3c
-  f32 f40; // 0x40
-  u8 active : 1; // 0x44:0
-  u8 visible : 1; // 0x44:1, bit 1
-  u8 b2 : 1; // 0x44:2
-  u8 reversed : 1; // 0x44:3, bit 3
-  u8 b4 : 1; // 0x44:4, bit 4
-  u8 b5 : 1; // 0x44:5, bit 5
-  u8 pad_45[0x48 - 0x45];
-  union {
-    u32 occupied_object_masks[2]; // 0x48
-    u32 bits[1]; // 0x48
-  };
-} TUBE;
 
 typedef struct TUBEPROGRESS_s {
   u32 visible[1]; // 0x00
@@ -566,10 +545,6 @@ int FUN_005e5a20(Unk5e5a20Obj *o) {
   return 0;
 }
 
-struct TubeCharModel {
-  u8 pad0[4];
-  u8 flags4;
-};
 struct GAMECHARACTERDATA_s {
   u8 pad0[0x144];
   u32 flags144;
@@ -699,16 +674,12 @@ ADDGIZMOTYPE *Tubes_RegisterGizmo(i32 type_id) {
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "apicharsys_s.h"
+#include "../gameapi/characterdata_s.h"
 struct HeadAnimCfg {
   u32 pad0;
   u32 flags; // 0x04
   u32 pad8[7];
   u8 event[4]; // 0x24
-};
-struct HeadModel {
-  u32 pad0[2];
-  HeadAnimCfg **configs; // 0x08
-  void **anims;          // 0x0c
 };
 struct HeadGameChar {
   u32 pad0[0x39];
@@ -725,12 +696,6 @@ struct HeadGameChar {
   i8 head_joint;    // 0x21d
   i8 cloak_joint;   // 0x21e
   i8 cloak_joint_2; // 0x21f
-};
-struct HeadCharData {
-  u32 pad0;
-  u32 model_flags; // 0x04
-  u32 pad8[7];
-  HeadGameChar *gc; // 0x24
 };
 
 struct APICHARSYS_s;
@@ -755,7 +720,7 @@ void AddFootSteps(GameObject_s *object) {
     return;
   }
   index = object->anim_packet.animation_index;
-  if (index == -1 || object->model_50_____->anims[index] == NULL) {
+  if (index == -1 || object->model_50_____->model_data_b[index] == NULL) {
     return;
   }
   config = object->model_50_____->configs[index];
@@ -863,10 +828,6 @@ void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5,
   }
 }
 
-struct Unk5e6220Inner {
-  char pad0[0x24];
-  char *p24;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x005e6220
@@ -875,7 +836,7 @@ void SetObjAsHeadTarget(GameObject_s *object, GameObject_s *target,
   GameObject_s *a = (GameObject_s *)object;
   GameObject_s *b = (GameObject_s *)target;
   if (a != 0 && b != 0 && b->p54_54____ != 0) {
-    i32 idx = (i8)b->p54_54____->p24[0x214];
+    i32 idx = (i8)b->p54_54____->game_24[0x214];
     if (idx != -1)
       SetHeadTarget(a, (nuvec_s *)((char *)b + idx * 64 + 0xbc8), 3, 1.0f, 0.0f,
                     0.0f);
@@ -910,14 +871,14 @@ static void HeadMovementLegacy(GameObject_s *object) {
     animation = object->anim_packet.blend_animation_b;
     if (animation >= 0 &&
         animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-        object->model_50_____->anims[animation] != NULL &&
+        object->model_50_____->model_data_b[animation] != NULL &&
         (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
       allowed = 0;
     } else {
       animation = object->anim_packet.blend_animation_a;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->anims[animation] != NULL &&
+          object->model_50_____->model_data_b[animation] != NULL &&
           (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       }
@@ -926,7 +887,7 @@ static void HeadMovementLegacy(GameObject_s *object) {
     animation = object->anim_packet.animation_index;
     if (animation >= 0 &&
         animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-        object->model_50_____->anims[animation] != NULL &&
+        object->model_50_____->model_data_b[animation] != NULL &&
         (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
       allowed = 0;
     }
@@ -1016,14 +977,14 @@ static void HeadMovementAlternate(GameObject_s *object) {
       animation = object->anim_packet.blend_animation_b;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->anims[animation] != NULL &&
+          object->model_50_____->model_data_b[animation] != NULL &&
           (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->anim_packet.blend_animation_a;
         if (animation >= 0 &&
             animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-            object->model_50_____->anims[animation] != NULL &&
+            object->model_50_____->model_data_b[animation] != NULL &&
             (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
           allowed = 0;
         }
@@ -1032,7 +993,7 @@ static void HeadMovementAlternate(GameObject_s *object) {
       animation = object->anim_packet.animation_index;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->anims[animation] != NULL &&
+          object->model_50_____->model_data_b[animation] != NULL &&
           (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       }
@@ -1127,14 +1088,14 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       animation = object->anim_packet.blend_animation_b;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->anims[animation] != NULL &&
+          object->model_50_____->model_data_b[animation] != NULL &&
           (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->anim_packet.blend_animation_a;
         if (animation >= 0 &&
             animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-            object->model_50_____->anims[animation] != NULL &&
+            object->model_50_____->model_data_b[animation] != NULL &&
             (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
           allowed = 0;
         }
@@ -1143,7 +1104,7 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       animation = object->anim_packet.animation_index;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->anims[animation] != NULL &&
+          object->model_50_____->model_data_b[animation] != NULL &&
           (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
         allowed = 0;
       }

@@ -61,7 +61,7 @@ struct AIPATHCNX_s {               // size 0x28
   u8 pad_24[0x28 - 0x24];
 };
 
-struct UnkCnxView;
+struct AIPATHCNX_s;
 struct AIPATHNODE_s {          // size 0x5c
   char *name; // 0x0
   NUVEC position; // 0x4
@@ -81,8 +81,9 @@ struct AIPATHNODE_s {          // size 0x5c
   u8 pad_31[0x34 - 0x31];
   union {
     AIPATHCNX_s **connections; // 0x34
-    UnkCnxView **connections_34; // 0x34
+    AIPATHCNX_s **connections_34; // 0x34
     u32 **flags_list; // 0x34, entries whose words 0 and 1 may carry bit 0x4000
+    int **ptrs; // 0x34
   };
   f32 distance_cache[2]; // 0x38
   union {
@@ -96,7 +97,7 @@ struct AIPATHNODE_s {          // size 0x5c
   };
 };
 
-struct Unk6acb00Entry;
+struct AIPATHNODE_s;
 struct AIPATH_s {                   // size 0xa8
   char name[0x10]; // 0x0
   u8 node_count; // 0x10
@@ -127,7 +128,7 @@ struct AIPATH_s {                   // size 0xa8
   union {
     AIPATHNODE_s *nodes; // 0x7c
     u8 *nodes_7c; // 0x7c, stride 0x5c
-    Unk6acb00Entry *entries; // 0x7c
+    AIPATHNODE_s *entries; // 0x7c
   };
   union {
     AIPATHCNX_s *connections; // 0x80
@@ -146,13 +147,28 @@ struct AIPATHSPECIALROUTE_s { // size 0x8
   AIPATH_s **paths; // 0x4
 };
 
+struct Unk473da0Inner;
+struct AiMaskGroup;
+struct BugRouteLink6ac580;
 struct AIPATHSYS_s {                    // size 0x10
-  u8 path_count;                        // 0x00
-  u8 pad01;                             // 0x01
-  u16 special_route_count;              // 0x02
-  AIPATH_s **paths;                     // 0x04
-  AIPATH_s *active_path;                // 0x08
-  AIPATHSPECIALROUTE_s *special_routes; // 0x0c
+  u8 path_count; // 0x0
+  u8 pad_1[0x2 - 0x1];
+  u16 special_route_count; // 0x2
+  union {
+    AIPATH_s **paths; // 0x4
+    void **paths_4; // 0x4
+    AiMaskGroup **groups; // 0x4
+    char **names; // 0x4
+  };
+  union {
+    AIPATH_s *active_path; // 0x8
+    Unk473da0Inner *inner; // 0x8
+    char *current; // 0x8
+  };
+  union {
+    AIPATHSPECIALROUTE_s *special_routes; // 0xc
+    BugRouteLink6ac580 *links; // 0xc
+  };
 };
 
 // Per-character route cursor. This type is shared by the AI runtime packet,
@@ -182,8 +198,8 @@ typedef struct AIPATHINFO_s {
   u32 unk_0x18; // Batman only: copied as 7 dwords (rep movsd), role unknown
 } AIPATHINFO;
 
-struct Unk508840Table;
-struct Unk0050d450Owner;
+struct AISYS_s;
+struct AISYS_s;
 struct AIAREA_s {        // size 0x40
   char name[0x10]; // 0x0
   nuvec_s position; // 0x10
@@ -196,8 +212,8 @@ struct AIAREA_s {        // size 0x40
   u8 pad_2c[0x38 - 0x2c];
   union {
     AISYS_s *system; // 0x38
-    Unk508840Table *f38; // 0x38
-    Unk0050d450Owner *f38_38; // 0x38
+    AISYS_s *f38; // 0x38
+    AISYS_s *f38_38; // 0x38
   };
   u8 pad_3c[0x40 - 0x3c];
 };
@@ -450,15 +466,16 @@ struct AIANTINODE {            // size 0x58
 struct MGO_Area_s;
 struct MGO_Creature_s;
 struct GameObject_s;
-struct AiMaskList;
-struct Ai447fb0PathSys;
-struct Unk473da0Mid;
-struct AiMaskHolder;
-struct Unk6a42c0Pos;
-struct BugRouteMap6ac580;
-struct Unk6a63a0List;
-struct Ai446990PathSys;
+struct AIPATHSYS_s;
+struct AIPATHSYS_s;
+struct AIPATHSYS_s;
+struct GameObject_s;
+struct GameObject_s;
+struct AIPATHSYS_s;
+struct AIPATHSYS_s;
+struct AIPATHSYS_s;
 struct Unk4467c0Area;
+struct Unk5e1f10Mid;
 struct AISYS_s {                // size 0x16a4
   void *storage; // 0x0
   VARIPTR storage_end; // 0x4
@@ -477,9 +494,9 @@ struct AISYS_s {                // size 0x16a4
       };
       union {
         AIPATHSYS_s *path_sys; // 0x21c
-        AiMaskList *list; // 0x21c
-        Ai447fb0PathSys *path_sys_21c; // 0x21c
-        Unk473da0Mid *mid; // 0x21c
+        AIPATHSYS_s *list; // 0x21c
+        AIPATHSYS_s *path_sys_21c; // 0x21c
+        AIPATHSYS_s *mid; // 0x21c
       };
       i32 creature_count; // 0x220
       union {
@@ -493,15 +510,19 @@ struct AISYS_s {                // size 0x16a4
     };
     struct {
       u8 pad_10__[0x21c - 0x10];
-      BugRouteMap6ac580 *map; // 0x21c
+      AIPATHSYS_s *map; // 0x21c
     };
     struct {
       u8 pad_10___[0x21c - 0x10];
-      Unk6a63a0List *list_21c; // 0x21c
+      AIPATHSYS_s *list_21c; // 0x21c
     };
     struct {
       u8 pad_10____[0x21c - 0x10];
-      Ai446990PathSys *path_sys_21c_; // 0x21c
+      AIPATHSYS_s *path_sys_21c_; // 0x21c
+    };
+    struct {
+      u8 pad_10_____[0x21c - 0x10];
+      Unk5e1f10Mid *mid_21c; // 0x21c
     };
   };
   union {
@@ -532,14 +553,16 @@ struct AISYS_s {                // size 0x16a4
   union {
     APIOBJECT_s *player_1; // 0x1698
     GameObject_s *player_1_1698; // 0x1698
-    AiMaskHolder *h1; // 0x1698
-    Unk6a42c0Pos *p1698; // 0x1698
+    GameObject_s *h1; // 0x1698
+    GameObject_s *p1698; // 0x1698
+    i32 f1698; // 0x1698
   };
   union {
     APIOBJECT_s *player_2; // 0x169c
     GameObject_s *player_2_169c; // 0x169c
-    AiMaskHolder *h2; // 0x169c
-    Unk6a42c0Pos *p169c; // 0x169c
+    GameObject_s *h2; // 0x169c
+    GameObject_s *p169c; // 0x169c
+    i32 f169c; // 0x169c
   };
   nugscn_s *scene; // 0x16a0
 };
@@ -683,7 +706,7 @@ struct Unk6ac2b0Node;
 struct BugRouteGraph6ac580;
 struct BugRoutePair6ac580;
 struct AIRoutePathView;
-struct Unk6ac760Mgr;
+struct BugRouteGraph6ac580;
 struct Unk6ad660Inner;
 struct Unk6ad660Vec {
   i32 x, y, z;
@@ -739,7 +762,7 @@ struct AIPACKET_s {                // size 0x29c
         Unk6ac2b0Node *ctx; // 0x158
         BugRouteGraph6ac580 *graph; // 0x158
         struct {
-          Unk6ac760Mgr *mgr; // 0x158
+          BugRouteGraph6ac580 *mgr; // 0x158
           BugRoutePair6ac580 *pair; // 0x15c
         };
         struct {

@@ -1244,11 +1244,6 @@ struct StatusMiniKitCache64 {
   StatusPiece64 *piece;
   i32 active;
 };
-struct StatusObject64 {
-  char pad0[0xe];
-  u8 exists;
-  u8 padf;
-};
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
@@ -1365,7 +1360,7 @@ void FUN_0064e8a0(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
           &((WORLDINFO_s *)WORLD)->pieces[index];
       g_unk00ad15b0[index].active = 1;
     }
-    if (((WORLDINFO_s *)WORLD)->objects[g_unk00967730].exists != 0) {
+    if (((WORLDINFO_s *)WORLD)->objects[g_unk00967730].active != 0) {
       DrawPanel3DObjectMtxNoAlpha(
           (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->pieces[index],
           (numtx_s *)&matrix);
@@ -1461,7 +1456,7 @@ void FUN_0064ef10(i32 count, i32 id) {
       icon = qrand() / 0x4000 + g_unk0093e348[id].model_id;
     }
     if (icon == -1 ||
-        ((WORLDINFO_s *)WORLD)->objects[icon].exists == 0) {
+        ((WORLDINFO_s *)WORLD)->objects[icon].active == 0) {
       continue;
     }
     for (i32 coin = 0; coin < 5; ++coin) {
@@ -2350,7 +2345,7 @@ void FUN_00650790(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
       g_unk00ad15b0[index].piece = &world->minikit[area].pieces[index];
       g_unk00ad15b0[index].active = 1;
     }
-    if (((WORLDINFO_s *)world)->objects[g_unk00967730].exists != 0) {
+    if (((WORLDINFO_s *)world)->objects[g_unk00967730].active != 0) {
       DrawPanel3DObjectMtxNoAlpha(
           (nuhspecial_s *)&world->minikit[area].pieces[index],
           (numtx_s *)&matrix);

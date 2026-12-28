@@ -16,6 +16,7 @@
 #include "terrain_unk_api.h"
 #include "timer_unk.h"
 #include "gameobject_unk.h"
+#include "gamepads_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00636e70
 static f32 NuSinApprox(i32 angle);
@@ -35,10 +36,6 @@ void Unk_InlineUser_00636e70(f32 *v, f32 a, i32 i) {
 i16 g_unk00961a64 = -1;
 i16 g_unk00961a68 = -1;
 
-struct Unk006371b0Aux {
-  char pad0[0x28];
-  f32 value;
-};
 
 
 struct Unk00637020Entry {
@@ -61,6 +58,7 @@ struct Unk636f40V3 {
 #include "unk_005cf5c0_vars.h"
 #include "../batman/worldinfo_unk.h"
 #include "anim_unk.h"
+#include "characterdata_s.h"
 struct Unk636f40Aux {
   char pad0[0x30];
   bugThing bugs;
@@ -119,10 +117,6 @@ struct Unk00637080Info {
   u8 b232;
 };
 
-struct Unk00637080Mid {
-  char pad0[0x24];
-  Unk00637080Info *info24;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00637080
@@ -177,7 +171,7 @@ i32 Unk_006370f0(f32 *pos, GameObject_s *o) {
 // FUNCTION: LEGOBATMAN 0x006371b0
 void GameObject_s::Update() {
   if (ground_flags) {
-    if (aux->value > 0.0f) {
+    if (aux->input_magnitude > 0.0f) {
       s9d0 = g_unk00961a68;
     } else {
       s9d0 = g_unk00961a64;
@@ -196,10 +190,6 @@ struct Unk637200Info {
   i16 sfx; // 0x1b8
   char pad1ba[0x232 - 0x1ba];
   u8 mask; // 0x232
-};
-struct Unk637200Mid {
-  char pad0[0x24];
-  Unk637200Info *info; // 0x24
 };
 
 
@@ -233,7 +223,7 @@ void FUN_00637200(GameObject_s *o) {
     i32 i;
     Unk00637020Entry *e = g_unk00acdb90;
     for (i = 0; i < n; i++, e++) {
-      if ((e->extra & o->mid->info->mask) != 0) {
+      if ((e->extra & o->mid->info_24__->mask) != 0) {
         f32 dx = o->v80.x - *(f32 *)&e->x;
         f32 dz = o->v80.z - *(f32 *)&e->z;
         f32 d = dx * dx + dz * dz;
@@ -272,7 +262,7 @@ void FUN_00637200(GameObject_s *o) {
       Player_ClearContext((struct GameObject_s *)o, 0);
       o->context_id = (u8)g_unk00960554;
       ((GameObject_s *)o)->Update();
-      i16 sfx = o->mid->info->sfx;
+      i16 sfx = o->mid->info_24__->sfx;
       if (sfx != -1) {
         PlaySfxById(sfx, (nuvec_s *)&o->v80.x);
       }

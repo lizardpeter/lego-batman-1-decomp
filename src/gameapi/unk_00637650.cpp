@@ -59,6 +59,7 @@ void Unk_InlineUser_unk_00637650(f32 *v, f32 a, i32 i) {
 #include "../batman/worldinfo_unk.h"
 #include "door_s.h"
 #include "tagobj.h"
+#include "../batman/leveldata_unk.h"
 
 // TCS layout, from saga-pc legoapi/actions/character/tagging.h
 typedef struct tag_transfer_s { // size 0x38
@@ -129,12 +130,6 @@ struct TakeOver00637e50 {
   u8 hitpoints; // 0x29
   u8 contact_index; // 0x2a
   u8 pad_2b[0x2c - 0x2b];
-};
-struct TagWorldInner00637c00 {
-  char pad0[0x64];
-  u32 f64;
-  char pad68[0xd8 - 0x68];
-  i8 b_d8;
 };
 // GLOBAL: LEGOBATMAN 0x00acde98
 TakeOver00637e50 g_unk00acde98[8];
@@ -301,8 +296,8 @@ void RegisterTakeOverObject(GameObject_s *obj_) {
   char *obj = (char *)obj_;
   if (!(*(u8 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) & 0x80) &&
       (*(u32 *)(obj + 0x1f8) & 0x4000) &&
-      !(((WORLDINFO_s *)WORLD)->p12c->f64 & 0x100000)) {
-    i32 v = ((WORLDINFO_s *)WORLD)->p12c->b_d8;
+      !(((WORLDINFO_s *)WORLD)->p12c->flags & 0x100000)) {
+    i32 v = ((WORLDINFO_s *)WORLD)->p12c->area_level_index;
     if (g_unk00ace068 < 8 && (*(u32 *)(obj + 0x1f8) & 0x400)) {
       i32 i;
       for (i = 0; i < g_unk00ace068; i++) {
@@ -342,7 +337,7 @@ void FUN_00637cf0(void) {
   if (netclient != 0) {
     return;
   }
-  level = ((WORLDINFO_s *)WORLD)->p12c->b_d8;
+  level = ((WORLDINFO_s *)WORLD)->p12c->area_level_index;
   for (index = 0; index < g_unk00ace068; ++index) {
     object = takeoverobjects[index].object;
     if (object == NULL) {
@@ -387,7 +382,7 @@ void TakeOverGameObject(GameObject_s *rider, GameObject_s *vehicle,
 void FUN_00637e50(i32 restore_progress) {
   if (netclient != 0)
     return;
-  i32 level = ((WORLDINFO_s *)WORLD)->p12c->b_d8;
+  i32 level = ((WORLDINFO_s *)WORLD)->p12c->area_level_index;
   TakeOver00637e50 *takeover = (TakeOver00637e50 *)g_unk00acde98;
   for (i32 i = 0; i < g_unk00ace068; ++i) {
     if (restore_progress != 0 || takeover[i].current_level != level)

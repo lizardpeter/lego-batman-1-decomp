@@ -115,6 +115,7 @@ extern GameObject_s *Obj;
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../gameapi/gizmoblowup_unk.h"
+#include "../gameapi/gizmoblowuptype_s.h"
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -158,10 +159,6 @@ struct Unk_004e29d0_Obj {
   u32 item_blowup[5];      // 0x230
   Unk_004e29d0_Info *info; // 0x244
 };
-struct Unk_004e29d0_Type {
-  u8 pad0[0x7c];
-  u32 flags; // 0x7c
-};
 
 // GLOBAL: LEGOBATMAN 0x009c5a00
 extern i32 g_unk009c5a00;
@@ -190,7 +187,7 @@ void FUN_004e29d0(Unk_004e29d0_Obj *obj) {
                          (g_unk009c5a00 == 0 && (blowup->draw_flags & 2));
           if ((blowable && (info->flags & 0x800000)) ||
               (!(g_unk009c5a00 != 0 && (blowup->draw_flags & 0x42)) &&
-               (blowup->type_b0->flags & 0x8080) && (info->flags & 2))) {
+               (blowup->type_b0->animation_flags & 0x8080) && (info->flags & 2))) {
             GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, -1, 0, NULL, 0);
           }
         }

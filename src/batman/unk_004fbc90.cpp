@@ -255,6 +255,8 @@ extern WORLDINFO_s *WORLD;
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/bolts_unk_types.h"
 #include "../gameapi/bolttypekw_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gizmoblowup_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x004fc520
 static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
@@ -274,17 +276,6 @@ static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
   }
 }
 
-// 0x12c-byte entries of the list at world+0x5230
-struct Unk004fcca0Ent {
-  char pad0[0x58];
-  f32 pos[3]; // 0x58
-  char pad64[0xa0 - 0x64];
-  u32 fa0; // 0xa0
-  u32 fa4; // 0xa4
-  char pada8[0x126 - 0xa8];
-  u16 f126; // 0x126
-  char pad128[0x12c - 0x128];
-};
 // 0x13c-byte entries of the list at world+0x47cc
 struct Unk004fcca0Anim {
   char pad0[0x1c];
@@ -299,13 +290,8 @@ struct Unk004fcca0AnimList {
   char pad4[4];
   u16 count; // 0x08
 };
-// 0x1648-byte game objects
-struct Unk004fcca0Info {
-  char pad0[0x24];
-  u8 *f24; // 0x24, byte at +0x144
-};
 struct TORPEDOPACKET;
-struct Unk004fe0c0Info;
+struct CHARACTERDATA_s;
 struct nupad_s;
 
 // GLOBAL: LEGOBATMAN 0x009364c4
@@ -496,16 +482,16 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
   best = radius;
   if (self == 0 || self->player_index != -1) {
     for (i = 0; i < world->gizmo_blowup_count; i++) {
-      Unk004fcca0Ent *e = &world->list_5230[i];
-      if ((e->fa0 & 0x4000) && (e->fa0 & 0x8000) && !(e->fa0 & 1) &&
-          (e->fa0 & 0x800000) && (e->fa4 & 0x1000000)) {
+      GIZMOBLOWUP_s *e = &world->list_5230[i];
+      if ((e->flags & 0x4000) && (e->flags & 0x8000) && !(e->flags & 1) &&
+          (e->flags & 0x800000) && (e->draw_flags & 0x1000000)) {
         if ((e->f126 & 7) == 0 ||
             ((e->f126 & 7) == g_unk009ce590 && mask & 0x4000000000ULL) ||
             ((e->f126 & 7) == g_unk009ce591 && mask & 0x8000000000ULL) ||
             ((e->f126 & 7) == g_unk009ce592 && mask & 0x10000000000ULL) ||
             ((e->f126 & 7) == g_unk009ce593 && mask & 0x20000000000ULL)) {
           nuvec_s tmp;
-          d = NuVecDistSqr((nuvec_s *)e->pos, pos, &tmp);
+          d = NuVecDistSqr((nuvec_s *)e->pos_58, pos, &tmp);
           if (d < best) {
             best = d;
             result = e;
@@ -1021,12 +1007,6 @@ extern f32 AreaPickupScale;
 f32 g_unk00960ce8 = 4.0f;
 
 
-struct Unk004fe0c0Info {
-  char pad0[4];
-  u8 f4; // 0x04
-  char pad5[0x24 - 5];
-  u8 *f24; // 0x24, byte at +0x144
-};
 
 extern i32 VehicleArea;
 
@@ -1172,8 +1152,8 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
         (WORLDINFO_s *)WORLD, &obj->v80, &distance);
     if (machine != NULL && (machine->flags & 1) != 0 &&
         (machine->type == 0 ||
-         (machine->type == 1 && (obj->f54_54_54->f4 & 4) == 0) ||
-         (machine->type == 2 && (obj->f54_54_54->f4 & 4) != 0))) {
+         (machine->type == 1 && (obj->f54_54_54->flags4 & 4) == 0) ||
+         (machine->type == 2 && (obj->f54_54_54->flags4 & 4) != 0))) {
       if (distance < g_unk0093e824 ||
           ((machine->flags & 8) != 0 && distance < g_unk009c8fe8)) {
         if (distance < g_unk0093e824) {

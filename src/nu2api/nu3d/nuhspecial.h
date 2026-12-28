@@ -10,8 +10,8 @@ struct nugscn_s;
 struct nuspecial_s;
 struct NUDISPLAYSPECIAL;
 
-struct CsSpecial;
-struct Unk60c770Scene;
+struct nuspecial_s;
+struct nugscn_s;
 struct nuhspecial_s {
   union {
     struct {
@@ -28,13 +28,13 @@ struct nuhspecial_s {
     };
     i32 b_0[3]; // 0x0
     struct {
-      Unk60c770Scene *scene_0_; // 0x0
+      nugscn_s *scene_0_; // 0x0
       i32 b_4; // 0x4
       i32 c; // 0x8
     };
     struct {
       u8 pad_0[0x4 - 0x0];
-      CsSpecial *special_4; // 0x4
+      nuspecial_s *special_4; // 0x4
     };
   };
 };

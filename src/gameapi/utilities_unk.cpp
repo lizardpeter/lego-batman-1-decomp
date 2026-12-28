@@ -1769,10 +1769,6 @@ NUMTL *SolidMtl;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
 NUMTL *SolidMtl3D;
 
-struct DcoModel {
-  u8 pad0[0x14];
-  void *points_of_interest[1]; // 0x14
-};
 // GLOBAL: LEGOBATMAN 0x00ab056c
 Unk_00ab056c_s g_unk00ab056c;
 // GLOBAL: LEGOBATMAN 0x0095fd60
@@ -1782,7 +1778,7 @@ f32 dco_reflectcoord = 2000000.0f;
 // GLOBAL: LEGOBATMAN 0x00ab0588
 void *dco_gcdata;
 // GLOBAL: LEGOBATMAN 0x00ab058c
-DcoModel *dco_cmodel;
+CHARACTERMODEL_s *dco_cmodel;
 // GLOBAL: LEGOBATMAN 0x00ab0590
 i32 dco_reflectaxis;
 // GLOBAL: LEGOBATMAN 0x00ab0594
@@ -1811,7 +1807,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   i32 axis;
   i32 use_alpha;
   f32 plane;
-  DcoModel *model;
+  CHARACTERMODEL_s *model;
   numtx_s local;
   numtx_s reflected;
   nuvec_s adjustment = g_unk00ab056c.v000_2;

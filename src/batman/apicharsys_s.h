@@ -5,12 +5,12 @@
 
 struct APICHARDATA_s;
 
-struct CharSysModelData;
-struct CHARACTERMODEL_s;
-struct SecCharEnt_0062b540;
 struct CHARACTERDATA_s;
-struct Unk004e0d90CharModel;
-struct Model006125f0;
+struct CHARACTERMODEL_s;
+struct CHARACTERMODEL_s;
+struct CHARACTERDATA_s;
+struct CHARACTERMODEL_s;
+struct CHARACTERMODEL_s;
 struct APICHARSYS_s {
   union {
     u8 pad0[0x1c]; // 0x0
@@ -28,15 +28,15 @@ struct APICHARSYS_s {
     };
     struct {
       u8 pad_0__[0x18 - 0x0];
-      SecCharEnt_0062b540 *ents; // 0x18
+      CHARACTERMODEL_s *ents; // 0x18
     };
     struct {
       u8 pad_0___[0x18 - 0x0];
-      Unk004e0d90CharModel *models_18_; // 0x18
+      CHARACTERMODEL_s *models_18_; // 0x18
     };
     struct {
       u8 pad_0____[0x18 - 0x0];
-      Model006125f0 *models_18__; // 0x18
+      CHARACTERMODEL_s *models_18__; // 0x18
     };
   };
   union {
@@ -45,7 +45,7 @@ struct APICHARSYS_s {
   };
   union {
     APICHARDATA_s *char_data; // 0x20
-    CharSysModelData *char_data_20; // 0x20
+    CHARACTERDATA_s *char_data_20; // 0x20
     CHARACTERDATA_s *char_data_20_; // 0x20
   };
   u8 pad_24[0x28 - 0x24];

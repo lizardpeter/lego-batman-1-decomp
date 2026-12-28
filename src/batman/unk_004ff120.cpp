@@ -58,15 +58,12 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizmoblowup_unk.h"
 #include "worldinfo_unk.h"
+#include "../gameapi/characterdata_s.h"
 #include <stddef.h>
 
 struct TfGameCharData {
   char pad0[0x13c];
   u32 flags_13c;
-};
-struct TfCharData {
-  char pad0[0x24];
-  TfGameCharData *game_character;
 };
 
 
@@ -105,32 +102,13 @@ extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x009451c8
 i16 g_unk009451c8 = 4096;
 
-struct Tf590Item {
-  char pad0[0x58]; // 0x0
-  nuvec_s v58; // 0x58
-  u8 pad_64[0xa0 - 0x64];
-  u32 flags; // 0xa0
-  u8 fa4; // 0xa4
-  u8 pad_a5[0xb4 - 0xa5];
-  f32 fb4; // 0xb4
-  u8 pad_b8[0x122 - 0xb8];
-  union {
-    u8 f122; // 0x122
-    struct {
-      u16 f122_0 : 1; // 0x122:0
-      u16 layer : 2; // 0x122:1
-    };
-  };
-  u8 pad_124[0x128 - 0x124];
-  f32 f128; // 0x128
-};
 struct TdInner;
 
 // FUNCTION: LEGOBATMAN 0x004ff450
-static Tf590Item *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *range,
+static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *range,
                                f32 radius) {
-  Tf590Item *found;
-  Tf590Item *item;
+  GIZMOBLOWUP_s *found;
+  GIZMOBLOWUP_s *item;
   nuvec_s dir;
   nuvec_s d;
   nuvec_s lo;
@@ -153,12 +131,12 @@ static Tf590Item *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *range
     hi.z = radius + obj->v80.z;
     for (i = 0; i < world->gizmo_blowup_count; i++) {
       if ((item->flags & 1) == 0 && (item->flags & 0x800000) != 0 &&
-          (item->flags & 0x8000) != 0 && (item->fa4 & 0x10) != 0 &&
-          (item->layer == 0 || item->layer == obj->f54_54______->ch->f237) &&
-          !(item->v58.x < lo.x) && !(item->v58.x > hi.x) &&
-          !(item->v58.z < lo.z) && !(item->v58.z > hi.z) &&
-          !(item->v58.y < lo.y) && !(item->v58.y > hi.y)) {
-        dist = NuVecDistSqr(&item->v58, &obj->v80, &d);
+          (item->flags & 0x8000) != 0 && (item->ba4 & 0x10) != 0 &&
+          (item->transform_type == 0 || item->transform_type == obj->f54_54______->ch->f237) &&
+          !(item->mid_position.x < lo.x) && !(item->mid_position.x > hi.x) &&
+          !(item->mid_position.z < lo.z) && !(item->mid_position.z > hi.z) &&
+          !(item->mid_position.y < lo.y) && !(item->mid_position.y > hi.y)) {
+        dist = NuVecDistSqr(&item->mid_position, &obj->v80, &d);
         if (dist < *range) {
           if (d.x * dir.x + d.z * dir.z > 0.0) {
             *range = dist;
@@ -298,7 +276,7 @@ i32 Unk_004ffa50(u16 *action) {
   if (*action == 0x1b7) {
     GameObject_s *p = PlayerOfType_004ffa50((u16)g_unk00936454);
     if (p != 0 && (p->b1fc & 0x80) != 0) {
-      Tf590Item *item =
+      GIZMOBLOWUP_s *item =
           FUN_004ff450((GameObject_s *)p, (WORLDINFO_s *)world, &range, 2.0f);
       FzItem *freeze = Transform_FindFreezeObstacleTarget(
           (GameObject_s *)p, (WORLDINFO_s *)world, &range, 2.0f);
@@ -311,7 +289,7 @@ i32 Unk_004ffa50(u16 *action) {
   } else if (*action == 0x1b9) {
     GameObject_s *p = PlayerOfType_004ffa50(g_unk00936440);
     if (p != 0 && (p->b1fc & 0x80) != 0) {
-      Tf590Item *item =
+      GIZMOBLOWUP_s *item =
           FUN_004ff450((GameObject_s *)p, (WORLDINFO_s *)world, &range, 2.0f);
       if (item != 0 && (item->flags & 0x800000) != 0) {
         return 1;
@@ -510,7 +488,7 @@ GameObject_s *Transform_TargettedByObj(void *target) {
   for (index = 0; index < count; ++index, ++object) {
     if ((object->flags1fc & 1) && (object->flags1fc & 0x1000) &&
         object->b257 == 0 &&
-        (object->character_data_54->game_character->flags_13c & 0x1000000) != 0 &&
+        (object->character_data_54->game_character_24->flags_13c & 0x1000000) != 0 &&
         object->glow.glow_alpha > 0.0f && object->glow.glow_object == target) {
       return (GameObject_s *)object;
     }
@@ -558,10 +536,10 @@ extern i32 g_unk00960ed4;
 // FUNCTION: LEGOBATMAN 0x00500590
 void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
   f32 range;
-  Tf590Item *item;
+  GIZMOBLOWUP_s *item;
   FzItem *obstacle;
   FzItem *near_obstacle;
-  Tf590Item *near_item;
+  GIZMOBLOWUP_s *near_item;
   if (obj->character_context == 0x56) {
     f32 *pt = 0;
     i32 reached = 0;
@@ -608,14 +586,14 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
       }
     }
     if (obj->b9d9 == 4) {
-      Tf590Item *g = (Tf590Item *)obj->grapple;
-      obj->glow.glow_radius = g->f128 * g->fb4;
+      GIZMOBLOWUP_s *g = (GIZMOBLOWUP_s *)obj->grapple;
+      obj->glow.glow_radius = g->scale * g->fb4;
       FUN_0062c880((char *)obj, (i32)g, 0x25);
       if (done != 0) {
         obj->flags9e4 |= 0x40;
         NewRumble(*obj->f_112c__, 0.7f, 0);
         GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), 1.25f, 3,
-                       &((Tf590Item *)obj->grapple)->v58);
+                       &((GIZMOBLOWUP_s *)obj->grapple)->mid_position);
         GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj->grapple, 1, 8, 1, 0, 1);
         goto retarget;
       }
@@ -641,7 +619,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     }
   retarget:
     range = radius * radius;
-    item = (Tf590Item *)FUN_004ff450((GameObject_s *)obj, (WORLDINFO_s *)world, &range,
+    item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj, (WORLDINFO_s *)world, &range,
                                      radius);
     obstacle = (FzItem *)Transform_FindFreezeObstacleTarget(
         (GameObject_s *)obj, world, &range, radius);
@@ -661,8 +639,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
       obj->glow.glow_object = item;
       obj->b9d9 = 4;
       obj->glow.glow_kind = 4;
-      obj->glow.glow_position = item->v58;
-      obj->glow.glow_radius = item->f128 * item->fb4;
+      obj->glow.glow_position = item->mid_position;
+      obj->glow.glow_radius = item->scale * item->fb4;
       return;
     }
     obj->flags9e4 |= 0x40;
@@ -695,7 +673,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
   near_item = 0;
   near_obstacle = 0;
   range = radius * radius;
-  item = (Tf590Item *)FUN_004ff450((GameObject_s *)obj, (WORLDINFO_s *)world, &range,
+  item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj, (WORLDINFO_s *)world, &range,
                                    radius);
   obstacle = (FzItem *)Transform_FindFreezeObstacleTarget(
       (GameObject_s *)obj, world, &range, radius);
@@ -705,12 +683,12 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     }
     FUN_0062c880((char *)obj, (i32)item, 0x25);
     if (obj->glow.glow_object != 0 && obj->glow.glow_kind == 0x25) {
-      near_item = (Tf590Item *)FUN_0062bff0((Unk0062bf60Obj *)obj);
+      near_item = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bf60Obj *)obj);
     }
     if (near_item != item) {
       return;
     }
-    Transform_DrawTarget((near_item->f122 >> 1) & 3, 1, &near_item->v58, 1.0f,
+    Transform_DrawTarget((near_item->f122 >> 1) & 3, 1, &near_item->mid_position, 1.0f,
                          1.0f);
     if (flag == 0) {
       return;
@@ -730,8 +708,8 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     if (obj->f998 <= 0.0f) {
       obj->f998 = 2.0f;
     }
-    obj->move_angle = NuAtan2D(((Tf590Item *)obj->grapple)->v58.x - obj->v80.x,
-                        ((Tf590Item *)obj->grapple)->v58.z - obj->v80.z);
+    obj->move_angle = NuAtan2D(((GIZMOBLOWUP_s *)obj->grapple)->mid_position.x - obj->v80.x,
+                        ((GIZMOBLOWUP_s *)obj->grapple)->mid_position.z - obj->v80.z);
     if ((u16)obj->type15b0 == ((u16)g_unk00936454)) {
       Hint_SetComplete(g_unk00960e9c);
       return;

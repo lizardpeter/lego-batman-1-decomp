@@ -617,10 +617,6 @@ i16 *g_unk00962ec0 = (i16 *)&g_unk009619fc;
 extern i16 g_unk00961a04;
 // GLOBAL: LEGOBATMAN 0x00962ec4
 i16 *g_unk00962ec4 = (i16 *)&g_unk00961a04;
-struct PickSub00606430 {
-  char pad0[0xc];
-  i32 *tbl;
-};
 
 // FUNCTION: LEGOBATMAN 0x006063f0
 static void FUN_006063f0(GameObject_s *a, GameObject_s *b) {
@@ -661,18 +657,18 @@ static i32 FUN_00606430(GameObject_s *v, i32 dflt) {
   i32 n = 0;
   i32 a, b;
   if (g_unk00962eb0 && g_unk00962ebc && (a = *g_unk00962eb0) != -1 &&
-      v->p50_50__->tbl[a] != 0 && (b = *g_unk00962ebc) != -1 &&
-      v->p50_50__->tbl[b] != 0) {
+      v->p50_50__->tab[a] != 0 && (b = *g_unk00962ebc) != -1 &&
+      v->p50_50__->tab[b] != 0) {
     cand[n++] = a;
   }
   if (g_unk00962eb4 && g_unk00962ec0 && (a = *g_unk00962eb4) != -1 &&
-      v->p50_50__->tbl[a] != 0 && (b = *g_unk00962ec0) != -1 &&
-      v->p50_50__->tbl[b] != 0) {
+      v->p50_50__->tab[a] != 0 && (b = *g_unk00962ec0) != -1 &&
+      v->p50_50__->tab[b] != 0) {
     cand[n++] = a;
   }
   if (g_unk00962eb8 && g_unk00962ec4 && (a = *g_unk00962eb8) != -1 &&
-      v->p50_50__->tbl[a] != 0 && (b = *g_unk00962ec4) != -1 &&
-      v->p50_50__->tbl[b] != 0) {
+      v->p50_50__->tab[a] != 0 && (b = *g_unk00962ec4) != -1 &&
+      v->p50_50__->tab[b] != 0) {
     cand[n++] = a;
   }
   if (n > 0) {
@@ -694,8 +690,8 @@ static i32 FUN_00606520(GameObject_s *v) {
   i32 n;
   i32 i;
   i32 *tbl;
-  if (v->s9d0 != -1 && v->p50_50__->tbl[v->s9d0] != 0) {
-    tbl = v->p50_50__->tbl;
+  if (v->s9d0 != -1 && v->p50_50__->tab[v->s9d0] != 0) {
+    tbl = v->p50_50__->tab;
     for (i = 0; i < 3; i++) {
       if ((&g_unk00962eb0)[i] && v->s9d0 == *(&g_unk00962eb0)[i] &&
           (&g_unk00962ebc)[i] && *(&g_unk00962ebc)[i] != -1 &&
@@ -708,17 +704,17 @@ static i32 FUN_00606520(GameObject_s *v) {
   }
   n = 0;
   i32 a = *g_unk00962ebc;
-  if (a != -1 && v->p50_50__->tbl[a] != 0) {
+  if (a != -1 && v->p50_50__->tab[a] != 0) {
     cand[0] = a;
     n = 1;
   }
   i32 b = *g_unk00962ec0;
-  if (b != -1 && v->p50_50__->tbl[b] != 0) {
+  if (b != -1 && v->p50_50__->tab[b] != 0) {
     cand[n] = b;
     n++;
   }
   i32 c = *g_unk00962ec4;
-  if (c != -1 && v->p50_50__->tbl[c] != 0) {
+  if (c != -1 && v->p50_50__->tab[c] != 0) {
     cand[n] = c;
     n++;
   }

@@ -1374,10 +1374,6 @@ struct AREADATA_s;
 extern AREADATA_s *ADataList;
 extern int AREACOUNT;
 
-struct Unk647660Flags {
-  char pad0[0x7c];
-  u32 flags;
-};
 
 // FUNCTION: LEGOBATMAN 0x00647660
 void CharacterMiniKits_Dump(WORLDINFO_s *o) {

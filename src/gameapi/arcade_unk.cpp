@@ -312,10 +312,6 @@ void Unk_InlineUser_arcade_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct ArcPlayerB88 {
-  u32 count;
-  f32 f4;
-};
 
 // GLOBAL: LEGOBATMAN 0x00aca448
 Unk_00aca448_s g_unk00aca448;
@@ -329,7 +325,7 @@ void Arcade_AIKilled(i32 p) {
       g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
       if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->b88) {
-        ((GameObject_s *)Player[p])->b88->f4 = 1.5f;
+        ((GameObject_s *)Player[p])->b88->scale = 1.5f;
       }
       if (g_unk00aca448.f_0_2[p] >=
           ArcadeModes[HubArcadeEntries[1].index].target) {
@@ -338,13 +334,13 @@ void Arcade_AIKilled(i32 p) {
         g_unk00aca448.f_0_2[1] = 0;
         if (((GameObject_s *)Player[p == 0]) &&
             ((GameObject_s *)Player[p == 0])->b88) {
-          ((GameObject_s *)Player[p == 0])->b88->f4 = 1.5f;
+          ((GameObject_s *)Player[p == 0])->b88->scale = 1.5f;
         }
       }
     } else {
       GameAudio_PlaySfx(0x45, NULL, 0, 0);
       if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->b88) {
-        ((GameObject_s *)Player[p])->b88->f4 = 1.5f;
+        ((GameObject_s *)Player[p])->b88->scale = 1.5f;
       }
       // GLOBAL: LEGOBATMAN 0x00966914
       Arcade_NeedTwoPlayers_Scale = 1.5f;
@@ -355,7 +351,7 @@ void Arcade_AIKilled(i32 p) {
 // FUNCTION: LEGOBATMAN 0x00648850
 void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
   GameObject_s *object;
-  ArcPlayerB88 *packet;
+  COINPACKET_s *packet;
   i32 other;
   if ((player_index != 0 && player_index != 1) ||
       (ArcadeModes[HubArcadeEntries[1].index].flags & 4) == 0) {
@@ -367,17 +363,17 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
       return;
     }
     packet = object->b88;
-    if (packet->count < ArcadeModes[HubArcadeEntries[1].index].target) {
+    if (packet->coins < ArcadeModes[HubArcadeEntries[1].index].target) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);
     object = (GameObject_s *)Player[0];
     if (object != NULL && object->b88 != NULL) {
-      object->b88->count = 0;
+      object->b88->coins = 0;
     }
     object = (GameObject_s *)Player[1];
     if (object != NULL && object->b88 != NULL) {
-      object->b88->count = 0;
+      object->b88->coins = 0;
     }
     if (player_index == 0) {
       other = 1;
@@ -386,7 +382,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     }
     object = (GameObject_s *)Player[other];
     if (object != NULL && object->b88 != NULL) {
-      object->b88->f4 = 1.5f;
+      object->b88->scale = 1.5f;
     }
   } else {
     *score = previous_score;

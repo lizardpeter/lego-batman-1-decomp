@@ -88,6 +88,7 @@
 #include "../gameapi/splinepos.h"
 #include "apicharsys_s.h"
 #include "addpart_s.h"
+#include "isaliveaiunk_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad6918
 extern i32 (*AIActionParseSpeedFn)(char *str, u8 *out);
@@ -113,13 +114,6 @@ extern i32 (*g_unk00ad68fc)(i32 id);
 
 // 0xa8-byte creature origins at AISYS_s +0x224 (GameObject_s::b3c8 indexes).
 
-struct Unk_GameObject4 {
-  u8 pad0[0x120];
-  f32 radius; // 0x120, Action_BigJump jump_near_player
-  u8 pad124[0x13a - 0x124];
-  u16 route_mask; // 0x13a, bit per special route index
-  u8 route;       // 0x13c, 0xff = none
-};
 
 struct APICHARDATA_s {
   u8 pad0[4];
@@ -7717,6 +7711,7 @@ i32 Action_EndCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 #include "../gameapi/minicam_subtitle.h"
+#include "aitriggerset_s.h"
 void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add);
 
 // FUNCTION: LEGOBATMAN 0x004678a0
@@ -8478,10 +8473,6 @@ struct Unk473da0Inner {
   u8 count;
   char pad15[0x88 - 0x15];
   char *entries;
-};
-struct Unk473da0Mid {
-  char pad0[8];
-  Unk473da0Inner *inner;
 };
 
 // FUNCTION: LEGOBATMAN 0x00473da0
@@ -11629,25 +11620,7 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
 i32 GizTechno_CanUseTechno(GameObject_s *obj, TECHNO_s *techno);
 
-struct AITRIGGERTARGET_s {
-  u8 pad0[0x10];
-  nuvec_s position; // 0x10
-  u8 pad1c[4];
-  AIPATHINFO path; // 0x20
-  u8 padpath[0x44 - 0x20 - sizeof(AIPATHINFO)];
-};
 
-// 0x254-byte trigger sets at WORLDINFO_s::ai_trigger_set_sys.
-struct AITRIGGERSET_s {
-  u8 pad0[4];
-  GIZMO_s *triggers[8];         // 0x04
-  AITRIGGERTARGET_s targets[8]; // 0x24
-  u8 pad244[0x24c - 0x244];
-  u8 trigger_count; // 0x24c
-  u8 pad24d[0x250 - 0x24d];
-  u16 flags; // 0x250
-  u8 pad252[0x254 - 0x252];
-};
 
 struct AITRIGGERSETSYS_s {
   AITRIGGERSET_s sets[32];

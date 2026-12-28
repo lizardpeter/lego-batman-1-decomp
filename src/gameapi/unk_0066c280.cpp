@@ -42,6 +42,7 @@ void Unk_InlineUser_0066c280(f32 *v, f32 a, i32 i) {
 #include "../nu2api/nu3d/nuspecial.h"
 #include "area_unk.h"
 #include "utilities_unk_vars.h"
+#include "characterdata_s.h"
 #include <stddef.h>
 
 typedef struct TELEPORT_s {
@@ -812,11 +813,6 @@ void ClearInnerFlag4(ClearFlagObj *o) {
   }
 }
 
-// Partial view of a player object; only the fields FUN_0066da00 touches.
-struct Unk0066da00Data {
-  u32 u0;
-  u32 flags; // 0x04
-};
 
 
 struct GameObject_s;
@@ -836,7 +832,7 @@ i32 FUN_0066da00(i16 *id) {
         GameObject_s *o = (GameObject_s *)Player[i];
         if (o != NULL && (o->flags1fc & 1) != 0 &&
             (o->flags1fc & 0x1000) != 0 && (o->flags1fc & 0x80) != 0 &&
-            (o->data->flags & 0x40000) == 0 &&
+            (o->data->model_flags & 0x40000) == 0 &&
             FUN_0066cc20((GameObject_s *)o, 0.0f, NULL) != NULL) {
           return 1;
         }

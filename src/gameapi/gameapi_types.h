@@ -29,13 +29,13 @@ struct APIDEBRISENTRY_s {
   char name[0x10]; // 0x04
 };
 
-struct PulseDebrisEntry;
+struct APIDEBRISENTRY_s;
 struct APIDEBRISSYS_s {
   i32 named_count; // 0x0
   i32 capacity; // 0x4
   union {
     APIDEBRISENTRY_s *entries; // 0x8
-    PulseDebrisEntry *entries_8; // 0x8
+    APIDEBRISENTRY_s *entries_8; // 0x8
   };
 };
 
@@ -65,12 +65,18 @@ typedef struct AREASAVE_s {
 } AREASAVE_s;
 
 typedef struct COINPACKET_s {
-  u32 coins;              // 0x00
-  f32 scale;              // 0x04
-  u16 lastcoin;           // 0x08
-  u8 active;              // 0x0a
-  u8 field_0xb;           // 0x0b
-  f32 double_score_timer; // 0x0c
+  union {
+    u32 coins; // 0x0
+    i32 coins_0; // 0x0
+  };
+  f32 scale; // 0x4
+  union {
+    u16 lastcoin; // 0x8
+    i16 last_coin; // 0x8
+  };
+  u8 active; // 0xa
+  u8 field_0xb; // 0xb
+  f32 double_score_timer; // 0xc
 } COINPACKET;
 
 struct COLLECTID {              // size 0x1c
@@ -224,37 +230,42 @@ struct GAMEMENU_s {
   u8 pad_0x16[0xca];
 };
 
+struct GRVPickup;
+struct GRVWorld;
+struct GameObject_s;
 struct GIZMOPICKUPTYPE_s {
-  char *name;        // 0x00
-  char *sfx;         // 0x04
-  char *collect_sfx; // 0x08
-  char code;         // 0x0c
-  u8 variants;       // 0x0d
-  u8 flags;          // 0x0e
-  u8 disabled;       // 0x0f
-  i16 model_id;      // 0x10, the first of the variants
-  u16 score;         // 0x12
-  f32 f14;
-  f32 f18;
-  f32 f1c;
-  f32 f20;
+  char *name; // 0x0
+  char *sfx; // 0x4
+  char *collect_sfx; // 0x8
+  char code; // 0xc
+  u8 variants; // 0xd
+  u8 flags; // 0xe
+  u8 disabled; // 0xf
+  i16 model_id; // 0x10, the first of the variants
+  u16 score; // 0x12
+  f32 f14; // 0x14
+  f32 f18; // 0x18
+  f32 f1c; // 0x1c
+  f32 f20; // 0x20
   void (*update)(void *pickup, char *context); // 0x24
-  void (*collect)(void *pickup, char *context, i32 type, char *player,
-                  i32 player_index); // 0x28
-  i16 debris;                        // 0x2c
-  i16 overlay_model_id;              // 0x2e
-  i16 overlay_model_id2;             // 0x30
-  u8 pad_0x32[0x2];
-  f32 f34;
-  f32 f38;
+  union {
+    void (*collect)(void *pickup, char *context, i32 type, char *player, i32 player_index); // 0x28
+    void (*collect_28)(GRVWorld *world, GRVPickup *pickup, i32 a, GameObject_s *object, i32 b); // 0x28
+  };
+  i16 debris; // 0x2c
+  i16 overlay_model_id; // 0x2e
+  i16 overlay_model_id2; // 0x30
+  u8 pad_32[0x34 - 0x32];
+  f32 f34; // 0x34
+  f32 f38; // 0x38
 };
-struct Pk635180Type;
-struct GRVPickupType;
+struct GIZMOPICKUPTYPE_s;
+struct GIZMOPICKUPTYPE_s;
 struct GIZMOPICKUPSYS_s {
   union {
     GIZMOPICKUPTYPE_s *types; // 0x0
-    Pk635180Type *types_0; // 0x0
-    GRVPickupType *types_0_; // 0x0
+    GIZMOPICKUPTYPE_s *types_0; // 0x0
+    GIZMOPICKUPTYPE_s *types_0_; // 0x0
   };
   u8 *coin_types; // 0x4
   u16 count; // 0x8

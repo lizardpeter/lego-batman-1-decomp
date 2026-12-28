@@ -34,41 +34,62 @@
 #include "creaturecrate_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_00415b90_api.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gamepads_unk.h"
+#include "icondrawname.h"
 
 struct GameObject_s;
 
+struct Unk5a73d0Type;
 typedef struct TECHNO_s {
-  u8 pad0[0x40];
-  char name[0x10];  // 0x40
+  u8 pad0[0x40]; // 0x0
+  char name[0x10]; // 0x40
   nuvec_s position; // 0x50
-  nuvec_s v5c;      // 0x5c
-  f32 f68;
-  f32 f6c;                   // 0x6c
-  void *p70;                 // 0x70
-  f32 f74;                   // 0x74
-  struct TECHNOTYPE_s *type; // 0x78
-  i16 s7c;                   // 0x7c
-  u16 s7e;
-  u16 s80;
-  u8 b82;  // 0x82
-  u8 b83;  // 0x83
+  nuvec_s v5c; // 0x5c
+  f32 f68; // 0x68
+  f32 f6c; // 0x6c
+  void *p70; // 0x70
+  f32 f74; // 0x74
+  union {
+    struct TECHNOTYPE_s *type; // 0x78
+    Unk5a73d0Type *type_78; // 0x78
+  };
+  i16 s7c; // 0x7c
+  union {
+    u16 s7e; // 0x7e
+    i16 s7e_7e; // 0x7e
+  };
+  union {
+    u16 s80; // 0x80
+    i16 s80_80; // 0x80
+  };
+  u8 b82; // 0x82
+  u8 b83; // 0x83
   i32 i84; // 0x84
-  u16 s88;
-  u8 pad8a;
-  u8 active : 1;  // 0x8b
-  u8 visible : 1; // 0x8b bit 1
-  u8 b2 : 1;
-  u8 b3 : 1;
-  u8 done : 1; // 0x8b bit 4
-  u8 b5 : 1;
-  char name8c[0x10];        // 0x8c
-  char name9c[0x1c];        // 0x9c
+  union {
+    u16 s88; // 0x88
+    i16 s88_88; // 0x88
+  };
+  u8 pad_8a[0x8b - 0x8a];
+  union {
+    struct {
+      u8 active : 1; // 0x8b:0
+      u8 visible : 1; // 0x8b:1, bit 1
+      u8 b2 : 1; // 0x8b:2
+      u8 b3 : 1; // 0x8b:3
+      u8 done : 1; // 0x8b:4, bit 4
+      u8 b5 : 1; // 0x8b:5
+    };
+    u8 flags8b; // 0x8b
+  };
+  char name8c[0x10]; // 0x8c
+  char name9c[0x1c]; // 0x9c
   struct GameObject_s *pb8; // 0xb8
-  f32 fbc;
-  f32 fc0;
-  f32 fc4;  // 0xc4
+  f32 fbc; // 0xbc
+  f32 fc0; // 0xc0
+  f32 fc4; // 0xc4
   i16 inst; // 0xc8, pickup platform instance, -1 when hidden
-  u8 padca[0xcc - 0xca];
+  u8 pad_ca[0xcc - 0xca];
 } TECHNO;
 
 typedef struct TECHNOPROGRESS_s {
@@ -305,14 +326,6 @@ struct TechnoViewInfo {
   char pad13d[0x148 - 0x13d];
   u32 f148;
 };
-struct TechnoViewOwner {
-  char pad0[0x24];
-  TechnoViewInfo *info;
-};
-struct TechnoViewExtra {
-  char pad0[0x14];
-  u8 f14;
-};
 
 struct Unk5a7010World {
   char pad0[0x51ec];
@@ -346,11 +359,11 @@ i32 GizTechno_CanUseTechno(GameObject_s *world, TechnoViewTech *techno) {
     if (flags & 2) {
       if (world->extra && (world->extra->f14 & 0x20))
         return 1;
-      return world->owner->info->f13c & 1;
+      return world->owner->info_24->f13c & 1;
     }
     if (!(flags & 0x80))
       return 1;
-    return (world->owner->info->f148 >> 26) & 1;
+    return (world->owner->info_24->f148 >> 26) & 1;
   }
   return 0;
 }
@@ -434,11 +447,6 @@ Unk5a7140Ent *FindNearestTechno(Unk5a7140World *world, f32 *pos,
   return res;
 }
 
-struct Unk5a73d0Special {
-  char pad0[0xe];
-  u8 active;
-  char padf;
-};
 struct Unk5a73d0SlotA {
   i16 id;
   i8 axis;
@@ -466,32 +474,6 @@ struct Unk5a73d0PlayerRec {
   u32 f13c;
   char pad140[0x148 - 0x140];
   u32 f148;
-};
-struct Unk5a73d0PlayerMid {
-  char pad0[0x24];
-  Unk5a73d0PlayerRec *rec;
-};
-struct Unk5a73d0Link {
-  char pad0[0x14];
-  u8 b14;
-};
-struct Unk5a73d0Ent {
-  char pad0[0x50];
-  nuvec_s p50;
-  nuvec_s p5c;
-  f32 f68;
-  char pad6c[0x78 - 0x6c];
-  Unk5a73d0Type *type;
-  i16 s7c;
-  i16 s7e;
-  i16 s80;
-  char pad82[0x88 - 0x82];
-  i16 s88;
-  char pad8a;
-  u8 flags8b;
-  char pad8c[0xc0 - 0x8c];
-  f32 fc0;
-  char padc4[0xcc - 0xc4];
 };
 
 struct GameObject_s;
@@ -537,39 +519,39 @@ void Technos_EarlyUpdate(Unk5a7010World *world, void *, f32) {
 // FUNCTION: LEGOBATMAN 0x005a7310
 // ent in ecx and index in eax: custom convention, reproduces only as a static
 // function with a caller in this file.
-static void FUN_005a7310(Unk5a73d0Ent *ent, i32 index, void *mtx) {
+static void FUN_005a7310(TECHNO_s *ent, i32 index, void *mtx) {
   i32 off = index * sizeof(Unk5a73d0SlotA);
-  i8 axis = ent->type->a[index].axis;
-  char *slot = (char *)ent->type + off;
+  i8 axis = ent->type_78->a[index].axis;
+  char *slot = (char *)ent->type_78 + off;
   if (axis != 0) {
     u16 turn;
     if (axis < 0) {
-      turn = -(*(u8 *)(slot + 0x1f) * ent->s88);
+      turn = -(*(u8 *)(slot + 0x1f) * ent->s88_88);
     } else {
-      turn = *(u8 *)(slot + 0x1f) * ent->s88;
+      turn = *(u8 *)(slot + 0x1f) * ent->s88_88;
     }
-    turn += ent->type->a[index].angle;
-    if (ent->type->a[index].axis == 1) {
+    turn += ent->type_78->a[index].angle;
+    if (ent->type_78->a[index].axis == 1) {
       NuMtxSetRotationX((numtx_s *)mtx, turn);
     } else if (axis == 2) {
       NuMtxSetRotationY((numtx_s *)mtx, turn);
     } else {
       NuMtxSetRotationZ((numtx_s *)mtx, turn);
     }
-    NuMtxTranslate((numtx_s *)mtx, &ent->type->a[index].v);
+    NuMtxTranslate((numtx_s *)mtx, &ent->type_78->a[index].v);
   } else {
     NuMtxSetTranslation((numtx_s *)mtx, (nuvec_s *)(slot + 0x24));
   }
   NuMtxRotateY((numtx_s *)mtx, (u16)ent->s7c);
-  NuMtxTranslate((numtx_s *)mtx, &ent->p50);
+  NuMtxTranslate((numtx_s *)mtx, &ent->position);
 }
 
-static i32 Unk5a73d0_Wants(GameObject_s *p, Unk5a73d0Ent *ent) {
+static i32 Unk5a73d0_Wants(GameObject_s *p, TECHNO_s *ent) {
   if (p == 0)
     return 0;
-  u16 flags = ent->type->f12;
+  u16 flags = ent->type_78->f12;
   if (flags & 2) {
-    if (p->link_1144 != 0 && (p->link_1144->b14 & 0x20))
+    if (p->link_1144 != 0 && (p->link_1144->f14 & 0x20))
       return 1;
     if (p->mid_54__->rec->f13c & 1)
       return 1;
@@ -584,7 +566,7 @@ static i32 Unk5a73d0_Wants(GameObject_s *p, Unk5a73d0Ent *ent) {
 
 // FUNCTION: LEGOBATMAN 0x005a73d0
 void Technos_Draw(WORLDINFO_s *world, void *, f32) {
-  Unk5a73d0Ent *ent = world->ents;
+  TECHNO_s *ent = world->ents;
   f32 mtx[16];
   f32 pulse;
   i32 n, i, a;
@@ -601,15 +583,15 @@ void Technos_Draw(WORLDINFO_s *world, void *, f32) {
     for (i = 0; i < 4; i++) {
       if (i != 3 || (ent->flags8b & 0x10)) {
         i32 off = i * sizeof(Unk5a73d0SlotA);
-        i16 id = *(i16 *)((char *)ent->type + off + 0x1c);
+        i16 id = *(i16 *)((char *)ent->type_78 + off + 0x1c);
         if (id != -1 && world->specials_2b04[id].active) {
           FUN_005a7310(ent, i, mtx);
           NuSpecialDrawAt(
               (nuhspecial_s *)&world
-                  ->specials_2b04[*(i16 *)((char *)ent->type + off + 0x1c)],
+                  ->specials_2b04[*(i16 *)((char *)ent->type_78 + off + 0x1c)],
               (numtx_s *)mtx);
           if (i == 3 && (ent->flags8b & 1)) {
-            i32 id16 = ent->type->id16;
+            i32 id16 = ent->type_78->id16;
             if (id16 != -1 && world->specials_2b04[id16].active)
               NuSpecialDrawAtAlpha((nuhspecial_s *)&world->specials_2b04[id16],
                                    (numtx_s *)mtx, pulse);
@@ -618,24 +600,24 @@ void Technos_Draw(WORLDINFO_s *world, void *, f32) {
       }
     }
     for (i = 0; i < 2; i++) {
-      i16 id = ent->type->b[i].id;
+      i16 id = ent->type_78->b[i].id;
       if (id != -1 && world->specials_2b04[id].active) {
         a = (i32)((1.0 -
                    (NuSinApprox(0x4000 - (i32)(ent->f68 * -32768.0)) + 1.0f) *
                        0.5) *
                   29127.0);
         NuMtxSetRotationY((numtx_s *)mtx, i != 0 ? -a : a);
-        NuMtxTranslate((numtx_s *)mtx, &ent->type->b[i].v);
+        NuMtxTranslate((numtx_s *)mtx, &ent->type_78->b[i].v);
         NuMtxRotateY((numtx_s *)mtx, (u16)ent->s7c);
-        NuVecAdd((nuvec_s *)&mtx[12], (nuvec_s *)&mtx[12], &ent->p50);
-        NuSpecialDrawAt((nuhspecial_s *)&world->specials_2b04[ent->type->b[i].id],
+        NuVecAdd((nuvec_s *)&mtx[12], (nuvec_s *)&mtx[12], &ent->position);
+        NuSpecialDrawAt((nuhspecial_s *)&world->specials_2b04[ent->type_78->b[i].id],
                         (numtx_s *)mtx);
       }
     }
     if (ent->fc0 > 0.0f) {
       if (Unk5a73d0_Wants(((GameObject_s *)Player[0]), ent) ||
           Unk5a73d0_Wants(((GameObject_s *)((JObj *)Player[1])), ent)) {
-        FloorTarget_Draw((WORLDINFO_s *)world, &ent->p5c, ent->s7e, ent->s80,
+        FloorTarget_Draw((WORLDINFO_s *)world, &ent->v5c, ent->s7e_7e, ent->s80_80,
                          ent->fc0, 1.0f, -1, -1);
       }
     }
@@ -959,14 +941,6 @@ struct TechnoHoldType {
   i16 action; // 0x10
   u8 flags;   // 0x12
 };
-struct TechnoHoldAnims {
-  u8 pad0[0xc];
-  i32 *anims; // 0x0c
-};
-struct TechnoHoldPad {
-  u32 pad0[2];
-  u32 pressed; // 0x08
-};
 struct TechnoHoldEffect {
   i32 id;
   i32 unk[4];
@@ -1055,13 +1029,13 @@ void FUN_005a8400(Unk5a7140World *world, GameObject_s *player) {
         }
         player->techno_9bc->player = player;
         player->techno_9bc->near_player = 1;
-        if (player->model_50___->anims[player->s9d0] != 0 &&
+        if (player->model_50___->tab[player->s9d0] != 0 &&
             AnimPlaying((ANIMPACKET_s *)player->anim_packet_8, player->s9d0, 1,
                         0) == 0) {
           return;
         }
         GameAudio_PlaySfx(0xb3, &player->v80, 0, 0);
-        if (!(player->f_112c______->pressed & ((u32)GAMEPAD_TAG))) {
+        if (!(player->f_112c______->buttons_pressed & ((u32)GAMEPAD_TAG))) {
           techno = player->techno_9bc;
           if (GizTechno_CanUseTechno((GameObject_s *)player,
                                      (TechnoViewTech *)techno) &&
@@ -1114,7 +1088,7 @@ void FUN_005a8400(Unk5a7140World *world, GameObject_s *player) {
       dist = NuVecDistSqr((nuvec_s *)(char *)&player->lower_position,
                           (nuvec_s *)(char *)&techno->stand_pos, 0);
       if (techno->built && dist < radius * radius &&
-          ((player->f_112c______->pressed & ((u32)GAMEPAD_SPECIAL)) ||
+          ((player->f_112c______->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) ||
            player->use_action == 2)) {
         if (Unk5a7b30((Unk5a7140Ent *)techno)) {
           player->context_id = (i8)LEGOCONTEXT_TECHNO;
@@ -1153,7 +1127,7 @@ void FUN_005a8400(Unk5a7140World *world, GameObject_s *player) {
         } else {
           GameAudio_PlaySfx(0x45, &techno->pos, 0, 0);
         }
-      } else if ((player->f_112c______->pressed & ((u32)GAMEPAD_SPECIAL)) &&
+      } else if ((player->f_112c______->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) &&
                  !techno->built && techno->near_player &&
                  (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)player) &
                   0x200)) {

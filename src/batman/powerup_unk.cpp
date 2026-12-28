@@ -338,11 +338,6 @@ struct Unk48bf70Msg {
   char pade8[0x101 - 0xe8];
   i8 player_index;
 };
-struct Unk48bf70Packet {
-  u32 coins;
-  f32 scale;
-  i16 last_coin;
-};
 struct MENU;
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
 void SetBonusWinner(i32 player);
@@ -467,10 +462,6 @@ static void FUN_0048c8e0(void *message) {
 struct CoinPlayerView {
   char pad0[0x1fc];
   u8 flags_1fc;
-};
-struct CoinMultPacket {
-  char pad0[0xa];
-  u8 multiplier;
 };
 struct CHEAT_s;
 struct GameObject_s;
@@ -610,20 +601,20 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   if (object != 0 && ((GameObject_s *)object)->packet_b88 != 0) {
     i32 req = 0;
     if (((u32)g_unk009cca68) & (1 << player_index)) {
-      req = ((GameObject_s *)object)->packet_b88->multiplier > 5
-                ? ((GameObject_s *)object)->packet_b88->multiplier
+      req = ((GameObject_s *)object)->packet_b88->active > 5
+                ? ((GameObject_s *)object)->packet_b88->active
                 : 5;
     } else if (g_unk00960b0c != -1 && Cheat_IsOn(&Cheat[g_unk00960b0c])) {
-      req = ((GameObject_s *)object)->packet_b88->multiplier > 3
-                ? ((GameObject_s *)object)->packet_b88->multiplier
+      req = ((GameObject_s *)object)->packet_b88->active > 3
+                ? ((GameObject_s *)object)->packet_b88->active
                 : 3;
-    } else if (((GameObject_s *)object)->packet_b88->multiplier > 1) {
-      req = ((GameObject_s *)object)->packet_b88->multiplier;
+    } else if (((GameObject_s *)object)->packet_b88->active > 1) {
+      req = ((GameObject_s *)object)->packet_b88->active;
     }
     if (req > 0) {
       if (g_9c5a04 == 0 && g_unk009c5a00 == 0) {
-        multiplier = ((GameObject_s *)object)->packet_b88->multiplier;
-        message.score *= ((GameObject_s *)object)->packet_b88->multiplier;
+        multiplier = ((GameObject_s *)object)->packet_b88->active;
+        message.score *= ((GameObject_s *)object)->packet_b88->active;
         ScoreMultiplier_IncrementMultiplier(object, 1, req, 0.5f);
       } else {
         message.score = message.score + message.score;

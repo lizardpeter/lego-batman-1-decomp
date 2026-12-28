@@ -45,6 +45,7 @@
 #include "apicharsys_s.h"
 #include "torpedopacket.h"
 #include "../gameapi/ai/aisys_unk.h"
+#include "../gameapi/characterdata_s.h"
 extern i32 VehicleArea;
 f32 DrawGameObjectsVehicleFarClip = 50.0f;
 f32 DrawGameObjectsFarClip = 20.0f;
@@ -70,10 +71,6 @@ struct MISSIONSYS_s;
 struct Unk0042Char24 {
   char pad0[0xb0];
   f32 run_speed; // 0xb0
-};
-struct Unk0042Char {
-  char pad0[0x24];
-  Unk0042Char24 *game; // 0x24
 };
 struct Unk0042Area {
   char pad0[0x7c];
@@ -155,13 +152,6 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
   return 0;
 }
 
-struct CharSysModelData {
-  char pad0[4];
-  u32 model_flags;
-  char pad8[0x24 - 8];
-  char *game; // 0x24
-  char pad28[0x48 - 0x28];
-};
 struct APICHARSYS_s;
 GameObject_s *AddGameObject();
 
@@ -178,12 +168,6 @@ GameObject_s *FUN_0042d1c0(u32 idx, void *arg) {
   return 0;
 }
 
-struct Unk42d220Score {
-  i32 coins;
-  i32 pad4;
-  u16 last_coin; // 8
-  char padA[0x10 - 0xa];
-};
 struct Unk42d220Story {
   u16 model_id;
   u16 pad;
@@ -218,7 +202,7 @@ extern u32 g_unk009c5880[8];
 // GLOBAL: LEGOBATMAN 0x009cdd08
 u8 g_unk009cdd08[8];
 // GLOBAL: LEGOBATMAN 0x009c594c
-Unk42d220Score g_unk009c594c[2];
+COINPACKET_s g_unk009c594c[2];
 // GLOBAL: LEGOBATMAN 0x009631f0
 extern i32 g_unk009631f0;
 // GLOBAL: LEGOBATMAN 0x009c62d8
@@ -323,16 +307,16 @@ void Players_Init() {
         object->f15ac = 0;
       }
       object->view_distance = *(
-          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game +
+          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game_24 +
                  0xf8);
       object->hear_distance = *(
-          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game +
+          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game_24 +
                  0xfc);
       object->max_view_height = *(
-          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game +
+          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game_24 +
                  0x100);
       object->min_view_height = *(
-          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game +
+          f32 *)(((APICHARSYS_s *)apicharsys)->char_data_20[object->type15b0].game_24 +
                  0x104);
       object->flags480 &= ~0x5000u;
       object->flags140c &= ~0x801fu;
@@ -361,11 +345,11 @@ void Players_Init() {
   for (index = 0; index < 2; ++index) {
     if (PLAYER(index) != 0) {
       PLAYER(index)->score = &g_unk009c594c[index];
-      PLAYER(index)->score->last_coin = (*(u16 *)&g_unk009631f0);
+      PLAYER(index)->score->lastcoin = (*(u16 *)&g_unk009631f0);
       if (g_unk009629c4 == g_unk00aca34c) {
-        PLAYER(index)->score->coins = PlayerProgress[index].coins;
+        PLAYER(index)->score->coins_0 = PlayerProgress[index].coins;
       } else {
-        PLAYER(index)->score->coins = 0;
+        PLAYER(index)->score->coins_0 = 0;
       }
       PLAYER(index)->fb8c_b8c = g_unk009c62d8[index];
       PLAYER(index)->fb94 = g_unk009be678.f_c80[index];
@@ -504,10 +488,6 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 struct JObj;
 
-struct Unk42ddb0Fl {
-  u32 f0;
-  u32 f4;
-};
 
 struct Unk_0042dda0_s {
   u8 unk_00[0x30];
@@ -521,9 +501,9 @@ i32 Unk_0042dda0_s::Get() { return value; }
 // FUNCTION: LEGOBATMAN 0x0042ddb0
 // (takes the object in eax, as called by 0x42e500)
 static __declspec(noinline) void FUN_0042ddb0(GameObject_s *o) {
-  Unk42ddb0Fl *fl = o->f54_54__;
+  CHARACTERDATA_s *fl = o->f54_54__;
   o->character_context = 0x23;
-  if (fl->f4 & 0x2000)
+  if (fl->model_flags & 0x2000)
     o->h9d0 = 1;
   else
     o->h9d0 = 5;
@@ -579,13 +559,9 @@ struct Unk42def0Fl148 {
   };
   u32 flags148; // 0x148
 };
-struct Unk42def0Mid {
-  char pad0[0x24];
-  Unk42def0Fl148 *p24;
-};
 struct Unk42def0B {
   char pad0[0x54];
-  Unk42def0Mid *f54;
+  CHARACTERDATA_s *f54;
   char pad1[0x9db - 0x58];
   u8 f9db;
 };

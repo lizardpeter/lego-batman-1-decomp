@@ -78,6 +78,8 @@
 #include "../gameapi/gamemsg_unk.h"
 #include "worldinfo_unk.h"
 #include "episodesave_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gamepads_unk.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -1950,8 +1952,8 @@ extern AREADATA_s *g_unk00940990_Default_9ca8fc;
 // GLOBAL: LEGOBATMAN 0x009ca908
 extern AREADATA_s *g_unk00940990_Default_9ca908;
 // GLOBAL: LEGOBATMAN 0x009ca900
-struct CableWorldInner;
-extern CableWorldInner *g_unk009ca900;
+struct AREADATA_s;
+extern AREADATA_s *g_unk009ca900;
 // GLOBAL: LEGOBATMAN 0x00937928
 Unk004e59a0Ent g_unk00937928[55] = {
     {860, 0, -1},
@@ -3075,20 +3077,10 @@ extern u16 temp_xrot;
 extern u16 temp_yrot;
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 
-struct SplashPadView {
-  nupad_s *pad;
-};
 struct ShadowEd00439fd0;
 extern WORLDINFO_s *WORLD;
 extern i32 g_unk009665f0;
 
-struct Fun4396c0Inner {
-  char pad0[0x24];
-  struct {
-    char pad[0x13c];
-    u32 f13c;
-  } *c;
-};
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -3216,8 +3208,8 @@ void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag) {
   AddGameDebrisXYZ((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, type,
                    pos->x, obj->f220, pos->z);
   GameAudio_PlaySfx(s2, &obj->v80, 0, 0);
-  NewRumble((nupad_s *)obj->p112c_112c->pad, 0.3f, 0);
-  NewBuzzFrames((nupad_s *)obj->p112c_112c->pad, 1, 0);
+  NewRumble((nupad_s *)obj->p112c_112c->bound_pad, 0.3f, 0);
+  NewBuzzFrames((nupad_s *)obj->p112c_112c->bound_pad, 1, 0);
 }
 
 struct GameObject_s;

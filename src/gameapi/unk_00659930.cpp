@@ -36,6 +36,7 @@
 #include "gamepads_unk.h"
 #include "gizobstacle_unk.h"
 #include "spinner_s.h"
+#include "characterdata_s.h"
 
 // FUNCTION: LEGOBATMAN 0x00659930
 static f32 NuFabs(f32 f);
@@ -81,7 +82,7 @@ struct Unk0065a0a0Obj {
 extern double g_unk00851078;
 
 struct Unk00659cc0Sys;
-struct PushAnimSet;
+struct GAMEANIMSET_s;
 typedef void *(*Unk00659cc0Fn)(void *, void *);
 // GLOBAL: LEGOBATMAN 0x00ad1d58
 void *g_unk00ad1d58;
@@ -173,22 +174,15 @@ void FUN_00659c10(GameObject_s *obj) {
   }
 }
 
-struct Unk659d40Part {
-  char pad0[0x24];
-  struct {
-    char pad0[0x14c];
-    u8 f14c;
-  } *f24;
-};
 struct Unk659fb0Inner;
 struct GAMEPAD_s;
-struct PushCharacterData;
+struct CHARACTERDATA_s;
 struct GIZOBSTACLE_s;
 struct SPINNER_s;
 
 // FUNCTION: LEGOBATMAN 0x00659c90
 static void FUN_00659c90(GameObject_s *obj) {
-  if ((obj->f54_54___->f24->f14c & 4) == 0) {
+  if ((obj->f54_54___->f24_24__->f14c & 4) == 0) {
     obj->move_angle = obj->yaw58 = obj->u246 = obj->move_angle + 0x8000;
   }
   obj->context_id = (i8)0xff;
@@ -333,10 +327,6 @@ struct Unk65a100Inner {
   char pad0[0x13c];
   u32 flags13c;
 };
-struct Unk65a100Part {
-  char pad0[0x24];
-  Unk65a100Inner *f24;
-};
 struct Unk65a100Input {
   char pad0[8];
   u32 f8;
@@ -380,7 +370,7 @@ i32 FUN_0065a100(GameObject_s *obj, Unk65a100Input *input) {
       obj->context_id = (i8)0xff;
     }
   } else if ((obj->flags1fc & 0x80) == 0 ||
-             (obj->f54_54____->f24->flags13c & 0x800000) == 0 ||
+             (obj->f54_54____->f24_24___->flags13c & 0x800000) == 0 ||
              ObjLandReady((GameObject_s *)obj) == 0 ||
              (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x2000)) {
     e->timer = 0.0f;
@@ -476,10 +466,6 @@ i32 FUN_0065a100(GameObject_s *obj, Unk65a100Input *input) {
   return 0;
 }
 
-struct PushAnimSet {
-  char pad0[0x18];
-  i32 state; // 0x18: 0 = at start, 2 = at end
-};
 struct PushCharacter {
   char pad0[0xac];
   f32 walk_speed; // 0xac
@@ -502,10 +488,6 @@ struct PushCharacter {
       u32 b14c_21 : 1;
     };
   };
-};
-struct PushCharacterData {
-  char pad0[0x24];
-  PushCharacter *character; // 0x24
 };
 struct GameObject_s;
 struct ANIMPACKET_s;

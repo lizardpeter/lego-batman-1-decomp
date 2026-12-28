@@ -357,6 +357,7 @@ AIACTIONENTRY ai_builtin_actions[61] = {
 
 #include "AIBugPit_types.h"
 #include "chainnodeb.h"
+#include "../../../batman/isaliveaiunk_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4500
 AICONDITIONENTRY *ai_script_conditions;
@@ -2026,10 +2027,6 @@ struct AiSlot {
   char pad0[0x38];
   AISYS_s *owner;
 };
-struct AiMaskHolder {
-  char pad0[0x278];
-  __int64 mask;
-};
 struct AiSlotSrc {
   char pad0[0xa4];
   AiSlot *slot;
@@ -2074,10 +2071,6 @@ f32 AIUnk_DistToTarget(AIUnk6a4260Sys *sys, AIUnk6a4260Packet *packet,
   return FLT_MAX;
 }
 
-struct Unk6a42c0Pos {
-  char pad0[0x5c];
-  nuvec_s pos;
-};
 struct Unk6a42c0Target {
   char pad0[0x10];
   nuvec_s pos;
@@ -2101,9 +2094,9 @@ f32 AIUnk_DistToTargets(AISYS_s *sys, Unk6a42c0Packet *packet, i32 enabled,
           goto done;
       }
       if (sys->p1698)
-        best = NuVecDistSqr(&sys->p1698->pos, &target->pos, &diff);
+        best = NuVecDistSqr(&sys->p1698->position, &target->pos, &diff);
       if (sys->p169c) {
-        f32 d = NuVecDistSqr(&sys->p169c->pos, &target->pos, &diff);
+        f32 d = NuVecDistSqr(&sys->p169c->position, &target->pos, &diff);
         if (d < best)
           best = d;
       }
@@ -2482,7 +2475,7 @@ f32 Condition_CurrentLocatorIs(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL) {
-    AiMaskHolder *object = (AiMaskHolder *)packet->owner;
+    GameObject_s *object = (GameObject_s *)packet->owner;
     if (object != NULL) {
       AIAREA_s *area = (AIAREA_s *)argument;
       if (area == NULL)
@@ -2554,7 +2547,7 @@ f32 Condition_Player1InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   // 0x1698: player 1; 0x244: the trigger areas.
   if (sys != NULL && ((AISYS_s *)sys)->h1 != NULL &&
       *(void **)((u8 *)sys + 0x244) != NULL) {
-    AiMaskHolder *object = ((AISYS_s *)sys)->h1;
+    GameObject_s *object = ((AISYS_s *)sys)->h1;
     AIAREA_s *area = (AIAREA_s *)argument;
     if (area == NULL)
       area = process->unknown_a0;
@@ -2574,7 +2567,7 @@ f32 Condition_Player2InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    void *argument) {
   if (sys != NULL) {
     // 0x169c: player 2.
-    AiMaskHolder *object = ((AISYS_s *)sys)->h2;
+    GameObject_s *object = ((AISYS_s *)sys)->h2;
     if (object != NULL) {
       AIAREA_s *area = (AIAREA_s *)argument;
       if (area == NULL)
@@ -2620,7 +2613,7 @@ f32 Condition_OpponentInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char *str,
                                     void *argument) {
   if (packet != NULL && packet->opponent != NULL && packet->owner != NULL) {
-    AiMaskHolder *object = (AiMaskHolder *)packet->opponent;
+    GameObject_s *object = (GameObject_s *)packet->opponent;
     AIAREA_s *area = (AIAREA_s *)argument;
     if (area == NULL)
       area = process->unknown_a0;
@@ -2765,10 +2758,10 @@ f32 Condition_PlayerToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     nuvec_s *origin;
     if (GetAICreatureOriginFn != NULL &&
         (origin = GetAICreatureOriginFn(sys, packet)) != NULL)
-      return NuVecDist(&((AISYS_s *)sys)->p1698->pos, origin, NULL);
+      return NuVecDist(&((AISYS_s *)sys)->p1698->position, origin, NULL);
     if (packet->creature_index != 0xff) {
       AICREATURE_s *creature = &sys->creatures[packet->creature_index];
-      return NuVecDist(&((AISYS_s *)sys)->p1698->pos, &creature->position,
+      return NuVecDist(&((AISYS_s *)sys)->p1698->position, &creature->position,
                        NULL);
     }
   }
@@ -3749,11 +3742,6 @@ i32 AIScriptSetInterrupt(AISCRIPTPROCESS *processor, u8 priority, u8 id,
 #define AIPACKET_RIGHT_DIVERSION 0x20
 #define AIPACKET_LEFT_DIVERSION 0x40
 
-struct Unk6a63a0List {
-  u8 count;
-  char **names;
-  char *current;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x006a6310
@@ -3792,7 +3780,7 @@ extern "C" i32 AISysSetLevelPath(AISYS_s *obj, const char *name) {
   i32 i;
   if (obj != NULL && obj->list_21c != NULL) {
     if (name != NULL) {
-      for (i = 0; i < obj->list_21c->count; i++) {
+      for (i = 0; i < obj->list_21c->path_count; i++) {
         if (NuStrICmp(obj->list_21c->names[i], name) == 0) {
           found = obj->list_21c->names[i];
           goto check;
@@ -7075,21 +7063,21 @@ struct BugRouteLink6ac580 {
   char pad1[3];
   i32 **paths;
 };
-struct BugRouteMap6ac580 {
-  char pad0[0xc];
-  BugRouteLink6ac580 *links;
-};
+struct Unk6ac760Item;
 struct BugRouteGraph6ac580 {
-  char pad0[0x7a];
-  u8 special_route_count;
-  char pad7b[0x7c - 0x7b];
-  BugRouteNode6ac580 *nodes;
-  char pad80[0x8c - 0x80];
+  char pad0[0x7a]; // 0x0
+  u8 special_route_count; // 0x7a
+  u8 pad_7b[0x7c - 0x7b];
+  union {
+    BugRouteNode6ac580 *nodes; // 0x7c
+    Unk6ac760Item *items; // 0x7c
+  };
+  u8 pad_80[0x8c - 0x80];
   struct {
     u8 node_index;
     u8 pad1;
     i16 special_route_index;
-  } *special_routes;
+  } *special_routes; // 0x8c
 };
 struct BugRoutePair6ac580 {
   char pad0[0x10];
@@ -7176,16 +7164,12 @@ struct Unk6ac760Item {
   int *tab;
   char pad2[0x24];
 };
-struct Unk6ac760Mgr {
-  char pad0[0x7c];
-  Unk6ac760Item *items;
-};
 extern "C++" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
 // FUNCTION: LEGOBATMAN 0x006ac760
 int FUN_006ac760(void *list, AIPACKET_s *ent) {
   Unk6ac760Node *node = (Unk6ac760Node *)NuListGetHead((nulisthdr_s *)list);
-  Unk6ac760Mgr *mgr = ent->mgr;
+  BugRouteGraph6ac580 *mgr = ent->mgr;
   Unk6ac760Node *prev;
   nuvec_s tmp;
   int idx = ent->route_count - 1;
@@ -7252,13 +7236,6 @@ struct Unk6acb00Link {
   char pad0c[0x18 - 0xc];
   Unk6acb00Link *next;
   int idx : 9;
-};
-struct Unk6acb00Entry {
-  char pad0[0x28];
-  unsigned char count;
-  char pad29[0x34 - 0x29];
-  int **ptrs;
-  char pad38[0x5c - 0x38];
 };
 struct nulisthdr_s;
 
@@ -7330,7 +7307,7 @@ i32 FUN_006acb00(nulisthdr_s *list, int *target, AIPATH_s *ctx) {
     }
   }
   head = (Unk6acb00Link *)NuListGetHead((nulisthdr_s *)list);
-  for (i32 i = 0; i < ctx->entries[head->idx].count; i++) {
+  for (i32 i = 0; i < ctx->entries[head->idx].connection_count; i++) {
     if (ctx->entries[head->idx].ptrs[i] == target) {
       head->f = i;
       break;
@@ -8504,10 +8481,6 @@ void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
   }
 }
 
-struct Unk6af2e0Inner {
-  char pad0[0xa8];
-  void *a8;
-};
 extern "C++" f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 extern "C++" int NuCameraClipTestSphere(nuvec_s *v, f32 r, numtx_s *m);
 extern numtx_s numtx_identity;
@@ -8752,11 +8725,8 @@ i32 AITerrShadowOnPlatform(void) {
   return platform;
 }
 
-struct BugPitVec3 {
-  f32 x, y, z;
-};
 struct __declspec(align(16)) BugPitVec4 {
-  BugPitVec3 v;
+  nuvec_s v;
   f32 w;
 };
 
@@ -9136,7 +9106,7 @@ int FUN_006b0840(BioSpline *p, AIVec *pos, int out, int c) {
   return BugPitSeqEval(p, FUN_006afa10((BioSpline *)p, pos, c), out, c);
 }
 
-static __forceinline void BugPitSetPoint(BugPitVec4 *out, const BugPitVec3 &v,
+static __forceinline void BugPitSetPoint(BugPitVec4 *out, const nuvec_s &v,
                                          f32 w) {
   BugPitVec4 t;
   t.v = v;
@@ -11003,11 +10973,6 @@ struct AIBLOCKPATHSYS_s {
 
 void AIPathCnxSetTemporaryBlock(void *path, char *from, char *to, i32 blocked);
 
-struct UnkCnxView {
-  u32 traversal_flags[2];
-  u8 pad[8];
-  u8 node_indices[2];
-};
 
 // FUNCTION: LEGOBATMAN 0x006b4290
 void AIPathCnxSetTemporaryBlock(void *p, char *from_name, char *to_name,
@@ -11015,7 +10980,7 @@ void AIPathCnxSetTemporaryBlock(void *p, char *from_name, char *to_name,
   AIPATH_s *path = (AIPATH_s *)p;
   AIPATHNODE_s *from;
   AIPATHNODE_s *to;
-  UnkCnxView *connection;
+  AIPATHCNX_s *connection;
   i32 to_index;
   i32 index;
   i32 direction;

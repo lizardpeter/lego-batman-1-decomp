@@ -409,11 +409,9 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 #include "gamepads_unk.h"
 #include "grvlights.h"
 #include "grvworld.h"
+#include "grvhierarchy.h"
+#include "gizmoblowuptype_s.h"
 
-struct GRVVicModel {
-  char pad0[0xc];
-  void **anims;
-};
 
 struct GameObject_s;
 void Hint_SetComplete(i32 id);
@@ -429,7 +427,7 @@ static void Grabber_GrabVictim(GameObject_s *victim) {
   Player_ClearContext((GameObject_s *)victim, 0);
   victim->character_context = (*(u8 *)&g_unk0096054c);
   victim->s9d0 = g_unk00961a4c;
-  if (victim->vmodel->anims[victim->s9d0] == 0)
+  if (victim->vmodel->model_data_b[victim->s9d0] == 0)
     victim->s9d0 = LEGOACT_FALL;
   NewRumbleAllPlayers(0.0f, 0.1f, 0, 0);
   victim->f98c = 0.0f;
@@ -509,10 +507,6 @@ void *FUN_00601460(Unk00601460 *p, numtx_s *out) {
   return (char *)p + 0x58c;
 }
 
-struct Unk601a40Sub {
-  char pad0[0x24];
-  struct Unk601a40Sub2 *sub24;
-};
 struct Unk601a40Sub2 {
   char pad0[0x148];
   u32 flags148;
@@ -571,10 +565,6 @@ void PartStop_Grabber(Unk6014c0Part *part) {
   }
 }
 
-struct GrabberBlowupType {
-  u8 pad0[0xa4];
-  i16 particle_types[7]; // 0xa4
-};
 
 struct GAMECAMERA_s;
 struct APIDEBRISSYS_s;
@@ -756,21 +746,8 @@ struct GRVObstacle {
   u32 : 1; // 0xc8
   u32 visible : 1;
 };
-struct GRVHierarchy {
-  char pad0[0x19c];
-  i32 shadow_groups;         // 0x19c
-  u8 suppress_shadow_points; // 0x1a0
-};
-struct GRVBlowupType {
-  char pad0[0x30];
-  nuhspecial_s animated_special; // 0x30
-};
 struct GRVV3 {
   u32 a, b, c;
-};
-struct GRVObj {
-  char pad0[0xd8];
-  i8 b;
 };
 struct GRVDebrisEffect {
   i32 id;
@@ -1110,15 +1087,15 @@ void Grabber_Reset(GRVWorld *world) {
   grabber->yaw = 0;
 
   *(GRVV3 *)&grabber->vx = *(GRVV3 *)&grabber->tx;
-  if (((LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->b].flags &
+  if (((LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->area_level_index].flags &
       2) {
     grabber->b692 =
         ((LEVELPROGRESS_s *)&(
-             (LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->b])
+             (LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->area_level_index])
             ->b281c;
     grabber->b693 =
         ((LEVELPROGRESS_s *)&(
-             (LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->b])
+             (LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->area_level_index])
             ->b281d;
   }
   if (world->terrain != NULL) {
@@ -1127,24 +1104,6 @@ void Grabber_Reset(GRVWorld *world) {
   }
 }
 
-struct GRDMtx {
-  f32 m0;
-  f32 m1;
-  f32 m2;
-  f32 m3;
-  f32 m4;
-  f32 m5;
-  f32 m6;
-  f32 m7;
-  f32 m8;
-  f32 m9;
-  f32 m10;
-  f32 m11;
-  f32 m12;
-  f32 m13;
-  f32 m14;
-  f32 m15;
-};
 void PlaySfx(char *name, nuvec_s *pos);
 struct GRDVictim {
   char pad0[0x68];
@@ -1173,7 +1132,7 @@ void PartImpact_Grabber(PART_s *part);
 void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
   nuvec_s centre;
   AddPartParams params;
-  GRDMtx matrix;
+  numtx_s matrix;
   nuvec_s velocity;
   PART_s *part;
   nuvec_s *pos;
@@ -1197,13 +1156,13 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
     grabber->victim_634 = NULL;
   } else if (grabber->blowup_64c != NULL) {
     params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
-    matrix = *(GRDMtx *)((char *)grabber + 0x540);
+    matrix = *(numtx_s *)((char *)grabber + 0x540);
     pos = (grabber->carried != NULL && (grabber->flags & 1) &&
            grabber->carried->f14 != 0)
               ? (nuvec_s *)((char *)grabber + 0x70)
               : (nuvec_s *)&grabber->gx;
-    *(nuvec_s *)&matrix.m12 = *pos;
-    matrix.m13 += *(f32 *)((char *)grabber + 0x664);
+    *(nuvec_s *)&matrix.m30 = *pos;
+    matrix.m31 += *(f32 *)((char *)grabber + 0x664);
     params.matrix_0 = &matrix;
     velocity.x = (grabber->gx - previous->x) / FRAMETIME * 0.5;
     velocity.y = -0.1f;
@@ -1250,12 +1209,6 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
 struct GRVPickup {
   char pad0[0x18];
   u16 flags; // 0x18
-};
-struct GRVPickupType {
-  char pad0[0x28];
-  void (*collect)(GRVWorld *world, GRVPickup *pickup, i32 a,
-                  GameObject_s *object, i32 b); // 0x28
-  char pad2c[0x3c - 0x2c];
 };
 
 struct ANIMPACKET_s;
@@ -1522,7 +1475,7 @@ void Grabber_Update(GRVWorld *world) {
       if (type != -1) {
         ((GIZMOPICKUPSYS_s *)GetGizmoPickupSys())
             ->types_0_[type]
-            .collect(world, pickup, -1, control, 1);
+            .collect_28(world, pickup, -1, control, 1);
       }
       NewRumbleAllPlayers(0.0f, 0.1f, 0, 0);
       Hint_SetComplete(g_unk00960dd8);

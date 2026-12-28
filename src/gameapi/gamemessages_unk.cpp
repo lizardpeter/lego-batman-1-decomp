@@ -40,6 +40,8 @@
 #include "anim_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "../batman/optionssave_s.h"
+#include "characterdata_s.h"
+#include "gamepads_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005d30c0
@@ -1054,11 +1056,6 @@ struct GravityLevel;
 // GLOBAL: LEGOBATMAN 0x009ca80c
 extern GravityLevel *g_unk009ca80c;
 
-struct DetDrawSpecial {
-  u8 pad0[0xe];
-  u8 fe; // 0x0e
-  u8 padf;
-};
 // The flag byte at DETONATOR_s +0x29: bit 1 holds the last draw result.
 struct DetDrawFlags {
   u8 b0 : 1;
@@ -1377,7 +1374,7 @@ void FUN_005d6870() {
               ((GameObject_s *)d->owner)->f126c >= g_unk00960f94))) {
           u16 l = Detonator->bombs[d->pad28].light;
           if (l != 0xffff) {
-            if (((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l].fe != 0) {
+            if (((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l].active != 0) {
               u8 c = NuSpecialDrawAt(
                   (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l],
                   (numtx_s *)mtx);
@@ -1392,7 +1389,7 @@ void FUN_005d6870() {
         } else {
           u16 l = Detonator->bombs[d->pad28].u0e;
           if (l != 0xffff) {
-            if (((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l].fe != 0) {
+            if (((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l].active != 0) {
               u8 c = NuSpecialDrawAt(
                   (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l],
                   (numtx_s *)mtx);
@@ -1448,14 +1445,10 @@ extern i32 g_unk0096056c;
 // GLOBAL: LEGOBATMAN 0x00961a90
 u16 g_unk00961a90 = 65535;
 
-struct Unk005d6c10Data {
-  u8 pad0[0xc];
-  i32 *values;
-};
 
 // FUNCTION: LEGOBATMAN 0x005d6c10
 static i32 FUN_005d6c10(GameObject_s *obj) {
-  if (g_unk00961a90 != 0xffff && obj->data_50->values[(i16)g_unk00961a90])
+  if (g_unk00961a90 != 0xffff && obj->data_50->tab[(i16)g_unk00961a90])
     return 1;
   return 0;
 }
@@ -1496,18 +1489,6 @@ extern i32 g_unk00960e68;
 // GLOBAL: LEGOBATMAN 0x00961a8c
 u16 g_unk00961a8c = 65535;
 
-struct Unk5d6d10Pad {
-  u32 pad0;
-  u32 held;    // 0x04
-  u32 pressed; // 0x08
-};
-struct Unk5d6d10Type {
-  u8 pad0[0x24];
-  struct {
-    u8 pad0[0x236];
-    i8 type; // 0x236
-  } *p24;
-};
 
 typedef struct Unk5d75d0Obj_s {
   i16 id; // 0x00
@@ -1615,7 +1596,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
         (ObjLandReady((GameObject_s *)o) != 0 ||
          (CInfo[o->context_id].flags & 0x2000) != 0)) {
       oldest = Detonator_FindOldest((GameObject_s *)o, 0.0f);
-      if (oldest != 0 && (o->f_112c_________->held & ((u32)GAMEPAD_SPECIAL)) != 0) {
+      if (oldest != 0 && (o->f_112c_________->buttons_held & ((u32)GAMEPAD_SPECIAL)) != 0) {
         if (o->f126c > 0.0f || (o->flags130c & 0x20000) == 0) {
           f32 *p = &o->f126c;
           f64 h = *p;
@@ -1629,7 +1610,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
           }
         }
       } else if (FUN_005d6c10((GameObject_s *)o) && oldest != 0 &&
-                 (o->f_112c_________->held & ((u32)GAMEPAD_SPECIAL)) == 0 &&
+                 (o->f_112c_________->buttons_held & ((u32)GAMEPAD_SPECIAL)) == 0 &&
                  (o->flags130c & 0x20000) != 0 && o->f126c > 0.0f &&
                  o->f126c < g_unk00960f94 &&
                  (det = (DETONATOR_s *)Detonator_FindNearest(
@@ -1644,7 +1625,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
           o->f98c = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
         else
           o->f98c = 1.0f;
-      } else if ((o->f_112c_________->pressed & ((u32)GAMEPAD_SPECIAL)) != 0 ||
+      } else if ((o->f_112c_________->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) != 0 ||
                  (oldest != 0 && o->f126c > 0.0f && o->f126c < g_unk00960f94)) {
         if (Detonator_FindFreeSlot((GameObject_s *)o) != 0 &&
             o->f21c != 2000000.0 && o->lower_position.y - o->f21c < (f64)0.155f) {
@@ -1676,7 +1657,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
             o->f98c = 1.0f;
         }
       }
-      if ((o->f_112c_________->held & ((u32)GAMEPAD_SPECIAL)) == 0) {
+      if ((o->f_112c_________->buttons_held & ((u32)GAMEPAD_SPECIAL)) == 0) {
         o->f126c = 0.0f;
         o->flags130c &= ~0x20000;
       }
@@ -1729,7 +1710,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
   }
   det = (DETONATOR_s *)Detonator_FindFreeSlot((GameObject_s *)o);
   if (det != 0) {
-    det->type = o->p54_54______->p24->type;
+    det->type = o->p54_54______->p24_24->type;
     if ((f64)det->type == 2.0)
       *(u16 *)((u8 *)Detonator + (det->type << 6) + 0x2c) = o->type15b0;
     if (Detonator == 0 || det->type >= Detonator->bomb_count)

@@ -530,10 +530,6 @@ struct Unk432230Data {
   char pad0[0x13c];
   u32 flags;
 };
-struct Unk432230Char {
-  char pad0[0x24];
-  Unk432230Data *data;
-};
 
 // FUNCTION: LEGOBATMAN 0x00432230
 i32 Unk_00432230(GameObject_s *obj, Unk4321d0Obj *other) {
@@ -669,12 +665,6 @@ void GameObject_Release_00432420(GameObject_s *obj, i32 flag) {
 
 struct AISYS_s;
 struct AISCRIPT_s;
-struct Unk432480Char {
-  char pad0[4];
-  u32 flags4;
-  char pad8[4];
-  char *scriptName;
-};
 
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
@@ -721,10 +711,10 @@ void InitPartyCharacterScript(GameObject_s *obj, i32 flag) {
     }
   } else {
     if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8,
-                                 obj->chr->scriptName, 0, 1, 0) != 0) {
-      sprintf(buf, obj->chr->scriptName);
+                                 obj->chr->name, 0, 1, 0) != 0) {
+      sprintf(buf, obj->chr->name);
     } else {
-      f = obj->chr->flags4;
+      f = obj->chr->model_flags;
       if ((f & 8) != 0)
         sprintf(buf, "Jedi");
       else if ((f & 0x80) != 0)
@@ -1909,12 +1899,6 @@ struct AreaData00434630 {
   u16 trialTime;
   char pad8e[0xbc - 0x8e];
 };
-struct CollectId00434630 {
-  i16 id;
-  char pad2[6];
-  u8 flags;
-  char pad9[0x1c - 9];
-};
 struct MissionSys00434630 {
   char pad0[0x1c];
   u8 count;
@@ -2009,7 +1993,7 @@ void ReCalculateCompletionPoints() {
     AddToCollection(-1);
   }
   for (i = 0; i < (*(Unk_00ad0bd8_s *)&g_unk00ad0bd8).f_6; i++) {
-    if ((*(Unk_00ad0bd8_s *)&g_unk00ad0bd8).list[i].flags & 4) {
+    if ((*(Unk_00ad0bd8_s *)&g_unk00ad0bd8).list[i].can_buy & 4) {
       g_unk009c5a1c.total[2] += g_unk00ab08d0;
       if (Collection_Got((*(Unk_00ad0bd8_s *)&g_unk00ad0bd8).list[i].id) !=
           0) {
@@ -2322,6 +2306,7 @@ struct OPTIONSSAVE_s;
 struct GIZMOBLOWUPTYPE_s;
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../gameapi/addpart_unk.h"
+#include "torpedopacket_s.h"
 
 struct Level00435140 {
   char pad0[0x64];
@@ -2876,24 +2861,7 @@ struct GameCharacter00436170 {
   u32 flags; // 0x13c
 };
 
-struct CharData00436170 {
-  u32 pad0;
-  u32 modelFlags; // 0x04
-  char pad8[0x24 - 0x08];
-  GameCharacter00436170 *game; // 0x24
-};
 
-struct Torpedo00436170 {
-  u8 count;
-  char pad1[2];
-  u8 state; // 0x03
-  char pad4[4];
-  f32 timer; // 0x08
-  char padc[0x14 - 0x0c];
-  i32 data[5];          // 0x14
-  i32 flags[5];         // 0x28
-  nuvec_s positions[5]; // 0x3c
-};
 
 
 struct Pickup00436170 {
@@ -2938,7 +2906,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
   Pickup00436170 pickup;
   GameObject_s *object;
   GameObject_s *api;
-  Torpedo00436170 *torpedo;
+  TORPEDOPACKET_s *torpedo;
   i8 context;
   i32 effect;
   f32 speed;
@@ -2989,7 +2957,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       continue;
     }
     if (threeDimensional != 0) {
-      if ((api->data_54____->modelFlags & 0x2000) == 0 ||
+      if ((api->data_54____->model_flags & 0x2000) == 0 ||
           (part->flags10c & 0x40) == 0) {
         if (minimum.y > api->collision_max.y ||
             maximum.y < api->collision_min.y) {
@@ -3006,7 +2974,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       continue;
     }
     if ((part->flags10c & 0x40) == 0) {
-      if ((api->data_54____->game->flags & 0x8000) != 0) {
+      if ((api->data_54____->game_24___->flags & 0x8000) != 0) {
         continue;
       }
       if (!SphereSphereOverlapScaleY(&part->pos, part->radius_e4,
@@ -3050,7 +3018,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
         continue;
       }
       if ((part->state & 1) == 0) {
-        speed = api->data_54____->game->runSpeed;
+        speed = api->data_54____->game_24___->runSpeed;
         if (api->scaled_radius > 1.0f) {
           speed /= api->scaled_radius;
         }
@@ -3062,8 +3030,8 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           ((part->flags10c & 0x4000000) == 0 || (part->state & 2) != 0)) {
         angle = NuAtan2D(api->position.x - part->pos.x,
                          api->position.z - part->pos.z);
-        api->movement_direction_x = NuSinApprox(angle) * api->data_54____->game->runSpeed;
-        api->movement_direction_z = NuCosApprox(angle) * api->data_54____->game->runSpeed;
+        api->movement_direction_x = NuSinApprox(angle) * api->data_54____->game_24___->runSpeed;
+        api->movement_direction_z = NuCosApprox(angle) * api->data_54____->game_24___->runSpeed;
       }
     } else {
       if ((part->state & 2) == 0) {
@@ -3091,7 +3059,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
             object, &part->pos, part->rotation_y, 1);
         KillPart(part, 2);
       } else if (part->force_player_mask == 3) {
-        if ((api->data_54____->modelFlags & 0x2000) == 0) {
+        if ((api->data_54____->model_flags & 0x2000) == 0) {
           continue;
         }
         if (object->torpedo_114c_ == 0) {
@@ -3104,8 +3072,8 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           object->torpedo_114c_->data[object->torpedo_114c_->count] = part->pickup_data;
           object->torpedo_114c_->flags[object->torpedo_114c_->count] = part->pickup_flags;
           ++object->torpedo_114c_->count;
-          object->torpedo_114c_->timer = 0.0f;
-          object->torpedo_114c_->state = 0;
+          object->torpedo_114c_->field_08 = 0.0f;
+          object->torpedo_114c_->field_03 = 0;
           KillPart(part, 2);
         }
       } else {

@@ -31,6 +31,8 @@
 #include "unk_004395a0_api.h"
 #include "unk_004b5e80_api.h"
 #include "../gameapi/anim_unk.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gamepads_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x0042f290
 static f32 NuSinApprox(i32 angle);
@@ -53,23 +55,15 @@ struct Unk42f3a0Cfg {
   char pad1ed[3];
   signed char idxA;
 };
-struct Unk42f3a0Ref {
-  char pad0[0x24];
-  Unk42f3a0Cfg *cfg;
-};
-struct Unk42f3a0Tab {
-  char pad0[0x14];
-  i32 v[1];
-};
 
 // FUNCTION: LEGOBATMAN 0x0042f3a0
 char *FUN_0042f3a0(GameObject_s *o) {
   if (o->enabled != 0) {
-    Unk42f3a0Cfg *c = o->ref_54_->cfg;
+    Unk42f3a0Cfg *c = o->ref_54_->cfg_24_;
     int a = c->idxA;
-    if (a == -1 || o->tab_50->v[a] == 0) {
+    if (a == -1 || o->tab_50->poi_14[a] == 0) {
       a = c->idxB;
-      if (a == -1 || o->tab_50->v[a] == 0) {
+      if (a == -1 || o->tab_50->poi_14[a] == 0) {
         return o->base;
       }
     }
@@ -85,10 +79,6 @@ struct Unk42fe30Cfg {
   signed char idxA;
   signed char idxB;
 };
-struct Unk42fe30Ref {
-  char pad0[0x24];
-  Unk42fe30Cfg *cfg;
-};
 
 struct Unk0042f410Ext {
   char pad0[0x104];
@@ -96,14 +86,6 @@ struct Unk0042f410Ext {
   i32 f108;
   i32 f10c;
   i32 f110;
-};
-struct Unk0042f410Inner {
-  char pad0[0xc];
-  Unk0042f410Ext *ext;
-};
-struct Unk0042f410Ref {
-  char pad0[4];
-  u32 flags4;
 };
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -115,7 +97,7 @@ i32 FUN_0042f410(GameObject_s *o) {
     if (e->f104 != 0) {
       signed char c = o->context_id;
       if ((((CHARCONTEXTINFO_s *)CInfo)[c].flags & 0x8000) == 0) {
-        if (o->ref->flags4 & 0x20) {
+        if (o->ref->model_flags & 0x20) {
           if (e->f108 == 0 || e->f10c == 0 || e->f110 == 0)
             return 0;
         }
@@ -142,15 +124,6 @@ struct Zap4e0Game {
   signed char locator;
   char pad1f1[0x22b - 0x1f1];
   u8 f22b;
-};
-struct Zap4e0Char {
-  char pad0[4];
-  u32 flags4;
-  char pad8[0x24 - 8];
-  Zap4e0Game *game;
-};
-struct Zap4e0Pad {
-  nupad_s *pad;
 };
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
@@ -197,13 +170,13 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
         obj->flags9e4 |= 0x40;
       }
       if ((obj->flags9e4 & 0x40) != 0) {
-        NewBuzz(obj->f_112c_____->pad, 0.1f, 0);
+        NewBuzz(obj->f_112c_____->bound_pad, 0.1f, 0);
         if (target != 0) {
           NuAtan2D(obj->v80.x - target->v80.x,
                    obj->v80.z - target->v80.z);
           i32 deactivated;
           if ((obj->flags1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[40]) != 0 &&
-              (target->ch_54->flags4 & 0x10) != 0) {
+              (target->ch_54->model_flags & 0x10) != 0) {
             g_unk00ac7454 = 1;
             if (ObjHitObj((GameObject_s *)obj, (GameObject_s *)target, -1,
                           0x401, 0, 1) == 2) {
@@ -218,8 +191,8 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
           if (deactivated != 0 && (obj->flags1fc & 0x80) != 0) {
             GameCam_HitJudder();
             if (Cheat_IsOn(&Cheat[23]) != 0 &&
-                (target->ch_54->flags4 & 0x10) != 0 &&
-                (target->ch_54->game->f13c & 0x40) == 0) {
+                (target->ch_54->model_flags & 0x10) != 0 &&
+                (target->ch_54->game_24_->f13c & 0x40) == 0) {
               target->b9df = 2;
               target->f988 =
                   (f32)((f64)qrand() * (f64)(1.0f / 65535.0f) * (f64)0.3f +
@@ -244,7 +217,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
         }
         if (*frame >= lightning_start && *frame <= lightning_end &&
             obj->dynamic_light_id != -1) {
-          signed char loc = obj->ch_54->game->locator;
+          signed char loc = obj->ch_54->game_24_->locator;
           if (loc != -1) {
             nuvec_s *s = (nuvec_s *)(obj->locators + loc * 64);
             ((i32 *)&origin)[0] = ((i32 *)&obj->locators[loc * 64])[0];
@@ -297,7 +270,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
   if (pressed == 0) {
     return;
   }
-  if ((obj->ch_54->game->f148 & 0x2000) == 0) {
+  if ((obj->ch_54->game_24_->f148 & 0x2000) == 0) {
     return;
   }
   i32 anim;
@@ -345,14 +318,14 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
             cand->character_context == 0x17) {
           continue;
         }
-        if ((obj->ch_54->flags4 & 0x40) == 0 || cand->ch_54->game->f22b != 1) {
+        if ((obj->ch_54->model_flags & 0x40) == 0 || cand->ch_54->game_24_->f22b != 1) {
           if (Cheat_IsOn(&Cheat[40]) == 0 || cand->model->model_data_b[0x41] == 0) {
             continue;
           }
         }
       }
       {
-        signed char loc = obj->ch_54->game->locator;
+        signed char loc = obj->ch_54->game_24_->locator;
         if (loc != -1) {
           nuvec_s *s = (nuvec_s *)(obj->locators + loc * 64);
           ((i32 *)&origin)[0] = ((i32 *)&obj->locators[loc * 64])[0];
@@ -385,13 +358,13 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
 // FUNCTION: LEGOBATMAN 0x0042fe30
 char *FUN_0042fe30(GameObject_s *o) {
   if (o->enabled != 0) {
-    Unk42fe30Cfg *c = o->ref_54->cfg;
+    Unk42fe30Cfg *c = o->ref_54->cfg_24;
     int a = c->idxA;
-    if (a == -1 || o->tab_50->v[a] == 0) {
+    if (a == -1 || o->tab_50->poi_14[a] == 0) {
       a = c->idxB;
-      if (a == -1 || o->tab_50->v[a] == 0) {
+      if (a == -1 || o->tab_50->poi_14[a] == 0) {
         a = c->idxC;
-        if (a == -1 || o->tab_50->v[a] == 0) {
+        if (a == -1 || o->tab_50->poi_14[a] == 0) {
           goto fail;
         }
       }
@@ -488,21 +461,6 @@ struct ShockGame {
   char pad154[0x208 - 0x154];
   signed char locator;
 };
-struct ShockChar {
-  char pad0[4];
-  u32 flags4;
-  char pad8[0x24 - 8];
-  ShockGame *game;
-};
-struct ShockModel {
-  char pad0[0xc];
-  void **table;
-};
-struct ShockPadHolder {
-  nupad_s *pad;
-  char pad4[0x28 - 4];
-  f32 f28;
-};
 // GLOBAL: LEGOBATMAN 0x00936d48
 f32 g_unk00936d48 = 32768.0f;
 // GLOBAL: LEGOBATMAN 0x00936e34
@@ -550,7 +508,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     nuvec_s *hand = (nuvec_s *)FUN_0042fe30((GameObject_s *)obj);
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(i32 *)((char *)WORLD->p138 + 8) + 0x6f4),
-        (nuvec_s *)(obj->locators + obj->ch->game->locator * 64), 0x1e,
+        (nuvec_s *)(obj->locators + obj->ch->game_24__->locator * 64), 0x1e,
         FRAMETIME, 0, 0, 0);
     if ((obj->flags9e4 & 0x40) == 0) {
       f32 mtx[16];
@@ -588,7 +546,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       if (obj->f98c <= 0.0f) {
         obj->b9db = 0xff;
         AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 2, hand);
-        NewBuzz(obj->f_112c____->pad, 0.1f, 0);
+        NewBuzz(obj->f_112c____->bound_pad, 0.1f, 0);
         GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_end"), &obj->v80,
                               GameAudio_GetPlrSfxBits(obj), 1);
         if (target != 0) {
@@ -634,13 +592,13 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
   if (pressed == 0) {
     return;
   }
-  if ((obj->ch->game->f150 & 1) == 0) {
+  if ((obj->ch->game_24__->f150 & 1) == 0) {
     return;
   }
   if (ObjLandReady((GameObject_s *)obj) == 0) {
     return;
   }
-  if (obj->model_50__->table[0x117] == 0) {
+  if (obj->model_50__->model_data_b[0x117] == 0) {
     return;
   }
   if (obj->ground_flags == 0) {
@@ -659,7 +617,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     i32 index;
     for (index = 0; index < HIGHGAMEOBJECT; index++, cand++) {
       if ((cand->flags1fc & 0x1000) == 0 || cand->b257 != 0 ||
-          (cand->flags140c & 0x80000000) != 0 || (cand->ch->flags4 & 0x2000) != 0 ||
+          (cand->flags140c & 0x80000000) != 0 || (cand->ch->model_flags & 0x2000) != 0 ||
           cand->type15b0 == g_unk00936408) {
         continue;
       }
@@ -712,15 +670,15 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     Player_ClearContext((GameObject_s *)target, 1);
     target->b9db = 0x71;
     target->force_target = obj;
-    target->s9d0 = target->model_50__->table[0x117] != 0 ? 0x117 : 5;
+    target->s9d0 = target->model_50__->model_data_b[0x117] != 0 ? 0x117 : 5;
     target->flags9e4 &= ~1;
     target->b9da = (u8)level;
     Hint_SetComplete(0x1c0);
   }
   if ((obj->flags130c & 0x80000) != 0 && obj->weapon_scale_state == 0 && obj->b9db != 6 &&
       obj->b9db != 7) {
-    if (obj->ground_flags != 0 && obj->f_112c____->f28 == 0.0f &&
-        obj->model_50__->table[obj->weapon_anim] != 0) {
+    if (obj->ground_flags != 0 && obj->f_112c____->input_magnitude == 0.0f &&
+        obj->model_50__->model_data_b[obj->weapon_anim] != 0) {
       if (obj->b9db == -1 ||
           (((CHARCONTEXTINFO_s *)CInfo)[obj->b9db].flags & 4) != 0) {
         SlowWeaponIn((GameObject_s *)obj);

@@ -21,6 +21,8 @@ void Unk_InlineUser_005a1700(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../batman/worldinfo_unk.h"
+#include "gamepads_unk.h"
+#include "../batman/leveldata_unk.h"
 
 typedef struct KEEP_SCREEN_PLANE { // size 0x18
   NUVEC point;                     // 0x00
@@ -56,16 +58,6 @@ void CamResetFloats_005a1720(GAMECAMERA_s *cam_) {
 struct Unk5a1770Raw {
   u8 pad0[0x90];
   u8 lx, ly, rx, ry; // 0x90..0x93
-};
-struct Unk5a1770Pad {
-  Unk5a1770Raw *raw; // 0x00
-  u32 btn;           // 0x04
-  u8 pad8[0x1d];
-  u8 type; // 0x25
-};
-struct Unk5a1770Wx {
-  u8 pad0[0xc8];
-  f32 fc8, fcc;
 };
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 step);
@@ -119,9 +111,9 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
         if (g_unk00a96094 != 0)
           mode = g_unk00a96094(pl);
         if (mode == 2) {
-          Unk5a1770Pad *pad = ((GameObject_s *)Player[i])->f_112c_;
-          if (pad->type == 1) {
-            u32 btn = pad->btn;
+          GAMEPAD_s *pad = ((GameObject_s *)Player[i])->f_112c_;
+          if (pad->input_mode == 1) {
+            u32 btn = pad->buttons_held;
             u32 m = btn & (GAMEPAD_DLEFT | GAMEPAD_DRIGHT);
             if (m == GAMEPAD_DLEFT)
               xv = -1.0f;
@@ -142,11 +134,11 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
             yv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->ry - 127.5);
             yv = yv * (1.0f / 127.5f);
           }
-          Unk5a1770Wx *wx = ((WORLDINFO_s *)WORLD)->f12c;
+          LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->f12c;
           cam->f228 =
-              (f32)((g_unk0095f630 << 16) / 360) * yv * wx->fc8 + cam->f228;
+              (f32)((g_unk0095f630 << 16) / 360) * yv * wx->cam_look_rot_mul_x + cam->f228;
           cam->f22c =
-              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->fcc + cam->f22c;
+              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y + cam->f22c;
           n = n + 1.0;
         } else if (mode == 1) {
           Unk5a1770Raw *raw = ((GameObject_s *)Player[i])->f_112c_->raw;
@@ -154,11 +146,11 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
           xv = xv * (1.0f / 127.5f);
           yv = (f32)(raw->ly - 127.5);
           yv = yv * (1.0f / 127.5f);
-          Unk5a1770Wx *wx = ((WORLDINFO_s *)WORLD)->f12c;
+          LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->f12c;
           cam->f228 =
-              yv * (f32)((g_unk0095f630 << 16) / 360) * wx->fc8 + cam->f228;
+              yv * (f32)((g_unk0095f630 << 16) / 360) * wx->cam_look_rot_mul_x + cam->f228;
           cam->f22c =
-              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->fcc + cam->f22c;
+              (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y + cam->f22c;
           n = n + 1.0;
         }
       }

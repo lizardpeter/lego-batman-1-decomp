@@ -174,6 +174,7 @@ void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
 #include "../nu2api/numath/nuvec.h"
 #include "../batman/worldinfo_unk.h"
 #include "gizobstacle_unk.h"
+#include "gamepads_unk.h"
 struct Unk663ad0Obj {
   char pad0[0x5c];
   nuvec_s pos;
@@ -392,11 +393,6 @@ struct ANIMPACKET_s;
 struct numtx_s;
 struct nuhspecial_s;
 
-struct Unk663fb0Pad {
-  char pad0[4];
-  u32 f4;
-  u32 f8;
-};
 
 // GLOBAL: LEGOBATMAN 0x00ad2278
 f32 g_unk00ad2278[2];
@@ -548,7 +544,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
           }
         }
       }
-      if (((obj->f_112c___->f4 & ((u32)GAMEPAD_JUMP)) != 0 && found != 0) ||
+      if (((obj->f_112c___->buttons_held & ((u32)GAMEPAD_JUMP)) != 0 && found != 0) ||
           inArea != 0) {
         if (g_unk00ad2278[obj->player_index] < 0.0f) {
           g_unk00ad2278[obj->player_index] = 0.0f;
@@ -567,7 +563,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
         sh = NuSinApprox(ang + 0x4000);
         GameCam_NewShake(GameCam, sh + 1.0, 1.0f, 1.0f);
       } else {
-        if ((obj->f_112c___->f8 & ((u32)GAMEPAD_TAG)) != 0) {
+        if ((obj->f_112c___->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
           obj->b9d9 = 3;
         }
         g_unk00ad2278[obj->player_index] =
@@ -654,7 +650,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
     if (!(d < e->radius)) {
       return;
     }
-    if ((obj->f_112c___->f8 & ((u32)GAMEPAD_TAG)) != 0) {
+    if ((obj->f_112c___->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
       obj->context_id = (*(char *)&g_unk00960594);
       obj->grapple = e->ref;
       obj->f98c = 0.0f;

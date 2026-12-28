@@ -12,7 +12,10 @@ typedef struct LEVELDATA_s {
   union {
     void (*fns[10])(void); // 0x68, per-level callbacks set by Levels_FixUp
     struct {
-      u8 pad_68[0x84 - 0x68];
+      u8 pad_68[0x78 - 0x68];
+      void (*callback_78)(void *); // 0x78
+      u8 pad_7c[0x80 - 0x7c];
+      void (*callback)(void *); // 0x80
       void (*draw_panel)(WorldView04de700 *world); // 0x84
     };
   };

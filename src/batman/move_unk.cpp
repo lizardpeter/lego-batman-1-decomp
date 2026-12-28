@@ -8321,34 +8321,14 @@ struct MvLink {
   char pad8[0x24 - 8];
   MvInner *p24;
 };
-struct MvObj;
-struct MvObj {
-  char pad0[0x54]; // 0x0
-  MvLink *p54; // 0x54
-  u8 pad_58[0x1fc - 0x58];
-  u32 f1fc; // 0x1fc
-  u8 pad_200[0x24c - 0x200];
-  u8 b24c; // 0x24c
-  u8 pad_24d[0x257 - 0x24d];
-  u8 b257; // 0x257
-  u8 pad_258[0x9a8 - 0x258];
-  MvObj *p9a8; // 0x9a8
-  u8 pad_9ac[0x9db - 0x9ac];
-  u8 b9db; // 0x9db
-  u8 pad_9dc[0x9df - 0x9dc];
-  u8 b9df; // 0x9df
-  u8 pad_9e0[0x130c - 0x9e0];
-  u32 f130c; // 0x130c
-  u8 pad_1310[0x140c - 0x1310];
-  u32 f140c; // 0x140c
-};
+struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x004c8d40
-static u32 Move_CanGrab(MvObj *o, MvObj *a, MvObj *b) {
-  if ((o->f1fc & 1) && (o->f1fc & 0x1000) && o->b257 == 0 && o != a && o != b &&
-      o->b24c == 0xff && !(o->f140c & 0x80000000) &&
+static u32 Move_CanGrab(GameObject_s *o, GameObject_s *a, GameObject_s *b) {
+  if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->dead == 0 && o != a && o != b &&
+      o->b24c_24c == 0xff && !(o->flags140c & 0x80000000) &&
       CannotKill((GameObject_s *)o) == 0) {
-    MvLink *l = o->p54;
+    MvLink *l = o->p54_54__________;
     if ((l->f4 & 0x4002010) == 0x10 && !(l->p24->b13c & 0x40)) {
       return ~(l->p24->f144 >> 21) & 1;
     }
@@ -8361,8 +8341,8 @@ struct CHEAT_s;
 
 // FUNCTION: LEGOBATMAN 0x004c95d0
 i32 Move_FaceTarget(GameObject_s *o) {
-  MvObj *t = o->p9a8_9a8;
-  if (t != 0 && t->b9db == 0x1b && !(t->f130c & 0x80) && !(t->f130c & 0x300) &&
+  GameObject_s *t = o->p9a8_9a8;
+  if (t != 0 && t->character_context == 0x1b && !(t->flags130c & 0x80) && !(t->flags130c & 0x300) &&
       (o->velocity.x != 0.0f || o->velocity.z != 0.0f)) {
     o->move_angle = (u16)(NuAtan2D(o->velocity.x, o->velocity.z) + 0x8000);
     if (o->b9df == 4 && Cheat_IsOn(&Cheat[21])) {
@@ -8376,21 +8356,21 @@ i32 Move_FaceTarget(GameObject_s *o) {
 
 
 // FUNCTION: LEGOBATMAN 0x004c9690
-i32 Move_CanGrabPair(MvObj *a, MvObj *b) {
-  if (a->b9db == 0x1c) {
+i32 Move_CanGrabPair(GameObject_s *a, GameObject_s *b) {
+  if (a->character_context == 0x1c) {
     if (a->b9df == 0) {
-      MvObj *t = a->p9a8;
-      if (t != 0 && t->b9db == 0x1b && !(t->f130c & 0x300) &&
-          !(t->f130c & 0x80)) {
-        if (Move_CanGrab((MvObj *)b, (MvObj *)a, (MvObj *)t))
+      GameObject_s *t = a->force_target;
+      if (t != 0 && t->character_context == 0x1b && !(t->flags130c & 0x300) &&
+          !(t->flags130c & 0x80)) {
+        if (Move_CanGrab((GameObject_s *)b, (GameObject_s *)a, (GameObject_s *)t))
           return 1;
       }
     }
-  } else if (b->b9db == 0x1c && b->b9df == 0) {
-    MvObj *t = b->p9a8;
-    if (t != 0 && t->b9db == 0x1b && !(t->f130c & 0x300) &&
-        !(t->f130c & 0x80)) {
-      if (Move_CanGrab((MvObj *)a, (MvObj *)b, (MvObj *)t))
+  } else if (b->character_context == 0x1c && b->b9df == 0) {
+    GameObject_s *t = b->force_target;
+    if (t != 0 && t->character_context == 0x1b && !(t->flags130c & 0x300) &&
+        !(t->flags130c & 0x80)) {
+      if (Move_CanGrab((GameObject_s *)a, (GameObject_s *)b, (GameObject_s *)t))
         return 1;
     }
   }
@@ -8413,10 +8393,6 @@ void SetForceBack(GameObject_s *object, NUVEC *position, f32 radius, i32 type) {
   ForceBackType = type;
 }
 
-struct Unk004cb750Src {
-  char pad0[0x58];
-  u32 pos[3];
-};
 extern i32 VehicleArea;
 
 struct Unk004caa70Lim {
@@ -8507,6 +8483,8 @@ extern u16 g_unk00936490;
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nu3d/nucamera.h"
+#include "../gameapi/characterdata_s.h"
+#include "movechardata.h"
 
 typedef numtx_s MoveMtx;
 struct MoveGameCam {
@@ -8570,28 +8548,6 @@ struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00942e90
 static f32 JumpAnimHoldTime = 0.1f;
 
-struct MoveCharData {
-  union {
-    i32 anims[1]; // 0x00, indexed by animation
-    char pad0[0x14];
-  };
-  i32 i14; // 0x14
-  char pad18[0xac - 0x18];
-  i32 i0ac; // 0xac
-  char pad0b0[0x104 - 0xb0];
-  i32 i104; // 0x104
-  char pad108[0x14c - 0x108];
-  i32 i14c; // 0x14c
-  i32 i150; // 0x150
-  char pad154[0x164 - 0x154];
-  i32 i164; // 0x164
-  char pad168[0x1ac - 0x168];
-  i32 i1ac; // 0x1ac
-  char pad1b0[0x2d8 - 0x1b0];
-  i32 i2d8; // 0x2d8
-  char pad2dc[0x2e4 - 0x2dc];
-  i32 i2e4; // 0x2e4
-};
 struct MoveCharConfig {
   char pad0[0xbc];
   f32 hover_height; // 0xbc
@@ -8604,12 +8560,6 @@ struct MoveCharConfig {
   i8 aim_locator; // 0x1f0
   char pad1f1[0x212 - 0x1f1];
   i8 rocket_locator; // 0x212
-};
-struct MoveCharacter {
-  char pad0[4];
-  u32 model_flags; // 4
-  char pad8[0x24 - 8];
-  MoveCharConfig *config; // 0x24
 };
 
 struct nupad_s;
@@ -9152,7 +9102,7 @@ static void ForcePushed_MoveCode(GameObject_s *object) {
     i32 index;
     for (index = 0; index < HIGHGAMEOBJECT;
          ++index, target = (GameObject_s *)((u8 *)target + 0x1648)) {
-      if (!Move_CanGrab((MvObj *)target, (MvObj *)object, (MvObj *)source)) {
+      if (!Move_CanGrab((GameObject_s *)target, (GameObject_s *)object, (GameObject_s *)source)) {
         continue;
       }
       if ((target->collide_mask & object->collide_with) ==
@@ -9276,8 +9226,8 @@ i32 ForcePushed_SetTargetMom(GameObject_s *object, f32 *seek_rate) {
         candidate = (GameObject_s *)Obj;
         for (index = 0; index < HIGHGAMEOBJECT;
              ++index, candidate = (GameObject_s *)((u8 *)candidate + 0x1648)) {
-          if (!Move_CanGrab((MvObj *)candidate, (MvObj *)object,
-                            (MvObj *)source) ||
+          if (!Move_CanGrab((GameObject_s *)candidate, (GameObject_s *)object,
+                            (GameObject_s *)source) ||
               candidate->collision_min.y > object->collision_max.y ||
               candidate->collision_max.y < object->collision_min.y) {
             continue;
@@ -10439,10 +10389,10 @@ i32 FUN_004cb620(char *a, char *b) {
   return 1;
 }
 // FUNCTION: LEGOBATMAN 0x004cb750
-i32 FUN_004cb750(GameObject_s *obj, Unk004cb750Src *src) {
-  obj->pos_1108[0] = src->pos[0];
-  obj->pos_1108[1] = src->pos[1];
-  obj->pos_1108[2] = src->pos[2];
+i32 FUN_004cb750(GameObject_s *obj, GameObject_s *src) {
+  obj->pos_1108[0] = src->pos_58[0];
+  obj->pos_1108[1] = src->pos_58[1];
+  obj->pos_1108[2] = src->pos_58[2];
   obj->attack_target_velocity[0] = ((u32 *)&g_unk00ab056c.v000_2)[0];
   obj->attack_target_velocity[1] = ((u32 *)&g_unk00ab056c.v000_2)[1];
   obj->attack_target_velocity[2] = ((u32 *)&g_unk00ab056c.v000_2)[2];
@@ -10618,7 +10568,7 @@ static void FireCode(GameObject_s *object, i32 pressed, i32 held, f32 fire_delay
           blowup = FUN_005ddcd0(object, &origin, &direction, range,
                                 range_squared, target_mode, 0, bolt_id, 0);
           if (blowup != NULL) {
-            FUN_004cb750((GameObject_s *)object, (Unk004cb750Src *)blowup);
+            FUN_004cb750((GameObject_s *)object, (GameObject_s *)blowup);
           } else {
             part = FUN_005f80c0((TargeterView *)object, &origin, &direction,
                                 range, range_squared, target_mode, bolt_id);
@@ -10963,6 +10913,7 @@ void MoveBeastStartFallKeep(GameObject_s *object) { BeastStartFallCode(object); 
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "batman_types.h"
+#include "pth_tab_s.h"
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -11212,10 +11163,6 @@ static void Beast_ChooseAnim(BeastView *obj) {
 struct Unk4cdfd0Anim {
   char pad0[8];
   u32 f8[1];
-};
-struct Unk4cdfd0Info {
-  char pad0[8];
-  u32 **anims;
 };
 extern f32 FRAMETIME;
 extern i16 g_unk00936454;
@@ -12652,10 +12599,6 @@ struct Unk4d1100CharData {
   u8 pad08[0x24 - 8];
   Unk4d1100GameChar *game_character; // 0x24
 };
-struct Unk4d1100AnimConfig {
-  u8 pad00[4];
-  u8 flags; // 0x04, 2 = cycles
-};
 // What +0x9bc points at; its type goes with the context.
 union Unk4d1100Attached {
   struct {
@@ -14086,8 +14029,8 @@ extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
 char *AREA_9ca8e8;
 char *AREA_9ca928;
-struct CableWorldInner;
-CableWorldInner *g_unk009ca900;
+struct AREADATA_s;
+AREADATA_s *g_unk009ca900;
 extern void *g_unk009ca938;
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
@@ -14282,7 +14225,7 @@ void StartQuickShoot(GameObject_s *o, i32 action) {
         FUN_005ddcd0((GameObject_s *)o, (nuvec_s *)(object + 0x80), &direction,
                      range, range_squared, 1, 0, bolt_id, 0);
     if (blowup != NULL) {
-      FUN_004cb750((GameObject_s *)o, (Unk004cb750Src *)blowup);
+      FUN_004cb750((GameObject_s *)o, (GameObject_s *)blowup);
     } else {
       void *part = FUN_005f80c0((TargeterView *)o, (nuvec_s *)(object + 0x80),
                                 &direction, range, range_squared, 1, bolt_id);
@@ -15987,7 +15930,7 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed,
     if (weapon != NULL && (*(u64 *)(weapon + 0x30) & 0x10000000000) != 0 &&
         (blowup = FUN_005ddcd0((GameObject_s *)o, &position, &forward, range,
                                range_squared, 1, 0, bolt_id, 0x42)) != NULL) {
-      FUN_004cb750((GameObject_s *)o, (Unk004cb750Src *)blowup);
+      FUN_004cb750((GameObject_s *)o, (GameObject_s *)blowup);
     } else {
       target = TargetGameObject(o, &position, &direction, range, range_squared,
                                 0, 1, 0, bolt_id, 0.0f, NULL, 0);
@@ -16040,7 +15983,7 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed,
         blowup = FUN_005ddcd0((GameObject_s *)o, &position, &forward, range,
                               range_squared, 1, 0, bolt_id, 0);
         if (blowup != NULL) {
-          FUN_004cb750((GameObject_s *)o, (Unk004cb750Src *)blowup);
+          FUN_004cb750((GameObject_s *)o, (GameObject_s *)blowup);
         } else {
           void *part = FUN_005f80c0((TargeterView *)o, &position, &forward,
                                     range, range_squared, 1, bolt_id);

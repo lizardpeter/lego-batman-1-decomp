@@ -85,6 +85,7 @@ struct AIPATH_s;
 #include "unk_005e4dd0_api.h"
 #include "unk_0060ce80_api.h"
 #include "../gameapi/bolt_unk.h"
+#include "tube_s.h"
 
 // GLOBAL: LEGOBATMAN 0x009cea80
 Unk00508e60State g_unk009cea80;
@@ -744,11 +745,6 @@ struct __declspec(align(16)) V4_509410 {
   V4_509410(f32 x, f32 y, f32 z, f32 w) : x(x), y(y), z(z), w(w) {}
 };
 
-struct Fun509410Entry {
-  char pad0[0x44];
-  u8 flags;
-  char pad1[0xb];
-};
 
 struct AILOCATORSET_s;
 struct GameObject_s;
@@ -807,7 +803,7 @@ void FUN_00509410(Fun509410Part *p) {
   if (w == NULL) {
     return;
   }
-  Fun509410Entry *e = w->entries_47a0;
+  TUBE_s *e = w->entries_47a0;
   if (e == NULL) {
     return;
   }
@@ -2819,10 +2815,6 @@ void FUN_00504300(void) {
   }
 }
 
-struct Unk00504390Info {
-  u8 pad00[0x18];
-  i32 i18; // 0x18
-};
 
 // FUNCTION: LEGOBATMAN 0x00504390
 void FUN_00504390(GameObject_s *obj, AILOCATOR_s *out) {
@@ -6109,22 +6101,14 @@ void Unk_InlineUser_Hs_00512800(f32 *v, i32 i) {
   NuMtxSetTransInline(v + 16, v);
 }
 
-struct Unk0060efa0Vt {
-  char pad0[0x80];
-  void (*callback)(void *);
-};
 
 extern f32 DoubleScoreTime;
 extern i32 g_unk00aca418;
 u64 Cheats_CheckFlags(u64 flags);
 
-struct Unk0060ef10Vt {
-  char pad0[0x78];
-  void (*callback)(void *);
-};
 // FUNCTION: LEGOBATMAN 0x0060ef10
 void FUN_0060ef10(WORLDINFO_s *obj) {
-  void (*cb)(void *) = obj->vt_12c->callback;
+  void (*cb)(void *) = obj->vt_12c->callback_78;
   if (cb != NULL) {
     cb(obj);
   }

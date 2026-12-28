@@ -7,12 +7,12 @@
 
 struct GIZMOBLOWUPTYPE_s;
 
-struct Unk_004e29d0_Type;
+struct GIZMOBLOWUPTYPE_s;
 struct Unk5f4730Anim;
-struct Unk5f4730Inner;
-struct Unk5f5350Inner;
-struct GRVBlowupType;
-struct GrabberBlowupType;
+struct GIZMOBLOWUPTYPE_s;
+struct GIZMOBLOWUPTYPE_s;
+struct GIZMOBLOWUPTYPE_s;
+struct GIZMOBLOWUPTYPE_s;
 struct GIZMOBLOWUP_s {
   union {
     struct {
@@ -36,6 +36,10 @@ struct GIZMOBLOWUP_s {
     struct {
       u8 pad_4c[0x54 - 0x4c];
       nuvec_s pos; // 0x54
+    };
+    struct {
+      u8 pad_4c_[0x58 - 0x4c];
+      f32 pos_58[3]; // 0x58
     };
   };
   nuvec_s bounds_min; // 0x64
@@ -79,12 +83,12 @@ struct GIZMOBLOWUP_s {
   i32 score; // 0xac
   union {
     struct GIZMOBLOWUPTYPE_s *type; // 0xb0
-    Unk_004e29d0_Type *type_b0; // 0xb0
+    GIZMOBLOWUPTYPE_s *type_b0; // 0xb0
     char *pb0; // 0xb0
-    Unk5f4730Inner *fb0; // 0xb0
-    Unk5f5350Inner *kind; // 0xb0
-    GRVBlowupType *type_b0_; // 0xb0
-    GrabberBlowupType *type_b0__; // 0xb0
+    GIZMOBLOWUPTYPE_s *fb0; // 0xb0
+    GIZMOBLOWUPTYPE_s *kind; // 0xb0
+    GIZMOBLOWUPTYPE_s *type_b0_; // 0xb0
+    GIZMOBLOWUPTYPE_s *type_b0__; // 0xb0
   };
   f32 fb4; // 0xb4
   f32 fb8; // 0xb8
@@ -138,9 +142,18 @@ struct GIZMOBLOWUP_s {
       u16 b122_10 : 1; // 0x122:10, bit 10
     };
     u16 b122; // 0x122
+    struct {
+      u8 f122; // 0x122
+      u8 b123; // 0x123
+    };
   };
   u8 b124; // 0x124
   u8 pad_125[0x126 - 0x125];
-  u16 torpedo_type : 3; // 0x126:0
+  union {
+    struct {
+      u16 torpedo_type : 3; // 0x126:0
+    };
+    u16 f126; // 0x126
+  };
   f32 scale; // 0x128
 };

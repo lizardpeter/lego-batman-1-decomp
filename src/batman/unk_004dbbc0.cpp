@@ -371,9 +371,6 @@ struct WorldView04de700 {
 };
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-struct Unk4dbe70Coins {
-  i32 coins;
-};
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern f32 minikittime;
@@ -530,11 +527,11 @@ void FUN_004dbe70(void) {
               g_unk00ab086c = 0;
               if (((GameObject_s *)Player[0]) != 0 &&
                   ((GameObject_s *)Player[0])->coin_packet_b88 != 0) {
-                g_unk00ab086c = ((GameObject_s *)Player[0])->coin_packet_b88->coins;
+                g_unk00ab086c = ((GameObject_s *)Player[0])->coin_packet_b88->coins_0;
               }
               if (((GameObject_s *)Player[1]) != 0 &&
                   ((GameObject_s *)Player[1])->coin_packet_b88 != 0) {
-                g_unk00ab086c += ((GameObject_s *)Player[1])->coin_packet_b88->coins;
+                g_unk00ab086c += ((GameObject_s *)Player[1])->coin_packet_b88->coins_0;
               }
               if ((u32)g_unk00ab086c >= maximum) {
                 BuildUpScale = 2.5f;
@@ -1003,11 +1000,6 @@ void FUN_004de800(f32 a) {
               g_unk009437d0, g_unk009437d0, 0, 0xff, 0xff, 0xff, 1.5f, 1, 0, 0,
               alpha);
 }
-struct PlayerCoinPacket_004de8f0 {
-  u32 coins;
-  f32 scale;
-  i16 last_coin;
-};
 struct GameObject_s;
 struct IconDrawName;
 struct MISSIONDATA_s;
@@ -1270,7 +1262,7 @@ void FUN_004de8f0(i32 paused) {
         }
       }
       if (raised_hearts == 0) {
-        PlayerCoinPacket_004de8f0 *packet;
+        COINPACKET_s *packet;
         i32 model;
 
         if ((arcade_flags & 2) != 0) {
@@ -1842,12 +1834,6 @@ struct Unk004e0d90MissionSys {
   Unk004e0d90ActiveMission *active_mission;
   f32 time_elapsed; // 0x08
 };
-struct Unk004e0d90CharModel { // size 0x6c
-  i16 character_id;
-  char pad2[0x62];
-  u32 model_size; // 0x64
-  u32 anim_size;  // 0x68
-};
 
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
@@ -2183,7 +2169,7 @@ void DrawPanel(void) {
           &((CHARACTERDATA_s *)CDataList)
               [((APICHARSYS_s *)apicharsys)
                    ->models_18_[((APICHARSYS_s *)apicharsys)->count - 1]
-                   .character_id];
+                   .model_id];
       NuSPrintf(text, "Last Character Loaded: ''%s\\%s''", character->dir,
                 character->name);
     } else {

@@ -455,11 +455,6 @@ typedef struct vufnt_s VUFNT;
 u16 NuQFntEncodeUnicodeChar(VUFNT *font, u16 character);
 struct vufnt_s;
 extern vufnt_s *system_qfont;
-struct PcFontGlyph {
-  u32 a;
-  u32 b;
-  f32 width;
-};
 // FUNCTION: LEGOBATMAN 0x00404c90
 extern "C" void PcControlFontScale(VUFNT *fontp, f32 width, f32 height, f32 *sx,
                                    f32 *sy) {

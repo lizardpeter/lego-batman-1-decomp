@@ -46,6 +46,7 @@
 #include "../gameapi/apiobject_unk_types.h"
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/addpart_unk.h"
+#include "pth_tab_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0043a820
@@ -970,10 +971,6 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
 
 #undef object
 
-struct PTH_Tab_s {
-  char pad0[4];
-  u32 f4;
-};
 
 struct ANIMPACKET_s;
 
