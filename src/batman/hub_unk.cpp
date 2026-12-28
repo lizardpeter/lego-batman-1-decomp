@@ -76,6 +76,7 @@
 #include "worldinfo_unk.h"
 #include "worldmap.h"
 #include "../gameapi/hubareainfo_unk_types.h"
+#include "leveldata_unk.h"
 #include <stddef.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -1339,7 +1340,7 @@ struct HubMkWorld {
   f32 *area_entries; // 0x2bf0, 0x80 bytes per area
 };
 extern i32 AREACOUNT;
-struct HubCharInfo;
+struct LEVELDATA_s;
 struct nulstnode_s *bgGetProcActive(void);
 void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf,
                         variptr_u *end);
@@ -2343,12 +2344,19 @@ i32 HubArea;
 // GLOBAL: LEGOBATMAN 0x00acb6ac
 extern f32 hub_episode_time;
 
-struct Hub4988f0Inner {
-  char pad0[4];
-  i16 areas[10]; // 0x04
-  u8 pad18;
-  u8 count;   // 0x19
-  u8 episode; // 0x1a
+// Episode data entries (32 bytes).
+struct EDATA_s {
+  i16 name_id; // 0x0
+  i16 text_id; // 0x2
+  union {
+    u8 pad4[0x20 - 0x4]; // 0x4
+    i16 areas[10]; // 0x4
+    struct {
+      u8 pad_4[0x19 - 0x4];
+      u8 count; // 0x19
+      u8 episode; // 0x1a
+    };
+  };
 };
 i32 Episode_CountOpenAreas(i32 episode, i32 area);
 void MakeMenuPacket();
@@ -2415,12 +2423,6 @@ void Unk_004988f0(HUBEPISODEINFO_s *obj) {
   }
 }
 
-// Episode data entries (32 bytes).
-struct EDATA_s {
-  i16 name_id; // 0x00
-  i16 text_id; // 0x02
-  u8 pad4[0x20 - 0x4];
-};
 
 // GLOBAL: LEGOBATMAN 0x00ad11bc
 extern i32 EpCompleteCount;
@@ -2879,14 +2881,9 @@ void Hub_MakeModelList(AREADATA_s *area) {
   PlayerList[2] = -1;
 }
 
-struct HubCharInfo {
-  char pad0[0x64];
-  i32 flags;
-  i32 bit;
-};
 struct HubObjView {
   char pad0[0x12c];
-  HubCharInfo *info;
+  LEVELDATA_s *info;
 };
 
 struct LEVELDATA_s;
@@ -2894,13 +2891,13 @@ struct LEVELDATA_s;
 // FUNCTION: LEGOBATMAN 0x00499c60
 i32 Hub_CheckPlayerArea(HubObjView *o) {
   f32 pos[3];
-  if (o->info->flags & 0x1000000) {
+  if (o->info->flags_64 & 0x1000000) {
     if (Players_AveragePos((nuvec_s *)pos, 0)) {
       if (o->info == BatcaveLevels.f_0_2 && pos[2] < -20.0f) {
         return 0;
       }
       if (o->info == BatcaveLevels.f_8 ||
-          o->info == ((HubCharInfo *)BatcaveLevels.f_c) ||
+          o->info == ((LEVELDATA_s *)BatcaveLevels.f_c) ||
           o->info == BatcaveLevels.f_14) {
         return 0;
       }
@@ -2913,7 +2910,7 @@ i32 Hub_CheckPlayerArea(HubObjView *o) {
 // FUNCTION: LEGOBATMAN 0x00499cf0
 i32 Hub_CheckPlayerFlag(WORLDINFO_s *o_) {
   HubObjView *o = (HubObjView *)o_;
-  if (o->info->flags & 0x1000000) {
+  if (o->info->flags_64 & 0x1000000) {
     if (!Hub_CheckPlayerArea(o)) {
       return 1;
     }
@@ -6322,7 +6319,7 @@ void Unk_004a1e10(void) {
         return;
       }
     } else {
-      Hub4988f0Inner *inner = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner;
+      EDATA_s *inner = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner;
       i32 last = inner->count - 1;
       for (; i < 2 && enter == 0 && back == 0; i++) {
         if (HubFreePlayModel.active[i] != 0) {
@@ -6377,7 +6374,7 @@ void Unk_004a1e10(void) {
 
 // GLOBAL: LEGOBATMAN 0x009686d4
 extern i32 g_unk009686d4;
-struct LEVELDATA;
+struct LEVELDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x004a2150
 void FUN_004a2150(void) {

@@ -136,11 +136,11 @@ struct Unk_WorldInfo5220;
 struct CutLevelProgress;
 struct DynSockSys;
 struct AREADATA_s;
-struct Unk0045c150Item;
+struct Unk5fd7a0Ent;
 struct PunchRails;
 struct Unk4b5f50Mid;
 struct Unk4d1100Grabber;
-struct TurnAreaSplines;
+struct Unk41a080Splines;
 struct Unk4b5f50Mid;
 struct Obj00656ce0;
 struct Unk_WorldInfo5220;
@@ -186,13 +186,13 @@ struct Unk5e2e90Ent;
 struct Unk5e3410Ent;
 struct Unk4b5f50Mid;
 struct GIZTORPMACHINESYS_s;
-struct Unk6014c0Grab;
+struct GRABBERSYS_s;
 struct Unk4b5f50Mid;
 struct CutLevelProgress;
 struct LEVELDATA_s;
 struct LEVELDATA_s;
 struct SockSlotView;
-struct Unk00487280Cam;
+struct AREADATA_s;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -260,7 +260,7 @@ struct WORLDINFO_s {
     AREADATA_s *area_130__; // 0x130
     void *area_130___; // 0x130
     AREADATA_s *f130; // 0x130
-    Unk00487280Cam *cam_130; // 0x130
+    AREADATA_s *cam_130; // 0x130
   };
   union {
     CutLevelProgress *inner_134; // 0x134
@@ -366,7 +366,7 @@ struct WORLDINFO_s {
   union {
     u8 pad6[0x2b0c - 0x2b08]; // 0x2b08
     i32 **table_2b08; // 0x2b08
-    TurnAreaSplines *splines; // 0x2b08
+    Unk41a080Splines *splines; // 0x2b08
     Unk41a080Splines *splines_2b08; // 0x2b08
     i32 *table_2b08_; // 0x2b08
     CamObj00611d20 **table_2b08__; // 0x2b08
@@ -406,7 +406,7 @@ struct WORLDINFO_s {
   union {
     struct Unk5fd7a0Ent *zipups; // 0x4798
     Unk5fd7a0Ent *ents_4798; // 0x4798
-    Unk0045c150Item *items_4798; // 0x4798
+    Unk5fd7a0Ent *items_4798; // 0x4798
   };
   i32 zipup_count; // 0x479c
   union {
@@ -451,7 +451,7 @@ struct WORLDINFO_s {
   union {
     struct GRABBERSYS_s *grabber_sys; // 0x4800
     Unk4d1100Grabber *grabber; // 0x4800
-    Unk6014c0Grab *grabber_4800; // 0x4800
+    GRABBERSYS_s *grabber_4800; // 0x4800
   };
   u8 pad_4804[0x4808 - 0x4804];
   struct RIPPLEEFFECT_s *ripple_effects; // 0x4808

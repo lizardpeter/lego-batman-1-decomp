@@ -43,6 +43,7 @@ struct PushCharacter;
 struct PushCharacter;
 struct PushCharacter;
 struct PushCharacter;
+struct Unk_GameObject54_24;
 typedef struct CHARACTERDATA_s {
   union {
     i32 name_id; // 0x0
@@ -120,6 +121,7 @@ typedef struct CHARACTERDATA_s {
     PushCharacter *f24_24___; // 0x24
     PushCharacter *character; // 0x24
     PushCharacter *p24_24___; // 0x24
+    Unk_GameObject54_24 *character_24; // 0x24
   };
   void *effects; // 0x28
   f32 scaled_radius; // 0x2c

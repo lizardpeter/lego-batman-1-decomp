@@ -31,9 +31,9 @@ enum MenuItemType {
   MENUITEM_NONE
 };
 
-struct Rec00672ed0;
-struct Ent00672d90;
-struct Item00673420;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
 struct Cat006111a0;
 struct CustomPiece00610360;
 struct CustomPiece00610360;
@@ -59,14 +59,14 @@ struct CustomiserData {
   };
   union {
     void *pieces[11]; // 0x2c, by set
-    Rec00672ed0 *t2c; // 0x2c
+    CustomPiece00610360 *t2c; // 0x2c
     struct {
-      Ent00672d90 *t[1]; // 0x2c
-      Rec00672ed0 *t30; // 0x30
-      Rec00672ed0 *t34; // 0x34
+      CustomPiece00610360 *t[1]; // 0x2c
+      CustomPiece00610360 *t30; // 0x30
+      CustomPiece00610360 *t34; // 0x34
       Special006118e0 *items; // 0x38
     };
-    Item00673420 *tab[11]; // 0x2c
+    CustomPiece00610360 *tab[11]; // 0x2c
     CustomPiece00610360 *sets[11]; // 0x2c
     CustomPiece00610360 *sets_2c[11]; // 0x2c
     char *tbl[11]; // 0x2c

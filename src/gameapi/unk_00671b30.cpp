@@ -36,6 +36,7 @@
 #include "timer_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "characterdata_s.h"
+#include "custompiece00610360.h"
 
 // FUNCTION: LEGOBATMAN 0x00671d10
 static void MtxCopy_00671d10(f32 *dst, f32 *src) {
@@ -300,11 +301,6 @@ struct Entry672270 {
   u32 f14;
 };
 
-struct Ent00672d90 {
-  char *name;
-  char pad4[0xe];
-  u16 f12;
-};
 struct Unk672c00View;
 // FUNCTION: LEGOBATMAN 0x00672270
 i32 CustomiserInternal::IsPieceCharacterAvailable(Entry672270 *e) {
@@ -717,14 +713,6 @@ struct Ent00672ed0 {
   char pad6[0x3a - 6];
   u8 b3a;
 };
-struct Rec00672ed0 {
-  char pad0[4];
-  i16 s4;
-  i16 s6;
-  char pad8[0x12 - 8];
-  u8 f12;
-  char pad13[0x2c - 0x13];
-};
 struct CHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x00672c60
@@ -758,8 +746,8 @@ i32 CustomiserInternal::FindSetFromName(char *name) {
 i32 CustomiserInternal::IsPieceAvailable(i32 a, i32 b) {
   // The two checks below are members (the call sites load ecx) that ignore
   // this.
-  Ent00672d90 *e =
-      (Ent00672d90 *)((char *)((CustomiserData *)GetData())->t[a] + b * 0x2c);
+  CustomPiece00610360 *e =
+      (CustomPiece00610360 *)((char *)((CustomiserData *)GetData())->t[a] + b * 0x2c);
   if (g_unk009c5a00 != 0) {
     if (a == 7) {
       return 0;
@@ -770,7 +758,7 @@ i32 CustomiserInternal::IsPieceAvailable(i32 a, i32 b) {
     }
   }
   i32 ok;
-  if ((e->f12 & 0x40) || IsPieceLoaded(a, b) != 0) {
+  if ((e->flags & 0x40) || IsPieceLoaded(a, b) != 0) {
     ok = 1;
   } else {
     ok = 0;
@@ -817,15 +805,15 @@ i32 CustomiserInternal::GetCharacterIcon(i32 x) {
   i32 v = -1;
   if (e->b3a != 0 && !(((CustomiserData *)data)->t2c[e->w0].f12 & 0x20) &&
       !(((CustomiserData *)data)->t34[e->w4].f12 & 1)) {
-    v = ((CustomiserData *)data)->t2c[e->w0].s6;
+    v = ((CustomiserData *)data)->t2c[e->w0].icon_character_id;
     if (v == -1) {
-      v = ((CustomiserData *)data)->t2c[e->w0].s4;
+      v = ((CustomiserData *)data)->t2c[e->w0].character_id;
     }
   }
   if (v == -1) {
-    v = ((CustomiserData *)data)->t30[e->w2].s6;
+    v = ((CustomiserData *)data)->t30[e->w2].icon_character_id;
     if (v == -1) {
-      v = ((CustomiserData *)data)->t30[e->w2].s4;
+      v = ((CustomiserData *)data)->t30[e->w2].character_id;
     }
   }
   if (v != -1) {
@@ -992,13 +980,6 @@ extern WORLDINFO_s *WORLD;
 #include "gameobject_unk.h"
 typedef struct numtx_s numtx_s;
 
-struct Item00673420 {
-  char pad0[0x12];
-  u8 bits0 : 6;
-  u8 none : 1;
-  u8 bit7 : 1;
-  char pad13[0x2c - 0x13];
-};
 
 
 static __inline i32 Unk_None00673420(CustomiserData *t, i32 type, i32 pl) {

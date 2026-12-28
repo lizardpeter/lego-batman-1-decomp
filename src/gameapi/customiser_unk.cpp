@@ -56,6 +56,7 @@
 #include "apicharactermodel.h"
 #include "../batman/apicharsys_s.h"
 #include "characteranim_s.h"
+#include "custompiece00610360.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
@@ -471,31 +472,6 @@ i32 Customiser_GetSlotState_00610300(i32 i) {
 struct PushCharacter;
 struct CHARACTERDATA_s;
 
-struct CustomPiece00610360 {
-  union {
-    char *name; // 0x0
-    const char *name_0; // 0x0
-  };
-  union {
-    struct {
-      i16 character_id; // 0x4
-      i16 icon_character_id; // 0x6
-    };
-    i32 availability_flags; // 0x4
-  };
-  i16 weapon_model; // 0x8
-  i16 part_slots[3]; // 0xa
-  i8 bonus_group; // 0x10
-  i8 variant; // 0x11
-  union {
-    u16 flags; // 0x12
-    u8 f12; // 0x12
-  };
-  u32 name_flags_a; // 0x14
-  u32 name_flags_b; // 0x18
-  u8 pad_1c[0x28 - 0x1c];
-  i32 all_minikits; // 0x28
-};
 struct CustomSet00963510 {
   const char *name;
   i32 f4;

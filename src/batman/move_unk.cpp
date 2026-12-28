@@ -115,6 +115,7 @@
 #include "unk_005e4dd0_api.h"
 #include "../gameapi/gamepads_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
+#include "unk41a080splines.h"
 
 static i16 NuASin(f32 sin);
 
@@ -3204,11 +3205,6 @@ static void IsTurnRequested(JObj *object, u16 input_angle, i32 *turn,
 
 struct nugspline_s;
 i32 UnderPlayerControl(GameObject_s *object);
-struct TurnAreaSplines {
-  char pad0[0x40];
-  nugspline_s *outside; // 0x40
-  nugspline_s *inside;  // 0x44
-};
 struct Obj631c70;
 void FUN_00631c70(Obj631c70 *obj);
 struct GameObject_s;
@@ -15366,7 +15362,7 @@ extern char *g_unk009ca828;
 extern i32 g_unk009c5a00;
 // GLOBAL: LEGOBATMAN 0x00ac74f0
 i32 g_unk00ac74f0;
-struct HubCharInfo;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00936438
 extern i16 g_unk00936438;
 // GLOBAL: LEGOBATMAN 0x00962144

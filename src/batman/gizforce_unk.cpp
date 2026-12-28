@@ -681,15 +681,13 @@ struct UnkIdSrc {
   u16 id; // 0x15b8
 };
 
-struct Unk00487280Cam {
-  char pad0[0x7c];
-  u8 flags;
-};
 
 #include "../nu2api/numath/nuvec.h"
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/bolts_unk_types.h"
 #include "../gameapi/bolt_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gamepads_unk.h"
 struct Unk004870b0Node {
   Unk004870b0Node *next;
   char special[4];
@@ -882,7 +880,7 @@ i32 FUN_00487280() {
   i32 index;
   i32 found = 0;
   if (((WORLDINFO_s *)WORLD)->cam_130 == 0 ||
-      !(((WORLDINFO_s *)WORLD)->cam_130->flags & 0x40)) {
+      !(((WORLDINFO_s *)WORLD)->cam_130->f7c & 0x40)) {
     index = 0;
     while (!found && index < 2) {
       GameObject_s *object = (GameObject_s *)Player[index];
@@ -1268,9 +1266,6 @@ void GizForces_StoreProgress(void *world, void *sys_ptr, void *progress_ptr) {
 
 extern i32 force_gizmotype_id;
 
-struct Unk487ca0Pad {
-  nupad_s *pad;
-};
 
 // FUNCTION: LEGOBATMAN 0x00487ca0
 static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
@@ -1289,7 +1284,7 @@ static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
     if (player_index != -1) {
       player = (GameObject_s *)Player[player_index];
       if ((player->b1fc & 0x80) != 0) {
-        NewBuzz(player->f_112c_____________->pad, 0.1f, 0);
+        NewBuzz(player->f_112c_____________->bound_pad, 0.1f, 0);
       }
     }
     return 1;
@@ -1317,7 +1312,7 @@ static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
     if (player_index != -1) {
       player = (GameObject_s *)Player[player_index];
       if ((player->b1fc & 0x80) != 0) {
-        NewBuzz(player->f_112c_____________->pad, 0.1f, 0);
+        NewBuzz(player->f_112c_____________->bound_pad, 0.1f, 0);
       }
     }
     return 1;
@@ -1325,10 +1320,6 @@ static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
   return 0;
 }
 
-struct GizForceBoltOwner {
-  u8 pad0[0x24c];
-  i8 player_index; // 0x24c
-};
 struct GizForceHitSys {
   u8 pad0[8];
   GIZMO_s **gizmos; // 0x08
@@ -2073,10 +2064,6 @@ struct Unk489c60Los {
   u32 queried_at[1];  // 0x30
 };
 
-struct Unk489c60CharData {
-  u8 pad0[4];
-  u8 flags; // 0x04
-};
 
 
 struct Unk489c60Pool {
@@ -2126,7 +2113,7 @@ i32 FUN_00489c60(GIZFORCESYS_s *system, GameObject_s *game_object) {
     if (force->using_object != NULL || force->reset_word != 0) {
       continue;
     }
-    if ((force->flags74 & 0x10) && !(object->character_data_54_____->flags & 4) &&
+    if ((force->flags74 & 0x10) && !(object->character_data_54_____->flags4 & 4) &&
         !super_force) {
       continue;
     }

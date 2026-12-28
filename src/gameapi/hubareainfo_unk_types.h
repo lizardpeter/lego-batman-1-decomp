@@ -29,7 +29,7 @@ typedef struct HUBAREAINFO_s {
 } HUBAREAINFO;
 
 struct EDATA_s;
-struct Hub4988f0Inner;
+struct EDATA_s;
 // 0x3c bytes, terminated by episode -1.
 typedef struct HUBEPISODEINFO_s {
   i16 episode; // 0x0
@@ -43,7 +43,7 @@ typedef struct HUBEPISODEINFO_s {
   u8 pad_16[0x18 - 0x16];
   union {
     EDATA_s *level; // 0x18
-    Hub4988f0Inner *inner; // 0x18
+    EDATA_s *inner; // 0x18
   };
   GIZMO_s *gizmo_ptr; // 0x1c
   u32 sp[3]; // 0x20, an nuhspecial_s

@@ -28,6 +28,7 @@
 #include "tubeobj.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gizobstaclesys_s.h"
+#include "tubecharmodel.h"
 
 // GLOBAL: LEGOBATMAN 0x00936040
 f32 g_unk00936040 = 10.0f;
@@ -239,10 +240,6 @@ struct CableCharData {
   u32 flags13c; // 0x13c
   u8 pad140[0x144 - 0x140];
   u8 flags144; // 0x144
-};
-struct CableCharModel {
-  u8 pad0[0x24];
-  CableCharData *data; // 0x24
 };
 struct CableModelView {
   u8 pad0[0x14];

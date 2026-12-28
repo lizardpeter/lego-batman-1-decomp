@@ -4088,7 +4088,7 @@ extern i32 NOMUSIC;
 extern NuMusic music_man;
 // GLOBAL: LEGOBATMAN 0x00aca564
 AREADATA_s *g_unk00aca564;
-struct HubCharInfo;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca7bc
 i32 g_unk009ca7bc;
 // GLOBAL: LEGOBATMAN 0x009ca7c0
@@ -4147,7 +4147,7 @@ void *g_unk009ca8cc;
 i32 g_unk009ca904;
 // GLOBAL: LEGOBATMAN 0x009ca938
 void *g_unk009ca938;
-struct HubCharInfo;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00963454
 extern f32 g_unk00963454;
 // GLOBAL: LEGOBATMAN 0x00963458

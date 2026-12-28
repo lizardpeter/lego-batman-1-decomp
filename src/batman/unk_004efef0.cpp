@@ -58,6 +58,7 @@ void Unk_InlineUser_004efef0(f32 *v, f32 a, i32 i) {
 #include "../gameapi/gizmoblowup_unk.h"
 #include "apicharsys_s.h"
 #include "gamecamera_s.h"
+#include "movechardata.h"
 #include <math.h>
 #include <stddef.h>
 #include <string.h>
@@ -469,10 +470,6 @@ void Signals_EarlyUpdate(void *world_info, void *unused, f32 dt) {
 struct MINIANIMPACKET_s;
 struct CHARACTERMODEL_s;
 void SetMiniAnimTimeRandom(CHARACTERMODEL_s *model, MINIANIMPACKET_s *packet);
-struct SignalCharModelInner {
-  char pad0[0x550];
-  i32 f550;
-};
 struct APICHARSYS_s;
 
 // FUNCTION: LEGOBATMAN 0x004f0690

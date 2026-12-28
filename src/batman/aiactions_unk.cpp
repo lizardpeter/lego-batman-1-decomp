@@ -89,6 +89,8 @@
 #include "apicharsys_s.h"
 #include "addpart_s.h"
 #include "isaliveaiunk_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/unk5fd7a0ent.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad6918
 extern i32 (*AIActionParseSpeedFn)(char *str, u8 *out);
@@ -115,15 +117,6 @@ extern i32 (*g_unk00ad68fc)(i32 id);
 // 0xa8-byte creature origins at AISYS_s +0x224 (GameObject_s::b3c8 indexes).
 
 
-struct APICHARDATA_s {
-  u8 pad0[4];
-  u32 model_flags; // 0x04, 0x200 = goody, 4 = baddy
-  u8 pad8[0x24 - 8];
-  Unk_GameObject54_24 *character; // 0x24
-  u8 pad28[0x30 - 0x28];
-  f32 collision_radius; // 0x30
-  u8 pad34[0x48 - 0x34];
-};
 
 
 // GLOBAL: LEGOBATMAN 0x00ab0818
@@ -2061,28 +2054,15 @@ static inline f32 RunSpeedFabs(f32 f) {
   return *(f32 *)&bits;
 }
 
-struct Unk0045c150Item {
-  char pad0[0x80];
-  char name[0x10];        // 0x80
-  nuvec_s lower_position; // 0x90
-  nuvec_s hook_origin;    // 0x9c
-  nuvec_s upper_position; // 0xa8
-  char padb4[0xe8 - 0xb4];
-  u16 unknown_bits : 6;
-  u16 active : 1; // 0xe8:6
-  u16 visible : 1;
-  u16 in_use : 1; // 0xe8:8
-  char padea[0x104 - 0xea];
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x0045c0b0
-static Unk0045c150Item *LocalGetRandomSpawnZipUp(Unk0045c150Item **zipups,
+static Unk5fd7a0Ent *LocalGetRandomSpawnZipUp(Unk5fd7a0Ent **zipups,
                                                  i32 count) {
   i32 index;
   i32 selection;
-  Unk0045c150Item *result;
+  Unk5fd7a0Ent *result;
   i32 eligible[32];
   i32 eligible_count;
   eligible_count = 0;
@@ -2104,9 +2084,9 @@ static Unk0045c150Item *LocalGetRandomSpawnZipUp(Unk0045c150Item **zipups,
 }
 
 // FUNCTION: LEGOBATMAN 0x0045c150
-static Unk0045c150Item *FindSpawnZipUp(char *name) {
+static Unk5fd7a0Ent *FindSpawnZipUp(char *name) {
   i32 index;
-  Unk0045c150Item *zipup = ((WORLDINFO_s *)WORLD)->items_4798;
+  Unk5fd7a0Ent *zipup = ((WORLDINFO_s *)WORLD)->items_4798;
   for (index = 0; index < ((WORLDINFO_s *)WORLD)->zipup_count;
        ++index, ++zipup) {
     if (zipup->active && zipup->visible && NuStrICmp(name, zipup->name) == 0) {
@@ -12814,7 +12794,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   AILOCATOR_s *locators[64] = {NULL};
   i32 locator_count = 0;
   i32 creature_set = 0;
-  Unk0045c150Item *zipups[32];
+  Unk5fd7a0Ent *zipups[32];
   i16 models[10];
   char script[64] = "default";
   f32 xspacing = 0.8f;
@@ -12923,7 +12903,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         max_dy = AIParamToFloat(process, value + 6);
       } else if ((value = NuStrIStr(params[index], "zipup")) != NULL) {
         if (locator_count < 32) {
-          Unk0045c150Item *zipup;
+          Unk5fd7a0Ent *zipup;
           value += 6;
           zipup = FindSpawnZipUp(value);
           if (zipup != NULL) {
@@ -13059,7 +13039,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     while (count != 0) {
       i16 model;
       AILOCATOR_s *locator;
-      Unk0045c150Item *zipup;
+      Unk5fd7a0Ent *zipup;
       if (locator_count == 0 && zipup_count == 0 && rider == NULL &&
           start_locator == 0 && ledge == NULL && ride_object == NULL) {
         break;
@@ -13144,7 +13124,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           if (member == 0 && members > 1) {
             group =
                 FUN_006a7200((char *)sys, across, xspacing, zspacing,
-                             apicharsys->char_data[model].character->run_speed);
+                             apicharsys->char_data[model].character_24->run_speed);
           }
           item = NULL;
           if (item_count != 0) {
@@ -13191,7 +13171,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
               object->scale = *(f32 *)((u8 *)object->p54 + 0x3c) * scale;
             }
             if (zipup != NULL) {
-              Unk0045c150Item *attached_zipup;
+              Unk5fd7a0Ent *attached_zipup;
               nuvec_s *hook;
               f32 dx;
               f32 dz;
@@ -13199,7 +13179,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
               i32 angle;
               object->techno = (TECHNO_s *)zipup;
               zipup->in_use = 1;
-              attached_zipup = (Unk0045c150Item *)object->techno;
+              attached_zipup = (Unk5fd7a0Ent *)object->techno;
               object->flags9e4 |= 0x20;
               object->b9db = 0x47;
               object->s9d0 = 0x2a;
@@ -13219,7 +13199,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
               PlaySfx("ZipUp", &object->v80);
               PlayJumpSfx(object, 0);
               object->b131c = 0;
-              hook = &((Unk0045c150Item *)object->techno)->hook_origin;
+              hook = &((Unk5fd7a0Ent *)object->techno)->hook_origin;
               dx = hook->x - attached_zipup->lower_position.x;
               dz = hook->z - attached_zipup->lower_position.z;
               angle = NuAtan2D(hook->y - attached_zipup->lower_position.y,

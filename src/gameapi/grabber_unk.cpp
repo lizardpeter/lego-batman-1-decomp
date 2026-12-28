@@ -32,8 +32,10 @@
 static f32 NuSinApprox(i32 angle);
 
 struct GRABBERSYS_s {
-  u8 pad000[0x692];
+  u8 pad_0[0x692 - 0x0];
   u8 active; // 0x692
+  u8 pad_693[0x694 - 0x693];
+  u32 flags; // 0x694
 };
 
 // FUNCTION: LEGOBATMAN 0x00601280
@@ -522,10 +524,6 @@ struct Unk6014c0Part {
   u8 flags21a;
   char pad21b[5];
   GIZMOBLOWUP_s *blowup;
-};
-struct Unk6014c0Grab {
-  char pad0[0x694];
-  u32 flags;
 };
 
 // FUNCTION: LEGOBATMAN 0x006014c0

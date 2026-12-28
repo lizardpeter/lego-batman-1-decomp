@@ -538,6 +538,7 @@ void InteractiveDisplayManager::UpdateCamera(nuvec_s &pos, nuvec_s &target) {
 #include "../nu2api/numath/nuvec.h"
 #include "unk_004395a0_api.h"
 #include "socksys_s.h"
+#include "unk41a080splines.h"
 
 
 
@@ -551,14 +552,6 @@ struct Unk41a080Socket { // size 0x184
   u8 pad18[0x68 - 0x18];
   u16 flags; // 0x68
   u8 pad6a[0x184 - 0x6a];
-};
-struct Unk41a080Splines {
-  u8 pad0[8];
-  Unk41a080Spline *spline8; // 0x08
-  u8 padc[0x3c - 0xc];
-  Unk41a080Spline *spline3c; // 0x3c
-  u8 pad40[0x60 - 0x40];
-  Unk41a080Spline *spline60; // 0x60
 };
 
 #include "../gameapi/gamepads_unk.h"

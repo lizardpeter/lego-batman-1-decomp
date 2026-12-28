@@ -3,7 +3,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/common.h"
 
-struct APICHARDATA_s;
+struct CHARACTERDATA_s;
 
 struct CHARACTERDATA_s;
 struct CHARACTERMODEL_s;
@@ -44,7 +44,7 @@ struct APICHARSYS_s {
     u16 *map; // 0x1c
   };
   union {
-    APICHARDATA_s *char_data; // 0x20
+    CHARACTERDATA_s *char_data; // 0x20
     CHARACTERDATA_s *char_data_20; // 0x20
     CHARACTERDATA_s *char_data_20_; // 0x20
   };

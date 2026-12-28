@@ -8,7 +8,7 @@ struct TubeCharModel;
 struct nuvec_s;
 
 struct CABLE_s;
-struct CableCharModel;
+struct TubeCharModel;
 struct CableModelView;
 struct CablePad;
 struct TubeObj {
@@ -23,7 +23,7 @@ struct TubeObj {
   };
   union {
     TubeCharModel *model; // 0x54
-    CableCharModel *model_54; // 0x54
+    TubeCharModel *model_54; // 0x54
   };
   u8 pad_58[0x68 - 0x58];
   nuvec_s velocity; // 0x68

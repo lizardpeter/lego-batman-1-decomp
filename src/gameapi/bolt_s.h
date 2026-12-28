@@ -7,12 +7,12 @@
 struct BoltTypeKw_s;
 struct GameObject_s;
 
-struct GizForceBoltOwner;
+struct GameObject_s;
 struct BOLT_s {
   BoltTypeKw_s *type; // 0x0
   union {
     GameObject_s *owner; // 0x4
-    GizForceBoltOwner *owner_4; // 0x4
+    GameObject_s *owner_4; // 0x4
   };
   u8 pad8[0x88 - 8]; // 0x8
   nuvec_s position; // 0x88

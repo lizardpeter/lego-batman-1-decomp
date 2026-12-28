@@ -675,13 +675,8 @@ ADDGIZMOTYPE *Tubes_RegisterGizmo(i32 type_id) {
 #include "../nu2api/nufile/nufpar.h"
 #include "apicharsys_s.h"
 #include "../gameapi/characterdata_s.h"
+#include "pth_tab_s.h"
 #include "../gameapi/pushcharacter.h"
-struct HeadAnimCfg {
-  u32 pad0;
-  u32 flags; // 0x04
-  u32 pad8[7];
-  u8 event[4]; // 0x24
-};
 
 struct APICHARSYS_s;
 
@@ -694,7 +689,7 @@ void Unk_InlineUser_005e5e90(f32 *v, f32 a) { NuVec4Set(v, a, a, a, a); }
 
 // FUNCTION: LEGOBATMAN 0x005e5eb0
 void AddFootSteps(GameObject_s *object) {
-  HeadAnimCfg *config;
+  PTH_Tab_s *config;
   i32 valid_interval;
   i32 crossed;
   f32 frame;
@@ -709,7 +704,7 @@ void AddFootSteps(GameObject_s *object) {
     return;
   }
   config = object->model_50_____->configs[index];
-  if ((config->flags & 0x100) == 0) {
+  if ((config->f4 & 0x100) == 0) {
     return;
   }
   previous = object->anim_packet.previous_time;
@@ -726,7 +721,7 @@ void AddFootSteps(GameObject_s *object) {
   } else if (previous < current) {
     valid_interval = 1;
   }
-  if ((config->flags & 0x800) != 0) {
+  if ((config->f4 & 0x800) != 0) {
     frame = (f32)config->event[0];
     if (frame >= 1.0f && valid_interval) {
       if (frame <= current) {
@@ -742,7 +737,7 @@ void AddFootSteps(GameObject_s *object) {
       }
     }
   }
-  if ((config->flags & 0x800) != 0) {
+  if ((config->f4 & 0x800) != 0) {
     frame = (f32)config->event[1];
     if (frame >= 1.0f && valid_interval) {
       if (frame <= current) {
@@ -857,14 +852,14 @@ static void HeadMovementLegacy(GameObject_s *object) {
     if (animation >= 0 &&
         animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
         object->model_50_____->model_data_b[animation] != NULL &&
-        (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+        (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
       allowed = 0;
     } else {
       animation = object->anim_packet.blend_animation_a;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
           object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       }
     }
@@ -873,7 +868,7 @@ static void HeadMovementLegacy(GameObject_s *object) {
     if (animation >= 0 &&
         animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
         object->model_50_____->model_data_b[animation] != NULL &&
-        (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+        (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
       allowed = 0;
     }
   }
@@ -963,14 +958,14 @@ static void HeadMovementAlternate(GameObject_s *object) {
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
           object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->anim_packet.blend_animation_a;
         if (animation >= 0 &&
             animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
             object->model_50_____->model_data_b[animation] != NULL &&
-            (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+            (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
           allowed = 0;
         }
       }
@@ -979,7 +974,7 @@ static void HeadMovementAlternate(GameObject_s *object) {
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
           object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       }
     }
@@ -1074,14 +1069,14 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
           object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->anim_packet.blend_animation_a;
         if (animation >= 0 &&
             animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
             object->model_50_____->model_data_b[animation] != NULL &&
-            (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+            (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
           allowed = 0;
         }
       }
@@ -1090,7 +1085,7 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
           object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->flags & 0x40) != 0) {
+          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       }
     }

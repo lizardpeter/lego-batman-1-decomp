@@ -8,11 +8,15 @@ typedef struct LEVELDATA_s {
   char name[0x20]; // 0x40
   i16 name_id; // 0x60
   i16 index; // 0x62
-  u32 flags; // 0x64
+  union {
+    u32 flags; // 0x64
+    i32 flags_64; // 0x64
+  };
   union {
     void (*fns[10])(void); // 0x68, per-level callbacks set by Levels_FixUp
     struct {
-      u8 pad_68[0x78 - 0x68];
+      i32 bit; // 0x68
+      u8 pad_6c[0x78 - 0x6c];
       void (*callback_78)(void *); // 0x78
       u8 pad_7c[0x80 - 0x7c];
       void (*callback)(void *); // 0x80

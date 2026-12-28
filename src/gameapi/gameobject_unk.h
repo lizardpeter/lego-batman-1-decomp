@@ -345,9 +345,9 @@ struct GAMEPAD_s;
 struct CHARACTERDATA_s;
 struct GAMEPAD_s;
 struct GAMEPAD_s;
-struct Unk487ca0Pad;
+struct GAMEPAD_s;
 struct GAMEANIMOBJ_s;
-struct Unk489c60CharData;
+struct CHARACTERDATA_s;
 struct Unk489c60Los;
 struct CHARACTERMODEL_s;
 struct CHARACTERDATA_s;
@@ -699,7 +699,7 @@ struct GameObject_s {
     };
     struct {
       u8 pad_8_______________________________________________[0x54 - 0x8];
-      Unk489c60CharData *character_data_54_____; // 0x54
+      CHARACTERDATA_s *character_data_54_____; // 0x54
     };
     struct {
       u8 pad_8________________________________________________[0x54 - 0x8];
@@ -1593,7 +1593,7 @@ struct GameObject_s {
     };
     struct {
       u8 pad_b98_______________[0x112c - 0xb98];
-      Unk487ca0Pad *f_112c_____________; // 0x112c
+      GAMEPAD_s *f_112c_____________; // 0x112c
     };
     struct {
       u8 pad_b98________________[0x112c - 0xb98];

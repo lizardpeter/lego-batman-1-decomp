@@ -9,4 +9,6 @@ struct PTH_Tab_s {
     u32 f4; // 0x4
     u8 flags; // 0x4, 2 = cycles
   };
+  u8 pad_8[0x24 - 0x8];
+  u8 event[4]; // 0x24
 };

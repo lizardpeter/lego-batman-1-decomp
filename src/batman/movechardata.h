@@ -34,4 +34,6 @@ struct MoveCharData {
   i32 i2d8; // 0x2d8
   u8 pad_2dc[0x2e4 - 0x2dc];
   i32 i2e4; // 0x2e4
+  u8 pad_2e8[0x550 - 0x2e8];
+  i32 f550; // 0x550
 };

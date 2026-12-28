@@ -1612,8 +1612,8 @@ void FUN_00433e00(char *obj) {
   }
 }
 
-struct HubCharInfo;
-struct HubCharInfo;
+struct LEVELDATA_s;
+struct LEVELDATA_s;
 
 struct AREADATA_s;
 extern AREADATA_s *ADataList;

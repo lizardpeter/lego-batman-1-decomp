@@ -1174,17 +1174,15 @@ struct UnkIdSrc {
   u16 id; // 0x15b8
 };
 
-struct Unk00487280Cam {
-  char pad0[0x7c];
-  u8 flags;
-};
 struct Unk00487280World {
   char pad0[0x130];
-  Unk00487280Cam *cam;
+  AREADATA_s *cam;
 };
 
 #include "../nu2api/numath/nuvec.h"
 #include "gizforcebolttype.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gamepads_unk.h"
 struct Unk004870b0Node {
   Unk004870b0Node *next;
   char special[4];
@@ -1262,23 +1260,16 @@ void PlaySfx(char *name, nuvec_s *position);
 // GLOBAL: LEGOBATMAN 0x0093e144
 extern i32 force_gizmotype_id;
 
-struct Unk487ca0Pad {
-  nupad_s *pad;
-};
 struct Unk487ca0Player {
   char pad0[0x1fc];
   u8 flags;
   char pad1fd[0x112c - 0x1fd];
-  Unk487ca0Pad *pads;
+  GAMEPAD_s *pads;
 };
 
-struct GizForceBoltOwner {
-  u8 pad0[0x24c];
-  i8 player_index; // 0x24c
-};
 struct GizForceBolt {
   u8 pad0[4];
-  GizForceBoltOwner *owner; // 0x04
+  GameObject_s *owner; // 0x04
   u8 pad8[0x88 - 8];
   nuvec_s position; // 0x88
   u8 pad94[0xac - 0x94];
@@ -1352,14 +1343,10 @@ struct Unk489c60Los {
   u32 queried_at[1];  // 0x30
 };
 
-struct Unk489c60CharData {
-  u8 pad0[4];
-  u8 flags; // 0x04
-};
 
 struct Unk489c60Object {
   u8 pad0[0x54];
-  Unk489c60CharData *character_data; // 0x54
+  CHARACTERDATA_s *character_data; // 0x54
   u8 pad58[0x5a - 0x58];
   u16 facing_angle; // 0x5a
   u8 pad5c[0x80 - 0x5c];
