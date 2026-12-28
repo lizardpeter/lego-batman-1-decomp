@@ -34,7 +34,7 @@ struct nuinstanim_s {
   float saved_tfactor; // 0x54
   float prev_eval_time; // 0x58, (EvalAnim2)
   unsigned short anim_ix; // 0x5c, index into nugscn_s::instance_animation_data
-  u8 pad_5e[0x60 - 0x5e];
+  u16 instance_index; // 0x5e
 };
 
 // Legacy scene instance, 0x50 bytes (saga NuLegacyInstanceLayout).
@@ -107,23 +107,33 @@ struct nugspline_s {
   };
 };
 
+struct Unk721a80ClipObject;
 // Display-list special, 0xd0 bytes (saga NUDISPLAYSPECIAL).
 struct NUDISPLAYSPECIAL {
-  numtx_s instance_mtx; // 0x00
-  numtx_s draw_mtx;     // 0x40
-  nuvec_s min;          // 0x80
-  unsigned char pad8c[0x90 - 0x8c];
+  numtx_s instance_mtx; // 0x0
+  numtx_s draw_mtx; // 0x40
+  nuvec_s min; // 0x80
+  u8 pad_8c[0x90 - 0x8c];
   nuvec_s max; // 0x90
-  unsigned char pad0[0xa0 - 0x9c];
-  nuvec_s center;                   // 0xa0
-  float radius;                     // 0xac
-  nuclipobject_s *clip_objects;     // 0xb0
-  char *name;                       // 0xb4
-  unsigned int flags;               // 0xb8, 0x200 = collision, bit 1 = visible
-  float *clip_range;                // 0xbc, LOD distances, 0-terminated
-  int instance_ix;                  // 0xc0
-  nuinstanim_s *instance_animation; // 0xc4, -1 when unset
-  unsigned char pad3[0xcc - 0xc8];
+  unsigned char pad0[0xa0 - 0x9c]; // 0x9c
+  nuvec_s center; // 0xa0
+  float radius; // 0xac
+  union {
+    nuclipobject_s *clip_objects; // 0xb0
+    Unk721a80ClipObject *clip_objects_b0; // 0xb0
+  };
+  char *name; // 0xb4
+  union {
+    unsigned int flags; // 0xb8, 0x200 = collision, bit 1 = visible
+    u8 flags_b8; // 0xb8
+  };
+  float *clip_range; // 0xbc, LOD distances, 0-terminated
+  int instance_ix; // 0xc0
+  union {
+    nuinstanim_s *instance_animation; // 0xc4, -1 when unset
+    i32 handle; // 0xc4
+  };
+  u8 pad_c8[0xcc - 0xc8];
   void *app_data; // 0xcc
 };
 
@@ -162,35 +172,68 @@ struct nugscn_s {
 
 struct nudisplaylistitem_s;
 struct nudisplaylist_s;
-struct nusortpri_s;
+struct Unk720810Node;
 struct nuglobalrndrstate_s;
 struct nuvec4_s;
 
+struct ClipObjects7338b0;
+struct Unk007213d0Entry;
+struct Unk722300Item;
+struct Unk722300Tex;
 // A display scene: the clip objects, their materials and one display list for
 // each material. unk<offset> and pad<offset> are not known.
 typedef struct nudisplay_list_s { // size 0x84
   int unk00; // 0x0
   int item_count; // 0x4
-  nudisplaylistitem_s *items; // 0x8
+  union {
+    nudisplaylistitem_s *items; // 0x8
+    char *verts; // 0x8
+  };
   float *fade_ranges; // 0xc
-  unsigned int clip_count; // 0x10
-  u8 pad_14[0x28 - 0x14];
+  union {
+    unsigned int clip_count; // 0x10
+    i32 clip_count_10; // 0x10
+  };
+  union {
+    ClipObjects7338b0 *clip_objects; // 0x14
+    Unk007213d0Entry *entries; // 0x14
+  };
+  u16 *counts; // 0x18
+  u8 pad_1c[0x28 - 0x1c];
   float *fade_levels; // 0x28
   float *far_clip_ranges; // 0x2c
-  void *clip_used[2]; // 0x30
+  union {
+    void *clip_used[2]; // 0x30
+    u8 *clip_used_30[2]; // 0x30
+  };
   u8 pad_38[0x44 - 0x38];
   nuvec4_s *clip_bounds; // 0x44
   union {
     unsigned char *visibility_flags; // 0x48, per instance, bit 0 = visible
     signed char *material_flags; // 0x48
   };
-  unsigned int material_count; // 0x4c
-  numtl_s **display_materials; // 0x50
-  nudisplaylist_s **material_lists; // 0x54
-  void *material_used[2]; // 0x58
+  union {
+    unsigned int material_count; // 0x4c
+    i32 count; // 0x4c
+  };
+  union {
+    numtl_s **display_materials; // 0x50
+    Unk722300Tex **table; // 0x50
+  };
+  union {
+    nudisplaylist_s **material_lists; // 0x54
+    Unk722300Item **items_54; // 0x54
+  };
+  union {
+    void *material_used[2]; // 0x58
+    u8 *material_used_58[2]; // 0x58
+  };
   int sort_count; // 0x60
-  nusortpri_s *sort_pris; // 0x64
-  int unk68; // 0x68
+  Unk720810Node *sort_pris; // 0x64
+  union {
+    int unk68; // 0x68
+    f32 *alpha_values; // 0x68
+  };
   int special_count; // 0x6c
   NUDISPLAYSPECIAL *specials; // 0x70
   union {
@@ -208,7 +251,13 @@ typedef struct nudisplay_list_s { // size 0x84
       u32 center_extent_bounds : 1; // 0x74:14
     };
   };
-  nugscn_s *gscene; // 0x78
+  union {
+    nugscn_s *gscene; // 0x78
+    struct {
+    u8 pad[0x12c];
+    u8 *bits12c;
+  } *p78; // 0x78
+  };
   int unk7c; // 0x7c
   nuglobalrndrstate_s *local_state; // 0x80
 } NUDISPLAY_LIST;

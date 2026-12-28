@@ -1386,17 +1386,17 @@ void FUN_005aa370(void *a, i32 b) {
       }
     }
   } else {
-    NuRndrLine3d((RndrVtx3d_s *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
     if (cnt[0] == 2) {
       vtx[0].pos = vtx[1].pos;
       vtx[1].pos = ends[0][1];
-      NuRndrLine3d((RndrVtx3d_s *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
+      NuRndrLine3d((Unk71dce0Vtx *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
     }
-    NuRndrLine3d((RndrVtx3d_s *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
     if (cnt[0] == 2) {
       vtx[0].pos = vtx[1].pos;
       vtx[1].pos = ends[0][1];
-      NuRndrLine3d((RndrVtx3d_s *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
+      NuRndrLine3d((Unk71dce0Vtx *)&vtx[0], (numtl_s *)SolidMtl3D, 0);
     }
   }
 }

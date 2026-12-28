@@ -16,16 +16,15 @@ struct numtl_s;
 typedef i32 NUANG;
 
 typedef struct ANI3_BUFFER { // size 0x10
-  i32 joint_count;           // 0x0
-  i16 max_joints;            // 0x4
-  u8 use_quaternions;        // 0x6
-  u8 pad_07;                 // 0x7
-
-  union { // size 0x4
-    ANI3_JOINT *joints;
-    f32 *animation_values;
-  }; // 0x8
-
+  i32 joint_count; // 0x0
+  i16 max_joints; // 0x4
+  u8 use_quaternions; // 0x6
+  u8 pad_7[0x8 - 0x7];
+  union {
+    ANI3_JOINT *joints; // 0x8
+    f32 *animation_values; // 0x8
+    void *joints_8; // 0x8
+  };
   u8 *joint_flags; // 0xc
 } ANI3_BUFFER;
 
@@ -146,12 +145,24 @@ typedef struct NUANIM_LEGACY_SET { // size 0x10
 } NUANIM_LEGACY_SET;
 
 typedef struct NUANIM_TIME2 { // size 0x18
-  f32 time;                   // 0x00
-  f32 time_offset;            // 0x04
-  i32 chunk;                  // 0x08
-  u32 time_mask;              // 0x0c
-  u32 time_byte;              // 0x10
-  i32 chunk_frame;            // 0x14
+  union {
+    f32 time; // 0x0
+    i32 a; // 0x0
+  };
+  union {
+    f32 time_offset; // 0x4
+    i32 b; // 0x4
+  };
+  i32 chunk; // 0x8
+  union {
+    u32 time_mask; // 0xc
+    i32 d; // 0xc
+  };
+  union {
+    u32 time_byte; // 0x10
+    i32 e; // 0x10
+  };
+  i32 chunk_frame; // 0x14
 } NUANIM_TIME2;
 
 typedef struct NUHGOBJ_EVAL_JOINT { // size 0x60
@@ -251,9 +262,13 @@ struct NuInstSurfGeom {
   static void Initialise();
 };
 
+struct TexAnmNode712620;
 typedef struct PC_TEXTURE_ANIM_LIST {    // size 0xc
-  void *first;                           // 0x0
-  struct PC_TEXTURE_ANIM_LIST *next;     // 0x4
+  union {
+    void *first; // 0x0
+    TexAnmNode712620 *head; // 0x0
+  };
+  struct PC_TEXTURE_ANIM_LIST *next; // 0x4
   struct PC_TEXTURE_ANIM_LIST *previous; // 0x8
 } PC_TEXTURE_ANIM_LIST;
 

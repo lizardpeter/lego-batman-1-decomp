@@ -3002,7 +3002,7 @@ void FUN_0059b860(char *hierarchy, int world, int render_count, short *indices,
   old = (u8)object[0x1a0];
   object[0x1a0] = 1;
   NuSpecialConstAlpha(1, 0.0f);
-  NuHGobjRndrMtxDwa((Unk73ab20Hier *)hierarchy, (numtx_s *)world, render_count,
+  NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)hierarchy, (numtx_s *)world, render_count,
                     indices, (numtx_s *)joints, (void **)weights, render_flags);
   NuSpecialConstAlpha(0, 0.0f);
   NuSpecialMtlMap(0, NULL);
@@ -3274,7 +3274,7 @@ i32 FUN_0059b990(void *model_ptr, void *character_data, void *animation_ptr,
             APIObjEnableShadowMapRenderingFn();
           }
         }
-        result = NuHGobjRndrMtxDwa((Unk73ab20Hier *)model->eval,
+        result = NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)model->eval,
                                    (numtx_s *)matrix, render_count,
                                    render_indices, (numtx_s *)output_matrices,
                                    (void **)dwa, render_flags);
@@ -3298,7 +3298,7 @@ i32 FUN_0059b990(void *model_ptr, void *character_data, void *animation_ptr,
             g_unk029f3f60 = 1;
           }
           NuRndrStartReflectionRender(result);
-          NuHGobjRndrMtxDwa((Unk73ab20Hier *)model->eval,
+          NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)model->eval,
                             (numtx_s *)reflection, render_count, render_indices,
                             (numtx_s *)output_matrices, (void **)dwa,
                             render_flags);

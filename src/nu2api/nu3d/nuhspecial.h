@@ -13,6 +13,9 @@ struct NUDISPLAYSPECIAL;
 struct nuspecial_s;
 struct nugscn_s;
 struct nugscn_s;
+struct Unk720f40Disp;
+struct Unk720f40Inst;
+struct Unk720f40Scene;
 struct nuhspecial_s {
   union {
     struct {
@@ -29,9 +32,14 @@ struct nuhspecial_s {
     };
     i32 b_0[3]; // 0x0
     struct {
-      u8 pad_0[0x4 - 0x0];
+      Unk720f40Scene *scene_0_; // 0x0
       i32 b_4; // 0x4
       i32 c; // 0x8
+    };
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      Unk720f40Inst *inst; // 0x4
+      Unk720f40Disp *disp; // 0x8
     };
   };
 };

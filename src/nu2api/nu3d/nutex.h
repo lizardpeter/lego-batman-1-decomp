@@ -46,12 +46,15 @@ typedef struct nunativetex_s {
   };
 } NUNATIVETEX;
 
+struct Unk007317d0Mtl;
 struct Unk00731760Scene {
-  i32 *table;
-  i32 count;
-  NUNATIVETEX **texs;
-  u8 pad0c[0x110 - 0xc];
-  i32 *p110;
+  i32 *table; // 0x0
+  i32 count; // 0x4
+  NUNATIVETEX **texs; // 0x8
+  Unk007317d0Mtl **mtls; // 0xc
+  i32 count_10; // 0x10
+  u8 pad_14[0x110 - 0x14];
+  i32 *p110; // 0x110
 };
 
 extern i32 g_unk029ee878;

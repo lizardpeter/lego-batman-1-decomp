@@ -440,7 +440,7 @@ void FUN_0065efe0(Unk65efe0Obj *obj) {
           v[1].y = ((u32 *)p)[1];
           v[1].z = ((u32 *)p)[2];
           v[1].color = 0xffffffff;
-          NuRndrLine3d((RndrVtx3d_s *)v, 0, 0);
+          NuRndrLine3d((Unk71dce0Vtx *)v, 0, 0);
           v[0] = v[1];
         }
       } while (n != 0);
@@ -482,7 +482,7 @@ void FUN_0065f0d0(char *obj) {
         v[1].y = ((u32 *)p)[1];
         v[1].z = ((u32 *)p)[2];
         v[1].color = 0xffffffff;
-        NuRndrLine3d((RndrVtx3d_s *)v, 0, 0);
+        NuRndrLine3d((Unk71dce0Vtx *)v, 0, 0);
         v[0] = v[1];
       }
     }

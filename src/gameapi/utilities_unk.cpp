@@ -2187,7 +2187,7 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
   previous.z = ((f64)current->pnt.z - start->z) * 0.5 + start->z;
   line[0].pnt = *start;
   line[1].pnt = previous;
-  NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)line, SolidMtl3D, 0);
   f32 step = 1.0 / g_unk0095fe40;
   for (index = 0; index < count - 1; ++index) {
     next = &verts[index + 1];
@@ -2210,14 +2210,14 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
       line[1].pnt.z =
           ((f64)phase_squared * previous.z + current->pnt.z * mixed) +
           (f64)complement_squared * middle.z;
-      NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
+      NuRndrLine3d((Unk71dce0Vtx *)line, SolidMtl3D, 0);
       line[0] = line[1];
     }
     previous = middle;
     current = next;
   }
   line[1].pnt = verts[index].pnt;
-  NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)line, SolidMtl3D, 0);
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fe44

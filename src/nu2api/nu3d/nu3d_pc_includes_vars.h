@@ -182,7 +182,7 @@ extern f32 NuPrimYBias;
 extern i32 g_unk029dcd54;
 
 typedef struct Unk_029f1920_s { // size 0x20
-  u8 pad_0[0x20];
+  i32 v[8]; // 0x0
 } Unk_029f1920_s;
 // GLOBAL: LEGOBATMAN 0x029f1920
 extern Unk_029f1920_s g_unk029f1920;

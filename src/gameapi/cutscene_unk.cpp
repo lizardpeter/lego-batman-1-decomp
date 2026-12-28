@@ -2522,7 +2522,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
   if (hierarchy->joint_count > 1) {
     SetUnk029f400c(cutscene->unknown_41, 1);
   }
-  NuHGobjRndrMtxDwa((Unk73ab20Hier *)hierarchy, &world_matrix, render_count,
+  NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)hierarchy, &world_matrix, render_count,
                     render_indices, joint_matrices, dwa, character->flags & 8);
 
   NUMTX *attachment_matrix = NULL;
@@ -2645,7 +2645,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
                            WORLD->current_level->reflect_y,
                            &reflection_matrix) != 0) {
         NuRndrStartReflectionRender(0);
-        NuHGobjRndrMtxDwa((Unk73ab20Hier *)hierarchy, &reflection_matrix,
+        NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)hierarchy, &reflection_matrix,
                           render_count, render_indices, joint_matrices, dwa,
                           character->flags & 8);
         if (attachment_matrix != NULL) {

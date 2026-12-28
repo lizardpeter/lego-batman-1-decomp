@@ -744,7 +744,7 @@ void FUN_00417720(void) {
                        ((void *)g_unk00aca5b0), fraction, fraction, 10.0f,
                        5.0f);
         } else {
-          NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)SolidMtl3D, 0);
+          NuRndrLine3d((Unk71dce0Vtx *)vertices, (numtl_s *)SolidMtl3D, 0);
         }
         if (laser_along < laser_length) {
           length = NuVecDist(&vertices[1].pos, &vertices[0].pos, &delta);
@@ -830,7 +830,7 @@ void FUN_00417720(void) {
             FUN_005ffa50(&vertices[0].pos, &vertices[1].pos, 1.0f,
                          ((void *)g_unk00aca5b0), sag, sag, 10.0f, 5.0f);
           } else {
-            NuRndrLine3d((RndrVtx3d_s *)vertices, (numtl_s *)SolidMtl3D, 0);
+            NuRndrLine3d((Unk71dce0Vtx *)vertices, (numtl_s *)SolidMtl3D, 0);
           }
           if (laser_along < laser_length) {
             length = NuVecDist(&vertices[1].pos, &vertices[0].pos, &delta);

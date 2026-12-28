@@ -233,7 +233,7 @@ typedef struct Unk_029ee7f0_s { // size 0x50
 extern Unk_029ee7f0_s g_unk029ee7f0;
 
 struct DynList732a40;
-struct Unk71fe90Obj;
+struct numtl_s;
 typedef struct Unk_029f441c_s { // size 0x90
   union {
     char f_0[144]; // 0x0
@@ -242,7 +242,7 @@ typedef struct Unk_029f441c_s { // size 0x90
       DynItem732a40 *f_8; // 0x8
       u8 pad1_c[0x40];
       u32 f_4c;             // 0x4c
-      Unk71fe90Obj **f_50;  // 0x50
+      numtl_s **f_50;  // 0x50
       DynList732a40 **f_54; // 0x54
       u8 pad1_58[0x8];
       i32 f_60; // 0x60
@@ -254,19 +254,19 @@ typedef struct Unk_029f441c_s { // size 0x90
   };
 } Unk_029f441c_s;
 
-struct Unk007213d0;
+struct nudisplay_list_s;
 struct numtl_s;
-struct nudisplaysortnode_s;
+struct Unk7216d0Node;
 // What saga calls NUDISPLAYLISTMANAGER: the scenes to draw, and the materials
 // that were made or deleted since the last frame.
 typedef struct Unk_029f4018_s {     // size 0x518
   i32 PCDisplaySceneList;           // 0x000
-  Unk007213d0 *f_4[256];            // 0x004
+  nudisplay_list_s *f_4[256];            // 0x004
   Unk_029f441c_s f_404;             // 0x404
   i32 new_material_count;           // 0x494
   numtl_s **new_materials;          // 0x498
   u32 deleted_material_count;       // 0x49c
-  Unk71fe90Obj **deleted_materials; // 0x4a0
+  numtl_s **deleted_materials; // 0x4a0
   u8 *material_used;                // 0x4a4
   int default_sort_flags;           // 0x4a8
   u32 material_buffer;              // 0x4ac
@@ -275,7 +275,7 @@ typedef struct Unk_029f4018_s {     // size 0x518
   Unk_029f44d0_s f_4b8;             // 0x4b8
   char f_4fc[20];                   // 0x4fc
   i32 sort_count;                   // 0x510
-  nudisplaysortnode_s *sort_list;   // 0x514
+  Unk7216d0Node *sort_list;   // 0x514
 } Unk_029f4018_s;
 // GLOBAL: LEGOBATMAN 0x029f4018
 extern Unk_029f4018_s g_unk029f4018;

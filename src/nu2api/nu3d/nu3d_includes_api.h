@@ -64,7 +64,7 @@ struct nugscn_s;
 struct ANI3_BUFFER;
 struct ANI3_JOINT;
 struct GScnEndFrameView;
-struct InstAnimEndFrameView;
+struct nuinstanim_s;
 struct NUHGOBJ_EVAL;
 struct NUHGOBJ_JOINT_OVERRIDE;
 struct SetMtxM;
@@ -107,7 +107,7 @@ NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
                               NUHGOBJ_JOINT_OVERRIDE *overrides);
 extern "C" void NuTimeBarInitEx(variptr_u *buffer, variptr_u end);
 
-struct QFntUtf8Unk;
+struct vufnt_s;
 struct QFntViewUnk;
 struct TEXTURE_ANIM_PROGRAM;
 struct nugspline_s;
@@ -141,7 +141,7 @@ extern "C" void NuQFntPushCoordinateSystem(i32 mode);
 extern "C" void NuQFntPopCoordinateSystem(void);
 extern "C" u16 UnicodeToIndexFast(vucharidx_s *map, i32 count, u16 unicode);
 extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str);
-f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str);
+f32 NuQFntStringWidthUTF8Unk(vufnt_s *font, char *str);
 extern "C" f32 NuQFntHeight(vufnt_s *font);
 extern "C" f32 NuQFntBaseline(vufnt_s *font);
 extern "C" void NuQFntSet(vufnt_s *font);
@@ -223,12 +223,12 @@ struct NUHGOBJ_EVAL;
 struct Hdr00737650;
 struct NUGSCN_s;
 struct QFntFile_s;
-struct Unk0072eb50Anim;
-struct Unk0072eb50Obj;
+struct ANI3_HEADER;
+struct NUHGOBJ_EVAL;
 struct Unk00731950List;
-struct Unk00732530Obj;
-struct Unk73a5e0Light;
-struct Unk73ab20Hier;
+struct Unk00731b70Scene;
+struct Unk739020Light;
+struct NUHGOBJ_EVAL;
 
 extern "C" QFntFile_s *NuQFntDuplicate(QFntFile_s *font, i32 flags, i32 plane,
                                        variptr_u *buffer, variptr_u *end);
@@ -236,7 +236,7 @@ extern "C" void *NuQFntLoadPtr(char *name, char *texture_path, i32 flags,
                                i32 plane, variptr_u *buffer, variptr_u *end);
 extern "C" void NuQFntMove2d(QFntFile_s *font, f32 x, f32 y, f32 z);
 extern "C" void NuHGobjEvalAnim2Root(
-    Unk0072eb50Obj *object, Unk0072eb50Anim *animation, f32 time,
+    NUHGOBJ_EVAL *object, ANI3_HEADER *animation, f32 time,
     i32 override_count, NUHGOBJ_JOINT_OVERRIDE *overrides, numtx_s *matrices,
     void (*root_fn)(numtx_s *, void *, nuvec_s *, void *, nuvec_s *, f32),
     void *root_data);
@@ -263,17 +263,17 @@ extern "C" f32 NuQFntPrintJustifiedW(vufnt_s *font, u16 *text, f32 x, f32 y,
                                      numtx_s *matrix);
 extern "C" i32 NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
                                         i32 skinned, i32 skin, i32 weights);
-void FUN_0073a5e0(Unk73a5e0Light *light, char **cursor, i32 arg, void **arr,
+void FUN_0073a5e0(Unk739020Light *light, char **cursor, i32 arg, void **arr,
                   i32 *out);
 extern "C" i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-extern "C" i32 NuHGobjRndrMtxDwa(Unk73ab20Hier *hier, numtx_s *world,
+extern "C" i32 NuHGobjRndrMtxDwa(NUHGOBJ_EVAL *hier, numtx_s *world,
                                  i32 render_count, i16 *render_indices,
                                  numtx_s *joints, void **weights, i32 flags);
 void *FUN_00737880(i32 a, i32 b, i32 c);
 void NuQFntPrintEx(vufnt_s *font, i32 x, i32 y, i32 alignment,
                    const char *format, ...);
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u end, char *path);
-extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf, variptr_u end);
+extern "C" Unk00731b70Scene *NuGHGRead(char *path, variptr_u *buf, variptr_u end);
 extern "C" void NuGScnRndr(struct NUGSCN_s *scene);
 
 struct Cam716b20;
@@ -325,7 +325,7 @@ extern "C" i32 NuPortalVisibility(struct NUGSCN_s *scene);
 
 struct CurveV4;
 struct NURND_VERTEX3D;
-struct RndrVtx3d_s;
+struct Unk71dce0Vtx;
 struct nuvpcurrent_s;
 
 void FUN_0071a710(nuvpcurrent_s *out);
@@ -342,7 +342,7 @@ extern "C" void NuRndrRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
                                 f32 u1, f32 v1, u32 colour, numtl_s *material);
 extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
                                   numtl_s *material);
-extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
+extern "C" i32 NuRndrLine3d(Unk71dce0Vtx *vertices, numtl_s *material,
                             void *matrix);
 extern "C" i32 NuRndrTriStrip3dClip(NURND_VERTEX3D *vertices, i32 count,
                                     numtx_s *matrix, void *material);
@@ -354,13 +354,13 @@ extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
                                     f32 u1, f32 v1, u32 *colours,
                                     numtl_s *material);
 
-struct Unk720f40Special;
+struct nuhspecial_s;
 struct nudisplay_scene_view_s;
 struct nudisplaylistitem_s;
 struct nuwind_s;
 
 extern "C" void NuWindAnimate(nuwind_s *wind, f32 frame_time);
-extern "C" void NuDisplayListUpdateSpecial(Unk720f40Special *special);
+extern "C" void NuDisplayListUpdateSpecial(nuhspecial_s *special);
 extern "C" void NuDisplayListAnimateMtls(f32 frame_time);
 extern "C" void NuDisplayListExecute(nudisplaylistitem_s *item,
                                      void (**handlers)(void *));

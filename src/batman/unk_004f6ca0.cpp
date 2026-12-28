@@ -505,7 +505,7 @@ extern f32 g_unk00a95fe4;
 i32 g_unk009cd0a0;
 f32 g_unk009cd0bc;
 void *g_unk009ccef8;
-struct Unk00732530Obj;
+struct Unk00731b70Scene;
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page);
 struct BURN_SET;
 
@@ -633,7 +633,7 @@ void Unk_004f5150(i32 idx, ShObj *obj, f32 t) {
           if ((obj->f88 & 0x80) != 0) {
             NuMtxMul((numtx_s *)mtx, (numtx_s *)mtx, (numtx_s *)obj->mtx);
           }
-          NuHGobjRndrMtxDwa((Unk73ab20Hier *)model, (numtx_s *)mtx, count,
+          NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)model, (numtx_s *)mtx, count,
                             (i16 *)list, (numtx_s *)c1044, (void **)shadow,
                             rec->f5c & 8);
           ResetShadowMapRendering();

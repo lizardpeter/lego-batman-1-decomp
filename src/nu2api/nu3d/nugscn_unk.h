@@ -26,6 +26,23 @@ typedef struct nugscn_instance_bounds_s { // size 0x20
 } NUGSCN_INSTANCE_BOUNDS;
 
 struct Unk006f0da0Native;
+struct Unk7380a0SourceScene;
+struct Unk7380a0Result {
+  i32 instance_count;
+  char pad4[4];
+  Unk7380a0SourceScene *source_scene;
+  char padc[0x14 - 0xc];
+  void *instance_tree;
+  void *portal_marker;
+  char pad1c[0x20 - 0x1c];
+  u8 *clip_results;
+  u8 *instance_tree_bits;
+  u32 flags;
+};
+struct Display738160;
+struct Instance738160;
+struct Lookup738160;
+struct Unk0072d640Anim;
 typedef struct NUGSCN_s {                                    // size 0x20c
   i32 *texture_ids; // 0x0
   i32 texture_count; // 0x4
@@ -49,9 +66,18 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   i32 frame_reset_marker; // 0x44
   i16 num_instance_animations; // 0x48
   i16 num_instance_animation_data; // 0x4a
-  struct nuinstanim_s *instance_animations; // 0x4c
-  struct numtx_s *instance_animation_matrices; // 0x50
-  void **instance_animation_data; // 0x54
+  union {
+    struct nuinstanim_s *instance_animations; // 0x4c
+    Instance738160 *instances_4c; // 0x4c
+  };
+  union {
+    struct numtx_s *instance_animation_matrices; // 0x50
+    u8 *matrices; // 0x50
+  };
+  union {
+    void **instance_animation_data; // 0x54
+    Unk0072d640Anim **anims; // 0x54
+  };
   i32 num_instance_ids; // 0x58
   void *instance_ids; // 0x5c
   i32 num_texture_anims; // 0x60
@@ -78,9 +104,13 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   union {
     struct nudisplay_list_s *display_list; // 0x110
     i32 f110; // 0x110
+    Display738160 *display; // 0x110
   };
   u8 pad_114[0x120 - 0x114];
-  NUVISIBILITYRESULT visibility; // 0x120
+  union {
+    NUVISIBILITYRESULT visibility; // 0x120
+    Unk7380a0Result visibility_120; // 0x120
+  };
   u8 pad_14c[0x158 - 0x14c];
   i32 shader_texture_animation_enabled; // 0x158
   u8 pad_15c[0x168 - 0x15c];
@@ -95,7 +125,10 @@ typedef struct NUGSCN_s {                                    // size 0x20c
     u32 size;                                    // 0x1d8
     u32 unknown_08;                              // 0x1dc
   } ingest; // 0x1d4
-  struct nugscn_anim_lookup_s *end_frame_lookup; // 0x1e0
+  union {
+    struct nugscn_anim_lookup_s *end_frame_lookup; // 0x1e0
+    Lookup738160 *lookups; // 0x1e0
+  };
   u8 pad_1e4[0x1f4 - 0x1e4];
   u32 legacy_format; // 0x1f4
   u8 pad_1f8[0x20c - 0x1f8];

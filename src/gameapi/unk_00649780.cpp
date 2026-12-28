@@ -576,7 +576,7 @@ void TightRopes_Draw(Unk64a130World *world, void *, f32) {
         line[k + 1].position = *pos[k];
       line[n + 1].position = rope->end;
       for (k = 0; k <= n; k++)
-        NuRndrLine3d((RndrVtx3d_s *)&line[k], (numtl_s *)g_unk00ad11d4, NULL);
+        NuRndrLine3d((Unk71dce0Vtx *)&line[k], (numtl_s *)g_unk00ad11d4, NULL);
     }
     NuRndrTriStrip3dClip((NURND_VERTEX3D *)strip, n * 2 + 4, &numtx_identity,
                          g_unk00ad11d4);

@@ -1314,18 +1314,18 @@ void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
   vertices[0].colour = colour;
   vertices[1].position = *end;
   vertices[1].colour = colour;
-  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   NuVecScale(&vertices[0].position, &direction, size * 0.5);
   vertices[0].position.y = 0.0f;
   NuVecAdd(&vertices[0].position, &vertices[0].position, start);
   vertices[1].position = *start;
   vertices[1].position.x += size * direction.z * 0.5;
   vertices[1].position.z -= size * direction.x * 0.5;
-  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   vertices[1].position = *start;
   vertices[1].position.x -= size * direction.z * 0.5;
   vertices[1].position.z += size * direction.x * 0.5;
-  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   if (flags & 2) {
     nuvec_s centre = vertices[0].position;
     NuVecScale(&vertices[0].position, &direction, size);
@@ -1334,51 +1334,51 @@ void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.5;
     vertices[1].position.z -= size * direction.x * 0.5;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.5;
     vertices[1].position.z += size * direction.x * 0.5;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 4) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 8) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 0x10) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 0x40) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * (f64)0.15f;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * (f64)0.15f;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   }
 }
 

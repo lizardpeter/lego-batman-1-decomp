@@ -7271,10 +7271,10 @@ void Unk_006ed490(void) { NuErrorUnk006e40d0(""); }
 // FUNCTION: LEGOBATMAN 0x006ed4a0
 void Unk_006ed4a0(void) { NuErrorUnk006e40d0(""); }
 
-struct Unk73ab20Hier;
+struct NUHGOBJ_EVAL;
 
 // FUNCTION: LEGOBATMAN 0x006ed4b0
-i32 Unk_006ed4b0(Unk73ab20Hier *hier, NUMTX *world, i32 render_count,
+i32 Unk_006ed4b0(NUHGOBJ_EVAL *hier, NUMTX *world, i32 render_count,
                  i16 *render_indices, NUMTX *joints) {
   return NuHGobjRndrMtxDwa(hier, world, render_count, render_indices, joints, 0,
                            0);
@@ -7772,7 +7772,7 @@ void Unk_006ede20(void) {
       n = 0;
       for (i = 0; i != g_unk029e6380.f_84; i++) {
         i32 count = 0;
-        FUN_0073a5e0((Unk73a5e0Light *)g_unk029e6380.f_4[i], (char **)mem,
+        FUN_0073a5e0((Unk739020Light *)g_unk029e6380.f_4[i], (char **)mem,
                      extra, (void **)&g_unk029dcb28[n], &count);
         n += count;
       }
@@ -7780,7 +7780,7 @@ void Unk_006ede20(void) {
           g_PCSettings.shadows_enabled && g_PCSettings.shadow_method == 2) {
         i32 count = 0;
         FUN_0073a5e0(
-            (Unk73a5e0Light *)g_unk029e6380.nuspecial_shadow_manager_2,
+            (Unk739020Light *)g_unk029e6380.nuspecial_shadow_manager_2,
             (char **)mem, extra,
             (void **)&((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx]
                 .flag10,
@@ -10299,7 +10299,7 @@ void FUN_006eb8c0(void);
 void FUN_00732a40(int a, int b);
 void FUN_00733f50(void);
 void FUN_007216d0(void);
-struct nudisplaysortnode_s;
+struct Unk7216d0Node;
 // GLOBAL: LEGOBATMAN 0x029f45f8
 extern u8 *g_unk029f45f8;
 // GLOBAL: LEGOBATMAN 0x029f45f4
@@ -10849,10 +10849,10 @@ struct Unk006f1c10Packet {
 };
 
 extern void FUN_00692d30(i32 a, i32 b, i32 c);
-struct Unk720f40Special;
+struct nuhspecial_s;
 
 // FUNCTION: LEGOBATMAN 0x006f1bc0
-void FUN_006f1bc0(Unk720f40Special *special, NUMTX *m) {
+void FUN_006f1bc0(nuhspecial_s *special, NUMTX *m) {
   NuErrorUnk006e40d0("", special, m);
 }
 
@@ -11639,7 +11639,7 @@ extern "C" i32 NuHGobjRndr(NUHGOBJ_EVAL *object, NUMTX *matrix, i32 count,
                            i16 *layers) {
   __declspec(align(16)) NUMTX matrices[256];
   NuHGobjEval(object, 0, NULL, matrices);
-  return NuHGobjRndrMtxDwa((Unk73ab20Hier *)object, matrix, count, layers,
+  return NuHGobjRndrMtxDwa((NUHGOBJ_EVAL *)object, matrix, count, layers,
                            matrices, NULL, 0);
 }
 

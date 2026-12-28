@@ -1570,7 +1570,7 @@ f32 PC_CONTROL_SCREEN::DrawText(char *string, f32 x, f32 y, f32 z,
   f32 baseline = NuQFntBaseline(font);
   y += baseline;
   if (wrap != 0.0f) {
-    f32 length = NuQFntStringWidthUTF8Unk((QFntUtf8Unk *)font, string);
+    f32 length = NuQFntStringWidthUTF8Unk((vufnt_s *)font, string);
     if (length > wrap) {
       scale_x = wrap * scale_x / length;
     }

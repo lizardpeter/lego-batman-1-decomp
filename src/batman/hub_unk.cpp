@@ -5105,7 +5105,7 @@ void Hub_Draw3D(WORLDINFO_s *world) {
     NuQFntSetScale(QFont3DZ, 0.00375f, 0.005f);
     NuQFntMove(
         QFont3DZ,
-        (f32)(-NuQFntStringWidthUTF8Unk((QFntUtf8Unk *)QFont3DZ, text) * 0.5),
+        (f32)(-NuQFntStringWidthUTF8Unk((vufnt_s *)QFont3DZ, text) * 0.5),
         0.0f, 0.0f);
     NuQFntPrintU(QFont3DZ, text);
     NuQFntPopPrintMode();
@@ -5125,7 +5125,7 @@ void Hub_Draw3D(WORLDINFO_s *world) {
     NuQFntSetScale(QFont3DZ, 0.0028124998f, 0.00375f);
     NuQFntMove(
         QFont3DZ,
-        (f32)(-NuQFntStringWidthUTF8Unk((QFntUtf8Unk *)QFont3DZ, text) * 0.5),
+        (f32)(-NuQFntStringWidthUTF8Unk((vufnt_s *)QFont3DZ, text) * 0.5),
         0.0f, 0.0f);
     NuQFntPrintU(QFont3DZ, text);
     NuQFntPopPrintMode();
