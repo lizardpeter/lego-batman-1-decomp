@@ -2222,6 +2222,7 @@ i32 PS2_REZ_W;
 extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 i32 PS2_REZ_H;
+// GLOBAL: LEGOBATMAN 0x029e3c6c
 extern f32 g_unk029e3c6c;
 extern i32 PS2_REZ_H;
 
@@ -5428,6 +5429,7 @@ void OccluderSet::AddOccluder(const NUVEC *a, const NUVEC *b, const NUVEC *c,
 }
 
 OcclusionManager g_OcclusionManager;
+// GLOBAL: LEGOBATMAN 0x009a6ddc
 extern i32 nutexanm_critical_section;
 // GLOBAL: LEGOBATMAN 0x009a7330
 extern OcclusionManager g_OcclusionManager;
@@ -13553,7 +13555,6 @@ void Unk_00711190(void) {}
 i32 Unk_007111a0(void) { return 0; }
 
 i32 nutexanm_critical_section = -1;
-// GLOBAL: LEGOBATMAN 0x009a6ddc
 
 // FUNCTION: LEGOBATMAN 0x007111b0
 void Unk_007111b0(void) {
@@ -16519,7 +16520,6 @@ void FUN_00715310() {
 extern f32 zx;
 // GLOBAL: LEGOBATMAN 0x029f3414
 extern f32 zy;
-// GLOBAL: LEGOBATMAN 0x029e3c6c
 // GLOBAL: LEGOBATMAN 0x029edc9c
 extern f32 g_unk029edc9c;
 #define NUCAMERA_CLIP_CODE_EX(code, v, near_enabled, far_clip, horizontal,     \

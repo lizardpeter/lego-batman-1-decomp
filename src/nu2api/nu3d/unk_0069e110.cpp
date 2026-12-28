@@ -452,6 +452,8 @@ std::_Uninitialized_copy<Unk_0069e640Elem **, Unk_0069e640Elem **,
     Unk_0069e640Elem **, Unk_0069e640Elem **, Unk_0069e640Elem **,
     std::allocator<Unk_0069e640Elem *> &);
 
+#endif
+
 // FUNCTION: LEGOBATMAN 0x0069e920
 void GraphBuilder::PushNode(OpNode *condition) {
   FlushText();
@@ -497,6 +499,8 @@ void GraphBuilder::PushBig(u32 flags, u32 type, u32 array_count,
       flags, type, array_count, arena_name, semantic, arena_semantic,
       vertex_register, pixel_register));
 }
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069ef60
 ShaderIterPostInc ShaderIterPostInc::PostInc(int) {
@@ -544,6 +548,10 @@ ShaderIterAdd2 &ShaderIterAdd2::Add(i32 n) {
   return *this;
 }
 
+#endif
+
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // std::allocator<char>::allocate.
 struct CharAllocView {
   char *Allocate(u32 count);
@@ -562,6 +570,8 @@ template char *std::_Traits_helper::copy_s<std::char_traits<char>>(
 template char *std::_Traits_helper::move_s<std::char_traits<char>>(
     char *, size_t, const char *, size_t, std::_Secure_char_traits_tag);
 
+#endif
+
 extern "C" int __cdecl memmove_s(void *, size_t, const void *, size_t);
 // SYNTHETIC: LEGOBATMAN 0x0069f030 std::basic_string::erase
 
@@ -569,6 +579,8 @@ extern "C" int __cdecl memmove_s(void *, size_t, const void *, size_t);
 void __stdcall Unk_0069f0c0(i32 a, i32 b) {}
 
 typedef std::vector<ShaderParserInclude *>::iterator ShaderIncludeIt;
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069f0d0
 template ShaderIncludeIt
@@ -580,7 +592,11 @@ std::_Vector_iterator<ShaderParserInclude *,
 template void std::basic_string<char, std::char_traits<char>,
                                 std::allocator<char>>::_Copy(size_t, size_t);
 
+#endif
+
 struct Unk_0069f260Elem;
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069f260
 template Unk_0069f260Elem **
@@ -592,7 +608,11 @@ template void std::fill<ShaderParserInclude **, ShaderParserInclude *>(
     ShaderParserInclude **, ShaderParserInclude **,
     ShaderParserInclude *const &);
 
+#endif
+
 extern "C" int __cdecl memmove_s(void *, size_t, const void *, size_t);
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069f2c0
 template ShaderParserInclude **stdext::_Unchecked_move_backward<
@@ -602,6 +622,8 @@ template ShaderParserInclude **stdext::_Unchecked_move_backward<
 
 // name is a pairing hint (saga-pc-guess): verify
 // SYNTHETIC: LEGOBATMAN 0x0069fe30 std::basic_string::~basic_string
+
+#endif
 
 struct ShaderVecIter {
   void *container;
@@ -614,6 +636,8 @@ struct ShaderVecBegin {
   void *last;
   ShaderVecIter Begin();
 };
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069fe60
 ShaderVecIter ShaderVecBegin::Begin() {
@@ -628,12 +652,16 @@ ShaderVecIter ShaderVecBegin::Begin() {
   return it;
 }
 
+#endif
+
 struct ShaderVecEnd {
   char pad0[4];
   void *first;
   void *last;
   ShaderVecIter End();
 };
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069fe90
 ShaderVecIter ShaderVecEnd::End() {
@@ -648,6 +676,8 @@ ShaderVecIter ShaderVecEnd::End() {
   return it;
 }
 
+#endif
+
 struct ShaderVecFree {
   int pad0;
   void *first;
@@ -661,6 +691,8 @@ struct ShaderVecErase {
   int *end;
   ShaderVecIter erase(ShaderVecIter first, ShaderVecIter last);
 };
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069fec0
 ShaderVecIter ShaderVecErase::erase(ShaderVecIter first, ShaderVecIter last) {
@@ -683,6 +715,8 @@ ShaderVecIter ShaderVecErase::erase(ShaderVecIter first, ShaderVecIter last) {
   return it;
 }
 
+#endif
+
 // FUNCTION: LEGOBATMAN 0x0069ff20
 void ShaderVecFree::Clear() {
   if (first) {
@@ -693,10 +727,14 @@ void ShaderVecFree::Clear() {
   end = 0;
 }
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // FUNCTION: LEGOBATMAN 0x0069ff50
 template bool
 std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Grow(
     unsigned int, bool);
+
+#endif
 
 // FUNCTION: LEGOBATMAN 0x006a0010
 void Unk_006a0010(u32 *first, u32 count, const u32 *value) {
@@ -707,6 +745,8 @@ void Unk_006a0010(u32 *first, u32 count, const u32 *value) {
   }
 }
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // FUNCTION: LEGOBATMAN 0x006a0040
 template ShaderParserInclude **
 stdext::checked_uninitialized_copy<ShaderParserInclude **,
@@ -716,6 +756,8 @@ stdext::checked_uninitialized_copy<ShaderParserInclude **,
     std::allocator<ShaderParserInclude *> &);
 
 // SYNTHETIC: LEGOBATMAN 0x006a0070 std::length_error::~length_error
+
+#endif
 
 struct Unk_006a00b0_s {
   u32 proxy;
@@ -898,6 +940,8 @@ extern "C" u32 ShaderDeclarationFlags(u8 shared, u8 vertex, u8 pixel);
 
 static inline bool ShaderFlagsUniform(u32 flags) { return (flags & 0x20) != 0; }
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // FUNCTION: LEGOBATMAN 0x0069f2f0
 template void
 std::_Fill_n<Unk_0069f260Elem **, unsigned int, Unk_0069f260Elem *>(
@@ -910,6 +954,8 @@ std::_Uninitialized_move<Unk_0069f260Elem **, Unk_0069f260Elem **,
                          std::allocator<Unk_0069f260Elem *>>(
     Unk_0069f260Elem **, Unk_0069f260Elem **, Unk_0069f260Elem **,
     std::allocator<Unk_0069f260Elem *> &);
+
+#endif
 
 // from saga-pc nu2api/shader_parser.cpp
 // FUNCTION: LEGOBATMAN 0x0069f350
@@ -1295,6 +1341,8 @@ struct ShaderVecClear : ShaderVecErase {
   void clear();
 };
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // FUNCTION: LEGOBATMAN 0x006a0150
 void ShaderVecClear::clear() {
   int *b = (int *)*(void **)((char *)this + 8);
@@ -1312,6 +1360,8 @@ void ShaderVecClear::clear() {
   z.ptr = b;
   erase(a, z);
 }
+
+#endif
 
 extern "C" int memcpy_s(void *, size_t, const void *, size_t);
 
@@ -1348,7 +1398,11 @@ void GraphBuilder::ClearIncludes() {
 
 #include <stdlib.h>
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
+
+#endif
 
 // std::_Vector_const_iterator<ShaderParserInclude *> (checked iterator).
 struct ShaderParserIncludeConstIterator {
@@ -1357,6 +1411,8 @@ struct ShaderParserIncludeConstIterator {
 
   bool operator<(const ShaderParserIncludeConstIterator &other) const;
 };
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069dbc0
 bool ShaderParserIncludeConstIterator::operator<(
@@ -1375,6 +1431,8 @@ template unsigned int std::vector<ShaderParserInclude *>::capacity() const;
 // FUNCTION: LEGOBATMAN 0x0069dc20
 template unsigned int std::vector<ShaderParserInclude *>::size() const;
 
+#endif
+
 struct ShaderParserIncludeVecView {
   char pad0[8];
   ShaderParserInclude **end;
@@ -1385,6 +1443,8 @@ struct ShaderParserIncludeIterInc {
   ShaderParserInclude **ptr;
   ShaderParserIncludeIterInc &Inc();
 };
+
+#ifdef _MSC_VER // copies of its library's inline functions
 
 // FUNCTION: LEGOBATMAN 0x0069dce0
 ShaderParserIncludeIterInc &ShaderParserIncludeIterInc::Inc() {
@@ -1397,6 +1457,8 @@ ShaderParserIncludeIterInc &ShaderParserIncludeIterInc::Inc() {
   ++ptr;
   return *this;
 }
+
+#endif
 
 struct Unk_0069dd10_s {
   i32 value; // 0x0
@@ -1423,6 +1485,8 @@ GraphBuilder::~GraphBuilder() { ClearIncludes(); }
 
 // SYNTHETIC: LEGOBATMAN 0x006a06a0 std::basic_string::basic_string(const char *)
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // FUNCTION: LEGOBATMAN 0x006a06e0
 template void std::vector<ShaderParserInclude *>::_Xlen();
 
@@ -1437,6 +1501,8 @@ template bool std::vector<ShaderParserInclude *>::_Buy(unsigned int);
 template void std::vector<ShaderParserInclude *>::_Insert_n(
     std::vector<ShaderParserInclude *>::iterator, size_t,
     ShaderParserInclude *const &);
+
+#endif
 
 struct Unk_006a0a10_s {
   u8 unk_00[0x4];
@@ -1469,9 +1535,13 @@ GraphBuilder::GraphBuilder()
   depth2 = 0;
 }
 
+#ifdef _MSC_VER // copies of its library's inline functions
+
 // FUNCTION: LEGOBATMAN 0x006a0b70
 template void
 std::vector<ShaderParserInclude *>::push_back(ShaderParserInclude *const &);
+
+#endif
 
 // The original sees this body here: `cursor`'s slot is free after the calls.
 // from saga-pc nu2api/shader_parser.cpp
@@ -1587,4 +1657,3 @@ void Unk_006a10b0(...) {}
 
 // FUNCTION: LEGOBATMAN 0x006a10c0
 void Unk_006a10c0(void) {}
-#endif

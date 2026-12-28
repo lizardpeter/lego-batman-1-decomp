@@ -2316,7 +2316,7 @@ fn	dd880b966bb6b3aa3b69f992dfb791a7	src/nu2api/nuwin32/d3dCalls_unk.cpp	void __c
 fn	5ff75cbb16a5a5d0e8647222b4348c69	src/nu2api/nuwin32/d3dCalls_unk.cpp	void __cdecl `dynamic initializer for 'g_nuConsole''(void)
 fn	c64ffe8d01cee2b8acdfd7d155bc7742	src/nu2api/nuwin32/d3dCalls_unk.cpp	void __cdecl `dynamic initializer for 'g_unk009d6978''(void)
 path	6fe743a5200911541cd371e3779fd8b1	src/batman/pc/windows.cpp	nunativetex_s *tex = (nunativetex_s *)NuMemAllocFn(0x80, "__FILE__", 0x679);
-path	7512618ee3a347d3edf2995e5bafe49c	src/gameapi/cutscene/gcutscn.cpp	o = (cut_load_trigger_instance_s *)g_Unk00ad7584->FUN_00589260(8, 1, (iptr)"__FILE__", 0x18e3);
+path	9a446a30fae312803b9723c28678a0c8	src/gameapi/cutscene/gcutscn.cpp	o = (cut_load_trigger_instance_s *)g_Unk00ad7584->FUN_00589260( 8, 1, (iptr)"__FILE__", 0x18e3);
 path	fd4345ea903e624c29350eb2ad48f076	src/gameapi/cutscene/gcutscn.cpp	o->b = (void *)g_Unk00ad7584->FUN_00589260(n * 4, 1, (iptr)"__FILE__", 0x18e5);
 path	e5c1a4bae317456f9eca7c1c3626bb17	src/gameapi/gamemenuall.cpp	memcard_headerdatabuffer = NuMemAllocFn(header_size + 4, "__FILE__", 0x84);
 path	ba2f8282b482b3dba659ae2cdeeae4fe	src/gameapi/gamemenuall.cpp	memcard_savedatabuffer = NuMemAllocFn(save_size + 4, "__FILE__", 0x6d);
@@ -2510,8 +2510,25 @@ pp	1043bf378d13268bd69f5176ce4c88b1	src/nu2api/nu3d/unk_0069d2f0.cpp	ifdef _MSC_
 pp	1f12ace65da522b4c0388862f55cb03b	src/nu2api/nu3d/unk_0069d2f0.cpp	ifdef _MSC_VER
 pp	2c34215c07bf816e4fcdd25afe244865	src/nu2api/nu3d/unk_0069d2f0.cpp	ifdef _MSC_VER
 pp	82bc9c479060418e34106de24ad6db69	src/nu2api/nu3d/unk_0069d2f0.cpp	ifdef _MSC_VER
+pp	02c250c4cc10481b43cac57b167384d7	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	1b4c7a9dfcf0e3145343bd1a46996c06	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	24bab8dbf882a71d1e89f48eec3ff602	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	3c564b1e6f714ee56334ef27e96bd14e	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	47e8a66ed6776453425b5b2ced4a9eb7	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	524538e6eff7a4073349bbd22f3b9448	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	6f9aa6450ffd19915fe01acf542f00a4	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
 pp	7559e8789d785573b9cfc2365c39f6f7	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
-pp	a6fb6386e13d11a50fd15b481c647897	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	7c2f7d14d13f64311603a1c082c6e128	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	7d07718a564ad13d7f7dc527c89737d8	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	87f3184ae4a2407d9a77bc6ba0c682d2	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	9cda8b8c7e040542416412416305a7d8	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	9ef0821229f5cc9ffa72e493ee0d8f23	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	a6622c8a438c4f969002e488ffea1bb6	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	c03b2c2f0b02a680efe159154ad80558	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	c635f8eaffee06f4d67875f0c58b1e72	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	dde92464f3c888d659bcc358012e0334	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	ea2e36d2fc0adf1eea4c27b43be88942	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
+pp	f9634c41cd0c4fc41f39afe2617857f3	src/nu2api/nu3d/unk_0069e110.cpp	ifdef _MSC_VER
 pp	049a2a1a7ad47ccc11a26e29e078e189	src/nu2api/nucore/virtualstackallocator.h	else
 pp	2b9b5beb283fd5329717ba247a0c6405	src/nu2api/nucore/virtualstackallocator.h	ifdef VSA_IN_UNIT
 pp	aeacfc5470fbdaf5da35e8d90e84564b	src/nu2api/numath/m128.h	else
@@ -3886,6 +3903,8 @@ ref	gog:29edb68:_nta_sig_on	src/nu2api/nu3d/nu3d_includes.cpp	_nta_sig_on
 ref	steam:29edb68:_nta_sig_on	src/nu2api/nu3d/nu3d_includes.cpp	_nta_sig_on
 ref	gog:864ed0:_nu_wind_phase_scale	src/nu2api/nu3d/nu3d_includes.cpp	_nu_wind_phase_scale
 ref	steam:864ed0:_nu_wind_phase_scale	src/nu2api/nu3d/nu3d_includes.cpp	_nu_wind_phase_scale
+ref	gog:73ce00:_sprintf_s	src/nu2api/nu3d/nu3d_includes.cpp	_sprintf_s
+ref	steam:73ce00:_sprintf_s	src/nu2api/nu3d/nu3d_includes.cpp	_sprintf_s
 ref	gog:29e3adc:_xdeflabtabcnt	src/nu2api/nu3d/nu3d_includes.cpp	_xdeflabtabcnt
 ref	steam:29e3adc:_xdeflabtabcnt	src/nu2api/nu3d/nu3d_includes.cpp	_xdeflabtabcnt
 ref	gog:897c70:??_7NuCopyFilter@@6B@	src/nu2api/nu3d/nu3d_includes.cpp	const NuCopyFilter::`vftable'
@@ -3986,8 +4005,6 @@ ref	gog:2a11954:?row@?1??FUN_007340f0@@YAXHHPAUnumtl_s@@HPAUBloomParams7340f0@@@
 ref	steam:2a11954:?row@?1??FUN_007340f0@@YAXHHPAUnumtl_s@@HPAUBloomParams7340f0@@@Z@4HA	src/nu2api/nu3d/nu3d_includes.cpp	int `void __cdecl FUN_007340f0(int, int, struct numtl_s *, int, struct BloomParams7340f0 *)'::`2'::row
 ref	gog:29f3f34:?nuqfnt_cs_mode@@3HA	src/nu2api/nu3d/nu3d_includes.cpp	int nuqfnt_cs_mode
 ref	steam:29f3f34:?nuqfnt_cs_mode@@3HA	src/nu2api/nu3d/nu3d_includes.cpp	int nuqfnt_cs_mode
-ref	gog:9a6ddc:?nutexanm_critical_section@@3HA	src/nu2api/nu3d/nu3d_includes.cpp	int nutexanm_critical_section
-ref	steam:9a6ddc:?nutexanm_critical_section@@3HA	src/nu2api/nu3d/nu3d_includes.cpp	int nutexanm_critical_section
 ref	gog:6fcfc0:?NuASin@@YAFM@Z	src/nu2api/nu3d/nu3d_includes.cpp	short __cdecl NuASin(float)
 ref	steam:6fcfc0:?NuASin@@YAFM@Z	src/nu2api/nu3d/nu3d_includes.cpp	short __cdecl NuASin(float)
 ref	gog:29f3ef8:?globalbuffer@@3PAUANI3_BUFFER@@A	src/nu2api/nu3d/nu3d_includes.cpp	struct ANI3_BUFFER *globalbuffer
