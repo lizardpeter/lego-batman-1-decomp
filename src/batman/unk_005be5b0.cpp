@@ -110,7 +110,7 @@ GameObject_s *AddGameObject() {
     GameObjectsUnk005be6d0();
     object->objptr = object;
     object->ai_owner = object;
-    object->p4 = (IsAliveAIUnk_s *)object->process290;
+    object->creature_4 = (IsAliveAIUnk_s *)object->process290;
     object->area_mask = 0;
     return object;
   }

@@ -284,7 +284,7 @@ void *GizTurrets_ReserveBufferSpace(WORLDINFO_s *world) {
         &world->buf104, &world->bufEnd108, (GAMEANIMOBJPOOL_s *)system->pool,
         world->game_anim_sys);
   }
-  world->giz_turret_sys = system;
+  world->anims = system;
   return system;
 }
 
@@ -983,7 +983,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
 // FUNCTION: LEGOBATMAN 0x00661600
 i32 GizTurrets_UpdateHint(void *hint) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  GIZTURRETSYS_s *system = world->giz_turret_sys;
+  GIZTURRETSYS_s *system = world->anims;
   if (world->area != NULL && (*((u8 *)world->area + 0x7c) & 0x40) != 0) {
     return 0;
   }

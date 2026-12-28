@@ -211,10 +211,7 @@ struct AIPATH_s;
 // Per-character route cursor. This type is shared by the AI runtime packet,
 // creature spawn records, and formation rows.
 typedef struct AIPATHINFO_s {
-  union {
-    AIPATH_s *path; // 0x0
-    AIPATH_s *path_0_; // 0x0
-  };
+  AIPATH_s *path; // 0x0
   union {
     AIPATHCNX_s *connection; // 0x4
     GTNPATHCNX_s *connection_4; // 0x4
@@ -818,10 +815,8 @@ struct AIPACKET_s {                // size 0x29c
       nuvec_s left_diversion; // 0x1a8
     };
     char b158[0x1b8 - 0x158]; // 0x158
-    BugRouteGraph6ac580 *set; // 0x158
     struct {
       Unk6ac4a0Ctx *ctx_158; // 0x158
-      Unk6addf0Sel *cur; // 0x15c
     };
   };
   union {
@@ -851,10 +846,6 @@ struct AIPACKET_s {                // size 0x29c
     struct {
       i32 i1d0_1d0_; // 0x1d0
       Unk6addf0Sel *sel; // 0x1d4
-    };
-    struct {
-      u8 pad_1d0[0x1d4 - 0x1d0];
-      Unk6addf0Sel *p1d4; // 0x1d4
     };
   };
   nuvec_s *movement_look_target; // 0x1ec

@@ -3697,7 +3697,7 @@ static __declspec(noinline) void FUN_00424a20(Unk424a20Obj *obj, i32 reflect) {
     numtx_s r;
     if (MatrixReflection(
             &m, obj->f15c3, obj->f1548,
-            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y, &r) != 0) {
+            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->current_level->reflect_y, &r) != 0) {
       NuRndrStartReflectionRender(0);
       Draw3DObjectMtx(0, obj->f11d0 > 0.0f ? 0x7b : 0x7a, &r);
       NuRndrEndReflectionRender();
@@ -3741,7 +3741,7 @@ void FUN_00424bf0(GameObject_s *obj, i32 reflect) {
       if (reflect != 0 &&
           MatrixReflection(
               &matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->current_level->reflect_y,
               &reflected) != 0) {
         first = LevelObject_GetReflection(0x66);
         if (WORLD->lev_objs[first].active == 0) {
@@ -3840,7 +3840,7 @@ void FUN_00424e90(GameObject_s *obj, i32 reflect) {
   if (reflection_model != -1 && WORLD->lev_objs[reflection_model].active != 0 &&
       reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
+                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->current_level->reflect_y,
                        &reflected) != 0) {
     NuRndrStartReflectionRender(0);
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[reflection_model],
@@ -3913,7 +3913,7 @@ static __declspec(noinline) void FUN_004251d0(i32 locator, GameObject_s *obj,
   }
   if (reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
+                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->current_level->reflect_y,
                        &reflected) != 0) {
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[model], &reflected);
     if (extra_model != -1 && WORLD->lev_objs[extra_model].active != 0) {
@@ -4038,7 +4038,7 @@ static __declspec(noinline) void FUN_004256d0(i32 locator, GameObject_s *obj,
   }
   if (reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
+                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->current_level->reflect_y,
                        &reflected) != 0) {
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[model], &reflected);
     if (extra_model != -1 && WORLD->lev_objs[extra_model].active != 0) {
@@ -4121,7 +4121,7 @@ static __declspec(noinline) void FUN_00425c60(GameObject_s *obj, i32 reflect) {
     if (reflect != 0 &&
         MatrixReflection(
             &matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
+            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->current_level->reflect_y,
             &reflected) != 0) {
       NuRndrStartReflectionRender(0);
       Draw3DObjectMtx(0, model, &reflected);
@@ -4806,7 +4806,7 @@ void SpecialMove_AdjustLayerBits(GameObject_s *object, u32 &bits);
 
 // FUNCTION: LEGOBATMAN 0x004269a0
 u32 FUN_004269a0(u32 bits, GameObject_s *obj) {
-  Unk4269a0Data *d = obj->p54_54______->data;
+  Unk4269a0Data *d = obj->character_data->data;
   u32 a;
   u32 b;
   u32 c;
@@ -4846,7 +4846,7 @@ u32 FUN_004269a0(u32 bits, GameObject_s *obj) {
   if (c != 0 && FUN_005e7810((Unk5e76b0Obj *)obj) != 0) {
     bits &= ~c;
   }
-  IconDrawName *p = obj->p1144_1144_;
+  IconDrawName *p = obj->icon_name;
   if (p != 0) {
     if ((p->mask & 0x200) != 0) {
       bits &= ~a;
@@ -4871,7 +4871,7 @@ u32 FUN_004269a0(u32 bits, GameObject_s *obj) {
       bits = p->v20;
     }
   }
-  u32 m = obj->p54_54______->data->mask168;
+  u32 m = obj->character_data->data->mask168;
   if (m != 0 && obj->takeover != 0 && obj->b9db == ';') {
     bits &= ~m;
   }
@@ -4880,7 +4880,7 @@ u32 FUN_004269a0(u32 bits, GameObject_s *obj) {
     bits = 0xe;
   }
   if ((obj->takeover != 0 && obj->b9db == ';') || obj->b9db == 'E') {
-    Unk4269a0Data *e = obj->p54_54______->data;
+    Unk4269a0Data *e = obj->character_data->data;
     u32 mk = 0;
     i32 s0 = e->b22c;
     if (s0 != -1) {
@@ -6474,7 +6474,7 @@ static void FUN_0042a990(i32 locator, numtx_s *override_matrix,
   }
   if (reflect != 0 && obj->f15c4 != 0 && obj->f1548 != 2000000.0 &&
       MatrixReflection(&matrix, obj->f15c3, obj->f1548,
-                       ((WORLDINFO_s *)WORLD)->f12c_12c___->reflect_y, &reflected) != 0) {
+                       ((WORLDINFO_s *)WORLD)->current_level->reflect_y, &reflected) != 0) {
     reflection = &reflected;
   } else {
     reflection = 0;

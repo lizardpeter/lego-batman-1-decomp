@@ -492,10 +492,8 @@ struct GameObject_s {
     u32 f0; // 0x0
   };
   union {
-    struct IsAliveAIUnk_s *p4; // 0x4, AddGameObject: &process290
     u32 f4; // 0x4
     IsAliveAIUnk_s *creature_4; // 0x4
-    IsAliveAIUnk_s *p4_4; // 0x4
     GameAIPacket *ai; // 0x4
   };
   union {
@@ -548,24 +546,17 @@ struct GameObject_s {
       f32 z38; // 0x38
       u8 pad_3c[0x50 - 0x3c];
       JModel *character_model; // 0x50
-      CHARACTERDATA_s *character_data_54; // 0x54
     };
     struct {
       u8 anim_packet_8[0x50 - 8]; // 0x8
-      CHARACTERMODEL_s *model_50__; // 0x50
-      CHARACTERDATA_s *data; // 0x54
     };
     struct {
       u8 packet_8_[0x40 - 8]; // 0x8
       u8 pad_40[0x50 - 0x40];
       i32 *slots_50; // 0x50
-      CHARACTERDATA_s *f54_54; // 0x54
     };
     struct {
       char packet_start[4]; // 0x8, the animation packet
-      u8 pad_c_[0x50 - 0xc];
-      CHARACTERMODEL_s *model_50___; // 0x50
-      CHARACTERDATA_s *anim_54; // 0x54
     };
     struct {
       u8 pad_8_[0x50 - 0x8];
@@ -580,8 +571,7 @@ struct GameObject_s {
   } *cfg; // 0x54
     };
     struct {
-      u8 pad_8__[0x50 - 0x8];
-      CHARACTERMODEL_s *f50_50_; // 0x50
+      u8 pad_8__[0x54 - 0x8];
       struct {
     char pad0[0x24];
     Tf590Char *ch;
@@ -590,11 +580,9 @@ struct GameObject_s {
     struct {
       u8 pad_8___[0x50 - 0x8];
       char *f50; // 0x50
-      CHARACTERDATA_s *data_54; // 0x54
     };
     struct {
-      u8 pad_8____[0x50 - 0x8];
-      CHARACTERMODEL_s *f50_50__; // 0x50
+      u8 pad_8____[0x54 - 0x8];
       char *character_data_54_; // 0x54
     };
     struct {
@@ -603,19 +591,16 @@ struct GameObject_s {
     char pad0[0x14];
     u32 f14[1];
   } *f50_50; // 0x50
-      CHARACTERDATA_s *character_data_54_54; // 0x54
     };
     struct {
-      u8 pad_8______[0x50 - 0x8];
-      CHARACTERMODEL_s *f50_50___; // 0x50
+      u8 pad_8______[0x54 - 0x8];
       struct {
     char pad0[0x24];
     Unk5e3850Flags *flags; // 0x24
   } *p54_54__; // 0x54
     };
     struct {
-      u8 pad_8_______[0x50 - 0x8];
-      CHARACTERMODEL_s *p50_50_; // 0x50
+      u8 pad_8_______[0x54 - 0x8];
       struct {
     char pad0[0x24];
     struct {
@@ -686,58 +671,6 @@ struct GameObject_s {
       f32 run_speed;
     } *game_character;
   } *character_data_54_______; // 0x54
-    };
-    struct {
-      u8 pad_8_______________[0x54 - 0x8];
-      CHARACTERDATA_s *character_data_54__; // 0x54
-    };
-    struct {
-      u8 pad_8________________[0x54 - 0x8];
-      CHARACTERDATA_s *def; // 0x54
-    };
-    struct {
-      u8 pad_8_________________[0x54 - 0x8];
-      CHARACTERDATA_s *p54_54_; // 0x54
-    };
-    struct {
-      u8 pad_8__________________[0x54 - 0x8];
-      CHARACTERDATA_s *f54_54__; // 0x54
-    };
-    struct {
-      u8 pad_8___________________[0x54 - 0x8];
-      CHARACTERDATA_s *f54_54___; // 0x54
-    };
-    struct {
-      u8 pad_8____________________[0x54 - 0x8];
-      CHARACTERDATA_s *f54_54____; // 0x54
-    };
-    struct {
-      u8 pad_8_____________________[0x54 - 0x8];
-      CHARACTERDATA_s *f54_54_____; // 0x54
-    };
-    struct {
-      u8 pad_8______________________[0x54 - 0x8];
-      CHARACTERDATA_s *mid_54; // 0x54
-    };
-    struct {
-      u8 pad_8_______________________[0x54 - 0x8];
-      CHARACTERDATA_s *p54_54____; // 0x54
-    };
-    struct {
-      u8 pad_8________________________[0x54 - 0x8];
-      CHARACTERDATA_s *f54_54_______; // 0x54
-    };
-    struct {
-      u8 pad_8_________________________[0x54 - 0x8];
-      CHARACTERDATA_s *p54_54______; // 0x54
-    };
-    struct {
-      u8 pad_8__________________________[0x54 - 0x8];
-      CHARACTERDATA_s *character_data_54___; // 0x54
-    };
-    struct {
-      u8 pad_8___________________________[0x54 - 0x8];
-      CHARACTERDATA_s *mid_54_; // 0x54
     };
   };
   union {
@@ -867,9 +800,7 @@ struct GameObject_s {
       f32 ai_visibility_extension; // 0x240
       u16 pitch_angle; // 0x244
       u16 u246; // 0x246, MovingBackwards: facing compared with pad input
-      union {
-        u16 roll_angle; // 0x248
-      };
+      u16 roll_angle; // 0x248
       union {
         i16 supporting_platform_id; // 0x24a, UpdateLastSafePosition (saga name)
         u16 id; // 0x24a
@@ -1130,11 +1061,7 @@ struct GameObject_s {
       u8 player_controlled : 1; // 0x1fc:7
       u8 pad_1fd[0x24f - 0x1fd];
       u8 f24f_24f; // 0x24f
-      u8 pad_250_[0x364 - 0x250];
-      GameObject_s *nearest_opponent_364; // 0x364
-      u8 pad_368__[0x374 - 0x368];
-      GameObject_s *ai_opponent_374; // 0x374
-      u8 pad_378_[0x8c0 - 0x378];
+      u8 pad_250_[0x8c0 - 0x250];
       u8 contact_material; // 0x8c0
     };
     struct {
@@ -1143,10 +1070,6 @@ struct GameObject_s {
     };
     struct {
       u8 pad_80__[0x374 - 0x80];
-      GameObject_s *opponent_374_; // 0x374
-    };
-    struct {
-      u8 pad_80___[0x374 - 0x80];
       APIOBJECT_s *opponent_374__; // 0x374
     };
   };
@@ -1344,11 +1267,7 @@ struct GameObject_s {
   u8 pad_a1c[0xb10 - 0xa1c];
   NULISTHDR freeItems; // 0xb10
   NULISTHDR list; // 0xb18
-  union {
-    PLAYERITEM_s *item_b20; // 0xb20
-    PLAYERITEM_s *mid; // 0xb20
-    PLAYERITEM_s *pb20; // 0xb20
-  };
+  PLAYERITEM_s *item_b20; // 0xb20
   void *aim_target_b24; // 0xb24
   u8 aim_type; // 0xb28
   u8 pad_b29[0xb38 - 0xb29];
@@ -1388,17 +1307,12 @@ struct GameObject_s {
       u8 pad_b58___[0xb64 - 0xb58];
       WHIPPER_s *target_b64__; // 0xb64
     };
-    struct {
-      u8 pad_b58____[0xb64 - 0xb58];
-      WHIPPER_s *target_b64___; // 0xb64
-    };
   };
   f32 fb84; // 0xb84
   union {
     struct SCOREMULTIPLIER_s *score_multiplier; // 0xb88
     struct COINPACKET_s *coin_packet; // 0xb88
     u32 *pb88; // 0xb88
-    COINPACKET_s *pb88_b88; // 0xb88
   };
   union {
     i32 fb8c; // 0xb8c
@@ -1643,13 +1557,11 @@ struct GameObject_s {
       nuvec_s camera_screen_position; // 0x10f0
       u8 pad_10fc[0x1120 - 0x10fc];
       nuvec_s suspension_normal; // 0x1120
-      GAMEPAD_s *p112c_112c; // 0x112c
-      u8 pad_1130_[0x1138 - 0x1130];
+      u8 pad_112c[0x1138 - 0x112c];
       void *incoming_part; // 0x1138
       void *blocked_part; // 0x113c
       Unk4d1100Part *force_part; // 0x1140
-      struct IconDrawName *held; // 0x1144
-      u8 pad_1148_[0x1160 - 0x1148];
+      u8 pad_1144[0x1160 - 0x1144];
       void *f1160; // 0x1160
       u8 pad_1164[0x119c - 0x1164];
       GameObject_s *block_attacker; // 0x119c
@@ -1673,12 +1585,10 @@ struct GameObject_s {
       Unk4b5ed0Slot slots_bc8[1]; // 0xbc8
       u8 pad_c08[0x112c - 0xc08];
       void *f_112c; // 0x112c
-      u8 pad_1130__[0x1138 - 0x1130];
+      u8 pad_1130_[0x1138 - 0x1130];
       Unk4d1100Part *incoming_part_1138; // 0x1138
       Unk4d1100Part *blocked_part_113c; // 0x113c
-      u8 pad_1140[0x1144 - 0x1140];
-      IconDrawName *p1144_1144; // 0x1144
-      u8 pad_1148__[0x114c - 0x1148];
+      u8 pad_1140[0x114c - 0x1140];
       void *f114c_114c; // 0x114c
       u8 pad_1150_[0x11a8 - 0x1150];
       Unk4d1100Bolt *incoming_bolt_11a8; // 0x11a8
@@ -1689,8 +1599,6 @@ struct GameObject_s {
       char fbc8[1]; // 0xbc8
       u8 pad_bc9[0x112c - 0xbc9];
       void **f_112c__________; // 0x112c
-      u8 pad_1130___[0x1144 - 0x1130];
-      IconDrawName *p1144_1144_; // 0x1144
     };
     struct {
       u8 pad_b98______[0x112c - 0xb98];
@@ -1709,14 +1617,6 @@ struct GameObject_s {
     char pad0[0x28];
     f32 input_magnitude;
   } *f_112c_______________; // 0x112c
-    };
-    struct {
-      u8 pad_b98_________[0x112c - 0xb98];
-      GAMEPAD_s *f_112c_; // 0x112c
-    };
-    struct {
-      u8 pad_b98__________[0x112c - 0xb98];
-      GAMEPAD_s *f_112c___; // 0x112c
     };
   };
   nuvec_s movement_spline_offset; // 0x139c

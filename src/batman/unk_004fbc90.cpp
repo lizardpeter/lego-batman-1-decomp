@@ -520,7 +520,7 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
     }
   }
   if (WORLD->area != 0 && world->anims != 0) {
-    GIZTURRET_s *q = world->anims->items;
+    GIZTURRET_s *q = world->anims->turrets;
     for (i = 0; i < world->anims->count; i++, q++) {
       if ((q->flags & 4) && (q->flags & 2) && !(q->flags & 0x30) && q->anim1c != 0) {
         if (self != 0 && self->s15b0 == g_unk009364fc) {

@@ -457,11 +457,11 @@ Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x0062c160
 WHIPPER_s *FUN_0062c160(GameObject_s *o) {
-  WHIPPER_s *t = o->target_b64___;
+  WHIPPER_s *t = o->target_b64__;
   if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 3) {
     u8 f = t->flags_26;
     if ((f & 1) == 0 || (f & 2) == 0 || t->f2c != 0) {
-      o->target_b64___ = 0;
+      o->target_b64__ = 0;
       o->glow.glow_alpha = 0.0f;
       o->b68 = 0;
       o->glow.glow_target = 0.0f;

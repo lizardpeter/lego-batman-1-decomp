@@ -561,7 +561,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
           memcard_autosavedisabled = 0;
           memcard_autosaveenabled = 0;
         }
-      } else if (world != 0 && world->current_level_12c_->bits.status) {
+      } else if (world != 0 && world->current_level->bits.status) {
         if (g_unk00ad18a8.stage->type == 0xb) {
           NewMenuBatte(0x3f3, 0, -1);
         }
@@ -604,7 +604,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     Unk_00535b80(FRAMETIME);
     SoundUpdate(FRAMETIME);
     ProcessMusicChanges(
-        (LEVELDATA_s *)world->current_level_12c_,
+        (LEVELDATA_s *)world->current_level,
         (MusicOptions005a0af0 *)&((GameSave004aee90 *)Game_)->options);
   }
   for (i = 0; i < 8; ++i) {
@@ -640,7 +640,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     CutScenes_Update((WORLDINFO_s *)world, Paused != 0 && !IsScreenGrabNeeded());
     FUN_00431b90((Unk431ac0Ctr *)&adaptivedifficulty.f_0);
     SockSlotsFixup((WORLDINFO_s *)world);
-    if (world->current_level_12c_->bits.terrain) {
+    if (world->current_level->bits.terrain) {
       TerrainPlatformOldUpdate();
     }
     if (world->giz_flow != 0 && (((CutStopInfo_unk *)g_unk00acb71c) == 0 ||
@@ -669,11 +669,11 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     FUN_00658990((BDSYS_s *)world->f52f4);
     GizmoSysEarlyUpdate(world->gizmoSys2b0c, world, FRAMETIME);
     PartsRunCallback_005845c0(FRAMETIME);
-    callback = world->current_level_12c_->update_early;
+    callback = world->current_level->update_early;
     if (callback != 0) {
       callback(world);
     }
-    if (world->current_level_12c_->bits.terrain) {
+    if (world->current_level->bits.terrain) {
       TerrainPlatformNewUpdate();
     }
     UpdateSpecialSfx((WORLDINFO_s *)world);
@@ -762,14 +762,14 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
       FUN_005d7ee0(FRAMETIME);
     }
     if ((world->area != 0 && world->area->hub) ||
-        world->current_level_12c_ == ((LEVELDATA_s *)TITLES_LDATA) ||
-        world->current_level_12c_ == ((LEVELDATA_s *)STATUS_LDATA) ||
-        world->current_level_12c_->bits.status ||
-        world->current_level_12c_ == ((LEVELDATA_s *)CREDITS_LDATA)) {
+        world->current_level == ((LEVELDATA_s *)TITLES_LDATA) ||
+        world->current_level == ((LEVELDATA_s *)STATUS_LDATA) ||
+        world->current_level->bits.status ||
+        world->current_level == ((LEVELDATA_s *)CREDITS_LDATA)) {
       BackDrop_Update(FRAMETIME);
     }
   }
-  callback = world->current_level_12c_->always_update;
+  callback = world->current_level->always_update;
   if (callback != 0) {
     callback(world);
   }
@@ -785,13 +785,13 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
                &((GameSave004aee90 *)Game_)->game_time);
   FUN_004dbe70();
   *frame_flag = 0;
-  GameDisplaySettings((LEVEL_DISPLAY_unk *)world->current_level_12c_->display,
+  GameDisplaySettings((LEVEL_DISPLAY_unk *)world->current_level->display,
                       back_rgba);
   if ((NewMode == 0 && ((LEVELDATA_s *)NewLData) == 0) ||
       (*(FadeSystem *)&g_unk00a97d6c).fade != 0.0f) {
     return;
   }
-  level = world->current_level_12c_;
+  level = world->current_level;
   if (level != 0 && level->bits.status &&
       (((LEVELDATA_s *)NewLData)->flags_64 & 0x1000000) == 0 &&
       ((LEVELDATA_s *)NewLData)->area_index != -1 &&
@@ -804,22 +804,22 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
   }
   if ((*(FadeSystem *)&g_unk00a97d6c).pending_type == -1 ||
       (((LEVELDATA_s *)NewLData) != 0 &&
-       ((WORLDINFO_s *)WORLD)->current_level_12c_ !=
+       ((WORLDINFO_s *)WORLD)->current_level !=
            ((LEVELDATA_s *)NewLData))) {
     FADETYPE fade_type;
 
-    if ((((WORLDINFO_s *)WORLD)->current_level_12c_ != 0 &&
+    if ((((WORLDINFO_s *)WORLD)->current_level != 0 &&
          ((LEVELDATA_s *)NewLData) != 0 &&
-         ((WORLDINFO_s *)WORLD)->current_level_12c_ !=
+         ((WORLDINFO_s *)WORLD)->current_level !=
              ((LEVELDATA_s *)NewLData) &&
          (((LEVELDATA_s *)NewLData) ==
               ((LEVELDATA_s *)TITLES_LDATA) ||
-          ((WORLDINFO_s *)WORLD)->current_level_12c_ ==
+          ((WORLDINFO_s *)WORLD)->current_level ==
               ((LEVELDATA_s *)TITLES_LDATA) ||
           ((LEVELDATA_s *)NewLData) ==
               ((LEVELDATA_s *)CREDITS_LDATA) ||
           (SuperStory != 0 &&
-           ((WORLDINFO_s *)WORLD)->current_level_12c_->bits.status &&
+           ((WORLDINFO_s *)WORLD)->current_level->bits.status &&
            ((AREADATA_s *)
                 ADataList)[((LEVELDATA_s *)NewLData)->area_index]
                .ending)) &&
@@ -917,10 +917,10 @@ static __declspec(noinline) void NuMainRenderWorld(WORLDINFO_s *world) {
   FUN_0061b7f0((char *)world);
   FUN_0071de90((i32)CharShadowMtl);
   FUN_007228d0(paused);
-  if (world->current_level_12c_ == ((LEVELDATA_s *)TITLES_LDATA) ||
-      (world->current_level_12c_->flags_64 & 0x400) != 0 ||
-      world->current_level_12c_ == ((LEVELDATA_s *)CREDITS_LDATA) ||
-      (world->current_level_12c_ == ((LEVELDATA_s *)STATUS_LDATA) &&
+  if (world->current_level == ((LEVELDATA_s *)TITLES_LDATA) ||
+      (world->current_level->flags_64 & 0x400) != 0 ||
+      world->current_level == ((LEVELDATA_s *)CREDITS_LDATA) ||
+      (world->current_level == ((LEVELDATA_s *)STATUS_LDATA) &&
        (g_unk00ad18a8.f_bc & 0x400) != 0)) {
     BackDrop_Draw(1.0f, 0);
   }
@@ -1535,8 +1535,8 @@ i32 Batte_main(i32 argc, char **argv) {
     ((void (*)(WORLDINFO_s *))CableInitScale)((WORLDINFO_s *)WORLD);
     InitSnakes((WORLDINFO_s *)WORLD);
     active = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
-    if (active != 0 && active->area != 0 && active->current_level_12c_ != 0 &&
-        (active->current_level_12c_->flags_64 & 0x400) != 0) {
+    if (active != 0 && active->area != 0 && active->current_level != 0 &&
+        (active->current_level->flags_64 & 0x400) != 0) {
       FUN_004785a0((char *)active);
     }
     g_unk00ad0bc8 = 1;
@@ -1547,9 +1547,9 @@ i32 Batte_main(i32 argc, char **argv) {
         g_unk00aca570 != 0) {
       FUN_004abda0();
     }
-    FUN_005a0960((LEVELDATA_s *)((WORLDINFO_s *)WORLD)->current_level_12c_, 0,
+    FUN_005a0960((LEVELDATA_s *)((WORLDINFO_s *)WORLD)->current_level, 0,
                  (Unk5a0960Flag *)&((GameSave004aee90 *)Game_)->options, 0);
-    if (((WORLDINFO_s *)WORLD)->current_level_12c_ ==
+    if (((WORLDINFO_s *)WORLD)->current_level ==
             ((LEVELDATA_s *)TITLES_LDATA) &&
         ((GameSave004aee90 *)Game_)->options.music_enabled == 0) {
       legoSetMusicVolume(0.0f);
@@ -1586,9 +1586,9 @@ i32 Batte_main(i32 argc, char **argv) {
       MainRenderTime = 1.0f;
       CheckResetBits();
       music_man.SetFader(1.0f, 0.0f);
-      FUN_005a0960((LEVELDATA_s *)((WORLDINFO_s *)WORLD)->current_level_12c_, 1,
+      FUN_005a0960((LEVELDATA_s *)((WORLDINFO_s *)WORLD)->current_level, 1,
                    (Unk5a0960Flag *)&((GameSave004aee90 *)Game_)->options, 0);
-      if (((WORLDINFO_s *)WORLD)->current_level_12c_ ==
+      if (((WORLDINFO_s *)WORLD)->current_level ==
               ((LEVELDATA_s *)TITLES_LDATA) &&
           ((GameSave004aee90 *)Game_)->options.music_enabled == 0) {
         legoSetMusicVolume(0.0f);
@@ -1636,7 +1636,7 @@ i32 Batte_main(i32 argc, char **argv) {
         if ((g_unk00ab39d0.f_c == -1 || g_unk00acafd0 == 0) &&
             screendump == 0) {
           if (ChallengeMode == 1 && g_unk00aca438 >= 10 &&
-              (((WORLDINFO_s *)WORLD)->current_level_12c_->flags_64 & 0x1000000) ==
+              (((WORLDINFO_s *)WORLD)->current_level->flags_64 & 0x1000000) ==
                   0 &&
               MiniCutCam == 0 && CutScene_PlayingOrRequested(0) == 0 &&
               (*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f) {
@@ -1711,8 +1711,8 @@ i32 Batte_main(i32 argc, char **argv) {
         }
       }
 
-      if (((WORLDINFO_s *)WORLD)->current_level_12c_->f88 != 0) {
-        ((WORLDINFO_s *)WORLD)->current_level_12c_->f88((WORLDINFO_s *)WORLD);
+      if (((WORLDINFO_s *)WORLD)->current_level->f88 != 0) {
+        ((WORLDINFO_s *)WORLD)->current_level->f88((WORLDINFO_s *)WORLD);
       }
       LightList_DestroyAll(
           (LightList005f2830 *)((WORLDINFO_s *)WORLD)->f53a0);
@@ -1753,7 +1753,7 @@ i32 Batte_main(i32 argc, char **argv) {
       FUN_004abac0(((WORLDINFO_s *)WORLD)->i124, 1);
     }
     (*(LEVELDATA_s **)&LastLData) =
-        ((WORLDINFO_s *)WORLD)->current_level_12c_;
+        ((WORLDINFO_s *)WORLD)->current_level;
     if (g_unk009686d4 != -1) {
       g_unk00aca34c = -1;
     } else {

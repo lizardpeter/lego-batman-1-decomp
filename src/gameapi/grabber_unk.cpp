@@ -718,7 +718,7 @@ GameObject_s *Grabber_FindControllerObj(void) {
 
 // FUNCTION: LEGOBATMAN 0x00601ac0
 i32 IsGrabbable(GameObject_s *object) {
-  return !((GameObject_s *)object)->character_data_54__->game_character_24____->ghost;
+  return !((GameObject_s *)object)->character_data->runtime->ghost;
 }
 
 #ifndef NULL

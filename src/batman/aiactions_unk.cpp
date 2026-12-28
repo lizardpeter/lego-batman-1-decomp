@@ -356,12 +356,12 @@ i32 Action_SetStateArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             match = 1;
         }
         if (match && (range_sq == 0.0f || dist < range_sq)) {
-          ((AISCRIPTPROCESS_s *)obj->p4)->next_state =
-              AIStateFind(state_name, ((AISCRIPTPROCESS_s *)obj->p4)->script);
+          ((AISCRIPTPROCESS_s *)obj->creature_4)->next_state =
+              AIStateFind(state_name, ((AISCRIPTPROCESS_s *)obj->creature_4)->script);
         }
       } else if (range_sq > dist) {
-        ((AISCRIPTPROCESS_s *)obj->p4)->next_state =
-            AIStateFind(state_name, ((AISCRIPTPROCESS_s *)obj->p4)->script);
+        ((AISCRIPTPROCESS_s *)obj->creature_4)->next_state =
+            AIStateFind(state_name, ((AISCRIPTPROCESS_s *)obj->creature_4)->script);
       }
     }
   }
@@ -747,7 +747,7 @@ i32 Action_BigJump(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       nuvec_s *safe = &((APIOBJECT_s *)target)->last_safe_position;
       dest = *safe;
       if (near_player) {
-        f32 radius = obj->p4->radius + target->p4->radius;
+        f32 radius = obj->creature_4->radius + target->creature_4->radius;
         NuVecSub(&dest, &dest, &obj->v80);
         NuVecNorm(&dest, &dest);
         NuVecScale(&dest, &dest, radius);
@@ -11107,9 +11107,9 @@ i32 Action_ChangeSpecialRoute(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 j = 0; j < HIGHGAMEOBJECT; j++) {
       GameObject_s *o = &Obj[j];
       if ((o->flags1fc & 1) != 0 && (o->flags1fc & 0x1000) != 0) {
-        o->p4->route_mask &= ~(1 << index);
-        if (o->p4->route != 0xff && o->p4->route == index)
-          o->p4->route = 0xff;
+        o->creature_4->route_mask &= ~(1 << index);
+        if (o->creature_4->route != 0xff && o->creature_4->route == index)
+          o->creature_4->route = 0xff;
       }
     }
   } else if (restore != 0) {
@@ -11119,7 +11119,7 @@ i32 Action_ChangeSpecialRoute(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       route->users = route->saved_users;
     for (i32 j = 0; j < HIGHGAMEOBJECT; j++) {
       if ((Obj[j].flags1fc & 1) != 0 && (Obj[j].flags1fc & 0x1000) != 0)
-        Obj[j].p4->route_mask |= 1 << index;
+        Obj[j].creature_4->route_mask |= 1 << index;
     }
   }
   return 1;

@@ -1105,7 +1105,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
         *(nuvec_s **)&g_unk009cec88.f_14->pull =
             &(*(Unk_009cec88_s *)&g_unk009cec88).target;
         AILOCATOR_s *loc =
-            *(AILOCATOR_s **)((u8 *)g_unk009cec88.f_14->p4 + 0xa8);
+            *(AILOCATOR_s **)((u8 *)g_unk009cec88.f_14->creature_4 + 0xa8);
         if (loc != NULL) {
           (*(Unk_009cec88_s *)&g_unk009cec88).target = loc->pos;
         }
@@ -1116,7 +1116,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
         *(nuvec_s **)&g_unk009cec88.f_14->pull =
             &(*(Unk_009cec88_s *)&g_unk009cec88).target;
         AILOCATOR_s *loc =
-            *(AILOCATOR_s **)((u8 *)g_unk009cec88.f_14->p4 + 0xa8);
+            *(AILOCATOR_s **)((u8 *)g_unk009cec88.f_14->creature_4 + 0xa8);
         if (loc != NULL) {
           (*(Unk_009cec88_s *)&g_unk009cec88).target = loc->pos;
         }
@@ -1135,7 +1135,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
       }
     }
     if (g_unk009cec88.f_3c != NULL && g_unk009cec88.f_3c->value == 1.0f) {
-      AILOCATOR_s *cur = *(AILOCATOR_s **)((u8 *)g_unk009cec88.f_14->p4 + 0xa8);
+      AILOCATOR_s *cur = *(AILOCATOR_s **)((u8 *)g_unk009cec88.f_14->creature_4 + 0xa8);
       u32 j;
       for (j = 0; j < g_unk009cec88.f_30->locator_count; j++) {
         if (&(*(AILOCATOR_s *
@@ -3102,9 +3102,9 @@ static void FUN_00505b70() {
             if ((u16)obj->type15b0 == ((u16)g_unk00936444) && obj->b24d != 0 &&
                 (obj->surface < 0 || obj->surface >= 0x20 ||
                  !(TerSurface[obj->surface].flags & 0x200))) {
-              *(GameObject_s **)((char *)cable->target->p4 + 0xe4) = obj;
+              *(GameObject_s **)((char *)cable->target->creature_4 + 0xe4) = obj;
             } else {
-              *(GameObject_s **)((char *)cable->target->p4 + 0xe4) = NULL;
+              *(GameObject_s **)((char *)cable->target->creature_4 + 0xe4) = NULL;
             }
             g_unk009ce858 = obj;
             StreetsChase_VanParticles((char *)g_unk009ce870[j].obj, 4);
@@ -3158,7 +3158,7 @@ static void FUN_00505b70() {
               g_unk009ce870[j].obj->velocity.z = 0.0f;
               g_unk009ce870[j].obj->velocity.x = 0.0f;
               g_unk009ce870[j].obj->velocity.y = 0.0f;
-              *(GameObject_s **)((char *)g_unk009ce7a0->p4 + 0xe4) =
+              *(GameObject_s **)((char *)g_unk009ce7a0->creature_4 + 0xe4) =
                   g_unk009ce870[j].obj;
               FUN_004fb660(g_unk009ce7a0, 0);
             }

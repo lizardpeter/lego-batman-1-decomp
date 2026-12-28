@@ -21,7 +21,6 @@ struct RIDEOBJECT_s {
   union {
     GameObject_s *rider; // 0x8
     void *owner; // 0x8
-    GameObject_s *owner_8; // 0x8
     int f8; // 0x8
   };
   union {

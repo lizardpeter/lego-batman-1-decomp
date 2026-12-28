@@ -4288,7 +4288,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
        index < ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count;
        ++index) {
     if (object->type15b0 ==
-        ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].model_id) {
+        ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->chars[index].model_id) {
       break;
     }
   }
@@ -4305,7 +4305,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
                ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count) {
       index = 0;
     }
-    id = ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].model_id;
+    id = ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->chars[index].model_id;
     ++attempts;
     if (NuStrICmp("Clown_Goon", ((Unk005c2250CharData *)CDataList)[id].file) ==
         0) {
@@ -4320,7 +4320,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     }
     collected = InCollectList_Index(id, NULL, 0);
     if (!(((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
-              ->models_18_[index]
+              ->chars[index]
               .flags &
           1)) {
       continue;

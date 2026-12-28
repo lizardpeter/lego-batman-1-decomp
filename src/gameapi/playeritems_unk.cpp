@@ -1679,8 +1679,8 @@ i32 GetUnk5f10c0(Unk5f10c0View *p) {
 // FUNCTION: LEGOBATMAN 0x005f10f0
 __int64 GetUnk5f10f0(GameObject_s *p_) {
   GameObject_s *p = (GameObject_s *)p_;
-  if (p != 0 && p->item_b20 != 0 && p->item_b20->inner != 0)
-    return p->item_b20->inner->f30;
+  if (p != 0 && p->item_b20 != 0 && p->item_b20->type != 0)
+    return p->item_b20->type->f30;
   return 0;
 }
 
@@ -1888,8 +1888,8 @@ void FUN_005f13d0(GameObject_s *o) {
 // FUNCTION: LEGOBATMAN 0x005f1480
 i32 FUN_005f1480(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
-  if (o != 0 && o->item_b20 != 0 && o->item_b20->p8 != 0 &&
-      (o->item_b20->p8->flags & 1) != 0) {
+  if (o != 0 && o->item_b20 != 0 && o->item_b20->type != 0 &&
+      (o->item_b20->type->flags & 1) != 0) {
     return o->item_b20->b24 > 0;
   }
   return 0;
@@ -2262,9 +2262,9 @@ static __declspec(noinline) i32 Unk5f1f20(GIZMOBLOWUP_s *p) {
 void Unk005f1f50(GameObject_s *obj_) {
   GameObject_s *obj = (GameObject_s *)obj_;
   if (g_unk00960584b != -1 && obj->context_id == g_unk00960584b) {
-    if (obj->mid != 0 && obj->mid->inner_8 != 0 &&
-        (obj->mid->inner_8->flags & 0x8000) != 0) {
-      obj->mid = 0;
+    if (obj->item_b20 != 0 && obj->item_b20->type != 0 &&
+        (obj->item_b20->type->flags & 0x8000) != 0) {
+      obj->item_b20 = 0;
     }
     obj->context_id = -1;
   }
@@ -2779,7 +2779,7 @@ void FUN_005f2ad0(Unk5f2ad0Obj *p) {
         o->dead == 0 &&
         (g_unk00960550 == -1 || *((char *)o + 0x9db) != g_unk00960550 ||
          (*((u8 *)o + 0x9d9) != 1 && *((u8 *)o + 0x9d9) != 0)) &&
-        ((o->f54_54___->f24_24___->flags148 & 0x200) == 0 ||
+        ((o->character_data->runtime->flags148 & 0x200) == 0 ||
          (o->flags1418 & 0x400000) != 0 ||
          (type->flags & 0x200000) == 0)) {
       nuvec_s d;
@@ -2941,10 +2941,10 @@ void FUN_005f3160(GameObject_s *obj, PLAYERITEM_s *item) {
   f32 *f = &it->f20;
   if (obj == 0 || item == 0)
     return;
-  i32 idx = o->f54_54__->f24_24_____->f208;
+  i32 idx = o->character_data->runtime->f208;
   nuvec_s v;
   nuvec_s dir;
-  if (idx != -1 && o->f50_50_->poi_14[idx] != 0) {
+  if (idx != -1 && o->model->poi_14[idx] != 0) {
     *(numtx_s *)&m = o->mtx[idx];
     NuVecNorm((nuvec_s *)&m.r0, (nuvec_s *)&m.r0);
     NuVecNorm((nuvec_s *)&m.r1, (nuvec_s *)&m.r1);
@@ -2984,18 +2984,18 @@ void FUN_005f3160(GameObject_s *obj, PLAYERITEM_s *item) {
       void *p = o->p9a8;
       s.p = p;
       s.kind = 1;
-      if (*((u8 *)o + 0xb56) != 0 || (it->type_8_->flags & 0x200000000ull) != 0)
+      if (*((u8 *)o + 0xb56) != 0 || (it->type->flags & 0x200000000ull) != 0)
         h = p;
     } else if (o->targets.part != 0) {
       s.kind = 3;
       s.p = o->targets.part;
     }
     Unk5f3520Res *r =
-        FUN_005f2d70((i32)obj, &m, &u, it->type_8_, &it->id_c, 2, (i32)&s, h, *f);
+        FUN_005f2d70((i32)obj, &m, &u, it->type, &it->id_c, 2, (i32)&s, h, *f);
     if (r != 0) {
       if (it->flags25 & 1)
         *((u8 *)r + 0x21a) |= 0x80;
-      if ((it->type_8_->flags & 0x4000000) != 0 || h != 0)
+      if ((it->type->flags & 0x4000000) != 0 || h != 0)
         *((u8 *)r + 0x21a) |= 0x10;
     }
     GameAudio_PlaySfx(0x91, &o->v80, GameAudio_GetPlrSfxBits(obj), 0);
@@ -3113,7 +3113,7 @@ void PlayerItems_RemoveItems(GameObject_s *obj, i32 a, i32 b, i32 drop,
 // FUNCTION: LEGOBATMAN 0x005f3700
 void FUN_005f3700(GameObject_s *obj, i32 drop) {
   if (obj != 0)
-    PlayerItems_RemoveItem(obj, obj->pb20, drop);
+    PlayerItems_RemoveItem(obj, obj->item_b20, drop);
 }
 
 struct nuvec_s;
@@ -3132,18 +3132,18 @@ int PlayerItems_DropItem(GameObject_s *obj, PLAYERITEM_s *item, int drop,
     return 0;
   f32 f = it->f20;
   Unk5f3720Id id = it->id_c;
-  PLAYERITEMTYPE_s *type = it->type_8_;
+  PLAYERITEMTYPE_s *type = it->type;
   i32 idx;
   if (it->anim != 0)
-    idx = o->f54_54__->f24_24_____->f1dc[it->anim->id];
+    idx = o->character_data->runtime->f1dc[it->anim->id];
   else
-    idx = o->f54_54__->f24_24_____->f208;
+    idx = o->character_data->runtime->f208;
   PlayerItems_RemoveItem(obj, item, 0);
   Unk5f3720Mtx m;
   nuvec_s v;
   nuvec_s dir;
   nuvec_s u;
-  if (idx != -1 && o->f50_50_->poi_14[idx] != 0) {
+  if (idx != -1 && o->model->poi_14[idx] != 0) {
     *(numtx_s *)&m = o->mtx[idx];
     NuVecNorm((nuvec_s *)&m.r0, (nuvec_s *)&m.r0);
     NuVecNorm((nuvec_s *)&m.r1, (nuvec_s *)&m.r1);
@@ -3213,7 +3213,7 @@ void PlayerItems_DropItems(GameObject_s *obj, unsigned __int64 need,
 // FUNCTION: LEGOBATMAN 0x005f3ae0
 int PlayerItems_DropCurrentItem(GameObject_s *obj, int a, nuvec_s *v) {
   if (obj != 0)
-    return PlayerItems_DropItem(obj, obj->pb20, a,
+    return PlayerItems_DropItem(obj, obj->item_b20, a,
                                 v);
   return 0;
 }
@@ -3522,7 +3522,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
   PLAYERITEMTYPE_s *t = (PLAYERITEMTYPE_s *)type;
   if (obj == 0 || type == 0)
     return 0;
-  if ((ob->f54_54____->f24_24______->flags148 & 0x80000000) != 0)
+  if ((ob->character_data->runtime->flags148 & 0x80000000) != 0)
     return 0;
   if (PlayerItems_DontPickUpItemType(obj, type) != 0)
     return 0;
@@ -3561,8 +3561,8 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
     if (((held != 0 || current != 0) &&
          Unk_005f3f00(o, (u8 *)it, current, 0) != 0) ||
         FUN_005f3b10(o, (u8 *)it, 1) != 0) {
-      if (it->anim_14 != 0)
-        it->f1c = it->anim_14->f1c;
+      if (it->anim != 0)
+        it->f1c = it->anim->f1c;
       FUN_005f13d0((GameObject_s *)obj);
       if ((it->type->flags & 0x8000) != 0 && it->type->wf8 != -1) {
         if (((GameObject_s *)o)->sb54 != -1) {
@@ -3571,11 +3571,11 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
           o[0xb57] = 0;
         }
         i32 idx;
-        if (it->anim_14 != 0)
-          idx = ob->f54_54____->f24_24______->f1dc[it->anim_14->id];
+        if (it->anim != 0)
+          idx = ob->character_data->runtime->f1dc[it->anim->id];
         else
-          idx = ob->f54_54____->f24_24______->f208;
-        if (idx != -1 && ob->f50_50__->poi_14[idx] != 0) {
+          idx = ob->character_data->runtime->f208;
+        if (idx != -1 && ob->model->poi_14[idx] != 0) {
           ((GameObject_s *)o)->sb54 =
               NewPlatPickupInst(o + idx * 0x40 + 0xb98, it->type->wf8);
           if (((GameObject_s *)o)->sb54 != -1) {
@@ -3616,25 +3616,25 @@ i32 FUN_005f4550(GameObject_s *a, u8 *b, i32 c) {
         }
       }
       if (best != 0) {
-        Unk5f4e00Seek *an = best->f14;
+        Unk5f4e00Seek *an = best->anim;
         GameObject_s *ob = (GameObject_s *)b;
         i32 i1;
         if (an != 0)
-          i1 = ob->f54_54_____->f24_24_______->f1dc[an->id];
+          i1 = ob->character_data->runtime->f1dc[an->id];
         else
-          i1 = ob->f54_54_____->f24_24_______->f208;
+          i1 = ob->character_data->runtime->f208;
         nuvec_s *p1;
-        if (i1 != -1 && ob->f50_50___->poi_14[i1] != 0)
+        if (i1 != -1 && ob->model->poi_14[i1] != 0)
           p1 = (nuvec_s *)(ob->fbc8 + i1 * 0x40);
         else
           p1 = &ob->v80;
         i32 i2;
         if (an != 0)
-          i2 = a->f54_54_____->f24_24_______->f1dc[an->id];
+          i2 = a->character_data->runtime->f1dc[an->id];
         else
-          i2 = a->f54_54_____->f24_24_______->f208;
+          i2 = a->character_data->runtime->f208;
         nuvec_s *p2;
-        if (i2 != -1 && a->f50_50___->poi_14[i2] != 0)
+        if (i2 != -1 && a->model->poi_14[i2] != 0)
           p2 = (nuvec_s *)(a->fbc8 + i2 * 0x40);
         else
           p2 = &a->v80;
@@ -3670,7 +3670,7 @@ static void FUN_005f4730(GameObject_s *o) {
   i32 ready = 0;
   if (*(i32 *)(i8 *)&g_unk00960584b != -1 &&
       o->context_id == *(i32 *)(i8 *)&g_unk00960584b) {
-    f32 reach = o->p54_54_->p24_24_->stop_speed * o->scale;
+    f32 reach = o->character_data->runtime->stop_speed * o->scale;
     f32 dist = o->velocity.x * o->velocity.x + o->velocity.y * o->velocity.y + o->velocity.z * o->velocity.z;
     if (dist <= reach * reach) {
       PlatOnOff(o->sb54, 1);
@@ -3729,12 +3729,12 @@ static void FUN_005f4730(GameObject_s *o) {
         o->context_id = -1;
         return;
       }
-      if (ready == 0 && !(o->p112c_112c->buttons_pressed & ((u32)GAMEPAD_SPECIAL))) {
+      if (ready == 0 && !(o->aux->buttons_pressed & ((u32)GAMEPAD_SPECIAL))) {
         if (o->f998 > 0.0f) {
           o->f998 = o->f998 - FRAMETIME;
         } else {
           i32 anim;
-          if (o->p112c_112c->input_magnitude > 0.0f) {
+          if (o->aux->input_magnitude > 0.0f) {
             anim = g->anim->sde;
           } else {
             anim = g->anim->sce;
@@ -3908,11 +3908,11 @@ void FUN_005f4e00(GameObject_s *obj) {
   PLAYERITEM_s *next;
   numtx_s loc;
   i32 flag = 0;
-  if (!(ob->p54_54____->p24->flags148 & 0x80000000)) {
+  if (!(ob->character_data->runtime->flags148 & 0x80000000)) {
     i32 ca = CurrentAnim(&((GameObject_s *)o)->anim_packet);
     if (ca != -1) {
-      Unk5f4e00Slot **slot = &ob->p50_50_->slots[ca];
-      if (ob->p50_50_->slots[ca] != 0 && ((*slot)->f4 & 0x100000)) {
+      Unk5f4e00Slot **slot = &ob->model->slots[ca];
+      if (ob->model->slots[ca] != 0 && ((*slot)->f4 & 0x100000)) {
         flag = 1;
         FUN_005f4d80(obj, 0, 1);
       }
@@ -3965,9 +3965,9 @@ void FUN_005f4e00(GameObject_s *obj) {
         if (sel == act && ob->b9d9 == 5 && ob->p9bc_9bc______ == n)
           goto seek_done;
         {
-          if (n->p14 != 0)
+          if (n->anim != 0)
             n->f1c =
-                SeekLinearF(n->f1c, n->p14->f1c, g_unk0096214c * FRAMETIME);
+                SeekLinearF(n->f1c, n->anim->f1c, g_unk0096214c * FRAMETIME);
           else
             n->f1c = SeekLinearF(n->f1c, 0.0f, g_unk0096214c * FRAMETIME);
         }
@@ -4017,21 +4017,21 @@ void FUN_005f4e00(GameObject_s *obj) {
           break;
         n->b26 = 2;
         FUN_005f11e0(o);
-        n->p14 = &n->type->f5c;
+        n->anim = &n->type->f5c;
         n->f18 = n->type->f38;
         break;
       }
     }
-    if (ob->pb20 != 0) {
-      if (ob->pb20->type == 0 || ob->pb20->b26 == 0)
-        ob->pb20 = 0;
+    if (ob->item_b20 != 0) {
+      if (ob->item_b20->type == 0 || ob->item_b20->b26 == 0)
+        ob->item_b20 = 0;
     }
-    if (ob->pb20 == 0) {
+    if (ob->item_b20 == 0) {
       n = (PLAYERITEM_s *)NuListGetHead(&((GameObject_s *)o)->list);
       for (; n != 0; n = (PLAYERITEM_s *)NuListGetNext(
                          &((GameObject_s *)o)->list, (NULISTLNK *)n)) {
         if (n->b26 == 2) {
-          ob->pb20 = n;
+          ob->item_b20 = n;
           break;
         }
       }
@@ -4049,7 +4049,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
 // FUNCTION: LEGOBATMAN 0x005f52c0
 void FUN_005f52c0(GameObject_s *obj, i32 current) {
   PLAYERITEMTYPE_s *type =
-      PlayerItemType_FindFromIx(((GameObject_s *)obj)->mid_54->inner_24->ix);
+      PlayerItemType_FindFromIx(((GameObject_s *)obj)->character_data->runtime->ix);
   if (type != 0) {
     NULISTHDR *list = &obj->list;
     PLAYERITEM_s *node = (PLAYERITEM_s *)NuListGetHead(list);
@@ -4109,7 +4109,7 @@ static __forceinline f32 Unk5f5350Dur(GameObject_s *o) {
 // FUNCTION: LEGOBATMAN 0x005f5350
 i32 FUN_005f5350(GameObject_s *obj, Unk5f5350TgtA *a, Unk5f5350TgtB *b) {
   GameObject_s *o = (GameObject_s *)obj;
-  u32 fl = o->f54_54_______->f24_24____->f148_148;
+  u32 fl = o->character_data->runtime->f148_148;
   if ((fl & 0x80000000) != 0)
     return 0;
   PLAYERITEMTYPE_s *t;
@@ -4341,7 +4341,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
   if (*(i32 *)(u8 *)&g_unk00960550 == -1) {
     return;
   }
-  if (PIOBJ(obj)->p54_54____->p24->flags148 & 0x80000000) {
+  if (PIOBJ(obj)->character_data->runtime->flags148 & 0x80000000) {
     return;
   }
   if (mode == 0) {
@@ -4440,9 +4440,9 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
       frame = AnimPlaying((ANIMPACKET_s *)PIOBJ(obj)->packet,
                           PIOBJ(obj)->s9d0, 1, 0);
       PLAYERITEM_s *item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
-      if (item != NULL && item->type != NULL && item->p14 != NULL) {
+      if (item != NULL && item->type != NULL && item->anim != NULL) {
         f32 t;
-        from = item->p14->f1c;
+        from = item->anim->f1c;
         to = item->type->bfd ? item->type->holstered_scale : 0.0f;
         if (start >= 1.0f && end >= 1.0f && end > start) {
           if (frame != NULL) {
@@ -4508,14 +4508,14 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           PIOBJ(obj)->f98c <= 0.0f) {
         item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
         if (item != NULL && (item->flags & 1) &&
-            item->p14 != &item->type->f5c) {
+            item->anim != &item->type->f5c) {
           FUN_005f3420((u8 *)obj, (u8 *)item, 2);
           ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->f18 =
               ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type->f38;
           if (PIOBJ(obj)->b9e1_9e1) {
-            PIOBJ(obj)->pb20 = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
+            PIOBJ(obj)->item_b20 = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
           }
-          ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->p14 =
+          ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->anim =
               &((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type->f5c;
         }
         if (PIOBJ(obj)->f98c <= 0.0f) {
@@ -4575,9 +4575,9 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                   GameAudio_PlaySfxById((i16)sfx,
                                         &PIOBJ(obj)->v80, 0, 0);
                 }
-                NewBuzz(PIOBJ(obj)->f_112c_->bound_pad, 0.1f, 0);
+                NewBuzz(PIOBJ(obj)->aux->bound_pad, 0.1f, 0);
               }
-              NewRumble(PIOBJ(obj)->f_112c_->bound_pad, 0.5f, 0);
+              NewRumble(PIOBJ(obj)->aux->bound_pad, 0.5f, 0);
             }
           } else if (ObjOpponentStillThere(obj, PIOBJ(obj)->targets.opponent,
                                            PUNCHGAP)) {
@@ -4832,7 +4832,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                      PIOBJ(obj)->glow.glow_kind == 10) {
             item = (PLAYERITEM_s *)Unk_005f40d0((u8 *)obj, need, 0, 1, 1);
           } else if (PIOBJ(obj)->glow.glow_kind == 11 &&
-                     (!(PIOBJ(obj)->p54_54____->p24->flags148 & 0x200) ||
+                     (!(PIOBJ(obj)->character_data->runtime->flags148 & 0x200) ||
                       (PIOBJ(obj)->flags1418 & 0x400000) || attack ||
                       (PlayerItems_GetField64((char *)obj) & 2))) {
             item = (PLAYERITEM_s *)Unk_005f40d0((u8 *)obj, need, 0, 1, 1);
@@ -4896,7 +4896,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
       }
     }
   } else if (mode == 2 && PIOBJ(obj)->context_id != *(i32 *)(u8 *)&g_unk00960550 &&
-             (!(PIOBJ(obj)->p54_54____->p24->flags148 & 0x200) ||
+             (!(PIOBJ(obj)->character_data->runtime->flags148 & 0x200) ||
               (PIOBJ(obj)->flags1418 & 0x400000))) {
     FUN_0062c880((char *)obj, (i32)1, 0x21);
     if (Unk_0062c5b0((char *)obj) && use && (PIOBJ(obj)->b1fc & 0x80)) {
@@ -4916,7 +4916,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           }
         }
       }
-      i32 standing = PIOBJ(obj)->f_112c_->input_magnitude > 0.0f ? 0 : 1;
+      i32 standing = PIOBJ(obj)->aux->input_magnitude > 0.0f ? 0 : 1;
       if (held != NULL) {
         Unk_005f3ca0(obj, (PLAYERITEM_s *)held, standing, 0);
       } else if (stowed != NULL) {
@@ -5578,7 +5578,7 @@ void SpecialMiniKits_Configure(MiniKitWorld *world, char *config) {
           (nuhspecial_s *)&cursor->special);
       if (cursor->inst_anim != NULL) {
         cursor->anim_data =
-            cursor->special.scene_0_->instance_animation_data[cursor->inst_anim->anim_ix];
+            cursor->special.scene->instance_animation_data[cursor->inst_anim->anim_ix];
         cursor->end_frame = NuAnimEndFrameOld(cursor->anim_data);
       }
     }
@@ -6302,8 +6302,8 @@ void PlayerItems_RemoveItem(GameObject_s *obj, PLAYERITEM_s *item, i32 drop) {
       obj->sb54 = -1;
       *((u8 *)obj + 0xb57) = 0;
     }
-    if (obj->pb20 == item)
-      obj->pb20 = 0;
+    if (obj->item_b20 == item)
+      obj->item_b20 = 0;
     if (drop != 0)
       PlayerItem_ReleaseBlowup((u32 *)&item->pos, drop);
     NuListRemove(&obj->list, &item->link);
@@ -6800,9 +6800,9 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
   attacker->flags9e4 |= 0x40;
   if ((attacker->flags1fc & 0x80) && g_unk009604ac != -1 &&
       attacker->context_id == g_unk009604ac &&
-      attacker->model_50___->anims_8[attacker->s9d0] != NULL) {
+      attacker->model->anims_8[attacker->s9d0] != NULL) {
     attacker->attack_locator =
-        attacker->model_50___->anims_8[attacker->s9d0]->active;
+        attacker->model->anims_8[attacker->s9d0]->active;
   }
 
   if (target != NULL) {
@@ -6817,7 +6817,7 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
         }
       } else if ((target->flags1fc & 0x80) &&
                  ((g_unk009604ac != -1 && target->context_id == g_unk009604ac &&
-                   !(attacker->def->model_flags & 0x40000000)) ||
+                   !(attacker->character_data->model_flags & 0x40000000)) ||
                   (g_unk0096049c != -1 && target->context_id == g_unk0096049c &&
                    attacker->b9df == 3))) {
       } else if (ObjOpponentStillThere((GameObject_s *)attacker,
@@ -6830,7 +6830,7 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
           damage *= 2;
         }
         if (target->player_index == -1 &&
-            (attacker->def->data_24->gcdata_flags & 0x800000)) {
+            (attacker->character_data->runtime->gcdata_flags & 0x800000)) {
           damage = -1;
         }
         if (attacker->s15b0 == g_unk009364b8) {
@@ -6839,8 +6839,8 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
         if (!(((CHARCONTEXTINFO_s *)CInfo)[target->context_id].flags & 0x80)) {
           if (!ObjBlocking((GameObject_s *)target) &&
               !CannotKill((GameObject_s *)target)) {
-            if (attacker->def->data_24->sfx != 0xffff) {
-              GameAudio_PlaySfxById((i16)attacker->def->data_24->sfx,
+            if (attacker->character_data->runtime->sfx != 0xffff) {
+              GameAudio_PlaySfxById((i16)attacker->character_data->runtime->sfx,
                                     &target->v80, 0, 0);
               g_unk00ac7454 = 1;
             }
@@ -6859,7 +6859,7 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
           hit_position = &target->v80;
         }
         if (!(target->flags1fc & 2)) {
-          f32 impulse = target->def->data_24->run_speed;
+          f32 impulse = target->character_data->runtime->run_speed;
           if (attacker->scaled_radius > 1.0f) {
             impulse /= attacker->scaled_radius;
           }
@@ -6872,12 +6872,12 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
         }
         if ((attacker->flags1fc & 0x80) && target->player_index == -1 &&
             !(target->f1534 > 0.0f) && !(target->flags1410 & 0x4000000) &&
-            ((g_unk00ace0ac && (attacker->def->data_24->flags148 & 0x100000)) ||
-             (g_unk00ace0b0 && (attacker->def->data_24->flags148 & 0x200000)))) {
+            ((g_unk00ace0ac && (attacker->character_data->runtime->flags148 & 0x100000)) ||
+             (g_unk00ace0b0 && (attacker->character_data->runtime->flags148 & 0x200000)))) {
           if (attacker->b9da < 0xff) {
             attacker->b9da++;
           }
-          if (attacker->b9da > 1 || attacker->pb88_b88->active > 1) {
+          if (attacker->b9da > 1 || attacker->coin_packet->active > 1) {
             ScoreMultiplier_IncrementMultiplier((GameObject_s *)attacker, 1,
                                                 g_unk0096561c, g_unk00965620);
           }
@@ -6889,8 +6889,8 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
           ScoreMultiplier_DrawGameMessage((GameObject_s *)attacker,
                                           (GameObject_s *)target);
         }
-      } else if (attacker->def->data_24->sfx != 0xffff) {
-        GameAudio_PlaySfxById((i16)attacker->def->data_24->sfx,
+      } else if (attacker->character_data->runtime->sfx != 0xffff) {
+        GameAudio_PlaySfxById((i16)attacker->character_data->runtime->sfx,
                               &attacker->v80, 0, 0);
       }
     }

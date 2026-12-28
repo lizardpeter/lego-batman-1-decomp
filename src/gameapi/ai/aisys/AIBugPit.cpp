@@ -7019,7 +7019,7 @@ i32 AIPACKET_s::Init() {
     movement_parameter = e->f10 - 1.0f > 1.0f ? e->f10 - 1.0f : 1.0f;
     memset(&i1d0_1d0_, 0, 0x1c);
     i1d0_1d0_ = (i32)ctx_158;
-    p1d4 = e->ptrs[0];
+    sel = e->ptrs[0];
     fallback_path_info.direction = e->ptrs[0]->a == b143;
     fallback_path_info.distance = e->ptrs[0]->a == b143 ? 0.0f : 1.0f;
     return 1;
@@ -7715,7 +7715,7 @@ void FUN_006addf0(AIPACKET_s *unused, AIPACKET_s *self, nuvec_s *p,
                   i32 checks) {
   nuvec_s *pos = (nuvec_s *)((char *)p + 0x5c);
   Unk6addf0Sel *sel = self->sel;
-  BugRouteGraph6ac580 *set = self->set;
+  BugRouteGraph6ac580 *set = self->graph;
   nuvec_s tmp;
   if ((NuVecDistSqr(pos, &set->ents[sel->a].pos, &tmp) >
            set->ents[sel->a].radius &&
@@ -7725,7 +7725,7 @@ void FUN_006addf0(AIPACKET_s *unused, AIPACKET_s *self, nuvec_s *p,
            set->ents[sel->b].radius &&
        NuVecDistSqr(pos, &set->ents[sel->b].pos, &tmp) >
            set->ents[sel->b].radius)) {
-    if (self->cur != self->sel) {
+    if (self->pair != self->sel) {
       i32 i;
       i32 free = -1;
       for (i = 0; i < 8; i++) {
@@ -7754,7 +7754,7 @@ void FUN_006addf0(AIPACKET_s *unused, AIPACKET_s *self, nuvec_s *p,
     }
   }
   if (self->sel)
-    self->cur = self->sel;
+    self->pair = self->sel;
   self->movement_destination = self->fallback_destination;
   self->movement_stopping_distance = self->fallback_stopping_distance;
 }
@@ -8429,7 +8429,7 @@ extern "C" void AILocatorSet_AssignNearestLocator(AISYS_s *obj_,
   f32 rsq;
   nuvec_s tmp;
   int i;
-  if (arg && ent && ent->p4 && pos) {
+  if (arg && ent && ent->creature_4 && pos) {
     if (r > 0.0f) {
       best = r * r;
     }
@@ -8460,7 +8460,7 @@ extern "C" void AILocatorSet_AssignNearestLocator(AISYS_s *obj_,
       }
     }
     if (bi != -1) {
-      ent->p4->a8 = obj->arr + arg->locator_entries[bi] * 0x44;
+      ent->creature_4->a8 = obj->arr + arg->locator_entries[bi] * 0x44;
       arg->assigned[bi] = ent->b259;
     }
   }
@@ -8478,7 +8478,7 @@ extern "C" void AILocatorSet_AssignFurthestLocator(AISYS_s *obj_,
   int bi = -1;
   nuvec_s tmp;
   int i;
-  if (arg && ent && ent->p4) {
+  if (arg && ent && ent->creature_4) {
     if (flag) {
       AILocatorSet_CheckLocatorsStillAssigned((AISYS_s *)obj, arg);
     }
@@ -8512,7 +8512,7 @@ extern "C" void AILocatorSet_AssignFurthestLocator(AISYS_s *obj_,
       }
     }
     if (bi != -1) {
-      ent->p4->a8 = obj->arr + arg->locator_entries[bi] * 0x44;
+      ent->creature_4->a8 = obj->arr + arg->locator_entries[bi] * 0x44;
       arg->assigned[bi] = ent->b259;
     }
   }
@@ -8534,7 +8534,7 @@ extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj_,
   int n;
   int i;
   int pick;
-  if (arg && ent && ent->p4) {
+  if (arg && ent && ent->creature_4) {
     if (!pos) {
       pos = &ent->position;
     }
@@ -8568,7 +8568,7 @@ extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj_,
         char *item = obj->arr + arg->locator_entries[i] * 0x44;
         if (NuVecDistSqr(pos, (nuvec_s *)(item + 0x10), &tmp) <= best) {
           if (pick == n) {
-            ent->p4->a8 = item;
+            ent->creature_4->a8 = item;
             arg->assigned[i] = ent->b259;
             return;
           }
@@ -13056,7 +13056,7 @@ void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
   f32 stopping_distance;
 #define AIP(o) ((AIPATHINFO_s *)((o)->ai + 0x158))
   if ((flags & 1) != 0) {
-    if (AIP(object)->path_0_ != 0 && AIP(object)->path_0_ == AIP(target)->path_0_) {
+    if (AIP(object)->path != 0 && AIP(object)->path == AIP(target)->path) {
       if ((AIP(target)->flags & 1) == 0 &&
           AIP(object)->connection_4_ == AIP(target)->connection_4_) {
         movement_mode = 7;
@@ -13064,7 +13064,7 @@ void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
       } else if (AIP(object)->connection_4_ != 0 && AIP(target)->connection_4_ != 0 &&
                  (((AIPACKET_s *)object->ai)->flags & 0x100000) == 0 &&
                  (Unk_99e278 > 1 ||
-                  (AIP(object)->path_0_->route_matrix
+                  (AIP(object)->path->route_matrix
                            [AIP(object)->connection_4_->node_indices[0]]
                            [AIP(target)->connection_4_->node_indices[0]] != 0xff ||
                    AIP(object)->connection_4_->node_indices[0] ==

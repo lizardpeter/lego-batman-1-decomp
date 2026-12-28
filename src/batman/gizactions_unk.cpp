@@ -139,7 +139,7 @@ void GizAction_SetAIState(GIZFLOW_s *unused0, FLOWBOX_s *unused1, char **params,
       }
       if (matching_type != 0 && range_squared > distance_squared) {
         ((AISCRIPTPROCESS_s *)object->process290)->next_state =
-            AIStateFind(state_name, ((AISCRIPTPROCESS_s *)object->p4)->script);
+            AIStateFind(state_name, ((AISCRIPTPROCESS_s *)object->creature_4)->script);
       }
     } else if (range_squared > distance_squared) {
       ((AISCRIPTPROCESS_s *)object->process290)->next_state = AIStateFind(

@@ -425,9 +425,9 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
 // FUNCTION: LEGOBATMAN 0x00652b90
 void SuperCounters_ResetProcessed(WORLDINFO_s *o) {
   int i;
-  if (o->counter && o->counter->items) {
-    for (i = 0; i < o->counter->super_counter_count; i++) {
-      o->counter->items[i].flags &= 0xfd;
+  if (o->area && o->area->elems) {
+    for (i = 0; i < o->area->super_counter_count; i++) {
+      o->area->elems[i].flags &= 0xfd;
     }
   }
 }

@@ -30,10 +30,7 @@ typedef struct HUBAREAINFO_s {
     AREADATA_s *areadata; // 0x20
     HubResetAreaData *areadata_20; // 0x20
   };
-  union {
-    GIZMO_s *gizmo_ptr; // 0x24
-    GIZMO_s *gizmo_24; // 0x24
-  };
+  GIZMO_s *gizmo_ptr; // 0x24
   union {
     nuhspecial_s *sp_dummy[3]; // 0x28, an nuhspecial_s
     nuhspecial_s sp; // 0x28
@@ -44,10 +41,7 @@ typedef struct HUBAREAINFO_s {
     void **p34; // 0x34
   };
   GIZMO_s *camera_gizmo; // 0x38
-  union {
-    nugspline_s *camera_spline; // 0x3c
-    nugspline_s *holder; // 0x3c
-  };
+  nugspline_s *camera_spline; // 0x3c
 } HUBAREAINFO;
 
 struct EDATA_s;
@@ -71,10 +65,7 @@ typedef struct HUBEPISODEINFO_s {
     EDATA_s *level; // 0x18
     struct EpLevelEntry *areas; // 0x18
   };
-  union {
-    GIZMO_s *gizmo_ptr; // 0x1c
-    GIZMO_s *gizmo_1c; // 0x1c
-  };
+  GIZMO_s *gizmo_ptr; // 0x1c
   union {
     u32 sp[3]; // 0x20, an nuhspecial_s
     nuhspecial_s sp_20; // 0x20

@@ -73,7 +73,6 @@ typedef struct AREADATA_s {
     void *super_counters; // 0x88
     u32 f_88; // 0x88
     SCElem51c *elems; // 0x88
-    SCElem51c *items; // 0x88
   };
   u16 challenge_trial_time; // 0x8c
   union {
@@ -89,9 +88,7 @@ typedef struct AREADATA_s {
     };
     u8 f_8e[2]; // 0x8e
   };
-  union {
-    i16 area_music; // 0x90
-  };
+  i16 area_music; // 0x90
   i16 minikit_id; // 0x92
   i16 boss_id; // 0x94
   u8 pad_96[0x98 - 0x96];

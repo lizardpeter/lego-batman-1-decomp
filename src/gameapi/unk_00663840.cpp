@@ -211,11 +211,11 @@ void FUN_00663d70(void *key) {
   RIDEOBJECT_s *entries = (RIDEOBJECT_s *)lbl_00ad2198;
   for (i32 i = 0; i < 4; i++) {
     if (entries[i].key == key) {
-      if (entries[i].owner_8 != 0) {
-        entries[i].owner_8->character_context = 0xff;
+      if (entries[i].rider != 0) {
+        entries[i].rider->character_context = 0xff;
       }
       entries[i].fc = 0.0f;
-      entries[i].owner_8 = 0;
+      entries[i].rider = 0;
       entries[i].key = 0;
       entries[i].b24 = 0;
     }

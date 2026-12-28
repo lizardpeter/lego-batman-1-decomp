@@ -1296,10 +1296,10 @@ void Unk_00495d30(WORLDINFO_s *w, variptr_u *buf, variptr_u *end) {
     w->minikits[i] = 0;
   }
   mask = 0;
-  if (w->current_level_12c___ != 0) {
-    if (w->current_level_12c___ == BatcaveLevels.f_4) {
+  if (w->current_level != 0) {
+    if (w->current_level == BatcaveLevels.f_4) {
       mask = 0x8000;
-    } else if (w->current_level_12c___ == ((void *)BatcaveLevels.f_8)) {
+    } else if (w->current_level == ((void *)BatcaveLevels.f_8)) {
       mask = 0x4000;
     }
   }
@@ -1307,7 +1307,7 @@ void Unk_00495d30(WORLDINFO_s *w, variptr_u *buf, variptr_u *end) {
     i32 count;
     i32 id;
     u32 flags;
-    if (bgGetProcActive() != 0 && g_unk00ab39d0.f_c == w->current_level_12c___->index &&
+    if (bgGetProcActive() != 0 && g_unk00ab39d0.f_c == w->current_level->index &&
         g_unk00ab39d0.f_0 != 0) {
       return;
     }
@@ -1399,8 +1399,8 @@ void Unk_00495f40(WORLDINFO_s *w) {
             ((u32 *)e)[1] = p[1];
             ((u32 *)e)[2] = p[2];
           }
-        } else if (info->holder != 0) {
-          p = (u32 *)(info->holder->pos + 3);
+        } else if (info->camera_spline != 0) {
+          p = (u32 *)(info->camera_spline->pos + 3);
           ((u32 *)e)[0] = p[0];
           ((u32 *)e)[1] = p[1];
           ((u32 *)e)[2] = p[2];
@@ -1583,7 +1583,7 @@ i32 Unk_004963e0(void) {
   HUBAREAINFO_s *info =
       (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(HubMiniKitArea);
   if (info) {
-    return *(i32 *)&info->holder;
+    return *(i32 *)&info->camera_spline;
   }
   return 0;
 }
@@ -2161,8 +2161,8 @@ void Hub_Reset(WORLDINFO_s *wi) {
   }
   for (i = 0; info[i].area; i++) {
     HUBAREAINFO_s *h = &info[i];
-    if (h->gizmo_24) {
-      HubResetGizObj *obj = h->gizmo_24->obj;
+    if (h->gizmo_ptr) {
+      HubResetGizObj *obj = h->gizmo_ptr->obj;
       i32 visible;
       if (h->areadata_20->episode != -1) {
         if (Episode_CountOpenAreas(h->areadata_20->episode, h->areadata_20->area)) {
@@ -2188,12 +2188,12 @@ void Hub_Reset(WORLDINFO_s *wi) {
     i32 episode;
     for (; (episode = episodes[i].episode) != -1; i++) {
       HUBEPISODEINFO_s *e = &episodes[i];
-      if (e->gizmo_1c && e->gizmo_1c->obj) {
+      if (e->gizmo_ptr && e->gizmo_ptr->obj) {
         if (!Episode_CountOpenAreas(episode, -1) && !e->b14) {
-          e->gizmo_1c->obj->flags |= 0x4000;
+          e->gizmo_ptr->obj->flags |= 0x4000;
           NuSpecialSetVisibility(&e->sp_20, 0);
         } else {
-          e->gizmo_1c->obj->flags &= ~0x4000;
+          e->gizmo_ptr->obj->flags &= ~0x4000;
           NuSpecialSetVisibility(&e->sp_20, 1);
         }
       }
@@ -5823,8 +5823,8 @@ void Hub_Update(WORLDINFO_s *world) {
     if (episodes != 0) {
       i32 episode;
       for (i = 0; (episode = episodes[i].episode) != -1; i++) {
-        if (episodes[i].gizmo_1c != 0 &&
-            GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)episodes[i].gizmo_1c,
+        if (episodes[i].gizmo_ptr != 0 &&
+            GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)episodes[i].gizmo_ptr,
                            episodes[i].output, 0)) {
           active = episode;
           if (episode == 0x64) {
@@ -5850,11 +5850,11 @@ void Hub_Update(WORLDINFO_s *world) {
       }
       for (i = 0; (episode = episodes[i].episode) != -1; i++) {
         HUBEPISODEINFO_s *entry = &episodes[i];
-        if (entry->gizmo_1c != 0 && entry->gizmo_1c->obj != 0) {
+        if (entry->gizmo_ptr != 0 && entry->gizmo_ptr->obj != 0) {
           if (episode != active && active != -1) {
-            entry->gizmo_1c->obj->flags |= 0x4000;
+            entry->gizmo_ptr->obj->flags |= 0x4000;
           } else if (entry->b14 != 0 || Episode_CountOpenAreas(episode, -1)) {
-            entry->gizmo_1c->obj->flags &= ~0x4000;
+            entry->gizmo_ptr->obj->flags &= ~0x4000;
           }
         }
       }
@@ -5885,8 +5885,8 @@ void Hub_Update(WORLDINFO_s *world) {
       }
     }
     for (i = 0; areas[i].area != 0; i++) {
-      if (areas[i].areadata_20 != 0 && areas[i].gizmo_24 != 0 &&
-          GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)areas[i].gizmo_24, 1,
+      if (areas[i].areadata_20 != 0 && areas[i].gizmo_ptr != 0 &&
+          GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)areas[i].gizmo_ptr, 1,
                          0)) {
         active = areas[i].areadata_20->area;
         break;
@@ -5895,16 +5895,16 @@ void Hub_Update(WORLDINFO_s *world) {
     i = 0;
     if (active != -1) {
       for (; areas[i].area != 0; i++) {
-        if (areas[i].gizmo_24 != 0 && areas[i].areadata_20 != 0 &&
+        if (areas[i].gizmo_ptr != 0 && areas[i].areadata_20 != 0 &&
             areas[i].areadata_20->area != active) {
-          areas[i].gizmo_24->obj->flags |= 0x4000;
+          areas[i].gizmo_ptr->obj->flags |= 0x4000;
         }
       }
     } else {
       for (; areas[i].area != 0; i++) {
-        if (areas[i].gizmo_24 != 0 &&
+        if (areas[i].gizmo_ptr != 0 &&
             HubAreaInfo_IsAreaOpen(world, (HUBAREAINFO_s *)&areas[i])) {
-          areas[i].gizmo_24->obj->flags &= ~0x4000;
+          areas[i].gizmo_ptr->obj->flags &= ~0x4000;
           if (NuSpecialExistsFn(&areas[i].sp)) {
             NuSpecialSetVisibility(&areas[i].sp, 1);
           }
