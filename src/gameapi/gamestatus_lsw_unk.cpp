@@ -709,11 +709,11 @@ void FUN_0064d2c0(void *world) {
       return;
     }
     if (p->flags.super_story) {
-      if (((i32)NewLData) == ((i32)STATUS_LDATA) ||
+      if (((iptr)NewLData) == ((iptr)STATUS_LDATA) ||
           (STATUS_WORLD->i114 &&
-           STATUS_WORLD->f12c_12c == ((i32)STATUS_LDATA)) ||
+           STATUS_WORLD->f12c_12c == ((iptr)STATUS_LDATA)) ||
           (!STATUS_WORLD->i114 &&
-           STATUS_WORLD->f12c_12c == ((i32)STATUS_LDATA))) {
+           STATUS_WORLD->f12c_12c == ((iptr)STATUS_LDATA))) {
         gold = 0;
         p->previous_best_score =
             ((EPISODESAVE_s *)EpisodeSave)[episode].score;
@@ -1174,7 +1174,7 @@ f32 FUN_0064e7d0(f32 blend) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0064e810
-int FUN_0064e810(int unused, f32 *p) {
+int FUN_0064e810(iptr unused, f32 *p) {
   if (p[9] > p[10]) {
     p[9] = 0.0f;
     g_unk00ad1274 += 1;
@@ -1594,7 +1594,7 @@ i32 FUN_0064f480(Unk0064f480Obj *o) {
 void FUN_0064f500(Unk_00ad18a8_s *packet, i32 selected, f32 alpha) {
   i32 locked = 0;
   i32 prompt;
-  FUN_00499f20((i32)packet->area, &prompt, 0);
+  FUN_00499f20((iptr)packet->area, &prompt, 0);
   i32 label_a = g_unk00a95854 ? *g_unk00a95854 : -1;
   i32 label_b = g_unk00a95830 ? *g_unk00a95830 : -1;
   i32 label_c = g_unk00a95824 ? *g_unk00a95824 : -1;
@@ -2123,7 +2123,7 @@ void FUN_00650410(i32 choice) {
 void Unk_006506b0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006506c0
-void FUN_006506c0(STATUS_STAGE_s *entry, u32 *src) {
+void FUN_006506c0(STATUS_STAGE_s *entry, uptr *src) {
   g_unk00ad1880 = entry;
   (*(Unk_00ad18a8_s *)&g_unk00ad18a8).lsw_packet = (void *)src[0];
   g_unk00ad18a8.f_4 = src[1];
@@ -2370,7 +2370,7 @@ void UpdateStatusScreen(void) {
   i32 player;
   StatusStage650df0 *stage;
   if (g_unk0085ad44 != 0) {
-    (*(i32 *)&NewLData) = ((i32)TITLES_LDATA);
+    (*(iptr *)&NewLData) = ((iptr)TITLES_LDATA);
   }
   CoinTotalScale = SeekLinearF(CoinTotalScale, 1.0f, FRAMETIME * 3.0);
   g_unk00ad12bc = -1;
@@ -2379,7 +2379,7 @@ void UpdateStatusScreen(void) {
     if (g_unk0096030c != 0) {
       switch (GAMEDEMO) {
       case 1:
-        if (g_unk00a97d6c.FadeSysFade != 0.0f || ((i32)NewLData) != 0) {
+        if (g_unk00a97d6c.FadeSysFade != 0.0f || ((iptr)NewLData) != 0) {
           return;
         }
         for (player = 0; player < 2; ++player) {
@@ -2430,7 +2430,7 @@ void UpdateStatusScreen(void) {
         music_man.SetFader(0.0f, 1.75f);
       }
       if (GameTimer.time_elapsed >= 10.0f) {
-        (*(i32 *)&NewLData) = ((i32)TITLES_LDATA);
+        (*(iptr *)&NewLData) = ((iptr)TITLES_LDATA);
       }
     }
     return;

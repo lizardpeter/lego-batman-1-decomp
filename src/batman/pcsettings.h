@@ -61,7 +61,7 @@ public:
   bool f47d;                         // 0x47d
   bool f47e;                         // 0x47e
   i32 force_shader_model;            // 0x480
-  i32 f484;                          // 0x484
+  iptr f484;                          // 0x484
   bool f488;                         // 0x488
   i32 f48c;                          // 0x48c
   bool f490;                         // 0x490

@@ -264,30 +264,30 @@ extern "C" void InitOnce(i32 argc, char **argv) {
 i32 Text_ExpandButtonString(char *input, char *output) {
   if (NuStrICmp(input, "[TAG]") == 0 || NuStrICmp(input, "[TRIANGLE]") == 0 ||
       NuStrICmp(input, "[T]") == 0) {
-    NuStrCpy(output, getbutton(0xc, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xc, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[ACTION]") == 0 || NuStrICmp(input, "[SQUARE]") == 0 ||
       NuStrICmp(input, "[S]") == 0) {
-    NuStrCpy(output, getbutton(0xf, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xf, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[SPECIAL]") == 0 || NuStrICmp(input, "[CIRCLE]") == 0 ||
       NuStrICmp(input, "[O]") == 0) {
-    NuStrCpy(output, getbutton(0xd, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xd, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[JUMP]") == 0 || NuStrICmp(input, "[CROSS]") == 0 ||
       NuStrICmp(input, "[X]") == 0) {
-    NuStrCpy(output, getbutton(0xe, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xe, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLELEFT]") == 0) {
-    NuStrCpy(output, getbutton(0x10, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0x10, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLERIGHT]") == 0) {
-    NuStrCpy(output, getbutton(0x12, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0x12, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   return 0;
@@ -434,7 +434,7 @@ void Text_LoadStrings(variptr_u *buf, variptr_u *buf_end) {
   char language[32];
   char path[256];
 
-  TextRegisterButtonMapFn((i32)Text_DecodeButtons);
+  TextRegisterButtonMapFn((iptr)Text_DecodeButtons);
   NuStrCpy(language, Text_GetLanguagePath(Text_Language));
   NuStrCpy(path, "stuff\\text\\");
   NuStrCat(path, language);
@@ -449,7 +449,7 @@ void Text_LoadStrings(variptr_u *buf, variptr_u *buf_end) {
     buf->u8_ptr = string_buffer;
     NuStrCpy(language, "american");
   }
-  buf->addr = ((u32)string_buffer + 3) & ~3;
+  buf->addr = ((uptr)string_buffer + 3) & ~3;
   MenuLoadTechnicalStrings("stuff\\text\\trc.csv", language, buf, *buf_end);
 }
 
@@ -1067,7 +1067,7 @@ extern f32 TextScaleY;
 extern i32 Unk0099f070;
 extern i32 g_unk0099f074;
 extern i32 g_unk0099f078;
-void SetUnk00ad7448(i32 v);
+void SetUnk00ad7448(iptr v);
 
 f32 g_unk0095ebd4 = 1.0f;
 f32 g_unk0095ebd8 = 1.0f;
@@ -1076,7 +1076,7 @@ f32 g_unk0095ebd8 = 1.0f;
 i32 Text_SelectFont(WORLDINFO_s *t) {
   if (t->font) {
     NuQFntSet(t->font);
-    SetUnk00ad7448((i32)t->font);
+    SetUnk00ad7448((iptr)t->font);
     NuQFntSetSpaceWidth(t->font, 24.0f);
     g_unk0095ebcc = TextScaleX;
     g_unk0095ebd0 = TextScaleY;
@@ -1093,7 +1093,7 @@ i32 Text_SelectFont(WORLDINFO_s *t) {
 // FUNCTION: LEGOBATMAN 0x0059ef00
 void TextResetState_0059ef00(WORLDINFO_s *view) {
   if (view->enabled_53ac != 0) {
-    SetUnk00ad7448((i32)QFont2D);
+    SetUnk00ad7448((iptr)QFont2D);
     SetQFont2D();
     TextScaleX = g_unk0095ebcc;
     Unk0099f070 = -1;

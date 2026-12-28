@@ -11,9 +11,9 @@
 
 // FUNCTION: LEGOBATMAN 0x00699cc0
 StringBuffer::StringBuffer(VirtualStackAllocator &memory, i32 size) {
-  i32 s = size;
-  i32 align = (s < 0x10) ? s : 0x10;
-  u32 p = ((u32)memory.cursor + align - 1) & ~(align - 1);
+  iptr s = size;
+  iptr align = (s < 0x10) ? s : 0x10;
+  uptr p = ((uptr)memory.cursor + align - 1) & ~(align - 1);
   memory.cursor = (u8 *)(p + s);
   data = (char *)p;
   cap = s;

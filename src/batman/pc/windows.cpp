@@ -390,7 +390,7 @@ void NuPCProcessCommandLineArguments(char *cmd) {
                0) {
       g_unk009d1334 = 1;
     } else if (NuStrIStr(g_unk009d11a0[g_unk0094d3f4], "/timeout:") != 0) {
-      i32 t;
+      iptr t;
       if (NuStrICmp(g_unk009d11a0[g_unk0094d3f4], "/timeout:") == 0) {
         cursor = ParseArgumentToken(cursor, ' ', &g_unk009d11a0[g_unk0094d3f4]);
       } else {
@@ -1053,7 +1053,7 @@ i32 NuPCCreateWindowFromHWnd(HWND hwnd, i32 show);
 // GLOBAL: LEGOBATMAN 0x009d1184
 extern MSG g_pcWindowMessage;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
-i32 g_unk0094d3a4 = (i32) "TitleNotSet";
+iptr g_unk0094d3a4 = (iptr) "TitleNotSet";
 
 // from saga-pc nu2api/pc_window.cpp (CreateGameWindow)
 // FUNCTION: LEGOBATMAN 0x00528460

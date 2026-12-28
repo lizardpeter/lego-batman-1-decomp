@@ -474,7 +474,7 @@ struct AiAlertObj;
 struct AiAlertObj;
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x0095f72c
@@ -875,7 +875,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
     }
     if (direction == 1.0f) {
       if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
-          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
+          ((iptr)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
            1)) {
         if (object->obstacle->parts->state == 2) {
           stopped = 1;
@@ -889,7 +889,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
       }
     } else if (direction == -1.0f) {
       if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
-          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
+          ((iptr)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
            2)) {
         if (object->obstacle->parts->state == 0) {
           stopped = 1;

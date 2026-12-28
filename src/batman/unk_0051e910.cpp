@@ -5411,8 +5411,8 @@ void InputRemapClass::ResetMousePos() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0051dfd0
-extern "C" i32 PcInput_SetValue_0051dfd0(i32 value) {
-  (*(i32 *)&g_unk009cff88) = value;
+extern "C" iptr PcInput_SetValue_0051dfd0(iptr value) {
+  (*(iptr *)&g_unk009cff88) = value;
   return value;
 }
 
@@ -7282,16 +7282,16 @@ extern "C" void PcKeyUp(i32 scan_code) { PcPressedScanCodes[scan_code] = 0; }
 
 extern char **g_unk0094aa98;
 // FUNCTION: LEGOBATMAN 0x0051ff60
-extern "C" i32 PcInput_GetValue_0051ff60() { return ((i32)g_unk0094aa98); }
+extern "C" iptr PcInput_GetValue_0051ff60() { return ((iptr)g_unk0094aa98); }
 
 extern i32 (*PcInputCommandFilter)(i32, i32);
 
 // FUNCTION: LEGOBATMAN 0x0051ff70
-void PcInput_SetValue_0051ff70(i32 v) { (*(i32 *)&PcInputCommandFilter) = v; }
+void PcInput_SetValue_0051ff70(iptr v) { (*(iptr *)&PcInputCommandFilter) = v; }
 
 // FUNCTION: LEGOBATMAN 0x0051ff80
-extern "C" i32 PcInput_GetValue_0051ff80() {
-  return (*(i32 *)&PcInputCommandFilter);
+extern "C" iptr PcInput_GetValue_0051ff80() {
+  return (*(iptr *)&PcInputCommandFilter);
 }
 
 // from saga-pc nu2api/PCInput.cpp
@@ -8525,8 +8525,8 @@ i32 InputRemapClass::DeviceIsKnown(i32 port, u8 mask) {
 
 extern "C" char *PcGetUserFolder(const char *unused_company,
                                  const char *unused_game);
-extern i32 g_unk0094d3a8;
-extern i32 g_unk0094d3ac;
+extern iptr g_unk0094d3a8;
+extern iptr g_unk0094d3ac;
 #ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
 #else

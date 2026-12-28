@@ -23,7 +23,7 @@ void GizTurrets_Reset(TurretResetWorld *world, GIZTURRETSYS_s *system,
 void GizTurrets_Draw(Unk006619f0World *world, Unk006619f0Sys *sys, f32);
 GIZTURRET_s *GizTurret_FindByName(GIZTURRETSYS_s *system, char *name);
 i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
-                   i32 player, i32 damage);
+                   iptr player, i32 damage);
 i32 GizTurrets_TotalScore(TurretOwnerView *owner);
 GIZAIMESSAGE_s *CheckGizAIMessage(GIZAIMESSAGESYS_s *sys, char const *name,
                                   GIZAIMESSAGE_s *message);

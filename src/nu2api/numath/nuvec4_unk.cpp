@@ -492,14 +492,14 @@ bool ShaderObjectKey::operator==(const ShaderObjectKey &other) const {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692a00
-void *VirtualStackAllocator::Alloc(i32 size, i32 align) {
+void *VirtualStackAllocator::Alloc(iptr size, iptr align) {
   if (align <= 0) {
     align = size;
     if (size >= 0x10) {
       align = 0x10;
     }
   }
-  i32 result = ((i32)cursor + align - 1) & ~(align - 1);
+  iptr result = ((iptr)cursor + align - 1) & ~(align - 1);
   cursor = (u8 *)(result + size);
   return (void *)result;
 }
@@ -515,7 +515,7 @@ void *operator new(size_t size, VirtualStackAllocator &allocator,
                    i32 align) throw() {
   if (align <= 0)
     align = (i32)size < 0x10 ? (i32)size : 0x10;
-  allocator.cursor = (u8 *)((i32)(allocator.cursor + align - 1) & ~(align - 1));
+  allocator.cursor = (u8 *)((iptr)(allocator.cursor + align - 1) & ~(align - 1));
   void *result = allocator.cursor;
   allocator.cursor += (i32)size;
   return result;
@@ -979,17 +979,17 @@ void FUN_00692d10(i32 id, void *data) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d30
-void FUN_00692d30(i32 a, i32 b, i32 c) {
+void FUN_00692d30(i32 a, i32 b, iptr c) {
   ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_00695610(a, b, (f32 *)c);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d50
-void FUN_00692d50(i32 a, i32 b, i32 c, i32 d) {
+void FUN_00692d50(i32 a, i32 b, i32 c, iptr d) {
   ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_00695760(a, b, c, (f32 *)d);
 }
 
 // FUNCTION: LEGOBATMAN 0x00692d70
-void FUN_00692d70(i32 a, i32 b, i32 c, i32 d) {
+void FUN_00692d70(i32 a, i32 b, i32 c, iptr d) {
   ((Unk695430Mgr *)((char *)PCShaderSlots))->FUN_00695920(a, b, c, (f32 *)d);
 }
 

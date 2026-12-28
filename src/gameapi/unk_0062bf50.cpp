@@ -570,7 +570,7 @@ static char *FUN_0062c5e0(char *obj) {
 extern "C" i32 TerrainPlatId(void);
 
 // FUNCTION: LEGOBATMAN 0x0062c690
-static int FUN_0062c690(int target, int idx, char *obj) {
+static int FUN_0062c690(iptr target, int idx, char *obj) {
   f32 scale = 1.0f;
   i32 plat = -1;
   char *t = (char *)target;
@@ -656,7 +656,7 @@ int FUN_0062c810(GameObject_s *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062c880
-void FUN_0062c880(char *obj, int a, int b) {
+void FUN_0062c880(char *obj, iptr a, int b) {
   if (a != 0 && ((GameObject_s *)obj)->b68 == 0) {
     if ((g_unk0062c340Table[b].b & 8) &&
         ((GameObject_s *)obj)->b24c_24c != 0xff) {

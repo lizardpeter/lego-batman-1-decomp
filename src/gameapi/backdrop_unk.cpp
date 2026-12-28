@@ -43,7 +43,7 @@ struct BACKDROP_s {
   f32 sizex;      // 0x4d0
   f32 sizey;      // 0x4d4
   f32 sizez;      // 0x4d8
-  i32 use_bb;     // 0x4dc
+  iptr use_bb;     // 0x4dc
   u8 piece_count; // 0x4e0
   u8 pad4e1[0x4e8 - 0x4e1];
   f32 delete_dist; // 0x4e8

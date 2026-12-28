@@ -595,7 +595,7 @@ struct EdRegistry { // size 0x60
   CSList<EdDefunctListEntry> defunct_objects; // 0x54
 
   i32 AddTable14Name(char *name);
-  u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);
+  u32 *AddTable1cEntry(uptr a, uptr *prev, u32 b, char *name);
   i32 FindTable14Index(char *name);
   u8 *FindTable14Entry(char *name);
   i32 FindTable18Index(char *name);
@@ -695,7 +695,7 @@ struct EdStringPool : GMemPool {
   __forceinline void AllocString(char *&out, i32 size) {
     i32 last = PoolMax(size - 1, 0);
     out = FUN_00589260(size, 1,
-                       (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
+                       (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
                              "\\edlevel\\edstring.cpp",
                        0x28);
     *out = (char)((last / 32 + 1) * 32);
@@ -717,7 +717,7 @@ i32 Unk_00795f40_s::Get() { return value; }
 // Pool news of the editor classes, tagged with the class name.
 // FUNCTION: LEGOBATMAN 0x00795f50
 void *Unk_00795f50(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdViewItem", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00795f70
@@ -725,7 +725,7 @@ void Unk_00795f70(void *p) { ((EdStringPool *)g_unk02a125cc)->Free(p, 0x20); }
 
 // FUNCTION: LEGOBATMAN 0x00795fb0
 void *Unk_00795fb0(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdView", 0);
 }
 
 // Pool delete of a 0x60-byte class.
@@ -956,7 +956,7 @@ Unk_InterfaceDtorA::~Unk_InterfaceDtorA() {}
 
 // FUNCTION: LEGOBATMAN 0x007962b0
 void *Unk_007962b0(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplinePointBlock", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplinePointBlock", 0);
 }
 
 // Pool delete of a 0x20-byte class.
@@ -974,7 +974,7 @@ void Unk_00796310_s::Set(i32 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x00796320
 void *Unk_00796320(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineKnot", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineKnot", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00796340
@@ -982,7 +982,7 @@ void Unk_00796340(void *p) { ((EdStringPool *)g_unk02a125cc)->Free(p, 0x60); }
 
 // FUNCTION: LEGOBATMAN 0x00796380
 void *Unk_00796380(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineObject", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x007963a0
@@ -1050,7 +1050,7 @@ public:
 };
 
 inline void *SceneInstance::operator new(size_t size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneInstance", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneInstance", 0);
 }
 
 // The pool as the class deletes use it: returns a block of an already rounded
@@ -1147,7 +1147,7 @@ void EdSubSystem::SubRender() {}
 
 // FUNCTION: LEGOBATMAN 0x007964a0
 void *Unk_007964a0(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneObject", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x007964c0
@@ -1164,7 +1164,7 @@ i32 Unk_00796500_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00796510
 void *Unk_00796510(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneInstance", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneInstance", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00796530
@@ -2892,16 +2892,16 @@ i32 EdRegistry::AddTable18Entry(u32 a, u32 b, u32 c, u32 d) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00799860
-u32 *EdRegistry::AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name) {
+u32 *EdRegistry::AddTable1cEntry(uptr a, uptr *prev, u32 b, char *name) {
   i32 slot = class_count;
   class_count = slot + 1;
-  u32 *entry = (u32 *)(table_1c + slot * 0x28);
+  uptr *entry = (u32 *)(table_1c + slot * 0x28);
   entry[0] = a;
-  entry[9] = (u32)prev;
+  entry[9] = (uptr)prev;
   entry[1] = b;
   entry[2] = AddTable14Name(name);
   if (prev != 0)
-    prev[1] = (u32)entry;
+    prev[1] = (uptr)entry;
   return entry;
 }
 
@@ -3331,7 +3331,7 @@ public:
   void Initialise();
 
   u32 unknown_18;
-  u32 slots_1c[32]; // 0x1c
+  uptr slots_1c[32]; // 0x1c
   u32 slots_9c[32]; // 0x9c
   u32 unknown_11c[1];
   i32 iteration_object_index; // 0x120
@@ -3546,7 +3546,7 @@ static inline void EdPoolDelete(GMemPool *pool, void *memory) {
 
 struct SplineKnot : public CSListLink<SplineKnot> { // size 0x50
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineKnot", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineKnot", 0);
   }
 
   static void operator delete(void *memory);
@@ -3572,7 +3572,7 @@ struct SceneSplineEntry;
 class SplinePointBlock : public CSListLink<SplinePointBlock> { // size 0x18
 public:
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplinePointBlock", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplinePointBlock", 0);
   }
 
   SplinePointBlock();
@@ -3605,7 +3605,7 @@ class SplineObject : public Placeable, // size 0x60
                      public CSListLink<SplineObject> {
 public:
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineObject", 0);
   }
   static void operator delete(void *memory) {
     EdPoolDelete(g_unk02a125cc, memory);
@@ -5659,7 +5659,7 @@ struct ViewListItem : ViewLink {
   ViewItemList list; // 0x14
   ViewListItem();
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdViewItem", 0);
   }
 };
 
@@ -6520,11 +6520,11 @@ void SceneObjectHelper::Flush() {
 }
 
 void *SceneObject::operator new(size_t size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneObject", 0);
 }
 
 inline void *EdRef::operator new(size_t size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdRef", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdRef", 0);
 }
 
 inline void SceneInstance::operator delete(void *memory) {
@@ -6545,9 +6545,9 @@ void SceneObjectHelper::LoadLevel(u32 slot) {
   }
   i32 count = NuGScnNumSpecials(scene);
   slots_9c[slot] = count;
-  slots_1c[slot] = (u32)g_unk02a125cc->FUN_00589260(
+  slots_1c[slot] = (uptr)g_unk02a125cc->FUN_00589260(
       count * 4, 1,
-      (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\edlevel\\"
+      (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\edlevel\\"
             "edspecial.cpp",
       0x173);
   for (i32 index = 0; index < (i32)slots_9c[slot]; index++) {
@@ -6731,7 +6731,7 @@ struct SceneSplineEntry { // size 0xc, read as a SceneSplineEntry
   i16 point_count; // 0x0
   i16 unknown_02; // 0x2
   union {
-    i32 name; // 0x4
+    iptr name; // 0x4
     u32 f_4; // 0x4
   };
   union {
@@ -6742,7 +6742,7 @@ struct SceneSplineEntry { // size 0xc, read as a SceneSplineEntry
 
 i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control, VuVec &end,
                   VuVec &second_control, f32 t);
-i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
+i32 NuMemFileOpen(void *buf, iptr size, i32 mode);
 i32 NuFileExtractPath(char *dest, char *path);
 i32 NuFileExtractFile(char *dest, char *path);
 extern "C" i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
@@ -7359,7 +7359,7 @@ void *SplineHelper::GetNextObject(void *current) {
 // EdPlaceableDerived::EdPlaceableDerived.
 struct EdPlaceableDerived {
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineObject", 0);
   }
   EdPlaceableDerived();
   u32 unknown_00[0x60 / 4];
@@ -7705,7 +7705,7 @@ i32 ClassObject::GetAttributeData(i32 attribute, i32 requested_type, void *data,
 
 struct EdViewItem : public CSListLink<EdViewItem> { // size 0x20
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdViewItem", 0);
   }
 
   EdViewItem() : unknown_14(0), unknown_18(0), unknown_1c(0) {}
@@ -7720,7 +7720,7 @@ struct EdViewItem : public CSListLink<EdViewItem> { // size 0x20
 
 struct EdView : public CSListLink<EdView> { // size 0x54
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdView", 0);
   }
 
   EdView();
@@ -8885,7 +8885,7 @@ i32 LevelEditor::Save() {
           i32 size = NuFilePos(file);
           stream.Close();
           NuFileClose(file);
-          i32 output = NuFileOpen(save_filename, 1);
+          iptr output = NuFileOpen(save_filename, 1);
           if (output != 0) {
             NuFileWrite(output, data, size);
             NuFileClose(output);
@@ -9362,7 +9362,7 @@ static __forceinline Unk007a4660Entry *Unk007a46d0Find(Unk007a4660Entry key,
 // Returns the cached vertex declaration for a vertex format descriptor,
 // building it on first use.
 // FUNCTION: LEGOBATMAN 0x007a46d0
-i32 FUN_007a46d0(i32 a, i32 b) {
+i32 FUN_007a46d0(i32 a, iptr b) {
   u32 descriptor = a;
   i32 *stride = (i32 *)b;
   Unk007a4660Entry key;

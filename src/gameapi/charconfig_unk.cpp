@@ -27,7 +27,7 @@
 // GLOBAL: LEGOBATMAN 0x00acb860
 CHARCONFIG_s charconfig;
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 struct CCEntry00621e10 {
   char *name; // 0x0
@@ -138,9 +138,9 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
     }
     if (NuStrICmp(parser->word_buf, "deb_name") == 0) {
       if (NuFParGetWord(parser) != 0) {
-        if (((i32)perm_debrissys) != 0) {
+        if (((iptr)perm_debrissys) != 0) {
           effect->debris_id = (i16)FindGameDebris(
-              (APIDEBRISSYS_s *)((i32)perm_debrissys), parser->word_buf);
+              (APIDEBRISSYS_s *)((iptr)perm_debrissys), parser->word_buf);
         } else {
           effect->debris_id = -1;
         }
@@ -164,7 +164,7 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
     } else if (NuStrICmp(parser->word_buf, "player_only") == 0) {
       effect->flags |= 0x400;
     } else if (NuStrICmp(parser->word_buf, "num_particles") == 0) {
-      const i32 count = NuFParGetInt(parser);
+      const iptr count = NuFParGetInt(parser);
       if (count > 0) {
         effect->flags |= 1;
         effect->particle_count = (u8)count;
@@ -215,7 +215,7 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
       effect->particle_rate = (u8)rate;
     } else if (NuStrICmp(parser->word_buf, "locators") == 0) {
       while (NuFParGetWord(parser) != 0) {
-        const u32 locator = NuAToI(parser->word_buf);
+        const uptr locator = NuAToI(parser->word_buf);
         if (locator <= 19) {
           effect->locators |= 1u << locator;
         }
@@ -275,14 +275,14 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
       effect->flags |= 0x4000000;
     } else if (NuStrICmp(parser->word_buf, "bits_on") == 0) {
       while (NuFParGetWord(parser) != 0) {
-        const u32 bit = NuAToI(parser->word_buf);
+        const uptr bit = NuAToI(parser->word_buf);
         if (bit <= 7) {
           effect->bits_on |= 1 << bit;
         }
       }
     } else if (NuStrICmp(parser->word_buf, "bits_off") == 0) {
       while (NuFParGetWord(parser) != 0) {
-        const u32 bit = NuAToI(parser->word_buf);
+        const uptr bit = NuAToI(parser->word_buf);
         if (bit <= 7) {
           effect->bits_off |= 1 << bit;
         }
@@ -301,7 +301,7 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
 }
 
 struct CCCharacter_s {
-  i32 name_id; // 0x0
+  iptr name_id; // 0x0
   u32 model_flags; // 0x4
   union {
     struct {
@@ -391,7 +391,7 @@ static f32 CC_get_abs_byte_float(NUFPAR *parser) {
 #define W (parser->word_buf)
 
 // GLOBAL: LEGOBATMAN 0x00acd758
-i32 g_unk00acd758;
+iptr g_unk00acd758;
 // GLOBAL: LEGOBATMAN 0x00acd75c
 i32 g_unk00acd75c;
 // GLOBAL: LEGOBATMAN 0x00acd764
@@ -409,7 +409,7 @@ u32 ParseAnimStance(char *name, i32 alternate);
 void FUN_00621fd0(NUFPAR *parser) {
   char name[0x20];
   u32 st;
-  i32 n;
+  iptr n;
 
   if (charconfig.entry_count >= 0xf6) {
     CharConfigLimitDiagnostic(
@@ -582,7 +582,7 @@ void FUN_00621fd0(NUFPAR *parser) {
     } else if (NuStrICmp(W, "locator") == 0) {
       if (NuFParGetWord(parser) != 0) {
         n = NuAToI(W);
-        if ((u32)n <= 0x13)
+        if ((uptr)n <= 0x13)
           e.fa = n;
       }
       continue;
@@ -690,7 +690,7 @@ void FUN_00622e80(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x00622f30
 static void CC_set_locator(NUFPAR *parser, i8 *locator) {
   if (NuFParGetWord(parser) != 0) {
-    i32 value = NuAToI(parser->word_buf);
+    iptr value = NuAToI(parser->word_buf);
     if (value >= -1 && value < 20)
       *locator = (i8)value;
   }
@@ -871,7 +871,7 @@ void CC_hand_locators(NUFPAR *parser) {
   for (i32 i = 0; i < 2; i++) {
     charconfig.runtime->hand_locators[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         charconfig.runtime->hand_locators[i] = (i8)locator;
     }
@@ -883,7 +883,7 @@ void CC_debris_locators(NUFPAR *parser) {
   for (i32 i = 0; i < 2; i++) {
     charconfig.runtime->debris_locators[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         charconfig.runtime->debris_locators[i] = (i8)locator;
     }
@@ -895,7 +895,7 @@ void CC_backpack_locators(NUFPAR *parser) {
   for (i32 i = 0; i < 2; i++) {
     charconfig.runtime->backpack_locators[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         charconfig.runtime->backpack_locators[i] = (i8)locator;
     }
@@ -912,7 +912,7 @@ i16 DefinedLocators_FindIX(char *name);
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963fec
-i32 g_unk00963fec = -1;
+iptr g_unk00963fec = -1;
 void CC_headlight_locator(NUFPAR *parser);
 void CC_headlight_colour(NUFPAR *parser);
 void CC_headlight_angle(NUFPAR *parser);
@@ -954,7 +954,7 @@ static void CC_set_streak_locators(NUFPAR *parser, i8 *joints, i8 *col,
   for (i32 i = 0; i < 2; i++) {
     joints[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         joints[i] = locator;
     }
@@ -1074,7 +1074,7 @@ void CC_headlight_start(NUFPAR *parser) {
 void CC_splat_locators(NUFPAR *parser) {
   charconfig.runtime->splat_locators = 0;
   while (NuFParGetWord(parser) != 0) {
-    u32 locator = NuAToI(parser->word_buf);
+    uptr locator = NuAToI(parser->word_buf);
     if (locator <= 19)
       charconfig.runtime->splat_locators |= 1 << locator;
   }
@@ -1097,7 +1097,7 @@ void CC_boost_locator(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x00623e70
 static void CC_set_joint(NUFPAR *parser, i8 *joint) {
   if (NuFParGetWord(parser) != 0) {
-    i32 value = NuAToI(parser->word_buf);
+    iptr value = NuAToI(parser->word_buf);
     if (value >= 0)
       *joint = (i8)value;
   }
@@ -2231,7 +2231,7 @@ void CC_no_shoot(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x00627960
 void CC_coin_value(NUFPAR *parser) {
-  i32 value = NuFParGetInt(parser);
+  iptr value = NuFParGetInt(parser);
   if (value > 10000)
     value = 10000;
   else if (value < 0)
@@ -2246,7 +2246,7 @@ static void CC_set_timebaseupdatei(NUFPAR *parser, i32 index) {
   if (NuFParGetWord(parser) != 0) {
     f32 distance = NuAToF(parser->word_buf);
     if (NuFParGetWord(parser) != 0) {
-      i32 frames = NuAToI(parser->word_buf);
+      iptr frames = NuAToI(parser->word_buf);
       charconfig.runtime->ai_update_distance[index] = distance;
       charconfig.runtime->ai_update_interval[index] = frames;
       charconfig.flags |= 0x20;
@@ -2315,8 +2315,8 @@ void CC_HoseLocators(NUFPAR *parser) {
   for (i = 0; i < 4; i++) {
     if (NuFParGetWord(parser) == 0)
       break;
-    i32 locator = NuAToI(parser->word_buf);
-    if ((u32)locator > 19)
+    iptr locator = NuAToI(parser->word_buf);
+    if ((uptr)locator > 19)
       break;
     charconfig.runtime->hose_locators[i] = locator;
   }
@@ -2436,8 +2436,8 @@ void CC_backpack_layer(NUFPAR *parser) {
   for (i = 0; i < 4; i++) {
     if (NuFParGetWord(parser) == 0)
       break;
-    i32 layer = NuAToI(parser->word_buf);
-    if ((u32)layer > 31)
+    iptr layer = NuAToI(parser->word_buf);
+    if ((uptr)layer > 31)
       break;
     charconfig.runtime->backpack_layers[i] = layer;
   }
@@ -3025,7 +3025,7 @@ void Unk_00620780(void);
 // Stand-in for 0x00620b30 (lives in definedlocators_unk.cpp): gives its callers
 // its register convention.
 static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
-                            i32 *char_id) {
+                            iptr *char_id) {
   i32 result = 0;
   NUFPAR *parser = NuFParCreateMem("redirect", text, 0xffff);
   if (parser != 0) {
@@ -3052,11 +3052,11 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
 }
 
 // FUNCTION: LEGOBATMAN 0x00628a70
-static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
+static i32 FUN_00628a70(i32 character_id, iptr source_id, char *directory,
                         char *filename, VARIPTR *arena, VARIPTR *arena_end,
                         i32 permanent, char *text, i32 text_length,
                         i32 redirect, NUFPCOMJMP *game_keywords) {
-  i32 copy_id = source_id;
+  iptr copy_id = source_id;
   i32 redirected = 0;
   CHARACTERDATA_s *character = &CCDATA[character_id];
   char redirected_name[64];
@@ -3181,7 +3181,7 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
     CCS.character->animations[CCS.animation_count].name = NULL;
     CCS.character->animations[CCS.animation_count].animation_id = -1;
     CCS.animation_count++;
-    CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
+    CCS.arena->addr = (uptr)(character->animations + CCS.animation_count);
     for (i = 0; i < CCS.animation_count - 1; ++i) {
       if (((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names == NULL) {
         ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names = (char *)CCS.arena->addr;
@@ -3278,12 +3278,12 @@ void CC_layer(NUFPAR *parser) {
     return;
   NuStrCpy(charconfig.runtime->layers[charconfig.runtime->layer_count].name,
            parser->word_buf);
-  u32 bit = NuFParGetInt(parser);
+  uptr bit = NuFParGetInt(parser);
   if (bit > 31)
     return;
   CHARCONFIG_RUNTIME_s *data = charconfig.runtime;
   for (i32 i = 0; i < data->layer_count; ++i) {
-    if (data->layers[i].mask_bit == (i32)bit)
+    if (data->layers[i].mask_bit == (iptr)bit)
       return;
   }
   data->layers[data->layer_count].mask_bit = bit;
@@ -3365,7 +3365,7 @@ static i32 CC_ParseLayerNumbers(u32 *mask, NUFPAR *parser) {
   i32 count = 0;
   *mask = 0;
   while (NuFParGetWord(parser) != 0) {
-    u32 layer = NuAToI(parser->word_buf);
+    uptr layer = NuAToI(parser->word_buf);
     if (layer <= 31) {
       *mask |= 1u << layer;
       count++;
@@ -3487,7 +3487,7 @@ void CC_awkward_shape(NUFPAR *parser) {
   charconfig.runtime->awkward_radius[i] = 0.0f;
   while (NuFParGetWord(parser) != 0) {
     if (NuStrICmp(parser->word_buf, "locator") == 0) {
-      u32 locator = NuFParGetInt(parser);
+      uptr locator = NuFParGetInt(parser);
       if (locator <= 19)
         charconfig.runtime->awkward_locator[i] = locator;
     } else if (NuStrICmp(parser->word_buf, "terrain") == 0) {
@@ -3618,7 +3618,7 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
     NuStrCpy(filename, character->name);
     NuStrCat(filename, ".txt");
     NuStrCpy(original_path, path);
-    i32 redirect_id = -1;
+    iptr redirect_id = -1;
     if (pak != NULL) {
       CharConfigWordDiagnostic(path);
       item = NuFilePakGetItem(pak, path);

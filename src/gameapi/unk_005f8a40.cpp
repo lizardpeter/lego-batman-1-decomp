@@ -138,7 +138,7 @@ extern nuvec_s v010;
 extern u32 g_unk009623b4;
 extern u32 g_unk00aca1f0;
 extern i32 BonusArea;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 extern i16 temp_zrot;
 extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aca1fc
@@ -484,11 +484,11 @@ u32 SurfaceBit_FindByName(char *name) {
 
 // FUNCTION: LEGOBATMAN 0x005f9580
 void CopyTables_005f9580(u8 **cursor) {
-  u8 *p = (u8 *)(((u32)*cursor + 3) & ~3);
+  u8 *p = (u8 *)(((uptr)*cursor + 3) & ~3);
   *cursor = p;
   g_unk00aca200 = p;
   NuMemCpy(p, TerSurface, sizeof(TerSurface));
-  p = (u8 *)(((u32)*cursor + 0x383) & ~3);
+  p = (u8 *)(((uptr)*cursor + 0x383) & ~3);
   *cursor = p;
   g_unk00aca204 = p;
   NuMemCpy(p, TerLayer, sizeof(TerLayer));
@@ -533,9 +533,9 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
         continue;
       }
       if (((WORLDINFO_s *)world)->f_5390 == 0) {
-        u32 p = (((WORLDINFO_s *)world)->buf104.addr + 3) & ~3;
+        uptr p = (((WORLDINFO_s *)world)->buf104.addr + 3) & ~3;
         ((WORLDINFO_s *)world)->buf104.addr = p;
-        *(u32 *)&((WORLDINFO_s *)world)->f_5390 = p;
+        *(uptr *)&((WORLDINFO_s *)world)->f_5390 = p;
         NuMemCpy((void *)p, tbl, 0x380);
         *(i32 *)&((WORLDINFO_s *)world)->buf104.addr += 0x380;
       }
@@ -551,9 +551,9 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
         continue;
       }
       if (((WORLDINFO_s *)world)->f_5394 == 0) {
-        u32 p = (((WORLDINFO_s *)world)->buf104.addr + 3) & ~3;
+        uptr p = (((WORLDINFO_s *)world)->buf104.addr + 3) & ~3;
         ((WORLDINFO_s *)world)->buf104.addr = p;
-        *(u32 *)&((WORLDINFO_s *)world)->f_5394 = p;
+        *(uptr *)&((WORLDINFO_s *)world)->f_5394 = p;
         NuMemCpy((void *)p, tbl, 0x1dc);
         *(i32 *)&((WORLDINFO_s *)world)->buf104.addr += 0x1dc;
       }
@@ -620,7 +620,7 @@ static i32 ClimbTypeAllowed(u32 type, void *obj) {
 }
 
 extern f32 g_unk00960afc;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 extern u64 Cheats_CheckFlags(u64 flags);
 
 // GLOBAL: LEGOBATMAN 0x009604f8

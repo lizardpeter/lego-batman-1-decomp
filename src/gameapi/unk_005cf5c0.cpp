@@ -63,7 +63,7 @@ static void Unk005cf690(char *obj) {
       !(*(u32 *)(obj + 0x1418) & 0x400000)) {
     i32 sfx;
     g_unk00ac7454 = 1;
-    if (((i32)FUN_0063a750((GameObject_s *)obj,
+    if (((iptr)FUN_0063a750((GameObject_s *)obj,
                            (GameObject_s *)*(i32 *)(obj + 0x9a8), 1.0f,
                            1.0f))) {
       NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 2, 0);
@@ -309,7 +309,7 @@ struct GameObject_s {
   f32 context_duration; // 0x998
   u8 pad_99c[0x9a4 - 0x99c];
   f32 jump_start_height; // 0x9a4
-  i32 targets_9a8[3]; // 0x9a8
+  iptr targets_9a8[3]; // 0x9a8
   u8 pad_9b4[0x9bc - 0x9b4];
   nuvec_s *big_jump_destination; // 0x9bc
   u8 pad_9c0[0x9d0 - 0x9c0];
@@ -706,7 +706,7 @@ i32 FUN_005d0350(char *obj) {
     ((GameObject_s *)obj)->context_duration = 0.4f;
     ((GameObject_s *)obj)->context_animation = id;
     ((GameObject_s *)obj)->context_phase = 0;
-    *(i32 *)&((GameObject_s *)obj)->big_jump_destination = 0;
+    *(iptr *)&((GameObject_s *)obj)->big_jump_destination = 0;
     if (((GameObject_s *)obj)->character_data->config->f_14f & 1) {
       GameAudio_PlaySfx(0xb6, &((GameObject_s *)obj)->collision_position,
                         1 << *(u8 *)(obj + 0x24c), 0);
@@ -763,7 +763,7 @@ void FUN_005d0400(char *obj) {
     GameAudio_PlaySfx(0xab, &((GameObject_s *)obj)->collision_position, 0, 0);
     if (((GameObject_s *)obj)->ground_flags != 0) {
       *(u8 *)&((GameObject_s *)obj)->character_context = 0xff;
-      if (*(i32 *)&((GameObject_s *)obj)->vehicle != 0) {
+      if (*(iptr *)&((GameObject_s *)obj)->vehicle != 0) {
         GameAudio_PlaySfx(0xb5, &((GameObject_s *)obj)->collision_position,
                           1 << *(u8 *)(obj + 0x24c), 0);
       } else {
@@ -779,7 +779,7 @@ void FUN_005d0400(char *obj) {
         }
         if (AnimPlaying((ANIMPACKET_s *)&((GameObject_s *)obj)->anim_packet[0], ((GameObject_s *)obj)->context_animation, 0,
                         0) &&
-            *(i32 *)&((GameObject_s *)obj)->vehicle != 0 && *(i32 *)(obj + 0x134c) != 0 &&
+            *(iptr *)&((GameObject_s *)obj)->vehicle != 0 && *(i32 *)(obj + 0x134c) != 0 &&
             (((GameObject_s *)obj)->vehicle->flags_14 & 2)) {
           nuvec_s v0;
           nuvec_s pts[2];
@@ -876,7 +876,7 @@ i32 FUN_005d0910(char *obj) {
             ((GameObject_s *)obj)->character_data->config->f_b0;
     speed = r * speed;
   }
-  i32 held = *(i32 *)&((GameObject_s *)obj)->big_jump_destination;
+  iptr held = *(iptr *)&((GameObject_s *)obj)->big_jump_destination;
   if (held != 0) {
     speed = (f32)(speed * 0.25);
   }

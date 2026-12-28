@@ -53,7 +53,7 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *BatcaveLevelE;
 
 // FUNCTION: LEGOBATMAN 0x00618090
-i32 GetUnk00aca8b4() { return ((i32)BatcaveLevelE); }
+iptr GetUnk00aca8b4() { return ((iptr)BatcaveLevelE); }
 
 // FUNCTION: LEGOBATMAN 0x006180a0
 void HubAreaInfo_Set(HUBAREAINFO *info) { g_unk00acb6e4 = info; }
@@ -152,7 +152,7 @@ void HubEpisodeInfo_Init(WORLDINFO_s *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00618380
-HUBEPISODEINFO *HubEpisodeInfo_FindFromEpisodeIndex(i32 index) {
+HUBEPISODEINFO *HubEpisodeInfo_FindFromEpisodeIndex(iptr index) {
   if (index < 0)
     return NULL;
   HUBEPISODEINFO *info = g_unk00acb6e8;

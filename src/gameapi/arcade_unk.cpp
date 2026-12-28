@@ -111,7 +111,7 @@ HubArcadeEntry HubArcadeEntries[5] = {{&tLEVEL, 0, 1},
 
 // from saga legoapi/menus/screens/arcade.cpp
 // FUNCTION: LEGOBATMAN 0x006481b0
-i32 Arcade_GetMode(u32 *flags) {
+i32 Arcade_GetMode(uptr *flags) {
   if (Arcade == 0) {
     if (flags != NULL) {
       *flags = 0;

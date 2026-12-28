@@ -291,7 +291,7 @@ struct ShaderLexicalSlice { // size 0x8
 struct StringBuffer {
   char *data;     // 0x0
   i32 len;        // 0x4
-  i32 cap;        // 0x8
+  iptr cap;        // 0x8
   u8 owns_memory; // 0xc
   void append(const char *s);
   void append(const char *, i32);
@@ -331,6 +331,17 @@ struct numtx_s;
 typedef float f32;
 typedef struct numtx_s NUMTX;
 typedef unsigned int u32;
+#ifndef IPTR_DEFINED
+#define IPTR_DEFINED
+// Integers that hold an address: 32 bits in the original.
+#ifdef _WIN64
+typedef long long iptr;
+typedef unsigned long long uptr;
+#else
+typedef int iptr;
+typedef unsigned int uptr;
+#endif
+#endif
 typedef unsigned short u16;
 
 extern NUMTX g_unk009a6fd0;

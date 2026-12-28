@@ -101,7 +101,7 @@ typedef struct SECURITYDOORPROGRESS_s {
 static char *SecurityDoor_OutputName = "Opened";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 
 #include "unk_00629750_types.h"
 #include "../nu2api/nu3d/nuspecial.h"
@@ -998,7 +998,7 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
 
 // FUNCTION: LEGOBATMAN 0x0062acf0
 Unk62acf0Entry *SecurityDoor_FindNearest(Unk62acf0World *world, nuvec_s *pos,
-                                         i32 mode, f32 *out, i32 id1, i32 id2) {
+                                         iptr mode, f32 *out, i32 id1, i32 id2) {
   f32 best = 1e9f;
   Unk62acf0Entry *result;
   Unk62acf0Entry *e;
@@ -1325,7 +1325,7 @@ i32 FUN_0062b910(Unk62acf0World *world, GameObject_s *obj) {
                               (GIZMOBLOWUPTYPE_s *)((void *)g_unk00ac739c)) !=
       0) {
     y = obj->radius + 0.25;
-    if (SecurityDoor_FindNearest(world, &obj->lower_position, (i32)obj, &d,
+    if (SecurityDoor_FindNearest(world, &obj->lower_position, (iptr)obj, &d,
                                  g_unk00964b04, -1) != 0) {
       if (IsLess(d, y * y)) {
         return 1;
@@ -1392,7 +1392,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
     }
     rad = ((GameObject_s *)o)->radius + 0.75;
     res = (char *)SecurityDoor_FindNearest(world, &((GameObject_s *)o)->lower_position,
-                                           (i32)o, &d, id1, id2);
+                                           (iptr)o, &d, id1, id2);
     if (res == 0) {
       return;
     }

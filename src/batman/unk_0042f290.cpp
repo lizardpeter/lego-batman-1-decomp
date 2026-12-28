@@ -473,7 +473,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     target = obj->force_target;
     nuvec_s *hand = (nuvec_s *)FUN_0042fe30((GameObject_s *)obj);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(i32 *)&WORLD->game_debris_sys_138->entries + 0x6f4),
+        *(i32 *)(*(iptr *)&WORLD->effects->entries + 0x6f4),
         (nuvec_s *)(obj->locators + obj->character_data->cfg->idxA * 64), 0x1e,
         FRAMETIME, 0, 0, 0);
     if ((obj->flags9e4 & 0x40) == 0) {
@@ -494,7 +494,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       obj->flags9e4 |= 0x40;
     } else {
       if (target != 0 &&
-          *(u8 *)(*(i32 *)&WORLD->lev_objs + 0xf3e) != 0) {
+          *(u8 *)(*(iptr *)&WORLD->lev_objs + 0xf3e) != 0) {
         temp = obj->f988 - FRAMETIME;
         obj->f988 = temp;
         if (temp < 0.0f) {

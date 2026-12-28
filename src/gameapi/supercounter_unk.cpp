@@ -60,7 +60,7 @@ void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {
 
 // FUNCTION: LEGOBATMAN 0x00652290
 i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
-  i32 index;
+  iptr index;
   if (NuStrICmp(parser->word_buf, "supercounter_end") == 0) {
     return (counter->count > 0) + 1;
   }
@@ -503,7 +503,7 @@ void SuperCounters_TurnOffChars(char *base, u16 *mask, i32 count) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00652e50
-i32 SuperCounter_CharCheck(i32 id1, nuvec_s *pos, i32 id3, char *base,
+i32 SuperCounter_CharCheck(iptr id1, nuvec_s *pos, i32 id3, char *base,
                            char *mask, i32 count) {
   if (pos == NULL || id1 == -1 || id3 == -1 || base == NULL || mask == NULL ||
       count < 1) {

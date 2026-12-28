@@ -41,10 +41,6 @@ struct APICHARSYS_s {
       u8 pad_0_[0x18 - 0x0];
       APICHARACTERMODEL *models_18; // 0x18
     };
-    struct {
-      u8 pad_0__[0x18 - 0x0];
-      CHARACTERMODEL_s *models_18_; // 0x18
-    };
   };
   union {
     i16 *playermodelids; // 0x1c
@@ -53,7 +49,6 @@ struct APICHARSYS_s {
   union {
     CHARACTERDATA_s *char_data; // 0x20
     Unk43d6a0Data *char_data_20__; // 0x20
-    CHARACTERDATA_s *chars_20; // 0x20
   };
   union {
     void *animations; // 0x24

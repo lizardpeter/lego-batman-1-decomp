@@ -278,7 +278,7 @@ i32 saveloadLoadSlot(i32 slot, void *buffer, i32 size) {
 }
 
 extern "C" int remove(const char *path);
-extern i32 g_unk0094d3ac;
+extern iptr g_unk0094d3ac;
 
 // FUNCTION: LEGOBATMAN 0x0067b590
 i32 FUN_0067b590(i32 slot) {
@@ -337,7 +337,7 @@ extern "C" int sprintf(char *buf, const char *fmt, ...);
 #endif
 extern "C" int remove(const char *path);
 // GLOBAL: LEGOBATMAN 0x0094d3ac
-extern i32 g_unk0094d3ac;
+extern iptr g_unk0094d3ac;
 // GLOBAL: LEGOBATMAN 0x00ad3450
 extern char g_saveGameName[];
 // GLOBAL: LEGOBATMAN 0x00ad3408

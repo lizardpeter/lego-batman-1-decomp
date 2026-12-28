@@ -18,7 +18,7 @@ static void NuPrim2DAddCLR(u32 c);
 // FUNCTION: LEGOBATMAN 0x00595110
 static void NuPrim2DAddUVInline(f32 u, f32 v);
 
-extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
+extern "C" void *NuHeapAllocAligned(void *heap, uptr size, uptr alignment);
 extern "C" void NuHeapFree(void *heap, void *ptr);
 
 // As in unk_005941e0.cpp.
@@ -39,7 +39,7 @@ struct NuFmvMemory;
 struct NuFmvBuffer {
   virtual bool Init(NuFmvMemory *memory, char *end, i32 unused);
   virtual void Unlock();
-  virtual void *Alloc(i32 size, i32 align);
+  virtual void *Alloc(iptr size, iptr align);
   virtual void Free(void *ptr);
 
   u8 open;     // 0x04
@@ -70,7 +70,7 @@ bool NuFmvBuffer::Init(NuFmvMemory *buf, char *end, i32 unused) {
 void NuFmvBuffer::Unlock() { NuHeapDestroy((NUHEAP_s *)heap); }
 
 // FUNCTION: LEGOBATMAN 0x00595180
-void *NuFmvBuffer::Alloc(i32 size, i32 align) {
+void *NuFmvBuffer::Alloc(iptr size, iptr align) {
   void *ptr = NuHeapAllocAligned(heap, size, align);
   count++;
   return ptr;

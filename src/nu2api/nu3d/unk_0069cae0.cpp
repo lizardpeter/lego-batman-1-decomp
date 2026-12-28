@@ -172,12 +172,12 @@ char *ShaderLexicalSlice::HeapCopy() {
 
 // FUNCTION: LEGOBATMAN 0x0069ce50
 char *ShaderLexicalSlice::ArenaCopy(VirtualStackAllocator *arena) {
-  i32 size = length + 1;
-  i32 align = size;
+  iptr size = length + 1;
+  iptr align = size;
   if (size >= 0x10) {
     align = 0x10;
   }
-  u32 result = ((u32)arena->cursor + align - 1) & ~(align - 1);
+  uptr result = ((uptr)arena->cursor + align - 1) & ~(align - 1);
   arena->cursor = (u8 *)(size + result);
   memcpy((void *)result, begin, length);
   ((char *)result)[length] = 0;

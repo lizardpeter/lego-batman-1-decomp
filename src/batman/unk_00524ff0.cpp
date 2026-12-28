@@ -33,7 +33,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_00524ff0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 // GLOBAL: LEGOBATMAN 0x0094d3a4
-extern i32 g_unk0094d3a4;
+extern iptr g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x009d1024
 i32 g_unk009d1024[10];
 // GLOBAL: LEGOBATMAN 0x0094c274
@@ -63,16 +63,16 @@ extern HINSTANCE g_unk00ad31c0;
 
 void NuAPIInit(void);
 void NuFileInitEarly(void);
-extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d);
+extern "C" void PcRegisterSaveFolder(i32 a, i32 b, iptr c, i32 d);
 i32 NuPCDetermineLanguage(const char *configuration_name);
 extern "C" i32 FUN_00525eb0(void);
 void FUN_00527b50(void *src);
 void SetSaveFolderParam(i32 v);
-void SetUnk009d136c(i32 v);
+void SetUnk009d136c(iptr v);
 int NuFileInitEx(int device_id, int reboot_iop, int eject);
 i32 NuPCCreateWindow(HINSTANCE__ *instance, i32 show, i32 icon_resource);
 int NuPCCreateWindowFromHWnd(HWND hwnd, int show);
-void FUN_0071a970(u32 *p, i32 b);
+void FUN_0071a970(u32 *p, iptr b);
 void FUN_006f3720(void);
 void Unk_0068f4b0(void);
 i32 NuKeyboardPlatformStartup(void);
@@ -81,22 +81,22 @@ i32 FUN_0052fee0();
 void NuRndrDwaInit(void);
 void FUN_006f6660(void);
 void NuDebrisViewportInit_006f5500(void);
-void FUN_006f1440(int a, int b);
+void FUN_006f1440(iptr a, iptr b);
 void FUN_00692c70(char **mem, char *end);
 void NuTexInitEx(VARIPTR *buffer, i32 count);
-void FUN_007349e0(u32 *buffer, i32 material_count);
+void FUN_007349e0(uptr *buffer, i32 material_count);
 void NuTimeBarInit(void);
 void NuTimeInitPS(void);
 void NuWin32InitDATFiles(const char **names, i32 count, void *arena);
-void FUN_006ed260(i32 a, i32 b);
+void FUN_006ed260(i32 a, iptr b);
 void NuRndrInitStartupMaterials(void);
 void Unk_00710ff0(void);
-void NuInitDebrisRenderer(unsigned int *buffer, unsigned int buffer_end);
+void NuInitDebrisRenderer(unsigned int *buffer, uptr buffer_end);
 void Unk_006ea3d0(void);
-void FUN_007386e0(u32 flags, u32 *time, i32 arg2);
-void FUN_006f4c90(int a, int b);
+void FUN_007386e0(u32 flags, u32 *time, iptr arg2);
+void FUN_006f4c90(iptr a, iptr b);
 void NuTexResetState(void);
-void FUN_0072dc80(i32 a, i32 b);
+void FUN_0072dc80(iptr a, iptr b);
 void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numusic/numusic_unk_api.h"
@@ -265,7 +265,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   i32 stream_count = 0;
   i32 material_count = 0x400;
   i32 stream_channels = 3;
-  i32 title = g_unk0094d3a4;
+  iptr title = g_unk0094d3a4;
   const char *registry_key = "TTalesKey";
   i32 save_title = 0;
   i32 publisher = 0;
@@ -655,7 +655,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuRndrDwaInit();
   FUN_006f6660();
   NuDebrisViewportInit_006f5500();
-  FUN_006f1440((int)buffer, end->addr);
+  FUN_006f1440((iptr)buffer, end->addr);
   FUN_00692c70((char **)buffer, end->char_ptr);
 
   if ((g_unk0094c274 != NULL && *g_unk0094c274 != 0) ||
@@ -688,9 +688,9 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
   NuInitDebrisRenderer((unsigned int *)buffer, end->addr);
   Unk_006ea3d0();
   FUN_007386e0(d3dCore.f65c, (u32 *)buffer, end->addr);
-  FUN_006f4c90((int)buffer, end->addr);
+  FUN_006f4c90((iptr)buffer, end->addr);
   NuTexResetState();
-  FUN_0072dc80((i32)buffer, end->addr);
+  FUN_0072dc80((iptr)buffer, end->addr);
   NuAnimInit(animation_count, buffer, *end);
   if (sound_enabled != 0) {
     NuSoundInitV(buffer, *end, stream_channels, 1, sound_a, 2, sound_b, 3,

@@ -24,7 +24,7 @@ void Unk_InlineUser_00698530(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stdlib.h>
 #include <string.h>
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 struct VirtualStackAllocator;
 struct NuPadUnk006d7400 {
@@ -255,7 +255,7 @@ static __forceinline void AddSymbol698b10(PreInterpretor *t, const char *name,
   char *nm = PoolCopy698b10(t, name);
   char *v = value != NULL ? PoolCopy698b10(t, value) : NULL;
   PreInterpretor::Symbol *ne =
-      (PreInterpretor::Symbol *)(((u32)t->symbol_pool.cursor + 0xb) &
+      (PreInterpretor::Symbol *)(((uptr)t->symbol_pool.cursor + 0xb) &
                                  0xfffffff4);
   t->symbol_pool.cursor = (u8 *)ne + 0xc;
   PreInterpretor::Symbol *slot;
@@ -652,7 +652,7 @@ void PreInterpretor::execute(PreNode *node, StringBuffer *out) {
                                  ? ShaderCloneArenaString(
                                        node->declaration.custom_semantic, arena)
                                  : NULL;
-        void *storage = (void *)(((u32)arena->cursor + 0xf) & ~0xf);
+        void *storage = (void *)(((uptr)arena->cursor + 0xf) & ~0xf);
         arena->cursor = (u8 *)storage + sizeof(Variable);
         addVariable(new (storage) Variable(
             node->declaration.flags, node->declaration.type,

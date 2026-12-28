@@ -234,7 +234,7 @@ void Unk_00492c90_s::Set(u8 v) { value = v; }
 void Byte5Setter::Set(char c) { v = c; }
 
 // GLOBAL: LEGOBATMAN 0x009c9130
-static i32 g_unk009c9130;
+static iptr g_unk009c9130;
 
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
@@ -571,7 +571,7 @@ i32 Hub_GetRandomCharType() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00493320
-i32 Hub_HasAreaKey(i32 key) {
+i32 Hub_HasAreaKey(iptr key) {
   HUBAREAINFO_s *e = (HUBAREAINFO_s *)HubAreaInfo_Get();
   if (e && e->active) {
     do {
@@ -929,7 +929,7 @@ static void Hub_MakeFreePlayList(i32 first_model, i32 second_model) {
 
 struct HUBAREAINFO_s;
 i32 HubMiniKitArea;
-i32 g_unk009c96f4;
+iptr g_unk009c96f4;
 
 struct Customiser {
   static void LoadAll(WORLDINFO_s *);
@@ -1576,14 +1576,14 @@ static i32 Unk_004961e0(i32 idx, WORLDINFO_s *w) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004963e0
-i32 Unk_004963e0(void) {
+iptr Unk_004963e0(void) {
   if (g_unk009c9130 != 0) {
     return g_unk009c96f4;
   }
   HUBAREAINFO_s *info =
       (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(HubMiniKitArea);
   if (info) {
-    return *(i32 *)&info->camera_spline;
+    return *(iptr *)&info->camera_spline;
   }
   return 0;
 }
@@ -1729,7 +1729,7 @@ extern i32 EpGoldBrickCount;
 extern i32 EpGoldBrickTotal;
 extern i32 EpCharKitCount;
 extern i32 EpCharKitTotal;
-i32 Episode_CountOpenAreas(i32 episode, i32 area);
+i32 Episode_CountOpenAreas(iptr episode, i32 area);
 
 // from saga-pc legogame/hub.cpp (HubDrawAreaStats)
 // FUNCTION: LEGOBATMAN 0x00496b60
@@ -2037,7 +2037,7 @@ struct HubResetGizObj {
 };
 
 struct Cam00705500;
-i32 Episode_CountOpenAreas(i32 episode, i32 area);
+i32 Episode_CountOpenAreas(iptr episode, i32 area);
 struct WORLDINFO_s;
 void FUN_00614650(WORLDINFO_s *o);
 
@@ -2077,13 +2077,13 @@ void Hub_Reset(WORLDINFO_s *wi) {
     NuSpecialFind(wi->scn140, &on, name, 1);
     NuSPrintf(name, "%s_off", h->camera);
     NuSpecialFind(wi->scn140, &off, name, 1);
-    AREADATA_s *data = h->areadata_20;
+    AREADATA_s *data = h->areadata;
     char *save = ((char *)Game_);
     if (data && !*(save + data->index * 12 + 0x77db)) {
       NuSpecialSetVisibility(&on, 0);
       NuSpecialSetVisibility(&off, 1);
-    } else if (h->areadata_20 &&
-               *(((char *)Game_) + h->areadata_20->index * 12 + 0x77db)) {
+    } else if (h->areadata &&
+               *(((char *)Game_) + h->areadata->index * 12 + 0x77db)) {
       NuSpecialSetVisibility(&on, 1);
       NuSpecialSetVisibility(&off, 0);
     }
@@ -2166,15 +2166,15 @@ void Hub_Reset(WORLDINFO_s *wi) {
     if (h->gizmo_ptr) {
       HubResetGizObj *obj = h->gizmo_ptr->obj;
       i32 visible;
-      if (h->areadata_20->b8e != -1) {
-        if (Episode_CountOpenAreas(h->areadata_20->b8e, h->areadata_20->index)) {
+      if (h->areadata->b8e != -1) {
+        if (Episode_CountOpenAreas(h->areadata->b8e, h->areadata->index)) {
           obj->flags &= ~0x4000;
           visible = 1;
         } else {
           obj->flags |= 0x4000;
           visible = 0;
         }
-      } else if (*(((char *)Game_) + h->areadata_20->index * 12 + 0x77da)) {
+      } else if (*(((char *)Game_) + h->areadata->index * 12 + 0x77da)) {
         obj->flags &= ~0x4000;
         visible = 1;
       } else {
@@ -2242,7 +2242,7 @@ struct EDATA_s {
     };
   };
 };
-i32 Episode_CountOpenAreas(i32 episode, i32 area);
+i32 Episode_CountOpenAreas(iptr episode, i32 area);
 void MakeMenuPacket();
 struct HUBEPISODEINFO_s;
 extern HUBEPISODEINFO_s *g_unk00acb6c8;
@@ -2902,7 +2902,7 @@ i16 g_unk009cda64;
 i16 g_unk009cda68;
 
 // FUNCTION: LEGOBATMAN 0x00499f20
-void FUN_00499f20(i32 unused, i32 *a, i32 *b) {
+void FUN_00499f20(iptr unused, i32 *a, i32 *b) {
   if (a != NULL) {
     *a = g_unk009cd710;
     if (WORLD->area != NULL) {
@@ -4317,7 +4317,7 @@ void Hub_UpdateMiniKits(WORLDINFO_s *wi) {
     }
     HUBAREAINFO_s *info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(i);
     const i32 visible = count[i];
-    if (visible == 0xf && info != 0 && *(i32 *)&info->camera_gizmo != 0) {
+    if (visible == 0xf && info != 0 && *(iptr *)&info->camera_gizmo != 0) {
       ((u8 *)Game_AreaSave)[i * 12 + 2] = 1;
       if (g_unk009c96b4 != 0) {
         g_unk009c96b4->value = 1.0f;
@@ -4451,7 +4451,7 @@ void Hub_UpdateMiniKits(WORLDINFO_s *wi) {
       }
     }
     if (count[i] > 0 && kit->displayed_count > 0) {
-      PushAway(&kit->center, kit->radius, (i32)&kit->min, (i32)&kit->max, 0, 0,
+      PushAway(&kit->center, kit->radius, (iptr)&kit->min, (iptr)&kit->max, 0, 0,
                0, 2.5f, 5);
       AIAntinodeCreateSingleFrame(&kit->center, kit->radius);
     }
@@ -4961,9 +4961,9 @@ void Hub_Init(WORLDINFO_s *wi) {
   HubAreaPanelX = g_unk0093f5a0;
   HubAreaInfo_Init(wi);
   HubEpisodeInfo_Init(wi);
-  g_unk009c9130 = (i32)GizmoFindByName(wi->gizmoSys2b0c, obstacle_gizmotype_id,
+  g_unk009c9130 = (iptr)GizmoFindByName(wi->gizmoSys2b0c, obstacle_gizmotype_id,
                                        "conveyor_test");
-  g_unk009c96f4 = (i32)NuSplineFind(wi->scn140, "mini_cam_e1_1");
+  g_unk009c96f4 = (iptr)NuSplineFind(wi->scn140, "mini_cam_e1_1");
   if (g_unk009c9130 == 0) {
     g_unk009c96f4 = 0;
   }
@@ -4998,11 +4998,11 @@ void Hub_Init(WORLDINFO_s *wi) {
   }
   last_hub_area = -1;
   Arcade = 0;
-  (*(i32 *)&PrevLevelData) = 0;
+  (*(iptr *)&PrevLevelData) = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x0049e860
-void FUN_0049e860(i32 mode) {
+void FUN_0049e860(iptr mode) {
   if (g_unk00936940 != -1) {
     SetLevelSfxBits((WORLDINFO_s *)mode);
     g_unk00936940 = -1;
@@ -5879,18 +5879,18 @@ void Hub_Update(WORLDINFO_s *world) {
       }
     }
     for (i = 0; areas[i].area != 0; i++) {
-      if (areas[i].areadata_20 != 0 && areas[i].gizmo_ptr != 0 &&
+      if (areas[i].areadata != 0 && areas[i].gizmo_ptr != 0 &&
           GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)areas[i].gizmo_ptr, 1,
                          0)) {
-        active = areas[i].areadata_20->index;
+        active = areas[i].areadata->index;
         break;
       }
     }
     i = 0;
     if (active != -1) {
       for (; areas[i].area != 0; i++) {
-        if (areas[i].gizmo_ptr != 0 && areas[i].areadata_20 != 0 &&
-            areas[i].areadata_20->index != active) {
+        if (areas[i].gizmo_ptr != 0 && areas[i].areadata != 0 &&
+            areas[i].areadata->index != active) {
           areas[i].gizmo_ptr->obj->flags |= 0x4000;
         }
       }
@@ -5934,8 +5934,8 @@ void Hub_Update(WORLDINFO_s *world) {
   i = 0;
   if (areas != 0 && g_unk00a97d6c.FadeSysFade == 0.0f) {
     for (; areas[i].area != 0; i++) {
-      if (areas[i].areadata_20 != 0 &&
-          HUB_SAVE_AREA(areas[i].areadata_20->index, 2) != 0 &&
+      if (areas[i].areadata != 0 &&
+          HUB_SAVE_AREA(areas[i].areadata->index, 2) != 0 &&
           areas[i].camera_gizmo != 0 &&
           GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)areas[i].camera_gizmo, 1,
                          0)) {
@@ -5946,7 +5946,7 @@ void Hub_Update(WORLDINFO_s *world) {
             (HUB_IS_PLAYER(Player[1]) && Player[1]->b24d != 0 &&
              NuVecXZDistSqr(&Player[1]->position, &anchor->position, 0) <
                  0.09f)) {
-          active = areas[i].areadata_20->index;
+          active = areas[i].areadata->index;
           break;
         }
       }
@@ -6081,7 +6081,7 @@ void Hub_Update(WORLDINFO_s *world) {
     target = HubEpisode != -1 && HubEpisode == buildit ? 1.0f : 0.0f;
     HubStatsTime = SeekLinearF(HubStatsTime, target, FRAMETIME * 2.0f);
   }
-  FUN_0049e860((i32)world);
+  FUN_0049e860((iptr)world);
   if (HubArea != -1 || HubLastArea != -1 || HubMiniKitArea != -1 ||
       HubEpisode != -1 || ((menu = GetMenuID()) != -1 && menu != 0xd)) {
     Hint_CancelCurrent();

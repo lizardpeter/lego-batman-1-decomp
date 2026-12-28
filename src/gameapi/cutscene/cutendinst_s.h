@@ -34,7 +34,7 @@ struct CutEndInst_s {
   u8 pad_98[0x9c - 0x98];
   union {
     u8 *p9c; // 0x9c
-    i32 *p9c_9c; // 0x9c
+    iptr *p9c_9c; // 0x9c
   };
   union {
     char pada0[4]; // 0xa0
@@ -50,5 +50,5 @@ struct CutEndInst_s {
     void *ia8; // 0xa8
     i32 **pa8; // 0xa8
   };
-  i32 *pac; // 0xac
+  iptr *pac; // 0xac
 };

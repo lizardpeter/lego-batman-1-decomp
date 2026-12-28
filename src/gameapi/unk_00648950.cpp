@@ -90,7 +90,7 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
         if (episode->area_count < 10 &&
             NuFParGetWord((nufpar_s *)parser) != 0) {
           AREADATA_s *area;
-          i32 area_index;
+          iptr area_index;
           i32 i;
           i32 j;
           i32 found;
@@ -321,7 +321,7 @@ i32 EpCharKitTotal;
 i32 EpCompleteCount;
 
 // FUNCTION: LEGOBATMAN 0x00648f60
-i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
+i32 Episode_CountOpenAreas(iptr episode_index, i32 area_index) {
   AREASAVE_s *saves = (AREASAVE_s *)Game_AreaSave;
   i32 open = 0;
   EpCompleteCount = EpCompleteTotal = 0;

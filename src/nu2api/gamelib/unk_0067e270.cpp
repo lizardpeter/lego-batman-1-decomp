@@ -145,7 +145,7 @@ typedef struct SOCK_s {
   i32 f134; // 0x134
   i32 f138; // 0x138
   struct {
-    i32 id;
+    iptr id;
     char name[0x20];
   } e[1]; // 0x13c
   u8 pad_160[0x184 - 0x160];
@@ -589,7 +589,7 @@ void SockSysFindInScene(SOCKSYS *sock_sys, NUGSCN *gscn) {
 
 // FUNCTION: LEGOBATMAN 0x0067eb60
 SOCKSYS_s *SockSysInit(u8 **cursor, u8 *end, void *scene) {
-  SOCKSYS_s *blk = (SOCKSYS_s *)(((u32)*cursor + 3) & ~3);
+  SOCKSYS_s *blk = (SOCKSYS_s *)(((uptr)*cursor + 3) & ~3);
   *cursor = (u8 *)blk;
   if ((u8 *)blk + 0x3088 >= end) {
     return NULL;
@@ -1505,7 +1505,7 @@ void Unk_00680700(NUFPAR *parser, void *) {
   sockpar_sock->two_player_pullback = NuFParGetFloat(parser);
 }
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x00680720
@@ -1536,7 +1536,7 @@ void SockParMisc2(NUFPAR *, void *) { sockpar_sock->flags |= 0x1000; }
 // FUNCTION: LEGOBATMAN 0x006807b0
 void FUN_006807b0(NUFPAR *parser, void *) {
   while (NuFParGetWord(parser) != 0) {
-    int n = NuAToI(parser->word_buf);
+    iptr n = NuAToI(parser->word_buf);
     *(u32 *)((u8 *)sockpar_sock + 0xdc + (n / 32) * 4) |= 1 << (n & 31);
   }
 }
@@ -1598,7 +1598,7 @@ i32 GetSockEdgeEnum(char *name) {
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x00680990
 void SockParBlend(NUFPAR *parser, void *) {
-  i32 value = NuFParGetInt(parser);
+  iptr value = NuFParGetInt(parser);
   i32 edge;
   NuFParGetWord(parser);
   edge = GetSockEdgeEnum(parser->word_buf);
@@ -1700,7 +1700,7 @@ void Unk_0067e250(void);
 // FUNCTION: LEGOBATMAN 0x00680be0
 void SockSysConfigureNuFPar(NUFPAR *parser, void *data) {
   SockParContext *context = (SockParContext *)data;
-  i32 sock_index;
+  iptr sock_index;
 
   if (context->sock_sys == NULL) {
     return;
@@ -1753,7 +1753,7 @@ extern "C" void SockSys_Configure(SOCKSYS *sock_sys, char *config, i32 unused,
                                   NUGSCN *gscn) {
   NUFPAR *parser;
   i32 inside_sock;
-  i32 sock_index;
+  iptr sock_index;
 
   if (sock_sys == NULL || config == NULL || gscn == NULL)
     return;
@@ -1780,7 +1780,7 @@ extern "C" void SockSys_Configure(SOCKSYS *sock_sys, char *config, i32 unused,
         NuFParInterpretWordCTX(parser, NULL);
     } else if (NuStrICmp(parser->word_buf, "sock_start") == 0) {
       sock_index = NuFParGetInt(parser);
-      if ((u32)sock_index <= 0x1f) {
+      if ((uptr)sock_index <= 0x1f) {
         inside_sock = 1;
         sockpar_sock = &sock_sys->socks[sock_index];
       }

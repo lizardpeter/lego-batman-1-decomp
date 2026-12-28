@@ -127,7 +127,7 @@ void Pulses_Configure(WORLDINFO_s *info, char *config) {
         } else if (NuStrICmp(parser->word_buf, "debris_hitplayer") == 0 &&
                    NuFParGetWord(parser) != 0) {
           pulse_sys.debris_hit_player = (i16)FindGameDebris(
-              (APIDEBRISSYS_s *)world->game_debris_sys_138, parser->word_buf);
+              (APIDEBRISSYS_s *)world->effects, parser->word_buf);
         } else if (NuStrICmp(parser->word_buf, "pulse") == 0 &&
                    NuFParGetWord(parser) != 0 &&
                    NuSpecialFind(world->scn140, &pulse->special,
@@ -173,7 +173,7 @@ void Pulses_Configure(WORLDINFO_s *info, char *config) {
     return;
   }
 
-  world->buf104.addr = (u32)pulse;
+  world->buf104.addr = (uptr)pulse;
   world->pulses_sys_51c4 = (level_sfx_pulse_prefix_s *)world->buf104.addr;
   *world->pulses_sys_51c4 = pulse_sys;
   world->buf104.addr =
@@ -204,7 +204,7 @@ i32 GizmoGetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo);
 struct GameObject_s;
 void KillRumble(GameObject_s *object);
 void TakeHitRumble(GameObject_s *object);
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect(iptr *handle, i32 effect, nuvec_s *position,
                                i32 count);
 
 // GLOBAL: LEGOBATMAN 0x009cb33c
@@ -228,7 +228,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
   WORLDINFO_s *world;
   nuvec_s hit_direction;
   i32 i;
-  i32 handle;
+  iptr handle;
   if (system == NULL) {
     return;
   }
@@ -333,7 +333,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
       handle = -1;
       AddFiniteShotDebrisEffect(
           &handle,
-          world->game_debris_sys_138->entries[system->debris_hit_player].effect,
+          world->effects->entries[system->debris_hit_player].effect,
           &player->v80, 1);
     }
   }

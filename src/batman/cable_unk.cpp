@@ -908,7 +908,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       }
     } else if (g_unk00936e34 != 0) {
       i32 special = 0;
-      if (((WORLDINFO_s *)WORLD)->level2 == ((i32)g_unk009ca8d8)) {
+      if (((WORLDINFO_s *)WORLD)->level2 == ((iptr)g_unk009ca8d8)) {
         special = 1;
       }
       if (context == 0x41 || context == 0x3d ||
@@ -926,7 +926,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       continue;
     }
     if (candidate->id_15b0 == g_unk009364c4 &&
-        ((WORLDINFO_s *)WORLD)->f12c_12c != ((i32)g_unk009ca864)) {
+        ((WORLDINFO_s *)WORLD)->f12c_12c != ((iptr)g_unk009ca864)) {
       continue;
     }
     if (candidate->pos.x < minimum.x || candidate->pos.x > maximum.x ||
@@ -974,7 +974,7 @@ void CableInitScale(void) {
 f32 g_cableUnk009c54a0;
 
 // FUNCTION: LEGOBATMAN 0x00418870
-GIZOBSTACLE_s *Unk_00418870(char *obj, i32 unused, f32 radius) {
+GIZOBSTACLE_s *Unk_00418870(char *obj, iptr unused, f32 radius) {
   f32 r2 = radius * radius;
   GIZOBSTACLE_s *s = ((WORLDINFO_s *)WORLD)->giz_obstacle_sys->obstacles;
   GIZOBSTACLE_s *result = 0;
@@ -1005,7 +1005,7 @@ extern u16 g_unk00936504;
 // GLOBAL: LEGOBATMAN 0x009c61d4
 u32 g_unk009c61d4;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
 static __forceinline i32 CableUnkUsing(GameObject_s *go) {
   char *object = (char *)go;

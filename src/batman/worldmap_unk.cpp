@@ -890,7 +890,7 @@ extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 // GLOBAL: LEGOBATMAN 0x00945f64
 char *g_unk00945f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5",
                           "dummychar_1", "dummychar_2", "dummychar_3"};
-i32 Episode_CountOpenAreas(i32 episode, i32 filter);
+i32 Episode_CountOpenAreas(iptr episode, i32 filter);
 
 // FUNCTION: LEGOBATMAN 0x0051b540
 void WorldMap::Update(f32 dt) {
@@ -951,7 +951,7 @@ void WorldMap::Update(f32 dt) {
     }
     obj9bc = obj;
     if (obj != 0 && ((GameObject_s *)obj)->character_data_54_ != 0 &&
-        *(i32 *)&((GameObject_s *)obj)->character_data->cfg != 0) {
+        *(iptr *)&((GameObject_s *)obj)->character_data->cfg != 0) {
       if (Episode_CountOpenAreas(episode_id, -1) != 0) {
         obj9bc[0x9ed] &= 0xfd;
       } else {

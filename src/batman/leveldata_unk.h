@@ -78,7 +78,7 @@ typedef struct LEVELDATA_s {
   f32 cam_look_rot_mul_x; // 0xc8
   f32 cam_look_rot_mul_y; // 0xcc
   f32 reflect_y; // 0xd0
-  i32 shadowtype; // 0xd4
+  iptr shadowtype; // 0xd4
   union {
     i8 area_level_index; // 0xd8
     u8 area_level_index_d8; // 0xd8

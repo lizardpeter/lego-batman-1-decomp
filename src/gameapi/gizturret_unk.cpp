@@ -489,7 +489,7 @@ char *GizTurret_FindTargetObject(void *unused, char *turret) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
 // FUNCTION: LEGOBATMAN 0x00660710
 void GizTurret_CalculateInterceptVector(nuvec_s *origin, numtx_s *matrix,
@@ -1419,7 +1419,7 @@ extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x00661d60
 i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
-                   i32 player, i32 damage) {
+                   iptr player, i32 damage) {
   f32 judder;
   Unk661d60Obj *object;
   nuvec_s centre;

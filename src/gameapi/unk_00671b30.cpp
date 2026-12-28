@@ -329,7 +329,7 @@ ok:
 }
 
 // FUNCTION: LEGOBATMAN 0x00672310
-u32 CustomiserInternal::GetPartsExtraLayerBits(u16 *idx, i32 sel, i32 unused,
+u32 CustomiserInternal::GetPartsExtraLayerBits(u16 *idx, i32 sel, iptr unused,
                                                i32 mode) {
   u32 r = 0;
   for (i32 i = 0; i < 11; i++) {
@@ -1125,7 +1125,7 @@ void CustomiserInternal::MenuDrawNames() {
         px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
         MissionPlayerIconSize, 0, 0, 0,
         (nuhspecial_s *)(g_unk009631a8 * 0x10 +
-                         *(i32 *)&WORLD->lev_objs),
+                         *(iptr *)&WORLD->lev_objs),
         0, alpha);
     i32 sel = GetCharacterIcon(pl);
     if (sel != -1) {
@@ -1136,7 +1136,7 @@ void CustomiserInternal::MenuDrawNames() {
           px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
           MissionPlayerIconSize, 0, 0, 0,
           (nuhspecial_s *)(sel * 0x10 +
-                           *(i32 *)&WORLD->lev_objs),
+                           *(iptr *)&WORLD->lev_objs),
           0, alpha);
     }
     pl++;

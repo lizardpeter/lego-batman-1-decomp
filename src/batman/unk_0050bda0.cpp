@@ -857,7 +857,7 @@ void FUN_0050db90(GameObject_s *obj, Unk0050db90Out *out) {
   if (g_unk009c9fd0.f_0_3 == 0 || obj == g_unk009c9fd0.f_0_3) {
     f32 x = FRAMETIME * 30.0;
     CHARACTERMODEL_s *p = obj->model;
-    if (*(i32 *)&p->ext->p0c != 0) {
+    if (*(iptr *)&p->ext->p0c != 0) {
       x *= (f32) * (char *)(p->p08->p0c_c + 0xe) / 30.0;
     }
     g_unk009cf564 += x;

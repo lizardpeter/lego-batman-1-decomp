@@ -107,7 +107,7 @@ typedef struct AGMSlot {
   u8 red, green, blue, alpha, f8, pad_f9;
   u16 pfa;
   u8 active, has_start, expired, pff, b100, player_index, b102, b103;
-  u32 w104, w108, w10c, w110;
+  uptr w104, w108, w10c, w110;
   void (*end_fn)(void *);
 } AGMSlot;
 
@@ -235,11 +235,11 @@ found:
   slot->e2 = 0;
   slot->e4 = 0;
   slot->pfa = 0;
-  slot->w104 = (u32)message->delay_fn;
-  slot->w108 = (u32)message->tick_fn;
-  slot->w10c = (u32)message->update_fn;
+  slot->w104 = (uptr)message->delay_fn;
+  slot->w108 = (uptr)message->tick_fn;
+  slot->w10c = (uptr)message->update_fn;
   slot->end_fn = (void (*)(void *))message->end_fn;
-  slot->w110 = (u32)message->draw_fn;
+  slot->w110 = (uptr)message->draw_fn;
   slot->b103 = message->allow_temp;
   slot->b102 = message->b4e;
   slot->f_d0 = message->delay;
@@ -1079,7 +1079,7 @@ static void Unk_005d5e80(DETONATOR_s *d, void *hit) {
     d->spline = (nugspline_s *)hit;
     FUN_0065f200(hit, (nuvec_s *)d, 0, 0, 0, 0, &d->f58, &dist);
     d->b3 = d->f58 >= 0.5f ? 1 : 0;
-    if (((WORLDINFO_s *)WORLD)->f12c_12c == ((i32)g_unk009ca80c) &&
+    if (((WORLDINFO_s *)WORLD)->f12c_12c == ((iptr)g_unk009ca80c) &&
         (d->flags & 8)) {
       d->spline = 0;
       return;
@@ -1769,7 +1769,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
           ~(i32) * ((u8 *)det->character_34 + 0x259);
     det->flags &= 0xeb;
     det->spline = 0;
-    if (world->f_12c == ((i32)g_unk009ca80c) &&
+    if (world->f_12c == ((iptr)g_unk009ca80c) &&
         det->character_34 != 0 &&
         (det->character_34->flags1fc & 0x80) != 0)
       det->flags |= 0x10;

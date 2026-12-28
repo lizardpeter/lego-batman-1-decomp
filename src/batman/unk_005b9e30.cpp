@@ -69,7 +69,7 @@ typedef struct LEVERPROGRESS_s {
 static char *Lever_OutputName = "Down";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 
 // GLOBAL: LEGOBATMAN 0x00963200
 i32 g_unk00963200[9] = {-1, -1, -1, -1, -1,
@@ -838,7 +838,7 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
       f32 range = (obj->radius + 0.25f) * lever->f84;
       range = range * range;
       if (distance < range)
-        FUN_0062c880((char *)obj, (i32)lever, 0x1d);
+        FUN_0062c880((char *)obj, (iptr)lever, 0x1d);
     }
   }
   if (obj->b1420 != 10) {

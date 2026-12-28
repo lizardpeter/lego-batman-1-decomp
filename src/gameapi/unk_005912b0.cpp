@@ -522,7 +522,7 @@ struct Unk00591c40Reader {
 
 struct Unk_00591c20_s {
   u8 unk_00[0x38];
-  i32 value; // 0x38
+  iptr value; // 0x38
   i32 Get();
   u8 *Unk_00591c60();
 };
@@ -572,7 +572,7 @@ struct Unk_00591cf0_s {
   i32 Unk_00591cf0();
 };
 
-unsigned char NuFileReadUnsignedChar(int file);
+unsigned char NuFileReadUnsignedChar(iptr file);
 
 // FUNCTION: LEGOBATMAN 0x00591cd0
 i32 Unk_00591cf0_s::ReadChar() {
@@ -973,7 +973,7 @@ void ThingManager::ResetThings(ThingResetData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 3) & 1)) {
       if (things[i]->timed)
-        NuTimeBarSlotBegin(timer, 4, (i32) "Res");
+        NuTimeBarSlotBegin(timer, 4, (iptr) "Res");
       things[i]->Reset(data);
       if (things[i]->timed)
         NuTimeBarSlotEnd(timer, 4);
@@ -1003,7 +1003,7 @@ void ThingManager::ProcessThings(ThingProcessData *data) {
   for (i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 5) & 1)) {
       if (things[i]->timed)
-        NuTimeBarSlotBegin(timer, 0, (i32) "PROC");
+        NuTimeBarSlotBegin(timer, 0, (iptr) "PROC");
       things[i]->ProcessEvenWhenPaused(data);
       if (things[i]->timed)
         NuTimeBarSlotEnd(timer, 0);
@@ -1013,7 +1013,7 @@ void ThingManager::ProcessThings(ThingProcessData *data) {
     for (i = 0; i < count; i++) {
       if (things[i] != 0 && (~(things[i]->flags >> 6) & 1)) {
         if (things[i]->timed)
-          NuTimeBarSlotBegin(timer, 0, (i32) "PROC");
+          NuTimeBarSlotBegin(timer, 0, (iptr) "PROC");
         things[i]->ProcessOnlyWhenPaused(data);
         if (things[i]->timed)
           NuTimeBarSlotEnd(timer, 0);
@@ -1023,7 +1023,7 @@ void ThingManager::ProcessThings(ThingProcessData *data) {
     for (i = 0; i < count; i++) {
       if (things[i] != 0 && (~(things[i]->flags >> 4) & 1)) {
         if (things[i]->timed)
-          NuTimeBarSlotBegin(timer, 0, (i32) "PROC");
+          NuTimeBarSlotBegin(timer, 0, (iptr) "PROC");
         things[i]->Process(data);
         if (things[i]->timed)
           NuTimeBarSlotEnd(timer, 0);
@@ -1037,7 +1037,7 @@ void ThingManager::RenderThings(ThingRenderData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 7) & 1)) {
       if (things[i]->timed)
-        NuTimeBarSlotBegin(timer, 1, (i32) "Rnd");
+        NuTimeBarSlotBegin(timer, 1, (iptr) "Rnd");
       things[i]->Render(data);
       if (things[i]->timed)
         NuTimeBarSlotEnd(timer, 1);
@@ -1050,7 +1050,7 @@ void ThingManager::DisplayThings(ThingRenderData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 8) & 1)) {
       if (things[i]->timed)
-        NuTimeBarSlotBegin(timer, 3, (i32) "Dis");
+        NuTimeBarSlotBegin(timer, 3, (iptr) "Dis");
       things[i]->Display(data);
       if (things[i]->timed)
         NuTimeBarSlotEnd(timer, 3);
@@ -1085,7 +1085,7 @@ void ThingManager::EffectsThings(ThingRenderData *data) {
   for (i32 i = 0; i < count; i++) {
     if (things[i] != 0 && (~(things[i]->flags >> 9) & 1)) {
       if (things[i]->timed)
-        NuTimeBarSlotBegin(timer, 5, (i32) "Fx");
+        NuTimeBarSlotBegin(timer, 5, (iptr) "Fx");
       things[i]->Effects(data);
       if (things[i]->timed)
         NuTimeBarSlotEnd(timer, 5);
@@ -1102,7 +1102,7 @@ void Unk_InlineUser_unk_005912b0(f32 *v, f32 a, i32 i) {
 struct ChainNodeW {
   u32 low : 31;
   u32 hi : 1;
-  i32 val;
+  iptr val;
   ChainNodeW *next;
   ChainNodeW *prev;
 };
@@ -1374,7 +1374,7 @@ struct Unk00592df0Obj {
   char pad4[0xc - 4];
   const char *search_path; // 0x0c
   char pad10[0x110 - 0x10];
-  i32 file; // 0x110
+  iptr file; // 0x110
   char pad114[0x11c - 0x114];
   i32 f11c; // 0x11c
   char pad1[0x220 - 0x120];
@@ -1382,19 +1382,19 @@ struct Unk00592df0Obj {
   i32 col;  // 0x224
   char pad2[4];
   Unk00591c70Obj buf; // 0x22c
-  void FUN_00592eb0(u32 *out);
+  void FUN_00592eb0(uptr *out);
   void FUN_00592f50(const char *s);
   void FUN_00593080(void *list);
   void FUN_00593120(const char *s, f32 *out);
   void FUN_00593180(const char *s, Unk00591c70Obj *out);
   void FUN_005931b0(const char *s, i32 *out, char **list);
-  void FUN_005931e0(const char *s, i32 *out);
+  void FUN_005931e0(const char *s, iptr *out);
   void FUN_00593220(const char *s, f32 *out);
-  void FUN_00593260(const char *s, u32 *out);
+  void FUN_00593260(const char *s, uptr *out);
   void FUN_00592b00(Unk00591c70Obj *out);
   void FUN_00592de0(Unk00591c70Obj *out);
   void Find(i32 *out, char **list);
-  void ParseInt(i32 *out);
+  void ParseInt(iptr *out);
   void ParseFloat(f32 *out);
   bool Eof();
   i32 ReadChar();
@@ -1403,13 +1403,13 @@ struct Unk00592df0Obj {
     return buf.data;
   }
   f32 ReadFloat();
-  i32 ReadInt();
+  iptr ReadInt();
   void ReadFloat2(f32 *out);
-  i32 Load(char *path);
+  iptr Load(char *path);
 };
 
-char NuFilePeekCharUnk006deb50(int file);
-unsigned char NuFileReadUnsignedChar(int file);
+char NuFilePeekCharUnk006deb50(iptr file);
+unsigned char NuFileReadUnsignedChar(iptr file);
 
 inline bool Unk00592df0Obj::Eof() {
   return NuFilePeekCharUnk006deb50(file) < 0;
@@ -1507,7 +1507,7 @@ void Unk00592df0Obj::FUN_00592b00(Unk00591c70Obj *out) {
 f32 Unk00592df0Obj::ReadFloat() { return NuAToF(ReadWord()); }
 
 // FUNCTION: LEGOBATMAN 0x00592d10
-i32 Unk00592df0Obj::ReadInt() { return NuAToI(ReadWord()); }
+iptr Unk00592df0Obj::ReadInt() { return NuAToI(ReadWord()); }
 
 struct Unk00592d30Child {
   virtual void v0();
@@ -1579,27 +1579,27 @@ void Unk00592df0Obj::Find(i32 *out, char **list) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00592e50
-void Unk00592df0Obj::ParseInt(i32 *out) { *out = NuAToI(ReadWord()); }
+void Unk00592df0Obj::ParseInt(iptr *out) { *out = NuAToI(ReadWord()); }
 
 // FUNCTION: LEGOBATMAN 0x00592e80
 void Unk00592df0Obj::ParseFloat(f32 *out) { *out = NuAToF(ReadWord()); }
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00592eb0
-void Unk00592df0Obj::FUN_00592eb0(u32 *out) {
+void Unk00592df0Obj::FUN_00592eb0(uptr *out) {
   FUN_00592b00(0);
   const char *t = buf.data;
-  int a = NuAToI(t);
+  iptr a = NuAToI(t);
   FUN_00592b00(0);
   t = buf.data;
-  int b = NuAToI(t);
+  iptr b = NuAToI(t);
   FUN_00592b00(0);
   t = buf.data;
-  int c = NuAToI(t);
+  iptr c = NuAToI(t);
   FUN_00592b00(0);
   t = buf.data;
-  int d = NuAToI(t);
+  iptr d = NuAToI(t);
   *out = (((((a << 8) | (d & 0xff)) << 8) | (c & 0xff)) << 8) | (b & 0xff);
 }
 
@@ -1612,7 +1612,7 @@ void Unk00592df0Obj::FUN_00592f50(const char *s) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00592fb0
-void GMemPool::Link(char *arg, u32 mask, i32 val, i32 set) {
+void GMemPool::Link(char *arg, u32 mask, iptr val, i32 set) {
   if (enabled) {
     ChainNodeW *node = (ChainNodeW *)(arg - 0x20);
     node->low = mask;
@@ -1700,10 +1700,10 @@ void Unk00592df0Obj::FUN_00593180(const char *s, Unk00591c70Obj *out) {
   }
 }
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x005931e0
-void Unk00592df0Obj::FUN_005931e0(const char *s, i32 *out) {
+void Unk00592df0Obj::FUN_005931e0(const char *s, iptr *out) {
   if (Slot1()) {
     FUN_00592f50(s);
     FUN_00592b00(0);
@@ -1725,7 +1725,7 @@ void Unk00592df0Obj::FUN_00593220(const char *s, f32 *out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00593260
-void Unk00592df0Obj::FUN_00593260(const char *s, u32 *out) {
+void Unk00592df0Obj::FUN_00593260(const char *s, uptr *out) {
   if (Slot1()) {
     FUN_00592f50(s);
     FUN_00592eb0(out);
@@ -1751,7 +1751,7 @@ struct Unk00593290Str : Unk00591c70Obj {
 };
 
 // FUNCTION: LEGOBATMAN 0x00593290
-i32 Unk00592df0Obj::Load(char *path) {
+iptr Unk00592df0Obj::Load(char *path) {
   ((UnkList00591d20 *)((char *)this + 0x374))->Clear();
   file = NuFileOpen(path, 0);
   if (!file) {

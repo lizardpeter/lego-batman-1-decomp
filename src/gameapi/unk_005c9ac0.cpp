@@ -198,7 +198,7 @@ extern ADDGAMEMSG AddGameMsg_Default;
 extern char *g_unk00a95800;
 
 f32 SeekValF(f32 current, f32 target, f32 rate);
-void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect2(iptr *handle, i32 effect, nuvec_s *position,
                                 nuvec_s *emitter_momentum,
                                 nuvec_s *particle_momentum, i32 count);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
@@ -225,7 +225,7 @@ void Shards_UpdateAfterCharacters(void *world_ptr, void *unused, f32 dt) {
   SHARD *list[128];
   nuvec_s target;
   nuvec_s velocity;
-  i32 handle;
+  iptr handle;
   nuvec_s offset;
   for (i32 i = 0; i < world->shard_count; i++, shard++) {
     if (!shard->collected)

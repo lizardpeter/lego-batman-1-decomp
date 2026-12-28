@@ -435,10 +435,10 @@ void FUN_005d83f0(void) {
 struct Unk5d7ee0Node;
 
 // FUNCTION: LEGOBATMAN 0x005d8480
-void FUN_005d8480(u32 *cursor, void *tex, char *path) {
+void FUN_005d8480(uptr *cursor, void *tex, char *path) {
   g_unk00ac6f50 = (Unk5d7ee0Child *)((*cursor + 3) & 0xfffffffc);
-  g_unk00ac6f68 = (Unk5d7ee0Node *)(((u32)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
-  *cursor = ((u32)g_unk00ac6f68) + 0x400;
+  g_unk00ac6f68 = (Unk5d7ee0Node *)(((uptr)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
+  *cursor = ((uptr)g_unk00ac6f68) + 0x400;
   g_unk00ac6f6c = NuMtlCreate3D(1);
   g_unk00ac6f6c->attribs.word &= 0xfffffcff;
   g_unk00ac6f6c->attribs.word &= 0xfffff3ff;

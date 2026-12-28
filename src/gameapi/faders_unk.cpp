@@ -69,7 +69,7 @@ void Faders_Configure(WORLDINFO_s *world, char *config) {
   }
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->fader_count > 0)
-    world->buf104.addr = ((u32)fader + 3) & ~3;
+    world->buf104.addr = ((uptr)fader + 3) & ~3;
   else
     world->faders = NULL;
 }

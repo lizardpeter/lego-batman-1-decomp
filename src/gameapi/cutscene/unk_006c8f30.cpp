@@ -65,7 +65,7 @@ struct CsLoad {
   u16 *focus_indices;
 };
 struct CsVariptr {
-  u32 addr;
+  uptr addr;
 };
 
 // FUNCTION: LEGOBATMAN 0x006c9030
@@ -762,7 +762,7 @@ struct instnugcutscene_s;
 extern volatile struct instnugcutscene_s *CutSceneLoadingInstance;
 
 // FUNCTION: LEGOBATMAN 0x006c9a60
-i32 instNuGCutScenePreload(i32 inst) {
+i32 instNuGCutScenePreload(iptr inst) {
   if (CutSceneLoadingInstance != 0) {
     return 0;
   }
@@ -844,23 +844,23 @@ void Unk_InlineUser_006c9c40(Unk006c9c40CutScene *cs, f32 *mtx) {
 }
 
 struct GMemPool {
-  char *FUN_00589260(i32 size, i32 flags, i32 file, i32 line);
+  char *FUN_00589260(i32 size, i32 flags, iptr file, i32 line);
 };
 
 struct Unk006c9ca0Out {
   u32 w0;
-  u32 data;
+  uptr data;
   u32 w8;
   u32 wc;
 };
 
 // FUNCTION: LEGOBATMAN 0x006c9ca0
-static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
+static Unk006c9ca0Out *Unk_006c9ca0(uptr *arena, i32 *count) {
   Unk006c9ca0Out *out = 0;
   if (count != 0 && *count != 0) {
     if (arena != 0) {
       out = (Unk006c9ca0Out *)((*arena + 0xf) & 0xfffffff0);
-      *arena = (u32)(out + 1);
+      *arena = (uptr)(out + 1);
       memset(out, 0, sizeof(*out));
       *arena = (*arena + 0xf) & 0xfffffff0;
       out->data = *arena;
@@ -869,13 +869,13 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
     } else {
       out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
           0x10, 1,
-          (i32) "c:\\tt\\legobatman1_clean\\batman_"
+          (iptr) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn."
                 "cpp",
           0xbb4);
-      out->data = (u32)g_Unk00ad7584->FUN_00589260(
+      out->data = (uptr)g_Unk00ad7584->FUN_00589260(
           *count * 4, 1,
-          (i32) "c:\\tt\\legobatman1_clean\\batman_"
+          (iptr) "c:\\tt\\legobatman1_clean\\batman_"
                 "resub2\\gameapi\\cutscene\\gcutscn.cpp",
           0xbb5);
     }
@@ -885,7 +885,7 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
 
 // Keeps the register-convention static above alive until its real caller
 // is matched.
-Unk006c9ca0Out *__fastcall Unk_InlineUser_006c9ca0(u32 *arena, i32 *count) {
+Unk006c9ca0Out *__fastcall Unk_InlineUser_006c9ca0(uptr *arena, i32 *count) {
   return Unk_006c9ca0(arena, count);
 }
 

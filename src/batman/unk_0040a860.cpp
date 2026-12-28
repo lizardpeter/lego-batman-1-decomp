@@ -994,7 +994,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
   if (obj->state == 0x53) {
     GameAudio_PlaySfx(0xb1, &obj->pos, 0, 0);
     if (obj->model->animations[obj->animation] == NULL ||
-        ((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
+        ((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
                           0))) {
       if (obj->pad->held & ((u32)GAMEPAD_SPECIAL)) {
         obj->f98c += FRAMETIME;
@@ -1042,7 +1042,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       obj->b9d9 = 1;
     } else {
       if (obj->model->animations[obj->animation] == NULL ||
-          ((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
+          ((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->animation, 1,
                             0))) {
         obj->f98c += FRAMETIME;
         x = obj->pad->stick_x * 1.25;

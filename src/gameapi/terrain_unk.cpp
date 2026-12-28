@@ -89,8 +89,8 @@ struct LevelView005c9920;
 typedef struct WORLDINFO_s {
   char name[0x80]; // 0x0
   char config_file[0x80]; // 0x80
-  u32 buffer_start; // 0x100
-  u32 giz_buffer; // 0x104
+  uptr buffer_start; // 0x100
+  uptr giz_buffer; // 0x104
   void *giz_buffer_end; // 0x108
   u8 pad_10c[0x110 - 0x10c];
   i32 unk110; // 0x110
@@ -124,7 +124,7 @@ typedef struct WORLDINFO_s {
   u8 rooms_visible[0x100]; // 0x29d5
   u8 pad_2ad5[0x2ad8 - 0x2ad5];
   u8 *rooms_visible_ptr; // 0x2ad8
-  i32 page_pp; // 0x2adc
+  iptr page_pp; // 0x2adc
   i32 page_part; // 0x2ae0
   i32 page_anim; // 0x2ae4
   i32 page_grass; // 0x2ae8
@@ -433,7 +433,7 @@ extern i32 FUN_005fa160(i32 area);
 void LevelStreaming_DrawDebugDestination(WORLDINFO_s *world) {
   char buf[256];
   i32 idx;
-  if (g_unk009cac28 != 0 && ((i32)NewLData) == 0 && world->area_130 != NULL &&
+  if (g_unk009cac28 != 0 && ((iptr)NewLData) == 0 && world->area_130 != NULL &&
       (world->area_130->flags & 8) == 0) {
     if (FUN_005fa160(world->area_130->area) != 0 &&
         ((world->level->flags & 0x1000000) == 0 || g_unk00acb6d8 == 0)) {
@@ -557,7 +557,7 @@ void Players_InitPositions(WORLDINFO_s *world);
 void ClearGameObjects(APIOBJECTSYS_s *api_object_sys);
 void FUN_005edf00(WORLDINFO_s *world);
 i32 rtlResetDynamic(void);
-void SetPartRTLSet(u32 rtl_set);
+void SetPartRTLSet(uptr rtl_set);
 void FUN_005f98d0(char *obj);
 void MenuReset(void);
 void InitGameObjectLights(void);
@@ -623,14 +623,14 @@ void WorldInfo_Init(WORLDINFO *world) {
   world->reset_flags = 0;
   g_unk00a94738 = 0.0f;
   g_unk00a9637c = 0;
-  (*(i32 *)&script_spline_selected) = 0;
+  (*(iptr *)&script_spline_selected) = 0;
   if (world->current_level != NULL) {
     g_unk00a94738 = world->current_level->char_clip_dist;
   }
   if (g_unk009cced4 == 0) {
     world->object_sys = g_unk009cced0;
   }
-  if ((i32)world->current_level == ((i32)TITLES_LDATA)) {
+  if ((iptr)world->current_level == ((iptr)TITLES_LDATA)) {
     world->current_level->shadowtype = 2;
   }
   ShadowLightSetFlag((WORLDINFO_s *)world);
@@ -679,7 +679,7 @@ void WorldInfo_Init(WORLDINFO *world) {
     world->level_progress->flags |= 1;
   }
   FUN_00663910();
-  if (((i32)BoltSys) != 0) {
+  if (((iptr)BoltSys) != 0) {
     BoltSys_FixUpBoltTypes((WORLDINFO_s *)world);
   }
   Doors_Init(world);
@@ -733,8 +733,8 @@ void WorldInfo_Init(WORLDINFO *world) {
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
   }
-  if (((i32)PrevLevelData) != 0 && (world->current_level->flags & 0xe0) == 0) {
-    (*(i32 *)&PrevLevelData) = 0;
+  if (((iptr)PrevLevelData) != 0 && (world->current_level->flags & 0xe0) == 0) {
+    (*(iptr *)&PrevLevelData) = 0;
   }
   ResetTimer(&LevelTimer, 0.0f);
   if ((world->current_level->flags & 0xe0) == 0) {
@@ -866,13 +866,13 @@ i32 FUN_005c9620(WORLDINFO *world, i32 level_index) {
       WorldInfo_Dump(other);
     }
   }
-  u32 start = world->buffer_start;
+  uptr start = world->buffer_start;
   void *end = world->giz_buffer_end;
   memset(world, 0, sizeof(*world));
   world->giz_buffer_end = end;
   world->buffer_start = start;
   world->giz_buffer = start;
-  i32 buffer_size = (i32)end - (i32)start;
+  i32 buffer_size = (iptr)end - (iptr)start;
   if (buffer_size > 0) {
     memset((void *)start, 0, buffer_size);
   }
@@ -916,7 +916,7 @@ volatile i32 g_unk009608a8 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005c9800
 void WorldInfo_ClearAllIfScreenFaded(void) {
-  if (((i32)LastLData) == ((i32)TITLES_LDATA) || g_unk009cae34 != 0 ||
+  if (((iptr)LastLData) == ((iptr)TITLES_LDATA) || g_unk009cae34 != 0 ||
       g_unk009629c4 != g_unk00aca34c || g_unk00940f40 == 0) {
     FUN_005c9620(WorldInfo, -1);
     FUN_005c9620(&WorldInfo[1], -1);
@@ -976,7 +976,7 @@ void FUN_005c9920(WORLDINFO_s *w) {
   if (FUN_005fa160(area->area) == 0) {
     return;
   }
-  if (((i32)NewLData) != 0) {
+  if (((iptr)NewLData) != 0) {
     return;
   }
   if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {

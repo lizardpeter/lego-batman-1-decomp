@@ -352,7 +352,7 @@ i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
                               float y_radius_a, nuvec_s *position_b,
                               float radius_b, float y_radius_b);
 extern "C" f32 NuFsqrt(f32 f);
-i32 Arcade_GetMode(u32 *flags);
+i32 Arcade_GetMode(uptr *flags);
 void Arcade_PlayerKilled(i32 player_index, i32 extra);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
@@ -954,7 +954,7 @@ struct KpHierarchy {
   KpRenderPart *render_parts; // 0x194
 };
 
-i32 VehicleArea;
+iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960574
 extern i32 g_unk00960574;
 struct PoiLayersAt59a2c0;
@@ -1126,7 +1126,7 @@ void PartCollide_2D(PART_s *part) { PartCollide(part, 0); }
 void PartCollide_3D(PART_s *part) { PartCollide(part, 1); }
 
 // FUNCTION: LEGOBATMAN 0x005fb060
-AREADATA *Area_FindByName(char *name, i32 *indexDest) {
+AREADATA *Area_FindByName(char *name, iptr *indexDest) {
   if (name != 0) {
     for (i32 i = 0; i < AREACOUNT; i++) {
       if (NuStrICmp(ADataList[i].file, name) == 0) {
@@ -1215,7 +1215,7 @@ struct GAMECHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x005fb300
 static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
-                           i32 id, i32 type, EXTRAMODEL_s *extra, u8 flag) {
+                           iptr id, i32 type, EXTRAMODEL_s *extra, u8 flag) {
   i32 index;
   i32 sel;
   i16 *m;
@@ -1388,7 +1388,7 @@ i32 LevelLoadCount;
 // FUNCTION: LEGOBATMAN 0x005fb430
 void Area_Configure(i32 area, i32 param, EXTRAMODEL_s *models, i16 *s) {
   i32 index;
-  i32 level_index;
+  iptr level_index;
   Area_PlayerModelCount = 0;
   Area_PlayerModelList[0].model_id = -1;
   Area_StoryModelCount = 0;
@@ -1523,7 +1523,7 @@ void Area_Configure(i32 area, i32 param, EXTRAMODEL_s *models, i16 *s) {
       if (NuFParGetWord(fp) == 0) {
         continue;
       }
-      const i32 character_id = CharIDFromName(fp->word_buf);
+      const iptr character_id = CharIDFromName(fp->word_buf);
       if (character_id == -1 || NuFParGetWord(fp) == 0) {
         continue;
       }
@@ -1558,7 +1558,7 @@ void Area_Configure(i32 area, i32 param, EXTRAMODEL_s *models, i16 *s) {
           } else if (g_unk00acb7e4 != 0 &&
                      NuStrICmp(fp->word_buf, "alternative") == 0) {
             if (NuFParGetWord(fp) != 0) {
-              const i32 other = CharIDFromName(fp->word_buf);
+              const iptr other = CharIDFromName(fp->word_buf);
               if (other != -1 &&
                   InModelList(Area_StoryModelList, other, 0) != 0 &&
                   alternative_count < 16) {
@@ -1680,8 +1680,8 @@ void Area_Configure(i32 area, i32 param, EXTRAMODEL_s *models, i16 *s) {
           while (NuFParGetWord(fp) != 0) {
             char *output = NuStrIStr(fp->word_buf, "output");
             if (output != 0) {
-              i32 slot = NuAToI(output + 6);
-              if (NuFParGetWord(fp) != 0 && (u32)slot <= 7) {
+              iptr slot = NuAToI(output + 6);
+              if (NuFParGetWord(fp) != 0 && (uptr)slot <= 7) {
                 message->output_values[slot] = (i8)NuAToI(fp->word_buf);
                 if (slot + 1 > message->output_count) {
                   message->output_count = (i8)(slot + 1);
@@ -1860,7 +1860,7 @@ i16 *g_AreaIdList_aca5a8;
 i32 g_AreaIdCount_aca5ac;
 
 // FUNCTION: LEGOBATMAN 0x005fc400
-void FUN_005fc400(u32 *cursor, variptr_u) {
+void FUN_005fc400(uptr *cursor, variptr_u) {
   i32 i;
   *cursor = (*cursor + 3) & ~3;
   g_AreaIdList_aca5a8 = (i16 *)*cursor;
@@ -1872,7 +1872,7 @@ void FUN_005fc400(u32 *cursor, variptr_u) {
     }
   }
   if (g_AreaIdCount_aca5ac > 0) {
-    *cursor = ((u32)(g_AreaIdList_aca5a8 + g_AreaIdCount_aca5ac) + 3) & ~3;
+    *cursor = ((uptr)(g_AreaIdList_aca5a8 + g_AreaIdCount_aca5ac) + 3) & ~3;
   } else {
     g_AreaIdList_aca5a8 = 0;
   }

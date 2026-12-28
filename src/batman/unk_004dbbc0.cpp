@@ -1006,7 +1006,7 @@ struct IconDrawName;
 struct MISSIONDATA_s;
 struct MISSIONSYS;
 struct WORLDINFO_s;
-i32 Arcade_GetMode(u32 *flags);
+i32 Arcade_GetMode(uptr *flags);
 u32 Cheat_MultiplyScore(u32 score);
 void DrawMiniKitCount(f32 time, f32 scale, i32 amount, i32 total);
 i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
@@ -1128,7 +1128,7 @@ void FUN_004de8f0(i32 paused) {
   f32 x;
   f32 y;
   f32 scale;
-  u32 arcade_flags;
+  uptr arcade_flags;
   f32 status_y;
   i32 raised_hearts;
   i32 flash_alpha;
@@ -1144,7 +1144,7 @@ void FUN_004de8f0(i32 paused) {
   status_y =
       (STATSPOSY - g_unk0094380c) * NuSinApprox((i32)(statstime * 16384.0)) +
       g_unk0094380c;
-  raised_hearts = CanDrawCoins((u32)((WorldView04de700 *)WORLD));
+  raised_hearts = CanDrawCoins((uptr)((WorldView04de700 *)WORLD));
   GetMenuID();
   flash_alpha =
       (i32)(NuSinApprox((
@@ -1463,10 +1463,10 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab39c4
 extern GameObject_s *drawbosshitpoints;
 // GLOBAL: LEGOBATMAN 0x00ab39c8
-extern i32 g_unk_00ab39c8;
+extern iptr g_unk_00ab39c8;
 // FUNCTION: LEGOBATMAN 0x004dfe10
-void DrawBossHitPoints(i32 a, i32 b) {
-  (*(i32 *)&drawbosshitpoints) = a;
+void DrawBossHitPoints(iptr a, iptr b) {
+  (*(iptr *)&drawbosshitpoints) = a;
   g_unk_00ab39c8 = b;
 }
 
@@ -2034,8 +2034,8 @@ void DrawPanel(void) {
                     255, 255, 255, 1.7f, 1, NULL, 0, (i32)(alpha * 96.0));
       }
       hide_target =
-          ((i32)drawbosshitpoints) != 0
-              ? FUN_004dfc30((GameObject_s *)((i32)drawbosshitpoints),
+          ((iptr)drawbosshitpoints) != 0
+              ? FUN_004dfc30((GameObject_s *)((iptr)drawbosshitpoints),
                              (GameObject_s *)g_unk_00ab39c8)
               : 0;
       if (((WorldView04de700 *)WORLD)->f130 != NULL &&
@@ -2298,7 +2298,7 @@ void FUN_004e2520(void) {
     i32 colour = (i32)((1.0f - g_unk009cadec) * 255.0);
     NuRndrBeginScene(1);
     NuPrimPushCoordSystemInline(2);
-    FUN_006f5b20(16, 5, (numtl_s *)((i32)g_unk00a97cec));
+    FUN_006f5b20(16, 5, (numtl_s *)((iptr)g_unk00a97cec));
     colour <<= 24;
     NuPrim2DAddCLR(colour);
     NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);

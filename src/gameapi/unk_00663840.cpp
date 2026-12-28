@@ -66,9 +66,9 @@ void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
     if (T[i].key_0 == 0) {
       T[i].key_0 = key;
       if (other != 0) {
-        T[i].other = other;
-        for (i32 j = 0; j < T[i].other->scene->object_count; j++)
-          T[i].other->scene->elems[j].serialized_flags |= 8;
+        T[i].obst = other;
+        for (i32 j = 0; j < T[i].obst->parts->object_count; j++)
+          T[i].obst->parts->objects[j].serialized_flags |= 8;
       }
       T[i].b24 = 1;
       T[i].b25 = 0;
@@ -79,20 +79,20 @@ void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
       T[i].w26 = w;
       T[i].off = *off;
       T[i].radius_sqr = range * range;
-      GAMEANIMSET_s *scene = T[i].key_0->scene;
+      GAMEANIMSET_s *scene = T[i].key_0->parts;
       if (NuStrCmp(name, "") != 0) {
         for (i32 j = 0; j < scene->object_count; j++) {
-          if (NuSpecialExistsFn((nuhspecial_s *)scene->elems[j].special_4) &&
+          if (NuSpecialExistsFn((nuhspecial_s *)scene->objects[j].special_4) &&
               NuStrCmp(
-                  NuSpecialGetName((nuhspecial_s *)scene->elems[j].special_4),
+                  NuSpecialGetName((nuhspecial_s *)scene->objects[j].special_4),
                   name) == 0) {
-            T[i].special_14 = scene->elems[j].special_4;
+            T[i].special_14 = scene->objects[j].special_4;
             break;
           }
         }
       }
       if (T[i].special_14 == 0)
-        T[i].special_14 = scene->elems[0].special_4;
+        T[i].special_14 = scene->objects[0].special_4;
       return;
     }
   }
@@ -265,7 +265,7 @@ RIDEOBJECT_s *FUN_00663ec0(GameObject_s *obj, void *key) {
   i32 i = 0;
   RIDEOBJECT_s *e = (RIDEOBJECT_s *)lbl_00ad2198;
 #define A ((RIDEOBJECT_s *)lbl_00ad2198)
-  for (; (i32)e < (i32)(A + 4); e++, i++) {
+  for (; (iptr)e < (iptr)(A + 4); e++, i++) {
     if (e->key != 0 && e->owner == 0 && key == e->key) {
       numtx_s *m;
       obj->b9db = (*(char *)&g_unk00960594);

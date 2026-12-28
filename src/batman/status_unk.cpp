@@ -179,7 +179,7 @@ void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 void FUN_00650410(i32 choice);
 
 // FUNCTION: LEGOBATMAN 0x0047e790
-void FUN_0047e790(i32 unused, i32 a) { NextStatusStage((Unk47d2a0Packet *)a); }
+void FUN_0047e790(i32 unused, iptr a) { NextStatusStage((Unk47d2a0Packet *)a); }
 
 struct IconDrawName;
 struct nuhspecial_s;
@@ -1047,7 +1047,7 @@ struct GIZAIMESSAGE_s {
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
-void FUN_006506c0(STATUS_STAGE_s *entry, u32 *src);
+void FUN_006506c0(STATUS_STAGE_s *entry, uptr *src);
 extern STATUS_STAGE_s dat_0093d7b0[];
 char dat_009c621c[16];
 
@@ -1298,17 +1298,17 @@ i32 FUN_0064f480(Unk0064f480Obj *o);
 
 // FUNCTION: LEGOBATMAN 0x00481af0
 void FUN_00481af0(void) {
-  u32 buf[12];
+  uptr buf[12];
   memset(buf, 0, sizeof(buf));
   *(f32 *)&buf[8] = 2.0f;
-  buf[0] = (u32)dat_009c621c;
-  buf[1] = (u32)FUN_004787b0;
-  buf[3] = (u32)FUN_004787a0;
-  buf[2] = (u32)Unk_00478800;
-  buf[5] = (u32)FUN_00478810;
-  buf[6] = (u32)FUN_0064f380;
-  buf[7] = (u32)FUN_0064f480;
-  buf[4] = (u32)FUN_00478900;
+  buf[0] = (uptr)dat_009c621c;
+  buf[1] = (uptr)FUN_004787b0;
+  buf[3] = (uptr)FUN_004787a0;
+  buf[2] = (uptr)Unk_00478800;
+  buf[5] = (uptr)FUN_00478810;
+  buf[6] = (uptr)FUN_0064f380;
+  buf[7] = (uptr)FUN_0064f480;
+  buf[4] = (uptr)FUN_00478900;
   FUN_006506c0(dat_0093d7b0, buf);
 }
 
@@ -1476,7 +1476,7 @@ void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
 void FUN_0047bad0(i32 unused, Unk47d2a0Packet *packet);
 void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw);
 void FUN_0047e7a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
-void FUN_0047e790(i32 unused, i32 a);
+void FUN_0047e790(i32 unused, iptr a);
 void FUN_0047f9b0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 draw);
 void FUN_0047f770(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt);
 void FUN_0047f700(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet);
@@ -1590,10 +1590,10 @@ void FUN_004785a0(char *obj) {
   i32 count = 0;
   if (obj != 0) {
     if (((WORLDINFO_s *)obj)->f_53c0 == 0) {
-      u32 p = (((WORLDINFO_s *)obj)->buf104.addr + 3) & ~3u;
+      uptr p = (((WORLDINFO_s *)obj)->buf104.addr + 3) & ~3u;
       ((WORLDINFO_s *)obj)->buf104.addr = p;
       if (p + 0x6c <= ((WORLDINFO_s *)obj)->bufEnd108.addr) {
-        *(u32 *)&((WORLDINFO_s *)obj)->f_53c0 = p;
+        *(uptr *)&((WORLDINFO_s *)obj)->f_53c0 = p;
         ((WORLDINFO_s *)obj)->buf104.addr = p + 0x6c;
       }
     }
@@ -2398,7 +2398,7 @@ extern nuvec_s g_unk0093dd50;
 struct GAMEMESSAGE_s;
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, unsigned char red,
                      unsigned char green, unsigned char blue, float field_0xd4);
-int FUN_0064e810(int unused, f32 *p);
+int FUN_0064e810(iptr unused, f32 *p);
 void FUN_0064ef10(i32 count, i32 id);
 
 // FUNCTION: LEGOBATMAN 0x0047a600
@@ -2493,7 +2493,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
         NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
         GameAudio_PlaySfx(0x39, 0, 0, 0);
       }
-      if (FUN_0064e810((int)pkt, (f32 *)stage) == 1) {
+      if (FUN_0064e810((iptr)pkt, (f32 *)stage) == 1) {
         char text[8];
         NuSPrintf(text, "%i/%i", g_unk00ad1274, raw[0xc3]);
         AddFancyMessage(text, 0.0f, -g_unk00966b50, g_unk00966b50, 0.5f, 0, 0);

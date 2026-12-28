@@ -14,7 +14,7 @@ struct NUMEMHIGHBLOCK {
 static NUMEMHIGHBLOCK *freep;
 
 // FUNCTION: LEGOBATMAN 0x006d4410
-void NuAllocHighInit(u32 buffer, u32 size) {
+void NuAllocHighInit(uptr buffer, u32 size) {
   // The masks are the original's (it never rounded correctly).
   if (buffer & 15) {
     buffer = (buffer - 1) & 15;

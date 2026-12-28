@@ -2171,13 +2171,13 @@ void *memcard_savedatabuffer;
 // GLOBAL: LEGOBATMAN 0x00ad7414
 extern i32 memcard_autosave;
 // GLOBAL: LEGOBATMAN 0x00ad741c
-i32 g_saveUnk00ad741c;
+iptr g_saveUnk00ad741c;
 
 // Batman's version: no header data, at most 6 slots.
 // FUNCTION: LEGOBATMAN 0x006c1590
 extern "C" void SaveSystemInitialiseEx(i32 slots, SAVE_HASH_FN make_save_hash,
                                        void *save, i32 save_size, i32 arg5,
-                                       i32 arg6) {
+                                       iptr arg6) {
   SAVESLOTS = slots;
   if (slots >= 6)
     SAVESLOTS = 6;
@@ -2537,7 +2537,7 @@ extern "C" void Text3DStringEncode(char *source, u16 *destination) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006c1e80
-extern "C" void TextRegisterButtonMapFn(i32 v) {
+extern "C" void TextRegisterButtonMapFn(iptr v) {
   if (v) {
     buttonmapfn = (void (*)(char *, char *))v;
   }
@@ -3287,7 +3287,7 @@ void DrawMessageBox(i32 unused, f32 x, f32 y, f32 width, f32 height) {
 void Unk_006c3790(i32 value) { TextPrintMode = value; }
 
 // FUNCTION: LEGOBATMAN 0x006c37a0
-void SetUnk00ad7448(i32 v) { SmartTextFont = (VUFNT *)v; }
+void SetUnk00ad7448(iptr v) { SmartTextFont = (VUFNT *)v; }
 
 // FUNCTION: LEGOBATMAN 0x006c37b0
 void FUN_006c37b0(void *font) { (*(void **)&QFont2D) = font; }
@@ -3638,7 +3638,7 @@ void Unk_006c4000(void) {}
 void Unk_006c4010(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006c4020
-extern "C" char *getbutton(int ctrl, int pad0, int pad1) {
+extern "C" char *getbutton(int ctrl, iptr pad0, iptr pad1) {
   char a[32] = "";
   char b[32] = "";
   int p0 = NuPadGetPort(0);
@@ -3975,7 +3975,7 @@ extern u16 *g_txt_GEN_BACK;
 extern f32 g_unk0099f02c;
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
 extern "C" i32 PcInput_PortIsUC(i32 port);
-extern "C" i32 PcInput_GetValue_0051ff60();
+extern "C" iptr PcInput_GetValue_0051ff60();
 
 // FUNCTION: LEGOBATMAN 0x006c48f0
 void DrawMenuButtonPromptsEx(i32 confirm, i32 cancel, i32 flags, i32 enabled,

@@ -50,7 +50,7 @@ struct CHEAT_s;
 struct nuvec_s;
 struct WORLDINFO_s;
 struct GameObject_s;
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect(iptr *handle, i32 effect, nuvec_s *position,
                                i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
@@ -60,7 +60,7 @@ void FUN_004e2810(u8 *desc, u8 *target, u8 *owner) {
     i32 i;
     for (i = 0; i < 3; i++) {
       u16 e = *(u16 *)(desc + 0x10c + i * 2);
-      i32 handle = -1;
+      iptr handle = -1;
       if (e != 0xffff) {
         AddFiniteShotDebrisEffect(&handle, (i16)e, (nuvec_s *)(target + 0x30),
                                   1);

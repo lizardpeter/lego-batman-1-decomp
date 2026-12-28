@@ -806,12 +806,12 @@ void FUN_0063f0f0(void) {
   nuvec_s pos;
   f32 target;
   blk.active = 0;
-  if (((i32)g_unk00acb71c) != 0) {
+  if (((iptr)g_unk00acb71c) != 0) {
     blk.f4 = g_unk00965928;
   } else {
     blk.f4 = 1;
   }
-  blk.f5 = (((i32)g_unk00acb71c) == 0);
+  blk.f5 = (((iptr)g_unk00acb71c) == 0);
   if (CutSceneCameraCTRL == 0 && g_unk00ad7558 <= 0) {
     if (Players_AveragePos(&pos, 0) != 0 || editor_active != 0) {
       if (g_unk00ad0bc8 != 0) {
@@ -878,7 +878,7 @@ static i32 FUN_0063f480(nuvec_s *out, f32 *min_val) {
   *out = nuvec_zero;
   *min_val = -1.0f;
   i32 n = 0;
-  for (void **pp = (void **)Player; (i32)pp < (i32)(((void **)Player) + 2);
+  for (void **pp = (void **)Player; (iptr)pp < (iptr)(((void **)Player) + 2);
        pp++) {
     if (*pp != 0 && (((Unk63f480Player *)*pp)->flags & 0x80) != 0) {
       NuVecAdd(out, out, &((Unk63f480Player *)*pp)->pos);
@@ -968,7 +968,7 @@ void SetShadowLight(void) {
   __declspec(align(16)) NUVEC4 view_direction;
   f32 secondary_strength;
   void *camera;
-  if (((i32)g_unk00acb71c) != 0) {
+  if (((iptr)g_unk00acb71c) != 0) {
     NUMTX *current = (NUMTX *)NuCameraGetAxes();
     center.x = (f64)current->m20 * 2.0 + current->m30;
     center.y = (f64)current->m21 * 2.0 + current->m31;
@@ -1002,7 +1002,7 @@ void SetShadowLight(void) {
   i32 alternate = SHADOW_WORLD != NULL && SHADOW_WORLD->area != NULL &&
                   (SHADOW_WORLD->area->flags & 0x100) != 0 &&
                   (SHADOW_WORLD->current_level->flags & 0x400) == 0;
-  if (((i32)g_unk00acb71c) != 0) {
+  if (((iptr)g_unk00acb71c) != 0) {
     direction = SHADOW_WORLD->shadow_editor_5284_->direction;
     secondary_strength = SHADOW_WORLD->shadow_editor_5284_->secondary_strength;
     eye = center;
@@ -1026,7 +1026,7 @@ void SetShadowLight(void) {
   if (alternate) {
     secondary_strength = 0.5f;
   }
-  if (((i32)g_unk00acb71c) != 0) {
+  if (((iptr)g_unk00acb71c) != 0) {
     char *game_cam = (char *)GameCam;
     f32 forward_y = ((GAMECAMERA_s *)game_cam)->render_mtx.m21;
     f32 forward_z = ((GAMECAMERA_s *)game_cam)->render_mtx.m22;
@@ -1050,7 +1050,7 @@ void SetShadowLight(void) {
   f32 weight32 = weight;
   NuPowCached(weight32, g_unk00965940);
   f32 splits[3];
-  if (((i32)g_unk00acb71c) != 0) {
+  if (((iptr)g_unk00acb71c) != 0) {
     splits[0] = ((nucamera_s *)pNuCam)->near_clip;
     splits[1] = SHADOW_WORLD->shadow_editor_5284_->distance20;
   } else {
@@ -1164,10 +1164,10 @@ struct LightView_0063fc00 {
   u8 flags;
 };
 
-extern "C" i32 rtlFindByUserId(char *entries, u32 user_id);
+extern "C" i32 rtlFindByUserId(char *entries, uptr user_id);
 
 // FUNCTION: LEGOBATMAN 0x0063fbc0
-char *RtlFindEntryByUserId(u32 user_id) {
+char *RtlFindEntryByUserId(uptr user_id) {
   char *entries = ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->entries_2af4;
   i32 idx = rtlFindByUserId(
       ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->entries_2af4, user_id);
@@ -1233,7 +1233,7 @@ void Unk_0063fc50(Unk_0063fc50Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0063fc80
-void FUN_0063fc80(Unk_0063fc80Owner *o, Unk_0063fc80Src *s, i32 id) {
+void FUN_0063fc80(Unk_0063fc80Owner *o, Unk_0063fc80Src *s, iptr id) {
   if (o->set) {
     for (i32 i = 0; i < o->set->count; i++) {
       if (o->set->ids[i] == id) {
@@ -1709,7 +1709,7 @@ void Particles_Load(WORLDINFO_s *world, char **debris_name, i32 count,
                                debris_name, world->page_pp);
 }
 
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 
 // The carried object's view of the +0x9bc pointer.
 struct SUPERCARRYOBJ_s {
@@ -1795,7 +1795,7 @@ void FUN_00642510(WORLDINFO_s *w) {
 
 // FUNCTION: LEGOBATMAN 0x00642590
 void Particles_SetDebrisAlwaysOn(char *name, i32 on) {
-  i32 handle = LookupDebrisEffectPageOnly(
+  iptr handle = LookupDebrisEffectPageOnly(
       name, ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->page);
   if (handle != -1) {
     if (on != 0)

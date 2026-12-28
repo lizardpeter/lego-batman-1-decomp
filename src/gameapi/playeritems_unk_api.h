@@ -50,9 +50,9 @@ i32 Unk005f1fa0(GameObject_s *obj);
 i32 FUN_005f1ff0(char *o);
 i32 FUN_005f23e0(char *obj);
 i32 FUN_005f2420(char *obj);
-i32 PlayerItems_DropCurrentItem(GameObject_s *obj, i32 a, nuvec_s *v);
+iptr PlayerItems_DropCurrentItem(GameObject_s *obj, i32 a, nuvec_s *v);
 void PlayerItems_Consume(GameObject_s *obj, u8 amount);
-i32 FUN_005f4550(GameObject_s *a, u8 *b, i32 c);
+iptr FUN_005f4550(GameObject_s *a, u8 *b, i32 c);
 void FUN_005f4e00(GameObject_s *obj);
 i32 FUN_005f5350(GameObject_s *obj, Unk5f5350TgtA *a, Unk5f5350TgtB *b);
 i32 GizmoPickup_BeenTurnedOn(Unk_WorldInfo5220Entry *pickup);
@@ -61,7 +61,7 @@ Pk635180Ent *GizmoPickup_InBox(Pk635180Area *area, i32 player, f32 *centre,
 void ResetCoinPacket(COINPACKET_s *packet);
 void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions,
                     f32 icon_phase, i32 red, i32 green, i32 blue);
-i32 CanDrawCoins(u32 arg);
+i32 CanDrawCoins(uptr arg);
 void AddMiscPickups(nuvec_s *pos, i32 d, i32 type, i32 b, i32 e);
 void GizmoPickups_Update(WORLDINFO_s *o, void *, f32);
 GameObject_s *CharPlatform_FindObjFromPlatID(CharPlatformSys *sys, i32 plat_id);

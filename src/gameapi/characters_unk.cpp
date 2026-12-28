@@ -97,7 +97,7 @@ i32 Unk_0061f150(i32 idx) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0061f190
-i32 CharIDFromName(char *name) {
+iptr CharIDFromName(char *name) {
   for (i32 i = 0; i < CHARCOUNT; i++) {
     if (NuStrICmp(CDataList[i].file, name) == 0) {
       return i;
@@ -182,7 +182,7 @@ void CharScenes_Init(VARIPTR *buf, VARIPTR *buf_end) {
   i32 size = CHARCOUNT * sizeof(CHARSCENE);
   CHARSCENE *area = (CHARSCENE *)((buf->addr + 3) & ~3);
   CharScene_Area = area;
-  buf->addr = (u32)area + size;
+  buf->addr = (uptr)area + size;
   memset(area, 0, size);
 }
 
@@ -315,7 +315,7 @@ void IconScenes_Init(char *path, VARIPTR *buf, VARIPTR *buf_end) {
   i32 size = CHARCOUNT * sizeof(NUGSCN *);
   NUGSCN **table = (NUGSCN **)((buf->addr + 3) & ~3);
   IconScene = table;
-  buf->addr = (u32)table + size;
+  buf->addr = (uptr)table + size;
   memset(table, 0, size);
 
   if (path != NULL && NuStrLen(path) < 0x40)
@@ -576,7 +576,7 @@ void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     i32 strip;
     APICHARACTERMODELLIST_s *model;
 
-    if ((i32)CutScenePlayer_Active() != 0 && area != -1 &&
+    if ((iptr)CutScenePlayer_Active() != 0 && area != -1 &&
         !(ADataList[area].flags & 0x40))
       strip = 1;
     else
@@ -794,7 +794,7 @@ void Unk_InlineUser_characters_unk(f32 *v, f32 a, i32 i) {
 
 
 // FUNCTION: LEGOBATMAN 0x00620410
-void CharacterBitsAlloc(u32 *cursor) {
+void CharacterBitsAlloc(uptr *cursor) {
   *cursor = (*cursor + 3) & ~3;
   g_unk00acb840 = (u32 *)*cursor;
   *cursor += 0x2c;

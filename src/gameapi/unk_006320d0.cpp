@@ -261,7 +261,7 @@ void Rail_ClearRailSpecials(EntryList00632630 *list, i32 index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00632630
-void Rail_SetRailSpecial(EntryList00632630 *list, i32 index, u32 *pos) {
+void Rail_SetRailSpecial(EntryList00632630 *list, iptr index, u32 *pos) {
   if (list && index >= 0 && index <= list->count) {
     if (NuSpecialExistsFn((nuhspecial_s *)pos)) {
       list->entries[index].prev = list->entries[index].cur;
@@ -271,7 +271,7 @@ void Rail_SetRailSpecial(EntryList00632630 *list, i32 index, u32 *pos) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006326a0
-void Rail_SetJump(List006326a0 *list, i32 index, i32 on) {
+void Rail_SetJump(List006326a0 *list, iptr index, i32 on) {
   if (list && index >= 0 && index <= list->count) {
     ((ListEntry006326a0 *)(list->entries + index * 0xa84))->bit1 = (on != 0);
   }
@@ -378,22 +378,22 @@ void DrawRailSparks(List006326a0 *list, i32 index, char *obj) {
   }
   if ((mask & 1) && ((GameObject_s *)obj)->model->f_1c != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->effects->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[2].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 2) && ((GameObject_s *)obj)->model->f_20 != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->effects->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[3].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 4) && ((GameObject_s *)obj)->model->f_24 != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->effects->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[4].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 8) && ((GameObject_s *)obj)->model->f_28 != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->effects->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[5].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
   if (mask != 0) {

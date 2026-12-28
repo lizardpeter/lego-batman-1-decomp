@@ -131,7 +131,7 @@ struct GRABBER_s {
     u32 flags; // 0x694
     struct {
       u32 flags_lo : 4;
-      u32 rotate : 1; // 0x10
+      uptr rotate : 1; // 0x10
     } bits;
   };
   i16 sfx[7]; // 0x698: idle, move, down, grab, drop, up, magnetattach
@@ -297,7 +297,7 @@ nufpcomjmp_s g_unk00962c48[25] = {
     {"sfx", (void (*)(NUFPAR *))Grab_sfx},
     {"drop_when_disabled", (void (*)(NUFPAR *))Grab_drop_when_disabled}};
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
 i32 GameAudio_GetSfxId(i32 sfx);
 
@@ -923,7 +923,7 @@ void Grabber_Draw(WORLDINFO_s *world) {
   }
   if (g->model != 0) {
     g->flags &= ~1;
-    (*(i32 *)&MakeLayerList) =
+    (*(iptr *)&MakeLayerList) =
         ((GAMECHARACTERDATA_s *)GCDataList)[g->model->model_id].make_layer_list;
     if (g->flags & 0x20) {
       g->model->hierarchy->suppress_shadow_points = 0;

@@ -225,7 +225,7 @@ void FindAnglesXY(NUVEC *, u16 *, u16 *);
 extern "C" i32 TerrainPlatId(void);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 
 struct bolt_s;
 // GLOBAL: LEGOBATMAN 0x00ac75c0
@@ -620,7 +620,7 @@ i32 Unk_005e9370(bolt_s *o) {
 }
 
 struct WORLDINFO_s;
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect(iptr *handle, i32 effect, nuvec_s *position,
                                i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
@@ -640,7 +640,7 @@ struct Unk5e95a0 {
 
 // FUNCTION: LEGOBATMAN 0x005e95a0
 void FUN_005e95a0(Unk5e95a0 *obj, nuvec_s *positions, i32 mode) {
-  i32 handle;
+  iptr handle;
   i32 i;
   i32 k;
   WorldInfo_CurrentlyActive();
@@ -825,7 +825,7 @@ static nugscn_s *BT_scene = 0;
 // GLOBAL: LEGOBATMAN 0x00ac75a8
 static WORLDINFO_s *BT_worldinfo = 0;
 // GLOBAL: LEGOBATMAN 0x00ac75ac
-i32 g_unk00ac75ac;
+iptr g_unk00ac75ac;
 // GLOBAL: LEGOBATMAN 0x00ac75a4
 static i32 BT_gdeb_moving_count;
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -1274,10 +1274,10 @@ extern APIDEBRISSYS_s *perm_debrissys;
 
 // FUNCTION: LEGOBATMAN 0x005e9790
 void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end) {
-  i32 file;
+  iptr file;
   i32 count;
   i32 inside;
-  i32 perm_debris;
+  iptr perm_debris;
   NUFPAR *parser;
 
   if (system != 0) {
@@ -1325,7 +1325,7 @@ void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end) {
                   }
                 } else if (NuStrICmp(parser->word_buf, "bolttype_start") == 0) {
                   inside = 1;
-                  perm_debris = ((i32)perm_debrissys);
+                  perm_debris = ((iptr)perm_debrissys);
                   BT_worldinfo = 0;
                   BT_scene = things_scene;
                   BT_bolttype = &BoltSys->types[BoltSys->count];
@@ -1817,7 +1817,7 @@ extern i32 Paused;
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00960564
@@ -2717,7 +2717,7 @@ i32 (*BoltInitSfxFn)(BoltObj_s *);
 
 
 struct PLAYERITEMTYPE_s;
-void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position,
+void AddFiniteShotDebrisEffect2(iptr *handle, i32 effect, NUVEC *position,
                                 NUVEC *emitter_momentum,
                                 NUVEC *particle_momentum, i32 count);
 struct GIZMOSYS_s;
@@ -2789,7 +2789,7 @@ void Bolt_Init(BOLT *bolt, NETMESSAGE &message) {
   i32 type_id;
   i32 hit_flags;
   NUVEC old_points[3];
-  i32 handle;
+  iptr handle;
   NUVEC offset;
   message.ReadS16(owner_index);
   message.Read(&position, 4, 3);

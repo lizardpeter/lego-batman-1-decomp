@@ -79,7 +79,7 @@ struct GameObject_s;
 struct GIZAIMESSAGE_s;
 typedef struct Unk_009ced8c_s { // size 0x28
   AILOCATOR_s *p0; // 0x0
-  u32 f_4; // 0x4
+  uptr f_4; // 0x4
   GIZMOBLOWUP_s *f_8; // 0x8
   GIZMOBLOWUP_s *pc; // 0xc
   GIZAIMESSAGE_s *p10; // 0x10

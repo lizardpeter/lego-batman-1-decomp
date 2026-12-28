@@ -12,8 +12,8 @@ struct Unk5a64b0Block {
 struct Unk5a64b0Entry {
   char *name;
   char pad4[0x94 - 4];
-  i32 name1;
-  i32 name2;
+  iptr name1;
+  iptr name2;
   i16 sfx1;
   i16 sfx2;
 };

@@ -23,7 +23,7 @@ Unk0062bff0Target *FUN_0062bff0(GameObject_s *o);
 Unk0062c240Target *FUN_0062c240(Unk0062c240Obj *o);
 Unk0062c340Target *Unk0062c340_Func(Unk0062c340 *p);
 Unk0062c4c0Target *FUN_0062c4c0(Unk0062c4c0Obj *o);
-void FUN_0062c880(char *obj, i32 a, i32 b);
+void FUN_0062c880(char *obj, iptr a, i32 b);
 void FUN_0062c8e0(char *arg);
 void Unk_0062d7b0(char *);
 void Mission_Clear(MISSIONSYS_s *ms);

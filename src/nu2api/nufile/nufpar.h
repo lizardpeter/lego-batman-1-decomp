@@ -9,7 +9,7 @@
 
 typedef struct nufpar_s {
   char *file_buf; // 0x0
-  int file_handle; // 0x4
+  iptr file_handle; // 0x4
   char file_name[0x100]; // 0x8
   char line_buf_store[0x402]; // 0x108
   char word_buf_store[0x402]; // 0x50a
@@ -18,8 +18,8 @@ typedef struct nufpar_s {
     i32 f90c; // 0x90c
   };
   char *word_buf; // 0x910
-  int line_buf_size; // 0x914
-  int word_buf_size; // 0x918
+  iptr line_buf_size; // 0x914
+  iptr word_buf_size; // 0x918
   int line_num; // 0x91c
   int line_pos; // 0x920
   int char_pos; // 0x924

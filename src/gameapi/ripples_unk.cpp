@@ -115,7 +115,7 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->ripple_effect_count > 0) {
     world->buf104.addr =
-        ((u32)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
+        ((uptr)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
     for (i32 i = 0; i < world->ripple_effect_count; i++)
       InitRippleMtl(world->ripple_effects[i].texture_name,
                     &world->ripple_effects[i].material, (i32 *)&world->buf104,
@@ -188,14 +188,14 @@ static void SetupMainPoolPtrs(RIPPLE_NODE *nodes, i32 count) {
 // FUNCTION: LEGOBATMAN 0x00655f40
 static RIPPLE_NODE *RippleAllocNodes(VARIPTR *buffer, i32 count) {
   RIPPLE_NODE *nodes = (RIPPLE_NODE *)((buffer->addr + 127) & ~127u);
-  buffer->addr = (u32)nodes + count * sizeof(*nodes);
+  buffer->addr = (uptr)nodes + count * sizeof(*nodes);
   return nodes;
 }
 
 // FUNCTION: LEGOBATMAN 0x00655f50
 RIPPLE_NODE **__fastcall RippleAllocEraseList(VARIPTR *buffer, i32 count) {
   RIPPLE_NODE **erase_list = (RIPPLE_NODE **)((buffer->addr + 3) & ~3u);
-  buffer->addr = (u32)(erase_list + count);
+  buffer->addr = (uptr)(erase_list + count);
   return erase_list;
 }
 
@@ -222,7 +222,7 @@ void RippleReset(RIPPLE_SET *set) {
 // FUNCTION: LEGOBATMAN 0x00655f90
 RIPPLE_SET *__fastcall RippleAllocSet(VARIPTR *buffer) {
   RIPPLE_SET *set = (RIPPLE_SET *)((buffer->addr + 3) & ~3u);
-  buffer->addr = (u32)(set + 1);
+  buffer->addr = (uptr)(set + 1);
   return set;
 }
 
@@ -545,7 +545,7 @@ static f32 NuSinApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00656740
 static f32 NuCosApprox(i32 angle);
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // WORLDINFO +0x53b4
 class LightningManager {
@@ -559,7 +559,7 @@ public:
   i8 strike_count; // 0x03
   u8 pad4[0xcc - 4];
   struct {
-    i32 frame;
+    iptr frame;
     u8 pad4[0x18 - 4];
   } strikes[32]; // 0xcc
 };
@@ -570,7 +570,7 @@ public:
 void LMC_AddCutSceneStrike(NUFPAR *parser) {
   nuhspecial_s special;
   WORLDINFO_s *world = WorldInfo_CurrentlyLoading();
-  i32 frame = -1;
+  iptr frame = -1;
   char *special_name = NULL;
   while (NuFParGetWord(parser)) {
     if (NuStrIStr(parser->word_buf, "frame") != NULL)

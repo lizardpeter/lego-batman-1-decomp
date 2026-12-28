@@ -94,10 +94,10 @@ typedef struct AREADATA_s {
   u8 pad_96[0x98 - 0x96];
   union {
     i32 true_hero_targets[2]; // 0x98, indexed by FreePlay (TrueHeroBarActive)
-    i32 story_coins; // 0x98
+    iptr story_coins; // 0x98
     struct {
       u32 f_98; // 0x98
-      i32 freeplay_coins; // 0x9c
+      iptr freeplay_coins; // 0x9c
     };
     struct {
       u8 pad_98[0x9c - 0x98];
@@ -112,10 +112,10 @@ typedef struct AREADATA_s {
     void *alternatives; // 0xa4
     u32 f_a4; // 0xa4
   };
-  u32 f_a8; // 0xa8
+  uptr f_a8; // 0xa8
   union {
     APICHARACTERMODELLIST_s *hub_ids; // 0xac
-    u32 f_ac; // 0xac
+    uptr f_ac; // 0xac
   };
   void *player_item_types; // 0xb0
   u32 coin_total; // 0xb4

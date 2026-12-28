@@ -26,10 +26,7 @@ typedef struct HUBAREAINFO_s {
   u8 f_1c; // 0x1c
   u8 b1d; // 0x1d
   u8 pad_1e[0x20 - 0x1e];
-  union {
-    AREADATA_s *areadata; // 0x20
-    AREADATA_s *areadata_20; // 0x20
-  };
+  AREADATA_s *areadata; // 0x20
   GIZMO_s *gizmo_ptr; // 0x24
   union {
     nuhspecial_s *sp_dummy[3]; // 0x28, an nuhspecial_s

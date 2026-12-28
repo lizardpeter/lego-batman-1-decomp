@@ -633,7 +633,7 @@ u32 PC_CONTROL_SCREEN::HashString(const char *string) {
   if (!count) {
     return 0;
   }
-  i32 prefix = (u32)string & 3;
+  iptr prefix = (uptr)string & 3;
   if (prefix > count) {
     prefix = count;
   }
@@ -943,7 +943,7 @@ i32 PC_CtrlConfigGetPlayerPort(i32 player) {
 
 extern "C" struct KNOWNJOYPADMAPPINGS *PcInput_FindConfig(u8 mask, i32 port,
                                                           i32 key);
-extern "C" i32 PcInput_GetValue_0051ff80();
+extern "C" iptr PcInput_GetValue_0051ff80();
 extern "C" i32 PcInputIsMouseDevice(i32 port);
 extern "C" i32 PcInputIsJoystickDevice(i32 port);
 

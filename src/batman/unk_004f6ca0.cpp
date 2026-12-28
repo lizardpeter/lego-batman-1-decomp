@@ -210,8 +210,8 @@ i32 FUN_004f4680(u32 *p, i32 a) {
 // FUNCTION: LEGOBATMAN 0x004f46c0
 void FindSpecialSlots(void) {
   nuhspecial_s *out = g_unk009ccee0;
-  i32 name = (i32)g_unk009440e8;
-  for (; name < (i32)g_unk009440e8 + 0x40; name += 0x20, out++) {
+  iptr name = (iptr)g_unk009440e8;
+  for (; name < (iptr)g_unk009440e8 + 0x40; name += 0x20, out++) {
     memset(out, 0, sizeof(*out));
     if (g_unk009ccedc != 0) {
       NuSpecialFind((nugscn_s *)g_unk009ccedc, (nuhspecial_s *)out,
@@ -533,7 +533,7 @@ struct ShBase {
 };
 struct ShQ {
   char pad0[0x18];
-  i32 *recs;
+  iptr *recs;
   char pad1c[0x25];
   u8 f41;
 };
@@ -763,7 +763,7 @@ void FUN_004f5d40() {
     if (s->p != 0)
       NuHGobjDestroy(s->p);
     s++;
-  } while ((i32)s < (i32)(((Slot944158 *)&g_unk00944158) + 4));
+  } while ((iptr)s < (iptr)(((Slot944158 *)&g_unk00944158) + 4));
   if (g_unk009ccef8 != 0) {
     NuGScnRemove((Unk007325c0Obj *)g_unk009ccef8);
     g_unk009ccef8 = 0;
@@ -910,14 +910,14 @@ void Unk_004f5ae0(void) {
           0, 0, 0x2800, 0xe00,
           (u32)((1.0 - (((F90View *)g_unk009ccf0c)->f90 - 1.0) / 29.0) * 128.0)
               << 24,
-          (numtl_s *)((i32)g_unk00a97cf0));
+          (numtl_s *)((iptr)g_unk00a97cf0));
     } else {
       f32 e = ((F8View *)g_unk009ccf08)->f8 - lim;
       if (((F90View *)g_unk009ccf0c)->f90 > e) {
         NuRndrRect2di(
             0, 0, 0x2800, 0xe00,
             (u32)(((((F90View *)g_unk009ccf0c)->f90 - e) / lim) * 128.0) << 24,
-            (numtl_s *)((i32)g_unk00a97cf0));
+            (numtl_s *)((iptr)g_unk00a97cf0));
       } else {
         FUN_0061ce10(&g_unk009ccf08);
       }
@@ -1001,16 +1001,16 @@ i32 rtlInitDynamic(VARIPTR *buffer, VARIPTR end, i32 max_lights);
 void DebrisSetup(VARIPTR *buffer, VARIPTR buffer_end, char *texture_name,
                  i32 chunk_count, i32 key_count, i32 effect_count);
 void Unk_SetGlobal_00560ba0(i32 v);
-void Unk_SetGlobal_0055fe60(i32 v);
+void Unk_SetGlobal_0055fe60(iptr v);
 void edgraSetup(VARIPTR *buffer, VARIPTR *end, i32 clumps,
                 i32 individual_clumps, i32 units_per_clump);
-extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d);
+extern "C" void NuLgtSetArcMat(iptr mat, f32 a, f32 b, f32 c, f32 d);
 void FUN_006e6fc0();
 void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end);
 void FUN_00562be0(void);
 int NuFileExists(char *name);
 struct APIDEBRISSYS_s;
-void FUN_005d8480(u32 *cursor, void *tex, char *path);
+void FUN_005d8480(uptr *cursor, void *tex, char *path);
 void FUN_005ff920(char *name, VARIPTR *buffer, void **tex);
 void FUN_00649e40(void *a, u32 *cursor, i32 *c);
 void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end);
@@ -1253,7 +1253,7 @@ void LoadPerm1(void) {
               0xc0);
   Unk_SetGlobal_00560ba0(0);
   debris_thinning_level = 1.0f;
-  Unk_SetGlobal_0055fe60((i32)(NUVEC *)&global_camera.mtx.m30);
+  Unk_SetGlobal_0055fe60((iptr)(NUVEC *)&global_camera.mtx.m30);
   if (Grass_Available != 0)
     edgraSetup(&permbuffer_ptr, *(VARIPTR **)&permbuffer_end, 0x80, 0x10, 0x20);
   g_unk009cd0cc = NuMtlCreateEx(1, 10);
@@ -1274,7 +1274,7 @@ void LoadPerm1(void) {
   g_unk009cd0cc->tex_id = DebMat[5]->tex_id;
   g_unk009cd0cc->attribs.word2 = (g_unk009cd0cc->attribs.word2 & ~2u) | 1u;
   NuMtlUpdate(g_unk009cd0cc);
-  NuLgtSetArcMat((i32)g_unk009cd0cc, 0.0f, 0.50390625f, 0.25f, 0.5625f);
+  NuLgtSetArcMat((iptr)g_unk009cd0cc, 0.0f, 0.50390625f, 0.25f, 0.5625f);
   FUN_006e6fc0();
   ((void (*)(i32, variptr_u *, variptr_u *))InitParts)(0x40, &permbuffer_ptr,
                                                        &permbuffer_end);
@@ -1285,7 +1285,7 @@ void LoadPerm1(void) {
   NuStrCpy(path, "stuff\\char.ptl");
   if (NuFileExists(path) != 0)
     g_unk009665e8 = edppLoadPage(path, 5, NULL);
-  (*(i32 *)&perm_debrissys) = (i32)InitGameDebris(
+  (*(iptr *)&perm_debrissys) = (iptr)InitGameDebris(
       &permbuffer_ptr, &permbuffer_end, 0x190, 0x89, g_unk0093a4d0, 0);
   FUN_005d8480((u32 *)&permbuffer_ptr, *(void **)&permbuffer_end,
                "stuff\\streak.pnt");
@@ -1358,7 +1358,7 @@ extern numtl_s *g_unk00a97ce8;
 // FUNCTION: LEGOBATMAN 0x004f6860
 void FUN_004f6860(i32 unused, i32 unused2, f32 v) {
   u32 c = ((u32)(i32)(v * 100.0) << 24) | 0xffffff;
-  NuRndrRect2di(0, 0, 0x2800, 0xe20, c, (numtl_s *)((i32)g_unk00a97ce8));
+  NuRndrRect2di(0, 0, 0x2800, 0xe20, c, (numtl_s *)((iptr)g_unk00a97ce8));
 }
 
 void Text_LoadFont(char *path, variptr_u *buf, variptr_u *buf_end);
@@ -1429,22 +1429,22 @@ Unk4f6a50 *Unk4f6a50::FUN_004f6a50() {
 struct Unk4f6ad0 {
   int f0, f4, f8;
   char b0[0x22c];
-  int f238, f23c, f240, f244, f248, f24c, f250;
+  iptr f238, f23c, f240, f244, f248, f24c, f250;
   char f254;
   char pad255[3];
   char b258[0x22c];
   int f484;
-  void FUN_004f6ad0(int *cursor, int unused, int size);
+  void FUN_004f6ad0(int *cursor, iptr unused, int size);
 };
 // FUNCTION: LEGOBATMAN 0x004f6ad0
-void Unk4f6ad0::FUN_004f6ad0(int *cursor, int unused, int size) {
+void Unk4f6ad0::FUN_004f6ad0(int *cursor, iptr unused, int size) {
   *cursor = (*cursor + 0xf) & ~0xf;
   f238 = *cursor;
   *cursor += size;
   f23c = *cursor;
   int *a = &f238;
-  f240 = (int)a;
-  f244 = (int)&f23c;
+  f240 = (iptr)a;
+  f244 = (iptr)&f23c;
   f24c = 0;
   f250 = f23c - *a;
   f4 = 0;
@@ -2015,7 +2015,7 @@ void NuStringFilterLoad(char *path, VARIPTR *buf, VARIPTR buf_end);
 nusound_filename_info_s *ConfigureMusic(char *file, VARIPTR *bufferStart,
                                         VARIPTR *bufferEnd);
 void InitSfx(VARIPTR *cursor, VARIPTR end, const char *file);
-void FUN_005a5470(i32 a, i32 b);
+void FUN_005a5470(iptr a, i32 b);
 void FUN_004a77c0(u32 *p);
 void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end,
                               i32 max, i32 name_table_size);
@@ -2035,7 +2035,7 @@ CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start,
 void CharScenes_Init(VARIPTR *buf, VARIPTR *buf_end);
 void IconScenes_Init(char *path, VARIPTR *buf, VARIPTR *buf_end);
 void MiniKits_Init(VARIPTR *buffer, VARIPTR *end);
-void CharacterBitsAlloc(u32 *cursor);
+void CharacterBitsAlloc(uptr *cursor);
 void CheatSys_Init(CHEATENTRY_s *list);
 LEVELDATA_s *Levels_ConfigureList(char *path, VARIPTR *buffer,
                                   VARIPTR *buffer_end, i32 max_count,
@@ -2068,8 +2068,8 @@ void Unk_00674c30(void);
 void Unk_004db8e0(void);
 void PcControlRegister(PC_CONTROL_CONFIG *config, VARIPTR *buffer,
                        VARIPTR *end);
-extern "C" i32 PcInput_SetValue_0051dfd0(i32 value);
-void PcInput_SetValue_0051ff70(i32 v);
+extern "C" iptr PcInput_SetValue_0051dfd0(iptr value);
+void PcInput_SetValue_0051ff70(iptr v);
 void FUN_004f6860(i32 unused, i32 unused2, f32 v);
 i32 PcInputCommandAllowed(i32 port, i32 command);
 void FUN_00408830(i32 v);
@@ -3565,7 +3565,7 @@ void Unk_004f7d80(i32 show_legal) {
   SfxSetFileTable((sfx_file_info_s *)g_unk00a958fc);
   InitSfx(THINGS_BUF, permbuffer_end, "Audio\\Audio.cfg");
   g_unk009cced8 = 1;
-  FUN_005a5470((i32)THINGS_BUF, *(i32 *)THINGS_END);
+  FUN_005a5470((iptr)THINGS_BUF, *(i32 *)THINGS_END);
   OldLevelHackData = GameBufferAlloc(THINGS_BUF, THINGS_END, 0x80);
   LevelHackData = GameBufferAlloc(THINGS_BUF, THINGS_END, 0x80);
   LevelHackDataSize = 0;
@@ -3587,7 +3587,7 @@ void Unk_004f7d80(i32 show_legal) {
                            0x1f40);
   LevelSplines_InitForGame(g_unk009381d8);
   LoadPermLoadSaveIconScene();
-  g_unk00944054->FUN_004f6ad0((int *)THINGS_BUF, (int)THINGS_END, 0x200);
+  g_unk00944054->FUN_004f6ad0((int *)THINGS_BUF, (iptr)THINGS_END, 0x200);
   GameThingManager_Create();
   RegisterLswGizmoTypes(THINGS_BUF, THINGS_END);
   GameAnimSys_AllocateLevelProgressData(THINGS_BUF, THINGS_END, 0x280, 0xc);
@@ -3656,8 +3656,8 @@ void Unk_004f7d80(i32 show_legal) {
   config.play_sound = FUN_00408830;
   config.blocked_keys = (const char *)keys;
   PcControlRegister(&config, THINGS_BUF, THINGS_END);
-  PcInput_SetValue_0051dfd0((i32)_UCToString);
-  PcInput_SetValue_0051ff70((i32)PcInputCommandAllowed);
+  PcInput_SetValue_0051dfd0((iptr)_UCToString);
+  PcInput_SetValue_0051ff70((iptr)PcInputCommandAllowed);
   permbuffer_ptr.void_ptr = (void *)((permbuffer_ptr.addr + 0xf) & ~0xf);
   g_unk00944098 = 1;
 }

@@ -60,7 +60,7 @@ struct Unk00731760Scene {
 extern i32 g_unk029ee878;
 // nu3d_pc_includes.cpp owns the 16 stages. Specifying the outer bound here
 // changes the x87 load order in NuMainFilterGen::render under VC8.
-extern u32 PCDeviceSamplerInvalidation[][2];
+extern uptr PCDeviceSamplerInvalidation[][2];
 
 // The Mac symbols call this nueffecttex_s. The fields are local names,
 // based on the PC create, resize and sampler functions. The 32 slots

@@ -47,7 +47,7 @@ void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void Hint_SetComplete(i32 id);
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960ea0
 extern i32 g_unk00960ea0;
 
@@ -360,7 +360,7 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
   }
   f32 *pos = &((GameObject_s *)obj)->pos_80[0];
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->game_debris_sys_138->entries +
+      *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries +
                0x640),
       (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
   if (((GameObject_s *)obj)->f988 < 0.0f) {
@@ -368,10 +368,10 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
       obj[0x9db] = (char)0xff;
     ((GameObject_s *)obj)->flags1418 &= 0xffffbfff;
     List00430f60Add(
-        (Sys004316f0 *)*(i32 *)&((WORLDINFO_s *)WORLD)->f5300,
+        (Sys004316f0 *)*(iptr *)&((WORLDINFO_s *)WORLD)->f5300,
         (Src00430f60 *)&((GameObject_s *)obj)->base[56]);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->game_debris_sys_138->entries +
+        *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries +
                  0x62c),
         (nuvec_s *)pos, 0x43, FRAMETIME, 0, 0, 0);
   }

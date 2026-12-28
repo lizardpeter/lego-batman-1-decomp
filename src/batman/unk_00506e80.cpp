@@ -504,7 +504,7 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
   g_unk009ca23c.f_0_2[3] = GizmoBlowUp_FindByName(world, "boss_blowup1");
   nuinstanim_s **anim = g_unk507d70_anims;
   Unk507d70Turret *turret = ((Unk507d70Turret *)&g_unk009ceaf0);
-  for (nuhspecial_s *beam = LevHSpecial; (i32)beam < (i32)(LevHSpecial + 3);
+  for (nuhspecial_s *beam = LevHSpecial; (iptr)beam < (iptr)(LevHSpecial + 3);
        beam++, turret++, anim++) {
     if (turret->turret != 0 && NuSpecialExistsFn(&turret->detect) &&
         NuSpecialExistsFn(beam) && *anim != 0) {
@@ -634,8 +634,8 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
         packet->field_08 += FRAMETIME;
         GIZAIMESSAGE_s *attack =
             ((GIZAIMESSAGE_s *)g_unk507d70_attack_message);
-        if ((attack->value == 1.0f && (i32)entry->target == world->aiSys2bf8->f1698) ||
-            (attack->value == 2.0f && (i32)entry->target == world->aiSys2bf8->f169c)) {
+        if ((attack->value == 1.0f && (iptr)entry->target == world->aiSys2bf8->f1698) ||
+            (attack->value == 2.0f && (iptr)entry->target == world->aiSys2bf8->f169c)) {
           *(void **)&entry->packet->field_84 = g_unk009ca23c.f_c;
           entry->packet->field_04 = 1;
         } else {
@@ -732,7 +732,7 @@ i32 NastySewersA_DiscoOn() {
       (((GIZOBSTACLE_s *)g_fa0.f_0[0])->flags & 1)) {
     AIAREA_s *e = (*(AIAREA_s **)g_unk009ca160);
     for (Unk508840Player **pp = (Unk508840Player **)Player;
-         (i32)pp < (i32)(((Unk508840Player **)Player) + 8); pp++) {
+         (iptr)pp < (iptr)(((Unk508840Player **)Player) + 8); pp++) {
       Unk508840Player *p = *pp;
       if (p != 0 && (p->f1fc & 0x1000)) {
         if ((1ULL << (((char *)e - e->system->f244) >> 6)) & p->f278) {

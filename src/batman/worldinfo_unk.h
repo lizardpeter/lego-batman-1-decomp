@@ -57,11 +57,11 @@ struct Unk_WorldInfo5220Entry { // GIZMOPICKUP_s
 struct Unk_WorldInfo5220 {
   union {
     Unk_WorldInfo5220Entry *list; // 0x0
-    int a; // 0x0
+    iptr a; // 0x0
   };
   union {
     Unk_WorldInfo5220Entry *temp_list; // 0x4
-    int b; // 0x4
+    iptr b; // 0x4
   };
   i32 count; // 0x8
   u8 padc[0x10 - 0xc]; // 0xc
@@ -258,7 +258,7 @@ struct WORLDINFO_s {
   u8 pad_128[0x12c - 0x128];
   union {
     struct LEVELDATA_s *current_level; // 0x12c
-    i32 f12c_12c; // 0x12c
+    iptr f12c_12c; // 0x12c
     char *p12c_12c; // 0x12c
     u32 f12c_12c_; // 0x12c
     struct {
@@ -274,14 +274,12 @@ struct WORLDINFO_s {
     char pad[0xd0];
     f32 fd0;
   } *f12c_12c__; // 0x12c
-    LEVELDATA_s *level; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
     char *area_130; // 0x130
     i32 level2; // 0x130
     void *area_130___; // 0x130
-    AREADATA_s *area_130_; // 0x130
     u8 *p130; // 0x130
   };
   CutLevelProgress *level_progress; // 0x134
@@ -290,8 +288,6 @@ struct WORLDINFO_s {
     Unk4b5f50Mid *debris; // 0x138
     char *p138_138_; // 0x138
     i32 i138; // 0x138
-    APIDEBRISSYS_s *game_debris_sys_138; // 0x138
-    APIDEBRISSYS_s *sys; // 0x138
     APIDEBRISSYS_s *effects; // 0x138
   };
   union {
@@ -324,7 +320,7 @@ struct WORLDINFO_s {
   };
   u8 pad_29c4[0x29c8 - 0x29c4];
   union {
-    i32 **p29c8; // 0x29c8
+    iptr **p29c8; // 0x29c8
     MINIKIT **minikits; // 0x29c8, one per area
   };
   union {
@@ -332,7 +328,6 @@ struct WORLDINFO_s {
     DynSockSys *sock_sys_29cc; // 0x29cc
     SockSlotView **slots_29cc; // 0x29cc
     void *sock_sys_29cc_; // 0x29cc
-    SOCKSYS_s *sock_sys_29cc__; // 0x29cc
   };
   union {
     struct Unk_WorldApiObjSys *api_object_sys; // 0x29d0, APIOBJECTSYS_s
@@ -374,15 +369,13 @@ struct WORLDINFO_s {
     u8 *specials; // 0x2b04, 0x10 per special
     char *items; // 0x2b04
     Parallax004afd60 *parallax; // 0x2b04
-    LEVEL_OBJECT_RUNTIME_s *lev_objs_2b04; // 0x2b04
   };
   union {
     u8 pad6[0x2b0c - 0x2b08]; // 0x2b08
-    i32 **table_2b08; // 0x2b08
+    iptr **table_2b08; // 0x2b08
     Unk41a080Splines *splines; // 0x2b08
     i32 *table_2b08_; // 0x2b08
     CamObj00611d20 **table_2b08__; // 0x2b08
-    Unk41a080Splines *splines_2b08; // 0x2b08
   };
   union {
     GIZMOSYS_s *gizmoSys2b0c; // 0x2b0c
@@ -566,11 +559,11 @@ struct WORLDINFO_s {
   };
   union {
     void *shared[11]; // 0x52c0
-    i32 slots[0xb]; // 0x52c0
+    iptr slots[0xb]; // 0x52c0
   };
   union {
     void *pack; // 0x52ec
-    i32 f52ec; // 0x52ec
+    iptr f52ec; // 0x52ec
   };
   struct TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
   union {

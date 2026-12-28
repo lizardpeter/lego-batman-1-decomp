@@ -38,7 +38,7 @@ void FUN_004bd190(JumpLinkA *a, JumpLinkB *b, u16 i, i16 j);
 void Uncouple_Objects(JumpLinkView *a, JumpLinkView *b);
 void FUN_004be180(GameObject_s *object, numtx_s *m);
 void ReleaseEat(GameObject_s *o);
-void GrabVictim(GameObject_s *o, i32 v);
+void GrabVictim(GameObject_s *o, iptr v);
 void EatVictim(GameObject_s *o);
 GameObject_s *ObjOpponent(GameObject_s *object, f32 range, f32 extra_radius,
                   i32 allow_untargeted, i32 mode, i32 player_filter);

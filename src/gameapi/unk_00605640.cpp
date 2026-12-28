@@ -919,7 +919,7 @@ void Unk_InlineUser_00606640(GameObject_s *o, GameObject_s *t, i32 mode) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00606cf0
-void __fastcall FUN_00606cf0(i32 a, i32 b) {
+void __fastcall FUN_00606cf0(i32 a, iptr b) {
   if (g_unk00aca6bc == NULL || g_unk00aca6bc(b, a) != 0) {
     Hint_SetComplete(g_unk00960dec);
   }
@@ -1158,7 +1158,7 @@ i32 FUN_00606f10(WhipTargetObj *obj) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00aca6b4
-i32 g_unk00aca6b4;
+iptr g_unk00aca6b4;
 // GLOBAL: LEGOBATMAN 0x00aca6b8
 i32 g_unk00aca6b8;
 
@@ -1439,13 +1439,13 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           if (FUN_005f3520((GameObject_s *)object,
                            (Unk5f3520Target *)WHIP(object)->grapple)) {
             hit = 2;
-            FUN_00606cf0(0, (i32)WHIP(object)->grapple);
+            FUN_00606cf0(0, (iptr)WHIP(object)->grapple);
           }
           break;
         case 6:
           SuperCarry_PickUpBlowUp(object);
           hit = 2;
-          FUN_00606cf0(0, (i32)WHIP(object)->grapple);
+          FUN_00606cf0(0, (iptr)WHIP(object)->grapple);
           WHIP(object)->f988 = WHIP(object)->f98c;
           {
             FUN_00642c00((char *)object,
@@ -1461,7 +1461,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           if (FUN_005f1580((GameObject_s *)object,
                            (Dst005f1580 *)WHIP(object)->grapple)) {
             hit = 2;
-            FUN_00606cf0(1, (i32)WHIP(object)->grapple);
+            FUN_00606cf0(1, (iptr)WHIP(object)->grapple);
           }
           break;
         case 9:
@@ -1593,7 +1593,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         whipper = (WHIPPER *)FindNearestEntry_00605e30(
             (u8 *)WORLD, &WHIP(object)->lower_position, (u8 *)object, 0);
         if (whipper != NULL) {
-          FUN_0062c880((char *)object, (i32)whipper, 0x13);
+          FUN_0062c880((char *)object, (iptr)whipper, 0x13);
         }
       }
       if (pressed) {
@@ -1627,8 +1627,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x12)) {
           item = FUN_005f1620((V5f1620 *)object, 1.0f, 0.24f, 0);
           if (item != NULL) {
-            FUN_0062c880((char *)object, (i32)item, 0x12);
-            g_unk00aca6b4 = (i32)item;
+            FUN_0062c880((char *)object, (iptr)item, 0x12);
+            g_unk00aca6b4 = (iptr)item;
             g_unk00aca6b8 = 1;
           }
         }
@@ -1649,8 +1649,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                                                      5, 0, 0, 4, 0x42, 0,
                                                      (BlowupTarget_s *)0);
           if (blowup != NULL) {
-            FUN_0062c880((char *)object, (i32)blowup, 0x10);
-            g_unk00aca6b4 = (i32)blowup;
+            FUN_0062c880((char *)object, (iptr)blowup, 0x10);
+            g_unk00aca6b4 = (iptr)blowup;
             g_unk00aca6b8 = 0;
           }
         }
@@ -1674,8 +1674,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                                                      5, 0, 0, 1, 0x42, 0,
                                                      (BlowupTarget_s *)0);
           if (blowup != NULL) {
-            FUN_0062c880((char *)object, (i32)blowup, 0x11);
-            g_unk00aca6b4 = (i32)blowup;
+            FUN_0062c880((char *)object, (iptr)blowup, 0x11);
+            g_unk00aca6b4 = (iptr)blowup;
             g_unk00aca6b8 = 0;
           }
         }
@@ -1703,7 +1703,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
               object, &WHIP(object)->v80, &dir, 0.34f,
               0.115600005f, 0, 1, 1, kind, 0.0f, (GameObject_s *)0, 0);
           if (near_target != NULL) {
-            FUN_0062c880((char *)object, (i32)near_target, 0x14);
+            FUN_0062c880((char *)object, (iptr)near_target, 0x14);
           }
         }
         if (pressed) {
@@ -1726,7 +1726,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                 object, &WHIP(object)->v80, &dir, 1.0f, 1.0f, 0,
                 1, 1, -1, 0.0576f, (GameObject_s *)0, 0);
             if (near_target != NULL) {
-              FUN_0062c880((char *)object, (i32)near_target, 0x15);
+              FUN_0062c880((char *)object, (iptr)near_target, 0x15);
             }
           }
           target = NULL;
@@ -1750,7 +1750,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                 object, &WHIP(object)->v80, &dir, 1.8f,
                 3.2399998f, 0, 1, 1, -1, 0.5625f, (GameObject_s *)0, 0);
             if (target != NULL) {
-              FUN_0062c880((char *)object, (i32)target, 0x16);
+              FUN_0062c880((char *)object, (iptr)target, 0x16);
             }
           }
           if (pressed) {
@@ -1774,7 +1774,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                 object, 2.0f, 0.34f, 0.0f, 5, 0x18080, 0, 0, 0x42, 0,
                 (BlowupTarget_s *)0);
             if (near_blowup != NULL) {
-              FUN_0062c880((char *)object, (i32)near_blowup, 0x17);
+              FUN_0062c880((char *)object, (iptr)near_blowup, 0x17);
             }
           }
           if (pressed) {
@@ -1799,7 +1799,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                 object, 2.0f, 1.0f, 0.24f, 5, 0x18080, 0, 0, 0x42, 0,
                 (BlowupTarget_s *)0);
             if (near_blowup != NULL) {
-              FUN_0062c880((char *)object, (i32)near_blowup, 0x18);
+              FUN_0062c880((char *)object, (iptr)near_blowup, 0x18);
             }
           }
           if (pressed) {
@@ -1829,7 +1829,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                 object, 2.0f, 1.8f, 0.75f, 5, 0x18080, 0, 0, 0x42, 1,
                 (BlowupTarget_s *)0);
             if (near_blowup != NULL) {
-              FUN_0062c880((char *)object, (i32)near_blowup, 0x19);
+              FUN_0062c880((char *)object, (iptr)near_blowup, 0x19);
             }
           }
           if (pressed) {
@@ -1856,7 +1856,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             if (near_target != NULL &&
                 SpecialMove_Check((char *)object, (char *)near_target, 0x200,
                                   0) != -1) {
-              FUN_0062c880((char *)object, (i32)near_target, 0x1b);
+              FUN_0062c880((char *)object, (iptr)near_target, 0x1b);
             }
           }
           if (pressed) {

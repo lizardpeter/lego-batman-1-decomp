@@ -28,8 +28,8 @@ struct numtl_s *CreateCopyMat(struct numtl_s *source, i32 enable_uv_mode,
                               i32 alpha_mode, i32 depth_mode, i32 filter_mode);
 void AddChunkToRenderStack(struct debris_render_chunk_s *chunk,
                            struct debris_render_chunk_s **stack);
-void DebrisStatusAlwaysOff(i32 *handle);
-void DebrisStatusAlwaysOn(i32 *handle);
+void DebrisStatusAlwaysOff(iptr *handle);
+void DebrisStatusAlwaysOn(iptr *handle);
 void DebFreeOrphansInstantly(struct debris_info_s *effect);
 void DebrisDrawCalculateClipBoxes(struct debris_info_s *effect,
                                   struct debris_key_s *key);
@@ -51,10 +51,10 @@ struct numtx_s;
 
 extern "C" void DebReAlloc2(debris_key_s *key);
 extern "C" void DebReAlloc(debris_key_s *key, i32 particle_count);
-extern "C" void DebFree(i32 *handle);
-void DebrisOrientation(i32 index, i16 rot_z, i16 rot_y);
-void DebrisEmitterOrientation(i32 index, i16 rot_z, i16 rot_y, i16 rot_x);
-void DebrisSetFacing(i32 index, u8 val, i16 rot_x, i16 rot_y);
+extern "C" void DebFree(iptr *handle);
+void DebrisOrientation(iptr index, i16 rot_z, i16 rot_y);
+void DebrisEmitterOrientation(iptr index, i16 rot_z, i16 rot_y, i16 rot_x);
+void DebrisSetFacing(iptr index, u8 val, i16 rot_x, i16 rot_y);
 extern "C" i32 CreateScaledEffect(i32 effect_index, f32 requested_scale);
 extern "C" void AddVariableShotDebrisEffectTimed5(
     i32 effect_index, nuvec_s *position, nuvec_s *momentum,

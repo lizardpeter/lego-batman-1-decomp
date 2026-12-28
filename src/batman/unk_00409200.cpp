@@ -111,7 +111,7 @@ struct Locator004092e0 { // size 0x44
   u8 pad28[0x44 - 0x28];
 };
 struct TriggerSet004092e0 {
-  u32 f0;
+  uptr f0;
   GIZMO_s *gizmos[8];    // 0x4
   Locator004092e0 locators[8]; // 0x24
   u8 pad244[8];
@@ -300,7 +300,7 @@ static i32 FUN_004098e0(GIZMO_s *gizmo) {
     }
   } else if (gizmo->type_id == grapple_gizmotype_id) {
     void *grapple = gizmo->object;
-    if (FindGameObjectByOwner((i32)(char *)grapple, 0, 0) == 0) {
+    if (FindGameObjectByOwner((iptr)(char *)grapple, 0, 0) == 0) {
       return 1;
     }
   } else if (gizmo->type_id == techno_gizmotype_id) {
@@ -312,7 +312,7 @@ static i32 FUN_004098e0(GIZMO_s *gizmo) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004099f0
-i32 Obj004099f0Check(GameObject_s *o, i32 v) {
+i32 Obj004099f0Check(GameObject_s *o, iptr v) {
   if (o->character_context == 0x4a && o->f9bc_9bc == v) {
     return 1;
   }
@@ -451,7 +451,7 @@ void FUN_00409a20(char *sys) {
             object = &((GameObject_s *)Obj)[set->trigger_indices[index]];
             if ((object->flags1fc & 1) == 0 ||
                 (object->flags1fc & 0x1000) == 0 ||
-                !Obj004099f0Check((GameObject_s *)object, (i32)lever)) {
+                !Obj004099f0Check((GameObject_s *)object, (iptr)lever)) {
               if (set->trigger_indices[index] != -1) {
                 system->assigned_set[set->trigger_indices[index]] = -1;
                 system->assigned_trigger[set->trigger_indices[index]] = -1;
@@ -540,7 +540,7 @@ void FUN_00409a20(char *sys) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
-          } else if (FindGameObjectByOwner((i32)(char *)grapple, (char *)object,
+          } else if (FindGameObjectByOwner((iptr)(char *)grapple, (char *)object,
                                            0) != 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
@@ -725,7 +725,7 @@ static inline TriggerSet004092e0 *AITriggerSetCreate(TriggerSet004092e0 *system,
   if (system != 0) {
     if (!(*(u16 *)&system[index].flags & 1)) {
       *(u16 *)&system[index].flags |= 1;
-      system[index].f0 = (u32)box;
+      system[index].f0 = (uptr)box;
     }
     return &system[index];
   }

@@ -7,7 +7,7 @@
 #include <string.h>
 
 inline void *operator new(size_t size, VirtualStackAllocator *arena) throw() {
-  u8 *memory = (u8 *)(((u32)arena->cursor + 3) & ~3);
+  u8 *memory = (u8 *)(((uptr)arena->cursor + 3) & ~3);
   arena->cursor = memory + size;
   return memory;
 }

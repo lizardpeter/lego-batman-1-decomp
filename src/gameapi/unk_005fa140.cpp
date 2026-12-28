@@ -26,9 +26,9 @@ void Unk_InlineUser_005fa140(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 i16 g_unk009629c8 = 300;
 i16 g_unk009629cc = 600;
 
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 i32 Cheat_FindByName(char *name);
-void Cheat_SetArea(i32 cheat, i32 area_id);
+void Cheat_SetArea(i32 cheat, iptr area_id);
 
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
@@ -56,7 +56,7 @@ i32 FUN_005fa160(i32 area) {
 AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
                            i32 max_count, i32 *count_out) {
   NUFPAR *parser;
-  i32 index;
+  iptr index;
   i32 area_count;
   i32 in_area;
   AREADATA_s *area_base;
@@ -322,7 +322,7 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
   i32 resident_count;
   NUFPAR *parser;
   AreaModelEntry *res;
-  i32 id;
+  iptr id;
 
   if (((AREADATA_s *)ADataList) == 0) {
     return;

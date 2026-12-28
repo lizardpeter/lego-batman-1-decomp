@@ -302,7 +302,7 @@ static void FUN_0043d9d0(Unk43d9d0Obj *o, f32 f) {
   o->px = t[0];
   o->py = t[1];
   o->pz = t[2];
-  AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->game_debris_sys_138->p8->f960,
+  AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->effects->p8->f960,
                                     (nuvec_s *)t, 10, FRAMETIME, 0, 0, 0);
 }
 
@@ -321,7 +321,7 @@ void FUN_0043da90(Unk43d9d0Obj *o, f32 f) {
   v[0] = o->dx * g_unk0093af4c;
   v[1] = o->dy * g_unk0093af4c;
   v[2] = o->dz * g_unk0093af4c;
-  AddVariableShotDebrisEffectTimed3(((WORLDINFO_s *)WORLD)->game_debris_sys_138->p8->f960,
+  AddVariableShotDebrisEffectTimed3(((WORLDINFO_s *)WORLD)->effects->p8->f960,
                                     (nuvec_s *)&o->px, (nuvec_s *)v, 10,
                                     FRAMETIME, 0, 0);
 }
@@ -399,7 +399,7 @@ struct MINIKIT;
 // GLOBAL: LEGOBATMAN 0x00ad1158
 extern MINIKIT **Char_MiniKit;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009ca938
 extern void *g_unk009ca938;
 struct AREADATA_s;
@@ -1251,7 +1251,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
       damage = 0;
     } else if (MiniCutCam && (target->flags1fc & 0x80)) {
       damage = 0;
-    } else if ((i32)target->p112c == GetUnk0093618c()) {
+    } else if ((iptr)target->p112c == GetUnk0093618c()) {
       damage = 0;
     } else if ((target->flags1580 & 0x10) && !target->p1158) {
       damage = 0;
@@ -1996,7 +1996,7 @@ extern f32 g_unk009c5b34;
 i32 g_unk00960574 = -1;
 i32 g_unk00ab0938;
 extern i32 FreePlay;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009cb0cc
 extern f32 g_unk009cb0cc;
 // GLOBAL: LEGOBATMAN 0x00942e38
@@ -2197,7 +2197,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
 
   SetPlayer();
   g_unk0093af74 = 1.0f;
-  (*(i32 *)&g_unk009cf40c) = 0;
+  (*(iptr *)&g_unk009cf40c) = 0;
   if (Cheat_IsOn(&Cheat[53])) {
     i32 setting = g_unk00936e68[adaptivedifficulty.f_0][3];
     if (setting == 1)
@@ -3914,8 +3914,8 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 
 // from saga-pc legoapi/players.cpp (PushAway)
 // FUNCTION: LEGOBATMAN 0x005c1d80
-void PushAway(nuvec_s *position, f32 radius, i32 minimum, i32 maximum,
-              i32 object_, i32 excluded, i32 excluded_count,
+void PushAway(nuvec_s *position, f32 radius, iptr minimum, iptr maximum,
+              iptr object_, iptr excluded, i32 excluded_count,
               f32 speed_multiplier, i32 flags) {
   GameObject_s *object = (GameObject_s *)object_;
   i32 count;
@@ -3935,8 +3935,8 @@ void PushAway(nuvec_s *position, f32 radius, i32 minimum, i32 maximum,
     bounds_max.x = position->x + radius;
     bounds_max.y = position->y + radius;
     bounds_max.z = position->z + radius;
-    minimum = (i32)&bounds_min;
-    maximum = (i32)&bounds_max;
+    minimum = (iptr)&bounds_min;
+    maximum = (iptr)&bounds_max;
   }
   for (i32 i = 0; i < count; ++i, ++object) {
     i32 found = 0;
@@ -4188,7 +4188,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   }
   if ((MiniCutCam != 0 && (object->flags1fc & 0x80) &&
        !(object->flags1fc & 0x100)) ||
-      object->b257 != 0 || (i32)object->p112c == GetUnk0093618c()) {
+      object->b257 != 0 || (iptr)object->p112c == GetUnk0093618c()) {
     object->f1234 = TOGGLEHOLDTIME;
     return;
   }
@@ -4612,7 +4612,7 @@ i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,
       if ((GCDataList[i].flags13c & 0x80000000) && !Cheats_CheckFlags(0x100))
         continue;
       if (flags1144 != 0) {
-        if (((i32)Suits_CollectedFlags(flags1144))) {
+        if (((iptr)Suits_CollectedFlags(flags1144))) {
           if (!require_all)
             return 1;
         } else if (require_all)
@@ -4738,7 +4738,7 @@ f32 LOSEHEARTMSGSCALE2 = 4.0f;
 // GLOBAL: LEGOBATMAN 0x00ab39c4
 GameObject_s *drawbosshitpoints;
 // GLOBAL: LEGOBATMAN 0x00ab39c8
-i32 g_unk_00ab39c8;
+iptr g_unk_00ab39c8;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -4762,7 +4762,7 @@ void LoseHitPoints(GameObject_s *obj, i32 count) {
   msg = AddGameMsg_Default;
   bob = g_unk0094380c;
   bob += (STATSPOSY - g_unk0094380c) * NuSinApprox((i32)(statstime * 16384.0f));
-  coins = CanDrawCoins((u32)WORLD);
+  coins = CanDrawCoins((uptr)WORLD);
   heart.index = -1;
   if (obj == Player[0] && (obj->flags1fc & 0x80)) {
     player = 0;
@@ -5390,7 +5390,7 @@ void InteractiveDisplay::RenderSolidCircle(_vuv_s const &centre, f32 r,
 }
 
 // FUNCTION: LEGOBATMAN 0x005c55a0
-void FUN_005c55a0(i32 unused, f32 *dir, f32 *p1, f32 *p2) {
+void FUN_005c55a0(iptr unused, f32 *dir, f32 *p1, f32 *p2) {
   f32 t;
   __declspec(align(16)) f32 v[3];
   p2[2] = p1[2];
@@ -5506,10 +5506,10 @@ void InteractiveDisplay::RenderCurve(_vuv_s *points, i32 count, i32 p3,
     a2 += dir * width;
     b2 += dir * width;
     if (cap_a) {
-      FUN_005c55a0((i32)cap_a, &d.x, &a.x, &a2.x);
+      FUN_005c55a0((iptr)cap_a, &d.x, &a.x, &a2.x);
     }
     if (cap_b) {
-      FUN_005c55a0((i32)cap_b, &d.x, &b.x, &b2.x);
+      FUN_005c55a0((iptr)cap_b, &d.x, &b.x, &b2.x);
     }
     if (!started) {
       FUN_006f5cc0(0xc, 5, (numtl_s *)mtl, (DLMtx *)&this->m160[0]);

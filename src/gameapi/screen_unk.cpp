@@ -447,7 +447,7 @@ void BackDrop_Draw(f32 alpha, i32 flag) {
     if (alpha > 0.0f) {
       nuhspecial_s *sp;
       for (sp = RenderBackdropSpecials;
-           (i32)sp < (i32)&RenderBackdropSpecials[4]; sp++) {
+           (iptr)sp < (iptr)&RenderBackdropSpecials[4]; sp++) {
         if (NuSpecialExistsFn(sp)) {
           NUMTX mtx = *NuSpecialGetDrawMtx(sp);
           NuSpecialDrawAtAlpha(sp, &mtx, alpha);
@@ -493,7 +493,7 @@ static i32 g_unk00a97da4 = 0;
 static i32 g_unk00a97da8 = 0;
 
 // FUNCTION: LEGOBATMAN 0x005a4620
-void Unk_LoadSpecials(WORLDINFO_s *obj, i32 arg) {
+void Unk_LoadSpecials(WORLDINFO_s *obj, iptr arg) {
   i32 buf[0xc0];
   if (obj->specials_53bc == 0) {
     i32 n = NuSpecialFindSubstr((nugscn_s *)obj->scn140_140, (nuhspecial_s *)buf,
@@ -501,7 +501,7 @@ void Unk_LoadSpecials(WORLDINFO_s *obj, i32 arg) {
     g_unk00a97da8 = n;
     i32 size = n * 12;
     g_unk00a97da4 = size;
-    if ((u32)(n + obj->buf104.char_ptr) < (u32)obj->bufEnd108.char_ptr) {
+    if ((uptr)(n + obj->buf104.char_ptr) < (uptr)obj->bufEnd108.char_ptr) {
       obj->specials_53bc = obj->buf104.char_ptr;
       obj->buf104.char_ptr += size;
       NuMemCpy(obj->specials_53bc, buf, size);
@@ -816,7 +816,7 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
     ((f32 *)((nucamera_s *)pNuCam))[0x50 / 4] = (f32)cut->camera_far_clip;
   else
     ((f32 *)((nucamera_s *)pNuCam))[0x50 / 4] = (f32)display->far_clip;
-  if ((i32)((WORLDINFO_s *)WORLD)->current_level != ((i32)TITLES_LDATA) &&
+  if ((iptr)((WORLDINFO_s *)WORLD)->current_level != ((iptr)TITLES_LDATA) &&
       (((WORLDINFO_s *)WORLD)->current_level->flags & 0x400) == 0 &&
       ((WORLDINFO_s *)WORLD)->current_level != STATUS_LDATA &&
       ((WORLDINFO_s *)WORLD)->current_level != CREDITS_LDATA &&
@@ -1006,7 +1006,7 @@ void FUN_0061ce10(void *p);
 void FUN_005a5330(i32 widescreen) {
   f32 border_scale;
   i32 height;
-  if (((WORLDINFO_s *)WORLD)->f12c_12c == ((i32)TITLES_LDATA) ||
+  if (((WORLDINFO_s *)WORLD)->f12c_12c == ((iptr)TITLES_LDATA) ||
       !(g_unk00a97d4c > 0.0f)) {
     return;
   }
@@ -1038,7 +1038,7 @@ void FUN_005a5330(i32 widescreen) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a5470
-void FUN_005a5470(i32 a, i32 b) {
+void FUN_005a5470(iptr a, i32 b) {
   g_unk00a97d58 = FUN_007284b0(a, b);
   i32 plane = NuMtlSetCurrentRenderPlane(0x14);
   numtl_s *material = NuMtlCreate3D(1);

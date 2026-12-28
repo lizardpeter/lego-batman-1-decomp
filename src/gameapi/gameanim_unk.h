@@ -90,8 +90,5 @@ typedef struct GAMEANIMSET_s {
   i32 state; // 0x18
   GAMEANIMOBJPOOL *pool; // 0x1c
   GAMEANIMSYS *system; // 0x20
-  union {
-    GAMEANIMOBJ *objects; // 0x24
-    GAMEANIMOBJ_s *elems; // 0x24
-  };
+  GAMEANIMOBJ *objects; // 0x24
 } GAMEANIMSET;

@@ -101,7 +101,6 @@ typedef struct numtl_s { // size 0x2c4
     struct nudisplaylist_s *display_list; // 0x3c
     Unk_029f44d0_s *display_list_3c; // 0x3c
     i32 flag; // 0x3c
-    nudisplaylist_s *display_list_3c_; // 0x3c
   };
   NUMTLATTRIB attribs; // 0x40
   u8 pad_48[0x54 - 0x48];

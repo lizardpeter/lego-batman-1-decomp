@@ -754,7 +754,7 @@ void FUN_00445230(i32 check_hostility) {
   }
   if (g_unk00936e34 != 0) {
     party_under_cover = 1;
-    for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 8); pp++) {
+    for (GameObject_s **pp = Player; (iptr)pp < (iptr)(Player + 8); pp++) {
       GameObject_s *player = (GameObject_s *)*pp;
       if (player == NULL || (player->flags1fc & 1) == 0 ||
           (player->flags1fc & 0x1000) == 0 || player->dead != 0 ||
@@ -777,7 +777,7 @@ void FUN_00445230(i32 check_hostility) {
     return;
   }
   i32 all_under_cover = 1;
-  for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 8); pp++) {
+  for (GameObject_s **pp = Player; (iptr)pp < (iptr)(Player + 8); pp++) {
     GameObject_s *player = (GameObject_s *)*pp;
     if (player == NULL || (player->flags1fc & 1) == 0 ||
         (player->flags1fc & 0x1000) == 0 || player->dead != 0 ||
@@ -1553,8 +1553,8 @@ static const char *FUN_00447180(i32 charidx, i16 item) {
   if (charidx < CHARCOUNT && item < 5) {
     const char *name = (const char *)PlayerItemType_FindFromIx(
         ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
-            ->chars_20[charidx]
-            .data->default_items[item]);
+            ->char_data[charidx]
+            .runtime->default_items[item]);
     if (name != NULL) {
       return name;
     }
@@ -1572,8 +1572,8 @@ i16 FindCharItemByName(i32 charidx, const char *name) {
     do {
       const char *temp4 = (const char *)PlayerItemType_FindFromIx(
           ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
-              ->chars_20[charidx]
-              .data->default_items[i]);
+              ->char_data[charidx]
+              .runtime->default_items[i]);
       if (NuStrICmp(name, temp4) == 0) {
         return i;
       }
@@ -1752,7 +1752,7 @@ void *FUN_00447c70(u8 id) {
 
 // FUNCTION: LEGOBATMAN 0x00447ce0
 void ResetAndInitGameAISys(void) {
-  (*(i32 *)&g_unkac74ec) = 0;
+  (*(iptr *)&g_unkac74ec) = 0;
   Batman_GameAISysInit();
 }
 
@@ -3807,8 +3807,8 @@ void FUN_006a6260(void *);
 void FUN_006a6270(void *);
 void FUN_006a6280(void *);
 void FUN_006a6290(void *);
-void SetUnk00ad695c(i32);
-void SetUnk00ad6960(i32);
+void SetUnk00ad695c(iptr);
+void SetUnk00ad6960(iptr);
 extern "C" void SetScriptErrorLevel(u32);
 void SecurityDoorType_SetTable(SECURITYDOORTYPE_s *);
 
@@ -3836,8 +3836,8 @@ void FUN_00447d00() {
   FUN_006a6250((void *)AIBigJumpToDestination);
   FUN_006a61e0((void *)GameFindAlternativeSpecialObject);
   FUN_006a61f0((void *)FUN_00447c70);
-  SetUnk00ad695c((i32)GetNamedAPIObject);
-  SetUnk00ad6960((i32)FUN_00447740);
+  SetUnk00ad695c((iptr)GetNamedAPIObject);
+  SetUnk00ad6960((iptr)FUN_00447740);
   if (g_unk00962144 != 0) {
     g_unk00ad6948 = (void *)FUN_00447180;
     g_unk00ad694c = (i32(*)(i32, char *))FindCharItemByName;
@@ -3849,13 +3849,13 @@ void FUN_00447d00() {
   AiLoadMaximumRespawnCount = 0;
   AiLoadMaximumRespawnTime = 0.0f;
   SetScriptErrorLevel(1);
-  (*(i32 *)&g_unkac74ec) = 0;
+  (*(iptr *)&g_unkac74ec) = 0;
   Batman_GameAISysInit();
   SecurityDoorType_SetTable(g_unk00937be0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00447ec0
-void UnkAISet(GameObject_s *o, u32 a, u32 b, u8 c) {
+void UnkAISet(GameObject_s *o, uptr a, uptr b, u8 c) {
   o->f15d4 = 0.0f;
   o->u418 = a;
   o->b15ca = c;
@@ -4949,7 +4949,7 @@ extern i16 id_DRAGBOMBWATER;
 extern nuvec_s plr_lastpos;
 // GLOBAL: LEGOBATMAN 0x00963654
 extern i32 Door_NextSock;
-extern "C++" i32 Arcade_GetMode(u32 *flags);
+extern "C++" i32 Arcade_GetMode(uptr *flags);
 // GLOBAL: LEGOBATMAN 0x009cac1c
 extern i32 g_unk009cac1c;
 extern i16 id_DRAGBOMBLAND;
@@ -5527,7 +5527,7 @@ extern i32 g_unk00936b74; // drop in teleport
 // GLOBAL: LEGOBATMAN 0x00936b78
 extern i32 g_unk00936b78; // teleport in all free play modes
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00966620
@@ -5973,7 +5973,7 @@ void FUN_00449ff0(void) {
           InitSurfaceInfo((GameObject_s *)object);
           SetObjOnSurface((GameObject_s *)object, 1);
           GameObjectOrigin((GameObject_s *)object);
-          AddGameDebris(GAME_AI_WORLD->game_debris_sys_138, g_unk00966620,
+          AddGameDebris(GAME_AI_WORLD->effects, g_unk00966620,
                         &object->v80);
         } else if ((object->ai_packet_290.flags & 0x100000) != 0) {
           object->ai_packet_290.current_route = 0xff;
@@ -6520,7 +6520,7 @@ f32 Condition_BeenHitBy(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char *str, void *data) {
   GameObject_s *obj = packet->owner->obj;
   if (obj != NULL && (obj->flags140c & 1) && obj->last_attacker != NULL &&
-      ((i32)data & ObjHitObj_Flags(obj->last_attacker)) != 0)
+      ((iptr)data & ObjHitObj_Flags(obj->last_attacker)) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -6853,14 +6853,14 @@ f32 Condition_PlayerZPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x0044f520
 void *Condition_IsSetAliveInit(AISYS_s *sys, char *arg, AISCRIPT_s *script) {
   if (arg != NULL) {
     if (NuStrICmp(arg, "myset") == 0)
       return (void *)-1;
-    i32 set = NuAToI(arg);
+    iptr set = NuAToI(arg);
     if (set >= 1 && set <= 16)
       return (void *)set;
   }
@@ -6870,7 +6870,7 @@ void *Condition_IsSetAliveInit(AISYS_s *sys, char *arg, AISCRIPT_s *script) {
 // FUNCTION: LEGOBATMAN 0x0044f570
 f32 Condition_IsSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char *str, void *argument) {
-  i32 set = (i32)argument;
+  iptr set = (iptr)argument;
   if (set == -1)
     set = ((u8 *)process)[0xb4];
   if (set != 0 && aicreature_sets_alive[set - 1] != 0)
@@ -6881,7 +6881,7 @@ f32 Condition_IsSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x0044f5a0
 f32 Condition_NumInSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
-  i32 set = (i32)argument;
+  iptr set = (iptr)argument;
   if (set == -1)
     set = ((u8 *)process)[0xb4];
   if (set != 0)
@@ -6901,7 +6901,7 @@ f32 Condition_Context(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_InContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL &&
-      packet->owner->obj->b9db == (i32)argument)
+      packet->owner->obj->b9db == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -6911,7 +6911,7 @@ f32 Condition_OpponentContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->opponent != NULL &&
       packet->opponent->obj != NULL &&
-      packet->opponent->obj->b9db == (i32)argument)
+      packet->opponent->obj->b9db == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -6920,9 +6920,9 @@ f32 Condition_OpponentContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_EitherPlayerInContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char *str,
                                     void *argument) {
-  if (player != NULL && player->b9db == (i32)argument)
+  if (player != NULL && player->b9db == (iptr)argument)
     return 1.0f;
-  if (player2 != NULL && player2->b9db == (i32)argument)
+  if (player2 != NULL && player2->b9db == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -6931,7 +6931,7 @@ f32 Condition_EitherPlayerInContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_InLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->owner != NULL &&
-      (i8)OWNER(packet)->b24f == (i32)argument)
+      (i8)OWNER(packet)->b24f == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -6940,7 +6940,7 @@ f32 Condition_InLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_OpponentInLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->opponent != NULL &&
-      (i8)((GameObject_s *)packet->opponent)->b24f == (i32)argument)
+      (i8)((GameObject_s *)packet->opponent)->b24f == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -7497,13 +7497,13 @@ f32 Condition_AngleAboutMyLocatorToPlayer(AISYS_s *sys,
 #define MY_LOCATOR ((AILOCATOR_s *)process->locator)
   if (MY_LOCATOR != NULL && packet != NULL && packet->owner != NULL) {
     GameObject_s *target;
-    if ((i32)data == -1)
+    if ((iptr)data == -1)
       target = player;
-    else if ((i32)data == 0)
+    else if ((iptr)data == 0)
       target = Player[0];
-    else if ((i32)data == 1)
+    else if ((iptr)data == 1)
       target = Player[1];
-    else if ((i32)data == 2) {
+    else if ((iptr)data == 2) {
       target = player;
       if (player2 != NULL &&
           NuVecDistSqr(&player2->position, &OWNER(packet)->position, NULL) <
@@ -7590,7 +7590,7 @@ void *Condition_CharacterLoadedInit(AISYS_s *sys, char *argument,
 // FUNCTION: LEGOBATMAN 0x00452460
 f32 Condition_CharacterLoaded(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char *str, void *argument) {
-  if ((i32)argument > -1 && APICharacterLoaded((i32)argument) != NULL)
+  if ((iptr)argument > -1 && APICharacterLoaded((iptr)argument) != NULL)
     return 1.0f;
   return 0.0f;
 }
@@ -7683,7 +7683,7 @@ f32 Condition_EitherPlayerSuperCarrying(AISYS_s *sys,
                                         void *data) {
   for (i32 i = 0; i < 2; i++) {
     if (Player[i] != NULL && (Player[i]->flags1fc & 0x80) &&
-        (data != NULL ? (i32)SuperCarry_CarryingType(Player[i],
+        (data != NULL ? (iptr)SuperCarry_CarryingType(Player[i],
                                                      (GIZMOBLOWUPTYPE_s *)data)
                       : SuperCarry_Carrying(Player[i])) != 0 &&
         g_unk00960500 != -1 && Player[i]->b9d9 != g_unk00960500)
@@ -7730,7 +7730,7 @@ f32 Condition_OnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_AnyPartyOnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char *str, void *data) {
   for (i32 i = 0; i < 8; i++) {
-    if (Player[i] != NULL && (i32)RideObject_FindByObj(Player[i]) != 0)
+    if (Player[i] != NULL && (iptr)RideObject_FindByObj(Player[i]) != 0)
       return 1.0f;
   }
   return 0.0f;
@@ -7808,7 +7808,7 @@ void *Condition_CanGetToNodeInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
 // FUNCTION: LEGOBATMAN 0x00452af0
 f32 Condition_CanGetToNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char *str, void *data) {
-  i32 target = (i32)data;
+  iptr target = (iptr)data;
   if (target >= 0 && packet != NULL && packet->path_info.connection != NULL &&
       packet->path_info.path == sys->path_sys->active_path) {
     i32 from = packet->path_info.connection->node_indices[0];
@@ -7825,7 +7825,7 @@ f32 Condition_PlayerCanGetToNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                  AIPACKET_s *packet, char *str, void *data) {
   // The object's AI packet sits at 0x290.
 #define PLAYER_PACKET ((AIPACKET_s *)((char *)player + 0x290))
-  i32 target = (i32)data;
+  iptr target = (iptr)data;
   if (target >= 0 && player != NULL &&
       PLAYER_PACKET->path_info.connection != NULL &&
       PLAYER_PACKET->path_info.path == sys->path_sys->active_path) {
@@ -7843,7 +7843,7 @@ f32 Condition_PlayerCanGetToNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x00452bd0
 f32 Condition_GotCnxCapability(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                AIPACKET_s *packet, char *str, void *data) {
-  if (packet != NULL && data != NULL && (packet->capabilities & (u32)data) != 0)
+  if (packet != NULL && data != NULL && (packet->capabilities & (uptr)data) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -8000,7 +8000,7 @@ f32 Condition_NumBaddies(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x0044fd00
 void *Condition_NumForceObjectsInit(AISYS_s *system, char *name,
                                     AISCRIPT_s *script) {
-  i32 flags = 0;
+  iptr flags = 0;
   if (name != NULL && system != NULL) {
     if (NuStrIStr(name, "throwable") != NULL)
       flags = 1;
@@ -8024,7 +8024,7 @@ extern LEVELDATA_s *LastLData;
 void *Condition_BeenToLevelInit(AISYS_s *system, char *arg,
                                 AISCRIPT_s *script) {
   if (arg != NULL && system != NULL && WORLD->area != NULL) {
-    for (i32 area_level = 0; area_level < WORLD->area->level_count;
+    for (iptr area_level = 0; area_level < WORLD->area->level_count;
          ++area_level) {
       if (NuStrICmp(arg, LDataList[WORLD->area->levels[area_level]].name) == 0)
         return (void *)area_level;
@@ -8039,7 +8039,7 @@ extern LEVELPROGRESS *LevelProgressData;
 // FUNCTION: LEGOBATMAN 0x0044fe20
 f32 Condition_BeenToLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *void_arg) {
-  i32 area_level = (i32)void_arg;
+  iptr area_level = (iptr)void_arg;
   if (area_level != -1)
     return (f32)(*(u32 *)(((u8 *)LevelProgressData) + area_level * 0x2e90 +
                           0x2800) &
@@ -8050,7 +8050,7 @@ f32 Condition_BeenToLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x0044fe70
 void *Condition_LastLevelInit(AISYS_s *system, char *name, AISCRIPT_s *script) {
   if (name != NULL && system != NULL && WORLD->area != NULL) {
-    for (i32 index = 0; index < LEVELCOUNT; ++index) {
+    for (iptr index = 0; index < LEVELCOUNT; ++index) {
       if (NuStrICmp(name, LDataList[index].name) == 0)
         return (void *)index;
     }
@@ -8061,7 +8061,7 @@ void *Condition_LastLevelInit(AISYS_s *system, char *name, AISCRIPT_s *script) {
 // FUNCTION: LEGOBATMAN 0x0044fef0
 f32 Condition_LastLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char *str, void *argument) {
-  if (LastLData != NULL && LastLData->index == (i32)argument)
+  if (LastLData != NULL && LastLData->index == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -8090,7 +8090,7 @@ f32 Condition_Message(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x0044ff70
 void *Condition_ScriptParamInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
   if (name != NULL) {
-    for (i32 index = 0; index < 4; ++index) {
+    for (iptr index = 0; index < 4; ++index) {
       if (script->params[index].name != NULL &&
           NuStrICmp(script->params[index].name, name) == 0)
         return (void *)index;
@@ -8103,7 +8103,7 @@ void *Condition_ScriptParamInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
 // FUNCTION: LEGOBATMAN 0x0044ffd0
 f32 Condition_ScriptParam(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *argument) {
-  i32 index = (i32)argument;
+  iptr index = (iptr)argument;
   if (index >= 0)
     return process->params[index];
   return 0.0f;
@@ -8341,7 +8341,7 @@ void *Condition_HintAvailableInit(AISYS_s *sys, char *argument,
 // FUNCTION: LEGOBATMAN 0x00450660
 f32 Condition_HintAvailable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && Hint_isAvailable((i32)argument) != 0)
+  if (argument != NULL && Hint_isAvailable((iptr)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -8349,7 +8349,7 @@ f32 Condition_HintAvailable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x00450690
 f32 Condition_HintComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && Hint_isComplete((i32)argument) != 0)
+  if (argument != NULL && Hint_isComplete((iptr)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -8626,7 +8626,7 @@ extern i32 CHARCOUNT;
 void *Condition_CharacterTypeExistsInit(AISYS_s *system, char *name,
                                         AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
-    for (i32 index = 0; index < CHARCOUNT; ++index) {
+    for (iptr index = 0; index < CHARCOUNT; ++index) {
       if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         return (void *)index;
     }
@@ -8640,10 +8640,10 @@ f32 Condition_CharacterTypeExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 i;
   if (!NuStrICmp(str, "RandomMap"))
     return Hub_GetRandomCharType() > -1 ? 0.0f : 1.0f;
-  if ((i32)data < 0)
+  if ((iptr)data < 0)
     return 0.0f;
   for (i = 0; i < HIGHGAMEOBJECT; i++)
-    if (Obj[i].type15b0 == (i32)data)
+    if (Obj[i].type15b0 == (iptr)data)
       return 1.0f;
   return 0.0f;
 }
@@ -8974,7 +8974,7 @@ void *Condition_OnObjectInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
 // FUNCTION: LEGOBATMAN 0x0044eb10
 f32 Condition_PlayerOnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char *str, void *argument) {
-  i32 platform = (i32)argument;
+  iptr platform = (iptr)argument;
   if (player != NULL && platform != -1 &&
       (((u8 *)player)[0x24d] != 0 || ((u8 *)player)[0x24e] != 0) &&
       player->supporting_platform_id == platform &&
@@ -8987,7 +8987,7 @@ f32 Condition_PlayerOnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_EitherPlayerOnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char *str,
                                    void *argument) {
-  i32 platform = (i32)argument;
+  iptr platform = (iptr)argument;
   if (player != NULL && platform != -1 &&
       (((u8 *)player)[0x24d] != 0 || ((u8 *)player)[0x24e] != 0) &&
       player->supporting_platform_id == platform &&
@@ -9006,7 +9006,7 @@ f32 Condition_OnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->owner != NULL) {
     u8 *object = (u8 *)packet->owner->obj;
-    i32 platform = (i32)argument;
+    iptr platform = (iptr)argument;
     if (object != NULL && platform != -1 &&
         (object[0x24d] != 0 || object[0x24e] != 0) &&
         ((GameObject_s *)object)->supporting_platform_id == platform &&
@@ -9293,7 +9293,7 @@ f32 Condition_EitherPlayerOnForcePlatform(AISYS_s *sys,
 // FUNCTION: LEGOBATMAN 0x0044d830
 void *Condition_IAmAInit(AISYS_s *system, char *name, AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
-    for (i32 index = 0; index < CHARCOUNT; ++index) {
+    for (iptr index = 0; index < CHARCOUNT; ++index) {
       if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         return (void *)index;
     }
@@ -9306,7 +9306,7 @@ f32 Condition_IAmA(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char *str, void *argument) {
   // 0x15b0: character type.
   if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL &&
-      packet->owner->obj->type15b0 == (i32)argument)
+      packet->owner->obj->type15b0 == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -9315,7 +9315,7 @@ f32 Condition_IAmA(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 void *Condition_OpponentIsAInit(AISYS_s *system, char *name,
                                 AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
-    for (i32 index = 0; index < CHARCOUNT; ++index) {
+    for (iptr index = 0; index < CHARCOUNT; ++index) {
       if (NuStrICmp(((CHARACTERDATA_s *)CDataList)[index].name, name) == 0)
         return (void *)index;
     }
@@ -9328,7 +9328,7 @@ f32 Condition_OpponentIsA(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->opponent != NULL &&
       packet->opponent->obj != NULL &&
-      packet->opponent->obj->type15b0 == (i32)argument)
+      packet->opponent->obj->type15b0 == (iptr)argument)
     return 1.0f;
   return 0.0f;
 }
@@ -9874,7 +9874,7 @@ f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     GameObject_s *other = Obj;
     if (packet->owner->obj == other)
       other++;
-    if ((i32)SuperCarry_FindCoopCarryByObj(other) != 0)
+    if ((iptr)SuperCarry_FindCoopCarryByObj(other) != 0)
       return 1.0f;
   }
   return 0.0f;
@@ -9884,7 +9884,7 @@ f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_Side(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char *str, void *data) {
   if (packet != NULL && packet->owner != NULL) {
-    i32 side = (i32)data;
+    iptr side = (iptr)data;
     if (side == 2) {
       if (packet->owner->motion_flags & 0x10000)
         return 1.0f;

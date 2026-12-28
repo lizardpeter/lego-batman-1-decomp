@@ -590,7 +590,7 @@ extern GameObject_s *player;
 extern nuvec_s v010;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect(iptr *handle, i32 effect, nuvec_s *position,
                                i32 count);
 
 // FUNCTION: LEGOBATMAN 0x0063bba0
@@ -619,7 +619,7 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
         (dig->flags9c & 0x20) || (dig->flags9c & 0x20000))
       continue;
 
-    i32 handle;
+    iptr handle;
     f32 ratio = (f32)dig->w76 / (f32)dig->w74;
     f32 start = GameAnimSet_GetStartFrame(dig->anim_set);
     f32 current = GameAnimSet_GetCurrentFrame(dig->anim_set);
@@ -1287,7 +1287,7 @@ void FUN_0063ca10(GameObject_s *o_) {
       void *r = GizDig_FindNearest((GameObject_s *)o, (WORLDINFO_s *)WORLD,
                                    1, sel);
       if (r != NULL) {
-        FUN_0062c880((char *)o, (i32)r, 0x1e);
+        FUN_0062c880((char *)o, (iptr)r, 0x1e);
       }
     }
     DigUserView_s *tg = NULL;

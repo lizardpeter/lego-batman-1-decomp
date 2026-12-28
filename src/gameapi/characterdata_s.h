@@ -133,15 +133,6 @@ typedef struct CHARACTERDATA_s {
   } *f24_24__; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
-    CHARCONFIG_RUNTIME_s *data; // 0x24
-    CHARCONFIG_RUNTIME_s *f24_24_; // 0x24
-    CHARCONFIG_RUNTIME_s *c_24; // 0x24
-    CHARCONFIG_RUNTIME_s *lim; // 0x24
-    CHARCONFIG_RUNTIME_s *type; // 0x24
-    CHARCONFIG_RUNTIME_s *game_character_24; // 0x24
-    CHARCONFIG_RUNTIME_s *game_character_24_; // 0x24
-    CHARCONFIG_RUNTIME_s *p24; // 0x24
-    CHARCONFIG_RUNTIME_s *game_character_24__; // 0x24
   };
   union {
     void *effects; // 0x28

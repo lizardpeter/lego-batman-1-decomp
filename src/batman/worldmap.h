@@ -23,7 +23,7 @@ struct WorldMapLocation {
   i32 IsComplete() const;
   const VuVec &GetPosition() const;
   AREADATA_s *GetArea() const;
-  i32 GetId() const;
+  iptr GetId() const;
   i32 *GetType();
 
   VuVec pos;           // 0x00
@@ -31,10 +31,10 @@ struct WorldMapLocation {
   AREADATA_s *area;    // 0x20
   f32 f24;             // 0x24
   i32 type;            // 0x28, 2 = not on the path
-  i32 i2c;             // 0x2c
+  iptr i2c;             // 0x2c
   i32 open;            // 0x30
   i32 complete;        // 0x34
-  i32 id;              // 0x38
+  iptr id;              // 0x38
   f32 scale;           // 0x3c
   i32 scaling;         // 0x40
   WorldMapBase *owner; // 0x44
@@ -139,7 +139,7 @@ public:
   void ClearTransition();
 
   i32 active;     // 0x340
-  i32 episode_id; // 0x344
+  iptr episode_id; // 0x344
   i32 mode;       // 0x348, 1 = interactive, 2 = playback
   f32 f34c;       // 0x34c
   f32 f350;       // 0x350

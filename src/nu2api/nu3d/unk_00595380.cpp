@@ -198,7 +198,7 @@ struct Unk595520Slot {
 };
 
 // FUNCTION: LEGOBATMAN 0x00595520
-void FUN_00595520(int a, char *p, unsigned char flag) {
+void FUN_00595520(iptr a, char *p, unsigned char flag) {
   char *arr[3];
   unsigned int i;
   arr[0] = p;
@@ -397,7 +397,7 @@ i32 FUN_00595670(Unk595670Dev *dev, char *obj, u8 flag) {
     goto fail;
   return 1;
 fail:
-  FUN_00595520((i32)dev, (char *)o, flag);
+  FUN_00595520((iptr)dev, (char *)o, flag);
   return 0;
 }
 

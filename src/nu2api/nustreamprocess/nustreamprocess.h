@@ -19,12 +19,12 @@ struct VuVec;
 // One argument, with its data behind it when that is copied into the job.
 struct _NuStreamProcessArgument { // size 0x40
   union {
-    i32 data; // 0x0
+    iptr data; // 0x0
     const VuVec *verts; // 0x0, 4 clip-space points per item
   };
   u32 size; // 0x4
   union {
-    i32 local_offset; // 0x8
+    iptr local_offset; // 0x8
     unsigned int *countPtr; // 0x8
   };
   u32 f0c; // 0xc

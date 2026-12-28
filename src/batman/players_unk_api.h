@@ -43,8 +43,8 @@ void Player_ClearContext(GameObject_s *object, i32 mode);
 void Player_ResetContexts(GameObject_s *object);
 void SetPlayerControl(GameObject_s *object, i32 on);
 i32 MovingBackwards(GameObject_s *object);
-void PushAway(nuvec_s *position, f32 radius, i32 minimum, i32 maximum,
-              i32 object_, i32 excluded, i32 excluded_count,
+void PushAway(nuvec_s *position, f32 radius, iptr minimum, iptr maximum,
+              iptr object_, iptr excluded, i32 excluded_count,
               f32 speed_multiplier, i32 flags);
 i32 Players_BothActive(void);
 i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,

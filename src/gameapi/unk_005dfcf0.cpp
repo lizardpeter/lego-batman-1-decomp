@@ -1022,7 +1022,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         held = 1;
         if (obj->is_player && (ledge->b49 & 8) && obj->b15c0 != 0 &&
             NuSpecialExistsFn(&ledge->special)) {
-          i32 platform =
+          iptr platform =
               FindPlatInst(NuSpecialGetInstanceix(&obj->ledge->special));
           if (platform == -1 || obj->platform != platform) {
             held = 0;
@@ -1030,7 +1030,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         }
         if (held) {
           if (obj->grabbing) {
-            if (((i32)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->anim,
+            if (((iptr)AnimPlaying((ANIMPACKET_s *)obj->anim_packet, obj->anim,
                                   1, 0))) {
               obj->grab_time -= FRAMETIME;
               if (obj->grab_time <= 0.0f) {
@@ -1233,8 +1233,8 @@ struct Unk5e1f10Link {
 };
 struct Unk5e2220Entry {
   i32 id;
-  i32 f4;
-  i32 f8;
+  iptr f4;
+  iptr f8;
   u8 b0c;
   u8 b0d;
   u8 b0e;
@@ -1248,8 +1248,8 @@ typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 i32 g_unk00961664 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005e1f10
-void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
-                    i32 b, i32 mode) {
+void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, iptr a,
+                    iptr b, i32 mode) {
   nuvec_s pos, minimum, maximum;
   u16 angle;
   AIPATHNODE_s *nodes, *n1, *n0;
@@ -1282,10 +1282,10 @@ void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
       if (hit != 0 && RotDiff(link->angle12, angle) < 0)
         mode = 1;
     }
-    e = FUN_005e2220(world->tbl4784, 0, (i32)link, id, (*(u8 *)&g_unk00961664),
+    e = FUN_005e2220(world->tbl4784, 0, (iptr)link, id, (*(u8 *)&g_unk00961664),
                      0);
     if (e != 0 ||
-        (e = AIPathCnxHelperSys_AddHelper(world->tbl4784, (i32)link, id, a,
+        (e = AIPathCnxHelperSys_AddHelper(world->tbl4784, (iptr)link, id, a,
                                           (*(u8 *)&g_unk00961664))) != 0) {
       e->b0e = (u8)mode;
       e->f4 = a;

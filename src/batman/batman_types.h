@@ -38,9 +38,9 @@ extern char g_unk009d1340[];
 extern f32 g_unk00851120;
 extern f32 g_unk00a96078;
 extern i32 Text_Language;
-extern i32 g_unk0094d3a4;
-extern i32 g_unk0094d3a8;
-extern i32 g_unk0094d3ac;
+extern iptr g_unk0094d3a4;
+extern iptr g_unk0094d3a8;
+extern iptr g_unk0094d3ac;
 extern i32 g_unk00960578;
 // GLOBAL: LEGOBATMAN 0x009c5a04
 extern i32 g_9c5a04;

@@ -831,7 +831,7 @@ void GizFlock_CalcSplineLengths(WORLDINFO_s *p_) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00666750
-void GizFlockSpline_SetLengthPtr(WORLDINFO_s *p_, i32 *q) {
+void GizFlockSpline_SetLengthPtr(WORLDINFO_s *p_, iptr *q) {
   char *p = (char *)p_;
   if (p != 0) {
     char *s = *(char **)&((WORLDINFO_s *)p)->gizflock_sys;
@@ -3330,7 +3330,7 @@ i32 GizFlock_Load(void *world_ptr, void *sys_ptr) {
         name[n] = 0;
         flock->pac = edSpline_SplineFind(world, name);
         if (flock->pac != NULL)
-          GizFlockSpline_SetLengthPtr(world, (i32 *)&flock->pac);
+          GizFlockSpline_SetLengthPtr(world, (iptr *)&flock->pac);
       }
       flock->fb4 = EdFileReadFloat();
       flock->fb8 = EdFileReadFloat();

@@ -1601,7 +1601,7 @@ extern i32 g_unk00960dd0;
 extern i32 g_unk00960dd4;
 extern i32 g_unk00960dd8;
 i32 g_unk009c9f54;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 extern i32 g_unk00ab0938;
 extern i32 g_unk009ca7c0;
 extern i32 buildit_gizmotype_id;
@@ -1644,7 +1644,7 @@ i32 Tag_UpdateHint(HINT *hint) {
     }
     i32 active = 0;
     i32 count = 0;
-    if ((i32)((Tag4a54c0World *)WORLD)->current_level != g_unk009ca7c0) {
+    if ((iptr)((Tag4a54c0World *)WORLD)->current_level != g_unk009ca7c0) {
       return 0;
     }
     f32 dist[2];

@@ -36,7 +36,7 @@ void *FUN_006ce9a0(char *path, variptr_u *buffer, variptr_u *end,
                    i32 no_stream_buffers);
 void NuGCutSceneDestroy(GCutscene *cs);
 extern "C" void NuGCutSceneFixUpExtra(void *asset, nugscn_s *gscene);
-instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
+instnugcutscene_s *FUN_006ceef0(void *asset, iptr a, iptr b, char *name,
                                 variptr_u *buffer, i32 c, i32 d);
 extern "C" void instNuGCutSceneStop(InstCutView *owner);
 void Unk_006cf0c0(instnugcutscene_s *p);
@@ -44,7 +44,7 @@ extern "C" void instNuGCutSceneStart(instnugcutscene_s *instance);
 void FUN_006d0ba0(instnugcutscene_s *owner, cut_load_locator_system_s *system,
                   cut_load_locator_instance_s *instance,
                   cut_load_locator_s *locator, f32 frame, numtx_s *parent,
-                  i32 paused);
+                  iptr paused);
 
 struct CutEndInst_s;
 struct CutEndInst_s;

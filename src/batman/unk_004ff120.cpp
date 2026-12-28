@@ -560,7 +560,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     if (obj->b9d9 == 4) {
       GIZMOBLOWUP_s *g = (GIZMOBLOWUP_s *)obj->grapple;
       obj->glow.glow_radius = g->scale * g->fb4;
-      FUN_0062c880((char *)obj, (i32)g, 0x25);
+      FUN_0062c880((char *)obj, (iptr)g, 0x25);
       if (done != 0) {
         obj->flags9e4 |= 0x40;
         NewRumble(*obj->f_112c__, 0.7f, 0);
@@ -572,7 +572,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     } else if (obj->b9d9 == 5) {
       FzItem *o = (FzItem *)obj->grapple;
       obj->glow.glow_radius = o->f6c * o->f6c;
-      FUN_0062c880((char *)obj, (i32)o, 0x24);
+      FUN_0062c880((char *)obj, (iptr)o, 0x24);
       if (obj->character_context != 0xff) {
         GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->grapple);
       }
@@ -653,7 +653,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     if (item == 0) {
       return;
     }
-    FUN_0062c880((char *)obj, (i32)item, 0x25);
+    FUN_0062c880((char *)obj, (iptr)item, 0x25);
     if (obj->glow.glow_object != 0 && obj->glow.glow_kind == 0x25) {
       near_item = (GIZMOBLOWUP_s *)FUN_0062bff0((GameObject_s *)obj);
     }
@@ -691,7 +691,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     }
     return;
   }
-  FUN_0062c880((char *)obj, (i32)obstacle, 0x24);
+  FUN_0062c880((char *)obj, (iptr)obstacle, 0x24);
   if (obj->glow.glow_object != 0 && obj->glow.glow_kind == 0x24) {
     near_obstacle = (FzItem *)FUN_0062c070((GameObject_s *)obj);
     obstacle->f98 |= 1;

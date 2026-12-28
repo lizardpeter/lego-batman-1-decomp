@@ -41,9 +41,9 @@ static i32 g_unk0095e610[3] = {-1};
 
 // The movie's memory block and video stream, and the two movie slots.
 struct Unk5936Slot {
-  virtual bool Init(void *start, i32 size, i32 flag);
+  virtual bool Init(void *start, iptr size, i32 flag);
   virtual void Close();
-  virtual void *Alloc(i32 size, i32 align);
+  virtual void *Alloc(iptr size, iptr align);
   virtual void Free(void *p);
   u8 used;
 };
@@ -133,7 +133,7 @@ typedef i32 (*Unk5936Input)(void);
 typedef void (*Unk5936Draw)(void);
 class NuFmvStreamPCBink;
 struct NuFmvBuffer;
-bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream,
+bool NuFmvAllocSlots(iptr unused, NuFmvStreamPCBink **stream,
                      NuFmvBuffer **slot);
 
 void NuSoundMgrStopAllWait(i32 wait);
@@ -300,12 +300,12 @@ i32 NuFmvPlayV(i32 option, ...) {
     return 0;
   }
   Unk_FmvClearScreen();
-  if (!NuFmvAllocSlots((i32)path, (NuFmvStreamPCBink **)&stream,
+  if (!NuFmvAllocSlots((iptr)path, (NuFmvStreamPCBink **)&stream,
                        (NuFmvBuffer **)&slot)) {
     NuFmvCriticalSection(-1, 0);
     return 0;
   }
-  if (!slot->Init(start, (i32)end, 1)) {
+  if (!slot->Init(start, (iptr)end, 1)) {
     NuFmvCriticalSection(-1, 0);
     stream->open = 0;
     slot->used = 0;
@@ -411,7 +411,7 @@ Unk593ff0 *Unk_00593da0(char *name, void *start, i32 end) {
   Unk593ff0 *movie =
       g_unk00a94004[0].open ? &g_unk00a94004[1] : &g_unk00a94004[0];
   movie->open = 1;
-  if (!NuFmvAllocSlots((i32)path, (NuFmvStreamPCBink **)&movie->stream,
+  if (!NuFmvAllocSlots((iptr)path, (NuFmvStreamPCBink **)&movie->stream,
                        (NuFmvBuffer **)&movie->buf)) {
     movie->open = 0;
     return 0;

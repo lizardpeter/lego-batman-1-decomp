@@ -303,7 +303,7 @@ void Unk_0060ff20(i32 i, i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0060ff40
-void Unk0060ff40(u32 *buf, u32 buf_end) {
+void Unk0060ff40(u32 *buf, uptr buf_end) {
   g_customiserInternal.reload_state = 0;
   g_customiserInternal.material_buffer_end = 0;
   g_customiserInternal.material_buffer = 0;
@@ -480,9 +480,9 @@ struct CustomSet00963510 {
 };
 // GLOBAL: LEGOBATMAN 0x00963510
 CustomSet00963510 g_unk00963510[11] = {
-    {"hat", 130817, (i32) "chars\\weirdo\\all\\hat_all.gsc"},
-    {"hair", 130817, (i32) "chars\\weirdo\\all\\hair_all.gsc"},
-    {"head", 65281, (i32) "chars\\weirdo\\all\\head_all.gsc"},
+    {"hat", 130817, (iptr) "chars\\weirdo\\all\\hat_all.gsc"},
+    {"hair", 130817, (iptr) "chars\\weirdo\\all\\hair_all.gsc"},
+    {"head", 65281, (iptr) "chars\\weirdo\\all\\head_all.gsc"},
     {0, 65280},
     {0, 65280},
     {"arm", 66048},
@@ -494,7 +494,7 @@ CustomSet00963510 g_unk00963510[11] = {
 extern i32 g_unk00963504;
 extern i32 g_unk00963508;
 i32 g_unk0096350c = -1;
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00610360
 void Customiser::Configure(char *filename, variptr_u *buffer,
@@ -504,8 +504,8 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
   NUFPAR *parser;
   i32 category;
   i32 index;
-  i32 locators[11];
-  i32 layers[11];
+  iptr locators[11];
+  iptr layers[11];
   f32 x_offsets[11];
   f32 y_offsets[11];
   f32 z_offsets[11];
@@ -597,7 +597,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
           piece->flags |= 0x10;
         } else if (NuStrICmp(parser->word_buf, "100_percent") == 0) {
           if (NuFParGetWord(parser) != 0) {
-            i32 side = NuAToI(parser->word_buf);
+            iptr side = NuAToI(parser->word_buf);
             if (side == 1) {
               piece->flags |= 0x80;
             } else if (side == 2) {
@@ -606,7 +606,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
           }
         } else if (NuStrICmp(parser->word_buf, "default") == 0) {
           if (NuFParGetWord(parser) != 0) {
-            i32 side = NuAToI(parser->word_buf);
+            iptr side = NuAToI(parser->word_buf);
             if (side == 1) {
               piece->flags |= 0x200;
             } else if (side == 2) {
@@ -657,7 +657,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (count != 0) {
     CustomiserData *customiser;
-    buffer->addr = ((u32)names + 3) & ~3u;
+    buffer->addr = ((uptr)names + 3) & ~3u;
     customiser = (CustomiserData *)buffer->void_ptr;
     g_customiserInternal.data = (CustomiserData *)customiser;
     memset(customiser, 0, sizeof(*customiser));
@@ -684,7 +684,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
         }
       }
       if (customiser->counts[category] > 0) {
-        buffer->addr = ((u32)output + 3) & ~3u;
+        buffer->addr = ((uptr)output + 3) & ~3u;
       }
     }
     for (category = 0; category < 11; category++) {
@@ -728,10 +728,10 @@ void Customiser_ClearFlags_00610c80(i32 keep) {
 struct Res006111a0 {
   union {
     void *scene; // 0x0
-    i32 ptr0; // 0x0
+    iptr ptr0; // 0x0
   };
   i32 special[4]; // 0x4
-  i32 tex; // 0x14
+  iptr tex; // 0x14
   i32 pad18[3]; // 0x18
 };
 struct WORLDINFO_s;
@@ -744,7 +744,7 @@ static __inline Res006111a0 *Ent00610ce0At(i32 b, i32 i) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00610ce0
-i32 Customiser_Lookup_00610ce0(i32 a, i32 b) {
+iptr Customiser_Lookup_00610ce0(i32 a, i32 b) {
   if (((WORLDINFO_s *)WORLD)->tbl[b] == NULL)
     return 0;
   if ((g_unk00acacf4 == 0) & 2)
@@ -761,7 +761,7 @@ i32 Customiser_Lookup_00610ce0(i32 a, i32 b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00610d60
-i32 Customiser_Lookup_00610d60(i32 a, i32 b) {
+iptr Customiser_Lookup_00610d60(i32 a, i32 b) {
   if (((WORLDINFO_s *)WORLD)->tbl[b] == NULL)
     return 0;
   if ((g_unk00acacf4 == 0) & 2)
@@ -778,11 +778,11 @@ i32 Customiser_Lookup_00610d60(i32 a, i32 b) {
 }
 
 struct CustSlot611070 {
-  i32 ptr0;
+  iptr ptr0;
   char pad4[0xc];
   i16 v10;
   char pad12[2];
-  i32 p14;
+  iptr p14;
   char pad18[4];
   i32 idx1c;
   struct CustSlotHolder611070 *h20;
@@ -840,7 +840,7 @@ void CustomiserFlushMaterials(i32 a) {
         i32 material_index = resource->idx1c;
         resource->h20->list->arr[material_index]->tex_id = resource->v10;
         NuMtlUpdate(resource->h20->list->arr[material_index]);
-        NuTexDestroy((i32)(void *)resource->p14);
+        NuTexDestroy((iptr)(void *)resource->p14);
       }
     }
   }
@@ -976,7 +976,7 @@ i32 CustomiserEntryLoaded(WORLDINFO_s *o) {
 
 
 // GLOBAL: LEGOBATMAN 0x00acacf0
-i32 g_unk00acacf0;
+iptr g_unk00acacf0;
 // GLOBAL: LEGOBATMAN 0x00963594
 extern i32 g_unk00963594;
 extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
@@ -1004,7 +1004,7 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
       ((WORLDINFO_s *)world)->table_2b08_[g_unk00963508] == 0) {
     return;
   }
-  g_unk00acacf0 = (i32)world;
+  g_unk00acacf0 = (iptr)world;
   world->buf104.addr = (world->buf104.addr + 3) & ~3u;
   for (cat = 0; cat < 11; cat++) {
     if (customiser->counts[cat] > 0 && customiser->cats[cat]->name != NULL) {
@@ -1415,7 +1415,7 @@ void FUN_00612090() {
         base = c->tab[0][sel[0]].icon_character_id;
         cfg->f235 = base >= 0 ? CDL[base].cfg->f235 : -1;
         i32 r =
-            g_customiserInternal.GetPartsExtraLayerBits(sel, -1, (i32)cfg, 0);
+            g_customiserInternal.GetPartsExtraLayerBits(sel, -1, (iptr)cfg, 0);
         cfg->f154 = r;
         cfg->f158 = r;
         cfg->f15c = r;
@@ -1622,7 +1622,7 @@ struct Res006125f0 {
   void *scene;
   nuhspecial_s special;
   i32 original_tex;
-  i32 tex;
+  iptr tex;
   i32 pad18;
   i32 material_index;
   CHARACTERMODEL_s *model;
@@ -1630,7 +1630,7 @@ struct Res006125f0 {
 
 // from saga-pc legoapi/customiser.cpp (Customiser_LoadAccessories)
 // FUNCTION: LEGOBATMAN 0x006125f0
-void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
+void FUN_006125f0(iptr list, void *buf, uptr buf_end, i32 mode) {
 
   CHARACTERMODEL_s *model;
   i32 side;
@@ -1821,7 +1821,7 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
 
 #define G9C (*(char **)&g_unk009c59d0)
 
-extern i32 g_unk00acacf0;
+extern iptr g_unk00acacf0;
 void FUN_00611640();
 
 // FUNCTION: LEGOBATMAN 0x00612c20
@@ -1849,7 +1849,7 @@ void FUN_00612c20(WORLDINFO_s *owner) {
             }
             it->ptr0 = 0;
           } else if (it->tex != 0) {
-            NuTexDestroy((i32)(void *)it->tex);
+            NuTexDestroy((iptr)(void *)it->tex);
           }
         }
         if (owner->slots[i] != 0) {
@@ -2222,9 +2222,9 @@ void Customiser::Draw3D() {
       g_customiserInternal.MenuDrawTurntable(i);
       u32 r[2];
       r[0] = g_customiserInternal.GetPartsExtraLayerBits((u16 *)row, sel,
-                                                         (i32)cd, 0);
+                                                         (iptr)cd, 0);
       r[1] = g_customiserInternal.GetPartsExtraLayerBits((u16 *)row, sel,
-                                                         (i32)cd, 1);
+                                                         (iptr)cd, 1);
       i32 drawn;
       for (i32 j = 0; j < 2; j++) {
         __declspec(align(16)) f32 p[4];
@@ -2388,7 +2388,7 @@ struct Player00614400 {
   u32 pad1fc : 7;
   u32 active : 1;
 };
-void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode);
+void FUN_006125f0(iptr list, void *buf, uptr buf_end, i32 mode);
 
 static __forceinline i32 Unk_PlayerActive00614400(i32 i) {
   Player00614400 **players = (Player00614400 **)((PlayerView00610300 **)Player);
@@ -2433,7 +2433,7 @@ void FUN_00614400(f32 *timer) {
 
 // FUNCTION: LEGOBATMAN 0x00614590
 void FUN_00614590() {
-  void FUN_006125f0(i32 a, void *b, u32 c, i32 d);
+  void FUN_006125f0(iptr a, void *b, uptr c, i32 d);
   if (g_customiserInternal.reload_state == 1) {
     g_customiserInternal.reload_state = 2;
     FUN_006125f0(0, &g_customiserInternal.material_buffer,
@@ -2456,7 +2456,7 @@ void Customiser_CopyNames_006145d0(void) {
   Customiser_UpperNames_00612d50();
 }
 
-void FUN_006125f0(i32 a, void *b, u32 c, i32 d);
+void FUN_006125f0(iptr a, void *b, uptr c, i32 d);
 
 
 static __forceinline void Reset00614650(void) {

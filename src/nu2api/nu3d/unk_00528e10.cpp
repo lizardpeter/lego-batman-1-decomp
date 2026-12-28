@@ -71,7 +71,7 @@ struct Unk_00528e50_s {
 i32 *Unk_00528e50_s::Get() { return &value; }
 
 // FUNCTION: LEGOBATMAN 0x00528e60
-void FUN_00528e60(i32 a, i32 b) {
+void FUN_00528e60(iptr a, iptr b) {
   if (g_PCSettings.force_multithreaded_d3d == 0) {
     g_unk009d58f4 = NuThreadCreateCriticalSection();
   }
@@ -610,4 +610,4 @@ i32 PcGetValue009d5900(void) { return g_unk009d5900; }
 void *g_unk009d58fc;
 
 // FUNCTION: LEGOBATMAN 0x00529c20
-i32 PcGetValue009d58fc(void) { return ((i32)g_unk009d58fc); }
+iptr PcGetValue009d58fc(void) { return ((iptr)g_unk009d58fc); }

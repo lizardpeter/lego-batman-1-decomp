@@ -297,14 +297,14 @@ void FUN_00645660(Unk645660Obj *obj, i32) {
   NuVecRotateY(&pt, &pt, -obj->angle);
   NuVecMtxTransform(&pt, &pt, (numtx_s *)item);
   NuVecAdd(&pt, &pt, &add);
-  PushAway(&add, 0.1f, 0, 0, 0, (i32)&obj, 1, 10.0f, 5);
+  PushAway(&add, 0.1f, 0, 0, 0, (iptr)&obj, 1, 10.0f, 5);
   if (obj->flags1fc & 0x80) {
     NuVecSub(&diff, &pt, pos);
     NuVecMag(&diff);
     if (NewRayCastScaleYMask(&obj->pos, &diff, 0.0f, 1.0f, 0,
                              g_unk009623b4 | 0x1f) != 0) {
       NuVecAdd(&diff, pos, &diff);
-      PushAway(&diff, 10.0f, 0, 0, (i32)obj, 0, 0, 10.0f, 1);
+      PushAway(&diff, 10.0f, 0, 0, (iptr)obj, 0, 0, 10.0f, 1);
     }
   }
 }
@@ -847,7 +847,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
               (Unk66e8b0List *)OF(WORLD, void *, 0x52f8), &object->v80, &dist,
               1, OF(object->techno, u16, 0xaa), 0);
           if (plug != 0 && dist < OF(plug, f32, 0x40) * OF(plug, f32, 0x40)) {
-            FUN_0062c880((char *)object, (i32)plug, 0xf);
+            FUN_0062c880((char *)object, (iptr)plug, 0xf);
           }
         }
         if (g_unk00ad10a8 != 0) {
@@ -1153,7 +1153,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
     if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0xc)) {
       blowup = FUN_00644ab0(object, (char *)world, 0);
       if (blowup != 0) {
-        FUN_0062c880((char *)object, (i32)blowup, 0xc);
+        FUN_0062c880((char *)object, (iptr)blowup, 0xc);
       }
     }
     target = (char *)FUN_0062bff0((GameObject_s *)object);

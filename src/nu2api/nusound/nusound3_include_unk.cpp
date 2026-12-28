@@ -153,7 +153,7 @@ struct GAMECAMERA_s {
 #include "../../gameapi/cutstopinfo_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -671,7 +671,7 @@ SfxNamePair005a0e40 g_sfxNames005a0e40[223] = {
 void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 
 // FUNCTION: LEGOBATMAN 0x005a0e40
-void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
+void LoadGameAudioSfx(char *filename, iptr a, iptr b) {
   char buf[64];
   (*(Unk_00a95908_s **)&GameAudio) =
       (Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908);
@@ -819,7 +819,7 @@ static NARROWSOCKEXCEPTION *NarrowSockException;
 
 // FUNCTION: LEGOBATMAN 0x005a2580
 void NarrowSockExceptions_Init(NARROWSOCKEXCEPTION *exceptions) {
-  i32 level_index;
+  iptr level_index;
   if (exceptions == 0) {
     return;
   }

@@ -549,7 +549,7 @@ void TightRopes_Draw(Unk64a130World *world, void *, f32) {
       NuVecAdd(&strip[idx].position, &h, &d);
       NuVecSub(&strip[idx + 1].position, &h, &d);
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + g_unk0096661c * 0x14),
+          *(i32 *)(*(char **)&WORLD->effects->entries + g_unk0096661c * 0x14),
           (nuvec_s *)&h, 8, 0, 0);
     } else {
       NuVecAdd(&strip[idx].position, &rope->end, &d);

@@ -567,9 +567,9 @@ extern i32 MAXPARTS;
 // GLOBAL: LEGOBATMAN 0x00aca018
 extern EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0093a4c4
-i32 g_unk0093a4c4[2] = {-1, -1};
+iptr g_unk0093a4c4[2] = {-1, -1};
 
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 void Unk_00535c90(void);
@@ -583,7 +583,7 @@ i32 AddGameDebrisMomentum(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
 void BlowUpSnakeBody(SnakeObject_s *object);
 void LoseHitPoints(GameObject_s *obj, i32 count);
 void LoseHat(GameObject_s *object);
-void DebFreeInstantly(i32 *handle);
+void DebFreeInstantly(iptr *handle);
 
 #define object ((GameObject_s *)obj)
 // FUNCTION: LEGOBATMAN 0x0043b970
@@ -731,7 +731,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
       if (object->packet_114c != NULL) {
         while (object->packet_114c->count > 0) {
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(u8 **)&WORLD->game_debris_sys_138->entries + 0x2a8),
+              *(i32 *)(*(u8 **)&WORLD->effects->entries + 0x2a8),
               &object->packet_114c->positions[object->packet_114c->count], 30, 0, 0);
           --object->packet_114c->count;
         }

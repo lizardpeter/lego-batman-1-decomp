@@ -618,7 +618,7 @@ void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT_s *buildit) {
   maximum.z += centre.z;
   minimum.x += centre.x;
   minimum.z += centre.z;
-  PushAway(&centre, radius, (i32)&minimum, (i32)&maximum, (i32)player, NULL, 0,
+  PushAway(&centre, radius, (iptr)&minimum, (iptr)&maximum, (iptr)player, NULL, 0,
            1.0f, 0);
 }
 
@@ -714,7 +714,7 @@ void GizBuildItPushAwayFromEnd(GameObject_s *player) {
     minimum.x += centre.x;
     minimum.y = centre.y;
     minimum.z += centre.z;
-    PushAway(&centre, radius, (i32)&minimum, (i32)&maximum, (i32)player, NULL,
+    PushAway(&centre, radius, (iptr)&minimum, (iptr)&maximum, (iptr)player, NULL,
              0, 1.0f, 0);
   }
 }
@@ -1939,7 +1939,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
   if (IsUnk0062bf50Clear((Unk0062bf50 *)player, 0x1c)) {
     target = FUN_005cac90(WORLD, player, 1);
     if (target != NULL && !(target->flags76 & 0x40)) {
-      FUN_0062c880((char *)player, (i32)target, 0x1c);
+      FUN_0062c880((char *)player, (iptr)target, 0x1c);
     }
   }
   buildit = NULL;

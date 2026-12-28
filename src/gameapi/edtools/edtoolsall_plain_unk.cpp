@@ -212,7 +212,7 @@ struct EdgraClumpView;
 struct EdgraClumpView;
 extern EdgraClumpView *GrassClumps; // 0x00a29528
 
-void NuWindSetup(u8 **mem, i32 unused, i32 arg, i32 count);
+void NuWindSetup(u8 **mem, iptr unused, i32 arg, i32 count);
 void NuFadeObjSetup(VARIPTR *buffer, VARIPTR *buffer_end, i32 max_data,
                     i32 max_groups);
 
@@ -234,7 +234,7 @@ void edgraSetup(VARIPTR *buffer, VARIPTR *end, i32 clumps,
                   sizeof(PC_EDGRAINDIVIDUAL);
   IndGrassClumpsUsed = (i32 *)buffer->void_ptr;
   buffer->addr += EdgraMaxIndividualClumps * sizeof(i32);
-  NuWindSetup((u8 **)buffer, (i32)end, 0x3000, clumps);
+  NuWindSetup((u8 **)buffer, (iptr)end, 0x3000, clumps);
   NuFadeObjSetup(buffer, end, 0x3000, clumps);
 }
 

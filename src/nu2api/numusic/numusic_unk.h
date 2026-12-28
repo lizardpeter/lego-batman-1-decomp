@@ -160,7 +160,7 @@ struct NuMusic {
   void GetSoundFiles(struct nusound_filename_info_s **files, i32 *count);
   i32 PauseTrack(u32 class_mask);
   i32 ResumeTrack(u32 class_mask);
-  i32 SelectTrackByHandle(u32 class_mask, i32 handle);
+  i32 SelectTrackByHandle(u32 class_mask, iptr handle);
   i32 GetTrackHandle(u32 class_mask, const char *name);
   i32 GetStatus(u32 class_mask, i32 *per_class_status);
   i32 SelectTrack(u32 class_mask, const char *name);

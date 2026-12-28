@@ -59,7 +59,7 @@ void FUN_00620950(char *path, void *buf, void *buf_end) {
   if (path == 0) {
     return;
   }
-  int file = NuFileOpen(path, 0);
+  iptr file = NuFileOpen(path, 0);
   if (file == 0) {
     return;
   }
@@ -120,7 +120,7 @@ char *DefinedLocator_GetName(i16 i) {
 // from saga legoapi/characters/core/charconfig.cpp
 // FUNCTION: LEGOBATMAN 0x00620b30
 static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
-                            i32 *char_id) {
+                            iptr *char_id) {
   i32 result = 0;
   NUFPAR *parser = NuFParCreateMem("redirect", text, 0xffff);
   if (parser != 0) {
@@ -148,7 +148,7 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
 
 // Keeps RedirectTextFile alive and static until its caller (in charconfig) is
 // in this file.
-void Unk_InlineUser_00620b30(char *a, char *b, char *name, i32 *ids) {
+void Unk_InlineUser_00620b30(char *a, char *b, char *name, iptr *ids) {
   if (RedirectTextFile(a, name, 64, ids) == 1)
     RedirectTextFile(b, name, 64, ids + 1);
 }

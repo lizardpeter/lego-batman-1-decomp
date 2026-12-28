@@ -43,7 +43,7 @@ struct AddPartParams {             // size 0xd8
       PART_ACTION destroy_fn; // 0x54
       PART_DRAW draw_fn; // 0x58
       i32 effect_id_5c; // 0x5c
-      i32 *debris_handle; // 0x60
+      iptr *debris_handle; // 0x60
       i32 trail_effect_a; // 0x64
       i32 trail_effect_b; // 0x68
       f32 trail_rate_a; // 0x6c
@@ -69,7 +69,7 @@ struct AddPartParams {             // size 0xd8
       f32 model_scale; // 0xd0
       u8 flicker_flags; // 0xd4
     };
-    u32 w[0x36]; // 0x0
+    uptr w[0x36]; // 0x0
     struct {
       u8 pad_0[0x4 - 0x0];
       void *matrix_4; // 0x4
@@ -81,16 +81,16 @@ struct AddPartParams {             // size 0xd8
       void *special_24; // 0x24
       u32 p28; // 0x28
       u8 pad_2c[0x30 - 0x2c];
-      u32 f30; // 0x30
+      uptr f30; // 0x30
       void *fn34; // 0x34
       u8 pad_38[0x3c - 0x38];
       void *f3c; // 0x3c
       void *f40; // 0x40
       void *fn44; // 0x44
       void (*f48)(void *); // 0x48
-      u32 f4c; // 0x4c
+      uptr f4c; // 0x4c
       void *fn50; // 0x50
-      u32 f54; // 0x54
+      uptr f54; // 0x54
       void *fn58; // 0x58
       u32 p5c[16]; // 0x5c
       u8 pad_9c[0xa0 - 0x9c];
@@ -105,17 +105,17 @@ struct AddPartParams {             // size 0xd8
       void *matrix_0_; // 0x0
       u32 p4; // 0x4
       f32 *vel; // 0x8
-      u32 pc[2]; // 0xc
+      uptr pc[2]; // 0xc
       u8 pad_14_[0x24 - 0x14];
       i32 *special_24_; // 0x24
       u8 pad_28[0x34 - 0x28];
-      u32 f34; // 0x34
+      uptr f34; // 0x34
       u8 pad_38_[0x3c - 0x38];
       void (*f3c_3c)(void *); // 0x3c
       void (*f40_40)(void *); // 0x40
       void (*kill_fn_44)(PART_s *); // 0x44
-      u32 f_48[2]; // 0x48
-      u32 f_50; // 0x50
+      uptr f_48[2]; // 0x48
+      uptr f_50; // 0x50
       u8 pad_54[0x58 - 0x54];
       void (*draw_fn_58)(PART_s *); // 0x58
       u32 f5c; // 0x5c
@@ -137,7 +137,7 @@ struct AddPartParams {             // size 0xd8
       u8 pad_0__[0x44 - 0x0];
       void (*kill)(void *); // 0x44
       u8 pad_48[0x58 - 0x48];
-      u32 f58_58; // 0x58
+      uptr f58_58; // 0x58
     };
   };
 };

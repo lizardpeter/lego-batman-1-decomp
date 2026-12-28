@@ -136,9 +136,9 @@ i32 EDITBUFFERENDSIZE;
 
 // FUNCTION: LEGOBATMAN 0x0059efb0
 void EndPerm(void) {
-  u32 aligned = (permbuffer_ptr.addr + 3U) & ~3U;
-  u32 world_start;
-  u32 world_mid;
+  uptr aligned = (permbuffer_ptr.addr + 3U) & ~3U;
+  uptr world_start;
+  uptr world_mid;
 
   permbuffer_end.addr = aligned;
   permbuffer_size = (i32)(aligned - permbuffer_base.addr);
@@ -208,13 +208,13 @@ i32 FUN_0059f0a0(i32 force) {
     return 0;
   }
   i32 size = CHARACTERBUFFERSIZE;
-  u32 base = (*(u32 *)&characterbuffer_base);
+  uptr base = (*(u32 *)&characterbuffer_base);
   (*(u32 *)&characterbuffer_ptr) = base;
   if (size <= 0x100000) {
     size = 0x100000;
   }
-  u32 end = size + base;
-  u32 mid = ((WorldInfo[1].bufEnd108.addr - end) >> 1) + end;
+  uptr end = size + base;
+  uptr mid = ((WorldInfo[1].bufEnd108.addr - end) >> 1) + end;
   (*(u32 *)&characterbuffer_end) = end;
   WorldInfo[0].buf100.addr = end;
   WorldInfo[0].buf104.addr = end;
@@ -1085,14 +1085,14 @@ void UpdateRepeatSfx(void) {
 // GLOBAL: LEGOBATMAN 0x00a95d90
 extern i32 (*g_unk00a95d90)(i32 a);
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0094eaa8
 extern f32 g_nuSoundFadeEnd;
 // GLOBAL: LEGOBATMAN 0x0094eaac
 extern f32 g_nuSoundFadeStart;
 
 // FUNCTION: LEGOBATMAN 0x005a0700
-void SetDefaultAudioOptions005a0700(i32 a, OPTIONSSAVE_s *options) {
+void SetDefaultAudioOptions005a0700(iptr a, OPTIONSSAVE_s *options) {
   i32 (*fn)(i32);
   options->b4 = 8;
   options->b5 = 6;
@@ -1187,7 +1187,7 @@ extern i32 g_unk00960574;
 // GLOBAL: LEGOBATMAN 0x009604ec
 extern i32 g_unk009604ec;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00a95da8
 extern void (*g_unk00a95da8)(void *);
 
@@ -1572,7 +1572,7 @@ void FUN_005a3160(i32 pad, WORLDINFO_s *plr) {
     return;
   if (g_unk00963094 != -1 && menu == g_unk00963094)
     return;
-  if (NewMode != 0 || ((i32)NewLData) != 0)
+  if (NewMode != 0 || ((iptr)NewLData) != 0)
     return;
   if (g_unk00a97d6c.FadeSysFade != 0.0f)
     return;
@@ -1862,7 +1862,7 @@ void DoInput(WORLDINFO_s *world) {
     if (!start) {
       continue;
     }
-    if (player == 0 || NewMode != 0 || ((i32)NewLData) != 0 ||
+    if (player == 0 || NewMode != 0 || ((iptr)NewLData) != 0 ||
         g_unk00a97d6c.FadeSysFade != 0.0f || editor_active != 0 ||
         !(GameTimer.time_elapsed > 0.0f) || world == 0 ||
         world->current_level == TITLES_LDATA) {

@@ -72,13 +72,13 @@ extern GameObject_s *player2;
 
 static void SockSlotApply(SockSlotView *e) {
   if (e->bits & 1) {
-    if (((i32)player2))
+    if (((iptr)player2))
       e->flags |= 0x100;
     else
       e->flags &= 0xfeff;
   }
   if (e->bits & 2) {
-    if (((i32)player2))
+    if (((iptr)player2))
       e->flags &= 0xfeff;
     else
       e->flags |= 0x100;

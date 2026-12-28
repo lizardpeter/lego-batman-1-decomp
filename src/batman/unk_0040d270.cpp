@@ -119,7 +119,7 @@ struct Unk40e510Inner {
 Unk_009be678_s g_unk009be678;
 
 // FUNCTION: LEGOBATMAN 0x0040d5f0
-static i32 FUN_0040d5f0(Unk_009be678_s *g, i32 id) {
+static i32 FUN_0040d5f0(Unk_009be678_s *g, iptr id) {
   i32 n;
   if (g != 0) {
     n = 1;
@@ -284,14 +284,14 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         ((object->flags1f8 & 0x10004) ||
          !((candidate->flags1f8 ^ object->flags1f8) & 0x10001)))
       continue;
-    if (FUN_0040d5f0((Unk_009be678_s *)batarang, (i32)candidate))
+    if (FUN_0040d5f0((Unk_009be678_s *)batarang, (iptr)candidate))
       continue;
     if (world->f12c_12c == g_unk009ca814 && (candidate->flags140c & 0x80000000))
       continue;
-    if (world->f12c_12c == ((i32)g_unk009ca878) &&
+    if (world->f12c_12c == ((iptr)g_unk009ca878) &&
         (candidate->flags140c & 0x80000000))
       continue;
-    if (world->f12c_12c == ((i32)g_unk009ca870) &&
+    if (world->f12c_12c == ((iptr)g_unk009ca870) &&
         (candidate->flags140c & 0x80000000) && context == 0x5b)
       continue;
     if (automatic != 0) {
@@ -335,7 +335,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         if (!(detonator->flags & 1) || !(detonator->flags & 2) ||
             detonator->timer == 0.0f)
           continue;
-        if (FUN_0040d5f0((Unk_009be678_s *)batarang, (i32)detonator))
+        if (FUN_0040d5f0((Unk_009be678_s *)batarang, (iptr)detonator))
           continue;
         if (Unk_Fabs_0040d7a0(detonator->screen_x -
                               *(f32 *)&batarang->slots_0[11].type) < (f64)0.1f &&
@@ -370,7 +370,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
           !(candidate_blowup->flags & 0x8000) || !(candidate_blowup->ba4 & 1))
         continue;
     }
-    if (FUN_0040d5f0((Unk_009be678_s *)batarang, (i32)candidate_blowup))
+    if (FUN_0040d5f0((Unk_009be678_s *)batarang, (iptr)candidate_blowup))
       continue;
     if (automatic != 0) {
       distance = NuVecDistSqr((nuvec_s *)&candidate_blowup->mid_position,
@@ -755,7 +755,7 @@ extern i16 g_unk009363bc;
 extern i16 g_unk009364e8;
 
 // FUNCTION: LEGOBATMAN 0x0040eb00
-static void FUN_0040eb00(Unk40eb00Plr *plr, i32 arg) {
+static void FUN_0040eb00(Unk40eb00Plr *plr, iptr arg) {
   u16 c = plr->chr;
   if (c == ((u16)g_unk009363bc) || c == ((u16)g_unk009364e8)) {
     AddVariableShotDebrisEffect(((Unk40eb00Mid *)WORLD->p138)->p8->e384,
@@ -1109,8 +1109,8 @@ i32 Batarang_UpdateHint(void *hint) {
     i32 fl;
     if (p != 0 && (fl = p->flags1fc, (fl & 0x80)) && (fl & 0x1000) &&
         p->dead == 0 && p->f1144 != 0) {
-      if ((i32)WORLD->current_level == g_unk009ca7bc ||
-          (i32)WORLD->current_level == g_unk009ca7c0) {
+      if ((iptr)WORLD->current_level == g_unk009ca7bc ||
+          (iptr)WORLD->current_level == g_unk009ca7c0) {
         char *area = (char *)AISysFindArea(
             (AISYS_s *)((AISYS_s *)WORLD->aiSys2bf8), "SniperArea");
         i32 idx = (area - ((AISYS_s *)WORLD->aiSys2bf8)->f244) >> 6;
@@ -1747,7 +1747,7 @@ void FUN_00410fe0(char *pl) {
           char *o;
           SB_AT(e->owner, 0x1270, f32) = 0.0f;
           HitRumble((GameObject_s *)e->owner);
-          FUN_0040eb00((Unk40eb00Plr *)e->owner, (i32)pos);
+          FUN_0040eb00((Unk40eb00Plr *)e->owner, (iptr)pos);
           o = e->owner;
           if (SB_AT(SB_AT(o, 0x112c, char *), 4, u32) & ((u32)GAMEPAD_ACTION)) {
             Unk_0040f840((Unk40f840Obj *)o);
@@ -1785,7 +1785,7 @@ void FUN_00410fe0(char *pl) {
           e->timer = 0.0f;
           e->idx++;
           if (type == 0) {
-            i32 gb = ((i32)g_unk009ca7cc);
+            iptr gb = ((iptr)g_unk009ca7cc);
             if (SB_AT(tgt, 0x15b0, u16) == g_unk009363e8 &&
                 SB_AT(pl, 0x12c, i32) == gb && SB_AT(tgt, 0x24c, u8) == 0xff) {
               SB_AT(tgt, 0x140c, u32) |= 2;
@@ -1796,7 +1796,7 @@ void FUN_00410fe0(char *pl) {
               SB_AT(tgt, 0x140c, u32) |= 1;
               StunGameObject((GameObject_s *)tgt, (GameObject_s *)e->owner,
                              g_unk00935890, 0);
-            } else if (SB_AT(pl, 0x12c, i32) == ((i32)g_unk009ca80c) &&
+            } else if (SB_AT(pl, 0x12c, i32) == ((iptr)g_unk009ca80c) &&
                        SB_AT(tgt, 0x15b0, u16) == ((u16)g_unk00936438) &&
                        (SB_AT(tgt, 0x140c, u32) & 0x80000000) &&
                        SB_AT(tgt, 0x24c, u8) == 0xff &&
@@ -1854,7 +1854,7 @@ void FUN_00410fe0(char *pl) {
       pps = cnt <= 1 ? 1.0f : cnt * 0.5;
       if (ParticlesPerSecond(pps, FRAMETIME) > 0) {
         chosen = list[qrand() / (0xffff / cnt + 1)];
-        if (!FUN_0040d5f0(0, (i32)chosen)) {
+        if (!FUN_0040d5f0(0, (iptr)chosen)) {
           msg = AddGameMsg_Default;
           msg.scale = g_unk00935888;
           chosen += 0x58;

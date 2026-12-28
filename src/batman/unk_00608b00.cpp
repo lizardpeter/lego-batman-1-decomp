@@ -82,7 +82,7 @@ typedef struct PUSHBLOCK_s {
     Unk60a3a0Pl *player; // 0x30
     i32 i30; // 0x30
   };
-  i32 platform_id; // 0x34
+  iptr platform_id; // 0x34
   u8 pad_38[0x40 - 0x38];
   f32 f40; // 0x40
   char name[0x10]; // 0x44
@@ -501,7 +501,7 @@ i32 FUN_00609660(AiAlertObj *src) {
 f32 g_unk00aca790;
 
 // FUNCTION: LEGOBATMAN 0x006096c0
-PUSHBLOCK *FUN_006096c0(void *world_ptr, void *block_ptr, i32 excluded,
+PUSHBLOCK *FUN_006096c0(void *world_ptr, void *block_ptr, iptr excluded,
                         PUSHBLOCK **support) {
   WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
   PUSHBLOCK *block = (PUSHBLOCK *)block_ptr;
@@ -879,7 +879,7 @@ static f32 g_unk00963064 = -0.001f; // ground probe offset
 static f32 g_unk00963068 = -0.006f; // corner inset
 
 extern "C" {
-void PlatOnOff(i32 index, i32 enabled);
+void PlatOnOff(iptr index, i32 enabled);
 i32 ShadowInfo(void);
 i32 EShadowInfo(void);
 void NewTerrPlatformsOff(void);
@@ -1773,7 +1773,7 @@ i32 PushBlock_BoltHitPlat(void *world_ptr, void *blocks_ptr,
     for (i32 i = 0; i < *(i32 *)(world + 0x47d4); i++, blk += 0xf4) {
       u32 fl = ((PushBlockDirView *)blk)->flags;
       if ((fl & 0x40000) && (fl & 0x1000000) && !(fl & 0x2000000)) {
-        i32 pi =
+        iptr pi =
             FindPlatInst(NuSpecialGetInstanceix((nuhspecial_s *)(blk + 0x24)));
         if (pi != -1 && pi == ctx->platinst) {
           if (ctx->p4 != NULL) {
@@ -1854,7 +1854,7 @@ struct Unk60c6f0Pos {
 
 // FUNCTION: LEGOBATMAN 0x0060c6f0
 void FUN_0060c6f0(void *a, PUSHBLOCK_s *o, void *c) {
-  FUN_006096c0(a, (PUSHBLOCK *)o, (i32)c, (PUSHBLOCK **)&o->supporting_block);
+  FUN_006096c0(a, (PUSHBLOCK *)o, (iptr)c, (PUSHBLOCK **)&o->supporting_block);
   f64 k = g_unk00962f84;
   if (o->supporting_block != 0) {
     o->ground_height = o->supporting_block->p58->f4 + o->supporting_block->bounds.max.y + k;
@@ -1880,7 +1880,7 @@ static f32 g_unk0096307c = -0.006f; // corner inset
 f32 g_unk00963078 = -0.001f;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
-extern "C" void PlatOnOff(i32 id, i32 on);
+extern "C" void PlatOnOff(iptr id, i32 on);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
 extern "C" void NewTerrPlatformsOff(void);
@@ -2002,7 +2002,7 @@ void FUN_0060c770(WORLDINFO_s *opaque, void *progress) {
     }
     block->previous_extra_terrain_info = block->extra_terrain_info.word;
   }
-  for (i32 index = 0; index < world->pushblock_count; ++index) {
+  for (iptr index = 0; index < world->pushblock_count; ++index) {
     FUN_0060c6f0(opaque, (PUSHBLOCK_s *)&world->pushblocks[index], (void *)index);
   }
 }

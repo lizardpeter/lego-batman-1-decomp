@@ -592,12 +592,12 @@ struct AISYS_s {                // size 0x16a4
   union {
     APIOBJECT_s *player_1; // 0x1698
     GameObject_s *player_1_1698; // 0x1698
-    i32 f1698; // 0x1698
+    iptr f1698; // 0x1698
   };
   union {
     APIOBJECT_s *player_2; // 0x169c
     GameObject_s *player_2_169c; // 0x169c
-    i32 f169c; // 0x169c
+    iptr f169c; // 0x169c
   };
   nugscn_s *scene; // 0x16a0
 };
@@ -853,7 +853,7 @@ struct AIPACKET_s {                // size 0x29c
       i32 i1e8; // 0x1e8
     };
     struct {
-      i32 i1d0_1d0_; // 0x1d0
+      iptr i1d0_1d0_; // 0x1d0
       Unk6addf0Sel *sel; // 0x1d4
     };
   };

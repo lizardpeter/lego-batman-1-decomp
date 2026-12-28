@@ -248,7 +248,7 @@ void Unk_005014a0(Unk005014a0World *world) {
   d = 0;
   e = 0;
   for (pp = ((Unk005014a0Obj **)Player);
-       (i32)pp < (i32) & ((Unk005014a0Obj **)Player)[8]; pp++) {
+       (iptr)pp < (iptr) & ((Unk005014a0Obj **)Player)[8]; pp++) {
     Unk005014a0Obj *p = *pp;
     if (p != 0 && (p->f1fc & 0x1000) && p->b257 == 0 && p->b24c >= 0 &&
         p->f1158 != 0 && p->f1158->b9db == 0x3b) {

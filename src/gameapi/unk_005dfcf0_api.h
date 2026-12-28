@@ -22,5 +22,5 @@ i32 Ledge_AttachTo(GameObject_s *obj, LEDGE_s *ledge, nuvec_s *pos, u16 angle);
 void FUN_005e1490(void *world, Unk5e1490Obj *obj);
 i32 Unk5e1e80_Calc(Unk5e1e80 *p);
 void FUN_005e1ed0(Unk5e1ed0 *p, nuvec_s *out);
-void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
-                    i32 b, i32 mode);
+void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, iptr a,
+                    iptr b, i32 mode);

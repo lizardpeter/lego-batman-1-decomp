@@ -45,7 +45,6 @@ struct APIDEBRISSYS_s {
     APIDEBRISENTRY_s *entries; // 0x8
     Unk43d9d0Fx *p8; // 0x8
     Unk4cd9a0Ent *ent; // 0x8
-    APIDEBRISENTRY_s *list; // 0x8
   };
 };
 
@@ -97,7 +96,7 @@ struct COLLECTID {              // size 0x1c
   u8 area_index; // 0x3
   union {
     u32 price; // 0x4
-    i32 price_4; // 0x4
+    iptr price_4; // 0x4
   };
   u8 can_buy; // 0x8
   u8 counts_towards_completion; // 0x9
@@ -151,10 +150,10 @@ struct GMemPool {
     void *lists[0x8b];            // 0x258
     void *buckets[0x238 / 4 + 1]; // 0x258
   };
-  char *FUN_00589260(i32 size, i32 clear, i32 a3, i32 a4);
+  char *FUN_00589260(i32 size, i32 clear, iptr a3, i32 a4);
   char *FUN_00590df0(i32 size);
   void Reset(i32 n);
-  void Link(char *arg, u32 mask, i32 val, i32 set);
+  void Link(char *arg, u32 mask, iptr val, i32 set);
   void Unlink(char *arg, i32 unused);
   i32 Overflow(char *node, i32 size);
   void Release(ChainNodeB *node, i32 size, char keep);
@@ -438,7 +437,7 @@ typedef struct edanim_param_s { // size 0x2d4
   i32 sound_flags[8];           // 0x220
   f32 sound_values[8];          // 0x240
   NUVEC sound_positions[8];     // 0x260
-  i32 platform_id;              // 0x2c0
+  iptr platform_id;              // 0x2c0
   f32 bounce_impulse;           // 0x2c4
   f32 bounce_spring;            // 0x2c8
   f32 bounce_damping;           // 0x2cc

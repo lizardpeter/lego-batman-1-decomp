@@ -58,9 +58,9 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_004aed90(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 // GLOBAL: LEGOBATMAN 0x029dcac4
-extern i32 g_unk029dcac4;
+extern iptr g_unk029dcac4;
 // GLOBAL: LEGOBATMAN 0x029ee87c
-extern i32 g_unk029ee87c;
+extern iptr g_unk029ee87c;
 union variptr_u;
 // GLOBAL: LEGOBATMAN 0x029f3d18
 extern variptr_u *NuDisplayListStreamCursor;
@@ -283,7 +283,7 @@ Unk_00a97bac_s g_unk00a97bac;
 // GLOBAL: LEGOBATMAN 0x00ad10b8
 extern i32 g_unk00ad10b8;
 // GLOBAL: LEGOBATMAN 0x00aca6b4
-extern i32 g_unk00aca6b4;
+extern iptr g_unk00aca6b4;
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x009c3500
 extern f32 g_unk009c3500;
@@ -479,8 +479,8 @@ void FUN_005a4700(char *obj);
 void NuWindDraw(void);
 void NuFadeObjDraw(void);
 void FUN_0061b7f0(char *w);
-void FUN_0071de90(i32 material);
-void FUN_007228d0(i32 paused);
+void FUN_0071de90(iptr material);
+void FUN_007228d0(iptr paused);
 void Unk_006ed480(void);
 void Unk_SetGlobal_00560b50(i32 v);
 void FUN_0063f0f0(void);
@@ -878,7 +878,7 @@ static __declspec(noinline) void NuMainRenderWorld(WORLDINFO_s *world) {
   if (CUTSTOPGAME == 0) {
     FUN_0062d440();
   }
-  i32 paused = screendump != 0 ? g_unk00ab0888 : Paused;
+  iptr paused = screendump != 0 ? g_unk00ab0888 : Paused;
   if (IsScreenGrabNeeded()) {
     paused = 0;
   }
@@ -915,7 +915,7 @@ static __declspec(noinline) void NuMainRenderWorld(WORLDINFO_s *world) {
   }
   ((GameThings004afd60 *)g_sfxThingManager)->RenderThings(0);
   FUN_0061b7f0((char *)world);
-  FUN_0071de90((i32)CharShadowMtl);
+  FUN_0071de90((iptr)CharShadowMtl);
   FUN_007228d0(paused);
   if (world->current_level == ((LEVELDATA_s *)TITLES_LDATA) ||
       (world->current_level->flags_64 & 0x400) != 0 ||
@@ -1115,7 +1115,7 @@ extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00aca898
 LEVELDATA_s *LastLData;
 // GLOBAL: LEGOBATMAN 0x00b03964
-extern i32 highallocaddr;
+extern iptr highallocaddr;
 // GLOBAL: LEGOBATMAN 0x009cabf0
 u8 g_unk009cabf0;
 // GLOBAL: LEGOBATMAN 0x009cabf4
@@ -1162,7 +1162,7 @@ extern f32 MainRenderTargetTime;
 // GLOBAL: LEGOBATMAN 0x00963954
 extern i32 g_unk00963954;
 // GLOBAL: LEGOBATMAN 0x009d5844
-extern volatile i32 nuapi_forced_frame_time;
+extern volatile iptr nuapi_forced_frame_time;
 // GLOBAL: LEGOBATMAN 0x009cac40
 i64 g_unk009cac40;
 // GLOBAL: LEGOBATMAN 0x009cac48
@@ -1626,7 +1626,7 @@ i32 Batte_main(i32 argc, char **argv) {
         NuIsRenderingPossible();
         NuVideoGetSwapMode();
         NuTimeBarSlotReset(0, 0xf);
-        NuTimeBarSlotBegin(0, 0xf, (i32) "frmtmr");
+        NuTimeBarSlotBegin(0, 0xf, (iptr) "frmtmr");
         SetDebrisF32(FRAMETIME);
         InitPanel(GetMenuID() == 4
                       ? (*(Options004aee90 *)&TempOptions).widescreen

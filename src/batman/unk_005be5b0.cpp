@@ -557,7 +557,7 @@ i32 RotDiff(u16 current, u16 target);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca580
 extern i32 g_unk00aca580;
 // GLOBAL: LEGOBATMAN 0x00aca588
@@ -943,7 +943,7 @@ extern i32 g_unk00960524;
 extern i32 g_unk00960574;
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00963244
@@ -1081,7 +1081,7 @@ extern nuvec_s v001;
 
 struct WORLDINFO_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
-i32 Arcade_GetMode(u32 *flags);
+i32 Arcade_GetMode(uptr *flags);
 
 
 // Mac order (GameObjectSetCanUse, GameObj_GetName, TargetGameObject,

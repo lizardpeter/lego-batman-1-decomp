@@ -17,7 +17,7 @@ struct Unk_0063fc80Src;
 void FUN_0063faa0(i32);
 void Light_SetBit0(LightView_0063fc00 *l, i32 on);
 void Unk_0063fc20(Unk_0063fc20Obj *o, Unk_0063fc20Vec *v);
-void FUN_0063fc80(Unk_0063fc80Owner *o, Unk_0063fc80Src *s, i32 id);
+void FUN_0063fc80(Unk_0063fc80Owner *o, Unk_0063fc80Src *s, iptr id);
 void DestroySnakeBody(LightingWorld_s *w);
 void FUN_00641da0(SnakeObject_s *object);
 void Particles_DumpAreaPage(void);

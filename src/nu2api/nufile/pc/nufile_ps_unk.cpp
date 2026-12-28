@@ -103,21 +103,21 @@ i32 getpointer(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e3240
-i32 NuPSFileClose(i32 fh) {
+i32 NuPSFileClose(iptr fh) {
   BOOL ok = CloseHandle(((HANDLE *)&g_nuPSFileHandles)[fh]);
   ((HANDLE *)&g_nuPSFileHandles)[fh] = INVALID_HANDLE_VALUE;
   return ok == FALSE;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e3270
-i32 NuPSFileRead(i32 fh, void *buf, i32 size) {
+i32 NuPSFileRead(iptr fh, void *buf, i32 size) {
   DWORD read = 0;
   ReadFile(((HANDLE *)&g_nuPSFileHandles)[fh], buf, size, &read, NULL);
   return read;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e32b0
-i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
+i32 NuPSFileWrite(iptr fh, void *buf, i32 size) {
   DWORD written = 0;
   if (WriteFile(((HANDLE *)&g_nuPSFileHandles)[fh], buf, size, &written, NULL))
     return written;
@@ -125,7 +125,7 @@ i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e32f0
-__int64 NuPSFileLSeek(i32 fh, __int64 offset, i32 whence) {
+__int64 NuPSFileLSeek(iptr fh, __int64 offset, i32 whence) {
   LARGE_INTEGER dist;
   LARGE_INTEGER pos;
   DWORD method;

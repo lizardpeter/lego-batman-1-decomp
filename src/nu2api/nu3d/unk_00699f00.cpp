@@ -576,7 +576,7 @@ void ShaderBuilderGen::printFile(char *suffix, const char *name,
                                  const char *data, i32 size) {
   char path[0x100];
   sprintf(path, "%s\\%s%s", debug_directory, name, suffix);
-  i32 file = NuFileOpen(path, 1);
+  iptr file = NuFileOpen(path, 1);
   if (file != 0) {
     NuFileWrite(file, (void *)data, size);
     NuFileClose(file);

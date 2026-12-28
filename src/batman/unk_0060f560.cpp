@@ -25,7 +25,7 @@ static __forceinline char *Unk60f560Find(WORLDINFO_s *obj) {
     if (((i8 *)GameCam)[1] >= 0 && ((i8 *)GameCam)[1] < 32) {
       u32 bit = 1 << ((i8 *)GameCam)[1];
       for (; e->key; e++) {
-        if (*(i32 *)&obj->p12c_12c == *e->key && (e->mask & bit) &&
+        if (*(iptr *)&obj->p12c_12c == *e->key && (e->mask & bit) &&
             (i16)e->idx != -1 &&
             (!((u16 *)g_unk00a9581c) || e->idx != *((u16 *)g_unk00a9581c)) &&
             TTab[(i16)e->idx] != 0)

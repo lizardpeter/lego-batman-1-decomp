@@ -47,7 +47,7 @@
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/pushcharacter.h"
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 f32 DrawGameObjectsVehicleFarClip = 50.0f;
 f32 DrawGameObjectsFarClip = 20.0f;
 extern "C" void DrawGameObjectsDraw(i32 a);
@@ -159,7 +159,7 @@ GameObject_s *FUN_0042d1c0(u32 idx, void *arg) {
     if (obj == 0) {
       return 0;
     }
-    InitCreature((GameObject_s *)obj, idx, (i32)arg);
+    InitCreature((GameObject_s *)obj, idx, (iptr)arg);
     return obj;
   }
   return 0;

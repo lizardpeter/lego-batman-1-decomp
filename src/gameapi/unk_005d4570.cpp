@@ -105,7 +105,7 @@ i32 Hint_CurrentId(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005d4770
-HINT *Hint_FindHint(i32 id) {
+HINT *Hint_FindHint(iptr id) {
   HINT *h;
   if (id != -1) {
     h = hintsys.hints;
@@ -124,7 +124,7 @@ HINT *Hint_FindHint(i32 id) {
 extern char **TTab;
 
 // FUNCTION: LEGOBATMAN 0x005d47b0
-i32 Hint_isAvailable(i32 id) {
+i32 Hint_isAvailable(iptr id) {
   HINT *h;
   if (hintsys.active_hint == NULL || hintsys.active_hint->id != id) {
     if (id >= 0 && TTab[id] != NULL) {
@@ -138,8 +138,8 @@ i32 Hint_isAvailable(i32 id) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005d4800
-u32 Hint_isComplete(i32 id) {
-  if ((*(i32 *)&hintsys.hints) != 0) {
+u32 Hint_isComplete(iptr id) {
+  if ((*(iptr *)&hintsys.hints) != 0) {
     HINT *h = Hint_FindHint(id);
     if (h != NULL) {
       return ((u8 *)h)[0x16];
@@ -289,14 +289,14 @@ extern "C" void HintSys_Dismiss(void) {
 void *g_unk00ac6f00;
 
 // FUNCTION: LEGOBATMAN 0x005d4d90
-void HintSys_Setup_005d4d90(void *fn, i32 a, i32 b, i32 c) {
+void HintSys_Setup_005d4d90(void *fn, iptr a, iptr b, i32 c) {
   g_unk00ac6f00 = fn;
   if (fn == 0) {
     g_unk00ac6f00 = (void *)DrawHint_005d4840;
   }
   hintsys.display_elapsed = 0.0f;
-  (*(i32 *)&hintsys.hints) = a;
-  (*(i32 *)&hintsys.save_bits) = b;
+  (*(iptr *)&hintsys.hints) = a;
+  (*(iptr *)&hintsys.save_bits) = b;
   hintsys.save_word_count = c;
   hintsys.state = 2;
   hintsys.active_hint = 0;
@@ -342,7 +342,7 @@ struct HintEnt005d4ee0 {
 
 // FUNCTION: LEGOBATMAN 0x005d4e60
 void Hint_ResetHint(i32 hint_id, i32 reset_completed) {
-  HintEnt005d4ee0 *hint = (HintEnt005d4ee0 *)(*(i32 *)&hintsys.hints);
+  HintEnt005d4ee0 *hint = (HintEnt005d4ee0 *)(*(iptr *)&hintsys.hints);
   if (hint == 0) {
     return;
   }
@@ -360,7 +360,7 @@ void Hint_ResetHint(i32 hint_id, i32 reset_completed) {
 
 // FUNCTION: LEGOBATMAN 0x005d4ea0
 void Hint_ClearHintsAndDoneFlags(void) {
-  HintEnt005d4ee0 *e = (HintEnt005d4ee0 *)(*(i32 *)&hintsys.hints);
+  HintEnt005d4ee0 *e = (HintEnt005d4ee0 *)(*(iptr *)&hintsys.hints);
   g_unk009c9f54 = 0;
   g_unk009c9f50 = 0;
   if (e != 0) {
@@ -374,7 +374,7 @@ void Hint_ClearHintsAndDoneFlags(void) {
 
 // FUNCTION: LEGOBATMAN 0x005d4ee0
 void Unk_005d4ee0() {
-  HintEnt005d4ee0 *e = (HintEnt005d4ee0 *)(*(i32 *)&hintsys.hints);
+  HintEnt005d4ee0 *e = (HintEnt005d4ee0 *)(*(iptr *)&hintsys.hints);
   g_unk009c9f54 = 0;
   g_unk009c9f50 = 0;
   if (e != 0) {
@@ -437,8 +437,8 @@ void Hint_SaveAllGameState(void) {
 
 // FUNCTION: LEGOBATMAN 0x005d5050
 void Unk_005d5050() {
-  HintEnt005d4ee0 *e = (HintEnt005d4ee0 *)(*(i32 *)&hintsys.hints);
-  if (e != 0 && (*(i32 *)&hintsys.save_bits) != 0) {
+  HintEnt005d4ee0 *e = (HintEnt005d4ee0 *)(*(iptr *)&hintsys.hints);
+  if (e != 0 && (*(iptr *)&hintsys.save_bits) != 0) {
     i32 i = 0;
     while (e->id != -1) {
       i32 word = i / 32;
@@ -446,7 +446,7 @@ void Unk_005d5050() {
         break;
       }
       e->f16 =
-          (((u32 *)(*(i32 *)&hintsys.save_bits))[word] & (1 << (i % 32))) != 0;
+          (((u32 *)(*(iptr *)&hintsys.save_bits))[word] & (1 << (i % 32))) != 0;
       e++;
       i++;
     }
@@ -511,7 +511,7 @@ int FUN_005d5150(Sel005d5150 *s) {
   } else if (k == 2) {
     unsigned short *q = (unsigned short *)s->p;
     if (q != 0 && *q != 0xffff) {
-      if ((i32)CollectIDUnlocked((short)*q) == 0) {
+      if ((iptr)CollectIDUnlocked((short)*q) == 0) {
         return 0;
       }
     }

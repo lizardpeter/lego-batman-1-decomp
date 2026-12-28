@@ -493,7 +493,7 @@ extern i32 g_unk009604e8;
 extern i32 HIGHGAMEOBJECT;
 
 // FUNCTION: LEGOBATMAN 0x005a9640
-char *FindGameObjectByOwner(i32 a, char *skip, i32 c) {
+char *FindGameObjectByOwner(iptr a, char *skip, i32 c) {
   if (g_unk009604e0 == -1 || g_unk009604e4 == -1 || g_unk009604e8 == -1)
     return 0;
   char *obj = (char *)Obj;
@@ -514,7 +514,7 @@ char *FindGameObjectByOwner(i32 a, char *skip, i32 c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a9700
-static i32 FindTwoGameObjects(char **out, i32 a, char *skip, i32 c) {
+static i32 FindTwoGameObjects(char **out, iptr a, char *skip, i32 c) {
   if (g_unk009604e0 == -1 || g_unk009604e4 == -1 || g_unk009604e8 == -1)
     return 0;
   if (out != 0) {
@@ -634,7 +634,7 @@ __declspec(noinline) static void FUN_005a9860(GRAPPLE_s *e, i32 count,
         if (e->has_terrain_platform != 0 && e->attached_object == 0)
           continue;
         if (e->disabled) {
-          if (FindTwoGameObjects(0, (i32)e, 0, 0) >= 2)
+          if (FindTwoGameObjects(0, (iptr)e, 0, 0) >= 2)
             continue;
           if (e->pp198 != 0) {
             Unk5a9830Inner *in = *e->pp198;
@@ -1039,7 +1039,7 @@ static nuvec_s GrapplePointOffset = {0.0f, -0.023f, 0.169f};
 extern GRAPPLE DynamicGrapple[4];
 
 // FUNCTION: LEGOBATMAN 0x005a9c40
-GRAPPLE *DynamicGrapple_FindNearest(i32 unused, nuvec_s *pos) {
+GRAPPLE *DynamicGrapple_FindNearest(iptr unused, nuvec_s *pos) {
   f32 best = 1e9f;
   GRAPPLE *result = 0;
   GRAPPLE *g;
@@ -1101,7 +1101,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
                           &m);
         }
         if (g->active) {
-          if (g->disabled && FindGameObjectByOwner((i32)g, 0, 0) == 0) {
+          if (g->disabled && FindGameObjectByOwner((iptr)g, 0, 0) == 0) {
             GRAPPLEROPEPOINT_s start[2];
             start[0].pos = g->hook_position;
             f32 a = 12.5f;
@@ -1229,7 +1229,7 @@ void MtxCalcCheapFaceY(f32 *m, f32 *pos) {
 }
 
 struct Pair_005aabd0 {
-  i32 a, b;
+  iptr a, b;
 };
 
 
@@ -1274,7 +1274,7 @@ struct __declspec(align(16)) VuVec {
 
 // Draws one grapple rope (and, with an attached object, the rope to it).
 // FUNCTION: LEGOBATMAN 0x005aa370
-void FUN_005aa370(void *a, i32 b) {
+void FUN_005aa370(void *a, iptr b) {
   char *obj = (char *)a;
   char *tgt = (char *)b;
   GRAPPLEROPEPOINT_s vtx[11];
@@ -1409,8 +1409,8 @@ void FUN_005aabd0(char *world) {
       u16 f = *(u16 *)(e + 0x1e);
       if ((f & 4) && (f & 1) && (f & 2)) {
         char *pair[2];
-        if (FindTwoGameObjects(pair, (i32)e, 0, 0) > 0) {
-          FUN_005aa370((void *)pair[0], (i32)pair[1]);
+        if (FindTwoGameObjects(pair, (iptr)e, 0, 0) > 0) {
+          FUN_005aa370((void *)pair[0], (iptr)pair[1]);
         }
       }
       e += 0x19c;
@@ -1467,12 +1467,12 @@ i32 Grapple_GetOutput(GIZMO *gizmo, i32 output, i32 mode) {
   default:
     return 1;
   case 1:
-    if (((i32)FindGameObjectByOwner((i32)grapple, 0, 0))) {
+    if (((iptr)FindGameObjectByOwner((iptr)grapple, 0, 0))) {
       return 1;
     }
     break;
   case 2:
-    if (((i32)FindGameObjectByOwner((i32)grapple, 0, 0))) {
+    if (((iptr)FindGameObjectByOwner((iptr)grapple, 0, 0))) {
       return 1;
     }
     break;
@@ -1546,7 +1546,7 @@ i32 FUN_005aae80(void) {
   if (world->grapple_count == 0) {
     return 0;
   }
-  for (i32 pp = (i32)Player; pp < (i32)&Player[8]; pp += 4) {
+  for (iptr pp = (iptr)Player; pp < (iptr)&Player[8]; pp += 4) {
     Unk5aae80Plr *p = *(Unk5aae80Plr **)pp;
     if (p && (p->flags1fc & 0x80) && (p->flags1fc & 0x1000) && !p->b257) {
       if (world->grapples) {
@@ -1641,7 +1641,7 @@ void Grapples_Update(char *world, void *, f32) {
       }
     } else {
       char *pair[2];
-      i32 count = FindTwoGameObjects(pair, (i32)g, 0, 0);
+      i32 count = FindTwoGameObjects(pair, (iptr)g, 0, 0);
       if (count > 0) {
         nuvec_s out[2];
         occupant = count == 1 ? pair[0] : pair[1];
@@ -2363,7 +2363,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       if (obj->aux->input_magnitude > 0.0f) {
         angle = Grapple_SelectAngle((GameObject_s *)obj, camera_angle);
       } else {
-        FindTwoGameObjects((char **)both, (i32)obj->target_9bc_, 0, 0);
+        FindTwoGameObjects((char **)both, (iptr)obj->target_9bc_, 0, 0);
         GameObject_s *other = 0;
         if (both[1] != 0) {
           if (obj == both[0])
@@ -2418,7 +2418,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       i32 lower = 0;
       i32 raise = 0;
       if (obj->target_9bc_->swings) {
-        FindTwoGameObjects((char **)both, (i32)obj->target_9bc_, 0, 0);
+        FindTwoGameObjects((char **)both, (iptr)obj->target_9bc_, 0, 0);
         if (both[0] != 0 && both[1] != 0 &&
             (obj->target_9bc_->paired ||
              both[0]->collision_max.y - both[0]->collision_min.y + both[0]->f988 >
@@ -2599,7 +2599,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       obj->a9c8 = 0;
       u16 old_phase = obj->h9cc;
       f32 length;
-      if (FindTwoGameObjects((char **)both, (i32)obj->target_9bc_, 0, 0) &&
+      if (FindTwoGameObjects((char **)both, (iptr)obj->target_9bc_, 0, 0) &&
           both[1] != 0 && obj == both[0]) {
         length = both[1]->f988;
       } else {
@@ -2732,7 +2732,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
           obj->ai_target != found) {
         found = 0;
       }
-      if (FindGameObjectByOwner((i32)found, (char *)obj, 0) != 0) {
+      if (FindGameObjectByOwner((iptr)found, (char *)obj, 0) != 0) {
         found = 0;
       }
     }
@@ -2836,7 +2836,7 @@ i32 FUN_0073c990(f32 v);
 void FUN_005adb60(char *self, nuvec_s *out) {
   char *tgt = *(char **)&((GameObject_s *)self)->det;
   Pair_005aabd0 p;
-  FindTwoGameObjects((char **)&p, (i32)tgt, 0, 0);
+  FindTwoGameObjects((char **)&p, (iptr)tgt, 0, 0);
   if (p.b != 0 && self == (char *)p.b) {
     NuVecSub(out, (nuvec_s *)(p.a + 0x190), (nuvec_s *)(tgt + 0x30));
     NuVecNorm(out, out);
@@ -2953,7 +2953,7 @@ void FUN_005adeb0(char *o, nuvec_s *out_) {
 void FUN_005adf10(char *obj, f32 *out) {
   char *t = *(char **)&((GameObject_s *)obj)->det;
   char *pair[2];
-  if (FindTwoGameObjects(pair, (i32)t, 0, 0) == 2 && pair[1] == obj) {
+  if (FindTwoGameObjects(pair, (iptr)t, 0, 0) == 2 && pair[1] == obj) {
     *(nuvec_s *)out = *(nuvec_s *)(pair[0] + 0x190);
   } else {
     *(nuvec_s *)out = *(nuvec_s *)(t + 0x30);

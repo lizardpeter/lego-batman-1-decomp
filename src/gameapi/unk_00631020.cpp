@@ -514,11 +514,11 @@ i32 FUN_00631c30(Unk631c30Obj *o) {
 void FUN_00631c70(GameObject_s *obj) {
   obj->flags1310 &= ~8u;
   obj->yaw58 = obj->move_angle = obj->u246 = obj->yaw58 + 0x8000;
-  if (obj->anim_114c) {
-    for (i32 i = 0; i < obj->anim_114c->count; i++) {
-      obj->anim_114c->data[i] += 0x8000;
-      i32 *q = &obj->anim_114c->data[i];
-      obj->anim_114c->b[i] = 0x8000 - obj->anim_114c->b[i];
+  if (obj->torpedo) {
+    for (i32 i = 0; i < obj->torpedo->count; i++) {
+      obj->torpedo->data[i] += 0x8000;
+      i32 *q = &obj->torpedo->data[i];
+      obj->torpedo->b[i] = 0x8000 - obj->torpedo->b[i];
     }
   }
   obj->flags1310 &= ~0x10u;

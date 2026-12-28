@@ -90,8 +90,6 @@ struct CHARACTERMODEL_s {
     void **model_data_b; // 0xc
     i32 *tab; // 0xc
     MoveCharData *ext; // 0xc
-    MoveCharData *p0c; // 0xc
-    MoveCharData *c; // 0xc
   };
   union {
     u8 pad10[0x6c - 0x10]; // 0x10

@@ -25,10 +25,10 @@ struct Unk5e22c0 {
 };
 
 struct Unk5e2220Entry {
-  i32 id;
+  iptr id;
   union {
     char pad[8];
-    i32 target;
+    iptr target;
   };
   u8 b0c;
   u8 b0d;
@@ -84,8 +84,8 @@ void AIPathCnxHelperSysReset(WORLDINFO_s *ctx, Unk5e2130Buf *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005e2180
-Unk5e2220Entry *AIPathCnxHelperSys_AddHelper(Unk5e2220Table *t, i32 id, u8 b,
-                                             i32 c, u8 d) {
+Unk5e2220Entry *AIPathCnxHelperSys_AddHelper(Unk5e2220Table *t, iptr id, u8 b,
+                                             iptr c, u8 d) {
   Unk5e2220Entry *helper = NULL;
   if (t != NULL) {
     if (t->count < t->f0 && id != 0) {
@@ -111,7 +111,7 @@ Unk5e2220Entry *AIPathCnxHelperSys_AddHelper(Unk5e2220Table *t, i32 id, u8 b,
 }
 
 // FUNCTION: LEGOBATMAN 0x005e2220
-Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, i32 id, u8 a,
+Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, iptr id, u8 a,
                              u8 b, Unk5e2220Cb cb) {
   if (id == 0 && p != 0) {
     id = p->f3ec;

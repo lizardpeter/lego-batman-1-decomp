@@ -70,7 +70,7 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 #include "game_deb_unk_vars.h"
 #include "../gameapi/debcollentry.h"
 // GLOBAL: LEGOBATMAN 0x009f78a0
-i32 g_unk009f78a0[8];
+iptr g_unk009f78a0[8];
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
@@ -92,7 +92,7 @@ struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00a28c9c
 extern nuvec_s *g_unk_00a28c9c;
 // FUNCTION: LEGOBATMAN 0x0055fe60
-void Unk_SetGlobal_0055fe60(i32 v) { (*(i32 *)&g_unk_00a28c9c) = v; }
+void Unk_SetGlobal_0055fe60(iptr v) { (*(iptr *)&g_unk_00a28c9c) = v; }
 
 // FUNCTION: LEGOBATMAN 0x0055fe70
 f32 CameraEmitterDistance(nuvec_s *pos) {
@@ -206,9 +206,9 @@ i32 DebrisGetConeProperties(i32 handle, NUVEC *origin, NUVEC *end,
   return 1;
 }
 
-i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
+iptr DebrisTorusCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
 
-i32 DebrisCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
+iptr DebrisCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
 
 // GLOBAL: LEGOBATMAN 0x00a0f7c0
 NUVEC debris_collide_pt;
@@ -216,7 +216,7 @@ NUVEC debris_collide_pt;
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005601b0
 extern "C" i32
-DebrisSingleTorusCollisionCheckScaleYFlag(i32 key_index, NUVEC *position,
+DebrisSingleTorusCollisionCheckScaleYFlag(iptr key_index, NUVEC *position,
                                           f32 radius, f32 y_scale, u8 flags) {
   debinftype *effect;
   debinftype *collision;
@@ -329,7 +329,7 @@ struct DebCollEntry;
 DebCollEntry *toruscolldata;
 // FUNCTION: LEGOBATMAN 0x00560530
 // from saga-pc gameapi/gameliball.cpp
-i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
+iptr DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
                                         f32 y_scale, u8 flags) {
   i32 i;
   for (i = 0; i < numtoruscolldata; ++i) {
@@ -344,23 +344,23 @@ i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
 }
 
 // FUNCTION: LEGOBATMAN 0x005605a0
-i32 DebrisTorusCollisionCheck3(NUVEC *position, f32 radius, f32 y_scale) {
+iptr DebrisTorusCollisionCheck3(NUVEC *position, f32 radius, f32 y_scale) {
   return DebrisTorusCollisionCheckScaleYFlag(position, radius, y_scale, 3);
 }
 
 // FUNCTION: LEGOBATMAN 0x005605d0
-i32 FUN_005605d0(NUVEC *position, f32 radius, u8 flags) {
+iptr FUN_005605d0(NUVEC *position, f32 radius, u8 flags) {
   return DebrisTorusCollisionCheckScaleYFlag(position, radius, 1.0f, flags);
 }
 
 // FUNCTION: LEGOBATMAN 0x00560600
-i32 FUN_00560600(NUVEC *position, f32 radius) {
+iptr FUN_00560600(NUVEC *position, f32 radius) {
   return DebrisTorusCollisionCheckScaleYFlag(position, radius, 1.0f, 3);
 }
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00560620
-extern "C" i32 DebrisSingleCollisionCheckScaleYFlag(i32 key_index,
+extern "C" i32 DebrisSingleCollisionCheckScaleYFlag(iptr key_index,
                                                     NUVEC *position, f32 radius,
                                                     f32 y_scale, u8 flags) {
   debinftype *effect;
@@ -435,7 +435,7 @@ struct DebCollEntry;
 DebCollEntry *spherecolldata;
 
 // FUNCTION: LEGOBATMAN 0x00560870
-i32 DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
+iptr DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
                                    u8 flags) {
   i32 i;
   for (i = 0; i < numspherecolldata; ++i) {
@@ -450,25 +450,25 @@ i32 DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
 }
 
 // FUNCTION: LEGOBATMAN 0x005608e0
-i32 DebrisCollisionCheck3(NUVEC *position, f32 radius, f32 y_scale) {
+iptr DebrisCollisionCheck3(NUVEC *position, f32 radius, f32 y_scale) {
   return DebrisCollisionCheckScaleYFlag(position, radius, y_scale, 3);
 }
 
 // FUNCTION: LEGOBATMAN 0x00560910
-i32 FUN_00560910(NUVEC *position, f32 radius, u8 flags) {
+iptr FUN_00560910(NUVEC *position, f32 radius, u8 flags) {
   return DebrisCollisionCheckScaleYFlag(position, radius, 1.0f, flags);
 }
 
 // FUNCTION: LEGOBATMAN 0x00560940
-i32 FUN_00560940(NUVEC *position, f32 radius) {
+iptr FUN_00560940(NUVEC *position, f32 radius) {
   return DebrisCollisionCheckScaleYFlag(position, radius, 1.0f, 3);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00560960
-i32 DebrisAllCollisionCheckScaleYFlag(NUVEC *p, f32 r, f32 y, u8 f) {
-  i32 result = DebrisCollisionCheckScaleYFlag(p, r, y, f);
+iptr DebrisAllCollisionCheckScaleYFlag(NUVEC *p, f32 r, f32 y, u8 f) {
+  iptr result = DebrisCollisionCheckScaleYFlag(p, r, y, f);
   if (result == -1) {
     DebrisTorusCollisionCheckScaleYFlag(p, r, y, f);
     return -1;
@@ -900,7 +900,7 @@ void EdResetPages(void) {
   do {
     s->id = -1;
     s++;
-  } while ((int)s < (int)&((EdSlotAt561450 *)&AnimParams)[64]);
+  } while ((iptr)s < (iptr)&((EdSlotAt561450 *)&AnimParams)[64]);
   edanim_next_param = 0;
   edanim_params_used = 0;
   edanim_page_used[0] = 0;

@@ -44,7 +44,7 @@ extern TECHNOTYPE_s **g_unk0095fb48;
 // FUNCTION: LEGOBATMAN 0x005a64b0
 void FUN_005a64b0(Unk5a64b0Block *b) {
   if (b != 0 && b->entries != 0 && b->entries->name != 0) {
-    (*(i32 *)&g_unk0095fb48) = (i32)b;
+    (*(iptr *)&g_unk0095fb48) = (iptr)b;
     Unk5a64b0Entry *e = b->entries;
     while (e != 0 && e->name != 0) {
       e->sfx1 = e->name1 ? GetSfxId((char *)e->name1) : -1;
@@ -56,7 +56,7 @@ void FUN_005a64b0(Unk5a64b0Block *b) {
 
 // FUNCTION: LEGOBATMAN 0x005a6520
 u8 Unk5a6520_TestBits(Unk5a6520Obj *obj, u8 mask) {
-  if (((i32)g_unk0095fb48) != 0 && obj != 0)
+  if (((iptr)g_unk0095fb48) != 0 && obj != 0)
     return obj->inner->f12 & mask;
   return 0;
 }

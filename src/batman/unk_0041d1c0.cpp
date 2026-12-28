@@ -745,7 +745,7 @@ void FUN_0041e4f0(char *obj) {
       AIScriptProcessorInit((AISYS_s *)((WORLDINFO_s *)WORLD)->ai_2bf8,
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
                             0, 0, (AISCRIPT_s *)p,
-                            (AISTATE_s *)*(int *)&((AISCRIPT_s *)p)->base_state);
+                            (AISTATE_s *)*(iptr *)&((AISCRIPT_s *)p)->base_state);
     } else {
       AIScriptProcessorInit((AISYS_s *)((WORLDINFO_s *)WORLD)->ai_2bf8,
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
@@ -867,7 +867,7 @@ void FUN_0041e930(GameObject_s *obj_) {
   i32 alternate = 0x19;
   i32 default_idle;
   i32 anim;
-  if (*(i32 *)&((GameObject_s *)obj)->model == 0) {
+  if (*(iptr *)&((GameObject_s *)obj)->model == 0) {
     return;
   }
   if (((GameObject_s *)obj)->requested_anim != 1 && ((GameObject_s *)obj)->requested_anim != alternate) {
@@ -925,7 +925,7 @@ PlayPlane_vars PlayPlane;
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x009cae58
@@ -1645,7 +1645,7 @@ void MovePlayer(GameObject_s *obj) {
         pad->input_mode = 1;
         pad->input_direction_x = pad->input_direction_z = pad->input_magnitude =
             0.0f;
-      } else if ((i32)object->pad == GetUnk0093618c()) {
+      } else if ((iptr)object->pad == GetUnk0093618c()) {
         pad->input_magnitude = 0.0f;
       } else {
         if ((pad->buttons_held & (GAMEPAD_DUP | GAMEPAD_DDOWN | GAMEPAD_DLEFT |
@@ -1864,7 +1864,7 @@ void MovePlayer(GameObject_s *obj) {
         !object->character_data->game_character->dont_move &&
         (CInfo[object->character_context].flags & 0x10000000000) == 0 &&
         object->player_active && (pad->buttons_held & GAMEPAD_LIFT) != 0 &&
-        (i32)pad != GetUnk0093618c()) {
+        (iptr)pad != GetUnk0093618c()) {
       if (object->character_context == 0x51 && object->techno != NULL &&
           object->techno->target_mode == 1 &&
           object->techno->controlled_player != NULL) {
@@ -2077,7 +2077,7 @@ extern "C" i32 EShadowInfo(void);
 extern "C" i32 NewShadowOnPlatform(void);
 extern "C" i32 TerrainPlatId(void);
 extern "C" void TerrainPlatGetMtx(i32 index, NUMTX **previous, NUMTX **current);
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 extern "C" void TerrainSetPlatConnectTol(f32 tolerance);
 extern "C" void TerrainSetImpactData(void *impact_data, i32 *impact_count,
                                      i32 maximum_impacts);
@@ -2478,7 +2478,7 @@ void TerrainPlayer(GameObject_s *obj) {
           test_position.y = object->character_bottom * object->origin_scale +
                             object->position.y;
           test_position.z = object->position.z;
-          u32 object_offset = (u32)object - (u32)Obj;
+          u32 object_offset = (uptr)object - (uptr)Obj;
           object_index = object_offset / sizeof(GameObject_s);
           nuvec_s *velocity = &object->velocity;
           NuVecScale(&movement, velocity, FRAMETIME);
@@ -4212,7 +4212,7 @@ extern GameObject_s *Player[8];
 extern i32 PLAYERCOUNT;
 
 f32 ComplexShadowBase = 25.0f;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 void NuRndrShadowDirCol(const NUVEC *direction, u32 colour, f32 near_distance,
                         f32 far_distance);
 
@@ -4519,7 +4519,7 @@ struct Unk426270Spec {
 // FUNCTION: LEGOBATMAN 0x00426270
 void FUN_00426270(void) {
   APICHARACTERMODELLIST_s ents[5];
-  i32 model;
+  iptr model;
   i16 list[4];
 
   ents[1].model_id = -1;
@@ -4542,7 +4542,7 @@ void FUN_00426270(void) {
                          (VARIPTR *)(u32 *)&characterbuffer_ptr,
                          *(VARIPTR *)(i32 *)&characterbuffer_end, g_unk0093693c,
                          0, 0, 0);
-  model = (i32)APICharacterLoaded(ents[0].model_id);
+  model = (iptr)APICharacterLoaded(ents[0].model_id);
   if (model != 0) {
     ExtraModels_MakeList((APICHARACTERMODELLIST_s *)ents, 1,
                          (EXTRAMODEL_s *)((void *)g_unk009363ac), list, 4);
@@ -4944,7 +4944,7 @@ void FUN_00426ec0(void) {
   if (((APICHARSYS_s *)apicharsys)->count > 0) {
     char *c = 0;
     do {
-      char *ch = ((APICHARSYS_s *)apicharsys)->models + (i32)c;
+      char *ch = ((APICHARSYS_s *)apicharsys)->models + (iptr)c;
       GCDataView2 *d = &((GCDataView2 *)GCDataList)[*(i16 *)ch];
       i32 j;
       for (j = 0; j < d->layer_count; j++) {
@@ -5796,7 +5796,7 @@ static f32 default_mover_extra = 0.05f;
 void FUN_005f1380(char *o);
 
 // FUNCTION: LEGOBATMAN 0x00428c70
-i32 InitCreature(GameObject_s *object_, i32 id, i32 parameter) {
+i32 InitCreature(GameObject_s *object_, i32 id, iptr parameter) {
   char *object = (char *)object_;
   char *character;
   nuvec_s start;
@@ -6452,8 +6452,8 @@ struct Unk42a990Obj {
 
 // FUNCTION: LEGOBATMAN 0x0042a990
 static void FUN_0042a990(i32 locator, numtx_s *override_matrix,
-                         Unk42a990Obj *obj, i32 ci, numtx_s *joints, i32 a4,
-                         i32 reflect, i32 a6, i32 a7) {
+                         Unk42a990Obj *obj, i32 ci, numtx_s *joints, iptr a4,
+                         i32 reflect, iptr a6, i32 a7) {
   i16 model_index;
   char *model;
   numtx_s matrix;
@@ -6487,7 +6487,7 @@ static void FUN_0042a990(i32 locator, numtx_s *override_matrix,
 
 // FUNCTION: LEGOBATMAN 0x0042aaf0
 void FUN_0042aaf0(Unk42a990Obj *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5,
-                  numtx_s *mtx, i32 a7, i32 a8) {
+                  numtx_s *mtx, i32 a7, iptr a8) {
   FUN_0042a990(locator, mtx, obj, a2, a4, a5, a7, a8, -1);
 }
 
@@ -6587,7 +6587,7 @@ void FUN_0042ab30(Unk42a990Obj *obj, numtx_s *joints) {
       (OF(u32 **, obj->f50, 8)[anim][1] & 0x2000000))
     return;
   FUN_0042a990(locator, override_matrix, obj, ci, joints, a4, obj->f15c4,
-               (i32)&packet, -1);
+               (iptr)&packet, -1);
 }
 
 struct GAMECHARACTERDATA_s;

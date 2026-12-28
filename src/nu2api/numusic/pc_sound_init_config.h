@@ -4,8 +4,8 @@
 
 // TCS layout, from saga-pc nu2api/numusic_gen.h
 struct PC_SOUND_INIT_CONFIG {
-  i32 cursor;
-  i32 end;
+  iptr cursor;
+  iptr end;
   i32 device_parameter;
   i32 sample_table;
   i32 sample_capacity;

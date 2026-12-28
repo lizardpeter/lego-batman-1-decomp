@@ -730,7 +730,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
                                                          0x23)) {
       char *r = (char *)FUN_0066cc20((GameObject_s *)o, 0.0f, 0);
       if (r)
-        FUN_0062c880(o, (i32)r, 0x23);
+        FUN_0062c880(o, (iptr)r, 0x23);
     }
     target = FUN_0062c540((Unk0062c540Obj *)o);
     if (!target)

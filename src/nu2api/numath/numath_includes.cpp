@@ -5548,12 +5548,12 @@ extern "C" f32 NuLineToLineDist(NUVEC *a, NUVEC *b, NUVEC *c, NUVEC *d) {
                        normal.z * normal.z);
 }
 
-extern "C" i32 nugraphFileLoadGraphOnlyToFile(nugraph_s *graph, i32 file);
+extern "C" i32 nugraphFileLoadGraphOnlyToFile(nugraph_s *graph, iptr file);
 
 // FUNCTION: LEGOBATMAN 0x00691680
 extern "C" i32 nugraphFileSaveGraphOnly(nugraph_s *graph, char *filename) {
   i32 result = 0;
-  i32 file = NuFileOpen(filename, 1);
+  iptr file = NuFileOpen(filename, 1);
   if (file != 0) {
     result = nugraphFileSaveGraphOnlyToFile(graph, file);
     NuFileClose(file);
@@ -5564,7 +5564,7 @@ extern "C" i32 nugraphFileSaveGraphOnly(nugraph_s *graph, char *filename) {
 // FUNCTION: LEGOBATMAN 0x006916d0
 extern "C" i32 nugraphFileLoadGraphOnly(nugraph_s *graph, char *filename) {
   i32 result = 0;
-  i32 file = NuFileOpen(filename, 0);
+  iptr file = NuFileOpen(filename, 0);
   if (file != 0) {
     result = nugraphFileLoadGraphOnlyToFile(graph, file);
     NuFileClose(file);

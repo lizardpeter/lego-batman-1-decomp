@@ -56,7 +56,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
   MISSIONSYS temporary;
   MISSIONSYS *destination;
   MISSIONDATA_s *mission;
-  i32 character;
+  iptr character;
   parser = NuFParCreate(file);
   if (parser == 0) {
     Unk_0062d7b0(file);

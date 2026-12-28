@@ -47,7 +47,7 @@
 void NuMtxSetRotateXYZVU0(numtx_s *matrix, NUANGVEC *angles);
 
 // FUNCTION: LEGOBATMAN 0x004e5600
-static void FUN_004e5600(i32 matrix, i32 x, i32 y, i32 z) {
+static void FUN_004e5600(iptr matrix, i32 x, i32 y, i32 z) {
   NUANGVEC angles;
   angles.x = x;
   angles.y = y;
@@ -99,7 +99,7 @@ static f32 pickedbing;
 NUVEC SubShelfPos[7] = {};
 
 #endif
-static i32 g_unk009ccc10 = 0;
+static iptr g_unk009ccc10 = 0;
 // FUNCTION: LEGOBATMAN 0x004e5960
 i32 FUN_004e5960() { return g_unk009ccc10 != 0; }
 
@@ -534,10 +534,10 @@ static void FUN_004e6a00(char *item, f32 *pos, f32 scale, f32 ypush, u16 xrot,
         }
         id = ((ShopListItem *)item)->id;
         unavail = 1;
-        if ((i32)CollectIDUnlocked(id) != 0 && item[0x63] == 1) {
+        if ((iptr)CollectIDUnlocked(id) != 0 && item[0x63] == 1) {
           unavail = 0;
         }
-        alpha = (i32)CollectIDUnlocked(id) != 0 ? 1.0f : 0.5f;
+        alpha = (iptr)CollectIDUnlocked(id) != 0 ? 1.0f : 0.5f;
         sc[0] = sc[1] = sc[2] = (f32)(scale * 3.0);
         NuMtxSetScale((numtx_s *)m, (nuvec_s *)sc);
         pos[0] = (f32)(pos[0] - (f64)0.02f);
@@ -1185,8 +1185,8 @@ struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-static i32 g_unk009ccc94[3] = {0}, g_unk009ccc3c[3] = {0};
-static i32 g_unk009ccc34 = 0, g_unk009ccd10 = 0, g_unk009ccc0c = 0,
+static iptr g_unk009ccc94[3] = {0}, g_unk009ccc3c[3] = {0};
+static iptr g_unk009ccc34 = 0, g_unk009ccd10 = 0, g_unk009ccc0c = 0,
            g_unk009ccc24 = 0, g_unk009ccc8c = 0;
 
 // FUNCTION: LEGOBATMAN 0x004e8430
@@ -1204,7 +1204,7 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     if (id < 0 || id >= (i32)CHARCOUNT || Collection_Got(id) != 0) {
       return 0;
     }
-    if ((i32)CollectIDUnlocked(id) == 0) {
+    if ((iptr)CollectIDUnlocked(id) == 0) {
       GameAudio_PlaySfx(0x45, 0, 0, 0);
       g_unk009ccc28 = 1.5f;
       return 0;
@@ -1277,12 +1277,12 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     ((u32 *)&g_unk00acb6f0[1])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[1])[1] = ((u32 *)p)[1];
     ((u32 *)&g_unk00acb6f0[1])[2] = ((u32 *)p)[2];
-    g_unk009ccc34 = (i32)g_unk009ccc38;
+    g_unk009ccc34 = (iptr)g_unk009ccc38;
     for (i32 i = 0; i < 3; i++) {
-      g_unk009ccc94[i] = (i32)g_unk009ccc18[i];
-      g_unk009ccc3c[i] = (i32)g_unk009ccd00[i];
+      g_unk009ccc94[i] = (iptr)g_unk009ccc18[i];
+      g_unk009ccc3c[i] = (iptr)g_unk009ccd00[i];
     }
-    g_unk009ccd10 = (i32)g_unk009ccc88;
+    g_unk009ccd10 = (iptr)g_unk009ccc88;
     g_unk009ccc0c = g_unk009ccc10;
     g_unk009ccc24 = g_unk009ccc90;
     g_unk009ccc8c = g_unk009ccca4;
@@ -1561,7 +1561,7 @@ i32 FUN_004e8d90(i32 kind, i32 idx) {
     } else {
       r = 0;
     }
-    if (!((i32)CollectIDUnlocked(p->i7c[idx].id))) {
+    if (!((iptr)CollectIDUnlocked(p->i7c[idx].id))) {
       r = -1;
     }
     break;
@@ -1652,7 +1652,7 @@ static void DrawSubItemMenu2D(void) {
       show_name = 1;
       buyable = 0;
     } else {
-      if (((i32)CollectIDUnlocked(item->id))) {
+      if (((iptr)CollectIDUnlocked(item->id))) {
         show_name = 1;
         buyable = 1;
       } else {
@@ -2129,7 +2129,7 @@ static i32 FUN_004eaf10(char *shop, char *pos, char *grid) {
 
 // FUNCTION: LEGOBATMAN 0x004eb810
 void FUN_004eb810(char *s) {
-  i32 a, b;
+  iptr a, b;
   switch (g_unk009ccce8) {
   case 1:
     a = *(i32 *)(s + 0xc7c);
@@ -2550,7 +2550,7 @@ void FUN_004ec9e0(ShopArg *a) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004ecaa0
-static int FUN_004ecaa0(int x, char *p) {
+static int FUN_004ecaa0(iptr x, char *p) {
   i32 result;
   if (g_unk009ccc38 != 0) {
     result = g_unk009ccc38(x);
@@ -2607,7 +2607,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     id = e->id;
     if (e->unlocked != 1 &&
         *(u32 *)(((char *)Game_) + 0x7bd0) >= (u32)e->price_64 &&
-        !Collection_Got(id) && ((i32)CollectIDUnlocked(id))) {
+        !Collection_Got(id) && ((iptr)CollectIDUnlocked(id))) {
       return 1;
     }
     break;
@@ -2729,7 +2729,7 @@ static __forceinline i32 Unk004ed1e0Help(i32 index) {
   } else {
     r = 0;
   }
-  if (!((i32)CollectIDUnlocked(p->i7c[index].id))) {
+  if (!((iptr)CollectIDUnlocked(p->i7c[index].id))) {
     r = -1;
   }
   return r;
@@ -3608,7 +3608,7 @@ i32 FUN_004eef50(i32 x) {
       g_unk009ccc38 = (Unk4ecaa0Fn)FUN_004ee0a0;
       g_unk009ccc18[++g_unk009ccca4] = g_unk009ccc88;
       g_unk009ccc88 = Unk004e68c0;
-      g_unk009ccc10 = (i32)FUN_004eebe0;
+      g_unk009ccc10 = (iptr)FUN_004eebe0;
     } else {
       *(f32 *)(s + 0x132c) = wait;
       *(i32 *)(s + 0x13e8) = 1;
@@ -3618,7 +3618,7 @@ i32 FUN_004eef50(i32 x) {
       g_unk009ccc38 = (Unk4ecaa0Fn)FUN_004ed2d0;
       g_unk009ccc18[++g_unk009ccca4] = g_unk009ccc88;
       g_unk009ccc88 = DrawSubItemMenu2D;
-      g_unk009ccc10 = (i32)FUN_004ec990;
+      g_unk009ccc10 = (iptr)FUN_004ec990;
     }
   }
   if (*(i32 *)(s + 0x13ec) != 0 && *(f32 *)(s + 0x1328) < 0.0f) {
@@ -3658,12 +3658,12 @@ i32 FUN_004ef7a0(i32 a) {
     *(i32 *)(p + 0x1320) = 0;
     g_unk009ccd20 = -1;
     g_unk009ccc38 = (Unk4ecaa0Fn)FUN_004ee0a0;
-    g_unk009ccc10 = (i32)FUN_004eebe0;
+    g_unk009ccc10 = (iptr)FUN_004eebe0;
     g_unk009ccc88 = Unk004e68c0;
     return 1;
   }
   g_unk009ccc38 = (Unk4ecaa0Fn)FUN_004ed2d0;
-  g_unk009ccc10 = (i32)FUN_004ec990;
+  g_unk009ccc10 = (iptr)FUN_004ec990;
   g_unk009ccc88 = DrawSubItemMenu2D;
   return 1;
 }
@@ -3673,7 +3673,7 @@ f32 g_unk00943d38 = 0.05f;
 extern f32 g_unk009ccc28;
 
 // FUNCTION: LEGOBATMAN 0x004ef8e0
-i32 FUN_004ef8e0(i32 x) {
+i32 FUN_004ef8e0(iptr x) {
   char *s = (char *)WORLD->shop;
   if (s == 0) {
     return 1;

@@ -645,7 +645,7 @@ struct UnkBitWorld {
   u32 bits[4]; // 0x2e7c
 };
 // FUNCTION: LEGOBATMAN 0x004a7560
-i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear) {
+i32 Unk_SetWorldFlagBit(UnkBitWorld *world, uptr index, i32 clear) {
   if (world != 0 && index < 0x80) {
     if (clear != 0)
       world->bits[index >> 5] &= ~(1 << (index & 0x1f));
@@ -909,7 +909,7 @@ void ClearLevData(void) {
   g_unk009ca95c = 0;
   LevSafePlatID[1] = -1;
   LevSafePlatID[0] = -1;
-  (*(i32 *)&g_unk009ca220) = 0;
+  (*(iptr *)&g_unk009ca220) = 0;
 }
 
 extern "C" void SmartTextExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale,
@@ -1280,7 +1280,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
       NuMtxRotateZ(&mtx, 0);
       NuMtxTranslate(&mtx, &pos);
       g_unk009ca968->list->f1a0 = 1;
-      (*(i32 *)&MakeLayerList) = g_unk009ca970->make_layer_list;
+      (*(iptr *)&MakeLayerList) = g_unk009ca970->make_layer_list;
       layers = g_unk009ca970->f158;
       NuVecScale((nuvec_s *)&ambient, (nuvec_s *)&ambient, 0.1f);
       (*(nuvec_s *)&PCGlobalLightingState) = ambient;
@@ -1312,11 +1312,11 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
           g_unk009ca97c->field_0x3 != 0) {
         FUN_0042aaf0((Unk42a990Obj *)&obj, g_unk0093643c,
                      g_unk009ca96c->runtime->extra_character_locator, (numtx_s *)locators, 0, 0, 0,
-                     (i32)g_unk009c9f78.f_0);
+                     (iptr)g_unk009c9f78.f_0);
       }
       if (fading != 0) {
         NuRndrRect2di(0, 0, 0x2800, 0xe00, (u32)((1.0f - fade) * 128.0f) << 24,
-                      (numtl_s *)((i32)g_unk00a97cf0));
+                      (numtl_s *)((iptr)g_unk00a97cf0));
       } else {
         f32 t = (a_time - g_unk009ca978) * 0.6666667f;
         if (t <= 1.0f) {
@@ -1326,7 +1326,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
                      NuSinApprox((i32)(t * 16384.0f + 49152.0f) + 0x4000)) *
                     128.0f)
                   << 24,
-              (numtl_s *)((i32)g_unk00a97cf0));
+              (numtl_s *)((iptr)g_unk00a97cf0));
         }
       }
       g_unk009cabb8 += FRAMETIME;
@@ -1468,7 +1468,7 @@ void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
                              VARIPTR *buf, VARIPTR *buf_end, i32 area_models,
                              i32 area, void *a, void *b);
 void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end);
-void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode);
+void FUN_006125f0(iptr list, void *buf, uptr buf_end, i32 mode);
 void SetupWorldBuffers(i32 size, i32 mode);
 
 static inline void Unk_MarkSceneBuild(nugscn_s *scene) {
@@ -1608,7 +1608,7 @@ void LoadAreaData(bgprocinfo_s *) {
                         reload ? WorldInfo[1].buf100 : characterbuffer_end);
     if (area != -1) {
       VARIPTR end = reload ? WorldInfo[1].buf100 : characterbuffer_end;
-      FUN_006125f0((i32)list, &characterbuffer_ptr, end.addr,
+      FUN_006125f0((iptr)list, &characterbuffer_ptr, end.addr,
                    (((AREADATA_s *)ADataList)[area].flags & 0x40) ? 2 : 0);
     }
     if (reload == 0 && partial == 0) {
@@ -1845,7 +1845,7 @@ void ResetScene(nugscn_s *scene, RS_PROG *progress) {
     animation->f50 = (animation->f50 & ~8u) | ((packed >> 11) & 8);
     animation->tfactor = ((f32 *)progress)[i * 2 + 1];
     animation->prev_eval_time = animation->ltime;
-    NuAnimData2CalcMatrix((i32)data, 0, animation->ltime,
+    NuAnimData2CalcMatrix((iptr)data, 0, animation->ltime,
                           (numtx_s *)&animation->mtx);
     scene->instance_animation_matrices[animation - scene->instance_animations] =
         animation->mtx;
@@ -2184,7 +2184,7 @@ void EvilSlums_D_Reset(WORLDINFO_s *world);
 void FUN_00510d90(WORLDINFO_s *wi);
 void Unk_00510f40(void);
 void FUN_00510930(void);
-extern i32 g_unk009ca8b8;
+extern iptr g_unk009ca8b8;
 void Flight_A_Init(WORLDINFO_s *world);
 void Flight_A_Reset(WORLDINFO_s *world);
 void Flight_A_Update(WORLDINFO_s *world);
@@ -2615,7 +2615,7 @@ i32 FUN_0073c990(f32 v);
 void FUN_004ab2f0(void) {
   f32 ft = FRAMETIME;
   LevTime[0] = LevTime[0] + ft;
-  if (LevTime[0] > 9.3f && GAMEDEMO == 1 && ((i32)NewLData) == 0) {
+  if (LevTime[0] > 9.3f && GAMEDEMO == 1 && ((iptr)NewLData) == 0) {
     LevTime[0] = 9.3f;
   }
   if (NuSpecialExistsFn(LevHSpecial) != 0 && LevTime[0] < 9.9f) {
@@ -3921,7 +3921,7 @@ void FUN_004abda0(void) {
   g_unk00ab087c = g_unk00ab0844;
   g_unk00ab0870 = 0;
   ResetTimer((TIMER_s *)&g_unk00a95fd0, 0.0f);
-  (*(i32 *)&g_unk00acaff8) = 0;
+  (*(iptr *)&g_unk00acaff8) = 0;
   Door_Reset();
   g_unk00ac9fe8 = 0.0f;
   g_unk00ac9fec = 0;
@@ -3963,7 +3963,7 @@ extern i32 g_unk00aca58c;
 // GLOBAL: LEGOBATMAN 0x00aca590
 extern i32 g_unk00aca590;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca57c
 extern i32 g_unk00aca57c;
 // GLOBAL: LEGOBATMAN 0x00aca41c
@@ -4039,7 +4039,7 @@ char *g_unk009ca8a4;
 // GLOBAL: LEGOBATMAN 0x009ca8a8
 void *g_unk009ca8a8;
 // GLOBAL: LEGOBATMAN 0x009ca8b8
-i32 g_unk009ca8b8;
+iptr g_unk009ca8b8;
 // GLOBAL: LEGOBATMAN 0x009ca8c0
 void *g_unk009ca8c0;
 // GLOBAL: LEGOBATMAN 0x009ca8c4
@@ -4431,7 +4431,7 @@ void FUN_004ac000(void) {
       }
     } else if (!((((void *)TITLES_LDATA) != 0 &&
                   (g_unk00aca8c4 == LEV((void *)TITLES_LDATA)->index ||
-                   (void *)((i32)NewLData) == ((void *)TITLES_LDATA))) ||
+                   (void *)((iptr)NewLData) == ((void *)TITLES_LDATA))) ||
                  (((void *)CREDITS_LDATA) != 0 &&
                   g_unk00aca8c4 == LEV((void *)CREDITS_LDATA)->index))) {
       FUN_005a0960((LEVELDATA_s *)((void *)TITLES_LDATA), 0,
@@ -4847,7 +4847,7 @@ void Pulses_Configure(WORLDINFO_s *info, char *config);
 void TrafficAnimSys_Configure(WORLDINFO_s *world, char *config);
 void BackdropSys_Configure(WORLDINFO_s *world, char *config);
 void SpecialMiniKits_Configure(MiniKitWorld *world, char *config);
-void Unk_LoadSpecials(WORLDINFO_s *obj, i32 arg);
+void Unk_LoadSpecials(WORLDINFO_s *obj, iptr arg);
 void GizForceSFX_Configure(WORLDINFO_s *world, char *config);
 extern "C" void SockSys_Configure(SOCKSYS_s *sock_sys, char *config, i32 unused,
                                   VARIPTR *buf, VARIPTR *buf_end,
@@ -4861,11 +4861,11 @@ void *AISysLoad(void *buffer, void *buffer_end, int storage_size, void *scene,
 void *AIPathCnxControlSysCreate(VARIPTR *buffer, VARIPTR *end, i32 count);
 Unk5e20e0Buf *FUN_005e20e0(void *cursor, void *end, i32 n);
 void *FUN_0040a820(void *a, void *b);
-void GameAIScriptAddLevelSfx(i32 a, NULISTHDR *list);
+void GameAIScriptAddLevelSfx(iptr a, NULISTHDR *list);
 void *CreateClimbObjectSys(VARIPTR *buffer, VARIPTR *end, i32 count);
 APIOBJECTSYS_s *APIObjectSysInit(i32 size, variptr_u *buf, variptr_u *buf_end);
 void LoadLights(WORLDINFO_s *world, char *path);
-extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, u32 user_id);
+extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, uptr user_id);
 extern "C" i32 rtlGetDirection(RtlDirectionEntry *entries, u32 index,
                                void **out);
 void PortalDoors_Configure(WORLDINFO_s *world, char *config);
@@ -4914,7 +4914,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
       NuStrCpy(path, world->config_file);
       NuStrCpy(cam_path, world->config_file);
     }
-    u32 start = world->buf104.addr;
+    uptr start = world->buf104.addr;
     NuStrCat(path, ".gsc");
     if ((world->current_level->flags & 0x400) == 0)
       NuWin32SetDFS(LEVF(0xaa, i8) + 1);
@@ -5039,7 +5039,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     BackdropSys_Configure((WORLDINFO_s *)world, ConfigBuffer);
     SpecialMiniKits_Configure((MiniKitWorld *)world, ConfigBuffer);
     LightningManager::Lightning_Configure(world, ConfigBuffer);
-    Unk_LoadSpecials((WORLDINFO_s *)world, (i32) "FOGEXCLUSION");
+    Unk_LoadSpecials((WORLDINFO_s *)world, (iptr) "FOGEXCLUSION");
     GizForceSFX_Configure(world, ConfigBuffer);
   }
   if (world->sock_sys != 0) {
@@ -5080,7 +5080,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     world->scn148 = (nugscn_s *)NuGScnRead((variptr_u *)&world->buf104,
                                            world->bufEnd108, path);
   }
-  u32 ter_start;
+  uptr ter_start;
   ter_start = world->buf104.addr;
   LoadTerrainFile(world);
   WF(0x2970, u32) = world->buf104.addr - ter_start;
@@ -5106,8 +5106,8 @@ void WorldInfo_Load(WORLDINFO_s *world) {
         FUN_005e20e0(&world->buf104, &world->bufEnd108, 0x40);
     world->ai_trigger_set_sys =
         (AITRIGGERSETSYS_s *)FUN_0040a820(&world->buf104, &world->bufEnd108);
-    GameAIScriptAddLevelSfx((i32)world, &global_aiscripts);
-    GameAIScriptAddLevelSfx((i32)world,
+    GameAIScriptAddLevelSfx((iptr)world, &global_aiscripts);
+    GameAIScriptAddLevelSfx((iptr)world,
                             &world->aiSys2bf8->scripts);
     WF(0x478c, void *) =
         CreateClimbObjectSys(&world->buf104, &world->bufEnd108,

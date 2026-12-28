@@ -16,7 +16,7 @@ struct World005e4c60;
 
 i32 FUN_005e2c60(Unk005e2c60Obj *o);
 void SeekRotToFacing(RotSeekView *o);
-void FUN_005e30f0(WORLDINFO_s *w, u32 *mem, void **);
+void FUN_005e30f0(WORLDINFO_s *w, uptr *mem, void **);
 void SeekRotToBack(RotSeekView *o);
 void FUN_005e3850(GameObject_s *o);
 i32 FUN_005e4080(Unk5e4080Obj *o, u16 input);

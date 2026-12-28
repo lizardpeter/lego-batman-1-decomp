@@ -55,7 +55,7 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00acb6c0
 i32 g_unk00acb6c0;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 struct CHARACTERDATA_s;
 struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x0096067c
@@ -236,7 +236,7 @@ void PortalDoors_Configure(WORLDINFO_s *world, char *config) {
 
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->portal_door_count > 0)
-    world->buf104.addr = ((u32)portal_door + 15) & ~15;
+    world->buf104.addr = ((uptr)portal_door + 15) & ~15;
   else
     world->portal_doors = NULL;
 }
@@ -308,7 +308,7 @@ void EquivalentObjects_Configure(WORLDINFO_s *world, char *config) {
   }
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (world->equivalent_group_count > 0)
-    world->buf104.addr = ((u32)cursor + 15) & ~15;
+    world->buf104.addr = ((uptr)cursor + 15) & ~15;
   else
     world->equivalent_groups = NULL;
 }

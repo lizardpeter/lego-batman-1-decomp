@@ -146,7 +146,7 @@ struct GRABBERSYS_s {
 // GLOBAL: LEGOBATMAN 0x009c9f68
 extern i32 g_unk009c9f68;
 
-char *RtlFindEntryByUserId(u32 user_id);
+char *RtlFindEntryByUserId(uptr user_id);
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00486010

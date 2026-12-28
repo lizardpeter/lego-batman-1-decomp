@@ -204,7 +204,7 @@ void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count,
 void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx);
 void AddLevelSfxGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, i32 *sfx_ids,
                          i32 *sfx_count, i32 max_sfx);
-void FUN_005f0290(i32 unused, i32 *ids, i32 *count, i32 maximum);
+void FUN_005f0290(iptr unused, i32 *ids, i32 *count, i32 maximum);
 i32 GCData_GetSfxId(i32 index);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 extern "C" void SfxBitsCopyFromGlobal(u16 *bits);
@@ -227,7 +227,7 @@ extern LEVELDATA_s *g_unk009ca838;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009363f4
 extern i16 g_unk009363f4;
 // GLOBAL: LEGOBATMAN 0x00936408
@@ -595,7 +595,7 @@ void SetLevelSfxBits(WORLDINFO_s *world) {
     AddLevelSfxFromName("Canon_fire_comedy", sfx_ids, &sfx_count, 0x400);
   }
   AddLevelSfxGizmoSys(world->gizmo_sys, world, sfx_ids, &sfx_count, 0x400);
-  FUN_005f0290((i32)world, sfx_ids, &sfx_count, 0x400);
+  FUN_005f0290((iptr)world, sfx_ids, &sfx_count, 0x400);
   Unk_CollectEntryIds(sfx_ids, &sfx_count, (IdListOwner *)world);
   for (i = 0; i < 0x640; i++) {
     u32 bits = 16;

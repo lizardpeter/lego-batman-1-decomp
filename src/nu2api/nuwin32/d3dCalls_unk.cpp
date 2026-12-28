@@ -163,7 +163,7 @@ extern "C" void NuPCSaveSurfaceToFile(const char *prefix,
   BITMAPINFOHEADER info_header;
   char path[256];
   IDirect3DDevice9 *device;
-  int file;
+  iptr file;
   u8 *row;
   i32 width;
   i32 height;

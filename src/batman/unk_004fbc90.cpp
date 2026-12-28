@@ -267,10 +267,10 @@ static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
       GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj, 1, 0x0b, 1, 0, 1);
       break;
     case 2:
-      GizTurrets_Hit(WORLD, (GIZTURRET_s *)obj, (nuvec_s *)pos, (i32)dir, -1);
+      GizTurrets_Hit(WORLD, (GIZTURRET_s *)obj, (nuvec_s *)pos, (iptr)dir, -1);
       break;
     case 3:
-      GizObstacles_Hit(WORLD, (GIZOBSTACLE_s *)obj, (nuvec_s *)pos, (i32)dir,
+      GizObstacles_Hit(WORLD, (GIZOBSTACLE_s *)obj, (nuvec_s *)pos, (iptr)dir,
                        -1);
       break;
     }
@@ -344,7 +344,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
   for (index = 0; index < object->packet_114c->count; ++index) {
     cos_y = NuCosApprox(object->packet_114c->pickup_flags[index]);
     if (object->s15b0 == g_unk009364fc &&
-        WORLD->f12c_12c_ == ((u32)g_unk009ca8c0)) {
+        WORLD->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
       i32 locator =
           *(i8 *)(object->character_data->game_24 + object->bolt_fire_phase + 0x1ee);
       if (locator >= 0 && *(i32 *)(object->f50 + locator * 4 + 0x14) != 0) {
@@ -401,12 +401,12 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
                &object->packet_114c->pickup_positions[index - 1]);
       GetRotationAngles(&direction, &target_y, &target_z);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x53c),
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x53c),
           &object->packet_114c->pickup_positions[index - 1], 90, FRAMETIME, target_y,
           target_z, NULL);
     } else {
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x53c),
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x53c),
           &object->position, 90, FRAMETIME,
           (u16)(object->packet_114c->pickup_flags[0] - 0x4000),
           (u16)(object->packet_114c->pickup_data[0] - 0x4000), NULL);
@@ -491,7 +491,7 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
   GameObject_s *p = (GameObject_s *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++, p++) {
     if ((p->flags1fc & 0x1000) && p->dead == 0) {
-      if (world->f12c_12c_ == ((u32)g_unk009ca8c0)) {
+      if (world->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
         if (self == 0 || self->s15b0 != g_unk009364fc || MiniCutCam != 0 ||
             p->player_index == -1) {
           continue;
@@ -711,7 +711,7 @@ void Torpedo_Ricochet(bolt_s *bolt, TORPEDOPACKET *packet) {
     NuVecScale(&bolt->velocity, &bolt->velocity, 0.8f);
     bolt->speed = (f32)(bolt->speed * (f64)0.8f);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x2a8), &bolt->position,
+        *(i32 *)(*(char **)&WORLD->effects->entries + 0x2a8), &bolt->position,
         60, FRAMETIME, 0, 0, NULL);
     packet->ricochet_time += FRAMETIME;
     packet->flags |= 0x10;
@@ -729,7 +729,7 @@ void TorpedoHitTarget(bolt_s *bolt, TORPEDOPACKET *packet) {
   nuvec_s *target_position;
   NUVEC delta;
   f32 radius;
-  i32 player;
+  iptr player;
   if (packet == NULL) {
     return;
   }
@@ -995,7 +995,7 @@ f32 g_unk00960ce8 = 4.0f;
 
 
 
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
 #define UNK_PLAYER(i) ((GameObject_s *)Player[i])
 static __forceinline i32 Unk_AnyPlayerTargeting(u16 model) {
@@ -1081,7 +1081,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
       (obj->player_index == -1 || (obj->flags1fc & 0x80) != 0) &&
       obj->packet_114c->count > 0 && obj->packet_114c->pickup_timer >= (f64)0.4f) {
     if (obj->s15b0 == g_unk009364fc &&
-        WORLD->f12c_12c_ == ((u32)g_unk009ca8c0)) {
+        WORLD->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
       obj->bolt_fire_phase ^= 1;
     }
     GameAudio_PlaySfx(0xc8, &obj->v80, 0, 0);
@@ -1106,11 +1106,11 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     if (WORLD != 0 && WORLD->area != 0 &&
         ((AREADATA_s *)WORLD->area)->flag7c_2) {
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x2bc),
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x2bc),
           &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0, 0);
     } else {
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x2a8),
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x2a8),
           &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0, 0);
     }
     --obj->packet_114c->count;

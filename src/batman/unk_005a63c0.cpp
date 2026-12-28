@@ -951,7 +951,7 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
                 *(char **)&WorldInfo_CurrentlyActive()->aiSys2bf8,
                 techno->partner->name);
             techno->partner->flags140c |= 0x1000000;
-            AddVariableShotDebrisEffect(world->effects->list[g_unk00966624].effect,
+            AddVariableShotDebrisEffect(world->effects->entries[g_unk00966624].effect,
                                         (nuvec_s *)&techno->partner->v80.x, 1,
                                         0, 0);
             Detonate((nuvec_s *)&techno->partner->v80.x, 7, 1.0f);
@@ -1007,11 +1007,11 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
       if (dist < radius * radius) {
         if (techno->built) {
           if (Unk5a7b30((TechnoTarget_s *)techno)) {
-            FUN_0062c880((char *)player, (i32)techno, 0x20);
+            FUN_0062c880((char *)player, (iptr)techno, 0x20);
           }
         } else if (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)player) &
                    0x200) {
-          FUN_0062c880((char *)player, (i32)techno, 0x20);
+          FUN_0062c880((char *)player, (iptr)techno, 0x20);
         }
       }
     }

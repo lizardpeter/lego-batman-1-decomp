@@ -102,7 +102,7 @@ void FUN_006428f0(i32 flag, f32 s) {
       *p = (*p - 1.0f) * s + 1.0f;
     }
     p++;
-  } while ((i32)p < (i32)&g_unk00966744);
+  } while ((iptr)p < (iptr)&g_unk00966744);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1080
@@ -484,7 +484,7 @@ struct GameObject_s;
 extern GameObject_s *Obj;
 
 // FUNCTION: LEGOBATMAN 0x00643720
-i32 SuperCarry_BlowUp(i32 key, i32 arg) {
+i32 SuperCarry_BlowUp(iptr key, i32 arg) {
   u32 sv[3];
   numtx_s A;
   numtx_s B;
@@ -800,7 +800,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
     }
   }
   AddPartParams part = (*(AddPartParams *)&g_unk0095e070);
-  part.w[0] = (u32)&A;
+  part.w[0] = (uptr)&A;
   if (mode == 0) {
     *(u32 *)(*(char **)&((GameObject_s *)obj)->det + 0xa0) |= 0x40000000;
     speed = g_unk00966704;
@@ -816,7 +816,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
   } else {
     vel.y = g_unk00966708;
   }
-  part.w[2] = (u32)&vel;
+  part.w[2] = (uptr)&vel;
   {
     char *g = *(char **)&((GameObject_s *)obj)->det;
     part.w[0x24 / 4] = *(i32 *)(g + 0xb0) + 0x30;
@@ -829,17 +829,17 @@ void FUN_00643ec0(char *obj, i32 mode) {
   }
   *(f32 *)&part.w[0x9c / 4] = FRAMETIME;
   *(f32 *)&part.w[0x1c / 4] = g_unk00966718;
-  part.w[0xc / 4] = (u32)obj;
+  part.w[0xc / 4] = (uptr)obj;
   *(f32 *)&part.w[0x20 / 4] = 0.5f;
-  part.w[0x4c / 4] = (u32)&FUN_006435c0;
-  part.w[0x3c / 4] = (u32)&FUN_006430b0;
-  part.w[0x44 / 4] = (u32)&FUN_00643460;
-  part.w[0xa4 / 4] = (u32)(obj + 0x530);
-  part.w[0x58 / 4] = (u32)&FUN_006433f0;
+  part.w[0x4c / 4] = (uptr)&FUN_006435c0;
+  part.w[0x3c / 4] = (uptr)&FUN_006430b0;
+  part.w[0x44 / 4] = (uptr)&FUN_00643460;
+  part.w[0xa4 / 4] = (uptr)(obj + 0x530);
+  part.w[0x58 / 4] = (uptr)&FUN_006433f0;
   PART_s *ps = AddPart((AddPartParams *)&part);
   if (ps != 0) {
     ps->force_flags = ObjHitObj_Flags((GameObject_s *)obj);
-    ps->f228 = *(u32 *)&((GameObject_s *)obj)->det;
+    ps->f228 = *(uptr *)&((GameObject_s *)obj)->det;
     ps->rotation_y = ((GameObject_s *)obj)->start_angle + ((GameObject_s *)obj)->move_angle;
   }
   GameAudio_PlaySfx(0x91, &((GameObject_s *)obj)->v80, 0, 0);

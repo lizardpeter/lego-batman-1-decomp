@@ -1488,7 +1488,7 @@ StringBuffer *GraphBuilder::LoadInclude(const char *name) {
   }
   char directory[256];
   char path[256];
-  int file = 0;
+  iptr file = 0;
   i32 cursor = 0;
   while (NextIncludeDirectory(include_directories, &cursor, directory) &&
          file == 0) {

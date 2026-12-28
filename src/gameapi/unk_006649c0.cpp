@@ -116,7 +116,7 @@ void *FUN_00664ab0(void *world, char *player) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00664c20
-void Unk_00664c20(char *o, i32 a, i32 *p) {
+void Unk_00664c20(char *o, iptr a, i32 *p) {
   f32 dur;
   f32 zero = 0.0f;
   ((GameObject_s *)o)->character_context = (*(u8 *)&g_unk009605a4);
@@ -198,7 +198,7 @@ void FUN_00664e00(char *o) {
         }
       }
       p++;
-    } while ((i32)p < (i32)&Player[2]);
+    } while ((iptr)p < (iptr)&Player[2]);
   }
   GizmoBlowupAddDefaultExplosionDebris((nuvec_s *)pos);
 }
@@ -280,7 +280,7 @@ void FUN_00665120(char *o) {
   GameCam_HitJudder();
   FUN_00664f90(o, m);
   part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
-  part.w[0] = (u32)m;
+  part.w[0] = (uptr)m;
   *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x11e) = (i8)g_unk00967d08;
   *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);
   *(i8 *)(*(char **)&((GameObject_s *)o)->det + 0x120) = (i8)(NuRandFloat() * g_unk00967d04);
@@ -293,7 +293,7 @@ void FUN_00665120(char *o) {
     MakeThrowVector(vel, &m[12], &((GameObject_s *)o)->rows[0].min[0],
                     (f32 *)&g_unk00ab056c.f_0, g_unk00967cf8, g_unk00967cfc);
   }
-  part.w[2] = (u32)vel;
+  part.w[2] = (uptr)vel;
   part.w[9] = *(u32 *)(*(char **)&((GameObject_s *)o)->det + 0xb0) + 0x30;
   *(f32 *)&part.w[6] = *(f32 *)(*(char **)&((GameObject_s *)o)->det + 0xb4);
   part.w[11] = 0x8011;
@@ -306,14 +306,14 @@ void FUN_00665120(char *o) {
   }
   *(f32 *)&part.w[39] = FRAMETIME;
   *(f32 *)&part.w[7] = g_unk00967cfc;
-  part.w[3] = (u32)o;
-  part.w[17] = (u32)FUN_00664e00;
-  part.w[41] = (u32)(o + 0x530);
-  part.w[22] = (u32)FUN_00664d00;
+  part.w[3] = (uptr)o;
+  part.w[17] = (uptr)FUN_00664e00;
+  part.w[41] = (uptr)(o + 0x530);
+  part.w[22] = (uptr)FUN_00664d00;
   p = (char *)AddPart((AddPartParams *)&part);
   if (p != 0) {
     ((PART_s *)p)->f228 = ObjHitObj_Flags((GameObject_s *)o);
-    ((PART_s *)p)->f228 = *(u32 *)&((GameObject_s *)o)->det;
+    ((PART_s *)p)->f228 = *(uptr *)&((GameObject_s *)o)->det;
     *(i16 *)&((PART_s *)p)->rotation_y = *(i16 *)&((GameObject_s *)o)->start_angle + ((GameObject_s *)o)->facing_angle;
   }
   PlayGruntSfx((GameObject_s *)o);
@@ -342,9 +342,9 @@ void FUN_00665380(GameObject_s *o_) {
       void *p = FUN_00664ab0(((WORLDINFO_s *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {
         if (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 4) & ((u32)GAMEPAD_SPECIAL)) {
-          Unk_00664c20(o, (i32)p, 0);
+          Unk_00664c20(o, (iptr)p, 0);
         } else {
-          FUN_0062c880(o, (i32)p, 0x26);
+          FUN_0062c880(o, (iptr)p, 0x26);
         }
       }
     }

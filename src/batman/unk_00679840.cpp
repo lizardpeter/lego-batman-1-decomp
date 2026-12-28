@@ -109,7 +109,7 @@ void VuVec::Max(const VuVec &v) {
 void WorldMapBase::Unk00678d20(f32 v) { f220 = v; }
 
 // FUNCTION: LEGOBATMAN 0x00678d30
-i32 WorldMapLocation::GetId() const { return id; }
+iptr WorldMapLocation::GetId() const { return id; }
 
 // FUNCTION: LEGOBATMAN 0x00678d40
 i32 *WorldMapLocation::GetType() { return &type; }

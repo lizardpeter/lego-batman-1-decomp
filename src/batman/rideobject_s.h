@@ -22,10 +22,7 @@ struct RIDEOBJECT_s {
     Unk663e30Ref *ref; // 0x0
     GIZOBSTACLE_s *key_0; // 0x0
   };
-  union {
-    GIZOBSTACLE_s *obst; // 0x4
-    GIZOBSTACLE_s *other; // 0x4
-  };
+  GIZOBSTACLE_s *obst; // 0x4
   union {
     GameObject_s *rider; // 0x8
     void *owner; // 0x8

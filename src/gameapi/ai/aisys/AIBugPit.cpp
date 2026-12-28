@@ -619,7 +619,7 @@ GMemPool *g_memPool;
 // FUNCTION: LEGOBATMAN 0x006a16b0
 char *Unk_006a16b0(i32 size) {
   return ((GMemPool *)g_memPool)
-      ->FUN_00589260(size, 1, (i32) "CreepyCrawly", 0);
+      ->FUN_00589260(size, 1, (iptr) "CreepyCrawly", 0);
 }
 
 // Pool delete of a 0x20-byte block.
@@ -632,7 +632,7 @@ void Unk_006a1710(void) {}
 // FUNCTION: LEGOBATMAN 0x006a1720
 char *Unk_006a1720(i32 size) {
   return ((GMemPool *)g_memPool)
-      ->FUN_00589260(size, 1, (i32) "BugPitSplatterGrid", 0);
+      ->FUN_00589260(size, 1, (iptr) "BugPitSplatterGrid", 0);
 }
 
 // Pool delete of a 0x60-byte block.
@@ -642,7 +642,7 @@ void Unk_006a1740(void *p) { ((GMemPool *)g_memPool)->Free(p, 0x60); }
 // FUNCTION: LEGOBATMAN 0x006a1780
 char *Unk_006a1780(i32 size) {
   return ((GMemPool *)g_memPool)
-      ->FUN_00589260(size, 1, (i32) "BugPitDensityGrid", 0);
+      ->FUN_00589260(size, 1, (iptr) "BugPitDensityGrid", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x006a17a0
@@ -887,7 +887,7 @@ static AISCRIPTCONST_s aiscript_const[8];
 // GLOBAL: LEGOBATMAN 0x00ad4520
 static i32 aiscript_const_curr;
 
-i32 NuFParGetInt(NUFPAR *parser);
+iptr NuFParGetInt(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00ad44f0
 static VARIPTR *load_buff = 0;
@@ -908,7 +908,7 @@ i32 g_unk00ad452c;
 // GLOBAL: LEGOBATMAN 0x00ad4530
 i32 g_unk00ad4530;
 // GLOBAL: LEGOBATMAN 0x00ad6928
-i32 g_unk00ad6928; // game param lookup callback (set by Unk_006a6210)
+iptr g_unk00ad6928; // game param lookup callback (set by Unk_006a6210)
 typedef i32 AiGameParamToFloatFn(void *, void *, char *name, f32 *value);
 
 // FUNCTION: LEGOBATMAN 0x006a1af0
@@ -1149,7 +1149,7 @@ static void FUN_006a1d90(NUFPAR *parser_, i32 *complex_idx) {
 
 i32 NuFilePakGetItem(void *pak, char *name);
 i32 NuFilePakGetItemInfo(void *pak, i32 item, void **addr, i32 *size);
-i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
+i32 NuMemFileOpen(void *buf, iptr size, i32 mode);
 
 i32 ai_onlyusepackfile;
 
@@ -1268,7 +1268,7 @@ void xState(NUFPAR *parser) {
 void xParam(NUFPAR *parser) {
   if (load_aiscript == NULL)
     return;
-  u32 param_idx = NuFParGetInt(parser);
+  uptr param_idx = NuFParGetInt(parser);
   if (param_idx > 3)
     return;
   if (NuFParGetWord(parser) == 0)
@@ -1525,11 +1525,11 @@ extern "C" i32 AIScriptBuildDerivedScript(AISCRIPT *script_, VARIPTR *buffer,
             if (condition->next_state_name != NULL &&
                 condition->next_state == NULL) {
               if (g_scriptErrorLevel == 1) {
-                Unk_006a10b0((i32)condition->next_state_name, script->name,
-                             (i32)state->name);
+                Unk_006a10b0((iptr)condition->next_state_name, script->name,
+                             (iptr)state->name);
               } else {
-                Unk_006a10a0((i32)condition->next_state_name, script->name,
-                             (i32)state->name);
+                Unk_006a10a0((iptr)condition->next_state_name, script->name,
+                             (iptr)state->name);
               }
             }
             condition = (AICondBDView *)NuListGetNext(&state->conditions,
@@ -1756,7 +1756,7 @@ void AIScriptRelinkGlobal(AISCRIPT **ref) {
 // FUNCTION: LEGOBATMAN 0x006a3380
 f32 AIParamToFloat(AISCRIPTPROCESS *processor, char *param) {
   char *cursor;
-  u32 i;
+  uptr i;
 
   if (param != NULL) {
 
@@ -3468,7 +3468,7 @@ i32 FUN_006a5e30(Unk006a5e30Sys *sys, char *dir, char **names, i32 *count) {
     total++;
   }
   sprintf(path, "%s\\new_scripts.txt", dir);
-  i32 file = NuFileOpen(path, 0);
+  iptr file = NuFileOpen(path, 0);
   if (file != 0) {
     *count = total;
     NUFPAR *parser = NuFParOpen(file);
@@ -3552,7 +3552,7 @@ void Unk_006a6110(i32 value) { ai_onlyusepackfile = value; }
 struct AISCRIPTPROCESS_s *g_unk00ad68e0;
 
 // FUNCTION: LEGOBATMAN 0x006a6120
-void Unk_006a6120(i32 value) {
+void Unk_006a6120(iptr value) {
   g_unk00ad68e0 = (struct AISCRIPTPROCESS_s *)value;
 }
 
@@ -3644,7 +3644,7 @@ void FUN_006a6200(void *v) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad6928
-extern i32 g_unk00ad6928;
+extern iptr g_unk00ad6928;
 
 // FUNCTION: LEGOBATMAN 0x006a6210
 void Unk_006a6210(i32 value) { g_unk00ad6928 = value; }
@@ -7018,7 +7018,7 @@ i32 AIPACKET_s::Init() {
     fallback_stopping_distance = 0.0f;
     movement_parameter = e->f10 - 1.0f > 1.0f ? e->f10 - 1.0f : 1.0f;
     memset(&i1d0_1d0_, 0, 0x1c);
-    i1d0_1d0_ = (i32)ctx_158;
+    i1d0_1d0_ = (iptr)ctx_158;
     sel = e->ptrs[0];
     fallback_path_info.direction = e->ptrs[0]->a == b143;
     fallback_path_info.distance = e->ptrs[0]->a == b143 ? 0.0f : 1.0f;
@@ -7195,7 +7195,7 @@ struct Unk6ad660Inner {
 };
 struct Unk6ad660Dst {
   void *p0;
-  i32 i4;
+  iptr i4;
   Unk6ad660Vec v8;
   Unk6ad660Vec v14;
   u16 w20;
@@ -8334,8 +8334,8 @@ extern "C" i32 NewShadowOnPlatform(void);
 
 i32 geom;
 
-i32 g_unk00ad6954;
-i32 g_unk00ad6958;
+iptr g_unk00ad6954;
+iptr g_unk00ad6958;
 extern i32 g_unk00ad695c;
 extern i32 g_unk00ad6960;
 
@@ -8590,16 +8590,16 @@ i32 FUN_006af7e0(i32 index) { return g_unk00871b64[index]; }
 i32 Unk_006af7f0(void) { return 5; }
 
 // FUNCTION: LEGOBATMAN 0x006af800
-void SetUnk00ad6954(i32 v) { g_unk00ad6954 = v; }
+void SetUnk00ad6954(iptr v) { g_unk00ad6954 = v; }
 
 // FUNCTION: LEGOBATMAN 0x006af810
-void SetUnk00ad6958(i32 v) { g_unk00ad6958 = v; }
+void SetUnk00ad6958(iptr v) { g_unk00ad6958 = v; }
 
 // FUNCTION: LEGOBATMAN 0x006af820
-void SetUnk00ad695c(i32 v) { (*(i32 *)&GetNamedAPIObjectFn) = v; }
+void SetUnk00ad695c(iptr v) { (*(iptr *)&GetNamedAPIObjectFn) = v; }
 
 // FUNCTION: LEGOBATMAN 0x006af830
-void SetUnk00ad6960(i32 v) { (*(i32 *)&GetAICreatureOriginFn) = v; }
+void SetUnk00ad6960(iptr v) { (*(iptr *)&GetAICreatureOriginFn) = v; }
 
 struct BugPitPos {
   f32 x, y, z;
@@ -8683,7 +8683,7 @@ struct BioSpline {
   char name[0x40]; // 0x40
   union {
     AIVec *points; // 0x80
-    int field80; // 0x80
+    iptr field80; // 0x80
   };
   AIVec *dirs; // 0x84
   AIVec *normals; // 0x88
@@ -8845,7 +8845,7 @@ struct Unk6b15b0 {
   int c; // 0x3c
   char blob[0x40]; // 0x40
   union {
-    int d[6]; // 0x80
+    iptr d[6]; // 0x80
     BugPitPoly4 *points; // 0x80
   };
 
@@ -9030,7 +9030,7 @@ int FUN_006b0790(BioSpline *p, AIVec *pos, BugPitFrame *out, int c) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006b07c0
-int BugPitSeqEval(BioSpline *p, f32 t, int a, int c) {
+int BugPitSeqEval(BioSpline *p, f32 t, iptr a, int c) {
   if (t < 0.0f) {
     t = 0.0f;
   }
@@ -9138,7 +9138,7 @@ BioSpline *GenerateBioSpline(nugspline_s *spline, int a2, int loop,
   BioSpline *bio =
       (BioSpline *)((GMemPool *)g_memPool)
           ->FUN_00589260(size, 1,
-                         (i32) "c:\\tt\\legobatman1_clean\\batman_resub2"
+                         (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2"
                                "\\gameapi\\ai\\aisys\\AISupport.cpp",
                          0x165);
   if (!bio) {
@@ -9308,8 +9308,8 @@ i32 Unk6b10f0::Clip(AIVec *point, nuvec_s *dir, f32 *tmin, f32 *tmax) {
 
 struct Unk6b11a0 {
   u8 pad0[0x14];
-  u32 start; // 0x14
-  u32 end;   // 0x18
+  uptr start; // 0x14
+  uptr end;   // 0x18
   u8 pad1c[0x4ac - 0x1c];
   u8 used; // 0x4ac
 
@@ -9400,7 +9400,7 @@ struct BugPitGridBuffer : AIBugPitBufferA {
         (void *)((GMemPool *)g_memPool)
             ->FUN_00589260(
                 bytes, 1,
-                (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
+                (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
                       "aisys\\AIBugPit.h",
                 0x23);
     size = bytes;
@@ -9423,7 +9423,7 @@ struct BugPitGrid48Full : BugPitGrid48Init {
   u8 pad38[0x40 - 0x38];
   static void *operator new(size_t size) {
     return (void *)((GMemPool *)g_memPool)
-        ->FUN_00589260(size, 1, (i32) "BugPitSplatterGrid", 0);
+        ->FUN_00589260(size, 1, (iptr) "BugPitSplatterGrid", 0);
   }
   static void operator delete(void *) {}
 };
@@ -9443,7 +9443,7 @@ struct BugPitGrid32Full : BugPitGrid32Init {
   u8 pad38[0x40 - 0x38];
   static void *operator new(size_t size) {
     return (void *)((GMemPool *)g_memPool)
-        ->FUN_00589260(size, 1, (i32) "BugPitDensityGrid", 0);
+        ->FUN_00589260(size, 1, (iptr) "BugPitDensityGrid", 0);
   }
   static void operator delete(void *) {}
 };
@@ -9495,7 +9495,7 @@ struct BugPitData {
   i32 ready;
   i32 in_range; // 0xf4
   f32 level;
-  i32 f_fc;
+  iptr f_fc;
   f32 f_100;
   f32 f_104;
   f32 maxDistSq;
@@ -9513,7 +9513,7 @@ struct BugPitData {
   void RenderBugPit(struct biospline_s *spline, BugPitData *&current, float a2,
                     float a3, float a4);
   void Init(struct biospline_s *spline, f32 densityCell, f32 splatterCell,
-            char *names, i32 a18, f32 a1c, f32 a20, f32 level, f32 a28, f32 a2c,
+            char *names, iptr a18, f32 a1c, f32 a20, f32 level, f32 a28, f32 a2c,
             f32 a30, i32 noLevel, struct nugscn_s **scenes, i32 a3c, i32 a40);
   void InitCreepyCrawlies(struct biospline_s *spline, char *names,
                           struct nugscn_s **scenes, i32 count);
@@ -10083,7 +10083,7 @@ struct Unk6b2800Sub {
   char pad0c[0x10];
   char *names[1][2];
 };
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 f32 AiParseExpression(char *expr);
 extern i32 g_unk00ad4530;
 
@@ -10202,10 +10202,10 @@ static i32 ConditionsParseLineRunTime(AISYS_s *sys, AIPACKET_s *packet,
   } else {
     if (g_scriptErrorLevel == 1) {
       AIDebugUnk006a10c0(name, src->script->f8,
-                         *(i32 *)&src->state->name);
+                         *(iptr *)&src->state->name);
     } else {
       AIDebugUnk006a10a0(name, src->script->f8,
-                         *(i32 *)&src->state->name);
+                         *(iptr *)&src->state->name);
     }
   }
   return FUN_006b2650(sys, process, packet, (AICONDITION_s *)&rec, index);
@@ -10381,7 +10381,7 @@ void xInclude(struct nufpar_s *parser) {
 }
 
 extern "C" {}
-i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
+i32 NuMemFileOpen(void *buf, iptr size, i32 mode);
 i32 NuFilePakGetItem(void *pak, char *name);
 i32 NuFilePakGetItemInfo(void *pak, i32 item, void **addr, i32 *size);
 static char *AIScriptLoadPakFile(void *pak, char *path, void *a1, void *a2,
@@ -10584,7 +10584,7 @@ void AIScriptLoadAllPakFile(void *pak, char *path, VARIPTR *buffer,
   AISYS_s *sys = (AISYS_s *)sys_;
   char *scripts;
   NUFPAR *parser;
-  i32 file;
+  iptr file;
   void *memfile;
   i32 memfile_size;
   i32 item_index;
@@ -11533,7 +11533,7 @@ static AISYS_s *AISysLoadPrivate(void *pak, nugscn_s *scene, char *directory,
     }
     if (storage_size < 0) {
       system->storage_end = system->storage_cursor;
-      system->storage_size = system->storage_cursor.addr - (u32)system->storage;
+      system->storage_size = system->storage_cursor.addr - (uptr)system->storage;
       *buffer = system->storage_cursor;
     }
     sprintf(script_path, "%sLevels\\%s\\%s", AiLevelPathName, directory,
@@ -12127,7 +12127,7 @@ void AISysGetCharacterPathPos(AISYS_s *system, APIOBJECT_s *object,
 }
 
 // FUNCTION: LEGOBATMAN 0x006b8920
-void FUN_006b8920(void *a, char *self, int c, int d) {
+void FUN_006b8920(void *a, char *self, iptr c, int d) {
   int f1b8 = ((AIPACKET_s *)self)->i1b8;
   int f1bc = ((AIPACKET_s *)self)->fallback_destination.y_4_;
   int f1c0 = ((AIPACKET_s *)self)->fallback_destination.z_8_;
@@ -12245,7 +12245,7 @@ extern "C" void AISysCharacterMovement(AISYS_s *system, AIPACKET_s *packet,
       AIMoveToDestination(system, packet, object, ground);
       break;
     case 6:
-      FUN_006b8920(system, (char *)packet, (i32)object, ground);
+      FUN_006b8920(system, (char *)packet, (iptr)object, ground);
       break;
     case 2:
       FUN_006b8b40(system, packet, object, ground);
@@ -12286,7 +12286,7 @@ Unk006aefa0 *FUN_006b8d90(VARIPTR *cursor, VARIPTR *end, i32 count) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006b8e20
-NULISTLNK *FUN_006b8e20(char *self, const char *name, int unused) {
+NULISTLNK *FUN_006b8e20(char *self, const char *name, iptr unused) {
   NULISTLNK *result = 0;
   if (self != 0) {
     result = (NULISTLNK *)unused;
@@ -12541,7 +12541,7 @@ static __forceinline void BugPitCells(nuvec_s *lo, nuvec_s *hi, f32 s, i32 &nz,
 // FUNCTION: LEGOBATMAN 0x006b16a0
 i32 __stdcall BugPitGetMemNeeded(nuvec_s *lo, nuvec_s *hi, i32 argc,
                                  char **argv, i32 a5, i32 a6, i32 a7) {
-  i32 density = 25;
+  iptr density = 25;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrNICmp("Bug=", argv[i], -1) == 0) {
     } else if (NuStrNICmp("Density=", argv[i], -1) == 0) {
@@ -12591,16 +12591,16 @@ struct BugPitElem48Buffer {
   BugPitElem48 *data;
   i32 size;
 
-  void Alloc(BugPitElem48 *&out, i32 count);
+  void Alloc(BugPitElem48 *&out, iptr count);
 };
 
 // FUNCTION: LEGOBATMAN 0x006b95a0
-void BugPitElem48Buffer::Alloc(BugPitElem48 *&out, i32 count) {
+void BugPitElem48Buffer::Alloc(BugPitElem48 *&out, iptr count) {
   i32 bytes = count * sizeof(BugPitElem48);
   data = (BugPitElem48 *)((GMemPool *)g_memPool)
              ->FUN_00589260(
                  bytes, 1,
-                 (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
+                 (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
                        "aisys\\AIBugPit.h",
                  0x23);
   size = bytes;
@@ -12624,16 +12624,16 @@ struct BugDensityZoneBuffer {
   BugDensityZone *data;
   i32 size;
 
-  void Alloc(BugDensityZone *&out, i32 count);
+  void Alloc(BugDensityZone *&out, iptr count);
 };
 
 // FUNCTION: LEGOBATMAN 0x006b9610
-void BugDensityZoneBuffer::Alloc(BugDensityZone *&out, i32 count) {
+void BugDensityZoneBuffer::Alloc(BugDensityZone *&out, iptr count) {
   i32 bytes = count * sizeof(BugDensityZone);
   data = (BugDensityZone *)((GMemPool *)g_memPool)
              ->FUN_00589260(
                  bytes, 1,
-                 (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
+                 (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
                        "aisys\\AIBugPit.h",
                  0x23);
   size = bytes;
@@ -15153,7 +15153,7 @@ void CreepyCrawly::RenderBugs(BugPitData *owner, float speed, nuhspecial_s &sp,
   mtx.m[15] = 1.0f;
   if (cell == 0) {
     NuSpecialDrawAt(&sp, (numtx_s *)&mtx);
-  } else if ((cell->flag & (u32)this) == 0) {
+  } else if ((cell->flag & (uptr)this) == 0) {
     NuSpecialDrawAt(&sp, (numtx_s *)&mtx);
   }
 }
@@ -15351,7 +15351,7 @@ void CreepyCrawly::ChooseNewTargetPoint(BugPitData *owner) {
       if (tries <= 1) {
         AIVec out;
         if (BugPitSeqEval((BioSpline *)box,
-                          FUN_006afa10((BioSpline *)box, &p, 1), (int)&out,
+                          FUN_006afa10((BioSpline *)box, &p, 1), (iptr)&out,
                           1)) {
           BugPitCopyVec(p, out);
         }
@@ -15443,7 +15443,7 @@ AIBugPitCell48 *CreepyCrawly::CheckSplatter(BugPitData *owner) {
       if (tries <= 1) {
         AIVec out;
         if (BugPitSeqEval((BioSpline *)box,
-                          FUN_006afa10((BioSpline *)box, &p, 1), (int)&out,
+                          FUN_006afa10((BioSpline *)box, &p, 1), (iptr)&out,
                           1)) {
           BugPitCopyVec(p, out);
         }
@@ -15597,7 +15597,7 @@ void CreepyCrawly::Render(nuhspecial_s &sp, BugPitData *owner) {
   AIBugPitGrid32 *g = owner->density;
   int i = g->IndexOfPos((const AIVec *)this);
   AIBugPitCell32 *cell = (i >= 0 && i < g->cellCount) ? g->cells + i : 0;
-  if (!cell || !(cell->flag & (unsigned)this)) {
+  if (!cell || !(cell->flag & (uptr)this)) {
     BugPitDrawMtx mtx;
     NuMtxSetRotationY((numtx_s *)&mtx, yaw + 0x8000);
     mtx.m[12] = x;
@@ -16016,7 +16016,7 @@ void Unk_006b4a80(AISYS_s *sys, i32 index, char *path) {
   } message;
   i32 count = 0;
   i32 i;
-  i32 file;
+  iptr file;
   char *dir = path;
 
   while (sys->script_names[count] != 0) {
@@ -16089,7 +16089,7 @@ void Unk_006b4d00(AISYS_s *sys, char *path) {
   } message;
   i32 count = 0;
   i32 i;
-  i32 file;
+  iptr file;
 
   while (sys->script_names[count] != 0) {
     NuStrCpy(names[count], sys->script_names[count]);
@@ -16164,7 +16164,7 @@ BugPitDensityGrid::BugPitDensityGrid(f32 cell, const AIVec *a, const AIVec *b,
 
 // FUNCTION: LEGOBATMAN 0x006be180
 void BugPitData::Init(struct biospline_s *sp, f32 densityCell, f32 splatterCell,
-                      char *names, i32 a18, f32 a1c, f32 a20, f32 lvl, f32 a28,
+                      char *names, iptr a18, f32 a1c, f32 a20, f32 lvl, f32 a28,
                       f32 a2c, f32 a30, i32 noLevel, struct nugscn_s **scenes,
                       i32 a3c, i32 a40) {
   ready = 0;
@@ -16242,7 +16242,7 @@ void BugPitData::InitCreepyCrawlies(struct biospline_s *sp, char *name,
       (nuhspecial_s *)((GMemPool *)g_memPool)
           ->FUN_00589260(
               count * 12, 1,
-              (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
+              (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\ai\\"
                     "aisys\\AIBugPit.cpp",
               0x1da);
   for (i32 i = 0; i < cellCount; i++) {
@@ -16258,7 +16258,7 @@ void BugPitData::InitCreepyCrawlies(struct biospline_s *sp, char *name,
     cells = (CreepyCrawly **)((GMemPool *)g_memPool)
                 ->FUN_00589260(
                     cellCount * 4, 1,
-                    (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\"
+                    (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\"
                           "ai\\aisys\\AIBugPit.cpp",
                     0x1f2);
     for (i32 j = 0; j < density->height; j++) {
@@ -16292,7 +16292,7 @@ void BugPitData::InitCreepyCrawlies(struct biospline_s *sp, char *name,
           if (BugPitBoxHas(box, &p)) {
             CreepyCrawly *c =
                 (CreepyCrawly *)((GMemPool *)g_memPool)
-                    ->FUN_00589260(0x20, 1, (i32) "CreepyCrawly", 0);
+                    ->FUN_00589260(0x20, 1, (iptr) "CreepyCrawly", 0);
             if (c) {
               c->flag = 0;
               c->x = px;
@@ -16347,7 +16347,7 @@ void bugThing::BugPitSpecialParseFunc(struct biospline_s *spline, void *unused,
   BugPitData *node =
       (BugPitData *)((GMemPool *)((char *)this + 0x1c))
           ->FUN_00589260(0x120, 1,
-                         (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\"
+                         (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\"
                                "gameapi\\ai\\aisys\\AIBugPit.cpp",
                          0x38a);
   out = node;
@@ -16371,7 +16371,7 @@ void bugThing::BugPitSpecialParseFunc(struct biospline_s *spline, void *unused,
   }
   f32 spread = 0.1f;
   f32 scale = 0.75f;
-  i32 density = 25;
+  iptr density = 25;
   char *name = "Roach";
   f32 terrainOffset = -1000.0f;
   i32 flat = 0;

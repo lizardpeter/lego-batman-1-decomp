@@ -235,7 +235,7 @@ struct RTL_FOG_VIEW {
 extern GMemPool *g_unk02a125cc;
 
 inline void *EdRef::operator new(size_t) {
-  return g_unk02a125cc->FUN_00589260(0x28, 1, (i32) "EdRef", 0);
+  return g_unk02a125cc->FUN_00589260(0x28, 1, (iptr) "EdRef", 0);
 }
 inline void EdRef::operator delete(void *memory) {
   g_unk02a125cc->Release((ChainNodeB *)memory, 0x28, 0);
@@ -284,9 +284,9 @@ struct EdRefRTL : EdRef {
 
 struct Unk00589130 {
   char pad[0x240];
-  unsigned *cur;
+  uptr *cur;
   unsigned *end;
-  unsigned last;
+  uptr last;
   int used;
   int remain;
   char *Alloc(unsigned size, unsigned align, int clear);
@@ -332,7 +332,7 @@ struct ChainNodeB {
 struct GMemPool;
 
 // FUNCTION: LEGOBATMAN 0x00589260
-char *GMemPool::FUN_00589260(i32 size, i32 clear, i32 a3, i32 a4) {
+char *GMemPool::FUN_00589260(i32 size, i32 clear, iptr a3, i32 a4) {
   i32 m = size - 1;
   i32 a = ((m <= 0) - 1) & m;
   i32 rounded = ((a / 32) + 1) * 32;
@@ -486,7 +486,7 @@ struct ChainPool : GMemPool {
 
 // FUNCTION: LEGOBATMAN 0x00589570
 char *Unk_00589570(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdRef", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdRef", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00589590
@@ -624,7 +624,7 @@ void EdRefRTL::SetMemberData(void *object, i32 requested_type, void *data, i32,
 }
 
 struct EdRegistry {
-  u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);
+  u32 *AddTable1cEntry(uptr a, uptr *prev, u32 b, char *name);
   void DestroyObject(struct EdClassInterface *a, void *b, i32 c, i32 d);
 };
 struct EdClass {
@@ -632,8 +632,8 @@ struct EdClass {
 };
 
 // FUNCTION: LEGOBATMAN 0x00589920
-void __fastcall FUN_00589920(u32 *prev) {
-  EdClass *table = (EdClass *)theRegistry.AddTable1cEntry((u32) "Light", prev,
+void __fastcall FUN_00589920(uptr *prev) {
+  EdClass *table = (EdClass *)theRegistry.AddTable1cEntry((uptr) "Light", prev,
                                                           0x8400000, "_rtl");
   table->AddType(
       new EdRefRTL("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
@@ -666,7 +666,7 @@ char *RTLHelper::Get(i32 i) {
   if (sets[i] == 0) {
     sets[i] = g_unk02a125cc->FUN_00589260(
         0x6fac, 1,
-        (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\rtl\\"
+        (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\rtl\\"
               "rtleditor.cpp",
         0x16d);
     *(i32 *)(sets[i] + 0x4f84) = 0;
@@ -791,7 +791,7 @@ void EdRefFog::GetMemberData(void *object, i32 requested_type, void *data,
   CheckType(requested_type);
   switch (member_offset) {
   case 0x80000002:
-    sprintf(static_cast<char *>(data), "Fog%d", ((i32)fog >> 6) & 0xfff);
+    sprintf(static_cast<char *>(data), "Fog%d", ((iptr)fog >> 6) & 0xfff);
     break;
   case 0x80000003: {
     f32 *colour = static_cast<f32 *>(data);
@@ -886,9 +886,9 @@ void EdRefFog::SetMemberData(void *object, i32 requested_type, void *data, i32,
 }
 
 // FUNCTION: LEGOBATMAN 0x0058a880
-void __fastcall FUN_0058a880(u32 *prev) {
+void __fastcall FUN_0058a880(uptr *prev) {
   EdClass *table = (EdClass *)(&theRegistry)
-                       ->AddTable1cEntry((u32) "Fog", prev, 0x8400000, "_rtl");
+                       ->AddTable1cEntry((uptr) "Fog", prev, 0x8400000, "_rtl");
   table->AddType(
       new EdRefFog("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
   table->AddType(new EdRef("Char", "LEDFile", 0x38, 0, 0x10000100, 0, 0));
@@ -1135,7 +1135,7 @@ extern "C" void rtlDynamicFree(int id) {
 
 
 struct RtlDirectionEntry;
-extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, u32 user_id);
+extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, uptr user_id);
 // FUNCTION: LEGOBATMAN 0x0058b270
 extern "C" i32 rtlDynamicAllocTemplate(char *set, i32 user_id) {
   i32 template_id;
@@ -1838,7 +1838,7 @@ struct nuvec_s;
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058bf20
 void rtlSaveSet(char *path, Unk0058b970Owner *set) {
-  int file = NuFileOpen(path, 1);
+  iptr file = NuFileOpen(path, 1);
   if (file != 0) {
     NuFileWrite(file, set, sizeof(Unk0058b970Owner));
     NuFileClose(file);
@@ -2061,7 +2061,7 @@ struct RtlDirectionEntry { // size 0x8c
 };
 
 // FUNCTION: LEGOBATMAN 0x0058b0b0
-extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, u32 user_id) {
+extern "C" i32 rtlFindByUserId(RtlDirectionEntry *entries, uptr user_id) {
   if (entries != NULL) {
     for (i32 i = 0; i < 0x80; i++) {
       if (entries[i].active != 0 && entries[i].user_id == user_id) {
@@ -2370,7 +2370,7 @@ void Unk_0058cbe0(i32 v) { g_unk00a3748c = v; }
 void Unk_0058cbf0(void) {}
 
 static void FUN_0058cc00(Unk0058b970Owner *set, RtlSrchView *data, NUVEC *position,
-                         NUMTX *view, NUMTX *projection, i32 identity,
+                         NUMTX *view, NUMTX *projection, iptr identity,
                          i32 spots, i32 mode);
 
 struct RtlGridView {
@@ -2394,7 +2394,7 @@ extern "C" f32 NuFsqrt(f32 f);
 // world to local matrix and that box's projection (view, projection).
 // spots: fill the point and spot tables instead of the directional ones.
 static void FUN_0058cc00(Unk0058b970Owner *set, RtlSrchView *data, NUVEC *position,
-                         NUMTX *view, NUMTX *projection, i32 identity,
+                         NUMTX *view, NUMTX *projection, iptr identity,
                          i32 spots, i32 mode) {
 
   RTL_LIGHT *light;
@@ -2731,10 +2731,10 @@ static void FUN_0058dad0(RtlSrchView *data) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0058dce0
-extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
+extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, iptr d,
                                  void *e, f32 f, i32 g) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32) "RTL srch");
+  NuTimeBarSlotBegin(0, 6, (iptr) "RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -2747,10 +2747,10 @@ extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
     }
   }
   if (rtl_dynamic_pool != 0 && g_unk_0095e230 != 0) {
-    FUN_0058cc00(0, (RtlSrchView *)p, (NUVEC *)c, 0, 0, (i32)e, 0, g);
+    FUN_0058cc00(0, (RtlSrchView *)p, (NUVEC *)c, 0, 0, (iptr)e, 0, g);
   }
   if (a != 0) {
-    FUN_0058cc00((Unk0058b970Owner *)a, (RtlSrchView *)p, (NUVEC *)c, 0, 0, (i32)e, 0, g);
+    FUN_0058cc00((Unk0058b970Owner *)a, (RtlSrchView *)p, (NUVEC *)c, 0, 0, (iptr)e, 0, g);
   }
   rtlCalcLights((NUVEC *)c, (NUMTX *)d, f, (RtlSrchView *)p);
   FUN_0058dad0(p);
@@ -2761,7 +2761,7 @@ extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
 void FUN_0058dde0(void *a, RtlSrchView *p, NUMTX *d, NUMTX *e, void *mtx,
                   void *identity, f32 scale, i32 h) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32) "RTL srch");
+  NuTimeBarSlotBegin(0, 6, (iptr) "RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -2774,10 +2774,10 @@ void FUN_0058dde0(void *a, RtlSrchView *p, NUMTX *d, NUMTX *e, void *mtx,
     }
   }
   if (rtl_dynamic_pool != 0 && g_unk_0095e230 != 0) {
-    FUN_0058cc00(0, (RtlSrchView *)p, 0, d, e, (i32)identity, 1, h);
+    FUN_0058cc00(0, (RtlSrchView *)p, 0, d, e, (iptr)identity, 1, h);
   }
   if (a != 0) {
-    FUN_0058cc00((Unk0058b970Owner *)a, (RtlSrchView *)p, 0, d, e, (i32)identity,
+    FUN_0058cc00((Unk0058b970Owner *)a, (RtlSrchView *)p, 0, d, e, (iptr)identity,
                  g_unk00a3748c, h);
   }
   rtlCalcLights(NULL, (NUMTX *)mtx, scale, (RtlSrchView *)p);
@@ -3386,7 +3386,7 @@ void EdRefRTL::GetMemberData(void *object, i32 requested_type, void *data,
   CheckType(requested_type);
   switch (member_offset) {
   case 0x80000002:
-    sprintf(static_cast<char *>(data), "Light%d", ((i32)light >> 6) & 0xfff);
+    sprintf(static_cast<char *>(data), "Light%d", ((iptr)light >> 6) & 0xfff);
     break;
   case 0x80000003: {
     f32 *matrix = static_cast<f32 *>(data);

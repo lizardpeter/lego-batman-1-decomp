@@ -545,7 +545,7 @@ struct Unk00695c40Obj {
 };
 
 // FUNCTION: LEGOBATMAN 0x00695c40
-i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
+iptr __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
   NUNATIVETEX *tex;
   if (layer == 0 && obj->tex74 != 0) {
     tex = (NUNATIVETEX *)NuTextureGetDimensions(obj->tex74);
@@ -554,7 +554,7 @@ i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
       return 0;
     tex = (NUNATIVETEX *)NuTextureGetDimensions(obj->tex[layer]);
   }
-  return (i32)tex->resource;
+  return (iptr)tex->resource;
 }
 
 // name is a pairing hint (saga-pc-guess): verify

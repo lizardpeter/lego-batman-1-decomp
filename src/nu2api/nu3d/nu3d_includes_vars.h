@@ -222,7 +222,7 @@ extern Unk_009a7220_s g_unk009a7220;
 extern i32 NuPrimCoordSystemStack[16];
 
 typedef struct Unk_029ee7f0_s { // size 0x50
-  i32 f_0;                      // 0x0
+  iptr f_0;                      // 0x0
   f32 f_4;                      // 0x4
   f32 f_8;                      // 0x8
   f32 f_c;                      // 0xc
@@ -269,8 +269,8 @@ typedef struct Unk_029f4018_s {     // size 0x518
   numtl_s **deleted_materials; // 0x4a0
   u8 *material_used;                // 0x4a4
   int default_sort_flags;           // 0x4a8
-  u32 material_buffer;              // 0x4ac
-  u32 material_buffer_end;          // 0x4b0
+  uptr material_buffer;              // 0x4ac
+  uptr material_buffer_end;          // 0x4b0
   u8 *material_buffers_used;        // 0x4b4
   Unk_029f44d0_s f_4b8;             // 0x4b8
   char f_4fc[20];                   // 0x4fc

@@ -21,7 +21,7 @@ i32 NewRayCastScaleYMask(struct nuvec_s *position, struct nuvec_s *movement,
                          u32 terrain_mask);
 i32 NewPlatInst(void *object, i32 instance);
 i32 NewPlatPickupInst(void *object, i32 type);
-i32 FindPlatInst(i32 instance);
+iptr FindPlatInst(i32 instance);
 i32 DeletePlatinst(i32 index);
 #ifdef __cplusplus
 }

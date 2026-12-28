@@ -69,7 +69,7 @@ f32 NuRainFall;
 // from saga-pc nu2api/nurain.c
 // FUNCTION: LEGOBATMAN 0x0067d3c0
 void NuRainProcess(i32 paused) {
-  NuTimeBarSlotBegin(0, 3, (i32) "cre");
+  NuTimeBarSlotBegin(0, 3, (iptr) "cre");
   if (NuRainOldCameraMtx.m00 == 123456.0) {
     NuRainOldCameraMtx = global_camera.mtx;
   }

@@ -15,7 +15,7 @@ void FUN_0058b970(Unk0058b970Elem *e);
 extern "C" void rtlResetEx(char *o, i32 flag);
 void FUN_0058c440(char *obj);
 void FUN_0058c4b0(char *obj);
-extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
+extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, iptr d,
                                  void *e, f32 f, i32 g);
 extern "C" void edrtlCalculateBurnoutEx(BURN_SET *set,
                                         BURN_PARAMETERS *parameters,

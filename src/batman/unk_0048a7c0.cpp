@@ -126,7 +126,7 @@ struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
 typedef void *(*UnkGizmoBestBoltTargetFn)(GIZMOSET *set, f32 *distance,
                                           nuvec_s *target_position,
@@ -305,8 +305,8 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
       return 1;
     return 0;
   }
-  if (WORLD->f12c_12c == ((i32)g_unk009ca854) &&
-      (i32)obstacle == ((i32 *)&g_fa0.f_0[0])[0] && ((i32)g_unk009cf40c) == 0)
+  if (WORLD->f12c_12c == ((iptr)g_unk009ca854) &&
+      (iptr)obstacle == ((iptr *)&g_fa0.f_0[0])[0] && ((iptr)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;

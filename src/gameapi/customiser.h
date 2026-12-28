@@ -123,7 +123,7 @@ public:
   void UpdateCustomPieceAnim(CustomPieceAnim *anim, u16 minimum, u16 maximum);
   void PieceConfig(struct Out00672220 *piece, struct Obj00672220 *parser);
   i32 IsPieceCharacterAvailable(struct Entry672270 *piece);
-  u32 GetPartsExtraLayerBits(u16 *idx, i32 sel, i32 unused, i32 mode);
+  u32 GetPartsExtraLayerBits(u16 *idx, i32 sel, iptr unused, i32 mode);
   i32 MenuVisibleItemType(i32 n) const;
   i32 MenuVisibleItemCount() const;
   i32 GetCharacterPlayerId(i32 character);

@@ -25,7 +25,7 @@ extern i32 LEGO_SPLINETYPE_CLIMBGUIDE;
 
 i32 edSpline_GetNumSplines(WORLDINFO_s *p);
 i32 edSpline_GetSplineType(WORLDINFO_s *p, i32 i);
-i32 edSpline_GetSplinePtr(WORLDINFO_s *p, i32 i);
+iptr edSpline_GetSplinePtr(WORLDINFO_s *p, i32 i);
 void edSpline_RegisterSplineTypes(SPLINETYPE_s *entries);
 void *edSpline_SplineFind(WORLDINFO_s *owner, char *name);
 void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,

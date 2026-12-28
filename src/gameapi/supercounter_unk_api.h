@@ -20,7 +20,7 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
 SUPERCOUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
                                               SC_PICKUP **pickup_out);
 i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_);
-i32 SuperCounter_CharCheck(i32 id1, nuvec_s *pos, i32 id3, char *base,
+i32 SuperCounter_CharCheck(iptr id1, nuvec_s *pos, i32 id3, char *base,
                            char *mask, i32 count);
 i32 SuperCounter_AreaStatus(i32 id, SUPERCOUNTER *obj, u16 *mask);
 i32 SuperCounter_AreaCheck(nuvec_s *pos, i32 id, char *base, char *mask,

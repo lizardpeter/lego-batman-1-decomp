@@ -80,7 +80,7 @@ i32 g_unk00ad0bf8;
 void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
   NUFPAR *parser = NuFParCreate(file);
   COLLECTID *entry;
-  i32 area;
+  iptr area;
   if (parser == 0) {
     Unk_0063fea0(file);
     return;
@@ -348,7 +348,7 @@ static __forceinline i32 Collection_IsUnlocked(COLLECTID *list, i32 idx,
   }
   case 12: {
     i32 a = (signed char)e->area_index;
-    if (((i32)g_unk00ab096c) == 0 || g_unk00ab09b0 == 0 || a >= g_unk00ab09b4) {
+    if (((iptr)g_unk00ab096c) == 0 || g_unk00ab09b0 == 0 || a >= g_unk00ab09b4) {
       return 1;
     }
     return g_unk00ab09b0[a].b4 & 1;

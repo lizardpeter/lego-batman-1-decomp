@@ -548,7 +548,7 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
         for (i32 i = 0; i < GizObstacle_TriggerCount; i++, trigger++) {
           if ((*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) & g_unk00ab06d8) &&
               (*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) &
-               g_unk00ab06d8)(obstacle, 0, (i32)&trigger->type)) {
+               g_unk00ab06d8)(obstacle, 0, (iptr)&trigger->type)) {
             continue;
           }
           dist = NuVecDistSqr(&obstacle->position2, trigger->pos, 0);
@@ -1265,7 +1265,7 @@ extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x005b9070
 i32 GizObstacles_Hit(void *world, GIZOBSTACLE *obstacle, nuvec_s *position,
-                     i32 player, i32 unk) {
+                     iptr player, i32 unk) {
   if (!obstacle->visible || !obstacle->active || obstacle->b18)
     return 0;
   if (obstacle->flags90 & 0x800) {

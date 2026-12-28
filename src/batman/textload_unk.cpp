@@ -36,7 +36,7 @@ void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer,
                               char **table, i32 count) {
   unsigned char *out = *buffer;
   NUFPAR *parser = NuFParCreate((char *)filename);
-  i32 index;
+  iptr index;
   i32 length;
 
   if (parser != 0) {

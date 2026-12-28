@@ -36,7 +36,6 @@ typedef struct GIZOBSTACLE_s {
     char pad0[0x18];
     i32 f18;
   } *f34; // 0x34
-    GAMEANIMSET_s *scene; // 0x34
   };
   GameObject_s *pusher; // 0x38
   GameObject_s *object3c; // 0x3c, the object named name40

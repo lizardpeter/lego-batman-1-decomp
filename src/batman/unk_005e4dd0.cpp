@@ -1426,7 +1426,7 @@ i32 Unk_AnimState(GameObject_s *c, f32 *out) {
 
 // FUNCTION: LEGOBATMAN 0x005e7980
 void Unk_LoadActionIndex(char *filename, char **arena) {
-  *arena = (char *)(((u32)*arena + 3) & ~3);
+  *arena = (char *)(((uptr)*arena + 3) & ~3);
   g_unk00ac7580 = (Unk005e7ab0Entry *)*arena;
   g_unk00ac7584 = 0;
   if (filename) {
@@ -1436,7 +1436,7 @@ void Unk_LoadActionIndex(char *filename, char **arena) {
         if (NuFParGetWord((nufpar_s *)parser) &&
             NuStrICmp(parser->word_buf, "index") == 0 &&
             NuFParGetWord((nufpar_s *)parser)) {
-          int index = NuAToI(parser->word_buf);
+          iptr index = NuAToI(parser->word_buf);
           if (index > 0) {
             g_unk00ac7580[g_unk00ac7584].b = (u16)index;
             if (NuFParGetWord((nufpar_s *)parser)) {

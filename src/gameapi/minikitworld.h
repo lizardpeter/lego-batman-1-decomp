@@ -7,7 +7,7 @@ struct MiniKitSys;
 
 struct MiniKitWorld {
   char pad0[0x104]; // 0x0
-  u32 buf; // 0x104
+  uptr buf; // 0x104
   u8 pad_108[0x140 - 0x108];
   void *scn140; // 0x140
   u8 pad_144[0x2b04 - 0x144];

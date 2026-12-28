@@ -138,7 +138,7 @@ struct GAMECHARACTERDATA_s;
 // FUNCTION: LEGOBATMAN 0x0062df90
 static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
                                           i16 *action, i16 *move_action) {
-  i32 character = -1;
+  iptr character = -1;
   i32 variant = -1;
   u8 except = 0;
   u8 all = 0;
@@ -736,7 +736,7 @@ i32 SpecialMove_CanUse_0062f320(i32 idx, char *obj, char *player, u32 flags) {
     }
     WORLDINFO_s *w = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
     if (!(((GameObject_s *)player)->s15b0 == g_unk00936530 && w != 0 &&
-          w->f12c_12c == ((i32)g_unk009ca8a8) &&
+          w->f12c_12c == ((iptr)g_unk009ca8a8) &&
           !(((GameObject_s *)player)->f1534 > 0.0f) &&
           !(((GameObject_s *)player)->flags1410 & 0x4000000))) {
       if (((GameObject_s *)player)->flags140c & 0x80000000) {
@@ -1410,7 +1410,7 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
       ((GameObject_s *)obj)->context_id == LEGOCONTEXT_SPECIALMOVE &&
       ((GameObject_s *)obj)->b9de != -1) {
     move = (char *)SpecialMoves + ((GameObject_s *)obj)->b9de * 0x9c;
-    if (!(((GameObject_s *)obj)->flags9e4 & 0x200) && *(i32 *)&((GameObject_s *)obj)->force_target == 0) {
+    if (!(((GameObject_s *)obj)->flags9e4 & 0x200) && *(iptr *)&((GameObject_s *)obj)->force_target == 0) {
       if (((GameObject_s *)obj)->flags1310_1310 & 1)
         FastWeaponOut((GameObject_s *)obj, 1);
       ((GameObject_s *)obj)->context_id = -1;
@@ -1485,7 +1485,7 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
     if (!(((GameObject_s *)obj)->f98c <= 0.0f) &&
         (has_flag == 0 || ((GameObject_s *)obj)->f_9d6 == 0))
       return;
-    if (*(i8 *)(move + 0x98) != -1 && *(i32 *)&((GameObject_s *)obj)->force_target != 0) {
+    if (*(i8 *)(move + 0x98) != -1 && *(iptr *)&((GameObject_s *)obj)->force_target != 0) {
       u8 phase = ((GameObject_s *)obj)->f_9d6;
       i32 type = phase == 1 ? 0 : ((phase != 2 ? 0x200 : 0) + 0x200);
       i32 next = SpecialMove_Check(obj, *(char **)&((GameObject_s *)obj)->force_target, type,

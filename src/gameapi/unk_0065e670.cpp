@@ -36,7 +36,7 @@ i32 edSpline_GetSplineType(WORLDINFO_s *p_, i32 i) {
 
 struct WORLDINFO_s;
 // FUNCTION: LEGOBATMAN 0x0065e6c0
-i32 edSpline_GetSplinePtr(WORLDINFO_s *p_, i32 i) {
+iptr edSpline_GetSplinePtr(WORLDINFO_s *p_, i32 i) {
   char *p = (char *)p_;
   return *(i32 *)(*(char **)(p + 0x481c) + i * 24);
 }

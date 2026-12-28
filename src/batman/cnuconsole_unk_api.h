@@ -89,4 +89,4 @@ extern "C" void PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl);
 
 i32 GetUnk009d08d0(void);
 extern "C" void NuVpSubmit(const void *viewport);
-void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void FUN_005314f0(i32 a, i32 b, iptr c, i32 d, Unk_VtObj2 *o);

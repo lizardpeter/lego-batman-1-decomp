@@ -539,13 +539,13 @@ struct CHARPLATFORMSYS_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095fd44
 u32 LAYER_HOVERIGNORE = 0xffffffff;
 // GLOBAL: LEGOBATMAN 0x0095fd48
 u64 CharacterMaskAll = 18446744073709551615;
 
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 extern "C" f32 NewShadowEx(nuvec_s *position, f32 unk, f32 height_above,
                            f32 height_below, i32 terrain_mask);
 
@@ -1457,7 +1457,7 @@ void EvalAnim(nuhspecial_s *special, float frame, numtx_s *matrix,
     void *animation =
         special->scene->instance_animation_data[instance_animation->anim_ix];
     if (animation != NULL) {
-      NuAnimData2CalcMatrix((i32)animation, 0, frame, matrix);
+      NuAnimData2CalcMatrix((iptr)animation, 0, frame, matrix);
       if (include_instance_translation != 0) {
         numtx_s *instance_matrix = NuSpecialGetInstanceMtx(special);
         if (instance_matrix != NULL) {
@@ -1488,7 +1488,7 @@ void EvalAnim2(nuhspecial_s *special, float frame) {
   if (animation == NULL || instance_animation->prev_eval_time == frame)
     return;
   numtx_s *instance_matrix = NuSpecialGetInstanceMtx(special);
-  NuAnimData2CalcMatrix((i32)animation, 0, frame, &instance_animation->mtx);
+  NuAnimData2CalcMatrix((iptr)animation, 0, frame, &instance_animation->mtx);
   instance_animation->prev_eval_time = frame;
   i32 instance_index = instance_animation - scene->instance_animations;
   scene->instance_animation_matrices[instance_index] = instance_animation->mtx;
@@ -1528,7 +1528,7 @@ void SetAnimFrame(nuhspecial_s *special, f32 frame) {
     return;
   }
   if (*animation != NULL) {
-    NuAnimData2CalcMatrix((i32)*animation, 0, frame, &matrix);
+    NuAnimData2CalcMatrix((iptr)*animation, 0, frame, &matrix);
   }
   instance_animation->mtx = matrix;
   instance_matrix = NuSpecialGetInstanceMtx(special);
@@ -1680,7 +1680,7 @@ i32 Draw3DObjectMtx(WORLDINFO_s *world, i32 object_index, numtx_s *mtx) {
       return 1;
   }
   if (world->lev_objs[object_index].active != 0) {
-    if ((u32)mtx & 0xf) {
+    if ((uptr)mtx & 0xf) {
       aligned = *mtx;
       mtx = &aligned;
     }
@@ -1739,7 +1739,7 @@ i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha) {
   if (alpha <= 0.0f)
     return 0;
   numtx_s aligned;
-  if ((u32)matrix & 0xf) {
+  if ((uptr)matrix & 0xf) {
     aligned = *matrix;
     matrix = &aligned;
   }
@@ -1753,7 +1753,7 @@ i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha) {
 // FUNCTION: LEGOBATMAN 0x005b18e0
 i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
   numtx_s aligned;
-  if ((u32)matrix & 0xf) {
+  if ((uptr)matrix & 0xf) {
     aligned = *matrix;
     matrix = &aligned;
   }

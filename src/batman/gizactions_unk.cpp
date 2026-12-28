@@ -85,7 +85,7 @@ void GizAction_SetAIState(GIZFLOW_s *unused0, FLOWBOX_s *unused1, char **params,
   nuvec_s origin = g_unk00ab056c.v000_2;
   GameObject_s *named_object = NULL;
   char *state_name = NULL;
-  i32 types[10];
+  iptr types[10];
   for (index = 0; index < count; ++index) {
     char *value = NuStrIStr(params[index], "Character");
     if (value != NULL) {
@@ -97,7 +97,7 @@ void GizAction_SetAIState(GIZFLOW_s *unused0, FLOWBOX_s *unused1, char **params,
       range_squared *= range_squared;
     } else if ((value = NuStrIStr(params[index], "type")) != NULL) {
       value += NuStrLen("type") + 1;
-      i32 global_type = CharIDFromName(value);
+      iptr global_type = CharIDFromName(value);
       if (global_type != -1) {
         types[type_count++] = global_type;
       }
@@ -663,7 +663,7 @@ void Unk_004988f0(HUBEPISODEINFO_s *obj);
 // FUNCTION: LEGOBATMAN 0x00484090
 void GizActions_ActivateEpisodeLevelSelect(GIZFLOW_s *flow, FLOWBOX_s *box,
                                            char **params, i32 count) {
-  i32 episode = -1;
+  iptr episode = -1;
   for (i32 i = 0; i < count; i++) {
     char *value = NuStrIStr(params[i], "episodeId=");
     if (value != 0) {
@@ -796,7 +796,7 @@ void GizActions_CanTakeOver(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
 void GizActions_SetRailSpecial(void *flow, void *box, char **params,
                                i32 count) {
   char *name = 0;
-  i32 player_id = -1;
+  iptr player_id = -1;
   char *world = (char *)WorldInfo_CurrentlyActive();
   char jump = 0;
   nuhspecial_s special;
@@ -867,12 +867,12 @@ void GizActions_PlaySfx(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
   }
 }
 
-char *RtlFindEntryByUserId(u32 user_id);
+char *RtlFindEntryByUserId(uptr user_id);
 
 // FUNCTION: LEGOBATMAN 0x00484f20
 void GizActions_SetRTL(void *flow, void *box, char **params, i32 count) {
   nuvec_s color;
-  i32 id = -1;
+  iptr id = -1;
   i32 on = 0;
   i32 have_color = 0;
   char *s;
@@ -979,7 +979,7 @@ extern GAMESAVE_s *Game_;
 // FUNCTION: LEGOBATMAN 0x004842b0
 void GizActions_SetSuperCounter(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
                                 int count) {
-  i32 char_id = -1;
+  iptr char_id = -1;
   i32 teleport_index = -1;
   char *char_name = 0;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();

@@ -386,7 +386,7 @@ PreNode *ShaderBuilderGen::loadShaderGraph(char *filename, StringBuffer &input_,
   char directory[0x100];
   char path[0x100];
   i32 position = 0;
-  int file = 0;
+  iptr file = 0;
   void *dat = NuDatGet();
   i32 size;
   NuDatSet(0);

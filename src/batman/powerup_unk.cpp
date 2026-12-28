@@ -71,7 +71,7 @@ extern struct nuvec_s g_unk009c59e4;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 extern f32 FRAMETIME;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
 // FUNCTION: LEGOBATMAN 0x0048b7b0
 void FUN_0048b7b0(char *world, nuvec_s *pos) {
@@ -691,7 +691,7 @@ void FUN_0048c970(nuvec_s *pos) {
     (&msg)->duration = 1.0f;
     msg.position = pos;
     msg.target_position = &v;
-    *(u32 *)&(&msg)->tick_fn = (u32)MiniKit_Tick;
+    *(uptr *)&(&msg)->tick_fn = (uptr)MiniKit_Tick;
     *(void **)&(&msg)->end_fn = (void *)FUN_0048c8e0;
     (&msg)->allow_temp = 1;
     (&msg)->flags = 0x2112d;
@@ -735,9 +735,9 @@ void FUN_0048cae0(nuvec_s *position, char *name, u16 rotation) {
   msg.duration = 1.0f;
   (&msg)->icon = 0xad;
   msg.special = (nuhspecial_s *)&WORLD->lev_objs[0xad].special;
-  *(u32 *)&(&msg)->tick_fn = (u32)MiniKit_Tick;
-  *(u32 *)&(&msg)->draw_fn = (u32)FUN_00647c10;
-  *(u32 *)&(&msg)->end_fn = (u32)MiniKit_End;
+  *(uptr *)&(&msg)->tick_fn = (uptr)MiniKit_Tick;
+  *(uptr *)&(&msg)->draw_fn = (uptr)FUN_00647c10;
+  *(uptr *)&(&msg)->end_fn = (uptr)MiniKit_End;
   (&msg)->allow_temp = 1;
   char *queued = (char *)AddGameMsg((ADDGAMEMSG_s *)&msg);
   if (queued != 0) {
@@ -910,7 +910,7 @@ void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32) {
   p.f4c = 0;
   p.flags = 0x256;
   if (p.gravity == 0.0f) {
-    p.f34 = (u32)FUN_0048cf80;
+    p.f34 = (uptr)FUN_0048cf80;
   }
   p.time_step = FRAMETIME;
   p.model_scale = c;
@@ -955,14 +955,14 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
   if (VehicleArea == 0) {
     p.f40 = (void *)PartCollide_3D;
   }
-  p.f4c = (u32)PartUpdate_Heart;
+  p.f4c = (uptr)PartUpdate_Heart;
   p.f3c = (void *)AddOffsetToVec80;
   p.flags = 0x256;
   if (FUN_006338d0((WORLDINFO_s *)w) != 0 &&
       (VehicleArea != 0 ||
        !(w->area->flags & 0x100))) {
     p.flags |= 0x400;
-    p.f34 = (u32)FUN_0048d120;
+    p.f34 = (uptr)FUN_0048d120;
     (&p)->target = a;
     p.fade_time = g_unk0093e5b4;
     p.fn58 = (void *)FUN_0048d210;
@@ -970,7 +970,7 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
     p.fn50 = (void *)PartStop_Flickerer;
     p.fn58 = (void *)PartDraw_Flickerer;
     if (p.gravity == 0.0f) {
-      p.f34 = (u32)FUN_0048cf80;
+      p.f34 = (uptr)FUN_0048cf80;
     }
   }
   p.time_step = FRAMETIME;
@@ -1080,13 +1080,13 @@ void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   if (VehicleArea == 0) {
     p.f40 = (void *)PartCollide_3D;
   }
-  p.f4c = (u32)FUN_0048d720;
+  p.f4c = (uptr)FUN_0048d720;
   p.f3c = (void *)PowerUp_ImpactPart;
   p.flags = 0x256;
   p.fn50 = (void *)PartStop_Flickerer;
   p.fn58 = (void *)FUN_0048d800;
   if (p.gravity == 0.0f) {
-    p.f34 = (u32)FUN_0048cf80;
+    p.f34 = (uptr)FUN_0048cf80;
   }
   p.time_step = FRAMETIME;
   p.model_scale = c;
@@ -1352,12 +1352,12 @@ u32 FUN_0048df00(GameObject_s *obj, i32 type) {
   return amount;
 }
 
-i32 Arcade_GetMode(u32 *flags);
+i32 Arcade_GetMode(uptr *flags);
 
 // from saga-pc legogame/gizmopickup.cpp
 // FUNCTION: LEGOBATMAN 0x0048e060
 void FUN_0048e060(void) {
-  u32 arcade_flags;
+  uptr arcade_flags;
   i32 index;
   i32 off;
   Arcade_GetMode(&arcade_flags);
@@ -1526,12 +1526,12 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
     params.flags = 0x256;
   } else if (params.part_id >= 0xa6 && params.part_id <= 0xa9) {
     params.flags = 0x256;
-    params.f30 = (u32)FUN_0048cf20;
+    params.f30 = (uptr)FUN_0048cf20;
   } else if (params.part_id >= 0xb8 && params.part_id <= 0xbb) {
     params.flags = 0x256;
-    params.f30 = (u32)FUN_0048cf50;
+    params.f30 = (uptr)FUN_0048cf50;
   } else {
-    params.f54 = (u32)FUN_0048e510;
+    params.f54 = (uptr)FUN_0048e510;
   }
   params.lifetime = lifetime;
   params.f40 = (void *)PartCollide_2D;
@@ -1546,7 +1546,7 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
   if (part != 0) {
     ((PART_s *)part)->f100 = 30.0f;
     if (params.gravity == 0.0f) {
-      ((PART_s *)part)->f1b4 = (u32)FUN_0048cf80;
+      ((PART_s *)part)->f1b4 = (uptr)FUN_0048cf80;
       ((PART_s *)part)->f104_104 = (f32)(qrand() * (f64)(1.0f / 65535.0f) + 4.0);
     }
   }
@@ -1668,7 +1668,7 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
 }
 
 // FUNCTION: LEGOBATMAN 0x0048ee10
-void FUN_0048ee10(unsigned char *counts, int a2, int a3, float f4, float f5,
+void FUN_0048ee10(unsigned char *counts, iptr a2, iptr a3, float f4, float f5,
                   float f6) {
   for (int i = 0; i < 4; i++) {
     int idx = CoinTab[i];

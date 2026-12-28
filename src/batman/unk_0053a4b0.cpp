@@ -139,9 +139,9 @@ struct UnkNuSoundObj {
     Unk539b10Obj *obj54;  // 0x54
   };
   i32 f58; // 0x58
-  i32 h5c; // 0x5c
+  iptr h5c; // 0x5c
   union {
-    i32 h60;     // 0x60
+    iptr h60;     // 0x60
     void *event; // 0x60
   };
   void *p64; // 0x64
@@ -154,7 +154,7 @@ struct UnkNuSoundObj {
       char cs_a0[1];     // 0xa0
       u8 pada1_lock70[0xb8 - 0xa1];
       i32 items_b8[0x20]; // 0xb8
-      i32 extra[0x20];    // 0x138
+      iptr extra[0x20];    // 0x138
       i32 count;          // 0x1b8
       i32 head;           // 0x1bc
       i32 tail;           // 0x1c0
@@ -182,7 +182,7 @@ struct UnkNuSoundObj {
   void Release();
   int SetValue(i32 v);
   bool Contains(i32 v);
-  i32 Push(i32 a, i32 b);
+  i32 Push(i32 a, iptr b);
   i32 FUN_005398d0();
   i32 FUN_00539860(const char *s, f32 v);
   i32 FUN_005398f0();
@@ -223,7 +223,7 @@ struct Unk539420 {
 extern "C" const GUID IID_IDirectSoundBuffer8;
 
 // FUNCTION: LEGOBATMAN 0x005393a0
-i32 UnkNuSoundObj::Push(i32 a, i32 b) {
+i32 UnkNuSoundObj::Push(i32 a, iptr b) {
   i32 r = 0;
   EnterCriticalSection((CRITICAL_SECTION *)cs);
   if (count < 0x20) {
@@ -344,11 +344,11 @@ struct SoundQueue {
   SqSoundBuffer *volume_sink; // 0x54
   i32 buffer_seconds; // 0x58
   union {
-    i32 wait_events[2]; // 0x5c, [0] timer callback, [1] wake event
+    iptr wait_events[2]; // 0x5c, [0] timer callback, [1] wake event
     void *f5c; // 0x5c
   };
   UINT timer_id; // 0x64
-  i32 thread; // 0x68
+  iptr thread; // 0x68
   u32 thread_id; // 0x6c
   u32 lock[6]; // 0x70
   u32 operation_lock[6]; // 0x88
@@ -1042,11 +1042,11 @@ SoundQueue::SoundQueue(SqSound *factory_value, i32 mode) {
   if (factory_value->CreateSoundBuffer(&descriptor, &temporary, NULL) >= 0) {
     if (temporary->QueryInterface(&IID_IDirectSoundBuffer8,
                                   (void **)&volume_sink) >= 0) {
-      wait_events[0] = (i32)CreateEventA(NULL, FALSE, FALSE, NULL);
-      wait_events[1] = (i32)CreateEventA(NULL, TRUE, FALSE, NULL);
+      wait_events[0] = (iptr)CreateEventA(NULL, FALSE, FALSE, NULL);
+      wait_events[1] = (iptr)CreateEventA(NULL, TRUE, FALSE, NULL);
       if (wait_events[0] != -1 && wait_events[1] != -1) {
         thread =
-            (i32)CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)SoundQueueThread,
+            (iptr)CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)SoundQueueThread,
                               this, CREATE_SUSPENDED, (LPDWORD)&thread_id);
         if (thread != 0) {
           ResumeThread((HANDLE)thread);

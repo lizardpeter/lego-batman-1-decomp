@@ -732,7 +732,7 @@ extern i32 g_unk009631b0;
 // GLOBAL: LEGOBATMAN 0x009631ac
 i32 g_unk009631ac = -1;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x009604c0
 extern i32 g_unk009604c0;
 // GLOBAL: LEGOBATMAN 0x009654a0

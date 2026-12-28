@@ -149,7 +149,7 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca57c
 extern i32 g_unk00aca57c;
 // GLOBAL: LEGOBATMAN 0x009652cc
@@ -171,7 +171,7 @@ void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
 // GLOBAL: LEGOBATMAN 0x0093e348
 extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 
-i32 Arcade_GetMode(u32 *flags);
+i32 Arcade_GetMode(uptr *flags);
 void PlaySfx(char *name, nuvec_s *position);
 // The trailing flag is pushed by this caller; the callees never read it.
 
@@ -182,7 +182,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
                 i32 random_types, i32 panel) {
   WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   f32 scale = AreaPickupScale;
-  u32 arcade_flags;
+  uptr arcade_flags;
   Arcade_GetMode(&arcade_flags);
   if (arcade_flags & 0x10) {
     coins = torpedoes = 0;
@@ -366,7 +366,7 @@ i32 FUN_0073c990(f32 v);
 // from saga-pc legoapi/gizmopickups.cpp (GizmoPickups_DrawList)
 // FUNCTION: LEGOBATMAN 0x00633ef0
 static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
-                         i32 count) {
+                         iptr count) {
   i32 index;
   i32 model_index;
   GIZMOPICKUPTYPE_s *type;
@@ -490,7 +490,7 @@ void GizmoPickups_Draw(char *obj, void *, f32) {
     if (CUTSTOPGAME == 0 ||
         (*(unsigned char *)&((WORLDINFO_s *)obj)->current_level->flags & 0xe0) == 0) {
       EnableShadowMapRendering(0);
-      int *p = *(int **)&((WORLDINFO_s *)obj)->p5220;
+      iptr *p = *(int **)&((WORLDINFO_s *)obj)->p5220;
       FUN_00633ef0((Unk_WorldInfo5220Entry *)p[0], (WORLDINFO_s *)obj, p[2]);
       FUN_00633ef0((Unk_WorldInfo5220Entry *)(*(int **)&((WORLDINFO_s *)obj)->p5220)[1],
                    (WORLDINFO_s *)obj, 0x40);

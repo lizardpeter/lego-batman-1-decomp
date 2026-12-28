@@ -15,4 +15,4 @@ Unk66e8b0Ent *Plug_FindNearest(Unk66e8b0List *list, nuvec_s *pos, f32 *out_dist,
                                i32 filter, u32 mask, Unk66e8b0Ent *only);
 void Plug_MakeDrawMtx(PLUG_s *plug, numtx_s *matrix);
 void Plugs_Update(Unk66e9c0World *world, void *, f32);
-i32 Plug_Plug(Unk66ebf0 *p, i32 a, i32 b);
+i32 Plug_Plug(Unk66ebf0 *p, iptr a, i32 b);

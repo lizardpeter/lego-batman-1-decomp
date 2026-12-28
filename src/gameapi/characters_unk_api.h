@@ -17,7 +17,7 @@ struct numtx_s;
 
 void Unk_0061f120(i32 idx);
 i32 Unk_0061f150(i32 idx);
-i32 CharIDFromName(char *name);
+iptr CharIDFromName(char *name);
 void CharScenes_LevelLoad(CSWORLD_s *world);
 nuhspecial_s *CharScene_FindHSpecial(CSWORLD_s *world, i32 id);
 void CharScene_Draw(CSWORLD_s *world, i32 id, numtx_s *mtx,

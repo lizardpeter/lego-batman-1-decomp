@@ -132,7 +132,7 @@ struct NUDISPLAYSPECIAL {
   int instance_ix; // 0xc0
   union {
     nuinstanim_s *instance_animation; // 0xc4, -1 when unset
-    i32 handle; // 0xc4
+    iptr handle; // 0xc4
     NUMTX *override; // 0xc4
   };
   u8 pad_c8[0xcc - 0xc8];
@@ -156,21 +156,16 @@ struct nugscn_s {
   nuinstanim_s *instance_animations; // 0x4c, 0x60 bytes each (EvalAnim2)
   numtx_s *instance_animation_matrices; // 0x50, parallel to 0x4c
   void **instance_animation_data; // 0x54
-  union {
-    struct {
-      u8 pad_58[0x74 - 0x58];
-      i32 num_rooms; // 0x74
-      u8 pad_78[0xf4 - 0x78];
-      i32 portal_instance_count; // 0xf4
-      u8 pad_f8[0xfc - 0xf8];
-      Unk4aa1b0Bounds *portal_boxes; // 0xfc
-    };
-  };
+  u8 pad_58[0x74 - 0x58];
+  i32 num_rooms; // 0x74
+  u8 pad_78[0xf4 - 0x78];
+  i32 portal_instance_count; // 0xf4
+  u8 pad_f8[0xfc - 0xf8];
+  Unk4aa1b0Bounds *portal_boxes; // 0xfc
   u8 pad_100[0x110 - 0x100];
   union {
     struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
     u8 *extra; // 0x110, flags dword at +0x74
-    nudisplay_list_s *list; // 0x110
   };
 };
 
@@ -198,10 +193,7 @@ typedef struct nudisplay_list_s { // size 0x84
     unsigned int clip_count; // 0x10
     i32 clip_count_10; // 0x10
   };
-  union {
-    ClipObjects7338b0 *clip_objects; // 0x14
-    ClipObjects7338b0 *entries; // 0x14
-  };
+  ClipObjects7338b0 *clip_objects; // 0x14
   u16 *counts; // 0x18
   u8 pad_1c[0x28 - 0x1c];
   float *fade_levels; // 0x28
@@ -220,14 +212,8 @@ typedef struct nudisplay_list_s { // size 0x84
     unsigned int material_count; // 0x4c
     i32 count; // 0x4c
   };
-  union {
-    numtl_s **display_materials; // 0x50
-    numtl_s **table; // 0x50
-  };
-  union {
-    nudisplaylist_s **material_lists; // 0x54
-    nudisplaylist_s **items_54; // 0x54
-  };
+  numtl_s **display_materials; // 0x50
+  nudisplaylist_s **material_lists; // 0x54
   union {
     void *material_used[2]; // 0x58
     u8 *material_used_58[2]; // 0x58

@@ -42,7 +42,7 @@ void ResetGizAIMessageSys(Unk663300Pool *p) {
       NuListAppend(&p->list, (NULISTLNK *)&p->items[i]);
     }
   }
-  (*(i32 *)&g_unk00ad2110) = 0;
+  (*(iptr *)&g_unk00ad2110) = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00663380

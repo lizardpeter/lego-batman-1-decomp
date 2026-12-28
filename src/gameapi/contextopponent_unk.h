@@ -15,7 +15,7 @@ typedef struct CONTEXTOPPONENT_s {
   union {
     BlowupTarget_s *blowup; // 0x4
     u32 b; // 0x4
-    i32 b_4; // 0x4
+    iptr b_4; // 0x4
   };
   union {
     u32 pad08[2]; // 0x8

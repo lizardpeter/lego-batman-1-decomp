@@ -38,10 +38,7 @@ typedef struct NUHGOBJ_EVAL {               // size 0x1c4
   i32 point_index_count; // 0x188
   u8 *point_index_map; // 0x18c
   i32 render_count; // 0x190
-  union {
-    NUHGOBJ_RENDER_PART *render_parts; // 0x194
-    NUHGOBJ_RENDER_PART *parts; // 0x194
-  };
+  NUHGOBJ_RENDER_PART *render_parts; // 0x194
   u8 pad_198[0x19c - 0x198];
   union {
     struct PC_HG_SHADOW_GROUP *shadow_groups; // 0x19c

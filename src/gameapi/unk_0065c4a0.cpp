@@ -547,7 +547,7 @@ void FUN_0065cc60(char *o) {
               ((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, 0.0f, 0.0f, 1);
           SelectOpponent((GameObject_s *)o, 2.0f, 0.75f, 1, 0,
                          (CONTEXTOPPONENT_s *)&opp, 3);
-          *(u32 *)&((GameObject_s *)o)->force_target = opp.a;
+          *(uptr *)&((GameObject_s *)o)->force_target = opp.a;
           ((GameObject_s *)o)->blowup_target_9ac = opp.b;
           ((GameObject_s *)o)->b9b0 = opp.c;
         } else if (((GameObject_s *)o)->rows[2].min[0] > 0.0f) {

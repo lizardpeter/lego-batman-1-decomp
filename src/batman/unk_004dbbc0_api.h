@@ -17,7 +17,7 @@ void FUN_004dda50(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y,
 i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale,
                   f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
                   HEARTPOS_s *slot_pointer);
-void DrawBossHitPoints(i32 a, i32 b);
+void DrawBossHitPoints(iptr a, iptr b);
 void FUN_004e07b0(i16 *ids, nuvec_s *flags, f32 *alphas, i32 count,
                   void *normal, void *special);
 void InitPanel(i32 flag);

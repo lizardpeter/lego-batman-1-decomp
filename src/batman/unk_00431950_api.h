@@ -46,7 +46,7 @@ void Unk_004335d0(void);
 void Unk_004335e0(void);
 i32 Unk_00433850(void);
 i32 Unk_00433860(void);
-i32 Unk_00433870(void);
+iptr Unk_00433870(void);
 i32 EpisodeObjMatchesFirst(EpisodeCheckObj *obj);
 i32 Unk_00433de0(void);
 i32 Unk_00433df0(void);

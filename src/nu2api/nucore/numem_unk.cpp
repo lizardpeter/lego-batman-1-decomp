@@ -49,7 +49,7 @@ void *NuFilePakLoadPrePad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
 
 // from saga-pc nu2api/nucore_includes.c (PCByteCopy there)
 // FUNCTION: LEGOBATMAN 0x006e2470
-extern "C" void NuMemCpy(void *destination, const void *source, u32 count) {
+extern "C" void NuMemCpy(void *destination, const void *source, uptr count) {
   u8 *dst = (u8 *)destination;
   const u8 *src = (const u8 *)source;
 
@@ -95,7 +95,7 @@ static NUMEMEXTERNAL memext;
 // GLOBAL: LEGOBATMAN 0x00b0395c
 static NUMEMEXTERNAL *memexternal;
 // GLOBAL: LEGOBATMAN 0x00b03968
-static i32 g_nuMemUnk00b03968;
+static iptr g_nuMemUnk00b03968;
 
 extern "C" void NuHeapFree(void *heap, void *ptr);
 extern "C" void free(void *ptr);
@@ -107,7 +107,7 @@ struct MEMBLK_HEAD {
   MEMBLK_HEAD *prev; // 0x04
   i32 line;          // 0x08
   i32 cnt;           // 0x0c
-  i32 size;          // 0x10
+  iptr size;          // 0x10
   char mark[12];     // 0x14
 };
 
@@ -126,15 +126,15 @@ static i32 totalloc;
 // GLOBAL: LEGOBATMAN 0x00b03958
 static i32 alloccnt;
 // GLOBAL: LEGOBATMAN 0x00b03964
-i32 highallocaddr;
+iptr highallocaddr;
 
-extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
+extern "C" void *NuHeapAllocAligned(void *heap, uptr size, uptr alignment);
 extern "C" void *malloc(size_t size);
 
 // FUNCTION: LEGOBATMAN 0x006e1d50
-extern "C" void *NuMemAllocFn(int size, const char *file, int line) {
+extern "C" void *NuMemAllocFn(iptr size, const char *file, int line) {
   char *rv;
-  int endaddr;
+  iptr endaddr;
   void *ptr;
   MEMBLK_TAIL *tail;
 
@@ -143,7 +143,7 @@ extern "C" void *NuMemAllocFn(int size, const char *file, int line) {
 
   if (memexternal != 0) {
     memexternal->cursor->addr = (memexternal->cursor->addr + 0xf) & ~0xf;
-    if (memexternal->end.addr - memexternal->cursor->addr >= (u32)size) {
+    if (memexternal->end.addr - memexternal->cursor->addr >= (uptr)size) {
       ptr = memexternal->cursor->void_ptr;
       memexternal->cursor->addr += size;
       return ptr;
@@ -192,7 +192,7 @@ extern "C" void *NuMemAllocFn(int size, const char *file, int line) {
     rv += sizeof(MEMBLK_HEAD);
   }
 
-  endaddr = (int)rv + size;
+  endaddr = (iptr)rv + size;
   if (endaddr > highallocaddr)
     highallocaddr = endaddr;
   if (endaddr > g_nuMemUnk00b03968)
@@ -203,7 +203,7 @@ extern "C" void *NuMemAllocFn(int size, const char *file, int line) {
 // FUNCTION: LEGOBATMAN 0x006e1c70
 extern "C" void *NuMemAlloc(int size) {
   void *ptr;
-  int endaddr;
+  iptr endaddr;
 
   if (memexternal != 0) {
     memexternal->cursor->addr = (memexternal->cursor->addr + 0xf) & ~0xf;
@@ -232,7 +232,7 @@ extern "C" void *NuMemAlloc(int size) {
   else
     ptr = malloc(size);
   memset(ptr, 0, size);
-  endaddr = (int)ptr + size;
+  endaddr = (iptr)ptr + size;
   if (endaddr > highallocaddr)
     highallocaddr = endaddr;
   if (endaddr > g_nuMemUnk00b03968)
@@ -246,7 +246,7 @@ extern "C" void *realloc(void *ptr, size_t size);
 extern "C" void *NuMemReAllocFn(void *addr, int size, const char *file,
                                 int line) {
   char *rv;
-  int endaddr;
+  iptr endaddr;
   void *ptr;
   MEMBLK_HEAD *head;
   MEMBLK_TAIL *tail;
@@ -303,7 +303,7 @@ extern "C" void *NuMemReAllocFn(void *addr, int size, const char *file,
     rv += sizeof(MEMBLK_HEAD);
   }
 
-  endaddr = (int)rv + size;
+  endaddr = (iptr)rv + size;
   if (endaddr > highallocaddr)
     highallocaddr = endaddr;
   if (endaddr > g_nuMemUnk00b03968)
@@ -387,7 +387,7 @@ extern "C" void NuMemDumpFn(int min_size) {
 
   while (record != 0) {
     char *file = (char *)(record + 1) + record->size + sizeof(MEMBLK_TAIL);
-    if ((i32)record->size >= min_size) {
+    if ((iptr)record->size >= min_size) {
       NuMemDebugUnk006e1bb0(file, record->line, record->cnt, record->size);
     }
     next = record->succ;
@@ -451,7 +451,7 @@ void NuMemSetExternal(variptr_u *cursor, variptr_u *end) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006e1c60
-i32 NuMemGetUnk00b03968(void) { return g_nuMemUnk00b03968; }
+iptr NuMemGetUnk00b03968(void) { return g_nuMemUnk00b03968; }
 
 // FUNCTION: LEGOBATMAN 0x006e1d30
 void NuMemFree(void *ptr) {

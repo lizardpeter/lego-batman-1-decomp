@@ -27,14 +27,14 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_00481b80(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 struct UnkBitWorld;
-i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
-i32 NuAToI(const char *s);
+i32 Unk_SetWorldFlagBit(UnkBitWorld *world, uptr index, i32 clear);
+iptr NuAToI(const char *s);
 extern u8 debris_object_switches[];
 
 // FUNCTION: LEGOBATMAN 0x00481bb0
 void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
   i32 visible = 1;
-  i32 id = -1;
+  iptr id = -1;
   for (i32 i = 0; i < count; ++i) {
     char *value = NuStrIStr(params[i], "switch_id");
     if (value != NULL) {
@@ -59,7 +59,7 @@ void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
 void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
                                   i32 count) {
   i32 visible = 1;
-  i32 id = -1;
+  iptr id = -1;
   for (i32 i = 0; i < count; ++i) {
     char *value = NuStrIStr(params[i], "part_effect_id");
     if (value != NULL) {
@@ -145,13 +145,13 @@ struct List00482180 {
 struct WORLDINFO_s;
 struct Unk_WorldInfo5220Entry;
 Unk_WorldInfo5220Entry *GizmoPickup_FindByName(WORLDINFO_s *world, char *name);
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00481fa0
 void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
                                    i32 count) {
   i32 i;
-  i32 id = -1;
+  iptr id = -1;
   i32 visible = 1;
   Unk_WorldInfo5220Entry *pickup = NULL;
   for (i = 0; i < count; ++i) {
@@ -287,7 +287,7 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
 i32 FUN_0073c990(f32 v);
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00482510
 void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {

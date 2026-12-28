@@ -43,7 +43,7 @@ static u32 NuHeapBlock_GetInUse(NUHEAPBLOCK *block) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d25f0
-static void NuHeapBlock_SetSize(NUHEAPBLOCK *block, u32 size) {
+static void NuHeapBlock_SetSize(NUHEAPBLOCK *block, uptr size) {
   block->size_and_flags &= NUHEAPBLOCK_IN_USE;
   block->size_and_flags |= size;
 }
@@ -88,15 +88,15 @@ static void NuHeapBlock_RemoveFromFreeList(NUHEAPBLOCK *block) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2680
-static void NuHeapBlock_SplitFreeBlock(NUHEAPBLOCK *block, u32 *size,
+static void NuHeapBlock_SplitFreeBlock(NUHEAPBLOCK *block, uptr *size,
                                        NUHEAPBLOCK **allocated,
-                                       NUHEAPBLOCK **remainder, u32 alignment) {
+                                       NUHEAPBLOCK **remainder, uptr alignment) {
   u32 remaining_size;
   u8 *base = (u8 *)block;
   u32 total_size =
       NuHeapBlock_GetSize(block) + sizeof(NUHEAPBLOCK) + sizeof(NUHEAPBLOCK *);
-  u32 address;
-  u32 aligned_address;
+  uptr address;
+  uptr aligned_address;
 
   remaining_size =
       total_size - *size - 2 * (sizeof(NUHEAPBLOCK) + sizeof(NUHEAPBLOCK *));
@@ -104,7 +104,7 @@ static void NuHeapBlock_SplitFreeBlock(NUHEAPBLOCK *block, u32 *size,
   *allocated = (NUHEAPBLOCK *)(base + remaining_size + sizeof(NUHEAPBLOCK) +
                                sizeof(NUHEAPBLOCK *));
   if (alignment > 0) {
-    address = (u32)(*allocated + 1);
+    address = (uptr)(*allocated + 1);
     aligned_address = (alignment + address - 1) & ~(alignment - 1);
     *allocated =
         (NUHEAPBLOCK *)((u8 *)*allocated + (aligned_address - address));
@@ -193,11 +193,11 @@ void *NuHeapCreate(VARIPTR *buffer, void *buffer_end, u32 size) {
 void NuHeapDestroy(NUHEAP *heap) { NuThreadDestroyCriticalSection(heap->cs); }
 
 // FUNCTION: LEGOBATMAN 0x006d2810
-void *NuHeapAllocAlignedNamed(void *heap, u32 size, u32 alignment, char *name) {
+void *NuHeapAllocAlignedNamed(void *heap, uptr size, uptr alignment, char *name) {
   NUHEAPBLOCK *block;
   NUHEAP *control = (NUHEAP *)heap;
   NUHEAPBLOCK *free_head;
-  u32 required_size;
+  uptr required_size;
   void *result;
   NUHEAPBLOCK *split[2]; // [0] = remainder, [1] = allocated
 

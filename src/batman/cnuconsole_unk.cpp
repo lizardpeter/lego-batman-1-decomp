@@ -50,7 +50,7 @@ void CNuConsole::FUN_0052e540() {
   if (active) {
     active = 0;
     if (output_enabled) {
-      NuFileClose((int)output);
+      NuFileClose((iptr)output);
     }
   }
 }
@@ -94,7 +94,7 @@ void CNuConsole::SendError(char *fmt, ...) {
   OutputDebugStringA(g_error_msg);
 
   if (output_enabled && output != NULL) {
-    NuFileWriteString((i32)output, g_error_msg);
+    NuFileWriteString((iptr)output, g_error_msg);
   }
 }
 
@@ -146,7 +146,7 @@ void CNuConsole::SendWarning(char *fmt, ...) {
   sprintf(g_error_msg, "NUWARNING: %s\r\n", PCNativeDebugFormatBuffer);
   OutputDebugStringA(g_error_msg);
   if (output_enabled && output != NULL)
-    NuFileWriteString((i32)output, g_error_msg);
+    NuFileWriteString((iptr)output, g_error_msg);
 }
 
 
@@ -190,7 +190,7 @@ void CNuConsole::SendD3DWarning(long hr, char *fmt, ...) {
           DXGetErrorDescription9A(hr));
   OutputDebugStringA(g_error_msg);
   if (output_enabled && output != NULL)
-    NuFileWriteString((i32)output, g_error_msg);
+    NuFileWriteString((iptr)output, g_error_msg);
 }
 
 // FUNCTION: LEGOBATMAN 0x0052e580
@@ -298,7 +298,7 @@ CNuConsole::~CNuConsole() {
   if (active) {
     active = 0;
     if (output_enabled) {
-      NuFileClose((int)output);
+      NuFileClose((iptr)output);
     }
   }
 }
@@ -318,7 +318,7 @@ void CNuConsole::Initialize() {
     sprintf(path, "Log.txt");
     output = (void *)NuFileOpen(path, 1);
     if (output != NULL)
-      NuFileWriteString((i32)output, "-- Log Started --\n\n");
+      NuFileWriteString((iptr)output, "-- Log Started --\n\n");
   }
 }
 
@@ -1114,7 +1114,7 @@ struct Unk_VtObj2 {
 extern i32 PCDeviceLastResult;
 
 // FUNCTION: LEGOBATMAN 0x005314f0
-void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
+void FUN_005314f0(i32 a, i32 b, iptr c, i32 d, Unk_VtObj2 *o) {
   PCDeviceLastResult = o->vt->fn(o, a, b, c, d);
 }
 
@@ -1122,7 +1122,7 @@ void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
 i32 FUN_00531520(Unk_VtObj *o) { return o->vt->fn(o); }
 
 // FUNCTION: LEGOBATMAN 0x00531530
-void FUN_00531530(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
+void FUN_00531530(i32 a, i32 b, iptr c, i32 d, Unk_VtObj2 *o) {
   PCDeviceLastResult = o->vt->fn(o, a, b, c, d);
 }
 

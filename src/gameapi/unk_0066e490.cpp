@@ -366,7 +366,7 @@ void Plugs_Update(Unk66e9c0World *world, void *, f32) {
         if (plug->active && plug->w2c == 0 && LEGOCONTEXT_SUPERCARRY != -1) {
           pp = Player;
           do {
-            if ((i32)pp >= (i32)&Player[8]) {
+            if ((iptr)pp >= (iptr)&Player[8]) {
               break;
             }
             p = *pp;
@@ -416,7 +416,7 @@ struct Unk66ebf0 {
 void (*lbl_00ad2698)(Unk66ebf0 *, i32, i32);
 
 // FUNCTION: LEGOBATMAN 0x0066ebf0
-i32 Plug_Plug(Unk66ebf0 *p, i32 a, i32 b) {
+i32 Plug_Plug(Unk66ebf0 *p, iptr a, i32 b) {
   if (p != 0) {
     p->f2c |= p->f22 & b;
     if (lbl_00ad2698 != 0) {

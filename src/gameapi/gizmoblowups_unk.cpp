@@ -67,7 +67,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 extern numtx_s numtx_identity;
 
 void *GizmoBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-extern "C" void PlatOnOff(i32 id, i32 on);
+extern "C" void PlatOnOff(iptr id, i32 on);
 
 // GLOBAL: LEGOBATMAN 0x00961110
 u32 flagremaptab[32][2] = {{1, 2},
@@ -412,9 +412,9 @@ void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx);
 // GLOBAL: LEGOBATMAN 0x00aca578
 extern i32 BonusArea;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect(iptr *handle, i32 effect, nuvec_s *position,
                                i32 count);
 
 // FUNCTION: LEGOBATMAN 0x005d8fd0
@@ -449,7 +449,7 @@ void GizBlowup_Respawn(GIZMOBLOWUP_s *blowup) {
     PlatOnOff(blowup->platform_id, 1);
   for (i32 i = 2; i < 4; i++) {
     if (blowup->type->particle_types[i] != -1) {
-      i32 handle = -1;
+      iptr handle = -1;
       AddFiniteShotDebrisEffect(&handle, blowup->type->particle_types[i],
                                 &blowup->mid_position, 1);
     }
@@ -717,7 +717,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
   nuvec_s velocity;
   numtx_s matrix;
   AddPartParams part;
-  i32 key;
+  iptr key;
   i32 i;
   if (count) {
     effect_position.x += blowup->f88.x;
@@ -1157,8 +1157,8 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
         f32 rz = (blowup->bounds_max.z - blowup->bounds_min.z) * 0.5f;
         if (rz > rx)
           rx = rz;
-        PushAway(&blowup->mid_position, rx, (i32)&blowup->bounds_min,
-                 (i32)&blowup->bounds_max, NULL, NULL, NULL, 1.0f, 4);
+        PushAway(&blowup->mid_position, rx, (iptr)&blowup->bounds_min,
+                 (iptr)&blowup->bounds_max, NULL, NULL, NULL, 1.0f, 4);
       }
     }
 
@@ -1427,7 +1427,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
       }
     }
     if (blowup->draw_flags & 0x10) {
-      if (((i32)Transform_TargettedByObj(blowup)))
+      if (((iptr)Transform_TargettedByObj(blowup)))
         blowup->flags |= 0x80000000;
       else if (blowup->scale < 1.0f)
         blowup->scale = SeekLinearF(blowup->scale, 1.0f, FRAMETIME);
@@ -1447,7 +1447,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
   if (ncand > 0) {
     i32 effect = VehicleArea ? g_unk0096662c : g_unk00966628;
     if (effect != -1 &&
-        ((i32 *)*(u8 **)&world->game_debris_sys_138->entries)[effect * 5] != -1) {
+        ((i32 *)*(u8 **)&world->effects->entries)[effect * 5] != -1) {
       GIZMOBLOWUP_s *b =
           &world->gizmo_blowups[cand[qrand() / (0xffff / ncand + 1)]];
       if (ParticlesPerSecond(ncand * g_unk00961224, FRAMETIME) > 0) {
@@ -1461,7 +1461,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
           if (b->platform_id == -1 || plat == b->platform_id) {
             v.y = h;
             AddVariableShotDebrisEffect(
-                ((i32 *)*(u8 **)&world->game_debris_sys_138->entries)[effect * 5], &v, 1, 0,
+                ((i32 *)*(u8 **)&world->effects->entries)[effect * 5], &v, 1, 0,
                 0);
           }
         }
@@ -1688,7 +1688,7 @@ extern i32 g_unk00960e2c;
 
 // from saga-pc legoapi/gizmoblowups.cpp (GizmoBlowUp_Hit)
 // FUNCTION: LEGOBATMAN 0x005dd5a0
-i32 GizmoBlowUp_Hit(BoltObj_s *owner, nuvec_s *points, i32 count, f32 radius,
+iptr GizmoBlowUp_Hit(BoltObj_s *owner, nuvec_s *points, i32 count, f32 radius,
                     nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
                     i32 as_bolt, u8 *hit_flags) {
   GIZMOBLOWUP_s *blowup = WORLD->gizmo_blowups;
@@ -1802,7 +1802,7 @@ i32 GizmoBlowUp_Hit(BoltObj_s *owner, nuvec_s *points, i32 count, f32 radius,
     if (((BTSys_s *)BoltSys)->stop_targeting_c_ != NULL)
       ((BTSys_s *)BoltSys)->stop_targeting_c_(owner, points, 1);
   }
-  return (i32)nearest;
+  return (iptr)nearest;
 }
 
 // FUNCTION: LEGOBATMAN 0x005dd9f0

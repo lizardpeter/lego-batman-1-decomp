@@ -247,7 +247,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   f32 choice;
   i32 i;
   i32 count;
-  if (WORLD->level2 == ((i32)g_unk009ca8e4)) {
+  if (WORLD->level2 == ((iptr)g_unk009ca8e4)) {
     NuStrCpy(script, "PenguinBox");
     model = g_unk00936408;
   }
@@ -348,7 +348,7 @@ void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
   if (blowup != 0 && blowup->pb0 != 0) {
     i32 area = WORLD->level2;
     if (area != 0 && netclient == 0 &&
-        ((((i32)g_unk009ca8e4) != 0 && area == ((i32)g_unk009ca8e4)) ||
+        ((((iptr)g_unk009ca8e4) != 0 && area == ((iptr)g_unk009ca8e4)) ||
          (g_unk009ca904 != 0 && area == g_unk009ca904)) &&
         aicreature_sets_alive[15] < 5 &&
         (f64)qrand() * (f64)(1.0f / 65535.0f) < 16384.0) {
@@ -389,7 +389,7 @@ void Unk004374c0(WORLDINFO_s *) {}
 struct CustomiserData;
 
 // FUNCTION: LEGOBATMAN 0x004374d0
-i32 Unk_004374d0(void) { return ((i32)g_customiserInternal.data); }
+iptr Unk_004374d0(void) { return ((iptr)g_customiserInternal.data); }
 
 struct GAMESAVE_s;
 
@@ -430,7 +430,7 @@ void FUN_00611730();
 
 // FUNCTION: LEGOBATMAN 0x004375c0
 static void FUN_004375c0() {
-  if (((i32)g_customiserInternal.data) != 0) {
+  if (((iptr)g_customiserInternal.data) != 0) {
     FUN_00611730();
   }
 }
@@ -466,11 +466,11 @@ struct TORPEDO_TYPE_s;
 
 i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out);
 struct nufpcomjmp_s;
-void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, i32 b);
+void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, iptr b);
 void Unk_InitItemTable(SUITTYPE *items, i32 count);
 void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end);
 void SurfaceMaskOn(u32 *surface_mask);
-void LoadGameAudioSfx(char *filename, i32 a, i32 b);
+void LoadGameAudioSfx(char *filename, iptr a, iptr b);
 void ShardSys_Init(SHARDSYS_s *sys);
 void DetonatorSys_Init(int count, int a, int b, int c, int d, VARIPTR *buf,
                        VARIPTR end);
@@ -2419,7 +2419,7 @@ void InitGameAfterConfig(void) {
   // Batman's settings for the shared game code: callbacks, and the ids of its
   // actions, contexts, objects and texts. VC8 moves the stores of a constant it
   // keeps in a register, so the order here is only nearly the original's.
-  Unk_SetPair_0060d0f0(g_unk0093faa8, (i32)g_unk009ca9a0);
+  Unk_SetPair_0060d0f0(g_unk0093faa8, (iptr)g_unk009ca9a0);
   FUN_005fc400((u32 *)&permbuffer_ptr, permbuffer_end);
   Unk_InitItemTable(g_unk00937608, 10);
   g_unk00937608[2].f_1a = g_unk009363d4;
@@ -2839,7 +2839,7 @@ void InitGameAfterConfig(void) {
   ZipUp_State = &g_unk009375cc;
   (*(void **)&g_unk00ad1dc4) = (void *)Unk_00433850;
   (*(void **)&g_unk00a95da8) = (void *)FUN_00433c40;
-  LoadGameAudioSfx("audio\\sfx.txt", (i32)Unk_00433de0, (i32)Unk_00433df0);
+  LoadGameAudioSfx("audio\\sfx.txt", (iptr)Unk_00433de0, (iptr)Unk_00433df0);
   (*(void **)&Player_ToggleSubCharacterFn) = (void *)FUN_004329d0;
   (*(void **)&Player_ToggledCharacterFn) = (void *)FUN_00432c60;
   g_unk00960674 = 8;
@@ -3048,8 +3048,8 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 extern f32 g_f50;
 i32 DebrisPreCheckCollisions(void *position, f32 radius);
-i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
-i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
+iptr DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
+iptr DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 
 struct Unk_004396b0_s {
   u8 unk_00[0x4];
@@ -3065,7 +3065,7 @@ void FUN_004396c0(void) {
   DebrisPreCheckCollisions((char *)((gamecamera_s *)GameCam) + 0x11c, 50.0f);
   f32 z = 0.0f;
   for (GameObject_s **pp = (GameObject_s **)Player;
-       (i32)pp < (i32)(((GameObject_s **)Player) + 8); pp++) {
+       (iptr)pp < (iptr)(((GameObject_s **)Player) + 8); pp++) {
     GameObject_s *p = *pp;
     if (p && (p->flags1fc & 0x1000) && p->dead == 0 && p->flicker_time <= z &&
         !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
@@ -3108,7 +3108,7 @@ void FUN_00439850(char *obj) {
     speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) * 0.5;
   }
   f32 top = *(f32 *)(obj + 0x220);
-  if (*(i32 *)(*(char **)&((WORLDINFO_s *)world)->game_debris_sys_138->entries + 0x71c) == -1) {
+  if (*(i32 *)(*(char **)&((WORLDINFO_s *)world)->effects->entries + 0x71c) == -1) {
     return;
   }
   if (!(speed <= zero)) {
@@ -3123,7 +3123,7 @@ void FUN_00439850(char *obj) {
       pos.y = *(f32 *)(obj + 0x220);
       pos.z = *(f32 *)(obj + 0x64);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x71c),
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x71c),
           (nuvec_s *)&pos, (i32)rate, FRAMETIME, 0, 0, 0);
       return;
     }
@@ -3153,7 +3153,7 @@ void FUN_00439850(char *obj) {
         }
         pos.z = dz * r + b.z;
         AddVariableShotDebrisEffect(
-            *(i32 *)(*(char **)&((WORLDINFO_s *)world)->game_debris_sys_138->entries + 0x71c),
+            *(i32 *)(*(char **)&((WORLDINFO_s *)world)->effects->entries + 0x71c),
             (nuvec_s *)&pos, 1, 0, 0);
         n--;
       } while (n > 0);

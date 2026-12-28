@@ -87,7 +87,7 @@ void *RTLHelper::CreateObject(void *data, i32 guid, i32 flags) {
   if (sets[slot] == 0) {
     sets[slot] =
         g_unk02a125cc->FUN_00589260(0x6fac, 1,
-                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                    (iptr) "c:\\tt\\legobatman1_clean\\batman_"
                                           "resub2\\gameapi\\rtl\\rtleditor.cpp",
                                     0x16d);
     *(i32 *)((char *)sets[slot] + 0x4f84) = 0;
@@ -196,7 +196,7 @@ static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
   if (theRTLHelper.sets[slot] == 0) {
     theRTLHelper.sets[slot] =
         g_unk02a125cc->FUN_00589260(0x6fac, 1,
-                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
+                                    (iptr) "c:\\tt\\legobatman1_clean\\batman_"
                                           "resub2\\gameapi\\rtl\\rtleditor.cpp",
                                     0x16d);
     *(i32 *)(theRTLHelper.sets[slot] + 0x4f84) = 0;

@@ -140,7 +140,7 @@ void FUN_004b62e0(GameObject_s *obj) {
   u32 flags = ((GameObject_s *)o)->flags1418;
   u32 t = (((GameObject_s *)o)->flags1fc ^ (flags >> 11)) & 2;
   ((GameObject_s *)o)->flags1fc ^= t;
-  *(i32 *)&((GameObject_s *)o)->last_takeover = 0;
+  *(iptr *)&((GameObject_s *)o)->last_takeover = 0;
   if ((flags >> 11) & 1) {
     ((GameObject_s *)o)->flags1418 = flags & ~0x800;
     Lever_Release(obj);
@@ -304,7 +304,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
   }
   if (best_target == 0)
     return;
-  FUN_0062c880((char *)obj, (i32)best_target, 2);
+  FUN_0062c880((char *)obj, (iptr)best_target, 2);
   SetHeadTarget((GameObject_s *)obj, &best_target->v80, 2, 2.0f, 5.0f, 10.0f);
   if (flag == 0)
     return;

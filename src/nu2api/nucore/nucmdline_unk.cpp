@@ -48,7 +48,7 @@ char UseCorrectDeadZoning;
 // --- NuAPIInit: nuapi (saga NUAPI) is 0xf4 bytes at 0x00adf648; its fields
 // are separate globals in this tree.
 // GLOBAL: LEGOBATMAN 0x009d5844
-volatile int nuapi_forced_frame_time;
+volatile iptr nuapi_forced_frame_time;
 // GLOBAL: LEGOBATMAN 0x0099f294
 int nuapi_padrec_buffersize = 0x500000;
 
