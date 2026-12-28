@@ -77,12 +77,24 @@ struct AIPATHCNX_s {               // size 0x28
 
 struct AIPATHCNX_s;
 struct AIPATHNODE_s {          // size 0x5c
-  char *name; // 0x0
+  union {
+    char *name; // 0x0
+    u32 f0; // 0x0
+  };
   NUVEC position; // 0x4
-  f32 radius; // 0x10
-  f32 radius_squared; // 0x14
+  union {
+    f32 radius; // 0x10
+    u32 f10; // 0x10
+  };
+  union {
+    f32 radius_squared; // 0x14
+    u32 f14; // 0x14
+  };
   f32 min_height; // 0x18
-  f32 min_height_offset; // 0x1c
+  union {
+    f32 min_height_offset; // 0x1c
+    u32 f1c; // 0x1c
+  };
   f32 max_height; // 0x20
   f32 max_height_offset; // 0x24
   u8 connection_count; // 0x28
@@ -113,7 +125,7 @@ struct AIPATHNODE_s {          // size 0x5c
 
 struct AIPATHNODE_s;
 struct AIPATHCNX_s;
-struct Unk5e1f10Node;
+struct AIPATHNODE_s;
 struct AIPATH_s {                   // size 0xa8
   char name[0x10]; // 0x0
   u8 node_count; // 0x10
@@ -145,7 +157,7 @@ struct AIPATH_s {                   // size 0xa8
     AIPATHNODE_s *nodes; // 0x7c
     u8 *nodes_7c; // 0x7c, stride 0x5c
     AIPATHNODE_s *entries; // 0x7c
-    Unk5e1f10Node *nodes_7c_; // 0x7c
+    AIPATHNODE_s *nodes_7c_; // 0x7c
   };
   union {
     AIPATHCNX_s *connections; // 0x80

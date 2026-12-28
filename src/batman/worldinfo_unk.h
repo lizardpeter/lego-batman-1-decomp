@@ -80,7 +80,7 @@ struct LEVEL_OBJECT_RUNTIME_s {
   u8 pad0f;
 };
 
-struct Unk005014a0Fx;
+struct Unk4b5f50Mid;
 struct SpecialSfxEntry;
 struct SpecialSfxEvent;
 struct LEVELDATA_s;
@@ -138,13 +138,13 @@ struct DynSockSys;
 struct AREADATA_s;
 struct Unk0045c150Item;
 struct PunchRails;
-struct Unk4d1100DebrisSys;
+struct Unk4b5f50Mid;
 struct Unk4d1100Grabber;
 struct TurnAreaSplines;
-struct Fx00431190;
+struct Unk4b5f50Mid;
 struct Obj00656ce0;
 struct Unk_WorldInfo5220;
-struct DrawBeamP138;
+struct Unk4b5f50Mid;
 struct AISYS_s;
 struct LEVEL_OBJECT_RUNTIME_s;
 struct Unk004fcca0AnimList;
@@ -152,7 +152,7 @@ struct GIZMOBLOWUP_s;
 struct AREADATA_s;
 struct Unk41a080Splines;
 struct LEVEL_OBJECT_RUNTIME_s;
-struct DebrisSys004aee90;
+struct Unk4b5f50Mid;
 struct GAMEANIMSYS_s;
 struct GIZFLOW;
 struct LevelData004afd60;
@@ -169,7 +169,7 @@ struct ShadowEditor_s;
 struct LEVELDATA_s;
 struct CamObj00611d20;
 struct FzList;
-struct TdInner;
+struct Unk4b5f50Mid;
 struct GIZMOBLOWUP_s;
 struct Res006111a0;
 struct Unk6665f10Inner;
@@ -184,10 +184,10 @@ struct CutsceneEntry_s;
 struct LEVELDATA_s;
 struct Unk5e2e90Ent;
 struct Unk5e3410Ent;
-struct Unk5e2de0P138;
+struct Unk4b5f50Mid;
 struct GIZTORPMACHINESYS_s;
 struct Unk6014c0Grab;
-struct Unk6425e0P138;
+struct Unk4b5f50Mid;
 struct CutLevelProgress;
 struct LEVELDATA_s;
 struct LEVELDATA_s;
@@ -269,16 +269,16 @@ struct WORLDINFO_s {
   };
   union {
     void *p138; // 0x138
-    Unk005014a0Fx *p138_138; // 0x138
+    Unk4b5f50Mid *p138_138; // 0x138
     Unk4b5f50Mid *mid; // 0x138
-    Unk4d1100DebrisSys *debris; // 0x138
-    Fx00431190 *fx; // 0x138
+    Unk4b5f50Mid *debris; // 0x138
+    Unk4b5f50Mid *fx; // 0x138
     char *p138_138_; // 0x138
-    DrawBeamP138 *p138_138__; // 0x138
-    DebrisSys004aee90 *game_debris_sys; // 0x138
-    TdInner *inner_138; // 0x138
-    Unk5e2de0P138 *p138_138___; // 0x138
-    Unk6425e0P138 *p138_138____; // 0x138
+    Unk4b5f50Mid *p138_138__; // 0x138
+    Unk4b5f50Mid *game_debris_sys; // 0x138
+    Unk4b5f50Mid *inner_138; // 0x138
+    Unk4b5f50Mid *p138_138___; // 0x138
+    Unk4b5f50Mid *p138_138____; // 0x138
     i32 i138; // 0x138
   };
   union {

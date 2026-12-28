@@ -59,13 +59,10 @@ void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out) {
 struct GameObject_s;
 #include "../nu2api/numath/nuvec.h"
 #include "worldinfo_unk.h"
+#include "unk4b5f50mid.h"
 struct Unk4b5f50Inner {
   char pad0[0x8fc];
   i32 effect;
-};
-struct Unk4b5f50Mid {
-  char pad0[8];
-  Unk4b5f50Inner *inner;
 };
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer);

@@ -47,6 +47,7 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "worldinfo_unk.h"
+#include "unk4b5f50mid.h"
 
 // FUNCTION: LEGOBATMAN 0x004aed90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -105,10 +106,6 @@ struct LevelData004afd60 {
 struct DebrisEntry004aee90 {
   i32 effect;
   u8 pad4[0x14 - 4];
-};
-struct DebrisSys004aee90 {
-  u8 pad0[8];
-  DebrisEntry004aee90 *entries; // 0x8
 };
 struct Parallax004afd60 {
   u8 pad0[0x10];
@@ -762,8 +759,8 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
         g_unk009c5b34 -= FRAMETIME;
       }
       UpdateExplosions();
-      FUN_006381c0(world->game_debris_sys->entries[20].effect,
-                   world->game_debris_sys->entries[21].effect, 180);
+      FUN_006381c0(world->game_debris_sys->entries_8[20].effect,
+                   world->game_debris_sys->entries_8[21].effect, 180);
       UpdateRepeatSfx();
       GizmoSysLateUpdate(world->gizmoSys2b0c, world, FRAMETIME);
       RailSys_Update((List00632480 *)world->f528c, FRAMETIME);

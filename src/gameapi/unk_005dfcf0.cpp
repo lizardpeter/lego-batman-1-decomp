@@ -1225,16 +1225,6 @@ void FUN_005e1ed0(Unk5e1ed0 *p, nuvec_s *out_) {
   out[2] = p->f960;
 }
 
-struct Unk5e1f10Node {
-  u32 f0;
-  f32 f4, f8, fc;
-  u32 f10;
-  u32 f14;
-  f32 f18;
-  u32 f1c;
-  f32 f20;
-  u8 pad24[0x5c - 0x24];
-};
 struct Unk5e1f10Link {
   u8 pad0[0x10];
   u8 a10;
@@ -1262,20 +1252,20 @@ void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
                     i32 b, i32 mode) {
   nuvec_s pos, minimum, maximum;
   u16 angle;
-  Unk5e1f10Node *nodes, *n1, *n0;
+  AIPATHNODE_s *nodes, *n1, *n0;
   Unk5e2220Entry *e;
   if (link != 0) {
     nodes = world->ai->mid_21c->tbl->nodes_7c_;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
-    pos.x = (n1->f4 + n0->f4) * 0.5;
-    pos.y = (n1->f8 + n0->f8) * 0.5;
-    pos.z = (n1->fc + n0->fc) * 0.5;
+    pos.x = (n1->position.x + n0->position.x) * 0.5;
+    pos.y = (n1->position.y + n0->position.y) * 0.5;
+    pos.z = (n1->position.z + n0->position.z) * 0.5;
     minimum.x = -1e9f;
-    minimum.y = (n1->f18 + n0->f18) * 0.5;
+    minimum.y = (n1->min_height + n0->min_height) * 0.5;
     minimum.z = -1e9f;
     maximum.x = 1e9f;
-    maximum.y = (n1->f20 + n0->f20) * 0.5;
+    maximum.y = (n1->max_height + n0->max_height) * 0.5;
     maximum.z = 1e9f;
     if (mode < 0 || mode > 1) {
       mode = 0;

@@ -61,6 +61,7 @@ static void NuVec4NormInline(f32 *out, f32 *v);
 #include "lgoworld140.h"
 #include "../batman/leveldata_unk.h"
 #include "area_unk.h"
+#include "../batman/unk4b5f50mid.h"
 
 
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
@@ -1808,10 +1809,6 @@ struct Unk6425e0Fx {
   char pad0[8];
   i32 (*effects)[5];
 };
-struct Unk6425e0P138 {
-  char pad0[8];
-  i32 *effects;
-};
 
 // FUNCTION: LEGOBATMAN 0x006425e0
 void FUN_006425e0(WORLDINFO_s *o, i32 i) {
@@ -1823,7 +1820,7 @@ void FUN_006425e0(WORLDINFO_s *o, i32 i) {
     t[0] = ((GAMECAMERA_s *)GameCam)->dir.x * 2.0 + t[0];
     t[1] = ((GAMECAMERA_s *)GameCam)->dir.y * 2.0 + t[1];
     t[2] = ((GAMECAMERA_s *)GameCam)->dir.z * 2.0 + t[2];
-    AddVariableShotDebrisEffectTimed1(o->p138_138____->effects[i * 5], (nuvec_s *)t,
+    AddVariableShotDebrisEffectTimed1(o->p138_138____->effects_8[i * 5], (nuvec_s *)t,
                                       0x3c, FRAMETIME, 0, 0, 0);
   }
 }

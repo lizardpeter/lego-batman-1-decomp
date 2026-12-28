@@ -46,6 +46,7 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/worldinfo_unk.h"
 #include "characterdata_s.h"
 #include "pushcharacter.h"
+#include "../batman/unk4b5f50mid.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -368,10 +369,6 @@ void SeekRotToFacing(RotSeekView *o) {
 extern f32 FRAMETIME;
 i32 g_unk00966648 = -1;
 
-struct Unk5e2de0P138 {
-  char pad0[8];
-  i32 *effects;
-};
 
 // FUNCTION: LEGOBATMAN 0x005e2de0
 void FUN_005e2de0(WORLDINFO_s *a, GameObject_s *b, f32 rate) {
@@ -379,7 +376,7 @@ void FUN_005e2de0(WORLDINFO_s *a, GameObject_s *b, f32 rate) {
   if (NuRandFloat() < t * rate) {
     for (i32 i = 0; i < 20; i++) {
       if ((b->mid_54___->inner_24->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
-        AddVariableShotDebrisEffectTimed1(a->p138_138___->effects[g_unk00966648 * 5],
+        AddVariableShotDebrisEffectTimed1(a->p138_138___->effects_8[g_unk00966648 * 5],
                                           (nuvec_s *)b->pos_bc8[i], 0x5f, FRAMETIME,
                                           0, 0, 0);
       }
@@ -399,7 +396,7 @@ struct Unk5e2e90Ent {
 };
 struct Unk5e2e90World {
   char pad0[0x138];
-  Unk5e2de0P138 *p138; // 0x138
+  Unk4b5f50Mid *p138; // 0x138
   char pad13c[0x481c - 0x13c];
   Unk5e2e90Ent *ents; // 0x481c
   i32 count;          // 0x4820
@@ -452,7 +449,7 @@ void FUN_005e2e90(Unk5e2e90World *w) {
         a += 0x2d0000;
       } while (a < 0x1680000);
       if (bestd != 10.0f) {
-        AddVariableShotDebrisEffectTimed1(w->p138->effects[g_unk0096664c * 5],
+        AddVariableShotDebrisEffectTimed1(w->p138->effects_8[g_unk0096664c * 5],
                                           (nuvec_s *)&best, 0x35, FRAMETIME, 0,
                                           0, 0);
       }
@@ -573,7 +570,7 @@ void FUN_005e3410(WORLDINFO_s *w) {
     if (NuRandFloat() < w->tbl_53a4[i].n * (1.0f / 128.0f) * 0.8f * rate) {
       i32 k = (i32)(NuRandFloat() * w->tbl_53a4[i].n);
       AddVariableShotDebrisEffectTimed1(
-          ((Unk5e2e90World *)w)->p138->effects[g_unk0096664c * 5],
+          ((Unk5e2e90World *)w)->p138->effects_8[g_unk0096664c * 5],
           (nuvec_s *)&w->tbl_53a4[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
     }
   }

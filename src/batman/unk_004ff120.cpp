@@ -60,6 +60,7 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 #include "worldinfo_unk.h"
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/pushcharacter.h"
+#include "unk4b5f50mid.h"
 #include <stddef.h>
 
 
@@ -99,7 +100,7 @@ extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x009451c8
 i16 g_unk009451c8 = 4096;
 
-struct TdInner;
+struct Unk4b5f50Mid;
 
 // FUNCTION: LEGOBATMAN 0x004ff450
 static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *range,
@@ -211,10 +212,6 @@ struct DrawBeamP8 {
   i32 e5dc;
   char pad2[0x870 - 0x5e0];
   i32 e870;
-};
-struct DrawBeamP138 {
-  char pad0[8];
-  DrawBeamP8 *p8;
 };
 struct DrawBeamChar {
   char pad0[0x1f0];
@@ -361,10 +358,6 @@ struct TdEffects {
   char pad0[0x5b4];
   i32 snow[15];
   i32 leaf[15];
-};
-struct TdInner {
-  char pad0[8];
-  TdEffects *effects;
 };
 
 struct nucamera_s;
