@@ -1806,7 +1806,7 @@ extern LEVELDATA_s *NewLData;
 i32 FUN_0061b620(char *a, char *b) {
   char *p = ((WORLDINFO_s *)a)->p12c_12c;
   if (p != ((char *)TITLES_LDATA) && !(*(u32 *)(p + 0x64) & 0x1000400) &&
-      g_unk00a97d6c.FadeSysFade == 0.0f && NewMode == 0 && NewLData == 0 &&
+      g_unk00a97d6c.fade == 0.0f && NewMode == 0 && NewLData == 0 &&
       b != 0 && !(((CUTINFO_s *)b)->flags & 0x40000)) {
     if (((void *)g_unk00acb71c) == b && g_unk00acb788 != 0 &&
         g_unk00acb75c != 0) {
@@ -3144,7 +3144,7 @@ i32 FUN_0061d770(i32 index) {
 static __inline void Unk61d8d0Fade(i32 n) {
   FADETYPE type;
   type.type = n;
-  (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 2);
+  (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 2);
 }
 
 // FUNCTION: LEGOBATMAN 0x0061d8d0
@@ -3595,8 +3595,8 @@ void FUN_0061e4a0() {
       (NewLData->flags & 0x1000000)) {
     FADETYPE type;
     type.type = 6;
-    (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 2);
-    g_unk00a97d6c.f_34 = 1;
+    (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 2);
+    g_unk00a97d6c.i34 = 1;
     return;
   }
   if (CutInstEndCount > 0) {
@@ -3834,7 +3834,7 @@ found:
       (NewLData->flags & 0x1000000) == 0) {
     FADETYPE type;
     type.type = g_unk009441a0();
-    (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 0);
+    (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 0);
   }
   if (g_unk00acb7d0 != NULL) {
     g_unk00acb7d0(cut);
@@ -3903,13 +3903,13 @@ found:
         g_unk00ab39d0.f_0 = 1;
       }
       NeedScreenGrab(1);
-      g_unk00a97d6c.FadeSysFade = 1.0f;
+      g_unk00a97d6c.fade = 1.0f;
     } else {
       FADETYPE type;
       type.type = g_unk009441a0();
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 0);
+      (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 0);
       NeedScreenGrab(1);
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(1);
+      (*(FadeSystem *)&g_unk00a97d6c).SetStage(1);
       g_unk00acb7e8 = 1;
     }
   } else if ((goto_level = cut->goto_level) != -1 &&
@@ -3954,13 +3954,13 @@ found:
     } else {
       FADETYPE type;
       type.type = 5;
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 2);
+      (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 2);
       NeedScreenGrab(1);
-      g_unk00a97d6c.FadeSysFade = 1.0f;
+      g_unk00a97d6c.fade = 1.0f;
     }
     if ((cut->flags & 0x10) != 0 || grab != 0) {
       NeedScreenGrab(1);
-      g_unk00a97d6c.FadeSysFade = 1.0f;
+      g_unk00a97d6c.fade = 1.0f;
     }
     if (g_unk00ab39d0.f_c != -1) {
       g_unk00acb7a4 = 1;
@@ -3986,14 +3986,14 @@ found:
     } else if ((cut->flags & 0x100) != 0) {
       FADETYPE type;
       type.type = g_unk009441a0();
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 0);
+      (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 0);
       NeedScreenGrab(1);
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(1);
+      (*(FadeSystem *)&g_unk00a97d6c).SetStage(1);
       GameAudio_PlaySfx(0x40, NULL, 0, 0);
       g_unk00acb7e8 = 1;
     } else if ((cut->flags & 0x10) != 0) {
       NeedScreenGrab(1);
-      g_unk00a97d6c.FadeSysFade = 1.0f;
+      g_unk00a97d6c.fade = 1.0f;
     }
   }
   g_unk00acb728 = 0;

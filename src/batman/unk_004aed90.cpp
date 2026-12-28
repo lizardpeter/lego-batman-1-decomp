@@ -140,15 +140,6 @@ struct Menu004aee90 {
   u32 pad4[(0xe0 - 4) / 4];
 };
 #include "../nu2api/numath/numtx.h"
-class FadeSystem {
-public:
-  i32 SetFade(FADETYPE const &type, u32 frames);
-  void SetStage(char stage);
-  i32 f0;
-  f32 fade; // 0x4
-  u8 pad8[0x30 - 8];
-  i32 pending_type; // 0x30
-};
 
 struct GIZAIMESSAGE_s {
   u8 pad0[0x28];
@@ -804,7 +795,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     NeedScreenGrab(0);
     return;
   }
-  if ((*(FadeSystem *)&g_unk00a97d6c).pending_type == -1 ||
+  if ((*(FadeSystem *)&g_unk00a97d6c).current == -1 ||
       (((LEVELDATA_s *)NewLData) != 0 &&
        ((WORLDINFO_s *)WORLD)->current_level != ((LEVELDATA_s *)NewLData))) {
     FADETYPE fade_type;
@@ -1568,7 +1559,7 @@ i32 Batte_main(i32 argc, char **argv) {
       if (g_unk00a28b4c == 0) {
         NuSound3Update();
       }
-      if ((*(FadeSystem *)&g_unk00a97d6c).pending_type == -1) {
+      if ((*(FadeSystem *)&g_unk00a97d6c).current == -1) {
         fade_type.type = g_unk009441a0();
         (*(FadeSystem *)&g_unk00a97d6c).SetFade(fade_type, 0);
       }
@@ -1649,7 +1640,7 @@ i32 Batte_main(i32 argc, char **argv) {
         NuFrameBegin();
         if (g_unk0094d3a0 != 0) {
           if (g_unk00a97d34 == 0 ||
-              (*(FadeSystem *)&g_unk00a97d6c).pending_type == 1) {
+              (*(FadeSystem *)&g_unk00a97d6c).current == 1) {
             if (MainRenderTime > 0.0f) {
               NuMainRenderWorld((WORLDINFO_s *)WORLD);
             } else {

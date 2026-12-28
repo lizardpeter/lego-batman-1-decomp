@@ -4268,10 +4268,10 @@ void FUN_004ac000(void) {
       bgPostRequest((void *)FUN_005c9860, 0, 0, 0);
       {
         FADETYPE type = {6};
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 2);
+        (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 2);
       }
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(2);
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_8 = g_unk00940ee0;
+      (*(FadeSystem *)&g_unk00a97d6c).SetStage(2);
+      (*(FadeSystem *)&g_unk00a97d6c).rate = g_unk00940ee0;
       ((nucamera_s *)((nucamera_s *)pNuCam))->mtx = numtx_identity;
       NuCameraSet(((nucamera_s *)((nucamera_s *)pNuCam)));
       time = 0.0f;
@@ -4279,7 +4279,7 @@ void FUN_004ac000(void) {
       FRAMETIME = g_unk00a95fe4;
       area = &((AREADATA_s *)ADataList)[g_unk009629c4];
       while (bgGetProcActive() != 0 || g_unk0093fa20 == 0 ||
-             (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade < 1.0f ||
+             (*(FadeSystem *)&g_unk00a97d6c).fade < 1.0f ||
              g_unk00ab39d0.f_c != -1 || icon_time < 2.1f) {
         NuFrameBegin();
         time += FRAMETIME;
@@ -4287,8 +4287,8 @@ void FUN_004ac000(void) {
           NuSound3Update();
           NuMusic_Process_005380f0(&music_man, FRAMETIME);
         }
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).Update();
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).Draw();
+        (*(FadeSystem *)&g_unk00a97d6c).Update();
+        (*(FadeSystem *)&g_unk00a97d6c).Draw();
         NuRndrBeginScene(1);
         SetQFont2D();
         if (time < 1.0f) {
@@ -4297,7 +4297,7 @@ void FUN_004ac000(void) {
           icon_time += FRAMETIME;
           if (icon_time >= 1.5f &&
               (bgGetProcActive() != 0 || g_unk0093fa20 == 0 ||
-               (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade < 1.0f ||
+               (*(FadeSystem *)&g_unk00a97d6c).fade < 1.0f ||
                g_unk00ab39d0.f_c != -1)) {
             icon_time = 1.5f;
           }
@@ -4353,7 +4353,7 @@ void FUN_004ac000(void) {
         NuRndrEndScene();
         FRAMETIME = NuFrameEnd();
       }
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(1);
+      (*(FadeSystem *)&g_unk00a97d6c).SetStage(1);
       MainRenderTime = 1.0f;
       return;
     }
@@ -4447,7 +4447,7 @@ void FUN_004ac000(void) {
   faded_in = 0;
   faded_out = 0;
   if (InteractiveDisplayManager::m_oSingleton.level_load_render == 0) {
-    (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(1);
+    (*(FadeSystem *)&g_unk00a97d6c).SetStage(1);
   }
   while (g_unk0093fa20 == 0 || g_unk009ca298 > 0.0f) {
     NuProcessSystemEvents();
@@ -4546,15 +4546,15 @@ void FUN_004ac000(void) {
         g_unk00acb6c0 == 0) {
       if (faded_in == 0) {
         FADETYPE type = {6};
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 2);
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(1);
+        (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 2);
+        (*(FadeSystem *)&g_unk00a97d6c).SetStage(1);
         faded_in = 1;
       }
       if (faded_out == 0 && g_unk0093fa20 != 0 &&
           g_unk009ca298 < g_unk009ca150) {
         FADETYPE type = {6};
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 2);
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetStage(2);
+        (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 2);
+        (*(FadeSystem *)&g_unk00a97d6c).SetStage(2);
         faded_out = 1;
       }
       if (g_unk0093fa20 == 0 && !(g_unk009ca298 > 1.0f)) {
@@ -4709,17 +4709,17 @@ void FUN_004ac000(void) {
       }
     }
     NuRndrEndScene();
-    (*(Unk_00a97d6c_s *)&g_unk00a97d6c).Update();
-    (*(Unk_00a97d6c_s *)&g_unk00a97d6c).Draw();
+    (*(FadeSystem *)&g_unk00a97d6c).Update();
+    (*(FadeSystem *)&g_unk00a97d6c).Draw();
     NuRndrBeginScene(1);
     ((Unk00ad2a50 *)g_sfxThingManager)->v28(0);
     NuRndrEndScene();
     if (g_unk0093fa20 != 0 && g_unk009ca298 < 0.1f &&
-        ((*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_30 == -1 ||
-         (*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_30 == 3)) {
+        ((*(FadeSystem *)&g_unk00a97d6c).current == -1 ||
+         (*(FadeSystem *)&g_unk00a97d6c).current == 3)) {
       FADETYPE type;
       type.type = g_unk009441a0();
-      (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(type, 0);
+      (*(FadeSystem *)&g_unk00a97d6c).SetFade(type, 0);
       NeedScreenGrab(1);
       FUN_005a57d0();
     }
@@ -5150,7 +5150,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     if (g_unk00ab39d0.f_0 != 0)
       goto abort;
   }
-  GizmoSysAddGizmos(world->gizmoSys2b0c, (GIZFLOW_s *)world->p2b10, world);
+  GizmoSysAddGizmos(world->gizmoSys2b0c, (GIZFLOW *)world->p2b10, world);
   if (g_unk00ab39d0.f_0 != 0)
     goto abort;
   NuStrCpy(path, world->config_file);

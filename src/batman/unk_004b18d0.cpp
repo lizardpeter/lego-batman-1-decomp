@@ -1160,7 +1160,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
     }
     ((char *)Game_)[0x10] = widescreen;
   }
-  if (!(g_unk00a97d6c.FadeSysFade > 0.0f) && NewMode == 0 &&
+  if (!(g_unk00a97d6c.fade > 0.0f) && NewMode == 0 &&
       ((iptr)NewLData) == 0 && editor_active == 0) {
     u32 held;
     u32 pressed;
@@ -1576,10 +1576,6 @@ i16 g_unk009cd8c4;
 iptr GetUnk00aca8b4();
 // GLOBAL: LEGOBATMAN 0x009638ac
 LEVELDATA_s *(*g_unk009638ac)(i32) = (LEVELDATA_s * (*)(i32)) GetUnk00aca8b4;
-class FadeSystem {
-public:
-  i32 SetFade(FADETYPE const &type, u32 frames);
-};
 // GLOBAL: LEGOBATMAN 0x009cae38
 i32 g_unk009cae38;
 // GLOBAL: LEGOBATMAN 0x00ad1170

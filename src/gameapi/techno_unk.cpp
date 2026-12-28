@@ -1076,7 +1076,8 @@ extern "C" f32 EShadY;
 extern "C" i32 EShadowInfo(void);
 struct numtl_s;
 struct WORLDINFO_s;
-void DrawRopeCurvedDC(GRAPPLEROPEPOINT_s *start, GRAPPLEROPEPOINT_s *verts,
+struct nuvtx_tc1_s;
+void DrawRopeCurvedDC(nuvtx_tc1_s *start, nuvtx_tc1_s *verts,
                       i32 count, i32 unused, numtl_s *material, f32 a, f32 b,
                       u8 shade);
 
@@ -1112,7 +1113,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
             } else {
               b = g->rope_length;
             }
-            DrawRopeCurvedDC(start, (GRAPPLEROPEPOINT_s *)g->rope_points, 6, 0,
+            DrawRopeCurvedDC((nuvtx_tc1_s *)start, (nuvtx_tc1_s *)g->rope_points, 6, 0,
                              GrappleMtls[g->b6], a, b, g->b8);
             nuvec_s pos = g->rope_points[5].pos;
             pos.y = GameShadow(0, &pos, 0.0f, -1);
@@ -1340,7 +1341,7 @@ void FUN_005aa370(void *a, iptr b) {
     start.pos = UNK5AA370_GRAPPLE(obj)->hook_position;
     if (UNK5AA370_GRAPPLE(obj)->b6 == 3)
       r = 21.875f;
-    DrawRopeCurvedDC((GRAPPLEROPEPOINT_s *)&start, (GRAPPLEROPEPOINT_s *)vtx, k,
+    DrawRopeCurvedDC((nuvtx_tc1_s *)&start, (nuvtx_tc1_s *)vtx, k,
                      0, GrappleMtls[UNK5AA370_GRAPPLE(obj)->b6], r,
                      UNK5AA370_GRAPPLE(obj)->rope_length,
                      UNK5AA370_GRAPPLE(obj)->b8);

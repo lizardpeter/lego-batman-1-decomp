@@ -730,7 +730,7 @@ void FUN_0062c8e0(char *arg) {
   f32 prev;
   i32 cur;
   char *pos;
-  if (o->f257 != 0 || g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (o->f257 != 0 || g_unk00a97d6c.fade != 0.0f) {
     o->fb6c = 0.0f;
     o->fb70 = 0.0f;
     o->fb64 = 0;

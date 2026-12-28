@@ -517,7 +517,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
           NewLData = BatcaveLevelE;
         }
         fade_type.type = 3;
-        (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(fade_type, 0);
+        (*(FadeSystem *)&g_unk00a97d6c).SetFade(fade_type, 0);
       }
       progress = 1.0f - CreditsTime;
       if (progress < 0.0f) {
@@ -527,7 +527,7 @@ void Credits_UpdateMenu(MENU_s *menu) {
     }
     CreditsAlpha = NuSinApprox((i32)(progress * 16384.0));
   } else {
-    if ((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade == 0.0f) {
+    if ((*(FadeSystem *)&g_unk00a97d6c).fade == 0.0f) {
       CreditsTime += FRAMETIME;
     }
     if (CreditsFinishedTime > 0.0f) {

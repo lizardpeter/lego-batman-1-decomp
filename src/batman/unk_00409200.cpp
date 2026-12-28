@@ -522,7 +522,7 @@ void FUN_00409a20(char *sys) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
-          } else if (GizForce_Complete((Giz004875b0 *)force)) {
+          } else if (GizForce_Complete((GIZFORCE_s *)force)) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;

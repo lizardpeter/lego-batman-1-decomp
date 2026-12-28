@@ -1570,7 +1570,7 @@ void FUN_005a3160(i32 pad, WORLDINFO_s *plr) {
     return;
   if (NewMode != 0 || ((iptr)NewLData) != 0)
     return;
-  if (g_unk00a97d6c.FadeSysFade != 0.0f)
+  if (g_unk00a97d6c.fade != 0.0f)
     return;
   if ((*(i32(**)(void *)) & g_unk00a97bb4) != 0 &&
       (*(i32(**)(void *)) & g_unk00a97bb4)(plr) != 0)
@@ -1859,7 +1859,7 @@ void DoInput(WORLDINFO_s *world) {
       continue;
     }
     if (player == 0 || NewMode != 0 || ((iptr)NewLData) != 0 ||
-        g_unk00a97d6c.FadeSysFade != 0.0f || editor_active != 0 ||
+        g_unk00a97d6c.fade != 0.0f || editor_active != 0 ||
         !(GameTimer.time_elapsed > 0.0f) || world == 0 ||
         world->current_level == TITLES_LDATA) {
       continue;

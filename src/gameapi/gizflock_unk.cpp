@@ -2988,7 +2988,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
       p2 = ((GameObject_s *)((GameObject_s *)Player[1]));
     per = (i32)f->count / 5;
     b = 0;
-    SetRndrBlock(&blks[0], 1);
+    SetRndrBlock((Unk_029f1920_s *)&blks[0], 1);
     for (i = 0; i < f->count; i++) {
       if ((c->flags & 1) && !(c->flags & 2)) {
         NuMtxSetRotationY(&mtx, 0x8000 - (i32)(c->angle * -10430.3779296875));
@@ -3022,7 +3022,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
           per = (i32)f->count / 5;
           b++;
           if (b < 5)
-            SetRndrBlock(&blks[b], 1);
+            SetRndrBlock((Unk_029f1920_s *)&blks[b], 1);
         }
       }
       c++;

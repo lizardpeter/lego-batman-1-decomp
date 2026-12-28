@@ -80,8 +80,8 @@ void FUN_0060f640(void) {
       char *text = FUN_0060f560((WORLDINFO_s *)WORLD);
       if (text != 0) {
         f32 s = NuSinApprox((i32)(g_unk00aca890 * 16384.0));
-        if (g_unk00a97d6c.FadeSysFade > 0.0f) {
-          s = (f32)((1.0 - (g_unk00a97d6c.FadeSysFade - 0.0)) * s);
+        if (g_unk00a97d6c.fade > 0.0f) {
+          s = (f32)((1.0 - (g_unk00a97d6c.fade - 0.0)) * s);
         }
         u8 alpha = (u8)(s * 64.0);
         SmartTextEx(text, 0.0f, g_unk00963450, 1.0f,

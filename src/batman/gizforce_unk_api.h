@@ -15,10 +15,10 @@ struct UnkIdSrc;
 struct nuvec_s;
 
 void FUN_00486120(GameObject_s *p);
-i32 Unk_HasMatchingListId(UnkIdObj *obj, UnkIdSrc *src);
+i32 Unk_HasMatchingListId(UnkIdObj *obj, GameObject_s *src);
 u16 GizForces_AngleToForce(nuvec_s *position, GIZFORCE_s *force);
 i32 GizForce_AnimComplete(char *o);
-i32 GizForce_Complete(Giz004875b0 *g);
+i32 GizForce_Complete(GIZFORCE_s *g);
 i32 GizForce_GameObjUsingForce(Unk487630View *o, GIZFORCE_s *p);
 PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
                        f32 gravity, i32);

@@ -1840,7 +1840,7 @@ void DrawStatusScreen(void) {
   memset(g_unk00ad15b0, 0, sizeof(StatusMiniKitCache64) * 10);
   if (GAMEDEMO != 0) {
     if (GAMEDEMO != 1 || g_unk0096030c == 0 ||
-        g_unk00a97d6c.FadeSysFade != 0.0f) {
+        g_unk00a97d6c.fade != 0.0f) {
       return;
     }
     char *labels[2];
@@ -1880,7 +1880,7 @@ void DrawStatusScreen(void) {
     }
     return;
   }
-  if (g_unk00a97d6c.FadeSysFade > 0.0f) {
+  if (g_unk00a97d6c.fade > 0.0f) {
     return;
   }
   Unk_00ad18a8_s &packet =
@@ -2062,7 +2062,7 @@ void FUN_00650410(i32 choice) {
     g_unk00aca570 = 1;
     FADETYPE fade;
     fade.type = g_unk009441a0();
-    (*(Unk_00a97d6c_s *)&g_unk00a97d6c).SetFade(fade, 0);
+    (*(FadeSystem *)&g_unk00a97d6c).SetFade(fade, 0);
     NeedScreenGrab(1);
     FUN_005a57d0();
     if (g_unk00ad18a8.f_b2 != 0) {
@@ -2367,7 +2367,7 @@ void UpdateStatusScreen(void) {
     if (g_unk0096030c != 0) {
       switch (GAMEDEMO) {
       case 1:
-        if (g_unk00a97d6c.FadeSysFade != 0.0f || ((iptr)NewLData) != 0) {
+        if (g_unk00a97d6c.fade != 0.0f || ((iptr)NewLData) != 0) {
           return;
         }
         for (player = 0; player < 2; ++player) {

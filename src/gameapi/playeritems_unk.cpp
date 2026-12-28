@@ -2606,7 +2606,6 @@ struct Unk00492cb0 {
   f32 f34;
   char pad38[0x48 - 0x38];
   nuvec_s col;
-  void SetPos(const f32 *v);
 };
 
 struct Unk5f2880Set {
@@ -2654,7 +2653,7 @@ void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color) {
       Unk00492cb0 *e = set->entries[set->cur];
       e->f30 = r * 0.5;
       e->f34 = r;
-      set->entries[set->cur]->SetPos(pos_local);
+      ((NuDynamicLight *)set->entries[set->cur])->SetPos(pos_local);
       set->entries[set->cur]->col = c;
       set->cur++;
     }
@@ -5775,7 +5774,7 @@ static void FUN_00636930(WORLDINFO_s *world, Unk636930Item *pickup, i32 count,
   nearest_distance = 10000.0f;
   nearest = NULL;
   detectors = 0;
-  if (play_nearby && g_unk00a97d6c.FadeSysFade == 0.0f &&
+  if (play_nearby && g_unk00a97d6c.fade == 0.0f &&
       NuFmod(GameTimer.time_elapsed_mod_seconds, 0.2f) < (f64)0.1f) {
     if (Cheats_CheckFlags(0x200)) {
       detectors = 1;

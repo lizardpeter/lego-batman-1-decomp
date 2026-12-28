@@ -279,20 +279,18 @@ struct HubLight {
   f32 f34; // 0x34
   u8 pad_38[0x48 - 0x38];
   nuvec_s colour; // 0x48
-
-  void SetPos(const f32 *v);
 };
 
 // FUNCTION: LEGOBATMAN 0x00492cb0
-inline void HubLight::SetPos(const f32 *v) {
+inline void NuDynamicLight::SetPos(const f32 *v) {
   Vec3Tmp_492cb0 t;
   t.x = v[0];
   t.y = v[1];
   t.z = v[2];
-  x = t.x;
-  y = t.y;
-  z = t.z;
-  w = 1.0f;
+  a[0] = t.x;
+  a[1] = t.y;
+  a[2] = t.z;
+  a[3] = 1.0f;
 }
 
 struct Unk00492d00 {
@@ -471,11 +469,6 @@ static __forceinline FADETYPE MakeFadeType(i32 value) {
   type.type = value;
   return type;
 }
-class FadeSystem {
-public:
-  i32 SetFade(FADETYPE const &type, u32 frames);
-  void SetStage(char stage);
-};
 
 // FUNCTION: LEGOBATMAN 0x004930a0
 void Hub_StartLevelEntry(char *level) {
@@ -500,7 +493,7 @@ void Hub_StartLevelEntry(char *level) {
     FADETYPE t = {6};
     (*(FadeSystem *)&g_unk00a97d6c).SetFade(t, 2);
     (*(FadeSystem *)&g_unk00a97d6c).SetStage(2);
-    g_unk00a97d6c.f_8 = 1.0f;
+    g_unk00a97d6c.rate = 1.0f;
     g_unk0095f834 = 1;
   }
 }
@@ -685,7 +678,7 @@ void FUN_004935c0() {
   NuStrCpy(Door_ExitName, (const char *)g_unk00acaff8);
   StartDoorPositions();
   NewGameMode();
-  g_unk00a97d6c.FadeSysFade = 1.0f;
+  g_unk00a97d6c.fade = 1.0f;
   g_unk009c90a4 = 0;
   g_unk009cac58 = 1;
 }
@@ -2254,7 +2247,7 @@ nuvec_s g_unk0093f5bc = {-28.421f, 0.0f, -52.462f};
 // FUNCTION: LEGOBATMAN 0x004987b0
 i32 Percent_UpdateHint(HINT *hint) {
   if (hint->unknown_15[1] == 0 && WORLD->current_level == BatcaveLevelE &&
-      g_unk00a97d6c.FadeSysFade == 0.0f && Game_CompletionSave != NULL &&
+      g_unk00a97d6c.fade == 0.0f && Game_CompletionSave != NULL &&
       Game_CompletionSave->completion_points >= COMPLETIONPOINTS) {
     i32 nearby = 0;
     i32 active = 0;
@@ -2280,7 +2273,7 @@ i32 Percent_UpdateHint(HINT *hint) {
 // FUNCTION: LEGOBATMAN 0x00498890
 i32 Unk_00498890(HINT *hint) {
   if (hint->unknown_15[1] == 0 && WORLD->current_level == BatcaveLevelE &&
-      g_unk00a97d6c.FadeSysFade == 0.0f && ((char *)Game_)[0x7bd9] != 0) {
+      g_unk00a97d6c.fade == 0.0f && ((char *)Game_)[0x7bd9] != 0) {
     hint->colour_index = 4;
     return 1;
   }
@@ -3566,7 +3559,7 @@ i32 GetParentMenuID(void);
 void HubDrawSelectMode(void) {
   const i32 state = g_unk009c90ac;
   if ((state == 2 || state == 1 || state == 3) &&
-      g_unk00a97d6c.FadeSysFade > 0.0f) {
+      g_unk00a97d6c.fade > 0.0f) {
     return;
   }
   if (state == 4 && (*(f32 **)&g_unk009cabec)[1] > 0.0f) {
@@ -3637,7 +3630,7 @@ extern char *g_unk00936e6c[5];
 void HubDrawBonusMode(void) {
   const i32 state = g_unk009c96c4;
   if ((state == 1 || state == 2 || state == 3 || state == 4) &&
-      g_unk00a97d6c.FadeSysFade > 0.0f) {
+      g_unk00a97d6c.fade > 0.0f) {
     return;
   }
   f32 alpha = 1.0f;
@@ -3860,7 +3853,7 @@ void HubDrawFreePlaySelect(void) {
   } else {
     collection = (COLLECTION_s *)(COLLECTION_s *)&g_unk009c58b8;
   }
-  if (g_unk00a97d6c.FadeSysFade > 0.0f) {
+  if (g_unk00a97d6c.fade > 0.0f) {
     return;
   }
   if (g_unk009c9124 == FREEPLAY_MENU_OPENING) {
@@ -5491,7 +5484,7 @@ void Hub_Update(WORLDINFO_s *world) {
       HubLight *light = (HubLight *)g_unk009c9754;
       light->f30 = 5.0f;
       light->f34 = 10.0f;
-      ((HubLight *)light)->SetPos(&origin->x);
+      ((NuDynamicLight *)light)->SetPos(&origin->x);
       light->colour = g_unk00859ee0;
       ((Unk00492d00 *)light)->SetPos(&direction.x);
       light->on = 1;
@@ -5505,7 +5498,7 @@ void Hub_Update(WORLDINFO_s *world) {
       HubLight *light = (HubLight *)g_unk009c9758;
       light->f30 = 5.0f;
       light->f34 = 10.0f;
-      ((HubLight *)light)->SetPos(&origin->x);
+      ((NuDynamicLight *)light)->SetPos(&origin->x);
       light->colour = g_unk00859ee0;
       ((Unk00492d00 *)light)->SetPos(&direction.x);
       light->on = 1;
@@ -5536,7 +5529,7 @@ void Hub_Update(WORLDINFO_s *world) {
       HubLight *light = (HubLight *)g_unk009c9754;
       light->f30 = 20.0f;
       light->f34 = 40.0f;
-      ((HubLight *)light)->SetPos(&origin->x);
+      ((NuDynamicLight *)light)->SetPos(&origin->x);
       light->colour = colour;
       ((Unk00492d00 *)light)->SetPos(&direction.x);
       if (g_unk0093f928 > 0.0f) {
@@ -5564,7 +5557,7 @@ void Hub_Update(WORLDINFO_s *world) {
       HubLight *light = (HubLight *)g_unk009c9758;
       light->f30 = 20.0f;
       light->f34 = 40.0f;
-      ((HubLight *)light)->SetPos(&origin->x);
+      ((NuDynamicLight *)light)->SetPos(&origin->x);
       light->colour = colour;
       ((Unk00492d00 *)light)->SetPos(&direction.x);
       if (g_unk0093f928 > 0.0f) {
@@ -5781,7 +5774,7 @@ void Hub_Update(WORLDINFO_s *world) {
   }
 
   active = -1;
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     HubArea = -1;
     hub_episode_time = 0.0f;
   } else {
@@ -5881,7 +5874,7 @@ void Hub_Update(WORLDINFO_s *world) {
   }
 
   menu = GetMenuID();
-  if (g_unk00a97d6c.FadeSysFade == 0.0f && menu == -1) {
+  if (g_unk00a97d6c.fade == 0.0f && menu == -1) {
     i32 area = -1;
     if (!(HubArea != -1 && hub_episode_time > 0.0f) && active != -1) {
       area = active;
@@ -5905,7 +5898,7 @@ void Hub_Update(WORLDINFO_s *world) {
 
   active = -1;
   i = 0;
-  if (areas != 0 && g_unk00a97d6c.FadeSysFade == 0.0f) {
+  if (areas != 0 && g_unk00a97d6c.fade == 0.0f) {
     for (; areas[i].area != 0; i++) {
       if (areas[i].areadata != 0 &&
           HUB_SAVE_AREA(areas[i].areadata->index, 2) != 0 &&
@@ -5940,7 +5933,7 @@ void Hub_Update(WORLDINFO_s *world) {
   } else if (LevTime[2] > 0.0f) {
     LevTime[2] -= FRAMETIME;
   }
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     HubMiniKitPanelTime = 0.0f;
     HubMiniKitArea = -1;
     g_unk009c912c = kZero;
@@ -6005,7 +5998,7 @@ void Hub_Update(WORLDINFO_s *world) {
 
   HubSpecialView *near_buildit =
       (HubSpecialView *)FUN_005cac90(WORLD, Player[0], 2);
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     HubEpisode = -1;
     HubStatsTime = 0.0f;
   } else {
@@ -6073,7 +6066,7 @@ void Unk_004a1e10(void) {
   i32 right = 0;
   i32 left = 0;
   i32 back = 0;
-  if (!(g_unk00a97d6c.FadeSysFade > 0.0f)) {
+  if (!(g_unk00a97d6c.fade > 0.0f)) {
     g_unk009c9764 = FRAMETIME + g_unk009c9764;
     if (g_unk009c5870 == 0) {
       i32 confirm = InteractiveDisplayManager::m_oSingleton.confirm;
@@ -6191,7 +6184,7 @@ void HubUpdateSelectMode(void) {
   i16 ids[328];
   i32 first;
   i32 second;
-  if (g_unk00a97d6c.FadeSysFade > 0.0f ||
+  if (g_unk00a97d6c.fade > 0.0f ||
       (MainRenderTime > 0.0f && GetParentMenuID() != 0x10)) {
     return;
   }
@@ -6352,7 +6345,7 @@ void HubUpdateBonusMode(void) {
   i32 player_down[2];
   i32 player_left[2];
   i32 player_right[2];
-  if (g_unk00a97d6c.FadeSysFade > 0.0f || MainRenderTime > 0.0f) {
+  if (g_unk00a97d6c.fade > 0.0f || MainRenderTime > 0.0f) {
     return;
   }
   if (HubBlipL.f_0[0] > 0.0f) {
@@ -6631,7 +6624,7 @@ void HubUpdateBonusMode(void) {
       return;
     }
     InitSuperStory(SuperStoryEpisode);
-    g_unk00a97d6c.FadeSysFade = 1.0f;
+    g_unk00a97d6c.fade = 1.0f;
     (*(char **)&NewLData) = ((char *)LDataList) + hub_new_level * 0x150;
     g_unk009ca990 = 1;
     g_unk0095f834 = 0;
@@ -6646,7 +6639,7 @@ void HubUpdateBonusMode(void) {
     MakeFreePlayModelList(
         HubFreePlayModel.f_0[0], HubFreePlayModel.f_0[1],
         *(i8 *)(((char *)LDataList) + hub_new_level * 0x150 + 0xab), -1, 1);
-    g_unk00a97d6c.FadeSysFade = 1.0f;
+    g_unk00a97d6c.fade = 1.0f;
     NextArea_FreePlay = 1;
     FreePlay = 1;
     g_unk009ca990 = 1;

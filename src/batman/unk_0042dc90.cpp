@@ -965,7 +965,7 @@ i32 PlayersDropInOut() {
     }
   }
   if ((VehicleArea == 0 || g_unk00ab0938 == 0) && CUTSTOPGAME == 0 &&
-      MiniCutCam == 0 && g_unk00acb7b4 == 0 && g_unk00a97d6c.f_30 == -1 &&
+      MiniCutCam == 0 && g_unk00acb7b4 == 0 && g_unk00a97d6c.current == -1 &&
       menu != 0xd && menu != 0xc && menu != 0xe && menu != 0xf &&
       menu != 0x11 && menu != 0x12 && menu != 0x13 && menu != 0x10 &&
       menu != 8 && SecurityCamera::AllowPlayerDropOut()) {

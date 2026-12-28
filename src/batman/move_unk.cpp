@@ -1785,7 +1785,7 @@ void FUN_004ba1a0(GameObject_s *obj) {
         object->p1440.z = SeekValF(object->p1440.z, 0.0f, 5.0f);
       } else {
         ratio = 1.0f;
-        if (object->b24c_24c != 0xff && g_unk00a97d6c.FadeSysFade > 0.0f &&
+        if (object->b24c_24c != 0xff && g_unk00a97d6c.fade > 0.0f &&
             (MiniCutCam == 0 || (object->flags1fc & 0x100) == 0)) {
           object->f1254 = g_unk009cb090;
         } else {
@@ -7069,11 +7069,11 @@ static void FUN_004c6ae0(char *obj, i32 held, i32 pressed) {
   if (JF(i8, 0x9db) == 8) {
     if ((held || (*(u8 *)(JF(char *, 0x112c) + 0x5a) & 4)) &&
         JF(char *, 0x1618) != NULL) {
-      if (GizForce_Complete((Giz004875b0 *)JF(char *, 0x1618))) {
+      if (GizForce_Complete((GIZFORCE_s *)JF(char *, 0x1618))) {
         can_use = 0;
       } else {
         can_use = !Unk_HasMatchingListId((UnkIdObj *)JF(char *, 0x1618),
-                                         (UnkIdSrc *)obj);
+                                         (GameObject_s *)obj);
       }
       AlertSurroundingCreatures((AiAlertObj *)obj, &((GameObject_s *)obj)->v80,
                                 0);
@@ -7619,7 +7619,7 @@ static void ForceGlowCode(GameObject_s *object, i32 model) {
   if (Unk009cb0ec != 0) {
     return;
   }
-  if (ForceGlow_Dead(object) || g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (ForceGlow_Dead(object) || g_unk00a97d6c.fade != 0.0f) {
     Unk0062bf20_Init((Unk0062bf20 *)&object->glow.glow_position);
     return;
   }

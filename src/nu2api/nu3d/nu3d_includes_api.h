@@ -175,7 +175,8 @@ extern "C" void **NuHGobjEvalDwaBlend2(i32 count, i16 *indices,
                                        DwaAnim *animation_a, f32 frame_a,
                                        DwaAnim *animation_b, f32 frame_b,
                                        f32 blend);
-i32 SetRndrBlock(Blk8 *src, i32 value);
+struct Unk_029f1920_s;
+i32 SetRndrBlock(Unk_029f1920_s *src, i32 value);
 void Unk_SetPostBlock(void *unused, Unk714980Block *src);
 void Unk_007149e0(Unk714a70Block *src);
 void SetUnk029f2d88(i32 v);

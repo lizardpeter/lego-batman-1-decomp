@@ -193,7 +193,7 @@ void DrawHint_005d4840(HINT *hint, i32 max_lines) {
   char expanded[1024];
   if (InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
           "ShopComputer") ||
-      hint == NULL || g_unk00a97d6c.FadeSysFade != 0.0f) {
+      hint == NULL || g_unk00a97d6c.fade != 0.0f) {
     return;
   }
   alpha = CurrentHintAlpha();
@@ -775,7 +775,7 @@ void FUN_005d5360(f32 elapsed) {
   if (g_unk00960d94 == 0 || CUTSTOPGAME != 0 || MiniCutCam == 1 ||
       MiniCutCam == 2 || MiniCutCam == 3 || SuperStory != 0 || BonusArea != 0 ||
       (world->area != NULL && (world->area->flags & 0x104) != 0) ||
-      GetMenuID() != -1 || g_unk00a97d6c.FadeSysFade != 0.0f ||
+      GetMenuID() != -1 || g_unk00a97d6c.fade != 0.0f ||
       (world->area != NULL && (world->area->flags & 0x40) != 0 &&
        g_unk00acb6c4 != NULL && g_unk00acb6c4() != 0)) {
     available = 0;
@@ -787,7 +787,7 @@ void FUN_005d5360(f32 elapsed) {
   } else if (g_unk00aca890 > 0.0f) {
     available = 0;
   }
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     available = 0;
   }
 

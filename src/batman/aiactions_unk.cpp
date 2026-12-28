@@ -3667,7 +3667,7 @@ i32 Action_UseForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         }
         return 1;
       }
-      if (GizForce_Complete((Giz004875b0 *)force) != 0)
+      if (GizForce_Complete((GIZFORCE_s *)force) != 0)
         return 1;
     }
   }
@@ -6358,7 +6358,7 @@ i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
         }
       }
       ++WORLD->processor_count;
-      GizmoSysAddGizmos(WORLD->gizmoSys2b0c, (GIZFLOW_s *)WORLD->p2b10, WORLD);
+      GizmoSysAddGizmos(WORLD->gizmoSys2b0c, (GIZFLOW *)WORLD->p2b10, WORLD);
     }
   }
   return 1;

@@ -405,7 +405,7 @@ void FUN_004199a0(void) {
     if (p == 0 || (p->b1fc & 0x80) == 0) {
       continue;
     }
-    if (g_unk00a97d6c.FadeSysFade != 0.0f || p->dead != 0 ||
+    if (g_unk00a97d6c.fade != 0.0f || p->dead != 0 ||
         p->character_context == 0x2b || p->f120c > 0.0f || GetMenuID() != -1 ||
         p->character_context == 0xf || p->f1158 != 0 ||
         (p->flags1310_1310 & 0x20) == 0 ||

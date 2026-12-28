@@ -563,7 +563,7 @@ void Collection_Draw(COLLECTION_s *collection, f32 x, f32 y, f32 scale,
   f32 size = g_unk00965960 * scale;
   i32 saved = g_unk00ad0bfc;
   g_unk00ad0bfc = 0;
-  if (collection->list == 0 || g_unk00a97d6c.FadeSysFade > 0.0f) {
+  if (collection->list == 0 || g_unk00a97d6c.fade > 0.0f) {
     return;
   }
   const i32 count = collection->count_y;

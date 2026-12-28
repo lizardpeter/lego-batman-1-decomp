@@ -133,7 +133,7 @@ struct CutCharSys;
 struct CutLocSys;
 struct CutRigidSys;
 struct CutTrigSys;
-struct CsTimeScene {
+struct cut_scene_load_s {
   i32 version;  // 0x0
   u8 pad4[4];   // 0x4
   f32 duration; // 0x8
@@ -157,8 +157,8 @@ struct CsTimeScene {
 };
 struct CsTimeInst {
   u8 pad0[0x58];
-  CsTimeScene *scene;
-  CsTimeScene *saved_scene;
+  cut_scene_load_s *scene;
+  cut_scene_load_s *saved_scene;
   u8 pad60[0x90 - 0x60];
   f32 current_frame;
   u8 pad94[4];
@@ -169,7 +169,7 @@ struct CsTimeInst {
 
 // FUNCTION: LEGOBATMAN 0x006c9230
 f32 instNuGCutSceneTimeLeft(CsTimeInst *instance) {
-  CsTimeScene *scene;
+  cut_scene_load_s *scene;
   f32 frames_left;
   f32 time_left = 0.0f;
 
@@ -643,7 +643,7 @@ void CutSceneSwapStreamAsset(SwInstance *instance) {
 
 // FUNCTION: LEGOBATMAN 0x006c98e0
 // from saga-pc nu2api/cutscene_include.cpp
-void copyAnims(CsTimeScene *target, CsTimeScene *source) {
+void copyAnims(cut_scene_load_s *target, cut_scene_load_s *source) {
   i32 i;
   CUT_LOAD_CAMERA_SYSTEM *source_camera = source->camera_system;
   CUT_LOAD_CAMERA_SYSTEM *target_camera = target->camera_system;
@@ -728,7 +728,7 @@ struct HoldScene {
   char pad1[0x20];
   char *filename;
 };
-struct HoldInst {
+struct instnugcutscene_s {
   char pad0[0x58];
   HoldScene *scene;
   char pad1[0x34];
@@ -798,7 +798,7 @@ i32 g_unk0099f194 = -1;
 void Unk_006c9b10(i32 v) { g_unk0099f194 = v; }
 
 // FUNCTION: LEGOBATMAN 0x006c9b20
-void HoldInst::Hold() {
+void instnugcutscene_s::Hold() {
   current_frame = scene->duration - 1.0f;
   Unk_006c8d40(scene->filename);
 }
@@ -806,7 +806,7 @@ void HoldInst::Hold() {
 // FUNCTION: LEGOBATMAN 0x006c9b40
 i32 instNuGCutSceneCharGetStartMtx(CsTimeInst *owner, char *name,
                                    numtx_s *out) {
-  CutCharSys *system = ((CsTimeScene *)owner->scene)->character_system;
+  CutCharSys *system = ((cut_scene_load_s *)owner->scene)->character_system;
   i32 i;
   for (i = 0; i < system->count; ++i) {
     CutChar *character = &system->characters[i];

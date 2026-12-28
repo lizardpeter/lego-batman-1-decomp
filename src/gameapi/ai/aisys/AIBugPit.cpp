@@ -15117,7 +15117,7 @@ void CreepyCrawly::RenderBugs(BugPitData *owner, float speed, nuhspecial_s &sp,
     blk.c = 0;
     blk.b = 0;
     blk.a = 0;
-    SetRndrBlock((Blk8 *)&blk, 1);
+    SetRndrBlock((Unk_029f1920_s *)&blk, 1);
   }
   BugPitDrawMtx mtx;
   NuMtxSetRotationY((numtx_s *)&mtx, yaw + 0x8000);
@@ -15204,12 +15204,12 @@ static __forceinline f32 BugPitRandRange(f32 lo, f32 hi) {
   return v;
 }
 
-// The Unk006bca10Member object at +0x1c, built by FUN_004f6a50.
-struct Unk006bca10Member {
+// The Unk4f6a50 object at +0x1c, built by FUN_004f6a50.
+struct Unk4f6a50 {
   u8 data[0x4ac - 0x1c]; // 0x0
 
-  Unk006bca10Member() { ((Unk006bca10Member *)this)->FUN_004f6a50(); }
-  Unk006bca10Member *FUN_004f6a50();
+  Unk4f6a50() { ((Unk4f6a50 *)this)->FUN_004f6a50(); }
+  Unk4f6a50 *FUN_004f6a50();
 };
 
 struct Unk006bca10Pair {
@@ -15223,7 +15223,7 @@ struct Unk006bca10 {
   Unk006bca10Pair p1;
   i32 f10;
   u8 pad14[8];
-  Unk006bca10Member member;
+  Unk4f6a50 member;
   u8 f4ac;
 
   Unk006bca10();

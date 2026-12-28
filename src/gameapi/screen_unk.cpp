@@ -1058,7 +1058,7 @@ void FUN_005a5470(iptr a, i32 b) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00a97d6c
-Unk_00a97d6c_s g_unk00a97d6c;
+FadeSystem g_unk00a97d6c;
 extern "C" i32 FUN_0073c990(f32 v);
 // FUNCTION: LEGOBATMAN 0x005a5510
 // from saga-pc legoapi/screen.cpp
@@ -1086,15 +1086,15 @@ extern "C" void DrawPauseScreenWipe(void) {
     u32 colours_right[4];
     u32 colours_top[4];
     u32 colours_bottom[4];
-    if (((*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_0 & 3) != 0) {
-      if (((*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_0 & 1) != 0) {
+    if (((*(FadeSystem *)&g_unk00a97d6c).mask & 3) != 0) {
+      if (((*(FadeSystem *)&g_unk00a97d6c).mask & 1) != 0) {
         colours_left[0] = 0x808080;
         colours_left[1] = 0x80808080;
         colours_left[2] = 0x808080;
         colours_left[3] = 0x80808080;
-        x = (i32)((1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade) *
+        x = (i32)((1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade) *
                   10260.0f);
-        u0 = 1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
+        u0 = 1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade;
         width -= x;
         NuRndrGradRectUV2di(x - 0x402, y, 0x402, height, u0 - 0.1f, 0.0f, u0,
                             1.0f, (u32 *)colours_left, pause_rndr_mtl);
@@ -1104,21 +1104,21 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_right[2] = 0x80808080;
         colours_right[3] = 0x808080;
         width =
-            (i32)((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade * 10260.0f);
-        u1 = (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
+            (i32)((*(FadeSystem *)&g_unk00a97d6c).fade * 10260.0f);
+        u1 = (*(FadeSystem *)&g_unk00a97d6c).fade;
         NuRndrGradRectUV2di(width - 0x20, -0xc, 0x402, 0xe08, u1, 0.0f,
                             u1 + 0.1f, 1.0f, (u32 *)colours_right,
                             pause_rndr_mtl);
       }
-    } else if (((*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_0 & 0xc) != 0) {
-      if (((*(Unk_00a97d6c_s *)&g_unk00a97d6c).f_0 & 4) != 0) {
+    } else if (((*(FadeSystem *)&g_unk00a97d6c).mask & 0xc) != 0) {
+      if (((*(FadeSystem *)&g_unk00a97d6c).mask & 4) != 0) {
         colours_top[0] = 0x808080;
         colours_top[1] = 0x808080;
         colours_top[2] = 0x80808080;
         colours_top[3] = 0x80808080;
-        y = (i32)((1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade) *
+        y = (i32)((1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade) *
                   3592.0f);
-        v0 = 1.0f - (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
+        v0 = 1.0f - (*(FadeSystem *)&g_unk00a97d6c).fade;
         height -= y;
         NuRndrGradRectUV2di(-0x20, y - 0x167, 0x2814, 0x167, 0.0f, v0 - 0.1f,
                             1.0f, v0, (u32 *)colours_top, pause_rndr_mtl);
@@ -1128,8 +1128,8 @@ extern "C" void DrawPauseScreenWipe(void) {
         colours_bottom[2] = 0x808080;
         colours_bottom[3] = 0x808080;
         height =
-            (i32)((*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade * 3592.0f);
-        v1 = (*(Unk_00a97d6c_s *)&g_unk00a97d6c).FadeSysFade;
+            (i32)((*(FadeSystem *)&g_unk00a97d6c).fade * 3592.0f);
+        v1 = (*(FadeSystem *)&g_unk00a97d6c).fade;
         NuRndrGradRectUV2di(-0x20, height - 0xc, 0x2814, 0x167, 0.0f, v1, 1.0f,
                             v1 + 0.1f, (u32 *)colours_bottom, pause_rndr_mtl);
       }
@@ -1322,7 +1322,7 @@ void Unk_005a5b40(void) {
 // from saga-pc legoapi/screen.cpp
 // FUNCTION: LEGOBATMAN 0x005a5b50
 extern "C" void HandleStillRender(void) {
-  if (g_unk00a97d34 != 0 && g_unk00a97d6c.f_30 == -1) {
+  if (g_unk00a97d34 != 0 && g_unk00a97d6c.current == -1) {
     NuRndrBeginScene(1);
     if (MainRenderTime < 1.0f) {
       if (back_rgba[0] == back_rgba[1]) {
@@ -1337,11 +1337,11 @@ extern "C" void HandleStillRender(void) {
     NuRndrEndScene();
   }
   if (g_unk00a97d5c != 2 && g_unk00a97d34 != 0 && g_unk00a97d58 != 0 &&
-      g_unk00a97d6c.f_30 == -1) {
+      g_unk00a97d6c.current == -1) {
     DrawStillScreen(g_unk0095f84c);
   }
   if (Paused != 0) {
-    if (g_unk00a97d54 == 0 && g_unk00a97d6c.f_30 == -1) {
+    if (g_unk00a97d54 == 0 && g_unk00a97d6c.current == -1) {
       ScreenGrabNeeded = 1;
     }
   } else if (g_unk00a97d54 != 0) {
@@ -1402,13 +1402,13 @@ extern "C" void DrawFadeScreenWipe(void) {
   u32 colours[4];
 
   NuRndrBeginScene(1);
-  skip_solid = g_unk00a97d6c.FadeSysFade < 0.0f;
+  skip_solid = g_unk00a97d6c.fade < 0.0f;
   width = 0x280;
   height = 0xe0;
-  if ((g_unk00a97d6c.f_0 & 3) != 0) {
-    if ((g_unk00a97d6c.f_0 & 1) != 0) {
-      if (g_unk00a97d6c.f_8 > 0.0f) {
-        edge = g_unk00a97d6c.FadeSysFade;
+  if ((g_unk00a97d6c.mask & 3) != 0) {
+    if ((g_unk00a97d6c.mask & 1) != 0) {
+      if (g_unk00a97d6c.rate > 0.0f) {
+        edge = g_unk00a97d6c.fade;
         colours[0] = 0x80000000u;
         colours[1] = 0;
         colours[2] = 0x80000000u;
@@ -1417,7 +1417,7 @@ extern "C" void DrawFadeScreenWipe(void) {
         width = (i32)(edge * 640.0);
         gradient_position = width;
       } else {
-        edge = 1.0f - g_unk00a97d6c.FadeSysFade;
+        edge = 1.0f - g_unk00a97d6c.fade;
         colours[0] = 0;
         colours[1] = 0x80000000u;
         colours[2] = 0;
@@ -1427,8 +1427,8 @@ extern "C" void DrawFadeScreenWipe(void) {
         gradient_position = (i32)(edge * 640.0 - 64.0);
       }
     } else {
-      if (g_unk00a97d6c.f_8 > 0.0f) {
-        edge = 1.0f - g_unk00a97d6c.FadeSysFade;
+      if (g_unk00a97d6c.rate > 0.0f) {
+        edge = 1.0f - g_unk00a97d6c.fade;
         colours[0] = 0;
         colours[1] = 0x80000000u;
         colours[2] = 0;
@@ -1437,7 +1437,7 @@ extern "C" void DrawFadeScreenWipe(void) {
         width -= x;
         gradient_position = (i32)(edge * 640.0 - 64.0);
       } else {
-        edge = g_unk00a97d6c.FadeSysFade;
+        edge = g_unk00a97d6c.fade;
         colours[0] = 0x80000000u;
         colours[1] = 0;
         colours[2] = 0x80000000u;
@@ -1449,10 +1449,10 @@ extern "C" void DrawFadeScreenWipe(void) {
     }
     NuRndrGradRect2di(gradient_position - 0x10, -0x10, 0x50, 0xf0, colours,
                       g_unk00a97cec);
-  } else if ((g_unk00a97d6c.f_0 & 0xc) != 0) {
-    if ((g_unk00a97d6c.f_0 & 4) != 0) {
-      if (g_unk00a97d6c.f_8 > 0.0f) {
-        edge = g_unk00a97d6c.FadeSysFade;
+  } else if ((g_unk00a97d6c.mask & 0xc) != 0) {
+    if ((g_unk00a97d6c.mask & 4) != 0) {
+      if (g_unk00a97d6c.rate > 0.0f) {
+        edge = g_unk00a97d6c.fade;
         colours[0] = 0x80000000u;
         colours[1] = 0x80000000u;
         colours[2] = 0;
@@ -1461,7 +1461,7 @@ extern "C" void DrawFadeScreenWipe(void) {
         height = (i32)(edge * 224.0);
         gradient_position = height;
       } else {
-        edge = 1.0f - g_unk00a97d6c.FadeSysFade;
+        edge = 1.0f - g_unk00a97d6c.fade;
         colours[0] = 0;
         colours[1] = 0;
         colours[2] = 0x80000000u;
@@ -1471,8 +1471,8 @@ extern "C" void DrawFadeScreenWipe(void) {
         gradient_position = (i32)(edge * 224.0 - 22.0);
       }
     } else {
-      if (g_unk00a97d6c.f_8 > 0.0f) {
-        edge = 1.0f - g_unk00a97d6c.FadeSysFade;
+      if (g_unk00a97d6c.rate > 0.0f) {
+        edge = 1.0f - g_unk00a97d6c.fade;
         colours[0] = 0;
         colours[1] = 0;
         colours[2] = 0x80000000u;
@@ -1481,7 +1481,7 @@ extern "C" void DrawFadeScreenWipe(void) {
         height -= y;
         gradient_position = (i32)(edge * 224.0 - 22.0);
       } else {
-        edge = g_unk00a97d6c.FadeSysFade;
+        edge = g_unk00a97d6c.fade;
         colours[0] = 0x80000000u;
         colours[1] = 0x80000000u;
         colours[2] = 0;
@@ -1522,9 +1522,6 @@ i32 g_unk00a97d3c;
 extern NUMTX numtx_identity;
 void NuFrameBegin(void);
 f32 NuFrameEnd(void);
-struct FadeSystem {
-  void Draw();
-};
 
 // FUNCTION: LEGOBATMAN 0x005a6050
 void FinishLoop(i32 frames) {
@@ -1545,10 +1542,10 @@ void FinishLoop(i32 frames) {
     g_unk00a97d3c = 0;
     return;
   }
-  if (g_unk00a97d6c.f_30 != -1) {
+  if (g_unk00a97d6c.current != -1) {
     do {
       NuFrameBegin();
-      ((FadeSystem *)&g_unk00a97d6c.f_0)->Draw();
+      ((FadeSystem *)&g_unk00a97d6c.mask)->Draw();
       FRAMETIME = NuFrameEnd();
     } while (--frames > 0);
     return;

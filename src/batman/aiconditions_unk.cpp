@@ -4300,7 +4300,7 @@ void FUN_00448540(Ai447fb0System *system) {
       active = controller->on_frames[frame / 32] & (1 << (frame % 32));
       break;
     case 7:
-      if (GizForce_Complete((Giz004875b0 *)controller->target) == 0) {
+      if (GizForce_Complete((GIZFORCE_s *)controller->target) == 0) {
         active = 0;
       }
       break;
@@ -6306,7 +6306,7 @@ void GameAISysReset(AISYS_s *system) {
   InitAICreatures(system);
   ResetAICreatures(system);
   if (WORLD->processor_count != 0)
-    GizmoSysAddGizmos(WORLD->gizmoSys2b0c, (GIZFLOW_s *)WORLD->p2b10, WORLD);
+    GizmoSysAddGizmos(WORLD->gizmoSys2b0c, (GIZFLOW *)WORLD->p2b10, WORLD);
   g_unk0093b108 = g_unk0093b104 = -1;
 }
 
@@ -8680,7 +8680,7 @@ void *Condition_ForceCompleteInit(AISYS_s *sys, char *name,
 // FUNCTION: LEGOBATMAN 0x0044e540
 f32 Condition_ForceComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
-  if (argument != NULL && GizForce_Complete((Giz004875b0 *)argument) != 0)
+  if (argument != NULL && GizForce_Complete((GIZFORCE_s *)argument) != 0)
     return 1.0f;
   return 0.0f;
 }
@@ -9404,7 +9404,7 @@ f32 Condition_ShopActive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x004518f0
 f32 Condition_ScreenWipe(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char *str, void *argument) {
-  if (g_unk00a97d6c.FadeSysFade > 0.0f)
+  if (g_unk00a97d6c.fade > 0.0f)
     return 1.0f;
   return 0.0f;
 }

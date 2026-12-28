@@ -127,6 +127,10 @@ struct ShaderMtlFilterMtl {
   u32 attributes; // 0x40
 };
 
+struct LayerCheck {
+  bool Check(i32 idx);
+};
+
 struct ShaderMtlFilterView {
   ShaderMtlFilterDesc *descriptor; // 0x0
   ShaderMtlFilterMtl *material;    // 0x4
@@ -269,7 +273,6 @@ struct ShaderMtlFilterView {
   bool HasWaterCoefAmplitude() const { return descriptor->vertex.water; }
   bool HasVertexPlant() const { return descriptor->vertex.plant; }
   u8 HasVertexFastBlend() const { return descriptor->vertex.fast_blend; }
-  bool Check(i32 idx);
 };
 
 #define SHADER_FILTER_LAYER_BIT(filter, bit)                                   \
@@ -563,7 +566,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
   }
   if (((PC_SHADER_MATERIAL_FILTER *)filter)->HasLayer(0)) {
     interp.addSymbol("COMBINE_OP_0", "COMBINE_BASE", false);
-    if (((ShaderMtlFilterView *)filter)->Check(0)) {
+    if (((LayerCheck *)filter)->Check(0)) {
       interp.addSymbol("LAYER0_UVSET", "varying_uvSet0", true);
       used_uvs[0] = 1;
       if (filter->descriptor->extra_texture > 0 &&
@@ -580,7 +583,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LAYER1_ALPHA", NULL, false);
       interp.addSymbol("LAYER1_COLORSET", "varying_colorSet1", true);
     }
-    if (((ShaderMtlFilterView *)filter)->Check(1)) {
+    if (((LayerCheck *)filter)->Check(1)) {
       interp.addSymbol("LAYER1_UVSET", uv_names[desc->sampler_indices[2] - 1],
                        true);
       used_uvs[desc->sampler_indices[2] - 1] = 1;
@@ -594,7 +597,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LAYER2_ALPHA", NULL, false);
       interp.addSymbol("LAYER1_COLORSET", "varying_colorSet1", true);
     }
-    if (((ShaderMtlFilterView *)filter)->Check(2)) {
+    if (((LayerCheck *)filter)->Check(2)) {
       interp.addSymbol("LAYER2_UVSET", uv_names[desc->sampler_indices[3] - 1],
                        true);
       used_uvs[desc->sampler_indices[3] - 1] = 1;
@@ -608,7 +611,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LAYER3_ALPHA", NULL, false);
       interp.addSymbol("LAYER1_COLORSET", "varying_colorSet1", true);
     }
-    if (((ShaderMtlFilterView *)filter)->Check(3)) {
+    if (((LayerCheck *)filter)->Check(3)) {
       interp.addSymbol("LAYER3_UVSET", uv_names[desc->sampler_indices[4] - 1],
                        true);
       used_uvs[desc->sampler_indices[4] - 1] = 1;

@@ -1858,7 +1858,8 @@ void Unk_LoadActionIndex(char *filename, char **arena);
 void CharConfig_ConfigureAll(i32 count, nufpcomjmp_s *commands);
 void SetPlayerIDs(i32 id0, i32 id1);
 void Collection_Init(void *a, void *b, Unk640420View *c, u16 count, f32 f);
-void FUN_006404a0(char *name, void *list, COLLECTION_s *collection, i32 flags0,
+struct UnkCollection4f7920;
+void FUN_006404a0(char *name, void *list, UnkCollection4f7920 *collection, i32 flags0,
                   i32 flags1, i32 a, i32 b, i32 count, variptr_u *buffer,
                   variptr_u *buffer_end, i32 c, f32 scale, i32 (*check)(i32));
 i32 Collection_CheckDrivingVehicleFn(i32 id);
@@ -1923,27 +1924,27 @@ void Unk_004f7920() {
   g_unk0096595c = 0.8f;
   Collection_Init((char *)"All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
                   g_unk0096595c);
-  FUN_006404a0("Characters", g_unk009cd804, (COLLECTION_s *)&g_unk009c58b8, 0,
+  FUN_006404a0("Characters", g_unk009cd804, (UnkCollection4f7920 *)&g_unk009c58b8, 0,
                0x4002000, 0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, NULL);
-  FUN_006404a0("Vehicles", NULL, &g_unk009c58d4, 0x2000, 0x4000000, 0, 0, 7,
+  FUN_006404a0("Vehicles", NULL, (UnkCollection4f7920 *)&g_unk009c58d4, 0x2000, 0x4000000, 0, 0, 7,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("Minikits", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c591c), 0x4000000, 0,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c), 0x4000000, 0,
                0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c,
                NULL);
-  FUN_006404a0("Shop", NULL, &(*(COLLECTION_s *)&g_unk009c58ec), 0, 0, 0, 1,
+  FUN_006404a0("Shop", NULL, (UnkCollection4f7920 *)(&(*(COLLECTION_s *)&g_unk009c58ec)), 0, 0, 0, 1,
                0xa, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("DrivingVehicles", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c58a0), 0x2000,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0), 0x2000,
                0x4000000, 0, 0, 4, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckDrivingVehicleFn);
   FUN_006404a0("FloatingVehicles", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5934), 0x2000,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934), 0x2000,
                0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFloatingVehicleFn);
   FUN_006404a0("FlyingVehicles", NULL,
-               (COLLECTION_s *)&(*(COLLECTION_s *)&g_unk009c5904), 0x2000,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904), 0x2000,
                0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFlyingVehicleFn);
   g_unk009c58d4.flags |= 1;
@@ -1970,11 +1971,6 @@ void Unk_004f7920() {
 }
 
 class FadeBase;
-class FadeSystem {
-public:
-  void Init();
-  i32 AddFade(FadeBase *fade);
-};
 class Customiser {
 public:
   static void Configure(char *file, VARIPTR *buffer, VARIPTR *buffer_end, i32 a,
@@ -3813,7 +3809,7 @@ void FUN_004f84b0(void) {
           save_icon_time >= Unk_004f4e70(2.5f) && Text_IsFontLoaded()) {
         if (g_unk009cd0d0 == 0) {
           NewMenuBatte(7, 0, -1);
-          g_unk00a97d6c.FadeSysFade = -1.0f;
+          g_unk00a97d6c.fade = -1.0f;
           g_unk009cd0d0 = 1;
         }
         if (g_unk009cd0d0 == 1 && GameMenuLevel == 0) {

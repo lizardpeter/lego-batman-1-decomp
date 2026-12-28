@@ -573,8 +573,9 @@ void *g_unk00acb084;
 extern void *g_unk00acb7a8;
 
 #include "../nu2api/numath/nurand.h"
+struct HIDOORLEVEL_s;
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
-                          LEVELDATA_s **level);
+                          HIDOORLEVEL_s **level);
 void NewGameMode(void);
 
 // GLOBAL: LEGOBATMAN 0x009630d0
@@ -697,7 +698,7 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
   if (level != NULL && (void *)level != (void *)world->current_level) {
     if (world->area != NULL && (world->area->flags7c & 0x40) &&
         !(level->flags & 0x1000000)) {
-      Hub_ActivateDoorMenu(world, door, (LEVELDATA_s **)&NewLData);
+      Hub_ActivateDoorMenu(world, door, (HIDOORLEVEL_s **)&NewLData);
     } else if (level->area_index == world->area_idx) {
       g_unk00acafd0 = 1;
     }

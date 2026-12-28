@@ -205,7 +205,7 @@ void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0,
                            i32 back0, i32 alternate0, i32 selecting0,
                            i32 active1, i32 select1, f32 alpha1, i32 other1,
                            i32 back1, i32 alternate1, i32 selecting1) {
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     return;
   }
   const i32 last_device = PcInput_GetCtrlStringPlayer();
@@ -424,7 +424,7 @@ void FUN_004dbe70(void) {
   if ((((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
     return;
   }
-  if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+  if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 &&
       MiniCutCam == 0 && g_unk009cae58 == 0 &&
       !(((WorldView04de700 *)WORLD)->f130 != 0 &&
         (((WorldView04de700 *)WORLD)->f130->flags & 0x40) != 0 &&
@@ -452,7 +452,7 @@ void FUN_004dbe70(void) {
     if (DrawMiniKitTime > 0.0f) {
       DrawMiniKitTime -= FRAMETIME;
     }
-    if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+    if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 &&
         (Paused != 0 || NetPaused != 0 || DrawMiniKitTime > 0.0f) &&
         screendump == 0) {
       target = 1.0f;
@@ -478,7 +478,7 @@ void FUN_004dbe70(void) {
       if (DrawRedBrickTime > 0.0f) {
         DrawRedBrickTime -= FRAMETIME;
       }
-      if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+      if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 &&
           (Paused != 0 ||
            (NetPaused != 0 &&
             (g_unkaca420 != 0 ||
@@ -498,7 +498,7 @@ void FUN_004dbe70(void) {
       if (DrawBuildUpTime > 0.0f) {
         DrawBuildUpTime -= FRAMETIME;
       }
-      if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+      if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 &&
           (Paused != 0 || NetPaused != 0 || DrawBuildUpTime > 0.0f ||
            g_unk00ab0854 != 0) &&
           screendump == 0) {
@@ -562,7 +562,7 @@ void FUN_004dbe70(void) {
   if (DrawCoinTotalTime > 0.0f) {
     DrawCoinTotalTime -= FRAMETIME;
   }
-  if (g_unk00a97d6c.FadeSysFade == 0.0f && CUTSTOPGAME == 0 &&
+  if (g_unk00a97d6c.fade == 0.0f && CUTSTOPGAME == 0 &&
       (Paused != 0 || NetPaused != 0 || DrawCoinTotalTime > 0.0f) &&
       screendump == 0) {
     target = 1.0f;
@@ -655,7 +655,7 @@ void Text_MakeScore(u32 score, char *text);
 static i32 FUN_004dd750(i32 source, i32 hide_target) {
   char text[64];
   char auxiliary[64];
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     return 0;
   }
   if ((((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
@@ -1136,7 +1136,7 @@ void FUN_004de8f0(i32 paused) {
   i32 player;
   char text[256];
   char auxiliary[128];
-  if (g_unk00a97d6c.FadeSysFade != 0.0f ||
+  if (g_unk00a97d6c.fade != 0.0f ||
       (((WorldView04de700 *)WORLD)->f12c->flags & 2) == 0) {
     return;
   }
@@ -1225,7 +1225,7 @@ void FUN_004de8f0(i32 paused) {
                     (u8)HudPausePromptGreen, HudPausePromptBlue, width, 1, NULL,
                     0, flash_alpha);
       }
-      if (paused == 0 && g_unk00a97d6c.FadeSysFade == 0.0f &&
+      if (paused == 0 && g_unk00a97d6c.fade == 0.0f &&
           (object->b1fc & 0x80) != 0) {
         u32 multiplier = Cheat_MultiplyScore(1);
         if (multiplier > 1) {
@@ -1438,7 +1438,7 @@ extern HEARTPOS_s g_unk009606f8;
 static i32 FUN_004dfc30(GameObject_s *obj, GameObject_s *other) {
   f32 alpha;
   if (obj != 0 && obj->b257 == 0 && (obj->b1fc & 0x80) == 0) {
-    if (g_unk00a97d6c.FadeSysFade == 0.0f) {
+    if (g_unk00a97d6c.fade == 0.0f) {
       alpha = g_unk009ccae0 != 0 ? 1.0f : statstime;
       if (other != 0) {
         FUN_0061f8f0(obj->type15b0, 0, -g_unk009606c4 * 0.5, g_unk009606c0,
@@ -1512,7 +1512,7 @@ void FUN_004dfe30(i16 *targets, char *defeated, f32 *values, i32 count,
   f32 offset;
   f32 x;
   f32 y;
-  if (g_unk00a97d6c.FadeSysFade != 0.0f || count <= 0) {
+  if (g_unk00a97d6c.fade != 0.0f || count <= 0) {
     return;
   }
   memset(row_counts, 0, sizeof(row_counts));
@@ -1554,7 +1554,7 @@ void FUN_004e05c0(i16 *targets, u8 *dimmed, f32 *values, i32 count) {
   f32 offset;
   f32 x;
   i32 i;
-  if (g_unk00a97d6c.FadeSysFade != 0.0f || count <= 0) {
+  if (g_unk00a97d6c.fade != 0.0f || count <= 0) {
     return;
   }
   size = g_unk009606c4 * g_unk00943878;
@@ -1606,7 +1606,7 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset,
     }
     return;
   }
-  if (g_unk00a97d6c.FadeSysFade != 0.0f) {
+  if (g_unk00a97d6c.fade != 0.0f) {
     return;
   }
   icon_scale = g_unk009606c4 * g_unk00943878;
@@ -1682,7 +1682,7 @@ void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count,
   f32 x;
   f32 step;
   f32 icon_scale;
-  if (g_unk00a97d6c.FadeSysFade == 0.0f && count > 0) {
+  if (g_unk00a97d6c.fade == 0.0f && count > 0) {
     if (special != 0 && NuSpecialExistsFn((nuhspecial_s *)special) != 0) {
       has_special = 1;
     }
@@ -1735,7 +1735,7 @@ void FUN_004e0af0(i32 value, i32 flag, i32 reset) {
     g_unk00943890 = 2.0f;
   }
   g_unk00943890 = SeekLinearF(g_unk00943890, 1.0f, FRAMETIME + FRAMETIME);
-  if (g_unk00a97d6c.FadeSysFade == 0.0f) {
+  if (g_unk00a97d6c.fade == 0.0f) {
     if (g_unk00943894 < 1.0f) {
       g_unk00943894 = g_unk00943894 + (FRAMETIME + FRAMETIME);
       if (g_unk00943894 > 1.0f) {
@@ -1773,11 +1773,6 @@ void InitPanel(i32 flag) {
   PANEL3DMULY = (f32)(224.0 / (224.0 / h * g_unk00943798));
 }
 
-class FadeSystem {
-public:
-  void Update();
-  void Draw();
-};
 struct Unk4e2520Disp {
   virtual void v0();
   virtual void v1();
@@ -2057,7 +2052,7 @@ void DrawPanel(void) {
             Text3DEx(text, 0.0f, g_unk0094385c + g_unk00943860, 1.0f, scale,
                      scale, scale, 0, 255, 255, 255, 48);
           }
-          if (g_unk00a97d6c.FadeSysFade == 0.0f && (LEVEL->flags & 2) != 0) {
+          if (g_unk00a97d6c.fade == 0.0f && (LEVEL->flags & 2) != 0) {
             y = -((STATSPOSY - g_unk0094380c) *
                       NuSinApprox((i32)(statstime * 16384.0)) +
                   g_unk0094380c);

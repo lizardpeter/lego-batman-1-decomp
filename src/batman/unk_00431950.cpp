@@ -1582,7 +1582,7 @@ void FUN_00433e00(char *obj) {
   if (VehicleArea != 0 && g_unk00ab0938 != 0) {
     return;
   }
-  if (g_unk00a97d6c.FadeSysFade == 0.0f && (*(u8 *)(obj + 0x1fc) & 0x80)) {
+  if (g_unk00a97d6c.fade == 0.0f && (*(u8 *)(obj + 0x1fc) & 0x80)) {
     if (*(f32 *)(obj + 0x120c) > 0.0f) {
       if (*(f32 *)(obj + 0x120c) >= 2.0f ||
           NuFmod(*(f32 *)(obj + 0x120c), 0.4f) >= (f64)0.2f) {

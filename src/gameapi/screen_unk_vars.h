@@ -5,25 +5,10 @@
 
 #include "../nu2api/nucore/common.h"
 #include "gameapi_types.h"
+#include "fade_unk.h"
 
-typedef struct Unk_00a97d6c_s { // size 0x38
-  union {
-    u8 f_0; // 0x0
-    i32 f0; // 0x0
-  };
-  f32 FadeSysFade; // 0x4
-  f32 f_8;         // 0x8
-  u8 pad_c[0x30 - 0xc];
-  i32 f_30; // 0x30
-  i32 f_34; // 0x34
-
-  i32 SetFade(FADETYPE const &type, u32 frames);
-  void SetStage(char stage);
-  void Update();
-  void Draw();
-} Unk_00a97d6c_s;
 // GLOBAL: LEGOBATMAN 0x00a97d6c
-extern Unk_00a97d6c_s g_unk00a97d6c;
+extern FadeSystem g_unk00a97d6c;
 
 typedef struct GameFog_vars { // size 0x40
   f32 colour_channels[4];     // 0x0
