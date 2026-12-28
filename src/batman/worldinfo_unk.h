@@ -216,13 +216,13 @@ struct AISYS_s;
 struct APIOBJECTSYS_s;
 struct GIZTURRETSYS_s;
 struct LEVELDATA_s;
-struct GravityLevel;
-struct PooLevObj;
-struct Unk4cd9a0Area;
-struct Unk4cd9a0Sys;
-struct VehicleSplines;
-struct JSockSys;
-struct TechnoHoldEffects;
+struct LEVELDATA_s;
+struct LEVEL_OBJECT_RUNTIME_s;
+struct AREADATA_s;
+struct APIDEBRISSYS_s;
+struct Unk41a080Splines;
+struct SOCKSYS_s;
+struct APIDEBRISSYS_s;
 struct TechnoTarget_s;
 struct WORLDINFO_s {
   union {
@@ -274,14 +274,14 @@ struct WORLDINFO_s {
     char pad[0xd0];
     f32 fd0;
   } *f12c_12c__; // 0x12c
-    GravityLevel *level; // 0x12c
+    LEVELDATA_s *level; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
     char *area_130; // 0x130
     i32 level2; // 0x130
     void *area_130___; // 0x130
-    Unk4cd9a0Area *area_130_; // 0x130
+    AREADATA_s *area_130_; // 0x130
     u8 *p130; // 0x130
   };
   CutLevelProgress *level_progress; // 0x134
@@ -291,8 +291,8 @@ struct WORLDINFO_s {
     char *p138_138_; // 0x138
     i32 i138; // 0x138
     APIDEBRISSYS_s *game_debris_sys_138; // 0x138
-    Unk4cd9a0Sys *sys; // 0x138
-    TechnoHoldEffects *effects; // 0x138
+    APIDEBRISSYS_s *sys; // 0x138
+    APIDEBRISSYS_s *effects; // 0x138
   };
   union {
     void *part_debris; // 0x13c
@@ -332,7 +332,7 @@ struct WORLDINFO_s {
     DynSockSys *sock_sys_29cc; // 0x29cc
     SockSlotView **slots_29cc; // 0x29cc
     void *sock_sys_29cc_; // 0x29cc
-    JSockSys *sock_sys_29cc__; // 0x29cc
+    SOCKSYS_s *sock_sys_29cc__; // 0x29cc
   };
   union {
     struct Unk_WorldApiObjSys *api_object_sys; // 0x29d0, APIOBJECTSYS_s
@@ -374,7 +374,7 @@ struct WORLDINFO_s {
     u8 *specials; // 0x2b04, 0x10 per special
     char *items; // 0x2b04
     Parallax004afd60 *parallax; // 0x2b04
-    PooLevObj *lev_objs_2b04; // 0x2b04
+    LEVEL_OBJECT_RUNTIME_s *lev_objs_2b04; // 0x2b04
   };
   union {
     u8 pad6[0x2b0c - 0x2b08]; // 0x2b08
@@ -382,7 +382,7 @@ struct WORLDINFO_s {
     Unk41a080Splines *splines; // 0x2b08
     i32 *table_2b08_; // 0x2b08
     CamObj00611d20 **table_2b08__; // 0x2b08
-    VehicleSplines *splines_2b08; // 0x2b08
+    Unk41a080Splines *splines_2b08; // 0x2b08
   };
   union {
     GIZMOSYS_s *gizmoSys2b0c; // 0x2b0c

@@ -54,6 +54,7 @@ struct Unk631040Obj {
 #include "gameobject_unk.h"
 #include "characterdata_s.h"
 #include "pushcharacter.h"
+#include "../batman/torpedopacket_s.h"
 
 // FUNCTION: LEGOBATMAN 0x00631040
 void Unk631040(Unk631040Obj *obj, f32 *m, nuvec_s *out) {
@@ -509,20 +510,14 @@ i32 FUN_00631c30(Unk631c30Obj *o) {
   return 0;
 }
 
-struct Anim631c70 {
-  u8 n;
-  char pad1[0x13];
-  i32 a[5];
-  i32 b[16];
-};
 // FUNCTION: LEGOBATMAN 0x00631c70
 void FUN_00631c70(GameObject_s *obj) {
   obj->flags1310 &= ~8u;
   obj->yaw58 = obj->move_angle = obj->u246 = obj->yaw58 + 0x8000;
   if (obj->anim_114c) {
-    for (i32 i = 0; i < obj->anim_114c->n; i++) {
-      obj->anim_114c->a[i] += 0x8000;
-      i32 *q = &obj->anim_114c->a[i];
+    for (i32 i = 0; i < obj->anim_114c->count; i++) {
+      obj->anim_114c->data[i] += 0x8000;
+      i32 *q = &obj->anim_114c->data[i];
       obj->anim_114c->b[i] = 0x8000 - obj->anim_114c->b[i];
     }
   }

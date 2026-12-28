@@ -2023,12 +2023,6 @@ extern f32 cointotaltime;
 
 extern f32 statstime;
 
-struct HubResetAreaData {
-  u8 pad0[0x84];
-  u8 area; // 0x84
-  u8 pad85[0x8e - 0x85];
-  i8 episode; // 0x8e
-};
 struct HubResetGizObj {
   u8 pad0[0xc8];
   u32 flags; // 0xc8
@@ -2075,13 +2069,13 @@ void Hub_Reset(WORLDINFO_s *wi) {
     NuSpecialFind(wi->scn140, &on, name, 1);
     NuSPrintf(name, "%s_off", h->camera);
     NuSpecialFind(wi->scn140, &off, name, 1);
-    HubResetAreaData *data = h->areadata_20;
+    AREADATA_s *data = h->areadata_20;
     char *save = ((char *)Game_);
-    if (data && !*(save + data->area * 12 + 0x77db)) {
+    if (data && !*(save + data->index * 12 + 0x77db)) {
       NuSpecialSetVisibility(&on, 0);
       NuSpecialSetVisibility(&off, 1);
     } else if (h->areadata_20 &&
-               *(((char *)Game_) + h->areadata_20->area * 12 + 0x77db)) {
+               *(((char *)Game_) + h->areadata_20->index * 12 + 0x77db)) {
       NuSpecialSetVisibility(&on, 1);
       NuSpecialSetVisibility(&off, 0);
     }
@@ -2164,15 +2158,15 @@ void Hub_Reset(WORLDINFO_s *wi) {
     if (h->gizmo_ptr) {
       HubResetGizObj *obj = h->gizmo_ptr->obj;
       i32 visible;
-      if (h->areadata_20->episode != -1) {
-        if (Episode_CountOpenAreas(h->areadata_20->episode, h->areadata_20->area)) {
+      if (h->areadata_20->b8e != -1) {
+        if (Episode_CountOpenAreas(h->areadata_20->b8e, h->areadata_20->index)) {
           obj->flags &= ~0x4000;
           visible = 1;
         } else {
           obj->flags |= 0x4000;
           visible = 0;
         }
-      } else if (*(((char *)Game_) + h->areadata_20->area * 12 + 0x77da)) {
+      } else if (*(((char *)Game_) + h->areadata_20->index * 12 + 0x77da)) {
         obj->flags &= ~0x4000;
         visible = 1;
       } else {
@@ -5880,7 +5874,7 @@ void Hub_Update(WORLDINFO_s *world) {
       if (areas[i].areadata_20 != 0 && areas[i].gizmo_ptr != 0 &&
           GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)areas[i].gizmo_ptr, 1,
                          0)) {
-        active = areas[i].areadata_20->area;
+        active = areas[i].areadata_20->index;
         break;
       }
     }
@@ -5888,7 +5882,7 @@ void Hub_Update(WORLDINFO_s *world) {
     if (active != -1) {
       for (; areas[i].area != 0; i++) {
         if (areas[i].gizmo_ptr != 0 && areas[i].areadata_20 != 0 &&
-            areas[i].areadata_20->area != active) {
+            areas[i].areadata_20->index != active) {
           areas[i].gizmo_ptr->obj->flags |= 0x4000;
         }
       }
@@ -5933,7 +5927,7 @@ void Hub_Update(WORLDINFO_s *world) {
   if (areas != 0 && g_unk00a97d6c.FadeSysFade == 0.0f) {
     for (; areas[i].area != 0; i++) {
       if (areas[i].areadata_20 != 0 &&
-          HUB_SAVE_AREA(areas[i].areadata_20->area, 2) != 0 &&
+          HUB_SAVE_AREA(areas[i].areadata_20->index, 2) != 0 &&
           areas[i].camera_gizmo != 0 &&
           GizmoGetOutput(world->gizmoSys2b0c, (GIZMO_s *)areas[i].camera_gizmo, 1,
                          0)) {
@@ -5944,7 +5938,7 @@ void Hub_Update(WORLDINFO_s *world) {
             (HUB_IS_PLAYER(Player[1]) && Player[1]->b24d != 0 &&
              NuVecXZDistSqr(&Player[1]->position, &anchor->position, 0) <
                  0.09f)) {
-          active = areas[i].areadata_20->area;
+          active = areas[i].areadata_20->index;
           break;
         }
       }

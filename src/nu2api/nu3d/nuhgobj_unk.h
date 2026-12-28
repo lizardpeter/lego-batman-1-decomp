@@ -16,7 +16,7 @@ typedef struct NUHGOBJ_RENDER_PART { // size 0x14
   nuhspecial_s *alternate_smooth;    // 0x10
 } NUHGOBJ_RENDER_PART;
 
-struct Unk73ab20Part;
+struct NUHGOBJ_RENDER_PART;
 typedef struct NUHGOBJ_EVAL {               // size 0x1c4
   u8 pad_0[0xc - 0x0];
   struct numtl_s **materials; // 0xc
@@ -40,7 +40,7 @@ typedef struct NUHGOBJ_EVAL {               // size 0x1c4
   i32 render_count; // 0x190
   union {
     NUHGOBJ_RENDER_PART *render_parts; // 0x194
-    Unk73ab20Part *parts; // 0x194
+    NUHGOBJ_RENDER_PART *parts; // 0x194
   };
   u8 pad_198[0x19c - 0x198];
   union {

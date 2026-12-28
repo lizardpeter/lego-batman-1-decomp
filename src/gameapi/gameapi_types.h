@@ -36,12 +36,16 @@ struct APIDEBRISENTRY_s {
 
 struct APIDEBRISENTRY_s;
 struct Unk43d9d0Fx;
+struct Unk4cd9a0Ent;
+struct TechnoHoldEffect;
 struct APIDEBRISSYS_s {
   i32 named_count; // 0x0
   i32 capacity; // 0x4
   union {
     APIDEBRISENTRY_s *entries; // 0x8
     Unk43d9d0Fx *p8; // 0x8
+    Unk4cd9a0Ent *ent; // 0x8
+    TechnoHoldEffect *list; // 0x8
   };
 };
 

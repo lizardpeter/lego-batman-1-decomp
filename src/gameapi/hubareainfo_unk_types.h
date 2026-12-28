@@ -8,7 +8,7 @@
 struct GIZMO_s;
 struct AREADATA_s;
 struct nugspline_s;
-struct HubResetAreaData;
+struct AREADATA_s;
 struct GIZMO_s;
 struct nugspline_s;
 // 0x40 bytes, terminated by a NULL area name.
@@ -28,7 +28,7 @@ typedef struct HUBAREAINFO_s {
   u8 pad_1e[0x20 - 0x1e];
   union {
     AREADATA_s *areadata; // 0x20
-    HubResetAreaData *areadata_20; // 0x20
+    AREADATA_s *areadata_20; // 0x20
   };
   GIZMO_s *gizmo_ptr; // 0x24
   union {

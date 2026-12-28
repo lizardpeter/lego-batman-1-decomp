@@ -19,8 +19,8 @@ struct APICHARACTERMODEL;
 struct CHARACTERMODEL_s;
 struct CHARACTERMODEL_s;
 struct CHARACTERDATA_s;
-struct CharItemsEntry;
-struct Unk4ce100Model;
+struct CHARACTERDATA_s;
+struct CHARACTERMODEL_s;
 struct APICHARSYS_s {
   union {
     u8 pad0[0x1c]; // 0x0
@@ -43,7 +43,7 @@ struct APICHARSYS_s {
     };
     struct {
       u8 pad_0__[0x18 - 0x0];
-      Unk4ce100Model *models_18_; // 0x18
+      CHARACTERMODEL_s *models_18_; // 0x18
     };
   };
   union {
@@ -53,7 +53,7 @@ struct APICHARSYS_s {
   union {
     CHARACTERDATA_s *char_data; // 0x20
     Unk43d6a0Data *char_data_20__; // 0x20
-    CharItemsEntry *chars_20; // 0x20
+    CHARACTERDATA_s *chars_20; // 0x20
   };
   union {
     void *animations; // 0x24

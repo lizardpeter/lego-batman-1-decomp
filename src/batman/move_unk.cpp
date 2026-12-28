@@ -122,6 +122,7 @@
 #include "isaliveaiunk_s.h"
 #include "../gameapi/charconfig_runtime_s.h"
 #include "../gameapi/bolt_unk.h"
+#include "socksys_s.h"
 
 static i16 NuASin(f32 sin);
 
@@ -134,7 +135,7 @@ struct JModel;
 struct CHARCONFIG_RUNTIME_s;
 struct CHARACTERDATA_s;
 struct JSock;
-struct JSockSys;
+struct SOCKSYS_s;
 struct WORLDINFO_s;
 struct GameObject_s;
 struct bolt_s;
@@ -184,9 +185,6 @@ struct JSock {
   f32 vertical_scale;         // 0x7c
   u32 pad80[65];
 };
-struct JSockSys {
-  JSock *socks; // 0x0
-};
 struct JForce {
   u32 pad0[4];
   nuvec_s file_position; // 0x10
@@ -201,7 +199,7 @@ struct CHARACTERDATA_s;
 struct CHARACTERMODEL_s;
 struct Unk_GameObject112c;
 struct CHARACTERMODEL_s;
-struct Unk4d1100Bolt;
+struct bolt_s;
 struct CHARACTERDATA_s;
 struct IconDrawName;
 struct Unk4d1100Part;
@@ -388,16 +386,6 @@ struct Unk4b8690Inner {
   };
   f32 f11c; // 0x11c
 };
-struct Unk4b8690Mid {
-  union {
-    char pad0[0x24]; // 0x0
-    struct {
-      u8 pad_0[0x4 - 0x0];
-      u32 f_4; // 0x4
-    };
-  };
-  Unk4b8690Inner *f24; // 0x24
-};
 
 struct Unk4b8420Inner {
   char pad0[0x28];
@@ -552,7 +540,7 @@ static i32 IsAFallAnim(i32 animation) {
 f32 FUN_004b8690(GameObject_s *o) {
   if (o->character_context == 0x2a) {
     f32 v;
-    Unk4b8690Inner *in = o->f54_54->f24;
+    Unk4b8690Inner *in = o->f54_54->f24_24_;
     if (*(u32 *)((char *)in + 0x14c) & 0x8000) {
       v = NuSinApprox(0x4000 - (i32)((1.0f - o->f98c / o->f998) * -16384.0));
     } else {
@@ -568,7 +556,7 @@ f32 FUN_004b8690(GameObject_s *o) {
     f32 s = NuSinApprox(0x4000 - (i32)(t * -65536.0));
     f32 w = 1.0f - s;
     f32 w2 = w * 0.5;
-    return w2 * o->f54_54->f24->f11c;
+    return w2 * o->f54_54->f24_24_->f11c;
   }
   return 0.0f;
 }
@@ -845,7 +833,7 @@ f32 FUN_004b92d0(GameObject_s *object) {
   if (index == -1) {
     return 0.0f;
   }
-  sock = &world->sock_sys_29cc__->socks[index];
+  sock = &world->sock_sys_29cc__->socks_0[index];
   if ((u8)object->candidate_count > 1) {
     return 0.0f;
   }
@@ -1362,11 +1350,6 @@ struct VehiclePadAnim {
   u8 pad0[0x18];
   u8 flags; // 0x18
 };
-struct VehicleSplines {
-  u8 pad0[0x40];
-  struct nugspline_s *outside; // 0x40
-  struct nugspline_s *inside;  // 0x44
-};
 struct Unk5e5a20Obj;
 struct Unk_GameObject112c;
 struct GameObject_s;
@@ -1775,7 +1758,7 @@ void FUN_004ba1a0(GameObject_s *obj) {
         object->f1254 = object->f988;
         ratio = 1.0f;
         if (VEHICLE_WORLD->area_130___ != NULL &&
-            VEHICLE_WORLD->area_130___ == (*(struct Unk4cd9a0Area **)&g_unk009ca8d8) &&
+            VEHICLE_WORLD->area_130___ == (*(struct AREADATA_s **)&g_unk009ca8d8) &&
             object->b24c_24c == 0xff &&
             object->character_data->runtime->run_speed < 4.0f) {
           ratio = 4.0f / object->character_data->runtime->run_speed;
@@ -3490,18 +3473,9 @@ struct Unk4be910Config {
   i32 pad0;
   u8 flags; // 0x4
 };
-struct Unk4be910Model {
-  i32 pad0[2];
-  Unk4be910Config **animation_configs; // 0x8
-  void **model_data_b;                 // 0xc
-};
 struct Unk4be910GameChar {
   char pad0[0x1d8];
   u16 coin_value; // 0x1d8
-};
-struct Unk4be910CharData {
-  char pad0[0x24];
-  Unk4be910GameChar *game_character; // 0x24
 };
 
 // FUNCTION: LEGOBATMAN 0x004be910
@@ -3594,7 +3568,7 @@ void FUN_004be910(GameObject_s *obj) {
       object->b9d9 = 1;
       if (object->character_model_50_->model_data_b[object->s9d0] !=
               0 &&
-          (object->character_model_50_->animation_configs[object->s9d0]
+          (object->character_model_50_->animation_configs_8[object->s9d0]
                ->flags &
            2) == 0) {
         object->f98c =
@@ -3629,7 +3603,7 @@ void FUN_004be910(GameObject_s *obj) {
     return;
   }
   if (BonusArea != 0) {
-    coins = object->character_data_54___->game_character->coin_value;
+    coins = object->character_data_54___->game_character_24__->coin_value;
   } else if (Cheat_IsOn(&Cheat[18]) != 0) {
     coins = 350;
   }
@@ -4021,10 +3995,6 @@ void ReleaseEat(GameObject_s *o_) {
 struct Unk4bfe50Cls {
   char pad0[0x138];
   i32 f138;
-};
-struct Unk4bfe50Mid {
-  char pad0[0xc];
-  Unk4bfe50Cls *p0c;
 };
 
 // FUNCTION: LEGOBATMAN 0x004bf930
@@ -4586,10 +4556,6 @@ void SetBallooningHeight(GameObject_s *p, f32 v) {
     p->f988 = v;
 }
 
-struct Unk4c0de0Slots {
-  u32 pad0[5];
-  u32 slots[1]; // 0x14
-};
 struct AddPartParams;
 struct Unk_0095e070_s;
 
@@ -4610,7 +4576,7 @@ void LetGoOfBalloon(GameObject_s *o) {
   if (k == -1) {
     return;
   }
-  if (o->p50_50__->slots[k] == 0) {
+  if (o->p50_50__->slots_14[k] == 0) {
     return;
   }
   nuvec_s vc[2];
@@ -4938,10 +4904,6 @@ struct Unk4c1900Cfg {
   i32 f68;
   i32 f6c;
   i32 f70;
-};
-struct Unk4c1900A {
-  char pad0[0xc];
-  Unk4c1900Cfg *c;
 };
 
 // FUNCTION: LEGOBATMAN 0x004c1900
@@ -5426,10 +5388,6 @@ struct PunchType {
     };
   };
   u32 flags14c; // 0x14c
-};
-struct PunchData {
-  char pad0[0x24 - 0x0];
-  PunchType *type; // 0x24
 };
 
 // FUNCTION: LEGOBATMAN 0x004c2340
@@ -5973,7 +5931,7 @@ struct Unk4c51b0 {
 
 // FUNCTION: LEGOBATMAN 0x004b87f0
 f32 FUN_004b87f0(char *p) {
-  if ((((GameObject_s *)p)->f54_54->f_4 & 0x2000) &&
+  if ((((GameObject_s *)p)->f54_54->model_flags & 0x2000) &&
       !(WorldInfo_CurrentlyActive()->current_level->flags &
         0x40000)) {
     f32 v = FUN_004b8690((GameObject_s *)p);
@@ -5986,7 +5944,7 @@ f32 FUN_004b87f0(char *p) {
         char *w = ((WORLDINFO_s *)WORLD)->p12c_12c;
         if (((LEVELDATA_s *)w)->hover_height != 0.0f)
           return lo + ((LEVELDATA_s *)w)->hover_height + v;
-        return lo + ((GameObject_s *)p)->f54_54->f24->f_bc +
+        return lo + ((GameObject_s *)p)->f54_54->f24_24_->f_bc +
                v;
       }
       return 2000000.0f;
@@ -6050,15 +6008,8 @@ struct StreakData {
   u8 variant;           // 0x22b
 };
 
-struct StreakCharData {
-  u32 pad0[9];
-  StreakData *game_character; // 0x24
-};
 
 
-struct StreakPad {
-  struct nupad_s *bound_pad;
-};
 
 
 
@@ -6165,7 +6116,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
              (info->colour[2] << 16);
     if (object->b254 != 0) {
       length = StreakTimeFloatFromChar(
-          object->character_data_54->game_character->streak_time[streak_blade]);
+          object->character_data_54->game_character_24->streak_time[streak_blade]);
       FUN_005d7a10(points, length, packed, &object->streaks[streak_blade][0], 0,
                    object);
       if (object->reflection_enabled != 0 &&
@@ -6194,7 +6145,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
              FUN_00426f80((Unk426f80Obj *)object)) {
     effect = BladeTypes[3].hit_effect;
   }
-  data = object->character_data_54->game_character;
+  data = object->character_data_54->game_character_24;
   if (data->variant == 6 && object->context_id == 5 &&
       object->b9d8 == 2 && object->s9d0 == 0x34 &&
       object->character_model_50->poi[4] != NULL) {
@@ -6266,7 +6217,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
               0) {
         continue;
       }
-      if ((target->character_data_54->game_character->flags_13c & 0x8000) != 0) {
+      if ((target->character_data_54->game_character_24->flags_13c & 0x8000) != 0) {
         continue;
       }
       if (DAT_00965618 == 0 && (object->flags1414 & 0x4000) == 0 &&
@@ -6293,7 +6244,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
         }
         if ((object->b131e & 1) != 0) {
           if (!target->dont_push &&
-              (target->character_data_54->game_character->flags_13c & 0x1040) ==
+              (target->character_data_54->game_character_24->flags_13c & 0x1040) ==
                   0) {
             f32 maximum_speed;
             f32 magnitude_squared;
@@ -6306,14 +6257,14 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
             }
             NuVecNorm(&difference, &difference);
             target->movement_direction_x =
-                target->character_data_54->game_character->walk_speed *
+                target->character_data_54->game_character_24->walk_speed *
                     difference.x +
                 target->velocity.x;
             target->movement_direction_z =
                 target->velocity.z +
-                (target->character_data_54->game_character->walk_speed *
+                (target->character_data_54->game_character_24->walk_speed *
                  difference.z);
-            maximum_speed = target->character_data_54->game_character->run_speed;
+            maximum_speed = target->character_data_54->game_character_24->run_speed;
             magnitude_squared =
                 target->movement_direction_x * target->movement_direction_x +
                 target->movement_direction_z * target->movement_direction_z;
@@ -7177,10 +7128,6 @@ struct Unk4c6e90Info {
   char i208;
   char i209;
 };
-struct Unk4c6e90Mid {
-  char pad0[0x24];
-  Unk4c6e90Info *p24;
-};
 
 struct Unk4c6e90V3 {
   i32 a, b, c;
@@ -7523,14 +7470,6 @@ struct Unk004caa70Lim {
   f32 ac;
   f32 b0;
 };
-struct Unk004caa70Inner {
-  char pad0[0x24];
-  Unk004caa70Lim *lim;
-};
-struct Unk004caa70Tbl {
-  char pad0[0xc];
-  i32 *table;
-};
 
 struct nuhspecial_s;
 typedef numtx_s DrawMtx;
@@ -7569,7 +7508,7 @@ static void Unk004caa70Pick(GameObject_s *self, f32 x, i32 flag) {
   } else {
     self->requested_anim = self->f_1632;
   }
-  for (i32 i = 0; self->tbl->table[self->requested_anim] == 0 && i < 3; i++) {
+  for (i32 i = 0; self->tbl->tab[self->requested_anim] == 0 && i < 3; i++) {
     if (self->requested_anim == self->s0) {
       self->requested_anim = self->s1;
     } else if (self->requested_anim == self->s1) {
@@ -9969,6 +9908,7 @@ void MoveBeastStartFallKeep(GameObject_s *object) { BeastStartFallCode(object); 
 #include "unk4b5f50mid.h"
 #include "drawbeamp8.h"
 #include "apicharsys_s.h"
+#include "../gameapi/area_unk.h"
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -9984,21 +9924,7 @@ struct Unk4cd9a0Ent {
   char pad130[0x528 - 0x130];
   i32 f528; // 0x528, tractor beam debris effect
 };
-struct Unk4cd9a0Sys {
-  char pad0[8];
-  Unk4cd9a0Ent *ent;
-};
-struct PooLevObj {
-  nuhspecial_s special; // 0x00
-  i16 platform_id;      // 0x0c
-  u8 active;            // 0x0e
-  u8 pad0f;
-};
-struct Unk4cd9a0Area {
-  u8 pad0[0x7c];
-  u8 flags; // 0x7c, bit 0: vehicle area
-};
-struct GravityLevel;
+struct LEVELDATA_s;
 extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
 
@@ -10010,14 +9936,6 @@ struct PooGameCharData {
   u32 flags148; // 0x148
   u8 pad14c[0x21b - 0x14c];
   i8 poo_locator; // 0x21b
-};
-struct PooTopData {
-  u8 pad0[0x24];
-  PooGameCharData *game_character; // 0x24
-};
-struct PooModel {
-  u8 pad0[0x14];
-  void *points_of_interest[1]; // 0x14
 };
 struct AddPartParams;
 struct Unk_0095e070_s;
@@ -10034,7 +9952,7 @@ static void FUN_004ccf50(GameObject_s *object) {
   if (g_unk00963240 != -1 &&
       ((WORLDINFO_s *)WORLD)->lev_objs_2b04[g_unk00963240].active != 0) {
     nuvec_s position;
-    i32 locator = object->data_54_->game_character->poo_locator;
+    i32 locator = object->data_54_->game_character_24_->poo_locator;
     if (locator != -1 && object->model_50___->points_of_interest[locator] != 0) {
       position = *(nuvec_s *)((f32 *)&object->joint_matrices[locator] + 12);
     } else {
@@ -10106,7 +10024,7 @@ static void FUN_004ccf50(GameObject_s *object) {
         }
       }
     } else if ((object->p112c->buttons8 & ((u32)GAMEPAD_SPECIAL)) != 0 &&
-               (object->data_54_->game_character->flags148 & 0x800) != 0 &&
+               (object->data_54_->game_character_24_->flags148 & 0x800) != 0 &&
                object->context_id == -1 && object->ground_flags != 0 &&
                (object->b1fc & 0x80) != 0 &&
                (Cheat_IsOn(&Cheat[1]) || Cheat_IsOn(&Cheat[11]))) {
@@ -10173,10 +10091,6 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 void FUN_004cdb70(GameObject_s *o, void *p);
 extern f32 g_942e40;
 
-struct SmartBombCharData {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-};
 struct GAMECAMERA_s;
 struct COLLECTID;
 struct EXPLOSION;
@@ -10386,11 +10300,6 @@ struct DETONATOR_s;
 struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
-struct Unk4ce100Model {
-  u8 pad0[0xc];
-  i32 *action_animations; // 0x0c
-  u8 pad10[0x6c - 0x10];
-};
 struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00960528
 extern i32 LEGOCONTEXT_SPECIALMOVE;
@@ -10489,7 +10398,7 @@ void Animate_CHARACTER(GameObject_s *obj) {
     if (index != -1) {
       if (anim == -1 || ((APICHARSYS_s *)apicharsys)
                                 ->models_18_[index]
-                                .action_animations[anim] == 0)
+                                .tab[anim] == 0)
         obj->f_a1a = obj->s162c;
       else
         obj->f_a1a = anim;
@@ -10542,7 +10451,7 @@ void TractorBeamCode(GameObject_s *object) {
   f32 range_squared;
   i32 index;
   if (object == 0 || ((WORLDINFO_s *)WORLD)->area_130_ == 0 ||
-      (((WORLDINFO_s *)WORLD)->area_130_->flags & 1) == 0) {
+      (((WORLDINFO_s *)WORLD)->area_130_->f7c & 1) == 0) {
     return;
   }
   if ((object->flags1fc & 0x80) == 0) {
@@ -10770,7 +10679,7 @@ void Animate_VEHICLE(GameObject_s *object) {
 
   if (((WORLDINFO_s *)WORLD)->area_130_ != 0 &&
       ((WORLDINFO_s *)WORLD)->area_130_ ==
-          (*(struct Unk4cd9a0Area **)&g_unk009ca8d8) &&
+          (*(struct AREADATA_s **)&g_unk009ca8d8) &&
       (object->b24c != -1 || (object->flags140c & 0x80000000) != 0)) {
     f32 volume = 0.0f;
     if (object->b24d != 0) {
@@ -11089,17 +10998,17 @@ extern f32 g_unk009cb0bc;
 // GLOBAL: LEGOBATMAN 0x009cb0b8
 f32 g_unk009cb0b8;
 // GLOBAL: LEGOBATMAN 0x009ca80c
-GravityLevel *g_unk009ca80c;
+LEVELDATA_s *g_unk009ca80c;
 // GLOBAL: LEGOBATMAN 0x009ca810
-GravityLevel *g_unk009ca810;
+LEVELDATA_s *g_unk009ca810;
 // GLOBAL: LEGOBATMAN 0x009ca878
-GravityLevel *g_unk009ca878;
+LEVELDATA_s *g_unk009ca878;
 // GLOBAL: LEGOBATMAN 0x009ca85c
-GravityLevel *g_unk009ca85c;
+LEVELDATA_s *g_unk009ca85c;
 // GLOBAL: LEGOBATMAN 0x009ca860
-GravityLevel *g_unk009ca860;
+LEVELDATA_s *g_unk009ca860;
 // GLOBAL: LEGOBATMAN 0x009ca864
-GravityLevel *g_unk009ca864;
+LEVELDATA_s *g_unk009ca864;
 // GLOBAL: LEGOBATMAN 0x009364d4
 extern u16 g_unk009364d4;
 // GLOBAL: LEGOBATMAN 0x009364d8
@@ -11125,10 +11034,6 @@ f32 NuSinApprox(i32 angle);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 i32 Unk_0065c4c0(char *obj);
 
-struct GravityLevel {
-  char pad0[0x64 - 0x0];
-  u32 flags; // 0x64
-};
 
 // FUNCTION: LEGOBATMAN 0x004cff80
 void FUN_004cff80(GameObject_s *object) {
@@ -11566,12 +11471,6 @@ union Unk4d1100Attached {
     u8 pade2[0xe8 - 0xe2];
     u8 flagse8; // 0xe8
   } zipup;
-};
-struct Unk4d1100Bolt {
-  u8 pad00[0x88];
-  nuvec_s position; // 0x88
-  u8 pad94[0x102 - 0x94];
-  u8 active; // 0x102
 };
 struct Unk4d1100Part {
   u8 pad00[0x30];
@@ -14526,20 +14425,14 @@ struct Unk4d9290Cfg {
   char pad1[0x233 - 0x1b0];
   u8 f233;
 };
-struct Unk4d9290A {
-  char pad0[0x18];
-  i32 f18;
-  char pad1[0x24 - 0x1c];
-  Unk4d9290Cfg *c;
-};
 
 // FUNCTION: LEGOBATMAN 0x004d9290
 void FUN_004d9290(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
   FUN_0062c8e0((char *)o);
   o->attack_override = 0;
-  if (o->a->c->f1ae != -1) {
-    ChatterSfx((GameObject_s *)o, o->a->c->f1ae, (f32)o->a->c->f233);
+  if (o->a->c_24->f1ae != -1) {
+    ChatterSfx((GameObject_s *)o, o->a->c_24->f1ae, (f32)o->a->c_24->f233);
   }
   if (o->a->f18 != (i32)Move_VEHICLE && o->f1308_1308 != 0 && !(o->f1312 & 1)) {
     o->f1308_1308 = 0;

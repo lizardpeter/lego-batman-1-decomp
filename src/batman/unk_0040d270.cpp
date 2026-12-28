@@ -204,9 +204,9 @@ extern i32 g_unk009ca814;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca870
 extern LEVELDATA_s *g_unk009ca870;
-struct GravityLevel;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca878
-extern GravityLevel *g_unk009ca878;
+extern LEVELDATA_s *g_unk009ca878;
 
 // NuFabs through an f32 result, as in saga-pc's batarang.cpp: 12 B more frame.
 static __forceinline f32 Unk_Fabs_0040d7a0(f32 f) {
@@ -1674,9 +1674,9 @@ extern i16 g_unk009363fc;
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca7cc
 extern LEVELDATA_s *g_unk009ca7cc;
-struct GravityLevel;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca80c
-extern GravityLevel *g_unk009ca80c;
+extern LEVELDATA_s *g_unk009ca80c;
 // GLOBAL: LEGOBATMAN 0x00935890
 f32 g_unk00935890 = 2.0f;
 i32 g_9c34f8;

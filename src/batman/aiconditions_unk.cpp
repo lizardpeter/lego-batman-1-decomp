@@ -1547,11 +1547,6 @@ struct CharItemsView {
   char pad0[0x1cc];
   i16 items[5];
 };
-struct CharItemsEntry {
-  char pad0[0x24];
-  CharItemsView *data;
-  char pad28[0x48 - 0x28];
-};
 
 // Name of one of a character's items (the item type starts with its name).
 // FUNCTION: LEGOBATMAN 0x00447180

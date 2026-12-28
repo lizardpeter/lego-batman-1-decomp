@@ -11,7 +11,7 @@ struct nuhspecial_s;
 struct GIZOBSTACLE_s;
 struct GameObject_s;
 struct Unk663e30Ref;
-struct Unk663930Ref;
+struct GIZOBSTACLE_s;
 struct Unk663930Vec {
   u32 x, y, z;
 };
@@ -20,11 +20,11 @@ struct RIDEOBJECT_s {
     struct TECHNO_s *techno; // 0x0
     void *key; // 0x0
     Unk663e30Ref *ref; // 0x0
-    Unk663930Ref *key_0; // 0x0
+    GIZOBSTACLE_s *key_0; // 0x0
   };
   union {
     GIZOBSTACLE_s *obst; // 0x4
-    Unk663930Ref *other; // 0x4
+    GIZOBSTACLE_s *other; // 0x4
   };
   union {
     GameObject_s *rider; // 0x8

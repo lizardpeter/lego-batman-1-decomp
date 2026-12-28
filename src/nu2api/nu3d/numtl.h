@@ -79,7 +79,7 @@ struct numtldiffuse_s {
 };
 
 struct Unk_029f44d0_s;
-struct List733170;
+struct nudisplaylist_s;
 typedef struct numtl_s { // size 0x2c4
   union {
     u32 head; // 0x0
@@ -101,7 +101,7 @@ typedef struct numtl_s { // size 0x2c4
     struct nudisplaylist_s *display_list; // 0x3c
     Unk_029f44d0_s *display_list_3c; // 0x3c
     i32 flag; // 0x3c
-    List733170 *display_list_3c_; // 0x3c
+    nudisplaylist_s *display_list_3c_; // 0x3c
   };
   NUMTLATTRIB attribs; // 0x40
   u8 pad_48[0x54 - 0x48];
@@ -137,7 +137,11 @@ typedef struct numtl_s { // size 0x2c4
     struct {
       u8 pad_b4[0xb8 - 0xb4];
       i32 diffuse_map_tex_id; // 0xb8
-      u8 pad_bc[0x26e - 0xbc];
+      u8 pad_bc[0xf8 - 0xbc];
+      u8 f8; // 0xf8
+      u8 f9; // 0xf9
+      u8 fa; // 0xfa
+      u8 pad_fb[0x26e - 0xfb];
       u8 f26e; // 0x26e
     };
   };

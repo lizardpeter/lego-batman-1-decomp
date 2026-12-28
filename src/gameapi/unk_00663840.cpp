@@ -51,6 +51,7 @@ RIDEOBJECT_s lbl_00ad2198[4];
 void FUN_00663910(void) { memset(lbl_00ad2198, 0, 0xe0); }
 
 #include "../nu2api/numath/nufloat.h"
+#include "gizobstacle_unk.h"
 
 struct nuhspecial_s;
 int NuStrCmp(const char *a, const char *b);
@@ -67,13 +68,9 @@ struct Unk663930Scene {
   char pad9[0x24 - 9];
   Unk663930Elem *elems; // 0x24
 };
-struct Unk663930Ref {
-  char pad0[0x34];
-  Unk663930Scene *scene;
-};
 
 // FUNCTION: LEGOBATMAN 0x00663930
-void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
+void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
                   const char *a0, const char *a1, const char *a2,
                   Unk663930Vec *off, u16 w, f32 range, u8 b) {
 #define T ((RIDEOBJECT_s *)lbl_00ad2198)
@@ -116,7 +113,6 @@ void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
 
 #include "../nu2api/numath/nuvec.h"
 #include "../batman/worldinfo_unk.h"
-#include "gizobstacle_unk.h"
 #include "gamepads_unk.h"
 struct Unk663ad0Obj {
   char pad0[0x5c];

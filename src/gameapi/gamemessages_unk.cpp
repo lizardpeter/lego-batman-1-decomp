@@ -1058,9 +1058,9 @@ struct Unk5d6000Node {
 struct SPLINEPOS_s;
 f32 FUN_0065f200(void *surf, nuvec_s *pos, nuvec_s *out, i32 *a, i32 *b, f32 *c,
                  f32 *d, f32 *e);
-struct GravityLevel;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca80c
-extern GravityLevel *g_unk009ca80c;
+extern LEVELDATA_s *g_unk009ca80c;
 
 // The flag byte at DETONATOR_s +0x29: bit 1 holds the last draw result.
 struct DetDrawFlags {

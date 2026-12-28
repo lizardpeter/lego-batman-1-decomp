@@ -872,9 +872,9 @@ extern i32 g_9c5a04;
 struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x009364c4
 extern u16 g_unk009364c4;
-struct GravityLevel;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca864
-extern GravityLevel *g_unk009ca864;
+extern LEVELDATA_s *g_unk009ca864;
 
 // FUNCTION: LEGOBATMAN 0x00418550
 GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,

@@ -366,7 +366,7 @@ i32 GizTechno_CanUseTechno(GameObject_s *world, TechnoViewTech *techno) {
 
 struct GameObject_s;
 struct TechnoHoldType;
-struct TechnoHoldEffects;
+struct APIDEBRISSYS_s;
 
 // FUNCTION: LEGOBATMAN 0x005a7140
 TechnoTarget_s *FindNearestTechno(WORLDINFO_s *world, f32 *pos,
@@ -887,10 +887,6 @@ struct TechnoHoldType {
 struct TechnoHoldEffect {
   i32 id;
   i32 unk[4];
-};
-struct TechnoHoldEffects {
-  u32 pad0[2];
-  TechnoHoldEffect *list; // 0x08
 };
 
 // FUNCTION: LEGOBATMAN 0x005a8400

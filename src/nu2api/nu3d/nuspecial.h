@@ -108,12 +108,13 @@ struct nugspline_s {
 };
 
 struct Unk721a80ClipObject;
+struct numtx_s;
 // Display-list special, 0xd0 bytes (saga NUDISPLAYSPECIAL).
 struct NUDISPLAYSPECIAL {
   numtx_s instance_mtx; // 0x0
   numtx_s draw_mtx; // 0x40
   nuvec_s min; // 0x80
-  u8 pad_8c[0x90 - 0x8c];
+  f32 f_8c; // 0x8c
   nuvec_s max; // 0x90
   unsigned char pad0[0xa0 - 0x9c]; // 0x9c
   nuvec_s center; // 0xa0
@@ -132,6 +133,7 @@ struct NUDISPLAYSPECIAL {
   union {
     nuinstanim_s *instance_animation; // 0xc4, -1 when unset
     i32 handle; // 0xc4
+    NUMTX *override; // 0xc4
   };
   u8 pad_c8[0xcc - 0xc8];
   void *app_data; // 0xcc
@@ -139,6 +141,7 @@ struct NUDISPLAYSPECIAL {
 
 struct Unk4aa1b0Bounds;
 struct nudisplay_list_s;
+struct Unk720f40List;
 struct nugscn_s {
   unsigned char pad0[0x18]; // 0x0
   nugobject_s **objects; // 0x18, indexed by nuinstance_s::object_index
@@ -154,7 +157,6 @@ struct nugscn_s {
   numtx_s *instance_animation_matrices; // 0x50, parallel to 0x4c
   void **instance_animation_data; // 0x54
   union {
-    unsigned char pad4[0x110 - 0x58]; // 0x58
     struct {
       u8 pad_58[0x74 - 0x58];
       i32 num_rooms; // 0x74
@@ -164,9 +166,11 @@ struct nugscn_s {
       Unk4aa1b0Bounds *portal_boxes; // 0xfc
     };
   };
+  u8 pad_100[0x110 - 0x100];
   union {
     struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
     u8 *extra; // 0x110, flags dword at +0x74
+    Unk720f40List *list; // 0x110
   };
 };
 
@@ -177,9 +181,9 @@ struct nuglobalrndrstate_s;
 struct nuvec4_s;
 
 struct ClipObjects7338b0;
-struct Unk007213d0Entry;
-struct Unk722300Item;
-struct Unk722300Tex;
+struct ClipObjects7338b0;
+struct nudisplaylist_s;
+struct numtl_s;
 // A display scene: the clip objects, their materials and one display list for
 // each material. unk<offset> and pad<offset> are not known.
 typedef struct nudisplay_list_s { // size 0x84
@@ -196,7 +200,7 @@ typedef struct nudisplay_list_s { // size 0x84
   };
   union {
     ClipObjects7338b0 *clip_objects; // 0x14
-    Unk007213d0Entry *entries; // 0x14
+    ClipObjects7338b0 *entries; // 0x14
   };
   u16 *counts; // 0x18
   u8 pad_1c[0x28 - 0x1c];
@@ -218,11 +222,11 @@ typedef struct nudisplay_list_s { // size 0x84
   };
   union {
     numtl_s **display_materials; // 0x50
-    Unk722300Tex **table; // 0x50
+    numtl_s **table; // 0x50
   };
   union {
     nudisplaylist_s **material_lists; // 0x54
-    Unk722300Item **items_54; // 0x54
+    nudisplaylist_s **items_54; // 0x54
   };
   union {
     void *material_used[2]; // 0x58

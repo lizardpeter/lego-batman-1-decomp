@@ -1284,9 +1284,9 @@ void FUN_0050a8c0(void) {
   }
 }
 
-struct GravityLevel;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca80c
-extern GravityLevel *g_unk009ca80c;
+extern LEVELDATA_s *g_unk009ca80c;
 
 struct Unk0050a950Char {
   u8 pad00[0x24c];
