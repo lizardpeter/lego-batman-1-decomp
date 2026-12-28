@@ -69,17 +69,17 @@ struct FLOWCONDITIONTYPE {
 // GLOBAL: LEGOBATMAN 0x00ad1a79
 static i8 load_t_randomTime;
 // GLOBAL: LEGOBATMAN 0x00ad1a7c
-static i32 load_r_noutputs;
+static iptr load_r_noutputs;
 // GLOBAL: LEGOBATMAN 0x00ad1a80
 static char load_gizmoname[32];
 // GLOBAL: LEGOBATMAN 0x00ad1ab4
 static i16 load_g_flags;
 // GLOBAL: LEGOBATMAN 0x00ad1ab8
-static i32 load_r_outputChance[8];
+static iptr load_r_outputChance[8];
 // GLOBAL: LEGOBATMAN 0x00ad1ad8
 static char load_name[32];
 // GLOBAL: LEGOBATMAN 0x00ad1af8
-static i32 load_numgizmos;
+static iptr load_numgizmos;
 // GLOBAL: LEGOBATMAN 0x00ad1afc
 static i32 load_conditiontype;
 // GLOBAL: LEGOBATMAN 0x00ad1b00
@@ -119,6 +119,7 @@ typedef struct GIZACTIONDEF { // size 0x8
 } GIZACTIONDEF;
 
 #include "timer_unk.h"
+#include "gizflow.h"
 
 // TCS layout, from saga-pc legoapi/gizmo/base/gizflow.h
 typedef struct FLOWBOXACTION {     // size 0x10
@@ -172,22 +173,13 @@ struct FLOWBOX {        // size 0x20
   char *name;         // 0x1c
 };
 
-// TCS layout, from saga-pc legoapi/gizmo/base/gizactions.h
-typedef struct GIZFLOW {     // size 0x10
-  void *gizmo_sys;           // 0x0
-  i32 flowbox_count;         // 0x4
-  struct FLOWBOX *flowboxes; // 0x8
-  u8 frame;                  // 0xc
-  u8 pointers_need_reset;    // 0xd
-} GIZFLOW;
-
 struct FLOWBOXGIZMO {
   void *gizmo;
   char *name;
 };
 struct FLOWBOXGIZMODATA {
   i32 gizmo_count;
-  i32 capacity;
+  iptr capacity;
   FLOWBOXGIZMO **gizmos;
 };
 
@@ -720,14 +712,14 @@ void xChild_Col(NUFPAR *parser) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1b88
-static i32 load_parents[16];
+static iptr load_parents[16];
 // GLOBAL: LEGOBATMAN 0x00ad1aa0
 static u8 load_parent_output_ix[16];
 // GLOBAL: LEGOBATMAN 0x00ad1b08
-static i32 load_children[32];
+static iptr load_children[32];
 
 // FUNCTION: LEGOBATMAN 0x006540e0
-static void remapParent(i32 id) {
+static void remapParent(iptr id) {
   i32 slot = -1 - id;
   for (i32 i = 0; load_nparents < 16; ++i) {
     i16 parent = remap[slot].parents[i];
@@ -744,7 +736,7 @@ static void remapParent(i32 id) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00654160
-static void remapChildren(i32 id) {
+static void remapChildren(iptr id) {
   i32 slot = -1 - id;
   for (i32 i = 0; load_nchildren < 32; ++i) {
     i16 child = remap[slot].children[i];
@@ -837,7 +829,7 @@ void GizFlowConfigFlowBox(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x006543d0
 void xParent(NUFPAR *parser) {
   if (load_nparents < 16) {
-    i32 parent = NuFParGetInt(parser);
+    iptr parent = NuFParGetInt(parser);
     if (parent < 0) {
       NuFParGetInt(parser);
       remapParent(parent);
@@ -852,7 +844,7 @@ void xParent(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x00654430
 void xChild(NUFPAR *parser) {
   if (load_nchildren < 32) {
-    i32 child = NuFParGetInt(parser);
+    iptr child = NuFParGetInt(parser);
     if (child < 0)
       remapChildren(child);
     else
@@ -862,7 +854,7 @@ void xChild(NUFPAR *parser) {
 
 typedef struct GIZMO_s GIZMO;
 GIZMO *createGizTimer(void *unused, f32 time, i32 random_time, char *name);
-GIZMO *createGizRandom(void *unused, i32 output_count, i32 *output_weights,
+GIZMO *createGizRandom(void *unused, iptr output_count, iptr *output_weights,
                        char *name);
 GIZMO_s *createGizSpecial(void *unused, char *name);
 void Unk_00653450(void);
@@ -1034,7 +1026,7 @@ void xRand_NumOutputs(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x00654900
 void xRand_OutputChance(NUFPAR *parser) {
-  i32 index = NuFParGetInt(parser);
+  iptr index = NuFParGetInt(parser);
   load_r_outputChance[index] = NuFParGetInt(parser);
 }
 
@@ -1246,8 +1238,8 @@ struct GIZVIEW {
   u8 pad0[6];
   u8 type_id;
 };
-void GizmoSetVisibility(struct GIZMOSYS_s *gizmo_sys, struct GIZMO *gizmo,
-                        i32 visible, i32 b);
+void GizmoSetVisibility(struct GIZMOSYS_s *gizmo_sys, GIZMO *gizmo, i32 visible,
+                        i32 b);
 
 // FUNCTION: LEGOBATMAN 0x00654e20
 void SetGizActionDefs(GIZACTIONDEFN_s *defs) { gizactiondefs = defs; }
@@ -1276,7 +1268,7 @@ GIZFLOW *LoadGizFlow(void *world, void *gizmo_sys, char *path, VARIPTR *buffer,
   load_endbuff = end;
   load_nflowboxes = 0;
   NuFParSetInterpreterErrorHandler(NULL);
-  i32 file = NuFileOpen(path, 0);
+  iptr file = NuFileOpen(path, 0);
   if (file != 0) {
     NUFPAR *parser = NuFParOpen(file);
     if (parser != NULL) {

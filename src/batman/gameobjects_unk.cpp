@@ -53,7 +53,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuVecSubInline(f32 *out, f32 *a, f32 *b);
 
 // FUNCTION: LEGOBATMAN 0x004a3570
-inline NUVEC4::NUVEC4(const nuvec_s &v) {
+inline VUVEC4::VUVEC4(const nuvec_s &v) {
   f32 vy = v.y;
   f32 vz = v.z;
   x = v.x;
@@ -63,11 +63,11 @@ inline NUVEC4::NUVEC4(const nuvec_s &v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004a35b0
-inline f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
+inline f32 VUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
 
 // FUNCTION: LEGOBATMAN 0x004a35f0
-inline NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {
-  NUVEC4 out;
+inline VUVEC4 VUVEC4::operator-(const VUVEC4 &o) const {
+  VUVEC4 out;
   out.x = x - o.x;
   out.y = y - o.y;
   out.z = z - o.z;
@@ -423,20 +423,21 @@ struct Tab_004a3fc0 {
 };
 
 struct Obj_004a3fc0 {
-  char pad0[0x50];
-  Tab_004a3fc0 *tab;
-  Mid_004a3fc0 *mid;
-  char pad1[4];
-  f32 f5c;
-  char pad2[4];
-  f32 f64;
-  char pad3[0x194 - 0x68];
-  f32 f194;
-  char pad4[0xbc8 - 0x198];
+  char pad0[0x50];   // 0x0
+  Tab_004a3fc0 *tab; // 0x50
+  Mid_004a3fc0 *mid; // 0x54
+  i16 s58;           // 0x58
+  u8 pad_5a[0x5c - 0x5a];
+  f32 f5c; // 0x5c
+  u8 pad_60[0x64 - 0x60];
+  f32 f64; // 0x64
+  u8 pad_68[0x194 - 0x68];
+  f32 f194; // 0x194
+  u8 pad_198[0xbc8 - 0x198];
   struct {
     nuvec_s v;
     char pad[0x40 - 12];
-  } slots[1];
+  } slots[1]; // 0xbc8
 };
 
 struct GameObject_s;
@@ -548,16 +549,16 @@ struct Obj4a36c0 {
 struct AILOCATOR_s;
 struct AISYS_s;
 struct WORLDINFO_s;
-struct Ai446990Sys;
+struct AISYS_s;
 struct Unk486120View;
-struct Obj0040f450;
+struct GameObject_s;
 struct Unk0062bf20;
 void Unk0062bf20_Init(Unk0062bf20 *p);
 void SetWeaponIn(struct GameObject_s *object);
 i32 GetMaxHitPoints(struct GameObject_s *obj);
 struct World4a36c0 {
   u8 pad0[0x2bf8];
-  Ai446990Sys *ai_sys; // 0x2bf8
+  AISYS_s *ai_sys; // 0x2bf8
 };
 extern WORLDINFO_s *WORLD;
 struct GAMECAMERA_s;
@@ -742,9 +743,9 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
       FUN_0041e4f0((char *)source);
       source->ai_controlled = destination_ai;
       destination->ai_controlled = source_ai;
-      FUN_004c6fa0((Unk4c6fa0Obj *)source, 0);
+      FUN_004c6fa0((GameObject_s *)source, 0);
       ReleaseBuildIt((GameObject_s *)source, 0);
-      ReleasePush((Unk659fb0Obj *)source);
+      ReleasePush((GameObject_s *)source);
       Player_ResetContexts((GameObject_s *)source);
       if ((source->flags140c & 0x100) == 0) {
         SetWeaponIn((GameObject_s *)source);
@@ -843,10 +844,6 @@ struct Obj_004a4040 {
   char pad2[0x1158 - 0x24a];
   Obj_004a3fc0 *p1158;
 };
-struct Obj_004a4040Src {
-  char pad0[0x58];
-  i16 s58;
-};
 
 // FUNCTION: LEGOBATMAN 0x004a4040
 static void FUN_004a4040(nuvec_s *v, Obj_004a4040 *o) {
@@ -858,9 +855,9 @@ static void FUN_004a4040(nuvec_s *v, Obj_004a4040 *o) {
     }
     o->s244 = 0;
     o->s248 = 0;
-    o->s246 = ((Obj_004a4040Src *)o->p1158)->s58;
-    o->s58 = ((Obj_004a4040Src *)o->p1158)->s58;
-    o->s5a = ((Obj_004a4040Src *)o->p1158)->s58;
+    o->s246 = ((Obj_004a3fc0 *)o->p1158)->s58;
+    o->s58 = ((Obj_004a3fc0 *)o->p1158)->s58;
+    o->s5a = ((Obj_004a3fc0 *)o->p1158)->s58;
     NuMtxSetTranslation((numtx_s *)o->mtx, &o->v5c);
     NuMtxPreRotateY((numtx_s *)o->mtx, (u16)o->s246);
   }
@@ -942,7 +939,7 @@ struct AILOCATOR_s;
 struct AIPACKET_s;
 struct APIOBJECT_s;
 struct WORLDINFO_s;
-struct Ai446990Sys;
+struct AISYS_s;
 void FUN_004b62e0(GameObject_s *obj);
 void FUN_00638420(char *obj, char *target);
 AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
@@ -955,7 +952,11 @@ extern u16 g_9364dc;
 extern f32 g_unk0096549c;
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0093f990
+#ifdef _MSC_VER
 const nuvec_s g_unk0093f990;
+#else // C++ wants a value for a constant
+const nuvec_s g_unk0093f990 = {0.0f, 0.0f, 0.0f};
+#endif
 
 static i32 AreaFlag40_004a40f0(void) {
   if (WORLD && ((World004a40f0 *)WORLD)->area &&
@@ -1064,7 +1065,7 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
       Locator004a40f0 *loc = (Locator004a40f0 *)AIPathFindLocator(
           ((World004a40f0 *)WORLD)->ai_sys, name);
       if (loc != NULL) {
-        NUVEC4 delta = NUVEC4(loc->pos) - NUVEC4(rider->pos);
+        VUVEC4 delta = VUVEC4(loc->pos) - VUVEC4(rider->pos);
         f32 dist = delta.Length();
         if (best == NULL || best_dist > dist) {
           best_dist = dist;
@@ -1104,9 +1105,9 @@ void SetWeaponIn(struct GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x004a4750
 i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32) {
-  FUN_004c6fa0((Unk4c6fa0Obj *)obj, 0);
+  FUN_004c6fa0((GameObject_s *)obj, 0);
   ReleaseBuildIt((GameObject_s *)obj, 0);
-  ReleasePush((Unk659fb0Obj *)obj);
+  ReleasePush((GameObject_s *)obj);
   Player_ResetContexts((GameObject_s *)obj);
   if ((*(u32 *)(obj + 0x140c) & 0x100) == 0) {
     SetWeaponIn((GameObject_s *)obj);
@@ -1306,7 +1307,7 @@ struct World004a4b70 {
 };
 struct Unk631c30Obj;
 struct TagObj;
-struct FLIGHTOBJ;
+struct GameObject_s;
 struct nupad_s;
 struct GameObject_s;
 void Hint_SetComplete(i32 id);
@@ -1477,8 +1478,8 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
         !Grabber_IsActiveGrabber((GameObject_s *)candidate)) {
       continue;
     }
-    if (crane != 0 &&
-        !CraneDirtyHackCheck((FLIGHTOBJ_s *)object, (FLIGHTOBJ_s *)candidate)) {
+    if (crane != 0 && !CraneDirtyHackCheck((GameObject_s *)object,
+                                           (GameObject_s *)candidate)) {
       continue;
     }
     Obj004a4b70 *part = candidate->i1164 == 2 && candidate->part1160 != NULL
@@ -1574,15 +1575,15 @@ struct Tag4a54c0Areas {
   u8 *areas; // 0x244
 };
 
-struct HINT_s;
+struct HINT;
 struct GIZMOSYS_s;
 struct GIZMO;
-struct Unk005d5330View;
+struct HINT;
 struct AISYS_s;
 struct AIAREA_s;
 struct WORLDINFO_s;
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p);
-void Unk_005d5330(Unk005d5330View *h);
+void Unk_005d5330(HINT *h);
 extern WORLDINFO_s *WORLD;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -1600,13 +1601,13 @@ extern i32 g_unk00960dd0;
 extern i32 g_unk00960dd4;
 extern i32 g_unk00960dd8;
 i32 g_unk009c9f54;
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 extern i32 g_unk00ab0938;
 extern i32 g_unk009ca7c0;
 extern i32 buildit_gizmotype_id;
 
 // FUNCTION: LEGOBATMAN 0x004a54c0
-i32 Tag_UpdateHint(HINT_s *hint) {
+i32 Tag_UpdateHint(HINT *hint) {
   if (*(i16 *)hint == -1) {
     return 0;
   }
@@ -1621,7 +1622,7 @@ i32 Tag_UpdateHint(HINT_s *hint) {
   i32 id = *(i16 *)hint;
   if (id == g_unk00960e38) {
     if (g_unk009c9f54 != 0) {
-      Unk_005d5330((Unk005d5330View *)hint);
+      Unk_005d5330((HINT *)hint);
       return 0;
     }
     if (VehicleArea != 0 && g_unk00ab0938 != 0) {
@@ -1643,7 +1644,7 @@ i32 Tag_UpdateHint(HINT_s *hint) {
     }
     i32 active = 0;
     i32 count = 0;
-    if ((i32)((Tag4a54c0World *)WORLD)->current_level != g_unk009ca7c0) {
+    if ((iptr)((Tag4a54c0World *)WORLD)->current_level != g_unk009ca7c0) {
       return 0;
     }
     f32 dist[2];
@@ -1677,7 +1678,7 @@ i32 Tag_UpdateHint(HINT_s *hint) {
   } else if (id == g_unk00960e3c) {
     void *other = Hint_FindHint(g_unk00960e38);
     if (g_unk009c9f54 == 2) {
-      Unk_005d5330((Unk005d5330View *)hint);
+      Unk_005d5330((HINT *)hint);
       return 0;
     }
     if (g_unk009c9f54 != 1) {
@@ -1758,20 +1759,20 @@ i32 Tag_UpdateHint(HINT_s *hint) {
   return 0;
 }
 
-struct Unk663e30Obj;
-struct CollectEntry_s;
-struct Unk006380a0Src;
-struct Unk006380a0Player;
-struct CamResetView;
+struct GameObject_s;
+struct COLLECTID;
+struct GameObject_s;
+struct GameObject_s;
+struct GAMECAMERA_s;
 struct TIMER_s;
-int FUN_00664920(void *unused, Unk663e30Obj *o);
+int FUN_00664920(void *unused, GameObject_s *o);
 i32 Customiser_GetSlotState_00610300(i32 i);
 char *Tag_FindGameObject_TRANSFER(char *me);
 char *Tag_FindGameObject_HUBTOGGLE(char *src);
 i32 Tag_FindGameObject_TOGGLE(char *obj);
 i32 GetUnk00ace070();
 void Tag_SetDone(char *obj);
-void FUN_006380a0(Unk006380a0Src *s, Unk006380a0Player *p);
+void FUN_006380a0(GameObject_s *s, GameObject_s *p);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 
 // GLOBAL: LEGOBATMAN 0x00ad1178
@@ -1860,7 +1861,7 @@ void Tag_Check(GameObject_s *object) {
   GameObject_s *to = NULL;
   i32 result;
 
-  if (FUN_00664920(WORLD, (Unk663e30Obj *)object) != 0) {
+  if (FUN_00664920(WORLD, (GameObject_s *)object) != 0) {
     return;
   }
   if (object->b9db == 0x72) {
@@ -2025,7 +2026,7 @@ check:
                       ((Tag4a54c0Obj *)Player[1]) != NULL
                           ? ((GameObject_s *)Player[1])->type15b0
                           : -1);
-    FUN_006380a0((Unk006380a0Src *)from, (Unk006380a0Player *)to);
+    FUN_006380a0((GameObject_s *)from, (GameObject_s *)to);
     Tag_SetDone((char *)to);
     if ((from->b24c == 0 || from->b24c == 1) &&
         (to->b24c == 0 || to->b24c == 1)) {

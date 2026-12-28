@@ -9,6 +9,8 @@
 #include "../nufile/nufpar_com_unk_api.h"
 #include "nu3d_includes_api.h"
 #include "../nucore/nuapi_unk.h"
+#include "../nufile/nufpar.h"
+#include "../nufile/nufparpos_s.h"
 
 // FUNCTION: LEGOBATMAN 0x00594d70
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -39,36 +41,28 @@ static f32 *g_unk00a946a8;
 f32 *g_unk00a946ac;
 i32 g_unk00a946b0;
 
-struct SubParser00594dc0 {
-  char pad0[0x90c];
-  char *line;
-  char *word;
-};
 struct SubEntry00594dc0 {
   f32 time;
   char *text;
-};
-struct SubPos00594dc0 {
-  i32 v[5];
 };
 
 // FUNCTION: LEGOBATMAN 0x00594dc0
 void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
                          u32 arg) {
-  SubPos00594dc0 pos;
+  nufparpos_s pos;
   i32 from_strings;
   g_unk00a946a4 = 0.0f;
   from_strings = 0;
   g_unk00a946b0 = arg;
   g_unk00a946a0 = 0;
   if (filename != 0) {
-    SubParser00594dc0 *p = (SubParser00594dc0 *)NuFParCreate(filename);
+    nufpar_s *p = (nufpar_s *)NuFParCreate(filename);
     if (p != 0) {
       NuFParGetPos((nufpar_s *)p, (nufparpos_s *)&pos);
       NuFParGetLine((nufpar_s *)p);
-      if (*p->line != 0) {
+      if (*p->line_buf != 0) {
         NuFParGetWord((nufpar_s *)p);
-        if (NuStrICmp("FROMSTRINGS", p->word) == 0) {
+        if (NuStrICmp("FROMSTRINGS", p->word_buf) == 0) {
           from_strings = 1;
         } else {
           NuFParSetPos((nufpar_s *)p, (nufparpos_s *)&pos);
@@ -76,13 +70,13 @@ void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
       }
       SubEntry00594dc0 *e = (SubEntry00594dc0 *)mem_end.void_ptr - 1;
       NuFParGetLine((nufpar_s *)p);
-      while (*p->line != 0) {
+      while (*p->line_buf != 0) {
         e->time = NuFParGetFloatRDP((nufpar_s *)p);
         NuFParGetWord((nufpar_s *)p);
         if (from_strings != 0) {
-          e->text = (char *)NuStringTableGetByName(p->word);
+          e->text = (char *)NuStringTableGetByName(p->word_buf);
         } else {
-          char *src = p->word;
+          char *src = p->word_buf;
           int len = NuStrLen(src);
           char *dst = mem->char_ptr;
           mem->char_ptr = dst + len + 1;

@@ -15,8 +15,11 @@ struct LEVELSPLINE {
 };
 
 typedef struct LEVELOBJECT {
-  u8 kind;
-  u8 pad_01;
-  u16 reflection;
-  char *name;
+  union {
+    u8 kind;   // 0x0
+    i8 kind_0; // 0x0
+  };
+  u8 use_alpha;   // 0x1
+  u16 reflection; // 0x2
+  char *name;     // 0x4
 } LEVELOBJECT;

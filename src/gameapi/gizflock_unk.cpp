@@ -27,6 +27,7 @@
 #include "terrain_unk_api.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "../batman/worldinfo_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00665780
@@ -184,13 +185,16 @@ f32 Unk_InlineUser_00665b70(f32 *a, f32 *b, f32 *d) {
 
 typedef struct nufpar_s NUFPAR;
 
-typedef struct GIZFLOCKEXTRA_s {
-  u32 pad0;
-  f32 anim_speed; // 0x04
-} GIZFLOCKEXTRA;
+typedef struct GIZFLOCKEXTRASCENE_s {
+  union {
+    nugscn_s *scene; // 0x0
+    u32 f_0;         // 0x0
+  };
+  f32 anim_speed; // 0x4
+} GIZFLOCKEXTRASCENE;
 
 // GLOBAL: LEGOBATMAN 0x00ad258c
-GIZFLOCKEXTRA *g_unk00ad258c;
+GIZFLOCKEXTRASCENE_s *g_unk00ad258c;
 
 u8 g_unk00ad2590;
 
@@ -373,15 +377,11 @@ struct Unk6665f10Inner {
   char pad1[0x5c - 0x3c];
   u8 count;
 };
-struct Unk665f10 {
-  char pad0[0x4818];
-  Unk6665f10Inner *inner;
-};
 
 // FUNCTION: LEGOBATMAN 0x00665f10
-void FUN_00665f10(Unk665f10 *o) {
+void FUN_00665f10(WORLDINFO_s *o) {
   if (o != 0) {
-    Unk6665f10Inner *in = o->inner;
+    Unk6665f10Inner *in = o->inner_4818;
     if (in != 0) {
       for (i32 i = 0; i < in->count; i++) {
         if (in->ents[i].ptr != 0) {
@@ -412,7 +412,6 @@ void Unk_InlineUser_gizflock_unk(f32 *v, f32 a, i32 i) {
 // 0x66c150 slot.
 
 #include "../batman/leveldata_unk.h"
-#include "../batman/worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -487,11 +486,6 @@ typedef struct sGizFlock {
   u8 pad1d2[0x1d4 - 0x1d2];
 } GIZFLOCK;
 
-typedef struct GIZFLOCKEXTRASCENE_s {
-  nugscn_s *scene; // 0x00
-  f32 anim_speed;  // 0x04
-} GIZFLOCKEXTRASCENE;
-
 struct sGizFlockSys {
   GIZFLOCK *flocks; // 0x00
   u16 count;        // 0x04
@@ -555,7 +549,7 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
   while (NuFParGetLine(parser)) {
     if (NuFParGetWord(parser) == 0)
       continue;
-    g_unk00ad258c = (GIZFLOCKEXTRA *)&sys->extras[sys->extra_count];
+    g_unk00ad258c = (GIZFLOCKEXTRASCENE_s *)&sys->extras[sys->extra_count];
     if (inside) {
       if (NuStrICmp(parser->word_buf, "flock_extra_end") == 0) {
 
@@ -579,9 +573,9 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
       }
     } else if (NuStrICmp(parser->word_buf, "flock_extra_start") == 0) {
       inside = 1;
-      GIZFLOCKEXTRA *e = g_unk00ad258c;
+      GIZFLOCKEXTRASCENE_s *e = g_unk00ad258c;
       e->anim_speed = 0.0f;
-      e->pad0 = 0;
+      e->f_0 = 0;
     }
   }
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
@@ -598,7 +592,8 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
 i32 Unk006661b0(char *world, nuhspecial_s *special, char *name) {
   char *sys;
   i32 i;
-  if (world == NULL || (sys = *(char **)(world + 0x4818)) == NULL) {
+  if (world == NULL ||
+      (sys = *(char **)&((WORLDINFO_s *)world)->gizflock_sys) == NULL) {
     return 0;
   }
   for (i = 0; i < (i32) * (u8 *)(sys + 0x5c); i++) {
@@ -627,7 +622,7 @@ struct List006662d0 {
 GIZFLOCK *GizFlock_FindByName(const char *name) {
   WORLDINFO_s *wi = WorldInfo_CurrentlyActive();
   sGizFlockSys *sys;
-  if (wi == NULL || (sys = *(sGizFlockSys **)((char *)wi + 0x4818)) == NULL) {
+  if (wi == NULL || (sys = wi->gizflock_sys) == NULL) {
     return NULL;
   }
   i32 i;
@@ -650,7 +645,7 @@ Ent006662d0 *GizFlock_FindAntinodeByName(const char *name) {
   List006662d0 *l;
   i32 i;
   if (wi != 0) {
-    l = *(List006662d0 **)((char *)wi + 0x4818);
+    l = *(List006662d0 **)&wi->gizflock_sys;
     if (l != 0) {
       for (i = 0; i < l->a_count; i++) {
         if (NuStrCmp(l->a[i].name, name) == 0) {
@@ -805,7 +800,7 @@ extern i32 LEGO_SPLINETYPE_FLOCK;
 void GizFlock_CalcSplineLengths(WORLDINFO_s *p_) {
   char *p = (char *)p_;
   if (p != 0) {
-    char *s = *(char **)(p + 0x4818);
+    char *s = *(char **)&((WORLDINFO_s *)p)->gizflock_sys;
     if (s != 0) {
       u32 n = edSpline_GetNumSplines((WORLDINFO_s *)p);
       f32 *acc = *(f32 **)(s + 0x30);
@@ -836,10 +831,10 @@ void GizFlock_CalcSplineLengths(WORLDINFO_s *p_) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00666750
-void GizFlockSpline_SetLengthPtr(WORLDINFO_s *p_, i32 *q) {
+void GizFlockSpline_SetLengthPtr(WORLDINFO_s *p_, iptr *q) {
   char *p = (char *)p_;
   if (p != 0) {
-    char *s = *(char **)(p + 0x4818);
+    char *s = *(char **)&((WORLDINFO_s *)p)->gizflock_sys;
     if (s != 0) {
       u32 n = edSpline_GetNumSplines((WORLDINFO_s *)p);
       i32 acc = *(i32 *)(s + 0x30);
@@ -1785,29 +1780,21 @@ static void GizFlock_UpdateBoids(GIZFLOCK *flocks, u16 count,
 // FUNCTION: LEGOBATMAN 0x0066b740
 void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
   u8 *p = (u8 *)sys;
-  if (*(u16 *)(p + 4) != 0) {
-    GizFlock_UpdateBoids(*(GIZFLOCK **)p, *(u16 *)(p + 4), sys);
+  if (((sGizFlockSys *)p)->count != 0) {
+    GizFlock_UpdateBoids(*(GIZFLOCK **)p, ((sGizFlockSys *)p)->count, sys);
   }
-  if (*(u16 *)(p + 0x10) != 0) {
-    GizFlock_UpdateBoids(*(GIZFLOCK **)(p + 0xc), *(u16 *)(p + 0x10), sys);
+  if (((sGizFlockSys *)p)->dyn_count != 0) {
+    GizFlock_UpdateBoids(((sGizFlockSys *)p)->dyn_flocks,
+                         ((sGizFlockSys *)p)->dyn_count, sys);
   }
-  *(u16 *)(p + 0x2c) = 0;
+  ((sGizFlockSys *)p)->w2c = 0;
 }
 
 #include "../batman/unk_0041d1c0_api.h"
 #include "../nu2api/numath/numtx.h"
+#include "blk8.h"
 
-struct CHARACTER_MODEL_LAYERS;
-struct Blk8 {
-  f32 weight; // 0x00
-  i32 f1;
-  i32 idx;  // 0x08
-  i32 next; // 0x0c
-  i32 a;    // 0x10
-  i32 b;    // 0x14
-  i32 c;    // 0x18
-  i32 d;    // 0x1c
-};
+struct PoiLayersAt59a2c0;
 
 // GLOBAL: LEGOBATMAN 0x00961adc
 extern i16 g_unk00961adc;
@@ -1817,28 +1804,17 @@ extern i16 g_unk00961a54;
 extern f32 FRAMETIME;
 extern "C" f32 NuAnimEndFrame(void *animation_data);
 
-struct FlockCharModel {
-  u32 pad0[3];
-  void **animations; // 0x0c
-  u32 pad10[(0x6c - 0x10) / 4];
-};
 struct FlockCharSys {
   u32 pad0[6];
-  FlockCharModel *models; // 0x18
-  i16 *model_ids;         // 0x1c
-  u8 *char_data;          // 0x20
+  CHARACTERMODEL_s *models; // 0x18
+  i16 *model_ids;           // 0x1c
+  u8 *char_data;            // 0x20
 };
 
-struct FlockPlayerView {
-  u32 pad0[0x17];
-  nuvec_s pos; // 0x5c
-  u32 pad68[(0x1fc - 0x68) / 4];
-  u32 flags; // 0x1fc
-};
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct JObj;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -2884,11 +2860,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
   ANIMPACKET_s full;
   numtx_s mtx;
   nuvec_s d;
-  FlockPlayerView *p1;
-  FlockPlayerView *p2;
+  GameObject_s *p1;
+  GameObject_s *p2;
   MINIANIMPACKET_s *pk;
   FlockCreatureView *c;
-  FlockCharModel *model;
+  CHARACTERMODEL_s *model;
   f32 t;
   f32 dist;
   f32 step;
@@ -2928,7 +2904,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
           step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
                                     ->models[(*(FlockCharSys **)&apicharsys)
                                                  ->model_ids[(i16)f->char_id]]
-                                    .animations[g_unk00961adc]) /
+                                    .model_data_b[g_unk00961adc]) /
                  6.0;
           acc = 0.0f;
           for (i = 0; i < 5; i++) {
@@ -2943,7 +2919,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
         step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
                                   ->models[(*(FlockCharSys **)&apicharsys)
                                                ->model_ids[(i16)f->char_id]]
-                                  .animations[g_unk00961a54]) /
+                                  .model_data_b[g_unk00961a54]) /
                6.0;
         acc = 0.0f;
         for (i = 0; i < 5; i++) {
@@ -2960,11 +2936,10 @@ static void FUN_0066ad60(FlockDrawView *f) {
     per = (i32)f->count / 5;
     pk = &f->packets[0];
     b = 0;
-    UpdateMiniAnimPacket(
-        (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
-            ->models[(*(FlockCharSys **)&apicharsys)
-                         ->model_ids[(i16)f->char_id]],
-        pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
+    UpdateMiniAnimPacket((PoiLayersAt59a2c0 *)&(*(FlockCharSys **)&apicharsys)
+                             ->models[(*(FlockCharSys **)&apicharsys)
+                                          ->model_ids[(i16)f->char_id]],
+                         pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
     AnimPacket_MiniToFull(pk, &full);
     for (i = 0; i < f->count; i++) {
       if ((f->creatures[i].flags & 1) && !(f->creatures[i].flags & 2)) {
@@ -2988,7 +2963,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
           b++;
           if (b < 5) {
             UpdateMiniAnimPacket(
-                (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
+                (PoiLayersAt59a2c0 *)&(*(FlockCharSys **)&apicharsys)
                     ->models[(*(FlockCharSys **)&apicharsys)
                                  ->model_ids[(i16)f->char_id]],
                 &f->packets[b], FRAMETIME * 30.0, 1.0f, FRAMETIME);
@@ -3001,19 +2976,19 @@ static void FUN_0066ad60(FlockDrawView *f) {
     c = f->creatures;
     p1 = 0;
     p2 = 0;
-    if (((FlockPlayerView *)Player[0]) != 0 &&
-        (((FlockPlayerView *)Player[0])->flags & 1) &&
-        (((FlockPlayerView *)Player[0])->flags & 0x1000) &&
-        (((FlockPlayerView *)Player[0])->flags & 0x80))
-      p1 = ((FlockPlayerView *)Player[0]);
-    if (((FlockPlayerView *)((JObj *)Player[1])) != 0 &&
-        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 1) &&
-        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 0x1000) &&
-        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 0x80))
-      p2 = ((FlockPlayerView *)((JObj *)Player[1]));
+    if (((GameObject_s *)Player[0]) != 0 &&
+        (((GameObject_s *)Player[0])->flags1fc & 1) &&
+        (((GameObject_s *)Player[0])->flags1fc & 0x1000) &&
+        (((GameObject_s *)Player[0])->flags1fc & 0x80))
+      p1 = ((GameObject_s *)Player[0]);
+    if (((GameObject_s *)((GameObject_s *)Player[1])) != 0 &&
+        (((GameObject_s *)((GameObject_s *)Player[1]))->flags1fc & 1) &&
+        (((GameObject_s *)((GameObject_s *)Player[1]))->flags1fc & 0x1000) &&
+        (((GameObject_s *)((GameObject_s *)Player[1]))->flags1fc & 0x80))
+      p2 = ((GameObject_s *)((GameObject_s *)Player[1]));
     per = (i32)f->count / 5;
     b = 0;
-    SetRndrBlock(&blks[0], 1);
+    SetRndrBlock((Unk_029f1920_s *)&blks[0], 1);
     for (i = 0; i < f->count; i++) {
       if ((c->flags & 1) && !(c->flags & 2)) {
         NuMtxSetRotationY(&mtx, 0x8000 - (i32)(c->angle * -10430.3779296875));
@@ -3023,18 +2998,18 @@ static void FUN_0066ad60(FlockDrawView *f) {
         if (NuSpecialDrawAt(&f->special, &mtx)) {
           f->hit_count++;
           if (p1 != 0) {
-            d.x = p1->pos.x - c->pos.x;
-            d.y = p1->pos.y - c->pos.y;
-            d.z = p1->pos.z - c->pos.z;
+            d.x = p1->position.x - c->pos.x;
+            d.y = p1->position.y - c->pos.y;
+            d.z = p1->position.z - c->pos.z;
             dist = d.x * d.x + d.y * d.y + d.z * d.z;
             if (dist < f->min_dist) {
               f->min_dist = dist;
               f->min_pos = c->pos;
             }
             if (p2 != 0) {
-              d.x = p2->pos.x - c->pos.x;
-              d.y = p2->pos.y - c->pos.y;
-              d.z = p2->pos.z - c->pos.z;
+              d.x = p2->position.x - c->pos.x;
+              d.y = p2->position.y - c->pos.y;
+              d.z = p2->position.z - c->pos.z;
               dist = d.x * d.x + d.y * d.y + d.z * d.z;
               if (dist < f->min_dist) {
                 f->min_dist = dist;
@@ -3047,7 +3022,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
           per = (i32)f->count / 5;
           b++;
           if (b < 5)
-            SetRndrBlock(&blks[b], 1);
+            SetRndrBlock((Unk_029f1920_s *)&blks[b], 1);
         }
       }
       c++;
@@ -3355,7 +3330,7 @@ i32 GizFlock_Load(void *world_ptr, void *sys_ptr) {
         name[n] = 0;
         flock->pac = edSpline_SplineFind(world, name);
         if (flock->pac != NULL)
-          GizFlockSpline_SetLengthPtr(world, (i32 *)&flock->pac);
+          GizFlockSpline_SetLengthPtr(world, (iptr *)&flock->pac);
       }
       flock->fb4 = EdFileReadFloat();
       flock->fb8 = EdFileReadFloat();

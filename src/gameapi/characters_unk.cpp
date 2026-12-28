@@ -97,7 +97,7 @@ i32 Unk_0061f150(i32 idx) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0061f190
-i32 CharIDFromName(char *name) {
+iptr CharIDFromName(char *name) {
   for (i32 i = 0; i < CHARCOUNT; i++) {
     if (NuStrICmp(CDataList[i].file, name) == 0) {
       return i;
@@ -154,6 +154,11 @@ typedef struct nugscn_s NUGSCN;
 
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "anim_unk.h"
+#include "../batman/levels_unk_types.h"
+#include "../batman/worldinfo_unk.h"
+#include "../batman/apicharsys_s.h"
+#include "../nu2api/nu3d/nuspecial.h"
+#include "iconlistent_s.h"
 
 typedef struct CHARSCENE_s {
   NUGSCN *scene;      // 0x00
@@ -177,7 +182,7 @@ void CharScenes_Init(VARIPTR *buf, VARIPTR *buf_end) {
   i32 size = CHARCOUNT * sizeof(CHARSCENE);
   CHARSCENE *area = (CHARSCENE *)((buf->addr + 3) & ~3);
   CharScene_Area = area;
-  buf->addr = (u32)area + size;
+  buf->addr = (uptr)area + size;
   memset(area, 0, size);
 }
 
@@ -224,12 +229,6 @@ void CharScenes_LevelLoad(CSWORLD *world) {
   }
 }
 
-struct CharSysView {
-  char pad0[0x10];
-  i32 count;
-  char pad14[4];
-  char *chars;
-};
 struct APICHARSYS_s;
 
 // FUNCTION: LEGOBATMAN 0x0061f430
@@ -237,8 +236,8 @@ void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
   if (CharScene_Area == NULL) {
     return;
   }
-  for (i32 i = 0; i < ((CharSysView *)apicharsys)->count; i++) {
-    i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
+  for (i32 i = 0; i < ((APICHARSYS_s *)apicharsys)->count; i++) {
+    i32 id = *(i16 *)(((APICHARSYS_s *)apicharsys)->models + i * 0x6c);
     if (CharScene_Area[id].scene == NULL &&
         (((GCDATA_s *)GCDataList)[id].flags144 & 0x400)) {
       if (InModelList((APICHARACTERMODELLIST_s *)list, id, &i) != 0 &&
@@ -316,7 +315,7 @@ void IconScenes_Init(char *path, VARIPTR *buf, VARIPTR *buf_end) {
   i32 size = CHARCOUNT * sizeof(NUGSCN *);
   NUGSCN **table = (NUGSCN **)((buf->addr + 3) & ~3);
   IconScene = table;
-  buf->addr = (u32)table + size;
+  buf->addr = (uptr)table + size;
   memset(table, 0, size);
 
   if (path != NULL && NuStrLen(path) < 0x40)
@@ -332,17 +331,6 @@ NUGSCN *IconScene_FindById(i32 id) {
 }
 
 char *LevelObject_FindNameFromIndex(i32 index);
-
-typedef struct ICONLISTENT_s {
-  i16 id;
-  u8 enabled; // 0x02
-  u8 pad3;
-} ICONLISTENT;
-
-typedef struct GSCNIconView_s {
-  u8 pad0[0x110];
-  u8 *extra; // 0x110, flags dword at +0x74
-} GSCNIconView;
 
 // FUNCTION: LEGOBATMAN 0x0061f6b0
 void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
@@ -369,10 +357,10 @@ void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
         scene = NuGScnRead(buf_a, *buf_end, path);
         IconScene[id] = scene;
         if (scene != NULL) {
-          GSCNIconView *view = (GSCNIconView *)scene;
+          nugscn_s *view = (nugscn_s *)scene;
           char *p;
           if (view->extra != NULL)
-            *(u32 *)(view->extra + 0x74) |= 0x10;
+            view->display_list->render_flags |= 0x10;
           char *found = NuStrIStr(name, "icon_");
           p = (found == name) ? name + 5 : name;
           NuStrCpy(hat, "hat_");
@@ -404,17 +392,9 @@ void IconScenes_Dump() {
   }
 }
 
-struct IconDrawWorld {
-  u8 pad0[0x2b04];
-  u8 *specials; // 0x2b04, 0x10 per special
-};
 struct IconDrawName {
   u8 pad0[0xc];
   char *text; // 0x0c
-};
-struct IconObjTab {
-  u32 pad0;
-  char *name; // 0x04, 8 per entry
 };
 struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
@@ -442,18 +422,18 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
   i32 saved;
   i32 idx;
   NUGSCN *scene;
-  IconDrawWorld *world;
+  WORLDINFO_s *world;
 
-  world = (IconDrawWorld *)WorldInfo_CurrentlyActive();
+  world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   saved = g_unk00acb844;
   g_unk00acb844 = 0;
   drawcharicon_i_panel = -1;
-  if (((IconObjTab *)ObjTabList) == 0 || world == 0)
+  if (((LEVELOBJECT *)ObjTabList) == 0 || world == 0)
     return;
   if (special_index != -1) {
     if (saved != 0)
       NuSpecialFind(things_scene, &local,
-                    ((IconObjTab *)ObjTabList)[special_index].name, 1);
+                    ((LEVELOBJECT *)ObjTabList)[special_index].name, 1);
     else
       local = *(NUHSPECIAL *)(world->specials + special_index * 0x10);
     if (NuSpecialExistsFn(&local)) {
@@ -484,7 +464,7 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
     if (name != 0 && name->text != 0) {
       scene = IconScene_FindById(id);
       if (scene != 0) {
-        NuStrCpy(path, ((IconObjTab *)ObjTabList)[idx].name);
+        NuStrCpy(path, ((LEVELOBJECT *)ObjTabList)[idx].name);
         NuStrCat(path, name->text);
         NuSpecialFind(scene, &local, path, 1);
         goto check;
@@ -494,11 +474,12 @@ void FUN_0061f8f0(i32 id, IconDrawName *name, f32 x, f32 y, f32 z, f32 scale,
       if (id != -1) {
         scene = IconScene_FindById(id);
         if (scene != 0) {
-          NuSpecialFind(scene, &local, ((IconObjTab *)ObjTabList)[idx].name, 1);
+          NuSpecialFind(scene, &local, ((LEVELOBJECT *)ObjTabList)[idx].name,
+                        1);
           goto check;
         }
       }
-      NuSpecialFind(things_scene, &local, ((IconObjTab *)ObjTabList)[idx].name,
+      NuSpecialFind(things_scene, &local, ((LEVELOBJECT *)ObjTabList)[idx].name,
                     1);
     } else {
       local = *(NUHSPECIAL *)(world->specials + idx * 0x10);
@@ -594,7 +575,7 @@ void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
     i32 strip;
     APICHARACTERMODELLIST_s *model;
 
-    if ((i32)CutScenePlayer_Active() != 0 && area != -1 &&
+    if ((iptr)CutScenePlayer_Active() != 0 && area != -1 &&
         !(ADataList[area].flags & 0x40))
       strip = 1;
     else
@@ -723,21 +704,6 @@ struct HOSECHARDATA_s {
   u8 hose_locator; // 0x204, 0xff = none
 };
 
-struct HOSEOBJ_s {
-  u8 pad0[0x50];
-  struct {
-    u8 pad0[4];
-    HOSEPARTS_s *parts; // 0x04
-  } *p50;               // 0x50
-  struct {
-    u8 pad0[0x24];
-    HOSECHARDATA_s *data; // 0x24
-  } *p54;                 // 0x54
-  u8 pad58[0xb98 - 0x58];
-  u8 locator_mtx[0x11d4 - 0xb98]; // 0xb98
-  f32 hose_width;                 // 0x11d4
-};
-
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00acb814
 numtl_s *g_hoseMtl;
@@ -801,20 +767,20 @@ void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, NUMTL *mtl, f32 width) {
 
 // FUNCTION: LEGOBATMAN 0x00620370
 void DrawHose(GameObject_s *object) {
-  HOSEOBJ_s *obj = (HOSEOBJ_s *)object;
+  GameObject_s *obj = (GameObject_s *)object;
   NUMTL *mtl = g_hoseMtl;
-  if (obj != 0 && obj->p54->data->hose_locator != 0xff) {
-    for (i32 i = 0; g_hoseUseCharTexture != 0 && i < obj->p50->parts->count;
+  if (obj != 0 && obj->p54_54->data->hose_locator != 0xff) {
+    for (i32 i = 0; g_hoseUseCharTexture != 0 && i < obj->p50_50->parts->count;
          i++) {
-      HOSEPART_s *part = obj->p50->parts->parts[i];
+      HOSEPART_s *part = obj->p50_50->parts->parts[i];
       if (part->type == 5) {
         g_hoseMtlTextured->tex_id = part->tid;
         NuMtlUpdate(g_hoseMtlTextured);
         mtl = g_hoseMtlTextured;
       }
     }
-    DrawHoseEx(obj->p54->data, (numtx_s *)obj->locator_mtx, mtl,
-               obj->hose_width);
+    DrawHoseEx(obj->p54_54->data, (numtx_s *)obj->locator_mtx_b98, mtl,
+               obj->f11d4);
   }
 }
 
@@ -824,14 +790,8 @@ void Unk_InlineUser_characters_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct CharPlayerView {
-  char pad0[0x84];
-  i16 a;
-  i16 b;
-};
-
 // FUNCTION: LEGOBATMAN 0x00620410
-void CharacterBitsAlloc(u32 *cursor) {
+void CharacterBitsAlloc(uptr *cursor) {
   *cursor = (*cursor + 3) & ~3;
   g_unk00acb840 = (u32 *)*cursor;
   *cursor += 0x2c;
@@ -841,13 +801,13 @@ void CharacterBitsAlloc(u32 *cursor) {
 // FUNCTION: LEGOBATMAN 0x00620440
 char *FUN_00620440(u32 mask) {
   i32 i;
-  for (i = 0; i < ((CharSysView *)apicharsys)->count; i++) {
-    i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
+  for (i = 0; i < ((APICHARSYS_s *)apicharsys)->count; i++) {
+    i32 id = *(i16 *)(((APICHARSYS_s *)apicharsys)->models + i * 0x6c);
     if (Collection_Got(id) &&
         (((GCDATA_s *)GCDataList)[id].abilities & mask) == mask) {
-      CharPlayerView *p = ((CharPlayerView *)g_customiserInternal.data);
+      CustomiserData *p = ((CustomiserData *)g_customiserInternal.data);
       if (p == NULL || (id != p->a && id != p->b))
-        return ((CharSysView *)apicharsys)->chars + i * 0x6c;
+        return ((APICHARSYS_s *)apicharsys)->models + i * 0x6c;
     }
   }
   return NULL;
@@ -867,9 +827,9 @@ i32 FUN_006204d0(u32 mask, u8 *list, i32 flag) {
       continue;
     if (flag != 0 && FUN_00620440(mask) != NULL)
       continue;
-    if (((CharPlayerView *)g_customiserInternal.data) != NULL &&
-        (i == ((CharPlayerView *)g_customiserInternal.data)->a ||
-         i == ((CharPlayerView *)g_customiserInternal.data)->b))
+    if (((CustomiserData *)g_customiserInternal.data) != NULL &&
+        (i == ((CustomiserData *)g_customiserInternal.data)->a ||
+         i == ((CustomiserData *)g_customiserInternal.data)->b))
       continue;
     if ((void *)c->move_fn == (void *)Move_DEFAULT)
       continue;
@@ -895,8 +855,8 @@ i32 FUN_00620640(u32 mask, i32 want) {
   CHARACTERDATA *c = CDataList;
   GCDATA *g = ((GCDATA_s *)GCDataList);
   for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
-    CharPlayerView *value4;
-    value4 = ((CharPlayerView *)g_customiserInternal.data);
+    CustomiserData *value4;
+    value4 = ((CustomiserData *)g_customiserInternal.data);
     if (value4 != NULL && (i == value4->a || i == value4->b))
       continue;
     if ((void *)c->move_fn == (void *)Move_DEFAULT)

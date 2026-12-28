@@ -28,10 +28,10 @@ struct VirtualStackAllocator { // size 0x10
   void setExternalMemoryPool(VirtualStackAllocator &parent,
                              unsigned long size) VSA_THROW;
   i32 GetUsed2() const;
-  void *Alloc(i32 size, i32 align);
+  void *Alloc(iptr size, iptr align);
 
-  void *Alloc(i32 size) {
-    u8 *memory = (u8 *)((u32)(cursor + 0xf) & 0xfffffff0);
+  void *Alloc(iptr size) {
+    u8 *memory = (u8 *)((uptr)(cursor + 0xf) & 0xfffffff0);
     cursor = memory + size;
     return memory;
   }

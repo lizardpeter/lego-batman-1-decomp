@@ -31,7 +31,7 @@
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00633670
@@ -127,26 +127,13 @@ void Unk_006338b0(GIZMOPICKUPSYS_s *value) { GizmoPickupSys = value; }
 // FUNCTION: LEGOBATMAN 0x006338c0
 GIZMOPICKUPSYS_s *GetGizmoPickupSys() { return GizmoPickupSys; }
 
-struct PickV2 {
-  char pad0[0x7c];
-  u32 flags;
-};
-struct PickV1 {
-  char pad0[0x64];
-  u32 flags;
-};
-struct PickV {
-  char pad0[0x12c];
-  PickV1 *a;
-  PickV2 *b;
-};
 i32 g_unk00acd810;
 // FUNCTION: LEGOBATMAN 0x006338d0
-i32 FUN_006338d0(PickV *o) {
-  if (o->a->flags & 0x80000)
+i32 FUN_006338d0(WORLDINFO_s *o) {
+  if (o->current_level->flags & 0x80000)
     return 1;
-  if (o->b) {
-    u32 f = o->b->flags;
+  if (o->area) {
+    u32 f = o->area->flags;
     if (f & 0x200100)
       return 1;
     if (g_unk00acd810 && (f & 1))
@@ -162,7 +149,7 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca57c
 extern i32 g_unk00aca57c;
 // GLOBAL: LEGOBATMAN 0x009652cc
@@ -184,7 +171,7 @@ void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
 // GLOBAL: LEGOBATMAN 0x0093e348
 extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 
-i32 Arcade_GetMode(u32 *flags);
+i32 Arcade_GetMode(uptr *flags);
 void PlaySfx(char *name, nuvec_s *position);
 // The trailing flag is pushed by this caller; the callees never read it.
 
@@ -193,18 +180,18 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
                 nuvec_s *position, nuvec_s *direction, f32 unused,
                 i32 player_id, f32 speed, f32 lifetime, GameObject_s *owner,
                 i32 random_types, i32 panel) {
-  PickV *world = (PickV *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   f32 scale = AreaPickupScale;
-  u32 arcade_flags;
+  uptr arcade_flags;
   Arcade_GetMode(&arcade_flags);
   if (arcade_flags & 0x10) {
     coins = torpedoes = 0;
   }
-  if (world->b) {
-    if (world->b->flags & 0x40000) {
+  if (world->area) {
+    if (world->area->flags & 0x40000) {
       coins = 0;
     }
-    if ((world->b->flags & 0x104) == 4) {
+    if ((world->area->flags & 0x104) == 4) {
       random_types = 0;
     }
   }
@@ -217,7 +204,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     if (player_id == -1) {
       if (player2) {
         player_id = qrand() / 32768;
-      } else if (Player[0] && (*(u32 *)((char *)Player[0] + 0x1fc) & 0x80)) {
+      } else if (Player[0] && (Player[0]->flags1fc & 0x80)) {
         player_id = 0;
       } else {
         player_id = 1;
@@ -226,7 +213,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   } else {
     to_panel = player_id == -1 ? 0 : panel;
   }
-  if (ChallengeMode || ((MISSIONDATA *)Mission_Active(NULL))) {
+  if (ChallengeMode || ((MISSIONDATA_s *)Mission_Active(NULL))) {
     coins = 0;
   }
   if (speed == 1.0f) {
@@ -275,9 +262,8 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     g_unk00acd9b4(counts, direction, position, speed, lifetime, scale);
   }
   i32 both_players;
-  if (hearts > 0 && VehicleArea && Player[0] &&
-      (*(u32 *)((char *)Player[0] + 0x1fc) & 0x80) && Player[1] &&
-      (*(u32 *)((char *)Player[1] + 0x1fc) & 0x80)) {
+  if (hearts > 0 && VehicleArea && Player[0] && (Player[0]->flags1fc & 0x80) &&
+      Player[1] && (Player[1]->flags1fc & 0x80)) {
     hearts = 2;
     both_players = 1;
   } else {
@@ -297,10 +283,10 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     } else {
       GameObject_s *eligible[2];
       i32 count = 0;
-      if (Player[0] && (*(u32 *)((char *)Player[0] + 0x1fc) & 0x80)) {
+      if (Player[0] && (Player[0]->flags1fc & 0x80)) {
         eligible[count++] = Player[0];
       }
-      if (Player[1] && (*(u32 *)((char *)Player[1] + 0x1fc) & 0x80)) {
+      if (Player[1] && (Player[1]->flags1fc & 0x80)) {
         eligible[count++] = Player[1];
       }
       if (count > 0) {
@@ -371,18 +357,15 @@ struct Unk633ef0Bits {
   u16 drawn : 1;
   u16 rest : 11;
 };
-struct Unk633ef0Level {
-  u8 pad0[0xa9];
-  u8 intensity; // 0xa9
-};
 #include "../nu2api/numath/nuvec.h"
+#include "pickuplevellist_s.h"
 f32 NuFmod(f32 a, f32 b);
 i32 FUN_0073c990(f32 v);
 
 // from saga-pc legoapi/gizmopickups.cpp (GizmoPickups_DrawList)
 // FUNCTION: LEGOBATMAN 0x00633ef0
 static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
-                         i32 count) {
+                         iptr count) {
   i32 index;
   i32 model_index;
   GIZMOPICKUPTYPE_s *type;
@@ -494,7 +477,8 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
       factor = 1.0f - distance_squared / shadow_distance_squared;
       FUN_007328a0(
           (nuvec_s *)&shadow_position, type->f14,
-          (i32)(factor * ((Unk633ef0Level *)world->current_level)->intensity),
+          (i32)(factor *
+                ((LEVELDATA_s *)world->current_level)->blobshadow_alpha),
           pickup->rot_x, 0, pickup->rot_z);
     }
   }
@@ -504,12 +488,14 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
 void GizmoPickups_Draw(char *obj, void *, f32) {
   if (obj != 0) {
     if (CUTSTOPGAME == 0 ||
-        (*(unsigned char *)(*(char **)(obj + 0x12c) + 0x64) & 0xe0) == 0) {
+        (*(unsigned char *)&((WORLDINFO_s *)obj)->current_level->flags &
+         0xe0) == 0) {
       EnableShadowMapRendering(0);
-      int *p = *(int **)(obj + 0x5220);
+      iptr *p = *(int **)&((WORLDINFO_s *)obj)->p5220;
       FUN_00633ef0((Unk_WorldInfo5220Entry *)p[0], (WORLDINFO_s *)obj, p[2]);
-      FUN_00633ef0((Unk_WorldInfo5220Entry *)(*(int **)(obj + 0x5220))[1],
-                   (WORLDINFO_s *)obj, 0x40);
+      FUN_00633ef0(
+          (Unk_WorldInfo5220Entry *)(*(int **)&((WORLDINFO_s *)obj)->p5220)[1],
+          (WORLDINFO_s *)obj, 0x40);
       ResetShadowMapRendering();
     }
   }
@@ -578,7 +564,7 @@ void GizmoPickup_Activate(GIZMO *gizmo, i32 active) {
       } else if (t->flags & 0x20) {
         goto done;
       }
-      if ((MISSIONDATA *)Mission_Active(NULL) == NULL) {
+      if ((MISSIONDATA_s *)Mission_Active(NULL) == NULL) {
         if (t->sfx != NULL)
           PlaySfx(t->sfx, &pickup->position);
         if (t->debris != -1)
@@ -772,12 +758,6 @@ void GizmoPickup_SetVisibility(GIZMO *gizmo, i32 visible) {
   if (gizmo != NULL)
     ((Unk_WorldInfo5220Entry *)gizmo->object)->visible = visible != 0;
 }
-
-struct PICKUPLEVELLIST_s {
-  char names[10][8]; // 0x00
-  u8 count;          // 0x50
-  u8 pad51[3];
-};
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;

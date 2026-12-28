@@ -27,13 +27,13 @@ void Unk_InlineUser_0059cb30(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 typedef i32 NUFILE;
 
-NUFILE NuMemFileOpen(void *buf, i32 buf_size, i32 mode);
+NUFILE NuMemFileOpen(void *buf, iptr buf_size, i32 mode);
 i32 NuFilePakGetItem(void *pak, char *name);
 i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
                          i32 *size);
 
 // GLOBAL: LEGOBATMAN 0x0095eab0
-i32 edfile_handle = -1;
+iptr edfile_handle = -1;
 // GLOBAL: LEGOBATMAN 0x00a94788
 i32 edfile_buffer_pointer;
 // GLOBAL: LEGOBATMAN 0x00a94790
@@ -61,7 +61,7 @@ void Unk0059cb60(void) {}
 void SetUnk00a95798(i32 value) { g_unk00a95798 = value; }
 
 // FUNCTION: LEGOBATMAN 0x0059cb80
-extern "C" i32 edmainQueryLocVec(void) { return g_unk00a95798; }
+extern "C" iptr edmainQueryLocVec(void) { return g_unk00a95798; }
 
 // FUNCTION: LEGOBATMAN 0x0059cb90
 extern "C" void EdFileSwapEndianess16(void *data) {

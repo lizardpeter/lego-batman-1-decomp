@@ -9,7 +9,7 @@ char *NuStrIStr(char *str, char *sub);
 void NuStrCat(char *str, const char *ext);
 extern "C" i32 NuSPrintf(char *dest, const char *format, ...);
 void NuUnicodeToAscii(char *dst, const unsigned short *src);
-int NuAToI(const char *str);
+iptr NuAToI(const char *str);
 f32 NuAToF(char *str);
 
 char *NuStrChr(char *s, char c);

@@ -4,9 +4,9 @@
 #include "../nu2api/nucore/common.h"
 
 struct Unk00601460;
-struct Unk00601460Mtx;
-struct Unk601a40Obj;
+struct numtx_s;
+struct GameObject_s;
 
-void *FUN_00601460(Unk00601460 *p, Unk00601460Mtx *out);
-Unk601a40Obj *Grabber_FindControllerObj(void);
+void *FUN_00601460(Unk00601460 *p, numtx_s *out);
+GameObject_s *Grabber_FindControllerObj(void);
 void Unk_00603a20(char *);

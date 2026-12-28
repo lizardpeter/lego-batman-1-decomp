@@ -331,7 +331,7 @@ void PC_SHADER_PARAMETER_LOCAL::SetTransposedMatrixValues(i32 first_element,
   }
 }
 
-typedef struct nushaderobject_s NUSHADEROBJECT;
+typedef struct NuShaderObject NUSHADEROBJECT;
 void NuShaderObjectCreate(NUSHADEROBJECT *shader);
 
 // FUNCTION: LEGOBATMAN 0x00694260
@@ -344,7 +344,7 @@ void NuShaderObjectInit(char *shader) {
   }
 }
 
-class NuShaderObject;
+struct NuShaderObject;
 
 // FUNCTION: LEGOBATMAN 0x00694290
 void FUN_00694290(void *shader) {

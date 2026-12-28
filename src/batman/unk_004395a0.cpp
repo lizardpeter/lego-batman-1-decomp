@@ -76,6 +76,11 @@
 #include "unk_0060f560_types.h"
 #include "credits_unk_vars.h"
 #include "../gameapi/gamemsg_unk.h"
+#include "worldinfo_unk.h"
+#include "episodesave_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gamepads_unk.h"
+#include "leveldata_unk.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -196,21 +201,6 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x009c5b24
 RIPPLE_SET *g_unk009c5b24;
 
-// TCS layout, from saga-pc legogame/game.h
-struct EPISODESAVE_s {         // size 0xc
-  f32 superstory_time_limit;   // 0x0
-  i32 superstory_score_target; // 0x4
-
-  union { // size 0x4
-    u32 flags;
-
-    struct {                  // size 0x4
-      u8 superstory_complete; // 0x8
-      u8 reserved_0x9[3];     // 0x9
-    };
-  }; // 0x8
-};
-
 extern struct EPISODESAVE_s *EpisodeSave;
 
 // from saga-pc legogame/game.cpp
@@ -234,20 +224,7 @@ void Episodes_CompleteAllSuperStories(void) {
 
 i32 g_unk009c5a64;
 
-struct SplashWorldView;
-struct BLOWUPOBJ_s {
-  char pad0[0x54];
-  struct {
-    char pad0[0x3c];
-    f32 model_scale;
-  } *character_data;
-  char pad58[0xa8 - 0x58];
-  f32 origin_scale;
-  char padac[0x152c - 0xac];
-  f32 collision_scale;
-  char pad1530[0x1560 - 0x1530];
-  f32 collision_scale_override;
-};
+struct WORLDINFO_s;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 struct AIPATHINFO;
@@ -255,7 +232,7 @@ struct GameObject_s;
 struct Unk009cac90Area;
 extern Unk009cac90Area *g_unk009ca8e4;
 extern i16 g_unk00936408;
-struct NURAND_s;
+struct Unk_0095fd58_s;
 struct nuvec_s;
 extern nuvec_s v010;
 
@@ -269,16 +246,17 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   f32 choice;
   i32 i;
   i32 count;
-  if (*(i32 *)((char *)WORLD + 0x130) == ((i32)g_unk009ca8e4)) {
+  if (WORLD->level2 == ((iptr)g_unk009ca8e4)) {
     NuStrCpy(script, "PenguinBox");
     model = g_unk00936408;
   }
   choice = qrand() * (1.0f / 65535.0f) * 100.0f;
   if (choice < 50.0f) {
-    coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
-                   1000.0f) /
-             100) *
-            100;
+    coins =
+        ((i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
+               1000.0f) /
+         100) *
+        100;
     if (coins < 100) {
       coins = 100;
     }
@@ -291,21 +269,24 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice -= 50.0f;
   if (choice < 50.0f) {
-    count = 1 - (i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
-                      -3.0f);
+    count =
+        1 -
+        (i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
+              -3.0f);
     for (i = 0; i < count; ++i) {
       u16 angle =
-          (u16)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+          (u16)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                 65536.0f);
-      BLOWUPOBJ_s *object = (BLOWUPOBJ_s *)AddDynamicCreature(
+      GameObject_s *object = (GameObject_s *)AddDynamicCreature(
           model, &blowup->mid_position, angle, script, NULL, NULL, 1, NULL,
           NULL, 0, -1, NULL);
       if (object != NULL) {
         object->collision_scale_override = 0.0f;
-        object->collision_scale = 0.0f;
-        object->origin_scale = 0.0f * object->character_data->model_scale;
+        object->f152c = 0.0f;
+        object->scale = 0.0f * object->character_data_54______->model_scale;
       } else {
-        coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+        coins = ((i32)(NuFloatRand(
+                           (nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                        1000.0f) /
                  100) *
                 100;
@@ -325,7 +306,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   if (choice < 0.0f) {
     return;
   }
-  coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+  coins = ((i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                  1000.0f) /
            100) *
           100;
@@ -354,7 +335,7 @@ i32 Unk_004372b0(void) { return 0; }
 struct nuhspecial_s;
 struct nuvec_s;
 struct DynPathInfo;
-struct DynGroup;
+struct AIGROUP_s;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 extern i32 netclient;
@@ -367,18 +348,17 @@ extern i16 g_unk0093646c;
 
 // FUNCTION: LEGOBATMAN 0x004372c0
 void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
-  if (blowup != 0 && *(char **)((char *)blowup + 0xb0) != 0) {
-    i32 area = *(i32 *)((char *)WORLD + 0x130);
+  if (blowup != 0 && blowup->pb0 != 0) {
+    i32 area = WORLD->level2;
     if (area != 0 && netclient == 0 &&
-        ((((i32)g_unk009ca8e4) != 0 && area == ((i32)g_unk009ca8e4)) ||
+        ((((iptr)g_unk009ca8e4) != 0 && area == ((iptr)g_unk009ca8e4)) ||
          (g_unk009ca904 != 0 && area == g_unk009ca904)) &&
         aicreature_sets_alive[15] < 5 &&
         (f64)qrand() * (f64)(1.0f / 65535.0f) < 16384.0) {
-      char *name = NuSpecialGetName(
-          (nuhspecial_s *)(*(char **)((char *)blowup + 0xb0) + 0x30));
+      char *name = NuSpecialGetName((nuhspecial_s *)(blowup->pb0 + 0x30));
       if (name != 0 && NuStrIStr(name, "bin") != 0) {
-        AddDynamicCreature(g_unk0093646c, (nuvec_s *)((char *)blowup + 0x30), 0,
-                           "rat", 0, 0, 1, 0, 0, 0, 0x10, 0);
+        AddDynamicCreature(g_unk0093646c, &blowup->position, 0, "rat", 0, 0, 1,
+                           0, 0, 0, 0x10, 0);
       }
     }
   }
@@ -406,26 +386,14 @@ void SpeedBlur_Update(void) {
   cameraMtxs[lastCameraMtx] = ((gamecamera_s *)GameCam)->render_mtx;
 }
 // FUNCTION: LEGOBATMAN 0x004374c0
-void Unk004374c0(World004afd60 *) {}
+void Unk004374c0(WORLDINFO_s *) {}
 
-struct CharPlayerView;
+struct CustomiserData;
 
 // FUNCTION: LEGOBATMAN 0x004374d0
-i32 Unk_004374d0(void) { return ((i32)g_customiserInternal.data); }
+iptr Unk_004374d0(void) { return ((iptr)g_customiserInternal.data); }
 
 struct GAMESAVE_s;
-
-struct AreaView004374e0 {
-  u8 pad0[0x7c];
-  u32 flags; // 0x7c
-};
-
-struct WorldView004374e0 {
-  u8 pad0[0x130];
-  AreaView004374e0 *area; // 0x130
-  u8 pad134[0x13c - 0x134];
-  PARTDEBRISSYS *part_debris_sys; // 0x13c
-};
 
 struct BuildItView004374e0 {
   u8 pad0[0x34];
@@ -446,14 +414,14 @@ void FUN_00434da0();
 // Hub build-it finish callback (saga-pc GizBuildIt_FinishFn_Game).
 // FUNCTION: LEGOBATMAN 0x004374e0
 void FUN_004374e0(void *buildit) {
-  if (((WorldView004374e0 *)WORLD)->area != NULL &&
-      (((WorldView004374e0 *)WORLD)->area->flags & 0x40) != 0 &&
+  if (((WORLDINFO_s *)WORLD)->area != NULL &&
+      (((WORLDINFO_s *)WORLD)->area->flags & 0x40) != 0 &&
       buildit == LevBuildIt[0] && (*((u8 *)Game_ + 0x7bd8) & 0x80) == 0) {
     AddFancyMessageRGB(TTab[g_unk009cdaa0], 0.0f, 0.0f, 0.6f, 1.25f, 1, 255, 0,
                        0);
     FUN_00434da0();
     ReCalculateCompletionPoints();
-    AddPartDebris(((WorldView004374e0 *)WORLD)->part_debris_sys, 2,
+    AddPartDebris(((WORLDINFO_s *)WORLD)->part_debris_sys, 2,
                   &((BuildItView004374e0 *)LevBuildIt[0])->position);
   }
 }
@@ -462,27 +430,11 @@ void FUN_00611730();
 
 // FUNCTION: LEGOBATMAN 0x004375c0
 static void FUN_004375c0() {
-  if (((i32)g_customiserInternal.data) != 0) {
+  if (((iptr)g_customiserInternal.data) != 0) {
     FUN_00611730();
   }
 }
 
-// only the fields this file uses
-struct LEVELDATA {
-  u8 pad00[0x60];
-  i16 title_text_id; // 0x60
-  u8 pad62[2];
-  u32 flags; // 0x64
-  u8 pad68[0xaa - 0x68];
-  i8 episode;    // 0xaa
-  i8 area_index; // 0xab
-  u8 padac[0xd8 - 0xac];
-  u8 area_level_index; // 0xd8
-  u8 padd9[0xdd - 0xd9];
-  u8 reflection_range; // 0xdd
-  u8 raycast_step;     // 0xde
-  u8 paddf[0x150 - 0xdf];
-};
 struct DETONATOR_s;
 // as in gameapi/gamemessages_unk.cpp, with the -1 fields signed
 typedef struct DETONATORTYPE_s {
@@ -514,11 +466,11 @@ struct TORPEDO_TYPE_s;
 
 i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out);
 struct nufpcomjmp_s;
-void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, i32 b);
+void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, iptr b);
 void Unk_InitItemTable(SUITTYPE *items, i32 count);
 void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end);
 void SurfaceMaskOn(u32 *surface_mask);
-void LoadGameAudioSfx(char *filename, i32 a, i32 b);
+void LoadGameAudioSfx(char *filename, iptr a, iptr b);
 void ShardSys_Init(SHARDSYS_s *sys);
 void DetonatorSys_Init(int count, int a, int b, int c, int d, VARIPTR *buf,
                        VARIPTR end);
@@ -1653,12 +1605,12 @@ extern i32 (*g_unk00a95d9c)(void);
 extern i32 (*g_unk00a95da0)(void);
 // GLOBAL: LEGOBATMAN 0x00a95da8
 extern void (*g_unk00a95da8)(void *);
-struct Unk5a1770Pl;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00a96094
-extern i32 (*g_unk00a96094)(Unk5a1770Pl *);
-struct World004afd60;
+extern i32 (*g_unk00a96094)(GameObject_s *);
+struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00a97bb4
-extern i32 (*g_unk00a97bb4)(World004afd60 *world);
+extern i32 (*g_unk00a97bb4)(WORLDINFO_s *world);
 // GLOBAL: LEGOBATMAN 0x00a97d28
 extern i32 g_unk00a97d28;
 // GLOBAL: LEGOBATMAN 0x00a97d48
@@ -1792,9 +1744,9 @@ struct GameObject_s;
 extern void (*g_unk00abe2dc)(GameObject_s *);
 // GLOBAL: LEGOBATMAN 0x00abe2e0
 extern void (*g_unk00abe2e0)(char *);
-struct Unk5cfc30Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00abe2e4
-extern i32 (*g_unk00abe2e4)(Unk5cfc30Obj *);
+extern i32 (*g_unk00abe2e4)(GameObject_s *);
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00abe2e8
 extern i32 (*g_unk00abe2e8)(GameObject_s *, i32);
@@ -1817,9 +1769,9 @@ struct GIZMOBLOWUP_s;
 // GLOBAL: LEGOBATMAN 0x00ac73ac
 extern void (*g_unk00ac73ac)(GIZMOBLOWUP_s *blowup);
 struct WORLDINFO_s;
-struct MoveObj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ac73b0
-extern i32 (*g_unk00ac73b0)(WORLDINFO_s *world, MoveObj *object);
+extern i32 (*g_unk00ac73b0)(WORLDINFO_s *world, GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00ac73b4
 extern i32 g_unk00ac73b4;
 // GLOBAL: LEGOBATMAN 0x00ac7444
@@ -1832,9 +1784,9 @@ extern i32 (*ClimbCheckFn)(char *);
 extern f32 g_unk00ac74f8;
 // GLOBAL: LEGOBATMAN 0x00ac757c
 extern i32 (*g_unk00ac757c)(char *, i32);
-struct Unk5f04d0Obj;
+struct PART_s;
 // GLOBAL: LEGOBATMAN 0x00ac9ff4
-extern i32 (*g_unk00ac9ff4)(Unk5f04d0Obj *, i32);
+extern i32 (*g_unk00ac9ff4)(PART_s *, i32);
 // GLOBAL: LEGOBATMAN 0x00ac9ff8
 extern void *g_unk00ac9ff8;
 struct numtx_s;
@@ -1898,9 +1850,9 @@ struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00acd9b4
 extern void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
                              f32 speed, f32 lifetime, f32 scale);
-struct Pk6352d0Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00acd9c0
-extern i32 (*g_unk00acd9c0)(Pk6352d0Obj *, f32 *);
+extern i32 (*g_unk00acd9c0)(GameObject_s *, f32 *);
 // GLOBAL: LEGOBATMAN 0x00acd9cc
 extern i32 g_unkacd9cc;
 struct GameObject_s;
@@ -1920,10 +1872,10 @@ extern i32 (*g_unk00ace090)(char *);
 extern i32 g_unk00ace094;
 // GLOBAL: LEGOBATMAN 0x00ace098
 extern i32 g_unk00ace098;
-struct Unk63a750Obj;
+struct GameObject_s;
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00ace0a4
-extern void (*g_unk00ace0a4)(Unk63a750Obj *, nuvec_s *);
+extern void (*g_unk00ace0a4)(GameObject_s *, nuvec_s *);
 // GLOBAL: LEGOBATMAN 0x00ace0ac
 extern i32 g_unk00ace0ac;
 // GLOBAL: LEGOBATMAN 0x00ace0b0
@@ -1962,8 +1914,8 @@ extern AREADATA_s *g_unk00940990_Default_9ca8fc;
 // GLOBAL: LEGOBATMAN 0x009ca908
 extern AREADATA_s *g_unk00940990_Default_9ca908;
 // GLOBAL: LEGOBATMAN 0x009ca900
-struct CableWorldInner;
-extern CableWorldInner *g_unk009ca900;
+struct AREADATA_s;
+extern AREADATA_s *g_unk009ca900;
 // GLOBAL: LEGOBATMAN 0x00937928
 Unk004e59a0Ent g_unk00937928[55] = {
     {860, 0, -1},
@@ -2432,13 +2384,13 @@ void InitGameAfterConfig(void) {
     }
   }
 
-  LEVELDATA *level = ((LEVELDATA *)LDataList);
+  LEVELDATA_s *level = ((LEVELDATA_s *)LDataList);
   for (i = 0; i < LEVELCOUNT; i++, level++) {
-    if (level->title_text_id == -1) {
-      level->title_text_id = tUNKNOWN;
+    if (level->name_id == -1) {
+      level->name_id = tUNKNOWN;
     }
     level->area_index = -1;
-    level->area_level_index = 0xff;
+    level->area_level_index_d8 = 0xff;
     for (area_index = 0; level->area_index == -1 && area_index < AREACOUNT;
          area_index++) {
       for (i32 child = 0;
@@ -2446,15 +2398,15 @@ void InitGameAfterConfig(void) {
            child++) {
         if (ADataList[area_index].levels[child] == i) {
           level->area_index = (i8)area_index;
-          level->area_level_index = (u8)child;
+          level->area_level_index_d8 = (u8)child;
         }
       }
     }
     if (level->area_index != -1) {
       level->episode = ADataList[level->area_index].episode_index;
       if ((ADataList[level->area_index].flags & 1) != 0) {
-        level->reflection_range = 50;
-        level->raycast_step = 20;
+        level->reflect_range = 50;
+        level->raycaststep = 20;
       }
     }
     if (level->area_index != -1 && level->episode != -1 &&
@@ -2467,7 +2419,7 @@ void InitGameAfterConfig(void) {
   // Batman's settings for the shared game code: callbacks, and the ids of its
   // actions, contexts, objects and texts. VC8 moves the stores of a constant it
   // keeps in a register, so the order here is only nearly the original's.
-  Unk_SetPair_0060d0f0(g_unk0093faa8, (i32)g_unk009ca9a0);
+  Unk_SetPair_0060d0f0(g_unk0093faa8, (iptr)g_unk009ca9a0);
   FUN_005fc400((u32 *)&permbuffer_ptr, permbuffer_end);
   Unk_InitItemTable(g_unk00937608, 10);
   g_unk00937608[2].f_1a = g_unk009363d4;
@@ -2887,7 +2839,7 @@ void InitGameAfterConfig(void) {
   ZipUp_State = &g_unk009375cc;
   (*(void **)&g_unk00ad1dc4) = (void *)Unk_00433850;
   (*(void **)&g_unk00a95da8) = (void *)FUN_00433c40;
-  LoadGameAudioSfx("audio\\sfx.txt", (i32)Unk_00433de0, (i32)Unk_00433df0);
+  LoadGameAudioSfx("audio\\sfx.txt", (iptr)Unk_00433de0, (iptr)Unk_00433df0);
   (*(void **)&Player_ToggleSubCharacterFn) = (void *)FUN_004329d0;
   (*(void **)&Player_ToggledCharacterFn) = (void *)FUN_00432c60;
   g_unk00960674 = 8;
@@ -3087,70 +3039,17 @@ extern u16 temp_xrot;
 extern u16 temp_yrot;
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 
-struct SplashPadView {
-  nupad_s *pad;
-};
-struct SplashObjView {
-  char pad0[0x80];
-  nuvec_s pos80;
-  char pad1[0x1e0 - 0x8c];
-  f32 f1e0;
-  char pad2[0x21c - 0x1e4];
-  f32 f21c;
-  f32 f220;
-  char pad3[0x112c - 0x224];
-  SplashPadView *p112c;
-};
 struct ShadowEd00439fd0;
-struct SplashWorldView {
-  char pad0[0x138];
-  void *debris;
-  char pad13c[0x2aec - 0x13c];
-  void *burnset;
-  char pad2af0[0x4808 - 0x2af0];
-  RIPPLEEFFECT_s *ripple_effects; // 0x4808
-  i32 ripple_effect_count;        // 0x480c
-  i32 water_ripple_effect;        // 0x4810
-  i32 sabre_ripple_effect;        // 0x4814
-  char pad4818[0x5284 - 0x4818];
-  ShadowEd00439fd0 *shadow_editor;
-};
 extern WORLDINFO_s *WORLD;
 extern i32 g_unk009665f0;
 
-struct Fun4396c0Inner {
-  char pad0[0x24];
-  struct {
-    char pad[0x13c];
-    u32 f13c;
-  } *c;
-};
-struct Fun4396c0Obj {
-  char pad0[0x54];
-  Fun4396c0Inner *a;
-  char pad1[0x80 - 0x58];
-  nuvec_s pos;
-  char pad2[0xac - 0x8c];
-  f32 f0ac;
-  char pad3[0x1fc - 0xb0];
-  u32 f1fc;
-  char pad4[0x257 - 0x200];
-  u8 f257;
-  char pad5[0x1410 - 0x258];
-  u32 f1410;
-  char pad6[0x1534 - 0x1414];
-  f32 f1534;
-  f32 f1538;
-  char pad7[0x154c - 0x153c];
-  f32 f154c;
-};
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern f32 g_f50;
 i32 DebrisPreCheckCollisions(void *position, f32 radius);
-i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
-i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
+iptr DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
+iptr DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 
 struct Unk_004396b0_s {
   u8 unk_00[0x4];
@@ -3165,18 +3064,20 @@ u8 Unk_004396b0_s::Get() { return value; }
 void FUN_004396c0(void) {
   DebrisPreCheckCollisions((char *)((gamecamera_s *)GameCam) + 0x11c, 50.0f);
   f32 z = 0.0f;
-  for (Fun4396c0Obj **pp = (Fun4396c0Obj **)Player;
-       (i32)pp < (i32)(((Fun4396c0Obj **)Player) + 8); pp++) {
-    Fun4396c0Obj *p = *pp;
-    if (p && (p->f1fc & 0x1000) && p->f257 == 0 && p->f154c <= z &&
-        !(p->f1534 > z) && !(p->f1410 & 0x4000000) &&
-        CannotKill((Obj005dfb50 *)p) == 0 &&
+  for (GameObject_s **pp = (GameObject_s **)Player;
+       (iptr)pp < (iptr)(((GameObject_s **)Player) + 8); pp++) {
+    GameObject_s *p = *pp;
+    if (p && (p->flags1fc & 0x1000) && p->dead == 0 && p->flicker_time <= z &&
+        !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
+        CannotKill((GameObject_s *)p) == 0 &&
         Player_HasInvincibility((GameObject_s *)p) == 0 &&
-        !(p->a->c->f13c & 0x4008000)) {
-      if (DebrisCollisionCheck3(&p->pos, p->f0ac, p->f1538) != -1) {
+        !(p->character_data->c->f13c & 0x4008000)) {
+      if (DebrisCollisionCheck3(&p->v80, p->collision_radius,
+                                p->collision_y_scale) != -1) {
         ObjHitObj(0, (GameObject_s *)p, 1, 0, 0, 1);
       }
-      if (DebrisTorusCollisionCheck3(&p->pos, p->f0ac, p->f1538) != -1) {
+      if (DebrisTorusCollisionCheck3(&p->v80, p->collision_radius,
+                                     p->collision_y_scale) != -1) {
         ObjHitObj(0, (GameObject_s *)p, 1, 0, 0, 1);
       }
     }
@@ -3209,7 +3110,8 @@ void FUN_00439850(char *obj) {
     speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) * 0.5;
   }
   f32 top = *(f32 *)(obj + 0x220);
-  if (*(i32 *)(*(char **)(*(char **)(world + 0x138) + 8) + 0x71c) == -1) {
+  if (*(i32 *)(*(char **)&((WORLDINFO_s *)world)->effects->entries + 0x71c) ==
+      -1) {
     return;
   }
   if (!(speed <= zero)) {
@@ -3224,8 +3126,8 @@ void FUN_00439850(char *obj) {
       pos.y = *(f32 *)(obj + 0x220);
       pos.z = *(f32 *)(obj + 0x64);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)(*(char **)((char *)WORLD + 0x138) + 8) + 0x71c),
-          (nuvec_s *)&pos, (i32)rate, FRAMETIME, 0, 0, 0);
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x71c), (nuvec_s *)&pos,
+          (i32)rate, FRAMETIME, 0, 0, 0);
       return;
     }
     nuvec_s a;
@@ -3254,7 +3156,8 @@ void FUN_00439850(char *obj) {
         }
         pos.z = dz * r + b.z;
         AddVariableShotDebrisEffect(
-            *(i32 *)(*(char **)(*(char **)(world + 0x138) + 8) + 0x71c),
+            *(i32 *)(*(char **)&((WORLDINFO_s *)world)->effects->entries +
+                     0x71c),
             (nuvec_s *)&pos, 1, 0, 0);
         n--;
       } while (n > 0);
@@ -3263,16 +3166,16 @@ void FUN_00439850(char *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00439bf0
-void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
+void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag) {
   f32 diff = obj->f220 - obj->f21c;
-  i32 c = diff >= 0.0f && diff < obj->f1e0 * 0.6666666865348816;
+  i32 c = diff >= 0.0f && diff < obj->height * 0.6666666865348816;
   i32 type = g_unk009665f0;
   i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
-  AddGameDebrisXYZ((APIDEBRISSYS_s *)((SplashWorldView *)WORLD)->debris, type,
-                   pos->x, obj->f220, pos->z);
-  GameAudio_PlaySfx(s2, &obj->pos80, 0, 0);
-  NewRumble((nupad_s *)obj->p112c->pad, 0.3f, 0);
-  NewBuzzFrames((nupad_s *)obj->p112c->pad, 1, 0);
+  AddGameDebrisXYZ((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, type, pos->x,
+                   obj->f220, pos->z);
+  GameAudio_PlaySfx(s2, &obj->v80, 0, 0);
+  NewRumble((nupad_s *)obj->aux->bound_pad, 0.3f, 0);
+  NewBuzzFrames((nupad_s *)obj->aux->bound_pad, 1, 0);
 }
 
 struct GameObject_s;
@@ -3288,7 +3191,7 @@ void FUN_00439d10(char *obj) {
   f32 strength;
   i32 flags;
   i32 b;
-  FUN_005cfc30((Unk5cfc30Obj *)obj, (nuvec_s *)pos, NULL);
+  FUN_005cfc30((GameObject_s *)obj, (nuvec_s *)pos, NULL);
   flags = 0x17;
   if ((obj[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[24])) {
     radius = 1.0f;
@@ -3349,42 +3252,6 @@ void BuildRippleMtx(numtx_s *matrix, nuvec_s *normal, nuvec_s *position, u16,
   NuMtxTranslate(matrix, position);
 }
 
-struct Obj0043a110 {
-  char pad0[0x54];
-  struct {
-    char pad0[0x24];
-    struct {
-      char pad0[0xb0];
-      f32 run_speed;
-    } *game_character;
-  } *character_data;
-  char pad58[0x68 - 0x58];
-  nuvec_s velocity;
-  char pad74[0x80 - 0x74];
-  nuvec_s collision_position;
-  char pad8c[0x1dc - 0x8c];
-  f32 bounds_radius;
-  char pad1e0[0x220 - 0x1e0];
-  f32 water_height;
-  char pad224[0x246 - 0x224];
-  u16 angle;
-  char pad248[0x253 - 0x248];
-  u8 water_intersects;
-  u8 model_draw_result;
-  char pad255[0x257 - 0x255];
-  u8 dead;
-  char pad258[0x8a8 - 0x258];
-  nuvec_s contact_position;
-  nuvec_s contact_normal;
-  u8 contact_material;
-  char pad8c1[0x112c - 0x8c1];
-  struct {
-    char pad0[0x28];
-    f32 input_magnitude;
-  } *pad;
-  char pad1130[0x15c0 - 0x1130];
-  u8 contact_count;
-};
 // GLOBAL: LEGOBATMAN 0x00aca588
 extern i32 g_unk00aca588;
 extern "C" f32 NuFsqrt(f32 f);
@@ -3393,25 +3260,26 @@ void VecRotateAxis(nuvec_s *vector, u16 angle, nuvec_s *axis);
 
 // FUNCTION: LEGOBATMAN 0x0043a110
 void AddSurfaceRipples(GameObject_s *obj) {
-  Obj0043a110 *object = (Obj0043a110 *)obj;
+  GameObject_s *object = (GameObject_s *)obj;
   NUVEC position;
   NUVEC normal;
   NUVEC seed;
   NUVEC velocity;
   NUMTX matrix;
-  if (((SplashWorldView *)WORLD)->ripple_effects == NULL || object->dead != 0) {
+  if (((WORLDINFO_s *)WORLD)->ripple_effects == NULL || object->dead != 0) {
     return;
   }
   if (object->contact_count == 1 && object->contact_material == 12) {
-    f32 rate = object->pad->input_magnitude /
-               object->character_data->game_character->run_speed * 100.0;
+    f32 rate = object->f_112c_______________->input_magnitude /
+               object->character_data_54_______->game_character->run_speed *
+               100.0;
     if (rate < 0.5f) {
       rate = 0.5f;
     }
     i32 count = ParticlesPerSecond(rate, FRAMETIME);
     if (count > 0) {
-      position = object->contact_position;
-      normal = object->contact_normal;
+      position = object->v8a8;
+      normal = object->v8b4;
       BuildRippleMtx(&matrix, &normal, &position, 0, 0);
       seed = normal;
       seed.x = FRAMETIME * seed.x;
@@ -3426,34 +3294,29 @@ void AddSurfaceRipples(GameObject_s *obj) {
         u16 angle = (u16)qrand();
         velocity = seed;
         VecRotateAxis(&velocity, angle, &normal);
-        AddRipple(g_unk009c5b24, &matrix,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
-                                           ->sabre_ripple_effect]
-                      .initial_size,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
-                                           ->sabre_ripple_effect]
-                      .end_size,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
-                                           ->sabre_ripple_effect]
-                      .lifetime,
-                  0.0f,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
-                                           ->sabre_ripple_effect]
-                      .start_color,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
-                                           ->sabre_ripple_effect]
-                      .end_color,
-                  15,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
-                                           ->sabre_ripple_effect]
-                      .material,
-                  &velocity);
+        AddRipple(
+            g_unk009c5b24, &matrix,
+            ((WORLDINFO_s *)WORLD)
+                ->ripple_effects[((WORLDINFO_s *)WORLD)->sabre_ripple_effect]
+                .initial_size,
+            ((WORLDINFO_s *)WORLD)
+                ->ripple_effects[((WORLDINFO_s *)WORLD)->sabre_ripple_effect]
+                .end_size,
+            ((WORLDINFO_s *)WORLD)
+                ->ripple_effects[((WORLDINFO_s *)WORLD)->sabre_ripple_effect]
+                .lifetime,
+            0.0f,
+            ((WORLDINFO_s *)WORLD)
+                ->ripple_effects[((WORLDINFO_s *)WORLD)->sabre_ripple_effect]
+                .start_color,
+            ((WORLDINFO_s *)WORLD)
+                ->ripple_effects[((WORLDINFO_s *)WORLD)->sabre_ripple_effect]
+                .end_color,
+            15,
+            ((WORLDINFO_s *)WORLD)
+                ->ripple_effects[((WORLDINFO_s *)WORLD)->sabre_ripple_effect]
+                .material,
+            &velocity);
       }
     }
     // The position stays unwritten when no particles are emitted.
@@ -3461,12 +3324,12 @@ void AddSurfaceRipples(GameObject_s *obj) {
       PlaySfx("SabFField", &position);
     }
   } else {
-    if (object->water_intersects == 0 || object->model_draw_result == 0) {
+    if (object->water_intersects == 0 || object->b254 == 0) {
       return;
     }
     f32 speed = NuFsqrt(object->velocity.x * object->velocity.x +
                         object->velocity.z * object->velocity.z) /
-                object->character_data->game_character->run_speed;
+                object->character_data_54_______->game_character->run_speed;
     if (speed > 1.0f) {
       speed = 1.0f;
     }
@@ -3483,49 +3346,47 @@ void AddSurfaceRipples(GameObject_s *obj) {
     position.z = 0.0f;
     BuildRippleMtx(&matrix, &v010, &position, 0, 0);
     for (i32 i = 0; i < count; ++i) {
-      f32 radius = object->bounds_radius;
+      f32 radius = object->radius;
       f32 size;
       f32 growth;
-      matrix.m30 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius +
-                   object->collision_position.x;
-      matrix.m31 = object->water_height + (f64)0.001f;
-      matrix.m32 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius +
-                   object->collision_position.z;
-      f32 offset = object->bounds_radius * 0.75 * speed;
-      matrix.m30 += NuSinApprox(object->angle) * offset;
-      matrix.m32 += NuCosApprox(object->angle) * offset;
+      matrix.m30 =
+          (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius + object->v80.x;
+      matrix.m31 = object->f220 + (f64)0.001f;
+      matrix.m32 =
+          (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius + object->v80.z;
+      f32 offset = object->radius * 0.75 * speed;
+      matrix.m30 += NuSinApprox(object->u246) * offset;
+      matrix.m32 += NuCosApprox(object->u246) * offset;
       if (g_unk00aca588 != 0) {
-        size = (1.0 - qrand() * (f64)(1.0f / 65535.0f) * 0.5) *
-               object->bounds_radius;
-        growth = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.5) *
-                 object->bounds_radius;
+        size = (1.0 - qrand() * (f64)(1.0f / 65535.0f) * 0.5) * object->radius;
+        growth =
+            (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.5) * object->radius;
       } else {
-        size = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 0.0) *
-               object->bounds_radius;
+        size = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 0.0) * object->radius;
         if (size < (f64)0.2f) {
           size = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + (f64)0.15f;
         }
-        growth = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.25) *
-                 object->bounds_radius;
+        growth =
+            (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.25) * object->radius;
         if (growth < 0.3f) {
           growth = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + 0.25;
         }
       }
       AddRipple(
           g_unk009c5b24, &matrix, size, growth,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .lifetime,
           0.0f,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .start_color,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .end_color,
           7,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .material,
           NULL);
     }

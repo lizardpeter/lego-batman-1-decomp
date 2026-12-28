@@ -3,16 +3,16 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct HubObjView;
+struct WORLDINFO_s;
 struct WORLDINFO_s;
 
 void Hub_SetLevelSelectedCutscene(char *name);
 i32 Hub_GetRandomCharType(void);
 void Unk_00496420(char *);
 i32 Unk_00499190(void);
-i32 Hub_CheckPlayerArea(HubObjView *o);
+i32 Hub_CheckPlayerArea(WORLDINFO_s *o);
 i32 Hub_CheckPlayerFlag(WORLDINFO_s *o);
-void FUN_00499f20(i32 unused, i32 *a, i32 *b);
+void FUN_00499f20(iptr unused, i32 *a, i32 *b);
 void FUN_00495d20(WORLDINFO_s *wi, i32 unused);
 void Unk_00497e30(WORLDINFO_s *wi);
 void Unk_00497e90(WORLDINFO_s *wi);

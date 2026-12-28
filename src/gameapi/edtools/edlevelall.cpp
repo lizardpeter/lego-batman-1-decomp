@@ -466,21 +466,26 @@ struct EdRefList {
 
 struct EdRegistry;
 
+struct EdClassIfaceView;
 struct EdClass { // size 0x28
   char *name;    // 0x0
   union {
-    i32 flags; // 0x4
-    EdFlagBits flag_bits;
+    i32 flags;            // 0x4
+    EdFlagBits flag_bits; // 0x4
   };
   union {
     EdRefList members; // 0x8
     struct {
-      u32 unknown_08;
+      u32 unknown_08;          // 0x8
       CSList<EdRef> members_c; // 0xc
     };
   };
-  u32 unknown_18[3];
-  EdClassInterface *object_interface; // 0x24
+  u8 pad_18[0x24 - 0x18];
+  union {
+    EdClassInterface *object_interface;    // 0x24
+    EdClassIfaceView *object_interface_24; // 0x24
+  };
+
   i32 HasFlags(i32 mask);
   EdRef *FindTypeRef(i32 attributes, i32 recursive);
   i32 SerialiseObjectHeader(EdStream &stream, void *object);
@@ -590,7 +595,7 @@ struct EdRegistry { // size 0x60
   CSList<EdDefunctListEntry> defunct_objects; // 0x54
 
   i32 AddTable14Name(char *name);
-  u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);
+  u32 *AddTable1cEntry(uptr a, uptr *prev, u32 b, char *name);
   i32 FindTable14Index(char *name);
   u8 *FindTable14Entry(char *name);
   i32 FindTable18Index(char *name);
@@ -689,10 +694,11 @@ struct EdStringPool : GMemPool {
   // A string block with its capacity (rounded up to 32) in the first byte.
   __forceinline void AllocString(char *&out, i32 size) {
     i32 last = PoolMax(size - 1, 0);
-    out = FUN_00589260(size, 1,
-                       (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
-                             "\\edlevel\\edstring.cpp",
-                       0x28);
+    out =
+        FUN_00589260(size, 1,
+                     (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi"
+                            "\\edlevel\\edstring.cpp",
+                     0x28);
     *out = (char)((last / 32 + 1) * 32);
   }
 };
@@ -712,7 +718,7 @@ i32 Unk_00795f40_s::Get() { return value; }
 // Pool news of the editor classes, tagged with the class name.
 // FUNCTION: LEGOBATMAN 0x00795f50
 void *Unk_00795f50(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdViewItem", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00795f70
@@ -720,7 +726,7 @@ void Unk_00795f70(void *p) { ((EdStringPool *)g_unk02a125cc)->Free(p, 0x20); }
 
 // FUNCTION: LEGOBATMAN 0x00795fb0
 void *Unk_00795fb0(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdView", 0);
 }
 
 // Pool delete of a 0x60-byte class.
@@ -951,7 +957,7 @@ Unk_InterfaceDtorA::~Unk_InterfaceDtorA() {}
 
 // FUNCTION: LEGOBATMAN 0x007962b0
 void *Unk_007962b0(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplinePointBlock", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplinePointBlock", 0);
 }
 
 // Pool delete of a 0x20-byte class.
@@ -969,7 +975,7 @@ void Unk_00796310_s::Set(i32 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x00796320
 void *Unk_00796320(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineKnot", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineKnot", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00796340
@@ -977,7 +983,7 @@ void Unk_00796340(void *p) { ((EdStringPool *)g_unk02a125cc)->Free(p, 0x60); }
 
 // FUNCTION: LEGOBATMAN 0x00796380
 void *Unk_00796380(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineObject", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x007963a0
@@ -1045,7 +1051,7 @@ public:
 };
 
 inline void *SceneInstance::operator new(size_t size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneInstance", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneInstance", 0);
 }
 
 // The pool as the class deletes use it: returns a block of an already rounded
@@ -1142,7 +1148,7 @@ void EdSubSystem::SubRender() {}
 
 // FUNCTION: LEGOBATMAN 0x007964a0
 void *Unk_007964a0(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneObject", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x007964c0
@@ -1159,7 +1165,7 @@ i32 Unk_00796500_s::Get() { return value; }
 
 // FUNCTION: LEGOBATMAN 0x00796510
 void *Unk_00796510(i32 size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneInstance", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneInstance", 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00796530
@@ -1291,7 +1297,7 @@ struct EdClassIfaceView {
   virtual void V0() = 0;
   virtual void V1() = 0;
   virtual void V2() = 0;
-  virtual void V3() = 0;
+  virtual void nuvec_s() = 0;
   virtual void V4() = 0;
   virtual void V5() = 0;
   virtual void V6() = 0;
@@ -1316,12 +1322,6 @@ struct EdClassIfaceView {
   virtual void V25() = 0;
 };
 
-// theRegistry class table entry (0x28 bytes in LB1).
-struct EdClassView {
-  u32 unk00[9];
-  EdClassIfaceView *object_interface; // 0x24
-};
-
 struct EdClass;
 
 // FUNCTION: LEGOBATMAN 0x00796740
@@ -1337,8 +1337,8 @@ EdRegistry theRegistry;
 void ClassEditor::LoadLevel(i32 level) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V19(level);
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V19(level);
     }
   }
 }
@@ -1347,8 +1347,8 @@ void ClassEditor::LoadLevel(i32 level) {
 void ClassEditor::ClearLevel(i32 level) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V20(level);
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V20(level);
     }
   }
 }
@@ -1357,8 +1357,8 @@ void ClassEditor::ClearLevel(i32 level) {
 void ClassEditor::Flush() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V1();
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V1();
     }
   }
 }
@@ -1367,8 +1367,8 @@ void ClassEditor::Flush() {
 void ClassEditor::Enter() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V15();
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V15();
     }
   }
 }
@@ -1377,8 +1377,8 @@ void ClassEditor::Enter() {
 void ClassEditor::Exit() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V16();
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V16();
     }
   }
 }
@@ -1387,9 +1387,9 @@ void ClassEditor::Exit() {
 void ClassEditor::UpdateLists(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V21(a, b);
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V21(a, b);
     }
   }
 }
@@ -1398,9 +1398,9 @@ void ClassEditor::UpdateLists(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditor::PreLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V22(a, b);
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V22(a, b);
     }
   }
 }
@@ -1409,9 +1409,9 @@ void ClassEditor::PreLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditor::PostLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V23(a, b);
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V23(a, b);
     }
   }
 }
@@ -1420,9 +1420,9 @@ void ClassEditor::PostLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditor::PreSaveInitialisation() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V24();
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V24();
     }
   }
 }
@@ -1431,9 +1431,9 @@ void ClassEditor::PreSaveInitialisation() {
 void ClassEditor::PostSaveInitialisation() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V25();
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V25();
     }
   }
 }
@@ -1528,7 +1528,7 @@ void NuMtxSetRotateXYZVU0(NUMTX *m, NUANGVEC *angles);
 
 // FUNCTION: LEGOBATMAN 0x00796c30
 void Unk00796c30(NUVEC *a, NUVEC *b, NUVEC *c, i32 *colour) {
-  FUN_006f5cc0(0xc, 5, (PrimMtl *)EdDrawMtl[0], (DLMtx *)NewMtx);
+  FUN_006f5cc0(0xc, 5, (numtl_s *)EdDrawMtl[0], (DLMtx *)NewMtx);
   u32 vertex_colour = 0xffff0000;
   if (colour != NULL) {
     vertex_colour = *colour;
@@ -1547,7 +1547,7 @@ void Unk00796c30(NUVEC *a, NUVEC *b, NUVEC *c, i32 *colour) {
 void EdDrawPolyTri(NUVEC *a, NUVEC *b, NUVEC *c, i32 colour) {
   i32 vertex_colour = colour;
   if (NewPrim == EDDRAW_PRIM_PENDING) {
-    FUN_006f5cc0(0xc, 5, (PrimMtl *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
+    FUN_006f5cc0(0xc, 5, (numtl_s *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
     NewPrim = EDDRAW_PRIM_TRIANGLES;
   }
   NuPrim2DAddCLR(vertex_colour);
@@ -2094,7 +2094,7 @@ void Unk00796d40(NUVEC *a, NUVEC *b, i32 colour);
 void Unk00796d40(NUVEC *a, NUVEC *b, i32 colour) {
   if (Unk796a50(a) && Unk796a50(b)) {
     if (NewPrim == EDDRAW_PRIM_PENDING) {
-      FUN_006f5cc0(0xe, 5, (PrimMtl *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
+      FUN_006f5cc0(0xe, 5, (numtl_s *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
       NewPrim = EDDRAW_PRIM_LINES;
     }
     NuPrim2DAddCLR(colour);
@@ -2892,16 +2892,16 @@ i32 EdRegistry::AddTable18Entry(u32 a, u32 b, u32 c, u32 d) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00799860
-u32 *EdRegistry::AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name) {
+u32 *EdRegistry::AddTable1cEntry(uptr a, uptr *prev, u32 b, char *name) {
   i32 slot = class_count;
   class_count = slot + 1;
-  u32 *entry = (u32 *)(table_1c + slot * 0x28);
+  uptr *entry = (u32 *)(table_1c + slot * 0x28);
   entry[0] = a;
-  entry[9] = (u32)prev;
+  entry[9] = (uptr)prev;
   entry[1] = b;
   entry[2] = AddTable14Name(name);
   if (prev != 0)
-    prev[1] = (u32)entry;
+    prev[1] = (uptr)entry;
   return entry;
 }
 
@@ -3331,8 +3331,8 @@ public:
   void Initialise();
 
   u32 unknown_18;
-  u32 slots_1c[32]; // 0x1c
-  u32 slots_9c[32]; // 0x9c
+  uptr slots_1c[32]; // 0x1c
+  u32 slots_9c[32];  // 0x9c
   u32 unknown_11c[1];
   i32 iteration_object_index; // 0x120
   i32 iteration_scene_index;  // 0x124
@@ -3546,7 +3546,7 @@ static inline void EdPoolDelete(GMemPool *pool, void *memory) {
 
 struct SplineKnot : public CSListLink<SplineKnot> { // size 0x50
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineKnot", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineKnot", 0);
   }
 
   static void operator delete(void *memory);
@@ -3567,12 +3567,12 @@ struct SplineKnotList : public CSList<SplineKnot> {
   ~SplineKnotList();
 };
 
-struct SplinePointArray;
+struct SceneSplineEntry;
 
 class SplinePointBlock : public CSListLink<SplinePointBlock> { // size 0x18
 public:
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplinePointBlock", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplinePointBlock", 0);
   }
 
   SplinePointBlock();
@@ -3598,14 +3598,14 @@ struct SplinePointList : public CSList<SplinePointBlock> {
   void Clear();
   i32 GetPoint(i32 index, VuVec &point);
 
-  SplinePointArray *array; // 0x0c
+  SceneSplineEntry *array; // 0x0c
 };
 
 class SplineObject : public Placeable, // size 0x60
                      public CSListLink<SplineObject> {
 public:
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineObject", 0);
   }
   static void operator delete(void *memory) {
     EdPoolDelete(g_unk02a125cc, memory);
@@ -5659,7 +5659,7 @@ struct ViewListItem : ViewLink {
   ViewItemList list; // 0x14
   ViewListItem();
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdViewItem", 0);
   }
 };
 
@@ -6520,11 +6520,11 @@ void SceneObjectHelper::Flush() {
 }
 
 void *SceneObject::operator new(size_t size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SceneObject", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SceneObject", 0);
 }
 
 inline void *EdRef::operator new(size_t size) {
-  return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdRef", 0);
+  return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdRef", 0);
 }
 
 inline void SceneInstance::operator delete(void *memory) {
@@ -6545,10 +6545,10 @@ void SceneObjectHelper::LoadLevel(u32 slot) {
   }
   i32 count = NuGScnNumSpecials(scene);
   slots_9c[slot] = count;
-  slots_1c[slot] = (u32)g_unk02a125cc->FUN_00589260(
+  slots_1c[slot] = (uptr)g_unk02a125cc->FUN_00589260(
       count * 4, 1,
-      (i32) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\edlevel\\"
-            "edspecial.cpp",
+      (iptr) "c:\\tt\\legobatman1_clean\\batman_resub2\\gameapi\\edlevel\\"
+             "edspecial.cpp",
       0x173);
   for (i32 index = 0; index < (i32)slots_9c[slot]; index++) {
     SceneObject *object = new SceneObject(0);
@@ -6726,21 +6726,31 @@ inline void SplineKnot::operator delete(void *memory) {
   ((ScenePool *)g_unk02a125cc)->Delete(memory, 0x60);
 }
 
-// An alternative, flat point array: i16 count at +0, 12-byte points at +8.
-struct SplinePointArray {
-  i16 count; // 0x00
-  i16 unknown_02;
-  u32 unknown_04;
-  NUVEC *points; // 0x08
+struct nuvec_s;
+struct SceneSplineEntry { // size 0xc, read as a SceneSplineEntry
+  i16 point_count;        // 0x0
+  i16 unknown_02;         // 0x2
+  union {
+    iptr name; // 0x4
+    u32 f_4;   // 0x4
+  };
+  union {
+    i32 unknown_08; // 0x8
+    NUVEC *points;  // 0x8
+  };
 };
 
 i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control, VuVec &end,
                   VuVec &second_control, f32 t);
-i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
+i32 NuMemFileOpen(void *buf, iptr size, i32 mode);
 i32 NuFileExtractPath(char *dest, char *path);
 i32 NuFileExtractFile(char *dest, char *path);
 extern "C" i32 NuFileLoadBuffer(char *name, void *buffer, i32 size);
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 // GLOBAL: LEGOBATMAN 0x009a92e0
 
 struct ClassObjectList;
@@ -6802,7 +6812,7 @@ SplinePointBlock::SplinePointBlock(i32 requested_capacity) {
 inline i32 SplinePointList::Count() {
   i32 total = 0;
   if (array != NULL) {
-    total = array->count;
+    total = array->point_count;
   } else {
     for (SplinePointBlock *block = first; block != NULL; block = block->next) {
       total += block->point_count;
@@ -6814,7 +6824,7 @@ inline i32 SplinePointList::Count() {
 // FUNCTION: LEGOBATMAN 0x0079ed00
 i32 SplinePointList::GetPoint(i32 index, VuVec &point) {
   if (array != NULL) {
-    if (index >= 0 && index < array->count) {
+    if (index >= 0 && index < array->point_count) {
       NUVEC *source = &array->points[index];
       *(NUVEC *)&point = *source;
       return 1;
@@ -7029,7 +7039,7 @@ i32 SplineObject::ContainsPoint(VuVec *point) {
   if (closed == 0) {
     list->GetPoint(last, a);
     if (list->array != NULL) {
-      if (list->array->count > 0) {
+      if (list->array->point_count > 0) {
         NUVEC *first_point = list->array->points;
         *(NUVEC *)&b = *first_point;
       }
@@ -7208,13 +7218,6 @@ void EdRefKnot::SetMemberData(void *object, i32 requested_type, void *data,
   }
 }
 
-struct SceneSplineEntry { // size 0xc, read as a SplinePointArray
-  i16 point_count;        // 0x00
-  i16 unknown_02;
-  i32 name; // 0x04
-  i32 unknown_08;
-};
-
 struct SceneSplineSource {
   u32 unknown_00[12];
   i32 spline_count;          // 0x30
@@ -7251,7 +7254,7 @@ void SplineHelper::LoadLevel(u32 slot) {
       SetObjectGuid(spline, hook_result);
       spline->led_file = (char)slot;
       spline->SetName((const char *)entry->name);
-      spline->points.array = (SplinePointArray *)entry;
+      spline->points.array = (SceneSplineEntry *)entry;
       spline->attributes = 0x32000000;
       __declspec(align(16)) VuVec first;
       VuVec last;
@@ -7355,7 +7358,7 @@ void *SplineHelper::GetNextObject(void *current) {
 // EdPlaceableDerived::EdPlaceableDerived.
 struct EdPlaceableDerived {
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "SplineObject", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "SplineObject", 0);
   }
   EdPlaceableDerived();
   u32 unknown_00[0x60 / 4];
@@ -7701,7 +7704,7 @@ i32 ClassObject::GetAttributeData(i32 attribute, i32 requested_type, void *data,
 
 struct EdViewItem : public CSListLink<EdViewItem> { // size 0x20
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdViewItem", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdViewItem", 0);
   }
 
   EdViewItem() : unknown_14(0), unknown_18(0), unknown_1c(0) {}
@@ -7716,7 +7719,7 @@ struct EdViewItem : public CSListLink<EdViewItem> { // size 0x20
 
 struct EdView : public CSListLink<EdView> { // size 0x54
   static void *operator new(size_t size) {
-    return g_unk02a125cc->FUN_00589260(size, 1, (i32) "EdView", 0);
+    return g_unk02a125cc->FUN_00589260(size, 1, (iptr) "EdView", 0);
   }
 
   EdView();
@@ -8881,7 +8884,7 @@ i32 LevelEditor::Save() {
           i32 size = NuFilePos(file);
           stream.Close();
           NuFileClose(file);
-          i32 output = NuFileOpen(save_filename, 1);
+          iptr output = NuFileOpen(save_filename, 1);
           if (output != 0) {
             NuFileWrite(output, data, size);
             NuFileClose(output);
@@ -9358,7 +9361,7 @@ static __forceinline Unk007a4660Entry *Unk007a46d0Find(Unk007a4660Entry key,
 // Returns the cached vertex declaration for a vertex format descriptor,
 // building it on first use.
 // FUNCTION: LEGOBATMAN 0x007a46d0
-i32 FUN_007a46d0(i32 a, i32 b) {
+i32 FUN_007a46d0(i32 a, iptr b) {
   u32 descriptor = a;
   i32 *stride = (i32 *)b;
   Unk007a4660Entry key;

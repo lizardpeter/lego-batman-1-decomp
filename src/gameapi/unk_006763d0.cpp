@@ -63,28 +63,89 @@ void Unk_InlineUser_006763d0(f32 *v, f32 a, i32 i) {
 }
 
 typedef struct PUZZLE_s {
-  char name[0x10]; // 0x00
+  char name[0x10]; // 0x0
   nuvec_s pos;     // 0x10
-  u8 pad1c[0x34 - 0x1c];
+  u8 pad_1c[0x34 - 0x1c];
   nuvec_s v34; // 0x34
   nuvec_s v40; // 0x40
   f32 f4c;     // 0x4c
-  u8 pad50[0x54 - 0x50];
-  u16 active : 1;  // 0x54
-  u16 visible : 1; // 0x54 bit 1
-  u16 solved : 1;  // 0x54 bit 2
-  u16 b3 : 3;      // 0x54 bits 3-5
-  u16 b6 : 4;      // 0x54 bits 6-9
-  u8 pad56[0x5a - 0x56];
+  f32 f50;     // 0x50
+  union {
+    struct {
+      u16 active : 1;  // 0x54:0
+      u16 visible : 1; // 0x54:1, bit 1
+      u16 solved : 1;  // 0x54:2, bit 2
+      u16 b3 : 3;      // 0x54:3, bits 3-5
+      u16 b6 : 4;      // 0x54:6, bits 6-9
+    };
+    u16 f54; // 0x54
+    struct {
+      u16 : 3;
+      u16 b3_54_3 : 1; // 0x54:3
+      u16 b4 : 1;      // 0x54:4
+      u16 b5 : 1;      // 0x54:5
+      u16 : 4;
+      u16 count : 4; // 0x54:10
+      u16 b14 : 1;   // 0x54:14
+      u16 b15 : 1;   // 0x54:15
+    };
+  };
+  u16 s56; // 0x56
+  u16 f58; // 0x58
   u16 s5a; // 0x5a
   u16 s5c; // 0x5c, angle
-  u8 pad5e[0x94 - 0x5e];
+  u16 s5e; // 0x5e
+  u16 s60; // 0x60
+  union {
+    u8 b62[9];           // 0x62
+    signed char grid[9]; // 0x62
+  };
+  union {
+    struct {
+      u8 pad_6b[0x86 - 0x6b];
+      u8 b86[4];       // 0x86
+      signed char f8a; // 0x8a
+      u8 b8b;          // 0x8b
+      u8 b8c;          // 0x8c
+      u8 b8d;          // 0x8d
+      signed char f8e; // 0x8e
+    };
+    u8 src[4][9]; // 0x6b
+    struct {
+      u8 pad_6b_[0x86 - 0x6b];
+      i8 cells[4];     // 0x86
+      u8 b8a;          // 0x8a
+      signed char f8b; // 0x8b
+      signed char f8c; // 0x8c
+      signed char f8d; // 0x8d
+      u8 b8e;          // 0x8e
+    };
+  };
+  union {
+    signed char f8f; // 0x8f
+    u8 b8f;          // 0x8f
+  };
+  union {
+    u8 b90;          // 0x90
+    signed char f90; // 0x90
+  };
+  union {
+    signed char f91; // 0x91
+    u8 b91;          // 0x91
+  };
+  u8 pad_92[0x94 - 0x92];
+
+  i32 Check();
 } PUZZLE;
 
+struct PuzzleItemView0094;
 typedef struct PUZZLESYS_s {
-  PUZZLE *puzzles;        // 0x00
-  i32 count;              // 0x04
-  nuhspecial_s pieces[9]; // 0x08
+  union {
+    PUZZLE *puzzles;           // 0x0
+    PuzzleItemView0094 *items; // 0x0
+  };
+  i32 count;              // 0x4
+  nuhspecial_s pieces[9]; // 0x8
 } PUZZLESYS;
 
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -115,16 +176,8 @@ void Puzzle_PreLoad(void *world_ptr, void *unused) {
 
 static f32 g_unk00968a6c = 0.2f;
 
-struct Unk6764f0Obj {
-  char pad0[0x50];
-  f32 f50;
-  u16 f54;
-  char pad56[0xc];
-  u8 b62[9];
-};
-
 // FUNCTION: LEGOBATMAN 0x006764d0
-void Unk_006764d0(void *unused, Unk6764f0Obj *o) {
+void Unk_006764d0(void *unused, PUZZLE_s *o) {
   if (o != NULL) {
     for (i32 i = 0; i < 9; i++)
       o->b62[i] = (u8)i;
@@ -132,7 +185,7 @@ void Unk_006764d0(void *unused, Unk6764f0Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006764f0
-void Unk_006764f0(void *unused, Unk6764f0Obj *o) {
+void Unk_006764f0(void *unused, PUZZLE_s *o) {
   if (o != NULL) {
     for (i32 i = 0; i < 9; i++) {
       o->b62[i] = (u8)i;
@@ -142,35 +195,13 @@ void Unk_006764f0(void *unused, Unk6764f0Obj *o) {
   o->f54 |= 4;
 }
 
-struct Unk676750Obj {
-  char pad0[0x62];
-  signed char b62[9];
-  char pad6b[0x8a - 0x6b];
-  signed char f8a;
-  i32 Check();
-};
-
-struct Unk676520Obj {
-  u8 pad0[0x62];
-  u8 grid[9]; // 0x62
-  u8 pad6b[0x8a - 0x6b];
-  u8 b8a;
-  u8 pad8b;
-  u8 b8c;
-  u8 b8d;
-  u8 b8e;
-  u8 b8f;
-  u8 pad90;
-  u8 b91;
-};
-
 // FUNCTION: LEGOBATMAN 0x00676520
-static void Unk_FindGridEight(Unk676520Obj *o) {
+static void Unk_FindGridEight(PUZZLE_s *o) {
   if (o != NULL) {
     int row, col, idx = 0;
     for (row = 0; row < 3; row++) {
       for (col = 0; col < 3; col++) {
-        if (o->grid[idx] == 8) {
+        if (o->b62[idx] == 8) {
           o->b8a = idx;
           o->b8d = row;
           o->b8f = row;
@@ -194,21 +225,15 @@ struct PuzzleItemView0094 {
   u16 flags54;
   char pad56[0x94 - 0x56];
 };
-struct PuzzleSysView0094 {
-  PuzzleItemView0094 *items;
-  i32 count;
-};
-struct PuzzleWorldInfoView {
-  char pad0[0x52fc];
-  PuzzleSysView0094 *puzzle;
-};
-struct PuzzleWorldView {
-  char pad0[0x52fc];
-  PuzzleSysView0094 *puzzle;
-};
 struct PuzzleObjView {
-  char pad0[0x19c];
-  nuvec_s pos19c;
+  union {
+    char pad0[0x19c]; // 0x0
+    struct {
+      u8 pad_0[0xac - 0x0];
+      f32 f_ac; // 0xac
+    };
+  };
+  nuvec_s pos19c; // 0x19c
 };
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -216,15 +241,15 @@ float NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 float NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
 // FUNCTION: LEGOBATMAN 0x00676580
-PuzzleItemView0094 *FUN_00676580(PuzzleWorldInfoView *info, nuvec_s *pos,
-                                 f32 *dist_out, nuvec_s *pos_out) {
+PuzzleItemView0094 *FUN_00676580(WORLDINFO_s *info, nuvec_s *pos, f32 *dist_out,
+                                 nuvec_s *pos_out) {
   f32 best = 1e9f;
   PuzzleItemView0094 *found = 0;
-  if (info->puzzle == 0 || info->puzzle->items == 0) {
+  if (info->puzzle_sys == 0 || info->puzzle_sys->items == 0) {
     return 0;
   }
-  PuzzleItemView0094 *item = info->puzzle->items;
-  for (i32 i = 0; i < info->puzzle->count; i++, item++) {
+  PuzzleItemView0094 *item = info->puzzle_sys->items;
+  for (i32 i = 0; i < info->puzzle_sys->count; i++, item++) {
     f32 d = NuVecDistSqr(pos, &item->pos10, 0);
     if (d < best) {
       best = d;
@@ -243,20 +268,19 @@ PuzzleItemView0094 *FUN_00676580(PuzzleWorldInfoView *info, nuvec_s *pos,
 
 // FUNCTION: LEGOBATMAN 0x00676650
 static PuzzleItemView0094 *FUN_00676650(char *obj) {
-  PuzzleWorldInfoView *info =
-      (PuzzleWorldInfoView *)WorldInfo_CurrentlyActive();
-  if (info == 0 || info->puzzle == 0 || info->puzzle->items == 0) {
+  WORLDINFO_s *info = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
+  if (info == 0 || info->puzzle_sys == 0 || info->puzzle_sys->items == 0) {
     return 0;
   }
-  PuzzleItemView0094 *it = info->puzzle->items;
+  PuzzleItemView0094 *it = info->puzzle_sys->items;
   if (it == 0) {
     return 0;
   }
-  f32 best = *(f32 *)(obj + 0xac) * 2.5;
+  f32 best = ((PuzzleObjView *)obj)->f_ac * 2.5;
   i32 i;
   i32 found = -1;
   best = best * best;
-  for (i = 0; i < ((PuzzleWorldView *)WORLD)->puzzle->count; i++) {
+  for (i = 0; i < ((WORLDINFO_s *)WORLD)->puzzle_sys->count; i++) {
     if (!(it->flags54 & 4) && (it->flags54 & 1) && (it->flags54 & 2)) {
       f32 d = NuVecXZDistSqr(&((PuzzleObjView *)obj)->pos19c, &it->pos34, 0);
       if (d < best) {
@@ -267,7 +291,7 @@ static PuzzleItemView0094 *FUN_00676650(char *obj) {
     it++;
   }
   if (found != -1) {
-    return &((PuzzleWorldView *)WORLD)->puzzle->items[found];
+    return &((WORLDINFO_s *)WORLD)->puzzle_sys->items[found];
   }
   return 0;
 }
@@ -279,34 +303,17 @@ static void Unk_00676740(PuzzleItemView0094 *item) { item->flags54 |= 4; }
 void Unk_InlineUser_00676740(PuzzleItemView0094 *item) { Unk_00676740(item); }
 
 // FUNCTION: LEGOBATMAN 0x00676750
-i32 Unk676750Obj::Check() {
+i32 PUZZLE_s::Check() {
   if (this == 0) {
     return 0;
   }
   for (i32 i = 0; i < 9; i++) {
-    if (i != f8a && b62[i] != i) {
+    if (i != f8a && grid[i] != i) {
       return 0;
     }
   }
   return 1;
 }
-
-struct Unk676780Obj {
-  char pad0[0x50];
-  f32 f50;
-  u16 f54;
-  char pad56[0x62 - 0x56];
-  signed char grid[9]; // 0x62
-  char pad6b[0x8a - 0x6b];
-  signed char f8a;
-  signed char f8b;
-  signed char f8c;
-  signed char f8d;
-  signed char f8e;
-  signed char f8f;
-  signed char f90;
-  signed char f91;
-};
 
 // GLOBAL: LEGOBATMAN 0x00968a7c
 static i32 g_unk00968a7c = 1;
@@ -315,7 +322,7 @@ static i32 g_unk00968a7c = 1;
 // piece under it with the picked one. The original takes obj in eax, dir in
 // esi (/GL register convention); the same-file caller is Unk_PuzzleShuffle.
 // FUNCTION: LEGOBATMAN 0x00676780
-static void Unk_PuzzleStep(Unk676780Obj *o, i32 dir) {
+static void Unk_PuzzleStep(PUZZLE_s *o, i32 dir) {
   if (o == NULL) {
     return;
   }
@@ -387,55 +394,49 @@ struct Unk678170Obj {
   f32 f1448;
 };
 
-struct Unk6768e0Obj {
-  u8 pad0[0x62];
-  u8 dst[9];
-  u8 src[4][9];
-};
-
 // FUNCTION: LEGOBATMAN 0x006768e0
-static void Unk_CopySlot(Unk6768e0Obj *o, u32 slot) {
+static void Unk_CopySlot(PUZZLE_s *o, u32 slot) {
   if (o != NULL && slot <= 3) {
-    o->dst[0] = o->src[slot][0];
-    o->dst[1] = o->src[slot][1];
-    o->dst[2] = o->src[slot][2];
-    o->dst[3] = o->src[slot][3];
-    o->dst[4] = o->src[slot][4];
-    o->dst[5] = o->src[slot][5];
-    o->dst[6] = o->src[slot][6];
-    o->dst[7] = o->src[slot][7];
-    o->dst[8] = o->src[slot][8];
+    o->b62[0] = o->src[slot][0];
+    o->b62[1] = o->src[slot][1];
+    o->b62[2] = o->src[slot][2];
+    o->b62[3] = o->src[slot][3];
+    o->b62[4] = o->src[slot][4];
+    o->b62[5] = o->src[slot][5];
+    o->b62[6] = o->src[slot][6];
+    o->b62[7] = o->src[slot][7];
+    o->b62[8] = o->src[slot][8];
   }
 }
 
 // The reverse of Unk_CopySlot: stores the 9 bytes at +0x62 into slot `slot`.
 // FUNCTION: LEGOBATMAN 0x00676940
-static void Unk_StoreSlot(Unk6768e0Obj *o, u32 slot) {
+static void Unk_StoreSlot(PUZZLE_s *o, u32 slot) {
   if (o != NULL && slot <= 3) {
-    o->src[slot][0] = o->dst[0];
-    o->src[slot][1] = o->dst[1];
-    o->src[slot][2] = o->dst[2];
-    o->src[slot][3] = o->dst[3];
-    o->src[slot][4] = o->dst[4];
-    o->src[slot][5] = o->dst[5];
-    o->src[slot][6] = o->dst[6];
-    o->src[slot][7] = o->dst[7];
-    o->src[slot][8] = o->dst[8];
+    o->src[slot][0] = o->b62[0];
+    o->src[slot][1] = o->b62[1];
+    o->src[slot][2] = o->b62[2];
+    o->src[slot][3] = o->b62[3];
+    o->src[slot][4] = o->b62[4];
+    o->src[slot][5] = o->b62[5];
+    o->src[slot][6] = o->b62[6];
+    o->src[slot][7] = o->b62[7];
+    o->src[slot][8] = o->b62[8];
   }
 }
 
 // Random walk of the puzzle cursor: `count` steps, saving the first three
 // layouts after the cursor has moved.
 // FUNCTION: LEGOBATMAN 0x006769a0
-static void Unk_PuzzleShuffle(Unk676780Obj *o, i32 count) {
-  Unk676780Obj *p = o;
+static void Unk_PuzzleShuffle(PUZZLE_s *o, i32 count) {
+  PUZZLE_s *p = o;
   i32 saved = 0;
   i32 i;
   if (count > 0 && p != NULL) {
     for (i = 0; i < count; i++) {
       Unk_PuzzleStep(p, qrand() / 21846);
       if (saved < 3 && i > 0) {
-        Unk_StoreSlot((Unk6768e0Obj *)p, saved);
+        Unk_StoreSlot((PUZZLE_s *)p, saved);
         saved++;
       }
     }
@@ -449,7 +450,7 @@ struct GameObject_s;
 struct Unk0062bf50;
 struct Unk0062c450Obj;
 struct Unk0062c450Target;
-struct Unk5f10f0View;
+struct GameObject_s;
 Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 void Hint_SetComplete(i32 id);
@@ -491,39 +492,6 @@ extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x00968a78
 static f32 g_unk00968a78 = 0.9f;
 
-struct Unk676fc0Part {
-  char pad0[0x10];
-  nuvec_s pos; // 0x10
-  char pad1c[0x18];
-  nuvec_s target; // 0x34
-  char pad40[0x10];
-  f32 f50;       // 0x50
-  u16 b0 : 1;    // 0x54
-  u16 b1 : 1;    // 0x54 bit 1
-  u16 b2 : 1;    // 0x54 bit 2
-  u16 b3 : 1;    // 0x54 bit 3
-  u16 b4 : 1;    // 0x54 bit 4
-  u16 b5 : 1;    // 0x54 bit 5
-  u16 state : 4; // 0x54 bits 6-9
-  u16 count : 4; // 0x54 bits 10-13
-  u16 b14 : 1;   // 0x54 bit 14
-  u16 b15 : 1;   // 0x54 bit 15
-  u16 f56;       // 0x56
-  u16 f58;       // 0x58
-  char pad5a[0x8];
-  i8 board[9]; // 0x62
-  char pad6b[0x1b];
-  i8 cells[4]; // 0x86
-  i8 blank;    // 0x8a
-  i8 step;     // 0x8b
-  i8 x;        // 0x8c
-  i8 y;        // 0x8d
-  i8 prev_x;   // 0x8e
-  i8 prev_y;   // 0x8f
-  i8 from;     // 0x90
-  u8 piece;    // 0x91
-};
-
 #define PAD_AT(o) SF_AT(o, 0x112c, char *)
 // A direction counts when it is held or was just pressed.
 #define PAD_DIR(o, mask)                                                       \
@@ -536,12 +504,12 @@ struct Unk676fc0Part {
 // Steps the puzzle `obj` is using (its part at +0x9bc): moves the cursor with
 // the pad, then slides the picked piece / plays the solve animation.
 // FUNCTION: LEGOBATMAN 0x00676a00
-static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
+static void FUN_00676a00(char *obj, PUZZLE_s *part) {
   nuvec_s delta = g_unk00ab056c.v000_2;
   i32 left, right, up, down;
   if (obj != NULL && part != NULL) {
-    if (part->b0) {
-      NuVecSub((NUVEC *)&delta, (NUVEC *)&part->target, (NUVEC *)&part->pos);
+    if (part->active) {
+      NuVecSub((NUVEC *)&delta, (NUVEC *)&part->v34, (NUVEC *)&part->pos);
       f32 radius = NuVecMagXZ(&delta);
       AIAntinodeCreateSingleFrame((NUVEC *)&part->pos, radius);
     }
@@ -563,69 +531,69 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
     if (up && down) {
       up = down = 0;
     }
-    switch (part->state) {
+    switch (part->b6) {
     case 0:
       if (part->f50 <= 0.0f) {
-        i8 ox = part->x;
-        i8 oy = part->y;
+        i8 ox = part->f8c;
+        i8 oy = part->f8d;
         if (g_unk00968a7c != 0) {
           if (left) {
-            part->x = PUZZLE_DEC(part->x);
+            part->f8c = PUZZLE_DEC(part->f8c);
             goto stepped;
           }
           if (right) {
-            part->x = PUZZLE_INC(part->x);
+            part->f8c = PUZZLE_INC(part->f8c);
             goto stepped;
           }
           if (up) {
-            part->y = PUZZLE_DEC(part->y);
+            part->f8d = PUZZLE_DEC(part->f8d);
             goto stepped;
           }
           if (down) {
-            part->y = PUZZLE_INC(part->y);
+            part->f8d = PUZZLE_INC(part->f8d);
             goto stepped;
           }
           return;
         } else {
           if (left) {
-            part->x = PUZZLE_INC(part->x);
+            part->f8c = PUZZLE_INC(part->f8c);
           } else if (right) {
-            part->x = PUZZLE_DEC(part->x);
+            part->f8c = PUZZLE_DEC(part->f8c);
           } else if (up) {
-            part->y = PUZZLE_INC(part->y);
+            part->f8d = PUZZLE_INC(part->f8d);
           } else if (down) {
-            part->y = PUZZLE_DEC(part->y);
+            part->f8d = PUZZLE_DEC(part->f8d);
           } else {
             return;
           }
         }
       stepped:
-        if (part->x != ox || part->y != oy) {
-          part->prev_x = ox;
-          i32 slot = part->y * 3 + part->x;
-          part->prev_y = oy;
-          part->piece = part->board[slot];
-          part->from = part->blank;
-          part->step = slot;
+        if (part->f8c != ox || part->f8d != oy) {
+          part->f8e = ox;
+          i32 slot = part->f8d * 3 + part->f8c;
+          part->f8f = oy;
+          part->b91 = part->grid[slot];
+          part->f90 = part->f8a;
+          part->f8b = slot;
           part->f50 = g_unk00968a6c;
         }
       } else {
         part->f50 -= FRAMETIME;
-        if (!part->b2) {
+        if (!part->solved) {
           if (part->f50 <= 0.0f) {
-            part->board[part->from] = part->piece;
-            part->blank = part->step;
-            part->board[part->blank] = -1;
+            part->grid[part->f90] = part->b91;
+            part->f8a = part->f8b;
+            part->grid[part->f8a] = -1;
             part->f50 = 0.0f;
-            part->piece = 0xff;
-            if (((Unk676750Obj *)part)->Check()) {
-              part->b2 = 1;
+            part->b91 = 0xff;
+            if (((PUZZLE_s *)part)->Check()) {
+              part->solved = 1;
               part->f50 = g_unk00968a6c;
             }
           }
         } else if (part->f50 <= 0.0f) {
           part->f50 = 0.0f;
-          part->b0 = 0;
+          part->active = 0;
         }
       }
       break;
@@ -635,8 +603,8 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
         if (part->f50 > 0.0f) {
           part->f50 -= FRAMETIME;
           if (part->f50 <= g_unk00968a78 * 0.5) {
-            if (part->step != -1) {
-              u8 bit = 1 << part->step;
+            if (part->f8b != -1) {
+              u8 bit = 1 << part->f8b;
               if (!(g_unk00ad2a70 & bit)) {
                 g_unk00ad2a70 |= bit;
                 GameAudio_PlaySfx(0xa2, &part->pos, 0, 0);
@@ -644,19 +612,19 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
             }
           }
           if (part->f50 <= 0.0f) {
-            if (part->step == -1) {
+            if (part->f8b == -1) {
               part->f50 = g_unk00968a78;
-              part->step = 0;
+              part->f8b = 0;
             } else {
-              part->step++;
-              if (part->step == (i8)part->count) {
-                part->step = 0;
+              part->f8b++;
+              if (part->f8b == (i8)part->count) {
+                part->f8b = 0;
                 part->f50 = g_unk00968a70 * 0.5;
                 part->b5 = 0;
                 part->b14 = 1;
                 part->b15 = 0;
-                part->x = 1;
-                part->y = 1;
+                part->f8c = 1;
+                part->f8d = 1;
               } else {
                 part->f50 = g_unk00968a78;
               }
@@ -665,33 +633,34 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
         } else {
           part->b5 = 0;
           part->f50 = 0.0f;
-          part->step = 0;
+          part->f8b = 0;
         }
         break;
       case 0:
         if (!part->b14) {
           if (left) {
-            i32 ox = part->x;
-            part->x = PUZZLE_DEC(part->x);
-            if (ox != part->x) {
+            i32 ox = part->f8c;
+            part->f8c = PUZZLE_DEC(part->f8c);
+            if (ox != part->f8c) {
               goto moved;
             }
           } else if (right) {
-            i32 ox = part->x;
-            part->x = PUZZLE_INC(part->x);
-            if (ox != part->x) {
+            i32 ox = part->f8c;
+            part->f8c = PUZZLE_INC(part->f8c);
+            if (ox != part->f8c) {
               goto moved;
             }
           } else if (up) {
-            i32 oy = part->y;
-            part->y = PUZZLE_DEC(part->y);
-            if (oy != part->y) {
+            i32 oy = part->f8d;
+            part->f8d = PUZZLE_DEC(part->f8d);
+            if (oy != part->f8d) {
               goto moved;
             }
           } else if (down) {
-            i32 oy = part->y;
-            part->y = PUZZLE_INC(part->y);
-            if (oy != part->y) {
+            i32 oy;
+            oy = part->f8d;
+            part->f8d = PUZZLE_INC(part->f8d);
+            if (oy != part->f8d) {
             moved:
               GameAudio_PlaySfx(0xa6, &part->pos, 0, 0);
             }
@@ -709,21 +678,21 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
             part->b4 = 0;
             part->b5 = 1;
             part->f58 = 0;
-            part->f56 = 0;
-            part->step = -1;
+            part->s56 = 0;
+            part->f8b = -1;
             g_unk00ad2a70 = 0;
-          } else if (part->b3) {
-            part->b3 = 0;
+          } else if (part->b3_54_3) {
+            part->b3_54_3 = 0;
             part->b15 = 1;
-            part->f58 |= 1 << part->cells[part->step];
+            part->f58 |= 1 << part->cells[part->f8b];
             part->f50 = g_unk00968a70;
           } else {
             part->f50 = 0.0f;
           }
         }
         if (part->f50 == 0.0f && part->b15) {
-          part->b0 = 0;
-          part->b2 = 1;
+          part->active = 0;
+          part->solved = 1;
         }
         break;
       }
@@ -752,7 +721,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
   had = (SF_AT(obj, 0x1418, u32) >> 0x14) & 1;
   SF_AT(obj, 0x1418, u32) &= 0xffefffff;
   if (SF_AT(obj, 0x9db, i8) == g_unk00960564) {
-    Unk676fc0Part *part;
+    PUZZLE_s *part;
     if ((PlayerItems_GetAllCarriedItemFlags((GameObject_s *)obj) & 0x100000) !=
         0) {
       i32 slot;
@@ -764,39 +733,40 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       slot = SF_AT(obj, 0x9d0, i16);
       if (SF_AT(SF_AT(SF_AT(obj, 0x50, char *), 0xc, char *), slot * 4, i32) !=
               0 &&
-          AnimPlaying((ANIMPACKET_s *)(obj + 8), slot, 1, 0) == NULL) {
+          AnimPlaying(&((GameObject_s *)obj)->anim_packet, slot, 1, 0) ==
+              NULL) {
         return;
       }
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
-      part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
-      if (part != NULL && (!part->b2 || part->b0) &&
+      part = SF_AT(obj, 0x9bc, PUZZLE_s *);
+      if (part != NULL && (!part->solved || part->active) &&
           (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)GAMEPAD_TAG)) ==
               0) {
         if (hold == 0 && b == 0 && a == 0) {
           FUN_00676a00(obj, part);
         } else {
-          switch (part->state) {
+          switch (part->b6) {
           case 0:
             if (part->b5 < 3) {
-              Unk_CopySlot((Unk6768e0Obj *)part, 2 - part->b5);
-              SF_AT(obj, 0x9bc, Unk676fc0Part *)->b5 -= 1;
+              Unk_CopySlot((PUZZLE_s *)part, 2 - part->b5);
+              SF_AT(obj, 0x9bc, PUZZLE_s *)->b5 -= 1;
             } else {
-              Unk_006764f0(world, (Unk6764f0Obj *)part);
+              Unk_006764f0(world, (PUZZLE_s *)part);
             }
             break;
           case 1: {
-            Unk676fc0Part *p = SF_AT(obj, 0x9bc, Unk676fc0Part *);
+            PUZZLE_s *p = SF_AT(obj, 0x9bc, PUZZLE_s *);
             if ((hold != 0 || a != 0 || b != 0) && p->f50 == 0.0f) {
-              i32 cell = p->y * 3 + p->x;
-              if (cell == p->cells[p->step]) {
+              i32 cell = p->f8d * 3 + p->f8c;
+              if (cell == p->cells[p->f8b]) {
                 p->f50 = g_unk00968a74;
-                p->f56 |= 1 << cell;
-                if (p->step == (i8)(p->count - 1)) {
-                  p->b3 = 1;
+                p->s56 |= 1 << cell;
+                if (p->f8b == (i8)(p->count - 1)) {
+                  p->b3_54_3 = 1;
                   GameAudio_PlaySfx(0xa5, &p->pos, 0, 0);
                 } else {
                   GameAudio_PlaySfx(0xa3, &p->pos, 1, 0);
-                  p->step += 1;
+                  p->f8b += 1;
                 }
               } else {
                 p->b4 = 1;
@@ -814,15 +784,15 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
         if (part != NULL) {
           part->f50 = g_unk00968a74;
           part->f58 = 0;
-          part->f56 = 0;
-          part->step = -1;
+          part->s56 = 0;
+          part->f8b = -1;
           g_unk00ad2a70 = 0;
           part->b4 = 0;
           part->b5 = 1;
         }
       }
-      part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
-      if (part != NULL && part->b2) {
+      part = SF_AT(obj, 0x9bc, PUZZLE_s *);
+      if (part != NULL && part->solved) {
         Hint_SetComplete(g_unk00960e28);
       }
       if (SF_AT(obj, 0x9db, i8) == -1) {
@@ -837,7 +807,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
   if (((i32(*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
     PuzzleItemView0094 *item = FUN_00676650(obj);
     if (item != NULL) {
-      FUN_0062c880(obj, (i32)item, 0x1f);
+      FUN_0062c880(obj, (iptr)item, 0x1f);
     }
   }
   if (SF_AT(obj, 0xb64, i32) != 0 && SF_AT(obj, 0xb82, u8) == 0x1f) {
@@ -860,7 +830,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
         SF_AT(obj, 0x9d0, i16) = g_unk00961ac8;
         SF_AT(obj, 0x98c, f32) = 0.0f;
         NuVecSub((NUVEC *)&vec, (NUVEC *)(target + 0x10),
-                 (NUVEC *)(obj + 0x80));
+                 &((GameObject_s *)obj)->v80);
         SF_AT(obj, 0x5a, u16) = (u16)NuAtan2D(vec.x, vec.z);
         Hint_SetComplete(g_unk00960e20);
         Hint_SetComplete(g_unk00960e24);
@@ -1259,30 +1229,9 @@ extern f32 g_unk009ca98c;
 
 extern "C" void NewTerrPlatformsOff(void);
 
-struct PuzzleView {
-  u8 pad0[0x34];
-  nuvec_s v34;
-  u8 pad40[0x50 - 0x40];
-  f32 f50;
-  u8 pad54[0x56 - 0x54];
-  u16 s56;
-  u8 pad58[0x5e - 0x58];
-  u16 s5e;
-  u16 s60;
-  u8 b62[9];
-  u8 pad6b[0x86 - 0x6b];
-  u8 b86[4];
-  u8 pad8a;
-  u8 b8b;
-  u8 b8c;
-  u8 b8d;
-  u8 pad8e[2];
-  u8 b90;
-};
-
 // FUNCTION: LEGOBATMAN 0x00678280
 void Puzzle_InitShadow(PUZZLE *puzzle) {
-  PuzzleView *v = (PuzzleView *)puzzle;
+  PUZZLE_s *v = (PUZZLE_s *)puzzle;
   char order[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, -1};
   char n = 9;
   NewTerrPlatformsOff();
@@ -1292,19 +1241,18 @@ void Puzzle_InitShadow(PUZZLE *puzzle) {
     v->v34.y = h + (f64)0.005f;
     FindAnglesZX(&ShadNorm, &v->s5e, &v->s60);
   }
-  *(u16 *)((u8 *)puzzle + 0x54) &= 0x3fdb;
-  switch ((*(u16 *)((u8 *)puzzle + 0x54) >> 6) & 0xf) {
+  puzzle->f54 &= 0x3fdb;
+  switch ((puzzle->f54 >> 6) & 0xf) {
   case 1:
     v->f50 = g_unk00968a78;
-    *(u16 *)((u8 *)puzzle + 0x54) =
-        (*(u16 *)((u8 *)puzzle + 0x54) & 0xd3ff) | 0x1000;
+    puzzle->f54 = (puzzle->f54 & 0xd3ff) | 0x1000;
     v->b8c = 1;
     v->b8d = 1;
     v->b8b = 0xff;
     g_unk00ad2a70 = 0;
     for (i32 i = 0; i < 9; i++)
       v->b62[i] = i;
-    *(u16 *)((u8 *)puzzle + 0x54) |= 0x20;
+    puzzle->f54 |= 0x20;
     v->b8c = 1;
     v->b8d = 1;
     v->b90 = 0;
@@ -1477,14 +1425,6 @@ struct Unk006788a0Item {
   char pad2[0x16 - 2];
   u8 b16; // 0x16
 };
-struct Unk006788a0Obj {
-  char pad0[0x1fc];
-  u8 f1fc;
-  char pad1fd[0x9db - 0x1fd];
-  signed char b9db;
-  char pad9dc[0x1310 - 0x9dc];
-  u32 f1310;
-};
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -1495,12 +1435,12 @@ i32 Unk_006788a0(Unk006788a0Item *item) {
   if (item->b16 != 0 || item->type == -1)
     return 0;
   for (i32 i = 0; i < 8; i++) {
-    Unk006788a0Obj *o = (Unk006788a0Obj *)Player[i];
-    if (o != NULL && (o->f1fc & 0x80) != 0) {
-      if (g_unk00960564 != -1 && o->b9db == g_unk00960564) {
+    GameObject_s *o = (GameObject_s *)Player[i];
+    if (o != NULL && (o->b1fc & 0x80) != 0) {
+      if (g_unk00960564 != -1 && o->context_id == g_unk00960564) {
         if (item->type == g_unk00960e28)
           return 1;
-      } else if (o->f1310 & 0x100) {
+      } else if (o->flags1310 & 0x100) {
         if (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)o) & 0x100000) {
           if (item->type == g_unk00960e24)
             return 1;
@@ -1514,7 +1454,7 @@ i32 Unk_006788a0(Unk006788a0Item *item) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00678950
-void Unk_00678950(void *unused, Unk676780Obj *o) {
+void Unk_00678950(void *unused, PUZZLE_s *o) {
   if (o != NULL) {
     for (i32 i = 0; i < 9; i++)
       o->grid[i] = i;
@@ -1539,7 +1479,7 @@ void Puzzles_PostLoadUnk006789c0(void *world_ptr, void *unused) {
     case 1:
       break;
     default: {
-      Unk676780Obj *o = (Unk676780Obj *)puzzle;
+      PUZZLE_s *o = (PUZZLE_s *)puzzle;
       o->f8a = 8;
       o->f8c = 2;
       o->f8d = 2;
@@ -1548,7 +1488,7 @@ void Puzzles_PostLoadUnk006789c0(void *world_ptr, void *unused) {
       o->f91 = -1;
       o->f54 &= 0xbfff;
       Unk_00678950(world, o);
-      Unk_FindGridEight((Unk676520Obj *)o);
+      Unk_FindGridEight((PUZZLE_s *)o);
     }
     }
   }

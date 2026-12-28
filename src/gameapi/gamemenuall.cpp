@@ -1872,7 +1872,7 @@ unsigned short *g_txt_PC_CONTROLLERREMOVED =
                       "Please insert a controller into controller port %i to "
                       "continue with the game.";
 
-struct PrimMtl;
+struct numtl_s;
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 // FUNCTION: LEGOBATMAN 0x006c10f0
 i32 Unk_006c10f0(void) { return MenuValidated != 0 ? g_unk00ad72f0 : 0; }
@@ -1899,7 +1899,7 @@ void MenuDrawMemCardFade(void) {
   }
   if (MenuMemCardFade > 0) {
     NuPrimPushCoordSystemInline(2);
-    FUN_006f5b20(0x10, 5, (PrimMtl *)MenuFadeMtl);
+    FUN_006f5b20(0x10, 5, (numtl_s *)MenuFadeMtl);
     NuPrim2DAddCLR(MenuMemCardFade << 24);
     NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);
     NuPrim2DAddCLR(MenuMemCardFade << 24);
@@ -2007,6 +2007,7 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/numath_includes_api.h"
+#include "../nu2api/nu3d/nuqfnt.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad7404
 i32 memcard_cardchanged;
@@ -2170,13 +2171,13 @@ void *memcard_savedatabuffer;
 // GLOBAL: LEGOBATMAN 0x00ad7414
 extern i32 memcard_autosave;
 // GLOBAL: LEGOBATMAN 0x00ad741c
-i32 g_saveUnk00ad741c;
+iptr g_saveUnk00ad741c;
 
 // Batman's version: no header data, at most 6 slots.
 // FUNCTION: LEGOBATMAN 0x006c1590
 extern "C" void SaveSystemInitialiseEx(i32 slots, SAVE_HASH_FN make_save_hash,
                                        void *save, i32 save_size, i32 arg5,
-                                       i32 arg6) {
+                                       iptr arg6) {
   SAVESLOTS = slots;
   if (slots >= 6)
     SAVESLOTS = 6;
@@ -2536,7 +2537,7 @@ extern "C" void Text3DStringEncode(char *source, u16 *destination) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006c1e80
-extern "C" void TextRegisterButtonMapFn(i32 v) {
+extern "C" void TextRegisterButtonMapFn(iptr v) {
   if (v) {
     buttonmapfn = (void (*)(char *, char *))v;
   }
@@ -3286,7 +3287,7 @@ void DrawMessageBox(i32 unused, f32 x, f32 y, f32 width, f32 height) {
 void Unk_006c3790(i32 value) { TextPrintMode = value; }
 
 // FUNCTION: LEGOBATMAN 0x006c37a0
-void SetUnk00ad7448(i32 v) { SmartTextFont = (VUFNT *)v; }
+void SetUnk00ad7448(iptr v) { SmartTextFont = (VUFNT *)v; }
 
 // FUNCTION: LEGOBATMAN 0x006c37b0
 void FUN_006c37b0(void *font) { (*(void **)&QFont2D) = font; }
@@ -3524,23 +3525,6 @@ extern "C" void MatrixTextStringEncode(void *font, unsigned char *source,
   *destination = 0;
 }
 
-struct FntEnt006c3f10 {
-  u16 id;
-  u16 idx;
-};
-struct FntGlyph006c3f10 {
-  char pad0[8];
-  f32 f8;
-};
-struct Fnt006c3f10 {
-  char pad0[0xc];
-  i32 count;
-  char pad10[4];
-  f32 f14;
-  char pad18[0x34 - 0x18];
-  FntGlyph006c3f10 *tab34;
-  FntEnt006c3f10 *list38;
-};
 extern void *g_unk00ad744c;
 extern f32 g_unk0099f02c;
 
@@ -3608,25 +3592,26 @@ extern "C" void MatrixText(void *font, unsigned char *text, f32 x, f32 y, f32 z,
 }
 
 // FUNCTION: LEGOBATMAN 0x006c3f10
-void FUN_006c3f10(Fnt006c3f10 *dst, Fnt006c3f10 *src) {
-  Fnt006c3f10 *game = dst;
-  Fnt006c3f10 *btn = src;
+void FUN_006c3f10(vufnt_s *dst, vufnt_s *src) {
+  vufnt_s *game = dst;
+  vufnt_s *btn = src;
   if (game == NULL) {
-    game = (Fnt006c3f10 *)((void *)QFont2D);
+    game = (vufnt_s *)((void *)QFont2D);
   }
   if (btn == NULL) {
-    btn = (Fnt006c3f10 *)g_unk00ad744c;
+    btn = (vufnt_s *)g_unk00ad744c;
   }
   dst = game;
   src = btn;
   if (dst != NULL && src != NULL) {
-    f32 ratio = dst->f14 / src->f14 * g_unk0099f02c;
-    for (i32 i = 0; i < src->count; i++) {
-      for (i32 j = 0; j < dst->count; j++) {
-        if (dst->list38[j].id == src->list38[i].id) {
-          if (src->list38[i].id >= 0x531 && src->list38[i].id <= 0x540) {
-            f32 v = src->tab34[src->list38[i].idx].f8 * ratio;
-            dst->tab34[dst->list38[j].idx].f8 = v;
+    f32 ratio = dst->height / src->height * g_unk0099f02c;
+    for (i32 i = 0; i < src->glyph_count; i++) {
+      for (i32 j = 0; j < dst->glyph_count; j++) {
+        if (dst->unicode_map[j].unicode == src->unicode_map[i].unicode) {
+          if (src->unicode_map[i].unicode >= 0x531 &&
+              src->unicode_map[i].unicode <= 0x540) {
+            f32 v = src->glyphs[src->unicode_map[i].index].width * ratio;
+            dst->glyphs[dst->unicode_map[j].index].width = v;
           }
           break;
         }
@@ -3639,7 +3624,7 @@ extern "C" char *PcInput_GetInputName(int pad, int ctrl, int a3, int a4);
 // GLOBAL: LEGOBATMAN 0x0099f120
 char g_getbutton_buf[80] = "???";
 
-extern "C" void *memset(void *, int, unsigned);
+extern "C" void *memset(void *, int, size_t);
 
 // FUNCTION: LEGOBATMAN 0x006c3fe0
 void Unk_006c3fe0(void) {}
@@ -3654,7 +3639,7 @@ void Unk_006c4000(void) {}
 void Unk_006c4010(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006c4020
-extern "C" char *getbutton(int ctrl, int pad0, int pad1) {
+extern "C" char *getbutton(int ctrl, iptr pad0, iptr pad1) {
   char a[32] = "";
   char b[32] = "";
   int p0 = NuPadGetPort(0);
@@ -3991,7 +3976,7 @@ extern u16 *g_txt_GEN_BACK;
 extern f32 g_unk0099f02c;
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
 extern "C" i32 PcInput_PortIsUC(i32 port);
-extern "C" i32 PcInput_GetValue_0051ff60();
+extern "C" iptr PcInput_GetValue_0051ff60();
 
 // FUNCTION: LEGOBATMAN 0x006c48f0
 void DrawMenuButtonPromptsEx(i32 confirm, i32 cancel, i32 flags, i32 enabled,
@@ -4765,7 +4750,7 @@ VUFNT *FUN_006c6110(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
     r = (VUFNT *)NuQFntLoadPtr(path, name, 4, render_plane, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
-      FUN_006c3f10((Fnt006c3f10 *)((void *)QFont2D), (Fnt006c3f10 *)r);
+      FUN_006c3f10((vufnt_s *)((void *)QFont2D), (vufnt_s *)r);
       r = (VUFNT *)g_unk00ad744c;
     }
   }
@@ -4781,7 +4766,7 @@ extern "C" VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
     r = (VUFNT *)NuQFntLoadPtr(path, name, 4, option, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
-      FUN_006c3f10((Fnt006c3f10 *)((void *)QFont2D), (Fnt006c3f10 *)r);
+      FUN_006c3f10((vufnt_s *)((void *)QFont2D), (vufnt_s *)r);
       r = (VUFNT *)g_unk00ad744c;
     }
   }
@@ -4846,9 +4831,8 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
               view->draw_z, (f32)((f64)scale * dme_sx), scale, scale, dme_align,
               0, 0, 0, alpha >> 2);
   }
-  if (view->draw_item >= *(i16 *)((u8 *)view + 0xe) &&
-      view->draw_item <= *(i16 *)((u8 *)view + 0x12)) {
-    if (view->draw_item == *(i16 *)((u8 *)menu + 0xa)) {
+  if (view->draw_item >= view->first_row && view->draw_item <= view->last_row) {
+    if (view->draw_item == menu->selected_row) {
       if (menu_flash != 0) {
         red.byte = MENUFLASH0R;
         green.byte = MENUFLASH0G;

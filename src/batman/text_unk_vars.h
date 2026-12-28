@@ -9,9 +9,11 @@
 extern i32 g_unk00a96070;
 
 typedef struct MainFrameCounters_vars { // size 0x5
-  u8 pad_0[0x3];
-  i8 f_3; // 0x3
-  u8 pad_4[0x1];
+  i8 warmup_frame;                      // 0x0
+  i8 every_frame;                       // 0x1
+  i8 alternate_frame;                   // 0x2
+  i8 f_3;                               // 0x3
+  i8 fourth_frame;                      // 0x4
 } MainFrameCounters_vars;
 // GLOBAL: LEGOBATMAN 0x00a96000
 extern MainFrameCounters_vars MainFrameCounters;

@@ -65,7 +65,7 @@ struct CsLoad {
   u16 *focus_indices;
 };
 struct CsVariptr {
-  u32 addr;
+  uptr addr;
 };
 
 // FUNCTION: LEGOBATMAN 0x006c9030
@@ -74,6 +74,7 @@ void Unk_006c9030(void) {}
 #include "../../nu2api/numath/numtx.h"
 #include "../../nu2api/numath/numtx_api.h"
 #include "gcutscn_vars.h"
+#include "swinstance.h"
 
 struct GMemPool;
 struct GMemPool;
@@ -127,21 +128,37 @@ i32 instNuGCutSceneIsFinished(void *cutscene) {
   return bit;
 }
 
-struct CsTimeScene {
-  i32 version;
-  u8 pad4[4];
-  f32 duration;
-  u8 padc[0x38 - 0xc];
-  u8 flags;
-  u8 pad39[7];
-  u8 last_stream;
-  u8 pad41;
-  u16 total_stream_frames;
+struct CutCam;
+struct CutCharSys;
+struct CutLocSys;
+struct CutRigidSys;
+struct CutTrigSys;
+struct cut_scene_load_s {
+  i32 version;  // 0x0
+  u8 pad4[4];   // 0x4
+  f32 duration; // 0x8
+  union {
+    u8 padc[0x38 - 0xc]; // 0xc
+    struct {
+      u8 pad_c[0x10 - 0xc];
+      CutCam *camera_system;        // 0x10
+      CutRigidSys *rigid_system;    // 0x14
+      CutCharSys *character_system; // 0x18
+      CutLocSys *locator_system;    // 0x1c
+      u8 pad_20[0x24 - 0x20];
+      CutTrigSys *trigger_system; // 0x24
+    };
+  };
+  u8 flags; // 0x38
+  u8 pad_39[0x40 - 0x39];
+  u8 last_stream; // 0x40
+  u8 pad_41[0x42 - 0x41];
+  u16 total_stream_frames; // 0x42
 };
 struct CsTimeInst {
   u8 pad0[0x58];
-  CsTimeScene *scene;
-  CsTimeScene *saved_scene;
+  cut_scene_load_s *scene;
+  cut_scene_load_s *saved_scene;
   u8 pad60[0x90 - 0x60];
   f32 current_frame;
   u8 pad94[4];
@@ -152,7 +169,7 @@ struct CsTimeInst {
 
 // FUNCTION: LEGOBATMAN 0x006c9230
 f32 instNuGCutSceneTimeLeft(CsTimeInst *instance) {
-  CsTimeScene *scene;
+  cut_scene_load_s *scene;
   f32 frames_left;
   f32 time_left = 0.0f;
 
@@ -397,18 +414,6 @@ struct CutCam {
   void *focus_animation;
   void *focus_state_animation;
 };
-typedef struct cut_scene_load_s {
-  i32 version;
-  u8 pad4[4];
-  f32 duration;
-  u8 padc[4];
-  CutCam *camera_system;
-  CutRigidSys *rigid_system;
-  CutCharSys *character_system;
-  CutLocSys *locator_system;
-  u8 pad20[4];
-  CutTrigSys *trigger_system;
-} CUT_SCENE_LOAD;
 #define NULL 0
 #define CUT_LOAD_CAMERA_SYSTEM CutCam
 #define CUT_LOAD_LOCATOR_SYSTEM CutLocSys
@@ -416,7 +421,7 @@ typedef struct cut_scene_load_s {
 #define CUT_LOAD_CHARACTER_SYSTEM CutCharSys
 #define CUT_LOAD_TRIGGER_SYSTEM CutTrigSys
 #define CUT_LOAD_LOCATOR CutLoc
-#define CUT_LOAD_RIGID CutRigid
+#define CutRigid_s CutRigid
 #define CUT_LOAD_CHARACTER CutChar
 
 struct SwLoc {
@@ -480,16 +485,6 @@ struct SwScene {
   u32 stream_buffer_0;
   u32 stream_buffer_1;
   u32 flags;
-};
-struct SwInstance {
-  u8 pad0[0x58];
-  SwScene *scene;
-  SwScene *saved_scene;
-  u8 pad60[0x88 - 0x60];
-  i32 pad_bits : 28;
-  i32 active_stream_buffer : 1;
-  u8 pad8c[0xbc - 0x8c];
-  SwScene *stream_buffers[2];
 };
 
 struct instnugcutscene_s;
@@ -648,7 +643,7 @@ void CutSceneSwapStreamAsset(SwInstance *instance) {
 
 // FUNCTION: LEGOBATMAN 0x006c98e0
 // from saga-pc nu2api/cutscene_include.cpp
-void copyAnims(CUT_SCENE_LOAD *target, CUT_SCENE_LOAD *source) {
+void copyAnims(cut_scene_load_s *target, cut_scene_load_s *source) {
   i32 i;
   CUT_LOAD_CAMERA_SYSTEM *source_camera = source->camera_system;
   CUT_LOAD_CAMERA_SYSTEM *target_camera = target->camera_system;
@@ -686,8 +681,8 @@ void copyAnims(CUT_SCENE_LOAD *target, CUT_SCENE_LOAD *source) {
     target_rigids = target->rigid_system;
     if (source_rigids->rigids != NULL) {
       for (i = 0; i < source_rigids->count; ++i) {
-        CUT_LOAD_RIGID *from = &source_rigids->rigids[i];
-        CUT_LOAD_RIGID *to = &target_rigids->rigids[i];
+        CutRigid_s *from = &source_rigids->rigids[i];
+        CutRigid_s *to = &target_rigids->rigids[i];
         if (from->animation != NULL) {
           to->animation = from->animation;
         }
@@ -733,7 +728,7 @@ struct HoldScene {
   char pad1[0x20];
   char *filename;
 };
-struct HoldInst {
+struct instnugcutscene_s {
   char pad0[0x58];
   HoldScene *scene;
   char pad1[0x34];
@@ -761,13 +756,13 @@ struct Unk006c9a80Obj {
 // FUNCTION: LEGOBATMAN 0x006c9a50
 i32 Unk_006c9a50(void) { return 1; }
 
-struct CutUpdateInst_s;
+struct instnugcutscene_s;
 struct instnugcutscene_s;
 // GLOBAL: LEGOBATMAN 0x00ad7578
 extern volatile struct instnugcutscene_s *CutSceneLoadingInstance;
 
 // FUNCTION: LEGOBATMAN 0x006c9a60
-i32 instNuGCutScenePreload(i32 inst) {
+i32 instNuGCutScenePreload(iptr inst) {
   if (CutSceneLoadingInstance != 0) {
     return 0;
   }
@@ -803,7 +798,7 @@ i32 g_unk0099f194 = -1;
 void Unk_006c9b10(i32 v) { g_unk0099f194 = v; }
 
 // FUNCTION: LEGOBATMAN 0x006c9b20
-void HoldInst::Hold() {
+void instnugcutscene_s::Hold() {
   current_frame = scene->duration - 1.0f;
   Unk_006c8d40(scene->filename);
 }
@@ -811,7 +806,7 @@ void HoldInst::Hold() {
 // FUNCTION: LEGOBATMAN 0x006c9b40
 i32 instNuGCutSceneCharGetStartMtx(CsTimeInst *owner, char *name,
                                    numtx_s *out) {
-  CutCharSys *system = ((CUT_SCENE_LOAD *)owner->scene)->character_system;
+  CutCharSys *system = ((cut_scene_load_s *)owner->scene)->character_system;
   i32 i;
   for (i = 0; i < system->count; ++i) {
     CutChar *character = &system->characters[i];
@@ -849,23 +844,23 @@ void Unk_InlineUser_006c9c40(Unk006c9c40CutScene *cs, f32 *mtx) {
 }
 
 struct GMemPool {
-  char *FUN_00589260(i32 size, i32 flags, i32 file, i32 line);
+  char *FUN_00589260(i32 size, i32 flags, iptr file, i32 line);
 };
 
 struct Unk006c9ca0Out {
   u32 w0;
-  u32 data;
+  uptr data;
   u32 w8;
   u32 wc;
 };
 
 // FUNCTION: LEGOBATMAN 0x006c9ca0
-static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
+static Unk006c9ca0Out *Unk_006c9ca0(uptr *arena, i32 *count) {
   Unk006c9ca0Out *out = 0;
   if (count != 0 && *count != 0) {
     if (arena != 0) {
       out = (Unk006c9ca0Out *)((*arena + 0xf) & 0xfffffff0);
-      *arena = (u32)(out + 1);
+      *arena = (uptr)(out + 1);
       memset(out, 0, sizeof(*out));
       *arena = (*arena + 0xf) & 0xfffffff0;
       out->data = *arena;
@@ -874,14 +869,14 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
     } else {
       out = (Unk006c9ca0Out *)g_Unk00ad7584->FUN_00589260(
           0x10, 1,
-          (i32) "c:\\tt\\legobatman1_clean\\batman_"
-                "resub2\\gameapi\\cutscene\\gcutscn."
-                "cpp",
+          (iptr) "c:\\tt\\legobatman1_clean\\batman_"
+                 "resub2\\gameapi\\cutscene\\gcutscn."
+                 "cpp",
           0xbb4);
-      out->data = (u32)g_Unk00ad7584->FUN_00589260(
+      out->data = (uptr)g_Unk00ad7584->FUN_00589260(
           *count * 4, 1,
-          (i32) "c:\\tt\\legobatman1_clean\\batman_"
-                "resub2\\gameapi\\cutscene\\gcutscn.cpp",
+          (iptr) "c:\\tt\\legobatman1_clean\\batman_"
+                 "resub2\\gameapi\\cutscene\\gcutscn.cpp",
           0xbb5);
     }
   }
@@ -890,7 +885,7 @@ static Unk006c9ca0Out *Unk_006c9ca0(u32 *arena, i32 *count) {
 
 // Keeps the register-convention static above alive until its real caller
 // is matched.
-Unk006c9ca0Out *__fastcall Unk_InlineUser_006c9ca0(u32 *arena, i32 *count) {
+Unk006c9ca0Out *__fastcall Unk_InlineUser_006c9ca0(uptr *arena, i32 *count) {
   return Unk_006c9ca0(arena, count);
 }
 

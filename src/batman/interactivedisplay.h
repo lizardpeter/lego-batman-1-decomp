@@ -110,7 +110,7 @@ public:
   u8 pad0a4[0xb0 - 0xa4];
   f32 vb0[4];   // 0x0b0
   f32 vc0[4];   // 0x0c0
-  NUVEC4 vd0;   // 0x0d0
+  VUVEC4 vd0;   // 0x0d0
   f32 e0[4];    // 0x0e0
   f32 f0[4];    // 0x0f0
   _vuv_s v100;  // 0x100

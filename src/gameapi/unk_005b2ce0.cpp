@@ -82,76 +82,18 @@ void Unk_InlineUser_2_unk_005b2ce0(f32 *v, f32 a, i32 i) {
 #include "gameanim_unk.h"
 #include "gameobject_unk.h"
 #include "utilities_unk_vars.h"
+#include "spinner_s.h"
+#include "bolt_s.h"
+#include "bolttypekw_s.h"
 #include <stddef.h>
 #include <string.h>
-
-typedef struct SPINNERARM_s {
-  numtx_s mtx;     // 0x00
-  i16 platform_id; // 0x40
-  u8 pad42[2];
-} SPINNERARM;
 
 struct SpinnerAntiNode {
   u8 pad0[0x37];
   u8 flags37; // 0x37
 };
 
-typedef struct SPINNER_s {
-  numtx_s mtx;           // 0x00
-  char name[0x10];       // 0x40
-  nuhspecial_s special;  // 0x50
-  nuvec_s position;      // 0x5c
-  void *parts;           // 0x68
-  GAMEANIMOBJ *anim_obj; // 0x6c
-  f32 f70;               // 0x70
-  u8 pad74[0x78 - 0x74];
-  f32 f78;     // 0x78
-  u16 s7c;     // 0x7c
-  u16 s7e;     // 0x7e
-  u16 s80;     // 0x80
-  u16 s82;     // 0x82
-  u32 flags84; // 0x84
-  u8 pad88;
-  u8 b89;  // 0x89
-  u8 b8a;  // 0x8a
-  u8 type; // 0x8b, arm count
-  u16 s8c; // 0x8c
-  u8 pad8e[2];
-  f32 f90; // 0x90
-  f32 f94; // 0x94, arm length
-  f32 f98; // 0x98, arm height
-  f32 f9c; // 0x9c, half extent
-  f32 fa0; // 0xa0
-  u8 pada4[0xa8 - 0xa4];
-  u8 num_outputs; // 0xa8
-  u8 pada9;
-  union {
-    struct {
-      u16 add_gizmo : 1; // 0xaa
-      u16 paused : 1;    // 0xaa bit 1
-      u16 baa_2 : 1;     // 0xaa bit 2
-      u16 baa_3 : 2;     // 0xaa bits 3-4
-      u16 baa_5 : 1;     // 0xaa bit 5
-      u16 baa_6 : 1;     // 0xaa bit 6
-      u16 baa_7 : 1;     // 0xaa bit 7
-      u16 baa_8 : 1;     // 0xaa bit 8
-      u16 baa_9 : 1;     // 0xaa bit 9
-    };
-    i16 flagsaa;  // 0xaa
-    u16 uflagsaa; // 0xaa
-  };
-  i16 platform_id; // 0xac
-  u8 padae[2];
-  SPINNERARM arms[8];               // 0xb0
-  f32 f2d0;                         // 0x2d0
-  f32 f2d4;                         // 0x2d4
-  f32 f2d8;                         // 0x2d8, spring-back speed
-  i32 i2dc;                         // 0x2dc, frame the animation is driven to
-  f32 output_frames[8];             // 0x2e0
-  f32 f300;                         // 0x300
-  struct SpinnerAntiNode *antinode; // 0x304
-  nuhspecial_s special308;          // 0x308
-} SPINNER;
+struct GAMEANIMSET_s;
 
 typedef struct SPINNERPROGRESS_s {
   u8 data[0x100];
@@ -165,30 +107,8 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 nuhspecial_s g_unk00ab05ac;
 nuhspecial_s thingsSceneBase;
 
-struct Unk5b2ff0Obj {
-  char pad0[0x50];
-  nuhspecial_s special;
-  char pad_after[0x78 - 0x50 - sizeof(nuhspecial_s)];
-  f32 f78;
-  u16 s7c;
-  char pad7e[4];
-  u16 s82;
-  u32 f84;
-  char pad88[3];
-  u8 b8b;
-  u16 s8c;
-  char pad8e[6];
-  f32 f94;
-  f32 f98;
-  f32 f9c;
-  char pada0[8];
-  u8 ba8;
-  char pada9[0x2d8 - 0xa9];
-  f32 f2d8;
-};
-
 // FUNCTION: LEGOBATMAN 0x005b2ff0
-static void FUN_005b2ff0(Unk5b2ff0Obj *o) {
+static void FUN_005b2ff0(SPINNER_s *o) {
   nuvec_s min;
   nuvec_s max;
   nuvec_s min2;
@@ -208,24 +128,17 @@ static void FUN_005b2ff0(Unk5b2ff0Obj *o) {
   } else {
     o->f94 = b;
   }
-  o->f84 |= 8;
+  o->flags84 |= 8;
   o->f78 = 1.0f;
-  o->b8b = 4;
+  o->type = 4;
   o->f2d8 = 1.0f;
   o->s8c = 0;
   o->s7c = o->s82;
-  o->ba8 = 1;
+  o->num_outputs = 1;
   o->f9c = o->f94 * 0.5;
   o->f94 = o->f94 * 0.4f;
   o->f98 = 0.0f;
 }
-
-typedef struct SPINNERANIM_s {
-  u8 pad0[0x4c];
-  f32 frame; // 0x4c
-  u8 pad50[4];
-  f32 rate; // 0x54
-} SPINNERANIM;
 
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" f32 EdFileReadFloat(void);
@@ -393,7 +306,7 @@ i32 GizSpinner_Load(void *world_ptr, void *unused) {
           --index;
           continue;
         }
-        FUN_005b2ff0((Unk5b2ff0Obj *)&world->spinners[index]);
+        FUN_005b2ff0((SPINNER_s *)&world->spinners[index]);
         world->spinners[index].type = (u8)type;
         world->spinners[index].f78 = anim_speed;
         world->spinners[index].f2d8 = return_speed;
@@ -670,10 +583,10 @@ static inline GAMEANIMOBJ_s *SpinnerAnimObj(SPINNER *spinner) {
 // FUNCTION: LEGOBATMAN 0x005b4150
 static i32 GizSpinner_WithinOutput(SPINNER *spinner) {
   GAMEANIMOBJ *obj;
-  SPINNERANIM *anim;
+  nuinstanim_s *anim;
   if (spinner == NULL || spinner->parts == NULL ||
       (obj = spinner->anim_obj) == NULL ||
-      (anim = (SPINNERANIM *)obj->instance_anim) == NULL)
+      (anim = (nuinstanim_s *)obj->instance_anim) == NULL)
     return -1;
   f32 hi = spinner->anim_obj->start_frame > spinner->anim_obj->end_frame
                ? obj->start_frame
@@ -686,10 +599,10 @@ static i32 GizSpinner_WithinOutput(SPINNER *spinner) {
   i32 i;
   for (i = 0; i < spinner->num_outputs - 1; i++) {
     f32 frame = spinner->output_frames[i];
-    if (anim->frame < frame + tolerance && anim->frame > frame - tolerance)
+    if (anim->ltime < frame + tolerance && anim->ltime > frame - tolerance)
       return i;
   }
-  if (anim->frame < range + tolerance && anim->frame > range - tolerance)
+  if (anim->ltime < range + tolerance && anim->ltime > range - tolerance)
     return spinner->num_outputs - 1;
   return -1;
 }
@@ -697,13 +610,13 @@ static i32 GizSpinner_WithinOutput(SPINNER *spinner) {
 // FUNCTION: LEGOBATMAN 0x005b4270
 static void SpinnerSeekOutput(SPINNER *spinner, i32 output) {
   GAMEANIMOBJ *obj;
-  SPINNERANIM *anim;
+  nuinstanim_s *anim;
   if (spinner == NULL || spinner->parts == NULL ||
       (obj = spinner->anim_obj) == NULL ||
-      (anim = (SPINNERANIM *)obj->instance_anim) == NULL || output == -1 ||
+      (anim = (nuinstanim_s *)obj->instance_anim) == NULL || output == -1 ||
       (spinner->flags84 & 0x40))
     return;
-  f32 rate = anim->rate;
+  f32 rate = anim->saved_tfactor;
   u32 flags = spinner->flags84;
   i32 direction = ((flags & 2) != 0 && (flags & 4) == 0) ||
                           ((flags & 2) == 0 && (flags & 4) != 0)
@@ -848,36 +761,18 @@ i32 FUN_005b46a0(SPINNER *spinner, i32 context) {
   return result;
 }
 
-struct SpinnerAnimObj5b4870 {
-  char pad0[0x68];
-  GAMEANIMSET_s *set;
-  char pad6c[0x78 - 0x6c];
-  f32 f78;
-
-  i16 s7c;
-  i16 s7e;
-  i16 s80;
-  char pad82[2];
-  u32 flags;
-  char pad88;
-  u8 b89;
-  char pad8a;
-  u8 b8b;
-  char pad8c[4];
-  f32 f90;
-};
-
 i32 GameAnimSet_GetVisibility(GAMEANIMSET_s *set);
 
 // FUNCTION: LEGOBATMAN 0x005b4870
-i32 FUN_005b4870(SpinnerAnimObj5b4870 *p, i32 dir) {
-  if ((p->flags & 0x4000) != 0 && dir != 0x1e) {
+i32 FUN_005b4870(SPINNER_s *p, i32 dir) {
+  if ((p->flags84 & 0x4000) != 0 && dir != 0x1e) {
     return 2;
   }
-  if ((p->flags & 0x8000) != 0 && dir != 0x1f) {
+  if ((p->flags84 & 0x8000) != 0 && dir != 0x1f) {
     return 2;
   }
-  if (p->s7c != p->s7e || p->f90 > 0.0f || p->set == 0 || p->b89 != 0xff) {
+  if (p->s7c_7c != p->s7e_7e || p->f90 > 0.0f || p->set == 0 ||
+      p->b89 != 0xff) {
     return 0;
   }
   if (GameAnimSet_GetVisibility(p->set) != 2) {
@@ -885,23 +780,23 @@ i32 FUN_005b4870(SpinnerAnimObj5b4870 *p, i32 dir) {
   }
 
   f32 speed;
-  if ((dir == 0x1e && (p->flags & 4) == 0) ||
-      (dir != 0x1e && (p->flags & 4) != 0)) {
+  if ((dir == 0x1e && (p->flags84 & 4) == 0) ||
+      (dir != 0x1e && (p->flags84 & 4) != 0)) {
     if (p->set->state == 2) {
       return 2;
     }
     speed = p->f78;
     if (dir == 0x1e) {
-      if ((p->flags & 2) != 0) {
-        p->flags |= 1;
+      if ((p->flags84 & 2) != 0) {
+        p->flags84 |= 1;
       } else {
-        p->flags &= ~1;
+        p->flags84 &= ~1;
       }
     } else {
-      if ((p->flags & 2) == 0) {
-        p->flags |= 1;
+      if ((p->flags84 & 2) == 0) {
+        p->flags84 |= 1;
       } else {
-        p->flags &= ~1;
+        p->flags84 &= ~1;
       }
     }
   } else {
@@ -910,29 +805,29 @@ i32 FUN_005b4870(SpinnerAnimObj5b4870 *p, i32 dir) {
     }
     speed = -p->f78;
     if (dir == 0x1f) {
-      if ((p->flags & 2) == 0) {
-        p->flags |= 1;
+      if ((p->flags84 & 2) == 0) {
+        p->flags84 |= 1;
       } else {
-        p->flags &= ~1;
+        p->flags84 &= ~1;
       }
     } else {
-      if ((p->flags & 2) != 0) {
-        p->flags |= 1;
+      if ((p->flags84 & 2) != 0) {
+        p->flags84 |= 1;
       } else {
-        p->flags &= ~1;
+        p->flags84 &= ~1;
       }
     }
   }
 
-  i32 step = 0x10000 / p->b8b;
-  if (p->flags & 1) {
-    p->s7e = p->s7c + step;
+  i32 step = 0x10000 / p->type;
+  if (p->flags84 & 1) {
+    p->s7e_7e = p->s7c_7c + step;
   } else {
-    p->s7e = p->s7c - step;
+    p->s7e_7e = p->s7c_7c - step;
   }
   GameAnimSet_Play(p->set, speed, 1);
   p->f90 = 0.25f;
-  p->s80 = p->s7c;
+  p->s80_80 = p->s7c_7c;
   return 3;
 }
 
@@ -943,13 +838,13 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
   f32 *out2 = (f32 *)out2_;
   if (obj == NULL)
     return 0;
-  i32 mode = *(u32 *)(obj + 0x84) & 6;
-  if (*(u8 *)(obj + 0x8b) == 0)
+  i32 mode = ((SPINNER_s *)obj)->flags84 & 6;
+  if (((SPINNER_s *)obj)->type == 0)
     return 0;
-  f32 h = *(f32 *)(obj + 0x98) + *(f32 *)(obj + 0x60);
-  i32 step = 0x10000 / *(u8 *)(obj + 0x8b);
-  u16 a = *(u16 *)(obj + 0x8c) + *(u16 *)(obj + 0x82) + *(u16 *)(obj + 0x7c) +
-          0x8000;
+  f32 h = ((SPINNER_s *)obj)->f98 + ((SPINNER_s *)obj)->position.min[1];
+  i32 step = 0x10000 / ((SPINNER_s *)obj)->type;
+  u16 a = ((SPINNER_s *)obj)->s8c + ((SPINNER_s *)obj)->s82 +
+          ((SPINNER_s *)obj)->s7c + 0x8000;
   i32 ang = a;
   i32 ang2;
   if (mode != 0 && mode != 6)
@@ -957,18 +852,19 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
   else
     ang2 = (u16)(ang + 0x4000);
   i32 i;
-  for (i = 0; i < *(u8 *)(obj + 0x8b); i++, ang += step) {
+  for (i = 0; i < ((SPINNER_s *)obj)->type; i++, ang += step) {
     if (out2 != NULL) {
       out2[i * 3] = NuSinApprox((u16)ang2);
       out2[i * 3 + 1] = 0.0f;
       out2[i * 3 + 2] = NuSinApprox((u16)ang2 + 0x4000);
     }
     if (out != NULL) {
-      out[i * 3] =
-          NuSinApprox((u16)ang) * *(f32 *)(obj + 0x94) + *(f32 *)(obj + 0x5c);
+      out[i * 3] = NuSinApprox((u16)ang) * ((SPINNER_s *)obj)->f94 +
+                   ((SPINNER_s *)obj)->position.min[0];
       out[i * 3 + 1] = h;
-      out[i * 3 + 2] = NuSinApprox((u16)ang + 0x4000) * *(f32 *)(obj + 0x94) +
-                       *(f32 *)(obj + 0x64);
+      out[i * 3 + 2] =
+          NuSinApprox((u16)ang + 0x4000) * ((SPINNER_s *)obj)->f94 +
+          ((SPINNER_s *)obj)->position.min[2];
     }
     ang2 += step;
   }
@@ -1201,39 +1097,12 @@ i32 GizSpinner_UsingSpecial(GIZMO **out, void *world_ptr, i32 max, char *name) {
   return count;
 }
 
-// The bolt-type fields the spinners' bolt hit and auto-aim read.
-struct BoltTypeKw_s {
-  u8 pad0[0x58];
-  u64 flags58; // 0x58
-  u8 pad60[0x64 - 0x60];
-  f32 near_distance_squared; // 0x64
-  f32 mid_distance_squared;  // 0x68
-  u16 near_angle;            // 0x6c
-  u16 mid_angle;             // 0x6e
-  u16 far_angle;             // 0x70
-};
-
-struct BOLT_s {
-  BoltTypeKw_s *type;
-  GameObject_s *owner; // 0x04
-  u8 pad8[0x88 - 8];
-  nuvec_s position; // 0x88
-  u8 pad94[0xa0 - 0x94];
-  nuvec_s velocity; // 0xa0
-  u8 padac[0x100 - 0xac];
-  u16 platform_id; // 0x100
-  u8 pad102[0x106 - 0x102];
-  i8 b106; // 0x106
-  u8 pad107[0x120 - 0x107];
-  nuvec_s normal; // 0x120
-};
-
 // FUNCTION: LEGOBATMAN 0x005b5230
 static void FUN_005b5230(SPINNER *spinner, BOLT_s *bolt, u8 *hit_flags) {
   GameObject_s *owner = bolt->owner;
   if (spinner == NULL || (spinner->flags84 & 8))
     return;
-  i32 state = FUN_005b4870((SpinnerAnimObj5b4870 *)spinner, bolt->b106);
+  i32 state = FUN_005b4870((SPINNER_s *)spinner, bolt->b106);
   if ((state == 2 || state == 1) && hit_flags != NULL) {
     GameAudio_PlaySfx(0x3c, &bolt->position, 0, 0);
     Bolt_AddDeflectedBolt((bolt_s *)bolt, &bolt->velocity, &bolt->normal,
@@ -1251,7 +1120,7 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, BOLT_s *bolt,
   for (i32 i = 0; i < count; i++, spinner++) {
     if (spinner != NULL && spinner->add_gizmo && !spinner->baa_2) {
       if (spinner->paused || spinner->baa_5 ||
-          (spinner->baa_9 && !(bolt->type->flags58 & 0x200000000ULL))) {
+          (spinner->baa_9 && !(bolt->type->flags & 0x200000000ULL))) {
         if ((u16)spinner->platform_id == bolt->platform_id)
           return 1;
       }
@@ -1270,8 +1139,8 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, BOLT_s *bolt,
   return 0;
 }
 
-struct BTWorld_s;
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+struct WORLDINFO_s;
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 
 extern nuvec_s v001;
 extern i32 spinner_gizmotype_id;
@@ -1285,7 +1154,7 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
                                   i32 directional, i32 unused_a, i32 bolt_id) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   GIZMO *result = NULL;
-  BoltTypeKw_s *bolt_type = BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
+  BoltTypeKw_s *bolt_type = BoltType_FindByID(bolt_id, (WORLDINFO_s *)WORLD);
   nuvec_s target_position = g_unk00ab056c.v000_2;
   nuvec_s aim = *direction;
   if (world->spinners == NULL || bolt_type == NULL) {
@@ -1352,12 +1221,12 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
       NuVecNorm(&delta, &delta);
       f32 dot = NuVecDot(&delta, &aim);
       u16 target_angle;
-      if (distance < bolt_type->near_distance_squared && directional != 0) {
-        target_angle = bolt_type->near_angle;
-      } else if (bolt_type->mid_distance_squared > distance) {
-        target_angle = bolt_type->mid_angle;
+      if (distance < bolt_type->target_dist_near && directional != 0) {
+        target_angle = bolt_type->target_deg_near;
+      } else if (bolt_type->target_dist_mid > distance) {
+        target_angle = bolt_type->target_deg_mid;
       } else {
-        target_angle = bolt_type->far_angle;
+        target_angle = bolt_type->target_deg_far;
       }
       if (!(dot > NuCosApprox(target_angle))) {
         continue;
@@ -1512,10 +1381,10 @@ void GizSpinner_Update(SPINNER *spinner) {
     if (obj != NULL && ((GAMEANIMSET_s *)spinner->parts)->state != 2 &&
         spinner->i2dc != 0) {
       if (obj->start_frame < obj->end_frame) {
-        if (((SPINNERANIM *)obj->instance_anim)->frame >= spinner->i2dc)
+        if (((nuinstanim_s *)obj->instance_anim)->ltime >= spinner->i2dc)
           direction = 1;
       } else if (obj->start_frame > obj->end_frame) {
-        if (((SPINNERANIM *)obj->instance_anim)->frame <= spinner->i2dc)
+        if (((nuinstanim_s *)obj->instance_anim)->ltime <= spinner->i2dc)
           direction = -1;
       } else {
         direction = 0;

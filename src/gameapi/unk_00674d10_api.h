@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct IdListOwner;
-struct SpecialSfxWorld;
+struct WORLDINFO_s;
 
-i32 SpecialSfxLoad(char *path, SpecialSfxWorld *world);
+i32 SpecialSfxLoad(char *path, WORLDINFO_s *world);
 void Unk_CollectEntryIds(i32 *out, i32 *out_count, IdListOwner *owner);

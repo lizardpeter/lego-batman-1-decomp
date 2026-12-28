@@ -20,34 +20,7 @@ void Unk_InlineUser_005d77c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
-
-struct Unk5d83f0A {
-  Unk5d83f0A *next;
-  Unk5d83f0A *prev;
-  char pad8[4];
-  short idx;
-  char padE[6];
-  int f14;
-  char pad18[8];
-};
-struct Unk5d83f0B {
-  Unk5d83f0B *next;
-  Unk5d83f0B *prev;
-  char pad8[0xe0];
-};
-struct Unk5d83f0A;
-// GLOBAL: LEGOBATMAN 0x00ac6f60
-Unk5d83f0A *g_unk00ac6f60;
-struct Unk5d7ee0Node;
-// GLOBAL: LEGOBATMAN 0x00ac6f64
-static Unk5d7ee0Node *g_unk00ac6f64 = 0;
-// GLOBAL: LEGOBATMAN 0x00ac6f50
-static Unk5d83f0B *g_unk00ac6f50;
-static int g_unk00ac6f58;
-// GLOBAL: LEGOBATMAN 0x00ac6f5c
-static Unk5d83f0B *g_unk00ac6f5c;
-// GLOBAL: LEGOBATMAN 0x00ac6f68
-static Unk5d83f0A *g_unk00ac6f68;
+#include "nurnd_vertex3d.h"
 
 struct Unk5d7ee0Child {
   Unk5d7ee0Child *next;
@@ -61,16 +34,34 @@ struct Unk5d7ee0Child {
   i32 segment_count;
   f32 time;
 };
+struct Unk5d7ee0Node;
+// GLOBAL: LEGOBATMAN 0x00ac6f60
+Unk5d7ee0Node *g_unk00ac6f60;
+struct Unk5d7ee0Node;
+// GLOBAL: LEGOBATMAN 0x00ac6f64
+static Unk5d7ee0Node *g_unk00ac6f64 = 0;
+// GLOBAL: LEGOBATMAN 0x00ac6f50
+static Unk5d7ee0Child *g_unk00ac6f50;
+static int g_unk00ac6f58;
+// GLOBAL: LEGOBATMAN 0x00ac6f5c
+static Unk5d7ee0Child *g_unk00ac6f5c;
+// GLOBAL: LEGOBATMAN 0x00ac6f68
+static Unk5d7ee0Node *g_unk00ac6f68;
+
 struct Unk5d7ee0Node {
-  Unk5d7ee0Node *next;
-  Unk5d7ee0Node *prev;
-  Unk5d7ee0Child *child;
-  char padC[2];
-  u8 flags;
-  int f10;
-  Unk5d7ee0Node **f14;
-  u32 colour;
-  void *owner;
+  Unk5d7ee0Node *next;   // 0x0
+  Unk5d7ee0Node *prev;   // 0x4
+  Unk5d7ee0Child *child; // 0x8
+  short idx;             // 0xc
+  u8 flags;              // 0xe
+  u8 pad_f[0x10 - 0xf];
+  int f10; // 0x10
+  union {
+    Unk5d7ee0Node **f14; // 0x14
+    int f14_14;          // 0x14
+  };
+  u32 colour;  // 0x18
+  void *owner; // 0x1c
 };
 
 // from saga-pc legoapi/streaks.cpp StreakNodeFree
@@ -83,7 +74,7 @@ static void StreakNodeFree(Unk5d7ee0Child *node, Unk5d7ee0Node *header) {
   if (node->next != 0)
     node->next->prev = node->prev;
   node->next = (Unk5d7ee0Child *)g_unk00ac6f5c;
-  g_unk00ac6f5c = (Unk5d83f0B *)node;
+  g_unk00ac6f5c = (Unk5d7ee0Child *)node;
 }
 
 // from saga-pc legoapi/streaks.cpp StreakNodeAlloc
@@ -92,7 +83,7 @@ static Unk5d7ee0Child *StreakNodeAlloc(Unk5d7ee0Node *header) {
   Unk5d7ee0Child *node = (Unk5d7ee0Child *)g_unk00ac6f5c;
   if (node != 0) {
     Unk5d7ee0Child *first;
-    g_unk00ac6f5c = (Unk5d83f0B *)node->next;
+    g_unk00ac6f5c = (Unk5d7ee0Child *)node->next;
     first = header->child;
     node->next = first;
     if (first != 0)
@@ -113,7 +104,7 @@ static void StreakHeaderFree(Unk5d7ee0Node *header) {
   if (header->next != 0)
     header->next->prev = header->prev;
   header->next = (Unk5d7ee0Node *)g_unk00ac6f60;
-  g_unk00ac6f60 = (Unk5d83f0A *)header;
+  g_unk00ac6f60 = (Unk5d7ee0Node *)header;
 }
 
 // from saga-pc legoapi/streaks.cpp StreakHeaderAlloc
@@ -121,7 +112,7 @@ static void StreakHeaderFree(Unk5d7ee0Node *header) {
 static Unk5d7ee0Node *StreakHeaderAlloc(void) {
   Unk5d7ee0Node *header = (Unk5d7ee0Node *)g_unk00ac6f60;
   if (header != 0) {
-    g_unk00ac6f60 = (Unk5d83f0A *)header->next;
+    g_unk00ac6f60 = (Unk5d7ee0Node *)header->next;
     Unk5d7ee0Node *used = g_unk00ac6f64;
     header->next = used;
     if (used != 0)
@@ -328,7 +319,7 @@ void FUN_005d7ee0(f32 dt) {
               c->next->prev = c->prev;
             }
             c->next = (Unk5d7ee0Child *)g_unk00ac6f5c;
-            g_unk00ac6f5c = (Unk5d83f0B *)c;
+            g_unk00ac6f5c = (Unk5d7ee0Child *)c;
             break;
           }
           c = c->next;
@@ -352,18 +343,11 @@ void FUN_005d7ee0(f32 dt) {
         }
         n = next;
       } while (n != 0);
-      g_unk00ac6f60 = (Unk5d83f0A *)free_list;
+      g_unk00ac6f60 = (Unk5d7ee0Node *)free_list;
     }
   }
 }
 
-struct Unk5d7fe0Vtx {
-  NUVEC position;
-  NUVEC normal;
-  u32 colour;
-  f32 u;
-  f32 v;
-};
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ac6f6c
 numtl_s *g_unk00ac6f6c;
@@ -381,7 +365,7 @@ f32 g_unk00961054 = 2.0f;
 // from saga-pc legoapi/streaks.cpp DrawStreaks
 // FUNCTION: LEGOBATMAN 0x005d7fe0
 void DrawStreaks(void) {
-  Unk5d7fe0Vtx vertices[256];
+  NURND_VERTEX3D vertices[256];
   for (Unk5d7ee0Node *header = g_unk00ac6f64; header; header = header->next) {
     i32 vertex_count = 0;
     u32 colour;
@@ -424,13 +408,13 @@ void DrawStreaks(void) {
 
 // FUNCTION: LEGOBATMAN 0x005d83f0
 void FUN_005d83f0(void) {
-  Unk5d83f0B *b;
-  Unk5d83f0A *a = g_unk00ac6f68;
+  Unk5d7ee0Child *b;
+  Unk5d7ee0Node *a = g_unk00ac6f68;
   int i;
   for (i = 0; i < 32; i++) {
     a[i].next = &a[i + 1];
     a[i].idx = i;
-    a[i].f14 = 0;
+    a[i].f14_14 = 0;
     a[i].prev = &a[i - 1];
   }
   a[i - 1].next = 0;
@@ -448,13 +432,14 @@ void FUN_005d83f0(void) {
   g_unk00ac6f5c = b;
 }
 
-struct Unk5d83f0A;
+struct Unk5d7ee0Node;
 
 // FUNCTION: LEGOBATMAN 0x005d8480
-void FUN_005d8480(u32 *cursor, void *tex, char *path) {
-  g_unk00ac6f50 = (Unk5d83f0B *)((*cursor + 3) & 0xfffffffc);
-  g_unk00ac6f68 = (Unk5d83f0A *)(((u32)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
-  *cursor = ((u32)g_unk00ac6f68) + 0x400;
+void FUN_005d8480(uptr *cursor, void *tex, char *path) {
+  g_unk00ac6f50 = (Unk5d7ee0Child *)((*cursor + 3) & 0xfffffffc);
+  g_unk00ac6f68 =
+      (Unk5d7ee0Node *)(((uptr)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
+  *cursor = ((uptr)g_unk00ac6f68) + 0x400;
   g_unk00ac6f6c = NuMtlCreate3D(1);
   g_unk00ac6f6c->attribs.word &= 0xfffffcff;
   g_unk00ac6f6c->attribs.word &= 0xfffff3ff;
@@ -469,7 +454,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
       (g_unk00ac6f6c->attribs.word & 0xfffeffff) | 0x20000;
   g_unk00ac6f6c->attribs.word |= 0x40000;
   *cursor = (*cursor + 3) & 0xfffffffc;
-  g_unk00ac6f6c->unk99 = 0x90;
+  g_unk00ac6f6c->kind = 0x90;
   g_unk00ac6f6c->unk64 = 5.0f;
   g_unk00ac6f6c->tex_id =
       NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)&tex);
@@ -487,7 +472,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
   g_unk00ac6f54->attribs.word =
       (g_unk00ac6f54->attribs.word & 0xfffeffff) | 0x20000;
   g_unk00ac6f54->attribs.word |= 0x40000;
-  g_unk00ac6f54->unk99 = 0x90;
+  g_unk00ac6f54->kind = 0x90;
   g_unk00ac6f54->unk64 = 5.0f;
   g_unk00ac6f54->sort_priority = 1;
   g_unk00ac6f54->tex_id = g_unk00ac6f6c->tex_id;

@@ -149,7 +149,7 @@ extern "C" void InitPadDescriptors(const u16 *first, const u16 *second,
                                    const i8 *order);
 void InitGameBeforeConfig(void);
 void NuTimeBarInit(void);
-struct NUCAMERA;
+struct nucamera_s;
 i32 NuTimeBarCreateSet(i32 *colours);
 struct OPTIONSSAVE_s {
   u8 pad0[4];
@@ -240,7 +240,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   ((Unk408900Game *)Game_)->options_save.widescreen = (m != 0);
   NuTimeBarInit();
-  (*(NUCAMERA **)(nucamera_s **)&pNuCam) = (NUCAMERA *)NuCameraCreate();
+  (*(nucamera_s **)(nucamera_s **)&pNuCam) = (nucamera_s *)NuCameraCreate();
   InitPanel(((Unk408900Game *)Game_)->options_save.widescreen);
   g_unk00a95fe8 = NuTimeBarCreateSet(NULL);
   g_unk00a95fb4 = NuTimeBarCreateSet(NULL);
@@ -264,30 +264,30 @@ extern "C" void InitOnce(i32 argc, char **argv) {
 i32 Text_ExpandButtonString(char *input, char *output) {
   if (NuStrICmp(input, "[TAG]") == 0 || NuStrICmp(input, "[TRIANGLE]") == 0 ||
       NuStrICmp(input, "[T]") == 0) {
-    NuStrCpy(output, getbutton(0xc, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xc, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[ACTION]") == 0 || NuStrICmp(input, "[SQUARE]") == 0 ||
       NuStrICmp(input, "[S]") == 0) {
-    NuStrCpy(output, getbutton(0xf, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xf, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[SPECIAL]") == 0 || NuStrICmp(input, "[CIRCLE]") == 0 ||
       NuStrICmp(input, "[O]") == 0) {
-    NuStrCpy(output, getbutton(0xd, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xd, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[JUMP]") == 0 || NuStrICmp(input, "[CROSS]") == 0 ||
       NuStrICmp(input, "[X]") == 0) {
-    NuStrCpy(output, getbutton(0xe, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0xe, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLELEFT]") == 0) {
-    NuStrCpy(output, getbutton(0x10, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0x10, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   if (NuStrICmp(input, "[TOGGLERIGHT]") == 0) {
-    NuStrCpy(output, getbutton(0x12, (i32)TTab[0x330], (i32)TTab[0x331]));
+    NuStrCpy(output, getbutton(0x12, (iptr)TTab[0x330], (iptr)TTab[0x331]));
     return 1;
   }
   return 0;
@@ -434,7 +434,7 @@ void Text_LoadStrings(variptr_u *buf, variptr_u *buf_end) {
   char language[32];
   char path[256];
 
-  TextRegisterButtonMapFn((i32)Text_DecodeButtons);
+  TextRegisterButtonMapFn((iptr)Text_DecodeButtons);
   NuStrCpy(language, Text_GetLanguagePath(Text_Language));
   NuStrCpy(path, "stuff\\text\\");
   NuStrCat(path, language);
@@ -449,7 +449,7 @@ void Text_LoadStrings(variptr_u *buf, variptr_u *buf_end) {
     buf->u8_ptr = string_buffer;
     NuStrCpy(language, "american");
   }
-  buf->addr = ((u32)string_buffer + 3) & ~3;
+  buf->addr = ((uptr)string_buffer + 3) & ~3;
   MenuLoadTechnicalStrings("stuff\\text\\trc.csv", language, buf, *buf_end);
 }
 
@@ -603,6 +603,12 @@ void IntroText_Draw(f32 alpha) {
 }
 
 #include "../nu2api/numath/numtx.h"
+#include "../gameapi/area_unk.h"
+#include "../gameapi/gameobject_unk.h"
+#include "../gameapi/missiondata_s.h"
+#include "worldinfo_unk.h"
+#include "../gameapi/gamepads_unk.h"
+#include "edata_s.h"
 
 // TCS layout, from saga-pc legoapi/menus/core/text.h
 typedef struct textcrawl_s { // size 0x10
@@ -647,29 +653,6 @@ void TextCrawl_Init(TEXTCRAWL *crawl, i32 id, i32 reset) {
   }
 }
 
-struct TextCrawlArea { // size 0xbc
-  char pad0[0x78];
-  i16 name_id; // 0x78
-  char pad7a[2];
-  i32 flags; // 0x7c
-  char pad80[0x8e - 0x80];
-  i8 episode_index; // 0x8e
-  i8 area_index;    // 0x8f
-  char pad90[0xa0 - 0x90];
-  i16 text_id;        // 0xa0
-  u8 paragraph_count; // 0xa2
-  char pada3[0xbc - 0xa3];
-};
-struct TextCrawlEpisode { // size 0x20
-  i16 name_id;            // 0x0
-  i16 text_id;            // 0x2
-  char pad4[0x20 - 4];
-};
-struct TextCrawlMission {
-  char pad0[4];
-  i16 name_id; // 0x4
-  i16 text_id; // 0x6
-};
 struct MISSIONSYS_s;
 
 void NuQFntSetMtx(VUFNT *font, NUMTX *mtx);
@@ -705,8 +688,8 @@ f32 TextCrawlLineSpacing = 1.3f;
 // from saga-pc legoapi/text.cpp
 // FUNCTION: LEGOBATMAN 0x0059e210
 void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
-  TextCrawlArea *area;
-  TextCrawlMission *mission;
+  AREADATA_s *area;
+  MISSIONDATA_s *mission;
   i32 body_text_id;
   i32 episode_index;
   i32 area_index;
@@ -731,10 +714,10 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     return;
   }
   if (TextCrawlCurrent->area != -1) {
-    area = &((TextCrawlArea *)ADataList)[TextCrawlCurrent->area];
-    body_text_id = area->text_id;
-    episode_index = area->episode_index;
-    area_index = area->area_index;
+    area = &((AREADATA_s *)ADataList)[TextCrawlCurrent->area];
+    body_text_id = area->first_line;
+    episode_index = area->b8e;
+    area_index = area->area_index_8f;
   } else {
     area = NULL;
     body_text_id = -1;
@@ -750,7 +733,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     lines[0] = text;
     body_text_id = -1;
   } else {
-    mission = (TextCrawlMission *)Mission_Active(NULL);
+    mission = (MISSIONDATA_s *)Mission_Active(NULL);
     if (mission != NULL) {
       i32 name_id = mission->name_id;
       if (name_id != -1 && TTab[name_id] != NULL) {
@@ -759,29 +742,27 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
       body_text_id = mission->text_id;
       paragraph_count = 3;
     } else if (Arcade != 0) {
-      if (area != NULL && area->name_id != -1) {
-        lines[3] = TTab[area->name_id];
+      if (area != NULL && area->s78 != -1) {
+        lines[3] = TTab[area->s78];
       }
       body_text_id = Arcade_TextCrawlID;
       paragraph_count = Arcade_TextCrawlParagraphs;
     } else {
       if (episode_index != -1) {
-        if (((TextCrawlEpisode *)EDataList)[episode_index].name_id != -1) {
-          lines[0] =
-              TTab[((TextCrawlEpisode *)EDataList)[episode_index].name_id];
+        if (((EDATA_s *)EDataList)[episode_index].name_id != -1) {
+          lines[0] = TTab[((EDATA_s *)EDataList)[episode_index].name_id];
         }
-        if (((TextCrawlEpisode *)EDataList)[episode_index].text_id != -1) {
-          lines[1] =
-              TTab[((TextCrawlEpisode *)EDataList)[episode_index].text_id];
+        if (((EDATA_s *)EDataList)[episode_index].text_id != -1) {
+          lines[1] = TTab[((EDATA_s *)EDataList)[episode_index].text_id];
         }
       } else {
-        if (area != NULL && area->name_id != -1) {
-          lines[3] = TTab[area->name_id];
+        if (area != NULL && area->s78 != -1) {
+          lines[3] = TTab[area->s78];
         }
       }
       if (episode_index != -1 && area_index != -1) {
-        if (area->flags & 4) {
-          if (area->flags & 1) {
+        if (area->flags_7c & 4) {
+          if (area->flags_7c & 1) {
             if (TextCrawlCurrent->vehicle_bonus_text != NULL) {
               lines[2] = TTab[*TextCrawlCurrent->vehicle_bonus_text];
             }
@@ -797,8 +778,8 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
             lines[2] = chapter_buffer;
           }
         }
-        if (area->name_id != -1) {
-          lines[3] = TTab[area->name_id];
+        if (area->s78 != -1) {
+          lines[3] = TTab[area->s78];
         }
       }
     }
@@ -874,7 +855,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     NuQFntSetScale(QFont3DZ, TextCrawlScaleX, TextCrawlScaleY);
     if (paragraph_count == 0) {
       if (area != NULL) {
-        paragraph_count = area->paragraph_count;
+        paragraph_count = area->line_count;
       } else {
         paragraph_count = TextCrawlCurrent->paragraph_count;
       }
@@ -893,16 +874,6 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
   }
   NuQFntPopPrintMode();
 }
-
-struct TextViewPad {
-  u32 pad0;
-  u32 buttons_held; // 0x04
-};
-
-struct TextViewPlayer {
-  u8 pad0[0x112c];
-  TextViewPad *pad; // 0x112c
-};
 
 struct MENU_s {
   u8 pad0[0x0a];
@@ -938,10 +909,10 @@ void MenuUpdateViewTextStrings(MENU_s *menu) {
     BackupMenu();
     return;
   }
-  if ((Player[0] == NULL || (((TextViewPlayer *)Player[0])->pad->buttons_held &
-                             g_unk0095f778) == 0) &&
-      (Player[1] == NULL || (((TextViewPlayer *)Player[1])->pad->buttons_held &
-                             g_unk0095f778) == 0)) {
+  if ((Player[0] == NULL ||
+       (((GameObject_s *)Player[0])->aux->buttons_held & g_unk0095f778) == 0) &&
+      (Player[1] == NULL ||
+       (((GameObject_s *)Player[1])->aux->buttons_held & g_unk0095f778) == 0)) {
     return;
   }
   if (menu->up_held != 0) {
@@ -1083,10 +1054,6 @@ void MenuDrawViewTextStrings(MENU_s *menu) {
   }
 }
 
-struct TextResetView {
-  char pad0[0x53ac];
-  i32 enabled;
-};
 struct vufnt_s;
 extern vufnt_s *QFont2D;
 f32 g_unk0095ebcc = 1.0f;
@@ -1096,20 +1063,16 @@ extern f32 TextScaleY;
 extern i32 Unk0099f070;
 extern i32 g_unk0099f074;
 extern i32 g_unk0099f078;
-void SetUnk00ad7448(i32 v);
+void SetUnk00ad7448(iptr v);
 
-struct TextFontView {
-  char pad0[0x53ac];
-  VUFNT *font;
-};
 f32 g_unk0095ebd4 = 1.0f;
 f32 g_unk0095ebd8 = 1.0f;
 
 // FUNCTION: LEGOBATMAN 0x0059ee70
-i32 Text_SelectFont(TextFontView *t) {
+i32 Text_SelectFont(WORLDINFO_s *t) {
   if (t->font) {
     NuQFntSet(t->font);
-    SetUnk00ad7448((i32)t->font);
+    SetUnk00ad7448((iptr)t->font);
     NuQFntSetSpaceWidth(t->font, 24.0f);
     g_unk0095ebcc = TextScaleX;
     g_unk0095ebd0 = TextScaleY;
@@ -1124,9 +1087,9 @@ i32 Text_SelectFont(TextFontView *t) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0059ef00
-void TextResetState_0059ef00(TextResetView *view) {
-  if (view->enabled != 0) {
-    SetUnk00ad7448((i32)QFont2D);
+void TextResetState_0059ef00(WORLDINFO_s *view) {
+  if (view->enabled_53ac != 0) {
+    SetUnk00ad7448((iptr)QFont2D);
     SetQFont2D();
     TextScaleX = g_unk0095ebcc;
     Unk0099f070 = -1;
@@ -1147,6 +1110,7 @@ void Text_InsertCommasIntoNumber(char *number, char *text, i32 length);
 i32 Text_Language = 2;
 
 #include "text_unk_types.h"
+#include "gametimingworld.h"
 
 // FUNCTION: LEGOBATMAN 0x0059db20
 void Text_InitTable(TEXTENTRY *entry, i32 first, i32 last) {
@@ -1307,13 +1271,6 @@ struct GameTimingLevel {
 struct GameTimingArea {
   char pad0[0x7c];
   u8 flags;
-};
-struct GameTimingWorld {
-  char pad0[0x124];
-  i32 area_index;
-  char pad128[4];
-  GameTimingLevel *current_level;
-  GameTimingArea *area;
 };
 struct GameTimingMission {
   char pad0[0x10];
@@ -1482,26 +1439,17 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   qrand();
 }
 
-// TCS layout, from saga-pc legoapi/core/input/timing.h
-typedef struct main_frame_counters_s { // size 0x5
-  i8 warmup_frame;                     // 0x0
-  i8 every_frame;                      // 0x1
-  i8 alternate_frame;                  // 0x2
-  i8 third_frame;                      // 0x3
-  i8 fourth_frame;                     // 0x4
-} MAINFRAMECOUNTERS;
-
 // GLOBAL: LEGOBATMAN 0x00a96000
 MainFrameCounters_vars MainFrameCounters;
 
 // from saga-pc legoapi/timing.cpp
 // FUNCTION: LEGOBATMAN 0x005a15b0
 void ResetFrameCounters(void) {
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame = 0;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = -1;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame = -1;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = -1;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame = 0;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).every_frame = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).f_3 = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame = -1;
 }
 
 i32 do_multiframe_update;
@@ -1510,17 +1458,20 @@ i32 do_multiframe_update;
 // FUNCTION: LEGOBATMAN 0x005a15d0
 void UpdateFrameCounters(void) {
   if (do_multiframe_update != 0) {
-    if ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame > 0) {
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = 1;
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame =
-          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame + 1) & 1;
-      if (++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame == 3) {
-        (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = 0;
+    if ((*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame > 0) {
+      (*(MainFrameCounters_vars *)&MainFrameCounters).every_frame = 1;
+      (*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame =
+          ((*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame +
+           1) &
+          1;
+      if (++(*(MainFrameCounters_vars *)&MainFrameCounters).f_3 == 3) {
+        (*(MainFrameCounters_vars *)&MainFrameCounters).f_3 = 0;
       }
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame =
-          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame + 1) & 3;
+      (*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame =
+          ((*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame + 1) &
+          3;
     } else {
-      ++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame;
+      ++(*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame;
     }
     return;
   }

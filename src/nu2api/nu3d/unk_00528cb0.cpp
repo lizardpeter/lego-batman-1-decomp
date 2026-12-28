@@ -20,7 +20,7 @@ struct PCStringEntry {
   const char *str;
 };
 
-extern "C" void *memset(void *, int, unsigned);
+extern "C" void *memset(void *, int, uptr);
 
 // GLOBAL: LEGOBATMAN 0x0094d6f8
 PCStringEntry g_pcStrings_default[41] = {

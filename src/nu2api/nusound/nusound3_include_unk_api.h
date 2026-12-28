@@ -3,7 +3,7 @@
 
 #include "../nucore/common.h"
 
-struct CamResetView;
+struct GAMECAMERA_s;
 struct GAMECAMERA_s;
 struct SndBank;
 struct nuvec_s;

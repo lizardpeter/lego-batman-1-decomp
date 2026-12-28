@@ -71,33 +71,10 @@ f32 ShoveMaximumPenetration = 0.1f;
 // GLOBAL: LEGOBATMAN 0x0096512c
 f32 ShoveCollisionExpansion = 0.1f;
 
-// GameObject_s fields that gameobject_unk.h does not name yet.
-struct ShoveGameObjectView {
-  u8 pad0[0x80];
-  nuvec_s collision_position; // 0x80
-  u8 pad8c[0x178 - 0x8c];
-  nuvec_s collision_min; // 0x178
-  nuvec_s collision_max; // 0x184
-  u8 pad190[0x1dc - 0x190];
-  f32 bounds_radius; // 0x1dc
-  u8 pad1e0[0x200 - 0x1e0];
-  f32 movement_direction_x; // 0x200
-  u8 pad204[0x208 - 0x204];
-  f32 movement_direction_z; // 0x208
-  u8 pad20c[0x24a - 0x20c];
-  i16 supporting_platform_id; // 0x24a
-  u8 pad24c[0x8b8 - 0x24c];
-  f32 contact_normal_y; // 0x8b8
-  u8 pad8bc[0x1410 - 0x8bc];
-  u32 flags1410; // 0x1410, 0x10 = ignores the shove system
-  u8 pad1414[0x15ba - 0x1414];
-  i16 excluded_platform_id; // 0x15ba
-};
-
 // from saga-pc legoapi/shovesys.cpp
 // FUNCTION: LEGOBATMAN 0x00631e10
 void ShoveSystemCheckGameObject(GameObject_s *game_object) {
-  ShoveGameObjectView *object = (ShoveGameObjectView *)game_object;
+  GameObject_s *object = (GameObject_s *)game_object;
   f32 best_penetration = 0.0f;
   SHOVE_OBJECT *shove;
   i32 i;
@@ -123,14 +100,13 @@ void ShoveSystemCheckGameObject(GameObject_s *game_object) {
         object->contact_normal_y > 0.707f) {
       continue;
     }
-    delta = object->collision_position.x - shove->position.x;
+    delta = object->v80.x - shove->position.x;
     absolute_x = NuFabs(delta);
-    reach =
-        (f64)object->bounds_radius + shove->radius + ShoveCollisionExpansion;
+    reach = (f64)object->radius + shove->radius + ShoveCollisionExpansion;
     if (!(reach > absolute_x)) {
       continue;
     }
-    delta = object->collision_position.z - shove->position.z;
+    delta = object->v80.z - shove->position.z;
     absolute_z = NuFabs(delta);
     if (!(reach > absolute_z)) {
       continue;
@@ -142,12 +118,11 @@ void ShoveSystemCheckGameObject(GameObject_s *game_object) {
     NuSpecialGetBounds(shove->special, &minimum, &maximum);
     if (!BoundingBoxToLine(&minimum, &maximum, matrix, &object->collision_min,
                            &object->collision_max,
-                           object->bounds_radius + ShoveCollisionExpansion,
-                           &point)) {
+                           object->radius + ShoveCollisionExpansion, &point)) {
       continue;
     }
     if (point.x == 0.0f && point.y == 0.0f && point.z == 0.0f) {
-      point = object->collision_position;
+      point = object->v80;
     } else {
       NuVecMtxTransform(&point, &point, matrix);
     }

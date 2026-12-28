@@ -43,15 +43,8 @@ extern "C" void SetUnk00a28d08(void *value) { unk_00a28d08 = value; }
 
 #include "../../nu2api/numath/numtx_api.h"
 #include "../../nu2api/numath/nuvec.h"
-
-// TCS layout, from saga-pc gameapi/edptl.h
-typedef struct PC_EDGRAINDIVIDUAL { // size 0x20
-  NUVEC position;                   // 0x00
-  f32 scale;                        // 0x0c
-  i16 rotation_z;                   // 0x10
-  i16 rotation_y;                   // 0x12
-  u8 unknown_14[0xc];               // 0x14
-} PC_EDGRAINDIVIDUAL;
+#include "../../nu2api/nu3d/nuhspecial.h"
+#include "pc_edgraindividual.h"
 
 extern i32 EDGRA_MAX_UNITS_PER_INDIVIDUAL_CLUMP;
 
@@ -61,9 +54,6 @@ extern i8 edbits_what_game;
 
 char edbits_level_filename[256];
 
-struct SpecialBuf {
-  i32 b[3];
-};
 int NuStrNICmp(const char *a, const char *b, int n);
 
 // FUNCTION: LEGOBATMAN 0x00561590
@@ -85,7 +75,7 @@ i32 Unk_005615c0(void) { return 0; }
 i32 edbitsFindSpecialByName(char *name, struct nugscn_s *scene) {
   if (scene != 0) {
     for (i32 i = 0; i < NuGScnNumSpecials((RiaScene *)scene); i++) {
-      SpecialBuf special;
+      nuhspecial_s special;
       NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)scene, i);
       if (NuStrNICmp(NuSpecialGetName((nuhspecial_s *)&special), name, 0x13) ==
           0) {
@@ -221,7 +211,7 @@ struct EdgraClumpView;
 struct EdgraClumpView;
 extern EdgraClumpView *GrassClumps; // 0x00a29528
 
-void NuWindSetup(u8 **mem, i32 unused, i32 arg, i32 count);
+void NuWindSetup(u8 **mem, iptr unused, i32 arg, i32 count);
 void NuFadeObjSetup(VARIPTR *buffer, VARIPTR *buffer_end, i32 max_data,
                     i32 max_groups);
 
@@ -243,7 +233,7 @@ void edgraSetup(VARIPTR *buffer, VARIPTR *end, i32 clumps,
                   sizeof(PC_EDGRAINDIVIDUAL);
   IndGrassClumpsUsed = (i32 *)buffer->void_ptr;
   buffer->addr += EdgraMaxIndividualClumps * sizeof(i32);
-  NuWindSetup((u8 **)buffer, (i32)end, 0x3000, clumps);
+  NuWindSetup((u8 **)buffer, (iptr)end, 0x3000, clumps);
   NuFadeObjSetup(buffer, end, 0x3000, clumps);
 }
 

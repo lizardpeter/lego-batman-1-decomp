@@ -41,21 +41,71 @@ u32 CRC16TablePC[256];
 
 // SYNTHETIC: LEGOBATMAN 0x006951d0 HLSLShaderBuilder::`scalar deleting destructor'
 
-struct Obj00694660;
-void FUN_00694660(Obj00694660 *o) throw();
+struct ShaderSlotEntry;
+void FUN_00694660(ShaderSlotEntry *o) throw();
 
+struct NuShaderObject;
 // The vector iterators construct and destroy these with 0x694b70/0x694b80.
 struct NuShaderObject {
-  i32 state;
-  i32 refs;
-  u32 key;
-  char pad[0x5a4];
+  union {
+    i32 state;          // 0x0
+    i16 register_index; // 0x0
+    struct {
+      u8 pad_0[0x2 - 0x0];
+      u16 f_2; // 0x2
+    };
+  };
+  union {
+    i32 refs;          // 0x4
+    u32 metadata;      // 0x4
+    u8 register_count; // 0x4
+    struct {
+      u8 pad_4[0x5 - 0x4];
+      u8 array_count; // 0x5
+      u8 semantic;    // 0x6
+      u8 type_stage;  // 0x7
+    };
+  };
+  union {
+    u32 key;              // 0x8
+    NuShaderObject *next; // 0x8
+  };
+  union {
+    char pad[0x5a4]; // 0xc
+    i32 field3;      // 0xc
+    struct {
+      u8 pad_c[0x10 - 0xc];
+      NuShaderObject *active_parameters; // 0x10
+      i32 version;                       // 0x14
+      u32 compiled_state;                // 0x18
+    };
+  };
+
   NuShaderObject();
   ~NuShaderObject();
   void AddRef() { refs++; }
-  void ShaderUnInit() { FUN_00694660((Obj00694660 *)this); }
+  void ShaderUnInit() { FUN_00694660((ShaderSlotEntry *)this); }
   i32 GetMarker();
   u32 *GetKeyAddress();
+  void SetScalarValues(i32 first_element, i32 count, const f32 *values);
+  void SetVectorValues(i32 first_element, i32 count, const f32 *values);
+  void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
+  void SetTransposedMatrixValues(i32 first_element, i32 count,
+                                 const f32 *values);
+  void SetScalar(f32 value);
+  void SetVector(const f32 *values);
+  void SetVectorElement(i32 index, const f32 *values);
+  void SetFloat2(const f32 *values);
+  void SetFloat3(const f32 *values);
+  void SetValues(i32 first_element, i32 count, const f32 *values);
+  i32 GetRegisterIndex();
+  NuShaderObject *GetNext();
+  void SetNext(NuShaderObject *parameter);
+  NuShaderObject *fun_007421b0();
+  void SetMatrixValue(i32 first_element, const f32 *values);
+  void SetElementValues(i32 index, const f32 *values);
+  i32 IsBound();
+  void SetClassValues(i32 first_element, i32 count, const f32 *values);
 };
 
 // from saga-pc nu3d/nushaderobject_access.h, ShaderObjectKey.h
@@ -159,7 +209,7 @@ ShaderManagerHLSL::ShaderManagerHLSL(VirtualStackAllocator &allocator)
 ShaderManagerHLSL::~ShaderManagerHLSL() {
   for (i32 i = 0; i < 1000; i++) {
     if (slots[i].state >= 0) {
-      FUN_00694660((Obj00694660 *)&slots[i]);
+      FUN_00694660((ShaderSlotEntry *)&slots[i]);
     }
   }
 }
@@ -182,16 +232,16 @@ struct ShaderSlotsRetr {
   char pad0[4];
   NuShaderObject slots[1000];
   int cur; // 0x163784
-  Obj00694660 *FUN_00692f20(int *out_index);
+  ShaderSlotEntry *FUN_00692f20(int *out_index);
 };
-inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
+inline ShaderSlotEntry *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].refs <= 0) {
       cur = i;
       slots[i].ShaderUnInit();
       *out_index = i;
-      return (Obj00694660 *)&slots[i];
+      return (ShaderSlotEntry *)&slots[i];
     }
   }
   for (i = 0; i < cur; ++i) {
@@ -199,12 +249,12 @@ inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
       cur = i;
       slots[i].ShaderUnInit();
       *out_index = i;
-      return (Obj00694660 *)&slots[i];
+      return (ShaderSlotEntry *)&slots[i];
     }
   }
   return 0;
 }
-void PCShaderObjectInitHLSLPc(struct nushaderobject_s *shader, const u32 *key,
+void PCShaderObjectInitHLSLPc(struct NuShaderObject *shader, const u32 *key,
                               i32 index, const char *vertex_source,
                               i32 vertex_length, const char *pixel_source,
                               i32 pixel_length, i32 version);
@@ -232,7 +282,7 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
   } else {
     shader = (NuShaderObject *)((ShaderSlotsRetr *)this)->FUN_00692f20(&index);
   }
-  PCShaderObjectInitHLSLPc((struct nushaderobject_s *)shader, &key, index,
+  PCShaderObjectInitHLSLPc((struct NuShaderObject *)shader, &key, index,
                            vertex_text, vertex_length, pixel_text, pixel_length,
                            compiler->interpretor.version);
 }
@@ -466,46 +516,6 @@ u32 CRC16::hashInverse(const unsigned char *data, i32 length) {
   return crc;
 }
 
-// TCS layout, from saga-pc nu2api/nu3d/nushaderobject.h
-struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
-  i16 register_index;              // 0x0
-  u16 unknown_02;                  // 0x2
-
-  union { // size 0x4
-    u32 metadata;
-
-    struct {             // size 0x4
-      u8 register_count; // 0x4
-      u8 array_count;    // 0x5
-      u8 semantic;       // 0x6
-      u8 type_stage;     // 0x7
-    };
-  }; // 0x4
-
-  PC_SHADER_PARAMETER_LOCAL *next; // 0x8
-#ifdef __cplusplus
-  void SetScalarValues(i32 first_element, i32 count, const f32 *values);
-  void SetVectorValues(i32 first_element, i32 count, const f32 *values);
-  void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
-  void SetTransposedMatrixValues(i32 first_element, i32 count,
-                                 const f32 *values);
-  void SetScalar(f32 value);
-  void SetVector(const f32 *values);
-  void SetVectorElement(i32 index, const f32 *values);
-  void SetFloat2(const f32 *values);
-  void SetFloat3(const f32 *values);
-  void SetValues(i32 first_element, i32 count, const f32 *values);
-  i32 GetRegisterIndex();
-  PC_SHADER_PARAMETER_LOCAL *GetNext();
-  void SetNext(PC_SHADER_PARAMETER_LOCAL *parameter);
-  PC_SHADER_PARAMETER_LOCAL *fun_007421b0();
-  void SetMatrixValue(i32 first_element, const f32 *values);
-  void SetElementValues(i32 index, const f32 *values);
-  i32 IsBound();
-  void SetClassValues(i32 first_element, i32 count, const f32 *values);
-#endif
-};
-
 struct Unk_00695c30_s {
   u8 unk_00[0x14];
   i32 value; // 0x14
@@ -534,7 +544,7 @@ struct Unk00695c40Obj {
 };
 
 // FUNCTION: LEGOBATMAN 0x00695c40
-i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
+iptr __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
   NUNATIVETEX *tex;
   if (layer == 0 && obj->tex74 != 0) {
     tex = (NUNATIVETEX *)NuTextureGetDimensions(obj->tex74);
@@ -543,26 +553,15 @@ i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
       return 0;
     tex = (NUNATIVETEX *)NuTextureGetDimensions(obj->tex[layer]);
   }
-  return (i32)tex->resource;
+  return (iptr)tex->resource;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nushaderobject.cpp
 // FUNCTION: LEGOBATMAN 0x00695c70
-i32 PC_SHADER_PARAMETER_LOCAL::GetRegisterIndex() { return register_index; }
+i32 NuShaderObject::GetRegisterIndex() { return register_index; }
 
-// TCS layout, from saga-pc nu2api/nu3d/ShaderManager.h (only the fields up
-// to 0x18, which is what's written here; full size 0x4d8)
-struct nushaderobject_s {
-  i32 field0;                                   // 0x00
-  i32 field1;                                   // 0x04
-  u32 key;                                      // 0x08
-  i32 field3;                                   // 0x0c
-  PC_SHADER_PARAMETER_LOCAL *active_parameters; // 0x10
-  i32 version;                                  // 0x14
-  u32 compiled_state;                           // 0x18
-};
-typedef nushaderobject_s NUSHADEROBJECT;
+typedef NuShaderObject NUSHADEROBJECT;
 
 struct nushaderobjectbase_s; // defined in unk_0069c950.cpp
 typedef struct nushaderobjectbase_s NUSHADEROBJECTBASE;
@@ -570,8 +569,8 @@ void NuShaderObjectBaseCreate(NUSHADEROBJECTBASE *shader);
 void NuShaderObjectBaseInit(NUSHADEROBJECTBASE *shader, const u32 *key,
                             i32 index);
 
-extern "C" PC_SHADER_PARAMETER_LOCAL *
-PCShaderAllocateParameter(PC_SHADER_PARAMETER_LOCAL *base, i32 index);
+extern "C" NuShaderObject *PCShaderAllocateParameter(NuShaderObject *base,
+                                                     i32 index);
 
 struct D3DX_CONSTANT_DESCRIPTION {
   const char *name;
@@ -769,7 +768,7 @@ void PCShaderProbeHLSLConstants(NUSHADEROBJECT *shader,
     ID3DXConstantTable *table = vertex_constants;
     const char *handle;
     i32 stage = 1;
-    PC_SHADER_PARAMETER_LOCAL *parameter;
+    NuShaderObject *parameter;
     D3DX_CONSTANT_DESCRIPTION description;
     u32 description_count;
     handle = PCShaderFindConstant(uniform, table, uniform->vertex_name, stage);
@@ -786,8 +785,7 @@ void PCShaderProbeHLSLConstants(NUSHADEROBJECT *shader,
         uniform->register_index >= 0) {
       continue;
     }
-    parameter =
-        PCShaderAllocateParameter((PC_SHADER_PARAMETER_LOCAL *)shader, i);
+    parameter = PCShaderAllocateParameter((NuShaderObject *)shader, i);
     parameter->metadata =
         (parameter->metadata & 0x0fffffff) | ((u32)stage << 28);
     description_count = 1;
@@ -817,7 +815,7 @@ void PCShaderProbeHLSLConstants(NUSHADEROBJECT *shader,
     if ((PCDeviceHardwareVertexProcessingPC != 4 &&
          uniform->binding_scope != 0) ||
         uniform->register_index < 0) {
-      PC_SHADER_PARAMETER_LOCAL *previous = shader->active_parameters;
+      NuShaderObject *previous = shader->active_parameters;
       if (previous != NULL &&
           parameter->register_index > previous->register_index) {
         while (previous->next != NULL &&

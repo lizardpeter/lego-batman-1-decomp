@@ -13,6 +13,9 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "gameliball_api.h"
 #include "gamepads_unk_api.h"
+#include "../nu2api/nu3d/nuspecial.h"
+#include "../batman/worldinfo_unk.h"
+#include "idlistowner.h"
 
 // FUNCTION: LEGOBATMAN 0x00674d10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -26,35 +29,20 @@ struct IdEntry16 {
   short id;
   char pad8[8];
 };
-struct IdListOwner {
-  char pad0[0x47e8];
-  int count;
-  IdEntry16 *entries;
-};
-
-struct IdListInit {
-  char pad0[0x104];
-  unsigned int pos;
-  char pad108[0x47e0 - 0x108];
-  int f47e0;
-  char *buf47e4;
-  int f47e8;
-  char *buf47ec;
-};
 
 // FUNCTION: LEGOBATMAN 0x00674d30
-int Unk_InitIdList(IdListInit *o) {
+int Unk_InitIdList(WORLDINFO_s *o) {
   if (o == 0)
     return 0;
-  o->pos = (o->pos + 3) & ~3;
-  o->buf47e4 = (char *)o->pos;
-  o->pos += 0x780;
-  o->f47e0 = 0;
+  o->buf104.addr = (o->buf104.addr + 3) & ~3;
+  o->buf47e4 = (char *)o->buf104.addr;
+  o->buf104.addr += 0x780;
+  o->count = 0;
   memset(o->buf47e4, 0, 0x780);
-  o->pos = (o->pos + 0xf) & ~0xf;
-  o->buf47ec = (char *)o->pos;
-  o->pos = (o->pos + 0x603) & ~3;
-  o->f47e8 = 0;
+  o->buf104.addr = (o->buf104.addr + 0xf) & ~0xf;
+  o->buf47ec = (char *)o->buf104.addr;
+  o->buf104.addr = (o->buf104.addr + 0x603) & ~3;
+  o->event_count = 0;
   memset(o->buf47ec, 0, 0x600);
   return 1;
 }
@@ -84,15 +72,6 @@ struct SpecialSfxEntry { // size 0x14
   nuhspecial_s special;    // 0x04
   SpecialSfxEvent *events; // 0x10
 };
-struct SpecialSfxWorld {
-  char pad0[0x140];
-  nugscn_s *current_gscn; // 0x140
-  char pad144[0x47e0 - 0x144];
-  i32 count;                // 0x47e0
-  SpecialSfxEntry *entries; // 0x47e4
-  i32 event_count;          // 0x47e8
-  SpecialSfxEvent *events;  // 0x47ec
-};
 
 extern "C" void EdFileSetMedia(i32 media);
 extern "C" i32 EdFileOpen(char *filepath, i32 mode);
@@ -113,7 +92,7 @@ struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00674dd0
-i32 SpecialSfxLoad(char *path, SpecialSfxWorld *world) {
+i32 SpecialSfxLoad(char *path, WORLDINFO_s *world) {
   i32 version;
   i32 count;
   i32 i;
@@ -144,7 +123,7 @@ i32 SpecialSfxLoad(char *path, SpecialSfxWorld *world) {
     length = EdFileReadShort();
     EdFileRead(name, length);
     name[length] = 0;
-    NuSpecialFind(world->current_gscn, &entry->special, name, 1);
+    NuSpecialFind(world->scn140, &entry->special, name, 1);
     entry->event_count = EdFileReadChar();
     if (version >= 2)
       entry->type = EdFileReadChar();
@@ -189,21 +168,10 @@ i32 SpecialSfxLoad(char *path, SpecialSfxWorld *world) {
 
 struct nuinstanim_s;
 typedef struct nuinstanim_s NUINSTANIM;
-struct SpecialSfxInstAnim {
-  char pad0[0x4c];
-  f32 ltime;      // 0x4c
-  u8 playing : 1; // 0x50
-  char pad51[0x5c - 0x51];
-  u16 animation_index; // 0x5c
-};
-struct SpecialSfxScene {
-  char pad0[0x54];
-  void **instance_animation_data; // 0x54
-};
 
 i32 GetAnimDirection(NUINSTANIM *animation);
 
-#define SPECIALSFX_WORLD ((SpecialSfxWorld *)WORLD)
+#define SPECIALSFX_WORLD ((WORLDINFO_s *)WORLD)
 
 // FUNCTION: LEGOBATMAN 0x00675030
 i32 FUN_00675030(i32 special_index) {
@@ -212,7 +180,7 @@ i32 FUN_00675030(i32 special_index) {
 
   if (SPECIALSFX_WORLD->count < 96) {
     NuGScnGetSpecial((PortalRefOut *)&special,
-                     (RiaScene *)SPECIALSFX_WORLD->current_gscn, special_index);
+                     (RiaScene *)SPECIALSFX_WORLD->scn140, special_index);
     if (NuSpecialExistsFn(&special) != 0) {
       entry = &SPECIALSFX_WORLD->entries[SPECIALSFX_WORLD->count];
       entry->type = 0;
@@ -226,14 +194,14 @@ i32 FUN_00675030(i32 special_index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006750d0
-void UpdateSpecialSfx(SpecialSfxWorld *world) {
+void UpdateSpecialSfx(WORLDINFO_s *world) {
   i32 i;
   i32 j;
   i32 direction;
   i32 play;
   SpecialSfxEntry *entry;
   SpecialSfxEvent *event;
-  SpecialSfxInstAnim *animation;
+  nuinstanim_s *animation;
   nuvec_s *position = NULL;
   f32 end_frame;
   f32 frame;
@@ -243,7 +211,7 @@ void UpdateSpecialSfx(SpecialSfxWorld *world) {
     event = entry->events;
     if (NuSpecialExistsFn(&entry->special) == 0)
       continue;
-    animation = (SpecialSfxInstAnim *)NuSpecialGetInstAnim(&entry->special);
+    animation = (nuinstanim_s *)NuSpecialGetInstAnim(&entry->special);
     if (animation == NULL) {
       position = NuSpecialGetDrawPos(&entry->special);
       i32 visible = NuSpecialGetVisibilityFn(&entry->special);
@@ -262,14 +230,14 @@ void UpdateSpecialSfx(SpecialSfxWorld *world) {
       }
       continue;
     }
-    if (((SpecialSfxScene *)entry->special.scene)
-            ->instance_animation_data[animation->animation_index] == NULL)
+    if (((nugscn_s *)entry->special.scene)
+            ->instance_animation_data[animation->anim_ix] == NULL)
       continue;
     if (NuSpecialGetVisibilityFn(&entry->special) == 0)
       continue;
-    end_frame = NuAnimEndFrameOld(
-        ((SpecialSfxScene *)entry->special.scene)
-            ->instance_animation_data[animation->animation_index]);
+    end_frame =
+        NuAnimEndFrameOld(((nugscn_s *)entry->special.scene)
+                              ->instance_animation_data[animation->anim_ix]);
     frame = animation->ltime;
     if (!animation->playing && entry->animation_playing == 0) {
       for (j = 0; j < entry->event_count; ++j) {

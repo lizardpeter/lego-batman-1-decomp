@@ -253,8 +253,8 @@ struct CD3DCore {
   void FUN_0052d040();
   void FUN_0052b7b0();
   void FUN_0052b8b0();
-  void FUN_0052d130(PC_EFFECT_SURFACE *rt, i32 index);
-  void FUN_0052bb90(i32 index, IDirect3DSurface9 *surface);
+  void FUN_0052d130(PC_EFFECT_SURFACE *rt, iptr index);
+  void FUN_0052bb90(iptr index, IDirect3DSurface9 *surface);
   bool HaveVideoChangesPending();
   u32 FUN_0052bec0();
   bool FUN_0052d3f0();

@@ -56,7 +56,6 @@ typedef struct LevLock_vars { // size 0x10
       u8 f_3;   // 0x3
       u8 f_4;   // 0x4
     };
-    u8 f_0_4; // 0x0
   };
 } LevLock_vars;
 // GLOBAL: LEGOBATMAN 0x00aca82c

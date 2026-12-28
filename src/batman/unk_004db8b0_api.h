@@ -3,6 +3,6 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct NetCharView;
+struct GizPanelMoveObject;
 
-i32 NetCharMatches(NetCharView *p, i32 v);
+i32 NetCharMatches(GizPanelMoveObject *p, i32 v);

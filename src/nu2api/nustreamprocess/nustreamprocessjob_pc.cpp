@@ -66,7 +66,7 @@ void NuStreamProcessJob::AddArgument(const void *a, u32 b, u32 c,
   block->f28 = 0;
   block->f30 = c;
   block->size = ident;
-  block->source = (i32)a;
+  block->source = (iptr)a;
   block->local_offset = chunk->header_size;
   if (src != 0) {
     memcpy(chunk->data, src, size);

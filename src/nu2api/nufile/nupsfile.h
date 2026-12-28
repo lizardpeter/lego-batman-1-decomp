@@ -5,7 +5,7 @@
 #include "../nucore/common.h"
 
 extern "C" i32 NuPSFileOpen(char *path, i32 mode);
-extern "C" i32 NuPSFileClose(i32 fh);
-extern "C" i32 NuPSFileRead(i32 fh, void *buf, i32 size);
-extern "C" i32 NuPSFileWrite(i32 fh, void *buf, i32 size);
-extern "C" i64 NuPSFileLSeek(i32 fh, i64 offset, i32 whence);
+extern "C" i32 NuPSFileClose(iptr fh);
+extern "C" i32 NuPSFileRead(iptr fh, void *buf, i32 size);
+extern "C" i32 NuPSFileWrite(iptr fh, void *buf, i32 size);
+extern "C" i64 NuPSFileLSeek(iptr fh, i64 offset, i32 whence);

@@ -37,12 +37,14 @@ extern i16 g_unk009618fc;
 struct GameObject_s;
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "../gameapi/gameobject_unk.h"
+#include "../gameapi/ai/aisys_unk.h"
 
 struct AIPATHCNX_s;
 struct AISYS_s;
 struct nuhspecial_s;
-struct TeleportNodeView;
-struct UnkAIResetView;
+struct AIPATHNODE_s;
+struct GameObject_s;
 struct TechnoView_005adb00;
 struct BugPitCyl;
 struct Unk5e2220Entry;
@@ -50,12 +52,12 @@ struct Unk5e2220Table;
 struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 i32 FUN_00411890(GameObject_s *o);
-i32 FUN_0044c150(GameObject_s *object, TeleportNodeView *node, i32 tightrope,
+i32 FUN_0044c150(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope,
                  i32 (*callback)(GameObject_s *));
 i32 FUN_004121f0(void *self, void *p2, void *p3);
 i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);
-void UnkAISet(UnkAIResetView *o, u32 a, u32 b, u8 c);
-void UnkAIReset(UnkAIResetView *o);
+void UnkAISet(GameObject_s *o, uptr a, uptr b, u8 c);
+void UnkAIReset(GameObject_s *o);
 i32 FUN_005adb00(TechnoView_005adb00 *t);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
@@ -142,30 +144,6 @@ struct AIPATHNODE_s;
 // GLOBAL: LEGOBATMAN 0x009f78f4
 extern "C" void *CurTerr;
 
-struct PathNode00411d90 { // 0x5c
-  char pad0[4];
-  nuvec_s position;
-  f32 radius;
-  f32 radius_squared;
-  f32 min_height;
-  char pad1c[0x2a - 0x1c];
-  u8 has_special;
-  u8 runtime_flags;
-  char pad2c[0x40 - 0x2c];
-  char special_handle[0x5c - 0x40];
-};
-struct Path00411d90 {
-  char pad0[0x18];
-  u8 updated_node_bits[0x38 - 0x18];
-  u8 inside_node_bits[0x7c - 0x38];
-  PathNode00411d90 *nodes;
-};
-struct Connection00411d90 {
-  u32 traversal_flags[4];
-  u8 node_indices[4];
-  char pad14[0x1c - 0x14];
-  f32 horizontal_distance;
-};
 struct Flags00411d90 { // GameObject +0x140c
   u32 low : 16;
   u32 jump_pending : 1;
@@ -181,8 +159,8 @@ struct Packet00411d90 {
   char pad126[0x139 - 0x126];
   u8 path_connection_state;
   char pad13a[0x158 - 0x13a];
-  Path00411d90 *path;
-  Connection00411d90 *connection;
+  AIPATH_s *path;
+  AIPATHCNX_s *connection;
   u8 direction;
   char pad161[0x166 - 0x161];
   u8 path_flags;
@@ -201,10 +179,10 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
   char *go = (char *)*object;
   u32 capabilities = packet->connection->traversal_flags[packet->direction] &
                      packet->capabilities;
-  PathNode00411d90 *destination =
+  AIPATHNODE_s *destination =
       &packet->path
            ->nodes[packet->connection->node_indices[packet->direction == 0]];
-  PathNode00411d90 *source =
+  AIPATHNODE_s *source =
       &packet->path->nodes[packet->connection->node_indices[packet->direction]];
   nuvec_s *look = (nuvec_s *)(go + 0x15dc);
   NuVecSub(look, &destination->position, &source->position);
@@ -228,7 +206,7 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
     else
       GameObjectSetCanUse((GameObject_s *)go, 0, 6, 0, 1.0f);
     if (UAT(go, 0x9db, i8) == g_unk0096048c) {
-      UnkAIReset((UnkAIResetView *)go);
+      UnkAIReset((GameObject_s *)go);
       return 0;
     }
   } else {
@@ -238,10 +216,10 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
     else
       UAT(UAT(go, 0x112c, char *), 8, u32) |= ((u32)GAMEPAD_JUMP);
   }
-  PathNode00411d90 *node = UAT(go, 0x418, PathNode00411d90 *);
+  AIPATHNODE_s *node = UAT(go, 0x418, AIPATHNODE_s *);
   i32 skip_inside;
   if (node->has_special != 0 && (node->runtime_flags & 2) != 0) {
-    Path00411d90 *path = UAT(go, 0x3e8, Path00411d90 *);
+    AIPATH_s *path = UAT(go, 0x3e8, AIPATH_s *);
     skip_inside = 1;
     if (path != 0) {
       i32 index = node - path->nodes;
@@ -250,28 +228,26 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
                             (AIPATHNODE_s *)node);
     }
     if (UAT(go, 0x24d, u8) != 0 && UAT(go, 0x24a, i16) != -1 && CurTerr != 0 &&
-        NuSpecialGetInstanceix(
-            (nuhspecial_s *)UAT(go, 0x418, PathNode00411d90 *)
-                ->special_handle) == UAT(UAT(CurTerr, 0x68, char *),
-                                         UAT(go, 0x24a, i16) * 0x6c + 0x4a,
-                                         i16))
+        NuSpecialGetInstanceix((nuhspecial_s *)UAT(go, 0x418, AIPATHNODE_s *)
+                                   ->special_handle_40) ==
+            UAT(UAT(CurTerr, 0x68, char *), UAT(go, 0x24a, i16) * 0x6c + 0x4a,
+                i16))
       skip_inside = 0;
   } else {
     skip_inside = 0;
   }
   if (UAT(object, 0x1d8, f32) > 2.0f ||
       (skip_inside == 0 &&
-       UAT(go, 0x3b4, i16) == UAT(go, 0x418, PathNode00411d90 *) -
-                                  UAT(go, 0x3e8, Path00411d90 *)->nodes &&
+       UAT(go, 0x3b4, i16) ==
+           UAT(go, 0x418, AIPATHNODE_s *) - UAT(go, 0x3e8, AIPATH_s *)->nodes &&
        (capabilities & 0x1000000) == 0 &&
        (UAT(go, 0x24d, u8) != 0 || UAT(go, 0x6c, f32) < 0.0f))) {
-    UnkAIReset((UnkAIResetView *)go);
+    UnkAIReset((GameObject_s *)go);
   } else if (UAT(go, 0x9db, u8) != 0 &&
-             (UAT(go, 0x60, f32) <
-                  UAT(go, 0x418, PathNode00411d90 *)->min_height ||
+             (UAT(go, 0x60, f32) < UAT(go, 0x418, AIPATHNODE_s *)->min_height ||
               (packet->connection->traversal_flags[packet->direction] &
                0x80000000) != 0)) {
-    UnkAIReset((UnkAIResetView *)go);
+    UnkAIReset((GameObject_s *)go);
   }
   if (UAT(go, 0x418, char *) == 0)
     return 0;
@@ -284,7 +260,7 @@ i32 FUN_00411d90(void *system, Packet00411d90 *packet, void **object) {
     if ((capabilities & 4) != 0)
       UAT(UAT(go, 0x112c, char *), 4, u32) |= ((u32)GAMEPAD_JUMP);
   }
-  UAT(go, 0x394, nuvec_s) = UAT(go, 0x418, PathNode00411d90 *)->position;
+  UAT(go, 0x394, nuvec_s) = UAT(go, 0x418, AIPATHNODE_s *)->position;
   UAT(go, 0x3a0, f32) = 0.0f;
   UAT(object, 0x25e, u16) |= 0x4000;
   return 1;
@@ -321,10 +297,10 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
   char *owner;
   u32 flags;
   i32 destination_index = 0;
-  PathNode00411d90 *source = 0;
-  PathNode00411d90 *destination = 0;
+  AIPATHNODE_s *source = 0;
+  AIPATHNODE_s *destination = 0;
   nuvec_s offset;
-  Connection00411d90 *connection;
+  AIPATHCNX_s *connection;
   f32 distance;
   f32 radius;
   i32 ready = 0;
@@ -347,10 +323,10 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
         if ((packet->connection->traversal_flags[packet->direction] & 0x200) ==
                 0 &&
             packet->inside_path_node != destination_index &&
-            (packet->path->inside_node_bits[destination_index / 8] &
+            (packet->path->inside_node_bits_38[destination_index / 8] &
              (1 << (destination_index % 8))) != 0) {
-          if (FUN_0044c150((GameObject_s *)owner,
-                           (TeleportNodeView *)destination, 0, 0) != 0)
+          if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination,
+                           0, 0) != 0)
             return 1;
           packet->path_connection_state = AIJUMP_APPROACH;
         } else if (packet->path_connection_state == AIJUMP_NONE) {
@@ -423,17 +399,17 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
         u32 traversal = packet->connection->traversal_flags[packet->direction];
         if ((traversal & 0x200) == 0 &&
             packet->inside_path_node != destination_index &&
-            (packet->path->inside_node_bits[destination_index / 8] &
+            (packet->path->inside_node_bits_38[destination_index / 8] &
              (1 << (destination_index % 8))) != 0) {
-          if (FUN_0044c150((GameObject_s *)owner,
-                           (TeleportNodeView *)destination, 0, 0) != 0)
+          if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination,
+                           0, 0) != 0)
             return 1;
         } else if ((traversal & 0x800) == 0) {
           if ((traversal & 0x400) != 0 ||
               ((destination->runtime_flags | source->runtime_flags) & 2) == 0 ||
-              NuSpecialCompare((nuhspecial_s *)source->special_handle,
-                               (nuhspecial_s *)destination->special_handle) !=
-                  0)
+              NuSpecialCompare(
+                  (nuhspecial_s *)source->special_handle_40,
+                  (nuhspecial_s *)destination->special_handle_40) != 0)
             packet->path_connection_state = AIJUMP_TAKE_OFF;
           else
             packet->path_connection_state = AIJUMP_BACK_UP;
@@ -486,8 +462,8 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
       packet->path_connection_state = AIJUMP_JUMP;
       UAT(owner, 0x140c, Flags00411d90).jump_pending = 0;
     case AIJUMP_JUMP:
-      if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)destination,
-                       0, 0) != 0)
+      if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination, 0,
+                       0) != 0)
         return 1;
       connection = packet->connection;
       if ((connection->traversal_flags[packet->direction] & 0x200) == 0) {
@@ -498,7 +474,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
               UAT(other, 0x257, u8) != 0)
             continue;
           if (other != (char *)player &&
-              UAT(other, 0x3ec, Connection00411d90 *) == connection &&
+              UAT(other, 0x3ec, AIPATHCNX_s *) == connection &&
               UAT(other, 0x418, void *) == 0 &&
               UAT(other, 0x3c9, u8) < packet->path_connection_state)
             continue;
@@ -532,7 +508,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
           return 1;
         }
       }
-      UnkAISet((UnkAIResetView *)owner, (u32)destination, 0, 1);
+      UnkAISet((GameObject_s *)owner, (uptr)destination, 0, 1);
       UAT(UAT(owner, 0x112c, char *), 8, u32) |= ((u32)GAMEPAD_JUMP);
       break;
     }
@@ -542,17 +518,8 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
   return 0;
 }
 
-struct Owner00412f80 {
-  char pad0[0x418];
-  char *node; // 0x418
-  char pad41c[0x958 - 0x41c];
-  nuvec_s launch_origin; // 0x958
-  char pad964[0x9db - 0x964];
-  u8 context; // 0x9db
-};
-
 struct Object00412f80 {
-  Owner00412f80 *owner;
+  GameObject_s *owner;
   char pad4[0x25e - 4];
   u16 flags; // 0x25e
 };
@@ -562,17 +529,17 @@ struct Object00412f80 {
 i32 FUN_00412be0(Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
   if (UAT(owner, 0x15d4, f32) <= 0.0f) {
-    PathNode00411d90 *destination =
+    AIPATHNODE_s *destination =
         &packet->path
              ->nodes[packet->connection->node_indices[packet->direction == 0]];
     if (UAT(owner, 0x9db, u8) == 0xf) {
       packet->movement_destination = destination->position;
       packet->movement_stopping_distance = 0.0f;
-      UnkAISet((UnkAIResetView *)owner, (u32)destination, 0, 2);
+      UnkAISet((GameObject_s *)owner, (uptr)destination, 0, 2);
       object->flags |= 0x2000;
       return 1;
     }
-    if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)destination, 0,
+    if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination, 0,
                      0) != 0)
       return 1;
     packet->movement_destination =
@@ -608,9 +575,10 @@ i32 FUN_00412da0(AISYS_s *system, Packet00411d90 *packet,
   UAT(owner, 0x15cb, u8) = 1;
   UAT(owner, 0x48c, u32) = flags & ~0x10;
   AISysGetCharacterPathPos((AISYS_s *)system, (APIOBJECT_s *)owner,
-                           (AIPACKET_s *)(owner + 0x290), 0xff, 1);
+                           (AIPACKET_s *)&((GameObject_s *)owner)->name[0],
+                           0xff, 1);
   UAT(owner, 0x48c, u32) = flags;
-  UnkAIReset((UnkAIResetView *)owner);
+  UnkAIReset((GameObject_s *)owner);
   return 0;
 }
 
@@ -618,7 +586,7 @@ i32 FUN_00412da0(AISYS_s *system, Packet00411d90 *packet,
 // FUNCTION: LEGOBATMAN 0x00412e60
 i32 FUN_00412e60(Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
-  PathNode00411d90 *destination =
+  AIPATHNODE_s *destination =
       &packet->path
            ->nodes[packet->connection->node_indices[packet->direction == 0]];
   if ((packet->connection->traversal_flags[packet->direction] & 0x800) != 0) {
@@ -630,40 +598,40 @@ i32 FUN_00412e60(Packet00411d90 *packet, Object00412f80 *object) {
     object->flags |= 0x2000;
     return 1;
   }
-  if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)destination, 0,
-                   0) != 0)
+  if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination, 0, 0) !=
+      0)
     return 1;
   StartBigJump((GameObject_s *)owner, &destination->position, 0, 0.5f, 1.0f, 0,
                0);
-  UnkAISet((UnkAIResetView *)owner, (u32)destination, 0, 3);
+  UnkAISet((GameObject_s *)owner, (uptr)destination, 0, 3);
   return 0;
 }
 
 // from saga-pc legogame/starwars_gameai.cpp (StarWars_MidSpecialMove_BigJump)
 // FUNCTION: LEGOBATMAN 0x00412f80
 i32 FUN_00412f80(void *system, void *packet, Object00412f80 *object) {
-  Owner00412f80 *owner = object->owner;
-  if (owner->context == 0x1f) {
-    owner->launch_origin = *(nuvec_s *)(owner->node + 4);
+  GameObject_s *owner = object->owner;
+  if (owner->character_context == 0x1f) {
+    owner->v958 = *(nuvec_s *)(owner->node + 4);
     object->flags |= 0x4000;
     return 1;
   }
-  UnkAIReset((UnkAIResetView *)owner);
+  UnkAIReset((GameObject_s *)owner);
   return 0;
 }
 
 // from saga-pc legogame/batman_gameai.cpp (Batman_PrepareGlide)
 // FUNCTION: LEGOBATMAN 0x00412fe0
 i32 FUN_00412fe0(Packet00411d90 *packet, Object00412f80 *object) {
-  PathNode00411d90 *destination =
+  AIPATHNODE_s *destination =
       &packet->path
            ->nodes[packet->connection->node_indices[packet->direction == 0]];
   char *owner = (char *)object->owner;
-  if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)destination, 1,
-                   0) != 0)
+  if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination, 1, 0) !=
+      0)
     return 1;
   if (UAT(owner, 0x9db, i8) != 0x44 && UAT(owner, 0x15d4, f32) <= 0.0f) {
-    UnkAISet((UnkAIResetView *)owner, (u32)destination, 0, 4);
+    UnkAISet((GameObject_s *)owner, (uptr)destination, 0, 4);
     object->flags |= 0x2000;
     return 1;
   }
@@ -690,7 +658,7 @@ i32 FUN_00413080(void *system, void *packet, Object00412f80 *object) {
       (UAT(owner, 0x9db, u8) != 0 &&
        (UAT(owner, 0x24d, u8) != 0 ||
         UAT(owner, 0x60, f32) < UAT(UAT(owner, 0x418, char *), 0x18, f32)))) {
-    UnkAIReset((UnkAIResetView *)owner);
+    UnkAIReset((GameObject_s *)owner);
     return 0;
   }
   return 1;
@@ -717,16 +685,16 @@ i32 FUN_00413160(Packet00411d90 *packet, Object00412f80 *object) {
         UAT(WORLD, 0x478c, CLIMB_SYSTEM *), (AIPATHCNX_s *)packet->connection);
   }
   if (UAT(owner, 0x15f8, CLIMB_SLOT *) != 0) {
-    PathNode00411d90 *destination =
+    AIPATHNODE_s *destination =
         &packet->path
              ->nodes[packet->connection->node_indices[packet->direction == 0]];
-    PathNode00411d90 *source =
+    AIPATHNODE_s *source =
         &packet->path
              ->nodes[packet->connection->node_indices[packet->direction]];
     if ((packet->connection->traversal_flags[packet->direction] & 0x200000) ==
         0) {
-      if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)destination,
-                       0, 0) != 0)
+      if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination, 0,
+                       0) != 0)
         return 1;
     }
     if ((packet->connection->traversal_flags[packet->direction] & 0x200000) !=
@@ -745,12 +713,12 @@ i32 FUN_00413160(Packet00411d90 *packet, Object00412f80 *object) {
       }
     } else {
       if (destination->position.y > source->position.y) {
-        UnkAISet((UnkAIResetView *)owner, (u32)destination, (u32)source, 5);
+        UnkAISet((GameObject_s *)owner, (uptr)destination, (uptr)source, 5);
       } else {
         if (UAT(owner, 0x24d, u8) != 0 &&
             UAT(owner, 0x60, f32) < source->min_height)
           return 0;
-        UnkAISet((UnkAIResetView *)owner, (u32)destination, (u32)source, 6);
+        UnkAISet((GameObject_s *)owner, (uptr)destination, (uptr)source, 6);
       }
     }
   }
@@ -765,11 +733,11 @@ static __inline i32 Stop413470(Packet00411d90 *packet, void *p2) {
 
 // FUNCTION: LEGOBATMAN 0x00413330
 i32 FUN_00413330(void *system, Packet00411d90 *packet, Object00412f80 *object) {
-  Owner00412f80 *owner = object->owner;
-  if (owner->context == 0x1f && UAT(owner, 0x9d9, u8) == 1) {
-    owner->launch_origin = *(nuvec_s *)(owner->node + 4);
-    owner->launch_origin.y = owner->launch_origin.y -
-                             (UAT(owner, 0x194, f32) - UAT(owner, 0x60, f32));
+  GameObject_s *owner = object->owner;
+  if (owner->character_context == 0x1f && UAT(owner, 0x9d9, u8) == 1) {
+    owner->v958 = *(nuvec_s *)(owner->node + 4);
+    owner->v958.y =
+        owner->v958.y - (UAT(owner, 0x194, f32) - UAT(owner, 0x60, f32));
     object->flags |= 0x4000;
     return 1;
   }
@@ -777,7 +745,7 @@ i32 FUN_00413330(void *system, Packet00411d90 *packet, Object00412f80 *object) {
       (GameObject_s *)owner,
       UAT(UAT(owner, 0x15d0, char *), 4 + (packet->direction == 0) * 4, void *),
       6, 0, 1.0f);
-  UnkAIReset((UnkAIResetView *)owner);
+  UnkAIReset((GameObject_s *)owner);
   nuvec_s pos = UAT(owner, 0x80, nuvec_s);
   u16 angle;
   LEDGE_s *hit = Ledge_AttachPoint((GameObject_s *)owner, WORLD, &pos, 0, 0,
@@ -792,18 +760,17 @@ i32 FUN_00413470(Packet00411d90 *packet, void *p2, void *p3) {
   char *go = UAT(p2, 0, char *);
   nuvec_s pos;
   if (UAT(go, 0x15d4, f32) <= g_unk00935990) {
-    Connection00411d90 *connection = packet->connection;
+    AIPATHCNX_s *connection = packet->connection;
     u8 dir = packet->direction;
-    PathNode00411d90 *source =
-        &packet->path->nodes[connection->node_indices[dir]];
-    PathNode00411d90 *destination =
+    AIPATHNODE_s *source = &packet->path->nodes[connection->node_indices[dir]];
+    AIPATHNODE_s *destination =
         &packet->path->nodes[connection->node_indices[dir == 0]];
     if (connection->traversal_flags[dir] & 0x800) {
       packet->movement_destination = source->position;
       packet->flags |= 0x800000;
       return Stop413470(packet, p2);
     }
-    if (FUN_0044c150((GameObject_s *)go, (TeleportNodeView *)destination, 0,
+    if (FUN_0044c150((GameObject_s *)go, (AIPATHNODE_s *)destination, 0,
                      FUN_00411890))
       return 1;
     if (UAT(go, 0x15d0, i32) != 0) {
@@ -834,9 +801,10 @@ i32 FUN_00413470(Packet00411d90 *packet, void *p2, void *p3) {
           UAT(go, 0x246, i16) = UAT(go, 0x58, i16) = UAT(go, 0x5a, i16) =
               UAT(other, 0x44, i16) + (i16)0x8000;
         }
-        UnkAISet((UnkAIResetView *)go, (u32)destination, 0, 9);
-        f32 d = g_unk0093598c != 0 ? NuVecDist(&source->position, &pos, 0)
-                                   : NuVecDist((nuvec_s *)(go + 0x80), &pos, 0);
+        UnkAISet((GameObject_s *)go, (uptr)destination, 0, 9);
+        f32 d = g_unk0093598c != 0
+                    ? NuVecDist(&source->position, &pos, 0)
+                    : NuVecDist(&((GameObject_s *)go)->v80, &pos, 0);
         if (g_unk00935984 > 0.0f) {
           d = NuFdiv(
               d, g_unk00935984 *
@@ -870,10 +838,10 @@ i32 FUN_00413830(Packet00411d90 *packet, void *p2, void *p3) {
     return 1;
   }
   GameObjectSetCanUse((GameObject_s *)go, 0, 6, 0, 1.0f);
-  PathNode00411d90 *destination =
+  AIPATHNODE_s *destination =
       &packet->path
            ->nodes[packet->connection->node_indices[packet->direction == 0]];
-  return FUN_0044c150((GameObject_s *)go, (TeleportNodeView *)destination, 0,
+  return FUN_0044c150((GameObject_s *)go, (AIPATHNODE_s *)destination, 0,
                       FUN_00411890) != 0;
 }
 
@@ -881,11 +849,11 @@ i32 FUN_00413830(Packet00411d90 *packet, void *p2, void *p3) {
 i32 FUN_00413910(void *system, Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
   char *zip = UAT(owner, 0x15f8, char *);
-  if (zip != 0 && UAT(zip, 0x14, Connection00411d90 *) == packet->connection) {
+  if (zip != 0 && UAT(zip, 0x14, AIPATHCNX_s *) == packet->connection) {
     char *node = UAT(owner, 0x418, char *);
     if (UAT(owner, 0x194, f32) > UAT(node, 0x20, f32)) {
       UAT(UAT(owner, 0x112c, char *), 8, u32) |= ((u32)GAMEPAD_JUMP);
-      UnkAISet((UnkAIResetView *)owner, UAT(owner, 0x418, u32), 0, 0);
+      UnkAISet((GameObject_s *)owner, UAT(owner, 0x418, u32), 0, 0);
       return 1;
     }
     if (UAT(owner, 0x9db, u8) == 0x43) {
@@ -902,7 +870,7 @@ i32 FUN_00413910(void *system, Packet00411d90 *packet, Object00412f80 *object) {
     UAT(owner, 0x3a0, f32) = 0.0f;
     return 1;
   }
-  UnkAIReset((UnkAIResetView *)owner);
+  UnkAIReset((GameObject_s *)owner);
   return 0;
 }
 
@@ -916,7 +884,7 @@ static __forceinline i32 BelowLimit00413a30(char *owner) {
 i32 FUN_00413a30(void *system, Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
   char *zip = UAT(owner, 0x15f8, char *);
-  if (zip != 0 && UAT(zip, 0x14, Connection00411d90 *) == packet->connection) {
+  if (zip != 0 && UAT(zip, 0x14, AIPATHCNX_s *) == packet->connection) {
     if (UAT(owner, 0x9db, u8) == 0x43) {
       packet->movement_destination.x = UAT(zip, 0xc, f32) + UAT(zip, 0, f32);
       packet->movement_destination.y = UAT(owner, 0x60, f32);
@@ -940,7 +908,7 @@ i32 FUN_00413a30(void *system, Packet00411d90 *packet, Object00412f80 *object) {
     return 1;
   }
 reset:
-  UnkAIReset((UnkAIResetView *)owner);
+  UnkAIReset((GameObject_s *)owner);
   return 0;
 }
 
@@ -951,13 +919,13 @@ i32 Unk_00413b70(void) { return 0; }
 // FUNCTION: LEGOBATMAN 0x00413b80
 i32 FUN_00413b80(Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
-  PathNode00411d90 *source =
+  AIPATHNODE_s *source =
       &packet->path->nodes[packet->connection->node_indices[packet->direction]];
-  PathNode00411d90 *destination =
+  AIPATHNODE_s *destination =
       &packet->path
            ->nodes[packet->connection->node_indices[packet->direction == 0]];
-  if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)destination, 0,
-                   0) == 0) {
+  if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)destination, 0, 0) ==
+      0) {
     object->flags |= 0x2000;
     if (UAT(owner, 0x9db, u8) != 0x46 && UAT(owner, 0x9db, u8) != 0x6b &&
         UAT(owner, 0x9db, u8) != 0x6c) {
@@ -972,7 +940,7 @@ i32 FUN_00413b80(Packet00411d90 *packet, Object00412f80 *object) {
     }
     GameObjectSetCanUse((GameObject_s *)owner, UAT(owner, 0x9bc, void *), 1,
                         0x32, 0.0f);
-    UnkAISet((UnkAIResetView *)owner, (u32)destination, (u32)source, 8);
+    UnkAISet((GameObject_s *)owner, (uptr)destination, (uptr)source, 8);
     UAT(owner, 0x15d4, f32) = 1.0f;
     return 1;
   } else {
@@ -1016,7 +984,7 @@ i32 FUN_00413cf0(void *self, void *unused, void *p3) {
       }
       if (UAT(go, 0x15cb, u8) == 0) {
         if (UAT(go, 0x15d4, f32) < 0.0f) {
-          UnkAIReset((UnkAIResetView *)go);
+          UnkAIReset((GameObject_s *)go);
           return 0;
         }
         UAT(UAT(go, 0x112c, char *), 4, u32) |= ((u32)GAMEPAD_SPECIAL);
@@ -1027,7 +995,7 @@ i32 FUN_00413cf0(void *self, void *unused, void *p3) {
         UAT(go, 0x394, nuvec_s) = UAT(UAT(go, 0x418, char *), 4, nuvec_s);
         UAT(go, 0x3a0, f32) = 0.0f;
         UAT(UAT(go, 0x112c, char *), 8, u32) |= ((u32)GAMEPAD_JUMP);
-        UnkAISet((UnkAIResetView *)go, UAT(go, 0x418, u32), 0, 0);
+        UnkAISet((GameObject_s *)go, UAT(go, 0x418, u32), 0, 0);
         UAT(go, 0x15cb, u8) = 0;
         return 1;
       }
@@ -1038,7 +1006,7 @@ i32 FUN_00413cf0(void *self, void *unused, void *p3) {
           UAT(go, 0x394, nuvec_s) = UAT(UAT(go, 0x418, char *), 4, nuvec_s);
           UAT(go, 0x3a0, f32) = 0.0f;
           UAT(UAT(go, 0x112c, char *), 8, u32) |= ((u32)GAMEPAD_JUMP);
-          UnkAISet((UnkAIResetView *)go, UAT(go, 0x418, u32), 0, 0);
+          UnkAISet((GameObject_s *)go, UAT(go, 0x418, u32), 0, 0);
           return 1;
         } else {
           UAT(go, 0x15be, u8) = 1;
@@ -1050,7 +1018,7 @@ i32 FUN_00413cf0(void *self, void *unused, void *p3) {
         UAT(go, 0x394, nuvec_s) = UAT(UAT(go, 0x418, char *), 4, nuvec_s);
         UAT(go, 0x3a0, f32) = 0.0f;
         UAT(UAT(go, 0x112c, char *), 8, u32) |= ((u32)GAMEPAD_JUMP);
-        UnkAISet((UnkAIResetView *)go, UAT(go, 0x418, u32), 0, 0);
+        UnkAISet((GameObject_s *)go, UAT(go, 0x418, u32), 0, 0);
         return 1;
       } else {
         UAT(go, 0x15be, u8) = 2;
@@ -1060,7 +1028,7 @@ i32 FUN_00413cf0(void *self, void *unused, void *p3) {
       }
     }
   }
-  UnkAIReset((UnkAIResetView *)go);
+  UnkAIReset((GameObject_s *)go);
   return 0;
 }
 
@@ -1070,7 +1038,7 @@ i32 FUN_00413cf0(void *self, void *unused, void *p3) {
 i32 FUN_004140a0(void *system, void *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
   if (UAT(owner, 0x9db, i8) == 0) {
-    UnkAISet((UnkAIResetView *)owner, UAT(owner, 0x418, u32), 0, 0);
+    UnkAISet((GameObject_s *)owner, UAT(owner, 0x418, u32), 0, 0);
     UAT(owner, 0x394, nuvec_s) = UAT(UAT(owner, 0x418, char *), 4, nuvec_s);
     UAT(owner, 0x3a0, f32) = 0.0f;
   } else {
@@ -1089,9 +1057,9 @@ i32 FUN_00414140(Packet00411d90 *packet, Object00412f80 *object) {
   } else {
     far_index = 1;
   }
-  PathNode00411d90 *near_node =
+  AIPATHNODE_s *near_node =
       &packet->path->nodes[packet->connection->node_indices[far_index == 0]];
-  PathNode00411d90 *far_node =
+  AIPATHNODE_s *far_node =
       &packet->path->nodes[packet->connection->node_indices[far_index]];
   nuvec_s offset;
   offset.x = far_node->position.x - near_node->position.x;
@@ -1114,9 +1082,9 @@ i32 FUN_00414140(Packet00411d90 *packet, Object00412f80 *object) {
   f32 distance = NuVecXZDistSqr((nuvec_s *)((char *)object + 0x5c),
                                 &packet->movement_destination, &offset);
   if (distance < ai_moveradius * ai_moveradius) {
-    Connection00411d90 *current = packet->connection;
+    AIPATHCNX_s *current = packet->connection;
     i32 reset = 0;
-    if (UAT(packet, 0x1d4, Connection00411d90 *) == current) {
+    if (UAT(packet, 0x1d4, AIPATHCNX_s *) == current) {
       f32 edge = far_node->radius / current->horizontal_distance;
       if (far_index != 0) {
         if (UAT(packet, 0x1e0, f32) < 1.0f - edge) {
@@ -1140,7 +1108,7 @@ i32 FUN_00414140(Packet00411d90 *packet, Object00412f80 *object) {
         break;
       case 1:
         if (UAT(current, 0x16, u8) != 0) {
-          UnkAISet((UnkAIResetView *)object->owner, (u32)far_node, 0, 0);
+          UnkAISet((GameObject_s *)object->owner, (uptr)far_node, 0, 0);
         }
         break;
       }
@@ -1156,22 +1124,20 @@ i32 FUN_00414140(Packet00411d90 *packet, Object00412f80 *object) {
 // FUNCTION: LEGOBATMAN 0x004143a0
 i32 FUN_004143a0(Packet00411d90 *packet, Object00412f80 *object) {
   char *owner = (char *)object->owner;
-  Connection00411d90 *connection = packet->connection;
+  AIPATHCNX_s *connection = packet->connection;
   i32 from = connection->node_indices[packet->direction];
   i32 to = connection->node_indices[packet->direction == 0];
-  PathNode00411d90 *target = &packet->path->nodes[to];
+  AIPATHNODE_s *target = &packet->path->nodes[to];
   packet->movement_destination = packet->path->nodes[from].position;
   packet->movement_stopping_distance = 0.0f;
   if ((connection->traversal_flags[packet->direction] & 0x200) == 0 &&
-      (packet->path->inside_node_bits[to / 8] & (1 << (to % 8))) != 0) {
-    if (FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)target, 0, 0) !=
-        0)
+      (packet->path->inside_node_bits_38[to / 8] & (1 << (to % 8))) != 0) {
+    if (FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)target, 0, 0) != 0)
       return 1;
     packet->path_connection_state = 0;
   } else {
     if (packet->path_connection_state != 0 &&
-        FUN_0044c150((GameObject_s *)owner, (TeleportNodeView *)target, 0, 0) !=
-            0)
+        FUN_0044c150((GameObject_s *)owner, (AIPATHNODE_s *)target, 0, 0) != 0)
       return 1;
     switch (packet->path_connection_state) {
     case 0:
@@ -1187,7 +1153,7 @@ i32 FUN_004143a0(Packet00411d90 *packet, Object00412f80 *object) {
       packet->path_connection_state = 2;
     case 2:
       packet->path_connection_state = 0;
-      UnkAISet((UnkAIResetView *)owner, (u32)target, 0, 0);
+      UnkAISet((GameObject_s *)owner, (uptr)target, 0, 0);
       packet->movement_destination = target->position;
       packet->movement_stopping_distance = 0.0f;
       break;
@@ -1204,12 +1170,12 @@ i32 FUN_004145c0(Packet00411d90 *packet, Object00412f80 *object) {
   if (UAT(UAT(UAT(owner, 0x54, char *), 0x24, char *), 0x13c, u8) & 0x40) {
     GameObject_s *participant = UAT(owner, 0x1158, GameObject_s *);
     if (participant != 0) {
-      PathNode00411d90 *destination =
+      AIPATHNODE_s *destination =
           &packet->path->nodes[packet->connection
                                    ->node_indices[packet->direction == 0]];
       ReleaseTakeOver(participant, 1);
       StartBigJump(participant, &destination->position, 0, 0.5f, 1.0f, 0, 0);
-      UnkAISet((UnkAIResetView *)participant, (u32)destination, 0, 3);
+      UnkAISet((GameObject_s *)participant, (uptr)destination, 0, 3);
     }
     return 1;
   }
@@ -1286,7 +1252,7 @@ i32 Batman_PreparingForSpecialMove(Packet00411d90 *packet,
           0) {
     FUN_0044c150(
         (GameObject_s *)owner,
-        (TeleportNodeView *)&packet->path
+        (AIPATHNODE_s *)&packet->path
             ->nodes[packet->connection->node_indices[packet->direction == 0]],
         0, 0);
   }
@@ -1304,10 +1270,9 @@ i32 Batman_MidSpecialMove(void *system, void *packet, Object00412f80 *object) {
   UAT(owner, 0x15d4, f32) -= FRAMETIME;
   if (UAT(owner, 0x418, char *) != 0) {
     if (UAT(owner, 0x15ca, u8) != 4 &&
-        FUN_0044c150((GameObject_s *)owner,
-                     UAT(owner, 0x418, TeleportNodeView *), 0,
-                     FUN_00411890) != 0) {
-      UnkAIReset((UnkAIResetView *)owner);
+        FUN_0044c150((GameObject_s *)owner, UAT(owner, 0x418, AIPATHNODE_s *),
+                     0, FUN_00411890) != 0) {
+      UnkAIReset((GameObject_s *)owner);
     } else {
       MidSpecialMoveFn00414850 function = g_unk00935998[UAT(owner, 0x15ca, i8)];
       if (function != 0)
@@ -1344,18 +1309,18 @@ void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
   vertices[0].colour = colour;
   vertices[1].position = *end;
   vertices[1].colour = colour;
-  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   NuVecScale(&vertices[0].position, &direction, size * 0.5);
   vertices[0].position.y = 0.0f;
   NuVecAdd(&vertices[0].position, &vertices[0].position, start);
   vertices[1].position = *start;
   vertices[1].position.x += size * direction.z * 0.5;
   vertices[1].position.z -= size * direction.x * 0.5;
-  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   vertices[1].position = *start;
   vertices[1].position.x -= size * direction.z * 0.5;
   vertices[1].position.z += size * direction.x * 0.5;
-  NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   if (flags & 2) {
     nuvec_s centre = vertices[0].position;
     NuVecScale(&vertices[0].position, &direction, size);
@@ -1364,51 +1329,51 @@ void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.5;
     vertices[1].position.z -= size * direction.x * 0.5;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.5;
     vertices[1].position.z += size * direction.x * 0.5;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 4) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 8) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 0x10) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * 0.25;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   } else if (flags & 0x40) {
     nuvec_s centre = vertices[0].position;
     vertices[1].position = centre;
     vertices[1].position.x += size * direction.z * 0.25;
     vertices[1].position.z -= size * direction.x * (f64)0.15f;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
     vertices[1].position = centre;
     vertices[1].position.x -= size * direction.z * 0.25;
     vertices[1].position.z += size * direction.x * (f64)0.15f;
-    NuRndrLine3d((RndrVtx3d_s *)vertices, 0, 0);
+    NuRndrLine3d((Unk71dce0Vtx *)vertices, 0, 0);
   }
 }
 
@@ -1519,8 +1484,8 @@ void FUN_004151c0(void *ent) {
               LEDGE_s *r2 = Ledge_AttachPoint(0, (WORLDINFO_s *)ent, &pos, &mn,
                                               &mx, &out, 0, 0, 0);
               void *n = AIPathCnxHelperSys_AddHelper(
-                  (Unk5e2220Table *)UAT(ent, 0x4784, void *), (i32)e, 0xff,
-                  (i32)r1, 2);
+                  (Unk5e2220Table *)UAT(ent, 0x4784, void *), (iptr)e, 0xff,
+                  (iptr)r1, 2);
               if (n != 0) {
                 UAT(n, 0xe, u8) = flag;
                 UAT(n, 8, LEDGE_s *) = r2;
@@ -1553,8 +1518,8 @@ void AISysClearAllPathCnxTypes(void);
 void AISysRegisterDefaultPathCnxTypes(void);
 void AISysRegisterPathCnxType(char *name, char *short_name, u32 connection_flag,
                               void *context, u32 flags);
-void SetUnk00ad6954(i32 v);
-void SetUnk00ad6958(i32 v);
+void SetUnk00ad6954(iptr v);
+void SetUnk00ad6958(iptr v);
 void Batman_PathCnxCallback(nuvec_s *start, f32 size, nuvec_s *end, u32 flags,
                             u32 colour);
 i32 Batman_MidSpecialMove(void *system, void *packet, Object00412f80 *object);
@@ -1630,9 +1595,9 @@ void Batman_GameAISysInit(void) {
   g_unk00ab0804 = 0x1000000;
   LEGO_AIPATHCNX_UNK8 = 8;
   g_unk00ab0834 = 0x2000000;
-  SetUnk00ad6954((i32)Batman_PreparingForSpecialMove);
-  SetUnk00ad6958((i32)Batman_MidSpecialMove);
-  (*(u32 *)&g_unkac74ec) = (u32)FUN_004151c0;
+  SetUnk00ad6954((iptr)Batman_PreparingForSpecialMove);
+  SetUnk00ad6958((iptr)Batman_MidSpecialMove);
+  (*(uptr *)&g_unkac74ec) = (uptr)FUN_004151c0;
 }
 
 // GLOBAL: LEGOBATMAN 0x00935998

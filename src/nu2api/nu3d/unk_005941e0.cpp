@@ -36,7 +36,7 @@ struct NuFmvBuffer;
 extern "C" {
 __declspec(dllimport)
 FMVBINK_s *__stdcall BinkOpen(char const *name, u32 flags);
-__declspec(dllimport) i32 __stdcall BinkSetSoundSystem(void *open, u32 param);
+__declspec(dllimport) i32 __stdcall BinkSetSoundSystem(void *open, uptr param);
 __declspec(dllimport) void *__stdcall BinkOpenDirectSound(u32 param);
 __declspec(dllimport) void __stdcall BinkSetSoundTrack(u32 total, u32 *tracks);
 }
@@ -79,7 +79,7 @@ struct NuFmvBuffer : public NuFmvRefCountedObject {
   NuFmvBuffer();
   virtual bool Init(NuFmvMemory *memory, char *end, i32 unused);
   virtual void Unlock();
-  virtual void *Alloc(i32 size, i32 align);
+  virtual void *Alloc(iptr size, iptr align);
   virtual void Free(void *ptr);
 
   char *start; // 0x08
@@ -193,7 +193,7 @@ u8 Unk_00594110_s::Get() { return value; }
 NuFmvBuffer::NuFmvBuffer() {}
 
 // FUNCTION: LEGOBATMAN 0x00594130
-bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream,
+bool NuFmvAllocSlots(iptr unused, NuFmvStreamPCBink **stream,
                      NuFmvBuffer **slot) {
   if (stream) {
     *stream = 0;
@@ -259,7 +259,7 @@ bool NuFmvStreamPCBink::TrackExists(u32 track) {
 void NuFmvStreamPCBink::ReleaseTextures(bool all) {
   NudxFw_D3DBeginCriticalSection();
   if (PCDeviceHardwareVertexProcessingPC >= 4)
-    FUN_00595520((i32)d3dCore.device, (char *)&textures, all);
+    FUN_00595520((iptr)d3dCore.device, (char *)&textures, all);
   else
     PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&sm1.d3dtex);
   NudxFw_D3DEndCriticalSection();
@@ -506,7 +506,8 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
     b31c = 1;
   }
   if (sound) {
-    BinkSetSoundSystem(BinkOpenDirectSound, (u32)NuSoundGetUnk009e7b48());
+    BinkSetSoundSystem((void *)BinkOpenDirectSound,
+                       (uptr)NuSoundGetUnk009e7b48());
     u32 track = language * 10;
     first_track = track;
     tracks[0] = track;
@@ -554,7 +555,7 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
   }
   filename = path;
   this->mtl = mtl;
-  this->mtl->unk99 = 0xa8;
+  this->mtl->kind = 0xa8;
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
     this->mtl->shader.tids[0] = u10c;
     this->mtl->shader.tids[1] = u110;

@@ -15,23 +15,30 @@ enum _NuStreamProcessJobStatus {
   NUSPJOB_AVAILABLE = 4,
 };
 
+struct VuVec;
 // One argument, with its data behind it when that is copied into the job.
 struct _NuStreamProcessArgument { // size 0x40
-  i32 data;                       // 0x00
-  u32 size;                       // 0x04
-  i32 local_offset;               // 0x08
-  u32 f0c;
+  union {
+    iptr data;          // 0x0
+    const VuVec *verts; // 0x0, 4 clip-space points per item
+  };
+  u32 size; // 0x4
+  union {
+    iptr local_offset;      // 0x8
+    unsigned int *countPtr; // 0x8
+  };
+  u32 f0c;         // 0xc
   i32 next_offset; // 0x10
-  u32 f14;
-  i64 source;    // 0x18
-  i32 address;   // 0x20
-  i32 address_2; // 0x24
-  u32 f28;
-  i32 f2c;
-  u32 f30;
-  u32 f34;
-  u32 f38;
-  u32 index; // 0x3c
+  u32 f14;         // 0x14
+  i64 source;      // 0x18
+  i32 address;     // 0x20
+  i32 address_2;   // 0x24
+  u32 f28;         // 0x28
+  i32 f2c;         // 0x2c
+  u32 f30;         // 0x30
+  u32 f34;         // 0x34
+  u32 f38;         // 0x38
+  u32 index;       // 0x3c
 };
 
 struct NuStreamProcessPacket { // size 0xc

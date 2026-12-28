@@ -33,6 +33,8 @@ static f32 NuSinApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "timer_unk.h"
+#include "characterdata_s.h"
+#include "../batman/gamecharacterdata_s.h"
 
 i32 Arcade;
 
@@ -59,9 +61,6 @@ struct ArcLevel {
   char pad0[0x84];
   u8 idx;
 };
-struct ArcSave {
-  char b[12];
-};
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 extern i32 Arcade;
@@ -76,8 +75,8 @@ i32 FUN_00648150(void) {
 // FUNCTION: LEGOBATMAN 0x00648170
 ArcLevel *FUN_00648170(i32 *out, ArcLevel **tbl[]) {
   ArcLevel *l = *tbl[HubArcadeEntries[0].index];
-  if (l && ((ArcSave *)Game_AreaSave) &&
-      ((ArcSave *)Game_AreaSave)[l->idx].b[2] != 0)
+  if (l && ((AREASAVE_s *)Game_AreaSave) &&
+      ((AREASAVE_s *)Game_AreaSave)[l->idx].b[2] != 0)
     return l;
   if (out)
     *out = 1;
@@ -112,7 +111,7 @@ HubArcadeEntry HubArcadeEntries[5] = {{&tLEVEL, 0, 1},
 
 // from saga legoapi/menus/screens/arcade.cpp
 // FUNCTION: LEGOBATMAN 0x006481b0
-i32 Arcade_GetMode(u32 *flags) {
+i32 Arcade_GetMode(uptr *flags) {
   if (Arcade == 0) {
     if (flags != NULL) {
       *flags = 0;
@@ -177,17 +176,7 @@ void Arcade_DrawPanel(i32 paused) {
   }
 }
 
-struct ArcCData {
-  char pad0[0x16];
-  i16 icon_model;
-  char pad18[0x30];
-};
-struct ArcGCData {
-  char pad0[0x22b];
-  u8 variant;
-  char pad22c[0x240 - 0x22c];
-};
-struct ArcPlayer;
+struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -274,12 +263,12 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     Arcade_NeedTwoPlayers_Scale = 1.5f;
     return;
   }
-  character_id = *(i16 *)((char *)((ArcPlayer *)Player[player_index]) + 0x15b0);
-  icon = ((ArcCData *)CDataList)[character_id].icon_model;
+  character_id = ((GameObject_s *)Player[player_index])->type15b0;
+  icon = ((CHARACTERDATA_s *)CDataList)[character_id].icon_model;
   if (icon == -1) {
     return;
   }
-  if (((ArcGCData *)GCDataList)[character_id].variant == 0 &&
+  if (((GAMECHARACTERDATA_s *)GCDataList)[character_id].b22b == 0 &&
       icon != g_unk009631b8) {
     icon++;
   }
@@ -323,15 +312,6 @@ void Unk_InlineUser_arcade_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct ArcPlayerB88 {
-  u32 count;
-  f32 f4;
-};
-struct ArcPlayer {
-  char pad0[0xb88];
-  ArcPlayerB88 *b88;
-};
-
 // GLOBAL: LEGOBATMAN 0x00aca448
 Unk_00aca448_s g_unk00aca448;
 void PlaySfx(char *name, nuvec_s *position);
@@ -343,23 +323,25 @@ void Arcade_AIKilled(i32 p) {
     if (Players_BothActive()) {
       g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
-      if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
-        ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
+      if (((GameObject_s *)Player[p]) &&
+          ((GameObject_s *)Player[p])->coin_packet) {
+        ((GameObject_s *)Player[p])->coin_packet->scale = 1.5f;
       }
       if (g_unk00aca448.f_0_2[p] >=
           ArcadeModes[HubArcadeEntries[1].index].target) {
         Arcade_AwardPoint(p, 0, 0);
         g_unk00aca448.f_0_2[0] = 0;
         g_unk00aca448.f_0_2[1] = 0;
-        if (((ArcPlayer *)Player[p == 0]) &&
-            ((ArcPlayer *)Player[p == 0])->b88) {
-          ((ArcPlayer *)Player[p == 0])->b88->f4 = 1.5f;
+        if (((GameObject_s *)Player[p == 0]) &&
+            ((GameObject_s *)Player[p == 0])->coin_packet) {
+          ((GameObject_s *)Player[p == 0])->coin_packet->scale = 1.5f;
         }
       }
     } else {
       GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
-        ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
+      if (((GameObject_s *)Player[p]) &&
+          ((GameObject_s *)Player[p])->coin_packet) {
+        ((GameObject_s *)Player[p])->coin_packet->scale = 1.5f;
       }
       // GLOBAL: LEGOBATMAN 0x00966914
       Arcade_NeedTwoPlayers_Scale = 1.5f;
@@ -369,39 +351,39 @@ void Arcade_AIKilled(i32 p) {
 
 // FUNCTION: LEGOBATMAN 0x00648850
 void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
-  ArcPlayer *object;
-  ArcPlayerB88 *packet;
+  GameObject_s *object;
+  COINPACKET_s *packet;
   i32 other;
   if ((player_index != 0 && player_index != 1) ||
       (ArcadeModes[HubArcadeEntries[1].index].flags & 4) == 0) {
     return;
   }
   if (Players_BothActive()) {
-    object = (ArcPlayer *)Player[player_index];
-    if (object == NULL || object->b88 == NULL) {
+    object = (GameObject_s *)Player[player_index];
+    if (object == NULL || object->coin_packet == NULL) {
       return;
     }
-    packet = object->b88;
-    if (packet->count < ArcadeModes[HubArcadeEntries[1].index].target) {
+    packet = object->coin_packet;
+    if (packet->coins < ArcadeModes[HubArcadeEntries[1].index].target) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);
-    object = (ArcPlayer *)Player[0];
-    if (object != NULL && object->b88 != NULL) {
-      object->b88->count = 0;
+    object = (GameObject_s *)Player[0];
+    if (object != NULL && object->coin_packet != NULL) {
+      object->coin_packet->coins = 0;
     }
-    object = (ArcPlayer *)Player[1];
-    if (object != NULL && object->b88 != NULL) {
-      object->b88->count = 0;
+    object = (GameObject_s *)Player[1];
+    if (object != NULL && object->coin_packet != NULL) {
+      object->coin_packet->coins = 0;
     }
     if (player_index == 0) {
       other = 1;
     } else {
       other = 0;
     }
-    object = (ArcPlayer *)Player[other];
-    if (object != NULL && object->b88 != NULL) {
-      object->b88->f4 = 1.5f;
+    object = (GameObject_s *)Player[other];
+    if (object != NULL && object->coin_packet != NULL) {
+      object->coin_packet->scale = 1.5f;
     }
   } else {
     *score = previous_score;

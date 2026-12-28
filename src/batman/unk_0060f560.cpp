@@ -5,6 +5,7 @@
 #include "../gameapi/screen_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "worldinfo_unk.h"
 
 static f32 NuSinApprox(i32 angle);
 
@@ -12,24 +13,19 @@ struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 i32 GetMenuID();
 #include "unk_0060f560_types.h"
-struct Unk60f560Obj {
-  char pad0[0x12c];
-  char *f12c;
-  char *f130;
-};
 Unk60f560Entry *g_unk00aca90c;
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern char **TTab;
 extern i16 *g_unk00a9581c;
 
-static __forceinline char *Unk60f560Find(Unk60f560Obj *obj) {
+static __forceinline char *Unk60f560Find(WORLDINFO_s *obj) {
   Unk60f560Entry *e = g_unk00aca90c;
   if (e) {
     if (((i8 *)GameCam)[1] >= 0 && ((i8 *)GameCam)[1] < 32) {
       u32 bit = 1 << ((i8 *)GameCam)[1];
       for (; e->key; e++) {
-        if (*(i32 *)&obj->f12c == *e->key && (e->mask & bit) &&
+        if (*(iptr *)&obj->p12c_12c == *e->key && (e->mask & bit) &&
             (i16)e->idx != -1 &&
             (!((u16 *)g_unk00a9581c) || e->idx != *((u16 *)g_unk00a9581c)) &&
             TTab[(i16)e->idx] != 0)
@@ -41,16 +37,16 @@ static __forceinline char *Unk60f560Find(Unk60f560Obj *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0060f560
-char *FUN_0060f560(Unk60f560Obj *obj) {
+char *FUN_0060f560(WORLDINFO_s *obj) {
   char *r = Unk60f560Find(obj);
   if (r)
     return r;
-  char *o = obj->f12c;
+  char *o = obj->p12c_12c;
   u16 i = *(u16 *)(o + 0x60);
   if (i == 0xffff || (((u16 *)g_unk00a9581c) && i == *((u16 *)g_unk00a9581c)) ||
       TTab[(i16)i] == 0) {
-    if (obj->f130) {
-      u16 j = *(u16 *)(obj->f130 + 0x78);
+    if (obj->area_130) {
+      u16 j = *(u16 *)(obj->area_130 + 0x78);
       if (j != 0xffff &&
           (!((u16 *)g_unk00a9581c) || j != *((u16 *)g_unk00a9581c)) &&
           TTab[(i16)j] != 0)
@@ -78,14 +74,14 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 void FUN_0060f640(void) {
   GetMenuID();
   if (g_unk00aca890 > 0.0f) {
-    if ((*(u8 *)(((Unk60f560Obj *)WORLD)->f12c + 0x64) & 0xe0) == 0 &&
-        ((Unk60f560Obj *)WORLD)->f12c != ((char *)TITLES_LDATA) &&
-        ((Unk60f560Obj *)WORLD)->f12c != ((char *)CREDITS_LDATA)) {
-      char *text = FUN_0060f560((Unk60f560Obj *)WORLD);
+    if ((*(u8 *)(((WORLDINFO_s *)WORLD)->p12c_12c + 0x64) & 0xe0) == 0 &&
+        ((WORLDINFO_s *)WORLD)->p12c_12c != ((char *)TITLES_LDATA) &&
+        ((WORLDINFO_s *)WORLD)->p12c_12c != ((char *)CREDITS_LDATA)) {
+      char *text = FUN_0060f560((WORLDINFO_s *)WORLD);
       if (text != 0) {
         f32 s = NuSinApprox((i32)(g_unk00aca890 * 16384.0));
-        if (g_unk00a97d6c.FadeSysFade > 0.0f) {
-          s = (f32)((1.0 - (g_unk00a97d6c.FadeSysFade - 0.0)) * s);
+        if (g_unk00a97d6c.fade > 0.0f) {
+          s = (f32)((1.0 - (g_unk00a97d6c.fade - 0.0)) * s);
         }
         u8 alpha = (u8)(s * 64.0);
         SmartTextEx(text, 0.0f, g_unk00963450, 1.0f,

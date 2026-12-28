@@ -108,32 +108,9 @@ i32 Unk_InlineUser_NuASin_004fbd40(f32 a) { return NuASin(a); }
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
 #include "unk_004395a0_api.h"
+#include "torpedopacket.h"
 
 #include <stddef.h>
-
-// TCS layout, from saga-pc legoapi/items/base/apiobject.h
-typedef struct TORPEDOPACKET { // size 0x88
-  u8 count;                    // 0x00
-  u8 flags;                    // 0x01
-  u8 ricochet_count;           // 0x02
-  u8 pickup_state;             // 0x03
-  u8 target_type;              // 0x04
-  u8 unknown_05[3];            // 0x05
-  f32 pickup_timer;            // 0x08
-  f32 ricochet_time;           // 0x0c
-  f32 steal_timer;             // 0x10
-  u32 pickup_data[5];          // 0x14
-  u32 pickup_flags[5];         // 0x28
-  NUVEC pickup_positions[5];   // 0x3c
-  NUVEC ricochet_position;     // 0x78
-
-  union { // size 0x4 by target_type (TORPEDO_TARGET_*)
-    void *target;
-    struct GIZMOBLOWUP *target_blowup;
-    struct GIZTURRET_s *target_turret;
-    struct gizobstacle_s *target_obstacle;
-  }; // 0x84
-} TORPEDOPACKET;
 
 static TORPEDOPACKET TorpedoPackets[16] = {0};
 
@@ -272,6 +249,14 @@ static nuvec_s *Unk_004fc480(char *obj, u8 type, f32 *radius) {
 
 extern WORLDINFO_s *WORLD;
 #include "../nu2api/numath/numtx.h"
+#include "../gameapi/area_unk.h"
+#include "../gameapi/bolt_unk.h"
+#include "../gameapi/gameapi_types.h"
+#include "../gameapi/bolts_unk_types.h"
+#include "../gameapi/bolttypekw_s.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/gizmoblowup_unk.h"
+#include "../gameapi/gizturretsys_s.h"
 
 // FUNCTION: LEGOBATMAN 0x004fc520
 static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
@@ -281,79 +266,19 @@ static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
       GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj, 1, 0x0b, 1, 0, 1);
       break;
     case 2:
-      GizTurrets_Hit(WORLD, (GIZTURRET_s *)obj, (nuvec_s *)pos, (i32)dir, -1);
+      GizTurrets_Hit(WORLD, (GIZTURRET_s *)obj, (nuvec_s *)pos, (iptr)dir, -1);
       break;
     case 3:
-      GizObstacles_Hit(WORLD, (GIZOBSTACLE_s *)obj, (nuvec_s *)pos, (i32)dir,
+      GizObstacles_Hit(WORLD, (GIZOBSTACLE_s *)obj, (nuvec_s *)pos, (iptr)dir,
                        -1);
       break;
     }
   }
 }
 
-// 0x12c-byte entries of the list at world+0x5230
-struct Unk004fcca0Ent {
-  char pad0[0x58];
-  f32 pos[3]; // 0x58
-  char pad64[0xa0 - 0x64];
-  u32 fa0; // 0xa0
-  u32 fa4; // 0xa4
-  char pada8[0x126 - 0xa8];
-  u16 f126; // 0x126
-  char pad128[0x12c - 0x128];
-};
-// 0x13c-byte entries of the list at world+0x47cc
-struct Unk004fcca0Anim {
-  char pad0[0x1c];
-  char *f1c; // 0x1c, special at +4
-  char pad20[0x108 - 0x20];
-  u32 f108; // 0x108
-  char pad10c[0x13a - 0x10c];
-  u16 f13a; // 0x13a
-};
-struct Unk004fcca0AnimList {
-  Unk004fcca0Anim *items; // 0x00
-  char pad4[4];
-  u16 count; // 0x08
-};
-struct Unk004fcca0World {
-  char pad0[0x12c];
-  u32 f12c; // 0x12c
-  char pad130[0x47cc - 0x130];
-  Unk004fcca0AnimList *anims; // 0x47cc
-  char pad47d0[0x5228 - 0x47d0];
-  i32 count; // 0x5228
-  char pad522c[4];
-  Unk004fcca0Ent *list; // 0x5230
-};
-struct CInfoEntry {
-  char pad0[8];
-  u64 f8; // 0x08
-};
-// 0x1648-byte game objects
-struct Unk004fcca0Info {
-  char pad0[0x24];
-  u8 *f24; // 0x24, byte at +0x144
-};
-struct Unk004fcca0Obj {
-  char pad0[0x54];
-  Unk004fcca0Info *f54; // 0x54
-  char pad58[0x80 - 0x58];
-  f32 pos80[3]; // 0x80
-  char pad8c[0x1fc - 0x8c];
-  u32 f1fc; // 0x1fc
-  char pad200[0x24c - 0x200];
-  i8 f24c; // 0x24c
-  char pad24d[0x257 - 0x24d];
-  u8 f257; // 0x257
-  char pad258[0x9db - 0x258];
-  i8 f9db; // 0x9db
-  char pad9dc[0x1310 - 0x9dc];
-  u32 f1310; // 0x1310
-  char pad1314[0x15b0 - 0x1314];
-  u16 f15b0; // 0x15b0
-  char pad15b2[0x1648 - 0x15b2];
-};
+struct TORPEDOPACKET;
+struct CHARACTERDATA_s;
+struct nupad_s;
 
 // GLOBAL: LEGOBATMAN 0x009364c4
 extern u16 g_unk009364c4;
@@ -378,36 +303,6 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
-struct TorpObj {
-  char pad0[0x50];
-  char *f50; // 0x50
-  char *f54; // 0x54
-  char pad58[0x5c - 0x58];
-  NUVEC position; // 0x5c
-  char pad68[0x80 - 0x68];
-  NUVEC collision_position; // 0x80
-  char pad8c[0x1dc - 0x8c];
-  f32 radius; // 0x1dc
-  char pad1e0[0x1fc - 0x1e0];
-  u32 flags1fc; // 0x1fc
-  char pad200[0x246 - 0x200];
-  u16 angle; // 0x246
-  char pad248[0x24c - 0x248];
-  i8 player_index; // 0x24c
-  char pad24d[0x257 - 0x24d];
-  u8 dead; // 0x257
-  char pad258[0x114c - 0x258];
-  TORPEDOPACKET *packet; // 0x114c
-  char pad1150[0x1306 - 0x1150];
-  i16 lean; // 0x1306
-  char pad1308[0x130c - 0x1308];
-  u8 f130c; // 0x130c
-  char pad130d[0x1323 - 0x130d];
-  u8 f1323; // 0x1323
-  char pad1324[0x15b0 - 0x1324];
-  u16 model; // 0x15b0
-};
-
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00944ffc
@@ -421,11 +316,11 @@ u16 SeekRot(u16 current, u16 target, f32 rate);
 
 // The twin's object is the parameter itself (a local copy changes operand
 // order), but GameObject_s is the shared header's type: view it in place.
-#define object ((TorpObj *)obj)
+#define object ((GameObject_s *)obj)
 
 // FUNCTION: LEGOBATMAN 0x004fc590
 void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
-  TorpObj *player;
+  GameObject_s *player;
   NUVEC position;
   NUVEC direction;
   f32 distance;
@@ -437,119 +332,124 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
   i32 index;
   i32 phase;
 
-  if (object->packet->steal_timer > 0.0f) {
-    object->packet->steal_timer -= FRAMETIME;
-    if (object->packet->steal_timer < 0.0f) {
-      object->packet->steal_timer = 0.0f;
+  if (object->packet_114c->steal_timer > 0.0f) {
+    object->packet_114c->steal_timer -= FRAMETIME;
+    if (object->packet_114c->steal_timer < 0.0f) {
+      object->packet_114c->steal_timer = 0.0f;
     }
   }
 
-  for (index = 0; index < object->packet->count; ++index) {
-    cos_y = NuCosApprox(object->packet->pickup_flags[index]);
-    if (object->model == g_unk009364fc &&
-        *(u32 *)((char *)WORLD + 0x12c) == ((u32)g_unk009ca8c0)) {
-      i32 locator =
-          *(i8 *)(*(char **)(object->f54 + 0x24) + object->f1323 + 0x1ee);
+  for (index = 0; index < object->packet_114c->count; ++index) {
+    cos_y = NuCosApprox(object->packet_114c->pickup_flags[index]);
+    if (object->s15b0 == g_unk009364fc &&
+        WORLD->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
+      i32 locator = *(i8 *)(object->character_data->game_24 +
+                            object->bolt_fire_phase + 0x1ee);
       if (locator >= 0 && *(i32 *)(object->f50 + locator * 4 + 0x14) != 0) {
         position = *(NUVEC *)((char *)object + locator * 0x40 + 0xbc8);
       }
     } else {
-      if (object->model == g_unk00936474) {
-        i32 angle = object->angle + 0x8000;
+      if (object->s15b0 == g_unk00936474) {
+        i32 angle = object->u246 + 0x8000;
         distance = -(object->radius * (f64)1.2f);
-        f64 height = object->collision_position.y;
+        f64 height = object->v80.y;
         position.y =
             (f32)(height -
                   NuSinApprox((i32)(angle * (1.0 / 65536.0) * 360.0)) * 2.0f);
       } else {
         distance = (f32)(index * object->radius * 1.25 + object->radius * 3.0);
         position.y =
-            (f32)(NuSinApprox(object->packet->pickup_flags[index]) * distance +
-                  object->collision_position.y - (f64)0.075f);
+            (f32)(NuSinApprox(object->packet_114c->pickup_flags[index]) *
+                      distance +
+                  object->v80.y - (f64)0.075f);
       }
-      position.x =
-          NuSinApprox(object->packet->pickup_data[index]) * cos_y * distance +
-          object->collision_position.x;
-      position.z =
-          NuCosApprox(object->packet->pickup_data[index]) * cos_y * distance +
-          object->collision_position.z;
+      position.x = NuSinApprox(object->packet_114c->pickup_data[index]) *
+                       cos_y * distance +
+                   object->v80.x;
+      position.z = NuCosApprox(object->packet_114c->pickup_data[index]) *
+                       cos_y * distance +
+                   object->v80.z;
     }
 
-    if (object->packet->pickup_timer < (f64)0.4f &&
-        index + 1 == object->packet->count) {
-      NuVecSub(&direction, &position, &object->packet->pickup_positions[index]);
-      phase = (i32)(-32768.0 * (object->packet->pickup_timer / (f64)0.4f));
+    if (object->packet_114c->pickup_timer < (f64)0.4f &&
+        index + 1 == object->packet_114c->count) {
+      NuVecSub(&direction, &position,
+               &object->packet_114c->pickup_positions[index]);
+      phase = (i32)(-32768.0 * (object->packet_114c->pickup_timer / (f64)0.4f));
       scale = (f32)(1.0 - (NuSinApprox(0x4000 - phase) + 1.0) * 0.5);
       NuVecScale(&direction, &direction, scale);
-      NuVecAdd(&object->packet->pickup_positions[index],
-               &object->packet->pickup_positions[index], &direction);
+      NuVecAdd(&object->packet_114c->pickup_positions[index],
+               &object->packet_114c->pickup_positions[index], &direction);
     } else {
-      object->packet->pickup_positions[index] = position;
+      object->packet_114c->pickup_positions[index] = position;
     }
 
     if (index != 0) {
-      target_z = (u16)object->packet->pickup_data[index - 1];
-      target_y = (u16)object->packet->pickup_flags[index - 1];
+      target_z = (u16)object->packet_114c->pickup_data[index - 1];
+      target_y = (u16)object->packet_114c->pickup_flags[index - 1];
     } else {
-      target_z = NuAngAdd(object->angle, 0x8000);
-      target_y = (u16)-object->lean;
+      target_z = NuAngAdd(object->u246, 0x8000);
+      target_y = (u16)-object->f1306;
     }
-    object->packet->pickup_data[index] =
-        SeekRot((u16)object->packet->pickup_data[index], target_z, 5.0f);
-    object->packet->pickup_flags[index] =
-        SeekRot((u16)object->packet->pickup_flags[index], target_y, 5.0f);
+    object->packet_114c->pickup_data[index] =
+        SeekRot((u16)object->packet_114c->pickup_data[index], target_z, 5.0f);
+    object->packet_114c->pickup_flags[index] =
+        SeekRot((u16)object->packet_114c->pickup_flags[index], target_y, 5.0f);
 
     if (index != 0) {
-      NuVecSub(&direction, &object->packet->pickup_positions[index],
-               &object->packet->pickup_positions[index - 1]);
+      NuVecSub(&direction, &object->packet_114c->pickup_positions[index],
+               &object->packet_114c->pickup_positions[index - 1]);
       GetRotationAngles(&direction, &target_y, &target_z);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x53c),
-          &object->packet->pickup_positions[index - 1], 90, FRAMETIME, target_y,
-          target_z, NULL);
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x53c),
+          &object->packet_114c->pickup_positions[index - 1], 90, FRAMETIME,
+          target_y, target_z, NULL);
     } else {
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x53c),
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x53c),
           &object->position, 90, FRAMETIME,
-          (u16)(object->packet->pickup_flags[0] - 0x4000),
-          (u16)(object->packet->pickup_data[0] - 0x4000), NULL);
+          (u16)(object->packet_114c->pickup_flags[0] - 0x4000),
+          (u16)(object->packet_114c->pickup_data[0] - 0x4000), NULL);
     }
   }
 
-  if ((object->packet->flags & 0x20) == 0 || object->packet->count == 0 ||
-      object->player_index != -1) {
+  if ((object->packet_114c->flags & 0x20) == 0 ||
+      object->packet_114c->count == 0 || object->player_index != -1) {
     return;
   }
 
   for (index = 0; index < 2; ++index) {
-    player = ((TorpObj **)Player)[index];
+    player = ((GameObject_s **)Player)[index];
     if (player == NULL || (player->flags1fc & 0x1000) == 0 ||
         player->dead != 0 || (player->flags1fc & 0x80) == 0 ||
-        (player->f130c & 0x20) != 0) {
+        (player->flags_130c & 0x20) != 0) {
       continue;
     }
-    if (player->packet->count >= 5 || player->packet->steal_timer != 0.0f) {
+    if (player->packet_114c->count >= 5 ||
+        player->packet_114c->steal_timer != 0.0f) {
       continue;
     }
     distance_squared = NuVecXZDistSqr(
-        &object->packet->pickup_positions[object->packet->count - 1],
-        &player->collision_position, &direction);
+        &object->packet_114c->pickup_positions[object->packet_114c->count - 1],
+        &player->v80, &direction);
     if (distance_squared < g_unk00945000 * g_unk00945000) {
-      ((TorpObj **)Player)[index]
-          ->packet
-          ->pickup_positions[((TorpObj **)Player)[index]->packet->count] =
-          object->packet->pickup_positions[object->packet->count - 1];
-      ((TorpObj **)Player)[index]
-          ->packet->pickup_data[((TorpObj **)Player)[index]->packet->count] =
-          object->packet->pickup_data[object->packet->count - 1];
-      ((TorpObj **)Player)[index]
-          ->packet->pickup_flags[((TorpObj **)Player)[index]->packet->count] =
-          object->packet->pickup_flags[object->packet->count - 1];
-      ++((TorpObj **)Player)[index]->packet->count;
-      ((TorpObj **)Player)[index]->packet->pickup_timer = 0.0f;
-      ((TorpObj **)Player)[index]->packet->pickup_state = 1;
-      --object->packet->count;
-      ((TorpObj **)Player)[index]->packet->steal_timer = g_unk00944ffc;
+      ((GameObject_s **)Player)[index]->packet_114c->pickup_positions
+          [((GameObject_s **)Player)[index]->packet_114c->count] =
+          object->packet_114c->pickup_positions[object->packet_114c->count - 1];
+      ((GameObject_s **)Player)[index]
+          ->packet_114c
+          ->pickup_data[((GameObject_s **)Player)[index]->packet_114c->count] =
+          object->packet_114c->pickup_data[object->packet_114c->count - 1];
+      ((GameObject_s **)Player)[index]
+          ->packet_114c
+          ->pickup_flags[((GameObject_s **)Player)[index]->packet_114c->count] =
+          object->packet_114c->pickup_flags[object->packet_114c->count - 1];
+      ++((GameObject_s **)Player)[index]->packet_114c->count;
+      ((GameObject_s **)Player)[index]->packet_114c->pickup_timer = 0.0f;
+      ((GameObject_s **)Player)[index]->packet_114c->pickup_state = 1;
+      --object->packet_114c->count;
+      ((GameObject_s **)Player)[index]->packet_114c->steal_timer =
+          g_unk00944ffc;
       return;
     }
   }
@@ -557,31 +457,31 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
 #undef object
 
 // FUNCTION: LEGOBATMAN 0x004fcca0
-void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
-                   u8 *out_type, u64 mask, Unk004fcca0Obj *self) {
+void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius, u8 *out_type,
+                   u64 mask, GameObject_s *self) {
   void *result;
   u8 type;
   f32 best;
   f32 d;
   i32 i;
-  if (world->count == 0) {
+  if (world->gizmo_blowup_count == 0) {
     return 0;
   }
   result = 0;
   type = 0;
   best = radius;
-  if (self == 0 || self->f24c != -1) {
-    for (i = 0; i < world->count; i++) {
-      Unk004fcca0Ent *e = &world->list[i];
-      if ((e->fa0 & 0x4000) && (e->fa0 & 0x8000) && !(e->fa0 & 1) &&
-          (e->fa0 & 0x800000) && (e->fa4 & 0x1000000)) {
+  if (self == 0 || self->player_index != -1) {
+    for (i = 0; i < world->gizmo_blowup_count; i++) {
+      GIZMOBLOWUP_s *e = &world->gizmo_blowups[i];
+      if ((e->flags & 0x4000) && (e->flags & 0x8000) && !(e->flags & 1) &&
+          (e->flags & 0x800000) && (e->draw_flags & 0x1000000)) {
         if ((e->f126 & 7) == 0 ||
             ((e->f126 & 7) == g_unk009ce590 && mask & 0x4000000000ULL) ||
             ((e->f126 & 7) == g_unk009ce591 && mask & 0x8000000000ULL) ||
             ((e->f126 & 7) == g_unk009ce592 && mask & 0x10000000000ULL) ||
             ((e->f126 & 7) == g_unk009ce593 && mask & 0x20000000000ULL)) {
           nuvec_s tmp;
-          d = NuVecDistSqr((nuvec_s *)e->pos, pos, &tmp);
+          d = NuVecDistSqr((nuvec_s *)e->pos_58, pos, &tmp);
           if (d < best) {
             best = d;
             result = e;
@@ -591,29 +491,29 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
       }
     }
   }
-  Unk004fcca0Obj *p = (Unk004fcca0Obj *)Obj;
+  GameObject_s *p = (GameObject_s *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++, p++) {
-    if ((p->f1fc & 0x1000) && p->f257 == 0) {
-      if (world->f12c == ((u32)g_unk009ca8c0)) {
-        if (self == 0 || self->f15b0 != g_unk009364fc || MiniCutCam != 0 ||
-            p->f24c == -1) {
+    if ((p->flags1fc & 0x1000) && p->dead == 0) {
+      if (world->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
+        if (self == 0 || self->s15b0 != g_unk009364fc || MiniCutCam != 0 ||
+            p->player_index == -1) {
           continue;
         }
-        if ((((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0) {
+        if ((((CHARCONTEXTINFO_s *)CInfo)[p->context_id].flags & 0x8000) != 0) {
           continue;
         }
       } else {
-        if (p == ((Unk004fcca0Obj **)Player)[0] ||
-            p == ((Unk004fcca0Obj **)Player)[1] ||
-            (((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0 ||
-            !(p->f54->f24[0x144] & 0x20) ||
-            (p->f15b0 == g_unk009364c4 && !(p->f1310 & 0x20000000))) {
+        if (p == ((GameObject_s **)Player)[0] ||
+            p == ((GameObject_s **)Player)[1] ||
+            (((CHARCONTEXTINFO_s *)CInfo)[p->context_id].flags & 0x8000) != 0 ||
+            !(p->character_data->f24[0x144] & 0x20) ||
+            (p->s15b0 == g_unk009364c4 && !(p->flags1310 & 0x20000000))) {
           continue;
         }
       }
       {
         nuvec_s tmp;
-        d = NuVecDistSqr((nuvec_s *)p->pos80, pos, &tmp);
+        d = NuVecDistSqr((nuvec_s *)p->pos_80, pos, &tmp);
         if (d < radius && d < best) {
           best = d;
           result = p;
@@ -623,15 +523,16 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
     }
   }
   if (WORLD->area != 0 && world->anims != 0) {
-    Unk004fcca0Anim *q = world->anims->items;
+    GIZTURRET_s *q = world->anims->turrets;
     for (i = 0; i < world->anims->count; i++, q++) {
-      if ((q->f13a & 4) && (q->f13a & 2) && !(q->f13a & 0x30) && q->f1c != 0) {
-        if (self != 0 && self->f15b0 == g_unk009364fc) {
+      if ((q->flags & 4) && (q->flags & 2) && !(q->flags & 0x30) &&
+          q->anim1c != 0) {
+        if (self != 0 && self->s15b0 == g_unk009364fc) {
           if (!MiniCutCam)
             continue;
-        } else if (!(q->f108 & 0x80000))
+        } else if (!(q->flags108 & 0x80000))
           continue;
-        nuvec_s *p = NuSpecialGetDrawPos((nuhspecial_s *)(q->f1c + 4));
+        nuvec_s *p = NuSpecialGetDrawPos((nuhspecial_s *)(q->anim1c + 4));
         if (p != 0) {
           nuvec_s tmp;
           d = NuVecDistSqr(p, pos, &tmp);
@@ -655,56 +556,17 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
 
-struct TorpBoltOwner {
-  char pad0[0x80];
-  NUVEC position; // 0x80
-  char pad8c[0x1dc - 0x8c];
-  f32 bounds_radius; // 0x1dc
-  char pad1e0[0x24c - 0x1e0];
-  i8 player_index; // 0x24c
-  char pad24d[0x964 - 0x24d];
-  f32 f964; // 0x964
-  char pad968[0x114c - 0x968];
-  TORPEDOPACKET *packet; // 0x114c
-};
-struct TorpBolt {
-  char pad0[4];
-  TorpBoltOwner *owner; // 0x04
-  f32 orientation[16];  // 0x08
-  char pad48[0x88 - 0x48];
-  NUVEC position; // 0x88
-  char pad94[0xa0 - 0x94];
-  NUVEC velocity;  // 0xa0
-  NUVEC direction; // 0xac
-  char padb8[0xc8 - 0xb8];
-  f32 time;     // 0xc8
-  f32 speed;    // 0xcc
-  f32 lifetime; // 0xd0
-  char padd4[4];
-  f32 collision_radius; // 0xd8
-  char paddc[0xf0 - 0xdc];
-  i32 target_arg;  // 0xf0
-  u32 target_mask; // 0xf4
-  char padf8[0x108 - 0xf8];
-  NUVEC bounds_min; // 0x108
-  NUVEC bounds_max; // 0x114
-};
-struct TorpBoltType {
-  char pad0[0x14];
-  f32 lifetime; // 0x14
-};
-
 float SeekLinearF(float current, float target, float step);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-struct BoltTypeKw_s *BoltType_FindByName(char *name, struct BTWorld_s *world);
+struct BoltTypeKw_s *BoltType_FindByName(char *name, struct WORLDINFO_s *world);
 // GLOBAL: LEGOBATMAN 0x009450dc
 f32 g_unk009450dc = 10.0f;
 
 // FUNCTION: LEGOBATMAN 0x004fd180
-void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
-  TorpBoltType *type = (TorpBoltType *)BoltType_FindByName(
-      *(char **)bolt, (struct BTWorld_s *)WORLD);
+void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET *packet) {
+  BoltTypeKw_s *type = (BoltTypeKw_s *)BoltType_FindByName(
+      *(char **)bolt, (struct WORLDINFO_s *)WORLD);
   u16 target_y;
   u16 target_x;
   void *target;
@@ -731,9 +593,9 @@ void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
     target_type = packet->target_type;
     target = packet->target;
   } else {
-    target = Unk_004fcca0(
-        (Unk004fcca0World *)WORLD, &bolt->position, range * range, &target_type,
-        *(u64 *)&bolt->target_arg, (Unk004fcca0Obj *)bolt->owner);
+    target = Unk_004fcca0((WORLDINFO_s *)WORLD, &bolt->position, range * range,
+                          &target_type, *(u64 *)&bolt->target_arg,
+                          (GameObject_s *)bolt->owner_4_);
   }
   if (target != NULL) {
     switch (target_type) {
@@ -761,8 +623,8 @@ void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
     f32 travel_time = (f32)(NuVecMag(&delta) / bolt->speed + (f64)0.05f);
     if (bolt->time == 0.0f) {
       bolt->velocity.y = -2.0f;
-    } else if ((!(bolt->time < 0.5f) || bolt->owner == NULL ||
-                !(bolt->owner->f964 <= 0.0f)) &&
+    } else if ((!(bolt->time < 0.5f) || bolt->owner_4_ == NULL ||
+                !(bolt->owner_4_->ledge_body_offset.x <= 0.0f)) &&
                (packet->flags & 0x10) == 0) {
       FindAnglesXY(&bolt->velocity, &current_x, &current_y);
       bolt->velocity.x = 0.0f;
@@ -771,7 +633,7 @@ void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
       delta.y = height;
       NuVecNorm(&delta, &delta);
       FindAnglesXY(&delta, &target_x, &target_y);
-      seek = (f32)((NuCosApprox((i32)(bolt->time / type->lifetime * 16384.0 +
+      seek = (f32)((NuCosApprox((i32)(bolt->time / type->duration * 16384.0 +
                                       32768.0)) +
                     1.0) *
                    (bolt->time * 25.0));
@@ -793,8 +655,8 @@ void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
     packet->target_type = target_type;
   } else if (bolt->time == 0.0f) {
     bolt->velocity.y = (f32)(bolt->velocity.y - 2.0);
-  } else if (!(bolt->time < 0.5f) && bolt->owner != NULL) {
-    NuVecDist(&bolt->owner->position, &bolt->position, &delta);
+  } else if (!(bolt->time < 0.5f) && bolt->owner_4_ != NULL) {
+    NuVecDist(&bolt->owner_4_->v80, &bolt->position, &delta);
     bolt->velocity.y =
         SeekLinearF(bolt->velocity.y, delta.y, FRAMETIME * g_unk009450dc);
   }
@@ -806,10 +668,11 @@ static __inline i16 TorpedoACos(f32 ratio) { return 0x4000 - NuASin(ratio); }
 void *GetTurretTorpedoPacket();
 
 // FUNCTION: LEGOBATMAN 0x004fd630
-void Torpedo_InitRicochet(TorpBolt *bolt, NUVEC *position) {
+void Torpedo_InitRicochet(bolt_s *bolt, NUVEC *position) {
   TORPEDOPACKET *packet;
   if (bolt != NULL &&
-      ((bolt->owner != NULL && (packet = bolt->owner->packet) != NULL) ||
+      ((bolt->owner_4_ != NULL &&
+        (packet = bolt->owner_4_->packet_114c) != NULL) ||
        (packet = (TORPEDOPACKET *)GetTurretTorpedoPacket()) != NULL) &&
       packet->target == NULL) {
     if (packet->ricochet_count > 0) {
@@ -824,7 +687,7 @@ void Torpedo_InitRicochet(TorpBolt *bolt, NUVEC *position) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004fd6b0
-void Torpedo_Ricochet(TorpBolt *bolt, TORPEDOPACKET *packet) {
+void Torpedo_Ricochet(bolt_s *bolt, TORPEDOPACKET *packet) {
   NUVEC axis;
   f32 matrix[16];
   f32 lengths;
@@ -852,7 +715,7 @@ void Torpedo_Ricochet(TorpBolt *bolt, TORPEDOPACKET *packet) {
     NuVecScale(&bolt->velocity, &bolt->velocity, 0.8f);
     bolt->speed = (f32)(bolt->speed * (f64)0.8f);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x2a8), &bolt->position,
+        *(i32 *)(*(char **)&WORLD->effects->entries + 0x2a8), &bolt->position,
         60, FRAMETIME, 0, 0, NULL);
     packet->ricochet_time += FRAMETIME;
     packet->flags |= 0x10;
@@ -866,11 +729,11 @@ void Torpedo_Ricochet(TorpBolt *bolt, TORPEDOPACKET *packet) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004fd8e0
-void TorpedoHitTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
+void TorpedoHitTarget(bolt_s *bolt, TORPEDOPACKET *packet) {
   nuvec_s *target_position;
   NUVEC delta;
   f32 radius;
-  i32 player;
+  iptr player;
   if (packet == NULL) {
     return;
   }
@@ -880,7 +743,7 @@ void TorpedoHitTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
     if (target_position != NULL) {
       NuVecSub((nuvec_s *)&delta, target_position, (nuvec_s *)&bolt->position);
       if (NuVecMagSqr((nuvec_s *)&delta) < radius * radius) {
-        player = bolt->owner != NULL ? bolt->owner->player_index : -1;
+        player = bolt->owner_4_ != NULL ? bolt->owner_4_->player_index : -1;
         FUN_004fc520(packet->target, &bolt->position, (void *)player,
                      packet->target_type);
       }
@@ -889,33 +752,33 @@ void TorpedoHitTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
   packet->flags = 1;
 }
 
-void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet);
+void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET *packet);
 
 // FUNCTION: LEGOBATMAN 0x004fd9a0
 void Unk_004fd9a0(void) {}
 
 // FUNCTION: LEGOBATMAN 0x004fd9b0
-void Unk_004fd9b0(TorpBolt *bolt) {
+void Unk_004fd9b0(bolt_s *bolt) {
   TORPEDOPACKET *packet;
 
-  packet = bolt->owner != NULL && bolt->owner->packet != NULL
-               ? bolt->owner->packet
+  packet = bolt->owner_4_ != NULL && bolt->owner_4_->packet_114c != NULL
+               ? bolt->owner_4_->packet_114c
                : (TORPEDOPACKET *)GetTurretTorpedoPacket();
   if (packet != NULL) {
     HomeNearestTorpTarget(bolt, packet);
     if ((*(u64 *)&bolt->target_arg & 4) == 0) {
-      *(NUVEC *)bolt->padb8 = bolt->position;
+      *(NUVEC *)bolt->f_b8 = bolt->position;
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x004fda20
-void Torpedo_UpdateBolt(TorpBolt *bolt) {
+void Torpedo_UpdateBolt(bolt_s *bolt) {
   TORPEDOPACKET *packet;
   f32 radius;
 
-  packet = bolt->owner != NULL && bolt->owner->packet != NULL
-               ? bolt->owner->packet
+  packet = bolt->owner_4_ != NULL && bolt->owner_4_->packet_114c != NULL
+               ? bolt->owner_4_->packet_114c
                : (TORPEDOPACKET *)GetTurretTorpedoPacket();
   if (packet == NULL) {
     return;
@@ -940,7 +803,7 @@ void Torpedo_UpdateBolt(TorpBolt *bolt) {
     NUVEC points;
     offset.x = offset.y = 0.0f;
     offset.z = bolt->collision_radius * 2.0f;
-    NuVecMtxRotate(&offset, &offset, (numtx_s *)bolt->orientation);
+    NuVecMtxRotate(&offset, &offset, (numtx_s *)bolt->orientation.m_0);
     NuVecSub(&points, &bolt->position, &offset);
     if (!FUN_005eb160((struct bolt_s *)bolt, &points, &bolt->bounds_min,
                       &bolt->bounds_max, bolt->collision_radius, 0)) {
@@ -954,9 +817,9 @@ void Torpedo_UpdateBolt(TorpBolt *bolt) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004fdbc0
-f32 Torpedo_Scale(TorpBolt *bolt) {
-  if (bolt != NULL && bolt->owner != NULL) {
-    f32 scale = bolt->owner->bounds_radius * 8.0;
+f32 Torpedo_Scale(bolt_s *bolt) {
+  if (bolt != NULL && bolt->owner_4_ != NULL) {
+    f32 scale = bolt->owner_4_->radius * 8.0;
     return scale;
   }
   return 3.0f;
@@ -971,28 +834,20 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
 extern GAMECAMERA_s *GameCam;
 
 // FUNCTION: LEGOBATMAN 0x004fdc00
-void FUN_004fdc00(TorpBolt *bolt) {
+void FUN_004fdc00(bolt_s *bolt) {
   TORPEDOPACKET *packet;
-  if (bolt->owner == NULL || (packet = bolt->owner->packet) == NULL) {
+  if (bolt->owner_4_ == NULL ||
+      (packet = bolt->owner_4_->packet_114c) == NULL) {
     packet = (TORPEDOPACKET *)GetTurretTorpedoPacket();
   }
   TorpedoHitTarget(bolt, packet);
   f32 amount = qrand() < 0x8000 ? 0.4f : -0.4f;
   GameCam_Judder(GameCam, amount, 2, NULL);
   NewRumbleAllPlayers(0.7f, 0.0f, 0, 0);
-  AddExplosion(&bolt->position, 0.1f, 0.5f, (GameObject_s *)bolt->owner, -1,
+  AddExplosion(&bolt->position, 0.1f, 0.5f, (GameObject_s *)bolt->owner_4_, -1,
                0x25, -1);
 }
 
-struct Unk004fdce0BoltSys {
-  char pad0[0x18];
-  i32 (*shoot_direction)(char *object, nuvec_s *direction, void *bolt); // 0x18
-};
-struct Unk004fdce0Bolt {
-  char pad0[0xf0];
-  u64 f0; // 0xf0
-  u32 f8; // 0xf8
-};
 struct BTSys_s;
 extern BTSys_s *BoltSys;
 extern i32 g_unk00961c0c;
@@ -1028,41 +883,40 @@ struct Unk004fdce0Obj {
 void FUN_004fdce0(Unk004fdce0Obj *obj) {
   nuvec_s pos;
   f32 m[16];
-  Unk004fdce0Bolt *bolt;
+  bolt_s *bolt;
   u16 angle;
   nuvec_s dir;
   pos = *(nuvec_s *)(obj->f114c + (*(u8 *)obj->f114c + 4) * 0xc);
-  angle =
-      ((Unk004fdce0BoltSys *)BoltSys)->shoot_direction((char *)obj, &dir, 0);
+  angle = ((BTSys_s *)BoltSys)->shoot_direction_18((char *)obj, &dir, 0);
   NuMtxSetRotationYInline(m, angle);
   bolt = 0;
   if (obj->f1600 >= 0) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       obj->f1600, 0);
+    bolt =
+        (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m, obj->f1600, 0);
   } else if (WORLD != 0 && WORLD->area != 0 &&
              (*((u8 *)WORLD->area + 0x7c) & 4) != 0) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c0c, 0);
+    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                              g_unk00961c0c, 0);
   } else if (obj->f15b0 == g_unk009364c0) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c38, 0);
+    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                              g_unk00961c38, 0);
   } else if (obj->f15b0 == g_unk00936474) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c3c, 0);
+    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                              g_unk00961c3c, 0);
   } else if (obj->f15b0 == g_unk0093648c) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c40, 0);
+    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                              g_unk00961c40, 0);
   } else if (obj->f15b0 == g_unk009364c4 || obj->f15b0 == g_unk00936548) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c44, 0);
+    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                              g_unk00961c44, 0);
   }
   if (bolt == 0) {
-    bolt = (Unk004fdce0Bolt *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
-                                       g_unk00961c10, 0);
+    bolt = (bolt_s *)Bolt_Add((BoltObj_s *)obj, &pos, (numtx_s *)m,
+                              g_unk00961c10, 0);
   }
   if (bolt != 0) {
-    bolt->f0 |= 0x400000000ULL;
-    bolt->f8 |= 0x100000;
+    bolt->flags |= 0x400000000ULL;
+    bolt->hit_flags |= 0x100000;
   }
   obj->f114c[0]--;
   obj->f114c[1] |= 2;
@@ -1087,12 +941,8 @@ int Unk_004fdf00(numtx_s *mtx) {
 }
 
 struct nuvec_s;
-struct BTWorld_s;
-struct BoltTypeKw_s {
-  u8 pad0[0x20];
-  f32 scale; // 0x20
-};
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+struct WORLDINFO_s;
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 i32 RotDiff(u16 current, u16 target);
 i32 FUN_0073c990(f64 v);
 
@@ -1119,13 +969,13 @@ extern i32 g_unk00961c40;
 // GLOBAL: LEGOBATMAN 0x00961c44
 extern i32 g_unk00961c44;
 
-struct BoltSlotFind;
-BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
+struct bolt_s;
+bolt_s *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 struct nupad_s;
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00961c0c
 extern i32 g_unk00961c0c;
-struct Owner004919b0;
+struct WORLDINFO_s;
 struct Entry004919b0 {
   char pad0[0x10];
   nuvec_s pos; // 0x10
@@ -1136,7 +986,7 @@ struct Entry004919b0 {
   u8 flags; // 0x2d
   char pad2e[2];
 };
-Entry004919b0 *GizTorpMachine_FindNearest(Owner004919b0 *owner, nuvec_s *pos,
+Entry004919b0 *GizTorpMachine_FindNearest(WORLDINFO_s *owner, nuvec_s *pos,
                                           f32 *out_dist);
 // GLOBAL: LEGOBATMAN 0x0093e824
 extern f32 g_unk0093e824;
@@ -1147,75 +997,18 @@ extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00960ce8
 f32 g_unk00960ce8 = 4.0f;
 
-struct Unk004fe0c0Area {
-  u8 pad00[0x7c];
-  u8 flag7c_0 : 2;
-  u8 flag7c_2 : 1;
-};
+extern iptr VehicleArea;
 
-struct Unk004fe0c0Info {
-  char pad0[4];
-  u8 f4; // 0x04
-  char pad5[0x24 - 5];
-  u8 *f24; // 0x24, byte at +0x144
-};
-struct Unk004fe0c0Obj {
-  char pad0[0x54];
-  Unk004fe0c0Info *f54; // 0x54
-  char pad58[0x5c - 0x58];
-  NUVEC position; // 0x5c
-  char pad68[0x80 - 0x68];
-  NUVEC collision_position; // 0x80
-  char pad8c[0x1fc - 0x8c];
-  union {
-    u32 flags1fc; // 0x1fc
-    struct {
-      u32 flags1fc_low : 7;
-      u32 player_active : 1;
-    };
-  };
-  char pad200[0x24c - 0x200];
-  i8 player_index; // 0x24c
-  char pad24d[0x257 - 0x24d];
-  u8 dead; // 0x257
-  char pad258[0x9db - 0x258];
-  i8 f9db; // 0x9db
-  char pad9dc[0xb6c - 0x9dc];
-  f32 target_timer; // 0xb6c
-  char padb70[0x112c - 0xb70];
-  nupad_s **pad; // 0x112c
-  char pad1130[0x114c - 0x1130];
-  TORPEDOPACKET *packet; // 0x114c
-  char pad1150[0x1208 - 0x1150];
-  f32 cooldown; // 0x1208
-  char pad120c[0x130c - 0x120c];
-  u32 f130c; // 0x130c
-  char pad1310[0x1323 - 0x1310];
-  u8 f1323; // 0x1323
-  char pad1324[0x140c - 0x1324];
-  u32 f140c; // 0x140c
-  char pad1410[0x15b0 - 0x1410];
-  u16 model; // 0x15b0
-  char pad15b2[0x1600 - 0x15b2];
-  i16 bolt_type; // 0x1600
-};
-
-struct Unk004fdfa0Obj {
-  char pad0[0x114c];
-  TORPEDOPACKET *packet; // 0x114c
-  char pad1150[0x15b0 - 0x1150];
-  u16 model; // 0x15b0
-};
-extern i32 VehicleArea;
-
-#define UNK_PLAYER(i) ((Unk004fdfa0Obj *)Player[i])
+#define UNK_PLAYER(i) ((GameObject_s *)Player[i])
 static __forceinline i32 Unk_AnyPlayerTargeting(u16 model) {
-  if (UNK_PLAYER(0) != NULL && UNK_PLAYER(0)->packet != NULL &&
-      UNK_PLAYER(0)->packet->target != NULL && UNK_PLAYER(0)->model == model) {
+  if (UNK_PLAYER(0) != NULL && UNK_PLAYER(0)->packet_114c != NULL &&
+      UNK_PLAYER(0)->packet_114c->target != NULL &&
+      UNK_PLAYER(0)->s15b0 == model) {
     return 1;
   }
-  if (UNK_PLAYER(1) != NULL && UNK_PLAYER(1)->packet != NULL &&
-      UNK_PLAYER(1)->packet->target != NULL && UNK_PLAYER(1)->model == model) {
+  if (UNK_PLAYER(1) != NULL && UNK_PLAYER(1)->packet_114c != NULL &&
+      UNK_PLAYER(1)->packet_114c->target != NULL &&
+      UNK_PLAYER(1)->s15b0 == model) {
     return 1;
   }
   return 0;
@@ -1258,114 +1051,123 @@ static __declspec(noinline) void Unk_004fe0b0(f32 *dst) {
 void Unk_InlineUser_004fe0b0(f32 *dst) { Unk_004fe0b0(dst); }
 
 // FUNCTION: LEGOBATMAN 0x004fe0c0
-void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
-  if (obj->packet == NULL) {
+void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
+  if (obj->packet_114c == NULL) {
     return;
   }
   f32 distance;
-  if (obj->cooldown > 0.0f) {
-    obj->cooldown -= FRAMETIME;
+  if (obj->f1208 > 0.0f) {
+    obj->f1208 -= FRAMETIME;
   }
-  if (obj->bolt_type >= 0 && Bolt_Find(obj->bolt_type, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+  if (obj->s1600 >= 0 && Bolt_Find(obj->s1600, 0, obj) != 0) {
+    obj->packet_114c->flags |= 2;
   } else if (WORLD != 0 && WORLD->area != 0 &&
              (*((u8 *)WORLD->area + 0x7c) & 4) != 0 &&
              Bolt_Find(g_unk00961c0c, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+    obj->packet_114c->flags |= 2;
   } else if (Bolt_Find(g_unk00961c38, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+    obj->packet_114c->flags |= 2;
   } else if (Bolt_Find(g_unk00961c3c, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+    obj->packet_114c->flags |= 2;
   } else if (Bolt_Find(g_unk00961c40, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+    obj->packet_114c->flags |= 2;
   } else if (Bolt_Find(g_unk00961c44, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+    obj->packet_114c->flags |= 2;
   } else if (Bolt_Find(g_unk00961c34, 0, obj) != 0) {
-    obj->packet->flags |= 2;
+    obj->packet_114c->flags |= 2;
   } else {
-    obj->packet->flags &= ~2;
+    obj->packet_114c->flags &= ~2;
   }
   if (fire != 0 &&
-      (obj->f9db == -1 || (((CInfoEntry *)CInfo)[obj->f9db].f8 & 0x20) != 0) &&
-      obj->cooldown <= 0.0f && obj->dead == 0 &&
-      (obj->packet->flags & 2) == 0 && obj->packet->pickup_timer >= (f64)0.4f &&
+      (obj->context_id == -1 ||
+       (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x20) != 0) &&
+      obj->f1208 <= 0.0f && obj->dead == 0 &&
+      (obj->packet_114c->flags & 2) == 0 &&
+      obj->packet_114c->pickup_timer >= (f64)0.4f &&
       (obj->player_index == -1 || (obj->flags1fc & 0x80) != 0) &&
-      obj->packet->count > 0 && obj->packet->pickup_timer >= (f64)0.4f) {
-    if (obj->model == g_unk009364fc &&
-        *(u32 *)((char *)WORLD + 0x12c) == ((u32)g_unk009ca8c0)) {
-      obj->f1323 ^= 1;
+      obj->packet_114c->count > 0 &&
+      obj->packet_114c->pickup_timer >= (f64)0.4f) {
+    if (obj->s15b0 == g_unk009364fc &&
+        WORLD->f12c_12c_ == ((uptr)g_unk009ca8c0)) {
+      obj->bolt_fire_phase ^= 1;
     }
-    GameAudio_PlaySfx(0xc8, &obj->collision_position, 0, 0);
-    NewRumble(*obj->pad, 0.25f, 0);
-    NewBuzzFrames(*obj->pad, 2, 0);
-    obj->f130c |= 0x10000000;
-    obj->cooldown = fire_cooldown;
-    obj->f140c |= 0x8000;
-    obj->packet->ricochet_count = 0;
-    if (obj->player_active && obj->model == g_unk0093648c) {
+    GameAudio_PlaySfx(0xc8, &obj->v80, 0, 0);
+    NewRumble(*obj->f_112c__, 0.25f, 0);
+    NewBuzzFrames(*obj->f_112c__, 2, 0);
+    obj->flags130c |= 0x10000000;
+    obj->f1208 = fire_cooldown;
+    obj->flags140c |= 0x8000;
+    obj->packet_114c->ricochet_count = 0;
+    if (obj->b1fc_1fc.player && obj->s15b0 == g_unk0093648c) {
       Hint_SetComplete(0x1f2);
-    } else if (obj->player_active && obj->model == g_unk00936474) {
+    } else if (obj->b1fc_1fc.player && obj->s15b0 == g_unk00936474) {
       Hint_SetComplete(0x1ed);
-    } else if (obj->player_active && obj->model == g_unk009364c0) {
+    } else if (obj->b1fc_1fc.player && obj->s15b0 == g_unk009364c0) {
       Hint_SetComplete(0x1ee);
-    } else if (obj->player_active && obj->model == g_unk009364c4) {
+    } else if (obj->b1fc_1fc.player && obj->s15b0 == g_unk009364c4) {
       Hint_SetComplete(0x1f0);
     }
   }
-  i32 maximum = obj->model == g_unk00936474 ? 1 : 3;
-  while (obj->packet->count > maximum) {
+  i32 maximum = obj->s15b0 == g_unk00936474 ? 1 : 3;
+  while (obj->packet_114c->count > maximum) {
     if (WORLD != 0 && WORLD->area != 0 &&
-        ((Unk004fe0c0Area *)WORLD->area)->flag7c_2) {
+        ((AREADATA_s *)WORLD->area)->flag7c_2) {
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x2bc),
-          &obj->packet->pickup_positions[obj->packet->count], 30, 0, 0);
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x2bc),
+          &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0,
+          0);
     } else {
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x2a8),
-          &obj->packet->pickup_positions[obj->packet->count], 30, 0, 0);
+          *(i32 *)(*(char **)&WORLD->effects->entries + 0x2a8),
+          &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0,
+          0);
     }
-    --obj->packet->count;
+    --obj->packet_114c->count;
   }
-  if (obj->packet->pickup_timer < (f64)0.4f) {
-    obj->packet->pickup_timer += FRAMETIME;
-    if (obj->packet->pickup_timer >= (f64)0.4f) {
-      obj->packet->pickup_state = 0;
+  if (obj->packet_114c->pickup_timer < (f64)0.4f) {
+    obj->packet_114c->pickup_timer += FRAMETIME;
+    if (obj->packet_114c->pickup_timer >= (f64)0.4f) {
+      obj->packet_114c->pickup_state = 0;
     }
-  } else if (obj->model == g_unk00936474 && (obj->flags1fc & 0x80) != 0 &&
-             obj->cooldown <= 0.0f && obj->dead == 0 &&
-             (obj->packet->flags & 2) == 0 && obj->packet->count < maximum) {
-    obj->packet->pickup_positions[obj->packet->count] = obj->position;
-    ++obj->packet->count;
-    obj->packet->pickup_timer = 0.0f;
+  } else if (obj->s15b0 == g_unk00936474 && (obj->flags1fc & 0x80) != 0 &&
+             obj->f1208 <= 0.0f && obj->dead == 0 &&
+             (obj->packet_114c->flags & 2) == 0 &&
+             obj->packet_114c->count < maximum) {
+    obj->packet_114c->pickup_positions[obj->packet_114c->count] = obj->position;
+    ++obj->packet_114c->count;
+    obj->packet_114c->pickup_timer = 0.0f;
   } else if (Cheat_IsOn(&Cheat[44]) != 0 && (obj->flags1fc & 0x80) != 0 &&
-             obj->cooldown <= 0.0f && obj->dead == 0 &&
-             (obj->packet->flags & 2) == 0 && obj->packet->count < maximum &&
-             (obj->f54->f24[0x144] & 4) != 0) {
-    obj->packet->pickup_positions[obj->packet->count] = obj->position;
-    ++obj->packet->count;
-    obj->packet->pickup_timer = 0.0f;
-    obj->packet->pickup_state = 0;
-  } else if (obj->packet->count < maximum && (obj->f54->f24[0x144] & 4) != 0) {
-    Entry004919b0 *machine = GizTorpMachine_FindNearest(
-        (Owner004919b0 *)WORLD, &obj->collision_position, &distance);
+             obj->f1208 <= 0.0f && obj->dead == 0 &&
+             (obj->packet_114c->flags & 2) == 0 &&
+             obj->packet_114c->count < maximum &&
+             (obj->character_data->f24[0x144] & 4) != 0) {
+    obj->packet_114c->pickup_positions[obj->packet_114c->count] = obj->position;
+    ++obj->packet_114c->count;
+    obj->packet_114c->pickup_timer = 0.0f;
+    obj->packet_114c->pickup_state = 0;
+  } else if (obj->packet_114c->count < maximum &&
+             (obj->character_data->f24[0x144] & 4) != 0) {
+    Entry004919b0 *machine =
+        GizTorpMachine_FindNearest((WORLDINFO_s *)WORLD, &obj->v80, &distance);
     if (machine != NULL && (machine->flags & 1) != 0 &&
         (machine->type == 0 ||
-         (machine->type == 1 && (obj->f54->f4 & 4) == 0) ||
-         (machine->type == 2 && (obj->f54->f4 & 4) != 0))) {
+         (machine->type == 1 && (obj->character_data->flags4 & 4) == 0) ||
+         (machine->type == 2 && (obj->character_data->flags4 & 4) != 0))) {
       if (distance < g_unk0093e824 ||
           ((machine->flags & 8) != 0 && distance < g_unk009c8fe8)) {
         if (distance < g_unk0093e824) {
           machine->flags |= 8;
         }
-        NewRumble(*obj->pad,
+        NewRumble(*obj->f_112c__,
                   (f32)(qrand() * (f64)(1.0f / 65535.0f) * (f64)0.4f), 0);
-        if (obj->packet->count < maximum) {
-          NewBuzz(*obj->pad, 0.1f, 0);
-          obj->packet->pickup_positions[obj->packet->count] = machine->pos;
-          ++obj->packet->count;
+        if (obj->packet_114c->count < maximum) {
+          NewBuzz(*obj->f_112c__, 0.1f, 0);
+          obj->packet_114c->pickup_positions[obj->packet_114c->count] =
+              machine->pos;
+          ++obj->packet_114c->count;
           machine->f1c = 0.0f;
-          obj->packet->pickup_timer = 0.0f;
-          obj->packet->pickup_state = 0;
+          obj->packet_114c->pickup_timer = 0.0f;
+          obj->packet_114c->pickup_state = 0;
         }
       }
       if (distance >= g_unk009c8fe8) {
@@ -1374,92 +1176,92 @@ void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
     }
   }
   Torpedo_UpdateJobbies((struct GameObject_s *)obj);
-  if (obj->packet->count == 0) {
+  if (obj->packet_114c->count == 0) {
     return;
   }
   BoltTypeKw_s *type;
-  if (obj->bolt_type >= 0) {
-    type = BoltType_FindByID(obj->bolt_type, (BTWorld_s *)WORLD);
+  if (obj->s1600 >= 0) {
+    type = BoltType_FindByID(obj->s1600, (WORLDINFO_s *)WORLD);
   } else if (WORLD != 0 && WORLD->area != 0 &&
              (*((u8 *)WORLD->area + 0x7c) & 4) != 0) {
-    type = BoltType_FindByID(g_unk00961c0c, (BTWorld_s *)WORLD);
-  } else if (obj->model == g_unk009364c0) {
-    type = BoltType_FindByID(g_unk00961c38, (BTWorld_s *)WORLD);
-  } else if (obj->model == g_unk00936474) {
-    type = BoltType_FindByID(g_unk00961c3c, (BTWorld_s *)WORLD);
-  } else if (obj->model == g_unk0093648c) {
-    type = BoltType_FindByID(g_unk00961c40, (BTWorld_s *)WORLD);
-  } else if (obj->model == g_unk009364c4 || obj->model == g_unk00936548) {
-    type = BoltType_FindByID(g_unk00961c44, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(g_unk00961c0c, (WORLDINFO_s *)WORLD);
+  } else if (obj->s15b0 == g_unk009364c0) {
+    type = BoltType_FindByID(g_unk00961c38, (WORLDINFO_s *)WORLD);
+  } else if (obj->s15b0 == g_unk00936474) {
+    type = BoltType_FindByID(g_unk00961c3c, (WORLDINFO_s *)WORLD);
+  } else if (obj->s15b0 == g_unk0093648c) {
+    type = BoltType_FindByID(g_unk00961c40, (WORLDINFO_s *)WORLD);
+  } else if (obj->s15b0 == g_unk009364c4 || obj->s15b0 == g_unk00936548) {
+    type = BoltType_FindByID(g_unk00961c44, (WORLDINFO_s *)WORLD);
   } else {
     return;
   }
   if (type == NULL) {
     return;
   }
-  f32 range = *(f32 *)((char *)type + 0x14) * *(f32 *)((char *)type + 0x10);
+  f32 range = type->duration * type->speed;
   range *= range;
   void *target;
   u8 target_type;
-  if ((obj->packet->flags & 2) != 0 && obj->packet->target != NULL) {
-    target = obj->packet->target;
-    target_type = obj->packet->target_type;
+  if ((obj->packet_114c->flags & 2) != 0 && obj->packet_114c->target != NULL) {
+    target = obj->packet_114c->target;
+    target_type = obj->packet_114c->target_type;
   } else {
-    target = Unk_004fcca0((Unk004fcca0World *)WORLD, &obj->position, range,
-                          &target_type, *(u64 *)((char *)type + 0x58),
-                          (Unk004fcca0Obj *)obj);
+    target = Unk_004fcca0((WORLDINFO_s *)WORLD, &obj->position, range,
+                          &target_type, type->flags, (GameObject_s *)obj);
   }
   if (target != NULL) {
-    if (target == obj->packet->target) {
-      f32 timer = obj->target_timer + FRAMETIME;
-      obj->target_timer = timer;
-      if (obj->target_timer > 0.25f) {
-        obj->target_timer = 0.25f;
+    if (target == obj->packet_114c->target) {
+      f32 timer = obj->glow.glow_alpha + FRAMETIME;
+      obj->glow.glow_alpha = timer;
+      if (obj->glow.glow_alpha > 0.25f) {
+        obj->glow.glow_alpha = 0.25f;
       }
-    } else if (!(obj->target_timer > 0.0f) || obj->packet->target == NULL) {
-      obj->packet->target = target;
-      obj->packet->target_type = target_type;
-      obj->target_timer = 0.0f;
+    } else if (!(obj->glow.glow_alpha > 0.0f) ||
+               obj->packet_114c->target == NULL) {
+      obj->packet_114c->target = target;
+      obj->packet_114c->target_type = target_type;
+      obj->glow.glow_alpha = 0.0f;
     } else {
-      f32 timer = obj->target_timer - 2.0f * FRAMETIME;
-      obj->target_timer = timer;
+      f32 timer = obj->glow.glow_alpha - 2.0f * FRAMETIME;
+      obj->glow.glow_alpha = timer;
       if (timer < 0.0f) {
-        obj->target_timer = 0.0f;
+        obj->glow.glow_alpha = 0.0f;
       }
     }
-  } else if ((obj->packet->flags & 6) == 0) {
-    if (obj->target_timer > 0.0f) {
-      f32 timer = obj->target_timer - 2.0f * FRAMETIME;
-      obj->target_timer = timer;
+  } else if ((obj->packet_114c->flags & 6) == 0) {
+    if (obj->glow.glow_alpha > 0.0f) {
+      f32 timer = obj->glow.glow_alpha - 2.0f * FRAMETIME;
+      obj->glow.glow_alpha = timer;
       if (timer < 0.0f) {
-        obj->target_timer = 0.0f;
+        obj->glow.glow_alpha = 0.0f;
       }
     } else {
-      obj->packet->target = NULL;
-      obj->packet->target_type = 0;
+      obj->packet_114c->target = NULL;
+      obj->packet_114c->target_type = 0;
     }
   }
-  if ((obj->flags1fc & 0x80) != 0 && obj->packet->target != NULL &&
-      obj->target_timer > 0.0f) {
+  if ((obj->flags1fc & 0x80) != 0 && obj->packet_114c->target != NULL &&
+      obj->glow.glow_alpha > 0.0f) {
     nuvec_s *position = NULL;
-    switch (obj->packet->target_type) {
+    switch (obj->packet_114c->target_type) {
     case 1:
-      position = (nuvec_s *)((char *)obj->packet->target + 0x58);
+      position = (nuvec_s *)((char *)obj->packet_114c->target + 0x58);
       break;
     case 2:
       position = NuSpecialGetDrawPos(
-          (nuhspecial_s *)(*(char **)((char *)obj->packet->target + 0x1c) + 4));
+          (nuhspecial_s *)(*(char **)((char *)obj->packet_114c->target + 0x1c) +
+                           4));
       break;
     case 3:
-      position = (nuvec_s *)((char *)obj->packet->target + 0x28);
+      position = (nuvec_s *)((char *)obj->packet_114c->target + 0x28);
       break;
     case 4:
-      position = (nuvec_s *)((char *)obj->packet->target + 0x80);
+      position = (nuvec_s *)((char *)obj->packet_114c->target + 0x80);
       break;
     }
     if (position != NULL) {
-      f64 scale = WORLD->area != 0 ? *(f32 *)((char *)WORLD->area + 0xb8)
-                                   : AreaPickupScale;
+      f64 scale = WORLD->area != 0 ? WORLD->area->icon_scale : AreaPickupScale;
       void *message = AddGameMessage("X", position, scale * g_unk00960ce8, 0,
                                      0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
       if (message != NULL) {
@@ -1530,7 +1332,7 @@ void Unk_004fecd0(Unk004fecd0Obj *obj) {
     } else {
       id = g_unk00961c34;
     }
-    bolt = BoltType_FindByID(id, (BTWorld_s *)WORLD);
+    bolt = BoltType_FindByID(id, (WORLDINFO_s *)WORLD);
     scale = bolt ? bolt->scale : 1.0f;
     NuMtxPreScaleU(&matrix, scale);
     if (WORLD->lev_objs[0x68].active && obj->f15b0 == g_unk009364c0) {

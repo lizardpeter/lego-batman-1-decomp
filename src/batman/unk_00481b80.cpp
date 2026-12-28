@@ -17,6 +17,7 @@
 #include "gameobjects_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_0041d1c0_api.h"
+#include "worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00481b80
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -26,14 +27,14 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_00481b80(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 struct UnkBitWorld;
-i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
-i32 NuAToI(const char *s);
+i32 Unk_SetWorldFlagBit(UnkBitWorld *world, uptr index, i32 clear);
+iptr NuAToI(const char *s);
 extern u8 debris_object_switches[];
 
 // FUNCTION: LEGOBATMAN 0x00481bb0
 void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
   i32 visible = 1;
-  i32 id = -1;
+  iptr id = -1;
   for (i32 i = 0; i < count; ++i) {
     char *value = NuStrIStr(params[i], "switch_id");
     if (value != NULL) {
@@ -49,7 +50,7 @@ void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
   if (id != -1) {
     debris_object_switches[id] = visible;
     Unk_SetWorldFlagBit(
-        *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
+        *(UnkBitWorld **)&WorldInfo_CurrentlyActive()->level_progress, id,
         visible);
   }
 }
@@ -58,7 +59,7 @@ void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
 void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
                                   i32 count) {
   i32 visible = 1;
-  i32 id = -1;
+  iptr id = -1;
   for (i32 i = 0; i < count; ++i) {
     char *value = NuStrIStr(params[i], "part_effect_id");
     if (value != NULL) {
@@ -74,31 +75,24 @@ void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
   if (id != -1) {
     debris_object_switches[id] = visible;
     Unk_SetWorldFlagBit(
-        *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
+        *(UnkBitWorld **)&WorldInfo_CurrentlyActive()->level_progress, id,
         visible);
   }
 }
 
-struct Special00481d70 {
-  int a, b, c;
-};
-struct World00481d70 {
-  char pad0[0x140];
-  void *scn140;
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00481d70
 void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
   i32 visible = 1;
-  Special00481d70 special;
+  nuhspecial_s special;
   memset(&special, 0, sizeof(special));
   for (i32 i = 0; i < count; i++) {
     char *s = NuStrIStr(args[i], "name=");
     if (s != 0) {
       s += NuStrLen("name=");
-      NuSpecialFind((nugscn_s *)((World00481d70 *)WORLD)->scn140,
+      NuSpecialFind((nugscn_s *)((WORLDINFO_s *)WORLD)->scn140_140,
                     (nuhspecial_s *)&special, s, 1);
     } else if (NuStrIStr(args[i], "FALSE") != 0) {
       visible = 0;
@@ -148,44 +142,24 @@ struct List00482180 {
   char *entries;
 };
 
-struct Entry00481fa0 {
-  char pad0[0x17];
-  u8 id;
-  u16 f0 : 1;
-  u16 f1 : 1;
-  u16 f2 : 1;
-  u16 f3 : 1;
-  u16 f4 : 3;
-  u16 f7 : 1;
-  char pad1a[0x2c - 0x1a];
-};
-struct List00481fa0 {
-  Entry00481fa0 *first;
-  int b;
-  int count;
-};
-struct World00481fa0 {
-  char pad0[0x5220];
-  List00481fa0 *list;
-};
 struct WORLDINFO_s;
 struct Unk_WorldInfo5220Entry;
 Unk_WorldInfo5220Entry *GizmoPickup_FindByName(WORLDINFO_s *world, char *name);
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00481fa0
 void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
                                    i32 count) {
   i32 i;
-  i32 id = -1;
+  iptr id = -1;
   i32 visible = 1;
-  Entry00481fa0 *pickup = NULL;
+  Unk_WorldInfo5220Entry *pickup = NULL;
   for (i = 0; i < count; ++i) {
     char *value = NuStrIStr(params[i], "name=");
     if (value != NULL) {
       value += NuStrLen("name=");
-      pickup = (Entry00481fa0 *)GizmoPickup_FindByName(
-          (WORLDINFO_s *)((World00481d70 *)WORLD), value);
+      pickup = (Unk_WorldInfo5220Entry *)GizmoPickup_FindByName(
+          (WORLDINFO_s *)((WORLDINFO_s *)WORLD), value);
     } else if ((value = NuStrIStr(params[i], "id=")) != NULL) {
       value += NuStrLen("id") + 1;
       id = NuAToI(value);
@@ -194,22 +168,22 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
     }
   }
   if (pickup != NULL) {
-    pickup->f1 = visible;
-    pickup->f2 = visible;
-    pickup->f7 = visible;
+    pickup->enabled = visible;
+    pickup->visible = visible;
+    pickup->activated = visible;
     return;
   }
   if (id < 0) {
     return;
   }
-  pickup = ((World00481fa0 *)((World00481d70 *)WORLD))->list->first;
+  pickup = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->p5220->list;
   for (i = 0; pickup != NULL &&
-              i < ((World00481fa0 *)((World00481d70 *)WORLD))->list->count;
+              i < ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->p5220->count;
        ++i, ++pickup) {
-    if (pickup->f3 == 0 && pickup->id == id) {
-      pickup->f1 = visible;
-      pickup->f2 = visible;
-      pickup->f7 = visible;
+    if (pickup->collected == 0 && pickup->b17 == id) {
+      pickup->enabled = visible;
+      pickup->visible = visible;
+      pickup->activated = visible;
     }
   }
 }
@@ -313,7 +287,7 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
 i32 FUN_0073c990(f32 v);
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00482510
 void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
@@ -366,21 +340,21 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
         GizBuildIt_KillParts((GIZBUILDIT_s *)buildit);
     }
   } else if (name != 0) {
-    if (((char *)Player[0]) != 0 &&
-        (*(u32 *)(((char *)Player[0]) + 0x1fc) & 0x1000) &&
-        *(u8 *)(((char *)Player[0]) + 0x257) == 0 &&
-        *(u8 *)(((char *)Player[0]) + 0x3c8) != 0xff) {
-      char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(((char *)Player[0]) + 0x3c8) * 0xa8;
+    if (((char *)Player[0]) != 0 && (Player[0]->flags1fc & 0x1000) &&
+        Player[0]->dead == 0 && Player[0]->b3c8 != 0xff) {
+      char *c =
+          (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 +
+                              0x224)) +
+          Player[0]->b3c8 * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[0], 0);
     }
-    if (((char *)Player[1]) != 0 &&
-        (*(u32 *)(((char *)Player[1]) + 0x1fc) & 0x1000) &&
-        *(u8 *)(((char *)Player[1]) + 0x257) == 0 &&
-        *(u8 *)(((char *)Player[1]) + 0x3c8) != 0xff) {
-      char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(((char *)Player[0]) + 0x3c8) * 0xa8;
+    if (((char *)Player[1]) != 0 && (Player[1]->flags1fc & 0x1000) &&
+        Player[1]->dead == 0 && Player[1]->b3c8 != 0xff) {
+      char *c =
+          (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 +
+                              0x224)) +
+          Player[0]->b3c8 * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[1], 0);
     }
@@ -403,10 +377,6 @@ struct Techno00482aa0 {
 struct Operator00482aa0 {
   u8 pad0[0x9db];
   u8 character_context; // 0x9db
-};
-struct GizWorld00482aa0 {
-  u8 pad0[0x2b0c];
-  void *gizmo_sys; // 0x2b0c
 };
 struct GameObject_s;
 struct GAMEPAD_s;
@@ -496,10 +466,9 @@ void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
     return;
   }
   void **gizmo = (void **)GizmoFindByName(
-      (GIZMOSYS_s *)((GizWorld00482aa0 *)((World00481d70 *)WORLD))->gizmo_sys,
+      (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->gizmo_sys,
       GizmoGetTypeIDByName(
-          (GIZMOSYS_s *)((GizWorld00482aa0 *)((World00481d70 *)WORLD))
-              ->gizmo_sys,
+          (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->gizmo_sys,
           "Techno"),
       techno_name);
   Techno00482aa0 *techno = (Techno00482aa0 *)(gizmo != 0 ? *gizmo : 0);

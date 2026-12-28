@@ -127,12 +127,16 @@ struct ShaderMtlFilterMtl {
   u32 attributes; // 0x40
 };
 
+struct LayerCheck {
+  bool Check(i32 idx);
+};
+
 struct ShaderMtlFilterView {
   ShaderMtlFilterDesc *descriptor; // 0x0
   ShaderMtlFilterMtl *material;    // 0x4
   i32 profile;                     // 0x8
   u8 flags;                        // 0xc
-  u8 padd[0x10 - 0xd];
+  u8 pad_d[0x10 - 0xd];
   u8 variant10;     // 0x10
   u8 unk11;         // 0x11
   u8 normal_path;   // 0x12
@@ -142,10 +146,10 @@ struct ShaderMtlFilterView {
   u8 variant16;     // 0x16
   u8 blended_path;  // 0x17
   i8 target_count;  // 0x18
-  u8 pad19[3];
+  u8 pad_19[0x1c - 0x19];
   i32 parameter; // 0x1c
-  bool LacksVariantAndLayerFlag12() const;
 
+  bool LacksVariantAndLayerFlag12() const;
   u8 HasAniso() const {
     return variant10 != 0 || variant16 != 0 ? 0 : descriptor->layer.aniso;
   }
@@ -293,10 +297,6 @@ public:
   i32 HasEnoughLayers(i32 layer);
 };
 
-struct LayerCheck {
-  bool Check(i32 idx);
-};
-
 struct Unk_0069a060 : ShaderMtlFilterView {
   u8 FUN_0069a060() {
     return variant10 != 0 || variant16 != 0 ? 0 : descriptor->layer.aniso_flip;
@@ -388,7 +388,7 @@ PreNode *ShaderBuilderGen::loadShaderGraph(char *filename, StringBuffer &input_,
   char directory[0x100];
   char path[0x100];
   i32 position = 0;
-  int file = 0;
+  iptr file = 0;
   void *dat = NuDatGet();
   i32 size;
   NuDatSet(0);

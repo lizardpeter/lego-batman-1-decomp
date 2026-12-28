@@ -6,9 +6,15 @@
 #include "nu3d_types.h"
 
 typedef struct vufntchar_s { // size 0xc
-  f32 x;                     // 0x0
-  f32 y;                     // 0x4
-  f32 width;                 // 0x8
+  union {
+    f32 x; // 0x0
+    u32 a; // 0x0
+  };
+  union {
+    f32 y; // 0x4
+    u32 b; // 0x4
+  };
+  f32 width; // 0x8
 } VUFNTCHAR;
 
 struct numtl_s;
@@ -23,11 +29,14 @@ typedef struct nuqfnt_render_data_s { // size 0x58
   f32 y_scale;                        // 0x54
 } NUQFNT_RENDER_DATA;
 
-struct vufnt_s {                              // size 0x4c
-  u8 unknown_0000[6];                         // 0x00
-  u16 flags;                                  // 0x06
-  i32 size;                                   // 0x08
-  i32 glyph_count;                            // 0x0c
+struct vufntchar_s;
+struct vucharidx_s;
+struct vufntchar_s;
+struct vufnt_s { // size 0x4c
+  u8 pad_0[0x6 - 0x0];
+  u16 flags;                                  // 0x6
+  i32 size;                                   // 0x8
+  i32 glyph_count;                            // 0xc
   i32 unicode_count;                          // 0x10
   f32 height;                                 // 0x14
   f32 baseline;                               // 0x18

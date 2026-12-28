@@ -14,10 +14,15 @@ struct _D3DGAMMARAMP;
 struct _D3DMATRIX;
 struct _D3DVERTEXELEMENT9;
 struct tagRECT;
+#ifdef _MSC_VER
 enum _D3DPRIMITIVETYPE;
 enum _D3DTEXTUREFILTERTYPE;
 enum _D3DTEXTURESTAGESTATETYPE;
 enum _D3DTRANSFORMSTATETYPE;
+#else // C++ has no forward declaration of these
+#include <windows.h>
+#include <d3d9types.h>
+#endif
 
 extern "C" void PCDeviceClear(u32 count, const tagRECT *rectangles, u32 flags,
                               u32 colour, f32 depth, u32 stencil);
@@ -84,4 +89,4 @@ extern "C" void PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl);
 
 i32 GetUnk009d08d0(void);
 extern "C" void NuVpSubmit(const void *viewport);
-void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void FUN_005314f0(i32 a, i32 b, iptr c, i32 d, Unk_VtObj2 *o);

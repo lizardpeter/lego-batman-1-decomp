@@ -72,7 +72,7 @@ BGPROC_HANDLER *PcVBlankHandlers;
 // GLOBAL: LEGOBATMAN 0x009d5824
 int nu_current_thread_id;
 // GLOBAL: LEGOBATMAN 0x009d5844
-extern volatile i32 nuapi_forced_frame_time;
+extern volatile iptr nuapi_forced_frame_time;
 
 // FUNCTION: LEGOBATMAN 0x00528760
 i32 BgProcRunHandlers(void) {
@@ -145,7 +145,7 @@ void NuScratchReset(void) { ps2_scratch_free = PS2_SCRATCH_BASE; }
 // FUNCTION: LEGOBATMAN 0x005288b0
 extern "C" void *NuScratchAlloc32(i32 size) {
   u8 *previous = ps2_scratch_free;
-  u8 *allocation = (u8 *)(((u32)ps2_scratch_free + 3) & ~3);
+  u8 *allocation = (u8 *)(((uptr)ps2_scratch_free + 3) & ~3);
   ps2_scratch_free = allocation + ((size + 3) & ~3);
   *(u8 **)ps2_scratch_free = previous;
   ps2_scratch_free += sizeof(previous);
@@ -155,7 +155,7 @@ extern "C" void *NuScratchAlloc32(i32 size) {
 // FUNCTION: LEGOBATMAN 0x005288e0
 void *NuScratchAlloc64(i32 size) {
   u8 *previous = ps2_scratch_free;
-  u8 *allocation = (u8 *)(((u32)ps2_scratch_free + 7) & ~7);
+  u8 *allocation = (u8 *)(((uptr)ps2_scratch_free + 7) & ~7);
   ps2_scratch_free = allocation + ((size + 3) & ~3);
   *(u8 **)ps2_scratch_free = previous;
   ps2_scratch_free += sizeof(previous);
@@ -165,7 +165,7 @@ void *NuScratchAlloc64(i32 size) {
 // FUNCTION: LEGOBATMAN 0x00528910
 void *NuScratchAlloc128(i32 size) {
   u8 *previous = ps2_scratch_free;
-  u8 *allocation = (u8 *)(((u32)ps2_scratch_free + 15) & ~15);
+  u8 *allocation = (u8 *)(((uptr)ps2_scratch_free + 15) & ~15);
   ps2_scratch_free = allocation + ((size + 3) & ~3);
   *(u8 **)ps2_scratch_free = previous;
   ps2_scratch_free += sizeof(previous);
@@ -174,7 +174,8 @@ void *NuScratchAlloc128(i32 size) {
 
 // FUNCTION: LEGOBATMAN 0x00528940
 extern "C" void NuScratchRelease(void) {
-  ps2_scratch_free = *(u8 **)((u32)ps2_scratch_free - sizeof(ps2_scratch_free));
+  ps2_scratch_free =
+      *(u8 **)((uptr)ps2_scratch_free - sizeof(ps2_scratch_free));
 }
 
 // Keeps the header-static copies above alive until their real callers are

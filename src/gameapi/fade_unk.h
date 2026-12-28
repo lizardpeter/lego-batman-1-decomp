@@ -104,3 +104,19 @@ public:
   virtual void DrawFade();
   virtual i32 GetFadeType() const;
 };
+
+struct FADETYPE;
+
+// Mac: FadeSystem; starts with the FADEINFO_s handed to every fade.
+struct FadeSystem : FADEINFO_s {
+  void Init();
+  void Draw();
+  void SetStage(char stage);
+  i32 AddFade(FadeBase *fade);
+  i32 SetFade(FADETYPE const &type, u32 frames);
+  void Update();
+
+  FadeBase *fades[7]; // 0x14
+  i32 current;        // 0x30
+  i32 i34;            // 0x34
+};

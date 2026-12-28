@@ -12,6 +12,7 @@
 #include "unk_00528e10_api.h"
 #include "unk_00693bf0_api.h"
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../numath/shaderslotentry.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00694350
@@ -86,12 +87,6 @@ struct ComLike {
   } *vt;
 };
 
-struct Obj00694660 {
-  char pad0[0x5a4];
-  ComLike *a;
-  ComLike *b;
-};
-
 struct D3dxUnknown {
   virtual long __stdcall QueryInterface(const void *iid, void **object);
   virtual u32 __stdcall AddRef();
@@ -102,7 +97,7 @@ struct D3dxBuffer : public D3dxUnknown {
 };
 struct ID3DXConstantTable : public D3dxUnknown {};
 
-typedef struct nushaderobject_s NUSHADEROBJECT;
+typedef struct NuShaderObject NUSHADEROBJECT;
 struct IDirect3DVertexShader9;
 struct IDirect3DPixelShader9;
 struct PCShaderObjectView {
@@ -241,7 +236,7 @@ void PCShaderObjectInitHLSLPc(NUSHADEROBJECT *shader, const u32 *key, i32 index,
 }
 
 // FUNCTION: LEGOBATMAN 0x00694660
-void FUN_00694660(Obj00694660 *o) {
+void FUN_00694660(ShaderSlotEntry *o) {
   NudxFw_D3DBeginCriticalSection();
   if (o->a) {
     o->a->vt->release(o->a);
@@ -695,7 +690,7 @@ void ShaderManagerHLSL::AdaptDescriptor(AdaptDesc *desc,
   }
   desc->flags &= 0xffbfffff;
   desc->layer_flags &= 0xfffdffff;
-  switch (*(i32 *)((char *)gen + 0xc70)) {
+  switch (gen->interpretor.version) {
   case 3:
     desc->flags &= 0xff77dffb;
     desc->layer_flags &= 0xe7fadffb;
@@ -830,7 +825,7 @@ bool ShaderManagerHLSL::CreateShader(ShaderMtlDescFilter *filter, bool c,
   i32 pixel_length = b1.len;
   PCShaderObjectInitHLSLPc((NUSHADEROBJECT *)slot, &key2, key, b0.data, b0.len,
                            b1.data != NULL ? b1.data : NULL, pixel_length,
-                           *(i32 *)((char *)gen + 0xc70));
+                           gen->interpretor.version);
   struct Bits {
     u32 b0 : 1;
     u32 b1 : 1;

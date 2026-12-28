@@ -5,7 +5,7 @@
 
 struct GameObject_s;
 struct EXPLOSION;
-struct Unk415bc0Obj;
+struct GameObject_s;
 struct nuvec_s;
 
 i32 PlayerItems_GetSlotValue(GameObject_s *obj, i32 fallback);

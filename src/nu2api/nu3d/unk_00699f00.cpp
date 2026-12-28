@@ -65,7 +65,11 @@ struct Unk_0069a060 {
 // FUNCTION: LEGOBATMAN 0x00699f20
 void StringBuffer::append(const char *s) { append(s, strlen(s)); }
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 
 // FUNCTION: LEGOBATMAN 0x00699f50
 void StringBuffer::append(i32 v) {
@@ -482,7 +486,7 @@ ShaderBuilderGen::ShaderBuilderGen(VirtualStackAllocator &memory, int lang)
   debug_directory[0] = 0;
 }
 
-extern "C" char *strncpy(char *, const char *, unsigned);
+extern "C" char *strncpy(char *, const char *, size_t);
 
 // FUNCTION: LEGOBATMAN 0x0069a6b0
 PreNode *
@@ -561,14 +565,18 @@ void ShaderBuilderGen::buildShaderCode(const ShaderMtlDescFilter *filter,
 // FUNCTION: LEGOBATMAN 0x0069a950
 void Unk_0069a950(void) {}
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *, const char *, ...);
+#else
+#include <stdio.h>
+#endif
 
 // FUNCTION: LEGOBATMAN 0x0069a960
 void ShaderBuilderGen::printFile(char *suffix, const char *name,
                                  const char *data, i32 size) {
   char path[0x100];
   sprintf(path, "%s\\%s%s", debug_directory, name, suffix);
-  i32 file = NuFileOpen(path, 1);
+  iptr file = NuFileOpen(path, 1);
   if (file != 0) {
     NuFileWrite(file, (void *)data, size);
     NuFileClose(file);

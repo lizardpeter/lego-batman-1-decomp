@@ -6,9 +6,10 @@
 
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nuvuvectype.h"
+#include "anim_unk.h"
 
 struct nuvec_s;
-struct Unk672870Vec;
+struct Unk672870Al;
 
 enum MenuItemType {
   MENUITEM_HAT,
@@ -30,12 +31,72 @@ enum MenuItemType {
   MENUITEM_NONE
 };
 
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct Cat006111a0;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct Special006118e0;
+struct Cat006111a0;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct CustomPiece00610360;
+struct Cat006111a0;
+struct Cat006111a0;
+struct CustomPiece00610360;
+struct Special006118e0;
+struct CustomPiece00610360;
+struct CustomSet00963510;
 // What Configure reads; only what the methods of CustomiserInternal use.
 struct CustomiserData {
-  char pad0[0x2c];
-  void *pieces[11]; // 0x2c, by set
-  i32 counts[11];   // 0x58
-  i16 ids[2];       // 0x84, the two characters
+  union {
+    Cat006111a0 *cats[11];               // 0x0
+    CustomSet00963510 *categories_0[11]; // 0x0
+  };
+  union {
+    void *pieces[11];         // 0x2c, by set
+    CustomPiece00610360 *t2c; // 0x2c
+    struct {
+      CustomPiece00610360 *t[1]; // 0x2c
+      CustomPiece00610360 *t30;  // 0x30
+      CustomPiece00610360 *t34;  // 0x34
+    };
+    CustomPiece00610360 *tab[11]; // 0x2c
+    char *tbl[11];                // 0x2c
+    struct {
+      u8 pad_2c[0x38 - 0x2c];
+      Special006118e0 *specials; // 0x38
+    };
+  };
+  i32 counts[11]; // 0x58
+  union {
+    i16 ids[2]; // 0x84, the two characters
+    i16 a;      // 0x84
+    struct {
+      u16 f84; // 0x84
+      i16 b;   // 0x86
+    };
+  };
+  union {
+    ANIMPACKET_s animation_packets[2]; // 0x88
+    char anim[2][0x48];                // 0x88
+  };
+  i32 texture_ids[2][11]; // 0x118
+  i8 locator_indices[12]; // 0x170
+  union {
+    u8 ids_17c[11];       // 0x17c
+    i8 layer_indices[12]; // 0x17c
+  };
+  f32 mtx[40][16];       // 0x188
+  u8 animation_state[2]; // 0xb88
+  u8 pad_b8a[0xb8c - 0xb8a];
+  f32 f_b8c[2]; // 0xb8c
+  u8 pad_b94[0xda4 - 0xb94];
+  i16 default_pieces[2][12]; // 0xda4
+  f32 vx[11];                // 0xdd4
+  f32 vy[11];                // 0xe00
+  f32 vz[11];                // 0xe2c
 };
 
 struct CustomPieceAnim;
@@ -62,7 +123,7 @@ public:
   void UpdateCustomPieceAnim(CustomPieceAnim *anim, u16 minimum, u16 maximum);
   void PieceConfig(struct Out00672220 *piece, struct Obj00672220 *parser);
   i32 IsPieceCharacterAvailable(struct Entry672270 *piece);
-  u32 GetPartsExtraLayerBits(u16 *idx, i32 sel, i32 unused, i32 mode);
+  u32 GetPartsExtraLayerBits(u16 *idx, i32 sel, iptr unused, i32 mode);
   i32 MenuVisibleItemType(i32 n) const;
   i32 MenuVisibleItemCount() const;
   i32 GetCharacterPlayerId(i32 character);
@@ -71,9 +132,9 @@ public:
   i32 MenuGetCurrentItemType(i32 character);
   void MenuUpdateTurntable(i32 character);
   char *MenuGetItemName(MenuItemType type);
-  void MenuGetCameraToItemAxes(Unk672870Vec *pos, Unk672870Vec *fwd,
-                               Unk672870Vec *right, Unk672870Vec *up);
-  void MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value, i32 type);
+  void MenuGetCameraToItemAxes(Unk672870Al *pos, Unk672870Al *fwd,
+                               Unk672870Al *right, Unk672870Al *up);
+  void MenuDrawCurrentItemWidget(Unk672870Al *pos, f32 value, i32 type);
   void GetActiveWeirdoIndex(i32 *index, i32 *count);
   i32 GetNextMode(i32 character);
   i32 IsPieceLoaded(i32 set, i32 piece);

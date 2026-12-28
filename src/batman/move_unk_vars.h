@@ -6,7 +6,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct AREADATA_s;
-struct Unk4cd9a0Area;
+struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca8d8
 extern AREADATA_s *g_unk009ca8d8;
 

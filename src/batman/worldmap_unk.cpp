@@ -21,6 +21,7 @@
 #include "hub_unk_api.h"
 #include "levels_unk_api.h"
 #include "worldmap_unk_vars.h"
+#include "../gameapi/characterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00518430
@@ -59,25 +60,6 @@ struct WMBEACON_s {
   f32 elapsed;                // 0x08
   f32 duration;               // 0x0c
   i32 cycles;                 // 0x10
-};
-
-// Raw views for UpdatePlayerCharacterIcons.
-struct WMCHARMODEL_s {
-  u8 pad00[0xc];
-  char *file; // 0x0c
-  u8 pad10[0x16 - 0x10];
-  i16 icon; // 0x16
-};
-
-struct WMPLAYER_s {
-  u8 pad00[0x54];
-  WMCHARMODEL_s *p54; // 0x54
-};
-
-struct WMCDATA_s {
-  u8 pad00[0x16];
-  i16 icon; // 0x16
-  u8 pad18[0x48 - 0x18];
 };
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -574,11 +556,13 @@ void WorldMap::UpdateOverallMode() {
 // FUNCTION: LEGOBATMAN 0x00518aa0
 void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
-    if (((WMPLAYER_s *)Player[i]) && ((WMPLAYER_s *)Player[i])->p54 &&
-        PlayerID[i] >= 0 && ((WMCDATA_s *)CDataList) &&
-        NuStrIStr(((WMPLAYER_s *)Player[i])->p54->file, "dummychar"))
-      ((WMPLAYER_s *)Player[i])->p54->icon =
-          ((WMCDATA_s *)CDataList)[PlayerID[i]].icon;
+    if (((GameObject_s *)Player[i]) &&
+        ((GameObject_s *)Player[i])->character_data && PlayerID[i] >= 0 &&
+        ((CHARACTERDATA_s *)CDataList) &&
+        NuStrIStr(((GameObject_s *)Player[i])->character_data->name,
+                  "dummychar"))
+      ((GameObject_s *)Player[i])->character_data->icon_model =
+          ((CHARACTERDATA_s *)CDataList)[PlayerID[i]].icon_model;
   }
 }
 
@@ -905,7 +889,7 @@ extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 // GLOBAL: LEGOBATMAN 0x00945f64
 char *g_unk00945f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5",
                           "dummychar_1", "dummychar_2", "dummychar_3"};
-i32 Episode_CountOpenAreas(i32 episode, i32 filter);
+i32 Episode_CountOpenAreas(iptr episode, i32 filter);
 
 // FUNCTION: LEGOBATMAN 0x0051b540
 void WorldMap::Update(f32 dt) {
@@ -960,13 +944,12 @@ void WorldMap::Update(f32 dt) {
   if (((char *)WORLD) != 0) {
     char *obj = obj9bc;
     if (obj == 0) {
-      obj = (char *)GetNamedGameObject(
-          (AISYS_s *)*(AISYS_s **)(((char *)WORLD) + 0x2bf8),
-          g_unk00945f64[episode_id]);
+      obj = (char *)GetNamedGameObject((AISYS_s *)WORLD->aiSys2bf8,
+                                       g_unk00945f64[episode_id]);
     }
     obj9bc = obj;
-    if (obj != 0 && *(char **)(obj + 0x54) != 0 &&
-        *(i32 *)(*(char **)(obj + 0x54) + 0x24) != 0) {
+    if (obj != 0 && ((GameObject_s *)obj)->character_data_54_ != 0 &&
+        *(iptr *)&((GameObject_s *)obj)->character_data->cfg != 0) {
       if (Episode_CountOpenAreas(episode_id, -1) != 0) {
         obj9bc[0x9ed] &= 0xfd;
       } else {

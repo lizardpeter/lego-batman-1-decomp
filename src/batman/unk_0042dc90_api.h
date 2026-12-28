@@ -4,12 +4,12 @@
 #include "../nu2api/nucore/common.h"
 
 struct AISYS_s;
-struct Unk0042AiSys;
-struct Unk42de40;
+struct AISYS_s;
+struct Unk42def0B;
 struct Unk42e480;
 
 void Players_Init(void);
 void InitAICreatures(AISYS_s *system);
-void DropInOutCode(Unk42de40 *o);
+void DropInOutCode(Unk42def0B *o);
 f32 FUN_0042e480(Unk42e480 *o);
 i32 PlayersDropInOut(void);

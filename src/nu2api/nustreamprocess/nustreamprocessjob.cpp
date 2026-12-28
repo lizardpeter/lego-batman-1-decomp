@@ -49,7 +49,7 @@ u32 GetJobArguments(_NuStreamProcessArgument **&dst,
   for (u32 i = 0; i < n; i++) {
     dst[i]->data = (i32)dst[i]->source;
     if (dst[i]->local_offset) {
-      dst[i]->local_offset = dst[i]->local_offset + (i32)dst[i];
+      dst[i]->local_offset = dst[i]->local_offset + (iptr)dst[i];
     }
   }
   return n;

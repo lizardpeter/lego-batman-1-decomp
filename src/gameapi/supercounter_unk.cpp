@@ -21,49 +21,32 @@
 #include "gameobjects_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizturret_unk_api.h"
+#include "area_unk.h"
+#include "pickuplevellist_s.h"
+#include "sc_mini.h"
+#include "supercounter.h"
 
-struct LEVELDATA;
-struct AREADATA;
+struct LEVELDATA_s;
+struct AREADATA_s;
 
-struct LEVELDATA;
-struct AREADATA;
+struct LEVELDATA_s;
+struct AREADATA_s;
 
-struct LEVELDATA;
-struct AREADATA;
+struct LEVELDATA_s;
+struct AREADATA_s;
 
-struct LEVELDATA;
-struct AREADATA;
+struct LEVELDATA_s;
+struct AREADATA_s;
 
-struct LEVELDATA;
-struct AREADATA;
+struct LEVELDATA_s;
+struct AREADATA_s;
 
-struct LEVELDATA;
-struct AREADATA;
+struct LEVELDATA_s;
+struct AREADATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00652240
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
-
-typedef struct SUPERCOUNTER_PICKUP {
-  u8 pad0[0x14];
-  char name[8];   // 0x14
-  char gizmo[16]; // 0x1c
-  i16 level;      // 0x2c
-  i16 character;  // 0x2e
-  u8 at_object;   // 0x30
-  i8 area;        // 0x31
-  u8 pad32[2];
-} SUPERCOUNTER_PICKUP;
-
-typedef struct SUPERCOUNTER {
-  SUPERCOUNTER_PICKUP pickups[25];
-  u16 count;     // 0x514
-  u16 collected; // 0x516
-  u8 field_518;  // 0x518
-  u8 field_519;  // 0x519
-  u8 field_51a;  // 0x51a
-  u8 pad51b;
-} SUPERCOUNTER;
 
 // FUNCTION: LEGOBATMAN 0x00652260
 void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {
@@ -75,7 +58,7 @@ void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {
 
 // FUNCTION: LEGOBATMAN 0x00652290
 i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
-  i32 index;
+  iptr index;
   if (NuStrICmp(parser->word_buf, "supercounter_end") == 0) {
     return (counter->count > 0) + 1;
   }
@@ -90,12 +73,12 @@ i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
       while (NuFParGetWord(parser) != 0) {
         if (NuStrICmp(parser->word_buf, "in_level") == 0) {
           if (NuFParGetWord(parser) != 0 &&
-              (LEVELDATA *)Level_FindByName(parser->word_buf, &index) != 0) {
+              (LEVELDATA_s *)Level_FindByName(parser->word_buf, &index) != 0) {
             counter->pickups[counter->count].level = index;
           }
         } else if (NuStrICmp(parser->word_buf, "in_area") == 0) {
           if (NuFParGetWord(parser) != 0 &&
-              (AREADATA *)Area_FindByName(parser->word_buf, &index) != 0) {
+              (AREADATA_s *)Area_FindByName(parser->word_buf, &index) != 0) {
             counter->pickups[counter->count].area = index;
           }
         } else if (NuStrICmp(parser->word_buf, "draw_at_gizmo") == 0) {
@@ -144,30 +127,12 @@ struct SC_PICKUP {
   i16 level_index;
   u8 pad1a[0x34 - 0x2e];
 };
-struct SC_COUNTER {
-  u8 pad0[0x514];
-  u16 pickup_count;
-};
-struct SC_WORLD {
-  u8 pad0[0x124];
-  i32 area_index;
-};
-struct SC_MINI {
-  char name[8];
-  i16 level;
-  i16 pad;
-};
-struct SC_LEVELSAVE {
-  char minikit_names[10][8];
-  u8 minikit_count;
-  u8 pad51[3];
-};
 struct PICKUPLEVELLIST_s;
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 struct SC_AREA {
   u8 pad0[0x87];
   u8 super_counter_count;
-  SC_COUNTER *super_counters;
+  SUPERCOUNTER *super_counters;
 };
 struct SC_WORLD2 {
   u8 pad0[0x120];
@@ -177,15 +142,10 @@ struct SC_WORLD2 {
 };
 
 struct SCElem51c {
-  char pad0[0x516];
-  u16 f516;
-  char pad518[0x51c - 0x518];
-};
-struct SCArea {
-  char pad0[0x87];
-  u8 count;
-  SCElem51c *elems;
-  char pad8c[0xbc - 0x8c];
+  char pad0[0x516]; // 0x0
+  u16 f516;         // 0x516
+  u8 pad_518[0x51b - 0x518];
+  u8 flags; // 0x51b
 };
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
@@ -193,18 +153,18 @@ extern AREADATA_s *ADataList;
 // FUNCTION: LEGOBATMAN 0x00652620
 void SuperCounters_Reset(i32 area) {
   i32 i;
-  if (area != -1 && ((SCArea *)ADataList)[area].elems != 0) {
-    for (i = 0; i < ((SCArea *)ADataList)[area].count; i++) {
-      ((SCArea *)ADataList)[area].elems[i].f516 = 0;
+  if (area != -1 && ((AREADATA_s *)ADataList)[area].elems != 0) {
+    for (i = 0; i < ((AREADATA_s *)ADataList)[area].super_counter_count; i++) {
+      ((AREADATA_s *)ADataList)[area].elems[i].f516 = 0;
     }
   }
 }
 
-struct Unk652680Gizmo;
+struct GIZMO_s;
 
 struct SCInitItem {
-  Unk652680Gizmo *gizmo;
-  Unk652680Gizmo *other;
+  GIZMO_s *gizmo;
+  GIZMO_s *other;
   i32 special[3];
   char name[8];
   char other_name[0x14];
@@ -241,13 +201,13 @@ void SuperCounters_FixUpGizmos(u8 *wp) {
     SCInitItem *pickup = world->area->counters[counter_index].items;
     for (i32 index = 0; index < world->area->counters[counter_index].count;
          ++index, ++pickup) {
-      pickup->gizmo = (Unk652680Gizmo *)GizmoFindByName(
-          (GIZMOSYS_s *)world->gizmo_sys, -1, pickup->name);
+      pickup->gizmo = (GIZMO_s *)GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
+                                                 -1, pickup->name);
       pickup->other = NULL;
       memset(&pickup->special, 0, sizeof(pickup->special));
       if (pickup->other_name[0] != '\0') {
         if (pickup->is_special == 0) {
-          pickup->other = (Unk652680Gizmo *)GizmoFindByName(
+          pickup->other = (GIZMO_s *)GizmoFindByName(
               (GIZMOSYS_s *)world->gizmo_sys, -1, pickup->other_name);
         } else {
           NuSpecialFind((nugscn_s *)world->scene,
@@ -261,6 +221,10 @@ void SuperCounters_FixUpGizmos(u8 *wp) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "gameobject_unk.h"
+#include "../batman/worldinfo_unk.h"
+#include "../batman/gamecamera_s.h"
+#include "gizaimessage_s.h"
 struct SCPickupView {
   u8 pad0[4];
   void *position_gizmo;
@@ -277,14 +241,6 @@ struct SCCounterView {
   u16 pickup_count;
   u16 collected_count;
   u8 red, green, blue;
-};
-struct SCCamView {
-  u8 pad0[0x11c];
-  nuvec_s position;
-};
-struct SCWorldView {
-  u8 pad0[0x2b0c];
-  void *gizmo_sys;
 };
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
@@ -322,7 +278,7 @@ struct SCFWorld {
 // FUNCTION: LEGOBATMAN 0x00652780
 u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
                              u8 **out) {
-  SCFArea *area = *(SCFArea **)(world + 0x130);
+  SCFArea *area = *(SCFArea **)&((WORLDINFO_s *)world)->area;
   u8 *counter;
   if (area == 0 || (counter = area->counters) == 0) {
     if (out) {
@@ -333,10 +289,11 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
   f32 best = 1e9f;
   u8 *best_counter = 0;
   u8 *best_pickup = 0;
-  for (i32 i = 0; i < (i32)(*(SCFArea **)(world + 0x130))->count; i++) {
+  for (i32 i = 0; i < (i32)(*(SCFArea **)&((WORLDINFO_s *)world)->area)->count;
+       i++) {
     u8 *p = counter;
     for (i32 j = 0; j < *(u16 *)(counter + 0x514); j++) {
-      if (*(i16 *)(p + 0x2c) == *(i32 *)(world + 0x120) &&
+      if (*(i16 *)(p + 0x2c) == ((WORLDINFO_s *)world)->level_idx &&
           *(void **)p == gizmo) {
         void *target = *(void **)(p + 4);
         if (target == 0) {
@@ -345,7 +302,7 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
           }
           return counter;
         }
-        void *pos = GizmoGetPos((GIZMOSYS_s *)*(void **)(world + 0x2b0c),
+        void *pos = GizmoGetPos((GIZMOSYS_s *)((WORLDINFO_s *)world)->gizmo_sys,
                                 (GIZMO_s *)target);
         if (pos) {
           f32 d = NuVecDistSqr((nuvec_s *)position, (nuvec_s *)pos, 0);
@@ -371,11 +328,11 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
                                       SCGizmoPickup *gizmo_pickup) {
   nuvec_s position;
   if (Players_AveragePos(&position, NULL) == 0) {
-    position = ((SCCamView *)GameCam)->position;
+    position = ((GAMECAMERA_s *)GameCam)->position;
   }
   SCPickupView *pickup;
   SCCounterView *counter = (SCCounterView *)SuperCounters_FindPickup(
-      (u8 *)((SCWorldView *)WORLD), gizmo, &position, (u8 **)&pickup);
+      (u8 *)((WORLDINFO_s *)WORLD), gizmo, &position, (u8 **)&pickup);
   if (counter != NULL) {
     gizmo_pickup->flags &= (u16)~6;
     if (counter->collected_count < counter->pickup_count) {
@@ -387,7 +344,7 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
       void *special;
       if (pickup->position_gizmo != NULL) {
         message_position = (nuvec_s *)GizmoGetPos(
-            (GIZMOSYS_s *)((SCWorldView *)WORLD)->gizmo_sys,
+            (GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmo_sys,
             (GIZMO_s *)pickup->position_gizmo);
       } else if (special = &pickup->position_special,
                  NuSpecialExistsFn((nuhspecial_s *)special) != 0) {
@@ -404,15 +361,15 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
 }
 
 // FUNCTION: LEGOBATMAN 0x006529f0
-SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
-                                              SC_PICKUP **pickup_out) {
+SUPERCOUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
+                                                SC_PICKUP **pickup_out) {
   if (world->area != NULL && world->area->super_counters != NULL) {
-    SC_COUNTER *counter = world->area->super_counters;
+    SUPERCOUNTER *counter = world->area->super_counters;
     for (i32 counter_index = 0;
          counter_index < world->area->super_counter_count;
-         ++counter_index, counter = (SC_COUNTER *)((u8 *)counter + 0x51c)) {
+         ++counter_index, counter = (SUPERCOUNTER *)((u8 *)counter + 0x51c)) {
       SC_PICKUP *pickup = (SC_PICKUP *)counter;
-      for (i32 pickup_index = 0; pickup_index < counter->pickup_count;
+      for (i32 pickup_index = 0; pickup_index < counter->count;
            ++pickup_index, ++pickup) {
         if (pickup->level_index == world->level_idx &&
             NuStrICmp(pickup->name, name) == 0) {
@@ -433,14 +390,14 @@ SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
 
 // FUNCTION: LEGOBATMAN 0x00652ab0
 i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
-  SC_COUNTER *counter = (SC_COUNTER *)counter_;
-  SC_WORLD *world = (SC_WORLD *)world_;
+  SUPERCOUNTER *counter = (SUPERCOUNTER *)counter_;
+  WORLDINFO_s *world = (WORLDINFO_s *)world_;
   SC_PICKUP *pickup = (SC_PICKUP *)counter;
   i32 index;
   i32 saved;
-  SC_LEVELSAVE *save;
-  for (index = 0; index < counter->pickup_count; ++index, ++pickup) {
-    if (world->area_index != -1) {
+  PICKUPLEVELLIST_s *save;
+  for (index = 0; index < counter->count; ++index, ++pickup) {
+    if (world->i124 != -1) {
       for (saved = 0; saved < g_unk00aca428; ++saved) {
         if (((SC_MINI *)&g_unk00ad10e0)[saved].level == pickup->level_index &&
             NuStrICmp(((SC_MINI *)&g_unk00ad10e0)[saved].name, pickup->name) ==
@@ -449,10 +406,10 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
         }
       }
     }
-    if (((SC_LEVELSAVE *)g_unk00aca8fc) != NULL) {
-      save = &((SC_LEVELSAVE *)g_unk00aca8fc)[pickup->level_index];
-      for (saved = 0; saved < save->minikit_count; ++saved) {
-        if (NuStrICmp(save->minikit_names[saved], pickup->name) == 0) {
+    if (((PICKUPLEVELLIST_s *)g_unk00aca8fc) != NULL) {
+      save = &((PICKUPLEVELLIST_s *)g_unk00aca8fc)[pickup->level_index];
+      for (saved = 0; saved < save->count; ++saved) {
+        if (NuStrICmp(save->names[saved], pickup->name) == 0) {
           return 1;
         }
       }
@@ -461,29 +418,12 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
   return 0;
 }
 
-struct Item00652b90 {
-  char pad0[0x51b];
-  u8 flags;
-  char pad1[0x51c - 0x51c];
-};
-
-struct Counter00652b90 {
-  char pad0[0x87];
-  u8 count;
-  Item00652b90 *items;
-};
-
-struct Owner00652b90 {
-  char pad0[0x130];
-  Counter00652b90 *counter;
-};
-
 // FUNCTION: LEGOBATMAN 0x00652b90
-void SuperCounters_ResetProcessed(Owner00652b90 *o) {
+void SuperCounters_ResetProcessed(WORLDINFO_s *o) {
   int i;
-  if (o->counter && o->counter->items) {
-    for (i = 0; i < o->counter->count; i++) {
-      o->counter->items[i].flags &= 0xfd;
+  if (o->area && o->area->elems) {
+    for (i = 0; i < o->area->super_counter_count; i++) {
+      o->area->elems[i].flags &= 0xfd;
     }
   }
 }
@@ -502,7 +442,7 @@ struct Unk00653000Obj {
 // FUNCTION: LEGOBATMAN 0x00652bf0
 void SuperCounters_SetFromSave(char *obj, u16 *mask, i32 n) {
   if (obj != NULL && mask != NULL && n >= 1 && n > 0) {
-    u16 *p = (u16 *)(obj + 0x516);
+    u16 *p = &((SUPERCOUNTER *)obj)->collected;
     i32 r = n;
     do {
       if (mask[2] & 1) {
@@ -531,13 +471,6 @@ void SuperCounters_SetFromSave(char *obj, u16 *mask, i32 n) {
 }
 
 extern i32 HIGHGAMEOBJECT;
-struct Obj00652d00 {
-  char pad0[0x1fc];
-  u32 flags;
-  char pad200[0x15b0 - 0x200];
-  i16 type;
-  char pad15b2[0x1648 - 0x15b2];
-};
 struct GameObject_s;
 extern GameObject_s *Obj;
 
@@ -553,10 +486,10 @@ void SuperCounters_TurnOffChars(char *base, u16 *mask, i32 count) {
         i32 v = counter->pickups[i].character;
         if (v != -1) {
           for (i32 j = 0; j < HIGHGAMEOBJECT; j++) {
-            if ((((Obj00652d00 *)Obj)[j].flags & 1) &&
-                ((Obj00652d00 *)Obj)[j].type == v) {
-              ((Obj00652d00 *)Obj)[j].flags &= ~1u;
-              ((Obj00652d00 *)Obj)[j].flags &= ~0x1000u;
+            if ((((GameObject_s *)Obj)[j].flags1fc & 1) &&
+                ((GameObject_s *)Obj)[j].type15b0 == v) {
+              ((GameObject_s *)Obj)[j].flags1fc &= ~1u;
+              ((GameObject_s *)Obj)[j].flags1fc &= ~0x1000u;
             }
           }
         }
@@ -566,28 +499,32 @@ void SuperCounters_TurnOffChars(char *base, u16 *mask, i32 count) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00652e50
-i32 SuperCounter_CharCheck(i32 id1, nuvec_s *pos, i32 id3, char *base,
+i32 SuperCounter_CharCheck(iptr id1, nuvec_s *pos, i32 id3, char *base,
                            char *mask, i32 count) {
   if (pos == NULL || id1 == -1 || id3 == -1 || base == NULL || mask == NULL ||
       count < 1) {
     return 0;
   }
   for (i32 k = 0; k < count; k++, base += 0x51c, mask += 6) {
-    if (*(u16 *)(base + 0x516) < *(u16 *)(base + 0x514)) {
-      for (i32 i = 0; i < *(u16 *)(base + 0x514); i++) {
+    if (((SUPERCOUNTER *)base)->collected < ((SUPERCOUNTER *)base)->count) {
+      for (i32 i = 0; i < ((SUPERCOUNTER *)base)->count; i++) {
         if (*(i16 *)(base + 0x2e + i * 0x34) == id1 &&
             *(i16 *)(base + 0x2c + i * 0x34) == id3) {
           u16 *m = (u16 *)mask;
           if (m == NULL || !(m[i / 16] & (1 << (i % 16)))) {
-            *(u16 *)(base + 0x516) = *(u16 *)(base + 0x516) + 1;
+            ((SUPERCOUNTER *)base)->collected =
+                ((SUPERCOUNTER *)base)->collected + 1;
             m[i / 16] |= (u16)(1 << (i % 16));
-            if (*(u16 *)(base + 0x516) >= *(u16 *)(base + 0x514)) {
-              *(u16 *)(base + 0x516) = *(u16 *)(base + 0x514);
+            if (((SUPERCOUNTER *)base)->collected >=
+                ((SUPERCOUNTER *)base)->count) {
+              ((SUPERCOUNTER *)base)->collected = ((SUPERCOUNTER *)base)->count;
               mask[4] |= 1;
             }
-            AddGameMsgCount(pos, *(u16 *)(base + 0x516), *(u16 *)(base + 0x514),
-                            *(u8 *)(base + 0x518), *(u8 *)(base + 0x519),
-                            *(u8 *)(base + 0x51a), 0.75f);
+            AddGameMsgCount(pos, ((SUPERCOUNTER *)base)->collected,
+                            ((SUPERCOUNTER *)base)->count,
+                            ((SUPERCOUNTER *)base)->field_518,
+                            ((SUPERCOUNTER *)base)->field_519,
+                            ((SUPERCOUNTER *)base)->field_51a, 0.75f);
             GameAudio_PlaySfx(0x76, NULL, 0, 0);
             return 1;
           }
@@ -622,22 +559,27 @@ i32 SuperCounter_AreaCheck(nuvec_s *pos, i32 id, char *base, char *mask,
   }
   {
     for (i32 k = 0; k < count; k++, base += 0x51c, mask += 6) {
-      for (i32 i = 0; i < *(u16 *)(base + 0x514); i++) {
+      for (i32 i = 0; i < ((SUPERCOUNTER *)base)->count; i++) {
         if (*(i8 *)(base + 0x31 + i * 0x34) == id) {
           u16 *m = (u16 *)mask;
           if (m != NULL && (m[i / 16] & (1 << (i % 16)))) {
             return 1;
           }
-          if (*(u16 *)(base + 0x516) < *(u16 *)(base + 0x514)) {
-            *(u16 *)(base + 0x516) = *(u16 *)(base + 0x516) + 1;
+          if (((SUPERCOUNTER *)base)->collected <
+              ((SUPERCOUNTER *)base)->count) {
+            ((SUPERCOUNTER *)base)->collected =
+                ((SUPERCOUNTER *)base)->collected + 1;
             m[i / 16] |= (u16)(1 << (i % 16));
-            if (*(u16 *)(base + 0x516) >= *(u16 *)(base + 0x514)) {
-              *(u16 *)(base + 0x516) = *(u16 *)(base + 0x514);
+            if (((SUPERCOUNTER *)base)->collected >=
+                ((SUPERCOUNTER *)base)->count) {
+              ((SUPERCOUNTER *)base)->collected = ((SUPERCOUNTER *)base)->count;
               mask[4] |= 1;
             }
-            AddGameMsgCount(pos, *(u16 *)(base + 0x516), *(u16 *)(base + 0x514),
-                            *(u8 *)(base + 0x518), *(u8 *)(base + 0x519),
-                            *(u8 *)(base + 0x51a), 0.75f);
+            AddGameMsgCount(pos, ((SUPERCOUNTER *)base)->collected,
+                            ((SUPERCOUNTER *)base)->count,
+                            ((SUPERCOUNTER *)base)->field_518,
+                            ((SUPERCOUNTER *)base)->field_519,
+                            ((SUPERCOUNTER *)base)->field_51a, 0.75f);
             GameAudio_PlaySfx(0x76, NULL, 0, 0);
             return 2;
           }
@@ -666,16 +608,6 @@ void SuperCounters_CompleteAll(SUPERCOUNTER *counters, SUPERCOUNTERSAVE *save,
   }
 }
 
-struct SCMsg {
-  u8 pad0[0x28];
-  f32 f28;
-  u8 b2c;
-  u8 b2d;
-  u8 pad2e[6];
-  u8 b34;
-  u8 pad35;
-  u16 f36;
-};
 struct GIZAIMESSAGESYS_s;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 struct CHARACTERDATA_s;
@@ -694,11 +626,11 @@ void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,
         do {
           if (area != -1) {
             for (i32 j = 0;
-                 j < *((u8 *)((SCArea *)ADataList) + area * 0xbc + 0x85) &&
+                 j < *((u8 *)((AREADATA_s *)ADataList) + area * 0xbc + 0x85) &&
                  found == 0;
                  j++) {
-              if (((i16 *)((u8 *)((SCArea *)ADataList) +
-                           0x60))[area * 0x5e + j] == *(i16 *)(p - 2)) {
+              if ((&((AREADATA_s *)ADataList)->level)[area * 0x5e + j] ==
+                  *(i16 *)(p - 2)) {
                 found = 1;
               }
             }
@@ -716,11 +648,11 @@ void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,
             if (NuStrLen(buf) + 5 >= 0x20) {
               buf[26] = 0;
             }
-            SCMsg *m = (SCMsg *)CheckGizAIMessage(
+            GIZAIMESSAGE_s *m = (GIZAIMESSAGE_s *)CheckGizAIMessage(
                 (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), buf, 0);
             if (m != 0) {
-              m->f36 |= 1;
-              m->f28 = f;
+              m->flags |= 1;
+              m->value = f;
               m->b2c = 0;
               m->b2d = 1;
               m->b34 = 2;

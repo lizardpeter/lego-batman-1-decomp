@@ -184,16 +184,11 @@ unsigned char JobOccPointInQuad(const float *p, VuVec *quad) {
   return (unsigned char)count;
 }
 
-struct JobOccSrc {
-  const VuVec *verts; // 0x0, 4 clip-space points per item
-  int unk4;
-  unsigned int *countPtr; // 0x8
-};
-
 // Projects each item's 4 points, builds a min/max pair per item and drops
 // the items whose box is outside clip space; returns the number kept.
 // FUNCTION: LEGOBATMAN 0x0073c770
-int JobOccUnk0073c770(VuVec **out, JobOccSrc *src, const float *m) {
+iptr JobOccUnk0073c770(VuVec **out, _NuStreamProcessArgument *src,
+                       const float *m) {
   // The local names and their declaration order give the /Od stack slots.
   VuVec *numP; // corner being projected
   unsigned int j;
@@ -233,7 +228,7 @@ int JobOccUnk0073c770(VuVec **out, JobOccSrc *src, const float *m) {
 // (0x60 each).
 // FUNCTION: LEGOBATMAN 0x0073c1f0
 unsigned char JobOccUnk0073c1f0(const VuVec *item, const float *m, void *buf,
-                                unsigned int count) {
+                                uptr count) {
   const VuVec *a = item;
   const VuVec *b = item + 1;
   VuVec vecs[8];
@@ -281,16 +276,16 @@ void job_occlusion(_NuStreamProcessArgument **job, u32) {
   VuVec *pBox;
   int pos; // box bit index
   _NuStreamProcessArgument *source;
-  unsigned int bit; // enabled-box word
+  uptr bit; // enabled-box word
   void *buffer;
   void *keptData; // occluders kept
   _NuStreamProcessArgument *theHeader;
   _NuStreamProcessArgument *boxInfo;
-  int countBuf;       // the list's matrix
+  iptr countBuf;      // the list's matrix
   unsigned int limit; // number to test
   _NuStreamProcessArgument *flagBits;
-  unsigned int occlusion; // 2 result bits per box
-  unsigned int n;         // boxes tested
+  uptr occlusion; // 2 result bits per box
+  unsigned int n; // boxes tested
   JobOccInitCube();
   theHeader = job[0];
   flagBits = job[1];
@@ -301,7 +296,8 @@ void job_occlusion(_NuStreamProcessArgument **job, u32) {
   countBuf = boxInfo->local_offset;
   limit = *(unsigned int *)theHeader->local_offset;
   buffer = 0;
-  keptData = (void *)JobOccUnk0073c770((VuVec **)&buffer, (JobOccSrc *)source,
+  keptData = (void *)JobOccUnk0073c770((VuVec **)&buffer,
+                                       (_NuStreamProcessArgument *)source,
                                        (const float *)countBuf);
   n = 0;
   pos = 0;
@@ -314,7 +310,7 @@ void job_occlusion(_NuStreamProcessArgument **job, u32) {
         (signed char)JobOccGet2Bits((const unsigned char *)occlusion, pos);
     if (state == 1) {
       if (JobOccUnk0073c1f0(&pBox[j * 2], (const float *)countBuf,
-                            (void *)buffer, (unsigned int)keptData))
+                            (void *)buffer, (uptr)keptData))
         JobOccSet2Bits((unsigned char *)occlusion, pos, 0);
     }
     n++;

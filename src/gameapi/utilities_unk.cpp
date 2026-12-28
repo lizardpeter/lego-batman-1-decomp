@@ -85,7 +85,7 @@ i32 getqseed(void) { return qseed; }
 
 typedef struct nurand_s NURAND;
 
-struct NURAND_s;
+struct Unk_0095fd58_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
 Unk_0095fd58_s g_unk0095fd58 = {{127, 210, 58, 31}};
 
@@ -99,7 +99,7 @@ void NuRandSetSeed(NURAND *rand, int seed);
 void ResetSeeds(void) {
   srand(0);
   qseed = 0x3039;
-  (*(i32 *)&(*(NURAND_s *)&g_unk0095fd58)) = 0x1f3ad27f;
+  (*(i32 *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) = 0x1f3ad27f;
   NuRandSeed(0);
   DebrisSetSeed(0);
   NuRandSetSeed(NULL, 0);
@@ -539,13 +539,13 @@ struct CHARPLATFORMSYS_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0095fd44
 u32 LAYER_HOVERIGNORE = 0xffffffff;
 // GLOBAL: LEGOBATMAN 0x0095fd48
 u64 CharacterMaskAll = 18446744073709551615;
 
-extern "C" void PlatOnOff(i32 index, i32 enabled);
+extern "C" void PlatOnOff(iptr index, i32 enabled);
 extern "C" f32 NewShadowEx(nuvec_s *position, f32 unk, f32 height_above,
                            f32 height_below, i32 terrain_mask);
 
@@ -590,6 +590,9 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
 // The camera position is its matrix row 3 (+0x30).
 #include "../nu2api/nu3d/nucamera.h"
 #include "../nu2api/nufile/nufpar.h"
+#include "../batman/levels_unk_types.h"
+#include "../batman/leveldata_unk.h"
+#include "area_unk.h"
 
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
@@ -1454,7 +1457,7 @@ void EvalAnim(nuhspecial_s *special, float frame, numtx_s *matrix,
     void *animation =
         special->scene->instance_animation_data[instance_animation->anim_ix];
     if (animation != NULL) {
-      NuAnimData2CalcMatrix((i32)animation, 0, frame, matrix);
+      NuAnimData2CalcMatrix((iptr)animation, 0, frame, matrix);
       if (include_instance_translation != 0) {
         numtx_s *instance_matrix = NuSpecialGetInstanceMtx(special);
         if (instance_matrix != NULL) {
@@ -1485,7 +1488,7 @@ void EvalAnim2(nuhspecial_s *special, float frame) {
   if (animation == NULL || instance_animation->prev_eval_time == frame)
     return;
   numtx_s *instance_matrix = NuSpecialGetInstanceMtx(special);
-  NuAnimData2CalcMatrix((i32)animation, 0, frame, &instance_animation->mtx);
+  NuAnimData2CalcMatrix((iptr)animation, 0, frame, &instance_animation->mtx);
   instance_animation->prev_eval_time = frame;
   i32 instance_index = instance_animation - scene->instance_animations;
   scene->instance_animation_matrices[instance_index] = instance_animation->mtx;
@@ -1525,7 +1528,7 @@ void SetAnimFrame(nuhspecial_s *special, f32 frame) {
     return;
   }
   if (*animation != NULL) {
-    NuAnimData2CalcMatrix((i32)*animation, 0, frame, &matrix);
+    NuAnimData2CalcMatrix((iptr)*animation, 0, frame, &matrix);
   }
   instance_animation->mtx = matrix;
   instance_matrix = NuSpecialGetInstanceMtx(special);
@@ -1677,7 +1680,7 @@ i32 Draw3DObjectMtx(WORLDINFO_s *world, i32 object_index, numtx_s *mtx) {
       return 1;
   }
   if (world->lev_objs[object_index].active != 0) {
-    if ((u32)mtx & 0xf) {
+    if ((uptr)mtx & 0xf) {
       aligned = *mtx;
       mtx = &aligned;
     }
@@ -1736,7 +1739,7 @@ i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha) {
   if (alpha <= 0.0f)
     return 0;
   numtx_s aligned;
-  if ((u32)matrix & 0xf) {
+  if ((uptr)matrix & 0xf) {
     aligned = *matrix;
     matrix = &aligned;
   }
@@ -1750,7 +1753,7 @@ i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha) {
 // FUNCTION: LEGOBATMAN 0x005b18e0
 i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
   numtx_s aligned;
-  if ((u32)matrix & 0xf) {
+  if ((uptr)matrix & 0xf) {
     aligned = *matrix;
     matrix = &aligned;
   }
@@ -1766,27 +1769,6 @@ NUMTL *SolidMtl;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
 NUMTL *SolidMtl3D;
 
-struct DcoModel {
-  u8 pad0[0x14];
-  void *points_of_interest[1]; // 0x14
-};
-struct DcoLevel {
-  u8 pad0[0xd0];
-  f32 reflection_y; // 0xd0
-};
-struct DcoObject {
-  u8 pad0[0x50];
-  DcoModel *model; // 0x50
-  u8 pad54[0x1548 - 0x54];
-  f32 reflection_height; // 0x1548
-  u8 pad154c[0x15c3 - 0x154c];
-  u8 reflection_enabled; // 0x15c3
-};
-struct DcoObjTab {
-  u8 pad0;
-  u8 use_alpha;
-  u8 pad2[6];
-};
 // GLOBAL: LEGOBATMAN 0x00ab056c
 Unk_00ab056c_s g_unk00ab056c;
 // GLOBAL: LEGOBATMAN 0x0095fd60
@@ -1796,7 +1778,7 @@ f32 dco_reflectcoord = 2000000.0f;
 // GLOBAL: LEGOBATMAN 0x00ab0588
 void *dco_gcdata;
 // GLOBAL: LEGOBATMAN 0x00ab058c
-DcoModel *dco_cmodel;
+CHARACTERMODEL_s *dco_cmodel;
 // GLOBAL: LEGOBATMAN 0x00ab0590
 i32 dco_reflectaxis;
 // GLOBAL: LEGOBATMAN 0x00ab0594
@@ -1821,11 +1803,11 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
                            i32 second_locator, numtx_s *joints, i32 reflect,
                            u32 layers, numtx_s *rotation, nuvec_s *translation,
                            f32 alpha, f32 scale, i32 extra, numtx_s *out) {
-  DcoObject *object = (DcoObject *)gobj;
+  GameObject_s *object = (GameObject_s *)gobj;
   i32 axis;
   i32 use_alpha;
   f32 plane;
-  DcoModel *model;
+  CHARACTERMODEL_s *model;
   numtx_s local;
   numtx_s reflected;
   nuvec_s adjustment = g_unk00ab056c.v000_2;
@@ -1843,7 +1825,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   if (object != NULL) {
     model = object->model;
     axis = object->reflection_enabled;
-    plane = object->reflection_height;
+    plane = object->f1548;
   } else {
     if (dco_id == -1 || dco_gcdata == NULL || (model = dco_cmodel) == NULL) {
       return;
@@ -1919,8 +1901,8 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   use_alpha = 0;
   if (object_id != -1) {
     special = &world->lev_objs[object_id].special;
-    if (((DcoObjTab *)ObjTabList) != NULL) {
-      use_alpha = ((DcoObjTab *)ObjTabList)[object_id].use_alpha;
+    if (((LEVELOBJECT *)ObjTabList) != NULL) {
+      use_alpha = ((LEVELOBJECT *)ObjTabList)[object_id].use_alpha;
     }
   }
   if (scale != 1.0f) {
@@ -1933,7 +1915,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   }
   if (reflect &&
       MatrixReflection(mp, axis, plane,
-                       ((DcoLevel *)world->current_level)->reflection_y,
+                       ((LEVELDATA_s *)world->current_level)->reflect_y,
                        &reflected)) {
     NuRndrStartReflectionRender(0);
     if (use_alpha) {
@@ -1967,10 +1949,6 @@ struct Unk5b1ec0Ent {
 struct Unk5b1ec0Tab {
   char pad0[0x14];
   i32 present[20];
-};
-struct Unk5b1ec0Area {
-  char pad0[0xb8];
-  f32 fb8;
 };
 struct Unk5b1ec0Obj {
   char pad0[0x50];
@@ -2007,8 +1985,8 @@ void DrawText_WOBBLE(Unk5b1ec0Obj *obj, char *text, i32 colour, u8 flag,
                      f32 scale, f32 dz) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   ADDGAMEMSG msg = AddGameMsg_Default;
-  Unk5b1ec0Area *area = (Unk5b1ec0Area *)world->area;
-  f32 factor = area ? area->fb8 : 1.0f;
+  AREADATA_s *area = (AREADATA_s *)world->area;
+  f32 factor = area ? area->icon_scale : 1.0f;
   f32 size = (factor + factor) * scale;
   u8 r = colour;
   u8 g = colour >> 8;
@@ -2209,7 +2187,7 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
   previous.z = ((f64)current->pnt.z - start->z) * 0.5 + start->z;
   line[0].pnt = *start;
   line[1].pnt = previous;
-  NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)line, SolidMtl3D, 0);
   f32 step = 1.0 / g_unk0095fe40;
   for (index = 0; index < count - 1; ++index) {
     next = &verts[index + 1];
@@ -2232,14 +2210,14 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused,
       line[1].pnt.z =
           ((f64)phase_squared * previous.z + current->pnt.z * mixed) +
           (f64)complement_squared * middle.z;
-      NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
+      NuRndrLine3d((Unk71dce0Vtx *)line, SolidMtl3D, 0);
       line[0] = line[1];
     }
     previous = middle;
     current = next;
   }
   line[1].pnt = verts[index].pnt;
-  NuRndrLine3d((RndrVtx3d_s *)line, SolidMtl3D, 0);
+  NuRndrLine3d((Unk71dce0Vtx *)line, SolidMtl3D, 0);
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fe44
@@ -2282,7 +2260,7 @@ void LoadThingsScene() {
   if (things_scene != NULL) {
     edbitsRegisterThingsScene(things_scene);
     if (things_scene->display_list != NULL)
-      *(u32 *)((u8 *)things_scene->display_list + 0x74) |= 0x10;
+      things_scene->display_list->render_flags |= 0x10;
   }
   permbuffer_ptr.addr = (permbuffer_ptr.addr + 3) & ~3;
   things_terrain = TerrainInitEx(-1, &permbuffer_ptr, permbuffer_end.void_ptr,

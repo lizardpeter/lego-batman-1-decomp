@@ -4,10 +4,10 @@
 #include "../nu2api/nucore/common.h"
 
 struct COLLECTID;
-struct CollectEntry_s;
+struct COLLECTID;
 struct Unk640aa0List;
 
-i32 InCollectList_Index(i32 id, CollectEntry_s *list, i32 count);
+i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count);
 COLLECTID *CollectIDUnlocked(i32 id);
 i32 Collection_Got(i32 id);
 i32 AddToCollection(i32 id);

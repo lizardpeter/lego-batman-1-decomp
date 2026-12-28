@@ -51,6 +51,13 @@
 #include "gamemenuall_vars.h"
 #include "../batman/levels_unk_vars.h"
 #include "../batman/credits_unk_vars.h"
+#include "../batman/worldinfo_unk.h"
+#include "characterdata_s.h"
+#include "apicharactermodel.h"
+#include "../batman/apicharsys_s.h"
+#include "characteranim_s.h"
+#include "custompiece00610360.h"
+#include "playeritemtype_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
@@ -296,7 +303,7 @@ void Unk_0060ff20(i32 i, i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0060ff40
-void Unk0060ff40(u32 *buf, u32 buf_end) {
+void Unk0060ff40(u32 *buf, uptr buf_end) {
   g_customiserInternal.reload_state = 0;
   g_customiserInternal.material_buffer_end = 0;
   g_customiserInternal.material_buffer = 0;
@@ -368,19 +375,10 @@ void Mtx006101b0::Unk_006101b0() {
   NuMtxCopyInline(m, ((f32 *)&vumtx_identity));
 }
 
-struct CustomiserModel {
-  char pad0[3];
-  u8 loaded;
-};
-
-struct CharPlayerView;
+struct CustomiserData;
 
 i32 g_unk009c5874;
 i32 g_unk00963508 = -1;
-struct CustomiserOwnerView {
-  char pad0[0x2b08];
-  i32 *table;
-};
 
 // FUNCTION: LEGOBATMAN 0x006101c0
 CustomiserInternal::CustomiserInternal() {
@@ -416,20 +414,20 @@ i32 Unk_00610240(i32 i) { return g_customiserInternal.angles[i][2]; }
 // FUNCTION: LEGOBATMAN 0x00610250
 f32 *Unk_00610250(i32 i) { return g_customiserInternal.mtx[i]; }
 
-struct Unk610260Item {
-  char *name;
-  char pad[0x18];
-  char unk1c[0x10];
-};
-struct Unk610260Chars {
-  char pad[0x38];
-  Unk610260Item *items;
+struct Special006118e0 {
+  char *name;      // 0x0
+  char pad4[0x18]; // 0x4
+  union {
+    i32 special[4];  // 0x1c
+    char f_1c[0x10]; // 0x1c
+  };
 };
 
 // FUNCTION: LEGOBATMAN 0x00610260
 void *Unk_FindItemType_00610260(i32 i) {
-  Unk610260Item *it = ((Unk610260Chars *)g_customiserInternal.data)->items +
-                      ((u16 *)g_unk009c59d0)[i * 30 + 3];
+  Special006118e0 *it =
+      ((CustomiserData *)g_customiserInternal.data)->specials +
+      ((u16 *)g_unk009c59d0)[i * 30 + 3];
   if (it == NULL) {
     return NULL;
   }
@@ -439,18 +437,20 @@ void *Unk_FindItemType_00610260(i32 i) {
 
 // FUNCTION: LEGOBATMAN 0x006102a0
 void *Unk_006102a0(i32 i) {
-  Unk610260Item *it = ((Unk610260Chars *)g_customiserInternal.data)->items +
-                      ((u16 *)g_unk009c59d0)[i * 30 + 3];
+  Special006118e0 *it =
+      ((CustomiserData *)g_customiserInternal.data)->specials +
+      ((u16 *)g_unk009c59d0)[i * 30 + 3];
   if (it != NULL) {
-    return it->unk1c;
+    return it->f_1c;
   }
   return NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x006102d0
 char *Unk_006102d0(i32 i) {
-  Unk610260Item *it = ((Unk610260Chars *)g_customiserInternal.data)->items +
-                      ((u16 *)g_unk009c59d0)[i * 30 + 3];
+  Special006118e0 *it =
+      ((CustomiserData *)g_customiserInternal.data)->specials +
+      ((u16 *)g_unk009c59d0)[i * 30 + 3];
   if (it != NULL) {
     return it->name;
   }
@@ -472,56 +472,19 @@ i32 Customiser_GetSlotState_00610300(i32 i) {
   return g_customiserInternal.mode[i];
 }
 
-struct Item00610c80 {
-  i32 id;
-  u32 flags;
-  char pad[0x28 - 8];
-};
-struct CData00610c80 {
-  char pad0[0x10];
-  Item00610c80 *items;
-  char pad1[0x48 - 0x14];
-};
+struct PushCharacter;
 struct CHARACTERDATA_s;
 
-struct CustomPiece00610360 {
-  char *name;
-  i16 character_id;
-  i16 icon_character_id;
-  i16 weapon_model;
-  i16 part_slots[3];
-  i8 bonus_group;
-  i8 variant;
-  u16 flags;
-  u32 name_flags_a;
-  u32 name_flags_b;
-  char pad1c[0x28 - 0x1c];
-  i32 all_minikits;
-};
 struct CustomSet00963510 {
   const char *name;
   i32 f4;
   i32 f8;
 };
-struct Customiser00610360 {
-  CustomSet00963510 *categories[11];
-  CustomPiece00610360 *piece_sets[11];
-  i32 piece_counts[11];
-  i16 character_ids[2];
-  char pad88[0x170 - 0x88];
-  i8 locator_indices[12];
-  i8 layer_indices[12];
-  char pad188[0xda4 - 0x188];
-  i16 default_pieces[2][12];
-  f32 x_offsets[11];
-  f32 y_offsets[11];
-  f32 z_offsets[11];
-};
 // GLOBAL: LEGOBATMAN 0x00963510
 CustomSet00963510 g_unk00963510[11] = {
-    {"hat", 130817, (i32) "chars\\weirdo\\all\\hat_all.gsc"},
-    {"hair", 130817, (i32) "chars\\weirdo\\all\\hair_all.gsc"},
-    {"head", 65281, (i32) "chars\\weirdo\\all\\head_all.gsc"},
+    {"hat", 130817, (iptr) "chars\\weirdo\\all\\hat_all.gsc"},
+    {"hair", 130817, (iptr) "chars\\weirdo\\all\\hair_all.gsc"},
+    {"head", 65281, (iptr) "chars\\weirdo\\all\\head_all.gsc"},
     {0, 65280},
     {0, 65280},
     {"arm", 66048},
@@ -533,7 +496,7 @@ CustomSet00963510 g_unk00963510[11] = {
 extern i32 g_unk00963504;
 extern i32 g_unk00963508;
 i32 g_unk0096350c = -1;
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 // FUNCTION: LEGOBATMAN 0x00610360
 void Customiser::Configure(char *filename, variptr_u *buffer,
@@ -543,8 +506,8 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
   NUFPAR *parser;
   i32 category;
   i32 index;
-  i32 locators[11];
-  i32 layers[11];
+  iptr locators[11];
+  iptr layers[11];
   f32 x_offsets[11];
   f32 y_offsets[11];
   f32 z_offsets[11];
@@ -636,7 +599,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
           piece->flags |= 0x10;
         } else if (NuStrICmp(parser->word_buf, "100_percent") == 0) {
           if (NuFParGetWord(parser) != 0) {
-            i32 side = NuAToI(parser->word_buf);
+            iptr side = NuAToI(parser->word_buf);
             if (side == 1) {
               piece->flags |= 0x80;
             } else if (side == 2) {
@@ -645,7 +608,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
           }
         } else if (NuStrICmp(parser->word_buf, "default") == 0) {
           if (NuFParGetWord(parser) != 0) {
-            i32 side = NuAToI(parser->word_buf);
+            iptr side = NuAToI(parser->word_buf);
             if (side == 1) {
               piece->flags |= 0x200;
             } else if (side == 2) {
@@ -695,49 +658,48 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
   }
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (count != 0) {
-    Customiser00610360 *customiser;
-    buffer->addr = ((u32)names + 3) & ~3u;
-    customiser = (Customiser00610360 *)buffer->void_ptr;
+    CustomiserData *customiser;
+    buffer->addr = ((uptr)names + 3) & ~3u;
+    customiser = (CustomiserData *)buffer->void_ptr;
     g_customiserInternal.data = (CustomiserData *)customiser;
     memset(customiser, 0, sizeof(*customiser));
     buffer->addr = (buffer->addr + sizeof(*customiser) + 3) & ~3u;
-    customiser->character_ids[0] = first_character;
-    customiser->character_ids[1] = second_character;
+    customiser->ids[0] = first_character;
+    customiser->ids[1] = second_character;
     for (category = 0; category < 11; category++) {
       CustomPiece00610360 *output;
-      customiser->categories[category] = &g_unk00963510[category];
-      customiser->piece_sets[category] =
-          (CustomPiece00610360 *)buffer->void_ptr;
-      customiser->piece_counts[category] = 0;
+      customiser->categories_0[category] = &g_unk00963510[category];
+      customiser->tab[category] = (CustomPiece00610360 *)buffer->void_ptr;
+      customiser->counts[category] = 0;
       customiser->locator_indices[category] = locators[category];
       customiser->layer_indices[category] = layers[category];
-      customiser->x_offsets[category] = x_offsets[category];
-      customiser->y_offsets[category] = y_offsets[category];
-      customiser->z_offsets[category] = z_offsets[category];
-      output = customiser->piece_sets[category];
+      customiser->vx[category] = x_offsets[category];
+      customiser->vy[category] = y_offsets[category];
+      customiser->vz[category] = z_offsets[category];
+      output = customiser->tab[category];
       for (index = 0; index < count; index++) {
         if (categories[index] == category) {
           NuMemCpy(output, &pieces[index], sizeof(*output));
-          customiser->piece_counts[category]++;
+          customiser->counts[category]++;
           output++;
         }
       }
-      if (customiser->piece_counts[category] > 0) {
-        buffer->addr = ((u32)output + 3) & ~3u;
+      if (customiser->counts[category] > 0) {
+        buffer->addr = ((uptr)output + 3) & ~3u;
       }
     }
     for (category = 0; category < 11; category++) {
       i32 second_found = 0;
       i32 first_found = 0;
-      for (index = 0; index < customiser->piece_counts[category]; index++) {
+      for (index = 0; index < customiser->counts[category]; index++) {
         if (first_found && second_found) {
           break;
         }
-        if (customiser->piece_sets[category][index].flags & 0x200) {
+        if (customiser->tab[category][index].flags & 0x200) {
           customiser->default_pieces[0][category] = index;
           first_found = 1;
         }
-        if (customiser->piece_sets[category][index].flags & 0x400) {
+        if (customiser->tab[category][index].flags & 0x400) {
           customiser->default_pieces[1][category] = index;
           second_found = 1;
         }
@@ -750,8 +712,9 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
 void Customiser_ClearFlags_00610c80(i32 keep) {
   if (g_customiserInternal.data != NULL) {
     for (i32 k = 0; k < 2; k++) {
-      Item00610c80 *it =
-          ((CData00610c80 *)CDataList)[g_customiserInternal.data->ids[k]].items;
+      CHARACTERANIM_s *it =
+          ((CHARACTERDATA_s *)CDataList)[g_customiserInternal.data->ids[k]]
+              .animations;
       if (it != NULL && it->id != 0) {
         do {
           if (keep == 0) {
@@ -764,28 +727,27 @@ void Customiser_ClearFlags_00610c80(i32 keep) {
   }
 }
 
-struct Ent00610ce0 {
-  i32 v;
-  char padA[0x10];
-  i32 w;
-  char padB[12];
-};
-struct World00610ce0 {
-  char pad0[0x5294];
-  Ent00610ce0 *tbl[1];
+struct Res006111a0 {
+  union {
+    void *scene; // 0x0
+    iptr ptr0;   // 0x0
+  };
+  i32 special[4]; // 0x4
+  iptr tex;       // 0x14
+  i32 pad18[3];   // 0x18
 };
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
-static __inline Ent00610ce0 *Ent00610ce0At(i32 b, i32 i) {
-  if (((World00610ce0 *)WORLD)->tbl[b])
-    return &((World00610ce0 *)WORLD)->tbl[b][i];
+static __inline Res006111a0 *Ent00610ce0At(i32 b, i32 i) {
+  if (((WORLDINFO_s *)WORLD)->tbl[b])
+    return &((WORLDINFO_s *)WORLD)->tbl[b][i];
   return NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x00610ce0
-i32 Customiser_Lookup_00610ce0(i32 a, i32 b) {
-  if (((World00610ce0 *)WORLD)->tbl[b] == NULL)
+iptr Customiser_Lookup_00610ce0(i32 a, i32 b) {
+  if (((WORLDINFO_s *)WORLD)->tbl[b] == NULL)
     return 0;
   if ((g_unk00acacf4 == 0) & 2)
     return 0;
@@ -796,13 +758,13 @@ i32 Customiser_Lookup_00610ce0(i32 a, i32 b) {
     r = 1;
   else if (r < 0)
     return 0;
-  Ent00610ce0 *e = Ent00610ce0At(b, ((u16 *)g_unk009c59d0)[r * 30 + b]);
-  return e->v;
+  Res006111a0 *e = Ent00610ce0At(b, ((u16 *)g_unk009c59d0)[r * 30 + b]);
+  return e->ptr0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00610d60
-i32 Customiser_Lookup_00610d60(i32 a, i32 b) {
-  if (((World00610ce0 *)WORLD)->tbl[b] == NULL)
+iptr Customiser_Lookup_00610d60(i32 a, i32 b) {
+  if (((WORLDINFO_s *)WORLD)->tbl[b] == NULL)
     return 0;
   if ((g_unk00acacf4 == 0) & 2)
     return 0;
@@ -813,16 +775,16 @@ i32 Customiser_Lookup_00610d60(i32 a, i32 b) {
     r = 1;
   else if (r < 0)
     return 0;
-  Ent00610ce0 *e = Ent00610ce0At(b, ((u16 *)g_unk009c59d0)[r * 30 + b]);
-  return e->w;
+  Res006111a0 *e = Ent00610ce0At(b, ((u16 *)g_unk009c59d0)[r * 30 + b]);
+  return e->tex;
 }
 
 struct CustSlot611070 {
-  i32 ptr0;
+  iptr ptr0;
   char pad4[0xc];
   i16 v10;
   char pad12[2];
-  i32 p14;
+  iptr p14;
   char pad18[4];
   i32 idx1c;
   struct CustSlotHolder611070 *h20;
@@ -835,17 +797,16 @@ struct CustSlotHolder611070 {
   char pad0[4];
   CustSlotMtlList611070 *list;
 };
-struct CustApiChars611070 {
-  char pad0[0x1c];
-  i16 *tab;
-};
-struct CustCategory611070 {
-  i32 name;
-};
-struct CustomiserCfg611070 {
-  CustCategory611070 *categories[11];
-  char pad2c[0x84 - 0x2c];
-  i16 ids[2];
+struct CHARACTERMODEL_s;
+struct Cat006111a0 {
+  union {
+    char *name; // 0x0
+    i32 name_0; // 0x0
+  };
+  u8 uses_special;  // 0x4
+  i8 material_tag;  // 0x5
+  i16 pad6;         // 0x6
+  char *scene_file; // 0x8
 };
 // GLOBAL: LEGOBATMAN 0x00aca988
 CustSlot611070 g_unkaca988[2][11];
@@ -861,16 +822,16 @@ void CustomiserFlushMaterials(i32 a) {
   }
   g_unk00acacf4 &= ~1;
   for (side = 0; side < 2; ++side) {
-    if (((CustApiChars611070 *)apicharsys)
-            ->tab[((CustomiserCfg611070 *)g_customiserInternal.data)
-                      ->ids[side]] == -1) {
+    if (((APICHARSYS_s *)apicharsys)
+            ->playermodelids[((CustomiserData *)g_customiserInternal.data)
+                                 ->ids[side]] == -1) {
       continue;
     }
     resource = g_unkaca988[side];
     for (category = 0; category < 11; ++category, ++resource) {
-      if (((CustomiserCfg611070 *)g_customiserInternal.data)
-                  ->categories[category]
-                  ->name == NULL ||
+      if (((CustomiserData *)g_customiserInternal.data)
+                  ->cats[category]
+                  ->name_0 == NULL ||
           category == 4) {
         continue;
       }
@@ -881,7 +842,7 @@ void CustomiserFlushMaterials(i32 a) {
         i32 material_index = resource->idx1c;
         resource->h20->list->arr[material_index]->tex_id = resource->v10;
         NuMtlUpdate(resource->h20->list->arr[material_index]);
-        NuTexDestroy((i32)(void *)resource->p14);
+        NuTexDestroy((iptr)(void *)resource->p14);
       }
     }
   }
@@ -889,14 +850,10 @@ void CustomiserFlushMaterials(i32 a) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "unk611640list.h"
 struct Res00610df0 {
   i32 pad0;
   i32 special[8];
-};
-struct Piece00610df0 {
-  char pad0[0x12];
-  u8 f12;
-  char pad13[0x19];
 };
 struct CharData00610df0 {
   char pad0[0x214];
@@ -927,23 +884,6 @@ struct Obj00610df0 {
   u8 f15c3;
   u8 f15c4;
 };
-struct Cust00610df0 {
-  char pad0[0x2c];
-  Piece00610df0 *sets[11];
-  i32 counts[11];
-  i16 ids[2];
-  char pad88[0xdd4 - 0x88];
-  f32 vx[11];
-  f32 vy[11];
-  f32 vz[11];
-};
-struct World00610df0 {
-  char pad0[0x12c];
-  struct {
-    char pad0[0xd0];
-    f32 f_d0;
-  } *level;
-};
 
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
@@ -951,7 +891,7 @@ extern "C" void NuRndrEndReflectionRender(void);
 // FUNCTION: LEGOBATMAN 0x00610df0
 void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
   CharData00610df0 *cd = obj->cd->data;
-  Cust00610df0 *c = (Cust00610df0 *)g_customiserInternal.data;
+  CustomiserData *c = (CustomiserData *)g_customiserInternal.data;
   i32 side;
   i32 cat;
   if (c != 0) {
@@ -967,19 +907,19 @@ void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
         continue;
       }
       if ((joint == -1 || obj->model->poi[joint] != 0) &&
-          ((Cust00610df0 *)g_customiserInternal.data)->counts[cat] > 0 &&
+          ((CustomiserData *)g_customiserInternal.data)->counts[cat] > 0 &&
           cat != 3 && cat != 4) {
         if (cat == 0) {
           u8 *p = Unk_0060ff90(side, 0);
           if (p[0x3a] == 0)
             continue;
-          if ((((Cust00610df0 *)g_customiserInternal.data)
-                   ->sets[0][((u16 *)p)[0]]
+          if ((((CustomiserData *)g_customiserInternal.data)
+                   ->tab[0][((u16 *)p)[0]]
                    .f12 &
                0x20) != 0)
             continue;
-          if ((((Cust00610df0 *)g_customiserInternal.data)
-                   ->sets[2][((u16 *)p)[2]]
+          if ((((CustomiserData *)g_customiserInternal.data)
+                   ->tab[2][((u16 *)p)[2]]
                    .f12 &
                1) != 0)
             continue;
@@ -1000,9 +940,9 @@ void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
           } else {
             memcpy(draw, &obj->locators[joint], 0x40);
           }
-          v[0] = ((Cust00610df0 *)g_customiserInternal.data)->vx[cat];
-          v[1] = ((Cust00610df0 *)g_customiserInternal.data)->vy[cat];
-          v[2] = ((Cust00610df0 *)g_customiserInternal.data)->vz[cat];
+          v[0] = ((CustomiserData *)g_customiserInternal.data)->vx[cat];
+          v[1] = ((CustomiserData *)g_customiserInternal.data)->vy[cat];
+          v[2] = ((CustomiserData *)g_customiserInternal.data)->vz[cat];
           NuMtxCopyInline(trans, ((f32 *)&vumtx_identity));
           trans[12] = v[0];
           trans[13] = v[1];
@@ -1014,7 +954,7 @@ void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
           if (obj->f15c4 != 0 &&
               MatrixReflection(
                   (numtx_s *)draw, obj->f15c3, obj->f1548,
-                  ((World00610df0 *)((World00610ce0 *)WORLD))->level->f_d0,
+                  ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->level_12c__->f_d0,
                   (numtx_s *)refl) != 0) {
             NuRndrStartReflectionRender(0);
             NuSpecialDrawAt((nuhspecial_s *)res->special, (numtx_s *)refl);
@@ -1027,49 +967,17 @@ void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00611160
-i32 CustomiserEntryLoaded(CustomiserOwnerView *o) {
+i32 CustomiserEntryLoaded(WORLDINFO_s *o) {
   if (g_customiserInternal.data != NULL && g_unk009c5874 == 0 &&
-      g_unk00963508 > -1 && o != NULL && o->table != NULL &&
-      o->table[g_unk00963508] != 0) {
+      g_unk00963508 > -1 && o != NULL && o->table_2b08_ != NULL &&
+      o->table_2b08_[g_unk00963508] != 0) {
     return 1;
   }
   return 0;
 }
 
-struct Cat006111a0 {
-  char *name;
-  u8 uses_special;
-  i8 material_tag;
-  i16 pad6;
-  char *scene_file;
-};
-struct Piece006111a0 {
-  char *name;
-  i32 pad4[10];
-};
-struct Cust006111a0 {
-  Cat006111a0 *cats[11];
-  Piece006111a0 *sets[11];
-  i32 counts[11];
-};
-struct Res006111a0 {
-  void *scene;
-  i32 special[4];
-  i32 tex;
-  i32 pad18[3];
-};
-struct World006111a0 {
-  char pad0[0x104];
-  variptr_u buf;
-  variptr_u buf_end;
-  char pad10c[0x5294 - 0x10c];
-  Res006111a0 *res[11];
-  void *shared[11];
-  void *pack;
-};
-
 // GLOBAL: LEGOBATMAN 0x00acacf0
-i32 g_unk00acacf0;
+iptr g_unk00acacf0;
 // GLOBAL: LEGOBATMAN 0x00963594
 extern i32 g_unk00963594;
 extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
@@ -1079,8 +987,8 @@ i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
 
 // FUNCTION: LEGOBATMAN 0x006111a0
 void Customiser::LoadAll(WORLDINFO_s *world_in) {
-#define world ((World006111a0 *)world_in)
-#define customiser ((Cust006111a0 *)g_customiserInternal.data)
+#define world ((WORLDINFO_s *)world_in)
+#define customiser ((CustomiserData *)g_customiserInternal.data)
   char converted_path[0x80];
   char path[0x80];
   char piece_name[0x80];
@@ -1093,33 +1001,33 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
   i32 piece;
   if (g_customiserInternal.data == NULL || g_unk009c5874 != 0 ||
       g_unk00963508 <= -1 || world == NULL ||
-      ((CustomiserOwnerView *)world)->table == NULL ||
-      ((CustomiserOwnerView *)world)->table[g_unk00963508] == 0) {
+      ((WORLDINFO_s *)world)->table_2b08_ == NULL ||
+      ((WORLDINFO_s *)world)->table_2b08_[g_unk00963508] == 0) {
     return;
   }
-  g_unk00acacf0 = (i32)world;
-  world->buf.addr = (world->buf.addr + 3) & ~3u;
+  g_unk00acacf0 = (iptr)world;
+  world->buf104.addr = (world->buf104.addr + 3) & ~3u;
   for (cat = 0; cat < 11; cat++) {
     if (customiser->counts[cat] > 0 && customiser->cats[cat]->name != NULL) {
-      world->res[cat] = (Res006111a0 *)world->buf.void_ptr;
+      world->res[cat] = (Res006111a0 *)world->buf104.void_ptr;
       size = customiser->counts[cat] * sizeof(Res006111a0);
       memset(world->res[cat], 0, size);
-      world->buf.addr += size;
+      world->buf104.addr += size;
     } else {
       world->res[cat] = NULL;
     }
   }
-  g_customiserInternal.saved = (u8 *)((world->buf.addr + 3) & ~3u);
-  world->buf.addr += 0x78;
+  g_customiserInternal.saved = (u8 *)((world->buf104.addr + 3) & ~3u);
+  world->buf104.addr += 0x78;
   NuStrCpy(icon_path, "chars\\weirdo\\icons\\MENUICON_ALL.gsc");
-  world->pack = NuGScnRead(&world->buf, world->buf_end, icon_path);
+  world->pack = NuGScnRead(&world->buf104, world->bufEnd108, icon_path);
   for (cat = 0; cat < 11; cat++) {
     Res006111a0 *res = world->res[cat];
     world->shared[cat] = NULL;
     if (res != NULL) {
       if (g_unk00963594 != 0 && customiser->cats[cat]->uses_special != 0 &&
           customiser->cats[cat]->scene_file != NULL) {
-        world->shared[cat] = NuGScnRead(&world->buf, world->buf_end,
+        world->shared[cat] = NuGScnRead(&world->buf104, world->bufEnd108,
                                         customiser->cats[cat]->scene_file);
         if (world->shared[cat] != NULL) {
           Unk_0060f8d0(customiser->cats[cat]->scene_file);
@@ -1128,7 +1036,7 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
         }
       }
       for (piece = 0; piece < customiser->counts[cat]; piece++, res++) {
-        NuStrCpy(piece_name, customiser->sets[cat][piece].name);
+        NuStrCpy(piece_name, customiser->tab[cat][piece].name);
         NuStrCpy(path, "chars\\weirdo\\");
         NuStrCat(path, customiser->cats[cat]->name);
         NuStrCat(path, "\\");
@@ -1138,8 +1046,8 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
             res->scene = world->shared[cat];
           } else {
             NuStrCat(path, ".gsc");
-            world->buf.addr = (world->buf.addr + 0x3f) & ~0x3fu;
-            res->scene = NuGScnRead(&world->buf, world->buf_end, path);
+            world->buf104.addr = (world->buf104.addr + 0x3f) & ~0x3fu;
+            res->scene = NuGScnRead(&world->buf104, world->bufEnd108, path);
             if (res->scene != NULL) {
               Unk_0060f8d0(path);
             } else {
@@ -1164,7 +1072,7 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
             }
           }
           if (res->tex == 0) {
-            res->tex = NuTexRead(path, &world->buf, world->buf_end);
+            res->tex = NuTexRead(path, &world->buf104, world->bufEnd108);
             if (res->tex != 0) {
               Unk_0060f8d0(path);
             } else {
@@ -1211,48 +1119,23 @@ i32 FUN_006115a0() {
   }
 }
 
-struct CData00611850 {
-  char pad0[0x16];
-  i16 f16;
-  char pad18[0x48 - 0x18];
-};
 extern char **TTab;
 i16 g_unk009cdaac;
 
-struct Unk611640List {
-  char pad0[0xc];
-  NUMTL **arr;
-  i32 count;
-};
-struct Unk611640Model {
-  char pad0[3];
-  u8 loaded;
-  Unk611640List *list;
-};
-struct Unk611640Slot {
-  char pad0[5];
-  i8 f5;
-};
-struct Unk611640Chars {
-  Unk611640Slot *slots[11];
-  char pad2c[0x84 - 0x2c];
-  i16 ids[2];
-  char pad88[0x118 - 0x88];
-  i32 vals[2][11];
-};
-
 // FUNCTION: LEGOBATMAN 0x00611640
 void FUN_00611640() {
-  Unk611640Chars *obj = (Unk611640Chars *)g_customiserInternal.data;
+  CustomiserData *obj = (CustomiserData *)g_customiserInternal.data;
   if (obj) {
     for (i32 i = 0; i < 2; i++) {
-      Unk611640Model *model = (Unk611640Model *)APICharacterLoaded(obj->ids[i]);
-      if (model && model->loaded) {
+      APICHARACTERMODEL *model =
+          (APICHARACTERMODEL *)APICharacterLoaded(obj->ids[i]);
+      if (model && model->field_0x3) {
         for (i32 j = 0; j < 11; j++) {
-          if (obj->vals[i][j] != -1) {
+          if (obj->texture_ids[i][j] != -1) {
             for (i32 k = 0; k < model->list->count; k++) {
-              if (model->list->arr[k]->material_tag == obj->slots[j]->f5) {
-                model->list->arr[k]->tex_id = (i16)obj->vals[i][j];
+              if (model->list->arr[k]->material_tag ==
+                  obj->cats[j]->material_tag) {
+                model->list->arr[k]->tex_id = (i16)obj->texture_ids[i][j];
                 NuMtlUpdate(model->list->arr[k]);
               }
             }
@@ -1263,38 +1146,17 @@ void FUN_00611640() {
   }
 }
 
-struct Unk00611730Piece {
-  char pad0[0x12];
-  u16 flags;
-  char pad14[0x2c - 0x14];
-};
-struct Unk00611730Cust {
-  char pad0[0x2c];
-  Unk00611730Piece *sets[11];
-  i32 counts[11];
-};
-
-struct Unk006117b0Piece {
-  const char *name;
-  char pad4[0x2c - 0x4];
-};
-struct Unk006117b0Cust {
-  char pad0[0x2c];
-  Unk006117b0Piece *sets[11];
-  i32 counts[11];
-};
-
 // FUNCTION: LEGOBATMAN 0x00611730
 void FUN_00611730() {
-  Unk00611730Cust *c = (Unk00611730Cust *)g_customiserInternal.data;
+  CustomiserData *c = (CustomiserData *)g_customiserInternal.data;
   if (c != NULL) {
     for (i32 cat = 0; cat < 11; cat++) {
       if (c->counts[cat] > 0) {
         for (i32 i = 0; i < c->counts[cat]; i++) {
-          if (c->sets[cat][i].flags & 0x80) {
+          if (c->tab[cat][i].flags & 0x80) {
             ((u16 *)Unk_0060ff90(0, 0))[cat] = i;
           }
-          if (c->sets[cat][i].flags & 0x100) {
+          if (c->tab[cat][i].flags & 0x100) {
             ((u16 *)Unk_0060ff90(1, 0))[cat] = i;
           }
         }
@@ -1305,23 +1167,23 @@ void FUN_00611730() {
 
 // from saga-pc legoapi/customiser.cpp (Customiser_FindPieceByName)
 // FUNCTION: LEGOBATMAN 0x006117b0
-Unk006117b0Piece *FUN_006117b0(char *name, i32 *category, i32 *index) {
+CustomPiece00610360 *FUN_006117b0(char *name, i32 *category, i32 *index) {
   if (g_customiserInternal.data == NULL) {
     return NULL;
   }
   for (i32 i = 0; i < 11; i++) {
     for (i32 j = 0;
-         j < ((Unk006117b0Cust *)g_customiserInternal.data)->counts[i]; j++) {
-      if (NuStrICmp(name, ((Unk006117b0Cust *)g_customiserInternal.data)
-                              ->sets[i][j]
-                              .name) == 0) {
+         j < ((CustomiserData *)g_customiserInternal.data)->counts[i]; j++) {
+      if (NuStrICmp(name, ((CustomiserData *)g_customiserInternal.data)
+                              ->tab[i][j]
+                              .name_0) == 0) {
         if (category != NULL) {
           *category = i;
         }
         if (index != NULL) {
           *index = j;
         }
-        return &((Unk006117b0Cust *)g_customiserInternal.data)->sets[i][j];
+        return &((CustomiserData *)g_customiserInternal.data)->tab[i][j];
       }
     }
   }
@@ -1334,8 +1196,8 @@ void FUN_00611850(i32 a, i32 b) {
     if (a == -1 || i == a) {
       if (g_customiserInternal.data != NULL) {
         CustomiserData *c = g_customiserInternal.data;
-        ((CData00611850 *)((CData00610c80 *)CDataList))[(&c->ids[0])[i]].f16 =
-            g_customiserInternal.GetCharacterIcon(i);
+        ((CHARACTERDATA_s *)((CHARACTERDATA_s *)CDataList))[(&c->ids[0])[i]]
+            .icon_model = g_customiserInternal.GetCharacterIcon(i);
       }
       if (b == 0) {
         char *p = (char *)g_unk009c59d0 + i * 0x3c + 0x18;
@@ -1380,33 +1242,7 @@ static __forceinline void MtxSetIdentity006118e0(f32 *m) {
   m[15] = ((f32 *)&vumtx_identity)[15];
 }
 
-struct Special006118e0 {
-  char *name;
-  char pad4[0x18];
-  i32 special[4];
-};
-struct Cust006118e0 {
-  char pad0[0x38];
-  Special006118e0 *specials;
-  char pad3c[0x58 - 0x3c];
-  i32 counts[11];
-  i16 ids[2];
-  char anim[2][0x48];
-  char pad118[0xb88 - 0x118];
-  u8 flag_b88[2];
-  char padb8a[2];
-  f32 f_b8c[2];
-};
-#define CUST006118E0 ((Cust006118e0 *)g_customiserInternal.data)
-struct CData006118e0 {
-  char pad0[0x16];
-  i16 f16;
-  char pad18[0x48 - 0x18];
-};
-struct World006118e0 {
-  char pad0[0x2b08];
-  i32 **table;
-};
+#define CUST006118E0 ((CustomiserData *)g_customiserInternal.data)
 CustomPieceAnim g_unk00acacc8[2];
 // GLOBAL: LEGOBATMAN 0x00aca960
 CustomPieceAnim g_unk00aca960[2];
@@ -1417,31 +1253,31 @@ struct CHARACTERDATA_s;
 struct CHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x006118e0
-void FUN_006118e0(World006118e0 *world) {
+void FUN_006118e0(WORLDINFO_s *world) {
   i32 i;
   if (g_customiserInternal.data == 0 || g_unk009c5874 != 0 ||
-      g_unk00963508 <= -1 || world == 0 || world->table == 0 ||
-      world->table[g_unk00963508] == 0) {
+      g_unk00963508 <= -1 || world == 0 || world->table_2b08 == 0 ||
+      world->table_2b08[g_unk00963508] == 0) {
     return;
   }
   for (i = 0; i < 2; i++) {
     ResetAnimPacket((ANIMPACKET_s *)CUST006118E0->anim[i], -1);
     CUST006118E0->f_b8c[i] = 0.0f;
-    CUST006118E0->flag_b88[i] = 2;
+    CUST006118E0->animation_state[i] = 2;
     if (((PlayerView00610300 **)Player)[0]->id != CUST006118E0->ids[i] &&
         ((PlayerView00610300 **)Player)[1]->id != CUST006118E0->ids[i]) {
       g_customiserInternal.f2c[i] = 0;
       g_customiserInternal.mode[i] = 0;
     }
   }
-  if (((World006118e0 *)((World00610ce0 *)WORLD))->table[g_unk00963508] != 0) {
+  if (((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->table_2b08[g_unk00963508] != 0) {
     for (i = 0; i < 2; i++) {
       MtxSetIdentity006118e0(g_customiserInternal.mtx[i]);
-      VuVec a = Point((nuvec_s *)(((World006118e0 *)((World00610ce0 *)WORLD))
-                                      ->table[g_unk00963508][2] +
+      VuVec a = Point((nuvec_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
+                                      ->table_2b08[g_unk00963508][2] +
                                   i * 24));
-      VuVec b = Point((nuvec_s *)(((World006118e0 *)((World00610ce0 *)WORLD))
-                                      ->table[g_unk00963508][2] +
+      VuVec b = Point((nuvec_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
+                                      ->table_2b08[g_unk00963508][2] +
                                   i * 24 + 12));
       VuVec d = b - a;
       NuVec4NormInline(&d.x, &d.x);
@@ -1487,6 +1323,7 @@ struct CamSlot00611d20 {
   f32 pad[13];
 };
 #include "../nu2api/numath/nuvec.h"
+#include "pushcharacter.h"
 struct V4_00611d20 {
   f32 x;
   f32 y;
@@ -1496,10 +1333,6 @@ struct V4_00611d20 {
 struct CamObj00611d20 {
   char pad0[8];
   f32 *pos;
-};
-struct CamWorld00611d20 {
-  char pad0[0x2b08];
-  CamObj00611d20 **table;
 };
 // GLOBAL: LEGOBATMAN 0x0096350c
 extern i32 g_unk0096350c;
@@ -1513,8 +1346,8 @@ void FUN_00611d20(nuvec_s *position, nuvec_s *target) {
   i32 mode_a = 0;
   i32 mode_b = 0;
   if (g_unk0096350c >= 0) {
-    f32 *p = ((CamWorld00611d20 *)((World00610ce0 *)WORLD))
-                 ->table[g_unk0096350c]
+    f32 *p = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
+                 ->table_2b08__[g_unk0096350c]
                  ->pos;
     cur.x = p[0];
     cur.y = p[1];
@@ -1562,110 +1395,70 @@ void FUN_00611d20(nuvec_s *position, nuvec_s *target) {
   }
 }
 
-struct Piece00612090 {
-  char *name;
-  char pad4[2];
-  i16 f6;
-  char pad8[0xa];
-  u8 f12;
-  char pad13;
-  u32 f14;
-  u32 f18;
-  char pad1c[0x10];
-};
-struct Cust00612090 {
-  char pad0[0x2c];
-  Piece00612090 *sets[11];
-  i32 counts[11];
-  i16 ids[2];
-};
-struct CharCfg00612090 {
-  char pad0[0x13c];
-  u32 f13c;
-  char pad140[0x14];
-  i32 f154;
-  i32 f158;
-  i32 f15c;
-  i32 f160;
-  i32 f164;
-  char pad168[0x62];
-  i16 f1ca;
-  i16 f1cc;
-  char pad1ce[0x67];
-  i8 f235;
-};
-struct CData00612090 {
-  char pad0[4];
-  u32 flags;
-  char pad8[0xe];
-  i16 f16;
-  char pad18[0xc];
-  CharCfg00612090 *cfg;
-  char pad28[0x20];
-};
-#define CDL ((CData00612090 *)((CData00610c80 *)CDataList))
+#define CDL ((CHARACTERDATA_s *)((CHARACTERDATA_s *)CDataList))
 i32 LevelObject_FindIndexFromName(char *name);
 
 // FUNCTION: LEGOBATMAN 0x00612090
 void FUN_00612090() {
-  Cust00612090 *c = (Cust00612090 *)g_customiserInternal.data;
+  CustomiserData *c = (CustomiserData *)g_customiserInternal.data;
   u16 *sel = (u16 *)g_unk009c59d0;
   i32 side;
   if (c != 0) {
     for (side = 0; side < 2; side++, sel += 0x1e) {
       i32 id = c->ids[side];
       if (id != -1) {
-        CData00612090 *cd = &CDL[id];
-        CharCfg00612090 *cfg = cd->cfg;
+        CHARACTERDATA_s *cd = &CDL[id];
+        PushCharacter *cfg = cd->cfg;
         i32 cat;
         i32 base;
-        cfg->f13c = 0x80000;
-        base = c->sets[0][sel[0]].f6;
+        cfg->flags13c = 0x80000;
+        base = c->tab[0][sel[0]].icon_character_id;
         cfg->f235 = base >= 0 ? CDL[base].cfg->f235 : -1;
         i32 r =
-            g_customiserInternal.GetPartsExtraLayerBits(sel, -1, (i32)cfg, 0);
+            g_customiserInternal.GetPartsExtraLayerBits(sel, -1, (iptr)cfg, 0);
         cfg->f154 = r;
         cfg->f158 = r;
         cfg->f15c = r;
         cfg->f160 = r;
         cfg->f164 = r;
-        cd->flags &= 3;
+        cd->model_flags &= 3;
         for (cat = 0; cat < 11; cat++) {
           if (c->counts[cat] > 0) {
-            if (cat != 0 || (c->sets[2][sel[2]].f12 & 1) == 0) {
-              cd->flags |= c->sets[cat][sel[cat]].f14;
+            if (cat != 0 || (c->tab[2][sel[2]].f12 & 1) == 0) {
+              cd->model_flags |= c->tab[cat][sel[cat]].name_flags_a;
             }
             {
-              u32 f = cd->flags;
+              u32 f = cd->model_flags;
               if ((f & 0x80) != 0) {
                 f |= 0x10000000;
-                cd->flags = f;
+                cd->model_flags = f;
               }
             }
-            cfg->f13c |= c->sets[cat][sel[cat]].f18 | 0x10000000;
+            cfg->flags13c |= c->tab[cat][sel[cat]].name_flags_b | 0x10000000;
           }
         }
-        if ((c->sets[2][sel[2]].f12 & 1) != 0) {
-          cfg->f13c |= 0x10;
+        if ((c->tab[2][sel[2]].f12 & 1) != 0) {
+          cfg->flags13c |= 0x10;
         }
         {
-          Piece00612090 *p =
-              &((Cust00612090 *)g_customiserInternal.data)
-                   ->sets[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
+          CustomPiece00610360 *p =
+              &((CustomiserData *)g_customiserInternal.data)
+                   ->tab[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
           cfg->f1cc = PlayerItemType_FindIXFromName(p->name);
         }
         {
-          Piece00612090 *p =
-              &((Cust00612090 *)g_customiserInternal.data)
-                   ->sets[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
+          CustomPiece00610360 *p =
+              &((CustomiserData *)g_customiserInternal.data)
+                   ->tab[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
           cfg->f1ca = LevelObject_FindIndexFromName(p ? p->name : 0);
         }
       }
     }
     for (side = 0; side < 2; side++) {
-      Cust00612090 *c2 = (Cust00612090 *)g_customiserInternal.data;
+      CustomiserData *c2 = (CustomiserData *)g_customiserInternal.data;
       if (c2 != 0) {
-        CDL[c2->ids[side]].f16 = g_customiserInternal.GetCharacterIcon(side);
+        CDL[c2->ids[side]].icon_model =
+            g_customiserInternal.GetCharacterIcon(side);
       }
     }
   }
@@ -1673,14 +1466,16 @@ void FUN_00612090() {
 
 // FUNCTION: LEGOBATMAN 0x00612290
 i32 CustomiserCharactersLoaded() {
-  CustomiserModel *a;
-  CustomiserModel *b;
+  APICHARACTERMODEL *a;
+  APICHARACTERMODEL *b;
   if (g_customiserInternal.data == NULL) {
     return 0;
   }
-  a = (CustomiserModel *)APICharacterLoaded(g_customiserInternal.data->ids[0]);
-  b = (CustomiserModel *)APICharacterLoaded(g_customiserInternal.data->ids[1]);
-  if (a != NULL && a->loaded != 0 && b != NULL) {
+  a = (APICHARACTERMODEL *)APICharacterLoaded(
+      g_customiserInternal.data->ids[0]);
+  b = (APICHARACTERMODEL *)APICharacterLoaded(
+      g_customiserInternal.data->ids[1]);
+  if (a != NULL && a->field_0x3 != 0 && b != NULL) {
     return 1;
   }
   return 0;
@@ -1722,6 +1517,9 @@ extern i16 tBACK;
 i16 g_unk009cdb54;
 
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "anim_unk.h"
+#include "addpart_unk.h"
+#include "../nu2api/nu3d/nuhgobj_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00612340
 void FUN_00612340() {
@@ -1798,30 +1596,6 @@ void Unk_InlineUser_Hs_0060fae0(f32 *v, i32 i) {
 }
 
 typedef Res00610df0 Res00612960;
-struct AddPart00612960 {
-  void *matrix;
-  u32 p4;
-  f32 *vel;
-  u32 pc[2];
-  f32 f14;
-  f32 f18;
-  f32 f1c;
-  u32 p20;
-  i32 *special;
-  u32 p28;
-  u32 flags;
-  u32 p30[3];
-  void (*f3c)(void *);
-  u32 p40[4];
-  void (*f50)(void *);
-  u32 p54;
-  void (*f58)(void *);
-  u32 p5c[16];
-  f32 time_step;
-  u32 pa0;
-  void *owner;
-  u32 pa8[12];
-};
 struct Slot00612960 {
   char pad0[0x14];
   i32 tbl[11];
@@ -1838,17 +1612,7 @@ struct Obj00612960 {
   char pad530[0x15b0 - 0x530];
   u16 f15b0;
 };
-struct World00612960 {
-  char pad0[0x5294];
-  char *res[11];
-};
-struct Cv00612960 {
-  char pad0[0x2c];
-  char *sets[11];
-  char pad58[0x84 - 0x58];
-  u16 f84;
-};
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 char ZeroRTL[752];
 u64 Cheats_CheckFlags(u64 flags);
@@ -1857,41 +1621,21 @@ struct ModelRef006125f0 {
   i16 id;
   i16 pad2;
 };
-struct Hier006125f0 {
-  char pad0[0xc];
-  NUMTL **materials;
-  i32 material_count;
-};
-struct Model006125f0 {
-  i32 pad0;
-  Hier006125f0 *hierarchy;
-  char pad8[0x6c - 8];
-};
-struct ApiChars006125f0 {
-  char pad0[0x18];
-  Model006125f0 *models;
-  i16 *tab;
-};
-struct Special006125f0 {
-  void *scene;
-  void *special;
-  void *instance;
-};
 struct Res006125f0 {
   void *scene;
-  Special006125f0 special;
+  nuhspecial_s special;
   i32 original_tex;
-  i32 tex;
+  iptr tex;
   i32 pad18;
   i32 material_index;
-  Model006125f0 *model;
+  CHARACTERMODEL_s *model;
 };
 
 // from saga-pc legoapi/customiser.cpp (Customiser_LoadAccessories)
 // FUNCTION: LEGOBATMAN 0x006125f0
-void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
+void FUN_006125f0(iptr list, void *buf, uptr buf_end, i32 mode) {
 
-  Model006125f0 *model;
+  CHARACTERMODEL_s *model;
   i32 side;
   i32 cat;
   i32 i;
@@ -1916,31 +1660,31 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
       goto next;
     }
     {
-      model =
-          &((ApiChars006125f0 *)((CustApiChars611070 *)apicharsys))
-               ->models[((ApiChars006125f0 *)((CustApiChars611070 *)apicharsys))
-                            ->tab[id]];
+      model = &((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+                   ->chars[((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+                               ->playermodelids[id]];
       Res006125f0 *res =
           ((Res006125f0(*)[11])((Res00610df0 *)&g_unkaca988))[side];
       for (cat = 0; cat < 11; ++cat, ++res) {
         u16 piece;
         memset(res, 0, sizeof(*res));
-        if (((Cust006111a0 *)g_customiserInternal.data)->cats[cat]->name ==
+        if (((CustomiserData *)g_customiserInternal.data)->cats[cat]->name ==
                 NULL ||
-            ((Cust006111a0 *)g_customiserInternal.data)->counts[cat] <= 0) {
+            ((CustomiserData *)g_customiserInternal.data)->counts[cat] <= 0) {
           continue;
         }
         res->model = model;
         piece = ((u16 *)Unk_0060ff90(side, 0))[cat];
-        NuStrCpy(
-            piece_name,
-            ((Cust006111a0 *)g_customiserInternal.data)->sets[cat][piece].name);
+        NuStrCpy(piece_name, ((CustomiserData *)g_customiserInternal.data)
+                                 ->tab[cat][piece]
+                                 .name);
         NuStrCpy(path, "chars\\weirdo\\");
-        NuStrCat(path,
-                 ((Cust006111a0 *)g_customiserInternal.data)->cats[cat]->name);
+        NuStrCat(
+            path,
+            ((CustomiserData *)g_customiserInternal.data)->cats[cat]->name);
         NuStrCat(path, "\\");
         NuStrCat(path, piece_name);
-        if (((Cust006111a0 *)g_customiserInternal.data)
+        if (((CustomiserData *)g_customiserInternal.data)
                 ->cats[cat]
                 ->uses_special != 0) {
           NuStrCat(path, ".gsc");
@@ -1952,7 +1696,7 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
                           piece_name, 1);
           }
         } else {
-          if (((Cust006111a0 *)g_customiserInternal.data)
+          if (((CustomiserData *)g_customiserInternal.data)
                   ->cats[cat]
                   ->material_tag == -1) {
             continue;
@@ -1967,20 +1711,21 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
           if (res->tex == 0) {
             continue;
           }
-          for (i = 0; i < model->hierarchy->material_count; ++i) {
-            NUMTL *mtl = model->hierarchy->materials[i];
-            if (mtl->material_tag != ((Cust006111a0 *)g_customiserInternal.data)
-                                         ->cats[cat]
-                                         ->material_tag) {
+          for (i = 0; i < model->hierarchy_4_->material_count; ++i) {
+            NUMTL *mtl = model->hierarchy_4_->materials[i];
+            if (mtl->material_tag !=
+                ((CustomiserData *)g_customiserInternal.data)
+                    ->cats[cat]
+                    ->material_tag) {
               continue;
             }
             res->material_index = i;
             res->original_tex =
                 mode != 0 ? ((Chars006115a0 *)g_customiserInternal.data)
                                 ->v[side * 11 + cat]
-                          : model->hierarchy->materials[i]->tex_id;
-            model->hierarchy->materials[i]->tex_id = (i16)res->tex;
-            NuMtlUpdate(model->hierarchy->materials[i]);
+                          : model->hierarchy_4_->materials[i]->tex_id;
+            model->hierarchy_4_->materials[i]->tex_id = (i16)res->tex;
+            NuMtlUpdate(model->hierarchy_4_->materials[i]);
           }
         }
       }
@@ -2012,17 +1757,17 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
   if (g_customiserInternal.data != NULL && cat != -1 &&
       o->slots->tbl[cat] != 0) {
     i32 k;
-    i32 side = o->f15b0 != ((Cv00612960 *)g_customiserInternal.data)->f84;
+    i32 side = o->f15b0 != ((CustomiserData *)g_customiserInternal.data)->f84;
     for (k = 0; k < 11; k++) {
-      World00612960 *w;
+      WORLDINFO_s *w;
       Res00612960 *r;
       if ((Customiser_GetSlotState_00610300(0) != 2 &&
            Customiser_GetSlotState_00610300(1) != 2) ||
-          ((w = (World00612960 *)((World00610ce0 *)WORLD)) != NULL &&
-           w->res[k] != 0)) {
-        w = (World00612960 *)((World00610ce0 *)WORLD);
+          ((w = (WORLDINFO_s *)((WORLDINFO_s *)WORLD)) != NULL &&
+           w->res_5294[k] != 0)) {
+        w = (WORLDINFO_s *)((WORLDINFO_s *)WORLD);
         if (Network00612960())
-          r = (Res00612960 *)(w->res[k] +
+          r = (Res00612960 *)(w->res_5294[k] +
                               ((u16 *)Unk_0060ff90(side, 0))[k] * 0x24);
         else
           r = &((Res00610df0 *)&g_unkaca988)[side * 11 + k];
@@ -2031,45 +1776,45 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
             u8 *p = Unk_0060ff90(side, 0);
             if (p[0x3a] == 0)
               continue;
-            if (((Cv00612960 *)g_customiserInternal.data)
-                    ->sets[2][*(u16 *)(p + 4) * 0x2c + 0x12] &
+            if (((CustomiserData *)g_customiserInternal.data)
+                    ->tbl[2][*(u16 *)(p + 4) * 0x2c + 0x12] &
                 1)
               continue;
-            if (((Cv00612960 *)g_customiserInternal.data)
-                    ->sets[0][*(u16 *)p * 0x2c + 0x12] &
+            if (((CustomiserData *)g_customiserInternal.data)
+                    ->tbl[0][*(u16 *)p * 0x2c + 0x12] &
                 0x20)
               continue;
           } else {
             if (k == 1 && Unk_0060ff90(side, 0)[0x3a] != 0)
               continue;
-            if (((Cv00612960 *)g_customiserInternal.data)
-                    ->sets[k][((u16 *)Unk_0060ff90(side, 0))[k] * 0x2c + 0x12] &
+            if (((CustomiserData *)g_customiserInternal.data)
+                    ->tbl[k][((u16 *)Unk_0060ff90(side, 0))[k] * 0x2c + 0x12] &
                 0x40)
               continue;
           }
           if (NuSpecialExistsFn((nuhspecial_s *)r->special) != 0) {
             f32 mom[3];
-            AddPart00612960 p;
+            AddPartParams p;
             SetKillPartMom((nuvec_s *)mom);
             mom[1] = mom[1] + off;
             if (a != -1)
               mom[1] += 1.0;
-            p = (*(AddPart00612960 *)&(*(ADDPART_s *)&g_unk0095e070));
-            p.matrix = (char *)o + cat * 0x40 + 0xb98;
+            p = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+            p.matrix_0_ = (char *)o + cat * 0x40 + 0xb98;
             p.vel = mom;
-            p.f14 = 0.1f;
-            p.f18 = 0.1f;
-            p.f1c = -5.0f;
-            p.special = r->special;
+            p.start_radius = 0.1f;
+            p.end_radius = 0.1f;
+            p.gravity = -5.0f;
+            p.special_24_ = r->special;
             if (Cheats_CheckFlags(1) != 0)
-              p.owner = ZeroRTL;
+              p.lighting = ZeroRTL;
             else
-              p.owner = (char *)o + 0x530;
+              p.lighting = (char *)o + 0x530;
             p.time_step = FRAMETIME;
             p.flags = (b != 0 ? 0xfffffc10 : 0) + 0x480;
             p.f50 = (void (*)(void *))PartStop_Flickerer;
             p.f58 = (void (*)(void *))PartDraw_Flickerer;
-            p.f3c = (void (*)(void *))PartImpact_Brick;
+            p.f3c_3c = (void (*)(void *))PartImpact_Brick;
             AddPart((AddPartParams *)&p);
           }
         }
@@ -2080,51 +1825,35 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
 
 #define G9C (*(char **)&g_unk009c59d0)
 
-struct CustItem00612c20 {
-  i32 ptr0;
-  char pad4[0x10];
-  i32 p14;
-  char pad18[0xc];
-};
-struct CustOwner00612c20 {
-  char pad0[0x5294];
-  CustItem00612c20 *items[0xb];
-  i32 slots[0xb];
-  i32 f52ec;
-};
-struct CustCounts00612c20 {
-  char pad0[0x58];
-  i32 counts[0xb];
-};
-extern i32 g_unk00acacf0;
+extern iptr g_unk00acacf0;
 void FUN_00611640();
 
 // FUNCTION: LEGOBATMAN 0x00612c20
-void FUN_00612c20(CustOwner00612c20 *owner) {
+void FUN_00612c20(WORLDINFO_s *owner) {
   if (g_customiserInternal.data != NULL && (g_unk00acacf4 & 2)) {
     g_unk00acacf4 &= ~2;
     if (g_unk00acacf4 == 0) {
       FUN_00611640();
     }
     if (owner == NULL) {
-      owner = (CustOwner00612c20 *)g_unk00acacf0;
+      owner = (WORLDINFO_s *)g_unk00acacf0;
       if (owner == NULL) {
         return;
       }
     }
     for (i32 i = 0; i < 0xb; i++) {
-      CustItem00612c20 *it = owner->items[i];
+      Res006111a0 *it = owner->res[i];
       if (it != NULL) {
         for (i32 j = 0;
-             j < ((CustCounts00612c20 *)g_customiserInternal.data)->counts[i];
+             j < ((CustomiserData *)g_customiserInternal.data)->counts[i];
              j++, it++) {
           if (it->ptr0 != 0) {
             if (it->ptr0 != owner->slots[i]) {
               NuGScnRemove((Unk007325c0Obj *)it->ptr0);
             }
             it->ptr0 = 0;
-          } else if (it->p14 != 0) {
-            NuTexDestroy((i32)(void *)it->p14);
+          } else if (it->tex != 0) {
+            NuTexDestroy((iptr)(void *)it->tex);
           }
         }
         if (owner->slots[i] != 0) {
@@ -2160,14 +1889,6 @@ void Customiser_UpperNames_00612d50(void) {
   }
 }
 
-struct Pl00612dd0 {
-  char pad0[0x5c];
-  f32 pos[3];
-  char pad68[0x1fc - 0x68];
-  u8 f1fc;
-  char pad1fd[0x15b0 - 0x1fd];
-  i16 id;
-};
 struct Hold00612dd0 {
   f32 pos[3];
   f32 pad0c[13];
@@ -2177,11 +1898,7 @@ struct Near00612dd0 {
   f32 f4;
   i32 pad8[22];
 };
-struct WorldHdr00612dd0 {
-  char pad0[0x12c];
-  char *level;
-};
-#define PL00612DD0(n) ((Pl00612dd0 *)Player[n])
+#define PL00612DD0(n) ((GameObject_s *)Player[n])
 extern "C" f32 NuFsqrt(f32 f);
 
 // FUNCTION: LEGOBATMAN 0x00612dd0
@@ -2189,15 +1906,15 @@ i32 FUN_00612dd0(void) {
   i32 res[2];
   res[0] = 0;
   res[1] = 0;
-  char *lvl = ((WorldHdr00612dd0 *)WorldInfo_CurrentlyActive())->level;
+  char *lvl = ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->p12c_12c;
   if (lvl != NULL && (*(u32 *)(lvl + 0x64) & 0x4000000) == 0)
     return 0;
   for (i32 i = 0; i < 2; i++) {
     if (g_customiserInternal.mode[i] == 2) {
       if ((((PlayerView00610300 **)Player)[0] == NULL ||
-           PL00612DD0(0)->id != g_customiserInternal.data->ids[i]) &&
+           PL00612DD0(0)->type15b0 != g_customiserInternal.data->ids[i]) &&
           (((PlayerView00610300 **)Player)[1] == NULL ||
-           PL00612DD0(1)->id != g_customiserInternal.data->ids[i]))
+           PL00612DD0(1)->type15b0 != g_customiserInternal.data->ids[i]))
         g_customiserInternal.mode[i] = 0;
     }
     if (g_customiserInternal.mode[i] != 2) {
@@ -2209,9 +1926,9 @@ i32 FUN_00612dd0(void) {
       res[i] = 0;
       continue;
     }
-    Pl00612dd0 *pl = PL00612DD0(who);
-    if (pl->id != g_customiserInternal.data->ids[0] &&
-        pl->id != g_customiserInternal.data->ids[1]) {
+    GameObject_s *pl = PL00612DD0(who);
+    if (pl->type15b0 != g_customiserInternal.data->ids[0] &&
+        pl->type15b0 != g_customiserInternal.data->ids[1]) {
       res[i] = 0;
       continue;
     }
@@ -2229,26 +1946,26 @@ i32 FUN_00612dd0(void) {
   }
   if (g_customiserInternal.mode[0] == 2) {
     if ((((PlayerView00610300 **)Player)[0] == NULL ||
-         PL00612DD0(0)->id != g_customiserInternal.data->ids[0]) &&
+         PL00612DD0(0)->type15b0 != g_customiserInternal.data->ids[0]) &&
         (((PlayerView00610300 **)Player)[1] == NULL ||
-         PL00612DD0(1)->id != g_customiserInternal.data->ids[0]))
+         PL00612DD0(1)->type15b0 != g_customiserInternal.data->ids[0]))
       g_customiserInternal.mode[0] = 0;
   }
   if (g_customiserInternal.mode[0] == 2)
     g_customiserInternal.fc8[0] = res[0];
   if (g_customiserInternal.mode[1] == 2) {
     if ((((PlayerView00610300 **)Player)[0] == NULL ||
-         PL00612DD0(0)->id != g_customiserInternal.data->ids[1]) &&
+         PL00612DD0(0)->type15b0 != g_customiserInternal.data->ids[1]) &&
         (((PlayerView00610300 **)Player)[1] == NULL ||
-         PL00612DD0(1)->id != g_customiserInternal.data->ids[1]))
+         PL00612DD0(1)->type15b0 != g_customiserInternal.data->ids[1]))
       g_customiserInternal.mode[1] = 0;
   }
   if (g_customiserInternal.mode[1] == 2)
     g_customiserInternal.fc8[1] = res[1];
   if (((PlayerView00610300 **)Player)[0] != NULL &&
-      (PL00612DD0(0)->f1fc & 0x80) != 0 &&
+      (PL00612DD0(0)->b1fc & 0x80) != 0 &&
       ((PlayerView00610300 **)Player)[1] != NULL &&
-      (PL00612DD0(1)->f1fc & 0x80) != 0) {
+      (PL00612DD0(1)->b1fc & 0x80) != 0) {
     if (res[0] != 0 && res[1] != 0)
       return 1;
   } else if (res[0] != 0 || res[1] != 0) {
@@ -2274,29 +1991,6 @@ float SeekLinearF(float current, float target, float step);
 i32 GetMenuID();
 extern f32 g_unk00851084;
 
-struct Piece006130b0 {
-  char *name;
-  i32 availability_flags;
-  i16 weapon_model; // 0x08
-  u8 pada[0x2c - 0xa];
-};
-struct Packet006130b0 {
-  u8 pad0[0x36];
-  u16 animation_index;     // 0x36
-  u16 previous_animation;  // 0x38
-  u16 requested_animation; // 0x3a
-  u8 pad3c[0x48 - 0x3c];
-};
-struct Cust6130b0 {
-  Cat006111a0 *categories[11];
-  Piece006130b0 *piece_sets[11];       // 0x2c
-  i32 piece_counts[11];                // 0x58
-  i16 character_ids[2];                // 0x84
-  Packet006130b0 animation_packets[2]; // 0x88
-  i32 texture_ids[2][11];              // 0x118
-  u8 pad170[0xb88 - 0x170];
-  u8 animation_state[2]; // 0xb88
-};
 struct Save006130b0 { // 0x3c
   u16 pieces[29];
   u8 b3a;
@@ -2311,11 +2005,11 @@ struct Obj6130b0 {
 static inline CustomiserInternal &GetCustomiser() {
   return g_customiserInternal;
 }
-#define CUST006130B0 ((Cust6130b0 *)GetCustomiser().data)
+#define CUST006130B0 ((CustomiserData *)GetCustomiser().data)
 // FUNCTION: LEGOBATMAN 0x006130b0
-void FUN_006130b0(CustomiserOwnerView *world) {
+void FUN_006130b0(WORLDINFO_s *world) {
 #define SAVE006130B0 ((Save006130b0 *)g_unk009c59d0)
-  Cust6130b0 *customiser = CUST006130B0;
+  CustomiserData *customiser = CUST006130B0;
   i32 active_side;
   i32 active_count;
   i32 side;
@@ -2330,7 +2024,7 @@ void FUN_006130b0(CustomiserOwnerView *world) {
   GetCustomiser().GetActiveWeirdoIndex(&active_side, &active_count);
   g_unk00acafa0 += FRAMETIME;
   for (side = 0; side < 2; ++side) {
-    Unk611640Model *model;
+    APICHARACTERMODEL *model;
     f32 radius;
     if (Customiser_GetSlotState_00610300(side) == 2) {
       GetCustomiser().test_drive[side].time += FRAMETIME;
@@ -2348,31 +2042,30 @@ void FUN_006130b0(CustomiserOwnerView *world) {
         SeekValF(g_unk00acad00[side * 3 + 6],
                  SAVE006130B0[side].b3a == 0 ? (f64)0.42f * 0.4f : 0.0, 10.0f);
     GetCustomiser().f38[side] += FRAMETIME;
-    model =
-        (Unk611640Model *)APICharacterLoaded(customiser->character_ids[side]);
-    if (model != NULL && model->loaded != 0) {
-      Piece006130b0 *weapon =
-          &customiser->piece_sets[3][SAVE006130B0[side].pieces[3]];
+    model = (APICHARACTERMODEL *)APICharacterLoaded(customiser->ids[side]);
+    if (model != NULL && model->field_0x3 != 0) {
+      CustomPiece00610360 *weapon =
+          &customiser->tab[3][SAVE006130B0[side].pieces[3]];
       Unk_JumpSlotFromId(weapon->weapon_model, 0);
       if (customiser->animation_state[side] > 0) {
         --customiser->animation_state[side];
       }
-      CUST006130B0->animation_packets[side].previous_animation =
-          CUST006130B0->animation_packets[side].animation_index;
+      CUST006130B0->animation_packets[side].previous_animation_38 =
+          CUST006130B0->animation_packets[side].animation_index_36;
       Obj6130b0 *object = (Obj6130b0 *)Unk_FindItemType_00610260(side);
       if (object != NULL) {
-        CUST006130B0->animation_packets[side].requested_animation =
+        CUST006130B0->animation_packets[side].requested_animation_3a =
             object->animation;
       } else if (Customiser_GetSlotState_00610300(side) == 2) {
-        CUST006130B0->animation_packets[side].requested_animation =
+        CUST006130B0->animation_packets[side].requested_animation_3a =
             ClimbDefault;
       } else {
-        CUST006130B0->animation_packets[side].requested_animation =
+        CUST006130B0->animation_packets[side].requested_animation_3a =
             g_unk0096195c;
       }
       GetCustomiser().f188[side] =
           SeekValF(GetCustomiser().f188[side], 1.0f, FRAMETIME * 80.0);
-      UpdateAnimPacket((CHARACTER_MODEL_LAYERS *)model,
+      UpdateAnimPacket((PoiLayersAt59a2c0 *)model,
                        (ANIMPACKET_s *)&customiser->animation_packets[side],
                        GetCustomiser().f188[side] * (FRAMETIME * 30.0), 0.0f,
                        FRAMETIME, 0.0f);
@@ -2392,12 +2085,12 @@ void FUN_006130b0(CustomiserOwnerView *world) {
         continue;
       }
       for (category = 0; category < 11; ++category) {
-        Res006111a0 *resource = ((World006111a0 *)world)->res[category];
-        if (resource == NULL || customiser->piece_counts[category] <= 0) {
+        Res006111a0 *resource = ((WORLDINFO_s *)world)->res[category];
+        if (resource == NULL || customiser->counts[category] <= 0) {
           continue;
         }
-        if (customiser->categories[category]->uses_special != 0 ||
-            customiser->categories[category]->material_tag == -1) {
+        if (customiser->cats[category]->uses_special != 0 ||
+            customiser->cats[category]->material_tag == -1) {
           continue;
         }
         resource += ((u16 *)Unk_0060ff90(side, 0))[category];
@@ -2406,7 +2099,7 @@ void FUN_006130b0(CustomiserOwnerView *world) {
         }
         for (material = 0; material < model->list->count; ++material) {
           if (model->list->arr[material]->material_tag ==
-                  customiser->categories[category]->material_tag &&
+                  customiser->cats[category]->material_tag &&
               model->list->arr[material]->tex_id != resource->tex) {
             if (customiser->texture_ids[side][category] == -1) {
               customiser->texture_ids[side][category] =
@@ -2430,43 +2123,7 @@ void FUN_006130b0(CustomiserOwnerView *world) {
       FRAMETIME * 1.5);
 }
 
-struct Res006137e0 {
-  i32 f0;
-  i32 special[8];
-};
-struct World006137e0 {
-  char pad0[0x2af4];
-  void *lights;
-  char pad2af8[0x2b08 - 0x2af8];
-  i32 **table;
-  char pad2b0c[0x5294 - 0x2b0c];
-  Res006137e0 *specials[11];
-};
-struct Model006137e0 {
-  char pad0[3];
-  u8 loaded;
-  char pad4[0x10];
-  i32 poi[1];
-};
-struct Cat006137e0 {
-  char *name;
-  u8 uses_special;
-};
-struct Cust006137e0 {
-  Cat006137e0 *cats[11];
-  char pad2c[0x58 - 0x2c];
-  i32 counts[11];
-  i16 ids[2];
-  char anim[2][0x48];
-  char pad118[0x188 - 0x118];
-  f32 mtx[40][16];
-  u8 flag_b88[2];
-  char padb8a[0xdd4 - 0xb8a];
-  f32 vx[11];
-  f32 vy[11];
-  f32 vz[11];
-};
-#define CUST006137E0 ((Cust006137e0 *)g_customiserInternal.data)
+#define CUST006137E0 ((CustomiserData *)g_customiserInternal.data)
 struct VuVector;
 struct nuvec_s;
 void FUN_0063de30(void *a, f32 b);
@@ -2483,12 +2140,12 @@ i32 g_unk00963640 = -5000;
 // GLOBAL: LEGOBATMAN 0x00963644
 i32 g_unk00963644 = -9000;
 
-static __forceinline Unk610260Item *CustomiserItem006137e0(i32 i) {
-  return ((Unk610260Chars *)g_customiserInternal.data)->items +
+static __forceinline Special006118e0 *CustomiserItem006137e0(i32 i) {
+  return ((CustomiserData *)g_customiserInternal.data)->specials +
          ((u16 *)g_unk009c59d0)[i * 30 + 3];
 }
 static __forceinline u8 *CustomiserItemType006137e0(i32 i) {
-  Unk610260Item *it = CustomiserItem006137e0(i);
+  Special006118e0 *it = CustomiserItem006137e0(i);
   if (it == NULL) {
     return NULL;
   }
@@ -2520,7 +2177,7 @@ void Customiser::Draw3D() {
   __declspec(align(16)) f32 tmp[16];
   __declspec(align(16)) f32 draw[16];
   __declspec(align(16)) f32 tmp2[16];
-  World006137e0 *world = (World006137e0 *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   i32 inMenu;
   if (GetMenuID() == g_unk00963504 && g_customiserInternal.f34 == 0) {
     inMenu = 1;
@@ -2532,8 +2189,8 @@ void Customiser::Draw3D() {
                         0.5 +
                     1.0);
   if (g_customiserInternal.data != NULL && g_unk009c5874 == 0 &&
-      g_unk00963508 > -1 && world != NULL && world->table != NULL &&
-      world->table[g_unk00963508] != NULL && (g_unk00acacf4 & 2)) {
+      g_unk00963508 > -1 && world != NULL && world->table_2b08 != NULL &&
+      world->table_2b08[g_unk00963508] != NULL && (g_unk00acacf4 & 2)) {
     u8 *row = g_unk009c59d0;
     for (i32 i = 0; i < 2; i++, row += 0x3c) {
       if (g_customiserInternal.GetCharacterPlayerId(i) >= 0 &&
@@ -2541,17 +2198,17 @@ void Customiser::Draw3D() {
         static const f32 scale = 1.0f;
         f32 s = g_customiserInternal.fc8[(i + 1) % 2] != 0 ? pulse : scale;
         f32 d = s - 1.0f;
-        FloorTarget_Draw((WORLDINFO_s *)((World00610ce0 *)WORLD),
+        FloorTarget_Draw((WORLDINFO_s *)((WORLDINFO_s *)WORLD),
                          (nuvec_s *)&g_customiserInternal.mtx[i][12], 0, 0,
                          1.0f + d, scale, -1, -1);
         continue;
       }
       i32 id = CUST006137E0->ids[i];
-      Model006137e0 *model = (Model006137e0 *)APICharacterLoaded(id);
+      CHARACTERMODEL_s *model = (CHARACTERMODEL_s *)APICharacterLoaded(id);
       if (model == NULL || model->loaded == 0) {
         continue;
       }
-      if (CUST006137E0->flag_b88[i] > 0) {
+      if (CUST006137E0->animation_state[i] > 0) {
         continue;
       }
       u8 *cd = ((u8 *)GCDataList) + id * 0x240;
@@ -2561,21 +2218,21 @@ void Customiser::Draw3D() {
       }
       __declspec(align(16)) i32 lights[0xbb];
       rtlResetEx((char *)lights, 1);
-      rtlApplySetScale(world->lights, (RtlSrchView *)lights,
+      rtlApplySetScale(world->rtl_set, (RtlSrchView *)lights,
                        &g_customiserInternal.mtx[i][12], 0, (void *)-1, 1.0f,
                        0);
       FUN_0063de30(lights, 1.0f);
       g_customiserInternal.MenuDrawTurntable(i);
       u32 r[2];
       r[0] = g_customiserInternal.GetPartsExtraLayerBits((u16 *)row, sel,
-                                                         (i32)cd, 0);
+                                                         (iptr)cd, 0);
       r[1] = g_customiserInternal.GetPartsExtraLayerBits((u16 *)row, sel,
-                                                         (i32)cd, 1);
+                                                         (iptr)cd, 1);
       i32 drawn;
       for (i32 j = 0; j < 2; j++) {
         __declspec(align(16)) f32 p[4];
         if (j != 0) {
-          SetLevelLights(world->lights, pulse);
+          SetLevelLights(world->rtl_set, pulse);
         }
         if (g_customiserInternal.IsInTestDriveLeaveTransition(i)) {
           i32 ang[3];
@@ -2596,11 +2253,11 @@ void Customiser::Draw3D() {
         drawn = GameDrawCharacterModel(
             (CHARACTERMODEL_s *)model, (ANIMPACKET_s *)CUST006137E0->anim[i],
             (numtx_s *)m, 0, 0, (numtx_s *)CUST006137E0->mtx[i * 20], 0, r[j],
-            (CHARACTERDATA_s *)(((u8 *)((CData006118e0 *)((
-                                    CData00610c80 *)CDataList))) +
+            (CHARACTERDATA_s *)(((u8 *)((CHARACTERDATA_s *)((
+                                    CHARACTERDATA_s *)CDataList))) +
                                 id * 0x48));
         if (j != 0) {
-          SetLevelLights(world->lights, 1.0f);
+          SetLevelLights(world->rtl_set, 1.0f);
         }
         if (r[1] == 0) {
           break;
@@ -2645,15 +2302,15 @@ void Customiser::Draw3D() {
         } else {
           continue;
         }
-        if (joint != -1 && model->poi[joint] == 0) {
+        if (joint != -1 && model->poi_14[joint] == 0) {
           continue;
         }
-        Res006137e0 *set = world->specials[k];
+        Res006111a0 *set = world->res[k];
         if (set == NULL || CUST006137E0->counts[k] <= 0 ||
             CUST006137E0->cats[k]->uses_special == 0) {
           continue;
         }
-        Res006137e0 *res = &set[((u16 *)row)[k]];
+        Res006111a0 *res = &set[((u16 *)row)[k]];
         if (NuSpecialExistsFn((nuhspecial_s *)res->special) == 0) {
           continue;
         }
@@ -2667,11 +2324,11 @@ void Customiser::Draw3D() {
         CustomiserMtxMulUnk(tmp, trans, draw);
         NuMtxCopyInline(draw, tmp);
         if (k == sel) {
-          SetLevelLights(world->lights, pulse);
+          SetLevelLights(world->rtl_set, pulse);
         }
         NuSpecialDrawAt((nuhspecial_s *)res->special, (numtx_s *)draw);
         if (k == sel) {
-          SetLevelLights(world->lights, 1.0f);
+          SetLevelLights(world->rtl_set, 1.0f);
         }
       }
       if (CUST006137E0->counts[3] <= 0) {
@@ -2682,21 +2339,21 @@ void Customiser::Draw3D() {
       if (item != NULL) {
         special = item + 0x100;
       } else {
-        Unk610260Item *it = CustomiserItem006137e0(i);
+        Special006118e0 *it = CustomiserItem006137e0(i);
         if (it == NULL) {
           continue;
         }
-        special = it->unk1c;
+        special = it->f_1c;
       }
       if (special == NULL) {
         continue;
       }
-      i32 joint = item != NULL ? *(i16 *)(item + 0x5c) : 1;
-      if (joint == -1 || model->poi[joint] == 0) {
+      i32 joint = item != NULL ? *(i16 *)&((PLAYERITEMTYPE_s *)item)->f5c : 1;
+      if (joint == -1 || model->poi_14[joint] == 0) {
         continue;
       }
       if (sel == 3) {
-        SetLevelLights(world->lights, pulse);
+        SetLevelLights(world->rtl_set, pulse);
       }
       memcpy(m, CUST006137E0->mtx[i * 20 + joint], 0x40);
       NuMtxCopyInline(rot, ((f32 *)&vumtx_identity));
@@ -2723,9 +2380,9 @@ void Customiser::Draw3D() {
       if (sel != 3) {
         continue;
       }
-      SetLevelLights(world->lights, 1.0f);
+      SetLevelLights(world->rtl_set, 1.0f);
     }
-    SetLevelLights(world->lights, 1.0f);
+    SetLevelLights(world->rtl_set, 1.0f);
   }
 }
 
@@ -2734,7 +2391,7 @@ struct Player00614400 {
   u32 pad1fc : 7;
   u32 active : 1;
 };
-void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode);
+void FUN_006125f0(iptr list, void *buf, uptr buf_end, i32 mode);
 
 static __forceinline i32 Unk_PlayerActive00614400(i32 i) {
   Player00614400 **players = (Player00614400 **)((PlayerView00610300 **)Player);
@@ -2779,7 +2436,7 @@ void FUN_00614400(f32 *timer) {
 
 // FUNCTION: LEGOBATMAN 0x00614590
 void FUN_00614590() {
-  void FUN_006125f0(i32 a, void *b, u32 c, i32 d);
+  void FUN_006125f0(iptr a, void *b, uptr c, i32 d);
   if (g_customiserInternal.reload_state == 1) {
     g_customiserInternal.reload_state = 2;
     FUN_006125f0(0, &g_customiserInternal.material_buffer,
@@ -2802,37 +2459,27 @@ void Customiser_CopyNames_006145d0(void) {
   Customiser_UpperNames_00612d50();
 }
 
-void FUN_006125f0(i32 a, void *b, u32 c, i32 d);
-
-struct Chars00614650 {
-  char pad0[0x84];
-  i16 ids[2];
-  char anim[2][0x48];
-  char pad118[0xb88 - 0x118];
-  u8 flag_b88[2];
-  u8 padb8a[2];
-  f32 f_b8c[2];
-};
+void FUN_006125f0(iptr a, void *b, uptr c, i32 d);
 
 static __forceinline void Reset00614650(void) {
-  Chars00614650 *c = (Chars00614650 *)g_customiserInternal.data;
+  CustomiserData *c = (CustomiserData *)g_customiserInternal.data;
   if (c != NULL) {
     for (i32 i = 0; i < 2; i++) {
       g_customiserInternal.f38[i] = 0.0f;
       ResetAnimPacket((ANIMPACKET_s *)c->anim[i], -1);
-      void *m = ((CustomiserModel *)APICharacterLoaded(
-          ((Chars00614650 *)g_customiserInternal.data)->ids[i]));
+      void *m = ((APICHARACTERMODEL *)APICharacterLoaded(
+          ((CustomiserData *)g_customiserInternal.data)->ids[i]));
       if (m) {
         SetAnimTimeRandom((CHARACTERMODEL_s *)m, (ANIMPACKET_s *)c->anim[i]);
       }
       c->f_b8c[i] = 0.0f;
-      c->flag_b88[i] = 2;
+      c->animation_state[i] = 2;
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00614650
-void FUN_00614650(CustomiserOwnerView *o) {
+void FUN_00614650(WORLDINFO_s *o) {
   if (g_customiserInternal.reload_state == 1) {
     g_customiserInternal.reload_state = 2;
     FUN_006125f0(0, &g_customiserInternal.material_buffer,
@@ -2840,8 +2487,8 @@ void FUN_00614650(CustomiserOwnerView *o) {
     g_customiserInternal.reload_state = 3;
   }
   if (g_customiserInternal.data != NULL && g_unk009c5874 == 0 &&
-      g_unk00963508 > -1 && o != NULL && o->table != NULL &&
-      o->table[g_unk00963508] != 0) {
+      g_unk00963508 > -1 && o != NULL && o->table_2b08_ != NULL &&
+      o->table_2b08_[g_unk00963508] != 0) {
     Reset00614650();
   }
 }

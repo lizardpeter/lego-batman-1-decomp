@@ -7,6 +7,11 @@
 #include <windows.h>
 
 typedef unsigned int u32;
+#ifdef _WIN64
+typedef unsigned long long uptr;
+#else
+typedef unsigned int uptr;
+#endif
 typedef int i32;
 
 struct Unk00531ff0VersionInfo {
@@ -82,7 +87,7 @@ struct Unk532060Open {
 typedef i32(__stdcall *Unk532060EnumFn)(void *, u32, Unk532060Dev *, u32);
 typedef i32(__stdcall *Unk532060OpenFn)(Unk532060Open *);
 
-static i32 FUN_00532060(u32 *adapter, Unk532060OpenFn open, u32 *vidpn,
+static i32 FUN_00532060(uptr *adapter, Unk532060OpenFn open, u32 *vidpn,
                         Unk532060EnumFn enumDevices);
 
 struct Unk532210Escape {
@@ -102,7 +107,7 @@ struct Unk532210Buf {
 typedef i32(__stdcall *Unk532210EscapeFn)(Unk532210Escape *);
 
 // FUNCTION: LEGOBATMAN 0x00532060
-static i32 FUN_00532060(u32 *adapter, Unk532060OpenFn open, u32 *vidpn,
+static i32 FUN_00532060(uptr *adapter, Unk532060OpenFn open, u32 *vidpn,
                         Unk532060EnumFn enumDevices) {
   Unk532060Dev dd;
   Unk532060Open oa;
@@ -136,7 +141,7 @@ static i32 FUN_00532060(u32 *adapter, Unk532060OpenFn open, u32 *vidpn,
 
 // FUNCTION: LEGOBATMAN 0x00532210
 static i32 FUN_00532210(u32 *out) {
-  u32 adapter = 0;
+  uptr adapter = 0;
   u32 vidpn = 0;
   i32 ok = 0;
   HMODULE user32 = LoadLibraryA("user32.dll");

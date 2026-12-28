@@ -43,6 +43,7 @@ void Unk_InlineUser_00485150(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "leveldata_unk.h"
 #include "unk_00485150_vars.h"
 #include "worldinfo_unk.h"
+#include "apicharsys_s.h"
 
 typedef struct GIZBOMBGEN_s {
   char name[0x10];    // 0x00
@@ -240,12 +241,6 @@ struct CABLE_s {
   f32 max_length; // 0x1d0
 };
 
-// View of APICHARACTERSYS_s.
-struct Unk485540CharSys {
-  u8 pad0[0x1c];
-  i16 *playermodelids; // 0x1c
-};
-
 struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x009364a4
 extern i16 id_DRAGBOMBGROUND;
@@ -264,7 +259,7 @@ extern GameObject_s *Player[8];
 BombGenerator_PlayerBomb_vars BombGenerator_PlayerBomb;
 
 struct DynPathInfo;
-struct DynGroup;
+struct AIGROUP_s;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 
@@ -276,15 +271,15 @@ struct CHEAT_s;
 struct APIDEBRISSYS_s;
 
 static __forceinline i32 Unk_DragBombModel() {
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBGROUND] != -1)
+  if (((APICHARSYS_s *)apicharsys)->playermodelids[id_DRAGBOMBGROUND] != -1)
     return id_DRAGBOMBGROUND;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBAIR] != -1)
+  if (((APICHARSYS_s *)apicharsys)->playermodelids[id_DRAGBOMBAIR] != -1)
     return id_DRAGBOMBAIR;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBWATER] != -1)
+  if (((APICHARSYS_s *)apicharsys)->playermodelids[id_DRAGBOMBWATER] != -1)
     return id_DRAGBOMBWATER;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBLAND] != -1)
+  if (((APICHARSYS_s *)apicharsys)->playermodelids[id_DRAGBOMBLAND] != -1)
     return id_DRAGBOMBLAND;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBSPACE] != -1)
+  if (((APICHARSYS_s *)apicharsys)->playermodelids[id_DRAGBOMBSPACE] != -1)
     return id_DRAGBOMBSPACE;
   return id_DRAGBOMBGROUND;
 }

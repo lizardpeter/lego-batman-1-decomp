@@ -6,28 +6,62 @@
 struct numtl_s;
 struct nushadermtldesc_s;
 
+struct PC_NATIVE_DEBUG_HEADER;
+// TCS layout, from saga-pc nu2api/nuerror_gen.h
+typedef struct PC_NATIVE_DEBUG_HEADER { // size 0xa4
+  i32 first;                            // 0x00
+  i32 second;                           // 0x04
+  i32 third;                            // 0x08
+  i32 font_size;                        // 0x0c
+  char label[128];                      // 0x10
+  u32 shadow_colour;                    // 0x90
+  u32 face_colour;                      // 0x94
+  u32 high_colour;                      // 0x98
+  u32 low_colour;                       // 0x9c
+  u32 inner_colour;                     // 0xa0
+} PC_NATIVE_DEBUG_HEADER;
+// TCS layout, from saga-pc nu2api/nuerror_gen.h
+typedef struct PC_NATIVE_DEBUG_VERTEX { // size 0x14
+  f32 x;                                // 0x00
+  f32 y;                                // 0x04
+  f32 z;                                // 0x08
+  f32 w;                                // 0x0c
+  u32 colour;                           // 0x10
+} PC_NATIVE_DEBUG_VERTEX;
 struct CNuConsole {
   u8 active;        // 0x0
   u8 debug_enabled; // 0x1
-  u8 pad2[0x4 - 0x2];
-  i32 cursor_x;    // 0x4
-  i32 cursor_y;    // 0x8
-  i32 line_count;  // 0xc
-  i32 i10;         // 0x10
-  i32 i14;         // 0x14
-  i32 i18;         // 0x18
-  i32 font_size;   // 0x1c
-  char font[0x80]; // 0x20
-  u32 colours[5];  // 0xa0
-  i32 *pb4;        // 0xb4
-  f32 fb8;         // 0xb8
-  f32 fbc;         // 0xbc
-  f32 fc0;         // 0xc0
-  f32 fc4;         // 0xc4
-  u8 padc8[0x500 - 0xc8];
-  void *output;      // 0x500
+  u8 pad_2[0x4 - 0x2];
+  i32 cursor_x;   // 0x4
+  i32 cursor_y;   // 0x8
+  i32 line_count; // 0xc
+  union {
+    struct {
+      i32 i10;         // 0x10
+      i32 i14;         // 0x14
+      i32 i18;         // 0x18
+      i32 font_size;   // 0x1c
+      char font[0x80]; // 0x20
+      u32 colours[5];  // 0xa0
+    };
+    PC_NATIVE_DEBUG_HEADER header; // 0x10
+  };
+  union {
+    i32 *pb4;                               // 0xb4
+    PC_NATIVE_DEBUG_HEADER *current_header; // 0xb4
+  };
+  f32 fb8;                             // 0xb8
+  f32 fbc;                             // 0xbc
+  f32 fc0;                             // 0xc0
+  f32 fc4;                             // 0xc4
+  PC_NATIVE_DEBUG_VERTEX vertices[54]; // 0xc8
+  union {
+    void *output; // 0x500
+    i32 log_file; // 0x500
+  };
   u8 output_enabled; // 0x504
-  u8 pad505[0x508 - 0x505];
+  u8 pad_505[0x508 - 0x505];
+
   CNuConsole();
   ~CNuConsole();
   void SendError(char *fmt, ...);
@@ -39,6 +73,11 @@ struct CNuConsole {
   void FUN_0052e8e0();
   void Initialize();
   void FUN_0052e540();
+  void InitializeHeader();
+  void UpdateGeometry();
+  void Shutdown();
+  CNuConsole *DebugState();
+  void SetDebugEnabled(u8 value);
 };
 
 typedef struct PC_VIEWPORT { // size 0x18
@@ -51,15 +90,15 @@ typedef struct PC_VIEWPORT { // size 0x18
 } PC_VIEWPORT;
 
 struct Unk693340Desc;
-struct Unk693340Mtl;
+struct numtl_s;
 struct ShaderMtlDescFilter {
   union {
     Unk693340Desc *desc; // 0x0
     i32 p0;              // 0x0
   };
   union {
-    Unk693340Mtl *mtl; // 0x4
-    i32 p1;            // 0x4
+    numtl_s *mtl; // 0x4
+    i32 p1;       // 0x4
   };
   i32 f8; // 0x8
   i32 a;  // 0xc

@@ -17,14 +17,14 @@ f32 NuFileReadFloat(int file) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006dea60
-i32 NuFileReadInt(int file) {
+i32 NuFileReadInt(iptr file) {
   i32 value;
   NuFileRead(file, &value, sizeof(i32));
   return value;
 }
 
 // FUNCTION: LEGOBATMAN 0x006dea80
-u32 NuFileReadUnsignedInt(int file) {
+u32 NuFileReadUnsignedInt(iptr file) {
   u32 value;
   NuFileRead(file, &value, sizeof(u32));
   return value;
@@ -52,7 +52,7 @@ i8 NuFileReadChar(int file) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006deb00
-u8 NuFileReadUnsignedChar(int file) {
+u8 NuFileReadUnsignedChar(iptr file) {
   u8 value = 0;
   NuFileRead(file, &value, sizeof(u8));
   return value;

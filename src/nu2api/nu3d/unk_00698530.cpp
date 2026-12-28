@@ -19,11 +19,12 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_00698530(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "shader_alloc_unk.h"
+#include "shader_uniforms.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
 struct VirtualStackAllocator;
 struct NuPadUnk006d7400 {
@@ -183,10 +184,6 @@ bool PreInterpretor::evaluateExpressionRecurse(OpNode *node, int &result) {
 
 const char *ShaderRegisterComponents(i32 first, i32 variable_count);
 extern const i32 g_unk0086f9d0[];
-struct Unk699740Uniform {
-  char pad0[0x14];
-  i32 register_index; // 0x14
-};
 struct ShaderUniformRecord;
 
 char *ShaderCloneArenaString(const char *source, VirtualStackAllocator *arena);
@@ -258,7 +255,7 @@ static __forceinline void AddSymbol698b10(PreInterpretor *t, const char *name,
   char *nm = PoolCopy698b10(t, name);
   char *v = value != NULL ? PoolCopy698b10(t, value) : NULL;
   PreInterpretor::Symbol *ne =
-      (PreInterpretor::Symbol *)(((u32)t->symbol_pool.cursor + 0xb) &
+      (PreInterpretor::Symbol *)(((uptr)t->symbol_pool.cursor + 0xb) &
                                  0xfffffff4);
   t->symbol_pool.cursor = (u8 *)ne + 0xc;
   PreInterpretor::Symbol *slot;
@@ -329,8 +326,8 @@ void PreInterpretor::printUniforms(StringBuffer *out) {
     bool uniform = ((u32)v->type >> 5) & 1;
     if (!unavailable && uniform) {
       i32 index = output_stage == 0 ? v->vertex_register : v->pixel_register;
-      Unk699740Uniform *record =
-          (Unk699740Uniform *)NuShaderUniformGetByString(v->name);
+      ShaderUniformRecord *record =
+          (ShaderUniformRecord *)NuShaderUniformGetByString(v->name);
       if (record != NULL) {
         index = record->register_index;
       }
@@ -655,7 +652,7 @@ void PreInterpretor::execute(PreNode *node, StringBuffer *out) {
                                  ? ShaderCloneArenaString(
                                        node->declaration.custom_semantic, arena)
                                  : NULL;
-        void *storage = (void *)(((u32)arena->cursor + 0xf) & ~0xf);
+        void *storage = (void *)(((uptr)arena->cursor + 0xf) & ~0xf);
         arena->cursor = (u8 *)storage + sizeof(Variable);
         addVariable(new (storage) Variable(
             node->declaration.flags, node->declaration.type,

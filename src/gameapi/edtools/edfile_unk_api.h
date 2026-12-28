@@ -5,5 +5,5 @@
 
 struct nuvec_s;
 
-extern "C" i32 edmainQueryLocVec(void);
+extern "C" iptr edmainQueryLocVec(void);
 extern "C" void EdFileReadNuVec(nuvec_s *out);

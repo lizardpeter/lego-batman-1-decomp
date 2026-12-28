@@ -237,7 +237,7 @@ void InitSuperStory(i32 episode) {
 }
 
 typedef struct MISSIONSYS_s MISSIONSYS;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 
 // GLOBAL: LEGOBATMAN 0x00ab084c
 i32 ChallengeMode;
@@ -306,7 +306,7 @@ extern i32 g_unk00aca43c;
 LEVELDATA_s *CanSaveAndExit(WORLDINFO_s *world) {
   if (GAMEDEMO == 0 && SuperStory == 0 && world->area != NULL &&
       (world->area->flags & 0x146) == 0 && Mission_Active(NULL) == NULL &&
-      ChallengeMode == 0 && Arcade == 0 && (i32)CutScenePlayer_Active() == 0 &&
+      ChallengeMode == 0 && Arcade == 0 && (iptr)CutScenePlayer_Active() == 0 &&
       Game_AreaSave != NULL && Game_AreaSave[world->i124].area_complete != 0 &&
       (g_unk00aca430 > 0 || g_unk00aca43c != 0))
     return Area_FindStatusLevel(world->area, NULL);

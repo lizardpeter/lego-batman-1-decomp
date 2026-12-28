@@ -13,6 +13,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "characters_unk_api.h"
 #include "utilities_unk_api.h"
+#include "../batman/gamecharacterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x006207a0
@@ -32,21 +33,15 @@ char **DefinedLocatorNames;
 // GLOBAL: LEGOBATMAN 0x00acd76c
 i32 DefinedLocatorCount;
 
-struct GCDataView {
-  u8 pad0[0xc];
-  char *names;
-  i32 name_count;
-  u8 pad1[0x240 - 0x14];
-};
-
 struct GAMECHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x006208d0
 char *GCData_FindName(char *name) {
   for (i32 i = 0; i < CHARCOUNT; i++) {
-    char *s = ((GCDataView *)GCDataList)[i].names;
+    char *s = ((GAMECHARACTERDATA_s *)GCDataList)[i].names;
     if (s) {
-      for (i32 j = 0; j < ((GCDataView *)GCDataList)[i].name_count; j++) {
+      for (i32 j = 0; j < ((GAMECHARACTERDATA_s *)GCDataList)[i].name_count;
+           j++) {
         if (NuStrCmp(s, name) == 0)
           return s;
         s += NuStrLen(s) + 1;
@@ -64,7 +59,7 @@ void FUN_00620950(char *path, void *buf, void *buf_end) {
   if (path == 0) {
     return;
   }
-  int file = NuFileOpen(path, 0);
+  iptr file = NuFileOpen(path, 0);
   if (file == 0) {
     return;
   }
@@ -125,7 +120,7 @@ char *DefinedLocator_GetName(i16 i) {
 // from saga legoapi/characters/core/charconfig.cpp
 // FUNCTION: LEGOBATMAN 0x00620b30
 static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
-                            i32 *char_id) {
+                            iptr *char_id) {
   i32 result = 0;
   NUFPAR *parser = NuFParCreateMem("redirect", text, 0xffff);
   if (parser != 0) {
@@ -153,7 +148,7 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
 
 // Keeps RedirectTextFile alive and static until its caller (in charconfig) is
 // in this file.
-void Unk_InlineUser_00620b30(char *a, char *b, char *name, i32 *ids) {
+void Unk_InlineUser_00620b30(char *a, char *b, char *name, iptr *ids) {
   if (RedirectTextFile(a, name, 64, ids) == 1)
     RedirectTextFile(b, name, 64, ids + 1);
 }

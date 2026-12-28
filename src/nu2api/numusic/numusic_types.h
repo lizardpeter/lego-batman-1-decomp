@@ -24,11 +24,14 @@ typedef struct debris_process_sphere_s { // size 0x1c
 } DEBRIS_PROCESS_SPHERE;
 
 typedef struct sfx_file_info_s { // size 0x1c
-  const char *filename;          // 0x00
-  i32 pitch;                     // 0x04
-  i32 static_sample;             // 0x08
-  i32 index;                     // 0x0c
-  u32 unknown_10[3];             // 0x10
+  union {
+    const char *filename; // 0x0
+    char *name;           // 0x0
+  };
+  i32 pitch;         // 0x4
+  i32 static_sample; // 0x8
+  i32 index;         // 0xc
+  u8 pad_10[0x1c - 0x10];
 } SFX_FILE_INFO;
 
 typedef float f32;

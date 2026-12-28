@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nucore/nulist_unk_api.h"
+#include "gizaimessagesys_s.h"
 
 // FUNCTION: LEGOBATMAN 0x006632e0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -41,13 +42,13 @@ void ResetGizAIMessageSys(Unk663300Pool *p) {
       NuListAppend(&p->list, (NULISTLNK *)&p->items[i]);
     }
   }
-  (*(i32 *)&g_unk00ad2110) = 0;
+  (*(iptr *)&g_unk00ad2110) = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00663380
 void Unk_ClearListF28(char *obj) {
   if (obj) {
-    NULISTHDR *list = (NULISTHDR *)(obj + 0x10);
+    NULISTHDR *list = &((GIZAIMESSAGESYS_s *)obj)->active_list;
     NULISTLNK *n = NuListGetHead(list);
     while (n) {
       *(f32 *)((char *)n + 0x28) = 0.0f;

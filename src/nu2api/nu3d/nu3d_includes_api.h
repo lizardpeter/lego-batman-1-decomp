@@ -28,7 +28,7 @@ void NuPostEffectReset(void);
 void NuPostFiltersResetAll(void);
 void Unk_006ff500(Blk28 *src);
 void Unk_006ff540(Unk_006ff540Arg *a);
-void Unk_006ff660(i32 v);
+void Unk_006ff660(iptr v);
 
 struct nuvec_s;
 
@@ -64,7 +64,7 @@ struct nugscn_s;
 struct ANI3_BUFFER;
 struct ANI3_JOINT;
 struct GScnEndFrameView;
-struct InstAnimEndFrameView;
+struct nuinstanim_s;
 struct NUHGOBJ_EVAL;
 struct NUHGOBJ_JOINT_OVERRIDE;
 struct SetMtxM;
@@ -77,7 +77,7 @@ struct nuhspecial_s;
 struct numtx_s;
 struct vufnt_s;
 
-void FUN_0070b740(u32 *a, u32 param, u32);
+void FUN_0070b740(uptr *a, uptr param, u32);
 extern "C" f32 NuAnimEndFrameOld(void *animation_data);
 f32 NuGScnInstanceAnimEndFrame(nugscn_s *scene,
                                nuinstanim_s *animation_instance);
@@ -107,7 +107,7 @@ NuAnimBuffProceduralAnimation(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object,
                               NUHGOBJ_JOINT_OVERRIDE *overrides);
 extern "C" void NuTimeBarInitEx(variptr_u *buffer, variptr_u end);
 
-struct QFntUtf8Unk;
+struct vufnt_s;
 struct QFntViewUnk;
 struct TEXTURE_ANIM_PROGRAM;
 struct nugspline_s;
@@ -141,7 +141,7 @@ extern "C" void NuQFntPushCoordinateSystem(i32 mode);
 extern "C" void NuQFntPopCoordinateSystem(void);
 extern "C" u16 UnicodeToIndexFast(vucharidx_s *map, i32 count, u16 unicode);
 extern "C" f32 NuQFntPrintLenW(QFntViewUnk *font, u16 *str);
-f32 NuQFntStringWidthUTF8Unk(QFntUtf8Unk *font, char *str);
+f32 NuQFntStringWidthUTF8Unk(vufnt_s *font, char *str);
 extern "C" f32 NuQFntHeight(vufnt_s *font);
 extern "C" f32 NuQFntBaseline(vufnt_s *font);
 extern "C" void NuQFntSet(vufnt_s *font);
@@ -175,7 +175,8 @@ extern "C" void **NuHGobjEvalDwaBlend2(i32 count, i16 *indices,
                                        DwaAnim *animation_a, f32 frame_a,
                                        DwaAnim *animation_b, f32 frame_b,
                                        f32 blend);
-i32 SetRndrBlock(Blk8 *src, i32 value);
+struct Unk_029f1920_s;
+i32 SetRndrBlock(Unk_029f1920_s *src, i32 value);
 void Unk_SetPostBlock(void *unused, Unk714980Block *src);
 void Unk_007149e0(Unk714a70Block *src);
 void SetUnk029f2d88(i32 v);
@@ -196,7 +197,7 @@ void NuMtlSetShaderDesc(numtl_s *mtl, numtlshader_s *src);
 void FUN_006efba0(Unk006efba0Mtl *m);
 void FUN_006efcf0(Unk006efcf0Obj *obj);
 void Unk_006f01e0(numtl_s *, i32);
-i32 Unk_006f04e0(i32, i32);
+iptr Unk_006f04e0(i32, i32);
 void FUN_00727880(i32, i32);
 extern "C" void NuMtlUpdate(numtl_s *mtl);
 extern "C" numtl_s *NuMtlCreate(i32 count);
@@ -207,28 +208,28 @@ extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 extern "C" void NuMtlDestroy(numtl_s *material);
 extern "C" void NuShaderMtlDescInit(numtlshader_s *m);
 extern "C" i32 NuTexCreateNative(nunativetex_s *tex);
-nunativetex_s *NuTextureGetDimensions(i32 tex_id);
+nunativetex_s *NuTextureGetDimensions(iptr tex_id);
 i32 NuTexRegisterDimensions(nunativetex_s *tex);
-extern "C" void NuTexDestroy(i32 tex_id);
+extern "C" void NuTexDestroy(iptr tex_id);
 int FUN_00728340(Unk00731760Scene *scene, int id);
-AnimFixHdr0072c390 *FUN_0072c390(AnimFixHdr0072c390 *data, u32 delta,
+AnimFixHdr0072c390 *FUN_0072c390(AnimFixHdr0072c390 *data, uptr delta,
                                  i32 external_delta, u32 flags);
 extern "C" void NuGScnRemove(Unk007325c0Obj *obj);
-i32 FUN_007284b0(i32 a, i32 b);
-i32 FUN_006f0520(variptr_u *cursor, variptr_u end, i32 file, void *a4,
+i32 FUN_007284b0(iptr a, i32 b);
+i32 FUN_006f0520(variptr_u *cursor, variptr_u end, iptr file, void *a4,
                  Unk6f0520Scene *scene);
 
 struct ANI3_HEADER;
-struct CutDrawHier;
+struct NUHGOBJ_EVAL;
 struct Hdr00737650;
 struct NUGSCN_s;
 struct QFntFile_s;
-struct Unk0072eb50Anim;
-struct Unk0072eb50Obj;
+struct ANI3_HEADER;
+struct NUHGOBJ_EVAL;
 struct Unk00731950List;
-struct Unk00732530Obj;
-struct Unk73a5e0Light;
-struct Unk73ab20Hier;
+struct Unk00731b70Scene;
+struct Unk739020Light;
+struct NUHGOBJ_EVAL;
 
 extern "C" QFntFile_s *NuQFntDuplicate(QFntFile_s *font, i32 flags, i32 plane,
                                        variptr_u *buffer, variptr_u *end);
@@ -236,8 +237,8 @@ extern "C" void *NuQFntLoadPtr(char *name, char *texture_path, i32 flags,
                                i32 plane, variptr_u *buffer, variptr_u *end);
 extern "C" void NuQFntMove2d(QFntFile_s *font, f32 x, f32 y, f32 z);
 extern "C" void NuHGobjEvalAnim2Root(
-    Unk0072eb50Obj *object, Unk0072eb50Anim *animation, f32 time,
-    i32 override_count, NUHGOBJ_JOINT_OVERRIDE *overrides, numtx_s *matrices,
+    NUHGOBJ_EVAL *object, ANI3_HEADER *animation, f32 time, iptr override_count,
+    NUHGOBJ_JOINT_OVERRIDE *overrides, numtx_s *matrices,
     void (*root_fn)(numtx_s *, void *, nuvec_s *, void *, nuvec_s *, f32),
     void *root_data);
 i32 FUN_00731760(Unk00731760Scene *scene, i32 id);
@@ -246,14 +247,14 @@ void NuTexDestroyId(i32 texture_id);
 void NuHGobjDestroy(void *obj);
 void FUN_007328a0(nuvec_s *p, f32 r, i32 a, i32 b, i32 c, i32 d);
 void *FUN_00737650(u16 tag, Hdr00737650 **pp);
-extern "C" void NuAnimData2CalcMatrix(i32 a, i32 b, f32 c, numtx_s *d);
+extern "C" void NuAnimData2CalcMatrix(iptr a, i32 b, f32 c, numtx_s *d);
 void NuQFntPrintV(vufnt_s *font, const char *fmt, char *args);
 extern "C" void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, ANI3_HEADER *animation,
                                  f32 time, i32 override_count,
                                  NUHGOBJ_JOINT_OVERRIDE *overrides,
                                  numtx_s *matrices);
-void FUN_00737d60(CutDrawHier *a, u32 *b, f32 c, i32 d, f32 e, f32 f, i32 g,
-                  i32 h, numtx_s *i);
+void FUN_00737d60(NUHGOBJ_EVAL *a, u32 *b, f32 c, iptr d, f32 e, f32 f, iptr g,
+                  iptr h, numtx_s *i);
 void FUN_00737e10(i32);
 extern "C" void NuGScnUpdate(NUGSCN_s *scene, f32 delta);
 void *FUN_007398c0(Hdr00737650 *block, i32 tag);
@@ -262,18 +263,19 @@ extern "C" f32 NuQFntPrintJustifiedW(vufnt_s *font, u16 *text, f32 x, f32 y,
                                      f32 line_spacing, u32 colour,
                                      numtx_s *matrix);
 extern "C" i32 NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
-                                        i32 skinned, i32 skin, i32 weights);
-void FUN_0073a5e0(Unk73a5e0Light *light, char **cursor, i32 arg, void **arr,
+                                        i32 skinned, iptr skin, iptr weights);
+void FUN_0073a5e0(Unk739020Light *light, char **cursor, iptr arg, void **arr,
                   i32 *out);
 extern "C" i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-extern "C" i32 NuHGobjRndrMtxDwa(Unk73ab20Hier *hier, numtx_s *world,
+extern "C" i32 NuHGobjRndrMtxDwa(NUHGOBJ_EVAL *hier, numtx_s *world,
                                  i32 render_count, i16 *render_indices,
                                  numtx_s *joints, void **weights, i32 flags);
-void *FUN_00737880(i32 a, i32 b, i32 c);
+void *FUN_00737880(iptr a, iptr b, iptr c);
 void NuQFntPrintEx(vufnt_s *font, i32 x, i32 y, i32 alignment,
                    const char *format, ...);
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u end, char *path);
-extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf, variptr_u end);
+extern "C" Unk00731b70Scene *NuGHGRead(char *path, variptr_u *buf,
+                                       variptr_u end);
 extern "C" void NuGScnRndr(struct NUGSCN_s *scene);
 
 struct Cam716b20;
@@ -303,9 +305,9 @@ struct nuplane_s;
 struct state_anim_s;
 
 extern "C" void NuTimeBarSlotReset(i32 set, i32 slot);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
+void NuTimeBarSlotBegin(i32 bar, i32 slot, iptr value);
 i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
-extern "C" void NuTimeBarSlotSetEx(i32 bar, i32 slot, i32 a, i32 value);
+extern "C" void NuTimeBarSlotSetEx(i32 bar, i32 slot, i32 a, iptr value);
 extern "C" void NuTimeBarSetRender(i32);
 extern "C" void NuVisiInstTree(Unk7183e0Result *result, void *scene);
 extern "C" void NuPortalSetActive(NUGSCN_s *scene, i32 portal_id, i32 active);
@@ -316,7 +318,7 @@ extern "C" i32 clipTestBox(nuvec_s *minimum, nuvec_s *maximum,
 extern "C" i32 StateAnimEvaluate2(state_anim_s *state, u8 *index, u8 *value,
                                   f32 frame);
 extern "C" i32 StateAnimEvaluate(Unk719950Table *tbl, u8 *idx, u8 *out, f32 t);
-extern "C" state_anim_s *StateAnimFixPtrs(state_anim_s *state, i32 delta);
+extern "C" state_anim_s *StateAnimFixPtrs(state_anim_s *state, iptr delta);
 extern "C" i32 NuGScnNumSpecials(RiaScene *scene);
 extern "C" void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx);
 extern "C" i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object);
@@ -325,7 +327,7 @@ extern "C" i32 NuPortalVisibility(struct NUGSCN_s *scene);
 
 struct CurveV4;
 struct NURND_VERTEX3D;
-struct RndrVtx3d_s;
+struct Unk71dce0Vtx;
 struct nuvpcurrent_s;
 
 void FUN_0071a710(nuvpcurrent_s *out);
@@ -342,7 +344,7 @@ extern "C" void NuRndrRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
                                 f32 u1, f32 v1, u32 colour, numtl_s *material);
 extern "C" void NuRndrGradRect2di(i32 x, i32 y, i32 w, i32 h, u32 *colours,
                                   numtl_s *material);
-extern "C" i32 NuRndrLine3d(RndrVtx3d_s *vertices, numtl_s *material,
+extern "C" i32 NuRndrLine3d(Unk71dce0Vtx *vertices, numtl_s *material,
                             void *matrix);
 extern "C" i32 NuRndrTriStrip3dClip(NURND_VERTEX3D *vertices, i32 count,
                                     numtx_s *matrix, void *material);
@@ -354,20 +356,20 @@ extern "C" void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0,
                                     f32 u1, f32 v1, u32 *colours,
                                     numtl_s *material);
 
-struct Unk720f40Special;
+struct nuhspecial_s;
 struct nudisplay_scene_view_s;
 struct nudisplaylistitem_s;
 struct nuwind_s;
 
 extern "C" void NuWindAnimate(nuwind_s *wind, f32 frame_time);
-extern "C" void NuDisplayListUpdateSpecial(Unk720f40Special *special);
+extern "C" void NuDisplayListUpdateSpecial(nuhspecial_s *special);
 extern "C" void NuDisplayListAnimateMtls(f32 frame_time);
 extern "C" void NuDisplayListExecute(nudisplaylistitem_s *item,
                                      void (**handlers)(void *));
 extern "C" void NuLgtLaser(i32 type, f32 width, f32 segment_length,
                            f32 width_wobble, nuvec_s *start, nuvec_s *delta,
                            i32 colour, f32 end_width, f32 length);
-void FUN_00725880(u32 *cursor, i32);
+void FUN_00725880(uptr *cursor, iptr);
 void FUN_007216d0(void);
 bool IsUnk720790Positive(i32 index);
 void Unk_007207b0(void);

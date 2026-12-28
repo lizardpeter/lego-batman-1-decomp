@@ -146,6 +146,8 @@ def u32(b, o):
 sys.modules.setdefault("match", sys.modules[__name__])  # one copy for both, also as a command
 from annotated.matching import *  # noqa: E402,F403
 import annotated.matching  # noqa: E402
+
+annotated.matching.TYPEDEF.update(iptr="int", uptr="int")  # integers that hold an address (common.h)
 from functools import lru_cache  # noqa: E402
 
 # `unsigned long` in a parameter list is one word, not a type and a name. Before anything reads an annotation: what it

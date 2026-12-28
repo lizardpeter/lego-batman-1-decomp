@@ -808,10 +808,10 @@ void CD3DCore::FUN_0052ab20() {
 // FUNCTION: LEGOBATMAN 0x0052ab90
 void CD3DCore::FUN_0052ab90() {
   char *p = (char *)this;
-  *(u8 *)(p + 0x664) = *(i32 *)(p + 0x160) == 1;
-  *(i32 *)(p + 0x668) = *(i32 *)(p + 0x620);
-  *(u8 *)(p + 0x66c) = *(u8 *)(p + 0x634);
-  *(i32 *)(p + 0x670) = multisample_index_638;
+  ((CD3DCore *)p)->requested_windowed = ((CD3DCore *)p)->f160 == 1;
+  ((CD3DCore *)p)->next_mode = ((CD3DCore *)p)->current_mode;
+  ((CD3DCore *)p)->next_vsync = ((CD3DCore *)p)->vsync;
+  ((CD3DCore *)p)->next_multisample = multisample_index_638;
 }
 
 // from saga-pc nu2api/nuwin32/d3dCore.cpp
@@ -956,7 +956,7 @@ void CD3DCore::FUN_0052ada0() {
 // FUNCTION: LEGOBATMAN 0x0052af60
 void CD3DCore::FUN_0052af60() {
   g_rndr_tex_state_cur = 0;
-  (*(i32 *)&g_rndr_tex_state_last) = -1;
+  (*(iptr *)&g_rndr_tex_state_last) = -1;
   g_unk009a1960 = -1;
   device->BeginScene();
   if (((D3DADAPTER_IDENTIFIER9 *)identifier)->VendorId == 0x10de &&
@@ -1027,7 +1027,8 @@ void CD3DCore::FUN_0052b150(char *target, D3DTEXTUREFILTERTYPE filter) {
   IDirect3DSurface9 *src = target_surfaces[0];
   if (multisample_index_638 != 0 || src == 0)
     src = this->src;
-  device->StretchRect(src, 0, *(IDirect3DSurface9 **)(target + 8), 0, filter);
+  device->StretchRect(src, 0, ((PC_EFFECT_SURFACE *)target)->surface, 0,
+                      filter);
 }
 
 // FUNCTION: LEGOBATMAN 0x0052b190
@@ -1146,8 +1147,7 @@ void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
     w = half * width;
     r = farDepth / depth;
     lock = 0;
-    FUN_005314f0(0, 0, (i32)&lock, 0x2000,
-                 *(Unk_VtObj2 **)((u8 *)this + 0x6b8));
+    FUN_005314f0(0, 0, (iptr)&lock, 0x2000, *(Unk_VtObj2 **)&this->buffers[11]);
     v = lock;
     ((VuVec *)v)[0].Set(-w, -half, depth, 1.0f);
     ((VuVec *)v)[1].Set(-w, half, depth, 1.0f);
@@ -1185,10 +1185,10 @@ void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
       p += 4;
       n--;
     } while (n != 0);
-    FUN_00531520(*(Unk_VtObj **)((u8 *)this + 0x6b8));
+    FUN_00531520(*(Unk_VtObj **)&this->buffers[11]);
   }
   PCDeviceSetFVFPc(0x4002);
-  PCDeviceSetStreamSource(0, *(void **)((u8 *)this + 0x6b8), 0, 0x10);
+  PCDeviceSetStreamSource(0, *(void **)&this->buffers[11], 0, 0x10);
   PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6ac);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, 8, 0, 0xc);
 }
@@ -1357,7 +1357,7 @@ i32 CD3DCore::FUN_0052bae0() {
 
 // FUNCTION: LEGOBATMAN 0x0052bb00
 void CD3DCore::FUN_0052bb00(char a, char b, i32 mode) {
-  if (mode == 0 || *(u16 *)((u8 *)this + 0x71c) != 1) {
+  if (mode == 0 || this->target_count != 1) {
     u32 v = 0;
     if (a == 0) {
       v = 7;
@@ -1383,16 +1383,16 @@ void CD3DCore::FUN_0052bb00(char a, char b, i32 mode) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0052bb90
-void CD3DCore::FUN_0052bb90(i32 index, IDirect3DSurface9 *surface) {
+void CD3DCore::FUN_0052bb90(iptr index, IDirect3DSurface9 *surface) {
   u16 count;
-  if (*(i32 *)((u8 *)this + 0x638) == 0 &&
+  if (this->multisample_index_638 == 0 &&
       PCDeviceHardwareVertexProcessingPC >= 2) {
-    count = *(u16 *)((u8 *)this + 0x100);
+    count = *(u16 *)&this->caps[240];
   } else {
     count = 1;
   }
   if (index <= (i32)count - 1) {
-    IDirect3DSurface9 **slots = (IDirect3DSurface9 **)((u8 *)this + 0x730);
+    IDirect3DSurface9 **slots = (IDirect3DSurface9 **)&this->target_cache[0];
     if (slots[index] != surface) {
       slots[index] = surface;
       device->SetRenderTarget(index, surface);
@@ -1488,9 +1488,10 @@ int CD3DCore::SaveBackBufferAsBMPInMemory(int width, int height,
 // FUNCTION: LEGOBATMAN 0x0052be50
 bool CD3DCore::HaveVideoChangesPending() {
   u8 *p = (u8 *)this;
-  return !(p[0x664] == (*(i32 *)(p + 0x160) == 1) &&
-           *(i32 *)(p + 0x668) == *(i32 *)(p + 0x620) && p[0x66c] == p[0x634] &&
-           *(i32 *)(p + 0x670) == multisample_index_638 &&
+  return !(p[0x664] == (((CD3DCore *)p)->f160 == 1) &&
+           ((CD3DCore *)p)->next_mode == ((CD3DCore *)p)->current_mode &&
+           p[0x66c] == p[0x634] &&
+           ((CD3DCore *)p)->next_multisample == multisample_index_638 &&
            requested_target_count == target_count);
 }
 
@@ -1599,28 +1600,28 @@ void CD3DCore::PreInitialize() {
 // FUNCTION: LEGOBATMAN 0x0052c160
 void CD3DCore::FUN_0052c160() {
   char *p = (char *)this;
-  if (*(i32 *)(p + 0x5d4) == 0x10de)
+  if (*(i32 *)&((CD3DCore *)p)->vendor_id == 0x10de)
     NvAPI_Unk8e91d6f1();
-  if (*(void **)(p + 0x61c) != 0) {
-    operator delete(*(void **)(p + 0x61c));
-    *(void **)(p + 0x61c) = 0;
+  if (((CD3DCore *)p)->modes_61c != 0) {
+    operator delete(((CD3DCore *)p)->modes_61c);
+    ((CD3DCore *)p)->modes_61c = 0;
   }
   FUN_0052ada0();
-  if (*(IUnknown **)(p + 0x68c) != 0) {
-    (*(IUnknown **)(p + 0x68c))->Release();
-    *(IUnknown **)(p + 0x68c) = 0;
+  if (*(IUnknown **)&((CD3DCore *)p)->buffers[0] != 0) {
+    (*(IUnknown **)&((CD3DCore *)p)->buffers[0])->Release();
+    *(IUnknown **)&((CD3DCore *)p)->buffers[0] = 0;
   }
-  if (*(IUnknown **)(p + 0x6e4) != 0) {
-    (*(IUnknown **)(p + 0x6e4))->Release();
-    *(IUnknown **)(p + 0x6e4) = 0;
+  if (*(IUnknown **)&((CD3DCore *)p)->counts[8] != 0) {
+    (*(IUnknown **)&((CD3DCore *)p)->counts[8])->Release();
+    *(IUnknown **)&((CD3DCore *)p)->counts[8] = 0;
   }
-  if (*(IUnknown **)(p + 8) != 0) {
-    (*(IUnknown **)(p + 8))->Release();
-    *(IUnknown **)(p + 8) = 0;
+  if (*(IUnknown **)&((CD3DCore *)p)->device != 0) {
+    (*(IUnknown **)&((CD3DCore *)p)->device)->Release();
+    *(IUnknown **)&((CD3DCore *)p)->device = 0;
   }
-  if (*(IUnknown **)(p + 4) != 0) {
-    (*(IUnknown **)(p + 4))->Release();
-    *(IUnknown **)(p + 4) = 0;
+  if (*(IUnknown **)&((CD3DCore *)p)->d3d != 0) {
+    (*(IUnknown **)&((CD3DCore *)p)->d3d)->Release();
+    *(IUnknown **)&((CD3DCore *)p)->d3d = 0;
   }
 }
 
@@ -1692,7 +1693,7 @@ extern i32 PS2_VCNTR_Y;
 struct Unk_VtObj;
 struct Unk_VtObj2;
 i32 FUN_00531520(Unk_VtObj *o);
-void FUN_00531530(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void FUN_00531530(i32 a, i32 b, iptr c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531560(Unk_VtObj *o);
 
 struct Unk52c230Vec3 {
@@ -1752,9 +1753,9 @@ void CD3DCore::FUN_0052c230() {
   D3DC_REL(0x6a8);
   D3DC_REL(0x6ac);
   D3DC_REL(0x6b0);
-  r6b4 = (IUnknown **)(p + 0x6b4);
+  r6b4 = (IUnknown **)&((CD3DCore *)p)->buffers[10];
   D3DC_RELP(r6b4);
-  r6b8 = (IUnknown **)(p + 0x6b8);
+  r6b8 = (IUnknown **)&((CD3DCore *)p)->buffers[11];
   D3DC_RELP(r6b8);
 
   device->GetBackBuffer(0, 0, (D3DBACKBUFFER_TYPE)0, &src);
@@ -1769,14 +1770,14 @@ void CD3DCore::FUN_0052c230() {
   }
 
   {
-    u16 count = *(u16 *)(p + 0x674);
-    *(i32 *)(p + 0x740) = -1;
-    *(u16 *)(p + 0x71c) = count;
+    u16 count = ((CD3DCore *)p)->requested_target_count;
+    ((CD3DCore *)p)->f740 = -1;
+    ((CD3DCore *)p)->target_count = count;
     if (count > 4) {
-      *(u16 *)(p + 0x71c) = 4;
+      ((CD3DCore *)p)->target_count = 4;
     }
   }
-  for (i = 0; i != *(u16 *)(p + 0x71c); i++) {
+  for (i = 0; i != ((CD3DCore *)p)->target_count; i++) {
     IDirect3DSurface9 **surface = (IDirect3DSurface9 **)(p + 0x6fc + i * 4);
     nueffecttex_s **slot = &render_textures[i];
     // The four formats (0x70c) sit right behind the four surfaces.
@@ -1806,16 +1807,16 @@ void CD3DCore::FUN_0052c230() {
   D3DC_REL(0x72c);
   NuEffectTexDestroy(depth_texture);
   depth_texture = 0;
-  if (*(i32 *)(p + 0x744) != 0) {
+  if (((CD3DCore *)p)->f744_744 != 0) {
     void **tex = (void **)Unk006f3990(1, 1, 0xd);
-    *(void ***)(p + 0x728) = tex;
+    *(void ***)&((CD3DCore *)p)->surfaces[2] = tex;
     (*(IDirect3DTexture9 **)tex)
-        ->GetSurfaceLevel(0, (IDirect3DSurface9 **)(p + 0x72c));
+        ->GetSurfaceLevel(0, &((CD3DCore *)p)->depth_surface_72c);
   }
 
   // Fullscreen triangle (position, rhw, uv).
-  f32 sx = -1.0f / *(u32 *)(p + 0x140);
-  f32 sy = 1.0f / *(u32 *)(p + 0x144);
+  f32 sx = -1.0f / ((CD3DCore *)p)->back_width;
+  f32 sy = 1.0f / ((CD3DCore *)p)->pp.BackBufferHeight;
   v[0] = sx - 3.0f;
   v[1] = sy + 3.0f;
   v[2] = 0.0f;
@@ -1834,21 +1835,23 @@ void CD3DCore::FUN_0052c230() {
   v[15] = 1.0f;
   v[16] = -1.0f;
   v[17] = 3.0f;
-  PCDeviceCreateVertexBuffer(0x48, 8, 0, 0, (void **)(p + 0x690));
+  PCDeviceCreateVertexBuffer(0x48, 8, 0, 0, &((CD3DCore *)p)->vb690);
   {
     void *ptr = 0;
-    FUN_005314f0(0, 0x48, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x690));
+    FUN_005314f0(0, 0x48, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[1]);
     NuMemCpy(ptr, v, 0x48);
-    FUN_00531520(*(Unk_VtObj **)(p + 0x690));
+    FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[1]);
   }
 
   // Twelve of them, each half the size of the last.
   {
     f32 half_x = 2048.0f;
     f32 half_y = half_x;
-    PCDeviceCreateVertexBuffer(0x360, 8, 0, 0, (void **)(p + 0x694));
+    PCDeviceCreateVertexBuffer(0x360, 8, 0, 0, &((CD3DCore *)p)->vb694);
     u8 *ptr = 0;
-    FUN_005314f0(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x694));
+    FUN_005314f0(0, 0, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[2]);
     for (u32 offset = 0; offset != 0x360; offset += 0x48) {
       f32 sx = -0.5f / half_x;
       f32 sy = 1.0f / half_y;
@@ -1874,75 +1877,78 @@ void CD3DCore::FUN_0052c230() {
       half_x = half_x * 0.5f;
       half_y = half_y * 0.5f;
     }
-    FUN_00531520(*(Unk_VtObj **)(p + 0x694));
+    FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[2]);
   }
 
   // Grid.
   {
-    *(u32 *)(p + 0x6c0) = 16;
-    *(u32 *)(p + 0x6bc) = (u32)((f64)PS2_REZ_H / PS2_REZ_W * 16.0);
-    *(u32 *)(p + 0x6c4) = (*(u32 *)(p + 0x6bc) + 1) * 17;
-    *(u32 *)(p + 0x6c8) = *(u32 *)(p + 0x6bc) * 32;
-    f32 sx = -0.5f / *(u32 *)(p + 0x140);
-    f32 sy = 0.5f / *(u32 *)(p + 0x144);
-    PCDeviceCreateVertexBuffer(*(u32 *)(p + 0x6c4) * 24, 8, 0, 0,
-                               (void **)(p + 0x698));
-    PCDeviceCreateIndexBuffer(*(u32 *)(p + 0x6c8) * 6, 8, 0x65, 0,
-                              (void **)(p + 0x69c), 0);
+    ((CD3DCore *)p)->grid_columns = 16;
+    ((CD3DCore *)p)->grid_rows = (u32)((f64)PS2_REZ_H / PS2_REZ_W * 16.0);
+    ((CD3DCore *)p)->counts[0] = (((CD3DCore *)p)->grid_rows + 1) * 17;
+    ((CD3DCore *)p)->counts[1] = ((CD3DCore *)p)->grid_rows * 32;
+    f32 sx = -0.5f / ((CD3DCore *)p)->back_width;
+    f32 sy = 0.5f / ((CD3DCore *)p)->pp.BackBufferHeight;
+    PCDeviceCreateVertexBuffer(((CD3DCore *)p)->counts[0] * 24, 8, 0, 0,
+                               &((CD3DCore *)p)->grid_vertex_buffer);
+    PCDeviceCreateIndexBuffer(((CD3DCore *)p)->counts[1] * 6, 8, 0x65, 0,
+                              &((CD3DCore *)p)->grid_index_buffer, 0);
     f32 *ptr = 0;
-    FUN_005314f0(0, *(u32 *)(p + 0x6c4) * 24, (i32)&ptr, 0,
-                 *(Unk_VtObj2 **)(p + 0x698));
+    FUN_005314f0(0, ((CD3DCore *)p)->counts[0] * 24, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[3]);
     {
       f32 *vtx = ptr;
-      for (u32 y = 0; y != *(u32 *)(p + 0x6bc) + 1; y++) {
-        for (u32 x = 0; x != *(u32 *)(p + 0x6c0) + 1; x++) {
+      for (u32 y = 0; y != ((CD3DCore *)p)->grid_rows + 1; y++) {
+        for (u32 x = 0; x != ((CD3DCore *)p)->grid_columns + 1; x++) {
           f32 fy = (f32)y;
           f32 fx = (f32)x;
           f32 t;
-          t = fx / *(u32 *)(p + 0x6c0) * 2.0f - 1.0f;
+          t = fx / ((CD3DCore *)p)->grid_columns * 2.0f - 1.0f;
           vtx[0] = t + sx;
-          t = 1.0f - fy / *(u32 *)(p + 0x6bc) * 2.0f;
+          t = 1.0f - fy / ((CD3DCore *)p)->grid_rows * 2.0f;
           vtx[1] = t + sy;
           vtx[2] = 0.0f;
           vtx[3] = 1.0f;
-          vtx[4] = fx / *(u32 *)(p + 0x6c0);
-          vtx[5] = fy / *(u32 *)(p + 0x6bc);
+          vtx[4] = fx / ((CD3DCore *)p)->grid_columns;
+          vtx[5] = fy / ((CD3DCore *)p)->grid_rows;
           vtx += 6;
         }
       }
     }
-    FUN_00531520(*(Unk_VtObj **)(p + 0x698));
-    FUN_00531530(0, *(u32 *)(p + 0x6c8) * 6, (i32)&ptr, 0,
-                 *(Unk_VtObj2 **)(p + 0x69c));
+    FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[3]);
+    FUN_00531530(0, ((CD3DCore *)p)->counts[1] * 6, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[4]);
     {
       u16 *idx = (u16 *)ptr;
-      for (u32 y = 0; y != *(u32 *)(p + 0x6bc); y++) {
-        for (u32 x = 0; x != *(u32 *)(p + 0x6c0); x++) {
+      for (u32 y = 0; y != ((CD3DCore *)p)->grid_rows; y++) {
+        for (u32 x = 0; x != ((CD3DCore *)p)->grid_columns; x++) {
           u32 y0 = (u16)y;
           u32 y1 = y0 + 1;
           u16 x0 = (u16)x;
-          *idx++ = (u16)(*(u16 *)(p + 0x6c0) + 1) * y0 + x0;
-          *idx++ = (u16)(*(u16 *)(p + 0x6c0) + 1) * y0 + x0 + 1;
-          *idx++ = (u16)(*(u16 *)(p + 0x6c0) + 1) * y1 + x0;
-          *idx++ = (u16)(*(u16 *)(p + 0x6c0) + 1) * y1 + x0;
-          *idx++ = (u16)(*(u16 *)(p + 0x6c0) + 1) * y0 + x0 + 1;
-          *idx++ = (u16)(*(u16 *)(p + 0x6c0) + 1) * y1 + x0 + 1;
+          *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0;
+          *idx++ =
+              (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0 + 1;
+          *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0;
+          *idx++ = (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0;
+          *idx++ =
+              (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y0 + x0 + 1;
+          *idx++ =
+              (u16)(*(u16 *)&((CD3DCore *)p)->grid_columns + 1) * y1 + x0 + 1;
         }
       }
     }
-    FUN_00531560(*(Unk_VtObj **)(p + 0x69c));
+    FUN_00531560(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[4]);
   }
 
   // Unit circle fan: 20 rim vertices, the centre, and a point above it.
   {
-    *(u32 *)(p + 0x6cc) = 22;
-    *(u32 *)(p + 0x6d0) = 40;
-    PCDeviceCreateVertexBuffer(0x108, 8, 0, 0, (void **)(p + 0x6a0));
-    PCDeviceCreateIndexBuffer(*(u32 *)(p + 0x6d0) * 6, 8, 0x65, 0,
-                              (void **)(p + 0x6a4), 0);
+    ((CD3DCore *)p)->counts[2] = 22;
+    ((CD3DCore *)p)->counts[3] = 40;
+    PCDeviceCreateVertexBuffer(0x108, 8, 0, 0, &((CD3DCore *)p)->vb6a0);
+    PCDeviceCreateIndexBuffer(((CD3DCore *)p)->counts[3] * 6, 8, 0x65, 0,
+                              &((CD3DCore *)p)->ib6a4, 0);
     f32 *ptr = 0;
-    FUN_005314f0(0, *(u32 *)(p + 0x6cc) * 12, (i32)&ptr, 0,
-                 *(Unk_VtObj2 **)(p + 0x6a0));
+    FUN_005314f0(0, ((CD3DCore *)p)->counts[2] * 12, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[5]);
     {
       Unk52c230Vec3 *vtx = (Unk52c230Vec3 *)ptr;
       for (i = 0; i < 20; i++) {
@@ -1958,9 +1964,9 @@ void CD3DCore::FUN_0052c230() {
       vtx->x = vtx->y = 0.0f;
       vtx->z = 1.0f;
     }
-    FUN_00531520(*(Unk_VtObj **)(p + 0x6a0));
-    FUN_00531530(0, *(u32 *)(p + 0x6d0) * 6, (i32)&ptr, 0,
-                 *(Unk_VtObj2 **)(p + 0x6a4));
+    FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[5]);
+    FUN_00531530(0, ((CD3DCore *)p)->counts[3] * 6, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[6]);
     {
       u16 *idx = (u16 *)ptr;
       for (u32 k = 0; k < 20; k++) {
@@ -1973,19 +1979,19 @@ void CD3DCore::FUN_0052c230() {
         *idx++ = (u16)next;
       }
     }
-    FUN_00531560(*(Unk_VtObj **)(p + 0x6a4));
+    FUN_00531560(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[6]);
   }
 
   // Box.
   {
-    *(u32 *)(p + 0x6d4) = 8;
-    *(u32 *)(p + 0x6d8) = 12;
-    PCDeviceCreateVertexBuffer(0x60, 8, 0, 0, (void **)(p + 0x6a8));
-    PCDeviceCreateIndexBuffer(*(u32 *)(p + 0x6d8) * 6, 8, 0x65, 0,
-                              (void **)(p + 0x6ac), 0);
+    ((CD3DCore *)p)->counts[4] = 8;
+    ((CD3DCore *)p)->counts[5] = 12;
+    PCDeviceCreateVertexBuffer(0x60, 8, 0, 0, &((CD3DCore *)p)->vb6a8);
+    PCDeviceCreateIndexBuffer(((CD3DCore *)p)->counts[5] * 6, 8, 0x65, 0,
+                              &((CD3DCore *)p)->ib6ac, 0);
     f32 *ptr = 0;
-    FUN_005314f0(0, *(u32 *)(p + 0x6d4) * 12, (i32)&ptr, 0,
-                 *(Unk_VtObj2 **)(p + 0x6a8));
+    FUN_005314f0(0, ((CD3DCore *)p)->counts[4] * 12, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[7]);
     {
       Unk52c230Vec4 *src = ((Unk52c230Vec4 *)&g_unk0094e200);
       Unk52c230Vec3 *vtx = (Unk52c230Vec3 *)ptr;
@@ -1993,21 +1999,22 @@ void CD3DCore::FUN_0052c230() {
         vtx[i] = src[i].v;
       }
     }
-    FUN_00531520(*(Unk_VtObj **)(p + 0x6a8));
-    FUN_00531530(0, *(u32 *)(p + 0x6d8) * 6, (i32)&ptr, 0,
-                 *(Unk_VtObj2 **)(p + 0x6ac));
-    NuMemCpy(ptr, g_unk00866a80, *(u32 *)(p + 0x6d8) * 6);
-    FUN_00531560(*(Unk_VtObj **)(p + 0x6ac));
+    FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[7]);
+    FUN_00531530(0, ((CD3DCore *)p)->counts[5] * 6, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[8]);
+    NuMemCpy(ptr, g_unk00866a80, ((CD3DCore *)p)->counts[5] * 6);
+    FUN_00531560(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[8]);
   }
 
   // Sphere: 32 rings of 33 vertex pairs, as a strip.
   {
-    *(u32 *)(p + 0x6dc) = 0x840;
-    *(u32 *)(p + 0x6e0) = 0x83e;
-    PCDeviceCreateVertexBuffer(0x6300, 8, 0, 0, (void **)(p + 0x6b0));
+    ((CD3DCore *)p)->counts[6] = 0x840;
+    ((CD3DCore *)p)->counts[7] = 0x83e;
+    PCDeviceCreateVertexBuffer(0x6300, 8, 0, 0, &((CD3DCore *)p)->vb6b0);
     PCDeviceCreateIndexBuffer(0x3174, 8, 0x65, 0, (void **)r6b4, 0);
     f32 *ptr = 0;
-    FUN_005314f0(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6b0));
+    FUN_005314f0(0, 0, (iptr)&ptr, 0,
+                 *(Unk_VtObj2 **)&((CD3DCore *)p)->buffers[9]);
     const f64 radius = 1.0;
     {
       Unk52c230Vec3 *vtx = (Unk52c230Vec3 *)ptr;
@@ -2031,11 +2038,11 @@ void CD3DCore::FUN_0052c230() {
         }
       }
     }
-    FUN_00531520(*(Unk_VtObj **)(p + 0x6b0));
-    FUN_00531530(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)r6b4);
+    FUN_00531520(*(Unk_VtObj **)&((CD3DCore *)p)->buffers[9]);
+    FUN_00531530(0, 0, (iptr)&ptr, 0, *(Unk_VtObj2 **)r6b4);
     {
       u16 *idx = (u16 *)ptr;
-      for (u32 k = 0; k < *(u32 *)(p + 0x6dc) - 2; k++) {
+      for (u32 k = 0; k < ((CD3DCore *)p)->counts[6] - 2; k++) {
         u16 n = (u16)k;
         *idx++ = n;
         *idx++ = (u16)(n + (n & 1) + 1);
@@ -2058,11 +2065,12 @@ void CD3DCore::FUN_0052d040() {
   for (i32 i = 1; i != 4; i++) {
     u16 count;
     if (multisample_index_638 == 0 && PCDeviceHardwareVertexProcessingPC >= 2) {
-      count = *(u16 *)(p + 0x100);
+      count = *(u16 *)&((CD3DCore *)p)->caps[240];
     } else {
       count = 1;
     }
-    IDirect3DSurface9 **slot = (IDirect3DSurface9 **)(p + 0x730) + i;
+    IDirect3DSurface9 **slot =
+        (IDirect3DSurface9 **)&((CD3DCore *)p)->target_cache[0] + i;
     if (i <= (i32)count - 1 && *slot) {
       *slot = 0;
       device->SetRenderTarget(i, 0);
@@ -2073,9 +2081,9 @@ void CD3DCore::FUN_0052d040() {
   } else {
     device->SetDepthStencilSurface(depth_surface_724);
   }
-  i32 w = *(i32 *)(p + 0x140);
+  i32 w = *(i32 *)&((CD3DCore *)p)->back_width;
   PS2_REZ_W = w;
-  i32 h = *(i32 *)(p + 0x144);
+  i32 h = *(i32 *)&((CD3DCore *)p)->parameters[4];
   PS2_VCNTR_X = w / 2;
   PS2_REZ_H = h;
   PS2_VCNTR_Y = h / 2;
@@ -2083,7 +2091,7 @@ void CD3DCore::FUN_0052d040() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0052d130
-void CD3DCore::FUN_0052d130(PC_EFFECT_SURFACE *rt, i32 index) {
+void CD3DCore::FUN_0052d130(PC_EFFECT_SURFACE *rt, iptr index) {
   char *p = (char *)this;
   if (rt != NULL && rt->surface != NULL) {
     if (rt->texture) {
@@ -2107,7 +2115,7 @@ void CD3DCore::FUN_0052d130(PC_EFFECT_SURFACE *rt, i32 index) {
       current_surface = target_surfaces[0];
     }
     PS2_REZ_W = back_width;
-    PS2_REZ_H = *(i32 *)(p + 0x144);
+    PS2_REZ_H = *(i32 *)&((CD3DCore *)p)->parameters[4];
   } else {
     FUN_0052bb90(index, NULL);
   }
@@ -2153,7 +2161,7 @@ void NuVideoSetBrightnessPS(void);
 
 // FUNCTION: LEGOBATMAN 0x0052d3f0
 bool CD3DCore::FUN_0052d3f0() {
-  u32 vendor = *(u32 *)((u8 *)this + 0x5d4);
+  u32 vendor = this->vendor_id;
   i32 count;
   if (vendor == 0x10de) {
     count = FUN_0052bec0();
@@ -2502,14 +2510,14 @@ void CD3DCore::FUN_0052ddc0(char skip) {
   } else {
     FUN_0052bb90(3, 0);
   }
-  if (*(IDirect3DSurface9 **)(p + 0x72c) != 0) {
-    device->SetDepthStencilSurface(*(IDirect3DSurface9 **)(p + 0x72c));
+  if (((CD3DCore *)p)->depth_surface_72c != 0) {
+    device->SetDepthStencilSurface(((CD3DCore *)p)->depth_surface_72c);
   } else {
-    device->SetDepthStencilSurface(*(IDirect3DSurface9 **)(p + 0x724));
+    device->SetDepthStencilSurface(((CD3DCore *)p)->depth_surface_724);
   }
-  i32 w = *(i32 *)(p + 0x140);
+  i32 w = *(i32 *)&((CD3DCore *)p)->back_width;
   PS2_REZ_W = w;
-  i32 h = *(i32 *)(p + 0x144);
+  i32 h = *(i32 *)&((CD3DCore *)p)->parameters[4];
   PS2_VCNTR_X = w / 2;
   PS2_REZ_H = h;
   PS2_VCNTR_Y = h / 2;

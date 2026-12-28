@@ -29,8 +29,8 @@ extern "C" void PCDeviceLoadFileLockedUnk(char *path, IDirect3DTexture9 **out) {
   if (size > 0) {
     void *data = NuFileLoad(path);
     if (data != NULL) {
-      PCDeviceLastResult = D3DXCreateTextureFromFileInMemory(
-          d3dCore.device, data, size, out);
+      PCDeviceLastResult =
+          D3DXCreateTextureFromFileInMemory(d3dCore.device, data, size, out);
       NuMemFreeFn(data, ".\\d3dCalls.cpp", 0x41c);
     }
   }
@@ -72,9 +72,8 @@ extern "C" void PCDeviceCreateEffectFromFile(const char *path,
                                              ID3DXEffectPool *pool,
                                              ID3DXEffect **effect,
                                              ID3DXBuffer **errors) {
-  PCDeviceLastResult =
-      D3DXCreateEffectFromFileA(d3dCore.device, path, defines, include,
-                                flags, pool, effect, errors);
+  PCDeviceLastResult = D3DXCreateEffectFromFileA(
+      d3dCore.device, path, defines, include, flags, pool, effect, errors);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531350
@@ -106,8 +105,8 @@ extern "C" void PCDeviceCreateTextureFromMemoryEx(
 // FUNCTION: LEGOBATMAN 0x005313f0
 extern "C" void PCDeviceUnk005313f0(const void *data, u32 size,
                                     IDirect3DCubeTexture9 **out) {
-  PCDeviceLastResult = D3DXCreateCubeTextureFromFileInMemory(
-      d3dCore.device, data, size, out);
+  PCDeviceLastResult =
+      D3DXCreateCubeTextureFromFileInMemory(d3dCore.device, data, size, out);
 }
 
 // FUNCTION: LEGOBATMAN 0x00531410
@@ -130,9 +129,8 @@ extern "C" void
 PCDeviceCreateEffect(const void *data, u32 size, const D3DXMACRO *defines,
                      ID3DXInclude *include, u32 flags, ID3DXEffectPool *pool,
                      ID3DXEffect **effect, ID3DXBuffer **errors) {
-  PCDeviceLastResult =
-      D3DXCreateEffect(d3dCore.device, data, size, defines, include,
-                       flags, pool, effect, errors);
+  PCDeviceLastResult = D3DXCreateEffect(d3dCore.device, data, size, defines,
+                                        include, flags, pool, effect, errors);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -141,7 +139,6 @@ PCDeviceCreateEffect(const void *data, u32 size, const D3DXMACRO *defines,
 extern "C" void PCDeviceReleaseResource(IDirect3DResource9 *resource) {
   PCDeviceLastResult = resource->Release();
 }
-
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nuwin32/d3dCalls.cpp
@@ -163,7 +160,7 @@ extern "C" void NuPCSaveSurfaceToFile(const char *prefix,
   BITMAPINFOHEADER info_header;
   char path[256];
   IDirect3DDevice9 *device;
-  int file;
+  iptr file;
   u8 *row;
   i32 width;
   i32 height;

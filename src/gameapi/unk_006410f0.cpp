@@ -10,6 +10,10 @@
 #include "characters_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_006410f0_types.h"
+#include "gameobject_unk.h"
+#include "itemtable.h"
+#include "../batman/icondrawname.h"
+#include "../batman/worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -17,12 +21,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Keeps the header-static copies above alive until their real callers are
 // matched.
 void Unk_InlineUser_006410f0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
-
-struct ItemTable {
-  char *items;
-  i32 count;                 // at most 32
-  u8 player_items[2][0x500]; // 0x8, each player's 32 entries of 0x28 bytes
-};
 
 struct Item {
   char pad0[0x14];
@@ -199,18 +197,6 @@ char *Unk_FindItemByIdReverse(i32 id, i32 useMask) {
   return 0;
 }
 
-struct Unk641450Inner {
-  char pad0[0x4c];
-  u8 b4c;
-};
-struct Unk641450Obj {
-  char pad0[0x1fc];
-  u32 f1fc;
-  char pad1[0x1144 - 0x200];
-  Unk641450Inner *inner;
-  char pad2[0x15b0 - 0x1148];
-  i16 s15b0;
-};
 void Hint_SetComplete(i32 id);
 extern i32 g_unk00960db0;
 extern i32 g_unk00960db4;
@@ -219,14 +205,14 @@ extern i32 g_unk00966478;
 i32 g_unk00ad0c0c;
 
 // FUNCTION: LEGOBATMAN 0x00641450
-void FUN_00641450(Unk641450Obj *o) {
-  if (o->f1fc & 0x80) {
+void FUN_00641450(GameObject_s *o) {
+  if (o->flags1fc & 0x80) {
     if (g_unk00ad0c0c == 0) {
       g_unk00ad0c0c = 1;
-      g_unk00966474 = o->inner->b4c;
-      g_unk00966478 = o->s15b0;
-    } else if (o->inner && g_unk00ad0c0c == 1 &&
-               o->inner->b4c != g_unk00966474) {
+      g_unk00966474 = o->icon_name->b4c;
+      g_unk00966478 = o->type15b0;
+    } else if (o->icon_name && g_unk00ad0c0c == 1 &&
+               o->icon_name->b4c != g_unk00966474) {
       g_unk00ad0c0c = 2;
     }
     if (g_unk00ad0c0c == 1) {
@@ -237,22 +223,6 @@ void FUN_00641450(Unk641450Obj *o) {
   }
 }
 
-struct Unk641500Inner {
-  char pad0[0x14];
-  u32 mask;
-};
-struct Unk641500Player {
-  char pad0[0x80];
-  f32 pos[3];
-  char pad8c[0x1fc - 0x8c];
-  u32 flags;
-  char pad200[0x257 - 0x200];
-  u8 b257;
-  char pad258[0x1144 - 0x258];
-  Unk641500Inner *inner;
-  char pad1148[0x15b0 - 0x1148];
-  u16 s15b0;
-};
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -261,12 +231,12 @@ extern GameObject_s *Player[8];
 // FUNCTION: LEGOBATMAN 0x00641500
 static i32 FindPlayerWithMask(u32 mask) {
   for (i32 i = 0; i < 8; i++) {
-    Unk641500Player *p = (Unk641500Player *)Player[i];
+    GameObject_s *p = (GameObject_s *)Player[i];
     u32 flags;
-    if (p != 0 && ((flags = p->flags) & 0x1000) != 0 && p->b257 == 0 &&
-        (flags & 0x80) != 0 && p->inner != 0 &&
-        (p->inner->mask & mask) == mask) {
-      FUN_00641450((Unk641450Obj *)Player[i]);
+    if (p != 0 && ((flags = p->flags1fc) & 0x1000) != 0 && p->dead == 0 &&
+        (flags & 0x80) != 0 && p->icon_name != 0 &&
+        (p->icon_name->mask & mask) == mask) {
+      FUN_00641450((GameObject_s *)Player[i]);
       return 1;
     }
   }
@@ -280,7 +250,7 @@ DETONATOR_s *DetonatorSys_GetList(i32 *count);
 
 struct Unk641560Det {
   char pad0[0x24];
-  Unk641500Player *owner;
+  GameObject_s *owner;
 };
 struct Unk641560Gizmo {
   char pad0[0x58];
@@ -318,7 +288,8 @@ extern i16 g_unk00936438;
 i32 FUN_00641560(i16 *id) {
   i32 count;
   char *world = (char *)WorldInfo_CurrentlyActive();
-  Unk641560Gizmo *gizmos = *(Unk641560Gizmo **)(world + 0x5230);
+  Unk641560Gizmo *gizmos =
+      *(Unk641560Gizmo **)&((WORLDINFO_s *)world)->gizmo_blowups;
   if (*id == g_unk00960e6c) {
     return FindPlayerWithMask(0x20);
   }
@@ -341,21 +312,21 @@ i32 FUN_00641560(i16 *id) {
     return FindPlayerWithMask(0x80);
   }
   if (*id == g_unk00960ecc || *id == g_unk00960e68) {
-    for (i32 i = 0; i < *(i32 *)(world + 0x5228); i++) {
+    for (i32 i = 0; i < ((WORLDINFO_s *)world)->gizmo_blowup_count; i++) {
       Unk641560Gizmo *g = &gizmos[i];
       if (!(g->fa0 & 1) && (g->fa0 & 0x4000) && (g->fa0 & 0x800000) &&
           (g->fa0 & 0x8000) && (g->fa4 & 2) && !(g->fa4 & 0x180e9)) {
         for (i32 j = 0; j < 8; j++) {
-          Unk641500Player *p = (Unk641500Player *)Player[j];
-          if (p != 0 && (p->flags & 0x1000) && p->b257 == 0 &&
-              (p->flags & 0x80)) {
+          GameObject_s *p = (GameObject_s *)Player[j];
+          if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 &&
+              (p->flags1fc & 0x80)) {
             if ((*id == g_unk00960ecc && p->s15b0 == ((u16)g_unk00936438)) ||
-                (*id == g_unk00960e68 && p->inner != 0 &&
-                 (p->inner->mask & 4))) {
-              if (NuVecDistSqr((nuvec_s *)g->pos, (nuvec_s *)p->pos, 0) <
+                (*id == g_unk00960e68 && p->icon_name != 0 &&
+                 (p->icon_name->mask & 4))) {
+              if (NuVecDistSqr((nuvec_s *)g->pos, (nuvec_s *)p->pos_80, 0) <
                   2.25f) {
-                if (((Unk641500Player *)Player[j])->inner != 0) {
-                  FUN_00641450((Unk641450Obj *)Player[j]);
+                if (((GameObject_s *)Player[j])->icon_name != 0) {
+                  FUN_00641450((GameObject_s *)Player[j]);
                 }
                 return 1;
               }
@@ -368,10 +339,10 @@ i32 FUN_00641560(i16 *id) {
     Unk641560Det *det = (Unk641560Det *)DetonatorSys_GetList(&count);
     if (det != 0) {
       for (i32 j = 0; j < 8; j++) {
-        Unk641500Player *p = (Unk641500Player *)Player[j];
-        if (p != 0 && (p->flags & 0x1000) && p->b257 == 0 &&
-            (p->flags & 0x80) && det->owner == p && p->inner != 0 &&
-            (p->inner->mask & 4)) {
+        GameObject_s *p = (GameObject_s *)Player[j];
+        if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 &&
+            (p->flags1fc & 0x80) && det->owner == p && p->icon_name != 0 &&
+            (p->icon_name->mask & 4)) {
           return 1;
         }
       }
@@ -379,9 +350,10 @@ i32 FUN_00641560(i16 *id) {
   }
   if (g_unk00ad0c0c == 1) {
     for (i32 j = 0; j < 8; j++) {
-      Unk641500Player *p = (Unk641500Player *)Player[j];
-      if (p != 0 && (p->flags & 0x1000) && p->b257 == 0 && (p->flags & 0x80)) {
-        FUN_00641450((Unk641450Obj *)p);
+      GameObject_s *p = (GameObject_s *)Player[j];
+      if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 &&
+          (p->flags1fc & 0x80)) {
+        FUN_00641450((GameObject_s *)p);
       }
     }
   }

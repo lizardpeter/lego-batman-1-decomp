@@ -13,6 +13,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "characters_unk_api.h"
 #include "unk_005f8a40_api.h"
+#include "area_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x005fa140
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -21,45 +22,12 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_005fa140(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-typedef struct AREAX {
-  char dir[0x40];
-  char file[0x20];
-  i16 levels[12];
-  i16 name_id;
-  u8 minikits_required;
-  u8 pad7b;
-  u32 flags;
-  f32 mass;
-  u8 index;
-  u8 level_count;
-  i8 cheat;
-  u8 pad87;
-  u32 pad88;
-  u16 trial_time;
-  u8 pad8e[2];
-  i16 pad90;
-  i16 minikit_id;
-  i16 boss_id;
-  u8 pad96[2];
-  u32 pad98;
-  u32 pad9c;
-  i16 text_id;
-  u8 padA2;
-  u8 padA3;
-  u32 padA4;
-  u32 padA8;
-  u32 padAC;
-  u8 padB0[4];
-  u32 coin_total;
-  f32 icon_scale;
-} AREAX;
-
 i16 g_unk009629c8 = 300;
 i16 g_unk009629cc = 600;
 
-i32 NuAToI(const char *s);
+iptr NuAToI(const char *s);
 i32 Cheat_FindByName(char *name);
-void Cheat_SetArea(i32 cheat, i32 area_id);
+void Cheat_SetArea(i32 cheat, iptr area_id);
 
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
@@ -73,10 +41,10 @@ i32 FUN_005fa160(i32 area) {
     if (g_unk00aca598 != 0 && !InStory()) {
       return 0;
     }
-    if (g_unk00aca59c != 0 && (((AREAX *)ADataList)[area].flags & 0x40)) {
+    if (g_unk00aca59c != 0 && (((AREADATA_s *)ADataList)[area].flags & 0x40)) {
       return 0;
     }
-    if (((AREAX *)ADataList)[area].flags & 0x400000) {
+    if (((AREADATA_s *)ADataList)[area].flags & 0x400000) {
       return 0;
     }
   }
@@ -84,14 +52,15 @@ i32 FUN_005fa160(i32 area) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005fa1c0
-AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
-                           i32 max_count, i32 *count_out) {
+AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer,
+                                variptr_u *buffer_end, i32 max_count,
+                                i32 *count_out) {
   NUFPAR *parser;
-  i32 index;
+  iptr index;
   i32 area_count;
   i32 in_area;
-  AREAX *area_base;
-  AREAX *area;
+  AREADATA_s *area_base;
+  AREADATA_s *area;
 
   parser = NuFParCreate(path);
   if (parser == 0) {
@@ -102,8 +71,8 @@ AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
     return 0;
   }
 
-  area_base = (AREAX *)((*(u32 *)buffer + 3) & ~3u);
-  *(AREAX **)buffer = area_base;
+  area_base = (AREADATA_s *)((*(u32 *)buffer + 3) & ~3u);
+  *(AREADATA_s **)buffer = area_base;
   area = area_base;
   area_count = 0;
   in_area = 0;
@@ -220,25 +189,25 @@ AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
         }
       } else if (NuStrICmp(parser->word_buf, "name_id") == 0 ||
                  NuStrICmp(parser->word_buf, "name") == 0) {
-        area->name_id = (i16)NuFParGetInt(parser);
+        area->s78 = (i16)NuFParGetInt(parser);
       } else if (NuStrICmp(parser->word_buf, "text_id") == 0 ||
                  NuStrICmp(parser->word_buf, "text") == 0) {
-        area->text_id = (i16)NuFParGetInt(parser);
+        area->first_line = (i16)NuFParGetInt(parser);
         if (NuFParGetWord(parser) != 0) {
-          area->padA2 = (u8)abs(NuAToI(parser->word_buf));
+          area->line_count = (u8)abs(NuAToI(parser->word_buf));
         }
       } else if (NuStrICmp(parser->word_buf, "timetrial_time") == 0) {
-        area->trial_time = (u16)NuFParGetInt(parser);
+        area->challenge_trial_time = (u16)NuFParGetInt(parser);
       } else if (NuStrICmp(parser->word_buf, "redbrick_cheat") == 0 ||
                  NuStrICmp(parser->word_buf, "redbrick_extra") == 0) {
         if (NuFParGetWord(parser) != 0) {
           area->cheat = (i8)Cheat_FindByName(parser->word_buf);
         }
       } else if (NuStrICmp(parser->word_buf, "minikits_required") == 0) {
-        area->minikits_required = (u8)abs(NuFParGetInt(parser));
+        area->req7a = (u8)abs(NuFParGetInt(parser));
       } else if (NuStrICmp(parser->word_buf, "change_mass") == 0 ||
                  NuStrICmp(parser->word_buf, "mass") == 0) {
-        area->mass = NuFParGetFloat(parser);
+        area->object_scale = NuFParGetFloat(parser);
       } else if (NuStrICmp(parser->word_buf, "icon_scale") == 0) {
         area->icon_scale = NuFParGetFloat(parser);
       }
@@ -251,46 +220,46 @@ AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
       area->dir[0] = '\0';
       area->file[0] = '\0';
       area->levels[0] = -1;
-      area->name_id = -1;
+      area->s78 = -1;
       area->flags = 0x20000;
       area->index = (u8)area_count;
       area->level_count = 0;
       area->cheat = -1;
-      area->pad87 = 0;
-      area->pad88 = 0;
-      area->padA3 = 0;
-      area->padA4 = 0;
-      area->trial_time = 0;
-      area->pad8e[0] = 0xff;
-      area->pad8e[1] = 0xff;
-      area->pad90 = -1;
+      area->super_counter_count = 0;
+      area->f_88 = 0;
+      area->alternative_count = 0;
+      area->f_a4 = 0;
+      area->challenge_trial_time = 0;
+      area->f_8e[0] = 0xff;
+      area->f_8e[1] = 0xff;
+      area->area_music = -1;
       area->minikit_id = -1;
       area->boss_id = -1;
-      area->pad98 = 0;
-      area->pad9c = 0;
-      area->text_id = -1;
-      area->padA2 = 1;
-      area->padA8 = 0;
-      area->padAC = 0;
+      area->f_98 = 0;
+      area->f_9c = 0;
+      area->first_line = -1;
+      area->line_count = 1;
+      area->f_a8 = 0;
+      area->f_ac = 0;
       area->coin_total = 0;
-      area->mass = 1.0f;
+      area->object_scale = 1.0f;
       area->icon_scale = 1.0f;
     }
   }
 
   NuFParDestroy((NuPadUnk006dd5b0 *)parser);
   if (area_count > 0) {
-    *(AREAX **)buffer = area;
+    *(AREADATA_s **)buffer = area;
     if (count_out != 0) {
       *count_out = area_count;
     }
     for (index = 0; index < area_count; ++index) {
-      if (area_base[index].trial_time == 0 &&
+      if (area_base[index].challenge_trial_time == 0 &&
           (area_base[index].flags & 0x100) == 0) {
         if ((area_base[index].flags & 4) != 0) {
-          area_base[index].trial_time = g_unk009629c8;
+          area_base[index].challenge_trial_time = g_unk009629c8;
         } else if ((area_base[index].flags & 0x10) != 0) {
-          area_base[index].trial_time = g_unk009629cc;
+          area_base[index].challenge_trial_time = g_unk009629cc;
         }
       }
       if (area_base[index].cheat != -1) {
@@ -345,7 +314,7 @@ static void Area_ShuffleModelList(AreaModelEntry *list, i32 count) {
 // FUNCTION: LEGOBATMAN 0x005fad40
 void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
   i32 a;
-  AREAX *area;
+  AREADATA_s *area;
   char path[0x100];
   AreaModelEntry players[8];
   AreaModelEntry residents[64];
@@ -353,16 +322,16 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
   i32 resident_count;
   NUFPAR *parser;
   AreaModelEntry *res;
-  i32 id;
+  iptr id;
 
-  if (((AREAX *)ADataList) == 0) {
+  if (((AREADATA_s *)ADataList) == 0) {
     return;
   }
   *(u32 *)buffer = (*(u32 *)buffer + 3) & ~3u;
-  area = (AREAX *)ADataList;
+  area = (AREADATA_s *)ADataList;
   for (a = 0; a < AREACOUNT; a++, area++) {
-    area->padA8 = 0;
-    area->padAC = 0;
+    area->f_a8 = 0;
+    area->f_ac = 0;
     if (area->flags & 2) {
       continue;
     }
@@ -409,18 +378,18 @@ void Areas_ConfigurePlayersAndResidents(variptr_u *buffer) {
       }
     }
     NuFParDestroy((NuPadUnk006dd5b0 *)parser);
-    if (area->padA8 == 0 && player_count > 0) {
-      area->padA8 = *(u32 *)buffer;
-      NuMemCpy((void *)area->padA8, players, player_count * 4);
-      *(i16 *)(area->padA8 + player_count * 4) = -1;
-      *(u32 *)buffer = area->padA8 + player_count * 4 + 4;
+    if (area->f_a8 == 0 && player_count > 0) {
+      area->f_a8 = *(u32 *)buffer;
+      NuMemCpy((void *)area->f_a8, players, player_count * 4);
+      *(i16 *)(area->f_a8 + player_count * 4) = -1;
+      *(u32 *)buffer = area->f_a8 + player_count * 4 + 4;
     }
-    if (area->padAC == 0 && resident_count > 0) {
-      area->padAC = *(u32 *)buffer;
-      NuMemCpy((void *)area->padAC, residents, resident_count * 4);
-      Area_ShuffleModelList((AreaModelEntry *)area->padAC, resident_count);
-      *(i16 *)(area->padAC + resident_count * 4) = -1;
-      *(u32 *)buffer = area->padAC + resident_count * 4 + 4;
+    if (area->f_ac == 0 && resident_count > 0) {
+      area->f_ac = *(u32 *)buffer;
+      NuMemCpy((void *)area->f_ac, residents, resident_count * 4);
+      Area_ShuffleModelList((AreaModelEntry *)area->f_ac, resident_count);
+      *(i16 *)(area->f_ac + resident_count * 4) = -1;
+      *(u32 *)buffer = area->f_ac + resident_count * 4 + 4;
     }
   }
 }

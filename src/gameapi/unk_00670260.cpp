@@ -15,6 +15,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/numath_includes_api.h"
 #include "terrain_unk_api.h"
+#include "ai/aisys_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00670260
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -61,7 +62,11 @@ typedef struct MINICUT_s {
   f32 f2c;  // 0x2c
 } MINICUT;
 
+#ifdef _MSC_VER
 extern "C" int sprintf(char *buf, const char *fmt, ...);
+#else
+#include <stdio.h>
+#endif
 void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world);
 
 extern "C" i32 EdFileReadInt(void);
@@ -244,7 +249,7 @@ extern i32 editor_active;
 void GameCameraMakeMiniCut3(i32 flags, f32 f30, i32 s34, i32 s36, i32 s38,
                             nuvec_s *position, i32 zero, nuvec_s *offset,
                             f32 f1c, f32 f24, f32 f20, f32 f28, f32 f3c,
-                            f32 f40, f32 f2c, i32 a, i32 b, i8 c, i8 d);
+                            f32 f40, f32 f2c, i32 a, iptr b, i8 c, i8 d);
 
 // FUNCTION: LEGOBATMAN 0x00670760
 static void MiniCut_StartParts(MINICUT *cut) {
@@ -292,13 +297,9 @@ i32 GizMiniCut_GetGuid(GIZMO *gizmo) {
   return ((MINICUT *)gizmo->object)->guid;
 }
 
-struct Special006708d0 {
-  int a, b, c;
-};
-
 // FUNCTION: LEGOBATMAN 0x006708d0
 void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
-  Special006708d0 special = {0};
+  nuhspecial_s special = {0};
   if (minicut == NULL)
     return;
   minicut->state = 0;
@@ -310,12 +311,12 @@ void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
       if (NuSpecialExistsFn((nuhspecial_s *)&special) == 0) {
         char *locator = (char *)AIPathFindLocator(world->aiSys2bf8, part->name);
         if (locator != NULL)
-          part->resolved_position = (nuvec_s *)(locator + 0x10);
+          part->resolved_position = &((AILOCATOR_s *)locator)->position;
       } else {
         part->resolved_position = NuSpecialGetDrawPos((nuhspecial_s *)&special);
       }
     } else {
-      part->resolved_position = (nuvec_s *)(object + 0x80);
+      part->resolved_position = &((GameObject_s *)object)->v80;
     }
     if (part->resolved_position == NULL)
       part->resolved_position = (nuvec_s *)&part->f24;
@@ -337,25 +338,20 @@ i32 GizMiniCut_ActivateRev(GIZMO *gizmo, i32 value, i32 query);
 i32 minicut_gizmotype_id = -1;
 
 extern i32 MiniCutCam;
-struct MiniCutEntry {
-  char pad0[0x18];
-  u8 state;
-  char pad19[0x17];
-};
 struct MiniCutWorld {
   char pad0[0x5260];
-  MiniCutEntry *entries;
+  MINICUT_s *entries;
   char pad5264[4];
   i32 count;
 };
 
 // Empty hook: keeps cases 0 and 4 distinct until after the switch is lowered to
 // a jump table.
-static inline void MiniCut_Idle(MiniCutEntry *e) {}
+static inline void MiniCut_Idle(MINICUT_s *e) {}
 
 // FUNCTION: LEGOBATMAN 0x006709f0
 void MiniCut_UpdateStates(MiniCutWorld *world, void *, f32) {
-  MiniCutEntry *e = world->entries;
+  MINICUT_s *e = world->entries;
   if (e == 0) {
     return;
   }

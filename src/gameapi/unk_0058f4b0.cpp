@@ -11,13 +11,13 @@
 #include "../nu2api/numath/numath_includes_api.h"
 
 struct RTL_LIGHT;
-struct RTL_SET;
+struct Unk0058b970Owner;
 struct Unk58f350Light;
-void FUN_0058ba30(RTL_SET *set, VARIPTR *buffer, void *buffer_end);
+void FUN_0058ba30(Unk0058b970Owner *set, VARIPTR *buffer, void *buffer_end);
 void rtlFree(RTL_LIGHT *light);
 
-struct RTL_SET;
-extern RTL_SET *curr_set;
+struct Unk0058b970Owner;
+extern Unk0058b970Owner *curr_set;
 
 struct ChainOwnerB;
 extern GMemPool *g_unk02a125cc;
@@ -85,14 +85,14 @@ static inline Unk58f350Light *rtlAlloc(void) {
 void *RTLHelper::CreateObject(void *data, i32 guid, i32 flags) {
   i32 slot = Placeable_CurrentLedFile;
   if (sets[slot] == 0) {
-    sets[slot] =
-        g_unk02a125cc->FUN_00589260(0x6fac, 1,
-                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
-                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
-                                    0x16d);
+    sets[slot] = g_unk02a125cc->FUN_00589260(
+        0x6fac, 1,
+        (iptr) "c:\\tt\\legobatman1_clean\\batman_"
+               "resub2\\gameapi\\rtl\\rtleditor.cpp",
+        0x16d);
     *(i32 *)((char *)sets[slot] + 0x4f84) = 0;
   }
-  curr_set = (RTL_SET *)sets[slot];
+  curr_set = (Unk0058b970Owner *)sets[slot];
   Unk58f350Light *light = rtlAlloc();
   if (light != NULL) {
     g_unk00a37464 = 0;
@@ -133,16 +133,16 @@ void *RTLHelper::CreateObject(void *data, i32 guid, i32 flags) {
 void RTLHelper::DestroyObject(void *object, i32 flags) {
   char *light = (char *)object;
   char c = light[0x80];
-  curr_set = (RTL_SET *)sets[c];
+  curr_set = (Unk0058b970Owner *)sets[c];
   if (((RTL_LIGHT *)curr_set)) {
     rtlFree((RTL_LIGHT *)light);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0058f4e0
-RTL_SET *RTLHelper::GetIndexedSet(u32 i) {
+Unk0058b970Owner *RTLHelper::GetIndexedSet(u32 i) {
   if (i <= 31 && sets[i] != 0) {
-    curr_set = (RTL_SET *)sets[i];
+    curr_set = (Unk0058b970Owner *)sets[i];
     if (GetNumObjects() > 0) {
       // The lookup grid is taken from the slot array itself, not sets[i].
       u8 *set = (u8 *)sets;
@@ -150,16 +150,16 @@ RTL_SET *RTLHelper::GetIndexedSet(u32 i) {
       if (*(i32 *)index == 0) {
         VARIPTR buffer;
         buffer.void_ptr = index;
-        FUN_0058ba30((RTL_SET *)set, &buffer, index + 0x2028);
+        FUN_0058ba30((Unk0058b970Owner *)set, &buffer, index + 0x2028);
       }
-      return (RTL_SET *)sets[i];
+      return (Unk0058b970Owner *)sets[i];
     }
   }
   return 0;
 }
 
-struct RTL_SET;
-extern RTL_SET *curr_set;
+struct Unk0058b970Owner;
+extern Unk0058b970Owner *curr_set;
 
 extern GMemPool *g_unk02a125cc;
 struct nuvec_s;
@@ -194,11 +194,11 @@ struct RtlSet0058f540 {
 static __forceinline RtlFog0058f540 *fogAlloc0058f540() {
   i32 slot = Placeable_CurrentLedFile;
   if (theRTLHelper.sets[slot] == 0) {
-    theRTLHelper.sets[slot] =
-        g_unk02a125cc->FUN_00589260(0x6fac, 1,
-                                    (i32) "c:\\tt\\legobatman1_clean\\batman_"
-                                          "resub2\\gameapi\\rtl\\rtleditor.cpp",
-                                    0x16d);
+    theRTLHelper.sets[slot] = g_unk02a125cc->FUN_00589260(
+        0x6fac, 1,
+        (iptr) "c:\\tt\\legobatman1_clean\\batman_"
+               "resub2\\gameapi\\rtl\\rtleditor.cpp",
+        0x16d);
     *(i32 *)(theRTLHelper.sets[slot] + 0x4f84) = 0;
   }
   (*(char **)&curr_set) = theRTLHelper.sets[slot];

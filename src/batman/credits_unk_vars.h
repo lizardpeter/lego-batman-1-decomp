@@ -6,7 +6,7 @@
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/common.h"
 
-struct Unk508840Entry;
+struct AIAREA_s;
 // GLOBAL: LEGOBATMAN 0x009ca160
 extern i32 g_unk009ca160[8];
 
@@ -40,18 +40,17 @@ typedef struct Arcade_PlayerKills_vars { // size 0x8
 extern Arcade_PlayerKills_vars Arcade_PlayerKills;
 
 struct GameObject_s;
-struct Unk0050db90Obj;
+struct GameObject_s;
 typedef struct Unk_009c9fd0_s { // size 0x20
   union {
     i32 f_0[8];             // 0x0
     GameObject_s *f_0_2[8]; // 0x0
     struct {
       GameObject_s *f_0_3; // 0x0
-      Unk0050db90Obj *f_4; // 0x4
+      GameObject_s *f_4;   // 0x4
       GameObject_s *f_8;   // 0x8
     };
-    Unk0050db90Obj *f_0_4; // 0x0
-    char *f_0_5;           // 0x0
+    char *f_0_5; // 0x0
   };
 } Unk_009c9fd0_s;
 // GLOBAL: LEGOBATMAN 0x009c9fd0
@@ -93,22 +92,21 @@ struct GIZBUILDIT_s;
 // GLOBAL: LEGOBATMAN 0x009c9fc0
 extern struct GIZBUILDIT_s *LevBuildIt[4];
 
-struct HubCharInfo;
 struct LEVELDATA_s;
-struct Unk4a8340Level;
+struct LEVELDATA_s;
+struct LEVELDATA_s;
 typedef struct BatcaveLevels_vars { // size 0x18
   union {
     LEVELDATA_s *f_0[6]; // 0x0
     struct {
-      HubCharInfo *f_0_2;  // 0x0
-      void *f_4;           // 0x4
-      HubCharInfo *f_8;    // 0x8
-      Unk4a8340Level *f_c; // 0xc
-      char *f_10;          // 0x10
-      HubCharInfo *f_14;   // 0x14
+      LEVELDATA_s *f_0_2; // 0x0
+      void *f_4;          // 0x4
+      LEVELDATA_s *f_8;   // 0x8
+      LEVELDATA_s *f_c;   // 0xc
+      char *f_10;         // 0x10
+      LEVELDATA_s *f_14;  // 0x14
     };
-    Unk4a8340Level *f_0_3; // 0x0
-    void *f_0_4;           // 0x0
+    void *f_0_4; // 0x0
   };
 } BatcaveLevels_vars;
 // GLOBAL: LEGOBATMAN 0x009ca7a4

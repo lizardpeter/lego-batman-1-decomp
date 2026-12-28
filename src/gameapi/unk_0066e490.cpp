@@ -27,33 +27,9 @@ void Unk_InlineUser_0066e490(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "plugsys_s.h"
 #include <stddef.h>
 #include <string.h>
-
-typedef struct PLUG_s {
-  char name[0x10];  // 0x00
-  nuvec_s position; // 0x10
-  u16 s1c;          // 0x1c
-  u16 s1e;          // 0x1e
-  u16 s20;          // 0x20
-  u16 s22;          // 0x22
-  u16 s24;          // 0x24
-  u8 active : 1;    // 0x26
-  u8 visible : 1;   // 0x26 bit 1
-  u8 plugged : 1;   // 0x26 bit 2
-  u8 b3 : 1;        // 0x26 bit 3
-  u8 pad27;
-  i32 i28; // 0x28
-  u16 w2c; // 0x2c
-  u8 pad2e[0x3c - 0x2e];
-  f32 f3c; // 0x3c
-  f32 f40; // 0x40
-} PLUG;
-
-typedef struct PLUGSYS_s {
-  PLUG *plugs; // 0x00
-  i32 count;   // 0x04
-} PLUGSYS;
 
 typedef struct PLUGPROGRESS_s {
   u32 visible_mask; // 0x00
@@ -225,21 +201,6 @@ i32 Plug_ActivateRev(GIZMO *gizmo, i32 value, i32 query) {
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 
-// TCS layout, from saga-pc legoapi/gizmos/door/plugs.h
-typedef struct carry_plug_s { // size 0x34
-  char name[16];              // 0x00
-  NUVEC position;             // 0x10
-  u16 rotation_x;             // 0x1c
-  u16 rotation_y;             // 0x1e
-  u16 rotation_z;             // 0x20
-  u8 enabled;                 // 0x22
-  u8 active : 1;              // 0x23:0
-  u8 visible : 1;             // 0x23:1
-  u8 plugged : 1;             // 0x23:2
-  u8 unknown_23 : 5;          // 0x23:3
-  u8 unknown_24[0x10];        // 0x24
-} CARRY_PLUG;
-
 struct Unk66e8b0Ent {
   char pad0[0x10];
   nuvec_s pos;
@@ -316,17 +277,17 @@ Unk66e8b0Ent *Plug_FindNearest(Unk66e8b0List *list, nuvec_s *pos, f32 *out_dist,
 
 // from saga-pc legoapi/plugs.cpp
 // FUNCTION: LEGOBATMAN 0x0066e980
-void Plug_MakeDrawMtx(CARRY_PLUG *plug, NUMTX *matrix) {
-  NuMtxSetRotationY(matrix, plug->rotation_y);
-  NuMtxRotateZ(matrix, plug->rotation_z);
-  NuMtxRotateX(matrix, plug->rotation_x);
+void Plug_MakeDrawMtx(PLUG_s *plug, NUMTX *matrix) {
+  NuMtxSetRotationY(matrix, plug->s1e);
+  NuMtxRotateZ(matrix, plug->s20);
+  NuMtxRotateX(matrix, plug->s1c);
   NuMtxTranslate(matrix, &plug->position);
 }
 
 #include "gameobject_unk.h"
 
-struct Unk5f1810View;
-u16 GetUnk5f1810(Unk5f1810View *p);
+struct GameObject_s;
+u16 GetUnk5f1810(GameObject_s *p);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void *AddPulseGameMsg(void *position, f32 intensity);
 
@@ -402,7 +363,7 @@ void Plugs_Update(Unk66e9c0World *world, void *, f32) {
         if (plug->active && plug->w2c == 0 && LEGOCONTEXT_SUPERCARRY != -1) {
           pp = Player;
           do {
-            if ((i32)pp >= (i32)&Player[8]) {
+            if ((iptr)pp >= (iptr)&Player[8]) {
               break;
             }
             p = *pp;
@@ -411,14 +372,13 @@ void Plugs_Update(Unk66e9c0World *world, void *, f32) {
                   (plug->s22 & ((Unk66e9c0Techno *)p->techno)->mask) != 0 &&
                   (p->b9d9 == 2 || p->b9d9 == 3 || p->b9d9 == 6 ||
                    p->b9d9 == 7)) {
-                if (*(void **)((u8 *)p + 0xb64) == plug &&
-                    *((u8 *)p + 0xb82) == 0xf) {
+                if (p->glow.glow_object == plug && *((u8 *)p + 0xb82) == 0xf) {
                   target = 0.0f;
                 } else {
                   target = 1.0f;
                 }
-              } else if ((plug->s22 & GetUnk5f1810((Unk5f1810View *)p)) != 0) {
-                if (*(void **)((u8 *)*pp + 0xb64) != plug ||
+              } else if ((plug->s22 & GetUnk5f1810((GameObject_s *)p)) != 0) {
+                if ((*pp)->glow.glow_object != plug ||
                     (*((u8 *)*pp + 0xb82) != 0xe &&
                      *((u8 *)*pp + 0xb82) != 0xa)) {
                   target = 1.0f;
@@ -452,7 +412,7 @@ struct Unk66ebf0 {
 void (*lbl_00ad2698)(Unk66ebf0 *, i32, i32);
 
 // FUNCTION: LEGOBATMAN 0x0066ebf0
-i32 Plug_Plug(Unk66ebf0 *p, i32 a, i32 b) {
+i32 Plug_Plug(Unk66ebf0 *p, iptr a, i32 b) {
   if (p != 0) {
     p->f2c |= p->f22 & b;
     if (lbl_00ad2698 != 0) {
@@ -619,7 +579,7 @@ void Plugs_Reset(void *world_ptr, void *unused, void *progress_ptr) {
       if (plug->i28 != -1) {
         plug->b3 = 1;
         Plug_MakeDrawMtx(
-            (CARRY_PLUG *)plug,
+            (PLUG_s *)plug,
             (NUMTX *)((char *)world->gizmo_blowups + plug->i28 * 0x12c));
       }
     }

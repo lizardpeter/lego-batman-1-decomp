@@ -67,46 +67,47 @@ typedef struct Unk_00b10a18_s { // size 0xc0
       char f_10[96]; // 0x10
     };
     struct {
-      u8 pad2_0[0x14];
+      u8 pad_0[0x14 - 0x0];
       i32 f_14;      // 0x14
       i32 f_18;      // 0x18
       i32 f_1c;      // 0x1c
       char f_20[80]; // 0x20
     };
     struct {
-      u8 pad3_0[0x24];
+      u8 pad_0_[0x24 - 0x0];
       i32 f_24;      // 0x24
       i32 f_28;      // 0x28
       i32 f_2c;      // 0x2c
       char f_30[64]; // 0x30
     };
     struct {
-      u8 pad4_0[0x34];
+      u8 pad_0__[0x34 - 0x0];
       i32 f_34;      // 0x34
       i32 f_38;      // 0x38
       i32 f_3c;      // 0x3c
       char f_40[48]; // 0x40
     };
     struct {
-      u8 pad5_0[0x44];
+      u8 pad_0___[0x44 - 0x0];
       i32 f_44;      // 0x44
       i32 f_48;      // 0x48
       i32 f_4c;      // 0x4c
       char f_50[32]; // 0x50
     };
     struct {
-      u8 pad6_0[0x54];
+      u8 pad_0____[0x54 - 0x0];
       i32 f_54;    // 0x54
       i32 f_58;    // 0x58
       i32 f_5c;    // 0x5c
       u8 f_60[16]; // 0x60
     };
     struct {
-      u8 pad7_0[0x64];
+      u8 pad_0_____[0x64 - 0x0];
       i32 f_64; // 0x64
       i32 f_68; // 0x68
       i32 f_6c; // 0x6c
     };
+    f32 v[7][4]; // 0x0
   };
   i32 f_70[8];  // 0x70
   i32 f_90[12]; // 0x90
@@ -114,9 +115,17 @@ typedef struct Unk_00b10a18_s { // size 0xc0
 // GLOBAL: LEGOBATMAN 0x00b10a18
 extern Unk_00b10a18_s g_unk00b10a18;
 
+struct Unk6e5cf0 {
+  i32 enabled;
+  i32 color;
+  f32 f8, fc, f10, f14;
+};
 typedef struct Unk_009a18cc_s { // size 0x1c
-  u8 pad_0[0x18];
-  f32 f_18; // 0x18
+  Unk6e5cf0 tex;                // 0x0
+  union {
+    f32 f_18; // 0x18
+    i32 f18;  // 0x18
+  };
 } Unk_009a18cc_s;
 // GLOBAL: LEGOBATMAN 0x009a18cc
 extern Unk_009a18cc_s g_unk009a18cc;
@@ -173,7 +182,7 @@ extern f32 NuPrimYBias;
 extern i32 g_unk029dcd54;
 
 typedef struct Unk_029f1920_s { // size 0x20
-  u8 pad_0[0x20];
+  i32 v[8];                     // 0x0
 } Unk_029f1920_s;
 // GLOBAL: LEGOBATMAN 0x029f1920
 extern Unk_029f1920_s g_unk029f1920;

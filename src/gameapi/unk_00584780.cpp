@@ -125,8 +125,8 @@ struct PartX { // size 0x250
   PART_ACTION stop_fn;          // 0x1d0
   PART_ACTION destroy_fn;       // 0x1d4
   PART_DRAW draw_fn;            // 0x1d8
-  i32 inline_debris_handle;     // 0x1dc
-  i32 *debris_handle;           // 0x1e0
+  iptr inline_debris_handle;    // 0x1dc
+  iptr *debris_handle;          // 0x1e0
   i32 *lighting_handle;         // 0x1e4
   i32 trail_effect_a;           // 0x1e8
   i32 trail_effect_b;           // 0x1ec
@@ -225,31 +225,31 @@ struct PART_EMIT {             // size 0x6c
   i32 trailing_state_words[8]; // 0x4c
 };
 
-struct PcGlobalLightingState {
-  NUVEC ambient;
-  NUVEC direction[3];
-  NUVEC intensity[3];
-};
-
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00583800
 static void
 PartRuntimeDirectionalLightsPrivate(NUVEC *direction0, NUVEC *colour0,
                                     NUVEC *direction1, NUVEC *colour1,
                                     NUVEC *direction2, NUVEC *colour2) {
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[0] = *direction0;
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[1] = *direction1;
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[2] = *direction2;
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[0] = *colour0;
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[1] = *colour1;
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[2] = *colour2;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[0] =
+      *direction0;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[1] =
+      *direction1;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).direction[2] =
+      *direction2;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[0] =
+      *colour0;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[1] =
+      *colour1;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).intensity[2] =
+      *colour2;
   NuRndrSetDirectionalLightsPS(direction0, colour0, direction1, colour1,
                                direction2, colour2);
 }
 
 // FUNCTION: LEGOBATMAN 0x005838c0
 static __declspec(noinline) i32 Unk_005838c0(NUVEC *colour) {
-  (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = *colour;
+  (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).f_0 = *colour;
   // Returns the callee's result (`add esp, 4`, not `pop ecx`).
   return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
 }
@@ -267,10 +267,10 @@ static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x005838f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-void AddScaledFiniteShotDebrisEffect(i32 *key, i32 effect, NUVEC *position,
+void AddScaledFiniteShotDebrisEffect(iptr *key, i32 effect, NUVEC *position,
                                      NUVEC *orientation, NUVEC *momentum,
                                      i32 count, f32 scale);
-void DebFreeInstantly(i32 *key);
+void DebFreeInstantly(iptr *key);
 extern "C" void rtlDynamicFree(i32 handle);
 
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
@@ -466,7 +466,7 @@ i32 edpart_page_stop[8]; // part_page_on
 // GLOBAL: LEGOBATMAN 0x00a361c0
 i32 g_unk00a361c0[32]; // part_scene_pageid
 // GLOBAL: LEGOBATMAN 0x00a37380
-i32 g_unk00a37380[32]; // part_scene
+iptr g_unk00a37380[32]; // part_scene
 // GLOBAL: LEGOBATMAN 0x00a36278
 i32 g_unk00a36278; // part_platimpactcnt
 
@@ -522,15 +522,18 @@ void PartRandomizeSeedsUnk(char *p) {
 
 // FUNCTION: LEGOBATMAN 0x00584270
 void FUN_00584270(char *p) {
-  *(i32 *)(p + 0x128) =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * *(i32 *)(p + 0x11c)) +
-      *(i32 *)(p + 0x110);
-  *(i32 *)(p + 0x12c) =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * *(i32 *)(p + 0x120)) +
-      *(i32 *)(p + 0x114);
-  *(i32 *)(p + 0x130) =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * *(i32 *)(p + 0x124)) +
-      *(i32 *)(p + 0x118);
+  ((PartX *)p)->spin_rates[0] =
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) *
+            ((PartX *)p)->rotation_parameters[3]) +
+      ((PartX *)p)->rotation_parameters[0];
+  ((PartX *)p)->spin_rates[1] =
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) *
+            ((PartX *)p)->rotation_parameters[4]) +
+      ((PartX *)p)->rotation_parameters[1];
+  ((PartX *)p)->spin_rates[2] =
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) *
+            ((PartX *)p)->rotation_parameters[5]) +
+      ((PartX *)p)->rotation_parameters[2];
 }
 
 // from saga gameapi/objectsall.cpp
@@ -616,7 +619,7 @@ void KillPart(PART_s *part, i32 reason) {
   if (part->kill_callback != NULL)
     part->kill_callback(part, reason);
   if (reason != 6 && part->kill_effect != -1) {
-    i32 key = -1;
+    iptr key = -1;
     AddScaledFiniteShotDebrisEffect(&key, part->kill_effect, &part->pos, 0, 0,
                                     1, part->kill_effect_scale);
   }
@@ -671,7 +674,7 @@ i32 NuStrNICmp(const char *a, const char *b, i32 n);
 void *PartRTL;
 
 // FUNCTION: LEGOBATMAN 0x00584930
-void SetPartRTLSet(u32 rtl_set) { PartRTL = (void *)rtl_set; }
+void SetPartRTLSet(uptr rtl_set) { PartRTL = (void *)rtl_set; }
 
 extern i32 part_emits_used;
 // GLOBAL: LEGOBATMAN 0x00a36280
@@ -1344,7 +1347,7 @@ i32 edpartLoadPageEx(char *path, i8 mode, struct NUGSCN_s **scenes,
         ++scene_slot;
       }
       if (scene_slot < 32) {
-        g_unk00a37380[scene_slot] = (i32)scenes[i];
+        g_unk00a37380[scene_slot] = (iptr)scenes[i];
         g_unk00a361c0[scene_slot] = page;
       }
     }
@@ -1461,7 +1464,7 @@ void edpartStopPage(char page) {
 extern i32 g_unk00a37410;
 extern i32 g_unk00a37360[];
 extern i32 g_unk00a361c0[];
-extern i32 g_unk00a37380[];
+extern iptr g_unk00a37380[];
 
 // FUNCTION: LEGOBATMAN 0x00585e20
 void FUN_00585e20(char page) {
@@ -1470,10 +1473,10 @@ void FUN_00585e20(char page) {
     edpart_page_stop[pg] = 0;
   }
   char *p = (char *)part_types;
-  while ((i32)p < (i32)&part_types[128]) {
+  while ((iptr)p < (iptr)&part_types[128]) {
     if (p[0xb2] == page && p[0] != 0) {
       p[0] = 0;
-      *(i16 *)(p + 0x90) = -1;
+      ((PARTTYPE_s *)p)->effect_ids[0] = -1;
       g_unk00a37410--;
     }
     p += 0x198;
@@ -1497,17 +1500,17 @@ void FUN_00585e20(char page) {
 // FUNCTION: LEGOBATMAN 0x00585ee0
 void FUN_00585ee0(i32 index, f32 scale) {
   char *p = (char *)&part_types[index];
-  *(f32 *)(p + 0xb4) *= scale;
-  *(f32 *)(p + 0xb8) *= scale;
-  *(f32 *)(p + 0xc4) *= scale;
-  *(f32 *)(p + 0xc8) *= scale;
-  *(f32 *)(p + 0xd4) *= scale;
-  *(f32 *)(p + 0xd8) *= scale;
-  *(f32 *)(p + 0xdc) *= scale;
-  *(f32 *)(p + 0xe0) *= scale;
-  *(f32 *)(p + 0xe4) *= scale;
-  *(f32 *)(p + 0xe8) *= scale;
-  *(f32 *)(p + 0x15c) *= scale;
+  ((PARTTYPE_s *)p)->particle_scale *= scale;
+  ((PARTTYPE_s *)p)->effect_scale *= scale;
+  ((PARTTYPE_s *)p)->speed *= scale;
+  ((PARTTYPE_s *)p)->gravity *= scale;
+  ((PARTTYPE_s *)p)->position_random.min[0] *= scale;
+  ((PARTTYPE_s *)p)->position_random.min[1] *= scale;
+  ((PARTTYPE_s *)p)->position_random.min[2] *= scale;
+  ((PARTTYPE_s *)p)->velocity_random.min[0] *= scale;
+  ((PARTTYPE_s *)p)->velocity_random.min[1] *= scale;
+  ((PARTTYPE_s *)p)->velocity_random.min[2] *= scale;
+  ((PARTTYPE_s *)p)->maximum_distance *= scale;
 }
 
 struct AddPartLightData {
@@ -1517,8 +1520,8 @@ struct AddPartLightData {
   NUVEC ambient;              // 0xf8
 };
 
-void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
-void FUN_0057dd70(i32 handle, f32 value);
+void AddDebrisEffect(iptr *key, i32 effect, f32 x, f32 y, f32 z);
+void FUN_0057dd70(iptr handle, f32 value);
 extern f32 PARTSCALEUPTIME;
 
 // FUNCTION: LEGOBATMAN 0x00585f90
@@ -1753,24 +1756,20 @@ void FUN_005867a0(void) {
   }
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x0095e070
 Unk_0095e070_s g_unk0095e070 = {
-    {0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     0,   0,   0,   0,   0,   205, 204, 204, 61,  205, 204, 204, 61,  0,   0,
-     160, 192, 0,   0,   64,  63,  0,   0,   0,   0,   255, 255, 255, 255, 0,
-     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     0,   0,   255, 255, 255, 255, 0,   0,   0,   0,   255, 255, 255, 255, 255,
-     255, 255, 255, 0,   0,   112, 66,  0,   0,   112, 66,  255, 255, 255, 255,
-     255, 255, 255, 255, 255, 255, 255, 255, 0,   0,   128, 63,  255, 255, 255,
-     255, 255, 255, 255, 255, 0,   36,  244, 73,  0,   0,   0,   0,   255, 255,
-     255, 255, 0,   36,  244, 73,  137, 136, 136, 60,  255, 255, 255, 255, 0,
-     0,   0,   0,   0,   0,   128, 63,  0,   0,   128, 63,  0,   0,   128, 63,
-     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     128, 63}};
+    {NULL},     NULL,       {NULL},     NULL,       {NULL},
+    0.1f,       0.1f,       -5.0f,      0.75f,      {NULL},
+    -1,         0,          NULL,       {NULL},     {NULL},
+    NULL,       {NULL},     {NULL},     NULL,       NULL,
+    NULL,       NULL,       NULL,       0xffffffff, 0,
+    0xffffffff, 0xffffffff, 0x42700000, 0x42700000, 0xffffffff,
+    0xffffffff, 0xffffffff, 0x3f800000, 0xffffffff, 0xffffffff,
+    0x49f42400, 0,          0xffffffff, 0x49f42400, 0.016666668f,
+    0xffffffff, 0,          0x3f800000, 0x3f800000, 0x3f800000,
+    0,          0,          0,          0,          0,
+    0,          0,          {1.0f},     0};
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
@@ -1919,7 +1918,7 @@ void UpdatePartEmits(f32 time) {
       if (emitter->state != 0 &&
           (type->maximum_distance == 0.0f ||
            emitter->camera_distance < type->maximum_distance)) {
-        params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+        params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
         params.model_scale = type->particle_scale;
         position.x =
             NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.x -
@@ -2094,7 +2093,7 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
         break;
       }
       AddPartParams params =
-          (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       NUVEC part_position;
       NUVEC velocity;
       nuhspecial_s special;
@@ -2212,8 +2211,8 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
 
 // UpdateParts callees (declared locally; callees proven by address in the
 // FUNCTION annotations of their own files).
-void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
-void DebrisOrientationMtx(i32 handle, NUMTX *source);
+void DebrisEmitterPos(iptr handle, f32 x, f32 y, f32 z);
+void DebrisOrientationMtx(iptr handle, NUMTX *source);
 extern "C" void FullReflect(NUVEC *normal, NUVEC *movement, NUVEC *result);
 i32 AddScaledVariableShotDebrisEffect1(i32 effect, NUVEC *position, i32 count,
                                        f32 time, i16 z_rotation, i16 y_rotation,
@@ -2311,7 +2310,7 @@ void UpdateParts(f32 time) {
             }
             if (part->impact_effect != -1) {
               NUMTX mtx;
-              i32 key = -1;
+              iptr key = -1;
               NuMtxCopyInline((f32 *)&mtx, (f32 *)&vumtx_identity);
               NuMtxAlignY(&mtx, &part->impact_normal);
               AddScaledFiniteShotDebrisEffect(&key, part->impact_effect,
@@ -2361,7 +2360,7 @@ void UpdateParts(f32 time) {
         fraction = (part->float_108 - previous_position.y) / delta.y;
         NuVecAddScale(&hit, &previous_position, &delta, fraction);
         if (part->word_204 != -1) {
-          i32 key = -1;
+          iptr key = -1;
           AddScaledFiniteShotDebrisEffect(&key, part->word_204, &hit, NULL,
                                           NULL, 1, part->effect_scale);
         }
@@ -2553,11 +2552,11 @@ void DrawParts(i32 keep_offscreen) {
       PartRuntimeDirectionalLightsPrivate(
           &part->lighting[3], &part->lighting[0], &part->lighting[4],
           &part->lighting[1], &part->lighting[5], &part->lighting[2]);
-      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient =
+      (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).f_0 =
           part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     } else if ((part->active & PART_STATE_LIGHT_SCALE) != 0) {
-      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient =
+      (*(PCGlobalLightingState_vars *)&PCGlobalLightingState).f_0 =
           part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     }

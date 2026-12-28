@@ -198,7 +198,7 @@ struct Unk595520Slot {
 };
 
 // FUNCTION: LEGOBATMAN 0x00595520
-void FUN_00595520(int a, char *p, unsigned char flag) {
+void FUN_00595520(iptr a, char *p, unsigned char flag) {
   char *arr[3];
   unsigned int i;
   arr[0] = p;
@@ -377,7 +377,8 @@ i32 FUN_00595670(Unk595670Dev *dev, char *obj, u8 flag) {
         goto fail;
     }
   }
-  Unk595670Rel **t = o->tex;
+  Unk595670Rel **t;
+  t = o->tex;
   t[0] = 0;
   t[2] = 0;
   t[1] = 0;
@@ -396,7 +397,7 @@ i32 FUN_00595670(Unk595670Dev *dev, char *obj, u8 flag) {
     goto fail;
   return 1;
 fail:
-  FUN_00595520((i32)dev, (char *)o, flag);
+  FUN_00595520((iptr)dev, (char *)o, flag);
   return 0;
 }
 
@@ -489,7 +490,7 @@ void FUN_00595a20(void *a1, char *obj, FMVBINK_s *rects_) {
   Unk595a20Obj **sl = (Unk595a20Obj **)(obj + *(i32 *)(obj + 0x54) * 0x20);
   i32 cnt = BinkGetRects((FMVBINK_s *)rects, 0);
   if (cnt > 0) {
-    i32 *r = (i32 *)(rects + 0x3c);
+    i32 *r = &((FMVBINK_s *)rects)->rects[0].w;
     i32 n = cnt;
     do {
       i32 b[4];

@@ -71,7 +71,7 @@ struct Unk_00528e50_s {
 i32 *Unk_00528e50_s::Get() { return &value; }
 
 // FUNCTION: LEGOBATMAN 0x00528e60
-void FUN_00528e60(i32 a, i32 b) {
+void FUN_00528e60(iptr a, iptr b) {
   if (g_PCSettings.force_multithreaded_d3d == 0) {
     g_unk009d58f4 = NuThreadCreateCriticalSection();
   }
@@ -303,20 +303,6 @@ void PCDebugPrintAligned(u32 colour, f32 x, f32 y, i32 align,
 
 extern "C" void PcFrameStatsReset(void);
 
-// The per-frame draw counters PcFrameStatsReset clears.
-struct PC_FRAME_STATS {
-  i32 scene_gobjs;             // 0x00
-  i32 scene_gobjs_drawn;       // 0x04
-  i32 blank_gobjs_drawn;       // 0x08
-  i32 geoms_drawn;             // 0x0c
-  u32 pad10[4];                // 0x10
-  i32 opaque_geoms_drawn;      // 0x20
-  i32 trans_geoms_drawn;       // 0x24
-  i32 primitive_calls;         // 0x28
-  i32 indexed_primitive_calls; // 0x2c
-  u32 pad30[6];                // 0x30
-};
-
 // name from the Mac build
 // FUNCTION: LEGOBATMAN 0x00529440
 extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
@@ -333,26 +319,26 @@ extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "FPS %3.1f", fps);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Scene Gobj drawn %d of %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs_drawn,
-                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs);
+                   (*(PcFrameStats_vars *)&PcFrameStats).scene_gobjs_drawn,
+                   (*(PcFrameStats_vars *)&PcFrameStats).scene_gobjs);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Opaque Geoms drawn %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).opaque_geoms_drawn);
+                   (*(PcFrameStats_vars *)&PcFrameStats).opaque_geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Trans Geoms drawn %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).trans_geoms_drawn);
+                   (*(PcFrameStats_vars *)&PcFrameStats).trans_geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total 3d geoms drawn %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).geoms_drawn);
+                   (*(PcFrameStats_vars *)&PcFrameStats).geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total DIP calls %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).indexed_primitive_calls);
+                   (*(PcFrameStats_vars *)&PcFrameStats).f_2c);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total DP calls %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).primitive_calls);
+                   (*(PcFrameStats_vars *)&PcFrameStats).f_28);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Blank 3d Gobjs drawn %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).blank_gobjs_drawn);
+                   (*(PcFrameStats_vars *)&PcFrameStats).blank_gobjs_drawn);
   NuQFntPopPrintMode();
   NuQFntPopCoordinateSystem();
   PcFrameStatsReset();
@@ -623,4 +609,4 @@ i32 PcGetValue009d5900(void) { return g_unk009d5900; }
 void *g_unk009d58fc;
 
 // FUNCTION: LEGOBATMAN 0x00529c20
-i32 PcGetValue009d58fc(void) { return ((i32)g_unk009d58fc); }
+iptr PcGetValue009d58fc(void) { return ((iptr)g_unk009d58fc); }

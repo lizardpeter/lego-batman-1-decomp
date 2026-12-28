@@ -44,10 +44,14 @@ typedef struct GIZTORPMACHINE_s {
   u8 pad2e[2];
 } GIZTORPMACHINE;
 
+struct Entry004919b0;
 typedef struct GIZTORPMACHINESYS_s {
-  GIZTORPMACHINE *machines; // 0x00
-  i32 count;                // 0x04
-  f32 f8;                   // 0x08
+  union {
+    GIZTORPMACHINE *machines; // 0x0
+    Entry004919b0 *data;      // 0x0
+  };
+  i32 count; // 0x4
+  f32 f8;    // 0x8
 } GIZTORPMACHINESYS;
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -148,23 +152,15 @@ struct Entry004919b0 {
   u8 flags;
   char pad2e[2];
 };
-struct List004919b0 {
-  Entry004919b0 *data;
-  i32 count;
-};
-struct Owner004919b0 {
-  char pad0[0x5274];
-  List004919b0 *list;
-};
 
 // FUNCTION: LEGOBATMAN 0x004919b0
-Entry004919b0 *GizTorpMachine_FindNearest(Owner004919b0 *owner, nuvec_s *pos,
+Entry004919b0 *GizTorpMachine_FindNearest(WORLDINFO_s *owner, nuvec_s *pos,
                                           f32 *out_dist) {
   Entry004919b0 *best = NULL;
   f32 best_dist = 1e9f;
-  if (owner != NULL && owner->list != NULL) {
-    for (i32 i = 0; i < owner->list->count; i++) {
-      Entry004919b0 *e = &owner->list->data[i];
+  if (owner != NULL && owner->giz_torp_machine_sys != NULL) {
+    for (i32 i = 0; i < owner->giz_torp_machine_sys->count; i++) {
+      Entry004919b0 *e = &owner->giz_torp_machine_sys->data[i];
       if ((e->flags & 1) && (e->flags & 2)) {
         f32 d = NuVecDistSqr(pos, &e->pos, NULL);
         if (d < best_dist) {
@@ -284,7 +280,7 @@ i32 GizTorp_GetOutput(GIZMO *gizmo, i32 a, i32 b) { return 0; }
 // from saga giztorpedo.cpp
 // FUNCTION: LEGOBATMAN 0x00491e40
 char *GizTorp_GetOutputName(GIZMO *gizmo, i32 output_index) {
-  return output_index == 0 ? "Ready" : NULL;
+  return (char *)(output_index == 0 ? "Ready" : NULL);
 }
 
 // FUNCTION: LEGOBATMAN 0x00491e60

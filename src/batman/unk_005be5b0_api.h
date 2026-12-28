@@ -5,7 +5,7 @@
 
 struct AIPATHINFO_s;
 struct GameObject_s;
-struct RotationObject;
+struct GameObject_s;
 struct nuvec_s;
 
 void RemoveGameObject(GameObject_s *object, i32 unused);
@@ -16,7 +16,7 @@ GameObject_s *FindGameObject(i32 character_id, u32 required_flags,
                              i32 alive_only, i32 vehicle_only,
                              i32 non_level_only);
 void GameObjectOrigin(GameObject_s *object);
-void GameObjectRotation(RotationObject *object, i32 mode);
+void GameObjectRotation(GameObject_s *object, i32 mode);
 void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
                      AIPATHINFO_s *path_info, i32 set_on_surface);
 void SetFlicker(GameObject_s *object, f32 duration);

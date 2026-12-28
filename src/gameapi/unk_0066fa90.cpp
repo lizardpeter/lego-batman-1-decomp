@@ -28,11 +28,11 @@ void Unk_InlineUser_0066fa90(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stddef.h>
 
 typedef struct GIZRANDOM_s {
-  char name[0x10];       // 0x00
-  i32 output_count;      // 0x10
-  i32 output_weights[8]; // 0x14
-  i32 selected_output;   // 0x34
-  u8 active : 1;         // 0x38
+  char name[0x10];        // 0x00
+  iptr output_count;      // 0x10
+  iptr output_weights[8]; // 0x14
+  i32 selected_output;    // 0x34
+  u8 active : 1;          // 0x38
 } GIZRANDOM;
 
 typedef struct GIZRANDOMSYS_s {
@@ -81,7 +81,7 @@ char *GizRandom_GetOutputName(GIZMO *gizmo, i32 output_index) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0066fb80
-i32 GizRandom_GetNumOutputs(GIZMO *gizmo) {
+iptr GizRandom_GetNumOutputs(GIZMO *gizmo) {
   return ((GIZRANDOM *)gizmo->object)->output_count;
 }
 
@@ -123,7 +123,7 @@ void *GizRandom_ReserveBufferSpace(void *world_ptr) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0066fc90
-GIZMO *createGizRandom(void *unused, i32 output_count, i32 *output_weights,
+GIZMO *createGizRandom(void *unused, iptr output_count, iptr *output_weights,
                        char *name) {
   WORLDINFO_s *world = WorldInfo_CurrentlyLoading();
   if (world == NULL)

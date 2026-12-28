@@ -25,6 +25,6 @@ void NuShaderManagerBindShader(struct ShaderPair *s);
 void NuVecInvMtxRotateTranslate_00692400(struct nuvec_s *out, struct nuvec_s *v,
                                          struct numtx_s *m);
 void FUN_00692d10(i32 id, void *data);
-void FUN_00692d70(i32 a, i32 b, i32 c, i32 d);
+void FUN_00692d70(i32 a, i32 b, i32 c, iptr d);
 char *FUN_006930a0(void);
 #endif

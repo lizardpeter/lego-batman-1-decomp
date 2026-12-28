@@ -36,7 +36,7 @@
 #include "unk_0062bf50_api.h"
 #include "timer_unk.h"
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005c8060
@@ -47,6 +47,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 struct WORLDINFO_s;
 
 #include "../batman/leveldata_unk.h"
+#include "../nu2api/nu3d/nugscn_unk.h"
 
 typedef struct AREADATA_s {
   unsigned char pad0[0x7c];
@@ -82,72 +83,76 @@ typedef struct PORTALDOOR_s {
   u16 pade;
 } PORTALDOOR;
 
+struct Wall005c8350;
+struct AreaView005c9920;
+struct LevelView005c9920;
 typedef struct WORLDINFO_s {
-  char name[0x80];
+  char name[0x80];        // 0x0
   char config_file[0x80]; // 0x80
-  u32 buffer_start;       // 0x100
-  u32 giz_buffer;         // 0x104
+  uptr buffer_start;      // 0x100
+  uptr giz_buffer;        // 0x104
   void *giz_buffer_end;   // 0x108
-  u32 pad10c;
-  i32 unk110;
-  i32 loaded;      // 0x114
-  i32 initialized; // 0x118
-  i32 reset_flags; // 0x11c
-  i32 level_idx;   // 0x120
-  i32 area_index;  // 0x124
-  i32 episode_index;
-  LEVELDATA *current_level;      // 0x12c
-  AREADATA *area;                // 0x130
+  u8 pad_10c[0x110 - 0x10c];
+  i32 unk110;        // 0x110
+  i32 loaded;        // 0x114
+  i32 initialized;   // 0x118
+  i32 reset_flags;   // 0x11c
+  i32 level_idx;     // 0x120
+  i32 area_index;    // 0x124
+  i32 episode_index; // 0x128
+  union {
+    LEVELDATA *current_level; // 0x12c
+    LevelView005c9920 *level; // 0x12c
+  };
+  union {
+    AREADATA *area;             // 0x130
+    AreaView005c9920 *area_130; // 0x130
+  };
   LEVELPROGRESS *level_progress; // 0x134
-  unsigned char pad138[0x140 - 0x138];
-  struct WorldScene_s *current_gscn; // 0x140
-  void *unk144;
-  void *unk148;
-  unsigned char pad14c[0x164 - 0x14c];
+  u8 pad_138[0x140 - 0x138];
+  struct NUGSCN_s *current_gscn; // 0x140
+  void *unk144;                  // 0x144
+  void *unk148;                  // 0x148
+  u8 pad_14c[0x164 - 0x14c];
   unsigned char scene_progress[0x2800]; // 0x164
   void *terrain;                        // 0x2964
-  unsigned char pad2968[0x2978 - 0x2968];
+  u8 pad_2968[0x2978 - 0x2968];
   void *icons_scene; // 0x2978
-  unsigned char pad297c[0x29d0 - 0x297c];
+  u8 pad_297c[0x29d0 - 0x297c];
   APIOBJECTSYS_s *object_sys; // 0x29d0
   u8 room_visibility_flag;    // 0x29d4
   u8 rooms_visible[0x100];    // 0x29d5
-  unsigned char pad2ad5[3];
+  u8 pad_2ad5[0x2ad8 - 0x2ad5];
   u8 *rooms_visible_ptr; // 0x2ad8
-  i32 page_pp;           // 0x2adc
+  iptr page_pp;          // 0x2adc
   i32 page_part;         // 0x2ae0
   i32 page_anim;         // 0x2ae4
   i32 page_grass;        // 0x2ae8
-  u32 pad2aec;
+  u8 pad_2aec[0x2af0 - 0x2aec];
   struct cutsys_s *cutscene_sys; // 0x2af0
   u32 rtl_set;                   // 0x2af4
-  unsigned char pad2af8[0x47a8 - 0x2af8];
+  u8 pad_2af8[0x2b08 - 0x2af8];
+  Wall005c8350 **walls; // 0x2b08
+  u8 pad_2b0c[0x47a8 - 0x2b0c];
   struct DOOR_s *doors; // 0x47a8
   i32 door_count;       // 0x47ac
-  unsigned char pad47b0[0x51bc - 0x47b0];
+  u8 pad_47b0[0x51bc - 0x47b0];
   PORTALDOOR *portal_doors; // 0x51bc
   i32 portal_door_count;    // 0x51c0
-  unsigned char pad51c4[0x5304 - 0x51c4];
+  u8 pad_51c4[0x5304 - 0x51c4];
   i32 belt_active; // 0x5304
   u32 ripple_mtls; // 0x5308
-  unsigned char pad530c[0x5380 - 0x530c];
-  f32 unk5380;
-  f32 unk5384;
-  f32 unk5388;
-  f32 unk538c;
-  unsigned char pad5390[0x53ac - 0x5390];
+  u8 pad_530c[0x5380 - 0x530c];
+  f32 unk5380; // 0x5380
+  f32 unk5384; // 0x5384
+  f32 unk5388; // 0x5388
+  f32 unk538c; // 0x538c
+  u8 pad_5390[0x53ac - 0x5390];
   struct vufnt_s *font; // 0x53ac
-  u32 pad53b0;
+  u8 pad_53b0[0x53b4 - 0x53b0];
   LightningMtlView *lightning; // 0x53b4
-  unsigned char pad53b8[0x53c8 - 0x53b8];
+  u8 pad_53b8[0x53c8 - 0x53b8];
 } WORLDINFO;
-
-// Only the room table is evidenced (WorldInfo_UpdateRoomVisibility).
-struct WorldScene_s {
-  unsigned char pad0[0x74];
-  i32 num_rooms; // 0x74
-  u8 *rooms;     // 0x78, 0x18 bytes per room, byte 0x10 bit 2 = visible
-};
 
 i32 NuFileExists(char *name);
 
@@ -199,11 +204,11 @@ void WorldInfo_UpdateRoomVisibility(WORLDINFO *world, i32 param) {
   world->room_visibility_flag = 1;
   world->rooms_visible_ptr = vis;
   memset(vis, 0, 0x100);
-  WorldScene_s *gscn;
+  NUGSCN_s *gscn;
   i32 count;
   if (param == 0 && (gscn = world->current_gscn) != 0 &&
       (count = gscn->num_rooms) > 0) {
-    u8 *room = gscn->rooms;
+    u8 *room = gscn->rooms_78;
     u8 *out = world->rooms_visible_ptr;
     for (i32 i = 0; i < count; i++) {
       *out = (room[0x10] >> 2) & 1;
@@ -227,6 +232,8 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "cutstopinfo_unk.h"
+#include "levelload_unk.h"
 struct Line005c8350 {
   f32 x0, y0, z0, x1, y1, z1;
 };
@@ -234,36 +241,24 @@ struct Wall005c8350 {
   char pad0[8];
   Line005c8350 *line;
 };
-struct World005c8350 {
-  char pad0[0x2b08];
-  Wall005c8350 **walls;
-};
 i32 g_unk00963190 = -1;
 i32 InsideLineXZ(f32 x, f32 z, f32 x0, f32 z0, f32 x1, f32 z1);
 
 void FUN_00657270(void);
 
-struct WorldScene110 {
-  char pad0[0x110];
-  i32 f110;
-};
-struct WorldView140 {
-  char pad0[0x140];
-  WorldScene110 *scene;
-};
 extern i32 g_unk00acb764;
 void NuPortalInit(void);
 
 // FUNCTION: LEGOBATMAN 0x005c82d0
-void FUN_005c82d0(WorldView140 *w) {
-  if (w->scene != 0) {
-    if (g_unk00acb764 == 0 && w->scene->f110 == 0) {
+void FUN_005c82d0(WORLDINFO_s *w) {
+  if (w->current_gscn != 0) {
+    if (g_unk00acb764 == 0 && w->current_gscn->f110 == 0) {
       NuPortalInit();
-      NuPortalVisibility((NUGSCN_s *)w->scene);
+      NuPortalVisibility((NUGSCN_s *)w->current_gscn);
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
-    FUN_006f04f0((NUGSCN_s *)w->scene);
-    if (w->scene->f110 != 0) {
+    FUN_006f04f0((NUGSCN_s *)w->current_gscn);
+    if (w->current_gscn->f110 != 0) {
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
   }
@@ -276,7 +271,7 @@ LightningMtlView *LightningMtlView::FUN_005c8340(int a) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005c8350
-static i32 FUN_005c8350(World005c8350 *world, i32 *out, nuvec_s *in_pos, i32 a,
+static i32 FUN_005c8350(WORLDINFO_s *world, i32 *out, nuvec_s *in_pos, i32 a,
                         i32 b) {
   Wall005c8350 *wall;
   nuvec_s pos;
@@ -300,19 +295,6 @@ struct DOOR_s {
   unsigned char pad0[0xd4];
   nuvec_s pos; // 0xd4
   unsigned char pade0[0x128 - 0xe0];
-};
-
-struct CutStopInfo_unk {
-  unsigned char pad0[0xf4];
-  i16 skip_level; // 0xf4
-};
-
-struct LevelLoad_unk {
-  i16 level;
-  i16 first_level;
-  i16 second_level;
-  u8 flags; // 0x6
-  u8 pad7;
 };
 
 i32 Door_DestinationLevel(DOOR_s *door);
@@ -369,7 +351,7 @@ i32 FUN_005c8410(WORLDINFO *world) {
         if (load->first_level == load->second_level) {
           other_level = load->first_level;
         } else {
-          FUN_005c8350((World005c8350 *)world, &other_level, &position,
+          FUN_005c8350((WORLDINFO_s *)world, &other_level, &position,
                        load->first_level, load->second_level);
         }
       }
@@ -397,12 +379,6 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                        u8 green, u8 blue);
 extern i32 g_unk009cac28;
-struct StreamState00ab39d0 {
-  i32 abort;            // 0x0
-  f32 timer;            // 0x4
-  i32 target;           // 0x8
-  volatile i32 current; // 0xc
-};
 // GLOBAL: LEGOBATMAN 0x00ab39d0
 Unk_00ab39d0_s g_unk00ab39d0;
 extern LEVELDATA *LDataList;
@@ -412,7 +388,7 @@ void LevelStreaming_DrawDebugText(int idx, float time) {
   char buf[128];
   u32 r, g;
   if (g_unk009cac28 != 0 && bgGetProcActive() != 0) {
-    if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).abort != 0) {
+    if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_0 != 0) {
       NuSPrintf(buf, "Aborting ''%s''", (char *)LDataList + idx * 0x150 + 0x40);
       r = 0xff;
       g = 0;
@@ -442,18 +418,6 @@ struct LevelView005c9920 {
   char pad0[0x64];
   u32 flags; // 0x64
 };
-struct LDataView005c9920 {
-  char pad0[0xab];
-  char area; // 0xab
-  char pad0ac[0x150 - 0xac];
-};
-struct WorldView005c9920 {
-  char pad0[0x124];
-  i32 unk124; // 0x124
-  char pad128[4];
-  LevelView005c9920 *level; // 0x12c
-  AreaView005c9920 *area;   // 0x130
-};
 
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
@@ -463,12 +427,12 @@ i32 g_unk00acb6d8;
 extern i32 FUN_005fa160(i32 area);
 
 // FUNCTION: LEGOBATMAN 0x005c8820
-void LevelStreaming_DrawDebugDestination(WorldView005c9920 *world) {
+void LevelStreaming_DrawDebugDestination(WORLDINFO_s *world) {
   char buf[256];
   i32 idx;
-  if (g_unk009cac28 != 0 && ((i32)NewLData) == 0 && world->area != NULL &&
-      (world->area->flags & 8) == 0) {
-    if (FUN_005fa160(world->area->area) != 0 &&
+  if (g_unk009cac28 != 0 && ((iptr)NewLData) == 0 && world->area_130 != NULL &&
+      (world->area_130->flags & 8) == 0) {
+    if (FUN_005fa160(world->area_130->area) != 0 &&
         ((world->level->flags & 0x1000000) == 0 || g_unk00acb6d8 == 0)) {
       idx = FUN_005c8410((WORLDINFO *)world);
       if (idx != -1) {
@@ -539,25 +503,25 @@ void Unk_InlineUser_terrain_unk(f32 *v, f32 a, i32 i) {
 
 #define LOG_INFO(...)
 
-struct CustomiserOwnerView;
-struct CustOwner00612c20;
-struct Unk665f10;
-struct Unk647660Obj;
-struct Unk00648040Obj;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
 struct CSWORLD_s;
-struct CutsceneOwner_s;
+struct WORLDINFO_s;
 struct Unk007325c0Obj;
-struct ShadowObjView;
-struct BTWorld_s;
-struct Unk5e30f0World;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
+struct WORLDINFO_s;
 struct TIMER_s;
 
-i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
+i32 CustomiserEntryLoaded(WORLDINFO_s *o);
 void NuQFntDestroy(struct vufnt_s *fontp);
-void FUN_00665f10(Unk665f10 *o);
+void FUN_00665f10(WORLDINFO_s *o);
 void ClearLinkedCutSceneMusic(void *context);
-void CharacterMiniKits_Dump(Unk647660Obj *o);
-void FUN_00648040(Unk00648040Obj *o);
+void CharacterMiniKits_Dump(WORLDINFO_s *o);
+void FUN_00648040(WORLDINFO_s *o);
 void CharScenes_LevelDump(CSWORLD_s *world);
 void CutScenes_Destroy(cutsys_s *system);
 void edpartStopPage(char page);
@@ -566,10 +530,10 @@ void edgraStopPage(i8 page);
 void edgraClearPage(i8 page);
 extern "C" void edanimStopPage(i32 page);
 void FUN_0057fa50(i32 page);
-void FUN_0061e040(CutsceneOwner_s *o);
+void FUN_0061e040(WORLDINFO_s *o);
 void FUN_007329e0(int *obj, int idx);
 
-void ShadowLightSetFlag(ShadowObjView *obj);
+void ShadowLightSetFlag(WORLDINFO_s *obj);
 void GizmoPickups_SetAreaGlobals(WORLDINFO_s *world);
 extern "C" void SfxBitsCopyGlobalToGlobal(void);
 void NuSound3Update();
@@ -584,13 +548,13 @@ extern "C" void TerrainSetWallDeflectYScale(f32 scale);
 void LevObj_FixUpPlatIDs(WORLDINFO_s *scene);
 void Unk_006ece40(void);
 void FUN_00663910(void);
-void BoltSys_FixUpBoltTypes(BTWorld_s *world);
+void BoltSys_FixUpBoltTypes(WORLDINFO_s *world);
 void Doors_Init(WORLDINFO_s *world);
 void Players_InitPositions(WORLDINFO_s *world);
 void ClearGameObjects(APIOBJECTSYS_s *api_object_sys);
-void FUN_005edf00(BTWorld_s *world);
+void FUN_005edf00(WORLDINFO_s *world);
 i32 rtlResetDynamic(void);
-void SetPartRTLSet(u32 rtl_set);
+void SetPartRTLSet(uptr rtl_set);
 void FUN_005f98d0(char *obj);
 void MenuReset(void);
 void InitGameObjectLights(void);
@@ -656,17 +620,17 @@ void WorldInfo_Init(WORLDINFO *world) {
   world->reset_flags = 0;
   g_unk00a94738 = 0.0f;
   g_unk00a9637c = 0;
-  (*(i32 *)&script_spline_selected) = 0;
+  (*(iptr *)&script_spline_selected) = 0;
   if (world->current_level != NULL) {
     g_unk00a94738 = world->current_level->char_clip_dist;
   }
   if (g_unk009cced4 == 0) {
     world->object_sys = g_unk009cced0;
   }
-  if ((i32)world->current_level == ((i32)TITLES_LDATA)) {
+  if ((iptr)world->current_level == ((iptr)TITLES_LDATA)) {
     world->current_level->shadowtype = 2;
   }
-  ShadowLightSetFlag((ShadowObjView *)world);
+  ShadowLightSetFlag((WORLDINFO_s *)world);
   GizmoPickups_SetAreaGlobals(world);
   SfxBitsCopyGlobalToGlobal();
   SetLevelSfxBits((WORLDINFO_s *)world);
@@ -712,16 +676,16 @@ void WorldInfo_Init(WORLDINFO *world) {
     world->level_progress->flags |= 1;
   }
   FUN_00663910();
-  if (((i32)BoltSys) != 0) {
-    BoltSys_FixUpBoltTypes((BTWorld_s *)world);
+  if (((iptr)BoltSys) != 0) {
+    BoltSys_FixUpBoltTypes((WORLDINFO_s *)world);
   }
   Doors_Init(world);
   Players_InitPositions(world);
   (*(void **)&Obj) = (GameObject_s *)(world->object_sys->objects);
   ClearGameObjects(world->object_sys);
-  FUN_005e30f0((Unk5e30f0World *)world, &world->giz_buffer,
+  FUN_005e30f0((WORLDINFO_s *)world, &world->giz_buffer,
                &world->giz_buffer_end);
-  FUN_005edf00((BTWorld_s *)world);
+  FUN_005edf00((WORLDINFO_s *)world);
   Players_Init();
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
@@ -766,8 +730,8 @@ void WorldInfo_Init(WORLDINFO *world) {
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
   }
-  if (((i32)PrevLevelData) != 0 && (world->current_level->flags & 0xe0) == 0) {
-    (*(i32 *)&PrevLevelData) = 0;
+  if (((iptr)PrevLevelData) != 0 && (world->current_level->flags & 0xe0) == 0) {
+    (*(iptr *)&PrevLevelData) = 0;
   }
   ResetTimer(&LevelTimer, 0.0f);
   if ((world->current_level->flags & 0xe0) == 0) {
@@ -796,8 +760,8 @@ void WorldInfo_Dump(WORLDINFO *world) {
   if (world->unk110 == 0) {
     return;
   }
-  if (CustomiserEntryLoaded((CustomiserOwnerView *)world)) {
-    FUN_00612c20((CustOwner00612c20 *)world);
+  if (CustomiserEntryLoaded((WORLDINFO_s *)world)) {
+    FUN_00612c20((WORLDINFO_s *)world);
   }
   InteractiveDisplayManager::DumpLevel(world);
   if (world->current_level != NULL) {
@@ -811,14 +775,14 @@ void WorldInfo_Dump(WORLDINFO *world) {
     NuQFntDestroy(world->font);
     world->font = NULL;
   }
-  FUN_00665f10((Unk665f10 *)world);
+  FUN_00665f10((WORLDINFO_s *)world);
   if (world->cutscene_sys != NULL) {
     for (i32 i = 0; i < world->cutscene_sys->count; ++i) {
       ClearLinkedCutSceneMusic(world->cutscene_sys->records[i]->instance);
     }
   }
-  CharacterMiniKits_Dump((Unk647660Obj *)world);
-  FUN_00648040((Unk00648040Obj *)world);
+  CharacterMiniKits_Dump((WORLDINFO_s *)world);
+  FUN_00648040((WORLDINFO_s *)world);
   CharScenes_LevelDump((CSWORLD_s *)world);
   CutScenes_Destroy(world->cutscene_sys);
   if (world->icons_scene != NULL) {
@@ -841,7 +805,7 @@ void WorldInfo_Dump(WORLDINFO *world) {
     edanimStopPage(world->page_anim);
     FUN_0057fa50(world->page_anim);
   }
-  FUN_0061e040((CutsceneOwner_s *)world);
+  FUN_0061e040((WORLDINFO_s *)world);
   if (g_unk00940f40 == 0) {
     for (i32 i = 2; i < 8; ++i) {
       if (((i32 *)&g_unk00a0fa1c)[i] != 0) {
@@ -899,13 +863,13 @@ i32 FUN_005c9620(WORLDINFO *world, i32 level_index) {
       WorldInfo_Dump(other);
     }
   }
-  u32 start = world->buffer_start;
+  uptr start = world->buffer_start;
   void *end = world->giz_buffer_end;
   memset(world, 0, sizeof(*world));
   world->giz_buffer_end = end;
   world->buffer_start = start;
   world->giz_buffer = start;
-  i32 buffer_size = (i32)end - (i32)start;
+  i32 buffer_size = (iptr)end - (iptr)start;
   if (buffer_size > 0) {
     memset((void *)start, 0, buffer_size);
   }
@@ -949,7 +913,7 @@ volatile i32 g_unk009608a8 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005c9800
 void WorldInfo_ClearAllIfScreenFaded(void) {
-  if (((i32)LastLData) == ((i32)TITLES_LDATA) || g_unk009cae34 != 0 ||
+  if (((iptr)LastLData) == ((iptr)TITLES_LDATA) || g_unk009cae34 != 0 ||
       g_unk009629c4 != g_unk00aca34c || g_unk00940f40 == 0) {
     FUN_005c9620(WorldInfo, -1);
     FUN_005c9620(&WorldInfo[1], -1);
@@ -973,15 +937,14 @@ void FUN_005c9860(i32) {
   } else {
     LWORLD = &WorldInfo[0];
   }
-  if (FUN_005c9620(LWORLD, (*(StreamState00ab39d0 *)&g_unk00ab39d0).target) !=
-      0) {
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).current =
-        (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
+  if (FUN_005c9620(LWORLD, (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8) != 0) {
+    (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c =
+        (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8;
     WorldInfo_Load(LWORLD);
   }
-  (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = -1;
-  if (*(i32 *)((char *)LWORLD + 0x114) != 0) {
-    (*(int *)&g_unk009608a8) = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
+  (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c = -1;
+  if (LWORLD->loaded != 0) {
+    (*(int *)&g_unk009608a8) = (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8;
   }
 }
 
@@ -995,11 +958,11 @@ struct BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size);
 void Unk_00719d90Set(i32 v);
 
 // FUNCTION: LEGOBATMAN 0x005c9920
-void FUN_005c9920(WorldView005c9920 *w) {
+void FUN_005c9920(WORLDINFO_s *w) {
   if (g_unk009cac38 != 0 || g_unk00940f40 == 0) {
     return;
   }
-  AreaView005c9920 *area = w->area;
+  AreaView005c9920 *area = w->area_130;
   if (area == NULL) {
     return;
   }
@@ -1009,10 +972,10 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if (FUN_005fa160(area->area) == 0) {
     return;
   }
-  if (((i32)NewLData) != 0) {
+  if (((iptr)NewLData) != 0) {
     return;
   }
-  if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
+  if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
     return;
   }
   if ((w->level->flags & 0x1000000) != 0 && g_unk00acb6d8 != 0) {
@@ -1022,23 +985,23 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if (g_unk00ab39e4 == 0) {
     g_unk0096089c = FUN_005c8410((WORLDINFO *)w);
   }
-  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current == -1 &&
-      bgGetProcActive() == 0 && g_unk0096089c != -1 &&
+  if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c == -1 && bgGetProcActive() == 0 &&
+      g_unk0096089c != -1 &&
       g_unk0096089c != WorldInfo_OtherLevel((WORLDINFO *)w) &&
-      ((LDataView005c9920 *)LDataList)[g_unk0096089c].area == w->unk124) {
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).timer = 0.0f;
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = g_unk0096089c;
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).target = g_unk0096089c;
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).abort = 0;
+      ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->area_index) {
+    (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_4 = 0.0f;
+    (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c = g_unk0096089c;
+    (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8 = g_unk0096089c;
+    (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_0 = 0;
     bgPostRequest((void *)FUN_005c9860, NULL, NULL, NULL);
     return;
   }
-  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current != -1 &&
-      bgGetProcActive() != 0 && g_unk0096089c != -1 &&
-      g_unk0096089c != (*(StreamState00ab39d0 *)&g_unk00ab39d0).current &&
-      ((LDataView005c9920 *)LDataList)[g_unk0096089c].area == w->unk124) {
+  if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c != -1 && bgGetProcActive() != 0 &&
+      g_unk0096089c != -1 &&
+      g_unk0096089c != (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c &&
+      ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->area_index) {
     Unk_00719d90Set(1);
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).abort = 1;
+    (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_0 = 1;
   }
 }
 

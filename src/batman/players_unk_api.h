@@ -10,7 +10,7 @@ struct GIZFLOW_s;
 struct GIZMOSYS_s;
 struct GIZMO_s;
 struct GameObject_s;
-struct Unk43eab0Obj;
+struct GameObject_s;
 struct nugscn_s;
 struct nuhspecial_s;
 struct nuvec_s;
@@ -18,7 +18,7 @@ struct nuvec_s;
 void SetKillPartMom(nuvec_s *momentum);
 void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
                f32 vertical_scale, i32 use_reset_velocity, u16 *angle, f32 amp);
-void FUN_0043eab0(Unk43eab0Obj *o, i32 a, f32 f);
+void FUN_0043eab0(GameObject_s *o, i32 a, f32 f);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
               i32 flags, i32 probe, i32 ignored);
 i32 GizmoGetTypeIDByName(GIZMOSYS_s *gizmo_sys, char *name);
@@ -34,7 +34,8 @@ i32 GizmoSys_BoltHitPlat(GIZMOSYS_s *gizmo_sys, void *world, BOLT_s *bolt,
 i32 Gizmo_FindNuSpecial(nugscn_s *scene, nuhspecial_s *special, char *name,
                         i32 flags, GIZMOSYS_s *gizmo_sys, char *prefix,
                         char *suffix);
-void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW_s *giz_flow,
+struct GIZFLOW;
+void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW *giz_flow,
                        WORLDINFO_s *world);
 void GizmoActivateReverse(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 reverse,
                           i32 visibility, i32 c);
@@ -43,8 +44,8 @@ void Player_ClearContext(GameObject_s *object, i32 mode);
 void Player_ResetContexts(GameObject_s *object);
 void SetPlayerControl(GameObject_s *object, i32 on);
 i32 MovingBackwards(GameObject_s *object);
-void PushAway(nuvec_s *position, f32 radius, i32 minimum, i32 maximum,
-              i32 object_, i32 excluded, i32 excluded_count,
+void PushAway(nuvec_s *position, f32 radius, iptr minimum, iptr maximum,
+              iptr object_, iptr excluded, i32 excluded_count,
               f32 speed_multiplier, i32 flags);
 i32 Players_BothActive(void);
 i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144,

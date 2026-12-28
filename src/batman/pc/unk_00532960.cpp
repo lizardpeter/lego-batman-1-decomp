@@ -132,12 +132,8 @@ struct Unk_00532a20_s {
 // FUNCTION: LEGOBATMAN 0x00532a20
 void Unk_00532a20_s::Set(i32 v) { value = v; }
 
-struct NUTIME_ {
-  u32 low;
-  i32 high;
-};
 // GLOBAL: LEGOBATMAN 0x009d6d0c
-NUTIME_ g_unk009d6d0c;
+nutime_s g_unk009d6d0c;
 extern "C" void oaStartBenchmark();
 extern "C" void oaEndBenchmark();
 
@@ -155,8 +151,8 @@ void FUN_00532a50() {
 
 // FUNCTION: LEGOBATMAN 0x00532a60
 f32 FUN_00532a60() {
-  NUTIME_ now;
-  NUTIME_ diff;
+  nutime_s now;
+  nutime_s diff;
   NuTimeGet((nutime_s *)&now);
   NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
   return NuTimeSeconds((nutime_s *)&diff);
@@ -420,8 +416,8 @@ void FUN_00533300() {
 
 // FUNCTION: LEGOBATMAN 0x00533310
 f32 FUN_00533310() {
-  NUTIME_ now;
-  NUTIME_ diff;
+  nutime_s now;
+  nutime_s diff;
   NuTimeGet((nutime_s *)&now);
   NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
   return NuTimeSeconds((nutime_s *)&diff);
@@ -482,8 +478,8 @@ void RunCommandLoop() {
 
 // FUNCTION: LEGOBATMAN 0x00533400
 void FUN_00533400() {
-  NUTIME_ now;
-  NUTIME_ diff;
+  nutime_s now;
+  nutime_s diff;
   NuTimeGet((nutime_s *)&now);
   NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
   oaDisplayFrame(NuTimeSeconds((nutime_s *)&diff));
@@ -494,8 +490,8 @@ void Unk_00533440(void) { OpenAutomate::RunCommandLoop(); }
 
 // FUNCTION: LEGOBATMAN 0x00533450
 void FUN_00533450() {
-  NUTIME_ now;
-  NUTIME_ diff;
+  nutime_s now;
+  nutime_s diff;
   NuTimeGet((nutime_s *)&now);
   NuTimeSub((nutime_s *)&diff, (nutime_s *)&now, (nutime_s *)&g_unk009d6d0c);
   oaDisplayFrame(NuTimeSeconds((nutime_s *)&diff));

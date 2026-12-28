@@ -36,7 +36,7 @@ i32 edSpline_GetSplineType(WORLDINFO_s *p_, i32 i) {
 
 struct WORLDINFO_s;
 // FUNCTION: LEGOBATMAN 0x0065e6c0
-i32 edSpline_GetSplinePtr(WORLDINFO_s *p_, i32 i) {
+iptr edSpline_GetSplinePtr(WORLDINFO_s *p_, i32 i) {
   char *p = (char *)p_;
   return *(i32 *)(*(char **)(p + 0x481c) + i * 24);
 }
@@ -72,11 +72,12 @@ struct VtxSet0065e720 {
 };
 
 struct SpecialObj0065e720 {
-  VtxSet0065e720 *src;
-  VtxSet0065e720 *dst;
-  char special[12];
-  i16 index;
-  i16 pad16;
+  VtxSet0065e720 *src; // 0x0
+  VtxSet0065e720 *dst; // 0x4
+  char special[12];    // 0x8
+  i16 index;           // 0x14
+  u8 f_16;             // 0x16
+  u8 pad_17[0x18 - 0x17];
 };
 
 // FUNCTION: LEGOBATMAN 0x0065e720
@@ -96,12 +97,19 @@ union variptr_u;
 struct nugscn_s;
 struct nuhspecial_s;
 
+struct Unk0065ecb0Slot;
 struct WORLDINFO_s {
-  char pad0[0x140];
-  nugscn_s *scene;
-  char pad144[0x481c - 0x144];
-  SpecialObj0065e720 *splines;
-  i32 spline_count;
+  char pad0[0x140]; // 0x0
+  union {
+    nugscn_s *scene; // 0x140
+    void *scene_140; // 0x140
+  };
+  u8 pad_144[0x481c - 0x144];
+  union {
+    SpecialObj0065e720 *splines; // 0x481c
+    Unk0065ecb0Slot *slots;      // 0x481c
+  };
+  i32 spline_count; // 0x4820
 };
 
 extern "C" void EdFileSetMedia(i32 media);
@@ -112,7 +120,7 @@ extern "C" f32 EdFileReadFloat(void);
 extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" char EdFileReadChar(void);
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 
 // GLOBAL: LEGOBATMAN 0x00967964
 char *g_unk00967964 = "EDSPLINE v. ";
@@ -258,21 +266,13 @@ struct Unk0065ecb0Slot {
   char pad4[0x14];
 };
 
-struct Unk0065ecb0Owner {
-  char pad0[0x140];
-  void *scene;
-  char pad144[0x4818 - 0x144 + 4];
-  Unk0065ecb0Slot *slots;
-  i32 slot_count;
-};
-
 // FUNCTION: LEGOBATMAN 0x0065ecb0
 void *edSpline_SplineFind(WORLDINFO_s *owner_, char *name) {
-  Unk0065ecb0Owner *owner = (Unk0065ecb0Owner *)owner_;
-  void *scene = owner->scene;
+  WORLDINFO_s *owner = (WORLDINFO_s *)owner_;
+  void *scene = owner->scene_140;
   i32 i;
   if (owner->slots != 0) {
-    for (i = 0; i < owner->slot_count; i++) {
+    for (i = 0; i < owner->spline_count; i++) {
       if (NuStrICmp(owner->slots[i].item->name, name) == 0) {
         return owner->slots[i].item;
       }
@@ -286,12 +286,14 @@ void *edSpline_SplineFind(WORLDINFO_s *owner_, char *name) {
 
 // FUNCTION: LEGOBATMAN 0x0065ed40
 void FUN_0065ed40(char *obj) {
-  char *e = *(char **)(obj + 0x481c);
+  char *e = *(char **)&((WORLDINFO_s *)obj)->slots;
   if (e != 0) {
-    for (int i = 0; i < *(int *)(obj + 0x4820); i++) {
-      if (NuSpecialExistsFn((nuhspecial_s *)(e + 8))) {
-        char *anim = (char *)NuSpecialGetInstAnim((nuhspecial_s *)(e + 8));
-        if ((*(u8 *)(e + 0x16) & 1) ||
+    for (int i = 0; i < ((WORLDINFO_s *)obj)->spline_count; i++) {
+      if (NuSpecialExistsFn(
+              (nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0])) {
+        char *anim = (char *)NuSpecialGetInstAnim(
+            (nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0]);
+        if ((((SpecialObj0065e720 *)e)->f_16 & 1) ||
             (anim != 0 && (*(u8 *)(anim + 0x50) & 1))) {
           edSpline_UpdateFromOffset((SpecialObj0065e720 *)e);
         }
@@ -439,7 +441,7 @@ void FUN_0065efe0(Unk65efe0Obj *obj) {
           v[1].y = ((u32 *)p)[1];
           v[1].z = ((u32 *)p)[2];
           v[1].color = 0xffffffff;
-          NuRndrLine3d((RndrVtx3d_s *)v, 0, 0);
+          NuRndrLine3d((Unk71dce0Vtx *)v, 0, 0);
           v[0] = v[1];
         }
       } while (n != 0);
@@ -481,7 +483,7 @@ void FUN_0065f0d0(char *obj) {
         v[1].y = ((u32 *)p)[1];
         v[1].z = ((u32 *)p)[2];
         v[1].color = 0xffffffff;
-        NuRndrLine3d((RndrVtx3d_s *)v, 0, 0);
+        NuRndrLine3d((Unk71dce0Vtx *)v, 0, 0);
         v[0] = v[1];
       }
     }
@@ -608,7 +610,7 @@ struct Unk65f4b0Entry {
 // and the table entry (NULL for the extra list).
 void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,
                    i32 mode, void **outEntry) {
-  char *obj = *(char **)(ctx + 0x140);
+  char *obj = *(char **)&((WORLDINFO_s *)ctx)->scene;
   void *winner = 0;
   char *winnerEntry = 0;
   nuvec_s winnerPt;
@@ -619,17 +621,18 @@ void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,
   }
   f32 bestDist = 1000000000.0f;
   i32 n = *(i32 *)(obj + 0x30);
-  if (*(Unk65f4b0Entry **)(ctx + 0x481c) != 0) {
-    for (i32 k = 0; k < *(i32 *)(ctx + 0x4820); k++) {
+  if (*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots != 0) {
+    for (i32 k = 0; k < ((WORLDINFO_s *)ctx)->spline_count; k++) {
       if (mode == g_unk00967968 ||
-          mode == (*(Unk65f4b0Entry **)(ctx + 0x481c))[k].id) {
-        void *path = (*(Unk65f4b0Entry **)(ctx + 0x481c))[k].path;
+          mode == (*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k].id) {
+        void *path = (*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k].path;
         d = FUN_0065f200(path, pos, (nuvec_s *)&pt, 0, 0, 0, 0, 0);
         if (d < bestDist) {
           bestDist = d;
           winnerPt = pt;
           winner = path;
-          winnerEntry = (char *)&(*(Unk65f4b0Entry **)(ctx + 0x481c))[k];
+          winnerEntry =
+              (char *)&(*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k];
         }
       }
     }

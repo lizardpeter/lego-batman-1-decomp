@@ -23,33 +23,11 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "fade_unk.h"
-
-// Mac: FadeSystem; starts with the FADEINFO_s handed to every fade.
-struct FadeSystem : FADEINFO_s {
-  void Init();
-  void Draw();
-  void SetStage(char stage);
-  i32 AddFade(FadeBase *fade);
-  i32 SetFade(FADETYPE const &type, u32 frames);
-  void Update();
-
-  FadeBase *fades[7]; // 0x14
-  i32 current;        // 0x30
-  i32 i34;            // 0x34
-};
+#include "../batman/worldinfo_unk.h"
+#include "../nu2api/nu3d/numtl.h"
+#include "../batman/leveldata_unk.h"
 
 struct nuvec_s;
-
-// Raw view of the current area (((FDWORLD_s *)WORLD) + 0x12c).
-struct FDAREA_s {
-  u8 pad00[0x64];
-  u32 flags; // 0x64
-};
-
-struct FDWORLD_s {
-  u8 pad000[0x12c];
-  FDAREA_s *area; // 0x12c
-};
 
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -72,12 +50,6 @@ void DrawStillScreen(i32 a);
 extern "C" void DrawPauseScreenWipe(void);
 
 struct numtl_s;
-
-// numtl_s view: the alpha the cross fade writes.
-struct FDMTL_s {
-  u8 pad00[0x70];
-  f32 alpha; // 0x70
-};
 
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene();
@@ -127,24 +99,25 @@ void SetFramesToWait(u32 frames) { FRAMES_TO_WAIT = frames; }
 
 // FUNCTION: LEGOBATMAN 0x00670d30
 void FadeSystem_PlayWipeSfx() {
-  FDAREA_s *area = ((FDWORLD_s *)WORLD)->area;
-  if (((FDWORLD_s *)WORLD)->area == 0)
+  LEVELDATA_s *area = ((WORLDINFO_s *)WORLD)->current_level;
+  if (((WORLDINFO_s *)WORLD)->current_level == 0)
     return;
-  if ((((FDWORLD_s *)WORLD)->area->flags & 0x1000000) && g_unk00acb070 != 0)
+  if ((((WORLDINFO_s *)WORLD)->current_level->flags & 0x1000000) &&
+      g_unk00acb070 != 0)
     return;
   if (CUTSTOPGAME != 0)
     return;
-  if (((FDWORLD_s *)WORLD)->area->flags & 0xe0)
+  if (((WORLDINFO_s *)WORLD)->current_level->flags & 0xe0)
     return;
-  if (((FDWORLD_s *)WORLD)->area == ((FDAREA_s *)TITLES_LDATA))
+  if (((WORLDINFO_s *)WORLD)->current_level == ((LEVELDATA_s *)TITLES_LDATA))
     return;
   GameAudio_PlaySfx(0x40, 0, 0, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00670d80
 void DrawStillScreenWithAlpha(i32 clear, f32 alpha) {
-  FDMTL_s *mtl = (FDMTL_s *)GetPauseRndrMtl();
-  mtl->alpha = alpha;
+  numtl_s *mtl = (numtl_s *)GetPauseRndrMtl();
+  mtl->opacity = alpha;
   NuRndrBeginScene(1);
   if (clear != 0)
     NuRndrClear(0x500, 0, 1.0f);
@@ -311,10 +284,10 @@ void StillScreenWipe::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 1.0f;
     info->rate = 2.0f;
-    if (g_unk00a97d6c.f_34)
+    if (g_unk00a97d6c.i34)
       NeedScreenGrab(1);
     else
-      g_unk00a97d6c.f_34 = 1;
+      g_unk00a97d6c.i34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
   do {
@@ -354,10 +327,10 @@ void CrossFade::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 1.0f;
     info->rate = 2.0f;
-    if (g_unk00a97d6c.f_34)
+    if (g_unk00a97d6c.i34)
       NeedScreenGrab(1);
     else
-      g_unk00a97d6c.f_34 = 1;
+      g_unk00a97d6c.i34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
   do {
@@ -400,10 +373,10 @@ void BlackCrossFade::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 0.0f;
     info->rate = 2.0f;
-    if (g_unk00a97d6c.f_34)
+    if (g_unk00a97d6c.i34)
       NeedScreenGrab(1);
     else
-      g_unk00a97d6c.f_34 = 1;
+      g_unk00a97d6c.i34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
 }
@@ -477,7 +450,7 @@ void StillScreen::DrawFade() {
 
 // FUNCTION: LEGOBATMAN 0x006716d0
 void DrawSpinScreen(i32 clear, f32 t) {
-  FDMTL_s *mtl = (FDMTL_s *)GetPauseRndrMtl();
+  numtl_s *mtl = (numtl_s *)GetPauseRndrMtl();
   NuRndrBeginScene(1);
   if (clear != 0)
     NuRndrClear(0x500, 0, 1.0f);
@@ -513,7 +486,7 @@ void DrawSpinScreen(i32 clear, f32 t) {
     pos[7] = (i32)((f32)(x + w) * sn + (f32)(y + h) * c + 112.0);
     for (i32 k = 0; k < 8; k++)
       pos[k] <<= 4;
-    mtl->alpha = 1.0f - (f32)i * 0.1f;
+    mtl->opacity = 1.0f - (f32)i * 0.1f;
     FUN_0071b8c0(pos, uv, 4, ((0x80u / i) << 24) | 0x808080, mtl);
   }
   NuRndrEndScene();
@@ -533,10 +506,10 @@ void SpinWipe::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 0.0f;
     info->rate = 1.0f / SPINFADETIME;
-    if (g_unk00a97d6c.f_34)
+    if (g_unk00a97d6c.i34)
       NeedScreenGrab(1);
     else
-      g_unk00a97d6c.f_34 = 1;
+      g_unk00a97d6c.i34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
   do {

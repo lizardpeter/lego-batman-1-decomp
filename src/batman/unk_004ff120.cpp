@@ -57,78 +57,42 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizmoblowup_unk.h"
+#include "worldinfo_unk.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
+#include "unk4b5f50mid.h"
+#include "drawbeamp8.h"
+#include "../gameapi/gameanim_unk.h"
 #include <stddef.h>
 
-struct TfGameCharData {
-  char pad0[0x13c];
-  u32 flags_13c;
-};
-struct TfCharData {
-  char pad0[0x24];
-  TfGameCharData *game_character;
-};
-struct TfObject {
-  char pad0[0x54];
-  TfCharData *character_data;
-  char pad58[0x1fc - 0x58];
-  u32 flags_1fc;
-  char pad200[0x257 - 0x200];
-  char dead;
-  char pad258[0xb64 - 0x258];
-  void *glow_object;
-  f32 glow_radius_unused;
-  f32 glow_alpha;
-  char pad_tail[0x1648 - 0xb70];
-};
-
-struct Unk4fff00Obj {
-  char pad0[0xb58];
-  nuvec_s v58;
-  i32 i64;
-  char pad68[0xb6c - 0xb68];
-  f32 f6c;
-  char pad70[0xb78 - 0xb70];
-  f32 f78;
-  char pad7c[0xb83 - 0xb7c];
-  u8 b83;
-};
-
+struct GAMEANIMSET_s;
 struct FzItem {
-  char pad0[0x28];
-  nuvec_s pos;
-  struct {
-    char pad0[0x18];
-    i32 f18;
-  } *f34;
-  char pad38[0x94 - 0x38];
-  u8 f94;
-  char pad95[0xc8 - 0x95];
-  u32 flags;
-  char padcc[0xcc - 0xcc];
+  u8 pad_0[0x28 - 0x0];
+  nuvec_s pos; // 0x28
+  union {
+    struct {
+      char pad0[0x18];
+      i32 f18;
+    } *f34;             // 0x34
+    GAMEANIMSET_s *set; // 0x34
+  };
+  u8 pad_38[0x6c - 0x38];
+  f32 f6c; // 0x6c
+  u8 pad_70[0x94 - 0x70];
+  u8 f94; // 0x94
+  u8 pad_95[0x98 - 0x95];
+  u32 f98; // 0x98
+  u8 pad_9c[0xc8 - 0x9c];
+  u32 flags; // 0xc8
 };
 struct FzList {
   FzItem *items;
   char pad4[4];
   u16 count;
 };
-struct FzWorld {
-  char pad0[0x47b4];
-  FzList *list;
-};
 struct FzChar {
   char pad0[0x237];
   u8 f237;
-};
-struct FzObj {
-  char pad0[0x54];
-  struct {
-    char pad0[0x24];
-    FzChar *ch;
-  } *f54;
-  char pad58[0x5a - 0x58];
-  u16 f5a;
-  char pad5c[0x80 - 0x5c];
-  nuvec_s v80;
 };
 signed char g_unk009ce749;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
@@ -136,29 +100,13 @@ extern nuvec_s v001;
 // GLOBAL: LEGOBATMAN 0x009451c8
 i16 g_unk009451c8 = 4096;
 
-struct Tf450Item {
-  char pad0[0x58];
-  nuvec_s pos;
-  char pad64[0xa0 - 0x64];
-  u32 flags;
-  u8 fa4;
-  char pada5[0x122 - 0xa5];
-  u16 f122_0 : 1;
-  u16 layer : 2;
-  char pad124[0x12c - 0x124];
-};
-struct Tf450World {
-  char pad0[0x5228];
-  i32 count;
-  char pad522c[4];
-  Tf450Item *items;
-};
+struct Unk4b5f50Mid;
 
 // FUNCTION: LEGOBATMAN 0x004ff450
-static Tf450Item *FUN_004ff450(FzObj *obj, Tf450World *world, f32 *range,
-                               f32 radius) {
-  Tf450Item *found;
-  Tf450Item *item;
+static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world,
+                                   f32 *range, f32 radius) {
+  GIZMOBLOWUP_s *found;
+  GIZMOBLOWUP_s *item;
   nuvec_s dir;
   nuvec_s d;
   nuvec_s lo;
@@ -169,24 +117,25 @@ static Tf450Item *FUN_004ff450(FzObj *obj, Tf450World *world, f32 *range,
   if (range == 0) {
     return 0;
   }
-  item = world->items;
-  NuVecRotateY(&dir, &v001, obj->f5a);
+  item = world->gizmo_blowups;
+  NuVecRotateY(&dir, &v001, obj->move_angle);
   if (item != 0) {
-    NuVecRotateY(&dir, &v001, obj->f5a);
+    NuVecRotateY(&dir, &v001, obj->move_angle);
     lo.x = obj->v80.x - radius;
     lo.y = obj->v80.y - radius;
     lo.z = obj->v80.z - radius;
     hi.x = radius + obj->v80.x;
     hi.y = obj->v80.y + radius;
     hi.z = radius + obj->v80.z;
-    for (i = 0; i < world->count; i++) {
+    for (i = 0; i < world->gizmo_blowup_count; i++) {
       if ((item->flags & 1) == 0 && (item->flags & 0x800000) != 0 &&
-          (item->flags & 0x8000) != 0 && (item->fa4 & 0x10) != 0 &&
-          (item->layer == 0 || item->layer == obj->f54->ch->f237) &&
-          !(item->pos.x < lo.x) && !(item->pos.x > hi.x) &&
-          !(item->pos.z < lo.z) && !(item->pos.z > hi.z) &&
-          !(item->pos.y < lo.y) && !(item->pos.y > hi.y)) {
-        dist = NuVecDistSqr(&item->pos, &obj->v80, &d);
+          (item->flags & 0x8000) != 0 && (item->ba4 & 0x10) != 0 &&
+          (item->transform_type == 0 ||
+           item->transform_type == obj->f54_54______->ch->f237) &&
+          !(item->mid_position.x < lo.x) && !(item->mid_position.x > hi.x) &&
+          !(item->mid_position.z < lo.z) && !(item->mid_position.z > hi.z) &&
+          !(item->mid_position.y < lo.y) && !(item->mid_position.y > hi.y)) {
+        dist = NuVecDistSqr(&item->mid_position, &obj->v80, &d);
         if (dist < *range) {
           if (d.x * dir.x + d.z * dir.z > 0.0) {
             *range = dist;
@@ -201,8 +150,9 @@ static Tf450Item *FUN_004ff450(FzObj *obj, Tf450World *world, f32 *range,
 }
 
 // FUNCTION: LEGOBATMAN 0x004ff6d0
-static FzItem *Transform_FindFreezeObstacleTarget(FzObj *obj, FzWorld *world,
-                                                  f32 *out, f32 radius) {
+static FzItem *Transform_FindFreezeObstacleTarget(GameObject_s *obj,
+                                                  WORLDINFO_s *world, f32 *out,
+                                                  f32 radius) {
   FzItem *found;
   FzItem *item;
   nuvec_s d;
@@ -217,8 +167,8 @@ static FzItem *Transform_FindFreezeObstacleTarget(FzObj *obj, FzWorld *world,
     return 0;
   }
   radius = *out;
-  item = world->list->items;
-  NuVecRotateY(&dir, &v001, obj->f5a);
+  item = world->list_47b4->items;
+  NuVecRotateY(&dir, &v001, obj->move_angle);
   NuVecNorm(&dir, &dir);
   i = 0;
   lo.x = obj->v80.x - radius;
@@ -227,14 +177,14 @@ static FzItem *Transform_FindFreezeObstacleTarget(FzObj *obj, FzWorld *world,
   hi.x = radius + obj->v80.x;
   hi.y = obj->v80.y + radius;
   hi.z = radius + obj->v80.z;
-  if (world->list->count > 0) {
+  if (world->list_47b4->count > 0) {
     do {
       if ((item->flags & 1) != 0 && (item->flags & 2) != 0 &&
-          (item->f94 & 2) != 0 && obj->f54->ch->f237 == g_unk009ce749 &&
-          item->f34->f18 != 2 && !(item->pos.x < lo.x) &&
-          !(item->pos.x > hi.x) && !(item->pos.z < lo.z) &&
-          !(item->pos.z > hi.z) && !(item->pos.y < lo.y) &&
-          !(item->pos.y > hi.y)) {
+          (item->f94 & 2) != 0 &&
+          obj->f54_54______->ch->f237 == g_unk009ce749 && item->f34->f18 != 2 &&
+          !(item->pos.x < lo.x) && !(item->pos.x > hi.x) &&
+          !(item->pos.z < lo.z) && !(item->pos.z > hi.z) &&
+          !(item->pos.y < lo.y) && !(item->pos.y > hi.y)) {
         dist = NuVecDistSqr(&item->pos, &obj->v80, &d);
         d.y = 0.0f;
         NuVecNorm(&d, &d);
@@ -252,27 +202,11 @@ static FzItem *Transform_FindFreezeObstacleTarget(FzObj *obj, FzWorld *world,
       }
       i++;
       item = (FzItem *)((char *)item + 0xcc);
-    } while (i < (i32)world->list->count);
+    } while (i < (i32)world->list_47b4->count);
   }
   return found;
 }
 
-struct DrawBeamP8 {
-  char pad0[0x348];
-  i32 e348;
-  char pad1[0x5dc - 0x34c];
-  i32 e5dc;
-  char pad2[0x870 - 0x5e0];
-  i32 e870;
-};
-struct DrawBeamP138 {
-  char pad0[8];
-  DrawBeamP8 *p8;
-};
-struct DrawBeamWorld {
-  char pad0[0x138];
-  DrawBeamP138 *p138;
-};
 struct DrawBeamChar {
   char pad0[0x1f0];
   i8 f1f0;
@@ -310,13 +244,13 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
-struct TdWorld;
+struct WORLDINFO_s;
 
 static __forceinline GameObject_s *PlayerOfType_004ffa50(u16 type) {
-  if (Player[0] != 0 && *(u16 *)((char *)Player[0] + 0x15b0) == type) {
+  if (Player[0] != 0 && Player[0]->s15b0 == type) {
     return Player[0];
   }
-  if (Player[1] != 0 && *(u16 *)((char *)Player[1] + 0x15b0) == type) {
+  if (Player[1] != 0 && Player[1]->s15b0 == type) {
     return Player[1];
   }
   return 0;
@@ -324,16 +258,16 @@ static __forceinline GameObject_s *PlayerOfType_004ffa50(u16 type) {
 
 // FUNCTION: LEGOBATMAN 0x004ffa50
 i32 Unk_004ffa50(u16 *action) {
-  TdWorld *world = (TdWorld *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   f32 range = 4.0f;
 
   if (*action == 0x1b7) {
     GameObject_s *p = PlayerOfType_004ffa50((u16)g_unk00936454);
     if (p != 0 && (p->b1fc & 0x80) != 0) {
-      Tf450Item *item =
-          FUN_004ff450((FzObj *)p, (Tf450World *)world, &range, 2.0f);
+      GIZMOBLOWUP_s *item =
+          FUN_004ff450((GameObject_s *)p, (WORLDINFO_s *)world, &range, 2.0f);
       FzItem *freeze = Transform_FindFreezeObstacleTarget(
-          (FzObj *)p, (FzWorld *)world, &range, 2.0f);
+          (GameObject_s *)p, (WORLDINFO_s *)world, &range, 2.0f);
       if ((item != 0 && (item->flags & 0x800000) != 0) ||
           (freeze != 0 && (freeze->flags & 1) != 0)) {
         return 1;
@@ -343,8 +277,8 @@ i32 Unk_004ffa50(u16 *action) {
   } else if (*action == 0x1b9) {
     GameObject_s *p = PlayerOfType_004ffa50(g_unk00936440);
     if (p != 0 && (p->b1fc & 0x80) != 0) {
-      Tf450Item *item =
-          FUN_004ff450((FzObj *)p, (Tf450World *)world, &range, 2.0f);
+      GIZMOBLOWUP_s *item =
+          FUN_004ff450((GameObject_s *)p, (WORLDINFO_s *)world, &range, 2.0f);
       if (item != 0 && (item->flags & 0x800000) != 0) {
         return 1;
       }
@@ -382,19 +316,19 @@ void Transform_DrawBeam(DrawBeamObj *obj, nuvec_s *target) {
     }
     NuMtxSetRotationX((numtx_s *)&m, ang + 0x4000);
     NuMtxRotateY((numtx_s *)&m, obj->f246);
-    AddVariableShotDebrisEffectTimed5(((DrawBeamWorld *)WORLD)->p138->p8->e870,
+    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->debris->eff->e870,
                                       from, &v, &v, 0x40, FRAMETIME,
                                       (numtx_s *)&m, 0, 20000, 0);
-    AddVariableShotDebrisEffectTimed5(((DrawBeamWorld *)WORLD)->p138->p8->e870,
+    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->debris->eff->e870,
                                       from, &v, &v, 0x40, FRAMETIME,
                                       (numtx_s *)&m, 0, 20000, 0);
-    AddVariableShotDebrisEffectTimed1(((DrawBeamWorld *)WORLD)->p138->p8->e5dc,
+    AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->debris->eff->e5dc,
                                       target, 0x12, FRAMETIME, 0, 0, 0);
     if (ParticlesPerSecond(3.0f, FRAMETIME) != 0) {
       PlaySfxById(GetSfxId("FreezeGun_Shoot"), target);
     }
   } else if (kind == g_unk009ce74a) {
-    AddVariableShotDebrisEffectTimed5(((DrawBeamWorld *)WORLD)->p138->p8->e348,
+    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->debris->eff->e348,
                                       from, &v, 0, 5, FRAMETIME, 0, 0, 0, 0);
     if (ParticlesPerSecond(3.0f, FRAMETIME) != 0) {
       PlaySfxById(GetSfxId("Jump"), target);
@@ -404,38 +338,24 @@ void Transform_DrawBeam(DrawBeamObj *obj, nuvec_s *target) {
 
 // FUNCTION: LEGOBATMAN 0x004fff00
 void Unk_ResetGlowState(GameObject_s *o_) {
-  Unk4fff00Obj *o = (Unk4fff00Obj *)o_;
-  if (o->b83 == 0x25 || o->b83 == 0x24) {
-    o->b83 = 0xff;
-    o->f6c = 0.0f;
-    o->v58 = g_unk00ab056c.v000_2;
-    o->f78 = 0.0f;
-    o->i64 = 0;
+  GameObject_s *o = (GameObject_s *)o_;
+  if (o->glow.glow_pending_kind == 0x25 || o->glow.glow_pending_kind == 0x24) {
+    o->glow.glow_pending_kind = 0xff;
+    o->glow.glow_alpha = 0.0f;
+    o->glow.glow_position = g_unk00ab056c.v000_2;
+    o->glow.glow_radius = 0.0f;
+    o->b64 = 0;
   }
 }
-
-struct TdEffects {
-  char pad0[0x5b4];
-  i32 snow[15];
-  i32 leaf[15];
-};
-struct TdInner {
-  char pad0[8];
-  TdEffects *effects;
-};
-struct TdWorld {
-  char pad0[0x138];
-  TdInner *inner;
-};
 
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
 extern GAMECAMERA_s *GameCam;
-struct NURAND_s;
+struct Unk_0095fd58_s;
 struct numtx_s;
 struct GAMECAMERA_s;
-struct NURAND_s;
+struct Unk_0095fd58_s;
 extern f32 FRAMETIME;
 f32 g_unk009451cc = 0.3f;
 extern f32 g_unk00ab3708;
@@ -445,7 +365,7 @@ extern signed char g_unk009ce74a;
 
 // FUNCTION: LEGOBATMAN 0x004fff70
 void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
-  TdWorld *world = (TdWorld *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   f32 d2;
   nuvec_s p;
   nuvec_s dir;
@@ -457,35 +377,37 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
   NuVecSub(&p, pos, &dir);
   if (type == g_unk009ce749) {
     if (g_unk00ab3708 < 1.0f) {
-      AddVariableShotDebrisEffectTimed1(world->inner->effects->snow[0], &p,
+      AddVariableShotDebrisEffectTimed1(world->debris->eff->snow[0], &p,
                                         (i32)((1.0f - g_unk00ab3708) * 67.0),
                                         FRAMETIME, 0, 0, 0);
     }
     if (g_unk00ab3708 > 0.0f) {
       if (flag == 0) {
-        AddVariableShotDebrisEffectTimed1(world->inner->effects->snow[5], &p,
+        AddVariableShotDebrisEffectTimed1(world->debris->eff->snow[5], &p,
                                           (i32)(g_unk00ab3708 * 60.0),
                                           FRAMETIME, 0, 0, 0);
       } else {
         AddVariableShotDebrisEffectTimed3(
-            world->inner->effects->snow[10], &p, 0,
-            (i32)(g_unk00ab3708 * 120.0), FRAMETIME,
-            (numtx_s *)(((char *)GameCam) + 0xb8), 0);
+            world->debris->eff->snow[10], &p, 0, (i32)(g_unk00ab3708 * 120.0),
+            FRAMETIME, (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
-    if (world->inner->effects->snow[0] == -1 &&
-        world->inner->effects->snow[5] == -1 &&
-        world->inner->effects->snow[10] == -1) {
+    if (world->debris->eff->snow[0] == -1 &&
+        world->debris->eff->snow[5] == -1 &&
+        world->debris->eff->snow[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+      q.x = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->x;
-      q.y = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+      q.y = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->y;
-      q.z = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+      q.z = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->z;
@@ -493,35 +415,37 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
     }
   } else if (type == g_unk009ce74a) {
     if (g_unk00ab370c < 1.0f) {
-      AddVariableShotDebrisEffectTimed1(world->inner->effects->leaf[0], &p,
+      AddVariableShotDebrisEffectTimed1(world->debris->eff->leaf[0], &p,
                                         (i32)((1.0f - g_unk00ab370c) * 14.0),
                                         FRAMETIME, 0, 0, 0);
     }
     if (g_unk00ab370c > 0.0f) {
       if (flag == 0) {
-        AddVariableShotDebrisEffectTimed1(world->inner->effects->leaf[5], &p,
+        AddVariableShotDebrisEffectTimed1(world->debris->eff->leaf[5], &p,
                                           (i32)(g_unk00ab370c * 9.0), FRAMETIME,
                                           0, 0, 0);
       } else {
         AddVariableShotDebrisEffectTimed3(
-            world->inner->effects->leaf[10], &p, 0,
-            (i32)(g_unk00ab370c * 120.0), FRAMETIME,
-            (numtx_s *)(((char *)GameCam) + 0xb8), 0);
+            world->debris->eff->leaf[10], &p, 0, (i32)(g_unk00ab370c * 120.0),
+            FRAMETIME, (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
-    if (world->inner->effects->leaf[0] == -1 &&
-        world->inner->effects->leaf[5] == -1 &&
-        world->inner->effects->leaf[10] == -1) {
+    if (world->debris->eff->leaf[0] == -1 &&
+        world->debris->eff->leaf[5] == -1 &&
+        world->debris->eff->leaf[10] == -1) {
       nuvec_s q;
-      q.x = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+      q.x = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->x;
-      q.y = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+      q.y = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->y;
-      q.z = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+      q.z = (NuFloatRand(
+                 (nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
                 0.15f +
             pos->z;
@@ -540,14 +464,14 @@ void GizmoBlowup_TransformDraw_Game(GIZMOBLOWUP_s *blowup) {
 
 // FUNCTION: LEGOBATMAN 0x005004f0
 GameObject_s *Transform_TargettedByObj(void *target) {
-  TfObject *object = (TfObject *)Obj;
+  GameObject_s *object = (GameObject_s *)Obj;
   i32 count = HIGHGAMEOBJECT;
   i32 index;
   for (index = 0; index < count; ++index, ++object) {
-    if ((object->flags_1fc & 1) && (object->flags_1fc & 0x1000) &&
-        object->dead == 0 &&
-        (object->character_data->game_character->flags_13c & 0x1000000) != 0 &&
-        object->glow_alpha > 0.0f && object->glow_object == target) {
+    if ((object->flags1fc & 1) && (object->flags1fc & 0x1000) &&
+        object->b257 == 0 &&
+        (object->character_data->cfg->flags13c & 0x1000000) != 0 &&
+        object->glow.glow_alpha > 0.0f && object->glow.glow_object == target) {
       return (GameObject_s *)object;
     }
   }
@@ -559,42 +483,16 @@ struct CHARACTERMODEL_s;
 typedef struct {
   i32 pad;
 } GIZOBSTACLE;
-typedef struct {
-  i32 pad;
-} GAMEANIMSET;
 struct Unk0062bf50;
 struct Unk0062bff0Target;
-struct Unk0062bff0Obj;
+struct GameObject_s;
 struct Unk0062c070Target;
-struct Unk0062c070Obj;
+struct GameObject_s;
 struct nupad_s;
-Unk0062c070Target *FUN_0062c070(Unk0062c070Obj *o);
+Unk0062c070Target *FUN_0062c070(GameObject_s *o);
 void Hint_SetComplete(i32 id);
-extern "C" void *memset(void *dst, int c, unsigned int n);
+extern "C" void *memset(void *dst, int c, size_t n);
 
-struct Tf590Set {
-  char pad0[0x18];
-  i32 f18;
-};
-struct Tf590Obstacle {
-  char pad0[0x28];
-  nuvec_s v28;
-  Tf590Set *set;
-  char pad38[0x6c - 0x38];
-  f32 f6c;
-  char pad70[0x98 - 0x70];
-  u32 f98;
-};
-struct Tf590Item {
-  char pad0[0x58];
-  nuvec_s v58;
-  char pad64[0xb4 - 0x64];
-  f32 fb4;
-  char padb8[0x122 - 0xb8];
-  u8 f122;
-  char pad123[0x128 - 0x123];
-  f32 f128;
-};
 struct Tf590Anim {
   char pad0[4];
   u8 flags;
@@ -605,137 +503,89 @@ struct Tf590Char {
   char pad140[0x237 - 0x140];
   u8 f237;
 };
-struct Tf590Obj {
-  char pad0[8];
-  u32 packet[1];
-  char pad0c[0x50 - 0xc];
-  struct {
-    char pad0[8];
-    Tf590Anim **anims;
-    void **table;
-  } *model;
-  struct {
-    char pad0[0x24];
-    Tf590Char *ch;
-  } *f54;
-  char pad58[0x5a - 0x58];
-  u16 f5a;
-  char pad5c[0x80 - 0x5c];
-  f32 x;
-  char pad84[4];
-  f32 z;
-  char pad8c[0x1fc - 0x8c];
-  u8 f1fc;
-  char pad1fd[0x24d - 0x1fd];
-  u8 f24d;
-  char pad24e[0x98c - 0x24e];
-  f32 timer;
-  char pad990[0x998 - 0x990];
-  f32 duration;
-  char pad99c[0x9bc - 0x99c];
-  void *target;
-  char pad9c0[0x9d0 - 0x9c0];
-  i16 anim;
-  char pad9d2[0x9d9 - 0x9d2];
-  u8 mode;
-  char pad9da[1];
-  u8 state;
-  char pad9dc[0x9e4 - 0x9dc];
-  u32 flags;
-  char pad9e8[0xb58 - 0x9e8];
-  nuvec_s v58;
-  void *glow_target;
-  char padb68[0xb78 - 0xb68];
-  f32 fb78;
-  char padb7c[0xb82 - 0xb7c];
-  u8 fb82;
-  char padb83[0x112c - 0xb83];
-  nupad_s **pad;
-  char pad1130[0x15b0 - 0x1130];
-  i16 id;
-};
 
 // GLOBAL: LEGOBATMAN 0x00960e9c
 extern i32 g_unk00960e9c;
 // GLOBAL: LEGOBATMAN 0x00960ed4
 extern i32 g_unk00960ed4;
 // FUNCTION: LEGOBATMAN 0x00500590
-void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
+void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
   f32 range;
-  Tf590Item *item;
-  Tf590Obstacle *obstacle;
-  Tf590Obstacle *near_obstacle;
-  Tf590Item *near_item;
-  if (obj->state == 0x56) {
+  GIZMOBLOWUP_s *item;
+  FzItem *obstacle;
+  FzItem *near_obstacle;
+  GIZMOBLOWUP_s *near_item;
+  if (obj->character_context == 0x56) {
     f32 *pt = 0;
     i32 reached = 0;
     f32 t;
-    if (obj->model->table[obj->anim] != 0) {
-      pt = AnimPlaying((ANIMPACKET_s *)obj->packet, obj->anim, 1, 0);
+    if (obj->model_50_->table[obj->s9d0] != 0) {
+      pt = AnimPlaying((ANIMPACKET_s *)obj->packet_8, obj->s9d0, 1, 0);
       if (pt == 0) {
         return;
       }
     }
     i32 done = 0;
-    if (pt != 0 && (obj->flags & 0x40) == 0) {
-      f32 frame = AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->anim, 0);
+    if (pt != 0 && (obj->flags9e4 & 0x40) == 0) {
+      f32 frame =
+          AnimListFrame((CHARACTERMODEL_s *)obj->model_50_, obj->s9d0, 0);
       if (frame >= 1.0f) {
         if (*pt >= frame) {
           done = 1;
         }
       }
     }
-    t = obj->timer;
+    t = obj->f98c;
     if (flag != 0) {
       t = t + FRAMETIME;
-      obj->timer = t;
-      if (obj->duration <= t) {
-        if (obj->mode == 4) {
+      obj->f98c = t;
+      if (obj->f998 <= t) {
+        if (obj->b9d9 == 4) {
           reached = 1;
-          if ((obj->flags & 0x40) == 0) {
+          if ((obj->flags9e4 & 0x40) == 0) {
             done = 1;
           }
         }
       }
     } else {
-      obj->timer -= FRAMETIME;
-      obj->state = 0xff;
-      obj->glow_target = 0;
-      if (obj->mode == 5) {
+      obj->f98c -= FRAMETIME;
+      obj->character_context = 0xff;
+      obj->glow.glow_object = 0;
+      if (obj->b9d9 == 5) {
         if (GameAnimSet_GetCompletionRatio(
-                (GAMEANIMSET_s *)((GAMEANIMSET *)((Tf590Obstacle *)obj->target)
+                (GAMEANIMSET_s *)((GAMEANIMSET_s *)((FzItem *)obj->grapple)
                                       ->set)) < 0.5f) {
-          GizObstacle_PlayBackwards((GIZOBSTACLE_s *)obj->target);
+          GizObstacle_PlayBackwards((GIZOBSTACLE_s *)obj->grapple);
         } else {
-          GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->target);
+          GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->grapple);
         }
       }
     }
-    if (obj->mode == 4) {
-      Tf590Item *g = (Tf590Item *)obj->target;
-      obj->fb78 = g->f128 * g->fb4;
-      FUN_0062c880((char *)obj, (i32)g, 0x25);
+    if (obj->b9d9 == 4) {
+      GIZMOBLOWUP_s *g = (GIZMOBLOWUP_s *)obj->grapple;
+      obj->glow.glow_radius = g->scale * g->fb4;
+      FUN_0062c880((char *)obj, (iptr)g, 0x25);
       if (done != 0) {
-        obj->flags |= 0x40;
-        NewRumble(*obj->pad, 0.7f, 0);
+        obj->flags9e4 |= 0x40;
+        NewRumble(*obj->f_112c__, 0.7f, 0);
         GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), 1.25f, 3,
-                       &((Tf590Item *)obj->target)->v58);
-        GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj->target, 1, 8, 1, 0, 1);
+                       &((GIZMOBLOWUP_s *)obj->grapple)->mid_position);
+        GizmoBlowupBlowup((GIZMOBLOWUP_s *)obj->grapple, 1, 8, 1, 0, 1);
         goto retarget;
       }
-    } else if (obj->mode == 5) {
-      Tf590Obstacle *o = (Tf590Obstacle *)obj->target;
-      obj->fb78 = o->f6c * o->f6c;
-      FUN_0062c880((char *)obj, (i32)o, 0x24);
-      if (obj->state != 0xff) {
-        GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->target);
+    } else if (obj->b9d9 == 5) {
+      FzItem *o = (FzItem *)obj->grapple;
+      obj->glow.glow_radius = o->f6c * o->f6c;
+      FUN_0062c880((char *)obj, (iptr)o, 0x24);
+      if (obj->character_context != 0xff) {
+        GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->grapple);
       }
-      if (((Tf590Obstacle *)obj->target)->set->f18 == 2) {
-        u32 flags = obj->flags;
+      if (((FzItem *)obj->grapple)->set->state == 2) {
+        u32 flags = obj->flags9e4;
         if ((flags & 0x40) == 0) {
-          obj->timer = 0.0f;
-          obj->flags = flags | 0x40;
-        } else if (obj->timer > (f64)0.03f) {
+          obj->f98c = 0.0f;
+          obj->flags9e4 = flags | 0x40;
+        } else if (obj->f98c > (f64)0.03f) {
           goto retarget;
         }
       }
@@ -745,49 +595,49 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
     }
   retarget:
     range = radius * radius;
-    item = (Tf590Item *)FUN_004ff450((FzObj *)obj, (Tf450World *)world, &range,
-                                     radius);
-    obstacle = (Tf590Obstacle *)Transform_FindFreezeObstacleTarget(
-        (FzObj *)obj, world, &range, radius);
+    item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj,
+                                         (WORLDINFO_s *)world, &range, radius);
+    obstacle = (FzItem *)Transform_FindFreezeObstacleTarget(
+        (GameObject_s *)obj, world, &range, radius);
     if (obstacle != 0) {
-      obj->flags &= ~0x40;
-      obj->timer = 0.0f;
-      obj->target = obstacle;
-      obj->glow_target = obstacle;
-      obj->v58 = obstacle->v28;
-      obj->fb78 = obstacle->f6c * obstacle->f6c;
+      obj->flags9e4 &= ~0x40;
+      obj->f98c = 0.0f;
+      obj->grapple = obstacle;
+      obj->glow.glow_object = obstacle;
+      obj->glow.glow_position = obstacle->pos;
+      obj->glow.glow_radius = obstacle->f6c * obstacle->f6c;
       return;
     }
     if (item != 0) {
-      obj->flags &= ~0x40;
-      obj->timer = 0.0f;
-      obj->target = item;
-      obj->glow_target = item;
-      obj->mode = 4;
-      obj->fb82 = 4;
-      obj->v58 = item->v58;
-      obj->fb78 = item->f128 * item->fb4;
+      obj->flags9e4 &= ~0x40;
+      obj->f98c = 0.0f;
+      obj->grapple = item;
+      obj->glow.glow_object = item;
+      obj->b9d9 = 4;
+      obj->glow.glow_kind = 4;
+      obj->glow.glow_position = item->mid_position;
+      obj->glow.glow_radius = item->scale * item->fb4;
       return;
     }
-    obj->flags |= 0x40;
-    obj->state = 0xff;
-    obj->glow_target = 0;
-    memset(&obj->v58, 0, 0x2c);
-    NewRumble(*obj->pad, 0.7f, 0);
+    obj->flags9e4 |= 0x40;
+    obj->character_context = 0xff;
+    obj->glow.glow_object = 0;
+    memset(&obj->glow.glow_position, 0, 0x2c);
+    NewRumble(*obj->f_112c__, 0.7f, 0);
     GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), 1.25f, 3,
-                   &((Tf590Obstacle *)obj->target)->v28);
+                   &((FzItem *)obj->grapple)->pos);
     return;
   }
-  if ((obj->f54->ch->f13c & 0x1000000) == 0) {
+  if ((obj->f54_54_->ch->f13c & 0x1000000) == 0) {
     return;
   }
-  if ((obj->f1fc & 0x80) == 0) {
+  if ((obj->b1fc & 0x80) == 0) {
     return;
   }
-  if (obj->f24d == 0) {
+  if (obj->ground_flags == 0) {
     return;
   }
-  if (ObjLandReady((GameObject_s *)obj) == 0 && obj->state != 0xa) {
+  if (ObjLandReady((GameObject_s *)obj) == 0 && obj->character_context != 0xa) {
     return;
   }
   if (!((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
@@ -799,78 +649,80 @@ void FUN_00500590(FzWorld *world, Tf590Obj *obj, i32 flag, f32 radius) {
   near_item = 0;
   near_obstacle = 0;
   range = radius * radius;
-  item = (Tf590Item *)FUN_004ff450((FzObj *)obj, (Tf450World *)world, &range,
-                                   radius);
-  obstacle = (Tf590Obstacle *)Transform_FindFreezeObstacleTarget(
-      (FzObj *)obj, world, &range, radius);
+  item = (GIZMOBLOWUP_s *)FUN_004ff450((GameObject_s *)obj,
+                                       (WORLDINFO_s *)world, &range, radius);
+  obstacle = (FzItem *)Transform_FindFreezeObstacleTarget(
+      (GameObject_s *)obj, world, &range, radius);
   if (obstacle == 0) {
     if (item == 0) {
       return;
     }
-    FUN_0062c880((char *)obj, (i32)item, 0x25);
-    if (obj->glow_target != 0 && obj->fb82 == 0x25) {
-      near_item = (Tf590Item *)FUN_0062bff0((Unk0062bff0Obj *)obj);
+    FUN_0062c880((char *)obj, (iptr)item, 0x25);
+    if (obj->glow.glow_object != 0 && obj->glow.glow_kind == 0x25) {
+      near_item = (GIZMOBLOWUP_s *)FUN_0062bff0((GameObject_s *)obj);
     }
     if (near_item != item) {
       return;
     }
-    Transform_DrawTarget((near_item->f122 >> 1) & 3, 1, &near_item->v58, 1.0f,
-                         1.0f);
+    Transform_DrawTarget((near_item->f122 >> 1) & 3, 1,
+                         &near_item->mid_position, 1.0f, 1.0f);
     if (flag == 0) {
       return;
     }
-    obj->flags &= ~0x40;
-    obj->timer = 0.0f;
-    obj->state = 0x56;
-    obj->target = item;
-    obj->anim = 0xa0;
-    obj->mode = 4;
-    if (obj->model->anims[0xa0] != 0 &&
-        (obj->model->anims[0xa0]->flags & 2) == 0) {
-      obj->duration = AnimDuration(obj->id, 0xa0, 0.0f, 0.0f, 1);
+    obj->flags9e4 &= ~0x40;
+    obj->f98c = 0.0f;
+    obj->character_context = 0x56;
+    obj->grapple = item;
+    obj->s9d0 = 0xa0;
+    obj->b9d9 = 4;
+    if (obj->model_50_->anims[0xa0] != 0 &&
+        (obj->model_50_->anims[0xa0]->flags & 2) == 0) {
+      obj->f998 = AnimDuration(obj->type15b0, 0xa0, 0.0f, 0.0f, 1);
     } else {
-      obj->duration = 2.0f;
+      obj->f998 = 2.0f;
     }
-    if (obj->duration <= 0.0f) {
-      obj->duration = 2.0f;
+    if (obj->f998 <= 0.0f) {
+      obj->f998 = 2.0f;
     }
-    obj->f5a = NuAtan2D(((Tf590Item *)obj->target)->v58.x - obj->x,
-                        ((Tf590Item *)obj->target)->v58.z - obj->z);
-    if ((u16)obj->id == ((u16)g_unk00936454)) {
+    obj->move_angle =
+        NuAtan2D(((GIZMOBLOWUP_s *)obj->grapple)->mid_position.x - obj->v80.x,
+                 ((GIZMOBLOWUP_s *)obj->grapple)->mid_position.z - obj->v80.z);
+    if ((u16)obj->type15b0 == ((u16)g_unk00936454)) {
       Hint_SetComplete(g_unk00960e9c);
       return;
     }
-    if ((u16)obj->id == g_unk00936440) {
+    if ((u16)obj->type15b0 == g_unk00936440) {
       Hint_SetComplete(g_unk00960ed4);
     }
     return;
   }
-  FUN_0062c880((char *)obj, (i32)obstacle, 0x24);
-  if (obj->glow_target != 0 && obj->fb82 == 0x24) {
-    near_obstacle = (Tf590Obstacle *)FUN_0062c070((Unk0062c070Obj *)obj);
+  FUN_0062c880((char *)obj, (iptr)obstacle, 0x24);
+  if (obj->glow.glow_object != 0 && obj->glow.glow_kind == 0x24) {
+    near_obstacle = (FzItem *)FUN_0062c070((GameObject_s *)obj);
     obstacle->f98 |= 1;
   }
   if (near_obstacle != obstacle) {
     return;
   }
-  Transform_DrawTarget(obj->f54->ch->f237, 1, &near_obstacle->v28, 1.0f, 1.0f);
+  Transform_DrawTarget(obj->f54_54_->ch->f237, 1, &near_obstacle->pos, 1.0f,
+                       1.0f);
   if (flag == 0) {
     return;
   }
-  obj->flags &= ~0x40;
-  obj->timer = 0.0f;
-  obj->state = 0x56;
-  obj->target = obstacle;
-  obj->anim = 0xa0;
-  obj->mode = 5;
-  if (obj->model->anims[0xa0] != 0 &&
-      (obj->model->anims[0xa0]->flags & 2) == 0) {
-    obj->duration = AnimDuration(obj->id, 0xa0, 0.0f, 0.0f, 1);
+  obj->flags9e4 &= ~0x40;
+  obj->f98c = 0.0f;
+  obj->character_context = 0x56;
+  obj->grapple = obstacle;
+  obj->s9d0 = 0xa0;
+  obj->b9d9 = 5;
+  if (obj->model_50_->anims[0xa0] != 0 &&
+      (obj->model_50_->anims[0xa0]->flags & 2) == 0) {
+    obj->f998 = AnimDuration(obj->type15b0, 0xa0, 0.0f, 0.0f, 1);
   } else {
-    obj->duration = 2.0f;
+    obj->f998 = 2.0f;
   }
-  if (obj->duration <= 0.0f) {
-    obj->duration = 2.0f;
+  if (obj->f998 <= 0.0f) {
+    obj->f998 = 2.0f;
   }
   Hint_SetComplete(g_unk00960e9c);
 }

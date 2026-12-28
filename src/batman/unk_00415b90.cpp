@@ -17,6 +17,9 @@
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "unk_004395a0_api.h"
+#include "worldinfo_unk.h"
+#include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 
 // FUNCTION: LEGOBATMAN 0x00415b90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -33,23 +36,11 @@ struct Unk415bc0Mid {
   char pad0[8];
   Unk415bc0Info *info;
 };
-struct Unk415bc0Inner {
-  char pad0[0x1c4];
-  u16 value;
-};
-struct Unk415bc0Sub {
-  char pad0[0x24];
-  Unk415bc0Inner *inner;
-};
-struct Unk415bc0Obj {
-  char pad0[0x54];
-  Unk415bc0Sub *sub;
-};
 
 struct GameObject_s;
 // FUNCTION: LEGOBATMAN 0x00415bc0
 i32 PlayerItems_GetSlotValue(GameObject_s *obj_, i32 fallback) {
-  Unk415bc0Obj *obj = (Unk415bc0Obj *)obj_;
+  GameObject_s *obj = (GameObject_s *)obj_;
   if (obj != 0) {
     Unk415bc0Mid *mid =
         (Unk415bc0Mid *)PlayerItems_CurrentItem((Unk5f1330Obj *)obj);
@@ -59,7 +50,7 @@ i32 PlayerItems_GetSlotValue(GameObject_s *obj_, i32 fallback) {
         return v;
       }
     }
-    i16 s = obj->sub->inner->value;
+    i16 s = obj->character_data->cfg->value;
     if (s != -1) {
       return s;
     }
@@ -71,11 +62,6 @@ struct nuvec_s;
 struct GAMECAMERA_s;
 struct GameObject_s;
 struct EXPLOSION;
-struct Unk415d00World {
-  char pad0[0x138];
-  void *debris;      // 0x138
-  void *part_debris; // 0x13c
-};
 
 // GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
@@ -101,7 +87,7 @@ struct Unk415c20Debris {
 // FUNCTION: LEGOBATMAN 0x00415c20
 void FUN_00415c20(char *part) {
   AddVariableShotDebrisEffect(
-      ((Unk415c20Debris *)((Unk415d00World *)WORLD)->debris)->set->effect,
+      ((Unk415c20Debris *)((WORLDINFO_s *)WORLD)->p138)->set->effect,
       (nuvec_s *)(part + 0x88), 2, 0, 0);
 }
 
@@ -133,13 +119,10 @@ i32 FUN_00415c60(char *object, i32 kind) {
 
 // FUNCTION: LEGOBATMAN 0x00415d00
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
-  AddGameDebris((APIDEBRISSYS_s *)((Unk415d00World *)WORLD)->debris, 0x26,
-                position);
-  AddGameDebris((APIDEBRISSYS_s *)((Unk415d00World *)WORLD)->debris, 0x27,
-                position);
-  AddGameDebris((APIDEBRISSYS_s *)((Unk415d00World *)WORLD)->debris, 0x28,
-                position);
-  AddPartDebris((partdebrissys_s *)((Unk415d00World *)WORLD)->part_debris, 0,
+  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x26, position);
+  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x27, position);
+  AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, 0x28, position);
+  AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, 0,
                 position);
   NewRumbleAllPlayers(0.5f, 0.0f, 2, 0);
   GameAudio_PlaySfx(0x86, position, 0, 0);

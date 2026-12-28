@@ -10,6 +10,17 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+#ifndef IPTR_DEFINED
+#define IPTR_DEFINED
+// Integers that hold an address: 32 bits in the original.
+#ifdef _WIN64
+typedef long long iptr;
+typedef unsigned long long uptr;
+#else
+typedef int iptr;
+typedef unsigned int uptr;
+#endif
+#endif
 typedef unsigned __int64 u64;
 typedef signed char i8;
 typedef short i16;
@@ -26,5 +37,5 @@ typedef union variptr_u {
   u32 *u32_ptr;
   f32 *f32_ptr;
   struct numtx_s *mtx_ptr;
-  unsigned int addr;
+  uptr addr;
 } VARIPTR;

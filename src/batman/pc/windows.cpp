@@ -390,7 +390,7 @@ void NuPCProcessCommandLineArguments(char *cmd) {
                0) {
       g_unk009d1334 = 1;
     } else if (NuStrIStr(g_unk009d11a0[g_unk0094d3f4], "/timeout:") != 0) {
-      i32 t;
+      iptr t;
       if (NuStrICmp(g_unk009d11a0[g_unk0094d3f4], "/timeout:") == 0) {
         cursor = ParseArgumentToken(cursor, ' ', &g_unk009d11a0[g_unk0094d3f4]);
       } else {
@@ -501,13 +501,7 @@ extern "C" i32 PcPlatformPolicy(u8 report_error) {
 #include "../pcsettings.h"
 #include "../unk_004aed90_api.h"
 #include "d3dCore.h"
-
-struct CURSORTEX_s {
-  u8 pad0[0x74];
-  void *bits; // 0x74
-  i32 size;   // 0x78
-  u8 pad7c[0x80 - 0x7c];
-};
+#include "../../nu2api/nu3d/nutex.h"
 
 // GLOBAL: LEGOBATMAN 0x0094d3c8
 i32 g_mouseCursorTid = -1; // -1 until created
@@ -785,10 +779,10 @@ struct nunativetex_s;
 // FUNCTION: LEGOBATMAN 0x00527d60
 void PCCreateMouseCursorMaterial() {
   if (g_mouseCursorTid == -1) {
-    CURSORTEX_s *tex = (CURSORTEX_s *)NuMemAllocFn(0x80, __FILE__, 0x679);
+    nunativetex_s *tex = (nunativetex_s *)NuMemAllocFn(0x80, __FILE__, 0x679);
     memset(tex, 0, 0x80);
-    tex->bits = g_mouseCursorBits;
-    tex->size = 0x1080;
+    tex->image_data = g_mouseCursorBits;
+    tex->size_78 = 0x1080;
     g_mouseCursorTid = NuTexCreateNative((nunativetex_s *)tex);
   }
   g_mouseCursorMtl = NuMtlCreate(1);
@@ -1058,7 +1052,7 @@ i32 NuPCCreateWindowFromHWnd(HWND hwnd, i32 show);
 // GLOBAL: LEGOBATMAN 0x009d1184
 extern MSG g_pcWindowMessage;
 // GLOBAL: LEGOBATMAN 0x0094d3a4
-i32 g_unk0094d3a4 = (i32) "TitleNotSet";
+iptr g_unk0094d3a4 = (iptr) "TitleNotSet";
 
 // from saga-pc nu2api/pc_window.cpp (CreateGameWindow)
 // FUNCTION: LEGOBATMAN 0x00528460

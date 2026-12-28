@@ -47,7 +47,7 @@ void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void Hint_SetComplete(i32 id);
 
 // GLOBAL: LEGOBATMAN 0x00aca574
-extern i32 VehicleArea;
+extern iptr VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960ea0
 extern i32 g_unk00960ea0;
 
@@ -78,7 +78,7 @@ i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
     obj->flags1418 |= 0x4000;
     obj->f988 = 10.0f;
     obj->b9db = 0x1e;
-    *(f32 *)((u8 *)obj + 0x99c) = 0.0f;
+    obj->f_99c = 0.0f;
     PlaySfxById(GetSfxId("FreezeGun_Hit"), &obj->v80);
   } else if (obj->f988 < 9.25f) {
     if (obj->f1534 > 0.0f || (obj->flags1410 & 0x4000000) != 0) {
@@ -135,14 +135,13 @@ extern GameObject_s *player2;
 
 union variptr_u;
 
+struct Slot00430f60;
 struct Sys004316f0 {
-  i32 count;
-  void *items;
-};
-
-struct Owner004316f0 {
-  char pad0[0x5300];
-  Sys004316f0 *sys;
+  i32 count; // 0x0
+  union {
+    void *items;           // 0x4
+    Slot00430f60 *items_4; // 0x4
+  };
 };
 
 struct Slot00430f60 {
@@ -152,10 +151,6 @@ struct Slot00430f60 {
   char sfx_played : 1;
   u8 pad45[0x48 - 0x45];
 };
-struct List00430f60 {
-  i32 count;
-  Slot00430f60 *items;
-};
 struct Src00430f60 {
   f32 m[12];
   f32 pos[3];
@@ -163,9 +158,9 @@ struct Src00430f60 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00430f60
-i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
+i32 List00430f60Add(Sys004316f0 *l, Src00430f60 *src) {
   if (l && src) {
-    Slot00430f60 *p = l->items;
+    Slot00430f60 *p = l->items_4;
     for (i32 i = 0; i < l->count; i++, p++) {
       if (!p->active) {
         p->active = 1;
@@ -183,17 +178,15 @@ i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
-struct World00430ff0 {
-  char pad0[0x13c];
-  void *debris;
-};
+#include "unk4b5f50mid.h"
+#include "drawbeamp8.h"
 
 // FUNCTION: LEGOBATMAN 0x00430ff0
-void FUN_00430ff0(List00430f60 *l, f32 dt) {
+void FUN_00430ff0(Sys004316f0 *l, f32 dt) {
   nuvec_s v;
   numtx_s m;
   if (l) {
-    Slot00430f60 *p = l->items;
+    Slot00430f60 *p = l->items_4;
     for (i32 i = 0; i < l->count; i++, p++) {
       if (p->active) {
         f32 t = dt + p->f40;
@@ -207,8 +200,8 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
           m = *(numtx_s *)p;
           NuMtxPreRotateZ(&m, 0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris((partdebrissys_s *)((World00430ff0 *)WORLD)->debris, 3,
-                        (nuvec_s *)&m.m30);
+          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris,
+                        3, (nuvec_s *)&m.m30);
           v.x = 1.0f;
           v.y = 0.175f;
           v.z = 0.0f;
@@ -216,34 +209,20 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
           m = *(numtx_s *)p;
           NuMtxPreRotateZ(&m, -0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris((partdebrissys_s *)((World00430ff0 *)WORLD)->debris, 3,
-                        (nuvec_s *)&m.m30);
+          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris,
+                        3, (nuvec_s *)&m.m30);
         }
       }
     }
   }
 }
 
-struct Eff00431190 {
-  char pad0[0x62c];
-  i32 effect;
-};
-struct Fx00431190 {
-  char pad0[8];
-  Eff00431190 *eff;
-};
-struct World00431190 {
-  char pad0[0x138];
-  Fx00431190 *fx;
-  char pad13c[0x2b04 - 0x13c];
-  u8 *special;
-};
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00431190
-void FUN_00431190(List00430f60 *l) {
+void FUN_00431190(Sys004316f0 *l) {
   if (l) {
-    Slot00430f60 *p = l->items;
+    Slot00430f60 *p = l->items_4;
     for (i32 i = 0; i < l->count; i++, p++) {
       if (p->active) {
         f32 a;
@@ -300,13 +279,12 @@ void FUN_00431190(List00430f60 *l) {
         NuMtxPreRotateZ(&m, ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((World00431190 *)((World00430ff0 *)WORLD))
-                                 ->special +
+            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->specials +
                              0x450),
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)((World00430ff0 *)WORLD))->fx->eff->effect,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->debris->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         v.x = b;
@@ -317,13 +295,12 @@ void FUN_00431190(List00430f60 *l) {
         NuMtxPreRotateZ(&m, -ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((World00431190 *)((World00430ff0 *)WORLD))
-                                 ->special +
+            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->specials +
                              0x460),
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)((World00430ff0 *)WORLD))->fx->eff->effect,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->debris->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         if (sfx) {
@@ -335,14 +312,14 @@ void FUN_00431190(List00430f60 *l) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004316f0
-Sys004316f0 *Unk004316f0(Owner004316f0 *o, variptr_u *buf, variptr_u *buf_end,
+Sys004316f0 *Unk004316f0(WORLDINFO_s *o, variptr_u *buf, variptr_u *buf_end,
                          u32 count) {
   if (o && buf && buf_end && count > 0) {
-    o->sys = (Sys004316f0 *)GameBufferAlloc(buf, buf_end, 8);
-    o->sys->items = GameBufferAlloc(buf, buf_end, count * 0x48);
-    o->sys->count = count;
+    o->f5300 = (Sys004316f0 *)GameBufferAlloc(buf, buf_end, 8);
+    o->f5300->items = GameBufferAlloc(buf, buf_end, count * 0x48);
+    o->f5300->count = count;
   }
-  return o->sys;
+  return o->f5300;
 }
 
 // FUNCTION: LEGOBATMAN 0x00431770
@@ -369,33 +346,28 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
     return;
   if (g_unk00960578 == -1)
     return;
-  if (obj[0x9db] != g_unk00960578 && (*(u32 *)(obj + 0x1418) & 0x4000) == 0)
+  if (obj[0x9db] != g_unk00960578 &&
+      (((GameObject_s *)obj)->flags1418 & 0x4000) == 0)
     return;
-  char *pad = *(char **)(obj + 0x112c);
+  char *pad = *(char **)&((GameObject_s *)obj)->aux;
   if (pad[0x5a] & 8) {
-    *(f32 *)(obj + 0x988) = *(f32 *)(obj + 0x988) - dt * 20.0;
+    ((GameObject_s *)obj)->f988 = ((GameObject_s *)obj)->f988 - dt * 20.0;
     Hint_SetComplete(0x1bd);
   } else {
-    *(f32 *)(obj + 0x988) = *(f32 *)(obj + 0x988) - dt;
+    ((GameObject_s *)obj)->f988 = ((GameObject_s *)obj)->f988 - dt;
   }
-  f32 *pos = (f32 *)(obj + 0x80);
+  f32 *pos = &((GameObject_s *)obj)->pos_80[0];
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)(*(char **)((char *)((World00430ff0 *)WORLD) + 0x138) +
-                          8) +
-               0x640),
+      *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries + 0x640),
       (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
-  if (*(f32 *)(obj + 0x988) < 0.0f) {
+  if (((GameObject_s *)obj)->f988 < 0.0f) {
     if (obj[0x9db] == 0x1e)
       obj[0x9db] = (char)0xff;
-    *(u32 *)(obj + 0x1418) &= 0xffffbfff;
-    List00430f60Add(
-        (List00430f60 *)*(i32 *)((char *)((World00430ff0 *)WORLD) + 0x5300),
-        (Src00430f60 *)(obj + 0xb8));
+    ((GameObject_s *)obj)->flags1418 &= 0xffffbfff;
+    List00430f60Add((Sys004316f0 *)*(iptr *)&((WORLDINFO_s *)WORLD)->f5300,
+                    (Src00430f60 *)&((GameObject_s *)obj)->base[56]);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(*(char **)((char *)((World00430ff0 *)WORLD) +
-                                       0x138) +
-                            8) +
-                 0x62c),
+        *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->effects->entries + 0x62c),
         (nuvec_s *)pos, 0x43, FRAMETIME, 0, 0, 0);
   }
 }

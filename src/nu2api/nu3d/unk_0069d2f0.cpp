@@ -39,6 +39,7 @@ char *std::char_traits<char>::_Copy_s(char *, size_t, const char *, size_t);
 char *std::char_traits<char>::_Move_s(char *, size_t, const char *, size_t);
 #endif
 
+#ifdef _MSC_VER // its library's own
 #pragma inline_depth(0)
 void Unk_CharTraitsUser_unk_0069d2f0(char *dst, size_t size, const char *src,
                                      size_t count) {
@@ -46,6 +47,7 @@ void Unk_CharTraitsUser_unk_0069d2f0(char *dst, size_t size, const char *src,
   std::char_traits<char>::_Move_s(dst, size, src, count);
 }
 #pragma inline_depth()
+#endif
 
 // Constructor of an unidentified class: clears its only dword.
 struct Unk0069d3a0 {
@@ -67,12 +69,14 @@ std::bad_alloc::bad_alloc(const char *message);
 
 // SYNTHETIC: LEGOBATMAN 0x0069d3e0 std::bad_alloc::`scalar deleting destructor'
 
+#ifdef _MSC_VER // its library's own
 #pragma inline_depth(0)
 void Unk_BadAllocUser_unk_0069d2f0(const char *message) {
   std::bad_alloc *p = new std::bad_alloc(message);
   delete p;
 }
 #pragma inline_depth()
+#endif
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shader_lexical.cpp
@@ -123,11 +127,13 @@ bool Equals(const char *text);
 ShaderLexicalSlice::ShaderLexicalSlice(const char *text, i32 size);
 #endif
 
+#ifdef _MSC_VER // its library's own
 #pragma inline_depth(0)
 void Unk_SliceUser_0069d4d0(void *memory, const char *text, i32 size) {
   new (memory) ShaderLexicalSlice(text, size);
 }
 #pragma inline_depth()
+#endif
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shader_lexical.cpp
@@ -172,11 +178,13 @@ extern "C" bool ShaderLineIsDirective(StringBuffer *line, i32 *position) {
 void GraphBuilder::AppendTextLine(const StringBuffer &line);
 #endif
 
+#ifdef _MSC_VER // its library's own
 #pragma inline_depth(0)
 void Unk_AppendTextLineUser(GraphBuilder *a, StringBuffer *b) {
   a->AppendTextLine(*b);
 }
 #pragma inline_depth()
+#endif
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shader_lexical.cpp
@@ -294,6 +302,7 @@ i32 GraphBuilder::convertToSemantic(Tokenizer::Token const &token) {
 // SYNTHETIC: LEGOBATMAN 0x0069d700 GraphBuilder::ReadLine
 // SYNTHETIC: LEGOBATMAN 0x0069db20 GraphBuilder::AppendNodeHook
 // SYNTHETIC: LEGOBATMAN 0x0069db60 GraphBuilder::NextIncludeDirectory
+#ifdef _MSC_VER // its library's own
 #pragma inline_depth(0)
 void Unk_InlineUser_ShaderParser(GraphBuilder *builder,
                                  VirtualStackAllocator *arena, char *text,
@@ -314,3 +323,4 @@ void Unk_InlineUser_ShaderParser(GraphBuilder *builder,
   builder->NextIncludeDirectory(text, cursor, text);
 }
 #pragma inline_depth()
+#endif

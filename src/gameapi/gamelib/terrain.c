@@ -9,8 +9,8 @@
 // code share it (as on the Mac, where PlatSkin*, Ter*, debris*, sfx* and
 // edpp* statics are one object's). Those parts still live in gameliball.cpp,
 // gameliball.cpp, game_deb_unk.cpp and edtoolsall_plain_unk.cpp; the header
-// static copies are annotated in gameliball.cpp. Exe order inside the terrain part
-// does not follow saga's file order; the Mac's local order mostly does.
+// static copies are annotated in gameliball.cpp. Exe order inside the terrain
+// part does not follow saga's file order; the Mac's local order mostly does.
 
 #include "terrain_api.h"
 
@@ -738,7 +738,7 @@ void *TerrainInitEx(i32 level_num, void *buf, void *buf_end, i32 options,
                     char *path, void *gscn, i32 scene_id, u32 max_group_indices,
                     u32 max_groups, u32 max_platforms) {
   TERRAIN_GSCENE *scene;
-  u32 scratch;
+  uptr scratch;
   i16 *group_cells;
   f32 *group_min_x;
   f32 *group_max_x;
@@ -781,7 +781,7 @@ void *TerrainInitEx(i32 level_num, void *buf, void *buf_end, i32 options,
   saved_cursor = *cursor;
   scene = (TERRAIN_GSCENE *)gscn;
 
-  scratch = ((u32)(buf_end)) & ~((u32)(1));
+  scratch = ((uptr)(buf_end)) & ~((u32)(1));
   scratch -= max_groups * sizeof(i16);
   group_cells = (i16 *)(scratch);
 
@@ -3145,7 +3145,7 @@ void NewScanRot(NUVEC *position, i32 terrain_mask) {
   f32 max_z;
   const i16 *indices;
 
-  vertices = (NUVEC4 *)(((u32)NuScratchAlloc32(0xd0) + 31) & ~(u32)15);
+  vertices = (NUVEC4 *)(((uptr)NuScratchAlloc32(0xd0) + 31) & ~(u32)15);
   saved_position = *position;
   hit_index = -1;
   oldest_index = -1;
@@ -6472,7 +6472,7 @@ i32 TerrainPlatformEmbedded(NUVEC *movement_delta) {
   ScaleTerrain = (TERRAIN_SHAPE *)(ScaleTerrainT2);
   TerI = (TerrainQuery_s *)(NuScratchAlloc32(sizeof(TerrainQuery_s)));
   new_query = TerI;
-  vertices = (NUVEC4 *)(((u32)(NuScratchAlloc32(0xd0)) + 31) & ~15u);
+  vertices = (NUVEC4 *)(((uptr)(NuScratchAlloc32(0xd0)) + 31) & ~15u);
   TerI->collision_radius = old_query->collision_radius;
   TerI->object_scale = old_query->object_scale;
   TerI->inverse_object_scale_sq = old_query->inverse_object_scale_sq;
@@ -7905,7 +7905,7 @@ void ReassignPickupInst(i32 index, i32 type) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005740a0
-i32 FindPlatInst(i32 instance) {
+iptr FindPlatInst(i32 instance) {
   i32 i;
   i32 found = -1;
   if (instance != -1) {
@@ -7928,7 +7928,7 @@ void PlatInstRotate(i32 index, i32 rotate) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00574120
-void PlatInstBounce(i32 index, f32 impulse, f32 spring, f32 damping) {
+void PlatInstBounce(iptr index, f32 impulse, f32 spring, f32 damping) {
   if (index >= 0 && index < CurTerr->max_platforms) {
     if (CurTerr->platforms[index].bounce_impulse == 0.0f) {
       CurTerr->platforms[index].bounce_offset = 0.0f;
@@ -7955,7 +7955,7 @@ void PlatInstCenter(i32 index, NUVEC *position) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00574220
-void PlatOnOff(i32 index, i32 enabled) {
+void PlatOnOff(iptr index, i32 enabled) {
   if (CurTerr != NULL && index >= 0 && index < CurTerr->max_platforms) {
     i32 group = CurTerr->platforms[index].terrain_group_index;
     if (enabled != 0) {
@@ -8081,7 +8081,7 @@ i16 *NewScanHandelFull(NUVEC *position, NUVEC *movement, f32 radius,
   if ((u8 *)(limit) > (u8 *)(ScaleTerrainT1) + 0x63da8) {
     limit = (TERRAIN_SCAN_WORD *)((u8 *)(ScaleTerrainT1) + 0x63da8);
   }
-  vertices = (NUVEC4 *)(((u32)(NuScratchAlloc32(0xd0)) + 31) & ~(u32)15);
+  vertices = (NUVEC4 *)(((uptr)(NuScratchAlloc32(0xd0)) + 31) & ~(u32)15);
   shape_count = 0;
   platinrange = 0;
   if (movement->x > 0.0f) {
@@ -8727,7 +8727,7 @@ i16 *NewScanHandelSubset(i16 *subset, NUVEC *position, NUVEC *movement,
   max_z = max_z + 0.02f;
   walls = (TERRAIN_WALL_POINT **)(group_header + 1);
   source = (TERRAIN_HANDLE_WALL_PAIR *)(subset + 2);
-  while ((i32)((u32)(source->first)) > 0) {
+  while ((i32)((uptr)(source->first)) > 0) {
     TERRAIN_WALL_POINT *wall = source->first;
     if (((wall[0].position.x >= min_x && wall[1].position.x <= max_x) ||
          (wall[1].position.x >= min_x && wall[0].position.x <= max_x)) &&
@@ -9250,7 +9250,7 @@ void ScanTerrainPlatform(i32 group_index, i32 terrain_mask) {
   TERRAIN_SHAPE *source;
 
   scaled_count = 0;
-  vertices = (NUVEC4 *)(((u32)(NuScratchAlloc32(0xd0)) + 31) & ~15u);
+  vertices = (NUVEC4 *)(((uptr)(NuScratchAlloc32(0xd0)) + 31) & ~15u);
   ScaleTerrain = ScaleTerrainT1;
   group_header = (TERRAIN_SCAN_WORD *)TerI->scan_list_storage;
   cursor = (TERRAIN_SCAN_WORD *)(TerI->scan_list_storage) + 1;
@@ -9964,7 +9964,7 @@ u8 *TerrainSkinRebuildIndex(i32 pool_slots) {
   TERRSET *terrain = CurTerr;
   TERRAIN_GROUP *group;
   SKINMEMINFO *use;
-  u32 cursor;
+  uptr cursor;
   i16 *selectors;
   f32 *min_x;
   f32 *max_x;
@@ -9981,7 +9981,7 @@ u8 *TerrainSkinRebuildIndex(i32 pool_slots) {
   TERRAIN_GROUP *main_group;
   TERRAIN_GROUP *cell_group;
   TERRAIN_GROUP *platform_group;
-  cursor = (u32)PlatSkinMemEnd;
+  cursor = (uptr)PlatSkinMemEnd;
   cursor &= ~1u;
   cursor -= CurTerr->max_groups * 2u;
   selectors = (i16 *)cursor;

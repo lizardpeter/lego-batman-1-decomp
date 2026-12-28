@@ -19,28 +19,15 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_005010c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
-struct Slot005010c0 {
-  i32 i0;
-  u8 pad4;
-  u8 b5;
-  u8 b6;
-  char pad7[9];
-  f32 a[4];
-  f32 b[4];
-  f32 f30;
-  f32 f34;
-  f32 f38;
-  char pad3c[4];
-  f32 f40;
-  char pad44[4];
-  i32 v48[3];
-};
+#include "worldinfo_unk.h"
+#include "../nu2api/nu3d/nu3d_types.h"
+#include "unk4b5f50mid.h"
 struct nuvec_s;
 extern nuvec_s v001;
 extern f32 g_unk0095fd30;
 extern f32 g_unk0095fd34;
 struct LEVELLIGHT_s {
-  Slot005010c0 *light;
+  NuDynamicLight *light;
   nuhspecial_s special;
 } g_unk009ce750;
 
@@ -48,7 +35,7 @@ struct World00501100 {
   char pad0[0x140];
   void *scn140;
 };
-typedef Slot005010c0 Obj00501100;
+typedef NuDynamicLight Obj00501100;
 extern i32 g_unk0085e0b0;
 // FUNCTION: LEGOBATMAN 0x00500ee0
 static i16 NuASin(f32 sin);
@@ -84,15 +71,15 @@ static __forceinline i16 Angle_005010c0(f32 sine) {
   return a;
 }
 
-static __forceinline void Aim_005010c0(Slot005010c0 **light,
+static __forceinline void Aim_005010c0(NuDynamicLight **light,
                                        const nuvec_s &colour, f32 sine) {
   *(nuvec_s *)(*light)->v48 = colour;
-  Slot005010c0 *o = *light;
+  NuDynamicLight *o = *light;
   o->f38 = (f32)Angle_005010c0(sine) * 0.0054931640625;
   o->f40 = 1.0f;
 }
 
-static __forceinline void Vec4SetP_005010c0(Slot005010c0 **o, f32 x, f32 y,
+static __forceinline void Vec4SetP_005010c0(NuDynamicLight **o, f32 x, f32 y,
                                             f32 z, f32 w) {
   __declspec(align(16)) f32 t[4];
   t[0] = x;
@@ -120,14 +107,14 @@ void FUN_00501100(World00501100 *world) {
   memset(&g_unk009ce750, 0, sizeof(g_unk009ce750));
   NuSpecialFind((nugscn_s *)world->scn140, &g_unk009ce750.special, "Big_T", 0);
   if (NuSpecialExistsFn(&g_unk009ce750.special)) {
-    g_unk009ce750.light = (Slot005010c0 *)NuDynamicLightAlloc();
+    g_unk009ce750.light = (NuDynamicLight *)NuDynamicLightAlloc();
     g_unk009ce750.light->b5 = 1;
     g_unk009ce750.light->b6 = 0;
     g_unk009ce750.light->i0 = 2;
     nuvec_s *pos = NuSpecialGetPos(&g_unk009ce750.special);
     Vec4SetP_005010c0(&g_unk009ce750.light, pos->x, pos->y, pos->z, 1.0f);
     Aim_005010c0(&g_unk009ce750.light, g_unk0085e09c, g_unk0085e0ac);
-    Slot005010c0 *o = g_unk009ce750.light;
+    NuDynamicLight *o = g_unk009ce750.light;
     o->f30 = 1.0f;
     o->f34 = g_unk0085e098;
   }
@@ -147,10 +134,6 @@ void FUN_00501270(void) {
     Vec4Set_005010c0(g_unk009ce750.light->a, p.x, p.y, p.z, 1.0f);
   }
 }
-
-struct NuDynamicLight {
-  static void destroy(NuDynamicLight *light);
-};
 
 // FUNCTION: LEGOBATMAN 0x00501370
 void FUN_00501370(void) {
@@ -208,14 +191,6 @@ struct Unk005014a0Effect {
   i32 effect;
   i32 pad[4];
 };
-struct Unk005014a0Fx {
-  char pad0[8];
-  Unk005014a0Effect *entries;
-};
-struct Unk005014a0Wld {
-  char pad0[0x138];
-  Unk005014a0Fx *p138;
-};
 
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -272,7 +247,7 @@ void Unk_005014a0(Unk005014a0World *world) {
   d = 0;
   e = 0;
   for (pp = ((Unk005014a0Obj **)Player);
-       (i32)pp < (i32) & ((Unk005014a0Obj **)Player)[8]; pp++) {
+       (iptr)pp < (iptr) & ((Unk005014a0Obj **)Player)[8]; pp++) {
     Unk005014a0Obj *p = *pp;
     if (p != 0 && (p->f1fc & 0x1000) && p->b257 == 0 && p->b24c >= 0 &&
         p->f1158 != 0 && p->f1158->b9db == 0x3b) {
@@ -357,7 +332,7 @@ void Unk_005014a0(Unk005014a0World *world) {
                    1.0f / g_aabGhosts[gi]->f228);
       }
       AddVariableShotDebrisEffectTimed5(
-          ((Unk005014a0Wld *)WORLD)->p138->entries[id].effect,
+          ((WORLDINFO_s *)WORLD)->debris->entries_8_[id].effect,
           (nuvec_s *)g_aabGhosts[gi]->pos5c, 0, (nuvec_s *)dir, 0x20, FRAMETIME,
           0, 0, 0, 0);
     }

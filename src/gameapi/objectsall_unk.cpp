@@ -9,36 +9,9 @@
 
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "characters_unk_api.h"
-
-struct LevelObjectDef0060ea60 {
-  i8 kind;
-  char *name;
-};
-
-struct LevelObject0060ea60 {
-  nuhspecial_s special;
-  char pad0c[2];
-  u8 active;
-  char pad0f;
-};
-
-struct AreaData0060ea60 {
-  char pad0[0x7c];
-  u32 flags;
-};
-
-struct World0060ea60 {
-  char pad0[0x104];
-  u32 giz_buffer; // 0x104
-  char pad108[0x130 - 0x108];
-  AreaData0060ea60 *area; // 0x130
-  char pad134[0x140 - 0x134];
-  nugscn_s *gscn; // 0x140
-  char pad144[0x2978 - 0x144];
-  nugscn_s *icons_gscn; // 0x2978
-  char pad297c[0x2b04 - 0x297c];
-  LevelObject0060ea60 *lev_objs; // 0x2b04
-};
+#include "../batman/levels_unk_types.h"
+#include "../batman/worldinfo_unk.h"
+#include "area_unk.h"
 
 struct LEVELOBJECT;
 // GLOBAL: LEGOBATMAN 0x00aca8dc
@@ -62,37 +35,36 @@ extern nugscn_s *things_scene;
 
 // from saga legoapi/items/objects/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x0060ea60
-void LevelObjects_InitForLevel(World0060ea60 *world) {
-  world->giz_buffer = (world->giz_buffer + 3) & ~3;
-  world->lev_objs = (LevelObject0060ea60 *)world->giz_buffer;
-  u32 size = LEVELOBJECTCOUNT * sizeof(LevelObject0060ea60);
-  world->giz_buffer += size;
+void LevelObjects_InitForLevel(WORLDINFO_s *world) {
+  world->buf104.addr = (world->buf104.addr + 3) & ~3;
+  world->lev_objs = (LEVEL_OBJECT_RUNTIME_s *)world->buf104.addr;
+  u32 size = LEVELOBJECTCOUNT * sizeof(LEVEL_OBJECT_RUNTIME_s);
+  world->buf104.addr += size;
   memset(world->lev_objs, 0, size);
 
-  if (((LevelObjectDef0060ea60 *)ObjTabList) == 0) {
+  if (((LEVELOBJECT *)ObjTabList) == 0) {
     return;
   }
 
   for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
-    if (((LevelObjectDef0060ea60 *)ObjTabList)[i].name != 0) {
+    if (((LEVELOBJECT *)ObjTabList)[i].name != 0) {
       nugscn_s *scene;
       i32 overridden = 0;
       i32 found = 0;
       i32 id;
-      switch (((LevelObjectDef0060ea60 *)ObjTabList)[i].kind) {
+      switch (((LEVELOBJECT *)ObjTabList)[i].kind_0) {
       case 1:
-        scene = world->gscn;
+        scene = world->scn140;
         break;
       case 2:
-        scene = area_scene != 0 ? area_scene : world->gscn;
+        scene = area_scene != 0 ? area_scene : world->scn140;
         break;
       case 3:
         for (id = 0; !found && id < CHARCOUNT; ++id) {
           scene = IconScene_FindById(id);
           if (scene != 0 &&
               NuSpecialFind(scene, &world->lev_objs[i].special,
-                            ((LevelObjectDef0060ea60 *)ObjTabList)[i].name,
-                            1) != 0) {
+                            ((LEVELOBJECT *)ObjTabList)[i].name, 1) != 0) {
             found = 1;
           }
         }
@@ -120,11 +92,10 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
 
       if (scene != 0) {
         if (NuSpecialFind(scene, &world->lev_objs[i].special,
-                          ((LevelObjectDef0060ea60 *)ObjTabList)[i].name,
-                          1) == 0 &&
+                          ((LEVELOBJECT *)ObjTabList)[i].name, 1) == 0 &&
             overridden) {
           NuSpecialFind(things_scene, &world->lev_objs[i].special,
-                        ((LevelObjectDef0060ea60 *)ObjTabList)[i].name, 1);
+                        ((LEVELOBJECT *)ObjTabList)[i].name, 1);
         }
       resolved:
         world->lev_objs[i].active =

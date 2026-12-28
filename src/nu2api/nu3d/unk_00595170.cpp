@@ -18,7 +18,7 @@ static void NuPrim2DAddCLR(u32 c);
 // FUNCTION: LEGOBATMAN 0x00595110
 static void NuPrim2DAddUVInline(f32 u, f32 v);
 
-extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
+extern "C" void *NuHeapAllocAligned(void *heap, uptr size, uptr alignment);
 extern "C" void NuHeapFree(void *heap, void *ptr);
 
 // As in unk_005941e0.cpp.
@@ -39,7 +39,7 @@ struct NuFmvMemory;
 struct NuFmvBuffer {
   virtual bool Init(NuFmvMemory *memory, char *end, i32 unused);
   virtual void Unlock();
-  virtual void *Alloc(i32 size, i32 align);
+  virtual void *Alloc(iptr size, iptr align);
   virtual void Free(void *ptr);
 
   u8 open;     // 0x04
@@ -70,7 +70,7 @@ bool NuFmvBuffer::Init(NuFmvMemory *buf, char *end, i32 unused) {
 void NuFmvBuffer::Unlock() { NuHeapDestroy((NUHEAP_s *)heap); }
 
 // FUNCTION: LEGOBATMAN 0x00595180
-void *NuFmvBuffer::Alloc(i32 size, i32 align) {
+void *NuFmvBuffer::Alloc(iptr size, iptr align) {
   void *ptr = NuHeapAllocAligned(heap, size, align);
   count++;
   return ptr;
@@ -110,7 +110,7 @@ i32 NuFmvStream::DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha) {
     NuCameraSet(&g_unk00a946b8);
     NuSpecialConstAlpha(0, 0.0f);
     NuSpecialConstTint(0, 0);
-    FUN_006f5b20(0x10, 7, (PrimMtl *)material);
+    FUN_006f5b20(0x10, 7, (numtl_s *)material);
     u32 colour = (u8)(alpha * 127.0);
     colour |= (colour | ((0x7f00 | colour) << 8)) << 8;
     NuPrim2DAddUVInline(0.0f, 0.0f);

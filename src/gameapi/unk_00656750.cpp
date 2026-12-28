@@ -12,6 +12,9 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
+#include "../nu2api/nu3d/nuhspecial.h"
+#include "../batman/worldinfo_unk.h"
+#include "../nu2api/nufile/nufpar.h"
 
 // FUNCTION: LEGOBATMAN 0x00656750
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -25,22 +28,43 @@ void *Unk_00656770(i32 size, variptr_u *buf, variptr_u *buf_end) {
   return GameBufferAlloc(buf, buf_end, size);
 }
 
-struct Special00656990 {
-  u32 v[3];
-};
+struct WORLDINFO_s;
+struct Obj00656ce0 {
+  u8 b0;             // 0x0
+  u8 flags;          // 0x1
+  char n;            // 0x2
+  char count;        // 0x3
+  nuhspecial_s *cur; // 0x4
+  union {
+    char pad8[0xc8 - 8];       // 0x8
+    char slots[1][12];         // 0x8
+    nuhspecial_s specials[16]; // 0x8
+  };
+  struct {
+    u8 on;
+    char pad1[3];
+    i32 value;
+    nuhspecial_s sp;
+    char pad14[4];
+  } e[16];                               // 0xc8
+  char pad248[0x3c8 - 0xc8 - 0x18 * 16]; // 0x248
+  f32 f3c8;                              // 0x3c8
+  f32 f3cc;                              // 0x3cc
+  f32 f3d0;                              // 0x3d0
+  f32 f3d4;                              // 0x3d4
+  f32 f3d8;                              // 0x3d8
+  void *f3dc;                            // 0x3dc
+  void *f3e0;                            // 0x3e0
 
-struct World00656990 {
-  char pad0[0x140];
-  void *scn140;
-};
-
-struct SpecialList00656990 {
-  char pad0[2];
-  char count;
-  char pad1[5];
-  Special00656990 specials[16];
-
-  void AddHidden(World00656990 *world, char *name);
+  i32 Unk_00656c00();
+  void Trigger();
+  void Unk_00656db0();
+  void Unk_00656f60();
+  void Init(i32 flag, i32 bit);
+  void Update();
+  void SetFlag10(i32 on);
+  char *Pick();
+  void AddHidden(WORLDINFO_s *world, char *name);
 };
 
 struct List00656910 {
@@ -50,11 +74,11 @@ struct List00656910 {
   char count2;
   char count3;
   char pad4[4];
-  Special00656990 a[16];
+  nuhspecial_s a[16];
   struct {
     u8 b0;
     char pad1[7];
-    Special00656990 sp;
+    nuhspecial_s sp;
     char pad14[4];
   } b[16];
   char pad[0x3d0 - 0xc8 - 0x18 * 16];
@@ -87,7 +111,7 @@ extern numtl_s *g_unk029edb64;
 
 struct Entry00656a10 {
   void *id;
-  Special00656990 sp;
+  nuhspecial_s sp;
   u32 pad[2];
 };
 struct LightningManager {
@@ -109,7 +133,7 @@ struct LightningManager {
   NUMTL *m3dc; // 0x3dc
   NUMTL *m3e0; // 0x3e0
   void FUN_006567d0();
-  int Add(void *id, Special00656990 *sp);
+  int Add(void *id, nuhspecial_s *sp);
   int AddId(void *id);
 };
 
@@ -160,25 +184,16 @@ void List00656910::Reset() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656990
-void SpecialList00656990::AddHidden(World00656990 *world, char *name) {
-  if (count < 16) {
-    NuSpecialFind((nugscn_s *)world->scn140, (nuhspecial_s *)&specials[count],
+void Obj00656ce0::AddHidden(WORLDINFO_s *world, char *name) {
+  if (n < 16) {
+    NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&specials[n],
                   name, 0);
-    NuSpecialSetVisibility(&specials[count], 0);
-    count++;
+    NuSpecialSetVisibility(&specials[n], 0);
+    n++;
   }
 }
 
-struct NUFPAR;
-struct WORLDINFO {
-  char pad0[0x53b4];
-  SpecialList00656990 *hidden;
-};
-
-struct ParserView {
-  char pad0[0x910];
-  char *name;
-};
+struct nufpar_s;
 
 struct Obj00656ba0 {
   char pad0[1];
@@ -208,7 +223,7 @@ int LightningManager::AddId(void *id) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656a10
-int LightningManager::Add(void *id, Special00656990 *sp) {
+int LightningManager::Add(void *id, nuhspecial_s *sp) {
   if (b3 >= 32) {
     return 0;
   }
@@ -221,30 +236,8 @@ int LightningManager::Add(void *id, Special00656990 *sp) {
 
 extern i32 g_unk00967214;
 
-struct ParticleView {
-  u8 b0;
-  u8 flags;
-  char pad2[0x3c6];
-  f32 f3c8;
-  char pad3cc[4];
-  f32 f3d0;
-  f32 f3d4;
-  f32 f3d8;
-  void Init(i32 flag, i32 bit);
-  void Update();
-  void SetFlag10(i32 on);
-};
-
-struct Pick00656a70 {
-  char pad0[2];
-  char n;
-  char pad3[5];
-  char slots[1][12];
-  char *Pick();
-};
-
 // FUNCTION: LEGOBATMAN 0x00656a70
-char *Pick00656a70::Pick() {
+char *Obj00656ce0::Pick() {
   if (n == 0)
     return 0;
   return slots[(int)(NuRandFloat() * n)];
@@ -253,12 +246,12 @@ char *Pick00656a70::Pick() {
 struct Obj00656ab0Arg {
   u8 b0;
   char pad1[7];
-  Special00656990 sp;
+  nuhspecial_s sp;
 };
 
 struct Obj00656ab0 {
   char pad0[4];
-  Special00656990 *special;
+  nuhspecial_s *special;
   char pad8[0x3c8 - 8];
   f32 f3c8;
   f32 f3cc;
@@ -279,7 +272,7 @@ void Obj00656ab0::Start(Obj00656ab0Arg *arg) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656b10
-void ParticleView::Init(i32 flag, i32 bit) {
+void Obj00656ce0::Init(i32 flag, i32 bit) {
   g_unk00967214 = 1;
   u8 r = (u8)(NuRandFloat() * -3.0);
   flags |= 1;
@@ -307,34 +300,6 @@ void Obj00656ba0::Set(i32 unused, i32 randomise, i32 flag) {
   f5 = flag;
 }
 
-struct Obj00656ce0 {
-  u8 b0;
-  u8 flags;
-  char pad2;
-  char count;
-  Special00656990 *cur;
-  char pad8[0xc8 - 8];
-  struct {
-    u8 on;
-    char pad1[3];
-    i32 value;
-    Special00656990 sp;
-    char pad14[4];
-  } e[16];
-  char pad248[0x3c8 - 0xc8 - 0x18 * 16];
-  f32 f3c8;
-  f32 f3cc;
-  f32 f3d0;
-  f32 f3d4;
-  u32 pad3d8;
-  void *f3dc;
-  void *f3e0;
-  i32 Unk_00656c00();
-  void Trigger();
-  void Unk_00656db0();
-  void Unk_00656f60();
-};
-
 // FUNCTION: LEGOBATMAN 0x00656c00
 i32 Obj00656ce0::Unk_00656c00() {
   if (!b0 && f3c8 <= 0.0f && f3d0 <= 0.0f)
@@ -343,7 +308,7 @@ i32 Obj00656ce0::Unk_00656c00() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656c30
-void ParticleView::SetFlag10(i32 on) {
+void Obj00656ce0::SetFlag10(i32 on) {
   if (on) {
     flags |= 0x10;
   } else {
@@ -354,7 +319,7 @@ void ParticleView::SetFlag10(i32 on) {
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00656c50
-void ParticleView::Update() {
+void Obj00656ce0::Update() {
   if ((flags & 0x10) && b0 == 0) {
     if (f3c8 <= 0.0f && f3d0 <= 0.0f) {
       if (f3d8 <= 0.0f) {
@@ -378,10 +343,6 @@ struct World00656ce0List {
   World00656ce0Inner **items;
   i32 count;
 };
-struct World00656ce0 {
-  char pad0[0x2af0];
-  World00656ce0List *list;
-};
 
 // GLOBAL: LEGOBATMAN 0x009672e0
 u8 g_unk009672e0 = 40;
@@ -392,8 +353,7 @@ u8 g_unk009672e8 = 35;
 
 // FUNCTION: LEGOBATMAN 0x00656ce0
 void Obj00656ce0::Trigger() {
-  World00656ce0List *list =
-      ((World00656ce0 *)WorldInfo_CurrentlyActive())->list;
+  World00656ce0List *list = ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->list;
   if (list != 0) {
     i32 n = list->count;
     i32 i = 0;
@@ -426,10 +386,10 @@ void Obj00656ce0::Trigger() {
 // steps the fade timers (f3c8 fade-in, f3d0 hold) and the pick visibility.
 // FUNCTION: LEGOBATMAN 0x00656db0
 void Obj00656ce0::Unk_00656db0() {
-  ((ParticleView *)this)->Update();
+  ((Obj00656ce0 *)this)->Update();
   Trigger();
   if (g_unk00967214 == 0) {
-    ((ParticleView *)this)->Init(1, 1);
+    ((Obj00656ce0 *)this)->Init(1, 1);
   }
   if ((flags & 2) && f3c8 <= 0.0f) {
     f32 r = (f32)(NuRandFloat() + 2.0);
@@ -465,7 +425,7 @@ void Obj00656ce0::Unk_00656db0() {
   }
   if (f3c8 > 0.0f) {
     if (f3c8 == f3cc) {
-      cur = (Special00656990 *)((Pick00656a70 *)this)->Pick();
+      cur = (nuhspecial_s *)((Obj00656ce0 *)this)->Pick();
       if (cur != 0) {
         NuSpecialSetVisibility(cur, 1);
       }
@@ -506,15 +466,15 @@ void Obj00656ce0::Unk_00656f60() {
 
 // FUNCTION: LEGOBATMAN 0x00657110
 void Unk_00657110(void) {
-  ((ParticleView *)((WORLDINFO *)WorldInfo_CurrentlyLoading())->hidden)
+  ((Obj00656ce0 *)((WORLDINFO_s *)WorldInfo_CurrentlyLoading())->hidden)
       ->flags |= 0x10;
 }
 
 // FUNCTION: LEGOBATMAN 0x00657120
-void ParseHiddenSpecial(ParserView *parser) {
+void ParseHiddenSpecial(nufpar_s *parser) {
   if (NuFParGetWord((nufpar_s *)parser)) {
-    ((WORLDINFO *)WorldInfo_CurrentlyLoading())
-        ->hidden->AddHidden((World00656990 *)WorldInfo_CurrentlyLoading(),
-                            parser->name);
+    ((WORLDINFO_s *)WorldInfo_CurrentlyLoading())
+        ->hidden->AddHidden((WORLDINFO_s *)WorldInfo_CurrentlyLoading(),
+                            parser->word_buf);
   }
 }

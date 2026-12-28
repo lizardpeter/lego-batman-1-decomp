@@ -5,6 +5,7 @@
 #include <stddef.h>
 
 #include "../nucore/numem_unk_api.h"
+#include "nulst_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0067dce0
@@ -13,19 +14,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // List node header is 16 bytes; user data follows it.
 struct nulst_s;
-
-struct nulst_s {
-  nulstnode_s *free;                 // 0x0
-  nulstnode_s *free_tail;            // 0x4
-  nulstnode_s *head;                 // 0x8
-  nulstnode_s *tail;                 // 0xc
-  unsigned short element_count;      // 0x10
-  unsigned short element_size;       // 0x12
-  unsigned short element_size_total; // 0x14
-  short used_count;                  // 0x16
-  int safe_thread;                   // 0x18
-  unsigned char pad1c[4];
-};
 
 // GLOBAL: LEGOBATMAN 0x009d5824
 extern int nu_current_thread_id;

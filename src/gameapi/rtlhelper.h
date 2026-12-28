@@ -6,7 +6,7 @@
 #include "edtools/edclassinterface.h"
 
 struct RTL_LIGHT;
-struct RTL_SET;
+struct Unk0058b970Owner;
 
 class RTLHelper : public EdClassInterface { // size 0x8c
 public:
@@ -25,7 +25,7 @@ public:
 
   char *Get(i32 level);
   void Free(i32 level);
-  RTL_SET *GetIndexedSet(u32 level);
+  Unk0058b970Owner *GetIndexedSet(u32 level);
 
   i32 unk_08;
   char *sets[32]; // 0x0c

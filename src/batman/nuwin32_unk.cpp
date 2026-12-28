@@ -230,7 +230,7 @@ extern HWND__ *g_hwnd_0ad31c4;
 // FUNCTION: LEGOBATMAN 0x00526160
 i32 NuKeyboardPlatformStartup(void) {
   FUN_00525eb0();
-  FUN_00528e60((i32)((void *)g_hwnd_0ad31c4), (i32)((void *)g_unk00ad31c0));
+  FUN_00528e60((iptr)((void *)g_hwnd_0ad31c4), (iptr)((void *)g_unk00ad31c0));
   SetCursor(NULL);
   PCDeviceShowCursor(0);
   PCDeviceSetRenderState(0x16, 1);
@@ -240,7 +240,7 @@ i32 NuKeyboardPlatformStartup(void) {
 // FUNCTION: LEGOBATMAN 0x005261a0
 extern "C" void NuIsRenderingPossible() {}
 
-extern void NuSoundSetUnk009e6e18(int value);
+extern void NuSoundSetUnk009e6e18(iptr value);
 
 // FUNCTION: LEGOBATMAN 0x005261b0
 void NuWin32InitDATFiles(const char **names, i32 count, void *arena) {
@@ -253,7 +253,7 @@ void NuWin32InitDATFiles(const char **names, i32 count, void *arena) {
           NuDatOpen((char *)names[index], (variptr_u *)arena, NULL);
     }
     NuDatSet(((void **)&StartupDatList)[0]);
-    NuSoundSetUnk009e6e18((int)((void **)&StartupDatList)[0]);
+    NuSoundSetUnk009e6e18((iptr)((void **)&StartupDatList)[0]);
   }
 }
 
@@ -518,7 +518,7 @@ void FUN_00527b50(void *src) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00527b70
-void SetUnk009d136c(i32 v) { NuHwParameter33 = (void *)v; }
+void SetUnk009d136c(iptr v) { NuHwParameter33 = (void *)v; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/save_folder.cpp
@@ -530,18 +530,18 @@ extern "C" void NuHwCallParameter33(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094d3a8
-i32 g_unk0094d3a8 = (i32) "TTales";
+iptr g_unk0094d3a8 = (iptr) "TTales";
 // GLOBAL: LEGOBATMAN 0x0094d3ac
-i32 g_unk0094d3ac = (i32) "GameTitle";
+iptr g_unk0094d3ac = (iptr) "GameTitle";
 // GLOBAL: LEGOBATMAN 0x0094d3a4
-extern i32 g_unk0094d3a4;
+extern iptr g_unk0094d3a4;
 // GLOBAL: LEGOBATMAN 0x0094d3b0
 extern i32 g_unk0094d3b0;
 // GLOBAL: LEGOBATMAN 0x009d1350
 i32 g_unk009d1350;
 
 // FUNCTION: LEGOBATMAN 0x00527b10
-extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
+extern "C" void PcRegisterSaveFolder(i32 a, i32 b, iptr c, i32 d) {
   g_unk0094d3a8 = a;
   g_unk0094d3ac = b;
   g_unk0094d3a4 = c;

@@ -32,29 +32,16 @@ void Unk_InlineUser_radio_unk(f32 *v, f32 a, i32 i) {
 
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/numath/numtx.h"
+#include "../gameapi/gizmoblowup_unk.h"
+#include "worldinfo_unk.h"
 typedef struct GIZMOSYS_s GIZMOSYS;
 typedef struct nugscn_s NUGSCN;
 
-typedef struct RADIOBLOWUP_s {
-  numtx_s transform; // 0x00
-  u8 pad40[0xa0 - 0x40];
-  u32 flags; // 0xa0
-  u8 pada4[0xfe - 0xa4];
-  char name[1]; // 0xfe
-} RADIOBLOWUP;
-
 typedef struct RADIO_s {
-  RADIOBLOWUP *blowup; // 0x00
-  NUHSPECIAL special;  // 0x04
-  f32 time;            // 0x10
+  GIZMOBLOWUP_s *blowup; // 0x00
+  NUHSPECIAL special;    // 0x04
+  f32 time;              // 0x10
 } RADIO;
-
-typedef struct RADIOWORLD_s {
-  u8 pad0[0x140];
-  NUGSCN *current_gscn; // 0x140
-  u8 pad144[0x2b0c - 0x144];
-  GIZMOSYS *gizmo_sys; // 0x2b0c
-} RADIOWORLD;
 
 struct RADIO_ENTRY;
 // GLOBAL: LEGOBATMAN 0x009ccb00
@@ -120,9 +107,9 @@ void UpdateRadios() {
       GizmoBlowupUpdateMatrix((GIZMOBLOWUP_s *)radio->blowup);
       scale.x = NuSinApprox(angle) * g_unk00943b0c + 1.0;
       scale.y = scale.z = scale.x;
-      NuMtxPreScale(&radio->blowup->transform, &scale);
+      NuMtxPreScale(&radio->blowup->mtx, &scale);
       radio->blowup->flags |= 0x10000;
-      PlaySfx("swdisco", (nuvec_s *)&radio->blowup->transform.m30);
+      PlaySfx("swdisco", (nuvec_s *)&radio->blowup->mtx.m30);
     } else {
       if (NuSpecialExistsFn(&radio->special) == 0) {
         continue;
@@ -157,14 +144,14 @@ void PlayRadio(char *special_name, char *blowup_name, i32 play) {
     return;
   found:
     if (blowup_name != NULL) {
-      GIZMO *gizmo = GizmoFindByName(((RADIOWORLD *)WORLD)->gizmo_sys,
+      GIZMO *gizmo = GizmoFindByName(((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
                                      blowup_gizmotype_id, blowup_name);
       if (gizmo == NULL)
         return;
-      radio->blowup = (RADIOBLOWUP *)gizmo->object;
+      radio->blowup = (GIZMOBLOWUP_s *)gizmo->object;
     } else if (special_name == NULL ||
-               NuSpecialFind(((RADIOWORLD *)WORLD)->current_gscn,
-                             &radio->special, special_name, 1) == 0) {
+               NuSpecialFind(((WORLDINFO_s *)WORLD)->scn140, &radio->special,
+                             special_name, 1) == 0) {
       return;
     }
     radio->time = g_unk00943b04;

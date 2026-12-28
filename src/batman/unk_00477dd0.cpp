@@ -50,7 +50,8 @@ i32 FUN_005aae80(void);
 i32 FUN_00649ec0(void);
 i32 Unk_004f0a70(i16 *type);
 i32 FUN_00641560(i16 *id);
-i32 Tag_UpdateHint(HINT_s *hint);
+struct HINT;
+i32 Tag_UpdateHint(HINT *hint);
 i32 Batarang_UpdateHint(void *hint);
 i32 Fire_UpdateHint(HINT_s *hint);
 i32 FUN_004910e0(i16 *arg);
@@ -221,7 +222,7 @@ void FUN_00477ec0(void) {
   g_unk00960ecc = 0x1bb;
   g_unk00960ed0 = 0x1bc;
   g_unk00960ed4 = 0x1b9;
-  HintSys_Setup_005d4d90(0, (i32)g_unk0093cde8, (i32)(((u8 *)Game_) + 0x7bc4),
+  HintSys_Setup_005d4d90(0, (iptr)g_unk0093cde8, (iptr)(((u8 *)Game_) + 0x7bc4),
                          3);
   (*(void **)&g_unk00ac6f3c) = Hint_FindHint(g_unk00960e88);
 }

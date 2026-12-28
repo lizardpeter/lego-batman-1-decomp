@@ -5,8 +5,8 @@
 
 struct Unk42fec0Obj;
 struct Unk430970Obj;
-struct Zap4e0Obj;
+struct GameObject_s;
 
-void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed);
+void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed);
 void FUN_0042fec0(Unk42fec0Obj *obj);
 void FUN_00430970(Unk430970Obj *obj);

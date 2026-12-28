@@ -1,0 +1,16 @@
+#pragma once
+
+#include "../nu2api/nucore/common.h"
+
+struct IconDrawName;
+struct IconDrawName;
+struct IconDrawName;
+struct IconDrawName;
+struct ItemTable {
+  union {
+    char *items;           // 0x0
+    IconDrawName *items_0; // 0x0
+  };
+  i32 count;                 // 0x4, at most 32
+  u8 player_items[2][0x500]; // 0x8, each player's 32 entries of 0x28 bytes
+};

@@ -72,13 +72,9 @@ void InteractiveDisplayManager::DumpLevel(WORLDINFO_s *world) {
 
 #include "../gameapi/gamepads_unk.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../gameapi/gameobject_unk.h"
 
 // Raw view for UpdateInputs.
-
-struct IDMPLAYER_s {
-  u8 pad000[0x1fc];
-  u8 flags1fc; // 0x1fc
-};
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
@@ -104,8 +100,8 @@ void InteractiveDisplayManager::UpdateInputs() {
   input_x = input_y = 0.0f;
   confirm = cancel = 0;
   for (i32 i = 0; i < 2; i++) {
-    if (GamePad[i].input_ready && ((IDMPLAYER_s *)Player[i]) &&
-        (((IDMPLAYER_s *)Player[i])->flags1fc & 0x80)) {
+    if (GamePad[i].input_ready && ((GameObject_s *)Player[i]) &&
+        (((GameObject_s *)Player[i])->b1fc & 0x80)) {
       if (GamePad[i].bound_pad->digital_buttons_pressed &
           ((u32)g_unk0095f778)) {
         confirm = 1;

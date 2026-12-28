@@ -23,34 +23,24 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_0062d7c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
+#include "missiondata_s.h"
 
-struct MISSIONDATA_s { // size 0x18 (saga-pc legoapi/world/mission.h)
-  i16 find_character;
-  i16 level;
-  i16 name_id;
-  i16 text_id;
-  i32 bounty;
-  i32 alternate_bounty;
-  u16 time;
-  i8 index;
-  u8 unknown_13[5];
-};
 struct MISSIONSAVE_s;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 typedef struct MISSIONSAVE_s MISSIONSAVE;
 
 #include "timer_unk.h"
 
 struct MISSIONSYS_s {
-  MISSIONDATA *missions;       // mission table
-  MISSIONDATA *active_mission; // 0x04 (pointer to the active mission entry)
-  TIMER timer;                 // 0x08
-  MISSIONSAVE *mission_save;   // 0x18
-  u8 count;                    // 0x1c
-  u8 state;                    // 0x1d (mission state)
-  u8 flags;                    // 0x1e
-  u8 character_count;          // 0x1f
-  i16 character_ids[8];        // 0x20
+  MISSIONDATA_s *missions;       // mission table
+  MISSIONDATA_s *active_mission; // 0x04 (pointer to the active mission entry)
+  TIMER timer;                   // 0x08
+  MISSIONSAVE *mission_save;     // 0x18
+  u8 count;                      // 0x1c
+  u8 state;                      // 0x1d (mission state)
+  u8 flags;                      // 0x1e
+  u8 character_count;            // 0x1f
+  i16 character_ids[8];          // 0x20
 };
 typedef struct MISSIONSYS_s MISSIONSYS;
 
@@ -65,8 +55,8 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
   NUFPAR *parser;
   MISSIONSYS temporary;
   MISSIONSYS *destination;
-  MISSIONDATA *mission;
-  i32 character;
+  MISSIONDATA_s *mission;
+  iptr character;
   parser = NuFParCreate(file);
   if (parser == 0) {
     Unk_0062d7b0(file);
@@ -75,7 +65,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
   memset(&temporary, 0, sizeof(temporary));
   temporary.flags |= 1;
   buffer_start->addr = (buffer_start->addr + 3) & ~3u;
-  temporary.missions = (MISSIONDATA *)buffer_start->void_ptr;
+  temporary.missions = (MISSIONDATA_s *)buffer_start->void_ptr;
   mission = temporary.missions;
   temporary.mission_save = save;
   while (temporary.count < 20 && NuFParGetLine(parser) != 0) {
@@ -132,7 +122,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
       if (mission->find_character != -1 && mission->level != -1) {
         ++temporary.count;
         ++mission;
-        buffer_start->addr += sizeof(MISSIONDATA);
+        buffer_start->addr += sizeof(MISSIONDATA_s);
       }
     }
   }

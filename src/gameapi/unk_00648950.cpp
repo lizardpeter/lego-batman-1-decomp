@@ -16,6 +16,13 @@
 #include "gamemenuall_api.h"
 #include "unk_0062bf50_api.h"
 #include "unk_00648950_vars.h"
+#include "area_unk.h"
+#include "../nu2api/nufile/nufpar.h"
+#include "../batman/leveldata_unk.h"
+#include "../batman/worldinfo_unk.h"
+#include "../batman/episodesave_s.h"
+#include "eplevelentry.h"
+#include "../batman/edata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 i32 EPISODECOUNT;
@@ -27,14 +34,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00648950(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct EpNufpar {
-  char pad0[0x910];
-  char *word;
-};
-struct EpArea {
-  char pad0[0x7c];
-  u32 flags;
-};
 struct EpisodeRec {
   i16 name_id;
   i16 text_id;
@@ -43,7 +42,7 @@ struct EpisodeRec {
   u8 regular_areas;
   u8 index;
   u8 flags;
-  EpArea *intro_area;
+  AREADATA_s *intro_area;
 };
 extern "C++" {}
 // Stand-in for the empty report function at 0x00648940 (arcade_unk.cpp): the
@@ -54,7 +53,7 @@ static void Unk_00648940(...) {}
 EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
                                    VARIPTR *buffer_end, i32 max_count,
                                    i32 *count_out) {
-  EpNufpar *parser = (EpNufpar *)NuFParCreate(path);
+  nufpar_s *parser = (nufpar_s *)NuFParCreate(path);
   EpisodeRec *episode_base;
   EpisodeRec *episode;
   i32 episode_count;
@@ -76,27 +75,27 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
 
   while (NuFParGetLine((nufpar_s *)parser) != 0) {
     NuFParGetWord((nufpar_s *)parser);
-    if (parser->word[0] == '\0') {
+    if (parser->word_buf[0] == '\0') {
       continue;
     }
 
     if (in_episode) {
-      if (NuStrICmp(parser->word, "episode_end") == 0) {
+      if (NuStrICmp(parser->word_buf, "episode_end") == 0) {
         in_episode = 0;
         if (episode->area_count > 0) {
           episode_count++;
           episode++;
         }
-      } else if (NuStrICmp(parser->word, "area") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "area") == 0) {
         if (episode->area_count < 10 &&
             NuFParGetWord((nufpar_s *)parser) != 0) {
-          EpArea *area;
-          i32 area_index;
+          AREADATA_s *area;
+          iptr area_index;
           i32 i;
           i32 j;
           i32 found;
 
-          area = (EpArea *)Area_FindByName(parser->word, &area_index);
+          area = (AREADATA_s *)Area_FindByName(parser->word_buf, &area_index);
           if (area_index != -1) {
             for (i = 0; i < episode->area_count; i++) {
               if (episode->area_ids[i] == area_index) {
@@ -125,22 +124,23 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
             }
           }
         }
-      } else if (NuStrICmp(parser->word, "name_id") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "name_id") == 0) {
         episode->name_id = (i16)NuFParGetInt((nufpar_s *)parser);
-      } else if (NuStrICmp(parser->word, "text_id") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "text_id") == 0) {
         episode->text_id = (i16)NuFParGetInt((nufpar_s *)parser);
-      } else if (NuStrICmp(parser->word, "hero_episode") == 0 ||
-                 NuStrICmp(parser->word, "hero") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "hero_episode") == 0 ||
+                 NuStrICmp(parser->word_buf, "hero") == 0) {
         episode->flags |= 1;
-      } else if (NuStrICmp(parser->word, "villain_episode") == 0 ||
-                 NuStrICmp(parser->word, "villain") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "villain_episode") == 0 ||
+                 NuStrICmp(parser->word_buf, "villain") == 0) {
         episode->flags |= 2;
-      } else if (NuStrICmp(parser->word, "intro_area") == 0) {
+      } else if (NuStrICmp(parser->word_buf, "intro_area") == 0) {
         if (NuFParGetWord((nufpar_s *)parser) != 0) {
-          episode->intro_area = (EpArea *)Area_FindByName(parser->word, 0);
+          episode->intro_area =
+              (AREADATA_s *)Area_FindByName(parser->word_buf, 0);
         }
       }
-    } else if (NuStrICmp(parser->word, "episode_start") == 0 &&
+    } else if (NuStrICmp(parser->word_buf, "episode_start") == 0 &&
                episode_count < max_count) {
       in_episode = 1;
       memset(episode, 0, 0x1c);
@@ -166,35 +166,9 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
   return 0;
 }
 
-struct Unk00648d80Area {
-  char pad0[0x40];
-  char name[0x20];
-  i16 levels[14];
-  u32 flags;
-  char pad80[4];
-  u8 index;
-  u8 level_count;
-  char pad86[0x8c - 0x86];
-  u16 time_trial_time;
-  char pad8e[0xbc - 0x8e];
-};
-struct Unk00648d80Obj {
-  char pad0[4];
-  i16 ids[10];
-  u8 count;
-};
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 
-struct EpLevelEntry {
-  i16 name_id;
-  i16 text_id;
-  i16 levels[10];
-  u8 level_count;
-  char pad19[0x1b - 0x19];
-  u8 flags;
-  char pad1c[0x20 - 0x1c];
-};
 struct EDATA_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c0
 EDATA_s *EDataList;
@@ -219,10 +193,10 @@ i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00648d80
-i32 FUN_00648d80(Unk00648d80Obj *o, u32 mask, u32 value) {
+i32 FUN_00648d80(EDATA_s *o, u32 mask, u32 value) {
   i32 i;
   for (i = 0; i < o->count; i++) {
-    Unk00648d80Area *a = &((Unk00648d80Area *)ADataList)[o->ids[i]];
+    AREADATA_s *a = &((AREADATA_s *)ADataList)[o->ids[i]];
     if ((a->flags & mask) == value) {
       return a->index;
     }
@@ -230,35 +204,16 @@ i32 FUN_00648d80(Unk00648d80Obj *o, u32 mask, u32 value) {
   return -1;
 }
 
-struct AreaSaveEntry00648de0 {
-  u8 story_complete;
-  u8 freeplay_complete;
-  u8 complete;
-  char done;
-  u8 pad4;
-  u8 minikit_count;
-  u8 minikit_complete;
-  u8 red_brick_complete : 1;
-  u8 challenge_complete : 1;
-  f32 time_trial_time;
-};
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
-struct AreaList00648de0 {
-  char pad0[4];
-  short idx[10];
-  char pad1[1];
-  u8 count;
-};
-
 // FUNCTION: LEGOBATMAN 0x00648de0
-int Episode_CountOpenAreas(AreaList00648de0 *list, int *num_done) {
+int Episode_CountOpenAreas(EpLevelEntry *list, int *num_done) {
   int n = 0;
-  if (list && ((AreaSaveEntry00648de0 *)Game_AreaSave)) {
+  if (list && ((AREASAVE_s *)Game_AreaSave)) {
     int i;
     for (i = 0; i < list->count; i++) {
-      if (((AreaSaveEntry00648de0 *)Game_AreaSave)[list->idx[i]].done) {
+      if (((AREASAVE_s *)Game_AreaSave)[list->levels[i]].done_3) {
         n++;
       }
     }
@@ -282,12 +237,12 @@ i32 FUN_00648e40(u8 mask, i32 *total) {
     if (mask == 0 || (*((u8 *)((EpLevelEntry *)EDataList) + i * 0x20 + 0x1b) &
                       mask) == mask) {
       (*total)++;
-      AreaList00648de0 *l = (AreaList00648de0 *)&((EpLevelEntry *)EDataList)[i];
+      EpLevelEntry *l = (EpLevelEntry *)&((EpLevelEntry *)EDataList)[i];
       i32 n = 0;
-      if (l && ((AreaSaveEntry00648de0 *)Game_AreaSave)) {
+      if (l && ((AREASAVE_s *)Game_AreaSave)) {
         i32 j;
         for (j = 0; j < l->count; j++) {
-          if (((AreaSaveEntry00648de0 *)Game_AreaSave)[l->idx[j]].done) {
+          if (((AREASAVE_s *)Game_AreaSave)[l->levels[j]].done_3) {
             n++;
           }
         }
@@ -311,12 +266,6 @@ i32 FUN_00648f00(i32 level) {
   }
   return -1;
 }
-
-struct EpSaveEntry00648f60 {
-  char pad0[8];
-  u8 superstory_complete;
-  char pad9[3];
-};
 
 struct EPISODESAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c8
@@ -371,8 +320,8 @@ i32 EpCharKitTotal;
 i32 EpCompleteCount;
 
 // FUNCTION: LEGOBATMAN 0x00648f60
-i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
-  AreaSaveEntry00648de0 *saves = (AreaSaveEntry00648de0 *)Game_AreaSave;
+i32 Episode_CountOpenAreas(iptr episode_index, i32 area_index) {
+  AREASAVE_s *saves = (AREASAVE_s *)Game_AreaSave;
   i32 open = 0;
   EpCompleteCount = EpCompleteTotal = 0;
   EpMiniKitCount = EpMiniKitTotal = 0;
@@ -387,9 +336,9 @@ i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
   }
   if (EpisodeGoldBrickForSuperStory != 0) {
     EpGoldBrickTotal = 1;
-    if (((EpSaveEntry00648f60 *)EpisodeSave) != 0 &&
-        ((EpSaveEntry00648f60 *)EpisodeSave)[episode_index]
-                .superstory_complete != 0) {
+    if (((EPISODESAVE_s *)EpisodeSave) != 0 &&
+        ((EPISODESAVE_s *)EpisodeSave)[episode_index].superstory_complete !=
+            0) {
       EpGoldBrickCount = 1;
     }
   }
@@ -399,29 +348,29 @@ i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
     if (area_index != -1 && id != area_index) {
       continue;
     }
-    if ((((Unk00648d80Area *)ADataList)[id].flags & 0x62) != 0) {
+    if ((((AREADATA_s *)ADataList)[id].flags & 0x62) != 0) {
       continue;
     }
-    if ((((Unk00648d80Area *)ADataList)[id].flags & 0x100) != 0) {
+    if ((((AREADATA_s *)ADataList)[id].flags & 0x100) != 0) {
       if (EpisodeGoldBrickForSuperBonus != 0) {
         ++EpGoldBrickTotal;
-        if (saves[i].done != 0) {
+        if (saves[i].done_3 != 0) {
           ++EpGoldBrickCount;
         }
       }
       continue;
     }
-    if ((((Unk00648d80Area *)ADataList)[id].flags & 4) != 0) {
+    if ((((AREADATA_s *)ADataList)[id].flags & 4) != 0) {
       if (g_unk00ab0928 != 0) {
         ++EpGoldBrickTotal;
         if (saves[id].time_trial_time <
-            (f32)((Unk00648d80Area *)ADataList)[id].time_trial_time) {
+            (f32)((AREADATA_s *)ADataList)[id].challenge_trial_time) {
           ++EpGoldBrickCount;
         }
       }
       continue;
     }
-    AreaSaveEntry00648de0 *save = &saves[id];
+    AREASAVE_s *save = &saves[id];
     ++EpCompleteTotal;
     EpMiniKitTotal += 10;
     if (save->complete != 0) {
@@ -430,13 +379,13 @@ i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
     if (g_unk00ab0910 != 0) {
       ++EpGoldBrickTotal;
     }
-    if (save->done != 0) {
+    if (save->done_3 != 0) {
       ++EpCompleteCount;
       if (g_unk00ab0910 != 0) {
         ++EpGoldBrickCount;
       }
     }
-    if ((((Unk00648d80Area *)ADataList)[id].flags & 0x10) == 0) {
+    if ((((AREADATA_s *)ADataList)[id].flags & 0x10) == 0) {
       continue;
     }
     if (g_unk00ab0914 != 0) {
@@ -514,17 +463,12 @@ struct MENU_s {
   i32 cancel;  // 0x68
 };
 
-struct Unk00649250World {
-  char pad0[0x120];
-  i32 level; // 0x120
-  i32 area;  // 0x124
-};
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 
 typedef struct MISSIONSYS_s MISSIONSYS;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
@@ -538,12 +482,6 @@ i32 g_unk009630b0 = -1;
 struct MENU;
 void BackupMenu(void);
 
-struct Unk006496c0Level {
-  char pad0[0x40];
-  char name[0xd8 - 0x40];
-  i8 sd8;
-  char padd9[0x150 - 0xd9];
-};
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA_s *LDataList;
@@ -558,13 +496,14 @@ extern i16 *g_unk00a9581c;
 // FUNCTION: LEGOBATMAN 0x00649250
 void Unk_00649250(MENU_s *menu) {
   if (menu->confirm != 0) {
-    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) !=
+        0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
     g_unk00ad11cc = menu->selected_row - menu->first_row;
     i32 level_index;
-    if (FindEpisodeOfLevel(((Unk00649250World *)WORLD)->area, &level_index) !=
+    if (FindEpisodeOfLevel(((WORLDINFO_s *)WORLD)->i124, &level_index) !=
         g_unk00ad11cc) {
       level_index = -1;
     }
@@ -613,15 +552,16 @@ void MenuUpdateGotoEpisodeArea(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) !=
+        0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
     g_unk00ad11d0 = ((EpLevelEntry *)EDataList)[g_unk00ad11cc].levels[row];
     i32 y;
-    if (g_unk00ad11d0 == ((Unk00649250World *)WORLD)->area) {
-      y = ((Unk006496c0Level *)LDataList)[((Unk00649250World *)WORLD)->level]
-              .sd8;
+    if (g_unk00ad11d0 == ((WORLDINFO_s *)WORLD)->i124) {
+      y = ((LEVELDATA_s *)LDataList)[((WORLDINFO_s *)WORLD)->level_idx]
+              .area_level_index;
     } else {
       y = -1;
     }
@@ -636,10 +576,10 @@ void MenuDrawGotoEpisodeArea(MENU_s *menu) {
   char text[0x80];
   for (i32 i = 0; i < ((EpLevelEntry *)EDataList)[g_unk00ad11cc].level_count;
        i++) {
-    Unk00648d80Area *area =
-        &((Unk00648d80Area *)
+    AREADATA_s *area =
+        &((AREADATA_s *)
               ADataList)[((EpLevelEntry *)EDataList)[g_unk00ad11cc].levels[i]];
-    NuSPrintf(text, "%i. %s", i + 1, area->name);
+    NuSPrintf(text, "%i. %s", i + 1, area->file);
     if (area->flags & 0x4000) {
       NuStrCat(text, " ~2(Hero)");
     } else if (area->flags & 0x8000) {
@@ -652,7 +592,7 @@ void MenuDrawGotoEpisodeArea(MENU_s *menu) {
 // FUNCTION: LEGOBATMAN 0x006495f0
 void Unk_006495f0(MENU_s *menu) {
   if (menu->confirm != 0) {
-    i32 count = ((Unk00648d80Area *)ADataList)[g_unk00ad11d0].level_count;
+    i32 count = ((AREADATA_s *)ADataList)[g_unk00ad11d0].level_count;
     i32 row = menu->selected_row - menu->first_row;
     menu->last_row = (i16)(menu->first_row + count - 1);
     if (row > count - 1) {
@@ -660,15 +600,15 @@ void Unk_006495f0(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) !=
+        0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
     ChallengeMode = 0;
-    FUN_0060f100(
-        (LEVELDATA *)&((Unk006496c0Level *)LDataList)
-            [((Unk00648d80Area *)ADataList)[g_unk00ad11d0].levels[row]],
-        -1, -1, 1);
+    FUN_0060f100((LEVELDATA *)&((LEVELDATA_s *)LDataList)
+                     [((AREADATA_s *)ADataList)[g_unk00ad11d0].levels[row]],
+                 -1, -1, 1);
   } else if (menu->cancel != 0) {
     BackupMenu();
   }
@@ -677,13 +617,12 @@ void Unk_006495f0(MENU_s *menu) {
 // FUNCTION: LEGOBATMAN 0x006496c0
 void Unk_006496c0(MENU_s *menu) {
   char text[0x80];
-  for (i32 i = 0; i < ((Unk00648d80Area *)ADataList)[g_unk00ad11d0].level_count;
+  for (i32 i = 0; i < ((AREADATA_s *)ADataList)[g_unk00ad11d0].level_count;
        i++) {
-    NuStrCpy(
-        text,
-        ((Unk006496c0Level *)
-             LDataList)[((Unk00648d80Area *)ADataList)[g_unk00ad11d0].levels[i]]
-            .name);
+    NuStrCpy(text,
+             ((LEVELDATA_s *)
+                  LDataList)[((AREADATA_s *)ADataList)[g_unk00ad11d0].levels[i]]
+                 .name);
     GameDrawMenuEntry(menu, text);
   }
 }

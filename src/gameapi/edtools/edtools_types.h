@@ -113,7 +113,7 @@ public:
   i32 SerialiseInt32(i32 &value);
   i32 SerialiseByte(u8 &value);
 
-  i32 version;                    // 0x04
+  iptr version;                   // 0x04
   i32 mode;                       // 0x08
   i32 swap_endianness;            // 0x0c
   i32 led_file;                   // 0x10

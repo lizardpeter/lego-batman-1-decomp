@@ -13,22 +13,22 @@ typedef struct numemblklink_s {
 
 typedef struct numemblk_s {
   NUMEMBLKLINK *free_list; // 0x00
-  u32 stride;              // 0x04
+  uptr stride;             // 0x04
   i32 capacity;            // 0x08
   u16 flags;               // 0x0c, 1 = external storage
   i16 free_count;          // 0x0e
 } NUMEMBLK;
 
 // FUNCTION: LEGOBATMAN 0x006d4260
-NUMEMBLK *NuMemBlkCreate(i32 element_size, i32 count, u32 alignment_mask) {
+NUMEMBLK *NuMemBlkCreate(i32 element_size, i32 count, uptr alignment_mask) {
   if (element_size < (i32)sizeof(NUMEMBLKLINK))
     element_size = sizeof(NUMEMBLKLINK);
-  u32 stride = (element_size + alignment_mask) & ~alignment_mask;
+  uptr stride = (element_size + alignment_mask) & ~alignment_mask;
   NUMEMBLK *pool = (NUMEMBLK *)NuMemAllocFn(
       ((sizeof(NUMEMBLK) + alignment_mask) & ~alignment_mask) + stride * count,
       __FILE__, 0x6c);
   NUMEMBLKLINK *link =
-      (NUMEMBLKLINK *)(((u32)pool + sizeof(NUMEMBLK) + alignment_mask) &
+      (NUMEMBLKLINK *)(((uptr)pool + sizeof(NUMEMBLK) + alignment_mask) &
                        ~alignment_mask);
   pool->stride = stride;
   pool->free_list = link;
@@ -51,7 +51,7 @@ NUMEMBLK *NuMemBlkCreateEx(i32 element_size, i32 count, u32 alignment_mask,
     element_size = sizeof(NUMEMBLKLINK);
   u32 stride = (element_size + alignment_mask) & ~alignment_mask;
   NUMEMBLK *pool = (NUMEMBLK *)storage;
-  u32 data = (u32)pool;
+  uptr data = (uptr)pool;
   data += (sizeof(NUMEMBLK) + alignment_mask) & ~alignment_mask;
   pool->stride = stride;
   pool->capacity = count;

@@ -17,6 +17,7 @@
 #include "unk_00415b90_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004e26d0_vars.h"
+#include "worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x004e26d0
 static f32 NuSinApprox(i32 angle);
@@ -49,7 +50,7 @@ struct CHEAT_s;
 struct nuvec_s;
 struct WORLDINFO_s;
 struct GameObject_s;
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position,
+void AddFiniteShotDebrisEffect(iptr *handle, i32 effect, nuvec_s *position,
                                i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
@@ -59,7 +60,7 @@ void FUN_004e2810(u8 *desc, u8 *target, u8 *owner) {
     i32 i;
     for (i = 0; i < 3; i++) {
       u16 e = *(u16 *)(desc + 0x10c + i * 2);
-      i32 handle = -1;
+      iptr handle = -1;
       if (e != 0xffff) {
         AddFiniteShotDebrisEffect(&handle, (i16)e, (nuvec_s *)(target + 0x30),
                                   1);
@@ -114,6 +115,8 @@ extern GameObject_s *Obj;
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../gameapi/gizmoblowup_unk.h"
+#include "../gameapi/gizmoblowuptype_s.h"
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -157,16 +160,6 @@ struct Unk_004e29d0_Obj {
   u32 item_blowup[5];      // 0x230
   Unk_004e29d0_Info *info; // 0x244
 };
-struct Unk_004e29d0_Type {
-  u8 pad0[0x7c];
-  u32 flags; // 0x7c
-};
-struct Unk_004e29d0_Blowup {
-  u8 pad0[0xa4];
-  u32 flags; // 0xa4
-  u8 pada8[0xb0 - 0xa8];
-  Unk_004e29d0_Type *type; // 0xb0
-};
 
 // GLOBAL: LEGOBATMAN 0x009c5a00
 extern i32 g_unk009c5a00;
@@ -187,15 +180,14 @@ void FUN_004e29d0(Unk_004e29d0_Obj *obj) {
     }
     if (info != NULL) {
       if (obj->platform_id != -1) {
-        Unk_004e29d0_Blowup *blowup =
-            (Unk_004e29d0_Blowup *)GizmoBlowUp_FindFromPlatID(
-                (WORLDINFO_s *)WORLD, obj->platform_id);
+        GIZMOBLOWUP_s *blowup = (GIZMOBLOWUP_s *)GizmoBlowUp_FindFromPlatID(
+            (WORLDINFO_s *)WORLD, obj->platform_id);
         if (blowup != NULL) {
-          i32 blowable = (g_unk009c5a00 != 0 && (blowup->flags & 0x42)) ||
-                         (g_unk009c5a00 == 0 && (blowup->flags & 2));
+          i32 blowable = (g_unk009c5a00 != 0 && (blowup->draw_flags & 0x42)) ||
+                         (g_unk009c5a00 == 0 && (blowup->draw_flags & 2));
           if ((blowable && (info->flags & 0x800000)) ||
-              (!(g_unk009c5a00 != 0 && (blowup->flags & 0x42)) &&
-               (blowup->type->flags & 0x8080) && (info->flags & 2))) {
+              (!(g_unk009c5a00 != 0 && (blowup->draw_flags & 0x42)) &&
+               (blowup->type->animation_flags & 0x8080) && (info->flags & 2))) {
             GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, -1, 0, NULL, 0);
           }
         }
@@ -331,13 +323,14 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
       i32 slot = *(char *)(*(char **)(*(char **)(actor + 0x54) + 0x24) + 0x208);
       if (slot != -1 &&
           *(i32 *)(*(char **)(actor + 0x50) + 0x14 + slot * 4) != 0) {
-        Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0),
+        Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0,
                      (f32 *)(actor + slot * 0x40 + 0xbc8), scale,
                      FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
         return;
       }
-      Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0), (f32 *)(actor + 0x80),
-                   scale, FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
+      Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0,
+                   (f32 *)(actor + 0x80), scale,
+                   FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
       return;
     }
     *(u8 *)(state + 0x27) = sf & 0xfb;
@@ -349,8 +342,8 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
       *(u8 *)(state + 0x27) = *(u8 *)(state + 0x27) & 0xfb;
       return;
     }
-    Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0), (f32 *)(src + 0x30), scale,
-                 FUN_005f2a60((i32)index % 4));
+    Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0,
+                 (f32 *)(src + 0x30), scale, FUN_005f2a60((i32)index % 4));
   }
 }
 

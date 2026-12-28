@@ -7,12 +7,36 @@
 
 struct GameObject_s;
 
+struct GAMEANIMSET_s;
+struct GAMEANIMSET_s;
+struct VehiclePadAnim;
+struct GAMEANIMSET_s;
+struct GAMEANIMSET_s;
+struct Unk0050df70Flags;
+struct GAMEANIMSET_s;
 typedef struct GIZOBSTACLE_s {
-  char name[0x10];        // 0x00
-  nuvec_s position;       // 0x10
-  nuvec_s position2;      // 0x1c
-  nuvec_s v28;            // 0x28
-  GAMEANIMSET *parts;     // 0x34
+  union {
+    char name[0x10];          // 0x0
+    VehiclePadAnim *anim_set; // 0x0
+  };
+  nuvec_s position;  // 0x10
+  nuvec_s position2; // 0x1c
+  nuvec_s v28;       // 0x28
+  union {
+    GAMEANIMSET *parts; // 0x34
+    struct {
+      char pad0[0x18];
+      i32 f18;
+    } *p34; // 0x34
+    struct Unk0050df70Flags {
+      u8 pad0[0xa];
+      u16 flags; // 0x0a
+    } *p34_34;   // 0x34
+    struct {
+      char pad0[0x18];
+      i32 f18;
+    } *f34; // 0x34
+  };
   GameObject_s *pusher;   // 0x38
   GameObject_s *object3c; // 0x3c, the object named name40
   char name40[0x10];      // 0x40
@@ -31,8 +55,11 @@ typedef struct GIZOBSTACLE_s {
   f32 f80;                // 0x80
   nuvec_s v84;            // 0x84
   u32 flags90;            // 0x90
-  i32 i94;                // 0x94
-  u8 pad98[0x9c - 0x98];
+  union {
+    i32 i94; // 0x94
+    u32 f94; // 0x94
+  };
+  u8 pad_98[0x9c - 0x98];
   u32 i9c;     // 0x9c
   u32 ia0;     // 0xa0
   nuvec_s va4; // 0xa4
@@ -44,30 +71,34 @@ typedef struct GIZOBSTACLE_s {
   i16 sbc;     // 0xbc, resolved in PostLoad when flags bit 12 is set
   i16 sbe;     // 0xbe
   i16 sfx[2];  // 0xc0
-  u8 bc4;      // 0xc4
-  u8 mode;     // 0xc5
-  u8 bc6;      // 0xc6
-  u8 padc7[0xc8 - 0xc7];
+  union {
+    u8 bc4;    // 0xc4
+    char f_c4; // 0xc4
+  };
+  u8 mode; // 0xc5
+  u8 bc6;  // 0xc6
+  u8 pad_c7[0xc8 - 0xc7];
   union {
     u32 flags; // 0xc8
     struct {
-      u32 active : 1;            // bit 0
-      u32 visible : 1;           // bit 1
-      u32 techno_controlled : 1; // bit 2
-      u32 push_controlled : 1;   // bit 3
-      u32 b4 : 7;
-      u32 b11 : 1; // bit 11
-      u32 b12 : 1;
-      u32 stay_open : 1; // bit 13
-      u32 stay_shut : 1; // bit 14
-      u32 b15 : 1;       // bit 15
-      u32 b16 : 1;       // bit 16
-      u32 b17 : 1;       // bit 17
-      u32 b18 : 1;       // bit 18
-      u32 b19 : 1;       // bit 19
-      u32 b20 : 1;       // bit 20
-      u32 b21 : 1;
-      u32 b22 : 1; // bit 22
+      u32 active : 1;            // 0xc8:0, bit 0
+      u32 visible : 1;           // 0xc8:1, bit 1
+      u32 techno_controlled : 1; // 0xc8:2, bit 2
+      u32 push_controlled : 1;   // 0xc8:3, bit 3
+      u32 b4 : 7;                // 0xc8:4
+      u32 b11 : 1;               // 0xc8:11, bit 11
+      u32 b12 : 1;               // 0xc8:12
+      u32 stay_open : 1;         // 0xc8:13, bit 13
+      u32 stay_shut : 1;         // 0xc8:14, bit 14
+      u32 b15 : 1;               // 0xc8:15, bit 15
+      u32 b16 : 1;               // 0xc8:16, bit 16
+      u32 b17 : 1;               // 0xc8:17, bit 17
+      u32 b18 : 1;               // 0xc8:18, bit 18
+      u32 b19 : 1;               // 0xc8:19, bit 19
+      u32 b20 : 1;               // 0xc8:20, bit 20
+      u32 b21 : 1;               // 0xc8:21
+      u32 b22 : 1;               // 0xc8:22, bit 22
     };
+    u8 fc8; // 0xc8
   };
 } GIZOBSTACLE;

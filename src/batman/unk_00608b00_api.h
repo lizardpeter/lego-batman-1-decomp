@@ -3,8 +3,8 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct Unk608fc0Obj;
-struct Unk609660Obj;
+struct AiAlertObj;
+struct PUSHBLOCK_s;
 struct WORLDINFO_s;
 
-Unk609660Obj *FUN_00608fc0(WORLDINFO_s *world, Unk608fc0Obj *object, f32 range);
+PUSHBLOCK_s *FUN_00608fc0(WORLDINFO_s *world, AiAlertObj *object, f32 range);

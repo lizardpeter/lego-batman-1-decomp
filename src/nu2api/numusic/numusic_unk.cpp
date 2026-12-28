@@ -24,6 +24,7 @@
 #include "../nu3d/nu3d_includes_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
+#include "pc_sound_init_config.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00536270
@@ -378,12 +379,12 @@ i32 NuMusic::ResumeTrack(u32 class_mask) {
 
 // from saga-pc nu2api/nusound_music.cpp
 // FUNCTION: LEGOBATMAN 0x005369a0
-i32 NuMusic::SelectTrackByHandle(u32 class_mask, i32 handle) {
+i32 NuMusic::SelectTrackByHandle(u32 class_mask, iptr handle) {
   if (this != NULL && the_music_player != NULL && album != NULL) {
     i32 class_index = ClassToIX(class_mask);
     if (class_index >= 0 && class_index < 6) {
       if (handle != -1) {
-        i32 track_index = handle & 0x7ff;
+        iptr track_index = handle & 0x7ff;
         i32 handle_album_index = handle >> 11;
         if (handle_album_index == (album - albums)) {
           if (track_index >= 0 && track_index < album->tracks_count) {
@@ -696,13 +697,13 @@ void NuMusic::InitData(const char *file, VARIPTR *cursor, VARIPTR end) {
     track_count = 0;
     return;
   }
-  Album *new_albums = (Album *)(((u32)string_pool_end + 3) & ~3u);
+  Album *new_albums = (Album *)(((uptr)string_pool_end + 3) & ~3u);
   if (new_albums != albums) {
     NuMemCpy(new_albums, albums, album_count * sizeof(Album));
     albums = new_albums;
   }
   Track *old_tracks = tracks;
-  Track *new_tracks = (Track *)(((u32)(albums + album_count) + 3) & ~3u);
+  Track *new_tracks = (Track *)(((uptr)(albums + album_count) + 3) & ~3u);
   if (new_tracks != old_tracks) {
     if (track_count != 0) {
       NuMemCpy(new_tracks, old_tracks, track_count * sizeof(Track));
@@ -717,7 +718,7 @@ void NuMusic::InitData(const char *file, VARIPTR *cursor, VARIPTR end) {
     }
   }
   f32 *old_indexes = indexes;
-  f32 *new_indexes = (f32 *)(((u32)(tracks + track_count) + 3) & ~3u);
+  f32 *new_indexes = (f32 *)(((uptr)(tracks + track_count) + 3) & ~3u);
   if (new_indexes != old_indexes) {
     if (index_count != 0) {
       NuMemCpy(new_indexes, old_indexes, index_count * sizeof(f32));
@@ -926,20 +927,6 @@ extern "C" f32 numusicGetDuckVolume() {
 
 // TCS layout, from saga-pc legoapi/render/core/gameliball.h
 
-// TCS layout, from saga-pc nu2api/numusic_gen.h
-struct PC_SOUND_INIT_CONFIG {
-  i32 cursor;
-  i32 end;
-  i32 device_parameter;
-  i32 sample_table;
-  i32 sample_capacity;
-  i32 option_14;
-  i32 option_18;
-  i32 option_1c;
-  i32 option_20;
-  i32 option_24;
-};
-
 // FUNCTION: LEGOBATMAN 0x00537950
 int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
                  ...) {
@@ -954,7 +941,7 @@ int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
     g_unk009e7bd8.nusound_special_positions[i].y = FLT_MAX;
     g_unk009e7bd8.nusound_special_positions[i].z = FLT_MAX;
   }
-  config.cursor = (i32)cursor;
+  config.cursor = (iptr)cursor;
   config.end = end.addr;
   config.device_parameter = device_parameter;
   config.sample_table = 0;

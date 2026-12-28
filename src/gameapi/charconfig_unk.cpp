@@ -18,188 +18,40 @@
 #include "characters_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "utilities_unk_api.h"
-
-typedef struct HEADLIGHT_s {
-  unsigned char pad0[8];
-  f32 colour[3];      // 0x08
-  f32 angle;          // 0x14
-  f32 flash_on_time;  // 0x18
-  f32 flash_off_time; // 0x1c
-  unsigned char pad20[4];
-  i32 yrot_speed; // 0x24
-  u16 xang;       // 0x28
-  i8 locator;     // 0x2a
-  unsigned char pad2b[1];
-} HEADLIGHT_s;
-
-typedef struct CCLAYER_s {
-  char name[0x18];           // 0x00
-  i16 mask_bit;              // 0x18
-  i16 hierarchy_layer_index; // 0x1a
-} CCLAYER;
-
-typedef struct CHARCONFIG_RUNTIME_s {
-  void *layer_fn;  // 0x00
-  CCLAYER *layers; // 0x04
-  unsigned char pad8[0x20 - 8];
-  f32 wheel_front_x;         // 0x20
-  f32 wheel_front_z;         // 0x24
-  f32 wheel_back_x;          // 0x28
-  f32 wheel_back_z;          // 0x2c
-  i8 awkward_locator[4];     // 0x30
-  u8 awkward_type[4];        // 0x34
-  f32 awkward_radius[3];     // 0x38, slot 3 overlaps headlights[0]
-  HEADLIGHT_s headlights[2]; // 0x44
-  unsigned char pad9c[0xa0 - 0x9c];
-  f32 stop_speed;       // 0xa0
-  f32 idle_speed;       // 0xa4
-  f32 tiptoe_speed;     // 0xa8
-  f32 walk_speed;       // 0xac
-  f32 run_speed;        // 0xb0
-  f32 backwards_factor; // 0xb4
-  f32 air_gravity;      // 0xb8
-  f32 hover_height;     // 0xbc
-  f32 jump_speed;       // 0xc0
-  unsigned char padc4[0xcc - 0xc4];
-  f32 jump_2_speed; // 0xcc
-  unsigned char padd0[0xd8 - 0xd0];
-  f32 acceleration; // 0xd8
-  f32 hover_time;   // 0xdc
-  unsigned char pade0[0xe4 - 0xe0];
-  f32 maxheadturn;           // 0xe4
-  f32 maxheadtilt;           // 0xe8
-  f32 headrotrate;           // 0xec
-  f32 cloak_up_angle;        // 0xf0
-  f32 cloak_down_angle;      // 0xf4
-  f32 viewrange;             // 0xf8
-  f32 heardistance;          // 0xfc
-  f32 max_viewheight;        // 0x100
-  f32 min_viewheight;        // 0x104
-  f32 turn_rate_1;           // 0x108
-  f32 turn_rate_2;           // 0x10c
-  f32 speed_up_time;         // 0x110
-  f32 slow_down_time;        // 0x114
-  f32 jump_move_speed_scale; // 0x118
-  f32 loop_height;           // 0x11c
-  f32 blobshadow_size;       // 0x120
-  f32 weight;                // 0x124
-  f32 stun_die_chance;       // 0x128
-  f32 die_air_punch_chance;  // 0x12c
-  f32 banking;               // 0x130
-  f32 banking2;              // 0x134
-  f32 thrust_draw_scale;     // 0x138
-  u32 gcdata_flags;          // 0x13c
-  unsigned char pad140[0x144 - 0x140];
-  u32 flags144;              // 0x144
-  u32 flags148;              // 0x148
-  u32 flags;                 // 0x14c
-  u32 flags150;              // 0x150
-  u32 layer_mask_special;    // 0x154
-  u32 layer_mask;            // 0x158
-  u32 layer_mask_medium;     // 0x15c
-  u32 layer_mask_low;        // 0x160
-  u32 layer_mask_dead;       // 0x164
-  u32 ride_layers_off;       // 0x168
-  f32 mediumres_swapdist;    // 0x16c
-  f32 lowres_swapdist;       // 0x170
-  u32 shadow_locators;       // 0x174, bit per locator
-  u32 thrust_locators;       // 0x178
-  u32 splat_locators;        // 0x17c
-  f32 ai_update_distance[4]; // 0x180
-  u8 ai_update_interval[4];  // 0x190
-  i16 sfx_misc[6];           // 0x194
-  i16 sfx_die;               // 0x1a0
-  i16 sfx_hurt;              // 0x1a2
-  i16 sfx_doomed;            // 0x1a4
-  i16 sfx_grunt;             // 0x1a6
-  i16 sfx_engine;            // 0x1a8
-  i16 sfx_shoot;             // 0x1aa
-  i16 sfx_footstep;          // 0x1ac
-  i16 sfx_chatter;           // 0x1ae
-  i16 sfx_sabre;             // 0x1b0
-  i16 sfx_punch;             // 0x1b2
-  i16 sfx_punch_hit;         // 0x1b4
-  i16 sfx_beepbeep;          // 0x1b6
-  i16 sfx_phobia;            // 0x1b8
-  i16 sfx_land_normal;       // 0x1ba
-  i16 sfx_land_lunge;        // 0x1bc
-  i16 sfx_land_slam;         // 0x1be
-  i16 sfx_land_combatroll;   // 0x1c0
-  i16 sfx_siren;             // 0x1c2
-  i16 bolt_type;             // 0x1c4
-  i16 bolt_type_2;           // 0x1c6
-  unsigned char pad1c8[0x1ca - 0x1c8];
-  i16 weapon_model;           // 0x1ca
-  i16 default_items[5];       // 0x1cc
-  i16 rider_action;           // 0x1d6
-  i16 coin_value;             // 0x1d8
-  u8 blobshadow_alpha;        // 0x1da
-  i8 grapple_gun_locator;     // 0x1db
-  i8 defined_locators[0x10];  // 0x1dc
-  i8 weapon_locator[4];       // 0x1ec
-  i8 weapon_shoot_locator[4]; // 0x1f0
-  i8 streak_col[4];           // 0x1f4
-  i8 streak_joints[4][2];     // 0x1f8
-  u8 streak_time[4];          // 0x200
-  i8 hose_locators[4];        // 0x204
-  i8 hand_locators[2];        // 0x208
-  i8 grapple_locator[2];      // 0x20a
-  i8 pivot_locator_1;         // 0x20c
-  i8 pivot_locator_2;         // 0x20d
-  i8 backpack_locators[2];    // 0x20e
-  i8 debris_locators[2];      // 0x210
-  i8 rocket_locator;          // 0x212
-  i8 shield_locator;          // 0x213
-  i8 head_locator;            // 0x214
-  i8 collision_locator;       // 0x215
-  i8 thingy_locator;          // 0x216
-  i8 helmet_locator;          // 0x217
-  i8 hat_locator;             // 0x218
-  i8 throw_locator;           // 0x219
-  i8 ride_locator;            // 0x21a
-  i8 poo_locator;             // 0x21b
-  i8 boost_locator;           // 0x21c
-  i8 head_joint;              // 0x21d
-  i8 cloak_joint;             // 0x21e
-  i8 cloak_joint_2;           // 0x21f
-  i8 place_locator;           // 0x220
-  i8 extra_character_locator; // 0x221
-  i8 charplatform_locator;    // 0x222
-  i8 cable_locator;           // 0x223
-  i8 attracto_count_locator;  // 0x224
-  i8 attracto_suck_locator;   // 0x225
-  u8 hit_points;              // 0x226
-  u8 shield_hit_points;       // 0x227
-  i8 hair_layer;              // 0x228
-  i8 hat_layer;               // 0x229
-  i8 cape_layer;              // 0x22a
-  unsigned char pad22b[0x22c - 0x22b];
-  i8 backpack_layers[4]; // 0x22c
-  u8 wheel_pivot;        // 0x230
-  u8 pad231;
-  u8 phobias;       // 0x232
-  u8 chatter_delay; // 0x233
-  unsigned char pad234[0x236 - 0x234];
-  u8 detonator_type;      // 0x236
-  u8 transformatron_type; // 0x237, 1-based index into 0x00ac73b8
-  i16 dance_action;       // 0x238
-  unsigned char pad23a[0x23c - 0x23a];
-  u8 layer_count; // 0x23c
-  unsigned char pad23d[0x240 - 0x23d];
-} CHARCONFIG_RUNTIME_s;
+#include "apiobject_unk_types.h"
+#include "charconfig_runtime_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00acb860
 CHARCONFIG_s charconfig;
 
-int NuAToI(const char *s);
+iptr NuAToI(const char *s);
 
-struct FlagTarget {
-  int pad0;
-  u32 flags;
+struct CCEntry00621e10 {
+  char *name; // 0x0
+  union {
+    i32 f4;    // 0x4
+    u32 flags; // 0x4
+  };
+  i16 f8;  // 0x8
+  u8 fa;   // 0xa
+  u8 fb;   // 0xb
+  u8 fc;   // 0xc
+  u8 fd;   // 0xd
+  u8 fe;   // 0xe
+  u8 ff;   // 0xf
+  f32 f10; // 0x10
+  f32 f14; // 0x14
+  f32 f18; // 0x18
+  f32 f1c; // 0x1c
+  f32 f20; // 0x20
+  u8 f24;  // 0x24
+  u8 f25;  // 0x25
+  u8 f26;  // 0x26
+  u8 f27;  // 0x27
 };
 
 // FUNCTION: LEGOBATMAN 0x00621380
-static void ParseFlagOnOff(FlagTarget *t, u32 mask, NUFPAR *parser) {
+static void ParseFlagOnOff(CCEntry00621e10 *t, u32 mask, NUFPAR *parser) {
   t->flags |= mask;
   if (NuFParGetWord(parser)) {
     if (NuStrICmp(parser->word_buf, "off") == 0) {
@@ -252,14 +104,14 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
                           i32 character_id, CCEffect006213c0 *effects,
                           i32 *effect_count) {
   CCEffect006213c0 *effect;
-  i16 action_id = *(i16 *)((char *)animation + 8);
+  i16 action_id = animation->f8;
   if (action_id == -1) {
     return;
   }
   effect = &effects[*effect_count];
   effect->character_id = character_id;
   effect->debris_id = -1;
-  effect->action_id = *(i16 *)((char *)animation + 8);
+  effect->action_id = animation->f8;
   effect->rumble = 0;
   effect->buzz = 0;
   effect->judder = 0;
@@ -283,9 +135,9 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
     }
     if (NuStrICmp(parser->word_buf, "deb_name") == 0) {
       if (NuFParGetWord(parser) != 0) {
-        if (((i32)perm_debrissys) != 0) {
+        if (((iptr)perm_debrissys) != 0) {
           effect->debris_id = (i16)FindGameDebris(
-              (APIDEBRISSYS_s *)((i32)perm_debrissys), parser->word_buf);
+              (APIDEBRISSYS_s *)((iptr)perm_debrissys), parser->word_buf);
         } else {
           effect->debris_id = -1;
         }
@@ -309,7 +161,7 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
     } else if (NuStrICmp(parser->word_buf, "player_only") == 0) {
       effect->flags |= 0x400;
     } else if (NuStrICmp(parser->word_buf, "num_particles") == 0) {
-      const i32 count = NuFParGetInt(parser);
+      const iptr count = NuFParGetInt(parser);
       if (count > 0) {
         effect->flags |= 1;
         effect->particle_count = (u8)count;
@@ -360,7 +212,7 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
       effect->particle_rate = (u8)rate;
     } else if (NuStrICmp(parser->word_buf, "locators") == 0) {
       while (NuFParGetWord(parser) != 0) {
-        const u32 locator = NuAToI(parser->word_buf);
+        const uptr locator = NuAToI(parser->word_buf);
         if (locator <= 19) {
           effect->locators |= 1u << locator;
         }
@@ -420,14 +272,14 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
       effect->flags |= 0x4000000;
     } else if (NuStrICmp(parser->word_buf, "bits_on") == 0) {
       while (NuFParGetWord(parser) != 0) {
-        const u32 bit = NuAToI(parser->word_buf);
+        const uptr bit = NuAToI(parser->word_buf);
         if (bit <= 7) {
           effect->bits_on |= 1 << bit;
         }
       }
     } else if (NuStrICmp(parser->word_buf, "bits_off") == 0) {
       while (NuFParGetWord(parser) != 0) {
-        const u32 bit = NuAToI(parser->word_buf);
+        const uptr bit = NuAToI(parser->word_buf);
         if (bit <= 7) {
           effect->bits_off |= 1 << bit;
         }
@@ -445,40 +297,33 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
   }
 }
 
-struct CCEntry00621e10 {
-  char *name;
-  i32 f4;
-  i16 f8;
-  u8 fa;
-  u8 fb;
-  u8 fc;
-  u8 fd;
-  u8 fe;
-  u8 ff;
-  f32 f10;
-  f32 f14;
-  f32 f18;
-  f32 f1c;
-  f32 f20;
-  u8 f24;
-  u8 f25;
-  u8 f26;
-  u8 f27;
-};
-struct CCList00621e10 {
-  char pad0[0x10];
-  CCEntry00621e10 *entries;
-  u16 count;
-};
-struct CCTab00621e10 {
-  i32 f0;
-  u32 flags;
+struct CCCharacter_s {
+  iptr name_id;    // 0x0
+  u32 model_flags; // 0x4
+  union {
+    struct {
+      u8 pad8[0x16 - 8]; // 0x8
+      i16 icon;          // 0x16
+    };
+    struct {
+      u8 pad_8[0xc - 0x8];
+      char *f_c;                // 0xc
+      CCEntry00621e10 *entries; // 0x10
+      u16 count;                // 0x14
+    };
+  };
+  u8 pad18[0x2c - 0x18]; // 0x18
+  f32 mass;              // 0x2c
+  f32 radius;            // 0x30
+  f32 miny;              // 0x34
+  f32 maxy;              // 0x38
+  f32 scale;             // 0x3c
 };
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
 struct CCCharacter_s;
 
-#define CCL ((CCList00621e10 *)charconfig.character)
+#define CCL ((CCCharacter_s *)charconfig.character)
 static __inline CCEntry00621e10 *CCEntries00621e10() {
   if (CCL != 0)
     return CCL->entries;
@@ -487,7 +332,7 @@ static __inline CCEntry00621e10 *CCEntries00621e10() {
 
 // FUNCTION: LEGOBATMAN 0x00621e10
 static void FUN_00621e10(CCEntry00621e10 *src, char *name) {
-  ((CCTab00621e10 *)g_unk00942cb0)[*(i16 *)((char *)src + 8)].flags |= 0x40000;
+  ((ACTIONINFO_s *)g_unk00942cb0)[src->f8].flags |= 0x40000;
   if (charconfig.flags & 0x40) {
     charconfig.f_1c += NuStrLen(name) + 1;
     NuStrCpy(charconfig.names[charconfig.entry_count], name);
@@ -543,7 +388,7 @@ static f32 CC_get_abs_byte_float(NUFPAR *parser) {
 #define W (parser->word_buf)
 
 // GLOBAL: LEGOBATMAN 0x00acd758
-i32 g_unk00acd758;
+iptr g_unk00acd758;
 // GLOBAL: LEGOBATMAN 0x00acd75c
 i32 g_unk00acd75c;
 // GLOBAL: LEGOBATMAN 0x00acd764
@@ -561,7 +406,7 @@ u32 ParseAnimStance(char *name, i32 alternate);
 void FUN_00621fd0(NUFPAR *parser) {
   char name[0x20];
   u32 st;
-  i32 n;
+  iptr n;
 
   if (charconfig.entry_count >= 0xf6) {
     CharConfigLimitDiagnostic(
@@ -654,10 +499,10 @@ void FUN_00621fd0(NUFPAR *parser) {
       e.ff = n;
       continue;
     } else if (NuStrICmp(W, "translate") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x20, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x20, parser);
       continue;
     } else if (NuStrICmp(W, "can_play_backwards") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x80, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x80, parser);
       continue;
     } else if (NuStrICmp(W, "footsteps") == 0) {
       e.f4 |= 0x100;
@@ -734,34 +579,34 @@ void FUN_00621fd0(NUFPAR *parser) {
     } else if (NuStrICmp(W, "locator") == 0) {
       if (NuFParGetWord(parser) != 0) {
         n = NuAToI(W);
-        if ((u32)n <= 0x13)
+        if ((uptr)n <= 0x13)
           e.fa = n;
       }
       continue;
     } else if (NuStrICmp(W, "is_punch") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x400000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x400000, parser);
       continue;
     } else if (NuStrICmp(W, "is_kick") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x800000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x800000, parser);
       continue;
     } else if (NuStrICmp(W, "is_whip") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x1000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x1000000, parser);
       continue;
     } else if (NuStrICmp(W, "extra_character_off") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x2000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x2000000, parser);
       continue;
     } else if (NuStrICmp(W, "high") == 0 || NuStrICmp(W, "high_hit") == 0 ||
                NuStrICmp(W, "hit_high") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x4000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x4000000, parser);
       continue;
     } else if (NuStrICmp(W, "medium") == 0 || NuStrICmp(W, "medium_hit") == 0 ||
                NuStrICmp(W, "hit_medium") == 0 ||
                NuStrICmp(W, "med_hit") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x8000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x8000000, parser);
       continue;
     } else if (NuStrICmp(W, "low") == 0 || NuStrICmp(W, "low_hit") == 0 ||
                NuStrICmp(W, "hit_low") == 0) {
-      ParseFlagOnOff((FlagTarget *)&e, 0x10000000, parser);
+      ParseFlagOnOff((CCEntry00621e10 *)&e, 0x10000000, parser);
       continue;
     } else if (NuStrICmp(W, "start_stance") == 0 ||
                NuStrICmp(W, "stance_start") == 0) {
@@ -842,7 +687,7 @@ void FUN_00622e80(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x00622f30
 static void CC_set_locator(NUFPAR *parser, i8 *locator) {
   if (NuFParGetWord(parser) != 0) {
-    i32 value = NuAToI(parser->word_buf);
+    iptr value = NuAToI(parser->word_buf);
     if (value >= -1 && value < 20)
       *locator = (i8)value;
   }
@@ -1023,7 +868,7 @@ void CC_hand_locators(NUFPAR *parser) {
   for (i32 i = 0; i < 2; i++) {
     charconfig.runtime->hand_locators[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         charconfig.runtime->hand_locators[i] = (i8)locator;
     }
@@ -1035,7 +880,7 @@ void CC_debris_locators(NUFPAR *parser) {
   for (i32 i = 0; i < 2; i++) {
     charconfig.runtime->debris_locators[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         charconfig.runtime->debris_locators[i] = (i8)locator;
     }
@@ -1047,7 +892,7 @@ void CC_backpack_locators(NUFPAR *parser) {
   for (i32 i = 0; i < 2; i++) {
     charconfig.runtime->backpack_locators[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         charconfig.runtime->backpack_locators[i] = (i8)locator;
     }
@@ -1057,10 +902,14 @@ void CC_backpack_locators(NUFPAR *parser) {
 i16 DefinedLocators_FindIX(char *name);
 
 #include "../nu2api/numath/nutrig_unk.h"
+#include "gizmoblowups_unk_types.h"
+#include "characterdata_s.h"
+#include "../batman/apicharsys_s.h"
+#include "characteranim_s.h"
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963fec
-i32 g_unk00963fec = -1;
+iptr g_unk00963fec = -1;
 void CC_headlight_locator(NUFPAR *parser);
 void CC_headlight_colour(NUFPAR *parser);
 void CC_headlight_angle(NUFPAR *parser);
@@ -1102,7 +951,7 @@ static void CC_set_streak_locators(NUFPAR *parser, i8 *joints, i8 *col,
   for (i32 i = 0; i < 2; i++) {
     joints[i] = -1;
     if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
+      uptr locator = NuAToI(parser->word_buf);
       if (locator <= 19)
         joints[i] = locator;
     }
@@ -1222,7 +1071,7 @@ void CC_headlight_start(NUFPAR *parser) {
 void CC_splat_locators(NUFPAR *parser) {
   charconfig.runtime->splat_locators = 0;
   while (NuFParGetWord(parser) != 0) {
-    u32 locator = NuAToI(parser->word_buf);
+    uptr locator = NuAToI(parser->word_buf);
     if (locator <= 19)
       charconfig.runtime->splat_locators |= 1 << locator;
   }
@@ -1245,7 +1094,7 @@ void CC_boost_locator(NUFPAR *parser) {
 // FUNCTION: LEGOBATMAN 0x00623e70
 static void CC_set_joint(NUFPAR *parser, i8 *joint) {
   if (NuFParGetWord(parser) != 0) {
-    i32 value = NuAToI(parser->word_buf);
+    iptr value = NuAToI(parser->word_buf);
     if (value >= 0)
       *joint = (i8)value;
   }
@@ -1750,19 +1599,6 @@ void CC_hit_points(NUFPAR *parser) {
   charconfig.runtime->hit_points = NuFParGetInt(parser);
 }
 
-struct CCCharacter_s {
-  i32 name_id;     // 0x00
-  u32 model_flags; // 0x04
-  u8 pad8[0x16 - 8];
-  i16 icon; // 0x16
-  u8 pad18[0x2c - 0x18];
-  f32 mass;   // 0x2c
-  f32 radius; // 0x30
-  f32 miny;   // 0x34
-  f32 maxy;   // 0x38
-  f32 scale;  // 0x3c
-};
-
 // saga's charconfig.character; charconfig.runtime follows it.
 
 // GLOBAL: LEGOBATMAN 0x00acb85c
@@ -2262,11 +2098,6 @@ void CC_high_jump(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x400000); }
 // FUNCTION: LEGOBATMAN 0x006271f0
 void CC_super_strength(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x800000); }
 
-struct TRANSFORMATRONTYPE_s {
-  char *name;
-  u32 pad4;
-};
-
 struct TRANSFORM_TYPE_s;
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 extern TRANSFORM_TYPE_s *TransformTypes;
@@ -2277,12 +2108,11 @@ void CC_transformatron(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
     charconfig.runtime->gcdata_flags &= ~0x1000000;
   charconfig.runtime->transformatron_type = 0;
-  if (((TRANSFORMATRONTYPE_s *)TransformTypes) != 0 &&
+  if (((TRANSFORM_TYPE_s *)TransformTypes) != 0 &&
       parser->word_buf[0] != '\0') {
-    for (i32 i = 0; ((TRANSFORMATRONTYPE_s *)TransformTypes)[i].name != 0;
-         i++) {
+    for (i32 i = 0; ((TRANSFORM_TYPE_s *)TransformTypes)[i].name != 0; i++) {
       if (NuStrICmp(parser->word_buf,
-                    ((TRANSFORMATRONTYPE_s *)TransformTypes)[i].name) == 0) {
+                    ((TRANSFORM_TYPE_s *)TransformTypes)[i].name) == 0) {
         charconfig.runtime->transformatron_type = i + 1;
         return;
       }
@@ -2395,7 +2225,7 @@ void CC_no_shoot(NUFPAR *parser) {
 
 // FUNCTION: LEGOBATMAN 0x00627960
 void CC_coin_value(NUFPAR *parser) {
-  i32 value = NuFParGetInt(parser);
+  iptr value = NuFParGetInt(parser);
   if (value > 10000)
     value = 10000;
   else if (value < 0)
@@ -2410,7 +2240,7 @@ static void CC_set_timebaseupdatei(NUFPAR *parser, i32 index) {
   if (NuFParGetWord(parser) != 0) {
     f32 distance = NuAToF(parser->word_buf);
     if (NuFParGetWord(parser) != 0) {
-      i32 frames = NuAToI(parser->word_buf);
+      iptr frames = NuAToI(parser->word_buf);
       charconfig.runtime->ai_update_distance[index] = distance;
       charconfig.runtime->ai_update_interval[index] = frames;
       charconfig.flags |= 0x20;
@@ -2479,8 +2309,8 @@ void CC_HoseLocators(NUFPAR *parser) {
   for (i = 0; i < 4; i++) {
     if (NuFParGetWord(parser) == 0)
       break;
-    i32 locator = NuAToI(parser->word_buf);
-    if ((u32)locator > 19)
+    iptr locator = NuAToI(parser->word_buf);
+    if ((uptr)locator > 19)
       break;
     charconfig.runtime->hose_locators[i] = locator;
   }
@@ -2600,8 +2430,8 @@ void CC_backpack_layer(NUFPAR *parser) {
   for (i = 0; i < 4; i++) {
     if (NuFParGetWord(parser) == 0)
       break;
-    i32 layer = NuAToI(parser->word_buf);
-    if ((u32)layer > 31)
+    iptr layer = NuAToI(parser->word_buf);
+    if ((uptr)layer > 31)
       break;
     charconfig.runtime->backpack_layers[i] = layer;
   }
@@ -2763,13 +2593,6 @@ void CharConfig_ClearGCDataFlagsOnAll(u32 flags) {
     ((CHARCONFIG_RUNTIME_s *)GCDataList)[i].gcdata_flags &= ~flags;
 }
 
-struct CCAnim00628a70 {
-  char *name; // 0x00
-  u8 pad4[4];
-  i16 action_id; // 0x08
-  u8 pada[0x28 - 0xa];
-};
-
 // No byte arrays here: /GS would move the array of these up beside the cookie.
 struct CCEffect00628a70 {
   i16 character_id; // 0x00
@@ -2777,33 +2600,14 @@ struct CCEffect00628a70 {
   i32 f4[10];
 };
 
-struct CCData00628a70 {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x10 - 8];
-  CCAnim00628a70 *animations; // 0x10
-  u16 animation_count;        // 0x14
-  u8 pad16[0x24 - 0x16];
-  CHARCONFIG_RUNTIME_s *runtime; // 0x24
-  CCEffect00628a70 *effects;     // 0x28
-  u8 pad2c[0x48 - 0x2c];
-};
-
-struct CCRuntime00628a70 {
-  u8 pad0[8];
-  i8 *layer_lookup; // 0x08
-  char *names;      // 0x0c
-  i32 name_count;   // 0x10
-};
-
 // The parser state at 0x00acb860.
 struct CCState00628a70 {
-  CCData00628a70 *character;     // 0x00
+  CHARACTERDATA_s *character;    // 0x00
   CHARCONFIG_RUNTIME_s *runtime; // 0x04
   CCLAYER *layer_scratch;        // 0x08
   u8 named_layers;               // 0x0c
   u8 padd[3];
-  CCAnim00628a70 *animations; // 0x10
+  CHARACTERANIM_s *animations; // 0x10
   union {
     u32 flags;
     struct {
@@ -2825,9 +2629,9 @@ struct CCState00628a70 {
 
 #define CCS (*(CCState00628a70 *)&charconfig.character)
 
-struct CharData00629270;
 struct CHARACTERDATA_s;
-#define CCDATA ((CCData00628a70 *)((CharData00629270 *)CDataList))
+struct CHARACTERDATA_s;
+#define CCDATA ((CHARACTERDATA_s *)((CHARACTERDATA_s *)CDataList))
 
 // GLOBAL: LEGOBATMAN 0x00a98558
 char MiniBuffer[32768];
@@ -3212,7 +3016,7 @@ void Unk_00620780(void);
 // Stand-in for 0x00620b30 (lives in definedlocators_unk.cpp): gives its callers
 // its register convention.
 static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
-                            i32 *char_id) {
+                            iptr *char_id) {
   i32 result = 0;
   NUFPAR *parser = NuFParCreateMem("redirect", text, 0xffff);
   if (parser != 0) {
@@ -3239,13 +3043,13 @@ static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
 }
 
 // FUNCTION: LEGOBATMAN 0x00628a70
-static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
+static i32 FUN_00628a70(i32 character_id, iptr source_id, char *directory,
                         char *filename, VARIPTR *arena, VARIPTR *arena_end,
                         i32 permanent, char *text, i32 text_length,
                         i32 redirect, NUFPCOMJMP *game_keywords) {
-  i32 copy_id = source_id;
+  iptr copy_id = source_id;
   i32 redirected = 0;
-  CCData00628a70 *character = &CCDATA[character_id];
+  CHARACTERDATA_s *character = &CCDATA[character_id];
   char redirected_name[64];
   char path[128];
   CCEffect00628a70 effects[33];
@@ -3322,12 +3126,12 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
     if (copy_id != -1 && CCDATA[copy_id].animations != NULL) {
       CCS.source_id = (i16)copy_id;
       CCS.character->animations = CCDATA[copy_id].animations;
-      CCS.character->animation_count = CCDATA[copy_id].animation_count;
-      CCS.character->effects = CCDATA[copy_id].effects;
+      CCS.character->animation_count_14 = CCDATA[copy_id].animation_count_14;
+      CCS.character->effects_28 = CCDATA[copy_id].effects_28;
       CCS.flags &= ~0x40;
     } else {
       CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->animations = (CCAnim00628a70 *)CCS.arena->addr;
+      CCS.character->animations = (CHARACTERANIM_s *)CCS.arena->addr;
       CCS.flags |= 0x40;
     }
   }
@@ -3356,23 +3160,21 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
     }
   }
   CharConfig_CalculateJumpStats(CCS.runtime->jump_speed,
-                                CCS.runtime->air_gravity,
-                                (float *)((char *)CCS.runtime + 0xc4),
-                                (float *)((char *)CCS.runtime + 0xc8));
+                                CCS.runtime->air_gravity, &CCS.runtime->f_c4,
+                                &CCS.runtime->f_c8);
   CharConfig_CalculateJumpStats(CCS.runtime->jump_2_speed,
-                                CCS.runtime->air_gravity,
-                                (float *)((char *)CCS.runtime + 0xd0),
-                                (float *)((char *)CCS.runtime + 0xd4));
+                                CCS.runtime->air_gravity, &CCS.runtime->f_d0,
+                                &CCS.runtime->f_d4);
   if ((CCS.flags & 0x40) != 0) {
-    CCS.character->animation_count = CCS.animation_count;
+    CCS.character->animation_count_14 = CCS.animation_count;
     CCS.character->animations[CCS.animation_count].name = NULL;
-    CCS.character->animations[CCS.animation_count].action_id = -1;
+    CCS.character->animations[CCS.animation_count].animation_id = -1;
     CCS.animation_count++;
-    CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
+    CCS.arena->addr = (uptr)(character->animations + CCS.animation_count);
     for (i = 0; i < CCS.animation_count - 1; ++i) {
-      if (((CCRuntime00628a70 *)CCS.runtime)->names == NULL) {
-        ((CCRuntime00628a70 *)CCS.runtime)->names = (char *)CCS.arena->addr;
-        ((CCRuntime00628a70 *)CCS.runtime)->name_count = 0;
+      if (((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names == NULL) {
+        ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names = (char *)CCS.arena->addr;
+        ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->name_count = 0;
       }
       char *name = GCData_FindName(CCS.animation_names[i]);
       if (name != NULL) {
@@ -3382,14 +3184,14 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
         CCS.character->animations[i].name = (char *)CCS.arena->addr;
         i32 size = NuStrLen(CCS.character->animations[i].name) + 1;
         CCS.arena->addr += size;
-        ((CCRuntime00628a70 *)CCS.runtime)->name_count++;
+        ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->name_count++;
       }
     }
     if (CCS.effect_count > 0) {
       effects[CCS.effect_count++].character_id = -1;
       CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->effects = (CCEffect00628a70 *)CCS.arena->addr;
-      NuMemCpy(CCS.character->effects, effects,
+      CCS.character->effects_28 = (CCEffect00628a70 *)CCS.arena->addr;
+      NuMemCpy(CCS.character->effects_28, effects,
                CCS.effect_count * sizeof(CCEffect00628a70));
       CCS.arena->addr += CCS.effect_count * sizeof(CCEffect00628a70);
     }
@@ -3404,12 +3206,14 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
       CCS.arena->addr += CCS.runtime->layer_count * sizeof(CCLAYER);
       NuMemCpy(CCS.runtime->layers, CCS.layer_scratch,
                CCS.runtime->layer_count * sizeof(CCLAYER));
-      ((CCRuntime00628a70 *)CCS.runtime)->layer_lookup = (i8 *)CCS.arena->addr;
+      ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup =
+          (i8 *)CCS.arena->addr;
       CCS.arena->addr += 32;
       for (bit = 0; bit < 32; ++bit) {
         for (layer = 0; layer < CCS.runtime->layer_count; ++layer) {
           if (CCS.runtime->layers[layer].mask_bit == bit) {
-            ((CCRuntime00628a70 *)CCS.runtime)->layer_lookup[bit] = (i8)layer;
+            ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup[bit] =
+                (i8)layer;
           }
         }
       }
@@ -3465,12 +3269,12 @@ void CC_layer(NUFPAR *parser) {
     return;
   NuStrCpy(charconfig.runtime->layers[charconfig.runtime->layer_count].name,
            parser->word_buf);
-  u32 bit = NuFParGetInt(parser);
+  uptr bit = NuFParGetInt(parser);
   if (bit > 31)
     return;
   CHARCONFIG_RUNTIME_s *data = charconfig.runtime;
   for (i32 i = 0; i < data->layer_count; ++i) {
-    if (data->layers[i].mask_bit == (i32)bit)
+    if (data->layers[i].mask_bit == (iptr)bit)
       return;
   }
   data->layers[data->layer_count].mask_bit = bit;
@@ -3552,7 +3356,7 @@ static i32 CC_ParseLayerNumbers(u32 *mask, NUFPAR *parser) {
   i32 count = 0;
   *mask = 0;
   while (NuFParGetWord(parser) != 0) {
-    u32 layer = NuAToI(parser->word_buf);
+    uptr layer = NuAToI(parser->word_buf);
     if (layer <= 31) {
       *mask |= 1u << layer;
       count++;
@@ -3674,7 +3478,7 @@ void CC_awkward_shape(NUFPAR *parser) {
   charconfig.runtime->awkward_radius[i] = 0.0f;
   while (NuFParGetWord(parser) != 0) {
     if (NuStrICmp(parser->word_buf, "locator") == 0) {
-      u32 locator = NuFParGetInt(parser);
+      uptr locator = NuFParGetInt(parser);
       if (locator <= 19)
         charconfig.runtime->awkward_locator[i] = locator;
     } else if (NuStrICmp(parser->word_buf, "terrain") == 0) {
@@ -3749,16 +3553,6 @@ void CC_hover_time(NUFPAR *parser) {
   charconfig.runtime->hover_time = NuFabs(NuFParGetFloat(parser));
 }
 
-struct CharData00629270 {
-  char pad0[8];
-  char *dir;
-  char *name;
-  char pad10[0x48 - 0x10];
-};
-struct CharSys00629270 {
-  char pad0[0x1c];
-  i16 *playermodelids;
-};
 struct CHARACTERDATA_s;
 struct APICHARSYS_s;
 extern variptr_u superbuffer_end;
@@ -3796,14 +3590,14 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
   } else {
     pak = NULL;
   }
-  CharData00629270 *character = ((CharData00629270 *)CDataList);
+  CHARACTERDATA_s *character = ((CHARACTERDATA_s *)CDataList);
   for (i32 id = 0; id < CHARCOUNT; ++id, ++character) {
     i32 item;
     i32 result;
     i32 end;
     char saved;
     if (permanent == 0 &&
-        ((CharSys00629270 *)apicharsys)->playermodelids[id] == -1) {
+        ((APICHARSYS_s *)apicharsys)->playermodelids[id] == -1) {
       continue;
     }
     NuStrCpy(path, "chars\\");
@@ -3815,7 +3609,7 @@ void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
     NuStrCpy(filename, character->name);
     NuStrCat(filename, ".txt");
     NuStrCpy(original_path, path);
-    i32 redirect_id = -1;
+    iptr redirect_id = -1;
     if (pak != NULL) {
       CharConfigWordDiagnostic(path);
       item = NuFilePakGetItem(pak, path);

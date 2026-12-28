@@ -43,6 +43,7 @@ void Unk_InlineUser_0065d8a0(f32 *v, f32 a, i32 i) {
 
 #include "../nu2api/nu3d/nuspecial.h"
 #include "utilities_unk_vars.h"
+#include "ai/aisys_unk.h"
 
 // TCS layout, from saga-pc nu2api/numath/nuvec.h
 typedef struct GAME_ANTI_NODE_DATA {
@@ -110,10 +111,6 @@ void *GameAntnode_CreateSys(void *world, AntVari_s *buffer, AntVari_s *end,
   return system;
 }
 
-struct Unk65dc50Player {
-  char pad0[0x84];
-  f32 y;
-};
 struct Unk65dc50Box {
   char pad0[0x14c];
   f32 x0;
@@ -139,20 +136,20 @@ void FUN_0065dc50(Unk65dc50Box *b) {
   for (i = 0.0f; i < 64.0f; i++) {
     x = i * cell_x + b->x0;
     start.x = x;
-    start.y = ((Unk65dc50Player *)Player[0])->y;
+    start.y = ((GameObject_s *)Player[0])->v80.y;
     start.z = b->z0;
     end.x = x;
-    end.y = ((Unk65dc50Player *)Player[0])->y;
+    end.y = ((GameObject_s *)Player[0])->v80.y;
     end.z = b->z1;
     NuRndrLine3dDbg(start.x, start.y, start.z, end.x, end.y, end.z, 0xff0000ff);
   }
   for (i = 0.0f; i < 64.0f; i++) {
     start.x = b->x0;
-    start.y = ((Unk65dc50Player *)Player[0])->y;
+    start.y = ((GameObject_s *)Player[0])->v80.y;
     z = i * cell_z + b->z0;
     start.z = z;
     end.x = b->x1;
-    end.y = ((Unk65dc50Player *)Player[0])->y;
+    end.y = ((GameObject_s *)Player[0])->v80.y;
     end.z = z;
     NuRndrLine3dDbg(start.x, start.y, start.z, end.x, end.y, end.z, 0xff00ff00);
   }
@@ -249,23 +246,6 @@ struct AntObject { // size 0x1648
   char pad1534[0x1648 - 0x1534];
 };
 
-struct AntActiveNode {
-  char pad0[0x10];
-  f32 min_y; // 0x10
-  char pad14[4];
-  f32 max_y; // 0x18
-  char pad1c[0x38 - 0x1c];
-  i32 rotation; // 0x38
-  char pad3c[4];
-  f32 base_radius; // 0x40
-  f32 base_height; // 0x44
-  u8 pad48;
-  u8 game_flags; // 0x49
-  u8 type;       // 0x4a
-  char pad4b[5];
-  u32 excluded_character_types[2]; // 0x50
-};
-
 struct AIANTINODE;
 struct Unk00419830Vec;
 void *GetUnk00936168();
@@ -293,7 +273,7 @@ void GameAntinode_Update(void *opaque_system) {
   i32 found;
   i32 object_count;
   AntObject *object;
-  AntActiveNode *active;
+  AIANTINODE *active;
   f32 remaining;
   if (!system) {
     return;
@@ -344,8 +324,8 @@ void GameAntinode_Update(void *opaque_system) {
       }
     }
     if (found) {
-      active = (AntActiveNode *)AIAntinodeCreateSingleFrame(&node->position,
-                                                            node->radius);
+      active = (AIANTINODE *)AIAntinodeCreateSingleFrame(&node->position,
+                                                         node->radius);
       if (active) {
         active->base_radius = node->extent_x;
         active->base_height = node->extent_z;
