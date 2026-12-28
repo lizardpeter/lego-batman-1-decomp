@@ -8,7 +8,7 @@ struct BoltObj_s;
 struct GIZMOBLOWUPTYPE_s;
 struct GIZMOBLOWUP_s;
 struct GameObject_s;
-struct MoveObj;
+struct GameObject_s;
 struct Obj005dfb50;
 struct Obj005dfba0;
 struct Unk5dec50Obj;
@@ -37,7 +37,7 @@ GIZMOBLOWUP_s *GizmoBlowUp_FindFromPlatID(WORLDINFO_s *world, i32 platform_id);
 GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name);
 GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
                             u32 require, u32 exclude);
-void *FUN_005ddcd0(MoveObj *object, nuvec_s *position, nuvec_s *direction,
+void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
                    f32 radius, f32 range_squared, i32 directional, i32 planar,
                    i32 bolt_id, i32 require);
 i32 FUN_005de070(WORLDINFO_s *world, GameObject_s *obj);

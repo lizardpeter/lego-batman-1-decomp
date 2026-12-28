@@ -442,15 +442,6 @@ struct Unk0050cc30AiSys {
   Unk0050cc30Obj *p169c; // 0x169c
 };
 
-// The disco floor state is one object: a store into tile[] makes the original
-// reload the count and the selection.
-struct Unk009cf3bc {
-  char tile[16];  // 0x9cf3bc
-  char count;     // 0x9cf3cc
-  char state;     // 0x9cf3cd
-  char select[2]; // 0x9cf3ce
-  f32 timer;      // 0x9cf3d0
-};
 
 // Both callers in the original test ai->p1698's mask, whichever slot they
 // checked first.
@@ -474,31 +465,31 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
                        "NextDiscoTile", 0.0f, (GIZAIMESSAGE_s *)g_unk009cf3d8);
   SetGizAIMessageValue((GIZAIMESSAGESYS_s *)((void *)gizaimessagesys),
                        "DiscoComplete", 0.0f, (GIZAIMESSAGE_s *)g_unk009cf3dc);
-  switch ((*(Unk009cf3bc *)&g_unk009cf3bc).state) {
+  switch ((*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_11) {
   case 2:
     SetGizAIMessageValue((GIZAIMESSAGESYS_s *)((void *)gizaimessagesys),
                          "DiscoComplete", 1.0f,
                          (GIZAIMESSAGE_s *)g_unk009cf3dc);
     g_unk009cf404 = 1;
-    for (i = 0; i < (*(Unk009cf3bc *)&g_unk009cf3bc).count; i++) {
-      (*(Unk009cf3bc *)&g_unk009cf3bc).tile[i] = 4;
+    for (i = 0; i < (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_10; i++) {
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc).tile[i] = 4;
     }
-    (*(Unk009cf3bc *)&g_unk009cf3bc).timer =
-        (*(Unk009cf3bc *)&g_unk009cf3bc).timer + FRAMETIME;
+    (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 =
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 + FRAMETIME;
     break;
   case 1:
     tile = -1;
     for (i = 0; i < 2; i++) {
-      i32 old = (*(Unk009cf3bc *)&g_unk009cf3bc)
-                    .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]];
-      (*(Unk009cf3bc *)&g_unk009cf3bc)
-          .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] = 1;
+      i32 old = (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+                    .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i]];
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+          .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i]] = 1;
       on[i] = 0;
-      if ((u8)(*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != 0xff &&
-          (u8)(*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != 0xff) {
+      if ((u8)(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0] != 0xff &&
+          (u8)(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1] != 0xff) {
         pos = NuSpecialGetPos(
             (nuhspecial_s
-                 *)&g_9ceffc[1][(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]]);
+                 *)&g_9ceffc[1][(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i]]);
       }
       for (i32 j = 0; j < 8; j++) {
         GameObject_s *obj = Player[j];
@@ -510,53 +501,53 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
           f32 dist = dx * dx + dy * dy + dz * dz;
           if (dist < g_unk00945830 * g_unk00945830) {
             on[i] = 1;
-            (*(Unk009cf3bc *)&g_unk009cf3bc)
-                .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] = 2;
+            (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+                .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i]] = 2;
             if (obj == player) {
-              tile = (*(Unk009cf3bc *)&g_unk009cf3bc).select[i];
+              tile = (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i];
             }
             break;
           }
         }
       }
-      if (old != (*(Unk009cf3bc *)&g_unk009cf3bc)
-                     .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] &&
-          (*(Unk009cf3bc *)&g_unk009cf3bc)
-                  .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] == 2) {
-        g_unk009cf402 |= 1 << (*(Unk009cf3bc *)&g_unk009cf3bc).select[i];
+      if (old != (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+                     .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i]] &&
+          (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+                  .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i]] == 2) {
+        g_unk009cf402 |= 1 << (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[i];
       }
     }
     if (on[0] != 0 && on[1] != 0) {
-      (*(Unk009cf3bc *)&g_unk009cf3bc).timer = 0.0f;
-      (*(Unk009cf3bc *)&g_unk009cf3bc)
-          .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 3;
-      (*(Unk009cf3bc *)&g_unk009cf3bc)
-          .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 3;
-      (*(Unk009cf3bc *)&g_unk009cf3bc).select[0] = PickNextDiscoTile(0, -1);
-      (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] =
-          PickNextDiscoTile(0, (*(Unk009cf3bc *)&g_unk009cf3bc).select[0]);
-      if ((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != -1 &&
-          (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != -1) {
-        (*(Unk009cf3bc *)&g_unk009cf3bc)
-            .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 1;
-        (*(Unk009cf3bc *)&g_unk009cf3bc)
-            .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 1;
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 = 0.0f;
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+          .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0]] = 3;
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+          .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1]] = 3;
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0] = PickNextDiscoTile(0, -1);
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1] =
+          PickNextDiscoTile(0, (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0]);
+      if ((*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0] != -1 &&
+          (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1] != -1) {
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+            .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0]] = 1;
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+            .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1]] = 1;
       } else {
-        (*(Unk009cf3bc *)&g_unk009cf3bc).state = 2;
-        for (i = 0; i < (*(Unk009cf3bc *)&g_unk009cf3bc).count; i++) {
-          (*(Unk009cf3bc *)&g_unk009cf3bc).tile[i] = 0;
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_11 = 2;
+        for (i = 0; i < (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_10; i++) {
+          (*(Unk_009cf3bc_s *)&g_unk009cf3bc).tile[i] = 0;
         }
       }
       break;
     }
-    (*(Unk009cf3bc *)&g_unk009cf3bc).timer =
-        (*(Unk009cf3bc *)&g_unk009cf3bc).timer + FRAMETIME;
-    if ((*(Unk009cf3bc *)&g_unk009cf3bc).timer > g_unk0094582c) {
-      (*(Unk009cf3bc *)&g_unk009cf3bc).timer = 0.0f;
+    (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 =
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 + FRAMETIME;
+    if ((*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 > g_unk0094582c) {
+      (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 = 0.0f;
       for (i = 0; i < 2; i++) {
         i32 r = PickNextDiscoTile(3, -1);
         if (r != -1) {
-          (*(Unk009cf3bc *)&g_unk009cf3bc).tile[r] = 0;
+          (*(Unk_009cf3bc_s *)&g_unk009cf3bc).tile[r] = 0;
         }
       }
     }
@@ -566,15 +557,15 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
         other = Player[1];
       }
       if (other != 0) {
-        if (tile == (*(Unk009cf3bc *)&g_unk009cf3bc).select[0]) {
+        if (tile == (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0]) {
           SetGizAIMessageValue(
               (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "NextDiscoTile",
-              (f32)((*(Unk009cf3bc *)&g_unk009cf3bc).select[1] + 1),
+              (f32)((*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1] + 1),
               (GIZAIMESSAGE_s *)g_unk009cf3d8);
-        } else if (tile == (*(Unk009cf3bc *)&g_unk009cf3bc).select[1]) {
+        } else if (tile == (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1]) {
           SetGizAIMessageValue(
               (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "NextDiscoTile",
-              (f32)((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] + 1),
+              (f32)((*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0] + 1),
               (GIZAIMESSAGE_s *)g_unk009cf3d8);
         }
       }
@@ -590,18 +581,18 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
           (((Unk0050cc30AiSys *)((Unk50c100World *)world_)->ai_sys)->p169c !=
                0 &&
            Unk0050cc30AreaSeen(world_, g_9ceff8))) {
-        (*(Unk009cf3bc *)&g_unk009cf3bc).timer = 0.0f;
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_14 = 0.0f;
         g_unk009cf404 = 0;
-        (*(Unk009cf3bc *)&g_unk009cf3bc).state = 1;
-        (*(Unk009cf3bc *)&g_unk009cf3bc).select[0] = PickNextDiscoTile(0, -1);
-        (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] =
-            PickNextDiscoTile(0, (*(Unk009cf3bc *)&g_unk009cf3bc).select[0]);
-        if ((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != -1 &&
-            (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != -1) {
-          (*(Unk009cf3bc *)&g_unk009cf3bc)
-              .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 1;
-          (*(Unk009cf3bc *)&g_unk009cf3bc)
-              .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 1;
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_11 = 1;
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0] = PickNextDiscoTile(0, -1);
+        (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1] =
+            PickNextDiscoTile(0, (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0]);
+        if ((*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0] != -1 &&
+            (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1] != -1) {
+          (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+              .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[0]] = 1;
+          (*(Unk_009cf3bc_s *)&g_unk009cf3bc)
+              .tile[(*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_12[1]] = 1;
         }
       }
     }
@@ -612,8 +603,8 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
   g_unk009cf3fa = 0;
   g_unk009cf3fc = 0;
   g_unk009cf3fe = 0;
-  for (i = 0; i < (*(Unk009cf3bc *)&g_unk009cf3bc).count; i++) {
-    switch ((*(Unk009cf3bc *)&g_unk009cf3bc).tile[i]) {
+  for (i = 0; i < (*(Unk_009cf3bc_s *)&g_unk009cf3bc).f_10; i++) {
+    switch ((*(Unk_009cf3bc_s *)&g_unk009cf3bc).tile[i]) {
     case 0:
       g_unk009cf3f8 |= 1 << i;
       break;

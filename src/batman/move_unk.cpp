@@ -8678,7 +8678,7 @@ struct MovePad {
     } wbits;
   };
 };
-struct MoveObj;
+struct GameObject_s;
 struct MoveThrowAnimSet {
   char pad0[8];
   u8 object_count; // 8
@@ -8689,205 +8689,14 @@ struct MoveThrowForce {
   char pad0[0x28];
   MoveThrowAnimSet *anim_set; // 0x28
   char pad2c[0x38 - 0x2c];
-  MoveObj *using_object; // 0x38
+  GameObject_s *using_object; // 0x38
   char pad3c[0x74 - 0x3c];
   u8 config_flags; // 0x74
 };
 struct MoveGlowPart;
 
-// Local view of the player object: only the fields these functions use.
-struct MoveGlow {
-  nuvec_s glow_position; // +0xb58
-  void *glow_object;     // +0xb64
-  void *glow_pending;    // +0xb68
-  f32 glow_alpha;        // +0xb6c
-  f32 glow_target;       // +0xb70
-  f32 glow_recovery;     // +0xb74
-  f32 glow_radius;       // +0xb78
-  f32 glow_hold;         // +0xb7c
-  i16 glow_model;        // +0xb80
-  u8 glow_kind;          // +0xb82
-  u8 glow_pending_kind;  // +0xb83
-};
 
-struct MoveAnimPacket {
-  i32 pad[12];
-};
 
-struct MoveObj {
-  char pad0[0x8];
-  MoveAnimPacket anim_packet; // 0x08
-  u8 anim_flags;              // 0x38
-  u8 blending;                // 0x39
-  char pad3a[0x3e - 0x3a];
-  u16 animation_index; // 0x3e
-  char pad40[0x42 - 0x40];
-  i16 requested_animation; // 0x42
-  char pad44[0x50 - 0x44];
-  MoveModel *model;              // 0x50
-  MoveCharacter *character_data; // 0x54
-  u16 facing_angle;              // 0x58
-  u16 move_angle;                // 0x5a
-  nuvec_s position;              // 0x5c
-  f32 velocity_x;                // 0x68
-  f32 velocity_y;                // 0x6c
-  f32 velocity_z;                // 0x70
-  char pad74[0x80 - 0x74];
-  nuvec_s collision_position; // 0x80
-  char pad8c[0x17c - 0x8c];
-  f32 f17c; // 0x17c
-  char pad180[0x188 - 0x180];
-  f32 f188; // 0x188
-  char pad18c[0x194 - 0x18c];
-  f32 upper_y; // 0x194
-  char pad198[0x1a0 - 0x198];
-  f32 lower_y; // 0x1a0
-  char pad1a4[0x1e8 - 0x1a4];
-  u64 collision_identity_mask; // 0x1e8
-  u64 collision_contact_mask;  // 0x1f0
-  union {
-    u8 flags_1f8; // 0x1f8
-    u32 flags_1f8_word;
-  };
-  union {
-    u32 flags_1fc; // 0x1fc
-    struct {
-      u32 in_use : 1;
-      u32 low : 6;
-      u32 player : 1; // 0x80
-      u32 mid : 4;
-      u32 character : 1; // 0x1000
-    } b1fc;
-  };
-  char pad200[0x24c - 0x200];
-  i8 player_index;          // 0x24c
-  u8 ground_flags;          // 0x24d
-  u8 previous_ground_flags; // 0x24e
-  char pad24f[0x254 - 0x24f];
-  u8 model_draw_result; // 0x254
-  char pad255[2];
-  u8 dead; // 0x257
-  char pad258[1];
-  u8 object_id; // 0x259
-  char pad25a[0x8b8 - 0x25a];
-  f32 contact_normal_y; // 0x8b8
-  char pad8bc[0x94c - 0x8bc];
-  f32 external_force_x; // 0x94c
-  f32 external_force_y; // 0x950
-  f32 external_force_z; // 0x954
-  char pad958[0x988 - 0x958];
-  f32 context_hover_target_y; // 0x988
-  f32 context_timer;          // 0x98c
-  char pad990[0x998 - 0x990];
-  f32 context_duration; // 0x998
-  char pad99c[0x9a8 - 0x99c];
-  MoveObj *force_target; // 0x9a8
-  char pad9ac[0x9bc - 0x9ac];
-  MoveGlowPart *force_throw_part; // 0x9bc
-  char pad9c0[0x9d0 - 0x9c0];
-  i16 context_animation; // 0x9d0
-  char pad9d2[0x9d9 - 0x9d2];
-  u8 context_phase; // 0x9d9
-  char pad9da[0x9db - 0x9da];
-  union {
-    u8 character_context; // 0x9db
-    i8 context_id;
-  };
-  char pad9dc[0x9df - 0x9dc];
-  u8 action_movement_state; // 0x9df
-  char pad9e0[0x9e2 - 0x9e0];
-  i8 hit_variant; // 0x9e2
-  char pad9e3;
-  union {
-    u32 context_variant_flags; // 0x9e4
-    struct {
-      u32 low : 9;
-      u32 b9 : 1; // 0x200
-    } v9e4;
-  };
-  char pad9e8[0xb58 - 0x9e8];
-  MoveGlow glow; // 0xb58
-  char padb84[0x1108 - 0xb84];
-  nuvec_s attack_target_position; // 0x1108
-  u32 attack_target_velocity[3];  // 0x1114
-  char pad1120[0x112c - 0x1120];
-  MovePad *pad; // 0x112c
-  char pad1130[0x1160 - 0x1130];
-  MoveObj *parent_object; // 0x1160
-  i32 parent_mode;        // 0x1164
-  char pad1168[0x11b4 - 0x1168];
-  MoveObj *force_throw_target; // 0x11b4
-  char pad11b8[4];
-  MoveObj *force_action_target; // 0x11bc
-
-  f32 ground_contact_grace_timer; // 0x11c0
-  char pad11c4[0x11c8 - 0x11c4];
-  f32 airborne_input_timer; // 0x11c8
-  char pad11cc[0x11d4 - 0x11cc];
-  f32 communicate_blend; // 0x11d4
-  char pad11d8[0x1204 - 0x11d8];
-  f32 quick_shoot_timer; // 0x1204
-  char pad1208[0x120c - 0x1208];
-  f32 hud_icon_timer; // 0x120c
-  char pad1210[0x1230 - 0x1210];
-  f32 nearby_floor_distance; // 0x1230
-  char pad1234[0x123c - 0x1234];
-  f32 fall_animation_timer; // 0x123c
-  char pad1240[0x127c - 0x1240];
-  f32 f127c; // 0x127c
-  char pad1280[0x12f6 - 0x1280];
-  u16 force_heading; // 0x12f6
-  char pad12f8[0x130c - 0x12f8];
-  union {
-    u32 flags_e20; // 0x130c
-    struct {
-      u32 low : 7;
-      u32 choke : 1;          // 0x80
-      u32 lightning : 1;      // 0x100
-      u32 take_over : 1;      // 0x200
-      u32 highlight_only : 1; // 0x400
-      u32 mid : 9;
-      u32 glowing : 1; // 0x100000
-    } e20;
-  };
-  u32 flags_e24; // 0x1310
-  char pad1314[0x131b - 0x1314];
-  char rocket_shot_fired; // 0x131b
-  u8 jump_variant_state;  // 0x131c
-  char pad131d[0x1323 - 0x131d];
-  u8 bolt_fire_phase; // 0x1323
-  char pad1324[0x140c - 0x1324];
-  u32 portal_flags; // 0x140c
-  u32 flags_1410;   // 0x1410
-  u32 flags_ef0;    // 0x1414
-  char pad1418[0x1440 - 0x1418];
-  f32 target_velocity_x; // 0x1440
-  char pad1444[4];
-  f32 target_velocity_z; // 0x1448
-  char pad144c[0x1464 - 0x144c];
-  f32 facing_x; // 0x1464
-  char pad1468[4];
-  f32 facing_z; // 0x146c
-  char pad1470[0x1548 - 0x1470];
-  f32 reflection_height; // 0x1548
-  char pad154c[0x15b0 - 0x154c];
-  i16 character_id; // 0x15b0
-  char pad15b2[0x15c0 - 0x15b2];
-  u8 contact_count; // 0x15c0
-  char pad15c1;
-  u8 movement_mode;      // 0x15c2
-  u8 reflection_enabled; // 0x15c3
-  u8 reflection_active;  // 0x15c4
-  char pad15c5;
-  u8 max_hitpoints; // 0x15c6
-  i8 current_hp;    // 0x15c7
-  char pad15c8[0x1618 - 0x15c8];
-  MoveThrowForce *gizforce_target; // 0x1618
-  char pad161c[0x1624 - 0x161c];
-  void *gizforce_target_object; // 0x1624
-  char pad1628[0x162c - 0x1628];
-  u16 default_idle; // 0x162c
-};
 
 // FUNCTION: LEGOBATMAN 0x004ca100
 // from saga-pc legogame/move.cpp DrawForceGlowSprite
@@ -9013,7 +8822,7 @@ struct ForceGlowBits {
   u32 b0 : 7;
   u32 b7 : 1;
 };
-static inline i32 ForceGlow_Dead(MoveObj *object) {
+static inline i32 ForceGlow_Dead(GameObject_s *object) {
   if (object->dead != 0) {
     return 1;
   }
@@ -9022,7 +8831,7 @@ static inline i32 ForceGlow_Dead(MoveObj *object) {
 // FUNCTION: LEGOBATMAN 0x004ca4a0
 // from saga-pc legogame/move.cpp ForceGlowCode; register-convention static
 // (object in eax), its caller is in this TU.
-static void ForceGlowCode(MoveObj *object, i32 model) {
+static void ForceGlowCode(GameObject_s *object, i32 model) {
   f32 target;
   f32 previous;
   if (Unk009cb0ec != 0) {
@@ -9160,7 +8969,7 @@ static void ForceGlowCode(MoveObj *object, i32 model) {
 }
 
 // Keeps the register-convention static alive until its in-TU caller is ported.
-void MoveForceGlowKeep(MoveObj *object, i32 model) {
+void MoveForceGlowKeep(GameObject_s *object, i32 model) {
   ForceGlowCode(object, model);
 }
 
@@ -9180,7 +8989,7 @@ void Hint_SetComplete(i32 id);
 // from saga-pc legogame/move.cpp ForceThrowCode (object in eax, pressed on
 // the stack)
 // FUNCTION: LEGOBATMAN 0x004c9750
-static void ForceThrowCode(MoveObj *object, i32 pressed) {
+static void ForceThrowCode(GameObject_s *object, i32 pressed) {
   f32 distance = 1.0e9f;
   MoveGlowPart *part;
   if (object->character_context == 0x12) {
@@ -9189,22 +8998,22 @@ static void ForceThrowCode(MoveObj *object, i32 pressed) {
     f32 speed;
     f32 gravity;
     MoveThrowForce *force;
-    AlertSurroundingCreatures((AiAlertObj *)object, &object->collision_position,
+    AlertSurroundingCreatures((AiAlertObj *)object, &object->v80,
                               0);
-    if (((i32 *)object->model->data)[(i16)object->context_animation] != 0 &&
+    if (((i32 *)object->model->data)[(i16)object->s9d0] != 0 &&
         CurrentAnim((ANIMPACKET_s *)&object->anim_packet) !=
-            (i16)object->context_animation) {
+            (i16)object->s9d0) {
       return;
     }
-    previous = object->context_timer;
-    remaining = object->context_timer - FRAMETIME;
-    object->context_timer = remaining;
+    previous = object->f98c;
+    remaining = object->f98c - FRAMETIME;
+    object->f98c = remaining;
     if (remaining <= 0.0f) {
       object->character_context = 0xff;
-      object->gizforce_target = NULL;
+      object->gizforce_target_1618 = NULL;
       return;
     }
-    NewRumble(object->pad->bound_pad,
+    NewRumble(object->f_112c->bound_pad,
               (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.5), 0);
     part = object->force_throw_part;
     if (part != NULL) {
@@ -9218,10 +9027,10 @@ static void ForceThrowCode(MoveObj *object, i32 pressed) {
         object->character_context = 0xff;
       }
     } else {
-      force = object->gizforce_target;
+      force = object->gizforce_target_1618;
       if (force != NULL) {
-        if ((object->context_variant_flags & 0x40) != 0) {
-          object->flags_e20 |= 0x100000;
+        if ((object->flags9e4 & 0x40) != 0) {
+          object->flags130c |= 0x100000;
           if (force->anim_set != NULL && force->anim_set->object_count == 1) {
             part = (MoveGlowPart *)FindPartBySpecial(
                 (nuhspecial_s *)((u8 *)force->anim_set->objects + 4));
@@ -9241,75 +9050,75 @@ static void ForceThrowCode(MoveObj *object, i32 pressed) {
           FUN_004c69f0((JObj *)object, (JForce *)force,
                        (u8 *)object->gizforce_target_object);
           object->force_heading = GizForces_AngleToForce(
-              &object->position, (GIZFORCE_s *)object->gizforce_target);
+              &object->position, (GIZFORCE_s *)object->gizforce_target_1618);
         }
       }
     }
-    if (!(previous > 1.0f) || !(object->context_timer <= 1.0f)) {
+    if (!(previous > 1.0f) || !(object->f98c <= 1.0f)) {
       return;
     }
     speed = ForceThrowSpeed;
     gravity = ForceThrowGravity;
     object->force_throw_part = (MoveGlowPart *)GizForce_Throw(
-        (GameObject_s *)object, (GIZFORCE_s *)object->gizforce_target, speed,
+        (GameObject_s *)object, (GIZFORCE_s *)object->gizforce_target_1618, speed,
         gravity, 1);
-    object->context_variant_flags |= 0x40;
+    object->flags9e4 |= 0x40;
     return;
   }
-  if (pressed == 0 && (object->pad->runtime_flags & 4) == 0) {
+  if (pressed == 0 && (object->f_112c->runtime_flags & 4) == 0) {
     return;
   }
-  if ((object->flags_1fc & 0x80) != 0) {
+  if ((object->flags1fc & 0x80) != 0) {
     FUN_00489c60(WORLD->giz_force_sys, (GameObject_s *)object);
   }
-  if (object->gizforce_target == NULL ||
-      (object->gizforce_target->config_flags & 0x80) == 0) {
+  if (object->gizforce_target_1618 == NULL ||
+      (object->gizforce_target_1618->config_flags & 0x80) == 0) {
     return;
   }
   object->character_context = 0x12;
-  object->context_animation = 0x27;
+  object->s9d0 = 0x27;
   if (((i32 *)object->model->data)[0x27] == 0) {
-    object->context_animation = 0xb;
+    object->s9d0 = 0xb;
   }
-  object->context_variant_flags &= ~0x40;
-  object->context_timer = 2.0f;
+  object->flags9e4 &= ~0x40;
+  object->f98c = 2.0f;
   object->force_throw_part = NULL;
   object->force_throw_target = NULL;
   {
     i32 i;
     for (i = 0; i < 8; ++i) {
-      MoveObj *player = (MoveObj *)Player[i];
+      GameObject_s *player = (GameObject_s *)Player[i];
       f32 next;
-      if (player == NULL || (player->flags_1fc & 1) == 0 ||
-          (player->flags_1fc & 0x1000) == 0 || player->dead != 0 ||
+      if (player == NULL || (player->flags1fc & 1) == 0 ||
+          (player->flags1fc & 0x1000) == 0 || player->dead != 0 ||
           (*(u32 *)((u8 *)player->character_data + 4) & 0x80000) != 0) {
         continue;
       }
       next = NuVecDistSqr(&object->position, &player->position, NULL);
       if (object->force_throw_target != NULL) {
-        if (((object->flags_1fc & 0x80) != 0 ||
-             (object->force_throw_target->flags_1fc & 0x80) == 0) &&
+        if (((object->flags1fc & 0x80) != 0 ||
+             (object->force_throw_target->flags1fc & 0x80) == 0) &&
             next < distance) {
-          object->force_throw_target = (MoveObj *)Player[i];
+          object->force_throw_target = (GameObject_s *)Player[i];
           distance = next;
         }
       } else {
-        object->force_throw_target = (MoveObj *)Player[i];
+        object->force_throw_target = (GameObject_s *)Player[i];
         distance = next;
       }
     }
   }
-  NewRumble(object->pad->bound_pad, 0.6f, 0);
-  object->gizforce_target->using_object = object;
+  NewRumble(object->f_112c->bound_pad, 0.6f, 0);
+  object->gizforce_target_1618->using_object = object;
   GameCam_Blend((GAMECAMERA_s *)((MoveGameCam *)GameCam), 0.5f, 0.0f, 1);
   object->force_heading = GizForces_AngleToForce(
-      &object->position, (GIZFORCE_s *)object->gizforce_target);
-  if (object->flags_1fc & 0x80) {
+      &object->position, (GIZFORCE_s *)object->gizforce_target_1618);
+  if (object->flags1fc & 0x80) {
     Hint_SetComplete(Unk00960e5c);
   }
 }
 
-void MoveForceThrowKeep(MoveObj *object, i32 pressed) {
+void MoveForceThrowKeep(GameObject_s *object, i32 pressed) {
   ForceThrowCode(object, pressed);
 }
 
@@ -9319,10 +9128,10 @@ void PlaySfx(char *name, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x004cb910
 // from saga-pc legogame/move.cpp FireBountyHunterRocket (object in esi)
-static void FireBountyHunterRocket(MoveObj *object) {
+static void FireBountyHunterRocket(GameObject_s *object) {
   if (object->character_context == 0x14) {
     f32 *playing = AnimPlaying((ANIMPACKET_s *)&object->anim_packet,
-                               (i16)object->context_animation, 1, 0);
+                               (i16)object->s9d0, 1, 0);
     f32 release_frame;
     f32 remaining;
     if (playing == NULL) {
@@ -9330,22 +9139,22 @@ static void FireBountyHunterRocket(MoveObj *object) {
     }
     if ((object->rocket_shot_fired & 1) == 0) {
       release_frame = AnimListFrame((CHARACTERMODEL_s *)object->model,
-                                    (i16)object->context_animation, 0);
+                                    (i16)object->s9d0, 0);
       if (release_frame >= 1.0f && *playing >= release_frame) {
         object->rocket_shot_fired |= 1;
-        object->flags_e20 |= 0x10;
-        PlaySfx("JgRocket", &object->collision_position);
+        object->flags130c |= 0x10;
+        PlaySfx("JgRocket", &object->v80);
       }
     }
-    remaining = object->context_timer - FRAMETIME;
-    object->context_timer = remaining;
+    remaining = object->f98c - FRAMETIME;
+    object->f98c = remaining;
     if (remaining <= 0.0f) {
       object->character_context = 0xff;
     }
     return;
   }
   if (object->character_context != 0xff ||
-      (object->pad->buttons_pressed & ((u32)((u32)GAMEPAD_TAG))) == 0) {
+      (object->f_112c->buttons_pressed & ((u32)((u32)GAMEPAD_TAG))) == 0) {
     return;
   }
   if ((object->character_data->model_flags & 0x1000000) == 0) {
@@ -9358,17 +9167,17 @@ static void FireBountyHunterRocket(MoveObj *object) {
       return;
     }
     if (object->player_index != -1 &&
-        ((object->flags_1fc & 0x80) == 0 || Cheat_IsOn(&Cheat[41]) == 0)) {
+        ((object->flags1fc & 0x80) == 0 || Cheat_IsOn(&Cheat[41]) == 0)) {
       return;
     }
-    if (object->hud_icon_timer == 2.0f) {
-      object->hud_icon_timer = 0.0f;
+    if (object->f120c == 2.0f) {
+      object->f120c = 0.0f;
       FindGameMsgs(2, 0, 1, -1, NULL, NULL);
     }
     animation = object->ground_flags != 0 ? 2 : 77;
-    object->context_animation = animation;
-    f32 *timer = &object->context_timer;
-    *timer = AnimDuration(object->character_id, animation, 0.0f, 0.0f, 1);
+    object->s9d0 = animation;
+    f32 *timer = &object->f98c;
+    *timer = AnimDuration(object->type15b0, animation, 0.0f, 0.0f, 1);
     object->rocket_shot_fired = 0;
     if (*timer > 0.0f) {
       object->character_context = 0x14;
@@ -9376,7 +9185,7 @@ static void FireBountyHunterRocket(MoveObj *object) {
   }
 }
 
-void MoveRocketKeep(MoveObj *object) { FireBountyHunterRocket(object); }
+void MoveRocketKeep(GameObject_s *object) { FireBountyHunterRocket(object); }
 
 // GLOBAL: LEGOBATMAN 0x00ac7464
 extern i16 *g_unk00ac7464;
@@ -9388,46 +9197,46 @@ void GameCam_HitJudder(void);
 
 // FUNCTION: LEGOBATMAN 0x004c8de0
 // from saga-pc legogame/move.cpp ForcePushed_MoveCode (object in edi)
-static void ForcePushed_MoveCode(MoveObj *object) {
-  MoveObj *source;
+static void ForcePushed_MoveCode(GameObject_s *object) {
+  GameObject_s *source;
   i16 angle;
   if (object->character_context != 0x1c) {
     return;
   }
   source = object->force_target;
   if (source == NULL || source->character_context != 0x1b ||
-      (source->flags_e20 & 0x100) != 0 || (object->flags_e20 & 0x80) != 0 ||
-      (object->flags_e20 & 0x200) != 0) {
+      (source->flags130c & 0x100) != 0 || (object->flags130c & 0x80) != 0 ||
+      (object->flags130c & 0x200) != 0) {
     return;
   }
-  if (object->action_movement_state == 4 && Cheat_IsOn(&Cheat[21])) {
-    if ((source->collision_identity_mask & object->collision_contact_mask) !=
+  if (object->b9df == 4 && Cheat_IsOn(&Cheat[21])) {
+    if ((source->collide_mask & object->collide_with) !=
         0) {
       angle = (i16)NuAtan2D(
-          source->collision_position.x - object->collision_position.x,
-          source->collision_position.z - object->collision_position.z);
+          source->v80.x - object->v80.x,
+          source->v80.z - object->v80.z);
       g_unk00ac7464 = &angle;
       if (ObjHitObj(NULL, (GameObject_s *)object, -1, 0, 0, 1) == 2) {
-        NewRumble(source->pad->bound_pad, 0.5f, 0);
-        NewBuzz(source->pad->bound_pad, 0.1f, 0);
+        NewRumble(source->f_112c->bound_pad, 0.5f, 0);
+        NewBuzz(source->f_112c->bound_pad, 0.1f, 0);
         GameCam_HitJudder();
       }
     }
   } else if (Unk009cb0e0 != 0) {
-    MoveObj *target = (MoveObj *)Obj;
+    GameObject_s *target = (GameObject_s *)Obj;
     i32 index;
     for (index = 0; index < HIGHGAMEOBJECT;
-         ++index, target = (MoveObj *)((u8 *)target + 0x1648)) {
+         ++index, target = (GameObject_s *)((u8 *)target + 0x1648)) {
       if (!Move_CanGrab((MvObj *)target, (MvObj *)object, (MvObj *)source)) {
         continue;
       }
-      if ((target->collision_identity_mask & object->collision_contact_mask) ==
+      if ((target->collide_mask & object->collide_with) ==
           0) {
         continue;
       }
       angle = (i16)NuAtan2D(
-          target->collision_position.x - object->collision_position.x,
-          target->collision_position.z - object->collision_position.z);
+          target->v80.x - object->v80.x,
+          target->v80.z - object->v80.z);
       g_unk00ac7464 = &angle;
       if (ObjHitObj(NULL, (GameObject_s *)target, -1, 0, 0, 1) != 2) {
         continue;
@@ -9436,17 +9245,17 @@ static void ForcePushed_MoveCode(MoveObj *object) {
           target->player_index == -1 && Arcade != 0) {
         Arcade_AIKilled(source->player_index);
       }
-      NewRumble(source->pad->bound_pad, 0.5f, 0);
-      NewBuzz(source->pad->bound_pad, 0.1f, 0);
+      NewRumble(source->f_112c->bound_pad, 0.5f, 0);
+      NewBuzz(source->f_112c->bound_pad, 0.1f, 0);
       GameCam_HitJudder();
     }
   }
 }
 
-void MoveForcePushedKeep(MoveObj *object) { ForcePushed_MoveCode(object); }
+void MoveForcePushedKeep(GameObject_s *object) { ForcePushed_MoveCode(object); }
 
-static inline i32 ForceBack_Ignores(MoveObj *object) {
-  if (object->flags_ef0 & 1) {
+static inline i32 ForceBack_Ignores(GameObject_s *object) {
+  if (object->flags1414 & 1) {
     return 1;
   }
   return 0;
@@ -9454,49 +9263,49 @@ static inline i32 ForceBack_Ignores(MoveObj *object) {
 
 // FUNCTION: LEGOBATMAN 0x004c9e70
 // from saga-pc legogame/move.cpp ForcedBackCode
-void ForcedBackCode(MoveObj *object) {
+void ForcedBackCode(GameObject_s *object) {
   f32 radius;
   f32 distance;
   if (ForceBackPos != NULL && !ForceBack_Ignores(object)) {
-    distance = NuVecDistSqr(&object->collision_position, ForceBackPos, NULL);
+    distance = NuVecDistSqr(&object->v80, ForceBackPos, NULL);
   } else {
     distance = 1000000.0f;
   }
   if (object->character_context == 0x22) {
-    object->context_hover_target_y += FRAMETIME;
-    if (object->context_timer > 0.0f) {
-      object->context_timer -= FRAMETIME;
-      if (object->context_timer < 0.0f) {
-        object->context_timer = 0.0f;
+    object->f988 += FRAMETIME;
+    if (object->f98c > 0.0f) {
+      object->f98c -= FRAMETIME;
+      if (object->f98c < 0.0f) {
+        object->f98c = 0.0f;
       }
     }
     if (ForceBackPos == NULL ||
         distance > (radius = ForceBackRadius + 0.2f) * radius) {
-      if (object->context_timer <= 0.0f) {
+      if (object->f98c <= 0.0f) {
         object->character_context = -1;
-        object->flags_1410 &= ~0x20000000;
-        object->ground_contact_grace_timer = 0.0f;
-        object->flags_e24 |= 0x2000;
+        object->flags1410 &= ~0x20000000;
+        object->f11c0 = 0.0f;
+        object->flags1310 |= 0x2000;
       }
-    } else if (ForceBackType == 4 && (f64)object->context_timer < (f64)0.2f) {
-      object->context_timer = 0.2f;
+    } else if (ForceBackType == 4 && (f64)object->f98c < (f64)0.2f) {
+      object->f98c = 0.2f;
     }
-    NewRumble(object->pad->bound_pad,
+    NewRumble(object->f_112c->bound_pad,
               (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.6f), 0);
   } else if (ForceBackPos != NULL && (GameObject_s *)object != ForceBackObj &&
              (ForceBackType != 2 ||
               (object->character_data->model_flags & 0x10) != 0) &&
              (ForceBackType != 3 || ForceBackObj == NULL ||
-              ((MoveObj *)ForceBackObj)->force_target == object)) {
+              ((GameObject_s *)ForceBackObj)->force_target == object)) {
     radius = (f32)((f64)ForceBackRadius - (f64)0.2f);
     if (distance < radius * radius) {
       Player_ClearContext((GameObject_s *)object, 1);
       Player_ResetContexts((GameObject_s *)object);
-      object->context_timer = 0.5f;
-      object->context_hover_target_y = 0.0f;
+      object->f98c = 0.5f;
+      object->f988 = 0.0f;
       object->character_context = 0x22;
-      object->context_animation = 5;
-      PlaySfx("JForcePush", &object->collision_position);
+      object->s9d0 = 5;
+      PlaySfx("JForcePush", &object->v80);
     }
   }
 }
@@ -9512,40 +9321,40 @@ extern "C" f32 NuFsqrt(f32 f);
 // FUNCTION: LEGOBATMAN 0x004c9100
 // from saga-pc legogame/move.cpp ForcePushed_SetTargetMom (LB1 is an older
 // build)
-i32 ForcePushed_SetTargetMom(MoveObj *object, f32 *seek_rate) {
-  MoveObj *source = object->force_target;
-  MoveObj *nearest;
+i32 ForcePushed_SetTargetMom(GameObject_s *object, f32 *seek_rate) {
+  GameObject_s *source = object->force_target;
+  GameObject_s *nearest;
   f32 candidate_distance;
   nuvec_s vectors[2];
-  MoveObj *candidate;
+  GameObject_s *candidate;
   f32 distance_squared;
   i32 index;
   u16 angle;
   if (source != NULL) {
-    if (!((source->flags_e20 & 0x80) != 0 ||
-          (source->flags_e20 & 0x100) != 0)) {
-      if (object->action_movement_state == 4 && Cheat_IsOn(&Cheat[21])) {
+    if (!((source->flags130c & 0x80) != 0 ||
+          (source->flags130c & 0x100) != 0)) {
+      if (object->b9df == 4 && Cheat_IsOn(&Cheat[21])) {
         angle = NuAtan2D(
-            object->collision_position.x - source->collision_position.x,
-            object->collision_position.z - source->collision_position.z);
+            object->v80.x - source->v80.x,
+            object->v80.z - source->v80.z);
         object->target_velocity_x = -NuSinApprox(angle) * ForcePush_Speed;
         object->target_velocity_z =
             -NuSinApprox(angle + 0x4000) * ForcePush_Speed;
         return 0;
       }
-      if (Unk009cb0e0 != 0 && (object->flags_1fc & 0x80) == 0 &&
-          (source->flags_e20 & 0x300) == 0 && (source->flags_e20 & 0x80) == 0) {
+      if (Unk009cb0e0 != 0 && (object->flags1fc & 0x80) == 0 &&
+          (source->flags130c & 0x300) == 0 && (source->flags130c & 0x80) == 0) {
         nearest = NULL;
         distance_squared = 2.25f;
         vectors[1].x = object->position.x - source->position.x;
         vectors[1].z = object->position.z - source->position.z;
-        candidate = (MoveObj *)Obj;
+        candidate = (GameObject_s *)Obj;
         for (index = 0; index < HIGHGAMEOBJECT;
-             ++index, candidate = (MoveObj *)((u8 *)candidate + 0x1648)) {
+             ++index, candidate = (GameObject_s *)((u8 *)candidate + 0x1648)) {
           if (!Move_CanGrab((MvObj *)candidate, (MvObj *)object,
                             (MvObj *)source) ||
-              candidate->f17c > object->f188 ||
-              candidate->f188 < object->f17c) {
+              candidate->collision_min.y > object->collision_max.y ||
+              candidate->collision_max.y < object->collision_min.y) {
             continue;
           }
           vectors[0].x = candidate->position.x - object->position.x;
@@ -9562,8 +9371,8 @@ i32 ForcePushed_SetTargetMom(MoveObj *object, f32 *seek_rate) {
         }
         if (nearest != NULL) {
           angle = NuAtan2D(
-              nearest->collision_position.x - object->collision_position.x,
-              nearest->collision_position.z - object->collision_position.z);
+              nearest->v80.x - object->v80.x,
+              nearest->v80.z - object->v80.z);
           object->target_velocity_x = NuSinApprox(angle) * ForcePush_Speed;
           object->target_velocity_z =
               NuSinApprox(angle + 0x4000) * ForcePush_Speed;
@@ -9571,16 +9380,16 @@ i32 ForcePushed_SetTargetMom(MoveObj *object, f32 *seek_rate) {
         }
       }
       angle =
-          NuAtan2D(object->collision_position.x - source->collision_position.x,
-                   object->collision_position.z - source->collision_position.z);
+          NuAtan2D(object->v80.x - source->v80.x,
+                   object->v80.z - source->v80.z);
       object->target_velocity_x = NuSinApprox(angle) * ForcePush_Speed;
       object->target_velocity_z = NuSinApprox(angle + 0x4000) * ForcePush_Speed;
 
     } else {
       object->target_velocity_x = object->target_velocity_z = 0.0f;
-      if (source->character_context == 0x1b && source->context_phase == 1) {
-        vectors[0].x = source->external_force_x;
-        vectors[0].z = source->external_force_z;
+      if (source->character_context == 0x1b && source->b9d9 == 1) {
+        vectors[0].x = source->ledge_attach.x;
+        vectors[0].z = source->ledge_attach.z;
         distance_squared =
             NuVecDistSqr(&*vectors, &object->position, &vectors[1]);
         if (!(distance_squared < 0.1f * 0.1f)) {
@@ -9691,7 +9500,7 @@ void FUN_004cc1e0(GameObject_s *object, i32 flag, f32) {
       }
     }
   }
-  ForceGlowCode((MoveObj *)object, 0xc6);
+  ForceGlowCode((GameObject_s *)object, 0xc6);
 }
 
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -9702,8 +9511,8 @@ i32 CannotKill(GameObject_s *obj);
 
 // FUNCTION: LEGOBATMAN 0x004cc4b0
 // from saga-pc legogame/move.cpp CommunicateCode (object in eax)
-static void CommunicateCode(MoveObj *object, i32 pressed, i32 mode) {
-  MoveObj *target;
+static void CommunicateCode(GameObject_s *object, i32 pressed, i32 mode) {
+  GameObject_s *target;
   f32 *frame;
   f32 events[4];
   f32 elapsed;
@@ -9711,53 +9520,53 @@ static void CommunicateCode(MoveObj *object, i32 pressed, i32 mode) {
   i32 random;
   if (object->character_context == 0x1a) {
     frame = AnimPlaying((ANIMPACKET_s *)&object->anim_packet,
-                        object->context_animation, 1, 0);
+                        object->s9d0, 1, 0);
     if (frame == NULL) {
       return;
     }
     if (mode == 0) {
       AnimListFrameArray((CHARACTERMODEL_s *)object->model,
-                         object->context_animation, events);
+                         object->s9d0, events);
       if (events[0] >= 1.0f && events[1] >= 1.0f && events[2] >= 1.0f &&
           events[3] >= 1.0f) {
         if (*frame <= events[0]) {
-          object->communicate_blend = 0.0f;
+          object->f11d4 = 0.0f;
         } else if (*frame < events[1]) {
-          object->communicate_blend =
+          object->f11d4 =
               (*frame - events[0]) / (events[1] - events[0]);
         } else if (*frame < events[2]) {
-          object->communicate_blend = 1.0f;
+          object->f11d4 = 1.0f;
         } else if (*frame < events[3]) {
-          object->communicate_blend =
+          object->f11d4 =
               1.0f - ((*frame - events[2]) / (events[3] - events[2]));
         } else {
-          object->communicate_blend = 0.0f;
+          object->f11d4 = 0.0f;
         }
       }
     }
-    elapsed = object->context_timer + FRAMETIME;
-    object->context_timer = elapsed;
-    if (elapsed >= object->context_duration) {
-      object->communicate_blend = 0.0f;
+    elapsed = object->f98c + FRAMETIME;
+    object->f98c = elapsed;
+    if (elapsed >= object->f998) {
+      object->f11d4 = 0.0f;
       object->character_context = -1;
-      if ((object->flags_1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[12])) {
-        target = (MoveObj *)Obj;
+      if ((object->flags1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[12])) {
+        target = (GameObject_s *)Obj;
         for (i = 0; i < HIGHGAMEOBJECT;
-             ++i, target = (MoveObj *)((u8 *)target + 0x1648)) {
+             ++i, target = (GameObject_s *)((u8 *)target + 0x1648)) {
           if (Unk_004bf280((GameObject_s *)target, (GameObject_s *)object) &&
-              NuVecDistSqr(&object->collision_position,
-                           &target->collision_position, NULL) < 9.0f &&
+              NuVecDistSqr(&object->v80,
+                           &target->v80, NULL) < 9.0f &&
               DeactivatePlayer((GameObject_s *)target, Unk009612e4,
                                (GameObject_s *)object)) {
-            PlaySfx("R2Zap", &target->collision_position);
+            PlaySfx("R2Zap", &target->v80);
             AddGameDebris((APIDEBRISSYS_s *)WORLD->p138,
                           BladeTypes[0].hit_effect,
-                          &target->collision_position);
+                          &target->v80);
             GameCam_HitJudder();
-            target->action_movement_state = 2;
+            target->b9df = 2;
             random = qrand();
-            target->context_variant_flags |= 0x200;
-            target->context_hover_target_y =
+            target->flags9e4 |= 0x200;
+            target->f988 =
                 (f32)((f64)random * (f64)(1.0f / 65535.0f) * (f64)0.3f +
                       (f64)0.2f);
             return;
@@ -9772,17 +9581,17 @@ static void CommunicateCode(MoveObj *object, i32 pressed, i32 mode) {
       object->model->data->i1ac == 0) {
     return;
   }
-  object->context_timer = 0.0f;
+  object->f98c = 0.0f;
   object->character_context = 0x1a;
-  object->context_animation = 0x6b;
-  object->context_duration =
-      AnimDuration(object->character_id, 0x6b, 0.0f, 0.0f, 1);
+  object->s9d0 = 0x6b;
+  object->f998 =
+      AnimDuration(object->type15b0, 0x6b, 0.0f, 0.0f, 1);
   if (mode != 0) {
     FastWeaponOut((GameObject_s *)object, 0);
   }
 }
 
-void MoveCommunicateKeep(MoveObj *object, i32 pressed, i32 mode) {
+void MoveCommunicateKeep(GameObject_s *object, i32 pressed, i32 mode) {
   CommunicateCode(object, pressed, mode);
 }
 
@@ -9801,7 +9610,7 @@ i32 lightning_col[2] = {-8355776, -8355776};
 
 // FUNCTION: LEGOBATMAN 0x004c70e0
 // register-convention static (lightning_index in esi)
-static void DrawLightningBolts(MoveObj *object, MoveObj *target,
+static void DrawLightningBolts(GameObject_s *object, GameObject_s *target,
                                i32 lightning_index) {
   nuvec_s origins[2];
   nuvec_s target_position;
@@ -9815,13 +9624,13 @@ static void DrawLightningBolts(MoveObj *object, MoveObj *target,
   i32 index;
   ForceLightning_Origin((GameObject_s *)object, (nuvec_s *)&origins[0],
                         (nuvec_s *)&origins[1]);
-  target_position.x = target->collision_position.x;
-  target_position.z = target->collision_position.z;
-  height = target->upper_y - target->lower_y;
+  target_position.x = target->v80.x;
+  target_position.z = target->v80.z;
+  height = target->upper_position.y - target->lower_position.y;
   for (index = 0; index < 2; index++) {
     if ((f64)origins[index].y != 1000000000.0) {
       random = qrand();
-      target_position.y = target->lower_y + height * 0.25 +
+      target_position.y = target->lower_position.y + height * 0.25 +
                           (height * 0.5) * (random * (f64)(1.0f / 65535.0f));
       distance = NuVecDist(&target_position, &origins[index], &delta);
       NuLgtLaser(lightning_type, lightning_sizew[lightning_index],
@@ -9829,14 +9638,14 @@ static void DrawLightningBolts(MoveObj *object, MoveObj *target,
                  lightning_sizewab[lightning_index], &origins[index], &delta,
                  lightning_col[lightning_index],
                  lightning_endw[lightning_index], distance);
-      PlaySfx("ForceLightningLp", &target->collision_position);
+      PlaySfx("ForceLightningLp", &target->v80);
       if (object->reflection_active != 0 && object->reflection_enabled == 2) {
         reflected_origin = origins[index];
         reflected_target = target_position;
         if ((f64)WORLD->current_level->reflect_y != 2000000.0) {
           plane = WORLD->current_level->reflect_y;
         } else {
-          plane = object->reflection_height;
+          plane = object->f1548;
         }
         reflected_origin.y = plane - (reflected_origin.y - plane);
         reflected_target.y = plane - (reflected_target.y - plane);
@@ -9890,14 +9699,14 @@ static inline f32 MoveFabs(f32 value) {
 // FUNCTION: LEGOBATMAN 0x004c7390
 // from saga-pc legogame/move.cpp ForcePushCode (object in eax); LB1 starts the
 // push here too (saga does that in FindForcePushTarget)
-static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
-  MoveObj *initial_target;
-  MoveObj *target;
+static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
+  GameObject_s *initial_target;
+  GameObject_s *target;
   f32 remaining;
   if (object->character_context == 0x1b) {
-    AlertSurroundingCreatures((AiAlertObj *)object, &object->collision_position,
+    AlertSurroundingCreatures((AiAlertObj *)object, &object->v80,
                               0);
-    if (object->pad->wbits.forced_flag) {
+    if (object->f_112c->wbits.forced_flag) {
       held = 1;
     }
     object->e20.glowing = 1;
@@ -9907,8 +9716,8 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
           initial_target->character_context == 0x68) {
         object->force_target = NULL;
         Unk_ResetJumpCamera((Unk4c6980Obj *)object, 0);
-      } else if (!initial_target->b1fc.in_use ||
-                 !initial_target->b1fc.character || initial_target->dead != 0) {
+      } else if (!initial_target->b1fc_1fc.in_use ||
+                 !initial_target->b1fc_1fc.character || initial_target->dead != 0) {
         object->force_target = NULL;
       } else if (!object->e20.take_over && !object->e20.highlight_only &&
                  initial_target->character_context != 0x1c) {
@@ -9932,7 +9741,7 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
         f32 duration;
         i32 throw_target;
         if (target != NULL) {
-          NewRumble(target->pad->bound_pad,
+          NewRumble(target->f_112c->bound_pad,
                     (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
           if (object->e20.lightning) {
             DrawLightningBolts(object, target, 1);
@@ -9942,12 +9751,12 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
         object->glow.glow_pending_kind = 2;
         if (target->character_context != 0x1c ||
             (target->character_data->model_flags & 0x20) != 0 ||
-            target->model->data->anims[target->context_animation] == 0 ||
+            target->model->data->anims[target->s9d0] == 0 ||
             CurrentAnim((ANIMPACKET_s *)&target->anim_packet) ==
-                target->context_animation) {
-          object->context_timer = object->context_timer + FRAMETIME;
+                target->s9d0) {
+          object->f98c = object->f98c + FRAMETIME;
         }
-        NewRumble(object->pad->bound_pad,
+        NewRumble(object->f_112c->bound_pad,
                   (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
         if (object->e20.take_over) {
           duration = ForcePushMindTrickDuration;
@@ -9957,37 +9766,37 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
           duration = ForcePushDuration;
         }
         throw_target = 0;
-        object->context_phase = 0;
-        if (object->b1fc.player && (object->flags_1f8_word & 0x40000) == 0 &&
-            ForcePush_Waft != 0 && !target->b1fc.player &&
-            object->context_timer >= (f64)0.2f &&
-            object->pad->input_magnitude > 0.0f &&
+        object->b9d9 = 0;
+        if (object->b1fc_1fc.player && (object->flags1f8 & 0x40000) == 0 &&
+            ForcePush_Waft != 0 && !target->b1fc_1fc.player &&
+            object->f98c >= (f64)0.2f &&
+            object->f_112c->input_magnitude > 0.0f &&
             (!object->e20.lightning ||
              (target->character_data->config->flags_13c & 0x4000) == 0) &&
             (object->e20.choke || object->e20.lightning)) {
           i32 difference;
-          object->context_phase = 1;
-          object->external_force_x =
-              NuSinApprox(object->facing_angle) * 0.5 + object->position.x;
-          object->external_force_y =
-              (object->f188 - object->f17c) * 0.0 + object->f17c;
-          object->external_force_z =
-              NuSinApprox(object->facing_angle + 0x4000) * 0.5 +
+          object->b9d9 = 1;
+          object->ledge_attach.x =
+              NuSinApprox(object->yaw58) * 0.5 + object->position.x;
+          object->f950 =
+              (object->collision_max.y - object->collision_min.y) * 0.0 + object->collision_min.y;
+          object->ledge_attach.z =
+              NuSinApprox(object->yaw58 + 0x4000) * 0.5 +
               object->position.z;
           difference =
               RotDiff(GamePad_InputAngle((GameObject_s *)object,
-                                         (GAMEPAD_s *)object->pad),
+                                         (GAMEPAD_s *)object->f_112c),
                       NuAtan2D(target->position.x - object->position.x,
                                target->position.z - object->position.z));
           if (abs(difference) < 0xaaa) {
             throw_target = 1;
-          } else if (object->context_timer >= duration - (f64)0.3f) {
-            object->context_timer = duration - (f64)0.3f;
+          } else if (object->f98c >= duration - (f64)0.3f) {
+            object->f98c = duration - (f64)0.3f;
           }
         }
-        if (object->context_timer >= duration ||
+        if (object->f98c >= duration ||
             (!object->e20.choke && !object->e20.lightning &&
-             !object->e20.take_over && object->context_timer >= (f64)0.2f &&
+             !object->e20.take_over && object->f98c >= (f64)0.2f &&
              initial_target->contact_count != 0 &&
              MoveFabs(initial_target->contact_normal_y) <
                  NuSinApprox(0x6aaa))) {
@@ -9996,34 +9805,34 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
             f32 speed;
             object->context_id = -1;
             object->force_target = NULL;
-            object->pad->wbits.forced_flag = 0;
+            object->f_112c->wbits.forced_flag = 0;
             object->force_action_target = NULL;
             target->force_target = NULL;
             Unk_ResetJumpCamera((Unk4c6980Obj *)target, 0);
             if (throw_target == 1) {
-              PlaySfx("JForcePush", &object->collision_position);
+              PlaySfx("JForcePush", &object->v80);
               KillRumble((GameObject_s *)object);
               PlayHurtSfx((GameObject_s *)target);
               GameCam_NewShake(NULL, 0.75f, 0.75f, 1.0f);
               target->character_context = 0x5f;
               if (target->model->data->i2e4 != 0) {
-                target->context_animation = 0xb9;
+                target->s9d0 = 0xb9;
                 ResetAnimPacket((ANIMPACKET_s *)&target->anim_packet, -1);
               } else if (target->model->data->i14 != 0) {
-                target->context_animation = 5;
+                target->s9d0 = 5;
               }
               target->current_hp = 1;
-              target->context_timer = 0.0f;
-              target->context_duration = 2.0f;
+              target->f98c = 0.0f;
+              target->f998 = 2.0f;
               angle = NuAtan2D(
-                  target->collision_position.x - object->collision_position.x,
-                  target->collision_position.z - object->collision_position.z);
+                  target->v80.x - object->v80.x,
+                  target->v80.z - object->v80.z);
               speed = (qrand() * (f64)(1.0f / 65535.0f) * 0.4f + 0.8f) *
                       CombatReactionHorizontalScale;
-              target->external_force_x = NuSinApprox(angle) * speed;
-              target->external_force_z = NuSinApprox(angle + 0x4000) * speed;
+              target->ledge_attach.x = NuSinApprox(angle) * speed;
+              target->ledge_attach.z = NuSinApprox(angle + 0x4000) * speed;
               target->v9e4.b9 = 0;
-              target->velocity_y =
+              target->velocity.y =
                   (qrand() * (f64)(1.0f / 65535.0f) * 0.4f + 0.8f) *
                   CombatReactionVerticalScale;
               if (object->player_index != 0 && object->player_index != 1) {
@@ -10036,7 +9845,7 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
           } else {
             if (!object->e20.take_over &&
                 ((target->character_data->model_flags & 0x10) == 0 ||
-                 target->max_hitpoints <= 1)) {
+                 target->hitpoints <= 1)) {
               i32 immune;
               i32 damage;
               if (FreePlay != 0 && object->e20.lightning &&
@@ -10054,69 +9863,69 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
                             damage, 0, 0, 1) != 2) {
                 i32 angle;
                 if (object->e20.choke && immune == 0) {
-                  target->fall_animation_timer = 0.2f;
+                  target->f123c = 0.2f;
                 }
-                angle = NuAtan2D(target->collision_position.x -
-                                     object->collision_position.x,
-                                 target->collision_position.z -
-                                     object->collision_position.z);
-                target->velocity_x = NuSinApprox(angle) * 3.0;
-                target->velocity_z = NuSinApprox(angle + 0x4000) * 3.0;
+                angle = NuAtan2D(target->v80.x -
+                                     object->v80.x,
+                                 target->v80.z -
+                                     object->v80.z);
+                target->velocity.x = NuSinApprox(angle) * 3.0;
+                target->velocity.z = NuSinApprox(angle + 0x4000) * 3.0;
               }
               {
-                MoveObj *cleanup_target = object->force_target;
+                GameObject_s *cleanup_target = object->force_target;
                 if (cleanup_target != NULL) {
                   cleanup_target->force_target = NULL;
                   Unk_ResetJumpCamera((Unk4c6980Obj *)cleanup_target, 0);
                 }
               }
               object->force_target = NULL;
-              object->pad->wbits.forced_flag = 0;
+              object->f_112c->wbits.forced_flag = 0;
               object->force_action_target = NULL;
             } else {
               if (object->e20.take_over) {
                 if (DeactivatePlayer((GameObject_s *)target, 5.0f, NULL) != 0) {
-                  target->action_movement_state = 1;
-                  target->context_hover_target_y =
+                  target->b9df = 1;
+                  target->f988 =
                       qrand() * (f64)(1.0f / 65535.0f) * 0.3f + 0.2f;
                 }
               } else {
                 DeactivatePlayer((GameObject_s *)target, Unk009612e4, NULL);
               }
-              NewBuzz(object->pad->bound_pad, 0.1f, 0);
+              NewBuzz(object->f_112c->bound_pad, 0.1f, 0);
               GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
             }
           }
-          object->context_duration = 0.0f;
+          object->f998 = 0.0f;
           GameCam_HitJudder();
         }
       }
     }
-    if (object->context_duration >= (f64)0.2f && held != 0 &&
+    if (object->f998 >= (f64)0.2f && held != 0 &&
         object->force_target != NULL) {
-      remaining = object->context_duration - FRAMETIME;
-      object->context_duration = remaining;
+      remaining = object->f998 - FRAMETIME;
+      object->f998 = remaining;
       if (remaining <= (f64)0.2f) {
-        object->context_duration = 0.2f;
+        object->f998 = 0.2f;
       }
-    } else if ((object->flags_1f8_word & 0x40000) == 0) {
-      remaining = object->context_duration - FRAMETIME;
-      object->context_duration = remaining;
+    } else if ((object->flags1f8 & 0x40000) == 0) {
+      remaining = object->f998 - FRAMETIME;
+      object->f998 = remaining;
       if (remaining <= 0.0f) {
         target = object->force_target;
-        if (object->context_timer >= (f64)0.4f && target != NULL &&
-            target->b1fc.in_use && target->dead == 0 &&
+        if (object->f98c >= (f64)0.4f && target != NULL &&
+            target->b1fc_1fc.in_use && target->dead == 0 &&
             (object->character_data->model_flags & 0x10) != 0) {
           DeactivatePlayer((GameObject_s *)target, Unk009612e4 * 0.5, NULL);
-          NewRumble(object->pad->bound_pad, 0.5f, 0);
+          NewRumble(object->f_112c->bound_pad, 0.5f, 0);
         }
         FUN_004c6fa0((Unk4c6fa0Obj *)object, 0);
         if (object->e20.choke && target != NULL) {
-          target->fall_animation_timer = 0.2f;
+          target->f123c = 0.2f;
         }
       }
     }
-  } else if (object->pad->wbits.forced_flag && object->ground_flags != 0 &&
+  } else if (object->f_112c->wbits.forced_flag && object->ground_flags != 0 &&
              (object->character_context == 0xff ||
               (((MoveCInfo *)CInfo)[(i8)object->character_context].flags & 4) !=
                   0 ||
@@ -10127,28 +9936,28 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
     i32 selected_direct;
     i32 candidate_direct;
     i32 index;
-    MoveObj *best;
-    MoveObj *candidate;
+    GameObject_s *best;
+    GameObject_s *candidate;
     f32 best_distance;
     f32 distance;
     nuvec_s delta;
     choke_style = object->character_data->config->flags_13c & 2;
     second_style = object->character_data->config->flags_13c & 4;
     selected_direct = 0;
-    if (object->pad->wbits.forced_flag && object->force_action_target != NULL) {
+    if (object->f_112c->wbits.forced_flag && object->force_action_target != NULL) {
       best = object->force_action_target;
     } else {
       best_distance = 1.5625f;
-      candidate = (MoveObj *)Obj;
+      candidate = (GameObject_s *)Obj;
       best = NULL;
       selected_direct = 0;
       for (index = 0; index < HIGHGAMEOBJECT;
-           index++, candidate = (MoveObj *)((u8 *)candidate + 0x1648)) {
-        if (!candidate->b1fc.in_use || !candidate->b1fc.character ||
+           index++, candidate = (GameObject_s *)((u8 *)candidate + 0x1648)) {
+        if (!candidate->b1fc_1fc.in_use || !candidate->b1fc_1fc.character ||
             candidate->dead != 0 || candidate->character_context == 0x39 ||
             candidate->character_context == 0x3c ||
             candidate->character_context == 0x3b ||
-            candidate->model_draw_result == 0 ||
+            candidate->b254 == 0 ||
             candidate->character_context == 0x17 ||
             candidate->character_context == 0xf ||
             candidate->character_context == 0x68 ||
@@ -10177,8 +9986,8 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
             continue;
           }
         }
-        distance = NuVecDistSqr(&object->collision_position,
-                                &candidate->collision_position, &delta);
+        distance = NuVecDistSqr(&object->v80,
+                                &candidate->v80, &delta);
         if (distance < best_distance) {
           best_distance = distance;
           best = candidate;
@@ -10193,16 +10002,16 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
       SetObjAsHeadTarget((GameObject_s *)object, (GameObject_s *)best, 3, 1.0f,
                          0.0f, 0.0f);
       if (pressed != 0) {
-        object->context_timer = 0.0f;
+        object->f98c = 0.0f;
         object->force_target = best;
-        object->context_duration = 0.3f;
+        object->f998 = 0.3f;
         object->character_context = 0x1b;
         GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
         if (selected_direct != 0) {
           object->e20.take_over = 1;
           object->e20.choke = 0;
           object->e20.lightning = 0;
-          PlaySfx("ForceMindTrick", &object->collision_position);
+          PlaySfx("ForceMindTrick", &object->v80);
         } else {
           object->e20.take_over = 0;
           object->e20.lightning = 0;
@@ -10210,25 +10019,25 @@ static void ForcePushCode(MoveObj *object, i32 pressed, i32 held) {
             object->e20.choke = 1;
             if ((object->character_data->config->flags_13c & 4) != 0) {
               object->e20.lightning = 1;
-              best->context_animation = 0x54;
+              best->s9d0 = 0x54;
             } else {
               object->e20.lightning = 0;
-              best->context_animation =
+              best->s9d0 =
                   best->model->data->i14c != 0 ? 0x53 : 0x41;
             }
           } else if ((best->character_data->model_flags & 0x10) != 0 &&
                      best->model->data->i0ac == 0 &&
                      best->model->data->i14 != 0) {
             object->e20.choke = 0;
-            best->context_animation = 5;
+            best->s9d0 = 5;
           } else {
             object->e20.choke = 0;
-            best->context_animation = 0x2b;
+            best->s9d0 = 0x2b;
           }
           best->force_target = object;
           best->character_context = 0x1c;
           FastWeaponIn((GameObject_s *)best, 1);
-          PlaySfx("JForcePush", &object->collision_position);
+          PlaySfx("JForcePush", &object->v80);
         }
       }
     }
@@ -10242,9 +10051,9 @@ struct Unk5e6220Target;
 
 // FUNCTION: LEGOBATMAN 0x004c83e0
 // from saga-pc legogame/move.cpp FindForcePushTarget
-void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
+void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) {
   i32 second_style;
-  MoveObj *best;
+  GameObject_s *best;
   i32 selected_second;
   i32 choke_style;
   i32 selected_direct;
@@ -10257,20 +10066,20 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
   i32 candidate_choke;
   i32 candidate_direct;
   i32 candidate_second;
-  MoveObj *candidate;
+  GameObject_s *candidate;
   f32 distance;
 
   if (object->character_context == 0x1b ||
-      (object->flags_e20 & 0x100000) != 0 ||
+      (object->flags130c & 0x100000) != 0 ||
       (object->player_index != -1 && MiniCutCam != 0) ||
-      (object->flags_e20 & 0x4000000) != 0) {
+      (object->flags130c & 0x4000000) != 0) {
     return;
   }
 
-  if (object->pad->wbits.forced_flag) {
+  if (object->f_112c->wbits.forced_flag) {
     activate = 1;
   }
-  if (!(object->flags_1fc & 0x80) && object->pad->wbits.forced_flag == 0) {
+  if (!(object->flags1fc & 0x80) && object->f_112c->wbits.forced_flag == 0) {
     return;
   }
   if (object->ground_flags == 0) {
@@ -10286,7 +10095,7 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
   choke_style = object->character_data->config->flags_13c & 2;
   second_style = object->character_data->config->flags_13c & 4;
 
-  if ((object->pad->runtime_flags & 0x10) != 0 &&
+  if ((object->f_112c->runtime_flags & 0x10) != 0 &&
       object->force_action_target != NULL) {
     best = object->force_action_target;
     candidate_direct = 0;
@@ -10338,16 +10147,16 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
     }
 
     best_distance = 1.5625f;
-    candidate = (MoveObj *)Obj;
+    candidate = (GameObject_s *)Obj;
     best = NULL;
     selected_choke = 0;
     selected_second = 0;
     selected_direct = 0;
     for (index = 0; index < HIGHGAMEOBJECT;
-         index++, candidate = (MoveObj *)((u8 *)candidate + 0x1648)) {
-      if ((candidate->flags_1fc & 1) == 0 || candidate == object ||
-          (candidate->flags_1fc & 0x1000) == 0 || candidate->dead != 0 ||
-          candidate->model_draw_result == 0 ||
+         index++, candidate = (GameObject_s *)((u8 *)candidate + 0x1648)) {
+      if ((candidate->flags1fc & 1) == 0 || candidate == object ||
+          (candidate->flags1fc & 0x1000) == 0 || candidate->dead != 0 ||
+          candidate->b254 == 0 ||
           candidate->character_context == 0x39 ||
           candidate->character_context == 0x3c ||
           candidate->character_context == 0x3b ||
@@ -10366,7 +10175,7 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
           (((MoveCInfo *)CInfo)[(i8)candidate->character_context].flags &
            0x8000) != 0 ||
           (candidate->character_data->config->flags_144 & 0x200000) != 0 ||
-          (candidate->flags_1410 & 0x4000100) != 0) {
+          (candidate->flags1410 & 0x4000100) != 0) {
         continue;
       }
       if (target_filter == 1) {
@@ -10374,15 +10183,15 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
           continue;
         }
         if ((candidate->flags_1f8 & 5) != 0 &&
-            (((u64)1 << candidate->object_id) &
+            (((u64)1 << candidate->b259) &
              ((MoveObjectSys *)WORLD->api_object_sys)
-                 ->line_of_sight[object->object_id]) == 0) {
+                 ->line_of_sight[object->b259]) == 0) {
           continue;
         }
       } else if (target_filter == 2 && candidate->player_index == -1) {
         continue;
       }
-      if ((candidate->portal_flags & 0x80000000) != 0) {
+      if ((candidate->flags140c & 0x80000000) != 0) {
         continue;
       }
 
@@ -10424,8 +10233,8 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
         candidate_choke = 0;
       }
 
-      distance = NuVecDistSqr(&object->collision_position,
-                              &candidate->collision_position, &delta);
+      distance = NuVecDistSqr(&object->v80,
+                              &candidate->v80, &delta);
       if (distance < best_distance) {
         if (delta.x * object->facing_x + delta.z * object->facing_z < 0.0) {
           best_distance = distance;
@@ -10439,7 +10248,7 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
   }
   if (best != NULL && best->character_context != 0xf &&
       best->character_context != 0x68) {
-    object->flags_e20 |= 0x100000;
+    object->flags130c |= 0x100000;
     object->glow.glow_pending = best;
     object->glow.glow_pending_kind = 2;
     SetObjAsHeadTarget((GameObject_s *)object, (GameObject_s *)best, 3, 1.0f,
@@ -10448,47 +10257,47 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
       return;
     }
 
-    object->context_timer = 0.0f;
+    object->f98c = 0.0f;
     object->force_target = best;
-    object->context_duration = 0.3f;
+    object->f998 = 0.3f;
     object->character_context = 0x1b;
-    object->context_phase = 0;
+    object->b9d9 = 0;
     GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
-    object->flags_e20 &= ~0x380;
+    object->flags130c &= ~0x380;
     if (selected_direct != 0) {
-      object->flags_e20 |= 0x200;
+      object->flags130c |= 0x200;
     } else if (selected_choke != 0 || selected_second != 0) {
-      object->flags_e20 |= 0x80;
+      object->flags130c |= 0x80;
       if (selected_second != 0) {
-        object->flags_e20 |= 0x100;
+        object->flags130c |= 0x100;
       }
     }
 
-    if ((object->flags_e20 & 0x400) == 0) {
+    if ((object->flags130c & 0x400) == 0) {
       FaceOpponent((GameObject_s *)object, NULL);
-      if ((object->flags_e20 & 0x200) != 0) {
-        PlaySfx("ForceMindTrick", &object->collision_position);
+      if ((object->flags130c & 0x200) != 0) {
+        PlaySfx("ForceMindTrick", &object->v80);
       } else {
         u32 activation_flags;
         Player_ClearContext((GameObject_s *)best, 1);
         Player_ResetContexts((GameObject_s *)best);
-        activation_flags = object->flags_e20;
+        activation_flags = object->flags130c;
         if ((activation_flags & 0x100) != 0) {
-          best->context_animation = best->model->data->i150 != 0 ? 0x54 : 0x41;
-          best->action_movement_state = 2;
+          best->s9d0 = best->model->data->i150 != 0 ? 0x54 : 0x41;
+          best->b9df = 2;
         } else if ((activation_flags & 0x80) != 0) {
-          PlaySfx("ForceChokeCrunch", &best->collision_position);
-          best->context_animation = 0x53;
-          best->action_movement_state = 3;
+          PlaySfx("ForceChokeCrunch", &best->v80);
+          best->s9d0 = 0x53;
+          best->b9df = 3;
         } else {
           if (best->model->data->i0ac == 0 && best->model->data->i14 != 0) {
-            best->context_animation = 5;
+            best->s9d0 = 5;
           } else {
-            best->context_animation = 0x2b;
+            best->s9d0 = 0x2b;
           }
-          best->action_movement_state = 0;
-          if ((object->flags_1fc & 0x80) && Cheat_IsOn(&Cheat[21])) {
-            best->action_movement_state = 4;
+          best->b9df = 0;
+          if ((object->flags1fc & 0x80) && Cheat_IsOn(&Cheat[21])) {
+            best->b9df = 4;
           }
         }
         best->force_target = object;
@@ -10497,7 +10306,7 @@ void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter) {
         FaceOpponent((GameObject_s *)best, NULL);
       }
     }
-    PlaySfx("JForcePush", &object->collision_position);
+    PlaySfx("JForcePush", &object->v80);
     PlayGruntSfx((GameObject_s *)best);
   }
 }
@@ -10772,8 +10581,8 @@ struct MoveBolt {
 };
 struct MoveBoltSys {
   char pad0[0x14];
-  void (*shoot_origin)(MoveObj *object, nuvec_s *origin); // 0x14
-  i32 (*shoot_direction)(MoveObj *object, nuvec_s *direction,
+  void (*shoot_origin)(GameObject_s *object, nuvec_s *origin); // 0x14
+  i32 (*shoot_direction)(GameObject_s *object, nuvec_s *direction,
                          MoveBolt *bolt); // 0x18
 };
 struct Unk415bc0Obj;
@@ -10811,16 +10620,16 @@ extern i32 FireBoltCreatureSmall;
 extern nuvec_s v001;
 
 // FUNCTION: LEGOBATMAN 0x004cbb40
-void Unk_004cbb40(MoveObj *object, nuvec_s *out) {
-  *out = object->collision_position;
+void Unk_004cbb40(GameObject_s *object, nuvec_s *out) {
+  *out = object->v80;
 }
 
 // FUNCTION: LEGOBATMAN 0x004cbb70
 // from saga-pc legogame/move.cpp FireCode
-static void FireCode(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
+static void FireCode(GameObject_s *object, i32 pressed, i32 held, f32 fire_delay,
                      f32 delay_threshold) {
   MoveBolt *bolt;
-  MoveObj *target;
+  GameObject_s *target;
   void *blowup;
   void *part;
   nuvec_s origin;
@@ -10835,8 +10644,8 @@ static void FireCode(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
   i32 angle;
   i32 animation;
 
-  if (object->quick_shoot_timer > 0.0f) {
-    object->quick_shoot_timer -= FRAMETIME;
+  if (object->f1204 > 0.0f) {
+    object->f1204 -= FRAMETIME;
   }
   if (BonusWinner != -1 || object->dead != 0) {
     return;
@@ -10848,14 +10657,14 @@ static void FireCode(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
     return;
   }
   if (object->character_context == 0x36) {
-    lead = 1.0f - object->context_timer / object->context_duration;
+    lead = 1.0f - object->f98c / object->f998;
     if (lead > (f64)0.2f && lead < 0.666f) {
       return;
     }
   }
   if ((delay_threshold > 0.0f &&
-       object->quick_shoot_timer >= delay_threshold) ||
-      (pressed == 0 && (held == 0 || !(object->quick_shoot_timer <= 0.0f)))) {
+       object->f1204 >= delay_threshold) ||
+      (pressed == 0 && (held == 0 || !(object->f1204 <= 0.0f)))) {
     return;
   }
   if ((object->character_data->model_flags & 0x4000000) != 0) {
@@ -10875,33 +10684,33 @@ static void FireCode(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
   }
   bolt = (MoveBolt *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
   target_mode = (bolt->flags & 0x4000) != 0 ? 0 : 1;
-  if ((object->flags_1fc & 0x80) != 0 ||
+  if ((object->flags1fc & 0x80) != 0 ||
       Techno_GetFlag25((TechnoFlagView *)object) != 0) {
     ((MoveBoltSys *)BoltSys)->shoot_direction(object, &direction, bolt);
     range =
         BoltOverridePlayerSpeed != 0.0f && BoltOverridePlayerDuration != 0.0f
             ? BoltOverridePlayerSpeed * BoltOverridePlayerDuration
             : bolt->speed * bolt->duration;
-    animation = object->context_animation;
-    object->context_animation = 2;
+    animation = object->s9d0;
+    object->s9d0 = 2;
     range_squared = range * range;
     ((MoveBoltSys *)BoltSys)->shoot_origin(object, &origin);
     if ((bolt->flags & 0x800) == 0) {
-      target = (MoveObj *)TargetGameObject(
+      target = (GameObject_s *)TargetGameObject(
           (GameObject_s *)object, &origin, &direction, range, range_squared, 0,
           target_mode, 0, bolt_id, 0.0f, NULL, 0);
       if (target != NULL) {
         FUN_004cb620((char *)object, (char *)target);
         if (((void *)VehicleArea) != 0 &&
             (target->character_data->model_flags & 0x2000) != 0) {
-          angle = NuAtan2D(target->velocity_x, target->velocity_z) + 0x4000;
+          angle = NuAtan2D(target->velocity.x, target->velocity.z) + 0x4000;
           NuVecRotateY(&lateral, &v001, angle);
           lead = MoveFabs(lateral.x * direction.x + lateral.z * direction.z);
           f64 half = lead * 0.5;
           lead = half * bolt->duration;
-          position.x = target->collision_position.x + target->velocity_x * lead;
-          position.y = target->collision_position.y + target->velocity_y * lead;
-          position.z = target->collision_position.z + target->velocity_z * lead;
+          position.x = target->v80.x + target->velocity.x * lead;
+          position.y = target->v80.y + target->velocity.y * lead;
+          position.z = target->v80.z + target->velocity.z * lead;
           NuVecSub(&position, &position, &origin);
           NuVecNorm(&position, &position);
           NuVecScale(&position, &position, range);
@@ -10923,14 +10732,14 @@ static void FireCode(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
             } else if ((bolt->flags & 0x400) != 0) {
               object->attack_target_position.x =
                   direction.x * range + origin.x +
-                  object->velocity_x * bolt->duration;
+                  object->velocity.x * bolt->duration;
               object->attack_target_position.z =
                   direction.z * range + origin.z +
-                  object->velocity_z * bolt->duration;
+                  object->velocity.z * bolt->duration;
               object->attack_target_position.y =
-                  object->movement_mode == 4
+                  object->b15c2 == 4
                       ? direction.y * range + origin.y +
-                            object->velocity_y * bolt->duration
+                            object->velocity.y * bolt->duration
                       : origin.y;
               object->attack_target_velocity[0] =
                   ((u32 *)&g_unk00ab056c.v000_2)[0];
@@ -10938,24 +10747,24 @@ static void FireCode(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
                   ((u32 *)&g_unk00ab056c.v000_2)[1];
               object->attack_target_velocity[2] =
                   ((u32 *)&g_unk00ab056c.v000_2)[2];
-              object->flags_e20 |= 0x800;
+              object->flags130c |= 0x800;
             }
           }
         }
       }
     }
-    object->context_animation = animation;
-  } else if ((object->flags_e20 & 0x1000) != 0) {
-    object->flags_e20 |= 0x800;
+    object->s9d0 = animation;
+  } else if ((object->flags130c & 0x1000) != 0) {
+    object->flags130c |= 0x800;
   }
   FUN_004c0be0((JObj *)object, (JBolt *)NULL, bolt_id, 3);
-  object->quick_shoot_timer = fire_delay;
+  object->f1204 = fire_delay;
   object->bolt_fire_phase = object->bolt_fire_phase == 0;
 }
 
 // Keeps the register-convention FireCode alive until Move_VEHICLE/Move_CANNON
 // are ported.
-void MoveFireKeep(MoveObj *object, i32 pressed, i32 held, f32 fire_delay,
+void MoveFireKeep(GameObject_s *object, i32 pressed, i32 held, f32 fire_delay,
                   f32 delay_threshold) {
   FireCode(object, pressed, held, fire_delay, delay_threshold);
 }
@@ -10970,7 +10779,7 @@ void Unk_004cb370(char *part) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004cb3a0
-u16 FUN_004cb3a0(MoveObj *object, nuvec_s *direction, MoveBolt *bolt) {
+u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt) {
   nuvec_s aim;
   nuvec_s local_direction;
   numtx_s matrix;
@@ -10993,38 +10802,38 @@ u16 FUN_004cb3a0(MoveObj *object, nuvec_s *direction, MoveBolt *bolt) {
       return NuAtan2D(direction->x, direction->z);
     }
   }
-  if (object->movement_mode == 4) {
+  if (object->b15c2 == 4) {
     matrix = *(numtx_s *)((char *)object + 0xb8);
     NuMtxPreRotateY(&matrix, 0x8000);
     NuVecMtxRotate(direction, &v001, &matrix);
-    return object->facing_angle;
+    return object->yaw58;
   }
   if ((object->character_data->model_flags & 0x2000) == 0 &&
       (object->character_data->config->flags_13c & 0x80) == 0 &&
       (((MoveCInfo *)CInfo)[(i8)object->character_context].flags &
        0x10000000000ull) == 0) {
-    if (object->parent_mode == 2 &&
-        object->character_id == ((i16)MoveAimCharacterId)) {
-      angle = (u16)(*(u16 *)((char *)object->parent_object + 0x246) +
-                    object->facing_angle);
+    if (object->i1164 == 2 &&
+        object->type15b0 == ((i16)MoveAimCharacterId)) {
+      angle = (u16)(*(u16 *)((char *)object->coupled_trailer + 0x246) +
+                    object->yaw58);
     } else {
       angle = object->move_angle;
     }
   } else {
-    angle = object->facing_angle;
+    angle = object->yaw58;
     if ((object->character_data->config->flags_148 & 0x400000) != 0) {
       angle += 0x8000;
     }
     switch (object->character_context) {
     case 0x2a:
-      progress = 1.0f - object->context_timer / object->context_duration;
+      progress = 1.0f - object->f98c / object->f998;
       if (progress >= 0.25f) {
         angle += 0x8000;
       }
       break;
     case 0x4b:
-      if (object->context_phase == 2) {
-        progress = 1.0f - object->context_hover_target_y;
+      if (object->b9d9 == 2) {
+        progress = 1.0f - object->f988;
         if (progress >= 0.25f) {
           angle += 0x8000;
         }
@@ -11071,39 +10880,39 @@ struct MoveUnk4cc880Obj {
 // FUNCTION: LEGOBATMAN 0x004cc880
 // saga-pc JumpAnimCode
 void MoveUnk4cc880Obj::Update() {
-  MoveObj *object = (MoveObj *)this;
-  i32 landing = (object->context_variant_flags >> 15) & 1;
+  GameObject_s *object = (GameObject_s *)this;
+  i32 landing = (object->flags9e4 >> 15) & 1;
   if (landing) {
     i32 animation = -1;
-    if (object->action_movement_state == 8 && object->model->data->i2d8 != 0) {
+    if (object->b9df == 8 && object->model->data->i2d8 != 0) {
       animation = 0xb6;
     } else if (object->model->data->i14 != 0) {
       animation = 5;
     }
     if (animation != -1) {
-      object->requested_animation = animation;
+      object->requested_anim = animation;
       return;
     }
   }
-  object->requested_animation = object->context_animation;
-  if (landing || object->context_animation == 0x49) {
+  object->requested_anim = object->s9d0;
+  if (landing || object->s9d0 == 0x49) {
     return;
   }
-  if (object->action_movement_state != 0 &&
-      object->action_movement_state != 1 &&
-      object->action_movement_state != 6 &&
-      object->action_movement_state != 7 &&
-      object->action_movement_state != 9) {
+  if (object->b9df != 0 &&
+      object->b9df != 1 &&
+      object->b9df != 6 &&
+      object->b9df != 7 &&
+      object->b9df != 9) {
     return;
   }
   if (object->blending == 0 &&
-      object->animation_index == (u16)object->context_animation &&
+      object->animation_index == (u16)object->s9d0 &&
       (object->anim_flags & 1) != 0) {
     if (JumpAnimHoldTime > 0.0f) {
       f32 old = object->airborne_input_timer;
       object->airborne_input_timer = FRAMETIME + old;
     } else {
-      object->context_variant_flags |= 0x8000;
+      object->flags9e4 |= 0x8000;
     }
   } else {
     object->airborne_input_timer = 0.0f;
@@ -11112,46 +10921,46 @@ void MoveUnk4cc880Obj::Update() {
       object->airborne_input_timer >= JumpAnimHoldTime &&
       (object->nearby_floor_distance == 2000000.0 ||
        object->nearby_floor_distance > 0.35f)) {
-    object->context_variant_flags |= 0x8000;
+    object->flags9e4 |= 0x8000;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x004cc9f0
 // saga-pc SetDefaultCharacterAnim
 void MoveUnk4cc9f0Obj::Update() {
-  MoveObj *object = (MoveObj *)this;
-  object->requested_animation = 5;
+  GameObject_s *object = (GameObject_s *)this;
+  object->requested_anim = 5;
   if (object->character_context == 0x2b) {
     return;
   }
-  if (object->ground_flags != 0 || object->ground_contact_grace_timer > 0.0f ||
+  if (object->ground_flags != 0 || object->f11c0 > 0.0f ||
       object->model->data->i14 == 0 ||
-      (object->fall_animation_timer < (f64)0.2f &&
+      (object->f123c < (f64)0.2f &&
        object->nearby_floor_distance != 2000000.0 &&
-       object->nearby_floor_distance < 0.25f && object->velocity_y < 0.0f)) {
+       object->nearby_floor_distance < 0.25f && object->velocity.y < 0.0f)) {
     if (!(object->character_data->config->hover_height > 0.0f) ||
         object->ground_flags != 0 || object->model->data->i14 == 0) {
-      object->requested_animation = object->default_idle;
+      object->requested_anim = object->default_idle;
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x004ccad0
 // saga-pc UpdateFallAnimationTimer
-static void UpdateFallAnimationTimer(MoveObj *object) {
-  i16 animation = object->requested_animation;
+static void UpdateFallAnimationTimer(GameObject_s *object) {
+  i16 animation = object->requested_anim;
   if (animation == 5 ||
       ((object->character_data->model_flags & 0x20) != 0 &&
        (animation == 0x28 || animation == 0x4b || animation == 0x4c))) {
-    object->fall_animation_timer += FRAMETIME;
+    object->f123c += FRAMETIME;
   } else {
-    object->fall_animation_timer = 0.0f;
+    object->f123c = 0.0f;
   }
 }
 
 // Keeps UpdateFallAnimationTimer alive and static until its caller is in this
 // file.
-void Unk_InlineUser_004ccad0(MoveObj *a, MoveObj *b) {
+void Unk_InlineUser_004ccad0(GameObject_s *a, GameObject_s *b) {
   UpdateFallAnimationTimer(a);
   UpdateFallAnimationTimer(b);
 }
@@ -11159,20 +10968,20 @@ void Unk_InlineUser_004ccad0(MoveObj *a, MoveObj *b) {
 // FUNCTION: LEGOBATMAN 0x004ccb30
 // BeastStartFallCode (saga-pc move.cpp); register-convention static (object in
 // esi).
-static void BeastStartFallCode(MoveObj *object) {
-  if (object->character_context == 0xff && object->jump_variant_state == 0 &&
+static void BeastStartFallCode(GameObject_s *object) {
+  if (object->character_context == 0xff && object->b131c == 0 &&
       object->ground_flags != 0 && object->previous_ground_flags == 0 &&
       object->f127c <= 0.0f) {
-    if ((object->fall_animation_timer >= 0.2f ||
-         (object->flags_e24 & 0x2000) != 0) &&
-        ((object->flags_e24 & 0x2000) != 0 ||
-         object->pad->input_magnitude == 0.0f ||
-         ((object->flags_1fc & 0x80) == 0 && object->model->data->i164 != 0))) {
+    if ((object->f123c >= 0.2f ||
+         (object->flags1310 & 0x2000) != 0) &&
+        ((object->flags1310 & 0x2000) != 0 ||
+         object->f_112c->input_magnitude == 0.0f ||
+         ((object->flags1fc & 0x80) == 0 && object->model->data->i164 != 0))) {
       FUN_005cfe60((char *)object, -1);
     }
   }
   if (object->ground_flags != 0) {
-    object->flags_e24 &= ~0x2000;
+    object->flags1310 &= ~0x2000;
   }
 }
 
@@ -11247,7 +11056,7 @@ static void FUN_004ccc30(char *o) {
 }
 
 void KeepWeaponOut(GameObject_s *object);
-void MoveBeastStartFallKeep(MoveObj *object) { BeastStartFallCode(object); }
+void MoveBeastStartFallKeep(GameObject_s *object) { BeastStartFallCode(object); }
 
 // batman/, file unknown (between Move_CHARACTER and Move_BEAST).
 
@@ -14304,7 +14113,7 @@ void FUN_004d1100(Unk4d1100Obj *object) {
       }
     } else if (object->character_context == 0x1c) {
       move_vertical =
-          ForcePushed_SetTargetMom((MoveObj *)object, &seek_rates.x);
+          ForcePushed_SetTargetMom((GameObject_s *)object, &seek_rates.x);
     } else if (object->character_context == 0x19 ||
                object->character_context == 1 ||
                object->character_context == 2 ||
@@ -14721,10 +14530,6 @@ i32 Unk_004d5280(GameObject_s *) {
 
 #include "../nu2api/numath/nuvec.h"
 struct GameObject_s;
-struct DragWorld {
-  char pad0[0x130];
-  char *area;
-};
 extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
 char *AREA_9ca8e8;
@@ -14863,9 +14668,9 @@ void MovePlayer_NETWORK(GameObject_s *o) {
     }
   }
   Tag_Check(o);
-  ForcePushCode((MoveObj *)o, 0, 0);
+  ForcePushCode((GameObject_s *)o, 0, 0);
   OF(f32, 0xb78) = 1.0f;
-  ForceGlowCode((MoveObj *)o, glow_model);
+  ForceGlowCode((GameObject_s *)o, glow_model);
   TorpedoCode((Unk004fe0c0Obj *)o, 0, 0.0f);
   WorldInfo_CurrentlyActive();
   OF(f32, 0x218) = OF(f32, 0x21c);
@@ -14906,7 +14711,7 @@ void StartQuickShoot(GameObject_s *o, i32 action) {
   bolt_id =
       PlayerItems_GetSlotValue((GameObject_s *)o, FireBoltCreatureDefault);
   BoltTypeKw_s *bolt =
-      BoltType_FindByID(bolt_id, (BTWorld_s *)((DragWorld *)WORLD));
+      BoltType_FindByID(bolt_id, (BTWorld_s *)((WORLDINFO_s *)WORLD));
   ((MoveVehBoltSys *)((MoveBoltSys *)BoltSys))
       ->shoot_direction(o, &direction, bolt);
   range =
@@ -14920,13 +14725,13 @@ void StartQuickShoot(GameObject_s *o, i32 action) {
     FUN_004cb620(object, (char *)target);
   } else if ((OF(u8, 0x1fc) & 0x80) != 0 &&
              GizmoSys_SetBestBoltTarget(
-                 (GIZMOSYS_s *)*(void **)((char *)((DragWorld *)WORLD) +
+                 (GIZMOSYS_s *)*(void **)((char *)((WORLDINFO_s *)WORLD) +
                                           0x2b0c),
-                 (WORLDINFO_s *)((DragWorld *)WORLD), (char *)o,
+                 (WORLDINFO_s *)((WORLDINFO_s *)WORLD), (char *)o,
                  (nuvec_s *)(object + 0x80), &direction, range, range_squared,
                  1, 0, bolt_id) == 0) {
     void *blowup =
-        FUN_005ddcd0((MoveObj *)o, (nuvec_s *)(object + 0x80), &direction,
+        FUN_005ddcd0((GameObject_s *)o, (nuvec_s *)(object + 0x80), &direction,
                      range, range_squared, 1, 0, bolt_id, 0);
     if (blowup != NULL) {
       FUN_004cb750((Unk004cb750Obj *)o, (Unk004cb750Src *)blowup);
@@ -15676,8 +15481,8 @@ void FUN_004d6360(void) {
       }
       if (OF(u8, 0x24f) == 6) {
         effect = VehicleArea != 0 ? 0x5d : 0x60;
-      } else if (OF(u8, 0x251) == 0x10 && ((DragWorld *)WORLD)->area != NULL &&
-                 (*(u32 *)(((DragWorld *)WORLD)->area + 0x7c) & 0x180001) ==
+      } else if (OF(u8, 0x251) == 0x10 && ((WORLDINFO_s *)WORLD)->area_130 != NULL &&
+                 (*(u32 *)(((WORLDINFO_s *)WORLD)->area_130 + 0x7c) & 0x180001) ==
                      1) {
         effect = VehicleArea != 0 ? 0x5e : 0x61;
       } else {
@@ -15839,15 +15644,15 @@ void Move_VEHICLE(GameObject_s *go) {
     if (*(u32 *)(VEH_DATA + 0x144) & 2) {
       FUN_004fb660(go, 0);
     } else {
-      FireCode((MoveObj *)go, pad->hi & ((u32)GAMEPAD_ACTION),
+      FireCode((GameObject_s *)go, pad->hi & ((u32)GAMEPAD_ACTION),
                pad->lo & ((u32)GAMEPAD_ACTION), 0.2f, 0.1f);
     }
   }
   if (*(u32 *)(VEH_DATA + 0x13c) & 0x400) {
     FUN_004cc1e0(go, pad->hi & ((u32)GAMEPAD_SPECIAL), 0.5f);
   }
-  if (((DragWorld *)WORLD)->area != NULL &&
-      (*(u8 *)(((DragWorld *)WORLD)->area + 0x7c) & 1) &&
+  if (((WORLDINFO_s *)WORLD)->area_130 != NULL &&
+      (*(u8 *)(((WORLDINFO_s *)WORLD)->area_130 + 0x7c) & 1) &&
       (OF(u8, 0x1fc) & 0x80) &&
       (Cheat_IsOn(&Cheat[31]) || OF(f32, 0x1278) > 0.0f)) {
     TractorBeamCode(go);
@@ -15855,7 +15660,7 @@ void Move_VEHICLE(GameObject_s *go) {
   FUN_004be500(go);
   FUN_004be680(go);
   FUN_0065cc60((char *)go);
-  FUN_005e5850(go, (WORLDINFO_s *)((DragWorld *)WORLD));
+  FUN_005e5850(go, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
   TorpedoCode((Unk004fe0c0Obj *)go, pad->lo & ((u32)GAMEPAD_SPECIAL), 0.5f);
   SmartBombCode((SmartBombObj *)go);
   FUN_005d0400((char *)go);
@@ -15955,8 +15760,8 @@ void Move_BEAST(GameObject_s *go) {
     FUN_0065cc60((char *)go);
     FUN_005f9b90((char *)go);
     FUN_00631960(go);
-    ForcePushed_MoveCode((MoveObj *)go);
-    ForcedBackCode((MoveObj *)go);
+    ForcePushed_MoveCode((GameObject_s *)go);
+    ForcedBackCode((GameObject_s *)go);
     if (g_unk00965498 != 0) {
       FUN_006386f0(object, OF(PlayerPad *, 0x112c)->hi & ((u32)GAMEPAD_JUMP));
     } else {
@@ -15965,7 +15770,7 @@ void Move_BEAST(GameObject_s *go) {
     }
     FUN_004bf320((JObj *)go);
     FUN_004317e0(go, FRAMETIME);
-    BeastStartFallCode((MoveObj *)go);
+    BeastStartFallCode((GameObject_s *)go);
     BeastCrushCode((JObj *)go);
     FUN_004bfa00(go);
     f32 time = (OF(u8, 0x1fc) & 0x80) ? 1.0f : 2.0f;
@@ -15975,7 +15780,7 @@ void Move_BEAST(GameObject_s *go) {
     FUN_00675b60(go, 0, 0, 0);
     EngineNoiseCode((Unk59f6d0Obj *)go, OF(u8, 0x9db) == 0x17,
                     (i32) * (f32 *)(OF(char *, 0x112c) + 0x28));
-    FUN_00645f20((WORLDINFO_s *)((DragWorld *)WORLD), go);
+    FUN_00645f20((WORLDINFO_s *)((WORLDINFO_s *)WORLD), go);
     PlayerPad *pad = OF(PlayerPad *, 0x112c);
     JumpCode(go, pad->hi & ((u32)GAMEPAD_JUMP), pad->lo & ((u32)GAMEPAD_JUMP),
              0x80, 0, 0, -1);
@@ -15996,24 +15801,24 @@ void Move_CANNON(GameObject_s *go) {
   ApplyGravity(go, NULL, hover, 8.0f, NULL);
   FUN_004bf320((JObj *)go);
   FUN_004317e0(go, FRAMETIME);
-  FUN_00500590((FzWorld *)((DragWorld *)WORLD), (Tf590Obj *)go,
+  FUN_00500590((FzWorld *)((WORLDINFO_s *)WORLD), (Tf590Obj *)go,
                (((u32)GAMEPAD_SPECIAL) | ((u32)GAMEPAD_ACTION)) &
                    OF(PlayerPad *, 0x112c)->lo,
                10.0f);
   if ((OF(u8, 0x140c) & 0x80) != 0) {
     char *bolt = (char *)BoltType_FindByID(
         PlayerItems_GetSlotValue((GameObject_s *)go, FireBoltCreatureDefault),
-        (BTWorld_s *)((DragWorld *)WORLD));
+        (BTWorld_s *)((WORLDINFO_s *)WORLD));
     if (bolt != 0 && ((*(u64 *)(bolt + 0x58) & 0x80000000) != 0 ||
                       (*(u64 *)(bolt + 0x58) & 0x40000000000) != 0)) {
-      FireCode((MoveObj *)go,
+      FireCode((GameObject_s *)go,
                OF(PlayerPad *, 0x112c)->hi &
                    (((u32)GAMEPAD_SPECIAL) | ((u32)GAMEPAD_ACTION)),
                OF(PlayerPad *, 0x112c)->lo &
                    (((u32)GAMEPAD_SPECIAL) | ((u32)GAMEPAD_ACTION)),
                g_unk00943454, g_unk00943454);
     } else {
-      FireCode((MoveObj *)go,
+      FireCode((GameObject_s *)go,
                OF(PlayerPad *, 0x112c)->hi & ((u32)GAMEPAD_ACTION), 0, 0.4f,
                0.4f);
     }
@@ -16034,17 +15839,17 @@ void Move_DRAGBOMB(GameObject_s *object) {
   if (*(u32 *)(o + 0x130c) & 0x20) {
     return;
   }
-  if (((DragWorld *)WORLD)->area == AREA_9ca8e8 ||
-      ((DragWorld *)WORLD)->area == AREA_9ca928 ||
-      ((DragWorld *)WORLD)->area == ((char *)g_unk009ca900) ||
-      (((DragWorld *)WORLD)->area == ((char *)g_unk009ca938) &&
+  if (((WORLDINFO_s *)WORLD)->area_130 == AREA_9ca8e8 ||
+      ((WORLDINFO_s *)WORLD)->area_130 == AREA_9ca928 ||
+      ((WORLDINFO_s *)WORLD)->area_130 == ((char *)g_unk009ca900) ||
+      (((WORLDINFO_s *)WORLD)->area_130 == ((char *)g_unk009ca938) &&
        *(u8 *)(o + 0x9db) == 0xff)) {
     f32 a;
     f32 b;
     a = (*(f32 *)(o + 0x188) - *(f32 *)(o + 0x17c)) * Unk_0065c5b0(o) +
         *(f32 *)(o + 0x17c);
     a = *(f32 *)(o + 0x968) + a;
-    if (((DragWorld *)WORLD)->area != ((char *)g_unk009ca938)) {
+    if (((WORLDINFO_s *)WORLD)->area_130 != ((char *)g_unk009ca938)) {
       b = *(f32 *)(o + 0x220);
     } else {
       b = 0.5f;
@@ -16080,8 +15885,8 @@ void Move_DRAGBOMB(GameObject_s *object) {
   if (*(i16 *)(o + 0x24a) != -1 && *(u8 *)(o + 0x9db) != 0xff) {
     KillGameObject(object, 2, 0);
   }
-  if (((DragWorld *)WORLD) && ((DragWorld *)WORLD)->area &&
-      (*(u8 *)(((DragWorld *)WORLD)->area + 0x7c) & 4)) {
+  if (((WORLDINFO_s *)WORLD) && ((WORLDINFO_s *)WORLD)->area_130 &&
+      (*(u8 *)(((WORLDINFO_s *)WORLD)->area_130 + 0x7c) & 4)) {
     FUN_004bc680(object);
   }
   if (*(u8 *)(o + 0x9db) == 0x34) {
@@ -16186,23 +15991,23 @@ void Move_JEDI(GameObject_s *object) {
       SuperWeirdo(object) && (*(u8 *)(*(char **)(o + 0x54) + 4) & 8) == 0 ? 0xc2
       : *(i8 *)(o + 0x1334) != -1 ? BladeTypes[*(i8 *)(o + 0x1334)].glow
                                   : -1;
-  FUN_005a8400((TechnoHoldWorld *)((DragWorld *)WORLD),
+  FUN_005a8400((TechnoHoldWorld *)((WORLDINFO_s *)WORLD),
                (TechnoHoldPlayer *)object);
-  Signal_MoveCode((char *)((DragWorld *)WORLD), (SignalObject *)object);
+  Signal_MoveCode((char *)((WORLDINFO_s *)WORLD), (SignalObject *)object);
   FUN_004be910(object);
   FUN_0065cc60((char *)object);
   FUN_005f9b90((char *)object);
   FUN_00631960(object);
   FUN_005e4500((Unk5e4500Obj *)object);
-  FUN_005e1490((DragWorld *)WORLD, (Unk5e1490Obj *)object);
+  FUN_005e1490((WORLDINFO_s *)WORLD, (Unk5e1490Obj *)object);
   if (g_unk00ac74f0 != 0) {
     FUN_005e25e0(object);
   }
   FUN_005e3850((Unk5e3850Obj *)object);
   FUN_0064b630((char *)object, jump_pressed);
-  ForcePushed_MoveCode((MoveObj *)object);
-  ForcedBackCode((MoveObj *)object);
-  FUN_005e5850(object, (WORLDINFO_s *)((DragWorld *)WORLD));
+  ForcePushed_MoveCode((GameObject_s *)object);
+  ForcedBackCode((GameObject_s *)object);
+  FUN_005e5850(object, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
   FUN_004bf320((JObj *)object);
   FUN_004317e0(object, FRAMETIME);
   PushCode((PushObj *)object, 0);
@@ -16217,20 +16022,20 @@ void Move_JEDI(GameObject_s *object) {
   }
   JumpCode(object, jump_pressed, jump_held, jump_animations, action_pressed,
            action_held, hit_effect);
-  GizPanel_MoveCode((WORLDINFO_s *)((DragWorld *)WORLD), object,
+  GizPanel_MoveCode((WORLDINFO_s *)((WORLDINFO_s *)WORLD), object,
                     special_pressed);
   FUN_005fd990(object, special_pressed, jump_pressed);
   BuildIt_MoveCode(object);
-  Lever_MoveCode((WORLDINFO_s *)((DragWorld *)WORLD), object);
+  Lever_MoveCode((WORLDINFO_s *)((WORLDINFO_s *)WORLD), object);
   if ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) & 0x8000000) ==
       0) {
     ForceDeflectCode(o, special_pressed, special_held);
-    ForcePushCode((MoveObj *)object, special_pressed, special_held);
-    FindForcePushTarget((MoveObj *)object, special_pressed, 1);
-    ForceThrowCode((MoveObj *)object, special_pressed);
+    ForcePushCode((GameObject_s *)object, special_pressed, special_held);
+    FindForcePushTarget((GameObject_s *)object, special_pressed, 1);
+    ForceThrowCode((GameObject_s *)object, special_pressed);
     FUN_004c6ae0((char *)object, special_held, special_pressed);
-    FindForcePushTarget((MoveObj *)object, special_pressed, 2);
-    ForceGlowCode((MoveObj *)object, glow_model);
+    FindForcePushTarget((GameObject_s *)object, special_pressed, 2);
+    ForceGlowCode((GameObject_s *)object, glow_model);
   }
   if ((*(u32 *)(*(char **)(o + 0x54) + 4) & 0x40000) != 0) {
     FUN_0066d190(object, special_pressed);
@@ -16238,7 +16043,7 @@ void Move_JEDI(GameObject_s *object) {
   FUN_004fb2d0(object);
   if (*(char **)(o + 0x1144) != NULL &&
       (*(u8 *)(*(char **)(o + 0x1144) + 0x14) & 4) != 0) {
-    FUN_005d6d10((DETWORLD_s *)((DragWorld *)WORLD), (Unk5d6d10Obj *)object);
+    FUN_005d6d10((DETWORLD_s *)((WORLDINFO_s *)WORLD), (Unk5d6d10Obj *)object);
   }
   ComboRotateCode(object, action_held);
   WeaponOutCode(object);
@@ -16259,7 +16064,7 @@ void Move_JEDI(GameObject_s *object) {
                                         FRAMETIME, 0, 0, NULL);
     }
   }
-  BeastStartFallCode((MoveObj *)object);
+  BeastStartFallCode((GameObject_s *)object);
   HeadMovement((HeadObj *)object);
   CloakMovement((HeadObj *)object);
   HairMovement((HeadObj *)object);
@@ -16310,12 +16115,12 @@ void Move_CRITTER(GameObject_s *go) {
     FUN_005f9b90((char *)go);
   }
   FUN_00631960(go);
-  ForcePushed_MoveCode((MoveObj *)go);
-  ForcedBackCode((MoveObj *)go);
-  FUN_005e5850(go, (WORLDINFO_s *)((DragWorld *)WORLD));
+  ForcePushed_MoveCode((GameObject_s *)go);
+  ForcedBackCode((GameObject_s *)go);
+  FUN_005e5850(go, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
   FUN_004bf320((JObj *)go);
   FUN_004317e0(go, FRAMETIME);
-  BeastStartFallCode((MoveObj *)go);
+  BeastStartFallCode((GameObject_s *)go);
   FUN_005de070(WORLD, go);
 }
 
@@ -16637,7 +16442,7 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed,
     range = bolt->duration * bolt->speed;
     range_squared = range * range;
     if (weapon != NULL && (*(u64 *)(weapon + 0x30) & 0x10000000000) != 0 &&
-        (blowup = FUN_005ddcd0((MoveObj *)o, &position, &forward, range,
+        (blowup = FUN_005ddcd0((GameObject_s *)o, &position, &forward, range,
                                range_squared, 1, 0, bolt_id, 0x42)) != NULL) {
       FUN_004cb750((Unk004cb750Obj *)o, (Unk004cb750Src *)blowup);
     } else {
@@ -16687,9 +16492,9 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed,
         FUN_004cb620(object, (char *)target);
       } else if (GizmoSys_SetBestBoltTarget(
                      (GIZMOSYS_s *)*(void **)((char *)WORLD + 0x2b0c),
-                     (WORLDINFO_s *)((DragWorld *)WORLD), (char *)o, &position,
+                     (WORLDINFO_s *)((WORLDINFO_s *)WORLD), (char *)o, &position,
                      &forward, range, range_squared, 1, 0, bolt_id) == 0) {
-        blowup = FUN_005ddcd0((MoveObj *)o, &position, &forward, range,
+        blowup = FUN_005ddcd0((GameObject_s *)o, &position, &forward, range,
                               range_squared, 1, 0, bolt_id, 0);
         if (blowup != NULL) {
           FUN_004cb750((Unk004cb750Obj *)o, (Unk004cb750Src *)blowup);
@@ -16815,7 +16620,7 @@ weapon_in:
       range = item_bolt->duration * item_bolt->speed;
       range_squared = range * range;
       char *blowup =
-          (char *)FUN_005ddcd0((MoveObj *)o, &position, &forward, range,
+          (char *)FUN_005ddcd0((GameObject_s *)o, &position, &forward, range,
                                range_squared, 1, 0, item_bolt_id, 0x42);
       if (blowup != NULL && (*(u32 *)(blowup + 0xa4) & 0x42) != 0) {
         u8 *message =
@@ -16964,8 +16769,8 @@ after_move:
       }
     }
   }
-  FUN_00663fb0((DragWorld *)WORLD, (Unk663fb0Obj *)object);
-  Signal_MoveCode((char *)((DragWorld *)WORLD), (SignalObject *)object);
+  FUN_00663fb0((WORLDINFO_s *)WORLD, (Unk663fb0Obj *)object);
+  Signal_MoveCode((char *)((WORLDINFO_s *)WORLD), (SignalObject *)object);
   FUN_004be910(object);
   FUN_0065cc60((char *)object);
   if (g_unk009c5a00 && (*(u8 *)(c + 0x1fc) & 0x80) &&
@@ -16975,16 +16780,16 @@ after_move:
   FUN_005f9b90((char *)object);
   FUN_00631960(object);
   FUN_005e4500((Unk5e4500Obj *)object);
-  FUN_005e1490((DragWorld *)WORLD, (Unk5e1490Obj *)object);
+  FUN_005e1490((WORLDINFO_s *)WORLD, (Unk5e1490Obj *)object);
   if (g_unk00ac74f0) {
     FUN_005e25e0(object);
   }
   FUN_005e3850((Unk5e3850Obj *)object);
   FUN_0064b630((char *)object, pb_28);
-  ForcePushCode((MoveObj *)object, pb_30, pa_30);
-  ForcePushed_MoveCode((MoveObj *)object);
-  ForcedBackCode((MoveObj *)object);
-  FUN_005e5850(object, (WORLDINFO_s *)((DragWorld *)WORLD));
+  ForcePushCode((GameObject_s *)object, pb_30, pa_30);
+  ForcePushed_MoveCode((GameObject_s *)object);
+  ForcedBackCode((GameObject_s *)object);
+  FUN_005e5850(object, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
   FUN_004bf320((JObj *)object);
   FUN_004317e0(object, FRAMETIME);
   if (FUN_0065a100((Unk65a100Obj *)object, (Unk65a100Input *)pad)) {
@@ -16992,7 +16797,7 @@ after_move:
   }
   PushCode((PushObj *)object, 0);
   FUN_005d0160((char *)object);
-  if (((DragWorld *)WORLD) &&
+  if (((WORLDINFO_s *)WORLD) &&
       (*(char **)((char *)WORLD + 0x12c) == BatcaveLevels.f_10 ||
        *(char **)((char *)WORLD + 0x12c) == ((char *)BatcaveLevels.f_14))) {
     if ((((char **)Player)[0] &&
@@ -17024,19 +16829,19 @@ after_move:
     }
     JumpCode(object, pb_28, pa_28, f, pb_2c, pa_2c, -1);
   }
-  GizPanel_MoveCode((WORLDINFO_s *)((DragWorld *)WORLD), object, pb_30);
+  GizPanel_MoveCode((WORLDINFO_s *)((WORLDINFO_s *)WORLD), object, pb_30);
   if (*(u32 *)(*(char **)(c + 0x54) + 4) & 0x100000) {
     Grapple_MoveObject((GrappleMoveObj *)object);
   }
   FUN_004fb2d0(object);
-  FUN_00645f20((WORLDINFO_s *)((DragWorld *)WORLD), object);
+  FUN_00645f20((WORLDINFO_s *)((WORLDINFO_s *)WORLD), object);
   FUN_00665380(object);
   FUN_005de070(WORLD, object);
   WeaponOutCode(object);
   WeaponInCode(object);
   FUN_0063a110((Obj0063a110 *)object);
   FUN_0063a690(object);
-  FUN_0062b9a0((Unk62acf0World *)((DragWorld *)WORLD), (char *)object);
+  FUN_0062b9a0((Unk62acf0World *)((WORLDINFO_s *)WORLD), (char *)object);
   k = *(char **)(*(char **)(c + 0x54) + 0x24);
   if ((*(u32 *)(k + 0x148) & 0x200) && !(*(u32 *)(c + 0x1418) & 0x400000)) {
     FUN_006073a0(object, 0);
@@ -17047,27 +16852,27 @@ after_move:
   BuildIt_MoveCode(object);
   FUN_0063ca10(object);
   FUN_00676fc0(object, pb_30);
-  Lever_MoveCode((WORLDINFO_s *)((DragWorld *)WORLD), object);
+  Lever_MoveCode((WORLDINFO_s *)((WORLDINFO_s *)WORLD), object);
   {
     char *e = *(char **)(c + 0x1144);
     if ((e && (e[0x14] & 4)) || *(u16 *)(c + 0x15b0) == ((u16)g_unk00936438) ||
         (e && (e[0x14] & 0x20) && Cheat_IsOn(&Cheat[61]))) {
-      FUN_005d6d10((DETWORLD_s *)((DragWorld *)WORLD), (Unk5d6d10Obj *)object);
+      FUN_005d6d10((DETWORLD_s *)((WORLDINFO_s *)WORLD), (Unk5d6d10Obj *)object);
     }
     e = *(char **)(c + 0x1144);
     if (e && (e[0x14] & 8)) {
-      FUN_004f37e0((DragWorld *)WORLD, object);
+      FUN_004f37e0((WORLDINFO_s *)WORLD, object);
     }
   }
   if (!(*(u8 *)(*(char **)(c + 0x54) + 4) & 8)) {
-    FUN_00500590((FzWorld *)((DragWorld *)WORLD), (Tf590Obj *)object,
+    FUN_00500590((FzWorld *)((WORLDINFO_s *)WORLD), (Tf590Obj *)object,
                  pa_30 | pb_30, 2.0f);
   }
   FUN_0066d190(object, pb_30);
   FUN_005f56d0(object, pb_2c, pb_30, 1);
   k = *(char **)(*(char **)(c + 0x54) + 0x24);
   if (*(u32 *)(k + 0x148) & 0x800000) {
-    FUN_004f37e0((DragWorld *)WORLD, object);
+    FUN_004f37e0((WORLDINFO_s *)WORLD, object);
   }
   carried = 0;
   if (g_unk00962144) {
@@ -17085,12 +16890,12 @@ after_move:
     FUN_004c2340(object, pb_2c, pa_2c, flag, 0, 0.0f);
   }
   DodgeCode(c, pb_2c, pb_28);
-  FUN_0040ca00((WORLDINFO_s *)((DragWorld *)WORLD), object);
+  FUN_0040ca00((WORLDINFO_s *)((WORLDINFO_s *)WORLD), object);
   {
     BoltTypeKw_s *bolt =
         BoltType_FindByID(PlayerItems_GetSlotValue((GameObject_s *)object,
                                                    FireBoltCreatureDefault),
-                          (BTWorld_s *)((DragWorld *)WORLD));
+                          (BTWorld_s *)((WORLDINFO_s *)WORLD));
     u64 bf;
     if (bolt &&
         (bf = *(u64 *)((char *)bolt + 0x58),
@@ -17123,16 +16928,16 @@ after_move:
   }
   k = *(char **)(*(char **)(c + 0x54) + 0x24);
   if (*(u32 *)(k + 0x144) & 0x80000) {
-    CommunicateCode((MoveObj *)object, pad->hi & ((u32)GAMEPAD_SPECIAL), 0);
+    CommunicateCode((GameObject_s *)object, pad->hi & ((u32)GAMEPAD_SPECIAL), 0);
   }
-  FireBountyHunterRocket((MoveObj *)object);
-  BeastStartFallCode((MoveObj *)object);
+  FireBountyHunterRocket((GameObject_s *)object);
+  BeastStartFallCode((GameObject_s *)object);
   BeastCrushCode((JObj *)object);
   FUN_004bfa00(object);
   ElectricShock_MoveCode(object, pb_2c, pb_30);
   FUN_004b6540(object, pb_30);
   FUN_0042f4e0((Zap4e0Obj *)object, pb_2c, pb_30);
-  ForceGlowCode((MoveObj *)object, 0xca);
+  ForceGlowCode((GameObject_s *)object, 0xca);
   k = *(char **)(*(char **)(c + 0x54) + 0x24);
   if ((*(u32 *)(k + 0x148) & 0x200) && !(*(u32 *)(c + 0x1418) & 0x400000)) {
     FUN_006073a0(object, 1);

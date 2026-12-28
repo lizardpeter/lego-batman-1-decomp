@@ -1817,9 +1817,9 @@ struct GIZMOBLOWUP_s;
 // GLOBAL: LEGOBATMAN 0x00ac73ac
 extern void (*g_unk00ac73ac)(GIZMOBLOWUP_s *blowup);
 struct WORLDINFO_s;
-struct MoveObj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ac73b0
-extern i32 (*g_unk00ac73b0)(WORLDINFO_s *world, MoveObj *object);
+extern i32 (*g_unk00ac73b0)(WORLDINFO_s *world, GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00ac73b4
 extern i32 g_unk00ac73b4;
 // GLOBAL: LEGOBATMAN 0x00ac7444

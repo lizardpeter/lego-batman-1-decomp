@@ -1134,9 +1134,9 @@ extern i32 g_unk00961c58;
 extern i32 g_unk00961c50;
 struct Unk004fdce0Bolt;
 void FUN_00502c60(Unk004fdce0Bolt *bolt);
-struct MoveObj;
+struct GameObject_s;
 struct MoveBolt;
-u16 FUN_004cb3a0(MoveObj *object, nuvec_s *direction, MoveBolt *bolt);
+u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt);
 i32 FUN_00415c60(char *object, i32 kind);
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00961c04

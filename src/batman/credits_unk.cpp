@@ -213,28 +213,6 @@ static i32 Unk_AddCreditEntry(i32 id, u8 flag) {
   return 1;
 }
 
-struct Unk4a6580Area {
-  char dir[0x40];
-  char file[0x78 - 0x40];
-  i16 s78; // text id
-  i16 s7a;
-  union {
-    u32 flags; // 0x7c
-    struct {
-      u32 : 2;
-      u32 bonus_area : 1;
-    };
-  };
-  u8 pad80[0x8e - 0x80];
-  i8 b8e;
-  u8 pad8f[0xa0 - 0x8f];
-  i16 first_line; // 0xa0
-  u8 line_count;  // 0xa2
-  u8 pada3[0xac - 0xa3];
-  Unk4a64e0Entry *hub_ids;
-  void *player_item_types; // 0xb0
-  u8 padb4[0xbc - 0xb4];
-};
 struct Unk4a6580Coll {
   u8 *list;
   u16 pad4;
@@ -313,7 +291,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
   i16 extra[16];
   i16 ids[328];
   if (WORLD != 0 && WORLD->area != 0 &&
-      (((Unk4a6580Area *)WORLD->area)->flags & 0x40) != 0 && g_unk009c90a4 != 0)
+      (((AREADATA_s *)WORLD->area)->flags & 0x40) != 0 && g_unk009c90a4 != 0)
     flags = ArcadeModes[HubArcadeEntries[1].index].flags;
   else
     flags = 0;
@@ -326,7 +304,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
   }
   models[0] = model1;
   models[1] = model2;
-  if ((((Unk4a6580Area *)ADataList)[area].flags & 5) == 5) {
+  if ((((AREADATA_s *)ADataList)[area].flags & 5) == 5) {
     for (i = 0; i < 2; i++) {
       if (models[i] != -1)
         Unk_AddCreditEntry(models[i], 4);
@@ -362,7 +340,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
     }
   }
   if (area != -1 && (flags & 8) == 0) {
-    Unk4a64e0Entry *e = ((Unk4a6580Area *)ADataList)[area].hub_ids;
+    Unk4a64e0Entry *e = ((AREADATA_s *)ADataList)[area].hub_ids;
     if (e != 0) {
       while (e->id != -1) {
         Unk_AddCreditEntry(e->id, e->b3);
@@ -371,9 +349,9 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
       }
     }
   }
-  if ((((Unk4a6580Area *)ADataList)[area].flags & 1) != 0) {
+  if ((((AREADATA_s *)ADataList)[area].flags & 1) != 0) {
     i16 second;
-    if ((((Unk4a6580Area *)ADataList)[area].flags & 4) != 0) {
+    if ((((AREADATA_s *)ADataList)[area].flags & 4) != 0) {
       second = PlayerList[1];
       if (second == -1 ||
           (((Unk4a6580Cdata *)CDataList)[second].flags & 0x4000000) == 0 ||
@@ -389,7 +367,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
           Collection_Got(second) == 0)
         PlayerList[1] = PlayerList[0];
       c = (Unk4a6580Coll *)VehicleArea_GetCollection(
-          (AREADATA_s *)&((Unk4a6580Area *)ADataList)[area]);
+          (AREADATA_s *)&((AREADATA_s *)ADataList)[area]);
       i32 k = 0;
       for (n = 0; n < c->count; n++)
         ids[k++] = *(i16 *)(c->list + n * 0x1c);
@@ -1504,7 +1482,7 @@ extern APICHARACTERMODELLIST_s Area_StoryModelList[];
 // FUNCTION: LEGOBATMAN 0x004a9250
 static void FUN_004a9250(i32 area, Unk4a64e0Entry **list,
                          Unk4a64e0Entry **story) {
-  if (area != -1 && (((Unk4a6580Area *)ADataList)[area].flags & 0x40)) {
+  if (area != -1 && (((AREADATA_s *)ADataList)[area].flags & 0x40)) {
     *list = ((Unk4a64e0Entry *)&Hub_ModelList);
   } else if (FreePlay != 0) {
     *list = FreePlayModelList;
@@ -1513,7 +1491,7 @@ static void FUN_004a9250(i32 area, Unk4a64e0Entry **list,
   } else {
     *list = ((Unk4a64e0Entry *)&Area_StoryModelList);
   }
-  if (area != -1 && (((Unk4a6580Area *)ADataList)[area].flags & 0x40)) {
+  if (area != -1 && (((AREADATA_s *)ADataList)[area].flags & 0x40)) {
     *story = ((Unk4a64e0Entry *)&Hub_ModelList);
   } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
     *story = ((Unk4a64e0Entry *)&Area_MissionModelList);
@@ -1610,10 +1588,10 @@ void LoadAreaData(bgprocinfo_s *) {
   i32 partial = 0;
 
   if (g_unk0093fa98 != 0) {
-    if ((((Unk4a6580Area *)ADataList)[area].flags & 0x10000) == 0 &&
+    if ((((AREADATA_s *)ADataList)[area].flags & 0x10000) == 0 &&
         FUN_005fa160(area) != 0) {
-      if ((((Unk4a6580Area *)ADataList)[area].flags & 0x20000) != 0 &&
-          (((Unk4a6580Area *)ADataList)[area].flags & 0x40) == 0)
+      if ((((AREADATA_s *)ADataList)[area].flags & 0x20000) != 0 &&
+          (((AREADATA_s *)ADataList)[area].flags & 0x40) == 0)
         partial = 1;
     } else {
       reload = 1;
@@ -1625,26 +1603,26 @@ void LoadAreaData(bgprocinfo_s *) {
       FUN_006115a0();
       characterbuffer_ptr.addr = (characterbuffer_ptr.addr + 3) & ~3;
       NuStrCpy(path, "levels\\");
-      NuStrCat(path, ((Unk4a6580Area *)ADataList)[area].dir);
+      NuStrCat(path, ((AREADATA_s *)ADataList)[area].dir);
       NuStrCat(path, "\\");
-      NuStrCat(path, ((Unk4a6580Area *)ADataList)[area].file);
+      NuStrCat(path, ((AREADATA_s *)ADataList)[area].file_40);
       NuStrCat(path, ".gsc");
-      NuWin32SetDFS(((Unk4a6580Area *)ADataList)[area].b8e + 1);
+      NuWin32SetDFS(((AREADATA_s *)ADataList)[area].b8e + 1);
       (*(void **)&area_scene) = (nugscn_s *)(NuGScnRead(
           (variptr_u *)&characterbuffer_ptr, characterbuffer_end, path));
       NuWin32SetDFS(0);
       Unk_MarkSceneBuild((nugscn_s *)((void *)area_scene));
-      ((Unk4a6580Area *)ADataList)[area].player_item_types = 0;
+      ((AREADATA_s *)ADataList)[area].player_item_types = 0;
       if (((void *)area_scene) != NULL) {
         NuStrCpy(path, "levels\\");
-        NuStrCat(path, ((Unk4a6580Area *)ADataList)[area].dir);
+        NuStrCat(path, ((AREADATA_s *)ADataList)[area].dir);
         NuStrCat(path, "\\PlayerItemTypes.txt");
-        ((Unk4a6580Area *)ADataList)[area].player_item_types =
+        ((AREADATA_s *)ADataList)[area].player_item_types =
             PlayerItemTypeSys_Load(path, (nugscn_s *)((void *)area_scene),
                                    &characterbuffer_ptr, &characterbuffer_end);
       }
     }
-    if ((((Unk4a6580Area *)ADataList)[area].flags & 5) != 0 &&
+    if ((((AREADATA_s *)ADataList)[area].flags & 5) != 0 &&
         area != g_unk00aca34c) {
       characterbuffer_ptr.addr = (characterbuffer_ptr.addr + 3) & ~3;
       (*(void **)&vehicle_scene) =
@@ -1652,7 +1630,7 @@ void LoadAreaData(bgprocinfo_s *) {
                      "stuff\\vehicle_things.gsc");
       Unk_MarkSceneBuild((nugscn_s *)((void *)vehicle_scene));
     }
-    if ((((Unk4a6580Area *)ADataList)[area].flags & 0x40) != 0 &&
+    if ((((AREADATA_s *)ADataList)[area].flags & 0x40) != 0 &&
         area != g_unk00aca34c) {
       i32 plane = NuMtlSetCurrentRenderPlane(0);
       characterbuffer_ptr.addr = (characterbuffer_ptr.addr + 0x3f) & ~0x3f;
@@ -1665,7 +1643,7 @@ void LoadAreaData(bgprocinfo_s *) {
   }
 
   if (g_unk009ca1dc != 0) {
-    if ((((Unk4a6580Area *)ADataList)[area].flags & 1) != 0)
+    if ((((AREADATA_s *)ADataList)[area].flags & 1) != 0)
       MakeFreePlayModelList(Area_PlayerModelList[0].model_id,
                             Area_PlayerModelList[1].model_id, area, level, 0);
     else if (Area_PlayerModelCount >= 2 && BonusArea == 0)
@@ -1695,9 +1673,9 @@ void LoadAreaData(bgprocinfo_s *) {
                     &characterbuffer_end);
     g_unk009ca224 = 1;
     Customiser_ClearFlags_00610c80(
-        area != -1 && (((Unk4a6580Area *)ADataList)[area].flags & 0x40) != 0);
+        area != -1 && (((AREADATA_s *)ADataList)[area].flags & 0x40) != 0);
     if (CutScenePlayer_Active() != NULL && g_unk00aca34c != -1 &&
-        (((Unk4a6580Area *)ADataList)[g_unk00aca34c].flags & 0x40) != 0)
+        (((AREADATA_s *)ADataList)[g_unk00aca34c].flags & 0x40) != 0)
       g_unk00a94750 = 1;
     else
       g_unk00a94750 = g_unk00963fc4 == 0;
@@ -1732,17 +1710,17 @@ void LoadAreaData(bgprocinfo_s *) {
     if (area != -1) {
       VARIPTR end = reload ? WorldInfo[1].buf100 : characterbuffer_end;
       FUN_006125f0((i32)list, &characterbuffer_ptr, end.addr,
-                   (((Unk4a6580Area *)ADataList)[area].flags & 0x40) ? 2 : 0);
+                   (((AREADATA_s *)ADataList)[area].flags & 0x40) ? 2 : 0);
     }
     if (reload == 0 && partial == 0) {
       SetupWorldBuffers(CHARACTERBUFFERSIZE,
-                        (((Unk4a6580Area *)ADataList)[area].flags & 8) ? 1 : 2);
+                        (((AREADATA_s *)ADataList)[area].flags & 8) ? 1 : 2);
     } else {
       i32 used = characterbuffer_ptr.addr - characterbuffer_base.addr;
       i32 size = g_unk00acb83c;
       if (size <= used)
         size = used;
-      if ((((Unk4a6580Area *)ADataList)[area].flags & 0x40) != 0 &&
+      if ((((AREADATA_s *)ADataList)[area].flags & 0x40) != 0 &&
           FUN_005fa160(area) == 0)
         size = (i32)(WorldInfo[1].bufEnd108.addr - CHARACTERBUFFERSIZE -
                      characterbuffer_base.addr) /
@@ -1751,7 +1729,7 @@ void LoadAreaData(bgprocinfo_s *) {
       i32 cap = characterbuffer_end.addr - characterbuffer_base.addr;
       if ((size > cap && reload != 0) || (size < cap && partial != 0))
         SetupWorldBuffers(
-            size, ((((Unk4a6580Area *)ADataList)[area].flags & 8) == 0 &&
+            size, ((((AREADATA_s *)ADataList)[area].flags & 8) == 0 &&
                    FUN_005fa160(area) != 0)
                       ? 2
                       : 1);
@@ -3763,7 +3741,7 @@ void FUN_004ab800(LEVELDATA_s *level) {
 
 void Areas_FixUp(AREAFIXUP *fixup);
 extern AREADATA *g_unk00aca568;
-extern Unk4a6580Area *g_unk00aca564;
+extern AREADATA_s *g_unk00aca564;
 struct Unk009cac90Area;
 extern Unk009cac90Area *g_unk009ca8e4;
 extern char *AREA_9ca8e8;
@@ -4175,7 +4153,7 @@ extern i32 NOMUSIC;
 // GLOBAL: LEGOBATMAN 0x00a95dc0
 extern NuMusic music_man;
 // GLOBAL: LEGOBATMAN 0x00aca564
-Unk4a6580Area *g_unk00aca564;
+AREADATA_s *g_unk00aca564;
 struct HubCharInfo;
 // GLOBAL: LEGOBATMAN 0x009ca7bc
 i32 g_unk009ca7bc;
@@ -4333,7 +4311,7 @@ void FUN_0055acd0(void);
 #define LEV(p) ((Unk4a8340Level *)(p))
 #define AREA_HAS(bits)                                                         \
   (g_unk009629c4 != -1 &&                                                      \
-   (((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & (bits)) != 0)
+   (((AREADATA_s *)ADataList)[g_unk009629c4].flags & (bits)) != 0)
 
 // The loading screen: posts LoadAreaData to the background thread and draws
 // until it is done. saga-pc: LoadAreaCharacters (legogame/levels.cpp).
@@ -4371,11 +4349,11 @@ void FUN_004ac000(void) {
   g_unk009ca98c = 5.0f;
   VehicleArea = 0;
   if (g_unk009629c4 != -1) {
-    if ((((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 1) != 0) {
+    if ((((AREADATA_s *)ADataList)[g_unk009629c4].flags & 1) != 0) {
       VehicleArea = 1;
-      if ((((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 0x80000) != 0) {
+      if ((((AREADATA_s *)ADataList)[g_unk009629c4].flags & 0x80000) != 0) {
         g_unk00aca584 = 1;
-      } else if ((((Unk4a6580Area *)ADataList)[g_unk009629c4].flags &
+      } else if ((((AREADATA_s *)ADataList)[g_unk009629c4].flags &
                   0x100000) != 0) {
         g_unk00aca588 = 1;
       } else {
@@ -4383,9 +4361,9 @@ void FUN_004ac000(void) {
       }
       g_unk009ca98c = 50.0f;
     }
-    if ((((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 0x4000) != 0) {
+    if ((((AREADATA_s *)ADataList)[g_unk009629c4].flags & 0x4000) != 0) {
       g_unk00aca58c = 1;
-    } else if ((((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 0x8000) !=
+    } else if ((((AREADATA_s *)ADataList)[g_unk009629c4].flags & 0x8000) !=
                0) {
       g_unk00aca590 = 1;
     }
@@ -4393,7 +4371,7 @@ void FUN_004ac000(void) {
   VehicleArea = AREA_HAS(1);
   g_unk009ca98c = VehicleArea != 0 ? 50.0f : 5.0f;
   BonusArea = g_unk009629c4 != -1 &&
-              ((Unk4a6580Area *)ADataList)[g_unk009629c4].bonus_area != 0;
+              ((AREADATA_s *)ADataList)[g_unk009629c4].bonus_area != 0;
   g_unk00aca57c = AREA_HAS(0x100);
   g_unk00aca41c = VehicleArea != 0 && BonusArea == 0;
   g_unk0093fa20 = 0;
@@ -4402,22 +4380,22 @@ void FUN_004ac000(void) {
   g_unk009ca224 = 0;
   ResetTimer(&GameTimer, 0.0f);
   if (!(g_unk009629c4 != -1 && g_unk009629c4 != g_unk00aca34c &&
-        (((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 2) == 0 &&
+        (((AREADATA_s *)ADataList)[g_unk009629c4].flags & 2) == 0 &&
         g_unk009cae34 == 0 &&
         ((g_unk00aca34c != -1 &&
-          (((Unk4a6580Area *)ADataList)[g_unk00aca34c].flags & 0x40) != 0) ||
+          (((AREADATA_s *)ADataList)[g_unk00aca34c].flags & 0x40) != 0) ||
          g_unk009cb34c != 0 ||
          (GAMEDEMO != 0 &&
           (((Unk4a8340Level *)LastLData) == ((void *)TITLES_LDATA) ||
            ((Unk4a8340Level *)LastLData) ==
                ((Unk4a8340Level *)STATUS_LDATA)))))) {
     if (SuperStory != 0 &&
-        (((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 2) != 0) {
+        (((AREADATA_s *)ADataList)[g_unk009629c4].flags & 2) != 0) {
       load_type = 1;
     } else if (g_unk00aca34c != -1 && ((Unk4a8340Level *)LastLData) != 0 &&
                (((Unk4a8340Level *)LastLData)->f64 & 0x400) != 0 &&
                (g_unk009629c4 == -1 ||
-                (((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 0x42) ==
+                (((AREADATA_s *)ADataList)[g_unk009629c4].flags & 0x42) ==
                     0)) {
       load_type = 2;
     } else {
@@ -4441,7 +4419,7 @@ void FUN_004ac000(void) {
     if (g_unk009cac38 == 0 && g_unk00940f40 != 0 &&
         CutScenePlayer_Active() == 0) {
       f32 time;
-      Unk4a6580Area *area;
+      AREADATA_s *area;
 
       bgPostRequest((void *)LoadAreaData, 0, 0, 0);
       g_unk00ab39d0.f_8 = g_unk00aca8c4;
@@ -4458,7 +4436,7 @@ void FUN_004ac000(void) {
       time = 0.0f;
       icon_time = 0.0f;
       FRAMETIME = g_unk00a95fe4;
-      area = &((Unk4a6580Area *)ADataList)[g_unk009629c4];
+      area = &((AREADATA_s *)ADataList)[g_unk009629c4];
       while (bgGetProcActive() != 0 || g_unk0093fa20 == 0 ||
              (*(FadeSystem *)&g_unk00a97d6c).fade < 1.0f ||
              g_unk00ab39d0.f_c != -1 || icon_time < 2.1f) {
@@ -4585,20 +4563,20 @@ void FUN_004ac000(void) {
   }
   g_unk009ca998 = 1;
   if (CutScenePlayer_Active() == 0 && g_unk009629c4 != -1 &&
-      (((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 0xc000) != 0 &&
-      (((Unk4a6580Area *)ADataList)[g_unk009629c4].flags & 2) == 0) {
+      (((AREADATA_s *)ADataList)[g_unk009629c4].flags & 0xc000) != 0 &&
+      (((AREADATA_s *)ADataList)[g_unk009629c4].flags & 2) == 0) {
     can_skip = 0;
   }
   ((void (*)(i32))Unk_005a0e30)(1);
   dialog_time = g_unk0093faa0;
   if (AREA_HAS(0xc000) &&
-      ((Unk4a6580Area *)ADataList)[g_unk009629c4].first_line != -1 &&
-      TTab[((Unk4a6580Area *)ADataList)[g_unk009629c4].first_line] != 0) {
+      ((AREADATA_s *)ADataList)[g_unk009629c4].first_line != -1 &&
+      TTab[((AREADATA_s *)ADataList)[g_unk009629c4].first_line] != 0) {
     i32 chars = 0;
-    for (i32 i = 0; i < ((Unk4a6580Area *)ADataList)[g_unk009629c4].line_count;
+    for (i32 i = 0; i < ((AREADATA_s *)ADataList)[g_unk009629c4].line_count;
          i++) {
       chars += TextTrueCharLength(
-          TTab[((Unk4a6580Area *)ADataList)[g_unk009629c4].first_line + i]);
+          TTab[((AREADATA_s *)ADataList)[g_unk009629c4].first_line + i]);
     }
     dialog_time = chars * g_unk0093fa54 + 3.0f;
     if (dialog_time < g_unk0093fa9c) {
@@ -4853,16 +4831,16 @@ void FUN_004ac000(void) {
     }
     if (CutScenePlayer_Active() == 0 && AREA_HAS(0xc000)) {
       FUN_004a7e70(
-          (Unk4a7e70Dialog *)&((Unk4a6580Area *)ADataList)[g_unk009629c4],
+          (Unk4a7e70Dialog *)&((AREADATA_s *)ADataList)[g_unk009629c4],
           g_unk0093fa20, g_unk009ca298, g_unk009ca150, g_unk009ca1b8,
           dialog_time);
       if (g_unk0093fa60 != -1) {
         LoadAreaData_DrawAreaVillain(
-            (Unk4a8340Entry *)&((Unk4a6580Area *)ADataList)[g_unk009629c4],
+            (Unk4a8340Entry *)&((AREADATA_s *)ADataList)[g_unk009629c4],
             g_unk0093fa20, g_unk009ca298, g_unk009ca150, g_unk009ca1b8);
       }
-      if ((((Unk4a6580Area *)ADataList)[g_unk009629c4].first_line != -1 &&
-           TTab[((Unk4a6580Area *)ADataList)[g_unk009629c4].first_line] != 0) ||
+      if ((((AREADATA_s *)ADataList)[g_unk009629c4].first_line != -1 &&
+           TTab[((AREADATA_s *)ADataList)[g_unk009629c4].first_line] != 0) ||
           g_unk0093fa60 != -1) {
         draw_fade = 0;
       }

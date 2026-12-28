@@ -6119,8 +6119,8 @@ static inline GameObject_s *NamedGameObject(AISYS_s *sys, char *name) {
 void SlowWeaponIn(GameObject_s *object);
 extern i32 GAMEPAD_TOGGLERIGHT;
 
-struct MoveObj;
-void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter);
+struct GameObject_s;
+void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter);
 extern i32 GAMEPAD_SPECIAL;
 
 struct ForcePushFlags {
@@ -6191,7 +6191,7 @@ i32 Action_ForcePush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           process->action_data_1;
       obj->b9db = -1;
       obj->flags130c &= ~0x100000;
-      FindForcePushTarget((MoveObj *)obj, 0, 0);
+      FindForcePushTarget((GameObject_s *)obj, 0, 0);
     }
   }
   obj->p112c->flags5a |= 0x10;

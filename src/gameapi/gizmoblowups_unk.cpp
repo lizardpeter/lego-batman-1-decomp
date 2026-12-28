@@ -2004,7 +2004,7 @@ GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
 
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
-struct MoveObj;
+struct GameObject_s;
 struct BTWorld_s;
 
 struct BoltTypeKw_s {
@@ -2021,13 +2021,13 @@ struct BoltTypeKw_s {
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 
 // GLOBAL: LEGOBATMAN 0x00ac73b0
-i32 (*g_unk00ac73b0)(WORLDINFO_s *world, MoveObj *object);
+i32 (*g_unk00ac73b0)(WORLDINFO_s *world, GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 
 // from saga-pc legoapi/gizmoblowups.cpp (GizmoBlowUp_Target)
 // FUNCTION: LEGOBATMAN 0x005ddcd0
-void *FUN_005ddcd0(MoveObj *object, nuvec_s *position, nuvec_s *direction,
+void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
                    f32 radius, f32 range_squared, i32 directional, i32 planar,
                    i32 bolt_id, i32 require) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();

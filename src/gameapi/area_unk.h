@@ -11,23 +11,48 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct Unk4a64e0Entry;
 typedef struct AREADATA_s {
-  char dir[0x40];           // 0x00
-  char file[0x20];          // 0x40
-  i16 levels[0xe];          // 0x60, level ids into LDataList
-  u32 flags;                // 0x7c, bit 0x40: keep area models in cutscenes
-  f32 object_scale;         // 0x80, ScaleGameObject's radius multiplier
-  u8 index;                 // 0x84
-  u8 level_count;           // 0x85
-  u8 pad86[0x8c - 0x86];    // 0x86
+  char dir[0x40]; // 0x0
+  union {
+    struct {
+      char file[0x20]; // 0x40
+      i16 levels[0xe]; // 0x60, level ids into LDataList
+    };
+    char file_40[0x78 - 0x40]; // 0x40
+    struct {
+      u8 pad_40[0x78 - 0x40];
+      i16 s78; // 0x78, text id
+      i16 s7a; // 0x7a
+    };
+  };
+  union {
+    u32 flags; // 0x7c, bit 0x40: keep area models in cutscenes
+    struct {
+      u32 : 2;
+      u32 bonus_area : 1; // 0x7c:2
+    };
+  };
+  f32 object_scale; // 0x80, ScaleGameObject's radius multiplier
+  u8 index; // 0x84
+  u8 level_count; // 0x85
+  u8 pad_86[0x8c - 0x86];
   u16 challenge_trial_time; // 0x8c
-  u8 episode_index;         // 0x8e, set by InitGameAfterConfig
-  u8 area_index;            // 0x8f, its place in that episode
-  u8 pad90[0x92 - 0x90];    // 0x90
-  i16 minikit_id;           // 0x92
-  u8 pad94[0x98 - 0x94];    // 0x94
+  union {
+    u8 episode_index; // 0x8e, set by InitGameAfterConfig
+    i8 b8e; // 0x8e
+  };
+  u8 area_index; // 0x8f, its place in that episode
+  u8 pad90[0x92 - 0x90]; // 0x90
+  i16 minikit_id; // 0x92
+  u8 pad_94[0x98 - 0x94];
   i32 true_hero_targets[2]; // 0x98, indexed by FreePlay (TrueHeroBarActive)
-  u8 pada0[0xbc - 0xa0];    // 0xa0
+  i16 first_line; // 0xa0
+  u8 line_count; // 0xa2
+  u8 pad_a3[0xac - 0xa3];
+  Unk4a64e0Entry *hub_ids; // 0xac
+  void *player_item_types; // 0xb0
+  u8 pad_b4[0xbc - 0xb4];
 } AREADATA;
 
 typedef struct AREAFIXUP {
