@@ -15,12 +15,18 @@ struct nuvec_s;
 struct GIZOBSTACLE_s;
 struct GIZMOBLOWUP_s;
 struct GRVObstacle;
+struct Obstacle00409a20;
+struct Spinner00409a20;
+struct Techno00409a20;
 typedef struct GIZMO_s {
   union {
     void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
     GIZOBSTACLE_s *object_0; // 0x0
     GIZMOBLOWUP_s *blowup; // 0x0
     GRVObstacle *obstacle; // 0x0
+    Obstacle00409a20 *obstacle_0; // 0x0
+    Spinner00409a20 *spinner; // 0x0
+    Techno00409a20 *techno; // 0x0
   };
   i16 user_index; // 0x4
   u8 type_id; // 0x6

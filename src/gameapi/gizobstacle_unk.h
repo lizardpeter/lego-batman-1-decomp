@@ -35,6 +35,10 @@ typedef struct GIZOBSTACLE_s {
     u8 pad0[0xa];
     u16 flags; // 0x0a
   } *p34_34; // 0x34
+    struct {
+    char pad0[0x18];
+    i32 f18;
+  } *f34; // 0x34
   };
   GameObject_s *pusher; // 0x38
   GameObject_s *object3c; // 0x3c, the object named name40
@@ -98,5 +102,6 @@ typedef struct GIZOBSTACLE_s {
       u32 b21 : 1; // 0xc8:21
       u32 b22 : 1; // 0xc8:22, bit 22
     };
+    u8 fc8; // 0xc8
   };
 } GIZOBSTACLE;

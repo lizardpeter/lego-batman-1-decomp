@@ -59,12 +59,9 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 #include "../gameapi/gizmoblowup_unk.h"
 #include "worldinfo_unk.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 #include <stddef.h>
 
-struct TfGameCharData {
-  char pad0[0x13c];
-  u32 flags_13c;
-};
 
 
 struct Tf590Set;
@@ -488,7 +485,7 @@ GameObject_s *Transform_TargettedByObj(void *target) {
   for (index = 0; index < count; ++index, ++object) {
     if ((object->flags1fc & 1) && (object->flags1fc & 0x1000) &&
         object->b257 == 0 &&
-        (object->character_data_54->game_character_24->flags_13c & 0x1000000) != 0 &&
+        (object->character_data_54->game_character_24->flags13c & 0x1000000) != 0 &&
         object->glow.glow_alpha > 0.0f && object->glow.glow_object == target) {
       return (GameObject_s *)object;
     }

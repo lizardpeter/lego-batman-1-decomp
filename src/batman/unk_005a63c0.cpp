@@ -37,6 +37,7 @@
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/gamepads_unk.h"
 #include "icondrawname.h"
+#include "../gameapi/pushcharacter.h"
 
 struct GameObject_s;
 
@@ -320,12 +321,6 @@ struct TechnoViewTech {
   char pad0[0x78];
   TechnoViewFlags *type;
 };
-struct TechnoViewInfo {
-  char pad0[0x13c];
-  u8 f13c;
-  char pad13d[0x148 - 0x13d];
-  u32 f148;
-};
 
 struct Unk5a7010World {
   char pad0[0x51ec];
@@ -363,7 +358,7 @@ i32 GizTechno_CanUseTechno(GameObject_s *world, TechnoViewTech *techno) {
     }
     if (!(flags & 0x80))
       return 1;
-    return (world->owner->info_24->f148 >> 26) & 1;
+    return (world->owner->info_24->flags_148 >> 26) & 1;
   }
   return 0;
 }
@@ -469,12 +464,6 @@ struct Unk5a73d0Type {
   Unk5a73d0SlotA a[4];
   Unk5a73d0SlotB b[2];
 };
-struct Unk5a73d0PlayerRec {
-  char pad0[0x13c];
-  u32 f13c;
-  char pad140[0x148 - 0x140];
-  u32 f148;
-};
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -553,13 +542,13 @@ static i32 Unk5a73d0_Wants(GameObject_s *p, TECHNO_s *ent) {
   if (flags & 2) {
     if (p->link_1144 != 0 && (p->link_1144->f14 & 0x20))
       return 1;
-    if (p->mid_54__->rec->f13c & 1)
+    if (p->mid_54__->rec->flags13c & 1)
       return 1;
     return 0;
   }
   if (!(flags & 0x80))
     return 1;
-  if (p->mid_54__->rec->f148 & 0x4000000)
+  if (p->mid_54__->rec->flags_148 & 0x4000000)
     return 1;
   return 0;
 }

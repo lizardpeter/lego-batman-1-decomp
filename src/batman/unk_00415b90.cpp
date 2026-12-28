@@ -19,6 +19,7 @@
 #include "unk_004395a0_api.h"
 #include "worldinfo_unk.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 
 // FUNCTION: LEGOBATMAN 0x00415b90
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -34,10 +35,6 @@ struct Unk415bc0Info {
 struct Unk415bc0Mid {
   char pad0[8];
   Unk415bc0Info *info;
-};
-struct Unk415bc0Inner {
-  char pad0[0x1c4];
-  u16 value;
 };
 
 struct GameObject_s;

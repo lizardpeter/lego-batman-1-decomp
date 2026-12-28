@@ -965,20 +965,6 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
 // FUNCTION: LEGOBATMAN 0x00418860
 f32 CableUnkGet009c54a4(void) { return g_cableUnk009c54a4; }
 
-struct Unk418870Slot {
-  char pad0[0x10];
-  nuvec_s pos;
-  char pad1c[0x34 - 0x1c];
-  struct {
-    char pad0[0x18];
-    i32 f18;
-  } *f34;
-  char pad38[0x94 - 0x38];
-  u32 f94;
-  char pad98[0xc8 - 0x98];
-  u8 fc8;
-  char padc9[0xcc - 0xc9];
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 // FUNCTION: LEGOBATMAN 0x00416120
@@ -1003,15 +989,15 @@ void CableInitScale(void) {
 f32 g_cableUnk009c54a0;
 
 // FUNCTION: LEGOBATMAN 0x00418870
-Unk418870Slot *Unk_00418870(char *obj, i32 unused, f32 radius) {
+GIZOBSTACLE_s *Unk_00418870(char *obj, i32 unused, f32 radius) {
   f32 r2 = radius * radius;
-  Unk418870Slot *s = ((WORLDINFO_s *)WORLD)->table->slots;
-  Unk418870Slot *result = 0;
+  GIZOBSTACLE_s *s = ((WORLDINFO_s *)WORLD)->table->slots;
+  GIZOBSTACLE_s *result = 0;
   f32 best = 100000000.0f;
   nuvec_s tmp;
   for (i32 i = 0; i < ((WORLDINFO_s *)WORLD)->table->count; i++, s++) {
     if (s && (s->f94 & 0x10) && s->f34->f18 != 2 && (s->fc8 & 1)) {
-      f32 d = NuVecDistSqr(&s->pos, (nuvec_s *)(obj + 0x5c), &tmp);
+      f32 d = NuVecDistSqr(&s->position, (nuvec_s *)(obj + 0x5c), &tmp);
       if (d < r2 && d < best) {
         best = d;
         result = s;

@@ -8291,6 +8291,7 @@ i32 Unk_InlineUser_jumping_unk(JObj *o, i32 a, i32 *b, i32 *c) {
 #include "batman_types.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
+#include "../gameapi/characterdata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x009cb09c
 static GameObject_s *ForceBackObj = NULL;
@@ -8315,12 +8316,6 @@ struct MvInner {
   char pad13d[0x144 - 0x13d];
   u32 f144;
 };
-struct MvLink {
-  char pad0[4];
-  u32 f4;
-  char pad8[0x24 - 8];
-  MvInner *p24;
-};
 struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x004c8d40
@@ -8328,9 +8323,9 @@ static u32 Move_CanGrab(GameObject_s *o, GameObject_s *a, GameObject_s *b) {
   if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->dead == 0 && o != a && o != b &&
       o->b24c_24c == 0xff && !(o->flags140c & 0x80000000) &&
       CannotKill((GameObject_s *)o) == 0) {
-    MvLink *l = o->p54_54__________;
-    if ((l->f4 & 0x4002010) == 0x10 && !(l->p24->b13c & 0x40)) {
-      return ~(l->p24->f144 >> 21) & 1;
+    CHARACTERDATA_s *l = o->p54_54__________;
+    if ((l->model_flags & 0x4002010) == 0x10 && !(l->p24_24___->b13c & 0x40)) {
+      return ~(l->p24_24___->f144 >> 21) & 1;
     }
   }
   return 0;
@@ -8483,8 +8478,8 @@ extern u16 g_unk00936490;
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nu3d/nucamera.h"
-#include "../gameapi/characterdata_s.h"
 #include "movechardata.h"
+#include "../gameapi/pushcharacter.h"
 
 typedef numtx_s MoveMtx;
 struct MoveGameCam {
@@ -8548,19 +8543,6 @@ struct APIDEBRISSYS_s;
 // GLOBAL: LEGOBATMAN 0x00942e90
 static f32 JumpAnimHoldTime = 0.1f;
 
-struct MoveCharConfig {
-  char pad0[0xbc];
-  f32 hover_height; // 0xbc
-  char padc0[0x13c - 0xc0];
-  u32 flags_13c; // 0x13c
-  char pad140[4];
-  u32 flags_144; // 0x144
-  u32 flags_148; // 0x148
-  char pad14c[0x1f0 - 0x14c];
-  i8 aim_locator; // 0x1f0
-  char pad1f1[0x212 - 0x1f1];
-  i8 rocket_locator; // 0x212
-};
 
 struct nupad_s;
 struct GameObject_s;
@@ -9289,9 +9271,9 @@ i32 ForcePushed_SetTargetMom(GameObject_s *object, f32 *seek_rate) {
 }
 
 struct CABLE_s;
-struct Unk418870Slot;
+struct GIZOBSTACLE_s;
 GameObject_s *FUN_00418550(GameObject_s *obj, nuvec_s *pos, f32 radius);
-Unk418870Slot *Unk_00418870(char *obj, i32 pos, f32 radius);
+GIZOBSTACLE_s *Unk_00418870(char *obj, i32 pos, f32 radius);
 CABLE_s *CreateCable2(GameObject_s *source, GameObject_s *target, i32 sfx,
                       u8 flags);
 // GLOBAL: LEGOBATMAN 0x00936040
@@ -9643,7 +9625,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
             object->f98c >= (f64)0.2f &&
             object->f_112c->input_magnitude > 0.0f &&
             (!object->e20.lightning ||
-             (target->character_data->config->flags_13c & 0x4000) == 0) &&
+             (target->character_data->config->flags13c & 0x4000) == 0) &&
             (object->e20.choke || object->e20.lightning)) {
           i32 difference;
           object->b9d9 = 1;
@@ -9720,7 +9702,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
               i32 immune;
               i32 damage;
               if (FreePlay != 0 && object->e20.lightning &&
-                  (target->character_data->config->flags_13c & 0x4000) != 0) {
+                  (target->character_data->config->flags13c & 0x4000) != 0) {
                 immune = 1;
                 damage = 0;
               } else {
@@ -9812,8 +9794,8 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
     f32 best_distance;
     f32 distance;
     nuvec_s delta;
-    choke_style = object->character_data->config->flags_13c & 2;
-    second_style = object->character_data->config->flags_13c & 4;
+    choke_style = object->character_data->config->flags13c & 2;
+    second_style = object->character_data->config->flags13c & 4;
     selected_direct = 0;
     if (object->f_112c->wbits.forced_flag && object->force_action_target != NULL) {
       best = object->force_action_target;
@@ -9886,9 +9868,9 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         } else {
           object->e20.take_over = 0;
           object->e20.lightning = 0;
-          if ((object->character_data->config->flags_13c & 2) != 0) {
+          if ((object->character_data->config->flags13c & 2) != 0) {
             object->e20.choke = 1;
-            if ((object->character_data->config->flags_13c & 4) != 0) {
+            if ((object->character_data->config->flags13c & 4) != 0) {
               object->e20.lightning = 1;
               best->s9d0 = 0x54;
             } else {
@@ -9963,8 +9945,8 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
     return;
   }
 
-  choke_style = object->character_data->config->flags_13c & 2;
-  second_style = object->character_data->config->flags_13c & 4;
+  choke_style = object->character_data->config->flags13c & 2;
+  second_style = object->character_data->config->flags13c & 4;
 
   if ((object->f_112c->flags5a & 0x10) != 0 &&
       object->force_action_target != NULL) {
@@ -9973,7 +9955,7 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
     candidate_choke = choke_style;
     candidate_second = second_style;
     if ((best->character_data->model_flags & 0x10) == 0 &&
-        (best->character_data->config->flags_13c & 0x40) != 0 &&
+        (best->character_data->config->flags13c & 0x40) != 0 &&
         best->model->data->i104 != 0) {
       candidate_direct = 1;
     } else if (choke_style == 0 && second_style == 0) {
@@ -10041,7 +10023,7 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
           candidate->character_context == 0x6c) {
         continue;
       }
-      candidate_flags = candidate->character_data->config->flags_13c;
+      candidate_flags = candidate->character_data->config->flags13c;
       if ((candidate_flags & 0x8000) != 0 ||
           (((CHARCONTEXTINFO_s *)CInfo)[(i8)candidate->character_context].flags &
            0x8000) != 0 ||
@@ -10654,7 +10636,7 @@ u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt) {
     return object->yaw58;
   }
   if ((object->character_data->model_flags & 0x2000) == 0 &&
-      (object->character_data->config->flags_13c & 0x80) == 0 &&
+      (object->character_data->config->flags13c & 0x80) == 0 &&
       (((CHARCONTEXTINFO_s *)CInfo)[(i8)object->character_context].flags &
        0x10000000000ull) == 0) {
     if (object->i1164 == 2 &&

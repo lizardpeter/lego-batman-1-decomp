@@ -27,14 +27,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00501900(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct Node00501bd0 {
-  Node00501bd0 *next;
-  char pad[0x20];
-  struct {
-    char pad[2];
-    u16 id;
-  } *info;
-};
 struct Obj00501bd0 {
   char pad[0x15b0];
   u16 key;
@@ -159,7 +151,7 @@ void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
   if (m == 0) {
     return;
   }
-  for (Node00501bd0 *n = m->head; n != 0; n = n->next) {
+  for (GAMEANIMOBJ_s *n = m->head; n != 0; n = n->next) {
     if (*count >= 0x20) {
       break;
     }

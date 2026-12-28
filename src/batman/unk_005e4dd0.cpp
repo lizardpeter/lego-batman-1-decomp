@@ -675,27 +675,12 @@ ADDGIZMOTYPE *Tubes_RegisterGizmo(i32 type_id) {
 #include "../nu2api/nufile/nufpar.h"
 #include "apicharsys_s.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 struct HeadAnimCfg {
   u32 pad0;
   u32 flags; // 0x04
   u32 pad8[7];
   u8 event[4]; // 0x24
-};
-struct HeadGameChar {
-  u32 pad0[0x39];
-  f32 head_yaw_limit;   // 0xe4
-  f32 head_pitch_limit; // 0xe8
-  f32 head_turn_rate;   // 0xec
-  f32 lean_max;         // 0xf0
-  f32 lean_min;         // 0xf4
-  u32 padf8[20];
-  u32 flags148; // 0x148
-  u32 pad14c[50];
-  i8 head_locator; // 0x214
-  i8 pad215[8];
-  i8 head_joint;    // 0x21d
-  i8 cloak_joint;   // 0x21e
-  i8 cloak_joint_2; // 0x21f
 };
 
 struct APICHARSYS_s;
@@ -893,9 +878,9 @@ static void HeadMovementLegacy(GameObject_s *object) {
     }
   }
   if (object->target_150c != NULL && object->f151c >= object->f1520 &&
-      object->cdata->gc->head_locator != -1 && allowed) {
+      object->cdata->gc->slot214 != -1 && allowed) {
     NuVecInvMtxTransform(&direction, &object->pos_1510,
-                         &object->loc[object->cdata->gc->head_locator]);
+                         &object->loc[object->cdata->gc->slot214]);
     if (direction.z < 0.0f) {
       f32 yaw = NuAtan2(-direction.x, -direction.z);
       first = object->ovr[object->count].rx - yaw;
@@ -999,10 +984,10 @@ static void HeadMovementAlternate(GameObject_s *object) {
       }
     }
     if (object->target_150c != NULL && object->f151c >= object->f1520 &&
-        object->cdata->gc->head_locator != -1 && allowed) {
+        object->cdata->gc->slot214 != -1 && allowed) {
       object->flags1410 |= 0x100000u;
       NuVecInvMtxTransform(&direction, &object->pos_1510,
-                           &object->loc[object->cdata->gc->head_locator]);
+                           &object->loc[object->cdata->gc->slot214]);
       if (direction.z < 0.0f) {
         f32 pitch = NuAtan2(-direction.y, NuFsqrt(direction.x * direction.x +
                                                   direction.z * direction.z));
@@ -1110,10 +1095,10 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       }
     }
     if (object->target_150c != NULL && object->f151c >= object->f1520 &&
-        object->cdata->gc->head_locator != -1 && allowed) {
+        object->cdata->gc->slot214 != -1 && allowed) {
       object->flags1410 |= 0x100000u;
       NuVecInvMtxTransform(&direction, &object->pos_1510,
-                           &object->loc[object->cdata->gc->head_locator]);
+                           &object->loc[object->cdata->gc->slot214]);
       if (direction.z < 0.0f) {
         f32 pitch = NuAtan2(-direction.y, NuFsqrt(direction.x * direction.x +
                                                   direction.z * direction.z));
@@ -1185,7 +1170,7 @@ void HeadMovement(GameObject_s *object) {
   if ((((CHARCONTEXTINFO_s *)CInfo)[object->context_id].flags & 0x200000) != 0) {
     return;
   }
-  if ((object->cdata->gc->flags148 & 0x400) != 0) {
+  if ((object->cdata->gc->flags_148 & 0x400) != 0) {
     HeadMovementAlternate(object);
   } else if ((object->cdata->model_flags & 0x20000) != 0) {
     HeadMovementLegacy(object);

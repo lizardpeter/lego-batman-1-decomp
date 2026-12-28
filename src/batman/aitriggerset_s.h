@@ -17,7 +17,7 @@ struct AITRIGGERTARGET_s {
 
 struct Connection00409a20;
 struct FlowBox00409a20;
-struct Gizmo00409a20;
+struct GIZMO_s;
 struct Path00409a20;
 struct Locator00409a20 { // size 0x44
   u8 pad0[0x10];
@@ -37,7 +37,7 @@ struct AITRIGGERSET_s {
   };
   union {
     GIZMO_s *triggers[8]; // 0x4
-    Gizmo00409a20 *gizmos[8]; // 0x4
+    GIZMO_s *gizmos[8]; // 0x4
   };
   union {
     AITRIGGERTARGET_s targets[8]; // 0x24

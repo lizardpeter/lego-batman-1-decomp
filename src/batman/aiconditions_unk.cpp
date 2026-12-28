@@ -120,12 +120,6 @@ struct AiMaskEntry {
   u32 src1;
   char pad10[0x28 - 0x10];
 };
-struct AiMaskGroup {
-  char pad0[0x12];
-  u16 count;
-  char pad14[0x80 - 0x14];
-  AiMaskEntry *entries;
-};
 u32 LEGO_AIPATHCNX_BLOCKAGE;
 
 struct AiAlertObj;
@@ -1281,9 +1275,9 @@ void AiApplyMask(AISYS_s *owner) {
     return;
   }
   for (i32 i = 0; i < list->path_count; i++) {
-    AiMaskGroup *g = list->groups[i];
-    for (i32 j = 0; j < g->count; j++) {
-      AiMaskEntry *e = &g->entries[j];
+    AIPATH_s *g = list->groups[i];
+    for (i32 j = 0; j < g->connection_count; j++) {
+      AiMaskEntry *e = &g->entries_80[j];
       e->cur0 = e->src0;
       if (LEGO_AIPATHCNX_BLOCKAGE != 0) {
         e->cur0 = ~LEGO_AIPATHCNX_BLOCKAGE & e->src0;

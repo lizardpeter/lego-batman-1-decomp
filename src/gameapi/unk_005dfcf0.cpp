@@ -1239,10 +1239,6 @@ struct Unk5e1f10Tbl {
   u8 pad0[0x7c];
   Unk5e1f10Node *nodes;
 };
-struct Unk5e1f10Mid {
-  u8 pad0[8];
-  Unk5e1f10Tbl *tbl;
-};
 struct Unk5e1f10Link {
   u8 pad0[0x10];
   u8 a10;

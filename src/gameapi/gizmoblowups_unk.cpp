@@ -2226,6 +2226,7 @@ extern nugscn_s *things_scene;
 #include "gizmoblowups_unk_types.h"
 #include "gameapi_types.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 TRANSFORM_TYPE_s *TransformTypes;
@@ -3502,10 +3503,6 @@ GameObject_s *FUN_005dfbd0(i32 id) {
   return 0;
 }
 
-struct Sub24_005dfb50 {
-  char pad0[0x144];
-  u32 f144;
-};
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
@@ -3513,7 +3510,7 @@ extern CHARCONTEXTINFO_s *CInfo;
 i32 CannotKill(GameObject_s *obj) {
   if (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x2000000)
     return 1;
-  if ((obj->p54_54________->p24_24_->f144 & 0x800000) && obj->b24c_24c == 0xff)
+  if ((obj->p54_54________->p24_24_->flags_144 & 0x800000) && obj->b24c_24c == 0xff)
     return 1;
   return 0;
 }

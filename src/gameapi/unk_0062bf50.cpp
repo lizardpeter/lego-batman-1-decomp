@@ -945,6 +945,7 @@ void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 
 
@@ -958,16 +959,6 @@ void CharShadows_Reset(CHARACTER_SHADOW_PACKET *packet) {
   packet->shadows[4].position.y = 2000000.0f;
 }
 
-struct Unk0062d160Data {
-  u8 pad0[0x120];
-  f32 shadow_radius; // 0x120
-  u8 pad124[0x13c - 0x124];
-  u32 flags; // 0x13c
-  u8 pad140[0x174 - 0x140];
-  i32 shadow_locators; // 0x174
-  u8 pad178[0x1da - 0x178];
-  u8 blob_shadow_alpha; // 0x1da
-};
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
@@ -1096,7 +1087,7 @@ void FUN_0062d440(void) {
     if (object->context_id != -1 &&
         (object->context_id == g_unk009604ec || object->context_id == g_unk009604f0 ||
          object->context_id == g_unk009604f4) &&
-        (object->character_data_54__->game_character_24_->flags & 0x80000) == 0 &&
+        (object->character_data_54__->game_character_24_->flags13c & 0x80000) == 0 &&
         object->f21c != 2000000.0 &&
         object->surface_normal.y > 0.0f) {
       position.x = object->v80.x;

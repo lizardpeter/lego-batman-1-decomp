@@ -185,6 +185,7 @@ typedef struct ZIPUPPROGRESS_s {
 
 #include "unk_005fcc40_vars.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void NewTerrPlatformsOff(void);
@@ -391,14 +392,6 @@ void ZipUps_Reset(void *world_ptr, void *unused, void *progress_ptr) {
   }
 }
 
-struct Unk5fead0Inner {
-  char pad0[0x1ec];
-  i8 idx1ec;
-  char pad1ed[0x1f0 - 0x1ed];
-  i8 idx1f0;
-  char pad1f1[0x20a - 0x1f1];
-  i8 idx20a;
-};
 #include "../nu2api/numath/nuvec.h"
 #include "zipupmoveobj.h"
 
@@ -948,14 +941,14 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
 static void FUN_005fead0(GameObject_s *obj, nuvec_s *out) {
   i32 joint;
 
-  Unk5fead0Inner *in = obj->mid_54____->inner_24_;
+  PushCharacter *in = obj->mid_54____->inner_24_;
   if ((joint = in->idx20a) != -1 && obj->tbl->poi_14[joint] != 0 &&
       obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
-  } else if ((joint = in->idx1f0) != -1 && obj->tbl->poi_14[joint] != 0 &&
+  } else if ((joint = in->aim_locator) != -1 && obj->tbl->poi_14[joint] != 0 &&
              obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
-  } else if ((joint = in->idx1ec) != -1 && obj->tbl->poi_14[joint] != 0 &&
+  } else if ((joint = in->idxC) != -1 && obj->tbl->poi_14[joint] != 0 &&
              obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
   } else {

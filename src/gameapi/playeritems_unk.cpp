@@ -60,6 +60,7 @@
 #include "utilities_unk_vars.h"
 #include "gizmoblowup_unk.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 // GLOBAL: LEGOBATMAN 0x00965310
 f32 g_unk00965310 = 0.05f;
@@ -1980,10 +1981,6 @@ i32 FUN_005f14c0(nuvec_s *a, nuvec_s *b, nuvec_s *out) {
   return 0;
 }
 
-struct Sub2400 {
-  char pad0[0x208];
-  i8 f208;
-};
 struct Dst005f1580 {
   char pad0[0x30];
   nuvec_s f30;
@@ -2006,7 +2003,7 @@ i32 FUN_005f1580(GameObject_s *src, Dst005f1580 *dst) {
   if (src == 0 || dst == 0) {
     return 0;
   }
-  i32 idx = src->f54_54________->f24_24_->f208;
+  i32 idx = src->f54_54________->f24_24_->idxA;
   nuvec_s *p;
   if (idx != -1 && src->f50_50_->poi_14[idx] != 0) {
     p = (nuvec_s *)(src->fbc8 + idx * 0x40);

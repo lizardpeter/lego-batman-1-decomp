@@ -372,16 +372,6 @@ struct Techno00409a20 {
   u8 pad0[0x70];
   GameObject_s *user; // 0x70
 };
-struct Gizmo00409a20 {
-  union {
-    void *object;
-    Obstacle00409a20 *obstacle;
-    Spinner00409a20 *spinner;
-    Techno00409a20 *techno;
-  };
-  u8 pad4[2];
-  u8 type_id; // 0x6
-};
 struct Route00409a20 { // size 0x28
   u8 pad0[0x18];
   u64 character_mask; // 0x18
@@ -471,22 +461,22 @@ void FUN_00409a20(char *sys) {
           }
         } else if (set->gizmos[index]->type_id == obstacle_gizmotype_id) {
           if (((GameObject_s *)player) ==
-              set->gizmos[index]->obstacle->triggering_object) {
+              set->gizmos[index]->obstacle_0->triggering_object) {
             set->occupied |= 1 << index;
           } else if (((GameObject_s *)player2) != 0 &&
                      ((GameObject_s *)player2) ==
-                         set->gizmos[index]->obstacle->triggering_object) {
+                         set->gizmos[index]->obstacle_0->triggering_object) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
-            if (set->gizmos[index]->obstacle->anim_set != 0 &&
-                (set->gizmos[index]->obstacle->anim_set->state == 0 ||
-                 set->gizmos[index]->obstacle->anim_set->state == 3 ||
-                 set->gizmos[index]->obstacle->anim_set->state == 4 ||
-                 (set->gizmos[index]->obstacle->progress_flags & 0x2000))) {
+            if (set->gizmos[index]->obstacle_0->anim_set != 0 &&
+                (set->gizmos[index]->obstacle_0->anim_set->state == 0 ||
+                 set->gizmos[index]->obstacle_0->anim_set->state == 3 ||
+                 set->gizmos[index]->obstacle_0->anim_set->state == 4 ||
+                 (set->gizmos[index]->obstacle_0->progress_flags & 0x2000))) {
               set->occupied &= ~(1 << index);
             }
-          } else if ((set->gizmos[index]->obstacle->progress_flags & 2) == 0 ||
-                     (set->gizmos[index]->obstacle->progress_flags & 1) == 0) {
+          } else if ((set->gizmos[index]->obstacle_0->progress_flags & 2) == 0 ||
+                     (set->gizmos[index]->obstacle_0->progress_flags & 1) == 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;

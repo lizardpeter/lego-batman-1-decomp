@@ -34,6 +34,10 @@ typedef struct GAMEANIMOBJ_s {
     void *object_data; // 0x24
     i16 *object_data_24; // 0x24
     TurretResetObjData *data; // 0x24
+    struct {
+    char pad[2];
+    u16 id;
+  } *info; // 0x24
   };
 } GAMEANIMOBJ;
 
@@ -55,7 +59,7 @@ typedef struct GAMEANIMSYS_s {
 } GAMEANIMSYS;
 
 struct GAMEANIMOBJ_s;
-struct Node00501bd0;
+struct GAMEANIMOBJ_s;
 typedef struct GAMEANIMSET_s {
   NULISTLNK links; // 0x0
   u8 object_count; // 0x8
@@ -81,6 +85,6 @@ typedef struct GAMEANIMSET_s {
   union {
     GAMEANIMOBJ *objects; // 0x24
     GAMEANIMOBJ_s *objects_24; // 0x24
-    Node00501bd0 *head; // 0x24
+    GAMEANIMOBJ_s *head; // 0x24
   };
 } GAMEANIMSET;

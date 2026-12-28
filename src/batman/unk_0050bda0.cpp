@@ -832,10 +832,6 @@ void ChemicalWorks_A_Update(WORLDINFO_s *world_) {
   }
 }
 
-struct Unk0050db90Inner {
-  char pad0[0xc];
-  char *p0c;
-};
 struct Unk0050db90Out {
   char pad0[0x10];
   f32 f10;

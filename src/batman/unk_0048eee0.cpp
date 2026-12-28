@@ -208,6 +208,7 @@ void GizPanel_SetVisibility(GIZMO *gizmo, i32 visible) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 
 // TCS layout, from saga-pc legoapi/gizmos/object/hatmachine.h
 struct HATMACHINE {       // size 0xa0
@@ -260,10 +261,6 @@ extern "C" void Hat_GetAbsTargetPos(HATMACHINE *machine, NUVEC *position) {
   }
 }
 
-struct SwObjFlags {
-  char pad0[0x150];
-  u8 flags;
-};
 
 // FUNCTION: LEGOBATMAN 0x0048f520
 i32 Unk_ObjectWeirdTest(GameObject_s *obj, GIZPANEL_s *other) {
@@ -278,10 +275,6 @@ i32 Unk_ObjectWeirdTest(GameObject_s *obj, GIZPANEL_s *other) {
   return 0;
 }
 
-struct GizPanelPlayerData {
-  u8 pad0[0x22b];
-  u8 b22b; // 0x22b
-};
 struct nuinstanim_s;
 struct nuhspecial_s;
 struct GameObject_s;
@@ -1006,7 +999,7 @@ i32 FUN_004910e0(i16 *arg) {
   }
   for (i32 i = 0; i < 8; i++) {
     GameObject_s *p = (GameObject_s *)Player[i];
-    if (p && (p->flags1fc & 0x80) && p->character_54->data_24->b22b == 0xb) {
+    if (p && (p->flags1fc & 0x80) && p->character_54->data_24->f22b == 0xb) {
       f32 dist;
       GIZPANEL_s *panel =
           FUN_0048f5f0((WORLDINFO_s *)WORLD, &p->position, p, &dist, 0);

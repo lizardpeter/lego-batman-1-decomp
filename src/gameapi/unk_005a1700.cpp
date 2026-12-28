@@ -55,10 +55,6 @@ void CamResetFloats_005a1720(GAMECAMERA_s *cam_) {
   cam->f224 = 1.0f;
 }
 
-struct Unk5a1770Raw {
-  u8 pad0[0x90];
-  u8 lx, ly, rx, ry; // 0x90..0x93
-};
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 step);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
@@ -129,9 +125,9 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
             else
               yv = 0.0f;
           } else {
-            xv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->rx - 127.5);
+            xv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->analog_left_x - 127.5);
             xv = xv * (1.0f / 127.5f);
-            yv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->ry - 127.5);
+            yv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->analog_left_y - 127.5);
             yv = yv * (1.0f / 127.5f);
           }
           LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->f12c;
@@ -141,10 +137,10 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
               (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y + cam->f22c;
           n = n + 1.0;
         } else if (mode == 1) {
-          Unk5a1770Raw *raw = ((GameObject_s *)Player[i])->f_112c_->raw;
-          xv = (f32)(raw->lx - 127.5);
+          nupad_s *raw = ((GameObject_s *)Player[i])->f_112c_->raw;
+          xv = (f32)(raw->analog_right_x - 127.5);
           xv = xv * (1.0f / 127.5f);
-          yv = (f32)(raw->ly - 127.5);
+          yv = (f32)(raw->analog_right_y - 127.5);
           yv = yv * (1.0f / 127.5f);
           LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->f12c;
           cam->f228 =

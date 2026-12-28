@@ -97,6 +97,7 @@ extern "C" void PlatOnOff(i32 index, i32 enabled);
 #include "anim_unk.h"
 #include "../batman/apicharsys_s.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 // GLOBAL: LEGOBATMAN 0x00acd774
 static SECURITYDOORTYPE *SecurityDoorTypes = 0;
@@ -900,14 +901,6 @@ struct Unk62adf0Door {
   f32 frame;        // 0x1c0
   char pad1c4[0x1d0 - 0x1c4];
 };
-struct Unk62adf0CharInfo {
-  char pad0[0x158];
-  u32 draw_flags; // 0x158
-  char pad15c[0x214 - 0x15c];
-  i8 locator; // 0x214
-  char pad215[0x229 - 0x215];
-  i8 hide_layer; // 0x229
-};
 struct CHARACTERMODEL_s;
 
 #define UNK62ADF0_SYS ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
@@ -971,7 +964,7 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
         door->flags |= 8;
       if (Cheats_CheckFlags(1))
         SetLevelLights(world->rtl_set, 1.0f);
-      i32 locator = UNK62ADF0_SYS->char_data_20_[door->character_id].info->locator;
+      i32 locator = UNK62ADF0_SYS->char_data_20_[door->character_id].info->slot214;
       if (locator != -1) {
         NuMtxGetTranslation((numtx_s *)&locators[locator], &door->locator);
         door->flags |= 0x8000;

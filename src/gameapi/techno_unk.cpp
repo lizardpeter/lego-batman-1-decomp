@@ -1237,6 +1237,7 @@ void Grapples_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 #include "gamepads_unk.h"
 #include "../batman/gamecamera_s.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 // FUNCTION: LEGOBATMAN 0x005aa2b0
 void MtxCalcCheapFaceY(f32 *m, f32 *pos) {
   f32 *vp = (f32 *)NuCameraGetViewportMtx();
@@ -2017,12 +2018,6 @@ void Unk_InlineUser_005abb10(Unk5abb10 *a, Unk5abb10 *b) {
   Unk_005abb10(b);
 }
 
-struct Unk5abbd0Inner2 {
-  u8 padb0[0xb0];
-  f32 fb0; // 0xb0
-  u8 padb4[0xb8 - 0xb4];
-  f32 fb8; // 0xb8
-};
 struct Unk5abbd0Target {
   u8 pad0[0x14];
   f32 f14;
@@ -2064,8 +2059,8 @@ static void Unk5abbd0(GameObject_s *o) {
     v.z = (o->position.z - o->v8c.z) / FRAMETIME;
     f32 m2 = v.x * v.x + v.z * v.z;
     CHARACTERDATA_s *in = o->p54_54_________;
-    if (m2 > in->p24_24__->fb0 * in->p24_24__->fb0) {
-      f32 sc = in->p24_24__->fb0 / NuFsqrt(m2);
+    if (m2 > in->p24_24__->run_speed * in->p24_24__->run_speed) {
+      f32 sc = in->p24_24__->run_speed / NuFsqrt(m2);
       v.x *= sc;
       v.z *= sc;
     }
@@ -2296,10 +2291,6 @@ static void FUN_005ac110(TechnoView_005ac110 *t, u16 angle, i32 flag) {
 
 
 
-struct GrappleMoveInfo {
-  char pad0[0xb0];
-  f32 run_speed; // 0xb0
-};
 
 
 

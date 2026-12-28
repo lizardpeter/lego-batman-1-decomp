@@ -98,6 +98,7 @@ struct AIPATHNODE_s {          // size 0x5c
 };
 
 struct AIPATHNODE_s;
+struct AiMaskEntry;
 struct AIPATH_s {                   // size 0xa8
   char name[0x10]; // 0x0
   u8 node_count; // 0x10
@@ -133,23 +134,31 @@ struct AIPATH_s {                   // size 0xa8
   union {
     AIPATHCNX_s *connections; // 0x80
     u8 *connections_80; // 0x80, stride 0x28, node indices at +0x10/+0x11
+    AiMaskEntry *entries_80; // 0x80
   };
   u8 **route_matrix; // 0x84
-  AIPATHROUTE_s *routes; // 0x88
+  union {
+    AIPATHROUTE_s *routes; // 0x88
+    char *entries_88; // 0x88
+  };
   AIPATHNODELINK_s *special_routes; // 0x8c
   NUVEC bounds_min; // 0x90
   NUVEC bounds_max; // 0x9c
 };
 
 struct AIPATHSPECIALROUTE_s { // size 0x8
-  u8 path_count;              // 0x0
-  u8 pad01[3];
-  AIPATH_s **paths; // 0x4
+  u8 path_count; // 0x0
+  u8 pad_1[0x4 - 0x1];
+  union {
+    AIPATH_s **paths; // 0x4
+    i32 **paths_4; // 0x4
+  };
 };
 
-struct Unk473da0Inner;
-struct AiMaskGroup;
-struct BugRouteLink6ac580;
+struct AIPATH_s;
+struct AIPATH_s;
+struct AIPATHSPECIALROUTE_s;
+struct Unk5e1f10Tbl;
 struct AIPATHSYS_s {                    // size 0x10
   u8 path_count; // 0x0
   u8 pad_1[0x2 - 0x1];
@@ -157,17 +166,18 @@ struct AIPATHSYS_s {                    // size 0x10
   union {
     AIPATH_s **paths; // 0x4
     void **paths_4; // 0x4
-    AiMaskGroup **groups; // 0x4
+    AIPATH_s **groups; // 0x4
     char **names; // 0x4
   };
   union {
     AIPATH_s *active_path; // 0x8
-    Unk473da0Inner *inner; // 0x8
+    AIPATH_s *inner; // 0x8
     char *current; // 0x8
+    Unk5e1f10Tbl *tbl; // 0x8
   };
   union {
     AIPATHSPECIALROUTE_s *special_routes; // 0xc
-    BugRouteLink6ac580 *links; // 0xc
+    AIPATHSPECIALROUTE_s *links; // 0xc
   };
 };
 
@@ -475,7 +485,7 @@ struct AIPATHSYS_s;
 struct AIPATHSYS_s;
 struct AIPATHSYS_s;
 struct Unk4467c0Area;
-struct Unk5e1f10Mid;
+struct AIPATHSYS_s;
 struct AISYS_s {                // size 0x16a4
   void *storage; // 0x0
   VARIPTR storage_end; // 0x4
@@ -522,7 +532,7 @@ struct AISYS_s {                // size 0x16a4
     };
     struct {
       u8 pad_10_____[0x21c - 0x10];
-      Unk5e1f10Mid *mid_21c; // 0x21c
+      AIPATHSYS_s *mid_21c; // 0x21c
     };
   };
   union {

@@ -8468,20 +8468,14 @@ extern i32 g_unk009652d4; // GizmoPickupSys type index
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s v010;
 
-struct Unk473da0Inner {
-  char pad0[0x14];
-  u8 count;
-  char pad15[0x88 - 0x15];
-  char *entries;
-};
 
 // FUNCTION: LEGOBATMAN 0x00473da0
 char *Unk_FindEntryByName(AISYS_s *obj, const char *name, i32 *out_index) {
   i32 i;
-  for (i = 0; i < obj->mid->inner->count; i++) {
-    if (NuStrICmp(*(char **)(obj->mid->inner->entries + i * 0x28), name) == 0) {
+  for (i = 0; i < obj->mid->inner->route_count; i++) {
+    if (NuStrICmp(*(char **)(obj->mid->inner->entries_88 + i * 0x28), name) == 0) {
       *out_index = i;
-      return obj->mid->inner->entries + i * 0x28;
+      return obj->mid->inner->entries_88 + i * 0x28;
     }
   }
   return NULL;

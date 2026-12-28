@@ -468,7 +468,7 @@ i32 Customiser_GetSlotState_00610300(i32 i) {
   return g_customiserInternal.mode[i];
 }
 
-struct CharCfg00612090;
+struct PushCharacter;
 struct CHARACTERDATA_s;
 
 struct CustomPiece00610360 {
@@ -1350,6 +1350,7 @@ struct CamSlot00611d20 {
   f32 pad[13];
 };
 #include "../nu2api/numath/nuvec.h"
+#include "pushcharacter.h"
 struct V4_00611d20 {
   f32 x;
   f32 y;
@@ -1421,21 +1422,6 @@ void FUN_00611d20(nuvec_s *position, nuvec_s *target) {
   }
 }
 
-struct CharCfg00612090 {
-  char pad0[0x13c];
-  u32 f13c;
-  char pad140[0x14];
-  i32 f154;
-  i32 f158;
-  i32 f15c;
-  i32 f160;
-  i32 f164;
-  char pad168[0x62];
-  i16 f1ca;
-  i16 f1cc;
-  char pad1ce[0x67];
-  i8 f235;
-};
 #define CDL ((CHARACTERDATA_s *)((CHARACTERDATA_s *)CDataList))
 i32 LevelObject_FindIndexFromName(char *name);
 
@@ -1449,10 +1435,10 @@ void FUN_00612090() {
       i32 id = c->ids[side];
       if (id != -1) {
         CHARACTERDATA_s *cd = &CDL[id];
-        CharCfg00612090 *cfg = cd->cfg;
+        PushCharacter *cfg = cd->cfg;
         i32 cat;
         i32 base;
-        cfg->f13c = 0x80000;
+        cfg->flags13c = 0x80000;
         base = c->sets_2c[0][sel[0]].icon_character_id;
         cfg->f235 = base >= 0 ? CDL[base].cfg->f235 : -1;
         i32 r =
@@ -1475,11 +1461,11 @@ void FUN_00612090() {
                 cd->model_flags = f;
               }
             }
-            cfg->f13c |= c->sets_2c[cat][sel[cat]].name_flags_b | 0x10000000;
+            cfg->flags13c |= c->sets_2c[cat][sel[cat]].name_flags_b | 0x10000000;
           }
         }
         if ((c->sets_2c[2][sel[2]].f12 & 1) != 0) {
-          cfg->f13c |= 0x10;
+          cfg->flags13c |= 0x10;
         }
         {
           CustomPiece00610360 *p =

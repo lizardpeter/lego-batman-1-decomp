@@ -37,6 +37,7 @@
 #include "gizobstacle_unk.h"
 #include "spinner_s.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 // FUNCTION: LEGOBATMAN 0x00659930
 static f32 NuFabs(f32 f);
@@ -323,10 +324,6 @@ struct Unk65a100Entry {
   u16 angle;      // 0x24
   char pad26[0x28 - 0x26];
 };
-struct Unk65a100Inner {
-  char pad0[0x13c];
-  u32 flags13c;
-};
 struct Unk65a100Input {
   char pad0[8];
   u32 f8;
@@ -466,29 +463,6 @@ i32 FUN_0065a100(GameObject_s *obj, Unk65a100Input *input) {
   return 0;
 }
 
-struct PushCharacter {
-  char pad0[0xac];
-  f32 walk_speed; // 0xac
-  f32 run_speed;  // 0xb0
-  char padb4[0x13c - 0xb4];
-  union {
-    u32 flags13c;
-    struct {
-      u32 : 12;
-      u32 b13c_12 : 1;
-      u32 : 18;
-      u32 b13c_31 : 1;
-    };
-  };
-  char pad140[0x14c - 0x140];
-  union {
-    u32 flags14c;
-    struct {
-      u32 : 21;
-      u32 b14c_21 : 1;
-    };
-  };
-};
 struct GameObject_s;
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;

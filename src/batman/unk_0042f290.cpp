@@ -33,6 +33,8 @@
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/gamepads_unk.h"
+#include "../gameapi/pushcharacter.h"
+#include "movechardata.h"
 
 // FUNCTION: LEGOBATMAN 0x0042f290
 static f32 NuSinApprox(i32 angle);
@@ -49,20 +51,14 @@ void Unk_InlineUser_0042f290(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct Unk42f3a0Cfg {
-  char pad0[0x1ec];
-  signed char idxB;
-  char pad1ed[3];
-  signed char idxA;
-};
 
 // FUNCTION: LEGOBATMAN 0x0042f3a0
 char *FUN_0042f3a0(GameObject_s *o) {
   if (o->enabled != 0) {
-    Unk42f3a0Cfg *c = o->ref_54_->cfg_24_;
-    int a = c->idxA;
+    PushCharacter *c = o->ref_54_->cfg_24_;
+    int a = c->aim_locator;
     if (a == -1 || o->tab_50->poi_14[a] == 0) {
-      a = c->idxB;
+      a = c->idxC;
       if (a == -1 || o->tab_50->poi_14[a] == 0) {
         return o->base;
       }
@@ -72,29 +68,15 @@ char *FUN_0042f3a0(GameObject_s *o) {
   return o->base;
 }
 
-struct Unk42fe30Cfg {
-  char pad0[0x1ec];
-  signed char idxC;
-  char pad1ed[0x208 - 0x1ed];
-  signed char idxA;
-  signed char idxB;
-};
 
-struct Unk0042f410Ext {
-  char pad0[0x104];
-  i32 f104;
-  i32 f108;
-  i32 f10c;
-  i32 f110;
-};
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
 // FUNCTION: LEGOBATMAN 0x0042f410
 i32 FUN_0042f410(GameObject_s *o) {
   if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->b257 == 0) {
-    Unk0042f410Ext *e = o->inner_50->ext;
-    if (e->f104 != 0) {
+    MoveCharData *e = o->inner_50->ext;
+    if (e->i104 != 0) {
       signed char c = o->context_id;
       if ((((CHARCONTEXTINFO_s *)CInfo)[c].flags & 0x8000) == 0) {
         if (o->ref->model_flags & 0x20) {
@@ -115,16 +97,6 @@ struct Unk4b5ed0Vec;
 struct nupad_s;
 struct GameObject_s;
 struct Unk_0095fd58_s;
-struct Zap4e0Game {
-  char pad0[0x13c];
-  u32 f13c;
-  char pad140[0x148 - 0x140];
-  u32 f148;
-  char pad14c[0x1f0 - 0x14c];
-  signed char locator;
-  char pad1f1[0x22b - 0x1f1];
-  u8 f22b;
-};
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -192,7 +164,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
             GameCam_HitJudder();
             if (Cheat_IsOn(&Cheat[23]) != 0 &&
                 (target->ch_54->model_flags & 0x10) != 0 &&
-                (target->ch_54->game_24_->f13c & 0x40) == 0) {
+                (target->ch_54->game_24_->flags13c & 0x40) == 0) {
               target->b9df = 2;
               target->f988 =
                   (f32)((f64)qrand() * (f64)(1.0f / 65535.0f) * (f64)0.3f +
@@ -217,7 +189,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
         }
         if (*frame >= lightning_start && *frame <= lightning_end &&
             obj->dynamic_light_id != -1) {
-          signed char loc = obj->ch_54->game_24_->locator;
+          signed char loc = obj->ch_54->game_24_->aim_locator;
           if (loc != -1) {
             nuvec_s *s = (nuvec_s *)(obj->locators + loc * 64);
             ((i32 *)&origin)[0] = ((i32 *)&obj->locators[loc * 64])[0];
@@ -270,7 +242,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
   if (pressed == 0) {
     return;
   }
-  if ((obj->ch_54->game_24_->f148 & 0x2000) == 0) {
+  if ((obj->ch_54->game_24_->flags_148 & 0x2000) == 0) {
     return;
   }
   i32 anim;
@@ -325,7 +297,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
         }
       }
       {
-        signed char loc = obj->ch_54->game_24_->locator;
+        signed char loc = obj->ch_54->game_24_->aim_locator;
         if (loc != -1) {
           nuvec_s *s = (nuvec_s *)(obj->locators + loc * 64);
           ((i32 *)&origin)[0] = ((i32 *)&obj->locators[loc * 64])[0];
@@ -358,7 +330,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
 // FUNCTION: LEGOBATMAN 0x0042fe30
 char *FUN_0042fe30(GameObject_s *o) {
   if (o->enabled != 0) {
-    Unk42fe30Cfg *c = o->ref_54->cfg_24;
+    PushCharacter *c = o->ref_54->cfg_24;
     int a = c->idxA;
     if (a == -1 || o->tab_50->poi_14[a] == 0) {
       a = c->idxB;
@@ -455,12 +427,6 @@ extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
 
 struct GAMECAMERA_s;
-struct ShockGame {
-  char pad0[0x150];
-  u32 f150;
-  char pad154[0x208 - 0x154];
-  signed char locator;
-};
 // GLOBAL: LEGOBATMAN 0x00936d48
 f32 g_unk00936d48 = 32768.0f;
 // GLOBAL: LEGOBATMAN 0x00936e34
@@ -508,7 +474,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     nuvec_s *hand = (nuvec_s *)FUN_0042fe30((GameObject_s *)obj);
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(i32 *)((char *)WORLD->p138 + 8) + 0x6f4),
-        (nuvec_s *)(obj->locators + obj->ch->game_24__->locator * 64), 0x1e,
+        (nuvec_s *)(obj->locators + obj->ch->game_24__->idxA * 64), 0x1e,
         FRAMETIME, 0, 0, 0);
     if ((obj->flags9e4 & 0x40) == 0) {
       f32 mtx[16];

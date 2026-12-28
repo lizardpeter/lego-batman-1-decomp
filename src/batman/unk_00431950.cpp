@@ -82,6 +82,7 @@
 #include "edata_s.h"
 #include "../gameapi/characterdata_s.h"
 #include "gamecharacterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 
 // GLOBAL: LEGOBATMAN 0x009cabdc
 char g_unk009cabdc[16];
@@ -526,10 +527,6 @@ i32 Unk_00432200(Unk432200Obj *obj) {
   return 0;
 }
 
-struct Unk432230Data {
-  char pad0[0x13c];
-  u32 flags;
-};
 
 // FUNCTION: LEGOBATMAN 0x00432230
 i32 Unk_00432230(GameObject_s *obj, Unk4321d0Obj *other) {
@@ -537,7 +534,7 @@ i32 Unk_00432230(GameObject_s *obj, Unk4321d0Obj *other) {
     return 3;
   }
   if (other->flags94 & 4) {
-    return (obj->chr_54->data->flags & 0x800000) ? 3 : 0;
+    return (obj->chr_54->data->flags13c & 0x800000) ? 3 : 0;
   }
   return 1;
 }
@@ -1769,7 +1766,7 @@ extern char *g_unk009ca880;
 i32 Unk_004340d0(GameObject_s *obj) {
   if ((obj->flags1fc & 0x80) &&
       ((WORLDINFO_s *)((char *)WORLD))->p12c_12c == g_unk009ca880 &&
-      (((GameObject_s *)obj)->chr_54->data->flags & 0x400000)) {
+      (((GameObject_s *)obj)->chr_54->data->flags13c & 0x400000)) {
     return 1;
   }
   return 0;
@@ -2854,12 +2851,6 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
-struct GameCharacter00436170 {
-  char pad0[0xb0];
-  f32 runSpeed; // 0xb0
-  char padb4[0x13c - 0xb4];
-  u32 flags; // 0x13c
-};
 
 
 
@@ -2974,7 +2965,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       continue;
     }
     if ((part->flags10c & 0x40) == 0) {
-      if ((api->data_54____->game_24___->flags & 0x8000) != 0) {
+      if ((api->data_54____->game_24___->flags13c & 0x8000) != 0) {
         continue;
       }
       if (!SphereSphereOverlapScaleY(&part->pos, part->radius_e4,
@@ -3018,7 +3009,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
         continue;
       }
       if ((part->state & 1) == 0) {
-        speed = api->data_54____->game_24___->runSpeed;
+        speed = api->data_54____->game_24___->run_speed;
         if (api->scaled_radius > 1.0f) {
           speed /= api->scaled_radius;
         }
@@ -3030,8 +3021,8 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           ((part->flags10c & 0x4000000) == 0 || (part->state & 2) != 0)) {
         angle = NuAtan2D(api->position.x - part->pos.x,
                          api->position.z - part->pos.z);
-        api->movement_direction_x = NuSinApprox(angle) * api->data_54____->game_24___->runSpeed;
-        api->movement_direction_z = NuCosApprox(angle) * api->data_54____->game_24___->runSpeed;
+        api->movement_direction_x = NuSinApprox(angle) * api->data_54____->game_24___->run_speed;
+        api->movement_direction_z = NuCosApprox(angle) * api->data_54____->game_24___->run_speed;
       }
     } else {
       if ((part->state & 2) == 0) {

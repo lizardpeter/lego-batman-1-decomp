@@ -59,6 +59,7 @@ struct Unk636f40V3 {
 #include "../batman/worldinfo_unk.h"
 #include "anim_unk.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 struct Unk636f40Aux {
   char pad0[0x30];
   bugThing bugs;
@@ -112,17 +113,13 @@ void FUN_00637020(f32 *pos, f32 r, i32 extra) {
   }
 }
 
-struct Unk00637080Info {
-  char pad0[0x232];
-  u8 b232;
-};
 
 
 
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(GameObject_s *o) {
   if (!(o->flags1418 & 0x100)) {
-    u8 b = o->mid54->info24->b232;
+    u8 b = o->mid54->info24->mask_232;
     if (b) {
       u32 m = TerLayer[o->b24f].flags;
       if (m & 0x700000) {
@@ -185,12 +182,6 @@ struct GameObject_s;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 
-struct Unk637200Info {
-  char pad0[0x1b8];
-  i16 sfx; // 0x1b8
-  char pad1ba[0x232 - 0x1ba];
-  u8 mask; // 0x232
-};
 
 
 // GLOBAL: LEGOBATMAN 0x00960554
@@ -223,7 +214,7 @@ void FUN_00637200(GameObject_s *o) {
     i32 i;
     Unk00637020Entry *e = g_unk00acdb90;
     for (i = 0; i < n; i++, e++) {
-      if ((e->extra & o->mid->info_24__->mask) != 0) {
+      if ((e->extra & o->mid->info_24__->mask_232) != 0) {
         f32 dx = o->v80.x - *(f32 *)&e->x;
         f32 dz = o->v80.z - *(f32 *)&e->z;
         f32 d = dx * dx + dz * dz;

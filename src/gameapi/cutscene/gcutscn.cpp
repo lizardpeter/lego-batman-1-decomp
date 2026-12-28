@@ -4696,10 +4696,6 @@ struct CsInstance {
   u8 pad_8c[0xb0 - 0x8c];
   CsInstance *chained_instance; // 0xb0
 };
-struct CsSpecialInst {
-  char pad0[0x44];
-  u32 flags;
-};
 extern CsAppCommand *g_unk00ad75dc;
 void instNuGCutScenePlay(INSTNUGCUTSCENE *instance, i32 forward);
 

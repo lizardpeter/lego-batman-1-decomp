@@ -7058,11 +7058,6 @@ struct BugRouteNode6ac580 {
   u8 special_route_index;
   char pad31[0x5c - 0x31];
 };
-struct BugRouteLink6ac580 {
-  u8 path_count;
-  char pad1[3];
-  i32 **paths;
-};
 struct Unk6ac760Item;
 struct BugRouteGraph6ac580 {
   char pad0[0x7a]; // 0x0
@@ -7093,7 +7088,7 @@ static i32 AIMoveChooseExitNodePath(AISYS_s *system,
   f32 first_distance;
   f32 second_distance;
   BugRouteNode6ac580 *node;
-  BugRouteLink6ac580 *route;
+  AIPATHSPECIALROUTE_s *route;
   i32 index;
   f32 nearest;
   i32 *selected = 0;
@@ -7114,19 +7109,19 @@ static i32 AIMoveChooseExitNodePath(AISYS_s *system,
                ->links[packet->graph->special_routes[node->special_route_index]
                            .special_route_index];
   for (index = 0; index < route->path_count; ++index) {
-    if (route->paths[index] == packet->i1d0_1d0) {
+    if (route->paths_4[index] == packet->i1d0_1d0) {
       AISysCharacterSetPath((AIPACKET_s *)packet, (AIPATH_s *)packet->i1d0_1d0);
       return 1;
     }
   }
   nearest = FLT_MAX;
   for (index = 0; index < route->path_count; ++index) {
-    AIMoveFindNearestSpecialRouteNode((AIRoutePath_c1a0 *)route->paths[index],
+    AIMoveFindNearestSpecialRouteNode((AIRoutePath_c1a0 *)route->paths_4[index],
                                       (nuvec_s *)packet->b1b8, &nearest_node,
                                       &first_distance);
     if (first_distance < nearest) {
       nearest = first_distance;
-      selected = route->paths[index];
+      selected = route->paths_4[index];
     }
   }
   if (selected != 0) {

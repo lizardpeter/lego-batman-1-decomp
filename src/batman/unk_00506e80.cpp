@@ -25,6 +25,7 @@
 #include "torpedopacket_s.h"
 #include "../gameapi/gizaimessage_s.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005070a0
@@ -70,10 +71,6 @@ struct Obj00507460B {
   char *p20;
 };
 
-struct Unk507100Cfg {
-  char pad0[0x13c];
-  u32 f13c;
-};
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 extern GameObject_s *Obj;
@@ -83,7 +80,7 @@ void FUN_00507100(void) {
   GameObject_s *o = ((GameObject_s *)Obj);
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if (o && (o->b1fc & 1) && o->dead == 0 && o->f251 == 10 &&
-        !(o->a->c_24->f13c & 0x4000000) &&
+        !(o->a->c_24->flags13c & 0x4000000) &&
         Player_HasInvincibility((GameObject_s *)o) == 0) {
       ObjHitObj(0, (GameObject_s *)o, 4, 1, 0, 1);
     }

@@ -53,6 +53,7 @@ struct Unk631040Obj {
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 // FUNCTION: LEGOBATMAN 0x00631040
 void Unk631040(Unk631040Obj *obj, f32 *m, nuvec_s *out) {
@@ -336,14 +337,6 @@ i32 FUN_00631610(Unk00631610Obj *obj) {
   return 0;
 }
 
-struct Unk631670Rec {
-  char pad0[0xbc];
-  f32 fbc;
-  char pad0c0[0x13c - 0xc0];
-  u32 f13c;
-  char pad140[0x14c - 0x140];
-  u32 f14c;
-};
 
 extern i32 g_unk009604ac;
 extern i32 g_unk00960488;
@@ -353,7 +346,7 @@ extern i16 g_unk00961ad0;
 
 // FUNCTION: LEGOBATMAN 0x00631670
 i32 FUN_00631670(GameObject_s *a, GameObject_s *b) {
-  Unk631670Rec *rec;
+  PushCharacter *rec;
   CHARACTERDATA_s *mid;
   u32 fl = a->flags1fc;
   if ((fl & 0x80) && (b->flags1fc & 0x80) == 0 &&
@@ -364,9 +357,9 @@ i32 FUN_00631670(GameObject_s *a, GameObject_s *b) {
       (g_unk009604f8 == -1 || b->context_id != g_unk009604f8)) {
     CHARACTERDATA_s *mid = b->mid_54_;
     rec = mid->inner_24__;
-    if ((rec->f13c & 0x40) == 0 && (rec->fbc == 0.0f || b->b131c != 1) &&
+    if ((rec->flags13c & 0x40) == 0 && (rec->hover_height == 0.0f || b->b131c != 1) &&
         (fl & 4) == 0 && b->ground_flags != 0) {
-      if (b->mid_54_->inner_24__->f14c & 0x10) {
+      if (b->mid_54_->inner_24__->flags14c & 0x10) {
         NewBuzzFrames(*a->f_112c__, 1, 0);
         if (b->b254 != 0) {
           FUN_0043eab0((Unk43eab0Obj *)b, 1, 0.0f);
@@ -442,7 +435,7 @@ void FUN_00631960(GameObject_s *object_) {
   GameObject_s *candidate = (GameObject_s *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
     if ((candidate->flags1fc & 1) == 0 || (candidate->flags1fc & 0x1000) == 0 ||
-        candidate->dead != 0 || (candidate->mid_54_->inner_24__->f13c & 0x1000) == 0 ||
+        candidate->dead != 0 || (candidate->mid_54_->inner_24__->flags13c & 0x1000) == 0 ||
         (CInfo[candidate->context_id].flags & 0x8000) != 0) {
       continue;
     }

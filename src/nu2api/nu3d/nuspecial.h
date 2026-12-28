@@ -47,7 +47,7 @@ struct nuinstance_s {
   unsigned char pad1[0x50 - 0x4c];
 };
 
-struct CsSpecialInst;
+struct nuinstance_s;
 // Legacy scene special, 0x50 bytes (saga NuSpecialLegacyLayout).
 struct nuspecial_s {
   unsigned char pad0[0x30]; // 0x0
@@ -55,7 +55,7 @@ struct nuspecial_s {
   u8 pad_3c[0x40 - 0x3c];
   union {
     nuinstance_s *instance; // 0x40
-    CsSpecialInst *instance_40; // 0x40
+    nuinstance_s *instance_40; // 0x40
   };
   char *name; // 0x44
   unsigned int flags; // 0x48, 0x200 = collision

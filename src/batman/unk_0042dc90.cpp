@@ -46,6 +46,7 @@
 #include "torpedopacket.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 extern i32 VehicleArea;
 f32 DrawGameObjectsVehicleFarClip = 50.0f;
 f32 DrawGameObjectsFarClip = 20.0f;
@@ -68,10 +69,6 @@ void DrawGameObjects() {
 struct GameObject_s;
 struct AISYS_s;
 struct MISSIONSYS_s;
-struct Unk0042Char24 {
-  char pad0[0xb0];
-  f32 run_speed; // 0xb0
-};
 struct Unk0042Area {
   char pad0[0x7c];
   u32 flags; // 0x7c
@@ -549,16 +546,6 @@ struct Unk42e480 {
   char kind;
 };
 
-struct Unk42def0Fl148 {
-  union {
-    char pad0[0x148]; // 0x0
-    struct {
-      u8 pad_0[0xbc - 0x0];
-      f32 f_bc; // 0xbc
-    };
-  };
-  u32 flags148; // 0x148
-};
 struct Unk42def0B {
   char pad0[0x54];
   CHARACTERDATA_s *f54;
@@ -609,7 +596,7 @@ void FUN_0042def0() {
             ((Unk42def0B *)o)->f9db != 0x1f) {
           if (((Unk42def0C *)o)->f24d != 0 ||
               (((Unk42def0C *)o)->f131c == 1 &&
-               (((Unk42def0B *)o)->f54->p24->f_bc > 0.0f))) {
+               (((Unk42def0B *)o)->f54->p24->hover_height > 0.0f))) {
             TagCharacter((char *)*i, (char *)o, 1);
           }
         }
@@ -908,9 +895,9 @@ i32 PlayersDropInOut() {
         object->character_context != 0x24 && object->character_context != 0x1f &&
         ((object->b254 != 0 && ON_SCREEN(object)) || force_join) &&
         (force_join || object->ground_flags != 0 ||
-         (object->b131c == 1 && object->f54_54->p24->f_bc > 0.0f) ||
+         (object->b131c == 1 && object->f54_54->p24->hover_height > 0.0f) ||
          object->character_context == 0x4b ||
-         (((Unk42def0Fl148 *)object->f54_54->p24)->flags148 & 0x20000000) ||
+         (((PushCharacter *)object->f54_54->p24)->flags_148 & 0x20000000) ||
          object->character_context == 0x5b)) {
       join = 1;
     }
@@ -928,9 +915,9 @@ i32 PlayersDropInOut() {
             target->character_context != 0x24 && target->character_context != 0x1f &&
             target->b254 != 0 &&
             (target->ground_flags != 0 ||
-             (target->b131c == 1 && target->f54_54->p24->f_bc > 0.0f) ||
+             (target->b131c == 1 && target->f54_54->p24->hover_height > 0.0f) ||
              target->character_context == 0x4b ||
-             (((Unk42def0Fl148 *)target->f54_54->p24)->flags148 & 0x20000000)) &&
+             (((PushCharacter *)target->f54_54->p24)->flags_148 & 0x20000000)) &&
             ON_SCREEN(target)) {
           tag = 1;
         }

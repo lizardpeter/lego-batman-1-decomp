@@ -355,7 +355,7 @@ struct GAMEPAD_s;
 struct GrappleMoveTarget;
 struct CHARACTERDATA_s;
 struct Unk5abbd0Target;
-struct MvLink;
+struct CHARACTERDATA_s;
 struct GameObject_s {
   union {
     GameObject_s *objptr; // 0x0, AddGameObject: itself
@@ -711,7 +711,7 @@ struct GameObject_s {
     };
     struct {
       u8 pad_8__________________________________________________[0x54 - 0x8];
-      MvLink *p54_54__________; // 0x54
+      CHARACTERDATA_s *p54_54__________; // 0x54
     };
   };
   union {

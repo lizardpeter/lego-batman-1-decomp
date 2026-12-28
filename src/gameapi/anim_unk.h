@@ -80,8 +80,8 @@ struct MoveCharData;
 struct GRVHierarchy;
 struct PTH_Tab_s;
 struct MoveCharData;
-struct Unk0042f410Ext;
-struct Unk0050db90Inner;
+struct MoveCharData;
+struct MoveCharData;
 struct HeadAnimCfg;
 struct Hier006125f0;
 // A loaded character model; APICHARSYS_s::models holds these.
@@ -99,7 +99,7 @@ struct CHARACTERMODEL_s {
     PTH_Tab_s **p8; // 0x8
     PTH_Tab_s **animation_configs; // 0x8
     u32 **anims; // 0x8
-    Unk0050db90Inner *p08; // 0x8
+    MoveCharData *p08; // 0x8
     HeadAnimCfg **configs; // 0x8
   };
   union {
@@ -108,8 +108,8 @@ struct CHARACTERMODEL_s {
     SignalCharModelInner *inner; // 0xc
     MoveCharData *p0c; // 0xc
     MoveCharData *data; // 0xc
-    Unk0042f410Ext *ext; // 0xc
-    Unk0050db90Inner *p0c_c; // 0xc
+    MoveCharData *ext; // 0xc
+    MoveCharData *p0c_c; // 0xc
   };
   union {
     u8 pad10[0x6c - 0x10]; // 0x10

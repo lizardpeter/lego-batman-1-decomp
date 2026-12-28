@@ -411,6 +411,7 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 #include "grvworld.h"
 #include "grvhierarchy.h"
 #include "gizmoblowuptype_s.h"
+#include "pushcharacter.h"
 
 
 struct GameObject_s;
@@ -507,10 +508,6 @@ void *FUN_00601460(Unk00601460 *p, numtx_s *out) {
   return (char *)p + 0x58c;
 }
 
-struct Unk601a40Sub2 {
-  char pad0[0x148];
-  u32 flags148;
-};
 extern GameObject_s *g_unk009ca220;
 extern i32 HIGHGAMEOBJECT;
 
@@ -709,7 +706,7 @@ GameObject_s *Grabber_FindControllerObj(void) {
   o = (GameObject_s *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) &&
-        (o->sub54->sub24->flags148 & 0x8000000)) {
+        (o->sub54->sub24->flags_148 & 0x8000000)) {
       g_unk009ca220 = o;
       return o;
     }

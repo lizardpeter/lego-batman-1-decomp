@@ -45,6 +45,7 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "climbobj_s.h"
 #include "../batman/worldinfo_unk.h"
 #include "characterdata_s.h"
+#include "pushcharacter.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -133,10 +134,6 @@ static i32 LedgeTerrain_Attach(GameObject_s *object, u16 facing,
 struct ANIMPACKET_s;
 
 
-struct Unk5e25e0Gravity {
-  u8 pad0[0xb8];
-  f32 gravity; // 0xb8
-};
 
 
 
@@ -190,7 +187,7 @@ void FUN_005e25e0(GameObject_s *object) {
       f32 start_height = o->jump_start_height;
       f32 height = ledge_height + (f64)0.1f - start_height;
       if (height > 0.0f)
-        o->velocity.y = NuFsqrt(o->data_54__->game_24____->gravity * -2.0 * height);
+        o->velocity.y = NuFsqrt(o->data_54__->game_24____->fb8 * -2.0 * height);
       return;
     }
     if (o->ground_flags & 2) {
@@ -371,10 +368,6 @@ void SeekRotToFacing(RotSeekView *o) {
 extern f32 FRAMETIME;
 i32 g_unk00966648 = -1;
 
-struct Unk5e2de0Inner {
-  char pad0[0x174];
-  u32 mask;
-};
 struct Unk5e2de0P138 {
   char pad0[8];
   i32 *effects;
